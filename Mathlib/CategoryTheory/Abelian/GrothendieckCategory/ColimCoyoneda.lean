@@ -26,7 +26,6 @@ then the map from the colimit of the types `X ⟶ Y j` to
 additional assumption that for any map `f : j ⟶ j'` in `J`,
 `Y.map f` is a monomorphism, see
 `IsGrothendieckAbelian.preservesColimit_coyoneda_obj_of_mono`.
-
 -/
 
 @[expose] public section
@@ -74,7 +73,7 @@ def g : (Functor.const _).obj X ⟶ Under.forget j₀ ⋙ Y where
   app t := y ≫ Y.map t.hom
   naturality t₁ t₂ f := by
     dsimp
-    simp only [Category.id_comp, Category.assoc, ← Functor.map_comp, Under.w]
+    simp [← Functor.map_comp]
 
 /-- The obvious morphism `colimit (kernel (g y)) ⟶ X` (which is an epimorphism
 if `J` is filtered, see `epi_f`). -/
@@ -87,8 +86,8 @@ lemma hf (j : Under j₀) :
 
 variable {y} in
 include hc hy in
-lemma epi_f [IsFiltered J] : Epi (f y) := by
-  exact (colim.exact_mapShortComplex
+lemma epi_f [IsFiltered J] : Epi (f y) :=
+  (colim.exact_mapShortComplex
     ((ShortComplex.mk _ _ (kernel.condition (g y))).exact_of_f_is_kernel
       (kernelIsKernel (g y)))
     (colimit.isColimit _) (isColimitConstCocone _ _)

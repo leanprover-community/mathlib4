@@ -19,7 +19,6 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
   "fibered colimits", i.e. of applying the colimit to each fiber of the functor.
 * Derives `HasColimitsOfShape (Grothendieck F) H` with `F : C ⥤ Cat` from the presence of colimits
   on each fiber shape `F.obj X` and on the base category `C`.
-
 -/
 
 @[expose] public section
@@ -36,7 +35,6 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {F : C ⥤ Cat}
 variable {H : Type u₂} [Category.{v₂} H]
 variable (G : Grothendieck F ⥤ H)
-
 
 noncomputable section
 

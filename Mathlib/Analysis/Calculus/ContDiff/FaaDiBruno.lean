@@ -114,7 +114,7 @@ structure OrderedFinpartition (n : ℕ) where
 
 namespace OrderedFinpartition
 
-/-! ### Basic API for ordered finpartitions -/
+/-! ## Basic API for ordered finpartitions -/
 
 /-- The ordered finpartition of `Fin n` into singletons. -/
 @[simps -fullyApplied]
@@ -213,7 +213,7 @@ noncomputable def equivSigma : ((i : Fin c.length) × Fin (c.partSize i)) ≃ Fi
   rw [Finset.prod_sigma']
   exact Fintype.prod_equiv c.equivSigma _ _ (fun p ↦ rfl)
 
-lemma length_pos (h : 0 < n) : 0 < c.length := Nat.zero_lt_of_lt (c.index ⟨0, h⟩).2
+lemma length_pos (h : 0 < n) : 0 < c.length := Nat.zero_lt_of_lt (c.index ⟨0, h⟩).isLt
 
 lemma neZero_length [NeZero n] (c : OrderedFinpartition n) : NeZero c.length :=
   ⟨(c.length_pos pos').ne'⟩
@@ -270,10 +270,10 @@ lemma one_lt_partSize_index_zero (c : OrderedFinpartition (n + 1)) (hc : range (
     convert Nat.card_mono Subtype.finite this
     simp only [Nat.card_eq_fintype_card, Fintype.card_ofFinset, toFinset_singleton]
     apply (Finset.card_pair ?_).symm
-    exact ((Fin.zero_le _).trans_lt (c.parts_strictMono ((pos_iff_ne_zero' (c.index 0)).mpr h))).ne
+    exact ((Fin.zero_le _).trans_lt (c.parts_strictMono (Fin.pos_iff_ne_zero.mpr h))).ne
 
 /-!
-### Extending and shrinking ordered finpartitions
+## Extending and shrinking ordered finpartitions
 
 We show how an ordered finpartition can be extended to the left, either by adding a new atomic
 part (in `extendLeft`) or adding the new element to an existing part (in `extendMiddle`).
@@ -717,7 +717,7 @@ def extendEquiv (n : ℕ) :
               rfl
           · simp [hi]
 
-/-! ### Applying ordered finpartitions to multilinear maps -/
+/-! ## Applying ordered finpartitions to multilinear maps -/
 
 /-- Given a formal multilinear series `p`, an ordered partition `c` of `n` and the index `i` of a
 block of `c`, we may define a function on `Fin n → E` by picking the variables in the `i`-th block
@@ -787,7 +787,7 @@ def compAlongOrderedFinpartition (f : F [×c.length]→L[𝕜] G) (p : ∀ i, E 
           ContinuousMultilinearMap.map_update_add])
       (fun v i c x ↦ by
         simp only [applyOrderedFinpartition_update_right,
-          ContinuousMultilinearMap.map_update_smul])
+          ContinuousMultilinearMap.map_update_smul, RingHom.id_apply])
   cont := by
     apply f.cont.comp
     change Continuous (fun v m ↦ p m (v ∘ c.emb m))
@@ -862,7 +862,7 @@ theorem norm_compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_le
 
 end OrderedFinpartition
 
-/-! ### The Faa di Bruno formula -/
+/-! ## The Faa di Bruno formula -/
 
 namespace FormalMultilinearSeries
 
@@ -908,13 +908,13 @@ Let `p₁`, `p₂`, `q₁`, `q₂` be four families of formal multilinear series
 depending on a parameter `a`.
 Suppose that the norms of `(p₁ · k)`, `(q₁ · k)`, and `(q₂ · k)` are bounded along a filter `l`
 for all `k ≤ n`.
-Also, suppose that $p₁(a, k) - p₂(a, k) = O(f(a))$, $q₁(a, k) - q₂(a, k) = O(f(a))$
+Also, suppose that `p₁(a, k) - p₂(a, k) = O(f(a))`, `q₁(a, k) - q₂(a, k) = O(f(a))`
 along `l` for all `k ≤ n`.
 Then the difference between `n`th terms of `(p₁ a).taylorComp (q₁ a)` and `(p₂ a).taylorComp (q₂ a)`
 is `O(f(a))` too.
 
-This lemma can be used, e.g., to show that the composition of two $C^{k+α}$ functions
-is a $C^{k+α}$ function. -/
+This lemma can be used, e.g., to show that the composition of two $`C^{k+α}` functions
+is a $`C^{k+α}` function. -/
 theorem taylorComp_sub_taylorComp_isBigO
     {α H : Type*} [NormedAddCommGroup H] {l : Filter α} {p₁ p₂ : α → FormalMultilinearSeries 𝕜 F G}
     {q₁ q₂ : α → FormalMultilinearSeries 𝕜 E F} {f : α → H} {n : ℕ}
@@ -951,7 +951,7 @@ Let `p₁`, `p₂`, `q₁`, `q₂` be four families of formal multilinear series
 depending on a parameter `a`.
 Suppose that the norms of `(p₁ · k)`, `(q₁ · k)`, and `(q₂ · k)` are bounded along a filter `l`
 for all `k ≤ n`.
-Also, suppose that $p₁(a, k) - p₂(a, k) = o(f(a))$, $q₁(a, k) - q₂(a, k) = o(f(a))$
+Also, suppose that `p₁(a, k) - p₂(a, k) = o(f(a))`, `q₁(a, k) - q₂(a, k) = o(f(a))`
 along `l` for all `k ≤ n`.
 Then the difference between `n`th terms of `(p₁ a).taylorComp (q₁ a)` and `(p₂ a).taylorComp (q₂ a)`
 is `o(f(a))` too.
@@ -1046,7 +1046,7 @@ private lemma faaDiBruno_aux2 {m : ℕ} (q : FormalMultilinearSeries 𝕜 F G)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- *Faa di Bruno* formula: If two functions `g` and `f` have Taylor series up to `n` given by
+/-- _Faa di Bruno_ formula: If two functions `g` and `f` have Taylor series up to `n` given by
 `q` and `p`, then `g ∘ f` also has a Taylor series, given by `q.taylorComp p`. -/
 theorem HasFTaylorSeriesUpToOn.comp {n : WithTop ℕ∞} {g : F → G} {f : E → F}
     (hg : HasFTaylorSeriesUpToOn n g q t) (hf : HasFTaylorSeriesUpToOn n f p s) (h : MapsTo f s t) :
@@ -1071,8 +1071,8 @@ theorem HasFTaylorSeriesUpToOn.comp {n : WithTop ℕ∞} {g : F → G} {f : E �
         (∑ i : Option (Fin c.length),
           ((q (f x)).compAlongOrderedFinpartition (p x) (c.extend i)).curryLeft) s x
       have cm : (c.length : WithTop ℕ∞) ≤ m := mod_cast OrderedFinpartition.length_le c
-      have cp i : (c.partSize i : WithTop ℕ∞) ≤ m := by
-        exact mod_cast OrderedFinpartition.partSize_le c i
+      have cp i : (c.partSize i : WithTop ℕ∞) ≤ m :=
+        mod_cast OrderedFinpartition.partSize_le c i
       have I i : HasFDerivWithinAt (fun x ↦ p x (c.partSize i))
           (p x (c.partSize i).succ).curryLeft s x :=
         hf.fderivWithin (c.partSize i) ((cp i).trans_lt hm) x hx
@@ -1106,6 +1106,6 @@ theorem HasFTaylorSeriesUpToOn.comp {n : WithTop ℕ∞} {g : F → G} {f : E �
     · have : (c.length : WithTop ℕ∞) ≤ m := mod_cast OrderedFinpartition.length_le c
       exact (hg.cont c.length (this.trans hm)).comp hf.continuousOn h
     · apply continuousOn_pi.2 (fun i ↦ ?_)
-      have : (c.partSize i : WithTop ℕ∞) ≤ m := by
-        exact mod_cast OrderedFinpartition.partSize_le c i
+      have : (c.partSize i : WithTop ℕ∞) ≤ m :=
+        mod_cast OrderedFinpartition.partSize_le c i
       exact hf.cont _ (this.trans hm)

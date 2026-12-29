@@ -20,6 +20,10 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 * `QuadraticForm.toDualProd : (Q.prod <| -Q) →qᵢ QuadraticForm.dualProd R M` a form-preserving map
   from `(Q.prod <| -Q)` to `QuadraticForm.dualProd R M`.
 
+## References
+
+* {cite "hyman1973"}[H. Bass, _Unitary algebraic K-theory_]
+* {cite "serre1965"}[J.-P. Serre, _Complex semisimple Lie algebras_]
 -/
 
 @[expose] public section
@@ -127,7 +131,8 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The isometry sending `(Q.prod <| -Q)` to `(QuadraticForm.dualProd R M)`.
 
 This is `σ` from Proposition 4.8, page 84 of
-[*Hermitian K-Theory and Geometric Applications*][hyman1973]; though we swap the order of the pairs.
+{cite "hyman1973"}[_Hermitian K-Theory and Geometric Applications_]; though we swap the order of the
+pairs.
 -/
 @[simps!]
 def toDualProd (Q : QuadraticForm R M) [Invertible (2 : R)] :
@@ -159,7 +164,7 @@ end QuadraticForm
 /-- Vectors which subtend obtuse angles with each other and all lie in the same half-space are
 linearly independent.
 
-This is [serre1965](Ch. V, §9, Lemma 4). -/
+This is {cite "serre1965"}[Serre 1987], Ch. V, §9, Lemma 4. -/
 lemma LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero {ι R M : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M]
     (B : LinearMap.BilinForm R M) (hB : B.toQuadraticMap.PosDef)

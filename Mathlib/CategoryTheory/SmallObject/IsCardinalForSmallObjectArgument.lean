@@ -52,8 +52,8 @@ the retracts of the transfinite compositions (of shape `κ.ord.ToType`) of
 pushouts of coproducts of morphisms in `I`.
 
 ## References
-- https://ncatlab.org/nlab/show/small+object+argument
 
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section
@@ -156,7 +156,7 @@ def propArrow : MorphismProperty (Arrow C) := fun _ _ f ↦
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -510,8 +510,7 @@ lemma llp_rlp_of_isCardinalForSmallObjectArgument' :
       r := Arrow.homMk (𝟙 _) (πObj I κ f) }
 
 omit κ in
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-  Cardinal.orderBotAleph0OrdToType in
+attribute [local instance] Cardinal.orderBotAleph0OrdToType in
 lemma llp_rlp_of_isCardinalForSmallObjectArgument_aleph0
     [I.IsCardinalForSmallObjectArgument Cardinal.aleph0.{w}] :
     I.rlp.llp = (transfiniteCompositionsOfShape (coproducts.{w} I).pushouts ℕ).retracts := by

@@ -21,7 +21,6 @@ Turing machine for evaluating these functions. This amounts to a constructive pr
 ## Main definitions
 
 * `PartrecToTM2.tr`: A TM2 Turing machine which can evaluate `code` programs
-
 -/
 
 @[expose] public section
@@ -123,6 +122,7 @@ prove that only finitely many labels are accessible.) The labels are:
 
 In addition to these basic states, we define some additional subroutines that are used in the
 above:
+
 * `push'`, `peek'`, `pop'` are special versions of the builtins that use the local store to supply
   inputs and outputs.
 * `unrev`: special case `move false rev main` to move everything from `rev` back to `main`. Used as
@@ -145,15 +145,12 @@ the state `init c v` steps to `halt v'` in finitely many steps if and only if
 `Code.eval c v = some v'`.
 -/
 
-
-
 namespace PartrecToTM2
 
 section
 
 open ToPartrec
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The alphabet for the stacks in the program. `bit0` and `bit1` are used to represent `ℕ` values
 as lists of binary digits, `cons` is used to separate `List ℕ` values, and `consₗ` is used to
 separate `List (List ℕ)` values. See the section documentation. -/
@@ -406,7 +403,8 @@ def trCont : Cont → Cont'
   | Cont.comp c k => Cont'.comp c (trCont k)
   | Cont.fix c k => Cont'.fix c (trCont k)
 
-/-- We use `PosNum` to define the translation of binary natural numbers. A natural number is
+/--
+We use `PosNum` to define the translation of binary natural numbers. A natural number is
 represented as a little-endian list of `bit0` and `bit1` elements:
 
 ```
@@ -416,13 +414,15 @@ represented as a little-endian list of `bit0` and `bit1` elements:
     4 = [bit0, bit0, bit1]
 ```
 
-In particular, this representation guarantees no trailing `bit0`'s at the end of the list. -/
+In particular, this representation guarantees no trailing `bit0`'s at the end of the list.
+-/
 def trPosNum : PosNum → List Γ'
   | PosNum.one => [Γ'.bit1]
   | PosNum.bit0 n => Γ'.bit0 :: trPosNum n
   | PosNum.bit1 n => Γ'.bit1 :: trPosNum n
 
-/-- We use `Num` to define the translation of binary natural numbers. Positive numbers are
+/--
+We use `Num` to define the translation of binary natural numbers. Positive numbers are
 translated using `trPosNum`, and `trNum 0 = []`. So there are never any trailing `bit0`'s in
 a translated `Num`.
 
@@ -450,7 +450,8 @@ theorem trNat_zero : trNat 0 = [] := by rw [trNat, Nat.cast_zero]; rfl
 theorem trNat_default : trNat default = [] :=
   trNat_zero
 
-/-- Lists are translated with a `cons` after each encoded number.
+/--
+Lists are translated with a `cons` after each encoded number.
 For example:
 
 ```
@@ -465,7 +466,8 @@ def trList : List ℕ → List Γ'
   | [] => []
   | n::ns => trNat n ++ Γ'.cons :: trList ns
 
-/-- Lists of lists are translated with a `consₗ` after each encoded list.
+/--
+Lists of lists are translated with a `consₗ` after each encoded list.
 For example:
 
 ```
@@ -727,7 +729,7 @@ theorem head_stack_ok {q s L₁ L₂ L₃} :
   · refine
       TransGen.trans
         (move_ok (by decide)
-          (splitAtPred_eq _ _ [] (some Γ'.consₗ) L₃ (by rintro _ ⟨⟩) ⟨rfl, rfl⟩))
+          (splitAtPred_eq _ _ [] (some Γ'.consₗ) L₃ (by rintro - ⟨⟩) ⟨rfl, rfl⟩))
         (TransGen.head rfl (TransGen.head rfl ?_))
     rw [tr]
     simp only [TM2.step, Option.mem_def, TM2.stepAux, ite_true, id_eq, trList, List.nil_append,
@@ -795,7 +797,7 @@ theorem pred_ok (q₁ q₂ s v) (c d : List Γ') : ∃ s',
     Reaches₁ (TM2.step tr) ⟨some (Λ'.pred q₁ q₂), s, K'.elim (trList v) [] c d⟩
       (v.headI.rec ⟨some q₁, s', K'.elim (trList v.tail) [] c d⟩ fun n _ =>
         ⟨some q₂, s', K'.elim (trList (n::v.tail)) [] c d⟩) := by
-  rcases v with (_ | ⟨_ | n, v⟩)
+  rcases v with (- | ⟨- | n, v⟩)
   · refine ⟨none, TransGen.single ?_⟩
     simp
   · refine ⟨some Γ'.cons, TransGen.single ?_⟩
@@ -831,7 +833,7 @@ theorem pred_ok (q₁ q₂ s v) (c d : List Γ') : ∃ s',
     rfl
   | bit0 m IH =>
     obtain ⟨a, l, e, h⟩ : ∃ a l, (trPosNum m = a::l) ∧ natEnd a = false := by
-      cases m <;> refine ⟨_, _, rfl, rfl⟩
+      cases m <;> exact ⟨_, _, rfl, rfl⟩
     refine ⟨Γ'.bit0 :: l₁, _, some a, rfl, TransGen.single ?_⟩
     simp [trPosNum, PosNum.succ, e, h, show some Γ'.bit1 ≠ some Γ'.bit0 by decide,
       show natEnd Γ'.bit1 = false from rfl, Option.getD, -natEnd]
@@ -843,8 +845,8 @@ theorem trNormal_respects (c k v s) :
         Reaches₁ (TM2.step tr)
           ⟨some (trNormal c (trCont k)), s, K'.elim (trList v) [] [] (trContStack k)⟩ b₂ := by
   induction c generalizing k v s with
-  | zero' => refine ⟨_, ⟨s, rfl⟩, TransGen.single ?_⟩; simp
-  | succ => refine ⟨_, ⟨none, rfl⟩, head_main_ok.trans succ_ok⟩
+  | zero' => exact ⟨_, ⟨s, rfl⟩, TransGen.single (by simp)⟩
+  | succ => exact ⟨_, ⟨none, rfl⟩, head_main_ok.trans succ_ok⟩
   | tail =>
     let o : Option Γ' := List.casesOn v none fun _ _ => some Γ'.cons
     refine ⟨_, ⟨o, rfl⟩, ?_⟩; convert! clear_ok _ using 2
@@ -953,7 +955,7 @@ theorem tr_eval (c v) : eval (TM2.step tr) (init c v) = halt <$> Code.eval c v :
     have := StateTransition.tr_eval (b₁ := Cfg.halt v') tr_respects h₁
     simp only [stepNormal_eval, Part.map_eq_map, Part.mem_map_iff, Cfg.halt.injEq,
       exists_eq_right] at this
-    obtain ⟨_, ⟨⟩, h⟩ := this hv
+    obtain ⟨-, ⟨⟩, h⟩ := this hv
     exact h
 
 /-- The set of machine states reachable via downward label jumps, discounting jumps via `ret`. -/
@@ -992,7 +994,7 @@ theorem trStmts₁_trans {q q'} : q' ∈ trStmts₁ q → trStmts₁ q' ⊆ trSt
     · exact Or.inr (Or.inr <| Or.inr <| q₂_ih h h')
 
 theorem trStmts₁_self (q) : q ∈ trStmts₁ q := by
-  induction q <;> · first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
+  induction q <;> first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
 
 /-- The (finite!) set of machine states visited during the course of evaluation of `c`,
 including the state `ret k` but not any states after that (that is, the states visited while

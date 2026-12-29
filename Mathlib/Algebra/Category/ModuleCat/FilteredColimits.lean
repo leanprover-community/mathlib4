@@ -19,11 +19,9 @@ In this file, we start with a ring `R`, a small filtered category `J` and a func
 (in `AddCommGrpCat`) carries the structure of an `R`-module, thereby showing that the forgetful
 functor `forget₂ (ModuleCat R) AddCommGrpCat` preserves filtered colimits. In particular, this
 implies that `forget (ModuleCat R)` preserves filtered colimits.
-
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -151,12 +149,10 @@ def coconeMorphism (j : J) : F.obj j ⟶ colimit F :=
 @[implicit_reducible]
 def colimitCocone : Cocone F where
   pt := colimit F
-  ι :=
-    { app := coconeMorphism F
-      naturality _ _ f := by
-        ext
-        simpa using! (Types.TypeMax.colimitCocone
-          (F ⋙ forget (ModuleCat R))).ι.naturality_apply f _ }
+  ι.app := coconeMorphism F
+  ι.naturality _ _ f := by
+    ext x
+    exact (Types.TypeMax.colimitCocone (F ⋙ forget (ModuleCat R))).ι.naturality_apply f x
 
 /-- Given a cocone `t` of `F`, the induced monoid linear map from the colimit to the cocone point.
 We already know that this is a morphism between additive groups. The only thing left to see is that

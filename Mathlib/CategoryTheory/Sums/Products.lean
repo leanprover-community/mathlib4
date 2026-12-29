@@ -15,7 +15,6 @@ This file records the universal property of sums of categories as an equivalence
 categories `Sum.functorEquiv : A ⊕ A' ⥤ B ≌ (A ⥤ B) × (A' ⥤ B)`, and characterizes its
 precompositions with the left and right inclusion as corresponding to the projections on
 the product side.
-
 -/
 
 @[expose] public section
@@ -193,7 +192,7 @@ def associativityFunctorEquivNaturalityFunctorIso :
       ext
       all_goals
         dsimp
-        simp only [Category.comp_id, Category.id_comp, NatTrans.naturality])
+        simp)
 
 end CompatibilityWithProductAssociator
 

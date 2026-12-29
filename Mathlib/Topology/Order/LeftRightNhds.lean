@@ -35,21 +35,22 @@ section OrderTopology
 variable [OrderTopology α]
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `a` within `(a, +∞)`;
-1. `s` is a neighborhood of `a` within `(a, b]`;
-2. `s` is a neighborhood of `a` within `(a, b)`;
-3. `s` includes `(a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `(a, u)` for some `u > a`.
+1. `s` is a neighborhood of `a` within `(a, +∞)`;
+2. `s` is a neighborhood of `a` within `(a, b]`;
+3. `s` is a neighborhood of `a` within `(a, b)`;
+4. `s` includes `(a, u)` for some `u ∈ (a, b]`;
+5. `s` includes `(a, u)` for some `u > a`.
 -/
 @[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
 
-0. `s` is a neighborhood of `b` within `(-∞, b)`
-1. `s` is a neighborhood of `b` within `[a, b)`
-2. `s` is a neighborhood of `b` within `(a, b)`
-3. `s` includes `(u, b)` for some `u ∈ [a, b)`
-4. `s` includes `(u, b)` for some `u < b` -/]
+1. `s` is a neighborhood of `b` within `(-∞, b)`
+2. `s` is a neighborhood of `b` within `[a, b)`
+3. `s` is a neighborhood of `b` within `(a, b)`
+4. `s` includes `(u, b)` for some `u ∈ [a, b)`
+5. `s` includes `(u, b)` for some `u < b` -/]
 theorem tfae_mem_nhdsGT {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[>] a,
       s ∈ 𝓝[Ioc a b] a,
@@ -189,6 +190,20 @@ alias countable_setOf_isolated_right_within := countable_setOfPred_isolated_righ
 @[deprecated (since := "2026-07-09")]
 alias countable_setOf_isolated_left_within := countable_setOfPred_isolated_left_within
 
+@[to_dual]
+theorem exists_countable_subset_mem_closure_inter_Ici [SecondCountableTopology α] (s : Set α) :
+    ∃ d ⊆ s, d.Countable ∧ ∀ x ∈ s, x ∈ closure (d ∩ Ici x) := by
+  obtain ⟨d, hdc, hd⟩ := exists_countable_dense s
+  refine ⟨(↑) '' d ∪ {x ∈ s | 𝓝[s ∩ Ioi x] x = ⊥}, by grind, ?_, fun x hxs ↦ ?_⟩
+  · exact (hdc.image _).union countable_setOfPred_isolated_right_within
+  refine mem_closure_iff.2 fun u hu hxu ↦ ?_
+  rcases (u ∩ (s ∩ Ioi x)).eq_empty_or_nonempty with h | ⟨y, hyu, hys, hyx⟩
+  · exact ⟨x, hxu, .inr ⟨hxs, empty_mem_iff_bot.1 <| h ▸ inter_mem
+      (mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hxu)) self_mem_nhdsWithin⟩, le_rfl⟩
+  · obtain ⟨z, hzd, hz⟩ := hd.exists_mem_open
+      ((hu.inter isOpen_Ioi).preimage continuous_subtypeVal) ⟨⟨y, hys⟩, hyu, hyx⟩
+    exact ⟨z, hz.1, .inl ⟨z, hzd, rfl⟩, hz.2.le⟩
+
 /-- A set is a neighborhood of `a` within `(a, +∞)` if and only if it contains an interval `(a, u]`
 with `a < u`. -/
 @[to_dual /-- A set is a neighborhood of `a` within `(-∞, a)` if and only if it contains an interval
@@ -204,21 +219,22 @@ theorem mem_nhdsGT_iff_exists_Ioc_subset [NoMaxOrder α] [DenselyOrdered α] {a 
     exact ⟨u, au, Subset.trans Ioo_subset_Ioc_self as⟩
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `a` within `[a, +∞)`;
-1. `s` is a neighborhood of `a` within `[a, b]`;
-2. `s` is a neighborhood of `a` within `[a, b)`;
-3. `s` includes `[a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `[a, u)` for some `u > a`.
+1. `s` is a neighborhood of `a` within `[a, +∞)`;
+2. `s` is a neighborhood of `a` within `[a, b]`;
+3. `s` is a neighborhood of `a` within `[a, b)`;
+4. `s` includes `[a, u)` for some `u ∈ (a, b]`;
+5. `s` includes `[a, u)` for some `u > a`.
 -/
 @[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
 
-0. `s` is a neighborhood of `b` within `(-∞, b]`
-1. `s` is a neighborhood of `b` within `[a, b]`
-2. `s` is a neighborhood of `b` within `(a, b]`
-3. `s` includes `(u, b]` for some `u ∈ [a, b)`
-4. `s` includes `(, b]` for some `u < b` -/]
+1. `s` is a neighborhood of `b` within `(-∞, b]`
+2. `s` is a neighborhood of `b` within `[a, b]`
+3. `s` is a neighborhood of `b` within `(a, b]`
+4. `s` includes `(u, b]` for some `u ∈ [a, b)`
+5. `s` includes `(u, b]` for some `u < b` -/]
 theorem tfae_mem_nhdsGE {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[≥] a,
       s ∈ 𝓝[Icc a b] a,
@@ -317,40 +333,52 @@ theorem eventually_mabs_div_lt (a : α) {ε : α} (hε : 1 < ε) : ∀ᶠ x in �
 
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `C` and `g` tends to `atTop` then `f * g` tends to `atTop`. -/
-@[to_additive add_atTop /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `C` and `g` tends to `atTop` then `f + g` tends to `atTop`. -/]
-theorem Filter.Tendsto.mul_atTop' {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atTop) :
+theorem Filter.Tendsto.mul_atTop {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atTop) :
     Tendsto (fun x => f x * g x) l atTop := by
   nontriviality α
   obtain ⟨C', hC'⟩ : ∃ C', C' < C := exists_lt C
   refine tendsto_atTop_mul_left_of_le' _ C' ?_ hg
   exact (hf.eventually (lt_mem_nhds hC')).mono fun x => le_of_lt
 
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.add_atTop]
+alias Filter.Tendsto.mul_atTop' := Filter.Tendsto.mul_atTop
+
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `C` and `g` tends to `atBot` then `f * g` tends to `atBot`. -/
-@[to_additive add_atBot /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `C` and `g` tends to `atBot` then `f + g` tends to `atBot`. -/]
-theorem Filter.Tendsto.mul_atBot' {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atBot) :
+theorem Filter.Tendsto.mul_atBot {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atBot) :
     Tendsto (fun x => f x * g x) l atBot :=
-  Filter.Tendsto.mul_atTop' (α := αᵒᵈ) hf hg
+  Filter.Tendsto.mul_atTop (α := αᵒᵈ) hf hg
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.add_atBot]
+alias Filter.Tendsto.mul_atBot' := Filter.Tendsto.mul_atBot
 
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `atTop` and `g` tends to `C` then `f * g` tends to `atTop`. -/
-@[to_additive atTop_add /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `atTop` and `g` tends to `C` then `f + g` tends to `atTop`. -/]
-theorem Filter.Tendsto.atTop_mul' {C : α} (hf : Tendsto f l atTop) (hg : Tendsto g l (𝓝 C)) :
+theorem Filter.Tendsto.atTop_mul {C : α} (hf : Tendsto f l atTop) (hg : Tendsto g l (𝓝 C)) :
     Tendsto (fun x => f x * g x) l atTop := by
   conv in _ * _ => rw [mul_comm]
-  exact hg.mul_atTop' hf
+  exact hg.mul_atTop hf
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.atTop_add]
+alias Filter.Tendsto.atTop_mul' := Filter.Tendsto.atTop_mul
 
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `atBot` and `g` tends to `C` then `f * g` tends to `atBot`. -/
-@[to_additive atBot_add /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `atBot` and `g` tends to `C` then `f + g` tends to `atBot`. -/]
-theorem Filter.Tendsto.atBot_mul' {C : α} (hf : Tendsto f l atBot) (hg : Tendsto g l (𝓝 C)) :
+theorem Filter.Tendsto.atBot_mul {C : α} (hf : Tendsto f l atBot) (hg : Tendsto g l (𝓝 C)) :
     Tendsto (fun x => f x * g x) l atBot := by
   conv in _ * _ => rw [mul_comm]
-  exact hg.mul_atBot' hf
+  exact hg.mul_atBot hf
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.atBot_add]
+alias Filter.Tendsto.atBot_mul' := Filter.Tendsto.atBot_mul
 
 @[to_additive]
 theorem nhds_basis_mabs_div_lt [NoMaxOrder α] (a : α) :

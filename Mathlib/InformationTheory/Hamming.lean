@@ -19,6 +19,7 @@ in coding theory, in which it is fundamental for defining the minimum distance o
 code.
 
 ## Main definitions
+
 * `hammingDist x y`: the Hamming distance between `x` and `y`, the number of entries which differ.
 * `hammingNorm x`: the Hamming norm of `x`, the number of non-zero entries.
 * `Hamming β`: a type synonym for `Π i, β i` with `dist` and `norm` provided by the above.
@@ -28,7 +29,6 @@ code.
 -/
 
 @[expose] public section
-
 
 section HammingDistNorm
 
@@ -264,7 +264,6 @@ instance (α) [Semiring α] (β : ι → Type*) [∀ i, AddCommMonoid (β i)] [�
 
 /-! API to/from the type synonym. -/
 
-
 /-- `Hamming.toHamming` is the identity function to the `Hamming` of a type. -/
 @[match_pattern]
 def toHamming : (∀ i, β i) ≃ Hamming β :=
@@ -383,9 +382,11 @@ instance : PseudoMetricSpace (Hamming β) where
     exact mod_cast hammingDist_le_card_fintype
 
 @[simp, push_cast]
-theorem nndist_eq_hammingDist (x y : Hamming β) :
-    nndist x y = hammingDist (ofHamming x) (ofHamming y) :=
+theorem nnDist_eq_hammingDist (x y : Hamming β) :
+    nnDist x y = hammingDist (ofHamming x) (ofHamming y) :=
   rfl
+
+@[deprecated (since := "2026-11-07")] alias nndist_eq_hammingDist := nnDist_eq_hammingDist
 
 instance : DiscreteTopology (Hamming β) := ⟨rfl⟩
 

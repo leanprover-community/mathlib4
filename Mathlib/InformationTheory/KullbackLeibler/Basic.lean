@@ -29,7 +29,7 @@ That lemma is our version of Gibbs' inequality ("the Kullback-Leibler divergence
 * `klDiv_eq_zero_iff` : the Kullback-Leibler divergence between two finite measures is zero if and
   only if the two measures are equal.
 
-## Implementation details
+## Implementation notes
 
 The Kullback-Leibler divergence on probability measures is `∫ x, llr μ ν x ∂μ` if `μ ≪ ν`
 (and the log-likelihood ratio is integrable) and `∞` otherwise.
@@ -38,7 +38,6 @@ The definition we use extends this to finite measures by introducing a correctio
 `∫ x, llr μ ν x ∂μ + ν.real univ - μ.real univ`, which is nonnegative for all finite
 measures `μ ≪ ν`. This also makes `klDiv μ ν` equal to an f-divergence: it equals the integral
 `∫ x, klFun (μ.rnDeriv ν x).toReal ∂ν`, in which `klFun x = x * log x + 1 - x`.
-
 -/
 
 public section
@@ -140,7 +139,7 @@ section Real
 
 variable [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
-/-- **Gibbs' inequality**: the Kullback-Leibler divergence is nonnegative.
+/-- *Gibbs' inequality*: the Kullback-Leibler divergence is nonnegative.
 Note that since `klDiv` takes value in `ℝ≥0∞` (defined when it is finite as `ENNReal.ofReal (...)`),
 it is nonnegative by definition. This lemma proves that the argument of `ENNReal.ofReal`
 is also nonnegative. -/
@@ -367,7 +366,7 @@ lemma mul_log_le_klDiv (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMeasur
 
 end Inequalities
 
-/-- **Converse Gibbs' inequality**: the Kullback-Leibler divergence between two finite measures is
+/-- *Converse Gibbs' inequality*: the Kullback-Leibler divergence between two finite measures is
 zero if and only if the two measures are equal. -/
 lemma klDiv_eq_zero_iff [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     klDiv μ ν = 0 ↔ μ = ν := by

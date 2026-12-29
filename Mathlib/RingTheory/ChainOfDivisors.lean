@@ -10,7 +10,6 @@ public import Mathlib.Order.Atoms
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
 /-!
-
 # Chains of divisors
 
 The results in this file show that in the monoid `Associates M` of a `UniqueFactorizationMonoid`
@@ -19,21 +18,21 @@ of length `n + 1`, meaning that we can find a strictly increasing bijection betw
 and the set of factors of `a`.
 
 ## Main results
-- `DivisorChain.exists_chain_of_prime_pow` : existence of a chain for prime powers.
-- `DivisorChain.is_prime_pow_of_has_chain` : elements that have a chain are prime powers.
-- `multiplicity_prime_eq_multiplicity_image_by_factor_orderIso` : if there is a
+
+* `DivisorChain.exists_chain_of_prime_pow` : existence of a chain for prime powers.
+* `DivisorChain.is_prime_pow_of_has_chain` : elements that have a chain are prime powers.
+* `multiplicity_prime_eq_multiplicity_image_by_factor_orderIso` : if there is a
   monotone bijection `d` between the set of factors of `a : Associates M` and the set of factors of
   `b : Associates N` then for any prime `p ∣ a`, `multiplicity p a = multiplicity (d p) b`.
-- `multiplicity_eq_multiplicity_factor_dvd_iso_of_mem_normalizedFactors` : if there is a bijection
+* `multiplicity_eq_multiplicity_factor_dvd_iso_of_mem_normalizedFactors` : if there is a bijection
   between the set of factors of `a : M` and `b : N` then for any prime `p ∣ a`,
   `multiplicity p a = multiplicity (d p) b`
 
-
 ## TODO
-- Create a structure for chains of divisors.
-- Simplify proof of `mem_normalizedFactors_factor_dvd_iso_of_mem_normalizedFactors` using
-  `mem_normalizedFactors_factor_order_iso_of_mem_normalizedFactors` or vice versa.
 
+* Create a structure for chains of divisors.
+* Simplify proof of `mem_normalizedFactors_factor_dvd_iso_of_mem_normalizedFactors` using
+  `mem_normalizedFactors_factor_order_iso_of_mem_normalizedFactors` or vice versa.
 -/
 
 @[expose] public section
@@ -51,7 +50,7 @@ theorem Associates.isAtom_iff {p : Associates M} (h₁ : p ≠ 0) : IsAtom p ↔
             rw [ha] at h
             apply isUnit_of_associated_mul (show Associated (p * b) p by conv_rhs => rw [h]) h₁)⟩,
     fun hp =>
-    ⟨by simpa only [Associates.isUnit_iff_eq_one, Associates.bot_eq_one] using! hp.1,
+    ⟨by simpa only [Associates.isUnit_iff_eq_one, Associates.bot_eq_one] using! hp.not_isUnit,
       fun b ⟨⟨a, hab⟩, hb⟩ =>
       (hp.isUnit_or_isUnit hab).casesOn
         (fun hb => show b = ⊥ by rwa [Associates.isUnit_iff_eq_one, ← Associates.bot_eq_one] at hb)
@@ -80,7 +79,7 @@ theorem exists_chain_of_prime_pow {p : Associates M} {n : ℕ} (hn : n ≠ 0) (h
     rw [associated_iff_eq] at hi
     exact ⟨⟨i, Nat.lt_succ_of_le i_le⟩, hi⟩
   · rintro ⟨i, rfl⟩
-    exact ⟨p ^ (n - i : ℕ), (pow_mul_pow_sub p (Nat.succ_le_succ_iff.mp i.2)).symm⟩
+    exact ⟨p ^ (n - i : ℕ), (pow_mul_pow_sub p (Nat.succ_le_succ_iff.mp i.isLt)).symm⟩
 
 theorem element_of_chain_not_isUnit_of_index_ne_zero {n : ℕ} {i : Fin (n + 1)} (i_pos : i ≠ 0)
     {c : Fin (n + 1) → Associates M} (h₁ : StrictMono c) : ¬IsUnit (c i) :=
@@ -152,7 +151,7 @@ theorem element_of_chain_eq_pow_second_of_chain {q r : Associates M} {n : ℕ} (
     have hi : normalizedFactors r = Multiset.replicate i (c 1) := by
       apply Multiset.eq_replicate_of_mem
       intro b hb
-      refine
+      exact
         eq_second_of_chain_of_prime_dvd hn h₁ (@fun r' => h₂) (prime_of_normalized_factor b hb) hr
           (dvd_of_mem_normalizedFactors hb)
     have H : r = c 1 ^ i := by
@@ -173,12 +172,12 @@ theorem element_of_chain_eq_pow_second_of_chain {q r : Associates M} {n : ℕ} (
       simp only [← Nat.succ_le_iff, Nat.succ_eq_add_one, ← this]
       apply card_subset_divisors_le_length_of_chain (@h₂) H'
     simp only [Finset.mem_image]
-    rintro r ⟨a, _, rfl⟩
+    rintro r ⟨a, -, rfl⟩
     refine dvd_trans ?_ hr
     use c 1 ^ (i - (a : ℕ))
     rw [pow_mul_pow_sub (c 1)]
     · exact H
-    · exact Nat.succ_le_succ_iff.mp a.2
+    · exact Nat.succ_le_succ_iff.mp a.isLt
 
 theorem eq_pow_second_of_chain_of_has_chain {q : Associates M} {n : ℕ} (hn : n ≠ 0)
     {c : Fin (n + 1) → Associates M} (h₁ : StrictMono c)
@@ -209,7 +208,7 @@ theorem isPrimePow_of_has_chain {q : Associates M} {n : ℕ} (hn : n ≠ 0)
     {c : Fin (n + 1) → Associates M} (h₁ : StrictMono c)
     (h₂ : ∀ {r : Associates M}, r ≤ q ↔ ∃ i, r = c i) (hq : q ≠ 0) : IsPrimePow q :=
   ⟨c 1, n, irreducible_iff_prime.mp (second_of_chain_is_irreducible hn h₁ (@h₂) hq),
-    zero_lt_iff.mpr hn, (eq_pow_second_of_chain_of_has_chain hn h₁ (@h₂) hq).symm⟩
+    hn.pos, (eq_pow_second_of_chain_of_has_chain hn h₁ (@h₂) hq).symm⟩
 
 end DivisorChain
 
@@ -221,7 +220,6 @@ theorem factor_orderIso_map_one_eq_bot [IsCancelMulZero N] {m : Associates M} {n
   let : OrderBot { l : Associates M // l ≤ m } := Subtype.orderBot bot_le
   let : OrderBot { l : Associates N // l ≤ n } := Subtype.orderBot bot_le
   simp only [← Associates.bot_eq_one, Subtype.mk_bot, bot_le, Subtype.coe_eq_bot_iff]
-  let : BotHomClass ({ l // l ≤ m } ≃o { l // l ≤ n }) _ _ := OrderIsoClass.toBotHomClass
   exact map_bot d
 
 set_option backward.isDefEq.respectTransparency false in
@@ -243,14 +241,14 @@ variable [UniqueFactorizationMonoid N] [UniqueFactorizationMonoid M]
 
 open DivisorChain
 
-
 set_option linter.overlappingInstances false
 
-set_option backward.isDefEq.respectTransparency false in
 theorem pow_image_of_prime_by_factor_orderIso_dvd
-    {m p : Associates M} {n : Associates N} (hn : n ≠ 0) (hp : p ∈ normalizedFactors m)
+    {m p : Associates M} {n : Associates N} (hp : p ∈ normalizedFactors m)
     (d : Set.Iic m ≃o Set.Iic n) {s : ℕ} (hs' : p ^ s ≤ m) :
     (d ⟨p, dvd_of_mem_normalizedFactors hp⟩ : Associates N) ^ s ≤ n := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp
   by_cases hs : s = 0
   · simp [← Associates.bot_eq_one, hs]
   suffices (d ⟨p, dvd_of_mem_normalizedFactors hp⟩ : Associates N) ^ s =
@@ -265,7 +263,7 @@ theorem pow_image_of_prime_by_factor_orderIso_dvd
     (@fun r => ⟨@fun hr => ?_, ?_⟩) ?_).symm
   · rw [c₂_def, c₂_def, Subtype.coe_lt_coe, d.lt_iff_lt, Subtype.mk_lt_mk, hc₁'.lt_iff_lt]
     exact h
-  · have : r ≤ n := hr.trans (d ⟨c₁ 1 ^ s, _⟩).2
+  · have : r ≤ n := hr.trans (d ⟨c₁ 1 ^ s, _⟩).property
     suffices d.symm ⟨r, this⟩ ≤ ⟨c₁ 1 ^ s, hs'⟩ by
       obtain ⟨i, hi⟩ := hc₁''.1 this
       use i
@@ -278,7 +276,6 @@ theorem pow_image_of_prime_by_factor_orderIso_dvd
     simpa [Subtype.mk_le_mk] using hc₁''.2 ⟨i, rfl⟩
   exact ne_zero_of_dvd_ne_zero hn (Subtype.prop (d ⟨c₁ 1 ^ s, _⟩))
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_prime_of_factor_orderIso {m p : Associates M} {n : Associates N} (hn : n ≠ 0)
     (hp : p ∈ normalizedFactors m) (d : Set.Iic m ≃o Set.Iic n) :
     Prime (d ⟨p, dvd_of_mem_normalizedFactors hp⟩ : Associates N) := by
@@ -292,8 +289,6 @@ theorem map_prime_of_factor_orderIso {m p : Associates M} {n : Associates N} (hn
   · have : b ≤ n := le_trans (le_of_lt hb) (d ⟨p, dvd_of_mem_normalizedFactors hp⟩).prop
     obtain ⟨x, hx⟩ := d.surjective ⟨b, this⟩
     rw [← Subtype.coe_mk (p := (· ≤ n)) b this, ← hx] at hb
-    let : OrderBot { l : Associates M // l ≤ m } := Subtype.orderBot bot_le
-    let : OrderBot { l : Associates N // l ≤ n } := Subtype.orderBot bot_le
     suffices x = ⊥ by
       rw [this, OrderIso.map_bot d] at hx
       refine (Subtype.mk_eq_bot_iff ?_ _).mp hx.symm
@@ -324,7 +319,7 @@ theorem emultiplicity_prime_le_emultiplicity_image_by_factor_orderIso {m p : Ass
   · simp [hm] at hp
   rw [FiniteMultiplicity.of_prime_left (prime_of_normalized_factor p hp) hm
     |>.emultiplicity_eq_multiplicity, ← pow_dvd_iff_le_emultiplicity]
-  apply pow_image_of_prime_by_factor_orderIso_dvd hn hp d (pow_multiplicity_dvd ..)
+  apply pow_image_of_prime_by_factor_orderIso_dvd hp d (pow_multiplicity_dvd ..)
 
 theorem emultiplicity_prime_eq_emultiplicity_image_by_factor_orderIso {m p : Associates M}
     {n : Associates N} (hn : n ≠ 0) (hp : p ∈ normalizedFactors m) (d : Set.Iic m ≃o Set.Iic n) :
@@ -334,7 +329,6 @@ theorem emultiplicity_prime_eq_emultiplicity_image_by_factor_orderIso {m p : Ass
       emultiplicity (↑(d.symm (d ⟨p, dvd_of_mem_normalizedFactors hp⟩))) m by
     rw [d.symm_apply_apply ⟨p, dvd_of_mem_normalizedFactors hp⟩, Subtype.coe_mk] at this
     exact this
-  let := Classical.decEq (Associates N)
   simpa only [Subtype.coe_eta] using
     emultiplicity_prime_le_emultiplicity_image_by_factor_orderIso
       (mem_normalizedFactors_factor_orderIso_of_mem_normalizedFactors hn hp d) d.symm
@@ -405,11 +399,10 @@ theorem mem_normalizedFactors_factor_dvd_iso_of_mem_normalizedFactors {m p : M} 
             exact mk_dvd_mk.mpr (dvd_of_mem_normalizedFactors hp)⟩) := by
     rw [mkFactorOrderIsoOfFactorDvdEquiv_apply_coe]
   rw [← Associates.prime_mk, this]
-  let := Classical.decEq (Associates M)
   refine map_prime_of_factor_orderIso (mk_ne_zero.mpr hn) ?_ _
   obtain ⟨q, hq, hq'⟩ :=
     exists_mem_normalizedFactors_of_dvd (mk_ne_zero.mpr hm)
-      (prime_mk.mpr (prime_of_normalized_factor p (by convert hp))).irreducible
+      (prime_mk.mpr (prime_of_normalized_factor p (hp))).irreducible
       (mk_le_mk_of_dvd (dvd_of_mem_normalizedFactors hp))
   simpa only [associated_iff_eq.mp hq', associatesEquivOfUniqueUnits_symm_apply] using hq
 

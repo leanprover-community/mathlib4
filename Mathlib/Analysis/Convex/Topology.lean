@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Convex.Strict
-public import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
 public import Mathlib.Topology.Algebra.Affine
+
+import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
 
 /-!
 # Topological properties of convex sets
@@ -47,7 +48,7 @@ end Real
 
 alias ⟨_, IsPreconnected.convex⟩ := Real.convex_iff_isPreconnected
 
-/-! ### Topological vector spaces -/
+/-! ## Topological vector spaces -/
 section TopologicalSpace
 
 variable [Ring 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [DenselyOrdered 𝕜]
@@ -141,7 +142,7 @@ theorem Convex.combo_self_interior_mem_interior {s : Set E} (hs : Convex 𝕜 s)
 
 theorem Convex.openSegment_interior_closure_subset_interior {s : Set E} (hs : Convex 𝕜 s) {x y : E}
     (hx : x ∈ interior s) (hy : y ∈ closure s) : openSegment 𝕜 x y ⊆ interior s := by
-  rintro _ ⟨a, b, ha, hb, hab, rfl⟩
+  rintro - ⟨a, b, ha, hb, hab, rfl⟩
   exact hs.combo_interior_closure_mem_interior hx hy ha hb.le hab
 
 omit [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E] in
@@ -156,7 +157,7 @@ theorem Convex.openSegment_image_interior_closure_preimage_subset {F : Type*}
     [ContinuousConstSMul 𝕜 F] {A : F →ᵃ[𝕜] E} {s} (hs : Convex 𝕜 s)
     {x y} (hx : x ∈ interior (A ⁻¹' s)) (hy : y ∈ closure (A ⁻¹' s)) :
     openSegment 𝕜 (A x) (A y) ⊆ A '' interior (A ⁻¹' s) := by
-  rintro _ ⟨a, b, ha, hb, hab, rfl⟩
+  rintro - ⟨a, b, ha, hb, hab, rfl⟩
   refine ⟨AffineMap.lineMap x y b, ?_, ?_⟩
   · apply (hs.affine_preimage A).openSegment_interior_closure_subset_interior hx hy
     refine ⟨a, b, ha, hb, hab, ?_⟩
@@ -169,7 +170,7 @@ theorem Convex.openSegment_interior_self_subset_interior {s : Set E} (hs : Conve
 
 theorem Convex.openSegment_closure_interior_subset_interior {s : Set E} (hs : Convex 𝕜 s) {x y : E}
     (hx : x ∈ closure s) (hy : y ∈ interior s) : openSegment 𝕜 x y ⊆ interior s := by
-  rintro _ ⟨a, b, ha, hb, hab, rfl⟩
+  rintro - ⟨a, b, ha, hb, hab, rfl⟩
   exact hs.combo_closure_interior_mem_interior hx hy ha.le hb hab
 
 theorem Convex.openSegment_self_interior_subset_interior {s : Set E} (hs : Convex 𝕜 s) {x y : E}
@@ -264,7 +265,7 @@ protected theorem Convex.strictConvex {s : Set E} (hs : Convex 𝕜 s)
     StrictConvex 𝕜 s := by
   refine hs.strictConvex' <| h.imp_on fun x hx y hy _ => ?_
   simp only [segment_eq_image_lineMap, ← self_sdiff_frontier]
-  rintro ⟨_, ⟨⟨c, hc, rfl⟩, hcs⟩⟩
+  rintro ⟨-, ⟨⟨c, hc, rfl⟩, hcs⟩⟩
   refine ⟨c, hs.segment_subset hx.1 hy.1 ?_, hcs⟩
   exact lineMap_mem_segment 𝕜 x y hc
 
@@ -383,10 +384,12 @@ variable [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddG
 
 open AffineMap
 
-/-- If we dilate the interior of a convex set about a point in its interior by a scale `t > 1`,
+/--
+If we dilate the interior of a convex set about a point in its interior by a scale `t > 1`,
 the result includes the closure of the original set.
 
-TODO Generalise this from convex sets to sets that are balanced / star-shaped about `x`. -/
+TODO Generalise this from convex sets to sets that are balanced / star-shaped about `x`.
+-/
 theorem Convex.closure_subset_image_homothety_interior_of_one_lt {s : Set E} (hs : Convex ℝ s)
     {x : E} (hx : x ∈ interior s) (t : ℝ) (ht : 1 < t) :
     closure s ⊆ homothety x t '' interior s := by
@@ -399,20 +402,24 @@ theorem Convex.closure_subset_image_homothety_interior_of_one_lt {s : Set E} (hs
     image_image, homothety_eq_lineMap]
   exact mem_image_of_mem _ ht
 
-/-- If we dilate a convex set about a point in its interior by a scale `t > 1`, the interior of
+/--
+If we dilate a convex set about a point in its interior by a scale `t > 1`, the interior of
 the result includes the closure of the original set.
 
-TODO Generalise this from convex sets to sets that are balanced / star-shaped about `x`. -/
+TODO Generalise this from convex sets to sets that are balanced / star-shaped about `x`.
+-/
 theorem Convex.closure_subset_interior_image_homothety_of_one_lt {s : Set E} (hs : Convex ℝ s)
     {x : E} (hx : x ∈ interior s) (t : ℝ) (ht : 1 < t) :
     closure s ⊆ interior (homothety x t '' s) :=
   (hs.closure_subset_image_homothety_interior_of_one_lt hx t ht).trans <|
     (homothety_isOpenMap x t (one_pos.trans ht).ne').image_interior_subset _
 
-/-- If we dilate a convex set about a point in its interior by a scale `t > 1`, the interior of
+/--
+If we dilate a convex set about a point in its interior by a scale `t > 1`, the interior of
 the result includes the closure of the original set.
 
-TODO Generalise this from convex sets to sets that are balanced / star-shaped about `x`. -/
+TODO Generalise this from convex sets to sets that are balanced / star-shaped about `x`.
+-/
 theorem Convex.subset_interior_image_homothety_of_one_lt {s : Set E} (hs : Convex ℝ s) {x : E}
     (hx : x ∈ interior s) (t : ℝ) (ht : 1 < t) : s ⊆ interior (homothety x t '' s) :=
   subset_closure.trans <| hs.closure_subset_interior_image_homothety_of_one_lt hx t ht

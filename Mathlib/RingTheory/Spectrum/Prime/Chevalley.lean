@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.ChevalleyComplexity
 
 import Mathlib.RingTheory.FiniteStability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chevalley's theorem
 
@@ -37,7 +34,7 @@ lemma isConstructible_comap_C
   rw [hT]
   exact T.isConstructible_toSet
 
-/-- **Chevalley's theorem**: If `f` is of finite presentation,
+/-- *Chevalley's theorem*: If `f` is of finite presentation,
 then the image of a constructible set under `Spec(f)` is constructible. -/
 lemma isConstructible_comap_image
     {f : R →+* S} (hf : f.FinitePresentation)
@@ -64,9 +61,9 @@ lemma isOpenMap_comap_of_hasGoingDown_of_finitePresentation
     [Algebra R S] [Algebra.HasGoingDown R S] [Algebra.FinitePresentation R S] :
     IsOpenMap (comap (algebraMap R S)) := by
   rw [isBasis_basic_opens.isOpenMap_iff]
-  rintro _ ⟨_, ⟨f, rfl⟩, rfl⟩
+  rintro - ⟨-, ⟨f, rfl⟩, rfl⟩
   exact isOpen_of_stableUnderGeneralization_of_isConstructible
-    ((basicOpen f).2.stableUnderGeneralization.image
+    ((basicOpen f).is_open'.stableUnderGeneralization.image
       (Algebra.HasGoingDown.iff_generalizingMap_primeSpectrumComap.mp ‹_›))
     (isConstructible_comap_image (RingHom.finitePresentation_algebraMap.mpr ‹_›)
       isConstructible_basicOpen)

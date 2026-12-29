@@ -16,12 +16,12 @@ subsets form an open basis. Prime spectra of commutative semirings are spectral 
 
 ## Main Results
 
-- `SpectralSpace` : Predicate for a topological space to be spectral.
-- `Topology.IsOpenEmbedding.spectralSpace` : a compact open subspace of a spectral space is spectral
+* `SpectralSpace` : Predicate for a topological space to be spectral.
+* `Topology.IsOpenEmbedding.spectralSpace` : a compact open subspace of a spectral space is spectral
 
 ## References
 
-See [stacks-project], tag 08YF for details.
+* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_], tag 08YF
 -/
 
 public section
@@ -34,7 +34,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 A topological space is spectral if it is T0, compact, sober, quasi-separated, and its compact open
 subsets form an open basis.
 -/
-@[stacks 08YG]
+@[stacks 08YG, pibase topology P000075]
 class SpectralSpace (X : Type*) [TopologicalSpace X] : Prop extends
   T0Space X, CompactSpace X, QuasiSober X, QuasiSeparatedSpace X, PrespectralSpace X
 

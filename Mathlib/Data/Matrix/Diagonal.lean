@@ -5,11 +5,7 @@ Authors: Ellen Arlt, Blair Shi, Sean Leather, Mario Carneiro, Johan Commelin, Lu
 -/
 module
 
-public import Mathlib.Data.Int.Cast.Basic
-public import Mathlib.Data.Int.Cast.Pi
-public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.Logic.Embedding.Basic
 
 /-!
 # Diagonal matrices
@@ -42,6 +38,7 @@ variable [DecidableEq n]
 if `i ≠ j`.
 
 This is available in bundled forms as:
+
 * `Matrix.diagonalAddMonoidHom`
 * `Matrix.diagonalLinearMap`
 * `Matrix.diagonalRingHom`
@@ -253,7 +250,7 @@ protected theorem map_one [Zero β] [One β] (f : α → β) (h₀ : f 0 = 0) (h
   split_ifs <;> simp [h₀, h₁]
 
 theorem one_eq_pi_single {i j} : (1 : Matrix n n α) i j = Pi.single (M := fun _ => α) i 1 j := by
-  simp only [Matrix.one_apply, Pi.single_apply, eq_comm]
+  simp [Matrix.one_apply, Pi.single_apply, eq_comm]
 
 end One
 
@@ -288,6 +285,7 @@ section Diag
 /-- The diagonal of a square matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.diagAddMonoidHom`
 * `Matrix.diagLinearMap`
 -/
@@ -415,7 +413,6 @@ theorem diag_submatrix (A : Matrix m m α) (e : l → m) : diag (A.submatrix e e
 
 /-! `simp` lemmas for `Matrix.submatrix`s interaction with `Matrix.diagonal`, `1`, and `Matrix.mul`
 for when the mappings are bundled. -/
-
 
 @[simp]
 theorem submatrix_diagonal_embedding [Zero α] [DecidableEq m] [DecidableEq l] (d : m → α)

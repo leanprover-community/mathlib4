@@ -15,7 +15,6 @@ import Mathlib.Algebra.Module.CharacterModule
 If `F : J ⥤ AddCommGrpCat.{w}` is a functor, we show that `F` admits a colimit if and only
 if `Colimits.Quot F` (the quotient of the direct sum of the commutative groups `F.obj j`
 by the relations given by the morphisms in the diagram) is `w`-small.
-
 -/
 
 public section
@@ -38,7 +37,7 @@ cocone of `F`.
 -/
 lemma isColimit_iff_bijective_desc [DecidableEq J] :
      Nonempty (IsColimit c) ↔ Function.Bijective (Quot.desc F c) := by
-  refine ⟨fun ⟨hc⟩ => ?_, fun h ↦ Nonempty.intro (isColimit_of_bijective_desc F c h)⟩
+  refine ⟨fun ⟨hc⟩ => ?_, fun h ↦ Nonempty.intro (isColimitOfBijectiveDesc F c h)⟩
   change Function.Bijective (Quot.desc F c).toIntLinearMap
   rw [← CharacterModule.dual_bijective_iff_bijective]
   refine ⟨fun χ ψ eq ↦ ?_, fun χ ↦ ?_⟩

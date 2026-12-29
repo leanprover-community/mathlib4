@@ -31,9 +31,8 @@ fraction obtained by an explicit transformation of its coefficient stream.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Euler%27s_continued_fraction_formula
-* [Wall, H.S., *Analytic Theory of Continued Fractions*][wall2018analytic]
-
+* {url}`https://en.wikipedia.org/wiki/Euler%27s_continued_fraction_formula`
+* {cite "wall2018analytic"}[H. S. Wall, _Analytic Theory of Continued Fractions_]
 -/
 
 public section
@@ -44,14 +43,14 @@ variable {K : Type*} [Field K]
 
 variable {n : ℕ} {h : K} {ρ : Stream'.Seq K} {g : GenContFract K}
 
-/-- An *Euler continued fraction* is a generalized continued fraction of the form
-$$
+/-- An _Euler continued fraction_ is a generalized continued fraction of the form
+$$`
   h + \cfrac{\rho_0}
             {1 - \cfrac{\rho_1}
                        {1 + \rho_1 - \cfrac{\rho_2}
                                            {1 + \rho_2 - \cfrac{\rho_3}
                                                                {1 + \rho_3 - \dots}}}}
-$$ -/
+` -/
 def IsEuler (g : GenContFract K) : Prop :=
   ∀ (n : ℕ) (aₙ bₙ : K), g.s.get? n = some ⟨aₙ, bₙ⟩ -> if n = 0 then bₙ = 1 else aₙ + bₙ = 1
 
@@ -87,17 +86,19 @@ theorem exists_euler_s_of_not_terminatedAt_succ
 @[simp]
 theorem isEuler_euler : IsEuler (euler h ρ) := by
   intro n a b hn
-  rcases n with _ | n'
+  rcases n with - | n'
   · simp [euler] at hn; simp [hn]
   · replace hn : ∃ ρₙ, ρ.get? (n' + 1) = some ρₙ ∧ -ρₙ = a ∧ 1 + ρₙ = b := by simp_all [euler]
-    obtain ⟨ρ, _, rfl, rfl⟩ := hn
+    obtain ⟨ρ, -, rfl, rfl⟩ := hn
     simp
 
-/-- This lemma shows that `IsEuler g` means that `g` is an Euler continued fraction in the sense
+/--
+This lemma shows that `IsEuler g` means that `g` is an Euler continued fraction in the sense
 that there exists coefficients `ρ` such that `g = euler g.h ρ`.
 
 It is not derived from `IsEuler.toEuler` because that lemma depends on `dens_eq_one`,
-which itself requires this lemma to extract the coefficients. -/
+which itself requires this lemma to extract the coefficients.
+-/
 private theorem IsEuler.exists_euler (h : g.IsEuler) : ∃ ρ, euler g.h ρ = g := by
   simp only [eq_comm]
   use g.s.enum.map fun (n, ⟨a, b⟩) => n.casesOn a fun _ => -a
@@ -132,11 +133,11 @@ theorem terminatedAt_toEuler : g.toEuler.TerminatedAt n ↔ g.TerminatedAt n := 
 
 theorem euler_s_zero : (euler h ρ).s.get? 0 = (ρ.get? 0).map fun ρ => ⟨ρ, 1⟩ := by
   simp only [euler, map_get?, get?_enum]
-  rcases ρ.get? 0 with _ | _ <;> simp
+  rcases ρ.get? 0 with - | - <;> simp
 
 theorem euler_s_succ : (euler h ρ).s.get? (n + 1) = (ρ.get? (n + 1)).map fun ρ => ⟨-ρ, 1 + ρ⟩ := by
   simp only [euler, map_get?, get?_enum]
-  rcases ρ.get? (n + 1) with _ | _ <;> simp
+  rcases ρ.get? (n + 1) with - | - <;> simp
 
 theorem toEuler_s_zero : (toEuler g).s.get? 0 = (g.s.get? 0).map fun ⟨a, b⟩ => ⟨a / b, 1⟩ := by
   simp [toEuler, euler_s_zero]
@@ -162,22 +163,22 @@ theorem toEuler_h : g.toEuler.h = g.h := by rfl
 @[simp]
 theorem partNum_euler_zero : (euler h ρ).partNums.get? 0 = ρ.get? 0 := by
   rw [partNums, @Stream'.Seq.map_get?, euler_s_zero]
-  rcases ρ.get? 0 with _ | _ <;> simp
+  rcases ρ.get? 0 with - | - <;> simp
 
 @[simp]
 theorem partDen_euler_zero : (euler h ρ).partDens.get? 0 = (ρ.get? 0).map (fun _ => 1) := by
   rw [partDens, @Stream'.Seq.map_get?, euler_s_zero]
-  rcases ρ.get? 0 with _ | _ <;> simp
+  rcases ρ.get? 0 with - | - <;> simp
 
 @[simp]
 theorem partNum_euler_succ : (euler h ρ).partNums.get? (n + 1) = (ρ.get? (n + 1)).map (- ·) := by
   rw [partNums, @Stream'.Seq.map_get?, euler_s_succ]
-  rcases ρ.get? (n + 1) with _ | _ <;> simp
+  rcases ρ.get? (n + 1) with - | - <;> simp
 
 @[simp]
 theorem partDen_euler_succ : (euler h ρ).partDens.get? (n + 1) = (ρ.get? (n + 1)).map (1 + ·) := by
   rw [partDens, @Stream'.Seq.map_get?, euler_s_succ]
-  rcases ρ.get? (n + 1) with _ | _ <;> simp
+  rcases ρ.get? (n + 1) with - | - <;> simp
 
 private theorem dens_euler_one : (euler h ρ).dens 1 = 1 :=
   Decidable.em ((euler h ρ).TerminatedAt 0) |>.elim
@@ -210,28 +211,29 @@ private theorem nums_euler_aux : (euler h ρ).nums (n + 1) - (euler h ρ).nums n
   rw [← neg_sub, det, Finset.prod_range_succ', Finset.prod_range_succ']
   simp only [partNum_euler_succ, partNum_euler_zero, mul_neg, neg_neg]
   congr; ext n'
-  rcases ρ.get? (n' + 1) with _ | _ <;> simp
+  rcases ρ.get? (n' + 1) with - | - <;> simp
 
 /-- The numerators of an Euler continued fraction are given by the formula
-$$
+$$`
   A_n = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j
-$$ -/
+` -/
 theorem nums_euler :
     (euler h ρ).nums n =
       h + ∑ i ∈ Finset.range n, ∏ j ∈ Finset.range (i + 1), (ρ.get? j).getD 0 := by
   simp only [← nums_euler_aux (h := h)]
   erw [Finset.sum_range_sub, zeroth_num_eq_h, euler_h, add_sub_cancel]
 
-/-- **Euler's continued fraction formula**: the convergents of an Euler continued fraction
+/-- *Euler's continued fraction formula*: the convergents of an Euler continued fraction
 are given by the formula
-$$
+$$`
   \dfrac{A_n}{B_n} = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j
-$$
+`
 for example:
-- `A₀ / B₀ = h`
-- `A₁ / B₁ = h + ρ₀`
-- `A₂ / B₂ = h + ρ₀ + ρ₀ * ρ₁`
-- `Aₙ / Bₙ = h + ρ₀ + ρ₀ * ρ₁ + ρ₀ * ρ₁ * ρ₂ + ... + ρ₀ * ρ₁ * ρ₂ * ... * ρₙ₋₁` -/
+
+* `A₀ / B₀ = h`
+* `A₁ / B₁ = h + ρ₀`
+* `A₂ / B₂ = h + ρ₀ + ρ₀ * ρ₁`
+* `Aₙ / Bₙ = h + ρ₀ + ρ₀ * ρ₁ + ρ₀ * ρ₁ * ρ₂ + ... + ρ₀ * ρ₁ * ρ₂ * ... * ρₙ₋₁` -/
 @[wikidata Q5361532]
 theorem convs_euler :
     (euler h ρ).convs n =
@@ -248,7 +250,7 @@ protected theorem IsEuler.toEuler (hg : g.IsEuler) : g.toEuler = g := by
   match n with
   | 0 =>
     rw [toEuler_s_zero, euler]
-    rcases hρ₀ : ρ.get? 0 with _ | _ <;> simp [hρ₀]
+    rcases hρ₀ : ρ.get? 0 with - | _ <;> simp [hρ₀]
   | n' + 1 =>
     rcases Decidable.em <| ρ.TerminatedAt (n' + 1) with hρₙ | hρₙ
     · rw [← terminatedAt_euler (h := g.h)] at hρₙ

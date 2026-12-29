@@ -8,6 +8,9 @@ import Mathlib.Tactic.Contrapose
 -- This import line is longer than a 100 characters, and used to trigger the longLine linter.
 import all MathlibTest.AModuleWithAVeryLongModuleNameToTestTheLineLengthLinterXXXXXXXXXXXXXXXXXXXXXXXX
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for all the style syntax linters
 -/
@@ -15,6 +18,8 @@ import all MathlibTest.AModuleWithAVeryLongModuleNameToTestTheLineLengthLinterXX
 /-! Tests for the `setOption` linter -/
 section setOption
 set_option linter.style.setOption true
+-- These tests intentionally include `set_option ... in section`.
+set_option linter.style.inSection false
 
 -- All types of options are supported: Boolean, numeric and string-valued.
 -- On the top level, i.e. as commands.
@@ -201,15 +206,15 @@ set_option allowUnsafeReducibility true in
 attribute [instance_reducible] Int.add
 
 /--
-warning: Please, use '·' (typed as `\.`) instead of '.' as 'cdot'.
+warning: Please, use `·` (typed as `\.`) instead of `.` as `cdot`.
 
 Note: This linter can be disabled with `set_option linter.style.cdot false`
 ---
-warning: Please, use '·' (typed as `\.`) instead of '.' as 'cdot'.
+warning: Please, use `·` (typed as `\.`) instead of `.` as `cdot`.
 
 Note: This linter can be disabled with `set_option linter.style.cdot false`
 ---
-warning: Please, use '·' (typed as `\.`) instead of '.' as 'cdot'.
+warning: Please, use `·` (typed as `\.`) instead of `.` as `cdot`.
 
 Note: This linter can be disabled with `set_option linter.style.cdot false`
 -/
@@ -221,7 +226,7 @@ instance : Inhabited Nat where
         . exact 0
 
 /--
-warning: Please, use '·' (typed as `\.`) instead of '.' as 'cdot'.
+warning: Please, use `·` (typed as `\.`) instead of `.` as `cdot`.
 
 Note: This linter can be disabled with `set_option linter.style.cdot false`
 -/
@@ -229,7 +234,7 @@ Note: This linter can be disabled with `set_option linter.style.cdot false`
 example : Add Nat where add := (. + ·)
 
 /--
-warning: Please, use '·' (typed as `\.`) instead of '.' as 'cdot'.
+warning: Please, use `·` (typed as `\.`) instead of `.` as `cdot`.
 
 Note: This linter can be disabled with `set_option linter.style.cdot false`
 -/
@@ -237,15 +242,15 @@ Note: This linter can be disabled with `set_option linter.style.cdot false`
 example : Add Nat where add := (. + ·)
 
 /--
-warning: Please, use '·' (typed as `\.`) instead of '.' as 'cdot'.
-
-Note: This linter can be disabled with `set_option linter.style.cdot false`
----
 warning: This central dot `·` is isolated; please merge it with the next line.
 
 Note: This linter can be disabled with `set_option linter.style.cdot false`
 ---
 warning: This central dot `·` is isolated; please merge it with the next line.
+
+Note: This linter can be disabled with `set_option linter.style.cdot false`
+---
+warning: Please, use `·` (typed as `\.`) instead of `.` as `cdot`.
 
 Note: This linter can be disabled with `set_option linter.style.cdot false`
 -/
@@ -274,11 +279,11 @@ end cdotLinter
 set_option linter.style.dollarSyntax true
 
 /--
-warning: Please use '<|' instead of '$' for the pipe operator.
+warning: Please use `<|` instead of `$` for the pipe operator.
 
 Note: This linter can be disabled with `set_option linter.style.dollarSyntax false`
 ---
-warning: Please use '<|' instead of '$' for the pipe operator.
+warning: Please use `<|` instead of `$` for the pipe operator.
 
 Note: This linter can be disabled with `set_option linter.style.dollarSyntax false`
 -/
@@ -286,17 +291,17 @@ Note: This linter can be disabled with `set_option linter.style.dollarSyntax fal
 @[reducible]
 def test (f g : Nat → Nat) : Inhabited Nat where
   default := by
-    · have := 0
-      · have : Nat := f $ g $ 0
-        · exact 0
+    have := 0
+    have : Nat := f $ g $ 0
+    exact 0
 
 section lambdaSyntaxLinter
 
 set_option linter.style.lambdaSyntax true
 
 /--
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 -/
@@ -304,8 +309,8 @@ Note: This linter can be disabled with `set_option linter.style.lambdaSyntax fal
 example : ℕ → ℕ := λ _ ↦ 0
 
 /--
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 -/
@@ -317,8 +322,8 @@ def foo : Bool := by
 example : ℕ → ℕ := fun n ↦ n - 1
 
 /--
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 -/
@@ -328,18 +333,18 @@ example : ℕ → ℕ := by exact λ n ↦ 3 * n + 1
 /--
 warning: declaration uses `sorry`
 ---
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 ---
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 ---
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 -/
@@ -351,18 +356,18 @@ example : ℕ → ℕ → ℕ → ℕ := by
   exact λ _a ↦ fun _b ↦ λ _c ↦ 0
 
 /--
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 ---
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 ---
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 -/
@@ -372,9 +377,8 @@ example : True := by
     refine ⟨by trivial, by
       let _f := λ n : ℕ ↦ 0;
       have : ℕ := by
-        · -- comment
-          · have := λ k : ℕ ↦ -5
-            · exact 0
+        have := λ k : ℕ ↦ -5
+        exact 0
       refine ⟨by trivial, have := λ k : ℕ ↦ -5; by simp⟩
       ⟩
   trivial
@@ -383,8 +387,8 @@ example : True := by
 -- the inner set_option is ignore (in either direction).
 -- As this seems unlikely to occur by accident and its use is dubious, we don't worry about this.
 /--
-warning: Please use 'fun' and not 'λ' to define anonymous functions.
-The 'λ' syntax is deprecated in mathlib4.
+warning: Please use `fun` and not `λ` to define anonymous functions.
+The `λ` syntax is deprecated in mathlib4.
 
 Note: This linter can be disabled with `set_option linter.style.lambdaSyntax false`
 -/
@@ -470,6 +474,10 @@ open Mathlib.Linter.Style.nameCheck
 #guard isBadNameWithUnderscore `Nat.foo_bar2 == true
 #guard isBadNameWithUnderscore `Nat.fooBar_2 == false
 #guard isBadNameWithUnderscore `Nat.foo_bar_2 == false
+-- Instance names generated by `mkInstanceNameOfType` carry the `_mathlib` project suffix,
+-- and the auxiliary definitions below them keep it in a non-final component.
+#guard isBadNameWithUnderscore `Mathlib.instToExprULiftOfToLevel_mathlib == false
+#guard isBadNameWithUnderscore `Mathlib.instToExprULiftOfToLevel_mathlib.toExpr == false
 #guard isBadNameWithUnderscore `LibraryNote.coercion_into_rings == false
 
 end
