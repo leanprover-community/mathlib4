@@ -93,8 +93,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 along `Spec S → Spec R`. -/
 @[stacks 00HW "(2)"]
 lemma iff_specializingMap_primeSpectrumComap :
-    Algebra.HasGoingUp R S ↔
-      SpecializingMap (PrimeSpectrum.comap (algebraMap R S)) := by
+    Algebra.HasGoingUp R S ↔ SpecializingMap (PrimeSpectrum.comap (algebraMap R S)) := by
   refine ⟨fun h P q hq ↦ ?_, fun h ↦ ⟨fun {q} hq P hP hlt ↦ ?_⟩⟩
   · rw [flip, ← PrimeSpectrum.le_iff_specializes] at hq
     obtain ⟨Q, hle, hQ, h⟩ := P.asIdeal.exists_ideal_ge_liesOver_of_le (q := q.asIdeal)
