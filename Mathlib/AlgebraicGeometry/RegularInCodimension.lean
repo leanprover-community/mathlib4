@@ -6,6 +6,7 @@ Authors: Raphael Douglas Giles
 module
 
 public import Mathlib.AlgebraicGeometry.Properties
+public import Mathlib.CategoryTheory.ObjectProperty.SiteLocal
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 
@@ -35,6 +36,9 @@ assumption on `IsRegularInCodimensionLE.isDiscreteValuationRing_stalk` becomes r
 be removed, so that the result applies to every scheme satisfying `(R₁)` rather than only to
 integral ones.
 
+Add the relevant notion for rings and show the statement that this notion corresponds to this
+definition.
+
 ## References
 
 * [Alexander Grothendieck, *Éléments de géométrie algébrique IV, Seconde partie*,
@@ -45,7 +49,7 @@ integral ones.
 
 universe u
 
-open Order
+open Order CategoryTheory
 
 namespace AlgebraicGeometry.Scheme
 
@@ -104,5 +108,25 @@ lemma IsRegularInCodimensionLE.isDiscreteValuationRing_stalk [IsRegularInCodimen
   have := (IsRegularLocalRing.iff_finrank_cotangentSpace (X.presheaf.stalk x)).mp hreg
   rw [hdim] at this
   exact_mod_cast this
+
+lemma IsRegularInCodimensionLE.of_isOpenImmersion {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
+    [IsRegularInCodimensionLE n X] : IsRegularInCodimensionLE n Y where
+  isRegularLocalRing_stalk_of_coheight_le y hy :=
+    have := isRegularLocalRing_stalk_of_coheight_le (n := n) (f y)
+      (by rwa [coheight_eq_of_isOpenImmersion f])
+    .of_ringEquiv (asIso (f.stalkMap y)).commRingCatIsoToRingEquiv
+
+instance : ObjectProperty.IsLocal (IsRegularInCodimensionLE n) Scheme.zariskiPrecoverage where
+  of_iso e _ := .of_isOpenImmersion e.inv
+  component hR _ f hf _ :=
+    have : IsOpenImmersion f := hR.2 hf
+    .of_isOpenImmersion f
+  of_presieve {X R} hR h := by
+    refine ⟨fun x hx ↦ ?_⟩
+    obtain ⟨Y, g, hg, y, rfl⟩ := Scheme.JointlySurjective.exists_eq R hR x
+    have : IsOpenImmersion g := hR.2 hg
+    have := (h hg).isRegularLocalRing_stalk_of_coheight_le y
+      (by rwa [← coheight_eq_of_isOpenImmersion g])
+    exact .of_ringEquiv (asIso (g.stalkMap y)).commRingCatIsoToRingEquiv.symm
 
 end AlgebraicGeometry.Scheme
