@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Finsupp.Single
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `cons` and `tail` for maps `Fin n →₀ M`
 
@@ -54,7 +51,7 @@ theorem cons_succ : cons y s i.succ = s i :=
 
 @[simp]
 theorem tail_cons : tail (cons y s) = s :=
-  ext fun k => by simp only [tail_apply, cons_succ]
+  ext fun k => by simp [tail_apply]
 
 @[simp]
 theorem tail_update_zero : tail (update t 0 y) = tail t := by simp [tail]
@@ -84,7 +81,7 @@ variable {s} {y}
 
 theorem cons_ne_zero_of_left (h : y ≠ 0) : cons y s ≠ 0 := by
   contrapose h with c
-  rw [← cons_zero y s, c, Finsupp.coe_zero, Pi.zero_apply]
+  rw [← cons_zero y s, c, zero_apply]
 
 theorem cons_ne_zero_of_right (h : s ≠ 0) : cons y s ≠ 0 := by
   contrapose h with c

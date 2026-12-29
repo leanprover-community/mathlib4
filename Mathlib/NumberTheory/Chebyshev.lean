@@ -23,28 +23,28 @@ These give logarithmically weighted sums of primes and prime powers.
 
 ## Main definitions
 
-- `Chebyshev.psi` gives the sum of `ArithmeticFunction.vonMangoldt`
-- `Chebyshev.theta` gives the sum of `log p` over primes
-- `Chebyshev.lcmUpto n` gives the least common multiple of `{1,...,n}`
+* `Chebyshev.psi` gives the sum of `ArithmeticFunction.vonMangoldt`
+* `Chebyshev.theta` gives the sum of `log p` over primes
+* `Chebyshev.lcmUpto n` gives the least common multiple of `{1,...,n}`
 
 ## Main results
 
-- `Chebyshev.theta_eq_log_primorial` shows that `θ x` is the log of the product of primes up to x
-- `Chebyshev.theta_le_log4_mul_x` gives Chebyshev's upper bound on `θ`
-- `Chebyshev.theta_ge` gives Chebyshev's lower bound on `θ`.
-- `Chebyshev.psi_eq_log_lcmUpto` shows that `ψ n` is the log of the lcm of `{1,...,n}`.
-- `Chebyshev.psi_eq_sum_theta` and `Chebyshev.psi_eq_theta_add_sum_theta` relate `ψ` to `θ`.
-- `Chebyshev.psi_sub_theta_le_mul_sqrt` gives an upper bound on `ψ - θ`.
-- `Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi` and
+* `Chebyshev.theta_eq_log_primorial` shows that `θ x` is the log of the product of primes up to x
+* `Chebyshev.theta_le_log4_mul_x` gives Chebyshev's upper bound on `θ`
+* `Chebyshev.theta_ge` gives Chebyshev's lower bound on `θ`.
+* `Chebyshev.psi_eq_log_lcmUpto` shows that `ψ n` is the log of the lcm of `{1,...,n}`.
+* `Chebyshev.psi_eq_sum_theta` and `Chebyshev.psi_eq_theta_add_sum_theta` relate `ψ` to `θ`.
+* `Chebyshev.psi_sub_theta_le_mul_sqrt` gives an upper bound on `ψ - θ`.
+* `Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi` and
    `Chebyshev.psi_sub_theta_ge_psi_add_psi_add_psi` establish the Costa-Pereira inequalities
    for `ψ - θ`.
-- `Chebyshev.psi_le_const_mul_self` gives Chebyshev's upper bound on `ψ`.
-- `Chebyshev.psi_ge` gives Chebyshev's lower bound on `ψ`.
-- `Chebyshev.primeCounting_eq_theta_div_log_add_integral` relates the prime counting function to `θ`
-- `Chebyshev.eventually_primeCounting_le` gives an asymptotic upper bound on the
+* `Chebyshev.psi_le_const_mul_self` gives Chebyshev's upper bound on `ψ`.
+* `Chebyshev.psi_ge` gives Chebyshev's lower bound on `ψ`.
+* `Chebyshev.primeCounting_eq_theta_div_log_add_integral` relates the prime counting function to `θ`
+* `Chebyshev.eventually_primeCounting_le` gives an asymptotic upper bound on the
   prime counting function.
-- `Chebyshev.pi_le_log4_mul_div` gives an explicit upper bound on the prime counting function.
-- `Chebyshev.pi_ge` gives an explicit lower bound on the prime counting function.
+* `Chebyshev.pi_le_log4_mul_div` gives an explicit upper bound on the prime counting function.
+* `Chebyshev.pi_ge` gives an explicit lower bound on the prime counting function.
 
 ## Notation
 
@@ -53,7 +53,7 @@ functions.
 
 ## References
 
-Parts of this file were upstreamed from the PrimeNumberTheoremAnd project by Kontorovich et al, https://github.com/alexKontorovich/PrimeNumberTheoremAnd.
+Parts of this file were upstreamed from the PrimeNumberTheoremAnd project by Kontorovich et al, {url}`https://github.com/alexKontorovich/PrimeNumberTheoremAnd`.
 -/
 
 @[expose] public section
@@ -271,7 +271,7 @@ theorem psi_eq_sum_mul_log_prime (n : ℕ) : ψ n = ∑ p ∈ primesLE n, p.log 
   _ = ∑ m ∈ ((Icc 1 n).filter Prime).biUnion fun p ↦ image (p ^ ·) (Icc 1 (p.log n)), Λ m := by
     refine (sum_subset (fun q hq ↦ ?_) fun x hx ↦ ?_).symm
     · simp only [mem_biUnion, mem_filter, mem_Icc, mem_image] at hq ⊢
-      obtain ⟨p, _, k, ⟨_, hk⟩, rfl⟩ := hq
+      obtain ⟨p, _, k, ⟨-, hk⟩, rfl⟩ := hq
       exact ⟨by grind, pow_le_of_le_log (by linarith) hk⟩
     · simp only [mem_biUnion, mem_filter, mem_Icc, mem_image, not_exists, not_and, and_imp,
         vonMangoldt_eq_zero_iff, isPrimePow_nat_iff]
@@ -328,7 +328,7 @@ theorem two_pow_le_mul_lcmUpto (n : ℕ) : 2 ^ n ≤ (n + 1) * lcmUpto n := calc
 lemma mul_choose_dvd_lcmUpto {n k : ℕ} (nk : k ≠ 0) (lk : k ≤ n) : k * n.choose k ∣ lcmUpto n := by
   rw [← factorization_prime_le_iff_dvd (mul_ne_zero nk (choose_ne_zero lk)) (lcmUpto_ne_zero n)]
   intro p pp
-  rw [factorization_lcmUpto n pp, factorization_mul nk (choose_ne_zero lk), Finsupp.add_apply]
+  rw [factorization_lcmUpto n pp, factorization_mul nk (choose_ne_zero lk), add_apply]
   exact factorization_add_factorization_choose_le_log lk
 
 lemma mul_mul_choose_dvd_lcmUpto {n : ℕ} (hn : n ≠ 0) :
@@ -376,7 +376,7 @@ theorem sum_PrimePow_eq_sum_sum' {R : Type*} [AddCommMonoid R] (f : ℕ → R) {
       exact (hp₁.pow_inj' hp₂ hk₁ hk₂ H).symm
     · simp +contextual only [mem_filter, mem_Ioc, hx, le_floor_iff, and_assoc, rpow_nonneg,
         mem_product, mem_Icc, succ_le_iff, exists_prop, Prod.exists, exists_and_left, and_imp]
-      rintro b _ hbx ⟨p, k, hp, hk₀, rfl⟩
+      rintro b - hbx ⟨p, k, hp, hk₀, rfl⟩
       rw [cast_pow] at hbx
       refine ⟨k, hk₀, (le_floor ?_).trans hN, p, hp.nat_prime.pos, ?_, hp.nat_prime, ?_, rfl⟩
       · rw [le_div_iff₀ (log_pos (by simp)), ← Real.log_pow]
@@ -914,7 +914,7 @@ private theorem pi_mul_log_sqrt_le {x : ℝ} (hx : 1 ≤ x) :
     simp only [mem_filter, mem_Icc, mem_primesLE] at hp ⊢
     exact ⟨hp.1.2.one_le, le_floor hp.2⟩
 
-/-- A weak but completely explicit upper bound on $\pi(x)$. -/
+/-- A weak but completely explicit upper bound on $`\pi(x)`. -/
 theorem pi_le_log4_mul_div {x : ℝ} (hx : 1 < x) : π ⌊x⌋₊ ≤ log 4 * x / log √x + √x := by
   have : 0 < log √x := log_pos (lt_sqrt_of_sq_lt (by simp [hx]))
   field_simp

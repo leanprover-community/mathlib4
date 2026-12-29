@@ -11,9 +11,6 @@ import Mathlib.Algebra.CharP.Invertible
 import Mathlib.Data.Rat.Squarefree
 import Mathlib.RingTheory.Localization.NumDen
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic algebras over `ℚ`
 
@@ -42,7 +39,7 @@ theorem exists_squarefree_algEquiv {a b : ℚ} (hd : discr a b ≠ 0) :
   have hr : r ≠ 0 := by
     intro rfl
     exact hd (by simpa using hc.symm)
-  exact ⟨d, hd', ⟨(algEquivDiscrZero a b rfl).trans
+  exact ⟨d, hd', ⟨(algEquivDiscrZero a b).trans
     (changeGeneratorEquiv (d : ℚ) 0 (Units.mk0 r hr) 0
       (by simpa [Units.val_mk0] using hc.symm) (by ring))⟩⟩
 

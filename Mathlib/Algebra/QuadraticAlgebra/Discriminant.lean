@@ -9,9 +9,6 @@ public import Mathlib.Algebra.QuadraticAlgebra.AlgHom
 
 import Mathlib.Data.Nat.Prime.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discriminant of a quadratic algebra
 
@@ -40,6 +37,11 @@ field, for `QuadraticAlgebra K a b` to be a field.
   is `D`, so these algebras are canonical representatives.
 * `QuadraticAlgebra.isField_iff_not_isSquare_discr`: over a field with `2 ≠ 0`,
   `QuadraticAlgebra K a b` is a field iff `discr a b` is not a square.
+
+## Implementation notes
+
+Over a field with `2 ≠ 0`, the `Field` instance on `QuadraticAlgebra K a b` is inferred from
+`[Fact (¬ IsSquare (discr a b))]`.
 -/
 
 public section
@@ -120,47 +122,59 @@ theorem discr_eq_im_sq_mul_discr (hf : Function.Injective f) :
     discr a b = (f ω).im ^ 2 * discr a' b' := by
   grind [im_sq_mul_discr, trace_algHom_omega, norm_algHom_omega, discr]
 
-/-- If `2` is a unit and `discr a b = d`, then `QuadraticAlgebra R a b` is isomorphic to the
-standard form `QuadraticAlgebra R d 0`. -/
-def algEquivDiscrZero [Invertible (2 : R)] (a b : R) {d : R} (h : discr a b = d) :
+/-- If `2` is a unit, `QuadraticAlgebra R a b` is isomorphic to the standard form
+`QuadraticAlgebra R (discr a b) 0`. -/
+def algEquivDiscrZero [Invertible (2 : R)] (a b : R) {d : R} (h : discr a b = d := by rfl) :
     QuadraticAlgebra R a b ≃ₐ[R] QuadraticAlgebra R d 0 :=
   (changeGeneratorEquiv a b (unitOfInvertible (2 : R)) (-b)
     (by grind [discr_def, val_unitOfInvertible]) (by grind [val_unitOfInvertible])).symm
 
 @[simp]
+theorem algEquivDiscrZero_apply [Invertible (2 : R)] {d : R} (h : discr a b = d)
+    (z : QuadraticAlgebra R a b) :
+    algEquivDiscrZero a b h z = (z.re + ⅟2 * b * z.im) • 1 + (⅟2 * z.im) • ω := by
+  ext <;> simp [algEquivDiscrZero, mul_comm]
+
+@[simp]
+theorem algEquivDiscrZero_symm_apply [Invertible (2 : R)] {d : R} (h : discr a b = d)
+    (z : QuadraticAlgebra R d 0) :
+    (algEquivDiscrZero a b h).symm z = (z.re - b * z.im) • 1 + (2 * z.im) • ω := by
+  ext <;> simp [algEquivDiscrZero, mul_comm, sub_eq_add_neg]
+
+@[deprecated algEquivDiscrZero_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_re [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R a b) :
     (algEquivDiscrZero a b h z).re = z.re + ⅟2 * b * z.im := by
-  simp [algEquivDiscrZero, mul_comm]
+  simp
 
-@[simp]
+@[deprecated algEquivDiscrZero_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_im [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R a b) :
     (algEquivDiscrZero a b h z).im = ⅟2 * z.im := by
-  simp [algEquivDiscrZero, mul_comm]
+  simp
 
-@[simp]
+@[deprecated algEquivDiscrZero_symm_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_symm_re [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R d 0) :
     ((algEquivDiscrZero a b h).symm z).re = z.re - b * z.im := by
-  simp [algEquivDiscrZero, mul_comm, sub_eq_add_neg]
+  simp
 
-@[simp]
+@[deprecated algEquivDiscrZero_symm_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_symm_im [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R d 0) :
     ((algEquivDiscrZero a b h).symm z).im = 2 * z.im := by
-  simp [algEquivDiscrZero, mul_comm]
+  simp
 
-@[simp]
+@[deprecated algEquivDiscrZero_apply +typeChanged (since := "2026-12-26")]
 theorem algEquivDiscrZero_add_smul [Invertible (2 : R)] {d : R} (h : discr a b = d) (x y : R) :
     algEquivDiscrZero a b h (x • 1 + y • ω) = (x + ⅟2 * b * y) • 1 + (⅟2 * y) • ω := by
-  ext <;> simp [mul_comm]
+  simp
 
-@[simp]
+@[deprecated algEquivDiscrZero_symm_apply +typeChanged (since := "2026-12-26")]
 theorem algEquivDiscrZero_symm_add_smul [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (x y : R) :
     (algEquivDiscrZero a b h).symm (x • 1 + y • ω) = (x - b * y) • 1 + (2 * y) • ω := by
-  ext <;> simp [mul_comm, sub_eq_add_neg]
+  simp
 
 /-- If `2` is regular, `QuadraticAlgebra R a b` and `QuadraticAlgebra R a' b'` are isomorphic
 iff `discr a b = u ^ 2 * discr a' b'` for some unit `u` with `2 ∣ b - u * b'`. -/
@@ -242,9 +256,8 @@ end classification
 
 section field
 
--- This `Fact (∀ r, r ^ 2 ≠ …)` instance is the bridge that lets the `Field` instance on
--- `QuadraticAlgebra K a b` fire from `¬ IsSquare (discr a b)` alone (the `b = 0` bridge from
--- `¬ IsSquare a` lives in `Basic.lean`).
+/-- Over a field with `2 ≠ 0`, the `Field` instance on `QuadraticAlgebra K a b` is inferred
+from `¬ IsSquare (discr a b)` alone. -/
 instance {K : Type*} [Field K] {a b : K} [NeZero (2 : K)] [Fact (¬ IsSquare (discr a b))] :
     Fact (∀ r : K, r ^ 2 ≠ a + b * r) :=
   letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
@@ -268,13 +281,11 @@ theorem not_isField_of_isSquare_discr [NeZero (2 : K)] {a b : K}
 not a square. -/
 theorem isField_iff_not_isSquare_discr [NeZero (2 : K)] {a b : K} :
     IsField (QuadraticAlgebra K a b) ↔ ¬ IsSquare (discr a b) := by
-  let : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
   refine ⟨fun hfield h ↦ not_isField_of_isSquare_discr h hfield, fun h ↦ ?_⟩
   have : Fact (¬ IsSquare (discr a b)) := ⟨h⟩
   exact Field.toIsField (QuadraticAlgebra K a b)
 
--- The general bridge makes the `Field` instance inferable from `¬ IsSquare (discr a b)`
--- if `2 ≠ 0` in the field.
+-- The `Field` instance is inferred from `¬ IsSquare (discr a b)` if `2 ≠ 0` in the field.
 example {a b : ℚ} [Fact (¬ IsSquare (discr a b))] : Field (QuadraticAlgebra ℚ a b) := inferInstance
 
 end field

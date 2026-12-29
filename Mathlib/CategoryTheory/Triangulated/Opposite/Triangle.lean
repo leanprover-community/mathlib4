@@ -22,7 +22,7 @@ between `(Triangle C)ᵒᵖ` and `Triangle Cᵒᵖ`, called
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
@@ -95,7 +95,7 @@ noncomputable def counitIso : inverse C ⋙ functor C ≅ 𝟭 _ :=
         ← opShiftFunctorEquivalence_counitIso_inv_naturality_assoc,
         opShiftFunctorEquivalence_counitIso_inv_app_shift, ← Functor.map_comp,
         Iso.hom_inv_id_app, Functor.map_id]
-      simp only [Functor.id_obj, comp_id])
+      simp)
     (by cat_disch)
 
 end TriangleOpEquivalence

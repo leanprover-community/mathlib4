@@ -9,7 +9,6 @@ public import Mathlib.NumberTheory.Padics.MahlerBasis
 public import Mathlib.NumberTheory.Padics.Measure.Monoid
 public import Mathlib.RingTheory.PowerSeries.Basic
 
-import Mathlib.Algebra.Order.Field.Power
 import Mathlib.NumberTheory.Padics.AddChar
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
@@ -37,7 +36,7 @@ some theory of _bounded_ power series over normed rings.
 
 ## References
 
-* [P. Colmez, *Fonctions d'une variable p-adique*][colmez2010], section II.2
+* {cite "colmez2010"}[P. Colmez, _Fonctions d'une variable p-adique_], section II.2
 -/
 
 public noncomputable section

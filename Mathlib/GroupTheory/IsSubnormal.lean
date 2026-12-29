@@ -21,6 +21,7 @@ These should cover most of the results needed in this case.
 ## Main Definition
 
 `IsSubnormal H`: A subgroup `H` of a group `G` satisfies `IsSubnormal` if
+
 * either `H = ⊤`;
 * or there is a subgroup `K` of `G` containing `H` and such that `H` is normal in `K` and
   `K` satisfies `IsSubnormal`.
