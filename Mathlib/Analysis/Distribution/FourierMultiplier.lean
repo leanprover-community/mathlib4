@@ -116,7 +116,7 @@ theorem fourierMultiplierCLM_compL_fourierMultiplierCLM {g₁ g₂ : E → 𝕜}
   ext1 f
   simp [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂]
 
-theorem fourierMultiplierCLM_comm {g₁ g₂ : E → ℂ} (hg₁ : g₁.HasTemperateGrowth)
+theorem fourierMultiplierCLM_comm {g₁ g₂ : E → 𝕜} (hg₁ : g₁.HasTemperateGrowth)
     (hg₂ : g₂.HasTemperateGrowth) (f : 𝓢(E, F)) :
     fourierMultiplierCLM F g₁ (fourierMultiplierCLM F g₂ f) =
       fourierMultiplierCLM F g₂ (fourierMultiplierCLM F g₁ f) := by
