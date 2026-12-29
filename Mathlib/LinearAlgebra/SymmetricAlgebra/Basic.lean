@@ -246,12 +246,11 @@ theorem ιInv_comp_map (f : M →ₗ[R] N) : ιInv ∘ₗ (map f).toLinearMap = 
 theorem ιInv_map (f : M →ₗ[R] N) (x : SymmetricAlgebra R M) : ιInv (map f x) = f (ιInv x) :=
   congr($(ιInv_comp_map f) x)
 
-open Function in
 /-- For linear maps `f : M →ₗ[R] N` and `g : N →ₗ[R] M`, `SymmetricAlgebra.map g` is a retraction
 of `SymmetricAlgebra.map f` iff `g` is a retraction of `f`. -/
 @[simp]
 theorem leftInverse_map_iff {f : M →ₗ[R] N} {g : N →ₗ[R] M} :
-    LeftInverse (map g) (map f) ↔ LeftInverse g f :=
+    Function.LeftInverse (map g) (map f) ↔ Function.LeftInverse g f :=
   ⟨fun h x ↦ by simpa using h (ι R M x),
     fun h x ↦ by simp [← AlgHom.comp_apply, show g ∘ₗ f = .id from LinearMap.ext h]⟩
 
