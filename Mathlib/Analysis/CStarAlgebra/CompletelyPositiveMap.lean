@@ -168,9 +168,7 @@ protected def id : A₁ →CP A₁ :=
 protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃ :=
   { LinearMap.comp f.toLinearMap g.toLinearMap with
     map_cstarMatrix_nonneg' k M hM := by
-      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_comp, coe_toLinearMap,
-        ← CStarMatrix.map_map]
-      exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _
+      simpa [← CStarMatrix.map_map] using CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _
         (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM) }
 
 lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) :
@@ -191,9 +189,7 @@ instance : IsZeroApply (A₁ →CP A₂) where
 
 instance : Add (A₁ →CP A₂) where
   add f g := .mk (f.toLinearMap + g.toLinearMap) fun k M hM => by
-      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_add, coe_toLinearMap,
-        CStarMatrix.map_add]
-      exact add_nonneg (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM)
+      simpa using add_nonneg (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM)
         (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM)
 
 instance : IsAddApply (A₁ →CP A₂) where
