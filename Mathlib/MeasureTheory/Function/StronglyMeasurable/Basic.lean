@@ -253,7 +253,6 @@ theorem finStronglyMeasurable_of_set_sigmaFinite [TopologicalSpace β] [Zero β]
     {m : MeasurableSpace α} {μ : Measure α} (hf_meas : StronglyMeasurable f) {t : Set α}
     (ht : MeasurableSet t) (hft_zero : ∀ x ∈ tᶜ, f x = 0) (htμ : SigmaFinite (μ.restrict t)) :
     FinStronglyMeasurable f μ := by
-  have : SigmaFinite (μ.restrict t) := htμ
   let S := spanningSets (μ.restrict t)
   have hS_meas : ∀ n, MeasurableSet (S n) := measurableSet_spanningSets (μ.restrict t)
   let f_approx := hf_meas.approx
@@ -682,7 +681,6 @@ protected theorem isSeparable_range {m : MeasurableSpace α} [TopologicalSpace �
 theorem separableSpace_range_union_singleton {_ : MeasurableSpace α} [TopologicalSpace β]
     [PseudoMetrizableSpace β] (hf : StronglyMeasurable f) {b : β} :
     SeparableSpace (range f ∪ {b} : Set β) :=
-  letI := pseudoMetrizableSpacePseudoMetric β
   (hf.isSeparable_range.union (finite_singleton _).isSeparable).separableSpace
 
 section SecondCountableStronglyMeasurable
@@ -754,7 +752,6 @@ theorem _root_.Continuous.stronglyMeasurable_of_mulSupport_subset_isCompact
     [PseudoMetrizableSpace β] [One β] {f : α → β} (hf : Continuous f) {k : Set α}
     (hk : IsCompact k) (h'f : mulSupport f ⊆ k) : StronglyMeasurable f := by
   borelize β
-  let : PseudoMetricSpace β := pseudoMetrizableSpacePseudoMetric β
   rw [stronglyMeasurable_iff_measurable_separable]
   exact ⟨hf.measurable, (isCompact_range_of_mulSupport_subset_isCompact hf hk h'f).isSeparable⟩
 
@@ -777,7 +774,6 @@ lemma _root_.HasCompactSupport.stronglyMeasurable_of_prod {X Y : Type*} [Zero α
     StronglyMeasurable f := by
   borelize α
   apply stronglyMeasurable_iff_measurable_separable.2 ⟨h'f.measurable_of_prod hf, ?_⟩
-  let : PseudoMetricSpace α := pseudoMetrizableSpacePseudoMetric α
   exact IsCompact.isSeparable (s := range f) (h'f.isCompact_range hf)
 
 /-- If `g` is a topological embedding, then `f` is strongly measurable iff `g ∘ f` is. -/

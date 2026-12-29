@@ -65,7 +65,7 @@
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
-   "rev": "208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4",
+   "rev": "22e7ff97d04609a39a33522f3057e47acc38d8c7",
    "name": "batteries",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",

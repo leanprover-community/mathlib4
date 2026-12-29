@@ -18,7 +18,7 @@ There does not exist a partition of a cube into finitely many smaller cubes (at 
 of different sizes.
 
 We follow the proof described here:
-http://www.alaricstephen.com/main-featured/2017/9/28/cubing-a-cube-proof
+{url}`http://www.alaricstephen.com/main-featured/2017/9/28/cubing-a-cube-proof`
 -/
 
 @[expose] public section
@@ -534,7 +534,7 @@ theorem injective_sequenceOfCubes : Injective (sequenceOfCubes h) :=
 theorem not_correct : ¬Correct cs := fun h =>
   (Finite.of_injective _ <| injective_sequenceOfCubes h).false
 
-/-- **Dissection of Cubes**: A cube cannot be cubed. -/
+/-- *Dissection of Cubes*: A cube cannot be cubed. -/
 theorem cannot_cube_a_cube :
     ∀ {n : ℕ}, n ≥ 3 →                         -- In ℝ^n for n ≥ 3
     ∀ {s : Set (Cube n)}, s.Finite →           -- given a finite collection of (hyper)cubes

@@ -226,7 +226,7 @@ theorem isThreeCycle_subset_alternatingGroup :
 
 theorem _root_.alternatingGroup.closure_isThreeCycles_eq_top :
     Subgroup.closure {g : alternatingGroup α | Equiv.Perm.IsThreeCycle (g : Equiv.Perm α)} = ⊤ := by
-  rw [← map_subtype_inj, MonoidHom.map_closure]
+  rw [← map_subtype_inj, map_closure]
   have : (alternatingGroup α).subtype '' _ = {g : Perm α | IsThreeCycle g} :=
     Subtype.coe_image_of_subset isThreeCycle_subset_alternatingGroup
   aesop
@@ -262,7 +262,7 @@ theorem cycleType_eq_two_two_subset_alternatingGroup :
 
 theorem _root_.alternatingGroup.closure_cycleType_eq_two_two_eq_top (h5 : 5 ≤ Nat.card α) :
     Subgroup.closure {g : alternatingGroup α | (g : Perm α).cycleType = {2, 2}} = ⊤ := by
-  rw [← map_subtype_inj, MonoidHom.map_closure]
+  rw [← map_subtype_inj, map_closure]
   have : (alternatingGroup α).subtype '' _ = {g : Perm α | g.cycleType = {2, 2}} :=
     Subtype.coe_image_of_subset cycleType_eq_two_two_subset_alternatingGroup
   have := closure_cycleType_eq_two_two_eq_alternatingGroup h5

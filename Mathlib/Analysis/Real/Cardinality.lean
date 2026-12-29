@@ -197,7 +197,7 @@ theorem mk_real : #ℝ = 𝔠 := by
 /-- The cardinality of the reals, as a set. -/
 theorem mk_univ_real : #(Set.univ : Set ℝ) = 𝔠 := by rw [mk_univ, mk_real]
 
-/-- **Non-Denumerability of the Continuum**: The reals are not countable. -/
+/-- *Non-Denumerability of the Continuum*: The reals are not countable. -/
 instance : Uncountable ℝ := by
   rw [← aleph0_lt_mk_iff, mk_real]
   exact aleph0_lt_continuum

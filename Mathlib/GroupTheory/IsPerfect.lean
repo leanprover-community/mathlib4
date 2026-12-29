@@ -169,7 +169,7 @@ theorem upperCentralSeries_eq_center [IsPerfect G] {n : ℕ} (hn : n ≠ 0) :
   apply commutator_upperCentralSeries_top_le
 
 variable (G) in
-/-- **Grün's lemma** -/
+/-- *Grün's lemma* -/
 @[to_additive (attr := simp)]
 theorem center_quotient_center_eq_bot [IsPerfect G] : center (G ⧸ center G) = ⊥ := by
   rw [← Subgroup.upperCentralSeries_one (G ⧸ center G),
