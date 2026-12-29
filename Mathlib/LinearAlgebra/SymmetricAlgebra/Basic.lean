@@ -288,7 +288,7 @@ def congr (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra 
 
 @[simp]
 theorem equivOfLinearEquiv_toAlgHom (e : M ≃ₗ[R] N) :
-    (equivOfLinearEquiv e : _ →ₐ[R] _) = map (e : M →ₗ[R] N) := rfl
+    (equivOfLinearEquiv e).toAlgHom = map (e : M →ₗ[R] N) := rfl
 
 theorem equivOfLinearEquiv_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) :
     equivOfLinearEquiv e x = map e x := rfl
