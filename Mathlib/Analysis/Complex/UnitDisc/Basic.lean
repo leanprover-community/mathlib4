@@ -68,9 +68,11 @@ theorem coe_inj {z w : 𝔻} : (z : ℂ) = w ↔ z = w := Subtype.val_inj
 @[fun_prop]
 theorem isEmbedding_coe : Topology.IsEmbedding ((↑) : 𝔻 → ℂ) := .subtypeVal
 
+@[fun_prop]
 theorem isOpenEmbedding_coe : Topology.IsOpenEmbedding ((↑) : 𝔻 → ℂ) :=
   isOpen_ball.isOpenEmbedding_subtypeVal
 
+@[simp]
 theorem range_coe : range ((↑) : 𝔻 → ℂ) = ball 0 1 := Subtype.range_coe
 
 @[fun_prop]
@@ -274,7 +276,7 @@ theorem ofComplex_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ofComplex z = mk
 theorem coe_ofComplex {z : ℂ} (hz : ‖z‖ < 1) : (ofComplex z : ℂ) = z := by
   rw [ofComplex_of_norm_lt_one hz, coe_mk]
 
-theorem eventuallyEq_coe_comp_ofComplex {z : ℂ} (hz : ‖z‖ < 1) :
+theorem coe_comp_ofComplex_eventuallyEq_id {z : ℂ} (hz : ‖z‖ < 1) :
     UnitDisc.coe ∘ ofComplex =ᶠ[𝓝 z] id := by
   filter_upwards [isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hz)] with w hw
   exact coe_ofComplex (mem_ball_zero_iff.mp hw)
