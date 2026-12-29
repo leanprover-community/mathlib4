@@ -43,7 +43,6 @@ In this file we define class `ContinuousConstSMul`. We say `ContinuousConstSMul 
 ## Tags
 
 Hausdorff, discrete group, properly discontinuous, quotient space
-
 -/
 
 @[expose] public section
@@ -52,22 +51,26 @@ assert_not_exists IsOrderedRing
 
 open Topology Pointwise Filter Set TopologicalSpace
 
-/-- Class `ContinuousConstSMul Γ T` says that the scalar multiplication `(•) : Γ → T → T`
+/--
+Class `ContinuousConstSMul Γ T` says that the scalar multiplication `(•) : Γ → T → T`
 is continuous in the second argument. We use the same class for all kinds of multiplicative
 actions, including (semi)modules and algebras.
 
 Note that both `ContinuousConstSMul α α` and `ContinuousConstSMul αᵐᵒᵖ α` are
-weaker versions of `ContinuousMul α`. -/
+weaker versions of `ContinuousMul α`.
+-/
 class ContinuousConstSMul (Γ : Type*) (T : Type*) [TopologicalSpace T] [SMul Γ T] : Prop where
   /-- The scalar multiplication `(•) : Γ → T → T` is continuous in the second argument. -/
   continuous_const_smul : ∀ γ : Γ, Continuous fun x : T => γ • x
 
-/-- Class `ContinuousConstVAdd Γ T` says that the additive action `(+ᵥ) : Γ → T → T`
+/--
+Class `ContinuousConstVAdd Γ T` says that the additive action `(+ᵥ) : Γ → T → T`
 is continuous in the second argument. We use the same class for all kinds of additive actions,
 including (semi)modules and algebras.
 
 Note that both `ContinuousConstVAdd α α` and `ContinuousConstVAdd αᵐᵒᵖ α` are
-weaker versions of `ContinuousVAdd α`. -/
+weaker versions of `ContinuousVAdd α`.
+-/
 class ContinuousConstVAdd (Γ : Type*) (T : Type*) [TopologicalSpace T] [VAdd Γ T] : Prop where
   /-- The additive action `(+ᵥ) : Γ → T → T` is continuous in the second argument. -/
   continuous_const_vadd : ∀ γ : Γ, Continuous fun x : T => γ +ᵥ x
@@ -212,9 +215,11 @@ section Homeomorph
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The tautological action by `X ≃ₜ X` on `X`.
+/--
+The tautological action by `X ≃ₜ X` on `X`.
 
-This generalizes `Equiv.Perm.applyMulAction`. -/
+This generalizes `Equiv.Perm.applyMulAction`.
+-/
 instance Homeomorph.applyMulAction : MulAction (X ≃ₜ X) X where
   smul f x := f x
   one_smul _ := rfl
@@ -265,17 +270,15 @@ theorem continuous_const_smul_iff (c : G) : (Continuous fun x => c • f x) ↔ 
 set_option backward.defeqAttrib.useBackward true in
 /-- The homeomorphism given by scalar multiplication by a given element of a group `Γ` acting on
   `T` is a homeomorphism from `T` to itself. -/
-@[to_additive (attr := simps!)]
+@[to_additive (attr := simps!)
+/-- The homeomorphism given by affine addition of an element of an additive group `Γ` acting on
+`T` is a homeomorphism from `T` to itself. -/]
 def Homeomorph.smul (γ : G) : α ≃ₜ α where
   toEquiv := MulAction.toPerm γ
 
 @[to_additive]
 lemma Homeomorph.smul_symm {g : G} : (Homeomorph.smul (α := α) g).symm = Homeomorph.smul g⁻¹ :=
   Homeomorph.ext_iff.mpr <| smul_symm_apply g
-
-/-- The homeomorphism given by affine-addition by an element of an additive group `Γ` acting on
-  `T` is a homeomorphism from `T` to itself. -/
-add_decl_doc Homeomorph.vadd
 
 @[to_additive]
 theorem isHomeomorph_smul (c : G) : IsHomeomorph fun x : α ↦ c • x :=
@@ -434,10 +437,12 @@ open scoped Pointwise in
 lemma punctured_nhds_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
   punctured_nhds_smul (Units.mk0 c hc) x
 
-/-- `smul` is a closed map in the second argument.
+/--
+`smul` is a closed map in the second argument.
 
 The lemma that `smul` is a closed map in the first argument (for a normed space over a complete
-normed field) is `isClosedMap_smul_left` in `Analysis.Normed.Module.FiniteDimension`. -/
+normed field) is `isClosedMap_smul_left` in `Analysis.Normed.Module.FiniteDimension`.
+-/
 theorem isClosedMap_smul_of_ne_zero {c : G₀} (hc : c ≠ 0) : IsClosedMap fun x : α => c • x :=
   (Homeomorph.smulOfNeZero c hc).isClosedMap
 
@@ -445,10 +450,12 @@ theorem IsClosed.smul_of_ne_zero {c : G₀} {s : Set α} (hs : IsClosed s) (hc :
     IsClosed (c • s) :=
   isClosedMap_smul_of_ne_zero hc s hs
 
-/-- `smul` is a closed map in the second argument.
+/--
+`smul` is a closed map in the second argument.
 
 The lemma that `smul` is a closed map in the first argument (for a normed space over a complete
-normed field) is `isClosedMap_smul_left` in `Analysis.Normed.Module.FiniteDimension`. -/
+normed field) is `isClosedMap_smul_left` in `Analysis.Normed.Module.FiniteDimension`.
+-/
 theorem isClosedMap_smul₀ {E : Type*} [Zero E] [MulActionWithZero G₀ E] [TopologicalSpace E]
     [T1Space E] [ContinuousConstSMul G₀ E] (c : G₀) : IsClosedMap fun x : E => c • x := by
   rcases eq_or_ne c 0 with (rfl | hne)
@@ -574,10 +581,10 @@ variable [T2Space T] [LocallyCompactSpace T] [ContinuousConstSMul Γ T] (x : T)
   obtain ⟨V, V_cpt, V_nhd⟩ := exists_compact_mem_nhds x
   let Γ₀ := {γ : Γ | ((γ • ·) '' V ∩ V).Nonempty ∧ γ • x ≠ x}
   have : Finite Γ₀ := (finite_disjoint_inter_image V_cpt V_cpt).subset fun _ ↦ And.left
-  choose u v hu hv u_v_disjoint using fun γ : Γ₀ ↦ t2_separation_nhds γ.2.2
-  refine ⟨V ∩ ⋂ γ : Γ₀, (γ.1 • ·) ⁻¹' u γ ∩ v γ, inter_mem V_nhd (iInter_mem.mpr fun γ ↦
+  choose u v hu hv u_v_disjoint using fun γ : Γ₀ ↦ t2_separation_nhds γ.property.2
+  refine ⟨V ∩ ⋂ γ : Γ₀, (γ.val • ·) ⁻¹' u γ ∩ v γ, inter_mem V_nhd (iInter_mem.mpr fun γ ↦
     inter_mem ((continuous_const_smul _).continuousAt <| hu γ) (hv γ)), fun γ hγ ↦ ?_⟩
-  obtain ⟨_, ⟨z, hz, rfl⟩, hγz⟩ := hγ
+  obtain ⟨-, ⟨z, hz, rfl⟩, hγz⟩ := hγ
   by_contra h
   rw [mem_inter_iff, mem_iInter] at hz hγz
   let γ : Γ₀ := ⟨γ, ⟨_, ⟨z, hz.1, rfl⟩, hγz.1⟩, h⟩

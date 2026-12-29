@@ -8,10 +8,10 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.Quantale
-public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.Order.MonotoneConvergence
 
+import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
@@ -181,7 +181,7 @@ theorem tprod_le_one (h : ∀ i, f i ≤ 1) : ∏'[L] i, f i ≤ 1 := by
   · by_cases hL : L.NeBot
     · exact hf.hasProd.le_one h
     · simp only [tprod_bot hL]
-      exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one') h
+      exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one) h
   · rw [tprod_eq_one_of_not_multipliable hf]
 
 @[to_additive]
@@ -310,7 +310,7 @@ variable [AddCommMonoid α] [CompleteLattice α] [CanonicallyOrderedAdd α] [Top
 theorem CompleteLattice.hasSum : HasSum f (⨆ s : Finset ι, ∑ a ∈ s, f a) :=
   tendsto_atTop_iSup fun _ _ ↦ Finset.sum_le_sum_of_subset
 
-theorem CompleteLattice.summable : Summable f := ⟨_, CompleteLattice.hasSum⟩
+@[simp] theorem CompleteLattice.summable : Summable f := ⟨_, CompleteLattice.hasSum⟩
 
 open CompleteLattice Set
 
@@ -458,8 +458,8 @@ theorem tsum_image_le_tsum_comp (f : ι → α) (g : ι' → ι) (s : Set ι') :
 theorem tsum_mono_subtype (f : ι → α) (h : s ⊆ t) : ∑' x : s, f x ≤ ∑' x : t, f x :=
   tsum_comp_le_tsum_of_injective (inclusion_injective h) (f ∘ (↑))
 
-@[simp] theorem tsum_top [Nonempty α] : ∑' _ : α, (⊤ : α) = ⊤ :=
-  let ⟨a⟩ := ‹Nonempty α›
+@[simp] theorem tsum_top [Nonempty ι] : ∑' _ : ι, (⊤ : α) = ⊤ :=
+  let ⟨a⟩ := ‹Nonempty ι›
   tsum_eq_top_of_eq_top ⟨a, rfl⟩
 
 theorem ne_top_of_tsum_ne_top (h : ∑' a, f a ≠ ⊤) (i : ι) : f i ≠ ⊤ :=
@@ -566,8 +566,8 @@ theorem multipliable_mabs_iff [CommGroup α] [LinearOrder α] [IsOrderedMonoid �
     [UniformSpace α] [IsUniformGroup α]
     [CompleteSpace α] {f : ι → α} : (Multipliable fun x ↦ mabs (f x)) ↔ Multipliable f :=
   let s := { x | 1 ≤ f x }
-  have h1 : ∀ x : s, mabs (f x) = f x := fun x ↦ mabs_of_one_le x.2
-  have h2 : ∀ x : ↑sᶜ, mabs (f x) = (f x)⁻¹ := fun x ↦ mabs_of_lt_one (not_le.1 x.2)
+  have h1 : ∀ x : s, mabs (f x) = f x := fun x ↦ mabs_of_one_le x.property
+  have h2 : ∀ x : ↑sᶜ, mabs (f x) = (f x)⁻¹ := fun x ↦ mabs_of_lt_one (not_le.1 x.property)
   calc (Multipliable fun x ↦ mabs (f x)) ↔
       (Multipliable fun x : s ↦ mabs (f x)) ∧ Multipliable fun x : ↑sᶜ ↦ mabs (f x) :=
         multipliable_subtype_and_compl.symm
@@ -624,10 +624,12 @@ namespace Mathlib.Meta.Positivity
 open Qq Lean Meta Finset
 
 attribute [local instance] monadLiftOptionMetaM in
-/-- Positivity extension for infinite sums.
+/--
+Positivity extension for infinite sums.
 
 This extension only proves non-negativity, strict positivity is more delicate for infinite sums and
-requires more assumptions. -/
+requires more assumptions.
+-/
 @[positivity tsum _]
 meta def evalTsum : PositivityExt where eval {u α} zα pα? e :=
   match pα? with | none => pure .none | some pα => do

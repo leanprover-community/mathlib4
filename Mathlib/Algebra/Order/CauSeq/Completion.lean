@@ -17,7 +17,6 @@ with absolute value.
 
 @[expose] public section
 
-
 namespace CauSeq.Completion
 
 open CauSeq
@@ -235,7 +234,7 @@ theorem ofRat_inv (x : β) : ofRat x⁻¹ = ((ofRat x)⁻¹ : (Cauchy abv)) :=
 noncomputable instance instDivInvMonoid : DivInvMonoid (Cauchy abv) where
 
 lemma ofRat_div (x y : β) : ofRat (x / y) = (ofRat x / ofRat y : Cauchy abv) := by
-  simp only [div_eq_mul_inv, ofRat_inv, ofRat_mul]
+  simp [div_eq_mul_inv, ofRat_inv, ofRat_mul]
 
 /-- The Cauchy completion forms a division ring. -/
 noncomputable instance Cauchy.divisionRing : DivisionRing (Cauchy abv) where
@@ -327,12 +326,9 @@ theorem lim_add (f g : CauSeq β abv) : lim f + lim g = lim (f + g) :=
 theorem lim_mul_lim (f g : CauSeq β abv) : lim f * lim g = lim (f * g) :=
   eq_lim_of_const_equiv <|
     show LimZero (const abv (lim f * lim g) - f * g) by
-      have h :
-        const abv (lim f * lim g) - f * g =
+      have h : const abv (lim f * lim g) - f * g =
           (const abv (lim f) - f) * g + const abv (lim f) * (const abv (lim g) - g) := by
-              apply Subtype.ext
-              rw [coe_add]
-              simp [sub_mul, mul_sub]
+        ext; simp [sub_mul, mul_sub]
       rw [h]
       exact
         add_limZero (mul_limZero_left _ (Setoid.symm (equiv_lim _)))

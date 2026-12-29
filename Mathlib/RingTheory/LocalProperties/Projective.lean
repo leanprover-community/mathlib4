@@ -12,19 +12,19 @@ public import Mathlib.RingTheory.LocalProperties.Submodule
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 /-!
-
 # Being projective is a local property
 
 ## Main results
-- `LinearMap.split_surjective_of_localization_maximal`
+
+* `LinearMap.split_surjective_of_localization_maximal`
   If `N` is finitely presented, then `f : M →ₗ[R] N`
   being split injective can be checked on stalks (of maximal ideals).
-- `Module.projective_of_localization_maximal` If `M` is finitely presented,
+* `Module.projective_of_localization_maximal` If `M` is finitely presented,
   then `M` being projective can be checked on stalks (of maximal ideals).
 
 ## TODO
-- Show that being projective is Zariski-local (very hard)
 
+* Show that being projective is Zariski-local (very hard)
 -/
 
 public section
@@ -137,7 +137,7 @@ theorem Module.projective_of_localization_maximal (H : ∀ (I : Ideal R) (_ : I.
   let f : N →ₗ[R] M := Finsupp.linearCombination R (Subtype.val : s → M)
   have hf : Function.Surjective f := by
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination, Subtype.range_coe_subtype]
-    convert hs
+    exact hs
   have (I : Ideal R) (hI : I.IsMaximal) :=
     letI := H I hI
     Module.projective_lifting_property (LocalizedModule.map I.primeCompl f) LinearMap.id
@@ -171,7 +171,7 @@ theorem Module.projective_of_localization_maximal'
   intro P hP
   set e := (IsLocalization.algEquiv P.primeCompl (Rₚ P) (Localization.AtPrime P)).toRingEquiv
   refine Module.Projective.of_equiv (M := Mₚ P) (R := Rₚ P)
-    (σ := e)
+    (σ := e.toRingHom)
     { __ := IsLocalizedModule.linearEquiv P.primeCompl (f P)
         (LocalizedModule.mkLinearMap P.primeCompl M)
       map_smul' := ?_ }

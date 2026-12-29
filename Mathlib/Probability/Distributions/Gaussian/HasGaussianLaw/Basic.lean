@@ -14,7 +14,7 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 In this file we prove basic properties of Gaussian random variables.
 
-## Implementation note
+## Implementation notes
 
 Many lemmas are duplicated with an expanded form of some function. For instance there is
 `HasGaussianLaw.add` and `HasGaussianLaw.fun_add`. The reason is that if someone wants for instance
@@ -84,11 +84,11 @@ end Basic
 
 namespace HasGaussianLaw
 
-variable [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] {X : Ω → E}
+variable [NormedAddCommGroup E] [MeasurableSpace E] {X : Ω → E}
 
-lemma of_subsingleton [NormedSpace ℝ E] [Subsingleton E] [IsProbabilityMeasure P] :
-    HasGaussianLaw X P where
-  isGaussian_map := .of_subsingleton
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace E]
 
 lemma charFun_map_eq [InnerProductSpace ℝ E] (t : E) (hX : HasGaussianLaw X P) :
     charFun (P.map X) t = exp ((P[fun ω ↦ ⟪t, X ω⟫] : ℝ) * I - Var[fun ω ↦ ⟪t, X ω⟫; P] / 2) := by
@@ -126,6 +126,30 @@ lemma charFunDual_map_eq_fun (L : StrongDual ℝ E) (hX : HasGaussianLaw X P) :
     charFunDual (P.map X) L = exp ((∫ ω, L (X ω) ∂P) * I - Var[fun ω ↦ L (X ω); P] / 2) := by
   rw [hX.charFunDual_map_eq, Function.comp_def]
 
+variable [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] [BorelSpace F]
+
+lemma map (hX : HasGaussianLaw X P) (L : E →L[ℝ] F) : HasGaussianLaw (L ∘ X) P :=
+  hX.map_of_measurable L (by fun_prop)
+
+lemma map_fun (hX : HasGaussianLaw X P) (L : E →L[ℝ] F) : HasGaussianLaw (fun ω ↦ L (X ω)) P :=
+  hX.map L
+
+lemma map_equiv (hX : HasGaussianLaw X P) (L : E ≃L[ℝ] F) : HasGaussianLaw (L ∘ X) P :=
+  hX.map L.toContinuousLinearMap
+
+lemma map_equiv_fun (hX : HasGaussianLaw X P) (L : E ≃L[ℝ] F) :
+    HasGaussianLaw (fun ω ↦ L (X ω)) P := hX.map_equiv L
+
+end OpensMeasurableSpace
+
+variable [BorelSpace E]
+
+lemma of_subsingleton [NormedSpace ℝ E] [Subsingleton E] [IsProbabilityMeasure P] :
+    HasGaussianLaw X P where
+  isGaussian_map := .of_subsingleton
+
+variable [NormedSpace ℝ E]
+
 /-- A Gaussian random variable has moments of all orders. -/
 lemma memLp [CompleteSpace E] [SecondCountableTopology E] (hX : HasGaussianLaw X P)
     {p : ℝ≥0∞} (hp : p ≠ ∞) :
@@ -142,18 +166,6 @@ lemma integrable [CompleteSpace E] [SecondCountableTopology E] (hX : HasGaussian
   memLp_one_iff_integrable.1 <| hX.memLp (by simp)
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] [BorelSpace F]
-
-lemma map (hX : HasGaussianLaw X P) (L : E →L[ℝ] F) : HasGaussianLaw (L ∘ X) P :=
-  hX.map_of_measurable L (by fun_prop)
-
-lemma map_fun (hX : HasGaussianLaw X P) (L : E →L[ℝ] F) : HasGaussianLaw (fun ω ↦ L (X ω)) P :=
-  hX.map L
-
-lemma map_equiv (hX : HasGaussianLaw X P) (L : E ≃L[ℝ] F) : HasGaussianLaw (L ∘ X) P :=
-  hX.map L.toContinuousLinearMap
-
-lemma map_equiv_fun (hX : HasGaussianLaw X P) (L : E ≃L[ℝ] F) :
-    HasGaussianLaw (fun ω ↦ L (X ω)) P := hX.map_equiv L
 
 section SpecificMaps
 
@@ -177,12 +189,14 @@ lemma toLp_prodMk [SecondCountableTopologyEither E F] (p : ℝ≥0∞) [Fact (1 
     HasGaussianLaw (fun ω ↦ toLp p (X ω, Y ω)) P :=
   hXY.map_equiv (WithLp.prodContinuousLinearEquiv p ℝ E F).symm
 
-omit [BorelSpace F] in
-lemma fst (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) : HasGaussianLaw X P :=
+omit [BorelSpace E] [BorelSpace F] in
+lemma fst [OpensMeasurableSpace E] (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) :
+    HasGaussianLaw X P :=
   hXY.map_of_measurable (.fst ℝ E F) measurable_fst
 
-omit [BorelSpace E] in
-lemma snd (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) : HasGaussianLaw Y P :=
+omit [BorelSpace E] [BorelSpace F] in
+lemma snd [OpensMeasurableSpace F] (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) :
+    HasGaussianLaw Y P :=
   hXY.map_of_measurable (.snd ℝ E F) measurable_snd
 
 variable [SecondCountableTopology E] {Y : Ω → E}
