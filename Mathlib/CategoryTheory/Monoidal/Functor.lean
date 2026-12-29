@@ -158,7 +158,7 @@ lemma whiskerLeft_μ_comp_μ (X Y Z : C) :
 
 variable {F} in
 /-- A functor that is isomorphic to a lax monoidal functor is lax monoidal. -/
-@[reducible, simps]
+@[instance_reducible, simps]
 def ofIso {G : C ⥤ D} (e : F ≅ G) : G.LaxMonoidal where
   ε := ε F ≫ e.hom.app _
   μ X Y := (e.inv.app _ ⊗ₘ e.inv.app _) ≫ μ F X Y ≫ e.hom.app _
