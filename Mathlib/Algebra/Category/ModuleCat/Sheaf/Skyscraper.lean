@@ -118,7 +118,7 @@ lemma skyscraperPresheafOfModules_presheaf :
 variable {M} in
 /-- Morphisms of modules over the fiber induce componentwise `R`-linear morphisms of
 skyscraper presheaves. -/
-lemma skyscraperSMul_naturality₂ {N : ModuleCat.{w} (Φ.presheafFiber.obj R).carrier} (φ : M ⟶ N)
+lemma skyscraperSMul_comp_map {N : ModuleCat.{w} (Φ.presheafFiber.obj R).carrier} (φ : M ⟶ N)
     (X : Cᵒᵖ) (r : R.obj X) :
     skyscraperSMul Φ R M X r ≫
         (Φ.skyscraperPresheafFunctor.map
