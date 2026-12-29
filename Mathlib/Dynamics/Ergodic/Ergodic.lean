@@ -279,7 +279,7 @@ theorem smul_measure {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞
     (hf : Ergodic f μ) (c : R) : Ergodic f (c • μ) :=
   ⟨hf.toMeasurePreserving.smul_measure _, hf.toPreErgodic.smul_measure _⟩
 
-theorem zero_measure {f : α → α} : @Ergodic α m f 0 where
+theorem zero_measure (f : α → α) : @Ergodic α m f 0 where
   aemeasurable := aemeasurable_zero_measure
   map_eq := by simp
   toPreErgodic := .zero_measure f
