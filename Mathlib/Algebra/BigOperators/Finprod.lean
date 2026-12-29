@@ -316,6 +316,57 @@ theorem smul_finsum {R M : Type*} [Semiring R] [IsDomain R] [AddCommGroup M] [Mo
 theorem finprod_inv_distrib [DivisionCommMonoid G] (f : α → G) : (∏ᶠ x, (f x)⁻¹) = (∏ᶠ x, f x)⁻¹ :=
   ((MulEquiv.inv G).map_finprod f).symm
 
+@[simp, norm_cast]
+lemma Nat.cast_finprod [Finite ι] {R : Type*} [CommSemiring R] (f : ι → ℕ) :
+    ↑(∏ᶠ x, f x : ℕ) = ∏ᶠ x, (f x : R) :=
+  (Nat.castRingHom R).map_finprod_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Nat.cast_finprod`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Nat.cast_finprod_of_charZero {R : Type*} [CommSemiring R] [CharZero R] (f : ι → ℕ) :
+    (∏ᶠ (x : ι), f x : ℕ) = ∏ᶠ (x : ι), (f x : R) :=
+  (Nat.castRingHom R).map_finprod_of_injective Nat.cast_injective _
+
+@[deprecated (since := "2026-12-22")]
+alias Nat.cast_finprod' := Nat.cast_finprod_of_charZero
+
+@[simp, norm_cast]
+lemma Int.cast_finprod [Finite ι] {R : Type*} [CommRing R] (f : ι → ℤ) :
+    ↑(∏ᶠ x, f x : ℤ) = ∏ᶠ x, (f x : R) :=
+  (Int.castRingHom R).map_finprod_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Int.cast_finprod`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Int.cast_finprod_of_charZero {R : Type*} [CommRing R] [CharZero R] (f : ι → ℤ) :
+    (∏ᶠ (x : ι), f x : ℤ) = ∏ᶠ (x : ι), (f x : R) :=
+  (Int.castRingHom R).map_finprod_of_injective Int.cast_injective _
+
+@[simp, norm_cast]
+lemma Nat.cast_finsum [Finite ι] {M : Type*} [AddCommMonoidWithOne M]
+    (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
+  (Nat.castAddMonoidHom M).map_finsum_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Nat.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Nat.cast_finsum_of_charZero {M : Type*} [AddCommMonoidWithOne M] [CharZero M]
+    (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
+  (Nat.castAddMonoidHom M).map_finsum_of_injective Nat.cast_injective f
+
+@[simp, norm_cast]
+lemma Int.cast_finsum [Finite ι] {M : Type*} [AddCommGroupWithOne M]
+    (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
+  (Int.castAddHom M).map_finsum_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Int.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Int.cast_finsum_of_charZero {M : Type*} [AddCommGroupWithOne M] [CharZero M]
+    (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
+  (Int.castAddHom M).map_finsum_of_injective Int.cast_injective f
+
 end sort
 
 section type
@@ -1133,6 +1184,14 @@ theorem finprod_eq_zero {M₀ : Type*} [CommMonoidWithZero M₀] (f : α → M�
   refine Finset.prod_eq_zero (hf.mem_toFinset.2 ?_) hx
   simp [hx]
 
+theorem finprod_eq_zero_iff {M₀ : Type*} [CommMonoidWithZero M₀] [NoZeroDivisors M₀] [Nontrivial M₀]
+    {f : α → M₀} (hf : HasFiniteMulSupport f) :
+    ∏ᶠ x, f x = 0 ↔ ∃ x, f x = 0 := by
+  rw [finprod_eq_prod f hf, Finset.prod_eq_zero_iff]
+  refine exists_congr fun x ↦ ?_
+  unfold HasFiniteMulSupport at hf
+  simp +contextual
+
 @[to_additive]
 theorem finprod_prod_comm (s : Finset β) (f : α → β → M)
     (h : ∀ b ∈ s, HasFiniteMulSupport fun a ↦ f a b) :
@@ -1348,30 +1407,9 @@ theorem finprod_emb_domain (f : α ↪ β) [DecidablePred (· ∈ Set.range f)] 
   finprod_emb_domain' f.injective g
 
 @[simp, norm_cast]
-lemma Nat.cast_finprod [Finite ι] {R : Type*} [CommSemiring R] (f : ι → ℕ) :
-    ↑(∏ᶠ x, f x : ℕ) = ∏ᶠ x, (f x : R) :=
-  (Nat.castRingHom R).map_finprod f.mulSupport.toFinite
-
-/-- This version does not assume that `ι` is finite (compare `Nat.cast_finprod`), but instead needs
-to assume characteristic zero to deal with the infinite case. -/
-@[simp, norm_cast]
-lemma Nat.cast_finprod' {R : Type*} [CommSemiring R] [CharZero R] (f : ι → ℕ) :
-    (∏ᶠ (x : ι), f x : ℕ) = ∏ᶠ (x : ι), (f x : R) := by
-  by_cases hf : f.HasFiniteMulSupport
-  · exact map_finprod (Nat.castRingHom R) hf
-  · have H : ¬ (fun i ↦ (f i : R)).HasFiniteMulSupport :=
-      fun h ↦ hf <| h.of_comp cast_one cast_injective
-    rw [finprod_of_not_hasFiniteMulSupport hf, finprod_of_not_hasFiniteMulSupport H, cast_one]
-
-@[simp, norm_cast]
 lemma Nat.cast_finprod_mem {s : Set ι} (hs : s.Finite) {R : Type*} [CommSemiring R] (f : ι → ℕ) :
     ↑(∏ᶠ x ∈ s, f x : ℕ) = ∏ᶠ x ∈ s, (f x : R) :=
   (Nat.castRingHom R).map_finprod_mem _ hs
-
-@[simp, norm_cast]
-lemma Nat.cast_finsum [Finite ι] {M : Type*} [AddCommMonoidWithOne M]
-    (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
-  (Nat.castAddMonoidHom M).map_finsum f.support.toFinite
 
 @[simp, norm_cast]
 lemma Nat.cast_finsum_mem {s : Set ι} (hs : s.Finite) {M : Type*}
