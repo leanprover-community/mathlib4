@@ -61,7 +61,7 @@ variable [∀ i, AddCommMonoid (P i)] [∀ i, Module R (P i)] [∀ i, Module.Pro
 /-- The tensor product `⨂[R] i, P i` of a finite collection of projective modules `P i` over a
 `CommSemiring` is projective.
 -/
-instance Projective : Projective R (⨂[R] i, P i) := by
+instance instProjective : Projective R (⨂[R] i, P i) := by
   obtain ⟨n, hι⟩ : ∃ (n : ℕ), Nat.card ι = n := ⟨_, rfl⟩
   induction n generalizing ι with
   | zero =>
