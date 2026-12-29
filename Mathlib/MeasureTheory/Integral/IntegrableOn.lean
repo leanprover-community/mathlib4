@@ -36,6 +36,7 @@ variable [TopologicalSpace X] [ENorm ε] [TopologicalSpace ε]
 
 /-- A function `f` is strongly measurable at a filter `l` w.r.t. a measure `μ` if it is
 ae strongly measurable w.r.t. `μ.restrict s` for some `s ∈ l`. -/
+@[fun_prop]
 def StronglyMeasurableAtFilter (f : α → X) (l : Filter α) (μ : Measure α := by volume_tac) :=
   ∃ s ∈ l, AEStronglyMeasurable f (μ.restrict s)
 
