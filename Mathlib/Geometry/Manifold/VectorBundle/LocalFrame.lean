@@ -59,8 +59,8 @@ Suppose `{sᵢ}` is a local frame on `U`, and `hs : IsLocalFrameOn s U`.
   ff all of its frame coefficients are
 * `MDifferentiable` versions of the previous three statements
 
-In the following lemmas, let `e` be a compatible local trivialisation of `V`, and `b` a basis of
-the model fiber `F`.
+In the following lemmas, let `e` be a linear local trivialisation of `V`, and `b` a basis of
+the model fiber `F`. The lemmas about smoothness assume that `e = trivializationAt F V x₀`.
 
 * `Bundle.Trivialization.basisAt e b`: for each `x ∈ e.baseSet`,
   return the basis of `V x` induced by `e` and `b`
@@ -111,7 +111,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   -- `F` model fiber
   (n : ℕ∞ω)
-  {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+  {V : M → Type*}
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x : M, TopologicalSpace (V x)]
   [FiberBundle F V]
@@ -325,18 +325,25 @@ end IsLocalFrame
 
 namespace Bundle.Trivialization
 
-variable [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V I] {ι : Type*} {x : M}
-  (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)) [MemTrivializationAtlas e]
+variable {ι : Type*} {x : M}
+
+section IsLinear
+
+omit [∀ x : M, TopologicalSpace (V x)] [FiberBundle F V]
+
+variable [TopologicalSpace (TotalSpace F V)]
+
+variable (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)) [e.IsLinear 𝕜]
   (b : Basis ι 𝕜 F)
 
-/-- Given a compatible local trivialisation `e` of `V` and a basis `b` of the model fiber `F`,
+/-- Given a linear local trivialisation `e` of `V` and a basis `b` of the model fiber `F`,
 return the corresponding basis of `V x`. -/
 def basisAt (hx : x ∈ e.baseSet) : Basis ι 𝕜 (V x) :=
   b.map (e.linearEquivAt (R := 𝕜) x hx).symm
 
 open scoped Classical in
 /--
-The local frame on `V` induced by a compatible local trivialization `e` of `V` and a basis
+The local frame on `V` induced by a linear local trivialization `e` of `V` and a basis
 `b` of the model fiber `F`. Use `e.localFrame b i` to access the `i`-th section in that frame.
 
 If `x` is outside of `e.baseSet`, this returns the junk value 0.
@@ -352,106 +359,119 @@ lemma localFrame_apply_of_mem_baseSet {i : ι} (hx : x ∈ e.baseSet) :
 lemma localFrame_apply_of_notMem {i : ι} (hx : x ∉ e.baseSet) : e.localFrame b i x = 0 := by
   simp [localFrame, hx]
 
-/-- Each local frame `{sᵢ} ∈ Γ(E)` of a `C^k` vector bundle, defined by a local trivialisation `e`,
-is `C^k` on `e.baseSet`. -/
-lemma contMDiffOn_localFrame_baseSet (i : ι) : CMDiff[e.baseSet] n (T% (e.localFrame b i)) := by
-  rw [e.contMDiffOn_section_baseSet_iff]
-  apply (contMDiffOn_const (c := b i)).congr
-  intro y hy
-  simp [hy, basisAt]
-
-variable (I) in
-/-- `b.localFrame e i` is indeed a local frame on `e.baseSet` -/
-lemma isLocalFrameOn_localFrame_baseSet : IsLocalFrameOn I F n (e.localFrame b) e.baseSet where
-  contMDiffOn i := e.contMDiffOn_localFrame_baseSet _ b i
-  linearIndependent := by
-    intro x hx
-    convert! (e.basisAt b hx).linearIndependent
-    simp [hx, basisAt]
-  generating := by
-    intro x hx
-    convert! (e.basisAt b hx).span_eq.ge
-    simp [hx, basisAt]
-
-lemma _root_.contMDiffAt_localFrame_of_mem (i : ι) (hx : x ∈ e.baseSet) :
-    CMDiffAt n (T% (e.localFrame b i)) x :=
-  (e.isLocalFrameOn_localFrame_baseSet I n b).contMDiffAt e.open_baseSet hx _
-
-variable [ContMDiffVectorBundle 1 F V I]
-
-variable (I) in
+open scoped Classical in
 /--
-Coefficients of a section `s` of `V` w.r.t. the local frame `b.localFrame e i`.
+Coefficients of a section `s` of `V` w.r.t. the local frame `e.localFrame b i`.
 
 If x is outside of `e.baseSet`, this returns the junk value 0.
 -/
 def localFrameCoeff (i : ι) : Π x : M, (V x →ₗ[𝕜] 𝕜) :=
-  (e.isLocalFrameOn_localFrame_baseSet I 1 b).coeff i
+  fun x ↦ if hx : x ∈ e.baseSet then (e.basisAt b hx).coord i else 0
 
 @[deprecated (since := "2026-07-26")] alias localFrame_coeff := localFrameCoeff
 
-variable {e b}
-variable {x x' : M}
-
-variable (e b) in
 @[simp]
 lemma localFrameCoeff_apply_of_notMem_baseSet (hx : x ∉ e.baseSet) (i : ι) :
-    e.localFrameCoeff I b i x = 0 := by
-  simpa [localFrameCoeff] using
-    (e.isLocalFrameOn_localFrame_baseSet I 1 b).coeff_apply_of_notMem hx i
+    e.localFrameCoeff b i x = 0 := by
+  simp [localFrameCoeff, hx]
 
 @[deprecated (since := "2026-07-26")]
 alias localFrame_coeff_apply_of_notMem_baseSet := localFrameCoeff_apply_of_notMem_baseSet
 
-variable (e b) in
 @[simp]
 lemma localFrameCoeff_apply_of_mem_baseSet (hx : x ∈ e.baseSet) (s : Π x : M, V x) (i : ι) :
-    (localFrameCoeff I e b i x) (s x) = (e.basisAt b hx).repr (s x) i := by
-  have he := e.isLocalFrameOn_localFrame_baseSet I 1 b
-  have hbasis : e.basisAt b hx = he.toBasisAt hx := by
-    ext j
-    simp [IsLocalFrameOn.toBasisAt, localFrame, basisAt, hx]
-  simp [localFrameCoeff, IsLocalFrameOn.coeff, hx, hbasis]
+    e.localFrameCoeff b i x (s x) = (e.basisAt b hx).repr (s x) i := by
+  simp [localFrameCoeff, hx]
 
 @[deprecated (since := "2026-07-26")]
 alias localFrame_coeff_apply_of_mem_baseSet := localFrameCoeff_apply_of_mem_baseSet
 
-variable {s s' : Π x : M, V x}
+variable {e b}
+variable {x' : M} {s s' : Π x : M, V x}
 
 lemma eq_sum_localFrameCoeff_smul [Fintype ι] (hx : x' ∈ e.baseSet) :
-    s x' = ∑ i, e.localFrameCoeff I b i x' (s x') • e.localFrame b i x' :=
-  (isLocalFrameOn_localFrame_baseSet I 1 e b).coeff_sum_eq s hx
+    s x' = ∑ i, e.localFrameCoeff b i x' (s x') • e.localFrame b i x' := by
+  simp [hx, (e.basisAt b hx).sum_repr]
 
 @[deprecated (since := "2026-07-26")]
 alias eq_sum_localFrame_coeff_smul := eq_sum_localFrameCoeff_smul
 
 variable (e b) in
-/-- A local frame locally spans the space of sections for `V`: for each local trivialisation `e`
-of `V` around `x`, we have
-`s = ∑ i, (LinearMap.piApply (b.localFrameCoeff e i) s) • b.localFrame e i` near `x`. -/
+/-- A local frame locally spans the space of sections for `V`: for each linear local trivialisation
+`e` of `V` around `x`, we have
+`s = ∑ i, (LinearMap.piApply (e.localFrameCoeff b i) s) • e.localFrame b i` near `x`. -/
 lemma eventually_eq_localFrame_sum_coeff_smul [Fintype ι] (hxe : x ∈ e.baseSet) :
-    ∀ᶠ x' in 𝓝 x, s x' = ∑ i, e.localFrameCoeff I b i x' (s x') • e.localFrame b i x' :=
+    ∀ᶠ x' in 𝓝 x, s x' = ∑ i, e.localFrameCoeff b i x' (s x') • e.localFrame b i x' :=
   eventually_nhds_iff.mpr ⟨e.baseSet, fun _ ↦ e.eq_sum_localFrameCoeff_smul, e.open_baseSet, hxe⟩
 
 variable (e b) in
 /-- The representation of `s` in a local frame at `x` only depends on `s` at `x`. -/
 lemma localFrameCoeff_congr {i : ι} (hss' : s x = s' x) :
-    e.localFrameCoeff I b i x (s x) = e.localFrameCoeff I b i x (s' x) := by
-  simpa using! (isLocalFrameOn_localFrame_baseSet I 1 e b).coeff_congr hss' i
+    e.localFrameCoeff b i x (s x) = e.localFrameCoeff b i x (s' x) := by
+  rw [hss']
 
 @[deprecated (since := "2026-07-26")] alias localFrame_coeff_congr := localFrameCoeff_congr
 
-variable {n}
-
 variable (e) in
-/-- Suppose `e` is a compatible trivialisation around `x ∈ M`, and `s` a bundle section.
+/-- Suppose `e` is a linear trivialisation around `x ∈ M`, and `s` a bundle section.
 Then the coefficient of `s` w.r.t. the local frame induced by `b` and `e`
 equals the coefficient of "`s x` read in the trivialisation `e`" for `b i`. -/
 lemma localFrameCoeff_eq_coeff (hxe : x ∈ e.baseSet) {i : ι} :
-    e.localFrameCoeff I b i x (s x) = b.repr (e ((T% s) x)).2 i := by
+    e.localFrameCoeff b i x (s x) = b.repr (e ((T% s) x)).2 i := by
   simp [e.localFrameCoeff_apply_of_mem_baseSet b hxe, basisAt]
 
 @[deprecated (since := "2026-07-26")] alias localFrame_coeff_eq_coeff := localFrameCoeff_eq_coeff
+
+end IsLinear
+
+variable [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V I] (x₀ : M) (b : Basis ι 𝕜 F)
+
+/-- Each local frame `{sᵢ} ∈ Γ(E)` of a `C^k` vector bundle, defined by a preferred local
+trivialisation, is `C^k` on its base set. -/
+lemma contMDiffOn_localFrame_baseSet (i : ι) :
+    CMDiff[(trivializationAt F V x₀).baseSet] n
+      (T% ((trivializationAt F V x₀).localFrame b i)) := by
+  rw [contMDiffOn_section_baseSet_iff]
+  apply (contMDiffOn_const (c := b i)).congr
+  intro y hy
+  simp [hy, basisAt]
+
+variable (I) in
+/-- `(trivializationAt F V x₀).localFrame b` is indeed a local frame on the base set of
+`trivializationAt F V x₀`. -/
+lemma isLocalFrameOn_localFrame_baseSet :
+    IsLocalFrameOn I F n ((trivializationAt F V x₀).localFrame b)
+      (trivializationAt F V x₀).baseSet where
+  contMDiffOn i := contMDiffOn_localFrame_baseSet _ x₀ b i
+  linearIndependent := by
+    intro x hx
+    convert! ((trivializationAt F V x₀).basisAt b hx).linearIndependent
+    simp [hx, basisAt]
+  generating := by
+    intro x hx
+    convert! ((trivializationAt F V x₀).basisAt b hx).span_eq.ge
+    simp [hx, basisAt]
+
+variable (I) in
+/-- The coefficients of a section in the local frame `(trivializationAt F V x₀).localFrame b`,
+defined for any local frame, agree with `Bundle.Trivialization.localFrameCoeff`. -/
+lemma coeff_isLocalFrameOn_localFrame_baseSet :
+    (isLocalFrameOn_localFrame_baseSet I n x₀ b).coeff =
+      (trivializationAt F V x₀).localFrameCoeff b := by
+  ext i x v
+  by_cases hx : x ∈ (trivializationAt F V x₀).baseSet
+  · have : (isLocalFrameOn_localFrame_baseSet I n x₀ b).toBasisAt hx =
+        (trivializationAt F V x₀).basisAt b hx := by
+      ext j
+      simp [IsLocalFrameOn.toBasisAt, hx]
+    simp [IsLocalFrameOn.coeff, localFrameCoeff, hx, this]
+  · simp [hx]
+
+variable {x₀} in
+lemma _root_.contMDiffAt_localFrame_of_mem (i : ι) (hx : x ∈ (trivializationAt F V x₀).baseSet) :
+    CMDiffAt n (T% ((trivializationAt F V x₀).localFrame b i)) x :=
+  (isLocalFrameOn_localFrame_baseSet I n x₀ b).contMDiffAt
+    (trivializationAt F V x₀).open_baseSet hx _
 
 end Bundle.Trivialization
 
@@ -462,16 +482,18 @@ _any_ local frame (e.g., for all real bundles which admit a continuous bundle me
 proven in `OrthonormalFrame.lean`).
 -/
 
-variable [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
-  {e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)} [MemTrivializationAtlas e]
-  {ι : Type*} (b : Basis ι 𝕜 F) {s : Π x : M, V x} {t : Set M} {k : ℕ∞ω} {x x' : M}
+variable [VectorBundle 𝕜 F V]
+  {ι : Type*} (b : Basis ι 𝕜 F) {x₀ : M} {s : Π x : M, V x} {t : Set M} {k : ℕ∞ω} {x x' : M}
   [FiniteDimensional 𝕜 F] [CompleteSpace 𝕜] [ContMDiffVectorBundle k F V I]
 
-/-- If `s` is `C^k` at `x`, so is its coefficient `b.localFrameCoeff e i` in the local frame
-near `x` induced by `e` and `b` -/
-lemma contMDiffAt_localFrameCoeff (hxe : x ∈ e.baseSet) (hs : CMDiffAt k (T% s) x) (i : ι) :
-    CMDiffAt k ((LinearMap.piApply (e.localFrameCoeff I b i)) s) x := by
+/-- If `s` is `C^k` at `x`, so is its coefficient `e.localFrameCoeff b i` in the local frame
+near `x` induced by `e` and `b`.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma contMDiffAt_localFrameCoeff (hxe : x ∈ (trivializationAt F V x₀).baseSet)
+    (hs : CMDiffAt k (T% s) x) (i : ι) :
+    CMDiffAt k ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) x := by
   -- This boils down to computing the frame coefficients in a local trivialisation.
+  let e := trivializationAt F V x₀
   -- step 1: on e.baseSet, we know compute the coefficient very well
   let aux := fun x ↦ b.repr (e ((T% s) x)).2 i
   -- Since `e.baseSet` is open, this is sufficient.
@@ -479,11 +501,11 @@ lemma contMDiffAt_localFrameCoeff (hxe : x ∈ e.baseSet) (hs : CMDiffAt k (T% s
     apply this.congr_of_eventuallyEq ?_
     apply eventuallyEq_of_mem (s := e.baseSet) (by simp [e.open_baseSet.mem_nhds hxe])
     intro y hy
-    simp [aux, e.localFrameCoeff_eq_coeff hy]
+    simp [aux, e, Trivialization.localFrameCoeff_eq_coeff _ hy]
   simp only [aux]
   -- step 2: `s` read in trivialization `e` is `C^k`
   have h₁ : CMDiffAt k (fun x ↦ (e ((T% s) x)).2) x := by
-    simpa using (e.contMDiffAt_section_iff hxe).1 hs
+    simpa using (Trivialization.contMDiffAt_section_iff hxe).1 hs
   -- step 3: `b.repr` is a linear map, so the composition is smooth
   let breprl : F →ₗ[𝕜] 𝕜 :=
     { toFun v := b.repr v i
@@ -496,41 +518,51 @@ lemma contMDiffAt_localFrameCoeff (hxe : x ∈ e.baseSet) (hs : CMDiffAt k (T% s
 @[deprecated (since := "2026-07-26")]
 alias contMDiffAt_localFrame_coeff := contMDiffAt_localFrameCoeff
 
-/-- If `s` is `C^k` on `t ⊆ e.baseSet`, so is its coefficient `b.localFrameCoeff e i`
-in the local frame induced by `e` -/
-lemma contMDiffOn_localFrameCoeff (ht : IsOpen t) (ht' : t ⊆ e.baseSet)
+/-- If `s` is `C^k` on `t ⊆ e.baseSet`, so is its coefficient `e.localFrameCoeff b i`
+in the local frame induced by `e`.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma contMDiffOn_localFrameCoeff (ht : IsOpen t) (ht' : t ⊆ (trivializationAt F V x₀).baseSet)
     (hs : CMDiff[t] k (T% s)) (i : ι) :
-    CMDiff[t] k ((LinearMap.piApply (e.localFrameCoeff I b i)) s) :=
+    CMDiff[t] k ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) :=
   fun _ hx ↦ (contMDiffAt_localFrameCoeff b (ht' hx)
     (hs.contMDiffAt (ht.mem_nhds hx)) i).contMDiffWithinAt
 
 @[deprecated (since := "2026-07-26")]
 alias contMDiffOn_localFrame_coeff := contMDiffOn_localFrameCoeff
 
-/-- If `s` is `C^k` on `e.baseSet`, so is its coefficient `b.localFrameCoeff e i`
-in the local frame induced by `e` -/
-lemma contMDiffOn_baseSet_localFrameCoeff (hs : CMDiff[e.baseSet] k (T% s)) (i : ι) :
-    CMDiff[e.baseSet] k ((LinearMap.piApply (e.localFrameCoeff I b i)) s) :=
-  contMDiffOn_localFrameCoeff b e.open_baseSet (subset_refl _) hs _
+/-- If `s` is `C^k` on `e.baseSet`, so is its coefficient `e.localFrameCoeff b i`
+in the local frame induced by `e`.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma contMDiffOn_baseSet_localFrameCoeff
+    (hs : CMDiff[(trivializationAt F V x₀).baseSet] k (T% s)) (i : ι) :
+    CMDiff[(trivializationAt F V x₀).baseSet] k
+      ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) :=
+  contMDiffOn_localFrameCoeff b (trivializationAt F V x₀).open_baseSet (subset_refl _) hs _
 
 @[deprecated (since := "2026-07-26")]
 alias contMDiffOn_baseSet_localFrame_coeff := contMDiffOn_baseSet_localFrameCoeff
 
 /-- A section `s` of `V` is `C^k` at `x ∈ e.baseSet` iff each of its
-coefficients `(LinearMap.piApply (b.localFrameCoeff e i) s)` in a local frame near `x` is -/
-lemma contMDiffAt_iff_localFrameCoeff (hx : x' ∈ e.baseSet) :
-    CMDiffAt k (T% s) x' ↔ ∀ i, CMDiffAt k ((LinearMap.piApply (e.localFrameCoeff I b i)) s) x' :=
+coefficients `(LinearMap.piApply (e.localFrameCoeff b i) s)` in a local frame near `x` is.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma contMDiffAt_iff_localFrameCoeff (hx : x' ∈ (trivializationAt F V x₀).baseSet) :
+    CMDiffAt k (T% s) x' ↔
+      ∀ i, CMDiffAt k ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) x' :=
   ⟨fun h i ↦ contMDiffAt_localFrameCoeff b hx h i,
-    fun hi ↦ (e.isLocalFrameOn_localFrame_baseSet I k b).contMDiffAt_of_coeff hi
-    (e.open_baseSet.mem_nhds hx)⟩
+    fun hi ↦ (Trivialization.isLocalFrameOn_localFrame_baseSet I k x₀ b).contMDiffAt_of_coeff
+      (by rwa [Trivialization.coeff_isLocalFrameOn_localFrame_baseSet])
+      ((trivializationAt F V x₀).open_baseSet.mem_nhds hx)⟩
 
 @[deprecated (since := "2026-07-26")]
 alias contMDiffAt_iff_localFrame_coeff := contMDiffAt_iff_localFrameCoeff
 
 /-- A section `s` of `V` is `C^k` on `t ⊆ e.baseSet` iff each of its
-coefficients `(LinearMap.piApply (b.localFrameCoeff e i) s)` in a local frame near `x` is -/
-lemma contMDiffOn_iff_localFrameCoeff (ht : IsOpen t) (ht' : t ⊆ e.baseSet) :
-    CMDiff[t] k (T% s) ↔ ∀ i, CMDiff[t] k ((LinearMap.piApply (e.localFrameCoeff I b i)) s) := by
+coefficients `(LinearMap.piApply (e.localFrameCoeff b i) s)` in a local frame near `x` is.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma contMDiffOn_iff_localFrameCoeff (ht : IsOpen t)
+    (ht' : t ⊆ (trivializationAt F V x₀).baseSet) :
+    CMDiff[t] k (T% s) ↔
+      ∀ i, CMDiff[t] k ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) := by
   refine ⟨fun h i ↦ contMDiffOn_localFrameCoeff b ht ht' h _, fun h x hx ↦ ?_⟩
   exact (contMDiffAt_iff_localFrameCoeff b (ht' hx)).mpr
     (fun i ↦ (h i x hx).contMDiffAt (ht.mem_nhds hx)) |>.contMDiffWithinAt
@@ -539,11 +571,13 @@ lemma contMDiffOn_iff_localFrameCoeff (ht : IsOpen t) (ht' : t ⊆ e.baseSet) :
 alias contMDiffOn_iff_localFrame_coeff := contMDiffOn_iff_localFrameCoeff
 
 /-- A section `s` of `V` is `C^k` on a trivialisation domain `e.baseSet` iff each of its
-coefficients `(LinearMap.piApply (b.localFrameCoeff e i) s)` in a local frame near `x` is -/
+coefficients `(LinearMap.piApply (e.localFrameCoeff b i) s)` in a local frame near `x` is.
+Here `e` stands for `trivializationAt F V x₀`. -/
 lemma contMDiffOn_baseSet_iff_localFrameCoeff :
-    CMDiff[e.baseSet] k (T% s) ↔
-      ∀ i, CMDiff[e.baseSet] k ((LinearMap.piApply (e.localFrameCoeff I b i)) s) := by
-  rw [contMDiffOn_iff_localFrameCoeff b e.open_baseSet (subset_refl _)]
+    CMDiff[(trivializationAt F V x₀).baseSet] k (T% s) ↔
+      ∀ i, CMDiff[(trivializationAt F V x₀).baseSet] k
+        ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) := by
+  rw [contMDiffOn_iff_localFrameCoeff b (trivializationAt F V x₀).open_baseSet (subset_refl _)]
 
 @[deprecated (since := "2026-07-26")]
 alias contMDiffOn_baseSet_iff_localFrame_coeff := contMDiffOn_baseSet_iff_localFrameCoeff
@@ -551,12 +585,16 @@ alias contMDiffOn_baseSet_iff_localFrame_coeff := contMDiffOn_baseSet_iff_localF
 -- Differentiability of a section can be checked in terms of its local frame coefficients
 section MDifferentiable
 
-/-- If `s` is differentiable at `x`, so is its coefficient `b.localFrameCoeff e i` in the local
-frame near `x` induced by `e` and `b` -/
+variable [ContMDiffVectorBundle 1 F V I]
+
+/-- If `s` is differentiable at `x`, so is its coefficient `e.localFrameCoeff b i` in the local
+frame near `x` induced by `e` and `b`.
+Here `e` stands for `trivializationAt F V x₀`. -/
 lemma mdifferentiableAt_localFrameCoeff
-    (hxe : x ∈ e.baseSet) (hs : MDiffAt (T% s) x) (i : ι) :
-    MDiffAt ((LinearMap.piApply (e.localFrameCoeff I b i)) s) x := by
+    (hxe : x ∈ (trivializationAt F V x₀).baseSet) (hs : MDiffAt (T% s) x) (i : ι) :
+    MDiffAt ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) x := by
   -- This boils down to computing the frame coefficients in a local trivialisation.
+  let e := trivializationAt F V x₀
   -- step 1: on `e.baseSet`, we know the coefficient very well
   let aux := fun x ↦ b.repr (e ((T% s) x)).2 i
   -- Since `e.baseSet` is open, this is sufficient.
@@ -564,11 +602,11 @@ lemma mdifferentiableAt_localFrameCoeff
     apply this.congr_of_eventuallyEq
     apply eventuallyEq_of_mem (s := e.baseSet) (by simp [e.open_baseSet.mem_nhds hxe])
     intro y hy
-    simp [aux, e.localFrameCoeff_eq_coeff hy]
+    simp [aux, e, Trivialization.localFrameCoeff_eq_coeff _ hy]
   simp only [aux]
   -- step 2: `s` read in trivialization `e` is differentiable
   have h₁ : MDiffAt (fun x ↦ (e ((T% s) x)).2) x := by
-    simpa using (e.mdifferentiableAt_section_iff I s hxe).1 hs
+    simpa using (Trivialization.mdifferentiableAt_section_iff I s hxe).1 hs
   -- step 3: `b.repr` is a linear map, so the composition is smooth
   let breprl : F →ₗ[𝕜] 𝕜 :=
     { toFun v := b.repr v i
@@ -581,31 +619,41 @@ lemma mdifferentiableAt_localFrameCoeff
 @[deprecated (since := "2026-07-26")]
 alias mdifferentiableAt_localFrame_coeff := mdifferentiableAt_localFrameCoeff
 
-/-- If `s` is differentiable on `t ⊆ e.baseSet`, so is its coefficient `b.localFrameCoeff e i`
-in the local frame induced by `e` -/
-lemma mdifferentiableOn_localFrameCoeff (ht : IsOpen t) (ht' : t ⊆ e.baseSet)
-    (hs : MDiff[t] (T% s)) (i : ι) : MDiff[t] ((LinearMap.piApply (e.localFrameCoeff I b i)) s) :=
+/-- If `s` is differentiable on `t ⊆ e.baseSet`, so is its coefficient `e.localFrameCoeff b i`
+in the local frame induced by `e`.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma mdifferentiableOn_localFrameCoeff (ht : IsOpen t)
+    (ht' : t ⊆ (trivializationAt F V x₀).baseSet)
+    (hs : MDiff[t] (T% s)) (i : ι) :
+    MDiff[t] ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) :=
   fun _ hx ↦ (mdifferentiableAt_localFrameCoeff b (ht' hx)
     (hs.mdifferentiableAt (ht.mem_nhds hx)) i).mdifferentiableWithinAt
 
 @[deprecated (since := "2026-07-26")]
 alias mdifferentiableOn_localFrame_coeff := mdifferentiableOn_localFrameCoeff
 
-/-- If `s` is differentiable on `e.baseSet`, so is its coefficient `b.localFrameCoeff e i` in the
-local frame induced by `e` -/
-lemma mdifferentiableOn_baseSet_localFrameCoeff (hs : MDiff[e.baseSet] (T% s)) (i : ι) :
-    MDiff[e.baseSet] ((LinearMap.piApply (e.localFrameCoeff I b i)) s) :=
-  mdifferentiableOn_localFrameCoeff b e.open_baseSet (subset_refl _) hs _
+/-- If `s` is differentiable on `e.baseSet`, so is its coefficient `e.localFrameCoeff b i` in the
+local frame induced by `e`.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma mdifferentiableOn_baseSet_localFrameCoeff
+    (hs : MDiff[(trivializationAt F V x₀).baseSet] (T% s)) (i : ι) :
+    MDiff[(trivializationAt F V x₀).baseSet]
+      ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) :=
+  mdifferentiableOn_localFrameCoeff b (trivializationAt F V x₀).open_baseSet (subset_refl _) hs _
 
 @[deprecated (since := "2026-07-26")]
 alias mdifferentiableOn_baseSet_localFrame_coeff := mdifferentiableOn_baseSet_localFrameCoeff
 
 /-- A section `s` of `V` is differentiable at `x ∈ e.baseSet` iff each of its
-coefficients `(LinearMap.piApply (b.localFrameCoeff e i) s)` in a local frame near `x` is -/
-lemma mdifferentiableAt_iff_localFrameCoeff (hx : x' ∈ e.baseSet) :
-    MDiffAt (T% s) x' ↔ ∀ i, MDiffAt ((LinearMap.piApply (e.localFrameCoeff I b i)) s) x' :=
+coefficients `(LinearMap.piApply (e.localFrameCoeff b i) s)` in a local frame near `x` is.
+Here `e` stands for `trivializationAt F V x₀`. -/
+lemma mdifferentiableAt_iff_localFrameCoeff (hx : x' ∈ (trivializationAt F V x₀).baseSet) :
+    MDiffAt (T% s) x' ↔
+      ∀ i, MDiffAt ((LinearMap.piApply ((trivializationAt F V x₀).localFrameCoeff b i)) s) x' :=
   ⟨fun h i ↦ mdifferentiableAt_localFrameCoeff b hx h i, fun hi ↦
-    (e.isLocalFrameOn_localFrame_baseSet I 1 b).mdifferentiableAt_of_coeff_aux hi e.open_baseSet hx⟩
+    (Trivialization.isLocalFrameOn_localFrame_baseSet I 1 x₀ b).mdifferentiableAt_of_coeff_aux
+      (by rwa [Trivialization.coeff_isLocalFrameOn_localFrame_baseSet])
+      (trivializationAt F V x₀).open_baseSet hx⟩
 
 @[deprecated (since := "2026-07-26")]
 alias mdifferentiableAt_iff_localFrame_coeff := mdifferentiableAt_iff_localFrameCoeff

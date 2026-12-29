@@ -140,7 +140,7 @@ private def findModelFiber? (V : Expr) : MetaM (Option Expr) := do
     /- Note: we do not use `match_expr` here since that would require importing
     `Mathlib.Topology.FiberBundle.Basic` to resolve `FiberBundle`. -/
     match declType with
-    | mkApp7 (.const `FiberBundle _) _ F _ _ E _ _ => do
+    | mkApp6 (.const `FiberBundle _) _ F _ _ E _ => do
       if ← withReducible (pureIsDefEq E V) then
         trace[Elab.DiffGeo.TotalSpaceMk] "found `FiberBundle` instance for model fiber {← ppExpr F}"
         return some F

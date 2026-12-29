@@ -19,7 +19,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (n : WithTop ℕ∞)
-  (V : M → Type*) [TopologicalSpace (TotalSpace F V)]
+  (V : M → Type*)
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x : M, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul 𝕜 (V x)]
@@ -54,7 +54,7 @@ variable {f : TotalSpace F V → N} {x : TotalSpace F V} in #check mfderiv (I.pr
 -- For a fiber bundle over a normed space, we still infer a model with corners.
 /-- info: mfderiv% f x : TangentSpace J x →L[𝕜] TangentSpace (𝓘(𝕜, E).prod 𝓘(𝕜, F)) (f x) -/
 #guard_msgs in
-variable {V' : E → Type*} [TopologicalSpace (TotalSpace F V')] [∀ x : E, TopologicalSpace (V' x)]
+variable {V' : E → Type*} [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle F V'] {f : N → TotalSpace F V'} {x : N} in #check mfderiv% f x
 
 -- We don't do so for a fiber bundle over a product of normed spaces: there are several possible
@@ -65,7 +65,7 @@ error: Could not find a model with corners for `TotalSpace F V'`.
 Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
 -/
 #guard_msgs in
-variable {V' : (E × E')→ Type*} [TopologicalSpace (TotalSpace F V')] [∀ x, TopologicalSpace (V' x)]
+variable {V' : (E × E')→ Type*} [∀ x, TopologicalSpace (V' x)]
   [FiberBundle F V'] {f : N → TotalSpace F V'} {x : N} in
 #check mfderiv% f x
 
@@ -73,12 +73,12 @@ variable {V' : (E × E')→ Type*} [TopologicalSpace (TotalSpace F V')] [∀ x, 
 
 /-- info: mfderiv% f x : TangentSpace J x →L[𝕜] TangentSpace (𝓘(𝕜, E).prod 𝓘(𝕜, F × F)) (f x) -/
 #guard_msgs in
-variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F × F) V')] [∀ x : E, TopologicalSpace (V' x)]
+variable {V' : E → Type*} [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle (F × F) V'] {f : N → TotalSpace (F × F) V'} {x : N} in #check mfderiv% f x
 
 /-- info: mfderiv% f x : TangentSpace J x →L[𝕜] TangentSpace (𝓘(𝕜, E).prod 𝓘(𝕜, F →L[𝕜] F)) (f x) -/
 #guard_msgs in
-variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F →L[𝕜] F) V')] [∀ x : E, TopologicalSpace (V' x)]
+variable {V' : E → Type*} [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle (F →L[𝕜] F) V'] {f : N → TotalSpace (F →L[𝕜] F) V'} {x : N} in
 #check mfderiv% f x
 
@@ -86,7 +86,7 @@ variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F →L[𝕜] F) V')] 
 info: mfderiv% f x : TangentSpace J x →L[𝕜] TangentSpace (𝓘(𝕜, E).prod 𝓘(𝕜, F × (F →L[𝕜] F))) (f x)
 -/
 #guard_msgs in
-variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F × (F →L[𝕜] F)) V')] [∀ x : E, TopologicalSpace (V' x)]
+variable {V' : E → Type*} [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle (F × (F →L[𝕜] F)) V'] {f : N → TotalSpace (F × (F →L[𝕜] F)) V'} {x : N} in
 #check mfderiv% f x
 
@@ -94,7 +94,7 @@ variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F × (F →L[𝕜] F)
 info: mfderiv% f x : TangentSpace J x →L[𝕜] TangentSpace (𝓘(𝕜, E).prod 𝓘(𝕜, (F →L[𝕜] F) × F)) (f x)
 -/
 #guard_msgs in
-variable {V' : E → Type*} [TopologicalSpace (TotalSpace ((F →L[𝕜] F) × F) V')] [∀ x : E, TopologicalSpace (V' x)]
+variable {V' : E → Type*} [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle ((F →L[𝕜] F) × F) V'] {f : N → TotalSpace ((F →L[𝕜] F) × F) V'} {x : N} in
 #check mfderiv% f x
 
@@ -102,7 +102,7 @@ variable {V' : E → Type*} [TopologicalSpace (TotalSpace ((F →L[𝕜] F) × F
 info: mfderiv% f x : TangentSpace J x →L[𝕜] TangentSpace (𝓘(𝕜, E).prod 𝓘(𝕜, F × (F →L[𝕜] F →L[𝕜] F))) (f x)
 -/
 #guard_msgs in
-variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F × (F →L[𝕜] F →L[𝕜] F)) V')] [∀ x : E, TopologicalSpace (V' x)]
+variable {V' : E → Type*} [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle (F × (F →L[𝕜] F →L[𝕜] F)) V'] {f : N → TotalSpace (F × (F →L[𝕜] F →L[𝕜] F)) V'} {x : N} in
 #check mfderiv% f x
 
@@ -110,6 +110,6 @@ variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F × (F →L[𝕜] F 
 info: mfderiv% f x : TangentSpace J x →L[𝕜] TangentSpace (𝓘(𝕜, E).prod 𝓘(𝕜, F [⋀^Unit]→L[𝕜] F)) (f x)
 -/
 #guard_msgs in
-variable {V' : E → Type*} [TopologicalSpace (TotalSpace (F [⋀^Unit]→L[𝕜] F) V')] [∀ x : E, TopologicalSpace (V' x)]
+variable {V' : E → Type*} [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle (F [⋀^Unit]→L[𝕜] F) V'] {f : N → TotalSpace (F [⋀^Unit]→L[𝕜] F) V'} {x : N} in
 #check mfderiv% f x

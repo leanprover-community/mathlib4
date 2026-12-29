@@ -37,30 +37,29 @@ section
 variable {𝕜 B F₁ F₂ M ι : Type*} {n : WithTop ℕ∞} [Fintype ι]
   {E₁ : B → Type*} {E₂ : B → Type*} [NontriviallyNormedField 𝕜]
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
-  [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)] [∀ x, AddCommGroup (E₂ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [∀ x, AddCommGroup (E₂ x)]
   [∀ x, Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
-  [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)]
   {EB : Type*}
   [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B] [ChartedSpace HB B] {EM : Type*}
   [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type*} [TopologicalSpace HM]
   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
-  [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] {e₁ e₁' : Trivialization F₁ (π F₁ E₁)}
-  {e₂ e₂' : Trivialization F₂ (π F₂ E₂)}
+  [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
 local notation "AE₁E₂" => TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun (b : B) ↦ E₁ b [⋀^ι]→L[𝕜] E₂ b)
 
 section
 
 theorem contMDiffOn_continuousAlternatingMapCoordChange [CharZero 𝕜]
-    [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
-    [MemTrivializationAtlas e₂] [MemTrivializationAtlas e₂'] :
-    CMDiff[e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)] n
-      (continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂') := by
-  have h₁ := contMDiffOn_coordChangeL (IB := IB) e₁' e₁ (n := n)
-  have h₂ := contMDiffOn_coordChangeL (IB := IB) e₂ e₂' (n := n)
+    [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB] (b₀ b₁ : B) :
+    CMDiff[(trivializationAt F₁ E₁ b₀).baseSet ∩ (trivializationAt F₂ E₂ b₀).baseSet ∩
+        ((trivializationAt F₁ E₁ b₁).baseSet ∩ (trivializationAt F₂ E₂ b₁).baseSet)] n
+      (continuousAlternatingMapCoordChange 𝕜 ι (trivializationAt F₁ E₁ b₀)
+        (trivializationAt F₁ E₁ b₁) (trivializationAt F₂ E₂ b₀) (trivializationAt F₂ E₂ b₁)) := by
+  have h₁ := contMDiffOn_coordChangeL (IB := IB) F₁ E₁ b₁ b₀ (n := n)
+  have h₂ := contMDiffOn_coordChangeL (IB := IB) F₂ E₂ b₀ b₁ (n := n)
   refine (h₁.mono ?_).continuousAlternatingMapCongr (h₂.mono ?_) <;> mfld_set_tac
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
@@ -91,13 +90,13 @@ end
 section
 
 theorem mdifferentiableOn_continuousAlternatingMapCoordChange [CharZero 𝕜]
-    [ContMDiffVectorBundle 1 F₁ E₁ IB] [ContMDiffVectorBundle 1 F₂ E₂ IB]
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
-    [MemTrivializationAtlas e₂] [MemTrivializationAtlas e₂'] :
-    MDiff[e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)]
-      (continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂') := by
+    [ContMDiffVectorBundle 1 F₁ E₁ IB] [ContMDiffVectorBundle 1 F₂ E₂ IB] (b₀ b₁ : B) :
+    MDiff[(trivializationAt F₁ E₁ b₀).baseSet ∩ (trivializationAt F₂ E₂ b₀).baseSet ∩
+        ((trivializationAt F₁ E₁ b₁).baseSet ∩ (trivializationAt F₂ E₂ b₁).baseSet)]
+      (continuousAlternatingMapCoordChange 𝕜 ι (trivializationAt F₁ E₁ b₀)
+        (trivializationAt F₁ E₁ b₁) (trivializationAt F₂ E₂ b₀) (trivializationAt F₂ E₂ b₁)) := by
   apply ContMDiffOn.mdifferentiableOn _ one_ne_zero
-  exact contMDiffOn_continuousAlternatingMapCoordChange
+  exact contMDiffOn_continuousAlternatingMapCoordChange b₀ b₁
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
@@ -125,9 +124,9 @@ variable [CharZero 𝕜] [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, Continu
 instance Bundle.ContinuousAlternatingMap.vectorPrebundle.isContMDiff :
     (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).IsContMDiff IB n where
   exists_contMDiffCoordChange := by
-    rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩ _ ⟨e₁', e₂', he₁', he₂', rfl⟩
-    exact ⟨continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂',
-      contMDiffOn_continuousAlternatingMapCoordChange,
+    intro b₀ b₁
+    exact ⟨continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _,
+      contMDiffOn_continuousAlternatingMapCoordChange b₀ b₁,
       continuousAlternatingMapCoordChange_apply⟩
 
 instance ContMDiffVectorBundle.continuousAlternatingMap :
@@ -147,9 +146,9 @@ Also a third manifold `M`, which will be the source of all our maps.
 variable {𝕜 F₁ F₂ B₁ B₂ M ι : Type*} [Fintype ι]
   {E₁ : B₁ → Type*} {E₂ : B₂ → Type*} [NontriviallyNormedField 𝕜]
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
-  [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)] [∀ x, AddCommGroup (E₂ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [∀ x, AddCommGroup (E₂ x)]
   [∀ x, Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
-  [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)]
   {EB₁ : Type*}
   [NormedAddCommGroup EB₁] [NormedSpace 𝕜 EB₁] {HB₁ : Type*} [TopologicalSpace HB₁]
   {IB₁ : ModelWithCorners 𝕜 EB₁ HB₁} [TopologicalSpace B₁] [ChartedSpace HB₁ B₁]
@@ -346,13 +345,13 @@ Also a second manifold `M`, which will be the source of all our maps.
 variable {𝕜 B F₁ F₂ F₃ M ι : Type*} [Fintype ι] [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
   {E₁ : B → Type*}
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
-  [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
+  [∀ x, TopologicalSpace (E₁ x)]
   {E₂ : B → Type*} [∀ x, AddCommGroup (E₂ x)]
   [∀ x, Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
-  [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)]
   {E₃ : B → Type*} [∀ x, AddCommGroup (E₃ x)]
   [∀ x, Module 𝕜 (E₃ x)] [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
-  [TopologicalSpace (TotalSpace F₃ E₃)] [∀ x, TopologicalSpace (E₃ x)]
+  [∀ x, TopologicalSpace (E₃ x)]
   {EB : Type*}
   [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B] [ChartedSpace HB B] {EM : Type*}

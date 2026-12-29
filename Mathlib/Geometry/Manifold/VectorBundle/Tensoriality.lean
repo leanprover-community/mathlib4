@@ -49,14 +49,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable
   (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-  {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+  {V : M → Type*}
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x : M, TopologicalSpace (V x)]
   [FiberBundle F V]
 
 variable
   (F' : Type*) [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
-  {V' : M → Type*} [TopologicalSpace (TotalSpace F' V')]
+  {V' : M → Type*}
   [∀ x, AddCommGroup (V' x)] [∀ x, Module 𝕜 (V' x)] [∀ x : M, TopologicalSpace (V' x)]
   [FiberBundle F' V']
 
@@ -139,9 +139,9 @@ lemma pointwise (hΦ : TensorialAt I F Φ x) {σ σ' : Π x : M, V x}
   have x_mem : x ∈ t.baseSet := FiberBundle.mem_baseSet_trivializationAt F V x
   let b := Basis.ofVectorSpace 𝕜 F
   let s := t.localFrame b
-  let c := t.localFrameCoeff I b
+  let c := t.localFrameCoeff b
   have hs (i) : MDiffAt (T% (s i)) x :=
-    (contMDiffAt_localFrame_of_mem 1 _ b i x_mem).mdifferentiableAt (by simp)
+    (contMDiffAt_localFrame_of_mem 1 b i x_mem).mdifferentiableAt (by simp)
   have hc {σ : (x : M) → V x} (hσ : MDiffAt (T% σ) x) (i) :
       MDiffAt (LinearMap.piApply (c i) σ) x :=
     mdifferentiableAt_localFrameCoeff b x_mem hσ i
