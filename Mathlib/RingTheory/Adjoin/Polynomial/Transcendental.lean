@@ -13,13 +13,15 @@ public import Mathlib.RingTheory.Algebraic.Basic
 This file establishes some basic properties about `R[s]` when `s` is transcendental over `R`.
 These are mostly just carried over from the polynomial ring `R[X]`.
 
-## Main definitions:
+## Main definitions
+
 * `Polynomial.algEquivOfTranscendental`: Given a transcendental element `s : S` over `R`, the
   `R`-algebra equivalence between `R[X]` and `R[s]` given by sending `X` to `s`.
 * `Algebra.adjoin.evalOfTranscendental`: If `s : S` is transcendental over `R`,
   we get an `R`-algebra homomorphism given by evaluation at some element `c`.
 
 ## Main results
+
 * `Transcendental.euclideanDomainAdjoin`: Given a transcendental element `s : S` over `F`, `F[s]`
   is a euclidean domain.
 * `Transcendental.uniqueFactorizationMonoid_adjoin`: Given a transcendental element `s : S` over
@@ -52,8 +54,13 @@ between `R[X]` and `R[s]` given by sending `X` to `s`. -/
     exact ⟨r, by ext; simp⟩
 
 @[simp]
+theorem toRingHom_algEquivOfTranscendental (h : Transcendental R s) :
+    (algEquivOfTranscendental R s h).toRingHom = (aeval (R := R) (A := R[s]) s).toRingHom :=
+  rfl
+
+@[deprecated toRingHom_algEquivOfTranscendental +typeChanged (since := "2026-12-09")]
 theorem algEquivOfTranscendental_coe (h : Transcendental R s) :
-    (algEquivOfTranscendental R s h : R[X] →+* R[s]) = aeval (R := R) (A := R[s]) s :=
+    RingHom.ofClass (algEquivOfTranscendental R s h) = .ofClass (aeval (R := R) (A := R[s]) s) :=
   rfl
 
 @[simp]
@@ -81,7 +88,8 @@ open Ideal Polynomial
 
 variable {T : Type*} [CommRing T] [Algebra R T] {p : R[X]}
 
-/-- If `s : S` is transcendental over `R`, we get an `R`-algebra homomorphism given by
+/--
+If `s : S` is transcendental over `R`, we get an `R`-algebra homomorphism given by
 evaluation at some element `c`.
 
 For the more general case where `s` is not nec. transcendental see `Algebra.adjoin.liftSingleton`.

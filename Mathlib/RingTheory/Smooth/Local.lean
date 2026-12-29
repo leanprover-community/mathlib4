@@ -24,7 +24,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing S] [Algebra R S]
 namespace Algebra
 
 /--
-The **Jacobian criterion** for smoothness of local algebras.
+The *Jacobian criterion* for smoothness of local algebras.
 Suppose `S` is a local `R`-algebra, and `0 → I → P → S → 0` is a presentation such that
 `P` is formally-smooth over `R`, `Ω[P⁄R]` is finite free over `P`,
 (typically satisfied when `P` is the localization of a polynomial ring of finite type)
@@ -61,7 +61,7 @@ theorem FormallySmooth.iff_injective_cotangentComplexBaseChange_residueField
     P'.cotangentEquiv.baseChange (A := _)).injective_comp _).symm
 
 /--
-The **Jacobian criterion** for smoothness of local algebras.
+The *Jacobian criterion* for smoothness of local algebras.
 Suppose `S` is a local `R`-algebra, and `0 → I → P → S → 0` is a presentation such that
 `P` is formally-smooth over `R`, `Ω[P⁄R]` is finite free over `P`,
 (typically satisfied when `P` is the localization of a polynomial ring of finite type)
@@ -78,7 +78,6 @@ theorem FormallySmooth.iff_injective_cotangentComplexBaseChange
     Algebra.FormallySmooth R S ↔ Function.Injective (cotangentComplexBaseChange R S P K) := by
   let f : ResidueField S →ₐ[S] K := Ideal.Quotient.liftₐ _ (Algebra.ofId _ _) h₃
   let := f.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   have : IsScalarTower P (ResidueField S) K := .to₁₃₄ _ S _ _
   rw [FormallySmooth.iff_injective_cotangentComplexBaseChange_residueField P h₁ h₂,
     ← Module.FaithfullyFlat.lTensor_injective_iff_injective _ K]
@@ -89,13 +88,14 @@ theorem FormallySmooth.iff_injective_cotangentComplexBaseChange
     ext
     #adaptation_note /-- Prior to nightly-2026-04-06, this was just `simp`. -/
     simp_rw [AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_comp, curry_apply,
-      LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, Function.comp_apply,
+      LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
+      Function.comp_apply,
       AlgebraTensorModule.cancelBaseChange_symm_tmul, LinearMap.baseChange_tmul,
       cotangentComplexBaseChange_tmul, kerToTensor_apply, one_smul,
       AlgebraTensorModule.cancelBaseChange_tmul]
     simp
   rw [← this]
-  refine .trans ?_ ((AlgebraTensorModule.cancelBaseChange _ _ _ _ _).comp_injective _).symm
-  exact ((AlgebraTensorModule.cancelBaseChange _ _ _ _ _).symm.injective_comp _).symm
+  refine .trans ?_ ((AlgebraTensorModule.cancelBaseChange ..).comp_injective _).symm
+  exact ((AlgebraTensorModule.cancelBaseChange ..).symm.injective_comp _).symm
 
 end Algebra

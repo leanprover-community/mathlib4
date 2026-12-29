@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -29,6 +29,7 @@ There are, of course, also the dual notions of coseparating and codetecting sets
 ## Main results
 
 We
+
 * define predicates `IsSeparating`, `IsCoseparating`, `IsDetecting` and `IsCodetecting` on
   `ObjectProperty C`;
 * show that equivalences of categories preserve these notions;
@@ -53,11 +54,9 @@ We
 ## Examples
 
 See the files `CategoryTheory.Generator.Presheaf` and `CategoryTheory.Generator.Sheaf`.
-
 -/
 
 @[expose] public section
-
 
 universe w' w v₁ v₂ u₁ u₂
 
@@ -396,7 +395,7 @@ theorem isSeparating_iff_epi
     IsSeparating P ↔ ∀ X : C, Epi (P.coproductFrom X) :=
   ⟨fun hP X ↦ hP.epi_coproductFrom X,
     fun hP ↦ IsSeparating.mk_of_exists_epi (fun X ↦ ⟨_, P.coproductFromFamily X,
-      fun i ↦ i.left.2, _, colimit.isColimit _, _, hP X⟩)⟩
+      fun i ↦ i.left.property, _, colimit.isColimit _, _, hP X⟩)⟩
 
 section
 
@@ -434,7 +433,7 @@ theorem isCoseparating_iff_mono
     IsCoseparating P ↔ ∀ X : C, Mono (P.productTo X) :=
   ⟨fun hP X ↦ hP.mono_productTo X,
     fun hP ↦ IsCoseparating.mk_of_exists_mono (fun X ↦ ⟨_, P.productToFamily X,
-      fun i ↦ i.right.2, _, limit.isLimit _, _, hP X⟩)⟩
+      fun i ↦ i.right.property, _, limit.isLimit _, _, hP X⟩)⟩
 
 end ObjectProperty
 
@@ -488,7 +487,7 @@ theorem eq_of_le_of_isDetecting {𝒢 : ObjectProperty C} (h𝒢 : 𝒢.IsDetect
   refine h𝒢 _ fun G hG f => ?_
   have : P.Factors (f ≫ Q.arrow) := h₂ _ hG ((factors_iff _ _).2 ⟨_, rfl⟩)
   refine ⟨factorThru _ _ this, ?_, fun g (hg : g ≫ _ = f) => ?_⟩
-  · simp only [← cancel_mono Q.arrow, Category.assoc, ofLE_arrow, factorThru_arrow]
+  · simp [← cancel_mono Q.arrow]
   · simp only [← cancel_mono (Subobject.ofLE _ _ h₁), ← cancel_mono Q.arrow, hg, Category.assoc,
       ofLE_arrow, factorThru_arrow]
 
@@ -513,7 +512,7 @@ theorem wellPowered_of_isDetecting [HasPullbacks C] {𝒢 : ObjectProperty C}
     [ObjectProperty.Small.{w} 𝒢] [LocallySmall.{w} C]
     (h𝒢 : 𝒢.IsDetecting) : WellPowered.{w} C where
   subobject_small X := small_of_injective
-    (f := fun P : Subobject X => { f : Σ G : Subtype 𝒢, G.1 ⟶ X | P.Factors f.2 })
+    (f := fun P : Subobject X => { f : Σ G : Subtype 𝒢, G.val ⟶ X | P.Factors f.2 })
       fun P Q h => Subobject.eq_of_isDetecting h𝒢 _ _
         (by simpa [Set.ext_iff, Sigma.forall] using h)
 
@@ -735,7 +734,7 @@ theorem isSeparator_coprod (G H : C) [HasBinaryCoproduct G H] :
   simp only [ObjectProperty.pair_iff, ObjectProperty.ofObj_iff]
   constructor
   · rintro (rfl | rfl); exacts [⟨.left, rfl⟩, ⟨.right, rfl⟩]
-  · rintro ⟨⟨_ | _⟩, rfl⟩ <;> tauto
+  · rintro ⟨⟨- | -⟩, rfl⟩ <;> tauto
 
 theorem isSeparator_coprod_of_isSeparator_left (G H : C) [HasBinaryCoproduct G H]
     (hG : IsSeparator G) : IsSeparator (G ⨿ H) :=
@@ -781,7 +780,7 @@ theorem isCoseparator_prod (G H : C) [HasBinaryProduct G H] :
   simp only [ObjectProperty.pair_iff, ObjectProperty.ofObj_iff]
   constructor
   · rintro (rfl | rfl); exacts [⟨.left, rfl⟩, ⟨.right, rfl⟩]
-  · rintro ⟨⟨_ | _⟩, rfl⟩ <;> tauto
+  · rintro ⟨⟨- | -⟩, rfl⟩ <;> tauto
 
 theorem isCoseparator_prod_of_isCoseparator_left (G H : C) [HasBinaryProduct G H]
     (hG : IsCoseparator G) : IsCoseparator (G ⨯ H) :=

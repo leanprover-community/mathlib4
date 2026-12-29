@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Sites.EpiMono
 import Mathlib.CategoryTheory.Sites.Subcanonical
 
 /-!
-
 # Limits of epimorphisms in coherent topoi
 
 This file proves that a sequential limit of epimorphisms is epimorphic in the category of sheaves
@@ -77,7 +76,6 @@ private noncomputable def preimageDiagram (X : C) (y : (F.obj ⟨0⟩).obj.obj �
 
 variable [HasLimitsOfShape ℕᵒᵖ C]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private noncomputable def cone (X : C) (y : (F.obj ⟨0⟩).obj.obj ⟨X⟩) : Cone F where
   pt := ((coherentTopology C).yoneda).obj (limit (preimageDiagram hF X y))
@@ -85,9 +83,8 @@ private noncomputable def cone (X : C) (y : (F.obj ⟨0⟩).obj.obj ⟨X⟩) : C
     (fun n ↦ (coherentTopology C).yoneda.map
       (limit.π _ ⟨n⟩) ≫ ((coherentTopology C).yonedaEquiv).symm ((preimageStruct hF X y).x n)) (by
     intro n
-    simp only [Functor.const_obj_obj, homOfLE_leOfHom, Functor.const_obj_map, Category.id_comp,
-      Category.assoc, ← limit.w (preimageDiagram hF X y) (homOfLE (n.le_add_right 1)).op,
-      homOfLE_leOfHom, Functor.map_comp]
+    simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp, Category.assoc,
+      ← limit.w (preimageDiagram hF X y) (homOfLE (n.le_add_right 1)).op, Functor.map_comp]
     simp [GrothendieckTopology.yonedaEquiv_symm_naturality_left,
       GrothendieckTopology.yonedaEquiv_symm_naturality_right,
       preimageDiagram, (preimageStruct hF X y).w n])
@@ -95,7 +92,6 @@ private noncomputable def cone (X : C) (y : (F.obj ⟨0⟩).obj.obj ⟨X⟩) : C
 variable (h : ∀ (G : ℕᵒᵖ ⥤ C),
   (∀ n, EffectiveEpi (G.map (homOfLE (Nat.le_succ n)).op)) → EffectiveEpi (limit.π G ⟨0⟩))
 
-set_option backward.isDefEq.respectTransparency false in
 include hF h hc in
 lemma isLocallySurjective_π_app_zero_of_isLocallySurjective_map :
     Sheaf.IsLocallySurjective (c.π.app ⟨0⟩) := by
@@ -113,7 +109,6 @@ lemma isLocallySurjective_π_app_zero_of_isLocallySurjective_map :
 
 include h in
 lemma epi_π_app_zero_of_epi [HasSheafify (coherentTopology C) (Type v)]
-    [Balanced (Sheaf (coherentTopology C) (Type v))]
     [(coherentTopology C).WEqualsLocallyBijective (Type v)]
     {F : ℕᵒᵖ ⥤ Sheaf (coherentTopology C) (Type v)}
     {c : Cone F} (hc : IsLimit c)

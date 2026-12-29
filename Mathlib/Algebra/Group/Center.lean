@@ -25,6 +25,7 @@ public import Mathlib.Util.Delaborators
 
 See `Mathlib/GroupTheory/Subsemigroup/Center.lean` for the definition of the center as a
 subsemigroup:
+
 * `Subsemigroup.center`: the center of a semigroup
 * `AddSubsemigroup.center`: the center of an additive semigroup
 
@@ -33,6 +34,7 @@ We provide `Submonoid.center`, `AddSubmonoid.center`, `Subgroup.center`, `AddSub
 
 See `Mathlib/GroupTheory/Subsemigroup/Centralizer.lean` for the definition of the centralizer
 as a subsemigroup:
+
 * `Subsemigroup.centralizer`: the centralizer of a subset of a semigroup
 * `AddSubsemigroup.centralizer`: the centralizer of a subset of an additive semigroup
 
@@ -79,23 +81,23 @@ protected theorem mid_assoc {z : M} (h : IsMulCentral z) (a c) : a * z * c = a *
 -- cf. `Commute.left_comm`
 @[to_additive]
 protected theorem left_comm (h : IsMulCentral a) (b c) : a * (b * c) = b * (a * c) := by
-  simp only [(h.comm _).eq, h.right_assoc]
+  simp [(h.comm _).eq, h.right_assoc]
 
 -- cf. `Commute.right_comm`
 @[to_additive]
 protected theorem right_comm (h : IsMulCentral c) (a b) : a * b * c = a * c * b := by
-  simp only [h.right_assoc, h.mid_assoc, (h.comm _).eq]
+  simp [h.right_assoc, h.mid_assoc, (h.comm _).eq]
 
 @[to_additive]
 protected theorem map {F} [FunLike F M N] [MulHomClass F M N] {f : F} (h : IsMulCentral a)
     (hf : Function.Surjective f) : IsMulCentral (f a) := by
   refine ⟨fun a ↦ ?_ , fun a b ↦ ?_, fun a b ↦ ?_⟩
-  · obtain ⟨_, rfl⟩ := hf a
+  · obtain ⟨-, rfl⟩ := hf a
     rw [commute_iff_eq, ← map_mul, ← map_mul, h.comm]
   all_goals
-    obtain ⟨_, rfl⟩ := hf a
-    obtain ⟨_, rfl⟩ := hf b
-    simp only [← map_mul, h.left_assoc, h.right_assoc]
+    obtain ⟨-, rfl⟩ := hf a
+    obtain ⟨-, rfl⟩ := hf b
+    simp [← map_mul, h.left_assoc, h.right_assoc]
 
 @[to_additive]
 protected theorem of_map {F} [FunLike F M N] [MulHomClass F M N] {f : F} (h : IsMulCentral (f a))
@@ -316,6 +318,10 @@ theorem units_inv_mem_center {a : Mˣ} (ha : ↑a ∈ Set.center M) : ↑a⁻¹ 
 theorem invOf_mem_center {a : M} [Invertible a] (ha : a ∈ Set.center M) : ⅟a ∈ Set.center M := by
   rw [Semigroup.mem_center_iff] at *
   exact (Commute.invOf_right <| ha ·)
+
+@[to_additive (attr := simp) nsmul_mem_addCenter]
+theorem npow_mem_center {a : M} (n : ℕ) (ha : a ∈ Set.center M) : a ^ n ∈ Set.center M :=
+  Semigroup.mem_center_iff.mpr fun m => ((ha.comm m).pow_left n).eq.symm
 
 end Monoid
 

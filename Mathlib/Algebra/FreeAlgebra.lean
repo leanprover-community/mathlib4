@@ -34,10 +34,11 @@ Given a commutative semiring `R`, and a type `X`, we construct the free unital, 
 5. `equivMonoidAlgebraFreeMonoid : FreeAlgebra R X ≃ₐ[R] R[FreeMonoid X]`
 6. An inductive principle `induction`.
 
-## Implementation details
+## Implementation notes
 
 We construct the free algebra on `X` as a quotient of an inductive type `FreeAlgebra.Pre` by an
 inductively defined relation `FreeAlgebra.Rel`. Explicitly, the construction involves three steps:
+
 1. We construct an inductive type `FreeAlgebra.Pre R X`, the terms of which should be thought
    of as representatives for the elements of `FreeAlgebra R X`.
    It is the free type with maps from `R` and `X`, and with two binary operations `add` and `mul`.
@@ -301,16 +302,14 @@ example : (Ring.toIntAlgebra _ : Algebra ℤ (FreeAlgebra S X)) = instAlgebra _ 
 
 variable {X}
 
-/-- The canonical function `X → FreeAlgebra R X`.
--/
-irreducible_def ι : X → FreeAlgebra R X := fun m ↦ Quot.mk _ m
+/-- The canonical function `X → FreeAlgebra R X`. -/
+@[no_expose] def ι : X → FreeAlgebra R X := fun m ↦ Quot.mk _ m
 
 @[simp]
-theorem quot_mk_eq_ι (m : X) : Quot.mk (FreeAlgebra.Rel R X) m = ι R m := by rw [ι_def]
+theorem quot_mk_eq_ι (m : X) : Quot.mk (FreeAlgebra.Rel R X) m = ι R m := (rfl)
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-set_option backward.privateInPublic true in
 /-- Internal definition used to define `lift` -/
 private def liftAux (f : X → A) : FreeAlgebra R X →ₐ[R] A where
   toFun a :=
@@ -361,46 +360,36 @@ private def liftAux (f : X → A) : FreeAlgebra R X →ₐ[R] A where
     rfl
   commutes' := by tauto
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- Given a function `f : X → A` where `A` is an `R`-algebra, `lift R f` is the unique lift
 of `f` to a morphism of `R`-algebras `FreeAlgebra R X → A`. -/
-@[irreducible]
-def lift : (X → A) ≃ (FreeAlgebra R X →ₐ[R] A) :=
-  { toFun := liftAux R
-    invFun := fun F ↦ F ∘ ι R
-    left_inv := fun f ↦ by
-      ext
-      simp only [Function.comp_apply, ι_def]
-      rfl
-    right_inv := fun F ↦ by
-      ext t
-      rcases t with ⟨x⟩
-      induction x with
-      | of =>
-        change ((F : FreeAlgebra R X → A) ∘ ι R) _ = _
-        simp only [Function.comp_apply, ι_def]
-      | ofScalar x =>
-        change algebraMap _ _ x = F (algebraMap _ _ x)
-        rw [AlgHom.commutes F _]
-      | add a b ha hb =>
-        -- Porting note: it is necessary to declare fa and fb explicitly otherwise Lean refuses
-        -- to consider `Quot.mk (Rel R X) ·` as element of FreeAlgebra R X
-        let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
-        let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
-        change liftAux R (F ∘ ι R) (fa + fb) = F (fa + fb)
-        grind
-      | mul a b ha hb =>
-        let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
-        let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
-        change liftAux R (F ∘ ι R) (fa * fb) = F (fa * fb)
-        grind }
+@[no_expose]
+def lift : (X → A) ≃ (FreeAlgebra R X →ₐ[R] A) where
+  toFun := liftAux R
+  invFun F := F ∘ ι R
+  left_inv _ := rfl
+  right_inv F := by
+    ext t
+    rcases t with ⟨x⟩
+    induction x with
+    | of => rfl
+    | ofScalar x =>
+      change algebraMap _ _ x = F (algebraMap _ _ x)
+      rw [AlgHom.commutes F _]
+    | add a b ha hb =>
+      -- Porting note: it is necessary to declare fa and fb explicitly otherwise Lean refuses
+      -- to consider `Quot.mk (Rel R X) ·` as element of FreeAlgebra R X
+      let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
+      let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
+      change liftAux R (F ∘ ι R) (fa + fb) = F (fa + fb)
+      grind
+    | mul a b ha hb =>
+      let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
+      let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
+      change liftAux R (F ∘ ι R) (fa * fb) = F (fa * fb)
+      grind
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
-@[simp]
-theorem liftAux_eq (f : X → A) : liftAux R f = lift R f := by
-  rw [lift]
+@[deprecated "`liftAux` is removed from public" (since := "2026-12-26")]
+theorem liftAux_eq (f : X → A) : lift R f = lift R f := by
   rfl
 
 @[simp]
@@ -413,12 +402,12 @@ variable {R}
 @[simp]
 theorem ι_comp_lift (f : X → A) : (lift R f : FreeAlgebra R X → A) ∘ ι R = f := by
   ext
-  rw [Function.comp_apply, ι_def, lift]
+  rw [Function.comp_apply, lift]
   rfl
 
 @[simp]
 theorem lift_ι_apply (f : X → A) (x) : lift R f (ι R x) = f x := by
-  rw [ι_def, lift]
+  rw [lift]
   rfl
 
 @[simp]
@@ -428,21 +417,20 @@ theorem lift_unique (f : X → A) (g : FreeAlgebra R X →ₐ[R] A) :
   rfl
 
 /-!
-Since we have set the basic definitions as `@[Irreducible]`, from this point onwards one
+Since we have set the basic definitions as `@[no_expose]`, from this point onwards one
 should only use the universal properties of the free algebra, and consider the actual implementation
 as a quotient of an inductive type as completely hidden. -/
 
-
--- Marking `FreeAlgebra` irreducible makes `Ring` instances inaccessible on quotients.
+-- Marking `FreeAlgebra` unexposed makes `Ring` instances inaccessible on quotients.
 -- https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/algebra.2Esemiring_to_ring.20breaks.20semimodule.20typeclass.20lookup/near/212580241
--- For now, we avoid this by not marking it irreducible.
+-- For now, we avoid this by not marking it `no_expose`.
 @[simp]
 theorem lift_comp_ι (g : FreeAlgebra R X →ₐ[R] A) :
     lift R ((g : FreeAlgebra R X → A) ∘ ι R) = g := by
   rw [← lift_symm_apply]
   exact (lift R).apply_symm_apply g
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem hom_ext {f g : FreeAlgebra R X →ₐ[R] A}
     (w : (f : FreeAlgebra R X → A) ∘ ι R = (g : FreeAlgebra R X → A) ∘ ι R) : f = g := by
@@ -498,7 +486,7 @@ theorem algebraMap_eq_zero_iff (x : R) : algebraMap R (FreeAlgebra R X) x = 0 �
 theorem algebraMap_eq_one_iff (x : R) : algebraMap R (FreeAlgebra R X) x = 1 ↔ x = 1 :=
   map_eq_one_iff (algebraMap _ _) algebraMap_leftInverse.injective
 
--- this proof is copied from the approach in `FreeAbelianGroup.of_injective`
+-- this proof is copied from the approach in `FreeAddCommGroup.of_injective`
 theorem ι_injective [Nontrivial R] : Function.Injective (ι R : X → FreeAlgebra R X) :=
   fun x y hoxy ↦
   by_contradiction <| by
@@ -539,7 +527,8 @@ end FreeAlgebra
 `CoeSort` below. Closing it and reopening it fixes it... -/
 namespace FreeAlgebra
 
-/-- An induction principle for the free algebra.
+/--
+An induction principle for the free algebra.
 
 If `C` holds for the `algebraMap` of `r : R` into `FreeAlgebra R X`, the `ι` of `x : X`, and is
 preserved under addition and multiplication, then it holds for all of `FreeAlgebra R X`.
@@ -584,7 +573,7 @@ variable {A : Type*} [Semiring A] [Algebra R A]
 /-- Noncommutative version of `Algebra.adjoin_range_eq_range_aeval`. -/
 theorem _root_.Algebra.adjoin_range_eq_range_freeAlgebra_lift (f : X → A) :
     Algebra.adjoin R (Set.range f) = (FreeAlgebra.lift R f).range := by
-  simp only [← Algebra.map_top, ← adjoin_range_ι, AlgHom.map_adjoin, ← Set.range_comp,
+  simp only [← Algebra.map_top, ← adjoin_range_ι, Algebra.map_adjoin, ← Set.range_comp,
     Function.comp_def, lift_ι_apply]
 
 /-- Noncommutative version of `Algebra.adjoin_range_eq_range`. -/

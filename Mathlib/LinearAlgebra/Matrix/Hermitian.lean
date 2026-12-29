@@ -23,7 +23,6 @@ See also `IsSelfAdjoint`, which generalizes this definition to other star rings.
 ## Tags
 
 self-adjoint matrix, hermitian matrix
-
 -/
 
 @[expose] public section
@@ -101,6 +100,14 @@ theorem IsHermitian.conjTranspose {A : Matrix n n α} (h : A.IsHermitian) : Aᴴ
 @[simp]
 theorem IsHermitian.submatrix {A : Matrix n n α} (h : A.IsHermitian) (f : m → n) :
     (A.submatrix f f).IsHermitian := (conjTranspose_submatrix _ _ _).trans (h.symm ▸ rfl)
+
+/-- A matrix `M : Matrix n n R` is Hermitian iff every finite principal submatrix is
+Hermitian. -/
+theorem isHermitian_iff_submatrix_finset {M : Matrix n n α} :
+    M.IsHermitian ↔ ∀ s : Finset n, (M.submatrix (↑) (↑) : Matrix s s α).IsHermitian := by
+  classical
+  refine ⟨fun hM s ↦ hM.submatrix _, fun h ↦ Matrix.ext fun i j ↦ ?_⟩
+  exact (h {i, j}).apply ⟨i, by simp⟩ ⟨j, by simp⟩
 
 @[simp]
 theorem isHermitian_submatrix_equiv {A : Matrix n n α} (e : m ≃ n) :
@@ -294,12 +301,12 @@ theorem isHermitian_conjTranspose_mul_self [Fintype m] (A : Matrix m n α) :
 /-- Note this is more general than `IsSelfAdjoint.conjugate'` as `B` can be rectangular. -/
 theorem isHermitian_conjTranspose_mul_mul [Fintype m] {A : Matrix m m α} (B : Matrix m n α)
     (hA : A.IsHermitian) : (Bᴴ * A * B).IsHermitian := by
-  simp only [IsHermitian, conjTranspose_mul, conjTranspose_conjTranspose, hA.eq, Matrix.mul_assoc]
+  simp [IsHermitian, hA.eq, Matrix.mul_assoc]
 
 /-- Note this is more general than `IsSelfAdjoint.conjugate` as `B` can be rectangular. -/
 theorem isHermitian_mul_mul_conjTranspose [Fintype m] {A : Matrix m m α} (B : Matrix n m α)
     (hA : A.IsHermitian) : (B * A * Bᴴ).IsHermitian := by
-  simp only [IsHermitian, conjTranspose_mul, conjTranspose_conjTranspose, hA.eq, Matrix.mul_assoc]
+  simp [IsHermitian, hA.eq, Matrix.mul_assoc]
 
 lemma IsHermitian.commute_iff [Fintype n] {A B : Matrix n n α}
     (hA : A.IsHermitian) (hB : B.IsHermitian) : Commute A B ↔ (A * B).IsHermitian :=
