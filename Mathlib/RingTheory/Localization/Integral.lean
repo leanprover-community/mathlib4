@@ -733,31 +733,15 @@ theorem primitiveNormalization_irreducible (hpdeg : p.natDegree ≠ 0)
   let : IsDomain R := {}
   have hM := IsLocalization.le_nonZeroDivisors M S
   have := isDomain_of_le_nonZeroDivisors S hM
-  let q := primitiveNormalization M p
-  obtain ⟨c, hc⟩ := primitiveNormalization_dvd' M p
-  have hc0 : c ≠ 0 := by grind
-  have hmapq : ¬IsUnit (q.map (algebraMap R S)) := by
-    contrapose hpdeg
-    rw [hc, natDegree_mul (C_ne_zero.mpr hc0) hpdeg.ne_zero, natDegree_C,
-      natDegree_eq_zero_of_isUnit hpdeg, add_zero]
-  refine ⟨fun h ↦ hmapq (h.map (mapRingHom _)), fun a b hab ↦ ?_⟩
-  have unit_of_map_unit {a : R[X]} (haq : a ∣ q) (ha : IsUnit (a.map (algebraMap R S))) :
-      IsUnit a := by
-    have hapr := isPrimitive_of_dvd (primitiveNormalization_isPrimitive M hp) haq
-    have ha0 : a ≠ 0 := fun h ↦ ha.ne_zero (by simp [h])
-    have hadeg : a.natDegree = 0 := by
-      have : (algebraMap R S) a.leadingCoeff ≠ 0 := by
-        simpa using (IsLocalization.injective S hM).ne (leadingCoeff_ne_zero.mpr ha0)
-      rw [← natDegree_map_of_leadingCoeff_ne_zero (algebraMap R S) this]
-      exact natDegree_eq_zero_of_isUnit ha
-    exact (isPrimitive_iff_isUnit_of_natDegree_eq_zero hadeg).mp hapr
-  -- The factorization `q = a * b` induces a factorization of `p`.  Irreducibility of `p`
-  -- makes one mapped factor a unit, and `unit_of_map_unit` reflects that fact back to `R[X]`.
-  have hpab : p = (C c * a.map (algebraMap R S)) * b.map (algebraMap R S) := by
-    rw [hc, hab, mul_assoc, Polynomial.map_mul]
-  rcases hpirr.isUnit_or_isUnit hpab with ha | hb
-  · exact .inl (unit_of_map_unit ⟨b, hab⟩ (IsUnit.mul_iff.mp ha).2)
-  · exact .inr (unit_of_map_unit ⟨a, by grind⟩ hb)
+  have hinj := IsLocalization.injective S hM
+  have hprim := primitiveNormalization_isPrimitive M hp
+  apply hprim.irreducible_of_irreducible_map_of_leadingCoeff_ne_zero (φ := algebraMap R S)
+  · simp [map_ne_zero_iff, hinj, hp]
+  have hassoc := hpirr.dvd_iff.mp (primitiveNormalization_dvd M p)
+  refine ((hassoc).resolve_left ?_).irreducible_iff.mp hpirr
+  intro hu
+  apply hpdeg
+  simpa [natDegree_map_eq_of_injective hinj] using natDegree_eq_zero_of_isUnit hu
 
 end NormalizedGCDMonoid
 
