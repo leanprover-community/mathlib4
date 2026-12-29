@@ -111,10 +111,13 @@ The congruence loop keeps track of its progress as follows.
   this switches to `.matched lctx linsts maxFVar`,
   consisting of the current local context and local instances,
   and the last `gcongr` lemma variable that the rewrite depends on.
-  This variable is used to determine in what local context it is valid to do more rewrites:
-  if this variable is out of scope, then we can't do more rewrites.
+* When the local context changes, we check that `maxFVar` is also present in the new context.
+  If it's not, then we stop rewriting because the instantiation of the rewrite lemma is
+  not a valid expression anymore.
 * When another rewrite is successfully applied in a different local context,
   the `lctx` and `linsts` fields are set to the intersection of the different local contexts.
+  This new context still contains `maxFVar`, so the instantiation of the rewrite lemma is
+  a valid expression in this context.
 -/
 inductive Progress where
   /-- The rewrite lemma has not unified with anything yet. -/
