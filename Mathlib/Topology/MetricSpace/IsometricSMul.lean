@@ -15,9 +15,9 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 
 In this file we define two typeclasses:
 
-- `IsIsometricSMul M X` says that `M` multiplicatively acts on a (pseudo extended) metric space
+* `IsIsometricSMul M X` says that `M` multiplicatively acts on a (pseudo extended) metric space
   `X` by isometries;
-- `IsIsometricVAdd` is an additive version of `IsIsometricSMul`.
+* `IsIsometricVAdd` is an additive version of `IsIsometricSMul`.
 
 We also prove basic facts about isometric actions and define bundled isometries
 `IsometryEquiv.constSMul`, `IsometryEquiv.mulLeft`, `IsometryEquiv.mulRight`,

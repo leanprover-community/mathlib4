@@ -25,9 +25,9 @@ associated primes.
 * `IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`: If a property on
   finitely generated modules over a Noetherian ring satisfies that:
 
-  - it holds for zero module,
-  - it holds for any module isomorphic to some `A ⧸ p` where `p` is a prime ideal of `A`,
-  - it is stable by short exact sequences,
+  * it holds for zero module,
+  * it holds for any module isomorphic to some `A ⧸ p` where `p` is a prime ideal of `A`,
+  * it is stable by short exact sequences,
 
   then the property holds for every finitely generated modules.
 
@@ -100,10 +100,10 @@ theorem IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime :
 
 /-- If a property on finitely generated modules over a Noetherian ring satisfies that:
 
-- it holds for zero module (it's formalized as it holds for any module which is subsingleton),
-- it holds for `A ⧸ p` for every prime ideal `p` of `A` (to avoid universe problem,
+* it holds for zero module (it's formalized as it holds for any module which is subsingleton),
+* it holds for `A ⧸ p` for every prime ideal `p` of `A` (to avoid universe problem,
   it's formalized as it holds for any module isomorphic to `A ⧸ p`),
-- it is stable by short exact sequences,
+* it is stable by short exact sequences,
 
 then the property holds for every finitely generated modules.
 
@@ -179,14 +179,16 @@ instance [IsFractionRing A A] : Finite (MaximalSpectrum A) :=
 
 variable {A}
 
-/-- An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
+/--
+An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
 some nonzero element. This is not true in general for finitely generated modules in commutative
 rings, see https://math.stackexchange.com/q/1189814 and http://dx.doi.org/10.2140/pjm.1979.83.375
 (keywords: Property (A), Quentel's Condition (C)).
 
 It is also not true that every finitely generated module over every commutative Noetherian ring
 is annihilated by some nonzero element if each element is annihilated by some nonzero element,
-see https://math.stackexchange.com/a/3187153. -/
+see https://math.stackexchange.com/a/3187153.
+-/
 theorem Ideal.bot_lt_annihilator_of_disjoint_nonZeroDivisors {I : Ideal A}
     (h : Disjoint (I : Set A) (nonZeroDivisors A)) : ⊥ < Module.annihilator A I := by
   obtain ⟨P, h, hP⟩ : ∃ P ∈ associatedPrimes A A, I ≤ P :=

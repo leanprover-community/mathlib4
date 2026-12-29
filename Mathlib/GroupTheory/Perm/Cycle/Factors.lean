@@ -30,7 +30,7 @@ variable {α β : Type*}
 namespace Equiv.Perm
 
 /-!
-### `cycleOf`
+## `cycleOf`
 -/
 
 section CycleOf
@@ -382,7 +382,7 @@ theorem zpow_eq_zpow_on_iff [DecidableEq α] [Fintype α]
 end CycleOf
 
 /-!
-### `cycleFactors`
+## `cycleFactors`
 -/
 
 section cycleFactors
@@ -799,10 +799,12 @@ theorem mem_cycleFactorsFinset_conj (g k c : Perm α) :
   apply hc
   simp_all
 
-/-- If a permutation commutes with every cycle of `g`, then it commutes with `g`
+/--
+If a permutation commutes with every cycle of `g`, then it commutes with `g`
 
 NB. The converse is false. Commuting with every cycle of `g` means that we belong
-to the kernel of the action of `Equiv.Perm α` on `g.cycleFactorsFinset` -/
+to the kernel of the action of `Equiv.Perm α` on `g.cycleFactorsFinset`
+-/
 theorem commute_of_mem_cycleFactorsFinset_commute (k g : Perm α)
     (hk : ∀ c ∈ g.cycleFactorsFinset, Commute k c) :
     Commute k g := by

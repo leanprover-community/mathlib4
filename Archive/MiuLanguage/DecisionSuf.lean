@@ -43,7 +43,7 @@ introduce an additional `U` and ensure that the final number of `U`s will be eve
 
 ## Tags
 
-miu, decision procedure, decidability, decidable_pred, decidable
+miu, decision procedure, decidability, `decidable_pred`, decidable
 -/
 
 @[expose] public section

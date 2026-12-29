@@ -16,14 +16,14 @@ finitely presented as a module.
 
 ## Main results
 
-- `Algebra.FinitePresentation.of_finitePresentation`: If `S` is finitely presented as a
+* `Algebra.FinitePresentation.of_finitePresentation`: If `S` is finitely presented as a
   module over `R`, then it is finitely presented as an algebra over `R`.
-- `Module.FinitePresentation.of_finite_of_finitePresentation`: If `S` is finite as a module over `R`
+* `Module.FinitePresentation.of_finite_of_finitePresentation`: If `S` is finite as a module over `R`
   and finitely presented as an algebra over `R`, then it is finitely presented as a module over `R`.
 
 ## References
 
-- [Grothendieck, EGA IV₁ 1.4.7][ega-iv-1]
+- {cite "ega-iv-1"}[Grothendieck, EGA IV₁ 1.4.7]
 -/
 
 public section

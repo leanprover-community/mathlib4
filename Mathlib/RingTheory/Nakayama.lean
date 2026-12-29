@@ -22,13 +22,11 @@ This file contains some alternative statements of Nakayama's Lemma as found in
   generalising to the Jacobson of any ideal.
 * `Submodule.eq_bot_of_le_smul_of_le_jacobson` - Statement (2) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV).
-
 * `Submodule.sup_smul_eq_sup_smul_of_le_smul_of_le_jacobson` - A version of (4) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV),
   generalising to the Jacobson of any ideal.
 * `Submodule.smul_le_of_le_smul_of_le_jacobson` - Statement (4) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV).
-
 * `Submodule.exists_injOn_mkQ_image_span_eq_of_span_eq_map_mkQ_of_le_jacobson` -
   Statement (8) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV).

@@ -12,6 +12,7 @@ public import Mathlib.Data.Sigma.Basic
 public import Mathlib.Util.CompileInductive
 
 import Batteries.Linter.TypeClass
+import Batteries.Tactic.SeqFocus
 
 /-!
 # A computable model of ZFA without infinity
@@ -19,6 +20,7 @@ import Batteries.Linter.TypeClass
 In this file we define finite hereditary lists. This is useful for calculations in naive set theory.
 
 We distinguish two kinds of ZFA lists:
+
 * Atoms. Directly correspond to an element of the original type.
 * Proper ZFA lists. Can be thought of (but are not implemented) as a list of ZFA lists (not
   necessarily proper).
@@ -32,6 +34,7 @@ atoms and proper ZFA lists belong to the same type, even though atoms of `α` co
 `α` directly. But we don't want to be able to append anything to atoms.
 
 This calls for a two-step definition of ZFA lists:
+
 * First, define ZFA prelists as atoms and proper ZFA prelists. Those proper ZFA prelists are defined
   by inductive appending of (not necessarily proper) ZFA lists.
 * Second, define ZFA lists by rubbing out the distinction between atoms and proper lists.
@@ -229,7 +232,7 @@ theorem to_ofList (l : List (Lists α)) : toList (ofList l) = l := by simp [ofLi
 
 set_option backward.isDefEq.respectTransparency false in
 theorem of_toList : ∀ {l : Lists α}, IsList l → ofList (toList l) = l
-  | ⟨true, l⟩, _ => by simp_all [ofList, of']
+  | ⟨true, l⟩, _ => by simp [ofList, of']
 
 instance : Inhabited (Lists α) :=
   ⟨of' Lists'.nil⟩

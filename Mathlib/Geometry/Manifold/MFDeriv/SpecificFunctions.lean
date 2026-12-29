@@ -15,11 +15,12 @@ import Mathlib.Geometry.Manifold.Notation
 # Differentiability of specific functions
 
 In this file, we establish differentiability results for
-- continuous linear maps and continuous linear equivalences
-- the identity
-- constant functions
-- products
-- arithmetic operations (such as addition and scalar multiplication).
+
+* continuous linear maps and continuous linear equivalences
+* the identity
+* constant functions
+* products
+* arithmetic operations (such as addition and scalar multiplication).
 -/
 
 public section
@@ -29,7 +30,7 @@ open Bundle Set Topology
 
 section SpecificFunctions
 
-/-! ### Differentiability of specific functions -/
+/-! ## Differentiability of specific functions -/
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   -- declare a charted space `M` over the pair `(E, H)`.
@@ -117,7 +118,7 @@ variable {s : Set M} {x : M}
 
 section id
 
-/-! #### Identity -/
+/-! ### Identity -/
 
 theorem hasMFDerivAt_id (x : M) :
     HasMFDerivAt% (@id M) x (ContinuousLinearMap.id 𝕜 (TangentSpace% x)) := by
@@ -166,7 +167,7 @@ end id
 
 section Const
 
-/-! #### Constants -/
+/-! ### Constants -/
 
 variable {c : M'}
 
@@ -202,7 +203,7 @@ end Const
 
 section Prod
 
-/-! ### Operations on the product of two manifolds -/
+/-! ## Operations on the product of two manifolds -/
 
 theorem MDifferentiableWithinAt.prodMk {f : M → M'} {g : M → M''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
@@ -626,7 +627,7 @@ end Prod
 section Pi
 
 /-!
-### Differentiability of functions with codomain `Π i, M i`
+## Differentiability of functions with codomain `Π i, M i`
 -/
 
 variable {ι : Type*} [Fintype ι] {Mi Hi Ei : ι → Type*}
@@ -825,7 +826,7 @@ end disjointUnion
 
 section Arithmetic
 
-/-! #### Arithmetic
+/-! ### Arithmetic
 
 Note that in the `HasMFDerivAt` lemmas there is an abuse of the defeq between `E'` and
 `TangentSpace 𝓘(𝕜, E') (f z)` (similarly for `g',F',p',q'`). In general this defeq is not
@@ -893,7 +894,7 @@ lemma MDifferentiableWithinAt.sum
   (HasMFDerivWithinAt.sum fun i hi ↦ (hf i hi).hasMFDerivWithinAt).mdifferentiableWithinAt
 
 lemma MDifferentiableAt.sum (hf : ∀ i ∈ t, MDiffAt (f i) z) : MDiffAt (∑ i ∈ t, f i) z := by
-  simp_all only [← mdifferentiableWithinAt_univ]
+  simp only [← mdifferentiableWithinAt_univ]
   exact .sum hf
 
 lemma MDifferentiableOn.sum (hf : ∀ i ∈ t, MDiff[s] (f i)) : MDiff[s] (∑ i ∈ t, f i) :=
@@ -1103,7 +1104,7 @@ lemma MDifferentiableWithinAt.prod
 
 lemma MDifferentiableAt.prod (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(𝕜, F') (f i) z) :
     MDifferentiableAt I 𝓘(𝕜, F') (∏ i ∈ t, f i) z := by
-  simp_all only [← mdifferentiableWithinAt_univ]
+  simp only [← mdifferentiableWithinAt_univ]
   exact MDifferentiableWithinAt.prod hf
 
 lemma MDifferentiableOn.prod (hf : ∀ i ∈ t, MDifferentiableOn I 𝓘(𝕜, F') (f i) s) :

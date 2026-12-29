@@ -14,7 +14,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Normed.Module.Completion
 
 import Mathlib.Analysis.Analytic.Within
-import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 
 /-!
 # Fréchet derivatives of analytic functions.

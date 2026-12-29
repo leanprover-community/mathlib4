@@ -24,7 +24,7 @@ can extend `f` to include `a` in its domain.
 
 ## References
 
-https://en.wikipedia.org/wiki/Back-and-forth_method
+{url}`https://en.wikipedia.org/wiki/Back-and-forth_method`
 
 ## Tags
 
@@ -116,7 +116,8 @@ instance : Inhabited (PartialIso α β) := ⟨⟨∅, fun _p h _q ↦ (Finset.no
 
 variable {α β}
 
-/-- For each `a`, we can find a `b` in the codomain, such that `a`'s relation to
+/--
+For each `a`, we can find a `b` in the codomain, such that `a`'s relation to
 the domain of `f` is `b`'s relation to the image of `f`.
 
 Thus, if `a` is not already in `f`, then we can extend `f` by sending `a` to `b`.

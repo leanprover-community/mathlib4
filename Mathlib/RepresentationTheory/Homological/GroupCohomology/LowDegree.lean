@@ -152,6 +152,7 @@ square commutes:
   v                     v
   A ------d₀₁-----> Fun(G, A)
 ```
+
 where the vertical arrows are `cochainsIso₀` and `cochainsIso₁` respectively.
 -/
 theorem comp_d₀₁_eq :
@@ -188,6 +189,7 @@ square commutes:
     v                      v
   Fun(G, A) --d₁₂--> Fun(G × G, A)
 ```
+
 where the vertical arrows are `cochainsIso₁` and `cochainsIso₂` respectively.
 -/
 theorem comp_d₁₂_eq :
@@ -218,6 +220,7 @@ square commutes:
         v                         v
   Fun(G × G, A) --d₂₃--> Fun(G × G × G, A)
 ```
+
 where the vertical arrows are `cochainsIso₂` and `cochainsIso₃` respectively.
 -/
 theorem comp_d₂₃_eq :

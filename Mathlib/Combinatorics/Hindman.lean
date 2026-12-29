@@ -35,8 +35,8 @@ partition of a `U`-large set, one of the parts is `U`-large.
 
 ## Main results
 
-- `FS_partition_regular`: the strong form of Hindman's theorem
-- `exists_FS_of_finite_cover`: the weak form of Hindman's theorem
+* `FS_partition_regular`: the strong form of Hindman's theorem
+* `exists_FS_of_finite_cover`: the weak form of Hindman's theorem
 
 ## Tags
 

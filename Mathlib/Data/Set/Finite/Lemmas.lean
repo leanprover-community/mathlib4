@@ -14,8 +14,8 @@ import Mathlib.Data.Finset.Max
 /-!
 # Lemmas on finiteness of sets
 
-This file should contain lemmas that prove some result under the *assumption* of `Set.Finite`.
-If your proof has as *result* `Set.Finite`, then it should go to a more specific file.
+This file should contain lemmas that prove some result under the _assumption_ of `Set.Finite`.
+If your proof has as _result_ `Set.Finite`, then it should go to a more specific file.
 
 ## Tags
 

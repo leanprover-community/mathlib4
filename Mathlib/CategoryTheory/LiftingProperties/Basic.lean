@@ -15,7 +15,7 @@ shows basic properties of this notion.
 
 ## Main results
 
-- `HasLiftingProperty`: the definition of the lifting property
+* `HasLiftingProperty`: the definition of the lifting property
 
 ## Tags
 

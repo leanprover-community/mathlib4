@@ -11,7 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnit
 
 The main declaration in this file is:
 
-+ `SpectrumRestricts.cfc`: builds a continuous functional calculus over a subring of scalars.
+* `SpectrumRestricts.cfc`: builds a continuous functional calculus over a subring of scalars.
   This is used for automatically deriving the continuous functional calculi on selfadjoint or
   positive elements from the one for normal elements.
 

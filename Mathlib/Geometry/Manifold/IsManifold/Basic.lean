@@ -42,6 +42,7 @@ but add these assumptions later as needed. (Quite a few results still do not req
   a shortcut for `HasGroupoid M (contDiffGroupoid n I)`.
 
 We define a few constructions of smooth manifolds:
+
 * every empty type is a smooth manifold
 * `IsManifold.of_discreteTopology`: a discrete space is a smooth manifold
   (over the trivial model with corners on the trivial space)
@@ -49,6 +50,7 @@ We define a few constructions of smooth manifolds:
 * the disjoint union of two manifolds (over the same charted space)
 
 As specific examples of models with corners, we define (in `Geometry.Manifold.Instances.Real`)
+
 * `modelWithCornersSelf n :
   ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace n)` for the model space used to
   define `n`-dimensional real manifolds without boundary
@@ -140,8 +142,8 @@ namespace PartialEquiv
 /- This lemma is here in this file, because in `PartialEquiv.basic` it would
 have required to import some topology, and it did not look right. -/
 @[fun_prop]
-lemma Continuous.invFun {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    (e : PartialEquiv α β) (he : Continuous e.symm) : Continuous e.invFun := he
+lemma Continuous.invFun {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : PartialEquiv X Y) (he : Continuous e.symm) : Continuous e.invFun := he
 
 end PartialEquiv
 
@@ -231,13 +233,13 @@ instance : CoeFun (ModelWithCorners 𝕜 E H) fun _ => H → E := ⟨toFun'⟩
 protected def symm : PartialEquiv E H :=
   I.toPartialEquiv.symm
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+in this case, because it is a composition of multiple projections. -/
 def Simps.apply (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*) [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (H : Type*) [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) : H → E :=
   I
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*) [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (H : Type*) [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) : E → H :=
   I.symm
@@ -419,8 +421,8 @@ theorem uniqueDiffOn_preimage {s : Set H} (hs : IsOpen s) :
   rw [inter_comm]
   exact I.uniqueDiffOn.inter (hs.preimage I.continuous_invFun)
 
-theorem uniqueDiffOn_preimage_source {β : Type*} [TopologicalSpace β]
-    {e : OpenPartialHomeomorph H β} : UniqueDiffOn 𝕜 (I.symm ⁻¹' e.source ∩ range I) :=
+theorem uniqueDiffOn_preimage_source {X : Type*} [TopologicalSpace X]
+    {e : OpenPartialHomeomorph H X} : UniqueDiffOn 𝕜 (I.symm ⁻¹' e.source ∩ range I) :=
   I.uniqueDiffOn_preimage e.open_source
 
 theorem uniqueDiffWithinAt_image {x : H} : UniqueDiffWithinAt 𝕜 (range I) (I x) :=
@@ -487,7 +489,7 @@ section ModelWithCornersProd
 /-- Given two model_with_corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
 corners `I.prod I'` on `(E × E', ModelProd H H')`. This appears in particular for the manifold
 structure on the tangent bundle to a manifold modelled on `(E, H)`: it will be modelled on
-`(E × E, H × E)`. See note [Manifold type tags] for explanation about `ModelProd H H'`
+`(E × E, H × E)`. See {library_note}`Manifold type tags` for explanation about `ModelProd H H'`
 vs `H × H'`. -/
 @[simps -isSimp]
 def ModelWithCorners.prod {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
@@ -515,8 +517,8 @@ def ModelWithCorners.prod {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Ty
     continuous_invFun := I.continuous_invFun.prodMap I'.continuous_invFun }
 
 /-- Given a finite family of `ModelWithCorners` `I i` on `(E i, H i)`, we define the model with
-corners `pi I` on `(Π i, E i, ModelPi H)`. See note [Manifold type tags] for explanation about
-`ModelPi H`. -/
+corners `pi I` on `(Π i, E i, ModelPi H)`. See {library_note}`Manifold type tags` for explanation
+about `ModelPi H`. -/
 def ModelWithCorners.pi {𝕜 : Type u} [NontriviallyNormedField 𝕜] {ι : Type v} [Fintype ι]
     {E : ι → Type w} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)] {H : ι → Type u'}
     [∀ i, TopologicalSpace (H i)] (I : ∀ i, ModelWithCorners 𝕜 (E i) (H i)) :
@@ -962,7 +964,7 @@ instance disjointUnion : IsManifold I n (M ⊕ M') where
     · exact ContDiffGroupoid.mem_of_source_eq_empty _ (eq_empty_of_isEmpty _)
     obtain (⟨f, hf, hef⟩ | ⟨f, hf, hef⟩) := ChartedSpace.mem_atlas_sum he
     · obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f', f.lift_openEmbedding_trans f' IsOpenEmbedding.inl]
+      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inl]
         exact hM.compatible hf hf'
       · rw [hef, he'f']
         apply ContDiffGroupoid.mem_of_source_eq_empty
@@ -974,7 +976,7 @@ instance disjointUnion : IsManifold I n (M ⊕ M') where
         apply ContDiffGroupoid.mem_of_source_eq_empty
         ext x
         exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-      · rw [hef, he'f', f.lift_openEmbedding_trans f' IsOpenEmbedding.inr]
+      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inr]
         exact hM'.compatible hf hf'
 
 end DisjointUnion
@@ -1021,7 +1023,8 @@ requires that `M` is a `C^n` manifold. The definition is put here to avoid impor
 all the smooth bundle structure when defining manifold derivatives. -/
 
 set_option linter.unusedVariables false in
-/-- The tangent space at a point of the manifold `M`. It is just `E`. We could use instead
+/--
+The tangent space at a point of the manifold `M`. It is just `E`. We could use instead
 `(tangentBundleCore I M).toFiberBundleCore.fiber x`, but we use `E` to help the kernel.
 
 The definition of `TangentSpace` is not reducible so that type class inference
@@ -1045,7 +1048,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x : M}
 
 /-- Definitional identification between the tangent space of a manifold at a point and the
-model space. *Do not use*, unless when setting up foundational properties of the tangent space:
+model space. _Do not use_, unless when setting up foundational properties of the tangent space:
 this definition is a technical detail related to our specific implementation of tangent spaces,
 but it has no mathematical meaning. The mathematically meaningful version of this definition
 is the derivative of the extended chart at `x`, in its `mvfderiv` version. -/

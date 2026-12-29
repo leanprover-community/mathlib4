@@ -15,10 +15,10 @@ In this file we prove the primitive element theorem.
 
 ## Main results
 
-- `Field.exists_primitive_element`: a finite separable extension `E / F` has a primitive element,
+* `Field.exists_primitive_element`: a finite separable extension `E / F` has a primitive element,
   i.e. there is an `α : E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`.
 
-- `Field.exists_primitive_element_iff_finite_intermediateField`: a finite extension `E / F` has a
+* `Field.exists_primitive_element_iff_finite_intermediateField`: a finite extension `E / F` has a
   primitive element if and only if there exist only finitely many intermediate fields between `E`
   and `F`.
 
@@ -32,7 +32,7 @@ requires more unfolding without much obvious benefit.
 ## Tags
 
 primitive element, separable field extension, separable extension, intermediate field, adjoin,
-exists_adjoin_simple_eq_top
+`exists_adjoin_simple_eq_top`
 -/
 
 @[expose] public section
@@ -49,7 +49,7 @@ variable (F : Type*) [Field F] (E : Type*) [Field E] [Algebra F E]
 
 /-! ### Primitive element theorem for finite fields -/
 
-/-- **Primitive element theorem** assuming E is finite. -/
+/-- *Primitive element theorem* assuming E is finite. -/
 @[stacks 09HY "second part"]
 theorem exists_primitive_element_of_finite_top [Finite E] : ∃ α : E, F⟮α⟯ = ⊤ := by
   obtain ⟨α, hα⟩ := @IsCyclic.exists_generator Eˣ _ _
@@ -200,7 +200,7 @@ section SeparableAssumption
 
 variable [FiniteDimensional F E] [Algebra.IsSeparable F E]
 
-/-- **Primitive element theorem**: a finite separable field extension `E` of `F` has a
+/-- *Primitive element theorem*: a finite separable field extension `E` of `F` has a
   primitive element, i.e. there is an `α ∈ E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`. -/
 @[stacks 030N "The moreover part"]
 theorem exists_primitive_element : ∃ α : E, F⟮α⟯ = ⊤ := by
@@ -215,10 +215,12 @@ theorem exists_primitive_element : ∃ α : E, F⟮α⟯ = ⊤ := by
       exact ⟨γ, hγ.symm⟩
   · exact exists_primitive_element_of_finite_bot F E
 
-/-- Alternative phrasing of primitive element theorem:
+/--
+Alternative phrasing of primitive element theorem:
 a finite separable field extension has a basis `1, α, α^2, ..., α^n`.
 
-See also `exists_primitive_element`. -/
+See also `exists_primitive_element`.
+-/
 noncomputable def powerBasisOfFiniteOfSeparable : PowerBasis F E :=
   let α := (exists_primitive_element F E).choose
   let pb := adjoin.powerBasis (Algebra.IsSeparable.isIntegral F α)
@@ -323,7 +325,7 @@ theorem finite_intermediateField_of_exists_primitive_element [Algebra.IsAlgebrai
   -- Therefore there are only finitely many intermediate fields
   exact Finite.of_injective g hinj
 
-/-- **Steinitz theorem**: an algebraic extension `E` of `F` has a
+/-- *Steinitz theorem*: an algebraic extension `E` of `F` has a
   primitive element (i.e. there is an `α ∈ E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`)
   if and only if there exist only finitely many intermediate fields between `E` and `F`. -/
 @[stacks 030N "Equivalence of (1) & (2)"]

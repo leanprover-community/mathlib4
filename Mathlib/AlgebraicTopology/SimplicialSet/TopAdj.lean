@@ -14,6 +14,7 @@ public import Mathlib.Topology.Category.TopCat.Monoidal
 
 In this file, we introduce some API in order to study the geometric
 realization functor (and its right adjoint the singular simplicial set functor):
+
 * `SimplexCategory.toTopHomeo`: the homeomorphism between the geometric
   realization of `Δ[n]` and `stdSimplex ℝ (Fin (n + 1))`;
 * `TopCat.toSSetObj₀Equiv : toSSet.obj X _⦋0⦌ ≃ X` for `X : TopCat`;

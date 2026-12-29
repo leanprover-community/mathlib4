@@ -43,7 +43,7 @@ that `A` is a possibly infinite tree.
 ## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+  {cite "avigad-carneiro-hudon2019"}[_Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 import Mathlib.CategoryTheory.Filtered.Connected
 import Mathlib.CategoryTheory.Limits.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relation of morphism properties with limits
 

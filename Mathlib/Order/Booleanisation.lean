@@ -36,10 +36,12 @@ open Function
 
 variable {α : Type*}
 
-/-- Boolean algebra containing a given generalised Boolean algebra `α` as a sublattice.
+/--
+Boolean algebra containing a given generalised Boolean algebra `α` as a sublattice.
 
 This should be thought of as made of a copy of `α` (representing elements of `α`) living under
-another copy of `α` (representing complements of elements of `α`). -/
+another copy of `α` (representing complements of elements of `α`).
+-/
 def Booleanisation (α : Type*) := α ⊕ α
 
 namespace Booleanisation

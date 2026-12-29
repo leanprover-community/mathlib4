@@ -32,7 +32,7 @@ noncomputable section
 open Set Filter TopologicalSpace Topology
 open scoped ENNReal
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 namespace EReal
 
@@ -52,7 +52,7 @@ theorem tendsto_coe {α : Type*} {f : Filter α} {m : α → ℝ} {a : ℝ} :
 theorem _root_.continuous_coe_real_ereal : Continuous ((↑) : ℝ → EReal) :=
   isEmbedding_coe.continuous
 
-theorem continuous_coe_iff {f : α → ℝ} : (Continuous fun a => (f a : EReal)) ↔ Continuous f :=
+theorem continuous_coe_iff {f : X → ℝ} : (Continuous fun a => (f a : EReal)) ↔ Continuous f :=
   isEmbedding_coe.continuous_iff.symm
 
 theorem nhds_coe {r : ℝ} : 𝓝 (r : EReal) = (𝓝 r).map (↑) :=
@@ -94,7 +94,7 @@ theorem tendsto_coe_ennreal {α : Type*} {f : Filter α} {m : α → ℝ≥0∞}
 theorem _root_.continuous_coe_ennreal_ereal : Continuous ((↑) : ℝ≥0∞ → EReal) :=
   isEmbedding_coe_ennreal.continuous
 
-theorem continuous_coe_ennreal_iff {f : α → ℝ≥0∞} :
+theorem continuous_coe_ennreal_iff {f : X → ℝ≥0∞} :
     (Continuous fun a => (f a : EReal)) ↔ Continuous f :=
   isEmbedding_coe_ennreal.continuous_iff.symm
 
@@ -104,7 +104,7 @@ theorem nhds_top : 𝓝 (⊤ : EReal) = ⨅ (a) (_ : a ≠ ⊤), 𝓟 (Ioi a) :=
   nhds_top_order.trans <| by simp only [lt_top_iff_ne_top]
 
 nonrec theorem nhds_top_basis : (𝓝 (⊤ : EReal)).HasBasis (fun _ : ℝ ↦ True) (Ioi ·) := by
-  refine (nhds_top_basis (α := EReal)).to_hasBasis (fun x hx => ?_)
+  refine (nhds_top_basis (X := EReal)).to_hasBasis (fun x hx => ?_)
     fun _ _ ↦ ⟨_, coe_lt_top _, Subset.rfl⟩
   rcases exists_rat_btwn_of_lt hx with ⟨y, hxy, -⟩
   exact ⟨_, trivial, Ioi_subset_Ioi hxy.le⟩
@@ -122,7 +122,7 @@ theorem nhds_bot : 𝓝 (⊥ : EReal) = ⨅ (a) (_ : a ≠ ⊥), 𝓟 (Iio a) :=
   nhds_bot_order.trans <| by simp only [bot_lt_iff_ne_bot]
 
 theorem nhds_bot_basis : (𝓝 (⊥ : EReal)).HasBasis (fun _ : ℝ ↦ True) (Iio ·) := by
-  refine (_root_.nhds_bot_basis (α := EReal)).to_hasBasis (fun x hx => ?_)
+  refine (_root_.nhds_bot_basis (X := EReal)).to_hasBasis (fun x hx => ?_)
     fun _ _ ↦ ⟨_, bot_lt_coe _, Subset.rfl⟩
   rcases exists_rat_btwn_of_lt hx with ⟨y, -, hxy⟩
   exact ⟨_, trivial, Iio_subset_Iio hxy.le⟩
@@ -164,18 +164,18 @@ lemma nhdsWithin_bot : 𝓝[≠] (⊥ : EReal) = (atBot).map Real.toEReal := by
     refine fun x ↦ ⟨x, ⟨EReal.bot_lt_coe x, fun x ⟨(h1 : x ≤ _), h2⟩ ↦ ?_⟩⟩
     simp [h1, Ne.bot_lt' fun a ↦ h2 a.symm]
 
-omit [TopologicalSpace α] in
+omit [TopologicalSpace X] in
 @[simp]
-lemma tendsto_coe_nhds_top_iff {f : α → ℝ} {l : Filter α} :
+lemma tendsto_coe_nhds_top_iff {f : X → ℝ} {l : Filter X} :
     Tendsto (fun x ↦ Real.toEReal (f x)) l (𝓝 ⊤) ↔ Tendsto f l atTop := by
   rw [tendsto_nhds_top_iff_real, atTop_basis_Ioi.tendsto_right_iff]; simp
 
 lemma tendsto_coe_atTop : Tendsto Real.toEReal atTop (𝓝 ⊤) :=
   tendsto_coe_nhds_top_iff.2 tendsto_id
 
-omit [TopologicalSpace α] in
+omit [TopologicalSpace X] in
 @[simp]
-lemma tendsto_coe_nhds_bot_iff {f : α → ℝ} {l : Filter α} :
+lemma tendsto_coe_nhds_bot_iff {f : X → ℝ} {l : Filter X} :
     Tendsto (fun x ↦ Real.toEReal (f x)) l (𝓝 ⊥) ↔ Tendsto f l atBot := by
   rw [tendsto_nhds_bot_iff_real, atBot_basis_Iio.tendsto_right_iff]; simp
 
@@ -211,26 +211,26 @@ lemma continuous_toENNReal : Continuous EReal.toENNReal := by
   simp_all only [mem_compl_iff, mem_singleton_iff, mem_insert_iff, or_self, not_false_eq_true]
 
 @[fun_prop]
-lemma _root_.Continuous.ereal_toENNReal {α : Type*} [TopologicalSpace α] {f : α → EReal}
+lemma _root_.Continuous.ereal_toENNReal {X : Type*} [TopologicalSpace X] {f : X → EReal}
     (hf : Continuous f) :
     Continuous fun x => (f x).toENNReal :=
   continuous_toENNReal.comp hf
 
 @[fun_prop]
-lemma _root_.ContinuousOn.ereal_toENNReal {α : Type*} [TopologicalSpace α] {s : Set α}
-    {f : α → EReal} (hf : ContinuousOn f s) :
+lemma _root_.ContinuousOn.ereal_toENNReal {X : Type*} [TopologicalSpace X] {s : Set X}
+    {f : X → EReal} (hf : ContinuousOn f s) :
     ContinuousOn (fun x => (f x).toENNReal) s :=
   continuous_toENNReal.comp_continuousOn hf
 
 @[fun_prop]
-lemma _root_.ContinuousWithinAt.ereal_toENNReal {α : Type*} [TopologicalSpace α] {f : α → EReal}
-    {s : Set α} {x : α} (hf : ContinuousWithinAt f s x) :
+lemma _root_.ContinuousWithinAt.ereal_toENNReal {X : Type*} [TopologicalSpace X] {f : X → EReal}
+    {s : Set X} {x : X} (hf : ContinuousWithinAt f s x) :
     ContinuousWithinAt (fun x => (f x).toENNReal) s x :=
   continuous_toENNReal.continuousAt.comp_continuousWithinAt hf
 
 @[fun_prop]
-lemma _root_.ContinuousAt.ereal_toENNReal {α : Type*} [TopologicalSpace α] {f : α → EReal}
-    {x : α} (hf : ContinuousAt f x) :
+lemma _root_.ContinuousAt.ereal_toENNReal {X : Type*} [TopologicalSpace X] {f : X → EReal}
+    {x : X} (hf : ContinuousAt f x) :
     ContinuousAt (fun x => (f x).toENNReal) x :=
   continuous_toENNReal.continuousAt.comp hf
 

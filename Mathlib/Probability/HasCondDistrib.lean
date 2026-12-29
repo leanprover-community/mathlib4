@@ -9,9 +9,6 @@ module
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Kernel.CondDistrib
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A predicate for having a specified conditional distribution
 

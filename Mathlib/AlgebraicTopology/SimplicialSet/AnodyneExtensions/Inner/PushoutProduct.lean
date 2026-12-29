@@ -33,14 +33,14 @@ For implementation details, see `SSet/AnodyneExtensions/PushoutProduct`.
 
 ## References
 
-- [Jack McKoen, *A Formalization of Functor Quasi-Categories in Lean 4*][mckoen2026]
+* {cite "mckoen2026"}[J. A. McKoen, _A Formalization of Functor Quasi-Categories in Lean 4_]
 
 ## Note
 
 The result that the internal hom into a quasi-category is also a quasi-category was first
 formalized by Jack McKoen for his master's thesis, following an approach outlined on
-Kerodon (https://kerodon.net/tag/0066). Specifically, this approach hinges on the lemma
-https://kerodon.net/tag/0079 which is avoided in the mathlib implementation.
+Kerodon ({url}`https://kerodon.net/tag/0066`). Specifically, this approach hinges on the lemma
+{url}`https://kerodon.net/tag/0079` which is avoided in the mathlib implementation.
 -/
 
 public section

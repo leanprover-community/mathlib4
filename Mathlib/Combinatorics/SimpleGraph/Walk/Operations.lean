@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
 
-import Mathlib.Data.List.Zip
-
 /-!
 # Operations on walks
 
@@ -41,12 +39,14 @@ namespace Walk
 universe u
 variable {V : Type u} {G : SimpleGraph V} {u v w : V}
 
-/-- Change the endpoints of a walk using equalities. This is helpful for relaxing
+/--
+Change the endpoints of a walk using equalities. This is helpful for relaxing
 definitional equality constraints and to be able to state otherwise difficult-to-state
 lemmas. While this is a simple wrapper around `Eq.rec`, it gives a canonical way to write it.
 
 The simp-normal form is for the `copy` to be pushed outward. That way calculations can
-occur within the "copy context." -/
+occur within the "copy context."
+-/
 protected def copy {u v u' v'} (p : G.Walk u v) (hu : u = u') (hv : v = v') : G.Walk u' v' :=
   hu ▸ hv ▸ p
 
@@ -276,10 +276,12 @@ def concatRecAux {u v : V} : (p : G.Walk u v) → motive v u p.reverse
   | nil => Hnil
   | cons h p => reverse_cons h p ▸ Hconcat p.reverse h.symm (concatRecAux p)
 
-/-- Recursor on walks by inducting on `SimpleGraph.Walk.concat`.
+/--
+Recursor on walks by inducting on `SimpleGraph.Walk.concat`.
 
 This is inducting from the opposite end of the walk compared
-to `SimpleGraph.Walk.rec`, which inducts on `SimpleGraph.Walk.cons`. -/
+to `SimpleGraph.Walk.rec`, which inducts on `SimpleGraph.Walk.cons`.
+-/
 @[elab_as_elim]
 def concatRec {u v : V} (p : G.Walk u v) : motive u v p :=
   reverse_reverse p ▸ concatRecAux @Hnil @Hconcat p.reverse
@@ -537,7 +539,6 @@ lemma Nil.append {p : G.Walk u v} {q : G.Walk v w} (hp : p.Nil) (hq : q.Nil) :
 lemma nil_reverse {p : G.Walk v w} : p.reverse.Nil ↔ p.Nil := by
   cases p <;> simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The walk obtained by removing the first `n` darts of a walk. -/
 def drop {u v : V} (p : G.Walk u v) (n : ℕ) : G.Walk (p.getVert n) v :=
   match p, n with
@@ -580,7 +581,6 @@ lemma darts_drop (p : G.Walk u v) (n : ℕ) : (p.drop n).darts = p.darts.drop n 
 lemma edges_drop (p : G.Walk u v) (n : ℕ) : (p.drop n).edges = p.edges.drop n := by
   induction p generalizing n <;> cases n <;> simp [*, drop]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The walk obtained by taking the first `n` darts of a walk. -/
 def take {u v : V} (p : G.Walk u v) (n : ℕ) : G.Walk u (p.getVert n) :=
   match p, n with

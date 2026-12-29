@@ -127,9 +127,11 @@ def equivLieAlgebra (H : LieSubalgebra K L) [H.IsCartanSubalgebra] (b : (rootSys
   equivOfRootSystemEquiv <| equivRootSystem b
 
 open scoped Classical in
-/-- Every finite-dimensional simple Lie algebra arises from a root system via Geck's construction.
+/--
+Every finite-dimensional simple Lie algebra arises from a root system via Geck's construction.
 
-(Provided the coefficients are an algebraically-closed field of characteristic zero.) -/
+(Provided the coefficients are an algebraically-closed field of characteristic zero.)
+-/
 example :
     ∃ (H : LieSubalgebra K L) (_ : H.IsCartanSubalgebra) (b : (rootSystem H).Base),
       Nonempty (L ≃ₗ⁅K⁆ lieAlgebra b) := by

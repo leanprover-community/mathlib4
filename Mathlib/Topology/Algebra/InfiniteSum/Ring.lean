@@ -302,9 +302,11 @@ theorem hasProd_one_add_of_hasSum_prod {a : α} (h : HasSum (∏ i ∈ ·, f i) 
   simp_rw [HasProd, prod_one_add]
   exact h.comp tendsto_finset_powerset_atTop_atTop
 
-/-- `∏' i : ι, (1 + f i)` is convergent if `∑' s : Finset ι, ∏ i ∈ s, f i` is convergent.
+/--
+`∏' i : ι, (1 + f i)` is convergent if `∑' s : Finset ι, ∏ i ∈ s, f i` is convergent.
 
-For complete normed ring, see also `multipliable_one_add_of_summable`. -/
+For complete normed ring, see also `multipliable_one_add_of_summable`.
+-/
 theorem multipliable_one_add_of_summable_prod (h : Summable (∏ i ∈ ·, f i)) :
     Multipliable (1 + f ·) := by
   obtain ⟨a, h⟩ := h

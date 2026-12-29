@@ -52,9 +52,11 @@ end uniqueLinearEquiv
 variable {α : Type*} {M : Type*} {R : Type*}
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- Forget that a function is finitely supported.
+/--
+Forget that a function is finitely supported.
 
-This is the linear version of `Finsupp.toFun`. -/
+This is the linear version of `Finsupp.toFun`.
+-/
 def lcoeFun : (α →₀ M) →ₗ[R] α → M where
   toFun := (⇑)
   map_add' x y := by
@@ -222,7 +224,7 @@ theorem range_mapRange_linearMap (f : M →ₗ[R] N) (hf : LinearMap.ker f = ⊥
     refine ⟨⟨x.support, y, fun i => ?_⟩, by ext; simp_all⟩
     constructor
     <;> contrapose
-    <;> simp_all +contextual [← hy, map_zero, LinearMap.ker_eq_bot'.1 hf]
+    <;> simp +contextual [← hy, map_zero, LinearMap.ker_eq_bot'.1 hf]
 
 end Finsupp
 

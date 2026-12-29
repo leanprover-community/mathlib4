@@ -13,7 +13,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
 ## Main results
 
-- `Smooth.of_smooth_fiberToSpecResidueField`: A flat morphism, locally of
+* `Smooth.of_smooth_fiberToSpecResidueField`: A flat morphism, locally of
   finite presentation and smooth fibers is smooth.
 -/
 

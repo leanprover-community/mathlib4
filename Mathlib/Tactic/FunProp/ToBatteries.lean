@@ -71,8 +71,8 @@ For `(x₀, .., xₙ₋₁)` return `xᵢ` but as a product projection.
 We need to know the total size of the product to be considered.
 
 For example for `xyz : X × Y × Z`
-  - `mkProdProj xyz 1 3` returns `xyz.snd.fst`.
-  - `mkProdProj xyz 1 2` returns `xyz.snd`.
+  * `mkProdProj xyz 1 3` returns `xyz.snd.fst`.
+  * `mkProdProj xyz 1 2` returns `xyz.snd`.
 -/
 def mkProdProj (x : Expr) (i : Nat) (n : Nat) : MetaM Expr := do
   -- let X ← inferType x

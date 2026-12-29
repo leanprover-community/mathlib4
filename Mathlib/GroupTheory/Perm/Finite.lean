@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.Perm.Support.Finset.Card
 
 import Mathlib.Logic.Equiv.Fintype
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Permutations on `Fintype`s
 

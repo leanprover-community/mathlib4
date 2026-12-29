@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled non-unital subsemirings
 
@@ -160,7 +157,7 @@ instance : PartialOrder (NonUnitalSubsemiring R) := .ofSetLike (NonUnitalSubsemi
 
 /-- The actual `NonUnitalSubsemiring` obtained from an element of a `NonUnitalSubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
+protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
     [NonUnitalSubsemiringClass S R] (s : S) : NonUnitalSubsemiring R where
   carrier := s
   add_mem' := add_mem

@@ -15,21 +15,21 @@ public import Mathlib.Data.Fintype.Basic
 /-!
 # IMO 2010 Q5
 
-Each of the six boxes $B_1, B_2, B_3, B_4, B_5, B_6$ initially contains one coin.
+Each of the six boxes $`B_1, B_2, B_3, B_4, B_5, B_6` initially contains one coin.
 The following two types of operations are allowed:
 
-1. Choose a non-empty box $B_j, 1 ≤ j ≤ 5$, remove one coin from $B_j$ and
-   add two coins to $B_{j+1}$;
-2. Choose a non-empty box $B_k, 1 ≤ k ≤ 4$, remove one coin from $B_k$ and swap
-   the contents (possibly empty) of the boxes $B_{k+1}$ and $B_{k+2}$.
+1. Choose a non-empty box $`B_j, 1 ≤ j ≤ 5`, remove one coin from $`B_j` and
+   add two coins to $`B_{j+1}`;
+2. Choose a non-empty box $`B_k, 1 ≤ k ≤ 4`, remove one coin from $`B_k` and swap
+   the contents (possibly empty) of the boxes $`B_{k+1}` and $`B_{k+2}`.
 
 Determine if there exists a finite sequence of operations of the allowed types, such
-that the five boxes $B_1, B_2, B_3, B_4, B_5$ become empty, while box $B_6$ contains exactly
-$2010^{2010^{2010}}$ coins.
+that the five boxes $`B_1, B_2, B_3, B_4, B_5` become empty, while box $`B_6` contains exactly
+$`2010^{2010^{2010}}` coins.
 
 ## Solution
 
-We follow the solution from https://web.evanchen.cc/exams/IMO-2010-notes.pdf.
+We follow the solution from {url}`https://web.evanchen.cc/exams/IMO-2010-notes.pdf`.
 
 From the initial state we can reach `(0, 0, 5, 11, 0, 0)`; we now ignore the first two boxes.
 On any three adjacent boxes reading `(n, 0, 0)` with `n > 0` we can change them to `(0, 2^n, 0)`:
@@ -63,10 +63,10 @@ namespace Imo2010Q5
 inductive Reachable : (Fin 6 → ℕ) → Prop
   /-- The starting position with one coin in each box -/
   | base : Reachable 1
-  /-- Remove a coin from $B_j$ and add two coins to $B_{j+1}$ -/
+  /-- Remove a coin from $`B_j` and add two coins to $`B_{j+1}` -/
   | move1 {B i} (rB : Reachable B) (hi : i < 5) (pB : 0 < B i) :
       Reachable (B - single i 1 + single (i + 1) 2)
-  /-- Remove a coin from $B_k$ and swap $B_{k+1}$ and $B_{k+2}$ -/
+  /-- Remove a coin from $`B_k` and swap $`B_{k+1}` and $`B_{k+2}` -/
   | move2 {B i} (rB : Reachable B) (hi : i < 4) (pB : 0 < B i) :
       Reachable (B ∘ swap (i + 1) (i + 2) - single i 1)
 
@@ -78,7 +78,7 @@ lemma single_add_two {k : ℕ} {i : Fin 6} : (single (i + 2) k : Fin 6 → ℕ) 
 
 namespace Reachable
 
-/-- Empty $B_i$ and add twice its coins to $B_{i+1}$ by repeatedly applying move 1. -/
+/-- Empty $`B_i` and add twice its coins to $`B_{i+1}` by repeatedly applying move 1. -/
 lemma push {B : Fin 6 → ℕ} {i : Fin 6} (rB : Reachable B) (hi : i < 5) :
     Reachable (B - single i (B i) + single (i + 1) (2 * B i)) := by
   obtain hc | hc := (B i).eq_zero_or_pos
@@ -113,7 +113,7 @@ lemma five_eleven : Reachable (single 2 5 + single 3 11) := by
     convert! R.move2 (show 3 < 4 by decide) (by decide) using 1; decide
   convert! R.move2 (show 2 < 4 by decide) (by decide) using 1; decide
 
-/-- Decrement $B_i$ and double $B_{i+1}$, assuming $B_{i+2} = 0$, by doing `push, move2`. -/
+/-- Decrement $`B_i` and double $`B_{i+1}`, assuming $`B_{i+2} = 0`, by doing `push, move2`. -/
 lemma double {B : Fin 6 → ℕ} {i : Fin 6}
     (rB : Reachable B) (hi : i < 4) (pB : 0 < B i) (zB : B (i + 2) = 0) :
     Reachable (B + single (i + 1) (B (i + 1)) - single i 1) := by
@@ -132,7 +132,7 @@ lemma double {B : Fin 6 → ℕ} {i : Fin 6}
       · rw [swap_apply_of_ne_of_ne hk' hk'', single_eq_of_ne hk', this, single_eq_of_ne hk'',
           tsub_zero]
 
-/-- `double` as many times as possible, emptying $B_i$ and doubling $B_{i+1}$ that many times. -/
+/-- `double` as many times as possible, emptying $`B_i` and doubling $`B_{i+1}` that many times. -/
 lemma doubles {B : Fin 6 → ℕ} {i : Fin 6} (rB : Reachable B) (hi : i < 4) (zB : B (i + 2) = 0) :
     Reachable (update (B - single i (B i)) (i + 1) (B (i + 1) * 2 ^ B i)) := by
   obtain hc | hc := (B i).eq_zero_or_pos
@@ -150,7 +150,7 @@ lemma doubles {B : Fin 6 → ℕ} {i : Fin 6} (rB : Reachable B) (hi : i < 4) (z
       · simp_rw [single_eq_of_ne hk, tsub_zero]
 termination_by B i
 
-/-- Empty $B_i$ and set $B_{i+1} = 2^{B_i}$, assuming $B_{i+1} = B_{i+2} = 0$. -/
+/-- Empty $`B_i` and set $`B_{i+1} = 2^{B_i}`, assuming $`B_{i+1} = B_{i+2} = 0`. -/
 lemma exp {B : Fin 6 → ℕ} {i : Fin 6}
     (rB : Reachable B) (hi : i < 4) (pB : 0 < B i) (zB : B (i + 1) = 0) (zB' : B (i + 2) = 0) :
     Reachable (B - single i (B i) + single (i + 1) (2 ^ B i)) := by

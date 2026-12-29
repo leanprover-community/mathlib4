@@ -17,14 +17,14 @@ The characteristic of the ring of linear maps is determined by its base ring.
 
 ## Main Results
 
-- `Module.charP_end` : For a commutative semiring `R` and an `R`-module `M`,
+* `Module.charP_end` : For a commutative semiring `R` and an `R`-module `M`,
   the characteristic of `R` is equal to the characteristic of the `R`-linear
   endomorphisms of `M` when `M` contains a non-torsion element `x`.
 
 ## Notation
 
-- `R` is a commutative semiring
-- `M` is an `R`-module
+* `R` is a commutative semiring
+* `M` is an `R`-module
 
 ## Implementation notes
 

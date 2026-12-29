@@ -98,9 +98,11 @@ protected theorem smul_left [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ�
     c • μ ≪ ν := fun s hνs => by
   simp only [h hνs, smul_apply, smul_zero, ← smul_one_smul ℝ≥0∞ c (0 : ℝ≥0∞)]
 
-/-- If `μ ≪ ν`, then `c • μ ≪ c • ν`.
+/--
+If `μ ≪ ν`, then `c • μ ≪ c • ν`.
 
-Earlier, this name was used for what's now called `AbsolutelyContinuous.smul_left`. -/
+Earlier, this name was used for what's now called `AbsolutelyContinuous.smul_left`.
+-/
 protected theorem smul [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞] (h : μ ≪ ν) (c : R) :
     c • μ ≪ c • ν := by
   intro s hνs

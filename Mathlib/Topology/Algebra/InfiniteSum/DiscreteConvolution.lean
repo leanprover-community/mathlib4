@@ -23,7 +23,7 @@ supported.
 Uses a bilinear map `L : E →ₗ[S] E' →ₗ[S] F` to combine values, following
 `MeasureTheory.convolution`.
 
-The index monoid `M` can be non-commutative (group algebras R[G] with non-abelian G).
+The index monoid `M` can be non-commutative (group algebras `R[G]` with non-abelian G).
 
 `@[to_additive]` generates multiplicative and additive versions from a single definition.
 The `mul/add` distinction refers to the index monoid `M`: multiplicative sums over

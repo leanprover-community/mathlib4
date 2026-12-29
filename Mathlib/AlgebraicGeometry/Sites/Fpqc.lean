@@ -19,11 +19,11 @@ topology for flat morphisms.
 
 ## Main declarations
 
-- `fppfPrecoverage`: The precoverage given by jointly-surjective families of flat
+* `fppfPrecoverage`: The precoverage given by jointly-surjective families of flat
   morphisms, locally of finite presentation.
-- `fpqcPrecoverage`: The precoverage given by quasi-compact, jointly-surjective families of
+* `fpqcPrecoverage`: The precoverage given by quasi-compact, jointly-surjective families of
   flat morphisms.
-- The fpqc topology is subcanonical. This is available by `inferInstance`.
+* The fpqc topology is subcanonical. This is available by `inferInstance`.
 -/
 
 @[expose] public section

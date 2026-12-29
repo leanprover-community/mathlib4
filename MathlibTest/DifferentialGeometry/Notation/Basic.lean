@@ -3,6 +3,9 @@ module
 public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option pp.unicode.fun true
 
 open Bundle Filter Function Topology
@@ -1015,7 +1018,7 @@ info: ContMDiffWithinAt (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜
 
 end smoothness
 
-/-! Inferring the type of `x` for all ContMDiff/MDifferentiable{Within}At elaborators. -/
+/-! Inferring the type of `x` for all `ContMDiff`/`MDifferentiable{Within}At` elaborators. -/
 section
 
 variable {EM' : Type*} [NormedAddCommGroup EM']

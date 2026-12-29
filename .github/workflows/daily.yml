@@ -11,8 +11,9 @@ env:
   GH_REPO: ${{ github.repository }}
   # CI uploads the oleans of a `bump/*` commit to the `forks` container, under the commit.
   # `lake exe cache get` reads `master`, then `forks` at the checked-out commit.
-  # lean-action sets `MATHLIB_CACHE_GET_URL` to the `master` URL when the variable is unset,
-  # and that URL overrides `MATHLIB_CACHE_FROM`. An empty value makes lean-action unset it.
+  # Older bump commits run a cache tool that ignores `MATHLIB_CACHE_FROM` when
+  # `MATHLIB_CACHE_GET_URL` is set. An empty value tells lean-action to unset the
+  # variable so those commits can still read from `forks`.
   MATHLIB_CACHE_GET_URL: ''
   MATHLIB_CACHE_FROM: master,forks
 

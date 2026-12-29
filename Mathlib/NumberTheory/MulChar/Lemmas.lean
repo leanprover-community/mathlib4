@@ -84,7 +84,7 @@ end Ring
 section IsCyclic
 
 /-!
-### Multiplicative characters on finite monoids with cyclic unit group
+## Multiplicative characters on finite monoids with cyclic unit group
 -/
 
 variable {M : Type*} [CommMonoid M] [Fintype M] [DecidableEq M]
@@ -130,7 +130,7 @@ end IsCyclic
 section FiniteField
 
 /-!
-### Multiplicative characters on finite fields
+## Multiplicative characters on finite fields
 -/
 
 section Fintype

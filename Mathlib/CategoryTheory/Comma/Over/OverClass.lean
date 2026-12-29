@@ -20,9 +20,9 @@ For other applications use unbundled arrows or `CategoryTheory.Over`.
 
 ## Main definitions
 
-- `CategoryTheory.OverClass`: `OverClass X S` equips `X` with a morphism into `S`.
+* `CategoryTheory.OverClass`: `OverClass X S` equips `X` with a morphism into `S`.
   `X ↘ S : X ⟶ S` is the structure morphism.
-- `CategoryTheory.HomIsOver`:
+* `CategoryTheory.HomIsOver`:
   `HomIsOver f S` asserts that `f` commutes with the structure morphisms.
 -/
 
@@ -53,7 +53,7 @@ def over (X S : C) (_ : OverClass X S := by infer_instance) : X ⟶ S := OverCla
 /-- The structure morphism `X ↘ S : X ⟶ S` given `OverClass X S`. -/
 notation:90 X:90 " ↘ " S:90 => CategoryTheory.over X S inferInstance
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def OverClass.Simps.over (X S : C) [OverClass X S] : X ⟶ S := X ↘ S
 
 initialize_simps_projections OverClass (hom → over)
@@ -65,7 +65,7 @@ and that `S` is (uniquely) inferable from the structure of `X`.
 -/
 class CanonicallyOverClass (X : C) (S : semiOutParam C) extends OverClass X S where
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def CanonicallyOverClass.Simps.over (X S : C) [CanonicallyOverClass X S] : X ⟶ S := X ↘ S
 
 initialize_simps_projections CanonicallyOverClass (hom → over)

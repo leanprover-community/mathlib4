@@ -23,7 +23,7 @@ the sense of SGA 1 VI 5.1. This means that for any morphism `φ' : a' ⟶ b` lyi
 a unique morphism `τ : a' ⟶ a` lying over `𝟙 R`, such that `φ' = τ ≫ φ`.
 
 `IsStronglyCartesian p f φ` expresses that `φ` is a strongly Cartesian morphism lying over `f` with
-respect to `p`, see <https://stacks.math.columbia.edu/tag/02XK>.
+respect to `p`, see {url}`https://stacks.math.columbia.edu/tag/02XK`.
 
 ## Implementation
 
@@ -35,7 +35,7 @@ equalities.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203)
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
 * [Stacks: Fibred Categories](https://stacks.math.columbia.edu/tag/02XJ)
 -/
 
@@ -179,10 +179,12 @@ section
 
 variable {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) [IsStronglyCartesian p f φ]
 
-/-- The universal property of a strongly Cartesian morphism.
+/--
+The universal property of a strongly Cartesian morphism.
 
 This lemma is more flexible with respect to non-definitional equalities than the field
-`universal_property'` of `IsStronglyCartesian`. -/
+`universal_property'` of `IsStronglyCartesian`.
+-/
 lemma universal_property {R' : 𝒮} {a' : 𝒳} (g : R' ⟶ R) (f' : R' ⟶ S) (hf' : f' = g ≫ f)
     (φ' : a' ⟶ b) [IsHomLift p f' φ'] : ∃! χ : a' ⟶ a, IsHomLift p g χ ∧ χ ≫ φ = φ' := by
   subst_hom_lift p f' φ'; clear a b R S

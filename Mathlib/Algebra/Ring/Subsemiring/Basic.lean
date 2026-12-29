@@ -152,7 +152,7 @@ namespace RingHom
 
 variable (g : S →+* T) (f : R →+* S)
 
-/-- The range of a ring homomorphism is a subsemiring. See Note [range copy pattern]. -/
+/-- The range of a ring homomorphism is a subsemiring. See {library_note}`range copy pattern`. -/
 @[simps! coe toSubmonoid]
 def rangeS : Subsemiring S :=
   ((⊤ : Subsemiring R).map f).copy (Set.range f) Set.image_univ.symm
@@ -278,10 +278,12 @@ def center : Subsemiring R :=
   { NonUnitalSubsemiring.center R with
     one_mem' := Set.one_mem_center }
 
-/-- The center is commutative and associative.
+/--
+The center is commutative and associative.
 
 This is not an instance as it forms a non-defeq diamond with
-`NonUnitalSubringClass.toNonUnitalRing` in the `npow` field. -/
+`NonUnitalSubringClass.toNonUnitalRing` in the `npow` field.
+-/
 abbrev center.commSemiring' : CommSemiring (center R) :=
   { Submonoid.center.commMonoid', (center R).toNonAssocSemiring with }
 
@@ -316,17 +318,16 @@ theorem mem_center_iff {R} [Semiring R] {z : R} : z ∈ center R ↔ ∀ g, g * 
 instance decidableMemCenter {R} [Semiring R] [DecidableEq R] [Fintype R] :
     DecidablePred (· ∈ center R) := fun _ => decidable_of_iff' _ mem_center_iff
 
-theorem map_center_le_center {F} [FunLike F R S] [RingHomClass F R S] {f : F}
-    (hf : Function.Surjective f) : map f (center R) ≤ center S :=
+theorem map_center_le_center {f : R →+* S} (hf : Function.Surjective f) :
+    map f (center R) ≤ center S :=
   Set.image_center_subset hf
 
-theorem comap_center_le_center {F} [FunLike F R S] [RingHomClass F R S] {f : F}
-    (hf : Function.Injective f) : comap f (center S) ≤ center R :=
+theorem comap_center_le_center {f : R →+* S} (hf : Function.Injective f) :
+    comap f (center S) ≤ center R :=
   Set.preimage_center_subset hf
 
 @[simp]
-theorem map_center_eq {F} [EquivLike F R S] [RingEquivClass F R S] (f : F) :
-    map f (center R) = center S :=
+theorem map_center_eq (f : R ≃+* S) : map f.toRingHom (center R) = center S :=
   SetLike.coe_injective (Set.image_center_eq f)
 
 @[simp]
@@ -416,15 +417,15 @@ theorem closure_eq_of_le {s : Set R} {t : Subsemiring R} (h₁ : s ⊆ t) (h₂ 
   le_antisymm (closure_le.2 h₁) h₂
 
 theorem mem_map_equiv {f : R ≃+* S} {K : Subsemiring R} {x : S} :
-    x ∈ K.map (f : R →+* S) ↔ f.symm x ∈ K := by
+    x ∈ K.map f.toRingHom ↔ f.symm x ∈ K := by
   convert! @Set.mem_image_equiv _ _ (↑K) f.toEquiv x using 1
 
 theorem map_equiv_eq_comap_symm (f : R ≃+* S) (K : Subsemiring R) :
-    K.map (f : R →+* S) = K.comap f.symm :=
+    K.map f.toRingHom = K.comap f.symm.toRingHom :=
   SetLike.coe_injective (f.toEquiv.image_eq_preimage_symm K)
 
 theorem comap_equiv_eq_map_symm (f : R ≃+* S) (K : Subsemiring S) :
-    K.comap (f : R →+* S) = K.map f.symm :=
+    K.comap f.toRingHom = K.map f.symm.toRingHom :=
   (map_equiv_eq_comap_symm f.symm K).symm
 
 end Subsemiring
@@ -766,7 +767,7 @@ theorem rangeS_codRestrict {f : R →+* S} {s : σS} {h : ∀ x, f x ∈ s} :
   SetLike.coe_injective <| Set.range_codRestrict h
 
 theorem surjective_codRestrict {f : R →+* S} {s : σS} {h : ∀ x, f x ∈ s} :
-    Function.Surjective (codRestrict f s h) ↔ f.rangeS = ofClass s :=
+    Function.Surjective (codRestrict f s h) ↔ f.rangeS = Subsemiring.ofClass s :=
   (Set.surjective_codRestrict h).trans <| .symm SetLike.coe_set_eq.symm
 
 /-- The ring homomorphism from the preimage of `s` to `s`. -/
@@ -789,9 +790,11 @@ theorem domRestrict_comp_codRestrict (g : S →+* T) (f : R →+* S) (p : Subsem
     (g.domRestrict p).comp (f.codRestrict p h) = g.comp f :=
   rfl
 
-/-- Restriction of a ring homomorphism to its range interpreted as a subsemiring.
+/--
+Restriction of a ring homomorphism to its range interpreted as a subsemiring.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def rangeSRestrict (f : R →+* S) : R →+* f.rangeS :=
   f.codRestrict (R := R) (S := S) (σS := Subsemiring S) f.rangeS f.mem_rangeS_self
 
@@ -910,7 +913,7 @@ theorem ofLeftInverseS_symm_apply {g : S → R} {f : R →+* S} (h : Function.Le
 
 /-- Given an equivalence `e : R ≃+* S` of semirings and a subsemiring `s` of `R`,
 `subsemiringMap e s` is the induced equivalence between `s` and `s.map e` -/
-def subsemiringMap (e : R ≃+* S) (s : Subsemiring R) : s ≃+* s.map (e : R →+* S) :=
+def subsemiringMap (e : R ≃+* S) (s : Subsemiring R) : s ≃+* s.map e.toRingHom :=
   { e.toAddEquiv.addSubmonoidMap s.toAddSubmonoid, e.toMulEquiv.submonoidMap s.toSubmonoid with }
 
 @[simp]
@@ -925,7 +928,7 @@ theorem subsemiringMap_symm_apply_coe (e : R ≃+* S) (s : Subsemiring R) (x : s
 
 end RingEquiv
 
-/-! ### Actions by `Subsemiring`s
+/-! ## Actions by `Subsemiring`s
 
 These are just copies of the definitions about `Submonoid` starting from `Submonoid.mulAction`.
 The only new result is `Subsemiring.module`.

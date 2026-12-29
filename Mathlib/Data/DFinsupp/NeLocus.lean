@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.DFinsupp.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locus of unequal values of finitely supported dependent functions
 
@@ -138,7 +135,7 @@ theorem neLocus_sub_left : neLocus (f - g₁) (f - g₂) = neLocus g₁ g₂ := 
 
 @[simp]
 theorem neLocus_sub_right : neLocus (f₁ - g) (f₂ - g) = neLocus f₁ f₂ := by
-  simpa only [sub_eq_add_neg] using @neLocus_add_right α N _ _ _ _ _ _
+  simpa only [sub_eq_add_neg] using @neLocus_add_right α N ..
 
 @[simp]
 theorem neLocus_self_add_right : neLocus f (f + g) = g.support := by

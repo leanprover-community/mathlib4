@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Π Rᵢ`-Points of Schemes
 

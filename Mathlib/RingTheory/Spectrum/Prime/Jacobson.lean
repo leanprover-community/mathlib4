@@ -14,9 +14,9 @@ public import Mathlib.Topology.JacobsonSpace
 
 ## Main results
 
-- `PrimeSpectrum.exists_isClosed_singleton_of_isJacobson`:
+* `PrimeSpectrum.exists_isClosed_singleton_of_isJacobson`:
   The spectrum of a Jacobson ring is a Jacobson space.
-- `PrimeSpectrum.isOpen_singleton_tfae_of_isNoetherian_of_isJacobson`:
+* `PrimeSpectrum.isOpen_singleton_tfae_of_isNoetherian_of_isJacobson`:
   If `R` is both Noetherian and Jacobson, then the following are equivalent for `x : Spec R`:
   1. `{x}` is open (i.e. `x` is an isolated point)
   2. `{x}` is clopen

@@ -17,13 +17,13 @@ import Mathlib.RingTheory.AdjoinRoot
 
 ## Main results
 
-- `Polynomial.isIntegral_coeff_of_dvd`: If a monic polynomial `p` divides another monic polynomial
+* `Polynomial.isIntegral_coeff_of_dvd`: If a monic polynomial `p` divides another monic polynomial
   with integral coefficients, then the coefficients of `p` are themselves integral.
-- `Polynomial.isIntegral_iff_isIntegral_coeff`:
+* `Polynomial.isIntegral_iff_isIntegral_coeff`:
   `p : S[X]` is integral over `R[X]` iff the coefficients of `p` are integral over `R`.
-- `MvPolynomial.isIntegral_iff_isIntegral_coeff`: `p : MvPolynomial σ S` is integral over
+* `MvPolynomial.isIntegral_iff_isIntegral_coeff`: `p : MvPolynomial σ S` is integral over
   `MvPolynomial σ R` iff the coefficients of `p` are integral over `R`.
-- We also provide the instance `[IsIntegrallyClosed R] : IsIntegrallyClosed R[X]`.
+* We also provide the instance `[IsIntegrallyClosed R] : IsIntegrallyClosed R[X]`.
 -/
 
 public section
@@ -206,7 +206,7 @@ theorem MvPolynomial.isIntegral_iff_isIntegral_coeff.{w} {σ : Type w} {f : MvPo
       exact this (f := g) (RingHom.IsIntegralElem.of_map
         (g := (rename ((↑) : f.vars → σ)).toRingHom) (rename_injective _ Subtype.val_injective)
         (.of_comp (f := (killCompl (f := ((↑) : f.vars → σ)) Subtype.val_injective).toRingHom) <| by
-        simp only [AlgHom.toRingHom_eq_coe, algebraMap_def, RingHom.coe_coe, hg]
+        simp only [algebraMap_def, AlgHom.coe_toRingHom, hg]
         convert
           H.map
             ((rename Subtype.val).comp

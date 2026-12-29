@@ -17,9 +17,9 @@ ring of integers, denoted `v.adicCompletionIntegers`.
 
 ## Main definitions
 
-- `IsDedekindDomain.HeightOneSpectrum.adicCompletion v` is the completion of `K` with respect
+* `IsDedekindDomain.HeightOneSpectrum.adicCompletion v` is the completion of `K` with respect
   to its `v`-adic valuation.
-- `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers v` is the ring of integers of
+* `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers v` is the ring of integers of
   `v.adicCompletion`.
 
 ## Tags

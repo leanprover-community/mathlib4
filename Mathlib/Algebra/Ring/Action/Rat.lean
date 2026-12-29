@@ -18,7 +18,7 @@ assert_not_exists IsOrderedMonoid
 
 variable {R : Type*}
 
-/-! ### Scalar multiplication -/
+/-! ## Scalar multiplication -/
 
 namespace NNRat
 variable [DivisionSemiring R]

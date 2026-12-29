@@ -21,8 +21,8 @@ import Mathlib.Tactic.NormNum.Pow
 /-!
 # Schröder numbers
 
-The Schröder numbers (https://oeis.org/A006318) are a sequence of integers that appear in various
-combinatorial contexts.
+The Schröder numbers ({url}`https://oeis.org/A006318`) are a sequence of integers that appear in
+various combinatorial contexts.
 
 ## Main definitions
 

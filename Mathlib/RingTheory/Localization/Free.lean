@@ -16,7 +16,7 @@ import Mathlib.RingTheory.Localization.Finiteness
 
 ## Main result
 
-- `Module.FinitePresentation.exists_free_localizedModule_powers`:
+* `Module.FinitePresentation.exists_free_localizedModule_powers`:
   If `M` is a finitely presented `R`-module
   such that `Mₛ` is free over `Rₛ` for some `S : Submonoid R`,
   then `Mᵣ` is already free over `Rᵣ` for some `r ∈ S`.

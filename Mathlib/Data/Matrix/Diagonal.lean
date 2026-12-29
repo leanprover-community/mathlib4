@@ -7,11 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 
-import Mathlib.Data.Int.Cast.Basic
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Basic
-import Mathlib.Logic.Embedding.Basic
-
 /-!
 # Diagonal matrices
 
@@ -43,6 +38,7 @@ variable [DecidableEq n]
 if `i ≠ j`.
 
 This is available in bundled forms as:
+
 * `Matrix.diagonalAddMonoidHom`
 * `Matrix.diagonalLinearMap`
 * `Matrix.diagonalRingHom`
@@ -289,6 +285,7 @@ section Diag
 /-- The diagonal of a square matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.diagAddMonoidHom`
 * `Matrix.diagLinearMap`
 -/

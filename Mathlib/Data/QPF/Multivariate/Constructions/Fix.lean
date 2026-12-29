@@ -31,12 +31,12 @@ and take a fixed point again.
 For `F` a `QPF`, we define `Fix F α` in terms of the W-type of the polynomial functor `P` of `F`.
 We define the relation `WEquiv` and take its quotient as the definition of `Fix F α`.
 
-See [avigad-carneiro-hudon2019] for more details.
+See {cite "avigad-carneiro-hudon2019"}[Avigad–Carneiro–Hudon 2019] for more details.
 
 ## References
 
-* Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+  _Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
@@ -160,7 +160,7 @@ attribute [local instance] wSetoid
 /-- Least fixed point of functor F. The result is a functor with one fewer parameters
 than the input. For `F a b c` a ternary functor, `Fix F` is a binary functor such that
 
-```lean
+```code lean
 Fix F a b = F a b (Fix F a b)
 ```
 -/

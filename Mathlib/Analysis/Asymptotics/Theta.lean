@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Module.Basic
 
 import Mathlib.Analysis.Asymptotics.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotic equivalence up to a constant
 
@@ -324,8 +321,8 @@ end Asymptotics
 
 namespace ContinuousOn
 
-variable {α E F : Type*} [NormedAddGroup E] [SeminormedAddGroup F] [TopologicalSpace α]
-  {s : Set α} {f : α → E} {c : F}
+variable {X E F : Type*} [NormedAddGroup E] [SeminormedAddGroup F] [TopologicalSpace X]
+  {s : Set X} {f : X → E} {c : F}
 
 protected theorem isTheta_principal
     (hf : ContinuousOn f s) (hs : IsCompact s) (hc : ‖c‖ ≠ 0) (hC : ∀ i ∈ s, f i ≠ 0) :

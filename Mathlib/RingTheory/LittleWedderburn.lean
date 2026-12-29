@@ -24,18 +24,24 @@ This file proves Wedderburn's Little Theorem.
 ## TODO
 
 A couple simple generalisations are possible:
+
 * A finite ring is commutative iff all its nilpotents lie in the center.
-  [Chintala, Vineeth, *Sorry, the Nilpotents Are in the Center*][chintala2020]
+  {cite "chintala2020"}[Chintala 2020]
 * A ring is commutative if all its elements have finite order.
-  [Dolan, S. W., *A Proof of Jacobson's Theorem*][dolan1976]
+  {cite "dolan1976"}[Dolan 1976]
 
 When alternativity is added to Mathlib, one could formalise the Artin-Zorn theorem, which states
 that any finite alternative division ring is in fact a field.
-https://en.wikipedia.org/wiki/Artin%E2%80%93Zorn_theorem
+{url}`https://en.wikipedia.org/wiki/Artin%E2%80%93Zorn_theorem`
 
 If interested, generalisations to semifields could be explored. The theory of semi-vector spaces is
 not clear, but assuming that such a theory could be found where every module considered in the
 below proof is free, then the proof works nearly verbatim.
+
+## References
+
+* {cite "chintala2020"}[V. Chintala, _Sorry, the Nilpotents Are in the Center_]
+* {cite "dolan1976"}[S. W. Dolan, _A Proof of Jacobson's Theorem_]
 -/
 
 open scoped Polynomial
@@ -144,7 +150,7 @@ end InductionHyp
 theorem center_eq_top [Finite D] : Subring.center D = ⊤ := by
   classical
   cases nonempty_fintype D
-  induction hn : Fintype.card D using Nat.strong_induction_on generalizing D with | _ n IH
+  induction hn : Fintype.card D using Nat.strong_induction_on generalizing D with | ind n IH
   apply InductionHyp.center_eq_top
   intro R hR x y hx hy
   suffices (⟨y, hy⟩ : R) ∈ Subring.center R by

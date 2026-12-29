@@ -356,8 +356,8 @@ theorem _root_.MeasurableEmbedding.setIntegral_map_vectorMeasure {β : Type*} [M
   rw [restrict_map μ hφ.measurable hs, hφ.integral_map_vectorMeasure]
 
 theorem _root_.Topology.IsClosedEmbedding.setIntegral_map_vectorMeasure
-    [TopologicalSpace X] [BorelSpace X] {β : Type*}
-    [MeasurableSpace β] [TopologicalSpace β] [BorelSpace β] {φ : X → β} {f : β → E} {s : Set β}
+    [TopologicalSpace X] [BorelSpace X] {Y : Type*}
+    [MeasurableSpace Y] [TopologicalSpace Y] [BorelSpace Y] {φ : X → Y} {f : Y → E} {s : Set Y}
     (hs : MeasurableSet s) (hφ : IsClosedEmbedding φ) :
     ∫ᵛ y in s, f y ∂[B; μ.map φ] = ∫ᵛ x in φ ⁻¹' s, f (φ x) ∂[B; μ] :=
   hφ.measurableEmbedding.setIntegral_map_vectorMeasure hs

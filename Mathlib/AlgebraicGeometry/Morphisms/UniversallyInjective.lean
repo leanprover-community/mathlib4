@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.RingTheory.RingHom.PurelyInseparable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Universally injective morphism
 
@@ -151,8 +148,8 @@ theorem tfae_universallyInjective :
       rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at this
       congrm $(this).2.hom
     let q := pullback.lift (f := f) (g := f) g₁ g₂ <| by
-      simp only [g₁, g₂, Scheme.SpecToEquivOfField_symm_apply, AlgHom.toRingHom_eq_coe,
-        Category.assoc, ← f.SpecMap_residueFieldMap_fromSpecResidueField x, ← Spec.map_comp_assoc]
+      simp only [g₁, g₂, Scheme.SpecToEquivOfField_symm_apply, Category.assoc,
+        ← f.SpecMap_residueFieldMap_fromSpecResidueField x, ← Spec.map_comp_assoc]
       congr 2
       ext a
       simp only [CommRingCat.hom_comp, RingHom.comp_apply]

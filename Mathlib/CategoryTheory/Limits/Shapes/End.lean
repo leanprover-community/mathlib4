@@ -19,7 +19,7 @@ We also introduce `coend F` as multicoequalizers of
 
 ## References
 
-* https://ncatlab.org/nlab/show/end
+* {url}`https://ncatlab.org/nlab/show/end`
 -/
 
 @[expose] public section
@@ -243,7 +243,7 @@ lemma end_.lift_π (j : J) : lift f hf ≫ π F j = f j := by
 
 variable {F' : Jᵒᵖ ⥤ J ⥤ C} [HasEnd F'] (f : F ⟶ F')
 
-/-- A natural transformation of functors F ⟶ F' induces a map end_ F ⟶ end_ F'. -/
+/-- A natural transformation of functors `F ⟶ F'` induces a map `end_ F ⟶ end_ F'`. -/
 noncomputable def end_.map : end_ F ⟶ end_ F' :=
   end_.lift (fun x ↦ end_.π _ _ ≫ (f.app (op x)).app x) (fun j j' φ ↦ by
     have e := (f.app (op j)).naturality φ

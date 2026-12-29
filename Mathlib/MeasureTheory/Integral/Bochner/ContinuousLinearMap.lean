@@ -11,9 +11,6 @@ public import Mathlib.Topology.ContinuousMap.ContinuousMapZero
 
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous linear maps composed with integration
 
@@ -206,7 +203,7 @@ theorem fst_integral [CompleteSpace F] {f : X → E × F} (hf : Integrable f μ)
     (∫ x, f x ∂μ).1 = ∫ x, (f x).1 ∂μ := by
   by_cases hE : CompleteSpace E
   · exact ((ContinuousLinearMap.fst ℝ E F).integral_comp_comm hf).symm
-  · have : ¬(CompleteSpace (E × F)) := fun h ↦ hE <| .fst_of_prod (β := F)
+  · have : ¬(CompleteSpace (E × F)) := fun h ↦ hE <| .fst_of_prod (X := F)
     simp [integral_of_not_completeSpace, *]
 
 theorem snd_integral [CompleteSpace E] {f : X → E × F} (hf : Integrable f μ) :

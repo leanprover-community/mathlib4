@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.Ring.Action.Submonoid
 public import Mathlib.RingTheory.Ideal.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # More operations on subalgebras
 
@@ -29,7 +26,8 @@ namespace AlgHom
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 
-theorem ker_rangeRestrict (f : A →ₐ[R] B) : RingHom.ker f.rangeRestrict = RingHom.ker f :=
+theorem ker_rangeRestrict (f : A →ₐ[R] B) :
+    f.rangeRestrict.toRingHom.ker = f.toRingHom.ker :=
   Ideal.ext fun _ ↦ Subtype.ext_iff
 
 end AlgHom

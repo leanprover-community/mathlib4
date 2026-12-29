@@ -436,10 +436,12 @@ class HasBinaryBiproducts : Prop where
 
 attribute [instance 100] HasBinaryBiproducts.has_binary_biproduct
 
-/-- A category with finite biproducts has binary biproducts.
+/--
+A category with finite biproducts has binary biproducts.
 
 This is not an instance as typically in concrete categories there will be
-an alternative construction with nicer definitional properties. -/
+an alternative construction with nicer definitional properties.
+-/
 theorem hasBinaryBiproducts_of_finite_biproducts [HasFiniteBiproducts C] : HasBinaryBiproducts C :=
   { has_binary_biproduct := fun P Q =>
       HasBinaryBiproduct.mk

@@ -10,13 +10,11 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 /-!
 # Fundamental domain of a group action
 
-A set `s` is said to be a *fundamental domain* of an action of a group `G` on a measurable space `α`
+A set `s` is said to be a _fundamental domain_ of an action of a group `G` on a measurable space `α`
 with respect to a measure `μ` if
 
 * `s` is a measurable set;
-
 * the sets `g • s` over all `g : G` cover almost all points of the whole space;
-
 * the sets `g • s`, are pairwise a.e. disjoint, i.e., `μ (g₁ • s ∩ g₂ • s) = 0` whenever `g₁ ≠ g₂`;
   we require this for `g₂ = 1` in the definition, then deduce it for any two `g₁ ≠ g₂`.
 
@@ -29,7 +27,6 @@ We also generate additive versions of all theorems in this file using the `to_ad
 * We define the `HasFundamentalDomain` typeclass, in particular to be able to define the `covolume`
   of a quotient of `α` by a group `G`, which under reasonable conditions does not depend on the
   choice of fundamental domain.
-
 * We define the `QuotientMeasureEqMeasurePreimage` typeclass to describe a situation in which a
   measure `μ` on `α ⧸ G` can be computed by taking a measure `ν` on `α` of the intersection of the
   pullback with a fundamental domain.
@@ -52,7 +49,7 @@ open MeasureTheory MeasureTheory.Measure Set Function TopologicalSpace Filter
 
 namespace MeasureTheory
 
-/-- A measurable set `s` is a *fundamental domain* for an additive action of an additive group `G`
+/-- A measurable set `s` is a _fundamental domain_ for an additive action of an additive group `G`
 on a measurable space `α` with respect to a measure `μ` if the sets `g +ᵥ s`, `g : G`, are pairwise
 a.e. disjoint and cover the whole space. -/
 structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [MeasurableSpace α]
@@ -61,7 +58,7 @@ structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [
   protected ae_covers : ∀ᵐ x ∂μ, ∃ g : G, g +ᵥ x ∈ s
   protected aedisjoint : Pairwise (AEDisjoint μ on fun g : G => g +ᵥ s)
 
-/-- A measurable set `s` is a *fundamental domain* for an action of a group `G` on a measurable
+/-- A measurable set `s` is a _fundamental domain_ for an action of a group `G` on a measurable
 space `α` with respect to a measure `μ` if the sets `g • s`, `g : G`, are pairwise a.e. disjoint and
 cover the whole space. -/
 @[to_additive IsAddFundamentalDomain]
@@ -318,9 +315,9 @@ protected theorem measure_eq (hs : IsFundamentalDomain G s μ) (ht : IsFundament
   simpa only [setLIntegral_one] using hs.setLIntegral_eq ht (fun _ => 1) fun _ _ => rfl
 
 @[to_additive]
-protected theorem aestronglyMeasurable_on_iff {β : Type*} [TopologicalSpace β]
-    [PseudoMetrizableSpace β] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
-    {f : α → β} (hf : ∀ (g : G) (x), f (g • x) = f x) :
+protected theorem aestronglyMeasurable_on_iff {X : Type*} [TopologicalSpace X]
+    [PseudoMetrizableSpace X] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
+    {f : α → X} (hf : ∀ (g : G) (x), f (g • x) = f x) :
     AEStronglyMeasurable f (μ.restrict s) ↔ AEStronglyMeasurable f (μ.restrict t) :=
   calc
     AEStronglyMeasurable f (μ.restrict s) ↔
@@ -598,8 +595,7 @@ protected theorem fundamentalInterior : IsFundamentalDomain G (fundamentalInteri
       simp_rw [sdiff_subset_iff, ← iUnion_union_distrib, ← smul_set_union (α := G) (β := α),
         fundamentalFrontier_union_fundamentalInterior]; rfl
     refine eq_bot_mono (μ.mono <| compl_subset_compl.2 this) ?_
-    simp only [iUnion_inv_smul, compl_sdiff, ENNReal.bot_eq_zero,
-      @iUnion_smul_eq_ofPred_exists _ _ _ _ s]
+    simp only [iUnion_inv_smul, compl_sdiff, bot_eq_zero, iUnion_smul_eq_ofPred_exists (s := s)]
     exact measure_union_null
       (measure_iUnion_null fun _ => measure_smul_null hs.measure_fundamentalFrontier _) hs.ae_covers
   aedisjoint := (pairwise_disjoint_fundamentalInterior _ _).mono fun _ _ => Disjoint.aedisjoint

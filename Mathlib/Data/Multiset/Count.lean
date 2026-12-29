@@ -29,7 +29,7 @@ section
 
 variable (p : α → Prop) [DecidablePred p]
 
-/-! ### countP -/
+/-! ## countP -/
 
 /-- `countP p s` counts the number of elements of `s` (with multiplicity) that
   satisfy `p`. -/
@@ -111,7 +111,7 @@ theorem countP_congr {s s' : Multiset α} (hs : s = s')
 
 end
 
-/-! ### Multiplicity of an element -/
+/-! ## Multiplicity of an element -/
 
 section
 
@@ -195,7 +195,7 @@ theorem le_iff_count {s t : Multiset α} : s ≤ t ↔ ∀ a, count a s ≤ coun
 
 end
 
-/-! ### Lift a relation to `Multiset`s -/
+/-! ## Lift a relation to `Multiset`s -/
 
 section Rel
 

@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.Kuratowski
 import Mathlib.Logic.Encodable.Pi
 import Mathlib.Topology.MetricSpace.Completion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gromov-Hausdorff distance
 
@@ -185,14 +182,14 @@ theorem dist_ghDist (p q : GHSpace) : dist p q = ghDist p.Rep q.Rep := by
 /-- The Gromov-Hausdorff distance between two spaces is bounded by the Hausdorff distance
 of isometric copies of the spaces, in any metric space. -/
 theorem ghDist_le_hausdorffDist {X : Type u} [MetricSpace X] [CompactSpace X] [Nonempty X]
-    {Y : Type v} [MetricSpace Y] [CompactSpace Y] [Nonempty Y] {γ : Type w} [MetricSpace γ]
-    {Φ : X → γ} {Ψ : Y → γ} (ha : Isometry Φ) (hb : Isometry Ψ) :
+    {Y : Type v} [MetricSpace Y] [CompactSpace Y] [Nonempty Y] {Z : Type w} [MetricSpace Z]
+    {Φ : X → Z} {Ψ : Y → Z} (ha : Isometry Φ) (hb : Isometry Ψ) :
     ghDist X Y ≤ hausdorffDist (range Φ) (range Ψ) := by
-  /- For the proof, we want to embed `γ` in `ℓ^∞(ℝ)`, to say that the Hausdorff distance is realized
-    in `ℓ^∞(ℝ)` and therefore bounded below by the Gromov-Hausdorff-distance. However, `γ` is not
-    separable in general. We restrict to the union of the images of `X` and `Y` in `γ`, which is
+  /- For the proof, we want to embed `Z` in `ℓ^∞(ℝ)`, to say that the Hausdorff distance is realized
+    in `ℓ^∞(ℝ)` and therefore bounded below by the Gromov-Hausdorff-distance. However, `Z` is not
+    separable in general. We restrict to the union of the images of `X` and `Y` in `Z`, which is
     separable and therefore embeddable in `ℓ^∞(ℝ)`. -/
-  let s : Set γ := range Φ ∪ range Ψ
+  let s : Set Z := range Φ ∪ range Ψ
   let Φ' : X → s := fun y => ⟨Φ y, mem_union_left _ (mem_range_self _)⟩
   let Ψ' : Y → s := fun y => ⟨Ψ y, mem_union_right _ (mem_range_self _)⟩
   have IΦ' : Isometry Φ' := fun x y => ha x y
@@ -439,20 +436,20 @@ instance : MetricSpace GHSpace where
     exact ⟨e⟩
   dist_triangle x y z := by
     /- To show the triangular inequality between `X`, `Y` and `Z`,
-        realize an optimal coupling between `X` and `Y` in a space `γ1`,
-        and an optimal coupling between `Y` and `Z` in a space `γ2`.
-        Then, glue these metric spaces along `Y`. We get a new space `γ`
+        realize an optimal coupling between `X` and `Y` in a space `Z1`,
+        and an optimal coupling between `Y` and `Z` in a space `Z2`.
+        Then, glue these metric spaces along `Y`. We get a new space `Z`
         in which `X` and `Y` are optimally coupled, as well as `Y` and `Z`.
-        Apply the triangle inequality for the Hausdorff distance in `γ`
+        Apply the triangle inequality for the Hausdorff distance in `Z`
         to conclude. -/
     let X := x.Rep
     let Y := y.Rep
     let Z := z.Rep
-    let γ1 := OptimalGHCoupling X Y
-    let γ2 := OptimalGHCoupling Y Z
-    let Φ : Y → γ1 := optimalGHInjr X Y
+    let Z1 := OptimalGHCoupling X Y
+    let Z2 := OptimalGHCoupling Y Z
+    let Φ : Y → Z1 := optimalGHInjr X Y
     have hΦ : Isometry Φ := isometry_optimalGHInjr X Y
-    let Ψ : Y → γ2 := optimalGHInjl Y Z
+    let Ψ : Y → Z2 := optimalGHInjl Y Z
     have hΨ : Isometry Ψ := isometry_optimalGHInjl Y Z
     have Comm : toGlueL hΦ hΨ ∘ optimalGHInjr X Y = toGlueR hΦ hΨ ∘ optimalGHInjl Y Z :=
       toGlue_commute hΦ hΨ
@@ -838,7 +835,8 @@ theorem totallyBounded {t : Set GHSpace} {C : ℝ} {u : ℕ → ℝ} {K : ℕ �
           _ = min M ⌊ε⁻¹ * dist x y⌋₊ := by simp only [F, (E p).symm_apply_apply]
           _ = ⌊ε⁻¹ * dist x y⌋₊ := by
             refine min_eq_right (Nat.floor_mono ?_)
-            refine mul_le_mul_of_nonneg_left (le_trans ?_ (le_max_left _ _)) (inv_pos.2 εpos).le
+            gcongr
+            refine le_trans ?_ (le_max_left _ _)
             change dist (x : p.Rep) y ≤ C
             refine (dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ _) (mem_univ _)).trans ?_
             exact hdiam p pt
@@ -850,7 +848,8 @@ theorem totallyBounded {t : Set GHSpace} {C : ℝ} {u : ℕ → ℝ} {K : ℕ �
           _ = min M ⌊ε⁻¹ * dist (Ψ x) (Ψ y)⌋₊ := by simp only [F, (E q).symm_apply_apply]
           _ = ⌊ε⁻¹ * dist (Ψ x) (Ψ y)⌋₊ := by
             refine min_eq_right (Nat.floor_mono ?_)
-            refine mul_le_mul_of_nonneg_left (le_trans ?_ (le_max_left _ _)) (inv_pos.2 εpos).le
+            gcongr
+            refine le_trans ?_ (le_max_left _ _)
             change dist (Ψ x : q.Rep) (Ψ y) ≤ C
             refine (dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ _) (mem_univ _)).trans ?_
             exact hdiam q qt
@@ -881,7 +880,7 @@ theorem totallyBounded {t : Set GHSpace} {C : ℝ} {u : ℕ → ℝ} {K : ℕ �
           rw [mul_inv_cancel₀ (ne_of_gt εpos), one_mul]
         _ = ε * (|ε⁻¹| * |dist x y - dist (Ψ x) (Ψ y)|) := by
           rw [abs_of_nonneg (le_of_lt (inv_pos.2 εpos)), mul_assoc]
-        _ ≤ ε * 1 := mul_le_mul_of_nonneg_left I (le_of_lt εpos)
+        _ ≤ ε * 1 := by gcongr
         _ = ε := mul_one _
   calc
     dist p q = ghDist p.Rep q.Rep := dist_ghDist p q

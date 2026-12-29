@@ -21,8 +21,8 @@ This allows to still have a well-defined product over `s`.
 
 ## Main definitions
 
-- `Finset.noncommProd`, requiring a proof of commutativity of held terms
-- `Multiset.noncommProd`, requiring a proof of commutativity of held terms
+* `Finset.noncommProd`, requiring a proof of commutativity of held terms
+* `Multiset.noncommProd`, requiring a proof of commutativity of held terms
 
 ## Implementation notes
 

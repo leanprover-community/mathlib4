@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.HomologicalComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homological complexes supported in a single degree
 

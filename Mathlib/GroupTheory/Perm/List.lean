@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.Perm.Support.Finset.Card
 
 import Mathlib.Algebra.Order.Group.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Permutations from a list
 

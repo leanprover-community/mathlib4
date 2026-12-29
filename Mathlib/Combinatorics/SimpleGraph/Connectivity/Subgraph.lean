@@ -26,9 +26,11 @@ variable {V : Type u} {V' : Type v} {G : SimpleGraph V} {G' : SimpleGraph V'}
 
 namespace Subgraph
 
-/-- A subgraph is preconnected if it is preconnected when coerced to be a simple graph.
+/--
+A subgraph is preconnected if it is preconnected when coerced to be a simple graph.
 
-Note: This is a structure to make it so one can be precise about how dot notation resolves. -/
+Note: This is a structure to make it so one can be precise about how dot notation resolves.
+-/
 protected structure Preconnected (H : G.Subgraph) : Prop where
   protected coe : H.coe.Preconnected
 
@@ -40,9 +42,11 @@ instance {H : G.Subgraph} : CoeFun H.Preconnected (fun _ => ∀ u v : H.verts, H
 protected lemma preconnected_iff {H : G.Subgraph} :
     H.Preconnected ↔ H.coe.Preconnected := ⟨fun ⟨h⟩ => h, .mk⟩
 
-/-- A subgraph is connected if it is connected when coerced to be a simple graph.
+/--
+A subgraph is connected if it is connected when coerced to be a simple graph.
 
-Note: This is a structure to make it so one can be precise about how dot notation resolves. -/
+Note: This is a structure to make it so one can be precise about how dot notation resolves.
+-/
 protected structure Connected (H : G.Subgraph) : Prop where
   protected coe : H.coe.Connected
 
@@ -509,7 +513,7 @@ lemma exists_mem_support_mem_erase_mem_support_takeUntil_eq_empty (s : Finset V)
     (h : {x ∈ s | x ∈ p.support}.Nonempty) :
     ∃ x ∈ s, ∃ hx : x ∈ p.support, {t ∈ s.erase x | t ∈ (p.takeUntil x hx).support} = ∅ := by
   simp only [← Finset.subset_empty]
-  induction hp : p.length + #s using Nat.strong_induction_on generalizing s v with | _ n ih
+  induction hp : p.length + #s using Nat.strong_induction_on generalizing s v with | ind n ih
   simp only [Finset.Nonempty, mem_filter] at h
   obtain ⟨x, hxs, hx⟩ := h
   obtain h | h := Finset.eq_empty_or_nonempty {t ∈ s.erase x | t ∈ (p.takeUntil x hx).support}
@@ -704,8 +708,8 @@ protected lemma Reachable.coe_subgraphMap {G' : G.Subgraph} {G'' : G'.coe.Subgra
 
 protected lemma Reachable.coe_coeSubgraph {G' : G.Subgraph} (G'' : G'.coe.Subgraph)
     {u v : G''.verts} (hreachable : G''.coe.Reachable u v) :
-    (Subgraph.coeSubgraph G'').coe.Reachable (Subgraph.vert _ u (by simp_all))
-      (Subgraph.vert _ v (by simp_all)) :=
+    (Subgraph.coeSubgraph G'').coe.Reachable (Subgraph.vert _ u (by simp))
+      (Subgraph.vert _ v (by simp)) :=
   hreachable.coe_subgraphMap G'.hom
 
 namespace Subgraph

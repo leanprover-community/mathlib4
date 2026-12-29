@@ -14,9 +14,6 @@ public import Mathlib.Logic.Relator
 
 import Batteries.Linter.Simp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Option of a type
 

@@ -175,10 +175,10 @@ theorem isTheta_exp_arg_mul_im (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x
     (fun x => Real.exp (arg (f x) * im (g x))) =Θ[l] fun _ => (1 : ℝ) := by
   rcases hl with ⟨b, hb⟩
   refine Real.isTheta_exp_comp_one.2 ⟨π * b, ?_⟩
-  rw [eventually_map] at hb ⊢
-  refine hb.mono fun x hx => ?_
-  rw [abs_mul]
-  exact mul_le_mul (abs_arg_le_pi _) hx (abs_nonneg _) Real.pi_pos.le
+  simp only [eventually_map, abs_mul] at hb ⊢
+  filter_upwards [hb] with x hx
+  gcongr
+  apply abs_arg_le_pi
 
 theorem isBigO_cpow_rpow (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|) :
     (fun x => f x ^ g x) =O[l] fun x => ‖f x‖ ^ (g x).re :=

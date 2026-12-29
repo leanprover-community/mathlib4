@@ -18,10 +18,10 @@ generated, similarly to other finitely-generated objects in the algebra library.
 
 ## Main Definitions
 
-- `FirstOrder.Language.Substructure.FG` indicates that a substructure is finitely generated.
-- `FirstOrder.Language.Structure.FG` indicates that a structure is finitely generated.
-- `FirstOrder.Language.Substructure.CG` indicates that a substructure is countably generated.
-- `FirstOrder.Language.Structure.CG` indicates that a structure is countably generated.
+* `FirstOrder.Language.Substructure.FG` indicates that a substructure is finitely generated.
+* `FirstOrder.Language.Structure.FG` indicates that a structure is finitely generated.
+* `FirstOrder.Language.Substructure.CG` indicates that a substructure is countably generated.
+* `FirstOrder.Language.Structure.CG` indicates that a structure is countably generated.
 
 ## TODO
 
