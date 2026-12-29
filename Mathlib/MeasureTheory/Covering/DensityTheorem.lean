@@ -126,6 +126,42 @@ theorem tendsto_closedBall_filterAt {K : ℝ} {x : X} {ι : Type*} {l : Filter �
     simp only [mem_closedBall] at hx hy ⊢
     linarith [dist_triangle_right y x (w j)]
 
+/-- For a uniformly locally doubling measure and any `K`,
+small closed balls `closedBall (w j) (δ j)` such that `x ∈ closedBall (w j) (K * δ j)`
+belong to the family `VitaliFilterFamily.vitali μ` at `x`.
+
+In contrast to `IsUnifLocDoublingMeasure.vitaliFamily`, the family does not depend on `K`. -/
+theorem tendsto_closedBall_filterAt_vitali {K : ℝ} {x : X} {ι : Type*} {l : Filter ι} (w : ι → X)
+    (δ : ι → ℝ) (δlim : Tendsto δ l (𝓝[>] 0)) (xmem : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)) :
+    Tendsto (fun j ↦ closedBall (w j) (δ j)) l ((VitaliFilterFamily.vitali μ).filterAt x) := by
+  have δpos : ∀ᶠ j in l, 0 < δ j := δlim.eventually self_mem_nhdsWithin
+  have δlim₀ : Tendsto δ l (𝓝 0) := tendsto_nhds_of_tendsto_nhdsWithin δlim
+  rw [VitaliFilterFamily.filterAt_vitali]
+  refine Tendsto.mono_right ?_ (le_iSup _ (scalingConstantOf μ (max (4 * K + 3) 3)))
+  refine tendsto_inf.2 ⟨nhds_basis_closedBall.smallSets.tendsto_right_iff.2 fun ε hε ↦ ?_,
+    tendsto_principal.2 ?_⟩
+  · have hlim : Tendsto (fun j ↦ (K + 1) * δ j) l (𝓝 0) := by
+      simpa using δlim₀.const_mul (K + 1)
+    filter_upwards [xmem, hlim.eventually_lt_const hε] with j hx hj
+    refine closedBall_subset_closedBall' ?_
+    rw [mem_closedBall'] at hx
+    linarith
+  · filter_upwards [xmem, δpos,
+      δlim₀.eventually_lt_const (scalingScaleOf_pos μ (max (4 * K + 3) 3))] with j hx hj₀ hj
+    rw [mem_closedBall] at hx
+    refine ⟨isClosed_closedBall, (nonempty_ball.2 hj₀).mono ball_subset_interior_closedBall,
+      (K + 1) * δ j, closedBall_subset_closedBall' ?_, ?_⟩
+    · rw [dist_comm]
+      linarith
+    · calc μ (closedBall x (3 * ((K + 1) * δ j)))
+        _ ≤ μ (closedBall (w j) (max (4 * K + 3) 3 * δ j)) := by
+          gcongr
+          refine closedBall_subset_closedBall' ?_
+          grw [← le_max_left]
+          linarith
+        _ ≤ _ := measure_mul_le_scalingConstantOf_mul _
+          ⟨zero_lt_three.trans_le (le_max_right _ _), le_rfl⟩ hj.le
+
 end
 
 section Applications
@@ -141,8 +177,8 @@ theorem ae_tendsto_measure_inter_div (S : Set X) (K : ℝ) : ∀ᵐ x ∂μ.rest
     ∀ {ι : Type*} {l : Filter ι} (w : ι → X) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
       (_ : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)),
       Tendsto (fun j => μ (S ∩ closedBall (w j) (δ j)) / μ (closedBall (w j) (δ j))) l (𝓝 1) := by
-  filter_upwards [(vitaliFamily μ K).ae_tendsto_measure_inter_div S] with x hx ι l w δ δlim
-    xmem using hx.comp (tendsto_closedBall_filterAt μ _ _ δlim xmem)
+  filter_upwards [(VitaliFilterFamily.vitali μ).ae_tendsto_measure_inter_div S] with x hx ι l w
+    δ δlim xmem using hx.comp (tendsto_closedBall_filterAt_vitali μ _ _ δlim xmem)
 
 /-- A version of *Lebesgue differentiation theorem* for a sequence of closed balls whose
 centers are not required to be fixed. -/
@@ -150,8 +186,8 @@ theorem ae_tendsto_average_norm_sub {f : X → E} (hf : LocallyIntegrable f μ) 
     ∀ {ι : Type*} {l : Filter ι} (w : ι → X) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
       (_ : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)),
       Tendsto (fun j => ⨍ y in closedBall (w j) (δ j), ‖f y - f x‖ ∂μ) l (𝓝 0) := by
-  filter_upwards [(vitaliFamily μ K).ae_tendsto_average_norm_sub hf] with x hx ι l w δ δlim
-    xmem using hx.comp (tendsto_closedBall_filterAt μ _ _ δlim xmem)
+  filter_upwards [(VitaliFilterFamily.vitali μ).ae_tendsto_average_norm_sub hf] with x hx ι l
+    w δ δlim xmem using hx.comp (tendsto_closedBall_filterAt_vitali μ _ _ δlim xmem)
 
 /-- A version of *Lebesgue differentiation theorem* for a sequence of closed balls whose
 centers are not required to be fixed. -/
@@ -160,8 +196,8 @@ theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E]
       ∀ {ι : Type*} {l : Filter ι} (w : ι → X) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
         (_ : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)),
         Tendsto (fun j => ⨍ y in closedBall (w j) (δ j), f y ∂μ) l (𝓝 (f x)) := by
-  filter_upwards [(vitaliFamily μ K).ae_tendsto_average hf] with x hx ι l w δ δlim xmem using
-    hx.comp (tendsto_closedBall_filterAt μ _ _ δlim xmem)
+  filter_upwards [(VitaliFilterFamily.vitali μ).ae_tendsto_average hf] with x hx ι l w
+    δ δlim xmem using hx.comp (tendsto_closedBall_filterAt_vitali μ _ _ δlim xmem)
 
 end Applications
 

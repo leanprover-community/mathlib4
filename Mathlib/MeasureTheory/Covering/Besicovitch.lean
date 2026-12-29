@@ -47,6 +47,9 @@ context to make them more easily usable.
   statement of the topological Besicovitch theorem, it becomes irrelevant for the measurable one.
   Therefore, this statement is expressed using the `Prop`-valued
   typeclass `HasBesicovitchCovering`.
+* `VitaliFilterFamily.besicovitch` is the Vitali filter family
+  given by the measurable Besicovitch covering theorem.
+  Its filter at `x` consists of small closed balls centered at `x`.
 
 We also restate the following specialized versions of general theorems on differentiation of
 measures:
@@ -1013,6 +1016,42 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure X) [SFinite μ]
 
 /-! ## Consequences on differentiation of measures -/
 
+/-- In a space with the Besicovitch covering property,
+closed balls centered at `x` with radii tending to zero form a Vitali filter family.
+This is a restatement of the measurable Besicovitch theorem. -/
+protected def _root_.VitaliFilterFamily.besicovitch (μ : Measure X) [SFinite μ] :
+    VitaliFilterFamily μ where
+  filterAt x := (𝓝[>] 0).map (closedBall x)
+  eventually_filterAt_measurableSet _ :=
+    eventually_map.2 <| .of_forall fun _ ↦ measurableSet_closedBall
+  le_smallSets x := (tendsto_closedBall_smallSets x).mono_left nhdsWithin_le_nhds
+  exists_aeCoveringOn' P s hP := by
+    have A : ∀ x ∈ s, ∀ δ > 0, ({r | P x (closedBall x r)} ∩ Ioo 0 δ).Nonempty := fun x hx δ hδ ↦
+      ((frequently_map.1 (hP x hx)).and_eventually (Ioo_mem_nhdsGT hδ)).exists
+    obtain ⟨t, r, htc, hts, htP, hμt, htd⟩ :=
+      exists_disjoint_closedBall_covering_ae μ _ s A (fun _ ↦ 1) fun _ _ ↦ zero_lt_one
+    let f : μ.AECoveringOn t s :=
+      { covering x := closedBall x (r x)
+        countable_index := htc.to_subtype
+        pairwise_disjoint := htd.subtype
+        measurableSet_covering _ := measurableSet_closedBall
+        ae_subset_iUnion := by rwa [ae_subset, iUnion_coe_set] }
+    exact ⟨t, f, fun x ↦ ⟨x, hts x.property, (htP x x.property).1⟩⟩
+
+@[simp]
+theorem _root_.VitaliFilterFamily.filterAt_besicovitch (μ : Measure X) [SFinite μ] (x : X) :
+    (VitaliFilterFamily.besicovitch μ).filterAt x = (𝓝[>] 0).map (closedBall x) :=
+  rfl
+
+theorem _root_.VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch (μ : Measure X)
+    [SFinite μ] (x : X) :
+    Tendsto (closedBall x) (𝓝[>] 0) ((VitaliFilterFamily.besicovitch μ).filterAt x) :=
+  tendsto_map
+
+instance (μ : Measure X) [SFinite μ] (x : X) :
+    ((VitaliFilterFamily.besicovitch μ).filterAt x).NeBot :=
+  inferInstanceAs ((𝓝[>] 0).map (closedBall x)).NeBot
+
 /-- In a space with the Besicovitch covering property, the set of closed balls with positive radius
 forms a Vitali family. This is essentially a restatement of the measurable Besicovitch theorem. -/
 protected def vitaliFamily (μ : Measure X) [SFinite μ] : VitaliFamily μ where
@@ -1075,8 +1114,8 @@ almost surely to the Radon-Nikodym derivative. -/
 theorem ae_tendsto_rnDeriv (ρ μ : Measure β) [IsLocallyFiniteMeasure μ] [IsLocallyFiniteMeasure ρ] :
     ∀ᵐ x ∂μ,
       Tendsto (fun r => ρ (closedBall x r) / μ (closedBall x r)) (𝓝[>] 0) (𝓝 (ρ.rnDeriv μ x)) := by
-  filter_upwards [VitaliFamily.ae_tendsto_rnDeriv (Besicovitch.vitaliFamily μ) ρ] with x hx
-  exact hx.comp (tendsto_filterAt μ x)
+  filter_upwards [(VitaliFilterFamily.besicovitch μ).ae_tendsto_rnDeriv ρ] with x hx
+  exact hx.comp (VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch μ x)
 
 /-- Given a measurable set `s`, then `μ (s ∩ closedBall x r) / μ (closedBall x r)` converges when
 `r` tends to `0`, for almost every `x`. The limit is `1` for `x ∈ s` and `0` for `x ∉ s`.
@@ -1088,10 +1127,10 @@ theorem ae_tendsto_measure_inter_div_of_measurableSet (μ : Measure β) [IsLocal
     ∀ᵐ x ∂μ,
       Tendsto (fun r => μ (s ∩ closedBall x r) / μ (closedBall x r)) (𝓝[>] 0)
         (𝓝 (s.indicator 1 x)) := by
-  filter_upwards [VitaliFamily.ae_tendsto_measure_inter_div_of_measurableSet
-      (Besicovitch.vitaliFamily μ) hs]
+  filter_upwards [
+    (VitaliFilterFamily.besicovitch μ).ae_tendsto_measure_inter_div_of_measurableSet hs]
   intro x hx
-  exact hx.comp (tendsto_filterAt μ x)
+  exact hx.comp (VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch μ x)
 
 /--
 Given an arbitrary set `s`, then `μ (s ∩ closedBall x r) / μ (closedBall x r)` converges
@@ -1104,7 +1143,7 @@ See also `IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`.
 theorem ae_tendsto_measure_inter_div (μ : Measure β) [IsLocallyFiniteMeasure μ] (s : Set β) :
     ∀ᵐ x ∂μ.restrict s,
       Tendsto (fun r => μ (s ∩ closedBall x r) / μ (closedBall x r)) (𝓝[>] 0) (𝓝 1) := by
-  filter_upwards [VitaliFamily.ae_tendsto_measure_inter_div (Besicovitch.vitaliFamily μ) s] with x
-    hx using hx.comp (tendsto_filterAt μ x)
+  filter_upwards [(VitaliFilterFamily.besicovitch μ).ae_tendsto_measure_inter_div s] with x
+    hx using hx.comp (VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch μ x)
 
 end Besicovitch

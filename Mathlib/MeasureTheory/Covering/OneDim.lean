@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 We have a general theory of covering theorems for doubling measures, developed notably
 in `DensityTheorem.lean`. In this file, we expand the API for this theory in one dimension,
-by showing that intervals belong to the relevant Vitali family.
+by showing that intervals belong to the relevant Vitali (filter) family.
 -/
 
 public section
@@ -53,5 +53,31 @@ theorem tendsto_Icc_vitaliFamily_left (x : ℝ) :
     filter_upwards [Icc_mem_nhdsLT <| show x - ε < x by linarith] with y hy
     rw [closedBall_eq_Icc]
     exact Icc_subset_Icc hy.1 (by linarith)
+
+/-- The intervals `Icc x y` converge to `x` along the family `VitaliFilterFamily.vitali volume`
+as `y` tends to `x` from the right. -/
+theorem tendsto_Icc_filterAt_vitali_right (x : ℝ) :
+    Tendsto (fun y ↦ Icc x y) (𝓝[>] x)
+      ((VitaliFilterFamily.vitali (volume : Measure ℝ)).filterAt x) := by
+  simp only [Icc_eq_closedBall]
+  refine tendsto_closedBall_filterAt_vitali (K := 1) _ _ _ (tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩) ?_
+  · exact tendsto_nhdsWithin_of_tendsto_nhds (Continuous.tendsto' (by fun_prop) _ _ (by simp))
+  · filter_upwards [self_mem_nhdsWithin] with y hy using half_pos (sub_pos.2 hy)
+  · filter_upwards [self_mem_nhdsWithin] with y (hy : x < y)
+    rw [one_mul, ← Icc_eq_closedBall]
+    exact left_mem_Icc.2 hy.le
+
+/-- The intervals `Icc y x` converge to `x` along the family `VitaliFilterFamily.vitali volume`
+as `y` tends to `x` from the left. -/
+theorem tendsto_Icc_filterAt_vitali_left (x : ℝ) :
+    Tendsto (fun y ↦ Icc y x) (𝓝[<] x)
+      ((VitaliFilterFamily.vitali (volume : Measure ℝ)).filterAt x) := by
+  simp only [Icc_eq_closedBall]
+  refine tendsto_closedBall_filterAt_vitali (K := 1) _ _ _ (tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩) ?_
+  · exact tendsto_nhdsWithin_of_tendsto_nhds (Continuous.tendsto' (by fun_prop) _ _ (by simp))
+  · filter_upwards [self_mem_nhdsWithin] with y hy using half_pos (sub_pos.2 hy)
+  · filter_upwards [self_mem_nhdsWithin] with y (hy : y < x)
+    rw [one_mul, ← Icc_eq_closedBall]
+    exact right_mem_Icc.2 hy.le
 
 end Real

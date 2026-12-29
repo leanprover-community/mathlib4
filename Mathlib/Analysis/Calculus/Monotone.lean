@@ -21,7 +21,7 @@ If the function `f` is continuous, this follows directly from general differenti
 theorems. Let `μ` be the Stieltjes measure associated to `f`. Then, almost everywhere,
 `μ [x, y] / Leb [x, y]` (resp. `μ [y, x] / Leb [y, x]`) converges to the Radon-Nikodym derivative
 of `μ` with respect to Lebesgue when `y` tends to `x` in `(x, +∞)` (resp. `(-∞, x)`), by
-`VitaliFamily.ae_tendsto_rnDeriv`. As `μ [x, y] = f y - f x` and `Leb [x, y] = y - x`, this
+`VitaliFilterFamily.ae_tendsto_rnDeriv`. As `μ [x, y] = f y - f x` and `Leb [x, y] = y - x`, this
 gives differentiability right away.
 
 When `f` is only monotone, the same argument works up to small adjustments, as the associated
@@ -67,19 +67,20 @@ Radon-Nikodym derivative of the associated Stieltjes measure with respect to Leb
 theorem StieltjesFunction.ae_hasDerivAt (f : StieltjesFunction ℝ) :
     ∀ᵐ x, HasDerivAt f (rnDeriv f.measure volume x).toReal x := by
   /- Denote by `μ` the Stieltjes measure associated to `f`.
-    The general theorem `VitaliFamily.ae_tendsto_rnDeriv` ensures that `μ [x, y] / (y - x)` tends
-    to the Radon-Nikodym derivative as `y` tends to `x` from the right. As `μ [x,y] = f y - f (x^-)`
-    and `f (x^-) = f x` almost everywhere, this gives differentiability on the right.
+    The general theorem `VitaliFilterFamily.ae_tendsto_rnDeriv` ensures that `μ [x, y] / (y - x)`
+    tends to the Radon-Nikodym derivative as `y` tends to `x` from the right.
+    As `μ [x,y] = f y - f (x^-)` and `f (x^-) = f x` almost everywhere,
+    this gives differentiability on the right.
     On the left, `μ [y, x] / (x - y)` again tends to the Radon-Nikodym derivative.
     As `μ [y, x] = f x - f (y^-)`, this is not exactly the right result, so one uses a sandwiching
     argument to deduce the convergence for `(f x - f y) / (x - y)`. -/
-  filter_upwards [VitaliFamily.ae_tendsto_rnDeriv (vitaliFamily (volume : Measure ℝ) 1) f.measure,
+  filter_upwards [(VitaliFilterFamily.vitali volume).ae_tendsto_rnDeriv f.measure,
     rnDeriv_lt_top f.measure volume, f.countable_leftLim_ne.ae_notMem volume] with x hx h'x h''x
   -- Limit on the right, following from differentiation of measures
   have L1 :
     Tendsto (fun y => (f y - f x) / (y - x)) (𝓝[>] x) (𝓝 (rnDeriv f.measure volume x).toReal) := by
     apply Tendsto.congr' _
-      ((ENNReal.tendsto_toReal h'x.ne).comp (hx.comp (Real.tendsto_Icc_vitaliFamily_right x)))
+      ((ENNReal.tendsto_toReal h'x.ne).comp (hx.comp (Real.tendsto_Icc_filterAt_vitali_right x)))
     filter_upwards [self_mem_nhdsWithin]
     rintro y (hxy : x < y)
     simp only [comp_apply, StieltjesFunction.measure_Icc, Real.volume_Icc, Classical.not_not.1 h''x]
@@ -90,7 +91,7 @@ theorem StieltjesFunction.ae_hasDerivAt (f : StieltjesFunction ℝ) :
   have L2 : Tendsto (fun y => (leftLim f y - f x) / (y - x)) (𝓝[<] x)
       (𝓝 (rnDeriv f.measure volume x).toReal) := by
     apply Tendsto.congr' _
-      ((ENNReal.tendsto_toReal h'x.ne).comp (hx.comp (Real.tendsto_Icc_vitaliFamily_left x)))
+      ((ENNReal.tendsto_toReal h'x.ne).comp (hx.comp (Real.tendsto_Icc_filterAt_vitali_left x)))
     filter_upwards [self_mem_nhdsWithin]
     rintro y (hxy : y < x)
     simp only [comp_apply, StieltjesFunction.measure_Icc, Real.volume_Icc]

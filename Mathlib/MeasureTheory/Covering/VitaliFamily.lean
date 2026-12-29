@@ -5,7 +5,7 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
+public import Mathlib.MeasureTheory.Covering.VitaliFilterFamily
 
 /-!
 # Vitali families
@@ -42,6 +42,8 @@ Let `v` be such a Vitali family.
   of a Vitali family. We also provide an API to use efficiently such a disjoint covering.
 * `v.filterAt x` is a filter on sets of `X`, such that convergence with respect to this filter
   means convergence when sets in the Vitali family shrink towards `x`.
+* `v.toVitaliFilterFamily` is the Vitali filter family with the same filters,
+  defined if `X` is a second countable space.
 
 ## References
 
@@ -159,16 +161,17 @@ protected theorem measurableSet_u {p : X × Set X} (hp : p ∈ h.index) :
     MeasurableSet (h.covering p) :=
   v.measurableSet p.1 _ (h.covering_mem_family hp)
 
+/-- Let `ρ` be an outer measure (or a measure) that vanishes on `μ`-null sets.
+Then the `ρ`-measure of `s` is at most the sum of the `ρ`-measures of the sets of the covering. -/
+theorem outerMeasure_le_tsum_of_null_imp_null [SecondCountableTopology X] {ρ : OuterMeasure X}
+    (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) : ρ s ≤ ∑' p : h.index, ρ (h.covering p) := by
+  grw [measure_le_inter_add_sdiff ρ s (⋃ p ∈ h.index, h.covering p),
+    hρ h.measure_sdiff_biUnion, inter_subset_right, add_zero]
+  exact measure_biUnion_le _ h.index_countable _
+
 theorem measure_le_tsum_of_absolutelyContinuous [SecondCountableTopology X] {ρ : Measure X}
     (hρ : ρ ≪ μ) : ρ s ≤ ∑' p : h.index, ρ (h.covering p) :=
-  calc
-    ρ s ≤ ρ ((s \ ⋃ p ∈ h.index, h.covering p) ∪ ⋃ p ∈ h.index, h.covering p) :=
-      measure_mono (by simp only [subset_union_left, sdiff_union_self])
-    _ ≤ ρ (s \ ⋃ p ∈ h.index, h.covering p) + ρ (⋃ p ∈ h.index, h.covering p) :=
-      (measure_union_le _ _)
-    _ = ∑' p : h.index, ρ (h.covering p) := by
-      rw [hρ h.measure_sdiff_biUnion, zero_add,
-        measure_biUnion h.index_countable h.covering_disjoint fun x hx => h.measurableSet_u hx]
+  h.outerMeasure_le_tsum_of_null_imp_null hρ
 
 theorem measure_le_tsum [SecondCountableTopology X] : μ s ≤ ∑' x : h.index, μ (h.covering x) :=
   h.measure_le_tsum_of_absolutelyContinuous Measure.AbsolutelyContinuous.rfl
@@ -273,5 +276,36 @@ theorem fineSubfamilyOn_iff_frequently (v : VitaliFamily μ) {f : X → Set (Set
 theorem fineSubfamilyOn_of_frequently (v : VitaliFamily μ) (f : X → Set (Set X)) (s : Set X)
     (h : ∀ x ∈ s, ∃ᶠ t in v.filterAt x, t ∈ f x) : v.FineSubfamilyOn f s := by
   rwa [fineSubfamilyOn_iff_frequently]
+
+/-- A Vitali family on a second countable space defines a Vitali filter family
+with the same filters `v.filterAt x`.
+
+We need `X` to be second countable to show that
+a family of pairwise disjoint sets with nonempty interiors is countable. -/
+def toVitaliFilterFamily [SecondCountableTopology X] (v : VitaliFamily μ) :
+    VitaliFilterFamily μ where
+  filterAt := v.filterAt
+  eventually_filterAt_measurableSet := v.eventually_filterAt_measurableSet
+  le_smallSets _ := inf_le_left
+  exists_aeCoveringOn' P s hP := by
+    have h : v.FineSubfamilyOn (fun x ↦ {t | P x t}) s := v.fineSubfamilyOn_of_frequently _ _ hP
+    let f : μ.AECoveringOn h.index s :=
+      { covering p := h.covering p
+        countable_index := h.index_countable.to_subtype
+        pairwise_disjoint := h.covering_disjoint_subtype
+        measurableSet_covering p := h.measurableSet_u p.property
+        ae_subset_iUnion := by
+          rw [ae_subset, iUnion_coe_set]
+          exact h.measure_sdiff_biUnion }
+    exact ⟨h.index, f, fun p ↦ ⟨p.val.fst, h.index_subset _ p.property, h.covering_mem p.property⟩⟩
+
+@[simp]
+theorem toVitaliFilterFamily_filterAt [SecondCountableTopology X] (v : VitaliFamily μ) :
+    v.toVitaliFilterFamily.filterAt = v.filterAt :=
+  rfl
+
+instance [SecondCountableTopology X] (v : VitaliFamily μ) (x : X) :
+    (v.toVitaliFilterFamily.filterAt x).NeBot :=
+  v.filterAt_neBot x
 
 end VitaliFamily

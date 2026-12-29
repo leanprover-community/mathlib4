@@ -40,21 +40,21 @@ theorem LocallyIntegrable.ae_hasDerivAt_integral {f : ℝ → E} (hf : LocallyIn
   have hg (x y : ℝ) : IntervalIntegrable f volume x y :=
     intervalIntegrable_iff.mpr <|
       (hf.integrableOn_isCompact isCompact_uIcc).mono_set uIoc_subset_uIcc
-  have LDT := (vitaliFamily volume 1).ae_tendsto_average hf
+  have LDT := (VitaliFilterFamily.vitali volume).ae_tendsto_average hf
   have h {a b : ℝ} : ∫ (t : ℝ) in Ioc a b, f t = ∫ (t : ℝ) in Icc a b, f t :=
     integral_Icc_eq_integral_Ioc (x := a) (y := b) (X := ℝ) |>.symm
   filter_upwards [LDT] with x hx
   intro c
   rw [hasDerivAt_iff_tendsto_slope_left_right]
   constructor
-  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp x.tendsto_Icc_vitaliFamily_left)
+  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp x.tendsto_Icc_filterAt_vitali_left)
     filter_upwards [self_mem_nhdsWithin] with y hy
     replace hy : y ≤ x := hy.le
     suffices -((y - x)⁻¹ • ∫ (t : ℝ) in Icc y x, f t) = (x - y)⁻¹ • ∫ (t : ℝ) in Icc y x, f t by
       simpa [slope, average, intervalIntegral.integral_interval_sub_left, hg,
         intervalIntegral.integral_of_ge, hy, h]
     rw [← neg_smul, neg_inv, neg_sub]
-  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp x.tendsto_Icc_vitaliFamily_right)
+  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp x.tendsto_Icc_filterAt_vitali_right)
     filter_upwards [self_mem_nhdsWithin] with y hy
     replace hy : x ≤ y := hy.le
     simp [slope, average, intervalIntegral.integral_interval_sub_left, hg,
