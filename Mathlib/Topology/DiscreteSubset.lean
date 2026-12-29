@@ -479,6 +479,9 @@ lemma codiscreteWithin_le_codiscrete_inf_principal (s : Set X) :
     codiscreteWithin s ≤ codiscrete X ⊓ 𝓟 s := by
   simp [codiscrete, codiscreteWithin_mono]
 
+lemma codiscreteWithin_le_codiscrete (s : Set X) : codiscreteWithin s ≤ codiscrete X :=
+  codiscreteWithin_mono s.subset_univ
+
 theorem Topology.IsEmbedding.image_mem_codiscreteWithin {f : X → Y} (hf : IsEmbedding f)
     {s t : Set X} : f '' s ∈ codiscreteWithin (f '' t) ↔ s ∈ codiscreteWithin t := by
   simp only [mem_codiscreteWithin_accPt, forall_mem_image, accPt_principal_iff_clusterPt,

@@ -80,7 +80,7 @@ iff there exists a sequence of scalars `c n` and a sequence of points `d n` such
 * `x + d n ∈ s` for sufficiently large `n`;
 * `c n • d n` tends to `y`.
 
-Before https://github.com/leanprover-community/mathlib4/pull/34127,
+Before {url}`https://github.com/leanprover-community/mathlib4/pull/34127`,
 the right-hand side of this equivalence was the definition of the tangent cone.
 
 In most cases, `exists_fun_of_mem_tangentConeAt` and/or `mem_tangentConeAt_of_seq`
