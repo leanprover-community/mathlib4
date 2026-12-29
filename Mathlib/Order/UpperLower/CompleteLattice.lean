@@ -17,7 +17,7 @@ pulled back across the canonical injection (`UpperSet.carrier`, `LowerSet.carrie
 
 ## Notes
 
-Upper sets are ordered by **reverse** inclusion. This convention is motivated by the fact that this
+Upper sets are ordered by *reverse* inclusion. This convention is motivated by the fact that this
 makes them order-isomorphic to lower sets and antichains, and matches the convention on `Filter`.
 -/
 
@@ -38,8 +38,8 @@ instance : SetLike (UpperSet α) α where
   coe := UpperSet.carrier
   coe_injective s t h := by cases s; cases t; congr
 
-/-- See Note [custom simps projection]. -/
-@[to_dual /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_dual /-- See {library_note}`custom simps projection`. -/]
 def Simps.coe (s : UpperSet α) : Set α := s
 
 initialize_simps_projections UpperSet (carrier → coe, as_prefix coe)
@@ -376,7 +376,6 @@ theorem coe_map : (map f s : Set β) = f '' s :=
 @[to_dual (attr := simp)]
 theorem compl_map : (map f s).compl = LowerSet.map f s.compl :=
   SetLike.coe_injective (Set.image_compl_eq f.bijective).symm
-
 
 end Map
 

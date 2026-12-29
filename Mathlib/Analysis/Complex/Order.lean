@@ -127,7 +127,7 @@ lemma re_eq_neg_norm {z : ℂ} : z.re = -‖z‖ ↔ z ≤ 0 := by rw [← neg_e
 
 lemma monotone_ofReal : Monotone ofReal := by
   intro x y hxy
-  simp only [real_le_real, hxy]
+  simp [hxy]
 
 end Complex
 
@@ -141,18 +141,27 @@ alias ⟨_, ofReal_ne_zero_of_ne_zero⟩ := ofReal_ne_zero
 
 /-- Extension for the `positivity` tactic: `Complex.ofReal` is positive/nonnegative/nonzero if its
 input is. -/
-@[positivity Complex.ofReal _, Complex.ofReal _]
+@[positivity Complex.ofReal _]
 meta def evalComplexOfReal : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => pure .none | some _ => do
-  match u, α, e with
-  | 0, ~q(ℂ), ~q(Complex.ofReal $a) =>
-    assumeInstancesCommute
-    match ← core q(inferInstance) (some q(inferInstance)) a with
-    | .positive pa => return .positive q(ofReal_pos $pa)
-    | .nonnegative pa => return .nonnegative q(ofReal_nonneg $pa)
-    | .nonzero pa => return .nonzero q(ofReal_ne_zero_of_ne_zero $pa)
-    | _ => return .none
-  | _, _ => throwError "not Complex.ofReal"
+  match pα? with
+  | none => do
+    -- `ℂ` is not ordered unless `ComplexOrder` is open, but we can still prove nonzeroness.
+    match u, α, e with
+    | 0, ~q(ℂ), ~q(Complex.ofReal $a) =>
+      assumeInstancesCommute
+      let some pa := (← core q(inferInstance) (some q(inferInstance)) a).toNonzero | return .none
+      return .nonzero q(ofReal_ne_zero_of_ne_zero $pa)
+    | _, _ => throwError "not Complex.ofReal"
+  | some _ => do
+    match u, α, e with
+    | 0, ~q(ℂ), ~q(Complex.ofReal $a) =>
+      assumeInstancesCommute
+      match ← core q(inferInstance) (some q(inferInstance)) a with
+      | .positive pa => return .positive q(ofReal_pos $pa)
+      | .nonnegative pa => return .nonnegative q(ofReal_nonneg $pa)
+      | .nonzero pa => return .nonzero q(ofReal_ne_zero_of_ne_zero $pa)
+      | _ => return .none
+    | _, _ => throwError "not Complex.ofReal"
 
 example (x : ℝ) (hx : 0 < x) : 0 < (x : ℂ) := by positivity
 example (x : ℝ) (hx : 0 ≤ x) : 0 ≤ (x : ℂ) := by positivity

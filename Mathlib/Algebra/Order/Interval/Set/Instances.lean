@@ -8,8 +8,9 @@ module
 public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.GroupWithZero.InjSurj
 public import Mathlib.Algebra.Order.Ring.Defs
-public import Mathlib.Algebra.Ring.Regular
 public import Mathlib.Order.Interval.Set.Basic
+
+import Mathlib.Algebra.Ring.Regular
 
 /-!
 # Algebraic instances for unit intervals
@@ -22,6 +23,7 @@ Note: Instances for the interval `Ici 0` are dealt with in
 ## Main definitions
 
 The strongest typeclass provided on each interval is:
+
 * `Set.Icc.instCommMonoidWithZero`, `Set.Icc.instIsCancelMulZero`
 * `Set.Ico.instCommSemigroup`, `Set.Ico.instSemigroupWithZero`, `Set.Ico.instIsCancelMulZero`
 * `Set.Ioc.instCancelCommMonoid`
@@ -47,7 +49,6 @@ open Set
 variable {R : Type*}
 
 /-! ### Instances for `↥(Set.Icc 0 1)` -/
-
 
 namespace Set.Icc
 
@@ -195,7 +196,6 @@ end OrderedAddCommGroup
 end Set.Icc
 
 /-! ### Instances for `↥(Set.Ico 0 1)` -/
-
 
 namespace Set.Ico
 

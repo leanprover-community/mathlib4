@@ -18,14 +18,14 @@ import Mathlib.Analysis.PSeries
 In this file we prove formulae for the critical values of `ζ(s)`, and more generally of Hurwitz
 zeta functions, in terms of Bernoulli polynomials.
 
-## Main results:
+## Main results
 
 * `hasSum_zeta_nat`: the final formula for zeta values,
-  $$\zeta(2k) = \frac{(-1)^{(k + 1)} 2 ^ {2k - 1} \pi^{2k} B_{2 k}}{(2 k)!}.$$
+  $$`\zeta(2k) = \frac{(-1)^{(k + 1)} 2 ^ {2k - 1} \pi^{2k} B_{2 k}}{(2 k)!}.`
 * `hasSum_zeta_two` and `hasSum_zeta_four`: special cases given explicitly.
-* `hasSum_one_div_nat_pow_mul_cos`: a formula for the sum `∑ (n : ℕ), cos (2 π i n x) / n ^ k` as
+* `hasSum_one_div_nat_pow_mul_cos`: a formula for the sum `∑ (n : ℕ), cos (2 π n x) / n ^ k` as
   an explicit multiple of `Bₖ(x)`, for any `x ∈ [0, 1]` and `k ≥ 2` even.
-* `hasSum_one_div_nat_pow_mul_sin`: a formula for the sum `∑ (n : ℕ), sin (2 π i n x) / n ^ k` as
+* `hasSum_one_div_nat_pow_mul_sin`: a formula for the sum `∑ (n : ℕ), sin (2 π n x) / n ^ k` as
   an explicit multiple of `Bₖ(x)`, for any `x ∈ [0, 1]` and `k ≥ 3` odd.
 -/
 
@@ -42,7 +42,6 @@ local notation "𝕌" => UnitAddCircle
 section BernoulliFunProps
 
 /-! Simple properties of the Bernoulli polynomial, as a function `ℝ → ℝ`. -/
-
 
 /-- The function `x ↦ Bₖ(x) : ℝ → ℝ`. -/
 def bernoulliFun (k : ℕ) (x : ℝ) : ℝ :=
@@ -137,7 +136,7 @@ theorem bernoulliFun_eval_one_sub {k : ℕ} {x : ℝ} :
   simpa [bernoulliFun, Polynomial.aeval_comp]
     using congr($(Polynomial.bernoulli_comp_one_sub_X k).aeval x)
 
-/-- The multiplication theorem. Proof follows https://math.stackexchange.com/a/1721099/38218. -/
+/-- The multiplication theorem. Proof follows {url}`https://math.stackexchange.com/a/1721099/38218`. -/
 theorem bernoulliFun_mul (k : ℕ) {m : ℕ} (m0 : m ≠ 0) (x : ℝ) :
     bernoulliFun k (m * x) =
       m ^ k / m * ∑ i ∈ Finset.range m, bernoulliFun k (x + i / m) := by
@@ -215,7 +214,6 @@ section BernoulliFourierCoeffs
 
 /-! Compute the Fourier coefficients of the Bernoulli functions via integration by parts. -/
 
-
 /-- The `n`-th Fourier coefficient of the `k`-th Bernoulli function on the interval `[0, 1]`. -/
 def bernoulliFourierCoeff (k : ℕ) (n : ℤ) : ℂ :=
   AddCircle.fourierCoeffOn zero_lt_one (fun x => bernoulliFun k x) n
@@ -268,7 +266,6 @@ section BernoulliPeriodized
 /-! In this section we use the above evaluations of the Fourier coefficients of Bernoulli
 polynomials, together with the theorem `AddCircle.hasSum_fourier_series_apply_of_summable` from
 Fourier theory, to obtain an explicit formula for `∑ (n:ℤ), 1 / n ^ k * fourier n x`. -/
-
 
 /-- The Bernoulli polynomial, extended from `[0, 1)` to the unit circle. -/
 def periodizedBernoulli (k : ℕ) : 𝕌 → ℝ :=

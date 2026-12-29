@@ -9,14 +9,12 @@ public import Mathlib.Algebra.MvPolynomial.Expand
 public import Mathlib.FieldTheory.Finite.Basic
 
 import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Polynomials over finite fields
 -/
 
 @[expose] public section
-
 
 namespace MvPolynomial
 

@@ -87,8 +87,7 @@ lemma homologySequenceδ_triangleh (n₀ : ℤ) (n₁ : ℤ) (h : n₀ + 1 = n�
      cocycles `x' : A' ⟶ (mappingCone S.f).X n₀` -/
   dsimp
   rw [← cancel_mono ((homologyFunctorFactors C (up ℤ) n₁).hom.app _),
-    assoc, assoc, assoc, Iso.inv_hom_id_app,
-    ← cancel_epi ((homologyFunctorFactors C (up ℤ) n₀).inv.app _), Iso.inv_hom_id_app_assoc]
+    assoc, assoc, assoc, ← cancel_epi ((homologyFunctorFactors C (up ℤ) n₀).inv.app _)]
   apply yoneda.map_injective
   ext ⟨A⟩ (x : A ⟶ _)
   obtain ⟨A', π, _, x', w, hx'⟩ :=
@@ -152,7 +151,7 @@ lemma quasiIso_descShortComplex : QuasiIso (descShortComplex S) where
           (mappingCone_triangleh_distinguished S.f) n _ rfl).δlast
         (composableArrows₅_exact hS n _ rfl).δlast φ
       all_goals
-      · dsimp [φ, homMkSucc, homMk₄, homMk₃, homMk₂, homMk₁]
+        dsimp [φ, homMkSucc, homMk₄, homMk₃, homMk₂, homMk₁]
         infer_instance
     apply IsIso.of_isIso_comp_left ((homologyFunctorFactors C (up ℤ) n).hom.app (mappingCone S.f))
 

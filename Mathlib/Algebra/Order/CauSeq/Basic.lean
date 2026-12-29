@@ -5,14 +5,14 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Group.MinMax
 public import Mathlib.Algebra.Ring.FunLike
-public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.Order.Setoid.Basic
+
+import Mathlib.Tactic.Positivity.Basic
 
 /-!
 # Cauchy sequences
@@ -512,7 +512,7 @@ theorem smul_equiv_smul {G : Type*} [SMul G β] [IsScalarTower G β β] {f1 f2 :
 
 theorem pow_equiv_pow {f1 f2 : CauSeq β abv} (hf : f1 ≈ f2) (n : ℕ) : f1 ^ n ≈ f2 ^ n := by
   induction n with
-  | zero => simp only [pow_zero, Setoid.refl]
+  | zero => simp
   | succ n ih => simpa only [pow_succ'] using mul_equiv_mul hf ih
 
 end Ring
@@ -863,7 +863,6 @@ protected theorem le_inf {a b c : CauSeq α abs} (hb : a ≤ b) (hc : a ≤ c) :
     exact Setoid.symm (CauSeq.inf_eq_left hc)
 
 /-! Note that `DistribLattice (CauSeq α abs)` is not true because there is no `PartialOrder`. -/
-
 
 protected theorem sup_inf_distrib_left (a b c : CauSeq α abs) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) :=
   ext fun _ ↦ max_min_distrib_left _ _ _

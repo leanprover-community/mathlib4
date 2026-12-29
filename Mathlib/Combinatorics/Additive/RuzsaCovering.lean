@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Tactic.Positivity.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ruzsa's covering lemma
 
@@ -30,8 +27,8 @@ variable {G : Type*} [Group G] {K : ℝ}
 namespace Finset
 variable [DecidableEq G] {A B : Finset G}
 
-/-- **Ruzsa's covering lemma**. -/
-@[to_additive /-- **Ruzsa's covering lemma** -/]
+/-- *Ruzsa's covering lemma*. -/
+@[to_additive /-- *Ruzsa's covering lemma* -/]
 theorem ruzsa_covering_mul (hB : B.Nonempty) (hK : #(A * B) ≤ K * #B) :
     ∃ F ⊆ A, #F ≤ K ∧ A ⊆ F * (B / B) := by
   have : ∀ F, Decidable ((F : Set G).PairwiseDisjoint (· • B)) := fun F ↦ Classical.dec _
@@ -61,8 +58,8 @@ end Finset
 namespace Set
 variable {A B : Set G}
 
-/-- **Ruzsa's covering lemma** for sets. See also `Finset.ruzsa_covering_mul`. -/
-@[to_additive /-- **Ruzsa's covering lemma** for sets. See also `Finset.ruzsa_covering_add`. -/]
+/-- *Ruzsa's covering lemma* for sets. See also `Finset.ruzsa_covering_mul`. -/
+@[to_additive /-- *Ruzsa's covering lemma* for sets. See also `Finset.ruzsa_covering_add`. -/]
 lemma ruzsa_covering_mul (hA : A.Finite) (hB : B.Finite) (hB₀ : B.Nonempty)
     (hK : Nat.card (A * B) ≤ K * Nat.card B) :
     ∃ F ⊆ A, Nat.card F ≤ K ∧ A ⊆ F * (B / B) ∧ F.Finite := by

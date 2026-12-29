@@ -16,18 +16,20 @@ import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
 
 We provide the definition and related lemmas about associated primes of modules.
 
-## Main definition
-- `IsAssociatedPrime`: `IsAssociatedPrime I M` if the prime ideal `I` is the
-  radical of the annihilator of some `x : M`.
-- `associatedPrimes`: The set of associated primes of a module.
+## Main definitions
 
-## Main results
-- `exists_le_isAssociatedPrime_of_isNoetherianRing`: In a Noetherian ring, any `ann(x)` is
+* `IsAssociatedPrime`: `IsAssociatedPrime I M` if the prime ideal `I` is the
+  radical of the annihilator of some `x : M`.
+* `associatedPrimes`: The set of associated primes of a module.
+
+## Main statements
+
+* `exists_le_isAssociatedPrime_of_isNoetherianRing`: In a Noetherian ring, any `ann(x)` is
   contained in an associated prime for `x ≠ 0`.
-- `associatedPrimes.eq_singleton_of_isPrimary`: In a Noetherian ring, `I.radical` is the only
+* `associatedPrimes.eq_singleton_of_isPrimary`: In a Noetherian ring, `I.radical` is the only
   associated prime of `R ⧸ I` when `I` is primary.
 
-## Implementation details
+## Implementation notes
 
 The presence of the radical in the definition of `IsAssociatedPrime` is slightly nonstandard but
 gives the correct characterization of the prime ideals of any minimal primary decomposition in the
@@ -44,7 +46,7 @@ Generalize this to a non-commutative setting once there are annihilator for non-
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
 -/
 
 @[expose] public section
@@ -225,14 +227,14 @@ variable (R M)
 theorem associatedPrimes.nonempty [IsNoetherianRing R] [Nontrivial M] :
     (associatedPrimes R M).Nonempty := by
   obtain ⟨x, hx⟩ := exists_ne (0 : M)
-  obtain ⟨P, hP, _⟩ := exists_le_isAssociatedPrime_of_isNoetherianRing R x hx
+  obtain ⟨P, hP, -⟩ := exists_le_isAssociatedPrime_of_isNoetherianRing R x hx
   exact ⟨P, hP⟩
 
 theorem biUnion_associatedPrimes_eq_zero_divisors [IsNoetherianRing R] :
     ⋃ p ∈ associatedPrimes R M, p = { r : R | ∃ x : M, x ≠ 0 ∧ r • x = 0 } := by
   simp only [AssociatedPrimes.mem_iff, isAssociatedPrime_iff]
   refine subset_antisymm (Set.iUnion₂_subset ?_) ?_
-  · rintro _ ⟨h, x, ⟨⟩⟩ r h'
+  · rintro - ⟨h, x, ⟨⟩⟩ r h'
     exact ⟨x, by simpa using h.ne_top, by simpa using h'⟩
   · intro r ⟨x, h, h'⟩
     obtain ⟨P, hP, hx⟩ := exists_le_isAssociatedPrime_of_isNoetherianRing R x h

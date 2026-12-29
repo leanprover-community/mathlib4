@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
 
 ## Main results
 
-- IsNoetherianRing.wfDvdMonoid
+* IsNoetherianRing.wfDvdMonoid
 -/
 
 public section

@@ -5,10 +5,11 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Basis.Submodule
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+import Mathlib.GroupTheory.GroupAction.Ring
 
 /-!
 # Bases and matrices
@@ -34,7 +35,6 @@ matrix, basis
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -73,7 +73,7 @@ theorem coePiBasisFun.toMatrix_eq_transpose [Finite ι] :
 theorem toMatrix_self [DecidableEq ι] : e.toMatrix e = 1 := by
   unfold Basis.toMatrix
   ext i j
-  simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [Matrix.one_apply, Finsupp.single_apply]
 
 theorem toMatrix_update [DecidableEq ι'] (x : M) :
     e.toMatrix (Function.update v j x) = Matrix.updateCol (e.toMatrix v) j (e.repr x) := by
@@ -244,9 +244,6 @@ namespace Module.Basis
 @[simp]
 theorem toMatrix_mul_toMatrix {ι'' : Type*} [Fintype ι'] (b'' : ι'' → M) :
     b.toMatrix b' * b'.toMatrix b'' = b.toMatrix b'' := by
-  have := Classical.decEq ι
-  have := Classical.decEq ι'
-  have := Classical.decEq ι''
   ext i j
   simp only [Matrix.mul_apply, toMatrix_apply, sum_repr_mul_repr]
 

@@ -5,7 +5,6 @@ Authors: Joël Riou, Jakob von Raumer
 -/
 module
 
-public import Mathlib.CategoryTheory.Opposites
 public import Mathlib.CategoryTheory.Products.Basic
 
 /-!
@@ -13,6 +12,7 @@ public import Mathlib.CategoryTheory.Products.Basic
 
 Given four functors `T`, `L`, `R` and `B`, a 2-square `TwoSquare T L R B` consists of
 a natural transformation `w : T ⋙ R ⟶ L ⋙ B`:
+
 ```
      T
   C₁ ⥤ C₂
