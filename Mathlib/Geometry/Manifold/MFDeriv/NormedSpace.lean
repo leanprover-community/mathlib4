@@ -108,16 +108,18 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : M → F}
 -- TODO: add pre-composition version also
 theorem MDifferentiableWithinAt.differentiableWithinAt_comp_extChartAt_symm (hf : MDiffAt[s] f x) :
     letI φ := extChartAt I x
-    DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ range I) (φ x) := by
-  simpa [extChartAt_self_eq] using (mdifferentiableWithinAt_iff.1 hf).2
+    DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ φ.target) (φ x) := by
+  simpa [extChartAt_self_eq] using hf.2
 
 -- TODO: the `IsManifold I 1 M` assumption can probably be removed
 theorem DifferentiableWithinAt.mdifferentiableWithinAt_of_comp_extChartAt_symm [IsManifold I 1 M]
     (hf : letI φ := extChartAt I x
-      DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ range I) (φ x)) :
+      DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ φ.target) (φ x)) :
     MDiffAt[s] f x := by
   refine (mdifferentiableWithinAt_iff_source_of_mem_source (mem_chart_source H x)).2 ?_
-  simpa [extChartAt_self_eq] using hf.mdifferentiableWithinAt
+  have := hf.congr_nhds <| nhdsWithin_eq_iff_eventuallyEqSet.2
+    extChartAt_symm_preimage_inter_target_eventuallyEqSet
+  simpa [extChartAt_self_eq] using this.mdifferentiableWithinAt
 
 end extChartAt
 

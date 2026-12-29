@@ -276,7 +276,8 @@ alias eventually_enorm_mfderiv_extChartAt_lt := eventually_eNorm_mfderiv_extChar
 
 set_option backward.isDefEq.respectTransparency false in
 lemma eventually_norm_mfderivWithin_symm_extChartAt_comp_lt (x : M) :
-    ∃ C > 0, ∀ᶠ y in 𝓝 x, ‖mfderiv[range I] (extChartAt I x).symm (extChartAt I x y)‖ < C := by
+    ∃ C > 0, ∀ᶠ y in 𝓝 x,
+    ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm (extChartAt I x y)‖ < C := by
   rcases eventually_norm_symmL_trivializationAt_lt E (fun (x : M) ↦ TangentSpace% x) x
     with ⟨C, C_pos, hC⟩
   refine ⟨C, C_pos, ?_⟩
@@ -289,23 +290,23 @@ lemma eventually_norm_mfderivWithin_symm_extChartAt_comp_lt (x : M) :
 
 set_option backward.isDefEq.respectTransparency false in
 lemma eventually_norm_mfderivWithin_symm_extChartAt_lt (x : M) :
-    ∃ C > 0, ∀ᶠ y in 𝓝[range I] (extChartAt I x x),
-    ‖mfderiv[range I] (extChartAt I x).symm y‖ < C := by
+    ∃ C > 0, ∀ᶠ y in 𝓝[(extChartAt I x).target] (extChartAt I x x),
+    ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ < C := by
   rcases eventually_norm_mfderivWithin_symm_extChartAt_comp_lt I x with ⟨C, C_pos, hC⟩
   refine ⟨C, C_pos, ?_⟩
   have : 𝓝 x = 𝓝 ((extChartAt I x).symm (extChartAt I x x)) := by simp
   rw [this] at hC
   have : ContinuousAt (extChartAt I x).symm (extChartAt I x x) := continuousAt_extChartAt_symm _
   filter_upwards [nhdsWithin_le_nhds (this.preimage_mem_nhds hC),
-    extChartAt_target_mem_nhdsWithin x] with y hy h'y
+    self_mem_nhdsWithin] with y hy h'y
   have : y = (extChartAt I x) ((extChartAt I x).symm y) := by simp [-extChartAt, h'y]
   simp only [preimage_ofPred_eq, mem_ofPred_eq] at hy
   convert hy
 
 set_option backward.isDefEq.respectTransparency false in
 lemma eventually_eNorm_mfderivWithin_symm_extChartAt_lt (x : M) :
-    ∃ C > (0 : ℝ≥0), ∀ᶠ y in 𝓝[range I] (extChartAt I x x),
-    ‖mfderiv[range I] (extChartAt I x).symm y‖ₑ < C := by
+    ∃ C > (0 : ℝ≥0), ∀ᶠ y in 𝓝[(extChartAt I x).target] (extChartAt I x x),
+    ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ₑ < C := by
   rcases eventually_norm_mfderivWithin_symm_extChartAt_lt I x with ⟨C, C_pos, hC⟩
   lift C to ℝ≥0 using C_pos.le
   simp only [gt_iff_lt, NNReal.coe_pos] at C_pos
@@ -334,8 +335,9 @@ lemma eventually_riemannianEDist_le_edist_extChartAt (x : M) :
   -- consider a small convex set around `extChartAt x x` where everything is controlled.
   obtain ⟨r, r_pos, hr⟩ : ∃ r > 0,
       ball (extChartAt I x x) r ∩ range I ⊆ (extChartAt I x).target ∩
-        {y | ‖mfderiv[range I] (extChartAt I x).symm y‖ₑ < C} :=
-    mem_nhdsWithin_iff.1 (inter_mem (extChartAt_target_mem_nhdsWithin x) hC)
+        {y | ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ₑ < C} :=
+    mem_nhdsWithin_iff.1 <| inter_mem (extChartAt_target_mem_nhdsWithin x) <|
+      nhdsWithin_extChartAt_target_eq (I := I) x ▸ hC
   -- pull this set inside `M`: this is the set where we will get the estimate.
   have A : (extChartAt I x) ⁻¹' (ball (extChartAt I x x) r ∩ range I) ∈ 𝓝 x := by
     apply extChartAt_preimage_mem_nhds_of_mem_nhdsWithin (by simp)
@@ -349,7 +351,7 @@ lemma eventually_riemannianEDist_le_edist_extChartAt (x : M) :
   -- by convexity, the whole segment between `extChartAt x x` and `extChartAt x y` is in the
   -- controlled set.
   have hη : Icc 0 1 ⊆ ⇑η ⁻¹' ((extChartAt I x).target ∩
-        {y | ‖mfderiv[range I] (extChartAt I x).symm y‖ₑ < C}) := by
+        {y | ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ₑ < C}) := by
     simp only [← image_subset_iff, ContinuousAffineMap.coe_lineMap_eq,
      ← segment_eq_image_lineMap, η]
     apply Subset.trans _ hr
@@ -372,15 +374,16 @@ lemma eventually_riemannianEDist_le_edist_extChartAt (x : M) :
     ← lintegral_const_mul' _ _ ENNReal.coe_ne_top]
   apply setLIntegral_mono' measurableSet_Icc (fun t ht ↦ ?_)
   have : mfderiv[Icc 0 1] γ t =
-      (mfderiv[range I] (extChartAt I x).symm (η t)) ∘L (mfderiv[Icc 0 1] η t) := by
+      (mfderiv[(extChartAt I x).target] (extChartAt I x).symm (η t)) ∘L (mfderiv[Icc 0 1] η t) := by
     apply mfderivWithin_comp
     · exact mdifferentiableWithinAt_extChartAt_symm (hη.1 ht)
     · exact η_smooth.mdifferentiableOn one_ne_zero t ht
-    · exact hη.1.trans (preimage_mono (extChartAt_target_subset_range x))
+    · exact hη.1
     · rw [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]
       exact uniqueDiffOn_Icc zero_lt_one t ht
   have : mfderiv[Icc 0 1] γ t 1 =
-      (mfderiv[range I] (extChartAt I x).symm (η t)) (mfderiv[Icc 0 1] η t 1) := congr($this 1)
+      (mfderiv[(extChartAt I x).target] (extChartAt I x).symm (η t))
+        (mfderiv[Icc 0 1] η t 1) := congr($this 1)
   rw [this]
   apply (ContinuousLinearMap.le_opENorm _ _).trans
   gcongr

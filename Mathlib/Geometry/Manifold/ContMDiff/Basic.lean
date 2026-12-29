@@ -148,9 +148,9 @@ end Composition
 
 section id
 
-theorem contMDiff_id : ContMDiff I I n (id : M → M) :=
-  ContMDiff.of_le
-    ((contDiffWithinAt_localInvariantProp ⊤).liftProp_id contDiffWithinAtProp_id) le_top
+theorem contMDiff_id : ContMDiff I I n (id : M → M) := fun x ↦
+  ⟨continuousWithinAt_id, contDiffWithinAt_id.congr_of_mem
+    (fun _ hy ↦ (extChartAt I x).right_inv hy.2) (by simp)⟩
 
 theorem contMDiffOn_id : ContMDiffOn I I n (id : M → M) s :=
   contMDiff_id.contMDiffOn
@@ -190,8 +190,7 @@ variable {c : M'}
 theorem contMDiff_const : ContMDiff I I' n fun _ : M => c := by
   intro x
   refine ⟨by fun_prop, ?_⟩
-  simp only [ContDiffWithinAtProp, Function.comp_def]
-  exact contDiffWithinAt_const
+  exact contDiffWithinAt_const (c := extChartAt I' c c)
 
 @[to_additive]
 theorem contMDiff_one [One M'] : ContMDiff I I' n (1 : M → M') := by
@@ -362,7 +361,9 @@ open TopologicalSpace
 
 theorem contMDiffAt_subtype_iff {n : ℕ∞ω} {U : Opens M} {f : M → M'} {x : U} :
     ContMDiffAt I I' n (fun x : U ↦ f x) x ↔ ContMDiffAt I I' n f x :=
-  ((contDiffWithinAt_localInvariantProp n).liftPropAt_iff_comp_subtypeVal _ _).symm
+  contMDiffWithinAt_iff_liftPropWithinAt.trans <|
+    ((contDiffWithinAt_localInvariantProp n).liftPropAt_iff_comp_subtypeVal _ _).symm.trans
+      contMDiffWithinAt_iff_liftPropWithinAt.symm
 
 theorem contMDiff_subtypeVal {n : ℕ∞ω} {U : Opens M} :
     ContMDiff I I n (Subtype.val : U → M) :=
@@ -384,15 +385,17 @@ theorem ContMDiff.extend_one [T2Space M] [One M'] {n : ℕ∞ω} {U : Opens M} {
 
 theorem contMDiff_inclusion {n : ℕ∞ω} {U V : Opens M} (h : U ≤ V) :
     ContMDiff I I n (Opens.inclusion h : U → V) := fun _ ↦
-  (contDiffWithinAt_localInvariantProp n).liftProp_inclusion (contDiffWithinAtProp_id ·) _ _
+  contMDiffWithinAt_iff_liftPropWithinAt.2 <|
+    (contDiffWithinAt_localInvariantProp n).liftProp_inclusion (contDiffWithinAtProp_id ·) _ _
 
 end Inclusion
 
 @[simp]
 lemma ContMDiffWithinAt.subtypeVal_comp_iff (U : TopologicalSpace.Opens M') (f : M → U) (s : Set M)
     (x : M) :
-    ContMDiffWithinAt I I' ∞ (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' ∞ f s x :=
-  ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
+    ContMDiffWithinAt I I' ∞ (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' ∞ f s x := by
+  simp only [contMDiffWithinAt_iff_liftPropWithinAt,
+    ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff]
 
 @[simp]
 lemma ContMDiffAt.subtypeVal_comp_iff (U : TopologicalSpace.Opens M') (f : M → U) (x : M) :
