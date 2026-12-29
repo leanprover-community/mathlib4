@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Modification.Lax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bicategories of lax functors
 

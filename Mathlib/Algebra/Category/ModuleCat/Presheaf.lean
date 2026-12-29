@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.Ring.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presheaves of modules over a presheaf of rings.
 
@@ -61,7 +58,7 @@ namespace PresheafOfModules
 attribute [simp] map_id map_comp
 attribute [reassoc] map_comp
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/12564
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/12564`
 This is required for `Algebra.Category.ModuleCat.Differentials.Presheaf` -/
 instance {R : Cᵒᵖ ⥤ CommRingCat.{u}} (X : Cᵒᵖ) (M : PresheafOfModules.{v} (R ⋙ forget₂ _ _)) :
     Module (R.obj X) (M.obj X) := (M.obj X).isModule
@@ -265,12 +262,12 @@ instance : Sub (M₁ ⟶ M₂) where
 @[simp] lemma sub_app (f g : M₁ ⟶ M₂) (X : Cᵒᵖ) : (f - g).app X = f.app X - g.app X := rfl
 
 instance : AddCommGroup (M₁ ⟶ M₂) where
-  add_assoc := by intros; ext1; simp only [add_app, add_assoc]
-  zero_add := by intros; ext1; simp only [add_app, zero_app, zero_add]
-  neg_add_cancel := by intros; ext1; simp only [add_app, neg_app, neg_add_cancel, zero_app]
-  add_zero := by intros; ext1; simp only [add_app, zero_app, add_zero]
+  add_assoc := by intros; ext1; simp [add_assoc]
+  zero_add := by intros; ext1; simp
+  neg_add_cancel := by intros; ext1; simp
+  add_zero := by intros; ext1; simp
   add_comm := by intros; ext1; simp only [add_app]; apply add_comm
-  sub_eq_add_neg := by intros; ext1; simp only [add_app, sub_app, neg_app, sub_eq_add_neg]
+  sub_eq_add_neg := by intros; ext1; simp [sub_eq_add_neg]
   nsmul := nsmulRec
   zsmul := zsmulRec
 

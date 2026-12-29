@@ -8,10 +8,6 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 
 import Mathlib.Analysis.PSeries
-import Mathlib.LinearAlgebra.Dual.Lemmas
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Convergence of `p`-series on lattices
@@ -200,7 +196,7 @@ lemma exists_finsetSum_norm_rpow_le_tsum :
   by_cases hA' : A ≤ 1
   · refine ⟨B, hB, fun r hr s ↦ (H r hr s).trans ?_⟩
     rw [mul_assoc]
-    exact mul_le_of_le_one_left (mul_nonneg (by positivity) (by positivity)) hA'
+    exact mul_le_of_le_one_left (by positivity) hA'
   · refine ⟨A⁻¹ * B, mul_pos (inv_pos.mpr hA) hB, fun r hr s ↦ (H r hr s).trans ?_⟩
     rw [Real.mul_rpow (inv_pos.mpr hA).le hB.le, mul_assoc, mul_assoc]
     gcongr

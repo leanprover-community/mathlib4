@@ -8,7 +8,6 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.MeasureTheory.Integral.IntervalAverage
 
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
@@ -46,7 +45,7 @@ variable
 namespace Real
 
 /-!
-### Definition
+## Definition
 -/
 
 variable (f c R) in
@@ -150,7 +149,7 @@ theorem circleAverage_congr_codiscreteWithin
   congr 1
   apply intervalIntegral.integral_congr_ae_restrict
   apply ae_restrict_le_codiscreteWithin measurableSet_uIoc
-  apply codiscreteWithin_mono (by tauto) (circleMap_preimage_codiscrete hR hf)
+  apply codiscreteWithin_mono (by tauto) (tendsto_circleMap_codiscrete_codiscreteWithin hR hf)
 
 /-- If two functions agree on the circle, then their circle averages agree. -/
 theorem circleAverage_congr_sphere {f₁ f₂ : ℂ → E} (hf : Set.EqOn f₁ f₂ (sphere c |R|)) :

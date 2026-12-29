@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classes for s-finite measures
 
@@ -174,7 +171,7 @@ theorem preimage_spanningSetsIndex_singleton (μ : Measure α) [SigmaFinite μ] 
 
 theorem spanningSetsIndex_eq_iff (μ : Measure α) [SigmaFinite μ] {x : α} {n : ℕ} :
     spanningSetsIndex μ x = n ↔ x ∈ disjointed (spanningSets μ) n := by
-  convert! Set.ext_iff.1 (preimage_spanningSetsIndex_singleton μ n) x
+  exact Set.ext_iff.1 (preimage_spanningSetsIndex_singleton μ n) x
 
 theorem mem_disjointed_spanningSetsIndex (μ : Measure α) [SigmaFinite μ] (x : α) :
     x ∈ disjointed (spanningSets μ) (spanningSetsIndex μ x) :=
@@ -622,7 +619,6 @@ lemma Measure.sigmaFinite_iff_measure_singleton_lt_top [Countable α] :
 
 theorem sigmaFinite_bot_iff (μ : @Measure α ⊥) : SigmaFinite μ ↔ IsFiniteMeasure μ := by
   refine ⟨fun h => ⟨?_⟩, fun h => by infer_instance⟩
-  have : SigmaFinite μ := h
   let s := spanningSets μ
   have hs_univ : ⋃ i, s i = Set.univ := iUnion_spanningSets μ
   have hs_meas : ∀ i, MeasurableSet[⊥] (s i) := measurableSet_spanningSets μ

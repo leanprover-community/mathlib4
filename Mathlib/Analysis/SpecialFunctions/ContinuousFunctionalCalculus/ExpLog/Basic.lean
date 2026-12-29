@@ -9,10 +9,6 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometr
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Topology.ContinuousMap.ContinuousSqrt
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The exponential and logarithm based on the continuous functional calculus
@@ -49,12 +45,12 @@ definitions for them.
 open NormedSpace
 
 section general_exponential
-variable {𝕜 : Type*} {α : Type*} [RCLike 𝕜] [TopologicalSpace α] [CompactSpace α]
+variable {𝕜 : Type*} {E : Type*} [RCLike 𝕜] [TopologicalSpace E] [CompactSpace E]
 
-lemma NormedSpace.exp_continuousMap_eq (f : C(α, 𝕜)) :
-    exp f = (⟨exp ∘ f, exp_continuous.comp f.continuous⟩ : C(α, 𝕜)) := by
+lemma NormedSpace.exp_continuousMap_eq (f : C(E, 𝕜)) :
+    exp f = (⟨exp ∘ f, exp_continuous.comp f.continuous⟩ : C(E, 𝕜)) := by
   ext a
-  simp_rw [NormedSpace.exp_eq_expSeries_sum (𝔸 := C(α, 𝕜)) 𝕜, FormalMultilinearSeries.sum]
+  simp_rw [NormedSpace.exp_eq_expSeries_sum (𝔸 := C(E, 𝕜)) 𝕜, FormalMultilinearSeries.sum]
   have h_sum := NormedSpace.expSeries_summable (𝕂 := 𝕜) f
   simp_rw [tsum_apply h_sum a, NormedSpace.expSeries_apply_eq]
   simp [NormedSpace.exp_eq_tsum 𝕜]

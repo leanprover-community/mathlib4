@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.RelativeCellComplex.AttachCells
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction for the small object argument
 
@@ -49,7 +46,7 @@ provides a tautological morphism `B i ⟶ functorObj f πX`
 
 ## References
 
-* https://ncatlab.org/nlab/show/small+object+argument
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section

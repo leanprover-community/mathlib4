@@ -29,12 +29,12 @@ For a finset `A` in a group, its _doubling_ is `#(A * A) / #A`. This file charac
 
 * Do we need versions stated using the doubling constant (`Finset.mulConst`)?
 * Add characterisation of sets with doubling ≤ 2 - ε. See
-  https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups.
+  {url}`https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups`.
 
 ## References
 
 * [_An elementary non-commutative Freiman theorem_, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
-* [_Introduction to approximate groups_, Matthew Tointon][tointon2020]
+* {cite "tointon2020"}[M. C. H. Tointon, _Introduction to approximate groups_]
 -/
 
 @[expose] public section
@@ -323,7 +323,7 @@ normaliser of `A` of size strictly less than `3 / 2 * #A` such that `A` is a sub
 Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and can't be covered by a subgroup
 of size at most `2`.
 
-This is Theorem 2.2.1 in [tointon2020]. -/
+This is Theorem 2.2.1 in {cite "tointon2020"}[Tointon 2020]. -/
 theorem doubling_lt_three_halves (h : #(A * A) < (3 / 2 : ℚ) * #A) :
     ∃ (H : Subgroup G) (_ : Fintype H), Fintype.card H < (3 / 2 : ℚ) * #A ∧ ∀ a ∈ A,
       (A : Set G) ⊆ a • H ∧ a •> (H : Set G) = H <• a := by
@@ -457,7 +457,6 @@ theorem doubling_lt_golden_ratio (hK₁ : 1 < K) (hKφ : K < φ)
         _ = ((2 - K) * l + (K - 1) * #S) * #A := by ring
     -- By cancelling `|A|` on both sides, we get `|A| ≤ (2 - K)l + (K - 1)|S|`.
     -- By composing with `|S| ≤ K|A|`, we get `|S| ≤ (2 - K)Kl + (K - 1)K|S|`.
-    have : 0 < #A := by positivity
     replace ineq := calc
           (#S : ℝ)
       _ ≤ K * #A := ‹_›
@@ -469,8 +468,6 @@ theorem doubling_lt_golden_ratio (hK₁ : 1 < K) (hKφ : K < φ)
           (φ - K) * (K - ψ) / ((2 - K) * K) * #S
       _ = (φ - K) * (K - ψ) * #S / ((2 - K) * K) := div_mul_eq_mul_div ..
       _ ≤ (2 - K) * K * l / ((2 - K) * K) := by
-        have := Real.goldenRatio_mul_goldenConj
-        have := Real.goldenRatio_add_goldenConj
         rw [show (φ - K) * (K - ψ) = 1 - (K - 1) * K by grind]
         gcongr ?_ / _
         linarith [ineq]

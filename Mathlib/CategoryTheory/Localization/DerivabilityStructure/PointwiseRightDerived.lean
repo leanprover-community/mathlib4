@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
 import Mathlib.CategoryTheory.GuitartExact.KanExtension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of pointwise right derived functors via derivability structures
 

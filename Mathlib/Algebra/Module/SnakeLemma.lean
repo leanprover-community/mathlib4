@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The snake lemma in terms of modules
 
@@ -87,7 +84,7 @@ lemma SnakeLemma.eq_of_eq (x : K₃)
   exact ⟨_, rfl⟩
 
 /--
-**Snake Lemma**
+*Snake Lemma*
 Suppose we have an exact commutative diagram
 ```
                 K₃

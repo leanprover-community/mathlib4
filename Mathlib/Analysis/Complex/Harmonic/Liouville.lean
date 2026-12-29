@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Complex.Harmonic.Analytic
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Liouville's Theorem for Harmonic Functions on the Complex Plane
 
@@ -46,7 +43,7 @@ private theorem InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant_
   grind
 
 /--
-**Liouville's theorem for harmonic functions on the complex plane** A bounded harmonic function on
+*Liouville's theorem for harmonic functions on the complex plane* A bounded harmonic function on
 the complex plane is constant.
 -/
 theorem InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant (f : ℂ → E)

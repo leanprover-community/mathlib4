@@ -9,9 +9,6 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Properties
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Geometrically-`P` schemes over a field
 
@@ -60,19 +57,17 @@ lemma geometrically_eq_universally (P : ObjectProperty Scheme.{u}) :
     apply h.flip.of_iso (.refl _) (.refl _) W.isoSpec (.refl _) <;> simp
   · exact hf _ _ _ h.flip inferInstance inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma geometrically_inf (P Q : ObjectProperty Scheme.{u}) :
     geometrically (P ⊓ Q) = geometrically P ⊓ geometrically Q := by
-  simp only [geometrically_eq_universally, ← MorphismProperty.universally_inf]
-  congr with X Y f
-  exact ⟨fun H ↦ ⟨(H · · |>.1), (H · · |>.2)⟩, fun H a b ↦ ⟨H.1 a b, H.2 a b⟩⟩
+  ext X Y f
+  exact ⟨fun H ↦ ⟨fun _ _ y _ fst snd h ↦ (H y fst snd h).1, fun _ _ y _ fst snd h ↦
+    (H y fst snd h).2⟩, fun H _ _ y _ fst snd h ↦ ⟨H.1 y fst snd h, H.2 y fst snd h⟩⟩
 
 variable (P : ObjectProperty Scheme.{u})
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : (geometrically P).IsStableUnderBaseChange := by
   rw [geometrically_eq_universally]
-  infer_instance
+  exact MorphismProperty.universally_isStableUnderBaseChange _
 
 instance [P.IsClosedUnderIsomorphisms] : IsZariskiLocalAtTarget (geometrically P) := by
   rw [geometrically_eq_universally]

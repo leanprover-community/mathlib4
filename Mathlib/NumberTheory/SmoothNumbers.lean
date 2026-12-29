@@ -37,7 +37,7 @@ open scoped Finset
 namespace Nat
 
 /-!
-### `s`-factored numbers
+## `s`-factored numbers
 -/
 
 /-- `factoredNumbers s`, for a finite set `s` of natural numbers, is the set of positive natural
@@ -232,7 +232,7 @@ lemma equivProdNatFactoredNumbers_apply {s : Finset ℕ} {p e m : ℕ} (hp : p.P
     equivProdNatFactoredNumbers hp hs (e, ⟨m, hm⟩) = p ^ e * m := rfl
 
 /-!
-### `n`-smooth numbers
+## `n`-smooth numbers
 -/
 
 /-- `smoothNumbers n` is the set of _`n`-smooth positive natural numbers_, i.e., the
@@ -379,7 +379,7 @@ lemma equivProdNatSmoothNumbers_apply {p e m : ℕ} (hp : p.Prime) (hm : m ∈ p
     equivProdNatSmoothNumbers hp (e, ⟨m, hm⟩) = p ^ e * m := rfl
 
 /-!
-### Smooth and rough numbers up to a bound
+## Smooth and rough numbers up to a bound
 
 We consider the sets of smooth and non-smooth ("rough") positive natural numbers `≤ N`
 and prove bounds for their sizes.

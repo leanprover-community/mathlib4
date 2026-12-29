@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Sites.Spaces
 
 import Mathlib.Topology.Sheaves.Presheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The standard conservative family of points for the site attached to a topological space
 
@@ -68,7 +65,7 @@ variable (X) in
 lemma isConservativeFamilyOfPoints_pointsGrothendieckTopology :
     (pointsGrothendieckTopology X).IsConservativeFamilyOfPoints :=
   .mk' (fun U S hS x hx ↦ by
-    obtain ⟨V, f, hf, ⟨⟨hV⟩⟩, _⟩ := hS ⟨_, ⟨x⟩⟩ ⟨⟨hx⟩⟩
+    obtain ⟨V, f, hf, ⟨⟨hV⟩⟩, -⟩ := hS ⟨_, ⟨x⟩⟩ ⟨⟨hx⟩⟩
     exact ⟨V, f, hf, hV⟩)
 
 instance : HasEnoughPoints.{u} (grothendieckTopology X) where

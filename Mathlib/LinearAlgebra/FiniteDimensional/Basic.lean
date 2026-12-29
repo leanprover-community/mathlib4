@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.RingTheory.Finiteness.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite-dimensional vector spaces
 
@@ -274,7 +271,6 @@ variable {K L : Type*} [Field K] [Ring L] [Algebra K L] {F E : Subalgebra K L}
 /-- If a subalgebra is contained in a finite-dimensional
 subalgebra with the same or smaller dimension, they are equal. -/
 theorem eq_of_le_of_finrank_le (h_le : F ≤ E) (h_finrank : finrank K E ≤ finrank K F) : F = E :=
-  haveI : Module.Finite K (Subalgebra.toSubmodule E) := hfin
   toSubmodule_injective <| Submodule.eq_of_le_of_finrank_le h_le h_finrank
 
 /-- If a subalgebra is contained in a finite-dimensional
@@ -399,7 +395,7 @@ theorem ker_noncommProd_eq_of_supIndep_ker [FiniteDimensional K V] {ι : Type*} 
       ker_comp_eq_of_commute_of_disjoint_ker]
     · simp_rw [Finset.mem_insert_coe, iSup_insert, Finset.mem_coe, ih]
     · exact s.noncommProd_commute _ _ _ fun j hj ↦
-        comm (s.mem_insert_self i) (Finset.mem_insert_of_mem hj) (by lia)
+        comm (s.mem_insert_self i) (Finset.mem_insert_of_mem hj) (by lia -filterFacts)
     · replace h := Finset.supIndep_iff_disjoint_erase.mp h i (s.mem_insert_self i)
       simpa [ih, hi, Finset.sup_eq_iSup] using h
 
@@ -675,4 +671,4 @@ end Module
 
 theorem AlgHom.bijective {K S : Type*} [Field K] [Ring S] [IsSimpleRing S]
     [Algebra K S] [FiniteDimensional K S] (f : S →ₐ[K] S) : Function.Bijective f :=
-  ⟨f.toRingHom.injective, f.toLinearMap.injective_iff_surjective.mp f.toRingHom.injective⟩
+  ⟨f.injective, f.toLinearMap.injective_iff_surjective.mp f.injective⟩

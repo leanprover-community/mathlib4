@@ -37,7 +37,7 @@ as well as topology inducing maps, topological embeddings, and quotient maps.
   if it is an embedding and its range is open.
   An open embedding is an open map.
 
-* `IsClosedEmbedding`: a map `f : X → Y` is a *closed embedding*,
+* `IsClosedEmbedding`: a map `f : X → Y` is a _closed embedding_,
   if it is an embedding and its range is closed.
   A closed embedding is a closed map.
 

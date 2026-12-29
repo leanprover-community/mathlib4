@@ -8,15 +8,12 @@ module
 public import Mathlib.RingTheory.Finiteness.Quotient
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ramification index and inertia degree
 
 Given `P : Ideal S` lying over `p : Ideal R` for the ring extension `f : R →+* S`
 (assuming `P` and `p` are prime or maximal where needed),
-the **inertia degree** `Ideal.inertiaDeg' p P` is the degree of the field extension
+the *inertia degree* `Ideal.inertiaDeg' p P` is the degree of the field extension
 `(S / P) : (R / p)`.
 
 ## Implementation notes
@@ -126,13 +123,12 @@ set_option linter.deprecated.deprecatedTarget false in
 
 @[deprecated "Use `Ideal.inertiaDeg` instead." (since := "2026-08-14")]
 lemma inertiaDeg'_comap_eq (e : S ≃ₐ[R] S₁) (P : Ideal S₁) :
-    inertiaDeg' p (P.comap (e : S →+* S₁)) = inertiaDeg' p P := by
-  have he : (P.comap e).comap (algebraMap R S) = p ↔ P.comap (algebraMap R S₁) = p := by
-    rw [comap_comap, ← e.toAlgHom_toRingHom, AlgHom.comp_algebraMap]
+    inertiaDeg' p (P.comap e.toRingHom) = inertiaDeg' p P := by
+  have he : (P.comap e.toRingHom).comap (algebraMap R S) = p ↔ P.comap (algebraMap R S₁) = p := by
+    rw [comap_comap, ← e.toRingHom_toAlgHom, AlgHom.comp_algebraMap]
   by_cases h : P.LiesOver p
-  · have : (comap (e : S →+* S₁) P).LiesOver p := comap_liesOver P p (e : S →ₐ[R] S₁)
+  · have : (comap e.toRingHom P).LiesOver p := comap_liesOver P p (e : S →ₐ[R] S₁)
     rw [inertiaDeg'_algebraMap, inertiaDeg'_algebraMap]
-    have : (comap e.toRingEquiv.toRingHom P).LiesOver p := comap_liesOver P p (e : S →ₐ[R] S₁)
     exact (Quotient.algEquivOfEqComap p e rfl).toLinearEquiv.finrank_eq
   · rw [inertiaDeg', dite_eq_right (fun eq => h ⟨(he.mp eq).symm⟩)]
     rw [inertiaDeg', dite_eq_right (fun eq => h ⟨eq.symm⟩)]
@@ -142,7 +138,7 @@ set_option linter.deprecated.deprecatedTarget false in
 
 @[deprecated "Use `Ideal.inertiaDeg` instead." (since := "2026-08-14")]
 lemma inertiaDeg'_map_eq (P : Ideal S) (e : S ≃ₐ[R] S₁) :
-    inertiaDeg' p (P.map (e : S →+* S₁)) = inertiaDeg' p P := by
+    inertiaDeg' p (P.map e.toRingHom) = inertiaDeg' p P := by
   convert p.inertiaDeg'_comap_eq e.symm P
   exact map_comap_of_equiv e.toRingEquiv
 
@@ -235,8 +231,6 @@ theorem inertiaDeg'_algebra_tower (p : Ideal R) (P : Ideal S) (I : Ideal T) [p.I
   have h₂ := I.over_def P
   have h₃ := (LiesOver.trans I P p).over
   simp only [inertiaDeg', dite_eq_left h₁.symm, dite_eq_left h₂.symm, dite_eq_left h₃.symm]
-  let : Algebra (R ⧸ p) (S ⧸ P) := Ideal.Quotient.algebraQuotientOfLEComap h₁.le
-  let : Algebra (S ⧸ P) (T ⧸ I) := Ideal.Quotient.algebraQuotientOfLEComap h₂.le
   let : Algebra (R ⧸ p) (T ⧸ I) := Ideal.Quotient.algebraQuotientOfLEComap h₃.le
   let : IsScalarTower (R ⧸ p) (S ⧸ P) (T ⧸ I) := IsScalarTower.of_algebraMap_eq <| by
     rintro ⟨x⟩; exact congr_arg _ (IsScalarTower.algebraMap_apply R S T x)
