@@ -28,16 +28,15 @@ Preliminary work is done in the dependency `RingTheory.WittVector.MulCoeff`
 to isolate the `n+1`st coefficients of `x` and `y` in the `n+1`st coefficient of `x*y`.
 
 This construction is described in Dupuis, Lewis, and Macbeth,
-[Formalized functional analysis via semilinear maps][dupuis-lewis-macbeth2022].
+{cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps].
 We approximately follow an approach sketched on MathOverflow:
-<https://mathoverflow.net/questions/62468/about-frobenius-of-witt-vectors>
+{url}`https://mathoverflow.net/questions/62468/about-frobenius-of-witt-vectors`
 
 The result is a dependency for the proof of `WittVector.isocrystal_classification`,
 the classification of one-dimensional isocrystals over an algebraically closed field.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -57,7 +56,6 @@ In this section we focus on the recursive case.
 The goal is to turn `WittVector.wittPolyProd n` into a univariate polynomial
 whose variable represents the `n`th coefficient of `x` in `x * a`.
 -/
-
 
 section CommRing
 
@@ -233,8 +231,8 @@ theorem exists_frobenius_solution_fractionRing_aux (m n : ℕ) (r' q' : 𝕎 k) 
     simpa only [Ne, map_zero] using
       (IsFractionRing.injective (𝕎 k) (FractionRing (𝕎 k))).ne hq'''
   simp_rw [zpow_sub₀ (FractionRing.p_ne_zero p k), IsFractionRing.ringEquivOfRingEquiv_apply,
-    IsLocalization.map_eq, RingHom.coe_coe, frobeniusEquiv_apply, FractionRing.mk_eq_div, map_mul,
-    map_pow, map_natCast, zpow_natCast, mul_div_mul_comm, mul_left_comm]
+    IsLocalization.map_eq, RingEquiv.coe_toRingHom, frobeniusEquiv_apply, FractionRing.mk_eq_div,
+    map_mul, map_pow, map_natCast, zpow_natCast, mul_div_mul_comm, mul_left_comm]
   congr
   simp_rw [← mul_div_assoc, div_eq_iff hq'', mul_comm (algebraMap _ _ b), ← map_mul, key]
 

@@ -162,7 +162,7 @@ def GRewriteLemma.apply (lem : GRewriteLemma) (goal : MVarId) (symm : Bool)
   withTraceNode `Meta.grewrite (fun _ ↦ return m!"rewriting with `{lem.proof}`") do
   let (type, proof) ←
     if symm then
-      let proof ← try lem.proof.applySymm catch _ => return false
+      let proof ← try lem.proof.applySymm (synthInstances := false) catch _ => return false
       pure (← inferType proof, proof)
     else
       pure (lem.type, lem.proof)
@@ -278,9 +278,11 @@ def getRel' (e : Expr) : Option (Name × Option Expr × Expr × Expr) :=
 
 mutual
 
-/-- Recursively call `grewriteCore` to process a subgoal of a `gcongr` lemma.
+/--
+Recursively call `grewriteCore` to process a subgoal of a `gcongr` lemma.
 
-Returns whether we have done a rewrite in this subgoal, in which case it has been closed. -/
+Returns whether we have done a rewrite in this subgoal, in which case it has been closed.
+-/
 partial def processGCongrHypothesis (goal : MVarId) (forward : Bool) (config : Config) :
     GRewriteM Bool := goal.withContext do
   let some (relName, rel?, lhs, rhs) := getRel' (← whnf (← goal.getType)) |
@@ -297,11 +299,13 @@ partial def processGCongrHypothesis (goal : MVarId) (forward : Bool) (config : C
   else
     return false
 
-/-- Apply the `gcongr` lemma to the goal. The main subgoals are visited for rewriting in,
+/--
+Apply the `gcongr` lemma to the goal. The main subgoals are visited for rewriting in,
 and otherwise closed `by rfl`. If at least one rewrite has happened, we commit to this lemma,
 and we try to discharge the side goals.
 
-Returns whether we have done a rewrite in this subgoal, in which case it has been closed. -/
+Returns whether we have done a rewrite in this subgoal, in which case it has been closed.
+-/
 partial def processGCongrLemma (goal : MVarId) (lem : GCongrLemma) (forward : Bool)
     (config : Config) : GRewriteM Bool :=
   withTraceNode `Meta.grewrite (fun _ ↦
@@ -333,14 +337,16 @@ partial def processGCongrLemma (goal : MVarId) (lem : GCongrLemma) (forward : Bo
     dischargeSide mvarId
   return true
 
-/-- The core of the `grw` implementation. Rewrite in the expression `e` which occurs under the
+/--
+The core of the `grw` implementation. Rewrite in the expression `e` which occurs under the
 relation `relName`/`rel?`, using the `GRewriteLemma` stored in `GRewriteM`.
 If `e` itself cannot be rewritten, descend into subexpressions of `e` using `@[gcongr]` lemmas.
 
 `rel?` should be an expression with head symbol `relName`,
 unless the relation is `→`: `relName` is `_Implies` and `rel?` is `none`.
 
-Returns the new expression and a proof that it is related to `e`, if a rewrite was found. -/
+Returns the new expression and a proof that it is related to `e`, if a rewrite was found.
+-/
 partial def grewriteCore (relName : Name) (rel? : Option Expr) (e : Expr) (forward : Bool)
     (config : Config) : GRewriteM (Option (Expr × Expr)) := do
   if let .matched _ _ (some fvarId) := (← get).progress then

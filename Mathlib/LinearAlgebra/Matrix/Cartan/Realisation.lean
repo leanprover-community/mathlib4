@@ -7,11 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 import Mathlib.LinearAlgebra.Matrix.Dual
-import Mathlib.LinearAlgebra.RootSystem.Irreducible
-import Mathlib.LinearAlgebra.RootSystem.Reduced
 
 /-!
 # Realisations of Cartan Matrices
@@ -19,6 +15,7 @@ import Mathlib.LinearAlgebra.RootSystem.Reduced
 Let `R` be an integral domain of characteristic zero, and let `M` and `N` be `R`-modules in perfect
 pairing. Then, given vectors `r₁, r₂, …, rₗ` in `M` and `c₁, c₂, …, cₗ` in `N`, the following two
 propositions are equivalent:
+
 1. The vectors `rᵢ`, `cᵢ` are the simple roots and coroots of a finite, reduced, crystallographic
    root pairing (i.e., a reduced root datum except we do not require `R = ℤ`).
 2. The matrix `Aᵢⱼ = ⟨cⱼ, rᵢ⟩` is a finite-type Cartan matrix.
@@ -110,7 +107,7 @@ lemma exist_int_eq_pairing_of_mem_span_int {x : M} (hx : x ∈ span ℤ (range r
     {y : N} (hy : y ∈ span ℤ (range rl.sCoroot)) :
     ∃ z : ℤ, rl.pairing x y = z := by
   induction hx, hy using Submodule.span_induction₂ with
-  | mem_mem u v hu hv => obtain ⟨i, rfl⟩ := hu; obtain ⟨j, rfl⟩ := hv; simp
+  | mem u v hu hv => obtain ⟨i, rfl⟩ := hu; obtain ⟨j, rfl⟩ := hv; simp
   | zero_left u hu => exact ⟨0, by simp⟩
   | zero_right u hu => exact ⟨0, by simp⟩
   | add_left u₁ u₂ v _ _ _ h₁ h₂ =>
@@ -389,6 +386,10 @@ instance : Finite rl.idx := by
     rl.flip.finite_setOf_mem_weylGroup_apply_sRoot).subset ?_).to_subtype
   rintro - ⟨w, hw, i, rfl⟩
   exact ⟨⟨w, hw, i, rfl⟩, ⟨(w.2, w.1), rl.mem_flip_weyl.mpr hw, i, rfl⟩⟩
+
+instance : Fintype rl.idx := .ofFinite _
+
+instance : DecidableEq rl.idx := Classical.decEq _
 
 /-- The (co)reflection determined by a root / coroot pair. -/
 def reflectionPair {p : M × N} (hp : p ∈ rl.idx) : (M ≃ₗ[R] M) × (N ≃ₗ[R] N) :=

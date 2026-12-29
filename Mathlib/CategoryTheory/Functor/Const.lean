@@ -32,7 +32,7 @@ variable {C : Type u₂} [Category.{v₂} C]
 
 /-- The functor sending `X : C` to the constant functor `J ⥤ C` sending everything to `X`.
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def const : C ⥤ J ⥤ C where
   obj X :=
     { obj := fun _ => X
@@ -85,7 +85,7 @@ variable {D : Type u₃} [Category.{v₃} D]
 
 /-- These are actually equal, of course, but not definitionally equal
   (the equality requires `F.map (𝟙 _) = 𝟙 _`). A natural isomorphism is
-  more convenient than an equality between functors (compare id_to_iso). -/
+  more convenient than an equality between functors (compare `id_to_iso`). -/
 @[simps]
 def constComp (X : C) (F : C ⥤ D) : (const J).obj X ⋙ F ≅ (const J).obj (F.obj X) where
   hom := { app := fun _ => 𝟙 _ }

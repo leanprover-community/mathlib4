@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Algebra.LinearMapCompletion
 public import Mathlib.Topology.Algebra.UniformField
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed space structure on the completion of a normed space
 
@@ -26,7 +23,6 @@ TODO: Generalise the results here from the concrete `completion` to any `Abstrac
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -96,7 +92,7 @@ end Completion
 end UniformSpace
 
 /-!
-# Real scalars on a complete normed `ℚ`-algebra
+## Real scalars on a complete normed `ℚ`-algebra
 
 A complete normed ring `𝔸` with a `NormedAlgebra ℚ 𝔸` structure carries a `NormedAlgebra ℝ 𝔸`
 structure, and that structure is unique.

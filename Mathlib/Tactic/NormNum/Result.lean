@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Ring.Nat
 import Mathlib.Data.Int.Cast.Basic
 
 /-!
-## The `Result` type for `norm_num`
+# The `Result` type for `norm_num`
 
 We set up predicates `IsNat`, `IsInt`, and `IsRat`,
 stating that an element of a ring is equal to the "normal form" of a natural number, integer,
@@ -389,7 +389,6 @@ def Result.isRat {α : Q(Type u)} {x : Q($α)} (inst : Q(DivisionRing $α) := by
     .isNNRat q(DivisionRing.toDivisionSemiring) q lit d q(IsRat.to_isNNRat $proof)
   else
     .isNegNNRat inst q lit d proof
-
 
 instance {α : Q(Type u)} {x : Q($α)} : ToMessageData (Result x) where
   toMessageData

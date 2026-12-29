@@ -18,6 +18,7 @@ import Mathlib.Analysis.Normed.MulAction
 In this file we continue building the theory of normed division rings and fields.
 
 Some useful results that relate the topology of the normed field to the discrete topology include:
+
 * `discreteTopology_or_nontriviallyNormedField`
 * `discreteTopology_of_bddAbove_range_norm`
 -/
@@ -273,7 +274,7 @@ end NormedField
 instance Rat.instNormedField : NormedField ℚ where
   __ := instField
   __ := instNormedAddCommGroup
-  norm_mul a b := by simp only [norm, Rat.cast_mul, abs_mul]
+  norm_mul a b := by simp [norm]
 
 instance Rat.instDenselyNormedField : DenselyNormedField ℚ where
   lt_norm_lt r₁ r₂ h₀ hr :=

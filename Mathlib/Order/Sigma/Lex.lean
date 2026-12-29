@@ -23,6 +23,7 @@ related by the summand's relation.
 ## See also
 
 Related files are:
+
 * `Combinatorics.CoLex`: Colexicographic order on finite sets.
 * `Data.List.Lex`: Lexicographic order on lists.
 * `Order.Sigma`: Lexicographic order on `Σ i, α i` per se.
@@ -32,7 +33,6 @@ Related files are:
 -/
 
 public section
-
 
 namespace Sigma
 
@@ -139,7 +139,6 @@ instance [Std.Trichotomous r] [∀ i, Std.Trichotomous (s i)] : Std.Trichotomous
 end Sigma
 
 /-! ### `PSigma` -/
-
 
 namespace PSigma
 
