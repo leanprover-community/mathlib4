@@ -6,15 +6,17 @@ Authors: Kenny Lau, Joey van Langen, Casper Putz
 module
 
 public import Mathlib.Data.Nat.Cast.Basic
-public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.Nat.Prime.Defs
-public import Mathlib.Data.Int.Cast.Basic
-public import Mathlib.Order.Lattice
+
+import Mathlib.Data.Int.Cast.Basic
+import Mathlib.Data.Int.Order.Basic
+import Mathlib.Data.Nat.Find
 
 /-!
 # Characteristic of semirings
 
 ## Main definitions
+
 * `CharP R p` expresses that the ring (additive monoid with one) `R` has characteristic `p`
 * `ringChar`: the characteristic of a ring
 * `ExpChar R p` expresses that the ring (additive monoid with one) `R` has
@@ -34,7 +36,7 @@ variable [AddMonoidWithOne R] (p : ℕ)
 
 /-- The generator of the kernel of the unique homomorphism ℕ → R for a semiring R.
 
-*Warning*: for a semiring `R`, `CharP R 0` and `CharZero R` need not coincide.
+_Warning_: for a semiring `R`, `CharP R 0` and `CharZero R` need not coincide.
 * `CharP R 0` asks that only `0 : ℕ` maps to `0 : R` under the map `ℕ → R`;
 * `CharZero R` requires an injection `ℕ ↪ R`.
 
@@ -91,6 +93,36 @@ lemma eq {p q : ℕ} (hp : CharP R p) (hq : CharP R q) : p = q :=
 instance ofCharZero [CharZero R] : CharP R 0 where
   cast_eq_zero_iff x := by rw [zero_dvd_iff, ← Nat.cast_zero, Nat.cast_inj]
 
+lemma «exists» : ∃ p, CharP R p :=
+  letI := Classical.decEq R
+  by_cases
+    (fun H : ∀ p : ℕ, (p : R) = 0 → p = 0 =>
+      ⟨0, ⟨fun x => by rw [zero_dvd_iff]; exact ⟨H x, by rintro rfl; simp⟩⟩⟩)
+    fun H =>
+    ⟨Nat.find (not_forall.1 H),
+      ⟨fun x =>
+        ⟨fun H1 =>
+          Nat.dvd_of_mod_eq_zero
+            (by_contradiction fun H2 =>
+              Nat.find_min (not_forall.1 H)
+                (Nat.mod_lt x <|
+                  Nat.pos_of_ne_zero <| not_of_not_imp <| Nat.find_spec (not_forall.1 H))
+                (not_imp_of_and_not
+                  ⟨by
+                    rwa [← Nat.mod_add_div x (Nat.find (not_forall.1 H)), Nat.cast_add,
+                      Nat.cast_mul_eq_nsmul',
+                      of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
+                      nsmul_zero, add_zero] at H1,
+                    H2⟩)),
+          fun H1 => by
+          rw [← Nat.mul_div_cancel' H1, Nat.cast_mul_eq_nsmul',
+            of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
+            nsmul_zero]⟩⟩⟩
+
+lemma existsUnique : ∃! p, CharP R p :=
+  let ⟨c, H⟩ := CharP.exists R
+  ⟨c, H, fun _y H2 => CharP.eq R H2 H⟩
+
 end AddMonoidWithOne
 
 section AddGroupWithOne
@@ -113,40 +145,6 @@ lemma charP_zero_iff_charZero : CharP R 0 ↔ CharZero R :=
 
 end AddGroupWithOne
 
-section NonAssocSemiring
-variable [NonAssocSemiring R]
-
-lemma «exists» : ∃ p, CharP R p :=
-  letI := Classical.decEq R
-  by_cases
-    (fun H : ∀ p : ℕ, (p : R) = 0 → p = 0 =>
-      ⟨0, ⟨fun x => by rw [zero_dvd_iff]; exact ⟨H x, by rintro rfl; simp⟩⟩⟩)
-    fun H =>
-    ⟨Nat.find (not_forall.1 H),
-      ⟨fun x =>
-        ⟨fun H1 =>
-          Nat.dvd_of_mod_eq_zero
-            (by_contradiction fun H2 =>
-              Nat.find_min (not_forall.1 H)
-                (Nat.mod_lt x <|
-                  Nat.pos_of_ne_zero <| not_of_not_imp <| Nat.find_spec (not_forall.1 H))
-                (not_imp_of_and_not
-                  ⟨by
-                    rwa [← Nat.mod_add_div x (Nat.find (not_forall.1 H)), Nat.cast_add,
-                      Nat.cast_mul,
-                      of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
-                      zero_mul, add_zero] at H1,
-                    H2⟩)),
-          fun H1 => by
-          rw [← Nat.mul_div_cancel' H1, Nat.cast_mul,
-            of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
-            zero_mul]⟩⟩⟩
-
-lemma existsUnique : ∃! p, CharP R p :=
-  let ⟨c, H⟩ := CharP.exists R
-  ⟨c, H, fun _y H2 => CharP.eq R H2 H⟩
-
-end NonAssocSemiring
 end CharP
 
 /-- Noncomputable function that outputs the unique characteristic of a semiring. -/
@@ -156,7 +154,7 @@ namespace ringChar
 variable [NonAssocSemiring R]
 
 lemma spec : ∀ x : ℕ, (x : R) = 0 ↔ ringChar R ∣ x := by
-  letI : CharP R (ringChar R) := (Classical.choose_spec (CharP.existsUnique R)).1
+  let : CharP R (ringChar R) := (Classical.choose_spec (CharP.existsUnique R)).1
   exact CharP.cast_eq_zero_iff R (ringChar R)
 
 lemma eq (p : ℕ) [C : CharP R p] : ringChar R = p :=
@@ -299,7 +297,7 @@ end CharP
 
 namespace NeZero
 
-variable [AddMonoidWithOne R] {r : R} {n p : ℕ}
+variable [AddMonoidWithOne R] {n p : ℕ}
 
 lemma of_not_dvd [CharP R p] (h : ¬p ∣ n) : NeZero (n : R) :=
   ⟨(CharP.cast_eq_zero_iff R p n).not.mpr h⟩
@@ -325,12 +323,20 @@ section AddMonoidWithOne
 variable [AddMonoidWithOne R]
 
 /-- The definition of the exponential characteristic of a semiring. -/
+@[mk_iff]
 class inductive ExpChar : ℕ → Prop
   | zero [CharZero R] : ExpChar 1
   | prime {q : ℕ} (hprime : q.Prime) [hchar : CharP R q] : ExpChar q
 
 instance expChar_prime (p) [CharP R p] [Fact p.Prime] : ExpChar R p := ExpChar.prime Fact.out
 instance expChar_one [CharZero R] : ExpChar R 1 := ExpChar.zero
+
+@[simp]
+lemma expChar_one_iff : ExpChar R 1 ↔ CharZero R := by simp [expChar_iff, Nat.not_prime_one]
+
+@[simp]
+lemma expChar_prime_iff {p} (hp : p.Prime) : ExpChar R p ↔ CharP R p := by
+  simp [expChar_iff, hp.ne_one, hp]
 
 lemma expChar_ne_zero (p : ℕ) [hR : ExpChar R p] : p ≠ 0 := by
   cases hR
@@ -378,39 +384,16 @@ lemma expChar_pos (q : ℕ) [ExpChar R q] : 0 < q := by
 lemma expChar_pow_pos (q : ℕ) [ExpChar R q] (n : ℕ) : 0 < q ^ n :=
   Nat.pow_pos (expChar_pos R q)
 
-end AddMonoidWithOne
-
-section NonAssocSemiring
-variable [NonAssocSemiring R]
-
-/-- Noncomputable function that outputs the unique exponential characteristic of a semiring. -/
-noncomputable def ringExpChar : ℕ := max (ringChar R) 1
-
-lemma ringExpChar.eq (q : ℕ) [h : ExpChar R q] : ringExpChar R = q := by
-  rcases h with _ | h
-  · haveI := CharP.ofCharZero R
-    rw [ringExpChar, ringChar.eq R 0]; rfl
-  rw [ringExpChar, ringChar.eq R q]
-  exact Nat.max_eq_left h.one_lt.le
-
-@[simp] lemma ringExpChar.eq_one [CharZero R] : ringExpChar R = 1 := by
-  rw [ringExpChar, ringChar.eq_zero, max_eq_right (Nat.zero_le _)]
-
-section Nontrivial
-variable [Nontrivial R]
+-- This could be an instance, but there are no `ExpChar R 1` instances in mathlib.
+/-- The characteristic is zero if the exponential characteristic is one. -/
+lemma charZero_of_expChar_one' [ExpChar R 1] : CharZero R :=
+  (expChar_one_iff _).mp ‹_›
 
 /-- The exponential characteristic is one if the characteristic is zero. -/
 lemma char_zero_of_expChar_one (p : ℕ) [hp : CharP R p] [hq : ExpChar R 1] : p = 0 := by
   cases hq
   · exact CharP.eq R hp (.ofCharZero R)
-  · exact False.elim (CharP.char_ne_one R 1 rfl)
-
--- This could be an instance, but there are no `ExpChar R 1` instances in mathlib.
-/-- The characteristic is zero if the exponential characteristic is one. -/
-lemma charZero_of_expChar_one' [hq : ExpChar R 1] : CharZero R := by
-  cases hq
-  · assumption
-  · exact False.elim (CharP.char_ne_one R 1 rfl)
+  · exact False.elim (Nat.not_prime_one ‹_›)
 
 /-- The exponential characteristic is one iff the characteristic is zero. -/
 lemma expChar_one_iff_char_zero (p q : ℕ) [CharP R p] [ExpChar R q] : q = 1 ↔ p = 0 := by
@@ -420,7 +403,24 @@ lemma expChar_one_iff_char_zero (p q : ℕ) [CharP R p] [ExpChar R q] : q = 1 �
   · rintro rfl
     exact expChar_one_of_char_zero R q
 
-end Nontrivial
+end AddMonoidWithOne
+
+section NonAssocSemiring
+variable [NonAssocSemiring R]
+
+/-- Noncomputable function that outputs the unique exponential characteristic of a semiring. -/
+noncomputable def ringExpChar : ℕ := max (ringChar R) 1
+
+lemma ringExpChar.eq (q : ℕ) [h : ExpChar R q] : ringExpChar R = q := by
+  rcases h with - | h
+  · have := CharP.ofCharZero R
+    rw [ringExpChar, ringChar.eq R 0]; rfl
+  rw [ringExpChar, ringChar.eq R q]
+  exact Nat.max_eq_left h.one_lt.le
+
+@[simp] lemma ringExpChar.eq_one [CharZero R] : ringExpChar R = 1 := by
+  rw [ringExpChar, ringChar.eq_zero, max_eq_right (Nat.zero_le _)]
+
 end NonAssocSemiring
 
 lemma ExpChar.exists [Ring R] [IsDomain R] : ∃ q, ExpChar R q := by

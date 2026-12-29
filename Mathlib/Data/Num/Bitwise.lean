@@ -5,6 +5,7 @@ Authors: Mario Carneiro
 -/
 module
 
+public import Mathlib.Data.Bool.Basic
 public import Mathlib.Data.Num.Basic
 public import Mathlib.Data.Vector.Basic
 
@@ -262,7 +263,6 @@ instance : Inhabited SNum :=
 The `SNum` representation uses a bit string, essentially a list of 0 (`false`) and 1 (`true`) bits,
 and the negation of the MSB is sign-extended to all higher bits.
 -/
-
 
 namespace NzsNum
 

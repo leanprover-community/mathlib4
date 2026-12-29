@@ -21,18 +21,20 @@ semantics for regular logic.
 ## Main results
 
 * We show that every regular category has strong epi-mono factorisations, following Theorem 1.11
-  in [Gran2021].
+  in {cite "Gran2021"}[Gran 2021].
 * We show that every regular category satisfies Frobenius reciprocity. That is, that in their
   internal language, we have `∃ x, (P(x) ⊓ Q)` iff `(∃ x, P(x)) ⊓ Q`, for a proposition `Q` not
   depending on `x`.
 
-## Future work
+## TODO
+
 * Show that every topos is regular
 * Show that regular logic has an interpretation in regular categories
 
 ## References
-* [Marino Gran, An Introduction to Regular Categories][Gran2021]
-* <https://ncatlab.org/nlab/show/regular+category>
+
+* {cite "Gran2021"}[M. Gran, _An Introduction to Regular Categories_]
+* {url}`https://ncatlab.org/nlab/show/regular+category`
 -/
 
 @[expose] public section
@@ -80,7 +82,6 @@ section StrongEpiMonoFactorisation
 local instance : HasCoequalizer (pullback.fst f f) (pullback.snd f f) :=
   Regular.hasCoequalizer_of_isKernelPair <| IsKernelPair.of_hasPullback f
 
-set_option backward.isDefEq.respectTransparency false in
 instance : Mono (coequalizer.desc f pullback.condition) := by
   -- It suffices to show that the two projections from the kernel pair are equal:
   apply (IsKernelPair.of_hasPullback _).mono_of_eq_fst_snd
@@ -129,10 +130,9 @@ instance : Mono (coequalizer.desc f pullback.condition) := by
     infer_instance
   -- We precompose with the epimorphism `g₁ ≫ pullback.snd e k₁`, and finish
   rw [← cancel_epi (g₁ ≫ pullback.snd e k₁)]
-  convert! coequalizer.condition (pullback.fst f f) (pullback.snd f f) using 1
+  convert coequalizer.condition (pullback.fst f f) (pullback.snd f f) using 1
   all_goals cat_disch
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 In a regular category, every morphism `f : X ⟶ Y` factors as `e ≫ m`, where `e` is the projection
 map to the coequalizer of the kernel pair of `f`, and `m` is the canonical map from that
@@ -154,7 +154,6 @@ and `m` a monomorphism.
 instance hasStrongEpiMonoFactorisations : HasStrongEpiMonoFactorisations C where
   has_fac f := ⟨strongEpiMonoFactorisation f⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In a regular category, every extremal epimorphism is a regular epimorphism. -/
 noncomputable def regularEpiOfExtremalEpi [h : ExtremalEpi f] : RegularEpi f :=
   have := h.isIso (strongEpiMonoFactorisation f).e (strongEpiMonoFactorisation f).m (by simp)

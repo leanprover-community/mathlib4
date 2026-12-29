@@ -5,11 +5,12 @@ Authors: Mario Carneiro, Kenny Lau, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.List.Forall2
 public import Mathlib.Data.List.Induction
 public import Mathlib.Data.List.Lex
 public import Mathlib.Logic.Function.Iterate
-public import Mathlib.Logic.Relation
+
+import Mathlib.Data.List.Forall2
+import Mathlib.Data.List.Pairwise
 
 /-!
 # Relation chain
@@ -25,13 +26,11 @@ public section
 
 assert_not_imported Mathlib.Algebra.Order.Group.Nat
 
-universe u v
-
 open Nat
 
-namespace List
+variable {α β : Type*} {R r : α → α → Prop} {l l₁ l₂ : List α} {a b : α}
 
-variable {α : Type u} {β : Type v} {R r : α → α → Prop} {l l₁ l₂ : List α} {a b : α}
+namespace List
 
 mk_iff_of_inductive_prop List.IsChain List.isChain_iff
 
@@ -76,7 +75,7 @@ theorem IsChain.iff_mem_mem_tail {l : List α} :
   IsChain.iff_of_mem_tail_imp <| by grind
 
 theorem isChain_pair {x y} : IsChain R [x, y] ↔ R x y := by
-  simp only [IsChain.singleton, isChain_cons_cons, and_true]
+  simp
 
 theorem isChain_isInfix : ∀ l : List α, IsChain (fun x y => [x, y] <:+: l) l
   | [] => .nil
@@ -180,12 +179,12 @@ theorem isChain_cons_of_isChain_cons_pmap {S : β → β → Prop} {p : α → P
     (H : ∀ a b ha hb, S (f a ha) (f b hb) → R a b) : IsChain R (a :: l) :=
   ((isChain_cons_pmap f _ _).1 hl₂).imp (by grind)
 
-protected theorem IsChain.sublist [Trans R R R] (hl : l₂.IsChain R) (h : l₁ <+ l₂) :
+protected theorem IsChain.sublist [IsTrans α R] (hl : l₂.IsChain R) (h : l₁ <+ l₂) :
     l₁.IsChain R := by
   rw [isChain_iff_pairwise] at hl ⊢
   exact hl.sublist h
 
-protected theorem IsChain.rel_cons [Trans R R R] (hl : (a :: l).IsChain R) (hb : b ∈ l) :
+protected theorem IsChain.rel_cons [IsTrans α R] (hl : (a :: l).IsChain R) (hb : b ∈ l) :
     R a b := by
   rw [isChain_iff_pairwise] at hl
   exact rel_of_pairwise_cons hl hb
@@ -193,12 +192,17 @@ protected theorem IsChain.rel_cons [Trans R R R] (hl : (a :: l).IsChain R) (hb :
 theorem IsChain.tail {l : List α} (h : IsChain R l) : IsChain R l.tail := by
   grind +splitIndPred
 
-theorem IsChain.rel_head {x y l} (h : IsChain R (x :: y :: l)) : R x y :=
-  List.rel_of_isChain_cons_cons h
+@[deprecated (since := "2026-06-25")] alias IsChain.rel_head := IsChain.rel
 
 theorem IsChain.rel_head? {x l} (h : IsChain R (x :: l)) ⦃y⦄ (hy : y ∈ head? l) : R x y := by
   rw [← cons_head?_tail hy] at h
-  exact h.rel_head
+  exact h.rel
+
+theorem IsChain.rel_getLast_dropLast {l : List α} (h : l.IsChain R) (hne : l.dropLast ≠ []) :
+    R (l.dropLast.getLast hne) (l.getLast <| by grind) :=
+  match l with
+  | [_, _] => h.rel
+  | _ :: _ :: _ :: _ => h.tail.rel_getLast_dropLast <| by simp
 
 theorem IsChain.cons {x} : ∀ {l : List α}, IsChain R l → (∀ y ∈ l.head?, R x y) →
     IsChain R (x :: l)
@@ -232,6 +236,12 @@ theorem IsChain.left_of_append (h : IsChain R (l₁ ++ l₂)) : IsChain R l₁ :
 theorem IsChain.right_of_append (h : IsChain R (l₁ ++ l₂)) : IsChain R l₂ :=
   (isChain_append.1 h).2.1
 
+theorem IsChain.rel_getLast_head_of_append {l₁ l₂ : List α} (h : (l₁ ++ l₂).IsChain R)
+    (h₁ : l₁ ≠ []) (h₂ : l₂ ≠ []) : R (l₁.getLast h₁) (l₂.head h₂) :=
+  match l₁, l₂ with
+  | [_], _ :: _ => h.rel
+  | _ :: _ :: _, _ :: _ => h.tail.rel_getLast_head_of_append (by simp) (by simp)
+
 theorem IsChain.infix (h : IsChain R l) (h' : l₁ <:+: l) : IsChain R l₁ := by
   rcases h' with ⟨l₂, l₃, rfl⟩
   exact h.left_of_append.right_of_append
@@ -255,19 +265,6 @@ theorem IsChain.imp_head {x y} (h : ∀ {z}, R x z → R y z) {l} (hl : IsChain 
     IsChain R (y :: l) :=
   IsChain.cons_of_imp @h hl
 
-@[deprecated isChain_iff_getElem (since := "2025-11-25")]
-theorem isChain_iff_get {R} : ∀ {l : List α}, IsChain R l ↔
-    ∀ (i : Fin (l.length.pred)),
-    haveI H := Nat.sub_one_add_one (Nat.lt_of_lt_pred i.pos).ne'
-    R (l.get (i.castSucc.cast H)) (l.get (i.succ.cast H)) := by
-  simp [isChain_iff_getElem, Fin.forall_iff, Nat.lt_sub_iff_add_lt]
-
-@[deprecated isChain_iff_getElem (since := "2025-11-25")]
-theorem isChain_cons_iff_get {R} {a : α} {l : List α} : IsChain R (a :: l) ↔
-    ∀ (i : Fin l.length), R ((a :: l).get i.castSucc) ((a :: l).get i.succ) := by
-  simp only [isChain_iff_getElem, length_cons, Fin.forall_iff, Nat.add_lt_add_iff_right,
-    getElem_cons_succ, Fin.castSucc_mk, get_eq_getElem, Fin.succ_mk]
-
 theorem exists_not_getElem_of_not_isChain (h : ¬List.IsChain R l) :
     ∃ n : ℕ, ∃ h : n + 1 < l.length, ¬R l[n] l[n + 1] := by simp_all [isChain_iff_getElem]
 
@@ -288,7 +285,7 @@ theorem IsChain.append_overlap {l₁ l₂ l₃ : List α} (h₁ : IsChain R (l�
 
 lemma isChain_flatten : ∀ {L : List (List α)}, [] ∉ L →
     (IsChain R L.flatten ↔ (∀ l ∈ L, IsChain R l) ∧
-    L.IsChain (fun l₁ l₂ => ∀ᵉ (x ∈ l₁.getLast?) (y ∈ l₂.head?), R x y))
+    L.IsChain (fun l₁ l₂ => ∀ x ∈ l₁.getLast?, ∀ y ∈ l₂.head?, R x y))
 | [], _ => by simp
 | [l], _ => by simp [flatten]
 | (l₁ :: l₂ :: L), hL => by
@@ -442,6 +439,13 @@ lemma IsChain.iterate_eq_of_apply_eq {α : Type*} {f : α → α} {l : List α}
 theorem isChain_replicate_of_rel (n : ℕ) {a : α} (h : r a a) : IsChain r (replicate n a) := by
   induction n using Nat.twoStepInduction <;> grind
 
+/-- If `r a (f a)` holds for every `a`, then `List.iterate f a n` is a chain under `r`. -/
+protected theorem IsChain.iterate {f : α → α} {a : α} (h : ∀ x, r x (f x)) :
+    ∀ {n}, IsChain r (iterate f a n)
+  | 0 => .nil
+  | 1 => .singleton _
+  | n + 2 => .cons_cons (h a) (.iterate h (n := n + 1))
+
 theorem isChain_eq_iff_eq_replicate {l : List α} :
     IsChain (· = ·) l ↔ ∀ a ∈ l.head?, l = replicate l.length a := by
   induction l using twoStepInduction with
@@ -455,11 +459,29 @@ theorem isChain_cons_eq_iff_eq_replicate {a : α} {l : List α} :
 
 end List
 
+theorem WellFoundedRelation.asymmetricₙ [WellFoundedRelation α] {l : List α} (hne : l ≠ [])
+    (h : l.IsChain WellFoundedRelation.rel) :
+    ¬WellFoundedRelation.rel (l.getLast hne) (l.head hne) :=
+  match l with
+  | [x] => irrefl x
+  | _ :: _ :: _ =>
+    fun hr ↦ asymmetricₙ (List.cons_ne_nil _ _) (h.dropLast.cons_cons hr) (h.rel_getLast_dropLast _)
+termination_by l.head hne
+
+theorem WellFounded.asymmetricₙ (wf : WellFounded r) (hne : l ≠ []) (h : l.IsChain r) :
+    ¬r (l.getLast hne) (l.head hne) :=
+  @WellFoundedRelation.asymmetricₙ α ⟨r, wf⟩ l hne h
+
+theorem WellFounded.listPairwise_reverse_compl (wf : WellFounded r) (h : l.IsChain r) :
+    l.reverse.Pairwise rᶜ := by
+  refine List.pairwise_iff_forall_infix.mpr fun l' hne hsub ↦ ?_
+  have := wf.asymmetricₙ (by grind) <| h.infix <| l.reverse_reverse ▸ hsub.reverse
+  simpa
 
 /-! In this section, we consider the type of `r`-decreasing chains (`List.IsChain (flip r)`)
   equipped with lexicographic order `List.Lex r`. -/
 
-variable {α : Type*} (r : α → α → Prop)
+variable (r)
 
 /-- The type of `r`-decreasing chains -/
 abbrev List.chains := { l : List α // l.IsChain (flip r) }
@@ -471,10 +493,10 @@ variable {r}
 
 /-- If an `r`-decreasing chain `l` is empty or its head is accessible by `r`, then
   `l` is accessible by the lexicographic order `List.Lex r`. -/
-theorem Acc.list_chain' {l : List.chains r} (acc : ∀ a ∈ l.val.head?, Acc r a) :
+theorem Acc.list_chain {l : List.chains r} (acc : ∀ a ∈ l.val.head?, Acc r a) :
     Acc (List.lex_chains r) l := by
-  obtain ⟨_ | ⟨a, l⟩, hl⟩ := l
-  · apply Acc.intro; rintro ⟨_⟩ ⟨_⟩
+  obtain ⟨- | ⟨a, l⟩, hl⟩ := l
+  · apply Acc.intro; rintro ⟨-⟩ ⟨-⟩
   specialize acc a _
   · rw [List.head?_cons, Option.mem_some_iff]
   /- For an r-decreasing chain of the form a :: l, apply induction on a -/
@@ -485,27 +507,24 @@ theorem Acc.list_chain' {l : List.chains r} (acc : ∀ a ∈ l.val.head?, Acc r 
     let l' : List.chains r := ⟨l, hl'⟩
     have : Acc (List.lex_chains r) l' := by
       rcases l with - | ⟨b, l⟩
-      · apply Acc.intro; rintro ⟨_⟩ ⟨_⟩
+      · apply Acc.intro; rintro ⟨-⟩ ⟨-⟩
       /- l' is accessible by induction hypothesis -/
       · apply ih b (List.isChain_cons_cons.1 hl).1
     /- make l' a free variable and induct on l' -/
     revert hl
-    rw [(by rfl : l = l'.1)]
+    rw [(by rfl : l = l'.val)]
     clear_value l'
     induction this with
     | intro l _ ihl =>
       intro hl
       apply Acc.intro
-      rintro ⟨_ | ⟨b, m⟩, hm⟩ (_ | hr | hr)
-      · apply Acc.intro; rintro ⟨_⟩ ⟨_⟩
+      rintro ⟨- | ⟨b, m⟩, hm⟩ (- | hr | hr)
+      · apply Acc.intro; rintro ⟨-⟩ ⟨-⟩
       · apply ih b hr
       · apply ihl ⟨m, (List.isChain_cons.1 hm).2⟩ hr
 
-/-- If `r` is well-founded, the lexicographic order on `r`-decreasing chains is also. -/
-theorem WellFounded.list_chain' (hwf : WellFounded r) :
-    WellFounded (List.lex_chains r) :=
-  ⟨fun _ ↦ Acc.list_chain' (fun _ _ => hwf.apply _)⟩
+@[deprecated (since := "2026-11-23")] alias Acc.list_chain' := Acc.list_chain
 
-instance [hwf : IsWellFounded α r] :
-    IsWellFounded (List.chains r) (List.lex_chains r) :=
-  ⟨hwf.wf.list_chain'⟩
+/-- If `r` is well-founded, the lexicographic order on `r`-decreasing chains is also. -/
+instance WellFounded.list_chain' [WellFounded r] : WellFounded (List.lex_chains r) :=
+  ⟨fun _ ↦ Acc.list_chain (fun _ _ => ‹WellFounded r›.apply _)⟩

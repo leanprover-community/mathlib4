@@ -5,14 +5,14 @@ Authors: Paul van Wamelen
 -/
 module
 
-public import Mathlib.Data.Nat.Factors
 public import Mathlib.NumberTheory.FLT.Basic
 public import Mathlib.NumberTheory.PythagoreanTriples
-public import Mathlib.RingTheory.Coprime.Lemmas
-public import Mathlib.Tactic.LinearCombination
+
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Fermat's Last Theorem for the case n = 4
+
 There are no non-zero integers `a`, `b` and `c` such that `a ^ 4 + b ^ 4 = c ^ 4`.
 -/
 
@@ -65,7 +65,7 @@ theorem exists_minimal {a b c : ℤ} (h : Fermat42 a b c) : ∃ a0 b0 c0, Minima
   let S : Set ℕ := { n | ∃ s : ℤ × ℤ × ℤ, Fermat42 s.1 s.2.1 s.2.2 ∧ n = Int.natAbs s.2.2 }
   have S_nonempty : S.Nonempty := by
     use Int.natAbs c
-    rw [Set.mem_setOf_eq]
+    rw [Set.mem_ofPred_eq]
     use ⟨a, ⟨b, c⟩⟩
   let m : ℕ := Nat.find S_nonempty
   have m_mem : m ∈ S := Nat.find_spec S_nonempty
@@ -184,7 +184,7 @@ theorem not_minimal {a b c : ℤ} (h : Minimal a b c) (ha2 : a % 2 = 1) (hc : 0 
     apply lt_of_le_of_ne ht6
     rintro rfl
     lia
-  obtain ⟨r, s, _, htt2, htt3, htt4, htt5, htt6⟩ := htt.coprime_classification' h3 ha2 h4
+  obtain ⟨r, s, -, htt2, htt3, htt4, htt5, htt6⟩ := htt.coprime_classification' h3 ha2 h4
   -- Now use the fact that (b / 2) ^ 2 = m * r * s, and m, r and s are pairwise coprime to obtain
   -- i, j and k such that m = i ^ 2, r = j ^ 2 and s = k ^ 2.
   -- m and r * s are coprime because m = r ^ 2 + s ^ 2 and r and s are coprime.
@@ -260,7 +260,7 @@ theorem not_fermat_42 {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) : a ^ 4 + b ^ 
   apply Fermat42.not_minimal hf h2 hp
 
 /--
-Fermat's Last Theorem for $n=4$: if `a b c : ℕ` are all non-zero
+Fermat's Last Theorem for `n = 4`: if `a b c : ℕ` are all non-zero
 then `a ^ 4 + b ^ 4 ≠ c ^ 4`.
 -/
 theorem fermatLastTheoremFour : FermatLastTheoremFor 4 := by

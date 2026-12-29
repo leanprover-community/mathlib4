@@ -117,7 +117,6 @@ example {A : Type*} [CommRing A] [Algebra ℚ A] (x : A) :
     (3/4 : ℚ) • x + (1/4 : ℚ) • x = x := by
   algebra with ℚ
 
-
 /- This test exists to record the fact that `algebra` might infer the wrong ring
 if there are multiple incomparable rings. -/
 /--
@@ -146,7 +145,7 @@ example {A R R' : Type*} [CommRing A] [CommRing R] [CommRing R'] [Algebra R A] [
   algebra with R
 
 example {A R R' : Type*} [CommRing A] [CommRing R] [CommRing R'] [Algebra R A] [Algebra R' A] (r : R) (r' : R') (x : A) :
-(r : R) • x + (1 : ℕ) • x + (r' : R') • x = (r' : R') • x + (1 : ℕ) • x + (r : R) • x:= by
+(r : R) • x + (1 : ℕ) • x + (r' : R') • x = (r' : R') • x + (1 : ℕ) • x + (r : R) • x := by
   algebra
 
 /- Ensure that terms are eliminated if the coefficient happens to evaluate to zero. -/

@@ -5,10 +5,10 @@ Authors: Benjamin Davidson
 -/
 module
 
-public import Mathlib.Algebra.Field.Opposite
-public import Mathlib.Algebra.Module.Opposite
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Ring.Periodic
+
+import Mathlib.Algebra.Field.Opposite
 
 /-!
 # Periodic functions
@@ -17,10 +17,9 @@ This file proves facts about periodic and antiperiodic functions from and to a f
 
 ## Main definitions
 
-* `Function.Periodic`: A function `f` is *periodic* if `∀ x, f (x + c) = f x`.
+* `Function.Periodic`: A function `f` is _periodic_ if `∀ x, f (x + c) = f x`.
   `f` is referred to as periodic with period `c` or `c`-periodic.
-
-* `Function.Antiperiodic`: A function `f` is *antiperiodic* if `∀ x, f (x + c) = -f x`.
+* `Function.Antiperiodic`: A function `f` is _antiperiodic_ if `∀ x, f (x + c) = -f x`.
   `f` is referred to as antiperiodic with antiperiod `c` or `c`-antiperiodic.
 
 Note that any `c`-antiperiodic function will necessarily also be `2 • c`-periodic.
@@ -34,7 +33,7 @@ public section
 
 assert_not_exists TwoSidedIdeal
 
-variable {α β γ : Type*} {f g : α → β} {c c₁ c₂ x : α}
+variable {α β γ : Type*} {f : α → β} {c x : α}
 
 open Set
 
@@ -45,7 +44,7 @@ namespace Function
 protected theorem Periodic.const_smul₀ [AddCommMonoid α] [DivisionSemiring γ] [Module γ α]
     (h : Periodic f c) (a : γ) : Periodic (fun x => f (a • x)) (a⁻¹ • c) := fun x => by
   by_cases ha : a = 0
-  · simp only [ha, zero_smul]
+  · simp [ha]
   · simpa only [smul_add, smul_inv_smul₀ ha] using h (a • x)
 
 protected theorem Periodic.const_mul [DivisionSemiring α] (h : Periodic f c) (a : α) :

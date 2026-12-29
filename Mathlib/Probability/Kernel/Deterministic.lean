@@ -6,9 +6,9 @@ Authors: Gaëtan Serré
 
 module
 
-public import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
-public import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 public import Mathlib.Probability.Kernel.Composition.Prod
+
+import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 
 /-!
 # Class `IsDeterministic` of deterministic kernels
@@ -30,23 +30,24 @@ properties about them.
 * `comp_parallelComp_comp_copy`: if the composition of two Markov kernels `η ∘ₖ κ` is
   deterministic, the distribution over both `η ∘ₖ κ` and `κ` can be obtained by computing `η ∘ₖ κ`
   and `κ` independently. This corresponds to the equation of a Positive Markov category.
-  See Example 11.25 of [fritz2020].
+  See Example 11.25 of {cite "fritz2020"}[Fritz 2020].
 
 ## Implementation notes
 
 `comp_parallelComp_comp_copy` is true only when considering Markov kernels. To see why, consider
-the counterexample with $X = Y = \{\varnothing\}$, kernels $\kappa(\cdot | \varnothing) = 2\delta_
-{\varnothing}$ and $\eta(\cdot | \varnothing) = (1/2)\delta_{\varnothing}$: although their
+the counterexample with $`X = Y = \{\varnothing\}`, kernels $`\kappa(\cdot | \varnothing) = 2\delta_
+{\varnothing}` and $`\eta(\cdot | \varnothing) = (1/2)\delta_{\varnothing}`: although their
 composition is deterministic, the equation fails.
 
 ## References
 
-* [A synthetic approach to
-  Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020]
-* [Moss and Perrone, *A category-theoretic proof of the ergodic decomposition theorem*][moss2023]
+* {cite "fritz2020"}[T. Fritz, _A synthetic approach to Markov kernels, conditional independence
+  and theorems on sufficient statistics_]
+* {cite "moss2023"}[S. Moss, P. Perrone,
+  _A category-theoretic proof of the ergodic decomposition theorem_]
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory ProbabilityTheory Set
 
@@ -68,7 +69,7 @@ lemma parallelComp_self_comp_copy {κ : Kernel α β} [IsDeterministic κ] :
 instance {f : α → β} (hf : Measurable f) : IsDeterministic (deterministic f hf) where
   parallelComp_self_comp_copy' := by
     simp_rw [parallelComp_comp_copy, deterministic_prod_deterministic, copy,
-      deterministic_comp_deterministic, Function.comp_def]
+      deterministic_comp_deterministic, Function.comp_def, Function.diag_def]
 
 instance : IsDeterministic (mβ := mα) (Kernel.id (α := α)) := by unfold Kernel.id; infer_instance
 
@@ -136,14 +137,13 @@ lemma comp_parallelComp_comp_copy {γ : Type*} [MeasurableSpace γ] {κ : Kernel
   have (b : β) : (η b) s * t.indicator 1 b = t.indicator (fun b ↦ η b s) b := by
     simp only [indicator]
     split_ifs
-    all_goals simp_all
+    all_goals simp
   simp_rw [this]
   rw [lintegral_indicator ht]
   rcases ((η ∘ₖ κ) a).zero_one s with (h₀ | h₁)
-  · rw [h₀, zero_mul, setLIntegral_eq_zero_iff ht <| η.measurable_coe hs]
-    rw [comp_apply' _ _ _ hs, lintegral_eq_zero_iff <| η.measurable_coe hs] at h₀
-    filter_upwards [h₀] with x hx _ using hx
-  · /- In Example 11.25 of [gritz2020], the case where `((η ∘ₖ κ) a) s = 1` is not explicitly
+  · grw [h₀, zero_mul, setLIntegral_le_lintegral]
+    rwa [comp_apply' _ _ _ hs] at h₀
+  · /- In Example 11.25 of [fritz2020], the case where `((η ∘ₖ κ) a) s = 1` is not explicitly
     treated. We prove it here by using the fact that the hypothesis implies that
     `((η ∘ₖ κ) a) sᶜ = 0`, and thus that the integral of `1 - (η b) s` over `κ a` is zero. -/
     rw [h₁, one_mul]
@@ -176,5 +176,16 @@ lemma comp_parallelComp_comp_copy {γ : Type*} [MeasurableSpace γ] {κ : Kernel
         rw [η.comp_apply' _ _ hs.compl]
     _ = 0 := by
       rw [measure_compl hs (by simp), measure_univ h₁, h₁, tsub_self]
+
+instance (κ : Kernel α β) [IsDeterministic κ] : IsSFiniteKernel κ := by
+  by_contra hκ
+  obtain ⟨a, ha⟩ : ∃ a, 0 < (κ a) univ := by
+    by_contra! h
+    let : IsFiniteKernel κ := ⟨⟨0, by simp, h⟩⟩
+    exact hκ inferInstance
+  have h := congr($(κ.parallelComp_self_comp_copy) a (univ ×ˢ univ))
+  simp only [parallelComp_of_not_isSFiniteKernel_left κ hκ, zero_comp, zero_apply,
+    copy_comp_apply_prod κ a .univ .univ, inter_self] at h
+  exact ha.ne h
 
 end ProbabilityTheory.Kernel

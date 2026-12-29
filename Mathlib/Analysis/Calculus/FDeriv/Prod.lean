@@ -6,8 +6,10 @@ Authors: Jeremy Avigad, Sébastien Gouëzel, Yury Kudryashov, Eric Wieser
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
-public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+
+import Mathlib.Analysis.Calculus.FDeriv.Const
 
 /-!
 # Derivative of the Cartesian product of functions
@@ -21,10 +23,7 @@ Cartesian products of functions, and functions into Pi-types.
 
 public section
 
-
-open Filter Asymptotics ContinuousLinearMap Set Metric Topology NNReal ENNReal
-
-noncomputable section
+open Filter Asymptotics ContinuousLinearMap Set
 
 section
 
@@ -34,16 +33,15 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 variable {G' : Type*} [NormedAddCommGroup G'] [NormedSpace 𝕜 G']
 variable {f f₀ f₁ g : E → F}
-variable {f' f₀' f₁' g' : E →L[𝕜] F}
+variable {f' f₁' : E →L[𝕜] F}
 variable (e : E →L[𝕜] F)
 variable {x : E}
-variable {s t : Set E}
+variable {s : Set E}
 variable {L : Filter (E × E)}
 
 section CartesianProduct
 
-/-! ### Derivative of the Cartesian product of two functions -/
-
+/-! ## Derivative of the Cartesian product of two functions -/
 
 section Prod
 
@@ -301,7 +299,7 @@ end Snd
 
 section prodMap
 
-variable {f₂ : G → G'} {f₂' : G →L[𝕜] G'} {y : G} (p : E × G)
+variable {f₂ : G → G'} {f₂' : G →L[𝕜] G'} (p : E × G)
 
 @[fun_prop]
 protected theorem HasStrictFDerivAt.prodMap (hf : HasStrictFDerivAt f f' p.1)
@@ -331,7 +329,7 @@ end prodMap
 section Pi
 
 /-!
-### Derivatives of functions `f : E → Π i, F' i`
+## Derivatives of functions `f : E → Π i, F' i`
 
 In this section we formulate `has*FDeriv*_pi` theorems as `iff`s, and provide two versions of each
 theorem:
@@ -343,7 +341,6 @@ theorem:
   and is designed to deduce differentiability of the components `fun x ↦ Φ x i` from
   differentiability of `Φ`.
 -/
-
 
 variable {ι : Type*} {F' : ι → Type*} [∀ i, NormedAddCommGroup (F' i)]
   [∀ i, NormedSpace 𝕜 (F' i)] {φ : ∀ i, E → F' i} {φ' : ∀ i, E →L[𝕜] F' i} {Φ : E → ∀ i, F' i}
@@ -425,8 +422,11 @@ theorem differentiableWithinAt_pi :
     (hasFDerivWithinAt_pi.2 fun i => (h i).hasFDerivWithinAt).differentiableWithinAt⟩
 
 @[fun_prop]
-theorem differentiableWithinAt_pi'' (hφ : ∀ i, DifferentiableWithinAt 𝕜 (fun x => Φ x i) s x) :
+theorem differentiableWithinAt_pi' (hφ : ∀ i, DifferentiableWithinAt 𝕜 (fun x => Φ x i) s x) :
     DifferentiableWithinAt 𝕜 Φ s x := differentiableWithinAt_pi.2 hφ
+
+@[deprecated (since := "2026-11-23")]
+alias differentiableWithinAt_pi'' := differentiableWithinAt_pi'
 
 @[fun_prop]
 theorem differentiableWithinAt_apply (i : ι) (f : ∀ i, F' i) (s' : Set (∀ i, F' i)) :
@@ -440,8 +440,10 @@ theorem differentiableAt_pi : DifferentiableAt 𝕜 Φ x ↔ ∀ i, Differentiab
     (hasFDerivAt_pi.2 fun i => (h i).hasFDerivAt).differentiableAt⟩
 
 @[fun_prop]
-theorem differentiableAt_pi'' (hφ : ∀ i, DifferentiableAt 𝕜 (fun x => Φ x i) x) :
+theorem differentiableAt_pi' (hφ : ∀ i, DifferentiableAt 𝕜 (fun x => Φ x i) x) :
     DifferentiableAt 𝕜 Φ x := differentiableAt_pi.2 hφ
+
+@[deprecated (since := "2026-11-23")] alias differentiableAt_pi'' := differentiableAt_pi'
 
 @[fun_prop]
 theorem differentiableAt_apply (i : ι) (f : ∀ i, F' i) :
@@ -453,8 +455,10 @@ theorem differentiableOn_pi : DifferentiableOn 𝕜 Φ s ↔ ∀ i, Differentiab
     differentiableWithinAt_pi.2 fun i => h i x hx⟩
 
 @[fun_prop]
-theorem differentiableOn_pi'' (hφ : ∀ i, DifferentiableOn 𝕜 (fun x => Φ x i) s) :
+theorem differentiableOn_pi' (hφ : ∀ i, DifferentiableOn 𝕜 (fun x => Φ x i) s) :
     DifferentiableOn 𝕜 Φ s := differentiableOn_pi.2 hφ
+
+@[deprecated (since := "2026-11-23")] alias differentiableOn_pi'' := differentiableOn_pi'
 
 @[fun_prop]
 theorem differentiableOn_apply (i : ι) (s' : Set (∀ i, F' i)) :
@@ -465,8 +469,10 @@ theorem differentiable_pi : Differentiable 𝕜 Φ ↔ ∀ i, Differentiable �
   ⟨fun h i x => differentiableAt_pi.1 (h x) i, fun h x => differentiableAt_pi.2 fun i => h i x⟩
 
 @[fun_prop]
-theorem differentiable_pi'' (hφ : ∀ i, Differentiable 𝕜 fun x => Φ x i) :
+theorem differentiable_pi' (hφ : ∀ i, Differentiable 𝕜 fun x => Φ x i) :
     Differentiable 𝕜 Φ := differentiable_pi.2 hφ
+
+@[deprecated (since := "2026-11-23")] alias differentiable_pi'' := differentiable_pi'
 
 @[fun_prop]
 theorem differentiable_apply (i : ι) :
@@ -494,7 +500,7 @@ theorem fderiv_apply (hΦ : DifferentiableAt 𝕜 Φ x) (i : ι) :
 end Pi
 
 /-!
-### Derivatives of tuples `f : E → Π i : Fin n.succ, F' i`
+## Derivatives of tuples `f : E → Π i : Fin n.succ, F' i`
 
 These can be used to prove results about functions of the form `fun x ↦ ![f x, g x, h x]`,
 as `Matrix.vecCons` is defeq to `Fin.cons`.
@@ -598,18 +604,14 @@ theorem differentiableWithinAt_finCons :
   rw [differentiableWithinAt_pi, Fin.forall_fin_succ, differentiableWithinAt_pi]
   simp only [Fin.cons_zero, Fin.cons_succ]
 
-/-- A variant of `differentiableWithinAt_finCons` where the derivative variables are free on the RHS
-instead. -/
-theorem differentiableWithinAt_finCons' :
-    DifferentiableWithinAt 𝕜 (fun x => Fin.cons (φ x) (φs x)) s x ↔
-      DifferentiableWithinAt 𝕜 φ s x ∧ DifferentiableWithinAt 𝕜 φs s x :=
-  differentiableWithinAt_finCons
+@[deprecated (since := "2026-08-08")]
+alias differentiableWithinAt_finCons' := differentiableWithinAt_finCons
 
 @[fun_prop]
 theorem DifferentiableWithinAt.finCons
     (h : DifferentiableWithinAt 𝕜 φ s x) (hs : DifferentiableWithinAt 𝕜 φs s x) :
     DifferentiableWithinAt 𝕜 (fun x => Fin.cons (φ x) (φs x)) s x :=
-  differentiableWithinAt_finCons'.mpr ⟨h, hs⟩
+  differentiableWithinAt_finCons.mpr ⟨h, hs⟩
 
 theorem differentiableAt_finCons :
     DifferentiableAt 𝕜 (fun x => Fin.cons (φ x) (φs x)) x ↔
@@ -617,18 +619,14 @@ theorem differentiableAt_finCons :
   rw [differentiableAt_pi, Fin.forall_fin_succ, differentiableAt_pi]
   simp only [Fin.cons_zero, Fin.cons_succ]
 
-/-- A variant of `differentiableAt_finCons` where the derivative variables are free on the RHS
-instead. -/
-theorem differentiableAt_finCons' :
-    DifferentiableAt 𝕜 (fun x => Fin.cons (φ x) (φs x)) x ↔
-      DifferentiableAt 𝕜 φ x ∧ DifferentiableAt 𝕜 φs x :=
-  differentiableAt_finCons
+@[deprecated (since := "2026-08-08")]
+alias differentiableAt_finCons' := differentiableAt_finCons
 
 @[fun_prop]
 theorem DifferentiableAt.finCons
     (h : DifferentiableAt 𝕜 φ x) (hs : DifferentiableAt 𝕜 φs x) :
     DifferentiableAt 𝕜 (fun x => Fin.cons (φ x) (φs x)) x :=
-  differentiableAt_finCons'.mpr ⟨h, hs⟩
+  differentiableAt_finCons.mpr ⟨h, hs⟩
 
 theorem differentiableOn_finCons :
     DifferentiableOn 𝕜 (fun x => Fin.cons (φ x) (φs x)) s ↔
@@ -636,18 +634,14 @@ theorem differentiableOn_finCons :
   rw [differentiableOn_pi, Fin.forall_fin_succ, differentiableOn_pi]
   simp only [Fin.cons_zero, Fin.cons_succ]
 
-/-- A variant of `differentiableOn_finCons` where the derivative variables are free on the RHS
-instead. -/
-theorem differentiableOn_finCons' :
-    DifferentiableOn 𝕜 (fun x => Fin.cons (φ x) (φs x)) s ↔
-      DifferentiableOn 𝕜 φ s ∧ DifferentiableOn 𝕜 φs s :=
-  differentiableOn_finCons
+@[deprecated (since := "2026-08-08")]
+alias differentiableOn_finCons' := differentiableOn_finCons
 
 @[fun_prop]
 theorem DifferentiableOn.finCons
     (h : DifferentiableOn 𝕜 φ s) (hs : DifferentiableOn 𝕜 φs s) :
     DifferentiableOn 𝕜 (fun x => Fin.cons (φ x) (φs x)) s :=
-  differentiableOn_finCons'.mpr ⟨h, hs⟩
+  differentiableOn_finCons.mpr ⟨h, hs⟩
 
 theorem differentiable_finCons :
     Differentiable 𝕜 (fun x => Fin.cons (φ x) (φs x)) ↔
@@ -655,18 +649,14 @@ theorem differentiable_finCons :
   rw [differentiable_pi, Fin.forall_fin_succ, differentiable_pi]
   simp only [Fin.cons_zero, Fin.cons_succ]
 
-/-- A variant of `differentiable_finCons` where the derivative variables are free on the RHS
-instead. -/
-theorem differentiable_finCons' :
-    Differentiable 𝕜 (fun x => Fin.cons (φ x) (φs x)) ↔
-      Differentiable 𝕜 φ ∧ Differentiable 𝕜 φs :=
-  differentiable_finCons
+@[deprecated (since := "2026-08-08")]
+alias differentiable_finCons' := differentiable_finCons
 
 @[fun_prop]
 theorem Differentiable.finCons
     (h : Differentiable 𝕜 φ) (hs : Differentiable 𝕜 φs) :
     Differentiable 𝕜 (fun x => Fin.cons (φ x) (φs x)) :=
-  differentiable_finCons'.mpr ⟨h, hs⟩
+  differentiable_finCons.mpr ⟨h, hs⟩
 
 -- TODO: write the `Fin.cons` versions of `fderivWithin_pi` and `fderiv_pi`
 

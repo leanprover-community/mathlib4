@@ -18,17 +18,13 @@ public import Mathlib.Algebra.Polynomial.Degree.Operations
 
 public section
 
-noncomputable section
-
-open Finsupp Finset
-
 open Polynomial
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b c d : R} {n m : ℕ}
+variable {R : Type u} {S : Type v} {a : R} {n : ℕ}
 
 section Semiring
 
@@ -43,16 +39,15 @@ variable (p) in
 lemma natDegree_smul {S : Type*} [Semiring S] [IsDomain S] [Module S R] [Module.IsTorsionFree S R]
     {a : S} (ha : a ≠ 0) : (a • p).natDegree = p.natDegree := by
   by_cases hp : p = 0
-  · simp only [hp, smul_zero]
+  · simp [hp]
   · apply natDegree_eq_of_le_of_coeff_ne_zero
     · exact (natDegree_smul_le _ _).trans (le_refl _)
-    · simp only [coeff_smul]
+    · simp only [AddMonoidAlgebra.coeff_smul_apply]
       apply smul_ne_zero ha
       simp [hp]
 
 @[simp]
 lemma natDegree_pow (p : R[X]) (n : ℕ) : natDegree (p ^ n) = n * natDegree p := by
-  classical
   obtain rfl | hp := eq_or_ne p 0
   · obtain rfl | hn := eq_or_ne n 0 <;> simp [*]
   exact natDegree_pow' <| by

@@ -7,8 +7,11 @@ Authors: Geoffrey Irving
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Bound
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-## Tests for the `bound` tactic
+# Tests for the `bound` tactic
 -/
 
 open scoped NNReal

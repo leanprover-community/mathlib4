@@ -5,8 +5,8 @@ Authors: Yakov Pechersky, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.Set.Image
 public import Mathlib.Data.List.Basic
+public import Mathlib.Data.Set.Image
 
 /-! # Some lemmas about lists involving sets
 
@@ -20,17 +20,19 @@ variable {α β γ : Type*}
 namespace List
 
 @[simp]
-theorem setOf_mem_eq_empty_iff {l : List α} : { x | x ∈ l } = ∅ ↔ l = [] :=
+theorem setOfPred_mem_eq_empty_iff {l : List α} : { x | x ∈ l } = ∅ ↔ l = [] :=
   Set.eq_empty_iff_forall_notMem.trans eq_nil_iff_forall_not_mem.symm
+
+@[deprecated (since := "2026-07-09")] alias setOf_mem_eq_empty_iff := setOfPred_mem_eq_empty_iff
 
 theorem injOn_insertIdx_index_of_notMem (l : List α) (x : α) (hx : x ∉ l) :
     Set.InjOn (fun k => l.insertIdx k x) { n | n ≤ l.length } := by
   intro n hn m hm h
   induction l generalizing n m with
   | nil =>
-    simp_all [Set.mem_singleton_iff, Set.setOf_eq_eq_singleton, length]
+    simp_all [Set.mem_singleton_iff, Set.ofPred_eq_eq_singleton, length]
   | cons hd tl IH =>
-    simp only [length, Set.mem_setOf_eq] at hn hm
+    simp only [length, Set.mem_ofPred_eq] at hn hm
     simp only [mem_cons, not_or] at hx
     cases n <;> cases m
     · rfl
@@ -44,7 +46,7 @@ theorem injOn_insertIdx_index_of_notMem (l : List α) (x : α) (hx : x ∉ l) :
 
 theorem foldr_range_subset_of_range_subset {f : β → α → α} {g : γ → α → α}
     (hfg : Set.range f ⊆ Set.range g) (a : α) : Set.range (foldr f a) ⊆ Set.range (foldr g a) := by
-  rintro _ ⟨l, rfl⟩
+  rintro - ⟨l, rfl⟩
   induction l with
   | nil => exact ⟨[], rfl⟩
   | cons b l H =>
@@ -73,10 +75,8 @@ theorem foldl_range_eq_of_range_eq {f : α → β → α} {g : α → γ → α}
   (foldl_range_subset_of_range_subset hfg.le a).antisymm
     (foldl_range_subset_of_range_subset hfg.ge a)
 
-
-
 /-!
-  ### MapAccumr and Foldr
+  ## MapAccumr and Foldr
   Some lemmas relation `mapAccumr` and `foldr`
 -/
 section MapAccumr
@@ -87,7 +87,7 @@ theorem mapAccumr_eq_foldr {σ : Type*} (f : α → σ → σ × β) : ∀ (as :
                                     (r.1, r.2 :: s.2)) (s, []) as
   | [], _ => rfl
   | a :: as, s => by
-    simp only [mapAccumr, foldr, mapAccumr_eq_foldr f as]
+    simp [mapAccumr, foldr, mapAccumr_eq_foldr f as]
 
 theorem mapAccumr₂_eq_foldr {σ φ : Type*} (f : α → β → σ → σ × φ) :
     ∀ (as : List α) (bs : List β) (s : σ),

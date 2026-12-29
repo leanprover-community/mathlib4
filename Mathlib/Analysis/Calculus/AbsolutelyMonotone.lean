@@ -5,13 +5,14 @@ Authors: Michael R. Douglas
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-!
 # Absolutely monotone functions
 
-A function `f : ℝ → ℝ` is *absolutely monotone* on a set `s` if its iterated derivatives are all
+A function `f : ℝ → ℝ` is _absolutely monotone_ on a set `s` if its iterated derivatives are all
 nonnegative on `s`.
 
 ## Main definitions
@@ -40,15 +41,15 @@ iterated derivative within `s` nonnegative.
 
 ## References
 
-* [D. V. Widder, *The Laplace Transform*][widder1941]
+* {cite "widder1941"}[D. V. Widder, _The Laplace Transform_]
 -/
 
 public section
 
-open Set Filter
+open Set
 open scoped ContDiff
 
-/-- A function `f : ℝ → ℝ` is **absolutely monotone on a set `s`** if, heuristically, all
+/-- A function `f : ℝ → ℝ` is *absolutely monotone on a set `s`* if, heuristically, all
 iterated derivatives of `f` on `s` are nonnegative. For technical reasons related to unique
 differentiability, the precise definition is phrased as the existence of a Taylor series for
 `f` on `s` whose `n`th term, evaluated at the all-ones tuple, is nonnegative for every `n` and
@@ -65,11 +66,11 @@ variable {f g : ℝ → ℝ} {s : Set ℝ}
 
 /-- An absolutely monotone function on `s` is `C^∞` on `s`. -/
 theorem contDiffOn (hf : AbsolutelyMonotoneOn f s) : ContDiffOn ℝ ∞ f s := by
-  obtain ⟨_, hp, _⟩ := hf
+  obtain ⟨_, hp, -⟩ := hf
   exact hp.contDiffOn
 
 /-- A globally `C^∞` function whose iterated derivatives are nonnegative on `s` is absolutely
-monotone on `s`. The set `s` need *not* satisfy `UniqueDiffOn`. -/
+monotone on `s`. The set `s` need _not_ satisfy `UniqueDiffOn`. -/
 theorem of_contDiff (hf : ContDiff ℝ ∞ f) (h : ∀ n : ℕ, ∀ x ∈ s, 0 ≤ iteratedDeriv n f x) :
     AbsolutelyMonotoneOn f s := by
   refine ⟨ftaylorSeries ℝ f, (hf.ftaylorSeries).hasFTaylorSeriesUpToOn s, fun n x hx => ?_⟩
@@ -103,8 +104,7 @@ theorem add (hf : AbsolutelyMonotoneOn f s) (hg : AbsolutelyMonotoneOn g s) :
   obtain ⟨p, hp, hp_nn⟩ := hf
   obtain ⟨q, hq, hq_nn⟩ := hg
   refine ⟨p + q, hp.add hq, fun n x hx => ?_⟩
-  simp only [Pi.add_apply, FormalMultilinearSeries.add_apply,
-    ContinuousMultilinearMap.add_apply]
+  simp only [Pi.add_apply, FormalMultilinearSeries.add_apply, add_apply]
   exact add_nonneg (hp_nn n hx) (hq_nn n hx)
 
 /-- A nonnegative scalar multiple of an absolutely monotone function is absolutely monotone. -/
@@ -116,7 +116,7 @@ theorem smul {c : ℝ} (hf : AbsolutelyMonotoneOn f s) (hc : 0 ≤ c) :
   have hcomp : (T ∘ f) = c • f := by ext x; simp [hT, smul_eq_mul]
   refine ⟨_, hcomp ▸ hp.continuousLinearMap_comp T, fun n x hx => ?_⟩
   simp only [ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply, hT,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
+    smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
   exact mul_nonneg hc (hp_nn n hx)
 
 end AbsolutelyMonotoneOn
