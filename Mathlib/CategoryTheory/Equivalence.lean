@@ -256,7 +256,7 @@ theorem counit_app_functor (e : C ≌ D) (X : C) :
   simpa using Iso.hom_comp_eq_id (e.functor.mapIso (e.unitIso.app X)) (f := e.counit.app _)
 
 /-- The other triangle equality. The proof follows the following proof in Globular:
-  http://globular.science/1905.001 -/
+  {url}`http://globular.science/1905.001` -/
 @[to_dual (attr := reassoc (attr := simp)) inverse_counitInv_comp]
 theorem unit_inverse_comp (e : C ≌ D) (Y : D) :
     dsimp% e.unit.app (e.inverse.obj Y) ≫ e.inverse.map (e.counit.app Y) = 𝟙 (e.inverse.obj Y) := by

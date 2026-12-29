@@ -20,18 +20,18 @@ with integer exponent.
 
 A few order isomorphisms are worthy of mention:
 
-  * `OrderIso.invENNReal : ℝ≥0∞ ≃o ℝ≥0∞ᵒᵈ`: The map `x ↦ x⁻¹` as an order isomorphism to the dual.
+* `OrderIso.invENNReal : ℝ≥0∞ ≃o ℝ≥0∞ᵒᵈ`: The map `x ↦ x⁻¹` as an order isomorphism to the dual.
 
-  * `orderIsoIicOneBirational : ℝ≥0∞ ≃o Iic (1 : ℝ≥0∞)`: The birational order isomorphism between
-    `ℝ≥0∞` and the unit interval `Set.Iic (1 : ℝ≥0∞)` given by `x ↦ (x⁻¹ + 1)⁻¹` with inverse
-    `x ↦ (x⁻¹ - 1)⁻¹`
+* `orderIsoIicOneBirational : ℝ≥0∞ ≃o Iic (1 : ℝ≥0∞)`: The birational order isomorphism between
+  `ℝ≥0∞` and the unit interval `Set.Iic (1 : ℝ≥0∞)` given by `x ↦ (x⁻¹ + 1)⁻¹` with inverse
+  `x ↦ (x⁻¹ - 1)⁻¹`
 
-  * `orderIsoIicCoe (a : ℝ≥0) : Iic (a : ℝ≥0∞) ≃o Iic a`: Order isomorphism between an initial
-    interval in `ℝ≥0∞` and an initial interval in `ℝ≥0` given by the identity map.
+* `orderIsoIicCoe (a : ℝ≥0) : Iic (a : ℝ≥0∞) ≃o Iic a`: Order isomorphism between an initial
+  interval in `ℝ≥0∞` and an initial interval in `ℝ≥0` given by the identity map.
 
-  * `orderIsoUnitIntervalBirational : ℝ≥0∞ ≃o Icc (0 : ℝ) 1`: An order isomorphism between
-    the extended nonnegative real numbers and the unit interval. This is `orderIsoIicOneBirational`
-    composed with the identity order isomorphism between `Iic (1 : ℝ≥0∞)` and `Icc (0 : ℝ) 1`.
+* `orderIsoUnitIntervalBirational : ℝ≥0∞ ≃o Icc (0 : ℝ) 1`: An order isomorphism between
+  the extended nonnegative real numbers and the unit interval. This is `orderIsoIicOneBirational`
+  composed with the identity order isomorphism between `Iic (1 : ℝ≥0∞)` and `Icc (0 : ℝ) 1`.
 -/
 
 @[expose] public section
@@ -687,10 +687,10 @@ theorem coe_zpow (hr : r ≠ 0) (n : ℤ) : (↑(r ^ n) : ℝ≥0∞) = (r : ℝ
     simp [coe_inv this]
 
 lemma zero_zpow_def (n : ℤ) : (0 : ℝ≥0∞) ^ n = if n = 0 then 1 else if 0 < n then 0 else ⊤ := by
-  obtain ((_ | n) | n) := n <;> simp [-Nat.cast_add, -Int.natCast_add]
+  obtain ((- | n) | n) := n <;> simp [-Nat.cast_add, -Int.natCast_add]
 
 lemma top_zpow_def (n : ℤ) : (⊤ : ℝ≥0∞) ^ n = if n = 0 then 1 else if 0 < n then ⊤ else 0 := by
-  obtain ((_ | n) | n) := n <;> simp [-Nat.cast_add, -Int.natCast_add]
+  obtain ((- | n) | n) := n <;> simp [-Nat.cast_add, -Int.natCast_add]
 
 theorem zpow_pos (ha : a ≠ 0) (h'a : a ≠ ∞) (n : ℤ) : 0 < a ^ n := by
   cases n

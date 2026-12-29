@@ -45,13 +45,13 @@ separately.
 
 ## TODO
 
-+ Define a type synonym for `𝓜(𝕜, A)` which is equipped with the strict uniform space structure
+* Define a type synonym for `𝓜(𝕜, A)` which is equipped with the strict uniform space structure
   and show it is complete
-+ Show that the image of `A` in `𝓜(𝕜, A)` is an essential ideal
-+ Prove the universal property of `𝓜(𝕜, A)`
-+ Construct a double centralizer from a pair of maps (not necessarily linear or continuous)
+* Show that the image of `A` in `𝓜(𝕜, A)` is an essential ideal
+* Prove the universal property of `𝓜(𝕜, A)`
+* Construct a double centralizer from a pair of maps (not necessarily linear or continuous)
   `L : A → A`, `R : A → A` satisfying the centrality condition `∀ x y, R x * y = x * L y`.
-+ Show that if `A` is unital, then `A ≃⋆ₐ[𝕜] 𝓜(𝕜, A)`.
+* Show that if `A` is unital, then `A ≃⋆ₐ[𝕜] 𝓜(𝕜, A)`.
 -/
 
 @[expose] public section
@@ -631,7 +631,7 @@ instance instCStarRing : CStarRing 𝓜(𝕜, A) where
       · simp only [Set.mem_image, exists_exists_and_eq_and]
         have hr' : NNReal.sqrt r < ‖a‖₊ := ‖a‖₊.sqrt_mul_self ▸ NNReal.sqrt_lt_sqrt.2 hr
         simp_rw [← nnNorm_fst, ← sSup_unitClosedBall_eq_nnNorm] at hr'
-        obtain ⟨_, ⟨x, hx, rfl⟩, hxr⟩ := exists_lt_of_lt_csSup (hball.image _) hr'
+        obtain ⟨-, ⟨x, hx, rfl⟩, hxr⟩ := exists_lt_of_lt_csSup (hball.image _) hr'
         have hx' : ‖x‖₊ ≤ 1 := mem_closedBall_zero_iff.1 hx
         refine ⟨star x, mem_closedBall_zero_iff.2 ((nnNorm_star x).trans_le hx'), ?_⟩
         refine lt_csSup_of_lt ?_ ⟨x, hx, rfl⟩ ?_

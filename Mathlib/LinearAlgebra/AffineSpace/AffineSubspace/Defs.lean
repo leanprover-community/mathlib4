@@ -1057,11 +1057,11 @@ variable (k)
 
 /-- The difference between two points lies in their `vectorSpan`. -/
 theorem vsub_mem_vectorSpan_pair (p₁ p₂ : P) : p₁ -ᵥ p₂ ∈ vectorSpan k ({p₁, p₂} : Set P) :=
-  vsub_mem_vectorSpan _ (Set.mem_insert _ _) (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+  vsub_mem_vectorSpan _ (by simp) (by simp)
 
 /-- The difference between two points (reversed) lies in their `vectorSpan`. -/
 theorem vsub_rev_mem_vectorSpan_pair (p₁ p₂ : P) : p₂ -ᵥ p₁ ∈ vectorSpan k ({p₁, p₂} : Set P) :=
-  vsub_mem_vectorSpan _ (Set.mem_insert_of_mem _ (Set.mem_singleton _)) (Set.mem_insert _ _)
+  vsub_mem_vectorSpan _ (by simp) (by simp)
 
 variable {k}
 
@@ -1083,11 +1083,11 @@ notation3 "line[" k ", " p₁ ", " p₂ "]" =>
 
 /-- The first of two points lies in their affine span. -/
 theorem left_mem_affineSpan_pair (p₁ p₂ : P) : p₁ ∈ line[k, p₁, p₂] :=
-  mem_affineSpan _ (Set.mem_insert _ _)
+  mem_affineSpan _ (mem_insert_self _ _)
 
 /-- The second of two points lies in their affine span. -/
 theorem right_mem_affineSpan_pair (p₁ p₂ : P) : p₂ ∈ line[k, p₁, p₂] :=
-  mem_affineSpan _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+  mem_affineSpan _ (Set.mem_insert_of_mem _ (mem_singleton_self _))
 
 variable {k}
 
@@ -1160,9 +1160,9 @@ lemma affineSpan_insert_zero (s : Set V) :
   rw [AffineSubspace.ext_iff, ← Submodule.span_insert_zero]
   refine affineSpan_subset_span.antisymm ?_
   rw [← vectorSpan_add_self, vectorSpan_def]
-  refine Subset.trans ?_ <| subset_add_left _ <| mem_insert ..
+  refine Subset.trans ?_ <| subset_add_left _ <| mem_insert_self ..
   gcongr
-  exact subset_sub_left <| mem_insert ..
+  exact subset_sub_left <| mem_insert_self ..
 
 theorem affineSpan_eq_span_iff_zero_mem {s : Set V} :
     affineSpan k s = ↑(Submodule.span k s) ↔ 0 ∈ affineSpan k s := by

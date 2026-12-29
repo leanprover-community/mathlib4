@@ -223,7 +223,7 @@ lemma mem_range_toGeneralLinearGroup_iff {u : LinearMap.GeneralLinearGroup R V} 
     rw [← hv, toGeneralLinearGroup_toLinearEquiv_apply]
     exact v.prop
   · intro hu
-    refine ⟨⟨u.toLinearEquiv, hu⟩, rfl⟩
+    exact ⟨⟨u.toLinearEquiv, hu⟩, rfl⟩
 
 /-- The natural action of `SpecialLinearGroup R V` on `V`. -/
 instance : DistribMulAction (SpecialLinearGroup R V) V :=
@@ -580,7 +580,7 @@ theorem centerCongr_toLinEquiv_trans_centerEquivRootsOfUnity_eq (g) :
     all_goals
       apply rootsOfUnity.eq_one
       rw [← Module.finrank_eq_zero_iff_of_free (R := R)] at hV
-      simp only [hV, sup_eq_right, zero_le_one, ← Module.finrank_eq_card_basis b]
+      simp [hV, ← Module.finrank_eq_card_basis b]
   · have hι : ¬ IsEmpty ι := fun hι ↦ hV (by
       rw [← Module.finrank_eq_zero_iff_of_free (R := R),
         Module.finrank_eq_card_basis b, Fintype.card_of_isEmpty])
