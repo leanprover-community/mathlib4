@@ -928,22 +928,10 @@ instance _root_.ContinuousLinearEquiv.isAddHaarMeasure_map
     IsAddHaarMeasure (μ.map L) :=
   AddEquiv.isAddHaarMeasure_map _ (L : E ≃+ F) L.continuous L.symm.continuous
 
-/--
-A Haar measure on a σ-compact space is σ-finite.
-
-See {library_note}`lower instance priority`.
--/
-@[to_additive
-/--
-A Haar measure on a σ-compact space is σ-finite.
-
-See {library_note}`lower instance priority`.
--/]
-instance (priority := 100) IsHaarMeasure.sigmaFinite [SigmaCompactSpace G] : SigmaFinite μ :=
-  ⟨⟨{   set := compactCovering G
-        set_mem := fun _ => mem_univ _
-        finite := fun n => IsCompact.measure_lt_top <| isCompact_compactCovering G n
-        spanning := iUnion_compactCovering G }⟩⟩
+@[to_additive (attr := deprecated SigmaFinite.of_isFiniteMeasureOnCompacts +typeChanged
+  (since := "2026-12-25"))]
+theorem IsHaarMeasure.sigmaFinite [SigmaCompactSpace G] : SigmaFinite μ :=
+  inferInstance
 
 @[to_additive]
 instance prod.instIsHaarMeasure {G : Type*} [Group G] [TopologicalSpace G] {_ : MeasurableSpace G}
