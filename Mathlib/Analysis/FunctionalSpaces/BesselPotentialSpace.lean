@@ -28,7 +28,7 @@ gives better definitional equalities.
 
 public noncomputable section
 
-variable {E F : Type*}
+variable {D E F : Type*}
 
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -269,6 +269,16 @@ theorem toLpₗᵢ_symm_apply (f : Lp F p (volume : Measure E)) :
 instance : CompleteSpace H^{s, p}(E, F) :=
   (toLpₗᵢ E F s p).toIsometryEquiv.completeSpace
 
+variable [AddCommGroup D] [Module ℂ D] [TopologicalSpace D]
+
+/-- Construct a continuous linear map from a topological vector space `D` to `H^{s,p}`. -/
+def mkCLM (A : D → 𝓢'(E, F)) (B : D →L[ℂ] Lp F p (volume : Measure E))
+    (h : ∀ x, besselPotential E F s (A x) = B x) : D →L[ℂ] H^{s, p}(E, F) where
+  toFun x := ⟨A x, B x, h x⟩
+  map_add' x w := injective_toLp E F s p (map_add B x w)
+  map_smul' c x := injective_toLp E F s p (map_smul B c x)
+  cont := (toLpₗᵢ E F s p).comp_continuous_iff.mp B.continuous
+
 end NormedSpace
 
 section InnerProductSpace
@@ -304,39 +314,38 @@ variable {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
 variable (E F s p) in
 /-- The embedding of Schwartz functions into the Sobolev space. -/
 def toBesselPotentialSpace : 𝓢(E, F) →L[ℂ] H^{s, p}(E, F) :=
-  (BesselPotentialSpace.toLpₗᵢ E F s p).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L
-  toLpCLM ℂ F p (volume : Measure E) ∘L
-  SchwartzMap.fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2)))
-
-theorem toBesselPotentialSpace_apply (f : 𝓢(E, F)) :
-  f.toBesselPotentialSpace E F s p = BesselPotentialSpace.ofLp s
-    ((f.fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2)))).toLp p) := by rfl
+  BesselPotentialSpace.mkCLM
+    (toTemperedDistributionCLM E F volume)
+    (toLpCLM ℂ F p (volume : Measure E) ∘L
+      fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2))))
+    fun f ↦ by simpa [besselPotential] using
+      fourierMultiplierCLM_toTemperedDistributionCLM_eq (by fun_prop) _
 
 @[simp]
 theorem toDistr_toBesselPotentialSpace (f : 𝓢(E, F)) :
-    (f.toBesselPotentialSpace E F s p).toDistr = f := by
-  rw [toBesselPotentialSpace_apply, BesselPotentialSpace.toDistr_ofLp,
-    Lp.toTemperedDistribution_toLp_eq, ← fourierMultiplierCLM_toTemperedDistributionCLM_eq
-    (by fun_prop), ← besselPotential]
-  simp
+    (f.toBesselPotentialSpace E F s p).toDistr = f := by rfl
+
+@[simp]
+theorem toLp_toBesselPotentialSpace (f : 𝓢(E, F)) :
+    (f.toBesselPotentialSpace E F s p).toLp =
+      (f.fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2)))).toLp p := by rfl
+
 
 theorem toLp_toBesselPotentialSpace_eq_toLp_of_eq_zero (f : 𝓢(E, F)) (hs : s = 0) :
     (f.toBesselPotentialSpace E F s p).toLp = f.toLp p := by
-  simp [toBesselPotentialSpace_apply, hs]
+  simp [toLp_toBesselPotentialSpace, hs]
 
 theorem norm_toBesselPotentialSpace (f : 𝓢(E, F)) :
     ‖f.toBesselPotentialSpace E F s p‖ = ‖f.fourierMultiplierCLM F
     (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2))) |>.toLp p‖ := by
-  simp [toBesselPotentialSpace_apply, ← BesselPotentialSpace.norm_toLp_eq]
+  simp [toLp_toBesselPotentialSpace, ← BesselPotentialSpace.norm_toLp_eq]
 
 variable (E F s) in
 theorem denseRange_toBesselPotentialSpace (hp : p ≠ ⊤) :
     DenseRange (toBesselPotentialSpace E F s p) := by
-  simp only [toBesselPotentialSpace, LinearIsometryEquiv.toContinuousLinearEquiv_symm,
-    ContinuousLinearMap.coe_comp, ContinuousLinearEquiv.coe_coe,
-    LinearIsometryEquiv.coe_symm_toContinuousLinearEquiv]
-  apply (BesselPotentialSpace.toLpₗᵢ E F s p).symm.surjective.denseRange.comp _ (by fun_prop)
+  rw [← (BesselPotentialSpace.toLpₗᵢ E F s p).denseRange_comp_iff]
   apply (denseRange_toLpCLM hp).comp _ (by fun_prop)
+  simp only [ContinuousLinearMap.coe_coe]
   apply Function.Surjective.denseRange
   intro f
   use f.fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (-s / 2) : ℝ))

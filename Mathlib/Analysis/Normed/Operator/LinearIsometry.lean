@@ -994,6 +994,12 @@ theorem comp_continuousOn_iff {f : X → E} {s : Set X} : ContinuousOn (e ∘ f)
 theorem comp_continuous_iff {f : X → E} : Continuous (e ∘ f) ↔ Continuous f :=
   e.isometry.comp_continuous_iff
 
+theorem denseRange_comp_iff {X : Type*} (f : X → E) : DenseRange (e ∘ f) ↔ DenseRange f := by
+  constructor <;> intro h
+  · convert e.symm.surjective.denseRange.comp h (by fun_prop)
+    ext; simp
+  · exact e.surjective.denseRange.comp h (by fun_prop)
+
 instance completeSpace_map (p : Submodule R E) [CompleteSpace p] :
     CompleteSpace (p.map (e : E →ₛₗ[σ₁₂] E₂)) :=
   e.toLinearIsometry.completeSpace_map p
