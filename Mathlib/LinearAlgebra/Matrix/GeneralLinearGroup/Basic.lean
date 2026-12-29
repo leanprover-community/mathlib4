@@ -6,7 +6,6 @@ Authors: Chris Birkbeck
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 /-!
 # Basic lemmas about the general linear group `GL(n, R)`
@@ -77,14 +76,6 @@ lemma map_center_le {S : Type*} [CommRing S] (f : R →+* S) :
   exact ⟨(Units.map f) r, GeneralLinearGroup.map_scalar _ _ |>.symm⟩
 
 end Center
-
-/-- The linear equivalence that comes from `A : GL n R` is `Matrix.toLinearEquiv'` of the
-matrix `A`. -/
-theorem generalLinearEquiv_toLin {R n : Type*} [Fintype n] [DecidableEq n] [CommRing R]
-    (A : GL n R) :
-    LinearMap.GeneralLinearGroup.generalLinearEquiv R (n → R) (toLin A) =
-      toLinearEquiv' (A : Matrix n n R) A.invertible :=
-  rfl
 
 end GeneralLinearGroup
 
