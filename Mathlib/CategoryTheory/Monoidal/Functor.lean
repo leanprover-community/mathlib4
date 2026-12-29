@@ -162,40 +162,24 @@ variable {F} in
 def ofIso {G : C ⥤ D} (e : F ≅ G) : G.LaxMonoidal where
   ε := ε F ≫ e.hom.app _
   μ X Y := (e.inv.app _ ⊗ₘ e.inv.app _) ≫ μ F X Y ≫ e.hom.app _
-  μ_natural_left {X₁ X₂} f Y := by
-    rw [tensorHom_def_assoc, ← whisker_exchange_assoc,
-      ← whisker_exchange_assoc, ← comp_whiskerRight_assoc,
-      NatTrans.naturality, comp_whiskerRight_assoc,
-      μ_natural_left_assoc, tensorHom_def'_assoc]
-    simp
-  μ_natural_right {Y₁ Y₂} X f := by
-    rw [assoc, assoc, ← NatTrans.naturality, ← μ_natural_right_assoc,
-      tensorHom_def'_assoc, tensorHom_def'_assoc, ← whisker_exchange_assoc,
-      ← MonoidalCategory.whiskerLeft_comp_assoc, NatTrans.naturality,
-      MonoidalCategory.whiskerLeft_comp_assoc]
+  μ_natural_left f Y := by
+    rw [whiskerRight_comp_tensorHom_assoc, e.inv.naturality, ← tensorHom_comp_whiskerRight_assoc,
+      μ_natural_left_assoc, e.hom.naturality, assoc, assoc]
+  μ_natural_right X f := by
+    rw [whiskerLeft_comp_tensorHom_assoc, e.inv.naturality, ← tensorHom_comp_whiskerLeft_assoc,
+      μ_natural_right_assoc, e.hom.naturality, assoc, assoc]
   associativity X Y Z := by
-    rw [assoc, assoc, tensorHom_def_assoc,
-      tensorHom_def_assoc, ← comp_whiskerRight_assoc,
-      assoc, assoc, assoc, Iso.hom_inv_id_app, comp_id,
-      comp_whiskerRight_assoc, ← whisker_exchange_assoc,
-      comp_whiskerRight_assoc, ← NatTrans.naturality,
-      associativity_assoc, associator_naturality_middle_assoc,
-      associator_naturality_right_assoc, associator_naturality_left_assoc,
-      tensorHom_def'_assoc, tensorHom_def'_assoc,
-      ← MonoidalCategory.whiskerLeft_comp_assoc,
-      ← MonoidalCategory.whiskerLeft_comp_assoc (g := e.inv.app (Y ⊗ Z)),
-      assoc, assoc, assoc, Iso.hom_inv_id_app, comp_id, whisker_exchange,
-      whisker_exchange_assoc, whisker_exchange_assoc]
-    simp
+    rw [assoc, assoc, whiskerRight_comp_tensorHom_assoc, whiskerLeft_comp_tensorHom_assoc,
+      assoc, assoc, assoc, assoc, e.hom_inv_id_app, e.hom_inv_id_app, comp_id, comp_id,
+      ← tensorHom_comp_whiskerRight_assoc, ← tensorHom_comp_whiskerLeft_assoc,
+      ← e.hom.naturality, associativity_assoc, associator_naturality_assoc]
   left_unitality X := by
-    rw [assoc, assoc, tensorHom_def_assoc, ← comp_whiskerRight_assoc, assoc,
-      Iso.hom_inv_id_app, comp_id, ← whisker_exchange_assoc,
-      ← NatTrans.naturality, ← left_unitality_assoc]
+    rw [assoc, assoc, whiskerRight_comp_tensorHom_assoc, assoc, e.hom_inv_id_app, comp_id,
+      ε_tensorHom_comp_μ_assoc, ← e.hom.naturality]
     simp
   right_unitality X := by
-    rw [assoc, assoc, tensorHom_def'_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc,
-      assoc, Iso.hom_inv_id_app, comp_id, whisker_exchange_assoc, ← NatTrans.naturality,
-      ← right_unitality_assoc]
+    rw [assoc, assoc, whiskerLeft_comp_tensorHom_assoc, assoc, e.hom_inv_id_app, comp_id,
+      tensorHom_ε_comp_μ_assoc, ← e.hom.naturality]
     simp
 
 end
