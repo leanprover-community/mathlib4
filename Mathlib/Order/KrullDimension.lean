@@ -884,7 +884,7 @@ lemma coheight_bot_eq_krullDim [OrderBot α] : coheight (⊥ : α) = krullDim α
 
 lemma height_eq_krullDim_Iic (x : α) : (height x : ℕ∞) = krullDim (Set.Iic x) := by
   rw [← height_top_eq_krullDim, WithBot.coe_inj]
-  refine (height_eq_of_strictMono Subtype.val (Subtype.strictMono_coe _) ?_
+  refine (height_eq_of_strictMono Subtype.val (Subtype.val_strictMono _) ?_
     (⊤ : Set.Iic x)).symm
   intro y z hz
   exact ⟨⟨z, hz.le.trans y.property⟩, hz, rfl⟩
