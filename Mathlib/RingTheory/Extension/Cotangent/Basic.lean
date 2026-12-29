@@ -623,29 +623,33 @@ lemma Generators.homOfComm_cotangentSpace_map_eq
   ext i
   simp [Algebra.Generators.homOfComm_cotangentSpace_map_cotangentSpaceBasis GS GT f comm i]
 
-variable (R S T) in
-lemma Generators.defaultHom_cotangentSpace_map_injective_of_injective
-    (inj : Function.Injective (algebraMap S T)) : Function.Injective
-    (Extension.CotangentSpace.map
-      ((Algebra.Generators.self R S).defaultHom (Algebra.Generators.self R T)).toExtensionHom) := by
-  rw [Algebra.Generators.defaultHom_eq_homOfComm,
-    Algebra.Generators.homOfComm_cotangentSpace_map_eq (self R S) (self R T) (algebraMap S T) rfl]
-  have inj : Function.Injective ((Finsupp.mapRange.linearMap (Algebra.linearMap S T)).comp
-    (Finsupp.lmapDomain S S (algebraMap S T))) :=
-    (Finsupp.mapRange_injective _ (map_zero _) inj).comp (Finsupp.mapDomain_injective inj)
-  exact ((self R T).cotangentSpaceBasis.repr.symm.injective.comp inj).comp
-    (self R S).cotangentSpaceBasis.repr.injective
+lemma Generators.CotangentSpace.map_homOfComm_injective (f : ιS → ιT)
+    (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) (hf : Function.Injective f)
+    (inj : Function.Injective (algebraMap S T)) :
+    Function.Injective (Extension.CotangentSpace.map (GS.homOfComm GT f comm).toExtensionHom) := by
+  rw [Generators.homOfComm_cotangentSpace_map_eq]
+  exact (GT.cotangentSpaceBasis.repr.symm.injective.comp
+    ((Finsupp.mapRange_injective _ (map_zero _) inj).comp (Finsupp.mapDomain_injective hf))).comp
+    GS.cotangentSpaceBasis.repr.injective
+
+omit [IsScalarTower R S T] in
+lemma Extension.ker_cotangentComplex_eq_comap_of_injective {P : Extension R S} {P' : Extension R T}
+    (f : P.Hom P') (hf : Function.Injective (Extension.CotangentSpace.map f)) :
+    P.cotangentComplex.ker =
+      (P'.cotangentComplex.ker.restrictScalars S).comap (Extension.Cotangent.map f) := by
+  rw [← LinearMap.ker_restrictScalars, ← LinearMap.ker_comp,
+    ← Extension.CotangentSpace.map_comp_cotangentComplex, LinearMap.ker_comp,
+    LinearMap.ker_eq_bot_of_injective hf, Submodule.comap_bot]
 
 variable (R S T) in
 lemma ker_cotangentComplex_self_eq_comap (inj : Function.Injective (algebraMap S T)) :
     (Generators.self R S).toExtension.cotangentComplex.ker = Submodule.comap
       (Extension.Cotangent.map ((Algebra.Generators.self R S).defaultHom
         (Algebra.Generators.self R T)).toExtensionHom)
-          ((Generators.self R T).toExtension.cotangentComplex.ker.restrictScalars S) := by
-  have inj' := Algebra.Generators.defaultHom_cotangentSpace_map_injective_of_injective R S T inj
-  rw [← LinearMap.ker_restrictScalars, ← LinearMap.ker_comp,
-    ← Algebra.Extension.CotangentSpace.map_comp_cotangentComplex, LinearMap.ker_comp,
-    LinearMap.ker_eq_bot_of_injective inj', Submodule.comap_bot]
+          ((Generators.self R T).toExtension.cotangentComplex.ker.restrictScalars S) :=
+  Extension.ker_cotangentComplex_eq_comap_of_injective _
+    (Generators.CotangentSpace.map_homOfComm_injective (Generators.self R S) (Generators.self R T)
+      (algebraMap S T) rfl inj inj)
 
 lemma Extension.ker_eq_comap_rename_of_injective (f : S →ₐ[R] S') (inj : Function.Injective f) :
     (Generators.self R S).toExtension.ker = (Generators.self R S').toExtension.ker.comap
