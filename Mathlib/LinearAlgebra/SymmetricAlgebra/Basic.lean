@@ -179,7 +179,7 @@ theorem toTrivSqZeroExt_ι [Module Rᵐᵒᵖ M] [IsCentralScalar R M] (x : M) :
 
 As an implementation detail, we implement this using `TrivSqZeroExt` which has a suitable
 algebra structure. -/
-def ιInv : SymmetricAlgebra R M →ₗ[R] M := by
+@[no_expose] def ιInv : SymmetricAlgebra R M →ₗ[R] M := by
   letI : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   haveI : IsCentralScalar R M := ⟨fun r m ↦ rfl⟩
   exact TrivSqZeroExt.sndHom R M ∘ₗ toTrivSqZeroExt.toLinearMap
@@ -287,28 +287,28 @@ def congr (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra 
   .ofAlgHom (map e) (map e.symm) (by simp) (by simp)
 
 @[simp]
-theorem equivOfLinearEquiv_toAlgHom (e : M ≃ₗ[R] N) :
-    (equivOfLinearEquiv e).toAlgHom = map (e : M →ₗ[R] N) := rfl
+theorem congr_toAlgHom (e : M ≃ₗ[R] N) :
+    (congr e).toAlgHom = map (e : M →ₗ[R] N) := rfl
 
-theorem equivOfLinearEquiv_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) :
-    equivOfLinearEquiv e x = map e x := rfl
-
-@[simp]
-theorem equivOfLinearEquiv_ι (e : M ≃ₗ[R] N) (m : M) :
-    equivOfLinearEquiv e (ι R M m) = ι R N (e m) := map_ι _ m
+theorem congr_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) :
+    congr e x = map e x := rfl
 
 @[simp]
-theorem equivOfLinearEquiv_symm (e : M ≃ₗ[R] N) :
-    (equivOfLinearEquiv e).symm = equivOfLinearEquiv e.symm := rfl
+theorem congr_ι (e : M ≃ₗ[R] N) (m : M) :
+    congr e (ι R M m) = ι R N (e m) := map_ι _ m
 
 @[simp]
-theorem equivOfLinearEquiv_refl :
-    equivOfLinearEquiv (.refl R M) = .refl (A₁ := SymmetricAlgebra R M) :=
+theorem congr_symm (e : M ≃ₗ[R] N) :
+    (congr e).symm = congr e.symm := rfl
+
+@[simp]
+theorem congr_refl :
+    congr (.refl R M) = .refl (A₁ := SymmetricAlgebra R M) :=
   AlgEquiv.coe_toAlgHom_injective map_id
 
 @[simp]
-theorem equivOfLinearEquiv_trans (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
-    (equivOfLinearEquiv e).trans (equivOfLinearEquiv e') = equivOfLinearEquiv (e.trans e') :=
+theorem congr_trans (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
+    (congr e).trans (congr e') = congr (e.trans e') :=
   AlgEquiv.coe_toAlgHom_injective (map_comp_map _ _)
 
 end SymmetricAlgebra
