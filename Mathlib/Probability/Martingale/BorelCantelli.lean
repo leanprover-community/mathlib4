@@ -11,9 +11,6 @@ public import Mathlib.Probability.Martingale.OptionalStopping
 import Mathlib.Algebra.Order.Archimedean.IndicatorCard
 import Mathlib.Probability.Martingale.Convergence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Generalized Borel-Cantelli lemma
 

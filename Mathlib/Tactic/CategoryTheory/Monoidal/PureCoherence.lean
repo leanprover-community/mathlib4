@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Coherence tactic for monoidal categories
 

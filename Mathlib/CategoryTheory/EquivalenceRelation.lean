@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence relations
 
@@ -195,7 +192,7 @@ def TransitiveRelation.ofIsTrans {X : Type w} {φ : X → X → Prop} (hφ : IsT
   t := ↾(fun ⟨⟨⟨⟨x₁, _⟩, h⟩, ⟨⟨_, x₂'⟩, h'⟩⟩, h₁₂⟩ => by
     dsimp at h₁₂
     rw [← h₁₂] at h'
-    refine ⟨⟨x₁, x₂'⟩, hφ.trans _ _ _ h h'⟩)
+    exact ⟨⟨x₁, x₂'⟩, hφ.trans _ _ _ h h'⟩)
 
 /-- Standard equivalence relations on types are internal equivalence relations in the category of
 types. -/

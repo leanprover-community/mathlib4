@@ -12,9 +12,6 @@ public import Mathlib.Tactic.DepRewrite
 
 import Batteries.Logic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic operations on the integers
 

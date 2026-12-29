@@ -11,9 +11,6 @@ public import Mathlib.Topology.Order.LowerUpperTopology
 
 import Mathlib.Basic.Logic.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Upper and lower sets topologies
 

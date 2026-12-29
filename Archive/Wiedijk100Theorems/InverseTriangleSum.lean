@@ -11,9 +11,6 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity.Basic
 public import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sum of the Reciprocals of the Triangular Numbers
 
@@ -33,7 +30,7 @@ open Finset
 public theorem Theorems100.inverse_triangle_sum (n : ℕ) :
     ∑ k ∈ range n, (2 : ℚ) / (k * (k + 1)) = if n = 0 then 0 else 2 - (2 : ℚ) / n := by
   apply sum_range_induction _ _ rfl
-  rintro (_ | _)
+  rintro (- | -)
   · norm_num
   · simp [field]
     ring_nf

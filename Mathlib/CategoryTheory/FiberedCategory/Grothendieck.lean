@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Grothendieck
 public import Mathlib.CategoryTheory.FiberedCategory.HasFibers
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Grothendieck construction gives a fibered category
 

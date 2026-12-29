@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogon
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Topology.Algebra.Polynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chebyshev polynomials over the reals: Chebyshev–Gauss
 

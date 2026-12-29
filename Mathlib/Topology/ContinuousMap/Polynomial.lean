@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.ContinuousMap.Star
 public import Mathlib.Topology.UnitInterval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructions relating polynomial functions and continuous functions.
 
@@ -219,7 +216,7 @@ theorem polynomialFunctions.eq_adjoin_X (s : Set R) :
   · rw [map_add]
     exact add_mem hf hg
   · rw [pow_succ, ← mul_assoc, map_mul]
-    exact mul_mem hn (Algebra.subset_adjoin <| Set.mem_singleton _)
+    exact mul_mem hn (Algebra.subset_adjoin <| Set.mem_singleton_self _)
 
 theorem polynomialFunctions.le_equalizer {A : Type*} [Semiring A] [Algebra R A] (s : Set R)
     (φ ψ : C(s, R) →ₐ[R] A)

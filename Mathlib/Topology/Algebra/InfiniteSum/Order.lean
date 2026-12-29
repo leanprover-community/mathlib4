@@ -14,9 +14,6 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import Mathlib.Topology.Algebra.Order.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite sum or product in an order
 
@@ -461,8 +458,8 @@ theorem tsum_image_le_tsum_comp (f : ι → α) (g : ι' → ι) (s : Set ι') :
 theorem tsum_mono_subtype (f : ι → α) (h : s ⊆ t) : ∑' x : s, f x ≤ ∑' x : t, f x :=
   tsum_comp_le_tsum_of_injective (inclusion_injective h) (f ∘ (↑))
 
-@[simp] theorem tsum_top [Nonempty α] : ∑' _ : α, (⊤ : α) = ⊤ :=
-  let ⟨a⟩ := ‹Nonempty α›
+@[simp] theorem tsum_top [Nonempty ι] : ∑' _ : ι, (⊤ : α) = ⊤ :=
+  let ⟨a⟩ := ‹Nonempty ι›
   tsum_eq_top_of_eq_top ⟨a, rfl⟩
 
 theorem ne_top_of_tsum_ne_top (h : ∑' a, f a ≠ ⊤) (i : ι) : f i ≠ ⊤ :=

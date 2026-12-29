@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compactly supported bounded continuous functions
 
@@ -41,7 +38,7 @@ lemma mem_compactlySupported {f : X →ᵇ γ} :
 lemma exist_norm_eq [c : Nonempty X] {f : X →ᵇ γ} (h : f ∈ C_cb(X, γ)) : ∃ (x : X),
     ‖f x‖ = ‖f‖ := by
   by_cases hs : (tsupport f).Nonempty
-  · obtain ⟨x, _, hmax⟩ := mem_compactlySupported.mp h |>.exists_isMaxOn hs <|
+  · obtain ⟨x, -, hmax⟩ := mem_compactlySupported.mp h |>.exists_isMaxOn hs <|
       (map_continuous f).norm.continuousOn
     refine ⟨x, le_antisymm (norm_coe_le_norm f x) (norm_le (norm_nonneg _) |>.mpr fun y ↦ ?_)⟩
     by_cases hy : y ∈ tsupport f

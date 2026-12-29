@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Isomorphisms of topological algebras
 
@@ -108,7 +105,7 @@ theorem coe_apply (e : A ≃A[R] B) (a : A) : (e : A →A[R] B) a = e a := rfl
 theorem coe_coe (e : A ≃A[R] B) : ⇑(e : A →A[R] B) = e := rfl
 
 theorem toAlgEquiv_injective : Function.Injective (toAlgEquiv : (A ≃A[R] B) → A ≃ₐ[R] B) := by
-  rintro ⟨e, _, _⟩ ⟨e', _, _⟩ rfl
+  rintro ⟨e, -, -⟩ ⟨e', -, -⟩ rfl
   rfl
 
 @[ext]

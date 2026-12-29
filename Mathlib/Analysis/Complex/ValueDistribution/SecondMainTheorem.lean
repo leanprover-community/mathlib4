@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 
 import Mathlib.Topology.MetricSpace.Infsep
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Second Main Theorem of Value Distribution Theory
 

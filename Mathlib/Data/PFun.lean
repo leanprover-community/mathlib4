@@ -9,9 +9,6 @@ public import Batteries.Tactic.GeneralizeProofs
 public import Mathlib.Basic.Rel
 public import Mathlib.Data.Part
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial functions
 

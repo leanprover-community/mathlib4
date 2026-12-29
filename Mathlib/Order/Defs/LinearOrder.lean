@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.SplitIfs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orders
 
@@ -82,6 +79,8 @@ class LinearOrder (α : Type*) extends PartialOrder α, Min α, Max α, Ord α w
     compareOfLessAndEq_rfl
 
 attribute [to_dual existing] LinearOrder.toMax
+
+to_dual_for LinearOrder.le_total := self.le_total b a
 
 variable [LinearOrder α] {a b c : α}
 

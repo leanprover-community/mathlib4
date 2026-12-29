@@ -14,9 +14,6 @@ public import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Algebra.Algebra
 import Mathlib.Topology.Algebra.Star.Unitary
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology on matrix groups
 

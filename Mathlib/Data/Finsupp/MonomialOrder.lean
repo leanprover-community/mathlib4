@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Data.Finsupp.WellFounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Monomial orders
 
 ## Monomial orders

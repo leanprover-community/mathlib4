@@ -16,9 +16,6 @@ import Mathlib.CategoryTheory.Filtered.Connected
 import Mathlib.CategoryTheory.Limits.Bicones
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representably flat functors
 
@@ -165,10 +162,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 theorem flat_of_preservesFiniteLimits [HasFiniteLimits C] (F : C ⥤ D) [PreservesFiniteLimits F] :
     RepresentablyFlat F :=
-  ⟨fun X =>
-    haveI : HasFiniteLimits (StructuredArrow X F) := by
-      apply hasFiniteLimits_of_hasFiniteLimits_of_size.{v₁} (StructuredArrow X F)
-      exact fun _ _ _ => HasLimitsOfShape.mk
+  ⟨fun _ =>
     IsCofiltered.of_hasFiniteLimits _⟩
 
 theorem coflat_of_preservesFiniteColimits [HasFiniteColimits C] (F : C ⥤ D)

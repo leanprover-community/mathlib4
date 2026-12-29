@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.MatrixPolynomialAlgebra
 
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic polynomials and the Cayley-Hamilton theorem
 

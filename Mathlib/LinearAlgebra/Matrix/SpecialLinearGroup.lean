@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Special Linear group `SL(n, R)`
 
@@ -115,7 +112,7 @@ instance subsingleton_of_subsingleton [Subsingleton n] : Subsingleton (SpecialLi
   ext i j
   rcases isEmpty_or_nonempty n with hn | hn; · exfalso; exact IsEmpty.false i
   rw [det_eq_elem_of_subsingleton _ i] at hA hB
-  simp only [Subsingleton.elim j i, hA, hB]
+  simp [Subsingleton.elim j i, hA, hB]
 
 instance hasInv : Inv (SpecialLinearGroup n R) :=
   ⟨fun A => ⟨adjugate A, by rw [det_adjugate, A.prop, one_pow]⟩⟩
@@ -255,8 +252,8 @@ variable (n) (e : R ≃+* S) (g : S ≃+* T)
 
 /-- The equivalence between `SL n R` and `SL n S` given by `f : R ≃+* S`. -/
 def mapEquiv : SpecialLinearGroup n R ≃* SpecialLinearGroup n S where
-  toFun := map e
-  invFun := map e.symm
+  toFun := map e.toRingHom
+  invFun := map e.symm.toRingHom
   left_inv A := by ext; simp
   right_inv A := by ext; simp
   map_mul' := map_mul _
@@ -273,7 +270,7 @@ def mapEquiv : SpecialLinearGroup n R ≃* SpecialLinearGroup n S where
     .trans (mapEquiv n e) (mapEquiv n g) = mapEquiv n (e.trans g) := rfl
 
 @[simp] lemma toMonoidHom_mapEquiv :
-    (mapEquiv n e : SpecialLinearGroup n R →* SpecialLinearGroup n S) = map e := rfl
+    (mapEquiv n e : SpecialLinearGroup n R →* SpecialLinearGroup n S) = map e.toRingHom := rfl
 
 end Equiv
 
@@ -386,8 +383,8 @@ def center_equiv_rootsOfUnity' (i : n) :
     haveI : Nonempty n := ⟨i⟩
     rootsOfUnity.mkOfPowEq (↑ₘA i i) <| by
       obtain ⟨r, hr, hr'⟩ := mem_center_iff.mp A.property
-      replace hr' : A.val i i = r := by simp only [← hr', scalar_apply, diagonal_apply_eq]
-      simp only [hr', hr]
+      replace hr' : A.val i i = r := by simp [← hr']
+      simp [hr', hr]
   invFun a := ⟨⟨a • (1 : Matrix n n R), by aesop⟩,
     Subgroup.mem_center_iff.mpr fun _ ↦ Subtype.val_injective <|
       ((coe_mul ..).trans (by simp)).trans (coe_mul ..).symm⟩
@@ -668,7 +665,7 @@ lemma transvection_add {i j : ι} (hij : i ≠ j) (b₁ b₂ : F) :
 lemma transvection_mem_center_iff {i j : ι} (hij : i ≠ j) (b : F) :
     transvection hij b ∈ Subgroup.center (SpecialLinearGroup ι F) ↔ b = 0 := by
   refine ⟨fun h ↦ ?_, fun hb ↦ ?_⟩
-  · obtain ⟨r, _, hr⟩ := mem_center_iff.1 h
+  · obtain ⟨r, -, hr⟩ := mem_center_iff.1 h
     simpa [transvection_coe, hij] using congr($hr i j).symm
   · simp only [hb, mem_center_iff, scalar_apply, transvection_coe, single_zero,
       add_zero, diagonal_eq_one]

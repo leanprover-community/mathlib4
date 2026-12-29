@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.EngelSubalgebra
 public import Mathlib.Algebra.Module.LinearMap.Polynomial
 public import Mathlib.LinearAlgebra.Eigenspace.Zero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rank of a Lie algebra and regular elements
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Block Matrices from Rows and Columns
 
 This file provides the basic definitions of matrices composed from columns and rows.

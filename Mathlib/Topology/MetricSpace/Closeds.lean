@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.UniformSpace.Closeds
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closed subsets
 

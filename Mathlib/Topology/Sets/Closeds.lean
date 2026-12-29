@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.Sets.Opens
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closed sets
 

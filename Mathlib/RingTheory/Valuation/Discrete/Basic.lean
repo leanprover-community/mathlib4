@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete Valuations
 
@@ -265,7 +262,7 @@ section CommRing
 variable {R : Type*} [CommRing R] {v : Valuation R Γ} [hv : IsRankOneDiscrete v]
 
 theorem IsUniformizer.not_isUnit {π : v.integer} (hπ : IsUniformizer v π) : ¬ IsUnit π :=
-  fun h ↦ ne_of_gt hπ.val_lt_one (Integers.one_of_isUnit (integer.integers v) h).symm
+  fun h ↦ ne_of_gt hπ.val_lt_one (IsIntegers.one_of_isUnit (integer.isIntegers v) h).symm
 
 end CommRing
 
@@ -323,7 +320,7 @@ theorem IsUniformizer.of_associated {π₁ π₂ : K₀} (h1 : IsUniformizer v �
     (H : Associated π₁ π₂) : IsUniformizer v π₂ := by
   obtain ⟨u, hu⟩ := H
   have : v (u.val : K) = 1 :=
-    (Integers.isUnit_iff_valuation_eq_one <| integer.integers v).mp u.isUnit
+    (IsIntegers.isUnit_iff_valuation_eq_one <| integer.isIntegers v).mp u.isUnit
   rwa [IsUniformizer.iff, ← hu, Subring.coe_mul, map_mul, this, mul_one, ← IsUniformizer.iff]
 
 /-- If two elements of `K₀` are uniformizers, then they are associated. -/
@@ -332,7 +329,7 @@ theorem associated_of_isUniformizer {π₁ π₂ : K₀} (h1 : IsUniformizer v �
   have hval : v ((π₁ : K)⁻¹ * π₂) = 1 := by
     simp [IsUniformizer.iff.mp h1, IsUniformizer.iff.mp h2]
   set p : v.integer := ⟨(π₁.val : K)⁻¹ * π₂.val, (v.mem_integer_iff _).mpr (le_of_eq hval)⟩ with hp
-  use ((Integers.isUnit_iff_valuation_eq_one (x := p) <| integer.integers v).mpr hval).unit
+  use ((IsIntegers.isUnit_iff_valuation_eq_one (x := p) <| integer.isIntegers v).mpr hval).unit
   apply_fun ((↑) : K₀ → K) using Subtype.val_injective
   simp [hp, ← mul_assoc, mul_inv_cancel₀ h1.ne_zero]
 
@@ -365,7 +362,7 @@ theorem exists_pow_Uniformizer {r : K₀} (hr : r ≠ 0) (π : Uniformizer v) :
     rw [hn, zpow_natCast, pow_eq_zero_iff', not_and_or]
     exact Or.inl π.ne_zero
   have h_unit_a : IsUnit a :=
-    Integers.isUnit_of_one (integer.integers v) (isUnit_iff_ne_zero.mpr ha₀) hpow
+    IsIntegers.isUnit_of_one (integer.isIntegers v) (isUnit_iff_ne_zero.mpr ha₀) hpow
   use h_unit_a.unit
   rw [IsUnit.unit_spec, Subring.coe_pow, ha, ← mul_assoc, zpow_neg, hn, zpow_natCast,
     mul_inv_cancel₀ (pow_ne_zero _ π.ne_zero), one_mul]
@@ -384,7 +381,7 @@ theorem Uniformizer.is_generator (π : Uniformizer v) :
       have hn : Not (IsUnit x) := fun h ↦
         (maximalIdeal.isMaximal _).ne_top (eq_top_of_isUnit_mem _ hx h)
       replace hn : n ≠ 0 := fun h ↦ by
-        simp only [hu, h, pow_zero, one_mul, Units.isUnit, not_true] at hn
+        simp [hu, h] at hn
       simp [Ideal.mem_span_singleton, hu, dvd_pow_self _ hn]
 
 theorem IsUniformizer.is_generator {π : v.valuationSubring} (hπ : IsUniformizer v π) :
@@ -435,7 +432,7 @@ theorem ideal_isPrincipal [IsCyclic v.valueGroup]
     by_cases hn : n = 0
     · rw [← Subring.coe_mul, hn, pow_zero, one_mul, SetLike.coe_eq_coe] at hu
       refine (hP.ne_top (Ideal.eq_top_of_isUnit_mem P hx_mem ?_)).elim
-      simp only [hu, Units.isUnit]
+      simp [hu]
     · rw [← Subring.coe_mul, SetLike.coe_eq_coe] at hu
       rw [hu, Ideal.mul_unit_mem_iff_mem P u.isUnit,
         IsPrime.pow_mem_iff_mem hP _ (pos_iff_ne_zero.mpr hn),

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The layer cake formula / Cavalieri's principle / tail probability formula
 

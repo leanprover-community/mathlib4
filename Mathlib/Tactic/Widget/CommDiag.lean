@@ -11,9 +11,6 @@ public meta import ProofWidgets.Component.PenroseDiagram
 public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.CategoryTheory.Category.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Commutative diagram widgets
 

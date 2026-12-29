@@ -14,9 +14,6 @@ import Mathlib.AlgebraicTopology.SimplicialSet.PushoutProduct
 import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inner anodyne extensions and pushout-products, inner fibrations and pullbacks
 
@@ -90,7 +87,7 @@ lemma innerFibration_pullbackObjObjπ [Mono i] [InnerFibration p]
   rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃']
   suffices (MorphismProperty.monomorphisms _).rlp sq₁₃'.π from this _ inferInstance
   rw [rlp_monomorphisms]
-  rintro _ _ _ ⟨n⟩
+  rintro - - - ⟨n⟩
   rw [← internalHomAdjunction₂.hasLiftingProperty_iff
     (Subcomplex.unionProd.pushoutObjObj.{u} _ _),
     Subcomplex.unionProd.pushoutObjObj_ι]

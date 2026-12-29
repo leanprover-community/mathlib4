@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Degree, leading coefficient and leading term of polynomials with respect to a monomial order
 
 We consider a type `σ` of indeterminates and a commutative semiring `R`

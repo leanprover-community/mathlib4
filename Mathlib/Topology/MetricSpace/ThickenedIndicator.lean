@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.MetricSpace.Thickening
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Thickened indicators
 
@@ -261,7 +258,7 @@ theorem thickenedIndicator_tendsto_indicator_closure {δseq : ℕ → ℝ} (δse
   intro x
   rw [show indicator (closure E) (fun _ => (1 : ℝ≥0)) x =
         (indicator (closure E) (fun _ => (1 : ℝ≥0∞)) x).toNNReal
-      by refine congr($(comp_indicator_const 1 ENNReal.toNNReal toNNReal_zero) x).symm]
+      from congr($(comp_indicator_const 1 ENNReal.toNNReal toNNReal_zero) x).symm]
   refine Tendsto.comp (tendsto_toNNReal ?_) (key x)
   by_cases x_mem : x ∈ closure E <;> simp [x_mem]
 

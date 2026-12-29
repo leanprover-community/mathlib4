@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weierstrass function: a function that is continuous everywhere but differentiable nowhere
 
@@ -171,7 +168,6 @@ theorem weierstrass_remainder {a : ℝ} (ha : 0 < a) {b : ℕ} (hb : Odd b) {x :
     · rw [abs_of_nonneg (by simpa using (lt_seq hb0' _ _).le), seq]
       grw [Int.floor_le]
       apply le_of_eq
-      have : b ^ m ≠ (0 : ℝ) := by simp [hb0]
       field_simp
       ring
     · rw [le_add_iff_nonneg_right]

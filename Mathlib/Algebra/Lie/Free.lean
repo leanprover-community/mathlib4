@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 public import Mathlib.Algebra.Lie.UniversalEnveloping
 public import Mathlib.GroupTheory.GroupAction.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free Lie algebras
 
@@ -21,10 +18,10 @@ coefficients in `R` together with its universal property.
 
 ## Main definitions
 
-  * `FreeLieAlgebra`
-  * `FreeLieAlgebra.lift`
-  * `FreeLieAlgebra.of`
-  * `FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra`
+* `FreeLieAlgebra`
+* `FreeLieAlgebra.lift`
+* `FreeLieAlgebra.of`
+* `FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra`
 
 ## Implementation notes
 

@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.Perm.ClosureSwap
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois Groups of Morse Polynomials
 

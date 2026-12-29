@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Process.Filtration
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adapted and progressively measurable processes
 
@@ -310,7 +307,7 @@ protected theorem finsetProd' {γ} [CommMonoid β] [ContinuousMul β] {U : γ �
 protected theorem finsetProd {γ} [CommMonoid β] [ContinuousMul β] {U : γ → ι → Ω → β}
     {s : Finset γ} (h : ∀ c ∈ s, IsStronglyProgressive f (U c)) :
     IsStronglyProgressive f fun i a => ∏ c ∈ s, U c i a := by
-  convert IsStronglyProgressive.finsetProd' h using 1; ext (i a); simp only [Finset.prod_apply]
+  convert IsStronglyProgressive.finsetProd' h using 1; ext (i a); simp
 
 @[to_additive]
 protected theorem inv [Group β] [ContinuousInv β] (hu : IsStronglyProgressive f u) :

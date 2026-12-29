@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral Presentation of the Proximity Function
 

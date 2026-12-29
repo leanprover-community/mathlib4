@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Presentation of the simplex category by generators and relations.
 
 We introduce `SimplexCategoryGenRel` as the category presented by generating

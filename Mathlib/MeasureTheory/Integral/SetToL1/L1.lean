@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Integral.SetToL1.SimpleFunc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension of set functions to L¹
 
@@ -168,7 +165,7 @@ theorem setToL1_simpleFunc_indicatorConst (hT : DominatedFinMeasAdditive μ T C)
 
 theorem setToL1_indicatorConstLp (hT : DominatedFinMeasAdditive μ T C) {s : Set α}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : E) :
-    setToL1 hT (indicatorConstLp 1 hs hμs x) = T s x := by
+    setToL1 hT (indicatorConstLp 1 hs.nullMeasurableSet hμs x) = T s x := by
   rw [← Lp.simpleFunc.coe_indicatorConst hs hμs x]
   exact setToL1_simpleFunc_indicatorConst hT hs hμs.lt_top x
 

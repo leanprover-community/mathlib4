@@ -14,9 +14,6 @@ import Mathlib.GroupTheory.Perm.DomMulAct
 import Mathlib.GroupTheory.Perm.Support.NoncommProd
 import Mathlib.GroupTheory.Rank
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Centralizer of a permutation and cardinality of conjugacy classes in the symmetric groups
 
@@ -49,10 +46,10 @@ We compute this subgroup as follows.
   `g.cycleFactorsFinset` which is defined as an instance.
 * This action defines a group morphism `Equiv.Perm.OnCycleFactors.toPermHom g`
   from `Subgroup.centralizer {g}` to `Equiv.Perm g.cycleFactorsFinset`.
-* `Equiv.Perm.OnCycleFactors.range_toPermHom'` is the subgroup of
+* `Equiv.Perm.OnCycleFactors.rangeToPermHom'` is the subgroup of
   `Equiv.Perm g.cycleFactorsFinset` consisting of permutations that
   preserve the cardinality of the support.
-* `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_range_toPermHom'` shows that
+* `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_rangeToPermHom'` shows that
   the range of `Equiv.Perm.OnCycleFactors.toPermHom g`
   is the subgroup `Equiv.Perm.OnCycleFactors.toPermHom_range' g`
   of `Equiv.Perm g.cycleFactorsFinset`.
@@ -169,9 +166,9 @@ theorem coe_toPermHom (k : centralizer {g}) (c : g.cycleFactorsFinset) :
 /--
 The range of `Equiv.Perm.OnCycleFactors.toPermHom`.
 
-The equality is proved by `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_range_toPermHom'`.
+The equality is proved by `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_rangeToPermHom'`.
 -/
-def range_toPermHom' : Subgroup (Perm g.cycleFactorsFinset) where
+def rangeToPermHom' : Subgroup (Perm g.cycleFactorsFinset) where
   carrier := {τ | ∀ c, #(τ c).val.supportFinset = #c.val.supportFinset}
   one_mem' := by simp
   mul_mem' hσ hτ := by
@@ -185,10 +182,16 @@ def range_toPermHom' : Subgroup (Perm g.cycleFactorsFinset) where
     rw [← hσ _ (by simp)]
     simp
 
+@[deprecated (since := "2026-12-21")]
+alias range_toPermHom' := rangeToPermHom'
+
 variable {g} in
-theorem mem_range_toPermHom'_iff {τ : Perm g.cycleFactorsFinset} :
-    τ ∈ range_toPermHom' g ↔ ∀ c, #(τ c).val.supportFinset = #c.val.supportFinset :=
+theorem mem_rangeToPermHom'_iff {τ : Perm g.cycleFactorsFinset} :
+    τ ∈ rangeToPermHom' g ↔ ∀ c, #(τ c).val.supportFinset = #c.val.supportFinset :=
   Iff.rfl
+
+@[deprecated (since := "2026-12-21")]
+alias mem_range_toPermHom'_iff := mem_rangeToPermHom'_iff
 
 variable (k : centralizer {g})
 
@@ -249,7 +252,7 @@ theorem sameCycle {x : α} (hx : g.cycleOf x ∈ g.cycleFactorsFinset) :
     g.SameCycle (a ⟨g.cycleOf x, hx⟩) x :=
   (mem_supportFinset_cycleOf_iff.mp (a.mem_supportFinset_self ⟨g.cycleOf x, hx⟩)).1.symm
 
-variable (τ : range_toPermHom' g)
+variable (τ : rangeToPermHom' g)
 
 /-- The function that will provide a right inverse `toCentralizer` to `toPermHom` -/
 def ofPermHomFun (x : α) : α :=
@@ -340,7 +343,7 @@ theorem ofPermHomFun_commute_zpow_apply (x : α) (j : ℤ) :
       ← mul_apply, ← zpow_add]
     exact zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff.mpr hc
 
-theorem ofPermHomFun_mul (σ τ : range_toPermHom' g) (x) :
+theorem ofPermHomFun_mul (σ τ : rangeToPermHom' g) (x) :
     ofPermHomFun a (σ * τ) x = (ofPermHomFun a σ) (ofPermHomFun a τ x) := by
   rcases mem_fixedPoints_or_exists_zpow_eq a x with (hx | ⟨c, hc, m, hm⟩)
   · simp only [ofPermHomFun_apply_of_mem_fixedPoints a _ hx]
@@ -358,7 +361,7 @@ theorem ofPermHomFun_one (x : α) : (ofPermHomFun a 1) x = x := by
 /-- Given `a : g.Basis` and a permutation of `g.cycleFactorsFinset` that
   preserve the lengths of the cycles, a permutation of `α` that
   moves the `Basis` and commutes with `g` -/
-noncomputable def ofPermHom : range_toPermHom' g →* Perm α where
+noncomputable def ofPermHom : rangeToPermHom' g →* Perm α where
   toFun τ := {
     toFun := ofPermHomFun a τ
     invFun := ofPermHomFun a τ⁻¹
@@ -414,9 +417,9 @@ theorem ofPermHom_mem_centralizer :
 
 /-- Given `a : Equiv.Perm.Basis g`,
 we define a right inverse of `Equiv.Perm.OnCycleFactors.toPermHom`,
-on `range_toPermHom' g` -/
+on `rangeToPermHom' g` -/
 noncomputable def toCentralizer :
-    range_toPermHom' g →* centralizer {g} where
+    rangeToPermHom' g →* centralizer {g} where
   toFun τ := ⟨ofPermHom a τ, ofPermHom_mem_centralizer a τ⟩
   map_one' := by simp only [map_one, mk_eq_one]
   map_mul' σ τ := by simp only [map_mul, MulMemClass.mk_mul_mk]
@@ -468,10 +471,13 @@ theorem mem_range_toPermHom_iff' {τ} : τ ∈ (toPermHom g).range ↔
   simp only [Subtype.forall, Function.comp_apply]
 
 /-- Computes the range of `Equiv.Perm.toPermHom g` -/
-theorem range_toPermHom_eq_range_toPermHom' :
-    (toPermHom g).range = range_toPermHom' g := by
+theorem range_toPermHom_eq_rangeToPermHom' :
+    (toPermHom g).range = rangeToPermHom' g := by
   ext τ
-  rw [mem_range_toPermHom_iff, mem_range_toPermHom'_iff]
+  rw [mem_range_toPermHom_iff, mem_rangeToPermHom'_iff]
+
+@[deprecated (since := "2026-12-21")]
+alias range_toPermHom_eq_range_toPermHom' := range_toPermHom_eq_rangeToPermHom'
 
 theorem nat_card_range_toPermHom :
     Nat.card (toPermHom g).range =

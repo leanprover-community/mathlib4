@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strongly measurable and finitely strongly measurable functions
 

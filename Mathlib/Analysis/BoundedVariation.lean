@@ -12,9 +12,6 @@ public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Almost everywhere differentiability of functions with locally bounded variation
 
@@ -156,8 +153,12 @@ namespace BoundedVariationOn
 
 variable {X E M : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
   [PseudoEMetricSpace M]
-  [SecondCountableTopologyEither X M] [MeasurableSpace X] [BorelSpace X]
+  [SecondCountableTopologyEither X M] [MeasurableSpace X]
   [NormedAddCommGroup E] [SecondCountableTopologyEither X E]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace X]
 
 theorem stronglyMeasurable {f : X → M} (hf : BoundedVariationOn f univ) :
     StronglyMeasurable f :=
@@ -167,7 +168,9 @@ theorem measurable [MeasurableSpace M] [BorelSpace M] {f : X → M} (hf : Bounde
     Measurable f :=
   hf.stronglyMeasurable.measurable
 
-variable {μ : Measure X} {f : X → E}
+end OpensMeasurableSpace
+
+variable [BorelSpace X] {μ : Measure X} {f : X → E}
 
 theorem memLp_top (hf : BoundedVariationOn f univ) : MemLp f ∞ μ := by
   rcases isEmpty_or_nonempty X with hα | ⟨⟨x⟩⟩

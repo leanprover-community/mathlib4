@@ -9,9 +9,6 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 import Mathlib.Topology.UniformSpace.Separation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform approximation
 

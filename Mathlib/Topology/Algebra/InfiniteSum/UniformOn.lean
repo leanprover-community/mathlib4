@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.UniformConvergence
 
 import Mathlib.Order.Filter.AtTopBot.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite sum and products that converge uniformly
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.Topology.Separation.Hausdorff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous bundled maps
 
@@ -332,11 +329,11 @@ noncomputable def mkD (f : X → Y) (default : C(X, Y)) : C(X, Y) :=
 
 lemma mkD_of_continuous {f : X → Y} {g : C(X, Y)} (hf : Continuous f) :
     mkD f g = ⟨f, hf⟩ := by
-  simp only [mkD, hf, ↓reduceDIte]
+  simp [mkD, hf, ↓reduceDIte]
 
 lemma mkD_of_not_continuous {f : X → Y} {g : C(X, Y)} (hf : ¬ Continuous f) :
     mkD f g = g := by
-  simp only [mkD, hf, ↓reduceDIte]
+  simp [mkD, hf, ↓reduceDIte]
 
 lemma mkD_apply_of_continuous {f : X → Y} {g : C(X, Y)} {x : X} (hf : Continuous f) :
     mkD f g x = f x := by
@@ -390,7 +387,7 @@ theorem liftCover_coe {i : ι} (x : S i) : liftCover S φ hφ hS x = φ i x := b
 @[simp]
 theorem liftCover_restrict {i : ι} : (liftCover S φ hφ hS).restrict (S i) = φ i := by
   ext
-  simp only [restrict_apply, liftCover_coe]
+  simp
 
 variable (A : Set (Set X)) (F : ∀ s ∈ A, C(s, Y))
   (hF : ∀ (s) (hs : s ∈ A) (t) (ht : t ∈ A) (x : X) (hxi : x ∈ s) (hxj : x ∈ t),

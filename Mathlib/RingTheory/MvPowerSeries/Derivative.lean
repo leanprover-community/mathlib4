@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formal partial derivatives of multivariate power series
 
@@ -156,7 +153,7 @@ theorem pderiv_X_of_ne {i j : σ} (h : j ≠ i) : pderiv i (X j) = (0 : MvPowerS
 theorem pderiv_X [DecidableEq σ] (i j : σ) :
     pderiv i (X j) = Pi.single (M := fun _ => MvPowerSeries σ R) i 1 j := by
   by_cases h : i = j
-  · subst h; simp only [pderiv_X_self, Pi.single_eq_same]
+  · subst h; simp
   · grind [pderiv_X_of_ne]
 
 theorem trunc_pderiv [DecidableEq σ] {i : σ} (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :

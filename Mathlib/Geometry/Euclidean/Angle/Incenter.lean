@@ -12,9 +12,6 @@ public import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Geometry.Euclidean.Angle.Bisector
 import Mathlib.Geometry.Euclidean.Angle.Sphere
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Angles and incenters and excenters.
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Linear
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chain homotopies
 
@@ -233,9 +230,9 @@ def nullHomotopicMap (hom : ∀ i j, C.X i ⟶ D.X j) : C ⟶ D where
   f i := dNext i hom + prevD i hom
   comm' i j hij := by
     have eq1 : prevD i hom ≫ D.d i j = 0 := by
-      simp only [prevD, AddMonoidHom.mk'_apply, assoc, d_comp_d, comp_zero]
+      simp [prevD]
     have eq2 : C.d i j ≫ dNext j hom = 0 := by
-      simp only [dNext, AddMonoidHom.mk'_apply, d_comp_d_assoc, zero_comp]
+      simp [dNext]
     rw [dNext_eq hom hij, prevD_eq hom hij, Preadditive.comp_add, Preadditive.add_comp, eq1, eq2,
       add_zero, zero_add, assoc]
 
@@ -517,7 +514,7 @@ theorem mkInductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
     (mkInductiveAux₂ e zero comm_zero one comm_one succ i).2.1 ≫ (Q.xPrevIso h).hom =
       (P.xNextIso h).inv ≫ (mkInductiveAux₂ e zero comm_zero one comm_one succ j).1 := by
   subst j
-  rcases i with (_ | _ | i) <;> simp [mkInductiveAux₂]
+  rcases i with (- | - | i) <;> simp [mkInductiveAux₂]
 
 /--
 A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed chain complexes,
@@ -635,7 +632,7 @@ theorem mkCoinductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
     (P.xNextIso h).inv ≫ (mkCoinductiveAux₂ e zero comm_zero one comm_one succ i).2.1 =
       (mkCoinductiveAux₂ e zero comm_zero one comm_one succ j).1 ≫ (Q.xPrevIso h).hom := by
   subst j
-  rcases i with (_ | _ | i) <;> simp [mkCoinductiveAux₂]
+  rcases i with (- | - | i) <;> simp [mkCoinductiveAux₂]
 
 /--
 A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed cochain complexes,
@@ -867,7 +864,7 @@ noncomputable def Homotopy.toShortComplex (ho : Homotopy f g) (i : ι) :
   h₀_f := by
     split_ifs with h
     · dsimp
-      simp only [assoc, d_comp_d, comp_zero]
+      simp
     · dsimp
       rw [L.shape _ _ h, comp_zero]
   g_h₃ := by

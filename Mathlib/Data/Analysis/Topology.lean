@@ -9,9 +9,6 @@ public import Mathlib.Data.Analysis.Filter
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.LocallyFinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Computational realization of topological spaces (experimental)
 
@@ -49,7 +46,7 @@ variable {X : Type*} {β : Type*} {σ : Type*} {τ : Type*}
 instance : Inhabited (Ctop X (Set X)) :=
   ⟨{  f := id
       top := singleton
-      top_mem := mem_singleton
+      top_mem := mem_singleton_self
       inter := fun s t _ _ ↦ s ∩ t
       inter_mem := fun _s _t _a ↦ id
       inter_sub := fun _s _t _a _ha ↦ Subset.rfl }⟩

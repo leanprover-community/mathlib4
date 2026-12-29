@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems
 public import Mathlib.CategoryTheory.Presentable.Comma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Accessible functors satisfy the solution set condition
 
@@ -47,7 +44,7 @@ lemma SolutionSetCondition.of_isCardinalAccessible
   have : IsFiltered E := isFiltered_of_isCardinalFiltered _ κ
   have : Nonempty E := IsFiltered.nonempty
   let γ : E := Classical.arbitrary _
-  obtain ⟨_, ⟨i⟩, ⟨e⟩⟩ := h.le _ γ.left.property
+  obtain ⟨-, ⟨i⟩, ⟨e⟩⟩ := h.le _ γ.left.property
   exact ⟨i, _, StructuredArrow.w (e.inv ≫ γ.hom)⟩
 
 end CategoryTheory

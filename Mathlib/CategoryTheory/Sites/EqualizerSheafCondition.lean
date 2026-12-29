@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The equalizer diagram sheaf condition for a presieve
 

@@ -11,9 +11,6 @@ public import Mathlib.Topology.CompactOpen
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A measurable space structure on the type of continuous maps
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.JensenFormula
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Logarithmic Counting Function of Value Distribution Theory
 

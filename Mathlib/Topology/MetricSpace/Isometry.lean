@@ -9,9 +9,6 @@ public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Isometries
 
@@ -755,12 +752,12 @@ locally Lipschitz on `g '' s`. -/
 lemma Isometry.locallyLipschitzOn_image {X Y Z : Type*} [EMetricSpace X] [PseudoEMetricSpace Y]
     [PseudoEMetricSpace Z] {g : X → Y} {h : Y → Z} {s : Set X} (hg : Isometry g)
     (hL : LocallyLipschitzOn s (h ∘ g)) : LocallyLipschitzOn (g '' s) h := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨K, t, ht, hK⟩ := hL hx
   refine ⟨K, g '' t, ?_, ?_⟩
   · rw [← hg.isEmbedding.map_nhdsWithin_eq]
     exact Filter.image_mem_map ht
-  · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+  · rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩
     simpa [hg.edist_eq] using hK ha hb
 
 namespace IsometryClass

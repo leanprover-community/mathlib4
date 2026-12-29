@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Topology.Order.OrderClosed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local maxima from monotonicity and antitonicity
 

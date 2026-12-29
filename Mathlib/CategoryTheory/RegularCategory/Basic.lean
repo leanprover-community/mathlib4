@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.ExtremalEpi
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Sites.Coherent.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regular categories
 

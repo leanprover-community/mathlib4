@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pentagonal number theorem
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.Topology.Semicontinuity.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lower and Upper Semicontinuity
 
@@ -117,7 +114,7 @@ theorem LowerSemicontinuousOn.bddBelow_of_isCompact [Nonempty β] {s : Set X} (h
       simp only [h, Set.image_empty]
       exact bddBelow_empty
   | inr h =>
-      obtain ⟨a, _, has⟩ := LowerSemicontinuousOn.exists_isMinOn h hs hf
+      obtain ⟨a, -, has⟩ := LowerSemicontinuousOn.exists_isMinOn h hs hf
       exact has.bddBelow
 
 end

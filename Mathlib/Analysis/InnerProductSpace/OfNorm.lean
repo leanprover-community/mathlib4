@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Convex
 
 import Mathlib.Algebra.Module.LinearMap.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inner product space derived from a norm
 

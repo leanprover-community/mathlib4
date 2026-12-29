@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Geometry.Manifold.PoincareConjecture
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 open scoped Manifold ContDiff
 open Metric (sphere)
 

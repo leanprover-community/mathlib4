@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.Closure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semigroup ideals
 

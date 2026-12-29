@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Prod
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Order.SetNotation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relations as sets of pairs
 
@@ -181,6 +178,12 @@ lemma comp_assoc (R : SetRel α β) (S : SetRel β γ) (t : SetRel γ δ) :
 
 @[simp] lemma univ_comp (S : SetRel β γ) :
     (.univ : SetRel α β) ○ S = {(_b, c) : α × γ | c ∈ S.cod} := by grind
+
+lemma comp_union (R : SetRel α β) (S S' : SetRel β γ) : R ○ (S ∪ S') = (R ○ S) ∪ (R ○ S') := by
+  grind
+
+lemma union_comp (R R' : SetRel α β) (S : SetRel β γ) : (R ∪ R') ○ S = (R ○ S) ∪ (R' ○ S) := by
+  grind
 
 lemma comp_iUnion (R : SetRel α β) (S : ι → SetRel β γ) : R ○ ⋃ i, S i = ⋃ i, R ○ S i := by
   grind [Set.mem_iUnion]
@@ -396,7 +399,7 @@ protected lemma refl [R.IsRefl] (a : α) : a ~[R] a := refl_of (· ~[R] ·) a
 variable (R) in
 protected lemma rfl [R.IsRefl] : a ~[R] a := R.refl a
 
-lemma id_subset [R.IsRefl] : .id ⊆ R := by rintro ⟨_, _⟩ rfl; exact R.rfl
+lemma id_subset [R.IsRefl] : .id ⊆ R := by rintro ⟨-, -⟩ rfl; exact R.rfl
 
 lemma id_subset_iff : .id ⊆ R ↔ R.IsRefl where
   mp h := ⟨fun _ ↦ h rfl⟩

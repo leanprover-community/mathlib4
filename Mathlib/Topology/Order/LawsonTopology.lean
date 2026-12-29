@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Order.ScottTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lawson topology
 

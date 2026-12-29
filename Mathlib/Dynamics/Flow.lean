@@ -13,9 +13,6 @@ public import Mathlib.Topology.ContinuousOn
 
 import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Flows and invariant sets
 

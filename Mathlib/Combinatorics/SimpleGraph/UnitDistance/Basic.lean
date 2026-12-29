@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import Mathlib.Topology.MetricSpace.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unit-distance graph embeddings
 

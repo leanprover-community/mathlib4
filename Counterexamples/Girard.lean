@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Data.Set.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Girard's paradox
 

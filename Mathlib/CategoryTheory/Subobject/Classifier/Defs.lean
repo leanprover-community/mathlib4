@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Subobject.Presheaf
 
 import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subobject Classifier
 
@@ -264,24 +261,27 @@ section RepresentableBy
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] (𝒞 : Classifier C)
 
 /-- The subobject of `𝒞.Ω` corresponding to the `truth` morphism. -/
-abbrev truth_as_subobject : Subobject 𝒞.Ω :=
+abbrev truthAsSubobject : Subobject 𝒞.Ω :=
   Subobject.mk 𝒞.truth
+
+@[deprecated (since := "2026-12-21")]
+alias truth_as_subobject := truthAsSubobject
 
 lemma surjective_χ {X : C} (φ : X ⟶ 𝒞.Ω) :
     ∃ (Z : C) (i : Z ⟶ X) (_ : Mono i), φ = 𝒞.χ i :=
   ⟨Limits.pullback φ 𝒞.truth, pullback.fst _ _, inferInstance, 𝒞.uniq _ (by
-    convert IsPullback.of_hasPullback φ 𝒞.truth)⟩
+    exact IsPullback.of_hasPullback φ 𝒞.truth)⟩
 
 @[simp]
 lemma pullback_χ_obj_mk_truth {Z X : C} (i : Z ⟶ X) [Mono i] :
-    (Subobject.pullback (𝒞.χ i)).obj 𝒞.truth_as_subobject = .mk i :=
+    (Subobject.pullback (𝒞.χ i)).obj 𝒞.truthAsSubobject = .mk i :=
   Subobject.pullback_obj_mk (𝒞.isPullback i).flip
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma χ_pullback_obj_mk_truth_arrow {X : C} (φ : X ⟶ 𝒞.Ω) :
-    𝒞.χ ((Subobject.pullback φ).obj 𝒞.truth_as_subobject).arrow = φ := by
-  obtain ⟨Z, i, _, rfl⟩ := 𝒞.surjective_χ φ
+    𝒞.χ ((Subobject.pullback φ).obj 𝒞.truthAsSubobject).arrow = φ := by
+  obtain ⟨Z, i, -, rfl⟩ := 𝒞.surjective_χ φ
   refine (𝒞.uniq _ (?_ : IsPullback _ (𝒞.χ₀ _) _ _)).symm
   refine (IsPullback.of_hasPullback 𝒞.truth (𝒞.χ i)).flip.of_iso
     (underlyingIso _).symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
@@ -295,7 +295,7 @@ set_option backward.isDefEq.respectTransparency false in
 noncomputable def representableBy :
     (Subobject.presheaf C).RepresentableBy 𝒞.Ω where
   homEquiv := {
-    toFun φ := (Subobject.pullback φ).obj 𝒞.truth_as_subobject
+    toFun φ := (Subobject.pullback φ).obj 𝒞.truthAsSubobject
     invFun x := 𝒞.χ x.arrow
     left_inv φ := by simp
     right_inv x := by simp

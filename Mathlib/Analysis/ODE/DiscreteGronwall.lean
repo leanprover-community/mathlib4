@@ -14,9 +14,6 @@ import Mathlib.Analysis.Complex.Order
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.Positivity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete Grönwall inequality
 

@@ -10,9 +10,6 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of metric spaces, and instances.
 -/
@@ -132,6 +129,14 @@ instance : MetricSpace (Nonneg M) where
   eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.1 h
 
 end Nonneg
+
+namespace Pos
+variable {M : Type*} [Zero M] [LT M] [MetricSpace M]
+
+instance : MetricSpace (Pos M) where
+  eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.mp h
+
+end Pos
 
 section NNReal
 

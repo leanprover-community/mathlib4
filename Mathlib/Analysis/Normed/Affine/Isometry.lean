@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.Algebra.AffineSubspace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine isometries
 
@@ -81,7 +78,7 @@ theorem coe_toAffineMap : ⇑f.toAffineMap = f := by
   rfl
 
 theorem toAffineMap_injective : Injective (toAffineMap : (P →ᵃⁱ[𝕜] P₂) → P →ᵃ[𝕜] P₂) := by
-  rintro ⟨f, _⟩ ⟨g, _⟩ rfl
+  rintro ⟨f, -⟩ ⟨g, -⟩ rfl
   rfl
 
 theorem coeFn_injective : @Injective (P →ᵃⁱ[𝕜] P₂) (P → P₂) (↑) :=

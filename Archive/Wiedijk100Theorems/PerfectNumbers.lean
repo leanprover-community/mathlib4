@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.NumberTheory.LucasLehmer
 public import Mathlib.Tactic.NormNum.Prime
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Perfect Numbers
 

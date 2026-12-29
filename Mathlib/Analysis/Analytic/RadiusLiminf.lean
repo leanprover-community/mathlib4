@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representation of `FormalMultilinearSeries.radius` as a `liminf`
 

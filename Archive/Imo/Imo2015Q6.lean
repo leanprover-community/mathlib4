@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Group.Int.Sum
 public import Mathlib.Algebra.Order.Ring.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2015 Q6
 
@@ -74,7 +71,7 @@ section Pool
 
 lemma exists_add_eq_of_mem_pool {z : ℤ} (hz : z ∈ pool a t) : ∃ u < t, u + a u = t + z := by
   induction t generalizing z with
-  | zero => simp only [pool, notMem_empty] at hz
+  | zero => simp [pool] at hz
   | succ t ih =>
     simp_rw [pool, mem_map, Equiv.coe_toEmbedding, Equiv.subRight_apply] at hz
     obtain ⟨y, my, ey⟩ := hz

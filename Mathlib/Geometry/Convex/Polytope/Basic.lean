@@ -7,10 +7,6 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 public import Mathlib.Geometry.Convex.Hull
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Convex polytopes
@@ -104,7 +100,7 @@ theorem exists_finite_convexHull (hP : IsPolytope R P) :
   exact ⟨t, by simp [h]⟩
 
 lemma isConvexSet (hP : IsPolytope R P) : IsConvexSet R P := by
-  obtain ⟨_, rfl⟩ := hP.exists_finset_convexHull
+  obtain ⟨-, rfl⟩ := hP.exists_finset_convexHull
   exact .convexHull
 
 @[simp] protected lemma empty : IsPolytope R (∅ : Set X) := by
@@ -139,7 +135,7 @@ lemma convexHull_iUnion_of_finite {ι : Type*} [Finite ι] (P : ι → Set X)
     (h : ∀ i, IsPolytope R (P i)) : IsPolytope R (convexHull R (⋃ i, P i)) := by
   rw [← Set.sUnion_range]
   apply convexHull_sUnion_of_finite (Set.finite_range P)
-  rintro _ ⟨i, rfl⟩
+  rintro - ⟨i, rfl⟩
   exact h i
 
 variable [ConvexSpace R Y] {f : X → Y}

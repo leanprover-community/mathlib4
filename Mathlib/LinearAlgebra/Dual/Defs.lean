@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Span.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dual vector spaces
 
@@ -480,7 +477,7 @@ theorem ker_dualMap_eq_dualAnnihilator_range :
 
 theorem range_dualMap_le_dualAnnihilator_ker :
     LinearMap.range f.dualMap ≤ (ker f).dualAnnihilator := by
-  rintro _ ⟨ψ, rfl⟩
+  rintro - ⟨ψ, rfl⟩
   simp +contextual
 
 end LinearMap

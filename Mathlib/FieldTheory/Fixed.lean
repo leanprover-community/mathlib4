@@ -14,9 +14,6 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 import Mathlib.FieldTheory.Finiteness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fixed field under a group action.
 
@@ -195,7 +192,7 @@ theorem eval₂ :
     Polynomial.eval₂ (Subring.subtype (FixedPoints.subfield G F).toSubring) x (minpoly G F x) =
       0 := by
   rw [← prodXSubSMul.eval G F x, Polynomial.eval₂_eq_eval_map]
-  simp only [minpoly, Polynomial.map_toSubring]
+  simp [minpoly]
 
 theorem eval₂' :
     Polynomial.eval₂ (Subfield.subtype <| FixedPoints.subfield G F) x (minpoly G F x) = 0 :=
@@ -218,9 +215,9 @@ theorem of_eval₂ (f : Polynomial (FixedPoints.subfield G F))
       QuotientGroup.induction_on y fun g => ?_
   rw [Polynomial.dvd_iff_isRoot, Polynomial.IsRoot.def, MulAction.ofQuotientStabilizer_mk,
     Polynomial.eval_smul',
-    ← IsInvariantSubring.coe_subtypeHom' G (FixedPoints.subfield G F).toSubring,
+    ← IsInvariantSubring.toRingHom_subtypeHom G (FixedPoints.subfield G F).toSubring,
     ← MulSemiringActionHom.coe_polynomial, ← map_smul, smul_polynomial,
-    MulSemiringActionHom.coe_polynomial, IsInvariantSubring.coe_subtypeHom',
+    MulSemiringActionHom.coe_polynomial, IsInvariantSubring.toRingHom_subtypeHom,
     Polynomial.eval_map, Subfield.toSubring_subtype_eq_subtype, hf, smul_zero]
 
 -- Why is this so slow?

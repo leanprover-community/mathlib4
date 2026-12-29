@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.PowerSeries.CoeffMulMem
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weierstrass preparation theorem for power series over a complete local ring
 
@@ -462,7 +459,7 @@ noncomputable def _root_.Polynomial.IsDistinguishedAt.algEquivQuotient :
     (A[X] ⧸ Ideal.span {g}) ≃ₐ[A] A⟦X⟧ ⧸ Ideal.span {(g : A⟦X⟧)} where
   __ := Ideal.quotientMapₐ _ (Polynomial.coeToPowerSeries.algHom A) fun a ha ↦ by
     obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 ha
-    simp only [Ideal.mem_comap, RingHom.coe_coe, Polynomial.coeToPowerSeries.algHom_apply,
+    simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, Polynomial.coeToPowerSeries.algHom_apply,
       Algebra.algebraMap_self, map_id, id_eq, Ideal.mem_span_singleton']
     exact ⟨b, by simp [← hb]⟩
   invFun := Ideal.Quotient.mk _ ∘ H.isWeierstrassDivisorAt'.mod'

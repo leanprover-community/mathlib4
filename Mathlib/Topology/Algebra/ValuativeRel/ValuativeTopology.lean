@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The topology on a ring induced by a valuation
 
@@ -271,7 +268,7 @@ the restricted valuative relation together with the topology induced by `R → K
 topology of `R` is the topology of its valuative relation. -/
 theorem of_integers {K R : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsValuativeTopology K] [CommRing R] [ValuativeRel R] [Algebra R K] [ValuativeExtension R K]
-    [TopologicalSpace R] (hR : (valuation K).Integers R)
+    [TopologicalSpace R] (hR : (valuation K).IsIntegers R)
     (hi : Topology.IsInducing (algebraMap R K)) : IsValuativeTopology R := by
   have := hi.isTopologicalAddGroup (algebraMap R K)
   set v := (valuation K).comap (algebraMap R K) with hv

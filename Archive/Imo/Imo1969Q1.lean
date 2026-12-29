@@ -10,9 +10,6 @@ public import Mathlib.Data.Int.NatPrime
 public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Tactic.Linarith
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 1969 Q1
 

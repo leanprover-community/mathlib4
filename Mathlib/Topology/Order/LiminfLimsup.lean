@@ -11,9 +11,6 @@ public import Mathlib.Topology.Order.Monotone
 import Mathlib.Data.Fintype.Order
 import Mathlib.Topology.Order.MonotoneConvergence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about liminf and limsup in an order topology.
 
@@ -437,7 +434,7 @@ theorem Antitone.map_limsSup_of_continuousAt {F : Filter R} [NeBot F] {f : R →
         intro x hx
         by_contra!
         have : (Set.Ioo c F.limsSup).Nonempty := ⟨x, ⟨hx, this⟩⟩
-        simp only [hc, Set.not_nonempty_empty] at this
+        simp [hc] at this
       apply liminf_le_of_frequently_le _ (bdd_above.isBoundedUnder f_decr)
       exact B.mono fun x hx ↦ f_decr hx
     by_contra! H

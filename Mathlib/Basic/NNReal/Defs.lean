@@ -15,9 +15,6 @@ public import Mathlib.Order.Interval.Set.OrdConnected
 
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nonnegative real numbers
 

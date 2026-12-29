@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.ObjectProperty.Subobject
 import Mathlib.Algebra.Homology.ShortComplex.Pullback
 import Mathlib.CategoryTheory.Abelian.Subobject
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orthogonals are closed under extensions, and Dickson's theorem
 

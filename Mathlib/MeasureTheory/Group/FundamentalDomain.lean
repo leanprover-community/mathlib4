@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fundamental domain of a group action
 
@@ -442,7 +439,7 @@ theorem exists_ne_one_smul_eq (hs : IsFundamentalDomain G s μ) (htm : NullMeasu
   dsimp [Function.onFun]
   refine (Disjoint.inf_left _ ?_).inf_right _
   rw [Set.disjoint_left]
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
   refine ht x hx y hy (g₂⁻¹ * g₁) (mt inv_mul_eq_one.1 hne.symm) ?_
   rw [mul_smul, ← hxy, inv_smul_smul]
 
@@ -545,7 +542,7 @@ theorem fundamentalInterior_smul [Group H] [MulAction H α] [SMulCommClass H G �
 theorem pairwise_disjoint_fundamentalInterior :
     Pairwise (Disjoint on fun g : G => g • fundamentalInterior G s) := by
   refine fun a b hab => disjoint_left.2 ?_
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
   rw [mem_fundamentalInterior] at hx hy
   refine hx.2 (a⁻¹ * b) ?_ ?_
   · rwa [Ne, inv_mul_eq_iff_eq_mul, mul_one, eq_comm]
@@ -646,7 +643,7 @@ end FundamentalDomainMeasure
 We define `HasFundamentalDomain` in order to be able to define the `covolume` of a quotient of `α`
 by a group `G`, which under reasonable conditions does not depend on the choice of fundamental
 domain. Even though any "sensible" action should have a fundamental domain, this is a rather
-delicate question which was recently addressed by Misha Kapovich: https://arxiv.org/abs/2301.05325
+delicate question which was recently addressed by Misha Kapovich: {url}`https://arxiv.org/abs/2301.05325`
 
 TODO: Formalize the existence of a Dirichlet domain as in Kapovich's paper.
 -/
@@ -782,7 +779,6 @@ theorem IsFundamentalDomain.measurePreserving_quotient_mk
     MeasurePreserving π (ν.restrict 𝓕) μ where
   measurable := measurable_quotient_mk' (s := α_mod_G)
   map_eq := by
-    have : HasFundamentalDomain G α ν := ⟨𝓕, h𝓕⟩
     rw [h𝓕.projection_respects_measure (μ := μ)]
 
 variable [SMulInvariantMeasure G α ν] [Countable G] [MeasurableConstSMul G α]
@@ -843,7 +839,7 @@ lemma QuotientMeasureEqMeasurePreimage.sigmaFiniteQuotient
     rw [fund_dom_s.measure_eq_tsum (A n)]
     exact measure_iUnion_le _
   · rw [← image_iUnion, hA']
-    refine image_univ_of_surjective (by convert! Quotient.mk'_surjective)
+    exact image_univ_of_surjective (by convert! Quotient.mk'_surjective)
 
 /-- A measure `μ` on `α ⧸ G` satisfying `QuotientMeasureEqMeasurePreimage` and having finite
 covolume is a finite measure. -/

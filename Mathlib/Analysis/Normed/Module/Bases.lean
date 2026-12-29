@@ -15,9 +15,6 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.NormNum.GCD
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schauder Bases and Generalized Bases
 
@@ -184,12 +181,12 @@ theorem tendsto_proj (x : X) : Tendsto (fun A ↦ b.proj A x) L.filter (𝓝 x) 
 theorem range_proj_eq_span (A : Finset β) :
     (b.proj A).toLinearMap.range = Submodule.span 𝕜 (b '' A) := by
   apply le_antisymm
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     rw [ContinuousLinearMap.coe_coe, proj_apply]
     exact Submodule.sum_mem _ fun i hi ↦
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, hi, rfl⟩)
   · rw [Submodule.span_le]
-    rintro _ ⟨i, hi, rfl⟩
+    rintro - ⟨i, hi, rfl⟩
     use b i
     rw [ContinuousLinearMap.coe_coe, proj_apply_basis_mem, ite_eq_left (Finset.mem_coe.mp hi)]
 
@@ -262,7 +259,7 @@ theorem bddAbove_range_nnNorm_proj [CompleteSpace X] :
   obtain ⟨C, hC⟩ := b.exists_norm_proj_le
   have hCpos : 0 ≤ C := by simpa [GeneralSchauderBasis.proj_empty] using hC ∅
   refine ⟨C.toNNReal, ?_⟩
-  rintro _ ⟨A, rfl⟩
+  rintro - ⟨A, rfl⟩
   rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnNorm]
   exact hC A
 
@@ -364,7 +361,7 @@ theorem bddAbove_range_nnNorm_proj [CompleteSpace X] :
   obtain ⟨C, hC⟩ := b.exists_norm_proj_le
   have hCpos : 0 ≤ C := by simpa [proj_zero] using hC 0
   refine ⟨C.toNNReal, ?_⟩
-  rintro _ ⟨n, rfl⟩
+  rintro - ⟨n, rfl⟩
   rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnNorm]
   exact hC n
 
@@ -432,10 +429,10 @@ lemma finrank_range_succSub_eq_one {P : ℕ → X →L[𝕜] X}
   let V := (P n).toLinearMap.range
   let W := (P (n + 1)).toLinearMap.range
   have hV : V ≤ W := by
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     exact ⟨P n y, by simp [ContinuousLinearMap.coe_coe, hcomp]⟩
   have hUW : U ≤ W := by
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     exact Submodule.sub_mem W ⟨y, rfl⟩ (hV ⟨y, rfl⟩)
   have hW : W = U ⊔ V := by
     apply le_antisymm
@@ -523,7 +520,7 @@ def basis : SchauderBasis 𝕜 X :=
     coord := fun n ↦ LinearMap.mkContinuous
       { toFun := coeff n
         map_add' := fun x y ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
-          simp only [add_smul, ← hcoeff, map_add]
+          simp [add_smul, ← hcoeff]
         map_smul' := fun c x ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
           dsimp only [RingHom.id_apply]
           rw [smul_eq_mul, ← smul_smul, ← hcoeff, ← hcoeff, map_smul] }

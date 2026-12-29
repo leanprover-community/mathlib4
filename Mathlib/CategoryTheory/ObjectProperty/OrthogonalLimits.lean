@@ -8,12 +8,6 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
 
-import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
-import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orthogonals are closed under (co)limits, quotients and subobjects
 

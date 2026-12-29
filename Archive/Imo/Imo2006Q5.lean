@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2006 Q5
 
@@ -78,7 +75,7 @@ theorem Polynomial.isPeriodicPt_eval_two {P : Polynomial ℤ} {t : ℤ}
   have Hdvd : C.Chain (· ∣ ·) := by
     rw [Cycle.chain_map, periodicOrbit_chain' _ ht]
     intro n
-    convert! sub_dvd_eval_sub ((fun x => P.eval x)^[n + 1] t) ((fun x => P.eval x)^[n] t) P
+    exact sub_dvd_eval_sub ((fun x => P.eval x)^[n + 1] t) ((fun x => P.eval x)^[n] t) P
   -- Any two entries in C have the same absolute value.
   have Habs :
     ∀ m n : ℕ,
@@ -105,7 +102,7 @@ theorem Polynomial.isPeriodicPt_eval_two {P : Polynomial ℤ} {t : ℤ}
         rw [← H, sub_add_sub_cancel']
     -- This implies that the sign of P(t) - t is the same as the sign of P^k(t) - t, which is 0.
     -- Hence P(t) = t and P(P(t)) = P(t).
-    rcases ht with ⟨_ | k, hk, hk'⟩
+    rcases ht with ⟨- | k, hk, hk'⟩
     · exact (irrefl 0 hk).elim
     · have H := IH k
       rw [hk'.isFixedPt.eq, sub_self, Int.sign_zero, eq_comm, Int.sign_eq_zero_iff_zero,
@@ -118,7 +115,7 @@ theorem Polynomial.isPeriodicPt_eval_two {P : Polynomial ℤ} {t : ℤ}
     -- They must have opposite sign, so that P^{k + 1}(t) - P^k(t) = P^{k + 2}(t) - P^{k + 1}(t).
     rcases Int.natAbs_eq_natAbs_iff.1 (Habs n n.succ) with hn' | hn'
     · apply (hn _).elim
-      convert! hn'
+      exact hn'
     -- We deduce P^{k + 2}(t) = P^k(t) and hence P(P(t)) = t.
     · rw [neg_sub, sub_right_inj] at hn'
       simp only [Function.iterate_succ_apply'] at hn'

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The functions `x ↦ x * log x` and `x ↦ - x * log x`
 
@@ -94,7 +91,7 @@ private lemma tendsto_deriv_mul_log_nhdsWithin_zero :
     intro x hx
     rw [Set.mem_Ioi] at hx
     exact deriv_mul_log hx.ne'
-  simp only [tendsto_congr' this, tendsto_atBot_add_const_right, tendsto_log_nhdsGT_zero]
+  simp [tendsto_congr' this, tendsto_atBot_add_const_right, tendsto_log_nhdsGT_zero]
 
 open Filter in
 lemma tendsto_deriv_mul_log_atTop :

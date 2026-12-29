@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.SharplyLT.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about sharply smaller regular cardinals
 

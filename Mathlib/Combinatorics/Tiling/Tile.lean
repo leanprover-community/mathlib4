@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Set.Finite
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.Coset.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tiles for tilings
 
@@ -181,7 +178,7 @@ lemma ext_iff_of_preimage {pt₁ pt₂ : PlacedTile ps} :
       (Quotient.mk _) ⁻¹' {pt₁.groupElts} = (Quotient.mk _) ⁻¹' {pt₂.groupElts} := by
   refine ⟨fun h ↦ ?_, fun ⟨hi, hq⟩ ↦ ?_⟩
   · subst h
-    simp only [and_self]
+    simp
   · rcases pt₁ with ⟨i₁, g₁⟩
     rcases pt₂ with ⟨i₂, g₂⟩
     dsimp only at hi

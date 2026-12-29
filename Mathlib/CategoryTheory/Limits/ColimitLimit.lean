@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.CategoryTheory.ConcreteCategory.Elementwise
 import Mathlib.CategoryTheory.Limits.Types.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The morphism comparing a colimit of limits with the corresponding limit of colimits.
 

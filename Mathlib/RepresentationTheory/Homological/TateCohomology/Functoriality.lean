@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functoriality of Tate cohomology
 

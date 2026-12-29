@@ -11,9 +11,6 @@ public import Mathlib.Order.UpperLower.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Young diagrams
 
@@ -32,12 +29,12 @@ to say that `(i, j)` (in matrix coordinates) is in the Young diagram `μ`.
 
 ## Main definitions
 
-- `YoungDiagram` : Young diagrams
-- `YoungDiagram.card` : the number of cells in a Young diagram (its _cardinality_)
-- `YoungDiagram.instDistribLatticeYoungDiagram` : a distributive lattice instance for Young diagrams
+* `YoungDiagram` : Young diagrams
+* `YoungDiagram.card` : the number of cells in a Young diagram (its _cardinality_)
+* `YoungDiagram.instDistribLatticeYoungDiagram` : a distributive lattice instance for Young diagrams
   ordered by containment, with `(⊥ : YoungDiagram)` the empty diagram.
-- `YoungDiagram.row` and `YoungDiagram.rowLen`: rows of a Young diagram and their lengths
-- `YoungDiagram.col` and `YoungDiagram.colLen`: columns of a Young diagram and their lengths
+* `YoungDiagram.row` and `YoungDiagram.rowLen`: rows of a Young diagram and their lengths
+* `YoungDiagram.col` and `YoungDiagram.colLen`: columns of a Young diagram and their lengths
 
 ## Notation
 
@@ -154,10 +151,10 @@ instance : OrderBot YoungDiagram where
       isLowerSet := by
         intro a b _ h
         simp only [Finset.coe_empty, Set.mem_empty_iff_false]
-        simp only [Finset.coe_empty, Set.mem_empty_iff_false] at h }
+        simp at h }
   bot_le _ _ := by
     intro y
-    simp only [mem_mk, Finset.notMem_empty] at y
+    simp at y
 
 @[simp]
 theorem cells_bot : (⊥ : YoungDiagram).cells = ∅ :=
@@ -371,11 +368,11 @@ def rowLens (μ : YoungDiagram) : List ℕ :=
 
 @[simp]
 theorem get_rowLens {μ : YoungDiagram} {i : Nat} {h : i < μ.rowLens.length} :
-    μ.rowLens[i] = μ.rowLen i := by simp only [rowLens, List.getElem_range, List.getElem_map]
+    μ.rowLens[i] = μ.rowLen i := by simp [rowLens]
 
 @[simp]
 theorem length_rowLens {μ : YoungDiagram} : μ.rowLens.length = μ.colLen 0 := by
-  simp only [rowLens, List.length_map, List.length_range]
+  simp [rowLens]
 
 theorem rowLens_sorted (μ : YoungDiagram) : μ.rowLens.SortedGE :=
   (List.pairwise_le_range.map _ μ.rowLen_anti).sortedGE
@@ -424,7 +421,7 @@ protected theorem mem_cellsOfRowLens {w : List ℕ} {c : ℕ × ℕ} :
     c ∈ YoungDiagram.cellsOfRowLens w ↔ ∃ h : c.fst < w.length, c.snd < w[c.fst] := by
   induction w generalizing c <;> rw [YoungDiagram.cellsOfRowLens]
   · simp
-  · rcases c with ⟨⟨_, _⟩, _⟩ <;> simp_all
+  · rcases c with ⟨⟨-, -⟩, -⟩ <;> simp_all
 
 /-- Young diagram from a sorted list -/
 def ofRowLens (w : List ℕ) (hw : w.SortedGE) : YoungDiagram where

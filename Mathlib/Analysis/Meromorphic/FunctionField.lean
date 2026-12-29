@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Meromorphic.Order
 public import Mathlib.Order.Filter.Germ.Algebra
 public import Mathlib.Topology.Perfect
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Function Field of Meromorphic Functions on a Preconnected Set
 

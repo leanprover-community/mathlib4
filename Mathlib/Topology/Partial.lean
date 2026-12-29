@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Filter.Partial
 public import Mathlib.Topology.Neighborhoods
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial functions and topological spaces
 

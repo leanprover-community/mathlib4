@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Comma.CardinalArrow
 public import Mathlib.CategoryTheory.Filtered.FinallySmall
 public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # κ-filtered category
 
 If `κ` is a regular cardinal, we introduce the notion of `κ`-filtered
@@ -226,7 +223,7 @@ instance isCardinalFiltered_under
               ext
               have := c.w f
               dsimp at this ⊢
-              simp only [reassoc_of% this, Category.comp_id] } }⟩
+              simp [reassoc_of% this] } }⟩
 
 instance isCardinalFiltered_prod (J₁ : Type u) (J₂ : Type u')
     [Category.{v} J₁] [Category.{v'} J₂] (κ : Cardinal.{w}) [Fact κ.IsRegular]

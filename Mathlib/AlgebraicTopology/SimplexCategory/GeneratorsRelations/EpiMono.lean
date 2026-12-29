@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Epi-mono factorization in the simplex category presented by generators and relations
 
 This file aims to establish that there is a nice epi-mono factorization in `SimplexCategoryGenRel`.
@@ -94,7 +91,7 @@ lemma eq_or_len_le_of_P_δ {x y : SimplexCategoryGenRel} {f : x ⟶ y} (h_δ : P
   | of _ hx => cases hx; right; simp
   | id => left; use rfl; simp
   | comp_of i u _ hg h' =>
-    rcases h' with ⟨e, _⟩ | h' <;>
+    rcases h' with ⟨e, -⟩ | h' <;>
     apply Or.inr <;>
     cases hg
     · rw [e]

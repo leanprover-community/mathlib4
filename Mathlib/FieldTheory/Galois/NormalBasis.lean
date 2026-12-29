@@ -13,9 +13,6 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.LinearAlgebra.AnnihilatingPolynomial
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The normal basis theorem
 

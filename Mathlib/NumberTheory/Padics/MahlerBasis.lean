@@ -14,9 +14,6 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.Topology.MetricSpace.Ultra.ContinuousMaps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Mahler basis of continuous functions
 
@@ -262,7 +259,7 @@ lemma norm_mahlerTerm : ‖(mahlerTerm a n : C(ℤ_[p], E))‖ = ‖a‖ := by
   apply le_antisymm
   · -- Show all values have norm ≤ 1
     rw [ContinuousMap.norm_le_of_nonempty]
-    refine fun _ ↦ (norm_smul_le _ _).trans <| mul_le_of_le_one_left (norm_nonneg _) (norm_le_one _)
+    exact fun _ ↦ (norm_smul_le _ _).trans <| mul_le_of_le_one_left (norm_nonneg _) (norm_le_one _)
   · -- Show norm 1 is attained at `x = k`
     refine le_trans ?_ <| (mahlerTerm a n).norm_coe_le_norm n
     simp [mahlerTerm_apply, mahler_natCast_eq]
@@ -407,7 +404,7 @@ theorem dense_span_mahler : Dense (span R
 lemma ext_mahler {μ : C(ℤ_[p], R) →L[R] R}
     (hμ : ∀ n, μ ((mahler n : C(ℤ_[p], ℤ_[p])) • 1) = 0) : μ = 0 := by
   apply ContinuousLinearMap.ext_on dense_span_mahler
-  rintro _ ⟨n, rfl⟩
+  rintro - ⟨n, rfl⟩
   simpa using hμ n
 
 end DenseSpan

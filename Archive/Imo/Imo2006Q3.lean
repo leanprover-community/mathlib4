@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2006 Q3
 

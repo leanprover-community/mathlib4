@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice of group topologies
 
@@ -64,7 +61,6 @@ theorem continuous_mul' (g : GroupTopology α) :
 theorem continuous_inv' (g : GroupTopology α) :
     haveI := g.toTopologicalSpace
     Continuous (Inv.inv : α → α) := by
-  let := g.toTopologicalSpace
   have := g.toIsTopologicalGroup
   exact continuous_inv
 
@@ -196,7 +192,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem coinduced_continuous {X β : Type*} [t : TopologicalSpace X] [Group β] (f : X → β) :
     Continuous[t, (coinduced f).toTopologicalSpace] f := by
   rw [continuous_sInf_rng]
-  rintro _ ⟨t', ht', rfl⟩
+  rintro - ⟨t', ht', rfl⟩
   exact continuous_iff_coinduced_le.2 ht'
 
 end GroupTopology

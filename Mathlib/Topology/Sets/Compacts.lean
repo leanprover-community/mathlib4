@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.QuasiSeparated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compact sets
 
@@ -243,10 +240,10 @@ protected def equiv (f : X ≃ₜ Y) : Compacts X ≃ Compacts Y where
   invFun := Compacts.map _ f.symm.continuous
   left_inv s := by
     ext1
-    simp only [coe_map, ← image_comp, f.symm_comp_self, image_id]
+    simp [← image_comp]
   right_inv s := by
     ext1
-    simp only [coe_map, ← image_comp, f.self_comp_symm, image_id]
+    simp [← image_comp]
 
 @[simp]
 theorem equiv_refl : Compacts.equiv (Homeomorph.refl X) = Equiv.refl _ :=

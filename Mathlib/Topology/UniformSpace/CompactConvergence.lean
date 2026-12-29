@@ -12,9 +12,6 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
 import Mathlib.Topology.UniformSpace.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compact convergence (uniform convergence on compact sets)
 
@@ -42,9 +39,7 @@ and also prove its basic properties.
   Given `K : Set α` and `V : Set (β × β)`,
   let `E(K, V) : Set (C(α, β) × C(α, β))` be the set of pairs of continuous functions `α → β`
   which are `V`-close on `K`:
-  $$
-    E(K, V) = \{ (f, g) | ∀ (x ∈ K), (f x, g x) ∈ V \}.
-  $$
+  $$`E(K, V) = \{ (f, g) | ∀ (x ∈ K), (f x, g x) ∈ V \}.`
   Then the sets `E(K, V)` for all compact sets `K` and all entourages `V`
   form a basis of entourages of `C(α, β)`.
 

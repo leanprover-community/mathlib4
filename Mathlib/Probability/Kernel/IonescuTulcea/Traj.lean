@@ -14,9 +14,6 @@ public import Mathlib.Probability.Kernel.IonescuTulcea.PartialTraj
 import Mathlib.MeasureTheory.Integral.Average
 import Mathlib.Probability.Kernel.SetIntegral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ionescu-Tulcea theorem
 

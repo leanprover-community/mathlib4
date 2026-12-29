@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
 public import Mathlib.CategoryTheory.Sites.Plus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheafification
 
@@ -18,7 +15,7 @@ We construct the sheafification of a presheaf over a site `C` with values in `D`
 `D` is a concrete category for which the forgetful functor preserves the appropriate (co)limits
 and reflects isomorphisms.
 
-We generally follow the approach of https://stacks.math.columbia.edu/tag/00W1
+We generally follow the approach of {url}`https://stacks.math.columbia.edu/tag/00W1`
 -/
 
 @[expose] public section
@@ -97,7 +94,7 @@ theorem pullback_refine {Y X : C} {P : Cᵒᵖ ⥤ D} {S T : J.Cover X} (h : S �
 /-- Make a term of `Meq P S`. -/
 def mk {X : C} {P : Cᵒᵖ ⥤ D} (S : J.Cover X) (x : ToType (P.obj (op X))) : Meq P S :=
   ⟨fun I => P.map I.f.op x, fun I => by
-    simp only [← ConcreteCategory.comp_apply, ← P.map_comp, ← op_comp, I.r.w]⟩
+    simp [← ConcreteCategory.comp_apply, ← P.map_comp, ← op_comp, I.r.w]⟩
 
 theorem mk_apply {X : C} {P : Cᵒᵖ ⥤ D} (S : J.Cover X) (x : ToType (P.obj (op X))) (I : S.Arrow) :
     mk S x I = P.map I.f.op x :=

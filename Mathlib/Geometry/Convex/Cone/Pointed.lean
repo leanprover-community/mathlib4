@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Geometry.Convex.Cone.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointed cones
 
@@ -20,6 +17,10 @@ A _pointed cone_ is defined to be a submodule of a module where the scalars are 
 nonnegative. This is equivalent to saying that, as a set, a pointed cone is a convex cone which
 contains `0`. This is a bundled version of `ConvexCone.Pointed`. We choose the submodule definition
 as it allows us to use the `Module` API to work with convex cones.
+
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
 -/
 
 @[expose] public section
@@ -150,7 +151,7 @@ def _root_.ConvexCone.toPointedCone (C : ConvexCone R E) (hC : C.Pointed) : Poin
       convert hC
       simp [← hzero]
     · apply ConvexCone.smul_mem
-      · convert hpos
+      · exact hpos
       · exact hx
 
 @[simp]

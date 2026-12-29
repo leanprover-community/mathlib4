@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Homology.SpectralObject.Cycles
 public import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.CategoryTheory.ComposableArrows.Three
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spectral objects in abelian categories
 

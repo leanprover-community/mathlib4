@@ -13,9 +13,6 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define
@@ -480,7 +477,7 @@ itself. -/
 of a group on itself. -/]
 lemma isBlock_subgroup : IsBlock G (s : Set H) := by
   simp only [IsBlock, disjoint_left]
-  rintro a b hab _ ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
+  rintro a b hab - ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
   refine hab ?_
   rw [← smul_coe_set hc, ← smul_assoc, ← hcd, smul_assoc, smul_coe_set hc, smul_coe_set hd]
 
@@ -497,7 +494,7 @@ itself. -/
 of a group on itself. -/]
 lemma isBlock_subgroup' : IsBlock G (s : Set H) := by
   simp only [IsBlock, disjoint_left]
-  rintro a b hab _ ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
+  rintro a b hab - ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
   refine hab ?_
   rw [← op_smul_coe_set hc, ← smul_assoc, ← op_smul, ← hcd, op_smul, smul_assoc, op_smul_coe_set hc,
     op_smul_coe_set hd]
@@ -609,7 +606,7 @@ instance (a : X) : BoundedOrder (BlockMem G a) where
   le_top := by
     rintro ⟨B, ha, hB⟩
     simp only [Subtype.mk_le_mk, subset_univ]
-  bot := ⟨{a}, Set.mem_singleton a, IsBlock.singleton⟩
+  bot := ⟨{a}, mem_singleton_self a, IsBlock.singleton⟩
   bot_le := by
     rintro ⟨B, ha, hB⟩
     simp only [Subtype.mk_le_mk, Set.singleton_subset_iff]

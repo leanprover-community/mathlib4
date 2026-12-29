@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.ContinuousOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity of piecewise defined functions
 -/
@@ -84,7 +81,7 @@ theorem ContinuousOn.if {p : X → Prop} [∀ a, Decidable (p a)]
   · rintro a ha
     simp only [hp a ha, ite_self]
     apply tendsto_nhdsWithin_mono_left (inter_subset_inter_right s subset_closure)
-    rcases ha with ⟨has, ⟨_, ha⟩⟩
+    rcases ha with ⟨has, ⟨-, ha⟩⟩
     rw [← mem_compl_iff, ← closure_compl] at ha
     apply hg a ⟨has, ha⟩
   · exact hf.mono (inter_subset_inter_right s subset_closure)

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.GroupTheory.Commensurable
 public import Mathlib.GroupTheory.DoubleCoset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hecke rings: definitions
 

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.FintypeCat
 public import Mathlib.Topology.Category.CompHaus.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Profinite Types
 
@@ -128,9 +125,11 @@ left adjoint to the inclusion functor.
 def CompHaus.toProfinite : CompHaus ⥤ Profinite :=
   Adjunction.leftAdjointOfEquiv Profinite.toCompHausEquivalence fun _ _ _ _ _ => rfl
 
-theorem CompHaus.toProfinite_obj' (X : CompHaus) :
+theorem CompHaus.toProfinite_obj (X : CompHaus) :
     ↥(CompHaus.toProfinite.obj X) = ConnectedComponents X :=
   rfl
+
+@[deprecated (since := "2026-11-23")] alias CompHaus.toProfinite_obj' := CompHaus.toProfinite_obj
 
 /-- Finite types are given the discrete topology. -/
 @[instance_reducible]

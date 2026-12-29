@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.ExtendFrom
 public import Mathlib.Topology.Order.DenselyOrdered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about `extendFrom` in an order topology.
 -/
@@ -81,7 +78,7 @@ theorem eq_lim_at_left_extendFrom_Ioo (hab : a < b)
     (ha : Tendsto f (𝓝[>] a) (𝓝 la)) : extendFrom (Ioo a b) f a = la := by
   apply extendFrom_eq
   · rw [closure_Ioo hab.ne]
-    simp only [le_of_lt hab, left_mem_Icc]
+    simp [le_of_lt hab]
   · simpa [hab]
 
 theorem eq_lim_at_left_extendFrom_uIoo (hab : a ≠ b)

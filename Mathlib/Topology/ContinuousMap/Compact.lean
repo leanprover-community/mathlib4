@@ -10,9 +10,6 @@ public import Mathlib.Topology.Sets.Compacts
 
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous functions on a compact space
 

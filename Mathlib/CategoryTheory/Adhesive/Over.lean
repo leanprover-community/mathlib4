@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Adhesive.Basic
 
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Adhesive structure on slice categories
 
 The slice category `Over B` inherits the property of being adhesive from the

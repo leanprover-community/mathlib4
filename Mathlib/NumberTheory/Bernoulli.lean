@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.PowerSeries.Exp
 
 import Mathlib.Algebra.GCDMonoid.FinsetLemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bernoulli numbers
 
@@ -162,7 +159,6 @@ theorem sum_bernoulli' (n : ℕ) : (∑ k ∈ range n, (n.choose k : ℚ) * bern
   simp_rw [mul_sum, ← mul_assoc]
   refine sum_congr rfl fun k hk => ?_
   congr
-  have : ((n - k : ℕ) : ℚ) + 1 ≠ 0 := by norm_cast
   simp only [← cast_sub (mem_range.1 hk).le, succ_eq_add_one, field, mul_comm]
   rw_mod_cast [tsub_add_eq_add_tsub (mem_range.1 hk).le, choose_mul_succ_eq]
 
@@ -398,7 +394,7 @@ theorem sum_Ico_pow (n p : ℕ) :
   cases p with | zero => simp | succ p =>
   let f i := bernoulli i * p.succ.succ.choose i * (n : ℚ) ^ (p.succ.succ - i) / p.succ.succ
   let f' i := bernoulli' i * p.succ.succ.choose i * (n : ℚ) ^ (p.succ.succ - i) / p.succ.succ
-  suffices (∑ k ∈ Ico 1 n.succ, (k : ℚ) ^ p.succ) = ∑ i ∈ range p.succ.succ, f' i by convert
+  suffices (∑ k ∈ Ico 1 n.succ, (k : ℚ) ^ p.succ) = ∑ i ∈ range p.succ.succ, f' i from
     this
   -- prove some algebraic facts that will make things easier for us later on
   have hle := Nat.le_add_left 1 n
@@ -485,7 +481,7 @@ private lemma prod_one_div_prime_den_coprime (k : ℕ) {p : ℕ} [Fact p.Prime] 
     (∏ q ∈ vonStaudtPrimes k with q ≠ p, ((1 : ℚ) / q).den).Coprime p := by
   refine Nat.Coprime.prod_left fun q hq ↦ ?_
   simp only [Finset.mem_filter, Finset.mem_range] at hq
-  obtain ⟨⟨_, hq_prime, _⟩, hne⟩ := hq
+  obtain ⟨⟨-, hq_prime, -⟩, hne⟩ := hq
   rw [show ((1 : ℚ) / q).den = q by simp [hq_prime.ne_zero]]
   exact (Nat.coprime_primes hq_prime Fact.out).mpr hne
 
@@ -609,7 +605,7 @@ private lemma faulhaber_sum_mem_pIntegrals {k p : ℕ} [Fact p.Prime]
       bernoulli i * ((2 * k + 1).choose i) * p ^ (2 * k - i) / (2 * k + 1)) ∈ pIntegrals p := by
   refine (Rat.padicValuation p).map_sum_le fun i hi ↦ ?_
   rw [Finset.mem_range] at hi
-  rcases i with _ | _ | i
+  rcases i with - | - | i
   · simp only [bernoulli_zero, one_mul, Nat.choose_zero_right, Nat.cast_one, Nat.sub_zero]
     exact mod_cast pow_div_mem_pIntegrals (by lia)
       (factorization_succ_le_sub_one (by lia) |>.trans tsub_le_self)

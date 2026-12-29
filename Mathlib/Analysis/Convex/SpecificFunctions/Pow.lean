@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convexity properties of `rpow`
 

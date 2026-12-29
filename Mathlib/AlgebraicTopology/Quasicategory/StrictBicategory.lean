@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.SimplicialCategory.SimplicialObject
 public import Mathlib.AlgebraicTopology.SimplicialSet.HoFunctorMonoidal
 public import Mathlib.CategoryTheory.Bicategory.CatEnriched
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The strict bicategory of quasicategories
 

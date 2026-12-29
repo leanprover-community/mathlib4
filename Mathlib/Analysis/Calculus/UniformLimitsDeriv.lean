@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Swapping limits and derivatives via uniform convergence
 
@@ -293,7 +290,7 @@ theorem difference_quotients_converge_uniformly
   have hyz : 0 < ‖y - x‖ := by rw [norm_pos_iff]; intro hy'; exact hyz' (eq_of_sub_eq_zero hy').symm
   rw [inv_mul_le_iff₀ hyz, mul_comm, sub_sub_sub_comm]
   simp only [Pi.zero_apply, dist_zero_left, norm_neg_add] at e
-  refine
+  exact
     Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le
       (fun y hy => ((e hn (hr' hy)).2.1.sub (e hn (hr' hy)).2.2).hasFDerivWithinAt)
       (fun y hy => (e hn (hr' hy)).1.le) (convex_ball x r) (Metric.mem_ball_self hr) hy
@@ -302,11 +299,11 @@ theorem difference_quotients_converge_uniformly
 _uniformly_ to their limit at `x`.
 
 In words the assumptions mean the following:
-  * `hf'`: The `f'` converge "uniformly at" `x` to `g'`. This does not mean that the `f' n` even
-    converge away from `x`!
-  * `hf`: For all `(y, n)` with `y` sufficiently close to `x` and `n` sufficiently large, `f' n` is
-    the derivative of `f n`
-  * `hfg`: The `f n` converge pointwise to `g` on a neighborhood of `x` -/
+* `hf'`: The `f'` converge "uniformly at" `x` to `g'`. This does not mean that the `f' n` even
+  converge away from `x`!
+* `hf`: For all `(y, n)` with `y` sufficiently close to `x` and `n` sufficiently large, `f' n` is
+  the derivative of `f n`
+* `hfg`: The `f n` converge pointwise to `g` on a neighborhood of `x` -/
 theorem hasFDerivAt_of_tendstoUniformlyOnFilter [NeBot l]
     (hf' : TendstoUniformlyOnFilter f' g' l (𝓝 x))
     (hf : ∀ᶠ n : ι × E in l ×ˢ 𝓝 x, HasFDerivAt (f n.1) (f' n.1 n.2) n.2)

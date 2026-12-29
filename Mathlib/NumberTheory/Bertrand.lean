@@ -12,9 +12,6 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 import Mathlib.NumberTheory.Primorial
 import Mathlib.Tactic.NormNum.Prime
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bertrand's Postulate
 

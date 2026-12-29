@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Topology.Algebra.Order.Support
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compactly supported continuous functions
 
@@ -422,7 +419,7 @@ instance : Star C_c(α, β) where
         rw [HasCompactSupport, tsupport]
         have support_star : (Function.support fun (x : α) => star (f x)) = Function.support f := by
           ext x
-          simp only [Function.mem_support, ne_eq, star_eq_zero]
+          simp
         rw [support_star]
         exact f.hasCompactSupport' }
 

@@ -5,14 +5,10 @@ Authors: Sébastien Gouëzel, Mario Carneiro, Yury Kudryashov, Heather Macbeth
 -/
 module
 
-public import Mathlib.Algebra.Algebra.FunLike
 public import Mathlib.Algebra.Module.MinimalAxioms
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Inheritance of normed algebraic structures by bounded continuous functions
@@ -50,15 +46,17 @@ We use `sInf` to ensure that the definition works if `X` has no elements. -/
 theorem norm_eq (f : X →ᵇ β) : ‖f‖ = sInf { C : ℝ | 0 ≤ C ∧ ∀ x : X, ‖f x‖ ≤ C } := by
   simp [norm_def, BoundedContinuousFunction.dist_eq]
 
-/-- When the domain is non-empty, we do not need the `0 ≤ C` condition in the formula for `‖f‖` as a
-`sInf`. -/
-theorem norm_eq_of_nonempty [h : Nonempty X] : ‖f‖ = sInf { C : ℝ | ∀ x : X, ‖f x‖ ≤ C } := by
-  obtain ⟨a⟩ := h
+/-- We do not need the `0 ≤ C` condition in the formula for `‖f‖` as a `sInf`. -/
+theorem norm_eq_sInf_norm_le : ‖f‖ = sInf { C : ℝ | ∀ x : X, ‖f x‖ ≤ C } := by
+  rcases isEmpty_or_nonempty X with h | ⟨⟨a⟩⟩
+  · simp [norm_def, dist_zero_of_empty]
   rw [norm_eq]
   congr
   ext
   simp only [and_iff_right_iff_imp]
   exact fun h' => le_trans (norm_nonneg (f a)) (h' a)
+
+@[deprecated (since := "2026-11-04")] alias norm_eq_of_nonempty := norm_eq_sInf_norm_le
 
 @[simp]
 theorem norm_eq_zero_of_empty [IsEmpty X] : ‖f‖ = 0 :=

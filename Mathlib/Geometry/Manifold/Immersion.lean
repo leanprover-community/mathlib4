@@ -12,9 +12,6 @@ public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Algebra.Module.TransferInstance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Smooth immersions
 
 In this file, we define `C^n` immersions between `C^n` manifolds.

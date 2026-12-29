@@ -10,9 +10,6 @@ public import Mathlib.Data.Set.Subset
 public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.Connected.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connected subsets and their relation to clopen sets
 
@@ -623,7 +620,7 @@ lemma exists_fun_isClopen_of_infinite [Infinite (ConnectedComponents X)] (n : �
       Pairwise (Function.onFun Disjoint U) ∧ ⋃ i, U i = Set.univ := by
   cases isEmpty_or_nonempty X
   · exact (not_finite (ConnectedComponents X)).elim
-  obtain (_ | n) := n
+  obtain (- | n) := n
   · simp at hn
   clear hn
   induction n with

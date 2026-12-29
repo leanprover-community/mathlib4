@@ -9,9 +9,6 @@ public import Mathlib.Probability.IdentDistrib
 
 import Mathlib.Probability.Independence.Integration
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Moments and moment-generating function
 
@@ -424,7 +421,7 @@ theorem mgf_sum_of_identDistrib
 
 section Chernoff
 
-/-- **Chernoff bound** on the upper tail of a real random variable. -/
+/-- *Chernoff bound* on the upper tail of a real random variable. -/
 theorem measure_ge_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | ε ≤ X ω} ≤ exp (-t * ε) * mgf X μ t := by
@@ -446,7 +443,7 @@ theorem measure_ge_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
       rwa [mul_comm (exp (t * ε))⁻¹, ← div_eq_mul_inv, le_div_iff₀' (exp_pos _)]
     _ = exp (-t * ε) * mgf X μ t := by rw [neg_mul, exp_neg]; rfl
 
-/-- **Chernoff bound** on the lower tail of a real random variable. -/
+/-- *Chernoff bound* on the lower tail of a real random variable. -/
 theorem measure_le_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : t ≤ 0)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | X ω ≤ ε} ≤ exp (-t * ε) * mgf X μ t := by
@@ -456,7 +453,7 @@ theorem measure_le_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : t ≤ 0)
   · simp_rw [Pi.neg_apply, neg_mul_neg]
     exact h_int
 
-/-- **Chernoff bound** on the upper tail of a real random variable. -/
+/-- *Chernoff bound* on the upper tail of a real random variable. -/
 theorem measure_ge_le_exp_cgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | ε ≤ X ω} ≤ exp (-t * ε + cgf X μ t) := by
@@ -464,7 +461,7 @@ theorem measure_ge_le_exp_cgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
   rw [exp_add]
   exact mul_le_mul le_rfl (le_exp_log _) mgf_nonneg (exp_pos _).le
 
-/-- **Chernoff bound** on the lower tail of a real random variable. -/
+/-- *Chernoff bound* on the lower tail of a real random variable. -/
 theorem measure_le_le_exp_cgf [IsFiniteMeasure μ] (ε : ℝ) (ht : t ≤ 0)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | X ω ≤ ε} ≤ exp (-t * ε + cgf X μ t) := by

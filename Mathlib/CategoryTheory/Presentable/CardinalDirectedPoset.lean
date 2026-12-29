@@ -11,9 +11,6 @@ public import Mathlib.Order.Category.PartOrdEmb
 
 import Mathlib.Order.Hom.WithTopBot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The κ-accessible category of κ-directed posets
 
@@ -434,7 +431,7 @@ variable (κ) in
 lemma isCardinalFilteredGenerator_hasCardinalLTWithTerminal :
     (hasCardinalLTWithTerminal κ).IsCardinalFilteredGenerator κ where
   le_isCardinalPresentable := by
-    rintro J ⟨_, _⟩
+    rintro J ⟨_, -⟩
     rwa [isCardinalPresentable_iff, J.isCardinalPresentable_iff']
   exists_colimitsOfShape J :=
     ⟨_, inferInstance, inferInstance, ⟨{

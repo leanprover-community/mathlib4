@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.Algebra.Star.StarRingHom
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Star ordered rings
 
 We define the class `StarOrderedRing R`, which says that the order on `R` respects the
@@ -126,9 +123,9 @@ lemma of_le_iff (h_le_iff : ∀ x y : R, x ≤ y ↔ ∃ s, y = x + star s * s) 
     · rintro ⟨p, hp, hpxy⟩
       revert x y hpxy
       refine AddSubmonoid.closure_induction ?_ (fun x y h => add_zero x ▸ h.ge) ?_ hp
-      · rintro _ ⟨s, rfl⟩ x y rfl
+      · rintro - ⟨s, rfl⟩ x y rfl
         exact (h_le_iff _ _).mpr ⟨s, rfl⟩
-      · rintro _ _ _ _ ha hb x y rfl
+      · rintro _ _ - - ha hb x y rfl
         rw [← add_assoc]
         exact (ha _ _ rfl).trans (hb _ _ rfl)
 
@@ -306,7 +303,7 @@ lemma star_left_conjugate_eq_zero_iff [IsProperStar R] {a c : R} (ha : 0 ≤ a) 
     rw [mul_assoc, star_mul_self_eq_zero.mp this, mul_zero]
   | zero => simp
   | add x y hx hy ihx ihy =>
-    rw [mul_add, add_mul, add_eq_zero_iff_of_nonneg (star_left_conjugate_nonneg hx c)
+    rw [mul_add, add_mul, add_eq_zero_iff_of_nonneg_left (star_left_conjugate_nonneg hx c)
       (star_left_conjugate_nonneg hy c)] at h
     rw [add_mul, ihx h.1, ihy h.2, add_zero]
 

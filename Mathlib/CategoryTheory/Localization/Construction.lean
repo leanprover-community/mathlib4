@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Category.Quiv
 public import Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction of the localized category
 

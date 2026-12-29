@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Lie.Solvable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semisimple Lie algebras
 
@@ -98,6 +95,15 @@ action, and it is non-Abelian. -/
 class IsSimple : Prop where
   eq_bot_or_eq_top : ∀ I : LieIdeal R L, I = ⊥ ∨ I = ⊤
   non_abelian : ¬IsLieAbelian L
+
+variable {R L} in
+lemma _root_.LieEquiv.isSimple {L' : Type*} [LieRing L'] [LieAlgebra R L'] (e : L ≃ₗ⁅R⁆ L')
+    [IsSimple R L] : IsSimple R L' where
+  eq_bot_or_eq_top I := by
+    refine (IsSimple.eq_bot_or_eq_top (I.comap e.toLieHom)).imp ?_ ?_
+    all_goals
+      simp [LieSubmodule.ext_iff, e.surjective.forall]
+  non_abelian h := IsSimple.non_abelian R <| (lie_abelian_iff_equiv_lie_abelian e).mpr h
 
 /--
 A _semisimple_ Lie algebra is one that is a direct sum of non-abelian atomic ideals.

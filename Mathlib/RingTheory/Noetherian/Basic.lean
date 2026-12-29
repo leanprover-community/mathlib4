@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Finiteness.Finsupp
 public import Mathlib.RingTheory.Ideal.Prod
 public import Mathlib.RingTheory.Noetherian.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Noetherian rings and modules
 
@@ -296,7 +293,7 @@ theorem IsNoetherian.disjoint_partialSups_eventually_bot
   suffices t : ∃ n : ℕ, ∀ m, n ≤ m → f (m + 1) = ⊥ by
     obtain ⟨n, w⟩ := t
     use n + 1
-    rintro (_ | m) p
+    rintro (- | m) p
     · cases p
     · apply w
       exact Nat.succ_le_succ_iff.mp p

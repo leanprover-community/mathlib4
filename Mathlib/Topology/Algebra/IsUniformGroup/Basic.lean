@@ -13,9 +13,6 @@ import Mathlib.Tactic.Abel
 import Mathlib.Topology.UniformSpace.Compact
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform structure on topological groups
 
@@ -49,7 +46,7 @@ theorem isUniformEmbedding_translate_mul (a : α) : IsUniformEmbedding fun x : �
   { comap_uniformity := by
       nth_rw 1 [← uniformity_translate_mul a, comap_map]
       rintro ⟨p₁, p₂⟩ ⟨q₁, q₂⟩
-      simp only [Prod.mk.injEq, mul_left_inj, imp_self]
+      simp
     injective := mul_left_injective a }
 
 section Cauchy
