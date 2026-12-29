@@ -59,13 +59,13 @@ protected lemma IsSymmetric.congr (sym : G.IsSymmetric) (e : G ≃g H) :
     sym ⟨(_, _), e.symm.map_adj_iff.mpr d₁.adj⟩ ⟨(_, _), e.symm.map_adj_iff.mpr d₂.adj⟩
   exact ⟨(e.symm.trans g).trans e, by ext <;> simp_all⟩
 
-lemma Iso.isVertexTransitive_iff (e : G ≃g H) : G.IsVertexTransitive ↔ H.IsVertexTransitive :=
+lemma isVertexTransitive_congr (e : G ≃g H) : G.IsVertexTransitive ↔ H.IsVertexTransitive :=
   ⟨(.congr · e), (.congr · e.symm)⟩
 
-lemma Iso.isEdgeTransitive_iff (e : G ≃g H) : G.IsEdgeTransitive ↔ H.IsEdgeTransitive :=
+lemma isEdgeTransitive_congr (e : G ≃g H) : G.IsEdgeTransitive ↔ H.IsEdgeTransitive :=
   ⟨(.congr · e), (.congr · e.symm)⟩
 
-lemma Iso.isSymmetric_iff (e : G ≃g H) : G.IsSymmetric ↔ H.IsSymmetric :=
+lemma isSymmetric_congr (e : G ≃g H) : G.IsSymmetric ↔ H.IsSymmetric :=
   ⟨(.congr · e), (.congr · e.symm)⟩
 
 lemma IsVertexTransitive.isRegularOfDegree [G.LocallyFinite] (vt : G.IsVertexTransitive) (v : V) :
