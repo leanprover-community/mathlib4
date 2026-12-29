@@ -423,7 +423,7 @@ def toSeminormedAddCommGroup : SeminormedAddCommGroup F :=
         have : ‖x + y‖ * ‖x + y‖ ≤ (‖x‖ + ‖y‖) * (‖x‖ + ‖y‖) := by
           simp only [← inner_self_eq_norm_mul_norm, inner_add_add_self, mul_add, mul_comm, map_add]
           linarith
-        exact nonneg_le_nonneg_of_sq_le_sq (add_nonneg (sqrt_nonneg _) (sqrt_nonneg _)) this }
+        exact nonneg_le_nonneg_of_sq_le_sq (by positivity) this }
 
 attribute [local instance] toSeminormedAddCommGroup
 
