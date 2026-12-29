@@ -213,6 +213,11 @@ instance : (F.totalRightDerived L W).IsRightDerivedFunctor
     dsimp [totalRightDerived, totalRightDerivedUnit]
     infer_instance
 
+instance (G : H ⥤ H') [G.IsLeftAdjoint] :
+    (F ⋙ G).HasRightDerivedFunctor W :=
+  .mk' (F.totalRightDerived W.Q W ⋙ G)
+    (whiskerRight (F.totalRightDerivedUnit W.Q W) G ≫ (Functor.associator _ _ _).hom)
+
 end
 
 end Functor
@@ -241,5 +246,20 @@ lemma isRightDerivedFunctor_iff_precomp
     isLeftKanExtension_iff_precomp_equivalence α₁ α₂ iso e₁.symm e₂
 
 end LocalizerMorphism
+
+namespace Functor
+
+example {C D D' H : Type*} [Category* C] [Category* D] [Category* D'] [Category* H]
+    (RF : D ⥤ H) {F : C ⥤ H} {L : C ⥤ D} (α : F ⟶ L ⋙ RF)
+    (W : MorphismProperty C) [L.IsLocalization W]
+    {L' : C ⥤ D'} [L'.IsLocalization W]
+    {G : D' ⥤ D} [G.IsEquivalence] (f : L ⟶ L' ⋙ G) [IsIso f]
+    [RF.IsRightDerivedFunctor α W] :
+    (G ⋙ RF).IsRightDerivedFunctor (α ≫ whiskerRight f _ ≫ (associator _ _ _).hom) W := by
+  rwa [← (LocalizerMorphism.id W).isRightDerivedFunctor_iff_precomp
+    L' L G (L.leftUnitor ≪≫ asIso f) _ α (F.leftUnitor) (Iso.refl _)]
+
+end Functor
+
 
 end CategoryTheory
