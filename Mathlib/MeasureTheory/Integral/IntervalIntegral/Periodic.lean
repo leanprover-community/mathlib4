@@ -181,7 +181,7 @@ protected theorem lintegral_preimage (t : ℝ) (f : AddCircle T → ℝ≥0∞) 
     have : ((↑) : Ioc t (t + T) → AddCircle T) = ((↑) : ℝ → AddCircle T) ∘ ((↑) : _ → ℝ) := by
       ext1 x; rfl
     simp_rw [this]
-    rw [← map_map AddCircle.measurable_mk measurable_subtypeVal, ← map_comap_subtypeVal m]
+    rw [← Measure.map_map AddCircle.measurable_mk measurable_subtypeVal, ← map_comap_subtypeVal m]
     rfl
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -199,7 +199,7 @@ protected theorem integral_preimage (t : ℝ) (f : AddCircle T → E) :
   have : ((↑) : Ioc t (t + T) → AddCircle T) = ((↑) : ℝ → AddCircle T) ∘ ((↑) : _ → ℝ) := by
     ext1 x; rfl
   simp_rw [this]
-  rw [← map_map AddCircle.measurable_mk measurable_subtypeVal, ← map_comap_subtypeVal m]
+  rw [← Measure.map_map AddCircle.measurable_mk measurable_subtypeVal, ← map_comap_subtypeVal m]
   rfl
 
 /-- The integral of an almost-everywhere strongly measurable function over `AddCircle T` is equal
