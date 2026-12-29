@@ -106,8 +106,8 @@ theorem exists_norm_eq_iInf_of_complete_convex {K : Set F} (ne : K.Nonempty) (h�
         rw [smul_add]
         apply δ_le'
         apply h₂
-        repeat' exact Subtype.mem _
-        repeat' exact le_of_lt one_half_pos
+        on_goal 1 2 => exact Subtype.mem _
+        on_goal 1 2 => exact le_of_lt one_half_pos
         exact add_halves 1
       have eq₂ : ‖a‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hq]
       have eq₂' : ‖b‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hp]
