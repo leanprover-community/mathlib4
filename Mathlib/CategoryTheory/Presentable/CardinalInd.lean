@@ -85,7 +85,7 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
         obtain ⟨j, x, hx⟩ := Types.jointly_surjective_of_isColimit
           (isColimitOfPreserves ((evaluation ..).obj _) p.isColimit) e.val
         exact ⟨j, elementsMk _ _ x, Elements.ext _ _ rfl (by simpa)⟩
-      /- We may assyme that the two given elements of `P` are images
+      /- We may assume that the two given elements of `P` are images
       of two elements `e₁` and `e₂` of `p.diag.obj j` for some `j`. -/
       obtain ⟨j, e₁, e₂, rfl, rfl⟩ :
           ∃ (j : J) (e₁' e₂' : (p.diag.obj j).Elements),
