@@ -5,7 +5,7 @@ Authors: Leo Diedering
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.NullMeasurable
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
 /-!
 # Measures without atoms
@@ -37,6 +37,7 @@ public section
 namespace MeasureTheory
 
 open Set Measure
+open scoped ENNReal
 
 variable {α : Type*} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
 
@@ -80,6 +81,26 @@ theorem measure_ne_zero (h : μ.IsAtom s) : μ s ≠ 0 :=
 
 theorem nonempty (h : μ.IsAtom s) : s.Nonempty :=
   nonempty_of_measure_ne_zero h.measure_ne_zero
+
+/-- Atoms of σ-finite measures have finite measure. -/
+theorem measure_ne_top [SigmaFinite μ] (h : μ.IsAtom s) : μ s ≠ ∞ := by
+  obtain ⟨t, -, hts, ht₀, ht⟩ := exists_subset_measure_lt_top h.measurableSet h.pos
+  exact (h.measure_eq_zero_or_eq hts).resolve_left ht₀.ne' ▸ ht.ne
+
+/-- A measurable set `t` either meets an atom `s` of finite measure in a null set, or contains
+almost all of `s`. -/
+theorem measure_inter_eq_zero_or_measure_sdiff_eq_zero (h : μ.IsAtom s) (hs : μ s ≠ ∞)
+    {t : Set α} (ht : MeasurableSet t) : μ (s ∩ t) = 0 ∨ μ (s \ t) = 0 := by
+  refine (h.measure_eq_zero_or_eq inter_subset_left).imp_right fun hst ↦ ?_
+  simpa [hst, hs] using measure_inter_add_sdiff (μ := μ) s ht
+
+/-- Of two disjoint sets, at least one of which is measurable, one meets an atom `s` of finite
+measure in a null set. -/
+theorem measure_inter_eq_zero_or_measure_inter_eq_zero_of_disjoint (h : μ.IsAtom s)
+    (hs : μ s ≠ ∞) {t u : Set α} (ht : MeasurableSet t) (htu : Disjoint t u) :
+    μ (s ∩ t) = 0 ∨ μ (s ∩ u) = 0 :=
+  (h.measure_inter_eq_zero_or_measure_sdiff_eq_zero hs ht).imp_right
+    (measure_mono_null fun _ hz ↦ (⟨hz.1, htu.notMem_of_mem_right hz.2⟩ : _ ∈ s \ t))
 
 end IsAtom
 
