@@ -5,11 +5,14 @@ Authors: David Ledvinka
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Support
 
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 
 /-!
 # Resolvent Transform of a Measure
@@ -55,6 +58,7 @@ section resolvent
 
 variable [NontriviallyNormedField 𝕜] [MeasurableSpace 𝕜]
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[fun_prop]
 theorem measurable_resolvent {a : A} [OpensMeasurableSpace 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
     [CompleteSpace A] [MeasurableSpace A] [BorelSpace A] :
@@ -63,10 +67,10 @@ theorem measurable_resolvent {a : A} [OpensMeasurableSpace 𝕜] [NormedRing A] 
   have h1 : ContinuousOn (resolvent (R := 𝕜) a) (resolventSet 𝕜 a) :=
     HasDerivAt.continuousOn (fun _ hx ↦ hasDerivAt_resolvent_const_left hx)
   have h2 : ContinuousOn (resolvent (R := 𝕜) a) (resolventSet 𝕜 a)ᶜ := by
-    rw [continuousOn_iff_continuous_restrict]
+    rw [continuousOn_iff_continuous_domRestrict]
     convert continuous_const (y := (0 : A)) with x
     simp
-  have h3 : MeasurableSet (resolventSet 𝕜 a) := (isOpen_resolventSet a).measurableSet
+  have h3 : MeasurableSet (resolventSet 𝕜 a) := (isOpen_resolventSet 𝕜 a).measurableSet
   simpa using h1.measurable_piecewise h2 h3
 
 variable [CompleteSpace 𝕜] [NormedDivisionRing A] [NormedAlgebra 𝕜 A]
@@ -124,7 +128,7 @@ end Definition
 section Deriv
 
 variable [NontriviallyNormedField 𝕜] [HereditarilyLindelofSpace 𝕜] [CompleteSpace 𝕜]
-  [MeasurableSpace 𝕜] [BorelSpace 𝕜]
+  [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜]
 
 theorem hasDerivAt_resolventTransform [RCLike A] [NormedAlgebra 𝕜 A] {μ : Measure 𝕜}
     [IsFiniteMeasure μ] (a : A) (ha : a ∉ algebraMap 𝕜 A '' μ.support) :
@@ -163,7 +167,7 @@ theorem hasDerivAt_resolventTransform [RCLike A] [NormedAlgebra 𝕜 A] {μ : Me
     filter_upwards [support_mem_ae] with x hx w hw
     apply hasDerivAt_resolvent_const_right
     replace hw := hs_μ hw
-    contrapose! hw
+    contrapose hw
     rw [Set.notMem_compl_iff]
     use x, hx
     simpa [resolventSet, sub_eq_zero] using hw

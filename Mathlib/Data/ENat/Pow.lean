@@ -5,8 +5,10 @@ Authors: Damien Thomine
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
-public import Mathlib.Data.ENat.Basic
+public import Mathlib.Order.SuccPred.ENat
+
+import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-!
 # Powers of extended natural numbers
@@ -39,7 +41,7 @@ lemma epow_def {x y : ℕ∞} :
     x ^ y = if y < ⊤ then x ^ y.toNat else if x = 0 then 0 else if x = 1 then 1 else ⊤ := by
   cases y with
   | top => simp only [lt_self_iff_false, ↓reduceIte]; rfl
-  | coe n => simp only [coe_lt_top, ↓reduceIte, toNat_coe]; rfl
+  | coe n => simp only [natCast_lt_top, ↓reduceIte, toNat_natCast]; rfl
 
 @[simp, norm_cast]
 lemma epow_natCast {y : ℕ} : x ^ (y : ℕ∞) = x ^ y := rfl
@@ -68,15 +70,15 @@ lemma top_epow (h : y ≠ 0) : (⊤ : ℕ∞) ^ y = ⊤ := by
 
 @[simp]
 lemma epow_zero : x ^ (0 : ℕ∞) = 1 := by
-  rw [← coe_zero, epow_natCast, pow_zero]
+  rw [← natCast_zero, epow_natCast, pow_zero]
 
 @[simp]
 lemma epow_one : x ^ (1 : ℕ∞) = x := by
-  rw [← coe_one, epow_natCast, pow_one]
+  rw [← natCast_one, epow_natCast, pow_one]
 
 lemma epow_top (h : 1 < x) : x ^ (⊤ : ℕ∞) = ⊤ := by
   have : (0 : ℕ∞) ≤ 1 := zero_le_one
-  rw [epow_def, if_neg, if_neg, if_neg] <;> grind
+  rw [epow_def, ite_eq_right, ite_eq_right, ite_eq_right] <;> grind
 
 lemma epow_right_mono (h : x ≠ 0) : Monotone (fun y : ℕ∞ ↦ x ^ y) := by
   intro y z y_z
@@ -85,8 +87,8 @@ lemma epow_right_mono (h : x ≠ 0) : Monotone (fun y : ℕ∞ ↦ x ^ y) := by
   induction z
   · rcases lt_trichotomy x 1 with x_0 | rfl | x_2
     · exact (h (Order.lt_one_iff.1 x_0)).rec
-    · simp only [one_epow, le_refl]
-    · simp only [epow_top x_2, le_top]
+    · simp
+    · simp [epow_top x_2]
   · exact pow_right_mono₀ (Order.one_le_iff_ne_zero.2 h) (Nat.cast_le.1 y_z)
 
 lemma one_le_epow (h : x ≠ 0) : 1 ≤ x ^ y := by
@@ -103,7 +105,7 @@ lemma epow_left_mono : Monotone (fun x : ℕ∞ ↦ x ^ y) := by
     · rw [Order.lt_one_iff.1 x_0, zero_epow_top]; exact bot_le
     · rw [one_epow]; exact one_le_epow (Order.one_le_iff_ne_zero.1 x_z)
     · rw [epow_top (x_2.trans_le x_z)]; exact le_top
-  · simp only [epow_natCast, (pow_left_mono _) x_z]
+  · simp [(pow_left_mono _) x_z]
 
 lemma epow_eq_zero_iff : x ^ y = 0 ↔ x = 0 ∧ y ≠ 0 := by
   refine ⟨fun h ↦ ⟨?_, fun y_0 ↦ ?_⟩, fun h ↦ h.1.symm ▸ zero_epow h.2⟩
@@ -124,30 +126,29 @@ lemma epow_add : x ^ (y + z) = x ^ y * x ^ z := by
   rcases lt_trichotomy x 1 with x_0 | rfl | x_2
   · rw [Order.lt_one_iff.1 x_0]
     rcases eq_zero_or_pos y with rfl | y_0
-    · simp only [zero_add, epow_zero, one_mul]
+    · simp
     · rw [zero_epow y_0.ne.symm, zero_mul]
       exact zero_epow (add_pos_of_pos_of_nonneg y_0 bot_le).ne.symm
-  · simp only [one_epow, mul_one]
+  · simp
   · induction y
     · rw [top_add, epow_top x_2, top_mul]
       exact (epow_pos x_2.ne_zero).ne'
     induction z
     · rw [add_top, epow_top x_2, mul_top]
       exact (epow_pos x_2.ne_zero).ne'
-    simp only [← Nat.cast_add, epow_natCast, pow_add x]
+    simp [← Nat.cast_add, pow_add x]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma mul_epow : (x * y) ^ z = x ^ z * y ^ z := by
   induction z
   · rcases lt_trichotomy x 1 with x_0 | rfl | x_2
-    · simp only [Order.lt_one_iff.1 x_0, zero_mul, zero_epow_top]
-    · simp only [one_mul, one_epow]
+    · simp [Order.lt_one_iff.1 x_0]
+    · simp
     · rcases lt_trichotomy y 1 with y_0 | rfl | y_2
-      · simp only [Order.lt_one_iff.1 y_0, mul_zero, zero_epow_top]
+      · simp [Order.lt_one_iff.1 y_0]
       · simp
-      · rw [epow_top x_2, epow_top y_2, WithTop.top_mul_top]
+      · rw [epow_top x_2, epow_top y_2, mul_top top_ne_zero]
         exact epow_top (one_lt_mul x_2.le y_2)
-  · simp only [epow_natCast, mul_pow x y]
+  · simp [mul_pow x y]
 
 lemma epow_mul : x ^ (y * z) = (x ^ y) ^ z := by
   rcases eq_or_ne y 0 with y_0 | y_0
@@ -156,7 +157,7 @@ lemma epow_mul : x ^ (y * z) = (x ^ y) ^ z := by
   · simp [z_0]
   rcases lt_trichotomy x 1 with x_0 | rfl | x_2
   · rw [Order.lt_one_iff.1 x_0, zero_epow y_0, zero_epow z_0, zero_epow (mul_ne_zero y_0 z_0)]
-  · simp only [one_epow]
+  · simp
   · induction y
     · rw [top_mul z_0, epow_top x_2, top_epow z_0]
     induction z

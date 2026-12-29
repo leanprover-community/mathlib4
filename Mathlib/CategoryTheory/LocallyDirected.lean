@@ -8,7 +8,7 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 
 /-!
-## Locally directed gluing
+# Locally directed gluing
 
 We say that a diagram of sets is "locally directed" if for any `V, W ⊆ U` in the diagram,
 `V ∩ W` is a union of elements in the diagram. Equivalently, for every `x ∈ U` in the diagram,
@@ -30,17 +30,21 @@ variable {J : Type*} [Category* J]
 We say that a functor `F` to `Type*` is locally directed if for every `x ∈ F.obj k`, the
 set of `F.obj` containing `x` is (co)directed.
 That is, for each diagram
+
 ```
       x ∈ Fₖ
     ↗       ↖
 xᵢ ∈ Fᵢ    xⱼ ∈ Fⱼ
 ```
+
 there exists
+
 ```
 xᵢ ∈ Fᵢ    xⱼ ∈ Fⱼ
     ↖       ↗
       xₗ ∈ Fₗ
 ```
+
 that commutes with it.
 -/
 class Functor.IsLocallyDirected (F : J ⥤ Type*) : Prop where

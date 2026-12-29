@@ -21,7 +21,6 @@ of `R` and a continuous `star` operation. We reuse typeclasses `ContinuousSMul` 
 
 Any non-unital star subalgebra of a non-unital topological star algebra is itself a
 non-unital topological star algebra, and its closure is again a non-unital star subalgebra.
-
 -/
 
 @[expose] public section
@@ -51,6 +50,11 @@ def topologicalClosure (s : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgeb
     star_mem' := fun h ↦ map_mem_closure continuous_star h fun _ ↦ star_mem
     carrier := _root_.closure (s : Set A) }
 
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalStarSubalgebra R A) :
+    (s.topologicalClosure : Set A) = _root_.closure (s : Set A) :=
+  rfl
+
 theorem le_topologicalClosure (s : NonUnitalStarSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
 
@@ -67,13 +71,21 @@ theorem topologicalClosure_mono {s t : NonUnitalStarSubalgebra R A} (h : s ≤ t
     s.topologicalClosure ≤ t.topologicalClosure :=
   closure_mono h
 
+instance isMulCommutative_topologicalClosure [T2Space A] (s : NonUnitalStarSubalgebra R A)
+    [IsMulCommutative s] : IsMulCommutative s.topologicalClosure :=
+  s.toNonUnitalSubalgebra.isMulCommutative_topologicalClosure
+
+open scoped IsMulCommutative in
 /-- If a non-unital star subalgebra of a non-unital topological star algebra is commutative, then
 so is its topological closure.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
+@[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommSemiringTopologicalClosure [T2Space A] (s : NonUnitalStarSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommSemiring s.topologicalClosure :=
-  fast_instance% s.toNonUnitalSubalgebra.nonUnitalCommSemiringTopologicalClosure hs
+  fast_instance%
+  have : IsMulCommutative s := ⟨⟨hs⟩⟩
+  inferInstance
 
 variable [TopologicalSpace B] [Star B] [NonUnitalSemiring B] [Module R B]
     [IsSemitopologicalSemiring B] [ContinuousConstSMul R B] [ContinuousStar B]
@@ -100,6 +112,17 @@ lemma topologicalClosure_adjoin_le_centralizer_centralizer (R : Type*) {A : Type
     (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
   topologicalClosure_minimal _ (adjoin_le_centralizer_centralizer R s) (Set.isClosed_centralizer _)
 
+/-- A non-unital star subalgebra of a non-unital topological star algebra is dense if and only if
+its topological closure is the entire algebra. -/
+theorem dense_iff_topologicalClosure_eq_top {R A : Type*} [CommSemiring R] [StarRing R]
+    [TopologicalSpace A] [NonUnitalSemiring A] [StarRing A] [Module R A]
+    [IsSemitopologicalSemiring A] [ContinuousStar A] [ContinuousConstSMul R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+    {s : NonUnitalStarSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 end Semiring
 
 section Ring
@@ -118,13 +141,16 @@ instance instIsSemitopologicalRing [IsSemitopologicalRing A] (s : NonUnitalStarS
 
 variable [IsSemitopologicalRing A]
 
+open scoped IsMulCommutative in
 /-- If a non-unital star subalgebra of a non-unital topological star algebra is commutative, then
 so is its topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
+@[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommRingTopologicalClosure [T2Space A] (s : NonUnitalStarSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommRing s.topologicalClosure :=
-  { s.topologicalClosure.toNonUnitalRing, s.toSubsemigroup.commSemigroupTopologicalClosure hs with }
+  have : IsMulCommutative s := ⟨⟨hs⟩⟩
+  inferInstance
 
 end Ring
 
@@ -145,11 +171,11 @@ def elemental (x : A) : NonUnitalStarSubalgebra R A :=
 
 namespace elemental
 
-@[simp, aesop safe (rule_sets := [SetLike])]
+@[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem self_mem (x : A) : x ∈ elemental R x :=
   le_topologicalClosure _ <| self_mem_adjoin_singleton R x
 
-@[simp, aesop safe (rule_sets := [SetLike])]
+@[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem star_self_mem (x : A) : star x ∈ elemental R x :=
   le_topologicalClosure _ <| star_self_mem_adjoin_singleton R x
 
@@ -166,15 +192,9 @@ theorem le_iff_mem {x : A} {s : NonUnitalStarSubalgebra R A} (hs : IsClosed (s :
 theorem isClosed (x : A) : IsClosed (elemental R x : Set A) :=
   isClosed_topologicalClosure _
 
-open scoped IsMulCommutative in
-instance [T2Space A] {x : A} [IsStarNormal x] : NonUnitalCommSemiring (elemental R x) :=
-  fast_instance% nonUnitalCommSemiringTopologicalClosure _ mul_comm
-
-instance {R A : Type*} [CommRing R] [StarRing R] [NonUnitalRing A] [StarRing A]
-    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
-    [TopologicalSpace A] [IsSemitopologicalRing A] [ContinuousConstSMul R A] [ContinuousStar A]
-    [T2Space A] {x : A} [IsStarNormal x] : NonUnitalCommRing (elemental R x) where
-  mul_comm := mul_comm
+instance isMulCommutative [T2Space A] (x : A) [IsStarNormal x] :
+    IsMulCommutative (elemental R x) :=
+  isMulCommutative_topologicalClosure _
 
 instance {A : Type*} [UniformSpace A] [CompleteSpace A] [NonUnitalSemiring A] [StarRing A]
     [IsSemitopologicalSemiring A] [ContinuousStar A] [Module R A] [IsScalarTower R A A]

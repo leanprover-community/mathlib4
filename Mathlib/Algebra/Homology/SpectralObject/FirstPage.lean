@@ -18,7 +18,6 @@ to "compute" the objects of the `r₀`th page of the spectral
 sequence attached to `X` in terms of objects of the form `X.H`,
 and we compute the differential on the first page in terms of `X.δ`,
 see `spectralSequence_first_page_d_eq`.
-
 -/
 
 @[expose] public section
@@ -51,16 +50,16 @@ class HasFirstPageComputation : Prop where
 export HasFirstPageComputation (hi₀₁ hi₂₃)
 
 instance : coreE₂Cohomological.HasFirstPageComputation where
-  hi₀₁ pq := by dsimp; lia
-  hi₂₃ pq := by dsimp; lia
+  hi₀₁ pq := by dsimp; lia -filterFacts
+  hi₂₃ pq := by dsimp; lia -filterFacts
 
 instance : coreE₂CohomologicalNat.HasFirstPageComputation where
-  hi₀₁ pq := by dsimp; lia
-  hi₂₃ pq := by dsimp; lia
+  hi₀₁ pq := by dsimp; lia -filterFacts
+  hi₂₃ pq := by dsimp; lia -filterFacts
 
 instance : coreE₂HomologicalNat.HasFirstPageComputation where
-  hi₀₁ pq := by dsimp; lia
-  hi₂₃ pq := by dsimp; lia
+  hi₀₁ pq := by dsimp; lia -filterFacts
+  hi₂₃ pq := by dsimp; lia -filterFacts
 
 end SpectralSequenceDataCore
 

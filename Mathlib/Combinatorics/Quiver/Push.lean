@@ -8,12 +8,10 @@ module
 public import Mathlib.Combinatorics.Quiver.Prefunctor
 
 /-!
-
 # Pushing a quiver structure along a map
 
 Given a map `σ : V → W` and a `Quiver` instance on `V`, this file defines a `Quiver` instance
 on `W` by associating to each arrow `v ⟶ v'` in `V` an arrow `σ v ⟶ σ v'` in `W`.
-
 -/
 
 @[expose] public section
@@ -59,7 +57,6 @@ noncomputable def lift : Push σ ⥤q W' where
   obj := τ
   map :=
     @PushQuiver.rec V _ W σ (fun X Y _ => τ X ⟶ τ Y) @fun X Y f => by
-      dsimp only
       rw [← h X, ← h Y]
       exact φ.map f
 
@@ -85,7 +82,7 @@ theorem lift_unique (Φ : Push σ ⥤q W') (Φ₀ : Φ.obj = τ) (Φcomp : (of �
   · intro X
     simp only
     rw [Φ₀]
-  · rintro _ _ ⟨⟩
+  · rintro - - ⟨⟩
     subst_vars
     simp only [Prefunctor.comp_map]
     rfl

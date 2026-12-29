@@ -1,9 +1,12 @@
 module
 import Mathlib.Tactic.Widget.Calc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Note that while the suggestions look incorrectly indented here,
-this is an artifact of the rendering to a string for `guard_msgs` (https://github.com/leanprover/lean4/issues/7191).
+this is an artifact of the rendering to a string for `guard_msgs` ({url}`https://github.com/leanprover/lean4/issues/7191`).
 
 When used from the widget that appears in VSCode, they insert correctly-indented code.
 -/
@@ -19,7 +22,6 @@ warning: declaration uses `sorry`
 example : 1 = 1 := by
   have := 0
   calc?
-
 
 /--
 info: Create calc tactic:
@@ -43,7 +45,7 @@ warning: declaration uses `sorry`
 -/
 #guard_msgs in
 example (a : Nat) : a ≤ a := by
-  all_goals
+  focus
     calc?
 
 -- a deliberately long line
