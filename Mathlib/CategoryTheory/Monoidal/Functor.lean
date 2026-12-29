@@ -388,36 +388,25 @@ variable {F} in
 def ofIso {G : C ⥤ D} (e : F ≅ G) : G.OplaxMonoidal where
   η := e.inv.app _ ≫ η F
   δ X Y := e.inv.app _ ≫ δ F X Y ≫ (e.hom.app _ ⊗ₘ e.hom.app _)
-  δ_natural_left {X₁ X₂} f Y := by
-    rw [assoc, assoc, NatTrans.naturality_assoc, ← δ_natural_left_assoc,
-      tensorHom_def'_assoc, ← comp_whiskerRight, ← NatTrans.naturality,
-      comp_whiskerRight, tensorHom_def', whisker_exchange_assoc]
-  δ_natural_right {Y₁ Y₂} X f := by
-    rw [assoc, assoc, tensorHom_def'_assoc, ← whisker_exchange,
-      ← MonoidalCategory.whiskerLeft_comp_assoc,
-      ← NatTrans.naturality, MonoidalCategory.whiskerLeft_comp_assoc,
-      δ_natural_right_assoc, NatTrans.naturality_assoc, tensorHom_def']
+  δ_natural_left f Y := by
+    rw [assoc, assoc, tensorHom_comp_whiskerRight, ← e.hom.naturality,
+      ← whiskerRight_comp_tensorHom, δ_natural_left_assoc, e.inv.naturality_assoc]
+  δ_natural_right X f := by
+    rw [assoc, assoc, tensorHom_comp_whiskerLeft, ← e.hom.naturality,
+      ← whiskerLeft_comp_tensorHom, δ_natural_right_assoc, e.inv.naturality_assoc]
   oplax_associativity X Y Z := by
-    rw [assoc, assoc, assoc, assoc, tensorHom_def'_assoc,
-      ← comp_whiskerRight_assoc, Iso.hom_inv_id_app_assoc,
-      whisker_exchange_assoc, comp_whiskerRight_assoc,
-      associator_naturality_right, tensorHom_def, comp_whiskerRight_assoc,
-      associator_naturality_middle_assoc, associator_naturality_left_assoc,
-      oplax_associativity_assoc, NatTrans.naturality_assoc,
-      tensorHom_def_assoc, ← MonoidalCategory.whiskerLeft_comp (f := e.hom.app (Y ⊗ Z)),
-      Iso.hom_inv_id_app_assoc, MonoidalCategory.whiskerLeft_comp,
-      whisker_exchange_assoc, tensorHom_def, MonoidalCategory.whiskerLeft_comp]
+    rw [assoc, assoc, assoc, assoc, tensorHom_comp_whiskerRight_assoc, tensorHom_comp_whiskerLeft,
+      e.hom_inv_id_app_assoc, e.hom_inv_id_app_assoc, ← whiskerRight_comp_tensorHom_assoc,
+      ← whiskerLeft_comp_tensorHom, associator_naturality, associativity_assoc,
+      e.inv.naturality_assoc]
   oplax_left_unitality X := by
-    rw [assoc, assoc, NatTrans.naturality_assoc, tensorHom_def'_assoc,
-      ← comp_whiskerRight, Iso.hom_inv_id_app_assoc, whisker_exchange,
-      ← oplax_left_unitality_assoc, leftUnitor_inv_naturality_assoc,
-      ← MonoidalCategory.whiskerLeft_comp, Iso.inv_hom_id_app,
-      MonoidalCategory.whiskerLeft_id, comp_id]
+    rw [assoc, assoc, tensorHom_comp_whiskerRight, e.hom_inv_id_app_assoc, δ_comp_η_tensorHom,
+      e.inv.naturality_assoc]
+    simp
   oplax_right_unitality X := by
-    rw [assoc, assoc, NatTrans.naturality_assoc, tensorHom_def_assoc,
-      ← MonoidalCategory.whiskerLeft_comp, Iso.hom_inv_id_app_assoc, ← whisker_exchange,
-      ← oplax_right_unitality_assoc, rightUnitor_inv_naturality_assoc, ← comp_whiskerRight,
-      Iso.inv_hom_id_app, MonoidalCategory.whiskerRight_id, id_comp, Iso.hom_inv_id, comp_id]
+    rw [assoc, assoc, tensorHom_comp_whiskerLeft, e.hom_inv_id_app_assoc, δ_comp_tensorHom_η,
+      e.inv.naturality_assoc]
+    simp
 
 end
 
