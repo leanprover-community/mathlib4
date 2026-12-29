@@ -111,16 +111,16 @@ end UnitDisc
 
 end Continuous
 
-section ContDiff
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {U : Set E}
 
-variable [NormedAddCommGroup X] [NormedSpace ℂ X]
+section ContDiff
 
 /-- A nowhere zero continuously differentiable function on an open, simply connected set has a
   continuously differentiable logarithm. -/
 theorem exists_contDiffOn_eqOn_exp_comp
     (hUc : IsSimplyConnected U) (hUo : IsOpen U)
-    {g : X → ℂ} {n : WithTop ℕ∞} (hn : n ≠ 0) (hg : ContDiffOn ℂ n g U) (hU₀ : 0 ∉ g '' U) :
-    ∃ f : X → ℂ, ContDiffOn ℂ n f U ∧ EqOn (exp ∘ f) g U := by
+    {g : E → ℂ} {n : WithTop ℕ∞} (hn : n ≠ 0) (hg : ContDiffOn ℂ n g U) (hU₀ : 0 ∉ g '' U) :
+    ∃ f : E → ℂ, ContDiffOn ℂ n f U ∧ EqOn (exp ∘ f) g U := by
   obtain ⟨f, hfc, hf_eq⟩ := exists_continuousOn_eqOn_exp_comp hUc hUo hg.continuousOn hU₀
   refine ⟨f, fun z hz ↦ ContDiffAt.contDiffWithinAt ?_, hf_eq⟩
   rw [← contDiffAt_comp_iff_right_of_hasFDerivAt contDiff_exp.contDiffAt
@@ -132,9 +132,9 @@ theorem exists_contDiffOn_eqOn_exp_comp
   continuously differentiable `n`-th root.-/
 theorem exists_contDiffOn_pow_eq
     (hUc : IsSimplyConnected U) (hUo : IsOpen U)
-    {g : X → ℂ} {m : WithTop ℕ∞} (hm : m ≠ 0) (hga : ContDiffOn ℂ m g U) (hU₀ : 0 ∉ g '' U)
+    {g : E → ℂ} {m : WithTop ℕ∞} (hm : m ≠ 0) (hga : ContDiffOn ℂ m g U) (hU₀ : 0 ∉ g '' U)
     {n : ℕ} (hn : n ≠ 0) :
-    ∃ f : X → ℂ, ContDiffOn ℂ m f U ∧ ∀ x, f x ^ n = g x := by
+    ∃ f : E → ℂ, ContDiffOn ℂ m f U ∧ ∀ x, f x ^ n = g x := by
   classical
   rcases exists_contDiffOn_eqOn_exp_comp hUc hUo hm hga hU₀ with ⟨f, hfa, hf⟩
   refine ⟨U.piecewise (exp <| f · / n) (g · ^ (1 / n : ℂ)), ?_, fun z ↦ ?_⟩
@@ -149,13 +149,11 @@ end ContDiff
 
 section Analytic
 
-variable [NormedAddCommGroup X] [NormedSpace ℂ X]
-
 /-- A nowhere zero analytic function on an open, simply connected set has an analytic logarithm. -/
 theorem exists_analyticOnNhd_eqOn_exp_comp
     (hUc : IsSimplyConnected U) (hUo : IsOpen U)
-    {g : X → ℂ} (hga : AnalyticOnNhd ℂ g U) (hU₀ : 0 ∉ g '' U) :
-    ∃ f : X → ℂ, AnalyticOnNhd ℂ f U ∧ EqOn (exp ∘ f) g U := by
+    {g : E → ℂ} (hga : AnalyticOnNhd ℂ g U) (hU₀ : 0 ∉ g '' U) :
+    ∃ f : E → ℂ, AnalyticOnNhd ℂ f U ∧ EqOn (exp ∘ f) g U := by
   obtain ⟨f, hf, hf_eq⟩ := exists_contDiffOn_eqOn_exp_comp hUc hUo WithTop.top_ne_zero
     (hga.contDiffOn hUo.uniqueDiffOn) hU₀
   exact ⟨f, hUo.analyticOn_iff_analyticOnNhd.mp hf.analyticOn, hf_eq⟩
@@ -165,9 +163,9 @@ A nowhere zero analytic function on an open, simply connected set has an analyti
 -/
 theorem exists_analyticOnNhd_pow_eq
     (hUc : IsSimplyConnected U) (hUo : IsOpen U)
-    {g : X → ℂ} (hga : AnalyticOnNhd ℂ g U) (hU₀ : 0 ∉ g '' U)
+    {g : E → ℂ} (hga : AnalyticOnNhd ℂ g U) (hU₀ : 0 ∉ g '' U)
     {n : ℕ} (hn : n ≠ 0) :
-    ∃ f : X → ℂ, AnalyticOnNhd ℂ f U ∧ ∀ x, f x ^ n = g x := by
+    ∃ f : E → ℂ, AnalyticOnNhd ℂ f U ∧ ∀ x, f x ^ n = g x := by
   obtain ⟨f, hf, hf_eq⟩ := exists_contDiffOn_pow_eq hUc hUo WithTop.top_ne_zero (hga.contDiffOn
     hUo.uniqueDiffOn) hU₀ hn
   exact ⟨f, hUo.analyticOn_iff_analyticOnNhd.mp hf.analyticOn, hf_eq⟩
