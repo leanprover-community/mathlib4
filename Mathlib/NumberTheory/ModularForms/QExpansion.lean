@@ -393,11 +393,13 @@ protected theorem tendsto_atImInfty [ModularFormClass F Γ k] (hh : 0 < h)
   tendsto_atImInfty_of_hasSum_qExpansion hh
     (hasSum_qExpansion hh (periodic_comp_ofComplex f hΓ) (holo f) (bdd_at_infty f))
 
-/-- Version of `exp_decay_sub_atImInfty` stating a less precise result but easier to apply in
+/--
+Version of `exp_decay_sub_atImInfty` stating a less precise result but easier to apply in
 practice (not specifying the growth rate precisely).
 
 Note that the `Fact` hypothesis is automatically synthesized for arithmetic subgroups.
-The discreteness hypothesis may be unnecessary, but it is satisfied in the cases of interest. -/
+The discreteness hypothesis may be unnecessary, but it is satisfied in the cases of interest.
+-/
 theorem exp_decay_sub_atImInfty' [ModularFormClass F Γ k] [Γ.HasDetPlusMinusOne]
     [DiscreteTopology Γ] [Fact (IsCusp OnePoint.infty Γ)] :
     ∃ c > 0, (fun τ ↦ f τ - valueAtInfty f) =O[atImInfty] (fun τ ↦ Real.exp (-c * τ.im)) := by
@@ -713,9 +715,14 @@ lemma qExpansionAlgHom_apply [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictP
 
 open scoped DirectSum in
 @[simp]
+lemma toRingHom_qExpansionAlgHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
+    (qExpansionAlgHom h hh hΓ).toRingHom = qExpansionRingHom h hh hΓ :=
+  rfl
+
+open scoped DirectSum in
+@[deprecated toRingHom_qExpansionAlgHom +typeChanged (since := "2026-12-10")]
 lemma qExpansionAlgHom_toRingHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
-    (qExpansionAlgHom h hh hΓ : (⨁ k, ModularForm Γ k) →+* PowerSeries ℂ) =
-      qExpansionRingHom h hh hΓ :=
+    RingHom.ofClass (qExpansionAlgHom h hh hΓ) = qExpansionRingHom h hh hΓ :=
   rfl
 
 lemma qExpansion_of_mul [Γ.HasDetPlusMinusOne] (hh : 0 < h)

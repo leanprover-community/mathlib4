@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import Mathlib.LinearAlgebra.RootSystem.BaseExists
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The root system base associated to a Lie algebra basis
 -/
@@ -174,7 +171,7 @@ lemma lieSpan_range_union_eq_top_of_mem_rootSpace [IsKilling K L] (b : (rootSyst
   The `suffices` proof here was previously solved by `grind`. Previously, `grind` did not introduce
   any arguments because of the `noImplicitLambda` metadata produced by `have` / `suffices`.
   This lead to a variable `α : H.root` in scope which `grind` could use in `h`. However, after
-  https://github.com/leanprover/lean4/pull/15745, `grind` simply introduces the subtype `H.root`
+  {url}`https://github.com/leanprover/lean4/pull/15745`, `grind` simply introduces the subtype `H.root`
   with `cases eager Subtype`, leading to no value of type `α : H.root` being in scope and instead
   only its components `val : Weight K (↥H) L` and `property : val ∈ {α | ¬α.IsZero}`. Because it
   eagerly reduces the `Subtype.val` application in the goal here, it ends up not being able to

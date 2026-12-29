@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submodules of a module
 
@@ -62,7 +59,7 @@ initialize_simps_projections Submodule (carrier → coe, as_prefix coe)
 
 /-- The actual `Submodule` obtained from an element of a `SMulMemClass` and `AddSubmonoidClass`. -/
 @[simps]
-def ofClass {S R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [SetLike S M]
+protected def ofClass {S R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [SetLike S M]
     [AddSubmonoidClass S M] [SMulMemClass S R M] (s : S) : Submodule R M where
   carrier := s
   add_mem' := add_mem

@@ -12,6 +12,7 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 # Over and under categories
 
 Over (and under) categories are special cases of comma categories.
+
 * If `L` is the identity functor and `R` is a constant functor, then `Comma L R` is the "slice" or
   "over" category over the object `R` maps to.
 * Conversely, if `L` is a constant functor and `R` is the identity functor, then `Comma L R` is the
@@ -90,7 +91,7 @@ theorem OverMorphism.ext {X : T} {U V : Over X} {f g : U ⟶ V} (h : f.left = g.
   CostructuredArrow.ext f g h
 
 @[to_dual (attr := simp)]
-theorem over_right (U : Over X) : U.right = ⟨⟨⟩⟩ := by simp only
+theorem over_right (U : Over X) : U.right = ⟨⟨⟩⟩ := by simp
 
 @[to_dual (attr := simp)]
 theorem id_left (U : Over X) : Hom.left (𝟙 U) = 𝟙 U.left :=
@@ -549,7 +550,8 @@ def _root_.CategoryTheory.Functor.FullyFaithful.over (h : F.FullyFaithful) :
     (post (X := X) F).FullyFaithful where
   preimage {A B} f := Over.homMk (h.preimage f.left) <| h.map_injective (by simpa using Over.w f)
 
-/-- If `G` is a right adjoint, then so is `post G : Over Y ⥤ Over (G Y)`.
+/--
+If `G` is a right adjoint, then so is `post G : Over Y ⥤ Over (G Y)`.
 
 If the left adjoint of `G` is `F`, then the left adjoint of `post G` is given by
 `(X ⟶ G Y) ↦ (F X ⟶ F G Y ⟶ Y)`. -/

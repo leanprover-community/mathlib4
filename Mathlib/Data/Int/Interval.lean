@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Ring.CharZero
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Order.Interval.Finset.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite intervals of integers
 
@@ -148,7 +145,7 @@ theorem image_Ico_emod (n a : ℤ) (h : 0 ≤ a) : (Ico n (n + a)).image (· % a
   ext i
   simp only [mem_image, mem_Ico]
   constructor
-  · rintro ⟨i, _, rfl⟩
+  · rintro ⟨i, -, rfl⟩
     exact ⟨emod_nonneg i ha.ne', emod_lt_of_pos i ha⟩
   rintro ⟨hi₀, hia⟩
   have hn := Int.emod_add_mul_ediv n a

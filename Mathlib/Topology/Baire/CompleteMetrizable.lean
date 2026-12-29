@@ -9,9 +9,6 @@ public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # First Baire theorem
 
@@ -25,7 +22,7 @@ open scoped Uniformity ENNReal
 
 variable {X : Type*} [TopologicalSpace X] [IsCompletelyPseudoMetrizableSpace X]
 
-/-- **First Baire theorem**: a completely pseudometrizable topological space has Baire property. -/
+/-- *First Baire theorem*: a completely pseudometrizable topological space has Baire property. -/
 @[wikidata Q1052678]
 instance (priority := 100) BaireSpace.of_completelyPseudoMetrizable : BaireSpace X := by
   let _ := upgradeIsCompletelyPseudoMetrizable X

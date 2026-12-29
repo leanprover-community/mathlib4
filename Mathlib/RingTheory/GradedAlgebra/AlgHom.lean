@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `R`-linear homomorphisms of graded algebras
 
@@ -55,7 +52,7 @@ variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [AlgHomClass F R
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [AlgHomClass F R A B]` into an actual `GradedAlgHom`.
 
 In future mathlib this will be deprioritised in favour of using structural projections. -/
-def ofClass (f : F) : 𝒜 →ₐᵍ[R] ℬ :=
+protected def ofClass (f : F) : 𝒜 →ₐᵍ[R] ℬ :=
   { (AlgHom.ofClass f), (.ofClass f : 𝒜 →+*ᵍ ℬ) with }
 
 end ofClass
@@ -83,11 +80,11 @@ attribute [coe] GradedAlgHom.toAlgHom
 instance : CoeOut (𝒜 →ₐᵍ[R] ℬ) (A →ₐ[R] B) := ⟨toAlgHom⟩
 
 @[simp] lemma toAlgHom_ofClass {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ]
-    [AlgHomClass F R A B] (f : F) : (ofClass f : A →ₐ[R] B) = AlgHom.ofClass f := rfl
+    [AlgHomClass F R A B] (f : F) : (GradedAlgHom.ofClass f : A →ₐ[R] B) = AlgHom.ofClass f := rfl
 
 @[simp] lemma toGradedRingHom_ofClass {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ]
     [AlgHomClass F R A B] (f : F) :
-    ((ofClass f).toGradedRingHom : 𝒜 →+*ᵍ ℬ) = GradedRingHom.ofClass f := rfl
+    ((GradedAlgHom.ofClass f).toGradedRingHom : 𝒜 →+*ᵍ ℬ) = GradedRingHom.ofClass f := rfl
 
 initialize_simps_projections GradedAlgHom (toFun → apply)
 
@@ -125,8 +122,10 @@ theorem toGradedRingHom_injective : Function.Injective (toGradedRingHom (𝒜 :=
 theorem coe_linearMap_injective : Function.Injective ((↑) : (𝒜 →ₐᵍ[R] ℬ) → A →ₗ[R] B) :=
   AlgHom.toLinearMap_injective.comp coe_toAlgHom_injective
 
-theorem coe_ringHom_injective : Function.Injective ((↑) : (𝒜 →ₐᵍ[R] ℬ) → A →+* B) :=
+theorem ringHomOfClass_injective : Function.Injective (RingHom.ofClass : (𝒜 →ₐᵍ[R] ℬ) → A →+* B) :=
   AlgHom.toRingHom_injective.comp coe_toAlgHom_injective
+
+@[deprecated (since := "2026-12-09")] alias coe_ringHom_injective := ringHomOfClass_injective
 
 theorem toMonoidHom_injective : Function.Injective ((↑) : (𝒜 →ₐᵍ[R] ℬ) → A →* B) :=
   AlgHom.toMonoidHom_injective.comp coe_toAlgHom_injective
@@ -252,7 +251,7 @@ end
 section restrictScalars
 
 /-- Restrict the base ring to a "smaller" ring. -/
-@[coe, simps!] def restrictScalars (R₀ : Type*) [CommSemiring R₀] [Algebra R₀ R]
+@[coe] def restrictScalars (R₀ : Type*) [CommSemiring R₀] [Algebra R₀ R]
     [Algebra R₀ A] [Algebra R₀ B] [IsScalarTower R₀ R A] [IsScalarTower R₀ R B]
     (f : 𝒜 →ₐᵍ[R] ℬ) : (𝒜 · |>.restrictScalars R₀) →ₐᵍ[R₀] (ℬ · |>.restrictScalars R₀) :=
   { f.toAlgHom.restrictScalars R₀, f with }
@@ -260,6 +259,8 @@ section restrictScalars
 variable (R₀ : Type*) [CommSemiring R₀] [Algebra R₀ R]
     [Algebra R₀ A] [Algebra R₀ B] [IsScalarTower R₀ R A] [IsScalarTower R₀ R B]
     (f : 𝒜 →ₐᵍ[R] ℬ)
+
+@[simp] lemma restrictScalars_apply (a : A) : f.restrictScalars R₀ a = f a := rfl
 
 @[simp] lemma coe_restrictScalars : ⇑(f.restrictScalars R₀) = f := rfl
 
