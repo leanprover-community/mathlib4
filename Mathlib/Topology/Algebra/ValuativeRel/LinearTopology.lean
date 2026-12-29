@@ -50,9 +50,10 @@ section IsIntegers
 variable {A : Type*} [CommRing A] [ValuativeRel A] {O : Type*} [CommRing O] [Algebra O A]
   [TopologicalSpace A] [IsValuativeTopology A]
 
-theorem _root_.Valuation.IsIntegers.isLinearTopology (hO : (valuation A).IsIntegers O) :
-    IsLinearTopology O A :=
-  have := hO.isIntegerSMul
+theorem _root_.Valuation.IsIntegers.isLinearTopology {Γ₀ : Type*}
+    [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation A Γ₀} [v.Compatible]
+    (hO : v.IsIntegers O) : IsLinearTopology O A :=
+  have := hO.of_compatible.isIntegerSMul
   .of_isIntegerSMul
 
 end IsIntegers

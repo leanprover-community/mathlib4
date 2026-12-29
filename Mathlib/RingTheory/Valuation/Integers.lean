@@ -557,8 +557,8 @@ lemma ltSubmodule_v_le_of_mem {K : Type*} [Field K] {v : Valuation K Γ₀}
   (leSubmodule_v_le_of_mem v hx).trans' (ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe _ _ _)
 
 lemma comap_integer_smul_le (o x : 𝓞) :
-    v.comap v.integer.subtype (o • x) ≤ v.comap v.integer.subtype x := by
-  simpa [comap_apply] using mul_le_of_le_one_of_le o.prop le_rfl
+    v.comap v.integer.subtype (o • x) ≤ v.comap v.integer.subtype x :=
+  v.valuation_integer_smul_le o x
 
 /-- The ideal of elements of the valuation subring whose valuation is less than or equal to a
 certain value. -/

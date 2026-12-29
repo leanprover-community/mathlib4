@@ -972,8 +972,8 @@ class IsIntegerSMul (O R : Type*) [Semiring R] [ValuativeRel R] [SMul O R] : Pro
 lemma smul_vle {O : Type*} [SMul O R] [IsIntegerSMul O R] (o : O) (r : R) : o • r ≤ᵥ r :=
   IsIntegerSMul.smul_vle o r
 
-/-- A ring with a valuative relation is its own ring of integers, i.e. all of its elements have
-relative valuation at most one. -/
+/-- A ring with a valuative relation all of whose elements have relative valuation at most one,
+i.e. which acts on itself without increasing the valuation. -/
 abbrev IsIntegerRing (R : Type*) [Semiring R] [ValuativeRel R] : Prop := IsIntegerSMul R R
 
 variable (R) in
@@ -981,15 +981,9 @@ lemma vle_one_of_isIntegerRing [IsIntegerRing R] (x : R) : x ≤ᵥ 1 := by
   simpa using smul_vle x (1 : R)
 
 lemma isIntegerSMul_iff_forall_smul_one_vle_one {O : Type*} [SMul O R] [IsScalarTower O R R] :
-    IsIntegerSMul O R ↔ ∀ o : O, o • (1 : R) ≤ᵥ 1 := by
-  constructor
-  · intro _ o
-    exact smul_vle o 1
-  · intro h
-    constructor
-    intro o x
-    rw [← one_mul x, ← smul_mul_assoc]
-    exact mul_vle_mul_left (h o) _
+    IsIntegerSMul O R ↔ ∀ o : O, o • (1 : R) ≤ᵥ 1 :=
+  ⟨fun _ o ↦ smul_vle o 1, fun h ↦ ⟨fun o x ↦ by
+    simpa [smul_mul_assoc] using mul_vle_mul_left (h o) x⟩⟩
 
 section Valuation
 
