@@ -5,11 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Point.Category
-public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
-public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Types
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
-public import Mathlib.CategoryTheory.Types.Epimorphisms
+public import Mathlib.CategoryTheory.Sites.Point.Category
+
+import Mathlib.CategoryTheory.Sites.Point.Skyscraper
+import Mathlib.CategoryTheory.Types.Epimorphisms
 
 /-!
 # Conservative families of points
@@ -27,7 +27,6 @@ and they are also jointly faithful.
 We provide a constructor `ObjectProperty.IsConservativeFamilyOfPoints.mk'`
 which allows to verify that a family of points is conservative
 using a condition involving covering sieves (SGA 4 IV 6.5 (a)).
-
 -/
 
 public section
@@ -137,7 +136,6 @@ lemma jointly_reflect_isLocallySurjective
 
 end
 
-set_option backward.defeqAttrib.useBackward true in
 lemma jointly_reflect_ofArrows_mem
     [HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
     (hP : P.IsConservativeFamilyOfPoints)
@@ -146,7 +144,7 @@ lemma jointly_reflect_ofArrows_mem
       ∀ (Φ : P.FullSubcategory) (x : Φ.obj.fiber.obj X),
         ∃ (i : ι) (y : Φ.obj.fiber.obj (U i)), Φ.obj.fiber.map (f i) y = x := by
   refine ⟨fun hf Φ x ↦ ?_, fun hf ↦ ?_⟩
-  · obtain ⟨Z, _, ⟨_, p, _, ⟨i⟩, rfl⟩, z, rfl⟩ := Φ.obj.jointly_surjective _ hf x
+  · obtain ⟨Z, -, ⟨-, p, -, ⟨i⟩, rfl⟩, z, rfl⟩ := Φ.obj.jointly_surjective _ hf x
     exact ⟨i, Φ.obj.fiber.map p z, by simp⟩
   · rw [J.ofArrows_mem_iff_isLocallySurjective_sigmaDesc_shrinkYoneda_map]
     refine hP.jointly_reflect_isLocallySurjective _ (fun Φ x ↦ ?_)
@@ -154,10 +152,9 @@ lemma jointly_reflect_ofArrows_mem
     obtain ⟨i, y, rfl⟩ := hf Φ x
     refine ⟨Φ.obj.presheafFiber.map (Sigma.ι (fun i ↦ shrinkYoneda.{w}.obj (U i)) i)
       (Φ.obj.shrinkYonedaCompPresheafFiberIso.inv.app _ y), ?_⟩
-    have := ConcreteCategory.congr_hom
-      (Φ.obj.shrinkYonedaCompPresheafFiberIso.inv.naturality (f i)) y
+    have := congr($(Φ.obj.shrinkYonedaCompPresheafFiberIso.inv.naturality (f i)) y)
     dsimp at this ⊢
-    rw [this, ← Sigma.ι_desc (fun i ↦ shrinkYoneda.{w}.map (f i)) i, Functor.map_comp]
+    rw [this, ← Sigma.ι_comp_desc (fun i ↦ shrinkYoneda.{w}.map (f i)) i, Functor.map_comp]
     rfl
 
 lemma jointly_reflect_ofArrows_mem_of_small
@@ -168,7 +165,7 @@ lemma jointly_reflect_ofArrows_mem_of_small
       ∀ (Φ : P.FullSubcategory) (x : Φ.obj.fiber.obj X),
         ∃ (i : ι) (y : Φ.obj.fiber.obj (U i)), Φ.obj.fiber.map (f i) y = x := by
   refine ⟨fun hf Φ x ↦ ?_, fun hf ↦ ?_⟩
-  · obtain ⟨Z, _, ⟨_, p, _, ⟨i⟩, rfl⟩, z, rfl⟩ := Φ.obj.jointly_surjective _ hf x
+  · obtain ⟨Z, -, ⟨-, p, -, ⟨i⟩, rfl⟩, z, rfl⟩ := Φ.obj.jointly_surjective _ hf x
     exact ⟨i, Φ.obj.fiber.map p z, by simp⟩
   · let ι' : Type _ := Σ (Φ : P.FullSubcategory), Φ.obj.fiber.obj X
     choose i y hy using fun (j : ι') ↦ hf j.1 j.2
@@ -178,12 +175,11 @@ lemma jointly_reflect_ofArrows_mem_of_small
     · rw [hP.jointly_reflect_ofArrows_mem]
       exact fun Φ x ↦ ⟨_, _, hy ⟨Φ, x⟩⟩
 
-set_option backward.defeqAttrib.useBackward true in
 private lemma mk'.isLocallySurjective
     (hP : ∀ ⦃X : C⦄ (S : Sieve X) (_ : ∀ (Φ : P.FullSubcategory) (x : Φ.obj.fiber.obj X),
       ∃ (Y : C) (g : Y ⟶ X) (_ : S g) (y : Φ.obj.fiber.obj Y), Φ.obj.fiber.map g y = x),
         S ∈ J X)
-    {F₁ F₂ : Cᵒᵖ ⥤ Type w} (f : F₁ ⟶ F₂) [Mono f]
+    {F₁ F₂ : Cᵒᵖ ⥤ Type w} (f : F₁ ⟶ F₂)
     (hf : ∀ (Φ : P.FullSubcategory), Function.Surjective (Φ.obj.presheafFiber.map f)) :
     Presheaf.IsLocallySurjective J f := by
   wlog hF₂ : ∃ (U : C), F₂ = shrinkYoneda.obj U generalizing F₁ F₂
@@ -201,8 +197,7 @@ private lemma mk'.isLocallySurjective
       (Presheaf.imageSieve_mem J f' (shrinkYonedaObjObjEquiv.symm (𝟙 U)))
     rintro V g ⟨v, hv⟩
     refine ⟨(pullback.fst f (shrinkYonedaEquiv.{w}.symm s)).app _ v, ?_⟩
-    refine (ConcreteCategory.congr_hom (NatTrans.congr_app
-      (pullback.condition (f := f)) (op V)) _).trans ?_
+    refine congr($(pullback.condition (f := f)).app (op V) _).trans ?_
     dsimp at hv ⊢
     refine (congr_arg _ hv).trans ?_
     refine (congr_arg _ (shrinkYoneda_obj_map_shrinkYonedaObjObjEquiv_symm g.op (𝟙 _))).trans ?_
@@ -228,7 +223,7 @@ private lemma mk'.isLocallySurjective
     · rw [← Φ.obj.presheafFiber_map_shrinkYoneda_map_shrinkYonedaCompPresheafFiberIso_inv_app]
       exact Φ.obj.shrinkYonedaCompPresheafFiberIso.inv.naturality_apply t v
     · rw [← hx₁]
-      refine Eq.trans (congr_arg _ ht)
+      exact Eq.trans (congr_arg _ ht)
         (Φ.obj.toPresheafFiber_naturality_apply f _ v y).symm
 
 /- Let `P` be family of points of a site `(C, J)`, we show that `P` is a conservative

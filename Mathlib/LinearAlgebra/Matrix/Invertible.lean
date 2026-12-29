@@ -6,7 +6,8 @@ Authors: Eric Wieser, Ahmad Alkhalawi
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
-public import Mathlib.Tactic.Abel
+
+import Mathlib.Tactic.Abel
 
 /-! # Extra lemmas about invertible matrices
 
@@ -24,7 +25,6 @@ in `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean`.
 -/
 
 @[expose] public section
-
 
 open scoped Matrix
 
@@ -112,7 +112,7 @@ instance invertibleTranspose [Invertible A] : Invertible Aᵀ where
 
 lemma transpose_invOf [Invertible A] [Invertible Aᵀ] : (⅟A)ᵀ = ⅟(Aᵀ) := by
   let := invertibleTranspose A
-  convert! (rfl : _ = ⅟(Aᵀ))
+  convert (rfl : _ = ⅟(Aᵀ))
 
 /-- `Aᵀ` is invertible when `A` is. -/
 @[implicit_reducible]
@@ -193,7 +193,7 @@ def invertibleAddMulMul : Invertible (A + U * C * V) where
   invOf_mul_self := add_mul_mul_invOf_mul_eq_one' _ _ _ _
   mul_invOf_self := add_mul_mul_invOf_mul_eq_one _ _ _ _
 
-/-- The **Woodbury Identity** (`⅟` version).
+/-- The *Woodbury Identity* (`⅟` version).
 
 See `Matrix.invOf_add_mul_mul'` for the Binomial Inverse Theorem. -/
 theorem invOf_add_mul_mul [Invertible (A + U * C * V)] :
@@ -237,7 +237,7 @@ def invertibleAddMulMul' : Invertible (A + U * C * V) where
   invOf_mul_self := add_mul_mul_mul_invOf_eq_one' A U C V
   mul_invOf_self := add_mul_mul_mul_invOf_eq_one A U C V
 
-/-- The **Binomial Inverse Theorem** (`⅟` version).
+/-- The *Binomial Inverse Theorem* (`⅟` version).
 
 See `Matrix.invOf_add_mul_mul` for the Woodbury identity. -/
 theorem invOf_add_mul_mul' [Invertible (A + U * C * V)] :

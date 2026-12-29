@@ -5,9 +5,8 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Logic.Function.Basic
-public import Mathlib.Data.Set.Defs
 public import Mathlib.Data.Nat.Notation
+public import Mathlib.Logic.Function.Basic
 
 /-!
 # Relations holding pairwise
@@ -75,11 +74,11 @@ theorem pairwise_fin_succ_iff {n : ℕ} {R : Fin n.succ → Fin n.succ → Prop}
 
 theorem pairwise_fin_succ_iff_of_isSymm {n : ℕ} {R : Fin n.succ → Fin n.succ → Prop} [Std.Symm R] :
     Pairwise R ↔ (∀ j, R 0 (Fin.succ j)) ∧ Pairwise fun i j => R (Fin.succ i) (Fin.succ j) := by
-  simp only [pairwise_fin_succ_iff, comm (b := 0) (r := R), and_self_left]
+  simp [pairwise_fin_succ_iff, comm (b := 0) (r := R)]
 
 namespace Set
 
-/-- The relation `r` holds pairwise on the set `s` if `r x y` for all *distinct* `x y ∈ s`. -/
+/-- The relation `r` holds pairwise on the set `s` if `r x y` for all _distinct_ `x y ∈ s`. -/
 protected def Pairwise (s : Set α) (r : α → α → Prop) :=
   ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y
 
@@ -110,8 +109,6 @@ theorem Pairwise.of_forall₂ (h : ∀ ⦃a⦄, a ∈ s → ∀ ⦃b⦄, b ∈ s
 
 @[deprecated (since := "2026-08-14")]
 alias _root_.Std.Refl.set_pairwise_iff := pairwise_iff_of_refl
-@[deprecated (since := "2026-03-27")]
-alias _root_.Reflexive.set_pairwise_iff := pairwise_iff_of_refl
 
 theorem Pairwise.on_injective (hs : s.Pairwise r) (hf : Function.Injective f) (hfs : ∀ x, f x ∈ s) :
     Pairwise (r on f) := fun i j hij => hs (hfs i) (hfs j) (hf.ne hij)

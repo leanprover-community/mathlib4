@@ -6,8 +6,8 @@ Authors: Aaron Anderson
 module
 
 public import Mathlib.Algebra.Ring.Action.Rat
-public import Mathlib.RingTheory.HahnSeries.Multiplication
 public import Mathlib.Data.Rat.Cast.Lemmas
+public import Mathlib.RingTheory.HahnSeries.Multiplication
 
 /-!
 # Summable families of Hahn Series
@@ -17,6 +17,7 @@ function. This theory is applied to characterize invertible Hahn series whose co
 commutative domain.
 
 ## Main Definitions
+
 * `HahnSeries.SummableFamily` is a family of Hahn series such that the union of the supports
   is partially well-ordered and only finitely many are nonzero at any given coefficient. Note that
   this is different from `Summable` in the valuation topology, because there are topologically
@@ -32,6 +33,7 @@ commutative domain.
   the summable family takes the junk value of zero.
 
 ## Main results
+
 * `HahnSeries.isUnit_iff`: If `R` is a commutative domain, and `Γ` is a linearly ordered additive
   commutative group, then a Hahn series is a unit if and only if its leading term is a unit in `R`.
 * `HahnSeries.SummableFamily.hsum_smul`:   `smul` is compatible with `hsum`.
@@ -39,14 +41,15 @@ commutative domain.
   sums is equal to the sum of pointwise products.
 
 ## TODO
+
 * Summable Pi families
 
 ## References
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section
-
 
 open Finset Function
 
@@ -78,6 +81,7 @@ section AddCommMonoid
 
 variable [PartialOrder Γ] [AddCommMonoid R]
 
+@[macro_inline]
 instance : FunLike (SummableFamily Γ R α) α R⟦Γ⟧ where
   coe := toFun
   coe_injective | ⟨_, _, _⟩, ⟨_, _, _⟩, rfl => rfl
@@ -137,7 +141,6 @@ theorem coe_zero : ((0 : SummableFamily Γ R α) : α → R⟦Γ⟧) = 0 :=
 
 theorem zero_apply {a : α} : (0 : SummableFamily Γ R α) a = 0 :=
   rfl
-
 
 section SMul
 
@@ -203,7 +206,7 @@ theorem hsum_zero : (0 : SummableFamily Γ R α).hsum = 0 := by
 theorem support_hsum_subset {s : SummableFamily Γ R α} : s.hsum.support ⊆ ⋃ a : α, (s a).support :=
   fun g hg => by
   rw [mem_support, coeff_hsum, finsum_eq_sum _ (s.finite_co_support _)] at hg
-  obtain ⟨a, _, h2⟩ := exists_ne_zero_of_sum_ne_zero hg
+  obtain ⟨a, -, h2⟩ := exists_ne_zero_of_sum_ne_zero hg
   rw [Set.mem_iUnion]
   exact ⟨a, h2⟩
 
@@ -286,7 +289,7 @@ def smulFamily [AddCommMonoid V] [SMulWithZero R V] (f : α → R) (s : Summable
     exact Exists.intro i <| right_ne_zero_of_smul hi
   finite_co_support' g := by
     refine Set.Finite.subset (s.finite_co_support g) fun i hi => ?_
-    simp_all only [coeff_smul, ne_eq, Set.mem_ofPred_eq, Function.mem_support]
+    simp only [ne_eq, Function.mem_support]
     exact right_ne_zero_of_smul hi
 
 theorem hsum_smulFamily [AddCommMonoid V] [SMulWithZero R V] (f : α → R)
@@ -297,7 +300,7 @@ theorem hsum_smulFamily [AddCommMonoid V] [SMulWithZero R V] (f : α → R)
 theorem le_hsum_support_mem {s : SummableFamily Γ R α} {g g' : Γ}
     (hg : ∀ b : α, ∀ g' ∈ (s b).support, g ≤ g') (hg' : g' ∈ s.hsum.support) : g ≤ g' := by
   rw [mem_support, coeff_hsum_eq_sum] at hg'
-  obtain ⟨i, _, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero hg'
+  obtain ⟨i, -, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero hg'
   exact hg i g' hi
 
 theorem hsum_orderTop_of_le {s : SummableFamily Γ R α} {g : Γ} {a : α} (ha : g = (s a).orderTop)
@@ -358,7 +361,6 @@ theorem coe_sub (s t : SummableFamily Γ R α) : ⇑(s - t) = s - t :=
 theorem sub_apply : (s - t) a = s a - t a :=
   rfl
 
-
 instance : AddCommGroup (SummableFamily Γ R α) := fast_instance%
   DFunLike.coe_injective.addCommGroup _ coe_zero coe_add coe_neg coe_sub
     (fun _ _ => coe_smul' _ _) (fun _ _ => coe_smul' _ _)
@@ -376,8 +378,7 @@ theorem smul_support_subset_prod (s : SummableFamily Γ R α)
     (Function.support fun (i : α × β) ↦ (s i.1).coeff gh.1 • (t i.2).coeff gh.2) ⊆
     ((s.finite_co_support' gh.1).prod (t.finite_co_support' gh.2)).toFinset := by
   intro _ hab
-  simp_all only [Function.mem_support, ne_eq, Set.Finite.coe_toFinset, Set.mem_prod,
-    Set.mem_ofPred_eq]
+  simp only [ne_eq, Set.Finite.coe_toFinset, Set.mem_prod, Set.mem_ofPred_eq]
   exact ⟨left_ne_zero_of_smul hab, right_ne_zero_of_smul hab⟩
 
 theorem hasFiniteSupport_smul (s : SummableFamily Γ R α)
@@ -385,8 +386,6 @@ theorem hasFiniteSupport_smul (s : SummableFamily Γ R α)
     (fun (i : α × β) ↦ (s i.1).coeff gh.1 • (t i.2).coeff gh.2).HasFiniteSupport :=
   Set.Finite.subset (Set.toFinite ((s.finite_co_support' gh.1).prod
     (t.finite_co_support' gh.2)).toFinset) (smul_support_subset_prod s t gh)
-
-@[deprecated (since := "2026-03-03")] alias smul_support_finite := hasFiniteSupport_smul
 
 variable [VAdd Γ Γ'] [IsOrderedCancelVAdd Γ Γ']
 
@@ -407,7 +406,7 @@ theorem isPWO_iUnion_support_prod_smul {s : α → R⟦Γ⟧} {t : β → V⟦Γ
     contrapose! hx
     rw [mem_support, not_not, HahnModule.coeff_smul, hx, sum_empty]
   refine Set.Subset.trans (Set.iUnion_mono fun a => (hsupp a)) ?_
-  simp_all only [Set.iUnion_subset_iff, Prod.forall]
+  simp only [Set.iUnion_subset_iff, Prod.forall]
   exact fun a b => Set.vadd_subset_vadd (Set.subset_iUnion_of_subset a fun x y ↦ y)
     (Set.subset_iUnion_of_subset b fun x y ↦ y)
 
@@ -703,11 +702,11 @@ theorem pow_finite_co_support {x : R⟦Γ⟧} (hx : 0 < x.orderTop) (g : Γ) :
   refine ((((antidiagonal x.isPWO_support hpwo y).finite_toSet.biUnion
     fun ij hij => hy ij.snd (mem_antidiagonal.1 (mem_coe.1 hij)).2.1 ?_).image Nat.succ).union
       (Set.finite_singleton 0)).subset ?_
-  · obtain ⟨hi, _, rfl⟩ := mem_antidiagonal.1 (mem_coe.1 hij)
+  · obtain ⟨hi, -, rfl⟩ := mem_antidiagonal.1 (mem_coe.1 hij)
     exact lt_add_of_pos_left ij.2 <| lt_of_lt_of_le ((zero_lt_orderTop_iff h0).mp hx) <|
       order_le_of_coeff_ne_zero <| Function.mem_support.mp hi
-  · rintro (_ | n) hn
-    · exact Set.mem_union_right _ (Set.mem_singleton 0)
+  · rintro (- | n) hn
+    · exact Set.mem_union_right _ (Set.mem_singleton_self 0)
     · obtain ⟨i, hi, j, hj, rfl⟩ := support_mul_subset hn
       refine Set.mem_union_left _ ⟨n, Set.mem_iUnion.2 ⟨⟨j, i⟩, Set.mem_iUnion.2 ⟨?_, hi⟩⟩, rfl⟩
       simp only [mem_coe, mem_antidiagonal, mem_support, ne_eq, Set.mem_iUnion]
@@ -760,7 +759,7 @@ theorem embDomain_succ_smul_powers :
     (x • powers x).embDomain ⟨Nat.succ, Nat.succ_injective⟩ =
       powers x - ofFinsupp (Finsupp.single 0 1) := by
   apply SummableFamily.ext
-  rintro (_ | n)
+  rintro (- | n)
   · simp [hx]
   · -- FIXME: smul_eq_mul introduces type confusion between HahnModule and HahnSeries.
     simp [embDomain_apply, of_symm_smul_of_eq_mul, powers_of_orderTop_pos hx, pow_succ',
@@ -782,12 +781,14 @@ section CommRing
 
 variable [AddCommMonoid Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] [CommRing R]
 
-theorem one_minus_single_neg_mul {x y : R⟦Γ⟧} {r : R} (hr : r * x.leadingCoeff = 1)
+theorem one_sub_single_neg_mul {x y : R⟦Γ⟧} {r : R} (hr : r * x.leadingCoeff = 1)
     (hxy : x = y + single x.order x.leadingCoeff) (oinv : Γ) (hxo : oinv + x.order = 0) :
     1 - single oinv r * x = -(single oinv r * y) := by
   nth_rw 1 [hxy]
   rw [mul_add, single_mul_single, hr, hxo,
     sub_add_eq_sub_sub_swap, sub_eq_neg_self, sub_eq_zero_of_eq single_zero_one.symm]
+
+@[deprecated (since := "2026-10-06")] alias one_minus_single_neg_mul := one_sub_single_neg_mul
 
 theorem unit_aux (x : R⟦Γ⟧) {r : R} (hr : r * x.leadingCoeff = 1)
     (oinv : Γ) (hxo : oinv + x.order = 0) :
@@ -803,7 +804,7 @@ theorem unit_aux (x : R⟦Γ⟧) {r : R} (hr : r * x.leadingCoeff = 1)
       refine pos_of_lt_add_right (a := x.order) ?_
       rw [← add_assoc, add_comm x.order, hxo, zero_add]
       exact order_lt_order_of_eq_add_single (sub_add_cancel x _).symm hy
-    rw [one_minus_single_neg_mul hr (sub_add_cancel x _).symm _ hxo, orderTop_neg]
+    rw [one_sub_single_neg_mul hr (sub_add_cancel x _).symm _ hxo, orderTop_neg]
     exact zero_lt_orderTop_of_order hy'
 
 theorem isUnit_of_isUnit_leadingCoeff_AddUnitOrder {x : R⟦Γ⟧} (hx : IsUnit x.leadingCoeff)

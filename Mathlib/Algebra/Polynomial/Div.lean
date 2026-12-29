@@ -5,11 +5,12 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 -/
 module
 
-public import Mathlib.Algebra.Field.IsField
 public import Mathlib.Algebra.Polynomial.Inductions
 public import Mathlib.Algebra.Polynomial.Monic
-public import Mathlib.Order.Lattice.Nat
 public import Mathlib.RingTheory.Multiplicity
+
+import Mathlib.Algebra.Field.IsField
+import Mathlib.Order.Lattice.Nat
 
 /-!
 # Division of univariate polynomials
@@ -23,7 +24,7 @@ We also define `rootMultiplicity`.
 
 noncomputable section
 
-open Polynomial
+open AddMonoidAlgebra Polynomial
 
 open Finset
 
@@ -43,7 +44,7 @@ theorem X_dvd_iff {f : R[X]} : X ∣ f ↔ f.coeff 0 = 0 :=
 
 theorem X_pow_dvd_iff {f : R[X]} {n : ℕ} : X ^ n ∣ f ↔ ∀ d < n, f.coeff d = 0 :=
   ⟨fun ⟨g, hgf⟩ d hd => by
-    simp only [hgf, coeff_X_pow_mul', ite_eq_right_iff, not_le_of_gt hd, IsEmpty.forall_iff],
+    simp [hgf, coeff_X_pow_mul', not_le_of_gt hd],
     fun hd => by
     induction n with
     | zero => simp [pow_zero]
@@ -72,7 +73,7 @@ theorem finiteMultiplicity_of_degree_pos_of_monic (hp : (0 : WithBot ℕ) < degr
           hr0, not_false_eq_true]
     have hnp : 0 < natDegree p := Nat.cast_lt.1 <| by
       rw [← degree_eq_natDegree hp0]; exact hp
-    have := congr_arg natDegree hr
+    have := congr(natDegree $hr)
     rw [natDegree_mul' hpnr0, natDegree_pow' hpn0', add_mul, add_assoc] at this
     exact
       ne_of_lt
@@ -133,7 +134,7 @@ def divByMonic (p q : R[X]) : R[X] :=
   letI := Classical.decEq R
   if hq : Monic q then (divModByMonicAux p hq).1 else 0
 
-/-- `modByMonic`, denoted as `p  %ₘ q`, gives the remainder of `p` by a monic polynomial `q`. -/
+/-- `modByMonic`, denoted as `p %ₘ q`, gives the remainder of `p` by a monic polynomial `q`. -/
 def modByMonic (p q : R[X]) : R[X] :=
   letI := Classical.decEq R
   if hq : Monic q then (divModByMonicAux p hq).2 else p
@@ -298,7 +299,7 @@ theorem degree_add_divByMonic (hq : Monic q) (h : degree q ≤ degree p) :
 
 theorem degree_divByMonic_le (p q : R[X]) : degree (p /ₘ q) ≤ degree p :=
   letI := Classical.decEq R
-  if hp0 : p = 0 then by simp only [hp0, zero_divByMonic, le_refl]
+  if hp0 : p = 0 then by simp [hp0]
   else
     if hq : Monic q then
       if h : degree q ≤ degree p then by
@@ -433,7 +434,7 @@ theorem map_dvd_map [Ring S] (f : R →+* S) (hf : Function.Injective f) {x y : 
 
 @[simp]
 theorem modByMonic_one (p : R[X]) : p %ₘ 1 = 0 :=
-  (modByMonic_eq_zero_iff_dvd (by convert! monic_one (R := R))).2 (one_dvd _)
+  (modByMonic_eq_zero_iff_dvd (monic_one (R := R))).2 (one_dvd _)
 
 @[simp]
 theorem divByMonic_one (p : R[X]) : p /ₘ 1 = p := by
@@ -518,7 +519,6 @@ theorem rootMultiplicity_eq_multiplicity [DecidableEq R]
   · rfl
   rename_i h
   simp only [finiteMultiplicity_X_sub_C a h, ↓reduceDIte]
-  rw [untopD_coe_enat]
   congr
 
 @[simp]
@@ -534,7 +534,7 @@ theorem rootMultiplicity_C (r a : R) : rootMultiplicity a (C r) = 0 := by
   split_ifs with hr
   · rfl
   have h : natDegree (C r) < natDegree (X - C a) := by simp
-  simp_rw [multiplicity_eq_zero.mpr ((monic_X_sub_C a).not_dvd_of_natDegree_lt hr h)]
+  simp_rw [multiplicity_eq_zero_of_not_dvd ((monic_X_sub_C a).not_dvd_of_natDegree_lt hr h)]
 
 theorem pow_rootMultiplicity_dvd (p : R[X]) (a : R) : (X - C a) ^ rootMultiplicity a p ∣ p :=
   letI := Classical.decEq R
@@ -582,11 +582,11 @@ lemma pow_rootMultiplicity_not_dvd (p0 : p ≠ 0) (a : R) :
 /-- See `Polynomial.rootMultiplicity_eq_natTrailingDegree` for the general case. -/
 lemma rootMultiplicity_eq_natTrailingDegree' : p.rootMultiplicity 0 = p.natTrailingDegree := by
   by_cases h : p = 0
-  · simp only [h, rootMultiplicity_zero, natTrailingDegree_zero]
+  · simp [h]
   refine le_antisymm ?_ ?_
   · rw [rootMultiplicity_le_iff h, map_zero, sub_zero, X_pow_dvd_iff, not_forall]
     exact ⟨p.natTrailingDegree,
-      fun h' ↦ trailingCoeff_nonzero_iff_nonzero.2 h <| h' <| Nat.lt_add_one _⟩
+      fun h' ↦ trailingCoeff_ne_zero.2 h <| h' <| Nat.lt_add_one _⟩
   · rw [le_rootMultiplicity_iff h, map_zero, sub_zero, X_pow_dvd_iff]
     exact fun _ ↦ coeff_eq_zero_of_lt_natTrailingDegree
 
@@ -650,8 +650,10 @@ lemma IsRoot.dvd_coeff_zero {p : R[X]} {x : R} (h : p.IsRoot x) : x ∣ p.coeff 
 @[simp]
 theorem rootMultiplicity_eq_zero_iff {p : R[X]} {x : R} :
     rootMultiplicity x p = 0 ↔ IsRoot p x → p = 0 := by
+  by_cases hp : p = 0
+  · simp [hp]
   classical
-  simp only [rootMultiplicity_eq_multiplicity, ite_eq_left_iff, multiplicity_eq_zero,
+  simp [rootMultiplicity_eq_multiplicity, multiplicity_eq_zero (finiteMultiplicity_X_sub_C x hp),
     dvd_iff_isRoot, not_imp_not]
 
 theorem rootMultiplicity_eq_zero {p : R[X]} {x : R} (h : ¬IsRoot p x) : rootMultiplicity x p = 0 :=
@@ -675,9 +677,7 @@ theorem eval_divByMonic_pow_rootMultiplicity_ne_zero {p : R[X]} (a : R) (hp : p 
   have := pow_mul_divByMonic_rootMultiplicity_eq p a
   rw [hq, ← mul_assoc, ← pow_succ, rootMultiplicity_eq_multiplicity, ite_eq_right hp] at this
   exact
-    (finiteMultiplicity_of_degree_pos_of_monic
-      (show (0 : WithBot ℕ) < degree (X - C a) by rw [degree_X_sub_C]; decide)
-      (monic_X_sub_C _) hp).not_pow_dvd_of_multiplicity_lt
+    (finiteMultiplicity_X_sub_C a hp).not_pow_dvd_of_multiplicity_lt
       (Nat.lt_succ_self _) (dvd_of_mul_right_eq _ this)
 
 /-- See `Polynomial.self_mul_modByMonic` for the other multiplication order. This version, unlike
@@ -729,7 +729,7 @@ lemma mul_divByMonic_assoc (p₁ p₂ q : R[X]) (hd : q ∣ p₂) :
     (p₁ * p₂) /ₘ q = p₁ * (p₂ /ₘ q) := by
   by_cases h : q.Monic
   · obtain ⟨k, rfl⟩ := hd
-    rw [mul_left_comm]; simp only [mul_divByMonic_cancel_left _ h]
+    rw [mul_left_comm]; simp [mul_divByMonic_cancel_left _ h]
   · simp [divByMonic_eq_of_not_monic _ h]
 
 lemma mul_modByMonic (p₁ p₂ q : R[X]) : (p₁ * p₂) %ₘ q = (p₁ %ₘ q) * (p₂ %ₘ q) %ₘ q := by
@@ -740,7 +740,7 @@ lemma mul_modByMonic (p₁ p₂ q : R[X]) : (p₁ * p₂) %ₘ q = (p₁ %ₘ q)
   rw [this]
   apply dvd_add
   all_goals
-  · apply dvd_mul_of_dvd_right
+    apply dvd_mul_of_dvd_right
     simp [Polynomial.modByMonic_eq_sub_mul_div]
 
 lemma eval_divByMonic_eq_trailingCoeff_comp {p : R[X]} {t : R} :
@@ -796,9 +796,10 @@ lemma _root_.Irreducible.not_isRoot_of_natDegree_ne_one
     (hi : Irreducible p) (hdeg : p.natDegree ≠ 1) {x : R} : ¬p.IsRoot x :=
   fun hr ↦ hdeg <| natDegree_eq_of_degree_eq_some <| degree_eq_one_of_irreducible_of_root hi hr
 
+@[deprecated Irreducible.not_isRoot_of_natDegree_ne_one +typeChanged (since := "2026-09-27")]
 lemma _root_.Irreducible.isRoot_eq_bot_of_natDegree_ne_one
-    (hi : Irreducible p) (hdeg : p.natDegree ≠ 1) : p.IsRoot = ⊥ :=
-  le_bot_iff.mp fun _ ↦ hi.not_isRoot_of_natDegree_ne_one hdeg
+    (hi : Irreducible p) (hdeg : p.natDegree ≠ 1) : p.IsRoot = ⊥ := by
+  simpa [funext_iff] using fun _ ↦ Irreducible.not_isRoot_of_natDegree_ne_one hi hdeg
 
 lemma _root_.Irreducible.subsingleton_isRoot
     (hi : Irreducible p) : { x | p.IsRoot x }.Subsingleton :=

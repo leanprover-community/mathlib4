@@ -6,9 +6,7 @@ Authors: Frédéric Dupuis
 module
 
 public import Mathlib.Algebra.Algebra.TransferInstance
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
-public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
 /-!
 # The weak operator topology
@@ -63,7 +61,6 @@ structure ContinuousLinearMapWOT {𝕜₁ 𝕜₂ : Type*} [Semiring 𝕜₁] [S
   ofCLM ::
   /-- The continuous linear map underlying an element of `E →SWOT[σ] F`. -/
   toCLM : E →SL[σ] F
-
 
 namespace ContinuousLinearMapWOT
 
@@ -192,6 +189,7 @@ def algEquiv (S : Type*) [CommSemiring S] [Module S E] [SMulCommClass 𝕜₁ S 
     (E →WOT[𝕜₁] E) ≃ₐ[S] (E →L[𝕜₁] E) :=
   equiv.algEquiv S
 
+@[macro_inline]
 instance instFunLike : FunLike (E →SWOT[σ] F) E F where
   coe f := toCLM f
   coe_injective := DFunLike.coe_injective.comp toCLM_injective
@@ -218,8 +216,6 @@ lemma toCLM_apply {A : E →SWOT[σ] F} {x : E} : toCLM A x = A x := rfl
 
 @[simp]
 lemma ofCLM_apply {A : E →SL[σ] F} {x : E} : ofCLM A x = A x := rfl
-
-@[deprecated (since := "2026-04-10")] alias _root_.ContinuousLinearMap.toWOT_apply := ofCLM_apply
 
 @[ext]
 lemma ext {A B : E →SWOT[σ] F} (h : ∀ x, A x = B x) : A = B :=
@@ -330,11 +326,11 @@ instance instTopologicalSpace : TopologicalSpace (E →SWOT[σ] F) :=
 lemma continuous_inducingFn : Continuous (inducingFn σ E F) :=
   continuous_induced_dom
 
-lemma continuous_dual_apply (x : E) (y : F⋆) : Continuous fun (A : E →SWOT[σ] F) => y (A x) := by
-  refine (continuous_pi_iff.mp continuous_inducingFn) ⟨x, y⟩
+lemma continuous_dual_apply (x : E) (y : F⋆) : Continuous fun (A : E →SWOT[σ] F) => y (A x) :=
+  (continuous_pi_iff.mp continuous_inducingFn) ⟨x, y⟩
 
 @[fun_prop]
-lemma continuous_of_dual_apply_continuous {α : Type*} [TopologicalSpace α] {g : α → E →SWOT[σ] F}
+lemma continuous_of_dual_apply_continuous {X : Type*} [TopologicalSpace X] {g : X → E →SWOT[σ] F}
     (h : ∀ x (y : F⋆), Continuous fun a => y (g a x)) : Continuous g :=
   continuous_induced_rng.2 (continuous_pi_iff.mpr fun p => h p.1 p.2)
 
@@ -406,7 +402,7 @@ def seminormFamily : SeminormFamily 𝕜₂ (E →SWOT[σ] F) (E × F⋆) :=
   fun ⟨x, y⟩ => seminorm x y
 
 lemma withSeminorms : WithSeminorms (seminormFamily σ E F) :=
-  let e : E × F⋆ ≃ (Σ _ : E × F⋆, Fin 1) := .symm <| .sigmaUnique _ _
+  let e : E × F⋆ ≃ (Σ _ : E × F⋆, Unit) := .symm <| .sigmaUnique _ _
   isInducing_inducingFn.withSeminorms <| withSeminorms_pi (fun _ ↦ norm_withSeminorms 𝕜₂ 𝕜₂)
     |>.congr_equiv e
 
@@ -433,18 +429,12 @@ lemma continuous_ofCLM :
   ContinuousLinearMapWOT.continuous_of_dual_apply_continuous fun x y ↦
     y.cont.comp <| continuous_eval_const x
 
-@[deprecated (since := "2026-04-10")] alias ContinuousLinearMap.continuous_toWOT := continuous_ofCLM
-
 /-- The inclusion map from `E →[𝕜] F` to `E →WOT[𝕜] F`, bundled as a continuous linear map. -/
 def _root_.ContinuousLinearMap.WOTofCLM : (E →SL[σ] F) →L[𝕜₂] (E →SWOT[σ] F) where
   toLinearMap := linearEquiv 𝕜₂ |>.symm.toLinearMap
   cont := continuous_ofCLM
 
-@[deprecated (since := "2026-04-10")]
-alias ContinuousLinearMap.toWOTCLM := ContinuousLinearMap.WOTofCLM
-
 end toWOT_continuous
-
 
 section Comp
 
@@ -486,7 +476,7 @@ lemma comp_apply (g : F →SWOT[σ₂₃] G) (f : E →SWOT[σ₁₂] F) (x : E)
 
 lemma comp_assoc (g₃₄ : G →SWOT[σ₃₄] H) (g₂₃ : F →SWOT[σ₂₃] G) (g₁₂ : E →SWOT[σ₁₂] F) :
     (g₃₄.comp g₂₃).comp g₁₂ = g₃₄.comp (g₂₃.comp g₁₂) := by
-  simp only [comp, ContinuousLinearMap.comp_assoc]
+  simp [comp, ContinuousLinearMap.comp_assoc]
 
 lemma mul_eq_comp [IsTopologicalAddGroup F] (f g : F →WOT[𝕜₂] F) : f * g = f.comp g := rfl
 
@@ -509,7 +499,7 @@ lemma continuous_postcomp [RingHomSurjective σ₂₃] [RingHomIsometric σ₂�
   refine continuous_of_dual_apply_continuous fun x z ↦ ?_
   have σ_bij : Function.Bijective σ₂₃ := ⟨σ₂₃.injective, RingHomSurjective.is_surjective⟩
   let σ_equiv : 𝕜₂ ≃+* 𝕜₃ := RingEquiv.ofBijective σ₂₃ σ_bij
-  let invPair : RingHomInvPair σ₂₃ σ_equiv.symm := RingHomInvPair.of_ringEquiv σ_equiv
+  let invPair : RingHomInvPair σ₂₃ σ_equiv.symm.toRingHom := RingHomInvPair.of_ringEquiv σ_equiv
   let invPair_symm := invPair.symm
   let σ_li : 𝕜₂ ≃ₛₗᵢ[σ₂₃] 𝕜₃ :=
     { toLinearEquiv := .ofBijective σ₂₃.toSemilinearMap σ_bij

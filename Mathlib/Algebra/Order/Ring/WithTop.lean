@@ -5,9 +5,8 @@ Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.Order.AddGroupWithTop
 public import Mathlib.Algebra.Order.Ring.Canonical
-public import Mathlib.Algebra.Ring.Hom.Defs
-public import Mathlib.Algebra.Order.Monoid.WithTop
 
 /-! # Structures involving `*` and `0` on `WithTop` and `WithBot`
 The main results of this section are `WithTop.instOrderedCommSemiring` and
@@ -33,10 +32,10 @@ instance : MulZeroClass (WithTop α) where
     | ⊤, (b : α) => if b = 0 then 0 else ⊤
     | ⊤, ⊤ => ⊤
   mul_zero
-    | (a : α) => congr_arg some <| mul_zero _
+    | (a : α) => congr(some $(mul_zero _))
     | ⊤ => ite_eq_left rfl
   zero_mul
-    | (b : α) => congr_arg some <| zero_mul _
+    | (b : α) => congr(some $(zero_mul _))
     | ⊤ => ite_eq_left rfl
 
 @[to_dual (attr := simp, norm_cast)]
@@ -166,9 +165,9 @@ protected def _root_.MonoidWithZeroHom.withTopMap {R S : Type*} [MulZeroOneClass
 instance instSemigroupWithZero [SemigroupWithZero α] [NoZeroDivisors α] :
     SemigroupWithZero (WithTop α) where
   mul_assoc a b c := by
-    rcases eq_or_ne a 0 with (rfl | ha); · simp only [zero_mul]
-    rcases eq_or_ne b 0 with (rfl | hb); · simp only [zero_mul, mul_zero]
-    rcases eq_or_ne c 0 with (rfl | hc); · simp only [mul_zero]
+    rcases eq_or_ne a 0 with (rfl | ha); · simp
+    rcases eq_or_ne b 0 with (rfl | hb); · simp
+    rcases eq_or_ne c 0 with (rfl | hc); · simp
     cases a with | top => simp [hb, hc] | coe a => ?_
     cases b with | top => simp [mul_top ha, top_mul hc] | coe b => ?_
     cases c with
@@ -176,7 +175,7 @@ instance instSemigroupWithZero [SemigroupWithZero α] [NoZeroDivisors α] :
       rw [mul_top hb, mul_top ha]
       rw [← coe_zero, ne_eq, coe_eq_coe] at ha hb
       simp [ha, hb]
-    | coe c => simp only [← coe_mul, mul_assoc]
+    | coe c => simp [← coe_mul, mul_assoc]
 
 section MonoidWithZero
 variable [MonoidWithZero α] [NoZeroDivisors α] [Nontrivial α] {x : WithTop α} {n : ℕ}
@@ -215,6 +214,23 @@ lemma pow_lt_top [Preorder α] (hx : x < ⊤) : x ^ n < ⊤ := pow_lt_top_iff.2 
 
 end MonoidWithZero
 
+section nsmul
+variable [NonAssocSemiring α] [CharZero α]
+
+/-- `n • a = n * a` in `WithTop α`, without requiring `WithTop α` to be a `NonAssocSemiring`.
+
+This version works, e.g., for `α = ℤ`. -/
+@[simp]
+lemma nsmul_eq_natCast_mul (n : ℕ) (a : WithTop α) : n • a = (n : WithTop α) * a := by
+  induction a with
+  | top =>
+    by_cases! hn : n = 0
+    · simp [hn]
+    · rw [mul_top (mod_cast hn), nsmul_top hn]
+  | coe a => rw [← coe_nsmul, ← coe_natCast, ← coe_mul, nsmul_eq_mul]
+
+end nsmul
+
 @[to_dual]
 instance instCommMonoidWithZero [CommMonoidWithZero α] [NoZeroDivisors α] [Nontrivial α] :
     CommMonoidWithZero (WithTop α) where
@@ -235,7 +251,7 @@ instance instNonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring α]
       by_cases hc : c = 0; · simp [hc]
       simp only [mul_coe_eq_bind hc]
       cases a <;> cases b <;> try rfl
-      exact congr_arg some (add_mul _ _ _)
+      congrm some $(add_mul ..)
   left_distrib c a b := by
     cases c with
     | top =>
@@ -248,7 +264,7 @@ instance instNonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring α]
       by_cases hc : c = 0; · simp [hc]
       simp only [coe_mul_eq_bind hc]
       cases a <;> cases b <;> try rfl
-      exact congr_arg some (mul_add _ _ _)
+      congrm some $(mul_add ..)
 
 @[to_dual]
 instance instNonAssocSemiring [NonAssocSemiring α] [Subsingleton (AddUnits α)]
@@ -270,9 +286,19 @@ instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [CanonicallyOrder
     [NoZeroDivisors α] [Nontrivial α] : IsOrderedRing (WithTop α) :=
   CanonicallyOrderedAdd.toIsOrderedRing
 
+instance [NonUnitalNonAssocRing α] : HasDistribNeg (WithTop α) where
+  neg_mul
+    | ⊤, y => by by_cases hy : y = 0 <;> simp [hy]
+    | (x : α), ⊤ => by by_cases hx : x = 0 <;> simp [hx]
+    | (x : α), (y : α) => mod_cast neg_mul x y
+  mul_neg
+    | ⊤, y => by by_cases hy : y = 0 <;> simp [hy]
+    | (x : α), ⊤ => by by_cases hx : x = 0 <;> simp [hx]
+    | (x : α), (y : α) => mod_cast mul_neg x y
+
 /-- A version of `WithTop.map` for `RingHom`s. -/
 @[to_dual (attr := simps -fullyApplied)
-/-- A version of `WithTop.map` for `RingHom`s. -/]
+/-- A version of `WithBot.map` for `RingHom`s. -/]
 protected def _root_.RingHom.withTopMap {R S : Type*}
     [NonAssocSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
     [DecidableEq R] [Nontrivial R]
@@ -287,7 +313,6 @@ variable [CommSemiring α] [PartialOrder α] [OrderBot α]
 
 @[gcongr]
 protected lemma mul_lt_mul (ha : a₁ < a₂) (hb : b₁ < b₂) : a₁ * b₁ < a₂ * b₂ := by
-  have := posMulStrictMono_iff_mulPosStrictMono.1 ‹_›
   lift a₁ to α using ha.lt_top.ne
   lift b₁ to α using hb.lt_top.ne
   obtain rfl | ha₂ := eq_or_ne a₂ ⊤

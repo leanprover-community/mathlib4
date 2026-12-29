@@ -13,7 +13,6 @@ public import Mathlib.CategoryTheory.Products.Basic
 
 public section
 
-
 open CategoryTheory
 
 namespace CategoryTheory.Bifunctor

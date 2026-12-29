@@ -6,7 +6,7 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Reflexive
-public import Mathlib.CategoryTheory.Limits.Shapes.SplitCoequalizer
+public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 public import Mathlib.CategoryTheory.Monad.Algebra
 
 /-!
@@ -21,11 +21,9 @@ monadicity theorem).
 
 This file has been adapted to `Mathlib/CategoryTheory/Monad/Equalizer.lean`.
 Please try to keep them in sync.
-
 -/
 
 @[expose] public section
-
 
 universe v₁ u₁
 
@@ -42,7 +40,6 @@ variable {T : Monad C} (X : Algebra T)
 /-!
 Show that any algebra is a coequalizer of free algebras.
 -/
-
 
 /-- The top map in the coequalizer diagram we will construct. -/
 @[simps!]
@@ -84,14 +81,12 @@ def beckAlgebraCofork : Cofork (FreeCoequalizer.topMap X) (FreeCoequalizer.botto
   Cofork.ofπ _ (FreeCoequalizer.condition X)
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The cofork constructed is a colimit. This shows that any algebra is a (reflexive) coequalizer of
 free algebras.
 -/
 def beckAlgebraCoequalizer : IsColimit (beckAlgebraCofork X) :=
   Cofork.IsColimit.mk' _ fun s => by
-    have h₁ : (T : C ⥤ C).map X.a ≫ s.π.f = T.μ.app X.A ≫ s.π.f :=
-      congr_arg Monad.Algebra.Hom.f s.condition
+    have h₁ : (T : C ⥤ C).map X.a ≫ s.π.f = T.μ.app X.A ≫ s.π.f := congr($(s.condition).f)
     have h₂ : (T : C ⥤ C).map s.π.f ≫ s.pt.a = T.μ.app X.A ≫ s.π.f := s.π.h
     refine ⟨⟨T.η.app _ ≫ s.π.f, ?_⟩, ?_, ?_⟩
     · dsimp

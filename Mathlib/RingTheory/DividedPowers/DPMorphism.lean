@@ -10,8 +10,8 @@ public import Mathlib.RingTheory.DividedPowers.Basic
 /-! # Divided power morphisms
 
 Let `A` and `B` be commutative (semi)rings, let `I` be an ideal of `A` and let `J` be an ideal of
-`B`. Given divided power structures on `I` and `J`, a ring morphism `A →+* B` is a *divided
-power morphism* if it is compatible with these divided power structures.
+`B`. Given divided power structures on `I` and `J`, a ring morphism `A →+* B` is a _divided
+power morphism_ if it is compatible with these divided power structures.
 
 ## Main definitions
 
@@ -39,16 +39,14 @@ cohomology.
 
 ## References
 
-* [P. Berthelot, *Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0*][Berthelot-1974]
+* {cite "Berthelot-1974"}[P. Berthelot, _Cohomologie cristalline des schémas de
+  caractéristique `p` > 0_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline
+  cohomology_]
 
-* [P. Berthelot and A. Ogus, *Notes on crystalline
-  cohomology*][BerthelotOgus-1978]
-
-* [N. Roby, *Lois polynomes et lois formelles en théorie des
-  modules*][Roby-1963]
-
-* [N. Roby, *Les algèbres à puissances dividées*][Roby-1965]
+* {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des
+  modules_]
+* {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_]
 -/
 
 @[expose] public section
@@ -85,14 +83,14 @@ namespace IsDPMorphism
 variable {hI hJ} {C : Type*} [CommSemiring C] {K : Ideal C} (hK : DividedPowers K)
 
 theorem map_dpow {f : A →+* B} (hf : IsDPMorphism hI hJ f) {n : ℕ} {a : A} (ha : a ∈ I) :
-    f (hI.dpow n a) = hJ.dpow n (f a) := (hf.2 a ha).symm
+    f (hI.dpow n a) = hJ.dpow n (f a) := (hf.dpow_comp a ha).symm
 
 theorem comp {f : A →+* B} {g : B →+* C} (hg : IsDPMorphism hJ hK g) (hf : IsDPMorphism hI hJ f) :
     IsDPMorphism hI hK (g.comp f) := by
-  refine ⟨le_trans (map_map f g ▸ map_mono hf.1) hg.1, fun a ha ↦ ?_⟩
+  refine ⟨le_trans (map_map f g ▸ map_mono hf.ideal_comp) hg.ideal_comp, fun a ha ↦ ?_⟩
   simp only [RingHom.coe_comp, Function.comp_apply]
-  rw [← hf.2 a ha, hg.2]
-  exact hf.1 (mem_map_of_mem f ha)
+  rw [← hf.dpow_comp a ha, hg.dpow_comp]
+  exact hf.ideal_comp (mem_map_of_mem f ha)
 
 end IsDPMorphism
 
@@ -108,6 +106,7 @@ namespace DPMorphism
 variable {A B : Type*} [CommSemiring A] [CommSemiring B] {I : Ideal A} {J : Ideal B}
   (hI : DividedPowers I) (hJ : DividedPowers J)
 
+@[macro_inline]
 instance instFunLike : FunLike (DPMorphism hI hJ) A B where
   coe h := h.toRingHom
   coe_injective h h' hh' := by
@@ -122,20 +121,20 @@ instance coe_ringHom : CoeOut (DPMorphism hI hJ) (A →+* B) := ⟨DPMorphism.to
 
 variable {hI hJ}
 
-lemma isDPMorphism (f : DPMorphism hI hJ) : IsDPMorphism hI hJ f.toRingHom :=
+lemma isDPMorphism (f : DPMorphism hI hJ) : IsDPMorphism hI hJ f :=
   ⟨f.ideal_comp, f.dpow_comp⟩
 
 /-- A constructor for `DPMorphism` from a ring homomorphism `f : A →+* B` satisfying
   `IsDPMorphism hI hJ f`. -/
 def mk' {f : A →+* B} (hf : IsDPMorphism hI hJ f) : DPMorphism hI hJ :=
-  ⟨f, hf.1, hf.2⟩
+  ⟨f, hf.ideal_comp, hf.dpow_comp⟩
 
 variable (hI hJ)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- Given a ring homomorphism `A → B` and ideals `I ⊆ A` and `J ⊆ B` such that `I.map f ≤ J`,
   this is the `A`-ideal on which `f (hI.dpow n x) = hJ.dpow n (f x)`.
-  See [N. Roby, *Les algèbres à puissances dividées* (Proposition 2)][Roby-1965]. -/
+  See {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_] (Proposition 2). -/
 def _root_.DividedPowers.ideal_from_ringHom {f : A →+* B} (hf : I.map f ≤ J) : Ideal A where
   carrier  := {x ∈ I | ∀ n : ℕ, f (hI.dpow n (x : A)) = hJ.dpow n (f (x : A))}
   add_mem' := fun hx hy ↦ by
@@ -160,7 +159,7 @@ def _root_.DividedPowers.ideal_from_ringHom {f : A →+* B} (hf : I.map f ≤ J)
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The `DPMorphism` induced by a ring morphism, given that divided powers are compatible on a
   generating set.
-  See [N. Roby, *Les algèbres à puissances dividées* (Proposition 3)][Roby-1965]. -/
+  See {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_] (Proposition 3). -/
 def fromGens {f : A →+* B} {S : Set A} (hS : I = span S) (hf : I.map f ≤ J)
     (h : ∀ {n : ℕ}, ∀ x ∈ S, f (hI.dpow n x) = hJ.dpow n (f x)) : DPMorphism hI hJ where
   toRingHom          := f
@@ -176,8 +175,8 @@ set_option linter.style.whitespace false in -- manual alignment is not recognise
 /-- The identity map as a `DPMorphism`. -/
 def id : DPMorphism hI hI where
   toRingHom     := RingHom.id A
-  ideal_comp    := by simp only [map_id, le_refl]
-  dpow_comp _ _ := by simp only [RingHom.id_apply]
+  ideal_comp    := by simp
+  dpow_comp _ _ := by simp
 
 instance : Inhabited (DPMorphism hI hI) := ⟨DPMorphism.id hI⟩
 
@@ -208,9 +207,9 @@ theorem of_comp (f : A →+* B) (g : B →+* C) (heq : J = I.map f) (hf : IsDPMo
   apply on_span _ _ heq
   · rintro b ⟨a, ha, rfl⟩
     rw [← RingHom.comp_apply]
-    exact hh.1 (mem_map_of_mem _ ha)
+    exact hh.ideal_comp (mem_map_of_mem _ ha)
   · rintro n b ⟨a, ha, rfl⟩
-    rw [← RingHom.comp_apply, hh.2 a ha, RingHom.comp_apply, hf.2 a ha]
+    rw [← RingHom.comp_apply, hh.dpow_comp a ha, RingHom.comp_apply, hf.dpow_comp a ha]
 
 end IsDPMorphism
 
@@ -237,11 +236,12 @@ variable {A B : Type*} [CommSemiring A] [CommSemiring B] {I : Ideal A} {J : Idea
 theorem dpow_comp_from_gens {S : Set A} (hS : I = span S) (hS' : ∀ s ∈ S, f s ∈ J)
     (hdp : ∀ {n : ℕ}, ∀ a ∈ S, f (hI.dpow n a) = hJ.dpow n (f a)) :
     ∀ {n}, ∀ a ∈ I, hJ.dpow n (f a) = f (hI.dpow n a) :=
-  (IsDPMorphism.on_span hI hJ hS hS' hdp).2
+  (IsDPMorphism.on_span hI hJ hS hS' hdp).dpow_comp
 
 /-- If two divided power structures on the ideal `I` agree on a generating set, then they are
   equal.
-  See [N. Roby, *Les algèbres à puissances dividées* (Corollary to Proposition 3)][Roby-1965]. -/
+  See {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_] (Corollary to
+  Proposition 3). -/
 theorem dpow_eq_from_gens {S : Set A} (hS : I = span S)
     (hdp : ∀ {n : ℕ}, ∀ a ∈ S, hI.dpow n a = hI'.dpow n a) : hI' = hI := by
   ext n a

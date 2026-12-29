@@ -76,8 +76,10 @@ theorem self_mem_flag_iff [Nontrivial R] (b : Basis (Fin n) R M) {i : Fin n} {k 
 theorem flag_mono (b : Basis (Fin n) R M) : Monotone b.flag :=
   Fin.monotone_iff_le_succ.2 fun k ↦ by rw [flag_succ]; exact le_sup_right
 
-theorem isChain_range_flag (b : Basis (Fin n) R M) : IsChain (· ≤ ·) (range b.flag) :=
-  b.flag_mono.isChain_range
+theorem isLEChain_range_flag (b : Basis (Fin n) R M) : IsLEChain (range b.flag) :=
+  b.flag_mono.isLEChain_range
+
+@[deprecated (since := "2026-12-24")] alias isChain_range_flag := isLEChain_range_flag
 
 @[gcongr, mono]
 theorem flag_strictMono [Nontrivial R] (b : Basis (Fin n) R M) : StrictMono b.flag :=
@@ -107,7 +109,7 @@ theorem map_flag_le_mkFinCons_flag_succ {v : M} {W : Submodule R M}
   exact bW.flag_le_iff.2 fun i hi => by
     convert (Basis.mkFinCons v bW hli hsp).self_mem_flag (i := i.succ) (k := k.succ)
       (Fin.succ_lt_succ_iff.mpr hi) using 1
-    · simp [coe_mkFinCons, Fin.cons_succ]
+    simp [coe_mkFinCons, Fin.cons_succ]
 
 end Ring
 
