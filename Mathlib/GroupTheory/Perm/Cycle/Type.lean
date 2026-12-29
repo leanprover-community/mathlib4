@@ -25,11 +25,11 @@ In this file we define the cycle type of a permutation.
 
 ## Main results
 
-- `sum_cycleType` : The sum of `σ.cycleType` equals `σ.supportFinset.card`
-- `lcm_cycleType` : The lcm of `σ.cycleType` equals `orderOf σ`
-- `isConj_iff_cycleType_eq` : Two permutations are conjugate if and only if they have the same
+* `sum_cycleType` : The sum of `σ.cycleType` equals `σ.supportFinset.card`
+* `lcm_cycleType` : The lcm of `σ.cycleType` equals `orderOf σ`
+* `isConj_iff_cycleType_eq` : Two permutations are conjugate if and only if they have the same
   cycle type.
-- `exists_prime_orderOf_dvd_card`: For every prime `p` dividing the order of a finite group `G`
+* `exists_prime_orderOf_dvd_card`: For every prime `p` dividing the order of a finite group `G`
   there exists an element of order `p` in `G`. This is known as Cauchy's theorem.
 -/
 
@@ -168,7 +168,7 @@ theorem sign_of_cycleType (f : Perm α) :
     sign f = (-1 : ℤˣ) ^ (f.cycleType.sum + Multiset.card f.cycleType) := by
   rw [sign_of_cycleType']
   induction f.cycleType using Multiset.induction_on with
-  | empty => rfl
+  | zero => rfl
   | cons a s ihs =>
     rw [Multiset.map_cons, Multiset.prod_cons, Multiset.sum_cons, Multiset.card_cons, ihs]
     simp only [pow_add, pow_one, neg_mul, mul_neg, mul_assoc, mul_one]

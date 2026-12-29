@@ -395,11 +395,11 @@ theorem C_eq_natCast (n : ℕ) : C (n : R) = (n : R[X]) :=
 
 @[simp, grind =]
 theorem C_mul_monomial : C a * monomial n b = monomial n (a * b) := by
-  simp only [← monomial_zero_left, monomial_mul_monomial, zero_add]
+  simp [← monomial_zero_left, monomial_mul_monomial]
 
 @[simp, grind =]
 theorem monomial_mul_C : monomial n a * C b = monomial n (a * b) := by
-  simp only [← monomial_zero_left, monomial_mul_monomial, add_zero]
+  simp [← monomial_zero_left, monomial_mul_monomial]
 
 /-- `X` is the polynomial variable (aka indeterminate). -/
 def X : R[X] :=

@@ -237,17 +237,26 @@ theorem disjoint_isReal_isComplex :
   Set.disjoint_iff.2 <| fun _ hw ↦ not_isReal_iff_isComplex.2 hw.2 hw.1
 
 /-- The real embedding associated to a real infinite place. -/
-noncomputable def embedding_of_isReal {w : InfinitePlace K} (hw : IsReal w) : K →+* ℝ :=
+noncomputable def embeddingOfIsReal {w : InfinitePlace K} (hw : IsReal w) : K →+* ℝ :=
   ComplexEmbedding.IsReal.embedding (isReal_iff.mp hw)
 
+@[deprecated (since := "2026-12-21")]
+alias embedding_of_isReal := embeddingOfIsReal
+
 @[simp]
-theorem embedding_of_isReal_apply {w : InfinitePlace K} (hw : IsReal w) (x : K) :
-    ((embedding_of_isReal hw) x : ℂ) = (embedding w) x :=
+theorem embeddingOfIsReal_apply {w : InfinitePlace K} (hw : IsReal w) (x : K) :
+    ((embeddingOfIsReal hw) x : ℂ) = (embedding w) x :=
   ComplexEmbedding.IsReal.coe_embedding_apply (isReal_iff.mp hw) x
 
-theorem norm_embedding_of_isReal {w : InfinitePlace K} (hw : IsReal w) (x : K) :
-    ‖embedding_of_isReal hw x‖ = w x := by
-  rw [← norm_embedding_eq, ← embedding_of_isReal_apply hw, Complex.norm_real]
+@[deprecated (since := "2026-12-21")]
+alias embedding_of_isReal_apply := embeddingOfIsReal_apply
+
+theorem norm_embeddingOfIsReal {w : InfinitePlace K} (hw : IsReal w) (x : K) :
+    ‖embeddingOfIsReal hw x‖ = w x := by
+  rw [← norm_embedding_eq, ← embeddingOfIsReal_apply hw, Complex.norm_real]
+
+@[deprecated (since := "2026-12-21")]
+alias norm_embedding_of_isReal := norm_embeddingOfIsReal
 
 @[simp]
 theorem isReal_of_mk_isReal {φ : K →+* ℂ} (h : IsReal (mk φ)) :
@@ -396,7 +405,7 @@ theorem _root_.NumberField.is_primitive_element_of_infinitePlace_lt {x : 𝓞 K}
   rw [Field.primitive_element_iff_algHom_eq_of_eval ℚ ℂ ?_ _ w.embedding.toRatAlgHom]
   · intro ψ hψ
     have h : 1 ≤ w x := one_le_of_lt_one h₁ h₂
-    have main : w = InfinitePlace.mk ψ.toRingHom := by
+    have main : w = InfinitePlace.mk ψ := by
       simp only [RingHom.toRatAlgHom_apply] at hψ
       rw [← norm_embedding_eq, hψ] at h
       contrapose! h
@@ -549,7 +558,7 @@ noncomputable def infinitePlace : InfinitePlace ℚ := .mk (Rat.castHom _)
 @[simp]
 lemma infinitePlace_apply (v : InfinitePlace ℚ) (x : ℚ) : v x = |x| := by
   rw [NumberField.InfinitePlace.coe_apply]
-  obtain ⟨_, _, rfl⟩ := v
+  obtain ⟨-, -, rfl⟩ := v
   simp
 
 instance : Subsingleton (InfinitePlace ℚ) where
@@ -570,19 +579,19 @@ variable {K : Type*} [Field K] {v w : InfinitePlace K}
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 protected theorem map_ratCast (v : InfinitePlace K) (x : ℚ) : v x = ‖x‖ := by
-  rcases v with ⟨_, _⟩
+  rcases v with ⟨-, -⟩
   aesop (add simp [coe_apply])
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 protected theorem map_natCast (v : InfinitePlace K) (n : ℕ) : v n = n := by
-  rcases v with ⟨_, _⟩
+  rcases v with ⟨-, -⟩
   aesop (add simp [coe_apply])
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 protected theorem map_intCast (v : InfinitePlace K) (z : ℤ) : v z = ‖z‖ := by
-  rcases v with ⟨_, _⟩
+  rcases v with ⟨-, -⟩
   aesop (add simp [coe_apply])
 
 /-- If `v` and `w` are infinite places of `K` and `v = w ^ t` for some `t` then `t = 1`. -/
@@ -595,7 +604,7 @@ theorem eq_one_of_rpow_eq {t : ℝ} (h : (w ·) ^ t = v) : t = 1 := by
 are equivalent. -/
 theorem eq_iff_isEquiv : w = v ↔ w.val.IsEquiv v.val := by
   refine ⟨fun h ↦ h ▸ .rfl, fun h ↦ ?_⟩
-  obtain ⟨t, _, h⟩ := w.val.isEquiv_iff_exists_rpow_eq.1 h
+  obtain ⟨t, -, h⟩ := w.val.isEquiv_iff_exists_rpow_eq.1 h
   exact ext _ _ fun k ↦ by simpa [eq_one_of_rpow_eq h, ext, coe_apply] using funext_iff.1 h k
 
 variable (v)

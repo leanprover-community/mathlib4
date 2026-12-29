@@ -249,7 +249,7 @@ lemma IsSheaf.hom_ext_ofArrows
     {x y : E ⟶ P.obj (op S)} (h : ∀ i, x ≫ P.map (f i).op = y ≫ P.map (f i).op) :
     x = y := by
   apply hP.hom_ext ⟨_, hf⟩
-  rintro ⟨Z, _, _, g, _, ⟨i⟩, rfl⟩
+  rintro ⟨Z, -, -, g, -, ⟨i⟩, rfl⟩
   dsimp
   rw [P.map_comp, reassoc_of% (h i)]
 
@@ -679,7 +679,6 @@ theorem isSheaf_iff_isSheaf' : IsSheaf J P' ↔ IsSheaf' J P' := by
     rw [Equalizer.Presieve.sheaf_condition]
     refine ⟨?_⟩
     refine isSheafForIsSheafFor' _ _ _ _ ?_
-    letI := preservesSmallestLimits_of_preservesLimits (coyoneda.obj (op U))
     apply isLimitOfPreserves
     apply Classical.choice (h _ S.arrows _)
     simpa
