@@ -15,7 +15,6 @@ import Mathlib.Dynamics.FixedPoints.Basic
 
 public section
 
-
 open scoped Pointwise
 
 open Set Function

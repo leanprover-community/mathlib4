@@ -22,6 +22,7 @@ with notation `αᵒᵈ`.
 
 One should not abuse definitional equality between `α` and `αᵒᵈ`. Instead, explicit
 coercions should be inserted:
+
 * `OrderDual.toDual : α → αᵒᵈ` and `OrderDual.ofDual : αᵒᵈ → α`
 -/
 
@@ -181,7 +182,7 @@ instance OrderDual.denselyOrdered (α : Type*) [LT α] [h : DenselyOrdered α] :
 
 @[simp]
 theorem denselyOrdered_orderDual [LT α] : DenselyOrdered αᵒᵈ ↔ DenselyOrdered α :=
-  ⟨by convert! @OrderDual.denselyOrdered αᵒᵈ _, @OrderDual.denselyOrdered α _⟩
+  ⟨@OrderDual.denselyOrdered αᵒᵈ _, @OrderDual.denselyOrdered α _⟩
 
 /-! ### Pushing order definitions through `Equiv` -/
 

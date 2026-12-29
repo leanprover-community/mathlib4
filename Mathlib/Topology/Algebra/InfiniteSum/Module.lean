@@ -56,8 +56,6 @@ lemma tsum_const_smul'' {γ : Type*} [DivisionSemiring γ] [Module γ α] [Conti
 
 end ConstSMul
 
-
-
 variable {ι κ R R₂ M M₂ : Type*}
 
 section SMulConst
@@ -174,8 +172,6 @@ protected theorem ContinuousLinearEquiv.map_tsum [T2Space M] [T2Space M₂]
 
 end HasSum
 
-
-
 section automorphize
 
 variable {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [T2Space M] {R : Type*}
@@ -196,7 +192,7 @@ noncomputable def MulAction.automorphize [Group α] [MulAction α β] (f : β �
   congr
   ext
   congr 1
-  simp only [mul_smul]
+  simp [mul_smul]
 
 /-- Automorphization of a function into an `R`-`Module` distributes, that is, commutes with the
 `R`-scalar multiplication. -/

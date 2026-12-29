@@ -5,8 +5,10 @@ Authors: Johan Commelin, Kim Morrison, Adam Topaz
 -/
 module
 
+public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexOp
+public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 
 /-!
 # The boundary of the standard simplex
@@ -14,21 +16,19 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexOp
 We introduce the boundary `∂Δ[n]` of the standard simplex `Δ[n]`.
 (These notations become available by doing `open Simplicial`.)
 
-## Future work
+## TODO
 
 There isn't yet a complete API for simplices, boundaries, and horns.
 As an example, we should have a function that constructs
 from a non-surjective order-preserving function `Fin n → Fin n`
 a morphism `Δ[n] ⟶ ∂Δ[n]`.
-
-
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory Opposite
+open CategoryTheory MonoidalCategory Opposite
 
 open scoped Simplicial
 
@@ -80,7 +80,7 @@ lemma boundary_obj_eq_univ (m n : ℕ) (h : m < n := by lia) :
   ext x
   obtain ⟨f, rfl⟩ := stdSimplex.objEquiv.symm.surjective x
   simp only [Set.mem_univ, iff_true]
-  obtain _ | n := n
+  obtain - | n := n
   · simp at h
   · obtain ⟨i, q, rfl⟩ := SimplexCategory.eq_comp_δ_of_not_surjective f (fun hf ↦ by
       rw [← SimplexCategory.epi_iff_surjective] at hf
@@ -107,7 +107,7 @@ lemma op_boundary (n : ℕ) :
     stdSimplex.opObjEquiv_opObjEquiv_symm_apply, not_exists]
   constructor
   all_goals
-  · rintro ⟨k, hk⟩
+    rintro ⟨k, hk⟩
     exact ⟨k.rev, fun l _ ↦ hk l.rev (by aesop)⟩
 
 namespace stdSimplex
@@ -207,6 +207,36 @@ lemma hom_ext {n : ℕ} {X : SSet.{u}} {f g : (∂Δ[n + 1] : SSet) ⟶ X}
 lemma hom_ext₀ {X : SSet.{u}} {f g : (∂Δ[0] : SSet) ⟶ X} : f = g := by
   ext _ ⟨x, hx⟩
   simp at hx
+
+open MonoidalClosed in
+@[ext]
+lemma hom_ext_tensorLeft {n : ℕ} {X Y : SSet.{u}}
+    {f g : Y ⊗ ∂Δ[n + 1] ⟶ X}
+    (h : ∀ (i : Fin (n + 2)), Y ◁ ι i ≫ f = Y ◁ ι i ≫ g) :
+    f = g :=
+  curry_injective (hom_ext fun i ↦ by simp [← curry_natural_left, h])
+
+@[ext]
+lemma hom_ext_tensorRight {n : ℕ} {X Y : SSet.{u}}
+    {f g : (∂Δ[n + 1] : SSet) ⊗ Y ⟶ X}
+    (h : ∀ (i : Fin (n + 2)), ι i ▷ Y ≫ f = ι i ▷ Y ≫ g) :
+    f = g := by
+  rw [← cancel_epi (β_ _ _).hom]
+  exact hom_ext_tensorLeft (fun i ↦ by simp [h])
+
+@[ext]
+lemma hom_ext₀_tensorLeft {X Y : SSet.{u}}
+    {f g : Y ⊗ ∂Δ[0] ⟶ X} :
+    f = g := by
+  ext _ ⟨_, ⟨_, h⟩⟩
+  simp at h
+
+@[ext]
+lemma hom_ext₀_tensorRight {X Y : SSet.{u}}
+    {f g : (∂Δ[0] : SSet) ⊗ Y ⟶ X} :
+    f = g := by
+  ext _ ⟨⟨_, h⟩, _⟩
+  simp at h
 
 end boundary
 

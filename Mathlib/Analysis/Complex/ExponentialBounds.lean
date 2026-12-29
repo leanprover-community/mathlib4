@@ -15,7 +15,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 public section
 
-
 namespace Real
 
 open IsAbsoluteValue Finset CauSeq Complex

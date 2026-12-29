@@ -11,13 +11,16 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests for the module-normalization tactic -/
 
 open Mathlib.Tactic.LinearCombination
 
 variable {V : Type*} {K : Type*} {t u v w x y z : V} {a b c d e f μ ν ρ : K}
 
-/-! ### `ℕ` (most tests copied from the `abel` tactic) -/
+/-! ## `ℕ` (most tests copied from the `abel` tactic) -/
 
 section Nat
 variable [AddCommMonoid V]
@@ -72,7 +75,7 @@ example : x ≠ y := by module
 
 end Nat
 
-/-! ### `ℤ` (most tests copied from the `abel` tactic) -/
+/-! ## `ℤ` (most tests copied from the `abel` tactic) -/
 
 variable [AddCommGroup V]
 
@@ -133,7 +136,7 @@ inst✝ : AddCommGroup V
 example : -x + x = 0 := by
   match_scalars
 
-/-! ### Commutative ring -/
+/-! ## Commutative ring -/
 
 section CommRing
 variable [CommRing K] [Module K V]
@@ -205,7 +208,7 @@ example : 2 • a • x = 2 • x := by module
 
 end CommRing
 
-/-! ### (Noncommutative) ring -/
+/-! ## (Noncommutative) ring -/
 
 section Ring
 variable [Ring K] [Module K V]
@@ -229,7 +232,7 @@ example : (a - b) • a • x + b • b • x = a • a • x + b • (-a + b) �
 
 end Ring
 
-/-! ### Characteristic-zero field -/
+/-! ## Characteristic-zero field -/
 
 section CharZeroField
 variable [Field K] [CharZero K] [Module K V]
@@ -241,7 +244,7 @@ example (h₁ : t - u = -(v - w)) (h₂ : t + u = v + w) : t = w := by
 
 end CharZeroField
 
-/-! ### Linearly ordered field -/
+/-! ## Linearly ordered field -/
 
 section LinearOrderedField
 variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Module K V]

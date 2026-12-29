@@ -4,6 +4,9 @@ public import Mathlib.Analysis.Rat.NatSqrt.Real
 public import Mathlib.Tactic.Eval
 public import Mathlib.Tactic.NormNum.NatSqrt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Nat
 
 /-
@@ -29,5 +32,4 @@ theorem sqrt_10005 :
   rw [sqrt_10005_approx_eq]
   -- once the test is fixed, consider using `exact mod_cast ...` instead.
   exact_mod_cast realSqrt_mem_Ico 10005 (by norm_num)
-
 -/

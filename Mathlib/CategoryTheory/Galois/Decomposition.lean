@@ -30,8 +30,7 @@ is represented by a Galois object.
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
-
+* {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
 -/
 
 public section
@@ -55,7 +54,6 @@ we proceed by induction on the cardinality of the fiber under an arbitrary fiber
 
 If `X` is connected, there is nothing to show. If not, we can write `X` as the sum of two
 non-trivial subobjects which have strictly smaller fiber and conclude by the induction hypothesis.
-
 -/
 
 /-- The trivial case if `X` is connected. -/
@@ -179,8 +177,7 @@ that has at each index `x : F.obj X` the element `x`.
 
 This `A` is Galois and evaluation at `a` is bijective.
 
-Reference: [lenstraGSchemes, 3.14]
-
+Reference: {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_], 3.14
 -/
 
 variable [GaloisCategory C] (F : C ⥤ FintypeCat.{w}) [FiberFunctor F]
@@ -306,7 +303,7 @@ lemma exists_hom_from_galois_of_fiber (X : C) (x : F.obj X) :
 lemma exists_hom_from_galois_of_fiber_nonempty (X : C) (h : Nonempty (F.obj X)) :
     ∃ (A : C) (_ : A ⟶ X), IsGalois A := by
   obtain ⟨x⟩ := h
-  obtain ⟨A, f, a, h1, _⟩ := exists_hom_from_galois_of_fiber F X x
+  obtain ⟨A, f, a, h1, -⟩ := exists_hom_from_galois_of_fiber F X x
   exact ⟨A, f, h1⟩
 
 include F in

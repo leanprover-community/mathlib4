@@ -6,6 +6,9 @@ module
 
 public meta import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Lean
 open Lean.Meta
 open Qq
@@ -47,7 +50,6 @@ run_elab do
 
 section
 variable {a b c d e f g h : α}
-
 
 example : ![a] 0 = a := by dsimp only [Matrix.cons_val]
 example : ![a] 1 = a := by dsimp only [Matrix.cons_val]

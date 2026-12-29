@@ -13,7 +13,6 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 We define the logarithmic derivative of a function `f` as `deriv f / f`. We then prove some basic
 facts about this, including how it changes under multiplication and composition.
-
 -/
 
 @[expose] public section
@@ -114,6 +113,7 @@ theorem logDeriv_prod {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'} {
     · exact hd.1
     · exact .finsetProd hd.2
 
+-- TODO: this lemma is misnamed; the name suggests an eta-expanded version of logDeriv_zpow
 lemma logDeriv_fun_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hdf : DifferentiableAt 𝕜 f x) (n : ℤ) :
     logDeriv (f · ^ n) x = n * logDeriv f x := by
   rcases eq_or_ne n 0 with rfl | hn; · simp
@@ -123,6 +123,7 @@ lemma logDeriv_fun_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hdf : DifferentiableAt 
       deriv_zpow, logDeriv_apply]
     simp [field, zpow_sub_one₀ hf]
 
+-- TODO: this lemma is misnamed; the name suggests an eta-expanded version of logDeriv_pow
 lemma logDeriv_fun_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hdf : DifferentiableAt 𝕜 f x) (n : ℕ) :
     logDeriv (f · ^ n) x = n * logDeriv f x :=
   mod_cast logDeriv_fun_zpow hdf n
@@ -177,7 +178,6 @@ lemma logDeriv_eqOn_iff [IsRCLikeNormedField 𝕜] {f g : 𝕜 → 𝕜'} {s : S
     · rintro ⟨z, hz0, hz⟩ x hx
       simp [logDeriv_apply, hz.deriv hs2 hx, hz hx, deriv_const_smul _
         (hg.differentiableAt (hs2.mem_nhds hx)), mul_div_mul_left (deriv g x) (g x) hz0]
-
 
 /-- At a simple zero of an analytic function, the logarithmic residue
 `(w - x) * logDeriv f w` tends to 1. -/

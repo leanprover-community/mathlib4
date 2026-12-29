@@ -18,7 +18,6 @@ In this file, we define the height of a prime ideal and the height of an ideal.
 
 * `Ideal.height` : The height of an ideal. We defined it as the infimum of the `primeHeight` of the
   minimal prime ideals of I.
-
 -/
 
 public section
@@ -147,7 +146,7 @@ lemma Ideal.height_le_ringKrullDim_of_ne_top {I : Ideal R} (h : I ≠ ⊤) :
   obtain ⟨P, hP⟩ : Nonempty (I.minimalPrimes) := Ideal.nonempty_minimalPrimes h
   rw [I.height_eq_inf_minimalPrimes]
   have := hP.isPrime
-  refine (WithBot.coe_le_coe.mpr (iInf₂_le _ hP)).trans P.height_le_ringKrullDim_of_isPrime
+  exact (WithBot.coe_le_coe.mpr (iInf₂_le _ hP)).trans P.height_le_ringKrullDim_of_isPrime
 
 /-- If `R` has finite Krull dimension, there exists a maximal ideal `m` with `ht m = dim R`. -/
 lemma Ideal.exists_isMaximal_height [FiniteRingKrullDim R] :
@@ -228,7 +227,7 @@ lemma Ideal.height_bot [Nontrivial R] : (⊥ : Ideal R).height = 0 := by
   obtain ⟨p, hp⟩ := Ideal.nonempty_minimalPrimes (R := R) (I := ⊥) top_ne_bot.symm
   rw [Ideal.height_eq_inf_minimalPrimes]
   simp only [ENat.iInf_eq_zero]
-  refine ⟨p, hp, haveI := hp.isPrime; height_eq_zero_iff.mpr hp⟩
+  exact ⟨p, hp, haveI := hp.isPrime; height_eq_zero_iff.mpr hp⟩
 
 @[simp]
 lemma Ideal.height_eq_zero_iff_eq_bot [IsDomain R] {I : Ideal R} : I.height = 0 ↔ I = ⊥ := by
@@ -296,27 +295,24 @@ lemma Ideal.height_le_iff_covBy {p : Ideal R} {n : ℕ} [p.IsPrime] [IsNoetheria
 
 /-- Use `RingEquiv.height_comap` instead, which does not assume `IsPrime`. -/
 private lemma RingEquiv.height_comap_of_isPrime {S : Type*} [CommRing S] (e : R ≃+* S)
-    (p : Ideal S) [p.IsPrime] : (p.comap e).height = p.height := by
+    (p : Ideal S) [p.IsPrime] : (p.comap e.toRingHom).height = p.height := by
   rw [height_eq_primeHeight, height_eq_primeHeight, primeHeight, primeHeight,
     ← Order.height_orderIso (PrimeSpectrum.comapEquiv e.symm) ⟨p, ‹_›⟩]
-  have := p.map_comap_of_equiv e.symm
   congr
 
 @[simp]
 lemma RingEquiv.height_comap {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal S) :
-    (I.comap e).height = I.height := by
+    (I.comap e.toRingHom).height = I.height := by
   refine (Equiv.iInf_congr e.idealComapOrderIso fun J ↦ (Equiv.iInf_congr ?_ fun h ↦ ?_).symm).symm
   · refine .ofIff ?_
-    rw [← Ideal.comap_coe,
-      Ideal.comap_minimalPrimes_eq_of_surjective (f := (↑e : R →+* S)) e.surjective]
+    rw [Ideal.comap_minimalPrimes_eq_of_surjective (f := e.toRingHom) e.surjective]
     exact e.idealComapOrderIso.injective.mem_set_image.symm
   · have : J.IsPrime := h.isPrime
-    simp only [EquivLike.coe_coe, RingEquiv.idealComapOrderIso_apply,
-      ← Ideal.height_eq_primeHeight, RingEquiv.height_comap_of_isPrime]
+    simp [← Ideal.height_eq_primeHeight, RingEquiv.height_comap_of_isPrime]
 
 @[simp]
 lemma RingEquiv.height_map {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal R) :
-    (I.map e).height = I.height := by
+    (I.map e.toRingHom).height = I.height := by
   rw [← Ideal.comap_symm e, height_comap]
 
 /-- `dim R ≤ n` if and only if the height of all prime ideals is less than `n`. -/
@@ -326,7 +322,7 @@ lemma ringKrullDim_le_iff_height_le {R : Type*} [CommRing R] (n : WithBot ℕ∞
   refine ⟨fun h p hp ↦ ?_, fun h p ↦ ?_⟩
   · rw [Ideal.height_eq_primeHeight]
     exact h ⟨p, hp⟩
-  · specialize h p.2
+  · specialize h p.isPrime
     rwa [Ideal.height_eq_primeHeight] at h
 
 /-- `dim R ≤ n` if and only if the height of all maximal ideals is less than `n`. -/
@@ -347,15 +343,18 @@ private theorem IsLocalization.height_under_eq_of_isPrime (S : Submonoid R) {A :
     Order.height_eq_krullDim_Iic]
   let e := IsLocalization.orderIsoOfPrime S A
   have H (p : Ideal R) (hp : p ≤ J.comap (algebraMap R A)) : Disjoint (S : Set R) p :=
-    Set.disjoint_of_subset_right hp (e ⟨_, ‹J.IsPrime›⟩).2.2
+    Set.disjoint_of_subset_right hp (e ⟨_, ‹J.IsPrime›⟩).property.2
   exact Order.krullDim_eq_of_orderIso
-    { toFun I := ⟨⟨I.1.1.comap (algebraMap R A), (e ⟨_, I.1.2⟩).2.1⟩, Ideal.comap_mono I.2⟩
-      invFun I := ⟨⟨_, (e.symm ⟨_, I.1.2, H _ I.2⟩).2⟩, Ideal.map_le_iff_le_comap.mpr I.2⟩
+    { toFun I := ⟨⟨I.val.asIdeal.comap (algebraMap R A), (e ⟨_, I.val.isPrime⟩).property.1⟩,
+        Ideal.comap_mono I.property⟩
+      invFun I := ⟨⟨_, (e.symm ⟨_, I.val.isPrime, H _ I.property⟩).property⟩,
+        Ideal.map_le_iff_le_comap.mpr I.property⟩
       left_inv I := Subtype.ext <| PrimeSpectrum.ext_iff.mpr <|
-        congrArg (fun I ↦ I.1) (e.left_inv ⟨_, I.1.2⟩)
+        congrArg (fun I ↦ I.val) (e.left_inv ⟨_, I.val.isPrime⟩)
       right_inv I := Subtype.ext <| PrimeSpectrum.ext_iff.mpr <|
-        congrArg (fun I ↦ I.1) (e.right_inv ⟨_, I.1.2, H _ I.2⟩)
-      map_rel_iff' {I₁ I₂} := @RelIso.map_rel_iff _ _ _ _ e ⟨_, I₁.1.2⟩ ⟨_, I₂.1.2⟩ }
+        congrArg (fun I ↦ I.val) (e.right_inv ⟨_, I.val.isPrime, H _ I.property⟩)
+      map_rel_iff' {I₁ I₂} :=
+        @RelIso.map_rel_iff _ _ _ _ e ⟨_, I₁.val.isPrime⟩ ⟨_, I₂.val.isPrime⟩ }
 
 theorem IsLocalization.height_under (S : Submonoid R) {A : Type*} [CommRing A] [Algebra R A]
     [IsLocalization S A] (J : Ideal A) : (J.under R).height = J.height := by
@@ -424,7 +423,7 @@ lemma exists_spanRank_le_and_le_height_of_le_height [IsNoetherianRing R] (I : Id
         exact Order.add_one_le_of_lt (lt_of_le_of_ne (h₃.trans this) h)
       intro e
       apply hx₂ p
-      · refine ⟨mem_minimalPrimes_of_height_le (le_sup_left.trans hp.le) (e.symm.trans_le h₃),
+      · exact ⟨mem_minimalPrimes_of_height_le (le_sup_left.trans hp.le) (e.symm.trans_le h₃),
           e.symm⟩
       · apply hp.le <| Ideal.mem_sup_right <| mem_span_singleton_self x
 
@@ -501,4 +500,4 @@ lemma Ideal.eq_span_singleton_of_height_eq_one [IsDomain R] {p : Ideal R} [p.IsP
   apply hxp.ne_zero
   rw [← span_singleton_eq_bot, ← height_eq_zero_iff_eq_bot, ← Order.lt_one_iff, ← h1]
   refine height_strict_mono_of_isPrime_of_isPrime (lt_of_le_of_ne ?_ hne.symm)
-  simp only [p.span_singleton_le_iff_mem, hx]
+  simp [p.span_singleton_le_iff_mem, hx]

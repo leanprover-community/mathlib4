@@ -23,7 +23,6 @@ This file defines the following operations on multisets:
   occurrences of `a` in `s` and `t`.
 * `s - t`: The multiset for which the number of occurrences of each `a` is the difference of the
   occurrences of `a` in `s` and `t`.
-
 -/
 
 @[expose] public section
@@ -311,7 +310,7 @@ lemma count_sub (a : α) (s t : Multiset α) : count a (s - t) = count a s - cou
 This is needed to prove `OrderedSub (Multiset α)`. -/
 protected lemma sub_le_iff_le_add : s - t ≤ u ↔ s ≤ u + t := by
   induction t using Multiset.induction_on generalizing s with
-  | empty => simp [Multiset.sub_zero]
+  | zero => simp [Multiset.sub_zero]
   | cons a s IH => simp [IH, erase_le_iff_le_cons]
 
 /-- This is a special case of `tsub_le_iff_left`, which should be used instead of this. -/
@@ -363,7 +362,6 @@ theorem mem_sub {a : α} {s t : Multiset α} :
 end sub
 
 /-! ### Lift a relation to `Multiset`s -/
-
 
 section Rel
 

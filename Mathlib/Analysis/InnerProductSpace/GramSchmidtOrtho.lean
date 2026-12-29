@@ -17,23 +17,22 @@ and outputs a set of orthogonal vectors which have the same span.
 
 ## Main results
 
-- `gramSchmidt`: the Gram-Schmidt process
-- `gramSchmidt_orthogonal`: `gramSchmidt` produces an orthogonal system of vectors.
-- `span_gramSchmidt`: `gramSchmidt` preserves span of vectors.
-- `gramSchmidt_linearIndependent`: if the input vectors of `gramSchmidt` are linearly independent,
+* `gramSchmidt`: the Gram-Schmidt process
+* `gramSchmidt_orthogonal`: `gramSchmidt` produces an orthogonal system of vectors.
+* `span_gramSchmidt`: `gramSchmidt` preserves span of vectors.
+* `gramSchmidt_linearIndependent`: if the input vectors of `gramSchmidt` are linearly independent,
   then so are the output vectors.
-- `gramSchmidt_ne_zero`: if the input vectors of `gramSchmidt` are linearly independent,
+* `gramSchmidt_ne_zero`: if the input vectors of `gramSchmidt` are linearly independent,
   then the output vectors are non-zero.
-- `gramSchmidtBasis`: the basis produced by the Gram-Schmidt process when given a basis as input
-- `gramSchmidtNormed`:
+* `gramSchmidtBasis`: the basis produced by the Gram-Schmidt process when given a basis as input
+* `gramSchmidtNormed`:
   the normalized `gramSchmidt` process, i.e each vector in `gramSchmidtNormed` has unit length
-- `gramSchmidt_orthonormal`: `gramSchmidtNormed` produces an orthonormal system of vectors.
-- `gramSchmidtOrthonormalBasis`: orthonormal basis constructed by the Gram-Schmidt process from
+* `gramSchmidt_orthonormal`: `gramSchmidtNormed` produces an orthonormal system of vectors.
+* `gramSchmidtOrthonormalBasis`: orthonormal basis constructed by the Gram-Schmidt process from
   an indexed set of vectors of the right size
 -/
 
 @[expose] public section
-
 
 open Finset Submodule Module
 
@@ -51,7 +50,7 @@ and outputs a set of orthogonal vectors which have the same span. -/
 noncomputable def gramSchmidt (f : ι → E) (n : ι) : E :=
   f n - ∑ i : Iio n, (𝕜 ∙ gramSchmidt f i).starProjection (f n)
 termination_by n
-decreasing_by exact mem_Iio.1 i.2
+decreasing_by exact mem_Iio.1 i.property
 
 /-- This lemma uses `∑ i in` instead of `∑ i :`. -/
 theorem gramSchmidt_def (f : ι → E) (n : ι) :
@@ -75,7 +74,7 @@ theorem gramSchmidt_bot {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [O
 @[simp]
 theorem gramSchmidt_zero (n : ι) : gramSchmidt 𝕜 (0 : ι → E) n = 0 := by rw [gramSchmidt_def]; simp
 
-/-- **Gram-Schmidt Orthogonalisation**:
+/-- *Gram-Schmidt Orthogonalisation*:
 `gramSchmidt` produces an orthogonal system of vectors. -/
 theorem gramSchmidt_orthogonal (f : ι → E) {a b : ι} (h₀ : a ≠ b) :
     ⟪gramSchmidt 𝕜 f a, gramSchmidt 𝕜 f b⟫ = 0 := by
@@ -253,7 +252,7 @@ theorem gramSchmidtNormed_unit_length' {f : ι → E} {n : ι} (hn : gramSchmidt
   rw [norm_smul_inv_norm]
   simpa using hn
 
-/-- **Gram-Schmidt Orthonormalization**:
+/-- *Gram-Schmidt Orthonormalization*:
 `gramSchmidtNormed` applied to a linearly independent set of vectors produces an orthonormal
 system of vectors. -/
 theorem gramSchmidtNormed_orthonormal {f : ι → E} (h₀ : LinearIndependent 𝕜 f) :
@@ -267,7 +266,7 @@ theorem gramSchmidtNormed_orthonormal {f : ι → E} (h₀ : LinearIndependent �
     repeat' right
     exact gramSchmidt_orthogonal 𝕜 f hij
 
-/-- **Gram-Schmidt Orthonormalization**:
+/-- *Gram-Schmidt Orthonormalization*:
 `gramSchmidtNormed` produces an orthonormal system of vectors after removing the vectors which
 become zero in the process. -/
 theorem gramSchmidtNormed_orthonormal' (f : ι → E) :
@@ -338,7 +337,7 @@ theorem inner_gramSchmidtOrthonormalBasis_eq_zero {f : ι → E} {i : ι}
     rw [span_gramSchmidtNormed]
     exact mem_span_gramSchmidt 𝕜 f le_rfl
   rw [isOrtho_span]
-  rintro u ⟨k, _, rfl⟩ v (rfl : v = _)
+  rintro u ⟨k, -, rfl⟩ v (rfl : v = _)
   by_cases hk : gramSchmidtNormed 𝕜 f k = 0
   · rw [hk, inner_zero_left]
   rw [← gramSchmidtOrthonormalBasis_apply h hk]

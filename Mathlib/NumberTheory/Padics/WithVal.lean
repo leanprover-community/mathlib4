@@ -24,7 +24,6 @@ which is shorthand for `UniformSpace.Completion (WithVal (Rat.padicValuation p))
   `(Rat.padicValuation p).Completion` and `ℚ_[p]`
 * `Padic.withValUniformEquiv`: the uniform space isomorphism between
   `(Rat.padicValuation p).Completion` and `ℚ_[p]`
-
 -/
 
 @[expose] public section
@@ -44,9 +43,9 @@ lemma isUniformInducing_cast_withVal : IsUniformInducing ((Rat.castHom ℚ_[p]).
   have hp1 : (p : ℝ)⁻¹ < 1 := by simp [inv_lt_one_iff₀, Nat.Prime.one_lt Fact.out]
   rw [Filter.HasBasis.isUniformInducing_iff (Valued.hasBasis_uniformity _ _)
     (Metric.uniformity_basis_dist_le_pow hp0 hp1)]
-  simp only [Set.mem_ofPred_eq, dist_eq_norm_sub, inv_pow, RingEquiv.toRingHom_eq_coe,
-    RingHom.coe_comp, Rat.coe_castHom, RingHom.coe_coe, Function.comp_apply, ← Rat.cast_sub,
-    ← map_sub, Padic.eq_padicNorm, true_and, forall_const]
+  simp only [Set.mem_ofPred_eq, dist_eq_norm_sub, inv_pow, RingHom.coe_comp, Rat.coe_castHom,
+    RingEquiv.coe_toRingHom, Function.comp_apply, ← Rat.cast_sub, ← map_sub, Padic.eq_padicNorm,
+    true_and, forall_const]
   constructor
   · intro n
     have hn : Valued.v (R := (WithVal (Rat.padicValuation p))) (p ^ n) =
@@ -76,7 +75,7 @@ lemma isUniformInducing_cast_withVal : IsUniformInducing ((Rat.castHom ℚ_[p]).
     set x' := (WithVal.equiv (Rat.padicValuation p)) x with hx
     set y' := (WithVal.equiv (Rat.padicValuation p)) y with hy
     rw [Valuation.map_sub_swap, Valuation.restrict_lt_iff_lt_embedding]
-    change Rat.padicValuation p (x' - y') < embedding γ.1
+    change Rat.padicValuation p (x' - y') < embedding γ.val
     rw [← Nat.cast_pow, ← Rat.cast_natCast, ← Rat.cast_inv_of_ne_zero, Rat.cast_le] at h
     · change padicNorm p (x' - y') ≤ _ at h
       unfold Rat.padicValuation at *
@@ -131,7 +130,6 @@ def withValRingEquiv :
       simp
   map_mul' := map_mul _
   map_add' := map_add _
-
 
 @[simp]
 lemma coe_withValRingEquiv :

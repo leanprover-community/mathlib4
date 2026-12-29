@@ -7,11 +7,7 @@ module
 
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
-public import Mathlib.Data.Int.Cast.Pi
-public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Order.Filter.Tendsto
-
-import Mathlib.Data.Int.Cast.Basic
 
 /-!
 # Germ of a function at a filter
@@ -147,18 +143,18 @@ theorem mk'_eq_coe (l : Filter α) (f : α → β) :
 
 @[elab_as_elim]
 theorem inductionOn (f : Germ l β) {p : Germ l β → Prop} (h : ∀ f : α → β, p f) : p f :=
-  Quotient.inductionOn' f h
+  Quotient.inductionOn f h
 
 @[elab_as_elim]
 theorem inductionOn₂ (f : Germ l β) (g : Germ l γ) {p : Germ l β → Germ l γ → Prop}
     (h : ∀ (f : α → β) (g : α → γ), p f g) : p f g :=
-  Quotient.inductionOn₂' f g h
+  Quotient.inductionOn₂ f g h
 
 @[elab_as_elim]
 theorem inductionOn₃ (f : Germ l β) (g : Germ l γ) (h : Germ l δ)
     {p : Germ l β → Germ l γ → Germ l δ → Prop}
     (H : ∀ (f : α → β) (g : α → γ) (h : α → δ), p f g h) : p f g h :=
-  Quotient.inductionOn₃' f g h H
+  Quotient.inductionOn₃ f g h H
 
 /-- Given a map `F : (α → β) → (γ → δ)` that sends functions eventually equal at `l` to functions
 eventually equal at `lc`, returns a map from `Germ l β` to `Germ lc δ`. -/
@@ -203,7 +199,7 @@ theorem map_map (op₁ : γ → δ) (op₂ : β → γ) (f : Germ l β) :
 /-- Lift a binary function `β → γ → δ` to a function `Germ l β → Germ l γ → Germ l δ`. -/
 def map₂ (op : β → γ → δ) : Germ l β → Germ l γ → Germ l δ :=
   Quotient.map₂ (fun f g x => op (f x) (g x)) fun f f' Hf g g' Hg =>
-    Hg.mp <| Hf.mono fun x Hf Hg => by simp only [Hf, Hg]
+    Hg.mp <| Hf.mono fun x Hf Hg => by simp [Hf, Hg]
 
 @[simp]
 theorem map₂_coe (op : β → γ → δ) (f : α → β) (g : α → γ) :
@@ -250,9 +246,6 @@ theorem compTendsto'_coe (f : Germ l β) {lc : Filter γ} {g : γ → α} (hg : 
 theorem _root_.Filter.Tendsto.congr_germ {f g : β → γ} {l : Filter α} {l' : Filter β}
     (h : f =ᶠ[l'] g) {φ : α → β} (hφ : Tendsto φ l l') : (f ∘ φ : Germ l γ) = g ∘ φ :=
   EventuallyEq.germ_eq (h.comp_tendsto hφ)
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")] alias Filter.Tendsto.congr_germ := Filter.Tendsto.congr_germ
 
 lemma isConstant_comp_tendsto {lc : Filter γ} {g : γ → α}
     (hf : (f : Germ l β).IsConstant) (hg : Tendsto g lc l) : IsConstant (f ∘ g : Germ lc β) := by
@@ -345,12 +338,12 @@ theorem coe_one [One M] : ↑(1 : α → M) = (1 : Germ l M) :=
 
 @[to_additive]
 instance instSemigroup [Semigroup M] : Semigroup (Germ l M) :=
-  { mul_assoc := fun a b c => Quotient.inductionOn₃' a b c
+  { mul_assoc := fun a b c => Quotient.inductionOn₃ a b c
       fun _ _ _ => congrArg ofFun <| mul_assoc .. }
 
 @[to_additive]
 instance instCommSemigroup [CommSemigroup M] : CommSemigroup (Germ l M) :=
-  { mul_comm := Quotient.ind₂' fun _ _ => congrArg ofFun <| mul_comm .. }
+  { mul_comm := Quotient.ind₂ fun _ _ => congrArg ofFun <| mul_comm .. }
 
 @[to_additive]
 instance instIsLeftCancelMul [Mul M] [IsLeftCancelMul M] : IsLeftCancelMul (Germ l M) where
@@ -377,8 +370,8 @@ instance instRightCancelSemigroup [RightCancelSemigroup M] : RightCancelSemigrou
 
 @[to_additive]
 instance instMulOneClass [MulOneClass M] : MulOneClass (Germ l M) :=
-  { one_mul := Quotient.ind' fun _ => congrArg ofFun <| one_mul _
-    mul_one := Quotient.ind' fun _ => congrArg ofFun <| mul_one _ }
+  { one_mul := Quotient.ind fun _ => congrArg ofFun <| one_mul _
+    mul_one := Quotient.ind fun _ => congrArg ofFun <| mul_one _ }
 
 @[to_additive (attr := to_additive) instSMul]
 instance instPow [Pow G M] : Pow (Germ l G) M where pow f n := map (· ^ n) f
@@ -388,16 +381,14 @@ theorem coe_smul [SMul M G] (n : M) (f : α → G) : ↑(n • f) = n • (f : G
   rfl
 
 @[to_additive (attr := simp, norm_cast)]
-theorem const_smul [SMul M G] (n : M) (a : G) : (↑(n • a) : Germ l G) = n • (↑a : Germ l G) :=
-  rfl
-
-@[to_additive (attr := simp, norm_cast)]
 theorem coe_pow [Pow G M] (f : α → G) (n : M) : ↑(f ^ n) = (f : Germ l G) ^ n :=
   rfl
 
-@[to_additive (attr := simp, norm_cast)]
+@[to_additive (attr := simp, norm_cast, to_additive) const_smul]
 theorem const_pow [Pow G M] (a : G) (n : M) : (↑(a ^ n) : Germ l G) = (↑a : Germ l G) ^ n :=
   rfl
+
+@[deprecated (since := "2026-11-16")] alias const_nsmul := const_smul
 
 -- TODO: https://github.com/leanprover-community/mathlib4/pull/7432
 @[to_additive]
@@ -473,26 +464,26 @@ theorem const_div [Div M] (a b : M) : (↑(a / b) : Germ l M) = ↑a / ↑b :=
 
 @[to_additive]
 instance instInvolutiveInv [InvolutiveInv G] : InvolutiveInv (Germ l G) :=
-  { inv_inv := Quotient.ind' fun _ => congrArg ofFun <| inv_inv _ }
+  { inv_inv := Quotient.ind fun _ => congrArg ofFun <| inv_inv _ }
 
 instance instHasDistribNeg [Mul G] [HasDistribNeg G] : HasDistribNeg (Germ l G) :=
-  { neg_mul := Quotient.ind₂' fun _ _ => congrArg ofFun <| neg_mul ..
-    mul_neg := Quotient.ind₂' fun _ _ => congrArg ofFun <| mul_neg .. }
+  { neg_mul := Quotient.ind₂ fun _ _ => congrArg ofFun <| neg_mul ..
+    mul_neg := Quotient.ind₂ fun _ _ => congrArg ofFun <| mul_neg .. }
 
 @[to_additive]
 instance instInvOneClass [InvOneClass G] : InvOneClass (Germ l G) :=
   ⟨congr(ofFun $inv_one)⟩
 
-@[to_additive subNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid G] : DivInvMonoid (Germ l G) where
   zpow z f := f ^ z
-  zpow_zero' := Quotient.ind' fun _ => congrArg ofFun <|
+  zpow_zero' := Quotient.ind fun _ => congrArg ofFun <|
     funext fun _ => DivInvMonoid.zpow_zero' _
-  zpow_succ' _ := Quotient.ind' fun _ => congrArg ofFun <|
+  zpow_succ' _ := Quotient.ind fun _ => congrArg ofFun <|
     funext fun _ => DivInvMonoid.zpow_succ' ..
-  zpow_neg' _ := Quotient.ind' fun _ => congrArg ofFun <|
+  zpow_neg' _ := Quotient.ind fun _ => congrArg ofFun <|
     funext fun _ => DivInvMonoid.zpow_neg' ..
-  div_eq_mul_inv := Quotient.ind₂' fun _ _ ↦ congrArg ofFun <| div_eq_mul_inv ..
+  div_eq_mul_inv := Quotient.ind₂ fun _ _ ↦ congrArg ofFun <| div_eq_mul_inv ..
 
 @[to_additive]
 instance instDivisionMonoid [DivisionMonoid G] : DivisionMonoid (Germ l G) where
@@ -503,7 +494,7 @@ instance instDivisionMonoid [DivisionMonoid G] : DivisionMonoid (Germ l G) where
 
 @[to_additive]
 instance instGroup [Group G] : Group (Germ l G) :=
-  { inv_mul_cancel := Quotient.ind' fun _ => congrArg ofFun <| inv_mul_cancel _ }
+  { inv_mul_cancel := Quotient.ind fun _ => congrArg ofFun <| inv_mul_cancel _ }
 
 @[to_additive]
 instance instCommGroup [CommGroup G] : CommGroup (Germ l G) :=
@@ -526,8 +517,8 @@ instance instNontrivial [Nontrivial R] [NeBot l] : Nontrivial (Germ l R) :=
   ⟨⟨↑x, ↑y, mt const_inj.1 h⟩⟩
 
 instance instMulZeroClass [MulZeroClass R] : MulZeroClass (Germ l R) :=
-  { zero_mul := Quotient.ind' fun _ => congrArg ofFun <| zero_mul _
-    mul_zero := Quotient.ind' fun _ => congrArg ofFun <| mul_zero _ }
+  { zero_mul := Quotient.ind fun _ => congrArg ofFun <| zero_mul _
+    mul_zero := Quotient.ind fun _ => congrArg ofFun <| mul_zero _ }
 
 instance instMulZeroOneClass [MulZeroOneClass R] : MulZeroOneClass (Germ l R) where
   __ := instMulZeroClass
@@ -538,8 +529,8 @@ instance instMonoidWithZero [MonoidWithZero R] : MonoidWithZero (Germ l R) where
   __ := instMulZeroClass
 
 instance instDistrib [Distrib R] : Distrib (Germ l R) where
-  left_distrib a b c := Quotient.inductionOn₃' a b c fun _ _ _ ↦ congrArg ofFun <| left_distrib ..
-  right_distrib a b c := Quotient.inductionOn₃' a b c fun _ _ _ ↦ congrArg ofFun <| right_distrib ..
+  left_distrib a b c := Quotient.inductionOn₃ a b c fun _ _ _ ↦ congrArg ofFun <| left_distrib ..
+  right_distrib a b c := Quotient.inductionOn₃ a b c fun _ _ _ ↦ congrArg ofFun <| right_distrib ..
 
 instance instNonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring R] :
     NonUnitalNonAssocSemiring (Germ l R) where
@@ -627,7 +618,7 @@ instance instMulAction [Monoid M] [MulAction M β] : MulAction M (Germ l β) whe
 
 @[to_additive]
 instance instMulAction' [Monoid M] [MulAction M β] : MulAction (Germ l M) (Germ l β) where
-  one_smul f := inductionOn f fun f => by simp only [← coe_one, ← coe_smul', one_smul]
+  one_smul f := inductionOn f fun f => by simp [← coe_one, ← coe_smul']
   mul_smul c₁ c₂ f :=
     inductionOn₃ c₁ c₂ f fun c₁ c₂ f => by
       norm_cast
@@ -639,7 +630,7 @@ instance instDistribMulAction [Monoid M] [AddMonoid N] [DistribMulAction M N] :
     inductionOn₂ f g fun f g => by
       norm_cast
       simp [smul_add]
-  smul_zero c := by simp only [← coe_zero, ← coe_smul, smul_zero]
+  smul_zero c := by simp [← coe_zero, ← coe_smul]
 
 instance instDistribMulAction' [Monoid M] [AddMonoid N] [DistribMulAction M N] :
     DistribMulAction (Germ l M) (Germ l N) where
@@ -647,7 +638,7 @@ instance instDistribMulAction' [Monoid M] [AddMonoid N] [DistribMulAction M N] :
     inductionOn₃ c f g fun c f g => by
       norm_cast
       simp [smul_add]
-  smul_zero c := inductionOn c fun c => by simp only [← coe_zero, ← coe_smul', smul_zero]
+  smul_zero c := inductionOn c fun c => by simp [← coe_zero, ← coe_smul']
 
 instance instModule [Semiring R] [AddCommMonoid M] [Module R M] : Module R (Germ l M) where
   add_smul c₁ c₂ f :=
@@ -665,7 +656,7 @@ instance instModule' [Semiring R] [AddCommMonoid M] [Module R M] :
     inductionOn₃ c₁ c₂ f fun c₁ c₂ f => by
       norm_cast
       simp [add_smul]
-  zero_smul f := inductionOn f fun f => by simp only [← coe_zero, ← coe_smul', zero_smul]
+  zero_smul f := inductionOn f fun f => by simp [← coe_zero, ← coe_smul']
 
 end Module
 

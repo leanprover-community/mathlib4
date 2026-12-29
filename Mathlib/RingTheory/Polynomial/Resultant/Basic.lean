@@ -40,7 +40,8 @@ section sylvester
 
 variable {R S : Type*} [Semiring R] [Semiring S]
 
-/-- The Sylvester matrix of two polynomials `f` and `g` of degrees `m` and `n` respectively is a
+/--
+The Sylvester matrix of two polynomials `f` and `g` of degrees `m` and `n` respectively is a
 `(m+n) × (m+n)` matrix with the coefficients of `f` and `g` arranged in a specific way. Here, `m`
 and `n` are free variables, not necessarily equal to the actual degrees of the polynomials `f` and
 `g`.
@@ -168,7 +169,7 @@ theorem resultant_C_zero_right (r : R) : resultant f (C r) m 0 = r ^ m := by sim
 
 @[simp]
 theorem resultant_zero_right : resultant f 0 m n = 0 ^ m * f.coeff 0 ^ n := by
-  obtain _ | m := m; · simp
+  obtain - | m := m; · simp
   have (i : Fin (m + 1 + n)) : sylvester f 0 (m + 1) n i ⟨0, by lia⟩ = 0 := by
     simp [sylvester, show (0 : Fin (m + 1 + n)) = Fin.castAdd _ 0 from rfl, Fin.addCases_left]
   simpa [resultant] using Matrix.det_eq_zero_of_column_eq_zero ⟨0, by lia⟩ this
@@ -184,11 +185,11 @@ theorem resultant_zero_zero : resultant (0 : R[X]) 0 m n = 0 ^ (m + n) := by sim
 private lemma resultant_add_mul_monomial_right (hk : k + m ≤ n) (hf : f.natDegree ≤ m) :
     resultant f (g + f * monomial k r) m n = resultant f g m n := by
   obtain rfl | hm := eq_or_ne m 0
-  · obtain ⟨q, rfl⟩ := natDegree_eq_zero.mp (le_zero_iff.mp hf); simp
+  · obtain ⟨q, rfl⟩ := natDegree_eq_zero.mp hf.eq_zero; simp
   let M₁ := f.sylvester (g + f * monomial k r) m n
   let M₂ := f.sylvester g m n
   let M (i : ℕ) : Matrix (Fin (m + n)) (Fin (m + n)) R :=
-    .of fun j₁ j₂ ↦ if j₂.1 < i then M₁ j₁ j₂ else M₂ j₁ j₂
+    .of fun j₁ j₂ ↦ if j₂.val < i then M₁ j₁ j₂ else M₂ j₁ j₂
   have (i : ℕ) (hi : i ≤ m) : (M i).det = M₂.det := by
     induction i with
     | zero => simp [M]; rfl
@@ -223,7 +224,7 @@ private lemma resultant_add_mul_monomial_right (hk : k + m ≤ n) (hf : f.natDeg
           simp only [Fin.addCases_right, Fin.val_natAdd, sub_eq_self, this]
           rw [ite_eq_right, mul_zero]
           lia
-      lia
+      lia -filterFacts
   rw [resultant, resultant, ← this m le_rfl]
   congr 1
   ext i j
@@ -259,7 +260,7 @@ lemma resultant_C_mul_right (r : R) :
   let M₁ := f.sylvester (C r * g) m n
   let M₂ := f.sylvester g m n
   let M (i : ℕ) : Matrix (Fin (m + n)) (Fin (m + n)) R :=
-    .of fun j₁ j₂ ↦ if j₂.1 < i then M₁ j₁ j₂ else M₂ j₁ j₂
+    .of fun j₁ j₂ ↦ if j₂.val < i then M₁ j₁ j₂ else M₂ j₁ j₂
   have (i : ℕ) (hi : i ≤ m) : (M i).det = r ^ i * M₂.det := by
     induction i with
     | zero => simp [M]; rfl
@@ -276,7 +277,7 @@ lemma resultant_C_mul_right (r : R) :
         induction j₂ using Fin.addCases with
         | left j₂ => simp
         | right i => simp at hi
-      lia
+      lia -filterFacts
   rw [resultant, resultant, ← this m le_rfl]
   congr 1
   ext i j
@@ -290,7 +291,7 @@ lemma resultant_C_mul_left (r : R) :
 
 lemma resultant_succ_left_deg (hf : f.natDegree ≤ m) :
     resultant f g (m + 1) n = (-1) ^ n * g.coeff n * resultant f g m n := by
-  obtain _ | n := n
+  obtain - | n := n
   · simp [pow_succ']
   rw [resultant, Matrix.det_succ_row (i := .last _),
       Finset.sum_eq_single (by exact ((Fin.last m).castAdd (n + 1))) _ (by simp)]
@@ -316,8 +317,8 @@ lemma resultant_succ_left_deg (hf : f.natDegree ≤ m) :
         have : ((Fin.last m).castAdd (n + 1)).succAbove ((j.natAdd m).cast (by grind)) =
           j.natAdd _ := by ext; simp [Fin.succAbove, Fin.lt_def, add_right_comm]
         simp only [ite_and, this, Fin.addCases_right]
-        split_ifs with h₁ h₂ h₃ h₃ <;> try lia
-        exact coeff_eq_zero_of_natDegree_lt (by lia)
+        split_ifs with h₁ h₂ h₃ h₃ <;> try lia -filterFacts
+        exact coeff_eq_zero_of_natDegree_lt (by lia -filterFacts)
   · rintro (b : Fin ((m + 1) + (n + 1))) - hb
     suffices f.sylvester g (m + 1) (n + 1) (.last (m + 1 + n)) b = 0 by simp [this]
     induction b using Fin.addCases with
@@ -346,8 +347,8 @@ lemma resultant_add_right_deg (k : ℕ) (hg : g.natDegree ≤ n) :
 
 lemma resultant_eq_zero_of_lt_lt (hf : f.natDegree < m) (hg : g.natDegree < n) :
     resultant f g m n = 0 := by
-  obtain _ | m := m; · lia
-  obtain _ | n := n; · lia
+  obtain - | m := m; · lia
+  obtain - | n := n; · lia
   rw [resultant_add_left_deg _ _ _ _ _ (by lia), resultant_add_right_deg _ _ _ _ _ (by lia)]
   simp [coeff_eq_zero_of_natDegree_lt hg]
 
@@ -667,7 +668,7 @@ lemma resultant_pow_right (hm : f.natDegree ≤ m) (hg : g.leadingCoeff ^ n ≠ 
 lemma resultant_X_sub_C_pow_left (r : R) (g : R[X]) (m n : ℕ) (hn : g.natDegree ≤ n) :
     ((X - C r) ^ m).resultant g m n = eval r g ^ m := by
   nontriviality R
-  convert resultant_pow_left _ _ _ _ _ _ <;> simp [natDegree_pow', hn]
+  convert resultant_pow_left .. <;> simp [natDegree_pow', hn]
 
 lemma resultant_X_sub_C_pow_right (f : R[X]) (r : R) (m n : ℕ) (hm : f.natDegree ≤ m) :
     f.resultant ((X - C r) ^ n) m n = (-1) ^ (m * n) * eval r f ^ n := by
@@ -821,14 +822,14 @@ lemma toMatrix_sylvesterMap (f g : R[X]) (hf : f.natDegree ≤ m) (hg : g.natDeg
       ((degreeLT.basis _ _).prod (degreeLT.basis _ _)) (degreeLT.basis _ _) =
     (sylvester f g m n).reindex (.refl _) finSumFinEquiv.symm := by
   ext i (j | j)
-  · suffices (if j.1 ≤ i then g.coeff (i - j) else 0) =
-      if j ≤ i.1 ∧ ↑i ≤ j + n then g.coeff (i - j) else 0 by
+  · suffices (if j.val ≤ i then g.coeff (i - j) else 0) =
+      if j ≤ i.val ∧ ↑i ≤ j + n then g.coeff (i - j) else 0 by
         simpa [LinearMap.toMatrix_apply, sylvester, coeff_mul_X_pow']
     rw [ite_and]
     split_ifs with h₁ h₂ <;> try rfl
     exact coeff_eq_zero_of_natDegree_lt (by lia)
-  · suffices (if j.1 ≤ i then f.coeff (i - j) else 0) =
-      if j ≤ i.1 ∧ ↑i ≤ j + m then f.coeff (i - j) else 0 by
+  · suffices (if j.val ≤ i then f.coeff (i - j) else 0) =
+      if j ≤ i.val ∧ ↑i ≤ j + m then f.coeff (i - j) else 0 by
         simpa [LinearMap.toMatrix_apply, sylvester, coeff_mul_X_pow']
     rw [ite_and]
     split_ifs with h₁ h₂ <;> try rfl
@@ -881,10 +882,10 @@ lemma exists_mul_add_mul_eq_C_resultant
   nontriviality R
   let X := adjSylvester f g ⟨1, by simpa [Polynomial.mem_degreeLT,
     ← Nat.cast_add, Nat.pos_iff_ne_zero, not_and_or, -not_and] using H⟩
-  have : ((sylvesterMap f g hf hg X)).1 = _ :=
-    congr(($(sylvesterMap_comp_adjSylvester f g hf hg) _).1)
-  refine ⟨X.2, X.1, by simpa [-SetLike.coe_mem] using X.2.2,
-    by simpa [-SetLike.coe_mem] using X.1.2, by simpa [Algebra.smul_def] using this⟩
+  have : ((sylvesterMap f g hf hg X)).val = _ :=
+    congr(($(sylvesterMap_comp_adjSylvester f g hf hg) _).val)
+  exact ⟨X.2, X.1, by simpa [-SetLike.coe_mem] using X.2.property,
+    by simpa [-SetLike.coe_mem] using X.1.property, by simpa [Algebra.smul_def] using this⟩
 
 lemma isUnit_resultant_iff_isCoprime {f g : R[X]} (hf : f.Monic) :
     IsUnit (resultant f g) ↔ IsCoprime f g := by
@@ -892,8 +893,9 @@ lemma isUnit_resultant_iff_isCoprime {f g : R[X]} (hf : f.Monic) :
   · obtain rfl := eq_one_of_monic_natDegree_zero hf hf0; simp [isCoprime_one_left]
   refine ⟨fun H ↦ ?_, ?_⟩
   · obtain ⟨p, q, hp, hq, e⟩ := exists_mul_add_mul_eq_C_resultant f g le_rfl le_rfl (by simp [hf0])
-    exact ⟨C (H.unit⁻¹).1 * p, C (H.unit⁻¹).1 * q, by simp only [mul_assoc, ← mul_add, mul_comm p,
-      mul_comm q, e, ← map_mul, IsUnit.val_inv_mul, map_one]⟩
+    exact ⟨C (H.unit⁻¹).val * p, C (H.unit⁻¹).val * q, by
+      simp only [mul_assoc, ← mul_add, mul_comm p, mul_comm q, e, ← map_mul, IsUnit.val_inv_mul,
+        map_one]⟩
   · intro ⟨a, b, e⟩
     suffices 1 = f.resultant b * f.resultant g from isUnit_iff_exists_inv'.mpr ⟨_, this.symm⟩
     have := resultant_mul_right f b g _ le_rfl
@@ -970,10 +972,12 @@ lemma discr_of_degree_eq_two {f : R[X]} (hf : f.degree = 2) :
     Matrix.cons_val_fin_one, Matrix.cons_val_one, Matrix.cons_val, hf]
   ring_nf
 
-/-- Relation between the resultant and the discriminant.
+/--
+Relation between the resultant and the discriminant.
 
 (Note this is actually false when `f` is a constant polynomial not equal to 1, so the assumption on
-the degree is genuinely needed.) -/
+the degree is genuinely needed.)
+-/
 lemma resultant_deriv {f : R[X]} (hf : 0 < f.degree) :
     resultant f f.derivative f.natDegree (f.natDegree - 1) =
       (-1) ^ (f.natDegree * (f.natDegree - 1) / 2) * f.leadingCoeff * f.discr := by
@@ -1003,8 +1007,9 @@ private lemma sylvesterDeriv_of_natDegree_eq_three {f : R[X]} (hf : f.natDegree 
     Matrix.cons_val', Matrix.cons_val_fin_one]
   have hi' : i ∈ Finset.range 5 := Finset.mem_range.mpr hi
   have hj' : j ∈ Finset.range 5 := Finset.mem_range.mpr hj
-  fin_cases hi' <;>
-  · simp only [and_true, Fin.isValue, Fin.mk_one, Fin.reduceFinMk, Fin.zero_eta,
+  fin_cases hi'
+  all_goals
+    simp only [and_true, Fin.isValue, Fin.mk_one, Fin.reduceFinMk, Fin.zero_eta,
       le_add_iff_nonneg_left, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val,
       Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff, nonpos_iff_eq_zero,
       OfNat.one_ne_ofNat, ↓reduceIte, zero_add, zero_le]

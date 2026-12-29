@@ -96,7 +96,7 @@ theorem measure_biUnion_eq_iSup {t : Set ι} (ht : t.Countable)
   have := ht.to_subtype
   rw [biUnion_eq_iUnion, hd.directed_val.measure_iUnion, ← iSup_subtype'']
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of a directed downwards countable family of measurable sets
 is the infimum of the measures. -/
 theorem _root_.Directed.measure_iInter [Countable ι]
@@ -116,7 +116,7 @@ theorem _root_.Directed.measure_iInter [Countable ι]
     gcongr
   · exact hd.mono_comp _ fun _ _ => sdiff_subset_sdiff_right
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of a monotone family of measurable sets
 indexed by a type with countably generated `atBot` filter
 is equal to the infimum of the measures. -/
@@ -151,7 +151,6 @@ theorem measure_iInter_of_ae_monotone [Preorder ι] [IsCodirectedOrder ι]
   let t : ι → Set α := fun i ↦ s i ∩ {ω | Monotone (ω ∈ s ·)}
   have hst (i : ι) : s i =ᵐ[μ] t i := by
     filter_upwards [hs] with ω hω
-    suffices ω ∈ s i ↔ ω ∈ t i from propext this
     simpa [t] using fun _ ↦ hω
   have hMono : Monotone t := fun i j hij ω hω ↦ ⟨hω.2 hij hω.1, hω.2⟩
   rw [iInf_congr <| fun i ↦ measure_congr <| hst i,
@@ -160,7 +159,7 @@ theorem measure_iInter_of_ae_monotone [Preorder ι] [IsCodirectedOrder ι]
   nth_rw 1 [← iInter_inter, ← inter_univ (⋂ i, s i)]
   exact ae_eq_set_inter (by rfl) (ae_eq_univ.2 hs).symm
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of an antitone family of measurable sets
 indexed by a type with countably generated `atTop` filter
 is equal to the infimum of the measures. -/
@@ -276,7 +275,7 @@ theorem tendsto_measure_biInter_gt [LinearOrder ι] [TopologicalSpace ι]
     simp_rw [← map_coe_Ioi_atBot a ha, tendsto_map'_iff, ← mem_Ioi, biInter_eq_iInter]
     apply tendsto_measure_iInter_atBot
     · rwa [Subtype.forall]
-    · exact fun i j h ↦ hm i j i.2 h
+    · exact fun i j h ↦ hm i j i.property h
     · simpa only [Subtype.exists, exists_prop]
   · rw [Order.not_isPredPrelimit_iff] at ha
     rcases ha with ⟨b, hab⟩

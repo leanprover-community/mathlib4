@@ -14,17 +14,15 @@ import Mathlib.MeasureTheory.Group.AEStabilizer
 
 The file is a place to collect measure-theoretic results about the additive circle.
 
-## Main definitions:
+## Main definitions
 
 * `AddCircle.closedBall_ae_eq_ball`: open and closed balls in the additive circle are almost
   equal
 * `AddCircle.isAddFundamentalDomain_of_ae_ball`: a ball is a fundamental domain for rational
   angle rotation in the additive circle
-
 -/
 
 public section
-
 
 open Set Filter MeasureTheory MeasureTheory.Measure Metric
 
