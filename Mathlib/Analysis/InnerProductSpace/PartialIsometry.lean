@@ -417,14 +417,14 @@ theorem adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
 theorem adjoint_extendByZero_comp_extendByZero (f : K →ₗᵢ[𝕜] F) :
     f.extendByZero† ∘L f.extendByZero = K.starProjection := by
   rw [adjoint_extendByZero, extendByZero, ContinuousLinearMap.comp_assoc,
-    ← ContinuousLinearMap.comp_assoc _ f.toContinuousLinearMap, f.adjoint_comp_self]
+    ← ContinuousLinearMap.comp_assoc _ f.toContinuousLinearMap,
+    f.adjoint_comp_toContinuousLinearMap]
   rfl
 
 /-- The final projection of `f.extendByZero` agrees with that of `f`. -/
 theorem extendByZero_comp_adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
     f.extendByZero ∘L f.extendByZero† = f.toContinuousLinearMap ∘L f.toContinuousLinearMap† := by
-  ext y
-  simp [adjoint_extendByZero, extendByZero_apply]
+  rw [adjoint_extendByZero, ← ContinuousLinearMap.comp_assoc, extendByZero_comp_subtypeL]
 
 end Complete
 
