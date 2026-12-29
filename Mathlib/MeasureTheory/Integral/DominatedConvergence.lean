@@ -50,7 +50,7 @@ variable {α E G : Type*}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   {m : MeasurableSpace α} {μ : Measure α}
 
-/-- **Lebesgue dominated convergence theorem** provides sufficient conditions under which almost
+/-- *Lebesgue dominated convergence theorem* provides sufficient conditions under which almost
   everywhere convergence of a sequence of functions implies the convergence of their integrals.
   We could weaken the condition `bound_integrable` to require `HasFiniteIntegral bound μ` instead
   (i.e. not requiring that `bound` is measurable), but in all applications proving integrability
@@ -105,7 +105,7 @@ lemma hasSum_integral_of_summable_integral_norm {ι} [Countable ι] {F : ι → 
     dsimp [eNorm]
     rw [lintegral_coe_eq_integral _ (hF_int i).norm, coe_nnreal_eq, coe_nnNorm,
       Real.norm_of_nonneg (integral_nonneg (fun a ↦ norm_nonneg (F i a)))]
-    simp only [coe_nnNorm]
+    simp
   rw [funext this]
   exact ENNReal.tsum_coe_ne_top_iff_summable.2 <| NNReal.summable_coe.1 hF_sum.abs
 

@@ -74,7 +74,7 @@ lemma exists_pow_mem_center_of_inseparable (p : ℕ) [hchar : ExpChar D p] (a : 
 
 /-- If `D` is a purely inseparable extension of `k` with characteristic `p`,
   then for every element `a` of `D \ k`, there exists a natural number `n`
-  **greater than 0** such that `a ^ (p ^ n)` is contained in `k`. -/
+  *greater than 0* such that `a ^ (p ^ n)` is contained in `k`. -/
 lemma exists_pow_mem_center_of_inseparable' (p : ℕ) [ExpChar D p] {a : D}
     (ha : a ∉ k) (hinsep : ∀ x : D, IsSeparable k x → x ∈ k) : ∃ n, 1 ≤ n ∧ a ^ (p ^ n) ∈ k := by
   obtain ⟨n, hn⟩ := exists_pow_mem_center_of_inseparable p a hinsep

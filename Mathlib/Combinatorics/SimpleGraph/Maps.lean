@@ -36,6 +36,11 @@ since its image is an induced subgraph.
 Morphisms of graphs are abbreviations for `RelHom`, `RelEmbedding` and `RelIso`.
 To make use of pre-existing simp lemmas, definitions involving morphisms are
 abbreviations as well.
+
+## TODO
+
+* Add `SimpleGraph.EmbeddingClass` analogous to `SimpleGraph.HomClass`.
+
 -/
 
 @[expose] public section
@@ -193,7 +198,7 @@ theorem comap_surjective (f : V ↪ W) : Function.Surjective (SimpleGraph.comap 
 
 variable {G G'} in
 theorem map_le_of_le_comap {f : V → W} (h : G ≤ G'.comap f) : G.map f ≤ G' := by
-  rintro _ _ ⟨_, u, v, ha, rfl, rfl⟩
+  rintro - - ⟨-, u, v, ha, rfl, rfl⟩
   exact h ha
 
 variable {G G'} in
@@ -365,7 +370,7 @@ variable {G} in
 theorem le_spanningCoe_top_coe {s : Set V} :
     G ≤ (⊤ : SimpleGraph s).spanningCoe ↔ G.support ⊆ s := by
   refine ⟨fun h v hv ↦ ?_, fun h u v hadj ↦ ?_⟩
-  · obtain ⟨_, hne, u, v, hadj, rfl, rfl⟩ := support_mono h hv
+  · obtain ⟨-, hne, u, v, hadj, rfl, rfl⟩ := support_mono h hv
     exact u.prop
   · simp [hadj.ne, h hadj.mem_support_left, h hadj.mem_support_right]
 
@@ -373,7 +378,7 @@ variable {G} in
 @[simp]
 theorem spanningCoe_induce_eq_self {s : Set V} : (G.induce s).spanningCoe = G ↔ G.support ⊆ s := by
   refine ⟨fun h v hv ↦ ?_, fun h ↦ le_antisymm (G.spanningCoe_induce_le s) fun u v hadj ↦ ?_⟩
-  · obtain ⟨_, hne, u, v, hadj, rfl, rfl⟩ := support_mono h.ge hv
+  · obtain ⟨-, hne, u, v, hadj, rfl, rfl⟩ := support_mono h.ge hv
     exact u.prop
   · exact ⟨hadj.ne, ⟨u, h hadj.left_mem_support⟩, ⟨v, h hadj.right_mem_support⟩, hadj, rfl, rfl⟩
 
@@ -683,7 +688,54 @@ def complEquiv : G ↪g H ≃ Gᶜ ↪g Hᶜ where
     · simp
     · simpa [hvw, not_iff_not] using f.map_adj_iff (v := v) (w := w)⟩
 
+/-- A graph embedding maps an induced subgraph of the domain to an isomorphic induced subgraph of
+the codomain. -/
+def induceEmb {s : Set V} {t : Set W} (f : G ↪g G') (hfst : s.MapsTo f t) :
+    G.induce s ↪g G'.induce t where
+  toFun := Set.MapsTo.restrict f s t hfst
+  inj' := by
+    intro ⟨u, hu⟩ ⟨v, hv⟩
+    simp [Set.MapsTo.restrict, Subtype.map]
+  map_rel_iff' {u v} := by simp [Set.MapsTo.restrict, Subtype.map]
+
 end Embedding
+
+section induceIso
+
+variable {G G'}
+
+/-- Two homomorphisms between graphs induce a bijection between their induced subgraphs if they are
+  inverses of each other in the corresponding sets. -/
+def induceCongr (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
+    (hf : Set.MapsTo f s t) (hg : Set.MapsTo g t s) (hfg : Set.InvOn g f s t) :
+    G.induce s ≃g G'.induce t where
+  toFun := hf.restrict
+  invFun := hg.restrict
+  left_inv v := hf.restrict_restrict_of_invOn hg hfg v
+  right_inv w := hg.restrict_restrict_of_invOn hf hfg.symm w
+  map_rel_iff' {u v} := by
+    simp only [Equiv.coe_fn_mk, comap_adj, Embedding.subtype_apply, Set.MapsTo.val_restrict_apply]
+    constructor
+    · intro hadj
+      exact hfg.left u.prop ▸ hfg.left v.prop ▸ g.map_rel hadj
+    · exact f.map_adj
+
+@[simp]
+theorem induceCongr_symm (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
+    (hf : Set.MapsTo f s t) (hg : Set.MapsTo g t s) (hfg : Set.InvOn g f s t) :
+    (induceCongr t s g f hg hf hfg.symm).symm = induceCongr s t f g hf hg hfg := rfl
+
+/-- A graph embedding maps an induced subgraph of the domain to an isomorphic induced subgraph of
+the codomain. -/
+noncomputable def Embedding.induceIso (s : Set V) (t : Set W) (f : G ↪g G') (hfst : s.BijOn f t) :
+    G.induce s ≃g G'.induce t where
+  __ := Set.BijOn.equiv f hfst
+  map_rel_iff' := by
+    intro u v
+    simp only [induce_adj]
+    exact f.map_adj_iff
+
+end induceIso
 
 section induceHom
 

@@ -72,9 +72,16 @@ variable (ρ : Representation k G V) (σ : Representation k G W)
 -/
 def invariants : Submodule k V where
   carrier := Set.ofPred fun v => ∀ g : G, ρ g v = v
-  zero_mem' g := by simp only [map_zero]
-  add_mem' hv hw g := by simp only [hv g, hw g, map_add]
-  smul_mem' r v hv g := by simp only [hv g, map_smulₛₗ, RingHom.id_apply]
+  zero_mem' g := by simp
+  add_mem' hv hw g := by simp [hv g, hw g]
+  smul_mem' r v hv g := by simp [hv g]
+
+/-- The restricted `k`-module structure on the invariants submodule, registered at priority 1100.
+At `k = ℤ` this wins over `AddCommGroup.toIntModule`, keeping the inferred `Module ℤ` instance on
+`↥(invariants ρ)` uniform with the general-`k` default (both are `Submodule.module`).
+This is a local fix for issue #47740.
+-/
+instance (priority := 1100) invariantsModule : Module k ↥(invariants ρ) := Submodule.module _
 
 @[simp]
 theorem mem_invariants (v : V) : v ∈ invariants ρ ↔ ∀ g : G, ρ g v = v := by rfl
@@ -169,9 +176,12 @@ abbrev quotientToInvariants :
   ofQuotient (toInvariants ρ S) S
 
 /-- The intertwining map between the `G ⧸ S`-representation on the invariants of `ρ|_S` and `ρ`. -/
-abbrev quotientToInvariants_lift :
+abbrev quotientToInvariantsLift :
     Representation.IntertwiningMap (MonoidHom.comp (quotientToInvariants ρ S)
       (QuotientGroup.mk' _)) ρ := ⟨Submodule.subtype _, fun _ ↦ rfl⟩
+
+@[deprecated (since := "2026-12-21")]
+alias quotientToInvariants_lift := quotientToInvariantsLift
 
 end Subgroup
 end Invariants
