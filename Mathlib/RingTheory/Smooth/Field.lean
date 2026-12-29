@@ -60,12 +60,9 @@ lemma Algebra.FormallySmooth.of_isSeparablyGenerated [Algebra.IsSeparablyGenerat
 instance (priority := low) Algebra.FormallySmooth.of_isTranscendentalSeparable
     [Algebra.IsTranscendentalSeparable K L] : Algebra.FormallySmooth K L := by
   refine (Algebra.formallySmooth_iff _ _).mpr ⟨inferInstance, ?_⟩
-  refine Algebra.subsingleton_h1Cotangent_of_forall_finset (fun s ↦ ?_)
-  use (IntermediateField.adjoin K (s : Set L)).toSubalgebra
-  refine ⟨IntermediateField.subset_adjoin _ _, ?_⟩
-  have fg : EssFiniteType K (IntermediateField.adjoin K (s : Set L)) :=
-    IntermediateField.essFiniteType_iff.mpr ⟨s, rfl⟩
-  have sep := Algebra.IsTranscendentalSeparable.forall_isSeparablyGenerated
-    (IntermediateField.adjoin K (s : Set L)) fg
+  refine Algebra.subsingleton_h1Cotangent_of_forall_finset fun s ↦
+    ⟨(IntermediateField.adjoin K (s : Set L)).toSubalgebra, IntermediateField.subset_adjoin _ _, ?_⟩
+  have := Algebra.IsTranscendentalSeparable.forall_isSeparablyGenerated
+    (IntermediateField.adjoin K (s : Set L)) (IntermediateField.essFiniteType_iff.mpr ⟨s, rfl⟩)
   exact (Algebra.FormallySmooth.of_isSeparablyGenerated K
     (IntermediateField.adjoin K (s : Set L))).subsingleton_h1Cotangent
