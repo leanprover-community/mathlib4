@@ -176,7 +176,6 @@ theorem RingEquiv.isIntegral_iff {R S T : Type*} [CommRing R] [Ring S] [CommRing
       ⟨fun r t s ↦ by simp only [Algebra.smul_def, map_mul, ← h, mul_assoc]; rfl⟩
     exact IsIntegral.tower_top ha
   · have h' : (algebraMap T S) = (algebraMap R S).comp φ.symm.toRingHom := by
-      have : RingHomInvPair φ.toRingHom φ.symm.toRingHom := RingHomInvPair.of_ringEquiv _
       simp [← h, RingHom.comp_assoc, RingHomCompTriple.comp_eq]
     let : Algebra T R := φ.symm.toRingHom.toAlgebra
     let : IsScalarTower T R S :=
@@ -213,7 +212,7 @@ theorem isIntegral_iff_isIntegral_closure_finite {r : B} :
   · rcases hr with ⟨p, hmp, hpr⟩
     refine ⟨_, Finset.finite_toSet _, p.restriction, monic_restriction.2 hmp, ?_⟩
     rw [← aeval_def, ← aeval_map_algebraMap R r p.restriction, map_restriction, aeval_def, hpr]
-  rcases hr with ⟨s, _, hsr⟩
+  rcases hr with ⟨s, -, hsr⟩
   exact hsr.of_subring _
 
 @[stacks 09GH]
@@ -227,7 +226,7 @@ theorem fg_adjoin_of_finite {s : Set A} (hfs : s.Finite) (his : ∀ x ∈ s, IsI
     rw [← Set.union_singleton, Algebra.adjoin_union_coe_submodule]
     exact FG.mul
       (ih fun i hi => his i <| Set.mem_insert_of_mem a hi)
-      (his a <| Set.mem_insert a s).fg_adjoin_singleton
+      (his a <| Set.mem_insert_self a s).fg_adjoin_singleton
 
 theorem Algebra.finite_adjoin_of_finite_of_isIntegral {s : Set A} (hf : s.Finite)
     (hi : ∀ x ∈ s, IsIntegral R x) : Module.Finite R (adjoin R s) :=

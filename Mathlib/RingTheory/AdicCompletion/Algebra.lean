@@ -473,9 +473,9 @@ variable {A : Type*} [CommRing A] [Algebra R A] [Algebra R S]
 /-- The canonical projection from the `I`-adic completion of `S` to `S ⧸ I`. Defined
 in terms of a surjective map `S →ₐ[R] A`. -/
 noncomputable def kerProj {f : S →ₐ[R] A} (hf : Function.Surjective f) :
-    AdicCompletion f.toRingHom.ker S →ₐ[R] A :=
+    AdicCompletion f.ker S →ₐ[R] A :=
   (Ideal.quotientKerAlgEquivOfSurjective hf).toAlgHom.comp <|
-    (AdicCompletion.evalOneₐ f.toRingHom.ker).restrictScalars R
+    (AdicCompletion.evalOneₐ f.ker).restrictScalars R
 
 @[simp]
 lemma kerProj_of {f : S →ₐ[R] A} (hf : Function.Surjective f) (x : S) :

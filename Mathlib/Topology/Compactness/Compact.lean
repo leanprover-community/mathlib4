@@ -16,9 +16,9 @@ public import Mathlib.Topology.Ultrafilter
 
 ## Main results
 
-* `isCompact_univ_pi`: **Tychonov's theorem** - an arbitrary product of compact sets
+* `isCompact_univ_pi`: *Tychonov's theorem* - an arbitrary product of compact sets
   is compact.
-* `isCompact_generateFrom`: **Alexander's subbasis theorem** - suppose `X` is a topological space
+* `isCompact_generateFrom`: *Alexander's subbasis theorem* - suppose `X` is a topological space
   with a subbasis `S` and `s` is a subset of `X`, then `s` is compact if for any open cover of `s`
   with all elements taken from `S`, there is a finite subcover.
 -/
@@ -511,7 +511,7 @@ theorem isCompact_iUnion {ι : Sort*} {f : ι → Set X} [Finite ι] (h : ∀ i,
 
 theorem IsCompact.finite_of_discrete [DiscreteTopology X] (hs : IsCompact s) : s.Finite := by
   have : ∀ x : X, ({x} : Set X) ∈ 𝓝 x := by simp [nhds_discrete]
-  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, _, hst⟩
+  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, -, hst⟩
   simp only [← t.set_biUnion_coe, biUnion_of_singleton] at hst
   exact t.finite_toSet.subset hst
 
@@ -549,7 +549,7 @@ theorem exists_subset_nhds_of_isCompact' [Nonempty ι] {V : ι → Set X}
 
 omit [TopologicalSpace X] in
 /--
-**Alexander's subbasis theorem**. Suppose `X` is a topological space with a subbasis `S` and `s` is
+*Alexander's subbasis theorem*. Suppose `X` is a topological space with a subbasis `S` and `s` is
 a subset of `X`. Then `s` is compact if for any open cover of `s` with all elements taken from `S`,
 there is a finite subcover.
 -/
@@ -832,7 +832,7 @@ lemma CompactSpace.iInter_nonempty {ι : Type v} [CompactSpace X] {t : ι → Se
 
 omit [TopologicalSpace X] in
 /--
-The `CompactSpace` version of **Alexander's subbasis theorem**. If `X` is a topological space with a
+The `CompactSpace` version of *Alexander's subbasis theorem*. If `X` is a topological space with a
 subbasis `S`, then `X` is compact if for any open cover of `X` all of whose elements belong to `S`,
 there is a finite subcover.
 -/
@@ -858,7 +858,7 @@ lemma compactSpace_generateFrom_of_compl_mem [T : TopologicalSpace X]
   contrapose! hP
   simp_rw [← Set.nonempty_compl, Set.compl_sUnion] at hP ⊢
   refine h _ ?_ fun Q hQP hQ ↦ ?_
-  · rintro _ ⟨S, hS, rfl⟩
+  · rintro - ⟨S, hS, rfl⟩
     exact h𝔅 _ (hP𝔅 hS)
   · replace hP : Q ⊆ compl '' P → (compl '' Q).Finite → (⋂₀ Q).Nonempty := by
       simpa [← compl_involutive.image_eq_preimage_symm] using hP (compl '' Q)
@@ -996,7 +996,7 @@ theorem exists_subset_nhds_of_compactSpace [CompactSpace X] [Nonempty ι]
 theorem Topology.IsInducing.isCompact_iff {f : X → Y} (hf : IsInducing f) :
     IsCompact s ↔ IsCompact (f '' s) := by
   refine ⟨fun hs => hs.image hf.continuous, fun hs F F_ne_bot F_le => ?_⟩
-  obtain ⟨_, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
+  obtain ⟨-, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
     hs ((map_mono F_le).trans_eq map_principal)
   exact ⟨x, x_in, hf.mapClusterPt_iff.1 hx⟩
 
@@ -1165,7 +1165,7 @@ section Tychonoff
 
 variable {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
 
-/-- **Tychonoff's theorem**: product of compact sets is compact. -/
+/-- *Tychonoff's theorem*: product of compact sets is compact. -/
 theorem isCompact_pi_infinite {s : ∀ i, Set (X i)} :
     (∀ i, IsCompact (s i)) → IsCompact { x : ∀ i, X i | ∀ i, x i ∈ s i } := by
   simp only [isCompact_iff_ultrafilter_le_nhds, nhds_pi, le_pi, le_principal_iff]
@@ -1176,7 +1176,7 @@ theorem isCompact_pi_infinite {s : ∀ i, Set (X i)} :
   choose x hx using this
   exact ⟨x, fun i => (hx i).left, fun i => (hx i).right⟩
 
-/-- **Tychonoff's theorem** formulated using `Set.pi`: product of compact sets is compact. -/
+/-- *Tychonoff's theorem* formulated using `Set.pi`: product of compact sets is compact. -/
 theorem isCompact_univ_pi {s : ∀ i, Set (X i)} (h : ∀ i, IsCompact (s i)) :
     IsCompact (pi univ s) := by simpa [Set.pi] using isCompact_pi_infinite h
 
@@ -1201,7 +1201,7 @@ protected lemma Pi.exists_compact_superset_iff {s : Set (Π i, X i)} :
     choose K hK hsK using H
     exact ⟨pi univ K, isCompact_univ_pi hK, fun _ hx i _ ↦ hsK i hx⟩
 
-/-- **Tychonoff's theorem** formulated in terms of filters: `Filter.cocompact` on an indexed product
+/-- *Tychonoff's theorem* formulated in terms of filters: `Filter.cocompact` on an indexed product
 type `Π d, X d` the `Filter.coprodᵢ` of filters `Filter.cocompact` on `X d`. -/
 theorem Filter.coprodᵢ_cocompact {X : ι → Type*} [∀ d, TopologicalSpace (X d)] :
     (Filter.coprodᵢ fun d => Filter.cocompact (X d)) = Filter.cocompact (∀ d, X d) := by

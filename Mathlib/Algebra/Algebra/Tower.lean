@@ -154,8 +154,8 @@ instance (priority := 999) subsemiring (U : Subsemiring S) : IsScalarTower U S A
 -- Porting note (https://github.com/leanprover-community/mathlib4/issues/12096): removed @[nolint instance_priority], linter not ported yet
 instance (priority := 999) of_algHom {R A B : Type*} [CommSemiring R] [CommSemiring A]
     [CommSemiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) :
-    @IsScalarTower R A B _ f.toRingHom.toAlgebra.toSMul _ :=
-  letI := f.toRingHom.toAlgebra
+    @IsScalarTower R A B _ f.toAlgebra.toSMul _ :=
+  letI := f.toAlgebra
   of_algebraMap_eq fun x => (f.commutes x).symm
 
 end Semiring
