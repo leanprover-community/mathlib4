@@ -38,13 +38,13 @@ variable (C : Type u) [Category.{v} C] [HasShift C ℤ]
 /-- A triangle in `C` is a sextuple `(X,Y,Z,f,g,h)` where `X,Y,Z` are objects of `C`,
 and `f : X ⟶ Y`, `g : Y ⟶ Z`, `h : Z ⟶ X⟦1⟧` are morphisms in `C`. -/
 @[stacks 0144]
-structure Triangle where mk' ::
+structure Triangle where
   /-- the first object of a triangle -/
-  obj₁ : C
+  {obj₁ : C}
   /-- the second object of a triangle -/
-  obj₂ : C
+  {obj₂ : C}
   /-- the third object of a triangle -/
-  obj₃ : C
+  {obj₃ : C}
   /-- the first morphism of a triangle -/
   mor₁ : obj₁ ⟶ obj₂
   /-- the second morphism of a triangle -/
@@ -52,19 +52,9 @@ structure Triangle where mk' ::
   /-- the third morphism of a triangle -/
   mor₃ : obj₃ ⟶ obj₁⟦1⟧
 
-variable {C}
+@[deprecated (since := "2026-12-02")] alias Triangle.mk' := Triangle.mk
 
-/-- A triangle `(X,Y,Z,f,g,h)` in `C` is defined by the morphisms `f : X ⟶ Y`, `g : Y ⟶ Z`
-and `h : Z ⟶ X⟦1⟧`.
--/
-@[simps, implicit_reducible]
-def Triangle.mk {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ X⟦1⟧) : Triangle C where
-  obj₁ := X
-  obj₂ := Y
-  obj₃ := Z
-  mor₁ := f
-  mor₂ := g
-  mor₃ := h
+variable {C}
 
 section
 
@@ -72,8 +62,8 @@ variable [HasZeroObject C] [HasZeroMorphisms C]
 
 open ZeroObject
 
-instance : Inhabited (Triangle C) :=
-  ⟨⟨0, 0, 0, 0, 0, 0⟩⟩
+instance : Inhabited (Triangle C) where
+  default := Triangle.mk (obj₁ := 0) (obj₂ := 0) (obj₃ := 0) 0 0 0
 
 /-- For each object in `C`, there is a triangle of the form `(X,X,0,𝟙 X,0,0)`
 -/

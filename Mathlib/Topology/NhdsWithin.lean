@@ -302,6 +302,14 @@ theorem insert_mem_nhds_iff {a : X} {s : Set X} : insert a s ∈ 𝓝 a ↔ s �
   simp only [nhdsWithin, mem_inf_principal, mem_compl_iff, mem_singleton_iff, or_iff_not_imp_left,
     insert_def]
 
+theorem Filter.Eventually.exists_ne_of_nhdsNE {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝[≠] x, p y) : ∃ y ≠ x, p y :=
+  eventually_mem_nhdsWithin.and h |>.exists
+
+theorem Filter.Eventually.exists_ne {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝 x, p y) : ∃ y ≠ x, p y :=
+  h.filter_mono nhdsWithin_le_nhds |>.exists_ne_of_nhdsNE
+
 @[simp]
 theorem nhdsNE_sup_pure (a : X) : 𝓝[≠] a ⊔ pure a = 𝓝 a := by
   rw [← nhdsWithin_singleton, ← nhdsWithin_union, compl_union_self, nhdsWithin_univ]
@@ -644,7 +652,6 @@ lemma nhdsSetWithin_prod_le {s s' : Set X} {t t' : Set β} :
 
 lemma mem_nhdsSet_induced {α X : Type*} {t : TopologicalSpace X} (f : α → X) (s u : Set α) :
     u ∈ @nhdsSet α (t.induced f) s ↔ ∃ v ∈ 𝓝ˢ (f '' s), f ⁻¹' v ⊆ u := by
-  let := t.induced f
   simp_rw [mem_nhdsSet_iff_exists, isOpen_induced_iff]
   refine ⟨fun ⟨v, ⟨v', hv'⟩, hv⟩ ↦ ?_, fun ⟨v, ⟨v', hv'⟩, hv⟩ ↦ ?_⟩
   · refine ⟨v', ⟨v', hv'.1, ?_, subset_rfl⟩, hv'.2.trans_subset hv.2⟩
