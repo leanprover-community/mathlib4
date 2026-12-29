@@ -6,8 +6,8 @@ Authors: Michail Karatarakis
 
 module
 
-public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainBounds
 public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainBounds
 
 /-!
 # The Gelfond-Schneider theorem (Hilbert's seventh problem)

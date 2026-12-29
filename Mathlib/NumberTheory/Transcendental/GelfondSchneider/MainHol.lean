@@ -5,6 +5,7 @@ Authors: Michail Karatarakis
 -/
 
 module
+
 public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainAnalyticBounds
 
 /-!

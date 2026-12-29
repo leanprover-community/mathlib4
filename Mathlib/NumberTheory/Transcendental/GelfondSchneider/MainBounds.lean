@@ -6,9 +6,8 @@ Authors: Michail Karatarakis
 
 module
 
---public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainAnalytic
-public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainHol
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Analytic
+public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainHol
 
 /-!
 # Gelfond-Schneider: the analytic upper bound
