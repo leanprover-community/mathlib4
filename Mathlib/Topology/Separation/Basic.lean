@@ -429,8 +429,8 @@ theorem TopologicalSpace.IsTopologicalBasis.exists_mem_of_ne [T1Space X] {b : Se
 protected theorem Finset.isClosed [T1Space X] (s : Finset X) : IsClosed (s : Set X) :=
   s.finite_toSet.isClosed
 
-instance [CofiniteTopology X] : T1Space X where
-  t1 x := CofiniteTopology.isClosed_iff.mpr <| by simp
+instance [HasCofiniteTopology X] : T1Space X where
+  t1 x := HasCofiniteTopology.isClosed_iff.mpr <| by simp
 
 theorem t1Space_tfae (X : Type u) [TopologicalSpace X] :
     List.TFAE [T1Space X,
@@ -459,7 +459,7 @@ theorem t1Space_tfae (X : Type u) [TopologicalSpace X] :
     simp only [← principal_singleton, disjoint_principal_right]
   tfae_have 8 ↔ 9 := forall_comm.trans (by simp only [disjoint_comm, ne_comm])
   tfae_have 1 → 4 := by
-    simp only [continuous_def, CofiniteTopology.isOpen_iff']
+    simp only [continuous_def, HasCofiniteTopology.isOpen_iff']
     rintro H s (rfl | hs)
     · exact isOpen_empty
     · rw [← compl_compl s, preimage_compl]
@@ -483,6 +483,9 @@ theorem t1Space_iff_continuous_cofinite_of : T1Space X ↔ Continuous (@WithCofi
 
 theorem WithCofiniteTopology.continuous_of [T1Space X] : Continuous (@WithCofiniteTopology.of X) :=
   t1Space_iff_continuous_cofinite_of.mp ‹_›
+
+@[deprecated (since := "2026-12-29")]
+alias CofiniteTopology.continuous_of := WithCofiniteTopology.continuous_of
 
 theorem t1Space_iff_exists_open :
     T1Space X ↔ Pairwise fun x y => ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ y ∉ U :=

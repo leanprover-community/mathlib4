@@ -260,10 +260,10 @@ instance (priority := 100) [IndiscreteTopology X] : PreirreducibleSpace X where
     rintro ⟨h | h⟩ <;> simp_all
 
 /-- An infinite type with cofinite topology is an irreducible topological space. -/
-instance (priority := 100) [Infinite X] [CofiniteTopology X] :
+instance (priority := 100) [Infinite X] [HasCofiniteTopology X] :
     IrreducibleSpace X where
   isPreirreducible_univ u v := by
-    simp only [CofiniteTopology.isOpen_iff, univ_inter]
+    simp only [HasCofiniteTopology.isOpen_iff, univ_inter]
     intro hu hv hu' hv'
     simpa only [compl_union, compl_compl] using ((hu hu').union (hv hv')).infinite_compl.nonempty
   toNonempty := inferInstance

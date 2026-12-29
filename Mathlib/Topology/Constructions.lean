@@ -37,6 +37,8 @@ neighborhood filters and so on.
 product, subspace, quotient space
 -/
 
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 noncomputable section
@@ -300,7 +302,7 @@ protected def TopologicalSpace.cofinite {X : Type*} : TopologicalSpace X where
 finite complements.
 
 For the predicate stating that a particular topological space is the cofinite topology, see
-`CofiniteTopology`. -/
+`HasCofiniteTopology`. -/
 abbrev WithCofiniteTopology (X : Type*) :=
   WithTopology X .cofinite
 
@@ -314,18 +316,18 @@ instance WithCofiniteTopology.instInhabited [Inhabited X] : Inhabited (WithCofin
 only if it is empty or has finite complement.
 
 For a type synonym equipped with the cofinite topology see `WithCofiniteTopology`. -/
-class CofiniteTopology (X : Type*) [TopologicalSpace X] : Prop where
+class HasCofiniteTopology (X : Type*) [TopologicalSpace X] : Prop where
   isOpen_iff (s : Set X) : IsOpen s ↔ s.Nonempty → sᶜ.Finite
 
-namespace CofiniteTopology
+namespace HasCofiniteTopology
 
-instance : CofiniteTopology (WithCofiniteTopology X) where
+instance : HasCofiniteTopology (WithCofiniteTopology X) where
   isOpen_iff s := by
     simp_rw [isOpen_coinduced, TopologicalSpace.cofinite, isOpen_mk, ← Set.preimage_compl,
       WithTopology.preimage_toTopology, image_nonempty,
       finite_image_iff (WithTopology.ofTopology_injective _).injOn]
 
-variable {X : Type*} [TopologicalSpace X] [CofiniteTopology X]
+variable {X : Type*} [TopologicalSpace X] [HasCofiniteTopology X]
 
 /-- A set in a cofinite topology is open if and
 only if it is empty or its complement is finite. -/
@@ -347,7 +349,30 @@ theorem nhds_eq (x : X) : 𝓝 x = pure x ⊔ cofinite := by
 theorem mem_nhds_iff {x : X} {s : Set X} :
     s ∈ 𝓝 x ↔ x ∈ s ∧ sᶜ.Finite := by simp [nhds_eq]
 
-end CofiniteTopology
+end HasCofiniteTopology
+
+@[deprecated (since := "2026-12-29")]
+alias CofiniteTopology := WithCofiniteTopology
+
+@[deprecated (since := "2026-12-29")]
+alias CofiniteTopology.of := WithCofiniteTopology.of
+
+@[deprecated HasCofiniteTopology.isOpen_iff (since := "2026-12-29")]
+theorem CofiniteTopology.isOpen_iff {X : Type*} [TopologicalSpace X] [HasCofiniteTopology X]
+    {s : Set X} : IsOpen s ↔ s.Nonempty → sᶜ.Finite :=
+  HasCofiniteTopology.isOpen_iff s
+
+@[deprecated (since := "2026-12-29")]
+alias CofiniteTopology.isOpen_iff' := HasCofiniteTopology.isOpen_iff'
+
+@[deprecated (since := "2026-12-29")]
+alias CofiniteTopology.isClosed_iff := HasCofiniteTopology.isClosed_iff
+
+@[deprecated (since := "2026-12-29")]
+alias CofiniteTopology.nhds_eq := HasCofiniteTopology.nhds_eq
+
+@[deprecated (since := "2026-12-29")]
+alias CofiniteTopology.mem_nhds_iff := HasCofiniteTopology.mem_nhds_iff
 
 end Constructions
 
