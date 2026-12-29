@@ -6,6 +6,9 @@ public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Data.List.InsertIdx
 public import Mathlib.Data.Nat.Prime.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 -- This is partially duplicative with the tests for `rw?` in Lean.
 -- It's useful to re-test here with a larger environment.
 
@@ -151,7 +154,6 @@ info: Try this:
 #guard_msgs in
 example {P Q : Prop} (p : P) (f : P → Q) (h : Q → 1 = 2) : 2 = 1 := by
   rw?
-
 
 -- Rewrite in reverse, discharging side conditions from local hypotheses.
 /--

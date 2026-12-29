@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Embedding
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Data.Finset.Image
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Finset.range` and addition of natural numbers
 -/
@@ -26,7 +23,7 @@ namespace Finset
 theorem disjoint_range_addLeftEmbedding (a : ℕ) (s : Finset ℕ) :
     Disjoint (range a) (map (addLeftEmbedding a) s) := by
   simp_rw [disjoint_left, mem_map, mem_range, addLeftEmbedding_apply]
-  rintro _ h ⟨l, -, rfl⟩
+  rintro - h ⟨l, -, rfl⟩
   lia
 
 theorem disjoint_range_addRightEmbedding (a : ℕ) (s : Finset ℕ) :

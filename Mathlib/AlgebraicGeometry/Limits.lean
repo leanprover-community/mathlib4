@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Constructions.ZeroObjects -- shake: 
 -- This import adds an instance which, despite failing to trigger,
 -- is necessary for some typeclass syntheses in this file to succeed.
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)Limits of Schemes
 
@@ -33,7 +30,6 @@ We construct various limits and colimits in the category of schemes.
 @[expose] public section
 
 suppress_compilation
-
 
 universe u v
 
@@ -199,7 +195,7 @@ lemma disjoint_opensRange_sigmaι [Small.{u} σ] (i j : σ) (h : i ≠ j) :
   intro U hU hU' x hx
   obtain ⟨x, rfl⟩ := hU hx
   obtain ⟨y, hy⟩ := hU' hx
-  obtain ⟨rfl⟩ := (sigmaι_eq_iff _ _ _ _ _).mp hy
+  obtain ⟨rfl⟩ := (sigmaι_eq_iff ..).mp hy
   cases h rfl
 
 variable {g} in
@@ -430,7 +426,7 @@ lemma isPullback_inl_inl_coprodMap {X Y X' Y' : Scheme.{u}}
     · rw [← SetLike.mem_coe]; simp -- TODO : add `Scheme.Hom.mem_opensRange`
     · simp only [coprodMk_inr, ← Scheme.Hom.comp_apply, coprod.inr_map] at hxy
       cases Set.disjoint_iff_forall_ne.mp (isCompl_range_inl_inr _ _).disjoint ⟨y, rfl⟩ ⟨_, rfl⟩ hxy
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     exact ⟨f x, by simp [← Scheme.Hom.comp_apply, -Scheme.Hom.comp_base]⟩
 
 lemma isPullback_inr_inr_coprodMap {X Y X' Y' : Scheme.{u}}

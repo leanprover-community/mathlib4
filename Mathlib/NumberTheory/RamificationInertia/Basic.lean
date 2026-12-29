@@ -13,8 +13,8 @@ public import Mathlib.NumberTheory.RamificationInertia.Ramification
 
 Given `P : Ideal S` lying over `p : Ideal R` for the ring extension `f : R →+* S`
 (assuming `P` and `p` are prime or maximal where needed),
-the **ramification index** `Ideal.ramificationIdx f p P` is the multiplicity of `P` in `map f p`,
-and the **inertia degree** `Ideal.inertiaDeg f p P` is the degree of the field extension
+the *ramification index* `Ideal.ramificationIdx f p P` is the multiplicity of `P` in `map f p`,
+and the *inertia degree* `Ideal.inertiaDeg f p P` is the degree of the field extension
 `(S / P) : (R / p)`.
 
 ## Main results
@@ -26,6 +26,7 @@ The main theorem `Ideal.sum_ramification_inertia` states that for all coprime `P
 ## Implementation notes
 
 Often the above theory is set up in the case where:
+
 * `R` is the ring of integers of a number field `K`,
 * `L` is a finite separable extension of `K`,
 * `S` is the integral closure of `R` in `L`,
@@ -43,7 +44,6 @@ leaving `p` and `P` implicit.
 deprecated_module "Use RingTheory.RamificationInertia.Basic" (since := "2026-07-01")
 
 @[expose] public section
-
 
 namespace Ideal
 
@@ -79,6 +79,7 @@ variable {K} in
 /-- If `b` mod `p` spans `S/p` as `R/p`-space, then `b` itself spans `Frac(S)` as `K`-space.
 
 Here,
+
 * `p` is an ideal of `R` such that `R / p` is nontrivial
 * `K` is a field that has an embedding of `R` (in particular we can take `K = Frac(R)`)
 * `L` is a field extension of `K`
@@ -141,7 +142,7 @@ theorem FinrankQuotientMap.span_eq_top [IsDomain R] [IsDomain S] [Algebra K L] [
     obtain ⟨x', rfl⟩ := Submodule.mem_span_singleton.mp hx
     rw [smul_eq_mul, mul_comm, ← Algebra.smul_def] at hx ⊢
     rw [← Submodule.Quotient.mk_eq_zero, Submodule.Quotient.mk_smul]
-    obtain ⟨a', _, quot_x_eq⟩ := exists_sum (Submodule.Quotient.mk x')
+    obtain ⟨a', -, quot_x_eq⟩ := exists_sum (Submodule.Quotient.mk x')
     rw [← quot_x_eq, Finset.smul_sum]
     conv_lhs =>
       enter [2, x]; rw [smul_comm A.det, d_smul, smul_zero]
@@ -181,6 +182,7 @@ and `V'` a module over `S`. If `b`, in the intersection `V''` of `V` and `V'`,
 is linear independent over `S` in `V'`, then it is linear independent over `R` in `V`.
 
 The statement we prove is actually slightly more general:
+
 * it suffices that the inclusion `algebraMap R S : R → S` is nontrivial
 * the function `f' : V'' → V'` doesn't need to be injective
 -/
@@ -285,7 +287,8 @@ noncomputable instance Quotient.algebraQuotientPowRamificationIdx : Algebra (R �
 theorem Quotient.algebraMap_quotient_pow_ramificationIdx (x : R) :
     algebraMap (R ⧸ p) (S ⧸ P ^ e) (Ideal.Quotient.mk p x) = Ideal.Quotient.mk (P ^ e) (f x) := rfl
 
-/-- If `P` lies over `p`, then `R / p` has a canonical map to `S / P`.
+/--
+If `P` lies over `p`, then `R / p` has a canonical map to `S / P`.
 
 This can't be an instance since the map `f : R → S` is generally not inferable.
 -/
@@ -507,7 +510,6 @@ section FactorsMap
 
 /-! ## Properties of the factors of `p.map (algebraMap R S)` -/
 
-
 variable [IsDedekindDomain S]
 
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
@@ -561,7 +563,7 @@ instance Factors.finiteDimensional_quotient_pow [Module.Finite R S] [p.IsMaximal
 
 universe w
 
-/-- **Chinese remainder theorem** for a ring of integers: if the prime ideal `p : Ideal R`
+/-- *Chinese remainder theorem* for a ring of integers: if the prime ideal `p : Ideal R`
 factors in `S` as `∏ i, P i ^ e i`, then `S ⧸ I` factors as `Π i, R ⧸ (P i ^ e i)`. -/
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
 noncomputable def Factors.piQuotientEquiv (p : Ideal R) (hp : map (algebraMap R S) p ≠ ⊥) :
@@ -588,7 +590,7 @@ theorem Factors.piQuotientEquiv_map (p : Ideal R) (hp : map (algebraMap R S) p �
 
 variable (S)
 
-/-- **Chinese remainder theorem** for a ring of integers: if the prime ideal `p : Ideal R`
+/-- *Chinese remainder theorem* for a ring of integers: if the prime ideal `p : Ideal R`
 factors in `S` as `∏ i, P i ^ e i`,
 then `S ⧸ I` factors `R ⧸ I`-linearly as `Π i, R ⧸ (P i ^ e i)`. -/
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
@@ -608,7 +610,7 @@ variable (K L : Type*) [Field K] [Field L] [IsDedekindDomain R] [Algebra R K] [I
   [Algebra S L] [IsFractionRing S L] [Algebra K L] [Algebra R L] [IsScalarTower R S L]
   [IsScalarTower R K L] [Module.Finite R S]
 
-/-- The **fundamental identity** of ramification index `e` and inertia degree `f`:
+/-- The *fundamental identity* of ramification index `e` and inertia degree `f`:
 for `P` ranging over the primes lying over `p`, `∑ P, e P * f P = [Frac(S) : Frac(R)]`;
 here `S` is a finite `R`-module (and thus `Frac(S) : Frac(R)` is a finite extension) and `p`
 is maximal. -/

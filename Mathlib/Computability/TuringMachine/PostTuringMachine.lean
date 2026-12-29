@@ -100,7 +100,6 @@ of generality, where the output ends. If equality to `default : Γ` is decidable
 to remove the infinite tail of blanks.)
 -/
 
-
 namespace TM0
 
 section
@@ -227,7 +226,7 @@ theorem Machine.map_step {S : Set Λ} (f₂₁ : Function.RightInverse f₁ f₂
   | ⟨q, T⟩, h => by
     unfold step Machine.map Cfg.map
     simp only [Turing.Tape.map_fst, g₂₁ q h, f₂₁ _]
-    rcases M q T.head with (_ | ⟨q', d | a⟩); · rfl
+    rcases M q T.head with (- | ⟨q', d | a⟩); · rfl
     · simp only [Option.map_some, Tape.map_move f₁]
       rfl
     · simp only [Option.map_some, Tape.map_write]
@@ -280,9 +279,7 @@ the halt have a chance to be "committed", since the `eval` relation uses the fin
 before the halt as the output, and `move` and `write` etc. take 0 steps in this model.
 -/
 
-
 namespace TM1
-
 
 section
 
@@ -475,7 +472,6 @@ Even though `Stmt₁` contains a statement called `halt`, we must separate it fr
 TM1 semantics.
 -/
 
-
 namespace TM1to0
 
 variable {Γ : Type*}
@@ -564,7 +560,7 @@ theorem tr_supports {S : Finset Λ} (ss : TM1.Supports M S) :
       exact ⟨_, ss.1, TM1.stmts₁_self⟩
     · apply Finset.mem_univ
   · intro q a q' s h₁ h₂
-    rcases q with ⟨_ | q, v⟩; · cases h₁
+    rcases q with ⟨- | q, v⟩; · cases h₁
     obtain ⟨q', v'⟩ := q'
     simp only [trStmts, Finset.mem_coe] at h₂ ⊢
     rw [Finset.mem_product] at h₂ ⊢
@@ -622,7 +618,6 @@ exploiting the 0-step behavior of regular commands to avoid taking steps, but th
 nevertheless a bounded number of `write` calls between `goto` statements because TM1 statements are
 finitely long.
 -/
-
 
 namespace TM1to1
 
@@ -704,7 +699,10 @@ theorem stepAux_move (d : Dir) (q : Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (T : T
 theorem supportsStmt_move {S : Finset (Λ' Γ Λ σ)} {d : Dir} {q : Stmt Bool (Λ' Γ Λ σ) σ} :
     SupportsStmt S (move n d q) = SupportsStmt S q := by
   suffices ∀ {i}, SupportsStmt S ((Stmt.move d)^[i] q) = _ from this
-  intro i; induction i generalizing q <;> simp only [*, iterate]; rfl
+  intro i
+  induction i generalizing q with
+  | zero => rfl
+  | succ i ih => exact ih
 
 theorem supportsStmt_write {S : Finset (Λ' Γ Λ σ)} {l : List Bool} {q : Stmt Bool (Λ' Γ Λ σ) σ} :
     SupportsStmt S (write l q) = SupportsStmt S q := by
@@ -732,8 +730,7 @@ variable {enc}
 
 /-- The low level tape corresponding to the given tape over alphabet `Γ`. -/
 def trTape' (L R : ListBlank Γ) : Tape Bool := by
-  refine
-      Tape.mk' (L.flatMap (fun x ↦ (enc x).toList.reverse) ⟨n, ?_⟩)
+  refine Tape.mk' (L.flatMap (fun x ↦ (enc x).toList.reverse) ⟨n, ?_⟩)
         (R.flatMap (fun x ↦ (enc x).toList) ⟨n, ?_⟩) <;>
     simp only [enc0, List.Vector.replicate, List.reverse_replicate, Bool.default_bool,
       List.Vector.toList_mk]
@@ -822,7 +819,7 @@ theorem stepAux_read (f : Γ → Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (L R : Li
     exact this n f (L.flatMap (fun x => (enc x).val.reverse) _)
       (R.flatMap (fun x => (enc x).val) _) [] _ (enc a).property
   clear f L a R
-  rintro _ f L' R' l₁ l₂ rfl
+  rintro - f L' R' l₁ l₂ rfl
   induction l₂ generalizing l₁ with
   | nil => rfl
   | cons a l₂ IH =>
@@ -877,7 +874,6 @@ theorem tr_respects :
       apply ReflTransGen.refl
 
 end
-
 
 variable [Fintype Γ]
 
@@ -957,7 +953,6 @@ One issue with this is that the `halt` instruction is supposed to halt immediate
 to a halting state. To resolve this we do a check for `halt` first, then `goto` (with an
 unreachable branch).
 -/
-
 
 namespace TM0to1
 

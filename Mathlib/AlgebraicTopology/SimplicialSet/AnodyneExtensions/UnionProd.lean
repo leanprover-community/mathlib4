@@ -46,10 +46,9 @@ The type (I) simplices for the pairing are those `x` such that there exists `l`
 such that the predicate `IsIndex` hold. The corresponding type (II) simplex
 is obtained by removing `x (l.pred _)` from the walk.
 
-
 ## References
 
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
+* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 open scoped Finset
@@ -370,7 +369,7 @@ lemma strictMono_φ : StrictMono (φ x hd) := by
   · exact Prod.lt_of_lt_of_le (by simp) (by simp)
   · rw [φ_of_gt _ _ _ (by grind), φ_of_gt _ _ _ (by grind)]
     #adaptation_note /--
-    Before https://github.com/leanprover/lean4/pull/14727, `rw [Fin.lt_def]` was unnecessary
+    Before {url}`https://github.com/leanprover/lean4/pull/14727`, `rw [Fin.lt_def]` was unnecessary
     -/
     exact hx' (by rw [Fin.lt_def]; grind)
 

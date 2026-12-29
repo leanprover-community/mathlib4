@@ -8,9 +8,6 @@ module
 public import Mathlib.GroupTheory.Submonoid.Center
 public import Mathlib.GroupTheory.Subsemigroup.Centralizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Centralizers of magmas and monoids
 
@@ -87,7 +84,7 @@ lemma le_centralizer_centralizer {s : Submonoid M} : s ≤ centralizer (centrali
 lemma centralizer_centralizer_centralizer {s : Set M} :
     centralizer s.centralizer.centralizer = centralizer s := by
   apply SetLike.coe_injective
-  simp only [coe_centralizer, Set.centralizer_centralizer_centralizer]
+  simp
 
 variable {M} in
 @[to_additive]

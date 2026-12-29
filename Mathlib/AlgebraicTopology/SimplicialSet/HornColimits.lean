@@ -14,6 +14,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 # Horns as colimits
 
 In this file, we express horns as colimits:
+
 * horns in `Δ[2]` are pushouts of two copies of `Δ[1]`;
 * horns in `Δ[n]` are multicoequalizers of copies of the standard
   simplex of dimension `n-1` (a dedicated API is provided for inner
@@ -189,7 +190,7 @@ namespace IsCompatible
 
 lemma of_hom {i : Fin (n + 2)} (g : (Λ[n + 1, i] : SSet) ⟶ X) :
     horn.IsCompatible (fun j hj ↦ horn.ι i j hj ≫ g) := by
-  obtain _ | n := n
+  obtain - | n := n
   · simp
   · simp only [isCompatible_iff, ← Category.assoc]
     intro j k hj hk hjk

@@ -15,28 +15,27 @@ This file defines what it means for a set over a first-order structure to be def
 
 ## Main Definitions
 
-- `Set.Definable` is defined so that `A.Definable L s` indicates that the
+* `Set.Definable` is defined so that `A.Definable L s` indicates that the
   set `s` of a finite Cartesian power of `M` is definable with parameters in `A`.
-- `Set.Definable₁` is defined so that `A.Definable₁ L s` indicates that
+* `Set.Definable₁` is defined so that `A.Definable₁ L s` indicates that
   `(s : Set M)` is definable with parameters in `A`.
-- `Set.Definable₂` is defined so that `A.Definable₂ L s` indicates that
+* `Set.Definable₂` is defined so that `A.Definable₂ L s` indicates that
   `(s : Set (M × M))` is definable with parameters in `A`.
-- A `FirstOrder.Language.DefinableSet` is defined so that `L.DefinableSet A α` is the Boolean
+* A `FirstOrder.Language.DefinableSet` is defined so that `L.DefinableSet A α` is the Boolean
   algebra of subsets of `α → M` defined by formulas with parameters in `A`.
-- `Set.TermDefinable` functions are those equivalent to some term expressible in the language.
-- `Set.TermDefinable₁` specialize this to case of unary functions.
+* `Set.TermDefinable` functions are those equivalent to some term expressible in the language.
+* `Set.TermDefinable₁` specialize this to case of unary functions.
 
 ## Main Results
 
-- `L.DefinableSet A α` forms a `BooleanAlgebra`
-- `Set.Definable.image_comp` shows that definability is closed under projections in finite
+* `L.DefinableSet A α` forms a `BooleanAlgebra`
+* `Set.Definable.image_comp` shows that definability is closed under projections in finite
   dimensions.
-- The `Set.TermDefinable` property is transitive, and `TermDefinable` functions are closed under
+* The `Set.TermDefinable` property is transitive, and `TermDefinable` functions are closed under
   composition.
 -/
 
 @[expose] public section
-
 
 universe u v w u₁
 
@@ -60,7 +59,7 @@ theorem Definable.map_expansion {L' : FirstOrder.Language} [L'.Structure M] (h :
   obtain ⟨ψ, rfl⟩ := h
   refine ⟨(φ.addConstants A).onFormula ψ, ?_⟩
   ext x
-  simp only [mem_ofPred_eq, LHom.realize_onFormula]
+  simp
 
 theorem definable_iff_exists_formula_sum :
     A.Definable L s ↔ ∃ φ : L.Formula (A ⊕ α), s = {v | φ.Realize (Sum.elim (↑) v)} := by
@@ -72,7 +71,7 @@ theorem definable_iff_exists_formula_sum :
   simp only [Term.constantsVarsEquivLeft_symm_apply, Term.realize_varsToConstants,
     coe_con, Term.realize_relabel]
   congr 1 with a
-  rcases a with (_ | _) | _ <;> rfl
+  rcases a with (- | -) | - <;> rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem empty_definable_iff :
@@ -174,7 +173,7 @@ theorem Definable.preimage_comp (f : α → β) {s : Set (α → M)} (h : A.Defi
   obtain ⟨φ, rfl⟩ := h
   refine ⟨φ.relabel f, ?_⟩
   ext
-  simp only [Set.preimage_ofPred_eq, mem_ofPred_eq, Formula.realize_relabel]
+  simp
 
 theorem Definable.image_comp_equiv {s : Set (β → M)} (h : A.Definable L s) (f : α ≃ β) :
     A.Definable L ((fun g : β → M => g ∘ f) '' s) := by
@@ -182,7 +181,7 @@ theorem Definable.image_comp_equiv {s : Set (β → M)} (h : A.Definable L s) (f
   rw [image_eq_preimage_of_inverse]
   · intro i
     ext b
-    simp only [Function.comp_apply, Equiv.apply_symm_apply]
+    simp
   · intro i
     ext a
     simp

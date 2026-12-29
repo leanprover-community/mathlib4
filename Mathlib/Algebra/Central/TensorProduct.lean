@@ -18,10 +18,10 @@ algebra and `B, C` nontrivial, then both `B` and `C` are central algebras.
 
 ## Main Results
 
-- `Algebra.IsCentral.left_of_tensor_of_field`: If `B` `C` are `K`-algebras where `K` is a field,
+* `Algebra.IsCentral.left_of_tensor_of_field`: If `B` `C` are `K`-algebras where `K` is a field,
   `C` is nontrivial and `B ⊗[K] C` is a central algebra over `K`, then `B` is a
   central algebra over `K`.
-- `Algebra.IsCentral.right_of_tensor_of_field`: If `B` `C` are `K`-algebras where `K` is a field,
+* `Algebra.IsCentral.right_of_tensor_of_field`: If `B` `C` are `K`-algebras where `K` is a field,
   `B` is nontrivial and `B ⊗[K] C` is a central algebra over `K`, then `C` is a
   central algebra over `K`.
 
@@ -81,6 +81,5 @@ lemma left_of_tensor_of_field (K B C : Type*) [Field K] [Ring B] [Ring C] [Nontr
 lemma right_of_tensor_of_field (K B C : Type*) [Field K] [Ring B] [Ring C] [Nontrivial B]
     [Algebra K B] [Algebra K C] [IsCentral K (B ⊗[K] C)] : IsCentral K C :=
   right_of_tensor K B C <| FaithfulSMul.algebraMap_injective K B
-
 
 end Algebra.IsCentral

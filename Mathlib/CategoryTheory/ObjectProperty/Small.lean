@@ -6,12 +6,8 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.EssentiallySmall
-public import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Smallness of a property of objects
@@ -122,7 +118,7 @@ lemma EssentiallySmall.exists_small_le (P : ObjectProperty C)
   choose φ hφ using h
   refine ⟨fun X ↦ X ∈ Set.range (Subtype.val ∘ φ), ?_, ?_, ?_⟩
   · exact small_of_surjective (f := fun X ↦ ⟨(φ X).val, by tauto⟩)
-      (by rintro ⟨_, Z, rfl⟩; exact ⟨Z, rfl⟩)
+      (by rintro ⟨-, Z, rfl⟩; exact ⟨Z, rfl⟩)
   · intro X hX
     simp only [Set.mem_range, Function.comp_apply, Subtype.exists] at hX
     obtain ⟨Y, hY, rfl⟩ := hX
@@ -190,9 +186,9 @@ lemma essentiallySmall_op_iff (P : ObjectProperty C) :
     ObjectProperty.EssentiallySmall.{w} P.op ↔
       ObjectProperty.EssentiallySmall.{w} P := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
-  · obtain ⟨Q, h₁, _, h₂⟩ := EssentiallySmall.exists_small_le P.op
+  · obtain ⟨Q, h₁, -, h₂⟩ := EssentiallySmall.exists_small_le P.op
     exact ⟨Q.unop, inferInstance, by rwa [← unop_isoClosure, ← op_monotone_iff, op_unop]⟩
-  · obtain ⟨Q, h₁, _, h₂⟩ := EssentiallySmall.exists_small_le P
+  · obtain ⟨Q, h₁, -, h₂⟩ := EssentiallySmall.exists_small_le P
     exact ⟨Q.op, inferInstance, by rwa [← op_isoClosure, op_monotone_iff]⟩
 
 @[simp]
@@ -225,7 +221,7 @@ instance [EssentiallySmall.{w} C] :
 instance (P : ObjectProperty C) [ObjectProperty.Small.{w} P] (F : C ⥤ D) :
     ObjectProperty.Small.{w} (P.strictMap F) :=
   small_of_surjective (f := fun (X : Subtype P) ↦ ⟨F.obj X.val, ⟨_, X.property⟩⟩) (by
-    rintro ⟨_, ⟨X, hX⟩⟩
+    rintro ⟨-, ⟨X, hX⟩⟩
     exact ⟨⟨X, hX⟩, rfl⟩)
 
 instance (P : ObjectProperty C) [ObjectProperty.EssentiallySmall.{w} P]
@@ -283,7 +279,7 @@ lemma essentiallySmall_iff_objectPropertyEssentiallySmall :
       ObjectProperty.EssentiallySmall.{w} (C := C) ⊤ := by
   wlog hC : LocallySmall.{w} C; · simp [essentiallySmall_iff, hC]
   simp only [hC, ← exists_equivalence_iff_of_locallySmall, true_and]
-  refine ⟨fun H ↦ H.equiv_smallCategory, fun H ↦ ⟨H⟩⟩
+  exact ⟨fun H ↦ H.equiv_smallCategory, fun H ↦ ⟨H⟩⟩
 
 lemma EssentiallySmall.of_functor (F : C ⥤ D)
     [LocallySmall.{w} C] (H₁ : ObjectProperty.EssentiallySmall.{w} F.essImage)

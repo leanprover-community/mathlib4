@@ -101,7 +101,7 @@ theorem range_d₁₀_eq_coinvariantsKer :
     LinearMap.range (d₁₀ A).hom = Coinvariants.ker A.ρ := by
   symm
   apply Submodule.span_eq_of_le
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     use single x.1⁻¹ x.2
     simp [d₁₀]
   · rintro x ⟨y, hy⟩
@@ -222,6 +222,7 @@ square commutes:
     v                   v
   (G →₀ A) ----d₁₀----> A
 ```
+
 where the vertical arrows are `chainsIso₁` and `chainsIso₀` respectively.
 -/
 theorem comp_d₁₀_eq :
@@ -247,6 +248,7 @@ square commutes:
     v                    v
   (G² →₀ A) --d₂₁--> (G →₀ A)
 ```
+
 where the vertical arrows are `chainsIso₂` and `chainsIso₁` respectively.
 -/
 theorem comp_d₂₁_eq :
@@ -272,6 +274,7 @@ square commutes:
     v                    v
   (G³ →₀ A) --d₃₂--> (G² →₀ A)
 ```
+
 where the vertical arrows are `chainsIso₃` and `chainsIso₂` respectively.
 -/
 theorem comp_d₃₂_eq :
@@ -771,7 +774,7 @@ lemma cyclesMk₁_eq (x : cycles₁ A) :
       (isoCycles₁ A).inv x :=
   (ModuleCat.mono_iff_injective <| iCycles A 1).1 inferInstance <| by
     rw [iCycles_mk]
-    simp only [ChainComplex.of_X, isoCycles₁_inv_comp_iCycles_apply]
+    simp [ChainComplex.of_X]
 
 end isoCycles₁
 
@@ -816,7 +819,7 @@ lemma cyclesMk₂_eq (x : cycles₂ A) :
       simp) = (isoCycles₂ A).inv x :=
   (ModuleCat.mono_iff_injective <| iCycles A 2).1 inferInstance <| by
     rw [iCycles_mk]
-    simp only [ChainComplex.of_X, isoCycles₂_inv_comp_iCycles_apply]
+    simp [ChainComplex.of_X]
 
 end isoCycles₂
 

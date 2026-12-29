@@ -19,7 +19,6 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
 ## Main results
 
 * extension of ℤ-bilinear maps to complete groups (useful for ring completions)
-
 * `QuotientGroup.completeSpace_left` and `QuotientAddGroup.completeSpace_left` guarantee that
   quotients of first countable topological groups by normal subgroups are themselves complete, for
   the left uniformity. We also give versions for the right uniformity. In particular,
@@ -47,7 +46,7 @@ theorem isUniformEmbedding_translate_mul (a : α) : IsUniformEmbedding fun x : �
   { comap_uniformity := by
       nth_rw 1 [← uniformity_translate_mul a, comap_map]
       rintro ⟨p₁, p₂⟩ ⟨q₁, q₂⟩
-      simp only [Prod.mk.injEq, mul_left_inj, imp_self]
+      simp
     injective := mul_left_injective a }
 
 section Cauchy
@@ -268,7 +267,6 @@ theorem TendstoLocallyUniformly.inv (hf : TendstoLocallyUniformly F f l) :
   uniformContinuous_inv.comp_tendstoLocallyUniformly hf
 
 end LocalUniformConvergence
-
 
 @[to_additive]
 instance (priority := 100) IsUniformGroup.of_compactSpace [UniformSpace β] [Group β]
@@ -586,14 +584,15 @@ universe u
 open TopologicalSpace
 
 /-- The quotient `G ⧸ N` of a complete first countable topological group `G` by a normal subgroup
-is itself complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+is itself complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Because a topological group is not equipped with a `UniformSpace` instance by default, we must
 explicitly provide it in order to consider completeness. See `QuotientGroup.completeSpace_right` for
 a version in which `G` is already equipped with a uniform structure. -/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable topological additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
-subspaces are complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+subspaces are complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1
+Proposition 4
 
 Because an additive topological group is not equipped with a `UniformSpace` instance by default,
 we must explicitly provide it in order to consider completeness. See
@@ -682,7 +681,7 @@ instance QuotientGroup.completeSpace_right' (G : Type u) [Group G] [TopologicalS
 /-- The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_right'`, in this version `G` is
 already equipped with a uniform structure.
-[N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.rightUniformSpace`.
@@ -692,7 +691,7 @@ quotient obtained via other means. -/
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_right'`, in this version
 `G` is already equipped with a uniform structure.
-[N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalAddGroup.rightUniformSpace`.
@@ -709,14 +708,15 @@ instance QuotientGroup.completeSpace_right (G : Type*)
   infer_instance
 
 /-- The quotient `G ⧸ N` of a complete first countable topological group `G` by a normal subgroup
-is itself complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+is itself complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Because a topological group is not equipped with a `UniformSpace` instance by default, we must
 explicitly provide it in order to consider completeness. See `QuotientGroup.completeSpace_left` for
 a version in which `G` is already equipped with a uniform structure. -/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable topological additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
-subspaces are complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+subspaces are complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1
+Proposition 4
 
 Because an additive topological group is not equipped with a `UniformSpace` instance by default,
 we must explicitly provide it in order to consider completeness. See
@@ -732,7 +732,7 @@ instance QuotientGroup.completeSpace_left' (G : Type u) [Group G] [TopologicalSp
 /-- The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_left'`, in this version `G` is
 already equipped with a uniform structure.
-[N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.leftUniformSpace`.
@@ -742,7 +742,7 @@ quotient obtained via other means. -/
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_left'`, in this version
 `G` is already equipped with a uniform structure.
-[N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalAddGroup.leftUniformSpace`.

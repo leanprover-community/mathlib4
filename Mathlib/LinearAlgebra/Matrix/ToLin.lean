@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.Basic.Finite.Sum
-public import Mathlib.Data.Matrix.Block
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Basis.Fin
 public import Mathlib.LinearAlgebra.Basis.Prod
@@ -67,7 +66,7 @@ and (presumably) adding `_left` where necessary.
 
 ## Tags
 
-linear_map, matrix, linear_equiv, diagonal, det, trace
+linear map, matrix, linear isomorphism, diagonal, det, trace
 -/
 
 @[expose] public section
@@ -90,9 +89,11 @@ variable [SMulCommClass S R A] [SMulCommClass S A A] [IsScalarTower R A A]
 
 variable (R S)
 
-/-- `Matrix.vecMul` as a bilinear map.
+/--
+`Matrix.vecMul` as a bilinear map.
 
-When `A` is non-commutative, this can be instantiated as `vecMulBilin A Aᵐᵒᵖ` -/
+When `A` is non-commutative, this can be instantiated as `vecMulBilin A Aᵐᵒᵖ`
+-/
 def Matrix.vecMulBilin [Fintype m] : (m → A) →ₗ[R] Matrix m n A →ₗ[S] (n → A) where
   toFun x :=
   { toFun M := x ᵥ* M
@@ -107,9 +108,11 @@ theorem Matrix.vecMulBilin_apply [Fintype m] (v : m → A) (M : Matrix m n A) :
 
 example {A} [Semiring A] [Fintype m] := (vecMulBilin A Aᵐᵒᵖ : _ →ₗ[_] Matrix m n A →ₗ[_] _)
 
-/-- `Matrix.mulVec` as a bilinear map.
+/--
+`Matrix.mulVec` as a bilinear map.
 
-When `A` is non-commutative, this can be instantiated as `mulVecBilin A Aᵐᵒᵖ` -/
+When `A` is non-commutative, this can be instantiated as `mulVecBilin A Aᵐᵒᵖ`
+-/
 def Matrix.mulVecBilin [Fintype n] : Matrix m n A →ₗ[R] (n → A) →ₗ[S] (m → A) where
   toFun M :=
   { toFun x := M *ᵥ x
@@ -124,9 +127,11 @@ theorem Matrix.mulVecBilin_apply [Fintype n] (M : Matrix m n A) (v : n → A) :
 
 example {A} [Semiring A] [Fintype n] := (mulVecBilin A Aᵐᵒᵖ : Matrix m n A →ₗ[_] _ →ₗ[_] _)
 
-/-- `vecMulVec` as a bilinear map.
+/--
+`vecMulVec` as a bilinear map.
 
-When `A` is noncommutative, `R` and `S` can be instantiated as `vecMulVecBilin A Aᵐᵒᵖ`. -/
+When `A` is noncommutative, `R` and `S` can be instantiated as `vecMulVecBilin A Aᵐᵒᵖ`.
+-/
 @[simps]
 def vecMulVecBilin : (m → A) →ₗ[R] (n → A) →ₗ[S] Matrix m n A where
   toFun x :=
@@ -138,9 +143,11 @@ def vecMulVecBilin : (m → A) →ₗ[R] (n → A) →ₗ[S] Matrix m n A where
 
 example {A} [Semiring A] := (vecMulVecBilin A Aᵐᵒᵖ : (m → A) →ₗ[_] (n → A) →ₗ[_] _)
 
-/-- `dotProduct` as a bilinear map.
+/--
+`dotProduct` as a bilinear map.
 
-When `A` is noncommutative, `R` and `S` can be instantiated as `dotProductBilin A Aᵐᵒᵖ`. -/
+When `A` is noncommutative, `R` and `S` can be instantiated as `dotProductBilin A Aᵐᵒᵖ`.
+-/
 @[simps]
 def dotProductBilin [Fintype m] : (m → A) →ₗ[R] (m → A) →ₗ[S] A where
   toFun x :=
@@ -158,9 +165,11 @@ section ToMatrixRight
 variable {R : Type*} [Semiring R]
 variable {l m n : Type*}
 
-/-- `Matrix.vecMul M` is a linear map.
+/--
+`Matrix.vecMul M` is a linear map.
 
-Note this is a special case of `Matrix.vecMulBilin`. -/
+Note this is a special case of `Matrix.vecMulBilin`.
+-/
 abbrev Matrix.vecMulLinear [Fintype m] (M : Matrix m n R) : (m → R) →ₗ[R] n → R :=
   Matrix.vecMulBilin R Rᵐᵒᵖ |>.flip M
 
@@ -275,15 +284,16 @@ and fail to distinguish between `Rᵐᵒᵖ` and `R`.
 This should eventually be remedied.
 -/
 
-
 section mulVec
 
 variable {R : Type*} [CommSemiring R]
 variable {k l m n : Type*}
 
-/-- `Matrix.mulVec M` as a linear map.
+/--
+`Matrix.mulVec M` as a linear map.
 
-Note this is a special case of `Matrix.mulVecBilin`. -/
+Note this is a special case of `Matrix.mulVecBilin`.
+-/
 abbrev Matrix.mulVecLin [Fintype n] (M : Matrix m n R) : (n → R) →ₗ[R] m → R := mulVecBilin R R M
 
 theorem Matrix.coe_mulVecLin [Fintype n] (M : Matrix m n R) :
@@ -392,7 +402,8 @@ def LinearMap.toMatrix' : ((n → R) →ₗ[R] m → R) ≃ₗ[R] Matrix m n R w
     ext i j
     simp only [Pi.smul_apply, LinearMap.smul_apply, RingHom.id_apply, of_apply, Matrix.smul_apply]
 
-/-- A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m → R)`.
+/--
+A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m → R)`.
 
 Note that the forward direction does not require `DecidableEq` and is `Matrix.mulVecLin`.
 Lemmas are stated in terms of the simp-normal form `Matrix.mulVecLin`
@@ -677,7 +688,7 @@ theorem LinearMap.toMatrix_transpose_apply' (f : M₁ →ₗ[R] M₂) (j : n) :
 /-- This will be a special case of `LinearMap.toMatrix_id_eq_basis_toMatrix`. -/
 theorem LinearMap.toMatrix_id : LinearMap.toMatrix v₁ v₁ id = 1 := by
   ext i j
-  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply]
 
 @[simp]
 theorem LinearMap.toMatrix_one : LinearMap.toMatrix v₁ v₁ 1 = 1 :=
@@ -724,7 +735,7 @@ theorem LinearMap.toMatrix_basis_equiv [Fintype l] [DecidableEq l] (b : Basis l 
     (b' : Basis l R M₂) :
     LinearMap.toMatrix b' b (b'.equiv b (Equiv.refl l) : M₂ →ₗ[R] M₁) = 1 := by
   ext i j
-  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply]
 
 theorem LinearMap.toMatrix_smulBasis_left {G} [Group G] [DistribMulAction G M₁]
     [SMulCommClass G R M₁] (g : G) (f : M₁ →ₗ[R] M₂) :
@@ -925,7 +936,7 @@ theorem LinearMap.toMatrixAlgEquiv_mul (f g : M₁ →ₗ[R] M₁) :
 theorem Matrix.toLinAlgEquiv_mul (A B : Matrix n n R) :
     Matrix.toLinAlgEquiv v₁ (A * B) =
       (Matrix.toLinAlgEquiv v₁ A).comp (Matrix.toLinAlgEquiv v₁ B) := by
-  convert! Matrix.toLin_mul v₁ v₁ v₁ A B
+  exact Matrix.toLin_mul v₁ v₁ v₁ A B
 
 @[simp]
 theorem LinearMap.isUnit_toMatrix_iff {f : M₁ →ₗ[R] M₁} : IsUnit (f.toMatrix v₁ v₁) ↔ IsUnit f :=
@@ -953,7 +964,7 @@ theorem toMatrix_distrib_mul_action_toLinearMap (x : R) :
     Matrix.diagonal fun _ ↦ x := by
   ext
   rw [LinearMap.toMatrix_apply, DistribSMul.toLinearMap_apply, map_smul,
-    Basis.repr_self, Finsupp.smul_single_one, Finsupp.single_eq_pi_single, Matrix.diagonal_apply,
+    Basis.repr_self, Finsupp.smul_single_one, Finsupp.coe_single, Matrix.diagonal_apply,
     Pi.single_apply]
 
 variable {m' n' M₁' M₂' : Type*} [Finite n'] [Finite m'] [AddCommMonoid M₁'] [AddCommMonoid M₂']
@@ -1014,16 +1025,19 @@ section Lmul
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 variable {m : Type*} [Fintype m] [DecidableEq m] (b : Basis m R S)
 
-theorem toMatrix_lmul' (x : S) (i j) :
+theorem toMatrix_lmul (x : S) (i j) :
     LinearMap.toMatrix b b (lmul R S x) i j = b.repr (x * b j) i := by
   simp only [LinearMap.toMatrix_apply', coe_lmul_eq_mul, LinearMap.mul_apply']
+
+@[deprecated (since := "2026-11-23")] alias toMatrix_lmul' := Algebra.toMatrix_lmul
 
 @[simp]
 theorem toMatrix_lsmul (x : R) :
     LinearMap.toMatrix b b (Algebra.lsmul R R S x) = Matrix.diagonal fun _ ↦ x :=
   toMatrix_distrib_mul_action_toLinearMap b x
 
-/-- `leftMulMatrix b x` is the matrix corresponding to the linear map `fun y ↦ x * y`.
+/--
+`leftMulMatrix b x` is the matrix corresponding to the linear map `fun y ↦ x * y`.
 
 `leftMulMatrix_eq_repr_mul` gives a formula for the entries of `leftMulMatrix`.
 
@@ -1049,9 +1063,9 @@ theorem leftMulMatrix_apply (x : S) : leftMulMatrix b x = LinearMap.toMatrix b b
   rfl
 
 theorem leftMulMatrix_eq_repr_mul (x : S) (i j) : leftMulMatrix b x i j = b.repr (x * b j) i := by
-  -- This is defeq to just `toMatrix_lmul' b x i j`,
+  -- This is defeq to just `toMatrix_lmul b x i j`,
   -- but the unfolding goes a lot faster with this explicit `rw`.
-  rw [leftMulMatrix_apply, toMatrix_lmul' b x i j]
+  rw [leftMulMatrix_apply, toMatrix_lmul b x i j]
 
 theorem leftMulMatrix_mulVec_repr (x y : S) :
     leftMulMatrix b x *ᵥ b.repr y = b.repr (x * y) :=
@@ -1099,9 +1113,7 @@ variable (b : Basis m R S) (c : Basis n S T)
 theorem smulTower_leftMulMatrix (x) (ik jk) :
     leftMulMatrix (b.smulTower c) x ik jk =
       leftMulMatrix b (leftMulMatrix c x ik.2 jk.2) ik.1 jk.1 := by
-  simp only [leftMulMatrix_apply, LinearMap.toMatrix_apply, mul_comm, Basis.smulTower_apply,
-    Basis.smulTower_repr, Finsupp.smul_apply, smul_eq_mul, map_smul, mul_smul_comm,
-    coe_lmul_eq_mul, LinearMap.mul_apply']
+  simp [leftMulMatrix_apply, LinearMap.toMatrix_apply, mul_comm]
 
 theorem smulTower_leftMulMatrix_algebraMap (x : S) :
     leftMulMatrix (b.smulTower c) (algebraMap _ _ x) = blockDiagonal fun _ ↦ leftMulMatrix b x := by
@@ -1147,14 +1159,16 @@ variable [Fintype ι] [Fintype ι₁] [Fintype ι₂]
 variable [DecidableEq ι] [DecidableEq ι₁]
 variable (b : Basis ι R M) (b₁ : Basis ι₁ R M₁) (b₂ : Basis ι₂ R M₂)
 
-/-- The standard basis of the space linear maps between two modules
+/--
+The standard basis of the space linear maps between two modules
 induced by a basis of the domain and codomain.
 
 If `M₁` and `M₂` are modules with basis `b₁` and `b₂` respectively indexed
 by finite types `ι₁` and `ι₂`,
 then `Basis.linearMap b₁ b₂` is the basis of `M₁ →ₗ[R] M₂` indexed by `ι₂ × ι₁`
 where `(i, j)` indexes the linear map that sends `b j` to `b i`
-and sends all other basis vectors to `0`. -/
+and sends all other basis vectors to `0`.
+-/
 @[simps! -isSimp repr_apply repr_symm_apply]
 noncomputable
 def linearMap (b₁ : Basis ι₁ R M₁) (b₂ : Basis ι₂ R M₂) :
@@ -1174,13 +1188,15 @@ lemma linearMap_apply_apply (ij : ι₂ × ι₁) (k : ι₁) :
   dsimp only [Matrix.single, of_apply]
   simp_rw [ite_smul, one_smul, zero_smul, ite_and, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-/-- The standard basis of the endomorphism algebra of a module
+/--
+The standard basis of the endomorphism algebra of a module
 induced by a basis of the module.
 
 If `M` is a module with basis `b` indexed by a finite type `ι`,
 then `Basis.end b` is the basis of `Module.End R M` indexed by `ι × ι`
 where `(i, j)` indexes the linear map that sends `b j` to `b i`
-and sends all other basis vectors to `0`. -/
+and sends all other basis vectors to `0`.
+-/
 @[simps! -isSimp repr_apply repr_symm_apply]
 noncomputable
 abbrev «end» (b : Basis ι R M) : Basis (ι × ι) R (Module.End R M) :=

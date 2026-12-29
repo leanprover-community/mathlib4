@@ -13,18 +13,18 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 In this file, we define strictly unitary lax functors and
 strictly unitary pseudofunctors between bicategories.
 
-A lax functor `F` is said to be *strictly unitary* (sometimes, it is also
-called *normal*) if there is an equality `F.map (𝟙 X) = 𝟙 (F.obj X)` and the
+A lax functor `F` is said to be _strictly unitary_ (sometimes, it is also
+called _normal_) if there is an equality `F.map (𝟙 X) = 𝟙 (F.obj X)` and the
 unit 2-morphism `𝟙 (F.obj X) ⟶ F.map (𝟙 X)` is the identity 2-morphism induced
 by this equality.
 
-A pseudofunctor is called *strictly unitary* (or a *normal homomorphism*) if it
+A pseudofunctor is called _strictly unitary_ (or a _normal homomorphism_) if it
 satisfies the same condition (i.e. its "underlying" lax functor is strictly
 unitary).
 
 ## References
 
-- [Kerodon, section 2.2.2.4](https://kerodon.net/tag/008G)
+* [Kerodon, section 2.2.2.4](https://kerodon.net/tag/008G)
 
 ## TODO
 
@@ -60,7 +60,6 @@ lax functor `F` from `B` to `C` such that the structure 2-morphism
 structure StrictlyUnitaryLaxFunctor extends B ⥤ᴸ C where
   map_id (X : B) : map (𝟙 X) = 𝟙 (obj X) := by rfl_cat
   mapId_eq_eqToHom (X : B) : (mapId X) = eqToHom (map_id X).symm := by cat_disch
-
 
 /-- A helper structure that bundles the necessary data to
 construct a `StrictlyUnitaryLaxFunctor` without specifying the redundant

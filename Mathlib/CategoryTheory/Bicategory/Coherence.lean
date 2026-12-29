@@ -31,12 +31,12 @@ theorem follows immediately from this fact.
 
 ## References
 
-* [Ilya Beylin and Peter Dybjer, Extracting a proof of coherence for monoidal categories from a
-  proof of normalization for monoids][beylin1996]
+* {cite "beylin1996"}[I. Beylin, P. Dybjer,
+  _Extracting a proof of coherence for monoidal categories from a proof of normalization for
+  monoids_]
 -/
 
 @[expose] public section
-
 
 open Quiver (Path)
 

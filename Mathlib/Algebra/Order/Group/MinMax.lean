@@ -9,15 +9,11 @@ public import Mathlib.Algebra.Order.Group.Abs
 
 import Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `min` and `max` in linearly ordered groups.
 -/
 
 public section
-
 
 section
 
@@ -49,18 +45,30 @@ section LinearOrderedCommGroup
 
 variable {α : Type*} [CommGroup α] [LinearOrder α] [IsOrderedMonoid α]
 
-@[to_additive (attr := to_dual) min_neg_neg]
-theorem min_inv_inv' (a b : α) : min a⁻¹ b⁻¹ = (max a b)⁻¹ :=
+@[to_dual (attr := to_additive)]
+theorem min_inv_inv (a b : α) : min a⁻¹ b⁻¹ = (max a b)⁻¹ :=
   Eq.symm <| (@Monotone.map_max α αᵒᵈ _ _ Inv.inv a b) fun _ _ =>
     inv_le_inv_iff.mpr
 
-@[to_additive (attr := to_dual) min_sub_sub_right]
-theorem min_div_div_right' (a b c : α) : min (a / c) (b / c) = min a b / c := by
+@[deprecated (since := "2026-11-22"), to_additive existing min_neg_neg]
+alias min_inv_inv' := min_inv_inv
+
+@[deprecated (since := "2026-11-22"), to_additive existing max_neg_neg]
+alias max_inv_inv' := max_inv_inv
+
+@[to_dual (attr := to_additive)]
+theorem min_div_div_right (a b c : α) : min (a / c) (b / c) = min a b / c := by
   simpa only [div_eq_mul_inv] using min_mul_mul_right a b c⁻¹
 
-@[to_additive (attr := to_dual) min_sub_sub_left]
-theorem min_div_div_left' (a b c : α) : min (a / b) (a / c) = a / max b c := by
+@[to_dual (attr := to_additive)]
+theorem min_div_div_left (a b c : α) : min (a / b) (a / c) = a / max b c := by
   simp only [div_eq_mul_inv, min_mul_mul_left, min_inv_inv']
+
+@[deprecated (since := "2026-11-22"), to_additive existing min_sub_sub_left]
+alias min_div_div_left' := min_div_div_left
+
+@[deprecated (since := "2026-11-22"), to_additive existing max_sub_sub_left]
+alias max_div_div_left' := max_div_div_left
 
 end LinearOrderedCommGroup
 
