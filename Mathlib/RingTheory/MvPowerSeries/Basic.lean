@@ -655,7 +655,7 @@ theorem map_C (a : R) : map (σ := σ) f (C a) = C (f a) :=
 theorem map_X (s : σ) : map f (X s) = X s := by simp [MvPowerSeries.X]
 
 @[simp]
-theorem map_map (p : MvPowerSeries σ R) : map g (map f p) = map (g.comp f) p := by
+theorem map_map (p : MvPowerSeries σ R) : map g (map f p) = map (g.comp f) p :=
   rfl
 
 theorem toAddMonoidHom_map :
