@@ -17,7 +17,7 @@ This file proves algebra analogs of the isomorphisms in
 
 ## Main results
 
-- `Algebra.TensorProduct.quotIdealMapEquivTensorQuot`:
+* `Algebra.TensorProduct.quotIdealMapEquivTensorQuot`:
   `B ⧸ (I.map <| algebraMap A B) ≃ₐ[B] B ⊗[A] (A ⧸ I)`
 -/
 

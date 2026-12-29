@@ -26,7 +26,7 @@ Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
 ## References
 
-- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section
@@ -139,12 +139,6 @@ theorem isReduced_of_field :
   intro M hM
   have hy := (hx.map f).map (algebraMap _ (Localization.AtPrime M))
   generalize algebraMap _ (Localization.AtPrime M) (f x) = y at *
-  have := EssFiniteType.of_isLocalization (Localization.AtPrime M) M.primeCompl
-  have := of_isLocalization (Rₘ := Localization.AtPrime M) M.primeCompl
-  have := EssFiniteType.comp (AlgebraicClosure K) (AlgebraicClosure K ⊗[K] A)
-    (Localization.AtPrime M)
-  have := comp (AlgebraicClosure K) (AlgebraicClosure K ⊗[K] A)
-    (Localization.AtPrime M)
   let := (isField_of_isAlgClosed_of_isLocalRing (AlgebraicClosure K)
     (A := Localization.AtPrime M)).toField
   exact hy.eq_zero
@@ -166,8 +160,8 @@ theorem range_eq_top_of_isPurelyInseparable
   rw [← top_le_iff]
   intro x _
   obtain ⟨n, hn⟩ := IsPurelyInseparable.pow_mem K (ringExpChar K) x
-  have : ExpChar (L ⊗[K] L) (ringExpChar K) := by
-    refine expChar_of_injective_ringHom (algebraMap K _).injective (ringExpChar K)
+  have : ExpChar (L ⊗[K] L) (ringExpChar K) :=
+    expChar_of_injective_ringHom (algebraMap K _).injective (ringExpChar K)
   have : (1 ⊗ₜ x - x ⊗ₜ 1 : L ⊗[K] L) ^ (ringExpChar K) ^ n = 0 := by
     rw [sub_pow_expChar_pow, TensorProduct.tmul_pow, one_pow, TensorProduct.tmul_pow, one_pow]
     obtain ⟨r, hr⟩ := hn
@@ -206,7 +200,6 @@ theorem isSeparable : Algebra.IsSeparable K L := by
   have := finite_of_free (R := K) (S := L)
   rw [← separableClosure.eq_top_iff]
   have := of_restrictScalars K (separableClosure K L) L
-  have := EssFiniteType.of_comp K (separableClosure K L) L
   ext
   change _ ↔ _ ∈ (⊤ : Subring _)
   rw [← range_eq_top_of_isPurelyInseparable (separableClosure K L) L]

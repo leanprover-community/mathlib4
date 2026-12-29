@@ -888,7 +888,7 @@ theorem sSupFun_strictMono [IsOrderedAddMonoid R] {c : Set (Partial seed)}
   have : (sSupFun hc) (y - x) = f ⟨(y - x).val, hf⟩ :=
     LinearPMap.sSup_apply _ hmem ⟨(y - x).val, hf⟩
   rw [this]
-  obtain ⟨f', _, hf'⟩ := (Set.mem_image _ _ _).mp hmem
+  obtain ⟨f', -, hf'⟩ := (Set.mem_image _ _ _).mp hmem
   have hmono : StrictMono f := hf'.symm ▸ f'.prop.strictMono
   rw [show 0 = f 0 by simp]
   apply hmono
@@ -961,7 +961,7 @@ end Partial
 
 end HahnEmbedding
 
-/-- **Hahn embedding theorem for an ordered module**
+/-- *Hahn embedding theorem for an ordered module*
 
 There exists a strictly monotone `M →ₗ[K] Lex R⟦FiniteArchimedeanClass M⟧` that maps
 `ArchimedeanClass M` to `HahnSeries.orderTop` in the expected way, as long as

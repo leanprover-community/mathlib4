@@ -522,7 +522,7 @@ def subDPIdealInfOfQuot {A : Type*} [CommRing A] {I : Ideal A} {hI : DividedPowe
     (hφ : φ = Ideal.Quotient.mk J) :
     SubDPIdeal hI where
   carrier    := J ⊓ I
-  isSubideal := by simp only [inf_le_right]
+  isSubideal := by simp
   dpow_mem   := fun _ hn a ⟨haJ, haI⟩ ↦ by
     refine ⟨?_, hI.dpow_mem hn haI⟩
     rw [SetLike.mem_coe, ← Quotient.eq_zero_iff_mem, ← hφ, ← φ.dpow_comp a haI]

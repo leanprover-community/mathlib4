@@ -25,7 +25,7 @@ see `Presheaf.restrictedShrinkYonedaAdjunction`.
 ## References
 
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
-* https://ncatlab.org/nlab/show/Yoneda+extension
+* {url}`https://ncatlab.org/nlab/show/Yoneda+extension`
 -/
 
 @[expose] public section
@@ -207,7 +207,7 @@ lemma preservesColimitsOfSize_of_isLeftKanExtension :
     PreservesColimitsOfSize.{v₃, u₃} L :=
   (restrictedShrinkYonedaAdjunction α).leftAdjoint_preservesColimits
 
-/-- See Property 2 of https://ncatlab.org/nlab/show/Yoneda+extension#properties. -/
+/-- See Property 2 of {url}`https://ncatlab.org/nlab/show/Yoneda+extension#properties`. -/
 instance :
     PreservesColimitsOfSize.{v₃, u₃} (shrinkYoneda.{w}.leftKanExtension A) :=
   (restrictedShrinkYonedaAdjunction
@@ -249,9 +249,6 @@ lemma isLeftAdjoint_of_preservesColimits (L : (C ⥤ Type w) ⥤ D)
       (shrinkYoneda.{w} ⋙ (opOpEquivalence C).congrLeft.functor.comp L)] :
     L.IsLeftAdjoint := by
   let L' := (opOpEquivalence C).congrLeft.functor ⋙ L
-  have : L'.IsLeftKanExtension (𝟙 (shrinkYoneda.{w} ⋙ L')) := by
-    rw [isLeftKanExtension_along_shrinkYoneda_iff]
-    constructor <;> infer_instance
   have := (restrictedShrinkYonedaAdjunction.{w} (𝟙 (shrinkYoneda.{w} ⋙ L'))).isLeftAdjoint
   exact Functor.isLeftAdjoint_of_iso ((opOpEquivalence C).congrLeft.invFunIdAssoc L)
 
@@ -329,7 +326,7 @@ lemma restrictedULiftYonedaAdjunction_homEquiv_app {P : Cᵒᵖ ⥤ Type max w v
 instance : IsIso α :=
   (Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension _ α).isIso_hom
 
-/-- See Property 2 of https://ncatlab.org/nlab/show/Yoneda+extension#properties. -/
+/-- See Property 2 of {url}`https://ncatlab.org/nlab/show/Yoneda+extension#properties`. -/
 instance preservesColimitsOfSize_leftKanExtension :
     PreservesColimitsOfSize.{v₃, u₃} (uliftYoneda.{max w v₂}.leftKanExtension A) :=
   (restrictedULiftYonedaAdjunction
