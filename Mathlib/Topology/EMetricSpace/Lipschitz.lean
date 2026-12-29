@@ -53,20 +53,20 @@ variable {X : Type u} {Y : Type v} {Z : Type w} {ι : Type x}
 section PseudoEMetricSpace
 variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y] {K : ℝ≥0} {s t : Set X} {f : X → Y}
 
-/-- A function `f` is **Lipschitz continuous** with constant `K ≥ 0` if for all `x, y`
+/-- A function `f` is *Lipschitz continuous* with constant `K ≥ 0` if for all `x, y`
 we have `dist (f x) (f y) ≤ K * dist x y`. -/
 def LipschitzWith (K : ℝ≥0) (f : X → Y) := ∀ x y, edist (f x) (f y) ≤ K * edist x y
 
-/-- A function `f` is **Lipschitz continuous** with constant `K ≥ 0` **on `s`** if
+/-- A function `f` is *Lipschitz continuous* with constant `K ≥ 0` *on `s`* if
 for all `x, y` in `s` we have `dist (f x) (f y) ≤ K * dist x y`. -/
 def LipschitzOnWith (K : ℝ≥0) (f : X → Y) (s : Set X) :=
   ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → edist (f x) (f y) ≤ K * edist x y
 
-/-- `f : X → Y` is called **locally Lipschitz continuous** iff every point `x`
+/-- `f : X → Y` is called *locally Lipschitz continuous* iff every point `x`
 has a neighbourhood on which `f` is Lipschitz. -/
 def LocallyLipschitz (f : X → Y) : Prop := ∀ x, ∃ K, ∃ t ∈ 𝓝 x, LipschitzOnWith K f t
 
-/-- `f : X → Y` is called **locally Lipschitz continuous** on `s` iff every point `x` of `s`
+/-- `f : X → Y` is called *locally Lipschitz continuous* on `s` iff every point `x` of `s`
 has a neighbourhood within `s` on which `f` is Lipschitz. -/
 def LocallyLipschitzOn (s : Set X) (f : X → Y) : Prop :=
   ∀ ⦃x⦄, x ∈ s → ∃ K, ∃ t ∈ 𝓝[s] x, LipschitzOnWith K f t
@@ -172,7 +172,7 @@ protected theorem weaken (hf : LipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') 
 theorem ediam_image_le (hf : LipschitzWith K f) (s : Set X) :
     Metric.ediam (f '' s) ≤ K * Metric.ediam s := by
   apply Metric.ediam_le
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
   exact hf.edist_le_mul_of_le (Metric.edist_le_ediam_of_mem hx hy)
 
 theorem edist_lt_of_edist_lt_div (hf : LipschitzWith K f) {x y : X} {d : ℝ≥0∞}
@@ -218,7 +218,7 @@ theorem subtype_mk (hf : LipschitzWith K f) {p : Y → Prop} (hp : ∀ x, p (f x
 
 protected theorem eval {X : ι → Type u} [∀ i, PseudoEMetricSpace (X i)] [Fintype ι] (i : ι) :
     LipschitzWith 1 (Function.eval i : (∀ i, X i) → X i) :=
-  LipschitzWith.of_edist_le fun f g => by convert edist_le_pi_edist f g i
+  LipschitzWith.of_edist_le fun f g => edist_le_pi_edist f g i
 
 /-- The restriction of a `K`-Lipschitz function is `K`-Lipschitz. -/
 protected theorem restrict (hf : LipschitzWith K f) (s : Set X) :

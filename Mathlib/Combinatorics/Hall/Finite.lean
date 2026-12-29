@@ -77,7 +77,7 @@ theorem hall_cond_of_erase {x : ι} (a : α)
 
 /-- First case of the inductive step: assuming that
 `∀ (s : Finset ι), s.Nonempty → s ≠ univ → #s < #(s.biUnion t)`
-and that the statement of **Hall's Marriage Theorem** is true for all
+and that the statement of *Hall's Marriage Theorem* is true for all
 `ι'` of cardinality ≤ `n`, then it is true for `ι` of cardinality `n + 1`.
 -/
 theorem hall_hard_inductive_step_A {n : ℕ} (hn : Fintype.card ι = n + 1)
@@ -160,7 +160,7 @@ theorem hall_cond_of_compl {ι : Type u} {t : ι → Finset α} {s : Finset ι}
 
 /-- Second case of the inductive step: assuming that
 `∃ (s : Finset ι), s ≠ univ → #s = #(s.biUnion t)`
-and that the statement of **Hall's Marriage Theorem** is true for all
+and that the statement of *Hall's Marriage Theorem* is true for all
 `ι'` of cardinality ≤ `n`, then it is true for `ι` of cardinality `n + 1`.
 -/
 theorem hall_hard_inductive_step_B {n : ℕ} (hn : Fintype.card ι = n + 1)
@@ -212,14 +212,14 @@ end Fintype
 variable [Finite ι]
 
 /-- Here we combine the two inductive steps into a full strong induction proof,
-completing the proof the harder direction of **Hall's Marriage Theorem**.
+completing the proof the harder direction of *Hall's Marriage Theorem*.
 -/
 theorem hall_hard_inductive (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t)) :
     ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x := by
   cases nonempty_fintype ι
   generalize hn : Fintype.card ι = m
   induction m using Nat.strongRecOn generalizing ι with | ind n ih => _
-  rcases n with (_ | n)
+  rcases n with (- | n)
   · rw [Fintype.card_eq_zero_iff] at hn
     exact ⟨isEmptyElim, isEmptyElim, isEmptyElim⟩
   · have ih' : ∀ (ι' : Type u) [Fintype ι'] (t' : ι' → Finset α), Fintype.card ι' ≤ n →
@@ -235,7 +235,7 @@ theorem hall_hard_inductive (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t)) :
 
 end HallMarriageTheorem
 
-/-- This is the version of **Hall's Marriage Theorem** in terms of indexed
+/-- This is the version of *Hall's Marriage Theorem* in terms of indexed
 families of finite sets `t : ι → Finset α` with `ι` finite.
 It states that there is a set of distinct representatives if and only
 if every union of `k` of the sets has at least `k` elements.

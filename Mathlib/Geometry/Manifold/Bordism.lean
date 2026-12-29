@@ -17,15 +17,15 @@ the building blocks of unoriented bordism groups. Future pull requests will defi
 and the bordism groups of a topological space, and prove these are abelian groups.
 
 The basic notion of bordism theory is that of a bordism between smooth manifolds.
-Two compact smooth `n`-dimensional manifolds `M` and `N` are **bordant** if there exists a smooth
-**bordism** between them: this is a compact `n+1`-dimensional manifold `W` whose boundary is
+Two compact smooth `n`-dimensional manifolds `M` and `N` are *bordant* if there exists a smooth
+*bordism* between them: this is a compact `n+1`-dimensional manifold `W` whose boundary is
 (diffeomorphic to) the disjoint union `M ⊕ N`. Being bordant is an equivalence relation
 (transitivity follows from the collar neighbourhood theorem). The set of equivalence classes has an
 abelian group structure, with the group operation given as disjoint union of manifolds,
 and is called the `n`-th (unoriented) bordism group.
 
 This construction can be generalised one step further, to produce an extraordinary homology theory.
-Given a topological space `X`, a **singular manifold** on `X` is a closed smooth manifold `M`
+Given a topological space `X`, a *singular manifold* on `X` is a closed smooth manifold `M`
 together with a continuous map `M → X`. (The word _singular_ does not refer to singularities,
 but is by analogy to singular chains in the definition of singular homology.)
 
@@ -42,7 +42,7 @@ topological pair `(X, A)`; in fact, these define an extra-ordinary homology theo
 
 ## Main definitions
 
-* **SingularManifold X k I**: a singular manifold on a topological space `X`, is a pair `(M, f)` of
+* *SingularManifold X k I*: a singular manifold on a topological space `X`, is a pair `(M, f)` of
   a closed `C^k`-manifold `M` modelled on `I` together with a continuous map `M → X`.
   We don't assume `M` to be modelled on `ℝⁿ`, but add the model topological space `H`,
   the vector space `E` and the model with corners `I` as type parameters.
@@ -101,7 +101,7 @@ open Module
 
 suppress_compilation
 
-/-- A **singular manifold** on a topological space `X` is a pair `(M, f)` of a closed
+/-- A *singular manifold* on a topological space `X` is a pair `(M, f)` of a closed
 `C^k`-manifold `M` modelled on `I` together with a continuous map `M → X`.
 If we wish to emphasize the model, we will speak of a singular `I`-manifold.
 
