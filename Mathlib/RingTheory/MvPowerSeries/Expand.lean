@@ -80,15 +80,16 @@ theorem HasSubst.expand {f : σ → MvPowerSeries τ S} (hf : HasSubst f) :
     HasSubst fun i ↦ expand p (f i) := by
   unfold MvPowerSeries.expand
   split_ifs with hp
-  exacts [comp hf HasSubst.zero, comp hf (HasSubst.X_pow hp)]
+  · exact hf.comp zero
+  · exact hf.comp (.X_pow hp)
 
 theorem expand_comp_substAlgHom {f : σ → MvPowerSeries τ S} (hf : HasSubst f) :
     (expand p).comp (substAlgHom hf) = substAlgHom (HasSubst.expand p hf) := by
   ext1 φ
   unfold expand
   split_ifs with hp
-  exacts [substAlgHom_comp_substAlgHom_apply hf HasSubst.zero φ,
-    substAlgHom_comp_substAlgHom_apply hf (HasSubst.X_pow hp) φ]
+  · exact substAlgHom_comp_substAlgHom_apply hf HasSubst.zero φ
+  · exact substAlgHom_comp_substAlgHom_apply hf (HasSubst.X_pow hp) φ
 
 theorem expand_substAlgHom {f : σ → MvPowerSeries τ S} (hf : HasSubst f) {φ : MvPowerSeries σ S} :
     expand p (substAlgHom hf φ) = substAlgHom (HasSubst.expand p hf) φ := by
