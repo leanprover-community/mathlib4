@@ -576,6 +576,21 @@ theorem le_meromorphicOrderAt_sum {ι : Type*} {s : Finset ι} {f : ι → 𝕜 
     grw [Finset.sum_insert ha, ← meromorphicOrderAt_add hf.left (.sum hf.right),
       ← hn.left, ← (ih hf.right hn.right), min_self]
 
+/--
+At most one value is attained at any given point: if `f - a` has positive order at `x`, then `f - b`
+has order zero there, for every `b ≠ a`.
+-/
+theorem meromorphicOrderAt_sub_const_eq_zero_of_ne {a b : E} (hab : b ≠ a)
+    (h : 0 < meromorphicOrderAt (f · - a) x) :
+    meromorphicOrderAt (f · - b) x = 0 := by
+  classical
+  have hconst : meromorphicOrderAt (fun _ : 𝕜 ↦ a - b) x = 0 := by
+    simp [meromorphicOrderAt_const, sub_ne_zero.mpr hab.symm]
+  have hsplit : (f · - b) = (fun _ : 𝕜 ↦ a - b) + (f · - a) := by
+    ext z; simp
+  rw [hsplit, meromorphicOrderAt_add_eq_left_of_lt
+    (meromorphicAt_of_meromorphicOrderAt_ne_zero h.ne') (by rwa [hconst]), hconst]
+
 section IsTheta
 
 variable {z₀ : 𝕜}
@@ -885,6 +900,48 @@ lemma meromorphicOrderAt_deriv [CompleteSpace E] {f : 𝕜 → E} {x : 𝕜} {n 
     (hn : (↑(n + 1) : 𝕜) ≠ 0) (hf : meromorphicOrderAt f x = ↑(n + 1)) :
     meromorphicOrderAt (deriv f) x = ↑n := by
   simpa using meromorphicOrderAt_deriv_eq_sub_one hn hf
+
+/-- Derivatives of locally vanishing functions vanish locally: if `f` has infinite meromorphic order
+at `x`, then so does `deriv f`. -/
+theorem meromorphicOrderAt_deriv_eq_top (h : meromorphicOrderAt f x = ⊤) :
+    meromorphicOrderAt (deriv f) x = ⊤ := by
+  rw [meromorphicOrderAt_eq_top_iff] at h ⊢
+  filter_upwards [(show f =ᶠ[𝓝[≠] x] 0 from h).nhdsNE_deriv] with z hz using by simpa using hz
+
+/--
+Differentiation lowers the meromorphic order by one, at every point where the order is nonzero.
+This includes points of infinite order, where both sides equal `⊤`. See
+`meromorphicOrderAt_deriv_eq_sub_one` for a version that also holds in positive characteristic, and
+`meromorphicOrderAt_deriv_nonneg` for points of order zero.
+-/
+theorem meromorphicOrderAt_deriv_add_one [CompleteSpace E] [CharZero 𝕜]
+    (h : meromorphicOrderAt f x ≠ 0) :
+    meromorphicOrderAt (deriv f) x + 1 = meromorphicOrderAt f x := by
+  cases hn : meromorphicOrderAt f x with
+  | top => simp [meromorphicOrderAt_deriv_eq_top hn]
+  | coe n =>
+    rw [meromorphicOrderAt_deriv_eq_sub_one (mod_cast by simpa [hn] using h) hn]
+    exact mod_cast sub_add_cancel n 1
+
+/-- Where a meromorphic function has nonnegative order, so does its derivative. -/
+theorem meromorphicOrderAt_deriv_nonneg (hf : MeromorphicAt f x)
+    (h : 0 ≤ meromorphicOrderAt f x) :
+    0 ≤ meromorphicOrderAt (deriv f) x := by
+  obtain ⟨g, hg, hfg⟩ := hf.meromorphicOrderAt_nonneg_iff.1 h
+  rw [meromorphicOrderAt_congr hfg.nhdsNE_deriv]
+  by_contra! hneg
+  -- A pole of `deriv g` would make `deriv g` unbounded near `x`.
+  have h₁ := tendsto_cobounded_of_meromorphicOrderAt_neg hneg
+  -- But `g` is strictly differentiable at `x`, hence Lipschitz near `x`, so `deriv g` is bounded.
+  obtain ⟨K, s, hs, hK⟩ := hg.hasStrictFDerivAt.exists_lipschitzOnWith
+  have h₂ : ∀ᶠ z in 𝓝[≠] x, deriv g z ∈ Metric.closedBall (0 : E) K := by
+    filter_upwards [eventually_nhdsWithin_of_eventually_nhds (eventually_mem_nhds_iff.2 hs)]
+      with z hz
+    simpa using norm_deriv_le_of_lipschitzOn hz hK
+  have h₃ : ∀ᶠ z in 𝓝[≠] x, deriv g z ∈ (Metric.closedBall (0 : E) K)ᶜ :=
+    h₁.eventually (Bornology.isBounded_def.1 Metric.isBounded_closedBall)
+  exact (h₂.and h₃).exists.elim fun z hz ↦ hz.2 hz.1
+
 variable [CompleteSpace 𝕜] {f : 𝕜 → 𝕜}
 
 /--
