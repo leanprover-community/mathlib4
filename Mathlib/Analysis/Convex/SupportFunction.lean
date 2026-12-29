@@ -48,7 +48,7 @@ def supportFunction (K : ConvexBody E) (u : E) : ℝ :=
 theorem supportFunction_eq_of_isMaxOn {K : ConvexBody E} {u x : E}
     (hx : x ∈ K) (hm : IsMaxOn (fun y : E ↦ ⟪u, y⟫) (K : Set E) x) :
     K.supportFunction u = ⟪u, x⟫ :=
-  (hm.isLUB hx).csSup_eq (K.nonempty.image _)
+  (hm.isLUB hx).sSup_eq
 
 /-- The supremum defining the support function is attained at some point of the body. -/
 theorem exists_mem_supportFunction_eq (K : ConvexBody E) (u : E) :
