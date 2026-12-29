@@ -75,104 +75,58 @@ theorem Real.circleAverage_posLog_le_posLog_circleAverage {u : ℂ → ℝ} {c :
 /-- **The exponent-`1/2` trick.** Let `F` be a function whose norm is bounded, away from a discrete
 subset of the circle `sphere c |r|`, by a constant `K` plus a finite sum of simple poles
 `m a / ‖w - a‖` with weights `m a ≥ 1`. Then the circle average of `log⁺ ‖F‖` is bounded by
-`log⁺ K` plus twice `log⁺` of the *total weight* `∑ a ∈ s, m a`, up to an absolute constant.
+`log⁺ K` plus twice `log⁺` of the *total weight* `∑ a ∈ s, m a`, up to an absolute constant and a
+term `log⁺ |r|⁻¹` that vanishes for `1 ≤ |r|`.
 
-The point is the logarithmic dependence on the total weight: bounding `log⁺` of the sum termwise
-(`Real.posLog_sum`) would yield a bound linear in `∑ a ∈ s, m a`. Instead, take square roots
-first: `‖F w‖ ^ (1/2)` is bounded by `K ^ (1/2) + ∑ a ∈ s, m a * ‖w - a‖ ^ (-1/2)`, whose circle
-average is bounded *uniformly* in the poles `a` (`circleAverage_norm_sub_const_rpow_le`), and
-Jensen's inequality `Real.circleAverage_posLog_le_posLog_circleAverage` turns the average of
-`log⁺` of this bound into `log⁺` of its average.
-
-The constant `6 * log 2` is `2 * (log 2 + log 2 + log 2)`: one `log 2` from Jensen's inequality,
-one from `Real.posLog_add`, and one from the constant `2 = 1 / (p + 1)` in
-`circleAverage_norm_sub_const_rpow_le` at `p = -1/2`; the factor `2` undoes the square root. The
-term `log⁺ |r|⁻¹` is the radius dependence of that same bound; it vanishes for `1 ≤ |r|`. -/
+The point is the logarithmic dependence on the total weight, obtained by applying Jensen's
+inequality `Real.circleAverage_posLog_le_posLog_circleAverage` to the square root of the sum of
+poles. Bounding `log⁺` of the sum termwise (`Real.posLog_sum`) would yield a bound linear in
+`∑ a ∈ s, m a`. -/
 theorem circleAverage_posLog_norm_le_of_le_add_sum_div_norm_sub {E : Type*}
     [NormedAddCommGroup E] {F : ℂ → E} {s : Finset ℂ} {m : ℂ → ℝ} {c : ℂ} {K r : ℝ}
-    (hr : r ≠ 0) (hK : 0 ≤ K) (hm : ∀ a ∈ s, 1 ≤ m a)
+    (hr : r ≠ 0) (hm : ∀ a ∈ s, 1 ≤ m a)
     (hF : CircleIntegrable (log⁺ ‖F ·‖) c r)
     (h : ∀ᶠ w in codiscreteWithin (sphere c |r|), ‖F w‖ ≤ K + ∑ a ∈ s, m a / ‖w - a‖) :
     circleAverage (log⁺ ‖F ·‖) c r
-      ≤ log⁺ K + 2 * log⁺ (∑ a ∈ s, m a) + log⁺ |r|⁻¹ + 6 * log 2 := by
+      ≤ log⁺ K + 2 * log⁺ (∑ a ∈ s, m a) + log⁺ |r|⁻¹ + 5 * log 2 := by
   have hm₀ (a) (ha : a ∈ s) : 0 ≤ m a := zero_le_one.trans (hm a ha)
-  -- The explicit bound function for `‖F ·‖ ^ (1/2)`
-  set g : ℂ → ℝ := (fun _ ↦ K ^ (2⁻¹ : ℝ)) + ∑ a ∈ s, m a • (‖· - a‖ ^ (-(2 : ℝ)⁻¹)) with hg_def
-  have hg_apply (w) : g w = K ^ (2⁻¹ : ℝ) + ∑ a ∈ s, m a * ‖w - a‖ ^ (-(2 : ℝ)⁻¹) := by
-    simp [hg_def]
-  have hg₀ (w) : 0 ≤ g w := by
-    rw [hg_apply]
-    exact add_nonneg (by positivity)
-      (Finset.sum_nonneg fun a ha ↦ mul_nonneg (hm₀ a ha) (by positivity))
-  -- Step 1: `‖F w‖ ^ (1/2) ≤ g w` away from a discrete set, by subadditivity of `x ↦ x ^ (1/2)`
-  have step1 : ∀ᶠ w in codiscreteWithin (sphere c |r|), ‖F w‖ ^ (2⁻¹ : ℝ) ≤ g w := by
+  -- The square root of the sum of poles is bounded by `g`, which is circle integrable
+  let g : ℂ → ℝ := ∑ a ∈ s, m a • (‖· - a‖ ^ (-(2 : ℝ)⁻¹))
+  have hg (w) : g w = ∑ a ∈ s, m a * ‖w - a‖ ^ (-(2 : ℝ)⁻¹) := by simp [g]
+  have hg₀ (w) : 0 ≤ g w :=
+    hg w ▸ Finset.sum_nonneg fun a ha ↦ mul_nonneg (hm₀ a ha) (by positivity)
+  have int_g : CircleIntegrable g c r := by fun_prop (disch := norm_num)
+  -- Pointwise bound: `log⁺ ‖F w‖ ≤ log 2 + log⁺ K + 2 * log⁺ (g w)` away from a discrete set
+  have h₁ : (log⁺ ‖F ·‖) ≤ᶠ[codiscreteWithin (sphere c |r|)]
+      (fun _ ↦ log 2 + log⁺ K) + (2 : ℝ) • log⁺ ∘ g := by
     filter_upwards [h] with w hw
-    rw [hg_apply]
     have hterm : ∀ a ∈ s, 0 ≤ m a / ‖w - a‖ := fun a ha ↦ div_nonneg (hm₀ a ha) (by positivity)
-    calc ‖F w‖ ^ (2⁻¹ : ℝ)
-        ≤ (K + ∑ a ∈ s, m a / ‖w - a‖) ^ (2⁻¹ : ℝ) := by gcongr
-      _ ≤ K ^ (2⁻¹ : ℝ) + (∑ a ∈ s, m a / ‖w - a‖) ^ (2⁻¹ : ℝ) :=
-          rpow_add_le_add_rpow hK (Finset.sum_nonneg hterm) (by norm_num) (by norm_num)
-      _ ≤ K ^ (2⁻¹ : ℝ) + ∑ a ∈ s, (m a / ‖w - a‖) ^ (2⁻¹ : ℝ) := by
-          gcongr
-          exact rpow_sum_le_sum_rpow s hterm (by norm_num) (by norm_num)
-      _ ≤ K ^ (2⁻¹ : ℝ) + ∑ a ∈ s, m a * ‖w - a‖ ^ (-(2 : ℝ)⁻¹) := by
-          gcongr with a ha
-          rw [div_rpow (hm₀ a ha) (norm_nonneg _), rpow_neg (norm_nonneg _), ← div_eq_mul_inv]
-          gcongr
-          exact rpow_le_self_of_one_le (hm a ha) (by norm_num)
-  -- Step 2: `log⁺ ‖F w‖ = 2 * log⁺ (‖F w‖ ^ (1/2)) ≤ 2 * log⁺ (g w)`
-  have step2 : ∀ᶠ w in codiscreteWithin (sphere c |r|), log⁺ ‖F w‖ ≤ 2 * log⁺ (g w) := by
-    filter_upwards [step1] with w hw
-    have h₂ := posLog_le_posLog (neg_one_lt_zero.le.trans (rpow_nonneg (norm_nonneg _) _)) hw
-    rw [posLog_rpow (neg_one_lt_zero.le.trans (norm_nonneg _)) (by norm_num)] at h₂
+    have hsqrt : (∑ a ∈ s, m a / ‖w - a‖) ^ (2⁻¹ : ℝ) ≤ g w := by
+      grw [hg, rpow_sum_le_sum_rpow s hterm (by norm_num) (by norm_num)]
+      gcongr with a ha
+      rw [div_rpow (hm₀ a ha) (norm_nonneg _), rpow_neg (norm_nonneg _), ← div_eq_mul_inv]
+      gcongr
+      exact rpow_le_self_of_one_le (hm a ha) (by norm_num)
+    have hlog := posLog_le_posLog (by linarith [rpow_nonneg (Finset.sum_nonneg hterm) 2⁻¹]) hsqrt
+    rw [posLog_rpow (by linarith [Finset.sum_nonneg hterm]) (by norm_num)] at hlog
+    grw [posLog_le_posLog (by linarith [norm_nonneg (F w)]) hw, posLog_add]
+    simp only [Pi.add_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul]
     linarith
-  -- Integrability of the bound function and of `log⁺ ∘ g`
-  have int_terms : ∀ a ∈ s, CircleIntegrable (m a • (‖· - a‖ ^ (-(2 : ℝ)⁻¹))) c r :=
-    fun a _ ↦ (circleIntegrable_norm_sub_const_rpow (by norm_num)).const_smul
-  have int_g : CircleIntegrable g c r := by
-    rw [hg_def]
-    fun_prop (disch := norm_num)
-  -- Step 3: integrate the pointwise bound
-  have step3 : circleAverage (log⁺ ‖F ·‖) c r ≤ 2 * circleAverage (log⁺ ∘ g) c r := by
-    calc circleAverage (log⁺ ‖F ·‖) c r
-        ≤ circleAverage ((2 : ℝ) • log⁺ ∘ g) c r :=
-          circleAverage_mono_codiscreteWithin hF (by fun_prop) step2 hr
-      _ = 2 * circleAverage (log⁺ ∘ g) c r := by rw [circleAverage_smul, smul_eq_mul]
-  -- Step 4: the circle average of `g`, using the uniform bound for the singular terms
-  have step4 : circleAverage g c r
-      ≤ K ^ (2⁻¹ : ℝ) + 2 * (∑ a ∈ s, m a) * |r| ^ (-(2 : ℝ)⁻¹) := by
-    rw [hg_def, circleAverage_add (circleIntegrable_const _ _ _) (CircleIntegrable.sum _ int_terms),
-      circleAverage_const, circleAverage_sum int_terms]
-    gcongr
-    calc ∑ a ∈ s, circleAverage (m a • (‖· - a‖ ^ (-(2 : ℝ)⁻¹))) c r
-        = ∑ a ∈ s, m a * circleAverage (‖· - a‖ ^ (-(2 : ℝ)⁻¹)) c r := by
-          simp only [circleAverage_smul, smul_eq_mul]
-      _ ≤ ∑ a ∈ s, m a * (2 * |r| ^ (-(2 : ℝ)⁻¹)) := by
-          gcongr with a ha
-          · exact hm₀ a ha
-          · grw [circleAverage_norm_sub_const_rpow_le hr (by norm_num) (by norm_num)]
-            exact le_of_eq (by ring)
-      _ = 2 * (∑ a ∈ s, m a) * |r| ^ (-(2 : ℝ)⁻¹) := by rw [← Finset.sum_mul]; ring
-  -- Step 5: Jensen's inequality, and expansion of `log⁺` of the resulting bound
-  have hC1 : circleAverage (log⁺ ∘ g) c r ≤ log⁺ (circleAverage g c r) + log 2 :=
-    circleAverage_posLog_le_posLog_circleAverage (fun z _ ↦ hg₀ z) int_g
-  have hmono : log⁺ (circleAverage g c r)
-      ≤ log⁺ (K ^ (2⁻¹ : ℝ) + 2 * (∑ a ∈ s, m a) * |r| ^ (-(2 : ℝ)⁻¹)) :=
-    posLog_le_posLog (neg_one_lt_zero.le.trans (circleAverage_nonneg_of_nonneg fun z _ ↦ hg₀ z))
-      step4
-  have e₃ : log⁺ (2 * (∑ a ∈ s, m a) * |r| ^ (-(2 : ℝ)⁻¹))
-      ≤ log 2 + log⁺ (∑ a ∈ s, m a) + 2⁻¹ * log⁺ |r|⁻¹ := by
-    have h₂ : log⁺ (2 * ∑ a ∈ s, m a) ≤ log 2 + log⁺ (∑ a ∈ s, m a) :=
-      mod_cast posLog_nat_mul (n := 2)
-    calc log⁺ (2 * (∑ a ∈ s, m a) * |r| ^ (-(2 : ℝ)⁻¹))
-        ≤ log⁺ (2 * ∑ a ∈ s, m a) + log⁺ (|r| ^ (-(2 : ℝ)⁻¹)) := posLog_mul
-      _ ≤ log 2 + log⁺ (∑ a ∈ s, m a) + 2⁻¹ * log⁺ |r|⁻¹ := by
-          rw [rpow_neg (abs_nonneg r), ← inv_rpow (abs_nonneg r),
-            posLog_rpow (neg_one_lt_zero.le.trans (inv_nonneg.2 (abs_nonneg r))) (by norm_num)]
-          linarith
-  have e₄ : log⁺ (K ^ (2⁻¹ : ℝ) + 2 * (∑ a ∈ s, m a) * |r| ^ (-(2 : ℝ)⁻¹))
-      ≤ log 2 + log⁺ (K ^ (2⁻¹ : ℝ)) + log⁺ (2 * (∑ a ∈ s, m a) * |r| ^ (-(2 : ℝ)⁻¹)) :=
-    posLog_add
-  rw [posLog_rpow (neg_one_lt_zero.le.trans hK) (by norm_num)] at e₄
-  linarith
+  -- The circle average of `g`, using the uniform bound for the singular terms
+  have h₂ : circleAverage g c r ≤ 2 * (∑ a ∈ s, m a) * |r|⁻¹ ^ (2⁻¹ : ℝ) := by
+    rw [circleAverage_sum fun a _ ↦ by fun_prop (disch := norm_num), Finset.mul_sum,
+      Finset.sum_mul]
+    gcongr with a ha
+    grw [circleAverage_smul, smul_eq_mul, circleAverage_norm_sub_const_rpow_le hr (by norm_num)
+      (by norm_num), inv_rpow (abs_nonneg r), rpow_neg (abs_nonneg r)]
+    · exact le_of_eq (by ring)
+    · exact hm₀ a ha
+  have h₃ : log⁺ (2 * ∑ a ∈ s, m a) ≤ log 2 + log⁺ (∑ a ∈ s, m a) :=
+    mod_cast posLog_nat_mul (n := 2)
+  -- Integrate the pointwise bound, apply Jensen's inequality, and expand `log⁺` of the result
+  grw [circleAverage_mono_codiscreteWithin hF (by fun_prop) h₁ hr,
+    circleAverage_add (by fun_prop) (by fun_prop), circleAverage_const, circleAverage_smul,
+    circleAverage_posLog_le_posLog_circleAverage (fun z _ ↦ hg₀ z) int_g,
+    posLog_le_posLog (neg_one_lt_zero.le.trans (circleAverage_nonneg_of_nonneg fun z _ ↦ hg₀ z)) h₂,
+    posLog_mul, h₃, posLog_rpow (by linarith [inv_nonneg.2 (abs_nonneg r)]) (by norm_num)]
+  exact le_of_eq (by simp only [smul_eq_mul]; ring)
