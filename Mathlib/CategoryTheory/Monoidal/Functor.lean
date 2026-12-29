@@ -1473,4 +1473,3 @@ end Equivalence
 
 end CategoryTheory
 
-set_option linter.style.longFile 1600
