@@ -34,11 +34,11 @@ This abuses the defeq between the tangent bundle to `H` and the bundle with cons
 theorem tangentMap_chart {p q : TangentBundle I M} (h : q.proj ∈ (chartAt H p.proj).source) :
     tangentMap% (chartAt H p.proj) q =
       (TotalSpace.toProd _ _).symm
-        ((chartAt (ModelProd H E) p : TangentBundle I M → ModelProd H E) q) := by
+        ((chartAt (H × E) p : TangentBundle I M → H × E) q) := by
   dsimp [tangentMap]
   rw [MDifferentiableAt.mfderiv]
   · rfl
-  · exact mdifferentiableAt_atlas (chart_mem_atlas _ _) h
+  · exact mdifferentiableAt_chart h
 
 /-- The derivative of the inverse of the chart at a base point is the inverse of the chart of the
 tangent bundle, composed with the identification between the tangent bundle of the model space and
@@ -47,18 +47,17 @@ This abuses the defeq between the tangent bundle to `H` and the bundle with cons
 theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
     (h : q.proj ∈ (chartAt H p.proj).target) :
     tangentMap% (chartAt H p.proj).symm q =
-      (chartAt (ModelProd H E) p).symm (TotalSpace.toProd H E q) := by
+      (chartAt (H × E) p).symm (TotalSpace.toProd H E q) := by
   dsimp only [tangentMap]
-  rw [MDifferentiableAt.mfderiv_abuse (mdifferentiableAt_atlas_symm (chart_mem_atlas _ _) h)]
+  rw [MDifferentiableAt.mfderiv_abuse (mdifferentiableAt_chart_symm h)]
   simp only [TangentBundle.chartAt, tangentBundleCore,
     mfld_simps]
-  -- `simp` fails to apply `PartialEquiv.prod_symm` with `ModelProd`
   congr
   exact ((chartAt H (TotalSpace.proj p)).right_inv h).symm
 
 lemma mfderiv_chartAt_eq_tangentCoordChange {x y : M} (hsrc : x ∈ (chartAt H y).source) :
     mfderiv% (chartAt H y) x = tangentCoordChange I x y x := by
-  have := mdifferentiableAt_atlas (I := I) (ChartedSpace.chart_mem_atlas _) hsrc
+  have := mdifferentiableAt_chart (I := I) hsrc
   simp [mfderiv, ite_eq_left this, Function.comp_assoc]
   rfl
 
@@ -113,7 +112,7 @@ variable (I) in
 /-- The canonical identification between the tangent bundle to the model space and the product,
 as a diffeomorphism. -/
 def tangentBundleModelSpaceDiffeomorph (n : ℕ∞) :
-    TangentBundle I H ≃ₘ^n⟮I.tangent, I.prod 𝓘(𝕜, E)⟯ ModelProd H E where
+    TangentBundle I H ≃ₘ^n⟮I.tangent, I.prod 𝓘(𝕜, E)⟯ H × E where
   __ := TotalSpace.toProd H E
   contMDiff_toFun := contMDiff_tangentBundleModelSpaceHomeomorph
   contMDiff_invFun := contMDiff_tangentBundleModelSpaceHomeomorph_symm

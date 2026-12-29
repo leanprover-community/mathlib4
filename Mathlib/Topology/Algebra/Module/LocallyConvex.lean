@@ -214,12 +214,14 @@ instance [TopologicalSpace E] [LocallyConvexSpace 𝕜 E] {S : Submodule 𝕜 E}
 
 instance Pi.locallyConvexSpace {ι : Type*} {X : ι → Type*} [∀ i, AddCommMonoid (X i)]
     [∀ i, TopologicalSpace (X i)] [∀ i, Module 𝕜 (X i)] [∀ i, LocallyConvexSpace 𝕜 (X i)] :
-    LocallyConvexSpace 𝕜 (∀ i, X i) :=
-  .iInf fun i => .induced (LinearMap.proj i)
+    LocallyConvexSpace 𝕜 (∀ i, X i) := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact .iInf fun i => .induced (LinearMap.proj i)
 
 instance Prod.locallyConvexSpace [TopologicalSpace E] [TopologicalSpace F] [LocallyConvexSpace 𝕜 E]
-    [LocallyConvexSpace 𝕜 F] : LocallyConvexSpace 𝕜 (E × F) :=
-  .inf (.induced (LinearMap.fst _ _ _)) (.induced (LinearMap.snd _ _ _))
+    [LocallyConvexSpace 𝕜 F] : LocallyConvexSpace 𝕜 (E × F) := by
+  rw [instTopologicalSpaceProd_eq_inf]
+  exact .inf (.induced (LinearMap.fst _ _ _)) (.induced (LinearMap.snd _ _ _))
 
 end LatticeOps
 

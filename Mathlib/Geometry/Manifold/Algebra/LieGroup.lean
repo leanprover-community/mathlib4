@@ -42,11 +42,8 @@ that Lie groups here are not necessarily finite dimensional.
 
 A priori, a Lie group here is a manifold with corners.
 
-The definition of Lie group cannot require `I : ModelWithCorners 𝕜 E E` with the same space as the
-model space and as the model vector space, as one might hope, because in the product situation,
-the model space is `ModelProd E E'` and the model vector space is `E × E'`, which are not the same,
-so the definition does not apply. Hence the definition should be more general, allowing
-`I : ModelWithCorners 𝕜 E H`.
+The definition of Lie group doesn't require the model with corners to be `𝓘(𝕜, E)`. It allows any
+`I : ModelWithCorners 𝕜 E H`, e.g., the product `I.prod I'` for a product of Lie groups.
 -/
 
 public section

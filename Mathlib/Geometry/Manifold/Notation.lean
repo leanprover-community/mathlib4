@@ -51,10 +51,9 @@ structure, hence hopefully fast enough to always run.
 Inferring models with corners supports all current `ModelWithCorners` instances in mathlib.
 This will need to be updated as new instances are added.
 
-For products of manifolds, we explicitly track if the resulting space is a product of normed spaces:
-that case is ambiguous, and the elaborators would need to make a choice between e.g. the
-trivial model with corners on a product `E × F` and the product of the trivial models on `E` and
-`F`). If we encounter such an ambiguity, we warn about it and do not infer a model with corners.
+On a product of two normed spaces `E × F`, we use the trivial model with corners `𝓘(𝕜, E × F)`, not
+the product of the trivial models on `E` and `F`. These two models agree by definition, see
+`modelWithCornersSelf_prod`.
 
 ## `T%`
 
@@ -79,10 +78,6 @@ These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
 ## TODO
 
-* try an opinionated strategy on products of normed spaces:
-  is one guess correct more often than the other?
-* alternatively, can the elaborator generate two `Try this` suggestions, corresponding to the
-  possible options?
 * not all those elaborators have corresponding delaborators yet, this should be fixed
 * add elaborators for more notation
 * make the model finding extensible, by converting it to an environment extension
@@ -817,11 +812,14 @@ where
         | throwError "Found no model with corners on first factor `{E}`"
       let some { model := srcF, normedSpaceInfo? := normedSpaceF } ← go F
         | throwError "Found no model with corners on second factor `{F}`"
-      -- If both E and F are normed spaces, we have ambiguity: warn and exit.
-      if normedSpaceE.isSome && normedSpaceF.isSome then
-        throwError "`{e}` is a product of normed spaces, so there are two potential models with \
-        corners\nFor now, please specify the model by hand."
-      -- Otherwise, we are not a normed space, and normally form the product model.
+      -- If both `E` and `F` are normed spaces, use the trivial model on `E × F`.
+      -- It agrees by definition with the product of the trivial models.
+      if let (some { baseField := K, .. }, some _) := (normedSpaceE, normedSpaceF) then
+        return some {
+          model := ← mkAppOptM ``modelWithCornersSelf #[K, none, e, none, none]
+          normedSpaceInfo? := some { normedSpace := e, baseField := K }
+        }
+      -- Otherwise, form the product model.
       return some { model := ← mkAppM ``ModelWithCorners.prod #[srcE, srcF] }
     | Sum E F =>
       trace[Elab.DiffGeo.MDiff] "Expression `{e}` is a direct sum of `{E}` and `{F}`\n\

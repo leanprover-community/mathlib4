@@ -95,18 +95,11 @@ section Projections
 
 theorem contMDiffWithinAt_fst {s : Set (M × N)} {p : M × N} :
     ContMDiffWithinAt (I.prod J) I n Prod.fst s p := by
-  /- porting note: `simp` fails to apply lemmas to `ModelProd`. Was
   rw [contMDiffWithinAt_iff']
-  refine' ⟨continuousWithinAt_fst, _⟩
-  refine' contDiffWithinAt_fst.congr (fun y hy => _) _
+  refine ⟨continuousWithinAt_fst, contDiffWithinAt_fst.congr (fun y hy => ?_) ?_⟩
   · simp only [mfld_simps] at hy
     simp only [hy, mfld_simps]
   · simp only [mfld_simps]
-  -/
-  rw [contMDiffWithinAt_iff']
-  refine ⟨continuousWithinAt_fst, contDiffWithinAt_fst.congr (fun y hy => ?_) ?_⟩
-  · exact (extChartAt I p.1).right_inv ⟨hy.1.1.1, hy.1.2.1⟩
-  · exact (extChartAt I p.1).right_inv <| (extChartAt I p.1).map_source (mem_extChartAt_source _)
 
 theorem ContMDiffWithinAt.fst {f : N → M × M'} {s : Set N} {x : N}
     (hf : ContMDiffWithinAt J (I.prod I') n f s x) :
@@ -131,18 +124,11 @@ theorem ContMDiff.fst {f : N → M × M'} (hf : ContMDiff J (I.prod I') n f) :
 
 theorem contMDiffWithinAt_snd {s : Set (M × N)} {p : M × N} :
     ContMDiffWithinAt (I.prod J) J n Prod.snd s p := by
-  /- porting note: `simp` fails to apply lemmas to `ModelProd`. Was
   rw [contMDiffWithinAt_iff']
-  refine' ⟨continuousWithinAt_snd, _⟩
-  refine' contDiffWithinAt_snd.congr (fun y hy => _) _
+  refine ⟨continuousWithinAt_snd, contDiffWithinAt_snd.congr (fun y hy => ?_) ?_⟩
   · simp only [mfld_simps] at hy
     simp only [hy, mfld_simps]
   · simp only [mfld_simps]
-  -/
-  rw [contMDiffWithinAt_iff']
-  refine ⟨continuousWithinAt_snd, contDiffWithinAt_snd.congr (fun y hy => ?_) ?_⟩
-  · exact (extChartAt J p.2).right_inv ⟨hy.1.1.2, hy.1.2.2⟩
-  · exact (extChartAt J p.2).right_inv <| (extChartAt J p.2).map_source (mem_extChartAt_source _)
 
 theorem ContMDiffWithinAt.snd {f : N → M × M'} {s : Set N} {x : N}
     (hf : ContMDiffWithinAt J (I.prod I') n f s x) :
@@ -176,7 +162,7 @@ theorem contMDiffWithinAt_prod_module_iff (f : M → F₁ × F₂) :
     ContMDiffWithinAt I 𝓘(𝕜, F₁ × F₂) n f s x ↔
       ContMDiffWithinAt I 𝓘(𝕜, F₁) n (Prod.fst ∘ f) s x ∧
       ContMDiffWithinAt I 𝓘(𝕜, F₂) n (Prod.snd ∘ f) s x := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact contMDiffWithinAt_prod_iff f
 
 theorem contMDiffAt_prod_iff (f : M → M' × N') :
@@ -187,7 +173,7 @@ theorem contMDiffAt_prod_iff (f : M → M' × N') :
 theorem contMDiffAt_prod_module_iff (f : M → F₁ × F₂) :
     ContMDiffAt I 𝓘(𝕜, F₁ × F₂) n f x ↔
       ContMDiffAt I 𝓘(𝕜, F₁) n (Prod.fst ∘ f) x ∧ ContMDiffAt I 𝓘(𝕜, F₂) n (Prod.snd ∘ f) x := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact contMDiffAt_prod_iff f
 
 theorem contMDiffOn_prod_iff (f : M → M' × N') :
@@ -200,7 +186,7 @@ theorem contMDiffOn_prod_iff (f : M → M' × N') :
 theorem contMDiffOn_prod_module_iff (f : M → F₁ × F₂) :
     ContMDiffOn I 𝓘(𝕜, F₁ × F₂) n f s ↔
       ContMDiffOn I 𝓘(𝕜, F₁) n (Prod.fst ∘ f) s ∧ ContMDiffOn I 𝓘(𝕜, F₂) n (Prod.snd ∘ f) s := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact contMDiffOn_prod_iff f
 
 theorem contMDiff_prod_iff (f : M → M' × N') :
@@ -211,7 +197,7 @@ theorem contMDiff_prod_iff (f : M → M' × N') :
 theorem contMDiff_prod_module_iff (f : M → F₁ × F₂) :
     ContMDiff I 𝓘(𝕜, F₁ × F₂) n f ↔
       ContMDiff I 𝓘(𝕜, F₁) n (Prod.fst ∘ f) ∧ ContMDiff I 𝓘(𝕜, F₂) n (Prod.snd ∘ f) := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact contMDiff_prod_iff f
 
 theorem contMDiff_prod_assoc :

@@ -62,7 +62,7 @@ variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E�
 
 @[simp]
 theorem chartAt_hom (y₀ y : LE₁E₂) :
-    chartAt (ModelProd HB (F₁ →L[𝕜] F₂)) y₀ y =
+    chartAt (HB × (F₁ →L[𝕜] F₂)) y₀ y =
       (chartAt HB y₀.proj y.proj,
         inCoordinates F₁ E₁ F₂ E₂ y₀.proj y.proj y₀.proj y.proj y.snd) := by
   rw [FiberBundle.chartedSpace_chartAt, trans_apply, OpenPartialHomeomorph.prod_apply,

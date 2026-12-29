@@ -70,7 +70,7 @@ instance : CoeFun (PartialHomeomorph X Y) fun _ => X → Y :=
   ⟨fun e => e.toFun'⟩
 
 /-- The inverse of a partial homeomorphism -/
-@[symm]
+@[symm, instance_reducible]
 protected def symm : PartialHomeomorph Y X where
   toPartialEquiv := e.toPartialEquiv.symm
   continuousOn_toFun := e.continuousOn_invFun

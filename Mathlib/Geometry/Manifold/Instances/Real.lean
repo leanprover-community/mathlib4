@@ -490,7 +490,6 @@ lemma IccRightChart_extend_top_mem_frontier :
 -/
 instance instIccChartedSpace (x y : ℝ) [h : Fact (x < y)] :
     ChartedSpace (EuclideanHalfSpace 1) (Icc x y) where
-  atlas := {IccLeftChart x y, IccRightChart x y}
   chartAt z := if z.val < y then IccLeftChart x y else IccRightChart x y
   mem_chart_source z := by
     by_cases h' : z.val < y
@@ -499,7 +498,6 @@ instance instIccChartedSpace (x y : ℝ) [h : Fact (x < y)] :
     · simp only [h', ite_false]
       apply lt_of_lt_of_le h.out
       simpa only [not_lt] using h'
-  chart_mem_atlas z := by by_cases h' : (z : ℝ) < y <;> simp [h']
 
 @[simp]
 lemma Icc_chartedSpaceChartAt {z : Set.Icc x y} :
@@ -559,11 +557,11 @@ instance instIsManifoldIcc (x y : ℝ) [Fact (x < y)] {n : ℕ∞ω} :
       from fun z ↦ toLp 2 fun i ↦ -z i + (y - x)) :=
     PiLp.contDiff_toLp.comp <| PiLp.contDiff_ofLp.neg.add contDiff_const
   apply isManifold_of_contDiffOn
-  intro e e' he he'
-  simp only [atlas] at he he'
+  intro z w
+  rw [Icc_chartedSpaceChartAt, Icc_chartedSpaceChartAt]
   /- We need to check that any composition of two charts gives a `C^∞` function. Each chart can be
   either the left chart or the right chart, leaving 4 possibilities that we handle successively. -/
-  rcases he with (rfl | rfl) <;> rcases he' with (rfl | rfl)
+  split_ifs
   · -- `e = left chart`, `e' = left chart`
     exact (mem_groupoid_of_pregroupoid.mpr (symm_trans_mem_contDiffGroupoid _)).1
   · -- `e = left chart`, `e' = right chart`

@@ -44,7 +44,7 @@ instance topologicalSpace [t₁ : TopologicalSpace B]
 variable [TopologicalSpace B] [TopologicalSpace F]
 
 theorem isInducing_toProd : IsInducing (TotalSpace.toProd B F) :=
-  ⟨by simp only [instTopologicalSpaceProd, induced_inf, induced_compose]; rfl⟩
+  ⟨by simp only [instTopologicalSpaceProd_eq_inf, induced_inf, induced_compose]; rfl⟩
 
 /-- Homeomorphism between the total space of the trivial bundle and the Cartesian product. -/
 @[simps!]
@@ -278,7 +278,7 @@ theorem Pullback.continuous_lift (f : B' → B) : Continuous (@Pullback.lift B F
 theorem inducing_pullbackTotalSpaceEmbedding (f : B' → B) :
     IsInducing (@pullbackTotalSpaceEmbedding B F E B' f) := by
   constructor
-  simp_rw [instTopologicalSpaceProd, induced_inf, induced_compose,
+  simp_rw [instTopologicalSpaceProd_eq_inf, induced_inf, induced_compose,
     Pullback.TotalSpace.topologicalSpace]
   rfl
 

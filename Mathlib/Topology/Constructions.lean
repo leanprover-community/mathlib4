@@ -63,7 +63,18 @@ instance instTopologicalSpaceSigma {ι : Type*} {X : ι → Type v} [t₂ : ∀ 
 
 instance Pi.topologicalSpace {ι : Type*} {Y : ι → Type v} [t₂ : (i : ι) → TopologicalSpace (Y i)] :
     TopologicalSpace ((i : ι) → Y i) :=
-  ⨅ i, induced (fun f => f i) (t₂ i)
+  (⨅ i, induced (fun f => f i) (t₂ i)).replaceUniv (univ.pi fun i ↦ (t₂ i).univSet) <| by simp
+
+theorem Pi.topologicalSpace_eq_iInf {ι : Type*} {Y : ι → Type v}
+    [t₂ : (i : ι) → TopologicalSpace (Y i)] :
+    Pi.topologicalSpace = ⨅ i, induced (fun f : (i : ι) → Y i => f i) (t₂ i) :=
+  TopologicalSpace.replaceUniv_eq ..
+
+theorem TopologicalSpace.pi_mono {ι : Type*} {Y : ι → Type v}
+    {t₁ t₂ : (i : ι) → TopologicalSpace (Y i)} (h : ∀ i, t₁ i ≤ t₂ i) :
+    Pi.topologicalSpace (t₂ := t₁) ≤ Pi.topologicalSpace (t₂ := t₂) := by
+  rw [Pi.topologicalSpace_eq_iInf (t₂ := _), Pi.topologicalSpace_eq_iInf (t₂ := _)]
+  exact iInf_mono fun i ↦ induced_mono (h i)
 
 instance ULift.topologicalSpace [t : TopologicalSpace X] : TopologicalSpace (ULift.{v, u} X) :=
   t.induced ULift.down
@@ -219,11 +230,12 @@ instance Sigma.discreteTopology {ι : Type*} {Y : ι → Type v} [∀ i, Topolog
 
 instance Prod.indiscreteTopology [TopologicalSpace X] [TopologicalSpace Y]
     [h : IndiscreteTopology X] [hY : IndiscreteTopology Y] : IndiscreteTopology (X × Y) :=
-  ⟨inf_eq_top_iff.2 <| by simp [h.eq_top, hY.eq_top]⟩
+  ⟨instTopologicalSpaceProd_eq_inf.trans <| inf_eq_top_iff.2 <| by simp [h.eq_top, hY.eq_top]⟩
 
 instance Pi.indiscreteTopology {ι : Type*} {Y : ι → Type v} [∀ i, TopologicalSpace (Y i)]
     [h : ∀ i, IndiscreteTopology (Y i)] : IndiscreteTopology ((i : ι) → Y i) :=
-  ⟨iInf_eq_top.2 fun _ => by simp only [(h _).eq_top, induced_top]⟩
+  ⟨topologicalSpace_eq_iInf.trans <| iInf_eq_top.2 fun _ => by
+    simp only [(h _).eq_top, induced_top]⟩
 
 @[simp] lemma comap_nhdsWithin_range {α β} [TopologicalSpace β] (f : α → β) (y : β) :
     comap f (𝓝[range f] y) = comap f (𝓝 y) := comap_inf_principal_range
@@ -794,6 +806,7 @@ variable {ι : Type*} {A B : ι → Type*} {κ : Type*} [TopologicalSpace X]
   [T : ∀ i, TopologicalSpace (A i)] [∀ i, TopologicalSpace (B i)] {f : X → ∀ i : ι, A i}
 
 theorem continuous_pi_iff : Continuous f ↔ ∀ i, Continuous fun a => f a i := by
+  rw [Pi.topologicalSpace_eq_iInf]
   simp only [continuous_iInf_rng, continuous_induced_rng, comp_def]
 
 @[continuity, fun_prop]
@@ -802,8 +815,9 @@ theorem continuous_pi (h : ∀ i, Continuous fun a => f a i) : Continuous f :=
 
 /-- The projection maps out of the product topology are continuous. -/
 @[continuity, fun_prop]
-theorem continuous_apply (i : ι) : Continuous fun p : ∀ i, A i => p i :=
-  continuous_iInf_dom continuous_induced_dom
+theorem continuous_apply (i : ι) : Continuous fun p : ∀ i, A i => p i := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact continuous_iInf_dom continuous_induced_dom
 
 @[continuity]
 theorem continuous_apply_apply {ρ : κ → ι → Type*} [∀ j i, TopologicalSpace (ρ j i)] (j : κ)
@@ -823,6 +837,7 @@ protected theorem Continuous.piMap
   continuous_pi fun i ↦ (hf i).comp (continuous_apply i)
 
 theorem nhds_pi {a : ∀ i, A i} : 𝓝 a = pi fun i => 𝓝 (a i) := by
+  rw [Pi.topologicalSpace_eq_iInf]
   simp only [nhds_iInf, nhds_induced, Filter.pi]
 
 protected theorem IsOpenMap.piMap {f : ∀ i, A i → B i}
@@ -884,7 +899,7 @@ theorem Pi.continuous_postcomp [TopologicalSpace Y] {g : X → Y} (hg : Continuo
 lemma Pi.induced_precomp' {ι' : Type*} (φ : ι' → ι) :
     induced (fun (f : (∀ i, A i)) (j : ι') ↦ f (φ j)) Pi.topologicalSpace =
     ⨅ i', induced (eval (φ i')) (T (φ i')) := by
-  simp [Pi.topologicalSpace, induced_iInf, induced_compose, comp_def]
+  simp [Pi.topologicalSpace_eq_iInf, induced_iInf, induced_compose, comp_def]
 
 lemma Pi.induced_precomp [TopologicalSpace Y] {ι' : Type*} (φ : ι' → ι) :
     induced (· ∘ φ) Pi.topologicalSpace =
@@ -1195,6 +1210,7 @@ theorem pi_generateFrom_eq {A : ι → Type*} {g : ∀ a, Set (Set (A a))} :
     let := fun a => generateFrom (g a)
     exact isOpen_set_pi i.finite_toSet (fun a ha => GenerateOpen.basic _ (hi a ha))
   · classical
+    rw [Pi.topologicalSpace_eq_iInf (t₂ := _)]
     refine le_iInf fun i => coinduced_le_iff_le_induced.1 <| le_generateFrom fun s hs => ?_
     refine GenerateOpen.basic _ ⟨update (fun i => univ) i s, {i}, ?_⟩
     simp [hs]
@@ -1228,7 +1244,7 @@ theorem pi_generateFrom_eq_finite {X : ι → Type*} {g : ∀ a, Set (Set (X a))
 
 theorem induced_to_pi {X : Type*} (f : X → ∀ i, A i) :
     induced f Pi.topologicalSpace = ⨅ i, induced (f · i) inferInstance := by
-  simp_rw [Pi.topologicalSpace, induced_iInf, induced_compose, Function.comp_def]
+  simp_rw [Pi.topologicalSpace_eq_iInf, induced_iInf, induced_compose, Function.comp_def]
 
 /-- Suppose `A i` is a family of topological spaces indexed by `i : ι`, and `X` is a type
 endowed with a family of maps `f i : X → A i` for every `i : ι`, hence inducing a

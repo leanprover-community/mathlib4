@@ -57,8 +57,7 @@ variable {f : TotalSpace F V → N} {x : TotalSpace F V} in #check mfderiv (I.pr
 variable {V' : E → Type*} [TopologicalSpace (TotalSpace F V')] [∀ x : E, TopologicalSpace (V' x)]
   [FiberBundle F V'] {f : N → TotalSpace F V'} {x : N} in #check mfderiv% f x
 
--- We don't do so for a fiber bundle over a product of normed spaces: there are several possible
--- choices for its base' model with corners.
+-- We don't do so for a fiber bundle over a product of normed spaces: this isn't supported yet.
 /--
 error: Could not find a model with corners for `TotalSpace F V'`.
 

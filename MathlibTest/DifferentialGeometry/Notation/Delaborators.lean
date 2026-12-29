@@ -291,48 +291,17 @@ variable {g : E × E → M} in
 #guard_msgs in
 #check MDifferentiable ((𝓘(ℝ, E)).prod (𝓘(ℝ, E))) I g
 
--- Note: information about the model with corners is omitted even in ambiguous situations.
+-- Note: the notation does not show which of these two expressions for the model is used.
 variable {g : E × E → E × E}
 /-- info: MDiff g : Prop -/
 #guard_msgs in
 #check MDifferentiable 𝓘(ℝ, E × E) ((𝓘(ℝ, E)).prod (𝓘(ℝ, E))) g
 
--- This can yield rather confusing errors
-/--
-error: Tactic `apply` failed: could not unify the conclusion of `@mdifferentiable_id`
-  MDiff id
-with the goal
-  MDiff id
-
-Note: The full type of `@mdifferentiable_id` is
-  ∀ {𝕜 : Type _} [inst : NontriviallyNormedField 𝕜] {E : Type _} [inst_1 : NormedAddCommGroup E]
-    [inst_2 : NormedSpace 𝕜 E] {H : Type _} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type _}
-    [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M], MDiff id
-
-E : Type u_1
-inst✝⁵ : NormedAddCommGroup E
-inst✝⁴ : NormedSpace ℝ E
-H : Type u_2
-inst✝³ : TopologicalSpace H
-I : ModelWithCorners ℝ E H
-M : Type u_3
-inst✝² : TopologicalSpace M
-inst✝¹ : ChartedSpace H M
-inst✝ : IsManifold I ∞ M
-f : M → M
-x : M
-s : Set M
-f' : TangentSpace I x →L[ℝ] TangentSpace I (f x)
-v : (x : M) → TangentSpace I x
-n : ℕ
-g✝ g : E × E → E × E
-⊢ MDiff id
--/
-#guard_msgs in
-example {g : E × E → E × E} : MDifferentiable 𝓘(ℝ, E × E) ((𝓘(ℝ, E)).prod (𝓘(ℝ, E))) (@id (E × E)) := by
+-- The charts and the maps agree by definition, so unification can see through the difference.
+example : MDifferentiable 𝓘(ℝ, E × E) ((𝓘(ℝ, E)).prod (𝓘(ℝ, E))) (@id (E × E)) := by
   apply mdifferentiable_id
 
--- However, hovering over the goal in the infoview shows the different models used,
+-- Hovering over the goal in the infoview shows the different models used,
 -- so the information is still there (just not presented by default).
 
 -- Disabling the use of notation also displays that two different models with corners are used.

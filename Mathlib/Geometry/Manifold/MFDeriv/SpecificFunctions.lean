@@ -408,7 +408,7 @@ variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
 theorem mdifferentiableWithinAt_prod_module_iff (f : M → F₁ × F₂) :
     MDifferentiableWithinAt I 𝓘(𝕜, F₁ × F₂) f s x ↔
       MDiffAt[s] (Prod.fst ∘ f) x ∧ MDiffAt[s] (Prod.snd ∘ f) x := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact mdifferentiableWithinAt_prod_iff f
 
 theorem mdifferentiableAt_prod_iff (f : M → M' × N') :
@@ -418,7 +418,7 @@ theorem mdifferentiableAt_prod_iff (f : M → M' × N') :
 theorem mdifferentiableAt_prod_module_iff (f : M → F₁ × F₂) :
     MDifferentiableAt I 𝓘(𝕜, F₁ × F₂) f x ↔
       MDiffAt (Prod.fst ∘ f) x ∧ MDiffAt (Prod.snd ∘ f) x := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact mdifferentiableAt_prod_iff f
 
 theorem mdifferentiableOn_prod_iff (f : M → M' × N') :
@@ -429,7 +429,7 @@ theorem mdifferentiableOn_prod_iff (f : M → M' × N') :
 
 theorem mdifferentiableOn_prod_module_iff (f : M → F₁ × F₂) :
     MDifferentiableOn I 𝓘(𝕜, F₁ × F₂) f s ↔ MDiff[s] (Prod.fst ∘ f) ∧ MDiff[s] (Prod.snd ∘ f) := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact mdifferentiableOn_prod_iff f
 
 theorem mdifferentiable_prod_iff (f : M → M' × N') :
@@ -438,7 +438,7 @@ theorem mdifferentiable_prod_iff (f : M → M' × N') :
 
 theorem mdifferentiable_prod_module_iff (f : M → F₁ × F₂) :
     MDifferentiable I 𝓘(𝕜, F₁ × F₂) f ↔ MDiff (Prod.fst ∘ f) ∧ MDiff (Prod.snd ∘ f) := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+  rw [modelWithCornersSelf_prod]
   exact mdifferentiable_prod_iff f
 
 end prod_module
@@ -490,7 +490,6 @@ lemma HasMFDerivWithinAt.prodMap {s : Set <| M × M'} {p : M × M'} {f : M → N
       ((extChartAt I p.1).symm ⁻¹' (Prod.fst '' s) ∩ range I) ×ˢ
         ((extChartAt I' p.2).symm ⁻¹' (Prod.snd '' s) ∩ range I') := by
     simp only [mfld_simps]
-    rw [range_prodMap, I.toPartialEquiv.prod_symm, (chartAt H p.1).toPartialEquiv.prod_symm]
     intro p₀ ⟨hp₀, ⟨hp₁₁, hp₁₂⟩⟩
     exact ⟨⟨by simp_all; grind, by assumption⟩, ⟨by simp_all; grind, by assumption⟩⟩
   rw [writtenInExtChartAt_prod]

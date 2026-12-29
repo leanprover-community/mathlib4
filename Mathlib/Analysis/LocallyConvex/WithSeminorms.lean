@@ -1290,18 +1290,21 @@ theorem withSeminorms_pi {κ : ι → Type*} {E : ι → Type*}
     [∀ i, AddCommGroup (E i)] [∀ i, Module 𝕜 (E i)] [∀ i, TopologicalSpace (E i)]
     {p : (i : ι) → SeminormFamily 𝕜 (E i) (κ i)}
     (hp : ∀ i, WithSeminorms (p i)) :
-    WithSeminorms (SeminormFamily.sigma (fun i ↦ (p i).comp (LinearMap.proj i))) :=
-  withSeminorms_iInf fun i ↦ (LinearMap.proj i).withSeminorms_induced (hp i)
+    WithSeminorms (SeminormFamily.sigma (fun i ↦ (p i).comp (LinearMap.proj i))) := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact withSeminorms_iInf fun i ↦ (LinearMap.proj i).withSeminorms_induced (hp i)
 
 instance {E : ι → Type*} [∀ i, AddCommGroup (E i)] [∀ i, Module 𝕜 (E i)]
     [∀ i, TopologicalSpace (E i)] [∀ i, PolynormableSpace 𝕜 (E i)] :
-    PolynormableSpace 𝕜 (Π i, E i) :=
-  .iInf fun i ↦ .induced (LinearMap.proj (R := 𝕜) (φ := E) i)
+    PolynormableSpace 𝕜 (Π i, E i) := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact .iInf fun i ↦ .induced (LinearMap.proj (R := 𝕜) (φ := E) i)
 
 instance {E₁ E₂ : Type*} [AddCommGroup E₁] [AddCommGroup E₂] [Module 𝕜 E₁] [Module 𝕜 E₂]
     [TopologicalSpace E₁] [TopologicalSpace E₂] [PolynormableSpace 𝕜 E₁] [PolynormableSpace 𝕜 E₂] :
-    PolynormableSpace 𝕜 (E₁ × E₂) :=
-  .inf (.induced <| LinearMap.fst 𝕜 E₁ E₂) (.induced <| LinearMap.snd 𝕜 E₁ E₂)
+    PolynormableSpace 𝕜 (E₁ × E₂) := by
+  rw [instTopologicalSpaceProd_eq_inf]
+  exact .inf (.induced <| LinearMap.fst 𝕜 E₁ E₂) (.induced <| LinearMap.snd 𝕜 E₁ E₂)
 
 end TopologicalConstructions
 

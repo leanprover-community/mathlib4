@@ -153,10 +153,9 @@ private lemma UniqueMDiffWithinAt.bundle_preimage_aux {p : TotalSpace F Z}
   simp only [FiberBundle.chartedSpace_chartAt, OpenPartialHomeomorph.coe_trans_symm, mem_inter_iff,
     mem_preimage, Function.comp_apply, mem_range]
   constructor
-  · rw [PartialEquiv.prod_symm, PartialEquiv.refl_symm, PartialEquiv.prod_coe,
-      ModelWithCorners.toPartialEquiv_coe_symm, PartialEquiv.refl_coe,
-      OpenPartialHomeomorph.prod_symm, OpenPartialHomeomorph.refl_symm,
-      OpenPartialHomeomorph.prod_apply, OpenPartialHomeomorph.refl_apply]
+  · rw [PartialEquiv.prod_symm, PartialEquiv.prod_coe, OpenPartialHomeomorph.prod_symm,
+      OpenPartialHomeomorph.refl_symm, OpenPartialHomeomorph.prod_apply,
+      OpenPartialHomeomorph.refl_apply]
     convert hz.1
     apply Trivialization.proj_symm_apply'
     exact h's hz.1

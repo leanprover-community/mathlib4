@@ -279,12 +279,14 @@ theorem RegularSpace.inf {X} {t₁ t₂ : TopologicalSpace X} (h₁ : @RegularSp
 instance {p : X → Prop} : RegularSpace (Subtype p) :=
   IsEmbedding.subtypeVal.isInducing.regularSpace
 
-instance [TopologicalSpace Y] [RegularSpace Y] : RegularSpace (X × Y) :=
-  (regularSpace_induced (@Prod.fst X Y)).inf (regularSpace_induced (@Prod.snd X Y))
+instance [TopologicalSpace Y] [RegularSpace Y] : RegularSpace (X × Y) := by
+  rw [instTopologicalSpaceProd_eq_inf]
+  exact (regularSpace_induced (@Prod.fst X Y)).inf (regularSpace_induced (@Prod.snd X Y))
 
 instance {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, RegularSpace (X i)] :
-    RegularSpace (∀ i, X i) :=
-  regularSpace_iInf fun _ => regularSpace_induced _
+    RegularSpace (∀ i, X i) := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact regularSpace_iInf fun _ => regularSpace_induced _
 
 /-- In a regular space, if a compact set and a closed set are disjoint, then they have disjoint
 neighborhoods. -/

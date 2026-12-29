@@ -875,7 +875,11 @@ open UniformSpace
 /-! a similar product space is possible on the function space (uniformity of pointwise convergence),
   but we want to have the uniformity of uniform convergence on function spaces -/
 instance instUniformSpaceProd [u₁ : UniformSpace X] [u₂ : UniformSpace Y] : UniformSpace (X × Y) :=
-  u₁.comap Prod.fst ⊓ u₂.comap Prod.snd
+  (u₁.comap Prod.fst ⊓ u₂.comap Prod.snd).replaceTopology instTopologicalSpaceProd_eq_inf
+
+theorem instUniformSpaceProd_eq_inf [u₁ : UniformSpace X] [u₂ : UniformSpace Y] :
+    (instUniformSpaceProd : UniformSpace (X × Y)) = u₁.comap Prod.fst ⊓ u₂.comap Prod.snd :=
+  UniformSpace.replaceTopology_eq _ instTopologicalSpaceProd_eq_inf
 
 -- check the above produces no diamond for `simp` and typeclass search
 example [UniformSpace X] [UniformSpace Y] :

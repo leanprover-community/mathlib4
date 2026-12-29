@@ -208,7 +208,9 @@ attribute [simp, mfld_simps] ModelWithCorners.source_eq
 /-- A vector space is a model with corners, denoted as `𝓘(𝕜, E)` within the `Manifold` namespace. -/
 def modelWithCornersSelf (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*)
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] : ModelWithCorners 𝕜 E E :=
-  ModelWithCorners.ofTargetUniv 𝕜 (PartialEquiv.refl E) rfl rfl continuous_id continuous_id
+  ModelWithCorners.ofTargetUniv 𝕜 (OpenPartialHomeomorph.refl E).toPartialEquiv
+    (OpenPartialHomeomorph.refl_source E) (OpenPartialHomeomorph.refl_target E)
+    continuous_id continuous_id
 
 @[inherit_doc] scoped[Manifold] notation "𝓘(" 𝕜 ", " E ")" => modelWithCornersSelf 𝕜 E
 
@@ -470,7 +472,7 @@ variable (𝕜 E)
 /-- In the trivial model with corners, the associated `PartialEquiv` is the identity. -/
 @[simp, mfld_simps]
 theorem modelWithCornersSelf_partialEquiv : 𝓘(𝕜, E).toPartialEquiv = PartialEquiv.refl E :=
-  rfl
+  OpenPartialHomeomorph.refl_partialEquiv
 
 @[simp, mfld_simps]
 theorem modelWithCornersSelf_coe : (𝓘(𝕜, E) : E → E) = id :=
@@ -487,23 +489,21 @@ end
 section ModelWithCornersProd
 
 /-- Given two model_with_corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
-corners `I.prod I'` on `(E × E', ModelProd H H')`. This appears in particular for the manifold
+corners `I.prod I'` on `(E × E', H × H')`. This appears in particular for the manifold
 structure on the tangent bundle to a manifold modelled on `(E, H)`: it will be modelled on
-`(E × E, H × E)`. See {library_note}`Manifold type tags` for explanation about `ModelProd H H'`
-vs `H × H'`. -/
+`(E × E, H × E)`. -/
 @[simps -isSimp]
 def ModelWithCorners.prod {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type w} [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) {E' : Type v'} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type w'} [TopologicalSpace H'] (I' : ModelWithCorners 𝕜 E' H') :
-    ModelWithCorners 𝕜 (E × E') (ModelProd H H') :=
+    ModelWithCorners 𝕜 (E × E') (H × H') :=
   { I.toPartialEquiv.prod I'.toPartialEquiv with
     toFun := fun x => (I x.1, I' x.2)
     invFun := fun x => (I.symm x.1, I'.symm x.2)
-    source := { x | x.1 ∈ I.source ∧ x.2 ∈ I'.source }
     source_eq := by simp [mfld_simps]
     convex_range' := by
-      have : range (fun (x : ModelProd H H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
+      have : range (fun (x : H × H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
       rw [this, Set.range_prodMap]
       split_ifs with h
       · let := h.rclike
@@ -511,18 +511,17 @@ def ModelWithCorners.prod {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Ty
         exact I.convex_range.prod I'.convex_range
       · simp [range_eq_univ_of_not_isRCLikeNormedField, h]
     nonempty_interior' := by
-      have : range (fun (x : ModelProd H H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
+      have : range (fun (x : H × H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
       simp [this, interior_prod_eq, nonempty_interior]
     continuous_toFun := I.continuous_toFun.prodMap I'.continuous_toFun
     continuous_invFun := I.continuous_invFun.prodMap I'.continuous_invFun }
 
 /-- Given a finite family of `ModelWithCorners` `I i` on `(E i, H i)`, we define the model with
-corners `pi I` on `(Π i, E i, ModelPi H)`. See {library_note}`Manifold type tags` for explanation
-about `ModelPi H`. -/
+corners `pi I` on `(Π i, E i, Π i, H i)`. -/
 def ModelWithCorners.pi {𝕜 : Type u} [NontriviallyNormedField 𝕜] {ι : Type v} [Fintype ι]
     {E : ι → Type w} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)] {H : ι → Type u'}
     [∀ i, TopologicalSpace (H i)] (I : ∀ i, ModelWithCorners 𝕜 (E i) (H i)) :
-    ModelWithCorners 𝕜 (∀ i, E i) (ModelPi H) where
+    ModelWithCorners 𝕜 (∀ i, E i) (∀ i, H i) where
   toPartialEquiv := PartialEquiv.pi fun i => (I i).toPartialEquiv
   source_eq := by simp [mfld_simps]
   convex_range' := by
@@ -542,7 +541,7 @@ def ModelWithCorners.pi {𝕜 : Type u} [NontriviallyNormedField 𝕜] {ι : Typ
 as the model to tangent bundles. -/
 abbrev ModelWithCorners.tangent {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type w} [TopologicalSpace H]
-    (I : ModelWithCorners 𝕜 E H) : ModelWithCorners 𝕜 (E × E) (ModelProd H E) :=
+    (I : ModelWithCorners 𝕜 E H) : ModelWithCorners 𝕜 (E × E) (H × E) :=
   I.prod 𝓘(𝕜, E)
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
@@ -568,10 +567,15 @@ theorem modelWithCorners_prod_coe_symm (I : ModelWithCorners 𝕜 E H)
     ((I.prod I').symm : _ × _ → _ × _) = Prod.map I.symm I'.symm :=
   rfl
 
-/-- This lemma should be erased, or at least burn in hell, as it uses bad defeq: the left model
-with corners is for `E times F`, the right one for `ModelProd E F`, and there's a good reason
-we are distinguishing them. -/
-theorem modelWithCornersSelf_prod : 𝓘(𝕜, E × F) = 𝓘(𝕜, E).prod 𝓘(𝕜, F) := by ext1 <;> simp
+/-- The trivial model with corners on `E × F` is the product of the trivial models by definition.
+This works because `𝓘(𝕜, E)` uses `TopologicalSpace.univSet` as its source and target. -/
+theorem modelWithCornersSelf_prod : 𝓘(𝕜, E × F) = 𝓘(𝕜, E).prod 𝓘(𝕜, F) := rfl
+
+/-- The trivial model with corners on a finite product is the product of the trivial models by
+definition. -/
+theorem modelWithCornersSelf_pi {ι : Type*} [Fintype ι] {E : ι → Type*}
+    [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)] :
+    𝓘(𝕜, ∀ i, E i) = .pi fun i ↦ 𝓘(𝕜, E i) := rfl
 
 theorem ModelWithCorners.range_prod : range (I.prod J) = range I ×ˢ range J := by
   simp_rw [← ModelWithCorners.target_eq]; rfl
@@ -792,12 +796,12 @@ theorem isManifold_of_contDiffOn {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M]
-    (h : ∀ e e' : OpenPartialHomeomorph M H, e ∈ atlas H M → e' ∈ atlas H M →
-      ContDiffOn 𝕜 n (I ∘ e.symm ≫ₕ e' ∘ I.symm) (I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I)) :
+    (h : ∀ x y : M, ContDiffOn 𝕜 n (I ∘ (chartAt H x).symm ≫ₕ chartAt H y ∘ I.symm)
+      (I.symm ⁻¹' ((chartAt H x).symm ≫ₕ chartAt H y).source ∩ range I)) :
     IsManifold I n M where
-  compatible := by
-    have : HasGroupoid M (contDiffGroupoid n I) := hasGroupoid_of_pregroupoid _ (h _ _)
-    apply StructureGroupoid.compatible
+  chartAt_symm_trans_chartAt_mem := by
+    have : HasGroupoid M (contDiffGroupoid n I) := hasGroupoid_of_pregroupoid _ h
+    exact this.chartAt_symm_trans_chartAt_mem
 
 /-- For any model with corners, the model space is a `C^n` manifold -/
 instance instIsManifoldModelSpace {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
@@ -852,7 +856,7 @@ instance {a : ℕ∞ω} [IsManifold I ω M] :
 instance : IsManifold I 0 M := by
   suffices HasGroupoid M (contDiffGroupoid 0 I) from mk' I 0 M
   constructor
-  intro e e' he he'
+  intro x y
   rw [contDiffGroupoid_zero_eq]
   trivial
 
@@ -872,12 +876,16 @@ lemma mem_maximalAtlas_iff {e : OpenPartialHomeomorph M H} :
     e ∈ maximalAtlas I n M ↔ e ∈ (contDiffGroupoid n I).maximalAtlas M := by
   rfl
 
-theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
-  StructureGroupoid.subset_maximalAtlas _
+theorem refl_mem_maximalAtlas : OpenPartialHomeomorph.refl H ∈ maximalAtlas I n H :=
+  (contDiffGroupoid n I).id_mem_maximalAtlas
 
 theorem chart_mem_maximalAtlas [IsManifold I n M] (x : M) :
     chartAt H x ∈ maximalAtlas I n M :=
   StructureGroupoid.chart_mem_maximalAtlas _ x
+
+@[deprecated IsManifold.chart_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
+theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
+  StructureGroupoid.subset_maximalAtlas _
 
 theorem compatible_of_mem_maximalAtlas {e e' : OpenPartialHomeomorph M H}
     (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M) :
@@ -891,28 +899,14 @@ lemma maximalAtlas_subset_of_le {m n : ℕ∞ω} (h : m ≤ n) :
 variable (n) in
 /-- The empty set is a `C^n` manifold w.r.t. any charted space and model. -/
 instance empty [IsEmpty M] : IsManifold I n M := by
-  apply isManifold_of_contDiffOn
-  intro e e' _ _ x hx
-  set t := I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I
-  -- Since `M` is empty, the condition about compatibility of transition maps is vacuous.
-  have : (e.symm ≫ₕ e').source = ∅ := calc (e.symm ≫ₕ e').source
-    _ = (e.symm.source) ∩ e.symm ⁻¹' e'.source := by rw [← OpenPartialHomeomorph.trans_source]
-    _ = (e.symm.source) ∩ e.symm ⁻¹' ∅ := by rw [eq_empty_of_isEmpty (e'.source)]
-    _ = (e.symm.source) ∩ ∅ := by rw [preimage_empty]
-    _ = ∅ := inter_empty e.symm.source
-  have : t = ∅ := calc t
-    _ = I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I := by
-      rw [← Subtype.preimage_val_eq_preimage_val_iff]
-    _ = ∅ ∩ range I := by rw [this, preimage_empty]
-    _ = ∅ := empty_inter (range I)
-  apply (this ▸ hx).elim
+  exact isManifold_of_contDiffOn I n M fun x ↦ isEmptyElim x
 
 attribute [local instance] ChartedSpace.ofDiscreteTopology in
 variable (n) in
 /-- A discrete space `M` is a smooth manifold over the trivial model on a trivial normed space. -/
 theorem of_discreteTopology [DiscreteTopology M] [Unique E] :
     IsManifold (modelWithCornersSelf 𝕜 E) n M := by
-  apply isManifold_of_contDiffOn _ _ _ (fun _ _ _ _ ↦ contDiff_of_subsingleton.contDiffOn)
+  apply isManifold_of_contDiffOn _ _ _ (fun _ _ ↦ contDiff_of_subsingleton.contDiffOn)
 
 attribute [local instance] ChartedSpace.ofDiscreteTopology in
 example [Unique E] : IsManifold (𝓘(𝕜, E)) n (Fin 2) := of_discreteTopology _
@@ -925,12 +919,12 @@ instance prod {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedA
     [IsManifold I n M] (M' : Type*) [TopologicalSpace M'] [ChartedSpace H' M']
     [IsManifold I' n M'] :
     IsManifold (I.prod I') n (M × M') where
-  compatible := by
-    rintro f g ⟨f1, hf1, f2, hf2, rfl⟩ ⟨g1, hg1, g2, hg2, rfl⟩
+  chartAt_symm_trans_chartAt_mem := by
+    rintro ⟨x1, x2⟩ ⟨y1, y2⟩
+    simp only [prodChartedSpace_chartAt]
     rw [OpenPartialHomeomorph.prod_symm, OpenPartialHomeomorph.prod_trans]
-    have h1 := (contDiffGroupoid n I).compatible hf1 hg1
-    have h2 := (contDiffGroupoid n I').compatible hf2 hg2
-    exact contDiffGroupoid_prod h1 h2
+    exact contDiffGroupoid_prod ((contDiffGroupoid n I).chartAt_symm_trans_chartAt_mem x1 y1)
+      ((contDiffGroupoid n I').chartAt_symm_trans_chartAt_mem x2 y2)
 
 section
 
@@ -943,11 +937,12 @@ lemma mem_maximalAtlas_prod [IsManifold I n M] [IsManifold I' n M']
     {e' : OpenPartialHomeomorph M' H'} (he' : e' ∈ maximalAtlas I' n M') :
     e.prod e' ∈ maximalAtlas (I.prod I') n (M × M') := by
   simp only [mem_maximalAtlas_iff]
-  rintro e'' ⟨f, hf, f', hf', rfl⟩
+  rintro ⟨x, x'⟩
+  simp only [prodChartedSpace_chartAt]
   rw [OpenPartialHomeomorph.prod_symm_trans_prod,
     OpenPartialHomeomorph.prod_symm_trans_prod]
   constructor <;>
-    apply contDiffGroupoid_prod <;> grind [compatible_of_mem_maximalAtlas, subset_maximalAtlas]
+    apply contDiffGroupoid_prod <;> grind [compatible_of_mem_maximalAtlas, chart_mem_maximalAtlas]
 
 end
 
@@ -959,25 +954,21 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 /-- The disjoint union of two `C^n` manifolds modelled on `(E, H)`
 is a `C^n` manifold modelled on `(E, H)`. -/
 instance disjointUnion : IsManifold I n (M ⊕ M') where
-  compatible {e} e' he he' := by
+  chartAt_symm_trans_chartAt_mem x y := by
     obtain (h | h) := isEmpty_or_nonempty H
     · exact ContDiffGroupoid.mem_of_source_eq_empty _ (eq_empty_of_isEmpty _)
-    obtain (⟨f, hf, hef⟩ | ⟨f, hf, hef⟩) := ChartedSpace.mem_atlas_sum he
-    · obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inl]
-        exact hM.compatible hf hf'
-      · rw [hef, he'f']
-        apply ContDiffGroupoid.mem_of_source_eq_empty
-        ext x
-        exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-    · -- Analogous argument to the first case: is there a way to deduplicate?
-      obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f']
-        apply ContDiffGroupoid.mem_of_source_eq_empty
-        ext x
-        exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inr]
-        exact hM'.compatible hf hf'
+    obtain (x | x) := x <;> obtain (y | y) := y <;>
+      simp only [ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
+    · rw [(chartAt H x).liftOpenEmbedding_symm_trans (chartAt H y) IsOpenEmbedding.inl]
+      exact hM.chartAt_symm_trans_chartAt_mem x y
+    · apply ContDiffGroupoid.mem_of_source_eq_empty
+      ext z
+      exact ⟨fun ⟨hz₁, hz₂⟩ ↦ by simp_all, fun hz ↦ hz.elim⟩
+    · apply ContDiffGroupoid.mem_of_source_eq_empty
+      ext z
+      exact ⟨fun ⟨hz₁, hz₂⟩ ↦ by simp_all, fun hz ↦ hz.elim⟩
+    · rw [(chartAt H x).liftOpenEmbedding_symm_trans (chartAt H y) IsOpenEmbedding.inr]
+      exact hM'.chartAt_symm_trans_chartAt_mem x y
 
 end DisjointUnion
 

@@ -242,7 +242,7 @@ def idGroupoid (H : Type*) [TopologicalSpace H] : StructureGroupoid H where
     · left
       have : e = e' := by
         refine eq_of_eqOnSource_univ (Setoid.symm he'e) ?_ ?_ <;>
-          rw [Set.mem_singleton_iff.1 he] <;> rfl
+          simp [Set.mem_singleton_iff.1 he]
       rwa [← this]
     · right
       have he : e.toPartialEquiv.source = ∅ := he
@@ -299,7 +299,7 @@ def Pregroupoid.groupoid (PG : Pregroupoid H) : StructureGroupoid H where
     · apply PG.comp he'.2 he.2 e'.open_target e.open_target
       apply e'.continuousOn_invFun.isOpen_inter_preimage e'.open_target e.open_target
   symm' _ he := ⟨he.2, he.1⟩
-  id_mem' := ⟨PG.id_mem, PG.id_mem⟩
+  id_mem' := ⟨(refl_source H).symm ▸ PG.id_mem, (refl_target H).symm ▸ PG.id_mem⟩
   locality' e he := by
     constructor
     · refine PG.locality e.open_source fun x xu ↦ ?_

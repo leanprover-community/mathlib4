@@ -1148,12 +1148,14 @@ protected theorem R1Space.inf {X : Type*} {t₁ t₂ : TopologicalSpace X}
   apply R1Space.iInf
   simp [*]
 
-instance [TopologicalSpace Y] [R1Space Y] : R1Space (X × Y) :=
-  .inf (.induced _) (.induced _)
+instance [TopologicalSpace Y] [R1Space Y] : R1Space (X × Y) := by
+  rw [instTopologicalSpaceProd_eq_inf]
+  exact .inf (.induced _) (.induced _)
 
 instance {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, R1Space (X i)] :
-    R1Space (∀ i, X i) :=
-  .iInf fun _ ↦ .induced _
+    R1Space (∀ i, X i) := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact .iInf fun _ ↦ .induced _
 
 theorem exists_mem_nhds_isCompact_mapsTo_of_isCompact_mem_nhds
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [R1Space Y] {f : X → Y} {x : X}

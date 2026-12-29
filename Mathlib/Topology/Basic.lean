@@ -55,16 +55,21 @@ section TopologicalSpace
 
 variable {X : Type u} {ι : Sort v} {α : Type*} {x : X} {s s₁ s₂ t : Set X} {p p₁ p₂ : X → Prop}
 
-lemma isOpen_mk {p h₁ h₂ h₃} : IsOpen[⟨p, h₁, h₂, h₃⟩] s ↔ p s := Iff.rfl
+lemma isOpen_mk {p h₁ h₂ h₃ u hu} : IsOpen[⟨p, h₁, h₂, h₃, u, hu⟩] s ↔ p s := Iff.rfl
 
 @[ext (iff := false)]
 protected theorem TopologicalSpace.ext :
     ∀ {f g : TopologicalSpace X}, IsOpen[f] = IsOpen[g] → f = g
-  | ⟨_, _, _, _⟩, ⟨_, _, _, _⟩, rfl => rfl
+  | ⟨_, _, _, _, _, rfl⟩, ⟨_, _, _, _, _, rfl⟩, rfl => rfl
 
 protected theorem TopologicalSpace.ext_iff {t t' : TopologicalSpace X} :
     t = t' ↔ ∀ s, IsOpen[t] s ↔ IsOpen[t'] s :=
   ⟨fun h _ => h ▸ Iff.rfl, fun h => by ext; exact h _⟩
+
+@[simp]
+theorem TopologicalSpace.replaceUniv_eq (t : TopologicalSpace X) (s : Set X) (hs : s = univ) :
+    t.replaceUniv s hs = t :=
+  TopologicalSpace.ext rfl
 
 theorem isOpen_fold {t : TopologicalSpace X} : t.IsOpen s = IsOpen[t] s :=
   rfl

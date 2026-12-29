@@ -112,7 +112,8 @@ lemma cauchy_comap_uniformSpace {u : UniformSpace X} {α} {f : α → X} {l : Fi
 
 lemma cauchy_prod_iff [UniformSpace X] {F : Filter (α × X)} :
     Cauchy F ↔ Cauchy (map Prod.fst F) ∧ Cauchy (map Prod.snd F) := by
-  simp_rw +instances [instUniformSpaceProd, ← cauchy_comap_uniformSpace, ← cauchy_inf_uniformSpace]
+  simp_rw +instances [instUniformSpaceProd_eq_inf, ← cauchy_comap_uniformSpace,
+    ← cauchy_inf_uniformSpace]
 
 theorem Cauchy.prod [UniformSpace X] {f : Filter α} {g : Filter X} (hf : Cauchy f) (hg : Cauchy g) :
     Cauchy (f ×ˢ g) := by

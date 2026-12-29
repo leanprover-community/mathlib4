@@ -1123,7 +1123,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace F X] {f : X → 𝕜} in
 #check MDiff f
 
 -- This test is expected to fail: it passing would amount to guessing a model with corners on
--- a product of two normed spaces (which is ambiguous).
+-- a product of two normed spaces, which is not supported for the model space of `X`.
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (F × F) X] {f : X → 𝕜} in
 /--
 error: Could not find a model with corners for `X`.
@@ -1272,10 +1272,7 @@ section product
 #guard_msgs in
 #check MDiff k
 
-/--
-error: `Prod E E` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
--/
+/-- info: ContMDiff (modelWithCornersSelf 𝕜 (Prod E E)) (I.prod I) 2 (Prod.map f' f') : Prop -/
 #guard_msgs in
 #check CMDiff 2 (Prod.map f' f')
 
@@ -1320,38 +1317,23 @@ section
 
 set_option pp.notation true -- only testing error messages, so nice notation is helpful
 
-/--
-error: `EM' × F` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
--/
+/-- info: CMDiff 2 (Prod.map f' (Prod.map g' h')) : Prop -/
 #guard_msgs in
 #check CMDiff 2 (Prod.map f' (Prod.map g' h'))
 
-/--
-error: `E × EM'` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
--/
+/-- info: CMDiff 2 (Prod.map (Prod.map f' g') h') : Prop -/
 #guard_msgs in
 #check CMDiff 2 (Prod.map (Prod.map f' g') h')
 
-/--
-error: `E × EM'` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
--/
+/-- info: MDiff (Prod.map (Prod.map (Prod.map f' g') h') k') : Prop -/
 #guard_msgs in
 #check MDiff (Prod.map (Prod.map (Prod.map f' g') h') k')
 
-/--
-error: `E × EM'` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
--/
+/-- info: MDiff (Prod.map (Prod.map f' g') (Prod.map h' k')) : Prop -/
 #guard_msgs in
 #check MDiff (Prod.map (Prod.map f' g') (Prod.map h' k'))
 
-/--
-error: `F × F` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
--/
+/-- info: MDiff (Prod.map f' (Prod.map g' (Prod.map h' k'))) : Prop -/
 #guard_msgs in
 #check MDiff (Prod.map f' (Prod.map g' (Prod.map h' k')))
 
@@ -1360,15 +1342,14 @@ end
 variable {f' : E → M} {g' : E' → M'} {h' : F → 𝕜}
 
 /--
-error: `Prod E E'` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
+info: MDifferentiable (modelWithCornersSelf 𝕜 (Prod (Prod E E') F)) ((I.prod I').prod (modelWithCornersSelf 𝕜 𝕜))
+  (Prod.map (Prod.map f' g') h') : Prop
 -/
 #guard_msgs in
 #check MDiff (Prod.map (Prod.map f' g') h') -- domain E × E' × F
 
 /--
-error: `Prod E E'` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
+info: MDifferentiable ((modelWithCornersSelf 𝕜 (Prod E E')).prod I) ((I.prod I').prod I') (Prod.map (Prod.map f' g') f) : Prop
 -/
 #guard_msgs in
 #check MDiff (Prod.map (Prod.map f' g') f) -- domain E × E' × M = (E × E') × M
@@ -1387,8 +1368,8 @@ info: MDifferentiable (I.prod ((modelWithCornersSelf 𝕜 E).prod I)) (I'.prod (
 #check MDiff (Prod.map f (Prod.map f' f)) -- domain M × (E × M)
 
 /--
-error: `Prod E F` is a product of normed spaces, so there are two potential models with corners
-For now, please specify the model by hand.
+info: MDifferentiable (I.prod (modelWithCornersSelf 𝕜 (Prod E F))) (I'.prod (I.prod (modelWithCornersSelf 𝕜 𝕜)))
+  (Prod.map f (Prod.map f' h')) : Prop
 -/
 #guard_msgs in
 #check MDiff (Prod.map f (Prod.map f' h')) -- domain M × (E × F)
