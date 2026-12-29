@@ -6,8 +6,8 @@ Authors: Michail Karatarakis
 
 module
 
-public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainAnalytic
 public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainAnalytic
 
 /-!
 # Gelfond-Schneider Theorem: the algebraic lower bound
