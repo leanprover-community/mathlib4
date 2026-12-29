@@ -11,7 +11,7 @@ public import Mathlib.Order.Defs.PartialOrder
 /-!
 # Monotonicity along quiver paths
 
-This file defines `Quiver.Monotone` and `Quiver.StrictMono` for functions from the vertices
+This file defines `Quiver.IsMonoFun` and `Quiver.IsStrictMonoFun` for functions from the vertices
 of a quiver into a preorder, and proves that `Quiver.Reachable` is a partial order when a
 strictly monotone function exists.
 -/
@@ -24,36 +24,36 @@ variable {V : Type*} [Quiver V] {α : Type*} [Preorder α] {f : V → α}
 
 /-- A function from the vertices of a quiver to a preorder is monotone if every arrow
 `a ⟶ b` gives `f a ≤ f b`. -/
-protected def Monotone (f : V → α) : Prop :=
+def IsMonoFun (f : V → α) : Prop :=
   ∀ ⦃a b : V⦄, (a ⟶ b) → f a ≤ f b
 
 /-- A function from the vertices of a quiver to a preorder is strictly monotone if every arrow
 `a ⟶ b` gives `f a < f b`. -/
-protected def StrictMono (f : V → α) : Prop :=
+def IsStrictMonoFun (f : V → α) : Prop :=
   ∀ ⦃a b : V⦄, (a ⟶ b) → f a < f b
 
-theorem StrictMono.monotone (hf : Quiver.StrictMono f) : Quiver.Monotone f :=
+theorem IsStrictMonoFun.isMonoFun (hf : IsStrictMonoFun f) : IsMonoFun f :=
   fun _ _ e ↦ le_of_lt (hf e)
 
-theorem Monotone.le_of_path (hf : Quiver.Monotone f) {a b : V} (p : Path a b) : f a ≤ f b := by
+theorem IsMonoFun.le_of_path (hf : IsMonoFun f) {a b : V} (p : Path a b) : f a ≤ f b := by
   induction p with
   | nil => rfl
   | cons _ e ih => exact le_trans ih (hf e)
 
-theorem StrictMono.lt_of_path (hf : Quiver.StrictMono f) {a b : V} :
+theorem IsStrictMonoFun.lt_of_path (hf : IsStrictMonoFun f) {a b : V} :
     ∀ {p : Path a b}, 0 < p.length → f a < f b
-  | .cons q e, _ => lt_of_le_of_lt (hf.monotone.le_of_path q) (hf e)
+  | .cons q e, _ => lt_of_le_of_lt (hf.isMonoFun.le_of_path q) (hf e)
 
-theorem StrictMono.path_eq_nil (hf : Quiver.StrictMono f) {a : V} (p : Path a a) : p = .nil := by
+theorem IsStrictMonoFun.path_eq_nil (hf : IsStrictMonoFun f) {a : V} (p : Path a a) : p = .nil := by
   cases p with
   | nil => rfl
   | cons q e => exact absurd (hf.lt_of_path (p := q.cons e) (Nat.succ_pos _)) (lt_irrefl _)
 
-theorem Monotone.le_of_reachable (hf : Quiver.Monotone f) {a b : V} (hab : Reachable a b) :
+theorem IsMonoFun.le_of_reachable (hf : IsMonoFun f) {a b : V} (hab : Reachable a b) :
     f a ≤ f b :=
   hab.elim hf.le_of_path
 
-theorem StrictMono.antisymm_reachable (hf : Quiver.StrictMono f) {a b : V}
+theorem IsStrictMonoFun.antisymm_reachable (hf : IsStrictMonoFun f) {a b : V}
     (hab : Reachable a b) (hba : Reachable b a) : a = b := by
   obtain ⟨p⟩ := hab
   obtain ⟨q⟩ := hba
@@ -61,7 +61,7 @@ theorem StrictMono.antisymm_reachable (hf : Quiver.StrictMono f) {a b : V}
   rw [Path.length_comp] at hlen
   exact p.eq_of_length_zero (Nat.eq_zero_of_add_eq_zero_right hlen)
 
-theorem StrictMono.isPartialOrder_reachable (hf : Quiver.StrictMono f) :
+theorem IsStrictMonoFun.isPartialOrder_reachable (hf : IsStrictMonoFun f) :
     IsPartialOrder V Reachable where
   antisymm _ _ := hf.antisymm_reachable
 
