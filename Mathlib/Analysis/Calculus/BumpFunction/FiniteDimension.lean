@@ -292,10 +292,8 @@ theorem w_def (D : ℝ) :
 
 theorem w_nonneg (D : ℝ) (x : E) : 0 ≤ w D x := by
   apply mul_nonneg _ (u_nonneg _)
-  apply inv_nonneg.2
-  apply mul_nonneg (u_int_pos E).le
-  norm_cast
-  apply pow_nonneg (abs_nonneg D)
+  rw [inv_nonneg]
+  positivity [(u_int_pos E).le]
 
 theorem w_mul_φ_nonneg (D : ℝ) (x y : E) : 0 ≤ w D y * φ (x - y) :=
   mul_nonneg (w_nonneg D y) (indicator_nonneg (by simp only [zero_le_one, imp_true_iff]) _)
