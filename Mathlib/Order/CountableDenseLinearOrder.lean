@@ -168,7 +168,7 @@ protected def comm : PartialIso α β → PartialIso β α :=
 
 variable (β)
 
-/-- The set of partial isomorphisms defined at `a : α`, together with a proof that any
+/-- The set of partial isomorphisms defined at `a : α`. `isCofinal_definedAtLeft` proves that any
 partial isomorphism can be extended to one defined at `a`. -/
 def definedAtLeft (a : α) : Set (PartialIso α β) :=
   {f : PartialIso α β | ∃ b : β, (a, b) ∈ f.val}
@@ -190,8 +190,8 @@ theorem isCofinal_definedAtLeft [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder 
 
 variable (α) {β}
 
-/-- The set of partial isomorphisms defined at `b : β`, together with a proof that any
-partial isomorphism can be extended to include `b`. We prove this by symmetry. -/
+/-- The set of partial isomorphisms defined at `b : β`. `isCofinal_definedAtRight` proves that any
+partial isomorphism can be extended to include `b`. We prove that by symmetry. -/
 def definedAtRight (b : β) : Set (PartialIso α β) :=
   {f | ∃ a, (a, b) ∈ f.val}
 
