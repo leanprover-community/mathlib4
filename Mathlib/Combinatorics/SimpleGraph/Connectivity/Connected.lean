@@ -1050,12 +1050,11 @@ provided the bridge is already an edge. -/
 theorem IsBridge.sup_edge_of_not_reachable_of_isBridge {u v : V} {e : Sym2 V}
     (h : ¬G.Reachable u v) (hb : G.IsBridge e) (he : e ∈ G.edgeSet) :
     (G ⊔ edge u v).IsBridge e := by
-  refine (isBridge_iff_forall_cycle_notMem (edgeSet_mono le_sup_left he)).mpr ?_
-  refine fun w p hp hpe ↦ (isBridge_iff_forall_cycle_notMem he).mp hb
-    (p.transfer G fun e' he' ↦ ?_) (hp.transfer _) (Walk.edges_transfer p _ ▸ hpe)
-  refine edgeSet_sup .. ▸ Walk.edges_subset_edgeSet _ he' |>.elim id fun h' ↦ h ?_ |>.elim
-  exact .mono (sdiff_le_iff'.mpr le_rfl) <|
-    adj_and_reachable_delete_edges_iff_exists_cycle.mpr ⟨_, p, by simp_all⟩ |>.right
+  obtain ⟨a, b⟩ := e
+  have hab : G.Reachable a b := (G.mem_edgeSet.mp he).reachable
+  grw [isBridge_iff, deleteEdges_sup, (edge u v).deleteEdges_le]
+  grw [reachable_sup_edge_iff, not_or, and_iff_right (isBridge_iff.mp hb), deleteEdges_le]
+  grind only [=_ ConnectedComponent.eq]
 
 end BridgeEdges
 
