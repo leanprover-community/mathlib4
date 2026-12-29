@@ -185,19 +185,16 @@ theorem qsmul_def (a : ℚ) (x : DivisibleHull M) :
 theorem zero_qsmul (x : DivisibleHull M) : (0 : ℚ) • x = 0 := by
   simp [qsmul_def]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_of_nonneg {a : ℚ} (h : 0 ≤ a) (x : DivisibleHull M) :
     a • x = (show ℚ≥0 from ⟨a, h⟩) • x := by
   have := h.eq_or_lt
   aesop (add simp [qsmul_def, abs_of_pos])
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_of_nonpos {a : ℚ} (h : a ≤ 0) (x : DivisibleHull M) :
     a • x = -((show ℚ≥0 from ⟨-a, Left.nonneg_neg_iff.mpr h⟩) • x) := by
   have := h.eq_or_lt
   aesop (add simp [qsmul_def, abs_of_neg])
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_mk (a : ℚ) (m : M) (s : ℕ+) :
     a • mk m s = mk (a.num • m) (⟨a.den, a.den_pos⟩ * s) := by
   obtain h | h := le_total 0 a
@@ -211,7 +208,6 @@ theorem qsmul_mk (a : ℚ) (m : M) (s : ℕ+) :
       simpa using h
     simp [nnqsmul_mk, this, ← neg_mk]
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable
 instance : Module ℚ (DivisibleHull M) where
   one_smul x := by
@@ -311,23 +307,22 @@ instance : IsOrderedCancelAddMonoid (DivisibleHull M) :=
     induction c with | mk mc sc
     simp_rw [mk_add_mk]
     rw [mk_lt_mk] at ⊢ h
-    simp_rw [PNat.mul_coe, mul_smul, smul_add, smul_smul]
+    simp_rw [PNat.val_mul, mul_smul, smul_add, smul_smul]
     have := add_lt_add_right (nsmul_lt_nsmul_right (sa * sa).ne_zero h) ((sa * sb * sc.val) • ma)
-    simp_rw [PNat.mul_coe, smul_smul] at this
+    simp_rw [PNat.val_mul, smul_smul] at this
     convert this using 3 <;> ring)
 
-set_option backward.isDefEq.respectTransparency false in
 instance : IsStrictOrderedModule ℚ≥0 (DivisibleHull M) where
   smul_lt_smul_of_pos_left a ha b c h := by
     induction b with | mk mb sb
     induction c with | mk mc sc
     simp_rw [mk_lt_mk] at h
-    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe]
+    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.val_mul]
     simp_rw [mul_right_comm _ _ a.num, mul_smul _ _ mc, mul_smul _ _ mb]
     exact (nsmul_right_strictMono (by simpa using ha.ne.symm)).lt_iff_lt.mpr h
   smul_lt_smul_of_pos_right a ha b c h := by
     induction a with | mk m s
-    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe, PNat.mk_coe]
+    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.val_mul]
     refine smul_lt_smul_of_pos_right ?_ ?_
     · convert mul_lt_mul_of_pos_right (NNRat.lt_def.mp h) (show 0 < s.val by simp) using 1 <;> ring
     · rw [← mk_zero 1, mk_lt_mk] at ha
@@ -338,7 +333,6 @@ end LinearOrder
 section OrderedGroup
 variable {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
 
-set_option backward.isDefEq.respectTransparency false in
 instance : IsStrictOrderedModule ℚ (DivisibleHull M) where
   smul_lt_smul_of_pos_left a ha b c h := by
     simp_rw [qsmul_of_nonneg ha.le]

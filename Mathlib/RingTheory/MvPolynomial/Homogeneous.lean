@@ -58,17 +58,14 @@ theorem weightedTotalDegree_singleton [DecidableEq σ] (p : MvPolynomial σ R) :
   where all of the weights are `1`. -/
 theorem weightedTotalDegree_one (φ : MvPolynomial σ R) :
     weightedTotalDegree (1 : σ → ℕ) φ = φ.totalDegree := by
-  simp only [totalDegree, weightedTotalDegree, weight, LinearMap.toAddMonoidHom_coe,
-    linearCombination, Pi.one_apply, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
-    id, smul_eq_mul, mul_one]
+  simp [totalDegree, weightedTotalDegree, weight, linearCombination_apply]
 
 /-- The `degreeOf` a variable `i` for a polynomial `p` is a special case of the
   `weightedTotalDegree` of `p` where `i` has the only nonzero weight and that weight is `1`. -/
 @[simp]
 theorem weightedTotalDegree_piSingle [DecidableEq σ] (i : σ) (p : MvPolynomial σ R) :
     weightedTotalDegree (Pi.single i 1) p = degreeOf i p := by
-  simp only [weightedTotalDegree, weight, linearCombination, Pi.single_apply, degreeOf, degrees,
-    Multiset.count_finset_sup]
+  simp only [weightedTotalDegree, weight, degreeOf, degrees, Multiset.count_finset_sup]
   congr; ext d
   simp +contextual
 
@@ -412,7 +409,7 @@ lemma exists_eval_ne_zero_of_coeff_finSuccEquiv_ne_zero_aux
     simp only [map_zero]
     rw [← Nat.sub_ne_zero_iff_lt] at hi
     exact hi.symm
-  simp_rw [eval_eq_eval_mv_eval', eval_one_map, Polynomial.eval_eq_sum_range' hdeg,
+  simp_rw [eval_eq_eval_mv_eval, eval_one_map, Polynomial.eval_eq_sum_range' hdeg,
     eval_zero, one_pow, mul_one, map_sum, Finset.sum_range_succ, Finset.sum_eq_zero aux, zero_add]
   contrapose hFn
   ext d
@@ -475,7 +472,7 @@ lemma exists_eval_ne_zero_of_totalDegree_le_card_aux {N : ℕ} {F : MvPolynomial
     obtain ⟨r₀, hr₀⟩ : ∃ r₀, Polynomial.eval r₀ φ ≠ 0 :=
       φ.exists_eval_ne_zero_of_natDegree_lt_card hφ₀ hφR
     use Fin.cons r₀ r
-    rwa [eval_eq_eval_mv_eval']
+    rwa [eval_eq_eval_mv_eval]
 
 /-- See `MvPolynomial.IsHomogeneous.eq_zero_of_forall_eval_eq_zero`
 for a version that assumes `Infinite R`. -/
@@ -549,12 +546,12 @@ theorem homogeneousComponent_mem :
 theorem coeff_homogeneousComponent (d : σ →₀ ℕ) :
     (homogeneousComponent n φ).coeff d = if d.degree = n then φ.coeff d else 0 := by
   rw [degree_eq_weight_one]
-  convert! coeff_weightedHomogeneousComponent n φ d
+  exact coeff_weightedHomogeneousComponent n φ d
 
 theorem homogeneousComponent_apply :
     homogeneousComponent n φ = ∑ d ∈ φ.support with d.degree = n, monomial d (φ.coeff d) := by
   simp_rw [degree_eq_weight_one]
-  convert! weightedHomogeneousComponent_apply n φ
+  exact weightedHomogeneousComponent_apply n φ
 
 theorem homogeneousComponent_isHomogeneous : (homogeneousComponent n φ).IsHomogeneous n :=
   weightedHomogeneousComponent_isWeightedHomogeneous n φ

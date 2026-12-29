@@ -55,8 +55,6 @@ lemma hasPeriod_iff_getElem? {p : ℕ} {w : List α} :
     have i1 : j < w.length := by lia
     have i2 : j + p < w.length := by lia
     have min : p < w.length := by lia
-    have : j + p - (List.take p w).length = j := by
-      simp_all [min_eq_left_of_lt]
     simp_all [getElem_append_right, IsPrefix.getElem pref, min_eq_left_of_lt]
   · intro lhs
     rw [HasPeriod]
@@ -184,7 +182,7 @@ lemma HasPeriod.drop_of_hasPeriod_add {q k : ℕ} {w : List α}
   rw [hasPeriod_iff_getElem?] at per_plus per_q ⊢
   grind
 
-/-- The **Periodicity Lemma**, also known as the **Fine and Wilf theorem**, shows that
+/-- The *Periodicity Lemma*, also known as the *Fine and Wilf theorem*, shows that
 if word `w` of length at least `p + q - gcd p q` has two periods `p` and `q`,
 then it has a period `gcd p q`.
 The proof is similar to the Euclidean algorithm for computing `gcd`.
