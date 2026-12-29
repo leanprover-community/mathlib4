@@ -24,35 +24,36 @@ variable {V : Type*} [Quiver V] {α : Type*} [Preorder α] {f : V → α}
 
 /-- A function from the vertices of a quiver to a preorder is monotone if every arrow
 `a ⟶ b` gives `f a ≤ f b`. -/
-def Monotone (f : V → α) : Prop :=
+protected def Monotone (f : V → α) : Prop :=
   ∀ ⦃a b : V⦄, (a ⟶ b) → f a ≤ f b
 
 /-- A function from the vertices of a quiver to a preorder is strictly monotone if every arrow
 `a ⟶ b` gives `f a < f b`. -/
-def StrictMono (f : V → α) : Prop :=
+protected def StrictMono (f : V → α) : Prop :=
   ∀ ⦃a b : V⦄, (a ⟶ b) → f a < f b
 
-theorem StrictMono.monotone (hf : StrictMono f) : Monotone f :=
+theorem StrictMono.monotone (hf : Quiver.StrictMono f) : Quiver.Monotone f :=
   fun _ _ e ↦ le_of_lt (hf e)
 
-theorem Monotone.le_of_path (hf : Monotone f) {a b : V} (p : Path a b) : f a ≤ f b := by
+theorem Monotone.le_of_path (hf : Quiver.Monotone f) {a b : V} (p : Path a b) : f a ≤ f b := by
   induction p with
   | nil => rfl
   | cons _ e ih => exact le_trans ih (hf e)
 
-theorem StrictMono.lt_of_path (hf : StrictMono f) {a b : V} :
+theorem StrictMono.lt_of_path (hf : Quiver.StrictMono f) {a b : V} :
     ∀ {p : Path a b}, 0 < p.length → f a < f b
   | .cons q e, _ => lt_of_le_of_lt (hf.monotone.le_of_path q) (hf e)
 
-theorem StrictMono.path_eq_nil (hf : StrictMono f) {a : V} (p : Path a a) : p = .nil := by
+theorem StrictMono.path_eq_nil (hf : Quiver.StrictMono f) {a : V} (p : Path a a) : p = .nil := by
   cases p with
   | nil => rfl
   | cons q e => exact absurd (hf.lt_of_path (p := q.cons e) (Nat.succ_pos _)) (lt_irrefl _)
 
-theorem Monotone.le_of_reachable (hf : Monotone f) {a b : V} (hab : Reachable a b) : f a ≤ f b :=
+theorem Monotone.le_of_reachable (hf : Quiver.Monotone f) {a b : V} (hab : Reachable a b) :
+    f a ≤ f b :=
   hab.elim hf.le_of_path
 
-theorem StrictMono.antisymm_reachable (hf : StrictMono f) {a b : V}
+theorem StrictMono.antisymm_reachable (hf : Quiver.StrictMono f) {a b : V}
     (hab : Reachable a b) (hba : Reachable b a) : a = b := by
   obtain ⟨p⟩ := hab
   obtain ⟨q⟩ := hba
@@ -60,7 +61,8 @@ theorem StrictMono.antisymm_reachable (hf : StrictMono f) {a b : V}
   rw [Path.length_comp] at hlen
   exact p.eq_of_length_zero (Nat.eq_zero_of_add_eq_zero_right hlen)
 
-theorem StrictMono.isPartialOrder_reachable (hf : StrictMono f) : IsPartialOrder V Reachable where
+theorem StrictMono.isPartialOrder_reachable (hf : Quiver.StrictMono f) :
+    IsPartialOrder V Reachable where
   antisymm _ _ := hf.antisymm_reachable
 
 end Quiver
