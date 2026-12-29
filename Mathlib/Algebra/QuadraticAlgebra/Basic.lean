@@ -453,24 +453,17 @@ theorem star_eq :
 theorem star_eq_self_iff [IsDomain R] (h : (trace : QuadraticAlgebra R a b →ₗ[R] R) ≠ 0)
     (z : QuadraticAlgebra R a b) :
     star z = z ↔ z ∈ Set.range (algebraMap R _) := by
-  have hne : 2 * ω - (algebraMap R (QuadraticAlgebra R a b)) b ≠ 0 := by
-    contrapose h
-    simpa [trace_eq_zero_iff, QuadraticAlgebra.ext_iff] using h
-  rw [eq_comm, ← sub_eq_zero, sub_star, star_eq, trace_omega, sub_sub_eq_add_sub, ← two_mul,
-    smul_eq_zero_iff_left hne]
-  refine ⟨fun h' ↦ ⟨z.re, by ext <;> simp [h'.symm]⟩, ?_⟩
-  rintro ⟨x, rfl⟩
-  simp
+  rw [Ne, trace_eq_zero_iff] at h
+  simp [QuadraticAlgebra.ext_iff, neg_eq_iff_add_eq_zero, ← two_mul]
+  grind
 
 theorem algHom_eq_or_eq_comp_star {B : Type*} [CommRing B] [IsDomain B] [Algebra R B]
     (f g : QuadraticAlgebra R a b →ₐ[R] B) : g = f ∨ g = f.comp starAlgEquiv.toAlgHom := by
   have hf := congr_arg f omega_mul_omega_eq_algebraMap
   have hg := congr_arg g omega_mul_omega_eq_algebraMap
-  simp only [map_mul, map_add, AlgHom.commutes] at hf hg
-  rw [QuadraticAlgebra.algHom_ext_iff, QuadraticAlgebra.algHom_ext_iff, AlgHom.comp_apply,
-    AlgEquiv.toAlgHom_apply, starAlgEquiv_apply, star_eq, trace_omega, map_sub, AlgHom.commutes,
-    ← sub_eq_zero, ← sub_eq_zero (a := g ω), ← mul_eq_zero]
-  grind
+  suffices (g ω - f ω) * (g ω - (algebraMap R B b - f ω)) = 0 by
+    simpa [QuadraticAlgebra.algHom_ext_iff, star_eq, sub_eq_zero]
+  grind [AlgHom.commutes]
 
 /-- Every element of a quadratic algebra satisfies its characteristic equation. -/
 theorem sq_sub_trace_smul_add_norm_eq_zero :

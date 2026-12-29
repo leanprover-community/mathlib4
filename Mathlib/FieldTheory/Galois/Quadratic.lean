@@ -74,11 +74,17 @@ noncomputable def conj : A ≃ₐ[R] A where
 
 theorem conj_apply (x : A) : conj R A x = algebraMap R A (trace R A x) - x := by rfl
 
-/-- The conjugation of `A` corresponds to `star` under an isomorphism with a quadratic algebra. -/
 @[simp]
-theorem map_conj (e : A ≃ₐ[R] QuadraticAlgebra R a b) (x : A) :
-    e (conj R A x) = star (e x) :=
-  map_algebraMap_trace_sub e x
+theorem map_conj {A' : Type*} [CommRing A'] [Algebra R A'] [IsQuadraticExtension R A']
+    (e : A ≃ₐ[R] A') (x : A) :
+    e (conj R A x) = conj R A' (e x) := by
+  simp [conj_apply, trace_eq_of_algEquiv]
+
+/-- The conjugation of a quadratic algebra is `star`. -/
+@[simp]
+theorem conj_quadraticAlgebra :
+    conj R (QuadraticAlgebra R a b) = QuadraticAlgebra.starAlgEquiv :=
+  AlgEquiv.ext fun x ↦ map_algebraMap_trace_sub .refl x
 
 @[simp]
 theorem conj_conj (x : A) : conj R A (conj R A x) = x := by
@@ -122,8 +128,9 @@ variable (A) in
 theorem conj_eq_one_iff : conj R A = 1 ↔ trace R A = 0 := by
   obtain ⟨a, b, ⟨e⟩⟩ := exists_algEquiv_quadraticAlgebra (R := R) (A := A)
   simp_rw [AlgEquiv.ext_iff, AlgEquiv.one_apply, ← e.injective.eq_iff, map_conj,
-    e.symm.surjective.forall, AlgEquiv.apply_symm_apply, ← funext_iff, ← Function.id_def,
-    QuadraticAlgebra.star_eq_id_iff, ← QuadraticAlgebra.trace_eq_zero_iff (a := a)]
+    conj_quadraticAlgebra, QuadraticAlgebra.starAlgEquiv_apply, e.symm.surjective.forall,
+    AlgEquiv.apply_symm_apply, ← funext_iff, ← Function.id_def, QuadraticAlgebra.star_eq_id_iff,
+    ← QuadraticAlgebra.trace_eq_zero_iff (a := a)]
   simp [LinearMap.ext_iff, e.symm.surjective.forall, ← trace_eq_of_algEquiv e]
 
 variable {R}
@@ -137,17 +144,17 @@ theorem orderOf_conj (h : trace R A ≠ 0) : orderOf (conj R A) = 2 :=
 theorem conj_eq_self_iff [IsDomain R] (h : trace R A ≠ 0) (x : A) :
     conj R A x = x ↔ x ∈ Set.range (algebraMap R A) := by
   obtain ⟨a, b, ⟨e⟩⟩ := exists_algEquiv_quadraticAlgebra (R := R) (A := A)
-  have : (QuadraticAlgebra.trace : QuadraticAlgebra R a b →ₗ[R] R) ≠ 0 := by
-    contrapose h
+  have := QuadraticAlgebra.star_eq_self_iff (a := a) (b := b) (fun h' ↦ h <| by
     ext y
-    simp [← trace_eq_of_algEquiv e, h]
-  simp_rw [← e.injective.eq_iff, map_conj, QuadraticAlgebra.star_eq_self_iff this, Set.mem_range,
-    ← e.commutes, e.injective.eq_iff]
+    simp [← trace_eq_of_algEquiv e, h']) (e x)
+  simpa [← map_conj, ← conj_quadraticAlgebra, ← QuadraticAlgebra.starAlgEquiv_apply,
+    ← e.commutes, -AlgEquiv.commutes] using this
 
 theorem eq_or_eq_comp_conj {B : Type*} [CommRing B] [IsDomain B] [Algebra R B] (φ ψ : A →ₐ[R] B) :
     ψ = φ ∨ ψ = φ.comp (conj R A : A →ₐ[R] A) := by
   obtain ⟨a, b, ⟨e⟩⟩ := exists_algEquiv_quadraticAlgebra (R := R) (A := A)
-  simpa [AlgHom.ext_iff, e.surjective.forall, ← map_conj] using
+  simpa [AlgHom.ext_iff, e.surjective.forall, ← map_conj, ← conj_quadraticAlgebra,
+    ← QuadraticAlgebra.starAlgEquiv_apply] using
     QuadraticAlgebra.algHom_eq_or_eq_comp_star (φ.comp e.symm.toAlgHom) (ψ.comp e.symm.toAlgHom)
 
 /-- If `star` fixes the image of `R` under `φ : A →+* B` but not `φ` itself, then `φ` turns the
