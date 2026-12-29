@@ -371,7 +371,7 @@ theorem IsEquiv.isEmbedding_equivWithAbs (h : v.IsEquiv w) :
     ⟨fun hU ↦ ?_, fun hU ↦ ?_⟩
   · exact ⟨WithAbs.congr v w (.refl F)'' U, h.equivWithAbs_image_mem_nhds_zero hU,
       by
-        #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+        #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
         (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
         goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
         the new canonicalizer; a minimization would help. The original proof was:

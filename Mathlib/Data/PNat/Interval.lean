@@ -27,27 +27,27 @@ variable (a b : ℕ+)
 instance instLocallyFiniteOrder : LocallyFiniteOrder ℕ+ :=
   (Pos.orderIsoIoi (α := ℕ)).locallyFiniteOrder
 
-theorem map_val_Icc : (Icc a b).map ⟨(↑), coe_injective⟩ = Icc (a : ℕ) b := by
+theorem map_val_Icc : (Icc a b).map ⟨Pos.val, Pos.val_injective⟩ = Icc (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Icc, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans_le hn.left⟩, hn, rfl⟩⟩
 
-theorem map_val_Ico : (Ico a b).map ⟨(↑), coe_injective⟩ = Ico (a : ℕ) b := by
+theorem map_val_Ico : (Ico a b).map ⟨Pos.val, Pos.val_injective⟩ = Ico (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Ico, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans_le hn.left⟩, hn, rfl⟩⟩
 
-theorem map_val_Ioc : (Ioc a b).map ⟨(↑), coe_injective⟩ = Ioc (a : ℕ) b := by
+theorem map_val_Ioc : (Ioc a b).map ⟨Pos.val, Pos.val_injective⟩ = Ioc (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Ioc, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans hn.left⟩, hn, rfl⟩⟩
 
-theorem map_val_Ioo : (Ioo a b).map ⟨(↑), coe_injective⟩ = Ioo (a : ℕ) b := by
+theorem map_val_Ioo : (Ioo a b).map ⟨Pos.val, Pos.val_injective⟩ = Ioo (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Ioo, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans hn.left⟩, hn, rfl⟩⟩
 
-theorem map_val_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ) b :=
+theorem map_val_uIcc : (uIcc a b).map ⟨Pos.val, Pos.val_injective⟩ = uIcc (a : ℕ) b :=
   map_val_Icc _ _
 
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Icc := map_val_Icc
@@ -56,20 +56,24 @@ theorem map_val_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioo := map_val_Ioo
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_uIcc := map_val_uIcc
 
-theorem Icc_eq_finset_preimage : Icc a b = (Icc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+theorem Icc_eq_finset_preimage :
+    Icc a b = (Icc (a : ℕ) b).preimage Pos.val Pos.val_injective.injOn := by
   ext; simp
 
-theorem Ico_eq_finset_preimage : Ico a b = (Ico (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+theorem Ico_eq_finset_preimage :
+    Ico a b = (Ico (a : ℕ) b).preimage Pos.val Pos.val_injective.injOn := by
   ext; simp
 
-theorem Ioc_eq_finset_preimage : Ioc a b = (Ioc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+theorem Ioc_eq_finset_preimage :
+    Ioc a b = (Ioc (a : ℕ) b).preimage Pos.val Pos.val_injective.injOn := by
   ext; simp
 
-theorem Ioo_eq_finset_preimage : Ioo a b = (Ioo (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+theorem Ioo_eq_finset_preimage :
+    Ioo a b = (Ioo (a : ℕ) b).preimage Pos.val Pos.val_injective.injOn := by
   ext; simp
 
 theorem uIcc_eq_finset_preimage :
-    uIcc a b = (uIcc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+    uIcc a b = (uIcc (a : ℕ) b).preimage Pos.val Pos.val_injective.injOn := by
   ext; simp
 
 @[deprecated (since := "2026-12-16")] alias Icc_eq_finset_subtype := Icc_eq_finset_preimage
