@@ -99,6 +99,12 @@ theorem besselPotential_compL_besselPotential (s s' : ℝ) :
   ext f : 1
   exact besselPotential_besselPotential_apply s s' f
 
+theorem besselPotential_fourierMultiplierCLM_comm (s : ℝ) {g : E → ℂ} (hg : g.HasTemperateGrowth)
+    (f : 𝓢'(E, F)) :
+    besselPotential E F s (fourierMultiplierCLM F g f) =
+      fourierMultiplierCLM F g (besselPotential E F s f) := by
+  rw [besselPotential, fourierMultiplierCLM_comm (by fun_prop) hg]
+
 theorem besselPotential_neg_apply_eq_iff (s : ℝ) (f g : 𝓢'(E, F)) :
     besselPotential E F (-s) f = g ↔ besselPotential E F s g = f := by
   constructor <;>

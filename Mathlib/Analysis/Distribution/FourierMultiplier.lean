@@ -69,6 +69,26 @@ theorem fourierMultiplierCLM_smul {g : E → 𝕜} (hg : g.HasTemperateGrowth) (
   simp [fourierMultiplierCLM_apply, smulLeftCLM_smul hg]
 
 variable (F) in
+theorem fourierMultiplierCLM_add {g₁ g₂ : E → 𝕜}
+    (hg₁ : g₁.HasTemperateGrowth) (hg₂ : g₂.HasTemperateGrowth) :
+    fourierMultiplierCLM F (g₁ + g₂) = fourierMultiplierCLM F g₁ + fourierMultiplierCLM F g₂ := by
+  ext1 f
+  simp [fourierMultiplierCLM_apply, smulLeftCLM_add hg₁ hg₂]
+
+variable (F) in
+theorem fourierMultiplierCLM_sub {g₁ g₂ : E → 𝕜}
+    (hg₁ : g₁.HasTemperateGrowth) (hg₂ : g₂.HasTemperateGrowth) :
+    fourierMultiplierCLM F (g₁ - g₂) = fourierMultiplierCLM F g₁ - fourierMultiplierCLM F g₂ := by
+  ext1 f
+  simp [fourierMultiplierCLM_apply, smulLeftCLM_sub hg₁ hg₂]
+
+variable (F) in
+theorem fourierMultiplierCLM_neg {g : E → 𝕜} (hg : g.HasTemperateGrowth) :
+    fourierMultiplierCLM F (-g) = -fourierMultiplierCLM F g := by
+  ext1 f
+  simp [fourierMultiplierCLM_apply, smulLeftCLM_neg hg]
+
+variable (F) in
 theorem fourierMultiplierCLM_sum {g : ι → E → 𝕜} {s : Finset ι}
     (hg : ∀ i ∈ s, (g i).HasTemperateGrowth) :
     fourierMultiplierCLM F (∑ i ∈ s, g i ·) = ∑ i ∈ s, fourierMultiplierCLM F (g i) := by
@@ -95,6 +115,13 @@ theorem fourierMultiplierCLM_compL_fourierMultiplierCLM {g₁ g₂ : E → 𝕜}
     fourierMultiplierCLM F (g₁ * g₂) := by
   ext1 f
   simp [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂]
+
+theorem fourierMultiplierCLM_comm {g₁ g₂ : E → ℂ} (hg₁ : g₁.HasTemperateGrowth)
+    (hg₂ : g₂.HasTemperateGrowth) (f : 𝓢(E, F)) :
+    fourierMultiplierCLM F g₁ (fourierMultiplierCLM F g₂ f) =
+      fourierMultiplierCLM F g₂ (fourierMultiplierCLM F g₁ f) := by
+  rw [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂,
+    fourierMultiplierCLM_fourierMultiplierCLM_apply hg₂ hg₁, mul_comm]
 
 open LineDeriv Real
 
@@ -172,10 +199,37 @@ theorem fourierMultiplierCLM_compL_fourierMultiplierCLM {g₁ g₂ : E → ℂ}
   ext1 f
   simp [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂]
 
+theorem fourierMultiplierCLM_comm {g₁ g₂ : E → ℂ} (hg₁ : g₁.HasTemperateGrowth)
+    (hg₂ : g₂.HasTemperateGrowth) (f : 𝓢'(E, F)) :
+    fourierMultiplierCLM F g₁ (fourierMultiplierCLM F g₂ f) =
+      fourierMultiplierCLM F g₂ (fourierMultiplierCLM F g₁ f) := by
+  rw [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₂ hg₁,
+    fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂, mul_comm]
+
 theorem fourierMultiplierCLM_smul {g : E → ℂ} (hg : g.HasTemperateGrowth) (c : ℂ) :
     fourierMultiplierCLM F (c • g) = c • fourierMultiplierCLM F g := by
   ext1 f
   simp [fourierMultiplierCLM_apply, smulLeftCLM_smul hg]
+
+variable (F) in
+theorem fourierMultiplierCLM_add {g₁ g₂ : E → ℂ}
+    (hg₁ : g₁.HasTemperateGrowth) (hg₂ : g₂.HasTemperateGrowth) :
+    fourierMultiplierCLM F (g₁ + g₂) = fourierMultiplierCLM F g₁ + fourierMultiplierCLM F g₂ := by
+  ext f u : 2
+  simp [SchwartzMap.smulLeftCLM_add hg₁ hg₂]
+
+variable (F) in
+theorem fourierMultiplierCLM_sub {g₁ g₂ : E → ℂ}
+    (hg₁ : g₁.HasTemperateGrowth) (hg₂ : g₂.HasTemperateGrowth) :
+    fourierMultiplierCLM F (g₁ - g₂) = fourierMultiplierCLM F g₁ - fourierMultiplierCLM F g₂ := by
+  ext f u : 2
+  simp [SchwartzMap.smulLeftCLM_sub hg₁ hg₂]
+
+variable (F) in
+theorem fourierMultiplierCLM_neg {g : E → ℂ} (hg : g.HasTemperateGrowth) :
+    fourierMultiplierCLM F (-g) = -fourierMultiplierCLM F g := by
+  ext f u : 2
+  simp [SchwartzMap.smulLeftCLM_neg hg]
 
 variable (F) in
 theorem fourierMultiplierCLM_sum {g : ι → E → ℂ} {s : Finset ι}
