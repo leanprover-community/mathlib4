@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.SetToL1.L1
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension of set functions to integrable functions
 
@@ -163,7 +160,7 @@ theorem setToFun_finsetSum' (hT : DominatedFinMeasAdditive μ T C) {ι} (s : Fin
   revert hf
   refine Finset.induction_on s ?_ ?_
   · intro _
-    simp only [setToFun_zero, Finset.sum_empty]
+    simp
   · intro i s his ih hf
     simp only [his, Finset.sum_insert, not_false_iff]
     rw [setToFun_add hT (hf i (Finset.mem_insert_self i s)) _]
@@ -234,7 +231,7 @@ theorem setToFun_toL1 (hT : DominatedFinMeasAdditive μ T C) (hf : Integrable f 
 theorem setToFun_indicator_const [CompleteSpace F] (hT : DominatedFinMeasAdditive μ T C) {s : Set α}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : E) :
     setToFun μ T hT (s.indicator fun _ => x) = T s x := by
-  rw [setToFun_congr_ae hT (@indicatorConstLp_coeFn _ _ _ 1 _ _ _ hs hμs x).symm]
+  rw [setToFun_congr_ae hT (@indicatorConstLp_coeFn _ _ _ 1 _ _ _ hs.nullMeasurableSet hμs x).symm]
   rw [L1.setToFun_eq_setToL1 hT]
   exact L1.setToL1_indicatorConstLp hT hs hμs x
 
@@ -335,7 +332,7 @@ theorem tendsto_setToFun_of_L1 (hT : DominatedFinMeasAdditive μ T C) {ι} (f : 
     rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm']
     have M n : AEStronglyMeasurable ((F_lp n : α → E) - (f_lp : α → E)) μ :=
       (Lp.aestronglyMeasurable (F_lp n)).sub (Lp.aestronglyMeasurable f_lp)
-    simp_rw [eLpNorm_one_eq_lintegral_enorm (M _), Pi.sub_apply]
+    simp_rw [eLpNorm_one_eq_lintegral_eNorm (M _), Pi.sub_apply]
     refine (tendsto_congr' ?_).mp hfs
     filter_upwards [hfsi] with i hi
     refine lintegral_congr_ae ?_

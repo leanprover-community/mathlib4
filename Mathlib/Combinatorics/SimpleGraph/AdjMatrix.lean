@@ -24,23 +24,17 @@ properties to computational properties of the matrix.
   (1) every entry of `A` is `0` or `1`,
   (2) `A` is symmetric,
   (3) every diagonal entry of `A` is `0`.
-
 * `Matrix.IsAdjMatrix.toGraph`: for `A : Matrix V V α` and `h : A.IsAdjMatrix`,
   `h.toGraph` is the simple graph induced by `A`.
-
 * `Matrix.compl`: for `A : Matrix V V α`, `A.compl` is supposed to be
   the adjacency matrix of the complement graph of the graph induced by `A`.
-
 * `SimpleGraph.adjMatrix`: the adjacency matrix of a `SimpleGraph`.
-
 * `SimpleGraph.adjMatrix_pow_apply_eq_card_walk`: each entry of the `n`th power of
   a graph's adjacency matrix counts the number of length-`n` walks between the corresponding
   pair of vertices.
-
 -/
 
 @[expose] public section
-
 
 open Matrix
 
@@ -108,11 +102,8 @@ def toGraph [MulZeroOneClass α] [Nontrivial α] (h : IsAdjMatrix A) : SimpleGra
   Adj i j := A i j = 1
   symm.symm i j hij := by rwa [h.symm.apply i j]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [MulZeroOneClass α] [Nontrivial α] [DecidableEq α] (h : IsAdjMatrix A) :
-    DecidableRel h.toGraph.Adj := by
-  simp only [toGraph]
-  infer_instance
+    DecidableRel h.toGraph.Adj := fun i j ↦ inferInstanceAs (Decidable (A i j = 1))
 
 variable (A) in
 /-- A homomorphism of the graph of a submatrix of an adjacency matrix to the graph of the
@@ -172,7 +163,7 @@ theorem compl_apply_diag [Zero α] [One α] (i : V) : A.compl i i = 0 := by simp
 
 @[simp]
 theorem compl_apply [Zero α] [One α] (i j : V) : A.compl i j = 0 ∨ A.compl i j = 1 := by
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `simp`. This is probably a problem at Mathlib's end rather than `grind`'s,
   as we are relying on seeing through the definition of `Matrix`, and `of`. -/
@@ -191,7 +182,7 @@ theorem isAdjMatrix_compl [Zero α] [One α] (h : A.IsSymm) : IsAdjMatrix A.comp
 theorem IsAdjMatrix.compl_inj [Zero α] [One α] {A B : Matrix V V α}
     (hA : A.IsAdjMatrix) (hB : B.IsAdjMatrix) : A.compl = B.compl ↔ A = B :=
   ⟨fun h ↦ ext fun i j ↦ by
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
     without the `simp`. This is probably a problem at Mathlib's end rather than `grind`'s,
     as we are relying on seeing through the definition of `Matrix`, and `of`.
@@ -201,7 +192,7 @@ theorem IsAdjMatrix.compl_inj [Zero α] [One α] {A B : Matrix V V α}
 @[simp] theorem IsAdjMatrix.compl_compl [Zero α] [One α] {A : Matrix V V α} (hA : A.IsAdjMatrix) :
     A.compl.compl = A := by
   ext
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `simp`. This is probably a problem at Mathlib's end rather than `grind`'s,
   as we are relying on seeing through the definition of `Matrix`, and `of`. The original proof was:
@@ -366,12 +357,12 @@ theorem adjMatrix_vecMul_apply [NonAssocSemiring α] (v : V) (vec : V → α) :
   rw [← transpose_apply (adjMatrix α G) x v, transpose_adjMatrix]
 
 @[simp]
-theorem adjMatrix_mul_apply [NonAssocSemiring α] (M : Matrix V V α) (v w : V) :
+theorem adjMatrix_mul_apply [NonAssocSemiring α] (M : Matrix V W α) (v : V) (w : W) :
     (G.adjMatrix α * M) v w = ∑ u ∈ G.neighborFinset v, M u w := by
   simp [Matrix.mul_apply, neighborFinset_eq_filter, sum_filter]
 
 @[simp]
-theorem mul_adjMatrix_apply [NonAssocSemiring α] (M : Matrix V V α) (v w : V) :
+theorem mul_adjMatrix_apply [NonAssocSemiring α] (M : Matrix W V α) (v : W) (w : V) :
     (M * G.adjMatrix α) v w = ∑ u ∈ G.neighborFinset w, M v u := by
   simp [Matrix.mul_apply, neighborFinset_eq_filter, sum_filter, adj_comm]
 
@@ -415,7 +406,7 @@ theorem adjMatrix_pow_apply_eq_card_walk [DecidableEq V] [Semiring α] (n : ℕ)
       rw [Function.onFun, disjoint_iff_inf_le]
       intro p hp
       simp only [mem_inter, mem_map] at hp
-      obtain ⟨⟨px, _, rfl⟩, ⟨py, hpy, hp⟩⟩ := hp
+      obtain ⟨⟨px, -, rfl⟩, ⟨py, hpy, hp⟩⟩ := hp
       cases hp
       simp at hxy
 

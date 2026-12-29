@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.Normed.Ring.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ultrametric norms on rings where the norm of one is one
 
@@ -22,7 +19,7 @@ The norm must send one to one.
 * `norm_intCast_le_one`:
   the norm of the image of an integer in the ring is always less than or equal to one
 
-## Implementation details
+## Implementation notes
 
 A `[NormedRing R]` only assumes a submultiplicative norm and does not have `[NormOneClass R]`.
 The weakest ring-like structure that has a bundled norm such that `‖1‖ = 1` is
@@ -66,7 +63,7 @@ variable (R)
 lemma nnNorm_natCast_le_one (n : ℕ) :
     ‖(n : R)‖₊ ≤ 1 := by
   induction n with
-  | zero => simp only [Nat.cast_zero, nnNorm_zero, zero_le]
+  | zero => simp
   | succ n hn => simpa only [Nat.cast_add, Nat.cast_one, hn, max_eq_right] using
     nnNorm_add_one_le_max_nnNorm_one (n : R)
 

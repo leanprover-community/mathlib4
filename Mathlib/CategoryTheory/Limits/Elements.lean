@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Emily Riehl
+Authors: Julia Himmel, Emily Riehl
 -/
 module
 
@@ -20,8 +20,7 @@ the category of elements of `A` has limits of shape `I` and the forgetful functo
 
 ## Further results
 
-- If `A` is (co)representable, then `A.Elements` has an initial object.
-
+* If `A` is (co)representable, then `A.Elements` has an initial object.
 -/
 
 @[expose] public section
@@ -46,11 +45,11 @@ variable (F : I ⥤ A.Elements)
 
 /-- (implementation) A system `(Fi, fi)_i` of elements induces an element in `lim_i A(Fi)`. -/
 noncomputable def liftedConeElement' : limit ((F ⋙ π A) ⋙ A) :=
-  Types.Limit.mk _ (fun i => (F.obj i).2) (by simp)
+  Types.Limit.mk _ (fun i => (F.obj i).val) (by simp)
 
 @[simp]
 lemma π_liftedConeElement' (i : I) :
-    dsimp% limit.π ((F ⋙ π A) ⋙ A) i (liftedConeElement' F) = (F.obj i).2 :=
+    dsimp% limit.π ((F ⋙ π A) ⋙ A) i (liftedConeElement' F) = (F.obj i).val :=
   Types.Limit.π_mk _ _ _ _
 
 variable [HasLimitsOfShape I C] [PreservesLimitsOfShape I A]
@@ -70,8 +69,6 @@ lemma map_lift_mapCone (c : Cone F) :
 @[simp]
 lemma map_π_liftedConeElement (i : I) :
     dsimp% A.map (limit.π (F ⋙ π A) i) (liftedConeElement F) = (F.obj i).val := by
-  have := ConcreteCategory.congr_hom
-    (preservesLimitIso_inv_π A (F ⋙ π A) i) (liftedConeElement' F)
   simp [liftedConeElement, ← comp_apply]
 
 /-- (implementation) The constructed limit cone. -/

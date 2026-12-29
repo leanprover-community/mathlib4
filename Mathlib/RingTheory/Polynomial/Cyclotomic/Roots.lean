@@ -25,7 +25,7 @@ root of unity.
   `n`-th root of unity `μ`.
 * `Polynomial.cyclotomic.irreducible` : `cyclotomic n ℤ` is irreducible.
 
-## Implementation details
+## Implementation notes
 
 To prove `Polynomial.cyclotomic.irreducible`, the irreducibility of `cyclotomic n ℤ`, we show in
 `Polynomial.cyclotomic_eq_minpoly` that `cyclotomic n ℤ` is the minimal polynomial of any `n`-th
@@ -33,7 +33,6 @@ primitive root of unity `μ : K`, where `K` is a field of characteristic `0`.
 -/
 
 public section
-
 
 namespace Polynomial
 
@@ -106,7 +105,7 @@ theorem roots_cyclotomic_nodup [NeZero (n : R)] : (cyclotomic n R).roots.Nodup :
   obtain h | ⟨ζ, hζ⟩ := (cyclotomic n R).roots.empty_or_exists_mem
   · exact h.symm ▸ Multiset.nodup_zero
   rw [mem_roots <| cyclotomic_ne_zero n R, isRoot_cyclotomic_iff] at hζ
-  refine Multiset.nodup_of_le
+  exact Multiset.nodup_of_le
     (roots.le_of_dvd (X_pow_sub_C_ne_zero (NeZero.pos_of_neZero_natCast R) 1) <|
       cyclotomic.dvd_X_pow_sub_one n R) hζ.nthRoots_one_nodup
 
@@ -150,9 +149,11 @@ theorem cyclotomic_injective [CharZero R] : Function.Injective fun n => cyclotom
     replace hprim := hprim.eq_orderOf
     rwa [← IsPrimitiveRoot.eq_orderOf hroot] at hprim
 
-/-- The minimal polynomial of a primitive `n`-th root of unity `μ` divides `cyclotomic n ℤ`. -/
-theorem _root_.IsPrimitiveRoot.minpoly_dvd_cyclotomic {n : ℕ} {K : Type*} [Field K] {μ : K}
-    (h : IsPrimitiveRoot μ n) (hpos : 0 < n) [CharZero K] : minpoly ℤ μ ∣ cyclotomic n ℤ := by
+/-- The minimal polynomial over an integrally closed domain `A` of a primitive `n`-th root of
+unity `μ` divides `cyclotomic n A`. -/
+theorem _root_.IsPrimitiveRoot.minpoly_dvd_cyclotomic {A R : Type*} [CommRing A] [IsDomain A]
+    [IsIntegrallyClosed A] [CommRing R] [IsDomain R] [Algebra A R] [Module.IsTorsionFree A R]
+    {μ : R} {n : ℕ} (h : IsPrimitiveRoot μ n) (hpos : 0 < n) : minpoly A μ ∣ cyclotomic n A := by
   apply minpoly.isIntegrallyClosed_dvd (h.isIntegral hpos)
   simpa [aeval_def, eval₂_eq_eval_map, IsRoot.def] using h.isRoot_cyclotomic hpos
 
@@ -168,8 +169,8 @@ theorem _root_.IsPrimitiveRoot.minpoly_eq_cyclotomic_of_irreducible {K : Type*} 
   rwa [aeval_def, eval₂_eq_eval_map, map_cyclotomic, ← IsRoot.def, isRoot_cyclotomic_iff]
 
 /-- `cyclotomic n ℤ` is the minimal polynomial of a primitive `n`-th root of unity `μ`. -/
-theorem cyclotomic_eq_minpoly {n : ℕ} {K : Type*} [Field K] {μ : K} (h : IsPrimitiveRoot μ n)
-    (hpos : 0 < n) [CharZero K] : cyclotomic n ℤ = minpoly ℤ μ := by
+theorem cyclotomic_eq_minpoly {n : ℕ} {R : Type*} [CommRing R] [IsDomain R] {μ : R}
+    (h : IsPrimitiveRoot μ n) (hpos : 0 < n) [CharZero R] : cyclotomic n ℤ = minpoly ℤ μ := by
   refine eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic (IsPrimitiveRoot.isIntegral h hpos))
     (cyclotomic.monic n ℤ) (h.minpoly_dvd_cyclotomic hpos) ?_
   simpa [natDegree_cyclotomic n ℤ] using totient_le_degree_minpoly h
@@ -218,11 +219,11 @@ variable {p : ℕ} {ζ : K}
 
 /-- For a prime `p`, a ℚ-linear combination `∑_{i < p} αᵢ ζⁱ` vanishes if and only if all
 coefficients `αᵢ` are equal. This follows from the irreducibility of the `p`-th cyclotomic
-polynomial. See de Launey–Flannery, *Algebraic Design Theory*, Lemma 2.8.5. -/
+polynomial. See de Launey–Flannery, _Algebraic Design Theory_, Lemma 2.8.5. -/
 lemma sum_eq_zero_iff_forall_eq (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℚ) :
     ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j := by
   have : Fact p.Prime := ⟨hp⟩
-  let P : ℚ[X] := ∑ i, C (α i) * X ^ i.1
+  let P : ℚ[X] := ∑ i, C (α i) * X ^ i.val
   have hP (i : Fin p) : α i = P.coeff i := by simp [P, ← Fin.ext_iff]
   have hP' : P.degree ≤ ↑(p - 1) :=
     (degree_sum_le ..).trans (Finset.sup_le fun _ _ ↦ by grw [degree_C_mul_X_pow_le]; simp; grind)

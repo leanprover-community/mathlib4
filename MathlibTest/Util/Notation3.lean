@@ -3,6 +3,9 @@ module
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Util.Notation3
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.style.setOption false
 set_option pp.unicode.fun true
 set_option autoImplicit true
@@ -65,7 +68,6 @@ set_option pp.tagAppFns true
 #guard_msgs in #eval testTagAppFns ``Filter.eventually
 end
 
-
 -- Testing lambda expressions:
 notation3 "∀ᶠ' " f ", " p => Filter.eventually (fun x => (p : _ → _) x) f
 /-- info: ∀ᶠ' Filter.atTop, fun x ↦ x < 3 : Prop -/
@@ -113,9 +115,10 @@ notation3 "MyUnit'0" => (0 : MyUnit')
 /-- info: 0 : ℕ -/
 #guard_msgs in #check 0
 
-notation3 "%[" (x", "* => foldr (a b => a :: b) []) "]" => x
-/-- info: %[1, 2, 3] : List ℕ -/
-#guard_msgs in #check %[1, 2, 3]
+-- `%[...]` is core's auxiliary syntax for long list literals, so pick a free token here.
+notation3 "%%[" (x", "* => foldr (a b => a :: b) []) "]" => x
+/-- info: %%[1, 2, 3] : List ℕ -/
+#guard_msgs in #check %%[1, 2, 3]
 
 def foo (a : Nat) (f : Nat → Nat) := a + f a
 def bar (a b : Nat) := a * b
@@ -184,6 +187,30 @@ warning: Was not able to generate a pretty printer for this notation. If you do 
 notation3 "error" => idStr Nat.zero
 
 section
+-- Tactic blocks in the expansion are ignored when generating the pretty printer.
+set_option linter.unusedTactic false
+local notation3 "#" n => Fin.mk n (by decide)
+
+/-- info: #1 : Fin 5 -/
+#guard_msgs in #check (#1 : Fin 5)
+
+-- Since proofs are not matched, this also applies to proofs not produced by the tactic block.
+/-- info: fun h ↦ #1 : 1 < 5 → Fin 5 -/
+#guard_msgs in #check fun h : 1 < 5 => (Fin.mk 1 h : Fin 5)
+
+-- In particular, this does not round-trip, since `decide` cannot prove `n < 5`.
+/-- info: fun n h ↦ #n : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in #check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
+
+-- Setting `pp.proofs` turns this off, so that proofs are not hidden by the notation.
+/-- info: fun n h ↦ ⟨n, h⟩ : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in
+set_option pp.proofs true in
+#check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
+
+def addLt (n : ℕ) (_ : n < 5) (m : ℕ) : ℕ := n + m
+
+-- Tactic blocks producing data are not ignored, since the notation would then match any value.
 /--
 warning: Was not able to generate a pretty printer for this notation. If you do not expect it to be
 pretty printable, then you can use `notation3 (prettyPrint := false)`. If the notation expansion
@@ -191,7 +218,11 @@ refers to section variables, be sure to do `local notation3`. Otherwise, you mig
 the notation expansion to make it matchable; pretty printing relies on deriving an expression
 matcher from the expansion. (Use `set_option trace.notation3 true` to get some debug information.)
 -/
-#guard_msgs (warning, drop error) in local notation3 "#" n => Fin.mk n (by decide)
+#guard_msgs (warning, drop error) in
+local notation3 "addLt3" n => addLt n (by decide) (by exact 3)
+
+/-- info: addLt 1 ⋯ 7 : ℕ -/
+#guard_msgs in #check addLt 1 (by decide) 7
 end
 
 section
@@ -247,7 +278,6 @@ notation3 "δNat" => (default : Nat)
 /-- info: δNat : ℕ -/
 #guard_msgs in #check @default Nat (Inhabited.mk 5)
 
-
 notation3 "(" "ignorez " "SVP" ")" => Sort _
 notation3 "Objet " "mathématique " "supérieur" => Type _
 notation3 "Énoncé" => Prop
@@ -264,3 +294,32 @@ notation3 "Objet " "mathématique" => Type
 #guard_msgs in #check PSum
 
 end Test
+
+section noWs
+
+def noWsTest (a b : Nat) : Nat := a + b
+
+local notation3:max a (noWs) "[|" b "]" => noWsTest a b
+
+variable (m n : Nat)
+
+/-- info: m[|n] : ℕ -/
+#guard_msgs in #check m[|n]
+
+/-- info: (m + 1)[|n] : ℕ -/
+#guard_msgs in #check (m + 1)[|n]
+
+-- Whitespace before `[|` is rejected.
+/-- info: false -/
+#guard_msgs in
+run_cmd Lean.logInfo m!"{(Lean.Parser.runParserCategory (← Lean.getEnv) `term "m [|n]").toBool}"
+
+-- Test the pretty-printing of `notation3` itself.
+/-- info: `notation3:max a (noWs) "[|" b "]" => noWsTest a b` -/
+#guard_msgs in
+run_cmd do
+  let .ok stx := Lean.Parser.runParserCategory (← Lean.getEnv) `command
+    "notation3:max a (noWs) \"[|\" b \"]\" => noWsTest a b" | unreachable!
+  Lean.logInfo m!"`{← Lean.Elab.Command.liftCoreM <| Lean.PrettyPrinter.ppCommand ⟨stx⟩}`"
+
+end noWs

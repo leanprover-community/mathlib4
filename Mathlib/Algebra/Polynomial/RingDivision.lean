@@ -15,7 +15,6 @@ import Mathlib.Tactic.ComputeDegree
 # Theory of univariate polynomials
 
 We prove basic results about univariate polynomials.
-
 -/
 
 @[expose] public section
@@ -116,7 +115,6 @@ theorem trailingDegree_mul : (p * q).trailingDegree = p.trailingDegree + q.trail
 
 end NoZeroDivisors
 
-
 section CommRing
 
 variable [CommRing R]
@@ -153,7 +151,7 @@ end nonZeroDivisors
 lemma _root_.Irreducible.aeval_ne_zero_of_natDegree_ne_one [IsDomain R] [Ring S] [Algebra R S]
     [FaithfulSMul R S] {p : R[X]} (hp : Irreducible p) (hdeg : p.natDegree ≠ 1) {x : S}
     (hx : x ∈ (algebraMap R S).range) : p.aeval x ≠ 0 := by
-  obtain ⟨_, rfl⟩ := hx
+  obtain ⟨-, rfl⟩ := hx
   rw [aeval_algebraMap_apply_eq_algebraMap_eval]
   exact fun heq ↦ hp.not_isRoot_of_natDegree_ne_one hdeg <|
     FaithfulSMul.algebraMap_injective _ _ <| map_zero (algebraMap R S) ▸ heq
@@ -289,7 +287,7 @@ lemma aeval_ne_zero_of_isCoprime {R} [CommSemiring R] [Nontrivial S] [Semiring S
   by_contra! ⟨hp, hq⟩
   rcases h with ⟨_, _, h⟩
   apply_fun aeval s at h
-  simp only [map_add, map_mul, map_one, hp, hq, mul_zero, add_zero, zero_ne_one] at h
+  simp [hp, hq] at h
 
 theorem isCoprime_X_sub_C_of_isUnit_sub {R} [CommRing R] {a b : R} (h : IsUnit (a - b)) :
     IsCoprime (X - C a) (X - C b) :=

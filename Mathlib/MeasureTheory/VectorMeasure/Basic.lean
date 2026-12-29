@@ -14,7 +14,6 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Topology.Metrizable.Uniformity
 
 /-!
-
 # Basic API for vector measures
 
 This file develops the basic consequences of countable additivity for vector measures, equips
@@ -64,7 +63,7 @@ theorem m_iUnion (v : VectorMeasure α M) {f : ℕ → Set α} (hf₁ : ∀ i, M
 
 theorem ext_iff (v w : VectorMeasure α M) : v = w ↔ ∀ i : Set α, MeasurableSet i → v i = w i := by
   constructor
-  · rintro rfl _ _
+  · rintro rfl - -
     rfl
   · rw [DFunLike.ext_iff]
     intro h i
@@ -104,8 +103,8 @@ theorem of_biUnion {ι : Type*} {s : Set ι} {f : ι → Set α} (hs : s.Countab
   have := hs.toEncodable
   rw [biUnion_eq_iUnion]
   apply of_disjoint_iUnion
-  · exact fun x ↦ h x x.2
-  · exact hd.on_injective Subtype.coe_injective fun x => x.2
+  · exact fun x ↦ h x x.property
+  · exact hd.on_injective Subtype.coe_injective fun x => x.property
 
 theorem of_biUnion_finset {ι : Type*} {s : Finset ι} {f : ι → Set α} (hd : PairwiseDisjoint (↑s) f)
     (hm : ∀ b ∈ s, MeasurableSet (f b)) : v (⋃ b ∈ s, f b) = ∑ p ∈ s, v (f p) := by

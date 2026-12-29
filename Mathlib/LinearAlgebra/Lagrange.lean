@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Polynomial.Basic
 # Lagrange interpolation
 
 ## Main definitions
+
 * In everything that follows, `s : Finset ι` is a finite set of indices, with `v : ι → F` an
   indexing of the field over some type. We call the image of `v` on `s` the interpolation nodes,
   though strictly unique nodes are only defined when `v` is injective on `s`.
@@ -27,7 +28,6 @@ public import Mathlib.RingTheory.Polynomial.Basic
 -/
 
 @[expose] public section
-
 
 open Polynomial
 
@@ -265,7 +265,7 @@ theorem sum_basis (hvs : Set.InjOn v s) (hs : s.Nonempty) :
     rw [eval_finsetSum, eval_one, ← add_sum_erase _ _ hi, eval_basis_self hvs hi,
       add_eq_left]
     refine sum_eq_zero fun j hj => ?_
-    rcases mem_erase.mp hj with ⟨hij, _⟩
+    rcases mem_erase.mp hj with ⟨hij, -⟩
     rw [eval_basis_of_ne hij hi]
 
 theorem basisDivisor_add_symm {x y : F} (hxy : x ≠ y) :
@@ -381,7 +381,7 @@ theorem eq_interpolate_iff {f : F[X]} (hvs : Set.InjOn v s) :
 /-- Lagrange interpolation induces isomorphism between functions from `s`
 and polynomials of degree less than `Fintype.card ι`. -/
 def funEquivDegreeLT (hvs : Set.InjOn v s) : degreeLT F #s ≃ₗ[F] s → F where
-  toFun f i := f.1.eval (v i)
+  toFun f i := f.val.eval (v i)
   map_add' _ _ := funext fun _ => eval_add
   map_smul' c f := funext <| by simp
   invFun r :=
@@ -425,7 +425,7 @@ theorem interpolate_eq_sum_interpolate_insert_sdiff (hvt : Set.InjOn v t) (hs : 
           (mem_insert_self _ _),
         mul_one, add_eq_left]
       refine sum_eq_zero fun j hj => ?_
-      rcases mem_erase.mp hj with ⟨hij, _⟩
+      rcases mem_erase.mp hj with ⟨hij, -⟩
       rw [eval_basis_of_ne hij hi', mul_zero]
     · have H : (∑ j ∈ s, eval (v i) (Lagrange.basis s v j)) = 1 := by
         rw [← eval_finsetSum, sum_basis (hvt.mono hst) hs, eval_one]
@@ -527,7 +527,8 @@ variable {s : Finset ι} {v : ι → R}
 
 open Finset Polynomial
 
-/-- `nodal s v` is the unique monic polynomial whose roots are the nodes defined by `v` and `s`.
+/--
+`nodal s v` is the unique monic polynomial whose roots are the nodes defined by `v` and `s`.
 
 That is, the roots of `nodal s v` are exactly the image of `v` on `s`,
 with appropriate multiplicity.
@@ -690,11 +691,12 @@ theorem sum_nodalWeight_mul_inv_sub_ne_zero (hvs : Set.InjOn v s) (hx : ∀ i �
       (eval_interpolate_not_at_node 1 hx).symm
 
 /-- This is the second barycentric form of the Lagrange interpolant. -/
-theorem eval_interpolate_not_at_node' (hvs : Set.InjOn v s) (hs : s.Nonempty)
-    (hx : ∀ i ∈ s, x ≠ v i) :
+theorem eval_interpolate_not_at_node' (hvs : Set.InjOn v s) (hx : ∀ i ∈ s, x ≠ v i) :
     eval x (interpolate s v r) =
       (∑ i ∈ s, nodalWeight s v i * (x - v i)⁻¹ * r i) /
         ∑ i ∈ s, nodalWeight s v i * (x - v i)⁻¹ := by
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp
   rw [← div_one (eval x (interpolate s v r)), ← @eval_one _ _ x, ← interpolate_one hvs hs,
     eval_interpolate_not_at_node r hx, eval_interpolate_not_at_node 1 hx]
   simp only [mul_div_mul_left _ _ (eval_nodal_not_at_node hx), Pi.one_apply, mul_one]

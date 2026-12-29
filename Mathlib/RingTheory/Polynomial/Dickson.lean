@@ -39,7 +39,7 @@ When `a=0` they are just the family of monomials `X ^ n`.
 
 ## References
 
-* [R. Lidl, G. L. Mullen and G. Turnwald, _Dickson polynomials_][MR1237403]
+* {cite "MR1237403"}[R. Lidl, G. L. Mullen and G. Turnwald, _Dickson polynomials_]
 
 ## TODO
 
@@ -51,7 +51,6 @@ When `a=0` they are just the family of monomials `X ^ n`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -110,14 +109,12 @@ theorem dickson_two_zero : ∀ n : ℕ, dickson 2 (0 : R) n = X ^ n
 section Dickson
 
 /-!
-
 ### A Lambda structure on `ℤ[X]`
 
 Mathlib doesn't currently know what a Lambda ring is.
 But once it does, we can endow `ℤ[X]` with a Lambda structure
 in terms of the `dickson 1 1` polynomials defined below.
 There is exactly one other Lambda structure on `ℤ[X]` in terms of binomial polynomials.
-
 -/
 
 theorem dickson_one_one_eval_add_inv (x y : R) (h : x * y = 1) :
@@ -209,9 +206,6 @@ theorem dickson_one_one_zmod_p (p : ℕ) [Fact p.Prime] : dickson 1 (1 : ZMod p)
   obtain ⟨K, _, _, H⟩ : ∃ (K : Type) (_ : Field K), ∃ _ : CharP K p, Infinite K := by
     let K := FractionRing (Polynomial (ZMod p))
     let f : ZMod p →+* K := (algebraMap _ (FractionRing _)).comp C
-    have : CharP K p := by
-      rw [← f.charP_iff_charP]
-      infer_instance
     have : Infinite K :=
       Infinite.of_injective (algebraMap (Polynomial (ZMod p)) (FractionRing (Polynomial (ZMod p))))
         (IsFractionRing.injective _ _)
@@ -221,7 +215,7 @@ theorem dickson_one_one_zmod_p (p : ℕ) [Fact p.Prime] : dickson 1 (1 : ZMod p)
   apply eq_of_infinite_eval_eq
   -- The two polynomials agree on all `x` of the form `x = y + y⁻¹`.
   apply @Set.Infinite.mono _ { x : K | ∃ y, x = y + y⁻¹ ∧ y ≠ 0 }
-  · rintro _ ⟨x, rfl, hx⟩
+  · rintro - ⟨x, rfl, hx⟩
     simp only [eval_X, eval_pow, Set.mem_ofPred_eq, ZMod.cast_one', add_pow_char,
       dickson_one_one_eval_add_inv _ _ (mul_inv_cancel₀ hx), ZMod.castHom_apply]
   -- Now we need to show that the set of such `x` is infinite.

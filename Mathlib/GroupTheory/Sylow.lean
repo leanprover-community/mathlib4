@@ -43,7 +43,6 @@ The Sylow theorems are the following results for every finite group `G` and ever
 
 @[expose] public section
 
-
 open MulAction Subgroup
 
 section InfiniteSylow
@@ -195,7 +194,7 @@ theorem subtype_injective {P Q : Sylow p G} {hP : P ≤ N} {hQ : Q ≤ N}
 
 end Sylow
 
-/-- A generalization of **Sylow's first theorem**.
+/-- A generalization of *Sylow's first theorem*.
   Every `p`-subgroup is contained in a Sylow `p`-subgroup. -/
 theorem IsPGroup.exists_le_sylow {P : Subgroup G} (hP : IsPGroup p P) : ∃ Q : Sylow p G, P ≤ Q :=
   Exists.elim
@@ -203,12 +202,13 @@ theorem IsPGroup.exists_le_sylow {P : Subgroup G} (hP : IsPGroup p P) : ∃ Q : 
       (fun c hc1 hc2 Q hQ =>
         ⟨{  carrier := ⋃ R : c, R
             one_mem' := ⟨Q, ⟨⟨Q, hQ⟩, rfl⟩, Q.one_mem⟩
-            inv_mem' := fun {_} ⟨_, ⟨R, rfl⟩, hg⟩ => ⟨R, ⟨R, rfl⟩, R.1.inv_mem hg⟩
+            inv_mem' := fun {_} ⟨_, ⟨R, rfl⟩, hg⟩ => ⟨R, ⟨R, rfl⟩, R.val.inv_mem hg⟩
             mul_mem' := fun {_} _ ⟨_, ⟨R, rfl⟩, hg⟩ ⟨_, ⟨S, rfl⟩, hh⟩ =>
-              (hc2.total R.2 S.2).elim (fun T => ⟨S, ⟨S, rfl⟩, S.1.mul_mem (T hg) hh⟩) fun T =>
-                ⟨R, ⟨R, rfl⟩, R.1.mul_mem hg (T hh)⟩ },
+              (hc2.total R.property S.property).elim
+                (fun T => ⟨S, ⟨S, rfl⟩, S.val.mul_mem (T hg) hh⟩)
+                fun T => ⟨R, ⟨R, rfl⟩, R.val.mul_mem hg (T hh)⟩ },
           fun ⟨g, _, ⟨S, rfl⟩, hg⟩ => by
-          refine Exists.imp (fun k hk => ?_) (hc1 S.2 ⟨g, hg⟩)
+          refine Exists.imp (fun k hk => ?_) (hc1 S.property ⟨g, hg⟩)
           rw [Subtype.ext_iff, coe_pow] at hk ⊢
           assumption, fun M hM _ hg => ⟨M, ⟨⟨M, hM⟩, rfl⟩, hg⟩⟩)
       P hP)
@@ -257,7 +257,8 @@ theorem finite_of_ker_is_pGroup {H : Type*} [Group H] {f : H →* G}
     (hf : IsPGroup p f.ker) [Finite (Sylow p G)] : Finite (Sylow p H) :=
   let h_exists := fun P : Sylow p H => P.exists_comap_eq_of_ker_isPGroup hf
   let g : Sylow p H → Sylow p G := fun P => Classical.choose (h_exists P)
-  have hg : ∀ P : Sylow p H, (g P).1.comap f = P := fun P => Classical.choose_spec (h_exists P)
+  have hg : ∀ P : Sylow p H, (g P).toSubgroup.comap f = P := fun P =>
+    Classical.choose_spec (h_exists P)
   Finite.of_injective g fun P Q h => ext (by rw [← hg, h]; exact (h_exists Q).choose_spec)
 
 /-- If `f : H →* G` is injective, then `Finite (Sylow p G)` implies `Finite (Sylow p H)`. -/
@@ -329,7 +330,7 @@ end Sylow
 
 theorem Subgroup.sylow_mem_fixedPoints_iff (H : Subgroup G) {P : Sylow p G} :
     P ∈ fixedPoints H (Sylow p G) ↔ H ≤ normalizer P := by
-  simp_rw [IsConcreteLE.le_iff, ← Sylow.smul_eq_iff_mem_normalizer]; exact Subtype.forall
+  simp_rw [le_iff_mem_imp_mem, ← Sylow.smul_eq_iff_mem_normalizer]; exact Subtype.forall
 
 theorem IsPGroup.inf_normalizer_sylow {P : Subgroup G} (hP : IsPGroup p P) (Q : Sylow p G) :
     P ⊓ normalizer Q = P ⊓ Q := by
@@ -342,21 +343,21 @@ theorem IsPGroup.sylow_mem_fixedPoints_iff {P : Subgroup G} (hP : IsPGroup p P) 
     Q ∈ fixedPoints P (Sylow p G) ↔ P ≤ Q := by
   rw [P.sylow_mem_fixedPoints_iff, ← inf_eq_left, hP.inf_normalizer_sylow, inf_eq_left]
 
-/-- A generalization of **Sylow's second theorem**.
+/-- A generalization of *Sylow's second theorem*.
   If the number of Sylow `p`-subgroups is finite, then all Sylow `p`-subgroups are conjugate. -/
 instance Sylow.isPretransitive_of_finite [hp : Fact p.Prime] [Finite (Sylow p G)] :
     IsPretransitive G (Sylow p G) :=
   ⟨fun P Q => by
     have H := fun {R : Sylow p G} {S : orbit G P} =>
       calc
-        S ∈ fixedPoints R (orbit G P) ↔ S.1 ∈ fixedPoints R (Sylow p G) :=
+        S ∈ fixedPoints R (orbit G P) ↔ S.val ∈ fixedPoints R (Sylow p G) :=
           forall_congr' fun a => Subtype.ext_iff
-        _ ↔ R.1 ≤ S := R.isPGroup.sylow_mem_fixedPoints_iff
-        _ ↔ S.1.1 = R := ⟨R.maximal_isPGroup.eq_of_ge S.val.isPGroup, ge_of_eq⟩
+        _ ↔ R.toSubgroup ≤ S := R.isPGroup.sylow_mem_fixedPoints_iff
+        _ ↔ S.val.toSubgroup = R := ⟨R.maximal_isPGroup.eq_of_ge S.val.isPGroup, ge_of_eq⟩
     suffices Set.Nonempty (fixedPoints Q (orbit G P)) by
       exact Exists.elim this fun R hR => by
         rw [← Sylow.ext (H.mp hR)]
-        exact R.2
+        exact R.property
     apply Q.isPGroup.nonempty_fixed_point_of_prime_not_dvd_card
     refine fun h => hp.out.not_dvd_one (Nat.modEq_zero_iff_dvd.mp ?_)
     calc
@@ -370,23 +371,23 @@ instance Sylow.isPretransitive_of_finite [hp : Fact p.Prime] [Finite (Sylow p G)
 
 variable (p) (G)
 
-/-- A generalization of **Sylow's third theorem**.
+/-- A generalization of *Sylow's third theorem*.
   If the number of Sylow `p`-subgroups is finite, then it is congruent to `1` modulo `p`. -/
 theorem card_sylow_modEq_one [Fact p.Prime] [Finite (Sylow p G)] :
     Nat.card (Sylow p G) ≡ 1 [MOD p] := by
   refine Sylow.nonempty.elim fun P : Sylow p G => ?_
-  have : fixedPoints P.1 (Sylow p G) = {P} :=
+  have : fixedPoints P.toSubgroup (Sylow p G) = {P} :=
     Set.ext fun Q : Sylow p G =>
       calc
         Q ∈ fixedPoints P (Sylow p G) ↔ P ≤ Q := P.isPGroup.sylow_mem_fixedPoints_iff
-        _ ↔ Q.1 = P.1 := ⟨P.maximal_isPGroup.eq_of_ge Q.isPGroup, ge_of_eq⟩
+        _ ↔ Q.toSubgroup = P.toSubgroup := ⟨P.maximal_isPGroup.eq_of_ge Q.isPGroup, ge_of_eq⟩
         _ ↔ Q ∈ {P} := Sylow.ext_iff.symm.trans Set.mem_singleton_iff.symm
   grw [P.isPGroup.card_modEq_card_fixedPoints]
   simp [this, Nat.ModEq.refl]
 
 theorem not_dvd_card_sylow [hp : Fact p.Prime] [Finite (Sylow p G)] : ¬p ∣ Nat.card (Sylow p G) :=
   fun h =>
-  hp.1.ne_one
+  hp.out.ne_one
     (Nat.dvd_one.mp
       ((Nat.modEq_iff_dvd' zero_le_one).mp
         ((Nat.modEq_zero_iff_dvd.mpr h).symm.trans (card_sylow_modEq_one p G))))
@@ -473,13 +474,13 @@ private theorem not_dvd_index_aux [hp : Fact p.Prime] (P : Sylow p G) [P.Normal]
     apply h.comap_of_ker_isPGroup
     rw [QuotientGroup.ker_mk']
     exact P.isPGroup
-  replace hp := mt orderOf_eq_one_iff.mpr (ne_of_eq_of_ne hx hp.1.ne_one)
+  replace hp := mt orderOf_eq_one_iff.mpr (ne_of_eq_of_ne hx hp.out.ne_one)
   rw [← zpowers_eq_bot, ← Ne, ← bot_lt_iff_ne_bot, ←
     comap_lt_comap_of_surjective (QuotientGroup.mk'_surjective _), MonoidHom.comap_bot,
     QuotientGroup.ker_mk'] at hp
   exact hp.ne' (P.maximal_isPGroup.eq_of_ge hQ hp.le)
 
-/-- A Sylow p-subgroup has index indivisible by `p`, assuming [N(P) : P] < ∞. -/
+/-- A Sylow `p`-subgroup has index indivisible by `p`, assuming `[N(P) : P] < ∞`. -/
 theorem not_dvd_index' [hp : Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (hP : P.relIndex (normalizer P) ≠ 0) : ¬ p ∣ P.index := by
   rw [← relIndex_mul_index le_normalizer, P.coe_coe, ← card_eq_index_normalizer]
@@ -487,7 +488,7 @@ theorem not_dvd_index' [hp : Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     Subgroup.normal_in_normalizer
   have : (P.subtype le_normalizer).FiniteIndex := ⟨hP⟩
   replace hP := not_dvd_index_aux (P.subtype le_normalizer)
-  exact hp.1.not_dvd_mul hP (not_dvd_card_sylow p G)
+  exact hp.out.not_dvd_mul hP (not_dvd_card_sylow p G)
 
 /-- A Sylow p-subgroup has index indivisible by `p`. -/
 theorem not_dvd_index [Fact p.Prime] (P : Sylow p G) [P.FiniteIndex] :
@@ -501,7 +502,7 @@ variable [Finite G] {G' : Type*} [Group G'] {f : G →* G'} (hf : Function.Surje
 
 /-- Surjective group homomorphisms map Sylow subgroups to Sylow subgroups. -/
 def mapSurjective [Fact p.Prime] (P : Sylow p G) : Sylow p G' where
-  toSubgroup := P.1.map f
+  toSubgroup := P.toSubgroup.map f
   maximal_isPGroup.left := P.isPGroup.map f
   maximal_isPGroup.right _ hQ hPQ := by
     refine (P.isPGroup.map f).toSylow ?_ |>.maximal_isPGroup.le_of_ge hQ hPQ
@@ -516,10 +517,10 @@ theorem mapSurjective_surjective (p : ℕ) [Fact p.Prime] :
   intro P
   let Q₀ : Sylow p (P.comap f) := Sylow.nonempty.some
   let Q : Subgroup G := Q₀.map (P.comap f).subtype
-  have hPQ : Q.map f ≤ P := Subgroup.map_le_iff_le_comap.mpr (Subgroup.map_subtype_le Q₀.1)
+  have hPQ : Q.map f ≤ P := Subgroup.map_le_iff_le_comap.mpr (Subgroup.map_subtype_le Q₀.toSubgroup)
   have hpQ : IsPGroup p Q := Q₀.isPGroup.map (P.comap f).subtype
   have hQ : ¬ p ∣ Q.index := by
-    rw [Subgroup.index_map_subtype Q₀.1, P.index_comap_of_surjective hf]
+    rw [Subgroup.index_map_subtype Q₀.toSubgroup, P.index_comap_of_surjective hf]
     exact Nat.Prime.not_dvd_mul Fact.out Q₀.not_dvd_index P.not_dvd_index
   use hpQ.toSylow hQ
   rw [Sylow.ext_iff, Sylow.coe_mapSurjective, eq_comm]
@@ -529,7 +530,7 @@ theorem mapSurjective_surjective (p : ℕ) [Fact p.Prime] :
 end mapSurjective
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **Frattini's Argument**: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
+/-- *Frattini's Argument*: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
   of `N`, then `N_G(P) ⊔ N = G`. -/
 theorem normalizer_sup_eq_top {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Normal]
     [Finite (Sylow p N)] (P : Sylow p N) :
@@ -537,7 +538,7 @@ theorem normalizer_sup_eq_top {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Norma
   refine top_le_iff.mp fun g _ => ?_
   obtain ⟨n, hn⟩ := exists_smul_eq N ((MulAut.conjNormal g : MulAut N) • P) P
   rw [← inv_mul_cancel_left (↑n) g, sup_comm]
-  apply mul_mem_sup (N.inv_mem n.2)
+  apply mul_mem_sup (N.inv_mem n.property)
   rw [smul_def, ← mul_smul, ← MulAut.conjNormal_val, ← MulAut.conjNormal.map_mul,
     Sylow.ext_iff, pointwise_smul_def, Subgroup.pointwise_smul_def] at hn
   have : Function.Injective (MulAut.conj (n * g)).toMonoidHom := (MulAut.conj (n * g)).injective
@@ -545,7 +546,7 @@ theorem normalizer_sup_eq_top {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Norma
   rw [map_map, ← congr(map N.subtype $hn), map_map]
   rfl
 
-/-- **Frattini's Argument**: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
+/-- *Frattini's Argument*: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
   of `N`, then `N_G(P) ⊔ N = G`. -/
 theorem normalizer_sup_eq_top' {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Normal]
     [Finite (Sylow p N)] (P : Sylow p G) (hP : P ≤ N) : normalizer P ⊔ N = ⊤ := by
@@ -580,7 +581,7 @@ theorem mem_fixedPoints_mul_left_cosets_iff_mem_normalizer {H : Subgroup G} [Fin
           rw [inv_inv]),
     fun hx : ∀ n : G, n ∈ H ↔ x * n * x⁻¹ ∈ H =>
     mem_fixedPoints'.2 fun y =>
-      Quotient.inductionOn' y fun y hy =>
+      Quotient.inductionOn y fun y hy =>
         QuotientGroup.eq.2
           (let ⟨⟨b, hb₁⟩, hb₂⟩ := hy
           have hb₂ : (b * x)⁻¹ * y ∈ H := QuotientGroup.eq.1 hb₂
@@ -718,7 +719,7 @@ theorem exists_subgroup_card_pow_prime_le {p : ℕ} (hp : p.Prime) {n : ℕ}
     ∃ K : Subgroup G, Nat.card K = p ^ n ∧ K ≤ H := by
   grind [exists_subgroup_card_pow_prime_le_le hp (by simp) hH bot_le]
 
-/-- A generalisation of **Sylow's first theorem**. If `p ^ n` divides
+/-- A generalisation of *Sylow's first theorem*. If `p ^ n` divides
   the cardinality of `G`, then there is a subgroup of cardinality `p ^ n` -/
 theorem exists_subgroup_card_pow_prime [Finite G] (p : ℕ) {n : ℕ} [Fact p.Prime]
     (hdvd : p ^ n ∣ Nat.card G) : ∃ K : Subgroup G, Nat.card K = p ^ n :=
@@ -726,27 +727,26 @@ theorem exists_subgroup_card_pow_prime [Finite G] (p : ℕ) {n : ℕ} [Fact p.Pr
     (by rw [card_bot, pow_zero]) n.zero_le
   ⟨K, hK.1⟩
 
-/-- A corollary of **Sylow's first theorem**. If `p ^ n` divides the order of `G`, then any chain
+/-- A corollary of *Sylow's first theorem*. If `p ^ n` divides the order of `G`, then any chain
 of subgroups whose orders divide `p ^ n` can be completed to a tower of subgroups of orders
 `p ^ 0, …, p ^ n`. -/
 theorem exists_orderEmbedding_of_isChain [Finite G] {p n : ℕ} (hp : p.Prime)
-    (hdvd : p ^ n ∣ Nat.card G) {s : Set (Subgroup G)} (hchain : IsChain (· ≤ ·) s)
+    (hdvd : p ^ n ∣ Nat.card G) {s : Set (Subgroup G)} (hchain : IsLEChain s)
     (hcard : ∀ H ∈ s, Nat.card H ∣ p ^ n) :
     ∃ f : Fin (n + 1) ↪o Subgroup G, s ⊆ Set.range f ∧ ∀ k, Nat.card (f k) = p ^ k.val := by
   suffices ∀ (n : ℕ) (H : Subgroup G) (hdvd : p ^ n ∣ Nat.card H) (s : Set (Subgroup G))
-      (hchain : IsChain (· ≤ ·) s) (hcard : ∀ K ∈ s, Nat.card K ∣ p ^ n) (hle : ∀ K ∈ s, K ≤ H),
+      (hchain : IsLEChain s) (hcard : ∀ K ∈ s, Nat.card K ∣ p ^ n) (hle : ∀ K ∈ s, K ≤ H),
       ∃ f : Fin (n + 1) ↪o Subgroup G, s ⊆ Set.range f ∧
         ∀ k, Nat.card (f k) = p ^ k.val ∧ f k ≤ H by
     obtain ⟨f, hf⟩ := this n ⊤ (by simpa) s hchain hcard (by simp)
     grind
   intro n H hdvd s hchain hcard hle
   classical
-  have : Fact p.Prime := ⟨hp⟩
   induction n generalizing H s with
   | zero => exact ⟨.ofStrictMono ![⊥] (by simp), by simpa using hcard⟩
   | succ n ih =>
     have h : ∃ T ≤ H, Nat.card T ∣ p ^ (n + 1) ∧ ∀ K ∈ s, K ≤ T := by
-      let : LinearOrder s := hchain.lt_of_le.linearOrder
+      let : LinearOrder s := hchain.isLTChain.linearOrder
       by_cases! h : Nonempty s
       · obtain ⟨⟨t, hts⟩, ht⟩ := Finite.exists_max (fun x : s ↦ x)
         exact ⟨t, hle t hts, hcard t hts, fun g hg ↦ ht ⟨g, hg⟩⟩
@@ -776,14 +776,14 @@ theorem exists_orderEmbedding_of_isChain [Finite G] {p n : ℕ} (hp : p.Prime)
       · simp [(hf' x).1, (hf' x).2.trans hTH]
       · simp [hTcard, hTH]
 
-/-- A corollary of **Sylow's first theorem**. If `p ^ n` divides the order of the group, then
+/-- A corollary of *Sylow's first theorem*. If `p ^ n` divides the order of the group, then
 there is a tower of subgroups of orders `p ^ 0, …, p ^ n`. -/
 theorem exists_orderEmbedding [Finite G] {p n : ℕ} (hp : p.Prime) (h : p ^ n ∣ Nat.card G) :
     ∃ f : Fin (n + 1) ↪o Subgroup G, ∀ k, Nat.card (f k) = p ^ k.val := by
-  obtain ⟨f, _, hcard⟩ := exists_orderEmbedding_of_isChain hp h IsChain.empty (by simp)
+  obtain ⟨f, -, hcard⟩ := exists_orderEmbedding_of_isChain hp h IsChain.empty (by simp)
   exact ⟨f, hcard⟩
 
-/-- A special case of **Sylow's first theorem**. If `G` is a `p`-group of size at least `p ^ n`
+/-- A special case of *Sylow's first theorem*. If `G` is a `p`-group of size at least `p ^ n`
 then there is a subgroup of cardinality `p ^ n`. -/
 lemma exists_subgroup_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h : IsPGroup p G)
     (hn : p ^ n ≤ Nat.card G) : ∃ H : Subgroup G, Nat.card H = p ^ n := by
@@ -794,7 +794,7 @@ lemma exists_subgroup_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h : 
   rw [hm] at hn ⊢
   exact pow_dvd_pow _ <| (Nat.pow_le_pow_iff_right hp.one_lt).1 hn
 
-/-- A special case of **Sylow's first theorem**. If `G` is a `p`-group and `H` a subgroup of size at
+/-- A special case of *Sylow's first theorem*. If `G` is a `p`-group and `H` a subgroup of size at
 least `p ^ n` then there is a subgroup of `H` of cardinality `p ^ n`. -/
 lemma exists_subgroup_le_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h : IsPGroup p G)
     {H : Subgroup G} (hn : p ^ n ≤ Nat.card H) : ∃ H' ≤ H, Nat.card H' = p ^ n := by
@@ -804,7 +804,7 @@ lemma exists_subgroup_le_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h
   let e : H' ≃* H'.map H.subtype := H'.equivMapOfInjective (Subgroup.subtype H) H.subtype_injective
   exact Nat.card_congr e.symm.toEquiv
 
-/-- A special case of **Sylow's first theorem**. If `G` is a `p`-group and `H` a subgroup of size at
+/-- A special case of *Sylow's first theorem*. If `G` is a `p`-group and `H` a subgroup of size at
 least `k` then there is a subgroup of `H` of cardinality between `k / p` and `k`. -/
 lemma exists_subgroup_le_card_le {k p : ℕ} (hp : p.Prime) (h : IsPGroup p G) {H : Subgroup G}
     (hk : k ≤ Nat.card H) (hk₀ : k ≠ 0) : ∃ H' ≤ H, Nat.card H' ≤ k ∧ k < p * Nat.card H' := by
@@ -816,8 +816,8 @@ lemma exists_subgroup_le_card_le {k p : ℕ} (hp : p.Prime) (h : IsPGroup p G) {
 
 theorem pow_dvd_card_of_pow_dvd_card [Finite G] {p n : ℕ} [hp : Fact p.Prime] (P : Sylow p G)
     (hdvd : p ^ n ∣ Nat.card G) : p ^ n ∣ Nat.card P := by
-  rw [← index_mul_card P.1] at hdvd
-  exact (hp.1.coprime_pow_of_not_dvd P.not_dvd_index).symm.dvd_of_dvd_mul_left hdvd
+  rw [← index_mul_card P.toSubgroup] at hdvd
+  exact (hp.out.coprime_pow_of_not_dvd P.not_dvd_index).symm.dvd_of_dvd_mul_left hdvd
 
 theorem dvd_card_of_dvd_card [Finite G] {p : ℕ} [Fact p.Prime] (P : Sylow p G)
     (hdvd : p ∣ Nat.card G) : p ∣ Nat.card P := by
@@ -829,7 +829,7 @@ theorem dvd_card_of_dvd_card [Finite G] {p : ℕ} [Fact p.Prime] (P : Sylow p G)
 theorem card_coprime_index [Finite G] {p : ℕ} [hp : Fact p.Prime] (P : Sylow p G) :
     (Nat.card P).Coprime P.index :=
   let ⟨_n, hn⟩ := IsPGroup.iff_card.mp P.isPGroup
-  hn.symm ▸ (hp.1.coprime_pow_of_not_dvd P.not_dvd_index).symm
+  hn.symm ▸ (hp.out.coprime_pow_of_not_dvd P.not_dvd_index).symm
 
 theorem ne_bot_of_dvd_card [Finite G] {p : ℕ} [hp : Fact p.Prime] (P : Sylow p G)
     (hdvd : p ∣ Nat.card G) : (P : Subgroup G) ≠ ⊥ := by
@@ -844,7 +844,7 @@ theorem card_eq_multiplicity [Finite G] {p : ℕ} [hp : Fact p.Prime] (P : Sylow
   obtain ⟨n, heq : Nat.card P = _⟩ := IsPGroup.iff_card.mp P.isPGroup
   refine Nat.dvd_antisymm ?_ (P.pow_dvd_card_of_pow_dvd_card (Nat.ordProj_dvd _ p))
   rw [heq, ← hp.out.pow_dvd_iff_dvd_ordProj (show Nat.card G ≠ 0 from Nat.card_pos.ne'), ← heq]
-  exact P.1.card_subgroup_dvd_card
+  exact P.toSubgroup.card_subgroup_dvd_card
 
 variable (G) in
 theorem _root_.Group.card_dvd_prod_orderOf [Fintype G] : Nat.card G ∣ ∏ g : G, orderOf g := by
@@ -861,13 +861,16 @@ theorem _root_.Group.card_dvd_prod_orderOf [Fintype G] : Nat.card G ∣ ∏ g : 
 
 /-- If `G` has a normal Sylow `p`-subgroup, then it is the only Sylow `p`-subgroup. -/
 @[instance_reducible]
-noncomputable def unique_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
+noncomputable def uniqueOfNormal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (h : P.Normal) : Unique (Sylow p G) := by
   refine { uniq := fun Q ↦ ?_ }
   obtain ⟨x, h1⟩ := exists_smul_eq G P Q
   obtain ⟨x, h2⟩ := exists_smul_eq G P default
   rw [smul_eq_of_normal] at h1 h2
   rw [← h1, ← h2]
+
+@[deprecated (since := "2026-12-21")]
+alias unique_of_normal := uniqueOfNormal
 
 instance characteristic_of_subsingleton {p : ℕ} [Subsingleton (Sylow p G)] (P : Sylow p G) :
     P.Characteristic := by
@@ -881,7 +884,7 @@ theorem normal_of_subsingleton {p : ℕ} [Subsingleton (Sylow p G)] (P : Sylow p
 
 theorem characteristic_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (h : P.Normal) : P.Characteristic := by
-  have _ := unique_of_normal P h
+  have _ := uniqueOfNormal P h
   exact characteristic_of_subsingleton _
 
 theorem normal_of_normalizer_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
@@ -925,7 +928,7 @@ noncomputable def directProductOfNormal [Finite G]
   letI P (p : ps) : Sylow p G := default
   haveI (p : ps) : Fintype (P p) := Fintype.ofFinite (P p)
   haveI (p : ps) : Fact (Nat.Prime p) := ⟨Nat.prime_of_mem_primeFactors p.prop⟩
-  letI (p : ps) : Unique (Sylow p G) := unique_of_normal (P p) (hn (P p))
+  letI (p : ps) : Unique (Sylow p G) := uniqueOfNormal (P p) (hn (P p))
   haveI hcomm : Pairwise fun p₁ p₂ : ps ↦ ∀ x y : G, x ∈ P p₁ → y ∈ P p₂ → Commute x y := by
     intro p₁ p₂ hne
     apply commute_of_normal_of_disjoint _ _ (hn (P p₁)) (hn (P p₂))
@@ -935,7 +938,7 @@ noncomputable def directProductOfNormal [Finite G]
     · apply injective_noncommPiCoprod_of_iSupIndep
       refine independent_of_coprime_order hcomm fun p₁ p₂ hne ↦ ?_
       simpa using IsPGroup.coprime_card_of_ne p₁ p₂ (by simpa) _ _ (P p₁).isPGroup (P p₂).isPGroup
-    · simp_rw [Nat.card_pi, card_eq_multiplicity, univ_eq_attach, Finsupp.prod_attach_index]
+    · simp_rw [Nat.card_pi, card_eq_multiplicity, univ_eq_attach, Finset.prod_attach_index]
       exact (Nat.prod_primeFactors_pow_factorization Nat.card_pos.ne').symm
   .trans (.piCongrRight fun _ ↦ MulEquiv.piUnique _) (.ofBijective (noncommPiCoprod hcomm) hbij)
 

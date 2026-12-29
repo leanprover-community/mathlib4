@@ -19,18 +19,19 @@ modules, morphisms and equivalences, as well as various lemmas to make these def
 
 ## Main definitions
 
-  * `LieRing`
-  * `LieAlgebra`
-  * `LieRingModule`
-  * `LieModule`
-  * `LieHom`
-  * `LieEquiv`
-  * `LieModuleHom`
-  * `LieModuleEquiv`
+* `LieRing`
+* `LieAlgebra`
+* `LieRingModule`
+* `LieModule`
+* `LieHom`
+* `LieEquiv`
+* `LieModuleHom`
+* `LieModuleEquiv`
 
 ## Notation
 
 Working over a fixed commutative ring `R`, we introduce the notations:
+
 * `L →ₗ⁅R⁆ L'` for a morphism of Lie algebras,
 * `L ≃ₗ⁅R⁆ L'` for an equivalence of Lie algebras,
 * `M →ₗ⁅R,L⁆ N` for a morphism of Lie algebra modules `M`, `N` over a Lie algebra `L`,
@@ -42,7 +43,8 @@ Lie algebras are defined as modules with a compatible Lie ring structure and thu
 are partially unbundled.
 
 ## References
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*][bourbaki1975]
+
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
 
 ## Tags
 
@@ -50,7 +52,6 @@ lie bracket, jacobi identity, lie ring, lie algebra, lie module
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -79,7 +80,7 @@ identity. Forgetting the scalar multiplication, every Lie algebra is a Lie ring.
 
 /-- A Lie ring module is an additive group, together with an additive action of a
 Lie ring on this group, such that the Lie bracket acts as the commutator of endomorphisms.
-(For representations of Lie *algebras* see `LieModule`.) -/
+(For representations of Lie _algebras_ see `LieModule`.) -/
 class LieRingModule (L : Type v) (M : Type w) [LieRing L] [AddCommGroup M] extends Bracket L M where
   /-- A Lie ring module bracket is additive in its first component. -/
   protected add_lie : ∀ (x y : L) (m : M), ⁅x + y, m⁆ = ⁅x, m⁆ + ⁅y, m⁆
@@ -97,7 +98,8 @@ class LieModule (R : Type u) (L : Type v) (M : Type w) [CommRing R] [LieRing L] 
   /-- A Lie module bracket is compatible with scalar multiplication in its second argument. -/
   protected lie_smul : ∀ (t : R) (x : L) (m : M), ⁅x, t • m⁆ = t • ⁅x, m⁆
 
-/-- A tower of Lie bracket actions encapsulates the Leibniz rule for Lie bracket actions.
+/--
+A tower of Lie bracket actions encapsulates the Leibniz rule for Lie bracket actions.
 
 More precisely, it does so in a relative setting:
 Let `L₁` and `L₂` be two types with Lie bracket actions on a type `M` endowed with an addition,
@@ -106,7 +108,8 @@ Then the Leibniz rule asserts for all `x : L₁`, `y : L₂`, and `m : M` that
 `⁅x, ⁅y, m⁆⁆ = ⁅⁅x, y⁆, m⁆ + ⁅y, ⁅x, m⁆⁆` holds.
 
 Common examples include the case where `L₁` is a Lie subalgebra of `L₂`
-and the case where `L₂` is a Lie ideal of `L₁`. -/
+and the case where `L₂` is a Lie ideal of `L₁`.
+-/
 class IsLieTower (L₁ L₂ M : Type*) [Bracket L₁ L₂] [Bracket L₁ M] [Bracket L₂ M] [Add M] where
   protected leibniz_lie (x : L₁) (y : L₂) (m : M) : ⁅x, ⁅y, m⁆⁆ = ⁅⁅x, y⁆, m⁆ + ⁅y, ⁅x, m⁆⁆
 
@@ -121,7 +124,7 @@ lemma lie_swap_lie [Bracket L₂ L₁] [AddCommGroup M] [IsLieTower L₁ L₂ M]
     (x : L₁) (y : L₂) (m : M) : ⁅⁅x, y⁆, m⁆ = -⁅⁅y, x⁆, m⁆ := by
   have h1 := leibniz_lie x y m
   have h2 := leibniz_lie y x m
-  convert congr($h1.symm - $h2) <;> simp only [add_sub_cancel_right, sub_add_cancel_right]
+  convert congr($h1.symm - $h2) <;> simp
 
 end IsLieTower
 
@@ -231,9 +234,11 @@ theorem lie_jacobi : ⁅x, ⁅y, z⁆⁆ + ⁅y, ⁅z, x⁆⁆ + ⁅z, ⁅x, y�
   abel
 
 variable (L M) in
-/-- The Lie bracket as a biadditive map.
+/--
+The Lie bracket as a biadditive map.
 
-Usually one will have coefficients and `LieModule.toEnd` will be more useful. -/
+Usually one will have coefficients and `LieModule.toEnd` will be more useful.
+-/
 @[simps] def LieRingModule.toEnd : L →+ M →+ M where
   toFun x := ⟨⟨fun m ↦ ⁅x, m⁆, lie_zero x⟩, LieRingModule.lie_add x⟩
   map_zero' := by ext n; exact zero_lie n
@@ -252,7 +257,7 @@ instance LinearMap.instLieRingModule : LieRingModule L (M →ₗ[R] N) where
         simp only [lie_add, map_add]
         abel
       map_smul' := fun t m => by
-        simp only [smul_sub, map_smul, lie_smul, RingHom.id_apply] }
+        simp [smul_sub] }
   add_lie x y f := by
     ext n
     simp only [add_lie, coe_mk, AddHom.coe_mk, LinearMap.add_apply, map_add]
@@ -355,7 +360,6 @@ initialize_simps_projections LieHom (toFun → apply)
 theorem coe_toLinearMap (f : L₁ →ₗ⁅R⁆ L₂) : ⇑(f : L₁ →ₗ[R] L₂) = f :=
   rfl
 
-@[simp]
 theorem toFun_eq_coe (f : L₁ →ₗ⁅R⁆ L₂) : f.toFun = ⇑f :=
   rfl
 
@@ -470,13 +474,13 @@ variable (f : L₁ →ₗ⁅R⁆ L₂)
 
 /-- A Lie ring module may be pulled back along a morphism of Lie algebras.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[instance_reducible]
 def LieRingModule.compLieHom : LieRingModule L₁ M where
   bracket x m := ⁅f x, m⁆
   lie_add x := lie_add (f x)
-  add_lie x y m := by simp only [map_add, add_lie]
-  leibniz_lie x y m := by simp only [lie_lie, sub_add_cancel, LieHom.map_lie]
+  add_lie x y m := by simp
+  leibniz_lie x y m := by simp
 
 theorem LieRingModule.compLieHom_apply (x : L₁) (m : M) :
     haveI := LieRingModule.compLieHom M f
@@ -488,9 +492,9 @@ theorem LieModule.compLieHom [Module R M] [LieModule R L₂ M] :
     @LieModule R L₁ M _ _ _ _ _ (LieRingModule.compLieHom M f) :=
   { __ := LieRingModule.compLieHom M f
     smul_lie := fun t x m => by
-      simp only [LieRingModule.compLieHom_apply, smul_lie, map_smul]
+      simp [LieRingModule.compLieHom_apply]
     lie_smul := fun t x m => by
-      simp only [LieRingModule.compLieHom_apply, lie_smul] }
+      simp [LieRingModule.compLieHom_apply] }
 
 end ModulePullBack
 
@@ -654,12 +658,13 @@ protected theorem surjective (e : L₁ ≃ₗ⁅R⁆ L₂) :
   e.toLinearEquiv.surjective
 
 /-- A bijective morphism of Lie algebras yields an equivalence of Lie algebras. -/
-@[simps!]
-noncomputable def ofBijective (f : L₁ →ₗ⁅R⁆ L₂) (h : Function.Bijective f) : L₁ ≃ₗ⁅R⁆ L₂ :=
-  { LinearEquiv.ofBijective (f : L₁ →ₗ[R] L₂)
-      h with
-    toFun := f
-    map_lie' := by intro x y; exact f.map_lie x y }
+noncomputable def ofBijective (f : L₁ →ₗ⁅R⁆ L₂) (h : Function.Bijective f) : L₁ ≃ₗ⁅R⁆ L₂ where
+  toLieHom := f
+  __ := LinearEquiv.ofBijective (f : L₁ →ₗ[R] L₂) h
+
+@[simp]
+lemma toLinearEquiv_ofBijective (f : L₁ →ₗ⁅R⁆ L₂) (h : Function.Bijective f) :
+    (ofBijective f h).toLinearEquiv = .ofBijective (f : L₁ →ₗ[R] L₂) h := rfl
 
 end LieEquiv
 
@@ -711,7 +716,7 @@ theorem map_lie (f : M →ₗ⁅R,L⁆ N) (x : L) (m : M) : f ⁅x, m⁆ = ⁅x,
 
 variable [LieAlgebra R L] [LieModule R L N] [LieModule R L P] in
 theorem map_lie₂ (f : M →ₗ⁅R,L⁆ N →ₗ[R] P) (x : L) (m : M) (n : N) :
-    ⁅x, f m n⁆ = f ⁅x, m⁆ n + f m ⁅x, n⁆ := by simp only [sub_add_cancel, map_lie, LieHom.lie_apply]
+    ⁅x, f m n⁆ = f ⁅x, m⁆ n + f m ⁅x, n⁆ := by simp
 
 /-- The identity map is a morphism of Lie modules. -/
 def id : M →ₗ⁅R,L⁆ M :=

@@ -15,10 +15,10 @@ This file relates `ZMod n` to the quotient group `ℤ / AddSubgroup.zmultiples (
 
 ## Main definitions
 
-- `ZMod.quotientZMultiplesNatEquivZMod` and `ZMod.quotientZMultiplesEquivZMod`:
+* `ZMod.quotientZMultiplesNatEquivZMod` and `ZMod.quotientZMultiplesEquivZMod`:
   `ZMod n` is the group quotient of `ℤ` by `n ℤ := AddSubgroup.zmultiples (n)`,
   (where `n : ℕ` and `n : ℤ` respectively)
-- `ZMod.lift n f` is the map from `ZMod n` induced by `f : ℤ →+ A` that maps `n` to `0`.
+* `ZMod.lift n f` is the map from `ZMod n` induced by `f : ℤ →+ A` that maps `n` to `0`.
 
 ## Tags
 
@@ -58,7 +58,6 @@ lemma relIndex_zmultiples_mul (a b : ℕ) :
     ← relIndex_sup_left, relIndex_mul_index le_sup_left, index_zmultiples, Int.natAbs_natCast]
 
 end Int
-
 
 namespace AddAction
 

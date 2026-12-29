@@ -36,7 +36,6 @@ see `IsClosed.tendsto_coe_cofinite_iff`.
 We define the filter `Filter.codiscreteWithin S`, which is the supremum of all `𝓝[S \ {x}] x`.
 This is the filter of all open codiscrete sets within S. We also define `Filter.codiscrete` as
 `Filter.codiscreteWithin univ`, which is the filter of all open codiscrete sets in the space.
-
 -/
 
 @[expose] public section
@@ -125,14 +124,14 @@ lemma IsDiscrete.univ [DiscreteTopology X] : IsDiscrete (Set.univ : Set X) := by
 lemma IsDiscrete.image_of_isOpenMap (hs : IsDiscrete s) (hf : IsOpenMap f)
     (hf' : Function.Injective f) : IsDiscrete (f '' s) := by
   refine .of_nhdsWithin ?_
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   rw [← map_pure, ← hs.nhdsWithin x hx, nhdsWithin, nhdsWithin, map_inf hf', map_principal]
   grw [hf.nhds_le x]
 
 lemma IsDiscrete.image_of_isOpenMap_of_isOpen (hs : IsDiscrete s) (hf : IsOpenMap f)
     (hs' : IsOpen s) : IsDiscrete (f '' s) := by
   refine .of_nhdsWithin ?_
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   rw [(hf _ hs').nhdsWithin_eq ⟨x, hx, rfl⟩, ← map_pure, ← hs.nhdsWithin x hx, hs'.nhdsWithin_eq hx]
   exact hf.nhds_le x
 
@@ -166,7 +165,7 @@ lemma IsDiscrete.preimage' {s : Set Y} (hs : IsDiscrete s)
 
 lemma IsDiscrete.eq_of_specializes (hs : IsDiscrete s)
     {a b : X} (hab : a ⤳ b) (ha : a ∈ s) (hb : b ∈ s) : a = b := by
-  let := hs.1
+  let := hs.to_subtype
   simpa only [← Topology.IsInducing.subtypeVal.specializes_iff, hab, Subtype.mk.injEq,
     true_iff] using specializes_iff_eq (X := s) (x := ⟨a, ha⟩) (y := ⟨b, hb⟩)
 
@@ -174,7 +173,7 @@ lemma IsDiscrete.isLocallyClosed [T1Space X] (hs : IsDiscrete s) :
     IsLocallyClosed s := by
   rw [isLocallyClosed_iff_isLocallyClosedAt]
   intro x hx
-  refine isClosed_singleton.isLocallyClosed.isLocallyClosedAt (mem_singleton x) |>.congr ?_
+  refine isClosed_singleton.isLocallyClosed.isLocallyClosedAt (mem_singleton_self x) |>.congr ?_
   simp [← nhdsWithin_eq_iff_eventuallyEqSet, hs.nhdsWithin x hx]
 
 section cofinite_cocompact
@@ -211,7 +210,7 @@ lemma IsClosed.tendsto_coe_cofinite_of_isDiscrete
 lemma IsClosed.tendsto_coe_cofinite_iff [T1Space X] [WeaklyLocallyCompactSpace X]
     {s : Set X} (hs : IsClosed s) :
     Tendsto ((↑) : s → X) cofinite (cocompact _) ↔ IsDiscrete s :=
-  ⟨fun h ↦ ⟨continuous_subtype_val.discrete_of_tendsto_cofinite_cocompact h⟩,
+  ⟨fun h ↦ ⟨continuous_subtypeVal.discrete_of_tendsto_cofinite_cocompact h⟩,
    fun hs' ↦ hs.tendsto_coe_cofinite_of_isDiscrete hs'⟩
 
 end cofinite_cocompact
@@ -300,9 +299,6 @@ lemma Filter.codiscreteWithin_mono {s₁ : Set X} (hs : s₁ ⊆ s) :
     codiscreteWithin s₁ ≤ codiscreteWithin s := by
   refine (biSup_mono hs).trans <| iSup₂_mono fun _ _ ↦ ?_
   gcongr
-
-@[deprecated (since := "2026-05-13")]
-alias Filter.codiscreteWithin.mono := Filter.codiscreteWithin_mono
 
 /-- If `s` is codiscrete within `U`, then `sᶜ ∩ U` has discrete topology. -/
 theorem isDiscrete_of_codiscreteWithin {U s : Set X} (h : sᶜ ∈ Filter.codiscreteWithin U) :
@@ -407,10 +403,12 @@ theorem compl_finite_mem_codiscreteWithin {X : Type*} [TopologicalSpace X] [T1Sp
     have : (insert τ t)ᶜ = {τ}ᶜ ∩ tᶜ := by aesop
     simp_all
 
-/-- In any topological space, the open sets with discrete complement form a filter,
+/--
+In any topological space, the open sets with discrete complement form a filter,
 defined as the supremum of all punctured neighborhoods.
 
-See `Filter.mem_codiscrete'` for the equivalence. -/
+See `Filter.mem_codiscrete'` for the equivalence.
+-/
 def Filter.codiscrete (X : Type*) [TopologicalSpace X] : Filter X := codiscreteWithin Set.univ
 
 lemma mem_codiscrete {S : Set X} :
@@ -498,6 +496,18 @@ lemma mem_codiscrete_subtype_iff_mem_codiscreteWithin {S : Set X} {U : Set S} :
 theorem codiscreteWithin_eq_bot_iff {S : Set X} : codiscreteWithin S = ⊥ ↔ IsDiscrete S := by
   simp [isDiscrete_iff_nhdsNE, codiscreteWithin, ← nhdsWithin_inter', Set.sdiff_eq, inter_comm]
 
+/-- The filter `codiscreteWithin S` is nontrivial iff `S` is not discrete. -/
+theorem codiscreteWithin_neBot_iff {S : Set X} : (codiscreteWithin S).NeBot ↔ ¬ IsDiscrete S := by
+  rw [neBot_iff, not_iff_not, codiscreteWithin_eq_bot_iff]
+
+/--
+The filter `codiscreteWithin S` is nontrivial if some point of `S` is an accumulation point of `S`.
+-/
+theorem AccPt.codiscreteWithin_neBot {S : Set X} {x : X} (hx : x ∈ S) (h : AccPt x (𝓟 S)) :
+    (codiscreteWithin S).NeBot := by
+  have := accPt_principal_iff_nhdsWithin.1 h
+  exact neBot_of_le (nhdsWithin_le_codiscreteWithin hx)
+
 section T1Space
 
 variable [T1Space X]
@@ -581,28 +591,5 @@ theorem IsDiscrete.biUnion_finset {ι : Type*} {I : Finset ι} {s : ι → Set X
     (hs : ∀ i ∈ I, IsDiscrete (s i)) (hsc : ∀ i ∈ I, IsClosed (s i)) :
     IsDiscrete (⋃ i ∈ I, s i) :=
   .biUnion I.finite_toSet hs hsc
-
-/-- The union of finitely many discrete closed subsets is discrete. -/
-@[deprecated IsDiscrete.union +typeChanged (since := "2026-05-13")]
-theorem discreteTopology_union {S T : Set X} (hs : DiscreteTopology S) (ht : DiscreteTopology T)
-    (hs' : IsClosed S) (ht' : IsClosed T) : DiscreteTopology ↑(S ∪ T) := by
-  rw [← isDiscrete_iff_discreteTopology] at *
-  exact hs.union ht hs' ht'
-
-/-- The union of finitely many discrete closed subsets is discrete. -/
-@[deprecated IsDiscrete.biUnion_finset +typeChanged (since := "2026-05-13")]
-theorem discreteTopology_biUnion_finset {ι : Type*} {I : Finset ι} {s : ι → Set X}
-    (hs : ∀ i ∈ I, DiscreteTopology (s i)) (hs' : ∀ i ∈ I, IsClosed (s i)) :
-    DiscreteTopology (⋃ i ∈ I, s i) := by
-  simp only [← isDiscrete_iff_discreteTopology] at *
-  exact .biUnion_finset hs hs'
-
-/-- The union of finitely many discrete closed subsets is discrete. -/
-@[deprecated IsDiscrete.iUnion +typeChanged (since := "2026-05-13")]
-theorem discreteTopology_iUnion_finite {ι : Type*} [Finite ι] {s : ι → Set X}
-    (hs : ∀ i, DiscreteTopology (s i)) (hs' : ∀ i, IsClosed (s i)) :
-    DiscreteTopology (⋃ i, s i) := by
-  simp only [← isDiscrete_iff_discreteTopology] at *
-  exact .iUnion hs hs'
 
 end discrete_union

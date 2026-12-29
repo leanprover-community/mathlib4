@@ -22,8 +22,10 @@ converges if and only if `r < -1`; see `Nat.Primes.summable_rpow`.
 
 ## References
 
-See the sixth proof for the infinity of primes in Chapter 1 of [aigner1999proofs].
-The proof is due to Erdős.
+See the sixth proof for the infinity of primes in Chapter 1 of
+{cite "aigner1999proofs"}[Aigner–Ziegler 1998]. The proof is due to Erdős.
+
+* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_]
 -/
 
 open scoped Finset
@@ -92,10 +94,10 @@ lemma one_half_le_sum_primes_ge_one_div (k : ℕ) :
       show (2 * (2 * m ^ 2) - m * (2 * m) : ℝ) = 2 * (2 * m ^ 2) * (1 / 2) by ring,
       mul_le_mul_iff_right₀ <| by positivity] at this
   calc (2 * N₀ : ℝ)
-    _ = #((2 * N₀).smoothNumbersUpTo k) + #((2 * N₀).roughNumbersUpTo k) := by
-        exact mod_cast ((2 * N₀).smoothNumbersUpTo_card_add_roughNumbersUpTo_card k).symm
-    _ ≤ m * (2 * N₀).sqrt + #((2 * N₀).roughNumbersUpTo k) := by
-        exact mod_cast Nat.add_le_add_right ((2 * N₀).smoothNumbersUpTo_card_le k) _
+    _ = #((2 * N₀).smoothNumbersUpTo k) + #((2 * N₀).roughNumbersUpTo k) :=
+        mod_cast ((2 * N₀).smoothNumbersUpTo_card_add_roughNumbersUpTo_card k).symm
+    _ ≤ m * (2 * N₀).sqrt + #((2 * N₀).roughNumbersUpTo k) :=
+        mod_cast Nat.add_le_add_right ((2 * N₀).smoothNumbersUpTo_card_le k) _
     _ ≤ m * (2 * N₀).sqrt + 2 * N₀ * S := by grw [roughNumbersUpTo_card_le']; norm_cast
 
 /-- The sum over the reciprocals of the primes diverges. -/
@@ -122,6 +124,7 @@ theorem not_summable_one_div_on_primes :
 set_option backward.isDefEq.respectTransparency false in
 /-- The sum over the reciprocals of the primes diverges. -/
 theorem Nat.Primes.not_summable_one_div : ¬ Summable (fun p : Nat.Primes ↦ (1 / p : ℝ)) := by
+  -- faster than `exact`
   convert! summable_subtype_iff_indicator.mp.mt not_summable_one_div_on_primes
 
 /-- The series over `p^r` for primes `p` converges if and only if `r < -1`. -/

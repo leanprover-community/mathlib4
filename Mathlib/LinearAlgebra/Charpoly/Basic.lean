@@ -9,7 +9,6 @@ public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.Determinant
 
 /-!
-
 # Characteristic polynomial
 
 We define the characteristic polynomial of `f : M →ₗ[R] M`, where `M` is a finite and
@@ -19,11 +18,9 @@ in any basis is in `LinearAlgebra/Charpoly/ToMatrix`.
 ## Main definition
 
 * `LinearMap.charpoly f` : the characteristic polynomial of `f : M →ₗ[R] M`.
-
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -81,7 +78,7 @@ end Coeff
 
 section CayleyHamilton
 
-/-- The **Cayley-Hamilton Theorem**, that the characteristic polynomial of a linear map, applied
+/-- The *Cayley-Hamilton Theorem*, that the characteristic polynomial of a linear map, applied
 to the linear map itself, is zero.
 
 See `Matrix.aeval_self_charpoly` for the equivalent statement about matrices. -/

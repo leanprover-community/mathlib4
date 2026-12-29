@@ -19,28 +19,32 @@ homomorphism from the Witt vector `𝕎 R♭` of the tilt of a perfectoid ring `
 to `R` itself. Our definition of `θ` does not require that `R` is perfectoid in the first place.
 We only need `R` to be `p`-adically complete.
 
-## Main Definitions
+## Main definitions
+
 * `fontaineTheta` : Fontaine's θ map, which is a ring homomorphism from `𝕎 R♭` to `R`.
 
-## Main Theorems
+## Main results
+
 * `fontaineTheta_teichmuller` : `θ([x])` is the untilt of `x`.
 * `fontaineTheta_surjective` : Fontaine's θ map is surjective.
 
 ## TODO
+
 Establish that our definition (explicit construction of `θ mod p ^ n`) agrees with the
 deformation-theoretic approach via the cotangent complex, as in
-[Bhatt, *Lecture notes for a class on perfectoid spaces*.
+[Bhatt, _Lecture notes for a class on perfectoid spaces_.
 Remark 6.1.7](https://www.math.ias.edu/~bhatt/teaching/mat679w17/lectures.pdf).
 
 ## Tags
+
 Fontaine's theta map, perfectoid theory, p-adic Hodge theory
 
 ## References
 
-* [Fontaine, *Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
-  Construction d'un Anneau de Barsotti-Tate*][fontaine1982certains]
-* [Fontaine, *Le corps des périodes p-adiques*][fontaine1994corps]
-
+* {cite "fontaine1982certains"}[J.-M. Fontaine,
+  _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
+  Construction d'un Anneau de Barsotti-Tate_]
+* {cite "fontaine1994corps"}[J.-M. Fontaine, _Le corps des périodes p-adiques_]
 -/
 
 @[expose] public section
@@ -134,7 +138,7 @@ It is the composition of the following ring homomorphisms.
 -/
 def fontaineThetaModPPow (n : ℕ) : 𝕎 R♭ →+* R ⧸ 𝔭 ^ (n + 1) :=
   (ghostComponentModPPow n).comp (((WittVector.map (PreTilt.coeff 0))).comp
-    (WittVector.map ((_root_.frobeniusEquiv (R♭) p).symm ^ n : R♭ →+* R♭)))
+    (WittVector.map ((_root_.frobeniusEquiv (R♭) p).symm ^ n).toRingHom))
 
 @[simp]
 theorem fontaineThetaModPPow_teichmuller (n : ℕ) (x : R♭) :
@@ -177,7 +181,7 @@ theorem mk_fontaineTheta (x : 𝕎 R♭) :
   apply_fun Ideal.quotEquivOfEq (pow_one (p : R) ▸ Ideal.span_singleton_pow (p : R) 1) at this
   simp only [quotEquivOfEq_mk] at this
   rw [this]
-  simp [fontaineThetaModPPow, ghostComponent_apply, RingHom.one_def]
+  simp [fontaineThetaModPPow, ghostComponent_apply]
 
 @[simp]
 theorem fontaineTheta_teichmuller (x : R♭) : fontaineTheta R p (teichmuller p x) = x.untilt := by

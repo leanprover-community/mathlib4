@@ -22,21 +22,21 @@ given a valuation to `ℝ≥0`.
 ## TODO
 
 Define the valuation on the tilt, and define a characteristic predicate for the tilt.
-
 -/
 
 @[expose] public section
-
 
 universe u₁ u₂ u₃ u₄
 
 open scoped NNReal
 
-/-- The perfection of a monoid `α`, defined to be the projective limit of `α` using the `p`-th
+/--
+The perfection of a monoid `α`, defined to be the projective limit of `α` using the `p`-th
 power maps `α → α` indexed by the natural numbers, implemented as
 `{ f : ℕ → M | ∀ n, f (n + 1) ^ p = f n }`.
 
-If `α` is a ring with characteristic `p` and `p` is prime, `Perfection α p` is also a ring. -/
+If `α` is a ring with characteristic `p` and `p` is prime, `Perfection α p` is also a ring.
+-/
 def Perfection (α : Type u₁) [Pow α ℕ] (p : ℕ) : Type u₁ :=
   { f : ℕ → α // ∀ n, f (n + 1) ^ p = f n }
 
@@ -57,13 +57,13 @@ variable (M : Type*) [CommMonoid M] (p : ℕ)
 
 /-- The `n`-th coefficient of an element of the perfection. -/
 def coeffMonoidHom (n : ℕ) : Perfection M p →* M where
-  toFun f := f.1 n
+  toFun f := f.val n
   map_one' := rfl
   map_mul' _ _ := rfl
 
 /-- The `p`-th root of an element of the perfection. -/
 def pthRootMonoidHom : Perfection M p →* Perfection M p where
-  toFun f := ⟨fun n => coeffMonoidHom M p (n + 1) f, fun _ => f.2 _⟩
+  toFun f := ⟨fun n => coeffMonoidHom M p (n + 1) f, fun _ => f.property _⟩
   map_one' := rfl
   map_mul' _ _ := rfl
 
@@ -85,12 +85,12 @@ attribute [local simp] coeffMonoidHom_pthRootMonoidHom
 
 theorem coeffMonoidHom_pow_p (f : Perfection M p) (n : ℕ) :
     coeffMonoidHom M p (n + 1) (f ^ p) = coeffMonoidHom M p n f := by
-  rw [map_pow]; exact f.2 n
+  rw [map_pow]; exact f.property n
 
 @[simp]
 theorem coeffMonoidHom_pow_p' (f : Perfection M p) (n : ℕ) :
     coeffMonoidHom M p (n + 1) f ^ p = coeffMonoidHom M p n f :=
-  f.2 n
+  f.property n
 
 instance : PerfectRing (Perfection M p) p where
   bijective_frobenius := Function.bijective_iff_has_inverse.mpr
@@ -191,7 +191,7 @@ section CommSemiring
 def subsemiring (R : Type*) [CommSemiring R] (p : ℕ) [hp : Fact p.Prime] [CharP R p] :
     Subsemiring (ℕ → R) where
   __ := submonoid R p
-  zero_mem' _ := zero_pow hp.1.ne_zero
+  zero_mem' _ := zero_pow hp.out.ne_zero
   add_mem' hf hg n := (map_add (frobenius R p) _ _).trans congr($(hf n) + $(hg n))
 
 variable (R : Type*) [CommSemiring R] (p : ℕ) [hp : Fact p.Prime] [CharP R p]
@@ -208,9 +208,11 @@ def coeff (n : ℕ) : Perfection R p →+* R where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-/-- The `p`-th root of an element of the perfection.
+/--
+The `p`-th root of an element of the perfection.
 
-The preferred way to use this is `(frobeniusEquiv (Perfection R p) p).symm`. -/
+The preferred way to use this is `(frobeniusEquiv (Perfection R p) p).symm`.
+-/
 def pthRoot : Perfection R p →+* Perfection R p where
   __ := pthRootMonoidHom R p
   map_zero' := rfl
@@ -223,7 +225,7 @@ theorem ext {f g : Perfection R p} (h : ∀ n, coeff R p n f = coeff R p n g) : 
   extMonoid h
 
 @[simp] lemma pthRoot_eq_symm_frobeniusEquiv :
-    pthRoot R p = RingHomClass.toRingHom (frobeniusEquiv _ p).symm := by
+    pthRoot R p = (frobeniusEquiv _ p).symm.toRingHom := by
   ext : 1
   simpa [RingEquiv.eq_symm_apply] using ext <| coeffMonoidHom_pow_p' _
 
@@ -235,7 +237,7 @@ lemma coe_pthRoot_eq_symm_frobeniusEquiv : ⇑(pthRoot R p) = (frobeniusEquiv _ 
 lemma pthRootMonoidHom_eq_pthRoot : ⇑(pthRootMonoidHom R p) = pthRoot R p := rfl
 
 lemma pthRootMonoidHom_eq_symm_frobeniusEquiv :
-    ⇑(pthRootMonoidHom R p) = RingHomClass.toRingHom (frobeniusEquiv _ p).symm := by
+    ⇑(pthRootMonoidHom R p) = (frobeniusEquiv _ p).symm.toRingHom := by
   simp
 
 lemma coeff_toMonoidHom (n : ℕ) : (coeff R p n).toMonoidHom = coeffMonoidHom R p n := rfl
@@ -258,7 +260,7 @@ theorem coeff_pow_p (f : Perfection R p) (n : ℕ) :
 
 @[simp]
 theorem coeff_pow_p' (f : Perfection R p) (n : ℕ) : coeff R p (n + 1) f ^ p = coeff R p n f :=
-  f.2 n
+  f.property n
 
 @[simp]
 theorem coeff_frobenius (f : Perfection R p) (n : ℕ) :
@@ -282,7 +284,7 @@ theorem coeff_add_ne_zero {f : Perfection R p} {n : ℕ} (hfn : coeff R p n f �
     coeff R p (n + k) f ≠ 0 :=
   Nat.recOn k hfn fun k ih h => ih <| by
     rw [Nat.add_succ] at h
-    rw [← coeff_pow_p, map_pow, h, zero_pow hp.1.ne_zero]
+    rw [← coeff_pow_p, map_pow, h, zero_pow hp.out.ne_zero]
 
 theorem coeff_ne_zero_of_le {f : Perfection R p} {m n : ℕ} (hfm : coeff R p m f ≠ 0)
     (hmn : m ≤ n) : coeff R p n f ≠ 0 :=
@@ -319,8 +321,8 @@ any homomorphism `R →+* S` can be lifted to a homomorphism `R →+* Perfection
 noncomputable def lift (R : Type u₁) [CommSemiring R] [CharP R p] [PerfectRing R p]
     (S : Type u₂) [CommSemiring S] [CharP S p] : (R →+* S) ≃ (R →+* Perfection S p) where
   toFun f :=
-    { toFun := fun r => ⟨fun n => f (((frobeniusEquiv R p).symm : R →+* R)^[n] r),
-        fun n => by rw [← f.map_pow, Function.iterate_succ_apply', RingHom.coe_coe,
+    { toFun := fun r => ⟨fun n => f ((frobeniusEquiv R p).symm.toRingHom^[n] r),
+        fun n => by rw [← f.map_pow, Function.iterate_succ_apply', RingEquiv.coe_toRingHom,
           frobeniusEquiv_symm_pow_p]⟩
       map_one' := ext fun _ => congr(f $(iterate_map_one ..)).trans f.map_one
       map_mul' := fun _ _ =>
@@ -396,7 +398,7 @@ variable {R : Type u₁} [CommSemiring R] [CharP R p]
 variable {P : Type u₃} [CommSemiring P] [CharP P p] [PerfectRing P p]
 
 /-- Create a `PerfectionMap` from an isomorphism to the perfection. -/
-theorem mk' {f : P →+* R} (g : P ≃+* Perfection R p) (hfg : Perfection.lift p P R f = g) :
+theorem mk' {f : P →+* R} (g : P ≃+* Perfection R p) (hfg : Perfection.lift p P R f = g.toRingHom) :
     PerfectionMap p f :=
   { injective := fun x y hxy =>
       g.injective <|
@@ -429,7 +431,7 @@ variable {p R P}
 noncomputable def equiv {π : P →+* R} (m : PerfectionMap p π) : P ≃+* Perfection R p :=
   RingEquiv.ofBijective (Perfection.lift p P R π)
     ⟨fun _ _ hxy => m.injective fun n => congr(Perfection.coeff R p n $hxy), fun f =>
-      let ⟨x, hx⟩ := m.surjective f.1 f.2
+      let ⟨x, hx⟩ := m.surjective f.val f.property
       ⟨x, Perfection.ext hx⟩⟩
 
 theorem equiv_apply {π : P →+* R} (m : PerfectionMap p π) (x : P) :
@@ -439,7 +441,7 @@ theorem comp_equiv {π : P →+* R} (m : PerfectionMap p π) (x : P) :
     Perfection.coeff R p 0 (m.equiv x) = π x := rfl
 
 theorem comp_equiv' {π : P →+* R} (m : PerfectionMap p π) :
-    (Perfection.coeff R p 0).comp ↑m.equiv = π :=
+    (Perfection.coeff R p 0).comp m.equiv.toRingHom = π :=
   RingHom.ext fun _ => rfl
 
 theorem comp_symm_equiv {π : P →+* R} (m : PerfectionMap p π) (f : Perfection R p) :
@@ -447,7 +449,7 @@ theorem comp_symm_equiv {π : P →+* R} (m : PerfectionMap p π) (f : Perfectio
   (m.comp_equiv _).symm.trans <| congr_arg _ <| m.equiv.apply_symm_apply f
 
 theorem comp_symm_equiv' {π : P →+* R} (m : PerfectionMap p π) :
-    π.comp ↑m.equiv.symm = Perfection.coeff R p 0 :=
+    π.comp m.equiv.symm.toRingHom = Perfection.coeff R p 0 :=
   RingHom.ext m.comp_symm_equiv
 
 variable (p R P)
@@ -459,14 +461,14 @@ where `P` is any perfection of `S`. -/
 noncomputable def lift [PerfectRing R p] (S : Type u₂) [CommSemiring S] [CharP S p] (P : Type u₃)
     [CommSemiring P] [CharP P p] [PerfectRing P p] (π : P →+* S) (m : PerfectionMap p π) :
     (R →+* S) ≃ (R →+* P) where
-  toFun f := RingHom.comp ↑m.equiv.symm <| Perfection.lift p R S f
+  toFun f := RingHom.comp m.equiv.symm.toRingHom <| Perfection.lift p R S f
   invFun f := π.comp f
   left_inv f := by
     simp_rw [← RingHom.comp_assoc, comp_symm_equiv']
     exact (Perfection.lift p R S).symm_apply_apply f
-  right_inv f := by
-    exact RingHom.ext fun x => m.equiv.injective <| (m.equiv.apply_symm_apply _).trans
-      <| show Perfection.lift p R S (π.comp f) x = RingHom.comp (↑m.equiv) f x from
+  right_inv f :=
+    RingHom.ext fun x => m.equiv.injective <| (m.equiv.apply_symm_apply _).trans
+      <| show Perfection.lift p R S (π.comp f) x = RingHom.comp m.equiv.toRingHom f x from
         RingHom.ext_iff.1 (by rw [← Equiv.eq_symm_apply]; rfl) _
 
 variable {R p}
@@ -510,10 +512,10 @@ abbrev ModP :=
 namespace ModP
 
 instance [Fact p.Prime] [hvp : Fact (¬ IsUnit (p : O))] : CharP (ModP O p) p :=
-  CharP.quotient O p hvp.1
+  CharP.quotient O p hvp.out
 
 instance [hp : Fact p.Prime] [Fact (¬ IsUnit (p : O))] : Nontrivial (ModP O p) :=
-  CharP.nontrivial_of_char_ne_one hp.1.ne_one
+  CharP.nontrivial_of_char_ne_one hp.out.ne_one
 
 end ModP
 
@@ -522,7 +524,7 @@ end ModP
 section Perfectoid
 
 variable (K : Type u₁) [Field K] (v : Valuation K ℝ≥0)
-variable (O : Type u₂) [CommRing O] [Algebra O K] (hv : v.Integers O)
+variable (O : Type u₂) [CommRing O] [Algebra O K] (hv : v.IsIntegers O)
 variable (p : ℕ)
 
 namespace ModP
@@ -600,20 +602,19 @@ theorem mul_ne_zero_of_pow_p_ne_zero {x y : ModP O p} (hx : x ^ p ≠ 0) (hy : y
     x * y ≠ 0 := by
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective y
-  have h1p : (0 : ℝ) < 1 / p := one_div_pos.2 (Nat.cast_pos.2 hp.1.pos)
+  have h1p : (0 : ℝ) < 1 / p := one_div_pos.2 (Nat.cast_pos.2 hp.out.pos)
   rw [← (Ideal.Quotient.mk (Ideal.span {(p : O)})).map_mul]
   rw [← (Ideal.Quotient.mk (Ideal.span {(p : O)})).map_pow] at hx hy
   rw [← v_p_lt_val hv] at hx hy ⊢
   rw [map_pow, v.map_pow, ← rpow_lt_rpow_iff h1p, ← rpow_natCast, ← rpow_mul,
-    mul_one_div_cancel (Nat.cast_ne_zero.2 hp.1.ne_zero : (p : ℝ) ≠ 0), rpow_one] at hx hy
+    mul_one_div_cancel (Nat.cast_ne_zero.2 hp.out.ne_zero : (p : ℝ) ≠ 0), rpow_one] at hx hy
   rw [map_mul, v.map_mul]; refine lt_of_le_of_lt ?_ (mul_lt_mul'' hx hy zero_le zero_le)
-  by_cases hvp : v p = 0
+  obtain hvp | hvp := eq_zero_or_pos (v p)
   · rw [hvp]; exact zero_le
-  replace hvp := zero_lt_iff.2 hvp
   conv_lhs => rw [← rpow_one (v p)]
   rw [← rpow_add (ne_of_gt hvp)]
-  refine rpow_le_rpow_of_exponent_ge hvp (map_natCast (algebraMap O K) p ▸ hv.2 _) ?_
-  rw [← add_div, div_le_one (Nat.cast_pos.2 hp.1.pos : 0 < (p : ℝ))]; exact mod_cast hp.1.two_le
+  refine rpow_le_rpow_of_exponent_ge hvp (map_natCast (algebraMap O K) p ▸ hv.map_le_one _) ?_
+  rw [← add_div, div_le_one (Nat.cast_pos.2 hp.out.pos : 0 < (p : ℝ))]; exact mod_cast hp.out.two_le
 
 end Classical
 
@@ -768,8 +769,8 @@ theorem valAux_add (f g : PreTilt O p) :
   rcases le_max_iff.1
       (ModP.preVal_add hv (coeff (max (max m n) k) f)
       (coeff (max (max m n) k) g)) with h | h
-  · exact le_max_of_le_left (pow_le_pow_left' h _)
-  · exact le_max_of_le_right (pow_le_pow_left' h _)
+  · exact le_max_of_le_left (by gcongr)
+  · exact le_max_of_le_right (by gcongr)
 
 variable (K v O p)
 
@@ -800,7 +801,7 @@ include hv
 
 theorem isDomain : IsDomain (PreTilt O p) := by
   have hp : Nat.Prime p := Fact.out
-  have : Nontrivial (PreTilt O p) := ⟨(CharP.nontrivial_of_char_ne_one hp.ne_one).1⟩
+  have : Nontrivial (PreTilt O p) := ⟨(CharP.nontrivial_of_char_ne_one hp.ne_one).exists_pair_ne⟩
   have : NoZeroDivisors (PreTilt O p) :=
     ⟨fun hfg => by
       simp_rw [← map_eq_zero hv] at hfg ⊢; contrapose! hfg; rw [Valuation.map_mul]
@@ -809,11 +810,12 @@ theorem isDomain : IsDomain (PreTilt O p) := by
 
 end PreTilt
 
-/-- The tilt of a field, as defined in Perfectoid Spaces by Peter Scholze, as in
-[scholze2011perfectoid]. Given a field `K` with valuation `K → ℝ≥0` and ring of integers `O`,
-this is implemented as the fraction field of the perfection of `O/(p)`. -/
+/-- The tilt of a field, as defined in
+{cite "scholze2011perfectoid"}[_Perfectoid spaces_] by Peter Scholze. Given a field `K` with
+valuation `K → ℝ≥0` and ring of integers `O`, this is implemented as the fraction field of the
+perfection of `O/(p)`. -/
 def Tilt [Fact p.Prime] [hvp : Fact (v p ≠ 1)] :=
-  have _ := Fact.mk <| mt hv.one_of_isUnit <| (map_natCast (algebraMap O K) p).symm ▸ hvp.1
+  have _ := Fact.mk <| mt hv.one_of_isUnit <| (map_natCast (algebraMap O K) p).symm ▸ hvp.out
   FractionRing (PreTilt O p)
 
 namespace Tilt
@@ -821,7 +823,7 @@ namespace Tilt
 noncomputable instance [Fact p.Prime] [hvp : Fact (v p ≠ 1)] : Field (Tilt K v O hv p) :=
   #adaptation_note /-- This type ascription was not needed prior to nightly-2026-05-17. -/
   haveI : Fact ¬IsUnit (p : O) :=
-    Fact.mk <| mt hv.one_of_isUnit <| (map_natCast (algebraMap O K) p).symm ▸ hvp.1
+    Fact.mk <| mt hv.one_of_isUnit <| (map_natCast (algebraMap O K) p).symm ▸ hvp.out
   haveI := PreTilt.isDomain K v O hv p
   inferInstanceAs <| Field (FractionRing (PreTilt O p))
 

@@ -20,7 +20,7 @@ In this file we define the von Mangoldt function: the function on natural number
 
 The main definition for this file is
 
-- `ArithmeticFunction.vonMangoldt`: The von Mangoldt function `Λ`.
+* `ArithmeticFunction.vonMangoldt`: The von Mangoldt function `Λ`.
 
 We then prove the classical summation property of the von Mangoldt function in
 `ArithmeticFunction.vonMangoldt_sum`, that `∑ i ∈ n.divisors, Λ i = Real.log n`, and use this
@@ -32,7 +32,6 @@ to deduce alternative expressions for the von Mangoldt function via Möbius inve
 We use the standard notation `Λ` to represent the von Mangoldt function.
 It is accessible in the locales `ArithmeticFunction` (like the notations for other arithmetic
 functions) and also in the scope `ArithmeticFunction.vonMangoldt`.
-
 -/
 
 @[expose] public section
@@ -85,7 +84,7 @@ theorem vonMangoldt_nonneg {n : ℕ} : 0 ≤ Λ n := by
   rfl
 
 theorem vonMangoldt_apply_pow {n k : ℕ} (hk : k ≠ 0) : Λ (n ^ k) = Λ n := by
-  simp only [vonMangoldt_apply, isPrimePow_pow_iff hk, pow_minFac hk]
+  simp [vonMangoldt_apply, isPrimePow_pow_iff hk, pow_minFac hk]
 
 theorem vonMangoldt_apply_prime {p : ℕ} (hp : p.Prime) : Λ p = Real.log p := by
   rw [vonMangoldt_apply, Prime.minFac_eq hp, ite_eq_left hp.prime.isPrimePow]

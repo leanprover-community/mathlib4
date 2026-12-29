@@ -14,7 +14,6 @@ If a category `C` satisfies `HasCardinalFilteredGenerator C κ` for `κ : Cardin
 (e.g. it is locally `κ`-presentable or `κ`-accessible),
 then `C` is equivalent to a `w`-large category, i.e. a category whose type
 of objects is in `Type (w + 1)` and whose types of morphisms are in `Type w`.
-
 -/
 
 public section
@@ -40,7 +39,7 @@ lemma essentiallyLarge_top :
     { F : J ⥤ _ // HasColimit (F ⋙ e.inverse ⋙ P.ι) }
   let φ : ι → C := fun ⟨j, _, F, hF⟩ ↦ colimit (F ⋙ e.inverse ⋙ P.ι)
   refine ⟨ObjectProperty.ofObj φ, inferInstance, fun X _ ↦ ?_⟩
-  obtain ⟨J, _, _, ⟨p⟩⟩ := hP.exists_colimitsOfShape X
+  obtain ⟨J, _, -, ⟨p⟩⟩ := hP.exists_colimitsOfShape X
   let G : J ⥤ P.FullSubcategory := P.lift p.diag p.prop_diag_obj
   let iso : (G ⋙ e.functor) ⋙ e.inverse ⋙ P.ι ≅ p.diag :=
     Functor.associator _ _ _ ≪≫
@@ -51,7 +50,7 @@ lemma essentiallyLarge_top :
   have : HasColimit p.diag := ⟨_, p.isColimit⟩
   have := hasColimit_of_iso iso
   let i : ι := ⟨J, inferInstance, G ⋙ e.functor, inferInstance⟩
-  exact ⟨_, ⟨i⟩, ⟨((IsColimit.precomposeHomEquiv iso _).2
+  exact ⟨_, ⟨i⟩, ⟨((IsColimit.precomposeHomEquiv iso _).invFun
     (p.isColimit)).coconePointUniqueUpToIso (colimit.isColimit _)⟩⟩
 
 end ObjectProperty.IsCardinalFilteredGenerator

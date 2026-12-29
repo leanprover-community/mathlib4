@@ -27,7 +27,6 @@ import Mathlib.Algebra.Module.Torsion.Field
 
 * We introduce the notation `R ∙ v` for the span of a singleton, `Submodule.span R {v}`.  This is
   `\span`, not the same as the scalar multiplication `•`/`\bub`.
-
 -/
 
 @[expose] public section
@@ -105,7 +104,7 @@ lemma linearMap_eq_iff_of_eq_span {V : Submodule R M} (f g : V →ₗ[R] N)
     f = g ↔ ∀ (s : S), f ⟨s, by simpa only [hV] using! subset_span (by simp)⟩ =
       g ⟨s, by simpa only [hV] using! subset_span (by simp)⟩ := by
   constructor
-  · rintro rfl _
+  · rintro rfl -
     rfl
   · intro h
     subst hV
@@ -246,7 +245,7 @@ theorem span_singleton_eq_span_singleton {R M : Type*} [Ring R] [IsDomain R] [Ad
       simpa only [mul_smul, one_smul]
     · rw [← hb] at hy
       apply smul_left_injective R (smul_ne_zero_iff.1 hy).2
-      simp only [mul_smul, one_smul, hb]
+      simp [mul_smul, hb]
   · rintro ⟨u, rfl⟩
     exact (span_singleton_group_smul_eq _ _ _).symm
 
@@ -312,7 +311,7 @@ theorem iSup_toAddSubmonoid {ι : Sort*} (p : ι → Submodule R M) :
   · exact AddSubmonoid.zero_mem _
   · exact AddSubmonoid.add_mem _ hx hy
   · refine AddSubmonoid.closure_induction ?_ ?_ ?_ hx
-    · rintro x ⟨_, ⟨i, rfl⟩, hix : x ∈ p i⟩
+    · rintro x ⟨-, ⟨i, rfl⟩, hix : x ∈ p i⟩
       apply AddSubmonoid.subset_closure (Set.mem_iUnion.mpr ⟨i, _⟩)
       exact smul_mem _ r hix
     · rw [smul_zero]
@@ -415,7 +414,7 @@ theorem prod_inf_prod : prod p q₁ ⊓ prod p' q₁' = prod (p ⊓ p') (q₁ �
 theorem prod_sup_prod : prod p q₁ ⊔ prod p' q₁' = prod (p ⊔ p') (q₁ ⊔ q₁') := by
   refine le_antisymm
     (sup_le (prod_mono le_sup_left le_sup_left) (prod_mono le_sup_right le_sup_right)) ?_
-  simp only [IsConcreteLE.le_iff, mem_prod, and_imp, Prod.forall]; intro xx yy hxx hyy
+  simp only [le_iff_mem_imp_mem, mem_prod, and_imp, Prod.forall]; intro xx yy hxx hyy
   rcases mem_sup.1 hxx with ⟨x, hx, x', hx', rfl⟩
   rcases mem_sup.1 hyy with ⟨y, hy, y', hy', rfl⟩
   exact mem_sup.2 ⟨(x, y), ⟨hx, hy⟩, (x', y'), ⟨hx', hy'⟩, rfl⟩
@@ -424,8 +423,8 @@ theorem prod_sup_prod : prod p q₁ ⊔ prod p' q₁' = prod (p ⊔ p') (q₁ �
 submodules. -/
 @[simps]
 def prodEquiv (p : Submodule R M) (q : Submodule R M') : p.prod q ≃ₗ[R] p × q where
-  toFun x := (⟨x.1.1, (mem_prod.1 x.2).1⟩, ⟨x.1.2, (mem_prod.1 x.2).2⟩)
-  invFun y := ⟨(y.1.1, y.2.1), mem_prod.2 ⟨y.1.2, y.2.2⟩⟩
+  toFun x := (⟨x.val.1, (mem_prod.1 x.property).1⟩, ⟨x.val.2, (mem_prod.1 x.property).2⟩)
+  invFun y := ⟨(y.1.val, y.2.val), mem_prod.2 ⟨y.1.property, y.2.property⟩⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -438,7 +437,7 @@ lemma _root_.LinearMap.BilinMap.apply_apply_mem_of_mem_span {R M N P : Type*} [C
     (x : M) (y : N) (hx : x ∈ span R s) (hy : y ∈ span R t) :
     B x y ∈ P' := by
   induction hx, hy using span_induction₂ with
-  | mem_mem u v hu hv => exact hB u hu v hv
+  | mem u v hu hv => exact hB u hu v hv
   | zero_left v hv => simp
   | zero_right u hu => simp
   | add_left u₁ u₂ v hu₁ hu₂ hv huv₁ huv₂ => simpa using add_mem huv₁ huv₂
@@ -464,7 +463,7 @@ theorem _root_.LinearMap.exists_ne_zero_of_sSup_eq {N : Submodule R M} {f : N �
     ∃ m, ∃ h : m ∈ s, f ∘ₛₗ inclusion ((le_sSup h).trans_eq hs) ≠ 0 :=
   have ⟨_, ⟨m, hm, rfl⟩, ne⟩ := LinearMap.exists_ne_zero_of_sSup_eq_top h (comap N.subtype '' s) <|
     by rw [sSup_eq_iSup] at hs; rw [sSup_image, ← hs, biSup_comap_subtype_eq_top]
-  ⟨m, hm, fun eq ↦ ne (LinearMap.ext fun x ↦ congr($eq ⟨x, x.2⟩))⟩
+  ⟨m, hm, fun eq ↦ ne (LinearMap.ext fun x ↦ congr($eq ⟨x, x.property⟩))⟩
 
 lemma span_val_image_eq_iff (p : Submodule R M) (s : Set p) :
     span R (Subtype.val '' s) = p ↔ span R s = ⊤ := by
@@ -568,7 +567,7 @@ theorem comap_map_eq_self {f : M →ₛₗ[τ₁₂] M₂} {p : Submodule R M} (
 theorem comap_map_sup_of_comap_le {f : M →ₛₗ[τ₁₂] M₂} {p : Submodule R M} {q : Submodule R₂ M₂}
     (le : comap f q ≤ p) : comap f (map f p ⊔ q) = p := by
   refine le_antisymm (fun x h ↦ ?_) (map_le_iff_le_comap.mp le_sup_left)
-  obtain ⟨_, ⟨y, hy, rfl⟩, z, hz, eq⟩ := mem_sup.mp h
+  obtain ⟨-, ⟨y, hy, rfl⟩, z, hz, eq⟩ := mem_sup.mp h
   rw [add_comm, ← eq_sub_iff_add_eq, ← map_sub] at eq; subst eq
   simpa using p.add_mem (le hz) hy
 
@@ -613,7 +612,7 @@ lemma comap_covBy_of_surjective {f : M →ₛₗ[τ₁₂] M₂} (hf : Surjectiv
   intro N h₁ h₂
   refine h.2 (lt_map_of_comap_lt_of_surjective hf h₁) ?_
   rwa [← comap_lt_comap_iff_of_surjective hf, comap_map_eq, sup_eq_left.mpr]
-  refine (LinearMap.ker_le_comap (f : M →ₛₗ[τ₁₂] M₂)).trans h₁.le
+  exact (LinearMap.ker_le_comap (f : M →ₛₗ[τ₁₂] M₂)).trans h₁.le
 
 @[deprecated map_eq_range_iff +typeChanged (since := "2026-07-01")]
 lemma _root_.LinearMap.range_domRestrict_eq_range_iff {f : M →ₛₗ[τ₁₂] M₂} {S : Submodule R M} :
@@ -683,7 +682,7 @@ variable [DivisionRing K] [AddCommGroup V] [Module K V] {s : Submodule K V} {x :
 /-- There is no vector subspace between `s` and `K ∙ x ⊔ s`, `WCovBy` version. -/
 theorem wcovBy_span_singleton_sup (x : V) (s : Submodule K V) : WCovBy s (K ∙ x ⊔ s) := by
   refine ⟨le_sup_right, fun q hpq hqp ↦ hqp.not_ge ?_⟩
-  rcases IsConcreteLE.exists_of_lt hpq with ⟨y, hyq, hyp⟩
+  rcases exists_mem_notMem_of_lt hpq with ⟨y, hyq, hyp⟩
   obtain ⟨c, z, hz, rfl⟩ : ∃ c : K, ∃ z ∈ s, c • x + z = y := by
     simpa [mem_sup, mem_span_singleton] using hqp.le hyq
   rcases eq_or_ne c 0 with rfl | hc
@@ -711,6 +710,14 @@ lemma isCompl_span_singleton_of_isCoatom_of_notMem (hs : IsCoatom s) (hx : x ∉
   refine ⟨disjoint_span_singleton_of_notMem hx, ?_⟩
   rw [← covBy_top_iff] at hs
   simpa only [codisjoint_iff, sup_comm, not_lt_top_iff] using hs.2 (covBy_span_singleton_sup hx).1
+
+theorem isCoatom_iff_exists_notMem_isCompl_span_singleton :
+    IsCoatom s ↔ ∃ x ∉ s, IsCompl s (K ∙ x) := by
+  refine ⟨fun hs ↦ ?_, fun ⟨x, hx, hc⟩ ↦ ?_⟩
+  · have ⟨b, hb⟩ := SetLike.exists_notMem_of_ne_top s hs.ne_top
+    exact ⟨b, hb, isCompl_span_singleton_of_isCoatom_of_notMem hs hb⟩
+  · rw [← covBy_top_iff, ← hc.symm.sup_eq_top]
+    exact covBy_span_singleton_sup hx
 
 end DivisionRing
 
@@ -838,17 +845,21 @@ theorem eqOn_span_iff {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} :
     Set.EqOn f g (span R s) ↔ Set.EqOn f g s := by
   rw [← le_eqLocus, span_le]; rfl
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
 This version uses `Set.EqOn`, and the hidden argument will expand to `h : x ∈ (span R s : Set M)`.
-See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument. -/
+See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument.
+-/
 theorem eqOn_span' {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) :
     Set.EqOn f g (span R s : Set M) :=
   eqOn_span_iff.2 H
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
-See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`. -/
+See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`.
+-/
 theorem eqOn_span {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) ⦃x⦄ (h : x ∈ span R s) :
     f x = g x :=
   eqOn_span' H h
@@ -900,7 +911,7 @@ variable [Ring R] [IsDomain R] [AddCommGroup M] [Module R M] [Module.IsTorsionFr
   (h : x ≠ 0)
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from `R` to the span of `x` given by $r \mapsto r \cdot x$. -/
+isomorphism from `R` to the span of `x` given by $`r \mapsto r \cdot x`. -/
 noncomputable
 def toSpanNonzeroSingleton : R ≃ₗ[R] R ∙ x :=
   LinearEquiv.trans
@@ -923,7 +934,7 @@ theorem toSpanNonzeroSingleton_one :
       (⟨x, Submodule.mem_span_singleton_self x⟩ : R ∙ x) := by simp
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from the span of `x` to `R` given by $r \cdot x \mapsto r$. -/
+isomorphism from the span of `x` to `R` given by $`r \cdot x \mapsto r`. -/
 noncomputable
 abbrev coord : R ∙ x ≃ₗ[R] R :=
   (toSpanNonzeroSingleton R M x h).symm
@@ -933,5 +944,10 @@ theorem coord_self : (coord R M x h) (⟨x, Submodule.mem_span_singleton_self x�
 
 theorem coord_apply_smul (y : Submodule.span R ({x} : Set M)) : coord R M x h y • x = y :=
   Subtype.ext_iff.1 <| (toSpanNonzeroSingleton R M x h).apply_symm_apply _
+
+@[simp]
+theorem coord_mk_smul (a : R) :
+    coord R M x h ⟨a • x, Submodule.mem_span_singleton.mpr ⟨a, rfl⟩⟩ = a :=
+  (symm_apply_eq (toSpanNonzeroSingleton R M x h)).mpr rfl
 
 end LinearEquiv
