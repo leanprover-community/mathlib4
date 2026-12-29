@@ -6,13 +6,13 @@ Authors: Kevin Buzzard, Ines Wright, Joachim Breitner
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Order
-public import Mathlib.GroupTheory.IndexNormal
 public import Mathlib.GroupTheory.Nilpotent.LowerCentralSeries
-public import Mathlib.GroupTheory.QuotientGroup.Simple
 public import Mathlib.GroupTheory.Sylow
 
-/-!
+import Mathlib.GroupTheory.IndexNormal
+import Mathlib.GroupTheory.QuotientGroup.Simple
 
+/-!
 # Nilpotent groups
 
 An API for nilpotent groups, that is, groups for which the upper central series
@@ -31,16 +31,16 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
     equivalently if its lower central series reaches `⊥`.
 * `Group.nilpotencyClass` : the length of the upper central series of a nilpotent group.
 * `IsAscendingCentralSeries (H : ℕ → Subgroup G) : Prop` : Note that in the literature
-    a "central series" for a group is usually defined to be a *finite* sequence of normal subgroups
+    a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
     `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
     central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
     on an infinite sequence of subgroups `H n` of `G`: we say a sequence is an
-    *ascending central series* if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
+    _ascending central series_ if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
     requirement that the series reaches `⊤` or that the `H i` are normal.
 
 ## Main theorems
 
-`G` is *defined* to be nilpotent if the upper central series reaches `⊤`.
+`G` is _defined_ to be nilpotent if the upper central series reaches `⊤`.
 * `nilpotent_iff_finite_ascending_central_series` : `G` is nilpotent iff some ascending central
     series reaches `⊤`.
 * `nilpotent_iff_finite_descending_central_series` : `G` is nilpotent iff some descending central
@@ -57,9 +57,8 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
 * The `Group.nilpotencyClass` of `G ⧸ center G` is given explicitly, and an induction principle
   is derived from that.
 * `IsNilpotent.to_isSolvable`: If `G` is nilpotent, it is solvable.
-*  `IsNilpotent.commute_of_orderOf_coprime` : In a nilpotent group, two elements commute when their
+* `IsNilpotent.commute_of_orderOf_coprime` : In a nilpotent group, two elements commute when their
   orders are coprime.
-
 
 ## Warning
 
@@ -70,11 +69,9 @@ none of what we have called `upperCentralSeries G`, `(⊤ : Subgroup G).lowerCen
 the sequences satisfying `IsAscendingCentralSeries` or `IsDescendingCentralSeries`
 are actually central series. Note that the fact that the upper and lower central series
 are not central series if `G` is not nilpotent is a standard abuse of notation.
-
 -/
 
 @[expose] public section
-
 
 open commutatorElement Subgroup
 
@@ -110,7 +107,7 @@ open QuotientGroup
 
 /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N` under
 the canonical surjection. -/
-@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`\
+@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`
 under the canonical surjection. -/]
 theorem upperCentralSeriesStep_eq_comap_center :
     upperCentralSeriesStep N = Subgroup.comap (mk' N) (center (G ⧸ N)) := by
@@ -148,7 +145,8 @@ def _root_.AddSubgroup.upperCentralSeriesAux (G : Type*) [AddGroup G] :
 
 attribute [to_additive existing] upperCentralSeriesAux
 
-/-- `upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
+/--
+`upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
 
 This is the increasing chain of subgroups of `G` that starts with the trivial subgroup `⊥` of `G`
 and then continues defining `upperCentralSeries G (n + 1)` to be all the elements of `G`
@@ -156,6 +154,7 @@ that, modulo `upperCentralSeries G n`, belong to the center of the quotient
 `G ⧸ upperCentralSeries G n`.
 
 In particular, the identities
+
 * `upperCentralSeries G 0 = ⊥` (`upperCentralSeries_zero`);
 * `upperCentralSeries G 1 = center G` (`upperCentralSeries_one`);
 
@@ -170,6 +169,7 @@ elements of `G` that, modulo `upperCentralSeries G n`, belong to the center of t
 `G ⧸ upperCentralSeries G n`.
 
 In particular, the identities
+
 * `upperCentralSeries G 0 = ⊥` (`upperCentralSeries_zero`);
 * `upperCentralSeries G 1 = center G` (`upperCentralSeries_one`);
 
@@ -208,7 +208,7 @@ variable (G) in
 theorem commutator_upperCentralSeries_top_le (n : ℕ) :
     ⁅upperCentralSeries G (n + 1), ⊤⁆ ≤ upperCentralSeries G n := by
   apply closure_le _ |>.mpr
-  rintro _ ⟨h, hh, g, _, rfl⟩
+  rintro - ⟨h, hh, g, -, rfl⟩
   exact mem_upperCentralSeries_succ_iff.mp hh g
 
 @[to_additive (attr := simp)]
@@ -573,7 +573,7 @@ theorem upperCentralSeries.map {H : Type*} [Group H] {f : G →* H} (h : Functio
   induction n with
   | zero => simp
   | succ d hd =>
-    rintro _ ⟨x, hx : x ∈ upperCentralSeries G d.succ, rfl⟩ y'
+    rintro - ⟨x, hx : x ∈ upperCentralSeries G d.succ, rfl⟩ y'
     rcases h y' with ⟨y, rfl⟩
     simpa using! hd (mem_map_of_mem f (hx y))
 
@@ -960,12 +960,17 @@ theorem Group.nilpotencyClass_pi [Fintype η] [∀ i, IsNilpotent (Gs i)] :
 
 end FinitePi
 
-/-- A nilpotent subgroup is solvable -/
-instance (priority := 100) IsNilpotent.to_isSolvable [h : IsNilpotent G] : Group.IsSolvable G := by
+/-- A nilpotent subgroup is solvable. -/
+@[to_additive /-- A nilpotent subgroup is solvable. -/]
+instance (priority := 100) Group.IsNilpotent.to_isSolvable [h : IsNilpotent G] :
+   Group.IsSolvable G := by
   obtain ⟨n, hn⟩ := nilpotent_iff_lowerCentralSeries.1 h
   use n
   rw [eq_bot_iff, ← hn]
   exact derivedSeries_le_lowerCentralSeries_top n
+
+@[deprecated (since := "2026-11-05")]
+alias IsNilpotent.to_isSolvable := Group.IsNilpotent.to_isSolvable
 
 /-- A simple nilpotent group is commutative. -/
 @[to_additive /-- A simple nilpotent additive group is commutative. -/]
@@ -1042,6 +1047,7 @@ namespace IsPGroup
 variable {p : ℕ} [hp : Fact p.Prime]
 
 /-- In a nilpotent p-group, the maximal subgroups are exactly the subgroups of index `p`. -/
+@[to_additive]
 theorem isCoatom_iff_index_eq_prime [Group.IsNilpotent G] (hG : IsPGroup p G) {H : Subgroup G} :
     IsCoatom H ↔ H.index = p := by
   refine ⟨fun h ↦ ?_, fun h ↦ Subgroup.isCoatom_of_index_prime (h ▸ hp.out)⟩
@@ -1051,6 +1057,7 @@ theorem isCoatom_iff_index_eq_prime [Group.IsNilpotent G] (hG : IsPGroup p G) {H
   exact Nat.prime_eq_prime_of_dvd_pow hHp hp.out hk.dvd
 
 /-- A nilpotent p-group is non-cyclic iff it has two distinct subgroups of index `p`. -/
+@[to_additive]
 theorem not_isCyclic_iff_exists_ne_index_eq_prime [Group.IsNilpotent G]
     [IsCoatomic (Subgroup G)] (hG : IsPGroup p G) :
     ¬ IsCyclic G ↔ ∃ H₁ H₂ : Subgroup G, H₁ ≠ H₂ ∧ H₁.index = p ∧ H₂.index = p := by
@@ -1090,7 +1097,7 @@ theorem Group.isNilpotent_of_product_of_sylow_group
   let ps := (Nat.card G).primeFactors
   have : ∀ (p : ps) (P : Sylow p G), IsNilpotent (↑P : Subgroup G) := by
     intro p P
-    have : Fact (Nat.Prime ↑p) := Fact.mk <| Nat.prime_of_mem_primeFactors p.2
+    have : Fact (Nat.Prime ↑p) := Fact.mk <| Nat.prime_of_mem_primeFactors p.property
     exact P.isPGroup.isNilpotent
   exact nilpotent_of_mulEquiv e
 
@@ -1132,7 +1139,7 @@ theorem Group.IsNilpotent.exists_normal_index_eq_of_dvd_card [IsNilpotent G] {k 
   induction hm : Nat.card G using Nat.strong_induction_on generalizing k G with | ind m ih
   have ⟨m', hmul⟩ := hdvd
   by_cases hm1 : m' = 1
-  · refine ⟨⊥, by simp [hmul, hm1], normal_bot⟩
+  · exact ⟨⊥, by simp [hmul, hm1], normal_bot⟩
   · obtain ⟨p, hp, m'', rfl⟩ : ∃ p, p.Prime ∧ p ∣ m' := m'.ne_one_iff_exists_prime_dvd.mp hm1
     obtain ⟨N, hNcard, hN⟩ : ∃ N : Subgroup G, Nat.card N = p ∧ N.Normal := by
       suffices ∃ (H : Subgroup G), Nat.card H = p ^ 1 ∧ H ≤ center G by

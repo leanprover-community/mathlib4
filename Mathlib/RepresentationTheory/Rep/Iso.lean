@@ -61,9 +61,8 @@ abbrev diagonalHomEquiv :
 end Group
 
 /-!
-### The categorical equivalence `Rep k G ≌ Module.{u} k[G]`.
+## The categorical equivalence `Rep k G ≌ Module.{u} k[G]`.
 -/
-
 
 variable {k : Type u} {G : Type v} [CommRing k] [Monoid G]
 
@@ -90,16 +89,16 @@ def toModuleMonoidAlgebraMap {V W : Rep.{w} k G} (f : V ⟶ W) :
   ModuleCat.ofHom
     { f.hom.toLinearMap with
       map_smul' := fun r x => to_Module_monoidAlgebra_map_aux V.V W.V V.ρ W.ρ
-        f.hom.toLinearMap f.hom.2 r x }
+        f.hom.toLinearMap f.hom.isIntertwining' r x }
 
 /-- Functorially convert a representation of `G` into a module over `k[G]`. -/
-def toModuleMonoidAlgebra : Rep.{w} k G ⥤ ModuleCat k[G] where
+def toModuleMonoidAlgebra : Rep.{w} k G ⥤ ModuleCat.{w} k[G] where
   obj V := ↧V.ρ.asModule
   map f := toModuleMonoidAlgebraMap f
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Functorially convert a module over `k[G]` into a representation of `G`. -/
-def ofModuleMonoidAlgebra : ModuleCat k[G] ⥤ Rep.{w} k G where
+def ofModuleMonoidAlgebra : ModuleCat.{w} k[G] ⥤ Rep.{w} k G where
   obj M := Rep.of (Representation.ofModule M)
   map f := ofHom {
     __ := f.hom
@@ -154,7 +153,7 @@ def unitIso (V : Rep.{w} k G) : V ≅ (toModuleMonoidAlgebra ⋙ ofModuleMonoidA
       rfl } fun g ↦ by ext; exact unit_iso_comm ..
 
 /-- The categorical equivalence `Rep k G ≌ ModuleCat k[G]`. -/
-def equivalenceModuleMonoidAlgebra : Rep.{w} k G ≌ ModuleCat k[G] where
+def equivalenceModuleMonoidAlgebra : Rep.{w} k G ≌ ModuleCat.{w} k[G] where
   functor := toModuleMonoidAlgebra
   inverse := ofModuleMonoidAlgebra
   unitIso := NatIso.ofComponents (fun V => unitIso V) (by cat_disch)
@@ -184,8 +183,8 @@ section
 variable {G : Type u} [Group G] {n : ℕ}
 
 instance diagonal_succ_projective :
-    Projective (diagonal k G (n + 1)) := by
-  exact Projective.of_iso (diagonalSuccIsoFree k G n).symm inferInstance
+    Projective (diagonal k G (n + 1)) :=
+  Projective.of_iso (diagonalSuccIsoFree k G n).symm inferInstance
 
 instance leftRegular_projective :
     Projective (leftRegular k G) :=

@@ -14,12 +14,11 @@ public import Mathlib.GroupTheory.Subgroup.Center
 These are just copies of the definitions about `Submonoid` starting from `Submonoid.mulAction`.
 
 ## Tags
-subgroup, subgroups
 
+subgroup, subgroups
 -/
 
 public section
-
 
 namespace Subgroup
 variable {G α β : Type*} [Group G]

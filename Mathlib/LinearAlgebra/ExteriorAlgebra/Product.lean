@@ -9,12 +9,10 @@ public import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
 public import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 
 /-!
-
 # Exterior algebra of product module
 
 In this file, we proved the equivalence between exterior algebra of product module and
 graded tensor product of the two exterior algebras.
-
 -/
 
 @[expose] public section
@@ -62,17 +60,22 @@ variable {M N} in
 lemma map_inl_inr_anticomm (i j : ℕ) (a : ⋀[R]^i M) (b : ⋀[R]^j N) :
     (map (LinearMap.inl R M N)) a * (map (LinearMap.inr R M N)) b =
       (-1) ^ (j * i) • ((map (LinearMap.inr R M N)) b * (map (LinearMap.inl R M N)) a) := by
-  have amem : a.1 ∈ ⋀[R]^i M := a.2
-  have bmem : b.1 ∈ ⋀[R]^j N := b.2
+  obtain ⟨a, amem⟩ := a
+  obtain ⟨b, bmem⟩ := b
+  dsimp only
   rw [← (Submodule.ext_iff.mp (ιMulti_span_fixedDegree R _))] at amem bmem
-  refine Submodule.span_induction₂ (p := fun x y hx hy ↦
-    (map (LinearMap.inl R M N)) x * (map (LinearMap.inr R M N)) y =
-      (-1) ^ (j * i) • ((map (LinearMap.inr R M N)) y * (map (LinearMap.inl R M N)) x))
-        ?_ ?_ ?_ ?_ ?_ ?_ ?_ amem bmem
-  · rintro x y ⟨mx, rfl⟩ ⟨my, rfl⟩
+  induction amem, bmem using Submodule.span_induction₂ with
+  | zero_left
+  | zero_right => simp
+  | add_left x y z hx hy hz ihx ihy
+  | add_right z x y hz hx hy ihx ihy => simp [add_mul, mul_add, ihx, ihy]
+  | smul_left r x y hx hy ih
+  | smul_right r x y hx hy ih => simp [ih]
+  | mem x y hx hy =>
+    obtain ⟨mx, rfl⟩ := hx
+    obtain ⟨my, rfl⟩ := hy
     rw [map_apply_ιMulti, map_apply_ιMulti]
     exact ιMulti_mul_ιMulti_anticomm R _ _
-  all_goals simp +contextual [add_mul, mul_add]
 
 /-- The inverse function for the equivalence between `ExteriorAlgebra R (M × N)` and
 graded tensor product of the two exterior algebras, lift form universal property. -/

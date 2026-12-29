@@ -24,46 +24,44 @@ require classifying these exponents according to their total sum
 We fix a type `σ`, a semiring `R`, an `R`-module `M`,
 as well as a function `w : σ → M`. (The important case is `R = ℕ`.)
 
-- `Finsupp.weight` of a finitely supported function `f : σ →₀ R`
+* `Finsupp.weight` of a finitely supported function `f : σ →₀ R`
   with respect to `w`: it is the sum `∑ (f i) • (w i)`.
   It is an `AddMonoidHom` map defined using `Finsupp.linearCombination`.
 
-- `Finsupp.le_weight` says that `f s ≤ f.weight w` when `M = ℕ`
+* `Finsupp.le_weight` says that `f s ≤ f.weight w` when `M = ℕ`
 
-- `Finsupp.le_weight_of_ne_zero` says that `w s ≤ f.weight w`
+* `Finsupp.le_weight_of_ne_zero` says that `w s ≤ f.weight w`
   for `IsOrderedAddMonoid M`, when `f s ≠ 0` and all `w i` are nonnegative.
 
-- `Finsupp.le_weight_of_ne_zero'` is the same statement for `CanonicallyOrderedAdd M`.
+* `Finsupp.le_weight_of_ne_zero'` is the same statement for `CanonicallyOrderedAdd M`.
 
-- `NonTorsionWeight`: all values `w s` are nontorsion in `M`.
+* `NonTorsionWeight`: all values `w s` are nontorsion in `M`.
 
-- `Finsupp.weight_eq_zero_iff_eq_zero` says that `f.weight w = 0` iff
+* `Finsupp.weight_eq_zero_iff_eq_zero` says that `f.weight w = 0` iff
   `f = 0` for `NonTorsionWeight w` and `CanonicallyOrderedAddCommMonoid M`.
 
-- For `w : σ → ℕ` and `Finite σ`, `Finsupp.finite_of_nat_weight_le` proves that
+* For `w : σ → ℕ` and `Finite σ`, `Finsupp.finite_of_nat_weight_le` proves that
   there are finitely many `f : σ →₀ ℕ` of bounded weight.
 
 ## Degree
 
-- `Finsupp.degree f` is the sum of all `f s`, for `s ∈ f.support`.
+* `Finsupp.degree f` is the sum of all `f s`, for `s ∈ f.support`.
   The present choice is to have it defined as a plain function.
 
-- `Finsupp.degree_eq_zero_iff` says that `f.degree = 0` iff `f = 0`.
+* `Finsupp.degree_eq_zero_iff` says that `f.degree = 0` iff `f = 0`.
 
-- `Finsupp.le_degree` says that `f s ≤ f.degree`.
+* `Finsupp.le_degree` says that `f s ≤ f.degree`.
 
-- `Finsupp.degree_eq_weight_one` says `f.degree = f.weight 1` when `R` is a semiring.
+* `Finsupp.degree_eq_weight_one` says `f.degree = f.weight 1` when `R` is a semiring.
   This is useful to access the additivity properties of `Finsupp.degree`
 
-- For `Finite σ`, `Finsupp.finite_of_degree_le` proves that
+* For `Finite σ`, `Finsupp.finite_of_degree_le` proves that
   there are finitely many `f : σ →₀ ℕ` of bounded degree.
-
 
 ## TODO
 
 * Maybe `Finsupp.weight w` and `Finsupp.degree` should have similar types,
   both `AddMonoidHom` or both functions.
-
 -/
 
 @[expose] public section
@@ -176,7 +174,7 @@ theorem weight_eq_zero_iff_eq_zero
   constructor
   · intro h
     ext s
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [zero_apply]
     by_contra hs
     apply NonTorsionWeight.ne_zero ℕ w s
     rw [← nonpos_iff_eq_zero, ← h]
@@ -231,8 +229,7 @@ lemma degree_eq_zero_iff {R : Type*}
     [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]
     (d : σ →₀ R) :
     degree d = 0 ↔ d = 0 := by
-  simp only [degree_apply, Finset.sum_eq_zero_iff, mem_support_iff, ne_eq, _root_.not_imp_self,
-    DFunLike.ext_iff, coe_zero, Pi.zero_apply]
+  simp [degree_apply, DFunLike.ext_iff]
 
 theorem le_degree {R : Type*}
     [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]
@@ -274,9 +271,6 @@ theorem degree_mapDomain {τ : Type*} (f : σ → τ) [AddCommMonoid M] (x : σ 
     degree (x.mapDomain f) = degree x := by
   simp [mapDomain, sum]
   dsimp [degree_apply]
-
-@[deprecated (since := "2026-04-27")]
-alias degree_mapDomain_eq_of_subsingletonAddUnits := degree_mapDomain
 
 set_option backward.isDefEq.respectTransparency false in
 theorem degree_comapDomain_le_of_canonicallyOrderedAdd {τ : Type*} {f : σ → τ} [AddCommMonoid M]
@@ -321,7 +315,7 @@ lemma degree_preimage_add {σ : Type*} (s t : Set ℕ) :
 open scoped Pointwise in
 lemma degree_preimage_nsmul {σ : Type*} (s : Set ℕ) (n : ℕ) (hn : n ≠ 0) :
     degree (σ := σ) ⁻¹' (n • s) = n • degree (σ := σ) ⁻¹' s := by
-  obtain (_ | n) := n; · contradiction
+  obtain (- | n) := n; · contradiction
   induction n <;> simp_all [succ_nsmul, degree_preimage_add]
 
 open scoped Pointwise in
@@ -333,7 +327,7 @@ lemma nsmul_single_one_image {α : Type*} {n : ℕ} {s : Set α} :
   | succ n ih =>
     rw [succ_nsmul, ih]
     refine subset_antisymm ?_ fun f ⟨f_deg, f_supp⟩ ↦ ?_
-    · simp [Set.subset_def, Set.mem_add, @forall_comm (α →₀ ℕ)]; grind
+    · simp [Set.subset_def, Set.mem_add]; grind
     obtain ⟨i, hi⟩ : f.support.Nonempty := by aesop
     obtain ⟨x, hx⟩ := le_iff_exists_add'.mp
       (show single i 1 ≤ f by simpa [Nat.one_le_iff_ne_zero] using hi)

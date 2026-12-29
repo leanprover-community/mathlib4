@@ -23,7 +23,6 @@ to transport `HasWeakSheafify` and `HasSheafify` assumptions for the site `(C₀
 to the site `(C, J)`, see `Functor.IsDenseSubsite.hasWeakSheafify_of_isEquivalence`
 and `Functor.IsDenseSubsite.hasSheafify_of_isEquivalence` in the file
 `Mathlib/CategoryTheory/Sites/DenseSubsite/Basic.lean`.
-
 -/
 
 @[expose] public section
@@ -164,7 +163,7 @@ lemma isDenseSubsite_of_isOneHypercoverDense [F.IsLocallyFull J] [F.IsLocallyFai
     IsDenseSubsite J₀ J F where
   isCoverDense' := ⟨fun X ↦ by
     refine J.superset_covering ?_ (F.oneHypercoverDenseData J₀ J X).mem₀
-    rintro Y _ ⟨_, a, _, h, rfl⟩
+    rintro Y - ⟨_, a, _, h, rfl⟩
     cases h
     exact ⟨{ fac := rfl, ..}⟩⟩
   functorPushforward_mem_iff := h
@@ -199,7 +198,7 @@ lemma IsOneHypercoverDense.of_hasPullbacks [HasPullbacks C] [F.Full] [F.Faithful
         refine J.superset_covering ?_
           (IsCoverDense.functorPullback_pushforward_covering
             ⟨_, J.pullback_stable (pullback.lift _ _ hp) (hf (pullback (f _ i) (f _ j)))⟩)
-        rintro T _ ⟨Z, q, r, ⟨_, s, _, ⟨k⟩, fac⟩, rfl⟩
+        rintro T - ⟨Z, q, r, ⟨-, s, -, ⟨k⟩, fac⟩, rfl⟩
         have fac₁ := fac =≫ pullback.fst _ _
         have fac₂ := fac =≫ pullback.snd _ _
         simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd] at fac₁ fac₂
@@ -241,7 +240,7 @@ lemma mem₁ (i₁ i₂ : data.I₀) {W : C} (p₁ : W ⟶ F.obj (data.X i₁)) 
     apply data.mem₁₀
     simp only [str.cover.1.choose_spec, str.cover.2.choose_spec, assoc, w])
   refine J.superset_covering ?_ hT
-  rintro U f ⟨V, a, b, hb, h, _, rfl⟩
+  rintro U f ⟨V, a, b, hb, h, -, rfl⟩
   let str := Presieve.getFunctorPushforwardStructure hb.bindStruct.hg
   obtain ⟨W₀, c : _ ⟶ _, d, ⟨j, e, h₁, h₂⟩, fac⟩ := h
   dsimp
@@ -300,7 +299,7 @@ lemma sieve_mem : sieve data f ∈ J₀ X₀ := by
   refine J.superset_covering ?_
     (J.bind_covering (J.pullback_stable f (data.toOneHypercover.mem₀)) (R := R)
     (fun W p hp ↦ J.bind_covering (F.is_cover_of_isCoverDense J W) ?_))
-  · rintro W' _ ⟨W, _, p, hp, ⟨Y₀, a, b, hb, ⟨U, c, d, ⟨x₁, w₁⟩, fac⟩, rfl⟩, rfl⟩
+  · rintro W' - ⟨W, -, p, hp, ⟨Y₀, a, b, hb, ⟨U, c, d, ⟨x₁, w₁⟩, fac⟩, rfl⟩, rfl⟩
     have hp' := Sieve.ofArrows.fac hp
     dsimp at hp'
     refine ⟨U, x₁, d, ⟨Sieve.ofArrows.i hp,
@@ -328,7 +327,7 @@ variable {S} (s : Multifork (S.index G))
 
 /-- Auxiliary definition for `lift`. -/
 private noncomputable def liftAux (i : (data X).I₀) : s.pt ⟶ G.obj (op (F.obj ((data X).X i))) :=
-  hG₀.amalgamate ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.2)⟩
+  hG₀.amalgamate ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.property)⟩
     (fun ⟨W₀, a, ha⟩ ↦ s.ι ⟨_, F.map a ≫ (data X).f i, ha⟩) (by
       rintro ⟨W₀, a, ha⟩ ⟨Z₀, b, hb⟩ ⟨U₀, p₁, p₂, fac⟩
       exact s.condition
@@ -351,7 +350,7 @@ private noncomputable def lift : s.pt ⟶ G.obj (op X) :=
     dsimp at i₁ i₂ j ⊢
     refine Presheaf.IsSheaf.hom_ext
       hG₀ ⟨_, cover_lift F J₀ _
-        (J.pullback_stable (F.map ((data X).p₁ j) ≫ (data X).f i₁) S.2)⟩ _ _ ?_
+        (J.pullback_stable (F.map ((data X).p₁ j) ≫ (data X).f i₁) S.property)⟩ _ _ ?_
     rintro ⟨W₀, a, ha⟩
     dsimp
     simp only [assoc, ← Functor.map_comp, ← op_comp]
@@ -376,7 +375,7 @@ private lemma fac (a : S.Arrow) :
     Presheaf.IsSheaf.hom_ext hG₀
       ⟨_, cover_lift F J₀ _
         (J.pullback_stable ((data a.Y).f i ≫ a.f) (data X).mem₀)⟩ _ _ (by
-        rintro ⟨X₀, b, ⟨_, c, _, h, fac₁⟩⟩
+        rintro ⟨X₀, b, ⟨-, c, -, h, fac₁⟩⟩
         obtain ⟨j⟩ := h
         refine Presheaf.IsSheaf.hom_ext hG₀
           ⟨_, IsDenseSubsite.imageSieve_mem J₀ J F c⟩ _ _ ?_
@@ -384,7 +383,7 @@ private lemma fac (a : S.Arrow) :
         dsimp at i j c fac₁ ⊢
         have he : S (F.map e ≫ (data X).f j) := by
           rw [fac₂, assoc, fac₁]
-          simpa only [assoc] using S.1.downward_closed a.hf (F.map d ≫ F.map b ≫ (data a.Y).f i)
+          simpa only [assoc] using S.val.downward_closed a.hf (F.map d ≫ F.map b ≫ (data a.Y).f i)
         simp only [assoc, ← Functor.map_comp, ← op_comp, ← fac₁]
         conv_lhs => simp only [op_comp, Functor.map_comp, assoc, lift_map_assoc]
         rw [← Functor.map_comp, ← op_comp, ← fac₂, liftAux_fac _ _ _ he]
@@ -401,7 +400,7 @@ private lemma hom_ext {f₁ f₂ : s.pt ⟶ G.obj (op X)}
     (h : ∀ (a : S.Arrow), f₁ ≫ G.map a.f.op = f₂ ≫ G.map a.f.op) : f₁ = f₂ :=
   Multifork.IsLimit.hom_ext (hG X) (fun i ↦ by
     refine Presheaf.IsSheaf.hom_ext hG₀
-      ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.2)⟩ _ _ ?_
+      ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.property)⟩ _ _ ?_
     rintro ⟨X₀, a, ha⟩
     dsimp
     simp only [assoc, ← Functor.map_comp]
@@ -488,7 +487,7 @@ lemma presheafObj_mapPreimage_condition
   simp only [assoc, ← Functor.map_comp, ← op_comp,
     IsDenseSubsite.mapPreimage_map_of_fac J F G₀ p₁ (c ≫ a) (c ≫ b₁) (by simp [← h₁]),
     IsDenseSubsite.mapPreimage_map_of_fac J F G₀ p₂ (c ≫ a) (c ≫ b₂) (by simp [← h₂])]
-  simpa [fac₁, fac₂] using presheafObj_condition_assoc _ _ _ _ _ _ _
+  simpa [fac₁, fac₂] using presheafObj_condition_assoc ..
 
 /-- The (limit) multifork with point `presheafObjπ data G₀ X` for
 the diagram given by `G₀` and `data X`. -/
@@ -537,7 +536,7 @@ see `OneHypercoverDenseData.essSurj.presheaf` and
 `OneHypercoverDenseData.essSurj.isSheaf`). -/
 noncomputable def restriction {X : C} {X₀ : C₀} (f : F.obj X₀ ⟶ X) :
     presheafObj data G₀ X ⟶ G₀.obj.obj (op X₀) :=
-  G₀.2.amalgamate ⟨_, (data X).sieve_mem f⟩
+  G₀.property.amalgamate ⟨_, (data X).sieve_mem f⟩
     (fun ⟨Y₀, g, hg⟩ ↦ restriction.res data G₀ hg.some) (by
       rintro ⟨Z₁, g₁, ⟨h₁⟩⟩ ⟨Z₂, g₂, ⟨h₂⟩⟩ ⟨T₀, p₁, p₂, w⟩
       dsimp at g₁ g₂ p₁ p₂ w ⊢
@@ -564,7 +563,7 @@ lemma restriction_map {X : C} {X₀ : C₀} (f : F.obj X₀ ⟶ X) {Y₀ : C₀}
       presheafObjπ data G₀ X i ≫ IsDenseSubsite.mapPreimage J F G₀ p := by
   have hg : (data X).sieve f g := ⟨i, p, fac⟩
   dsimp only [restriction]
-  rw [G₀.2.amalgamate_map _ _ _ ⟨_, g, hg⟩]
+  rw [G₀.property.amalgamate_map _ _ _ ⟨_, g, hg⟩]
   apply presheafObj_mapPreimage_condition
   rw [hg.some.fac, fac]
 
@@ -596,7 +595,7 @@ noncomputable def presheafMap {X Y : C} (f : X ⟶ Y) :
 lemma presheafMap_π {X Y : C} (f : X ⟶ Y) (i : (data X).I₀) :
     presheafMap data G₀ f ≫ presheafObjπ data G₀ X i =
       restriction data G₀ ((data X).f i ≫ f) :=
-  Multiequalizer.lift_ι _ _ _ _ _
+  Multiequalizer.lift_ι ..
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -607,7 +606,7 @@ lemma presheafMap_restriction {X Y : C} {X₀ : C₀} (f : F.obj X₀ ⟶ X) (g 
     (hS := cover_lift F J₀ J (J.pullback_stable f (data X).mem₀)) (hR := fun Y₀ a ha ↦
       cover_lift F J₀ J (J.pullback_stable
         (Sieve.ofArrows.h ha ≫ (data X).f (Sieve.ofArrows.i ha) ≫ g) (data Y).mem₀))⟩ _ _ ?_
-  rintro ⟨U₀, _, Y₀, c, d, hd, hc, rfl⟩
+  rintro ⟨U₀, -, Y₀, c, d, hd, hc, rfl⟩
   have hc' := Sieve.ofArrows.fac hc
   have hd' := Sieve.ofArrows.fac hd
   dsimp at hc hd hc' hd' ⊢
@@ -666,7 +665,7 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition for `OneHypercoverDenseData.essSurj.presheafObjObjIso`. -/
 noncomputable def hom : (presheaf data G₀).obj (op (F.obj X₀)) ⟶ G₀.obj.obj (op X₀) :=
-  G₀.2.amalgamate ⟨_, cover_lift F J₀ _ (data (F.obj X₀)).mem₀⟩ (fun ⟨W₀, a, ha⟩ ↦
+  G₀.property.amalgamate ⟨_, cover_lift F J₀ _ (data (F.obj X₀)).mem₀⟩ (fun ⟨W₀, a, ha⟩ ↦
     presheafObjπ data G₀ _ (Sieve.ofArrows.i ha) ≫
       IsDenseSubsite.mapPreimage J F G₀ (Sieve.ofArrows.h ha)) (by
         rintro ⟨W₀, a, ha⟩ ⟨T₀, b, hb⟩ ⟨U₀, p₁, p₂, fac⟩
@@ -693,7 +692,7 @@ lemma hom_map {W₀ : C₀} (a : W₀ ⟶ X₀) {i : (data (F.obj X₀)).I₀}
       presheafObjπ data G₀ _ i ≫ IsDenseSubsite.mapPreimage J F G₀ p := by
   have ha : Sieve.functorPullback F (data (F.obj X₀)).toPreOneHypercover.sieve₀ a :=
     ⟨_, p, _, ⟨i⟩, fac⟩
-  exact (G₀.2.amalgamate_map _ _ _ ⟨W₀, a, ha⟩).trans
+  exact (G₀.property.amalgamate_map _ _ _ ⟨W₀, a, ha⟩).trans
     (presheafObj_mapPreimage_condition _ _ _ _ _ _ _
       ((Sieve.ofArrows.fac ha).trans fac.symm))
 
@@ -726,7 +725,7 @@ noncomputable def inv : G₀.obj.obj (op X₀) ⟶ (presheaf data G₀).obj (op 
 lemma inv_π (i : (data (F.obj X₀)).I₀) :
     inv data G₀ X₀ ≫ presheafObjπ data G₀ (F.obj X₀) i =
       IsDenseSubsite.mapPreimage J F G₀ ((data (F.obj X₀)).f i) :=
-  Multiequalizer.lift_ι _ _ _ _ _
+  Multiequalizer.lift_ι ..
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -739,7 +738,7 @@ lemma inv_restriction {Y₀ : C₀} (f : F.obj Y₀ ⟶ F.obj X₀) :
   rintro ⟨W₀, a, b, fac₁⟩
   refine Presheaf.IsSheaf.hom_ext G₀.property
     ⟨_, J₀.pullback_stable b (cover_lift F J₀ _ (data (F.obj X₀)).mem₀)⟩ _ _ ?_
-  rintro ⟨T₀, c, _, d, _, ⟨i⟩, fac₂⟩
+  rintro ⟨T₀, c, -, d, -, ⟨i⟩, fac₂⟩
   dsimp at i d fac₂ ⊢
   simp only [assoc, ← Functor.map_comp, ← op_comp]
   rw [restriction_map data G₀ f (c ≫ a) d
@@ -788,7 +787,6 @@ lemma presheafObjObjIso_inv_naturality {X₀ Y₀ : C₀} (f : X₀ ⟶ Y₀) :
   intro j
   simp [presheafObjObjIso, IsDenseSubsite.mapPreimage_comp]
 
-
 /-- The presheaf `presheaf data G₀` extends `G₀`. -/
 noncomputable def compPresheafIso : F.op ⋙ presheaf data G₀ ≅ G₀.obj :=
   (NatIso.ofComponents (fun _ ↦ (presheafObjObjIso data G₀ _).symm)
@@ -805,7 +803,7 @@ lemma isSheaf : Presheaf.IsSheaf J (presheaf data G₀) := by
       (WalkingMulticospan.functorExt
           (fun _ ↦ presheafObjObjIso _ _ _) (fun _ ↦ presheafObjObjIso _ _ _)
           (fun _ ↦ (compPresheafIso _ _).hom.naturality _)
-          (fun _ ↦ (compPresheafIso _ _).hom.naturality _)) _).1
+          (fun _ ↦ (compPresheafIso _ _).hom.naturality _)) _).toFun
       (IsLimit.ofIsoLimit (presheafObjIsLimit data G₀ X)
         (Multifork.ext (Iso.refl _) (fun i ↦ ?_)))⟩
     simp [Multifork.ι, PreOneHypercover.multifork, MulticospanIndex.multicospan]

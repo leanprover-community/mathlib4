@@ -11,17 +11,17 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Algebra.Order.GroupWithZero.Bounds
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Topology.UnitInterval
 
 /-!
 # smoothingSeminorm
 
-In this file, we prove [BGR, Proposition 1.3.2/1][bosch-guntzer-remmert]: if `μ` is a
+In this file, we prove {cite "bosch-guntzer-remmert"}[BGR, Proposition 1.3.2/1]: if `μ` is a
 nonarchimedean seminorm on a commutative ring `R`, then
 `iInf (fun (n : PNat), (μ(x ^ (n : ℕ))) ^ (1 / (n : ℝ)))` is a power-multiplicative nonarchimedean
 seminorm on `R`.
 
 ## Main Definitions
+
 * `smoothingSeminormSeq` : the `ℝ`-valued sequence sending `n` to `((f( (x ^ n)) ^ (1 / n : ℝ)`.
 * `smoothingFun` : the iInf of the sequence `n ↦ f(x ^ (n : ℕ))) ^ (1 / (n : ℝ)`.
 * `smoothingSeminorm` : if `μ 1 ≤ 1` and `μ` is nonarchimedean, then `smoothingFun`
@@ -37,7 +37,8 @@ seminorm on `R`.
   `smoothingFun μ` is power-multiplicative.
 
 ## References
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 
@@ -80,7 +81,7 @@ private theorem smoothingSeminormSeq_tendsto_aux {L : ℝ} (hL : 0 ≤ L) {ε : 
       exact Tendsto.neg h_exp
     rw [← rpow_zero (L + ε)]
     apply Tendsto.rpow tendsto_const_nhds h0
-    rw [ne_eq, add_eq_zero_iff_of_nonneg hL (le_of_lt hε)]
+    rw [ne_eq, add_eq_zero_iff_of_nonneg_left hL (le_of_lt hε)]
     exact Or.inl (not_and_of_not_right _ (ne_of_gt hε))
   · simp_rw [mul_one, ← rpow_natCast, ← rpow_mul (apply_nonneg μ x), ← mul_div_assoc, mul_one,
       ← rpow_zero (μ x)]
@@ -153,7 +154,7 @@ theorem tendsto_smoothingFun_of_ne_zero (hμ1 : μ 1 ≤ 1) {x : R} (hx : μ x �
   have hn0 : 0 < n := lt_of_lt_of_le (lt_of_lt_of_le (PNat.pos m1) (le_max_left (m1 : ℕ) m2)) hn
   rw [Real.dist_eq, abs_lt]
   have hL_le : L ≤ smoothingSeminormSeq μ x n := by
-    rw [← PNat.mk_coe n hn0]
+    rw [← Pos.val_mk (α := ℕ) hn0]
     apply ciInf_le (smoothingSeminormSeq_bddBelow μ x)
   refine ⟨lt_of_lt_of_le (neg_lt_zero.mpr hε) (sub_nonneg.mpr hL_le), ?_⟩
   -- It is enough to show that `smoothingSeminormSeq μ x n < L + ε`, that is,
@@ -275,7 +276,7 @@ theorem smoothingFun_le (x : R) (n : PNat) :
 /-- For all `x : R`, `smoothingFun μ x ≤ μ x`. -/
 theorem smoothingFun_le_self (x : R) : smoothingFun μ x ≤ μ x := by
   apply (smoothingFun_le μ x 1).trans
-  rw [PNat.one_coe, pow_one, cast_one, div_one, rpow_one]
+  rw [PNat.val_one, pow_one, cast_one, div_one, rpow_one]
 
 /- In this section, we prove that if `μ` is nonarchimedean, then `smoothingFun μ` is
   nonarchimedean. -/
@@ -316,13 +317,13 @@ private theorem μ_bddAbove (hμ1 : μ 1 ≤ 1) {s : ℕ → ℕ} (hs : ∀ n : 
   by_cases! hx : μ x ≤ 1
   · use 1
     simp only [mem_upperBounds, Set.mem_range, forall_exists_index]
-    rintro _ n rfl
+    rintro - n rfl
     apply le_trans (rpow_le_rpow (apply_nonneg _ _) (map_pow_le_pow' hμ1 _ _) (hψ n))
     rw [← rpow_natCast, ← rpow_mul (apply_nonneg _ _), mul_one_div]
     exact rpow_le_one (apply_nonneg _ _) hx (div_nonneg (cast_nonneg _) (cast_nonneg _))
   · use μ x
     simp only [mem_upperBounds, Set.mem_range, forall_exists_index]
-    rintro _ n rfl
+    rintro - n rfl
     apply le_trans (rpow_le_rpow (apply_nonneg _ _) (map_pow_le_pow' hμ1 _ _) (hψ n))
     rw [← rpow_natCast, ← rpow_mul (apply_nonneg _ _), mul_one_div]
     conv_rhs => rw [← rpow_one (μ x)]
@@ -512,7 +513,7 @@ theorem isNonarchimedean_smoothingFun (hμ1 : μ 1 ≤ 1) (hna : IsNonarchimedea
     `μ ((x + y) ^ ψ N) ^ (1 / ψ N) ≤ μ (x ^ mu (ψ N)) ^ (1 / ψ N) * μ (y ^ nu ψ N) ^ (1 / ψ N)`. -/
   apply (ciInf_le (smoothingSeminormSeq_bddBelow μ _)
     ⟨ψ N, (hψ_mono.lt_iff_lt.mpr N.pos).pos⟩).trans (hN.le.trans' _)
-  simpa [PNat.mk_coe, hnu, ← mul_rpow (apply_nonneg μ _) (apply_nonneg μ _)] using
+  simpa [hnu, ← mul_rpow (apply_nonneg μ _) (apply_nonneg μ _)] using
     mu_property μ hn (ψ N)
 
 end IsNonarchimedean

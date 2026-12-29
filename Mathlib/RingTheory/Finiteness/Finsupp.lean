@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.Finiteness.Basic
 
 /-!
 # Finiteness of (sub)modules and finitely supported functions
-
 -/
 
 public section
@@ -45,14 +44,15 @@ theorem finsuppLinearMap_bijective_of_moduleFinite [Module.Finite R M] :
     Function.Bijective (finsuppLinearMap S : (ι →₀ M →ₗ[R] N) → M →ₗ[R] ι →₀ N) := by
   have ⟨s, span_s⟩ := Module.finite_def.mp ‹Module.Finite R M›
   classical refine ⟨finsuppLinearMap_injective ..,
-    fun x ↦ ⟨.onFinset (s.sup fun m ↦ (x m).support) (lapply · ∘ₗ x) fun i h ↦ ?_, ?_⟩⟩
+    fun x ↦ ⟨.onFinset (s.sup fun m ↦ (x m).support)
+      (FunLike.evalLinearMap R (ι →₀ N) · ∘ₗ x) fun i h ↦ ?_, ?_⟩⟩
   · contrapose h; exact LinearMap.ext_on span_s (by simpa using! h)
   · ext; rfl
 
 theorem finsuppLinearMap_bijective_of_finite [Finite ι] :
     Function.Bijective (finsuppLinearMap S : (ι →₀ M →ₗ[R] N) → M →ₗ[R] ι →₀ N) where
   left := finsuppLinearMap_injective ..
-  right x := ⟨equivFunOnFinite.symm fun i ↦ lapply i ∘ₗ x, by ext; simp⟩
+  right x := ⟨equivFunOnFinite.symm fun i ↦ FunLike.evalLinearMap R (ι →₀ N) i ∘ₗ x, by ext; simp⟩
 
 end LinearMap
 
@@ -68,9 +68,7 @@ finitely generated then so is M. -/
 theorem fg_of_fg_map_of_fg_inf_ker (f : M →ₗ[R] P) {s : Submodule R M}
     (hs1 : (s.map f).FG)
     (hs2 : (s ⊓ LinearMap.ker f).FG) : s.FG := by
-  have := Classical.decEq R
-  have := Classical.decEq M
-  have := Classical.decEq P
+  classical
   obtain ⟨t1, ht1⟩ := hs1
   obtain ⟨t2, ht2⟩ := hs2
   have : ∀ y ∈ t1, ∃ x ∈ s, f x = y := by
@@ -114,7 +112,6 @@ theorem fg_of_fg_map_of_fg_inf_ker (f : M →ₗ[R] P) {s : Submodule R M}
         add_sub_cancel _ _⟩
   · rw [← Set.image_id (g '' ↑t1), Finsupp.mem_span_image_iff_linearCombination]
     refine ⟨_, ?_, rfl⟩
-    have : Inhabited P := ⟨0⟩
     rw [← Finsupp.lmapDomain_supported _ _ g, mem_map]
     refine ⟨l, hl1, ?_⟩
     rfl
@@ -148,7 +145,7 @@ theorem fg_ker_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P)
   · rwa [inf_of_le_right (show (LinearMap.ker f) ≤
       (LinearMap.ker g).comap f from comap_mono bot_le)]
 
-/-- If $M → N → P → 0$ is exact and $M$ and $P$ are finitely generated then so is $N$.
+/-- If `M → N → P → 0` is exact and `M` and `P` are finitely generated then so is `N`.
 
 This is the `Module.Finite` version of `Submodule.fg_of_fg_map_of_fg_inf_ker`. -/
 @[stacks 0519 "(1)"]
@@ -191,13 +188,13 @@ instance moduleFinite : Module.Finite R S[M] := .equiv <| .symm <| coeffLinearEq
 
 end MonoidAlgebra
 
-namespace FreeAbelianGroup
+namespace FreeAddCommGroup
 variable {σ : Type*} [Finite σ]
 
-instance : Module.Finite ℤ (FreeAbelianGroup σ) :=
-  .of_surjective _ (FreeAbelianGroup.equivFinsupp σ).toIntLinearEquiv.symm.surjective
+instance : Module.Finite ℤ (FreeAddCommGroup σ) :=
+  .of_surjective _ (FreeAddCommGroup.equivFinsupp σ).toIntLinearEquiv.symm.surjective
 
-instance : AddMonoid.FG (FreeAbelianGroup σ) := by
-  rw [← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]; infer_instance
+instance : IsAddFG (FreeAddCommGroup σ) := by
+  rw [← Module.Finite.iff_addGroup_fg]; infer_instance
 
-end FreeAbelianGroup
+end FreeAddCommGroup

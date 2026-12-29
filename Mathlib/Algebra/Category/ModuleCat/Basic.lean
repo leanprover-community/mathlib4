@@ -1,14 +1,13 @@
 /-
 Copyright (c) 2019 Robert A. Spencer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Robert A. Spencer, Markus Himmel
+Authors: Robert A. Spencer, Julia Himmel
 -/
 module
 
 public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.Linear.Basic
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.LinearAlgebra.BilinearMap
 
 /-!
@@ -19,7 +18,7 @@ that it is preadditive and show that being an isomorphism, monomorphism and epim
 equivalent to being a linear equivalence, an injective linear map and a surjective linear map,
 respectively.
 
-## Implementation details
+## Implementation notes
 
 To construct an object in the category of `R`-modules from a type `M` with an instance of the
 `Module` typeclass, write `of R M`. There is a coercion in the other direction.
@@ -35,7 +34,6 @@ Similarly, given an isomorphism `f : M ≅ N` use `f.toLinearEquiv` and given a 
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -71,7 +69,7 @@ instance : CoeSort (ModuleCat.{v} R) (Type v) :=
 
 attribute [coe] ModuleCat.carrier
 
-/-- The object in the category of R-algebras associated to a type equipped with the appropriate
+/-- The object in the category of R-modules associated to a type equipped with the appropriate
 typeclasses. This is the preferred way to construct a term of `ModuleCat R`. -/
 abbrev of (X : Type v) [AddCommGroup X] [Module R X] : ModuleCat.{v} R :=
   ⟨X⟩
@@ -214,33 +212,33 @@ end
 definitional equality issues. -/
 lemma forget_obj {M : ModuleCat.{v} R} : (forget (ModuleCat.{v} R)).obj M = M := rfl
 
-instance hasForgetToAddCommGroup : HasForget₂ (ModuleCat R) AddCommGrpCat where
+instance hasForgetToAddCommGroup : HasForget₂ (ModuleCat.{v} R) AddCommGrpCat where
   forget₂ :=
     { obj := fun M => ↧M
       map := fun f => AddCommGrpCat.ofHom f.hom.toAddMonoidHom }
 
 @[simp]
-theorem forget₂_obj (X : ModuleCat R) :
-    (forget₂ (ModuleCat R) AddCommGrpCat).obj X = ↧X :=
+theorem forget₂_obj (X : ModuleCat.{v} R) :
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).obj X = ↧X :=
   rfl
 
 theorem forget₂_obj_moduleCat_of (X : Type v) [AddCommGroup X] [Module R X] :
-    (forget₂ (ModuleCat R) AddCommGrpCat).obj (of R X) = ↧X :=
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).obj (of R X) = ↧X :=
   rfl
 
 @[simp]
-theorem forget₂_map (X Y : ModuleCat R) (f : X ⟶ Y) :
-    (forget₂ (ModuleCat R) AddCommGrpCat).map f = AddCommGrpCat.ofHom f.hom :=
+theorem forget₂_map (X Y : ModuleCat.{v} R) (f : X ⟶ Y) :
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map f = AddCommGrpCat.ofHom f.hom :=
   rfl
 
-instance : Inhabited (ModuleCat R) :=
+instance : Inhabited (ModuleCat.{v} R) :=
   ⟨of R PUnit⟩
 
-@[simp] theorem of_coe (X : ModuleCat R) : of R X = X := rfl
+@[simp] theorem of_coe (X : ModuleCat.{v} R) : of R X = X := rfl
 
 variable {R}
 
-theorem isZero_of_subsingleton (M : ModuleCat R) [Subsingleton M] : IsZero M where
+theorem isZero_of_subsingleton (M : ModuleCat.{v} R) [Subsingleton M] : IsZero M where
   unique_to X := ⟨⟨⟨ofHom (0 : M →ₗ[R] X)⟩, fun f => by
     ext x
     rw [Subsingleton.elim x (0 : M)]
@@ -315,7 +313,7 @@ instance : Zero (M ⟶ N) where
 instance : SMul ℕ (M ⟶ N) where
   smul n f := ⟨n • f.hom⟩
 
-@[simp] lemma hom_nsmul (n : ℕ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
+lemma hom_nsmul (n : ℕ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
 
 instance : Neg (M ⟶ N) where
   neg f := ⟨-f.hom⟩
@@ -330,7 +328,7 @@ instance : Sub (M ⟶ N) where
 instance : SMul ℤ (M ⟶ N) where
   smul n f := ⟨n • f.hom⟩
 
-@[simp] lemma hom_zsmul (n : ℤ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
+lemma hom_zsmul (n : ℤ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
 
 instance : AddCommGroup (M ⟶ N) :=
   Function.Injective.addCommGroup (Hom.hom) hom_injective
@@ -355,7 +353,7 @@ def homAddEquiv : (M ⟶ N) ≃+ (M →ₗ[R] N) :=
 theorem subsingleton_of_isZero (h : IsZero M) : Subsingleton M := by
   refine subsingleton_of_forall_eq 0 (fun x ↦ ?_)
   rw [← LinearMap.id_apply (R := R) x, ← ModuleCat.hom_id]
-  simp only [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h, hom_zero, LinearMap.zero_apply]
+  simp [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h]
 
 lemma isZero_iff_subsingleton : IsZero M ↔ Subsingleton M where
   mp := subsingleton_of_isZero
@@ -470,7 +468,7 @@ variable (M N : ModuleCat.{v} R)
 
 /-- The scalar multiplication on an object of `ModuleCat R` considered as
 a morphism of rings from `R` to the endomorphisms of the underlying abelian group. -/
-def smul : R →+* End ((forget₂ (ModuleCat R) AddCommGrpCat).obj M) where
+def smul : R →+* End ((forget₂ (ModuleCat.{v} R) AddCommGrpCat).obj M) where
   toFun r := .of (AddCommGrpCat.ofHom
     { toFun := fun (m : M) => r • m
       map_zero' := by rw [smul_zero]
@@ -481,8 +479,8 @@ def smul : R →+* End ((forget₂ (ModuleCat R) AddCommGrpCat).obj M) where
   map_add' r s := by ext; simp [add_smul]
 
 lemma smul_naturality {M N : ModuleCat.{v} R} (f : M ⟶ N) (r : R) :
-    (forget₂ (ModuleCat R) AddCommGrpCat).map f ≫ (N.smul r).asHom =
-      (M.smul r).asHom ≫ (forget₂ (ModuleCat R) AddCommGrpCat).map f := by
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map f ≫ (N.smul r).asHom =
+      (M.smul r).asHom ≫ (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map f := by
   ext x
   exact (f.hom.map_smul r x).symm
 
@@ -490,7 +488,7 @@ variable (R) in
 /-- The scalar multiplication on `ModuleCat R` considered as a morphism of rings
 to the endomorphisms of the forgetful functor to `AddCommGrpCat`. -/
 @[simps]
-def smulNatTrans : R →+* End (forget₂ (ModuleCat R) AddCommGrpCat) where
+def smulNatTrans : R →+* End (forget₂ (ModuleCat.{v} R) AddCommGrpCat) where
   toFun r := .of
     { app M := (M.smul r).asHom
       naturality := fun _ _ _ => smul_naturality _ r }
@@ -552,11 +550,11 @@ def homMk : M ⟶ N where
   hom'.map_smul' r x := congr($(hφ r) x).symm
 
 lemma forget₂_map_homMk :
-    (forget₂ (ModuleCat R) AddCommGrpCat).map (homMk φ hφ) = φ := rfl
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map (homMk φ hφ) = φ := rfl
 
 /-- Constructor for isomorphisms in `ModuleCat R` taking an isomorphism in `AddCommGrpCat`
 and a compatibility condition. -/
-def isoMk (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+def isoMk (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     M ≅ N :=
   LinearEquiv.toModuleIso
@@ -564,19 +562,19 @@ def isoMk (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
       map_smul' r x := congr($(hφ r) x).symm }
 
 @[simp]
-lemma isoMk_hom (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+lemma isoMk_hom (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     (isoMk φ hφ).hom = homMk φ.hom hφ :=
   rfl
 
 @[simp]
-lemma isoMk_inv (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+lemma isoMk_inv (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     (isoMk φ hφ).inv = homMk φ.inv (ModuleCat.smul_naturality (isoMk φ hφ).inv) :=
   rfl
 
 @[simp]
-lemma isoMk_symm (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+lemma isoMk_symm (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     (isoMk φ hφ).symm = isoMk φ.symm (ModuleCat.smul_naturality (isoMk φ hφ).inv) :=
   rfl
@@ -629,11 +627,13 @@ end Bilinear
 `@[simp]` lemmas for `LinearMap.comp` and categorical identities.
 -/
 
-@[simp] theorem LinearMap.comp_id_moduleCat
+@[deprecated "This is proved by `simp`" (since := "2026-10-06")]
+theorem LinearMap.comp_id_moduleCat
     {R} [Ring R] {G : ModuleCat.{u} R} {H : Type u} [AddCommGroup H] [Module R H] (f : G →ₗ[R] H) :
     f.comp (𝟙 G : G ⟶ G).hom = f := by simp
 
-@[simp] theorem LinearMap.id_moduleCat_comp
+@[deprecated "This is proved by `simp`" (since := "2026-10-06")]
+theorem LinearMap.id_moduleCat_comp
     {R} [Ring R] {G : Type u} [AddCommGroup G] [Module R G] {H : ModuleCat.{u} R} (f : G →ₗ[R] H) :
     LinearMap.comp (𝟙 H : H ⟶ H).hom f = f := by simp
 

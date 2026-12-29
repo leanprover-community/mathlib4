@@ -20,11 +20,10 @@ facts about the existing norm.
 
 * `isUltrametricDist_of_forall_norm_natCast_le_one`: a norm in a division ring is ultrametric
   if the norm of the image of a natural is less than or equal to one
-
 * `isUltrametricDist_iff_forall_norm_natCast_le_one`: a norm in a division ring is ultrametric
   if and only if the norm of the image of a natural is less than or equal to one
 
-## Implementation details
+## Implementation notes
 
 The proof relies on a bounded-from-above argument. The main result has a longer proof
 to be able to be applied in noncommutative division rings.
@@ -96,7 +95,7 @@ lemma isUltrametricDist_of_forall_pow_norm_le_nsmul_pow_max_one_norm
     rw [pow_left_monotoneOn.map_max (by simp [zero_le_one]) (norm_nonneg x), one_pow]
   rw [hp] at hm
   refine le_of_pow_le_pow_left₀ (fun h ↦ ?_) (zero_lt_one.trans ha').le ((h _ _).trans hm.le)
-  simp only [h, zero_add, pow_zero, max_self, one_smul, lt_self_iff_false] at hm
+  simp [h] at hm
 
 /-- To prove that a normed division ring is nonarchimedean, it suffices to prove that the norm
 of the image of any natural is less than or equal to one. -/
@@ -110,7 +109,7 @@ lemma isUltrametricDist_of_forall_norm_natCast_le_one
   replace h (x : R) (n : ℕ) : ‖n • x‖ ≤ ‖x‖ := by
     rw [nsmul_eq_mul, norm_mul]
     rcases (norm_nonneg x).eq_or_lt with hx | hx
-    · simp only [← hx, mul_zero, le_refl]
+    · simp [← hx]
     · simpa only [mul_le_iff_le_one_left hx] using h _
   -- we expand the LHS using the binomial theorem, and apply the hypothesis to bound each term by
   -- a power of ‖x‖
@@ -141,3 +140,11 @@ theorem isUltrametricDist_iff_forall_norm_natCast_le_one {R : Type*}
     [NormedDivisionRing R] : IsUltrametricDist R ↔ ∀ n : ℕ, ‖(n : R)‖ ≤ 1 :=
   ⟨fun _ => IsUltrametricDist.norm_natCast_le_one R,
       IsUltrametricDist.isUltrametricDist_of_forall_norm_natCast_le_one⟩
+
+/-- A real absolute value on a field is nonarchimedean if and only if it is bounded by `1` on
+the natural numbers. -/
+theorem AbsoluteValue.isNonarchimedean_iff_forall_natCast_le_one {K : Type*} [Field K]
+    {v : AbsoluteValue K ℝ} : IsNonarchimedean v ↔ ∀ n : ℕ, v n ≤ 1 :=
+  let := v.toNormedField
+  IsUltrametricDist.isUltrametricDist_iff_isNonarchimedean_norm.symm.trans
+    isUltrametricDist_iff_forall_norm_natCast_le_one

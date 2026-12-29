@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2016 Jeremy Avigad. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Artie Khovanov
+Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Ari Iustus
 -/
 module
 
@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Ring.Subsemiring.Order
 /-!
 # Construct ordered rings from rings with a specified positive cone.
 
-We demonstrate the equivalence between order structures on a ring `R` and *positive cones*:
+We demonstrate the equivalence between order structures on a ring `R` and _positive cones_:
 subsemirings `S` of `R` such that `S ∩ -S = 0`.
 -/
 
@@ -32,7 +32,7 @@ theorem IsOrderedRing.ofSubsemiring :
     IsOrderedRing R :=
   letI _ := PartialOrder.ofAddSubmonoid hS
   haveI := IsOrderedAddMonoid.ofAddSubmonoid hS
-  haveI : ZeroLEOneClass R := ⟨by simp⟩
+  haveI : ZeroLEOneClass R := ⟨by simp [PartialOrder.ofAddSubmonoid_le_iff]⟩
   .of_mul_nonneg fun x y xnn ynn ↦ show _ ∈ S by simpa using Subsemiring.mul_mem _ xnn ynn
 
 /-- `RingConeClass S R` says that `S` is a type of cones in `R`. -/
