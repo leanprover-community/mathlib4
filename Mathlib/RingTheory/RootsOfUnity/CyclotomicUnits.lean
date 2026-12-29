@@ -55,6 +55,17 @@ theorem sub_one_dvd_natCast_of_pow_eq_one (hζ : ζ ^ n = 1) (hζ1 : ζ ≠ 1) :
   have h : ζ - 1 ∣ ζ ^ i - 1 := by simpa using sub_dvd_pow_sub_pow ζ 1 i
   rwa [← dvd_neg, neg_sub] at h
 
+theorem restrictRootsOfUnity_injective {R S : Type*} [CommRing R] [IsDomain R] [CommRing S]
+    (f : R →+* S) {n : ℕ} (hn : (n : S) ≠ 0) :
+    Function.Injective (restrictRootsOfUnity f n) := by
+  refine (injective_iff_map_eq_one _).mpr fun ζ h ↦ ?_
+  contrapose hn
+  obtain ⟨c, hc⟩ := sub_one_dvd_natCast_of_pow_eq_one (rootsOfUnity.coe_pow_eq_one ζ)
+    (by simpa using hn)
+  have : f ((ζ : Rˣ) : R) = 1 := by
+    rw [← restrictRootsOfUnity_coe_apply, h]; rfl
+  rw [← map_natCast f, hc, map_mul, map_sub, this, map_one, sub_self, zero_mul]
+
 namespace IsPrimitiveRoot
 
 /-- Given an `n`-th primitive root of unity `ζ,` we have that `ζ - 1` and `ζ ^ j - 1` are associated

@@ -57,13 +57,9 @@ theorem rootsOfUnityMapQuot_coe_apply (n : ℕ) (ζ : rootsOfUnity n R) :
 /-- If `R` is a domain and `(n : R) ∉ I`, then reduction modulo `I` is injective on the `n`-th
 roots of unity. -/
 theorem rootsOfUnityMapQuot_injective_of_notMem [IsDomain R] {n : ℕ} (hn : (n : R) ∉ I) :
-    Function.Injective (I.rootsOfUnityMapQuot n) := by
-  refine (injective_iff_map_eq_one _).mpr fun ζ h ↦ ?_
-  contrapose hn
-  refine I.mem_of_dvd (sub_one_dvd_natCast_of_pow_eq_one (rootsOfUnity.coe_pow_eq_one ζ)
-    (by simpa using hn)) ?_
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, sub_eq_zero]
-  exact congr_arg Units.val h
+    Function.Injective (I.rootsOfUnityMapQuot n) :=
+  Subtype.val_injective.comp <| restrictRootsOfUnity_injective _ <| by
+    rwa [← map_natCast (Ideal.Quotient.mk I), ne_eq, Ideal.Quotient.eq_zero_iff_mem]
 
 end Ideal
 
@@ -93,11 +89,9 @@ modulo `I` of a primitive `n`-th root of unity is a primitive `n`-th root of uni
 theorem IsPrimitiveRoot.idealQuotient_mk {n : ℕ} {ζ : R} (hζ : IsPrimitiveRoot ζ n)
     (hI₁ : Ideal.absNorm I ≠ 1) (hI₂ : (Ideal.absNorm I).Coprime n) :
     IsPrimitiveRoot (Ideal.Quotient.mk I ζ) n := by
-  have : NeZero n := ⟨by
-    rintro rfl
-    exact hI₁ (Nat.coprime_zero_right _ |>.mp hI₂)⟩
+  have : NeZero n := ⟨fun h ↦ hI₁ (by simpa [h] using hI₂)⟩
   simpa using IsPrimitiveRoot.coe_units_iff.mpr <|
-    hζ.isPrimitiveRoot_toRootsOfUnity.map_of_injective <|
+    hζ.toRootsOfUnity_isPrimitiveRoot.map_of_injective <|
       Ideal.rootsOfUnityMapQuot_injective n hI₁ hI₂
 
 /-- If a primitive `n`-th root of unity, with `2 ≤ n`, is `1` modulo a proper ideal `I`, then the

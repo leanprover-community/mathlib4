@@ -46,21 +46,19 @@ theorem IsPrimitiveRoot.not_coprime_norm_of_mk_eq_one [NumberField K] (hI : absN
   exact hζ.prime_dvd_of_dvd_norm_sub_one hn <|
     Int.dvd_trans (Int.natCast_dvd_natCast.mpr h₂) (absNorm_dvd_norm_of_mem h)
 
-variable [NumberField K]
+variable (I)
 
-variable (I) in
 /--
 For `I` an integral ideal of `K`, the group morphism from the torsion of `K` to `(𝓞 K ⧸ I)ˣ`.
 -/
-noncomputable def Ideal.torsionMapQuot : (Units.torsion K) →* ((𝓞 K) ⧸ I)ˣ :=
-  (rootsOfUnityMapQuot I (torsionOrder K)).comp
-    (MulEquiv.subgroupCongr (rootsOfUnity_eq_torsion K).symm).toMonoidHom
+def Ideal.torsionMapQuot : (Units.torsion K) →* ((𝓞 K) ⧸ I)ˣ :=
+  (Units.map (Ideal.Quotient.mk I).toMonoidHom).domRestrict (torsion K)
 
-variable (I) in
 @[simp]
 theorem Ideal.torsionMapQuot_apply {x : (𝓞 K)ˣ} (hx : x ∈ torsion K) :
-    torsionMapQuot I ⟨x, hx⟩ = Ideal.Quotient.mk I x := by
-  simp [torsionMapQuot]
+    torsionMapQuot I ⟨x, hx⟩ = Ideal.Quotient.mk I x := rfl
+
+variable {I} [NumberField K]
 
 /--
 If the ideal `I` is nontrivial and its norm is coprime with `torsionOrder K`, then the map
@@ -71,8 +69,12 @@ is replaced by `I` being unramified over `ℤ`.
 -/
 theorem Ideal.torsionMapQuot_injective (hI₁ : absNorm I ≠ 1)
     (hI₂ : (absNorm I).Coprime (torsionOrder K)) :
-    Function.Injective (torsionMapQuot I) :=
-  (rootsOfUnityMapQuot_injective _ hI₁ hI₂).comp (MulEquiv.injective _)
+    Function.Injective (torsionMapQuot I) := by
+  intro ⟨x, hx⟩ ⟨y, hy⟩ h
+  rw [← rootsOfUnity_eq_torsion] at hx hy
+  rw [Subtype.mk_eq_mk, ← Subtype.mk_eq_mk (h := hx) (h' := hy)]
+  exact rootsOfUnityMapQuot_injective (torsionOrder K) hI₁ hI₂ <|
+    Units.ext <| by simpa [Units.ext_iff] using h
 
 theorem Ideal.torsionMapQuot_inj (hI₁ : absNorm I ≠ 1)
     (hI₂ : (absNorm I).Coprime (torsionOrder K)) {x y : torsion K} :

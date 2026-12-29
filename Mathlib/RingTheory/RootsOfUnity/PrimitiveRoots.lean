@@ -175,7 +175,7 @@ lemma isUnit_unit {ζ : M} {n} (hn) (hζ : IsPrimitiveRoot ζ n) :
 lemma isUnit_unit' {ζ : G} {n} (hn) (hζ : IsPrimitiveRoot ζ n) :
     IsPrimitiveRoot (hζ.isUnit hn).unit' n := coe_units_iff.mp hζ
 
-theorem isPrimitiveRoot_toRootsOfUnity [NeZero k] (h : IsPrimitiveRoot ζ k) :
+theorem toRootsOfUnity_isPrimitiveRoot [NeZero k] (h : IsPrimitiveRoot ζ k) :
     IsPrimitiveRoot h.toRootsOfUnity k :=
   coe_submonoidClass_iff.mp <| coe_units_iff.mp h
 
