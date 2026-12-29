@@ -14,14 +14,14 @@ public import Mathlib.Topology.Sheaves.Functors
 /-! # The sheaf of smooth functions on a manifold
 
 The sheaf of `𝕜`-smooth functions from a manifold `M` to a manifold `N` can be defined as a sheaf of
-types using the construction `StructureGroupoid.LocalInvariantProp.sheaf` from the file
-`Mathlib/Geometry/Manifold/Sheaf/Basic.lean`.  In this file we write that down (a one-liner), then
+types, because smoothness is a local predicate.  In this file we write that down, then
 do the work of upgrading this to a sheaf of groups / abelian groups / rings / commutative rings
 when `N` carries more algebraic structure.  For example, if `N` is `𝕜` then the sheaf of smooth
 functions from `M` to `𝕜` is a sheaf of commutative rings, the _structure sheaf_ of `M`.
 
 ## Main definitions
 
+* `smoothLocalPredicate`: Smoothness of functions from `M` to `N`, as a `TopCat.LocalPredicate`
 * `smoothSheaf`: The sheaf of smooth functions from `M` to `N`, as a sheaf of types
 * `smoothSheaf.eval`: Canonical map onto `N` from the stalk of `smoothSheaf IM I M N` at `x`,
   given by evaluating sections at `x`
@@ -87,9 +87,19 @@ variable {EP : Type*} [NormedAddCommGroup EP] [NormedSpace 𝕜 EP]
 
 section TypeCat
 
+/-- Smoothness of functions from open subsets of `M` to `N`, as a local predicate. -/
+def smoothLocalPredicate : TopCat.LocalPredicate fun _ : TopCat.of M ↦ N where
+  pred {U : Opens (TopCat.of M)} := fun f : U → N ↦ ContMDiff IM I ∞ f
+  res i _ h := h.comp (contMDiff_inclusion (CategoryTheory.leOfHom i))
+  locality f h x := by
+    obtain ⟨U, hxU, i, hU⟩ := h x
+    exact contMDiffWithinAt_iff_liftPropWithinAt.2 <|
+      ((contDiffWithinAt_localInvariantProp ∞).liftPropAt_iff_comp_inclusion
+        (CategoryTheory.leOfHom i) f ⟨x, hxU⟩).2 (contMDiffWithinAt_iff_liftPropWithinAt.1 (hU _))
+
 /-- The sheaf of smooth functions from `M` to `N`, as a sheaf of types. -/
 def smoothSheaf : TopCat.Sheaf (Type u) ↧M :=
-  (contDiffWithinAt_localInvariantProp (I := IM) (I' := I) ∞).sheaf M N
+  TopCat.subsheafToTypes (smoothLocalPredicate IM I M N)
 
 variable {M}
 
@@ -107,13 +117,13 @@ lemma smoothSheaf.obj_eq (U : (Opens (TopCat.of M))ᵒᵖ) :
 /-- Canonical map from the stalk of `smoothSheaf IM I M N` at `x` to `N`, given by evaluating
 sections at `x`. -/
 def smoothSheaf.eval (x : M) : (smoothSheaf IM I M N).presheaf.stalk x → N :=
-  TopCat.stalkToFiber (StructureGroupoid.LocalInvariantProp.localPredicate M N _) x
+  TopCat.stalkToFiber (smoothLocalPredicate IM I M N) x
 
 /-- Canonical map from the stalk of `smoothSheaf IM I M N` at `x` to `N`, given by evaluating
 sections at `x`, considered as a morphism in the category of types. -/
 def smoothSheaf.evalHom (x : TopCat.of M) :
     (smoothSheaf IM I M N).presheaf.stalk x ⟶ N :=
-  TopCat.stalkToFiber (StructureGroupoid.LocalInvariantProp.localPredicate M N _) x
+  TopCat.stalkToFiber (smoothLocalPredicate IM I M N) x
 
 open CategoryTheory Limits
 
@@ -146,12 +156,12 @@ variable {IM I N}
 @[simp] lemma smoothSheaf.eval_germ (U : Opens M) (x : M) (hx : x ∈ U)
     (f : (smoothSheaf IM I M N).presheaf.obj (op U)) :
     smoothSheaf.eval IM I N (x : M) ((smoothSheaf IM I M N).presheaf.germ U x hx f) = f ⟨x, hx⟩ :=
-  TopCat.stalkToFiber_germ ((contDiffWithinAt_localInvariantProp ∞).localPredicate M N) _ _ _ _
+  TopCat.stalkToFiber_germ (smoothLocalPredicate IM I M N) _ _ _ _
 
 lemma smoothSheaf.contMDiff_section {U : (Opens (TopCat.of M))ᵒᵖ}
     (f : (smoothSheaf IM I M N).presheaf.obj U) :
     ContMDiff IM I ∞ f :=
-  (contDiffWithinAt_localInvariantProp ∞).section_spec _ _ _ _
+  f.property
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- A smooth function `f : M → N` induces a morphism of sheaves (of types) `𝒪_N ⟶ f_* 𝒪_M`

@@ -64,14 +64,16 @@ alias contMDiffOn_model_symm := ModelWithCorners.contMDiffOn_symm
 /-- An atlas member is `C^n` for any `n`. -/
 theorem contMDiffOn_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
     ContMDiffOn I I n e e.source :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_of_mem_maximalAtlas
-    contDiffWithinAtProp_id h
+  fun x hx ↦ contMDiffWithinAt_iff_liftPropWithinAt.2 <|
+    (contDiffWithinAt_localInvariantProp n).liftPropOn_of_mem_maximalAtlas
+      contDiffWithinAtProp_id (IsManifold.mem_maximalAtlas_iff.1 h) x hx
 
 /-- The inverse of an atlas member is `C^n` for any `n`. -/
 theorem contMDiffOn_symm_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
     ContMDiffOn I I n e.symm e.target :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_symm_of_mem_maximalAtlas
-      contDiffWithinAtProp_id h
+  fun x hx ↦ contMDiffWithinAt_iff_liftPropWithinAt.2 <|
+    (contDiffWithinAt_localInvariantProp n).liftPropOn_symm_of_mem_maximalAtlas
+      contDiffWithinAtProp_id (IsManifold.mem_maximalAtlas_iff.1 h) x hx
 
 theorem contMDiffAt_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) (hx : x ∈ e.source) :
     ContMDiffAt I I n e x :=
@@ -105,7 +107,7 @@ theorem contMDiffAt_extChartAt' [IsManifold I n M] {x' : M} (h : x' ∈ (chartAt
 theorem contMDiffAt_extChartAt : ContMDiffAt I 𝓘(𝕜, E) n (extChartAt I x) x := by
   rw [contMDiffAt_iff_source]
   apply contMDiffWithinAt_id.congr_of_eventuallyEq_of_mem _ (by simp)
-  filter_upwards [extChartAt_target_mem_nhdsWithin x] with y hy
+  filter_upwards [self_mem_nhdsWithin] with y hy
   exact PartialEquiv.right_inv (extChartAt I x) hy
 
 theorem contMDiffOn_extChartAt [IsManifold I n M] :
@@ -130,6 +132,7 @@ theorem contMDiffWithinAt_extChartAt_symm_target [IsManifold I n M]
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (extChartAt I x).target y :=
   contMDiffOn_extChartAt_symm x y hy
 
+@[deprecated contMDiffWithinAt_extChartAt_symm_target +typeChanged (since := "2026-12-27")]
 theorem contMDiffWithinAt_extChartAt_symm_range [IsManifold I n M]
     (x : M) {y : E} (hy : y ∈ (extChartAt I x).target) :
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (range I) y :=
@@ -148,6 +151,7 @@ theorem contMDiffWithinAt_extChartAt_symm_target_self (x : M) :
     convert! PartialEquiv.right_inv (extChartAt I x) hy
     simp
 
+@[deprecated contMDiffWithinAt_extChartAt_symm_target_self +typeChanged (since := "2026-12-27")]
 theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (range I) (extChartAt I x x) :=
   (contMDiffWithinAt_extChartAt_symm_target_self x).mono_of_mem_nhdsWithin
@@ -156,7 +160,8 @@ theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
 /-- An element of `contDiffGroupoid n I` is `C^n`. -/
 theorem contMDiffOn_of_mem_contDiffGroupoid {e' : OpenPartialHomeomorph H H}
     (h : e' ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_of_mem_groupoid contDiffWithinAtProp_id h
+  contMDiffOn_of_mem_maximalAtlas <| IsManifold.mem_maximalAtlas_iff.2 <|
+    (contDiffGroupoid n I).mem_maximalAtlas_of_mem_groupoid h
 
 lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
     (φ : OpenPartialHomeomorph M H) (hφ : ContMDiffOn I I n φ φ.source)
@@ -165,11 +170,11 @@ lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
   simp only [mfld_simps, IsManifold.mem_maximalAtlas_iff, StructureGroupoid.maximalAtlas,
     contDiffGroupoid, mem_groupoid_of_pregroupoid, contDiffPregroupoid,
     ← contMDiffOn_iff_contDiffOn]
-  intro e he
+  intro x
   have he' := contMDiffOn_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   have he'' := contMDiffOn_symm_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
   all_goals apply I.contMDiff.comp_contMDiffOn
   · apply he'.comp (hφ'.comp (I.contMDiffOn_symm.mono (by simp)) (by grind)) (by grind)
@@ -197,7 +202,7 @@ lemma symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn
     (hf' : ContMDiffOn I I n f.symm f.target) :
     ϕ.symm.trans (f.trans ϕ') ∈ contDiffGroupoid n I := by
   simpa [OpenPartialHomeomorph.refl_trans, OpenPartialHomeomorph.refl_symm] using
-    compatible_of_mem_maximalAtlas (subset_maximalAtlas (chartedSpaceSelf_atlas.mpr rfl))
+    compatible_of_mem_maximalAtlas (refl_mem_maximalAtlas (I := I) (n := n))
       (symm_trans_trans_mem_maximalAtlas_of_contMDiffOn hϕ hϕ' hf hf')
 
 lemma IsManifold.mem_maximalAtlas_iff_contMDiffOn [IsManifold I n M]
@@ -365,7 +370,8 @@ theorem OpenPartialHomeomorph.contMDiffWithinAt_writtenInExtend_iff {y : M}
     (hφ : φ ∈ maximalAtlas I n M) (hψ : ψ ∈ maximalAtlas J n N)
     (hy : y ∈ φ.source) (hgy : f y ∈ ψ.source) (hmaps : MapsTo f s ψ.source) :
     ContMDiffWithinAt 𝓘(𝕜, E) 𝓘(𝕜, F) n (ψ.extend J ∘ f ∘ (φ.extend I).symm)
-      ((φ.extend I).symm ⁻¹' s ∩ range I) (φ.extend I y) ↔ ContMDiffWithinAt I J n f s y := by
+      ((φ.extend I).symm ⁻¹' s ∩ (φ.extend I).target) (φ.extend I y) ↔
+        ContMDiffWithinAt I J n f s y := by
   rw [contMDiffWithinAt_iff_of_mem_maximalAtlas hφ hψ hy hgy]
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun h ↦ ?_⟩
   · rw [← φ.continuousWithinAt_writtenInExtend_iff (I := I) (I' := J) hy hgy hmaps]
@@ -380,8 +386,5 @@ theorem OpenPartialHomeomorph.contMDiffOn_writtenInExtend_iff
     ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, F) n (ψ.extend J ∘ f ∘ (φ.extend I).symm) (φ.extend I '' s) ↔
       ContMDiffOn I J n f s := by
   refine forall_mem_image.trans <| forall₂_congr fun x hx ↦ ?_
-  refine (contMDiffWithinAt_congr_set ?_).trans
-    (contMDiffWithinAt_writtenInExtend_iff hφ hψ (hs hx) (hmaps hx) hmaps)
-  rw [← nhdsWithin_eq_iff_eventuallyEqSet, ← φ.map_extend_nhdsWithin_eq_image_of_subset,
-    ← φ.map_extend_nhdsWithin]
-  exacts [hs hx, hs hx, hs]
+  rw [(φ.extend I).image_eq_target_inter_inv_preimage (by rwa [φ.extend_source]), inter_comm]
+  exact contMDiffWithinAt_writtenInExtend_iff hφ hψ (hs hx) (hmaps hx) hmaps
