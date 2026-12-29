@@ -166,6 +166,9 @@ lemma ofComplex_apply_of_im_pos {z : ℂ} (hz : 0 < z.im) :
     ofComplex z = ⟨z, hz⟩ :=
   ofComplex_apply ⟨z, hz⟩
 
+lemma coe_ofComplex {z : ℂ} (hz : 0 < z.im) : (ofComplex z : ℂ) = z := by
+  simp [ofComplex_apply_of_im_pos hz]
+
 lemma ofComplex_apply_of_im_nonpos {w : ℂ} (hw : w.im ≤ 0) :
     ofComplex w = Classical.choice inferInstance := by
   simp [ofComplex_apply_eq_ite w, hw]
