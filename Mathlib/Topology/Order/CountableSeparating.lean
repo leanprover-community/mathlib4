@@ -70,3 +70,21 @@ lemma of_forall_eventually_le_iff (h : ∀ x, ∀ᶠ a in l, f a ≤ x ↔ g a �
   of_forall_separating_preimage (· ∈ range Iic) <| forall_mem_range.2 <| fun x ↦ .set_eq (h x)
 
 end Filter.EventuallyEq
+
+namespace Filter
+
+variable {α : Type*} {l : Filter α} [CountableInterFilter l] {f g : α → X}
+
+/-- Let `f` and `g` be functions to a densely ordered separable linear order with order topology.
+Then `f ≤ g` eventually along a filter with countable intersections
+if and only if for each `q`, either `f ≤ q` or `q ≤ g` eventually along this filter. -/
+theorem eventuallyLE_iff_forall_eventually_le_or_ge [DenselyOrdered X] :
+    f ≤ᶠ[l] g ↔ ∀ q, ∀ᶠ a in l, f a ≤ q ∨ q ≤ g a := by
+  refine ⟨fun h q ↦ h.mono fun a ha ↦ (le_total (f a) q).imp_right ha.trans', fun h ↦ ?_⟩
+  obtain ⟨w, hwc, hwd⟩ := TopologicalSpace.exists_countable_dense X
+  filter_upwards [(eventually_countable_ball hwc).2 fun q _ ↦ h q] with a ha
+  by_contra! hlt
+  obtain ⟨q, hqw, hq⟩ := hwd.exists_between hlt
+  exact (ha q hqw).elim hq.2.not_ge hq.1.not_ge
+
+end Filter
