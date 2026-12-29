@@ -645,7 +645,7 @@ protected theorem inv [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : M⁻�
   have := hM.mul_mul_conjTranspose_same (B := M⁻¹) ?_
   · let _ := hM.isUnit.invertible
     simpa using this.conjTranspose
-  · simp only [Matrix.vecMul_injective_iff_isUnit, isUnit_nonsing_inv_iff, hM.isUnit]
+  · simp [Matrix.vecMul_injective_iff_isUnit, hM.isUnit]
 
 @[simp]
 theorem _root_.Matrix.posDef_inv_iff [DecidableEq n] {M : Matrix n n K} :
@@ -735,7 +735,7 @@ theorem fromBlocks₂₂ [DecidableEq n] (A : Matrix m m R')
 
 end SchurComplement
 
-/-- The **Cauchy-Schwarz inequality** for a positive definite matrix. -/
+/-- The *Cauchy-Schwarz inequality* for a positive definite matrix. -/
 lemma star_dotProduct_mulVec_mul_le {R : Type*}
     [CommRing R] [PartialOrder R] [StarRing R] [IsOrderedRing R] [PosMulReflectLE R]
     {A : Matrix n n R} (hA : A.PosDef) (x y : n → R) :

@@ -389,7 +389,7 @@ using the local context to infer the appropriate instance. This supports the fol
   and if successful, return `𝓘(𝕜)`.
 
 Further cases can be added as necessary.
-This method intentionally handles **neither** sums (disjoint unions) nor products of spaces,
+This method intentionally handles *neither* sums (disjoint unions) nor products of spaces,
 nor an open subset of an existing manifold. These are handled in `findModel`.
 
 Return an expression describing the found model with corners, together with information about
@@ -1084,14 +1084,13 @@ namespace Manifold
 
 open Bundle PrettyPrinter Delaborator SubExpr
 
-/-- Delaborator for `fun _ => TotalSpace.mk' ..` using the `T%` elaborator. -/
-@[scoped delab lam] meta def delabLamTPercent : Delab := do
+/-- Delaborator for `fun _ ↦ TotalSpace.mk' ..` using the `T%` elaborator.
+Supports parametrised families of sections; is not 100% bug-free yet! -/
+@[delab lam] public meta def delabLamTPercent : Delab := do
   whenPPOption getPPNotation do
   let .lam n _ b _ ← getExpr | failure
   guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-  let σe := b.getAppArgs[4]!.getAppFn
-  guard σe.isFVar
-  let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
+  let σs ← withBindingBody n <| withNaryArg 4 <| withFn delab
   -- TODO: this always adds parentheses; find a more parsimonious way!
   `((T% $σs)) >>= annotateGoToSyntaxDef
 
@@ -1189,8 +1188,39 @@ open Bundle PrettyPrinter Delaborator SubExpr
   let ss ← withAppArg delab
   `(UniqueMDiffAt[$ss]) >>= annotateGoToSyntaxDef
 
--- TODO: add more delaborators (and tests) for
--- ContMDiff, ContMDiffOn, ContMDiffAt, ContMDiffWithinAt
+/-- Delaborator for `ContMDiffWithinAt` using the custom elaborator. -/
+@[app_delab ContMDiffWithinAt] meta def delabContMDiffWithinAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 23 do
+  let ss ← withAppArg delab
+  let m ← withNaryArg 20 delab
+  let fs ← withNaryArg 21 delab
+  `(CMDiffAt[$ss] $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiffAt` using the custom elaborator. -/
+@[app_delab ContMDiffAt] meta def delabContMDiffAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 22 do
+  let m ← withNaryArg 20 delab
+  let fs ← withAppArg delab
+  `(CMDiffAt $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiffOn` using the custom elaborator. -/
+@[app_delab ContMDiffOn] meta def delabContMDiffOn : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 23 do
+  let ss ← withAppArg delab
+  let m ← withNaryArg 20 delab
+  let fs ← withNaryArg 21 delab
+  `(CMDiff[$ss] $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiff` using the custom elaborator. -/
+@[app_delab ContMDiff] meta def delabContMDiff : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 22 do
+  let m ← withNaryArg 20 delab
+  let fs ← withAppArg delab
+  `(CMDiff $m $fs) >>= annotateGoToSyntaxDef
 
 -- TODO: when adding more elaborators, also add the corresponding delaborators
 

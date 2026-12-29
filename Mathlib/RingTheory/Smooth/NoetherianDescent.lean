@@ -99,7 +99,7 @@ lemma fg_subalgebra [Finite D.vars] [Finite D.rels] : (D.subalgebra R).FG := by
 set_option backward.isDefEq.respectTransparency false in
 instance hasCoeffs : D.P.HasCoeffs (D.subalgebra R) where
   coeffs_subset_range := by
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
     without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
     problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -116,7 +116,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma coeffs_h_subset (i) : ↑(D.h i).coeffs ⊆ Set.range ⇑(algebraMap (D.subalgebra R) A) := by
   have : ((D.h i).coeffs : Set _) ⊆ ⋃ i, ((D.h i).coeffs : Set A) :=
     Set.subset_iUnion_of_subset i subset_rfl
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
   problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -131,7 +131,7 @@ lemma coeffs_p_subset (i) :
   intro p hp
   have : (p.coeffs : Set A) ⊆ ⋃ i, ⋃ x ∈ (D.p i).coeffs, ↑x.coeffs :=
     Set.subset_iUnion_of_subset i (Set.subset_iUnion₂_of_subset p hp subset_rfl)
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
   problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -147,7 +147,7 @@ lemma coeffs_q_subset (i) :
   intro q hq
   have : (q.coeffs : Set A) ⊆ ⋃ i, ⋃ x ∈ (D.q i).coeffs, ↑(coeffs x) :=
     Set.subset_iUnion_of_subset i (Set.subset_iUnion₂_of_subset q hq subset_rfl)
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
   problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -216,16 +216,16 @@ public theorem exists_subalgebra_fg [Smooth A B] :
       A₀.FG ∧ Smooth A₀ B₀ ∧ Nonempty (B ≃ₐ[A] A ⊗[A₀] B₀) := by
   let P := Presentation.ofFinitePresentation A B
   let f : P.Ring →ₐ[A] B := IsScalarTower.toAlgHom _ _ _
-  have hkerf : f.toRingHom.ker = Ideal.span (.range P.relation) :=
+  have hkerf : f.ker = Ideal.span (.range P.relation) :=
     P.span_range_relation_eq_ker.symm
-  obtain ⟨(σ : B →ₐ[A] MvPolynomial _ A ⧸ f.toRingHom.ker ^ 2), hsig⟩ :=
+  obtain ⟨(σ : B →ₐ[A] MvPolynomial _ A ⧸ f.ker ^ 2), hsig⟩ :=
     (FormallySmooth.iff_split_surjection f P.algebraMap_surjective).mp inferInstance
   have (i : _) := Ideal.Quotient.mk_surjective (σ <| P.val i)
   choose h hh using this
   have hdiag : (Ideal.Quotient.mkₐ _ _).comp (aeval h) = σ.comp (aeval P.val) :=
     algHom_ext (by simp [hh])
   have (j : _) :
-      Ideal.Quotient.mk (f.toRingHom.ker ^ 2) (aeval h (P.relation j)) = 0 := by
+      Ideal.Quotient.mk (f.ker ^ 2) (aeval h (P.relation j)) = 0 := by
     suffices ho : σ (aeval P.val (P.relation j)) = 0 by
       convert ho
       congrm $hdiag _

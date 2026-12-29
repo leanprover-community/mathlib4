@@ -23,15 +23,15 @@ Everything holds for the algebra versions where `L` is also an `R`-Module over a
 
 ## Main definitions
 
-  All are a defined as a `NonUnitalNonAssocRing` whose `associator` satisfies an identity.
-  * `LeftPreLieRing`
-  * `RightPreLieRing`
-  * `LeftPreLieAlgebra`
-  * `RightPreLieAlgebra`
+All are a defined as a `NonUnitalNonAssocRing` whose `associator` satisfies an identity.
+* `LeftPreLieRing`
+* `RightPreLieRing`
+* `LeftPreLieAlgebra`
+* `RightPreLieAlgebra`
 
 ## Main results
 
-  * Every `LeftPreLieRing` is a `RightPreLieRing` with the opposite multiplication.
+* Every `LeftPreLieRing` is a `RightPreLieRing` with the opposite multiplication.
 
 ## Implementation notes
 

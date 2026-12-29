@@ -235,8 +235,7 @@ theorem mul_star (x y : R) :
   ext <;> simp <;> ring
 
 instance : StarRing (QuadraticAlgebra R a b) where
-  star_involutive _ := by
-    refine QuadraticAlgebra.ext (by simp) (neg_neg _)
+  star_involutive _ := QuadraticAlgebra.ext (by simp) (neg_neg _)
   star_mul a b := by ext <;>
     simp only [re_star, re_mul, im_mul, im_star, mul_neg, neg_mul, neg_neg] <;> ring
   star_add _ _ := QuadraticAlgebra.ext (by simp only [re_star, re_add, im_add]; ring) (neg_add _ _)
@@ -278,6 +277,9 @@ theorem norm_zero : norm (0 : QuadraticAlgebra R a b) = 0 := by simp [norm]
 
 @[simp]
 theorem norm_one : norm (1 : QuadraticAlgebra R a b) = 1 := by simp [norm]
+
+@[simp]
+theorem norm_omega : norm (ω : QuadraticAlgebra R a b) = -a := by simp [norm]
 
 @[simp]
 theorem norm_algebraMap (r : R) : norm (algebraMap R (QuadraticAlgebra R a b) r) = r ^ 2 := by
