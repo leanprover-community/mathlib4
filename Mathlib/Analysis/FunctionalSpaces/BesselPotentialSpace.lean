@@ -330,15 +330,13 @@ theorem toLp_toBesselPotentialSpace (f : 𝓢(E, F)) :
     (f.toBesselPotentialSpace E F s p).toLp =
       (f.fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2)))).toLp p := by rfl
 
-
 theorem toLp_toBesselPotentialSpace_eq_toLp_of_eq_zero (f : 𝓢(E, F)) (hs : s = 0) :
-    (f.toBesselPotentialSpace E F s p).toLp = f.toLp p := by
-  simp [toLp_toBesselPotentialSpace, hs]
+    (f.toBesselPotentialSpace E F s p).toLp = f.toLp p := by simp [hs]
 
 theorem norm_toBesselPotentialSpace (f : 𝓢(E, F)) :
     ‖f.toBesselPotentialSpace E F s p‖ = ‖f.fourierMultiplierCLM F
     (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2))) |>.toLp p‖ := by
-  simp [toLp_toBesselPotentialSpace, ← BesselPotentialSpace.norm_toLp_eq]
+  simp [← BesselPotentialSpace.norm_toLp_eq]
 
 variable (E F s) in
 theorem denseRange_toBesselPotentialSpace (hp : p ≠ ⊤) :
