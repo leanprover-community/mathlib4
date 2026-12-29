@@ -22,7 +22,7 @@ where `X` is a topological space and `P` is a torsor over a group `G`.
 We think about `p f x` as "`f` solves a certain equation at `x`".
 The motivating example is `p f x = HasFDerivAt f (ω x) x`, where `ω` is a closed 1-form.
 In this example, the codomain of `f` is an additive group acting on itself by translations,
-so we use the additive versions of the theorems below, with names ending in `_of_vadd`.
+but the file is written for multiplicative torsors in case someone needs this generality.
 Suppose that
 
 - `p f x` depends only on the germ of `f` at `x`;
@@ -34,10 +34,10 @@ each `x ∈ s` has arbitrarily small open neighborhoods `W` such that `W \ t` is
 Suppose that for each `x ∈ s`, including `x ∈ t`,
 there exists a function that is a solution at all points of `tᶜ` near `x`.
 
-Let `g : A → X` be a continuous map from a simply connected locally path connected space
+Let `g : Y → X` be a continuous map from a simply connected locally path connected space
 that takes values in `s`.
 In `exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul`,
-we show that there exists a function `h : A → P`
+we show that there exists a function `h : Y → P`
 that locally has the form `f ∘ g` away from `g ⁻¹' t`, where `f` is a local solution.
 Note that `g ⁻¹' tᶜ` does not have to be simply connected.
 
@@ -289,9 +289,9 @@ Let `s` be an open set, let `t` be a set (of singularities) such that
 - `hexists`: for each `x ∈ s`, including `x ∈ t`, there exists a function
   that is a solution at all points of `tᶜ` near `x`.
 
-Let `g : A → X` be a continuous map from a simply connected locally path connected space
+Let `g : Y → X` be a continuous map from a simply connected locally path connected space
 that takes values in `s`.
-Then there exists a function `h : A → P` that locally has the form `f ∘ g` away from `g ⁻¹' t`,
+Then there exists a function `h : Y → P` that locally has the form `f ∘ g` away from `g ⁻¹' t`,
 where `f` is a local solution. -/
 @[to_additive
 /-- Consider a property `p f x` of functions `f : X → P` at points `x : X`,
@@ -311,13 +311,13 @@ Let `s` be an open set, let `t` be a set (of singularities) such that
 - `hexists`: for each `x ∈ s`, including `x ∈ t`, there exists a function
   that is a solution at all points of `tᶜ` near `x`.
 
-Let `g : A → X` be a continuous map from a simply connected locally path connected space
+Let `g : Y → X` be a continuous map from a simply connected locally path connected space
 that takes values in `s`.
-Then there exists a function `h : A → P` that locally has the form `f ∘ g` away from `g ⁻¹' t`,
+Then there exists a function `h : Y → P` that locally has the form `f ∘ g` away from `g ⁻¹' t`,
 where `f` is a local solution. -/]
 public theorem exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul
-    {G A : Type*} [Group G] [Torsor G P]
-    [TopologicalSpace A] [SimplyConnectedSpace A] [LocallyPathConnectedSpace A]
+    {G Y : Type*} [Group G] [Torsor G P]
+    [TopologicalSpace Y] [SimplyConnectedSpace Y] [LocallyPathConnectedSpace Y]
     (hcongr : ∀ ⦃f g : X → P⦄ ⦃x⦄, f =ᶠ[𝓝 x] g → p f x → p g x)
     (hsmul : ∀ ⦃f : X → P⦄ ⦃x⦄ (c : G), p f x → p (c • f ·) x)
     (hunique : ∀ ⦃f g : X → P⦄ ⦃x⦄, (∀ᶠ y in 𝓝 x, p f y) → (∀ᶠ y in 𝓝 x, p g y) →
@@ -325,8 +325,8 @@ public theorem exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul
     {s t : Set X} (hs : IsOpen s) (hst : IsOpen (s \ t))
     (hconn : ∀ x ∈ s, ∀ V ∈ 𝓝 x, ∃ W ⊆ V, IsOpen W ∧ x ∈ W ∧ IsConnected (W \ t))
     (hexists : ∀ x ∈ s, ∃ f, ∀ᶠ y in 𝓝[tᶜ] x, p f y)
-    {g : A → X} (hg : Continuous g) (hgs : ∀ a, g a ∈ s) :
-    ∃ h : A → P, ∀ a, ∃ f : X → P,
+    {g : Y → X} (hg : Continuous g) (hgs : ∀ a, g a ∈ s) :
+    ∃ h : Y → P, ∀ a, ∃ f : X → P,
       (∀ᶠ x in 𝓝[tᶜ] (g a), p f x) ∧ h =ᶠ[𝓝[g ⁻¹' tᶜ] a] f ∘ g := by
   have hbij (x : TopCat.of (ULift.{v} X)) (hx : x.down ∈ s) :=
     exists_opens_bijective_germ_smul (hcongr := hcongr) hsmul hunique hs hst hconn x hx
@@ -336,12 +336,12 @@ public theorem exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul
       (ULift.down ⁻¹' s) :=
     TopCat.Presheaf.EtaleSpace.isCoveringMapOn_base fun x hx ↦
       (hbij x hx).imp fun _ hU ↦ ⟨hU.1, hU.2.2⟩
-  inhabit A
+  inhabit Y
   rcases hbij ⟨g default⟩ (hgs default) with ⟨U, hU, ⟨σ₀⟩, -⟩
-  let g' : C(A, TopCat.of (ULift.{v} X)) := ⟨fun x ↦ ⟨g x⟩, continuous_uliftUp.comp hg⟩
+  let g' : C(Y, TopCat.of (ULift.{v} X)) := ⟨fun x ↦ ⟨g x⟩, continuous_uliftUp.comp hg⟩
   rcases hcov.existsUnique_continuousMap_lifts g' (a₀ := default)
     (e₀ := ⟨⟨g default⟩, (presheaf p t hcongr).germ U _ hU σ₀⟩) rfl hgs |>.exists with ⟨γ, -, hγ⟩
-  have hγ' (a : A) : (γ a).base.down = g a := congr(($hγ a).down)
+  have hγ' (a : Y) : (γ a).base.down = g a := congr(($hγ a).down)
   refine ⟨germValue ∘ γ, fun a ↦ ?_⟩
   rcases TopCat.Presheaf.EtaleSpace.exists_section_of_tendsto (map_continuousAt γ a)
     with ⟨W, hW, σ, hσ⟩
@@ -364,9 +364,9 @@ We say that `f` is a solution at `x` if `p f x` holds. Suppose that
   then they are equal near `x`;
 - `hexists`: for each `x ∈ s`, there exists a solution near `x`.
 
-Let `g : A → X` be a continuous map from a simply connected locally path connected space
+Let `g : Y → X` be a continuous map from a simply connected locally path connected space
 that takes values in `s`.
-Then there exists a function `h : A → P` that locally has the form `f ∘ g`,
+Then there exists a function `h : Y → P` that locally has the form `f ∘ g`,
 where `f` is a local solution.
 
 See also `exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul`
@@ -382,23 +382,23 @@ We say that `f` is a solution at `x` if `p f x` holds. Suppose that
   then they are equal near `x`;
 - `hexists`: for each `x ∈ s`, there exists a solution near `x`.
 
-Let `g : A → X` be a continuous map from a simply connected locally path connected space
+Let `g : Y → X` be a continuous map from a simply connected locally path connected space
 that takes values in `s`.
-Then there exists a function `h : A → P` that locally has the form `f ∘ g`,
+Then there exists a function `h : Y → P` that locally has the form `f ∘ g`,
 where `f` is a local solution.
 
 See also `exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_vadd`
 for a version that allows singularities. -/]
 public theorem exists_forall_exists_eventuallyEq_comp_of_smul [LocallyConnectedSpace X]
-    {G A : Type*} [Group G] [Torsor G P]
-    [TopologicalSpace A] [SimplyConnectedSpace A] [LocallyPathConnectedSpace A]
+    {G Y : Type*} [Group G] [Torsor G P]
+    [TopologicalSpace Y] [SimplyConnectedSpace Y] [LocallyPathConnectedSpace Y]
     (hcongr : ∀ ⦃f g : X → P⦄ ⦃x⦄, f =ᶠ[𝓝 x] g → p f x → p g x)
     (hsmul : ∀ ⦃f : X → P⦄ ⦃x⦄ (c : G), p f x → p (c • f ·) x)
     (hunique : ∀ ⦃f g : X → P⦄ ⦃x⦄, (∀ᶠ y in 𝓝 x, p f y) → (∀ᶠ y in 𝓝 x, p g y) →
       f x = g x → f =ᶠ[𝓝 x] g)
     {s : Set X} (hexists : ∀ x ∈ s, ∃ f, ∀ᶠ y in 𝓝 x, p f y)
-    {g : A → X} (hg : Continuous g) (hgs : ∀ a, g a ∈ s) :
-    ∃ h : A → P, ∀ a, ∃ f : X → P, (∀ᶠ x in 𝓝 (g a), p f x) ∧ h =ᶠ[𝓝 a] f ∘ g := by
+    {g : Y → X} (hg : Continuous g) (hgs : ∀ a, g a ∈ s) :
+    ∃ h : Y → P, ∀ a, ∃ f : X → P, (∀ᶠ x in 𝓝 (g a), p f x) ∧ h =ᶠ[𝓝 a] f ∘ g := by
   have hso : IsOpen {x | ∃ f, ∀ᶠ y in 𝓝 x, p f y} :=
     isOpen_iff_mem_nhds.mpr fun x ⟨f, hf⟩ ↦ hf.eventually_nhds.mono fun y hy ↦ ⟨f, hy⟩
   simpa using exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul (t := ∅) hcongr hsmul

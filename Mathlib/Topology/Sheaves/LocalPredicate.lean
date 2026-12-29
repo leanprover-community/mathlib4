@@ -102,18 +102,17 @@ structure LocalPredicate extends PrelocalPredicate T where
       (_ : ∀ x : U, ∃ (V : Opens X) (_ : x.val ∈ V) (i : V ⟶ U),
         pred fun x : V ↦ f (i x : U)), pred f
 
-set_option backward.defeqAttrib.useBackward true in
+
 /-- Continuity is a "local" predicate on functions to a fixed topological space `T`.
 -/
 def continuousLocal (T) [TopologicalSpace T] : LocalPredicate fun _ : X ↦ T :=
   { continuousPrelocal X T with
     locality := fun {U} f w ↦ by
-      apply continuous_iff_continuousAt.2
+      rw [continuousPrelocal_pred, continuous_iff_continuousAt]
       intro x
       specialize w x
       rcases w with ⟨V, m, i, w⟩
-      dsimp at w
-      rw [continuous_iff_continuousAt] at w
+      simp only [continuousPrelocal, continuous_iff_continuousAt] at w
       specialize w ⟨x, m⟩
       simpa using (Opens.isOpenEmbedding_of_le i.le).continuousAt_iff.1 w }
 
