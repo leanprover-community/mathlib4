@@ -155,119 +155,141 @@ end Bundle
 section coordChange
 
 variable [(x : B) → AddCommMonoid (E x)] [(x : B) → Module 𝕜 (E x)]
-variable (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e] [MemTrivializationAtlas e']
   [VectorBundle 𝕜 F E] [ContMDiffVectorBundle 1 F E IB]
 variable {IB}
 
-theorem mdifferentiableOn_coordChangeL :
-    MDiff[e.baseSet ∩ e'.baseSet] (fun b : B ↦ (e.coordChangeL 𝕜 e' b : F →L[𝕜] F)) :=
-  (contMDiffOn_coordChangeL e e').mdifferentiableOn one_ne_zero
+variable (F E) in
+theorem mdifferentiableOn_coordChangeL (b₀ b₁ : B) :
+    MDiff[(trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet]
+      (fun b : B ↦ ((trivializationAt F E b₀).coordChangeL 𝕜 (trivializationAt F E b₁) b :
+        F →L[𝕜] F)) :=
+  (contMDiffOn_coordChangeL F E b₀ b₁).mdifferentiableOn one_ne_zero
 
-theorem mdifferentiableOn_symm_coordChangeL :
-    MDiff[e.baseSet ∩ e'.baseSet] (fun b : B ↦ ((e.coordChangeL 𝕜 e' b).symm : F →L[𝕜] F)) :=
-  (contMDiffOn_symm_coordChangeL e e').mdifferentiableOn one_ne_zero
+variable (F E) in
+theorem mdifferentiableOn_symm_coordChangeL (b₀ b₁ : B) :
+    MDiff[(trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet]
+      (fun b : B ↦ (((trivializationAt F E b₀).coordChangeL 𝕜 (trivializationAt F E b₁) b).symm :
+        F →L[𝕜] F)) :=
+  (contMDiffOn_symm_coordChangeL F E b₀ b₁).mdifferentiableOn one_ne_zero
 
-variable {e e'}
+variable {b₀ b₁ : B}
 
-theorem mdifferentiableAt_coordChangeL {x : B}
-    (h : x ∈ e.baseSet) (h' : x ∈ e'.baseSet) :
-    MDiffAt (fun b : B ↦ (e.coordChangeL 𝕜 e' b : F →L[𝕜] F)) x :=
+theorem mdifferentiableAt_coordChangeL {x : B} (h : x ∈ (trivializationAt F E b₀).baseSet)
+    (h' : x ∈ (trivializationAt F E b₁).baseSet) :
+    MDiffAt (fun b : B ↦ ((trivializationAt F E b₀).coordChangeL 𝕜 (trivializationAt F E b₁) b :
+      F →L[𝕜] F)) x :=
   (contMDiffAt_coordChangeL h h').mdifferentiableAt one_ne_zero
 
 variable {s : Set M} {f : M → B} {g : M → F} {x : M}
 
 protected theorem MDifferentiableWithinAt.coordChangeL (hf : MDiffAt[s] f x)
-    (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
-    MDiffAt[s] (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) x :=
+    (he : f x ∈ (trivializationAt F E b₀).baseSet)
+    (he' : f x ∈ (trivializationAt F E b₁).baseSet) :
+    MDiffAt[s] (fun y ↦ ((trivializationAt F E b₀).coordChangeL 𝕜 (trivializationAt F E b₁) (f y) :
+      F →L[𝕜] F)) x :=
   (mdifferentiableAt_coordChangeL he he').comp_mdifferentiableWithinAt _ hf
 
 protected theorem MDifferentiableAt.coordChangeL
-    (hf : MDiffAt f x) (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
-    MDiffAt (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) x :=
+    (hf : MDiffAt f x) (he : f x ∈ (trivializationAt F E b₀).baseSet)
+    (he' : f x ∈ (trivializationAt F E b₁).baseSet) :
+    MDiffAt (fun y ↦ ((trivializationAt F E b₀).coordChangeL 𝕜 (trivializationAt F E b₁) (f y) :
+      F →L[𝕜] F)) x :=
   MDifferentiableWithinAt.coordChangeL hf he he'
 
 protected theorem MDifferentiableOn.coordChangeL
-    (hf : MDiff[s] f) (he : MapsTo f s e.baseSet) (he' : MapsTo f s e'.baseSet) :
-    MDiff[s] (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) :=
+    (hf : MDiff[s] f) (he : MapsTo f s (trivializationAt F E b₀).baseSet)
+    (he' : MapsTo f s (trivializationAt F E b₁).baseSet) :
+    MDiff[s] (fun y ↦ ((trivializationAt F E b₀).coordChangeL 𝕜 (trivializationAt F E b₁) (f y) :
+      F →L[𝕜] F)) :=
   fun x hx ↦ (hf x hx).coordChangeL (he hx) (he' hx)
 
 protected theorem MDifferentiable.coordChangeL
-    (hf : MDiff f) (he : ∀ x, f x ∈ e.baseSet) (he' : ∀ x, f x ∈ e'.baseSet) :
-    MDiff (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) :=
+    (hf : MDiff f) (he : ∀ x, f x ∈ (trivializationAt F E b₀).baseSet)
+    (he' : ∀ x, f x ∈ (trivializationAt F E b₁).baseSet) :
+    MDiff (fun y ↦ ((trivializationAt F E b₀).coordChangeL 𝕜 (trivializationAt F E b₁) (f y) :
+      F →L[𝕜] F)) :=
   fun x ↦ (hf x).coordChangeL (he x) (he' x)
 
 protected theorem MDifferentiableWithinAt.coordChange
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x)
-    (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
-    MDiffAt[s] (fun y ↦ e.coordChange e' (f y) (g y)) x := by
+    (he : f x ∈ (trivializationAt F E b₀).baseSet)
+    (he' : f x ∈ (trivializationAt F E b₁).baseSet) :
+    MDiffAt[s] (fun y ↦
+      (trivializationAt F E b₀).coordChange (trivializationAt F E b₁) (f y) (g y)) x := by
   refine ((hf.coordChangeL he he').clm_apply hg).congr_of_eventuallyEq ?_ ?_
-  · have : e.baseSet ∩ e'.baseSet ∈ 𝓝 (f x) :=
-     (e.open_baseSet.inter e'.open_baseSet).mem_nhds ⟨he, he'⟩
+  · have : (trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet ∈ 𝓝 (f x) :=
+     (Trivialization.open_baseSet _ |>.inter <| Trivialization.open_baseSet _).mem_nhds ⟨he, he'⟩
     filter_upwards [hf.continuousWithinAt this] with y hy
-    exact (Trivialization.coordChangeL_apply' e e' hy (g y)).symm
-  · exact (Trivialization.coordChangeL_apply' e e' ⟨he, he'⟩ (g x)).symm
+    exact (Trivialization.coordChangeL_apply' _ _ hy (g y)).symm
+  · exact (Trivialization.coordChangeL_apply' _ _ ⟨he, he'⟩ (g x)).symm
 
 protected theorem MDifferentiableAt.coordChange
     (hf : MDiffAt f x) (hg : MDiffAt g x)
-    (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
-    MDiffAt (fun y ↦ e.coordChange e' (f y) (g y)) x :=
+    (he : f x ∈ (trivializationAt F E b₀).baseSet)
+    (he' : f x ∈ (trivializationAt F E b₁).baseSet) :
+    MDiffAt (fun y ↦
+      (trivializationAt F E b₀).coordChange (trivializationAt F E b₁) (f y) (g y)) x :=
   MDifferentiableWithinAt.coordChange hf hg he he'
 
 protected theorem MDifferentiableOn.coordChange
     (hf : MDiff[s] f) (hg : MDiff[s] g)
-    (he : MapsTo f s e.baseSet) (he' : MapsTo f s e'.baseSet) :
-    MDiff[s] (fun y ↦ e.coordChange e' (f y) (g y)) := fun x hx ↦
-  (hf x hx).coordChange (hg x hx) (he hx) (he' hx)
+    (he : MapsTo f s (trivializationAt F E b₀).baseSet)
+    (he' : MapsTo f s (trivializationAt F E b₁).baseSet) :
+    MDiff[s] (fun y ↦
+      (trivializationAt F E b₀).coordChange (trivializationAt F E b₁) (f y) (g y)) :=
+  fun x hx ↦ (hf x hx).coordChange (hg x hx) (he hx) (he' hx)
 
 protected theorem MDifferentiable.coordChange
-    (hf : MDiff f) (hg : MDiff g) (he : ∀ x, f x ∈ e.baseSet) (he' : ∀ x, f x ∈ e'.baseSet) :
-    MDiff (fun y ↦ e.coordChange e' (f y) (g y)) := fun x ↦
-  (hf x).coordChange (hg x) (he x) (he' x)
+    (hf : MDiff f) (hg : MDiff g) (he : ∀ x, f x ∈ (trivializationAt F E b₀).baseSet)
+    (he' : ∀ x, f x ∈ (trivializationAt F E b₁).baseSet) :
+    MDiff (fun y ↦
+      (trivializationAt F E b₀).coordChange (trivializationAt F E b₁) (f y) (g y)) :=
+  fun x ↦ (hf x).coordChange (hg x) (he x) (he' x)
 
 end coordChange
 
 variable [(x : B) → AddCommMonoid (E x)] [(x : B) → Module 𝕜 (E x)]
   [VectorBundle 𝕜 F E] [ContMDiffVectorBundle 1 F E IB]
 
-lemma MDifferentiableWithinAt.change_section_trivialization
-    {e : Trivialization F TotalSpace.proj} [MemTrivializationAtlas e]
-    {e' : Trivialization F TotalSpace.proj} [MemTrivializationAtlas e']
+lemma MDifferentiableWithinAt.change_section_trivialization {b₀ b₁ : B}
     {f : M → TotalSpace F E} {s : Set M} {x₀ : M}
-    (hf : MDiffAt[s] (π F E ∘ f) x₀) (he'f : MDiffAt[s] (fun x ↦ (e (f x)).2) x₀)
-    (he : f x₀ ∈ e.source) (he' : f x₀ ∈ e'.source) :
-    MDiffAt[s] (fun x ↦ (e' (f x)).2) x₀ := by
+    (hf : MDiffAt[s] (π F E ∘ f) x₀)
+    (he'f : MDiffAt[s] (fun x ↦ (trivializationAt F E b₀ (f x)).2) x₀)
+    (he : f x₀ ∈ (trivializationAt F E b₀).source)
+    (he' : f x₀ ∈ (trivializationAt F E b₁).source) :
+    MDiffAt[s] (fun x ↦ (trivializationAt F E b₁ (f x)).2) x₀ := by
   rw [Trivialization.mem_source] at he he'
   refine (hf.coordChange he'f he he').congr_of_eventuallyEq ?_ (by simp [he])
-  filter_upwards [hf.continuousWithinAt (e.open_baseSet.mem_nhds he)] with y hy
+  filter_upwards [hf.continuousWithinAt ((Trivialization.open_baseSet _).mem_nhds he)] with y hy
   simp_all
 
 namespace Bundle.Trivialization
 
-theorem mdifferentiableWithinAt_snd_comp_iff₂
-    {e e' : Trivialization F TotalSpace.proj} [MemTrivializationAtlas e] [MemTrivializationAtlas e']
+theorem mdifferentiableWithinAt_snd_comp_iff₂ {b₀ b₁ : B}
     {f : M → TotalSpace F E} {s : Set M} {x₀ : M}
-    (hex₀ : f x₀ ∈ e.source) (he'x₀ : f x₀ ∈ e'.source)
+    (hex₀ : f x₀ ∈ (trivializationAt F E b₀).source)
+    (he'x₀ : f x₀ ∈ (trivializationAt F E b₁).source)
     (hf : MDiffAt[s] (π F E ∘ f) x₀) :
-    MDiffAt[s] (fun x ↦ (e (f x)).2) x₀ ↔ MDiffAt[s] (fun x ↦ (e' (f x)).2) x₀ :=
+    MDiffAt[s] (fun x ↦ (trivializationAt F E b₀ (f x)).2) x₀ ↔
+      MDiffAt[s] (fun x ↦ (trivializationAt F E b₁ (f x)).2) x₀ :=
   ⟨(hf.change_section_trivialization IB · hex₀ he'x₀),
    (hf.change_section_trivialization IB · he'x₀ hex₀)⟩
 
-theorem mdifferentiableAt_snd_comp_iff₂
-    {e e' : Trivialization F TotalSpace.proj} [MemTrivializationAtlas e] [MemTrivializationAtlas e']
-    {f : M → TotalSpace F E} {x₀ : M}
-    (he : f x₀ ∈ e.source) (he' : f x₀ ∈ e'.source)
+theorem mdifferentiableAt_snd_comp_iff₂ {b₀ b₁ : B} {f : M → TotalSpace F E} {x₀ : M}
+    (he : f x₀ ∈ (trivializationAt F E b₀).source) (he' : f x₀ ∈ (trivializationAt F E b₁).source)
     (hf : MDiffAt (fun x ↦ (f x).proj) x₀) :
-    MDiffAt (fun x ↦ (e (f x)).2) x₀ ↔ MDiffAt (fun x ↦ (e' (f x)).2) x₀ := by
-  simpa [← mdifferentiableWithinAt_univ] using e.mdifferentiableWithinAt_snd_comp_iff₂ IB he he' hf
+    MDiffAt (fun x ↦ (trivializationAt F E b₀ (f x)).2) x₀ ↔
+      MDiffAt (fun x ↦ (trivializationAt F E b₁ (f x)).2) x₀ := by
+  simpa [← mdifferentiableWithinAt_univ] using mdifferentiableWithinAt_snd_comp_iff₂ IB he he' hf
 
 /-- Characterization of differentiable functions into a vector bundle in terms
-of any trivialization. Version at a point within a set. -/
-theorem mdifferentiableWithinAt_totalSpace_iff
-    (e : Trivialization F (TotalSpace.proj : TotalSpace F E → B)) [MemTrivializationAtlas e]
+of any preferred trivialization. Version at a point within a set. -/
+theorem mdifferentiableWithinAt_totalSpace_iff {b₀ : B}
     (f : M → TotalSpace F E) {s : Set M} {x₀ : M}
-    (he : f x₀ ∈ e.source) :
+    (he : f x₀ ∈ (trivializationAt F E b₀).source) :
     MDiffAt[s] f x₀ ↔
-      MDiffAt[s] (fun x ↦ (f x).proj) x₀ ∧ MDiffAt[s] (fun x ↦ (e (f x)).2) x₀ := by
+      MDiffAt[s] (fun x ↦ (f x).proj) x₀ ∧
+        MDiffAt[s] (fun x ↦ (trivializationAt F E b₀ (f x)).2) x₀ := by
   rw [_root_.mdifferentiableWithinAt_totalSpace_iff]
   apply and_congr_right
   intro hf
@@ -275,59 +297,54 @@ theorem mdifferentiableWithinAt_totalSpace_iff
     (FiberBundle.mem_trivializationAt_proj_source) he hf]
 
 /-- Characterization of differentiable functions into a vector bundle in terms
-of any trivialization. Version at a point. -/
-theorem mdifferentiableAt_totalSpace_iff
-    (e : Trivialization F (TotalSpace.proj : TotalSpace F E → B)) [MemTrivializationAtlas e]
-    (f : M → TotalSpace F E) {x₀ : M}
-    (he : f x₀ ∈ e.source) :
-    MDiffAt f x₀ ↔ MDiffAt (fun x ↦ (f x).proj) x₀ ∧ MDiffAt (fun x ↦ (e (f x)).2) x₀ := by
+of any preferred trivialization. Version at a point. -/
+theorem mdifferentiableAt_totalSpace_iff {b₀ : B} (f : M → TotalSpace F E) {x₀ : M}
+    (he : f x₀ ∈ (trivializationAt F E b₀).source) :
+    MDiffAt f x₀ ↔
+      MDiffAt (fun x ↦ (f x).proj) x₀ ∧
+        MDiffAt (fun x ↦ (trivializationAt F E b₀ (f x)).2) x₀ := by
   rw [_root_.mdifferentiableAt_totalSpace_iff]
   apply and_congr_right
   intro hf
   rw [Trivialization.mdifferentiableAt_snd_comp_iff₂ IB
     (FiberBundle.mem_trivializationAt_proj_source) he hf]
 
-/-- Characterization of differentiable functions into a vector bundle in terms
-of any trivialization. Version at a point within a set. -/
-theorem mdifferentiableWithinAt_section_iff
-    (e : Trivialization F (TotalSpace.proj : TotalSpace F E → B)) [MemTrivializationAtlas e]
-    (s : Π b : B, E b) {u : Set B} {b₀ : B}
-    (hex₀ : b₀ ∈ e.baseSet) :
-    MDiffAt[u] (T% s) b₀ ↔ MDiffAt[u] (fun x ↦ (e (s x)).2) b₀ := by
-  rw [e.mdifferentiableWithinAt_totalSpace_iff IB]
-  · change MDiffAt[u] (@id B) b₀ ∧ _ ↔ _
+/-- Characterization of differentiable sections of a vector bundle in terms
+of any preferred trivialization. Version at a point within a set. -/
+theorem mdifferentiableWithinAt_section_iff (s : Π b : B, E b) {u : Set B} {b₀ x₀ : B}
+    (hx₀ : x₀ ∈ (trivializationAt F E b₀).baseSet) :
+    MDiffAt[u] (T% s) x₀ ↔ MDiffAt[u] (fun x ↦ (trivializationAt F E b₀ (s x)).2) x₀ := by
+  rw [mdifferentiableWithinAt_totalSpace_iff IB (b₀ := b₀)]
+  · change MDiffAt[u] (@id B) x₀ ∧ _ ↔ _
     simp [mdifferentiableWithinAt_id]
-  exact (coe_mem_source e).mpr hex₀
+  exact (coe_mem_source _).mpr hx₀
 
-/-- Characterization of differentiable functions into a vector bundle in terms
-of any trivialization. Version at a point. -/
-theorem mdifferentiableAt_section_iff
-    (e : Trivialization F (TotalSpace.proj : TotalSpace F E → B)) [MemTrivializationAtlas e]
-    (s : Π b : B, E b) {b₀ : B}
-    (hex₀ : b₀ ∈ e.baseSet) :
-    MDiffAt (T% s) b₀ ↔ MDiffAt (fun x ↦ (e (s x)).2) b₀ := by
-  simpa [← mdifferentiableWithinAt_univ] using e.mdifferentiableWithinAt_section_iff IB s hex₀
+/-- Characterization of differentiable sections of a vector bundle in terms
+of any preferred trivialization. Version at a point. -/
+theorem mdifferentiableAt_section_iff (s : Π b : B, E b) {b₀ x₀ : B}
+    (hx₀ : x₀ ∈ (trivializationAt F E b₀).baseSet) :
+    MDiffAt (T% s) x₀ ↔ MDiffAt (fun x ↦ (trivializationAt F E b₀ (s x)).2) x₀ := by
+  simpa [← mdifferentiableWithinAt_univ] using mdifferentiableWithinAt_section_iff IB s hx₀
 
 variable {IB} in
 /-- Differentiability of a section on `s` can be determined
-using any trivialisation whose `baseSet` contains `s`. -/
-theorem mdifferentiableOn_section_iff {s : ∀ x, E x} {a : Set B}
-    (e : Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
-    [MemTrivializationAtlas e] (ha : IsOpen a) (ha' : a ⊆ e.baseSet) :
-    MDiff[a] (T% s) ↔ MDiff[a] (fun x ↦ (e ⟨x, s x⟩).2) := by
+using any preferred trivialisation whose `baseSet` contains `s`. -/
+theorem mdifferentiableOn_section_iff {s : ∀ x, E x} {a : Set B} {b₀ : B}
+    (ha : IsOpen a) (ha' : a ⊆ (trivializationAt F E b₀).baseSet) :
+    MDiff[a] (T% s) ↔ MDiff[a] (fun x ↦ (trivializationAt F E b₀ ⟨x, s x⟩).2) := by
   refine ⟨fun h x hx ↦ ?_, fun h x hx ↦ ?_⟩ <;>
   have := (h x hx).mdifferentiableAt <| ha.mem_nhds hx
-  · exact ((e.mdifferentiableAt_section_iff _ _ (ha' hx)).mp this).mdifferentiableWithinAt
-  · exact ((e.mdifferentiableAt_section_iff _ _ (ha' hx)).mpr this).mdifferentiableWithinAt
+  · exact ((mdifferentiableAt_section_iff _ _ (ha' hx)).mp this).mdifferentiableWithinAt
+  · exact ((mdifferentiableAt_section_iff _ _ (ha' hx)).mpr this).mdifferentiableWithinAt
 
 variable {IB} in
-/-- For any trivialization `e`, the differentiability of a section on `e.baseSet`
-can be determined using `e`. -/
-theorem mdifferentiableOn_section_baseSet_iff {s : ∀ x, E x}
-    (e : Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
-    [MemTrivializationAtlas e] :
-    MDiff[e.baseSet] (T% s) ↔ MDiff[e.baseSet] (fun x ↦ (e ⟨x, s x⟩).2) :=
-  e.mdifferentiableOn_section_iff e.open_baseSet subset_rfl
+/-- For any `b₀`, the differentiability of a section on `(trivializationAt F E b₀).baseSet`
+can be determined using `trivializationAt F E b₀`. -/
+theorem mdifferentiableOn_section_baseSet_iff {s : ∀ x, E x} (b₀ : B) :
+    MDiff[(trivializationAt F E b₀).baseSet] (T% s) ↔
+      MDiff[(trivializationAt F E b₀).baseSet]
+        (fun x ↦ (trivializationAt F E b₀ ⟨x, s x⟩).2) :=
+  mdifferentiableOn_section_iff (trivializationAt F E b₀).open_baseSet subset_rfl
 
 section
 
@@ -338,10 +355,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   (Z : M → Type*) [TopologicalSpace (TotalSpace F Z)] [∀ b, TopologicalSpace (Z b)]
   [FiberBundle F Z] [∀ b, AddCommMonoid (Z b)] [∀ b, Module 𝕜 (Z b)] [VectorBundle 𝕜 F Z]
 
-theorem mdifferentiable [ContMDiffVectorBundle 1 F Z I]
-    (e : Trivialization F (π F Z)) [MemTrivializationAtlas e] :
-    e.MDifferentiable (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F)) :=
-  ⟨e.contMDiffOn.mdifferentiableOn one_ne_zero, e.contMDiffOn_symm.mdifferentiableOn one_ne_zero⟩
+theorem mdifferentiable [ContMDiffVectorBundle 1 F Z I] (b₀ : M) :
+    (trivializationAt F Z b₀).MDifferentiable (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F)) :=
+  ⟨(contMDiffOn b₀).mdifferentiableOn one_ne_zero,
+    (contMDiffOn_symm b₀).mdifferentiableOn one_ne_zero⟩
 
 end
 
@@ -718,7 +735,7 @@ lemma exists_contMDiffOn_extend [(x : M) → Module 𝕜 (V x)] [VectorBundle �
     exact FiberBundle.mem_baseSet_trivializationAt' x₀
   suffices CMDiff[t.baseSet] k (fun x ↦ (t ⟨x, extend F σ₀ x⟩).2) by
     intro x hx
-    rw [t.contMDiffWithinAt_section_iff _ hx]
+    rw [Trivialization.contMDiffWithinAt_section_iff _ hx]
     exact this x hx
   let w : F := (t ⟨x₀, σ₀⟩).2
   have : CMDiff[t.baseSet] k (fun (_x : M) ↦ w) := contMDiffOn_const

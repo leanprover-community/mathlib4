@@ -140,20 +140,20 @@ variable {e₁ e₁' : Trivialization F₁ (π F₁ E₁)} {e₂ e₂' : Trivial
 
 theorem continuousOn_continuousAlternatingMapCoordChange
     [Finite ι]
-    [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂]
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁'] [MemTrivializationAtlas e₂]
-    [MemTrivializationAtlas e₂'] :
-    ContinuousOn (continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂')
-      (e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)) := by
+    [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] (b₀ b₁ : B) :
+    ContinuousOn (continuousAlternatingMapCoordChange 𝕜 ι (trivializationAt F₁ E₁ b₀)
+        (trivializationAt F₁ E₁ b₁) (trivializationAt F₂ E₂ b₀) (trivializationAt F₂ E₂ b₁))
+      ((trivializationAt F₁ E₁ b₀).baseSet ∩ (trivializationAt F₂ E₂ b₀).baseSet ∩
+        ((trivializationAt F₁ E₁ b₁).baseSet ∩ (trivializationAt F₂ E₂ b₁).baseSet)) := by
   cases nonempty_fintype ι
   simp +unfoldPartialApp only [continuousAlternatingMapCoordChange,
     ContinuousLinearEquiv.coe_continuousAlternatingMapCongr, ContinuousLinearEquiv.symm_symm]
   refine .clm_comp ?_ ?_
   · refine map_continuous (ContinuousLinearMap.compContinuousAlternatingMapCLM (ι := ι) 𝕜 F₁ F₂ F₂)
-      |>.comp_continuousOn ((continuousOn_coordChange 𝕜 e₂ e₂').mono ?_)
+      |>.comp_continuousOn ((continuousOn_coordChange 𝕜 F₂ E₂ b₀ b₁).mono ?_)
     mfld_set_tac
   · refine ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM.comp_continuousOn ?_
-    exact continuousOn_coordChange 𝕜 e₁' e₁ |>.mono (by mfld_set_tac)
+    exact continuousOn_coordChange 𝕜 F₁ E₁ b₁ b₀ |>.mono (by mfld_set_tac)
 
 variable [e₁.IsLinear 𝕜] [e₁'.IsLinear 𝕜] [e₂.IsLinear 𝕜] [e₂'.IsLinear 𝕜]
 
@@ -261,23 +261,15 @@ variable (𝕜 ι F₁ E₁ F₂ E₂) in
 on the total space is yet provided). -/
 def vectorPrebundle :
     VectorPrebundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) where
-  pretrivializationAtlas :=
-    {e | ∃ (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))
-      (_ : MemTrivializationAtlas e₁) (_ : MemTrivializationAtlas e₂),
-        e = Pretrivialization.continuousAlternatingMap 𝕜 ι e₁ e₂}
-  pretrivialization_linear' := by
-    rintro _ ⟨e₁, he₁, e₂, he₂, rfl⟩
-    infer_instance
+  pretrivialization_linear' _ := inferInstance
   pretrivializationAt x := Pretrivialization.continuousAlternatingMap 𝕜 ι
     (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
   mem_base_pretrivializationAt x :=
     ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  pretrivialization_mem_atlas x :=
-    ⟨trivializationAt F₁ E₁ x, trivializationAt F₂ E₂ x, inferInstance, inferInstance, rfl⟩
   exists_coordChange := by
-    rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩ _ ⟨e₁', e₂', he₁', he₂', rfl⟩
-    exact ⟨continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂',
-      continuousOn_continuousAlternatingMapCoordChange,
+    intro b₀ b₁
+    exact ⟨continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _,
+      continuousOn_continuousAlternatingMapCoordChange b₀ b₁,
       continuousAlternatingMapCoordChange_apply⟩
   totalSpaceMk_isInducing b := by
     simp only [Function.comp_def, continuousAlternatingMap_apply, isInducing_const_prod]
@@ -310,57 +302,6 @@ instance instVectorBundle : VectorBundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fu
 end Bundle.ContinuousAlternatingMap
 
 /-!
-## Trivialization of the bundle of continuous alternating maps
--/
-
-namespace Bundle.Trivialization
-
-variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
-
-variable {B : Type*} [TopologicalSpace B]
-
-variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] {E₁ : B → Type*}
-  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
-  [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
-
-variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ : B → Type*}
-  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
-  [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
-
-variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
-
-variable {e₁ : Trivialization F₁ (π F₁ E₁)} {e₂ : Trivialization F₂ (π F₂ E₂)}
-variable [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e₂]
-
-variable (𝕜 ι e₁ e₂) in
-/-- Given trivializations `e₁`, `e₂` in the atlas for vector bundles `E₁`, `E₂` over a base `B`,
-the induced trivialization for the continuous `σ`-semilinear maps from `E₁` to `E₂`,
-whose base set is `e₁.baseSet ∩ e₂.baseSet`. -/
-def continuousAlternatingMap :
-    Trivialization (F₁ [⋀^ι]→L[𝕜] F₂) (π (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :=
-  VectorPrebundle.trivializationOfMemPretrivializationAtlas _ ⟨e₁, e₂, he₁, he₂, rfl⟩
-
-instance memTrivializationAtlas_continuousAlternatingMap :
-    MemTrivializationAtlas
-      (e₁.continuousAlternatingMap 𝕜 ι e₂ :
-        Trivialization (F₁ [⋀^ι]→L[𝕜] F₂) (π (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x))) :=
-  ⟨⟨_, ⟨e₁, e₂, by infer_instance, by infer_instance, rfl⟩, rfl⟩⟩
-
-@[simp]
-theorem baseSet_continuousAlternatingMap :
-    (e₁.continuousAlternatingMap 𝕜 ι e₂).baseSet = e₁.baseSet ∩ e₂.baseSet :=
-  rfl
-
-theorem continuousAlternatingMap_apply
-    (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
-    e₁.continuousAlternatingMap 𝕜 ι e₂ p =
-      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj : _ →L[𝕜] _) |>.compContinuousAlternatingMap p.snd
-        |>.compContinuousLinearMap (e₁.symmL 𝕜 p.proj : F₁ →L[𝕜] E₁ p.proj)⟩ :=
-  rfl
-
-end Bundle.Trivialization
-
-/-!
 ## Lemmas about `trivializationAt` for the bundle of continuous alternating maps
 -/
 
@@ -380,9 +321,12 @@ variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ 
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
+/-- The preferred trivialization of the bundle of continuous alternating maps is given by
+`Bundle.Pretrivialization.continuousAlternatingMap`. -/
 theorem trivializationAt_continuousAlternatingMap (x₀ : B) :
-    trivializationAt (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) x₀ =
-    (trivializationAt F₁ E₁ x₀).continuousAlternatingMap 𝕜 ι (trivializationAt F₂ E₂ x₀) := rfl
+    (trivializationAt (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) x₀).toPretrivialization =
+      Pretrivialization.continuousAlternatingMap 𝕜 ι (trivializationAt F₁ E₁ x₀)
+        (trivializationAt F₂ E₂ x₀) := rfl
 
 theorem trivializationAt_continuousAlternatingMap_apply (x₀ : B)
     (x : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :

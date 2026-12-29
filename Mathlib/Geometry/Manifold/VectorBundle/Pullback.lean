@@ -37,8 +37,11 @@ variable [NontriviallyNormedField 𝕜] [∀ x, AddCommMonoid (E x)] [∀ x, Mod
 vector bundle `f *ᵖ E` is a `C^n` vector bundle. -/
 instance ContMDiffVectorBundle.pullback : ContMDiffVectorBundle n F (f *ᵖ E) IB' where
   contMDiffOn_coordChangeL := by
-    rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
-    refine ((contMDiffOn_coordChangeL e e').comp f.contMDiff.contMDiffOn fun b hb => hb).congr ?_
+    intro b₀ b₁
+    let e := trivializationAt F E (f b₀)
+    let e' := trivializationAt F E (f b₁)
+    refine ((contMDiffOn_coordChangeL F E (f b₀) (f b₁)).comp f.contMDiff.contMDiffOn
+      fun b hb => hb).congr ?_
     rintro b (hb : f b ∈ e.baseSet ∩ e'.baseSet); ext v
     change ((e.pullback f).coordChangeL 𝕜 (e'.pullback f) b) v = (e.coordChangeL 𝕜 e' (f b)) v
     rw [e.coordChangeL_apply e' hb, (e.pullback f).coordChangeL_apply' _]
