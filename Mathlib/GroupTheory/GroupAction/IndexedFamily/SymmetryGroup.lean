@@ -112,26 +112,18 @@ variable (G) in
   refine (f.equivCongr f).exists_congr ?_
   simp [equivCongr, ← Function.comp_assoc, comp_symm_eq, ← Pi.smul_comp]
 
-lemma symmetryGroup_smul (t : ι → X) (g : G) :
-    symmetryGroup G (g • t) = ConjAct.toConjAct g • symmetryGroup G t := by
-  simp_rw [← prodMk_one_smul, symmetryGroup, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
-  ext h
-  simp only [Subgroup.mem_map, MulAction.mem_stabilizer_iff, MulEquiv.coe_toMonoidHom,
-    MulAut.conj_apply, Prod.inv_mk, inv_one, Prod.exists, Prod.mk_mul_mk, one_mul, mul_one,
-    MonoidHom.coe_fst, Prod.mk.injEq, exists_eq_right_right, exists_and_right, exists_eq_right,
-    Subgroup.mem_smul_pointwise_iff_exists, ConjAct.smul_def, ConjAct.ofConjAct_toConjAct]
-  rw [exists_comm]
-  convert Iff.rfl
-  rw [exists_and_right]
+lemma mem_symmetryGroup_smul_iff {t : ι → X} {g g' : G} :
+    g' ∈ symmetryGroup G (g • t) ↔ g⁻¹ * g' * g ∈ symmetryGroup G t := by
+  simp [mem_symmetryGroup_iff_exists, mul_smul, inv_smul_eq_iff]
 
 lemma conj_mem_symmetryGroup_smul_iff {t : ι → X} (g : G) {g' : G} :
     g * g' * g⁻¹ ∈ symmetryGroup G (g • t) ↔ g' ∈ symmetryGroup G t := by
-  simp [symmetryGroup_smul, Subgroup.mem_smul_pointwise_iff_exists, ConjAct.smul_def]
+  simp [mem_symmetryGroup_smul_iff, mul_assoc]
 
-lemma mem_symmetryGroup_smul_iff {t : ι → X} {g g' : G} :
-    g' ∈ symmetryGroup G (g • t) ↔ g⁻¹ * g' * g ∈ symmetryGroup G t := by
-  convert conj_mem_symmetryGroup_smul_iff g
-  simp [mul_assoc]
+lemma symmetryGroup_smul (t : ι → X) (g : G) :
+    symmetryGroup G (g • t) = ConjAct.toConjAct g • symmetryGroup G t := by
+  ext
+  simp [mem_symmetryGroup_smul_iff, Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ConjAct.smul_def]
 
 variable (G) in
 lemma symmetryGroup_le_stabilizer_range (t : ι → X) :
