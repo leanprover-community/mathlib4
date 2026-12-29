@@ -42,7 +42,7 @@ class IsDedekindFiniteAddMonoid (M : Type*) [AddZero M] : Prop where
   add_eq_zero_symm {a b : M} : a + b = 0 → b + a = 0
 
 /-- A monoid is Dedekind-finite if every left inverse is also a right inverse.
-It is more common to talk about Dedekind-finite rings, but https://arxiv.org/abs/2102.01598
+It is more common to talk about Dedekind-finite rings, but {url}`https://arxiv.org/abs/2102.01598`
 does define Dedekind-finite monoids in §2.2. -/
 @[to_additive (attr := mk_iff)] class IsDedekindFiniteMonoid (M : Type*) [MulOne M] : Prop where
   mul_eq_one_symm {a b : M} : a * b = 1 → b * a = 1
@@ -99,16 +99,16 @@ end MulOneClass
 
 section IsUnital
 
-/-- A multiplicative magma is **unital** if there exists a unit.
+/-- A multiplicative magma is *unital* if there exists a unit.
 
-**Note**: Do not use this unless it is the only reasonable way to phrase or prove a statement.
+*Note*: Do not use this unless it is the only reasonable way to phrase or prove a statement.
 In general you should use `NonUnitalRing`, `Ring`, etc. -/
 @[mk_iff] class IsUnital (A : Type*) [Mul A] : Prop where
   isUnital : ∃ u : A, ∀ x : A, u * x = x ∧ x * u = x
 
-/-- A multiplicative magma is **not-unital** if there does not exist a unit.
+/-- A multiplicative magma is *not-unital* if there does not exist a unit.
 
-**Note**: Do not use this unless it is the only reasonable way to phrase or prove a statement.
+*Note*: Do not use this unless it is the only reasonable way to phrase or prove a statement.
 In general you should use `NonUnitalRing`, `Ring`, etc. -/
 @[mk_iff] class IsNotUnital (A : Type*) [Mul A] : Prop where
   isNotUnital : ∀ u : A, ∃ x : A, u * x ≠ x ∨ x * u ≠ x
@@ -537,7 +537,7 @@ For additive groups, this is equivalent to `n • a = 0 → a = 0`.
 Thus, this definition reconciles the notions of torsion-free for
 additive groups and commutative additive semigroups.
 
-For more information, see this mathoverflow answer: https://mathoverflow.net/a/377268/95685
+For more information, see this mathoverflow answer: {url}`https://mathoverflow.net/a/377268/95685`
 
 `IsAddTorsionFree` is weaker than `HasUniqueDiv` for general additive monoids, but equivalent to
 it for commutative ones. Prefer using `HasUniqueDiv` for commutative additive monoids, so that
@@ -565,7 +565,7 @@ For groups, this is equivalent to `a ^ n = 1 → a = 1`.
 
 Thus, this definition reconciles the notions of torsion-free for groups and commutative semigroups.
 
-For more information, see this mathoverflow answer: https://mathoverflow.net/a/377268/95685
+For more information, see this mathoverflow answer: {url}`https://mathoverflow.net/a/377268/95685`
 
 `IsMulTorsionFree` is weaker than `HasUniqueRoots` for general monoids, but equivalent to it for
 commutative ones. Prefer using `HasUniqueRoots` over commutative monoids, so that typeclass-search

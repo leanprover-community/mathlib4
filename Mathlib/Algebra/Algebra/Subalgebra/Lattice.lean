@@ -232,7 +232,7 @@ instance : Inhabited (Subalgebra R A) := ⟨⊥⟩
 
 theorem mem_bot {x : A} : x ∈ (⊥ : Subalgebra R A) ↔ x ∈ Set.range (algebraMap R A) := Iff.rfl
 
-/-- TODO: change proof to `rfl` when fixing https://github.com/leanprover-community/mathlib4/issues/18110. -/
+/-- TODO: change proof to `rfl` when fixing {url}`https://github.com/leanprover-community/mathlib4/issues/18110`. -/
 theorem toSubmodule_bot : Subalgebra.toSubmodule (⊥ : Subalgebra R A) = 1 :=
   Submodule.one_eq_range.symm
 
@@ -251,6 +251,10 @@ theorem eq_top_iff {S : Subalgebra R A} : S = ⊤ ↔ ∀ x : A, x ∈ S :=
 theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
     f.range = (⊤ : Subalgebra R B) ↔ Function.Surjective f :=
   Algebra.eq_top_iff
+
+@[simp]
+theorem _root_.AlgEquiv.range_eq_top (e : A ≃ₐ[R] B) : (e : A →ₐ[R] B).range = ⊤ :=
+  (AlgHom.range_eq_top _).mpr e.surjective
 
 @[simp]
 theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl

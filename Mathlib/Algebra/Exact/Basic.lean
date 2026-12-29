@@ -462,7 +462,7 @@ theorem Exact.split_tfae' (h : Function.Exact f g) :
     exact ⟨this, ⟨_, ((h.splitInjectiveEquiv this).symm ⟨e, e₁, e₂⟩).property⟩⟩
   tfae_finish
 
-/-- Equivalent characterizations of split exact sequences. Also known as the **Splitting lemma**. -/
+/-- Equivalent characterizations of split exact sequences. Also known as the *Splitting lemma*. -/
 theorem Exact.split_tfae
     {R M N P} [Semiring R] [AddCommGroup M] [AddCommGroup N]
     [AddCommGroup P] [Module R M] [Module R N] [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P}

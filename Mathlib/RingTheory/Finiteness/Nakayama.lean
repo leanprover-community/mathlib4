@@ -22,7 +22,7 @@ public section
 
 namespace Submodule
 
-/-- **Nakayama's Lemma**. Atiyah-Macdonald 2.5, Eisenbud 4.7, Matsumura 2.2. -/
+/-- *Nakayama's Lemma*. Atiyah-Macdonald 2.5, Eisenbud 4.7, Matsumura 2.2. -/
 @[stacks 00DV]
 theorem exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul {R : Type*} [CommRing R] {M : Type*}
     [AddCommGroup M] [Module R M] (I : Ideal R) (N : Submodule R M) (hn : N.FG) (hin : N ≤ I • N) :
