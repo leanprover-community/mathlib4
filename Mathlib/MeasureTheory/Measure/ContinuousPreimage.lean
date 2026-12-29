@@ -81,9 +81,10 @@ theorem tendsto_measure_symmDiff_preimage_nhds_zero
   -- `μ (g ⁻¹' s \ K) < ε / 2`.
   have hνs' : μ (g ⁻¹' s) ≠ ∞ := by rwa [hg.measure_preimage hs]
   obtain ⟨K, hKg, hKco, hKcl, hKμ⟩ :
-      ∃ K, MapsTo g K s ∧ IsCompact K ∧ IsClosed K ∧ μ (g ⁻¹' s \ K) < ε / 2 :=
-    ((map_continuous g).measurable hso.measurableSet).exists_isCompact_isClosed_sdiff_lt hνs' <| by
-      simp [hε.ne']
+      ∃ K, MapsTo g K s ∧ IsCompact K ∧ IsClosed K ∧ μ (g ⁻¹' s \ K) < ε / 2 := by
+    refine ((map_continuous g).measurable hso.measurableSet).exists_isCompact_isClosed_sdiff_lt
+      hνs' ?_
+    simp [hε.ne']
   have hKm : NullMeasurableSet K μ := hKcl.nullMeasurableSet
   -- Take `a` such that `f a` is measure preserving and maps `K` to `s`.
   -- This is possible, because `K` is a compact set and `s` is an open set.
