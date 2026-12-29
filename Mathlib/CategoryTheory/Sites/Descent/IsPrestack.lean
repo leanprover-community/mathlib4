@@ -128,8 +128,6 @@ def presheafHomObjHomEquiv {M N : (F.obj (.mk (op S)))} :
   Iso.homCongr ((Cat.Hom.toNatIso (F.mapId (.mk (op S)))).symm.app M)
     ((Cat.Hom.toNatIso (F.mapId (.mk (op S)))).symm.app N)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Compatibility isomorphism of `Pseudofunctor.presheafHom` with "restrictions". -/
 def overMapCompPresheafHomIso {S' : C} (q : S' ⟶ S) :
     (Over.map q).op ⋙ F.presheafHom M N ≅
@@ -142,8 +140,9 @@ def overMapCompPresheafHomIso {S' : C} (q : S' ⟶ S) :
       rintro ⟨T₁⟩ ⟨T₂⟩ ⟨f⟩
       ext g
       dsimp [pullHom]
-      simp only [Category.assoc,
-        Functor.map_comp]
+      simp only [Equiv.toIso_hom_hom_apply, Equiv.trans_apply, Iso.homFromEquiv_apply, Iso.app_inv,
+        Cat.Hom.toNatIso_inv, Iso.homToEquiv_apply, Iso.app_hom, Cat.Hom.toNatIso_hom,
+        Category.assoc, Functor.map_comp]
       rw [F.mapComp'₀₁₃_inv_comp_mapComp'₀₂₃_hom_app_assoc _ _ _ _ _ _ rfl _ rfl,
         F.mapComp'₀₂₃_inv_comp_mapComp'₀₁₃_hom_app _ _ _ _ _ _ _ _ (by
           simp [← Quiver.Hom.comp_toLoc, ← op_comp])])

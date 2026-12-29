@@ -643,7 +643,7 @@ end FundamentalDomainMeasure
 We define `HasFundamentalDomain` in order to be able to define the `covolume` of a quotient of `α`
 by a group `G`, which under reasonable conditions does not depend on the choice of fundamental
 domain. Even though any "sensible" action should have a fundamental domain, this is a rather
-delicate question which was recently addressed by Misha Kapovich: https://arxiv.org/abs/2301.05325
+delicate question which was recently addressed by Misha Kapovich: {url}`https://arxiv.org/abs/2301.05325`
 
 TODO: Formalize the existence of a Dirichlet domain as in Kapovich's paper.
 -/
@@ -779,7 +779,6 @@ theorem IsFundamentalDomain.measurePreserving_quotient_mk
     MeasurePreserving π (ν.restrict 𝓕) μ where
   measurable := measurable_quotient_mk' (s := α_mod_G)
   map_eq := by
-    have : HasFundamentalDomain G α ν := ⟨𝓕, h𝓕⟩
     rw [h𝓕.projection_respects_measure (μ := μ)]
 
 variable [SMulInvariantMeasure G α ν] [Countable G] [MeasurableConstSMul G α]
