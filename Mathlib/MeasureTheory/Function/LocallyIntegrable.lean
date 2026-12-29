@@ -47,6 +47,7 @@ Note that this is, in general, strictly weaker than local integrability with res
 `μ.restrict s`. For example, `fun (x : ℝ) ↦ 1/x` is locally integrable on `Set.Ioo 0 1` with
 respect to the Lebesgue measure, but it is _not_ locally integrable with respect to the
 Lebesgue measure restricted to `Set.Ioo 0 1`. -/
+@[fun_prop]
 def LocallyIntegrableOn (f : X → ε) (s : Set X) (μ : Measure X := by volume_tac) : Prop :=
   ∀ x : X, x ∈ s → IntegrableAtFilter f (𝓝[s] x) μ
 
@@ -55,6 +56,7 @@ theorem LocallyIntegrableOn.mono_set (hf : LocallyIntegrableOn f s μ) {t : Set 
     (hst : t ⊆ s) : LocallyIntegrableOn f t μ := fun x hx =>
   (hf x <| hst hx).filter_mono (nhdsWithin_mono x hst)
 
+@[fun_prop]
 theorem LocallyIntegrableOn.eNorm (hf : LocallyIntegrableOn f s μ) :
     LocallyIntegrableOn (‖f ·‖ₑ) s μ := fun t ht ↦
   let ⟨U, hU_nhd, hU_int⟩ := hf t ht
@@ -62,6 +64,7 @@ theorem LocallyIntegrableOn.eNorm (hf : LocallyIntegrableOn f s μ) :
 
 @[deprecated (since := "2026-11-06")] alias LocallyIntegrableOn.enorm := LocallyIntegrableOn.eNorm
 
+@[fun_prop]
 theorem LocallyIntegrableOn.norm {f : X → E} (hf : LocallyIntegrableOn f s μ) :
     LocallyIntegrableOn (fun x => ‖f x‖) s μ := fun t ht =>
   let ⟨U, hU_nhd, hU_int⟩ := hf t ht
@@ -115,10 +118,12 @@ lemma locallyIntegrableOn_congr (h : f =ᵐ[μ.restrict s] g) :
     LocallyIntegrableOn f s μ ↔ LocallyIntegrableOn g s μ :=
   ⟨(·.congr h), (·.congr h.symm)⟩
 
+@[fun_prop]
 theorem IntegrableOn.locallyIntegrableOn (hf : IntegrableOn f s μ) : LocallyIntegrableOn f s μ :=
   fun _ _ => ⟨s, self_mem_nhdsWithin, hf⟩
 
 /-- If a function is locally integrable on a compact set, then it is integrable on that set. -/
+@[fun_prop]
 theorem LocallyIntegrableOn.integrableOn_isCompact [PseudoMetrizableSpace ε]
     (hf : LocallyIntegrableOn f s μ) (hs : IsCompact s) : IntegrableOn f s μ :=
   IsCompact.induction_on hs integrableOn_empty (fun _u _v huv hv => hv.mono_set huv)
@@ -180,6 +185,7 @@ theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
     · simp [h]
     · exact hT _ h
 
+@[fun_prop]
 theorem LocallyIntegrableOn.aestronglyMeasurable [PseudoMetrizableSpace ε]
     [SecondCountableTopology X] (hf : LocallyIntegrableOn f s μ) :
     AEStronglyMeasurable f (μ.restrict s) := by
@@ -207,15 +213,18 @@ theorem _root_.ContinuousLinearMap.locallyIntegrableOn_comp {E H 𝕜 𝕜' : Ty
     (hf : LocallyIntegrableOn f s μ) : LocallyIntegrableOn (L ∘ f) s μ :=
   (L.integrableAtFilter_comp <| hf · ·)
 
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrableOn.add [ContinuousAdd ε''] {f g : X → ε''}
     (hf : LocallyIntegrableOn f s μ) (hg : LocallyIntegrableOn g s μ) :
     LocallyIntegrableOn (f + g) s μ := fun x hx ↦ (hf x hx).add (hg x hx)
 
 -- TODO: once mathlib has an ENormedAddCommSubMonoid, generalise this lemma also
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrableOn.sub
     {f g : X → E} (hf : LocallyIntegrableOn f s μ) (hg : LocallyIntegrableOn g s μ) :
     LocallyIntegrableOn (f - g) s μ := fun x hx ↦ (hf x hx).sub (hg x hx)
 
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrableOn.neg {f : X → E} (hf : LocallyIntegrableOn f s μ) :
     LocallyIntegrableOn (-f) s μ := fun x hx ↦ (hf x hx).neg
 
@@ -225,6 +234,7 @@ protected theorem LocallyIntegrableOn.neg {f : X → E} (hf : LocallyIntegrableO
   simp_rw [MeasureTheory.integrableAtFilter_neg_iff]
 
 -- TODO: generalise this to ENormed spaces, once there are suitable typeclasses
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrableOn.smul {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E]
     {f : X → E} (hf : LocallyIntegrableOn f s μ) (c : 𝕜) :
   LocallyIntegrableOn (c • f) s μ := fun x hx ↦ (hf x hx).smul c
@@ -253,6 +263,7 @@ theorem locallyIntegrable_comap (hs : MeasurableSet s) :
 theorem locallyIntegrableOn_univ : LocallyIntegrableOn f univ μ ↔ LocallyIntegrable f μ := by
   simp only [LocallyIntegrableOn, nhdsWithin_univ, mem_univ, true_imp_iff]; rfl
 
+@[fun_prop]
 theorem LocallyIntegrable.locallyIntegrableOn (hf : LocallyIntegrable f μ) (s : Set X) :
     LocallyIntegrableOn f s μ := fun x _ => (hf x).filter_mono nhdsWithin_le_nhds
 
@@ -298,6 +309,7 @@ lemma locallyIntegrable_congr (h : f =ᵐ[μ] g) :
 /-- If `f` is locally integrable with respect to `μ.restrict s`, it is locally integrable on `s`.
 (See `locallyIntegrableOn_iff_locallyIntegrable_restrict` for an iff statement when `s` is
 closed.) -/
+@[fun_prop]
 theorem locallyIntegrableOn_of_locallyIntegrable_restrict [OpensMeasurableSpace X]
     (hf : LocallyIntegrable f (μ.restrict s)) : LocallyIntegrableOn f s μ := by
   intro x _
@@ -397,6 +409,7 @@ theorem locallyIntegrable_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrable (fun _ => c) μ :=
   locallyIntegrable_const_eNorm eNorm_ne_top
 
+@[fun_prop]
 theorem locallyIntegrableOn_const_eNorm [IsLocallyFiniteMeasure μ] {c : ε} (hc : ‖c‖ₑ ≠ ∞) :
     LocallyIntegrableOn (fun _ => c) s μ :=
   (locallyIntegrable_const_eNorm hc).locallyIntegrableOn s
@@ -404,6 +417,7 @@ theorem locallyIntegrableOn_const_eNorm [IsLocallyFiniteMeasure μ] {c : ε} (hc
 @[deprecated (since := "2026-11-06")]
 alias locallyIntegrableOn_const_enorm := locallyIntegrableOn_const_eNorm
 
+@[fun_prop]
 theorem locallyIntegrableOn_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrableOn (fun _ => c) s μ :=
   locallyIntegrableOn_const_eNorm eNorm_ne_top
@@ -599,6 +613,7 @@ theorem Continuous.locallyIntegrable [IsLocallyFiniteMeasure μ] [SecondCountabl
 
 /-- A function `f` continuous on a set `K` is locally integrable on this set with respect
 to any locally finite measure. -/
+@[fun_prop]
 theorem ContinuousOn.locallyIntegrableOn [IsLocallyFiniteMeasure μ]
     [SecondCountableTopologyEither X E] (hf : ContinuousOn f K)
     (hK : MeasurableSet K) : LocallyIntegrableOn f K μ := fun _x hx =>
@@ -823,6 +838,7 @@ end SMul
 
 namespace LocallyIntegrableOn
 
+@[fun_prop]
 theorem continuousOn_mul [LocallyCompactSpace X] [T2Space X] [NormedRing R]
     [SecondCountableTopologyEither X R] {f g : X → R} {s : Set X} (hf : LocallyIntegrableOn f s μ)
     (hg : ContinuousOn g s) (hs : IsLocallyClosed s) :
@@ -830,6 +846,7 @@ theorem continuousOn_mul [LocallyCompactSpace X] [T2Space X] [NormedRing R]
   rw [MeasureTheory.locallyIntegrableOn_iff hs] at hf ⊢
   exact fun k hk_sub hk_c => (hf k hk_sub hk_c).continuousOn_mul (hg.mono hk_sub) hk_c
 
+@[fun_prop]
 theorem mul_continuousOn [LocallyCompactSpace X] [T2Space X] [NormedRing R]
     [SecondCountableTopologyEither X R] {f g : X → R} {s : Set X} (hf : LocallyIntegrableOn f s μ)
     (hg : ContinuousOn g s) (hs : IsLocallyClosed s) :
@@ -837,6 +854,7 @@ theorem mul_continuousOn [LocallyCompactSpace X] [T2Space X] [NormedRing R]
   rw [MeasureTheory.locallyIntegrableOn_iff hs] at hf ⊢
   exact fun k hk_sub hk_c => (hf k hk_sub hk_c).mul_continuousOn (hg.mono hk_sub) hk_c
 
+@[fun_prop]
 theorem continuousOn_smul [LocallyCompactSpace X] [T2Space X] {𝕜 : Type*} [NormedRing 𝕜]
     [SecondCountableTopologyEither X 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] {f : X → E} {g : X → 𝕜}
     {s : Set X} (hs : IsLocallyClosed s) (hf : LocallyIntegrableOn f s μ) (hg : ContinuousOn g s) :
@@ -844,6 +862,7 @@ theorem continuousOn_smul [LocallyCompactSpace X] [T2Space X] {𝕜 : Type*} [No
   rw [MeasureTheory.locallyIntegrableOn_iff hs] at hf ⊢
   exact fun k hk_sub hk_c => (hf k hk_sub hk_c).continuousOn_smul (hg.mono hk_sub) hk_c
 
+@[fun_prop]
 theorem smul_continuousOn [LocallyCompactSpace X] [T2Space X] {𝕜 : Type*} [NormedRing 𝕜]
     [SecondCountableTopologyEither X E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] {f : X → 𝕜} {g : X → E}
     {s : Set X} (hs : IsLocallyClosed s) (hf : LocallyIntegrableOn f s μ) (hg : ContinuousOn g s) :

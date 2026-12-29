@@ -687,6 +687,7 @@ protected theorem integrable_bilin (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) {�
   rw [IntegrableOn, ← memLp_one_iff_integrable] at hφ ⊢
   exact B.memLp_of_bilin 1 f.memLp_top hφ
 
+@[fun_prop]
 protected theorem integrable_smul {f : E → F} {μ : Measure E}
     (φ : 𝓓^{n}(Ω, ℝ)) (hf : LocallyIntegrableOn f Ω μ) :
     Integrable (fun x ↦ φ x • f x) μ :=
@@ -702,6 +703,7 @@ For example, if `μ` is the measure with density `fun (x : ℝ) ↦ x⁻¹` with
 measure and `Ω` is the open set `Ioo 0 1`, we have `LocallyIntegrableOn 1 Ω μ` (hence `μ` defines
 a distribution on `Ω`) but the other two conditions are not satisfied.
 -/
+@[fun_prop]
 protected theorem integrable {μ : Measure E}
     (H : LocallyIntegrableOn (fun (_ : E) ↦ (1 : ℝ)) Ω μ)
     (f : 𝓓^{n}(Ω, F)) : Integrable f μ := by
