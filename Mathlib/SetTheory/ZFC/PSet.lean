@@ -31,7 +31,6 @@ quotient of pre-sets by extensional equality.
 
 @[expose] public section
 
-
 universe u v
 
 /-- The type of pre-sets in universe `u`. A pre-set
@@ -352,7 +351,7 @@ def omega : PSet :=
 
 /-- The pre-set separation operation `{x ∈ a | p x}` -/
 protected def sep (p : PSet → Prop) (x : PSet) : PSet :=
-  ⟨{ a // p (x.Func a) }, fun y => x.Func y.1⟩
+  ⟨{ a // p (x.Func a) }, fun y => x.Func y.val⟩
 
 instance : Sep PSet PSet :=
   ⟨PSet.sep⟩
@@ -365,7 +364,7 @@ theorem mem_sep {p : PSet → Prop} (H : ∀ x y, Equiv x y → p x → p y) :
 
 /-- The pre-set powerset operator -/
 def powerset (x : PSet) : PSet :=
-  ⟨Set x.Type, fun p => ⟨p, fun y => x.Func y.1⟩⟩
+  ⟨Set x.Type, fun p => ⟨p, fun y => x.Func y.val⟩⟩
 
 @[simp]
 theorem mem_powerset : ∀ {x y : PSet}, y ∈ powerset x ↔ y ⊆ x

@@ -8,14 +8,15 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 /-!
-
 # Dual submodule with respect to a bilinear form.
 
 ## Main definitions and results
-- `BilinForm.dualSubmodule`: The dual submodule with respect to a bilinear form.
-- `BilinForm.dualSubmodule_span_of_basis`: The dual of a lattice is spanned by the dual basis.
+
+* `BilinForm.dualSubmodule`: The dual submodule with respect to a bilinear form.
+* `BilinForm.dualSubmodule_span_of_basis`: The dual of a lattice is spanned by the dual basis.
 
 ## TODO
+
 Properly develop the material in the context of lattices.
 -/
 
@@ -108,7 +109,7 @@ lemma dualSubmodule_span_of_basis {ι} [Finite ι] [DecidableEq ι]
     apply Submodule.smul_mem
     exact Submodule.subset_span ⟨_, rfl⟩
   · rw [Submodule.span_le]
-    rintro _ ⟨i, rfl⟩ y hy
+    rintro - ⟨i, rfl⟩ y hy
     obtain ⟨f, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hy
     simp only [map_sum]
     apply sum_mem
@@ -123,7 +124,6 @@ lemma dualSubmodule_dualSubmodule_flip_of_basis {ι : Type*} [Finite ι]
     B.dualSubmodule (B.flip.dualSubmodule (Submodule.span R (Set.range b))) =
       Submodule.span R (Set.range b) := by
   classical
-  let := b.finiteDimensional_of_finite
   rw [dualSubmodule_span_of_basis _ hB.flip, dualSubmodule_span_of_basis B hB,
     dualBasis_dualBasis_flip hB]
 
@@ -132,7 +132,6 @@ lemma dualSubmodule_flip_dualSubmodule_of_basis {ι : Type*} [Finite ι]
     B.flip.dualSubmodule (B.dualSubmodule (Submodule.span R (Set.range b))) =
       Submodule.span R (Set.range b) := by
   classical
-  let := b.finiteDimensional_of_finite
   rw [dualSubmodule_span_of_basis B hB, dualSubmodule_span_of_basis _ hB.flip,
     dualBasis_flip_dualBasis hB]
 
@@ -141,7 +140,6 @@ lemma dualSubmodule_dualSubmodule_of_basis
     B.dualSubmodule (B.dualSubmodule (Submodule.span R (Set.range b))) =
       Submodule.span R (Set.range b) := by
   classical
-  let := b.finiteDimensional_of_finite
   rw [dualSubmodule_span_of_basis B hB, dualSubmodule_span_of_basis B hB,
     dualBasis_dualBasis hB hB']
 

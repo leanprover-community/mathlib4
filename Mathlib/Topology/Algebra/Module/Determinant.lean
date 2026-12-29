@@ -15,7 +15,6 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 public section
 
-
 namespace ContinuousLinearMap
 
 /-- The determinant of a continuous linear map, mainly as a convenience device to be able to

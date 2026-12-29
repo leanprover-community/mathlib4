@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Combinatorics.Quiver.Path
 
-
 /-!
 # Path weights in a Quiver
 

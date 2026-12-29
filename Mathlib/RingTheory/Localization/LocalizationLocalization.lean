@@ -6,7 +6,6 @@ Authors: Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston, Anne Baan
 module
 
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # Localizations of localizations
@@ -16,13 +15,12 @@ public import Mathlib.RingTheory.Localization.FractionRing
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
 @[expose] public section
-
-
 
 open Function
 
@@ -32,7 +30,6 @@ section LocalizationLocalization
 
 variable {R : Type*} [CommSemiring R] (M : Submonoid R) {S : Type*} [CommSemiring S] [Algebra R S]
 variable (N : Submonoid S) (T : Type*) [CommSemiring T] [Algebra R T]
-
 
 section
 
@@ -54,7 +51,7 @@ theorem mem_localizationLocalizationSubmodule {x : R} :
       ∃ (y : N) (z : M), algebraMap R S x = y * algebraMap R S z := by
   rw [localizationLocalizationSubmodule, Submonoid.mem_comap, Submonoid.mem_sup]
   constructor
-  · rintro ⟨y, hy, _, ⟨z, hz, rfl⟩, e⟩
+  · rintro ⟨y, hy, -, ⟨z, hz, rfl⟩, e⟩
     exact ⟨⟨y, hy⟩, ⟨z, hz⟩, e.symm⟩
   · rintro ⟨y, z, e⟩
     exact ⟨y, y.prop, _, ⟨z, z.prop, rfl⟩, e.symm⟩
@@ -124,7 +121,7 @@ theorem localization_localization_isLocalization_of_has_all_units [IsLocalizatio
   congr
   symm
   rw [sup_eq_left]
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   exact H _ (IsLocalization.map_units _ ⟨x, hx⟩)
 
 include M in
@@ -136,7 +133,7 @@ theorem isLocalization_isLocalization_atPrime_isLocalization (p : Ideal S) [Hp :
     [IsLocalization.AtPrime T p] : IsLocalization.AtPrime T (p.comap (algebraMap R S)) := by
   apply localization_localization_isLocalization_of_has_all_units M p.primeCompl T
   intro x hx hx'
-  exact (Hp.1 : ¬_) (p.eq_top_of_isUnit_mem hx' hx)
+  exact (Hp.ne_top' : ¬_) (p.eq_top_of_isUnit_mem hx' hx)
 
 instance (p : Ideal (Localization M)) [p.IsPrime] : Algebra R (Localization.AtPrime p) :=
   inferInstance
@@ -194,7 +191,7 @@ theorem isLocalization_of_submonoid_le (M N : Submonoid R) (h : M ≤ N) [IsLoca
     [IsLocalization N T] [Algebra S T] [IsScalarTower R S T] :
     IsLocalization (N.map (algebraMap R S)) T where
   map_units := by
-    rintro ⟨_, ⟨y, hy, rfl⟩⟩
+    rintro ⟨-, ⟨y, hy, rfl⟩⟩
     convert IsLocalization.map_units T ⟨y, hy⟩
     exact (IsScalarTower.algebraMap_apply _ _ _ _).symm
   surj y := by
@@ -242,8 +239,8 @@ theorem isLocalization_of_is_exists_mul_mem (M N : Submonoid R) [IsLocalization 
 
 theorem mk'_eq_algebraMap_mk'_of_submonoid_le {M N : Submonoid R} (h : M ≤ N) [IsLocalization M S]
     [IsLocalization N T] [Algebra S T] [IsScalarTower R S T] (x : R) (y : {a : R // a ∈ M}) :
-    mk' T x ⟨y.1, h y.2⟩ = algebraMap S T (mk' S x y) :=
-  mk'_eq_iff_eq_mul.mpr (by simp only [IsScalarTower.algebraMap_apply R S T, ← map_mul, mk'_spec])
+    mk' T x ⟨y.val, h y.property⟩ = algebraMap S T (mk' S x y) :=
+  mk'_eq_iff_eq_mul.mpr (by simp [IsScalarTower.algebraMap_apply R S T, ← map_mul])
 
 end LocalizationLocalization
 

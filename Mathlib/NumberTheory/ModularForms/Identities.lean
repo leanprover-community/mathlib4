@@ -41,11 +41,10 @@ theorem T_zpow_width_invariant (N : ℕ) (k n : ℤ) (f : SlashInvariantForm (Ga
   rw [modular_T_zpow_smul z (N * n)]
   simpa only [Int.cast_mul, Int.cast_natCast] using vAdd_width_periodic N k n f z
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma slash_S_apply (f : ℍ → ℂ) (k : ℤ) (z : ℍ) :
     (f ∣[k] ModularGroup.S) z = f (.mk _ z.im_inv_neg_coe_pos) * z ^ (-k) := by
   rw [SL_slash_apply, modular_S_smul]
-  simp [ModularGroup.S, denom]
+  simp [denom]
 
 section Generators
 
@@ -54,12 +53,12 @@ theorem slash_action_generators {f : ℍ → ℂ} {Γ : Subgroup (GL (Fin 2) ℝ
     (∀ γ ∈ Γ, f ∣[k] γ = f) ↔ (∀ γ ∈ s, f ∣[k] γ = f) := by
   constructor <;> intro h γ hγ
   · exact h γ (hΓ ▸ Subgroup.mem_closure_of_mem hγ)
-  · apply Subgroup.closure_induction (p := fun γ _ ↦ f ∣[k] γ = f) h (by simp)
-    · simp +contextual [SlashAction.slash_mul]
-    · intro x hx hf
-      rw [← hf, ← SlashAction.slash_mul]
-      simp [hf]
-    · simpa [← hΓ]
+  · rw [hΓ] at hγ
+    induction hγ using Subgroup.closure_induction with
+    | mem x hx => exact h x hx
+    | one => simp
+    | mul x y hx hy ihx ihy => simp [SlashAction.slash_mul, ihx, ihy]
+    | inv x hx hf => rw [← hf, ← SlashAction.slash_mul, hf, mul_inv_cancel, SlashAction.slash_one]
 
 end Generators
 

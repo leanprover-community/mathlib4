@@ -12,18 +12,20 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 
 In this file, we define `C^n` local diffeomorphisms between manifolds.
 
-A `C^n` map `f : M → N` is a **local diffeomorphism at `x`** iff there are neighbourhoods `s`
+A `C^n` map `f : M → N` is a *local diffeomorphism at `x`* iff there are neighbourhoods `s`
 and `t` of `x` and `f x`, respectively, such that `f` restricts to a diffeomorphism
-between `s` and `t`. `f` is called a **local diffeomorphism on `s`** iff it is a local
-diffeomorphism at every `x ∈ s`, and a **local diffeomorphism** iff it is a local diffeomorphism on
+between `s` and `t`. `f` is called a *local diffeomorphism on `s`* iff it is a local
+diffeomorphism at every `x ∈ s`, and a *local diffeomorphism* iff it is a local diffeomorphism on
 `univ`.
 
 ## Main definitions
+
 * `IsLocalDiffeomorphAt I J n f x`: `f` is a `C^n` local diffeomorphism at `x`
 * `IsLocalDiffeomorphOn I J n f s`: `f` is a `C^n` local diffeomorphism on `s`
 * `IsLocalDiffeomorph I J n f`: `f` is a `C^n` local diffeomorphism
 
 ## Main results
+
 * Each of `Diffeomorph`, `IsLocalDiffeomorph`, `IsLocalDiffeomorphOn` and `IsLocalDiffeomorphAt`
   implies the next condition.
 * `IsLocalDiffeomorph.isLocalHomeomorph`: a local diffeomorphism is a local homeomorphism,
@@ -31,7 +33,6 @@ diffeomorphism at every `x ∈ s`, and a **local diffeomorphism** iff it is a lo
 * `IsLocalDiffeomorph.isOpen_range`: the image of a local diffeomorphism is open
 * `IsLocalDiffeomorph.diffeomorphOfBijective`:
   a bijective local diffeomorphism is a diffeomorphism
-
 * `Diffeomorph.mfderivToContinuousLinearEquiv`: each differential of a `C^n` diffeomorphism
   (`n ≠ 0`) is a linear equivalence.
 * `LocalDiffeomorphAt.mfderivToContinuousLinearEquiv`: if `f` is a local diffeomorphism
@@ -40,6 +41,7 @@ diffeomorphism at every `x ∈ s`, and a **local diffeomorphism** iff it is a lo
   each differential `mfderiv I J n f x` is a continuous linear equivalence.
 
 ## TODO
+
 * an injective local diffeomorphism is a diffeomorphism to its image
 * if `f` is `C^n` at `x` and `mfderiv I J n f x` is a linear isomorphism,
   `f` is a local diffeomorphism at `x` (using the inverse function theorem).
@@ -52,8 +54,8 @@ different, i.e. for a structomorphism one has to impose `H = H'` which is often 
 practice.
 
 ## Tags
-local diffeomorphism, manifold
 
+local diffeomorphism, manifold
 -/
 
 public noncomputable section
@@ -146,6 +148,7 @@ protected def trans (Ψ : PartialDiffeomorph J K N P n) : PartialDiffeomorph I K
 
 /- We could add lots of additional API (following `Diffeomorph` and `OpenPartialHomeomorph`),
 such as
+
 * further continuity and differentiability lemmas
 * refl and trans instances; lemmas between them.
 
@@ -155,7 +158,7 @@ end PartialDiffeomorph
 
 variable {M N}
 
-/-- `f : M → N` is called a **`C^n` local diffeomorphism at `x`** iff there exist
+/-- `f : M → N` is called a *`C^n` local diffeomorphism at `x`* iff there exist
 open sets `U ∋ x` and `V ∋ f x` and a diffeomorphism `Φ : U → V` such that `f = Φ` on `U`. -/
 def IsLocalDiffeomorphAt (f : M → N) (x : M) : Prop :=
   ∃ Φ : PartialDiffeomorph I J M N n, x ∈ Φ.source ∧ EqOn f Φ Φ.source
@@ -265,12 +268,12 @@ lemma comp (hf : IsLocalDiffeomorphAt I J n f x) {g : N → P}
 
 end IsLocalDiffeomorphAt
 
-/-- `f : M → N` is called a **`C^n` local diffeomorphism on `s`** iff it is a local diffeomorphism
+/-- `f : M → N` is called a *`C^n` local diffeomorphism on `s`* iff it is a local diffeomorphism
 at each `x : s`. -/
 @[expose] def IsLocalDiffeomorphOn (f : M → N) (s : Set M) : Prop :=
   ∀ x : s, IsLocalDiffeomorphAt I J n f x
 
-/-- `f : M → N` is a **`C^n` local diffeomorphism** iff it is a local diffeomorphism
+/-- `f : M → N` is a *`C^n` local diffeomorphism* iff it is a local diffeomorphism
 at each `x ∈ M`. -/
 @[expose] def IsLocalDiffeomorph (f : M → N) : Prop :=
   ∀ x : M, IsLocalDiffeomorphAt I J n f x
@@ -362,7 +365,7 @@ lemma IsLocalDiffeomorph.isOpen_range (hf : IsLocalDiffeomorph I J n f) : IsOpen
 @[expose] def IsLocalDiffeomorph.image (hf : IsLocalDiffeomorph I J n f) : Opens N :=
   ⟨range f, hf.isOpen_range⟩
 
-lemma IsLocalDiffeomorph.image_coe (hf : IsLocalDiffeomorph I J n f) : hf.image.1 = range f :=
+lemma IsLocalDiffeomorph.image_coe (hf : IsLocalDiffeomorph I J n f) : hf.image.carrier = range f :=
   rfl
 
 -- TODO: this result holds more generally for (local) structomorphisms

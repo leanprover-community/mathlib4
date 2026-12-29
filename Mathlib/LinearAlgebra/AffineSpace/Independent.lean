@@ -28,12 +28,10 @@ This file defines affinely independent families of points.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Affine_space
-
+* {url}`https://en.wikipedia.org/wiki/Affine_space`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -172,7 +170,7 @@ theorem affineIndependent_iff_linearIndependent_vsub (p : ι → P) (i1 : ι) :
       let f : ι → V := fun i => w i • (p i -ᵥ p i1)
       have hs2 : (∑ i ∈ (s.erase i1).subtype fun i => i ≠ i1, f i) = 0 := by
         rw [← hs]
-        convert Finset.sum_subtype_of_mem f fun x => Finset.ne_of_mem_erase
+        exact Finset.sum_subtype_of_mem f fun x => Finset.ne_of_mem_erase
       have h2 := h ((s.erase i1).subtype fun i => i ≠ i1) (fun x => w x) hs2
       simp_rw [Finset.mem_subtype] at h2
       have h2b : ∀ i ∈ s, i ≠ i1 → w i = 0 := fun i his hi =>
@@ -200,7 +198,7 @@ theorem affineIndependent_set_iff_linearIndependent_vsub {s : Set P} {p₁ : P} 
   · intro h
     let f : { x : s // x ≠ ⟨p₁, hp₁⟩ } → (fun p : P => (p -ᵥ p₁ : V)) '' (s \ {p₁}) := fun x =>
       ⟨((x : s) : P) -ᵥ p₁, ⟨x, ⟨⟨(x : s).property, fun hx => x.property (Subtype.ext hx)⟩, rfl⟩⟩⟩
-    convert!
+    exact
       h.comp f fun x1 x2 hx => Subtype.ext (Subtype.ext (vsub_left_cancel (Subtype.ext_iff.1 hx)))
 
 /-- A set of nonzero vectors is linearly independent if and only if,
@@ -210,7 +208,7 @@ theorem linearIndependent_set_iff_affineIndependent_vadd_union_singleton {s : Se
     (hs : ∀ v ∈ s, v ≠ (0 : V)) (p₁ : P) : LinearIndependent k (fun v => v : s → V) ↔
     AffineIndependent k (fun p => p : ({p₁} ∪ (fun v => v +ᵥ p₁) '' s : Set P) → P) := by
   rw [affineIndependent_set_iff_linearIndependent_vsub k
-      (Set.mem_union_left _ (Set.mem_singleton p₁))]
+      (Set.mem_union_left _ (Set.mem_singleton_self p₁))]
   have h : (fun p => (p -ᵥ p₁ : V)) '' (({p₁} ∪ (fun v => v +ᵥ p₁) '' s) \ {p₁}) = s := by
     simp_rw [Set.union_sdiff_left, Set.image_sdiff (vsub_left_injective p₁), Set.image_image,
       Set.image_singleton, vsub_self, vadd_vsub, Set.image_id']
@@ -296,11 +294,13 @@ theorem LinearIndepOn.affineIndepOn {v : ι → V} {s : Set ι} (hv : LinearInde
 
 variable {k}
 
-/-- If we single out one member of an affine-independent family of points and affinely transport
+/--
+If we single out one member of an affine-independent family of points and affinely transport
 all others along the line joining them to this member, the resulting new family of points is affine-
 independent.
 
-This is the affine version of `LinearIndependent.units_smul`. -/
+This is the affine version of `LinearIndependent.units_smul`.
+-/
 theorem AffineIndependent.units_lineMap {p : ι → P} (hp : AffineIndependent k p) (j : ι)
     (w : ι → Units k) : AffineIndependent k fun i => AffineMap.lineMap (p j) (p i) (w i : k) := by
   rw [affineIndependent_iff_linearIndependent_vsub k _ j] at hp ⊢
@@ -367,7 +367,6 @@ protected theorem AffineIndependent.subtype {p : ι → P} (ha : AffineIndepende
     AffineIndependent k fun i : s => p i :=
   ha.comp_embedding (Embedding.subtype _)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If an indexed family of points is affinely independent, so is the
 corresponding set of points. -/
 protected theorem AffineIndependent.range {p : ι → P} (ha : AffineIndependent k p) :
@@ -375,9 +374,8 @@ protected theorem AffineIndependent.range {p : ι → P} (ha : AffineIndependent
   let f : Set.range p → ι := fun x => x.property.choose
   have hf : ∀ x, p (f x) = x := fun x => x.property.choose_spec
   let fe : Set.range p ↪ ι := ⟨f, fun x₁ x₂ he => Subtype.ext (hf x₁ ▸ hf x₂ ▸ he ▸ rfl)⟩
-  convert! ha.comp_embedding fe
-  ext
-  simp [fe, hf]
+  convert ha.comp_embedding fe
+  exact (hf _).symm
 
 theorem affineIndependent_equiv {ι' : Type*} (e : ι ≃ ι') {p : ι' → P} :
     AffineIndependent k (p ∘ e) ↔ AffineIndependent k p := by
@@ -489,7 +487,7 @@ theorem affineIndepOn_congr {p q : ι → P} {s : Set ι} (h : Set.EqOn p q s) :
   rw [AffineIndepOn, AffineIndepOn]
   convert Iff.rfl using 2
   ext x
-  exact h.symm x.2
+  exact h.symm x.property
 
 protected theorem AffineIndepOn.congr {p q : ι → P} {s : Set ι} (hp : AffineIndepOn k p s)
     (h : Set.EqOn p q s) : AffineIndepOn k q s :=
@@ -567,7 +565,7 @@ theorem AffineIndepOn.of_comp {s : Set ι} {p : ι → P} (f : P →ᵃ[k] P₂)
 
 /-- The image of a family of points in affine space, under an injective affine transformation, is
 affine-independent. -/
-theorem AffineIndependent.map' {p : ι → P} (hai : AffineIndependent k p) (f : P →ᵃ[k] P₂)
+theorem AffineIndependent.map {p : ι → P} (hai : AffineIndependent k p) (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndependent k (f ∘ p) := by
   rcases isEmpty_or_nonempty ι with h | h
   · apply affineIndependent_of_subsingleton
@@ -578,21 +576,25 @@ theorem AffineIndependent.map' {p : ι → P} (hai : AffineIndependent k p) (f :
   have hf' : LinearMap.ker f.linear = ⊥ := by rwa [LinearMap.ker_eq_bot, f.linear_injective_iff]
   exact LinearIndependent.map' hai f.linear hf'
 
+@[deprecated (since := "2026-11-23")] alias AffineIndependent.map' := AffineIndependent.map
+
 /-- The image of a set of points in affine space, under an injective affine transformation, is
 affine-independent. -/
-theorem AffineIndepOn.map' {s : Set ι} {p : ι → P} (hai : AffineIndepOn k p s) (f : P →ᵃ[k] P₂)
+theorem AffineIndepOn.map {s : Set ι} {p : ι → P} (hai : AffineIndepOn k p s) (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndepOn k (f ∘ p) s :=
-  AffineIndependent.map' hai f hf
+  AffineIndependent.map hai f hf
+
+@[deprecated (since := "2026-11-23")] alias AffineIndepOn.map' := AffineIndepOn.map
 
 /-- Injective affine maps preserve affine independence. -/
 theorem AffineMap.affineIndependent_iff {p : ι → P} (f : P →ᵃ[k] P₂) (hf : Function.Injective f) :
     AffineIndependent k (f ∘ p) ↔ AffineIndependent k p :=
-  ⟨AffineIndependent.of_comp f, fun hai => AffineIndependent.map' hai f hf⟩
+  ⟨AffineIndependent.of_comp f, fun hai => AffineIndependent.map hai f hf⟩
 
 /-- Injective affine maps preserve affine independence. -/
 theorem AffineMap.affineIndepOn_iff {s : Set ι} {p : ι → P} (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndepOn k (f ∘ p) s ↔ AffineIndepOn k p s :=
-  ⟨AffineIndepOn.of_comp f, fun hai ↦ AffineIndepOn.map' hai f hf⟩
+  ⟨AffineIndepOn.of_comp f, fun hai ↦ AffineIndepOn.map hai f hf⟩
 
 /-- Affine equivalences preserve affine independence of families of points. -/
 theorem AffineEquiv.affineIndependent_iff {p : ι → P} (e : P ≃ᵃ[k] P₂) :
@@ -685,7 +687,7 @@ protected theorem AffineIndependent.mem_affineSpan_iff [Nontrivial k] {p : ι �
   · intro hs
     have h :=
       AffineIndependent.exists_mem_inter_of_exists_mem_inter_affineSpan ha hs
-        (mem_affineSpan k (Set.mem_image_of_mem _ (Set.mem_singleton _)))
+        (mem_affineSpan k (Set.mem_image_of_mem _ (Set.mem_singleton_self _)))
     rwa [← Set.nonempty_def, Set.inter_singleton_nonempty] at h
   · exact fun h => mem_affineSpan k (Set.mem_image_of_mem p h)
 
@@ -766,11 +768,11 @@ lemma AffineIndependent.vectorSpan_image_eq_iff [Nontrivial k] {p : ι → P}
     by_cases h₁ : s₁.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₁.image _), eq_comm, vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨h₁, Set.subsingleton_of_image ha.injective s₂ h⟩
+      exact ⟨h₁, Set.subsingleton_of_image ha.injective.injOn h⟩
     by_cases h₂ : s₂.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₂.image _), vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨Set.subsingleton_of_image ha.injective s₁ h, h₂⟩
+      exact ⟨Set.subsingleton_of_image ha.injective.injOn h, h₂⟩
     simp only [h₁, h₂, false_and]
     have hi : (∃ i ∈ s₁, i ∉ s₂) ∨ ∃ i ∈ s₂, i ∉ s₁ := by grind
     rcases hi with ⟨i, his₁, his₂⟩ | ⟨i, his₂, his₁⟩
@@ -895,7 +897,6 @@ section DivisionRing
 variable {k : Type*} {V : Type*} {P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V]
 variable [AffineSpace V P] {ι : Type*}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An affinely independent set of points can be extended to such a
 set that spans the whole space. -/
 theorem exists_subset_affineIndependent_affineSpan_eq_top {s : Set P}
@@ -914,18 +915,16 @@ theorem exists_subset_affineIndependent_affineSpan_eq_top {s : Set P}
     exact
       ⟨{p₁} ∪ (fun v => v +ᵥ p₁) '' _, Set.empty_subset _, hsvi,
         affineSpan_singleton_union_vadd_eq_top_of_span_eq_top p₁ hsvt⟩
-  · rw [affineIndependent_set_iff_linearIndependent_vsub k hp₁] at h
+  · rw [affineIndependent_set_iff_linearIndependent_vsub k hp₁, linearIndependent_subtype_iff] at h
     let bsv := Basis.extend h
     have hsvi := bsv.linearIndependent
     have hsvt := bsv.span_eq
     rw [Basis.coe_extend] at hsvi hsvt
-    rw [linearIndependent_subtype_iff] at hsvi h
     have hsv := h.subset_extend (Set.subset_univ _)
     have h0 : ∀ v : V, v ∈ h.extend (Set.subset_univ _) → v ≠ 0 := by
       intro v hv
       simpa [bsv] using bsv.ne_zero ⟨v, hv⟩
-    rw [← linearIndependent_subtype_iff,
-      linearIndependent_set_iff_affineIndependent_vadd_union_singleton k h0 p₁] at hsvi
+    rw [linearIndependent_set_iff_affineIndependent_vadd_union_singleton k h0 p₁] at hsvi
     refine ⟨{p₁} ∪ (fun v => v +ᵥ p₁) '' h.extend (Set.subset_univ _), ?_, ?_⟩
     · refine Set.Subset.trans ?_ (Set.union_subset_union_right _ (Set.image_mono hsv))
       simp [Set.image_image]
@@ -948,11 +947,11 @@ theorem exists_affineIndependent (s : Set P) :
     apply AffineSubspace.ext_of_direction_eq
     · have : Submodule.span k b = Submodule.span k (insert 0 b) := by simp
       simp only [direction_affineSpan, ← hb₂, Equiv.coe_vaddConst, Set.singleton_union,
-        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert p _), this]
+        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert_self p _), this]
       simp [← Set.image_comp]
     · use p
       simp only [Equiv.coe_vaddConst, Set.singleton_union, Set.mem_inter_iff]
-      exact ⟨mem_affineSpan k (Set.mem_insert p _), mem_affineSpan k hp⟩
+      exact ⟨mem_affineSpan k (Set.mem_insert_self p _), mem_affineSpan k hp⟩
 
 theorem exists_affineIndepOn (s : Set P) :
     ∃ t ⊆ s, affineSpan k t = affineSpan k s ∧ AffineIndepOn k id t :=
@@ -994,17 +993,21 @@ theorem AffineIndepOn.notMem_affineSpan_iff {s : Set ι} {x : ι} {p : ι → P}
 
 theorem affineIndepOn_pair_iff {p : ι → P} {i j : ι} (hij : i ≠ j) :
     AffineIndepOn k p {i, j} ↔ p i ≠ p j := by
-  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert i _), ne_comm,
+  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert_self i _), ne_comm,
     Set.insert_sdiff_self_of_notMem (by simpa), linearIndepOn_singleton_iff, vsub_ne_zero]
 
-/-- Two different points are affinely independent. -/
-theorem affineIndepOn_of_ne {p₁ p₂ : P} (h : p₁ ≠ p₂) : AffineIndepOn k id {p₁, p₂} :=
-  (affineIndepOn_pair_iff k h).mpr h
+/-- Two points are affinely independent (as a set, so this is trivial when they are equal). -/
+theorem affineIndepOn_pair (p₁ p₂ : P) : AffineIndepOn k id {p₁, p₂} := by
+  rcases eq_or_ne p₁ p₂ with rfl | h
+  · simp
+  · exact (affineIndepOn_pair_iff k h).mpr h
+
+@[deprecated (since := "2026-11-04")] alias affineIndepOn_of_ne := affineIndepOn_pair
 
 /-- Two different points are affinely independent. -/
 theorem affineIndependent_of_ne {p₁ p₂ : P} (h : p₁ ≠ p₂) : AffineIndependent k ![p₁, p₂] := by
   rw [← affineIndepOn_id_range_iff (Matrix.injective_pair_iff_ne.mpr h)]
-  simpa using affineIndepOn_of_ne k h.symm
+  simpa using affineIndepOn_pair k p₂ p₁
 
 variable {k}
 
@@ -1131,10 +1134,12 @@ by `lineMap` with coefficient between 0 and 1. Then the coefficients of those tw
 combination lying in the span have the same sign. -/
 theorem sign_eq_of_affineCombination_mem_affineSpan_single_lineMap {p : ι → P}
     (h : AffineIndependent k p) {w : ι → k} {s : Finset ι} (hw : ∑ i ∈ s, w i = 1) {i₁ i₂ i₃ : ι}
-    (h₁ : i₁ ∈ s) (h₂ : i₂ ∈ s) (h₃ : i₃ ∈ s) (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃) (h₂₃ : i₂ ≠ i₃)
+    (h₁ : i₁ ∈ s) (h₂ : i₂ ∈ s) (h₃ : i₃ ∈ s) (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃)
     {c : k} (hc0 : 0 < c) (hc1 : c < 1)
     (hs : s.affineCombination k p w ∈ line[k, p i₁, AffineMap.lineMap (p i₂) (p i₃) c]) :
     SignType.sign (w i₂) = SignType.sign (w i₃) := by
+  rcases eq_or_ne i₂ i₃ with rfl | h₂₃
+  · rfl
   classical
     rw [← s.affineCombination_piSingle k p h₁, ←
       s.affineCombination_affineCombinationLineMapWeights p h₂ h₃ c] at hs

@@ -23,7 +23,6 @@ The definition `OneHypercover.isLimitMultifork` shows that if `E` is a
 `1`-hypercover of `S`, and `F` is a sheaf, then `F.obj (op S)`
 identifies to the multiequalizer of suitable maps
 `F.obj (op (E.X i)) ⟶ F.obj (op (E.Y j))`.
-
 -/
 
 @[expose] public section
@@ -73,8 +72,9 @@ def sieve₁ {i₁ i₂ : E.I₀} {W : C} (p₁ : W ⟶ E.X i₁) (p₂ : W ⟶ 
 lemma pullback_sieve₁ {i₁ i₂ : E.I₀} {W : C} (p₁ : W ⟶ E.X i₁) (p₂ : W ⟶ E.X i₂)
     {T : C} (f : T ⟶ W) :
     Sieve.pullback f (E.sieve₁ p₁ p₂) = E.sieve₁ (f ≫ p₁) (f ≫ p₂) := by
-  refine le_antisymm ?_ ?_ <;>
-  · intro Z g ⟨k, u, hu₁, hu₂⟩
+  refine le_antisymm ?_ ?_
+  all_goals
+    intro Z g ⟨k, u, hu₁, hu₂⟩
     cat_disch
 
 section
@@ -105,7 +105,7 @@ lemma sieve₁_eq_pullback_sieve₁' {W : C} (p₁ : W ⟶ E.X i₁) (p₂ : W �
   constructor
   · rintro ⟨j, h, fac₁, fac₂⟩
     exact ⟨_, h, _, ⟨j⟩, by cat_disch⟩
-  · rintro ⟨_, h, w, ⟨j⟩, fac⟩
+  · rintro ⟨-, h, w, ⟨j⟩, fac⟩
     exact ⟨j, h, by simpa using fac.symm =≫ pullback.fst _ _,
       by simpa using fac.symm =≫ pullback.snd _ _⟩
 
@@ -152,7 +152,7 @@ def multifork (F : Cᵒᵖ ⥤ A) :
   Multifork.ofι _ (F.obj (Opposite.op S)) (fun i₀ => F.map (E.f i₀).op) (by
     rintro ⟨⟨i₁, i₂⟩, (j : E.I₁ i₁ i₂)⟩
     dsimp
-    simp only [← F.map_comp, ← op_comp, E.w])
+    simp [← F.map_comp, ← op_comp, E.w])
 
 @[simp]
 lemma multifork_ι (F : Cᵒᵖ ⥤ A) (i : E.I₀) : (E.multifork F).ι i = F.map (E.f i).op := rfl
@@ -400,8 +400,8 @@ instance : Category (PreOneHypercover S) where
 /-- The forgetful functor from pre-`1`-hypercovers to pre-`0`-hypercovers. -/
 @[simps]
 def oneToZero : PreOneHypercover.{w} S ⥤ PreZeroHypercover.{w} S where
-  obj f := f.1
-  map f := f.1
+  obj f := f.toPreZeroHypercover
+  map f := f.toHom
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
@@ -727,13 +727,13 @@ lemma inv_hom_s₁_apply {i j : F.I₀} (k : F.I₁ i j) :
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma hom_inv_h₀ (i : E.I₀) : e.hom.h₀ i ≫ e.inv.h₀ (e.hom.s₀ i) = eqToHom (by simp) := by
-  obtain ⟨hs, hh, _⟩ := Hom.ext'_iff.mp e.hom_inv_id
+  obtain ⟨hs, hh, -⟩ := Hom.ext'_iff.mp e.hom_inv_id
   simpa using hh i
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma inv_hom_h₀ (i : F.I₀) : e.inv.h₀ i ≫ e.hom.h₀ (e.inv.s₀ i) = eqToHom (by simp) := by
-  obtain ⟨hs, hh, _⟩ := Hom.ext'_iff.mp e.inv_hom_id
+  obtain ⟨hs, hh, -⟩ := Hom.ext'_iff.mp e.inv_hom_id
   simpa using hh i
 
 set_option backward.defeqAttrib.useBackward true in
@@ -742,7 +742,7 @@ lemma hom_inv_h₁ {i j : E.I₀} (k : E.I₁ i j) :
     e.hom.h₁ k ≫ e.inv.h₁ (e.hom.s₁ k) =
       (E.congrIndexOneOfEqIso (hom_inv_s₀_apply e i).symm (hom_inv_s₀_apply e j).symm k).inv ≫
       eqToHom (by congr 1; simp) := by
-  obtain ⟨hs, _, _, hh⟩ := Hom.ext'_iff.mp e.hom_inv_id
+  obtain ⟨hs, -, _, hh⟩ := Hom.ext'_iff.mp e.hom_inv_id
   simpa using hh i j k
 
 set_option backward.defeqAttrib.useBackward true in
@@ -751,7 +751,7 @@ lemma inv_hom_h₁ {i j : F.I₀} (k : F.I₁ i j) :
     e.inv.h₁ k ≫ e.hom.h₁ (e.inv.s₁ k) =
       (F.congrIndexOneOfEqIso (inv_hom_s₀_apply e i).symm (inv_hom_s₀_apply e j).symm k).inv ≫
       eqToHom (by congr 1; simp) := by
-  obtain ⟨hs, _, _, hh⟩ := Hom.ext'_iff.mp e.inv_hom_id
+  obtain ⟨hs, -, _, hh⟩ := Hom.ext'_iff.mp e.inv_hom_id
   simpa using hh i j k
 
 instance (i : E.I₀) : IsIso (e.hom.h₀ i) := by
@@ -959,7 +959,7 @@ end
 /-- If `E : J.OneHypercover S` and `F : Sheaf J A`, then `F.obj (op S)` is
 a multiequalizer of suitable maps `F.obj (op (E.X i)) ⟶ F.obj (op (E.Y j))`
 induced by `E.p₁ j` and `E.p₂ j`. -/
-noncomputable def isLimitMultifork : IsLimit (E.multifork F.1) :=
+noncomputable def isLimitMultifork : IsLimit (E.multifork F.obj) :=
   Multifork.IsLimit.mk _ (fun c => multiforkLift c) (fun c => multiforkLift_map c) (by
     intro c m hm
     apply F.property.hom_ext_ofArrows _ E.mem₀
@@ -1058,11 +1058,11 @@ def preOneHypercover : PreOneHypercover.{max u v} X where
   w _ _ r := r.w
 
 @[simp]
-lemma preOneHypercover_sieve₀ : S.preOneHypercover.sieve₀ = S.1 := by
+lemma preOneHypercover_sieve₀ : S.preOneHypercover.sieve₀ = S.val := by
   ext Y f
   constructor
-  · rintro ⟨_, _, _, ⟨g⟩, rfl⟩
-    exact S.1.downward_closed g.hf _
+  · rintro ⟨-, -, -, ⟨g⟩, rfl⟩
+    exact S.val.downward_closed g.hf _
   · intro hf
     exact Sieve.ofArrows_mk _ _ ({ hf := hf, .. } : S.Arrow)
 
