@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerivedCommShift
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerivedComposition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compatibility with shifts of the comparison morphism for the composition of right derived functors
 

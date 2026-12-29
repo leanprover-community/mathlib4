@@ -51,11 +51,13 @@ section
 
 open Pointwise
 
-/-- A type with addition is finitely generated if there is a finite subset such that every
+/--
+A type with addition is finitely generated if there is a finite subset such that every
 element of the type can be written as a finite sum of elements from this finite subset.
 
 This generalizes and will eventually replace the four existing definitions
-`AddSubmonoid.FG`, `AddMonoid.FG`, `AddSubgroup.FG`, and `AddGroup.FG`. -/
+`AddSubmonoid.FG`, `AddMonoid.FG`, `AddSubgroup.FG`, and `AddGroup.FG`.
+-/
 class IsAddFG (M : Type*) [Add M] : Prop where
   out (M) : ∃ S : Finset M, AddSubsemigroup.closure (S : Set M) = ⊤
 
@@ -63,11 +65,13 @@ section Mul
 
 variable {M M' : Type*} [Mul M] [Mul M']
 
-/-- A type with multiplication is finitely generated if there is a finite subset such that every
+/--
+A type with multiplication is finitely generated if there is a finite subset such that every
 element of the type can be written as a finite product of elements from this finite subset.
 
 This generalizes and will eventually replace the four existing definitions
-`Submonoid.FG`, `Monoid.FG`, `Subgroup.FG`, and `Group.FG`. -/
+`Submonoid.FG`, `Monoid.FG`, `Subgroup.FG`, and `Group.FG`.
+-/
 @[to_additive existing]
 class IsMulFG (M : Type*) [Mul M] : Prop where
   out (M) : ∃ S : Finset M, Subsemigroup.closure (S : Set M) = ⊤
@@ -690,13 +694,10 @@ variable {G H : Type*} [Group G] [AddGroup H]
 section Subgroup
 
 /-- A subgroup of `G` is finitely generated if it is the closure of a finite subset of `G`. -/
-@[to_additive]
+@[to_additive /-- An additive subgroup of `H` is finitely generated if
+it is the closure of a finite subset of `H`. -/]
 abbrev Subgroup.FG (P : Subgroup G) : Prop :=
   IsMulFG P
-
-/-- An additive subgroup of `H` is finitely generated if it is the closure of a finite subset of
-`H`. -/
-add_decl_doc AddSubgroup.FG
 
 /-- An equivalent expression of `Subgroup.FG` in terms of `Set.Finite` instead of `Finset`. -/
 @[to_additive /-- An equivalent expression of `AddSubgroup.fg` in terms of `Set.Finite` instead of
@@ -919,7 +920,7 @@ cancellative monoid `N`, the submonoid of `M` on which `f` and `g` agree is fini
 @[to_additive /-- If `f` `g` are homomorphisms from a canonically ordered and well-quasi-ordered
 additive monoid `M` to a cancellative additive monoid `N`, the submonoid of `M` on which `f` and `g`
 agree is finitely generated. When `M` and `N` are `ℕ ^ k`, this is also known as a version of
-**Gordan's lemma**. -/]
+*Gordan's lemma*. -/]
 theorem Submonoid.fg_eqLocusM [Monoid N] [IsCancelMul N] (f g : M →* N) : (f.eqLocusM g).FG :=
   fg_of_divisive (by simp_all)
 

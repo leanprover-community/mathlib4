@@ -161,7 +161,7 @@ theorem prod_univ_add {a b : ℕ} (f : Fin (a + b) → M) :
   rw [Fintype.prod_equiv finSumFinEquiv.symm f fun i => f (finSumFinEquiv.toFun i)]
   · apply Fintype.prod_sum_type
   · intro x
-    simp only [Equiv.toFun_as_coe, Equiv.apply_symm_apply]
+    simp
 
 @[to_additive]
 theorem prod_trunc {a b : ℕ} (f : Fin (a + b) → M) (hf : ∀ j : Fin b, f (natAdd a j) = 1) :
@@ -423,7 +423,8 @@ theorem prod_Ioi_zero (f : Fin (n + 1) → M) :
 
 end succ
 
-/-- The product of `g i j` over `i j : Fin (n + 1)`, `i ≠ j`,
+/--
+The product of `g i j` over `i j : Fin (n + 1)`, `i ≠ j`,
 is equal to the product of `g i j * g j i` over `i < j`.
 
 The additive version of this lemma is useful for some proofs about differential forms.
@@ -455,7 +456,7 @@ theorem prod_prod_eq_prod_triangle_mul (f : Fin (n + 1) → Fin n → M) :
     apply Finset.prod_comm'
     simp
   _ = ∏ i : Fin n, ∏ j ≥ i, (f i.castSucc j * f j.succ i) := by
-    simp only [Finset.prod_mul_distrib]
+    simp [Finset.prod_mul_distrib]
 
 end CommMonoid
 
@@ -769,11 +770,13 @@ theorem alternatingProd_eq_finsetProd {G : Type*} [DivisionCommMonoid G] :
 
 end List
 
-/-- This is a classic "telescoping sum" lemma. It says:
+/--
+This is a classic "telescoping sum" lemma. It says:
 `r₀ - (r₀ + r₁) + (r₁ + r₂) - (r₂+ r₃) + ⋯ ± (rₙ₋₁ + rₙ) ∓ rₙ = 0`.
 
 The chosen spelling, which gives definitional power over `d`, is influenced by downstream
-applications such as `Module.sum_neg_one_pow_finrank_eq_zero_of_exact`. -/
+applications such as `Module.sum_neg_one_pow_finrank_eq_zero_of_exact`.
+-/
 lemma Fin.sum_neg_one_pow_eq_zero {α : Type*} [AddCommGroup α]
     {n : ℕ} (d : Fin (n + 2) → α) (r : Fin (n + 1) → α)
     (h_first : d 0 = r 0)

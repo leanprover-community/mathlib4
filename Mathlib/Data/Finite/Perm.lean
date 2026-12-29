@@ -14,12 +14,9 @@ import Mathlib.Data.Fintype.Perm
 Let `α` be a `Finite` type.
 
 * `Nat.card_perm`: cardinality of `Equiv.Perm α`.
-
 * `Equiv.Perm.isCyclic_of_card_le_two`: if `Nat.card α ≤ 2`,
   then `Equiv.Perm α` is cyclic.
-
 * `Equiv.Perm.isCyclic_iff_card_le_two`: `Equiv.Perm α` is cyclic iff `Nat.card α ≤ 2`.
-
 * `Equiv.Perm.isMulCommutative_iff_card_le_two`: `Equiv.Perm α` is commutative iff `Nat.card α ≤ 2`.
 -/
 
@@ -53,7 +50,7 @@ theorem isMulCommutative_iff_card_le_two :
   classical
   rintro ⟨⟨h⟩⟩
   rw [← not_lt, ← Set.ncard_univ, Set.two_lt_ncard_iff]
-  rintro ⟨a, b, c, _, _, _, hab, hac, hbc⟩
+  rintro ⟨a, b, c, -, -, -, hab, hac, hbc⟩
   apply hbc
   simp_rw [Perm.ext_iff] at h
   simpa [swap_apply_of_ne_of_ne hab hac] using h (swap a b) (swap b c) a

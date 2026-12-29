@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.AddTorsor
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplices in torsors over normed spaces.
 
@@ -72,7 +69,7 @@ lemma Scalene.dist_ne {s : Simplex R P n} (hs : s.Scalene) {i₁ i₂ i₃ i₄ 
      by grind⟩
   simp_rw [Scalene]
   convert! (Injective.of_comp_iff' _ (Equiv.bijective f)).symm
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
   It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
   canonicalizer; a minimization would help. The original proof was:
