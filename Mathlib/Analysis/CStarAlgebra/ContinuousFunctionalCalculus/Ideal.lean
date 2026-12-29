@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 public import Mathlib.RingTheory.TwoSidedIdeal.Basic
-public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 /-!
 # The non-unital continuous functional calculus maps into closed two-sided ideals
@@ -56,10 +57,9 @@ closed two-sided ideal in a C⋆-algebra is invariant under the canonical approx
 theorem smul_mem_of_isClosed {𝕜 : Type*} [SMul 𝕜 A] [ContinuousConstSMul 𝕜 A]
     [IsScalarTower 𝕜 A A] {I : TwoSidedIdeal A} (hI : IsClosed (I : Set A)) {y : A}
     (hy : y ∈ I) (r : 𝕜) : r • y ∈ I := by
-  have : (approximateUnit A).NeBot := (increasingApproximateUnit A).neBot
   have h : Tendsto (fun x => r • (x * y)) (approximateUnit A) (𝓝 (r • y)) :=
     ((increasingApproximateUnit A).tendsto_mul_right y).const_smul r
-  refine hI.mem_of_tendsto h (Eventually.of_forall fun x => ?_)
+  refine hI.mem_of_tendsto h (.of_forall fun x => ?_)
   rw [← smul_mul_assoc]
   exact I.mul_mem_left (r • x) y hy
 
@@ -87,5 +87,28 @@ value, that value is `0 ∈ I`. -/
 theorem cfcₙ_mem_of_isClosed {I : TwoSidedIdeal A} (hI : IsClosed (I : Set A)) {a : A}
     (ha : a ∈ I) (f : ℝ → ℝ) : cfcₙ f a ∈ I :=
   cfcₙ_cases (· ∈ I) a f I.zero_mem fun _ _ ha' => cfcₙHom_mem_of_isClosed hI ha ha' _
+
+section Unital
+
+variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
+
+/-- **The unital continuous functional calculus maps into closed two-sided ideals**, provided
+`f 0 = 0`. If `I` is a closed two-sided ideal of a unital C⋆-algebra `A` and `a ∈ I`, then
+`cfc f a ∈ I`.
+
+The hypothesis `f 0 = 0` cannot be dropped: for `f = 1` we get `cfc f a = 1`, which lies in `I`
+only if `I` is everything. Indeed, for `a ∈ I` and `I` proper, `cfc f a ∈ I ↔ f 0 = 0`, since
+`cfc f a - f 0 • 1 ∈ I`. This is why `cfcₙ`, which builds `f 0 = 0` into its domain, is the
+setting in which the statement holds with no hypotheses on `f` at all
+(`TwoSidedIdeal.cfcₙ_mem_of_isClosed`). -/
+theorem cfc_mem_of_isClosed {I : TwoSidedIdeal A} (hI : IsClosed (I : Set A)) {a : A}
+    (ha : a ∈ I) (f : ℝ → ℝ)
+    (hf : ContinuousOn f (quasispectrum ℝ a) := by cfc_cont_tac)
+    (hf0 : f 0 = 0 := by cfc_zero_tac) :
+    cfc f a ∈ I := by
+  rw [← cfcₙ_eq_cfc hf hf0]
+  exact cfcₙ_mem_of_isClosed hI ha f
+
+end Unital
 
 end TwoSidedIdeal
