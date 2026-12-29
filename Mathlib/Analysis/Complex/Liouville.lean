@@ -14,10 +14,8 @@ import Mathlib.Analysis.Polynomial.Basic
 # Liouville's theorem
 
 In this file we prove Liouville's theorem: if `f : E → F` is complex differentiable on the whole
-space and its range is bounded, then the function is a constant. Various versions of this theorem
-are formalized in `Differentiable.apply_eq_apply_of_bounded`,
-`Differentiable.exists_const_forall_eq_of_bounded`, and
-`Differentiable.exists_eq_const_of_bounded`.
+space and its range is bounded, then the function is a constant. This theorem is formalized in
+`Differentiable.isConst_of_isBounded`.
 
 The proof is based on the Cauchy integral formula for the derivative of an analytic function, see
 `Complex.deriv_eq_smul_circleIntegral`.
@@ -89,11 +87,11 @@ theorem norm_deriv_le_of_forall_mem_sphere_norm_le {c : ℂ} {R C : ℝ} {f : �
       norm_deriv_le_aux hR (e.differentiable.comp_diffContOnCl hd) fun z hz =>
         (UniformSpace.Completion.norm_coe _).trans_le (hC z hz)
 
-/-- An auxiliary lemma for Liouville's theorem `Differentiable.apply_eq_apply_of_bounded`. -/
-theorem liouville_theorem_aux {f : ℂ → F} (hf : Differentiable ℂ f) (hb : IsBounded (range f))
-    (z w : ℂ) : f z = f w := by
-  suffices ∀ c, deriv f c = 0 from is_const_of_deriv_eq_zero hf this z w
-  clear z w; intro c
+/-- An auxiliary lemma for Liouville's theorem `Differentiable.isConst_of_isBounded`. -/
+theorem liouville_theorem_aux {f : ℂ → F} (hf : Differentiable ℂ f) (hb : IsBounded (range f)) :
+    IsConst f := by
+  suffices ∀ c, deriv f c = 0 from is_const_of_deriv_eq_zero hf this
+  intro c
   obtain ⟨C, C₀, hC⟩ : ∃ C > (0 : ℝ), ∀ z, ‖f z‖ ≤ C := by
     rcases isBounded_iff_forall_norm_le.1 hb with ⟨C, hC⟩
     exact
@@ -112,23 +110,29 @@ namespace Differentiable
 open Complex
 
 /-- *Liouville's theorem*: a complex differentiable bounded function `f : E → F` is a constant. -/
-theorem apply_eq_apply_of_bounded {f : E → F} (hf : Differentiable ℂ f) (hb : IsBounded (range f))
-    (z w : E) : f z = f w := by
+theorem isConst_of_isBounded {f : E → F} (hf : Differentiable ℂ f) (hb : IsBounded (range f)) :
+    IsConst f := by
+  intro z w
   set g : ℂ → F := f ∘ fun t : ℂ => t • (w - z) + z
   suffices g 0 = g 1 by simpa [g]
   apply liouville_theorem_aux
   exacts [hf.comp ((differentiable_id.smul_const (w - z)).add_const z),
     hb.subset (range_comp_subset_range _ _)]
 
-/-- *Liouville's theorem*: a complex differentiable bounded function is a constant. -/
+@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-29")]
+theorem apply_eq_apply_of_bounded {f : E → F} (hf : Differentiable ℂ f)
+    (hb : IsBounded (range f)) (z w : E) : f z = f w :=
+  hf.isConst_of_isBounded hb z w
+
+@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-29")]
 theorem exists_const_forall_eq_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, ∀ z, f z = c :=
-  ⟨f 0, fun _ => hf.apply_eq_apply_of_bounded hb _ _⟩
+  ⟨f 0, fun _ => hf.isConst_of_isBounded hb _ _⟩
 
-/-- *Liouville's theorem*: a complex differentiable bounded function is a constant. -/
+@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-29")]
 theorem exists_eq_const_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, f = const E c :=
-  (hf.exists_const_forall_eq_of_bounded hb).imp fun _ => funext
+  (hf.isConst_of_isBounded hb).exists_eq_const
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- A corollary of Liouville's theorem where the function tends to a finite value at infinity
@@ -142,7 +146,7 @@ theorem eq_const_of_tendsto_cocompact [Nontrivial E] {f : E → F} (hf : Differe
     simpa [Set.image_union, Set.image_univ] using! Set.image_mono <| calc
       Set.univ = t ∪ tᶜ := t.union_compl_self.symm
       _        ⊆ t ∪ s  := by gcongr
-  obtain ⟨c', hc'⟩ := hf.exists_eq_const_of_bounded h_bdd
+  obtain ⟨c', hc'⟩ := (hf.isConst_of_isBounded h_bdd).exists_eq_const
   convert hc'
   exact tendsto_nhds_unique_of_forall hb tendsto_const_nhds (by simp [hc'])
 
@@ -151,9 +155,8 @@ theorem eq_const_of_tendsto_cocompact [Nontrivial E] {f : E → F} (hf : Differe
 the cocompact filter is constant.
 -/
 theorem isConst_of_isBigO_one {f : E → F} (hf : Differentiable ℂ f)
-    (hb : f =O[cocompact E] (1 : E → ℝ)) : f.IsConst := by
-  rw [Function.isConst_iff_exists_eq_const]
-  exact hf.exists_eq_const_of_bounded <| hf.continuous.isBounded_range_iff_isBigO.2 hb
+    (hb : f =O[cocompact E] (1 : E → ℝ)) : f.IsConst :=
+  hf.isConst_of_isBounded <| hf.continuous.isBounded_range_iff_isBigO.2 hb
 
 /--
 A corollary of Liouville's theorem where the function tends to a finite value at infinity (i.e.,
