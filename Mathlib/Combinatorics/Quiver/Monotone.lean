@@ -5,6 +5,7 @@ Authors: Mingkai Su
 -/
 module
 
+public import Mathlib.Basic.IsEmpty.Defs
 public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Order.Defs.PartialOrder
 
@@ -18,6 +19,7 @@ strictly monotone function exists.
 
 @[expose] public section
 
+universe u
 namespace Quiver
 
 variable {V : Type*} [Quiver V] {α : Type*} [Preorder α] {f : V → α}
@@ -64,5 +66,18 @@ theorem IsStrictMonoFun.antisymm_reachable (hf : IsStrictMonoFun f) {a b : V}
 theorem IsStrictMonoFun.isPartialOrder_reachable (hf : IsStrictMonoFun f) :
     IsPartialOrder V Reachable where
   antisymm _ _ := hf.antisymm_reachable
+
+theorem exists_isStrictMonoFun_iff {V : Type u} [Quiver V] :
+    (∃ (α : Type u) (_ : Preorder α) (f : V → α), IsStrictMonoFun f) ↔
+      IsPartialOrder V Reachable ∧ ∀ a : V, IsEmpty (a ⟶ a) := by
+  refine ⟨fun ⟨_, _, _, hf⟩ ↦ ⟨hf.isPartialOrder_reachable, fun a ↦ ⟨fun e ↦ lt_irrefl _ (hf e)⟩⟩,
+    fun ⟨hpo, hloop⟩ ↦ ?_⟩
+  refine ⟨V,
+    { le := Reachable
+      le_refl := Reachable.refl
+      le_trans := fun _ _ _ ↦ Reachable.trans },
+    id, fun a b e ↦ ⟨⟨e.toPath⟩, fun hba ↦ ?_⟩⟩
+  obtain rfl := hpo.antisymm _ _ ⟨e.toPath⟩ hba
+  exact (hloop a).false e
 
 end Quiver
