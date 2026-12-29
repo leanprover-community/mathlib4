@@ -10,7 +10,15 @@ public import Mathlib.Data.Nat.Notation
 
 import Mathlib.Tactic.Basify.Attr
 
-/-! # Definition and notation for positive natural numbers -/
+/-!
+# Definition and notation for positive natural numbers
+
+We provide the `One`, `Add` and `Mul` instances on `ℕ+` in this file, even though they could be
+obtained in later files from the analogous instances on `Pos`. We provide them here because they
+are needed in low-level files in the import hierarchy. There is no real possibility of these not
+being definitionally equal to the `Pos` instances at reducible transparency, but nevertheless this
+is tested in `Mathlib/Data/PNat/Basic.lean`.
+-/
 
 @[expose] public section
 
