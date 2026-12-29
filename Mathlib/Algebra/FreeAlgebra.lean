@@ -466,8 +466,7 @@ def algebraMapInv : FreeAlgebra R X →ₐ[R] R :=
   lift R (0 : X → R)
 
 @[simp]
-lemma algebraMapInv_ι (x : X) : algebraMapInv (ι R x) = 0 := by
-  simp [algebraMapInv]
+lemma algebraMapInv_ι (x : X) : algebraMapInv (ι R x) = 0 := lift_ι_apply _ x
 
 theorem algebraMap_leftInverse :
     Function.LeftInverse algebraMapInv (algebraMap R <| FreeAlgebra R X) := fun x ↦ by

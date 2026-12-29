@@ -230,8 +230,7 @@ def algebraMapInv : TensorAlgebra R M →ₐ[R] R :=
   lift R (0 : M →ₗ[R] R)
 
 @[simp]
-lemma algebraMapInv_ι (m : M) : algebraMapInv (ι R m) = 0 := by
-  simp [algebraMapInv]
+lemma algebraMapInv_ι (m : M) : algebraMapInv (ι R m) = 0 := lift_ι_apply _ m
 
 variable (M)
 
