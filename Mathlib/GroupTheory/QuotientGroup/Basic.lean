@@ -6,11 +6,11 @@ Authors: Kevin Buzzard, Patrick Massot
 -- This file is to a certain extent based on `quotient_module.lean` by Johannes Hölzl.
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
-public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 
 /-!
 # Quotients of groups by normal subgroups
@@ -78,8 +78,8 @@ def prodEquiv (A : Subgroup G) (B : Subgroup H) : (G × H) ⧸ (A.prod B) ≃ (G
       (by simp [QuotientGroup.leftRel_apply, Subgroup.mem_prod, QuotientGroup.eq])
   invFun q := q.1.liftOn₂' q.2 (fun g h ↦ (g, h))
     (by simp [QuotientGroup.leftRel_apply, Subgroup.mem_prod, QuotientGroup.eq, ← and_imp])
-  left_inv q := q.inductionOn' (by simp)
-  right_inv := fun (q₁, q₂) ↦ Quotient.inductionOn₂' q₁ q₂ (by simp)
+  left_inv q := q.inductionOn (by simp)
+  right_inv := fun (q₁, q₂) ↦ Quotient.inductionOn₂ q₁ q₂ (by simp)
 
 /-- `(G × H) / (A × B)` is isomorphic to `G / A × H / B`. -/
 @[to_additive (attr := simps!) QuotientAddGroup.prodAddEquiv
@@ -87,7 +87,7 @@ def prodEquiv (A : Subgroup G) (B : Subgroup H) : (G × H) ⧸ (A.prod B) ≃ (G
 def prodMulEquiv (A : Subgroup G) (B : Subgroup H) [A.Normal] [B.Normal] :
     (G × H) ⧸ (A.prod B) ≃* (G ⧸ A) × H ⧸ B where
   __ := prodEquiv A B
-  map_mul' q₁ q₂ := Quotient.inductionOn₂' q₁ q₂ (fun _ _ ↦ rfl)
+  map_mul' q₁ q₂ := Quotient.inductionOn₂ q₁ q₂ (fun _ _ ↦ rfl)
 
 variable (φ : G →* H)
 
@@ -104,7 +104,7 @@ theorem kerLift_mk (g : G) : (kerLift φ) g = φ g :=
 
 @[to_additive]
 theorem kerLift_injective : Injective (kerLift φ) := fun a b =>
-  Quotient.inductionOn₂' a b fun a b (h : φ a = φ b) =>
+  Quotient.inductionOn₂ a b fun a b (h : φ a = φ b) =>
     Quotient.sound' <| by rw [leftRel_apply, mem_ker, φ.map_mul, ← h, φ.map_inv, inv_mul_cancel]
 
 -- Note that `ker φ` isn't definitionally `ker (φ.rangeRestrict)`
@@ -116,18 +116,18 @@ def rangeKerLift : G ⧸ ker φ →* φ.range :=
 
 @[to_additive]
 theorem rangeKerLift_injective : Injective (rangeKerLift φ) := fun a b =>
-  Quotient.inductionOn₂' a b fun a b (h : φ.rangeRestrict a = φ.rangeRestrict b) =>
+  Quotient.inductionOn₂ a b fun a b (h : φ.rangeRestrict a = φ.rangeRestrict b) =>
     Quotient.sound' <| by
       rw [leftRel_apply, ← ker_rangeRestrict, mem_ker, φ.rangeRestrict.map_mul, ← h,
         φ.rangeRestrict.map_inv, inv_mul_cancel]
 
 @[to_additive]
 theorem rangeKerLift_surjective : Surjective (rangeKerLift φ) := by
-  rintro ⟨_, g, rfl⟩
+  rintro ⟨-, g, rfl⟩
   use mk g
   rfl
 
-/-- **Noether's first isomorphism theorem** (a definition): the canonical isomorphism between
+/-- *Noether's first isomorphism theorem* (a definition): the canonical isomorphism between
 `G/(ker φ)` to `range φ`. -/
 @[to_additive /-- The first isomorphism theorem (a definition): the canonical isomorphism between
 `G/(ker φ)` to `range φ`. -/]
@@ -150,7 +150,8 @@ def quotientKerEquivOfRightInverse (ψ : H → G) (hφ : RightInverse ψ φ) : G
 def quotientBot : G ⧸ (⊥ : Subgroup G) ≃* G :=
   quotientKerEquivOfRightInverse (MonoidHom.id G) id fun _x => rfl
 
-/-- The canonical isomorphism `G/(ker φ) ≃* H` induced by a surjection `φ : G →* H`.
+/--
+The canonical isomorphism `G/(ker φ) ≃* H` induced by a surjection `φ : G →* H`.
 
 For a `computable` version, see `QuotientGroup.quotientKerEquivOfRightInverse`.
 -/
@@ -165,7 +166,7 @@ isomorphic. -/
 isomorphic. -/]
 def quotientMulEquivOfEq {M N : Subgroup G} [M.Normal] [N.Normal] (h : M = N) : G ⧸ M ≃* G ⧸ N :=
   { Subgroup.quotientEquivOfEq h with
-    map_mul' := fun q r => Quotient.inductionOn₂' q r fun _g _h => rfl }
+    map_mul' := fun q r => Quotient.inductionOn₂ q r fun _g _h => rfl }
 
 @[to_additive (attr := simp)]
 theorem quotientMulEquivOfEq_mk {M N : Subgroup G} [M.Normal] [N.Normal] (h : M = N) (x : G) :
@@ -187,7 +188,8 @@ theorem quotientMapSubgroupOfOfLe_mk {A' A B' B : Subgroup G} [_hAN : (A'.subgro
     quotientMapSubgroupOfOfLe h' h x = ↑(Subgroup.inclusion h x : B) :=
   rfl
 
-/-- Let `A', A, B', B` be subgroups of `G`.
+/--
+Let `A', A, B', B` be subgroups of `G`.
 If `A' = B'` and `A = B`, then the quotients `A / (A' ⊓ A)` and `B / (B' ⊓ B)` are isomorphic.
 
 Applying this equiv is nicer than rewriting along the equalities, since the type of
@@ -270,7 +272,7 @@ section SndIsomorphismThm
 
 open Subgroup
 
-/-- **Noether's second isomorphism theorem**: given a subgroup `N` of `G` and a
+/-- *Noether's second isomorphism theorem*: given a subgroup `N` of `G` and a
 subgroup `H` of the normalizer of `N` in `G`,
 defines an isomorphism between `H/(H ∩ N)` and `(HN)/N`. -/
 @[to_additive /-- Noether's second isomorphism theorem: given a subgroup `N` of `G` and a
@@ -287,7 +289,7 @@ noncomputable def quotientInfEquivProdNormalizerQuotient (H N : Subgroup G)
   let φ : H →* _ ⧸ N.subgroupOf (H ⊔ N) :=
     (mk' <| N.subgroupOf (H ⊔ N)).comp (inclusion le_sup_left)
   have φ_surjective : Surjective φ := fun x =>
-    x.inductionOn' <| by
+    x.inductionOn <| by
       rintro ⟨y, hy : y ∈ (H ⊔ N)⟩
       rw [← SetLike.mem_coe] at hy
       rw [coe_mul_of_left_le_normalizer_right H N hLE] at hy
@@ -299,7 +301,7 @@ noncomputable def quotientInfEquivProdNormalizerQuotient (H N : Subgroup G)
   (quotientMulEquivOfEq (by simp [φ, ← comap_ker])).trans
     (quotientKerEquivOfSurjective φ φ_surjective)
 
-/-- **Noether's second isomorphism theorem**: given two subgroups `H` and `N` of a group `G`,
+/-- *Noether's second isomorphism theorem*: given two subgroups `H` and `N` of a group `G`,
 where `N` is normal, defines an isomorphism between `H/(H ∩ N)` and `(HN)/N`. -/
 @[to_additive /-- Noether's second isomorphism theorem: given two subgroups `H` and `N` of a group
 `G`, where `N` is normal, defines an isomorphism between `H/(H ∩ N)` and `(H + N)/N`. -/]
@@ -339,9 +341,9 @@ theorem quotientQuotientEquivQuotientAux_mk_mk (x : G) :
     quotientQuotientEquivQuotientAux N M h (x : G ⧸ N) = x :=
   QuotientGroup.lift_mk' (M.map (mk' N)) _ x
 
-/-- **Noether's third isomorphism theorem** for groups: `(G / N) / (M / N) ≃* G / M`. -/
+/-- *Noether's third isomorphism theorem* for groups: `(G / N) / (M / N) ≃* G / M`. -/
 @[to_additive
-/-- **Noether's third isomorphism theorem** for additive groups: `(A / N) / (M / N) ≃+ A / M`. -/]
+/-- *Noether's third isomorphism theorem* for additive groups: `(A / N) / (M / N) ≃+ A / M`. -/]
 def quotientQuotientEquivQuotient : (G ⧸ N) ⧸ M.map (QuotientGroup.mk' N) ≃* G ⧸ M :=
   MonoidHom.toMulEquiv (quotientQuotientEquivQuotientAux N M h)
     (QuotientGroup.map _ _ (QuotientGroup.mk' N) (Subgroup.le_comap_map _ _))
@@ -374,9 +376,9 @@ theorem comap_map_mk' (N H : Subgroup G) [N.Normal] :
     Subgroup.comap (mk' N) (Subgroup.map (mk' N) H) = N ⊔ H := by
   simp [Subgroup.comap_map_eq, sup_comm]
 
-/-- The **correspondence theorem**, or lattice theorem,
+/-- The *correspondence theorem*, or lattice theorem,
 or fourth isomorphism theorem for multiplicative groups -/
-@[to_additive /-- The **correspondence theorem**, or lattice theorem,
+@[to_additive /-- The *correspondence theorem*, or lattice theorem,
   or fourth isomorphism theorem for additive groups -/]
 def comapMk'OrderIso (N : Subgroup G) [hn : N.Normal] :
     Subgroup (G ⧸ N) ≃o Set.Ici N where
@@ -398,9 +400,7 @@ theorem subsingleton_quotient_top : Subsingleton (G ⧸ (⊤ : Subgroup G)) := b
 @[to_additive /-- If the quotient by an additive subgroup gives a singleton then the additive
 subgroup is the whole additive group. -/]
 theorem subgroup_eq_top_of_subsingleton (H : Subgroup G) (h : Subsingleton (G ⧸ H)) : H = ⊤ :=
-  top_unique fun x _ => by
-    have : 1⁻¹ * x ∈ H := QuotientGroup.eq.1 (Subsingleton.elim _ _)
-    rwa [inv_one, one_mul] at this
+  QuotientGroup.subsingleton_iff.mp h
 
 end trivial
 
@@ -461,7 +461,7 @@ end QuotientGroup
 
 namespace QuotientAddGroup
 
-variable {R : Type*} [NonAssocRing R] (N : AddSubgroup R) [N.Normal]
+variable {R : Type*} [NonAssocRing R] (N : AddSubgroup R)
 
 @[simp]
 theorem mk_nat_mul (n : ℕ) (a : R) : ((n * a : R) : R ⧸ N) = n • ↑a := by

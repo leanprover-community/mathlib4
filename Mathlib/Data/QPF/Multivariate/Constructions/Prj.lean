@@ -5,7 +5,6 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Control.Functor.Multivariate
 public import Mathlib.Data.QPF.Multivariate.Basic
 
 /-!
@@ -16,7 +15,6 @@ functor `F` such that `F (α₀..αᵢ₋₁, αᵢ, αᵢ₊₁..αₙ₋₁) =
 -/
 
 @[expose] public section
-
 
 universe u v
 

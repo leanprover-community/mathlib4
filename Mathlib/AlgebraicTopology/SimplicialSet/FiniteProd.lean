@@ -14,7 +14,6 @@ If `X₁` and `X₂` are respectively of dimensions `≤ d₁` and `≤ d₂`,
 then `X₁ ⊗ X₂` has dimension `≤ d₁ + d₂`.
 
 We also show that if `X₁` and `X₂` are finite, then `X₁ ⊗ X₂` is also finite.
-
 -/
 
 public section
@@ -29,7 +28,6 @@ namespace SSet
 
 variable {X₁ X₂ X₃ X₄ : SSet.{u}}
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (X₁ X₂) in
 lemma iSup_subcomplexOfSimplex_prod_eq_top :
     ⨆ (x₁ : X₁.N) (x₂ : X₂.N),

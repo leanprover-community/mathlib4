@@ -6,10 +6,10 @@ Authors: Adam Topaz, Dagur Asgeirsson, Filippo A. E. Nuccio, Riccardo Brasca
 module
 
 public import Mathlib.Topology.Category.TopCat.Basic
-public import Mathlib.CategoryTheory.Functor.EpiMono
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
-/-!
 
+import Mathlib.CategoryTheory.Functor.EpiMono
+
+/-!
 # Categories of Compact Hausdorff Spaces
 
 We construct the category of compact Hausdorff spaces satisfying an additional property `P`.
@@ -21,8 +21,9 @@ spaces. It consists of the data of a topological space, satisfying the additiona
 being compact and Hausdorff, and satisfying `P`. We give a category structure to `CompHausLike P`
 induced by the forgetful functor to topological spaces.
 
-It used to be the case (before https://github.com/leanprover-community/mathlib4/pull/12930 was merged) that several different categories of compact
-Hausdorff spaces, possibly satisfying some extra property, were defined from scratch in this way.
+It used to be the case (before {url}`https://github.com/leanprover-community/mathlib4/pull/12930`
+was merged) that several different categories of compact Hausdorff spaces, possibly satisfying
+some extra property, were defined from scratch in this way.
 For example, one would define a structure `CompHaus` as follows:
 
 ```lean
@@ -35,7 +36,7 @@ structure CompHaus where
 and give it the category structure induced from topological spaces. Then the category of profinite
 spaces was defined as follows:
 
-```lean
+```code lean
 structure Profinite where
   toCompHaus : CompHaus
   [isTotallyDisconnected : TotallyDisconnectedSpace toCompHaus]
@@ -104,7 +105,7 @@ variable (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X]
 class HasProp : Prop where
   hasProp : P ↧X
 
-instance (X : CompHausLike P) : HasProp P X := ⟨X.4⟩
+instance (X : CompHausLike P) : HasProp P X := ⟨X.prop⟩
 
 variable [HasProp P X]
 
@@ -218,7 +219,7 @@ theorem mono_iff_injective {X Y : CompHausLike.{u} P} (f : X ⟶ Y) :
     let g₁ : X ⟶ X := ofHom _ ⟨fun _ => x₁, continuous_const⟩
     let g₂ : X ⟶ X := ofHom _ ⟨fun _ => x₂, continuous_const⟩
     have : g₁ ≫ f = g₂ ≫ f := by ext; exact h
-    exact CategoryTheory.congr_fun ((cancel_mono _).mp this) x₁
+    congrm $((cancel_mono _).mp this) x₁
   · rw [← CategoryTheory.ofHom_mono_iff_injective]
     apply (forget (CompHausLike P)).mono_of_mono_map
 

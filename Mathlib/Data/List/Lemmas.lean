@@ -5,8 +5,8 @@ Authors: Yakov Pechersky, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.Set.Image
 public import Mathlib.Data.List.Basic
+public import Mathlib.Data.Set.Image
 
 /-! # Some lemmas about lists involving sets
 
@@ -46,7 +46,7 @@ theorem injOn_insertIdx_index_of_notMem (l : List α) (x : α) (hx : x ∉ l) :
 
 theorem foldr_range_subset_of_range_subset {f : β → α → α} {g : γ → α → α}
     (hfg : Set.range f ⊆ Set.range g) (a : α) : Set.range (foldr f a) ⊆ Set.range (foldr g a) := by
-  rintro _ ⟨l, rfl⟩
+  rintro - ⟨l, rfl⟩
   induction l with
   | nil => exact ⟨[], rfl⟩
   | cons b l H =>
@@ -75,10 +75,8 @@ theorem foldl_range_eq_of_range_eq {f : α → β → α} {g : α → γ → α}
   (foldl_range_subset_of_range_subset hfg.le a).antisymm
     (foldl_range_subset_of_range_subset hfg.ge a)
 
-
-
 /-!
-  ### MapAccumr and Foldr
+  ## MapAccumr and Foldr
   Some lemmas relation `mapAccumr` and `foldr`
 -/
 section MapAccumr
@@ -89,7 +87,7 @@ theorem mapAccumr_eq_foldr {σ : Type*} (f : α → σ → σ × β) : ∀ (as :
                                     (r.1, r.2 :: s.2)) (s, []) as
   | [], _ => rfl
   | a :: as, s => by
-    simp only [mapAccumr, foldr, mapAccumr_eq_foldr f as]
+    simp [mapAccumr, foldr, mapAccumr_eq_foldr f as]
 
 theorem mapAccumr₂_eq_foldr {σ φ : Type*} (f : α → β → σ → σ × φ) :
     ∀ (as : List α) (bs : List β) (s : σ),

@@ -6,13 +6,12 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.BigOperators.Expect
-public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Order.Module.Field
 public import Mathlib.Algebra.Order.Module.Rat
-public import Mathlib.Tactic.GCongr
 
+import Mathlib.Algebra.Module.Rat
 import Mathlib.Algebra.Module.Torsion.Field
+import Mathlib.Algebra.Order.Module.Field
 
 /-!
 # Order properties of the average over a finset
@@ -180,7 +179,7 @@ section LinearOrderedCommSemiring
 variable [CommSemiring R] [LinearOrder R] [IsStrictOrderedRing R] [ExistsAddOfLE R] [Module ℚ≥0 R]
   [PosSMulMono ℚ≥0 R]
 
-/-- **Cauchy-Schwarz inequality** in terms of `Finset.expect`. -/
+/-- *Cauchy-Schwarz inequality* in terms of `Finset.expect`. -/
 lemma expect_mul_sq_le_sq_mul_sq (s : Finset ι) (f g : ι → R) :
     (𝔼 i ∈ s, f i * g i) ^ 2 ≤ (𝔼 i ∈ s, f i ^ 2) * 𝔼 i ∈ s, g i ^ 2 := by
   simp only [expect, smul_pow, inv_pow, smul_mul_smul_comm, ← sq]

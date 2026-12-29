@@ -5,20 +5,17 @@ Authors: Tomáš Skřivan
 -/
 module
 
+public meta import Lean.Meta.Tactic.Simp
 public meta import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
-public import Mathlib.Tactic.FunProp.FunctionData
-public import Lean.Meta.Tactic.Simp
-public import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 public meta import Mathlib.Tactic.FunProp.FunctionData
 
 /-!
-## `funProp`
+# `funProp`
 
 this file defines environment extension for `funProp`
 -/
 
 public meta section
-
 
 namespace Mathlib
 open Lean Meta
@@ -29,7 +26,6 @@ namespace Meta.FunProp
 initialize registerTraceClass `Meta.Tactic.fun_prop
 initialize registerTraceClass `Meta.Tactic.fun_prop.attr
 initialize registerTraceClass `Debug.Meta.Tactic.fun_prop
-
 
 /-- Indicated origin of a function or a statement. -/
 inductive Origin where
@@ -149,14 +145,15 @@ structure Result where
   /-- -/
   proof : Expr
 
-/-- Default names to unfold -/
-def defaultUnfoldPred : Name → Bool :=
-  defaultNamesToUnfold.contains
+/-- Predicate for unfolding the constants that are considered reducible by `fun_prop`. -/
+def unfoldPred (toUnfold : NameSet := .ofArray defaultNamesToUnfold) (cfg : Meta.Config)
+    (info : ConstantInfo) : CoreM Bool :=
+  pure (toUnfold.contains info.name) <||> canUnfoldDefault cfg info
 
-/-- Get predicate on names indicating whether they should be unfolded. -/
-def unfoldNamePred : FunPropM (Name → Bool) := do
-  let toUnfold := (← read).constToUnfold
-  return fun n => toUnfold.contains n
+/-- Returns an unfolding predicate that also unfolds constants given with the `fun_prop [c]` syntax.
+-/
+def getUnfoldPred : FunPropM (Meta.Config → ConstantInfo → CoreM Bool) := do
+  return unfoldPred (← read).constToUnfold
 
 /-- Increase heartbeat, throws error when `maxSteps` was reached -/
 def increaseSteps : FunPropM Unit := do
@@ -181,7 +178,7 @@ def withIncreasedTransitionDepth {α} (go : FunPropM (Option α)) : FunPropM (Op
 
 /-- Log error message that will displayed to the user at the end.
 
-Messages are logged only when `transitionDepth = 0` i.e. when `fun_prop` is **not** trying to infer
+Messages are logged only when `transitionDepth = 0` i.e. when `fun_prop` is *not* trying to infer
 function property like continuity from another property like differentiability.
 The main reason is that if the user forgets to add a continuity theorem for function `foo` then
 `fun_prop` should report that there is a continuity theorem for `foo` missing. If we would log

@@ -5,8 +5,9 @@ Authors: Winston Yin
 -/
 module
 
-public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Analysis.ODE.PicardLindelof
+
+import Mathlib.Analysis.ODE.Gronwall
 
 /-!
 # Existence and uniqueness of solutions to ODEs
@@ -50,7 +51,7 @@ open ODE
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {f : ℝ → E → E} {tmin tmax : ℝ} {t₀ : Icc tmin tmax} {x₀ x : E} {a r L K : ℝ≥0}
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local solution whose initial point `x` may be different from the centre `x₀` of
 the closed ball within which the properties of the vector field hold. -/
 theorem exists_eq_forall_mem_Icc_hasDerivWithinAt
@@ -59,21 +60,21 @@ theorem exists_eq_forall_mem_Icc_hasDerivWithinAt
       ∀ t ∈ Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Icc tmin tmax) t := by
   obtain ⟨α, hα⟩ := FunSpace.exists_isFixedPt_next hf hx
   refine ⟨α.compProj, by rw [FunSpace.compProj_val, ← hα, FunSpace.next_apply₀], fun t ht ↦ ?_⟩
-  apply hasDerivWithinAt_picard_Icc t₀.2 hf.continuousOn_uncurry
+  apply hasDerivWithinAt_picard_Icc t₀.property hf.continuousOn_uncurry
     α.continuous_compProj.continuousOn (fun _ ht' ↦ α.compProj_mem_closedBall hf.mul_max_le)
     x ht |>.congr_of_mem _ ht
   intro t' ht'
   nth_rw 1 [← hα]
   rw [FunSpace.compProj_of_mem ht', FunSpace.next_apply]
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. -/
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. -/
 theorem exists_eq_forall_mem_Icc_hasDerivWithinAt₀
     (hf : IsPicardLindelof f t₀ x₀ a 0 L K) :
     ∃ α : ℝ → E, α t₀ = x₀ ∧
       ∀ t ∈ Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Icc tmin tmax) t :=
   exists_eq_forall_mem_Icc_hasDerivWithinAt hf (mem_closedBall_self le_rfl)
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local flow and that it is Lipschitz continuous in the initial point. -/
 theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith
     (hf : IsPicardLindelof f t₀ x₀ a r L K) :
@@ -92,7 +93,7 @@ theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith
   · rw [hα']
     beta_reduce
     rw [dite_eq_left hx, FunSpace.compProj_apply]
-    apply hasDerivWithinAt_picard_Icc t₀.2 hf.continuousOn_uncurry
+    apply hasDerivWithinAt_picard_Icc t₀.property hf.continuousOn_uncurry
       (α x hx |>.continuous_compProj.continuousOn)
       (fun _ ht' ↦ α x hx |>.compProj_mem_closedBall hf.mul_max_le)
       x ht |>.congr_of_mem _ ht
@@ -108,7 +109,7 @@ theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith
     apply ContinuousMap.dist_le_iff_of_nonempty.mp
     exact h x y hx hy (α x hx) (α y hy) (hα x hx) (hα y hy)
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local flow and that it is continuous on its domain as a (partial) map `E × ℝ → E`. -/
 theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn
     (hf : IsPicardLindelof f t₀ x₀ a r L K) :
@@ -120,7 +121,7 @@ theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn
   apply continuousOn_prod_of_continuousOn_lipschitzOnWith _ L' _ hα2
   exact fun x hx ↦ HasDerivWithinAt.continuousOn (hα1 x hx).2
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local flow. -/
 theorem exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt
     (hf : IsPicardLindelof f t₀ x₀ a r L K) :
@@ -131,7 +132,7 @@ theorem exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt
 
 end IsPicardLindelof
 
-/-! ## $C^1$ vector field -/
+/-! ## $`C^1` vector field -/
 
 namespace ContDiffAt
 
@@ -185,7 +186,7 @@ end ContDiffAt
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {v : ℝ → E → E} {s : ℝ → Set E} {K : ℝ≥0} {f g : ℝ → E} {a b t₀ : ℝ}
 
-/-- There exists only one solution of an ODE $\dot x=v(t, x)$ in a set `s ⊆ ℝ × E` with
+/-- There exists only one solution of an ODE $`\dot x=v(t, x)` in a set `s ⊆ ℝ × E` with
 a given initial value provided that the RHS is Lipschitz continuous in `x` within `s`,
 and we consider only solutions included in `s`.
 
@@ -236,12 +237,12 @@ theorem ODE_solution_unique_of_mem_Icc_left
     (hf.comp continuousOn_neg hmt1) _ (fun _ ht ↦ hfs _ (hmt2 ht))
     (hg.comp continuousOn_neg hmt1) _ (fun _ ht ↦ hgs _ (hmt2 ht)) (by simp [hb])
   · intro t ht
-    convert!
+    convert
       HasFDerivWithinAt.comp_hasDerivWithinAt t (hf' (-t) (hmt2 ht))
         (hasDerivAt_neg t).hasDerivWithinAt (hmt3 t)
     simp
   · intro t ht
-    convert!
+    convert
       HasFDerivWithinAt.comp_hasDerivWithinAt t (hg' (-t) (hmt2 ht))
         (hasDerivAt_neg t).hasDerivWithinAt (hmt3 t)
     simp
@@ -321,7 +322,7 @@ theorem ODE_solution_unique_of_eventually
     (Real.ball_eq_Ioo t₀ ε ▸ mem_ball_self hε)
     (fun _ ht ↦ (h _ ht).2.1) (fun _ ht ↦ (h _ ht).2.2) heq
 
-/-- There exists only one solution of an ODE $\dot x=v(t, x)$ with
+/-- There exists only one solution of an ODE $`\dot x=v(t, x)` with
 a given initial value provided that the RHS is Lipschitz continuous in `x`. -/
 theorem ODE_solution_unique
     (hv : ∀ t, LipschitzWith K (v t))
@@ -335,7 +336,7 @@ theorem ODE_solution_unique
   ODE_solution_unique_of_mem_Icc_right (fun t _ => (hv t).lipschitzOnWith) hf hf' hfs hg hg'
     (fun _ _ => trivial) ha
 
-/-- There exists only one global solution to an ODE $\dot x=v(t, x)$ with a given initial value
+/-- There exists only one global solution to an ODE $`\dot x=v(t, x)` with a given initial value
 provided that the RHS is Lipschitz continuous. -/
 theorem ODE_solution_unique_univ
     (hv : ∀ t, LipschitzOnWith K (v t) (s t))

@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.Subsingleton
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 
 /-!
@@ -76,7 +79,7 @@ example : 1 + 1 = 2 := by
 `subsingleton` does not itself try `rfl` if it's not in error recovery mode
 -/
 example : 1 + 1 = 2 := by
-  try subsingleton
+  fail_if_success subsingleton
   guard_target =ₛ 1 + 1 = 2
   rfl
 

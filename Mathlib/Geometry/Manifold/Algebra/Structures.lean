@@ -6,7 +6,6 @@ Authors: Nicolò Cavalleri
 module
 
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
-public import Mathlib.Geometry.Manifold.Notation
 
 /-!
 # `C^n` structures
@@ -56,7 +55,7 @@ instance (priority := 100) instFieldContMDiffRing
     contMDiff_mul := by
       rw [contMDiff_iff]
       refine ⟨continuous_mul, fun x y => ?_⟩
-      simp only [mfld_simps, chartAt_self_eq]
+      simp only [mfld_simps]
       rw [contDiffOn_univ]
       exact contDiff_mul }
 
@@ -65,7 +64,7 @@ variable {𝕜 R E H : Type*} [TopologicalSpace R] [TopologicalSpace H] [Nontriv
   (n : ℕ∞ω)
 
 /-- A `C^n` (semi)ring is a topological (semi)ring. This is not an instance for technical reasons,
-see note [Design choices about smooth algebraic structures]. -/
+see {library_note}`Design choices about smooth algebraic structures`. -/
 theorem topologicalSemiring_of_contMDiffRing [Semiring R] [ContMDiffRing I n R] :
     IsTopologicalSemiring R :=
   { continuousMul_of_contMDiffMul I n, continuousAdd_of_contMDiffAdd I n with }
