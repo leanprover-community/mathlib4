@@ -20,7 +20,7 @@ quotient `S` is entire away from the evaluation points.
 @[expose] public section
 
 open BigOperators Module.Free Fintype NumberField Embeddings FiniteDimensional
-   Matrix Set Polynomial Finset IntermediateField Complex AnalyticAt Differentiable Complex
+   Set Polynomial Finset IntermediateField Complex AnalyticAt Differentiable Complex
 
 
 noncomputable section
@@ -116,7 +116,7 @@ noncomputable def R'R (l' : Fin (m K)) (z : ℂ) : ℂ :=
 /-- The analytic function with `R z = (z - (l' + 1)) ^ r * R' z` near `l' + 1`. -/
 def R' (l' : Fin ((m K))) : ℂ → ℂ :=
   let U := U α β σ α' β' γ' hirr htriv habc q hq0 h2mq l'
-  letI : ∀ z, Decidable (z ∈ U) := by
+  let : ∀ z, Decidable (z ∈ U) := by
     intros z
     exact Classical.propDecidable (z ∈ U)
   fun z ↦

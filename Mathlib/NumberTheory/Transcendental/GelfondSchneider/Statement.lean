@@ -32,14 +32,20 @@ noncomputable section
 
 namespace GelfondSchneider
 
+open IntermediateField in
 /-- The Gelfond-Schneider Theorem (Hilbert's Seventh Problem). -/
 theorem transcendental_cpow_of_isAlgebraic_of_irrational (α β : ℂ)
     (hα : IsAlgebraic ℚ α) (hβ : IsAlgebraic ℚ β)
     (htriv : α ≠ 0 ∧ α ≠ 1) (hirr : ∀ i j : ℤ, β ≠ i / j) :
     Transcendental ℚ (α ^ β) := fun hγ => by
-  obtain ⟨K, hK, hNK, σ, hd, α', β', γ', habc⟩ :=
-    exists_common_field_of_isAlgebraic α β (α^β) hα hβ hγ
-  have : DecidableEq (K →+* ℂ) := hd
+  classical
+  obtain ⟨K, _, _, σ, α', β', γ', habc⟩ :
+      ∃ (K : Type) (_ : Field K) (_ : NumberField K) (σ : K →+* ℂ) (α' β' γ' : K),
+        α = σ α' ∧ β = σ β' ∧ α ^ β = σ γ' :=
+    ⟨ℚ⟮α, β, α ^ β⟯, _, .of_adjoin (by simp [hα, hβ, hγ]),
+      (IntermediateField.val _).toRingHom, ⟨α, subset_adjoin ℚ _ (by simp)⟩,
+      ⟨β, subset_adjoin ℚ _ (by simp)⟩, ⟨α ^ β, subset_adjoin ℚ _ (by simp)⟩,
+      ⟨rfl, rfl, rfl⟩⟩
   let q : ℕ := 2 * (m K) * ((6 * (h K)) * Nat.ceil ((c₁₅ α β α' β' γ') ^ 4))
   have hq0 : 0 < q := by
     simp only [q, CanonicallyOrderedAdd.mul_pos, Nat.ofNat_pos, Nat.ceil_pos,true_and]

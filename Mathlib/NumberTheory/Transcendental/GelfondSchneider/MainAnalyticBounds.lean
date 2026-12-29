@@ -21,7 +21,7 @@ Upper bounds for `house ρ` and the constants `c₆`, `c₇`, `c₈` entering th
 @[expose] public section
 
 open BigOperators Module.Free Fintype NumberField Embeddings FiniteDimensional
-   Matrix Set Polynomial Finset IntermediateField Complex AnalyticAt
+   Set Polynomial Finset IntermediateField Complex AnalyticAt
 
 noncomputable section
 
@@ -154,24 +154,8 @@ lemma cρ_abs_eq : |c₁ α' β' γ' ^ r α β σ α' β' γ' hirr htriv habc q 
     · apply pow_nonneg (le_trans Int.one_nonneg (one_le_c₁ α' β' γ'))
 
 include α β σ α' β' γ' hirr htriv habc in
-lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
-  (q*q) *(c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
-        (c₆ α' β' γ'* q) ^(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (c₇ α' β' γ')^(q :
-            ℤ)) := by
-  calc _ ≤ norm (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ) * house (rho α β σ α' β' γ' hirr
-      htriv habc q hq0 h2mq) := ?_
-       _ ≤ (norm (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ))  *
-          house (∑ t, ( ((algebraMap (𝓞 K) K) ((η (K := K) α β σ α' β' γ' hirr htriv habc q hq0
-              h2mq) t)) *
-        ((systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq)))) := ?_
-       _ ≤ (norm (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ)) *
-         ∑ t, house ( ((algebraMap (𝓞 K) K) ((η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
-             t)) *
-       ((systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq))) := ?_
-       _ = (∑ t, house ((cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq) *
-         (algebraMap (𝓞 K) K ((η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq) t) *
-          systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq))) := ?_
-       _ = ∑ t, house ((algebraMap (𝓞 K) K) (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq t)
+private lemma eq6a_sum_house_le :
+      ∑ t, house ((algebraMap (𝓞 K) K) (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq t)
            *
         (↑(c₁ α' β' γ') ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))
             *
@@ -182,8 +166,17 @@ lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
               (c₁ α' β' γ' ^ (a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) •
                   α' ^ (a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) *
                 c₁ α' β' γ' ^ (b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) •
-                  γ' ^ (b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))))))) := ?_
-       _ ≤ ∑ t, house ((algebraMap (𝓞 K) K) (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq
+                  γ' ^ (b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))))))) ≤
+      (∑ t, c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+        (↑|c₁ α' β' γ' ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))|
+            *
+        (↑|c₁ α' β' γ' ^ (m K * q - b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))|
+            *
+          (((|c₁ α' β' γ'| * (|(q : ℤ)| * (1 + house (β')))) ^ (r α β σ α' β' γ' hirr htriv habc q
+              hq0 h2mq)) *
+             house ((c₁ α' β' γ' • α')) ^ (m K * q) *
+             house ((c₁ α' β' γ' • γ')) ^ (m K * q))))) := by
+  calc _ ≤ ∑ t, house ((algebraMap (𝓞 K) K) (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq
            t)) *
         (house (((c₁ α' β' γ' : K) ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0
             h2mq) + 1)))) *
@@ -207,73 +200,6 @@ lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
               hq0 h2mq)) *
              house ((c₁ α' β' γ' • α')) ^ (m K * q) *
              house ((c₁ α' β' γ' • γ')) ^ (m K * q))))) := ?_
-       _ ≤ ∑ (t : Fin (q * q)), c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
-          (↑|c₁ α' β' γ'| ^ (m K * q) *
-          (↑|c₁ α' β' γ'| ^ (m K * q) *
-          ((|c₁ α' β' γ'|^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) *
-            (|(q : ℤ)|^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (1 + house (β')) ^ (r α β σ
-                α' β' γ' hirr htriv habc q hq0 h2mq)) *
-             ((|c₁ α' β' γ'|^ (m K * q) * house (α') ^ (m K * q)) *
-             (|c₁ α' β' γ'|^ (m K * q)  * house γ' ^ (m K * q))))))) := ?_
-       _ ≤  (q*q) *(c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
-        (c₆ α' β' γ'* q) ^(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (c₇ α' β' γ')^(q :
-            ℤ)) := ?_
-  · rw [← one_mul (house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq))]
-    apply mul_le_mul
-    · exact one_le_norm_cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq
-    · simp only [one_mul, le_refl]
-    · exact house_nonneg (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
-    · simp only [norm_nonneg]
-  · unfold rho
-    simp only [le_refl]
-  · apply mul_le_mul (le_refl _)
-    · exact
-      house_sum_le_sum_house Finset.univ fun i ↦
-        (algebraMap (𝓞 K) K) (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq i)
-        * systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 i h2mq
-    · exact
-      house_nonneg (∑ t, (algebraMap (𝓞 K) K)
-        (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq
-            t) * systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq)
-    · exact norm_nonneg (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
-  · rw [mul_sum]
-    apply Finset.sum_congr rfl
-    intros i hi
-    have  house_num_mul_int (α : K) (c' : ℤ) (hc : 0 ≤ c') :
-    house ((c' : K) * α) = |(c' : ℝ)| * house (α) := by
-        lift c' to ℕ using hc
-        simpa using house_nat_mul α c'
-    rw [house_num_mul_int
-    (α := ((algebraMap (𝓞 K) K)
-    (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq
-        i) * systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 i h2mq))]
-    · simp only [Real.norm_eq_abs]
-    · exact zero_le_cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq
-  · apply Finset.sum_congr rfl
-    intros t ht
-    rw [Algebra.left_comm (↑(cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq))
-      (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq t) (systemCoeffsR α β σ α' β' γ' hirr
-          htriv habc q hq0 t h2mq)]
-    simp only [← zsmul_eq_mul]
-    unfold systemCoeffsR
-    unfold cρ
-    rw [cρ_abs_eq]
-    have : c₁ α' β' γ' ^ (2 * m K * q) = c₁ α' β' γ' ^ (m K * q)
-     * c₁ α' β' γ' ^ (m K * q) := by
-       rw [← pow_add]; ring
-    rw [this]; clear this
-    have := c_coeffspow_r α β σ α' β' γ' hirr htriv habc q hq0 t h2mq
-    simp only [mul_assoc] at this
-    rw [this]; clear this
-    rw [Int.mul_comm (c₁ α' β' γ' ^ r α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
-     (c₁ α' β' γ' ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) *
-    c₁ α' β' γ' ^ (m K * q - b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)))]
-    simp only [mul_assoc]
-    simp only [nsmul_eq_mul, zsmul_eq_mul,
-     Int.cast_mul, Int.cast_pow]
-    simp only [mul_assoc]
-    simp only [Int.cast_eq]
-    ring_nf
   · refine Finset.sum_le_sum ?_
     intro t ht
     trans
@@ -311,7 +237,7 @@ lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
                   (↑(b q t) * β'))) ^ r α β σ α' β' γ' hirr htriv habc q hq0 h2mq :=?_
                  _ ≤  (↑|c₁ α' β' γ'| * (↑|↑q| * (1 + house
                      β'))) ^ r α β σ α' β' γ' hirr htriv habc q hq0 h2mq := ?_
-            · apply house_pow_le _ _
+            · exact (house_pow _ _).le
             · rw [← mul_add, pow_le_pow_iff_left₀]
               · have := house_add_mul_le α' β' γ' q t
                 simp only [mul_assoc] at *
@@ -327,7 +253,7 @@ lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
             · simp only [smul_eq_mul, zsmul_eq_mul]
               rw [← mul_pow]
               trans
-              · apply house_pow_le _ _
+              · exact (house_pow _ _).le
               apply Bound.pow_le_pow_right_of_le_one_or_one_le
                 (Or.inl ⟨one_le_house_of_isIntegral ?_ ?_, ?_⟩)
               · rw [← smul_eq_mul]
@@ -341,7 +267,7 @@ lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
             · simp only [smul_eq_mul, zsmul_eq_mul]
               rw [← mul_pow]
               trans
-              · apply house_pow_le _ _
+              · exact (house_pow _ _).le
               apply Bound.pow_le_pow_right_of_le_one_or_one_le
                 (Or.inl ⟨one_le_house_of_isIntegral ?_ ?_, ?_⟩)
               · rw [← smul_eq_mul]
@@ -366,6 +292,32 @@ lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
         apply pow_nonneg
         · exact le_trans zero_le_one (one_le_c₄ α' β' γ')
       · positivity
+
+include α β σ α' β' γ' hirr htriv habc in
+private lemma eq6a_sum_le :
+      (∑ t, c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+        (↑|c₁ α' β' γ' ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))|
+            *
+        (↑|c₁ α' β' γ' ^ (m K * q - b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))|
+            *
+          (((|c₁ α' β' γ'| * (|(q : ℤ)| * (1 + house (β')))) ^ (r α β σ α' β' γ' hirr htriv habc q
+              hq0 h2mq)) *
+             house ((c₁ α' β' γ' • α')) ^ (m K * q) *
+             house ((c₁ α' β' γ' • γ')) ^ (m K * q))))) ≤
+      (q*q) *(c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+        (c₆ α' β' γ'* q) ^(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (c₇ α' β' γ')^(q :
+            ℤ)) := by
+  calc _ ≤ ∑ (t : Fin (q * q)), c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+          (↑|c₁ α' β' γ'| ^ (m K * q) *
+          (↑|c₁ α' β' γ'| ^ (m K * q) *
+          ((|c₁ α' β' γ'|^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) *
+            (|(q : ℤ)|^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (1 + house (β')) ^ (r α β σ
+                α' β' γ' hirr htriv habc q hq0 h2mq)) *
+             ((|c₁ α' β' γ'|^ (m K * q) * house (α') ^ (m K * q)) *
+             (|c₁ α' β' γ'|^ (m K * q)  * house γ' ^ (m K * q))))))) := ?_
+       _ ≤  (q*q) *(c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+        (c₆ α' β' γ'* q) ^(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (c₇ α' β' γ')^(q :
+            ℤ)) := ?_
   · apply Finset.sum_le_sum
     intros t ht
     apply mul_le_mul
@@ -460,6 +412,107 @@ lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
         · positivity
       · unfold house; positivity
     · positivity
+
+include α β σ α' β' γ' hirr htriv habc in
+lemma eq6a : house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq) ≤
+  (q*q) *(c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+        (c₆ α' β' γ'* q) ^(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (c₇ α' β' γ')^(q :
+            ℤ)) := by
+  calc _ ≤ norm (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ) * house (rho α β σ α' β' γ' hirr
+      htriv habc q hq0 h2mq) := ?_
+       _ ≤ (norm (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ))  *
+          house (∑ t, ( ((algebraMap (𝓞 K) K) ((η (K := K) α β σ α' β' γ' hirr htriv habc q hq0
+              h2mq) t)) *
+        ((systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq)))) := ?_
+       _ ≤ (norm (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ)) *
+         ∑ t, house ( ((algebraMap (𝓞 K) K) ((η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
+             t)) *
+       ((systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq))) := ?_
+       _ = (∑ t, house ((cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq) *
+         (algebraMap (𝓞 K) K ((η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq) t) *
+          systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq))) := ?_
+       _ = ∑ t, house ((algebraMap (𝓞 K) K) (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq t)
+           *
+        (↑(c₁ α' β' γ') ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))
+            *
+          (↑(c₁ α' β' γ') ^ (m K * q - b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) +
+              1)) *
+            (c₁ α' β' γ' ^ r α β σ α' β' γ' hirr htriv habc q hq0 h2mq • (↑(a q t) + b q t • β') ^ r
+                α β σ α' β' γ' hirr htriv habc q hq0 h2mq *
+              (c₁ α' β' γ' ^ (a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) •
+                  α' ^ (a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) *
+                c₁ α' β' γ' ^ (b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) •
+                  γ' ^ (b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))))))) := ?_
+       _ ≤ (∑ t, c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+        (↑|c₁ α' β' γ' ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))|
+            *
+        (↑|c₁ α' β' γ' ^ (m K * q - b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1))|
+            *
+          (((|c₁ α' β' γ'| * (|(q : ℤ)| * (1 + house (β')))) ^ (r α β σ α' β' γ' hirr htriv habc q
+              hq0 h2mq)) *
+             house ((c₁ α' β' γ' • α')) ^ (m K * q) *
+             house ((c₁ α' β' γ' • γ')) ^ (m K * q))))) :=
+         eq6a_sum_house_le α β σ α' β' γ' hirr htriv habc q hq0 h2mq
+       _ ≤  (q*q) *(c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) *
+        (c₆ α' β' γ'* q) ^(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) * (c₇ α' β' γ')^(q :
+            ℤ)) :=
+         eq6a_sum_le α β σ α' β' γ' hirr htriv habc q hq0 h2mq
+  · rw [← one_mul (house (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq))]
+    apply mul_le_mul
+    · exact one_le_norm_cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq
+    · simp only [one_mul, le_refl]
+    · exact house_nonneg (rho α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
+    · simp only [norm_nonneg]
+  · unfold rho
+    simp only [le_refl]
+  · apply mul_le_mul (le_refl _)
+    · exact
+      house_sum_le_sum_house Finset.univ fun i ↦
+        (algebraMap (𝓞 K) K) (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq i)
+        * systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 i h2mq
+    · exact
+      house_nonneg (∑ t, (algebraMap (𝓞 K) K)
+        (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq
+            t) * systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 t h2mq)
+    · exact norm_nonneg (cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
+  · rw [mul_sum]
+    apply Finset.sum_congr rfl
+    intros i hi
+    have  house_num_mul_int (α : K) (c' : ℤ) (hc : 0 ≤ c') :
+    house ((c' : K) * α) = |(c' : ℝ)| * house (α) := by
+        lift c' to ℕ using hc
+        simpa using house_nat_mul α c'
+    rw [house_num_mul_int
+    (α := ((algebraMap (𝓞 K) K)
+    (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq
+        i) * systemCoeffsR α β σ α' β' γ' hirr htriv habc q hq0 i h2mq))]
+    · simp only [Real.norm_eq_abs]
+    · exact zero_le_cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq
+  · apply Finset.sum_congr rfl
+    intros t ht
+    rw [Algebra.left_comm (↑(cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq))
+      (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq t) (systemCoeffsR α β σ α' β' γ' hirr
+          htriv habc q hq0 t h2mq)]
+    simp only [← zsmul_eq_mul]
+    unfold systemCoeffsR
+    unfold cρ
+    rw [cρ_abs_eq]
+    have : c₁ α' β' γ' ^ (2 * m K * q) = c₁ α' β' γ' ^ (m K * q)
+     * c₁ α' β' γ' ^ (m K * q) := by
+       rw [← pow_add]; ring
+    rw [this]; clear this
+    have := c_coeffspow_r α β σ α' β' γ' hirr htriv habc q hq0 t h2mq
+    simp only [mul_assoc] at this
+    rw [this]; clear this
+    rw [Int.mul_comm (c₁ α' β' γ' ^ r α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
+     (c₁ α' β' γ' ^ (m K * q - a q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)) *
+    c₁ α' β' γ' ^ (m K * q - b q t * (↑(l₀' α β σ α' β' γ' hirr htriv habc q hq0 h2mq) + 1)))]
+    simp only [mul_assoc]
+    simp only [nsmul_eq_mul, zsmul_eq_mul,
+     Int.cast_mul, Int.cast_pow]
+    simp only [mul_assoc]
+    simp only [Int.cast_eq]
+    ring_nf
 
 include α β σ α' β' γ' hirr htriv habc in
 theorem bound_n_le_r' : ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) ≤

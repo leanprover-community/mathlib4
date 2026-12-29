@@ -23,7 +23,7 @@ Cauchy's estimate bounds `‖N ρ‖` above by `c₁₅ ^ (-r)`; with the algebr
 @[expose] public section
 
 open BigOperators Module.Free Fintype NumberField Embeddings FiniteDimensional
-   Matrix Set Polynomial Finset IntermediateField Complex AnalyticAt
+   Set Polynomial Finset IntermediateField Complex AnalyticAt
 
 noncomputable section
 
