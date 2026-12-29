@@ -174,10 +174,9 @@ theorem irreducible_X_pow_two_pow_sub_C
       rw [not_isSquare_iff_forall_sq_ne]
       -- todo: state a version of `Polynomial.irreducible_comp` with `IsAdjoinRoot`
       rw [((algEquivOfEq K (X ^ 2 - C a) (X ^ 2 - C 0 * X - C a) (by simp)).trans
-        (QuadraticAlgebra.isAdjoinRootMonic a 0).adjoinRootAlgEquiv).forall_congr_left]
+        (QuadraticAlgebra.isAdjoinRootMonic a 0).adjoinRootAlgEquiv).symm.surjective.forall]
       intro c hc
-      rw [AlgEquiv.toEquiv_eq_coe, AlgEquiv.symm_toEquiv_eq_symm, EquivLike.coe_coe,
-        ← map_pow, AlgEquiv.symm_apply_eq, AlgEquiv.trans_apply, algEquivOfEq_root,
+      rw [← map_pow, AlgEquiv.symm_apply_eq, AlgEquiv.trans_apply, algEquivOfEq_root,
         IsAdjoinRoot.adjoinRootAlgEquiv_apply_root, QuadraticAlgebra.root_isAdjoinRootMonic] at hc
       have hu0 := congrArg QuadraticAlgebra.re hc
       have hu1 := congrArg QuadraticAlgebra.im hc
