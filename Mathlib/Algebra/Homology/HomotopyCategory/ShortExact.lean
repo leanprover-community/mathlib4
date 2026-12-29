@@ -189,7 +189,7 @@ of cochain complexes. -/
 noncomputable def liftShortComplex : S.X₁ ⟶ mappingCocone S.g := lift S.g S.f 0 (by simp)
 
 @[reassoc (attr := simp)]
-lemma liftShortComplex_fst : liftShortComplex S ≫ fst S.g  = S.f := by
+lemma liftShortComplex_fst : liftShortComplex S ≫ fst S.g = S.f := by
   simp [liftShortComplex]
 
 @[reassoc (attr := simp)]
