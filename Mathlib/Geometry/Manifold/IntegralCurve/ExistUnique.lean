@@ -71,7 +71,7 @@ theorem exists_isMIntegralCurveAt_of_contMDiffAt [CompleteSpace E]
   rw [contMDiffAt_iff] at hv
   obtain ⟨-, hv⟩ := hv
   -- use Picard-Lindelöf theorem to extract a solution to the ODE in the local chart
-  obtain ⟨f, hf1, hf2⟩ := hv.contDiffAt (range_mem_nhds_isInteriorPoint hx)
+  obtain ⟨f, hf1, hf2⟩ := hv.contDiffAt (mem_interior_iff_mem_nhds.1 <| I.isInteriorPoint_iff.mp hx)
     |>.snd.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ t₀
   simp_rw [← Real.ball_eq_Ioo, ← Metric.eventually_nhds_iff_ball] at hf2
   -- use continuity of `f` so that `f t` remains inside `interior (extChartAt I x₀).target`
@@ -91,7 +91,7 @@ theorem exists_isMIntegralCurveAt_of_contMDiffAt [CompleteSpace E]
   -- collect useful terms in convenient forms
   let xₜ : M := (extChartAt I x₀).symm (f t) -- `xₜ := γ t`
   have h : HasDerivAt f (x := t) <| fderivWithin ℝ (extChartAt I x₀ ∘ (extChartAt I xₜ).symm)
-    (range I) (extChartAt I xₜ xₜ) (v xₜ) := (haux t ht).1
+    (extChartAt I xₜ).target (extChartAt I xₜ xₜ) (v xₜ) := (haux t ht).1
   rw [← tangentCoordChange_def] at h
   have hf3 := mem_preimage.mp <| mem_of_mem_nhds (haux t ht).2
   have hf3' := mem_of_mem_of_subset hf3 interior_subset
@@ -143,7 +143,8 @@ theorem isMIntegralCurveAt_eventuallyEq_of_contMDiffAt (hγt₀ : I.IsInteriorPo
   rw [contMDiffAt_iff] at hv
   obtain ⟨-, hv⟩ := hv
   obtain ⟨K, s, hs, hlip⟩ : ∃ K, ∃ s ∈ 𝓝 _, LipschitzOnWith K v' s :=
-    (hv.contDiffAt (range_mem_nhds_isInteriorPoint hγt₀)).snd.exists_lipschitzOnWith
+    (hv.contDiffAt (mem_interior_iff_mem_nhds.1 <| I.isInteriorPoint_iff.mp hγt₀)).snd
+      |>.exists_lipschitzOnWith
   have hlip (t : ℝ) : LipschitzOnWith K ((fun _ ↦ v') t) ((fun _ ↦ s) t) := hlip
   -- internal lemmas to reduce code duplication
   have hsrc {g} (hg : IsMIntegralCurveAt g v t₀) :

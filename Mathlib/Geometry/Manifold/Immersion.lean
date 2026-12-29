@@ -165,7 +165,7 @@ around `x` and `f x`, respectively such that in these charts, `f` looks like `u 
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
 NB. We don't know the particular atlases used for `M` and `N`, so asking for `φ` and `ψ` to be
-in the `atlas` would be too optimistic: lying in the `maximalAtlas` is sufficient.
+in the atlas would be too optimistic: lying in the `maximalAtlas` is sufficient.
 
 This definition has a fixed parameter `F`, which is a choice of complement of `E` in `E'`:
 being an immersion at `x` includes a choice of linear isomorphism between `E × F` and `E'`.
@@ -185,7 +185,7 @@ around `x` and `f x`, respectively such that in these charts, `f` looks like `u 
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
 NB. We don't know the particular atlases used for `M` and `N`, so asking for `φ` and `ψ` to be
-in the `atlas` would be too optimistic: lying in the `maximalAtlas` is sufficient.
+in the atlas would be too optimistic: lying in the `maximalAtlas` is sufficient.
 
 Implicit in this definition is an abstract choice `F` of a complement of `E` in `E'`: being an
 immersion at `x` includes a choice of linear isomorphism between `E × F` and `E'`, which is
@@ -455,15 +455,15 @@ private lemma aux {f : M → N} {φ : N → N'}
     (h : IsImmersionAtOfComplement F J J' n φ (f x)) (h' : CMDiffAt n (φ ∘ f) x)
     {t : Set M} (ht : t ⊆ f ⁻¹' h.domChart.source) (hxt : x ∈ t) :
     ContDiffWithinAt 𝕜 n ((h.domChart.extend J) ∘ f ∘ (extChartAt I x).symm)
-      ((extChartAt I x).symm ⁻¹' t ∩ range I) ((extChartAt I x) x) := by
+      ((extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target) ((extChartAt I x) x) := by
   -- Consider the local expressions of `f`, `φ`, `x` and `s'` in the charts we're considering.
   set f' := (h.domChart.extend J) ∘ f ∘ (extChartAt I x).symm
   set φ' := (h.codChart.extend J') ∘ φ ∘ (h.domChart.extend J).symm
   set x' := (extChartAt I x) x
-  set s := (extChartAt I x).symm ⁻¹' t ∩ range I
-  have hx' : extChartAt I x x ∈ s := ⟨by simp [mem_chart_source H x, hxt], mem_range_self _⟩
+  set s := (extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target
+  have hx' : extChartAt I x x ∈ s := ⟨by simp [mem_chart_source H x, hxt], mem_extChartAt_target x⟩
   have h'loc : ContDiffWithinAt 𝕜 n ((h.codChart.extend J') ∘ (φ ∘ f) ∘ (extChartAt I x).symm)
-      ((extChartAt I x).symm ⁻¹' t ∩ range I) (extChartAt I x x) := by
+      ((extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target) (extChartAt I x x) := by
     replace h' : CMDiffAt[t] n (φ ∘ f) x := h'.contMDiffWithinAt
     rw [contMDiffWithinAt_iff_of_mem_maximalAtlas' h.codChart_mem_maximalAtlas] at h'
     exacts [h'.2, h.mem_codChart_source]

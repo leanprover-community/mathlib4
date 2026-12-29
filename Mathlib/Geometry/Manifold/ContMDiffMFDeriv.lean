@@ -104,12 +104,12 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
         (extChartAt I' (f x₀ (g x₀)) ∘ f ((extChartAt J x₀).symm x) ∘ (extChartAt I (g x₀)).symm)
         ((extChartAt I (g x₀)).target ∩ (extChartAt I (g x₀)).symm ⁻¹' u)
         (extChartAt I (g x₀) (g ((extChartAt J x₀).symm x))))
-      ((extChartAt J x₀).symm ⁻¹' t' ∩ range J) (extChartAt J x₀ x₀) := by
+      ((extChartAt J x₀).symm ⁻¹' t' ∩ (extChartAt J x₀).target) (extChartAt J x₀ x₀) := by
     have hf' := hf.mono (prod_mono_left ht't)
     have hg' := hg.mono (show t' ⊆ t from inter_subset_left)
     rw [contMDiffWithinAt_iff] at hf' hg'
     simp_rw [Function.comp_def, uncurry, extChartAt_prod, PartialEquiv.prod_coe_symm,
-      ModelWithCorners.range_prod] at hf' ⊢
+      PartialEquiv.prod_target] at hf' ⊢
     apply ContDiffWithinAt.fderivWithin _ _ _ (show (m : WithTop ℕ∞) + 1 ≤ n from mod_cast hmn)
     · simp [hx₀, t']
     · apply inter_subset_left.trans
@@ -119,13 +119,7 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
       rw [mem_preimage, PartialEquiv.left_inv (extChartAt I (g x₀))]
       · exact hu (inter_subset_left ha)
       · exact (inter_subset_right ha :)
-    · have : ((fun p ↦ ((extChartAt J x₀).symm p.1, (extChartAt I (g x₀)).symm p.2)) ⁻¹' t' ×ˢ u
-            ∩ range J ×ˢ (extChartAt I (g x₀)).target)
-          ⊆ ((fun p ↦ ((extChartAt J x₀).symm p.1, (extChartAt I (g x₀)).symm p.2)) ⁻¹' t' ×ˢ u
-            ∩ range J ×ˢ range I) := by
-        apply inter_subset_inter_right
-        exact Set.prod_mono_right (extChartAt_target_subset_range (g x₀))
-      convert! hf'.2.mono this
+    · convert! hf'.2
       · ext y; simp; tauto
       · simp
     · exact hg'.2
@@ -152,13 +146,14 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
     apply UniqueMDiffOn.uniqueDiffOn_target_inter h'u
     refine ⟨PartialEquiv.map_source _ h2, ?_⟩
     rwa [mem_preimage, PartialEquiv.left_inv _ h2]
-  have A : mfderiv[range I] ((extChartAt I (g x₀)).symm) ((extChartAt I (g x₀)) (g x))
+  have A : mfderiv[(extChartAt I (g x₀)).target] ((extChartAt I (g x₀)).symm)
+        ((extChartAt I (g x₀)) (g x))
       = mfderiv[(extChartAt I (g x₀)).target ∩ (extChartAt I (g x₀)).symm ⁻¹' u]
         ((extChartAt I (g x₀)).symm) ((extChartAt I (g x₀)) (g x)) := by
     apply (MDifferentiableWithinAt.mfderivWithin_mono _ h3 _).symm
     · apply mdifferentiableWithinAt_extChartAt_symm
       exact PartialEquiv.map_source (extChartAt I (g x₀)) h2
-    · exact inter_subset_left.trans (extChartAt_target_subset_range (g x₀))
+    · exact inter_subset_left
   rw [inTangentCoordinates_eq_mfderiv_comp_abuse, A,
     ← mfderivWithin_comp_of_eq, ← mfderiv_comp_mfderivWithin_of_eq]
   · exact mfderivWithin_eq_fderivWithin
@@ -167,13 +162,13 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
     · convert hx.mdifferentiableWithinAt one_ne_zero
       exact PartialEquiv.left_inv (extChartAt I (g x₀)) h2
     · apply (mdifferentiableWithinAt_extChartAt_symm _).mono
-      · exact inter_subset_left.trans (extChartAt_target_subset_range (g x₀))
+      · exact inter_subset_left
       · exact PartialEquiv.map_source (extChartAt I (g x₀)) h2
   · exact h3
   · simp only [Function.comp_def, PartialEquiv.left_inv (extChartAt I (g x₀)) h2]
   · exact hx.mdifferentiableWithinAt one_ne_zero
   · apply (mdifferentiableWithinAt_extChartAt_symm _).mono
-    · exact inter_subset_left.trans (extChartAt_target_subset_range (g x₀))
+    · exact inter_subset_left
     · exact PartialEquiv.map_source (extChartAt I (g x₀)) h2
   · exact inter_subset_right
   · exact h3
@@ -432,7 +427,7 @@ theorem tangentMap_tangentBundle_pure [Is : IsManifold I 1 M]
     ite_eq_left, chartAt, FiberBundle.chartedSpace_chartAt, TangentBundle.trivializationAt_apply,
     Function.comp_def, map_zero, mfld_simps]
   rw [← fderivWithin_inter N] at B
-  rw [← fderivWithin_inter N, ← B]
+  rw [← B]
   congr 1
   refine fderivWithin_congr (fun y hy ↦ ?_) ?_
   · simp only [mfld_simps] at hy
