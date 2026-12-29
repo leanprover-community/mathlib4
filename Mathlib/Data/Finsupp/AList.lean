@@ -20,7 +20,6 @@ public import Mathlib.Data.List.AList
 
 @[expose] public section
 
-
 namespace Finsupp
 
 variable {α M : Type*} [Zero M]

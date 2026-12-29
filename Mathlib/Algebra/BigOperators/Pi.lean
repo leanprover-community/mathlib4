@@ -9,7 +9,6 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Group.Action.Pi
-public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Algebra.Ring.Pi
 
 import Mathlib.Data.Fintype.Basic
@@ -122,10 +121,10 @@ theorem MonoidHom.functions_ext [Finite I] (N : Type*) [CommMonoid N] (g h : (�
   simp only [H]
 
 /-- This is used as the ext lemma instead of `MonoidHom.functions_ext` for reasons explained in
-note [partially-applied ext lemmas]. -/
+{library_note}`partially-applied ext lemmas`. -/
 @[to_additive (attr := ext)
       /-- This is used as the ext lemma instead of `AddMonoidHom.functions_ext` for reasons
-      explained in note [partially-applied ext lemmas]. -/]
+      explained in {library_note}`partially-applied ext lemmas`. -/]
 theorem MonoidHom.functions_ext' [Finite I] (N : Type*) [CommMonoid N] (g h : (∀ i, M i) →* N)
     (H : ∀ i, g.comp (MonoidHom.mulSingle M i) = h.comp (MonoidHom.mulSingle M i)) : g = h :=
   g.functions_ext N h fun i => DFunLike.congr_fun (H i)
@@ -161,41 +160,6 @@ theorem snd_prod : (∏ c ∈ s, f c).2 = ∏ c ∈ s, (f c).2 :=
 
 end Prod
 
-section MulEquiv
-
-/-- The canonical isomorphism between the monoid of homomorphisms from a finite product of
-commutative monoids to another commutative monoid and the product of the homomorphism monoids. -/
-@[to_additive /-- The canonical isomorphism between the additive monoid of homomorphisms from
-a finite product of additive commutative monoids to another additive commutative monoid and
-the product of the homomorphism monoids. -/]
-def Pi.monoidHomMulEquiv {ι : Type*} [Fintype ι] [DecidableEq ι] (M : ι → Type*)
-    [(i : ι) → CommMonoid (M i)] (M' : Type*) [CommMonoid M'] :
-    (((i : ι) → M i) →* M') ≃* ((i : ι) → (M i →* M')) where
-  toFun φ i := φ.comp <| MonoidHom.mulSingle M i
-  invFun φ := ∏ (i : ι), (φ i).comp (Pi.evalMonoidHom M i)
-  left_inv φ := by
-    ext
-    simp only [MonoidHom.finsetProd_apply, MonoidHom.coe_comp, Function.comp_apply,
-      evalMonoidHom_apply, MonoidHom.mulSingle_apply, ← map_prod]
-    refine congrArg _ <| funext fun _ ↦ ?_
-    rw [Fintype.prod_apply]
-    exact Fintype.prod_pi_mulSingle ..
-  right_inv φ := by
-    ext i m
-    simp only [MonoidHom.coe_comp, Function.comp_apply, MonoidHom.mulSingle_apply,
-      MonoidHom.finsetProd_apply, evalMonoidHom_apply]
-    let φ' i : M i → M' := ⇑(φ i)
-    conv =>
-      enter [1, 2, j]
-      rw [show φ j = φ' j from rfl, Pi.apply_mulSingle φ' (fun i ↦ map_one (φ i))]
-    rw [show φ' i = φ i from rfl]
-    exact Fintype.prod_pi_mulSingle' ..
-  map_mul' φ ψ := by
-    ext
-    simp
-
-end MulEquiv
-
 variable [Finite ι] [DecidableEq ι] {M : ι → Type*}
 
 @[to_additive (attr := elab_as_elim)]
@@ -224,7 +188,7 @@ end EqOn
 
 section FunLike
 
-variable {F α β ι : Type*} [FunLike F α β] [CommMonoid β] [CommMonoid F]
+variable {F α ι : Type*} {β : α → Type*} [DFunLike F α β] [∀ a, CommMonoid (β a)] [CommMonoid F]
   [IsOneApply F] [IsMulApply F]
 
 @[to_additive (attr := simp, grind =)]
@@ -235,7 +199,42 @@ theorem prod_apply (s : Finset ι) (f : ι → F) (x : α) : (∏ i ∈ s, f i) 
   | insert i s his h => simp [his, h]
 
 @[to_additive (attr := norm_cast)]
-theorem FunLike.coe_prod (s : Finset ι) (f : ι → F) : ↑(∏ i ∈ s, f i) = ∏ i ∈ s, (f i : α → β) := by
+theorem FunLike.coe_prod (s : Finset ι) (f : ι → F) : ⇑(∏ i ∈ s, f i) = ∏ i ∈ s, ⇑(f i) := by
   ext; simp
 
 end FunLike
+
+section MulEquiv
+
+/-- The canonical isomorphism between the monoid of homomorphisms from a finite product of
+commutative monoids to another commutative monoid and the product of the homomorphism monoids. -/
+@[to_additive /-- The canonical isomorphism between the additive monoid of homomorphisms from
+a finite product of additive commutative monoids to another additive commutative monoid and
+the product of the homomorphism monoids. -/]
+def Pi.monoidHomMulEquiv {ι : Type*} [Fintype ι] [DecidableEq ι] (M : ι → Type*)
+    [(i : ι) → CommMonoid (M i)] (M' : Type*) [CommMonoid M'] :
+    (((i : ι) → M i) →* M') ≃* ((i : ι) → (M i →* M')) where
+  toFun φ i := φ.comp <| MonoidHom.mulSingle M i
+  invFun φ := ∏ (i : ι), (φ i).comp (Pi.evalMonoidHom M i)
+  left_inv φ := by
+    ext
+    simp only [prod_apply, MonoidHom.coe_comp, Function.comp_apply, evalMonoidHom_apply,
+      MonoidHom.mulSingle_apply, ← map_prod]
+    refine congrArg _ <| funext fun _ ↦ ?_
+    rw [Fintype.prod_apply]
+    exact Fintype.prod_pi_mulSingle ..
+  right_inv φ := by
+    ext i m
+    simp only [MonoidHom.coe_comp, MonoidHom.coe_mulSingle, Function.comp_apply, prod_apply,
+      coe_evalMonoidHom, Function.eval]
+    let φ' i : M i → M' := ⇑(φ i)
+    conv =>
+      enter [1, 2, j]
+      rw [show φ j = φ' j from rfl, Pi.apply_mulSingle φ' (fun i ↦ map_one (φ i))]
+    rw [show φ' i = φ i from rfl]
+    exact Fintype.prod_pi_mulSingle' ..
+  map_mul' φ ψ := by
+    ext
+    simp
+
+end MulEquiv

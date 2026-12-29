@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.QPF.Multivariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projection functors as QPFs
 
@@ -18,7 +15,6 @@ functor `F` such that `F (α₀..αᵢ₋₁, αᵢ, αᵢ₊₁..αₙ₋₁) =
 -/
 
 @[expose] public section
-
 
 universe u v
 

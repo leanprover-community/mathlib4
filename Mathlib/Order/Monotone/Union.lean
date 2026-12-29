@@ -9,9 +9,6 @@ public import Mathlib.Order.Bounds.Basic
 
 import Mathlib.Order.Interval.Set.LinearOrder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotonicity on intervals
 
@@ -22,7 +19,6 @@ set.
 -/
 
 public section
-
 
 open Set
 

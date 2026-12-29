@@ -16,6 +16,7 @@ In `CategoryTheory.Limits.IsLimit` we defined `IsLimit c`,
 the data showing that a cone `c` is a limit cone.
 
 The two main structures defined in this file are:
+
 * `LimitCone F`, which consists of a choice of cone for `F` and the fact it is a limit cone, and
 * `HasLimit F`, asserting the mere existence of some limit cone for `F`.
 
@@ -26,6 +27,7 @@ as otherwise we would have non-defeq problems from incompatible instances).
 While `HasLimit` only asserts the existence of a limit cone,
 we happily use the axiom of choice in mathlib,
 so there are convenience functions all depending on `HasLimit F`:
+
 * `limit F : C`, producing some limit object (of course all such are isomorphic)
 * `limit.π F j : limit F ⟶ F.obj j`, the morphisms out of the limit,
 * `limit.lift F c : c.pt ⟶ limit F`, the universal morphism from any other `c : Cone F`, etc.
@@ -46,11 +48,11 @@ At this point, however, this is far from uniformly achieved in mathlib ---
 often statements are only written in terms of `HasLimit`.
 
 ## References
+
 * [Stacks: Limits and colimits](https://stacks.math.columbia.edu/tag/002D)
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -227,14 +229,16 @@ theorem limit.lift_π {F : J ⥤ C} [HasLimit F] (c : Cone F) (j : J) :
     limit.lift F c ≫ limit.π F j = c.π.app j :=
   IsLimit.fac _ c j
 
-/-- Functoriality of limits.
+/--
+Functoriality of limits.
 
 Usually this morphism should be accessed through `lim.map`,
 but may be needed separately when you have specified limits for the source and target functors,
 but not necessarily for all functors of shape `J`.
 -/
 @[to_dual
-/-- Functoriality of colimits.
+/--
+Functoriality of colimits.
 
 Usually this morphism should be accessed through `colim.map`,
 but may be needed separately when you have specified colimits for the source and target functors,
@@ -412,7 +416,6 @@ def HasLimit.isoOfEquivalence {F : J ⥤ C} [HasLimit F] {G : K ⥤ C} [HasLimit
     (w : e.functor ⋙ G ≅ F) : limit F ≅ limit G :=
   IsLimit.conePointsIsoOfEquivalence (limit.isLimit F) (limit.isLimit G) e w
 
-set_option backward.defeqAttrib.useBackward true in
 @[to_dual (attr := reassoc (attr := simp)) ι_isoOfEquivalence_inv]
 theorem HasLimit.isoOfEquivalence_hom_π {F : J ⥤ C} [HasLimit F] {G : K ⥤ C} [HasLimit G]
     (e : J ≌ K) (w : e.functor ⋙ G ≅ F) (k : K) :
@@ -421,7 +424,6 @@ theorem HasLimit.isoOfEquivalence_hom_π {F : J ⥤ C} [HasLimit F] {G : K ⥤ C
   simp only [HasLimit.isoOfEquivalence, IsLimit.conePointsIsoOfEquivalence_hom]
   simp
 
-set_option backward.defeqAttrib.useBackward true in
 @[to_dual (attr := reassoc (attr := simp)) ι_isoOfEquivalence_hom]
 theorem HasLimit.isoOfEquivalence_inv_π {F : J ⥤ C} [HasLimit F] {G : K ⥤ C} [HasLimit G]
     (e : J ≌ K) (w : e.functor ⋙ G ≅ F) (j : J) :
@@ -459,7 +461,6 @@ variable (D : L ⥤ K)
 @[to_dual (attr := simp)]
 theorem limit.pre_pre [h : HasLimit (D ⋙ E ⋙ F)] : haveI : HasLimit ((D ⋙ E) ⋙ F) := h
     limit.pre F E ≫ limit.pre (E ⋙ F) D = limit.pre F (D ⋙ E) := by
-  have : HasLimit ((D ⋙ E) ⋙ F) := h
   ext j; erw [assoc, limit.pre_π, limit.pre_π, limit.pre_π]; rfl
 
 variable {E F}
@@ -503,7 +504,6 @@ theorem limit.post_post {E : Type u''} [Category.{v''} E] (H : D ⥤ E) [h : Has
     -- H G (limit F) ⟶ limit (F ⋙ (G ⋙ H))
     haveI : HasLimit (F ⋙ G ⋙ H) := h
     H.map (limit.post F G) ≫ limit.post (F ⋙ G) H = limit.post F (G ⋙ H) := by
-  have : HasLimit (F ⋙ G ⋙ H) := h
   ext; erw [assoc, limit.post_π, ← H.map_comp, limit.post_π, limit.post_π]; rfl
 
 end Post
@@ -516,7 +516,6 @@ theorem limit.pre_post {D : Type u'} [Category.{v'} D] (E : K ⥤ J) (F : J ⥤ 
     -- G (limit F) ⟶ limit F ⋙ G ⟶ limit (E ⋙ (F ⋙ G)) or
     haveI : HasLimit (E ⋙ F ⋙ G) := h
     G.map (limit.pre F E) ≫ limit.post (E ⋙ F) G = limit.post F G ≫ limit.pre (F ⋙ G) E := by
-  have : HasLimit (E ⋙ F ⋙ G) := h
   ext; erw [assoc, limit.post_π, ← G.map_comp, limit.pre_π, assoc, limit.pre_π, limit.post_π]
 
 @[to_dual]
@@ -592,8 +591,6 @@ theorem limit.map_post {D : Type u'} [Category.{v'} D] [HasLimitsOfShape J D] (H
   ext
   simp only [whiskerRight_app, limMap_π, assoc, limit.post_π_assoc, limit.post_π, ← H.map_comp]
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The isomorphism between
 morphisms from `W` to the cone point of the limit cone for `F`
 and cones over `F` with cone point `W`
@@ -640,12 +637,11 @@ adjunction `adj : Functor.const _ ⊣ (L : (J ⥤ C) ⥤ C)`, we directly constr
 a limit cone for any `F : J ⥤ C`. -/
 
 /-- The limit cone obtained from a right adjoint of the constant functor. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def coneOfAdj (F : J ⥤ C) : Cone F where
   pt := L.obj F
   π := adj.counit.app F
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The cones defined by `coneOfAdj` are limit cones. -/
 @[simps]
 def isLimitConeOfAdj (F : J ⥤ C) :
@@ -676,7 +672,6 @@ lemma HasLimitsOfShape.of_small
     [HasLimitsOfSize.{v₁, u₁} C] (J : Type u₂) [Category.{v₂} J]
     [Small.{u₁} J] [LocallySmall.{v₁} J] :
     HasLimitsOfShape J C := by
-  have := HasLimitsOfSize.has_limits_of_shape (C := C) (ShrinkHoms (Shrink.{u₁} J))
   exact hasLimitsOfShape_of_equivalence
     ((ShrinkHoms.equivalence _).symm.trans (Shrink.equivalence _).symm)
 
@@ -751,18 +746,10 @@ alias HasColimit.isoOfNatIso_ι_inv := HasColimit.ι_isoOfNatIso_inv
 @[deprecated (since := "2026-08-17")]
 alias HasColimit.isoOfNatIso_ι_inv_assoc := HasColimit.ι_isoOfNatIso_inv_assoc
 
-@[deprecated (since := "2026-05-25")]
-alias HasColimit.isoOfEquivalence_hom_π := HasColimit.ι_isoOfEquivalence_hom
-
-@[deprecated (since := "2026-05-25")]
-alias HasColimit.isoOfEquivalence_inv_π := HasColimit.ι_isoOfEquivalence_inv
-
 section ColimFunctor
 
 variable [HasColimitsOfShape J C]
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The isomorphism between
 morphisms from the cone point of the colimit cocone for `F` to `W`
 and cocones over `F` with cone point `W`

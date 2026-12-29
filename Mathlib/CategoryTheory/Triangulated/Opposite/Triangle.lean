@@ -21,7 +21,8 @@ between `(Triangle C)ᵒᵖ` and `Triangle Cᵒᵖ`, called
 (without introducing signs).
 
 ## References
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
@@ -40,7 +41,7 @@ namespace TriangleOpEquivalence
 noncomputable def functor : (Triangle C)ᵒᵖ ⥤ Triangle Cᵒᵖ where
   obj T := Triangle.mk T.unop.mor₂.op T.unop.mor₁.op
       ((opShiftFunctorEquivalence C 1).counitIso.inv.app (Opposite.op T.unop.obj₁) ≫
-        T.unop.mor₃.op⟦(1 : ℤ)⟧')
+        T.unop.mor₃.op⟦1⟧')
   map {T₁ T₂} φ :=
     { hom₁ := φ.unop.hom₃.op
       hom₂ := φ.unop.hom₂.op
@@ -58,7 +59,7 @@ noncomputable def functor : (Triangle C)ᵒᵖ ⥤ Triangle Cᵒᵖ where
 @[simps, implicit_reducible]
 noncomputable def inverse : Triangle Cᵒᵖ ⥤ (Triangle C)ᵒᵖ where
   obj T := Opposite.op (Triangle.mk T.mor₂.unop T.mor₁.unop
-      (((opShiftFunctorEquivalence C 1).unitIso.inv.app T.obj₁).unop ≫ T.mor₃.unop⟦(1 : ℤ)⟧'))
+      (((opShiftFunctorEquivalence C 1).unitIso.inv.app T.obj₁).unop ≫ T.mor₃.unop⟦1⟧'))
   map {T₁ T₂} φ := Quiver.Hom.op
     { hom₁ := φ.hom₃.unop
       hom₂ := φ.hom₂.unop
@@ -94,7 +95,7 @@ noncomputable def counitIso : inverse C ⋙ functor C ≅ 𝟭 _ :=
         ← opShiftFunctorEquivalence_counitIso_inv_naturality_assoc,
         opShiftFunctorEquivalence_counitIso_inv_app_shift, ← Functor.map_comp,
         Iso.hom_inv_id_app, Functor.map_id]
-      simp only [Functor.id_obj, comp_id])
+      simp)
     (by cat_disch)
 
 end TriangleOpEquivalence

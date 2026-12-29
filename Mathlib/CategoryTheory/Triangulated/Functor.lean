@@ -39,7 +39,7 @@ which commutes with shift by `ℤ`. -/
 @[simps, implicit_reducible]
 def mapTriangle : Triangle C ⥤ Triangle D where
   obj T := Triangle.mk (F.map T.mor₁) (F.map T.mor₂)
-    (F.map T.mor₃ ≫ (F.commShiftIso (1 : ℤ)).hom.app T.obj₁)
+    (F.map T.mor₃ ≫ (F.commShiftIso 1).hom.app T.obj₁)
   map f :=
     { hom₁ := F.map f.hom₁
       hom₂ := F.map f.hom₂
@@ -64,13 +64,12 @@ instance [Full F] [Faithful F] : Full F.mapTriangle where
       hom₂ := F.preimage f.hom₂
       hom₃ := F.preimage f.hom₃
       comm₁ := F.map_injective
-        (by simpa only [mapTriangle_obj, map_comp, map_preimage] using! f.comm₁)
+        (by simpa using f.comm₁)
       comm₂ := F.map_injective
-        (by simpa only [mapTriangle_obj, map_comp, map_preimage] using! f.comm₂)
+        (by simpa using f.comm₂)
       comm₃ := F.map_injective (by
-        rw [← cancel_mono ((F.commShiftIso (1 : ℤ)).hom.app Y.obj₁)]
-        simpa only [mapTriangle_obj, map_comp, assoc, commShiftIso_hom_naturality,
-          map_preimage, Triangle.mk_mor₃] using! f.comm₃) }, by cat_disch⟩
+        rw [← cancel_mono ((F.commShiftIso 1).hom.app Y.obj₁)]
+        simpa using f.comm₃) }, by cat_disch⟩
 
 section Additive
 
@@ -115,7 +114,7 @@ def mapTriangleRotateIso :
       Pretriangulated.rotate C ⋙ F.mapTriangle :=
   NatIso.ofComponents
     (fun T => Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _)
-      ((F.commShiftIso (1 : ℤ)).symm.app _)
+      ((F.commShiftIso 1).symm.app _)
       (by simp) (by simp) (by simp)) (by cat_disch)
 
 /-- `F.mapTriangle` commutes with the inverse of the rotation of triangles. -/
@@ -124,9 +123,8 @@ noncomputable def mapTriangleInvRotateIso :
     F.mapTriangle ⋙ Pretriangulated.invRotate D ≅
       Pretriangulated.invRotate C ⋙ F.mapTriangle :=
   NatIso.ofComponents
-    (fun T => Triangle.isoMk _ _ ((F.commShiftIso (-1 : ℤ)).symm.app _) (Iso.refl _) (Iso.refl _)
+    (fun T => Triangle.isoMk _ _ ((F.commShiftIso (-1)).symm.app _) (Iso.refl _) (Iso.refl _)
       (by simp) (by simp) (by simp)) (by cat_disch)
-
 
 variable (C) in
 /-- The canonical isomorphism `(𝟭 C).mapTriangle ≅ 𝟭 (Triangle C)`. -/
@@ -148,7 +146,7 @@ def mapTriangleIso {F₁ F₂ : C ⥤ D} (e : F₁ ≅ F₂) [F₁.CommShift ℤ
   NatIso.ofComponents (fun T =>
     Triangle.isoMk _ _ (e.app _) (e.app _) (e.app _) (by simp) (by simp) (by
       dsimp
-      simp only [assoc, NatTrans.shift_app_comm e.hom (1 : ℤ) T.obj₁,
+      simp only [assoc, NatTrans.shift_app_comm e.hom 1 T.obj₁,
         NatTrans.naturality_assoc])) (by cat_disch)
 
 end Additive
@@ -242,7 +240,6 @@ lemma isTriangulated_iff_of_iso {F₁ F₂ : C ⥤ D} (e : F₁ ≅ F₂) [F₁.
   · intro
     exact isTriangulated_of_iso e
   · intro
-    have : NatTrans.CommShift e.symm.hom ℤ := inferInstanceAs (NatTrans.CommShift e.inv ℤ)
     exact isTriangulated_of_iso e.symm
 
 lemma isTriangulated_iff_comp_right {F : C ⥤ D} {G : D ⥤ E} {H : C ⥤ E} (e : F ⋙ G ≅ H)
@@ -282,6 +279,27 @@ lemma isTriangulated_of_precomp_iso {H : C ⥤ E} (e : F ⋙ G ≅ H) [H.CommShi
 
 end Functor
 
+namespace NatTrans
+
+variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
+  [HasShift C ℤ] [HasShift D ℤ] [HasShift E ℤ]
+  {F₁ F₂ : C ⥤ D} [F₁.CommShift ℤ] [F₂.CommShift ℤ] (τ : F₁ ⟶ F₂)
+  [τ.CommShift ℤ]
+
+/-- If `τ : F₁ ⟶ F₂` is a natural transformation between functors which
+commute with shifts (and `τ` is compatible to these), then this is the
+induced natural transformation `F₁.mapTriangle ⟶ F₂.mapTriangle` between
+the corresponding functors on categories of triangles. -/
+@[simps]
+def mapTriangle : F₁.mapTriangle ⟶ F₂.mapTriangle where
+  app X :=
+    { hom₁ := τ.app _
+      hom₂ := τ.app _
+      hom₃ := τ.app _
+      comm₃ := by simp [NatTrans.shift_app] }
+
+end NatTrans
+
 variable {C D : Type*} [Category* C] [Category* D] [HasShift C ℤ] [HasShift D ℤ]
   [HasZeroObject C] [HasZeroObject D] [Preadditive C] [Preadditive D]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [∀ (n : ℤ), (shiftFunctor D n).Additive]
@@ -293,9 +311,9 @@ namespace Octahedron
 
 variable {X₁ X₂ X₃ Z₁₂ Z₂₃ Z₁₃ : C}
   {u₁₂ : X₁ ⟶ X₂} {u₂₃ : X₂ ⟶ X₃} {u₁₃ : X₁ ⟶ X₃} {comm : u₁₂ ≫ u₂₃ = u₁₃}
-  {v₁₂ : X₂ ⟶ Z₁₂} {w₁₂ : Z₁₂ ⟶ X₁⟦(1 : ℤ)⟧} {h₁₂ : Triangle.mk u₁₂ v₁₂ w₁₂ ∈ distTriang C}
-  {v₂₃ : X₃ ⟶ Z₂₃} {w₂₃ : Z₂₃ ⟶ X₂⟦(1 : ℤ)⟧} {h₂₃ : Triangle.mk u₂₃ v₂₃ w₂₃ ∈ distTriang C}
-  {v₁₃ : X₃ ⟶ Z₁₃} {w₁₃ : Z₁₃ ⟶ X₁⟦(1 : ℤ)⟧} {h₁₃ : Triangle.mk u₁₃ v₁₃ w₁₃ ∈ distTriang C}
+  {v₁₂ : X₂ ⟶ Z₁₂} {w₁₂ : Z₁₂ ⟶ X₁⟦1⟧} {h₁₂ : Triangle.mk u₁₂ v₁₂ w₁₂ ∈ distTriang C}
+  {v₂₃ : X₃ ⟶ Z₂₃} {w₂₃ : Z₂₃ ⟶ X₂⟦1⟧} {h₂₃ : Triangle.mk u₂₃ v₂₃ w₂₃ ∈ distTriang C}
+  {v₁₃ : X₃ ⟶ Z₁₃} {w₁₃ : Z₁₃ ⟶ X₁⟦1⟧} {h₁₃ : Triangle.mk u₁₃ v₁₃ w₁₃ ∈ distTriang C}
   (h : Octahedron comm h₁₂ h₂₃ h₁₃)
   (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
 
@@ -352,10 +370,13 @@ lemma IsTriangulated.of_fully_faithful_triangulated_functor
         m₃ := F.preimage H.m₃
         comm₁ := F.map_injective (by simpa using H.comm₁)
         comm₂ := F.map_injective (by
-          simpa [← cancel_mono ((F.commShiftIso (1 : ℤ)).hom.app X₁)] using H.comm₂)
+          simpa [← cancel_mono ((F.commShiftIso 1).hom.app X₁)] using H.comm₂)
         comm₃ := F.map_injective (by simpa using H.comm₃)
         comm₄ := F.map_injective (by
-          simpa [← cancel_mono ((F.commShiftIso (1 : ℤ)).hom.app X₂)] using H.comm₄)
-        mem := by simpa [← F.map_distinguished_iff] using H.mem }⟩
+          simpa [← cancel_mono ((F.commShiftIso 1).hom.app X₂)] using H.comm₄)
+        mem := by
+          rw [← F.map_distinguished_iff]
+          exact isomorphic_distinguished _ H.mem _
+            (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)) }⟩
 
 end CategoryTheory

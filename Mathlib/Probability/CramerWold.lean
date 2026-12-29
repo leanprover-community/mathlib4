@@ -25,6 +25,8 @@ open MeasureTheory Filter RealInnerProductSpace
 
 public section
 
+namespace MeasureTheory
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
 
@@ -32,7 +34,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbability
   {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {P' : Measure Ω'} [IsProbabilityMeasure P']
   {X' : Ω' → E} {X : ℕ → Ω → E}
 
-/-- The **Cramér-Wold theorem**: convergence in distribution of a sequence of random variables
+/-- The *Cramér-Wold theorem*: convergence in distribution of a sequence of random variables
 taking values in a finite-dimensional real inner product space is equivalent to convergence in
 distribution of all its scalar projections. -/
 theorem tendstoInDistribution_iff_tendstoInDistribution_inner
@@ -47,5 +49,14 @@ theorem tendstoInDistribution_iff_tendstoInDistribution_inner
     rw [charFun_map_eq_charFun_map_inner_one (hX n)]
 
 alias ⟨_, TendstoInDistribution.of_inner⟩ := tendstoInDistribution_iff_tendstoInDistribution_inner
+
+end MeasureTheory
+
+@[deprecated (since := "2026-11-27")]
+alias tendstoInDistribution_iff_tendstoInDistribution_inner :=
+  MeasureTheory.tendstoInDistribution_iff_tendstoInDistribution_inner
+
+@[deprecated (since := "2026-11-27")]
+alias TendstoInDistribution.of_inner := MeasureTheory.TendstoInDistribution.of_inner
 
 end
