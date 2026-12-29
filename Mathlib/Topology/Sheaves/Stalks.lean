@@ -95,7 +95,7 @@ def germ (F : X.Presheaf C) (U : Opens X) (x : X) (hx : x ∈ U) : F.obj (op U) 
 
 /-- The germ of a global section of a presheaf at a point. -/
 def Γgerm (F : X.Presheaf C) (x : X) : F.obj (op ⊤) ⟶ stalk F x :=
-  F.germ ⊤ x (Opens.mem_top x)
+  F.germ ⊤ x True.intro
 
 @[reassoc]
 theorem germ_res (F : X.Presheaf C) {U V : Opens X} (i : U ⟶ V) (x : X) (hx : x ∈ U) :
@@ -434,7 +434,7 @@ theorem exists_le_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F
     {V : Opens X} (hV : x ∈ V) :
     ∃ U ≤ V, ∃ (m : x ∈ U) (s : ToType (F.obj (op U))), F.germ _ x m s = t := by
   rcases F.exists_germ_eq t with ⟨U, hxU, s, rfl⟩
-  refine ⟨U ⊓ V, inf_le_right, by simp [*], s |_ (U ⊓ V), ?_⟩
+  refine ⟨U ⊓ V, inf_le_right, by simp [*], F.map (homOfLE inf_le_left).op s, ?_⟩
   exact germ_res_apply ..
 
 /-- If two sections have the same germ at `x`,
@@ -442,7 +442,7 @@ then their restrictions to some open neighborhood `W` of `x` are equal. -/
 theorem germ_eq (F : X.Presheaf C) {U V : Opens X} (x : X) (mU : x ∈ U) (mV : x ∈ V)
     (s : ToType (F.obj (op U))) (t : ToType (F.obj (op V)))
     (h : F.germ U x mU s = F.germ V x mV t) :
-    ∃ (W : Opens X) (_m : x ∈ W) (iU : W ⟶ U) (iV : W ⟶ V), s |_ₕ iU = t |_ₕ iV := by
+    ∃ (W : Opens X) (_m : x ∈ W) (iU : W ⟶ U) (iV : W ⟶ V), F.map iU.op s = F.map iV.op t := by
   obtain ⟨W, iU, iV, e⟩ := (colimit.isColimit ((OpenNhds.inclusion x).op ⋙ F)).eq_iff.mp h
   exact ⟨(unop W).val, (unop W).property, iU.unop, iV.unop, e⟩
 
