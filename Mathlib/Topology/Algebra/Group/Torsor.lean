@@ -16,6 +16,9 @@ import Mathlib.Topology.Algebra.Group.Pointwise
 
 This file defines topological torsors of additive and multiplicative groups, that is, torsors where
 `+ᵥ` and `-ᵥ` resp. `•` and `/ₛ` are continuous.
+
+We also prove `IsPreconnected.eqOn_of_locally_unique_smul`,
+a uniqueness theorem for torsor-valued functions on a preconnected set.
 -/
 
 @[expose] public section
@@ -172,3 +175,48 @@ instance : IsTopologicalTorsor ((i : ι) → P i) where
   continuous_sdiv := continuous_pi <| by simp only [Pi.sdiv_apply]; fun_prop
 
 end Pi
+
+section LocallyUnique
+
+open Filter Set
+
+/-- Consider a property `p f x` of functions `f : X → P` at points `x : X`,
+where `P` is a torsor over a group `G`. Suppose that
+
+- if `p f x` holds, then `p (c • f) x` holds for all `c : G`;
+- if two functions satisfy `p` near `x` and are equal at `x`, then they are equal near `x`.
+
+If two functions satisfy `p` on a preconnected open set and are equal at one point of this set,
+then they are equal on the whole set. -/
+@[to_additive
+/-- Consider a property `p f x` of functions `f : X → P` at points `x : X`,
+where `P` is an additive torsor over an additive group `G`. Suppose that
+
+- if `p f x` holds, then `p (c +ᵥ f) x` holds for all `c : G`;
+- if two functions satisfy `p` near `x` and are equal at `x`, then they are equal near `x`.
+
+If two functions satisfy `p` on a preconnected open set and are equal at one point of this set,
+then they are equal on the whole set. -/]
+theorem IsPreconnected.eqOn_of_locally_unique_smul {X G P : Type*}
+    [TopologicalSpace X] [Group G] [Torsor G P]
+    {p : (X → P) → X → Prop} {U : Set X} (hU : IsPreconnected U) (hUo : IsOpen U)
+    (hsmul : ∀ ⦃f : X → P⦄ ⦃x⦄ (c : G), p f x → p (c • f) x)
+    (hunique : ∀ ⦃f g : X → P⦄ ⦃x⦄, (∀ᶠ y in 𝓝 x, p f y) → (∀ᶠ y in 𝓝 x, p g y) →
+      f x = g x → f =ᶠ[𝓝 x] g)
+    {f g : X → P} (hf : ∀ x ∈ U, p f x) (hg : ∀ x ∈ U, p g x) {x : X} (hx : x ∈ U)
+    (hfg : f x = g x) : EqOn f g U := by
+  let _ : TopologicalSpace G := ⊥
+  have _ : DiscreteTopology G := ⟨rfl⟩
+  have hcont : ContinuousOn (fun y ↦ f y /ₛ g y) U := by
+    intro z hz
+    have hUz := hUo.mem_nhds hz
+    have key : f =ᶠ[𝓝 z] ((f z /ₛ g z) • g) :=
+      hunique (mem_of_superset hUz hf) (mem_of_superset hUz fun y hy ↦ hsmul _ (hg y hy)) (by simp)
+    refine ContinuousAt.continuousWithinAt ?_
+    refine (continuousAt_const (y := f z /ₛ g z)).congr ?_
+    filter_upwards [key] with y hy
+    rw [hy, Pi.smul_apply, smul_sdiv]
+  intro y hy
+  rw [← sdiv_eq_one_iff_eq (G := G), hU.constant hcont hy hx, hfg, sdiv_self]
+
+end LocallyUnique

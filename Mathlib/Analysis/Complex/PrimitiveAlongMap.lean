@@ -31,7 +31,8 @@ In this case, the conclusions hold away from `g ⁻¹' t`.
 
 ## Implementation details
 
-The topological part of the proof is in `exists_forall_exists_eventuallyEq_nhdsWithin_comp`.
+The topological part of the proof is in
+`exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_vadd`.
 Here we only verify its assumptions:
 a primitive is locally unique up to a constant,
 and Poincaré lemma for balls implies that `ω` has a primitive near each point of `U`.
@@ -79,7 +80,8 @@ public theorem exists_forall_eventuallyEq_nhdsWithin_comp_of_hasFDerivAt {t : Se
     (hg : Continuous g) (hgU : ∀ x, g x ∈ U) :
     ∃ G : X → F, ∀ a, ∃ f : E → F,
       (∀ᶠ y in 𝓝[tᶜ] (g a), HasFDerivAt f (ω y) y) ∧ G =ᶠ[𝓝[g ⁻¹' tᶜ] a] f ∘ g := by
-  refine exists_forall_exists_eventuallyEq_nhdsWithin_comp (p := fun f x ↦ HasFDerivAt f (ω x) x)
+  refine exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_vadd
+    (p := fun f x ↦ HasFDerivAt f (ω x) x)
     (fun _ _ _ hfg hf ↦ hfg.hasFDerivAt_iff.mp hf) (fun _ _ c hf ↦ hf.const_add c)
     (fun _ _ _ ↦ .of_eventually_hasFDerivAt) hUo hUt (fun x hx V hV ↦ ?_) hω hg hgU
   rcases Metric.mem_nhds_iff.mp hV with ⟨ε, hε₀, hε⟩
