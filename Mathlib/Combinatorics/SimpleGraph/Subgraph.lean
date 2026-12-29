@@ -307,7 +307,6 @@ theorem mem_incidenceSet {G' : Subgraph G} {v : V} {e : Sym2 V} :
     e ∈ G'.incidenceSet v ↔ e ∈ G'.edgeSet ∧ v ∈ e :=
   .rfl
 
-@[simp]
 theorem mk_mem_incidenceSet {G' : Subgraph G} {u v w : V} :
     s(u, v) ∈ G'.incidenceSet w ↔ G'.Adj u v ∧ (w = u ∨ w = v) := by
   simp
