@@ -287,24 +287,18 @@ def congr (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra 
   .ofAlgHom (map e) (map e.symm) (by simp) (by simp)
 
 @[simp]
-theorem congr_toAlgHom (e : M ≃ₗ[R] N) :
-    (congr e).toAlgHom = map (e : M →ₗ[R] N) := rfl
+theorem congr_toAlgHom (e : M ≃ₗ[R] N) : (congr e).toAlgHom = map (e : M →ₗ[R] N) := rfl
 
-theorem congr_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) :
-    congr e x = map e x := rfl
+theorem congr_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) : congr e x = map e x := rfl
 
 @[simp]
-theorem congr_ι (e : M ≃ₗ[R] N) (m : M) :
-    congr e (ι R M m) = ι R N (e m) := map_ι _ m
+theorem congr_ι (e : M ≃ₗ[R] N) (m : M) : congr e (ι R M m) = ι R N (e m) := map_ι _ m
 
 @[simp]
-theorem congr_symm (e : M ≃ₗ[R] N) :
-    (congr e).symm = congr e.symm := rfl
+theorem congr_symm (e : M ≃ₗ[R] N) : (congr e).symm = congr e.symm := rfl
 
 @[simp]
-theorem congr_refl :
-    congr (.refl R M) = .refl (A₁ := SymmetricAlgebra R M) :=
-  AlgEquiv.coe_toAlgHom_injective map_id
+theorem congr_refl : congr (.refl R M) = .refl := AlgEquiv.coe_toAlgHom_injective map_id
 
 @[simp]
 theorem congr_trans (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
