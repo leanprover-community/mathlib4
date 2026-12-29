@@ -257,10 +257,9 @@ private lemma PartialMap.exists_partialIso_of_comp_equiv_id_aux
     rintro _ ⟨a, rfl⟩
     rw [← Hom.coe_opensRange, opensRange_homOfLE]
     refine ⟨?_, (X.homOfLE hA ≫ k) a, ?_, rfl⟩
-    · rw [← Scheme.Hom.comp_apply, Category.assoc, hk₁, homOfLE_homOfLE_assoc]
-      refine (f.domain.ι.apply_mem_image_iff (U := f.hom ⁻¹ᵁ W')).mp ?_
-      change (X.homOfLE (hA.trans hWf) ≫ f.domain.ι) a ∈ _
-      rw [homOfLE_ι]
+    · rw [← Scheme.Hom.comp_apply, Category.assoc, hk₁, homOfLE_homOfLE_assoc,
+        Scheme.Hom.comp_apply, SetLike.mem_coe, ← Scheme.Hom.mem_preimage,
+        ← f.domain.ι.apply_mem_image_iff, ← Scheme.Hom.comp_apply, homOfLE_ι]
       exact a.property.2
     · rw [TopologicalSpace.Opens.map_coe, Set.mem_preimage, ← Scheme.Hom.comp_apply,
         Category.assoc, hk₂]
