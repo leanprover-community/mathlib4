@@ -24,6 +24,10 @@ positive leading coefficient.
   polynomial multiplied by the leading coefficient of the former.
 * `minpoly.primitive_eq_minpoly`: if `x` is integral over `R`, the primitive minimal polynomial
   agrees with `minpoly R x`.
+* `minpoly.primitive_eq_primitive`: the primitive minimal polynomial is independent of the choice
+  of fraction field.
+* `minpoly.primitive_monic_iff`: the primitive minimal polynomial is monic exactly when `x` is
+  integral over `R`.
 -/
 
 @[expose] public section
@@ -119,6 +123,13 @@ theorem primitive_dvd_iff {p : R[X]} : primitive R F x ∣ p ↔ Polynomial.aeva
         Polynomial.map_eq_zero_iff (IsFractionRing.injective R F)] at hd
       simp [hd]
 
+/-- The primitive minimal polynomial is independent of the choice of fraction field. -/
+theorem primitive_eq_primitive (E : Type*) [Field E] [Algebra R E] [IsFractionRing R E]
+    [Algebra E K] [IsScalarTower R E K] : primitive R F x = primitive R E x := by
+  exact dvd_antisymm_of_normalize_eq (normalize_primitive R F) (normalize_primitive R E)
+    ((primitive_dvd_iff R F).mpr (aeval_primitive R E))
+    ((primitive_dvd_iff R E).mpr (aeval_primitive R F))
+
 /-- For an element integral over `R`, the primitive minimal polynomial agrees with the monic
 minimal polynomial over `R`. -/
 theorem primitive_eq_minpoly (hx : IsIntegral R x) : primitive R F x = minpoly R x := by
@@ -130,5 +141,11 @@ theorem primitive_eq_minpoly (hx : IsIntegral R x) : primitive R F x = minpoly R
   refine minpoly.unique' R x hm (aeval_primitive R F) fun q hq ↦ ?_
   exact or_iff_not_imp_left.mpr fun hq0 h ↦
     hq.not_ge (degree_le_of_dvd ((primitive_dvd_iff R F).mpr h) hq0)
+
+/-- The primitive minimal polynomial of `x` is monic if and only if `x` is integral over `R`. -/
+theorem primitive_monic_iff : (primitive R F x).Monic ↔ IsIntegral R x := by
+  refine ⟨fun hm ↦ ⟨primitive R F x, hm, aeval_primitive R F⟩, fun hx ↦ ?_⟩
+  rw [primitive_eq_minpoly R F hx]
+  exact minpoly.monic hx
 
 end minpoly
