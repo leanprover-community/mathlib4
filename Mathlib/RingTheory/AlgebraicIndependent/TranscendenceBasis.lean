@@ -427,7 +427,7 @@ theorem cardinalMk_eq_trdeg {ι : Type w} {x : ι → A} (hx : IsTranscendenceBa
   rw [← lift_id #ι, lift_cardinalMk_eq_trdeg hx, lift_id]
 
 /-- Any two transcendence bases of a domain `A` have the same cardinality.
-May fail if `A` is not a domain; see https://mathoverflow.net/a/144580. -/
+May fail if `A` is not a domain; see {url}`https://mathoverflow.net/a/144580`. -/
 @[stacks 030F]
 theorem lift_cardinalMk_eq (hx : IsTranscendenceBasis R x) (hy : IsTranscendenceBasis R y) :
     lift.{u'} #ι = lift.{u} #ι' := by
