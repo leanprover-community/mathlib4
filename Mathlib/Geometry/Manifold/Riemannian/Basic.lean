@@ -276,7 +276,8 @@ alias eventually_enorm_mfderiv_extChartAt_lt := eventually_eNorm_mfderiv_extChar
 
 set_option backward.isDefEq.respectTransparency false in
 lemma eventually_norm_mfderivWithin_symm_extChartAt_comp_lt (x : M) :
-    ∃ C > 0, ∀ᶠ y in 𝓝 x, ‖mfderiv[range I] (extChartAt I x).symm (extChartAt I x y)‖ < C := by
+    ∃ C > 0, ∀ᶠ y in 𝓝 x,
+    ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm (extChartAt I x y)‖ < C := by
   rcases eventually_norm_symmL_trivializationAt_lt E (fun (x : M) ↦ TangentSpace% x) x
     with ⟨C, C_pos, hC⟩
   refine ⟨C, C_pos, ?_⟩
@@ -289,23 +290,20 @@ lemma eventually_norm_mfderivWithin_symm_extChartAt_comp_lt (x : M) :
 
 set_option backward.isDefEq.respectTransparency false in
 lemma eventually_norm_mfderivWithin_symm_extChartAt_lt (x : M) :
-    ∃ C > 0, ∀ᶠ y in 𝓝[range I] (extChartAt I x x),
-    ‖mfderiv[range I] (extChartAt I x).symm y‖ < C := by
+    ∃ C > 0, ∀ᶠ y in 𝓝[(extChartAt I x).target] (extChartAt I x x),
+    ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ < C := by
   rcases eventually_norm_mfderivWithin_symm_extChartAt_comp_lt I x with ⟨C, C_pos, hC⟩
   refine ⟨C, C_pos, ?_⟩
-  have : 𝓝 x = 𝓝 ((extChartAt I x).symm (extChartAt I x x)) := by simp
-  rw [this] at hC
-  have : ContinuousAt (extChartAt I x).symm (extChartAt I x x) := continuousAt_extChartAt_symm _
-  filter_upwards [nhdsWithin_le_nhds (this.preimage_mem_nhds hC),
-    extChartAt_target_mem_nhdsWithin x] with y hy h'y
+  filter_upwards [extChartAt_preimage_mem_nhdsWithin_target hC,
+    self_mem_nhdsWithin] with y hy h'y
   have : y = (extChartAt I x) ((extChartAt I x).symm y) := by simp [-extChartAt, h'y]
   simp only [preimage_ofPred_eq, mem_ofPred_eq] at hy
   convert hy
 
 set_option backward.isDefEq.respectTransparency false in
 lemma eventually_eNorm_mfderivWithin_symm_extChartAt_lt (x : M) :
-    ∃ C > (0 : ℝ≥0), ∀ᶠ y in 𝓝[range I] (extChartAt I x x),
-    ‖mfderiv[range I] (extChartAt I x).symm y‖ₑ < C := by
+    ∃ C > (0 : ℝ≥0), ∀ᶠ y in 𝓝[(extChartAt I x).target] (extChartAt I x x),
+    ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ₑ < C := by
   rcases eventually_norm_mfderivWithin_symm_extChartAt_lt I x with ⟨C, C_pos, hC⟩
   lift C to ℝ≥0 using C_pos.le
   simp only [gt_iff_lt, NNReal.coe_pos] at C_pos
@@ -334,12 +332,13 @@ lemma eventually_riemannianEDist_le_edist_extChartAt (x : M) :
   -- consider a small convex set around `extChartAt x x` where everything is controlled.
   obtain ⟨r, r_pos, hr⟩ : ∃ r > 0,
       ball (extChartAt I x x) r ∩ range I ⊆ (extChartAt I x).target ∩
-        {y | ‖mfderiv[range I] (extChartAt I x).symm y‖ₑ < C} :=
-    mem_nhdsWithin_iff.1 (inter_mem (extChartAt_target_mem_nhdsWithin x) hC)
+        {y | ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ₑ < C} :=
+    mem_nhdsWithin_iff.1 <| inter_mem (extChartAt_target_mem_nhdsWithin x) <|
+      nhdsWithin_extChartAt_target_eq (I := I) x ▸ hC
   -- pull this set inside `M`: this is the set where we will get the estimate.
   have A : (extChartAt I x) ⁻¹' (ball (extChartAt I x x) r ∩ range I) ∈ 𝓝 x := by
     apply extChartAt_preimage_mem_nhds_of_mem_nhdsWithin (by simp)
-    rw [inter_comm]
+    rw [nhdsWithin_extChartAt_target_eq, inter_comm]
     exact inter_mem_nhdsWithin _ (ball_mem_nhds _ r_pos)
   -- consider `y` in this good set. Let `η` be the segment in the extended chart, and
   -- `γ` its composition with `(extChartAt x).symm`.
@@ -349,7 +348,7 @@ lemma eventually_riemannianEDist_le_edist_extChartAt (x : M) :
   -- by convexity, the whole segment between `extChartAt x x` and `extChartAt x y` is in the
   -- controlled set.
   have hη : Icc 0 1 ⊆ ⇑η ⁻¹' ((extChartAt I x).target ∩
-        {y | ‖mfderiv[range I] (extChartAt I x).symm y‖ₑ < C}) := by
+        {y | ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ₑ < C}) := by
     simp only [← image_subset_iff, ContinuousAffineMap.coe_lineMap_eq,
      ← segment_eq_image_lineMap, η]
     apply Subset.trans _ hr
@@ -372,15 +371,16 @@ lemma eventually_riemannianEDist_le_edist_extChartAt (x : M) :
     ← lintegral_const_mul' _ _ ENNReal.coe_ne_top]
   apply setLIntegral_mono' measurableSet_Icc (fun t ht ↦ ?_)
   have : mfderiv[Icc 0 1] γ t =
-      (mfderiv[range I] (extChartAt I x).symm (η t)) ∘L (mfderiv[Icc 0 1] η t) := by
+      (mfderiv[(extChartAt I x).target] (extChartAt I x).symm (η t)) ∘L (mfderiv[Icc 0 1] η t) := by
     apply mfderivWithin_comp
     · exact mdifferentiableWithinAt_extChartAt_symm (hη.1 ht)
     · exact η_smooth.mdifferentiableOn one_ne_zero t ht
-    · exact hη.1.trans (preimage_mono (extChartAt_target_subset_range x))
+    · exact hη.1
     · rw [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]
       exact uniqueDiffOn_Icc zero_lt_one t ht
   have : mfderiv[Icc 0 1] γ t 1 =
-      (mfderiv[range I] (extChartAt I x).symm (η t)) (mfderiv[Icc 0 1] η t 1) := congr($this 1)
+      (mfderiv[(extChartAt I x).target] (extChartAt I x).symm (η t))
+        (mfderiv[Icc 0 1] η t 1) := congr($this 1)
   rw [this]
   apply (ContinuousLinearMap.le_opENorm _ _).trans
   gcongr
@@ -439,10 +439,11 @@ lemma setOfPred_riemannianEDist_lt_subset_nhds [RegularSpace M] {x : M} {s : Set
   -- let `v` be a smaller open neighborhood, inside `u`.
   obtain ⟨v, ⟨v_mem, v_open⟩, hv⟩ : ∃ v, (v ∈ 𝓝 x ∧ IsOpen v) ∧ v ⊆ u :=
     (nhds_basis_opens' x).mem_iff.1 u_mem
-  -- let `r > 0` be small enough that, in the extended chart, the ball of radius `r` is contained
-  -- in the image of `v`.
-  obtain ⟨r, r_pos, hr⟩ : ∃ r > 0, ball (extChartAt I x x) r ⊆ (extChartAt I x).symm ⁻¹' v :=
-    Metric.mem_nhds_iff.1 (extChartAt_preimage_mem_nhds v_mem)
+  -- let `r > 0` be small enough that, in the extended chart, the part of the ball of radius `r` in
+  -- the target of the chart is contained in the image of `v`.
+  obtain ⟨r, r_pos, hr⟩ : ∃ r > 0,
+      ball (extChartAt I x x) r ∩ (extChartAt I x).target ⊆ (extChartAt I x).symm ⁻¹' v :=
+    Metric.mem_nhdsWithin_iff.1 (extChartAt_preimage_mem_nhdsWithin_target v_mem)
   lift r to ℝ≥0 using r_pos.le
   simp only [gt_iff_lt, NNReal.coe_pos] at r_pos
   -- the desired constant will be `c := r / C`
@@ -508,7 +509,7 @@ lemma setOfPred_riemannianEDist_lt_subset_nhds [RegularSpace M] {x : M} {s : Set
       · exact hγ.trans_eq (ENNReal.coe_div C_pos.ne')
     _ = r := (ENNReal.eq_div_iff (by simpa using C_pos.ne') ENNReal.coe_ne_top).mp rfl
   have : γ' t₁ ∈ (extChartAt I x).symm ⁻¹' v := by
-    apply hr
+    refine hr ⟨?_, (extChartAt I x).map_source <| uc <| t₁_mem (right_mem_Icc.mpr ht₁0)⟩
     rw [← Metric.eball_coe, Metric.mem_eball, eDist_eq_eNorm_sub]
     convert this
     simp [γ', hγx]

@@ -65,28 +65,9 @@ section ExtendedCharts
 
 namespace OpenPartialHomeomorph
 
-variable (I) in
-/-- Given a chart `f` on a manifold with corners, `f.extend I` is the extended chart to the model
-vector space. -/
-@[simp, mfld_simps]
-def extend : PartialEquiv M E :=
-  f.toPartialEquiv ≫ I.toPartialEquiv
-
-theorem extend_coe : ⇑(f.extend I) = I ∘ f :=
-  rfl
-
-theorem extend_coe_symm : ⇑(f.extend I).symm = f.symm ∘ I.symm :=
-  rfl
-
-theorem extend_source : (f.extend I).source = f.source := by
-  rw [extend, PartialEquiv.trans_source, I.source_eq, preimage_univ, inter_univ]
-
 theorem isOpen_extend_source : IsOpen (f.extend I).source := by
   rw [extend_source]
   exact f.open_source
-
-theorem extend_target : (f.extend I).target = I.symm ⁻¹' f.target ∩ range I := by
-  simp_rw [extend, PartialEquiv.trans_target, I.target_eq, I.toPartialEquiv_coe_symm, inter_comm]
 
 theorem extend_target' : (f.extend I).target = I '' f.target := by
   rw [extend, PartialEquiv.trans_target'', I.source_eq, univ_inter, I.toPartialEquiv_coe]
@@ -125,28 +106,36 @@ theorem continuousOn_extend : ContinuousOn (f.extend I) (f.extend I).source := b
 theorem continuousAt_extend {x : M} (h : x ∈ f.source) : ContinuousAt (f.extend I) x :=
   (continuousOn_extend f).continuousAt <| extend_source_mem_nhds f h
 
+theorem extend_target_subset_range : (f.extend I).target ⊆ range I := by simp
+
+theorem extend_target_mem_nhdsWithin {y : M} (hy : y ∈ f.source) :
+    (f.extend I).target ∈ 𝓝[range I] f.extend I y := by
+  rw [extend_target']
+  exact I.image_mem_nhdsWithin (f.open_target.mem_nhds (f.map_source hy))
+
+theorem nhdsWithin_extend_target_eq {y : M} (hy : y ∈ f.source) :
+    𝓝[(f.extend I).target] f.extend I y = 𝓝[range I] f.extend I y :=
+  (nhdsWithin_mono _ (extend_target_subset_range _)).antisymm <|
+    nhdsWithin_le_of_mem (extend_target_mem_nhdsWithin _ hy)
+
 theorem map_extend_nhds {x : M} (hy : x ∈ f.source) :
-    map (f.extend I) (𝓝 x) = 𝓝[range I] f.extend I x := by
-  rwa [extend_coe, comp_apply, ← I.map_nhds_eq, ← f.map_nhds_eq, map_map]
+    map (f.extend I) (𝓝 x) = 𝓝[(f.extend I).target] f.extend I x := by
+  rw [extend_coe, comp_apply, ← map_map, ← nhdsWithin_univ, f.map_nhdsWithin_eq_target_inter hy,
+    preimage_univ, inter_univ, I.map_nhdsWithin_eq, extend_target']
 
 theorem map_extend_nhds_of_mem_interior_range {x : M} (hx : x ∈ f.source)
     (h'x : f.extend I x ∈ interior (range I)) :
     map (f.extend I) (𝓝 x) = 𝓝 (f.extend I x) := by
-  rw [f.map_extend_nhds hx, nhdsWithin_eq_nhds]
+  rw [f.map_extend_nhds hx, f.nhdsWithin_extend_target_eq hx, nhdsWithin_eq_nhds]
   exact mem_of_superset (isOpen_interior.mem_nhds h'x) interior_subset
 
 theorem map_extend_nhds_of_boundaryless [I.Boundaryless] {x : M} (hx : x ∈ f.source) :
     map (f.extend I) (𝓝 x) = 𝓝 (f.extend I x) := by
-  rw [f.map_extend_nhds hx, I.range_eq_univ, nhdsWithin_univ]
-
-theorem extend_target_mem_nhdsWithin {y : M} (hy : y ∈ f.source) :
-    (f.extend I).target ∈ 𝓝[range I] f.extend I y := by
-  rw [← PartialEquiv.image_source_eq_target, ← map_extend_nhds f hy]
-  exact image_mem_map (extend_source_mem_nhds _ hy)
+  rw [f.map_extend_nhds hx, f.nhdsWithin_extend_target_eq hx, I.range_eq_univ, nhdsWithin_univ]
 
 lemma extend_image_target_mem_nhds {x : M} (hx : x ∈ f.source) :
     I '' f.target ∈ 𝓝[range I] (f.extend I) x := by
-  rw [← f.map_extend_nhds hx, Filter.mem_map,
+  rw [← f.nhdsWithin_extend_target_eq hx, ← f.map_extend_nhds hx, Filter.mem_map,
     f.extend_coe, Set.preimage_comp, I.preimage_image f.target]
   exact (f.continuousAt hx).preimage_mem_nhds (f.open_target.mem_nhds (f.map_source hx))
 
@@ -161,8 +150,6 @@ theorem extend_image_nhds_mem_nhds_of_mem_interior_range {x} (hx : x ∈ f.sourc
   rw [← f.map_extend_nhds_of_mem_interior_range hx h'x, Filter.mem_map]
   filter_upwards [h] using subset_preimage_image (f.extend I) s
 
-theorem extend_target_subset_range : (f.extend I).target ⊆ range I := by simp
-
 lemma interior_extend_target_subset_interior_range :
     interior (f.extend I).target ⊆ interior (range I) := by
   rw [f.extend_target, interior_inter, (f.open_target.preimage I.continuous_symm).interior_eq]
@@ -176,17 +163,16 @@ lemma mem_interior_extend_target {y : H} (hy : y ∈ f.target)
     mem_inter_iff, mem_preimage]
   exact ⟨mem_of_eq_of_mem (I.left_inv (y)) hy, hy'⟩
 
-theorem nhdsWithin_extend_target_eq {y : M} (hy : y ∈ f.source) :
-    𝓝[(f.extend I).target] f.extend I y = 𝓝[range I] f.extend I y :=
-  (nhdsWithin_mono _ (extend_target_subset_range _)).antisymm <|
-    nhdsWithin_le_of_mem (extend_target_mem_nhdsWithin _ hy)
-
 theorem extend_target_eventuallyEqSet {y : M} (hy : y ∈ f.source) :
     (f.extend I).target =ᶠ[𝓝 (f.extend I y)] range I :=
   nhdsWithin_eq_iff_eventuallyEqSet.1 (nhdsWithin_extend_target_eq _ hy)
 
 @[deprecated (since := "2026-08-14")]
 alias extend_target_eventuallyEq := extend_target_eventuallyEqSet
+
+theorem uniqueDiffOn_extend_target : UniqueDiffOn 𝕜 (f.extend I).target := by
+  rw [extend_target]
+  exact I.uniqueDiffOn_preimage f.open_target
 
 theorem continuousAt_extend_symm' {x : E} (h : x ∈ (f.extend I).target) :
     ContinuousAt (f.extend I).symm x :=
@@ -196,8 +182,8 @@ theorem continuousAt_extend_symm {x : M} (h : x ∈ f.source) :
     ContinuousAt (f.extend I).symm (f.extend I x) :=
   continuousAt_extend_symm' f <| (f.extend I).map_source <| by rwa [f.extend_source]
 
-theorem continuousOn_extend_symm : ContinuousOn (f.extend I).symm (f.extend I).target := fun _ h =>
-  (continuousAt_extend_symm' _ h).continuousWithinAt
+theorem continuousOn_extend_symm : ContinuousOn (f.extend I).symm (f.extend I).target :=
+  f.continuousOn_symm.comp I.continuous_symm.continuousOn fun _ h ↦ h.2
 
 theorem extend_symm_continuousWithinAt_comp_right_iff {X} [TopologicalSpace X] {g : M → X}
     {s : Set M} {x : M} :
@@ -222,7 +208,9 @@ theorem map_extend_nhdsWithin_eq_image {y : M} (hy : y ∈ f.source) :
     _ = 𝓝[e '' (e.source ∩ s)] e y :=
       ((f.extend I).leftInvOn.mono inter_subset_left).map_nhdsWithin_eq
         ((f.extend I).left_inv <| by rwa [f.extend_source])
-        (continuousAt_extend_symm f hy).continuousWithinAt
+        ((continuousOn_extend_symm f _ <| (f.extend I).map_source <|
+          by rwa [f.extend_source]).mono <|
+            image_subset_iff.2 fun _ hz ↦ (f.extend I).map_source hz.1)
         (continuousAt_extend f hy).continuousWithinAt
 
 theorem map_extend_nhdsWithin_eq_image_of_subset {y : M} (hy : y ∈ f.source) (hs : s ⊆ f.source) :
@@ -231,33 +219,40 @@ theorem map_extend_nhdsWithin_eq_image_of_subset {y : M} (hy : y ∈ f.source) (
   rwa [extend_source]
 
 theorem map_extend_nhdsWithin {y : M} (hy : y ∈ f.source) :
-    map (f.extend I) (𝓝[s] y) = 𝓝[(f.extend I).symm ⁻¹' s ∩ range I] f.extend I y := by
-  rw [map_extend_nhdsWithin_eq_image f hy, nhdsWithin_inter, ←
-    nhdsWithin_extend_target_eq _ hy, ← nhdsWithin_inter, (f.extend I).image_source_inter_eq',
-    inter_comm]
+    map (f.extend I) (𝓝[s] y) =
+      𝓝[(f.extend I).symm ⁻¹' s ∩ (f.extend I).target] f.extend I y := by
+  rw [map_extend_nhdsWithin_eq_image f hy, (f.extend I).image_source_inter_eq', inter_comm]
 
 theorem map_extend_symm_nhdsWithin {y : M} (hy : y ∈ f.source) :
-    map (f.extend I).symm (𝓝[(f.extend I).symm ⁻¹' s ∩ range I] f.extend I y) = 𝓝[s] y := by
+    map (f.extend I).symm (𝓝[(f.extend I).symm ⁻¹' s ∩ (f.extend I).target] f.extend I y) =
+      𝓝[s] y := by
   rw [← map_extend_nhdsWithin f hy, map_map, Filter.map_congr, map_id]
   exact (f.extend I).leftInvOn.eqOn.eventuallyEq_of_mem (extend_source_mem_nhdsWithin _ hy)
 
+theorem map_extend_symm_nhdsWithin_target {y : M} (hy : y ∈ f.source) :
+    map (f.extend I).symm (𝓝[(f.extend I).target] f.extend I y) = 𝓝 y := by
+  rw [← nhdsWithin_univ, ← map_extend_symm_nhdsWithin f (I := I) hy, preimage_univ, univ_inter]
+
+@[deprecated map_extend_symm_nhdsWithin_target +typeChanged (since := "2026-12-27")]
 theorem map_extend_symm_nhdsWithin_range {y : M} (hy : y ∈ f.source) :
     map (f.extend I).symm (𝓝[range I] f.extend I y) = 𝓝 y := by
-  rw [← nhdsWithin_univ, ← map_extend_symm_nhdsWithin f (I := I) hy, preimage_univ, univ_inter]
+  rw [← nhdsWithin_extend_target_eq f hy, map_extend_symm_nhdsWithin_target f hy]
 
 theorem tendsto_extend_comp_iff {α : Type*} {l : Filter α} {g : α → M}
     (hg : ∀ᶠ z in l, g z ∈ f.source) {y : M} (hy : y ∈ f.source) :
     Tendsto (f.extend I ∘ g) l (𝓝 (f.extend I y)) ↔ Tendsto g l (𝓝 y) := by
   refine ⟨fun h u hu ↦ mem_map.2 ?_, (continuousAt_extend _ hy).tendsto.comp⟩
-  have := (f.continuousAt_extend_symm hy).tendsto.comp h
-  rw [extend_left_inv _ hy] at this
-  filter_upwards [hg, mem_map.1 (this hu)] with z hz hzu
+  have h' : Tendsto (f.extend I ∘ g) l (𝓝[(f.extend I).target] (f.extend I y)) :=
+    tendsto_nhdsWithin_iff.2 ⟨h, hg.mono fun z hz ↦
+      (f.extend I).map_source <| by rwa [f.extend_source]⟩
+  filter_upwards [hg, h' ((f.map_extend_symm_nhdsWithin_target hy).le hu)] with z hz hzu
   simpa only [(· ∘ ·), extend_left_inv _ hz, mem_preimage] using hzu
 
 theorem continuousWithinAt_writtenInExtend_iff {f' : OpenPartialHomeomorph M' H'} {g : M → M'}
     {y : M} (hy : y ∈ f.source) (hgy : g y ∈ f'.source) (hmaps : MapsTo g s f'.source) :
     ContinuousWithinAt (f'.extend I' ∘ g ∘ (f.extend I).symm)
-      ((f.extend I).symm ⁻¹' s ∩ range I) (f.extend I y) ↔ ContinuousWithinAt g s y := by
+      ((f.extend I).symm ⁻¹' s ∩ (f.extend I).target) (f.extend I y) ↔
+        ContinuousWithinAt g s y := by
   unfold ContinuousWithinAt
   simp only [comp_apply]
   rw [extend_left_inv _ hy, f'.tendsto_extend_comp_iff _ hgy,
@@ -266,6 +261,14 @@ theorem continuousWithinAt_writtenInExtend_iff {f' : OpenPartialHomeomorph M' H'
   filter_upwards [inter_mem_nhdsWithin _ (f.open_source.mem_nhds hy)] with z hz
   rw [comp_apply, extend_left_inv _ hz.2]
   exact hmaps hz.1
+
+/-- Continuity of `g` within a set at a point can be read in any chart around this point. -/
+theorem continuousWithinAt_iff_comp_extend_symm {X : Type*} [TopologicalSpace X] {g : M → X}
+    {y : M} (hy : y ∈ f.source) :
+    ContinuousWithinAt g s y ↔ ContinuousWithinAt (g ∘ (f.extend I).symm)
+      ((f.extend I).symm ⁻¹' s ∩ (f.extend I).target) (f.extend I y) := by
+  rw [ContinuousWithinAt, ContinuousWithinAt, ← f.map_extend_symm_nhdsWithin (I := I) hy,
+    tendsto_map'_iff, comp_apply, f.extend_left_inv hy]
 
 /-- If `s ⊆ f.source` and `g x ∈ f'.source` whenever `x ∈ s`, then `g` is continuous on `s` if and
 only if `g` written in charts `f.extend I` and `f'.extend I'` is continuous on `f.extend I '' s`. -/
@@ -280,14 +283,15 @@ theorem continuousOn_writtenInExtend_iff {f' : OpenPartialHomeomorph M' H'} {g :
   exacts [hs hx, hs hx, hs]
 
 theorem extend_preimage_mem_nhds_of_mem_nhdsWithin {s : Set E} {x : M} (hx : x ∈ f.source)
-    (hs : s ∈ 𝓝[range I] (f.extend I x)) :
+    (hs : s ∈ 𝓝[(f.extend I).target] (f.extend I x)) :
     (f.extend I) ⁻¹' s ∈ 𝓝 x := by
   rwa [← map_extend_nhds (I := I) f hx] at hs
 
 /-- Technical lemma ensuring that the preimage under an extended chart of a neighborhood of a point
 in the source is a neighborhood of the preimage, within a set. -/
 theorem extend_preimage_mem_nhdsWithin {x : M} (h : x ∈ f.source) (ht : t ∈ 𝓝[s] x) :
-    (f.extend I).symm ⁻¹' t ∈ 𝓝[(f.extend I).symm ⁻¹' s ∩ range I] f.extend I x := by
+    (f.extend I).symm ⁻¹' t ∈
+      𝓝[(f.extend I).symm ⁻¹' s ∩ (f.extend I).target] f.extend I x := by
   rwa [← map_extend_symm_nhdsWithin f (I := I) h, mem_map] at ht
 
 theorem extend_preimage_mem_nhds {x : M} (h : x ∈ f.source) (ht : t ∈ 𝓝 x) :
@@ -299,41 +303,26 @@ theorem extend_preimage_mem_nhds {x : M} (h : x ∈ f.source) (ht : t ∈ 𝓝 x
 /-- Technical lemma to rewrite suitably the preimage of an intersection under an extended chart, to
 bring it into a convenient form to apply derivative lemmas. -/
 theorem extend_preimage_inter_eq :
-    (f.extend I).symm ⁻¹' (s ∩ t) ∩ range I =
-      (f.extend I).symm ⁻¹' s ∩ range I ∩ (f.extend I).symm ⁻¹' t := by
+    (f.extend I).symm ⁻¹' (s ∩ t) ∩ (f.extend I).target =
+      (f.extend I).symm ⁻¹' s ∩ (f.extend I).target ∩ (f.extend I).symm ⁻¹' t := by
   mfld_set_tac
 
+@[deprecated PartialEquiv.image_eq_target_inter_inv_preimage +typeChanged (since := "2026-12-27")]
 theorem extend_symm_preimage_inter_range_eventuallyEqSet {s : Set M} {x : M} (hs : s ⊆ f.source)
     (hx : x ∈ f.source) :
     (f.extend I).symm ⁻¹' s ∩ range I =ᶠ[𝓝 (f.extend I x)] f.extend I '' s := by
-  rw [← nhdsWithin_eq_iff_eventuallyEqSet, ← map_extend_nhdsWithin _ hx,
-    map_extend_nhdsWithin_eq_image_of_subset _ hx hs]
+  rw [(f.extend I).image_eq_target_inter_inv_preimage (by rwa [f.extend_source]), inter_comm]
+  exact .inter (f.extend_target_eventuallyEqSet hx).symm .rfl
 
-@[deprecated (since := "2026-08-14")]
+@[deprecated PartialEquiv.image_eq_target_inter_inv_preimage +typeChanged (since := "2026-08-14")]
 alias extend_symm_preimage_inter_range_eventuallyEq :=
   extend_symm_preimage_inter_range_eventuallyEqSet
-
-lemma extend_prod (f' : OpenPartialHomeomorph M' H') :
-    (f.prod f').extend (I.prod I') = (f.extend I).prod (f'.extend I') := by simp
 
 end OpenPartialHomeomorph
 
 namespace ModelWithCorners
 
-/-- The change of charts from `e` to `e'` in the model vector space `E`. -/
-abbrev extendCoordChange (e e' : OpenPartialHomeomorph M H) : PartialEquiv E E :=
-  (e.extend I).symm ≫ e'.extend I
-
 variable {e e' : OpenPartialHomeomorph M H}
-
-lemma extendCoordChange_symm : (I.extendCoordChange e e').symm = I.extendCoordChange e' e := by
-  rfl
-
-lemma extendCoordChange_source :
-    (I.extendCoordChange e e').source = I '' (e.symm ≫ₕ e').source := by
-  simp_rw [extendCoordChange, PartialEquiv.trans_source, I.image_eq, e'.extend_source,
-    PartialEquiv.symm_source, e.extend_target, inter_right_comm _ (range I)]
-  simp [Set.preimage_comp]
 
 lemma extendCoordChange_target :
     (I.extendCoordChange e e').target = I '' (e.symm ≫ₕ e').target := by
@@ -348,18 +337,119 @@ lemma _root_.OpenPartialHomeomorph.extend_image_source_inter :
 
 lemma extendCoordChange_source_mem_nhdsWithin {x : E}
     (hx : x ∈ (I.extendCoordChange e e').source) :
-    (I.extendCoordChange e e').source ∈ 𝓝[range I] x := by
-  rw [I.extendCoordChange_source] at hx ⊢
-  obtain ⟨x, hx, rfl⟩ := hx
-  refine I.image_mem_nhdsWithin ?_
-  exact (OpenPartialHomeomorph.open_source _).mem_nhds hx
+    (I.extendCoordChange e e').source ∈ 𝓝[(e.extend I).target] x :=
+  inter_mem self_mem_nhdsWithin <| (e.continuousOn_extend_symm x hx.1).preimage_mem_nhdsWithin <|
+    e'.isOpen_extend_source.mem_nhds hx.2
 
 lemma extendCoordChange_source_mem_nhdsWithin' {x : M} (hxe : x ∈ e.source)
     (hxe' : x ∈ e'.source) :
-    (I.extendCoordChange e e').source ∈ 𝓝[range I] e.extend I x := by
+    (I.extendCoordChange e e').source ∈ 𝓝[(e.extend I).target] e.extend I x := by
   apply extendCoordChange_source_mem_nhdsWithin
   rw [← OpenPartialHomeomorph.extend_image_source_inter]
   exact mem_image_of_mem _ ⟨hxe, hxe'⟩
+
+/-- The coordinate change from `e.extend I` to `e'.extend I` sends the part of `(e.extend I).target`
+corresponding to `s` to the part of `(e'.extend I).target` corresponding to `s`, if we look near a
+point that belongs to the sources of both charts. -/
+lemma tendsto_extendCoordChange {s : Set M} {x : M} (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    Tendsto (I.extendCoordChange e e')
+      (𝓝[(e.extend I).symm ⁻¹' s ∩ (e.extend I).target] e.extend I x)
+      (𝓝[(e'.extend I).symm ⁻¹' s ∩ (e'.extend I).target] e'.extend I x) := by
+  rw [← e.map_extend_nhdsWithin hxe, ← e'.map_extend_nhdsWithin hxe', tendsto_map'_iff]
+  refine tendsto_map.congr' ?_
+  filter_upwards [e.extend_source_mem_nhdsWithin (I := I) hxe] with y hy
+  exact congrArg (e'.extend I) ((e.extend I).left_inv hy).symm
+
+/-- Near the image of a point that belongs to the sources of two charts, a function read in one
+chart is equal to the same function read in the other chart, composed with the coordinate change. -/
+lemma comp_extend_symm_eventuallyEq {α : Type*} (g : M → α) {s : Set M} {x : M}
+    (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    g ∘ (e.extend I).symm =ᶠ[𝓝[(e.extend I).symm ⁻¹' s ∩ (e.extend I).target] e.extend I x]
+      (g ∘ (e'.extend I).symm) ∘ I.extendCoordChange e e' := by
+  rw [← e.map_extend_nhdsWithin hxe, EventuallyEq, eventually_map]
+  filter_upwards [e.extend_source_mem_nhdsWithin (I := I) hxe,
+    e'.extend_source_mem_nhdsWithin (I := I) hxe'] with y hy hy'
+  simp only [comp_apply, PartialEquiv.coe_trans, (e.extend I).left_inv hy,
+    (e'.extend I).left_inv hy']
+
+section CoordChange
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+
+/-- If a function read in the chart `e` is `C^n` within a set and the coordinate change
+from `e'` to `e` is `C^n`, then this function read in the chart `e'` is `C^n`
+within the corresponding set. -/
+theorem _root_.ContDiffWithinAt.comp_extend_symm_of_extendCoordChange
+    {g : M → F} {s : Set M} {x : M}
+    (hg : ContDiffWithinAt 𝕜 n (g ∘ (e.extend I).symm)
+      ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target) (e.extend I x))
+    (he : ContDiffWithinAt 𝕜 n (I.extendCoordChange e' e) (e'.extend I).target (e'.extend I x))
+    (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    ContDiffWithinAt 𝕜 n (g ∘ (e'.extend I).symm)
+      ((e'.extend I).symm ⁻¹' s ∩ (e'.extend I).target) (e'.extend I x) := by
+  have hx : I.extendCoordChange e' e (e'.extend I x) = e.extend I x :=
+    congrArg (e.extend I) (e'.extend_left_inv hxe')
+  refine (hg.comp_of_preimage_mem_nhdsWithin_of_eq _ (he.mono inter_subset_right)
+    (I.tendsto_extendCoordChange hxe' hxe self_mem_nhdsWithin) hx).congr_of_eventuallyEq
+    (I.comp_extend_symm_eventuallyEq g hxe' hxe) ?_
+  simp only [comp_apply, hx, e.extend_left_inv hxe, e'.extend_left_inv hxe']
+
+/-- If a map to a manifold read in the chart `e` is `C^n` within a set and the coordinate
+change from `e` to `e'` is `C^n`, then this map read in the chart `e'` is
+`C^n` within the same set. -/
+theorem _root_.ContDiffWithinAt.extend_comp_of_extendCoordChange
+    {g : F → M} {t : Set F} {z : F}
+    (hg : ContDiffWithinAt 𝕜 n (e.extend I ∘ g) t z)
+    (he : ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (e.extend I).target (e.extend I (g z)))
+    (hgt : g ⁻¹' e.source ∈ 𝓝[t] z) (hz : g z ∈ e.source) :
+    ContDiffWithinAt 𝕜 n (e'.extend I ∘ g) t z := by
+  refine (he.comp_of_preimage_mem_nhdsWithin z hg ?_).congr_of_eventuallyEq ?_ ?_
+  · filter_upwards [hgt] with w hw
+    exact (e.extend I).map_source (by rwa [e.extend_source])
+  · filter_upwards [hgt] with w hw
+    exact congrArg (e'.extend I) (e.extend_left_inv hw).symm
+  · exact congrArg (e'.extend I) (e.extend_left_inv hz).symm
+
+/-- If a function read in the chart `e` is differentiable within a set and the coordinate change
+from `e'` to `e` is differentiable, then this function read in the chart `e'` is differentiable
+within the corresponding set. -/
+theorem _root_.DifferentiableWithinAt.comp_extend_symm_of_extendCoordChange
+    {g : M → F} {s : Set M} {x : M}
+    (hg : DifferentiableWithinAt 𝕜 (g ∘ (e.extend I).symm)
+      ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target) (e.extend I x))
+    (he : DifferentiableWithinAt 𝕜 (I.extendCoordChange e' e) (e'.extend I).target
+      (e'.extend I x))
+    (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    DifferentiableWithinAt 𝕜 (g ∘ (e'.extend I).symm)
+      ((e'.extend I).symm ⁻¹' s ∩ (e'.extend I).target) (e'.extend I x) := by
+  have hx : I.extendCoordChange e' e (e'.extend I x) = e.extend I x :=
+    congrArg (e.extend I) (e'.extend_left_inv hxe')
+  rw [← hx] at hg
+  refine ((hg.comp' _ (he.mono inter_subset_right)).mono_of_mem_nhdsWithin <| inter_mem
+    self_mem_nhdsWithin <| I.tendsto_extendCoordChange hxe' hxe
+      self_mem_nhdsWithin).congr_of_eventuallyEq
+    (I.comp_extend_symm_eventuallyEq g hxe' hxe) ?_
+  simp only [comp_apply, hx, e.extend_left_inv hxe, e'.extend_left_inv hxe']
+
+/-- If a map to a manifold read in the chart `e` is differentiable within a set and the coordinate
+change from `e` to `e'` is differentiable, then this map read in the chart `e'` is
+differentiable within the same set. -/
+theorem _root_.DifferentiableWithinAt.extend_comp_of_extendCoordChange
+    {g : F → M} {t : Set F} {z : F}
+    (hg : DifferentiableWithinAt 𝕜 (e.extend I ∘ g) t z)
+    (he : DifferentiableWithinAt 𝕜 (I.extendCoordChange e e') (e.extend I).target
+      (e.extend I (g z)))
+    (hgt : g ⁻¹' e.source ∈ 𝓝[t] z) (hz : g z ∈ e.source) :
+    DifferentiableWithinAt 𝕜 (e'.extend I ∘ g) t z := by
+  refine ((he.comp' z hg).mono_of_mem_nhdsWithin <|
+    inter_mem self_mem_nhdsWithin ?_).congr_of_eventuallyEq ?_ ?_
+  · filter_upwards [hgt] with w hw
+    exact (e.extend I).map_source (by rwa [e.extend_source])
+  · filter_upwards [hgt] with w hw
+    exact congrArg (e'.extend I) (e.extend_left_inv hw).symm
+  · exact congrArg (e'.extend I) (e.extend_left_inv hz).symm
+
+end CoordChange
 
 lemma uniqueDiffOn_extendCoordChange_source : UniqueDiffOn 𝕜 (I.extendCoordChange e e').source := by
   rw [extendCoordChange_source, I.image_eq]
@@ -374,24 +464,43 @@ open IsManifold
 variable [ChartedSpace H M]
 
 lemma contDiffOn_extendCoordChange (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M) :
-    ContDiffOn 𝕜 n (I.extendCoordChange e e') (I.extendCoordChange e e').source := by
-  rw [I.extendCoordChange_source, I.image_eq]
-  exact (StructureGroupoid.compatible_of_mem_maximalAtlas he he').1
+    ContDiffOn 𝕜 n (I.extendCoordChange e e') (I.extendCoordChange e e').source :=
+  (symm_trans_mem_contDiffGroupoid_iff.1 (compatible_of_mem_maximalAtlas he he')).1
 
 lemma contDiffWithinAt_extendCoordChange (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) {x : E} (hx : x ∈ (I.extendCoordChange e e').source) :
-    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (range I) x := by
-  apply (I.contDiffOn_extendCoordChange he he' x hx).mono_of_mem_nhdsWithin
-  rw [I.extendCoordChange_source] at hx ⊢
-  obtain ⟨z, hz, rfl⟩ := hx
-  exact I.image_mem_nhdsWithin ((OpenPartialHomeomorph.open_source _).mem_nhds hz)
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (e.extend I).target x :=
+  (I.contDiffOn_extendCoordChange he he' x hx).mono_of_mem_nhdsWithin <|
+    I.extendCoordChange_source_mem_nhdsWithin hx
 
 lemma contDiffWithinAt_extendCoordChange' (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) {x : M} (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
-    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (range I) (e.extend I x) := by
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (e.extend I).target (e.extend I x) := by
   refine I.contDiffWithinAt_extendCoordChange he he' ?_
   rw [← OpenPartialHomeomorph.extend_image_source_inter]
   exact mem_image_of_mem _ ⟨hxe, hxe'⟩
+
+/-- The coordinate change from a chart in the maximal atlas to a preferred chart is `C^n`.
+Unlike `contDiffWithinAt_extendCoordChange'`, this lemma doesn't assume `IsManifold I n M`. -/
+lemma contDiffWithinAt_extendCoordChange_chartAt (he : e ∈ maximalAtlas I n M) {x y : M}
+    (hxe : x ∈ e.source) (hxy : x ∈ (chartAt H y).source) :
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange e (chartAt H y)) (e.extend I).target
+      (e.extend I x) := by
+  refine ((he y).1 _ ?_).mono_of_mem_nhdsWithin <|
+    I.extendCoordChange_source_mem_nhdsWithin' hxe hxy
+  rw [← OpenPartialHomeomorph.extend_image_source_inter]
+  exact mem_image_of_mem _ ⟨hxe, hxy⟩
+
+/-- The coordinate change from a preferred chart to a chart in the maximal atlas is `C^n`.
+Unlike `contDiffWithinAt_extendCoordChange'`, this lemma doesn't assume `IsManifold I n M`. -/
+lemma contDiffWithinAt_chartAt_extendCoordChange (he : e ∈ maximalAtlas I n M) {x y : M}
+    (hxy : x ∈ (chartAt H y).source) (hxe : x ∈ e.source) :
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange (chartAt H y) e) (extChartAt I y).target
+      (extChartAt I y x) := by
+  refine ((he y).2 _ ?_).mono_of_mem_nhdsWithin <|
+    I.extendCoordChange_source_mem_nhdsWithin' hxy hxe
+  rw [← OpenPartialHomeomorph.extend_image_source_inter]
+  exact mem_image_of_mem _ ⟨hxy, hxe⟩
 
 lemma contDiffOn_extendCoordChange_symm (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) :
@@ -427,13 +536,6 @@ open OpenPartialHomeomorph
 
 variable [ChartedSpace H M] [ChartedSpace H' M']
 
-variable (I) in
-/-- The preferred extended chart on a manifold with corners around a point `x`, from a neighborhood
-of `x` to the model vector space. -/
-@[simp, mfld_simps]
-def extChartAt (x : M) : PartialEquiv M E :=
-  (chartAt H x).extend I
-
 theorem extChartAt_coe (x : M) : ⇑(extChartAt I x) = I ∘ chartAt H x :=
   rfl
 
@@ -458,11 +560,11 @@ theorem extChartAt_target (x : M) :
     (extChartAt I x).target = I.symm ⁻¹' (chartAt H x).target ∩ range I :=
   extend_target _
 
-theorem uniqueDiffOn_extChartAt_target (x : M) : UniqueDiffOn 𝕜 (extChartAt I x).target := by
-  rw [extChartAt_target]
-  exact I.uniqueDiffOn_preimage (chartAt H x).open_target
+theorem uniqueDiffOn_extChartAt_target [VectChartedSpace I M] (x : M) :
+    UniqueDiffOn 𝕜 (extChartAt I x).target :=
+  (VectChartedSpace.isChartTarget_extChartAt_target x).uniqueDiffOn
 
-theorem uniqueDiffWithinAt_extChartAt_target (x : M) :
+theorem uniqueDiffWithinAt_extChartAt_target [VectChartedSpace I M] (x : M) :
     UniqueDiffWithinAt 𝕜 (extChartAt I x).target (extChartAt I x x) :=
   uniqueDiffOn_extChartAt_target x _ <| mem_extChartAt_target x
 
@@ -498,10 +600,11 @@ theorem continuousAt_extChartAt (x : M) : ContinuousAt (extChartAt I x) x :=
   continuousAt_extChartAt' (mem_extChartAt_source x)
 
 theorem map_extChartAt_nhds' {x y : M} (hy : y ∈ (extChartAt I x).source) :
-    map (extChartAt I x) (𝓝 y) = 𝓝[range I] extChartAt I x y :=
+    map (extChartAt I x) (𝓝 y) = 𝓝[(extChartAt I x).target] extChartAt I x y :=
   map_extend_nhds _ <| by rwa [← extChartAt_source I]
 
-theorem map_extChartAt_nhds (x : M) : map (extChartAt I x) (𝓝 x) = 𝓝[range I] extChartAt I x x :=
+theorem map_extChartAt_nhds (x : M) :
+    map (extChartAt I x) (𝓝 x) = 𝓝[(extChartAt I x).target] extChartAt I x x :=
   map_extChartAt_nhds' <| mem_extChartAt_source x
 
 theorem map_extChartAt_nhds_of_boundaryless [I.Boundaryless] (x : M) :
@@ -605,21 +708,35 @@ theorem extChartAt_target_eventuallyEqSet {x : M} :
 @[deprecated (since := "2026-08-14")]
 alias extChartAt_target_eventuallyEq := extChartAt_target_eventuallyEqSet
 
+/-- The part of the target of an extended chart that corresponds to a set `s` coincides with the
+preimage of `s` within `range I` near the image of the base point. -/
+theorem extChartAt_symm_preimage_inter_target_eventuallyEqSet {x : M} :
+    ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target : Set E) =ᶠ[𝓝 (extChartAt I x x)]
+      ((extChartAt I x).symm ⁻¹' s ∩ range I : Set E) :=
+  .inter .rfl extChartAt_target_eventuallyEqSet
+
+theorem continuousOn_extChartAt_symm (x : M) :
+    ContinuousOn (extChartAt I x).symm (extChartAt I x).target :=
+  continuousOn_extend_symm _
+
+theorem continuousWithinAt_extChartAt_symm (x : M) :
+    ContinuousWithinAt (extChartAt I x).symm (extChartAt I x).target (extChartAt I x x) :=
+  continuousOn_extChartAt_symm x _ (mem_extChartAt_target x)
+
+@[deprecated continuousOn_extChartAt_symm +typeChanged (since := "2026-12-27")]
 theorem continuousAt_extChartAt_symm'' {x : M} {y : E} (h : y ∈ (extChartAt I x).target) :
     ContinuousAt (extChartAt I x).symm y :=
   continuousAt_extend_symm' _ h
 
+@[deprecated continuousOn_extChartAt_symm +typeChanged (since := "2026-12-27")]
 theorem continuousAt_extChartAt_symm' {x x' : M} (h : x' ∈ (extChartAt I x).source) :
     ContinuousAt (extChartAt I x).symm (extChartAt I x x') :=
-  continuousAt_extChartAt_symm'' <| (extChartAt I x).map_source h
+  continuousAt_extend_symm' _ <| (extChartAt I x).map_source h
 
+@[deprecated continuousWithinAt_extChartAt_symm +typeChanged (since := "2026-12-27")]
 theorem continuousAt_extChartAt_symm (x : M) :
     ContinuousAt (extChartAt I x).symm ((extChartAt I x) x) :=
-  continuousAt_extChartAt_symm' (mem_extChartAt_source x)
-
-theorem continuousOn_extChartAt_symm (x : M) :
-    ContinuousOn (extChartAt I x).symm (extChartAt I x).target :=
-  fun _y hy => (continuousAt_extChartAt_symm'' hy).continuousWithinAt
+  continuousAt_extend_symm _ (mem_chart_source H x)
 
 lemma extChartAt_target_subset_closure_interior {x : M} :
     (extChartAt I x).target ⊆ closure (interior (extChartAt I x).target) := by
@@ -656,15 +773,18 @@ lemma extChartAt_mem_closure_interior {x₀ x : M}
       apply (continuousAt_extChartAt' h'x).preimage_mem_nhds (o_open.mem_nhds ho)
     refine (mem_closure_iff_nhds.1 hx) _ (inter_mem this ?_)
     apply (isOpen_extChartAt_source x₀).mem_nhds h'x
-  have A : interior (↑(extChartAt I x₀).symm ⁻¹' s) ∈ 𝓝 (extChartAt I x₀ y) := by
-    simp only [interior_mem_nhds]
-    apply (continuousAt_extChartAt_symm' hy).preimage_mem_nhds
-    simp only [hy, PartialEquiv.left_inv]
-    exact mem_interior_iff_mem_nhds.mp ys
+  have A : (extChartAt I x₀).symm ⁻¹' s ∈ 𝓝[(extChartAt I x₀).target] (extChartAt I x₀ y) :=
+    (map_extend_symm_nhdsWithin_target _ (by rwa [← extChartAt_source I])).le
+      (mem_interior_iff_mem_nhds.mp ys)
+  obtain ⟨t, t_open, yt, ht⟩ := mem_nhdsWithin.1 A
   have B : (extChartAt I x₀) y ∈ closure (interior (extChartAt I x₀).target) := by
     apply extChartAt_target_subset_closure_interior (x := x₀)
     exact (extChartAt I x₀).map_source hy
-  exact mem_closure_iff_nhds.1 B _ (inter_mem (o_open.mem_nhds yo) A)
+  obtain ⟨z, ⟨zo, zt⟩, hz⟩ := mem_closure_iff_nhds.1 B _
+    (inter_mem (o_open.mem_nhds yo) (t_open.mem_nhds yt))
+  refine ⟨z, ⟨zo, ?_⟩, hz⟩
+  exact mem_interior.2 ⟨t ∩ interior (extChartAt I x₀).target,
+    (inter_subset_inter_right _ interior_subset).trans ht, t_open.inter isOpen_interior, zt, hz⟩
 
 theorem isOpen_extChartAt_preimage' (x : M) {s : Set E} (hs : IsOpen s) :
     IsOpen ((extChartAt I x).source ∩ extChartAt I x ⁻¹' s) :=
@@ -686,34 +806,48 @@ theorem map_extChartAt_nhdsWithin_eq_image (x : M) :
   map_extChartAt_nhdsWithin_eq_image' (mem_extChartAt_source x)
 
 theorem map_extChartAt_nhdsWithin' {x y : M} (hy : y ∈ (extChartAt I x).source) :
-    map (extChartAt I x) (𝓝[s] y) = 𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] extChartAt I x y :=
+    map (extChartAt I x) (𝓝[s] y) =
+      𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] extChartAt I x y :=
   map_extend_nhdsWithin _ <| by rwa [← extChartAt_source I]
 
 theorem map_extChartAt_nhdsWithin (x : M) :
-    map (extChartAt I x) (𝓝[s] x) = 𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] extChartAt I x x :=
+    map (extChartAt I x) (𝓝[s] x) =
+      𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] extChartAt I x x :=
   map_extChartAt_nhdsWithin' (mem_extChartAt_source x)
 
 theorem map_extChartAt_symm_nhdsWithin' {x y : M} (hy : y ∈ (extChartAt I x).source) :
-    map (extChartAt I x).symm (𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] extChartAt I x y) =
+    map (extChartAt I x).symm
+        (𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] extChartAt I x y) =
       𝓝[s] y :=
   map_extend_symm_nhdsWithin _ <| by rwa [← extChartAt_source I]
 
+theorem map_extChartAt_symm_nhdsWithin_target' {x y : M} (hy : y ∈ (extChartAt I x).source) :
+    map (extChartAt I x).symm (𝓝[(extChartAt I x).target] extChartAt I x y) = 𝓝 y :=
+  map_extend_symm_nhdsWithin_target _ <| by rwa [← extChartAt_source I]
+
+@[deprecated map_extChartAt_symm_nhdsWithin_target' +typeChanged (since := "2026-12-27")]
 theorem map_extChartAt_symm_nhdsWithin_range' {x y : M} (hy : y ∈ (extChartAt I x).source) :
-    map (extChartAt I x).symm (𝓝[range I] extChartAt I x y) = 𝓝 y :=
-  map_extend_symm_nhdsWithin_range _ <| by rwa [← extChartAt_source I]
+    map (extChartAt I x).symm (𝓝[range I] extChartAt I x y) = 𝓝 y := by
+  rw [← nhdsWithin_extChartAt_target_eq' hy, map_extChartAt_symm_nhdsWithin_target' hy]
 
 theorem map_extChartAt_symm_nhdsWithin (x : M) :
-    map (extChartAt I x).symm (𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] extChartAt I x x) =
+    map (extChartAt I x).symm
+        (𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] extChartAt I x x) =
       𝓝[s] x :=
   map_extChartAt_symm_nhdsWithin' (mem_extChartAt_source x)
 
+theorem map_extChartAt_symm_nhdsWithin_target (x : M) :
+    map (extChartAt I x).symm (𝓝[(extChartAt I x).target] extChartAt I x x) = 𝓝 x :=
+  map_extChartAt_symm_nhdsWithin_target' (mem_extChartAt_source x)
+
+@[deprecated map_extChartAt_symm_nhdsWithin_target +typeChanged (since := "2026-12-27")]
 theorem map_extChartAt_symm_nhdsWithin_range (x : M) :
-    map (extChartAt I x).symm (𝓝[range I] extChartAt I x x) = 𝓝 x :=
-  map_extChartAt_symm_nhdsWithin_range' (mem_extChartAt_source x)
+    map (extChartAt I x).symm (𝓝[range I] extChartAt I x x) = 𝓝 x := by
+  rw [← nhdsWithin_extChartAt_target_eq, map_extChartAt_symm_nhdsWithin_target]
 
 theorem extChartAt_preimage_mem_nhds_of_mem_nhdsWithin {s : Set E} {x x' : M}
     (hx : x' ∈ (extChartAt I x).source)
-    (hs : s ∈ 𝓝[range I] (extChartAt I x x')) :
+    (hs : s ∈ 𝓝[(extChartAt I x).target] (extChartAt I x x')) :
     (extChartAt I x) ⁻¹' s ∈ 𝓝 x' :=
   extend_preimage_mem_nhds_of_mem_nhdsWithin _ (by simpa using hx) hs
 
@@ -721,51 +855,85 @@ theorem extChartAt_preimage_mem_nhds_of_mem_nhdsWithin {s : Set E} {x x' : M}
 in the source is a neighborhood of the preimage, within a set. -/
 theorem extChartAt_preimage_mem_nhdsWithin' {x x' : M} (h : x' ∈ (extChartAt I x).source)
     (ht : t ∈ 𝓝[s] x') :
-    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x) x' := by
+    (extChartAt I x).symm ⁻¹' t ∈
+      𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x) x' := by
   rwa [← map_extChartAt_symm_nhdsWithin' h, mem_map] at ht
 
 /-- Technical lemma ensuring that the preimage under an extended chart of a neighborhood of the
 base point is a neighborhood of the preimage, within a set. -/
 theorem extChartAt_preimage_mem_nhdsWithin {x : M} (ht : t ∈ 𝓝[s] x) :
-    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x) x :=
+    (extChartAt I x).symm ⁻¹' t ∈
+      𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x) x :=
   extChartAt_preimage_mem_nhdsWithin' (mem_extChartAt_source x) ht
 
+theorem extChartAt_preimage_mem_nhdsWithin_target' {x x' : M} (h : x' ∈ (extChartAt I x).source)
+    (ht : t ∈ 𝓝 x') :
+    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).target] (extChartAt I x x') :=
+  (map_extChartAt_symm_nhdsWithin_target' h).le ht
+
+/-- Technical lemma ensuring that the preimage under an extended chart of a neighborhood of a point
+is a neighborhood of the preimage within the target of the chart. -/
+theorem extChartAt_preimage_mem_nhdsWithin_target {x : M} (ht : t ∈ 𝓝 x) :
+    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).target] (extChartAt I x x) :=
+  extChartAt_preimage_mem_nhdsWithin_target' (mem_extChartAt_source x) ht
+
+@[deprecated extChartAt_preimage_mem_nhdsWithin_target' +typeChanged (since := "2026-12-27")]
 theorem extChartAt_preimage_mem_nhds' {x x' : M} (h : x' ∈ (extChartAt I x).source)
     (ht : t ∈ 𝓝 x') : (extChartAt I x).symm ⁻¹' t ∈ 𝓝 (extChartAt I x x') :=
   extend_preimage_mem_nhds _ (by rwa [← extChartAt_source I]) ht
 
-/-- Technical lemma ensuring that the preimage under an extended chart of a neighborhood of a point
-is a neighborhood of the preimage. -/
+@[deprecated extChartAt_preimage_mem_nhdsWithin_target +typeChanged (since := "2026-12-27")]
 theorem extChartAt_preimage_mem_nhds {x : M} (ht : t ∈ 𝓝 x) :
-    (extChartAt I x).symm ⁻¹' t ∈ 𝓝 ((extChartAt I x) x) := by
-  apply (continuousAt_extChartAt_symm x).preimage_mem_nhds
-  rwa [(extChartAt I x).left_inv (mem_extChartAt_source _)]
+    (extChartAt I x).symm ⁻¹' t ∈ 𝓝 ((extChartAt I x) x) :=
+  extend_preimage_mem_nhds _ (mem_chart_source H x) ht
 
 /-- Technical lemma to rewrite suitably the preimage of an intersection under an extended chart, to
 bring it into a convenient form to apply derivative lemmas. -/
 theorem extChartAt_preimage_inter_eq (x : M) :
-    (extChartAt I x).symm ⁻¹' (s ∩ t) ∩ range I =
-      (extChartAt I x).symm ⁻¹' s ∩ range I ∩ (extChartAt I x).symm ⁻¹' t := by
+    (extChartAt I x).symm ⁻¹' (s ∩ t) ∩ (extChartAt I x).target =
+      (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' t := by
   mfld_set_tac
 
-theorem ContinuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_range
+theorem ContinuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_target
     {f : M → M'} {x : M} (hc : ContinuousWithinAt f s x) :
-    𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x x) =
+    𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x x) =
       𝓝[(extChartAt I x).target ∩
         (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source)] (extChartAt I x x) := by
   rw [← (extChartAt I x).image_source_inter_eq', ← map_extChartAt_nhdsWithin_eq_image,
     ← map_extChartAt_nhdsWithin, nhdsWithin_inter_of_mem']
   exact hc (extChartAt_source_mem_nhds _)
 
+@[deprecated ContinuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_target +typeChanged
+  (since := "2026-12-27")]
+theorem ContinuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_range
+    {f : M → M'} {x : M} (hc : ContinuousWithinAt f s x) :
+    𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x x) =
+      𝓝[(extChartAt I x).target ∩
+        (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source)] (extChartAt I x x) :=
+  (nhdsWithin_eq_iff_eventuallyEqSet.2
+    extChartAt_symm_preimage_inter_target_eventuallyEqSet).symm.trans
+    hc.nhdsWithin_extChartAt_symm_preimage_inter_target
+
+theorem ContinuousWithinAt.extChartAt_symm_preimage_inter_target_eventuallyEqSet
+    {f : M → M'} {x : M} (hc : ContinuousWithinAt f s x) :
+    (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target =ᶠ[𝓝 (extChartAt I x x)]
+      ((extChartAt I x).target ∩
+        (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source) : Set E) := by
+  rw [← nhdsWithin_eq_iff_eventuallyEqSet]
+  exact hc.nhdsWithin_extChartAt_symm_preimage_inter_target
+
+@[deprecated ContinuousWithinAt.extChartAt_symm_preimage_inter_target_eventuallyEqSet +typeChanged
+  (since := "2026-12-27")]
 theorem ContinuousWithinAt.extChartAt_symm_preimage_inter_range_eventuallyEqSet
     {f : M → M'} {x : M} (hc : ContinuousWithinAt f s x) :
     (extChartAt I x).symm ⁻¹' s ∩ range I =ᶠ[𝓝 (extChartAt I x x)]
       ((extChartAt I x).target ∩
-        (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source) : Set E) := by
-  rw [← nhdsWithin_eq_iff_eventuallyEqSet]
-  exact hc.nhdsWithin_extChartAt_symm_preimage_inter_range
+        (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source) : Set E) :=
+  _root_.extChartAt_symm_preimage_inter_target_eventuallyEqSet.symm.trans
+    hc.extChartAt_symm_preimage_inter_target_eventuallyEqSet
 
-@[deprecated (since := "2026-08-14")]
+@[deprecated ContinuousWithinAt.extChartAt_symm_preimage_inter_target_eventuallyEqSet +typeChanged
+  (since := "2026-08-14")]
 alias ContinuousWithinAt.extChartAt_symm_preimage_inter_range_eventuallyEq :=
   ContinuousWithinAt.extChartAt_symm_preimage_inter_range_eventuallyEqSet
 
@@ -785,7 +953,7 @@ theorem contDiffOn_ext_coord_change [IsManifold I n M] (x x' : M) :
 
 theorem contDiffWithinAt_ext_coord_change [IsManifold I n M] (x x' : M) {y : E}
     (hy : y ∈ ((extChartAt I x').symm ≫ extChartAt I x).source) :
-    ContDiffWithinAt 𝕜 n (extChartAt I x ∘ (extChartAt I x').symm) (range I) y :=
+    ContDiffWithinAt 𝕜 n (extChartAt I x ∘ (extChartAt I x').symm) (extChartAt I x').target y :=
   I.contDiffWithinAt_extendCoordChange (chart_mem_maximalAtlas x') (chart_mem_maximalAtlas x) hy
 
 variable (I I') in
@@ -867,11 +1035,6 @@ theorem ext_chart_model_space_apply {x y : E} : extChartAt 𝓘(𝕜, E) x y = y
   rfl
 
 variable {𝕜}
-
-theorem extChartAt_prod (x : M × M') :
-    extChartAt (I.prod I') x = (extChartAt I x.1).prod (extChartAt I' x.2) := by
-  simp only [mfld_simps]
-  rw [PartialEquiv.prod_trans]
 
 theorem extChartAt_comp [ChartedSpace H H'] (x : M') :
     (letI := ChartedSpace.comp H H' M'; extChartAt I x) =

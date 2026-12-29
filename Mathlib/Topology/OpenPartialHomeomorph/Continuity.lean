@@ -89,8 +89,27 @@ theorem map_nhdsWithin_eq {x} (hx : x ∈ e.source) (s : Set X) :
       congr(map e $((e.nhdsWithin_source_inter hx _).symm))
     _ = 𝓝[e '' (e.source ∩ s)] e x :=
       (e.leftInvOn.mono inter_subset_left).map_nhdsWithin_eq (e.left_inv hx)
-        (e.continuousAt_symm (e.map_source hx)).continuousWithinAt
+        ((e.continuousOn_symm _ (e.map_source hx)).mono <|
+          (image_mono inter_subset_left).trans e.image_source_subset)
         (e.continuousAt hx).continuousWithinAt
+
+/-- An open partial homeomorphism `e` sends neighborhoods of `x` within `s` to neighborhoods
+of `e x` within the part of `e.target` that corresponds to `s`. The proof doesn't use that
+`e.target` is open. -/
+theorem map_nhdsWithin_eq_target_inter {x} (hx : x ∈ e.source) (s : Set X) :
+    map e (𝓝[s] x) = 𝓝[e.target ∩ e.symm ⁻¹' s] e x := by
+  rw [e.map_nhdsWithin_eq hx, e.image_source_inter_eq']
+
+/-- A version of `OpenPartialHomeomorph.map_nhdsWithin_eq_target_inter` for `e.symm`. -/
+theorem symm_map_nhdsWithin_target_inter {x} (hx : x ∈ e.source) (s : Set X) :
+    map e.symm (𝓝[e.target ∩ e.symm ⁻¹' s] e x) = 𝓝[s] x := by
+  rw [← e.map_nhdsWithin_eq_target_inter hx, map_map, map_congr, map_id]
+  exact (e.eventually_left_inverse hx).filter_mono nhdsWithin_le_nhds
+
+/-- A version of `OpenPartialHomeomorph.symm_map_nhdsWithin_target_inter` for `s = univ`. -/
+theorem symm_map_nhdsWithin_target {x} (hx : x ∈ e.source) :
+    map e.symm (𝓝[e.target] e x) = 𝓝 x := by
+  simpa using e.symm_map_nhdsWithin_target_inter hx univ
 
 theorem map_nhdsWithin_preimage_eq {x} (hx : x ∈ e.source) (s : Set Y) :
     map e (𝓝[e ⁻¹' s] x) = 𝓝[s] e x := by
@@ -146,6 +165,14 @@ theorem continuousWithinAt_iff_continuousWithinAt_comp_right {f : Y → Z} {s : 
     ContinuousWithinAt f s x ↔ ContinuousWithinAt (f ∘ e) (e ⁻¹' s) (e.symm x) := by
   simp_rw [ContinuousWithinAt, ← @tendsto_map'_iff _ _ _ _ e,
     e.map_nhdsWithin_preimage_eq (e.map_target h), (· ∘ ·), e.right_inv h]
+
+/-- Continuity within a set at a point `x ∈ e.source` can be read under right composition with
+`e.symm`, if we intersect the preimage of the set with `e.target`. -/
+theorem continuousWithinAt_iff_comp_symm {f : X → Z} {s : Set X} {x : X} (hx : x ∈ e.source) :
+    ContinuousWithinAt f s x ↔
+      ContinuousWithinAt (f ∘ e.symm) (e.target ∩ e.symm ⁻¹' s) (e x) := by
+  rw [ContinuousWithinAt, ContinuousWithinAt, ← e.symm_map_nhdsWithin_target_inter hx,
+    tendsto_map'_iff, comp_apply, e.left_inv hx]
 
 /-- Continuity at a point can be read under right composition with an open partial homeomorphism, if
 the point is in its target -/

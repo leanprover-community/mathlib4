@@ -340,19 +340,22 @@ theorem toOpenPartialHomeomorph_mdifferentiable (h : M ≃ₘ^n⟮I, J⟯ N) (hn
     h.toHomeomorph.toOpenPartialHomeomorph.MDifferentiable I J :=
   ⟨h.mdifferentiableOn _ hn, h.symm.mdifferentiableOn _ hn⟩
 
-theorem uniqueMDiffOn_image_aux (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {s : Set M}
+theorem uniqueMDiffOn_image_aux [VectChartedSpace I M] [VectChartedSpace J N]
+    (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {s : Set M}
     (hs : UniqueMDiff[s]) : UniqueMDiff[h '' s] := by
   convert hs.uniqueMDiffOn_preimage (h.toOpenPartialHomeomorph_mdifferentiable hn)
   simp [h.image_eq_preimage_symm]
 
 @[simp]
-theorem uniqueMDiffOn_image (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {s : Set M} :
+theorem uniqueMDiffOn_image [VectChartedSpace I M] [VectChartedSpace J N]
+    (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {s : Set M} :
     UniqueMDiff[h '' s] ↔ UniqueMDiff[s] :=
   ⟨fun hs => h.symm_image_image s ▸ h.symm.uniqueMDiffOn_image_aux hn hs,
     h.uniqueMDiffOn_image_aux hn⟩
 
 @[simp]
-theorem uniqueMDiffOn_preimage (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {s : Set N} :
+theorem uniqueMDiffOn_preimage [VectChartedSpace I M] [VectChartedSpace J N]
+    (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {s : Set N} :
     UniqueMDiff[h ⁻¹' s] ↔ UniqueMDiff[s] :=
   h.symm_image_eq_preimage s ▸ h.symm.uniqueMDiffOn_image hn
 
@@ -454,12 +457,11 @@ namespace ContinuousLinearEquiv
 variable (e : E ≃L[𝕜] F)
 
 instance instIsManifoldtransContinuousLinearEquiv [IsManifold I n M] :
-    IsManifold (I.transContinuousLinearEquiv e) n M := by
-  refine isManifold_of_contDiffOn (I.transContinuousLinearEquiv e) n M fun e₁ e₂ h₁ h₂ => ?_
-  refine e.contDiff.comp_contDiffOn
-      (((contDiffGroupoid n I).compatible h₁ h₂).1.comp e.symm.contDiff.contDiffOn ?_)
-  simp [preimage_comp, range_comp, mapsTo_iff_subset_preimage,
-    ContinuousLinearEquiv.image_eq_preimage_symm]
+    IsManifold (I.transContinuousLinearEquiv e) n M where
+  contDiffOn_extChartAt_comp_symm x y := by
+    refine e.contDiff.comp_contDiffOn <| (IsManifold.contDiffOn_extChartAt_comp_symm x y).comp
+      e.symm.contDiff.contDiffOn fun z hz ↦ ?_
+    simpa [range_comp, ContinuousLinearEquiv.image_eq_preimage_symm] using hz
 
 variable (I M)
 

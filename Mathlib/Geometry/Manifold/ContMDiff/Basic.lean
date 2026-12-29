@@ -63,19 +63,19 @@ theorem ContMDiffWithinAt.comp {t : Set M'} {g : M' → M''} (x : M)
   set e := extChartAt I x
   set e' := extChartAt I' (f x)
   rw [← writtenInExtChartAt_apply_extChartAt (I := I) (mem_extChartAt_source x)] at hg
-  have A : ∀ᶠ y in 𝓝[e.symm ⁻¹' s ∩ range I] e x, f (e.symm y) ∈ t ∧ f (e.symm y) ∈ e'.source := by
-    simp only [e, ← map_extChartAt_nhdsWithin, eventually_map]
-    filter_upwards [hf.1.tendsto (extChartAt_source_mem_nhds (I := I') (f x)),
-      inter_mem_nhdsWithin s (extChartAt_source_mem_nhds (I := I) x)]
-    rintro x' (hfx' : f x' ∈ e'.source) ⟨hx's, hx'⟩
-    simp only [e, true_and, e.left_inv hx', st hx's, *]
+  have A : ∀ᶠ y in 𝓝[e.symm ⁻¹' s ∩ e.target] e x,
+      f (e.symm y) ∈ t ∧ f (e.symm y) ∈ e'.source := by
+    have : s ∩ f ⁻¹' e'.source ∈ 𝓝[s] x := inter_mem self_mem_nhdsWithin <|
+      hf.1.preimage_mem_nhdsWithin (extChartAt_source_mem_nhds (I := I') (f x))
+    filter_upwards [extChartAt_preimage_mem_nhdsWithin (I := I) this] with y hy
+      using ⟨st hy.1, hy.2⟩
   refine ((hg.2.comp _ (hf.2.mono inter_subset_right)
       ((mapsTo_preimage _ _).mono_left inter_subset_left)).mono_of_mem_nhdsWithin
       (inter_mem ?_ self_mem_nhdsWithin)).congr_of_eventuallyEq ?_ ?_
   · filter_upwards [A]
     rintro x' ⟨ht, hfx'⟩
     simp only [e', mem_preimage, mem_inter_iff, extChartAt_symm_writtenInExtChartAt hfx']
-    exact ⟨ht, mem_range_self _⟩
+    exact ⟨ht, (extChartAt I' (f x)).map_source hfx'⟩
   · filter_upwards [A]
     rintro x' ⟨-, hfx'⟩
     simp only [e, e', comp_apply, extChartAt_symm_writtenInExtChartAt hfx']
@@ -148,9 +148,9 @@ end Composition
 
 section id
 
-theorem contMDiff_id : ContMDiff I I n (id : M → M) :=
-  ContMDiff.of_le
-    ((contDiffWithinAt_localInvariantProp ⊤).liftProp_id contDiffWithinAtProp_id) le_top
+theorem contMDiff_id : ContMDiff I I n (id : M → M) := fun x ↦
+  ⟨continuousWithinAt_id, contDiffWithinAt_id.congr_of_mem
+    (fun _ hy ↦ (extChartAt I x).right_inv hy.2) (by simp)⟩
 
 theorem contMDiffOn_id : ContMDiffOn I I n (id : M → M) s :=
   contMDiff_id.contMDiffOn
@@ -190,8 +190,7 @@ variable {c : M'}
 theorem contMDiff_const : ContMDiff I I' n fun _ : M => c := by
   intro x
   refine ⟨by fun_prop, ?_⟩
-  simp only [ContDiffWithinAtProp, Function.comp_def]
-  exact contDiffWithinAt_const
+  exact contDiffWithinAt_const (c := extChartAt I' c c)
 
 @[to_additive]
 theorem contMDiff_one [One M'] : ContMDiff I I' n (1 : M → M') := by
@@ -362,7 +361,9 @@ open TopologicalSpace
 
 theorem contMDiffAt_subtype_iff {n : ℕ∞ω} {U : Opens M} {f : M → M'} {x : U} :
     ContMDiffAt I I' n (fun x : U ↦ f x) x ↔ ContMDiffAt I I' n f x :=
-  ((contDiffWithinAt_localInvariantProp n).liftPropAt_iff_comp_subtypeVal _ _).symm
+  contMDiffWithinAt_iff_liftPropWithinAt.trans <|
+    ((contDiffWithinAt_localInvariantProp n).liftPropAt_iff_comp_subtypeVal _ _).symm.trans
+      contMDiffWithinAt_iff_liftPropWithinAt.symm
 
 theorem contMDiff_subtypeVal {n : ℕ∞ω} {U : Opens M} :
     ContMDiff I I n (Subtype.val : U → M) :=
@@ -384,15 +385,17 @@ theorem ContMDiff.extend_one [T2Space M] [One M'] {n : ℕ∞ω} {U : Opens M} {
 
 theorem contMDiff_inclusion {n : ℕ∞ω} {U V : Opens M} (h : U ≤ V) :
     ContMDiff I I n (Opens.inclusion h : U → V) := fun _ ↦
-  (contDiffWithinAt_localInvariantProp n).liftProp_inclusion (contDiffWithinAtProp_id ·) _ _
+  contMDiffWithinAt_iff_liftPropWithinAt.2 <|
+    (contDiffWithinAt_localInvariantProp n).liftProp_inclusion contDiffWithinAtProp_id _ _
 
 end Inclusion
 
 @[simp]
 lemma ContMDiffWithinAt.subtypeVal_comp_iff (U : TopologicalSpace.Opens M') (f : M → U) (s : Set M)
     (x : M) :
-    ContMDiffWithinAt I I' ∞ (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' ∞ f s x :=
-  ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
+    ContMDiffWithinAt I I' ∞ (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' ∞ f s x := by
+  simp only [contMDiffWithinAt_iff_liftPropWithinAt,
+    ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff]
 
 @[simp]
 lemma ContMDiffAt.subtypeVal_comp_iff (U : TopologicalSpace.Opens M') (f : M → U) (x : M) :

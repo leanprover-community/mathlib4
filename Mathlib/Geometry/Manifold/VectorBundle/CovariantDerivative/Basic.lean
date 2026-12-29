@@ -150,7 +150,7 @@ end changing_set
 
 /-- Given a covariant derivative `cov` on a neighborhood `s` of a point `x`, if sections `σ` and
 `σ'` agree on `s` and are differentiable at `x`, then `cov σ x = cov σ x'`. -/
-lemma congr_of_eqOn
+lemma congr_of_eqOn [VectChartedSpace I M]
     {cov : (Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x)}
     {s : Set M} (hcov : IsCovariantDerivativeOn F cov s)
     {σ σ' : Π x : M, V x} {x : M}
@@ -184,7 +184,7 @@ lemma congr_of_eqOn
 open Filter Set in
 /-- Given a covariant derivative `cov` on a neighborhood `s` of a point `x`, if sections `σ` and
 `σ'` agree near `x` and are differentiable at `x`, then `cov σ x = cov σ x'`. -/
-lemma congr_of_eventuallyEq
+lemma congr_of_eventuallyEq [VectChartedSpace I M]
     {cov : (Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x)}
     {s : Set M} (hcov : IsCovariantDerivativeOn F cov s)
     {σ σ' : Π x : M, V x} {x : M}

@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.PartialHomeomorph.Constructions
 
 /-!
 # Constructions of new partial homeomorphisms from old
@@ -92,6 +93,12 @@ def prod (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') :
 lemma prod_toPartialEquiv (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') :
     (eX.prod eY).toPartialHomeomorph.toPartialEquiv = eX.toPartialEquiv.prod eY.toPartialEquiv :=
   rfl
+
+theorem toPartialHomeomorph_prod (eX : OpenPartialHomeomorph X X')
+    (eY : OpenPartialHomeomorph Y Y') :
+    (eX.prod eY).toPartialHomeomorph = eX.toPartialHomeomorph.prod eY.toPartialHomeomorph :=
+  rfl
+
 @[simp, mfld_simps]
 theorem prod_symm (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') :
     (eX.prod eY).symm = eX.symm.prod eY.symm :=
@@ -106,7 +113,7 @@ theorem refl_prod_refl : (OpenPartialHomeomorph.refl X).prod (OpenPartialHomeomo
 theorem prod_trans (e : OpenPartialHomeomorph X Y) (f : OpenPartialHomeomorph Y Z)
     (e' : OpenPartialHomeomorph X' Y') (f' : OpenPartialHomeomorph Y' Z') :
     (e.prod e').trans (f.prod f') = (e.trans f).prod (e'.trans f') :=
-  toPartialEquiv_injective <| e.toPartialHomeomorph.prod_trans ..
+  toPartialHomeomorph_injective <| e.toPartialHomeomorph.prod_trans ..
 
 theorem prod_eq_prod_of_nonempty {eX eX' : OpenPartialHomeomorph X X'}
     {eY eY' : OpenPartialHomeomorph Y Y'} (h : (eX.prod eY).source.Nonempty) :
@@ -152,6 +159,10 @@ def pi : OpenPartialHomeomorph (∀ i, X i) (∀ i, Y i) where
     (ei i).continuousOn.comp (continuous_apply _).continuousOn fun _f hf => hf i trivial
   continuousOn_invFun := continuousOn_pi.2 fun i =>
     (ei i).continuousOn_symm.comp (continuous_apply _).continuousOn fun _f hf => hf i trivial
+
+theorem toPartialHomeomorph_pi :
+    (pi ei).toPartialHomeomorph = .pi fun i ↦ (ei i).toPartialHomeomorph :=
+  rfl
 
 end Pi
 
@@ -234,6 +245,10 @@ theorem transHomeomorph_eq_trans (e : OpenPartialHomeomorph X Y) (f' : Y ≃ₜ 
     e.transHomeomorph f' = e.trans f'.toOpenPartialHomeomorph :=
   toPartialEquiv_injective <| PartialEquiv.transEquiv_eq_trans _ _
 
+theorem toPartialHomeomorph_transHomeomorph (e : OpenPartialHomeomorph X Y) (f' : Y ≃ₜ Z) :
+    (e.transHomeomorph f').toPartialHomeomorph = e.toPartialHomeomorph.transHomeomorph f' :=
+  rfl
+
 @[simp, mfld_simps]
 theorem transHomeomorph_transHomeomorph (e : OpenPartialHomeomorph X Y) (f' : Y ≃ₜ Z)
     (f'' : Z ≃ₜ Z') :
@@ -268,6 +283,11 @@ noncomputable def subtypeRestr : OpenPartialHomeomorph s Y :=
 theorem subtypeRestr_def : e.subtypeRestr hs = (s.openPartialHomeomorphSubtypeCoe hs).trans e :=
   rfl
 
+theorem toPartialHomeomorph_subtypeRestr :
+    (e.subtypeRestr hs).toPartialHomeomorph =
+      e.toPartialHomeomorph.subtypeRestr (s := (s : Set X)) hs :=
+  rfl
+
 @[simp, mfld_simps]
 theorem subtypeRestr_coe :
     ((e.subtypeRestr hs : OpenPartialHomeomorph s Y) : s → Y) = Set.domRestrict ↑s (e : X → Y) :=
@@ -282,6 +302,9 @@ theorem map_subtype_source {x : s} (hxe : (x : X) ∈ e.source) :
   refine ⟨e.map_source hxe, ?_⟩
   rw [s.openPartialHomeomorphSubtypeCoe_target, mem_preimage, e.leftInvOn hxe]
   exact x.prop
+
+theorem subtypeRestr_target : (e.subtypeRestr hs).target = e.target ∩ e.symm ⁻¹' s := by
+  rw [subtypeRestr_def, trans_target, Opens.openPartialHomeomorphSubtypeCoe_target]
 
 lemma subtypeRestr_target_subset (hs : Nonempty s) : (e.subtypeRestr hs).target ⊆ e.target := by
   rw [← e.image_source_eq_target, ← OpenPartialHomeomorph.image_source_eq_target,
