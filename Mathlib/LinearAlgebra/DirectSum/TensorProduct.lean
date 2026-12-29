@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor products of direct sums
 
@@ -141,7 +138,7 @@ theorem directSumRight_tmul_lof (x : M₁') (i : ι₂) (y : M₂ i) :
     directSumRight R S M₁' M₂ (x ⊗ₜ[R] DirectSum.lof R _ _ i y) =
     DirectSum.lof S _ _ i (x ⊗ₜ[R] y) := by
   #adaptation_note /-- Before 2026-10-22, this proof used to be:
-  ```lean4
+  ```lean
   simpa [directSumRight] using! lequivCongrLeft_lof S (by simp) _ _ rfl
   ```
   -/

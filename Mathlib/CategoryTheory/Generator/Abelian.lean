@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -21,11 +21,10 @@ import Mathlib.CategoryTheory.Abelian.Subobject
 
 ## References
 
-* [Peter J Freyd, *Abelian Categories* (Theorem 3.37)][freyd1964abelian]
+* {cite "freyd1964abelian"}[Peter J Freyd, _Abelian Categories_ (Theorem 3.37)]
 -/
 
 public section
-
 
 open CategoryTheory CategoryTheory.Limits Opposite
 

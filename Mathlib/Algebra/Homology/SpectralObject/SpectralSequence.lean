@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.SpectralObject.HasSpectralSequence
 public import Mathlib.Algebra.Homology.SpectralObject.Homology
 public import Mathlib.Algebra.Homology.SpectralSequence.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The spectral sequence of a spectral object
 
@@ -567,7 +564,6 @@ variable (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r)
   (hi₃ : i₃ = data.i₃ r pq')
   (hi₃' : i₃' = data.i₃ r' pq')
   (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq')
-
 
 unseal spectralSequence in
 /-- The homology data for the short complexes given by the differentials

@@ -5,7 +5,6 @@ Authors: Eric Wieser
 -/
 module
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.Common
 import Mathlib.Tactic.Finiteness.Attr
@@ -16,7 +15,7 @@ import Mathlib.Util.CompileInductive
 
 In Mathlib3, this file contained "magic" lemmas which autogenerate to the correct size of matrix.
 For instance, `Matrix.of_mul_of_fin` could be used as:
-```lean
+```code lean
 example {α} [AddCommMonoid α] [Mul α] (a₁₁ a₁₂ a₂₁ a₂₂ b₁₁ b₁₂ b₂₁ b₂₂ : α) :
   !![a₁₁, a₁₂;
      a₂₁, a₂₂] * !![b₁₁, b₁₂;

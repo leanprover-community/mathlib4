@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monad.Adjunction
 
 import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits and colimits in the category of (co)algebras
 
@@ -32,7 +29,6 @@ This is generalised to the case of a comonadic functor `D ⥤ C`.
 set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
-
 
 namespace CategoryTheory
 

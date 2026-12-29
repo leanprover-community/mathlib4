@@ -19,22 +19,21 @@ Borel-Cantelli lemmas. With this generalization, one can easily deduce the Borel
 by choosing appropriate filtrations. This file also contains the one-sided martingale bound which
 is required to prove the generalized Borel-Cantelli.
 
-**Note**: the usual Borel-Cantelli lemmas are not in this file.
+*Note*: the usual Borel-Cantelli lemmas are not in this file.
 See `MeasureTheory.measure_limsup_atTop_eq_zero` for the first (which does not depend on
 the results here), and `ProbabilityTheory.measure_limsup_eq_one` for the second (which does).
 
 ## Main results
 
-- `MeasureTheory.Submartingale.bddAbove_iff_exists_tendsto`: the one-sided martingale bound: given
+* `MeasureTheory.Submartingale.bddAbove_iff_exists_tendsto`: the one-sided martingale bound: given
   a submartingale `f` with uniformly bounded differences, the set for which `f` converges is almost
   everywhere equal to the set for which it is bounded.
-- `MeasureTheory.ae_mem_limsup_atTop_iff`: Lévy's generalized Borel-Cantelli:
+* `MeasureTheory.ae_mem_limsup_atTop_iff`: Lévy's generalized Borel-Cantelli:
   given a filtration `ℱ` and a sequence of sets `s` such that `s n ∈ ℱ n` for all `n`,
   `limsup atTop s` is almost everywhere equal to the set for which `∑ ℙ[s (n + 1)∣ℱ n] = ∞`.
 -/
 
 @[expose] public section
-
 
 open Filter
 
@@ -50,12 +49,12 @@ variable {ι Ω β : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
 /-- `leastGE f r` is the stopping time corresponding to the first time `f ≥ r`. -/
 noncomputable def leastGE [Preorder ι] [OrderBot ι] [InfSet ι] [Preorder β]
     (f : ι → Ω → β) (r : β) : Ω → WithTop ι :=
-  hittingAfter f (Set.Ici r) ⊥
+  fun ω ↦ (f · ω).hittingAfter (Set.Ici r) ⊥
 
 /-- `leastGT f r` is the stopping time corresponding to the first time `f > r`. -/
 noncomputable def leastGT [Preorder ι] [OrderBot ι] [InfSet ι] [Preorder β]
     (f : ι → Ω → β) (r : β) : Ω → WithTop ι :=
-  hittingAfter f (Set.Ioi r) ⊥
+  fun ω ↦ (f · ω).hittingAfter (Set.Ioi r) ⊥
 
 theorem StronglyAdapted.isStoppingTime_leastGE [ConditionallyCompleteLinearOrderBot ι]
     {ℱ : Filtration ι m0} [WellFoundedLT ι] [Countable ι] [TopologicalSpace β]
@@ -76,7 +75,7 @@ theorem StronglyAdapted.isStoppingTime_leastGT [ConditionallyCompleteLinearOrder
 lemma leastGT_lt_iff [ConditionallyCompleteLinearOrder ι] [OrderBot ι] [Preorder β]
     {f : ι → Ω → β} {r : β} {t : ι} {ω : Ω} :
     leastGT f r ω < t ↔ ∃ s < t, r < f s ω := by
-  simp [leastGT, hittingAfter_lt_iff]
+  simp [leastGT, Function.hittingAfter_lt_iff]
 
 /-- The stopped process of `f` above `r` is the process that is equal to `f` until `leastGE f r`
 (the first time `f` passes above `r`), and then is constant afterwards. -/
@@ -102,8 +101,8 @@ theorem stoppedAbove_le (hr : 0 ≤ r) (hf0 : f 0 = 0)
     positivity
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_one_of_ne_zero h_zero
   rw [hk, add_comm r, ← sub_le_iff_le_add]
-  have := notMem_of_lt_hittingAfter (?_ : k < leastGE f r ω)
-  · simp only [bot_eq_zero, zero_le, Set.mem_Ici, not_le, forall_const] at this
+  have := (f · ω).notMem_of_lt_hittingAfter (Nat.zero_le k) (?_ : k < leastGE f r ω)
+  · simp only [Set.mem_Ici, not_le] at this
     exact (sub_lt_sub_left this _).le.trans ((le_abs_self _).trans (hbddω _))
   · suffices WithTop.some k < min (WithTop.some i) (leastGE f r ω) from
       this.trans_le (min_le_right _ _)
@@ -148,7 +147,7 @@ theorem Submartingale.exists_tendsto_of_abs_bddAbove_aux [IsFiniteMeasure μ]
     exact lt_of_le_of_lt ((mem_upperBounds.1 hωb.some_mem) _ ⟨n, rfl⟩) hi
   have heq : ∀ n, stoppedAbove f i n ω = f n ω := by
     intro n
-    rw [stoppedAbove, stoppedProcess, leastGE, hittingAfter_eq_top_iff.mpr]
+    rw [stoppedAbove, stoppedProcess, leastGE, Function.hittingAfter_eq_top_iff.mpr]
     · simp only [le_top, inf_of_le_left]
       congr
     · simp [hib]
@@ -190,24 +189,23 @@ theorem Submartingale.bddAbove_iff_exists_tendsto [IsFiniteMeasure μ] (hf : Sub
 ### Lévy's generalization of the Borel-Cantelli lemma
 
 Lévy's generalization of the Borel-Cantelli lemma states that: given a natural number indexed
-filtration $(\mathcal{F}_n)$, and a sequence of sets $(s_n)$ such that for all
-$n$, $s_n \in \mathcal{F}_n$, $limsup_n s_n$ is almost everywhere equal to the set for which
-$\sum_n \mathbb{P}[s_n \mid \mathcal{F}_n] = \infty$.
+filtration $`(\mathcal{F}_n)`, and a sequence of sets $`(s_n)` such that for all
+`n`, $`s_n \in \mathcal{F}_n`, $`limsup_n s_n` is almost everywhere equal to the set for which
+$`\sum_n \mathbb{P}[s_n \mid \mathcal{F}_n] = \infty`.
 
 The proof strategy follows by constructing a martingale satisfying the one-sided martingale bound.
 In particular, we define
-$$
+$$`
   f_n := \sum_{k < n} \big(\mathbf{1}_{s_{k + 1}} - \mathbb{P}[s_{k + 1} \mid \mathcal{F}_k]\big).
-$$
+`
 Then, as a martingale is both a sub- and a super-martingale, the set for which it is unbounded from
 above must agree with the set for which it is unbounded from below almost everywhere. Thus, it
-can only converge to $\pm \infty$ with probability 0. Thus, by considering
-$$
+can only converge to $`\pm \infty` with probability 0. Thus, by considering
+$$`
   \limsup_n s_n = \{\sum_n \mathbf{1}_{s_n} = \infty\}
-$$
+`
 almost everywhere, the result follows.
 -/
-
 
 theorem Martingale.bddAbove_range_iff_bddBelow_range [IsFiniteMeasure μ] (hf : Martingale f ℱ μ)
     (hbdd : ∀ᵐ ω ∂μ, ∀ i, |f (i + 1) ω - f i ω| ≤ R) :
@@ -344,7 +342,7 @@ theorem tendsto_sum_indicator_atTop_iff' [IsFiniteMeasure μ] {s : ℕ → Set �
   simp_rw [process, predictablePart_process_ae_eq] at this
   simpa using this
 
-/-- **Lévy's generalization of the Borel-Cantelli lemma**: given a sequence of sets `s` and a
+/-- *Lévy's generalization of the Borel-Cantelli lemma*: given a sequence of sets `s` and a
 filtration `ℱ` such that for all `n`, `s n` is `ℱ n`-measurable, `limsup s atTop` is almost
 everywhere equal to the set for which `∑ k, ℙ(s (k + 1) | ℱ k) = ∞`. -/
 theorem ae_mem_limsup_atTop_iff (μ : Measure Ω) [IsFiniteMeasure μ] {s : ℕ → Set Ω}

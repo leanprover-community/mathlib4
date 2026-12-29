@@ -67,7 +67,8 @@ section ToLinearEquiv'
 
 variable [DecidableEq n]
 
-/-- An invertible matrix yields a linear equivalence from the free module to itself.
+/--
+An invertible matrix yields a linear equivalence from the free module to itself.
 
 See `Matrix.toLinearEquiv` for the same map on arbitrary modules.
 -/
@@ -91,7 +92,8 @@ section ToLinearEquiv
 
 variable (b : Basis n R M)
 
-/-- Given `hA : IsUnit A.det` and `b : Basis R b`, `A.toLinearEquiv b hA` is
+/--
+Given `hA : IsUnit A.det` and `b : Basis R b`, `A.toLinearEquiv b hA` is
 the `LinearEquiv` arising from `toLin b b A`.
 
 See `Matrix.toLinearEquiv'` for this result on `n → R`.

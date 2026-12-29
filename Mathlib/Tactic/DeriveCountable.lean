@@ -26,20 +26,20 @@ namespace Mathlib.Deriving.Countable
 open Lean Parser.Term Elab Deriving Meta
 
 /-!
-### Theory
+## Theory
 
 We use the `Nat.pair` function to encode an inductive type in the natural numbers,
 following a pattern similar to the tagged s-expressions used in Scheme/Lisp.
 We develop a little theory to make constructing the injectivity functions very straightforward.
 
 This is easiest to explain by example. Given a type
-```lean
+```code lean
 inductive T (α : Type)
   | a (n : α)
   | b (n m : α) (t : T α)
 ```
 the deriving handler constructs the following three declarations:
-```lean
+```code lean
 noncomputable def T.toNat (α : Type) [Countable α] : T α → ℕ
   | a n => Nat.pair 0 (Nat.pair (encode n) 0)
   | b n m t => Nat.pair 1 (Nat.pair (encode n) (Nat.pair (encode m) (Nat.pair t.toNat 0)))
@@ -98,9 +98,8 @@ theorem pair_encode_step {p : Prop} {α : Sort*} [Countable α]
     (h : a = b → m = n → p) : Nat.pair (encode a) m = Nat.pair (encode b) n → p :=
   cons_eq_imp fun ha => h (encode_injective ha)
 
-
 /-!
-### Implementation
+## Implementation
 -/
 
 /-!
@@ -271,7 +270,9 @@ def mkCountableInstance (declNames : Array Name) : CommandElabM Bool := do
   for declName in declNames do
     if seen.contains declName then continue
     let indVal ← getConstInfoInduct declName
-    if indVal.isNested || indVal.isReflexive then
+    if indVal.isNested then
+      return false -- not supported yet
+    if ← liftTermElabM <| isReflexive indVal then
       return false -- not supported yet
     seen := seen.append (NameSet.ofList indVal.all)
     toVisit := toVisit.push indVal

@@ -19,22 +19,21 @@ This file does not define any new operations, but proves some of these stronger 
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommRing R]` (the coefficients)
+* `R : Type*` `[CommRing R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `a : R`
+* `a : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
+* `p : MvPolynomial σ R`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -85,14 +84,16 @@ theorem notMem_support_sub_monomial_sub_monomial (d d' : σ →₀ ℕ) (c : R)
     (hdd' : d ≠ d') (hc : p.coeff d = c) :
     d ∉ (p - (monomial d c - monomial d' c)).support := by
   classical
-  simp [hdd'.symm, hc]
+  simp [hdd', hc]
 
-/-- Subtracting `monomial d c - monomial d' c` from `p`, where `c = coeff d p` and `d ≠ d'`,
+/-- Subtracting `monomial d c - monomial d' c` from `p`, where `c = coeff d p`,
 leaves the support inside `p.support.erase d ∪ {d'}`. -/
 theorem support_sub_monomial_sub_monomial_subset [DecidableEq σ] (d d' : σ →₀ ℕ) (c : R)
-    (hdd' : d ≠ d') (hc : p.coeff d = c) :
+    (hc : p.coeff d = c) :
     (p - (monomial d c - monomial d' c)).support ⊆ p.support.erase d ∪ {d'} := by
   classical
+  rcases eq_or_ne d d' with rfl | hdd'
+  · simp
   intro x hx
   have hd_not := notMem_support_sub_monomial_sub_monomial p d d' c hdd' hc
   rcases Finset.mem_union.mp (support_sub σ p _ hx) with hp | hdelta
@@ -193,7 +194,7 @@ def homEquiv : (MvPolynomial σ ℤ →+* S) ≃ (σ → S) where
   toFun f := f ∘ X
   invFun f := eval₂Hom (Int.castRingHom S) f
   left_inv _ := RingHom.ext <| eval₂Hom_X _ _
-  right_inv f := funext fun x => by simp only [coe_eval₂Hom, Function.comp_apply, eval₂_X]
+  right_inv f := funext fun x => by simp
 
 end Eval
 
@@ -212,7 +213,7 @@ section TotalDegree
 
 @[simp]
 theorem totalDegree_neg (a : MvPolynomial σ R) : (-a).totalDegree = a.totalDegree := by
-  simp only [totalDegree, support_neg]
+  simp [totalDegree]
 
 theorem totalDegree_sub (a b : MvPolynomial σ R) :
     (a - b).totalDegree ≤ max a.totalDegree b.totalDegree :=

@@ -7,8 +7,7 @@ module
 
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Types that are empty
@@ -27,6 +26,7 @@ universe u v
 variable {α : Sort u} {β : Sort v}
 
 /-- `IsEmpty α` expresses that `α` is empty. -/
+@[pibase topology P000137]
 class IsEmpty (α : Sort u) : Prop where
   protected false : α → False
 

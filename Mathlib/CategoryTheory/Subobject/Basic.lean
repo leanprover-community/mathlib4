@@ -26,6 +26,7 @@ There is a coercion from `Subobject X` back to the ambient category `C`
 `P.arrow : (P : C) ⟶ X` is the inclusion morphism.
 
 We provide
+
 * `def pullback [HasPullbacks C] (f : X ⟶ Y) : Subobject Y ⥤ Subobject X`
 * `def map (f : X ⟶ Y) [Mono f] : Subobject X ⥤ Subobject Y`
 * `def «exists_» [HasImages C] (f : X ⟶ Y) : Subobject X ⥤ Subobject Y`
@@ -72,7 +73,6 @@ In fact, in an abelian category (I'm not sure in what generality beyond that),
 
 @[expose] public section
 
-
 universe w' w v₁ v₂ v₃ u₁ u₂ u₃
 
 noncomputable section
@@ -93,7 +93,6 @@ Since `MonoOver X` is a thin category, we use `ThinSkeleton` to take the quotien
 Essentially all the structure defined above on `MonoOver X` descends to `Subobject X`,
 with morphisms becoming inequalities, and isomorphisms becoming equations.
 -/
-
 
 /-- The category of subobjects of `X : C`, defined as isomorphism classes of monomorphisms into `X`.
 -/
@@ -173,7 +172,8 @@ lemma thinSkeleton_mk_representative_eq_self {X : C} (A : Subobject X) :
     ThinSkeleton.mk (representative.obj A) = A :=
   Subobject.skeletal _ ⟨((equivMonoOver X).unitIso.app _).symm⟩
 
-/-- Use choice to pick a representative underlying object in `C` for any `Subobject X`.
+/--
+Use choice to pick a representative underlying object in `C` for any `Subobject X`.
 
 Prefer to use the coercion `P : C` rather than explicitly writing `underlying.obj P`.
 -/
@@ -454,7 +454,7 @@ lemma mk_lt_mk_of_comm {X A₁ A₂ : C} {i₁ : A₁ ⟶ X} {i₂ : A₂ ⟶ X}
 lemma mk_lt_mk_iff_of_comm {X A₁ A₂ : C} {i₁ : A₁ ⟶ X} {i₂ : A₂ ⟶ X} [Mono i₁] [Mono i₂]
     (f : A₁ ⟶ A₂) (fac : f ≫ i₂ = i₁) :
     Subobject.mk i₁ < Subobject.mk i₂ ↔ ¬ IsIso f :=
-  ⟨fun h hf ↦ by simp only [mk_eq_mk_of_comm i₁ i₂ (asIso f) fac, lt_self_iff_false] at h,
+  ⟨fun h hf ↦ by simp [mk_eq_mk_of_comm i₁ i₂ (asIso f) fac] at h,
     mk_lt_mk_of_comm f fac⟩
 
 end Subobject
@@ -589,16 +589,16 @@ theorem pullback_obj_mk {A B X Y : C} {f : Y ⟶ X} {i : A ⟶ X} [Mono i]
 
 theorem pullback_obj {X Y : C} (f : Y ⟶ X) (x : Subobject X) :
     (pullback f).obj x = mk (pullback.snd x.arrow f) := by
-  obtain ⟨Z, i, _, rfl⟩ := mk_surjective x
+  obtain ⟨Z, i, -, rfl⟩ := mk_surjective x
   rw [pullback_obj_mk (IsPullback.of_hasPullback i f)]
-  exact mk_eq_mk_of_comm _ _ (asIso (pullback.map i f (mk i).arrow f
-    (underlyingIso i).inv (𝟙 _) (𝟙 _) (by simp) (by simp))) (by simp)
+  exact mk_eq_mk_of_comm _ _ (pullback.mapIso (underlyingIso i).symm (.refl _) (.refl _)
+    (by simp) (by simp)) (by simp)
 
 instance (f : X ⟶ Y) : (pullback f).Faithful where
 
 lemma isPullback_aux (f : X ⟶ Y) (y : Subobject Y) :
     ∃ φ, IsPullback φ ((pullback f).obj y).arrow y.arrow f := by
-  obtain ⟨A, i, ⟨_, rfl⟩⟩ := mk_surjective y
+  obtain ⟨A, i, ⟨-, rfl⟩⟩ := mk_surjective y
   rw [pullback_obj]
   exists (underlyingIso (pullback.snd (mk i).arrow f)).hom ≫ pullback.fst (mk i).arrow f
   exact IsPullback.of_iso (IsPullback.of_hasPullback (mk i).arrow f)
@@ -725,7 +725,7 @@ section Exists
 variable [HasImages C]
 
 /-- The functor from subobjects of `X` to subobjects of `Y` given by
-sending the subobject `S` to its "image" under `f`, usually denoted $\exists_f$.
+sending the subobject `S` to its "image" under `f`, usually denoted $`\exists_f`.
 For instance, when `C` is the category of types,
 viewing `Subobject X` as `Set X` this is just `Set.image f`.
 

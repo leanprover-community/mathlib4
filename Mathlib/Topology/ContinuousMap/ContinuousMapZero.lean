@@ -5,10 +5,8 @@ Authors: Jireh Loreaux
 -/
 module
 
+public import Mathlib.Algebra.Star.ZeroHom
 public import Mathlib.Topology.ContinuousMap.Compact
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Continuous maps sending zero to zero
@@ -35,10 +33,11 @@ instead favor the coercion `(↑) : C(X, R)₀ → C(X, R)` available from the i
 `ContinuousMapClass`. All the instances on `C(X, R)₀` from `C(X, R)` passes through this coercion,
 not the structure projection. Of course, the two are definitionally equal, but not reducibly so. -/
 structure ContinuousMapZero (X R : Type*) [Zero X] [Zero R] [TopologicalSpace X]
-    [TopologicalSpace R] extends C(X, R) where
-  map_zero' : toContinuousMap 0 = 0
+    [TopologicalSpace R] extends C(X, R), ZeroHom X R where
 
 namespace ContinuousMapZero
+
+attribute [nolint docBlame] toZeroHom
 
 @[inherit_doc]
 scoped notation "C(" X ", " R ")₀" => ContinuousMapZero X R
@@ -81,20 +80,37 @@ lemma coe_toContinuousMap (f : C(X, R)₀) : ⇑f.toContinuousMap = f := rfl
 lemma toContinuousMap_injective : Injective (toContinuousMap : C(X, R)₀ → C(X, R)) :=
   fun _ _ h ↦ congr(.mk $h _)
 
+lemma toZeroHom_injective : Injective (toZeroHom : C(X, R)₀ → ZeroHom X R) :=
+  fun _ _ h ↦ ext fun x ↦ congr($h x)
+
 lemma range_toContinuousMap :
     range (toContinuousMap : C(X, R)₀ → C(X, R)) = {f : C(X, R) | f 0 = 0} :=
   Set.ext fun f ↦ ⟨fun ⟨f', hf'⟩ ↦ hf' ▸ map_zero f', fun hf ↦ ⟨⟨f, hf⟩, rfl⟩⟩
 
+lemma range_toZeroHom :
+    range (toZeroHom : C(X, R)₀ → ZeroHom X R) = {f : ZeroHom X R | Continuous f} :=
+  Set.ext fun f ↦ ⟨fun ⟨f', hf'⟩ ↦ hf' ▸ f'.continuous, fun hf ↦ ⟨⟨⟨f, hf⟩, f.map_zero⟩, rfl⟩⟩
+
 /-- Composition of continuous maps which map zero to zero. -/
 def comp (g : C(Y, R)₀) (f : C(X, Y)₀) : C(X, R)₀ where
   toContinuousMap := g.toContinuousMap.comp f.toContinuousMap
-  map_zero' := show g (f 0) = 0 from map_zero f ▸ map_zero g
+  __ := g.toZeroHom.comp f.toZeroHom
 
 @[simp]
 lemma comp_apply (g : C(Y, R)₀) (f : C(X, Y)₀) (x : X) : g.comp f x = g (f x) := rfl
 
 @[simp]
 theorem coe_comp (g : C(Y, R)₀) (f : C(X, Y)₀) : g.comp f = g ∘ f := rfl
+
+@[simp]
+lemma toContinuousMap_comp (g : C(Y, R)₀) (f : C(X, Y)₀) :
+    (g.comp f).toContinuousMap = g.toContinuousMap.comp f.toContinuousMap :=
+  rfl
+
+@[simp]
+lemma toZeroHom_comp (g : C(Y, R)₀) (f : C(X, Y)₀) :
+    (g.comp f).toZeroHom = g.toZeroHom.comp f.toZeroHom :=
+  rfl
 
 instance instPartialOrder [PartialOrder R] : PartialOrder C(X, R)₀ := fast_instance%
   .lift _ DFunLike.coe_injective
@@ -155,6 +171,23 @@ lemma toContinuousMap_id {s : Set R} [Fact (0 ∈ s)] :
     (ContinuousMapZero.id s).toContinuousMap = .restrict s (.id R) :=
   rfl
 
+/-- `ZeroHom`s on a discrete space `X` are equivalent to elements of `C(X, R)₀`. -/
+def ofZeroHom [DiscreteTopology X] : ZeroHom X R ≃ C(X, R)₀ where
+  toFun f := { f with }
+  invFun f := f.toZeroHom
+
+@[simp]
+lemma coe_ofZeroHom [DiscreteTopology X] (f : ZeroHom X R) : ⇑(ofZeroHom f) = f :=
+  rfl
+
+@[simp]
+lemma coe_ofZeroHom_symm [DiscreteTopology X] (f : C(X, R)₀) : ⇑(ofZeroHom.symm f) = f :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_symm [DiscreteTopology X] (f : C(X, R)₀) : ofZeroHom.symm f = f.toZeroHom :=
+  rfl
+
 end Basic
 
 section mkD
@@ -176,15 +209,15 @@ noncomputable def mkD [Zero X] (f : X → R) (default : C(X, R)₀) : C(X, R)₀
 
 lemma mkD_of_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : Continuous f) (hf₀ : f 0 = 0) :
     mkD f g = ⟨⟨f, hf⟩, hf₀⟩ := by
-  simp only [mkD, And.intro hf hf₀, true_and, ↓reduceDIte]
+  simp [mkD, And.intro hf hf₀, ↓reduceDIte]
 
 lemma mkD_of_not_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : ¬ Continuous f) :
     mkD f g = g := by
-  simp only [mkD, not_and_of_not_left _ hf, ↓reduceDIte]
+  simp [mkD, not_and_of_not_left _ hf, ↓reduceDIte]
 
 lemma mkD_of_not_zero [Zero X] {f : X → R} {g : C(X, R)₀} (hf : f 0 ≠ 0) :
     mkD f g = g := by
-  simp only [mkD, not_and_of_not_right _ hf, ↓reduceDIte]
+  simp [mkD, not_and_of_not_right _ hf, ↓reduceDIte]
 
 lemma mkD_apply_of_continuous [Zero X] {f : X → R} {g : C(X, R)₀} {x : X}
     (hf : Continuous f) (hf₀ : f 0 = 0) :
@@ -284,6 +317,25 @@ instance {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R] :
 protected lemma coe_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
     (m : M) (f : C(X, R)₀) : ⇑(m • f) = m • f := rfl
 
+@[simp]
+lemma ofZeroHom_zero [DiscreteTopology X] [Zero R] : ofZeroHom (0 : ZeroHom X R) = 0 :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_add [DiscreteTopology X] [AddZeroClass R] [ContinuousAdd R] (f g : ZeroHom X R) :
+    ofZeroHom (f + g) = ofZeroHom f + ofZeroHom g :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_mul [DiscreteTopology X] [MulZeroClass R] [ContinuousMul R] (f g : ZeroHom X R) :
+    ofZeroHom (f * g) = ofZeroHom f * ofZeroHom g :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_smul [DiscreteTopology X] {M : Type*} [Zero R] [SMulZeroClass M R]
+    [ContinuousConstSMul M R] (m : M) (f : ZeroHom X R) : ofZeroHom (m • f) = m • ofZeroHom f :=
+  rfl
+
 section AddCommMonoid
 
 variable [AddCommMonoid R] [ContinuousAdd R]
@@ -335,6 +387,11 @@ instance instStarModule [StarRing R] {M : Type*} [SMulZeroClass M R] [Continuous
   star_smul r f := ext fun x ↦ star_smul r (f x)
 
 @[simp] lemma coe_star [StarRing R] [ContinuousStar R] (f : C(X, R)₀) : ⇑(star f) = star ⇑f := rfl
+
+@[simp]
+lemma ofZeroHom_star [DiscreteTopology X] [StarRing R] [ContinuousStar R] (f : ZeroHom X R) :
+    ofZeroHom (star f) = star (ofZeroHom f) :=
+  rfl
 
 instance [StarRing R] [ContinuousStar R] [TrivialStar R] : TrivialStar C(X, R)₀ where
   star_trivial _ := DFunLike.ext _ _ fun _ ↦ star_trivial _
@@ -412,6 +469,32 @@ instance : ContinuousNeg C(X, R)₀ where
 
 end Ring
 
+section OfFun
+
+variable [DiscreteTopology X] [DecidableEq X]
+variable [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [ContinuousStar R]
+
+variable (R) in
+/-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
+value at `0` to `0`, bundled as a non-unital star algebra homomorphism.
+
+Since `C(X, R)₀` is designed to be used only with the non-unital continuous functional calculus,
+we only provide the bundling as a `NonUnitalStarAlgHom`. -/
+noncomputable def ofFun : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
+  toFun f := ofZeroHom (ZeroHom.ofFun f)
+  map_smul' c f := by simp
+  map_zero' := by simp
+  map_add' f g := by simp
+  map_mul' f g := by simp
+  map_star' f := by simp
+
+@[simp]
+lemma ofFun_apply (f : X → R) (x : X) :
+    ofFun R f x = Function.update f 0 0 x :=
+  rfl
+
+end OfFun
+
 end Algebra
 
 section UniformSpace
@@ -466,7 +549,7 @@ variable (R) in
 /-- The functor `C(·, R)₀` from topological spaces with zero (and `ContinuousMapZero` maps) to
 non-unital star algebras. -/
 @[simps]
-def nonUnitalStarAlgHom_precomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(X, R)₀ where
+def nonUnitalStarAlgHomPrecomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(X, R)₀ where
   toFun g := g.comp f
   map_zero' := rfl
   map_add' _ _ := rfl
@@ -474,11 +557,17 @@ def nonUnitalStarAlgHom_precomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(
   map_star' _ := rfl
   map_smul' _ _ := rfl
 
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_precomp := nonUnitalStarAlgHomPrecomp
+
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_precomp_apply := nonUnitalStarAlgHomPrecomp_apply
+
 variable (X) in
 /-- The functor `C(X, ·)₀` from non-unital topological star algebras (with non-unital continuous
 star homomorphisms) to non-unital star algebras. -/
 @[simps apply]
-def nonUnitalStarAlgHom_postcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ) :
+def nonUnitalStarAlgHomPostcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ) :
     C(X, R)₀ →⋆ₙₐ[M] C(X, S)₀ where
   toFun := .comp ⟨⟨φ, hφ⟩, by simp⟩
   map_zero' := ext <| by simp
@@ -487,6 +576,12 @@ def nonUnitalStarAlgHom_postcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ
   map_star' _ := ext <| by simp [map_star]
   map_smul' r f := ext <| by simp
 
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_postcomp := nonUnitalStarAlgHomPostcomp
+
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_postcomp_apply := nonUnitalStarAlgHomPostcomp_apply
+
 variable (R) in
 /-- Precomposition with a homeomorphism of the domains sending `0 : X` to `0 : Y` as a star
 algebra equivalence between `C(Y, R)₀` and `C(X, R)₀`. -/
@@ -494,8 +589,8 @@ algebra equivalence between `C(Y, R)₀` and `C(X, R)₀`. -/
 def starAlgEquivPrecomp (f : X ≃ₜ Y) (hf : f 0 = 0) :
     C(Y, R)₀ ≃⋆ₐ[R] C(X, R)₀ :=
   .ofNonUnitalStarAlgHom
-    (nonUnitalStarAlgHom_precomp R ⟨f.toContinuousMap, by simpa⟩)
-    (nonUnitalStarAlgHom_precomp R ⟨f.symm.toContinuousMap, by simpa using congr(f.symm $hf.symm)⟩)
+    (nonUnitalStarAlgHomPrecomp R ⟨f.toContinuousMap, by simpa⟩)
+    (nonUnitalStarAlgHomPrecomp R ⟨f.symm.toContinuousMap, by simpa using congr(f.symm $hf.symm)⟩)
     (by ext; simp) (by ext; simp)
 
 end CompHoms

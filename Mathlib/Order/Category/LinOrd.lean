@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Category.Lat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Category of linear orders
 
@@ -17,7 +14,6 @@ This defines `LinOrd`, the category of linear orders with monotone maps.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -129,13 +125,13 @@ instance : Inhabited LinOrd :=
 
 instance hasForgetToLat : HasForget₂ LinOrd Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom (OrderHomClass.toLatticeHom _ _ f.hom)
+  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
 
 /-- Constructs an equivalence between linear orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : LinOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
