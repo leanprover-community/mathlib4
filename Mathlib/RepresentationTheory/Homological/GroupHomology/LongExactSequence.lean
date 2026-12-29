@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-
 /-!
 # Long exact sequence in group homology
 
@@ -173,8 +171,8 @@ theorem δ₁_apply
     simp [← hx, chainsIso₁])
 
 /-- `S.map (chainsFunctor k G)` is short exact in each degree. -/
-lemma map_chainsFunctor_eval_shortExact (n : ℕ) :
-    ShortExact (X.map <| chainsFunctor k G ⋙ HomologicalComplex.eval (ModuleCat k) (.down ℕ) n) :=
+lemma map_chainsFunctor_eval_shortExact (n : ℕ) : ShortExact
+    (X.map <| chainsFunctor k G ⋙ HomologicalComplex.eval (ModuleCat.{u} k) (.down ℕ) n) :=
   (map_chainsFunctor_shortExact hX).map_of_exact (HomologicalComplex.eval ..)
 
 end groupHomology

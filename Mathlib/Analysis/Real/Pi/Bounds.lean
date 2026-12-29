@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-set_option doc.verso.module false
-
 /-!
 # Pi
 
@@ -130,7 +128,7 @@ end Tactic
 
 /-!
 The below witnesses were generated using the following Mathematica script:
-```mathematica
+```code mathematica
 bound[a_, Iters -> n_, Rounding -> extra_, Precision -> prec_] := Module[{r0, r, r2, diff, sign},
   On[Assert];
   sign = If[a >= \[Pi], Print["upper"]; 1, Print["lower"]; -1];

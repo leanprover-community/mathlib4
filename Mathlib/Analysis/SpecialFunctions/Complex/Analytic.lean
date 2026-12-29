@@ -56,7 +56,7 @@ theorem AnalyticWithinAt.cpow (fa : AnalyticWithinAt ℂ f s x) (ga : AnalyticWi
   have e : (fun z ↦ f z ^ g z) =ᶠ[𝓝[insert x s] x] fun z ↦ exp (log (f z) * g z) := by
     filter_upwards [(fa.continuousWithinAt_insert.eventually_ne (slitPlane_ne_zero m))]
     intro z fz
-    simp only [fz, cpow_def, ite_false]
+    simp [fz, cpow_def]
   apply AnalyticWithinAt.congr_of_eventuallyEq_insert _ e
   exact ((fa.clog m).mul ga).cexp
 
@@ -172,7 +172,7 @@ theorem hasFPowerSeriesAt_clog_one :
   ext n
   simp only [FormalMultilinearSeries.apply_eq_prod_smul_coeff, Finset.prod_const_one,
     FormalMultilinearSeries.coeff_ofScalars, smul_eq_mul, one_mul]
-  obtain _ | n := n
+  obtain - | n := n
   · simp
   simp [iteratedDeriv_succ_log one_mem_slitPlane, Nat.factorial_succ, pow_succ]
   field_simp [show n.factorial ≠ 0 by positivity]
