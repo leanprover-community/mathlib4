@@ -12,6 +12,7 @@ public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.GroupTheory.Complement
 
 import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.RingTheory.IntegralDomain
 
 /-! # Cyclicity of the units of `ZMod n`
 

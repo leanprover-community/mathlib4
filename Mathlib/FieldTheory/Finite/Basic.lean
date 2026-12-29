@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.ZMod.ValMinAbs
 public import Mathlib.FieldTheory.Finiteness
 public import Mathlib.FieldTheory.Galois.Notation
 public import Mathlib.FieldTheory.Perfect
 
+import Mathlib.Algebra.CharP.Reduced
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import Mathlib.RingTheory.IntegralDomain
 
 /-!
 # Finite fields

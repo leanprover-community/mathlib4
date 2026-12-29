@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.KummerPolynomial
 public import Mathlib.FieldTheory.Separable
 
+import Mathlib.Algebra.CharP.Reduced
+
 /-!
 # Perfect fields and rings
 
@@ -452,7 +454,7 @@ a map from the set of roots of `Polynomial.expand R p f` to the set of roots of 
 It's given by `x ↦ x ^ p`, see `rootsExpandToRoots_apply`. -/
 noncomputable def rootsExpandToRoots : (expand R p f).roots.toFinset ↪ f.roots.toFinset where
   toFun x := ⟨x ^ p, roots_expand_image_frobenius_subset p f (Finset.mem_image_of_mem _ x.property)⟩
-  inj' _ _ h := Subtype.ext (frobenius_inj R p <| Subtype.ext_iff.1 h)
+  inj' _ _ h := by exact Subtype.ext (frobenius_inj R p <| Subtype.ext_iff.1 h)
 
 @[simp]
 theorem rootsExpandToRoots_apply (x) : (rootsExpandToRoots p f x : R) = x ^ p := rfl
@@ -464,7 +466,7 @@ noncomputable def rootsExpandPowToRoots :
     (expand R (p ^ n) f).roots.toFinset ↪ f.roots.toFinset where
   toFun x := ⟨x ^ p ^ n,
     roots_expand_pow_image_iterateFrobenius_subset p n f (Finset.mem_image_of_mem _ x.property)⟩
-  inj' _ _ h := Subtype.ext (iterateFrobenius_inj R p n <| Subtype.ext_iff.1 h)
+  inj' _ _ h := by exact Subtype.ext (iterateFrobenius_inj R p n <| Subtype.ext_iff.1 h)
 
 @[simp]
 theorem rootsExpandPowToRoots_apply (x) : (rootsExpandPowToRoots p n f x : R) = x ^ p ^ n := rfl

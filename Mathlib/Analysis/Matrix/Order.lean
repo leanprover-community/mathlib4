@@ -12,6 +12,8 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.RCLike.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
 /-!
 # The partial order on matrices
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.Perfect
 
+import Mathlib.Algebra.CharP.Reduced
+
 /-!
 # The perfect closure of a characteristic `p` ring
 

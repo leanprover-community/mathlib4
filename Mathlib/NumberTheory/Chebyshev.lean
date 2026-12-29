@@ -13,6 +13,7 @@ import Mathlib.Algebra.GCDMonoid.FinsetLemmas
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
+import Mathlib.Data.Nat.Choose.Factorization
 import Mathlib.Data.Nat.Prime.Int
 
 /-!

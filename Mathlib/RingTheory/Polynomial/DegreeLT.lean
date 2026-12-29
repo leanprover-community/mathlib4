@@ -5,6 +5,7 @@ Authors: Anne Baanen, Kenny Lau
 -/
 module
 
+public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.LinearAlgebra.Determinant
 
