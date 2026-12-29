@@ -8,13 +8,17 @@ module
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
 /-!
-# Uniformly locally doubling measures
+# Locally doubling measures
 
 A uniformly locally doubling measure `μ` on a metric space is a measure for which there exists a
 constant `C` such that for all sufficiently small radii `ε`, and for any centre, the measure of a
 ball of radius `2 * ε` is bounded by `C` times the measure of the concentric ball of radius `ε`.
 
-This file records basic facts about uniformly locally doubling measures.
+A locally doubling measure is a measure that satisfies a similar estimate near each point `x`,
+with both the constant `C` and the scale of sufficiently small radii allowed to depend on `x`.
+
+This file records basic facts about uniformly locally doubling measures
+and locally doubling measures.
 
 ## Main definitions
 
@@ -22,6 +26,8 @@ This file records basic facts about uniformly locally doubling measures.
   typeclass).
 * `IsUnifLocDoublingMeasure.doublingConstant`: a function yielding the doubling constant `C`
   appearing in the definition of a uniformly locally doubling measure.
+* `IsLocDoublingMeasure`: the definition of a (non-uniform) locally doubling measure
+  (as a typeclass).
 -/
 
 @[expose] public section
@@ -144,3 +150,50 @@ theorem measure_mul_le_scalingConstantOf_mul {K : ℝ} {x : X} {t r : ℝ} (ht :
   (eventually_measure_mul_le_scalingConstantOf_mul μ K).choose_spec.2 x t r ht hr
 
 end IsUnifLocDoublingMeasure
+
+/--
+A measure `μ` is said to be a locally doubling measure if for each point `x`
+there exists a constant `C` such that for all sufficiently small radii `r`,
+the measure of the closed ball `closedBall x (2 * r)` is bounded by `C`
+times the measure of the concentric ball `closedBall x r`.
+
+In contrast to `IsUnifLocDoublingMeasure`, both the constant `C`
+and the scale below which the estimate holds are allowed to depend on `x`.
+-/
+class IsLocDoublingMeasure {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
+    (μ : Measure X) : Prop where
+  exists_measure_closedBall_le_mul' (x : X) :
+    ∃ C : ℝ≥0, ∀ᶠ r in 𝓝[>] 0, μ (closedBall x (2 * r)) ≤ C * μ (closedBall x r)
+
+namespace IsLocDoublingMeasure
+
+variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] (μ : Measure X)
+
+instance (priority := 100) of_isUnifLocDoublingMeasure [IsUnifLocDoublingMeasure μ] :
+    IsLocDoublingMeasure μ where
+  exists_measure_closedBall_le_mul' x :=
+    (IsUnifLocDoublingMeasure.exists_measure_closedBall_le_mul μ).imp fun _C hC ↦
+      hC.mono fun _r hr ↦ hr x
+
+/-- If `μ` is a locally doubling measure, then for any point `x` and any factor `K`,
+the measure of `closedBall x (K * r)` is bounded by a constant times the measure of `closedBall x r`
+for all sufficiently small `r`. The constant depends on `x` and `K`. -/
+theorem exists_measure_closedBall_le_mul [IsLocDoublingMeasure μ] (x : X) (K : ℝ) :
+    ∃ C : ℝ≥0, ∀ᶠ r in 𝓝[>] 0, μ (closedBall x (K * r)) ≤ C * μ (closedBall x r) := by
+  obtain ⟨C, hC⟩ := exists_measure_closedBall_le_mul' (μ := μ) x
+  suffices ∀ n, ∀ᶠ r in 𝓝[>] 0, μ (closedBall x ((2 : ℝ) ^ n * r)) ≤ C ^ n * μ (closedBall x r) by
+    rcases pow_unbounded_of_one_lt K one_lt_two with ⟨n, hn⟩
+    use C ^ n
+    filter_upwards [eventually_mem_nhdsWithin, this n] with r hr₀ hr
+    rw [mem_Ioi] at hr₀
+    grw [hn.le, ENNReal.coe_pow]
+    exact hr
+  intro n
+  induction n with
+  | zero => simp
+  | succ n ihn =>
+    replace ihn := eventually_nhdsGT_zero_mul_left (two_pos : 0 < (2 : ℝ)) ihn
+    filter_upwards [ihn, hC] with r hrn hr
+    grw [pow_succ, mul_assoc, hrn, hr, ← mul_assoc, pow_succ]
+
+end IsLocDoublingMeasure

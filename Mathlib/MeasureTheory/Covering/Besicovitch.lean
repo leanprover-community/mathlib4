@@ -5,6 +5,7 @@ Authors: Sébastien Gouëzel
 -/
 module
 
+public import Mathlib.MeasureTheory.Covering.ClosedBallCovering
 public import Mathlib.MeasureTheory.Covering.Differentiation
 
 /-!
@@ -47,6 +48,12 @@ context to make them more easily usable.
   statement of the topological Besicovitch theorem, it becomes irrelevant for the measurable one.
   Therefore, this statement is expressed using the `Prop`-valued
   typeclass `HasBesicovitchCovering`.
+* `VitaliFilterFamily.besicovitch` is the Vitali filter family
+  given by the measurable Besicovitch covering theorem.
+  Its filter at `x` consists of small closed balls centered at `x`.
+
+We also prove that any outer regular measure in such a space has the closed ball covering property,
+see `MeasureTheory.Measure.ClosedBallCoveringMeasure`.
 
 We also restate the following specialized versions of general theorems on differentiation of
 measures:
@@ -849,6 +856,72 @@ theorem exists_disjoint_closedBall_covering_ae (μ : Measure X) [SFinite μ] (f 
   simp only [graphOn, forall_mem_image, biUnion_image, hinj.pairwiseDisjoint_image] at *
   exact ⟨t, r, countable_of_injective_of_countable_image hinj v_count, vs, vg, μv, v_disj⟩
 
+/-- In a space with the Besicovitch property, any null set `s` can be covered with closed balls
+whose measures add up to at most `ε`, for any positive `ε`. This works even if one restricts the set
+of allowed radii around a point `x` to a set `f x` which accumulates at `0`. -/
+theorem exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero (μ : Measure X)
+    [μ.OuterRegular] {ε : ℝ≥0∞} (hε : ε ≠ 0) (f : X → Set ℝ) {s : Set X} (hμs : μ s = 0)
+    (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
+    ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
+      s ⊆ ⋃ x ∈ t, closedBall x (r x) ∧ ∑' x : t, μ (closedBall x (r x)) ≤ ε := by
+  /- By the topological Besicovitch theorem, one may cover `s` with at most `N` disjoint
+    subfamilies of balls. Making sure that they are all included in a neighborhood `U` of `s` of
+    measure at most `ε / N`, the sum of their measures is at most `ε`. -/
+  obtain ⟨N, τ, hτ, H⟩ : ∃ N τ, 1 < τ ∧ IsEmpty (Besicovitch.SatelliteConfig X N τ) :=
+    HasBesicovitchCovering.no_satelliteConfig
+  obtain ⟨U, hsU, hUo, hμU⟩ : ∃ U ⊇ s, IsOpen U ∧ μ U < ε / N :=
+    s.exists_isOpen_lt_of_lt _ <| by
+      rw [hμs]
+      exact ENNReal.div_pos hε (ENNReal.natCast_ne_top N)
+  have : ∀ x ∈ s, ∃ r ∈ f x ∩ Ioo (0 : ℝ) 1, closedBall x r ⊆ U := by
+    intro x hx
+    rcases Metric.mem_nhds_iff.1 (hUo.mem_nhds (hsU hx)) with ⟨R, hR₀, hR⟩
+    rcases hf x hx (min R 1) (lt_min hR₀ zero_lt_one) with ⟨r, hrf, hr₀, hr⟩
+    rw [lt_min_iff] at hr
+    exact ⟨r, ⟨hrf, hr₀, hr.2⟩, (closedBall_subset_ball hr.1).trans hR⟩
+  choose! r hr hrU using this
+  let q : BallPackage s X :=
+    { c := (↑)
+      r := fun x ↦ r x
+      rpos := fun x ↦ (hr x x.property).2.1
+      r_bound := 1
+      r_le := fun x ↦ (hr x x.property).2.2.le }
+  obtain ⟨S, S_disj, hS⟩ : ∃ S : Fin N → Set s,
+      (∀ i, (S i).PairwiseDisjoint fun j ↦ closedBall (q.c j) (q.r j)) ∧
+        range q.c ⊆ ⋃ i : Fin N, ⋃ j ∈ S i, ball (q.c j) (q.r j) :=
+    exist_disjoint_covering_families hτ H q
+  have S_count : ∀ i, (S i).Countable := fun i ↦
+    (S_disj i).countable_of_nonempty_interior fun j _ ↦
+      (nonempty_ball.2 (q.rpos j)).mono ball_subset_interior_closedBall
+  have hts : ⋃ i, ((↑) : s → X) '' S i ⊆ s :=
+    iUnion_subset fun i ↦ image_subset_iff.2 fun x _ ↦ x.property
+  refine ⟨⋃ i, (↑) '' S i, r, countable_iUnion fun i ↦ (S_count i).image _, hts,
+    fun x hx ↦ (hr x (hts hx)).1, fun x hx ↦ ?_, ?_⟩
+  · obtain ⟨i, j, hj, hxj⟩ : ∃ i, ∃ j ∈ S i, x ∈ ball (q.c j) (q.r j) := by
+      simpa only [mem_iUnion, exists_prop] using hS ⟨⟨x, hx⟩, rfl⟩
+    exact mem_biUnion (mem_iUnion.2 ⟨i, mem_image_of_mem _ hj⟩) (ball_subset_closedBall hxj)
+  · calc
+      ∑' x : ↥(⋃ i, ((↑) : s → X) '' S i), μ (closedBall x (r x))
+        ≤ ∑ i : Fin N, ∑' x : ((↑) : s → X) '' S i, μ (closedBall x (r x)) :=
+          tsum_iUnion_le (fun x ↦ μ (closedBall x (r x))) _
+      _ = ∑ i : Fin N, μ (⋃ x ∈ ((↑) : s → X) '' S i, closedBall x (r x)) :=
+          Finset.sum_congr rfl fun i _ ↦ .symm <| measure_biUnion ((S_count i).image _)
+            (Subtype.val_injective.injOn.pairwiseDisjoint_image.2 (S_disj i))
+            fun _ _ ↦ measurableSet_closedBall
+      _ ≤ ∑ _i : Fin N, ε / N := by
+        gcongr with i
+        grw [← hμU]
+        refine measure_mono <| iUnion₂_subset fun y hy ↦ ?_
+        obtain ⟨y, -, rfl⟩ := hy
+        exact hrU y y.property
+      _ ≤ ε := by simp only [Finset.card_fin, Finset.sum_const, nsmul_eq_mul, ENNReal.mul_div_le]
+
+instance closedBallCoveringMeasure (μ : Measure X) [μ.OuterRegular] :
+    μ.ClosedBallCoveringMeasure where
+  exists_covering' hε f _ hμs hf :=
+    exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ hε f hμs fun x hx _δ hδ ↦
+      ((hf x hx).and_eventually (Ioo_mem_nhdsGT hδ)).exists
+
 /-- In a space with the Besicovitch property, any set `s` can be covered with balls whose measures
 add up to at most `μ s + ε`, for any positive `ε`. This works even if one restricts the set of
 allowed radii around a point `x` to a set `f x` which accumulates at `0`. -/
@@ -857,161 +930,102 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure X) [SFinite μ]
     (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
     ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
       (s ⊆ ⋃ x ∈ t, closedBall x (r x)) ∧ (∑' x : t, μ (closedBall x (r x))) ≤ μ s + ε := by
-  /- For the proof, first cover almost all `s` with disjoint balls thanks to the usual Besicovitch
-    theorem. Taking the balls included in a well-chosen open neighborhood `u` of `s`, one may
-    ensure that their measures add at most to `μ s + ε / 2`. Let `s'` be the remaining set, of
-    measure `0`. Applying the other version of Besicovitch, one may cover it with at most `N`
-    disjoint subfamilies. Making sure that they are all included in a neighborhood `v` of `s'` of
-    measure at most `ε / (2 N)`, the sum of their measures is at most `ε / 2`,
-    completing the proof. -/
   classical
-  obtain ⟨u, su, u_open, μu⟩ : ∃ U, U ⊇ s ∧ IsOpen U ∧ μ U ≤ μ s + ε / 2 :=
-    Set.exists_isOpen_le_add _ _
-      (by
-        simpa only [or_false, Ne, ENNReal.div_eq_zero_iff, ENNReal.ofNat_ne_top] using hε)
-  have : ∀ x ∈ s, ∃ R > 0, ball x R ⊆ u := fun x hx =>
-    Metric.mem_nhds_iff.1 (u_open.mem_nhds (su hx))
-  choose! R hR using this
-  obtain ⟨t0, r0, t0_count, t0s, hr0, μt0, t0_disj⟩ :
-    ∃ (t0 : Set X) (r0 : X → ℝ), t0.Countable ∧ t0 ⊆ s ∧
-      (∀ x ∈ t0, r0 x ∈ f x ∩ Ioo 0 (R x)) ∧ μ (s \ ⋃ x ∈ t0, closedBall x (r0 x)) = 0 ∧
-        t0.PairwiseDisjoint fun x => closedBall x (r0 x) :=
-    exists_disjoint_closedBall_covering_ae μ f s hf R fun x hx => (hR x hx).1
-  -- we have constructed an almost everywhere covering of `s` by disjoint balls. Let `s'` be the
-  -- remaining set.
-  let s' := s \ ⋃ x ∈ t0, closedBall x (r0 x)
-  have s's : s' ⊆ s := sdiff_subset
-  obtain ⟨N, τ, hτ, H⟩ : ∃ N τ, 1 < τ ∧ IsEmpty (Besicovitch.SatelliteConfig X N τ) :=
-    HasBesicovitchCovering.no_satelliteConfig
-  obtain ⟨v, s'v, v_open, μv⟩ : ∃ v, v ⊇ s' ∧ IsOpen v ∧ μ v ≤ μ s' + ε / 2 / N :=
-    Set.exists_isOpen_le_add _ _
-      (by simp only [ne_eq, ENNReal.div_eq_zero_iff, hε, ENNReal.ofNat_ne_top, or_self,
-          ENNReal.natCast_ne_top, not_false_eq_true])
-  have : ∀ x ∈ s', ∃ r1 ∈ f x ∩ Ioo (0 : ℝ) 1, closedBall x r1 ⊆ v := by
-    intro x hx
-    rcases Metric.mem_nhds_iff.1 (v_open.mem_nhds (s'v hx)) with ⟨r, rpos, hr⟩
-    rcases hf x (s's hx) (min r 1) (lt_min rpos zero_lt_one) with ⟨R', hR'⟩
-    use R', ⟨hR'.1, hR'.2.1, hR'.2.2.trans_le (min_le_right _ _)⟩
-    grw [hR'.2.2, min_le_left, hr]
-  choose! r1 hr1 using this
-  let q : BallPackage s' X :=
-    { c := fun x => x
-      r := fun x => r1 x
-      rpos := fun x => (hr1 x.val x.property).1.2.1
-      r_bound := 1
-      r_le := fun x => (hr1 x.val x.property).1.2.2.le }
-  -- by Besicovitch, we cover `s'` with at most `N` families of disjoint balls, all included in
-  -- a suitable neighborhood `v` of `s'`.
-  obtain ⟨S, S_disj, hS⟩ :
-    ∃ S : Fin N → Set s',
-      (∀ i : Fin N, (S i).PairwiseDisjoint fun j => closedBall (q.c j) (q.r j)) ∧
-        range q.c ⊆ ⋃ i : Fin N, ⋃ j ∈ S i, ball (q.c j) (q.r j) :=
-    exist_disjoint_covering_families hτ H q
-  have S_count : ∀ i, (S i).Countable := by
-    intro i
-    apply (S_disj i).countable_of_nonempty_interior fun j _ => ?_
-    have : (ball (j : X) (r1 j)).Nonempty := nonempty_ball.2 (q.rpos _)
-    exact this.mono ball_subset_interior_closedBall
-  let r x := if x ∈ s' then r1 x else r0 x
-  have r_t0 : ∀ x ∈ t0, r x = r0 x := by
-    intro x hx
-    have : x ∉ s' := fun hxs' ↦ hxs'.2 <| mem_iUnion₂.2
-      ⟨x, hx, mem_closedBall_self (hr0 x hx).2.1.le⟩
-    simp [r, this]
-  -- the desired covering set is given by the union of the families constructed in the first and
-  -- second steps.
-  refine ⟨t0 ∪ ⋃ i : Fin N, ((↑) : s' → X) '' S i, r, ?_, ?_, ?_, ?_, ?_⟩
-  -- it remains to check that they have the desired properties
-  · exact t0_count.union (countable_iUnion fun i => (S_count i).image _)
-  · simp only [t0s, true_and, union_subset_iff, image_subset_iff, iUnion_subset_iff]
-    intro i x _
-    exact s's x.property
-  · intro x hx
-    cases hx with
-    | inl hx =>
-      rw [r_t0 x hx]
-      exact (hr0 _ hx).1
-    | inr hx =>
-      have h'x : x ∈ s' := by
-        simp only [mem_iUnion, mem_image] at hx
-        rcases hx with ⟨i, y, -, rfl⟩
-        exact y.property
-      simp only [r, ite_eq_left h'x, (hr1 x h'x).1.1]
-  · intro x hx
-    by_cases h'x : x ∈ s'
-    · obtain ⟨i, y, ySi, xy⟩ : ∃ (i : Fin N) (y : ↥s'), y ∈ S i ∧ x ∈ ball (y : X) (r1 y) := by
-        have A : x ∈ range q.c := by
-          simpa only [q, not_exists, exists_prop, mem_iUnion, mem_closedBall, not_and,
-            not_le, mem_ofPred_eq, Subtype.range_coe_subtype, Set.mem_sdiff] using h'x
-        simpa only [mem_iUnion, mem_image, bex_def] using hS A
-      refine mem_iUnion₂.2 ⟨y, Or.inr ?_, ?_⟩
-      · simp only [mem_iUnion, mem_image]
-        exact ⟨i, y, ySi, rfl⟩
-      · have : (y : X) ∈ s' := y.property
-        simp only [r, ite_eq_left this]
-        exact ball_subset_closedBall xy
-    · obtain ⟨y, yt0, hxy⟩ : ∃ y : X, y ∈ t0 ∧ x ∈ closedBall y (r0 y) := by
-        simpa [s', hx, -mem_closedBall] using h'x
-      refine mem_iUnion₂.2 ⟨y, Or.inl yt0, ?_⟩
-      rwa [r_t0 _ yt0]
-  -- the only nontrivial property is the measure control, which we check now
-  · -- the sets in the first step have measure at most `μ s + ε / 2`
-    have A : (∑' x : t0, μ (closedBall x (r x))) ≤ μ s + ε / 2 :=
-      calc
-        (∑' x : t0, μ (closedBall x (r x))) = ∑' x : t0, μ (closedBall x (r0 x)) := by
-          congr 1; ext x; rw [r_t0 x x.property]
-        _ = μ (⋃ x : t0, closedBall x (r0 x)) := by
-          have : Encodable t0 := t0_count.toEncodable
-          rw [measure_iUnion]
-          · exact (pairwise_subtype_iff_pairwise_set _ _).2 t0_disj
-          · exact fun i => measurableSet_closedBall
-        _ ≤ μ u := by
-          apply measure_mono
-          simp only [SetCoe.forall, iUnion_subset_iff]
-          intro x hx
-          grw [(hr0 x hx).2.2, (hR x (t0s hx)).2]
-        _ ≤ μ s + ε / 2 := μu
-    -- each subfamily in the second step has measure at most `ε / (2 N)`.
-    have B : ∀ i : Fin N, (∑' x : ((↑) : s' → X) '' S i, μ (closedBall x (r x))) ≤ ε / 2 / N :=
-      fun i =>
-      calc
-        (∑' x : ((↑) : s' → X) '' S i, μ (closedBall x (r x))) =
-            ∑' x : S i, μ (closedBall x (r x)) := by
-          have : InjOn ((↑) : s' → X) (S i) := Subtype.val_injective.injOn
-          let F : S i ≃ ((↑) : s' → X) '' S i := this.bijOn_image.equiv _
-          exact (F.tsum_eq fun x => μ (closedBall x (r x))).symm
-        _ = ∑' x : S i, μ (closedBall x (r1 x)) := by
-          grind
-        _ = μ (⋃ x : S i, closedBall x (r1 x)) := by
-          have : Encodable (S i) := (S_count i).toEncodable
-          rw [measure_iUnion]
-          · exact (pairwise_subtype_iff_pairwise_set _ _).2 (S_disj i)
-          · exact fun i => measurableSet_closedBall
-        _ ≤ μ v := by
-          apply measure_mono
-          simp only [SetCoe.forall, iUnion_subset_iff]
-          intro x xs' _
-          exact (hr1 x xs').2
-        _ ≤ ε / 2 / N := by have : μ s' = 0 := μt0; rwa [this, zero_add] at μv
-    -- add up all these to prove the desired estimate
-    calc
-      (∑' x : ↥(t0 ∪ ⋃ i : Fin N, ((↑) : s' → X) '' S i), μ (closedBall x (r x))) ≤
-          (∑' x : t0, μ (closedBall x (r x))) +
-            ∑' x : ⋃ i : Fin N, ((↑) : s' → X) '' S i, μ (closedBall x (r x)) :=
-        tsum_union_le (fun x => μ (closedBall x (r x))) _ _
-      _ ≤
-          (∑' x : t0, μ (closedBall x (r x))) +
-            ∑ i : Fin N, ∑' x : ((↑) : s' → X) '' S i, μ (closedBall x (r x)) :=
-        (add_le_add le_rfl (tsum_iUnion_le (fun x => μ (closedBall x (r x))) _))
-      _ ≤ μ s + ε / 2 + ∑ i : Fin N, ε / 2 / N := by
-        gcongr
-        apply B
-      _ ≤ μ s + ε / 2 + ε / 2 := by
-        gcongr
-        simp only [Finset.card_fin, Finset.sum_const, nsmul_eq_mul, ENNReal.mul_div_le]
-      _ = μ s + ε := by rw [add_assoc, ENNReal.add_halves]
+  /- Choose an open set `U ⊇ s` such that `μ U ≤ μ s + ε / 2`.
+  Cover almost all of `s` by disjoint closed balls included in `U`,
+  then cover the remaining null set by closed balls of total measure at most `ε / 2`. -/
+  obtain ⟨U, hsU, hUo, hμU⟩ : ∃ U ⊇ s, IsOpen U ∧ μ U ≤ μ s + ε / 2 :=
+    s.exists_isOpen_le_add μ (ENNReal.half_pos hε).ne'
+  have : ∀ x ∈ s, ∃ R > 0, ball x R ⊆ U := fun x hx ↦ isOpen_iff.1 hUo x (hsU hx)
+  choose! R hR₀ hRU using this
+  obtain ⟨t₀, r₀, ht₀c, ht₀s, hr₀, hμt₀, ht₀d⟩ :=
+    exists_disjoint_closedBall_covering_ae μ f s hf R hR₀
+  obtain ⟨t₁, r₁, ht₁c, ht₁s, hr₁, hst₁, hμt₁⟩ :=
+    exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ (ENNReal.half_pos hε).ne' f
+      hμt₀ fun x hx ↦ hf x hx.1
+  have hdisj : Disjoint t₀ t₁ := by
+    refine Set.disjoint_left.2 fun x hx₀ hx₁ ↦ (ht₁s hx₁).2 ?_
+    exact mem_biUnion hx₀ <| mem_closedBall_self (hr₀ x hx₀).2.1.le
+  have hr_t₀ : ∀ x ∈ t₀, t₀.piecewise r₀ r₁ x = r₀ x := fun _ ↦ piecewise_eq_of_mem _ _ _
+  have hr_t₁ : ∀ x ∈ t₁, t₀.piecewise r₀ r₁ x = r₁ x := fun _ hx ↦
+    piecewise_eq_of_notMem _ _ _ (Set.disjoint_right.1 hdisj hx)
+  refine ⟨t₀ ∪ t₁, t₀.piecewise r₀ r₁, ht₀c.union ht₁c,
+    union_subset ht₀s (ht₁s.trans sdiff_subset), ?_, ?_, ?_⟩
+  · rintro x (hx | hx)
+    · exact hr_t₀ x hx ▸ (hr₀ x hx).1
+    · exact hr_t₁ x hx ▸ hr₁ x hx
+  · intro x hxs
+    by_cases hx : x ∈ ⋃ y ∈ t₀, closedBall y (r₀ y)
+    · rcases mem_iUnion₂.1 hx with ⟨y, hy, hxy⟩
+      exact mem_biUnion (mem_union_left _ hy) (hr_t₀ y hy ▸ hxy)
+    · rcases mem_iUnion₂.1 (hst₁ ⟨hxs, hx⟩) with ⟨y, hy, hxy⟩
+      exact mem_biUnion (mem_union_right _ hy) (hr_t₁ y hy ▸ hxy)
+  · calc
+      ∑' x : ↥(t₀ ∪ t₁), μ (closedBall x (t₀.piecewise r₀ r₁ x))
+        ≤ ∑' x : t₀, μ (closedBall x (t₀.piecewise r₀ r₁ x)) +
+            ∑' x : t₁, μ (closedBall x (t₀.piecewise r₀ r₁ x)) :=
+          tsum_union_le (fun x ↦ μ (closedBall x (t₀.piecewise r₀ r₁ x))) _ _
+      _ = μ (⋃ x ∈ t₀, closedBall x (r₀ x)) + ∑' x : t₁, μ (closedBall x (r₁ x)) := by
+        rw [measure_biUnion ht₀c ht₀d fun _ _ ↦ measurableSet_closedBall]
+        congr 1 <;> refine tsum_congr fun x ↦ ?_
+        exacts [by rw [hr_t₀ x x.property], by rw [hr_t₁ x x.property]]
+      _ ≤ μ U + ε / 2 := by
+        refine add_le_add (measure_mono <| iUnion₂_subset fun x hx ↦ ?_) hμt₁
+        exact (closedBall_subset_ball (hr₀ x hx).2.2).trans (hRU x (ht₀s hx))
+      _ ≤ μ s + ε := by grw [hμU, add_assoc, ENNReal.add_halves]
 
 /-! ## Consequences on differentiation of measures -/
+
+/-- In a space with the Besicovitch covering property,
+closed balls centered at `x` with radii tending to zero form a Vitali filter family.
+This is a restatement of the measurable Besicovitch theorem. -/
+protected def _root_.VitaliFilterFamily.besicovitch (μ : Measure X) [SFinite μ] :
+    VitaliFilterFamily μ where
+  filterAt x := (𝓝[>] 0).map (closedBall x)
+  eventually_filterAt_measurableSet _ :=
+    eventually_map.2 <| .of_forall fun _ ↦ measurableSet_closedBall
+  le_smallSets x := (tendsto_closedBall_smallSets x).mono_left nhdsWithin_le_nhds
+  exists_aeCoveringOn' P s hP := by
+    have A : ∀ x ∈ s, ∀ δ > 0, ({r | P x (closedBall x r)} ∩ Ioo 0 δ).Nonempty := fun x hx δ hδ ↦
+      ((frequently_map.1 (hP x hx)).and_eventually (Ioo_mem_nhdsGT hδ)).exists
+    obtain ⟨t, r, htc, hts, htP, hμt, htd⟩ :=
+      exists_disjoint_closedBall_covering_ae μ _ s A (fun _ ↦ 1) fun _ _ ↦ zero_lt_one
+    let f : μ.AECoveringOn t s :=
+      { covering x := closedBall x (r x)
+        countable_index := htc.to_subtype
+        pairwise_disjoint := htd.subtype
+        measurableSet_covering _ := measurableSet_closedBall
+        ae_subset_iUnion := by rwa [ae_subset, iUnion_coe_set] }
+    exact ⟨t, f, fun x ↦ ⟨x, hts x.property, (htP x x.property).1⟩⟩
+
+@[simp]
+theorem _root_.VitaliFilterFamily.filterAt_besicovitch (μ : Measure X) [SFinite μ] (x : X) :
+    (VitaliFilterFamily.besicovitch μ).filterAt x = (𝓝[>] 0).map (closedBall x) :=
+  rfl
+
+theorem _root_.VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch (μ : Measure X)
+    [SFinite μ] (x : X) :
+    Tendsto (closedBall x) (𝓝[>] 0) ((VitaliFilterFamily.besicovitch μ).filterAt x) :=
+  tendsto_map
+
+instance (μ : Measure X) [SFinite μ] (x : X) :
+    ((VitaliFilterFamily.besicovitch μ).filterAt x).NeBot :=
+  inferInstanceAs ((𝓝[>] 0).map (closedBall x)).NeBot
+
+/-- Let `ρ` be an outer measure and let `s` be a set in a space with the Besicovitch property.
+If the lower limit of the ratio `ρ (s ∩ closedBall x r) / μ (closedBall x r)` as `r → 0⁺`
+is finite for all `x ∈ s`,
+then `ρ s` is at most the lower Lebesgue integral of this limit over `s`.
+
+We assume neither that `s` is measurable, nor that `ρ` vanishes on `μ`-null sets. -/
+theorem outerMeasure_le_setLIntegral_liminfRatio_restrict {μ : Measure X} [SigmaFinite μ]
+    [μ.OuterRegular] {ρ : OuterMeasure X} {s : Set X}
+    (h : ∀ x ∈ s,
+      (VitaliFilterFamily.besicovitch μ).liminfRatio (OuterMeasure.restrict s ρ) x < ∞) :
+    ρ s ≤ ∫⁻ x in s,
+      (VitaliFilterFamily.besicovitch μ).liminfRatio (OuterMeasure.restrict s ρ) x ∂μ :=
+  (VitaliFilterFamily.besicovitch μ).outerMeasure_le_setLIntegral_liminfRatio_restrict
+    (fun _ _ ↦ le_rfl) h
 
 /-- In a space with the Besicovitch covering property, the set of closed balls with positive radius
 forms a Vitali family. This is essentially a restatement of the measurable Besicovitch theorem. -/
