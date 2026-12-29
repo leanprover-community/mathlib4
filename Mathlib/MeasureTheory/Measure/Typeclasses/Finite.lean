@@ -419,10 +419,11 @@ theorem exists_pos_ball [PseudoMetricSpace α] (x : α) (hμ : μ ≠ 0) :
     ∃ n : ℕ, 0 < μ (Metric.ball x n) :=
   exists_pos_preimage_ball id x hμ
 
-/-- If a set has zero measure in a neighborhood of each of its points, then it has zero measure
-in a second-countable space. -/
+/-- If `f : α → β` is not a.e. equal to a constant and `β` is a hereditarily Lindelöf T₁ space,
+e.g., a T₁ space with second countable topology, then there are two different points of `β`
+such that the preimages of all their neighborhoods have positive measure. -/
 theorem exists_ne_forall_mem_nhds_pos_measure_preimage {β} [TopologicalSpace β] [T1Space β]
-    [SecondCountableTopology β] [Nonempty β] {f : α → β} (h : ∀ b, ∃ᵐ x ∂μ, f x ≠ b) :
+    [HereditarilyLindelofSpace β] [Nonempty β] {f : α → β} (h : ∀ b, ∃ᵐ x ∂μ, f x ≠ b) :
     ∃ a b : β, a ≠ b ∧ (∀ s ∈ 𝓝 a, 0 < μ (f ⁻¹' s)) ∧ ∀ t ∈ 𝓝 b, 0 < μ (f ⁻¹' t) := by
   -- We use an `OuterMeasure` so that the proof works without `Measurable f`
   set m : OuterMeasure β := OuterMeasure.map f μ.toOuterMeasure
@@ -553,9 +554,10 @@ theorem measure_lt_top_of_nhdsWithin (h : IsCompact s) (hμ : ∀ x ∈ s, μ.Fi
   IsCompact.induction_on h (by simp) (fun _ _ hst ht => (measure_mono hst).trans_lt ht)
     (fun s t hs ht => (measure_union_le s t).trans_lt (ENNReal.add_lt_top.2 ⟨hs, ht⟩)) hμ
 
+@[deprecated IsLindelof.measure_zero_of_nhdsWithin +typeChanged (since := "2026-12-25")]
 theorem measure_zero_of_nhdsWithin (hs : IsCompact s) :
-    (∀ a ∈ s, ∃ t ∈ 𝓝[s] a, μ t = 0) → μ s = 0 := by
-  simpa only [← compl_mem_ae_iff] using hs.compl_mem_sets_of_nhdsWithin
+    (∀ a ∈ s, ∃ t ∈ 𝓝[s] a, μ t = 0) → μ s = 0 :=
+  hs.isLindelof.measure_zero_of_nhdsWithin
 
 end IsCompact
 

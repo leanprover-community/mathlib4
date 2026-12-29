@@ -311,20 +311,27 @@ variable (G)
 variable [TopologicalSpace α] [ContinuousConstSMul G α] [MulAction.IsMinimal G α] {K U : Set α}
 
 include G in
-/-- If measure `μ` is invariant under a group action and is nonzero on a compact set `K`, then it is
-positive on any nonempty open set. In case of a regular measure, one can assume `μ ≠ 0` instead of
-`μ K ≠ 0`, see `MeasureTheory.measure_isOpen_pos_of_smulInvariant_of_ne_zero`. -/
+/-- If measure `μ` is invariant under a group action and is nonzero on a Lindelöf set `K`
+(e.g., on a compact set), then it is positive on any nonempty open set.
+In case of a regular measure, one can assume `μ ≠ 0` instead of `μ K ≠ 0`, see
+`MeasureTheory.measure_isOpen_pos_of_smulInvariant_of_ne_zero`. -/
 @[to_additive
-/-- If measure `μ` is invariant under an additive group action and is nonzero on a compact set `K`,
-then it is positive on any nonempty open set. In case of a regular measure, one can assume `μ ≠ 0`
-instead of `μ K ≠ 0`, see `MeasureTheory.measure_isOpen_pos_of_vaddInvariant_of_ne_zero`. -/]
+/-- If measure `μ` is invariant under an additive group action and is nonzero on a Lindelöf set `K`
+(e.g., on a compact set), then it is positive on any nonempty open set.
+In case of a regular measure, one can assume `μ ≠ 0` instead of `μ K ≠ 0`, see
+`MeasureTheory.measure_isOpen_pos_of_vaddInvariant_of_ne_zero`. -/]
+theorem measure_isOpen_pos_of_smulInvariant_of_isLindelof_ne_zero (hK : IsLindelof K)
+    (hμK : μ K ≠ 0) (hU : IsOpen U) (hne : U.Nonempty) : 0 < μ U :=
+  let ⟨_t, htc, ht⟩ := hK.exists_countable_cover_smul G hU hne
+  pos_iff_ne_zero.2 fun hμU =>
+    hμK <| measure_mono_null ht <| (measure_biUnion_null_iff htc).2 fun _ _ => by rwa [measure_smul]
+
+include G in
+@[to_additive (attr := deprecated measure_isOpen_pos_of_smulInvariant_of_isLindelof_ne_zero
+  +typeChanged (since := "2026-12-25"))]
 theorem measure_isOpen_pos_of_smulInvariant_of_compact_ne_zero (hK : IsCompact K) (hμK : μ K ≠ 0)
     (hU : IsOpen U) (hne : U.Nonempty) : 0 < μ U :=
-  let ⟨t, ht⟩ := hK.exists_finite_cover_smul G hU hne
-  pos_iff_ne_zero.2 fun hμU =>
-    hμK <|
-      measure_mono_null ht <|
-        (measure_biUnion_null_iff t.countable_toSet).2 fun _ _ => by rwa [measure_smul]
+  measure_isOpen_pos_of_smulInvariant_of_isLindelof_ne_zero G hK.isLindelof hμK hU hne
 
 include G
 
@@ -342,7 +349,7 @@ variable [Measure.Regular μ]
 theorem measure_isOpen_pos_of_smulInvariant_of_ne_zero (hμ : μ ≠ 0) (hU : IsOpen U)
     (hne : U.Nonempty) : 0 < μ U :=
   let ⟨_K, hK, hμK⟩ := Regular.exists_isCompact_not_null.mpr hμ
-  measure_isOpen_pos_of_smulInvariant_of_compact_ne_zero G hK hμK hU hne
+  measure_isOpen_pos_of_smulInvariant_of_isLindelof_ne_zero G hK.isLindelof hμK hU hne
 
 @[to_additive]
 theorem measure_pos_iff_nonempty_of_smulInvariant (hμ : μ ≠ 0) (hU : IsOpen U) :

@@ -20,11 +20,10 @@ open Filter MeasureTheory
 /-- Under reasonable assumptions, sets that are codiscrete within `U` are contained in the "almost
 everywhere" filter of co-null sets. -/
 theorem ae_restrict_le_codiscreteWithin
-    {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [SecondCountableTopology X]
+    {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [HereditarilyLindelofSpace X]
     {μ : Measure X} [NullSingletonClass μ] {U : Set X} (hU : MeasurableSet U) :
     ae (μ.restrict U) ≤ codiscreteWithin U := by
   intro s hs
-  have : DiscreteTopology ↑(sᶜ ∩ U) := isDiscrete_iff_discreteTopology.mp
-    <| isDiscrete_of_codiscreteWithin ((compl_compl s).symm ▸ hs)
   rw [mem_ae_iff, Measure.restrict_apply' hU]
-  apply Set.Countable.measure_zero (TopologicalSpace.separableSpace_iff_countable.1 inferInstance)
+  exact (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete
+    (isDiscrete_of_codiscreteWithin ((compl_compl s).symm ▸ hs)) |>.measure_zero _

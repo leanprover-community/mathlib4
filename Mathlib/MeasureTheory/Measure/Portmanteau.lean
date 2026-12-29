@@ -795,7 +795,7 @@ why it is formulated for a `ProbabilityMeasure`. If needed, this could be genera
 measures or to general measures.
 -/
 lemma ProbabilityMeasure.exists_lt_measure_biUnion_of_isOpen
-    [TopologicalSpace Ω] [SecondCountableTopology Ω]
+    [TopologicalSpace Ω] [HereditarilyLindelofSpace Ω]
     {S : Set (Set Ω)} (ν : ProbabilityMeasure Ω)
     (h : ∀ (u : Set Ω), IsOpen u → ∀ x ∈ u, ∃ s ∈ S, s ∈ 𝓝 x ∧ s ⊆ u)
     {G : Set Ω} (hG : IsOpen G) {r : ℝ≥0} (hr : r < ν G) :
@@ -803,7 +803,7 @@ lemma ProbabilityMeasure.exists_lt_measure_biUnion_of_isOpen
   obtain ⟨T, TS, T_count, hT⟩ : ∃ T : Set (Set Ω), T ⊆ S ∧ T.Countable ∧ ⋃ t ∈ T, t = G := by
     have : ∀ (x : G), ∃ s ∈ S, s ∈ 𝓝 (x : Ω) ∧ s ⊆ G := fun x ↦ h G hG x x.property
     choose! s hsS hs_nhds hsG using this
-    rcases TopologicalSpace.isOpen_iUnion_countable (fun i ↦ interior (s i))
+    rcases exists_countable_biUnion_eq_iUnion_of_isOpen (U := fun i ↦ interior (s i))
       (fun i ↦ isOpen_interior) with ⟨T₀, T₀_count, hT₀⟩
     refine ⟨s '' T₀, by grind, T₀_count.image s, ?_⟩
     refine Subset.antisymm (by simp; grind) ?_
@@ -832,7 +832,7 @@ converges to a limiting probability measure. Assume also that the π-system cont
 small neighborhoods of any point. Then the sequence of probability measures converges for the
 weak topology. -/
 lemma _root_.IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem
-    [TopologicalSpace Ω] [SecondCountableTopology Ω] [OpensMeasurableSpace Ω]
+    [TopologicalSpace Ω] [HereditarilyLindelofSpace Ω] [OpensMeasurableSpace Ω]
     {S : Set (Set Ω)} (hS : IsPiSystem S) {μ : ι → ProbabilityMeasure Ω} {ν : ProbabilityMeasure Ω}
     {l : Filter ι} [l.IsCountablyGenerated]
     (hmeas : ∀ s ∈ S, MeasurableSet s)

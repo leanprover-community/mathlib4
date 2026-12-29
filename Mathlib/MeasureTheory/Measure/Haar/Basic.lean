@@ -555,9 +555,10 @@ instance regular_haarMeasure {K₀ : PositiveCompacts G} : (haarMeasure K₀).Re
 theorem haarMeasure_closure_self {K₀ : PositiveCompacts G} : haarMeasure K₀ (closure K₀) = 1 := by
   rw [K₀.isCompact.measure_closure, haarMeasure_self]
 
-/-- The Haar measure is sigma-finite in a second countable group. -/
-@[to_additive /-- The additive Haar measure is sigma-finite in a second countable group. -/]
-instance sigmaFinite_haarMeasure [SecondCountableTopology G] {K₀ : PositiveCompacts G} :
+/-- The Haar measure is σ-finite in a Lindelöf group, e.g., in a second countable group. -/
+@[to_additive /-- The additive Haar measure is σ-finite in a Lindelöf additive group,
+e.g., in a second countable additive group. -/]
+instance sigmaFinite_haarMeasure [LindelofSpace G] {K₀ : PositiveCompacts G} :
     SigmaFinite (haarMeasure K₀) := by
   have : LocallyCompactSpace G := K₀.locallyCompactSpace_of_group; infer_instance
 
