@@ -17,7 +17,7 @@ saying that `P` is a `κ`-ind object in `C`. The lemma `Functor.isCardinalIndObj
 characterizes `κ`-ind objects as (small) `κ`-filtered colimits of representable presheaves.
 We define the full subcategory `CardinalInd C κ` of `Cᵒᵖ ⥤ Type w` consisting of
 `κ`-ind objects in `C`. We show that `CardinalInd C κ` is also locally `w`-small and
-we show that the corresponding property of objects `isCardinalIndObject C κ`
+that the corresponding property of objects `isCardinalIndObject C κ`
 of `Cᵒᵖ ⥤ Type w` is closed under `κ`-filtered colimits.
 The inclusion `CardinalInd C κ ⥤ Cᵒᵖ ⥤ Type w` preserves with all limits.
 
