@@ -85,6 +85,7 @@ theorem eval_apply (v : M) (a : Dual R M) : eval R M v a = a v :=
 
 /-- A linear equivalence `Dual R R ≃ₗ[R] R` (viewing `R` as a module over itself) whose underlying
 linear map is `LinearMap.applyₗ 1` with inverse given by `LinearMap.mulRight R` -/
+@[simps! apply]
 def dualBaseRingEquiv : Dual R R ≃ₗ[R] R where
   __ := LinearMap.applyₗ 1
   invFun := LinearMap.mulRight R
@@ -92,9 +93,6 @@ def dualBaseRingEquiv : Dual R R ≃ₗ[R] R where
   right_inv := by intro; simp
 
 variable {R}
-
-@[simp]
-theorem dualBaseRingEquiv_apply (f : Dual R R) : (dualBaseRingEquiv R) f = f 1 := rfl
 
 @[simp]
 theorem dualBaseRingEquiv_symm_apply (x : R) :
