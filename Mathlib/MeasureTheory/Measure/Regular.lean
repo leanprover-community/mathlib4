@@ -199,7 +199,7 @@ closure of `k` is a compact closed set still contained in `u`, see
 @[expose] public section
 
 open Set Filter ENNReal NNReal TopologicalSpace CompleteLattice
-open scoped symmDiff Topology
+open scoped symmDiff Topology Function
 
 namespace MeasureTheory
 
@@ -432,7 +432,6 @@ instance smul_nnreal (μ : Measure X) [OuterRegular μ] (c : ℝ≥0) :
     OuterRegular (c • μ) :=
   OuterRegular.smul μ coe_ne_top
 
-open scoped Function in -- required for scoped `on` notation
 /-- If the restrictions of a measure to countably many open sets covering the space are
 outer regular, then the measure itself is outer regular. -/
 lemma of_restrict [OpensMeasurableSpace X] {μ : Measure X} {s : ℕ → Set X}
@@ -497,6 +496,41 @@ theorem ext_isOpen_isBounded {X : Type*} [PseudoMetricSpace X] {mα : Measurable
   rw [← hu, hm.measure_iUnion, hm.measure_iUnion]
   exact iSup_congr fun i ↦ hμν (f i) (hf i).2 (hf i).1
 
+/-- In the definition of an outer regular measure, it's enough to prove a non-strict inequality. -/
+theorem of_exists_le (h : ∀ A, MeasurableSet A → ∀ r > μ A, ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U ≤ r) :
+    OuterRegular μ where
+  outerRegular A hAm _r hr :=
+    let ⟨r', hAr', hr'r⟩ := exists_between hr
+    let ⟨U, hAU, hUo, hμU⟩ := h A hAm r' hAr'
+    ⟨U, hAU, hUo, hμU.trans_lt hr'r⟩
+
+/-- If `μ` is a σ-finite outer regular measure, then any measure `ν ≤ μ` is outer regular too. -/
+theorem of_le {ν : Measure X} [OuterRegular μ] [SigmaFinite μ] (hν : ν ≤ μ) : OuterRegular ν := by
+  refine .of_exists_le fun A hAm r hrA ↦ ?_
+  have (n : ℕ) : ∃ U ⊇ A ∩ spanningSets μ n, IsOpen U ∧ μ U < ⊤ ∧
+      μ (U \ (A ∩ spanningSets μ n)) < (r - ν A) / 2 * (2⁻¹) ^ n := by
+    apply MeasurableSet.exists_isOpen_sdiff_lt
+    · exact hAm.inter (measurableSet_spanningSets μ n)
+    · grw [inter_subset_right]
+      exact (measure_spanningSets_lt_top _ _).ne
+    · simp [hrA, tsub_eq_zero_iff_le]
+  choose U hsubU hUo hμU hμsub using this
+  refine ⟨⋃ n, U n, ?_, isOpen_iUnion hUo, ?_⟩
+  · grw [hsubU]
+    simp [← inter_iUnion]
+  · calc
+      ν (⋃ n, U n) ≤ ν A + ∑' n, μ (U n \ (A ∩ spanningSets μ n)) := by
+        grw [← measure_iUnion_le, ← hν _, ← measure_union_le, union_iUnion]
+        gcongr
+        grind
+      _ ≤ r := by
+        grw [hμsub, ENNReal.tsum_mul_left, ENNReal.tsum_geometric_two,
+          ENNReal.div_mul_cancel (by positivity) (by finiteness), add_tsub_cancel_of_le]
+        exact hrA.le
+
+instance [OuterRegular μ] [SigmaFinite μ] (s : Set X) : OuterRegular (μ.restrict s) :=
+  .of_le μ.restrict_le_self
+
 end OuterRegular
 
 /-- If a measure `μ` admits finite spanning open sets such that the restriction of `μ` to each set
@@ -507,6 +541,26 @@ protected theorem FiniteSpanningSetsIn.outerRegular
     OuterRegular μ :=
   OuterRegular.of_restrict (s := fun n ↦ s.set n) (fun n ↦ (s.set_mem n).2)
     (fun n ↦ (s.set_mem n).1) s.spanning.symm.subset
+
+/-- An outer regular σ-finite measure admits a finite spanning sequence of open sets.
+
+See also `MeasureTheory.Measure.finiteSpanningSetsInOpen`
+for a version with different typeclass assumptions. -/
+theorem nonempty_finiteSpanningSetsIn_isOpen_of_outerRegular [TopologicalSpace X]
+    (μ : Measure X) [OuterRegular μ] [SigmaFinite μ] :
+    Nonempty (μ.FiniteSpanningSetsIn {U | IsOpen U}) := by
+  have (n : ℕ) := (spanningSets μ n).exists_isOpen_lt_of_lt ⊤ (measure_spanningSets_lt_top μ n)
+  choose U hU hUo hμU using this
+  refine ⟨⟨U, hUo, hμU, ?_⟩⟩
+  grw [hU, iUnion_spanningSets]
+
+/-- An outer regular σ-finite measure is locally finite. -/
+instance IsLocallyFiniteMeasure.of_sigmaFinite_outerRegular [TopologicalSpace X]
+    (μ : Measure X) [OuterRegular μ] [SigmaFinite μ] : IsLocallyFiniteMeasure μ where
+  finiteAtNhds x := by
+    rcases nonempty_finiteSpanningSetsIn_isOpen_of_outerRegular μ with ⟨f⟩
+    obtain ⟨n, hn⟩ : ∃ n, x ∈ f.set n := by simp [← mem_iUnion, f.spanning]
+    exact ⟨f.set n, f.set_mem n |>.mem_nhds hn, f.finite n⟩
 
 namespace InnerRegularWRT
 

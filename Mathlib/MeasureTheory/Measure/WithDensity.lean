@@ -94,6 +94,43 @@ lemma withDensity_real_apply' [SFinite μ] (f : α → ℝ≥0∞) (s : Set α) 
     (μ.withDensity f).real s = (∫⁻ a in s, f a ∂μ).toReal := by
   rw [Measure.real, withDensity_apply' f]
 
+/-- If `μ` is an outer regular measure, and the whole space can be covered by countably many opens
+`s n` such that both `μ` and the Lebesgue integral of `f` are finite on these sets,
+then `μ.withDensity f` is outer regular. -/
+lemma Measure.OuterRegular.withDensity_of_cover [TopologicalSpace α] [OpensMeasurableSpace α]
+    [μ.OuterRegular] {f : α → ℝ≥0∞}
+    (s : ℕ → Set α) (hso : ∀ n, IsOpen (s n)) (hcov : ⋃ n, s n = univ) (hμs : ∀ n, μ (s n) ≠ ⊤)
+    (hfs : ∀ n, ∫⁻ x in s n, f x ∂μ ≠ ∞) :
+    OuterRegular (μ.withDensity f) := by
+  have : SigmaFinite μ := ⟨⟨⟨s, fun _ ↦ trivial, fun n ↦ (hμs n).lt_top, hcov⟩⟩⟩
+  refine .of_restrict (fun n ↦ ⟨fun A hA r hr ↦ ?_⟩) hso hcov.ge
+  rw [gt_iff_lt, ← tsub_pos_iff_lt] at hr
+  rcases exists_pos_setLIntegral_lt_of_measure_lt (hfs n) hr.ne' with ⟨δ, hδ₀, hδ⟩
+  have : μ.restrict (s n) A ≠ ⊤ := by
+    grw [restrict_apply hA, inter_subset_right]
+    apply hμs
+  rcases hA.exists_isOpen_sdiff_lt this hδ₀.ne' with ⟨U, hUA, hUo, hμU, hUδ⟩
+  refine ⟨U, hUA, hUo, ?_⟩
+  rw [restrict_apply' (hso _).measurableSet, withDensity_apply',
+    ← restrict_restrict hUo.measurableSet, ← sdiff_union_of_subset hUA]
+  grw [lintegral_union_le]
+  rw [← lt_tsub_iff_right]
+  convert hδ _ hUδ
+  simp [*, withDensity_apply']
+
+/-- If `μ` is a σ-finite outer regular measure and `f` has finite Lebesgue integral,
+then `μ.withDensity f` is outer regular. -/
+lemma Measure.OuterRegular.withDensity_of_lintegral_ne_top [TopologicalSpace α]
+    [OpensMeasurableSpace α] [μ.OuterRegular] [SigmaFinite μ]
+    {f : α → ℝ≥0∞} (hf : ∫⁻ x, f x ∂μ ≠ ∞) :
+    OuterRegular (μ.withDensity f) := by
+  have := fun n ↦ (spanningSets μ n).exists_isOpen_lt_of_lt ⊤ (measure_spanningSets_lt_top μ n)
+  choose U hUn hUo hμU using this
+  refine .withDensity_of_cover U hUo ?_ (fun n ↦ (hμU n).ne) ?_
+  · grw [hUn, iUnion_spanningSets]
+  · grw [setLIntegral_le_lintegral]
+    exact fun _ ↦ hf
+
 @[simp]
 lemma withDensity_zero_left (f : α → ℝ≥0∞) : (0 : Measure α).withDensity f = 0 := by
   ext s hs
@@ -110,7 +147,7 @@ lemma withDensity_mono {f g : α → ℝ≥0∞} (hfg : f ≤ᵐ[μ] g) :
     μ.withDensity f ≤ μ.withDensity g := by
   refine le_iff.2 fun s hs ↦ ?_
   rw [withDensity_apply _ hs, withDensity_apply _ hs]
-  refine setLIntegral_mono_ae' hs ?_
+  refine setLIntegral_mono_ae' hs.nullMeasurableSet ?_
   filter_upwards [hfg] with x h_le using fun _ ↦ h_le
 
 theorem le_withDensity_add (f g : α → ℝ≥0∞) :
