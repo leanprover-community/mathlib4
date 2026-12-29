@@ -318,8 +318,8 @@ def toBesselPotentialSpace : 𝓢(E, F) →L[ℂ] H^{s, p}(E, F) :=
     (toTemperedDistributionCLM E F volume)
     (toLpCLM ℂ F p (volume : Measure E) ∘L
       fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2))))
-    fun f ↦ by simpa [besselPotential] using
-      fourierMultiplierCLM_toTemperedDistributionCLM_eq (by fun_prop) _
+    (by simpa [besselPotential] using
+      fourierMultiplierCLM_toTemperedDistributionCLM_eq (by fun_prop))
 
 @[simp]
 theorem toDistr_toBesselPotentialSpace (f : 𝓢(E, F)) :
