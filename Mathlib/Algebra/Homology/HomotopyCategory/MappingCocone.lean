@@ -404,7 +404,7 @@ lemma triangleδ_f_fst_f (n : ℤ) :
     (triangleδ φ).f n ≫ (fst φ).f (n + 1) = 0 := by
   simp [mappingCocone, triangleδ, shiftMappingCoconeIso, fst,
     HomComplex.Cochain.leftShift_v (n := 1) _ (-1) 0 (by lia) (n + 1) (n + 1) (by lia) n (by lia),
-    CochainComplex.shiftFunctorCompIsoId_inv_app]
+    CochainComplex.shiftFunctorCompIsoId_inv_app_f]
 
 @[reassoc (attr := simp)]
 lemma triangleδ_shiftMappingCoconeIso_hom :
