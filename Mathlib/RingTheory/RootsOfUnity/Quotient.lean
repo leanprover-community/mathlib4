@@ -45,14 +45,14 @@ quotient map `R → R ⧸ I`. -/
 def rootsOfUnityMapQuot (n : ℕ) : rootsOfUnity n R →* (R ⧸ I)ˣ :=
   (rootsOfUnity n (R ⧸ I)).subtype.comp (restrictRootsOfUnity (Ideal.Quotient.mk I) n)
 
-@[deprecated "use `rootsOfUnityMapQuot_coe_apply`" (since := "2026-10-07")]
-theorem rootsOfUnityMapQuot_apply (n : ℕ) {x : Rˣ} (hx : x ∈ rootsOfUnity n R) :
-    rootsOfUnityMapQuot I n ⟨x, hx⟩ = Ideal.Quotient.mk I x := by rfl
-
 @[simp]
 theorem rootsOfUnityMapQuot_coe_apply (n : ℕ) (ζ : rootsOfUnity n R) :
     (I.rootsOfUnityMapQuot n ζ : R ⧸ I) = Ideal.Quotient.mk I (ζ : Rˣ) := by
   rfl
+
+@[deprecated rootsOfUnityMapQuot_coe_apply +typeChanged (since := "2026-10-07")]
+theorem rootsOfUnityMapQuot_apply (n : ℕ) {x : Rˣ} (hx : x ∈ rootsOfUnity n R) :
+    rootsOfUnityMapQuot I n ⟨x, hx⟩ = Ideal.Quotient.mk I x := by rfl
 
 /-- If `R` is a domain and `(n : R) ∉ I`, then reduction modulo `I` is injective on the `n`-th
 roots of unity. -/

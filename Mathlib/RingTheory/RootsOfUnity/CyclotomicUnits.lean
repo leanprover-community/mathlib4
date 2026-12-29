@@ -62,8 +62,7 @@ theorem restrictRootsOfUnity_injective {R S : Type*} [CommRing R] [IsDomain R] [
   contrapose hn
   obtain ⟨c, hc⟩ := sub_one_dvd_natCast_of_pow_eq_one (rootsOfUnity.coe_pow_eq_one ζ)
     (by simpa using hn)
-  have : f ((ζ : Rˣ) : R) = 1 := by
-    rw [← restrictRootsOfUnity_coe_apply, h]; rfl
+  have : f ((ζ : Rˣ) : R) = 1 := by simp [← restrictRootsOfUnity_coe_apply, h]
   rw [← map_natCast f, hc, map_mul, map_sub, this, map_one, sub_self, zero_mul]
 
 namespace IsPrimitiveRoot

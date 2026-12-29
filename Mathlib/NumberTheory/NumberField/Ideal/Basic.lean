@@ -73,8 +73,7 @@ theorem Ideal.torsionMapQuot_injective (hI₁ : absNorm I ≠ 1)
   intro ⟨x, hx⟩ ⟨y, hy⟩ h
   rw [← rootsOfUnity_eq_torsion] at hx hy
   rw [Subtype.mk_eq_mk, ← Subtype.mk_eq_mk (h := hx) (h' := hy)]
-  exact rootsOfUnityMapQuot_injective (torsionOrder K) hI₁ hI₂ <|
-    Units.ext <| by simpa [Units.ext_iff] using h
+  exact rootsOfUnityMapQuot_injective (torsionOrder K) hI₁ hI₂ <| by simpa [Units.ext_iff] using h
 
 theorem Ideal.torsionMapQuot_inj (hI₁ : absNorm I ≠ 1)
     (hI₂ : (absNorm I).Coprime (torsionOrder K)) {x y : torsion K} :
