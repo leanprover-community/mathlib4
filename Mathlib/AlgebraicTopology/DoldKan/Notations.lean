@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Notations for the Dold-Kan equivalence
 
@@ -21,7 +18,6 @@ as `N[X]` for the normalized subcomplex in the case `C` is an abelian category.
 -/
 
 public section
-
 
 @[inherit_doc]
 scoped[DoldKan] notation "K[" X "]" => AlgebraicTopology.AlternatingFaceMapComplex.obj X

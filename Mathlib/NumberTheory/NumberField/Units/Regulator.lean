@@ -18,9 +18,7 @@ We define and prove basic results about the regulator of a number field `K`.
 ## Main definitions and results
 
 * `NumberField.Units.regOfFamily`: the regulator of a family of units of `K`.
-
 * `NumberField.Units.regulator`: the regulator of the number field `K`.
-
 * `Number.Field.Units.regOfFamily_eq_det`: For any infinite place `w'`, the regulator of the
   family `u` is equal to the absolute value of the determinant of the matrix
   `(mult w * log w (u i))_i, w` where `w` runs through the infinite places distinct from `w'`.
@@ -91,7 +89,7 @@ theorem basisOfIsMaxRank_apply {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank
 theorem span_basisOfIsMaxRank {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank u) :
     (span ℤ (Set.range (basisOfIsMaxRank hu))).toAddSubgroup =
       AddSubgroup.map (logEmbedding K) (Subgroup.closure (Set.range u)).toAddSubgroup := by
-  rw [Subgroup.toAddSubgroup_closure, AddMonoidHom.map_closure, ← span_int_eq_addSubgroupClosure]
+  rw [Subgroup.toAddSubgroup_closure, AddSubgroup.map_closure, ← span_int_eq_addSubgroupClosure]
   congr; ext; simp
 
 theorem finiteIndex_iff_sup_torsion_finiteIndex (s : Subgroup (𝓞 K)ˣ) :
@@ -121,7 +119,7 @@ theorem isMaxRank_iff_closure_finiteIndex {u : Fin (rank K) → (𝓞 K)ˣ} :
         _ (logEmbeddingEquiv K).toAddEquiv, Set.range_comp, ← LinearEquiv.coe_toLinearMap,
       ← map_span (logEmbeddingEquiv K).toLinearMap,
       map_toAddSubgroup, span_int_eq_addSubgroupClosure,
-      MonoidHom.map_closure, toAddSubgroup_closure, Set.range_comp, Set.range_comp,
+      map_closure, toAddSubgroup_closure, Set.range_comp, Set.range_comp,
       QuotientGroup.coe_mk', ← Equiv.image_symm_eq_preimage]
     rfl
   have h₂ : DiscreteTopology
@@ -129,7 +127,7 @@ theorem isMaxRank_iff_closure_finiteIndex {u : Fin (rank K) → (𝓞 K)ˣ} :
     rw [← SetLike.isDiscrete_iff_discreteTopology]
     refine (inferInstance : DiscreteTopology (unitLattice K)).isDiscrete.mono ?_
     rw [SetLike.coe_subset_coe, Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩
     exact ⟨Additive.ofMul (u i), mem_top, rfl⟩
   rw [finiteIndex_iff_sup_torsion_finiteIndex, finiteIndex_iff, h₁, finiteQuotient_iff,
     unitLattice_rank, ← Set.finrank, IsMaxRank, linearIndependent_iff_card_eq_finrank_span,
@@ -209,7 +207,7 @@ theorem abs_det_eq_abs_det (u : Fin (rank K) → (𝓞 K)ˣ)
     convert h
     · ext; simp only [ne_eq, reindex_apply, submatrix_apply, of_apply, Equiv.apply_symm_apply,
         Equiv.trans_apply, Fin.succAbove_zero, id_eq, finSuccEquiv_succ,
-        Equiv.optionSubtype_symm_apply_apply_coe, f]
+        Equiv.optionSubtype_symm_apply_apply_some, f]
     · ext; simp only [ne_eq, Equiv.coe_trans, reindex_apply, submatrix_apply, Function.comp_apply,
         Equiv.apply_symm_apply, id_eq, of_apply]; rfl
   · intro _

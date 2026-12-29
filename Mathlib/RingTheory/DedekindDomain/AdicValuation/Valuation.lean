@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Units
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Data.Int.WithZero
+public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.Dvr
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Valuation.Discrete.Basic
@@ -22,27 +23,31 @@ We prove several properties of this valuation, including the existence of unifor
 
 ## Main definitions
 
-- `IsDedekindDomain.HeightOneSpectrum.intValuation v` is the `v`-adic valuation on `R`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation v` is the `v`-adic valuation on `K`.
-- `IsDedekindDomain.HeightOneSpectrum.adicAbv v` is the `v`-adic absolute value on `K` defined as
+* `IsDedekindDomain.HeightOneSpectrum.intValuation v` is the `v`-adic valuation on `R`.
+* `IsDedekindDomain.HeightOneSpectrum.valuation v` is the `v`-adic valuation on `K`.
+* `IsDedekindDomain.HeightOneSpectrum.adicAbv v` is the `v`-adic absolute value on `K` defined as
   `b` raised to negative `v`-adic valuation, for some `b` in `ℝ≥0`.
+* `IsDedekindDomain.HeightOneSpectrum.unitValuation v` is the `v`-adic valuation on `Kˣ`, with
+  values in `Multiplicative ℤ`.
+* `IsDedekindDomain.HeightOneSpectrum.unitValuationMod v n` is the `v`-adic valuation on `Kˣ`
+  modulo `n`-th powers.
 
 ## Main results
 
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_le_one` : The `v`-adic valuation on `R` is
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_le_one` : The `v`-adic valuation on `R` is
   bounded above by 1.
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_dvd` : The `v`-adic valuation of
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_dvd` : The `v`-adic valuation of
   `r : R` is less than 1 if and only if `v` divides the ideal `(r)`.
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd` : The `v`-adic valuation of
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd` : The `v`-adic valuation of
   `r : R` is less than or equal to `WithZero.exp (-n)` if and only if `vⁿ` divides the
   ideal `(r)`.
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_exists_uniformizer` : There exists `π : R`
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_exists_uniformizer` : There exists `π : R`
   with `v`-adic valuation `WithZero.exp (-1)`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation_of_mk'` : The `v`-adic valuation of `r / s : K`
+* `IsDedekindDomain.HeightOneSpectrum.valuation_of_mk'` : The `v`-adic valuation of `r / s : K`
   is the valuation of `r` divided by the valuation of `s`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap` : The `v`-adic valuation on `K`
+* `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap` : The `v`-adic valuation on `K`
   extends the `v`-adic valuation on `R`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation_exists_uniformizer` : There exists `π : K` with
+* `IsDedekindDomain.HeightOneSpectrum.valuation_exists_uniformizer` : There exists `π : K` with
   `v`-adic valuation `WithZero.exp (-1)`.
 
 ## Implementation notes
@@ -51,9 +56,9 @@ We are only interested in Dedekind domains with Krull dimension 1.
 
 ## References
 
-* [G. J. Janusz, *Algebraic Number Fields*][janusz1996]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "janusz1996"}[G. J. Janusz, _Algebraic Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -654,6 +659,11 @@ def adicAbv : AbsoluteValue K ℝ where
 theorem isNonarchimedean_adicAbv : IsNonarchimedean (α := K) (v.adicAbv hb) :=
   isNonarchimedean_adicAbvDef v hb
 
+theorem adicAbv_apply : v.adicAbv hb x = toNNReal (ne_zero_of_lt hb) (v.valuation K x) := rfl
+
+theorem adicAbv_lt_one_iff : v.adicAbv hb x < 1 ↔ v.valuation K x < 1 := by
+  simpa [adicAbv_apply] using toNNReal_lt_one_iff hb
+
 /-- The `v`-adic absolute value of `r / s : K` is the absolute value of `r` divided by the absolute
 value of `s`. -/
 theorem adicAbv_of_mk' {s : nonZeroDivisors R} :
@@ -676,7 +686,106 @@ theorem adicAbv_coe_eq_one_iff : v.adicAbv hb (algebraMap R K r) = 1 ↔ r ∉ v
   rw [adicAbv_of_algebraMap]
   exact intAdicAbv_eq_one_iff v hb r
 
+/-- An absolute value that is `1` on the `v`-adic units and takes the value `b⁻¹` at a uniformizer
+of `v` is the `v`-adic absolute value with base `b`. -/
+theorem eq_adicAbv_of_apply_uniformizer {f : AbsoluteValue K ℝ}
+    (h : ∀ x, v.adicAbv hb x = 1 → f x = 1) {π : R} (hπ : v.intValuation π = exp (-1))
+    (hfπ : f (algebraMap R K π) = (b : ℝ)⁻¹) :
+    f = v.adicAbv hb := by
+  ext x
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  have hxv : v.valuation K x ≠ 0 := (v.valuation K).ne_zero_iff.mpr hx
+  have hb₀ : (0 : ℝ) < b := zero_lt_one.trans (mod_cast hb)
+  have := h (x * algebraMap R K π ^ log (v.valuation K x)) <| by
+    simp [adicAbv_apply, valuation_of_algebraMap, hπ, toNNReal_neg_apply, hxv,
+      mul_inv_cancel₀ (zpow_pos hb₀ _).ne']
+  rw [map_mul, map_zpow₀, hfπ, inv_zpow', zpow_neg, mul_inv_eq_one₀ (zpow_pos hb₀ _).ne'] at this
+  simp [this, adicAbv_apply, toNNReal_neg_apply _ hxv]
+
 end AbsoluteValue
+
+/-! ### Adic valuations on the units of `K` -/
+
+/-- The multiplicative `v`-adic valuation on `Kˣ`. -/
+def unitValuation : Kˣ →* Multiplicative ℤ :=
+  unitsWithZeroEquiv.toMonoidHom.comp <| Units.map <| v.valuation K
+
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZero := unitValuation
+
+@[simp]
+theorem coe_unitValuation (x : Kˣ) : (v.unitValuation x : ℤᵐ⁰) = v.valuation K x :=
+  coe_unitsWithZeroEquiv_eq_units_val _
+
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZero_eq := coe_unitValuation
+
+theorem unitValuation_eq_iff {x : Kˣ} {m : Multiplicative ℤ} :
+    v.unitValuation x = m ↔ v.valuation K x = m := by
+  rw [← WithZero.coe_inj, coe_unitValuation]
+
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZero_eq_iff := unitValuation_eq_iff
+
+@[simp]
+theorem toAdd_unitValuation (x : Kˣ) :
+    (v.unitValuation x).toAdd = log (v.valuation K x) :=
+  congr(log $(v.coe_unitValuation x))
+
+@[deprecated (since := "2026-12-23")] alias toAdd_valuationOfNeZero_eq_log := toAdd_unitValuation
+
+variable (K) in
+theorem unitValuation_surjective : Function.Surjective (v.unitValuation (K := K)) := by
+  intro m
+  obtain ⟨x, hx⟩ := v.valuation_surjective K m
+  exact ⟨.mk0 x fun h ↦ by simp [h] at hx, v.unitValuation_eq_iff.mpr hx⟩
+
+@[deprecated (since := "2026-12-23")]
+alias valuationOfNeZero_surjective := unitValuation_surjective
+
+@[simp]
+theorem unitValuation_map_algebraMap (x : Rˣ) :
+    v.unitValuation (Units.map (algebraMap R K : R →* K) x) = 1 := by
+  simp [unitValuation_eq_iff, v.asIdeal.notMem_of_isUnit x.isUnit]
+
+@[deprecated (since := "2026-12-23")] alias valuation_of_unit_eq := unitValuation_map_algebraMap
+
+/-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
+def unitValuationMod (n : ℕ) : Units.ModPow K n →* Multiplicative (ZMod n) :=
+  QuotientGroup.lift _ ((Int.castAddHom (ZMod n)).toMultiplicative.comp v.unitValuation) <| by
+    rintro - ⟨x, rfl⟩
+    simp
+
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod := unitValuationMod
+
+@[simp]
+theorem unitValuationMod_mk (n : ℕ) (x : Kˣ) :
+    v.unitValuationMod n (x : Units.ModPow K n) = .ofAdd ((v.unitValuation x).toAdd : ZMod n) :=
+  rfl
+
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod_mk := unitValuationMod_mk
+
+theorem unitValuationMod_mk_eq_one_iff {n : ℕ} {x : Kˣ} :
+    v.unitValuationMod n (x : Units.ModPow K n) = 1 ↔ (n : ℤ) ∣ log (v.valuation K x) := by
+  simp [ZMod.intCast_zmod_eq_zero_iff_dvd]
+
+@[deprecated (since := "2026-12-23")]
+alias valuationOfNeZeroMod_mk_eq_one_iff := unitValuationMod_mk_eq_one_iff
+
+theorem unitValuationMod_map_algebraMap (n : ℕ) (x : Rˣ) :
+    v.unitValuationMod n (Units.map (algebraMap R K : R →* K) x : Units.ModPow K n) = 1 := by
+  simp
+
+@[deprecated (since := "2026-12-23")]
+alias valuation_of_unit_mod_eq := unitValuationMod_map_algebraMap
+
+/-- The multiplicative `v`-adic valuation on `Kˣ`, as a function. -/
+@[deprecated unitValuation +typeChanged (since := "2026-11-29")]
+def valuationOfNeZeroToFun (x : Kˣ) : Multiplicative ℤ :=
+  v.unitValuation x
+
+@[deprecated coe_unitValuation +typeChanged (since := "2026-11-29")]
+theorem valuationOfNeZeroToFun_eq (x : Kˣ) :
+    (v.valuationOfNeZeroToFun x : ℤᵐ⁰) = v.valuation K x :=
+  v.coe_unitValuation x
 
 end IsDedekindDomain.HeightOneSpectrum
 

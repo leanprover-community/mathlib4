@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Initial and terminal objects in a category.
 
@@ -20,7 +17,6 @@ set_option doc.verso.suggestions false
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -203,10 +199,9 @@ variable {D : Type u₂} [Category.{v₂} D] (G : C ⥤ D)
 /-- The comparison morphism from the image of a terminal object to the terminal object in the target
 category.
 This is an isomorphism iff `G` preserves terminal objects, see
-`CategoryTheory.Limits.PreservesTerminal.ofIsoComparison`.
+`CategoryTheory.Limits.PreservesTerminal.of_iso_comparison`.
 -/
 @[to_dual
--- TODO: Show this is an isomorphism if and only if `G` preserves initial objects.
 /--
 The comparison morphism from the initial object in the target category to the image of the initial
 object.
@@ -266,6 +261,49 @@ theorem isIso_π_of_isTerminal {j : J} (I : IsTerminal j) (F : J ⥤ C) [HasLimi
 instance isIso_π_terminal [HasTerminal J] (F : J ⥤ C) [∀ (i j : J) (f : i ⟶ j), IsIso (F.map f)] :
     IsIso (limit.π F (⊤_ J)) :=
   isIso_π_of_isTerminal terminalIsTerminal F
+
+variable (C) in
+/-- If `J` has an initial object `X`, `lim : (J ⥤ C) ⥤ C` is isomorphic to evaluation at `X`. -/
+noncomputable def limIsoEvaluation [HasLimitsOfShape J C] {X : J} (h : IsInitial X) :
+    lim ≅ (evaluation J C).obj X :=
+  NatIso.ofComponents (fun D ↦ ((limitOfDiagramInitial h _).conePointUniqueUpToIso
+    (limit.isLimit _)).symm) <| fun _ ↦ by
+      dsimp
+      rw [Iso.comp_inv_eq]
+      apply limit.hom_ext
+      simp [Iso.eq_inv_comp]
+
+@[reassoc (attr := simp)]
+lemma limIsoEvaluation_inv_π [HasLimitsOfShape J C] {X : J} (h : IsInitial X) :
+    (limIsoEvaluation C h).inv ≫ lim.π X = 𝟙 _ := by
+  ext
+  simp [limIsoEvaluation]
+
+-- TODO: generate this lemma from `limIsoEvaluation_inv_π` using `@[to_app]` once #38815 is merged
+@[reassoc (attr := simp)]
+lemma limIsoEvaluation_inv_app_π [HasLimitsOfShape J C] {X : J} (h : IsInitial X) (D : J ⥤ C) :
+    (limIsoEvaluation C h).inv.app D ≫ limit.π _ X = 𝟙 _ :=
+  congr($(limIsoEvaluation_inv_π _).app _)
+
+variable (C) in
+/-- If `J` has a terminal object `X`, `colim : (J ⥤ C) ⥤ C` is isomorphic to evaluation at `X`. -/
+noncomputable def colimIsoEvaluation [HasColimitsOfShape J C] {X : J} (h : IsTerminal X) :
+    colim ≅ (evaluation J C).obj X :=
+  NatIso.ofComponents fun D ↦ ((colimitOfDiagramTerminal h _).coconePointUniqueUpToIso
+    (colimit.isColimit _)).symm
+
+@[reassoc (attr := simp)]
+lemma ι_colimIsoEvaluation_hom [HasColimitsOfShape J C] {X : J} (h : IsTerminal X) :
+    colim.ι _ ≫ (colimIsoEvaluation C h).hom = 𝟙 _ := by
+  ext
+  simp [colimIsoEvaluation]
+
+-- TODO: generate this lemma from `ι_colimIsoEvaluation_hom` using `@[to_app]` once #38815 is merged
+@[reassoc (attr := simp)]
+lemma ι_colimIsoEvaluation_hom_app [HasColimitsOfShape J C] {X : J} (h : IsTerminal X)
+    (D : J ⥤ C) :
+    colimit.ι _ _ ≫ (colimIsoEvaluation C h).hom.app D = 𝟙 _ :=
+  congr($(ι_colimIsoEvaluation_hom h).app _)
 
 end
 

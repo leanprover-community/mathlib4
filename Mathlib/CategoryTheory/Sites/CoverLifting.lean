@@ -12,8 +12,8 @@ public import Mathlib.CategoryTheory.Sites.CoverPreserving
 # Cocontinuous functors between sites.
 
 We define cocontinuous functors between sites as functors that pull covering sieves back to
-covering sieves. This concept is also known as *cover-lifting* or
-*cover-reflecting functors*. We use the original terminology and definition of SGA 4 III 2.1.
+covering sieves. This concept is also known as _cover-lifting_ or
+_cover-reflecting functors_. We use the original terminology and definition of SGA 4 III 2.1.
 However, the notion of cocontinuous functor should not be confused with
 the general definition of cocontinuous functors between categories as functors preserving
 small colimits.
@@ -35,13 +35,12 @@ small colimits.
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.3.
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
-* https://stacks.math.columbia.edu/tag/00XI
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {url}`https://stacks.math.columbia.edu/tag/00XI`
 -/
 
 @[expose] public section
-
 
 universe w' w v v₁ v₂ v₃ u u₁ u₂ u₃
 
@@ -117,7 +116,7 @@ lemma Adjunction.isCocontinuous_iff_coverPreserving (adj : F ⊣ G) :
   · intro U S hS
     refine J.superset_covering ?_ <| h.cover_lift (K.pullback_stable (adj.counit.app _) hS)
     intro X f hf
-    refine ⟨F.obj X, F.map f ≫ adj.counit.app _, adj.unit.app _, hf, by simp⟩
+    exact ⟨F.obj X, F.map f ≫ adj.counit.app _, adj.unit.app _, hf, by simp⟩
   · intro U S hS
     refine J.superset_covering ?_ (J.pullback_stable (adj.unit.app U) <| h.cover_preserve hS)
     intro X f ⟨Y, g, u, hg, heq⟩
@@ -143,7 +142,7 @@ end IsCocontinuous
 We will now prove that `G.op.ran : (Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A)` maps sheaves
 to sheaves when `G : C ⥤ D` is a cocontinuous functor.
 
-We do not follow the proofs in SGA 4 III 2.2 or <https://stacks.math.columbia.edu/tag/00XK>.
+We do not follow the proofs in SGA 4 III 2.2 or {url}`https://stacks.math.columbia.edu/tag/00XK`.
 Instead, we verify as directly as possible that if `F : Cᵒᵖ ⥤ A` is a sheaf,
 then `G.op.ran.obj F` is a sheaf. In order to do this, we use the "multifork"
 characterization of sheaves which involves limits in the category `A`.
@@ -214,7 +213,7 @@ lemma liftAux_map' {Y Y' : C} (f : G.obj Y ⟶ X) (f' : G.obj Y' ⟶ X) {W : C}
   have eq₂ := liftAux_map hF α s f' (g ≫ b) ⟨_, _, hg⟩ (𝟙 _) (by simp [w])
   dsimp at eq₁ eq₂
   simp only [Functor.map_comp, Functor.map_id] at eq₁ eq₂
-  simp only [Category.assoc, eq₁, eq₂]
+  simp [eq₁, eq₂]
 
 variable {α}
 
@@ -268,9 +267,11 @@ end RanIsSheafOfIsCocontinuous
 variable (K)
 variable [∀ (F : Cᵒᵖ ⥤ A), G.op.HasPointwiseRightKanExtension F]
 
-/-- If `G` is cocontinuous, then `G.op.ran` pushes sheaves to sheaves.
+/--
+If `G` is cocontinuous, then `G.op.ran` pushes sheaves to sheaves.
 
-This is SGA 4 III 2.2. -/
+This is SGA 4 III 2.2.
+-/
 @[stacks 00XK "Alternative reference. There, results are obtained under the additional assumption
 that `C` and `D` have pullbacks."]
 theorem ran_isSheaf_of_isCocontinuous (ℱ : Sheaf J A) :
@@ -330,7 +331,7 @@ lemma sheafAdjunctionCocontinuous_unit_app_hom (F : Sheaf K A) :
   dsimp
   erw [Functor.map_id]
   change _ ≫ 𝟙 _ ≫ 𝟙 _ = _
-  simp only [Category.comp_id]
+  simp
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

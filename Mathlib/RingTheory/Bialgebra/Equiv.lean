@@ -31,7 +31,10 @@ variable {R : Type u} {A : Type v} {B : Type w} {C : Type u₁}
 
 open TensorProduct Coalgebra Bialgebra Function
 
-/-- An equivalence of bialgebras is an invertible bialgebra homomorphism. -/
+/-- An equivalence of bialgebras is an invertible bialgebra homomorphism.
+
+To obtain a `RingHom` out of an `BialgEquiv` `e`, the `simp` normal form is
+`e.toAlgEquiv.toRingEquiv.toRingHom`. -/
 structure BialgEquiv (R : Type u) [CommSemiring R] (A : Type v) (B : Type w)
     [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
     [CoalgebraStruct R A] [CoalgebraStruct R B] extends A ≃ₗc[R] B, A ≃* B where
@@ -64,8 +67,8 @@ instance (priority := 100) toBialgHomClass : BialgHomClass F R A B where
   map_one := map_one
 
 /-- Reinterpret an element of a type of bialgebra equivalences as a bialgebra equivalence. -/
-def _root_.BialgEquiv.ofClass (f : F) : A ≃ₐc[R] B :=
-  { (f : A ≃ₗc[R] B), (.ofClass f : A →ₐc[R] B) with }
+protected def _root_.BialgEquiv.ofClass (f : F) : A ≃ₐc[R] B :=
+  { CoalgEquiv.ofClass f, BialgHom.ofClass f with }
 
 @[deprecated (since := "2026-11-22")] alias toBialgEquiv := BialgEquiv.ofClass
 
@@ -138,11 +141,13 @@ instance : CoeOut (A ≃ₐc[R] B) (A ≃ₐ[R] B) where coe := toAlgEquiv
 theorem toBialgHom_inj {e₁ e₂ : A ≃ₐc[R] B} : e₁.toBialgHom = e₂.toBialgHom ↔ e₁ = e₂ :=
   toBialgHom_injective.eq_iff
 
-@[simp] lemma coe_mk (e : A ≃ₗc[R] B) (h) : mk e h = e := rfl
+@[simp] lemma toCoalgEquiv_mk (e : A ≃ₗc[R] B) (h) : (mk e h).toCoalgEquiv = e := rfl
+
+@[deprecated (since := "2026-11-22")] alias coe_mk := toCoalgEquiv_mk
 
 @[simp]
 protected lemma coe_ofClass {F : Type*} [EquivLike F A B] [BialgEquivClass F R A B] (f : F) :
-    ⇑(.ofClass f : A ≃ₐc[R] B) = f := rfl
+    ⇑(BialgEquiv.ofClass f) = f := rfl
 
 end
 
@@ -157,9 +162,10 @@ variable (e e' : A ≃ₐc[R] B)
 theorem coe_coe : ⇑(.ofClass e : A →ₐc[R] B) = e :=
   rfl
 
-@[simp]
-theorem toCoalgEquiv_eq_coe (f : A ≃ₐc[R] B) : f.toCoalgEquiv = f :=
+theorem toCoalgEquiv_eq_ofClass (f : A ≃ₐc[R] B) : f.toCoalgEquiv = .ofClass f :=
   rfl
+
+@[deprecated (since := "2026-11-22")] alias toCoalgEquiv_eq_coe := toCoalgEquiv_eq_ofClass
 
 theorem toBialgHom_eq_ofClass (f : A ≃ₐc[R] B) : f.toBialgHom = .ofClass f :=
   rfl
@@ -167,7 +173,7 @@ theorem toBialgHom_eq_ofClass (f : A ≃ₐc[R] B) : f.toBialgHom = .ofClass f :
 @[deprecated (since := "2026-11-22")] alias toBialgHom_eq_coe := toBialgHom_eq_ofClass
 
 @[simp]
-theorem coe_toCoalgEquiv : ⇑(e : A ≃ₗc[R] B) = e :=
+theorem coe_toCoalgEquiv : ⇑e.toCoalgEquiv = e :=
   rfl
 
 @[simp]
@@ -178,8 +184,7 @@ theorem coe_toBialgHom : ⇑e.toBialgHom = e :=
 theorem coe_toAlgEquiv : ⇑(e : A ≃ₐ[R] B) = e :=
   rfl
 
-theorem toCoalgEquiv_toCoalgHom :
-    ((e : A ≃ₗc[R] B) : A →ₗc[R] B) = e.toBialgHom := rfl
+theorem toCoalgEquiv_toCoalgHom : e.toCoalgEquiv.toCoalgHom = e.toBialgHom.toCoalgHom := rfl
 
 section
 
@@ -197,13 +202,13 @@ protected theorem congr_fun (h : e = e') (x : A) : e x = e' x :=
 
 end
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply {R : Type u} [CommSemiring R] {α : Type v} {β : Type w}
     [Semiring α] [Semiring β] [Algebra R α]
     [Algebra R β] [CoalgebraStruct R α] [CoalgebraStruct R β]
     (f : α ≃ₐc[R] β) : α → β := f
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply {R : Type*} [CommSemiring R]
     {A : Type*} {B : Type*} [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
     [CoalgebraStruct R A] [CoalgebraStruct R B]
@@ -219,7 +224,7 @@ def refl : A ≃ₐc[R] A :=
   { CoalgEquiv.refl R A, BialgHom.id R A with }
 
 @[simp]
-theorem refl_toCoalgEquiv : refl R A = CoalgEquiv.refl R A := rfl
+theorem refl_toCoalgEquiv : (refl R A).toCoalgEquiv = CoalgEquiv.refl R A := rfl
 
 @[simp]
 theorem refl_toBialgHom : (refl R A).toBialgHom = BialgHom.id R A :=
@@ -228,11 +233,11 @@ theorem refl_toBialgHom : (refl R A).toBialgHom = BialgHom.id R A :=
 /-- Bialgebra equivalences are symmetric. -/
 @[symm]
 def symm (e : A ≃ₐc[R] B) : B ≃ₐc[R] A :=
-  { (e : A ≃ₗc[R] B).symm, (e : A ≃* B).symm with }
+  { e.toCoalgEquiv.symm, (e : A ≃* B).symm with }
 
 @[simp]
 theorem symm_toCoalgEquiv (e : A ≃ₐc[R] B) :
-    e.symm = (e : A ≃ₗc[R] B).symm := rfl
+    e.symm.toCoalgEquiv = e.toCoalgEquiv.symm := rfl
 
 theorem invFun_eq_symm : e.invFun = e.symm :=
   rfl
@@ -256,11 +261,11 @@ variable {e₁₂ : A ≃ₐc[R] B} {e₂₃ : B ≃ₐc[R] C}
 /-- Bialgebra equivalences are transitive. -/
 @[trans, simps! apply]
 def trans (e₁₂ : A ≃ₐc[R] B) (e₂₃ : B ≃ₐc[R] C) : A ≃ₐc[R] C :=
-  { (e₁₂ : A ≃ₗc[R] B).trans (e₂₃ : B ≃ₗc[R] C), (e₁₂ : A ≃* B).trans (e₂₃ : B ≃* C) with }
+  { e₁₂.toCoalgEquiv.trans e₂₃.toCoalgEquiv, (e₁₂ : A ≃* B).trans (e₂₃ : B ≃* C) with }
 
 @[simp]
 theorem trans_toCoalgEquiv :
-    (e₁₂.trans e₂₃ : A ≃ₗc[R] C) = (e₁₂ : A ≃ₗc[R] B).trans (e₂₃ : B ≃ₗc[R] C) := rfl
+    (e₁₂.trans e₂₃).toCoalgEquiv = e₁₂.toCoalgEquiv.trans e₂₃.toCoalgEquiv := rfl
 
 @[simp]
 theorem trans_toBialgHom :
@@ -282,8 +287,17 @@ lemma symm_apply_apply (e : A ≃ₐc[R] B) : ∀ x, e.symm (e x) = x := e.toEqu
 @[simp] lemma symm_comp (e : A ≃ₐc[R] B) : e.symm.toBialgHom.comp e.toBialgHom = .id R A :=
   BialgHom.coe_toAlgHom_injective e.toAlgEquiv.symm_comp
 
-lemma toRingEquiv_toRingHom (e : A ≃ₐc[R] B) : ((e : A ≃+* B) : A →+* B) = e := rfl
-@[simp] lemma toAlgEquiv_toRingHom (e : A ≃ₐc[R] B) : ((e : A ≃ₐ[R] B) : A →+* B) = e := rfl
+@[deprecated "Use `RingEquiv.toRingHom`" (since := "2026-12-18")]
+lemma toRingEquiv_toRingHom (e : A ≃ₐc[R] B) :
+    RingHom.ofClass (e : A ≃+* B) = .ofClass e := rfl
+
+@[deprecated "Use `AlgEquiv.toRingEquiv` and `RingEquiv.toRingHom`" (since := "2026-12-18")]
+lemma toAlgEquiv_toRingHom (e : A ≃ₐc[R] B) :
+    RingHom.ofClass (e : A ≃ₐ[R] B) = .ofClass e := rfl
+
+@[simp, norm_cast]
+lemma toRingHom_toAlgHom_toBialgHom (e : A ≃ₐc[R] B) :
+    e.toBialgHom.toAlgHom.toRingHom = e.toAlgEquiv.toRingEquiv.toRingHom := rfl
 
 /-- If a bialgebra morphism has an inverse, it is a bialgebra isomorphism. -/
 def ofBialgHom (f : A →ₐc[R] B) (g : B →ₐc[R] A) (h₁ : f.comp g = BialgHom.id R B)
@@ -337,5 +351,15 @@ lemma coe_ofBijective (f : A →ₐc[R] B) (hf : Bijective f) : (ofBijective f h
 @[simp]
 lemma toEquiv_ofBijective (f : A →ₐc[R] B) (hf) : (ofBijective f hf).toEquiv = .ofBijective f hf :=
   rfl
+
+variable (R A B) in
+/-- Over the trivial ring, any two bialgebras are isomorphic. -/
+noncomputable def ofSubsingletonRing [Subsingleton R] : A ≃ₐc[R] B :=
+  haveI : Subsingleton A := (algebraMap R A).codomain_trivial
+  haveI : Subsingleton B := (algebraMap R B).codomain_trivial
+  (ofBijective (Bialgebra.counitBialgHom R A)
+    ⟨injective_of_subsingleton _, surjective_to_subsingleton _⟩).trans
+      (ofBijective (Bialgebra.counitBialgHom R B)
+        ⟨injective_of_subsingleton _, surjective_to_subsingleton _⟩).symm
 
 end BialgEquiv

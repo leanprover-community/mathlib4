@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.DFinsupp.Defs
 public import Mathlib.Data.Fintype.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness and infiniteness of the `DFinsupp` type
 
@@ -23,7 +20,6 @@ set_option doc.verso.suggestions false
 -/
 
 public section
-
 
 universe u u₁ u₂ v v₁ v₂ v₃ w x y l
 

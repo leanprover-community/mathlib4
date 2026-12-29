@@ -2,6 +2,9 @@ module
 import Mathlib.Tactic.TFAE
 import Mathlib.Tactic.SuccessIfFailWithMsg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open List
 set_option autoImplicit true
 

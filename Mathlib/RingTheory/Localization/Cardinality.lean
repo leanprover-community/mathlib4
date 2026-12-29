@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.OreLocalization.Cardinality
 
 import Mathlib.GroupTheory.MonoidLocalization.Cardinality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of localizations
 
@@ -29,7 +26,6 @@ submonoid, then your localization is trivial (see `IsLocalization.uniqueOfZeroMe
 -/
 
 public section
-
 
 open Cardinal nonZeroDivisors
 

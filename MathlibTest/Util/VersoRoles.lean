@@ -15,20 +15,20 @@ library_note «migration role test» /-- A note used to test the `library_note` 
 -- The `{url}` role renders a link without emitting diagnostics.
 #guard_msgs in
 set_option doc.verso true in
-/-- See {url}`https://leanprover.org`. -/
+/-- See {url}`https://example.com`. -/
 def urlTest : Nat := 0
 
 -- More complicated syntax involving brackets and spaces is allowed.
 #guard_msgs in
 set_option doc.verso true in
-/-- See {url}[ `https://leanprover.org` ]. -/
+/-- See {url}[ `https://example.com` ]. -/
 def urlBracketsTest : Nat := 0
 
 -- Also newlines are allowed.
 #guard_msgs in
 set_option doc.verso true in
 /-- See {url}[
-`https://leanprover.org`
+`https://example.com`
    ]. -/
 def urlNewlineTest : Nat := 0
 
@@ -75,6 +75,17 @@ def citeTest : Nat := 0
 set_option doc.verso true in
 /-- See {cite "NotARealKey"}[text]. -/
 def citeFailTest : Nat := 0
+
+-- The `{cite}` role exports to Markdown as the reference-style link `[text][key]`, which doc-gen
+-- renders as a link to the bibliography entry.
+set_option doc.verso true in
+/-- See {cite "Adamek_Rosicky_1994"}[Adámek–Rosický, _Locally presentable categories_]. -/
+def citeMarkdownTest : Nat := 0
+
+/-- info: "See [Adámek–Rosický, *Locally presentable categories*][Adamek_Rosicky_1994]. " -/
+#guard_msgs in
+open Lean in
+run_meta logInfo m!"{repr <| (← findDocString? (← getEnv) ``citeMarkdownTest).getD ""}"
 
 -- The `code` code block records its language and renders verbatim, without diagnostics.
 #guard_msgs in

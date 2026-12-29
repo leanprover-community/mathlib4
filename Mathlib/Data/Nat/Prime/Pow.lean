@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Nat.Prime.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime numbers
 

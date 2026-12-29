@@ -27,12 +27,10 @@ The rationale is that we are not carrying any additional data, just requiring a 
 
 ## References
 
-* [Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik, *Tensor categories*][egno15]
+* {cite "egno15"}[Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik, _Tensor categories_]
 -/
 
 @[expose] public section
-
-
 
 universe v v₁ v₂ v₃ u u₁ u₂ u₃
 
@@ -343,7 +341,7 @@ theorem leftUnitor_inv_braiding (X : C) : (λ_ X).inv ≫ (β_ (𝟙_ C) X).hom 
 @[reassoc]
 theorem rightUnitor_inv_braiding (X : C) : (ρ_ X).inv ≫ (β_ X (𝟙_ C)).hom = (λ_ X).inv := by
   apply (cancel_mono (λ_ X).hom).1
-  simp only [assoc, braiding_leftUnitor, Iso.inv_hom_id]
+  simp [braiding_leftUnitor]
 
 @[reassoc, simp]
 theorem braiding_tensorUnit_right (X : C) : (β_ X (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := by
@@ -395,7 +393,7 @@ instance (F : C ⥤ D) (G : D ⥤ E) [F.LaxBraided] [G.LaxBraided] :
     slice_lhs 2 3 =>
       rw [← CategoryTheory.Functor.map_comp, braided, CategoryTheory.Functor.map_comp]
     slice_lhs 1 2 => rw [braided]
-    simp only [Category.assoc]
+    simp
 
 /--
 Given two lax monoidal, monoidally isomorphic functors, if one is lax braided, so is the other.
@@ -409,10 +407,12 @@ def ofNatIso {F G : C ⥤ D} (i : F ≅ G) [F.LaxBraided] [G.LaxMonoidal]
     rw [this X Y, this Y X, ← braiding_naturality_assoc, ← Functor.LaxBraided.braided_assoc]
     simp
 
-/-- Copy of a lax braided structure on a functor `F` with new `ε` and `μ` fields equal to the old
+/--
+Copy of a lax braided structure on a functor `F` with new `ε` and `μ` fields equal to the old
 ones.
 
-This is useful to fix definitional equalities. -/
+This is useful to fix definitional equalities.
+-/
 @[implicit_reducible]
 def copy {F : C ⥤ D} (hF : F.LaxBraided) (ε' : 𝟙_ D ⟶ F.obj (𝟙_ C))
     (μ' : ∀ X Y : C, F.obj X ⊗ F.obj Y ⟶ F.obj (X ⊗ Y))
@@ -560,10 +560,12 @@ instance (F : C ⥤ D) (G : D ⥤ E) [F.Braided] [G.Braided] : (F ⋙ G).Braided
 lemma toMonoidal_injective (F : C ⥤ D) : Function.Injective
     (@Braided.toMonoidal _ _ _ _ _ _ _ _ _ : F.Braided → F.Monoidal) := by rintro ⟨⟩ ⟨⟩ rfl; rfl
 
-/-- Copy of a braided structure on a functor `F` with new `ε`, `μ`, `η` and `δ` fields equal to the
+/--
+Copy of a braided structure on a functor `F` with new `ε`, `μ`, `η` and `δ` fields equal to the
 old ones.
 
-This is useful to fix definitional equalities. -/
+This is useful to fix definitional equalities.
+-/
 @[implicit_reducible]
 def copy {F : C ⥤ D} (hF : F.Braided) (ε' : 𝟙_ D ⟶ F.obj (𝟙_ C))
     (μ' : ∀ X Y : C, F.obj X ⊗ F.obj Y ⟶ F.obj (X ⊗ Y)) (η' : F.obj (𝟙_ C) ⟶ 𝟙_ D)
@@ -644,7 +646,7 @@ theorem tensorμ_natural {X₁ X₂ Y₁ Y₂ U₁ U₂ V₁ V₂ : C} (f₁ : X
     rw [tensorHom_comp_tensorHom, comp_id f₁, ← id_comp f₁, associator_naturality,
       ← tensorHom_comp_tensorHom]
   slice_lhs 5 6 => rw [associator_inv_naturality]
-  simp only [assoc]
+  simp
 
 @[reassoc]
 theorem tensorμ_natural_left {X₁ X₂ Y₁ Y₂ : C} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (Z₁ Z₂ : C) :

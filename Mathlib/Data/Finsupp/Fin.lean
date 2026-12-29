@@ -12,6 +12,7 @@ public import Mathlib.Data.Finsupp.Single
 
 We interpret maps `Fin n →₀ M` as `n`-tuples of elements of `M`.
 We define the following operations:
+
 * `Finsupp.tail` : the tail of a map `Fin (n + 1) →₀ M`, i.e., its last `n` entries;
 * `Finsupp.cons` : adding an element at the beginning of an `n`-tuple, to get an `n + 1`-tuple;
 
@@ -50,7 +51,7 @@ theorem cons_succ : cons y s i.succ = s i :=
 
 @[simp]
 theorem tail_cons : tail (cons y s) = s :=
-  ext fun k => by simp only [tail_apply, cons_succ]
+  ext fun k => by simp [tail_apply]
 
 @[simp]
 theorem tail_update_zero : tail (update t 0 y) = tail t := by simp [tail]
@@ -80,7 +81,7 @@ variable {s} {y}
 
 theorem cons_ne_zero_of_left (h : y ≠ 0) : cons y s ≠ 0 := by
   contrapose h with c
-  rw [← cons_zero y s, c, Finsupp.coe_zero, Pi.zero_apply]
+  rw [← cons_zero y s, c, zero_apply]
 
 theorem cons_ne_zero_of_right (h : s ≠ 0) : cons y s ≠ 0 := by
   contrapose h with c

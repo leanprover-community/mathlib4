@@ -25,9 +25,11 @@ Combinations in a type are finite subsets of given cardinality.
 
 variable (α : Type*)
 
-/-- The type of combinations of `n` elements of a type `α`.
+/--
+The type of combinations of `n` elements of a type `α`.
 
-See also `Finset.powersetCard`. -/
+See also `Finset.powersetCard`.
+-/
 def Set.powersetCard (n : ℕ) := {s : Finset α | s.card = n}
 
 variable {α} {n : ℕ}
@@ -254,7 +256,7 @@ protected theorem card :
     Nat.card (powersetCard α n) = (Nat.card α).choose n := by
   cases fintypeOrInfinite α
   · simp [coe_finset]
-  · rcases n with _ | n
+  · rcases n with - | n
     · simp [powersetCard]
     · rw [Nat.card_eq_zero_of_infinite (α := α), Nat.choose_zero_succ]
       exact Nat.card_eq_zero_of_infinite

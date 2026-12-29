@@ -5,10 +5,7 @@ Authors: Kim Morrison, Adam Topaz, Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
-public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexIsStrictlyGE
-public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 public import Mathlib.CategoryTheory.Linear.Yoneda
 
@@ -36,7 +33,6 @@ see `ProjectiveResolution.extIsoHomologyLinearYonedaObj`.
 (Using this definition is not recommended though: it is advisable to use
 `ProjectiveResolution.extMk` and the related API from the file
 `Mathlib/CategoryTheory/Abelian/Projective/Ext.lean` instead)
-
 -/
 
 universe v

@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.LinearDisjoint
 public import Mathlib.RingTheory.DedekindDomain.Different
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Disjoint extensions with coprime different ideals
 
@@ -187,7 +184,7 @@ private theorem ofIsCoprimeDifferentIdeal_aux [Module.Free A R₂]
       Submodule.restrictScalars R₁ (1 : Submodule B L) := by
   classical
   have h₂' : F₁ ⊔ F₂ = ⊤ := by
-    rwa [← sup_toSubalgebra_of_isAlgebraic_right, ← top_toSubalgebra, toSubalgebra_inj] at h₂
+    rwa [← sup_toSubalgebra_of_isAlgebraic_right, toSubalgebra_eq_top] at h₂
   have : Finite ι := Module.Finite.finite_basis b
   have h_main := congr_arg (Submodule.restrictScalars R₁) <|
     congr(coeToSubmodule $((1 : FractionalIdeal B⁰ L).dual_dual R₁ F₁))
@@ -282,7 +279,7 @@ theorem adjoin_union_eq_top_of_isCoprime_differentialIdeal [Module.Free A R₂]
     (hs : Algebra.adjoin A s = ⊤) (ht : Algebra.adjoin A t = ⊤) :
     Algebra.adjoin A (algebraMap R₁ B '' s ∪ algebraMap R₂ B '' t) = ⊤ := by
   rw [Algebra.adjoin_union, ← IsScalarTower.coe_toAlgHom' A R₁, ← IsScalarTower.coe_toAlgHom' A R₂,
-    ← AlgHom.map_adjoin, hs, ← AlgHom.map_adjoin, ht, Algebra.map_top, Algebra.map_top]
+    ← map_adjoin, hs, ← map_adjoin, ht, Algebra.map_top, Algebra.map_top]
   exact range_sup_range_eq_top_of_isCoprime_differentIdeal A B R₁ R₂ h₁ h₂ h₃
 
 end IsDedekindDomain

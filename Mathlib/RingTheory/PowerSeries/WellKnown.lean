@@ -16,18 +16,15 @@ In this file we define the following power series:
 
 * `PowerSeries.invUnitsSub`: given `u : Rˣ`, this is the series for `1 / (u - x)`.
   It is given by `∑ n, x ^ n /ₚ u ^ (n + 1)`.
-
 * `PowerSeries.invOneSubPow`: given a commutative ring `S` and a number `d : ℕ`,
   `PowerSeries.invOneSubPow S d` is the multiplicative inverse of `(1 - X) ^ d` in `S⟦X⟧ˣ`.
   When `d` is `0`, `PowerSeries.invOneSubPow S d` will just be `1`. When `d` is positive,
   `PowerSeries.invOneSubPow S d` will be `∑ n, Nat.choose (d - 1 + n) (d - 1)`.
-
 * `PowerSeries.sin`, `PowerSeries.cos`, `PowerSeries.exp` : power series for sin, cosine, and
   exponential functions.
 -/
 
 @[expose] public section
-
 
 namespace PowerSeries
 
@@ -70,7 +67,7 @@ section invOneSubPow
 variable (S : Type*) [CommRing S] (d : ℕ)
 
 /--
-(1 + X + X^2 + ...) * (1 - X) = 1.
+`(1 + X + X^2 + ...) * (1 - X) = 1`.
 
 Note that the power series `1 + X + X^2 + ...` is written as `mk 1` where `1` is the constant
 function so that `mk 1` is the power series with all coefficients equal to one.
@@ -126,7 +123,7 @@ noncomputable def invOneSubPow : ℕ → S⟦X⟧ˣ
 
 theorem invOneSubPow_zero : invOneSubPow S 0 = 1 := by
   delta invOneSubPow
-  simp only
+  simp
 
 theorem invOneSubPow_val_eq_mk_sub_one_add_choose_of_pos (h : 0 < d) :
     (invOneSubPow S d).val = (mk fun n => Nat.choose (d - 1 + n) (d - 1) : S⟦X⟧) := by
@@ -164,7 +161,7 @@ theorem invOneSubPow_inv_eq_one_sub_pow :
 
 theorem invOneSubPow_inv_zero_eq_one : (invOneSubPow S 0).inv = 1 := by
   delta invOneSubPow
-  simp only [Units.inv_eq_val_inv, inv_one, Units.val_one]
+  simp
 
 theorem mk_add_choose_mul_one_sub_pow_eq_one :
     (mk fun n ↦ Nat.choose (d + n) d : S⟦X⟧) * ((1 - X) ^ (d + 1)) = 1 :=
@@ -211,6 +208,5 @@ theorem map_cos : map f (cos A) = cos A' := by
   simp [cos, apply_ite f]
 
 end Field
-
 
 end PowerSeries

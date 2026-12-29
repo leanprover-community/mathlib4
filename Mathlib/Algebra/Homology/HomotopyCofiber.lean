@@ -37,7 +37,6 @@ two homotopic maps are equal.
 
 @[expose] public section
 
-
 open CategoryTheory Category Limits Preadditive
 
 variable {C : Type*} [Category* C] [Preadditive C]
@@ -148,7 +147,6 @@ lemma inrX_fstX (i j : ι) (hij : c.Rel i j) :
 lemma inlX_XIsoBiprod_hom (i j : ι) (hij : c.Rel j i) :
     haveI := HasHomotopyCofiber.hasBinaryBiproduct φ _ _ hij
     inlX φ i j hij ≫ (XIsoBiprod φ j i hij).hom = biprod.inl := by
-  have := HasHomotopyCofiber.hasBinaryBiproduct φ _ _ hij
   simp [inlX]
 
 @[reassoc (attr := simp)]
@@ -162,7 +160,6 @@ lemma inrX_XIsoBiprod_hom (i j : ι) (hij : c.Rel j i) :
     haveI := HasHomotopyCofiber.hasBinaryBiproduct φ _ _ hij
     inrX φ j ≫ (XIsoBiprod φ j i hij).hom = biprod.inr := by
   obtain rfl := c.next_eq' hij
-  have := HasHomotopyCofiber.hasBinaryBiproduct φ _ _ hij
   simp [inrX, XIsoBiprod, dite_eq_left hij]
 
 @[reassoc (attr := simp)]
@@ -694,7 +691,6 @@ lemma map_ι₀_eq_map_ι₁ {D : Type*} [Category* D] (H : HomologicalComplex C
   simp only [← cancel_mono (H.map (cylinder.π K)), ← H.map_comp, ι₀_π, H.map_id, ι₁_π]
 
 end
-
 
 section
 

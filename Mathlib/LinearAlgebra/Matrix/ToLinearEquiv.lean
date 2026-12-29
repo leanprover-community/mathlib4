@@ -67,7 +67,8 @@ section ToLinearEquiv'
 
 variable [DecidableEq n]
 
-/-- An invertible matrix yields a linear equivalence from the free module to itself.
+/--
+An invertible matrix yields a linear equivalence from the free module to itself.
 
 See `Matrix.toLinearEquiv` for the same map on arbitrary modules.
 -/
@@ -77,12 +78,12 @@ def toLinearEquiv' (P : Matrix n n R) (_ : Invertible P) : (n → R) ≃ₗ[R] n
 
 @[simp]
 theorem toLinearEquiv'_apply (P : Matrix n n R) (h : Invertible P) :
-    (P.toLinearEquiv' h : Module.End R (n → R)) = Matrix.toLin' P :=
+    (P.toLinearEquiv' h : Module.End R (n → R)) = P.mulVecLin :=
   rfl
 
 @[simp]
 theorem toLinearEquiv'_symm_apply (P : Matrix n n R) (h : Invertible P) :
-    (↑(P.toLinearEquiv' h).symm : Module.End R (n → R)) = Matrix.toLin' (⅟P) :=
+    (↑(P.toLinearEquiv' h).symm : Module.End R (n → R)) = (⅟P).mulVecLin :=
   rfl
 
 end ToLinearEquiv'
@@ -91,7 +92,8 @@ section ToLinearEquiv
 
 variable (b : Basis n R M)
 
-/-- Given `hA : IsUnit A.det` and `b : Basis R b`, `A.toLinearEquiv b hA` is
+/--
+Given `hA : IsUnit A.det` and `b : Basis R b`, `A.toLinearEquiv b hA` is
 the `LinearEquiv` arising from `toLin b b A`.
 
 See `Matrix.toLinearEquiv'` for this result on `n → R`.
@@ -133,12 +135,11 @@ private theorem exists_mulVec_eq_zero_iff_aux {K : Type*} [DecidableEq n] [Field
     exact eq_zero_of_mulVec_eq_zero hv mul_eq
   · contrapose!
     intro h
-    have : Function.Injective (Matrix.toLin' M) := by
-      simpa only [← LinearMap.ker_eq_bot, ker_toLin'_eq_bot_iff, not_imp_not] using h
-    have : M * (LinearEquiv.ofInjectiveEndo _ this).symm.toMatrix' = 1 := by
-      refine Matrix.toLin'.injective (LinearMap.ext fun v => ?_)
-      rw [Matrix.toLin'_mul, Matrix.toLin'_one, Matrix.toLin'_toMatrix', LinearMap.comp_apply]
-      exact (LinearEquiv.ofInjectiveEndo (Matrix.toLin' M) this).apply_symm_apply v
+    have : Function.Injective M.mulVecLin := by
+      simpa only [← LinearMap.ker_eq_bot, ker_mulVecLin_eq_bot_iff, not_imp_not] using h
+    have : M * (LinearEquiv.ofInjectiveEndo M.mulVecLin this).symm.toMatrix' = 1 := by
+      rw [← toMatrix'_one, ← LinearEquiv.ofInjectiveEndo_right_inv, toMatrix'_mul,
+        toMatrix'_mulVecLin]
     exact Matrix.det_ne_zero_of_right_inverse this
 
 private theorem exists_mulVec_eq_zero_iff' {A : Type*} (K : Type*) [DecidableEq n] [CommRing A]

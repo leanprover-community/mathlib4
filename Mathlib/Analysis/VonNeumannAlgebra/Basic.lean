@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Von Neumann algebras
 
@@ -28,7 +25,6 @@ that the concrete definition is equivalent to a \*-closed subalgebra which is we
 -/
 
 @[expose] public section
-
 
 universe u v
 

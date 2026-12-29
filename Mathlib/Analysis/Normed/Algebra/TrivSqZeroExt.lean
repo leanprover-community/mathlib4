@@ -14,8 +14,8 @@ public import Mathlib.Topology.Instances.TrivSqZeroExt
 
 This file contains results about `NormedSpace.exp` for `TrivSqZeroExt`.
 
-It also contains a definition of the $ℓ^1$ norm,
-which defines $\|r + m\| \coloneqq \|r\| + \|m\|$.
+It also contains a definition of the $`ℓ^1` norm,
+which defines $`\|r + m\| \coloneqq \|r\| + \|m\|`.
 This is not a particularly canonical choice of definition,
 but it is sufficient to provide a `NormedAlgebra` instance,
 and thus enables `NormedSpace.exp_add_of_commute` to be used on `TrivSqZeroExt`.
@@ -28,7 +28,7 @@ we could keep the collection of instances behind an `open scoped`.
 * `TrivSqZeroExt.snd_exp`
 * `TrivSqZeroExt.exp_inl`
 * `TrivSqZeroExt.exp_inr`
-* The $ℓ^1$ norm on `TrivSqZeroExt`:
+* The $`ℓ^1` norm on `TrivSqZeroExt`:
   * `TrivSqZeroExt.instL1SeminormedAddCommGroup`
   * `TrivSqZeroExt.instL1SeminormedRing`
   * `TrivSqZeroExt.instL1SeminormedCommRing`
@@ -45,11 +45,10 @@ we could keep the collection of instances behind an `open scoped`.
   we should expect
   `(exp x).snd = ∫ t in 0..1, exp (t • x.fst) • op (exp ((1 - t) • x.fst)) • x.snd`
   ([Physics.SE](https://physics.stackexchange.com/a/41671/185147), and
-  https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2).
+  {url}`https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2`).
 -/
 
 public section
-
 
 variable (𝕜 : Type*) {S R M : Type*}
 
@@ -188,7 +187,7 @@ end Field
 end Topology
 
 /-!
-### The $ℓ^1$ norm on the trivial square zero extension
+## The $`ℓ^1` norm on the trivial square zero extension
 -/
 
 noncomputable section Seminormed
@@ -209,8 +208,7 @@ example :
 
 set_option backward.isDefEq.respectTransparency false in
 theorem norm_def (x : tsze R M) : ‖x‖ = ‖fst x‖ + ‖snd x‖ := by
-  erw [WithLp.norm_seminormedAddCommGroupToProd]
-  rw [WithLp.prod_norm_eq_add (by simp)]
+  rw [WithLp.norm_seminormedAddCommGroupToProd, WithLp.prod_norm_eq_add (by simp)]
   simp only [WithLp.toLp_fst, ENNReal.toReal_one, Real.rpow_one, WithLp.toLp_snd, ne_eq,
     one_ne_zero, not_false_eq_true, div_self, fst, snd]
 
@@ -315,7 +313,6 @@ instance instL1NormedAlgebra : NormedAlgebra 𝕜 (tsze R M) where
   norm_smul_le := _root_.norm_smul_le
 
 end Algebra
-
 
 end Normed
 

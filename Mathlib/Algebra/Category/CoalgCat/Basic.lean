@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.RingTheory.Coalgebra.Equiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of coalgebras over a commutative ring
 
@@ -43,7 +40,7 @@ open Coalgebra
 instance : CoeSort (CoalgCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩
 
-@[simp] theorem moduleCat_of_toModuleCat (X : CoalgCat.{v} R) :
+theorem moduleCat_of_toModuleCat (X : CoalgCat.{v} R) :
     ↧X.toModuleCat = X.toModuleCat :=
   rfl
 
@@ -59,11 +56,9 @@ open Lean.PrettyPrinter.Delaborator in
 @[app_delab CoalgCat.of]
 meta def delabOf : Delab := CategoryTheory.delabOf
 
-@[simp]
 lemma of_comul {X : Type v} [AddCommGroup X] [Module R X] [Coalgebra R X] :
     Coalgebra.comul (A := of R X) = Coalgebra.comul (R := R) (A := X) := rfl
 
-@[simp]
 lemma of_counit {X : Type v} [AddCommGroup X] [Module R X] [Coalgebra R X] :
     Coalgebra.counit (A := of R X) = Coalgebra.counit (R := R) (A := X) := rfl
 
@@ -110,19 +105,19 @@ lemma hom_ext {M N : CoalgCat.{v} R} (f g : M ⟶ N) (h : f.toCoalgHom = g.toCoa
     Hom.toCoalgHom (𝟙 M) = CoalgHom.id _ _ :=
   rfl
 
-instance hasForgetToModule : HasForget₂ (CoalgCat R) (ModuleCat R) where
+instance hasForgetToModule : HasForget₂ (CoalgCat R) (ModuleCat.{v} R) where
   forget₂ :=
     { obj := fun M => ↧M
       map := fun f => ModuleCat.ofHom f.toCoalgHom.toLinearMap }
 
 @[simp]
 theorem forget₂_obj (X : CoalgCat R) :
-    (forget₂ (CoalgCat R) (ModuleCat R)).obj X = ↧X :=
+    (forget₂ (CoalgCat R) (ModuleCat.{v} R)).obj X = ↧X :=
   rfl
 
 @[simp]
 theorem forget₂_map (X Y : CoalgCat R) (f : X ⟶ Y) :
-    (forget₂ (CoalgCat R) (ModuleCat R)).map f = ModuleCat.ofHom (f.toCoalgHom : X →ₗ[R] Y) :=
+    (forget₂ (CoalgCat R) (ModuleCat.{v} R)).map f = ModuleCat.ofHom (f.toCoalgHom : X →ₗ[R] Y) :=
   rfl
 
 end CoalgCat
@@ -139,8 +134,8 @@ variable [Coalgebra R X] [Coalgebra R Y] [Coalgebra R Z]
 `CoalgEquiv`. -/
 @[simps]
 def toCoalgIso (e : X ≃ₗc[R] Y) : CoalgCat.of R X ≅ CoalgCat.of R Y where
-  hom := CoalgCat.ofHom e
-  inv := CoalgCat.ofHom e.symm
+  hom := CoalgCat.ofHom e.toCoalgHom
+  inv := CoalgCat.ofHom e.symm.toCoalgHom
   hom_inv_id := Hom.ext <| DFunLike.ext _ _ e.left_inv
   inv_hom_id := Hom.ext <| DFunLike.ext _ _ e.right_inv
 
@@ -173,7 +168,7 @@ def toCoalgEquiv (i : X ≅ Y) : X ≃ₗc[R] Y :=
     right_inv := fun x => congr($(i.inv_hom_id).toCoalgHom x) }
 
 @[simp] theorem toCoalgEquiv_toCoalgHom (i : X ≅ Y) :
-    i.toCoalgEquiv = i.hom.toCoalgHom := rfl
+    i.toCoalgEquiv.toCoalgHom = i.hom.toCoalgHom := rfl
 
 @[simp] theorem toCoalgEquiv_refl : toCoalgEquiv (.refl X) = .refl _ _ :=
   rfl

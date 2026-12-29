@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.List.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely enumerable types
 
@@ -20,7 +17,6 @@ enumeration.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -94,7 +90,7 @@ noncomputable def ofInjective {α β} (f : α → β) [DecidableEq α] [FinEnum 
       intro x
       simp only [mem_toList, true_and, List.mem_filterMap]
       use f x
-      simp only [h, Function.partialInv_left])
+      simp [h, Function.partialInv_left])
 
 instance _root_.ULift.instFinEnum [FinEnum α] : FinEnum (ULift α) :=
   ⟨card α, Equiv.ulift.trans equiv⟩
@@ -189,8 +185,12 @@ instance PSigma.finEnumPropRight {β : α → Prop} [FinEnum α] [∀ a, Decidab
 
 instance PSigma.finEnumPropProp {α : Prop} {β : α → Prop} [Decidable α] [∀ a, Decidable (β a)] :
     FinEnum (Σ' a, β a) :=
-  if h : ∃ a, β a then ofList [⟨h.fst, h.snd⟩] (by simp)
-  else ofList [] fun a => (h ⟨a.fst, a.snd⟩).elim
+  if h : ∃ a, β a then
+    let _ : Unique (Σ' a, β a) := uniqueOfSubsingleton ⟨h.1, h.2⟩
+    .ofEquiv _ (Equiv.equivPUnit.{_, 1} _)
+  else
+    let _ : IsEmpty (Σ' a, β a) := ⟨fun ⟨a, b⟩ => h ⟨a, b⟩⟩
+    .ofEquiv _ (Equiv.equivEmpty _)
 
 instance [DecidableEq α] (xs : List α) : FinEnum { x : α // x ∈ xs } := ofList xs.attach (by simp)
 

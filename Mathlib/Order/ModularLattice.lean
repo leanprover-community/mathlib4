@@ -28,33 +28,32 @@ We define (semi)modularity typeclasses as Prop-valued mixins.
   covers `a ⊓ b`.
 * `IsLowerModularLattice`: Lower modular lattices. Lattices where `a` covers `a ⊓ b` if `a ⊔ b`
   covers `b`.
-- `IsModularLattice`: Modular lattices. Lattices where `a ≤ c → (a ⊔ b) ⊓ c = a ⊔ (b ⊓ c)`. We
+* `IsModularLattice`: Modular lattices. Lattices where `a ≤ c → (a ⊔ b) ⊓ c = a ⊔ (b ⊓ c)`. We
   only require an inequality because the other direction holds in all lattices.
 
 ## Main Definitions
 
-- `infIccOrderIsoIccSup` gives an order isomorphism between the intervals
+* `infIccOrderIsoIccSup` gives an order isomorphism between the intervals
   `[a ⊓ b, a]` and `[b, a ⊔ b]`.
   This corresponds to the diamond (or second) isomorphism theorems of algebra.
 
 ## Main Results
 
-- `isModularLattice_iff_inf_sup_inf_assoc`:
+* `isModularLattice_iff_inf_sup_inf_assoc`:
   Modularity is equivalent to the `inf_sup_inf_assoc`: `(x ⊓ z) ⊔ (y ⊓ z) = ((x ⊓ z) ⊔ y) ⊓ z`
-- `DistribLattice.isModularLattice`: Distributive lattices are modular.
+* `DistribLattice.isModularLattice`: Distributive lattices are modular.
 
 ## References
 
-* [Manfred Stern, *Semimodular lattices. Theory and applications*][stern2009]
+* {cite "stern2009"}[Manfred Stern, _Semimodular lattices. Theory and applications_]
 * [Wikipedia, Modular Lattice](https://en.wikipedia.org/wiki/Modular_lattice)
 
 ## TODO
 
-- Relate atoms and coatoms in modular lattices
+* Relate atoms and coatoms in modular lattices
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -90,6 +89,12 @@ class IsLowerModularLattice (α : Type*) [Lattice α] : Prop where
 class IsModularLattice (α : Type*) [Lattice α] : Prop where
 /-- Whenever `x ≤ z`, then for any `y`, `(x ⊔ y) ⊓ z ≤ x ⊔ (y ⊓ z)` -/
   sup_inf_le_assoc_of_le : ∀ {x : α} (y : α) {z : α}, x ≤ z → (x ⊔ y) ⊓ z ≤ x ⊔ y ⊓ z
+
+to_dual_for IsModularLattice.sup_inf_le_assoc_of_le :=
+  fun hzx => by grind [self.sup_inf_le_assoc_of_le y hzx]
+
+to_dual_for IsModularLattice.mk :=
+  { sup_inf_le_assoc_of_le {x} y {z} hxz := by grind [sup_inf_le_assoc_of_le y hxz] }
 
 section WeakUpperModular
 
@@ -151,13 +156,9 @@ section IsModularLattice
 
 variable [Lattice α] [IsModularLattice α]
 
+@[to_dual]
 theorem sup_inf_le_assoc_of_le {x z : α} (y : α) : x ≤ z → (x ⊔ y) ⊓ z ≤ x ⊔ y ⊓ z :=
   IsModularLattice.sup_inf_le_assoc_of_le y
-
-@[to_dual existing]
-theorem inf_sup_le_assoc_of_le {x z : α} (y : α) : z ≤ x → x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ z := by
-  simp_rw [inf_comm x, sup_comm _ z]
-  exact sup_inf_le_assoc_of_le y
 
 @[to_dual]
 theorem sup_inf_assoc_of_le {x : α} (y : α) {z : α} (h : x ≤ z) : (x ⊔ y) ⊓ z = x ⊔ y ⊓ z :=
@@ -393,11 +394,8 @@ namespace IsModularLattice
 
 variable [Lattice α] [IsModularLattice α] {a b c : α}
 
+@[to_dual]
 instance isModularLattice_Iic : IsModularLattice (Set.Iic a) :=
-  ⟨@fun x y z xz => (sup_inf_le_assoc_of_le (y : α) xz : (↑x ⊔ ↑y) ⊓ ↑z ≤ ↑x ⊔ ↑y ⊓ ↑z)⟩
-
-@[to_dual existing]
-instance isModularLattice_Ici : IsModularLattice (Set.Ici a) :=
   ⟨@fun x y z xz => (sup_inf_le_assoc_of_le (y : α) xz : (↑x ⊔ ↑y) ⊓ ↑z ≤ ↑x ⊔ ↑y ⊓ ↑z)⟩
 
 section ComplementedLattice
