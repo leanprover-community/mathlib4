@@ -56,7 +56,7 @@ lemma cochainComplexXIso_inv_comp_XIsoOfEq_hom
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_hom_cochainComplexXIso_hom
     (n n' : ℤ) (k : ℕ) (h : -k = n' := by lia) (h' : n = n' := by lia) :
-    (R.cochainComplex.XIsoOfEq h').hom ≫ (R.cochainComplexXIso n' k h).hom  =
+    (R.cochainComplex.XIsoOfEq h').hom ≫ (R.cochainComplexXIso n' k h).hom =
       (R.cochainComplexXIso n k (by lia)).hom := by
   subst h'
   simp
