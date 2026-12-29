@@ -30,7 +30,7 @@ algebraic integer has norm at least one, this yields the lower bound
 @[expose] public section
 
 open BigOperators Module.Free Fintype NumberField Embeddings FiniteDimensional
-   Matrix Set Polynomial Finset IntermediateField Complex AnalyticAt
+   Set Polynomial Finset IntermediateField Complex AnalyticAt
 
 noncomputable section
 
@@ -194,11 +194,7 @@ lemma r_ne_zero : r α β σ α' β' γ' hirr htriv habc q hq0 h2mq ≠ 0 := by
     refine ⟨Nat.zero_lt_succ (2 * h K + 1), Nat.le_of_dvd (Nat.pow_pos hq0) h2mq⟩
   aesop
 
-/-!so that
-
-$$
-|N(\rho)| > c_1^{-h(r+2mq)} > c_5^{-r}.
-$$-/
+/-! so that `|N(ρ)| > c₁ ^ (-h(r + 2mq)) > c₅ ^ (-r)`. -/
 
 include α β σ α' β' γ' hirr htriv habc in
 lemma eq5 : c₅ α' β' γ' ^ (-(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq) : ℝ) < norm (Algebra.norm
