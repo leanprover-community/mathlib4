@@ -93,7 +93,8 @@ lemma derivMetricTensorAux_apply (σ τ : Π x : M, V x) {x : M} (X₀ : Tangent
 -- From now on, assume `V` is a vector bundle endowed with a `C¹` Riemannian metric.
 variable [VectorBundle ℝ F V] [IsContMDiffRiemannianBundle I 1 F V] {x : M}
 
-theorem tensorial_derivMetricTensorAux₁ (τ : Π x, V x) (hτ : MDiffAt (T% τ) x) :
+theorem tensorial_derivMetricTensorAux₁ [VectChartedSpace I M]
+    (τ : Π x, V x) (hτ : MDiffAt (T% τ) x) :
     TensorialAt I F (derivMetricTensorAux I cov · τ x) x where
   smul hf hσ := by
     ext X₀
@@ -107,7 +108,8 @@ theorem tensorial_derivMetricTensorAux₁ (τ : Π x, V x) (hτ : MDiffAt (T% τ
       cov.isCovariantDerivativeOnUniv.add hσ hσ', inner_add_left]
     abel
 
-theorem tensorial_derivMetricTensorAux₂ (σ : Π x, V x) (hσ : MDiffAt (T% σ) x) :
+theorem tensorial_derivMetricTensorAux₂ [VectChartedSpace I M]
+    (σ : Π x, V x) (hσ : MDiffAt (T% σ) x) :
     TensorialAt I F (derivMetricTensorAux I cov σ · x) x where
   smul hf hτ := by
     ext X₀
@@ -124,7 +126,8 @@ theorem tensorial_derivMetricTensorAux₂ (σ : Π x, V x) (hσ : MDiffAt (T% σ
 variable {I} [ContMDiffVectorBundle 1 F V I] in
 /-- The tensor `(X, σ, τ) ↦ X g(σ, τ) - g(∇_X σ, τ) - g(σ, ∇_X τ)` defining when a connection
 `∇` on a Riemannian bundle `(M, V)` is compatible with the metric `g`. -/
-public noncomputable def derivMetricTensor [FiniteDimensional ℝ F] (x : M) :
+public noncomputable def derivMetricTensor [VectChartedSpace I M]
+    [FiniteDimensional ℝ F] (x : M) :
     V x →L[ℝ] V x →L[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   TensorialAt.mkHom₂ (derivMetricTensorAux I cov · · x) _
     (tensorial_derivMetricTensorAux₁ I cov) (tensorial_derivMetricTensorAux₂ I cov)
@@ -132,7 +135,7 @@ public noncomputable def derivMetricTensor [FiniteDimensional ℝ F] (x : M) :
 variable {X : Π x : M, TangentSpace I x}
 
 variable {I} [ContMDiffVectorBundle 1 F V I] in
-public theorem derivMetricTensor_apply [FiniteDimensional ℝ F] (x : M)
+public theorem derivMetricTensor_apply [VectChartedSpace I M] [FiniteDimensional ℝ F] (x : M)
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) :
     cov.derivMetricTensor x (σ x) (τ x) (X x) =
     d% ⟪σ, τ⟫ x (X x) - ⟪∇ X σ, τ⟫ x - ⟪σ, ∇ X τ⟫ x := by
@@ -140,7 +143,7 @@ public theorem derivMetricTensor_apply [FiniteDimensional ℝ F] (x : M)
   rw [TensorialAt.mkHom₂_apply _ _ hσ hτ, derivMetricTensorAux_apply]
 
 variable {I} [ContMDiffVectorBundle 1 F V I] in
-public theorem derivMetricTensor_apply_eq_extend [FiniteDimensional ℝ F]
+public theorem derivMetricTensor_apply_eq_extend [VectChartedSpace I M] [FiniteDimensional ℝ F]
     (X₀ : TangentSpace I x) (σ₀ τ₀ : V x) :
     cov.derivMetricTensor x σ₀ τ₀ X₀ =
       d% ⟪(FiberBundle.extend F σ₀), (FiberBundle.extend F τ₀)⟫ x X₀
@@ -152,12 +155,13 @@ variable {I} [ContMDiffVectorBundle 1 F V I] in
 /-- Predicate saying that a connection `∇` on a Riemannian bundle `(V, g)` is compatible with the
 ambient metric, i.e. for all differentiable vector fields `X` on `M` and sections `σ` and `τ` of
 `V`, we have `X ⟨σ, τ⟩ = ⟨∇_X σ, τ⟩ + ⟨σ, ∇_X τ⟩`. -/
-public def IsMetricCompatible [FiniteDimensional ℝ F] : Prop := derivMetricTensor cov = 0
+public def IsMetricCompatible [VectChartedSpace I M]
+    [FiniteDimensional ℝ F] : Prop := derivMetricTensor cov = 0
 
 variable {I} [ContMDiffVectorBundle 1 F V I]
 
 variable {cov} in
-public lemma IsMetricCompatible.mvfderiv_inner_eq [FiniteDimensional ℝ F]
+public lemma IsMetricCompatible.mvfderiv_inner_eq [VectChartedSpace I M] [FiniteDimensional ℝ F]
     (hcov : cov.IsMetricCompatible) {x : M} (X : Π x, TangentSpace I x) {σ τ : (x : M) → V x}
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) :
     d% ⟪σ, τ⟫ x (X x) = ⟪∇ X σ, τ⟫ x + ⟪σ, ∇ X τ⟫ x := by

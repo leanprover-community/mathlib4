@@ -165,7 +165,7 @@ around `x` and `f x`, respectively such that in these charts, `f` looks like `u 
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
 NB. We don't know the particular atlases used for `M` and `N`, so asking for `φ` and `ψ` to be
-in the `atlas` would be too optimistic: lying in the `maximalAtlas` is sufficient.
+in the atlas would be too optimistic: lying in the `maximalAtlas` is sufficient.
 
 This definition has a fixed parameter `F`, which is a choice of complement of `E` in `E'`:
 being an immersion at `x` includes a choice of linear isomorphism between `E × F` and `E'`.
@@ -185,7 +185,7 @@ around `x` and `f x`, respectively such that in these charts, `f` looks like `u 
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
 NB. We don't know the particular atlases used for `M` and `N`, so asking for `φ` and `ψ` to be
-in the `atlas` would be too optimistic: lying in the `maximalAtlas` is sufficient.
+in the atlas would be too optimistic: lying in the `maximalAtlas` is sufficient.
 
 Implicit in this definition is an abstract choice `F` of a complement of `E` in `E'`: being an
 immersion at `x` includes a choice of linear isomorphism between `E × F` and `E'`, which is
@@ -411,8 +411,8 @@ lemma of_opens [IsManifold I n M] (s : TopologicalSpace.Opens M) (y : s) :
     IsImmersionAtOfComplement PUnit I I n (Subtype.val : s → M) y := by
   apply mk_of_continuousAt_of_extChartAt (by fun_prop) (.prodUnique 𝕜 E _)
   intro x hx
-  suffices I ((chartAt H y) ((chartAt H y).symm (I.symm x))) = x by simpa +contextual
-  simp_all
+  suffices extChartAt I y ((extChartAt I y).symm x) = x by simpa +contextual
+  exact (extChartAt I y).right_inv hx
 
 /-- Every `ModelWithCorners 𝕜 E H` is an immersion when viewed as a map `H → E`. -/
 protected lemma _root_.ModelWithCorners.isImmersionAtOfComplement {n : ℕ} {x : H} :
@@ -455,15 +455,15 @@ private lemma aux {f : M → N} {φ : N → N'}
     (h : IsImmersionAtOfComplement F J J' n φ (f x)) (h' : CMDiffAt n (φ ∘ f) x)
     {t : Set M} (ht : t ⊆ f ⁻¹' h.domChart.source) (hxt : x ∈ t) :
     ContDiffWithinAt 𝕜 n ((h.domChart.extend J) ∘ f ∘ (extChartAt I x).symm)
-      ((extChartAt I x).symm ⁻¹' t ∩ range I) ((extChartAt I x) x) := by
+      ((extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target) ((extChartAt I x) x) := by
   -- Consider the local expressions of `f`, `φ`, `x` and `s'` in the charts we're considering.
   set f' := (h.domChart.extend J) ∘ f ∘ (extChartAt I x).symm
   set φ' := (h.codChart.extend J') ∘ φ ∘ (h.domChart.extend J).symm
   set x' := (extChartAt I x) x
-  set s := (extChartAt I x).symm ⁻¹' t ∩ range I
-  have hx' : extChartAt I x x ∈ s := ⟨by simp [mem_chart_source H x, hxt], mem_range_self _⟩
+  set s := (extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target
+  have hx' : extChartAt I x x ∈ s := ⟨by simp [mem_chart_source H x, hxt], mem_extChartAt_target x⟩
   have h'loc : ContDiffWithinAt 𝕜 n ((h.codChart.extend J') ∘ (φ ∘ f) ∘ (extChartAt I x).symm)
-      ((extChartAt I x).symm ⁻¹' t ∩ range I) (extChartAt I x x) := by
+      ((extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target) (extChartAt I x x) := by
     replace h' : CMDiffAt[t] n (φ ∘ f) x := h'.contMDiffWithinAt
     rw [contMDiffWithinAt_iff_of_mem_maximalAtlas' h.codChart_mem_maximalAtlas] at h'
     exacts [h'.2, h.mem_codChart_source]
@@ -535,7 +535,8 @@ lemma comp_diffeomorph
     · simpa using contMDiffOn_symm_of_mem_maximalAtlas h.codChart_mem_maximalAtlas
 
 /-- If `f` is an immersion at `x`, then `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
+lemma isDiffImmersionAt [VectChartedSpace I M]
+    (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
     IsDiffImmersionAt I J f x := by
   have hn' : 1 ≤ n := ENat.one_le_iff_ne_zero_withTop.mpr hn
   suffices IsDiffImmersionAt I 𝓘(𝕜, E'') ((h.codChart.extend J) ∘ f) x by
@@ -562,7 +563,8 @@ lemma isDiffImmersionAt (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 
       (by simp [h.mem_domChart_source])
 
 /-- An immersion at `x` has injective differential. -/
-lemma mfderiv_injective (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
+lemma mfderiv_injective [VectChartedSpace I M]
+    (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
     Injective (mfderiv% f x) :=
   (h.isDiffImmersionAt hn).mfderiv_injective
 
@@ -769,11 +771,13 @@ lemma comp_diffeomorph
   exact h.isImmersionAtOfComplement_complement.comp_diffeomorph Φ
 
 /-- If `f` is an immersion at `x`, then `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : IsDiffImmersionAt I J f x :=
+lemma isDiffImmersionAt [VectChartedSpace I M]
+    (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : IsDiffImmersionAt I J f x :=
   h.isImmersionAtOfComplement_complement.isDiffImmersionAt hn
 
 /-- An immersion at `x` has injective differential. -/
-lemma mfderiv_injective (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : Injective (mfderiv% f x) :=
+lemma mfderiv_injective [VectChartedSpace I M]
+    (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : Injective (mfderiv% f x) :=
     h.isImmersionAtOfComplement_complement.mfderiv_injective hn
 
 end IsImmersionAt
@@ -862,8 +866,7 @@ protected lemma id [IsManifold I n M] : IsImmersionOfComplement PUnit I I n (@id
   intro x
   apply IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt continuousAt_id (.prodUnique ..)
   intro y hy
-  have : I ((chartAt H x) ((chartAt H x).symm (I.symm y))) = y := by
-    rw [(chartAt H x).right_inv (by simp_all), I.right_inv (by simp_all)]
+  have : extChartAt I x ((extChartAt I x).symm y) = y := (extChartAt I x).right_inv hy
   simpa
 
 /- The inclusion of an open subset `s` of a smooth manifold `M` is an immersion. -/
@@ -892,8 +895,7 @@ lemma sumInl {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
   intro x
   apply IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt (by fun_prop) (.prodUnique ..)
   intro y hy
-  have : I ((chartAt H x) ((chartAt H x).symm (I.symm y))) = y := by
-    rw [(chartAt H x).right_inv (by simp_all), I.right_inv (by simp_all)]
+  have : extChartAt I x ((extChartAt I x).symm y) = y := (extChartAt I x).right_inv hy
   simpa
 
 /-- Given `C^n` manifolds `M` and `N` over the same model `I`,
@@ -918,12 +920,14 @@ lemma _root_.ContMDiff.iff_comp_isImmersionOfComplement {f : M → N} {φ : N �
   exact ⟨h.continuousAt, h' x⟩
 
 /-- If `f` is an immersion, each differential `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
+lemma isDiffImmersionAt [VectChartedSpace I M]
+    (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
     IsDiffImmersionAt I J f x :=
   (h x).isDiffImmersionAt hn
 
 /-- An immersion has injective differential at each point. -/
-lemma mfderiv_injective (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
+lemma mfderiv_injective [VectChartedSpace I M]
+    (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
     Injective (mfderiv% f x) :=
   (h x).mfderiv_injective hn
 
@@ -1014,12 +1018,12 @@ lemma comp_diffeomorph {N' : Type*} [TopologicalSpace N'] [ChartedSpace G N'] [I
   exact h.isImmersionOfComplement_complement.comp_diffeomorph Φ
 
 /-- If `f` is an immersion, each differential `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
+lemma isDiffImmersionAt [VectChartedSpace I M] (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
     IsDiffImmersionAt I J f x :=
   (h.isImmersionOfComplement_complement x).isDiffImmersionAt hn
 
 /-- An immersion has injective differential at each point. -/
-lemma mfderiv_injective (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
+lemma mfderiv_injective [VectChartedSpace I M] (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
     Injective (mfderiv% f x) :=
   (h.isImmersionOfComplement_complement x).mfderiv_injective hn
 

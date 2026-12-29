@@ -60,7 +60,7 @@ theorem Complex.norm_eventually_eq_of_mdifferentiableAt_of_isLocalMax {f : M →
   have hI : range I = univ := ModelWithCorners.Boundaryless.range_eq_univ
   have H₁ : 𝓝[range I] (e c) = 𝓝 (e c) := by rw [hI, nhdsWithin_univ]
   have H₂ : map e.symm (𝓝 (e c)) = 𝓝 c := by
-    rw [← map_extChartAt_symm_nhdsWithin_range (I := I) c, H₁]
+    rw [← map_extChartAt_symm_nhdsWithin_target (I := I) c, nhdsWithin_extChartAt_target_eq, H₁]
   rw [← H₂, eventually_map]
   replace hd : ∀ᶠ y in 𝓝 (e c), DifferentiableAt ℂ (f ∘ e.symm) y := by
     have : e.target ∈ 𝓝 (e c) := H₁ ▸ extChartAt_target_mem_nhdsWithin c
@@ -69,9 +69,9 @@ theorem Complex.norm_eventually_eq_of_mdifferentiableAt_of_isLocalMax {f : M →
       rw [← extChartAt_source I c]
       exact (extChartAt I c).map_target hyt
     have hfy : f (e.symm y) ∈ (chartAt F (0 : F)).source := mem_univ _
-    rw [mdifferentiableAt_iff_of_mem_source hys hfy, hI, differentiableWithinAt_univ,
+    rw [mdifferentiableAt_iff_of_mem_source hys hfy,
       e.right_inv hyt] at hy₂
-    exact hy₂.2
+    exact hy₂.2.differentiableAt ((isOpen_extChartAt_target c).mem_nhds hyt)
   convert! norm_eventually_eq_of_isLocalMax hd _
   · congrm f $((extChartAt_to_inv _).symm)
   · simpa only [e, IsLocalMax, IsMaxFilter, ← H₂, (· ∘ ·), extChartAt_to_inv] using! hc
@@ -128,7 +128,7 @@ theorem apply_eq_of_isPreconnected_isCompact_isOpen {f : M → F} {U : Set M} {a
   wlog hb₀ : f b = 0 generalizing f
   -- TODO: Add `MDifferentiableOn.sub` etc
   · have hd' : MDiff[U] (f · - f b) := fun x hx ↦
-      ⟨(hd x hx).continuousWithinAt.sub continuousWithinAt_const, (hd x hx).prop.sub_const _⟩
+      ⟨(hd x hx).continuousWithinAt.sub continuousWithinAt_const, (hd x hx).2.sub_const _⟩
     simpa [sub_eq_zero] using this hd' (sub_self _)
   rcases hc.exists_isMaxOn ⟨a, ha⟩ hd.continuousOn.norm with ⟨c, hcU, hc⟩
   have : ∀ x ∈ U, ‖f x‖ = ‖f c‖ :=

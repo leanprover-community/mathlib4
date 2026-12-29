@@ -63,15 +63,25 @@ alias contMDiffOn_model_symm := ModelWithCorners.contMDiffOn_symm
 
 /-- An atlas member is `C^n` for any `n`. -/
 theorem contMDiffOn_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
-    ContMDiffOn I I n e e.source :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_of_mem_maximalAtlas
-    contDiffWithinAtProp_id h
+    ContMDiffOn I I n e e.source := by
+  intro x hx
+  refine contMDiffWithinAt_iff.2 ⟨e.continuousOn x hx, ?_⟩
+  exact (I.contDiffWithinAt_chartAt_extendCoordChange h (mem_chart_source H x) hx).mono
+    inter_subset_right
 
 /-- The inverse of an atlas member is `C^n` for any `n`. -/
 theorem contMDiffOn_symm_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
-    ContMDiffOn I I n e.symm e.target :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_symm_of_mem_maximalAtlas
-      contDiffWithinAtProp_id h
+    ContMDiffOn I I n e.symm e.target := by
+  intro x hx
+  refine contMDiffWithinAt_iff.2 ⟨e.continuousOn_symm x hx, ?_⟩
+  have := I.contDiffWithinAt_extendCoordChange_chartAt h (e.map_target hx)
+    (mem_chart_source H (e.symm x))
+  rw [e.extend_target, e.extend_coe, Function.comp_apply, e.right_inv hx] at this
+  have hs : (extChartAt I x).symm ⁻¹' e.target ∩ (extChartAt I x).target =
+      I.symm ⁻¹' e.target ∩ range I := by
+    simp only [mfld_simps]
+  rw [hs]
+  exact this
 
 theorem contMDiffAt_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) (hx : x ∈ e.source) :
     ContMDiffAt I I n e x :=
@@ -105,7 +115,7 @@ theorem contMDiffAt_extChartAt' [IsManifold I n M] {x' : M} (h : x' ∈ (chartAt
 theorem contMDiffAt_extChartAt : ContMDiffAt I 𝓘(𝕜, E) n (extChartAt I x) x := by
   rw [contMDiffAt_iff_source]
   apply contMDiffWithinAt_id.congr_of_eventuallyEq_of_mem _ (by simp)
-  filter_upwards [extChartAt_target_mem_nhdsWithin x] with y hy
+  filter_upwards [self_mem_nhdsWithin] with y hy
   exact PartialEquiv.right_inv (extChartAt I x) hy
 
 theorem contMDiffOn_extChartAt [IsManifold I n M] :
@@ -130,6 +140,7 @@ theorem contMDiffWithinAt_extChartAt_symm_target [IsManifold I n M]
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (extChartAt I x).target y :=
   contMDiffOn_extChartAt_symm x y hy
 
+@[deprecated contMDiffWithinAt_extChartAt_symm_target +typeChanged (since := "2026-12-27")]
 theorem contMDiffWithinAt_extChartAt_symm_range [IsManifold I n M]
     (x : M) {y : E} (hy : y ∈ (extChartAt I x).target) :
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (range I) y :=
@@ -141,13 +152,12 @@ theorem contMDiffWithinAt_extChartAt_symm_target_self (x : M) :
       (extChartAt I x x) := by
   rw [contMDiffWithinAt_iff_target]
   constructor
-  · apply ContinuousAt.continuousWithinAt
-    apply ContinuousAt.comp _ I.continuousAt_symm
-    exact (chartAt H x).symm.continuousAt (by simp)
+  · exact continuousOn_extChartAt_symm x _ (mem_extChartAt_target x)
   · apply contMDiffWithinAt_id.congr_of_mem (fun y hy ↦ ?_) (by simp)
     convert! PartialEquiv.right_inv (extChartAt I x) hy
     simp
 
+@[deprecated contMDiffWithinAt_extChartAt_symm_target_self +typeChanged (since := "2026-12-27")]
 theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (range I) (extChartAt I x x) :=
   (contMDiffWithinAt_extChartAt_symm_target_self x).mono_of_mem_nhdsWithin
@@ -155,8 +165,9 @@ theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
 
 /-- An element of `contDiffGroupoid n I` is `C^n`. -/
 theorem contMDiffOn_of_mem_contDiffGroupoid {e' : OpenPartialHomeomorph H H}
-    (h : e' ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_of_mem_groupoid contDiffWithinAtProp_id h
+    (h : e'.toPartialHomeomorph ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source :=
+  contMDiffOn_of_mem_maximalAtlas <| IsManifold.mem_maximalAtlas_iff.2 <|
+    (contDiffGroupoid n I).mem_maximalAtlas_of_mem_groupoid h
 
 lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
     (φ : OpenPartialHomeomorph M H) (hφ : ContMDiffOn I I n φ φ.source)
@@ -165,11 +176,11 @@ lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
   simp only [mfld_simps, IsManifold.mem_maximalAtlas_iff, StructureGroupoid.maximalAtlas,
     contDiffGroupoid, mem_groupoid_of_pregroupoid, contDiffPregroupoid,
     ← contMDiffOn_iff_contDiffOn]
-  intro e he
+  intro x
   have he' := contMDiffOn_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   have he'' := contMDiffOn_symm_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
   all_goals apply I.contMDiff.comp_contMDiffOn
   · apply he'.comp (hφ'.comp (I.contMDiffOn_symm.mono (by simp)) (by grind)) (by grind)
@@ -195,9 +206,9 @@ lemma symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn
     {ϕ ϕ' : OpenPartialHomeomorph M H} (hϕ : ϕ ∈ maximalAtlas I n M) (hϕ' : ϕ' ∈ maximalAtlas I n M)
     {f : OpenPartialHomeomorph M M} (hf : ContMDiffOn I I n f f.source)
     (hf' : ContMDiffOn I I n f.symm f.target) :
-    ϕ.symm.trans (f.trans ϕ') ∈ contDiffGroupoid n I := by
+    (ϕ.symm.trans (f.trans ϕ')).toPartialHomeomorph ∈ contDiffGroupoid n I := by
   simpa [OpenPartialHomeomorph.refl_trans, OpenPartialHomeomorph.refl_symm] using
-    compatible_of_mem_maximalAtlas (subset_maximalAtlas (chartedSpaceSelf_atlas.mpr rfl))
+    compatible_of_mem_maximalAtlas (refl_mem_maximalAtlas (I := I) (n := n))
       (symm_trans_trans_mem_maximalAtlas_of_contMDiffOn hϕ hϕ' hf hf')
 
 lemma IsManifold.mem_maximalAtlas_iff_contMDiffOn [IsManifold I n M]
@@ -226,8 +237,8 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff_aux {f : OpenPartialHomeomorp
   -- Since `f` is a local structomorph, it is locally equal to some transferred element `e` of
   -- the `contDiffGroupoid`.
   obtain
-    ⟨e, he, he' : EqOn (c' ∘ f ∘ c.symm) e (c.symm ⁻¹' f.source ∩ e.source), hex :
-      c x ∈ e.source⟩ :=
+    ⟨e, he, he' : EqOn (c' ∘ f ∘ c.symm) e (c.target ∩ c.symm ⁻¹' f.source ∩ e.source),
+      hex : c x ∈ e.source⟩ :=
     hxf (by simp only [hx, mfld_simps])
   -- We choose a convenient set `s` in `M`.
   let s : Set M := (f.trans c').source ∩ ((c.trans e).trans c'.symm).source
@@ -249,7 +260,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff_aux {f : OpenPartialHomeomorp
     simp only [s, mfld_simps] at hy
     have hy₁ : f y ∈ c'.source := by simp only [hy, mfld_simps]
     have hy₂ : y ∈ c.source := by simp only [hy, mfld_simps]
-    have hy₃ : c y ∈ c.symm ⁻¹' f.source ∩ e.source := by simp only [hy, mfld_simps]
+    have hy₃ : c y ∈ c.target ∩ c.symm ⁻¹' f.source ∩ e.source := by simp only [hy, mfld_simps]
     calc
       f y = c'.symm (c' (f y)) := by rw [c'.left_inv hy₁]
       _ = c'.symm (c' (f (c.symm (c y)))) := by rw [c.left_inv hy₂]
@@ -277,12 +288,12 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
     refine ⟨(f.symm.continuousAt hX).continuousWithinAt, fun h2x => ?_⟩
     obtain ⟨e, he, h2e, hef, hex⟩ :
       ∃ e : OpenPartialHomeomorph H H,
-        e ∈ contDiffGroupoid n I ∧
+        e.toPartialHomeomorph ∈ contDiffGroupoid n I ∧
           e.source ⊆ (c.symm ≫ₕ f ≫ₕ c').source ∧
             EqOn (c' ∘ f ∘ c.symm) e e.source ∧ c x ∈ e.source := by
       have h1 : c' = chartAt H (f x) := by simp only [x, c', f.right_inv hX]
       have h2 : c' ∘ f ∘ c.symm = ⇑(c.symm ≫ₕ f ≫ₕ c') := rfl
-      have hcx : c x ∈ c.symm ⁻¹' f.source := by simp only [c, hx, mfld_simps]
+      have hcx : c x ∈ c.target ∩ c.symm ⁻¹' f.source := by simp only [c, hx, mfld_simps]
       rw [h2]
       rw [← h1, h2, OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff'] at hxf
       · exact hxf hcx
@@ -294,7 +305,8 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
       dsimp only [Function.comp_def]
       have hfX : f.symm X ∈ c.source := by simp only [c, x, mfld_simps]
       rw [c.left_inv hfX, f.right_inv hX]
-    have h3e : EqOn (c ∘ f.symm ∘ c'.symm) e.symm (c'.symm ⁻¹' f.target ∩ e.target) := by
+    have h3e : EqOn (c ∘ f.symm ∘ c'.symm) e.symm
+        (c'.target ∩ c'.symm ⁻¹' f.target ∩ e.target) := by
       have h1 : EqOn (c.symm ≫ₕ f ≫ₕ c').symm e.symm (e.target ∩ e.target) := by
         apply EqOn.symm
         refine e.isImage_source_target.symm_eqOn_of_inter_eq_of_eqOn ?_ ?_
@@ -317,7 +329,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
     refine ⟨(h₁ x hx).continuousWithinAt, ?_⟩
     let c := chartAt H x
     let c' := chartAt H (f x)
-    rintro (hx' : c x ∈ c.symm ⁻¹' f.source)
+    rintro (hx' : c x ∈ c.target ∩ c.symm ⁻¹' f.source)
     -- propose `(c.symm.trans f).trans c'` as a candidate for a local structomorphism of `H`
     refine ⟨(c.symm.trans f).trans c', ⟨?_, ?_⟩, (?_ : EqOn (c' ∘ f ∘ c.symm) _ _), ?_⟩
     · -- regularity of the candidate local structomorphism in the forward direction
@@ -351,7 +363,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
       · dsimp [c, c']; mfld_set_tac
     -- now check the candidate local structomorphism agrees with `f` where it is supposed to
     · simp only [mfld_simps]; apply eqOn_refl
-    · simp only [c, c', hx', mfld_simps]
+    · simp only [c, c', hx, mfld_simps]
 
 end IsLocalStructomorph
 
@@ -365,7 +377,8 @@ theorem OpenPartialHomeomorph.contMDiffWithinAt_writtenInExtend_iff {y : M}
     (hφ : φ ∈ maximalAtlas I n M) (hψ : ψ ∈ maximalAtlas J n N)
     (hy : y ∈ φ.source) (hgy : f y ∈ ψ.source) (hmaps : MapsTo f s ψ.source) :
     ContMDiffWithinAt 𝓘(𝕜, E) 𝓘(𝕜, F) n (ψ.extend J ∘ f ∘ (φ.extend I).symm)
-      ((φ.extend I).symm ⁻¹' s ∩ range I) (φ.extend I y) ↔ ContMDiffWithinAt I J n f s y := by
+      ((φ.extend I).symm ⁻¹' s ∩ (φ.extend I).target) (φ.extend I y) ↔
+        ContMDiffWithinAt I J n f s y := by
   rw [contMDiffWithinAt_iff_of_mem_maximalAtlas hφ hψ hy hgy]
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun h ↦ ?_⟩
   · rw [← φ.continuousWithinAt_writtenInExtend_iff (I := I) (I' := J) hy hgy hmaps]
@@ -380,8 +393,5 @@ theorem OpenPartialHomeomorph.contMDiffOn_writtenInExtend_iff
     ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, F) n (ψ.extend J ∘ f ∘ (φ.extend I).symm) (φ.extend I '' s) ↔
       ContMDiffOn I J n f s := by
   refine forall_mem_image.trans <| forall₂_congr fun x hx ↦ ?_
-  refine (contMDiffWithinAt_congr_set ?_).trans
-    (contMDiffWithinAt_writtenInExtend_iff hφ hψ (hs hx) (hmaps hx) hmaps)
-  rw [← nhdsWithin_eq_iff_eventuallyEqSet, ← φ.map_extend_nhdsWithin_eq_image_of_subset,
-    ← φ.map_extend_nhdsWithin]
-  exacts [hs hx, hs hx, hs]
+  rw [(φ.extend I).image_eq_target_inter_inv_preimage (by rwa [φ.extend_source]), inter_comm]
+  exact contMDiffWithinAt_writtenInExtend_iff hφ hψ (hs hx) (hmaps hx) hmaps

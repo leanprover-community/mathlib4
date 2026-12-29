@@ -97,31 +97,30 @@ end FiberwiseLinear
 variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*}
   [TopologicalSpace HB] [ChartedSpace HB B] {IB : ModelWithCorners 𝕜 EB HB}
 
-/-- Let `e` be an open partial homeomorphism of `B × F`.  Suppose that at every point `p` in the
+/-- Let `e` be a partial homeomorphism of `B × F`.  Suppose that at every point `p` in the
 source of `e`, there is some neighbourhood `s` of `p` on which `e` is equal to a bi-`C^n` fiberwise
 linear open partial homeomorphism.
 Then the source of `e` is of the form `U ×ˢ univ`, for some set `U` in `B`, and, at any point `x` in
 `U`, admits a neighbourhood `u` of `x` such that `e` is equal on `u ×ˢ univ` to some bi-`C^n`
 fiberwise linear open partial homeomorphism. -/
 theorem ContMDiffFiberwiseLinear.locality_aux₁
-    (n : ℕ∞ω) (e : OpenPartialHomeomorph (B × F) (B × F))
+    (n : ℕ∞ω) (e : PartialHomeomorph (B × F) (B × F))
     (h : ∀ p ∈ e.source, ∃ s : Set (B × F), IsOpen s ∧ p ∈ s ∧
       ∃ (φ : B → F ≃L[𝕜] F) (u : Set B) (hu : IsOpen u)
         (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x : F →L[𝕜] F)) u)
         (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((φ x).symm : F →L[𝕜] F)) u),
-          (e.restr s).EqOnSource
-            (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn h2φ.continuousOn)) :
+          e.restr s ≈ (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn
+            h2φ.continuousOn).toPartialHomeomorph) :
     ∃ U : Set B, e.source = U ×ˢ univ ∧ ∀ x ∈ U,
         ∃ (φ : B → F ≃L[𝕜] F) (u : Set B) (hu : IsOpen u) (_huU : u ⊆ U) (_hux : x ∈ u),
           ∃ (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x : F →L[𝕜] F)) u)
             (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((φ x).symm : F →L[𝕜] F)) u),
-            (e.restr (u ×ˢ univ)).EqOnSource
-              (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn h2φ.continuousOn) := by
+            e.restr (u ×ˢ univ) ≈ (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn
+            h2φ.continuousOn).toPartialHomeomorph := by
   rw [SetCoe.forall'] at h
   choose s hs hsp φ u hu hφ h2φ heφ using h
   have hesu : ∀ p : e.source, e.source ∩ s p = u p ×ˢ univ := by
     intro p
-    rw [← e.restr_source' (s _) (hs _)]
     exact (heφ p).1
   have hu' : ∀ p : e.source, (p : B × F).fst ∈ u p := by
     intro p
@@ -142,10 +141,12 @@ theorem ContMDiffFiberwiseLinear.locality_aux₁
   rintro x ⟨p, hp, rfl⟩
   refine ⟨φ ⟨p, hp⟩, u ⟨p, hp⟩, hu ⟨p, hp⟩, ?_, hu' _, hφ ⟨p, hp⟩, h2φ ⟨p, hp⟩, ?_⟩
   · intro y hy; exact ⟨(y, 0), heu ⟨p, hp⟩ ⟨_, _⟩ hy, rfl⟩
-  · rw [← hesu, e.restr_source_inter]; exact heφ ⟨p, hp⟩
+  · refine Setoid.trans (b := e.restr (s ⟨p, hp⟩)) ⟨?_, fun _ _ ↦ rfl⟩ (heφ ⟨p, hp⟩)
+    change e.source ∩ u ⟨p, hp⟩ ×ˢ univ = e.source ∩ s ⟨p, hp⟩
+    rw [← hesu, ← inter_assoc, inter_self]
 
 /--
-Let `e` be an open partial homeomorphism of `B × F` whose source is `U ×ˢ univ`, for some set
+Let `e` be a partial homeomorphism of `B × F` whose source is `U ×ˢ univ`, for some set
 `U` in `B`, and which, at any point `x` in `U`, admits a neighbourhood `u` of `x` such that `e` is
 equal on `u ×ˢ univ` to some bi-`C^n` fiberwise linear open partial homeomorphism.  Then `e` itself
 is equal to some bi-`C^n` fiberwise linear open partial homeomorphism.
@@ -159,19 +160,19 @@ The `U` in the conclusion is the same `U` as in the hypothesis. We state it like
 is exactly what we need for `contMDiffFiberwiseLinear`.
 -/
 theorem ContMDiffFiberwiseLinear.locality_aux₂
-    (n : ℕ∞ω) (e : OpenPartialHomeomorph (B × F) (B × F)) (U : Set B)
+    (n : ℕ∞ω) (e : PartialHomeomorph (B × F) (B × F)) (U : Set B)
     (hU : e.source = U ×ˢ univ)
     (h : ∀ x ∈ U,
       ∃ (φ : B → F ≃L[𝕜] F) (u : Set B) (hu : IsOpen u) (_hUu : u ⊆ U) (_hux : x ∈ u)
         (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x : F →L[𝕜] F)) u)
         (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((φ x).symm : F →L[𝕜] F)) u),
-          (e.restr (u ×ˢ univ)).EqOnSource
-            (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn h2φ.continuousOn)) :
+          e.restr (u ×ˢ univ) ≈ (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn
+            h2φ.continuousOn).toPartialHomeomorph) :
     ∃ (Φ : B → F ≃L[𝕜] F) (U : Set B) (hU₀ : IsOpen U) (hΦ :
       ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (Φ x : F →L[𝕜] F)) U) (h2Φ :
       ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((Φ x).symm : F →L[𝕜] F)) U),
-      e.EqOnSource
-      (FiberwiseLinear.openPartialHomeomorph Φ hU₀ hΦ.continuousOn h2Φ.continuousOn) := by
+      e ≈ (FiberwiseLinear.openPartialHomeomorph Φ hU₀ hΦ.continuousOn
+        h2Φ.continuousOn).toPartialHomeomorph := by
   classical
   rw [SetCoe.forall'] at h
   choose! φ u hu hUu hux hφ h2φ heφ using h
@@ -217,6 +218,7 @@ theorem ContMDiffFiberwiseLinear.locality_aux₂
     rw [hΦφ ⟨x, hx⟩ y hy]
   refine ⟨Φ, U, hU', hΦ, h2Φ, hU, fun p hp => ?_⟩
   rw [hU] at hp
+  change e p = _
   rw [heuφ ⟨p.fst, hp.1⟩ ⟨hux _, hp.2⟩]
   congrm (_, ?_)
   rw [hΦφ]
@@ -225,17 +227,17 @@ theorem ContMDiffFiberwiseLinear.locality_aux₂
 -- Having this private lemma speeds up `simp` calls below a lot.
 -- TODO: understand why and fix the underlying issue (relatedly, the `simp` calls
 -- in `contMDiffFiberwiseLinear` are quite slow, even with this change)
-private theorem mem_aux {e : OpenPartialHomeomorph (B × F) (B × F)} {n : ℕ∞ω} :
+private theorem mem_aux {e : PartialHomeomorph (B × F) (B × F)} {n : ℕ∞ω} :
     (e ∈ ⋃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U)
       (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U)
       (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
-        {e | e.EqOnSource (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn
-          h2φ.continuousOn)}) ↔
+        {e | e ≈ (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn
+          h2φ.continuousOn).toPartialHomeomorph}) ↔
       ∃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U)
         (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U)
         (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
-          e.EqOnSource
-            (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn h2φ.continuousOn) := by
+          e ≈ (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn
+            h2φ.continuousOn).toPartialHomeomorph := by
   simp only [mem_iUnion, mem_ofPred_eq]
 
 variable (F B IB)
@@ -249,13 +251,13 @@ def contMDiffFiberwiseLinear (n : ℕ∞ω) : StructureGroupoid (B × F) where
     ⋃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U)
       (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U)
       (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
-        {e | e.EqOnSource
-          (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn h2φ.continuousOn)}
+        {e | e ≈ (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn
+          h2φ.continuousOn).toPartialHomeomorph}
   trans' := by
     simp only [mem_aux]
     rintro e e' ⟨φ, U, hU, hφ, h2φ, heφ⟩ ⟨φ', U', hU', hφ', h2φ', heφ'⟩
     refine ⟨fun b => (φ b).trans (φ' b), _, hU.inter hU', ?_, ?_,
-      Setoid.trans (OpenPartialHomeomorph.EqOnSource.trans' heφ heφ') ⟨?_, ?_⟩⟩
+      Setoid.trans (PartialHomeomorph.EqOnSource.trans' heφ heφ') ⟨?_, ?_⟩⟩
     · change
         ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n
           (fun x : B => (φ' x).toContinuousLinearMap ∘L (φ x).toContinuousLinearMap) (U ∩ U')
@@ -270,14 +272,14 @@ def contMDiffFiberwiseLinear (n : ℕ∞ω) : StructureGroupoid (B × F) where
   symm' e := by
     simp only [mem_aux]
     rintro ⟨φ, U, hU, hφ, h2φ, heφ⟩
-    refine ⟨fun b => (φ b).symm, U, hU, h2φ, ?_, OpenPartialHomeomorph.EqOnSource.symm' heφ⟩
+    refine ⟨fun b => (φ b).symm, U, hU, h2φ, ?_, PartialHomeomorph.EqOnSource.symm' heφ⟩
     simp_rw [ContinuousLinearEquiv.symm_symm]
     exact hφ
   id_mem' := by
     simp_rw [mem_aux]
     refine ⟨fun _ ↦ ContinuousLinearEquiv.refl 𝕜 F, univ, isOpen_univ, contMDiffOn_const,
       contMDiffOn_const, ⟨?_, fun b _hb ↦ rfl⟩⟩
-    simp only [FiberwiseLinear.openPartialHomeomorph, OpenPartialHomeomorph.refl_partialEquiv,
+    simp only [FiberwiseLinear.openPartialHomeomorph, PartialHomeomorph.refl_partialEquiv,
       PartialEquiv.refl_source, univ_prod_univ]
   locality' := by
     -- the hard work has been extracted to `locality_aux₁` and `locality_aux₂`
@@ -292,11 +294,11 @@ def contMDiffFiberwiseLinear (n : ℕ∞ω) : StructureGroupoid (B × F) where
 
 @[simp]
 theorem mem_contMDiffFiberwiseLinear_iff {n : ℕ∞ω}
-    (e : OpenPartialHomeomorph (B × F) (B × F)) :
+    (e : PartialHomeomorph (B × F) (B × F)) :
     e ∈ contMDiffFiberwiseLinear B F IB n ↔
       ∃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U) (hφ :
         ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U) (h2φ :
         ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
-        e.EqOnSource
-        (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn h2φ.continuousOn) :=
+        e ≈ (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn
+          h2φ.continuousOn).toPartialHomeomorph :=
   mem_aux
