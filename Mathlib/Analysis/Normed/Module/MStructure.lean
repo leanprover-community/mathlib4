@@ -15,10 +15,10 @@ import Mathlib.Tactic.NoncommRing
 
 A projection P on a normed space X is said to be an L-projection (`IsLprojection`) if, for all `x`
 in `X`,
-$\|x\| = \|P x\| + \|(1 - P) x\|$.
+$`\|x\| = \|P x\| + \|(1 - P) x\|`.
 
 A projection P on a normed space X is said to be an M-projection if, for all `x` in `X`,
-$\|x\| = max(\|P x\|,\|(1 - P) x\|)$.
+$`\|x\| = max(\|P x\|,\|(1 - P) x\|)`.
 
 The L-projections on `X` form a Boolean algebra (`IsLprojection.Subtype.BooleanAlgebra`).
 
@@ -33,13 +33,14 @@ When `X` is a Banach space, the Boolean algebra of L-projections is complete. Le
 space with dual `X^*`. A closed subspace `M` of `X` is said to be an M-ideal if the topological
 annihilator `M^∘` is an L-summand of `X^*`.
 
-M-ideal, M-summands and L-summands were introduced by Alfsen and Effros in [alfseneffros1972] to
-study the structure of general Banach spaces. When `A` is a JB\*-triple, the M-ideals of `A` are
-exactly the norm-closed ideals of `A`. When `A` is a JBW\*-triple with predual `X`, the M-summands
-of `A` are exactly the weak\*-closed ideals, and their pre-duals can be identified with the
-L-summands of `X`. In the special case when `A` is a C\*-algebra, the M-ideals are exactly the
-norm-closed two-sided ideals of `A`, when `A` is also a W\*-algebra the M-summands are exactly the
-weak\*-closed two-sided ideals of `A`.
+M-ideal, M-summands and L-summands were introduced by Alfsen and Effros in
+{cite "alfseneffros1972"}[Alfsen–Effros 1972] to study the structure of general
+Banach spaces. When `A` is a JB\*-triple, the M-ideals of `A` are exactly the norm-closed ideals of
+`A`. When `A` is a JBW\*-triple with predual `X`, the M-summands of `A` are exactly the
+weak\*-closed ideals, and their pre-duals can be identified with the L-summands of `X`. In the
+special case when `A` is a C\*-algebra, the M-ideals are exactly the norm-closed two-sided ideals of
+`A`, when `A` is also a W\*-algebra the M-summands are exactly the weak\*-closed two-sided ideals of
+`A`.
 
 ## Implementation notes
 
@@ -52,8 +53,10 @@ special case.
 
 ## References
 
-* [Behrends, M-structure and the Banach-Stone Theorem][behrends1979]
-* [Harmand, Werner, Werner, M-ideals in Banach spaces and Banach algebras][harmandwernerwerner1993]
+* {cite "behrends1979"}[E. Behrends, _M-structure and the Banach-Stone Theorem_]
+* {cite "harmandwernerwerner1993"}[P. Harmand, D. Werner, W. Werner,
+  _M-ideals in Banach spaces and Banach algebras_]
+* {cite "alfseneffros1972"}[E. M. Alfsen, E. G. Effros, _Structure in real Banach spaces. I and II_]
 
 ## Tags
 
@@ -65,9 +68,8 @@ public section
 variable (X : Type*) [NormedAddCommGroup X]
 variable {M : Type*} [Ring M] [Module M X]
 
-
 /-- A projection on a normed space `X` is said to be an L-projection if, for all `x` in `X`,
-$\|x\| = \|P x\| + \|(1 - P) x\|$.
+$`\|x\| = \|P x\| + \|(1 - P) x\|`.
 
 Note that we write `P • x` instead of `P x` for reasons described in the module docstring.
 -/
@@ -76,7 +78,7 @@ structure IsLprojection (P : M) : Prop where
   Lnorm : ∀ x : X, ‖x‖ = ‖P • x‖ + ‖(1 - P) • x‖
 
 /-- A projection on a normed space `X` is said to be an M-projection if, for all `x` in `X`,
-$\|x\| = max(\|P x\|,\|(1 - P) x\|)$.
+$`\|x\| = max(\|P x\|,\|(1 - P) x\|)`.
 
 Note that we write `P • x` instead of `P x` for reasons described in the module docstring.
 -/
@@ -100,28 +102,28 @@ theorem Lcomplement_iff (P : M) : IsLprojection X P ↔ IsLprojection X (1 - P) 
 theorem commute [FaithfulSMul M X] {P Q : M} (h₁ : IsLprojection X P) (h₂ : IsLprojection X Q) :
     Commute P Q := by
   have PR_eq_RPR : ∀ R : M, IsLprojection X R → P * R = R * P * R := fun R h₃ => by
-    refine @eq_of_smul_eq_smul _ X _ _ _ _ fun x => by
-      rw [← norm_sub_eq_zero_iff]
-      have e1 : ‖R • x‖ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ :=
-        calc
-          ‖R • x‖ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
-              (‖(R * R) • x - R • P • R • x‖ + ‖(1 - R) • (1 - P) • R • x‖) := by
-            rw [h₁.Lnorm, h₃.Lnorm, h₃.Lnorm ((1 - P) • R • x), sub_smul 1 P, one_smul, smul_sub,
-              mul_smul]
-          _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
-              (‖R • x - R • P • R • x‖ + ‖((1 - R) * R) • x - (1 - R) • P • R • x‖) := by
-            rw [h₃.proj.eq, sub_smul 1 P, one_smul, smul_sub, mul_smul]
-          _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
-              (‖R • x - R • P • R • x‖ + ‖(1 - R) • P • R • x‖) := by
-            rw [sub_mul, h₃.proj.eq, one_mul, sub_self, zero_smul, zero_sub, norm_neg]
-          _ = ‖R • P • R • x‖ + ‖R • x - R • P • R • x‖ + 2 • ‖(1 - R) • P • R • x‖ := by abel
-          _ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ := by
-            rw [ge_iff_le]
-            have :=
-              add_le_add_left (norm_le_insert' (R • x) (R • P • R • x)) (2 • ‖(1 - R) • P • R • x‖)
-            simpa only [mul_smul, sub_smul, one_smul] using this
-      rw [two_smul] at e1
-      nlinarith [e1, norm_nonneg ((P * R) • x - (R * P * R) • x)]
+    refine @eq_of_smul_eq_smul _ X _ _ _ _ fun x ↦ ?_
+    rw [← norm_sub_eq_zero_iff]
+    have e1 : ‖R • x‖ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ :=
+      calc
+        ‖R • x‖ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
+            (‖(R * R) • x - R • P • R • x‖ + ‖(1 - R) • (1 - P) • R • x‖) := by
+          rw [h₁.Lnorm, h₃.Lnorm, h₃.Lnorm ((1 - P) • R • x), sub_smul 1 P, one_smul, smul_sub,
+            mul_smul]
+        _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
+            (‖R • x - R • P • R • x‖ + ‖((1 - R) * R) • x - (1 - R) • P • R • x‖) := by
+          rw [h₃.proj.eq, sub_smul 1 P, one_smul, smul_sub, mul_smul]
+        _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
+            (‖R • x - R • P • R • x‖ + ‖(1 - R) • P • R • x‖) := by
+          rw [sub_mul, h₃.proj.eq, one_mul, sub_self, zero_smul, zero_sub, norm_neg]
+        _ = ‖R • P • R • x‖ + ‖R • x - R • P • R • x‖ + 2 • ‖(1 - R) • P • R • x‖ := by abel
+        _ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ := by
+          rw [ge_iff_le]
+          have :=
+            add_le_add_left (norm_le_insert' (R • x) (R • P • R • x)) (2 • ‖(1 - R) • P • R • x‖)
+          simpa only [mul_smul, sub_smul, one_smul] using this
+    rw [two_smul] at e1
+    nlinarith [e1, norm_nonneg ((P * R) • x - (R * P * R) • x)]
   have QP_eq_QPQ : Q * P = Q * P * Q := by
     have e1 : Q * P - Q * P * Q = 0 := by
       calc
@@ -199,7 +201,7 @@ theorem le_def [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
 
 instance Subtype.zero : Zero { P : M // IsLprojection X P } :=
   ⟨⟨0, ⟨by rw [IsIdempotentElem, zero_mul], fun x => by
-        simp only [zero_smul, norm_zero, sub_zero, one_smul, zero_add]⟩⟩⟩
+        simp⟩⟩⟩
 
 @[simp]
 theorem coe_zero : ↑(0 : { P : M // IsLprojection X P }) = (0 : M) :=

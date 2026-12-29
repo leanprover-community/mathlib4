@@ -46,7 +46,7 @@ variable {ι Ω E F G : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω} [Topolog
 
 section HasLimitProcess
 
-/-! ### `HasLimitProcess` predicate -/
+/-! ## `HasLimitProcess` predicate -/
 
 /-- A stochastic process `X` satisfies `𝓕.HasLimitProcess X P` if it converges `P`-almost surely
 towards a `⨆ t, 𝓕 t`-strongly measurable random variable. -/
@@ -130,11 +130,15 @@ lemma HasLimitProcess.mul [Mul E] [ContinuousMul E] (hX : HasLimitProcess X 𝓕
     HasLimitProcess (X * Y) 𝓕 P :=
   hX.comp₂ hY continuous_mul
 
-@[to_additive sub]
-lemma HasLimitProcess.div' [Div E] [ContinuousDiv E] (hX : HasLimitProcess X 𝓕 P)
+@[to_additive]
+lemma HasLimitProcess.div [Div E] [ContinuousDiv E] (hX : HasLimitProcess X 𝓕 P)
     (hY : HasLimitProcess Y 𝓕 P) :
     HasLimitProcess (X / Y) 𝓕 P :=
   hX.comp₂ hY continuous_div'
+
+@[deprecated (since := "2026-11-23"),
+  to_additive existing _root_.MeasureTheory.Filtration.HasLimitProcess.sub]
+alias HasLimitProcess.div' := MeasureTheory.Filtration.HasLimitProcess.div
 
 lemma HasLimitProcess.prodMk (hX : HasLimitProcess X 𝓕 P) (hZ : HasLimitProcess Z 𝓕 P) :
     HasLimitProcess (fun t ω ↦ (X t ω, Z t ω)) 𝓕 P :=
@@ -144,7 +148,7 @@ end HasLimitProcess
 
 section limitProcess
 
-/-! ### The limit of a process -/
+/-! ## The limit of a process -/
 
 section Def
 
@@ -280,12 +284,16 @@ lemma limitProcess_mul [Zero E] [Mul E] [ContinuousMul E]
   hX.limitProcess_comp₂ continuous_mul hY
 
 @[to_fun limitProcess_fun_div']
-lemma limitProcess_div' [Zero E] [Div E] [ContinuousDiv E]
+lemma limitProcess_div [Zero E] [Div E] [ContinuousDiv E]
     (hX : HasLimitProcess X 𝓕 P) (hY : HasLimitProcess Y 𝓕 P) :
     𝓕.limitProcess (X / Y) P =ᵐ[P] 𝓕.limitProcess X P / 𝓕.limitProcess Y P :=
   hX.limitProcess_comp₂ continuous_div' hY
 
-attribute [to_additive limitProcess_sub] limitProcess_div'
+attribute [to_additive] limitProcess_div
+
+@[deprecated (since := "2026-11-23"),
+  to_additive existing _root_.MeasureTheory.Filtration.limitProcess_sub]
+alias limitProcess_div' := MeasureTheory.Filtration.limitProcess_div
 attribute [to_additive limitProcess_fun_sub] limitProcess_fun_div'
 
 lemma limitProcess_prodMk [Zero E] (hX : HasLimitProcess X 𝓕 P) (hY : HasLimitProcess Y 𝓕 P) :
@@ -300,10 +308,11 @@ end Preserved
 /-- If a stochastic process is bounded in `Lp` then its limit is in `Lp`. -/
 theorem memLp_limitProcess_of_eLpNorm_bdd {p : ℝ≥0∞} {F : Type*} [SeminormedAddGroup F]
     {𝓕 : Filtration ℕ mΩ} {X : ℕ → Ω → F} (hfm : ∀ n, AEStronglyMeasurable (X n) P)
-    (hbdd : ⨆ n, eLpNorm (X n) p P < ∞) : MemLp (limitProcess X 𝓕 P) p P := by
+    (hbdd : ⨆ n, eLpNorm (X n) p P < ∞) (hp : p ≠ 0) : MemLp (limitProcess X 𝓕 P) p P := by
   rw [limitProcess]
   split_ifs with h
   swap; · exact .zero
+  rw [memLp_iff_eLpNorm_of_ne_zero hp]
   refine (Lp.eLpNorm_lim_le_liminf_eLpNorm hfm _ ?_ (Classical.choose_spec h).2).trans_lt ?_
   · exact StronglyMeasurable.aestronglyMeasurable
       ((Classical.choose_spec h).1.mono (sSup_le fun m ⟨n, hn⟩ ↦ hn ▸ 𝓕.le _))

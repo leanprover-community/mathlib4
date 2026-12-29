@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
 public import Mathlib.Order.WithBotTop
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Truncations for a t-structure
 
@@ -419,7 +416,6 @@ lemma eTruncLTLTIsoLT_inv_hom_id_app_eTruncLT_obj (X : C) :
   simp [eTruncLT_obj_map_eTruncLTι_app]
 
 end
-
 
 section
 

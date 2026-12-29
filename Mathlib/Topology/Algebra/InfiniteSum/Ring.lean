@@ -88,7 +88,7 @@ variable [DivisionSemiring α] [TopologicalSpace α] [IsTopologicalSemiring α]
     {f : ι → α} {a a₁ a₂ : α}
 
 theorem HasSum.div_const (h : HasSum f a L) (b : α) : HasSum (fun i ↦ f i / b) (a / b) L := by
-  simp only [div_eq_mul_inv, h.mul_right b⁻¹]
+  simp [div_eq_mul_inv, h.mul_right b⁻¹]
 
 theorem Summable.div_const (h : Summable f L) (b : α) : Summable (fun i ↦ f i / b) L :=
   (h.hasSum.div_const _).summable
@@ -162,7 +162,6 @@ We first establish results about arbitrary index types, `ι` and `κ`, and then 
 #### Arbitrary index types
 -/
 
-
 section tsum_mul_tsum
 
 variable [TopologicalSpace α] [T3Space α] [NonUnitalNonAssocSemiring α] [IsTopologicalSemiring α]
@@ -202,7 +201,6 @@ where the `n`-th term is a sum over all pairs `(k, l)` such that `k+l=n`, which 
 This in fact allows us to generalize to any type satisfying `[Finset.HasAntidiagonal A]`
 -/
 
-
 section CauchyProduct
 
 section HasAntidiagonal
@@ -225,7 +223,7 @@ theorem summable_sum_mul_antidiagonal_of_summable_mul
   conv => enter [1, _]; rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
   exact h.sigma' fun n ↦ (hasSum_fintype _).summable
 
-/-- The **Cauchy product formula** for the product of two infinite sums indexed by `ℕ`, expressed
+/-- The *Cauchy product formula* for the product of two infinite sums indexed by `ℕ`, expressed
 by summing on `Finset.HasAntidiagonal.antidiagonal`.
 
 See also `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm` if `f` and `g` are absolutely
@@ -250,7 +248,7 @@ theorem summable_sum_mul_range_of_summable_mul (h : Summable fun x : ℕ × ℕ 
   simp_rw [← Nat.sum_antidiagonal_eq_sum_range_succ fun k l ↦ f k * g l]
   exact summable_sum_mul_antidiagonal_of_summable_mul h
 
-/-- The **Cauchy product formula** for the product of two infinite sums indexed by `ℕ`, expressed
+/-- The *Cauchy product formula* for the product of two infinite sums indexed by `ℕ`, expressed
 by summing on `Finset.range`.
 
 See also `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm` if `f` and `g` are absolutely summable.
@@ -304,9 +302,11 @@ theorem hasProd_one_add_of_hasSum_prod {a : α} (h : HasSum (∏ i ∈ ·, f i) 
   simp_rw [HasProd, prod_one_add]
   exact h.comp tendsto_finset_powerset_atTop_atTop
 
-/-- `∏' i : ι, (1 + f i)` is convergent if `∑' s : Finset ι, ∏ i ∈ s, f i` is convergent.
+/--
+`∏' i : ι, (1 + f i)` is convergent if `∑' s : Finset ι, ∏ i ∈ s, f i` is convergent.
 
-For complete normed ring, see also `multipliable_one_add_of_summable`. -/
+For complete normed ring, see also `multipliable_one_add_of_summable`.
+-/
 theorem multipliable_one_add_of_summable_prod (h : Summable (∏ i ∈ ·, f i)) :
     Multipliable (1 + f ·) := by
   obtain ⟨a, h⟩ := h

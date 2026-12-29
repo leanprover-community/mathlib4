@@ -26,7 +26,7 @@ and convergence in distribution.
 
 ## Main statements
 
-* `TendstoInDistribution.continuous_comp`: **Continuous mapping theorem**.
+* `TendstoInDistribution.continuous_comp`: *Continuous mapping theorem*.
   If `X n` tends to `Z` in distribution and `g` is continuous, then `g ∘ X n` tends to `g ∘ Z`
   in distribution.
 * `tendstoInDistribution_of_tendstoInMeasure_sub`: the main technical tool for the next results.
@@ -35,7 +35,7 @@ and convergence in distribution.
   Then `Y n` converges in distribution to `Z`.
 * `TendstoInMeasure.tendstoInDistribution`: convergence in probability implies convergence in
   distribution.
-* `TendstoInDistribution.prodMk_of_tendstoInMeasure_const`: **Slutsky's theorem**.
+* `TendstoInDistribution.prodMk_of_tendstoInMeasure_const`: *Slutsky's theorem*.
   If `X n` converges in distribution to `Z`, and `Y n` converges in probability to a constant `c`,
   then the pair `(X n, Y n)` converges in distribution to `(Z, c)`.
 -/
@@ -133,7 +133,7 @@ lemma tendstoInDistribution_unique [HasOuterApproxClosed E] [BorelSpace E]
   rw [Subtype.ext_iff] at h_eq
   simpa using h_eq
 
-/-- **Continuous mapping theorem**: if `X n` tends to `Z` in distribution and `g` is continuous,
+/-- *Continuous mapping theorem*: if `X n` tends to `Z` in distribution and `g` is continuous,
 then `g ∘ X n` tends to `g ∘ Z` in distribution. -/
 theorem TendstoInDistribution.continuous_comp {F : Type*} [OpensMeasurableSpace E]
     [TopologicalSpace F] [MeasurableSpace F] [BorelSpace F] {g : E → F} (hg : Continuous g)
@@ -150,7 +150,6 @@ theorem TendstoInDistribution.continuous_comp {F : Type*} [OpensMeasurableSpace 
           hg.aemeasurable h.aemeasurable_limit]
       rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Almost sure convergence implies convergence in distribution. -/
 theorem tendstoInDistribution_of_ae_tendsto [l.IsCountablyGenerated]
     [OpensMeasurableSpace E] {X : ι → Ω' → E}
@@ -189,7 +188,6 @@ theorem TendstoInMeasure.tendstoInDistribution [PseudoEMetricSpace E] [BorelSpac
 
 variable [SeminormedAddCommGroup E] [SecondCountableTopology E] [BorelSpace E]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Let `X, Y` be two sequences of measurable functions such that `X n` converges in distribution
 to `Z`, and `Y n - X n` converges in probability to `0`.
 Then `Y n` converges in distribution to `Z`. -/
@@ -270,7 +268,7 @@ lemma tendstoInDistribution_of_tendstoInMeasure_sub {X : ι → Ω'' → E}
         · exact fun x hx ↦ hF_lip.norm_sub_le_of_le hx.le
       · refine setIntegral_mono h_int_sub.integrableOn integrableOn_const fun a ↦ ?_
         rw [← dist_eq_norm]
-        convert hF_bounded _ _
+        exact hF_bounded _ _
     -- The goal is now a simple computation
     _ = L * (ε / 2) * μ''.real {x | ‖Y n x - X n x‖ < ε / 2}
         + M * μ''.real {ω | ε / 2 ≤ ‖Y n ω - X n ω‖} := by
@@ -308,7 +306,7 @@ lemma TendstoInMeasure.tendstoInDistribution_of_aemeasurable [l.IsCountablyGener
   tendstoInDistribution_of_tendstoInMeasure_sub X Z (tendstoInDistribution_const hZ)
     (by simpa [tendstoInMeasure_iff_norm] using h) hX
 
-/-- **Slutsky's theorem**: if `X n` converges in distribution to `Z`, and `Y n` converges in
+/-- *Slutsky's theorem*: if `X n` converges in distribution to `Z`, and `Y n` converges in
 probability to a constant `c`, then the pair `(X n, Y n)` converges in distribution to `(Z, c)`. -/
 theorem TendstoInDistribution.prodMk_of_tendstoInMeasure_const
     {E' : Type*} {mE' : MeasurableSpace E'} [SeminormedAddCommGroup E'] [SecondCountableTopology E']
@@ -327,7 +325,7 @@ theorem TendstoInDistribution.prodMk_of_tendstoInMeasure_const
       simp
     simpa [tendstoInMeasure_iff_norm] using hY
 
-/-- **Slutsky's theorem** for a continuous function: if `X n` converges in distribution to `Z`,
+/-- *Slutsky's theorem* for a continuous function: if `X n` converges in distribution to `Z`,
 `Y n` converges in probability to a constant `c`, and `g` is a continuous function, then
 `g (X n, Y n)` converges in distribution to `g (Z, c)`. -/
 theorem TendstoInDistribution.continuous_comp_prodMk_of_tendstoInMeasure_const {E' F : Type*}

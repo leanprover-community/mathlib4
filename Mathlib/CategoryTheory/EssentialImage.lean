@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Order.BooleanAlgebra.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Essential image of a functor
 
@@ -27,7 +24,6 @@ a functor decomposes into an essentially surjective functor and a fully faithful
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -234,7 +230,7 @@ lemma ObjectProperty.map_top (F : C ⥤ D) :
     (⊤ : ObjectProperty C).map F = F.essImage := by
   ext Y
   refine ⟨?_, ?_⟩
-  · rintro ⟨X, _, ⟨e⟩⟩
+  · rintro ⟨X, -, ⟨e⟩⟩
     exact ⟨X, ⟨e⟩⟩
   · rintro ⟨X, ⟨e⟩⟩
     exact ⟨X, by simp, ⟨e⟩⟩

@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chords of walks
 
@@ -87,7 +84,7 @@ protected theorem IsChordless.map (f : G ↪g G') (hp : p.IsChordless) :
   refine Sym2.ind fun a b he ↦ ?_
   have ⟨_, _, ha, hb⟩ := he
   rw [support_map, List.mem_map] at ha hb
-  rcases ha, hb with ⟨⟨a, _, rfl⟩, ⟨b, _, rfl⟩⟩
+  rcases ha, hb with ⟨⟨a, -, rfl⟩, ⟨b, -, rfl⟩⟩
   exact hp <| isChord_map_iff.mp he
 
 protected theorem IsChordless.of_map {f : Copy G G'} (hp : (p.map f.toHom).IsChordless) :

@@ -21,7 +21,6 @@ affine map.
 
 @[expose] public section
 
-
 namespace AffineSubspace
 
 variable {R V P : Type*} [Ring R] [AddCommGroup V] [Module R V] [TopologicalSpace P]
@@ -57,10 +56,12 @@ namespace ContinuousAffineEquiv
 variable {R V P W Q : Type*} [Ring R] [AddCommGroup V] [Module R V] [TopologicalSpace P]
   [AddTorsor V P] [AddCommGroup W] [Module R W] [TopologicalSpace Q] [AddTorsor W Q]
 
-/-- A continuous affine equivalence restricts to a continuous affine equivalence between an affine
+/--
+A continuous affine equivalence restricts to a continuous affine equivalence between an affine
 subspace and its image.
 
-This is the continuous affine version of `AffineEquiv.affineSubspaceMap`. -/
+This is the continuous affine version of `AffineEquiv.affineSubspaceMap`.
+-/
 noncomputable def affineSubspaceMap (e : P ≃ᴬ[R] Q) (s : AffineSubspace R P) [Nonempty s] :
     s ≃ᴬ[R] s.map e.toAffineMap :=
   { e.toAffineEquiv.affineSubspaceMap s with
@@ -102,6 +103,6 @@ theorem isClosed_direction_iff [T1Space V] (s : AffineSubspace R P) :
   rcases s.eq_bot_or_nonempty with (rfl | ⟨x, hx⟩); · simp
   rw [← (Homeomorph.vaddConst x).symm.isClosed_image,
     AffineSubspace.coe_direction_eq_vsub_set_right hx]
-  simp only [Homeomorph.vaddConst_symm_apply]
+  simp
 
 end AffineSubspace

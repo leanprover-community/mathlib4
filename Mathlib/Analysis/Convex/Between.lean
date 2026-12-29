@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Tactic.Bound
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Betweenness in affine spaces
 
@@ -28,7 +25,6 @@ This file defines notions of a point in an affine space being between two given 
 -/
 
 @[expose] public section
-
 
 variable (R : Type*) {V V' P P' : Type*}
 
@@ -253,7 +249,7 @@ alias ⟨_, Wbtw.const_sub⟩ := wbtw_const_sub_iff
 @[simp]
 theorem wbtw_neg_iff {x y z : V} :
     Wbtw R (-x) (-y) (-z) ↔ Wbtw R x y z := by
-  simp only [← zero_sub, wbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Wbtw.neg⟩ := wbtw_neg_iff
 
@@ -319,7 +315,7 @@ alias ⟨_, Sbtw.const_sub⟩ := sbtw_const_sub_iff
 @[simp]
 theorem sbtw_neg_iff {x y z : V} :
     Sbtw R (-x) (-y) (-z) ↔ Sbtw R x y z := by
-  simp only [← zero_sub, sbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Sbtw.neg⟩ := sbtw_neg_iff
 
@@ -739,11 +735,11 @@ theorem Wbtw.sameRay_vsub {x y z : P} (h : Wbtw R x y z) : SameRay R (y -ᵥ x) 
   simpa using sameRay_of_mem_segment ((mem_segment_iff_wbtw).2 (h.vsub_const x))
 
 theorem Wbtw.sameRay_vsub_left {x y z : P} (h : Wbtw R x y z) : SameRay R (y -ᵥ x) (z -ᵥ x) := by
-  rcases h with ⟨t, ⟨ht0, _⟩, rfl⟩
+  rcases h with ⟨t, ⟨ht0, -⟩, rfl⟩
   simp [SameRay.sameRay_nonneg_smul_left (z -ᵥ x) ht0]
 
 theorem Wbtw.sameRay_vsub_right {x y z : P} (h : Wbtw R x y z) : SameRay R (z -ᵥ x) (z -ᵥ y) := by
-  rcases h with ⟨t, ⟨_, ht1⟩, rfl⟩
+  rcases h with ⟨t, ⟨-, ht1⟩, rfl⟩
   simp [SameRay.sameRay_nonneg_smul_right (z -ᵥ x) (sub_nonneg.2 ht1)]
 
 end StrictOrderedCommRing
@@ -1045,7 +1041,7 @@ theorem Wbtw.collinear {x y z : P} (h : Wbtw R x y z) : Collinear R ({x, y, z} :
 
 theorem Collinear.wbtw_or_wbtw_or_wbtw {x y z : P} (h : Collinear R ({x, y, z} : Set P)) :
     Wbtw R x y z ∨ Wbtw R y z x ∨ Wbtw R z x y := by
-  rw [collinear_iff_of_mem (Set.mem_insert _ _)] at h
+  rw [collinear_iff_of_mem (Set.mem_insert_self _ _)] at h
   rcases h with ⟨v, h⟩
   simp_rw [Set.mem_insert_iff, Set.mem_singleton_iff] at h
   have hy := h y (Or.inr (Or.inl rfl))

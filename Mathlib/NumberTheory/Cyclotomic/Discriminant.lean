@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discriminant of cyclotomic fields
 
@@ -25,7 +22,6 @@ We compute the discriminant of a `p ^ n`-th cyclotomic extension.
 -/
 
 public section
-
 
 universe u v
 

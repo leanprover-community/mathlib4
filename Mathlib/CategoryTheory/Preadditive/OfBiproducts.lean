@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.GroupTheory.EckmannHilton
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Constructing a semiadditive structure from binary biproducts
@@ -19,7 +16,6 @@ of commutative monoids.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -74,12 +70,12 @@ theorem isUnital_rightAdd : EckmannHilton.IsUnital (· +ᵣ ·) 0 := by
     intro f
     ext
     · simp
-    · simp only [biprod.inr_desc, BinaryBicone.inr_snd_assoc]
+    · simp
   have h₁ : ∀ f : X ⟶ Y, biprod.desc f (0 : X ⟶ Y) = biprod.fst ≫ f := by
     intro f
     ext
     · simp
-    · simp only [biprod.inr_desc, BinaryBicone.inr_fst_assoc, zero_comp]
+    · simp
   exact {
     left_id := fun f => by simp [h₂ f, rightAdd, biprod.lift_snd_assoc, Category.id_comp],
     right_id := fun f => by simp [h₁ f, rightAdd, biprod.lift_fst_assoc, Category.id_comp]

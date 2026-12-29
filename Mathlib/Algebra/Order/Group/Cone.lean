@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2017 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Mario Carneiro, Kim Morrison, Artie Khovanov
+Authors: Mario Carneiro, Kim Morrison, Ari Iustus
 -/
 module
 
@@ -9,13 +9,10 @@ public import Mathlib.Algebra.Group.Submonoid.Support
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construct ordered groups from groups with a specified positive cone.
 
-We demonstrate the equivalence between order structures on a group `G` and *positive cones*:
+We demonstrate the equivalence between order structures on a group `G` and _positive cones_:
 submonoids `M` of `G` such that `M ∩ -M = 0`.
 -/
 

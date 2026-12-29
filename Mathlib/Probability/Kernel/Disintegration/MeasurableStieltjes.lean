@@ -124,7 +124,8 @@ lemma IsRatStieltjesPoint.ite {f g : α → ℚ → ℝ} {a : α} (p : α → Pr
 
 variable [MeasurableSpace α]
 
-/-- A function `f : α → ℚ → ℝ` is a (kernel) rational cumulative distribution function if it is
+/--
+A function `f : α → ℚ → ℝ` is a (kernel) rational cumulative distribution function if it is
 measurable in the first argument and if `f a` satisfies a list of properties for all `a : α`:
 monotonicity between 0 at -∞ and 1 at +∞ and a form of continuity.
 

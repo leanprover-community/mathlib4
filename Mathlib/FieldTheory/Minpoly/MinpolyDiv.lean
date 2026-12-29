@@ -15,14 +15,14 @@ import Mathlib.FieldTheory.Minpoly.Finite
 
 ## Main definition
 
-- `minpolyDiv`: The polynomial `minpoly R x / (X - C x)`.
+* `minpolyDiv`: The polynomial `minpoly R x / (X - C x)`.
 
 We used the contents of this file to describe the dual basis of a power basis under the trace form.
 See `traceForm_dualBasis_powerBasis_eq`.
 
 ## Main results
 
-- `span_coeff_minpolyDiv`: The coefficients of `minpolyDiv` span `R<x>`.
+* `span_coeff_minpolyDiv`: The coefficients of `minpolyDiv` span `R<x>`.
 -/
 
 @[expose] public section
@@ -74,7 +74,7 @@ lemma eval₂_minpolyDiv_self {T} [CommRing T] [Algebra R T] [IsDomain T] [Decid
     eval₂ σ₁ (σ₂ x) (minpolyDiv R x) =
       if σ₁ x = σ₂ x then σ₁ (aeval x (derivative <| minpoly R x)) else 0 := by
   apply eval₂_minpolyDiv_of_eval₂_eq_zero
-  rw [AlgHom.comp_algebraMap, ← σ₂.comp_algebraMap, ← eval₂_map, ← RingHom.coe_coe, eval₂_hom,
+  rw [AlgHom.comp_algebraMap, ← σ₂.comp_algebraMap, ← eval₂_map, ← AlgHom.coe_toRingHom, eval₂_hom,
     eval_map_algebraMap, minpoly.aeval, map_zero]
 
 lemma eval_minpolyDiv_of_aeval_eq_zero [IsDomain S] [DecidableEq S]
@@ -82,7 +82,6 @@ lemma eval_minpolyDiv_of_aeval_eq_zero [IsDomain S] [DecidableEq S]
     (minpolyDiv R x).eval y = if x = y then aeval x (derivative <| minpoly R x) else 0 := by
   rw [eval, eval₂_minpolyDiv_of_eval₂_eq_zero, RingHom.id_apply, RingHom.id_apply]
   simpa [aeval_def] using hy
-
 
 lemma coeff_minpolyDiv_mem_adjoin (x : S) (i) :
     (minpolyDiv R x).coeff i ∈ R[x] := by
@@ -152,7 +151,7 @@ lemma coeff_minpolyDiv_sub_pow_mem_span {i} (hi : i ≤ natDegree (minpolyDiv R 
           (Submodule.mem_span_singleton_self x))
       rw [Submodule.span_mul_span, Set.mul_singleton, Set.image_image]
       apply Submodule.span_mono
-      rintro _ ⟨j, hj, rfl⟩
+      rintro - ⟨j, hj, rfl⟩
       rw [Set.mem_Iio] at hj
       exact ⟨j + 1, Nat.add_lt_of_lt_sub hj, pow_succ x j⟩
 
@@ -162,7 +161,7 @@ lemma span_coeff_minpolyDiv :
   nontriviality S
   apply le_antisymm
   · rw [Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩
     apply coeff_minpolyDiv_mem_adjoin
   · rw [← Submodule.span_range_natDegree_eq_adjoin (minpoly.monic hx) (minpoly.aeval _ _),
       Submodule.span_le]
@@ -189,7 +188,6 @@ lemma natDegree_minpolyDiv :
   · rw [← natDegree_minpolyDiv_succ hx]; rfl
   · rw [minpolyDiv_eq_zero hx, minpoly.eq_zero hx]; rfl
 
-
 section PowerBasis
 
 variable {K}
@@ -205,17 +203,16 @@ lemma sum_smul_minpolyDiv_eq_X_pow (E) [Field E] [Algebra K E] [IsAlgClosed E]
     AlgHom.ext_of_adjoin_eq_top hxL (fun _ hx ↦ hx ▸ h)
   apply Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ this
   · intro σ
-    simp only [Polynomial.map_smul, map_div₀, map_pow, RingHom.coe_coe, eval_sub, eval_finsetSum,
-      eval_smul, eval_map, eval₂_minpolyDiv_self, this.eq_iff, smul_eq_mul, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, ite_true, eval_X_pow]
+    simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom, eval_sub,
+      eval_finsetSum, eval_smul, eval_map, eval₂_minpolyDiv_self, this.eq_iff, smul_eq_mul, mul_ite,
+      mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, eval_pow, eval_X]
     rw [sub_eq_zero, div_mul_cancel₀]
-    rw [ne_eq, map_eq_zero_iff σ σ.toRingHom.injective]
+    rw [ne_eq, map_eq_zero_iff σ σ.injective]
     exact (IsSeparable.isSeparable _ _).aeval_derivative_ne_zero (minpoly.aeval _ _)
   · refine (Polynomial.natDegree_sub_le _ _).trans_lt
       (max_lt ((Polynomial.natDegree_sum_le _ _).trans_lt ?_) ?_)
-    · simp only [Polynomial.map_smul,
-        map_div₀, map_pow, RingHom.coe_coe, Function.comp_apply,
-        Finset.mem_univ, forall_true_left, Finset.fold_max_lt, AlgHom.card]
+    · simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom, Function.comp_apply,
+        AlgHom.card, Finset.fold_max_lt, Finset.mem_univ, forall_const]
       refine ⟨finrank_pos, ?_⟩
       intro σ
       exact ((Polynomial.natDegree_smul_le _ _).trans natDegree_map_le).trans_lt
