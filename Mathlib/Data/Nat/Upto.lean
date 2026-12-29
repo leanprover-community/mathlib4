@@ -7,10 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Sub.Basic
 
+import Batteries.Tactic.SeqFocus
 import Mathlib.Algebra.Order.Group.Nat
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # `Nat.Upto`

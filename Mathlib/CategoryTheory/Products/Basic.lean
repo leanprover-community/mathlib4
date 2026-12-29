@@ -15,6 +15,7 @@ public import Mathlib.Data.Prod.Basic
 We define the category instance on `C × D` when `C` and `D` are categories.
 
 We define:
+
 * `sectL C Z` : the functor `C ⥤ C × D` given by `X ↦ ⟨X, Z⟩`
 * `sectR Z D` : the functor `D ⥤ C × D` given by `Y ↦ ⟨Z, Y⟩`
 * `fst`       : the functor `⟨X, Y⟩ ↦ X`
@@ -128,7 +129,7 @@ theorem isIso_prod_iff {P Q : C} {S T : D} {f : (P, S) ⟶ (Q, T)} :
     exact ⟨⟨⟨g.1, hfg₁, hgf₁⟩⟩, ⟨⟨g.2, hfg₂, hgf₂⟩⟩⟩
   · rintro ⟨⟨g₁, hfg₁, hgf₁⟩, ⟨g₂, hfg₂, hgf₂⟩⟩
     dsimp at hfg₁ hgf₁ hfg₂ hgf₂
-    refine ⟨⟨(g₁, g₂), by aesop_cat, by aesop_cat⟩⟩
+    exact ⟨⟨(g₁, g₂), by aesop_cat, by aesop_cat⟩⟩
 
 section
 

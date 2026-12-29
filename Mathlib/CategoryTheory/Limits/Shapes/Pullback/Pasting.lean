@@ -18,6 +18,7 @@ This file proves the pasting lemma for pullbacks. That is, given the following d
   ∨          ∨          ∨
   Y₁ - g₁ -> Y₂ - g₂ -> Y₃
 ```
+
 if the right square is a pullback, then the left square is a pullback iff the big square is a
 pullback.
 
@@ -82,6 +83,7 @@ i₁         i₂         i₃
 ↓          ↓          ↓
 Y₁ - g₁ -> Y₂ - g₂ -> Y₃
 ```
+
 Then the big square is a pullback if both the small squares are.
 -/
 @[to_dual
@@ -125,6 +127,7 @@ i₁         i₂         i₃
 ↓          ↓          ↓
 Y₁ - g₁ -> Y₂ - g₂ -> Y₃
 ```
+
 Then the left square is a pullback if the right square and the big square are.
 -/
 @[to_dual
@@ -233,6 +236,7 @@ g₁         f₁
 ∨          ∨
 Y₁ - i₁ -> X₁
 ```
+
 The big square is a pullback if both the small squares are.
 -/
 @[to_dual
@@ -264,6 +268,7 @@ g₁         f₁
 ∨          ∨
 Y₁ - i₁ -> X₁
 ```
+
 The top square is a pullback if the bottom square and the big square are.
 -/
 @[to_dual

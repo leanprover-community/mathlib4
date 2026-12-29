@@ -22,32 +22,23 @@ In a field extension `K/k`
 
 * `finGaloisGroup L` : The (finite) Galois group `Gal(L/k)` associated to a
   `L : FiniteGaloisIntermediateField k K` `L`.
-
 * `finGaloisGroupMap` : For `FiniteGaloisIntermediateField` s `L₁` and `L₂` with `L₂ ≤ L₁`
   giving the restriction of `Gal(L₁/k)` to `Gal(L₂/k)`
-
 * `finGaloisGroupFunctor` : The functor from `FiniteGaloisIntermediateField`
   (ordered by reverse inclusion) to `FiniteGrp`, mapping each `FiniteGaloisIntermediateField L`
   to `Gal (L/k)`.
-
 * `InfiniteGalois.algEquivToLimit` : The homomorphism from `Gal(K/k)` to
   `limit (asProfiniteGaloisGroupFunctor k K)`, induced by the projections from `Gal(K/k)` to
   any `Gal(L/k)` where `L` is a `FiniteGaloisIntermediateField`.
-
 * `InfiniteGalois.limitToAlgEquiv` : The inverse of `InfiniteGalois.algEquivToLimit`, in which
   the elements of `Gal(K/k)` are constructed pointwise.
-
 * `InfiniteGalois.mulEquivToLimit` : The mulEquiv obtained from combining the above two.
-
 * `InfiniteGalois.mulEquivToLimit_continuous` : The inverse of `InfiniteGalois.mulEquivToLimit`
   is continuous.
-
 * `InfiniteGalois.continuousMulEquivToLimit` ：The `ContinuousMulEquiv` between `Gal(K/k)` and
   `limit (asProfiniteGaloisGroupFunctor k K)` given by `InfiniteGalois.mulEquivToLimit`
-
 * `InfiniteGalois.ProfiniteGalGrp` : `Gal(K/k)` as a profinite group as there is
   a `ContinuousMulEquiv` to a `ProfiniteGrp` given above.
-
 * `InfiniteGalois.restrictNormalHomContinuous` : Any `restrictNormalHom` is continuous.
 -/
 
@@ -168,7 +159,7 @@ lemma algEquivToLimit_continuous : Continuous (algEquivToLimit k K) := by
   rw [continuous_induced_rng]
   refine continuous_pi (fun L ↦ ?_)
   convert! restrictNormalHom_continuous L.unop.toIntermediateField
-  exact (DiscreteTopology.eq_bot (α := L.unop ≃ₐ[k] L.unop)).symm
+  exact (DiscreteTopology.eq_bot (X := L.unop ≃ₐ[k] L.unop)).symm
 
 /-- The projection map from `lim Gal(L/k)` to a specific `Gal(L/k)`. -/
 noncomputable def proj (L : FiniteGaloisIntermediateField k K) :
@@ -244,7 +235,7 @@ noncomputable def limitToAlgEquiv [IsGalois k K]
       left_inv x := by
         let L := adjoin k {x, toAlgEquivAux g x}
         have hx : x ∈ L.toIntermediateField :=
-          subset_adjoin _ _ (Set.mem_insert x {toAlgEquivAux g x})
+          subset_adjoin _ _ (Set.mem_insert_self x {toAlgEquivAux g x})
         have hx' : toAlgEquivAux g x ∈ L.toIntermediateField :=
           subset_adjoin _ _ (Set.mem_insert_of_mem x rfl)
         simp only [toAlgEquivAux_eq_proj_of_mem _ _ L hx', map_inv, AlgEquiv.aut_inv,
@@ -252,14 +243,14 @@ noncomputable def limitToAlgEquiv [IsGalois k K]
       right_inv x := by
         let L := adjoin k {x, toAlgEquivAux g⁻¹ x}
         have hx : x ∈ L.toIntermediateField :=
-          subset_adjoin _ _ (Set.mem_insert x {toAlgEquivAux g⁻¹ x})
+          subset_adjoin _ _ (Set.mem_insert_self x {toAlgEquivAux g⁻¹ x})
         have hx' : toAlgEquivAux g⁻¹ x ∈ L.toIntermediateField :=
           subset_adjoin _ _ (Set.mem_insert_of_mem x rfl)
         simp only [toAlgEquivAux_eq_proj_of_mem _ _ L hx', mk_toAlgEquivAux g⁻¹ x L hx' hx, map_inv,
           AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply]
       map_mul' x y := by
         have hx : x ∈ (adjoin k {x, y}).toIntermediateField :=
-          subset_adjoin _ _ (Set.mem_insert x {y})
+          subset_adjoin _ _ (Set.mem_insert_self x {y})
         have hy : y ∈ (adjoin k {x, y}).toIntermediateField :=
           subset_adjoin _ _ (Set.mem_insert_of_mem x rfl)
         rw [toAlgEquivAux_eq_liftNormal g x (adjoin k {x, y}) hx,
@@ -267,7 +258,7 @@ noncomputable def limitToAlgEquiv [IsGalois k K]
           toAlgEquivAux_eq_liftNormal g (x * y) (adjoin k {x, y}) (mul_mem hx hy), map_mul]
       map_add' x y := by
         have hx : x ∈ (adjoin k {x, y}).toIntermediateField :=
-          subset_adjoin _ _ (Set.mem_insert x {y})
+          subset_adjoin _ _ (Set.mem_insert_self x {y})
         have hy : y ∈ (adjoin k {x, y}).toIntermediateField :=
           subset_adjoin _ _ (Set.mem_insert_of_mem x rfl)
         simp only [toAlgEquivAux_eq_liftNormal g x (adjoin k {x, y}) hx,
