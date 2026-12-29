@@ -397,7 +397,7 @@ lemma triangleδ_f_snd_v (n : ℤ) :
     (triangleδ φ).f n ≫ (snd φ).v (n + 1) n (by lia) = 𝟙 _ := by
   simp [mappingCocone, triangleδ, shiftMappingCoconeIso, snd,
     HomComplex.Cochain.leftShift_v (n := 0) _ (-1) (-1) (by lia) (n + 1) n (by lia) n (by lia),
-    Int.negOnePow_even 2 (by grind), CochainComplex.shiftFunctorCompIsoId_inv_app]
+    Int.negOnePow_even 2 (by grind), CochainComplex.shiftFunctorCompIsoId_inv_app_f]
 
 @[reassoc (attr := simp)]
 lemma triangleδ_f_fst_f (n : ℤ) :
