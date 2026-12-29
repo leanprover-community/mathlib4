@@ -26,7 +26,7 @@ and convergence in distribution.
 
 ## Main statements
 
-* `TendstoInDistribution.continuous_comp`: **Continuous mapping theorem**.
+* `TendstoInDistribution.continuous_comp`: *Continuous mapping theorem*.
   If `X n` tends to `Z` in distribution and `g` is continuous, then `g ∘ X n` tends to `g ∘ Z`
   in distribution.
 * `tendstoInDistribution_of_tendstoInMeasure_sub`: the main technical tool for the next results.
@@ -35,15 +35,14 @@ and convergence in distribution.
   Then `Y n` converges in distribution to `Z`.
 * `TendstoInMeasure.tendstoInDistribution`: convergence in probability implies convergence in
   distribution.
-* `TendstoInDistribution.prodMk_of_tendstoInMeasure_const`: **Slutsky's theorem**.
+* `TendstoInDistribution.prodMk_of_tendstoInMeasure_const`: *Slutsky's theorem*.
   If `X n` converges in distribution to `Z`, and `Y n` converges in probability to a constant `c`,
   then the pair `(X n, Y n)` converges in distribution to `(Z, c)`.
-
 -/
 
 public section
 
-open Filter ProbabilityTheory
+open Filter ProbabilityTheory BoundedContinuousFunction
 open scoped Topology
 
 namespace MeasureTheory
@@ -64,16 +63,36 @@ This is the weak convergence of the laws of the random variables: `Tendsto` in t
 structure TendstoInDistribution [OpensMeasurableSpace E] (X : (i : ι) → Ω i → E) (l : Filter ι)
     (Z : Ω' → E) (μ : (i : ι) → Measure (Ω i)) [∀ i, IsProbabilityMeasure (μ i)]
     (μ' : Measure Ω' := by volume_tac) [IsProbabilityMeasure μ'] : Prop where
-  forall_aemeasurable : ∀ i, AEMeasurable (X i) (μ i)
+  forall_aemeasurable : ∀ i, AEMeasurable (X i) (μ i) := by fun_prop
   aemeasurable_limit : AEMeasurable Z μ' := by fun_prop
   tendsto : Tendsto (β := ProbabilityMeasure E)
-      (fun n ↦ ⟨(μ n).map (X n), Measure.isProbabilityMeasure_map (forall_aemeasurable n)⟩) l
-      (𝓝 ⟨μ'.map Z, Measure.isProbabilityMeasure_map aemeasurable_limit⟩)
+      (fun n ↦ ((μ n).map (X n)).toProbabilityMeasure) l (𝓝 (μ'.map Z).toProbabilityMeasure)
+
+theorem tendstoInDistribution_iff_forall_integral_rclike_tendsto
+    (𝕜 : Type*) [RCLike 𝕜] [OpensMeasurableSpace E]
+    (hX : ∀ i, AEMeasurable (X i) (μ i)) (hZ : AEMeasurable Z μ') :
+    TendstoInDistribution X l Z μ μ' ↔
+      ∀ f : E →ᵇ 𝕜, Tendsto (fun i ↦ ∫ ω, f (X i ω) ∂(μ i)) l (𝓝 (∫ ω, f (Z ω) ∂μ')) := by
+  have h_map (i) (f : E →ᵇ 𝕜) :
+      ∫ x, f x ∂(μ i).map (X i) = ∫ ω, f (X i ω) ∂(μ i) := integral_map (hX i) (by fun_prop)
+  have h_map' (f : E →ᵇ 𝕜) :
+      ∫ x, f x ∂μ'.map Z = ∫ ω, f (Z ω) ∂μ' := integral_map hZ (by fun_prop)
+  refine ⟨fun h f ↦ ?_, fun h ↦ ⟨hX, hZ, ?_⟩⟩
+  · have hf := (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto 𝕜).mp h.tendsto f
+    simpa [h_map, h_map'] using hf
+  · apply (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto (Ω := E) 𝕜).mpr
+    intro f
+    simpa [h_map, h_map'] using h f
 
 lemma tendstoInDistribution_const [OpensMeasurableSpace E] (hZ : AEMeasurable Z μ') :
     TendstoInDistribution (fun _ ↦ Z) l Z (fun _ ↦ μ') μ' where
   forall_aemeasurable := fun _ ↦ by fun_prop
   tendsto := tendsto_const_nhds
+
+@[simp]
+lemma TendstoInDistribution.const_const [OpensMeasurableSpace E] {c : E} :
+    TendstoInDistribution (fun _ _ ↦ c) l (fun _ ↦ c) μ μ' where
+  tendsto := by simpa using tendsto_const_nhds
 
 lemma tendstoInDistribution_of_identDistrib [OpensMeasurableSpace E] (i : ι)
     (hX : ∀ j, IdentDistrib (X i) (X j) (μ i) (μ j)) (hZ : IdentDistrib (X i) Z (μ i) μ') :
@@ -91,7 +110,8 @@ protected lemma TendstoInDistribution.congr [OpensMeasurableSpace E] {T : Ω' �
   aemeasurable_limit := h.aemeasurable_limit.congr hZT
   tendsto := by
     convert! h.tendsto using 2 with n
-    · simpa using Measure.map_congr (hXY n).symm
+    · simpa only [Measure.toProbabilityMeasure_inj] using
+        Measure.map_congr (hXY n).symm
     · rw! [Measure.map_congr hZT]
       rfl
 
@@ -113,7 +133,7 @@ lemma tendstoInDistribution_unique [HasOuterApproxClosed E] [BorelSpace E]
   rw [Subtype.ext_iff] at h_eq
   simpa using h_eq
 
-/-- **Continuous mapping theorem**: if `X n` tends to `Z` in distribution and `g` is continuous,
+/-- *Continuous mapping theorem*: if `X n` tends to `Z` in distribution and `g` is continuous,
 then `g ∘ X n` tends to `g ∘ Z` in distribution. -/
 theorem TendstoInDistribution.continuous_comp {F : Type*} [OpensMeasurableSpace E]
     [TopologicalSpace F] [MeasurableSpace F] [BorelSpace F] {g : E → F} (hg : Continuous g)
@@ -123,11 +143,12 @@ theorem TendstoInDistribution.continuous_comp {F : Type*} [OpensMeasurableSpace 
   aemeasurable_limit := hg.measurable.comp_aemeasurable h.aemeasurable_limit
   tendsto := by
     convert! ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ h.tendsto hg
-    · simp only [ProbabilityMeasure.map, ProbabilityMeasure.coe_mk, Subtype.mk.injEq]
-      rw [AEMeasurable.map_map_of_aemeasurable hg.aemeasurable (h.forall_aemeasurable _)]
-    · simp only [ProbabilityMeasure.map, ProbabilityMeasure.coe_mk]
-      congr
-      rw [AEMeasurable.map_map_of_aemeasurable hg.aemeasurable h.aemeasurable_limit]
+    · rw! [← Measure.toProbabilityMeasure_map, AEMeasurable.map_map_of_aemeasurable
+          hg.aemeasurable (h.forall_aemeasurable _)]
+      rfl
+    · rw! [← Measure.toProbabilityMeasure_map, AEMeasurable.map_map_of_aemeasurable
+          hg.aemeasurable h.aemeasurable_limit]
+      rfl
 
 /-- Almost sure convergence implies convergence in distribution. -/
 theorem tendstoInDistribution_of_ae_tendsto [l.IsCountablyGenerated]
@@ -138,7 +159,8 @@ theorem tendstoInDistribution_of_ae_tendsto [l.IsCountablyGenerated]
   forall_aemeasurable := hX₁
   aemeasurable_limit := hZ
   tendsto := by
-    simp_rw [ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto, ProbabilityMeasure.coe_mk]
+    simp_rw [ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto,
+      Measure.coe_toProbabilityMeasure]
     intro f
     rw [lintegral_map' (by fun_prop) hZ]
     conv in ∫⁻ _, _ ∂_ => rw [lintegral_map' (by fun_prop) (hX₁ i)]
@@ -147,7 +169,7 @@ theorem tendstoInDistribution_of_ae_tendsto [l.IsCountablyGenerated]
     · simp [f.apply_le_edist_zero]
     · simp
     filter_upwards [hX₂] with ω hω
-    simpa using f.continuous.tendsto (Z ω) |>.comp hω
+    simpa [Function.comp_def] using f.continuous.tendsto (Z ω) |>.comp hω
 
 end TendstoInDistribution
 
@@ -193,9 +215,7 @@ lemma tendstoInDistribution_of_tendstoInMeasure_sub {X : ι → Ω'' → E}
   · simp only [LipschitzWith.zero_iff] at hF_lip
     specialize hF_lip x₀
     simp only [← hF_lip, integral_const, smul_eq_mul]
-    have h_prob n : IsProbabilityMeasure (μ''.map (Y n)) := Measure.isProbabilityMeasure_map (hY n)
-    have : IsProbabilityMeasure (μ'.map Z) := Measure.isProbabilityMeasure_map hZ
-    simpa using tendsto_const_nhds
+    simpa using! tendsto_const_nhds
   -- now `F` is `L`-Lipschitz with `L > 0`
   simp_rw [Metric.tendsto_nhds, Real.dist_eq]
   suffices ∀ ε > 0, ∀ᶠ n in l, |∫ ω, F ω ∂(μ''.map (Y n)) - ∫ ω, F ω ∂(μ'.map Z)| < L * ε by
@@ -248,11 +268,7 @@ lemma tendstoInDistribution_of_tendstoInMeasure_sub {X : ι → Ω'' → E}
         · exact fun x hx ↦ hF_lip.norm_sub_le_of_le hx.le
       · refine setIntegral_mono h_int_sub.integrableOn integrableOn_const fun a ↦ ?_
         rw [← dist_eq_norm]
-        convert!
-          hF_bounded _
-            _
-              -- The goal is now a simple computation
-
+        exact hF_bounded _ _
     -- The goal is now a simple computation
     _ = L * (ε / 2) * μ''.real {x | ‖Y n x - X n x‖ < ε / 2}
         + M * μ''.real {ω | ε / 2 ≤ ‖Y n ω - X n ω‖} := by
@@ -277,7 +293,7 @@ lemma tendstoInDistribution_of_tendstoInMeasure_sub {X : ι → Ω'' → E}
       exact hXY (ε / 2) (by positivity)
     · replace hXZ := hXZ.tendsto
       simp_rw [tendsto_iff_forall_lipschitz_integral_tendsto] at hXZ
-      simpa [tendsto_iff_dist_tendsto_zero] using hXZ F ⟨M, hF_bounded⟩ ⟨L, hF_lip⟩
+      simpa [tendsto_iff_dist_tendsto_zero] using! hXZ F ⟨M, hF_bounded⟩ ⟨L, hF_lip⟩
   have h_lt : L * ε / 2 < L * ε := half_lt_self (by positivity)
   filter_upwards [h_tendsto.eventually_lt_const h_lt] with n hn using (h_le n).trans_lt hn
 
@@ -290,7 +306,7 @@ lemma TendstoInMeasure.tendstoInDistribution_of_aemeasurable [l.IsCountablyGener
   tendstoInDistribution_of_tendstoInMeasure_sub X Z (tendstoInDistribution_const hZ)
     (by simpa [tendstoInMeasure_iff_norm] using h) hX
 
-/-- **Slutsky's theorem**: if `X n` converges in distribution to `Z`, and `Y n` converges in
+/-- *Slutsky's theorem*: if `X n` converges in distribution to `Z`, and `Y n` converges in
 probability to a constant `c`, then the pair `(X n, Y n)` converges in distribution to `(Z, c)`. -/
 theorem TendstoInDistribution.prodMk_of_tendstoInMeasure_const
     {E' : Type*} {mE' : MeasurableSpace E'} [SeminormedAddCommGroup E'] [SecondCountableTopology E']
@@ -309,7 +325,7 @@ theorem TendstoInDistribution.prodMk_of_tendstoInMeasure_const
       simp
     simpa [tendstoInMeasure_iff_norm] using hY
 
-/-- **Slutsky's theorem** for a continuous function: if `X n` converges in distribution to `Z`,
+/-- *Slutsky's theorem* for a continuous function: if `X n` converges in distribution to `Z`,
 `Y n` converges in probability to a constant `c`, and `g` is a continuous function, then
 `g (X n, Y n)` converges in distribution to `g (Z, c)`. -/
 theorem TendstoInDistribution.continuous_comp_prodMk_of_tendstoInMeasure_const {E' F : Type*}

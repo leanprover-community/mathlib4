@@ -7,7 +7,6 @@ module
 
 public import Batteries.Control.AlternativeMonad
 public import Mathlib.Control.Basic
-public import Mathlib.Data.Set.Defs
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Data.Set.Notation
 
@@ -88,14 +87,16 @@ instance : LawfulAlternative Set where
 instance : CommApplicative Set where
   commutative_prod := prod_image_seq_comm
 
-/-- The `Set` functor is a monad.
+/--
+The `Set` functor is a monad.
 
 This is not a global instance because it does not have computational content,
 so it does not make much sense using `do` notation in general.
 
 Moreover, this would cause monad-related coercions and monad lifting logic to become activated.
 Either use `attribute [local instance] Set.monad` to make it be a local instance
-or use `SetM.run do ...` when `do` notation is wanted. -/
+or use `SetM.run do ...` when `do` notation is wanted.
+-/
 @[instance_reducible]
 protected def monad : AlternativeMonad.{u} Set where
   __ : Alternative Set := inferInstance
@@ -114,7 +115,7 @@ instance : LawfulMonad Set where
   pure_bind := biUnion_singleton
   bind_assoc _ _ _ := by simp only [bind_def, biUnion_iUnion]
 
-/-! ### Monadic coercion lemmas -/
+/-! ## Monadic coercion lemmas -/
 
 variable {β : Set α} {γ : Set β}
 
@@ -125,18 +126,21 @@ theorem coe_subset : (γ : Set α) ⊆ β := by
   intro _ ⟨_, ⟨⟨⟨_, ha⟩, rfl⟩, _, ⟨_, rfl⟩, _⟩⟩; convert! ha
 
 theorem mem_of_mem_coe {a : α} (ha : a ∈ (γ : Set α)) : ⟨a, coe_subset ha⟩ ∈ γ := by
-  rcases ha with ⟨_, ⟨_, rfl⟩, _, ⟨ha, rfl⟩, _⟩; convert! ha
+  rcases ha with ⟨-, ⟨-, rfl⟩, -, ⟨ha, rfl⟩, -⟩; convert! ha
 
 theorem eq_univ_of_coe_eq (hγ : (γ : Set α) = β) : γ = univ :=
   eq_univ_of_forall fun ⟨_, ha⟩ => mem_of_mem_coe <| hγ.symm ▸ ha
 
-theorem image_coe_eq_restrict_image {δ : Type*} {f : α → δ} : f '' γ = β.restrict f '' γ :=
+theorem image_coe_eq_domRestrict_image {δ : Type*} {f : α → δ} : f '' γ = β.domRestrict f '' γ :=
   ext fun _ =>
     ⟨fun ⟨_, h, ha⟩ => ⟨_, mem_of_mem_coe h, ha⟩, fun ⟨_, h, ha⟩ => ⟨_, mem_coe_of_mem _ h, ha⟩⟩
 
+@[deprecated (since := "2026-07-19")]
+alias image_coe_eq_restrict_image := image_coe_eq_domRestrict_image
+
 end with_instance
 
-/-! ### Coercion applying functoriality for `Subtype.val`
+/-! ## Coercion applying functoriality for `Subtype.val`
 The `Monad` instance gives a coercion using the internal function `Lean.Internal.coeM`.
 In practice this is only used for applying the `Set` functor to `Subtype.val`,
 as was defined in `Data.Set.Notation`. -/
@@ -145,7 +149,7 @@ attribute [local instance] Set.monad in
 /-- The coercion from `Set.monad` as an instance is equal to the coercion in `Data.Set.Notation`. -/
 theorem coe_eq_image_val (t : Set s) :
     @Lean.Internal.coeM Set s α _ _ t = Subtype.val '' t := by
-  change ⋃ (x ∈ t), {x.1} = _
+  change ⋃ (x ∈ t), {x.val} = _
   ext
   simp
 
@@ -157,17 +161,21 @@ theorem mem_image_val_of_mem (ha : a ∈ β) (ha' : ⟨a, ha⟩ ∈ γ) : a ∈ 
 theorem image_val_subset : (γ : Set α) ⊆ β := Subtype.coe_image_subset _ _
 
 theorem mem_of_mem_image_val (ha : a ∈ (γ : Set α)) : ⟨a, image_val_subset ha⟩ ∈ γ := by
-  rcases ha with ⟨_, ha, rfl⟩; exact ha
+  rcases ha with ⟨-, ha, rfl⟩; exact ha
 
 theorem eq_univ_of_image_val_eq (hγ : (γ : Set α) = β) : γ = univ :=
   eq_univ_of_forall fun ⟨_, ha⟩ => mem_of_mem_image_val <| hγ.symm ▸ ha
 
-theorem image_image_val_eq_restrict_image {δ : Type*} {f : α → δ} : f '' γ = β.restrict f '' γ := by
+theorem image_image_val_eq_domRestrict_image {δ : Type*} {f : α → δ} :
+    f '' γ = β.domRestrict f '' γ := by
   ext; simp
+
+@[deprecated (since := "2026-07-19")]
+alias image_image_val_eq_restrict_image := image_image_val_eq_domRestrict_image
 
 end Set
 
-/-! ### Wrapper to enable the `Set` monad -/
+/-! ## Wrapper to enable the `Set` monad -/
 
 /-- This is `Set` but with a `Monad` instance. -/
 def SetM (α : Type u) := Set α

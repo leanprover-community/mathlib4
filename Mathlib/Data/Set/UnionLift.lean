@@ -5,11 +5,11 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Data.Set.Lattice
-public import Mathlib.Order.Directed
+public import Mathlib.Data.Set.Lattice.Indexed
 
 /-!
 # Union lift
+
 This file defines `Set.iUnionLift` to glue together functions defined on each of a collection of
 sets to make a function on the Union of those sets.
 
@@ -71,7 +71,7 @@ theorem iUnionLift_inclusion {i : ι} (x : S i) (h : S i ⊆ T) :
   iUnionLift_mk x _
 
 theorem iUnionLift_of_mem (x : T) {i : ι} (hx : (x : α) ∈ S i) :
-    iUnionLift S f hf T hT x = f i ⟨x, hx⟩ := by obtain ⟨x, hx⟩ := x; exact hf _ _ _ _ _
+    iUnionLift S f hf T hT x = f i ⟨x, hx⟩ := by obtain ⟨x, hx⟩ := x; exact hf ..
 
 theorem preimage_iUnionLift (t : Set β) :
     iUnionLift S f hf T hT ⁻¹' t =

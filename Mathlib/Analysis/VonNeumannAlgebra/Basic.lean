@@ -26,7 +26,6 @@ that the concrete definition is equivalent to a \*-closed subalgebra which is we
 
 @[expose] public section
 
-
 universe u v
 
 /-- Sakai's definition of a von Neumann algebra as a C⋆ algebra with a Banach space predual.
@@ -81,9 +80,9 @@ variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
 
 instance instSetLike : SetLike (VonNeumannAlgebra H) (H →L[ℂ] H) where
   coe S := S.carrier
-  coe_injective' S T h := by obtain ⟨⟨⟨⟨⟨⟨_, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩ := S; cases T; congr
+  coe_injective S T h := by obtain ⟨⟨⟨⟨⟨⟨_, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩ := S; cases T; congr
 
-instance : PartialOrder (VonNeumannAlgebra H) := .ofSetLike (VonNeumannAlgebra H) (H →L[ℂ] H)
+instance : PartialOrder (VonNeumannAlgebra H) := .ofSetLike (VonNeumannAlgebra H)
 
 noncomputable instance instStarMemClass : StarMemClass (VonNeumannAlgebra H) (H →L[ℂ] H) where
   star_mem {s} := s.star_mem'
@@ -157,6 +156,6 @@ theorem IsStarProjection.mem_iff {e : H →L[ℂ] H} (he : IsStarProjection e)
   simp_rw [he.isIdempotentElem.mem_iff, he.isIdempotentElem.range_mem_invtSubmodule_iff,
     he.isIdempotentElem.ker_mem_invtSubmodule_iff, forall_and, and_iff_left_iff_imp, ← mul_def]
   intro h x hx
-  simpa [he.isSelfAdjoint.star_eq] using congr(star $(h _ (star_mem hx)))
+  simpa [he.isSelfAdjoint.star_eq] using! congr(star $(h _ (star_mem hx)))
 
 end VonNeumannAlgebra

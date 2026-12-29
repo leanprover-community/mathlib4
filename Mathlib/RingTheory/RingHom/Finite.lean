@@ -5,12 +5,12 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.Localization.Finiteness
 public import Mathlib.RingTheory.LocalProperties.Basic
-public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.Localization.Finiteness
+
+import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
-
 # The meta properties of finite ring homomorphisms.
 
 ## Main results
@@ -21,11 +21,9 @@ Let `R` be a commutative ring, `S` is an `R`-algebra, `M` be a submonoid of `R`.
   finite `R' = M⁻¹R`-algebra.
 * `finite_ofLocalizationSpan` : `S` is a finite `R`-algebra if there exists
   a set `{ r }` that spans `R` such that `Sᵣ` is a finite `Rᵣ`-algebra.
-
 -/
 
 public section
-
 
 namespace RingHom
 
@@ -63,10 +61,10 @@ variable [Algebra R R'] [Algebra S S']
 /-- If `S` is a finite `R`-algebra, then `S' = M⁻¹S` is a finite `R' = M⁻¹R`-algebra. -/
 theorem RingHom.finite_localizationPreserves : RingHom.LocalizationPreserves @RingHom.Finite := by
   introv R hf
-  letI := f.toAlgebra
-  letI := ((algebraMap S S').comp f).toAlgebra
+  let := f.toAlgebra
+  let := ((algebraMap S S').comp f).toAlgebra
   let f' : R' →+* S' := IsLocalization.map S' f (Submonoid.le_comap_map M)
-  letI := f'.toAlgebra
+  let := f'.toAlgebra
   have : IsScalarTower R R' S' := IsScalarTower.of_algebraMap_eq'
     (IsLocalization.map_comp M.le_comap_map).symm
   have : IsScalarTower R S S' := IsScalarTower.of_algebraMap_eq' rfl
@@ -88,19 +86,19 @@ theorem RingHom.finite_ofLocalizationSpan : RingHom.OfLocalizationSpan @RingHom.
   rw [RingHom.ofLocalizationSpan_iff_finite]
   introv R hs H
   -- We first setup the instances
-  letI := f.toAlgebra
-  letI := fun r : s => (Localization.awayMap f r).toAlgebra
+  let := f.toAlgebra
+  let := fun r : s => (Localization.awayMap f r).toAlgebra
   have (r : s) : IsLocalization ((Submonoid.powers (r : R)).map (algebraMap R S))
       (Localization.Away (f r)) := by
     rw [Submonoid.map_powers]; exact Localization.isLocalization
-  haveI : ∀ r : s, IsScalarTower R (Localization.Away (r : R)) (Localization.Away (f r)) :=
+  have : ∀ r : s, IsScalarTower R (Localization.Away (r : R)) (Localization.Away (f r)) :=
     fun r => IsScalarTower.of_algebraMap_eq'
       (IsLocalization.map_comp (Submonoid.powers (r : R)).le_comap_map).symm
   -- By the hypothesis, we may find a finite generating set for each `Sᵣ`. This set can then be
   -- lifted into `R` by multiplying a sufficiently large power of `r`. I claim that the union of
   -- these generates `S`.
   constructor
-  replace H := fun r => (H r).1
+  replace H := fun r => (H r).fg_top
   choose s₁ s₂ using H
   let sf := fun x : s => IsLocalization.finsetIntegerMultiple (Submonoid.powers (f x)) (s₁ x)
   use s.attach.biUnion sf
@@ -112,13 +110,13 @@ theorem RingHom.finite_ofLocalizationSpan : RingHom.OfLocalizationSpan @RingHom.
   rintro x -
   apply Submodule.mem_of_span_eq_top_of_smul_pow_mem _ (s : Set R) hs _ _
   intro r
-  obtain ⟨⟨_, n₁, rfl⟩, hn₁⟩ :=
+  obtain ⟨⟨-, n₁, rfl⟩, hn₁⟩ :=
     multiple_mem_span_of_mem_localization_span (Submonoid.powers (r : R))
       (Localization.Away (r : R)) (s₁ r : Set (Localization.Away (f r))) (algebraMap S _ x)
       (by rw [s₂ r]; trivial)
   dsimp only at hn₁
   rw [Submonoid.smul_def, Algebra.smul_def, IsScalarTower.algebraMap_apply R S, ← map_mul] at hn₁
-  obtain ⟨⟨_, n₂, rfl⟩, hn₂⟩ :=
+  obtain ⟨⟨-, n₂, rfl⟩, hn₂⟩ :=
     IsLocalization.smul_mem_finsetIntegerMultiple_span (Submonoid.powers (r : R))
       (Localization.Away (f r)) _ (s₁ r) hn₁
   rw [Submonoid.smul_def, ← Algebra.smul_def, smul_smul, ← pow_add] at hn₂

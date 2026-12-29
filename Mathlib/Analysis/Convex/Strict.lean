@@ -19,7 +19,6 @@ A set is strictly convex if the open segment between any two distinct points lie
 
 @[expose] public section
 
-
 open Set
 
 open Convex Pointwise
@@ -89,7 +88,7 @@ theorem Directed.strictConvex_iUnion {ι : Sort*} {s : ι → Set E} (hdir : Dir
 theorem DirectedOn.strictConvex_sUnion {S : Set (Set E)} (hdir : DirectedOn (· ⊆ ·) S)
     (hS : ∀ s ∈ S, StrictConvex 𝕜 s) : StrictConvex 𝕜 (⋃₀ S) := by
   rw [sUnion_eq_iUnion]
-  exact (directedOn_iff_directed.1 hdir).strictConvex_iUnion fun s => hS _ s.2
+  exact (directedOn_iff_directed.1 hdir).strictConvex_iUnion fun s => hS _ s.property
 
 end SMul
 
@@ -118,7 +117,7 @@ theorem Set.Subsingleton.strictConvex (hs : s.Subsingleton) : StrictConvex 𝕜 
 theorem StrictConvex.linear_image [Semiring 𝕝] [Module 𝕝 E] [Module 𝕝 F]
     [LinearMap.CompatibleSMul E F 𝕜 𝕝] (hs : StrictConvex 𝕜 s) (f : E →ₗ[𝕝] F) (hf : IsOpenMap f) :
     StrictConvex 𝕜 (f '' s) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy a b ha hb hab
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩ hxy a b ha hb hab
   refine hf.image_interior_subset _ ⟨a • x + b • y, hs hx hy (ne_of_apply_ne _ hxy) ha hb hab, ?_⟩
   rw [map_add, f.map_smul_of_tower a, f.map_smul_of_tower b]
 
@@ -216,7 +215,7 @@ variable [ContinuousAdd E] {s t : Set E}
 
 theorem StrictConvex.add (hs : StrictConvex 𝕜 s) (ht : StrictConvex 𝕜 t) :
     StrictConvex 𝕜 (s + t) := by
-  rintro _ ⟨v, hv, w, hw, rfl⟩ _ ⟨x, hx, y, hy, rfl⟩ h a b ha hb hab
+  rintro - ⟨v, hv, w, hw, rfl⟩ - ⟨x, hx, y, hy, rfl⟩ h a b ha hb hab
   rw [smul_add, smul_add, add_add_add_comm]
   obtain rfl | hvx := eq_or_ne v x
   · refine interior_mono (add_subset_add (singleton_subset_iff.2 hv) Subset.rfl) ?_
@@ -244,7 +243,7 @@ end continuous_add
 section ContinuousSMul
 
 variable [Field 𝕝] [Module 𝕝 E] [ContinuousConstSMul 𝕝 E]
-  [LinearMap.CompatibleSMul E E 𝕜 𝕝] {s : Set E} {x : E}
+  [LinearMap.CompatibleSMul E E 𝕜 𝕝] {s : Set E}
 
 theorem StrictConvex.smul (hs : StrictConvex 𝕜 s) (c : 𝕝) : StrictConvex 𝕜 (c • s) := by
   obtain rfl | hc := eq_or_ne c 0
@@ -329,7 +328,7 @@ theorem StrictConvex.affine_preimage {s : Set F} (hs : StrictConvex 𝕜 s) {f :
 /-- The image of a strictly convex set under an affine map is strictly convex. -/
 theorem StrictConvex.affine_image (hs : StrictConvex 𝕜 s) {f : E →ᵃ[𝕜] F} (hf : IsOpenMap f) :
     StrictConvex 𝕜 (f '' s) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy a b ha hb hab
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩ hxy a b ha hb hab
   exact
     hf.image_interior_subset _
       ⟨a • x + b • y, ⟨hs hx hy (ne_of_apply_ne _ hxy) ha hb hab, Convex.combo_affine_apply hab⟩⟩
@@ -361,7 +360,7 @@ theorem strictConvex_iff_div :
         ∀ ⦃a b : 𝕜⦄, 0 < a → 0 < b → (a / (a + b)) • x + (b / (a + b)) • y ∈ interior s :=
   ⟨fun h x hx y hy hxy a b ha hb ↦ h hx hy hxy (by positivity) (by positivity) (by field),
     fun h x hx y hy hxy a b ha hb hab ↦ by
-    convert! h hx hy hxy ha hb <;> rw [hab, div_one]⟩
+    convert h hx hy hxy ha hb <;> rw [hab, div_one]⟩
 
 theorem StrictConvex.mem_smul_of_zero_mem (hs : StrictConvex 𝕜 s) (zero_mem : (0 : E) ∈ s)
     (hx : x ∈ s) (hx₀ : x ≠ 0) {t : 𝕜} (ht : 1 < t) : x ∈ t • interior s := by
@@ -373,11 +372,10 @@ end AddCommGroup
 end LinearOrderedField
 
 /-!
-#### Convex sets in an ordered space
+## Convex sets in an ordered space
 
 Relates `Convex` and `Set.OrdConnected`.
 -/
-
 
 section
 

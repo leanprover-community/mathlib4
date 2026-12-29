@@ -5,10 +5,10 @@ Authors: Yaël Dillies, Kim Morrison
 -/
 module
 
-public import Batteries.Control.AlternativeMonad
-public import Mathlib.Data.Finset.Lattice.Union
 public import Mathlib.Data.Finset.NAry
 public import Mathlib.Data.Multiset.Functor
+
+import Mathlib.Data.Finset.Lattice.Union
 
 /-!
 # Functoriality of `Finset`
@@ -23,7 +23,6 @@ then we could provide the instances for types with decidable equality.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -53,7 +52,6 @@ end Functor
 
 /-! ### Pure -/
 
-
 protected instance pure : Pure Finset :=
   ⟨fun x => {x}⟩
 
@@ -61,7 +59,6 @@ protected instance pure : Pure Finset :=
 theorem pure_def {α} : (pure : α → Finset α) = singleton := rfl
 
 /-! ### Applicative functor -/
-
 
 section Applicative
 
@@ -97,10 +94,10 @@ instance lawfulApplicative : LawfulApplicative Finset :=
     seqLeft_eq := fun s t => by
       rw [seq_def, fmap_def, seqLeft_def]
       obtain rfl | ht := t.eq_empty_or_nonempty
-      · simp_rw [image_empty, if_true]
+      · simp_rw [image_empty, ite_true]
         exact (sup_bot _).symm
       · ext a
-        rw [if_neg ht.ne_empty, mem_sup]
+        rw [ite_eq_right ht.ne_empty, mem_sup]
         refine ⟨fun ha => ⟨const _ a, mem_image_of_mem _ ha, mem_image_const_self.2 ht⟩, ?_⟩
         rintro ⟨f, hf, ha⟩
         rw [mem_image] at hf ha
@@ -110,9 +107,9 @@ instance lawfulApplicative : LawfulApplicative Finset :=
     seqRight_eq := fun s t => by
       rw [seq_def, fmap_def, seqRight_def]
       obtain rfl | hs := s.eq_empty_or_nonempty
-      · rw [if_pos rfl, image_empty, sup_empty, bot_eq_empty]
+      · rw [ite_eq_left rfl, image_empty, sup_empty, bot_eq_empty]
       · ext a
-        rw [if_neg hs.ne_empty, mem_sup]
+        rw [ite_eq_right hs.ne_empty, mem_sup]
         refine ⟨fun ha => ⟨id, mem_image_const_self.2 hs, by rwa [image_id]⟩, ?_⟩
         rintro ⟨f, hf, ha⟩
         rw [mem_image] at hf ha
@@ -144,7 +141,6 @@ end Applicative
 
 /-! ### Monad -/
 
-
 section Monad
 
 variable [∀ P, Decidable P]
@@ -167,7 +163,6 @@ end Monad
 
 /-! ### Alternative functor -/
 
-
 section Alternative
 
 variable [∀ P, Decidable P]
@@ -188,7 +183,6 @@ end Alternative
 
 /-! ### Traversable functor -/
 
-
 section Traversable
 
 variable {α β γ : Type u} {F G : Type u → Type u} [Applicative F] [Applicative G]
@@ -196,7 +190,7 @@ variable {α β γ : Type u} {F G : Type u → Type u} [Applicative F] [Applicat
 
 /-- Traverse function for `Finset`. -/
 def traverse [DecidableEq β] (f : α → F β) (s : Finset α) : F (Finset β) :=
-  Multiset.toFinset <$> Multiset.traverse f s.1
+  Multiset.toFinset <$> Multiset.traverse f s.val
 
 @[simp]
 theorem id_traverse [DecidableEq α] (s : Finset α) : traverse (pure : α → Id α) s = pure s := by
@@ -213,7 +207,7 @@ open scoped Classical in
 @[simp]
 theorem map_comp_coe_apply (h : α → β) (s : Multiset α) :
     s.toFinset.image h = (h <$> s).toFinset :=
-  congrFun (map_comp_coe h) s
+  congr($(map_comp_coe h) s)
 
 open scoped Classical in
 theorem map_traverse (g : α → G β) (h : β → γ) (s : Finset α) :
