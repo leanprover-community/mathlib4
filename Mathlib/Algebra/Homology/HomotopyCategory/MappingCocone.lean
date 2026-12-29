@@ -111,12 +111,8 @@ lemma ext_to (i j : ℤ) (hij : i + -1 = j) {A : C} {f g : A ⟶ (mappingCocone 
 
 lemma ext_to_iff (i j : ℤ) (hij : i + -1 = j) {A : C} (f g : A ⟶ (mappingCocone φ).X i) :
     f = g ↔ f ≫ (fst φ).f i = g ≫ (fst φ).f i ∧
-      f ≫ (snd φ).v i j hij = g ≫ (snd φ).v i j hij := by
-  constructor
-  · rintro rfl
-    tauto
-  · rintro ⟨h₁, h₂⟩
-    exact ext_to φ i j hij h₁ h₂
+      f ≫ (snd φ).v i j hij = g ≫ (snd φ).v i j hij :=
+  ⟨by rintro rfl; tauto, fun ⟨h₁, h₂⟩ ↦ ext_to φ i j hij h₁ h₂⟩
 
 open HomComplex in
 lemma ext_from (i j : ℤ) (hij : i + 1 = j) {A : C} {f g : (mappingCocone φ).X j ⟶ A}
