@@ -16,9 +16,9 @@ This file defines orthonormal sets in inner product spaces.
 
 ## Main results
 
-- We define `Orthonormal`, a predicate on a function `v : ι → E`, and prove the existence of a
+* We define `Orthonormal`, a predicate on a function `v : ι → E`, and prove the existence of a
   maximal orthonormal set, `exists_maximal_orthonormal`.
-- Bessel's inequality, `Orthonormal.tsum_inner_products_le`, states that given an orthonormal set
+* Bessel's inequality, `Orthonormal.tsum_inner_products_le`, states that given an orthonormal set
   `v` and a vector `x`, the sum of the norm-squares of the inner products `⟪v i, x⟫` is no more
   than the norm-square of `x`.
 
@@ -252,7 +252,7 @@ theorem orthonormal_iUnion_of_directed {η : Type*} {s : η → Set E} (hs : Dir
     Orthonormal 𝕜 (fun x => x : (⋃ i, s i) → E) := by
   classical
   rw [orthonormal_subtype_iff_ite]
-  rintro x ⟨_, ⟨i, rfl⟩, hxi⟩ y ⟨_, ⟨j, rfl⟩, hyj⟩
+  rintro x ⟨-, ⟨i, rfl⟩, hxi⟩ y ⟨-, ⟨j, rfl⟩, hyj⟩
   obtain ⟨k, hik, hjk⟩ := hs i j
   have h_orth : Orthonormal 𝕜 (fun x => x : s k → E) := h k
   rw [orthonormal_subtype_iff_ite] at h_orth

@@ -9,11 +9,7 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Multiequalizer
 public import Mathlib.CategoryTheory.Limits.Shapes.MultiequalizerPullback
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.CategoryTheory.Types.Set
-public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Multicoequalizers in the category of types
@@ -74,8 +70,6 @@ namespace CategoryTheory.Limits.Types
 
 variable {X : Type u} {ι : Type w} {A : Set X} {U : ι → Set X} {V : ι → ι → Set X}
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Given `X : Type u`, `A : Set X`, `U : ι → Set X` and `V : ι → ι → Set X` such
 that `MulticoequalizerDiagram A U V` holds, then in the category of types,
 `A` is the multicoequalizer of the `U i`s along the `V i j`s. -/

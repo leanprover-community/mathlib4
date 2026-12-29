@@ -30,7 +30,6 @@ simplicial set `toSSet R Y` is contractible.
 This construction shall be used in the construction of the subdivision operator
 on the singular homology complex of topological spaces, which shall be used in the
 proof of the excision theorem (TODO @joelriou).
-
 -/
 
 @[expose] public noncomputable section

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.MetricSpace.Completion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completion of a normed group
 
@@ -22,7 +19,6 @@ normed group, completion
 -/
 
 public section
-
 
 noncomputable section
 

@@ -423,7 +423,7 @@ Probability Theory:
     martingale: 'MeasureTheory.Martingale'
     optional stopping theorem: 'MeasureTheory.submartingale_iff_expected_stoppedValue_mono'
     stopping time: 'MeasureTheory.IsStoppingTime'
-    hitting time: 'MeasureTheory.hittingBtwn'
+    hitting time: 'Function.hittingBtwn'
     Gaussian processes: 'ProbabilityTheory.IsGaussianProcess'
 
 Geometry:
@@ -487,7 +487,8 @@ Geometry:
   Convex geometry:
     convex cone: 'ConvexCone'
     salient cone: 'ConvexCone.Salient'
-    positive cone: 'ConvexCone.positive'
+    positive cone: 'ConvexCone.nonneg'
+    strictly positive cone: 'ConvexCone.positive'
     pointed cone: 'PointedCone'
     dual cone: 'PointedCone.dual'
     minimal tensor product: 'PointedCone.minTensorProduct'

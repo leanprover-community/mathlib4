@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.Grp.Colimits
 
 import Mathlib.Algebra.Module.CharacterModule
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of "big" colimits in the category of additive commutative groups
 
@@ -40,7 +37,7 @@ cocone of `F`.
 -/
 lemma isColimit_iff_bijective_desc [DecidableEq J] :
      Nonempty (IsColimit c) ↔ Function.Bijective (Quot.desc F c) := by
-  refine ⟨fun ⟨hc⟩ => ?_, fun h ↦ Nonempty.intro (isColimit_of_bijective_desc F c h)⟩
+  refine ⟨fun ⟨hc⟩ => ?_, fun h ↦ Nonempty.intro (isColimitOfBijectiveDesc F c h)⟩
   change Function.Bijective (Quot.desc F c).toIntLinearMap
   rw [← CharacterModule.dual_bijective_iff_bijective]
   refine ⟨fun χ ψ eq ↦ ?_, fun χ ↦ ?_⟩

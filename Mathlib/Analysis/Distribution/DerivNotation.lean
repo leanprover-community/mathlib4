@@ -67,9 +67,9 @@ theorem iteratedLineDerivOp_succ_right {n : ℕ} (m : Fin (n + 1) → V) (f : E)
   | zero => rfl
   -- The proof is `∂^{n + 2} = ∂ ∂^{n + 1} = ∂ ∂^n ∂ = ∂^{n+1} ∂`
   | succ n IH =>
-    have hmzero : init m 0 = m 0 := by simp only [init_def, castSucc_zero]
+    have hmzero : init m 0 = m 0 := by simp [init_def]
     have hmtail : tail m (last n) = m (last n.succ) := by
-      simp only [tail_def, succ_last]
+      simp [tail_def]
     calc
       _ = ∂_{m 0} (∂^{tail m} f) := iteratedLineDerivOp_succ_left _ _
       _ = ∂_{m 0} (∂^{init <| tail m} (∂_{tail m <| last n} f)) := by
@@ -287,18 +287,22 @@ variable [CommRing R] [AddCommGroup E] [Module R E]
 open TensorProduct
 
 variable (R) in
-/-- The second derivative in terms `lineDerivOp` as a bilinear map.
+/--
+The second derivative in terms `lineDerivOp` as a bilinear map.
 
-Mainly used to give an abstract definition of the Laplacian. -/
+Mainly used to give an abstract definition of the Laplacian.
+-/
 def bilinearLineDerivTwo (f : V₁) : E →ₗ[R] E →ₗ[R] V₃ :=
   LinearMap.mk₂ R (∂_{·} <| ∂_{·} f) (by simp [lineDerivOp_left_add])
     (by simp [lineDerivOp_left_smul]) (by simp [lineDerivOp_left_add, lineDerivOp_add])
     (by simp [lineDerivOp_left_smul, lineDerivOp_smul])
 
 variable (R) in
-/-- The second derivative in terms `lineDerivOp` as a linear map from the tensor product.
+/--
+The second derivative in terms `lineDerivOp` as a linear map from the tensor product.
 
-Mainly used to give an abstract definition of the Laplacian. -/
+Mainly used to give an abstract definition of the Laplacian.
+-/
 def tensorLineDerivTwo (f : V₁) : E ⊗[R] E →ₗ[R] V₃ :=
   lift (bilinearLineDerivTwo R f)
 

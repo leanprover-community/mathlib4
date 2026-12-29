@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.Norm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The partial order on the complex numbers
 
@@ -130,7 +127,7 @@ lemma re_eq_neg_norm {z : ℂ} : z.re = -‖z‖ ↔ z ≤ 0 := by rw [← neg_e
 
 lemma monotone_ofReal : Monotone ofReal := by
   intro x y hxy
-  simp only [real_le_real, hxy]
+  simp [hxy]
 
 end Complex
 
@@ -148,6 +145,7 @@ input is. -/
 meta def evalComplexOfReal : PositivityExt where eval {u α} _ pα? e :=
   match pα? with
   | none => do
+    -- `ℂ` is not ordered unless `ComplexOrder` is open, but we can still prove nonzeroness.
     match u, α, e with
     | 0, ~q(ℂ), ~q(Complex.ofReal $a) =>
       assumeInstancesCommute
