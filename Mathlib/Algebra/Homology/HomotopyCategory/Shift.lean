@@ -173,7 +173,8 @@ lemma shiftFunctorCompIsoId_hom_app_f (K : CochainComplex C ℤ) (a b : ℤ) (ha
     ((shiftFunctorCompIsoId _ a b hab).hom.app K).f n = (K.XIsoOfEq (by lia)).hom := by
   simp [shiftFunctorCompIsoId, shiftFunctorAdd'_eq, shiftFunctorZero_eq]
 
-lemma shiftFunctorCompIsoId_inv_app (K : CochainComplex C ℤ) (a b : ℤ) (hab : a + b = 0) (n : ℤ) :
+lemma shiftFunctorCompIsoId_inv_app_f (K : CochainComplex C ℤ) (a b : ℤ) (hab : a + b = 0)
+    (n : ℤ) :
     ((shiftFunctorCompIsoId _ a b hab).inv.app K).f n = (K.XIsoOfEq (by lia)).hom := by
   simp [shiftFunctorCompIsoId, shiftFunctorAdd'_eq, shiftFunctorZero_eq]
 
