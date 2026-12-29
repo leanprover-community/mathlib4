@@ -93,7 +93,7 @@ instance instContinuousSMulContinuousMap [SMul M α] [TopologicalSpace M] [Conti
   continuous_smul := by
     let h : C(Mᵈᵐᵃ, C(α, α)) :=
       (ContinuousMap.mk (fun p : M × α => p.1 • p.2) continuous_smul).curry.comp (.mk mk.symm)
-    refine (continuous_comp'.comp <|
+    refine (continuous_comp.comp <|
       h.continuous.comp continuous_fst |>.prodMk continuous_snd).congr ?_
     rintro ⟨c, f⟩
     ext a
