@@ -7,8 +7,7 @@ module
 
 public import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Batteries.Tactic.SeqFocus
 
 /-!
 # Piecewise functions

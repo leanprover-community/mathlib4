@@ -7,12 +7,8 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.Valuation -- import originally for deprecation, TODO: shake
 
-import Mathlib.FieldTheory.RatFunc.Degree
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.Topology.Algebra.Valued.ValuedField
 
 /-!
 # Function fields
@@ -21,9 +17,9 @@ This file defines a function field and the ring of integers corresponding to it.
 
 ## Main definitions
 
-- `FunctionField F K` states that `K` is a function field over the field `F`,
+* `FunctionField F K` states that `K` is a function field over the field `F`,
   i.e. it is a finite extension of the field of rational functions in one variable over `F`.
-- `FunctionField.ringOfIntegers` defines the ring of integers corresponding to a function field
+* `FunctionField.ringOfIntegers` defines the ring of integers corresponding to a function field
   as the integral closure of `F[X]` in the function field.
 
 ## Implementation notes
@@ -35,10 +31,10 @@ adding them back in lemmas when they are needed.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
-* [M. Rosen, *Number Theory in Function Fields*][rosen2002]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
+* {cite "rosen2002"}[M. Rosen, _Number Theory in Function Fields_]
 
 ## Tags
 
@@ -47,14 +43,14 @@ function field, ring of integers
 
 @[expose] public section
 
-
 noncomputable section
 
 open scoped nonZeroDivisors Polynomial WithZero RatFunc
 
 variable (F K : Type*) [Field F] [Field K]
 
-/-- `K` is a function field over the field `F` if it is a finite
+/--
+`K` is a function field over the field `F` if it is a finite
 extension of the field of rational functions in one variable over `F`.
 
 Note that `K` can be a function field over multiple, non-isomorphic, `F`.
@@ -74,13 +70,13 @@ theorem functionField_iff (Ft : Type*) [Field Ft] [Algebra F[X] Ft]
     congr
     refine congr_fun (f := fun c => algebraMap Ft K (e c)) ?_ c
     refine IsLocalization.ext (nonZeroDivisors F[X]) _ _ ?_ ?_ ?_ ?_ ?_ <;> intros <;>
-      simp only [map_one, map_mul, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
+      simp [← IsScalarTower.algebraMap_apply]
   constructor <;> intro h
   · let b := Module.finBasis F⟮X⟯ K
     exact (b.mapCoeffs e this).finiteDimensional_of_finite
   · let b := Module.finBasis Ft K
     refine (b.mapCoeffs e.symm ?_).finiteDimensional_of_finite
-    intro c x; convert (this (e.symm c) x).symm; simp only [e.apply_symm_apply]
+    intro c x; convert (this (e.symm c) x).symm; simp [e.apply_symm_apply]
 
 namespace FunctionField
 
@@ -89,7 +85,8 @@ theorem algebraMap_injective [Algebra F[X] K] [Algebra F⟮X⟯ K]
   rw [IsScalarTower.algebraMap_eq F[X] F⟮X⟯ K]
   exact (algebraMap F⟮X⟯ K).injective.comp (IsFractionRing.injective F[X] F⟮X⟯)
 
-/-- The function field analogue of `NumberField.ringOfIntegers`:
+/--
+The function field analogue of `NumberField.ringOfIntegers`:
 `FunctionField.ringOfIntegers F K` is the integral closure of `F[X]` in `K`.
 
 We don't actually assume `K` is a function field over `F` in the definition,

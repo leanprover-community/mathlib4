@@ -49,7 +49,7 @@ open scoped zeta
 
 section ProdPrimeFactors
 
-/-- The map $n \mapsto \prod_{p \mid n} f(p)$ as an arithmetic function -/
+/-- The map $`n \mapsto \prod_{p \mid n} f(p)` as an arithmetic function -/
 def prodPrimeFactors [CommMonoidWithZero R] (f : ℕ → R) : ArithmeticFunction R where
   toFun d := if d = 0 then 0 else ∏ p ∈ d.primeFactors, f p
   map_zero' := ite_eq_left rfl
@@ -298,7 +298,7 @@ theorem cardFactors_mul {m n : ℕ} (m0 : m ≠ 0) (n0 : n ≠ 0) : Ω (m * n) =
 theorem cardFactors_multiset_prod {s : Multiset ℕ} (h0 : s.prod ≠ 0) :
     Ω s.prod = (Multiset.map Ω s).sum := by
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons ih => simp_all [cardFactors_mul, not_or]
 
 @[simp]
@@ -474,6 +474,5 @@ meta def evalArithmeticFunctionSigma : PositivityExt where eval {u α} z p? e :=
     | .positive pn => return .positive q(Iff.mpr ArithmeticFunction.sigma_pos_iff $pn)
     | _ => return .nonnegative q(Nat.zero_le _)
   | _, _, _ => throwError "not ArithmeticFunction.sigma"
-
 
 end Mathlib.Meta.Positivity

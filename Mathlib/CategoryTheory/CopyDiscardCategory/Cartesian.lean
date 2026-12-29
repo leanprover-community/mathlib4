@@ -12,8 +12,9 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Comon_
 # Cartesian Categories as Copy-Discard Categories
 
 Every cartesian monoidal category is a copy-discard category where:
-- Copy is the diagonal map
-- Discard is the unique map to terminal
+
+* Copy is the diagonal map
+* Discard is the unique map to terminal
 
 ## Main results
 

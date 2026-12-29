@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.GradedObject.Bifunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The action of trifunctors on graded objects
 
@@ -620,7 +617,6 @@ lemma ι_mapBifunctorBifunctor₂₃Desc
     (isColimitCofan₃MapBifunctorBifunctor₂₃MapObj F G₂₃ ρ₂₃ X₁ X₂ X₃ j) _ ⟨_, h⟩
 
 end
-
 
 end
 

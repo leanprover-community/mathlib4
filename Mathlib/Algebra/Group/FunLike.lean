@@ -5,8 +5,8 @@ Authors: Moritz Doll
 -/
 module
 
-public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.InjSurj
+public import Mathlib.Algebra.Group.Pi.Hom
 public import Mathlib.Algebra.Group.Pi.Torsion
 public import Mathlib.Algebra.Group.PowIterate
 
@@ -15,7 +15,7 @@ In this file we define various instances related to groups for `FunLike` types.
 
 For example given a `FunLike F α β` with `IsMulApply F` and `Semigroup β`, then `F` is naturally
 a semigroup. Note that currently, these are not registered as instances, but only `abbrev`s to
-avoid long typeclass searches.
+avoid long typeclass searches. See {library_note}`IsApply classes`.
 
 Moreover, we define the homomorphism `FunLike.coeMulHom : F →* (a : α) → β a` that acts by coercion.
 This definition is mainly needed to define a module instance on `F`.
@@ -52,13 +52,22 @@ theorem coeMulHom_injective : Function.Injective (coeMulHom F α β) := by
   rw [coe_coeMulHom]
   exact DFunLike.coe_injective
 
+variable (F) in
+/-- Evaluation as a multiplicative homomorphism. -/
+@[to_additive
+/-- Evaluation as an additive homomorphism. -/]
+def evalMulHom (x : α) : F →ₙ* β x := (Pi.evalMulHom _ x).comp (coeMulHom F α β)
+
+@[to_additive (attr := simp)]
+theorem evalMulHom_apply (x : α) (f : F) : evalMulHom F x f = f x := rfl
+
 end MulHom
 
 section MonoidHom
 
 variable [MulOne F] [∀ a, MulOneClass (β a)] [IsOneApply F] [IsMulApply F]
 
-variable (F α β) in
+variable (F) in
 /-- Coercion as a monoid homomorphism. -/
 @[to_additive
 /-- Coercion as an additive monoid homomorphism. -/]
@@ -68,18 +77,27 @@ def coeMonoidHom : F →* (a : α) → β a where
   map_mul' := coe_mul
 
 @[to_additive (attr := simp)]
-theorem coeMonoidHom_apply (f : F) : coeMonoidHom F α β f = f := rfl
+theorem coeMonoidHom_apply (f : F) : coeMonoidHom F f = f := rfl
 
 @[to_additive (attr := norm_cast)]
-theorem coe_coeMonoidHom : (coeMonoidHom F α β : F → (a : α) → β a) = DFunLike.coe := rfl
+theorem coe_coeMonoidHom : (coeMonoidHom F : F → (a : α) → β a) = DFunLike.coe := rfl
 
 @[to_additive (attr := norm_cast)]
-theorem coe_coeMonoidHom' : (coeMonoidHom F α β : F →ₙ* (a : α) → β a) = coeMulHom F α β := rfl
+theorem toMulHom_coeMonoidHom : (coeMonoidHom F : F →ₙ* (a : α) → β a) = coeMulHom F α β := rfl
 
 @[to_additive]
-theorem coeMonoidHom_injective : Function.Injective (coeMonoidHom F α β) := by
+theorem coeMonoidHom_injective : Function.Injective (coeMonoidHom F) := by
   rw [coe_coeMonoidHom]
   exact DFunLike.coe_injective
+
+variable (F) in
+/-- Evaluation as a monoid homomorphism. -/
+@[to_additive (attr := simps!)
+/-- Evaluation as an additive monoid homomorphism. -/]
+def evalMonoidHom (x : α) : F →* β x := (Pi.evalMonoidHom _ x).comp (coeMonoidHom F)
+
+@[to_additive (attr := simp)]
+theorem toMulHom_evalMonoidHom (x : α) : (evalMonoidHom F x : F →ₙ* β x) = evalMulHom F x := rfl
 
 end MonoidHom
 
@@ -87,7 +105,26 @@ end CoercionHom
 
 section GroupInstances
 
+/-- A `FunLike` type that satisfies `(f ^ n) x = f x ^ n` has unique roots
+if `β` has unique roots. -/
+@[to_additive /-- A `FunLike` type that satisfies `(n • f) x = n • f x` has unique div
+if `β` has unique div. -/]
+protected abbrev hasUniqueRoots [Monoid F] [∀ a, Monoid (β a)] [∀ a, HasUniqueRoots (β a)]
+    [IsPowApply ℕ F] :
+    HasUniqueRoots F where
+  pow_left_injective n hn a b h := by
+    refine DFunLike.ext _ _ fun x ↦ ?_
+    apply pow_left_injective hn
+    simp_rw [← pow_apply, h]
+
 variable [Mul F]
+
+/-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a commutative magma if `β` is a
+commutative magma. -/
+@[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is a commutative additive
+magma if `β` is a commutative additive magma. -/]
+protected abbrev commMagma [∀ a, CommMagma (β a)] [IsMulApply F] : CommMagma F :=
+  DFunLike.coe_injective.commMagma (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a semigroup if `β` is a semigroup. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is an additive semigroup
@@ -226,7 +263,7 @@ protected abbrev invOneClass [∀ a, InvOneClass (β a)] [IsOneApply F] [IsInvAp
 variable [Div F] [Pow F ℤ]
 
 /-- A `FunLike` type is a `DivInvMonoid` if `β` is a `DivInvMonoid`. -/
-@[to_additive subNegMonoid /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
+@[to_additive /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
 protected abbrev divInvMonoid [∀ a, DivInvMonoid (β a)] [IsOneApply F] [IsMulApply F]
     [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivInvMonoid F :=
@@ -276,15 +313,6 @@ protected abbrev commGroup [∀ a, CommGroup (β a)] [IsOneApply F] [IsMulApply 
   DFunLike.coe_injective.commGroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_inv
     coe_div coe_pow coe_pow
 
-/-- A `FunLike` type that satisfies `(f * g) x = f (g x)` and `1 x = x` is a monoid. -/
-protected abbrev compMonoid {F : Type*} [FunLike F α α] [One F] [Mul F] [NPow F]
-    [IsOneApplyEqSelf F] [IsMulApplyEqComp F] [IsNPowApplyEqIterate F] : Monoid F where
-  mul_assoc _ _ _ := by apply DFunLike.ext; simp
-  one_mul _ := by apply DFunLike.ext; simp
-  mul_one _ := by apply DFunLike.ext; simp
-  npow_zero _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]
-  npow_succ _ _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]
-
 end GroupInstances
 
 section TorsionFree
@@ -294,7 +322,7 @@ section TorsionFree
 torsion-free. -/]
 protected theorem isMulTorsionFree [∀ a, Monoid (β a)] [Monoid F] [IsOneApply F] [IsMulApply F]
     [∀ a, IsMulTorsionFree (β a)] : IsMulTorsionFree F :=
-  DFunLike.coe_injective.isMulTorsionFree (coeMonoidHom F α β)
+  DFunLike.coe_injective.isMulTorsionFree (coeMonoidHom F)
 
 end TorsionFree
 

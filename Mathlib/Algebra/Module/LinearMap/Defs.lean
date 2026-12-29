@@ -20,7 +20,6 @@ In this file we define
   `σ` is a `RingHom` from `R` to `R₂` and an `f : M →ₛₗ[σ] M₂` satisfies
   `f (c • x) = (σ c) • (f x)`. We recover plain linear maps by choosing `σ` to be `RingHom.id R`.
   This is denoted by `M →ₗ[R] M₂`. We also add the notation `M →ₗ⋆[R] M₂` for star-linear maps.
-
 * `IsLinearMap R f` : predicate saying that `f : M → M₂` is a linear map. (Note that this
   was not generalized to semilinear maps.)
 
@@ -52,7 +51,6 @@ linear map
 -/
 
 @[expose] public section
-
 
 assert_not_exists TrivialStar DomMulAct Pi.module WCovBy.image Field
 
@@ -97,13 +95,15 @@ notation:25 M " →ₛₗ[" σ:25 "] " M₂:0 => LinearMap σ M M₂
 /-- `M →ₗ[R] N` is the type of `R`-linear maps from `M` to `N`. -/
 notation:25 M " →ₗ[" R:25 "] " M₂:0 => LinearMap (RingHom.id R) M M₂
 
-/-- `SemilinearMapClass F σ M M₂` asserts `F` is a type of bundled `σ`-semilinear maps `M → M₂`.
+/--
+`SemilinearMapClass F σ M M₂` asserts `F` is a type of bundled `σ`-semilinear maps `M → M₂`.
 
 See also `LinearMapClass F R M M₂` for the case where `σ` is the identity map on `R`.
 
 A map `f` between an `R`-module and an `S`-module over a ring homomorphism `σ : R →+* S`
 is semilinear if it satisfies the two properties `f (x + y) = f x + f y` and
-`f (c • x) = (σ c) • f x`. -/
+`f (c • x) = (σ c) • f x`.
+-/
 class SemilinearMapClass (F : Type*) {R S : outParam Type*} [Semiring R] [Semiring S]
     (σ : outParam (R →+* S)) (M M₂ : outParam Type*) [AddCommMonoid M] [AddCommMonoid M₂]
     [Module R M] [Module S M₂] [FunLike F M M₂] : Prop
@@ -114,7 +114,8 @@ end
 -- `map_smulₛₗ` should be `@[simp]` but doesn't fire due to https://github.com/leanprover/lean4/pull/3701.
 -- attribute [simp] map_smulₛₗ
 
-/-- `LinearMapClass F R M M₂` asserts `F` is a type of bundled `R`-linear maps `M → M₂`.
+/--
+`LinearMapClass F R M M₂` asserts `F` is a type of bundled `R`-linear maps `M → M₂`.
 
 This is an abbreviation for `SemilinearMapClass F (RingHom.id R) M M₂`.
 -/
@@ -157,7 +158,7 @@ theorem map_smul_inv {σ' : S →+* R} [RingHomInvPair σ σ'] (c : S) (x : M) :
 
 /-- Reinterpret an element of a type of semilinear maps as a semilinear map. -/
 @[coe]
-def _root_.LinearMap.ofClass : M →ₛₗ[σ] M₃ where
+protected def _root_.LinearMap.ofClass : M →ₛₗ[σ] M₃ where
   toFun := f
   map_add' := map_add f
   map_smul' := map_smulₛₗ f
@@ -200,7 +201,7 @@ instance semilinearMapClass : SemilinearMapClass (M →ₛₗ[σ] M₃) σ M M�
 
 @[simp, norm_cast]
 lemma coe_ofClass {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃] {f : F} :
-    ⇑(ofClass f) = f :=
+    ⇑(LinearMap.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := coe_ofClass
@@ -247,7 +248,7 @@ theorem coe_addHom_mk {σ : R →+* S} (f : AddHom M M₃) (h) :
 @[deprecated (since := "2026-09-07")] alias coe_semilinearMap := coe_ofClass
 
 theorem ofClass_injective {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃]
-    {f g : F} (h : ofClass f = ofClass g) : f = g := by
+    {f g : F} (h : LinearMap.ofClass f = LinearMap.ofClass g) : f = g := by
   apply DFunLike.ext
   intro m
   congrm $h m
@@ -408,11 +409,13 @@ section RestrictScalars
 variable (R)
 variable [Module S M] [Module S M₂] [CompatibleSMul M M₂ R S]
 
-/-- If `M` and `M₂` are both `R`-modules and `S`-modules and `R`-module structures
+/--
+If `M` and `M₂` are both `R`-modules and `S`-modules and `R`-module structures
 are defined by an action of `R` on `S` (formally, we have two scalar towers), then any `S`-linear
 map from `M` to `M₂` is `R`-linear.
 
-See also `LinearMap.map_smul_of_tower`. -/
+See also `LinearMap.map_smul_of_tower`.
+-/
 @[coe] def restrictScalars (fₗ : M →ₗ[S] M₂) : M →ₗ[R] M₂ where
   toFun := fₗ
   map_add' := fₗ.map_add
@@ -477,9 +480,9 @@ variable {σ₁₂ : R₁ →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R
 def comp [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] (f : M₂ →ₛₗ[σ₂₃] M₃) (g : M₁ →ₛₗ[σ₁₂] M₂) :
     M₁ →ₛₗ[σ₁₃] M₃ where
   toFun x := f (g x)
-  map_add' := by simp only [map_add, forall_const]
+  map_add' := by simp
   -- Note that https://github.com/leanprover-community/mathlib4/pull/8386 changed `map_smulₛₗ` to `map_smulₛₗ _`
-  map_smul' r x := by simp only [map_smulₛₗ _, RingHomCompTriple.comp_apply]
+  map_smul' r x := by simp [map_smulₛₗ _]
 
 variable [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
 variable (f : M₂ →ₛₗ[σ₂₃] M₃) (g : M₁ →ₛₗ[σ₁₂] M₂)
@@ -657,7 +660,7 @@ theorem isLinearMap_smul {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Modul
     IsLinearMap R fun z : M ↦ c • z := by
   refine IsLinearMap.mk (smul_add c) ?_
   intro _ _
-  simp only [smul_smul, mul_comm]
+  simp [smul_smul, mul_comm]
 
 theorem isLinearMap_smul' {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] (a : M) :
     IsLinearMap R fun c : R ↦ c • a :=
@@ -735,7 +738,7 @@ variable [DistribSMul T M₂] [SMulCommClass R₂ T M₂]
 instance : SMul S (M →ₛₗ[σ₁₂] M₂) :=
   ⟨fun a f ↦
     { toFun := a • (f : M → M₂)
-      map_add' := fun x y ↦ by simp only [Pi.smul_apply, f.map_add, smul_add]
+      map_add' := fun x y ↦ by simp [f.map_add]
       map_smul' := fun c x ↦ by simp [Pi.smul_apply, smul_comm] }⟩
 
 @[simp]
@@ -869,7 +872,7 @@ theorem comp_neg (f : M →ₛₗ[σ₁₂] N₂) (g : N₂ →ₛₗ[σ₂₃] 
 instance : Sub (M →ₛₗ[σ₁₂] N₂) :=
   ⟨fun f g ↦
     { toFun := f - g
-      map_add' := fun x y ↦ by simp only [Pi.sub_apply, map_add, add_sub_add_comm]
+      map_add' := fun x y ↦ by simp [add_sub_add_comm]
       map_smul' := fun r x ↦ by simp [Pi.sub_apply, smul_sub] }⟩
 
 @[simp]
@@ -904,9 +907,11 @@ def toAddMonoidHom' : (M →ₛₗ[σ₁₂] M₂) →+ M →+ M₂ where
   map_add' := by intros; ext; rfl
 
 /-- If `M` is the zero module, then the identity map of `M` is the zero map. -/
-@[simp]
-theorem identityMapOfZeroModuleIsZero [Subsingleton M] : id (R := R₁) (M := M) = 0 :=
+theorem id_eq_zero_of_subsingleton [Subsingleton M] : id (R := R₁) (M := M) = 0 :=
   Subsingleton.eq_zero id
+
+@[deprecated (since := "2026-11-27")] alias identityMapOfZeroModuleIsZero :=
+  id_eq_zero_of_subsingleton
 
 end Arithmetic
 
@@ -1009,11 +1014,13 @@ variable {R A : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
 section left
 variable (R) [SMulCommClass R A A]
 
-/-- The multiplication on the left in an algebra is a linear map.
+/--
+The multiplication on the left in an algebra is a linear map.
 
 Note that this only assumes `SMulCommClass R A A`, so that it also works for `R := Aᵐᵒᵖ`.
 
-When `A` is unital and associative, this is the same as `DistribSMul.toLinearMap R A a` -/
+When `A` is unital and associative, this is the same as `DistribSMul.toLinearMap R A a`
+-/
 def mulLeft (a : A) : A →ₗ[R] A where
   __ := AddMonoidHom.mulLeft a
   map_smul' _ := mul_smul_comm _ _
@@ -1033,12 +1040,14 @@ end left
 section right
 variable (R) [IsScalarTower R A A]
 
-/-- The multiplication on the right in an algebra is a linear map.
+/--
+The multiplication on the right in an algebra is a linear map.
 
 Note that this only assumes `IsScalarTower R A A`, so that it also works for `R := A`.
 
 When `A` is unital and associative, this is the same as
-`DistribSMul.toLinearMap R A (MulOpposite.op b)`. -/
+`DistribSMul.toLinearMap R A (MulOpposite.op b)`.
+-/
 def mulRight (b : A) : A →ₗ[R] A where
   __ := AddMonoidHom.mulRight b
   map_smul' _ _ := smul_mul_assoc _ _ _

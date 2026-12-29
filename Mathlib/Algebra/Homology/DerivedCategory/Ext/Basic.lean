@@ -198,7 +198,6 @@ lemma mk₀_comp_mk₀_assoc (f : X ⟶ Y) (g : Y ⟶ Z) {n : ℕ} (α : Ext Z T
   rw [← mk₀_comp_mk₀, comp_assoc]
   lia
 
-
 variable (X Y) in
 lemma mk₀_bijective : Function.Bijective (mk₀ (X := X) (Y := Y)) := by
   let := HasDerivedCategory.standard C
@@ -239,7 +238,7 @@ noncomputable instance : AddCommGroup (Ext X Y n) :=
   letI := HasDerivedCategory.standard C
   homEquiv.addCommGroup
 
-/-- The map from `Ext X Y n` to a `ShiftedHom` type in the *constructed* derived
+/-- The map from `Ext X Y n` to a `ShiftedHom` type in the _constructed_ derived
 category given by `HasDerivedCategory.standard`: this definition is introduced
 only in order to prove properties of the abelian group structure on `Ext`-groups.
 Do not use this definition: use the more general `hom` instead. -/
@@ -483,7 +482,7 @@ noncomputable def Ext.biproductAddEquiv {J : Type*} [Fintype J] {X : J → C} {c
     intro _ _ hij
     rw [c.ι_π, dite_eq_right hij.symm, mk₀_zero, zero_comp]
   map_add' _ _ := by
-    simp only [comp_add, Pi.add_def]
+    simp [Pi.add_def]
 
 /-- `Ext` commutes with biproducts in its second variable. -/
 noncomputable def Ext.addEquivBiproduct (X : C) {J : Type*} [Fintype J] {Y : J → C} {c : Bicone Y}
@@ -500,7 +499,7 @@ noncomputable def Ext.addEquivBiproduct (X : C) {J : Type*} [Fintype J] {Y : J �
     intro _ _ hij
     rw [c.ι_π, dite_eq_right hij, mk₀_zero, comp_zero]
   map_add' _ _ := by
-    simp only [add_comp, Pi.add_def]
+    simp [Pi.add_def]
 
 end biproduct
 
@@ -511,7 +510,7 @@ noncomputable def Ext.biprodAddEquiv {X₁ X₂ Y : C} {n : ℕ} :
   toFun e := ⟨(mk₀ biprod.inl).comp e (zero_add n), (mk₀ biprod.inr).comp e (zero_add n)⟩
   invFun e := (mk₀ biprod.fst).comp e.1 (zero_add n) + (mk₀ biprod.snd).comp e.2 (zero_add n)
   left_inv _ := by
-    simp only [mk₀_comp_mk₀_assoc, ← add_comp, ← mk₀_add, biprod.total, mk₀_id_comp]
+    simp [← add_comp, ← mk₀_add]
   right_inv _ := by simp
   map_add' := by simp
 

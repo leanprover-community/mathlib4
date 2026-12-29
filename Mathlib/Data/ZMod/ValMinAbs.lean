@@ -9,9 +9,6 @@ public import Mathlib.Data.ZMod.Basic
 
 import Mathlib.Tactic.Linarith
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute value in `ZMod n`
 -/
@@ -103,11 +100,10 @@ set_option backward.isDefEq.respectTransparency false in
 theorem eq_neg_of_valMinAbs_eq_neg_valMinAbs (h : a.valMinAbs = -b.valMinAbs) : a = -b := by
   rcases eq_zero_or_neZero n with rfl | hn <;> simp_all [valMinAbs_spec]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma valMinAbs_zero : ∀ n, (0 : ZMod n).valMinAbs = 0
-  | 0 => by simp only [valMinAbs_def_zero]
-  | n + 1 => by simp only [valMinAbs_def_pos, ite_true, Int.ofNat_zero, zero_le, val_zero]
+  | 0 => by simp
+  | n + 1 => by simp [valMinAbs_def_pos]
 
 @[simp]
 lemma valMinAbs_eq_zero (x : ZMod n) : x.valMinAbs = 0 ↔ x = 0 :=

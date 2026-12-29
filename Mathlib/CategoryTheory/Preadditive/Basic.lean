@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Jakob von Raumer
+Authors: Julia Himmel, Jakob von Raumer
 -/
 module
 
@@ -38,7 +38,7 @@ is simplified to `f ≫ g`.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 
 ## Tags
 
@@ -46,7 +46,6 @@ additive, preadditive, Hom group, Ab-category, Ab-enriched
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -208,9 +207,9 @@ instance {X : C} : Ring (End X) :=
     neg_add_cancel := neg_add_cancel }
 
 instance moduleEndRight {X Y : C} : Module (End Y) (X ⟶ Y) where
-  smul_add _ _ _ := add_comp _ _ _ _ _ _
+  smul_add _ _ _ := add_comp ..
   smul_zero _ := zero_comp
-  add_smul _ _ _ := comp_add _ _ _ _ _ _
+  add_smul _ _ _ := comp_add ..
   zero_smul _ := comp_zero
 
 to_dual_name_hint Mono Epi, ι π, Lift Desc

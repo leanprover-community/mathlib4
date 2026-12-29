@@ -18,11 +18,12 @@ We first define `presheafHom F G` when `F` and `G` are
 presheaves `Cᵒᵖ ⥤ A` and show that it is a sheaf when `G` is a sheaf.
 
 TODO:
-- turn both `presheafHom` and `sheafHom` into bifunctors
-- for a sheaf of types `F`, the `sheafHom` functor from `F` is right-adjoint to
+
+* turn both `presheafHom` and `sheafHom` into bifunctors
+* for a sheaf of types `F`, the `sheafHom` functor from `F` is right-adjoint to
   the product functor with `F`, i.e. for all `X` and `Y`, there is a
   natural bijection `(X ⨯ F ⟶ Y) ≃ (X ⟶ sheafHom F Y)`.
-- use these results in order to show that the category of sheaves of types is Cartesian closed
+* use these results in order to show that the category of sheaves of types is Cartesian closed
 -/
 
 @[expose] public section
@@ -166,7 +167,6 @@ end PresheafHom.IsSheafFor
 
 variable (F G S)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 include hG in
 open PresheafHom.IsSheafFor in
@@ -213,7 +213,6 @@ lemma Presheaf.IsSheaf.hom (hG : Presheaf.IsSheaf J G) :
   intro X S hS
   exact presheafHom_isSheafFor F G S
     (fun _ _ => ((Presheaf.isSheaf_iff_isLimit J G).1 hG _ (J.pullback_stable _ hS)).some)
-
 
 /-- The underlying presheaf of `sheafHom F G`. It is isomorphic to `presheafHom F.1 G.1`
 (see `sheafHom'Iso`), but has better definitional properties. -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.FilterBasis
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform properties of neighborhood bases in topological algebra
 
@@ -21,7 +18,6 @@ The only result so far is a characterization of Cauchy filters in topological gr
 -/
 
 @[expose] public section
-
 
 open uniformity Filter
 

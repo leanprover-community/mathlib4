@@ -7,15 +7,11 @@ module
 
 public import Mathlib.Data.QPF.Multivariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dependent product and sum of QPFs are QPFs
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -46,7 +42,6 @@ namespace Sigma
 
 instance [∀ α, MvFunctor <| F α] : MvFunctor (Sigma F) where
   map := fun f ⟨a, x⟩ => ⟨a, f <$$> x⟩
-
 
 variable [∀ α, MvQPF <| F α]
 

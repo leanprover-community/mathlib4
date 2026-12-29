@@ -5,13 +5,11 @@ Authors: Patrick Massot
 -/
 module
 
+public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.Topology.Algebra.Ring.Basic
 
 import Mathlib.Topology.Algebra.Group.Quotient
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ideals and quotients of topological rings
@@ -41,10 +39,15 @@ protected def Ideal.closure (I : Ideal R) : Ideal R :=
 theorem Ideal.coe_closure (I : Ideal R) : (I.closure : Set R) = closure I :=
   rfl
 
+theorem Ideal.dense_iff_closure_eq_top {I : Ideal R} :
+    Dense (I : Set R) ↔ I.closure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 /--
 This is not `@[simp]` since otherwise it causes timeouts downstream as `simp` tries and fails to
 generate an `IsClosed` instance.
-https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/!4.234852.20heartbeats.20of.20the.20linter
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/!4.234852.20heartbeats.20of.20the.20linter`
 -/
 theorem Ideal.closure_eq_of_isClosed (I : Ideal R) (hI : IsClosed (I : Set R)) : I.closure = I :=
   SetLike.ext' hI.closure_eq

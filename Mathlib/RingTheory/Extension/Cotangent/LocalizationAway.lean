@@ -26,9 +26,9 @@ and the splitting from the Jacobi Zariski sequence.
 
 ## Main results
 
-- `Algebra.Generators.liftBaseChange_injective`:
+* `Algebra.Generators.liftBaseChange_injective`:
   `T ⊗[S] (I/I²) → J/J²` is injective if `T` is the localization of `S` away from an element.
-- `Algebra.Generators.cotangentCompLocalizationAwayEquiv`: `J/J² ≃ₗ[T] T ⊗[S] (I/I²) × K/K²`.
+* `Algebra.Generators.cotangentCompLocalizationAwayEquiv`: `J/J² ≃ₗ[T] T ⊗[S] (I/I²) × K/K²`.
 -/
 
 @[expose] public section
@@ -48,12 +48,13 @@ lemma comp_localizationAway_ker (P : Generators R S ι) (f : P.Ring)
         Ideal.span {rename Sum.inr f * X (Sum.inl ()) - 1} := by
   have : (localizationAway T g).ker = Ideal.map ((localizationAway T g).ofComp P).toAlgHom
       (Ideal.span {MvPolynomial.rename Sum.inr f * MvPolynomial.X (Sum.inl ()) - 1}) := by
-    rw [Ideal.map_span, Set.image_singleton, map_sub, map_mul, map_one, ker_localizationAway,
-      Hom.toAlgHom_X, toAlgHom_ofComp_rename, h, ofComp_val, Sum.elim_inl]
-  rw [ker_comp_eq_sup, Algebra.Generators.map_toComp_ker, this,
-    Ideal.comap_map_of_surjective _ (toAlgHom_ofComp_surjective _ P), ← RingHom.ker_eq_comap_bot,
-    ← sup_assoc]
-  simp
+    rw [Ideal.map_span, Set.image_singleton, map_sub, map_mul, map_one,
+      ker_localizationAway, AlgHom.coe_toRingHom, Hom.toAlgHom_X, toAlgHom_ofComp_rename, h,
+      ofComp_val, Sum.elim_inl]
+  rw [ker_comp_eq_sup, Algebra.Generators.map_toComp_ker, this, ← AlgHom.coe_toRingHom,
+    Ideal.comap_map_of_surjective, ← RingHom.ker_eq_comap_bot, ← sup_assoc]
+  · simp
+  · exact toAlgHom_ofComp_surjective _ P
 
 variable (T) in
 /-- If `R[X] → S` generates `S`, `T` is the localization of `S` away from `g` and
@@ -72,8 +73,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma compLocalizationAwayAlgHom_toAlgHom_toComp (x : P.Ring) :
     compLocalizationAwayAlgHom T g P (((localizationAway T g).toComp P).toAlgHom x) =
       algebraMap P.Ring _ x := by
-  simp only [toComp_toAlgHom, compLocalizationAwayAlgHom, comp,
-    localizationAway, AlgHom.toRingHom_eq_coe, aeval_rename,
+  simp only [toComp_toAlgHom, compLocalizationAwayAlgHom, comp, localizationAway, aeval_rename,
     Sum.elim_comp_inr, ← IsScalarTower.toAlgHom_apply (R := R), ← comp_aeval_apply,
     aeval_X_left_apply]
 
@@ -93,7 +93,7 @@ lemma compLocalizationAwayAlgHom_relation_eq_zero :
 
 lemma sq_ker_comp_le_ker_compLocalizationAwayAlgHom :
     ((localizationAway T g).comp P).ker ^ 2 ≤
-      RingHom.ker (compLocalizationAwayAlgHom T g P) := by
+      (compLocalizationAwayAlgHom T g P).ker := by
   have hsple {x} (hx : x ∈ Ideal.span {(rename Sum.inr) (P.σ g) * X (Sum.inl ()) - 1}) :
         (compLocalizationAwayAlgHom T g P) x = 0 := by
     obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton.mp hx
@@ -104,7 +104,7 @@ lemma sq_ker_comp_le_ker_compLocalizationAwayAlgHom :
   · apply sup_le
     · rw [← Ideal.map_mul, Ideal.map_le_iff_le_comap, ← sq]
       intro x hx
-      simp only [Ideal.mem_comap, RingHom.mem_ker,
+      simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, RingHom.mem_ker,
         compLocalizationAwayAlgHom_toAlgHom_toComp (T := T) g P x]
       rw [IsScalarTower.algebraMap_apply P.Ring (P.Ring ⧸ P.ker ^ 2) (Localization.Away _),
         Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]

@@ -28,15 +28,16 @@ say that a function is Pettis integrable if its Dunford integral belongs to the 
 `B` in `B**`. In this case, we define the Pettis integral as the Dunford integral inside `B`.
 
 This integral is very general, but not really usable to do analysis. This file illustrates this,
-by giving an example of a function with nice properties but which is *not* Pettis-integrable.
+by giving an example of a function with nice properties but which is _not_ Pettis-integrable.
 This function:
-- is defined from `[0, 1]` to a complete Banach space;
-- is weakly measurable;
-- has norm everywhere bounded by `1` (in particular, its norm is integrable);
-- and yet it is not Pettis-integrable with respect to Lebesgue measure.
 
-This construction is due to [Ralph S. Phillips, *Integration in a convex linear
-topological space*][phillips1940], in Example 10.8. It requires the continuum hypothesis. The
+* is defined from `[0, 1]` to a complete Banach space;
+* is weakly measurable;
+* has norm everywhere bounded by `1` (in particular, its norm is integrable);
+* and yet it is not Pettis-integrable with respect to Lebesgue measure.
+
+This construction is due to {cite "phillips1940"}[Ralph S. Phillips, _Integration in a convex linear
+topological space_], in Example 10.8. It requires the continuum hypothesis. The
 example is the following.
 
 Under the continuum hypothesis, one can find a subset of `ℝ²` which,
@@ -164,8 +165,7 @@ We define bounded finitely additive signed measures on the space of all subsets 
 and show that such an object can be split into a discrete part and a continuous part.
 -/
 
-
-/-- A bounded signed finitely additive measure defined on *all* subsets of a type. -/
+/-- A bounded signed finitely additive measure defined on _all_ subsets of a type. -/
 structure BoundedAdditiveMeasure (α : Type u) where
   toFun : Set α → ℝ
   additive' : ∀ s t, Disjoint s t → toFun (s ∪ t) = toFun s + toFun t
@@ -199,14 +199,14 @@ theorem le_bound (f : BoundedAdditiveMeasure α) (s : Set α) : f s ≤ f.C :=
 
 @[simp]
 theorem empty (f : BoundedAdditiveMeasure α) : f ∅ = 0 := by
-  have : (∅ : Set α) = ∅ ∪ ∅ := by simp only [empty_union]
+  have : (∅ : Set α) = ∅ ∪ ∅ := by simp
   apply_fun f at this
   rwa [f.additive _ _ (empty_disjoint _), right_eq_add] at this
 
 instance : Neg (BoundedAdditiveMeasure α) :=
   ⟨fun f =>
     { toFun := fun s => -f s
-      additive' := fun s t hst => by simp only [f.additive s t hst, add_comm, neg_add_rev]
+      additive' := fun s t hst => by simp [f.additive s t hst, add_comm]
       exists_bound := ⟨f.C, fun s => by simp [f.abs_le_bound]⟩ }⟩
 
 @[simp]
@@ -350,7 +350,7 @@ theorem eq_add_parts (f : BoundedAdditiveMeasure α) (s : Set α) :
     f s = f.discretePart s + f.continuousPart s := by
   simp only [discretePart, continuousPart, restrict_apply]
   rw [← f.additive, ← union_inter_distrib_right]
-  · simp only [union_univ, union_sdiff_self, univ_inter]
+  · simp
   · have : Disjoint f.discreteSupport (univ \ f.discreteSupport) := disjoint_sdiff_self_right
     exact this.mono inter_subset_left inter_subset_left
 
@@ -381,7 +381,6 @@ section
 /-!
 ### Relationship between continuous functionals and finitely additive measures.
 -/
-
 
 theorem norm_indicator_le_one (s : Set α) (x : α) : ‖(indicator s (1 : α → ℝ)) x‖ ≤ 1 := by
   simp only [Set.indicator, Pi.one_apply]; split_ifs <;> norm_num
@@ -489,7 +488,6 @@ talking of everywhere defined functions). And `f x` will be the characteristic f
 which is large (it has countable complement), as in the Sierpinski pathological family.
 -/
 
-
 /-- A family of bounded functions `f_x` from `ℝ` (seen with the discrete topology) to `ℝ` (in fact
 taking values in `{0, 1}`), indexed by a real parameter `x`, corresponding to the characteristic
 functions of the different fibers of the Sierpinski pathological family -/
@@ -502,7 +500,7 @@ theorem apply_f_eq_continuousPart (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy �
     φ (f Hcont x) = φ.toBoundedAdditiveMeasure.continuousPart univ := by
   set ψ := φ.toBoundedAdditiveMeasure
   have : φ (f Hcont x) = ψ (spf Hcont x) := rfl
-  have U : univ = spf Hcont x ∪ univ \ spf Hcont x := by simp only [union_univ, union_sdiff_self]
+  have U : univ = spf Hcont x ∪ univ \ spf Hcont x := by simp
   rw [this, eq_add_parts, discretePart_apply, hx, ψ.empty, zero_add, U,
     ψ.continuousPart.additive _ _ disjoint_sdiff_self_right,
     ψ.continuousPart_apply_eq_zero_of_countable _ (countable_compl_spf Hcont x), add_zero]
@@ -532,7 +530,7 @@ theorem comp_ae_eq_const (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ 
   apply ae_restrict_of_ae
   refine measure_mono_null ?_ ((countable_ne Hcont φ).measure_zero _)
   intro x
-  simp only [imp_self, mem_ofPred_eq, mem_compl_iff]
+  simp
 
 theorem integrable_comp (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ ℝ) →L[ℝ] ℝ) :
     IntegrableOn (fun x => φ (f Hcont x)) (Icc 0 1) := by
@@ -550,7 +548,6 @@ The next few statements show that the function `f Hcont : ℝ → (DiscreteCopy 
 values in a complete space, is scalarly measurable, is everywhere bounded by `1`, and still has
 no Pettis integral.
 -/
-
 
 example : CompleteSpace (DiscreteCopy ℝ →ᵇ ℝ) := by infer_instance
 
