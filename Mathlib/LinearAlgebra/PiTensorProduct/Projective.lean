@@ -144,7 +144,7 @@ This is `homTensorHomEquiv` from `LinearAlgebra/Contraction` for an arbitrary fa
 noncomputable def piTensorHomEquiv :
     (⨂[R] i, P i →ₗ[R] M i) ≃ₗ[R] (⨂[R] i, P i) →ₗ[R] ⨂[R] i, M i :=
   /- Implementation Detail: This definition is exposed and constructed using `ofBijective` to make
-  `homTensorHomEquiv_toLinearMap` and `homTensorHomEquiv_apply` true by definition. This design is
+  `piTensorHomEquiv_toLinearMap` and `piTensorHomEquiv_apply` true by definition. This design is
   also used in `homTensorHomEquiv`. -/
   .ofBijective piTensorHomMap <| by
     have := Fintype.ofFinite ι
