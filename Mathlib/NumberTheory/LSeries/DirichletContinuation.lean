@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.ZMod
 
+import Mathlib.Analysis.Analytic.Uniqueness
+
 /-!
 # Analytic continuation of Dirichlet L-functions
 
@@ -20,7 +22,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
 ## Main definitions
 
 * `LFunction χ s`: the L-function, defined as a linear combination of Hurwitz zeta functions.
-* `completedLFunction χ s`: the completed L-function, which for *almost* all `s` is equal to
+* `completedLFunction χ s`: the completed L-function, which for _almost_ all `s` is equal to
   `LFunction χ s * gammaFactor χ s` where `gammaFactor χ s` is the archimedean Gamma-factor.
 * `rootNumber`: the global root number of the L-series of `χ` (for `χ` primitive; junk otherwise).
 
@@ -34,9 +36,9 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
   character modulo 1.
 * `differentiable_completedLFunction`: if `χ` is nontrivial then `completedLFunction χ s` is
   differentiable everywhere.
-* `IsPrimitive.completedLFunction_one_sub`: the **functional equation** for Dirichlet L-functions,
+* `IsPrimitive.completedLFunction_one_sub`: the *functional equation* for Dirichlet L-functions,
   showing that if `χ` is primitive modulo `N`, then
-  `completedLFunction χ s = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
+  `completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
 -/
 
 @[expose] public section
@@ -109,7 +111,7 @@ lemma Even.LFunction_neg_two_mul_nat_add_one {χ : DirichletCharacter ℂ N} (h�
 lemma Even.LFunction_neg_two_mul_nat {χ : DirichletCharacter ℂ N} (hχ : Even χ) (n : ℕ) [NeZero n] :
     LFunction χ (-(2 * n)) = 0 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
-  exact_mod_cast hχ.LFunction_neg_two_mul_nat_add_one m
+  exact mod_cast hχ.LFunction_neg_two_mul_nat_add_one m
 
 /-- The L-function of an odd Dirichlet character vanishes at negative odd integers. -/
 @[simp] lemma Odd.LFunction_neg_two_mul_nat_sub_one
@@ -287,7 +289,7 @@ lemma rootNumber_modOne (χ : DirichletCharacter ℂ 1) : rootNumber χ = 1 := b
 
 namespace IsPrimitive
 
-/-- **Functional equation** for primitive Dirichlet L-functions. -/
+/-- *Functional equation* for primitive Dirichlet L-functions. -/
 theorem completedLFunction_one_sub {χ : DirichletCharacter ℂ N} (hχ : IsPrimitive χ) (s : ℂ) :
     completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s := by
   classical

@@ -34,7 +34,6 @@ space structure on `X ⊕ Y`. The corresponding metric quotient is `OptimalGHCou
 
 @[expose] public section
 
-
 noncomputable section
 
 universe u v w
@@ -48,7 +47,6 @@ attribute [local instance] metricSpaceSum
 
 namespace GromovHausdorff
 
-
 section GromovHausdorffRealized
 
 /-! This section shows that the Gromov-Hausdorff distance
@@ -59,7 +57,6 @@ theorem. The existence of a minimizer follows. -/
 section Definitions
 
 variable (X : Type u) (Y : Type v) [MetricSpace X] [MetricSpace Y]
-
 
 set_option backward.privateInPublic true in
 private abbrev ProdSpaceFun : Type _ :=
@@ -91,7 +88,8 @@ def candidates : Set (ProdSpaceFun X Y) :=
       ∀ x y, f (x, y) ≤ maxVar X Y }
 
 set_option backward.privateInPublic true in
-/-- Version of the set of candidates in bounded_continuous_functions, to apply Arzela-Ascoli. -/
+/-- Version of the set of candidates in {name}`BoundedContinuousFunction`, to apply
+Arzela-Ascoli. -/
 private def candidatesB : Set (Cb X Y) :=
   { f : Cb X Y | (f : _ → ℝ) ∈ candidates X Y }
 
@@ -514,7 +512,7 @@ theorem hausdorffDist_optimal_le_HD {f} (h : f ∈ candidatesB X Y) :
     hausdorffDist (range (optimalGHInjl X Y)) (range (optimalGHInjr X Y)) ≤ HD f := by
   refine le_trans (le_of_forall_gt_imp_ge_of_dense fun r hr => ?_) (HD_optimalGHDist_le X Y f h)
   have A : ∀ x ∈ range (optimalGHInjl X Y), ∃ y ∈ range (optimalGHInjr X Y), dist x y ≤ r := by
-    rintro _ ⟨z, rfl⟩
+    rintro - ⟨z, rfl⟩
     have I1 : (⨆ x, ⨅ y, optimalGHDist X Y (inl x, inr y)) < r :=
       lt_of_le_of_lt (le_max_left _ _) hr
     have I2 :
@@ -527,7 +525,7 @@ theorem hausdorffDist_optimal_le_HD {f} (h : f ∈ candidatesB X Y) :
   · inhabit X
     rcases A _ (mem_range_self default) with ⟨y, -, hy⟩
     exact le_trans dist_nonneg hy
-  · rintro _ ⟨z, rfl⟩
+  · rintro - ⟨z, rfl⟩
     have I1 : (⨆ y, ⨅ x, optimalGHDist X Y (inl x, inr y)) < r :=
       lt_of_le_of_lt (le_max_right _ _) hr
     have I2 :

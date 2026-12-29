@@ -59,6 +59,7 @@ section Ranges
 /--
 From `l : List ℕ`, construct `l.ranges : List (List ℕ)` such that `l.ranges.map List.length = l`
 and `l.ranges.join = range l.sum`
+
 * Example: `[1,2,3].ranges = [[0],[1,2],[3,4,5]]` -/
 def ranges : List ℕ → List (List ℕ)
   | [] => nil
@@ -73,7 +74,7 @@ theorem ranges_disjoint (l : List ℕ) :
     simp only [ranges, pairwise_cons]
     constructor
     · intro s hs
-      obtain ⟨s', _, rfl⟩ := mem_map.mp hs
+      obtain ⟨s', -, rfl⟩ := mem_map.mp hs
       intro u hu
       rw [mem_map]
       rw [mem_range] at hu
@@ -88,13 +89,13 @@ theorem ranges_disjoint (l : List ℕ) :
 theorem ranges_length (l : List ℕ) :
     l.ranges.map length = l := by
   induction l with
-  | nil => simp only [ranges, map_nil]
+  | nil => simp [ranges]
   | cons a l hl => -- (a :: l)
     simp only [ranges, map_cons, length_range, map_map, cons.injEq, true_and]
     conv_rhs => rw [← hl]
     apply map_congr_left
     intro s _
-    simp only [Function.comp_apply, length_map]
+    simp
 
 end Ranges
 

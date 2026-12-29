@@ -41,11 +41,11 @@ def IExpr.mkMem (iExpr : IExpr) (set : Expr) : MetaM Expr :=
 
 /-- Given
 
-· `source : iVar.type.setType`,
-· `outputType : IType`,
-· `cover : Cover iVar.type.setType iVar.type.elemType`,
-· `coarsen : Coarsen outputType.setType outputType.elemType`, and
-· `inclusion : iVar.type.setType → outputType.setType`,
+* `source : iVar.type.setType`,
+* `outputType : IType`,
+* `cover : Cover iVar.type.setType iVar.type.elemType`,
+* `coarsen : Coarsen outputType.setType outputType.elemType`, and
+* `inclusion : iVar.type.setType → outputType.setType`,
 
 create the expression `cover.coverMap source inclusion : outputType.setType`. -/
 def IVar.mkCoverMap (iVar : IVar) (outputType : IType)
@@ -57,12 +57,12 @@ def IVar.mkCoverMap (iVar : IVar) (outputType : IType)
 
 /-- Given
 
-· a source inclusion body for `iVar`,
-· `output : IExpr`,
-· `cover : Cover iVar.type.setType iVar.type.elemType`,
-· `coarsen : Coarsen output.iType.setType output.iType.elemType`,
-· `inclusion : iVar.type.setType → output.iType.setType`, and
-· `proof : ∀ s, iVar.expr ∈ s → output.expr ∈ inclusion s`,
+* a source inclusion body for `iVar`,
+* `output : IExpr`,
+* `cover : Cover iVar.type.setType iVar.type.elemType`,
+* `coarsen : Coarsen output.iType.setType output.iType.elemType`,
+* `inclusion : iVar.type.setType → output.iType.setType`, and
+* `proof : ∀ s, iVar.expr ∈ s → output.expr ∈ inclusion s`,
 
 create a proof of `output.expr ∈ cover.coverMap source.inclusionBody inclusion`. -/
 def IVar.mkCoverMapProof (iVar : IVar) (output : IExpr)

@@ -16,7 +16,7 @@ import Mathlib.MeasureTheory.Function.Holder
 Let `Ω` be endowed with a measurable space structure `mΩ`, and let `m : MeasurableSpace Ω` such that
 `m ≤ mΩ`. Let `μ` be a measure over `Ω`. Let `B : F →L[ℝ] E →L[ℝ] G` a continuous bilinear map,
 `f : Ω → F` and `g : Ω → E` such that `fun ω ↦ B (f ω) (g ω)` is integrable, `g` is integrable
-and `f` is `AEStronglyMeasurable` with respect to `m`. The **pull-out** property of the conditional
+and `f` is `AEStronglyMeasurable` with respect to `m`. The *pull-out* property of the conditional
 expectation states that almost surely, `μ[B f g|m] = B f μ[g|m]`.
 
 We specialize this statement to the cases where `B` is scalar multiplication and multiplication.
@@ -36,7 +36,6 @@ conditional expectation, pull-out, bilinear map
 -/
 
 public section
-
 
 open MeasureTheory.Lp Filter ContinuousLinearMap
 
@@ -67,7 +66,7 @@ theorem condExp_stronglyMeasurable_simpleFunc_bilin [CompleteSpace E]
     refine (condExp_indicator ((B c).integrable_comp hg) hs).trans ?_
     filter_upwards [(B c).comp_condExp_comm hg (m := m)] with ω hω
     simp only [Function.comp_apply] at hω
-    simp only [Set.indicator, hω, Function.comp_def]
+    simp [Set.indicator, hω, Function.comp_def]
   · calc
       μ[fun ω ↦ B (g₁ ω + g₂ ω) (g ω) | m] =ᵐ[μ]
           μ[fun ω ↦ B (g₁ ω) (g ω) | m] + μ[fun ω ↦ B (g₂ ω) (g ω) | m] := by
@@ -173,8 +172,9 @@ theorem condExp_bilin_of_stronglyMeasurable_left [CompleteSpace E] {f : Ω → F
     rw [hω1, hω2]
   suffices (μ.restrict (sets n))[fun ω ↦ B ((sets n).indicator f ω) (g ω) | m]
       =ᵐ[μ.restrict (sets n)] fun ω ↦ B ((sets n).indicator f ω) ((μ.restrict (sets n))[g | m] ω) by
-    refine EventuallyEq.trans (condExp_congr_ae ?_) (this.trans ?_) <;>
-    · filter_upwards [indicator_ae_eq_restrict (f := f) (hm _ (h_meas n)).nullMeasurableSet]
+    refine EventuallyEq.trans (condExp_congr_ae ?_) (this.trans ?_)
+    all_goals
+      filter_upwards [indicator_ae_eq_restrict (f := f) (hm _ (h_meas n)).nullMeasurableSet]
         with ω hω
       rw [hω]
   have : IsFiniteMeasure (μ.restrict (sets n)) := by

@@ -9,15 +9,12 @@ public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Category.Preorder
 
 /-!
-
 # Galois connections between preorders are adjunctions.
 
 * `GaloisConnection.adjunction` is the adjunction associated to a Galois connection.
-
 -/
 
 @[expose] public section
-
 
 universe u v
 

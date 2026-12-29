@@ -14,7 +14,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 Let `f : R →+* S` be a morphism of commutative rings. We show that the functor
 `extendsScalars f : ModuleCat R ⥤ ModuleCat S` is monoidal, and deduce that
 `restrictScalars f : ModuleCat S ⥤ ModuleCat R` is lax monoidal.
-
 -/
 
 public section
@@ -110,7 +109,6 @@ noncomputable instance : (restrictScalars f).LaxMonoidal :=
 @[simp]
 lemma restrictScalars_η (r : R) :
     ε (restrictScalars f) r = f r := by
-  let := f.toAlgebra
   dsimp [Adjunction.rightAdjointLaxMonoidal_ε]
   rw [extendRestrictScalarsAdj_homEquiv_apply, extendScalars_η]
   erw [AlgebraTensorModule.rid_tmul]

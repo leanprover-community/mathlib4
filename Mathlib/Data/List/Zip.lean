@@ -47,7 +47,7 @@ theorem zip_swap : ∀ (l₁ : List α) (l₂ : List β), (zip l₁ l₂).map Pr
   | [], _ => zip_nil_right.symm
   | l₁, [] => by rw [zip_nil_right]; rfl
   | a :: l₁, b :: l₂ => by
-    simp only [zip_cons_cons, map_cons, zip_swap l₁ l₂, Prod.swap_prod_mk]
+    simp [zip_swap l₁ l₂]
 
 theorem forall_zipWith {f : α → β → γ} {p : γ → Prop} :
     ∀ {l₁ : List α} {l₂ : List β}, length l₁ = length l₂ →
@@ -61,12 +61,18 @@ theorem unzip_swap (l : List (α × β)) : unzip (l.map Prod.swap) = (unzip l).s
   simp only [unzip_eq_map, map_map]
   rfl
 
-@[congr]
 theorem zipWith_congr (f g : α → β → γ) (la : List α) (lb : List β)
     (h : List.Forall₂ (fun a b => f a b = g a b) la lb) : zipWith f la lb = zipWith g la lb := by
   induction h with
   | nil => rfl
   | cons hfg _ ih => exact congr_arg₂ _ hfg ih
+
+@[congr]
+theorem zipWith_congr' (f g : α → β → γ) (la la' : List α) (lb lb' : List β)
+    (hla : la = la') (hlb : lb = lb')
+    (h : List.Forall₂ (fun a b => f a b = g a b) la lb) : zipWith f la lb = zipWith g la' lb' := by
+  subst hla hlb
+  exact zipWith_congr f g la lb h
 
 theorem zipWith_zipWith_left (f : δ → γ → ε) (g : α → β → δ) :
     ∀ (la : List α) (lb : List β) (lc : List γ),
@@ -110,7 +116,7 @@ instance (f : α → α → β) [IsSymmOp f] : IsSymmOp (zipWith f) :=
 
 @[simp]
 theorem length_revzip (l : List α) : length (revzip l) = length l := by
-  simp only [revzip, length_zip, length_reverse, min_self]
+  simp [revzip]
 
 @[simp]
 theorem unzip_revzip (l : List α) : (revzip l).unzip = (l, l.reverse) :=

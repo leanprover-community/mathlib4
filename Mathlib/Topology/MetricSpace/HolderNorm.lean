@@ -29,7 +29,6 @@ for which `WithHolder C r f` is true.
 ## Tags
 
 Hölder norm, Hoelder norm, Holder norm
-
 -/
 
 @[expose] public section
@@ -84,7 +83,7 @@ lemma coe_nnHolderNorm_le_eHolderNorm {r : ℝ≥0} {f : X → Y} :
 variable (X) in
 @[simp]
 lemma eHolderNorm_const (r : ℝ≥0) (c : Y) : eHolderNorm r (Function.const X c) = 0 := by
-  rw [eHolderNorm, ← ENNReal.bot_eq_zero, iInf₂_eq_bot]
+  rw [eHolderNorm, ← bot_eq_zero, iInf₂_eq_bot]
   exact fun C' hC' => ⟨0, .const, hC'⟩
 
 variable (X) in
@@ -105,9 +104,8 @@ lemma nnHolderNorm_zero [Zero Y] (r : ℝ≥0) : nnHolderNorm r (0 : X → Y) = 
 
 attribute [simp] eHolderNorm_const eHolderNorm_zero
 
-lemma eHolderNorm_of_isEmpty [hX : IsEmpty X] :
-    eHolderNorm r f = 0 := by
-  rw [eHolderNorm, ← ENNReal.bot_eq_zero, iInf₂_eq_bot]
+lemma eHolderNorm_of_isEmpty [hX : IsEmpty X] : eHolderNorm r f = 0 := by
+  rw [eHolderNorm, ← bot_eq_zero, iInf₂_eq_bot]
   exact fun ε hε => ⟨0, .of_isEmpty, hε⟩
 
 lemma HolderWith.eHolderNorm_le {C : ℝ≥0} (hf : HolderWith C r f) :
@@ -172,8 +170,8 @@ lemma HolderOnWith.exists_holderOnWith_of_le' {D s : ℝ≥0} {A : Set X}
     ∃ C, HolderOnWith C s f A := by
   simp_rw [← HolderWith.restrict_iff] at *
   let := PseudoEMetricSpace.toPseudoMetricSpace
-    fun x y : A ↦ ne_top_of_le_ne_top ENNReal.coe_ne_top (hA x.2 y.2)
-  have : BoundedSpace A := Metric.boundedSpace_iff_edist.2 ⟨D, fun x y ↦ hA x.2 y.2⟩
+    fun x y : A ↦ ne_top_of_le_ne_top ENNReal.coe_ne_top (hA x.property y.property)
+  have : BoundedSpace A := Metric.boundedSpace_iff_edist.2 ⟨D, fun x y ↦ hA x.property y.property⟩
   exact MemHolder.of_le hf hs
 
 /-- If a function is locally `r`-Hölder and locally `t`-Hölder,
@@ -203,15 +201,13 @@ lemma eHolderNorm_eq_zero {r : ℝ≥0} {f : X → Y} :
     eHolderNorm r f = 0 ↔ ∀ x₁ x₂, f x₁ = f x₂ := by
   constructor
   · intro h x₁ x₂
-    by_cases hx : x₁ = x₂
-    · rw [hx]
-    · rw [eHolderNorm, ← ENNReal.bot_eq_zero, iInf₂_eq_bot] at h
-      rw [← edist_eq_zero, ← nonpos_iff_eq_zero]
-      refine le_of_forall_gt fun b hb => ?_
-      obtain ⟨C, hC, hC'⟩ := h (b / edist x₁ x₂ ^ (r : ℝ))
-        (ENNReal.div_pos hb.ne.symm (ENNReal.rpow_lt_top_of_nonneg zero_le_coe
-          (edist_lt_top x₁ x₂).ne).ne)
-      exact lt_of_le_of_lt (hC x₁ x₂) <| ENNReal.mul_lt_of_lt_div hC'
+    rw [eHolderNorm, ← bot_eq_zero, iInf₂_eq_bot] at h
+    rw [← edist_eq_zero, ← nonpos_iff_eq_zero]
+    refine le_of_forall_gt fun b hb ↦ ?_
+    obtain ⟨C, hC, hC'⟩ := h (b / edist x₁ x₂ ^ (r : ℝ))
+      (ENNReal.div_pos hb.ne.symm (ENNReal.rpow_lt_top_of_nonneg zero_le_coe
+        (edist_lt_top x₁ x₂).ne).ne)
+    exact lt_of_le_of_lt (hC x₁ x₂) <| ENNReal.mul_lt_of_lt_div hC'
   · intro h
     rcases isEmpty_or_nonempty X with hX | hX
     · exact eHolderNorm_of_isEmpty
@@ -223,7 +219,7 @@ lemma MemHolder.holderWith {r : ℝ≥0} {f : X → Y} (hf : MemHolder r f) :
     HolderWith (nnHolderNorm r f) r f := by
   intro x₁ x₂
   by_cases hx : x₁ = x₂
-  · simp only [hx, edist_self, zero_le]
+  · simp [hx]
   rw [nnHolderNorm, eHolderNorm, coe_toNNReal]
   on_goal 2 => exact hf.eHolderNorm_lt_top.ne
   have h₁ : edist x₁ x₂ ^ (r : ℝ) ≠ 0 :=
@@ -300,7 +296,7 @@ lemma eHolderNorm_add_le :
 lemma eHolderNorm_smul {α} [NormedRing α] [Module α Y] [NormSMulClass α Y] (c : α) :
     eHolderNorm r (c • f) = ‖c‖₊ * eHolderNorm r f := by
   by_cases hc : ‖c‖₊ = 0
-  · rw [nnnorm_eq_zero] at hc
+  · rw [nnNorm_eq_zero] at hc
     simp [hc]
   by_cases hf : MemHolder r f
   · refine le_antisymm ((hf.holderWith.smul c).eHolderNorm_le.trans ?_) <| mul_le_of_le_div' ?_
@@ -314,7 +310,7 @@ lemma eHolderNorm_smul {α} [NormedRing α] [Module α Y] [NormSMulClass α Y] (
       exact hf.smul.holderWith x₁ x₂
   · rw [← eHolderNorm_eq_top] at hf
     rw [hf, mul_top <| coe_ne_zero.2 hc, eHolderNorm_eq_top, MemHolder.smul_iff hc]
-    rw [nnnorm_eq_zero] at hc
+    rw [nnNorm_eq_zero] at hc
     intro h
     exact h.eHolderNorm_lt_top.ne hf
 

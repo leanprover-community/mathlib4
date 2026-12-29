@@ -21,7 +21,7 @@ open Nat
 
 namespace Int
 
-/-! #### Parity -/
+/-! ## Parity -/
 
 variable {m n : ℤ}
 
