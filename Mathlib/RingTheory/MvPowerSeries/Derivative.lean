@@ -49,7 +49,7 @@ variable [Semiring R]
 /-- The underlying function of the formal partial derivative with respect to variable `i`.
 This is packaged as a derivation in `MvPowerSeries.pderiv`. -/
 noncomputable def pderivFun (i : σ) (f : MvPowerSeries σ R) : MvPowerSeries σ R :=
-  fun d ↦ coeff (d + single i 1) f * (d i + 1)
+  mk fun d ↦ coeff (d + single i 1) f * (d i + 1)
 
 theorem coeff_pderivFun {i : σ} (f : MvPowerSeries σ R) (d : σ →₀ ℕ) :
     coeff d (f.pderivFun i) = coeff (d + single i 1) f * (d i + 1) := by
