@@ -73,7 +73,7 @@ make no sense. However, the measure is not globally zero if the space is big eno
 
 ## References
 
-* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.9]
+* {cite "Federer1996"}[H. Federer, _Geometric Measure Theory_], Chapter 2.9
 -/
 
 @[expose] public section

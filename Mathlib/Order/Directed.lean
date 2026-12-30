@@ -28,7 +28,8 @@ Define connected orders (the transitive symmetric closure of `≤` is everything
 
 ## References
 
-* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove,
+  D. S. Scott, _A Compendium of Continuous Lattices_]
 -/
 
 @[expose] public section

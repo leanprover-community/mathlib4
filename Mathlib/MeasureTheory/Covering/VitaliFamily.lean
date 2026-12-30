@@ -45,7 +45,7 @@ Let `v` be such a Vitali family.
 
 ## References
 
-* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.8]
+* {cite "Federer1996"}[H. Federer, _Geometric Measure Theory_], Chapter 2.8
   (Vitali families are called Vitali relations there)
 -/
 

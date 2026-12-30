@@ -26,7 +26,7 @@ As a consequence, a Gaussian measure has finite moments of all orders.
 
 ## References
 
-* {cite "hairer2009introduction"}[Martin Hairer, _An introduction to stochastic PDEs_]
+* {cite "hairer2009introduction"}[M. Hairer, _An introduction to stochastic PDEs_]
 -/
 
 public section

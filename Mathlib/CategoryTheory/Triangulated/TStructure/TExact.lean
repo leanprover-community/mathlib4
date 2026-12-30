@@ -17,7 +17,7 @@ correspond to the notion of left t-exact, right t-exact and t-exact functors.
 
 ## References
 
-* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_, 1.2]
+* {cite "bbd-1982"}[A. A. Beilinson, J. Bernstein, P. Deligne, O. Gabber, _Faisceaux pervers_], 1.2
 -/
 
 @[expose] public section

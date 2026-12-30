@@ -41,7 +41,7 @@ to a proof of the classic Hahn embedding theorem. (See `hahnEmbedding_isOrderedA
 
 ## References
 
-* {cite "hausnerwendel1952"}[M. Hausner, J.G. Wendel, _Ordered vector spaces_]
+* {cite "hausnerwendel1952"}[M. Hausner, J. G. Wendel, _Ordered vector spaces_]
 -/
 
 @[expose] public section

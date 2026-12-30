@@ -48,7 +48,7 @@ is obtained by removing `x (l.pred _)` from the walk.
 
 ## References
 
-* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
+* {cite "moss-2020"}[S. Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 open scoped Finset

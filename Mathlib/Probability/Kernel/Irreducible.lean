@@ -31,8 +31,8 @@ that is, there is a positive probability of reaching any
 
 ## References
 
-* {cite "meyntweedie1993"}[Meyn, S.P. and Tweedie, R.L., _Markov Chains and Stochastic Stability_]
-* {cite "robertcasella2004"}[C Robert, G Casella, _Monte Carlo Statistical Methods_]
+* {cite "meyntweedie1993"}[S. P. Meyn, R. L. Tweedie, _Markov Chains and Stochastic Stability_]
+* {cite "robertcasella2004"}[C. Robert, G. Casella, _Monte Carlo Statistical Methods_]
 -/
 
 public section

@@ -44,7 +44,7 @@ and prove analogous results.
 
 ## References
 
-* {cite "bjorner2005"}[A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_]
+* {cite "bjorner2005"}[A. Björner, F. Brenti, _Combinatorics of Coxeter Groups_]
 -/
 
 @[expose] public section

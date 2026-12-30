@@ -32,7 +32,7 @@ functor is `shiftFunctor Cᵒᵖ n` and whose inverse functor is `(shiftFunctor 
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section

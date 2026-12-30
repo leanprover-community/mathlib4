@@ -82,7 +82,7 @@ The implementation strategy is identical to the one for immersions. See the impl
 
 ## References
 
-* {cite "schmeding2023"}[Alexander Schmeding, _An introduction to infinite-dimensional differential
+* {cite "schmeding2023"}[A. Schmeding, _An introduction to infinite-dimensional differential
   geometry_]
 * Note that Margelef-Roig and Dominguez have a slightly different definition of submersions.
 

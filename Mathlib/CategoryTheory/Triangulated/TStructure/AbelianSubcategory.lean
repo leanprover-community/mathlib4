@@ -24,7 +24,7 @@ is an abelian category if the following conditions are satisfied:
 
 ## References
 
-* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_, 1.2]
+* {cite "bbd-1982"}[A. A. Beilinson, J. Bernstein, P. Deligne, O. Gabber, _Faisceaux pervers_], 1.2
 -/
 
 @[expose] public section
