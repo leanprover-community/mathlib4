@@ -63,9 +63,8 @@ instance (priority := 100) wfDvdMonoid : WfDvdMonoid R[X] := by
     rw [WithTop.coe_lt_coe, Polynomial.degree_eq_natDegree ane0, ← Nat.cast_add, Nat.cast_lt]
     exact lt_add_of_pos_right _ (Nat.pos_of_ne_zero hdeg)
 
-variable [Nontrivial R]
-
 theorem exists_irreducible_of_degree_pos (hf : 0 < f.degree) : ∃ g, Irreducible g ∧ g ∣ f :=
+  have := Nontrivial.of_polynomial_ne (ne_zero_of_degree_gt hf)
   WfDvdMonoid.exists_irreducible_factor (fun huf => ne_of_gt hf <| degree_eq_zero_of_isUnit huf)
     fun hf0 => not_lt_of_gt hf <| hf0.symm ▸ (@degree_zero R _).symm ▸ WithBot.bot_lt_coe _
 

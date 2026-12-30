@@ -192,12 +192,14 @@ theorem aeval_sumIDeriv (p : R[X]) (q : ℕ) :
   intro r ⟨p', hp⟩
   rw [sumIDeriv_apply, map_sum]; simp_rw [hc _ r ⟨_, hp⟩, map_sum, smul_sum]
 
-theorem aeval_sumIDeriv_of_pos [Nontrivial A] [NoZeroDivisors A] (p : R[X]) {q : ℕ} (hq : 0 < q)
+theorem aeval_sumIDeriv_of_pos [NoZeroDivisors A] (p : R[X]) {q : ℕ} (hq : 0 < q)
     (inj_amap : Function.Injective (algebraMap R A)) :
     ∃ gp : R[X], gp.natDegree ≤ p.natDegree - q ∧
       ∀ (r : A) {p' : A[X]},
         p.map (algebraMap R A) = (X - C r) ^ (q - 1) * p' →
         aeval r (sumIDeriv p) = (q - 1)! • p'.eval r + q ! • aeval r gp := by
+  cases subsingleton_or_nontrivial A
+  · exact ⟨0, by simp, fun _ _ _ ↦ Subsingleton.elim _ _⟩
   rcases eq_or_ne p 0 with (rfl | p0)
   · use 0
     rw [natDegree_zero]
@@ -254,7 +256,7 @@ theorem aeval_sumIDeriv_of_pos [Nontrivial A] [NoZeroDivisors A] (p : R[X]) {q :
 end CommSemiring
 
 theorem eval_sumIDeriv_of_pos
-    [CommRing R] [Nontrivial R] [NoZeroDivisors R] (p : R[X]) {q : ℕ} (hq : 0 < q) :
+    [CommRing R] [NoZeroDivisors R] (p : R[X]) {q : ℕ} (hq : 0 < q) :
     ∃ gp : R[X], gp.natDegree ≤ p.natDegree - q ∧
       ∀ (r : R) {p' : R[X]},
         p = ((X : R[X]) - C r) ^ (q - 1) * p' →

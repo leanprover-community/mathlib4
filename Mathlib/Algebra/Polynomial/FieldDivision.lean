@@ -277,12 +277,16 @@ theorem degree_map (p : R[X]) (f : R →+* S) : (p.map f).degree = p.degree :=
 theorem natDegree_map (f : R →+* S) : (p.map f).natDegree = p.natDegree :=
   natDegree_map_eq_of_injective f.injective _
 
+omit [Nontrivial S] in
 @[simp]
-theorem leadingCoeff_map (f : R →+* S) : (p.map f).leadingCoeff = f p.leadingCoeff :=
-  leadingCoeff_map_of_injective f.injective _
+theorem leadingCoeff_map (f : R →+* S) : (p.map f).leadingCoeff = f p.leadingCoeff := by
+  nontriviality S
+  exact leadingCoeff_map_of_injective f.injective _
 
-theorem nextCoeff_map_eq (p : R[X]) (f : R →+* S) : (p.map f).nextCoeff = f p.nextCoeff :=
-  nextCoeff_map f.injective _
+omit [Nontrivial S] in
+theorem nextCoeff_map_eq (p : R[X]) (f : R →+* S) : (p.map f).nextCoeff = f p.nextCoeff := by
+  nontriviality S
+  exact nextCoeff_map f.injective _
 
 @[simp] theorem monic_map_iff {f : R →+* S} {p : R[X]} : (p.map f).Monic ↔ p.Monic :=
   Function.Injective.monic_map_iff f.injective |>.symm

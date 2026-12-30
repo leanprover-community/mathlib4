@@ -63,8 +63,9 @@ theorem ascPochhammer_succ_left (n : ℕ) :
     ascPochhammer S (n + 1) = X * (ascPochhammer S n).comp (X + 1) := by
   rw [ascPochhammer]
 
-theorem monic_ascPochhammer (n : ℕ) [Nontrivial S] [NoZeroDivisors S] :
+theorem monic_ascPochhammer (n : ℕ) [NoZeroDivisors S] :
     Monic <| ascPochhammer S n := by
+  nontriviality S
   induction n with
   | zero => simp
   | succ n hn =>
@@ -277,8 +278,9 @@ theorem descPochhammer_succ_left (n : ℕ) :
     descPochhammer R (n + 1) = X * (descPochhammer R n).comp (X - 1) := by
   rw [descPochhammer]
 
-theorem monic_descPochhammer (n : ℕ) [Nontrivial R] [NoZeroDivisors R] :
+theorem monic_descPochhammer (n : ℕ) [NoZeroDivisors R] :
     Monic <| descPochhammer R n := by
+  nontriviality R
   induction n with
   | zero => simp
   | succ n hn =>

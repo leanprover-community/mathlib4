@@ -264,7 +264,8 @@ lemma leadingCoeff_preΨ' {n : ℕ} (h : (n : R) ≠ 0) :
     (W.preΨ' n).leadingCoeff = if Even n then n / 2 else n := by
   rw [leadingCoeff, W.natDegree_preΨ' h, coeff_preΨ']
 
-lemma preΨ'_ne_zero [Nontrivial R] {n : ℕ} (h : (n : R) ≠ 0) : W.preΨ' n ≠ 0 := by
+lemma preΨ'_ne_zero {n : ℕ} (h : (n : R) ≠ 0) : W.preΨ' n ≠ 0 := by
+  have : Nontrivial R := nontrivial_of_ne _ _ h
   by_cases hn : 2 < n
   · exact ne_zero_of_natDegree_gt <| W.natDegree_preΨ'_pos hn h
   · rcases n with - | - | _ <;> aesop
@@ -314,7 +315,7 @@ lemma leadingCoeff_preΨ {n : ℤ} (h : (n : R) ≠ 0) :
     (W.preΨ n).leadingCoeff = if Even n then n / 2 else n := by
   rw [leadingCoeff, W.natDegree_preΨ h, coeff_preΨ]
 
-lemma preΨ_ne_zero [Nontrivial R] {n : ℤ} (h : (n : R) ≠ 0) : W.preΨ n ≠ 0 := by
+lemma preΨ_ne_zero {n : ℤ} (h : (n : R) ≠ 0) : W.preΨ n ≠ 0 := by
   induction n using Int.negInduction with
   | nat n => simpa only [preΨ_ofNat] using W.preΨ'_ne_zero <| mod_cast h
   | neg ih n => simpa only [preΨ_neg, neg_ne_zero]
@@ -443,7 +444,8 @@ lemma natDegree_Φ_pos [Nontrivial R] {n : ℤ} (hn : n ≠ 0) : 0 < (W.Φ n).na
   simpa [sq_pos_iff]
 
 @[simp]
-lemma leadingCoeff_Φ [Nontrivial R] (n : ℤ) : (W.Φ n).leadingCoeff = 1 := by
+lemma leadingCoeff_Φ (n : ℤ) : (W.Φ n).leadingCoeff = 1 := by
+  nontriviality R
   rw [leadingCoeff, natDegree_Φ, coeff_Φ]
 
 lemma Φ_ne_zero [Nontrivial R] (n : ℤ) : W.Φ n ≠ 0 := by

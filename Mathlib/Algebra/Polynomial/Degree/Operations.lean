@@ -511,37 +511,42 @@ theorem degree_C_lt_degree_C_mul_X (ha : a ≠ 0) : degree (C b) < degree (C a *
 
 end Semiring
 
-section NontrivialSemiring
+section Semiring
 
-variable [Semiring R] [Nontrivial R] {p : R[X]} (n : ℕ)
+variable [Semiring R] {p : R[X]} (n : ℕ)
 
 @[simp] lemma natDegree_mul_X (hp : p ≠ 0) : natDegree (p * X) = natDegree p + 1 := by
+  have := Nontrivial.of_polynomial_ne hp
   rw [natDegree_mul' (by simpa), natDegree_X]
 
 @[simp] lemma natDegree_X_mul (hp : p ≠ 0) : natDegree (X * p) = natDegree p + 1 := by
   rw [commute_X p, natDegree_mul_X hp]
 
 @[simp] lemma natDegree_mul_X_pow (hp : p ≠ 0) : natDegree (p * X ^ n) = natDegree p + n := by
+  have := Nontrivial.of_polynomial_ne hp
   rw [natDegree_mul' (by simpa), natDegree_X_pow]
 
 @[simp] lemma natDegree_X_pow_mul (hp : p ≠ 0) : natDegree (X ^ n * p) = natDegree p + n := by
   rw [commute_X_pow, natDegree_mul_X_pow n hp]
 
---  This lemma explicitly does not require the `Nontrivial R` assumption.
-theorem natDegree_X_pow_le {R : Type*} [Semiring R] (n : ℕ) : (X ^ n : R[X]).natDegree ≤ n := by
+theorem natDegree_X_pow_le (n : ℕ) : (X ^ n : R[X]).natDegree ≤ n := by
   nontriviality R
   rw [Polynomial.natDegree_X_pow]
 
-theorem not_isUnit_X : ¬IsUnit (X : R[X]) := fun ⟨⟨_, g, _hfg, hgf⟩, rfl⟩ =>
+theorem not_isUnit_X [Nontrivial R] : ¬IsUnit (X : R[X]) := fun ⟨⟨_, g, _hfg, hgf⟩, rfl⟩ =>
   zero_ne_one' R <| by rw [← AddMonoidAlgebra.coeff_one_zero (M := ℕ), ← hgf]; simp
 
 @[simp]
-theorem degree_mul_X : degree (p * X) = degree p + 1 := by simp [monic_X.degree_mul]
+theorem degree_mul_X : degree (p * X) = degree p + 1 := by
+  nontriviality R
+  simp [monic_X.degree_mul]
 
 @[simp]
-theorem degree_mul_X_pow : degree (p * X ^ n) = degree p + n := by simp [(monic_X_pow n).degree_mul]
+theorem degree_mul_X_pow : degree (p * X ^ n) = degree p + n := by
+  nontriviality R
+  simp [(monic_X_pow n).degree_mul]
 
-end NontrivialSemiring
+end Semiring
 
 section Ring
 
