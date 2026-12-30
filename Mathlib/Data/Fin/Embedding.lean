@@ -30,7 +30,7 @@ This file defines embeddings between `Fin n` and other types.
 
 assert_not_exists Monoid Finset
 
-open Fin Nat Function
+open Nat Function
 
 namespace Fin
 

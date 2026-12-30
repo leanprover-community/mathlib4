@@ -24,9 +24,9 @@ worst case, users can always fall back to interval integrals.
 
 public section
 
-open MeasureTheory Metric Set Filter
+open MeasureTheory Metric
 
-open scoped Real Topology Interval NNReal
+open scoped Real Topology Interval
 
 variable {𝕜 E H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℂ E] [SMulCommClass 𝕜 ℂ E]

@@ -18,7 +18,7 @@ In particular, if `K ≤ 0` and `L ≥ 0`, then `linearHomComplex R K L` if `≥
 
 @[expose] public section
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] {R : Type*} [Ring R] [Linear R C]
 

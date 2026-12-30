@@ -28,7 +28,7 @@ See `nonempty_oreSet_of_strongRankCondition` for a start.
 public section
 universe u v
 
-open Function Set Cardinal Module Submodule LinearMap
+open Function Set Cardinal Module Submodule
 
 variable {R} {M M₁ : Type u} {M' : Type v} [Ring R]
 variable [AddCommGroup M] [AddCommGroup M₁] [AddCommGroup M']
@@ -75,13 +75,11 @@ theorem nontrivial_of_hasRankNullity : Nontrivial R := inferInstance
 theorem LinearMap.lift_rank_range_add_rank_ker (f : M →ₗ[R] M') :
     lift.{u} (Module.rank R (LinearMap.range f)) + lift.{v} (Module.rank R (LinearMap.ker f)) =
       lift.{v} (Module.rank R M) := by
-  have := fun p : Submodule R M => Classical.decEq (M ⧸ p)
   rw [← f.quotKerEquivRange.lift_rank_eq, ← lift_add, rank_quotient_add_rank]
 
-/-- The **rank-nullity theorem** -/
+/-- The *rank-nullity theorem* -/
 theorem LinearMap.rank_range_add_rank_ker (f : M →ₗ[R] M₁) :
     Module.rank R (LinearMap.range f) + Module.rank R (LinearMap.ker f) = Module.rank R M := by
-  have := fun p : Submodule R M => Classical.decEq (M ⧸ p)
   rw [← f.quotKerEquivRange.rank_eq, rank_quotient_add_rank]
 
 theorem LinearMap.lift_rank_eq_of_surjective {f : M →ₗ[R] M'} (h : Surjective f) :
@@ -154,7 +152,7 @@ theorem exists_linearIndepOn_of_lt_rank [StrongRankCondition R]
   have hsec' : (Submodule.mkQ _) ∘ sec = _root_.id := funext hsec
   have hst : Disjoint s (sec '' t) := by
     rw [Set.disjoint_iff]
-    rintro _ ⟨hxs, ⟨x, hxt, rfl⟩⟩
+    rintro - ⟨hxs, ⟨x, hxt, rfl⟩⟩
     apply ht'.ne_zero ⟨x, hxt⟩
     rw [Subtype.coe_mk, ← hsec x, mkQ_apply, Quotient.mk_eq_zero]
     exact Submodule.subset_span hxs
@@ -210,7 +208,7 @@ theorem Submodule.exists_smul_notMem_of_rank_lt {N : Submodule R M}
   simp_rw [← N.mkQ_apply, ← map_smul, N.mkQ_apply, ne_eq, Submodule.Quotient.mk_eq_zero] at this
   exact this
 
-open Cardinal Submodule Function LinearMap
+open LinearMap
 
 theorem Submodule.rank_sup_add_rank_inf_eq (s t : Submodule R M) :
     Module.rank R (s ⊔ t : Submodule R M) + Module.rank R (s ⊓ t : Submodule R M) =
@@ -229,8 +227,6 @@ theorem Submodule.rank_add_le_rank_add_rank (s t : Submodule R M) :
   exact self_le_add_right _ _
 
 section Finrank
-
-open Submodule Module
 
 variable [StrongRankCondition R]
 
@@ -283,8 +279,6 @@ lemma Submodule.disjoint_ker_of_finrank_le [IsDomain R] [IsTorsionFree R M] {N :
 end Finrank
 
 section
-
-open Submodule Module
 
 variable [StrongRankCondition R] [Module.Finite R M]
 

@@ -83,7 +83,7 @@ public section
 
 set_option linter.style.longFile 2200
 
-open MeasureTheory Filter Set TopologicalSpace Topology
+open Filter Set TopologicalSpace Topology
 open scoped ENNReal NNReal
 
 namespace MeasureTheory
@@ -734,8 +734,6 @@ theorem tendsto_integral_Ici_zero (ha : Tendsto a l atTop) :
 end IntegralOfIntervalIntegral
 
 open Real
-
-open scoped Interval
 
 section IoiFTC1
 
@@ -1796,8 +1794,6 @@ end UnivFTC
 
 section IoiChangeVariables
 
-open Real
-
 open scoped Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1944,10 +1940,6 @@ theorem integral_comp_mul_right_Ioi' (g : ℝ → E) (a : ℝ) {b : ℝ} (hb : 0
 end IoiChangeVariables
 
 section IoiIntegrability
-
-open Real
-
-open scoped Interval
 
 variable {E : Type*} [NormedAddCommGroup E]
 

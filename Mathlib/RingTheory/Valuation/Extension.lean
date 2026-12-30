@@ -41,7 +41,7 @@ without first determining the normalizations once and for all.
 
 ## References
 
-* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_] Chapter VI §3, Valuations.
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_], Chapter VI, §3, Valuations
 * {url}`https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations`
 
 ## Tags
@@ -97,7 +97,7 @@ end algebraMap
 
 instance id : vR.HasExtension vR where
   val_isEquiv_comap := by
-    simp only [Algebra.algebraMap_self, comap_id, IsEquiv.refl]
+    simp [IsEquiv.refl]
 
 theorem comp {A B ΓR ΓA ΓB : Type*} [CommRing A] [Ring B]
     [LinearOrderedCommMonoidWithZero ΓR] [LinearOrderedCommMonoidWithZero ΓA]
@@ -178,7 +178,7 @@ end integer
 
 section AlgebraInstances
 
-open IsLocalRing Valuation ValuationSubring
+open IsLocalRing
 
 variable {K L Γ₀ Γ₁ : outParam Type*} [Field K] [Field L] [Algebra K L]
   [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ₁] (vK : Valuation K Γ₀)

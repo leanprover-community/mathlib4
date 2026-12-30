@@ -166,8 +166,6 @@ end
 
 /-! ### Actions _by_ the opposite type (right actions) -/
 
-open MulOpposite
-
 @[to_additive]
 instance Semigroup.opposite_smulCommClass [Semigroup α] : SMulCommClass αᵐᵒᵖ α α where
   smul_comm _ _ _ := mul_assoc _ _ _
@@ -201,7 +199,7 @@ instance SMulCommClass.opposite_mid {M N} [Mul N] [SMul M N] [IsScalarTower M N 
     SMulCommClass M Nᵐᵒᵖ N where
   smul_comm x y z := by
     induction y using MulOpposite.rec'
-    simp only [smul_mul_assoc, MulOpposite.smul_eq_mul_unop]
+    simp [smul_mul_assoc]
 
 -- The above instance does not create an unwanted diamond, the two paths to
 -- `MulAction αᵐᵒᵖ αᵐᵒᵖ` are defeq.

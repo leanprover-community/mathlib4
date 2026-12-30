@@ -27,9 +27,9 @@ of `X`.
 
 public section
 
-open MeasureTheory Real Set
+open MeasureTheory Real
 
-open scoped NNReal ENNReal ProbabilityTheory
+open scoped NNReal
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X : Ω → ℝ} {t : ℝ}
 

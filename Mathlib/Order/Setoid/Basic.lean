@@ -435,7 +435,7 @@ def map (r : Setoid α) (f : α → β) : Setoid β :=
 
 theorem coe_map_of_ker_le (r : Setoid α) (f : α → β) (hf : ker f ≤ r) :
     ⇑(map r f) = Relation.Map r f f ⊔ (· = ·) := by
-  refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro _ _ rfl; exact .refl _))
+  refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro - - rfl; exact .refl _))
   rintro _ _ hxy
   induction hxy with
   | rel _ _ hab => exact .inl hab
@@ -592,8 +592,6 @@ def quotientQuotientEquivQuotient (s : Setoid α) (h : r ≤ s) :
   right_inv x := Quotient.inductionOn x fun y => by change ⟦_⟧ = _; rfl
 
 variable {r f}
-
-open Quotient
 
 /-- Given an equivalence relation `r` on `α`, the order-preserving bijection between the set of
 equivalence relations containing `r` and the equivalence relations on the quotient of `α` by `r`. -/

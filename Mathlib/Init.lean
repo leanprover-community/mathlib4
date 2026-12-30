@@ -69,7 +69,7 @@ Syntax linters need to be imported to take effect, hence we would like them to b
 as early as possible.
 
 All linters imported here have no bulk imports;
-**Not** imported in this file are
+*Not* imported in this file are
 * the text-based linters in `Mathlib/Tactic/Linter/TextBased.lean`, as they can be imported later
 * the `haveLet` linter, as it is currently disabled by default due to crashes
 * the `ppRoundTrip` linter, which is currently disabled (as this is not mature enough)

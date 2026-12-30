@@ -52,7 +52,7 @@ theorem pythagoreanTriple_comm {x y z : ℤ} : PythagoreanTriple x y z ↔ Pytha
 
 /-- The zeroth Pythagorean triple is all zeros. -/
 theorem PythagoreanTriple.zero : PythagoreanTriple 0 0 0 := by
-  simp only [PythagoreanTriple, zero_mul, zero_add]
+  simp [PythagoreanTriple]
 
 namespace PythagoreanTriple
 
@@ -151,7 +151,7 @@ theorem gcd_dvd : (Int.gcd x y : ℤ) ∣ z := by
       simpa only [PythagoreanTriple, hx, hy, add_zero, zero_eq_mul, mul_zero,
         or_self_iff] using h
     simp [h0, hz]
-  obtain ⟨k, x0, y0, _, h2, rfl, rfl⟩ :
+  obtain ⟨k, x0, y0, -, h2, rfl, rfl⟩ :
     ∃ (k : ℕ) (x0 y0 : _), 0 < k ∧ Int.gcd x0 y0 = 1 ∧ x = x0 * k ∧ y = y0 * k :=
     Int.exists_gcd_one' (Nat.pos_of_ne_zero h0)
   rw [Int.gcd_mul_right, h2, Int.natAbs_natCast, one_mul]
@@ -451,12 +451,12 @@ theorem isPrimitiveClassified_of_coprime_of_odd_of_pos (hc : Int.gcd x y = 1) (h
   have hq2 : q = n / m := (Rat.num_div_den q).symm
   have hm2n2 : 0 < m ^ 2 + n ^ 2 := by positivity
   have hm2n20 : (m ^ 2 + n ^ 2 : ℚ) ≠ 0 := by positivity
-  have hw2 : w = ((m : ℚ) ^ 2 - (n : ℚ) ^ 2) / ((m : ℚ) ^ 2 + (n : ℚ) ^ 2) := by
+  have hw2 : w = ((m : ℚ) ^ 2 - (n : ℚ) ^ 2) / ((m : ℚ) ^ 2 + (n : ℚ) ^ 2) :=
     calc
       w = (1 - q ^ 2) / (1 + q ^ 2) := by apply ht4.2
       _ = (1 - (↑n / ↑m) ^ 2) / (1 + (↑n / ↑m) ^ 2) := by rw [hq2]
       _ = _ := by field
-  have hv2 : v = 2 * m * n / ((m : ℚ) ^ 2 + (n : ℚ) ^ 2) := by
+  have hv2 : v = 2 * m * n / ((m : ℚ) ^ 2 + (n : ℚ) ^ 2) :=
     calc
       v = 2 * q / (1 + q ^ 2) := by apply ht4.1
       _ = 2 * (n / m) / (1 + (↑n / ↑m) ^ 2) := by rw [hq2]
@@ -602,7 +602,7 @@ theorem coprime_classification' {x y z : ℤ} (h : PythagoreanTriple x y z)
     rw [mul_assoc, Int.mul_emod_right] at h_parity
     exact zero_ne_one h_parity
 
-/-- **Formula for Pythagorean Triples** -/
+/-- *Formula for Pythagorean Triples* -/
 theorem classification :
     PythagoreanTriple x y z ↔
       ∃ k m n,

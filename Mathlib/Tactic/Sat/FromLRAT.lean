@@ -508,10 +508,9 @@ where
   reifyVar v :=
     let n := v.rawNatLit?.get!
     (mkBVar (2 * nvars - n), mkBVar (nvars - n - 1))
-open Lean
 
 namespace Parser
-open Lean Std.Internal.Parsec String
+open Std.Internal.Parsec String
 
 /-- Parse a natural number -/
 def parseNat : String.Parser Nat := Json.Parser.natMaybeZero

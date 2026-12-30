@@ -67,7 +67,8 @@ filter multiplication, filter addition, pointwise addition, pointwise multiplica
 
 @[expose] public section
 
-open Function Set Filter Pointwise
+open Function Set Filter
+open scoped Pointwise
 
 variable {F α β γ : Type*}
 

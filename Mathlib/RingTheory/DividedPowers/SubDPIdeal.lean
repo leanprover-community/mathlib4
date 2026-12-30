@@ -63,14 +63,12 @@ lattice.
 
 * {cite "Berthelot-1974"}[P. Berthelot, _Cohomologie cristalline des schémas de caractéristique
   `p` > 0_]
-* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline cohomology_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot, A. Ogus, _Notes on crystalline cohomology_]
 * {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des modules_]
 * {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_]
 -/
 
 @[expose] public section
-
-open Subtype
 
 namespace DividedPowers
 
@@ -522,7 +520,7 @@ def subDPIdealInfOfQuot {A : Type*} [CommRing A] {I : Ideal A} {hI : DividedPowe
     (hφ : φ = Ideal.Quotient.mk J) :
     SubDPIdeal hI where
   carrier    := J ⊓ I
-  isSubideal := by simp only [inf_le_right]
+  isSubideal := by simp
   dpow_mem   := fun _ hn a ⟨haJ, haI⟩ ↦ by
     refine ⟨?_, hI.dpow_mem hn haI⟩
     rw [SetLike.mem_coe, ← Quotient.eq_zero_iff_mem, ← hφ, ← φ.dpow_comp a haI]

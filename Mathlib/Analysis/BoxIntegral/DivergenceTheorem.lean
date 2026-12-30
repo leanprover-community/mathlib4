@@ -41,11 +41,9 @@ Henstock-Kurzweil integral, integral, Stokes theorem, divergence theorem
 
 public section
 
-open scoped NNReal ENNReal Topology BoxIntegral
+open scoped NNReal Topology
 
-open ContinuousLinearMap (lsmul)
-
-open Filter Set Finset Metric
+open Set Finset Metric
 
 open BoxIntegral.IntegrationParams (GP gp_le)
 

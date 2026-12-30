@@ -16,7 +16,8 @@ The type of primality certificates and the certifier that constructs a `Nat.Prim
 
 public meta section
 
-open Lean Meta Qq
+open Lean
+open scoped Qq
 
 namespace Mathlib.Tactic.Primality
 

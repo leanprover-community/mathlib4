@@ -75,7 +75,7 @@ for each individual constructor's proxy type.
 public meta section
 
 namespace Mathlib.Deriving.Fintype
-open Lean Elab Lean.Parser.Term
+open Lean Elab
 open Meta Command
 
 /--

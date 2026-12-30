@@ -52,7 +52,7 @@ end CauSeq.Completion
 
 namespace Real
 
-open CauSeq CauSeq.Completion
+open CauSeq
 
 variable {x : ℝ}
 

@@ -36,7 +36,7 @@ However, some lemmas also use `𝕜 : RCLike`:
 
 open Filter ContinuousLinearMap
 
-open scoped ENNReal Topology MeasureTheory
+open scoped ENNReal
 
 namespace MeasureTheory
 

@@ -58,7 +58,6 @@ rather than more literally with `affineSegment`.
 -/
 
 open Affine Affine.Simplex EuclideanGeometry Module
-open scoped Real
 
 attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 

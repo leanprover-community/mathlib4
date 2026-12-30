@@ -22,8 +22,6 @@ followed by an open quotient map `ψ` satisfying `φ.range = ψ.ker`.
 
 public section
 
-open scoped Pointwise
-
 /-- A predicate stating that `φ` and `ψ` define a short exact sequence of topological groups. -/
 structure TopologicalGroup.IsSES {A B C : Type*} [Group A] [Group B] [Group C]
     [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C] (φ : A →* B) (ψ : B →* C) where

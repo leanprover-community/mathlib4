@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 @[expose] public section
 
-open Function Set Submodule Finsupp Module
+open Set Submodule Finsupp Module
 
 assert_not_exists Ordinal
 
@@ -161,8 +161,6 @@ variable [Algebra R S] [Module S M] [Module R M]
 variable [IsScalarTower R S M] [IsTorsionFree R S] (b : Basis ι S M)
 variable (R)
 
-open Submodule
-
 /-- Let `b` be an `S`-basis of `M`. Let `R` be a CommRing such that `Algebra R S` has no zero smul
 divisors, then the submodule of `M` spanned by `b` over `R` admits `b` as an `R`-basis. -/
 noncomputable def restrictScalars : Basis ι R (span R (Set.range b)) :=
@@ -170,7 +168,7 @@ noncomputable def restrictScalars : Basis ι R (span R (Set.range b)) :=
 
 @[simp]
 theorem restrictScalars_apply (i : ι) : (b.restrictScalars R i : M) = b i := by
-  simp only [Basis.restrictScalars, Basis.span_apply]
+  simp [Basis.restrictScalars]
 
 @[simp]
 theorem restrictScalars_repr_apply (m : span R (Set.range b)) (i : ι) :
@@ -185,10 +183,12 @@ theorem restrictScalars_repr_apply (m : span R (Set.range b)) (i : ι) :
     Algebra.linearMap_apply, LinearMap.domRestrict_apply,
     Basis.restrictScalars_apply, LinearMap.coe_restrictScalars]
 
+omit [Nontrivial S] in
 /-- Let `b` be an `S`-basis of `M`. Then `m : M` lies in the `R`-module spanned by `b` iff all the
 coordinates of `m` on the basis `b` are in `R` (see `Basis.mem_span` for the case `R = S`). -/
 theorem mem_span_iff_repr_mem (m : M) :
     m ∈ span R (Set.range b) ↔ ∀ i, b.repr m i ∈ Set.range (algebraMap R S) := by
+  nontriviality S using Module.subsingleton S M
   refine
     ⟨fun hm i => ⟨(b.restrictScalars R).repr ⟨m, hm⟩ i, b.restrictScalars_repr_apply R ⟨m, hm⟩ i⟩,
       fun h => ?_⟩

@@ -39,8 +39,8 @@ convergence in distribution for random variables behave somewhat well in spaces 
 
 @[expose] public section
 
-open BoundedContinuousFunction MeasureTheory Filter Set ENNReal NNReal
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open BoundedContinuousFunction MeasureTheory Filter Set
+open scoped Topology ENNReal NNReal
 
 section auxiliary
 

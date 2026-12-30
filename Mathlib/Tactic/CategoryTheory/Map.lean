@@ -25,7 +25,7 @@ There is also a term elaborator `map_of% t` for use within proofs.
 
 public meta section
 
-open Lean Meta Elab Tactic Qq
+open Lean Meta Elab Qq
 open CategoryTheory
 
 namespace Mathlib.Tactic.CategoryTheory.Map

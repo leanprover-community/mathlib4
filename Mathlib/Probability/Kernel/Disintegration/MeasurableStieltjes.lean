@@ -45,9 +45,9 @@ Finally, we define `stieltjesOfMeasurableRat`, composition of `toRatCDF` and
 
 @[expose] public section
 
-open MeasureTheory Set Filter TopologicalSpace
+open MeasureTheory Set Filter
 
-open scoped NNReal ENNReal MeasureTheory Topology
+open scoped Topology
 
 /-- A measurable function `α → StieltjesFunction ℝ` with limits 0 at -∞ and 1 at +∞ gives a
 measurable function `α → Measure ℝ` by taking `StieltjesFunction.measure` at each point. -/

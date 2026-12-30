@@ -89,7 +89,7 @@ private lemma card_T_eq [DecidableEq β] : #T = (B + 1) ^ n := by
   simp [Pi.card_Icc]
 
 -- This lemma is necessary to be able to apply the formula #(Icc a b) = b + 1 - a
-private lemma N_le_P_add_one (i : α) : N i ≤ P i + 1 := by
+private lemma N_le_P_add_one (i : α) : N i ≤ P i + 1 :=
   calc
     N i ≤ 0 := by
       simpa using sum_nonneg fun _ _ ↦ by positivity
@@ -113,7 +113,7 @@ lemma one_le_norm_A_of_ne_zero (hA : A ≠ 0) : 1 ≤ ‖A‖ := by
 
 -- # Step 2: #S < #T
 
-open Real Nat
+open Real
 
 private lemma card_S_lt_card_T [DecidableEq α] [DecidableEq β]
     (hn : Fintype.card α < Fintype.card β) (hm : 0 < Fintype.card α) :

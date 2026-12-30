@@ -30,7 +30,7 @@ This file provides a `positivity` extension for `ENNReal.ofReal`.
 
 assert_not_exists Finset
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 namespace ENNReal
 
@@ -390,7 +390,7 @@ end ENNReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `ENNReal.ofReal`. -/
 @[positivity ENNReal.ofReal _]

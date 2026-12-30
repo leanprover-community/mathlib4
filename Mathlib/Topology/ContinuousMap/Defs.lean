@@ -21,7 +21,6 @@ which is meant to be satisfied by itself and all stricter types.
 @[expose] public section
 
 open Function
-open scoped Topology
 
 /--
 The type of continuous maps from `X` to `Y`.
