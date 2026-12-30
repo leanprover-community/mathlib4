@@ -197,6 +197,14 @@ noncomputable def codimOneToClassGroup (R : Type*) [CommRing R] [IsDedekindDomai
       _ = codimOneToClassGroupFun D₁ + codimOneToClassGroupFun D₂ :=
             finsum_add_distrib (hfin D₁) (hfin D₂)
 
+private theorem toMul_finsum_zsmul {α M : Type*} [CommGroup M] (e : α → ℤ) (g : α → M)
+    (he : (Function.support e).Finite) :
+    Additive.toMul (∑ᶠ a, e a • Additive.ofMul (g a)) = ∏ᶠ a, g a ^ e a := by
+  rw [finsum_eq_sum_of_support_subset _ (fun a ha => he.mem_toFinset.mpr (fun h0 => ha (by simp [h0]))),
+    finprod_eq_prod_of_mulSupport_subset _ (fun a ha => he.mem_toFinset.mpr (fun h0 => ha (by simp [h0]))),
+    toMul_sum]
+  rfl
+
 /-- Reverse inclusion: if `D ∈ (codimOneToClassGroup R).ker`, then `D ∈ weilRationallyEquivalentToZero R`. -/
 theorem ker_le_weilRationallyEquivalentToZero (R : Type*) [CommRing R] [IsDedekindDomain R]
     (D : CodimOneCycle R) (hD : codimOneToClassGroup R D = 0) :
@@ -235,7 +243,7 @@ theorem ker_le_weilRationallyEquivalentToZero (R : Type*) [CommRing R] [IsDedeki
       codimOneToClassGroupFun, I]
     rw [map_finprod]
     · simp only [map_zpow, heightOneClass, ClassGroup.mk_mk0]
-      rfl
+      exact (toMul_finsum_zsmul _ _ hfin_v).symm
     · exact hfin_v.subset (fun v hv h0 => hv (by simp [h0]))
   obtain ⟨k, hk⟩ := ClassGroup.mk_eq_one_iff.mp hI_mk
   have hk_ne : k ≠ 0 := by
@@ -439,7 +447,7 @@ theorem weilRationallyEquivalentToZero_le_ker (R : Type*) [CommRing R] [IsDedeki
             Additive (ClassGroup R)) = _
         simp [dedekindOrderAtPoint, v.ne_bot]; rfl
       rw [h_eq_v]
-      rfl
+      exact toMul_finsum_zsmul _ _ hfin_v
     · exact hfin_v.subset (fun v hv h0 => hv (by simp [h0]))
   exact hgen hD
 
@@ -519,7 +527,7 @@ theorem codimOneToClassGroup_surjective (R : Type*) [CommRing R] [IsDedekindDoma
         ext v
         simp [Dfun, v.ne_bot, heightOneClass]
       rw [h_eq_v]
-      rfl
+      exact (toMul_finsum_zsmul _ _ hfin_I).symm
     · exact hfin_I.subset (fun v hv h0 => hv (by simp [h0]))
   exact h_mk_eq.symm.trans hI
 
