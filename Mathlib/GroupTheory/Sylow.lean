@@ -926,7 +926,6 @@ noncomputable def directProductOfNormal [Finite G]
   letI ps := (Nat.card G).primeFactors
   -- `P p` is the unique Sylow subgroup for every prime `p`
   letI P (p : ps) : Sylow p G := default
-  haveI (p : ps) : Fintype (P p) := Fintype.ofFinite (P p)
   haveI (p : ps) : Fact (Nat.Prime p) := ⟨Nat.prime_of_mem_primeFactors p.prop⟩
   letI (p : ps) : Unique (Sylow p G) := uniqueOfNormal (P p) (hn (P p))
   haveI hcomm : Pairwise fun p₁ p₂ : ps ↦ ∀ x y : G, x ∈ P p₁ → y ∈ P p₂ → Commute x y := by

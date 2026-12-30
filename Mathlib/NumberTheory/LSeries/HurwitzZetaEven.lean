@@ -449,9 +449,9 @@ lemma differentiable_completedCosZeta₀ (a : UnitAddCircle) :
     Differentiable ℂ (completedCosZeta₀ a) :=
   ((hurwitzEvenFEPair a).symm.differentiable_Λ₀.comp (differentiable_id.div_const _)).div_const _
 
-private lemma tendsto_div_two_punctured_nhds (a : ℂ) :
+private lemma tendsto_div_two_nhdsNE (a : ℂ) :
     Tendsto (fun s : ℂ ↦ s / 2) (𝓝[≠] a) (𝓝[≠] (a / 2)) :=
-  le_of_eq ((Homeomorph.mulRight₀ _ (inv_ne_zero (two_ne_zero' ℂ))).map_punctured_nhds_eq a)
+  le_of_eq ((Homeomorph.mulRight₀ _ (inv_ne_zero (two_ne_zero' ℂ))).map_nhdsNE_eq a)
 
 /-- The residue of `completedHurwitzZetaEven a s` at `s = 1` is equal to `1`. -/
 lemma completedHurwitzZetaEven_residue_one (a : UnitAddCircle) :
@@ -459,7 +459,7 @@ lemma completedHurwitzZetaEven_residue_one (a : UnitAddCircle) :
   have h1 : Tendsto (fun s : ℂ ↦ (s - ↑(1 / 2 : ℝ)) * _) (𝓝[≠] ↑(1 / 2 : ℝ))
     (𝓝 ((1 : ℂ) * (1 : ℂ))) := (hurwitzEvenFEPair a).Λ_residue_k
   simp only [push_cast, one_mul] at h1
-  refine (h1.comp <| tendsto_div_two_punctured_nhds 1).congr (fun s ↦ ?_)
+  refine (h1.comp <| tendsto_div_two_nhdsNE 1).congr (fun s ↦ ?_)
   rw [completedHurwitzZetaEven, Function.comp_apply, ← sub_div, div_mul_eq_mul_div, mul_div_assoc]
 
 /-- The residue of `completedHurwitzZetaEven a s` at `s = 0` is equal to `-1` if `a = 0`, and `0`
@@ -470,14 +470,14 @@ lemma completedHurwitzZetaEven_residue_zero (a : UnitAddCircle) :
     (𝓝 (-(if a = 0 then 1 else 0))) := (hurwitzEvenFEPair a).Λ_residue_zero
   have : -(if a = 0 then (1 : ℂ) else 0) = (if a = 0 then -1 else 0) := by { split_ifs <;> simp }
   simp only [this, push_cast] at h1
-  refine (h1.comp <| zero_div (2 : ℂ) ▸ (tendsto_div_two_punctured_nhds 0)).congr (fun s ↦ ?_)
+  refine (h1.comp <| zero_div (2 : ℂ) ▸ (tendsto_div_two_nhdsNE 0)).congr (fun s ↦ ?_)
   simp [completedHurwitzZetaEven, div_mul_eq_mul_div, mul_div_assoc]
 
 lemma completedCosZeta_residue_zero (a : UnitAddCircle) :
     Tendsto (fun s ↦ s * completedCosZeta a s) (𝓝[≠] 0) (𝓝 (-1)) := by
   have h1 : Tendsto (fun s : ℂ ↦ s * _) (𝓝[≠] 0)
     (𝓝 (-1)) := (hurwitzEvenFEPair a).symm.Λ_residue_zero
-  refine (h1.comp <| zero_div (2 : ℂ) ▸ (tendsto_div_two_punctured_nhds 0)).congr (fun s ↦ ?_)
+  refine (h1.comp <| zero_div (2 : ℂ) ▸ (tendsto_div_two_nhdsNE 0)).congr (fun s ↦ ?_)
   simp [completedCosZeta, div_mul_eq_mul_div, mul_div_assoc]
 
 end FEPair
