@@ -16,8 +16,8 @@ public import ProofWidgets.Component.OfRpcMethod
 /-!
 # Point & click suggestions
 
-This file defines `click_suggestions`, a widget that enables an interactive interface that
-gives lemma/tactic suggestions for any expression selected by the user.
+This file defines `click_suggestions`, a widget that gives lemma/tactic suggestions for an
+expression selected by the user.
 
 The library search uses a (lazy) `RefinedDiscrTree` to lookup a list of candidate rewrite lemmas.
 It excludes lemmas that are automatically generated.
@@ -126,7 +126,31 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.H
   unless click_suggestions.get firstGoal.ctx.val.options do
     return .pure <| .text ""
   let some loc := props.selectedLocations.back? |
-    return .pure <| .text "Shift-click a term in the tactic state to get suggestions."
+    return .pure <| jsx%{<details>
+      <summary className="mv2 pointer">
+        Shift-click a term in the tactic state to get suggestions.
+      </summary>
+      <div className="ml1">
+        <p>
+        The <code>click_suggestions</code> widget gives tactic suggestions for
+        the (most recently) selected expression in the tactic state.
+        To select an expression, use <code>shift</code>+click in VS Code,
+        and <code>ctrl</code>+click or <code>gK</code> in Neovim.
+        Each suggestion has a button for pasting the suggested tactic into the source code.
+        </p>
+        <p>
+        Theorems are searched for
+        the <code>apply</code>, <code>apply at</code>, <code>rw</code> and <code>grw</code> tactics.
+        These suggestions are grouped and sorted by the pattern that the theorems match with.
+        Rewrites that don't change the goal and rewrites that create the same goal as another
+        rewrite are filtered out, as well as suggestions that create new goal(s) with metavariables
+        in them. To see all suggestions, click on the filter button (▼) on the right.
+        </p>
+        <p>
+        Note: This widget can be disabled with <code>set_option click_suggestions false</code>
+        </p>
+      </div>
+    </details>}
   RequestM.asTask do
   let doc ← RequestM.readDoc
   if loc.loc matches .hypValue .. then
