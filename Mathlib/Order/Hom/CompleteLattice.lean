@@ -329,9 +329,9 @@ theorem bot_apply (a : α) : (⊥ : sSupHom α β) a = ⊥ :=
 variable {_ : CompleteLattice α}
 
 /-- Order isomorphisms between domains and codomains gives an equivalence between the types of
-`⨆` preserving maps. -/
+`⨆`-preserving maps. -/
 @[to_dual (attr := simps) /-- Order isomorphisms between domains and codomains gives an equivalence
-between the types of `⨅` preserving maps. -/]
+between the types of `⨅`-preserving maps. -/]
 def _root_.OrderIso.sSupHomCongr {α β γ δ : Type*} [CompleteLattice α] [CompleteLattice β]
     [CompleteLattice γ] [CompleteLattice δ] (e : α ≃o γ) (e' : β ≃o δ) :
     sSupHom α β ≃ sSupHom γ δ where

@@ -259,9 +259,9 @@ theorem cancel_left {g : SupHom β γ} {f₁ f₂ : SupHom α β} (hg : Injectiv
 end Sup
 
 /-- Order isomorphisms between domains and codomains gives an equivalence between the types of
-`⊔` preserving maps. -/
+`⊔`-preserving maps. -/
 @[to_dual (attr := simps) /-- Order isomorphisms between domains and codomains gives an equivalence
-between the types of `⊓` preserving maps. -/]
+between the types of `⊓`-preserving maps. -/]
 def _root_.OrderIso.supHomCongr {α β γ δ : Type*} [SemilatticeSup α]
     [SemilatticeSup β] [SemilatticeSup γ] [SemilatticeSup δ] (e : α ≃o γ) (e' : β ≃o δ) :
     SupHom α β ≃ SupHom γ δ where

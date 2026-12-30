@@ -292,9 +292,9 @@ theorem cancel_left {g : SupBotHom β γ} {f₁ f₂ : SupBotHom α β} (hg : In
   ⟨fun h => SupBotHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
 /-- Order isomorphisms between domains and codomains gives an equivalence between the types of
-`⊔` and `⊥` preserving maps. -/
+`⊔`- and `⊥`-preserving maps. -/
 @[to_dual (attr := simps) /-- Order isomorphisms between domains and codomains gives an equivalence
-between the types of `⊓` and `⊤` preserving maps. -/]
+between the types of `⊓`- and `⊤`-preserving maps. -/]
 def _root_.OrderIso.supBotHomCongr {α β γ δ : Type*} [SemilatticeSup α] [SemilatticeSup β]
     [SemilatticeSup γ] [SemilatticeSup δ] [OrderBot α] [OrderBot β] [OrderBot γ] [OrderBot δ]
     (e : α ≃o γ) (e' : β ≃o δ) : SupBotHom α β ≃ SupBotHom γ δ where
