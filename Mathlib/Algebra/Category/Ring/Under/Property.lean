@@ -146,7 +146,6 @@ variable (P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop
 variable {P}
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 lemma CommRingCat.preservesLimit_parallelPair_tensorProd_iff_tensorEqualizer_bijective
     {R S : CommRingCat.{u}} [Algebra R S] {A B : Under R} {f g : A ⟶ B} :
     PreservesLimit (parallelPair f g) (tensorProd R S) ↔
@@ -155,21 +154,22 @@ lemma CommRingCat.preservesLimit_parallelPair_tensorProd_iff_tensorEqualizer_bij
   let hc : IsLimit c := Under.equalizerForkIsLimit f g
   let ι : R.mkUnder (AlgHom.equalizer (toAlgHom f) (toAlgHom g)) ⟶ A :=
     (AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder
-  let h' := (R.tensorProd S).map ι
-  have w' : h' ≫ (tensorProd R S).map f = h' ≫ (tensorProd R S).map g := by
+  let h' : S.mkUnder (TensorProduct R S (AlgHom.equalizer (toAlgHom f) (toAlgHom g))) ⟶
+      S.mkUnder (TensorProduct R S A.right) := (R.tensorProd S).map ι
+  let f' := Algebra.TensorProduct.map (.id S S) (toAlgHom f)
+  let g' := Algebra.TensorProduct.map (.id S S) (toAlgHom g)
+  have w' : h' ≫ f'.toUnder = h' ≫ g'.toUnder := by
     simpa using! congr((R.tensorProd S).map $(CommRingCat.Under.equalizer_comp f g))
   let e : IsLimit ((R.tensorProd S).mapCone c) ≃ IsLimit (Fork.ofι h' w') :=
     isLimitMapConeForkEquiv (tensorProd R S) (Under.equalizer_comp f g)
   rw [preservesLimit_iff_isLimit_mapCone hc, e.nonempty_congr,
-    (Under.equalizerForkIsLimit _ _).nonempty_isLimit_iff_isIso_lift]
-  have heq : (Under.equalizerForkIsLimit _ _).lift (Fork.ofι h' w') =
-      (AlgHom.tensorEqualizer S S (toAlgHom f) (toAlgHom g)).toUnder ≫
-        Under.homMk (CommRingCat.ofHom (.id _)) := by
-    refine Fork.IsLimit.hom_ext (Under.equalizerForkIsLimit _ _) ?_
+    (Under.equalizerFork'IsLimit f' g').nonempty_isLimit_iff_isIso_lift]
+  have heq : (Under.equalizerFork'IsLimit f' g').lift (Fork.ofι h' w') =
+      (AlgHom.tensorEqualizer S S (toAlgHom f) (toAlgHom g)).toUnder := by
+    refine Fork.IsLimit.hom_ext (Under.equalizerFork'IsLimit f' g') ?_
     rw [Fork.IsLimit.lift_ι]
-    ext : 2
-    dsimp
-    ext x <;> rfl
+    ext x
+    exact (AlgHom.coe_tensorEqualizer S S _ _ x).symm
   rw [heq, ← isIso_iff_of_reflects_iso _ (CategoryTheory.Under.forget S),
     ConcreteCategory.isIso_iff_bijective]
   rfl
