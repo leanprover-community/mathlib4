@@ -44,14 +44,9 @@ section Single
 variable [Zero M] {a a' : α} {b : M}
 
 /-- `single a b` is the finitely supported function with value `b` at `a` and zero otherwise. -/
-def single (a : α) (b : M) : α →₀ M where
-  support :=
-    haveI := Classical.decEq M
-    if b = 0 then ∅ else {a}
-  toFun :=
-    haveI := Classical.decEq α
-    Pi.single a b
-  mem_support_toFun a' := by grind
+def single (a : α) (b : M) : α →₀ M :=
+  haveI := Classical.decEq α
+  onFinset {a} (Pi.single a b) fun a' => by grind
 
 @[grind =]
 theorem single_apply [Decidable (a' = a)] : single a b a' = if a' = a then b else 0 := by
@@ -94,8 +89,8 @@ theorem single_of_single_apply (a a' : α) (b : M) :
   classical
   grind
 
-@[simp] lemma support_single (a : α) (hb : b ≠ 0) : (single a b).support = {a} :=
-  ite_eq_right hb
+@[simp] lemma support_single (a : α) (hb : b ≠ 0) : (single a b).support = {a} := by
+  classical ext; simp [single_apply, hb]
 
 theorem support_single_subset : (single a b).support ⊆ {a} := by
   classical
@@ -271,16 +266,9 @@ If `b = 0`, this amounts to removing `a` from the `Finsupp.support`.
 Otherwise, if `a` was not in the `Finsupp.support`, it is added to it.
 
 This is the finitely-supported version of `Function.update`. -/
-def update (f : α →₀ M) (a : α) (b : M) : α →₀ M where
-  support := by
-    haveI := Classical.decEq α; haveI := Classical.decEq M
-    exact if b = 0 then f.support.erase a else insert a f.support
-  toFun :=
-    haveI := Classical.decEq α
-    Function.update f a b
-  mem_support_toFun i := by
-    classical
-    grind
+def update (f : α →₀ M) (a : α) (b : M) : α →₀ M :=
+  haveI := Classical.decEq α
+  onFinset (insert a f.support) (Function.update f a b) fun i => by grind
 
 @[grind =]
 theorem update_apply [DecidableEq α] : (f.update a b) i = if i = a then b else f i := by
@@ -297,7 +285,8 @@ theorem update_self : f.update a (f a) = f := by
   grind
 
 @[simp]
-theorem zero_update : update 0 a b = single a b := rfl
+theorem zero_update : update 0 a b = single a b := by
+  classical ext; simp [update_apply, single_apply]
 
 theorem support_update [DecidableEq α] [DecidableEq M] :
     support (f.update a b) = if b = 0 then f.support.erase a else insert a f.support := by
@@ -339,20 +328,14 @@ variable [Zero M]
 `erase a f` is the finitely supported function equal to `f` except at `a` where it is equal to `0`.
 If `a` is not in the support of `f` then `erase a f = f`.
 -/
-def erase (a : α) (f : α →₀ M) : α →₀ M where
-  support :=
-    haveI := Classical.decEq α
-    f.support.erase a
-  toFun a' :=
-    haveI := Classical.decEq α
-    if a' = a then 0 else f a'
-  mem_support_toFun a' := by
-    grind
+def erase (a : α) (f : α →₀ M) : α →₀ M :=
+  haveI := Classical.decEq α
+  onFinset (f.support.erase a) (fun a' => if a' = a then 0 else f a') fun a' => by grind
 
 @[grind =]
 theorem erase_apply [DecidableEq α] {a a' : α} {f : α →₀ M} :
     f.erase a a' = if a' = a then 0 else f a' := by
-  rw [erase, coe_mk]
+  rw [erase, onFinset_apply]
   simp only [ite_eq_ite]
 
 @[simp]

@@ -126,24 +126,30 @@ def ofSymShapeEquiv (μ : Partition n) (e : σ ≃ τ) :
 /-- Convert a `Partition n` to a member of `(Finset.Icc 1 n).finsuppAntidiag n`
 (see `Nat.Partition.toFinsuppAntidiag_mem_finsuppAntidiag` for the proof).
 `p.toFinsuppAntidiag i` is defined as `i` times the number of occurrence of `i` in `p`. -/
-@[simps]
-def toFinsuppAntidiag {n : ℕ} (p : Partition n) : ℕ →₀ ℕ where
-  toFun m := p.parts.count m * m
-  support := p.parts.toFinset
-  mem_support_toFun m := by
+def toFinsuppAntidiag {n : ℕ} (p : Partition n) : ℕ →₀ ℕ :=
+  .mk p.parts.toFinset (fun m ↦ p.parts.count m * m) fun m ↦ by
     suffices m ∈ p.parts → m ≠ 0 by simpa
     grind
 
+@[simp]
+theorem toFinsuppAntidiag_apply {n : ℕ} (p : Partition n) (m : ℕ) :
+    p.toFinsuppAntidiag m = p.parts.count m * m :=
+  rfl
+
+@[simp]
+theorem toFinsuppAntidiag_support {n : ℕ} (p : Partition n) :
+    p.toFinsuppAntidiag.support = p.parts.toFinset :=
+  Finsupp.support_mk ..
+
 theorem toFinsuppAntidiag_injective (n : ℕ) : Function.Injective (toFinsuppAntidiag (n := n)) := by
-  unfold toFinsuppAntidiag
   intro p q h
-  rw [Finsupp.mk.injEq] at h
-  obtain ⟨hfinset, hcount⟩ := h
+  have hfinset : p.parts.toFinset = q.parts.toFinset := by
+    simpa using congr(($h).support)
   rw [Nat.Partition.ext_iff, Multiset.ext]
   intro m
   obtain rfl | h0 := Nat.eq_zero_or_pos m
   · grind [Multiset.count_eq_zero]
-  · exact Nat.eq_of_mul_eq_mul_right h0 <| funext_iff.mp hcount m
+  · exact Nat.eq_of_mul_eq_mul_right h0 <| by simpa using congr($h m)
 
 theorem toFinsuppAntidiag_mem_finsuppAntidiag {n : ℕ} (p : Partition n) :
     p.toFinsuppAntidiag ∈ (Finset.Icc 1 n).finsuppAntidiag n := by

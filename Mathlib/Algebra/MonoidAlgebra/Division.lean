@@ -66,7 +66,7 @@ variable [IsCancelAdd G]
 @[simp]
 theorem support_coeff_divOf (g : G) (x : k[G]) :
     (x /ᵒᶠ g).coeff.support = x.coeff.support.preimage (g + ·) (add_right_injective g).injOn :=
-  rfl
+  Finsupp.comapDomain_support ..
 
 @[deprecated (since := "2026-06-18")] alias support_divOf := support_coeff_divOf
 

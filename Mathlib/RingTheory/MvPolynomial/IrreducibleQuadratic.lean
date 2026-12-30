@@ -115,7 +115,8 @@ lemma irreducible_of_disjoint_support [IsDomain R]
       have aux : ψ.coeff d₂ ≠ 0 := by simpa [hdψ, H] using hd₂
       simp only [hq, coeff_monomial_mul', ne_eq, ite_eq_right_iff, Classical.not_imp] at aux
       simpa using disjoint hd₂ hd H (Finsupp.support_mono aux.1)
-        ((Finsupp.support_mono hm).trans (d.support.erase_subset i))
+        ((Finsupp.support_mono hm).trans <|
+          Finsupp.support_erase.trans_subset (d.support.erase_subset i))
     have hb' : IsUnit b := isPrimitive _ fun k ↦
       if hk : k = d then hk ▸ hb else hf ▸ by simp [hq, hφ, hk]
     simpa

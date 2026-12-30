@@ -361,7 +361,7 @@ theorem sub_one_norm_isPrimePow (hn : IsPrimePow n) [IsCyclotomicExtension {n} K
   nth_rw 1 [← IsPrimePow.minFac_pow_factorization_eq hn]
   obtain ⟨k, hk⟩ : ∃ k, n.factorization n.minFac = k + 1 :=
     exists_eq_succ_of_ne_zero
-      ((n.factorization.mem_support_toFun n.minFac).1 <|
+      (Finsupp.mem_support_iff.1 <|
         mem_primeFactors_iff_mem_primeFactorsList.2 <|
           (mem_primeFactorsList (IsPrimePow.ne_zero hn)).2 ⟨hprime.out, minFac_dvd _⟩)
   simp [hk]

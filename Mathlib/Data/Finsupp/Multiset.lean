@@ -134,7 +134,7 @@ variable [DecidableEq α]
 the multiplicities of the elements of `s`. -/
 @[simps symm_apply]
 def toFinsupp : Multiset α ≃+ (α →₀ ℕ) where
-  toFun s := ⟨s.toFinset, fun a => s.count a, fun a => by simp⟩
+  toFun s := .mk s.toFinset (fun a => s.count a) fun a => by simp
   invFun f := Finsupp.toMultiset f
   map_add' _ _ := Finsupp.ext fun _ => count_add _ _ _
   right_inv f :=
@@ -147,7 +147,8 @@ def toFinsupp : Multiset α ≃+ (α →₀ ℕ) where
     Multiset.toFinset_sum_count_nsmul_eq]
 
 @[simp]
-theorem toFinsupp_support (s : Multiset α) : s.toFinsupp.support = s.toFinset := rfl
+theorem toFinsupp_support (s : Multiset α) : s.toFinsupp.support = s.toFinset :=
+  Finsupp.support_mk ..
 
 @[simp]
 theorem toFinsupp_apply (s : Multiset α) (a : α) : toFinsupp s a = s.count a := rfl

@@ -195,12 +195,12 @@ lemma ker_eval₂Hom_universalFactorizationMap :
     · simp_all only [RingHom.mem_ker, map_zero, sub_zero]
     clear hx
     induction x using MvPolynomial.induction_on with
-    | add p q _ _ => simp only [map_add, add_sub_add_comm]; exact add_mem ‹_› ‹_›
+    | add p q hp hq => simp only [map_add, add_sub_add_comm]; exact add_mem hp hq
     | mul_X p i _ => simp only [map_mul, H, map_X, ← sub_mul]; exact Ideal.mul_mem_right _ _ ‹_›
     | C x =>
     induction x using MvPolynomial.induction_on with
     | C a => simp [f]
-    | add p q _ _ => simp only [map_add, add_sub_add_comm]; exact add_mem ‹_› ‹_›
+    | add p q hp hq => simp only [map_add, add_sub_add_comm]; exact add_mem hp hq
     | mul_X p i IH =>
       simp only [map_mul]
       exact Ideal.mul_sub_mul_mem _ IH (Ideal.subset_span ⟨i, by simp [f]⟩)

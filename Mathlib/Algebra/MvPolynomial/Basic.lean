@@ -464,10 +464,11 @@ def support (p : MvPolynomial σ R) : Finset (σ →₀ ℕ) :=
 theorem finsupp_support_eq_support (p : MvPolynomial σ R) : p.coeff.support = p.support :=
   rfl
 
-theorem support_monomial [h : Decidable (a = 0)] :
+theorem support_monomial [Decidable (a = 0)] :
     (monomial s a).support = if a = 0 then ∅ else {s} := by
-  rw [← Subsingleton.elim (Classical.decEq R a 0) h]
-  rfl
+  split_ifs with h
+  · simp [support, h]
+  · exact Finsupp.support_single s h
 
 lemma support_C (c : R) [h : Decidable (c = 0)] :
     (C (σ := σ) c).support = if c = 0 then ∅ else {0} :=
@@ -492,9 +493,8 @@ theorem support_zero : (0 : MvPolynomial σ R).support = ∅ :=
   rfl
 
 @[simp]
-lemma support_one [Nontrivial R] : (1 : MvPolynomial σ R).support = {0} := by
-  classical
-  simp [show support (1 : MvPolynomial σ R) = if (1 : R) = 0 then ∅ else {0} from rfl]
+lemma support_one [Nontrivial R] : (1 : MvPolynomial σ R).support = {0} :=
+  Finsupp.support_single _ one_ne_zero
 
 theorem support_smul {S₁ : Type*} [SMulZeroClass S₁ R] {a : S₁} {f : MvPolynomial σ R} :
     (a • f).support ⊆ f.support :=

@@ -277,8 +277,9 @@ theorem degree_comapDomain_le_of_canonicallyOrderedAdd {τ : Type*} {f : σ → 
     [PartialOrder M] [CanonicallyOrderedAdd M] {x : τ →₀ M} (hf : Set.InjOn f (f ⁻¹' x.support)) :
       degree (x.comapDomain f hf) ≤ degree x := by
   classical
-  simpa [degree, comapDomain, Finset.sum_preimage' f x.support hf x] using
-    Finset.sum_le_sum_of_subset (Finset.filter_subset ..)
+  simp_rw [degree_apply, comapDomain_support, comapDomain_apply]
+  rw [Finset.sum_preimage' f x.support hf x]
+  exact Finset.sum_le_sum_of_subset (Finset.filter_subset ..)
 
 lemma degree_mono {R : Type*} [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R] :
     Monotone (Finsupp.degree (σ := σ) (R := R)) :=

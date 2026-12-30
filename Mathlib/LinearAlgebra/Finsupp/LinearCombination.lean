@@ -269,7 +269,7 @@ theorem linearCombination_comp (f : α' → α) :
 theorem linearCombination_comapDomain (f : α → α') (l : α' →₀ R)
     (hf : Set.InjOn f (f ⁻¹' ↑l.support)) : linearCombination R v (Finsupp.comapDomain f l hf) =
       (l.support.preimage f hf).sum fun i => l (f i) • v i := by
-  rw [linearCombination_apply]; rfl
+  rw [linearCombination_apply, Finsupp.sum, comapDomain_support]; rfl
 
 theorem linearCombination_onFinset {s : Finset α} {f : α → R} (g : α → M)
     (hf : ∀ a, f a ≠ 0 → a ∈ s) :

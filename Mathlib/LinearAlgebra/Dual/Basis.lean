@@ -236,10 +236,8 @@ variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable {e : ι → M} {ε : ι → Dual R M}
 
 /-- The coefficients of `v` on the basis `e` -/
-def coeffs (h : DualBases e ε) (m : M) : ι →₀ R where
-  toFun i := ε i m
-  support := (h.finite m).toFinset
-  mem_support_toFun i := by rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+def coeffs (h : DualBases e ε) (m : M) : ι →₀ R :=
+  .ofSupportFinite (ε · m) (h.finite m)
 
 @[simp]
 theorem coeffs_apply (h : DualBases e ε) (m : M) (i : ι) : h.coeffs m i = ε i m :=

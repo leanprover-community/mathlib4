@@ -131,6 +131,11 @@ lemma ne_iff {f g : α →₀ M} : f ≠ g ↔ ∃ a, f a ≠ g a := DFunLike.ne
 theorem coe_mk (f : α → M) (s : Finset α) (h : ∀ a, a ∈ s ↔ f a ≠ 0) : ⇑(⟨s, f, h⟩ : α →₀ M) = f :=
   rfl
 
+@[simp]
+theorem support_mk (s : Finset α) (f : α → M) (h : ∀ a, a ∈ s ↔ f a ≠ 0) :
+    (mk s f h).support = s :=
+  rfl
+
 instance instZero : Zero (α →₀ M) :=
   ⟨⟨∅, 0, fun _ => ⟨fun h ↦ (notMem_empty _ h).elim, fun H => (H rfl).elim⟩⟩⟩
 
@@ -267,10 +272,8 @@ section OfSupportFinite
 variable [Zero M]
 
 /-- The natural `Finsupp` induced by the function `f` given that it has finite support. -/
-noncomputable def ofSupportFinite (f : α → M) (hf : (Function.support f).Finite) : α →₀ M where
-  support := hf.toFinset
-  toFun := f
-  mem_support_toFun _ := hf.mem_toFinset
+noncomputable def ofSupportFinite (f : α → M) (hf : (Function.support f).Finite) : α →₀ M :=
+  .mk hf.toFinset f fun _ => hf.mem_toFinset
 
 @[simp]
 theorem ofSupportFinite_coe {f : α → M} {hf : (Function.support f).Finite} :
@@ -409,22 +412,16 @@ variable [Zero M] [Zero N]
 /-- Given `f : α ↪ β` and `v : α →₀ M`, `Finsupp.embDomain f v : β →₀ M`
 is the finitely supported function whose value at `f a : β` is `v a`.
 For a `b : β` outside the range of `f`, it is zero. -/
-def embDomain (f : α ↪ β) (v : α →₀ M) : β →₀ M where
-  support := v.support.map f
-  toFun b :=
+def embDomain (f : α ↪ β) (v : α →₀ M) : β →₀ M :=
+  .mk (v.support.map f) (fun b =>
     haveI := Classical.decEq β
     match v.support.val.find? (fun a => f a = b) (by intro x; grind) with
     | some a => v a
-    | none => 0
-  mem_support_toFun a₂ := by grind
+    | none => 0) fun a₂ => by grind
 
 @[simp]
 theorem support_embDomain (f : α ↪ β) (v : α →₀ M) : (embDomain f v).support = v.support.map f :=
-  rfl
-
-@[simp]
-theorem embDomain_zero (f : α ↪ β) : (embDomain f 0 : β →₀ M) = 0 :=
-  rfl
+  support_mk ..
 
 open scoped Classical in
 @[grind =]
@@ -433,6 +430,10 @@ theorem embDomain_apply (f : α ↪ β) (v : α →₀ M) (b : β) :
   simp only [embDomain, coe_mk]
   -- TODO: investigate why `grind` needs `split_ifs` first; this should never happen.
   split_ifs <;> grind
+
+@[simp]
+theorem embDomain_zero (f : α ↪ β) : (embDomain f 0 : β →₀ M) = 0 := by
+  ext; simp [embDomain_apply]
 
 @[simp, grind =]
 theorem embDomain_apply_self (f : α ↪ β) (v : α →₀ M) (a : α) : embDomain f v (f a) = v a := by

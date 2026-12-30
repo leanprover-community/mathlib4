@@ -135,10 +135,8 @@ namespace Finsupp
 
 /-- Given `f : α ≃ β`, we can map `l : α →₀ M` to `equivMapDomain f l : β →₀ M` (computably)
 by mapping the support forwards and the function backwards. -/
-def equivMapDomain (f : α ≃ β) (l : α →₀ M) : β →₀ M where
-  support := l.support.map f.toEmbedding
-  toFun a := l (f.symm a)
-  mem_support_toFun a := by simp only [Finset.mem_map_equiv, mem_support_toFun]; rfl
+def equivMapDomain (f : α ≃ β) (l : α →₀ M) : β →₀ M :=
+  .mk (l.support.map f.toEmbedding) (l ∘ f.symm) fun a => by simp [Finset.mem_map_equiv]
 
 @[simp]
 theorem equivMapDomain_apply (f : α ≃ β) (l : α →₀ M) (b : β) :
@@ -507,15 +505,15 @@ section ComapDomain
 /-- Given `f : α → β`, `l : β →₀ M` and a proof `hf` that `f` is injective on
 the preimage of `l.support`, `comapDomain f l hf` is the finitely supported function
 from `α` to `M` given by composing `l` with `f`. -/
-@[simps support]
 def comapDomain [Zero M] (f : α → β) (l : β →₀ M) (hf : Set.InjOn f (f ⁻¹' ↑l.support)) :
-    α →₀ M where
-  support := l.support.preimage f hf
-  toFun a := l (f a)
-  mem_support_toFun := by
-    intro a
-    rw [Finset.mem_preimage]
-    exact l.mem_support_toFun (f a)
+    α →₀ M :=
+  onFinset (l.support.preimage f hf) (l ∘ f) fun a => by simp
+
+@[simp]
+theorem comapDomain_support [Zero M] (f : α → β) (l : β →₀ M)
+    (hf : Set.InjOn f (f ⁻¹' ↑l.support)) :
+    (comapDomain f l hf).support = l.support.preimage f hf := by
+  ext; simp [comapDomain]
 
 @[simp]
 theorem comapDomain_apply [Zero M] (f : α → β) (l : β →₀ M) (hf : Set.InjOn f (f ⁻¹' ↑l.support))
@@ -525,12 +523,13 @@ theorem comapDomain_apply [Zero M] (f : α → β) (l : β →₀ M) (hf : Set.I
 @[to_additive]
 theorem prod_comapDomain [Zero M] [CommMonoid N] (f : α → β) (l : β →₀ M) (g : β → M → N)
     (hf : Set.BijOn f (f ⁻¹' ↑l.support) ↑l.support) :
-    (comapDomain f l hf.injOn).prod (g ∘ f) = l.prod g :=
-  Finset.prod_preimage_of_bij f _ hf fun x => g x (l x)
+    (comapDomain f l hf.injOn).prod (g ∘ f) = l.prod g := by
+  rw [Finsupp.prod, comapDomain_support]
+  exact Finset.prod_preimage_of_bij f _ hf fun x => g x (l x)
 
 theorem eq_zero_of_comapDomain_eq_zero [Zero M] (f : α → β) (l : β →₀ M)
     (hf : Set.BijOn f (f ⁻¹' ↑l.support) ↑l.support) : comapDomain f l hf.injOn = 0 → l = 0 := by
-  rw [← support_eq_empty, ← support_eq_empty, comapDomain]
+  rw [← support_eq_empty, ← support_eq_empty, comapDomain_support]
   simp_rw [Finset.ext_iff, Finset.notMem_empty, iff_false, mem_preimage]
   intro h a ha
   obtain ⟨b, hb⟩ := hf.2.2 ha
@@ -541,7 +540,7 @@ lemma comapDomain_single_of_notMem_range [Zero M] {f : α → β} {b : β} (hb :
     (m : M) (hf) : comapDomain f (single b m) hf = 0 := by
   classical
   ext a
-  simp only [comapDomain, single_apply, coe_mk, zero_apply, ite_eq_right_iff]
+  simp only [comapDomain_apply, single_apply, zero_apply, ite_eq_right_iff]
   rintro rfl
   simp at hb
 
@@ -661,14 +660,8 @@ variable [Zero M] (p : α → Prop) [DecidablePred p] (f : α →₀ M)
 /--
 `Finsupp.filter p f` is the finitely supported function that is `f a` if `p a` is true and `0`
 otherwise. -/
-def filter (p : α → Prop) [DecidablePred p] (f : α →₀ M) : α →₀ M where
-  toFun a := if p a then f a else 0
-  support := f.support.filter p
-  mem_support_toFun a := by
-    split_ifs with h
-    all_goals
-      simp only [h, mem_filter, mem_support_iff]
-      tauto
+def filter (p : α → Prop) [DecidablePred p] (f : α →₀ M) : α →₀ M :=
+  .mk (f.support.filter p) (fun a => if p a then f a else 0) fun a => by simp [and_comm]
 
 theorem filter_apply (a : α) : f.filter p a = if p a then f a else 0 := rfl
 
@@ -697,7 +690,7 @@ theorem filter_apply_pos {a : α} (h : p a) : f.filter p a = f a := ite_eq_left 
 theorem filter_apply_neg {a : α} (h : ¬p a) : f.filter p a = 0 := ite_eq_right h
 
 @[simp]
-theorem support_filter : (f.filter p).support = {x ∈ f.support | p x} := rfl
+theorem support_filter : (f.filter p).support = {x ∈ f.support | p x} := support_mk ..
 
 theorem filter_zero : (0 : α →₀ M).filter p = 0 := by
   rw [← support_eq_empty, support_filter, support_zero, Finset.filter_empty]
@@ -783,24 +776,21 @@ variable [Zero M] {p : α → Prop}
 
 /--
 `subtypeDomain p f` is the restriction of the finitely supported function `f` to subtype `p`. -/
-def subtypeDomain (p : α → Prop) (f : α →₀ M) : Subtype p →₀ M where
-  support :=
-    haveI := Classical.decPred p
-    f.support.subtype p
-  toFun := f ∘ Subtype.val
-  mem_support_toFun a := by simp only [@mem_subtype _ _ (Classical.decPred p), mem_support_iff]; rfl
+def subtypeDomain (p : α → Prop) (f : α →₀ M) : Subtype p →₀ M :=
+  haveI := Classical.decPred p
+  onFinset (f.support.subtype p) (f ∘ Subtype.val) fun a => by simp
 
 @[simp]
 theorem support_subtypeDomain [D : DecidablePred p] {f : α →₀ M} :
-    (subtypeDomain p f).support = f.support.subtype p := by rw [Subsingleton.elim D] <;> rfl
+    (subtypeDomain p f).support = f.support.subtype p := by ext; simp [subtypeDomain]
 
 @[simp]
 theorem subtypeDomain_apply {a : Subtype p} {v : α →₀ M} : (subtypeDomain p v) a = v a.val :=
   rfl
 
 @[simp]
-theorem subtypeDomain_zero : subtypeDomain p (0 : α →₀ M) = 0 :=
-  rfl
+theorem subtypeDomain_zero : subtypeDomain p (0 : α →₀ M) = 0 := by
+  ext; simp
 
 theorem subtypeDomain_eq_iff_forall {f g : α →₀ M} :
     f.subtypeDomain p = g.subtypeDomain p ↔ ∀ x, p x → f x = g x := by
@@ -814,12 +804,12 @@ theorem subtypeDomain_eq_iff {f g : α →₀ M}
         fun hag ↦ (notMem_support_iff.mp haf).trans (notMem_support_iff.mp hag).symm,
       fun H _ _ ↦ congr($H _)⟩
 
-theorem subtypeDomain_eq_zero_iff' {f : α →₀ M} : f.subtypeDomain p = 0 ↔ ∀ x, p x → f x = 0 :=
-  subtypeDomain_eq_iff_forall (g := 0)
+theorem subtypeDomain_eq_zero_iff' {f : α →₀ M} : f.subtypeDomain p = 0 ↔ ∀ x, p x → f x = 0 := by
+  simpa using subtypeDomain_eq_iff_forall (g := 0)
 
 theorem subtypeDomain_eq_zero_iff {f : α →₀ M} (hf : ∀ x ∈ f.support, p x) :
-    f.subtypeDomain p = 0 ↔ f = 0 :=
-  subtypeDomain_eq_iff (g := 0) hf (by simp)
+    f.subtypeDomain p = 0 ↔ f = 0 := by
+  simpa using subtypeDomain_eq_iff (g := 0) hf (by simp)
 
 @[to_additive]
 theorem prod_subtypeDomain_index [CommMonoid N] {v : α →₀ M} {h : α → M → N}
@@ -934,12 +924,17 @@ variable [Zero M]
 /-- Given a finitely supported function `f` from `α` to the type of
 finitely supported functions from `β` to `M`,
 `uncurry f` is the "uncurried" finitely supported function from `α × β` to `M`. -/
-protected def uncurry (f : α →₀ β →₀ M) : α × β →₀ M where
-  toFun x := f x.1 x.2
-  support := f.support.disjiUnion (fun a ↦ (f a).support.map <| .sectR a _) <| by
-    intro a₁ _ a₂ _ hne
-    simp [Finset.disjoint_iff_ne, hne]
-  mem_support_toFun := by aesop
+protected def uncurry (f : α →₀ β →₀ M) : α × β →₀ M :=
+  .mk (f.support.disjiUnion (fun a ↦ (f a).support.map <| .sectR a _) <| by
+      intro a₁ _ a₂ _ hne
+      simp [Finset.disjoint_iff_ne, hne])
+    (fun x ↦ f x.1 x.2) (by aesop)
+
+protected theorem support_uncurry (f : α →₀ β →₀ M) :
+    f.uncurry.support = f.support.disjiUnion (fun a ↦ (f a).support.map <| .sectR a _) (by
+      intro a₁ _ a₂ _ hne
+      simp [Finset.disjoint_iff_ne, hne]) :=
+  support_mk ..
 
 protected theorem uncurry_apply (f : α →₀ β →₀ M) (x : α × β) : f.uncurry x = f x.1 x.2 := rfl
 
@@ -956,7 +951,7 @@ lemma uncurry_single (a : α) (b : β) (m : M) :
 
 theorem sum_uncurry_index [AddCommMonoid N] (f : α →₀ β →₀ M) (g : α × β → M → N) :
     f.uncurry.sum (fun p c => g p c) = f.sum fun a f => f.sum fun b ↦ g (a, b) := by
-  simp [Finsupp.sum, Finsupp.uncurry, Finset.sum_disjiUnion]
+  simp [Finsupp.sum, Finsupp.support_uncurry, Finset.sum_disjiUnion]
 
 theorem sum_uncurry_index' [AddCommMonoid N] (f : α →₀ β →₀ M) (g : α → β → M → N) :
     f.uncurry.sum (fun p c => g p.1 p.2 c) = f.sum fun a f => f.sum (g a) :=
@@ -972,20 +967,18 @@ open scoped Classical in
 /-- Given a finitely supported function `f` from a product type `α × β` to `γ`,
 `curry f` is the "curried" finitely supported function from `α` to the type of
 finitely supported functions from `β` to `γ`. -/
-protected def curry (f : α × β →₀ M) : α →₀ β →₀ M where
-  toFun a :=
-    { toFun b := f (a, b)
-      support := f.support.filterMap (fun x ↦ if x.1 = a then x.2 else none) <| by simp
-      mem_support_toFun := by simp }
-  support := f.support.image Prod.fst
-  mem_support_toFun := by simp [DFunLike.ext_iff]
+protected def curry (f : α × β →₀ M) : α →₀ β →₀ M :=
+  onFinset (f.support.image Prod.fst)
+    (fun a ↦ onFinset (f.support.image Prod.snd) (fun b ↦ f (a, b)) fun b hb ↦
+      Finset.mem_image.2 ⟨(a, b), by simpa using hb, rfl⟩)
+    (by simp [DFunLike.ext_iff])
 
 @[simp]
 theorem curry_apply (f : α × β →₀ M) (x : α) (y : β) : f.curry x y = f (x, y) := rfl
 
 @[simp]
 lemma support_curry [DecidableEq α] (f : α × β →₀ M) :
-    f.curry.support = f.support.image Prod.fst := by unfold Finsupp.curry; congr!
+    f.curry.support = f.support.image Prod.fst := by ext; simp [DFunLike.ext_iff]
 
 @[simp]
 theorem curry_uncurry (f : α →₀ β →₀ M) : f.uncurry.curry = f := by
@@ -1041,11 +1034,13 @@ section Sum
 variable [Zero γ]
 
 /-- `Finsupp.sumElim f g` maps `inl x` to `f x` and `inr y` to `g y`. -/
-@[simps support]
-def sumElim (f : α →₀ γ) (g : β →₀ γ) : α ⊕ β →₀ γ where
-  support := f.support.disjSum g.support
-  toFun := Sum.elim f g
-  mem_support_toFun := by simp
+def sumElim (f : α →₀ γ) (g : β →₀ γ) : α ⊕ β →₀ γ :=
+  .mk (f.support.disjSum g.support) (Sum.elim f g) (by simp)
+
+@[simp]
+theorem sumElim_support (f : α →₀ γ) (g : β →₀ γ) :
+    (sumElim f g).support = f.support.disjSum g.support :=
+  support_mk ..
 
 @[simp, norm_cast]
 theorem coe_sumElim (f : α →₀ γ) (g : β →₀ γ) : ⇑(sumElim f g) = Sum.elim f g := rfl
@@ -1197,16 +1192,29 @@ variable {M : Type*} [Zero M] {P : α → Prop} [DecidablePred P]
 
 /-- Combine finitely supported functions over `{a // P a}` and `{a // ¬P a}`, by case-splitting on
 `P a`. -/
-@[simps]
-def piecewise (f : Subtype P →₀ M) (g : {a // ¬ P a} →₀ M) : α →₀ M where
-  toFun a := if h : P a then f ⟨a, h⟩ else g ⟨a, h⟩
-  support := (f.support.map (.subtype _)).disjUnion (g.support.map (.subtype _)) <| by
-    simp_rw [Finset.disjoint_left, mem_map, forall_exists_index, Embedding.coe_subtype,
-      Subtype.forall, Subtype.exists]
-    rintro _ a ha ⟨-, rfl⟩ ⟨b, hb, -, rfl⟩
-    exact hb ha
-  mem_support_toFun a := by
-    by_cases ha : P a <;> simp [ha]
+def piecewise (f : Subtype P →₀ M) (g : {a // ¬ P a} →₀ M) : α →₀ M :=
+  .mk ((f.support.map (.subtype _)).disjUnion (g.support.map (.subtype _)) <| by
+      simp_rw [Finset.disjoint_left, mem_map, forall_exists_index, Embedding.coe_subtype,
+        Subtype.forall, Subtype.exists]
+      rintro _ a ha ⟨-, rfl⟩ ⟨b, hb, -, rfl⟩
+      exact hb ha)
+    (fun a ↦ if h : P a then f ⟨a, h⟩ else g ⟨a, h⟩)
+    fun a ↦ by by_cases ha : P a <;> simp [ha]
+
+@[simp]
+theorem piecewise_apply (f : Subtype P →₀ M) (g : {a // ¬ P a} →₀ M) (a : α) :
+    f.piecewise g a = if h : P a then f ⟨a, h⟩ else g ⟨a, h⟩ :=
+  rfl
+
+@[simp]
+theorem piecewise_support (f : Subtype P →₀ M) (g : {a // ¬ P a} →₀ M) :
+    (f.piecewise g).support =
+      (f.support.map (.subtype _)).disjUnion (g.support.map (.subtype _)) (by
+        simp_rw [Finset.disjoint_left, mem_map, forall_exists_index, Embedding.coe_subtype,
+          Subtype.forall, Subtype.exists]
+        rintro _ a ha ⟨-, rfl⟩ ⟨b, hb, -, rfl⟩
+        exact hb ha) :=
+  support_mk ..
 
 @[simp]
 theorem subtypeDomain_piecewise (f : Subtype P →₀ M) (g : {a // ¬ P a} →₀ M) :
@@ -1346,7 +1354,7 @@ def splitSupport (l : (Σ i, αs i) →₀ M) : Finset ι :=
 set_option backward.isDefEq.respectTransparency false in
 theorem mem_splitSupport_iff_ne_zero (i : ι) : i ∈ splitSupport l ↔ split l i ≠ 0 := by
   classical rw [splitSupport, mem_image, Ne, ← support_eq_empty, ← Ne,
-    Finset.ne_empty_iff_nonempty, split, comapDomain, Finset.Nonempty]
+    Finset.ne_empty_iff_nonempty, split, comapDomain_support, Finset.Nonempty]
   simp only [Finset.mem_preimage, exists_and_right, exists_eq_right, mem_support_iff,
     Sigma.exists, Ne]
 
@@ -1357,17 +1365,14 @@ alias mem_splitSupport_iff_nonzero := mem_splitSupport_iff_ne_zero
 an `ι`-indexed family `g` of functions from `(αs i →₀ β)` to `γ`, `split_comp` defines a
 finitely supported function from the index type `ι` to `γ` given by composing `g i` with
 `split l i`. -/
-def splitComp [Zero N] (g : ∀ i, (αs i →₀ M) → N) (hg : ∀ i x, x = 0 ↔ g i x = 0) : ι →₀ N where
-  support := splitSupport l
-  toFun i := g i (split l i)
-  mem_support_toFun := by
-    intro i
+def splitComp [Zero N] (g : ∀ i, (αs i →₀ M) → N) (hg : ∀ i x, x = 0 ↔ g i x = 0) : ι →₀ N :=
+  .mk (splitSupport l) (fun i ↦ g i (split l i)) fun i ↦ by
     rw [mem_splitSupport_iff_ne_zero, not_iff_not, hg]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem sigma_support : l.support = l.splitSupport.sigma fun i => (l.split i).support := by
-  simp_rw [Finset.ext_iff, splitSupport, split, comapDomain, Sigma.forall, mem_sigma, mem_image,
-    mem_preimage]
+  simp_rw [Finset.ext_iff, splitSupport, split, comapDomain_support, Sigma.forall, mem_sigma,
+    mem_image, mem_preimage]
   tauto
 
 theorem sigma_sum [AddCommMonoid N] (f : (Σ i : ι, αs i) → M → N) :

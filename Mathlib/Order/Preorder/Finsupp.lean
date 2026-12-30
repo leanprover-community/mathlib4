@@ -57,9 +57,9 @@ instance preorder : Preorder (ι →₀ M) where
 lemma lt_def : f < g ↔ f ≤ g ∧ ∃ i, f i < g i := Pi.lt_def
 @[simp, norm_cast] lemma coe_lt_coe : ⇑f < g ↔ f < g := .rfl
 
-lemma coe_mono : Monotone (Finsupp.toFun : (ι →₀ M) → ι → M) := fun _ _ ↦ id
+lemma coe_mono : Monotone ((⇑) : (ι →₀ M) → ι → M) := fun _ _ ↦ id
 
-lemma coe_strictMono : StrictMono (Finsupp.toFun : (ι →₀ M) → ι → M) := fun _ _ ↦ id
+lemma coe_strictMono : StrictMono ((⇑) : (ι →₀ M) → ι → M) := fun _ _ ↦ id
 
 end Preorder
 

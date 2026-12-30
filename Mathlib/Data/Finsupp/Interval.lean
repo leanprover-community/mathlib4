@@ -40,13 +40,15 @@ section RangeSingleton
 variable [Zero α] {f : ι →₀ α} {i : ι} {a : α}
 
 /-- Pointwise `Singleton.singleton` bundled as a `Finsupp`. -/
-@[simps]
-def rangeSingleton (f : ι →₀ α) : ι →₀ Finset α where
-  toFun i := {f i}
-  support := f.support
-  mem_support_toFun i := by
-    rw [← not_iff_not, notMem_support_iff, not_ne_iff]
-    exact singleton_injective.eq_iff.symm
+def rangeSingleton (f : ι →₀ α) : ι →₀ Finset α :=
+  f.mapRange singleton rfl
+
+@[simp]
+theorem rangeSingleton_apply (f : ι →₀ α) (i : ι) : f.rangeSingleton i = {f i} := rfl
+
+@[simp]
+theorem rangeSingleton_support (f : ι →₀ α) : f.rangeSingleton.support = f.support :=
+  support_mapRange_of_injective _ _ singleton_injective
 
 theorem mem_rangeSingleton_apply_iff : a ∈ f.rangeSingleton i ↔ a = f i :=
   mem_singleton
@@ -55,23 +57,24 @@ end RangeSingleton
 
 section RangeIcc
 
-variable [Zero α] [PartialOrder α] [LocallyFiniteOrder α] [DecidableEq ι]
-variable {f g : ι →₀ α} {i : ι} {a : α}
+variable [Zero α] [PartialOrder α] [LocallyFiniteOrder α] {f g : ι →₀ α} {i : ι} {a : α}
 
 /-- Pointwise `Finset.Icc` bundled as a `Finsupp`. -/
-@[simps apply]
-def rangeIcc (f g : ι →₀ α) : ι →₀ Finset α where
-  toFun i := Icc (f i) (g i)
-  support := f.support ∪ g.support
-  mem_support_toFun i := by
-    rw [mem_union, ← not_iff_not, not_or, notMem_support_iff, notMem_support_iff, not_ne_iff]
-    exact Icc_eq_singleton_iff.symm
+def rangeIcc (f g : ι →₀ α) : ι →₀ Finset α :=
+  zipWith Icc (Icc_self 0) f g
+
+@[simp]
+theorem rangeIcc_apply (f g : ι →₀ α) (i : ι) : rangeIcc f g i = Icc (f i) (g i) := rfl
 
 lemma coe_rangeIcc (f g : ι →₀ α) : rangeIcc f g i = Icc (f i) (g i) := rfl
 
 @[simp]
-theorem rangeIcc_support (f g : ι →₀ α) :
-    (rangeIcc f g).support = f.support ∪ g.support := rfl
+theorem rangeIcc_support [DecidableEq ι] (f g : ι →₀ α) :
+    (rangeIcc f g).support = f.support ∪ g.support := by
+  ext i
+  rw [mem_union, ← not_iff_not, not_or, notMem_support_iff, notMem_support_iff,
+    notMem_support_iff]
+  exact Icc_eq_singleton_iff
 
 theorem mem_rangeIcc_apply_iff : a ∈ f.rangeIcc g i ↔ f i ≤ a ∧ a ≤ g i := mem_Icc
 
