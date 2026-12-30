@@ -932,8 +932,8 @@ theorem conjStarAlgEquiv_trans {G : Type*} [NormedAddCommGroup G] [InnerProductS
     [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (f : K ≃ₗᵢ[𝕜] G) :
     (e.trans f).conjStarAlgEquiv = e.conjStarAlgEquiv.trans f.conjStarAlgEquiv := rfl
 
-lemma conjStarAlgEquiv_comp' {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
-    [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (T : G →L[𝕜] H) (S : H →L[𝕜] G) :
+lemma conjStarAlgEquiv_comp_eq_comp_adjoint {G : Type*} [NormedAddCommGroup G]
+    [InnerProductSpace 𝕜 G] [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (T : G →L[𝕜] H) (S : H →L[𝕜] G) :
     e.conjStarAlgEquiv (T ∘L S) = (e ∘L T) ∘L (e ∘L S.adjoint).adjoint := by
   simp [adjoint_comp, conjStarAlgEquiv_apply, comp_assoc]
 
