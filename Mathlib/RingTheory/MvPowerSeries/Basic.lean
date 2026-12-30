@@ -693,61 +693,25 @@ section Semiring
 
 variable [Semiring R]
 
+/-- Constructor for multivariate formal power series. -/
+def mk (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
+
+@[simp]
+theorem coeff_mk (f : (σ →₀ ℕ) → R) (n : σ →₀ ℕ) : coeff n (mk f) = f n :=
+  rfl
+
 theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
     (X s : MvPowerSeries σ R) ^ n ∣ φ ↔ ∀ m : σ →₀ ℕ, m s < n → coeff m φ = 0 := by
-  classical
   constructor
   · rintro ⟨φ, rfl⟩ m h
-    rw [coeff_mul, Finset.sum_eq_zero]
-    rintro ⟨i, j⟩ hij
-    rw [coeff_X_pow, ite_eq_right, zero_mul]
-    contrapose! h
-    dsimp at h
-    subst i
-    rw [mem_antidiagonal] at hij
-    rw [← hij, add_apply, Finsupp.single_eq_same]
-    exact Nat.le_add_right n _
+    rw [X_pow_eq, coeff_monomial_mul, ite_eq_right (by simpa using h)]
   · intro h
-    let ψ : MvPowerSeries σ R := fun m ↦ coeff (m + single s n) φ
-    refine ⟨ψ, ?_⟩
+    refine ⟨mk fun m ↦ coeff (m + single s n) φ, ?_⟩
     ext m
-    by_cases H : m - single s n + single s n = m
-    · rw [coeff_mul, Finset.sum_eq_single (single s n, m - single s n)]
-      · rw [coeff_X_pow, ite_eq_left rfl, one_mul]
-        simpa using! congr(coeff $H.symm φ)
-      · rintro ⟨i, j⟩ hij hne
-        rw [mem_antidiagonal] at hij
-        rw [coeff_X_pow]
-        split_ifs with hi
-        · exfalso
-          apply hne
-          rw [← hij, ← hi, Prod.mk_inj]
-          refine ⟨rfl, ?_⟩
-          ext t
-          simp only [add_tsub_cancel_left]
-        · exact zero_mul _
-      · intro hni
-        exfalso
-        apply hni
-        rwa [mem_antidiagonal, add_comm]
-    · rw [h, coeff_mul, Finset.sum_eq_zero]
-      · rintro ⟨i, j⟩ hij
-        rw [mem_antidiagonal] at hij
-        rw [coeff_X_pow]
-        split_ifs with hi
-        · exfalso
-          apply H
-          rw [← hij, hi]
-          ext
-          rw [FunLike.coe_add, FunLike.coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left,
-            add_comm]
-        · exact zero_mul _
-      · contrapose! H
-        ext t
-        by_cases hst : s = t
-        · subst t
-          simpa using! tsub_add_cancel_of_le H
-        · simp [hst]
+    rw [X_pow_eq, coeff_monomial_mul]
+    split_ifs with hm
+    · rw [one_mul, coeff_mk, tsub_add_cancel_of_le hm]
+    · exact h m (by simpa using hm)
 
 theorem X_dvd_iff {s : σ} {φ : MvPowerSeries σ R} :
     (X s : MvPowerSeries σ R) ∣ φ ↔ ∀ m : σ →₀ ℕ, m s = 0 → coeff m φ = 0 := by
@@ -779,8 +743,7 @@ theorem coeff_prod [DecidableEq ι] [DecidableEq σ]
   | insert a s ha ih =>
     rw [finsuppAntidiag_insert ha, prod_insert ha, coeff_mul, sum_biUnion]
     · apply Finset.sum_congr rfl
-      simp only [mem_antidiagonal, sum_map, ← Function.Embedding.toFun_eq_coe, coe_update,
-        Prod.forall]
+      simp only [mem_antidiagonal, sum_map, Function.Embedding.coeFn_mk, coe_update, Prod.forall]
       rintro u v rfl
       rw [ih, Finset.mul_sum, ← Finset.sum_attach]
       apply Finset.sum_congr rfl
@@ -792,9 +755,9 @@ theorem coeff_prod [DecidableEq ι] [DecidableEq σ]
       rw [Function.update_of_ne]
       exact ne_of_mem_of_not_mem hi ha
     · simp only [Set.PairwiseDisjoint, Set.Pairwise, mem_coe, mem_antidiagonal, ne_eq,
-        disjoint_left, mem_map, mem_attach, ← Function.Embedding.toFun_eq_coe, true_and,
-        Subtype.exists, exists_prop, not_exists, not_and, forall_exists_index, and_imp,
-        forall_apply_eq_imp_iff₂, Prod.forall, Prod.mk.injEq]
+        disjoint_left, mem_map, mem_attach, Function.Embedding.coeFn_mk, true_and, Subtype.exists,
+        exists_prop, not_exists, not_and, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
+        Prod.forall, Prod.mk.injEq]
       rintro u v rfl u' v' huv h k - l - hkl
       obtain rfl : u' = u := by
         simpa only [Finsupp.coe_update, Function.update_self] using congr($hkl a)
