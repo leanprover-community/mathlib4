@@ -7326,6 +7326,7 @@ public import Mathlib.RingTheory.Polynomial.Morse
 public import Mathlib.RingTheory.Polynomial.Nilpotent
 public import Mathlib.RingTheory.Polynomial.Opposites
 public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.Polynomial.PrimitiveNormalization
 public import Mathlib.RingTheory.Polynomial.Quotient
 public import Mathlib.RingTheory.Polynomial.Radical
 public import Mathlib.RingTheory.Polynomial.RationalRoot

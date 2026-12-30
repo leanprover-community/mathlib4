@@ -893,10 +893,10 @@ protected theorem to_map_ne_zero_of_mem_nonZeroDivisors [Nontrivial R] (hM : M �
 
 variable (M) in
 /-- The submonoid defining a nontrivial localization in a cancellative semiring consists of
-nonZeroDivisors. -/
+non-zero-divisors. -/
 theorem le_nonZeroDivisors [IsCancelMulZero R] [Nontrivial S] : M ≤ nonZeroDivisors R :=
   fun m hm ↦ (IsRegular.of_ne_zero fun h ↦
-  (IsLocalization.map_units S ⟨m, hm⟩).ne_zero (by simp [h])).mem_nonZeroDivisors
+    (IsLocalization.map_units S ⟨m, hm⟩).ne_zero (by simp [h])).mem_nonZeroDivisors
 
 variable {S}
 
