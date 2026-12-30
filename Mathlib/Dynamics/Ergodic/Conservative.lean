@@ -34,13 +34,13 @@ recurrent set, conservative dynamical system, Poincare recurrence theorem
 
 public section
 
-open Filter MeasureTheory Set
+namespace MeasureTheory
+
+open Set Filter
 
 variable {α : Type*} [MeasurableSpace α] {f : α → α} {μ : Measure α} {s : Set α}
 
 /-! ### Conservative systems -/
-
-namespace MeasureTheory
 
 /-- We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is _conservative_
 if any measurable set `s` is recurrent, i.e. almost every point `x` returns to `s` under some
