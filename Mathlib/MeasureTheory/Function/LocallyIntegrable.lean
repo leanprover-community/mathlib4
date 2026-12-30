@@ -271,6 +271,11 @@ theorem LocallyIntegrable.locallyIntegrableOn (hf : LocallyIntegrable f μ) (s :
 theorem Integrable.locallyIntegrable (hf : Integrable f μ) : LocallyIntegrable f μ := fun _ =>
   hf.integrableAtFilter _
 
+@[fun_prop]
+theorem Integrable.locallyIntegrableOn (hf : Integrable f μ) (s : Set X) :
+    LocallyIntegrableOn f s μ :=
+  hf.locallyIntegrable.locallyIntegrableOn s
+
 protected theorem LocallyIntegrable.eNorm (hf : LocallyIntegrable f μ) :
     LocallyIntegrable (fun x ↦ ‖f x‖ₑ) μ := fun x ↦ (hf x).eNorm
 
@@ -610,6 +615,12 @@ variable {K : Set X} {f : X → E} {a b : X}
 theorem Continuous.locallyIntegrable [IsLocallyFiniteMeasure μ] [SecondCountableTopologyEither X E]
     (hf : Continuous f) : LocallyIntegrable f μ :=
   hf.integrableAt_nhds
+
+@[fun_prop]
+theorem Continuous.locallyIntegrableOn [IsLocallyFiniteMeasure μ]
+    [SecondCountableTopologyEither X E] (hf : Continuous f) (s : Set X) :
+    LocallyIntegrableOn f s μ :=
+  hf.locallyIntegrable.locallyIntegrableOn s
 
 /-- A function `f` continuous on a set `K` is locally integrable on this set with respect
 to any locally finite measure. -/
