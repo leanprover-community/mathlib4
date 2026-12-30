@@ -92,14 +92,14 @@ set_option linter.deprecated false in
 @[to_additive (attr := deprecated "no replacement" (since := "2026-12-30"), aesop unsafe 70% apply)]
 theorem HasMemOrInvMem.inv_mem_of_notMem {S G : Type*} [Inv G] [SetLike S G] (s : S)
     [HasMemOrInvMem s] (x : G) (h : x ∉ s) : x⁻¹ ∈ s := by
-  have := HasMemOrNegMem.mem_or_inv_mem s x
+  have := HasMemOrInvMem.mem_or_inv_mem s x
   simp_all
 
 set_option linter.deprecated false in
 @[to_additive (attr := deprecated "no replacement" (since := "2026-12-30"), aesop unsafe 70% apply)]
 theorem HasMemOrInvMem.mem_of_inv_notMem {S G : Type*} [Inv G] [SetLike S G] (s : S)
     [HasMemOrInvMem s] (x : G) (h : x⁻¹ ∉ s) : x ∈ s := by
-  have := HasMemOrNegMem.mem_or_inv_mem s x
+  have := HasMemOrInvMem.mem_or_inv_mem s x
   simp_all
 
 /-- `SubgroupClass S G` states `S` is a type of subsets `s ⊆ G` that are subgroups of `G`. -/
