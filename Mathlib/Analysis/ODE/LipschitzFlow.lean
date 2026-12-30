@@ -87,7 +87,7 @@ private lemma exists_forall_hasDerivAt_of_norm_le [CompleteSpace E] (hv : Lipsch
     ∃ γ : ℝ → E, γ 0 = x ∧ ∀ t, HasDerivAt γ (v (γ t)) t := by
   refine hv.exists_forall_hasDerivAt_of_forall_Ioo fun n ↦ ?_
   let T : ℝ≥0 := ⟨(n : ℝ) + 1, by positivity⟩
-  have h0 : (0 : ℝ) ∈ Icc (-(T : ℝ)) T := ⟨by simp, T.2⟩
+  have h0 : (0 : ℝ) ∈ Icc (-(T : ℝ)) T := ⟨by simp, T.val_nonneg⟩
   have hPL : IsPicardLindelof (fun _ ↦ v) (⟨0, h0⟩ : Icc (-(T : ℝ)) T) x (L * T) 0 L K :=
     { lipschitzOnWith := fun _ _ ↦ hv.lipschitzOnWith
       continuousOn := fun _ _ ↦ continuousOn_const
@@ -131,7 +131,7 @@ private lemma lipschitzWith_cutoff_smul (hv : LipschitzWith K v) {R : ℝ} (hR :
           add_le_add (mul_le_mul hc hvx (norm_nonneg _) (norm_nonneg _))
             (mul_le_mul (cutoff_le_one R y) hvxy (norm_nonneg _) zero_le_one)
       _ = (‖v 0‖ + K * (R + 1) + K) * ‖x - y‖ := by ring
-  refine LipschitzWith.of_dist_le' fun x y ↦ ?_
+  refine LipschitzWith.of_dist_le fun x y ↦ ?_
   rw [dist_eq_norm, dist_eq_norm]
   rcases le_or_gt ‖x‖ (R + 1) with hx | hx
   · exact key x y hx
@@ -213,7 +213,7 @@ noncomputable def flow (hv : LipschitzWith K v) : Flow ℝ E where
     refine ContinuousOn.continuousAt ?_ ((isOpen_Ioo.prod isOpen_univ).mem_nhds hp)
     refine continuousOn_prod_of_continuousOn_lipschitzOnWith' _
       (Real.exp (K * (|p.1| + 1))).toNNReal (fun t ht ↦ ?_) (fun x _ ↦ ?_)
-    · refine (LipschitzWith.of_dist_le' fun x y ↦ ?_).lipschitzOnWith
+    · refine (LipschitzWith.of_dist_le fun x y ↦ ?_).lipschitzOnWith
       have ht' : |t| ≤ |p.1| + 1 := abs_le.2 ⟨ht.1.le, ht.2.le⟩
       refine (hv.dist_le_of_forall_hasDerivAt (hγ x).2 (hγ y).2 t).trans ?_
       rw [(hγ x).1, (hγ y).1, mul_comm (dist x y)]
