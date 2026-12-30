@@ -73,7 +73,6 @@ namespace Opens
 
 instance : SetLike (Opens X) X where
   coe := Opens.carrier
-  coe_injective := fun ⟨_, _⟩ ⟨_, _⟩ _ => by congr
 
 instance : PartialOrder (Opens X) := fast_instance% .ofSetLike (Opens X)
 
@@ -502,7 +501,6 @@ theorem toOpens_injective : Injective (toOpens : OpenNhdsOf x → Opens X)
 
 instance : SetLike (OpenNhdsOf x) X where
   coe U := U.toOpens
-  coe_injective := SetLike.coe_injective.comp toOpens_injective
 
 instance : PartialOrder (OpenNhdsOf x) := fast_instance% .ofSetLike (OpenNhdsOf x)
 

@@ -59,9 +59,6 @@ namespace PreAbstractSimplicialComplex
 
 instance : SetLike (PreAbstractSimplicialComplex ι) (Finset ι) where
   coe K := K.faces
-  coe_injective K _ _ := by
-    cases K
-    congr
 
 /-- The complex consisting of only the faces present in both of its arguments. -/
 instance : Min (PreAbstractSimplicialComplex ι) where
@@ -182,9 +179,6 @@ variable {ι}
 
 instance : SetLike (AbstractSimplicialComplex ι) (Finset ι) where
   coe K := K.faces
-  coe_injective _ _ _ := by
-    ext
-    grind
 
 /-- The complex consisting of only the faces present in both of its arguments. -/
 instance : Min (AbstractSimplicialComplex ι) where

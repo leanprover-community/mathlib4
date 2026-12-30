@@ -44,8 +44,8 @@ namespace MySubobject
 
 variable {X : Type*} [ObjectTypeclass X] {x : X}
 
-instance : SetLike (MySubobject X) X :=
-  ⟨MySubobject.carrier, fun p q h => by cases p; cases q; congr!⟩
+instance : SetLike (MySubobject X) X where
+  coe := MySubobject.carrier
 
 instance : PartialOrder (MySubobject X) := .ofSetLike (MySubobject X)
 
@@ -142,7 +142,7 @@ class SetLike (A : Type*) (B : outParam Type*) where
   /-- The coercion from a term of a `SetLike` to its corresponding `Set`. -/
   protected coe : A → Set B
   /-- The coercion from a term of a `SetLike` to its corresponding `Set` is injective. -/
-  coe_injective : Function.Injective coe
+  coe_injective : Function.Injective coe := by intro {..} {..} _; congr
 
 attribute [coe] SetLike.coe
 
@@ -377,7 +377,6 @@ theorem coe_strictMono : StrictMono (SetLike.coe : A → Set B) := fun _ _ => co
 /-- membership is inherited from `Set X` -/
 abbrev instSubtypeSet {X} {p : Set X → Prop} : SetLike {s // p s} X where
   coe := (↑)
-  coe_injective := Subtype.val_injective
 
 /-- membership is inherited from `S` -/
 abbrev instSubtype {X S} [SetLike S X] {p : S → Prop} : SetLike {s // p s} X where

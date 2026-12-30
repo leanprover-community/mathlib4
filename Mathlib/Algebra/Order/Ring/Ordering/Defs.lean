@@ -127,7 +127,6 @@ attribute [coe] toSubsemiring
 @[deprecated "no replacement" (since := "2026-10-28")]
 instance : SetLike (RingPreordering R) R where
   coe P := P.carrier
-  coe_injective p q h := by cases p; cases q; congr; exact SetLike.ext' h
 
 @[deprecated "no replacement" (since := "2026-10-28")]
 instance : PartialOrder (RingPreordering R) := .ofSetLike (RingPreordering R)

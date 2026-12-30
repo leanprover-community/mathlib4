@@ -60,7 +60,6 @@ lemma toSubmodule_injective :
 
 instance : SetLike (StrictLieRinehartIdeal A L) L where
   coe s := s.carrier
-  coe_injective := SetLike.coe_injective.comp toSubmodule_injective
 
 initialize_simps_projections StrictLieRinehartIdeal (carrier → coe, as_prefix coe)
 

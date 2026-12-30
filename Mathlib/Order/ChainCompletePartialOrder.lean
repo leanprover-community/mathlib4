@@ -39,7 +39,6 @@ structure NonemptyChain [LE α] where
 
 instance [LE α] : SetLike (NonemptyChain α) α where
   coe := NonemptyChain.carrier
-  coe_injective _ _ := NonemptyChain.ext
 
 instance [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
 

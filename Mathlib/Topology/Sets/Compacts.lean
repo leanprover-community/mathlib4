@@ -43,7 +43,6 @@ namespace Compacts
 
 instance : SetLike (Compacts X) X where
   coe := Compacts.carrier
-  coe_injective s t h := by cases s; cases t; congr
 
 instance : PartialOrder (Compacts X) := .ofSetLike (Compacts X)
 
@@ -417,10 +416,6 @@ namespace NonemptyCompacts
 
 instance : SetLike (NonemptyCompacts X) X where
   coe s := s.carrier
-  coe_injective s t h := by
-    obtain ⟨⟨_, _⟩, _⟩ := s
-    obtain ⟨⟨_, _⟩, _⟩ := t
-    congr
 
 instance : PartialOrder (NonemptyCompacts X) := .ofSetLike (NonemptyCompacts X)
 
@@ -666,10 +661,6 @@ namespace PositiveCompacts
 
 instance : SetLike (PositiveCompacts X) X where
   coe s := s.carrier
-  coe_injective s t h := by
-    obtain ⟨⟨_, _⟩, _⟩ := s
-    obtain ⟨⟨_, _⟩, _⟩ := t
-    congr
 
 instance : PartialOrder (PositiveCompacts X) := .ofSetLike (PositiveCompacts X)
 
@@ -796,10 +787,6 @@ namespace CompactOpens
 
 instance : SetLike (CompactOpens X) X where
   coe s := s.carrier
-  coe_injective s t h := by
-    obtain ⟨⟨_, _⟩, _⟩ := s
-    obtain ⟨⟨_, _⟩, _⟩ := t
-    congr
 
 instance : PartialOrder (CompactOpens X) := .ofSetLike (CompactOpens X)
 

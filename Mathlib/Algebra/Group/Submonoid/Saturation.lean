@@ -122,7 +122,6 @@ variable (M) in
 @[to_additive]
 instance : SetLike (SaturatedSubmonoid M) M where
   coe := (·.carrier)
-  coe_injective _ _ h := toSubmonoid_injective <| SetLike.coe_injective h
 
 @[to_additive]
 instance : PartialOrder (SaturatedSubmonoid M) := .ofSetLike _

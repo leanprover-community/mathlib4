@@ -61,7 +61,6 @@ theorem toSubmodule_inj {L₁ L₂ : LieRinehartSubalgebra A L} :
 
 instance : SetLike (LieRinehartSubalgebra A L) L where
   coe L' := L'.carrier
-  coe_injective := SetLike.coe_injective.comp toSubmodule_injective
 
 instance : PartialOrder (LieRinehartSubalgebra A L) := .ofSetLike (LieRinehartSubalgebra A L)
 

@@ -36,7 +36,6 @@ variable [LE α]
 @[to_dual]
 instance : SetLike (UpperSet α) α where
   coe := UpperSet.carrier
-  coe_injective s t h := by cases s; cases t; congr
 
 /-- See {library_note}`custom simps projection`. -/
 @[to_dual /-- See {library_note}`custom simps projection`. -/]

@@ -41,7 +41,6 @@ namespace Closeds
 
 instance : SetLike (Closeds X) X where
   coe := Closeds.carrier
-  coe_injective s t h := by cases s; cases t; congr
 
 instance : PartialOrder (Closeds X) := fast_instance% .ofSetLike (Closeds X)
 
@@ -311,7 +310,6 @@ namespace Clopens
 
 instance : SetLike (Clopens X) X where
   coe s := s.carrier
-  coe_injective s t h := by cases s; cases t; congr
 
 instance : PartialOrder (Clopens X) := fast_instance% .ofSetLike (Clopens X)
 
@@ -399,7 +397,6 @@ namespace IrreducibleCloseds
 
 instance : SetLike (IrreducibleCloseds X) X where
   coe := IrreducibleCloseds.carrier
-  coe_injective s t h := by cases s; cases t; congr
 
 instance : PartialOrder (IrreducibleCloseds X) := fast_instance% .ofSetLike (IrreducibleCloseds X)
 

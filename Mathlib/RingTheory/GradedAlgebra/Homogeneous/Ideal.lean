@@ -89,11 +89,6 @@ theorem HomogeneousIdeal.toIdeal_inj {I J : HomogeneousIdeal 𝒜} :
 @[simp] lemma toIdeal_le_toIdeal_iff {I J : HomogeneousIdeal 𝒜} :
     I.toIdeal ≤ J.toIdeal ↔ I ≤ J := Iff.rfl
 
-instance HomogeneousIdeal.setLike : SetLike (HomogeneousIdeal 𝒜) A :=
-  HomogeneousSubmodule.setLike 𝒜 𝒜
-
-instance : PartialOrder (HomogeneousIdeal 𝒜) := .ofSetLike (HomogeneousIdeal 𝒜)
-
 @[ext]
 theorem HomogeneousIdeal.ext {I J : HomogeneousIdeal 𝒜} (h : I.toIdeal = J.toIdeal) : I = J :=
   HomogeneousIdeal.toIdeal_injective h

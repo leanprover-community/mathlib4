@@ -110,7 +110,6 @@ theorem toLowerSet_inj : s.toLowerSet = t.toLowerSet ↔ s = t :=
 
 instance : SetLike (Ideal P) P where
   coe s := s.carrier
-  coe_injective _ _ h := toLowerSet_injective <| SetLike.coe_injective h
 
 /-- The partial ordering by subset inclusion, inherited from `Set P`. -/
 instance : PartialOrder (Ideal P) := .ofSetLike (Ideal P)
