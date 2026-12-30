@@ -139,7 +139,7 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.H
         Each suggestion has a button for pasting the suggested tactic into the source code.
         </p>
         <p>
-        Theorems are searched for
+        Theorems are suggested for
         the <code>apply</code>, <code>apply at</code>, <code>rw</code> and <code>grw</code> tactics.
         These suggestions are grouped and sorted by the pattern that the theorems match with.
         Rewrites that don't change the goal and rewrites that create the same goal as another
