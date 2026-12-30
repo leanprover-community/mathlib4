@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2021 Yaël Dillies, Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yaël Dillies, Bhavik Mehta
+Authors: Yaël Dillies, Bhavik Mehta, Valentina Taylor Cerra, Mara Gruß, Olivia Röhrig,
+  Martin Winter
 -/
 module
 
@@ -10,9 +11,9 @@ public import Mathlib.Geometry.Convex.Hull
 import Mathlib.Data.Finsupp.Order
 
 /-!
-# Extreme sets
+# Extreme sets, faces and extreme points
 
-This file defines extreme sets and extreme points of a set in a convex space.
+This file defines extreme sets, faces and extreme points of a set in a convex space.
 
 An extreme subset `t` of `s` is one that is as far as it can get in any outward direction: A
 convex combination of points of `s` is in `t` only if all the points involved already lie in it.
@@ -20,14 +21,15 @@ This is an analytic notion of "being on the side of". It is weaker than being ex
 
 ## Main declarations
 
-* `Convexity.IsExtremeSet R s t`: States that `t` is an extreme set of `s` (in the literature, `s`
+* `Convexity.IsExtremeIn R t s`: States that `t` is an extreme set of `s` (in the literature, `s`
   is often implicit).
+* `Convexity.IsFaceOf R t s`: States that `t` is a face of `s`, namely a convex extreme set of `s`.
 * `Convexity.extremePoints R s`: Set of extreme points of `s` (corresponding to extreme singletons).
 * `Convexity.extremePoints_convexHull`: A set and its convex hull have the same extreme points.
 * `Convexity.mem_extremePoints_iff_mem_sdiff_convexHull_sdiff`: `x ∈ s` is an extreme point of `s`
   iff it is not in the convex hull of `s \ {x}`. This needs the ambient convex space to be
   cancellative, see `Convexity.IsCancelConvexSpace`.
-* `Convexity.isExtremeSet_iff_convexCombPair`: Over a division semiring, extremeness in
+* `Convexity.isExtremeIn_iff_convexCombPair`: Over a division semiring, extremeness in
   a convex set can be checked on binary convex combinations.
 
 ## Implementation notes
@@ -42,13 +44,17 @@ extreme point of the set made of itself and the three vertices, even though it l
 between two vertices. This is what makes `Convexity.extremePoints_convexHull` true without assuming
 `s` convex.
 
+Extreme sets are closed under union, hence do not form the expected face lattice. This is why
+`Convexity.IsFaceOf` further requires the face to be convex. We do not require the ambient set to be
+convex, but a set is a face of itself only if it is convex.
+
 ## References
 
 See chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
 
 ## TODO
 
-Replace `IsExtreme` and `Set.extremePoints` with `Convexity.IsExtremeSet` and
+Replace `IsExtreme` and `Set.extremePoints` with `Convexity.IsExtremeIn` and
 `Convexity.extremePoints`. Beware that the definitions disagree on non-convex sets.
 -/
 
@@ -67,12 +73,23 @@ variable (R) in
 in `t` only if all the points with nonzero weight already lie in `t`.
 
 When the scalars form a division semiring and `s` is convex, this is equivalent to the definition in
-terms of binary combinations. See `Convexity.isExtremeSet_iff_convexCombPair`. -/
+terms of binary combinations. See `Convexity.isExtremeIn_iff_convexCombPair`. -/
 @[mk_iff]
-structure IsExtremeSet (s t : Set X) : Prop where
+structure IsExtremeIn (t s : Set X) : Prop where
   subset : t ⊆ s
   support_subset_of_sConvexComb_mem : ∀ ⦃w : StdSimplex R X⦄, ↑w.weights.support ⊆ s →
     w.sConvexComb ∈ t → ↑w.weights.support ⊆ t
+
+variable (R) in
+/-- A set `t` is a face of `s` if it is a convex extreme subset of `s`, namely if `t ⊆ s` is convex
+and a convex combination of points of `s` lies in `t` only if all the points with nonzero weight
+already lie in `t`.
+
+When the scalars form a division semiring and `s` is convex, this is equivalent to the definition in
+terms of binary combinations. See `Convexity.isFaceOf_iff_convexCombPair`. -/
+@[mk_iff]
+structure IsFaceOf (t s : Set X) : Prop extends IsExtremeIn R t s where
+  isConvexSet : IsConvexSet R t
 
 variable (R) in
 /-- A point `x` is an extreme point of a set `s` if the only way to write `x` as a convex
@@ -93,15 +110,15 @@ private lemma support_weights_subset_singleton {w : StdSimplex R X} :
     w.support_weights_nonempty.subset_singleton_iff, StdSimplex.support_weights_eq_singleton]
 
 @[refl]
-protected lemma IsExtremeSet.refl (s : Set X) : IsExtremeSet R s s := ⟨.rfl, fun _ hw _ ↦ hw⟩
+protected lemma IsExtremeIn.refl (s : Set X) : IsExtremeIn R s s := ⟨.rfl, fun _ hw _ ↦ hw⟩
 
-protected lemma IsExtremeSet.rfl : IsExtremeSet R s s := .refl s
+@[simp] protected lemma IsExtremeIn.rfl : IsExtremeIn R s s := .refl s
 
-@[simp] protected lemma IsExtremeSet.empty : IsExtremeSet R s ∅ := ⟨empty_subset _, by simp⟩
+@[simp] protected lemma IsExtremeIn.empty : IsExtremeIn R ∅ s := ⟨empty_subset _, by simp⟩
 
 /-- If a convex combination of an indexed family of points of `s` lies in an extreme set `t`, then
 so do all the points with nonzero weight. -/
-lemma IsExtremeSet.mem_of_iConvexComb_mem (h : IsExtremeSet R s t) {w : StdSimplex R ι} {f : ι → X}
+lemma IsExtremeIn.mem_of_iConvexComb_mem (h : IsExtremeIn R t s) {w : StdSimplex R ι} {f : ι → X}
     (hf : ∀ i, w.weights i ≠ 0 → f i ∈ s) (hw : w.iConvexComb f ∈ t) {i : ι}
     (hi : w.weights i ≠ 0) : f i ∈ t := by
   classical
@@ -113,91 +130,137 @@ lemma IsExtremeSet.mem_of_iConvexComb_mem (h : IsExtremeSet R s t) {w : StdSimpl
   · rw [hsupp]
     exact mem_image_of_mem _ (by simpa using hi)
 
-lemma IsExtremeSet.left_mem_of_convexCombPair_mem (h : IsExtremeSet R s t)
+lemma IsExtremeIn.left_mem_of_convexCombPair_mem (h : IsExtremeIn R t s)
     (hx : x ∈ s) (hy : y ∈ s) {a b : R} (ha : 0 < a) (hb : 0 ≤ b) (hab : a + b = 1)
     (hmem : convexCombPair a b ha.le hb hab x y ∈ t) : x ∈ t := by
   rw [convexCombPair_def] at hmem
   exact h.mem_of_iConvexComb_mem (i := 0) (by simp [Fin.forall_fin_two, hx, hy]) hmem
     (by simp [ha.ne'])
 
-lemma IsExtremeSet.right_mem_of_convexCombPair_mem (h : IsExtremeSet R s t)
+lemma IsExtremeIn.right_mem_of_convexCombPair_mem (h : IsExtremeIn R t s)
     (hx : x ∈ s) (hy : y ∈ s) {a b : R} (ha : 0 ≤ a) (hb : 0 < b) (hab : a + b = 1)
     (hmem : convexCombPair a b ha hb.le hab x y ∈ t) : y ∈ t :=
   h.left_mem_of_convexCombPair_mem hy hx hb ha ((add_comm _ _).trans hab) <| by
     rwa [convexCombPair_symm]
 
 @[trans]
-protected lemma IsExtremeSet.trans (hst : IsExtremeSet R s t) (htu : IsExtremeSet R t u) :
-    IsExtremeSet R s u where
-  subset := htu.subset.trans hst.subset
-  support_subset_of_sConvexComb_mem _ hw hmem := htu.support_subset_of_sConvexComb_mem
-    (hst.support_subset_of_sConvexComb_mem hw <| htu.subset hmem) hmem
+protected lemma IsExtremeIn.trans (hut : IsExtremeIn R u t) (hts : IsExtremeIn R t s) :
+    IsExtremeIn R u s where
+  subset := hut.subset.trans hts.subset
+  support_subset_of_sConvexComb_mem _ hw hmem := hut.support_subset_of_sConvexComb_mem
+    (hts.support_subset_of_sConvexComb_mem hw <| hut.subset hmem) hmem
 
-protected lemma IsExtremeSet.antisymm :
-    Std.Antisymm (IsExtremeSet R : Set X → Set X → Prop) :=
-  ⟨fun _ _ hst hts ↦ hts.subset.antisymm hst.subset⟩
+protected lemma IsExtremeIn.antisymm :
+    Std.Antisymm (IsExtremeIn R : Set X → Set X → Prop) :=
+  ⟨fun _ _ hst hts ↦ hst.subset.antisymm hts.subset⟩
 
-instance : IsPartialOrder (Set X) (IsExtremeSet R) where
+instance : IsPartialOrder (Set X) (IsExtremeIn R) where
   refl := .refl
   trans _ _ _ := .trans
-  __ := IsExtremeSet.antisymm
+  __ := IsExtremeIn.antisymm
 
-protected lemma IsExtremeSet.inter (hst : IsExtremeSet R s t) (hsu : IsExtremeSet R s u) :
-    IsExtremeSet R s (t ∩ u) where
-  subset := inter_subset_left.trans hst.subset
+protected lemma IsExtremeIn.inter (hts : IsExtremeIn R t s) (hus : IsExtremeIn R u s) :
+    IsExtremeIn R (t ∩ u) s where
+  subset := inter_subset_left.trans hts.subset
   support_subset_of_sConvexComb_mem _ hw hmem := subset_inter
-    (hst.support_subset_of_sConvexComb_mem hw hmem.1)
-    (hsu.support_subset_of_sConvexComb_mem hw hmem.2)
+    (hts.support_subset_of_sConvexComb_mem hw hmem.1)
+    (hus.support_subset_of_sConvexComb_mem hw hmem.2)
 
-protected lemma IsExtremeSet.mono (hsu : IsExtremeSet R s u) (hts : t ⊆ s) (hut : u ⊆ t) :
-    IsExtremeSet R t u :=
-  ⟨hut, fun _ hw ↦ hsu.support_subset_of_sConvexComb_mem (hw.trans hts)⟩
+protected lemma IsExtremeIn.mono (hus : IsExtremeIn R u s) (hts : t ⊆ s) (hut : u ⊆ t) :
+    IsExtremeIn R u t :=
+  ⟨hut, fun _ hw ↦ hus.support_subset_of_sConvexComb_mem (hw.trans hts)⟩
 
-lemma isExtremeSet_iInter {ι : Sort*} [Nonempty ι] {F : ι → Set X}
-    (hsF : ∀ i, IsExtremeSet R s (F i)) : IsExtremeSet R s (⋂ i, F i) := by
+protected lemma IsExtremeIn.iInter {ι : Sort*} [Nonempty ι] {F : ι → Set X}
+    (hsF : ∀ i, IsExtremeIn R (F i) s) : IsExtremeIn R (⋂ i, F i) s := by
   inhabit ι
   refine ⟨iInter_subset_of_subset default (hsF default).subset, fun w hw hmem ↦ ?_⟩
   rw [mem_iInter] at hmem
   exact subset_iInter fun i ↦ (hsF i).support_subset_of_sConvexComb_mem hw (hmem i)
 
-lemma isExtremeSet_biInter {F : Set (Set X)} (hF : F.Nonempty)
-    (hs : ∀ t ∈ F, IsExtremeSet R s t) : IsExtremeSet R s (⋂ t ∈ F, t) := by
+protected lemma IsExtremeIn.biInter {F : Set (Set X)} (hF : F.Nonempty)
+    (hs : ∀ t ∈ F, IsExtremeIn R t s) : IsExtremeIn R (⋂ t ∈ F, t) s := by
   have := hF.to_subtype
-  simpa only [iInter_subtype] using isExtremeSet_iInter fun i : F ↦ hs _ i.property
+  simpa only [iInter_subtype] using IsExtremeIn.iInter fun i : F ↦ hs _ i.property
 
-lemma isExtremeSet_sInter {F : Set (Set X)} (hF : F.Nonempty)
-    (hsF : ∀ t ∈ F, IsExtremeSet R s t) : IsExtremeSet R s (⋂₀ F) := by
-  simpa [sInter_eq_biInter] using isExtremeSet_biInter hF hsF
+protected lemma IsExtremeIn.sInter {F : Set (Set X)} (hF : F.Nonempty)
+    (hsF : ∀ t ∈ F, IsExtremeIn R t s) : IsExtremeIn R (⋂₀ F) s := by
+  simpa [sInter_eq_biInter] using IsExtremeIn.biInter hF hsF
 
 /-- The preimage of an extreme set under an affine map is extreme in the preimage. -/
-protected lemma IsExtremeSet.preimage {f : X → Y} {s t : Set Y} (hf : IsAffineMap R f)
-    (hst : IsExtremeSet R s t) : IsExtremeSet R (f ⁻¹' s) (f ⁻¹' t) where
-  subset := preimage_mono hst.subset
+protected lemma IsExtremeIn.preimage {f : X → Y} {s t : Set Y} (hf : IsAffineMap R f)
+    (hts : IsExtremeIn R t s) : IsExtremeIn R (f ⁻¹' t) (f ⁻¹' s) where
+  subset := preimage_mono hts.subset
   support_subset_of_sConvexComb_mem w hw hmem x hx := by
     rw [mem_preimage, hf.map_sConvexComb] at hmem
-    exact hst.mem_of_iConvexComb_mem (fun x hx ↦ hw (by simpa using hx)) hmem (by simpa using hx)
+    exact hts.mem_of_iConvexComb_mem (fun x hx ↦ hw (by simpa using hx)) hmem (by simpa using hx)
 
-protected lemma IsExtremeSet.isConvexSet_sdiff (hs : IsConvexSet R s) (hst : IsExtremeSet R s t) :
+protected lemma IsExtremeIn.isConvexSet_sdiff (hs : IsConvexSet R s) (hts : IsExtremeIn R t s) :
     IsConvexSet R (s \ t) := by
   refine .of_sConvexComb_mem fun w hw ↦ ?_
   rw [subset_sdiff] at hw
   refine ⟨hs.sConvexComb_mem hw.1, fun hwt ↦ ?_⟩
   obtain ⟨x, hx⟩ := w.support_weights_nonempty
-  exact disjoint_left.1 hw.2 hx (hst.support_subset_of_sConvexComb_mem hw.1 hwt hx)
+  exact disjoint_left.1 hw.2 hx (hts.support_subset_of_sConvexComb_mem hw.1 hwt hx)
 
 /-- `x` is an extreme point of `s` iff `{x}` is an extreme set of `s`. -/
-@[simp] lemma isExtremeSet_singleton : IsExtremeSet R s {x} ↔ x ∈ extremePoints R s := by
-  simp only [isExtremeSet_iff, singleton_subset_iff, mem_singleton_iff,
+@[simp] lemma isExtremeIn_singleton : IsExtremeIn R {x} s ↔ x ∈ extremePoints R s := by
+  simp only [isExtremeIn_iff, singleton_subset_iff, mem_singleton_iff,
     support_weights_subset_singleton, extremePoints, mem_ofPred_eq]
 
-alias ⟨IsExtremeSet.mem_extremePoints, _⟩ := isExtremeSet_singleton
+alias ⟨IsExtremeIn.mem_extremePoints, _⟩ := isExtremeIn_singleton
+
+/-! ### Faces -/
+
+/-- A set is a face of itself iff it is convex. -/
+@[simp] lemma isFaceOf_self : IsFaceOf R s s ↔ IsConvexSet R s := by simp [isFaceOf_iff]
+
+protected alias ⟨_, IsFaceOf.refl⟩ := isFaceOf_self
+
+@[simp] protected lemma IsFaceOf.empty : IsFaceOf R ∅ s := ⟨.empty, .empty⟩
+
+@[trans]
+protected lemma IsFaceOf.trans (hut : IsFaceOf R u t) (hts : IsFaceOf R t s) : IsFaceOf R u s :=
+  ⟨hut.toIsExtremeIn.trans hts.toIsExtremeIn, hut.isConvexSet⟩
+
+protected lemma IsFaceOf.mono (hus : IsFaceOf R u s) (hts : t ⊆ s) (hut : u ⊆ t) :
+    IsFaceOf R u t :=
+  ⟨hus.toIsExtremeIn.mono hts hut, hus.isConvexSet⟩
+
+/-- A face of a set is a face of another face iff it is contained in it. -/
+lemma IsFaceOf.isFaceOf_iff_subset (hus : IsFaceOf R u s) (hts : IsFaceOf R t s) :
+    IsFaceOf R u t ↔ u ⊆ t :=
+  ⟨fun hut ↦ hut.subset, hus.mono hts.subset⟩
+
+protected lemma IsFaceOf.inter (hts : IsFaceOf R t s) (hus : IsFaceOf R u s) :
+    IsFaceOf R (t ∩ u) s :=
+  ⟨hts.toIsExtremeIn.inter hus.toIsExtremeIn, hts.isConvexSet.inter hus.isConvexSet⟩
+
+protected lemma IsFaceOf.iInter {ι : Sort*} [Nonempty ι] {F : ι → Set X}
+    (hF : ∀ i, IsFaceOf R (F i) s) : IsFaceOf R (⋂ i, F i) s :=
+  ⟨.iInter fun i ↦ (hF i).toIsExtremeIn, .iInter fun i ↦ (hF i).isConvexSet⟩
+
+protected lemma IsFaceOf.sInter {F : Set (Set X)} (hF : F.Nonempty)
+    (hFs : ∀ t ∈ F, IsFaceOf R t s) : IsFaceOf R (⋂₀ F) s :=
+  ⟨.sInter hF fun t ht ↦ (hFs t ht).toIsExtremeIn,
+    .sInter fun t ht ↦ (hFs t ht).isConvexSet⟩
+
+/-- The preimage of a face under an affine map is a face of the preimage. -/
+protected lemma IsFaceOf.preimage {f : X → Y} {s t : Set Y} (hf : IsAffineMap R f)
+    (hts : IsFaceOf R t s) : IsFaceOf R (f ⁻¹' t) (f ⁻¹' s) :=
+  ⟨hts.toIsExtremeIn.preimage hf, hts.isConvexSet.preimage hf⟩
+
+/-- `x` is an extreme point of `s` iff `{x}` is a face of `s`. -/
+@[simp] lemma isFaceOf_singleton : IsFaceOf R {x} s ↔ x ∈ extremePoints R s := by
+  simp [isFaceOf_iff]
+
+/-! ### Extreme points -/
 
 /-- If an extreme point `x` of `s` is a convex combination of an indexed family of points of `s`,
 then all the points with nonzero weight are equal to `x`. -/
 lemma eq_of_mem_extremePoints_of_iConvexComb_eq (hx : x ∈ extremePoints R s) {w : StdSimplex R ι}
     {f : ι → X} (hf : ∀ i, w.weights i ≠ 0 → f i ∈ s) (hw : w.iConvexComb f = x) {i : ι}
     (hi : w.weights i ≠ 0) : f i = x :=
-  (isExtremeSet_singleton.2 hx).mem_of_iConvexComb_mem hf hw hi
+  (isExtremeIn_singleton.2 hx).mem_of_iConvexComb_mem hf hw hi
 
 lemma mem_extremePoints_iff_support_subset : x ∈ extremePoints R s ↔ x ∈ s ∧
     ∀ w : StdSimplex R X, ↑w.weights.support ⊆ s → w.sConvexComb = x →
@@ -212,20 +275,20 @@ variable (R) in
 
 variable (R x) in
 @[simp] lemma extremePoints_singleton : extremePoints R ({x} : Set X) = {x} :=
-  extremePoints_subset_self.antisymm <| singleton_subset_iff.2 <| isExtremeSet_singleton.1 .rfl
+  extremePoints_subset_self.antisymm <| singleton_subset_iff.2 <| isExtremeIn_singleton.1 .rfl
 
 lemma inter_extremePoints_subset_extremePoints_of_subset (hts : t ⊆ s) :
     t ∩ extremePoints R s ⊆ extremePoints R t :=
   fun _ ⟨hxt, hxs⟩ ↦ ⟨hxt, fun _ hw ↦ hxs.2 (hw.trans hts)⟩
 
-lemma IsExtremeSet.extremePoints_subset_extremePoints (hst : IsExtremeSet R s t) :
+lemma IsExtremeIn.extremePoints_subset_extremePoints (hts : IsExtremeIn R t s) :
     extremePoints R t ⊆ extremePoints R s :=
-  fun _ ↦ by simpa only [← isExtremeSet_singleton] using hst.trans
+  fun _ ↦ by simpa only [← isExtremeIn_singleton] using fun hx ↦ hx.trans hts
 
-lemma IsExtremeSet.extremePoints_eq_inter (hst : IsExtremeSet R s t) :
+lemma IsExtremeIn.extremePoints_eq_inter (hts : IsExtremeIn R t s) :
     extremePoints R t = t ∩ extremePoints R s :=
-  subset_antisymm (fun _ hx ↦ ⟨hx.1, hst.extremePoints_subset_extremePoints hx⟩)
-    (inter_extremePoints_subset_extremePoints_of_subset hst.subset)
+  subset_antisymm (fun _ hx ↦ ⟨hx.1, hts.extremePoints_subset_extremePoints hx⟩)
+    (inter_extremePoints_subset_extremePoints_of_subset hts.subset)
 
 @[nontriviality]
 lemma extremePoints_eq_self_of_subsingleton [Subsingleton X] (s : Set X) : extremePoints R s = s :=
@@ -235,7 +298,7 @@ lemma extremePoints_convexHull_subset : extremePoints R (convexHull R s) ⊆ s :
   rintro x hx
   by_contra h
   exact (convexHull_min (subset_sdiff.2 ⟨subset_convexHull_self, disjoint_singleton_right.2 h⟩)
-    ((isExtremeSet_singleton.2 hx).isConvexSet_sdiff .convexHull) hx.1).2 rfl
+    ((isExtremeIn_singleton.2 hx).isConvexSet_sdiff .convexHull) hx.1).2 rfl
 
 /-- A set and its convex hull have the same extreme points. -/
 @[simp] lemma extremePoints_convexHull (s : Set X) :
@@ -316,8 +379,8 @@ lemma image_extremePoints {f : X → Y} (hf : IsAffineMap R f) (hfi : Injective 
     refine hw ?_
     simpa using mem_image_of_mem f hy
   · rintro _ ⟨⟨x, hx, rfl⟩, hfx⟩
-    have hfx := (isExtremeSet_singleton.2 ⟨mem_image_of_mem f hx, hfx⟩).preimage hf
-    rw [hfi.preimage_image, ← image_singleton, hfi.preimage_image, isExtremeSet_singleton] at hfx
+    have hfx := (isExtremeIn_singleton.2 ⟨mem_image_of_mem f hx, hfx⟩).preimage hf
+    rw [hfi.preimage_image, ← image_singleton, hfi.preimage_image, isExtremeIn_singleton] at hfx
     exact mem_image_of_mem _ hfx
 
 end Semiring
@@ -352,9 +415,9 @@ private lemma exists_sConvexComb_eq_convexCombPair {w : StdSimplex K X} (hx : w.
 division semiring.
 
 The condition is stated for the first point only, but by symmetry it holds for the second one too.
-See `Convexity.IsExtremeSet.right_mem_of_convexCombPair_mem`. -/
-lemma isExtremeSet_iff_convexCombPair (hs : IsConvexSet K s) :
-    IsExtremeSet K s t ↔ t ⊆ s ∧
+See `Convexity.IsExtremeIn.right_mem_of_convexCombPair_mem`. -/
+lemma isExtremeIn_iff_convexCombPair (hs : IsConvexSet K s) :
+    IsExtremeIn K t s ↔ t ⊆ s ∧
       ∀ x ∈ s, ∀ y ∈ s, ∀ (a b : K) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
         convexCombPair a b ha.le hb.le hab x y ∈ t → x ∈ t where
   mp h := ⟨h.subset, fun _ hx _ hy _ _ ha hb hab ↦
@@ -368,13 +431,21 @@ lemma isExtremeSet_iff_convexCombPair (hs : IsConvexSet K s) :
     exact h.2 x (hws hx) _ (hs.sConvexComb_mem <| hw' ▸ sdiff_subset.trans hws) a b ha hb hab
       (hww' ▸ hwt)
 
+/-- Being a face of a convex set can be checked via binary combinations if the scalars form a
+division semiring. -/
+lemma isFaceOf_iff_convexCombPair (hs : IsConvexSet K s) :
+    IsFaceOf K t s ↔ IsConvexSet K t ∧ t ⊆ s ∧
+      ∀ x ∈ s, ∀ y ∈ s, ∀ (a b : K) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
+        convexCombPair a b ha.le hb.le hab x y ∈ t → x ∈ t := by
+  rw [isFaceOf_iff, isExtremeIn_iff_convexCombPair hs, and_comm]
+
 /-- Being an extreme point of a convex set can be checked via binary combinations if the scalars
 form a division semiring. -/
 lemma mem_extremePoints_iff_convexCombPair (hs : IsConvexSet K s) :
     x ∈ extremePoints K s ↔ x ∈ s ∧
       ∀ y ∈ s, ∀ z ∈ s, ∀ (a b : K) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
         convexCombPair a b ha.le hb.le hab y z = x → y = x := by
-  simp [← isExtremeSet_singleton, isExtremeSet_iff_convexCombPair hs]
+  simp [← isExtremeIn_singleton, isExtremeIn_iff_convexCombPair hs]
 
 variable [IsCancelConvexSpace K X]
 

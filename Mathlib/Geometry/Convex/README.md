@@ -12,4 +12,4 @@ The topics currently covered are:
 * Star-convex sets
 * Convex hulls
 * Cones
-* Extreme sets and extreme points
+* Extreme sets, faces and extreme points
