@@ -96,6 +96,10 @@ variable {σ R}
 theorem mem_homogeneousSubmodule (n : ℕ) (p : MvPolynomial σ R) :
     p ∈ homogeneousSubmodule σ R n ↔ p.IsHomogeneous n := Iff.rfl
 
+@[simp]
+lemma _root_.SetLike.isHomogeneousElem_homogeneousSubmodule {p : MvPolynomial σ R} :
+    SetLike.IsHomogeneousElem (homogeneousSubmodule σ R) p ↔ ∃ n, p.IsHomogeneous n := by rfl
+
 variable (σ R)
 
 /-- While equal, the former has a convenient definitional reduction. -/

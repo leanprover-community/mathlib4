@@ -171,6 +171,11 @@ theorem mem_weightedHomogeneousSubmodule (w : σ → M) (m : M) (p : MvPolynomia
     p ∈ weightedHomogeneousSubmodule R w m ↔ p.IsWeightedHomogeneous w m :=
   Iff.rfl
 
+@[simp]
+lemma _root_.SetLike.isHomogeneousElem_weightedHomogeneousSubmodule {p : MvPolynomial σ R}
+    {w : σ → M} : SetLike.IsHomogeneousElem (weightedHomogeneousSubmodule R w) p ↔
+    ∃ m, p.IsWeightedHomogeneous w m := by rfl
+
 /-- The submodule `weightedHomogeneousSubmodule R w m` of homogeneous `MvPolynomial`s of
   degree `n` is equal to the `R`-submodule of all `p : (σ →₀ ℕ) →₀ R` such that
   `p.support ⊆ {d | weight w d = m}`. While equal, the former has a

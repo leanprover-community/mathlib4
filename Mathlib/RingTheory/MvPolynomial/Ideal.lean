@@ -146,6 +146,30 @@ theorem C_mem_pow_idealOfVars_iff (n r) : C r ∈ idealOfVars σ R ^ n ↔ r = 0
   · simp [h]
   simpa [h] using monomial_mem_pow_idealOfVars_iff (σ := σ) n 0 h
 
+lemma idealOfVars_eq_span_homogeneousSubmodule :
+    idealOfVars σ R = Ideal.span (homogeneousSubmodule σ R 1) := by
+  simp [homogeneousSubmodule_one_eq_span_X, Submodule.span_span_of_tower]
+
+lemma idealOfVars_pow_eq_span_homogeneousSubmodule {n : ℕ} :
+    idealOfVars σ R ^ n = Ideal.span (homogeneousSubmodule σ R n) := by
+  rw [idealOfVars_eq_span_homogeneousSubmodule, Submodule.span_pow,
+    ← Submodule.span_span_of_tower R (MvPolynomial σ R), ← Submodule.pow_eq_span_pow_set,
+    homogeneousSubmodule_one_pow]
+
+attribute [local instance] gradedAlgebra in
+lemma idealOfVars_isHomogeneous : (idealOfVars σ R).IsHomogeneous (homogeneousSubmodule σ R) :=
+  Ideal.homogeneous_span _ _
+    (by grind [SetLike.isHomogeneousElem_homogeneousSubmodule, isHomogeneous_X])
+
+lemma idealOfVars_isWeightedHomogeneous {M : Type*} [AddCommMonoid M] [DecidableEq M] (w : σ → M) :
+    letI := weightedGradedAlgebra R w;
+    (idealOfVars σ R).IsHomogeneous (weightedHomogeneousSubmodule R w) := by
+  let := weightedGradedAlgebra R w
+  refine Ideal.homogeneous_span _ _ ?_
+  simp only [Set.mem_range, SetLike.isHomogeneousElem_weightedHomogeneousSubmodule,
+    forall_exists_index, forall_apply_eq_imp_iff]
+  exact fun i ↦ ⟨w i, isWeightedHomogeneous_X R w i⟩
+
 end idealOfVars
 
 section Quotient
