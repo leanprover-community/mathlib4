@@ -5,6 +5,7 @@ Authors: Alexander Bentkamp
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Nat.Find
@@ -338,5 +339,449 @@ theorem cprank_upper_bound [Ring α] : ∀ {ds}, ∀ x : Holor α ds, cprank x �
   letI := Classical.decPred fun n : ℕ => CPRankMax n x
   Nat.find_min' ⟨ds.prod, show (fun n => CPRankMax n x) ds.prod from cprankMax_upper_bound x⟩
     (cprankMax_upper_bound x)
+
+end Holor
+
+namespace Holor
+
+section ModeMaps
+
+variable {α : Type}
+
+/-- The zero holor has CP rank at most `1`. -/
+theorem CPRankMax1.zero [NonUnitalNonAssocSemiring α] : ∀ {ds : List ℕ},
+    CPRankMax1 (0 : Holor α ds)
+  | [] => CPRankMax1.nil 0
+  | d :: ds => by
+    have h := CPRankMax1.cons (0 : Holor α [d]) (0 : Holor α ds) CPRankMax1.zero
+    have hz : Holor.mul (0 : Holor α [d]) (0 : Holor α ds) = 0 := by
+      funext t
+      change (0 : α) * (0 : α) = 0
+      simp
+    rwa [hz] at h
+
+/-- If `x` has CP rank at most `m` and `m ≤ n`, then `x` has CP rank at most `n`. -/
+theorem CPRankMax.mono [NonUnitalNonAssocSemiring α] {m n : ℕ} {ds : List ℕ} {x : Holor α ds}
+    (hmn : m ≤ n) (hx : CPRankMax m x) : CPRankMax n x := by
+  induction hx generalizing n with
+  | zero =>
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
+    clear hmn
+    rw [Nat.zero_add]
+    induction k with
+    | zero => exact CPRankMax.zero
+    | succ k ih => simpa using CPRankMax.succ k 0 0 CPRankMax1.zero ih
+  | @succ m ds a b ha hb ih =>
+    cases n with
+    | zero => omega
+    | succ n => exact CPRankMax.succ n a b ha (ih (by omega))
+
+/-- Apply a matrix `A : Fin d' → Fin d → α` to the leading mode of a `Holor α (d :: ds)`. -/
+def mapHead [CommSemiring α] {d d' : ℕ} {ds : List ℕ} (A : Fin d' → Fin d → α)
+    (z : Holor α (d :: ds)) : Holor α (d' :: ds) :=
+  fun ⟨idx, hidx⟩ =>
+    match idx, hidx with
+    | j :: t, hjt =>
+      ∑ i : Fin d, A ⟨j, (List.forall₂_cons.mp hjt).1⟩ i *
+        z ⟨i.val :: t, List.Forall₂.cons i.isLt (List.forall₂_cons.mp hjt).2⟩
+
+private theorem mapHead_mul [CommSemiring α] {d d' : ℕ} {ds : List ℕ} (A : Fin d' → Fin d → α)
+    (x : Holor α [d]) (y : Holor α ds) :
+    mapHead A (Holor.mul x y) = Holor.mul (mapHead A x) y := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨j, t⟩
+  · cases hidx
+  · dsimp only [mapHead, Holor.mul, HolorIndex.take, HolorIndex.drop]
+    simp only [List.length_singleton, List.take_succ_cons, List.take_zero,
+      List.drop_succ_cons, List.drop_zero]
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [_root_.mul_assoc]
+
+private theorem mapHead_zero [CommSemiring α] {d d' : ℕ} {ds : List ℕ} (A : Fin d' → Fin d → α) :
+    mapHead A (0 : Holor α (d :: ds)) = 0 := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨j, t⟩
+  · cases hidx
+  · dsimp only [mapHead]
+    change ∑ i : Fin d, A _ i * (0 : α) = (0 : α)
+    simp
+
+private theorem mapHead_add [CommSemiring α] {d d' : ℕ} {ds : List ℕ} (A : Fin d' → Fin d → α)
+    (x y : Holor α (d :: ds)) :
+    mapHead A (x + y) = mapHead A x + mapHead A y := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨j, t⟩
+  · cases hidx
+  · dsimp only [mapHead]
+    change ∑ i : Fin d, A _ i * (x _ + y _) =
+      (∑ i : Fin d, A _ i * x _) + ∑ i : Fin d, A _ i * y _
+    simp [mul_add, Finset.sum_add_distrib]
+
+private theorem mapHead_smul [CommSemiring α] {d d' : ℕ} {ds : List ℕ} (A : Fin d' → Fin d → α)
+    (c : α) (z : Holor α (d :: ds)) :
+    mapHead A (c • z) = c • mapHead A z := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨j, t⟩
+  · cases hidx
+  · dsimp only [mapHead]
+    change ∑ i : Fin d, A _ i * (c * z _) = c * ∑ i : Fin d, A _ i * z _
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact mul_left_comm _ _ _
+
+private theorem CPRankMax1.mapHead [CommSemiring α] {d d' : ℕ} {ds : List ℕ}
+    (A : Fin d' → Fin d → α) {z : Holor α (d :: ds)} (hz : CPRankMax1 z) :
+    CPRankMax1 (Holor.mapHead A z) := by
+  cases hz with
+  | cons x y hy =>
+    rw [mapHead_mul]
+    exact CPRankMax1.cons (Holor.mapHead A x) y hy
+
+/-- Apply a matrix `A : Fin d' → Fin d → α` to mode `ds₁.length` of `Holor α (ds₁ ++ d :: ds₂)`. -/
+def mapAt [CommSemiring α] : (ds₁ : List ℕ) → {d d' : ℕ} → {ds₂ : List ℕ} →
+    (Fin d' → Fin d → α) → Holor α (ds₁ ++ d :: ds₂) → Holor α (ds₁ ++ d' :: ds₂)
+  | [], _, _, _, A, z => mapHead A z
+  | _ :: ks, _, _, _, A, z => fun ⟨idx, hidx⟩ =>
+    match idx, hidx with
+    | i :: t, hit =>
+      mapAt ks A (fun ⟨s, hs⟩ => z ⟨i :: s, List.Forall₂.cons (List.forall₂_cons.mp hit).1 hs⟩)
+        ⟨t, (List.forall₂_cons.mp hit).2⟩
+
+private theorem mapAt_zero [CommSemiring α] : (ds₁ : List ℕ) → {d d' : ℕ} → {ds₂ : List ℕ} →
+    (A : Fin d' → Fin d → α) → mapAt ds₁ A (0 : Holor α (ds₁ ++ d :: ds₂)) = 0
+  | [], _, _, _, A => mapHead_zero A
+  | _ :: ks, _, _, _, A => by
+    funext ⟨idx, hidx⟩
+    rcases idx with _ | ⟨i, t⟩
+    · cases hidx
+    · exact congrFun (mapAt_zero ks A) ⟨t, (List.forall₂_cons.mp hidx).2⟩
+
+private theorem mapAt_add [CommSemiring α] : (ds₁ : List ℕ) → {d d' : ℕ} → {ds₂ : List ℕ} →
+    (A : Fin d' → Fin d → α) → (x y : Holor α (ds₁ ++ d :: ds₂)) →
+    mapAt ds₁ A (x + y) = mapAt ds₁ A x + mapAt ds₁ A y
+  | [], _, _, _, A, x, y => mapHead_add A x y
+  | _ :: ks, _, _, _, A, x, y => by
+    funext ⟨idx, hidx⟩
+    rcases idx with _ | ⟨i, t⟩
+    · cases hidx
+    · exact congrFun (mapAt_add ks A _ _) ⟨t, (List.forall₂_cons.mp hidx).2⟩
+
+private theorem mapAt_smul [CommSemiring α] : (ds₁ : List ℕ) → {d d' : ℕ} → {ds₂ : List ℕ} →
+    (A : Fin d' → Fin d → α) → (c : α) → (z : Holor α (ds₁ ++ d :: ds₂)) →
+    mapAt ds₁ A (c • z) = c • mapAt ds₁ A z
+  | [], _, _, _, A, c, z => mapHead_smul A c z
+  | _ :: ks, _, _, _, A, c, z => by
+    funext ⟨idx, hidx⟩
+    rcases idx with _ | ⟨i, t⟩
+    · cases hidx
+    · exact congrFun (mapAt_smul ks A c _) ⟨t, (List.forall₂_cons.mp hidx).2⟩
+
+private theorem mapAt_cons_mul [CommSemiring α] (k : ℕ) (ks : List ℕ) {d d' : ℕ} {ds₂ : List ℕ}
+    (A : Fin d' → Fin d → α) (x : Holor α [k]) (y : Holor α (ks ++ d :: ds₂)) :
+    mapAt (k :: ks) A (@Holor.mul α [k] (ks ++ d :: ds₂) _ x y) =
+      @Holor.mul α [k] (ks ++ d' :: ds₂) _ x (mapAt ks A y) := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨i, t⟩
+  · cases hidx
+  · dsimp only [mapAt, Holor.mul, HolorIndex.take, HolorIndex.drop]
+    simp only [List.length_singleton, List.take_succ_cons, List.take_zero,
+      List.drop_succ_cons, List.drop_zero]
+    exact congrFun
+      (mapAt_smul ks A
+        (x ⟨[i], List.Forall₂.cons (List.forall₂_cons.mp hidx).1 List.Forall₂.nil⟩) y)
+      ⟨t, (List.forall₂_cons.mp hidx).2⟩
+
+/-- `CPRankMax1` is preserved under applying a linear map at mode `ds₁.length`. -/
+theorem CPRankMax1.mapAt [CommSemiring α] : (ds₁ : List ℕ) → {d d' : ℕ} → {ds₂ : List ℕ} →
+    (A : Fin d' → Fin d → α) → {z : Holor α (ds₁ ++ d :: ds₂)} →
+    CPRankMax1 z → CPRankMax1 (Holor.mapAt ds₁ A z)
+  | [], _, _, _, A, _, hz => CPRankMax1.mapHead A hz
+  | k :: ks, _, _, _, A, _, hz => by
+    cases hz with
+    | cons x y hy =>
+      rw [mapAt_cons_mul]
+      exact CPRankMax1.cons x (Holor.mapAt ks A y) (CPRankMax1.mapAt ks A hy)
+
+/-- `CPRankMax` is preserved under applying a linear map at mode `ds₁.length`. -/
+theorem CPRankMax.mapAt [CommSemiring α] (ds₁ : List ℕ) {d d' : ℕ} {ds₂ : List ℕ}
+    (A : Fin d' → Fin d → α) {n : ℕ} {z : Holor α (ds₁ ++ d :: ds₂)} (hz : CPRankMax n z) :
+    CPRankMax n (Holor.mapAt ds₁ A z) := by
+  suffices ∀ {m : ℕ} {ds' : List ℕ} {z' : Holor α ds'}, CPRankMax m z' →
+      ∀ (hds : ds' = ds₁ ++ d :: ds₂), CPRankMax m (Holor.mapAt ds₁ A (hds ▸ z')) from this hz rfl
+  intro m ds' z' hz'
+  induction hz' with
+  | zero => intro hds; subst hds; rw [mapAt_zero]; exact CPRankMax.zero
+  | succ n x y hx hy ih =>
+    intro hds; subst hds; rw [mapAt_add]
+    exact CPRankMax.succ _ _ _ (CPRankMax1.mapAt ds₁ A hx) (ih rfl)
+
+/-- Applying a linear map at mode `ds₁.length` cannot increase `cprank`. -/
+theorem cprank_mapAt_le [CommRing α] (ds₁ : List ℕ) {d d' : ℕ} {ds₂ : List ℕ}
+    (A : Fin d' → Fin d → α) (z : Holor α (ds₁ ++ d :: ds₂)) :
+    (Holor.mapAt ds₁ A z).cprank ≤ z.cprank := by
+  classical
+  unfold Holor.cprank
+  exact Nat.find_min' _
+    (CPRankMax.mapAt ds₁ A (Nat.find_spec (p := fun n => CPRankMax n z)
+      ⟨(ds₁ ++ d :: ds₂).prod, Holor.cprankMax_upper_bound z⟩))
+
+/-- Inclusion matrix `Fin d' → Fin d → α` for `d ≤ d'`. -/
+def embedMat [CommRing α] {d d' : ℕ} : Fin d' → Fin d → α :=
+  fun j i => if j.val = i.val then 1 else 0
+
+/-- Projection matrix `Fin d → Fin d' → α` for `d ≤ d'`. -/
+def projMat [CommRing α] {d d' : ℕ} : Fin d → Fin d' → α :=
+  fun i j => if i.val = j.val then 1 else 0
+
+private theorem mapHead_proj_embed [CommRing α] {d d' : ℕ} {ds : List ℕ} (h : d ≤ d')
+    (z : Holor α (d :: ds)) :
+    Holor.mapHead (projMat (α := α) (d := d) (d' := d'))
+      (Holor.mapHead (embedMat (α := α) (d := d) (d' := d')) z) = z := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨i, t⟩
+  · cases hidx
+  · have hi : i < d := (List.forall₂_cons.mp hidx).1
+    have ht := (List.forall₂_cons.mp hidx).2
+    dsimp only [Holor.mapHead, projMat, embedMat]
+    have hsum : ∀ j : Fin d',
+        (if i = j.val then (1 : α) else 0) *
+          (∑ k : Fin d, (if j.val = k.val then (1 : α) else 0) *
+            z ⟨k.val :: t, List.Forall₂.cons k.isLt ht⟩) =
+        if j.val = i then z ⟨i :: t, hidx⟩ else 0 := by
+      intro j
+      by_cases hji : j.val = i
+      · rw [Finset.sum_eq_single ⟨i, hi⟩]
+        · simp [hji]
+        · intro k _ hk
+          have hki : j.val ≠ k.val := fun heq => hk (Fin.ext (heq.symm.trans hji))
+          simp [hki]
+        · intro hmem; exact absurd (Finset.mem_univ _) hmem
+      · have hij : i ≠ j.val := fun heq => hji heq.symm
+        simp [hij, hji]
+    simp_rw [hsum]
+    rw [Finset.sum_eq_single ⟨i, Nat.lt_of_lt_of_le hi h⟩]
+    · simp
+    · intro j _ hj
+      have hji : j.val ≠ i := fun heq => hj (Fin.ext heq)
+      simp [hji]
+    · intro hmem; exact absurd (Finset.mem_univ _) hmem
+
+private theorem mapAt_proj_embed [CommRing α] : (ds₁ : List ℕ) → {d d' : ℕ} → {ds₂ : List ℕ} →
+    (h : d ≤ d') → (z : Holor α (ds₁ ++ d :: ds₂)) →
+    Holor.mapAt ds₁ (projMat (α := α) (d := d) (d' := d'))
+      (Holor.mapAt ds₁ (embedMat (α := α) (d := d) (d' := d')) z) = z
+  | [], _, _, _, h, z => mapHead_proj_embed h z
+  | _ :: ks, _, _, _, h, z => by
+    funext ⟨idx, hidx⟩
+    rcases idx with _ | ⟨i, t⟩
+    · cases hidx
+    · dsimp only [Holor.mapAt]
+      exact congrFun (mapAt_proj_embed ks h
+        (fun ⟨s, hs⟩ => z ⟨i :: s, List.Forall₂.cons (List.forall₂_cons.mp hidx).1 hs⟩))
+        ⟨t, (List.forall₂_cons.mp hidx).2⟩
+
+/-- Zero-padding a single mode from `d` to `d'` (`d ≤ d'`) preserves `cprank`. -/
+theorem cprank_embedAt [CommRing α] (ds₁ : List ℕ) {d d' : ℕ} {ds₂ : List ℕ} (h : d ≤ d')
+    (z : Holor α (ds₁ ++ d :: ds₂)) :
+    (Holor.mapAt ds₁ (embedMat (α := α) (d := d) (d' := d')) z :
+      Holor α (ds₁ ++ d' :: ds₂)).cprank = z.cprank := by
+  apply le_antisymm
+  · exact cprank_mapAt_le ds₁ _ z
+  · conv_lhs => rw [← mapAt_proj_embed ds₁ h z]
+    exact cprank_mapAt_le ds₁ _ _
+
+/-- Swap the first two modes of `Holor α (m₁ :: m₂ :: ds)`. -/
+def swapFirstTwo {m₁ m₂ : ℕ} {ds : List ℕ} (z : Holor α (m₁ :: m₂ :: ds)) :
+    Holor α (m₂ :: m₁ :: ds) :=
+  fun ⟨idx, hidx⟩ =>
+    match idx, hidx with
+    | j :: i :: t, hjit =>
+      let hj := (List.forall₂_cons.mp hjit).1
+      let hit := (List.forall₂_cons.mp hjit).2
+      let hi := (List.forall₂_cons.mp hit).1
+      let ht := (List.forall₂_cons.mp hit).2
+      z ⟨i :: j :: t, List.Forall₂.cons hi (List.Forall₂.cons hj ht)⟩
+
+private theorem swapFirstTwo_zero [CommSemiring α] {m₁ m₂ : ℕ} {ds : List ℕ} :
+    swapFirstTwo (0 : Holor α (m₁ :: m₂ :: ds)) = 0 := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨j, _ | ⟨i, t⟩⟩
+  · cases hidx
+  · cases (List.forall₂_cons.mp hidx).2
+  · rfl
+
+private theorem swapFirstTwo_add [CommSemiring α] {m₁ m₂ : ℕ} {ds : List ℕ}
+    (x y : Holor α (m₁ :: m₂ :: ds)) :
+    swapFirstTwo (x + y) = swapFirstTwo x + swapFirstTwo y := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨j, _ | ⟨i, t⟩⟩
+  · cases hidx
+  · cases (List.forall₂_cons.mp hidx).2
+  · rfl
+
+private theorem swapFirstTwo_mul [CommSemiring α] {m₁ m₂ : ℕ} {ds : List ℕ}
+    (x₁ : Holor α [m₁]) (x₂ : Holor α [m₂]) (y₂ : Holor α ds) :
+    swapFirstTwo (@Holor.mul α [m₁] (m₂ :: ds) _ x₁ (@Holor.mul α [m₂] ds _ x₂ y₂)) =
+      @Holor.mul α [m₂] (m₁ :: ds) _ x₂ (@Holor.mul α [m₁] ds _ x₁ y₂) := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨j, _ | ⟨i, t⟩⟩
+  · cases hidx
+  · cases (List.forall₂_cons.mp hidx).2
+  · dsimp only [swapFirstTwo, Holor.mul, HolorIndex.take, HolorIndex.drop]
+    simp only [List.length_singleton, List.take_succ_cons, List.take_zero,
+      List.drop_succ_cons, List.drop_zero]
+    exact mul_left_comm _ _ _
+
+/-- `CPRankMax1` is preserved under swapping the first two modes. -/
+theorem CPRankMax1.swapFirstTwo [CommSemiring α] {m₁ m₂ : ℕ} {ds : List ℕ}
+    {z : Holor α (m₁ :: m₂ :: ds)} (hz : CPRankMax1 z) :
+    CPRankMax1 (Holor.swapFirstTwo z) := by
+  cases hz with
+  | cons x₁ y₁ hy₁ =>
+    cases hy₁ with
+    | cons x₂ y₂ hy₂ =>
+      rw [swapFirstTwo_mul]
+      exact CPRankMax1.cons x₂ (@Holor.mul α [m₁] _ _ x₁ y₂) (CPRankMax1.cons x₁ y₂ hy₂)
+
+/-- `CPRankMax` is preserved under swapping the first two modes. -/
+theorem CPRankMax.swapFirstTwo [CommSemiring α] {m₁ m₂ : ℕ} {ds : List ℕ} {n : ℕ}
+    {z : Holor α (m₁ :: m₂ :: ds)} (hz : CPRankMax n z) :
+    CPRankMax n (Holor.swapFirstTwo z) := by
+  suffices ∀ {m : ℕ} {ds' : List ℕ} {z' : Holor α ds'}, CPRankMax m z' →
+      ∀ (hds : ds' = m₁ :: m₂ :: ds), CPRankMax m (Holor.swapFirstTwo (hds ▸ z')) from this hz rfl
+  intro m ds' z' hz'
+  induction hz' with
+  | zero => intro hds; subst hds; rw [swapFirstTwo_zero]; exact CPRankMax.zero
+  | succ n x y hx hy ih =>
+    intro hds; subst hds; rw [swapFirstTwo_add]
+    exact CPRankMax.succ _ _ _ (CPRankMax1.swapFirstTwo hx) (ih rfl)
+
+/-- Swapping the first two modes preserves `cprank`. -/
+theorem cprank_swapFirstTwo [CommRing α] {m₁ m₂ : ℕ} {ds : List ℕ}
+    (z : Holor α (m₁ :: m₂ :: ds)) :
+    (Holor.swapFirstTwo z).cprank = z.cprank := by
+  classical
+  apply le_antisymm
+  · unfold Holor.cprank
+    exact Nat.find_min' _
+      (CPRankMax.swapFirstTwo (Nat.find_spec (p := fun n => CPRankMax n z)
+        ⟨(m₁ :: m₂ :: ds).prod, Holor.cprankMax_upper_bound z⟩))
+  · have hinv : Holor.swapFirstTwo (Holor.swapFirstTwo z) = z := by
+      funext ⟨idx, hidx⟩
+      rcases idx with _ | ⟨i, _ | ⟨j, t⟩⟩
+      · cases hidx
+      · cases (List.forall₂_cons.mp hidx).2
+      · rfl
+    conv_lhs => rw [← hinv]
+    unfold Holor.cprank
+    exact Nat.find_min' _
+      (CPRankMax.swapFirstTwo (Nat.find_spec (p := fun n => CPRankMax n (Holor.swapFirstTwo z))
+        ⟨(m₂ :: m₁ :: ds).prod, Holor.cprankMax_upper_bound (Holor.swapFirstTwo z)⟩))
+
+/-- Drop a leading dimension `1` from `Holor α (1 :: ds)`. -/
+def dropOne {ds : List ℕ} (z : Holor α (1 :: ds)) : Holor α ds :=
+  fun ⟨idx, hidx⟩ => z ⟨0 :: idx, List.Forall₂.cons Nat.zero_lt_one hidx⟩
+
+/-- Prepend a leading dimension `1` to `Holor α ds`. -/
+def prependOne {ds : List ℕ} (y : Holor α ds) : Holor α (1 :: ds) :=
+  fun ⟨idx, hidx⟩ =>
+    match idx, hidx with
+    | _ :: t, h => y ⟨t, (List.forall₂_cons.mp h).2⟩
+
+theorem dropOne_prependOne {ds : List ℕ} (y : Holor α ds) :
+    dropOne (prependOne y) = y := rfl
+
+theorem prependOne_dropOne {ds : List ℕ} (z : Holor α (1 :: ds)) :
+    prependOne (dropOne z) = z := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨i, t⟩
+  · cases hidx
+  · have hi : i = 0 := Nat.lt_one_iff.mp (List.forall₂_cons.mp hidx).1
+    subst hi; rfl
+
+private theorem prependOne_zero [CommRing α] {ds : List ℕ} :
+    prependOne (0 : Holor α ds) = 0 := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨i, t⟩
+  · cases hidx
+  · rfl
+
+private theorem prependOne_add [CommRing α] {ds : List ℕ} (x y : Holor α ds) :
+    prependOne (x + y) = prependOne x + prependOne y := by
+  funext ⟨idx, hidx⟩
+  rcases idx with _ | ⟨i, t⟩
+  · cases hidx
+  · rfl
+
+private theorem CPRankMax1.smul [CommRing α] {ds : List ℕ} (c : α) {y : Holor α ds}
+    (hy : CPRankMax1 y) : CPRankMax1 (c • y) := by
+  cases hy with
+  | nil y => exact CPRankMax1.nil (c • y)
+  | cons x y hy =>
+    have h : c • (@Holor.mul α [_] _ _ x y) = @Holor.mul α [_] _ _ (c • x) y := by
+      funext ⟨idx, hidx⟩
+      rcases idx with _ | ⟨i, t⟩
+      · cases hidx
+      · exact (_root_.mul_assoc c _ _).symm
+    rw [h]
+    exact CPRankMax1.cons (c • x) y hy
+
+private theorem CPRankMax1.dropOne [CommRing α] {ds : List ℕ} {z : Holor α (1 :: ds)}
+    (hz : CPRankMax1 z) : CPRankMax1 (Holor.dropOne z) := by
+  cases hz with
+  | cons x y hy =>
+    have h : Holor.dropOne (@Holor.mul α [1] _ _ x y) =
+        x ⟨[0], List.Forall₂.cons Nat.zero_lt_one List.Forall₂.nil⟩ • y := by
+      funext ⟨idx, hidx⟩; rfl
+    rw [h]
+    exact CPRankMax1.smul _ hy
+
+private theorem CPRankMax1.prependOne [CommRing α] {ds : List ℕ} {y : Holor α ds}
+    (hy : CPRankMax1 y) : CPRankMax1 (Holor.prependOne y) := by
+  have h : Holor.prependOne y = @Holor.mul α [1] ds _ (fun _ => 1) y := by
+    funext ⟨idx, hidx⟩
+    rcases idx with _ | ⟨i, t⟩
+    · cases hidx
+    · dsimp only [Holor.prependOne, Holor.mul, HolorIndex.take, HolorIndex.drop]
+      simp only [List.length_singleton, List.drop_succ_cons, List.drop_zero, one_mul]
+  rw [h]
+  exact CPRankMax1.cons _ y hy
+
+private theorem CPRankMax.dropOne [CommRing α] {ds : List ℕ} {n : ℕ} {z : Holor α (1 :: ds)}
+    (hz : CPRankMax n z) : CPRankMax n (Holor.dropOne z) := by
+  suffices ∀ {m : ℕ} {ds' : List ℕ} {z' : Holor α ds'}, CPRankMax m z' →
+      ∀ (hds : ds' = 1 :: ds), CPRankMax m (Holor.dropOne (hds ▸ z')) from this hz rfl
+  intro m ds' z' hz'
+  induction hz' with
+  | zero => intro hds; subst hds; exact CPRankMax.zero
+  | succ n x y hx hy ih =>
+    intro hds; subst hds
+    exact CPRankMax.succ _ _ _ (CPRankMax1.dropOne hx) (ih rfl)
+
+private theorem CPRankMax.prependOne [CommRing α] {ds : List ℕ} {n : ℕ} {y : Holor α ds}
+    (hy : CPRankMax n y) : CPRankMax n (Holor.prependOne y) := by
+  induction hy with
+  | zero => rw [prependOne_zero]; exact CPRankMax.zero
+  | succ n x y hx hy ih =>
+    rw [prependOne_add]
+    exact CPRankMax.succ _ _ _ (CPRankMax1.prependOne hx) ih
+
+/-- Dropping a leading dimension `1` preserves `cprank`. -/
+theorem cprank_dropOne [CommRing α] {ds : List ℕ} (z : Holor α (1 :: ds)) :
+    (Holor.dropOne z).cprank = z.cprank := by
+  classical
+  apply le_antisymm
+  · unfold Holor.cprank
+    exact Nat.find_min' _
+      (CPRankMax.dropOne (Nat.find_spec (p := fun n => CPRankMax n z)
+        ⟨(1 :: ds).prod, Holor.cprankMax_upper_bound z⟩))
+  · conv_lhs => rw [← prependOne_dropOne z]
+    unfold Holor.cprank
+    exact Nat.find_min' _
+      (CPRankMax.prependOne (Nat.find_spec (p := fun n => CPRankMax n (Holor.dropOne z))
+        ⟨ds.prod, Holor.cprankMax_upper_bound (Holor.dropOne z)⟩))
+
+end ModeMaps
 
 end Holor
