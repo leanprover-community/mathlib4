@@ -103,18 +103,18 @@ instance [CompletelyPositiveMapClass F A₁ A₂] : OrderHomClass F A₁ A₂ :=
 
 open CStarMatrix in
 /-- The defining property of completely positive maps, for matrices indexed by any finite type. -/
-lemma _root_.map_cstarMatrix_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass F A₁ A₂]
+lemma _root_.CStarMatrix.map_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass F A₁ A₂]
     (φ : F) (M : CStarMatrix n n A₁) (hM : 0 ≤ M) : 0 ≤ M.map φ := by
   let k := Fintype.card n
   let e := Fintype.equivFinOfCardEq (rfl : Fintype.card n = k)
   have hmain : 0 ≤ (reindexₐ ℂ A₁ e M).mapₗ (φ : A₁ →ₗ[ℂ] A₂) := by
     simp only [mapₗ, LinearMap.coe_ofClass, LinearMap.coe_mk, AddHom.coe_mk]
-    exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg' _ k _ (map_nonneg _ hM)
+    exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg' _ k _ (_root_.map_nonneg _ hM)
   rw [← mapₗ_reindexₐ] at hmain
-  simpa [reindexₐ_symm] using map_nonneg (reindexₐ ℂ A₂ e).symm hmain
+  simpa [reindexₐ_symm] using _root_.map_nonneg (reindexₐ ℂ A₂ e).symm hmain
 
 @[deprecated (since := "2026-12-26")]
-alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg := map_cstarMatrix_nonneg
+alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg := CStarMatrix.map_nonneg
 
 end CompletelyPositiveMapClass
 
@@ -167,8 +167,8 @@ protected def id : A₁ →CP A₁ :=
 protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃ :=
   { LinearMap.comp f.toLinearMap g.toLinearMap with
     map_cstarMatrix_nonneg' k M hM := by
-      simpa [← CStarMatrix.map_map] using _root_.map_cstarMatrix_nonneg _ _
-        (_root_.map_cstarMatrix_nonneg _ _ hM) }
+      simpa [← CStarMatrix.map_map] using CStarMatrix.map_nonneg _ _
+        (CStarMatrix.map_nonneg _ _ hM) }
 
 lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) :
     (f.comp g).comp h = f.comp (g.comp h) := rfl
@@ -188,8 +188,7 @@ instance : IsZeroApply (A₁ →CP A₂) where
 
 instance : Add (A₁ →CP A₂) where
   add f g := .mk (f.toLinearMap + g.toLinearMap) fun k M hM => by
-      simpa using add_nonneg (_root_.map_cstarMatrix_nonneg _ _ hM)
-        (_root_.map_cstarMatrix_nonneg _ _ hM)
+      simpa using add_nonneg (M.map_nonneg _ hM) (M.map_nonneg _ hM)
 
 instance : IsAddApply (A₁ →CP A₂) where
   add_apply _ _ _ := rfl
@@ -205,8 +204,7 @@ instance : SMul ℕ (A₁ →CP A₂) where
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_smul, coe_toLinearMap,
         CStarMatrix.map_smul, add_smul, one_smul, LinearMap.coe_add, CStarMatrix.map_add] at ih ⊢
       exact add_nonneg
-        (smul_nonneg (Nat.zero_le n) (CompletelyPositiveMapClass.map_cstarMatrix_nonneg f M h))
-        (CompletelyPositiveMapClass.map_cstarMatrix_nonneg f M h)
+        (smul_nonneg (Nat.zero_le n) (M.map_nonneg f h)) (M.map_nonneg f h)
 
 instance : IsSMulApply ℕ (A₁ →CP A₂) where
 
