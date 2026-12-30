@@ -184,8 +184,12 @@ instance InducedCategory.concreteCategory {C : Type u} {D : Type u'} [Category.{
   id_apply _ := ConcreteCategory.id_apply _
 
 /-- The map underlying a morphism `f` of an induced category can be written as `f.hom` or as `f`. We
-use `f`, since this is what the lemmas about concrete categories use. -/
-@[simp]
+use `f`, since this is what the lemmas about concrete categories use.
+
+The priority is low, since this lemma also applies to morphisms in a full subcategory, where it
+would introduce the wrong `ConcreteCategory` instance: there,
+`ObjectProperty.FullSubcategory.hom_apply` should be used instead. -/
+@[simp low]
 theorem InducedCategory.hom_apply {C : Type u} {D : Type u'} [Category.{v'} D]
     {FD : D → D → Type*} {CD : D → Type w} [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)]
     [ConcreteCategory.{w} D FD] {F : C → D} {X Y : InducedCategory D F} (f : X ⟶ Y)
@@ -202,6 +206,14 @@ instance ObjectProperty.FullSubcategory.concreteCategory {C : Type u} [Category.
   ofHom_hom _ := by ext; simp [ofHom_hom]
   comp_apply _ _ _ := ConcreteCategory.comp_apply _ _ _
   id_apply _ := ConcreteCategory.id_apply _
+
+/-- The version of `InducedCategory.hom_apply` for full subcategories. -/
+@[simp]
+theorem ObjectProperty.FullSubcategory.hom_apply {C : Type u} [Category.{v} C]
+    {FC : C → C → Type*} {CC : C → Type w} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
+    [ConcreteCategory.{w} C FC] {P : ObjectProperty C} {X Y : P.FullSubcategory} (f : X ⟶ Y)
+    (x : ToType X.obj) : f.hom x = f x :=
+  rfl
 
 end ConcreteCategory
 
