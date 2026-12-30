@@ -20,7 +20,7 @@ public section
 
 universe w w' u
 
-open CategoryTheory Limits CompleteLattice
+open CategoryTheory Limits
 
 namespace Set
 

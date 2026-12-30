@@ -22,14 +22,14 @@ open Function
 variable {α M R : Type*}
 
 theorem IsSquare.nonneg [Semiring R] [LinearOrder R]
-    [ExistsAddOfLE R] [PosMulMono R] [AddLeftMono R]
+    [ExistsAddOfLE R] [PosMulMono R] [IsOrderedAddMonoid R]
     {x : R} (h : IsSquare x) : 0 ≤ x := by
   rcases h with ⟨y, rfl⟩
   exact mul_self_nonneg y
 
 @[simp]
 lemma not_isSquare_of_neg [Semiring R] [LinearOrder R]
-    [ExistsAddOfLE R] [PosMulMono R] [AddLeftMono R]
+    [ExistsAddOfLE R] [PosMulMono R] [IsOrderedAddMonoid R]
     {x : R} (h : x < 0) : ¬ IsSquare x :=
   (h.not_ge ·.nonneg)
 

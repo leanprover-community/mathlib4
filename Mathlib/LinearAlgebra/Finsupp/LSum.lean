@@ -29,7 +29,7 @@ function with finite support, module, linear algebra
 
 noncomputable section
 
-open LinearMap Submodule
+open LinearMap
 
 namespace Finsupp
 
@@ -249,8 +249,6 @@ end Finsupp
 
 variable {R : Type*} {M : Type*} {N : Type*}
 variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
-
-open Finsupp
 
 section
 

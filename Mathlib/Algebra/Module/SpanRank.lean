@@ -433,7 +433,8 @@ end map
 
 section rank
 
-open Cardinal Module Submodule
+open Module Submodule
+open scoped Cardinal
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 

@@ -23,7 +23,7 @@ universe w w' v' v u' u
 
 namespace CategoryTheory
 
-open Opposite Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C]
 

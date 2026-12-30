@@ -68,7 +68,8 @@ assert_not_exists Module.Projective Subalgebra
 
 universe u v v' w
 
-open Cardinal Module Submodule
+open Module Submodule
+open scoped Cardinal
 
 /-- `FiniteDimensional` vector spaces are defined to be finite modules.
 Use `Module.Basis.finiteDimensional_of_finite` to prove finite dimension from another definition. -/

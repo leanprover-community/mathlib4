@@ -19,10 +19,6 @@ public section
 
 assert_not_exists Set.range Preorder
 
-open Function
-
-open Nat hiding one_pos
-
 namespace List
 
 universe u v

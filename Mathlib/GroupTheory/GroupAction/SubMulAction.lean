@@ -33,8 +33,6 @@ submodule, multiplicative action
 
 @[expose] public section
 
-open Function
-
 universe u u' u'' v
 
 variable {S : Type u'} {T : Type u''} {R : Type u} {M : Type v}

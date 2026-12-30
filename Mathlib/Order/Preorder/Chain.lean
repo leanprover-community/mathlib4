@@ -33,7 +33,8 @@ Fleuriot, Tobias Nipkow, Christian Sternagel.
 
 assert_not_exists CompleteLattice
 
-open Set Set.Notation
+open Set
+open scoped Set.Notation
 
 variable {α β F : Type*}
 

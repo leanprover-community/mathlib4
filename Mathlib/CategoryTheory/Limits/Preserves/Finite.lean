@@ -25,8 +25,6 @@ involved are abelian, or more generally, finitely (co)complete.
 
 public section
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation

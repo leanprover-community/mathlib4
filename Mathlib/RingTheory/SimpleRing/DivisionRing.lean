@@ -32,7 +32,7 @@ public section
 
 universe u v
 
-open CategoryTheory
+open scoped CategoryTheory
 
 variable (S : Type*) [DivisionRing S]
 

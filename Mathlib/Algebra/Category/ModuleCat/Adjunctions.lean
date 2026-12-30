@@ -106,7 +106,7 @@ end
 
 section Free
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable [CommRing R]
 

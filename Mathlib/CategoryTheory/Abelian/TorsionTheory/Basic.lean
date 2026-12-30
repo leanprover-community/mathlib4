@@ -39,8 +39,8 @@ and its objects _torsion-free objects_.
 ## References
 
 * {cite "dickson1966"}[S. E. Dickson, _A torsion theory for Abelian categories_]
-* {cite "stenstrom1971"}[Bo Stenström, _Rings and Modules of Quotients_]
-* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
+* {cite "stenstrom1971"}[B. Stenström, _Rings and Modules of Quotients_]
+* {cite "stenstrom1975"}[B. Stenström, _Rings of Quotients_]
 
 ## Tags
 

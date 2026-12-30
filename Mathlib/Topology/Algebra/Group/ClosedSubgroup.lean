@@ -93,8 +93,6 @@ instance [CompactSpace G] (H : ClosedSubgroup G) : CompactSpace H :=
 
 end ClosedSubgroup
 
-open scoped Pointwise
-
 namespace Subgroup
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]

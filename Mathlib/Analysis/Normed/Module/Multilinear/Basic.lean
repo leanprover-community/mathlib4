@@ -54,8 +54,8 @@ suppress_compilation
 
 noncomputable section
 
-open scoped NNReal Topology Uniformity
-open Finset Metric Function Filter
+open scoped NNReal Uniformity Filter
+open Finset Metric Function
 
 /-!
 ### Type variables
@@ -338,8 +338,6 @@ variable [Fintype ι]
 theorem bound (f : ContinuousMultilinearMap 𝕜 E G) :
     ∃ C : ℝ, 0 < C ∧ ∀ m, ‖f m‖ ≤ C * ∏ i, ‖m i‖ :=
   f.toMultilinearMap.exists_bound_of_continuous f.cont
-
-open Real
 
 /-- The operator norm of a continuous multilinear map is the inf of all its bounds. -/
 def opNorm (f : ContinuousMultilinearMap 𝕜 E G) : ℝ :=

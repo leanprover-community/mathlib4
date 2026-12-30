@@ -39,8 +39,6 @@ open CategoryTheory
 
 open CategoryTheory.Limits
 
-open CategoryTheory.Limits.WalkingParallelPair
-
 universe v u
 
 variable (R : Type u) [Ring R]

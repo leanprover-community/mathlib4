@@ -30,7 +30,8 @@ a functor `PresheafOfModules.colimitFunctor : PresheafOfModules R ⥤ ModuleCat 
 
 universe w v u
 
-open CategoryTheory Limits MonoidalCategory
+open CategoryTheory Limits
+open scoped MonoidalCategory
 
 attribute [local instance] hasColimitsOfShape_of_finallySmall
   IsFiltered.isSifted FinallySmall.preservesColimitsOfShape_of_isFiltered

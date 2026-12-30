@@ -31,7 +31,7 @@ public section
 
 universe u v
 
-open Function Set
+open Function
 
 variable {R S : Type*} {x y : R}
 

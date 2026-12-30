@@ -30,7 +30,7 @@ with minor modifications.
 
 @[expose] public section
 
-open NNReal
+open scoped NNReal
 
 namespace Imo1986Q5
 

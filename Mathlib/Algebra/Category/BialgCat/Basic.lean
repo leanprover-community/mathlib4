@@ -40,8 +40,6 @@ variable {R}
 
 namespace BialgCat
 
-open Bialgebra
-
 instance : CoeSort (BialgCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩
 
@@ -174,8 +172,6 @@ def toBialgIso (e : X ≃ₐc[R] Y) : BialgCat.of R X ≅ BialgCat.of R Y where
 end BialgEquiv
 
 namespace CategoryTheory.Iso
-
-open Bialgebra
 
 variable {X Y Z : BialgCat.{v} R}
 

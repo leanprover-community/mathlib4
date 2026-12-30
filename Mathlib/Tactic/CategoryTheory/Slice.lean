@@ -18,7 +18,7 @@ public meta section
 
 namespace Mathlib.Tactic.Slice
 open CategoryTheory
-open Lean Parser.Tactic Elab Command Elab.Tactic Meta
+open Lean Elab.Tactic
 
 -- TODO someone might like to generalise this tactic to work with other associative structures.
 

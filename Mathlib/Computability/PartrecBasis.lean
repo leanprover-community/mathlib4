@@ -18,12 +18,11 @@ standard `Partrec` definition.
 
 @[expose] public section
 
-open List (Vector)
 open Encodable Denumerable
 
 namespace Nat
 
-open Vector Part
+open Part
 
 /-- A simplified basis for `Partrec`. -/
 inductive Partrec' : ∀ {n}, (List.Vector ℕ n →. ℕ) → Prop
@@ -39,8 +38,6 @@ end Nat
 namespace Nat.Partrec'
 
 open List.Vector Computable
-
-open Nat.Partrec'
 
 theorem to_part {n f} (pf : @Partrec' n f) : Partrec f := by
   induction pf with

@@ -31,7 +31,7 @@ public section
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
+open Function (Surjective)
 
 variable {M G α β : Type*}
 
@@ -123,8 +123,6 @@ end CompatibleScalar
 /-! ### `Additive`, `Multiplicative` -/
 
 section
-
-open Additive Multiplicative
 
 instance Additive.addAction_isPretransitive [Monoid α] [MulAction α β]
     [MulAction.IsPretransitive α β] : AddAction.IsPretransitive (Additive α) β :=

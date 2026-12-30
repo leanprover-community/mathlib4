@@ -32,7 +32,7 @@ this is a basis over `Fin 3 → R`.
 
 @[expose] public section
 
-open Function LinearMap Module Set Submodule
+open Function Module Set Submodule
 
 namespace Pi
 variable {ι R M : Type*}
@@ -64,8 +64,6 @@ variable [Semiring R] [∀ i, AddCommMonoid (Ms i)] [∀ i, Module R (Ms i)]
 section Fintype
 
 variable [Fintype η]
-
-open LinearEquiv
 
 /--
 `Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`

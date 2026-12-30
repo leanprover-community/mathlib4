@@ -24,7 +24,6 @@ isomorphic to its double dual.
 
 @[expose] public section
 
-open scoped Pointwise
 open Real
 
 variable (A B C G H : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup G] [Group H]

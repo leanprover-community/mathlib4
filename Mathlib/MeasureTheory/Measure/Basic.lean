@@ -70,8 +70,8 @@ measure, almost everywhere, measure space
 
 public section
 
-open Set Function Filter ENNReal
-open scoped symmDiff
+open Set Filter
+open scoped symmDiff Function ENNReal
 
 namespace MeasureTheory
 

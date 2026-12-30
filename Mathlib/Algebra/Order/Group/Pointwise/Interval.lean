@@ -26,7 +26,7 @@ lemmas about preimages and images of all intervals. We also prove a few lemmas a
 
 public section
 
-open Pointwise
+open scoped Pointwise
 
 open scoped Interval
 

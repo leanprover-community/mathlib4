@@ -68,7 +68,7 @@ noncomputable section
 
 open scoped ENNReal ComplexConjugate Real
 
-open TopologicalSpace ContinuousMap MeasureTheory MeasureTheory.Measure Algebra Submodule Set
+open ContinuousMap MeasureTheory MeasureTheory.Measure Algebra Submodule Set
 
 variable {T : ℝ}
 

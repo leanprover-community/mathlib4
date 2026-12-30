@@ -102,8 +102,6 @@ variable (R : ι → Type*) (A : (i : ι) → Set (R i))
 
 namespace RestrictedProduct
 
-open scoped RestrictedProduct
-
 variable {𝓕 𝓖 : Filter ι}
 
 section Topology

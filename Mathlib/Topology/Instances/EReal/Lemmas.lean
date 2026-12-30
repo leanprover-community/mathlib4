@@ -29,7 +29,7 @@ Most proofs are adapted from the corresponding proofs on `ℝ≥0∞`.
 
 noncomputable section
 
-open Set Filter TopologicalSpace Topology
+open Set Filter Topology
 open scoped ENNReal
 
 variable {X : Type*} [TopologicalSpace X]

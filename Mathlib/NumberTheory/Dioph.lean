@@ -38,7 +38,7 @@ there exists `t : ℕ^β` with `p (v, t) = 0`.
 
 ## References
 
-* {cite "carneiro2018matiyasevic"}[M. Carneiro, _A Lean formalization of Matiyasevic's theorem_]
+* {cite "carneiro2018matiyasevic"}[M. Carneiro, _A Lean formalization of Matiyasevič's theorem_]
 * {cite "MR317916"}[M. Davis, _Hilbert's tenth problem is unsolvable_]
 
 ## Tags
@@ -431,8 +431,6 @@ section
 variable {α : Type} {n : ℕ}
 
 open Vector3
-
-open scoped Vector3
 
 theorem diophFn_vec_comp1 {S : Set (Vector3 ℕ (succ n))} (d : Dioph S) {f : Vector3 ℕ n → ℕ}
     (df : DiophFn f) : Dioph {v : Vector3 ℕ n | (f v :: v) ∈ S} :=

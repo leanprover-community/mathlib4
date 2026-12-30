@@ -189,7 +189,7 @@ end CharZero
 
 namespace Fin
 
-open Fin.NatCast
+open scoped Fin.NatCast
 
 /-- The characteristic of `F_p` is `p`. -/
 @[stacks 09FS "First part. We don't require `p` to be a prime in mathlib."]

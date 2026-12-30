@@ -30,7 +30,8 @@ import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 namespace IsBaseChange
 
-open LinearMap TensorProduct Module
+open LinearMap Module
+open scoped TensorProduct
 
 variable {R : Type*} [CommSemiring R]
     (S : Type*) [CommSemiring S] [Algebra R S]

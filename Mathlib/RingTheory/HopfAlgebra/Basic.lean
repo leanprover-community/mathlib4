@@ -41,7 +41,7 @@ so we could deduce the facts here from an equivalence `HopfAlgCat R ≌ Hopf (Mo
 ## References
 
 * {url}`https://en.wikipedia.org/wiki/Hopf_algebra`
-* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§III.3)
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_], §III.3
 -/
 
 public section
@@ -114,7 +114,7 @@ lemma sum_mul_antipode_eq_smul (repr : Repr R a ι) :
       counit (R := R) a • 1 := by
   rw [sum_mul_antipode_eq_algebraMap_counit, Algebra.smul_def, mul_one]
 
-@[simp] lemma counit_antipode (a : A) : counit (R := R) (antipode R a) = counit a := by
+@[simp] lemma counit_antipode (a : A) : counit (R := R) (antipode R a) = counit a :=
   calc
         counit (antipode R a)
     _ = counit (∑ i ∈ (ℛ R a).index, (ℛ R a).left i * antipode R ((ℛ R a).right i)) := by
@@ -130,7 +130,8 @@ namespace BialgEquiv
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Bialgebra R A]
   [HopfAlgebra R B]
 
-open Coalgebra HopfAlgebra
+open HopfAlgebra
+open scoped Coalgebra
 
 /-- Transfer a Hopf algebra structure along an isomorphism of bialgebras. -/
 @[instance_reducible]
@@ -170,7 +171,7 @@ namespace HopfAlgebra
 
 variable {R A : Type*}
 
-open Coalgebra WithConv LinearMap
+open WithConv
 
 /-- Upgrade a bialgebra to a Hopf algebra by specifying a convolution inverse of the identity. -/
 abbrev ofConvInverse [CommSemiring R] [Semiring A] [Bialgebra R A]

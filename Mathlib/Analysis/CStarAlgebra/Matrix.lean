@@ -14,7 +14,7 @@ public import Mathlib.Topology.UniformSpace.Matrix
 # Analytic properties of the `star` operation on matrices
 
 This transports the operator norm on `EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 m` to
-`Matrix m n 𝕜`. See the file `Mathlib/Analysis/Matrix.lean` for many other matrix norms.
+`Matrix m n 𝕜`. See the file `Mathlib/Analysis/Matrix/Normed.lean` for many other matrix norms.
 
 ## Main definitions
 
@@ -167,9 +167,6 @@ provided by `Matrix.instMetricSpaceL2Op` and `Matrix.instNormedRingL2Op`. -/
 def l2OpNormedRingAux : NormedRing (Matrix n n 𝕜) :=
   @NormedRing.induced ((Matrix n n 𝕜) ≃⋆ₐ[𝕜] (EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n)) _
     _ _ _ ContinuousLinearMap.toNormedRing _ _ toEuclideanCLM.injective
-
-open Filter
-open scoped Topology Uniformity
 
 /-- The metric on `Matrix m n 𝕜` arising from the operator norm given by the identification with
 (continuous) linear maps of `EuclideanSpace`. -/

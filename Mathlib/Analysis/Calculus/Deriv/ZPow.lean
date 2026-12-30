@@ -27,7 +27,6 @@ public section
 
 universe u v w
 
-open Set
 open scoped Nat
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]

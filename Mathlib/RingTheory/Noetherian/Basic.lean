@@ -44,7 +44,7 @@ is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 * {cite "lam1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
 
@@ -57,15 +57,11 @@ public section
 
 assert_not_exists Matrix
 
-open Set
-
 section
 
 variable {R S M P : Type*}
 variable [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid P]
 variable [Module R M] [Module S P]
-
-open IsNoetherian
 
 theorem isNoetherian_of_surjective {σ : R →+* S} [RingHomSurjective σ] (f : M →ₛₗ[σ] P)
     (hf : LinearMap.range f = ⊤) [IsNoetherian R M] :
@@ -233,7 +229,7 @@ instance isNoetherian_linearMap : IsNoetherian R (N →ₗ[R] M) := by
 
 end CommRing
 
-open IsNoetherian Submodule Function
+open Function
 
 section
 

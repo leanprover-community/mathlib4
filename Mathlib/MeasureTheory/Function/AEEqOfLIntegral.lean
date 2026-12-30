@@ -33,7 +33,7 @@ public section
 
 open Filter
 
-open scoped ENNReal NNReal MeasureTheory Topology
+open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory
 

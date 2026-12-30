@@ -39,7 +39,7 @@ be to mirror these constructions for lax functors.
 
 namespace CategoryTheory
 
-open Category Bicategory
+open Category
 
 open Bicategory
 

@@ -39,8 +39,6 @@ public section
 
 assert_not_exists Field Invertible Pi.single_smul₀ RingHom Set.indicator Multiset Units
 
-open Function
-
 universe u v
 
 variable {R M M₂ : Type*}

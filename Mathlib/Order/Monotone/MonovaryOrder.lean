@@ -17,8 +17,6 @@ setting the correct order on their shared indexing type.
 
 @[expose] public section
 
-open Function Set
-
 variable {ι α β : Type*}
 
 section

@@ -63,8 +63,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Bornology Filter Function Set Topology
-open scoped UniformConvergence Uniformity
+open Bornology Filter Set Topology
+open scoped UniformConvergence
 
 /-! ### 𝔖-Topologies -/
 

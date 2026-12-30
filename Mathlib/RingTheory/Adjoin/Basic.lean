@@ -171,7 +171,7 @@ end CommSemiring
 
 end Algebra
 
-open Algebra Subalgebra
+open Algebra
 
 section
 

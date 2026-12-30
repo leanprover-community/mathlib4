@@ -68,7 +68,7 @@ TODO: There's bad DefEq abuses in `Action` and the way we do `Rep.standardComple
 
 suppress_compilation
 
-open CategoryTheory Finsupp
+open CategoryTheory
 open scoped MonoidAlgebra
 
 universe u v w
@@ -120,7 +120,7 @@ def cechNerveTerminalFromIsoCompForget :
 
 variable (k)
 
-open AlgebraicTopology SimplicialObject.Augmented SimplicialObject CategoryTheory.Arrow
+open SimplicialObject.Augmented CategoryTheory.Arrow
 
 /-- The universal cover of the classifying space of `G` as a simplicial set, augmented by the map
 from `Fin 1 → G` to the terminal object in `Type u`. -/
@@ -315,7 +315,7 @@ instance : QuasiIso (εToSingle₀ k G) := by
 end Exactness
 end standardComplex
 
-open HomologicalComplex.Hom standardComplex
+open standardComplex
 
 variable [Group G]
 
@@ -337,7 +337,7 @@ def standardResolution.extIso (V : Rep k G) (n : ℕ) :
 
 namespace barComplex
 
-open Rep Finsupp
+open Finsupp
 
 variable (n)
 

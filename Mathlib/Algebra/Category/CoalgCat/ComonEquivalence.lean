@@ -39,7 +39,7 @@ universe v u
 
 namespace CoalgCat
 
-open CategoryTheory MonoidalCategory ComonObj
+open CategoryTheory ComonObj
 
 variable {R : Type u} [CommRing R]
 
@@ -122,7 +122,8 @@ variable {M N P Q : Type u} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P] [
 
 attribute [local instance] instMonoidalCategoryAux
 
-open MonoidalCategory ModuleCat.MonoidalCategory
+open ModuleCat.MonoidalCategory
+open scoped MonoidalCategory
 
 set_option backward.isDefEq.respectTransparency false in
 theorem tensorObj_comul (K L : CoalgCat R) :
