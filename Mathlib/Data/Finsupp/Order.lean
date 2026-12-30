@@ -223,7 +223,6 @@ instance [IsBotZeroClass α] : IsBotZeroClass (ι →₀ α) where
 
 variable [CanonicallyOrderedAdd α]
 
-@[simp]
 theorem add_eq_zero_iff (f g : ι →₀ α) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
   simp [DFunLike.ext_iff, forall_and]
 
