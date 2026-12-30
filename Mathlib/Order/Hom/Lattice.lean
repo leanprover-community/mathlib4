@@ -377,11 +377,6 @@ lemma _root_.OrderIso.supHomCongrLeft_apply {α₁ α₂ β : Type*} [Semilattic
     [SemilatticeSup α₂] [SemilatticeSup β] (e : α₁ ≃o α₂) (f : SupHom α₁ β) :
     e.supHomCongrLeft f = f.comp (SupHom.ofClass e.symm) := rfl
 
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.supHomCongrLeft_symm_apply {α₁ α₂ β : Type*} [SemilatticeSup α₁]
-    [SemilatticeSup α₂] [SemilatticeSup β] (e : α₁ ≃o α₂) (f : SupHom α₂ β) :
-    e.supHomCongrLeft.symm f = f.comp (SupHom.ofClass e) := rfl
-
 /-- Postcomposition with an order isomorphism as an order isomorphism between types of
 `⊔`-preserving maps. -/
 @[to_dual /-- Postcomposition with an order isomorphism as an order isomorphism between types of
@@ -398,11 +393,6 @@ def _root_.OrderIso.supHomCongrRight {α β₁ β₂ : Type*} [Max α] [Semilatt
 lemma _root_.OrderIso.supHomCongrRight_apply {α β₁ β₂ : Type*} [Max α] [SemilatticeSup β₁]
     [SemilatticeSup β₂] (e : β₁ ≃o β₂) (f : SupHom α β₁) :
     e.supHomCongrRight f = (SupHom.ofClass e).comp f := rfl
-
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.supHomCongrRight_symm_apply {α β₁ β₂ : Type*} [Max α] [SemilatticeSup β₁]
-    [SemilatticeSup β₂] (e : β₁ ≃o β₂) (f : SupHom α β₂) :
-    e.supHomCongrRight.symm f = (SupHom.ofClass e.symm).comp f := rfl
 
 @[to_dual (attr := simp)]
 lemma _root_.OrderIso.supHomCongrLeft_refl {α β : Type*} [SemilatticeSup α] [SemilatticeSup β] :
@@ -578,7 +568,7 @@ theorem cancel_left {g : LatticeHom β γ} {f₁ f₂ : LatticeHom α β} (hg : 
 /-- Precomposition with an order isomorphism as an equivalence between types of `⊔`- and
 `⊓`-preserving maps. TODO: with an instance `Lattice (LatticeHom α β)` this can be promoted to an
 order isomorphism. -/
-@[simps! apply symm_apply]
+@[simps! apply]
 def _root_.OrderIso.latticeHomCongrLeft {α₁ α₂ β : Type*} [Lattice α₁] [Lattice α₂]
     [Lattice β] (e : α₁ ≃o α₂) : LatticeHom α₁ β ≃ LatticeHom α₂ β where
   toFun := (·.comp <| LatticeHom.ofClass e.symm)
@@ -589,7 +579,7 @@ def _root_.OrderIso.latticeHomCongrLeft {α₁ α₂ β : Type*} [Lattice α₁]
 /-- Postcomposition with an order isomorphism as an equivalence between types of `⊔`- and
 `⊓`-preserving maps. TODO: with an instance `Lattice (LatticeHom α β)` this can be promoted to an
 order isomorphism.  -/
-@[simps! apply symm_apply]
+@[simps! apply]
 def _root_.OrderIso.latticeHomCongrRight {α β₁ β₂ : Type*} [Lattice α] [Lattice β₁]
     [Lattice β₂] (e : β₁ ≃o β₂) : LatticeHom α β₁ ≃ LatticeHom α β₂ where
   toFun := (LatticeHom.ofClass e).comp
