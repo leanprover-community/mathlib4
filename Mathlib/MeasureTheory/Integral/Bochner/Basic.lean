@@ -650,7 +650,7 @@ lemma integral_mono_measure [OrderClosedTopology E] {f : α → E} {ν : Measure
     (Eventually.of_forall <| SimpleFunc.approxOn_range_nonneg hg_nonneg n) hle
     (SimpleFunc.integrable_approxOn_range _ hfi n)
 
-variable [ClosedIciTopology E]
+variable [OrderClosedTopology E]
 
 /-- The integral of a function which is nonnegative almost everywhere is nonnegative. -/
 lemma integral_nonneg_of_ae {f : α → E} (hf : 0 ≤ᵐ[μ] f) :
@@ -1386,7 +1386,6 @@ theorem eLpNorm_one_le_of_le {r : ℝ≥0} (hfint : Integrable f μ) (hfint' : 0
     · exact le_top
     · simp [hr]
     · simp
-  have := hμ
   rw [integral_eq_integral_pos_part_sub_integral_neg_part hfint, sub_nonneg] at hfint'
   have hposbdd : ∫ ω, max (f ω) 0 ∂μ ≤ μ.real Set.univ • (r : ℝ) := by
     rw [← integral_const]

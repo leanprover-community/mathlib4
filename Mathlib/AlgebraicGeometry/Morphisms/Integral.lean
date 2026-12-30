@@ -105,7 +105,6 @@ instance {U V X : Scheme.{u}} (f : U ⟶ X) (g : V ⟶ X) [IsIntegralHom f] [IsI
   algebraize [f, g]
   exact algebraMap_isIntegral_iff.mpr inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (priority := 100) (f : X ⟶ Y) [IsIntegralHom f] :
     UniversallyClosed f := by
   suffices h : isIntegralHom ≤ universallyClosed from h f ‹_›

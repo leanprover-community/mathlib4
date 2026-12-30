@@ -130,7 +130,7 @@ theorem adjoin_eq_adjoin_union [CommSemiring B] [Algebra R B] [Algebra A B]
     [IsScalarTower R A B] (s : Set A) (t : Set B) (hS : adjoin R s = ⊤) :
     (adjoin A t).restrictScalars R = adjoin R ((algebraMap A B '' s) ∪ t) := by
   have := congr(Subalgebra.map (IsScalarTower.toAlgHom R A B) $hS)
-  rw [Algebra.map_top, AlgHom.map_adjoin, IsScalarTower.coe_toAlgHom'] at this
+  rw [Algebra.map_top, map_adjoin, IsScalarTower.coe_toAlgHom'] at this
   rw [adjoin_union_eq_adjoin_adjoin, this, ← IsScalarTower.adjoin_range_toAlgHom]
 
 variable {R}

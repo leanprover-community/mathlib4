@@ -588,9 +588,6 @@ theorem differentIdeal_eq_differentIdeal_mul_differentIdeal (C : Type*) [IsDomai
     isSeparable_tower_top_of_isSeparable (FractionRing A) _ _
   have : Algebra.IsSeparable (FractionRing A) (FractionRing B) :=
     isSeparable_tower_bot_of_isSeparable _ _ (FractionRing C)
-  have : FiniteDimensional (FractionRing A) (FractionRing B) := .of_isLocalization A B A⁰
-  have : FiniteDimensional (FractionRing A) (FractionRing C) := .of_isLocalization A C A⁰
-  have : FiniteDimensional (FractionRing B) (FractionRing C) := .of_isLocalization B C B⁰
   rw [← coeIdeal_inj (K := FractionRing C), coeIdeal_mul, coeIdeal_differentIdeal A
     (FractionRing A), coeIdeal_differentIdeal B (FractionRing B)]
   rw [← extendedHom_coeIdeal_eq_map (K := FractionRing B), coeIdeal_differentIdeal A
@@ -677,7 +674,7 @@ lemma conductor_mul_differentIdeal
     minpoly.isIntegrallyClosed_eq_field_fractions K L hAx,
     derivative_map, aeval_map_algebraMap, aeval_algebraMap_apply, mul_assoc,
     FractionalIdeal.mem_one_iff, forall_exists_index, forall_apply_eq_imp_iff]
-  simp_rw [← IsScalarTower.toAlgHom_apply A B L x, ← AlgHom.map_adjoin_singleton]
+  simp_rw [← IsScalarTower.toAlgHom_apply A B L x, ← map_adjoin_singleton]
   simp only [Subalgebra.mem_map, IsScalarTower.coe_toAlgHom', Submodule.one_eq_range,
     forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, ← map_mul]
   exact ⟨fun H b ↦ (mul_one b) ▸ H b 1 (one_mem _), fun H _ _ _ ↦ H _⟩
@@ -770,9 +767,6 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
       exact differentIdeal_ne_bot
     · obtain rfl := hxQ
       simp at hx
-  let : Algebra (A ⧸ p) (B ⧸ Q) := Ideal.Quotient.algebraQuotientOfLEComap (by
-      rw [← Ideal.map_le_iff_le_comap, ← hP]
-      exact Ideal.mul_le_right)
   let K := FractionRing A
   let L := FractionRing B
   have : FiniteDimensional K L := .of_isLocalization A B A⁰

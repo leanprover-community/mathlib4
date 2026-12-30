@@ -57,6 +57,19 @@ lemma abs_star (a : A) (ha : IsStarNormal a := by cfc_tac) : abs (star a) = abs 
 lemma abs_zero : abs (0 : A) = 0 := by
   simp [abs]
 
+section map
+
+variable {F B : Type*} [IsSemitopologicalRing A] [T2Space A] [PartialOrder B] [NonUnitalRing B]
+  [TopologicalSpace B] [StarRing B] [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B]
+  [StarOrderedRing B] [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
+  [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
+  [NonUnitalRingHomClass F A B] [StarHomClass F A B]
+
+lemma map_abs (f : F) (a : A) : f (abs a) = abs (f a) := by
+  rw [abs, map_sqrt .., map_mul, map_star, abs]
+
+end map
+
 /-- The function `a ↦ 2⁻¹ • (abs a + a)`. On self-adjoint elements it coincides with `a⁺`
 (see `CFC.halfAbsAddSelf_eq_posPart`), but unlike `a ↦ a⁺` it is continuous on all of `A`
 (see `CFC.continuous_halfAbsAddSelf`). -/

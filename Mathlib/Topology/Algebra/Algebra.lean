@@ -105,7 +105,7 @@ If `R` is a discrete topological ring, then any topological ring `S` which is an
 is also a topological `R`-algebra.
 
 NB: This could be an instance but the signature makes it very expensive in search.
-See https://github.com/leanprover-community/mathlib4/pull/15339
+See {url}`https://github.com/leanprover-community/mathlib4/pull/15339`
 for the regressions caused by making this an instance.
 -/
 theorem DiscreteTopology.instContinuousSMul [IsTopologicalSemiring A] [DiscreteTopology R] :

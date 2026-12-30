@@ -173,7 +173,7 @@ theorem digamma_two_mul {s : ℂ} (hs : ∀ m : ℕ, 2 * s ≠ -(m : ℂ)) :
       rw [logDeriv_apply, hd2.deriv, div_eq_iff hpow]
       ring
 
-/-- **`Complex.digamma` agrees with `Real.digamma` along the reals.** -/
+/-- *`Complex.digamma` agrees with `Real.digamma` along the reals.* -/
 theorem digamma_ofReal {x : ℝ} : digamma x = x.digamma := by
   by_cases hx : ∀ m : ℕ, x ≠ -m
   · rw [Real.digamma_def, digamma_def, ← logDeriv_comp_ofReal]
@@ -265,7 +265,7 @@ theorem digamma_le_log (hx : 0 < x) : digamma x ≤ x.log := (digamma_le_log_le 
 theorem log_le_digamma_add_one (hx : 0 < x) : x.log ≤ digamma (x + 1) :=
   (digamma_le_log_le hx).right
 
-/-- **`|ψ(x) − log x| ≤ 1 / x` for real `x > 0`**. -/
+/-- *`|ψ(x) − log x| ≤ 1 / x` for real `x > 0`*. -/
 theorem abs_digamma_sub_log_le (hx : 0 < x) : |digamma x - x.log| ≤ 1 / x := by
   grind [abs_le, digamma_apply_add_one (ne_neg_natCast_of_pos hx), digamma_le_log_le hx]
 
@@ -396,7 +396,7 @@ theorem hasSum_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
     ring
   · simp
 
-/-- **Gauss' series for the digamma function (real version)** -/
+/-- *Gauss' series for the digamma function (real version)* -/
 theorem digamma_eq_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
     digamma x = -eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (x + n)) := by
   rw [(hasSum_gaussSeries hx).tsum_eq]
@@ -411,7 +411,7 @@ open Filter Set
 
 variable {s : ℂ}
 
-/-- **Gauss' series for the digamma function**:
+/-- *Gauss' series for the digamma function*:
 `ψ(s) = −γ + ∑ₙ (1/(n+1) − 1/(s+n))` for `s` not a non-positive integer. -/
 theorem digamma_eq_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
     digamma s = -Real.eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (s + n)) := by

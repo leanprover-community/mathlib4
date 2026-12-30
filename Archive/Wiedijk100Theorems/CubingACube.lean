@@ -18,7 +18,7 @@ There does not exist a partition of a cube into finitely many smaller cubes (at 
 of different sizes.
 
 We follow the proof described here:
-http://www.alaricstephen.com/main-featured/2017/9/28/cubing-a-cube-proof
+{url}`http://www.alaricstephen.com/main-featured/2017/9/28/cubing-a-cube-proof`
 -/
 
 @[expose] public section

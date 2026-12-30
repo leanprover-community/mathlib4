@@ -25,7 +25,7 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 
 ## References
 
-* https://ncatlab.org/nlab/show/van+Kampen+colimit
+* {url}`https://ncatlab.org/nlab/show/van+Kampen+colimit`
 * {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
 -/
 

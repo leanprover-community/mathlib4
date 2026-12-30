@@ -77,12 +77,10 @@ We will need to refer to this consistently and choose the following formulation:
 
 ## References
 
-* {cite "andrasfaiErdosSos1974"}[B. Andrásfai, P Erdős, V. T. Sós
-  *On the connection between chromatic number, maximal clique, and minimal degree of a graph*
-  https://doi.org/10.1016/0012-365X(74)90133-2]
+* {cite "andrasfaiErdosSos1974"}[B. Andrásfai, P. Erdős, V. T. Sós, _On the connection between
+  chromatic number, maximal clique, and minimal degree of a graph_]
 
-* {cite "brandt2003"}[S. Brandt *On the structure of graphs with bounded clique number*
-  https://doi.org/10.1007/s00493-003-0042-z]
+* {cite "brandt2003"}[S. Brandt, _On the structure of graphs with bounded clique number_]
 -/
 
 @[expose] public section

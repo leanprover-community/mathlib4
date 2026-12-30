@@ -35,8 +35,8 @@ are finsets, and `𝒜, ℬ : Finset (Finset α)` are finset families.
 
 ## References
 
-* https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf
-* http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf
+* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
+* {url}`http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf`
 
 ## Tags
 

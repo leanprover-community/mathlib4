@@ -90,5 +90,5 @@ instance Prod.instPNatPowAssoc {N : Type*} [Mul M] [Pow M ℕ+] [PNatPowAssoc M]
 theorem ppow_eq_pow [Monoid M] [Pow M ℕ+] [PNatPowAssoc M] (x : M) (n : ℕ+) :
     x ^ n = x ^ (n : ℕ) := by
   induction n with
-  | one => rw [ppow_one, PNat.one_coe, pow_one]
-  | succ k hk => rw [ppow_add, ppow_one, PNat.add_coe, pow_add, PNat.one_coe, pow_one, ← hk]
+  | one => rw [ppow_one, PNat.val_one, pow_one]
+  | succ k hk => rw [ppow_add, ppow_one, PNat.val_add, pow_add, PNat.val_one, pow_one, ← hk]

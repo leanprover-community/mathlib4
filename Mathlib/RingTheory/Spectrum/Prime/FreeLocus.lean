@@ -79,7 +79,6 @@ lemma freeLocus_congr {M'} [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') 
   exact mem_freeLocus_of_isLocalization _ _ _
     (LocalizedModule.mkLinearMap p.asIdeal.primeCompl M' ∘ₗ e.toLinearMap)
 
-set_option backward.isDefEq.respectTransparency false in
 open TensorProduct in
 lemma comap_freeLocus_le {A} [CommRing A] [Algebra R A] :
     comap (algebraMap R A) ⁻¹' freeLocus R M ≤ freeLocus A (A ⊗[R] M) := by

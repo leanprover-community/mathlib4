@@ -408,9 +408,8 @@ theorem mul_nonneg_iff_right_nonneg_of_pos [PosMulStrictMono R]
     (ha : 0 < a) : 0 ≤ a * b ↔ 0 ≤ b :=
   ⟨fun h => nonneg_of_mul_nonneg_right h ha, mul_nonneg ha.le⟩
 
-theorem mul_nonneg_iff_left_nonneg_of_pos [PosMulStrictMono R] [MulPosStrictMono R]
-    (hb : 0 < b) : 0 ≤ a * b ↔ 0 ≤ a :=
-  ⟨fun h => nonneg_of_mul_nonneg_left h hb, fun h => mul_nonneg h hb.le⟩
+@[deprecated (since := "2026-11-04")]
+alias mul_nonneg_iff_left_nonneg_of_pos := mul_nonneg_iff_of_pos_right
 
 theorem nonpos_of_mul_nonneg_left [PosMulStrictMono R]
     (h : 0 ≤ a * b) (hb : b < 0) : a ≤ 0 :=
@@ -697,7 +696,7 @@ alias two_mul_le_add_pow_two := two_mul_le_add_sq
 (aka AM-GM inequality) for linearly ordered commutative semirings. -/
 lemma four_mul_le_sq_add [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftReflectLE R] [AddLeftMono R]
-    (a b : R) : 4 * a * b ≤ (a + b) ^ 2 := by
+    (a b : R) : 4 * a * b ≤ (a + b) ^ 2 :=
   calc 4 * a * b
     _ = 2 * a * b + 2 * a * b := by rw [mul_assoc, two_add_two_eq_four.symm, add_mul, mul_assoc]
     _ ≤ a ^ 2 + b ^ 2 + 2 * a * b := by gcongr; exact two_mul_le_add_sq _ _

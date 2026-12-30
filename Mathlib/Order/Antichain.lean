@@ -389,6 +389,14 @@ namespace IsMaxAntichain
 theorem isAntichain (h : IsMaxAntichain r s) : IsAntichain r s :=
   h.1
 
+/-- Every element is related, in one direction or the other, to some element of a maximal
+antichain. -/
+theorem exists_rel_or_rel [Std.Refl r] (hs : IsMaxAntichain r s) : ∃ b ∈ s, r b a ∨ r a b := by
+  by_contra! h
+  have := hs.2 (hs.1.insert (fun _ hb _ => (h _ hb).1) fun _ hb _ => (h _ hb).2)
+    (s.subset_insert a)
+  grind [refl a]
+
 protected theorem image {s : β → β → Prop} (e : r ≃r s) {c : Set α} (hc : IsMaxAntichain r c) :
     IsMaxAntichain s (e '' c) where
   left := hc.isAntichain.image _ fun _ _ ↦ e.map_rel_iff'.mp
@@ -411,6 +419,16 @@ protected theorem symm (h : IsMaxAntichain r s) : IsMaxAntichain (flip r) s :=
   ⟨h.isAntichain.flip, fun _ ht₁ ht₂ ↦ h.2 ht₁.flip ht₂⟩
 
 end IsMaxAntichain
+
+/-- An antichain is maximal if and only if every element is related, in one direction or the other,
+to some element of the antichain. -/
+theorem IsAntichain.isMaxAntichain_iff [Std.Refl r] (hs : IsAntichain r s) :
+    IsMaxAntichain r s ↔ ∀ a, ∃ b ∈ s, r b a ∨ r a b where
+  mp h _ := h.exists_rel_or_rel
+  mpr h := ⟨hs, fun t ht hst ↦ hst.antisymm fun a ha ↦ by
+    obtain ⟨b, hb, hba | hab⟩ := h a
+    · exact ht.eq (hst hb) ha hba ▸ hb
+    · exact ht.eq' (hst hb) ha hab ▸ hb⟩
 
 theorem maximal_isAntichain_iff : Maximal (IsAntichain r) s ↔ IsMaxAntichain r s where
   mp h := ⟨h.prop, fun _ ht hst ↦ hst.antisymm <| h.le_of_ge ht hst⟩

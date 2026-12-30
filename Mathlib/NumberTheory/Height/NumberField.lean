@@ -176,7 +176,7 @@ private lemma absNorm_mul_finprod_finitePlace_eq_one_aux [Nonempty ι] (hx : ∀
     iSup_eq_bot.not.mpr <| not_forall.mpr ⟨Classical.ofNonempty, H _⟩
   rw [span_range_eq_iSup, ← finprod_finitePlace_pow_multiplicity hx',
     map_finprod _ <| hasFiniteMulSupport_fun_pow_multiplicity (⨆ i, span {x i}) (·),
-    Nat.cast_finprod',
+    Nat.cast_finprod_of_charZero,
     ← finprod_mul_distrib ?hf <| .iSup (FinitePlace.hasFiniteMulSupport <| mod_cast hx ·)]
   case hf =>
     simp only [map_pow, Nat.cast_pow]

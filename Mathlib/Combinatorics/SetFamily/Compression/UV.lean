@@ -41,7 +41,7 @@ Boolean algebra, so that one can use it for `Set α`.
 
 ## References
 
-* https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf
+* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
 
 ## Tags
 

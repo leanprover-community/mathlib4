@@ -165,6 +165,14 @@ theorem range_one : (1 : G →* N).range = ⊥ :=
   SetLike.ext fun x => by simp
 
 @[to_additive (attr := simp)]
+theorem range_fst : MonoidHom.range (MonoidHom.fst G N) = ⊤ :=
+  range_eq_top.mpr Prod.fst_surjective
+
+@[to_additive (attr := simp)]
+theorem range_snd : MonoidHom.range (MonoidHom.snd G N) = ⊤ :=
+  range_eq_top.mpr Prod.snd_surjective
+
+@[to_additive (attr := simp)]
 theorem _root_.Subgroup.range_subtype (H : Subgroup G) : H.subtype.range = H :=
   SetLike.coe_injective <| (coe_range _).trans Subtype.range_coe
 

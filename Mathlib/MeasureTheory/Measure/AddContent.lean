@@ -132,7 +132,7 @@ lemma addContent_union' (hs : s ∈ C) (ht : t ∈ C) (hst : s ∪ t ∈ C) (h_d
   convert addContent_iUnion (f := ![s, t]) (m := m) (fun i ↦ ?_) (fun i j hij ↦ ?_) ?_ using 2
   · simp [Fin.univ_castSuccEmb, add_comm]
   · fin_cases i <;> simpa
-  · #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  · #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed all four
     cases. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
     the new canonicalizer; a minimization would help. The original proof was:
@@ -189,7 +189,7 @@ theorem sum_addContent_eq_of_sUnion_eq (hC : IsSetSemiring C) (J J' : Finset (Se
     (hJ : ↑J ⊆ C) (hJdisj : PairwiseDisjoint (J : Set (Set α)) id)
     (hJ' : ↑J' ⊆ C) (hJ'disj : PairwiseDisjoint (J' : Set (Set α)) id)
     (h : ⋃₀ (J : Set (Set α)) = ⋃₀ J') :
-    ∑ s ∈ J, m s = ∑ t ∈ J', m t := by
+    ∑ s ∈ J, m s = ∑ t ∈ J', m t :=
   calc ∑ s ∈ J, m s
   _ = ∑ s ∈ J, (∑ t ∈ J', m (s ∩ t)) := by
     apply Finset.sum_congr rfl (fun s hs ↦ ?_)

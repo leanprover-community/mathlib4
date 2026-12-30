@@ -56,7 +56,7 @@ two maps `C : R[Y₁, ..., Yₙ] → R[X₁, ..., Xₘ, Y₁, ..., Yₙ]` and
 
 ## Main reference
 
-The structure of the proof follows https://stacks.math.columbia.edu/tag/00FE, although they do
+The structure of the proof follows {url}`https://stacks.math.columbia.edu/tag/00FE`, although they do
 not give an explicit bound on the complexity.
 -/
 

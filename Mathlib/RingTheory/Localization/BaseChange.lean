@@ -416,7 +416,6 @@ def IsLocalization.tensorProductEquivOfMapIncludeRight (M : Submonoid A)
     (by ext; simp [RingHom.algebraMap_toAlgebra])
   (IsLocalization.algEquiv M' _ _).restrictScalars S
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma IsLocalization.tensorProductEquivOfMapIncludeRight_tmul (M : Submonoid A)
     (B : Type*) [CommSemiring B] [Algebra R B] [Algebra A B]

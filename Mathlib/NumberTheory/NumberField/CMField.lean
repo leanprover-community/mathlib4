@@ -405,7 +405,7 @@ theorem closure_realFundSystem_sup_torsion :
     rintro - ⟨x, hx, rfl⟩
     exact MonoidHom.isOfFinOrder _ hx
   rw [realUnits, MonoidHom.range_eq_map, ← closure_fundSystem_sup_torsion_eq_top, Subgroup.map_sup,
-    sup_assoc, RingHom.toMonoidHom_eq_coe, sup_eq_right.mpr this, MonoidHom.map_closure]
+    sup_assoc, RingHom.toMonoidHom_eq_coe, sup_eq_right.mpr this, Subgroup.map_closure]
   congr; ext
   simp [realFundSystem, Equiv.exists_congr_left (finCongr (units_rank_eq_units_rank K).symm)]
 
