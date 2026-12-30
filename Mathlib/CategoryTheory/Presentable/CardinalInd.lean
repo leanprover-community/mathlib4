@@ -272,10 +272,7 @@ lemma IsCardinalIndObject.small_hom
 instance [LocallySmall.{w} D] (P : Cᵒᵖ ⥤ Type w) (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [P.IsCardinalIndObject κ] (F : Dᵒᵖ ⥤ Cᵒᵖ) [F.IsEquivalence] :
     (F ⋙ P).IsCardinalIndObject κ :=
-  have := IsCardinalIndObject.initiallySmall_elements P κ
-  have e : P.Elements ≌ (F ⋙ P).Elements := F.asEquivalence.congrElements P
-  { isCardinalFiltered_elements_op := IsCardinalFiltered.of_equivalence κ e.op
-    initiallySmall_elements := initiallySmall_of_initial_of_initiallySmall e.functor }
+  .of_equivalence (F.asEquivalence.congrElements P)
 
 @[simp]
 lemma isCardinalIndObject_precomp_iff
