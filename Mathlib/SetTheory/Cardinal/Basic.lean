@@ -826,6 +826,9 @@ theorem mk_sum_compl {α} (s : Set α) : #s + #(sᶜ : Set α) = #α := by
   classical
   exact mk_congr (Equiv.Set.sumCompl s)
 
+theorem mk_Iio_add_one [PartialOrder α] (a : α) : #(Iio a) + 1 = #(Iic a) := by
+  rw [← insert_Iio, mk_insert self_notMem_Iio]
+
 theorem mk_le_iff_forall_finset_subset_card_le {α : Type u} {n : ℕ} {t : Set α} :
     #t ≤ n ↔ ∀ s : Finset α, (s : Set α) ⊆ t → s.card ≤ n := by
   refine ⟨fun H s hs ↦ by simpa using (mk_le_mk_of_subset hs).trans H, fun H ↦ ?_⟩
