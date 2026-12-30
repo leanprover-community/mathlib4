@@ -44,8 +44,7 @@ In the definitions below, we use the following notation:
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
-open scoped Pointwise
+open Function Finsupp AddMonoidAlgebra
 
 universe u v w x
 
@@ -748,7 +747,7 @@ variable (R)
 
 theorem _root_.Algebra.adjoin_range_eq_range_aeval :
     Algebra.adjoin R (Set.range f) = (MvPolynomial.aeval f).range := by
-  simp only [← Algebra.map_top, ← MvPolynomial.adjoin_range_X, AlgHom.map_adjoin, ← Set.range_comp,
+  simp only [← Algebra.map_top, ← MvPolynomial.adjoin_range_X, Algebra.map_adjoin, ← Set.range_comp,
     Function.comp_def, MvPolynomial.aeval_X]
 
 theorem _root_.Algebra.adjoin_eq_range (s : Set S₁) :

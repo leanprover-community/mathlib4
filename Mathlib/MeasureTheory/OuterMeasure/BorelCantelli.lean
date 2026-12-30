@@ -29,7 +29,7 @@ see `ProbabilityTheory.measure_limsup_eq_one`.
 public section
 
 open Filter Set
-open scoped ENNReal Topology
+open scoped ENNReal
 
 namespace MeasureTheory
 

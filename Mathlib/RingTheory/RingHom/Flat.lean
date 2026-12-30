@@ -20,7 +20,7 @@ In this file we define flat ring homomorphisms and show their meta properties.
 
 universe u₁ u₂ u v
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- A ring homomorphism `f : R →+* S` is flat if `S` is flat as an `R` module. -/
 @[algebraize Module.Flat]
@@ -241,7 +241,7 @@ instance : flat.IsStableUnderCobaseChange := by
 
 end CommRingCat
 
-open CategoryTheory Limits
+open Limits
 
 /-- If `S ⊗[R] S → S` is flat, then also `T ⊗[R] A → T ⊗[S] A` is flat. -/
 -- TODO: If necessary, generalize the universes here by composing with suitable `ULift`

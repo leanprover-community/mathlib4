@@ -65,12 +65,12 @@ The characterization of cases with `z ∈ 𝒟` and `g • z ∈ 𝒟` follows T
 
 ## References
 
-* {cite "serre1973"}[J.-P. Serre, _A course in arithmetic_]
+* {cite "serre1973"}[J.-P. Serre, _A Course in Arithmetic_]
 -/
 
 @[expose] public section
 
-open Complex Matrix.SpecialLinearGroup UpperHalfPlane ModularGroup Topology
+open Complex Matrix.SpecialLinearGroup UpperHalfPlane Topology
 
 open Matrix hiding mul_smul zpow_neg_one
 

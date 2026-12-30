@@ -18,7 +18,8 @@ located here.
 
 public section
 
-open Real NNReal ENNReal Filter Set
+open Filter
+open scoped Real NNReal ENNReal
 
 open scoped Topology
 
@@ -28,7 +29,7 @@ open scoped Topology
 
 section Limits
 
-open Real Filter
+open Real
 
 /-- The function `x ^ y` tends to `+∞` at `+∞` for any positive real `y`. -/
 theorem tendsto_rpow_atTop {y : ℝ} (hy : 0 < y) : Tendsto (fun x : ℝ => x ^ y) atTop atTop := by

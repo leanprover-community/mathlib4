@@ -30,7 +30,6 @@ public section
 
 namespace RootPairing.GeckConstruction
 
-open Function Module.End
 open Set hiding diagonal
 
 variable {ι R M N : Type*} [CommRing R] [IsDomain R] [CharZero R]

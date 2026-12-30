@@ -48,9 +48,9 @@ to make sure it is definitionally equal to the `I`-topology on `R` seen as an `R
 
 variable {R : Type*} [CommRing R]
 
-open Set IsTopologicalAddGroup Submodule Filter
+open Submodule Filter
 
-open Pointwise
+open scoped Pointwise
 
 open scoped Topology
 

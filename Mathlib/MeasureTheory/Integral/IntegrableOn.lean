@@ -25,7 +25,7 @@ noncomputable section
 
 open Set Filter TopologicalSpace MeasureTheory Function
 
-open scoped Topology Interval Filter ENNReal MeasureTheory
+open scoped Topology ENNReal
 
 variable {α X ε ε' E : Type*} {mα : MeasurableSpace α}
 
@@ -760,8 +760,6 @@ lemma IntegrableAtFilter.eq_zero_of_tendsto {f : α → E}
 end NormedAddCommGroup
 
 end MeasureTheory
-
-open MeasureTheory
 
 variable [NormedAddCommGroup E]
 

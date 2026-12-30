@@ -15,8 +15,8 @@ Continuity, homeomorphism, and neighborhood results for division and subtraction
 
 @[expose] public section
 
-open Set Filter Topology
-open scoped Pointwise
+open Set Filter
+open scoped Pointwise Topology
 
 variable {G α : Type*}
 

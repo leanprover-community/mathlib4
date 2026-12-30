@@ -18,7 +18,7 @@ which is defined in the file `Mathlib/CategoryTheory/Sites/DenseSubsite/Basic.le
 
 ## References
 
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2
 * {url}`https://ncatlab.org/nlab/show/dense+sub-site`
 * {url}`https://ncatlab.org/nlab/show/comparison+lemma`
 -/
@@ -29,7 +29,7 @@ universe w v u w'
 
 namespace CategoryTheory.Functor.IsDenseSubsite
 
-open CategoryTheory Opposite
+open Opposite
 
 variable {C D : Type*} [Category* C] [Category* D]
 variable (G : C ⥤ D)

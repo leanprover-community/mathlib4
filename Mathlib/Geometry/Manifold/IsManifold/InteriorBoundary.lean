@@ -553,8 +553,6 @@ section disjointUnion
 
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 
-open Topology
-
 lemma interiorPoint_inl (x : M) (hx : I.IsInteriorPoint x) :
     I.IsInteriorPoint (.inl x : M ⊕ M') := by
   rw [I.isInteriorPoint_iff, extChartAt, ChartedSpace.sum_chartAt_inl]

@@ -86,10 +86,10 @@ The following notations are localized in the scope `Convolution`:
 assert_not_exists ContDiffAt HasDerivAt
 
 @[expose] public section
-open Set Function Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
+open Set Function Filter MeasureTheory MeasureTheory.Measure
 
-open ContinuousLinearMap Metric Topology
-open scoped Pointwise NNReal Filter
+open ContinuousLinearMap Metric
+open scoped Pointwise Topology
 
 universe u𝕜 uG uE uE' uE'' uF uF' uF'' uP
 

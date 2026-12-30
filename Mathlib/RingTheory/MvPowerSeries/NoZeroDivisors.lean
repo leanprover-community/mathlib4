@@ -41,11 +41,11 @@ public section
 
 noncomputable section
 
-open Finset (antidiagonal mem_antidiagonal)
+open Finset (mem_antidiagonal)
 
 namespace MvPowerSeries
 
-open Finsupp nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {σ R : Type*}
 

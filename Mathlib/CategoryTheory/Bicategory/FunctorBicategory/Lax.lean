@@ -21,9 +21,7 @@ Given bicategories `B` and `C`, we give bicategory structures on `LaxFunctor B C
 
 namespace CategoryTheory.Lax
 
-open Category Bicategory
-
-open scoped Bicategory
+open Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

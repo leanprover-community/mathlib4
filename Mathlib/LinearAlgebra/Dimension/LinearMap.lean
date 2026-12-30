@@ -27,7 +27,8 @@ universe u v v' v''
 
 variable {K : Type u} {V V₁ : Type v} {V' V'₁ : Type v'} {V'' : Type v''}
 
-open Cardinal Submodule Function Set
+open Submodule Function Set
+open scoped Cardinal
 
 namespace LinearMap
 

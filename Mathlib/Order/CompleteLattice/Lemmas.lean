@@ -37,11 +37,9 @@ In lemma names,
 
 public section
 
-open Function OrderDual Set
+open Set
 
 variable {α β : Type*} {ι : Sort*}
-
-open OrderDual
 
 section
 

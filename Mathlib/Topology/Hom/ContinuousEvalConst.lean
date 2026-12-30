@@ -24,7 +24,6 @@ we may decide to generalize from `FunLike` to `DFunLike`.
 public section
 
 open scoped Topology
-open Filter
 
 /-- A typeclass saying that `F` is a type of bundled morphisms (in the sense of `DFunLike`)
 with a topology on `F` such that evaluation at a point is continuous in `f : F`. -/

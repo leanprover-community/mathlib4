@@ -43,7 +43,7 @@ use of `to_dual none`.
 
 ## References
 
-* {cite "borceux-vol3"}[Francis Borceux, _Handbook of Categorical Algebra III_]
+* {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra 3_]
 
 ## Tags
 
@@ -54,7 +54,7 @@ Heyting, Brouwer, algebra, implication, negation, intuitionistic
 
 assert_not_exists RelIso
 
-open Function OrderDual
+open OrderDual
 
 to_dual_name_hint Compl HNot
 to_dual_name_hint SDiff HImp

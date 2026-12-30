@@ -36,7 +36,7 @@ public section
 
 open Filter Set
 
-open scoped Filter Topology Pointwise
+open scoped Topology Pointwise
 
 variable {a b : ℝ} {l : Filter ℝ} {f f' g g' : ℝ → ℝ}
 

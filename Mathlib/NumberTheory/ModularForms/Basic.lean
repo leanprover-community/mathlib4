@@ -28,9 +28,9 @@ open scoped Finset
 
 @[expose] public noncomputable section
 
-open Complex UpperHalfPlane Matrix.SpecialLinearGroup
+open UpperHalfPlane Matrix.SpecialLinearGroup
 
-open scoped Topology Manifold MatrixGroups ComplexConjugate
+open scoped Manifold MatrixGroups ComplexConjugate
 
 section ModularForm
 
@@ -70,8 +70,6 @@ lemma MDifferentiable.slash {f : ℍ → ℂ} (hf : MDiff f)
   exact (hf.slashJ k).slash_of_pos _ (by simpa using hg)
 
 variable (F : Type*) (Γ : Subgroup (GL (Fin 2) ℝ)) (k : ℤ)
-
-open scoped ModularForm
 
 /-- These are `SlashInvariantForm`'s that are holomorphic and bounded at infinity. -/
 structure ModularForm extends SlashInvariantForm Γ k where

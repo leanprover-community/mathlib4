@@ -41,7 +41,8 @@ Formalize the large inductive dimension as well.
 
 public section
 
-open Set Topology TopologicalSpace
+open Set TopologicalSpace
+open scoped Topology
 
 /--
 For a topological space, the property of having small inductive dimension less than `n : ℕ`  is

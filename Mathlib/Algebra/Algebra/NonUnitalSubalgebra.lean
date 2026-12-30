@@ -699,16 +699,22 @@ theorem adjoin_univ : adjoin R (Set.univ : Set A) = ⊤ :=
   eq_top_iff.2 fun _x hx => subset_adjoin R hx
 
 open NonUnitalSubalgebra in
-lemma _root_.NonUnitalAlgHom.map_adjoin [IsScalarTower R B B] [SMulCommClass R B B]
+lemma map_adjoin [IsScalarTower R B B] [SMulCommClass R B B]
     (f : A →ₙₐ[R] B) (s : Set A) : map f (adjoin R s) = adjoin R (f '' s) :=
   Set.image_preimage.l_comm_of_u_comm (gc_map_comap f) NonUnitalAlgebra.gi.gc
     NonUnitalAlgebra.gi.gc fun _t => rfl
 
+@[deprecated (since := "2026-12-27")]
+alias _root_.NonUnitalAlgHom.map_adjoin := map_adjoin
+
 open NonUnitalSubalgebra in
 @[simp]
-lemma _root_.NonUnitalAlgHom.map_adjoin_singleton [IsScalarTower R B B] [SMulCommClass R B B]
+lemma map_adjoin_singleton [IsScalarTower R B B] [SMulCommClass R B B]
     (f : A →ₙₐ[R] B) (x : A) : map f (adjoin R {x}) = adjoin R {f x} := by
-  simp [NonUnitalAlgHom.map_adjoin]
+  simp [map_adjoin]
+
+@[deprecated (since := "2026-12-27")]
+alias _root_.NonUnitalAlgHom.map_adjoin_singleton := map_adjoin_singleton
 
 variable {R A}
 

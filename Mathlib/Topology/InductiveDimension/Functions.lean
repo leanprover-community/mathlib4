@@ -20,7 +20,7 @@ topological space, and connects it to the `HasSmallInductiveDimensionLT` and
 
 public section
 
-open Set Topology TopologicalSpace
+open Set
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 

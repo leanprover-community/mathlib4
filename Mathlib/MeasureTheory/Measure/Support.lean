@@ -49,7 +49,7 @@ namespace MeasureTheory
 
 namespace Measure
 
-open scoped Topology ENNReal
+open scoped Topology
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
 

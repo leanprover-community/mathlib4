@@ -32,8 +32,8 @@ extension of scalars.
 
 noncomputable section
 
-open Set Function
-open Submodule (span injective_subtype span subset_span span_setOfPred_mem_eq_top)
+open Set
+open Submodule (injective_subtype span subset_span span_setOfPred_mem_eq_top)
 
 namespace RootPairing
 

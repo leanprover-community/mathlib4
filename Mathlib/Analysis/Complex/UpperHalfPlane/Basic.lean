@@ -30,7 +30,7 @@ structure UpperHalfPlane where
 
 @[inherit_doc] scoped[UpperHalfPlane] notation "ℍ" => UpperHalfPlane
 
-open UpperHalfPlane Complex
+open Complex
 
 namespace UpperHalfPlane
 
@@ -135,7 +135,7 @@ end UpperHalfPlane
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `UpperHalfPlane.im`. -/
 @[positivity UpperHalfPlane.im _]

@@ -427,8 +427,6 @@ def inflι : relInvariantsFunctor k N ⋙ resFunctor (QuotientGroup.mk' N) ⟶ �
 
 end relInvariants
 
-open CategoryTheory
-
 variable (k : Type u) (G : Type v) [Ring k] [TopologicalSpace k] [Monoid G]
 
 /-- The forgetful functor from topological representations to topological modules. -/

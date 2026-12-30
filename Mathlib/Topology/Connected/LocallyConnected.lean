@@ -18,7 +18,8 @@ and prove the equivalence later in `locallyConnectedSpace_iff_connected_basis`.
 
 public section
 
-open Set Topology
+open Set
+open scoped Topology
 
 universe u v
 

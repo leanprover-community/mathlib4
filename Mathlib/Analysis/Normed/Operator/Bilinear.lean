@@ -18,15 +18,10 @@ interpreted as linear maps `E → F → G` as usual (and similarly for semilinea
 
 suppress_compilation
 
-open Filter hiding map_smul
-open scoped NNReal Topology Uniformity
-
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
 variable {𝕜 𝕜₂ 𝕜₃ E Eₗ E' Eₗ' F Fₗ F' Fₗ' G Gₗ G' Gₗ' : Type*}
 
 section SemiNormed
-
-open ContinuousLinearMap
 
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup Eₗ] [SeminormedAddCommGroup F]
   [SeminormedAddCommGroup Fₗ] [SeminormedAddCommGroup G] [SeminormedAddCommGroup Gₗ]
@@ -47,8 +42,6 @@ variable
 namespace ContinuousLinearMap
 
 section OpNorm
-
-open Real
 
 theorem opNorm_ext [RingHomIsometric σ₁₃] (f : E →SL[σ₁₂] F) (g : E →SL[σ₁₃] G)
     (h : ∀ x, ‖f x‖ = ‖g x‖) : ‖f‖ = ‖g‖ :=

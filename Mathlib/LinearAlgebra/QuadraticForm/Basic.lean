@@ -671,7 +671,6 @@ namespace LinearMap
 namespace BilinMap
 
 open QuadraticMap
-open LinearMap (BilinMap)
 
 section Semiring
 
@@ -820,8 +819,6 @@ end BilinMap
 end LinearMap
 
 namespace QuadraticMap
-
-open LinearMap (BilinMap)
 
 section
 
@@ -1192,7 +1189,7 @@ theorem isSymm_toMatrix' (Q : QuadraticForm R (n → R)) : Q.toMatrix'.IsSymm :=
 
 variable {m : Type w} [DecidableEq m] [Fintype m]
 
-open Matrix
+open scoped Matrix
 
 @[simp]
 theorem toMatrix'_comp (Q : QuadraticForm R (m → R)) (f : (n → R) →ₗ[R] m → R) :
@@ -1229,7 +1226,7 @@ theorem isSymm_toMatrix (Q : QuadraticForm R N) : (Q.toMatrix b).IsSymm := by
 
 variable {m : Type w} [DecidableEq m] [Fintype m] [AddCommGroup P] [Module R P]
 
-open Matrix
+open scoped Matrix
 
 theorem toMatrix_comp (b' : Basis m R P) (Q : QuadraticForm R P) (f : N →ₗ[R] P) :
     QuadraticForm.toMatrix b (Q.comp f) =
@@ -1294,8 +1291,6 @@ end
 namespace LinearMap
 
 namespace BilinForm
-
-open LinearMap (BilinMap)
 
 section Semiring
 

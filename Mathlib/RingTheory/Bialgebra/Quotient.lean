@@ -28,7 +28,7 @@ coideal, then the quotient `A ⧸ I` inherits a bialgebra structure.
 
 @[expose] public section
 
-open Bialgebra Coalgebra LinearMap TensorProduct
+open Coalgebra TensorProduct
 
 variable {R A : Type*} [CommRing R] [Ring A] [Bialgebra R A]
 variable (I : Ideal A) [I.IsTwoSided] [(I.restrictScalars R).IsCoideal]

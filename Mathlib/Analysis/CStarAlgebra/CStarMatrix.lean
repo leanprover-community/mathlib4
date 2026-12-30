@@ -37,8 +37,7 @@ below for more details.
 
 @[expose] public section
 
-open scoped ComplexOrder Topology Uniformity Bornology Matrix NNReal InnerProductSpace
-  WithCStarModule
+open scoped Uniformity Matrix NNReal InnerProductSpace WithCStarModule
 
 /-- Type copy `Matrix m n A` meant for matrices with entries in a C⋆-algebra. This is
 a C⋆-algebra when `m = n`. -/

@@ -27,7 +27,7 @@ public import Mathlib.CategoryTheory.Sites.LocallyInjective
 
 universe w v u v' u' w'
 
-open Opposite CategoryTheory CategoryTheory.GrothendieckTopology CategoryTheory.Functor Limits
+open Opposite CategoryTheory CategoryTheory.Functor Limits
 
 namespace CategoryTheory
 

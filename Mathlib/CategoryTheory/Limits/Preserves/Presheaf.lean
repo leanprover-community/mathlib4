@@ -45,7 +45,7 @@ is small, we leave this as a TODO.
 
 @[expose] public section
 
-open CategoryTheory Limits Functor
+open CategoryTheory Functor
 
 universe v u
 

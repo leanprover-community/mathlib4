@@ -41,8 +41,6 @@ assert_not_exists Real
 
 noncomputable section
 
-open scoped Polynomial
-
 open Module
 
 namespace Polynomial

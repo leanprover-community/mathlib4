@@ -31,7 +31,7 @@ transcendence basis, transcendence degree, transcendence
 
 noncomputable section
 
-open Function Set Subalgebra MvPolynomial Algebra
+open Function Set MvPolynomial Algebra
 
 universe u v v'
 

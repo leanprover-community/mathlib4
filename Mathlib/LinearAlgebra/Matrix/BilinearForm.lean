@@ -44,7 +44,7 @@ section Matrix
 
 variable {n o : Type*}
 
-open Finset LinearMap Matrix
+open LinearMap
 
 open Matrix
 
@@ -313,7 +313,7 @@ end Matrix
 
 section MatrixAdjoints
 
-open Matrix
+open scoped Matrix
 
 variable {n : Type*} [Fintype n]
 variable (J J₃ A A' : Matrix n n R₂)
@@ -360,8 +360,6 @@ namespace LinearMap
 namespace BilinForm
 
 section Det
-
-open Matrix
 
 variable {A : Type*} [CommRing A] [IsDomain A] [Module A M₂] (B₃ : BilinForm A M₂)
 variable {ι : Type*} [DecidableEq ι] [Fintype ι]

@@ -28,8 +28,6 @@ public section
 
 namespace Complex
 
-open Polynomial Real
-
 open scoped Nat Real
 
 theorem isPrimitiveRoot_I : IsPrimitiveRoot I 4 :=
