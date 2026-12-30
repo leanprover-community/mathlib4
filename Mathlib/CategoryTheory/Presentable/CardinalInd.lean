@@ -265,10 +265,10 @@ lemma isCardinalIndObject_iff
 
 lemma IsCardinalIndObject.small_hom
     (P Q : Cᵒᵖ ⥤ Type w) (κ : Cardinal.{w}) [Fact κ.IsRegular] [P.IsCardinalIndObject κ] :
-  Small.{w} (P ⟶ Q) := by
-    obtain ⟨J, _, _, F, ι, ⟨h⟩⟩ := (P.isCardinalIndObject_iff κ).mp inferInstance
-    let φ (f : P ⟶ Q) (j : J) : shrinkYoneda.{w}.obj (F.obj j) ⟶ Q := ι.app j ≫ f
-    exact small_of_injective (f := φ) (fun a b hab ↦ h.hom_ext (fun j ↦ congr($hab j)))
+    Small.{w} (P ⟶ Q) := by
+  obtain ⟨J, _, _, F, ι, ⟨h⟩⟩ := (P.isCardinalIndObject_iff κ).mp inferInstance
+  let φ (f : P ⟶ Q) (j : J) : shrinkYoneda.{w}.obj (F.obj j) ⟶ Q := ι.app j ≫ f
+  exact small_of_injective (f := φ) (fun a b hab ↦ h.hom_ext (fun j ↦ congr($hab j)))
 
 instance [LocallySmall.{w} D] (P : Cᵒᵖ ⥤ Type w) (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [P.IsCardinalIndObject κ] (F : Dᵒᵖ ⥤ Cᵒᵖ) [F.IsEquivalence] :
