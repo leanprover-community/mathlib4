@@ -35,6 +35,11 @@ be satisfied by itself and all stricter types.
 ## Concrete homs
 
 * `CompleteLatticeHom.setPreimage`: `Set.preimage` as a complete lattice homomorphism.
+
+## TODO
+
+* Use `simps` for `sSupHom`, `sInfHom`, `FrameHom` and `CompleteLatticeHom`, including adding a
+  projection `toFun → apply`.
 -/
 
 @[expose] public section

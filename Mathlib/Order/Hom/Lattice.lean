@@ -27,6 +27,11 @@ be satisfied by itself and all stricter types.
 * `SupHomClass`
 * `InfHomClass`
 * `LatticeHomClass`
+
+## TODO
+
+* Use `simps` for `SupHom`, `InfHom` and `LatticeHom`, including adding a projection
+  `toFun → apply`.
 -/
 
 @[expose] public section
