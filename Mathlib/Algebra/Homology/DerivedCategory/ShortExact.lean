@@ -85,9 +85,11 @@ noncomputable def mappingConeTriangleToMappingCoconeTriangle :
       ← Functor.map_comp_assoc, -Functor.map_comp,
       Q_map_eq_of_homotopy (homotopyMappingConeTriangleMor₃CompLiftShortComplex S)]
 
+omit [HasDerivedCategory C] in
 include hS in
 lemma _root_.CochainComplex.mappingCocone.quasiIso_liftShortComplex :
     QuasiIso (mappingCocone.liftShortComplex S) := by
+  have := HasDerivedCategory.standard C
   have := mappingCone.quasiIso_descShortComplex hS
   rw [← isIso_Q_map_iff_quasiIso]
   exact isIso₁_of_isIso₂₃ (mappingConeTriangleToMappingCoconeTriangle S)
