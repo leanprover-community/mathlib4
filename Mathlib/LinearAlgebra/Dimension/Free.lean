@@ -99,9 +99,9 @@ theorem Module.finrank_div_finrank_cancel_right_of_nontrivial [Nontrivial A] [Mo
     Module.finrank F A / Module.finrank K A = Module.finrank F K :=
   finrank_div_finrank_cancel_right F K A ((finrank_pos_iff_of_free ..).mpr ‹_›).ne'
 
-theorem Module.finrank_div_finrank_cancel_left_of_nontrivial [Nontrivial K] [Module.Finite F K] :
+theorem Module.finrank_div_finrank_cancel_left_of_nontrivial [Module.Finite F K] :
     Module.finrank F A / Module.finrank F K = Module.finrank K A :=
-  finrank_div_finrank_cancel_left F K A ((finrank_pos_iff_of_free ..).mpr ‹_›).ne'
+  finrank_div_finrank_cancel_left F K A ((finrank_pos_iff_of_free ..).mpr inferInstance).ne'
 
 end Tower
 

@@ -279,9 +279,11 @@ theorem IsNoetherian.subsingleton_of_injective {P : Type*} [AddCommMonoid P] [Mo
       (g.iSupIndep_map inj (iSupIndep_range_lsingle ℕ R P))
       fun i ↦ (Submodule.ne_bot_iff _).mpr ⟨_, ⟨_, ⟨p, rfl⟩, rfl⟩, by simpa [inj]⟩
 
-theorem LinearIndependent.set_finite_of_isNoetherian [Nontrivial R] {s : Set M}
-    (hi : LinearIndependent R ((↑) : s → M)) : s.Finite :=
-  hi.finite_of_isNoetherian
+theorem LinearIndependent.set_finite_of_isNoetherian {s : Set M}
+    (hi : LinearIndependent R ((↑) : s → M)) : s.Finite := by
+  nontriviality M
+  have := Module.nontrivial R M
+  exact hi.finite_of_isNoetherian
 
 /-- A sequence `f` of submodules of a Noetherian module,
 with `f (n+1)` disjoint from the supremum of `f 0`, ..., `f n`,

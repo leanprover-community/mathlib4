@@ -284,11 +284,17 @@ theorem bot_eq_top_iff_finrank_eq_one [Nontrivial E] [Module.Free F E] :
   rw [← finrank_top, ← subalgebra_top_finrank_eq_submodule_top_finrank,
     Subalgebra.finrank_eq_one_iff, eq_comm]
 
-alias ⟨_, bot_eq_top_of_rank_eq_one⟩ := bot_eq_top_iff_rank_eq_one
+@[simp]
+theorem bot_eq_top_of_rank_eq_one [Module.Free F E] (h : Module.rank F E = 1) :
+    (⊥ : Subalgebra F E) = ⊤ := by
+  nontriviality E
+  rwa [bot_eq_top_iff_rank_eq_one]
 
-alias ⟨_, bot_eq_top_of_finrank_eq_one⟩ := bot_eq_top_iff_finrank_eq_one
-
-attribute [simp] bot_eq_top_of_finrank_eq_one bot_eq_top_of_rank_eq_one
+@[simp]
+theorem bot_eq_top_of_finrank_eq_one [Module.Free F E] (h : finrank F E = 1) :
+    (⊥ : Subalgebra F E) = ⊤ := by
+  nontriviality E
+  rwa [bot_eq_top_iff_finrank_eq_one]
 
 lemma _root_.Algebra.finrank_eq_one_iff_bijective_algebraMap [Module.Free F E] :
     Module.finrank F E = 1 ↔ Function.Bijective (algebraMap F E) := by

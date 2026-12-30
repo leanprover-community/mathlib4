@@ -247,7 +247,9 @@ lemma rankAtStalk_eq_finrank_of_free [Module.Free R M] :
   simp [rankAtStalk, finrank_of_isLocalizedModule_of_free _ p.asIdeal.primeCompl
     (LocalizedModule.mkLinearMap p.asIdeal.primeCompl M)]
 
-lemma rankAtStalk_self [Nontrivial R] : rankAtStalk (R := R) R = 1 := by
+lemma rankAtStalk_self : rankAtStalk (R := R) R = 1 := by
+  ext p
+  have := p.nontrivial
   simp
 
 open LocalizedModule Localization

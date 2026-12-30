@@ -82,9 +82,10 @@ variable {V : Type*} [AddCommGroup V] [Module R V] [Module A V] [IsScalarTower R
 variable (M : Submodule R V)
 
 @[nontriviality]
-theorem of_subsingleton [Nontrivial A] [Subsingleton R] : IsLattice A M :=
-  have : Nontrivial R := (algebraMap R A).domain_nontrivial
-  (not_subsingleton R inferInstance).elim
+theorem of_subsingleton [Subsingleton R] : IsLattice A M :=
+  have := Module.subsingleton R V
+  have := Algebra.subsingleton R A
+  ⟨.of_finite, fun _ _ _ ↦ .of_subsingleton⟩
 
 /-- Any `R`-independent family of vectors in a lattice is `A`-linearly independent. -/
 theorem linearIndependent [IsLattice A M] {ι : Type*} {v : ι → V}
@@ -104,9 +105,8 @@ theorem finite [IsLattice A M] : Module.Finite R M := by
   exact IsLattice.fg A M
 
 /-- The `R`-rank of a lattice is at most the `A`-rank of its `A`-span. -/
-theorem rank_le_rank_span [Nontrivial A] [IsLattice A M] :
+theorem rank_le_rank_span [IsLattice A M] :
     Module.rank R M ≤ Module.rank A (span A (M : Set V)) :=
-  have : Nontrivial R := (algebraMap R A).domain_nontrivial
   M.rank_le_rank_span_of_linearIndepOn linearIndepOn
 
 /-- A finitely generated submodule of a lattice is a lattice. -/
