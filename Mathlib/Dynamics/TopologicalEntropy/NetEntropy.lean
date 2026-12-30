@@ -59,7 +59,7 @@ Get versions of the topological entropy on (pseudo-e)metric spaces.
 
 @[expose] public section
 
-open Set UniformSpace
+open Set
 
 open scoped Uniformity SetRel
 
@@ -250,7 +250,7 @@ lemma coverMincard_le_netMaxcard (T : X → X) (F : Set X) [U.IsRefl] [U.IsSymm]
 
 /-! ### Net entropy of entourages -/
 
-open ENNReal EReal ExpGrowth Filter
+open ENNReal ExpGrowth Filter
 
 /-- The entropy of an entourage `U`, defined as the exponential rate of growth of the size of the
 largest `(U, n)`-dynamical net of `F`. Takes values in the space of extended real numbers

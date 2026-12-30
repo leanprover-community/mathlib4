@@ -28,8 +28,6 @@ opposed to simply appealing directly to Stone-Weierstrass to prove `StarAlgHom.e
 
 @[expose] public section
 
-open Topology
-
 section UniqueUnital
 
 section RCLike
@@ -351,7 +349,7 @@ lemma realContinuousMapZeroOfNNReal_injective :
 
 end NonUnitalStarAlgHom
 
-open ContinuousMapZero
+open scoped ContinuousMapZero
 
 instance NNReal.instContinuousMapZero.UniqueHom
     [TopologicalSpace A] [IsSemitopologicalRing A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]

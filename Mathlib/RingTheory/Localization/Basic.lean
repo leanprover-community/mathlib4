@@ -75,8 +75,6 @@ commutative ring, field of fractions
 
 assert_not_exists Ideal
 
-open Function
-
 namespace Localization
 
 open IsLocalization

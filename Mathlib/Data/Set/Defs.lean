@@ -32,7 +32,7 @@ This file is a port of the core Lean 3 file `lib/lean/library/init/data/set.lean
 
 @[expose] public section
 
-open Lean Elab Term Meta Batteries.ExtendedBinder
+open Lean Elab Term Batteries.ExtendedBinder
 
 universe u
 variable {α : Type u}

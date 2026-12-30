@@ -65,7 +65,7 @@ not give an explicit bound on the complexity.
 variable {R₀ R S M A : Type*} [CommRing R₀] [CommRing R] [Algebra R₀ R] [CommRing S] [Algebra R₀ S]
 variable [AddCommGroup M] [Module R M] [CommRing A] [Algebra R A] {n : ℕ}
 
-open Function Localization MvPolynomial Polynomial TensorProduct PrimeSpectrum
+open Function Localization MvPolynomial Polynomial PrimeSpectrum
 open scoped Pointwise
 
 namespace ChevalleyThm

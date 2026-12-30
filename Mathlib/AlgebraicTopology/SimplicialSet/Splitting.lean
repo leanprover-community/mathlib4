@@ -22,7 +22,7 @@ as the data of a splitting of `X`.
 
 universe u
 
-open CategoryTheory TypeCat Limits Simplicial
+open CategoryTheory Limits
 
 namespace SSet
 

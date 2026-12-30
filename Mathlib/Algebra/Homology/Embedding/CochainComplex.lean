@@ -22,7 +22,7 @@ complexes indexed by `ℤ`, as well as the conditions
 
 @[expose] public section
 
-open CategoryTheory Category Limits ComplexShape ZeroObject
+open CategoryTheory Limits ComplexShape
 
 namespace CochainComplex
 

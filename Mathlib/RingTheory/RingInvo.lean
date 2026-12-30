@@ -101,8 +101,6 @@ theorem map_eq_zero_iff (f : RingInvo R) {x : R} : f x = 0 ↔ x = 0 :=
 
 end RingInvo
 
-open RingInvo
-
 section CommRing
 
 variable [CommRing R]

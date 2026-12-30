@@ -21,8 +21,6 @@ proves that they form a `ℕ`-graded order.
 * `Finset.instGradeMinOrder_nat`: Finsets are `ℕ`-graded
 -/
 
-open scoped Finset
-
 public section
 
 open Order

@@ -17,7 +17,7 @@ assert_not_exists Set.Finite
 
 public section
 
-open Set Filter Function
+open Set Function
 
 namespace Filter
 

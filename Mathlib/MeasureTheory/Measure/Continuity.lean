@@ -23,8 +23,8 @@ continuity of measures
 
 public section
 
-open Set Function Filter ENNReal
-open scoped Topology
+open Set Filter
+open scoped Topology Function ENNReal
 
 namespace MeasureTheory
 

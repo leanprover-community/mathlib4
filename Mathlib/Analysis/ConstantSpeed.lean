@@ -44,7 +44,7 @@ arc-length, parameterization
 
 @[expose] public section
 
-open scoped NNReal ENNReal
+open scoped NNReal
 
 open Set
 

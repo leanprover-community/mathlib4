@@ -16,8 +16,6 @@ public section
 
 variable {ι κ α β γ : Type*}
 
-open Function
-
 variable {s : Finset α} {a : α} {f : α → β}
 
 namespace Finset

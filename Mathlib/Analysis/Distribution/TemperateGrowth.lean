@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 noncomputable section
 
-open scoped Nat NNReal ContDiff
+open scoped Nat ContDiff
 
 open Asymptotics
 

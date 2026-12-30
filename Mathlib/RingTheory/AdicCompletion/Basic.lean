@@ -37,7 +37,7 @@ with respect to an ideal `I`:
 
 suppress_compilation
 
-open Submodule Ideal Quotient
+open Submodule
 
 variable {R S T : Type*} [CommRing R] (I : Ideal R)
 variable (M : Type*) [AddCommGroup M] [Module R M]

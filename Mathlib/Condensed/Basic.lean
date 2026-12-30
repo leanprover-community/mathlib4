@@ -23,13 +23,11 @@ as we do not impose cardinality bounds, and manage universes carefully instead.
 
 ## References
 
-* {cite "barwickhaine2019"}[C. Barwick, P. Haine, _Pyknotic objects, I. Basic notions_], 2019.
-* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], 2019.
+* {cite "barwickhaine2019"}[C. Barwick, P. Haine, _Pyknotic objects, I. Basic notions_]
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_]
 -/
 
 public section
-
-open CategoryTheory
 
 open CategoryTheory
 

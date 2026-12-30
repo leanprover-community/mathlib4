@@ -24,7 +24,8 @@ as possible.
 
 public section
 
-open ENNReal MeasureTheory Set TopologicalSpace
+open MeasureTheory Set
+open scoped ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α} (μ : Measure α)
 

@@ -15,7 +15,7 @@ import Mathlib.Algebra.Polynomial.Monomial
 
 public section
 
-open Finset Polynomial
+open scoped Finset
 
 namespace Polynomial
 

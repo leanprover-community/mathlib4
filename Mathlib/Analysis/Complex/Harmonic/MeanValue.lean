@@ -28,7 +28,7 @@ of `SeparatingDual.eq_iff_forall_dual_eq`), this suffices.
 
 public section
 
-open InnerProductSpace Metric Real
+open Metric Real
 
 namespace InnerProductSpace
 

@@ -43,9 +43,9 @@ We also generate additive versions of all theorems in this file using the `to_ad
 
 @[expose] public section
 
-open scoped ENNReal Pointwise Topology NNReal ENNReal MeasureTheory
+open scoped Pointwise ENNReal
 
-open MeasureTheory MeasureTheory.Measure Set Function TopologicalSpace Filter
+open MeasureTheory.Measure Set Function TopologicalSpace Filter
 
 namespace MeasureTheory
 
@@ -779,7 +779,6 @@ theorem IsFundamentalDomain.measurePreserving_quotient_mk
     MeasurePreserving π (ν.restrict 𝓕) μ where
   measurable := measurable_quotient_mk' (s := α_mod_G)
   map_eq := by
-    have : HasFundamentalDomain G α ν := ⟨𝓕, h𝓕⟩
     rw [h𝓕.projection_respects_measure (μ := μ)]
 
 variable [SMulInvariantMeasure G α ν] [Countable G] [MeasurableConstSMul G α]

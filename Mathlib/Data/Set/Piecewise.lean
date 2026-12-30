@@ -19,7 +19,7 @@ public section
 
 variable {α β γ δ : Type*} {ι : Sort*}
 
-open Equiv.Perm Function
+open Function
 
 namespace Set
 

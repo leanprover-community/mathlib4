@@ -16,8 +16,6 @@ In this file, we show that several conditions on submodules can be checked on st
 
 public section
 
-open scoped nonZeroDivisors
-
 variable {R M M₁ : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid M₁] [Module R M₁]
 
@@ -131,7 +129,7 @@ end maximal
 
 section span
 
-open IsLocalizedModule Ideal
+open Ideal
 
 variable (s : Set R) (span_eq : Ideal.span s = ⊤)
 include span_eq

@@ -23,8 +23,6 @@ open scoped TensorProduct
 
 namespace Bialgebra.TensorProduct
 
-open Coalgebra.TensorProduct
-
 variable {R S A B C D : Type*} [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
 
 section Heterogeneous

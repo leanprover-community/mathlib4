@@ -38,8 +38,6 @@ tensor product, finitely generated
 
 public section
 
-open scoped TensorProduct
-
 open Submodule
 
 variable {R M N : Type*}

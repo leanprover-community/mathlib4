@@ -38,9 +38,9 @@ disks, convex, balanced
 
 @[expose] public section
 
-open NormedField Set
+open Set
 
-open NNReal Pointwise
+open scoped Pointwise
 
 open scoped Topology
 

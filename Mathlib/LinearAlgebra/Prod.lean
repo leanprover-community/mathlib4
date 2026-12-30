@@ -939,7 +939,7 @@ end LinearMap
 
 section LineTest
 
-open Set Function
+open Function
 
 variable {R S G H I : Type*}
   [Semiring R] [Semiring S] {σ : R →+* S} [RingHomSurjective σ]

@@ -177,8 +177,6 @@ lemma forkOfIsColimit_ι_map_inj {c : Cofan E.X} (hc : IsColimit c) {d : Cofan E
     (E.forkOfIsColimit hc hd F).ι ≫ F.map (c.inj i).op = F.map (E.f i).op := by
   simp [forkOfIsColimit, ← Functor.map_comp, ← op_comp]
 
-open Opposite
-
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The multifork associated to a pre-`1`-hypercover is limiting if and only if
