@@ -5,6 +5,7 @@ Authors: Frédéric Dupuis, Moritz Doll, Anatole Dedecker, Jireh Loreaux
 -/
 module
 
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.RCLike.Basic
 
@@ -50,6 +51,11 @@ lemma LocallyConvexSpace.of_rcLike (h : LocallyConvexSpace 𝕜 E) : LocallyConv
 alias ⟨_, LocallyConvexSpace.rcLike⟩ := locallyConvexSpace_rcLike_iff_real
 
 end LocallyConvexSpace
+
+instance (priority := 900) LocallyConvexSpace.complexToReal [AddCommMonoid E] [Module ℂ E]
+    [Module ℝ E] [IsScalarTower ℝ ℂ E] [TopologicalSpace E] [LocallyConvexSpace ℂ E] :
+    LocallyConvexSpace ℝ E :=
+  .of_rcLike (𝕜 := ℂ) ‹_›
 
 section WithSeminorms
 
