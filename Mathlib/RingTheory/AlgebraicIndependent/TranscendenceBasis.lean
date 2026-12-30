@@ -137,8 +137,7 @@ lemma IsTranscendenceBasis.algebraMap_comp
     [NoZeroDivisors S] [Algebra.IsAlgebraic S A] [FaithfulSMul S A]
     {x : ι → S} (hx : IsTranscendenceBasis R x) : IsTranscendenceBasis R (algebraMap S A ∘ x) := by
   cases subsingleton_or_nontrivial R
-  · rw [isTranscendenceBasis_iff_of_subsingleton] at hx ⊢
-    exact hx
+  · simp_all [nontriviality]
   let f := IsScalarTower.toAlgHom R S A
   refine hx.1.map (f := f) (FaithfulSMul.algebraMap_injective S A).injOn
     |>.isTranscendenceBasis_iff_isAlgebraic.mpr ?_
@@ -196,7 +195,7 @@ theorem IsTranscendenceBasis.sumElim_comp [NoZeroDivisors A] {x : ι → S} {y :
     (hx : IsTranscendenceBasis R x) (hy : IsTranscendenceBasis S y) :
     IsTranscendenceBasis R (Sum.elim y (algebraMap S A ∘ x)) := by
   cases subsingleton_or_nontrivial R
-  · rw [isTranscendenceBasis_iff_of_subsingleton] at hx ⊢; infer_instance
+  · simp_all [nontriviality]
   rw [(hx.1.sumElim_comp hy.1).isTranscendenceBasis_iff_isAlgebraic]
   set Rx := adjoin R (range x)
   let Rxy := adjoin Rx (range y)
@@ -225,10 +224,7 @@ theorem IsTranscendenceBasis.sumElim_comp [NoZeroDivisors A] {x : ι → S} {y :
 theorem IsTranscendenceBasis.isEmpty_iff_isAlgebraic (hx : IsTranscendenceBasis R x) :
     IsEmpty ι ↔ Algebra.IsAlgebraic R A := by
   cases subsingleton_or_nontrivial R
-  · have := (isTranscendenceBasis_iff_of_subsingleton x).mp hx
-    refine iff_of_false (not_isEmpty_of_nonempty ι) fun h ↦ ?_
-    obtain ⟨p, hp, -⟩ := h.isAlgebraic 0
-    exact hp (Subsingleton.elim _ _)
+  · simp_all [nontriviality]
   refine ⟨fun _ ↦ ?_, fun _ ↦ hx.1.isEmpty_of_isAlgebraic⟩
   have := hx.isAlgebraic
   rw [Set.range_eq_empty x, adjoin_empty] at this
@@ -520,9 +516,7 @@ theorem isTranscendenceBasis_of_lift_trdeg_le (hx : AlgebraicIndependent R x)
     (fin : trdeg R A < ℵ₀) (le : lift.{u} (trdeg R A) ≤ lift.{w} #ι) :
     IsTranscendenceBasis R x := by
   cases subsingleton_or_nontrivial R
-  · rw [isTranscendenceBasis_iff_of_subsingleton, ← Cardinal.mk_ne_zero_iff]
-    intro h
-    simp [h, trdeg_subsingleton] at le
+  · simp_all [nontriviality, Cardinal.one_le_iff_ne_zero, Cardinal.mk_ne_zero_iff]
   have := (faithfulSMul_iff_algebraMap_injective R A).mpr hx.algebraMap_injective
   rw [← matroid_cRank_eq, ← Matroid.rankFinite_iff_cRank_lt_aleph0] at fin
   exact .of_subtype_range hx.injective <| matroid_indep_iff.mpr hx.to_subtype_range

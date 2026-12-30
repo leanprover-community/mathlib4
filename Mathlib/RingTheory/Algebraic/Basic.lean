@@ -35,6 +35,10 @@ variable (R : Type u) {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 theorem is_transcendental_of_subsingleton [Subsingleton R] (x : A) : Transcendental R x :=
   fun ⟨p, h, _⟩ => h <| Subsingleton.elim p 0
 
+@[nontriviality]
+theorem Algebra.not_isAlgebraic_of_subsingleton [Subsingleton R] : ¬ Algebra.IsAlgebraic R A :=
+  fun _ ↦ not_nontrivial R (Algebra.nontrivial_of_isAlgebraic R A)
+
 variable {R}
 
 theorem IsAlgebraic.nontrivial {a : A} (h : IsAlgebraic R a) : Nontrivial R := by
