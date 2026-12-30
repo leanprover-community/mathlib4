@@ -223,12 +223,7 @@ lemma IsCardinalIndObject.of_equivalence
 
 instance (κ : Cardinal.{w}) [Fact κ.IsRegular] :
     (isCardinalIndObject C κ).IsClosedUnderIsomorphisms where
-  of_iso e hX :=
-    { isCardinalFiltered_elements_op :=
-        IsCardinalFiltered.of_equivalence _ (Elements.equivalenceOfIso e).op
-      initiallySmall_elements :=
-        have := hX.initiallySmall_elements
-        initiallySmall_of_initial_of_initiallySmall (Elements.equivalenceOfIso e).functor }
+  of_iso e hP := .of_equivalence (Elements.equivalenceOfIso e) hP
 
 lemma IsCardinalIndObject.of_iso
     {P Q : Cᵒᵖ ⥤ Type w} (e : P ≅ Q) {κ : Cardinal.{w}} [Fact κ.IsRegular]
