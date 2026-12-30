@@ -29,9 +29,7 @@ continuously on the factors.
 
 @[expose] public section
 
-open MeasureTheory Metric Filter Set ENNReal NNReal
-
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open Metric Filter Set
 
 namespace MeasureTheory
 

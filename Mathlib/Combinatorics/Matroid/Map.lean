@@ -102,7 +102,8 @@ this reason, `Matroid.map` requires injectivity to be well-defined in general.
 
 assert_not_exists Field
 
-open Set Function Set.Notation
+open Set Function
+open scoped Set.Notation
 namespace Matroid
 variable {α β : Type*} {f : α → β} {E I : Set α} {M : Matroid α} {N : Matroid β}
 

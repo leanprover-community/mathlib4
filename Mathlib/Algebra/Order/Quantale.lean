@@ -56,8 +56,6 @@ data-carrying typeclass containing these two operations, which generalises the n
 
 @[expose] public section
 
-open Function
-
 /-- A type has an additive residual if addition on the left and right have right adjoints. -/
 class HasAddResidual (α : Type*) [Add α] [LE α] where
   /-- A left (additive) residual is an operation `· ⇨ₗ ·` such that `a ≤ b ⇨ₗ c ↔ a + b ≤ c`. -/

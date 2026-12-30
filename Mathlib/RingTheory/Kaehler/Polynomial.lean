@@ -16,7 +16,6 @@ public import Mathlib.RingTheory.Kaehler.Basic
 @[expose] public section
 
 open Algebra Module
-open scoped TensorProduct
 
 universe u v
 

@@ -19,7 +19,7 @@ In this file, we show that if `X : SSet` is a quasicategory, then
 
 universe u
 
-open Simplicial CategoryTheory
+open scoped Simplicial CategoryTheory
 
 namespace SSet
 

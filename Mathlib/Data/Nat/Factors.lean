@@ -28,10 +28,6 @@ This file deals with the factors of natural numbers.
 
 assert_not_exists Multiset
 
-open Bool Subtype
-
-open Nat
-
 namespace Nat
 
 /-- `primeFactorsList n` is the prime factorization of `n`, listed in increasing order. -/
@@ -165,7 +161,7 @@ theorem le_of_mem_primeFactorsList {n p : ℕ} (h : p ∈ n.primeFactorsList) : 
     cases h
   · exact le_of_dvd hn (dvd_of_mem_primeFactorsList h)
 
-/-- **Fundamental theorem of arithmetic** -/
+/-- *Fundamental theorem of arithmetic* -/
 theorem primeFactorsList_unique {n : ℕ} {l : List ℕ} (h₁ : prod l = n) (h₂ : ∀ p ∈ l, Prime p) :
     l ~ primeFactorsList n := by
   refine perm_of_prod_eq_prod ?_ ?_ ?_
@@ -287,8 +283,6 @@ theorem mem_primeFactorsList_mul_of_coprime {a b : ℕ} (hab : Coprime a b) (p :
   rcases b.eq_zero_or_pos with (rfl | hb)
   · simp [(coprime_zero_right _).mp hab]
   rw [mem_primeFactorsList_mul ha.ne' hb.ne', List.mem_union_iff]
-
-open List
 
 /-- If `p` is a prime factor of `a` then `p` is also a prime factor of `a * b` for any `b > 0` -/
 theorem mem_primeFactorsList_mul_left {p a b : ℕ} (hpa : p ∈ a.primeFactorsList) (hb : b ≠ 0) :

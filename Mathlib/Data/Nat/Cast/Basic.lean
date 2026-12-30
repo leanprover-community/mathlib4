@@ -140,7 +140,7 @@ theorem map_natCast [FunLike F R S] [RingHomClass F R S] (f : F) : ∀ n : ℕ, 
 
 /--
 This lemma is not marked `@[simp]` lemma because its `#discr_tree_key` (for the LHS) would just
-be `DFunLike.coe _ _`, due to the `ofNat` that https://github.com/leanprover/lean4/issues/2867
+be `DFunLike.coe _ _`, due to the `ofNat` that {url}`https://github.com/leanprover/lean4/issues/2867`
 forces us to include, and therefore it would negatively impact performance.
 
 If that issue is resolved, this can be marked `@[simp]`.

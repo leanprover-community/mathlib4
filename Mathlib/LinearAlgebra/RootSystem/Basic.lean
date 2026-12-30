@@ -31,7 +31,6 @@ This file contains basic results for root systems and root data.
 open Set Function
 open Module hiding reflection
 open Submodule (span)
-open AddSubgroup (zmultiples)
 
 noncomputable section
 
@@ -123,7 +122,7 @@ protected lemma ext [CharZero R] [IsDomain R]
     simp [hr, he, hc']
   suffices P₁.coroot = P₂.coroot by
     obtain ⟨p₁⟩ := P₁; obtain ⟨p₂⟩ := P₂
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was: `grind` -/

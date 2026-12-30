@@ -22,7 +22,7 @@ assert_not_exists DivisionSemiring IsOrderedRing
 
 public section
 
-open Filter Set Topology UniformSpace SetRel
+open Filter Set Topology UniformSpace
 
 open scoped Uniformity
 

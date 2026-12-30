@@ -337,8 +337,6 @@ end Polynomial
 
 namespace Ideal
 
-open Polynomial
-
 section Semiring
 
 variable [Semiring R]
@@ -749,7 +747,7 @@ end MvPolynomial
 
 end Prime
 
-/-- **Hilbert basis theorem**: a polynomial ring over a Noetherian ring is a Noetherian ring. -/
+/-- *Hilbert basis theorem*: a polynomial ring over a Noetherian ring is a Noetherian ring. -/
 protected theorem Polynomial.isNoetherianRing [inst : IsNoetherianRing R] : IsNoetherianRing R[X] :=
   isNoetherianRing_iff.2
     ⟨fun I : Ideal R[X] =>

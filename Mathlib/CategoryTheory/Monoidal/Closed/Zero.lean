@@ -15,7 +15,7 @@ object and one morphism.
 
 ## References
 
-* https://mathoverflow.net/a/136480
+* {url}`https://mathoverflow.net/a/136480`
 -/
 
 @[expose] public section
@@ -26,7 +26,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory
+open Limits MonoidalCategory
 
 variable {C : Type u} [Category.{v} C]
 variable [CartesianMonoidalCategory C] [MonoidalClosed C]

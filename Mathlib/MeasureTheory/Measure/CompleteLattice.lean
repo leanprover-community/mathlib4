@@ -21,7 +21,8 @@ public section
 
 noncomputable section
 
-open Set ENNReal CompleteLattice
+open Set CompleteLattice
+open scoped ENNReal
 
 namespace MeasureTheory.Measure
 

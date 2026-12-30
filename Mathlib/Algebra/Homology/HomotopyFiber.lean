@@ -19,7 +19,7 @@ in order to define the path object of a homological complex.
 
 @[expose] public section
 
-open CategoryTheory Category Limits Preadditive Opposite
+open CategoryTheory Limits Opposite
 
 variable {C : Type*} [Category* C] [Preadditive C]
 

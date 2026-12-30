@@ -25,8 +25,6 @@ In this file the two notions are shown to coincide.
 
 public section
 
-open scoped ENNReal NNReal
-
 namespace MeasureTheory.SignedMeasure
 
 variable {X : Type*} {mX : MeasurableSpace X} (μ : SignedMeasure X)

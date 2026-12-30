@@ -32,8 +32,6 @@ variable {α : Type u} {F : Type w}
 
 open Set
 
-open scoped Pointwise
-
 section Semiring
 
 namespace Ideal
@@ -73,7 +71,7 @@ theorem IsMaximal.coprime_of_ne {M M' : Ideal α} (hM : M.IsMaximal) (hM' : M'.I
   contrapose! hne with h
   exact hM.eq_of_le hM'.ne_top (le_sup_left.trans_eq (hM'.eq_of_le h le_sup_right).symm)
 
-/-- **Krull's theorem**: if `I` is an ideal that is not the whole ring, then it is included in some
+/-- *Krull's theorem*: if `I` is an ideal that is not the whole ring, then it is included in some
     maximal ideal. -/
 theorem exists_le_maximal (I : Ideal α) (hI : I ≠ ⊤) : ∃ M : Ideal α, M.IsMaximal ∧ I ≤ M :=
   let ⟨m, hm⟩ := (eq_top_or_exists_le_coatom I).resolve_left hI

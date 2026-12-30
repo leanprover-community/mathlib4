@@ -431,8 +431,6 @@ end AtPrime
 
 section localAlg
 
-open AtPrime
-
 variable {S} [Algebra R P] (J : Ideal S) (K : Ideal P) [J.IsPrime] [K.IsPrime]
   [J.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime J)]
   [K.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime K)]
@@ -518,7 +516,7 @@ end
 
 namespace IsLocalization.AtPrime
 
-open Algebra IsLocalRing Ideal IsLocalization IsLocalization.AtPrime
+open Algebra IsLocalRing Ideal
 
 variable (p : Ideal R) [p.IsPrime] (Rₚ : Type*) [CommSemiring Rₚ] [Algebra R Rₚ]
   [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ] (Sₚ : Type*) [CommSemiring Sₚ] [Algebra S Sₚ]
@@ -554,8 +552,6 @@ attribute [local instance] Ideal.Quotient.field
 
 variable {S R : Type*} [CommRing R] (p : Ideal R) [p.IsMaximal]
 variable (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ]
-
-open IsLocalRing
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The isomorphism `R ⧸ p ^ n ≃ₐ[R] Rₚ ⧸ maximalIdeal Rₚ ^ n`, where `Rₚ` satisfies

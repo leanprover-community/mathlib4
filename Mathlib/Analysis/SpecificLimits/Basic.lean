@@ -27,7 +27,8 @@ assert_not_exists Module.Basis NormedSpace
 
 noncomputable section
 
-open Set Function Filter Finset Metric Nat uniformity NNReal ENNReal
+open Set Filter Finset Nat
+open scoped NNReal ENNReal
 
 open scoped Topology
 
@@ -379,7 +380,7 @@ theorem summable_geometric_two' (a : ℝ) : Summable fun n : ℕ ↦ a / 2 / 2 ^
 theorem tsum_geometric_two' (a : ℝ) : ∑' n : ℕ, a / 2 / 2 ^ n = a :=
   (hasSum_geometric_two' a).tsum_eq
 
-/-- **Sum of a Geometric Series** -/
+/-- *Sum of a Geometric Series* -/
 theorem NNReal.hasSum_geometric {r : ℝ≥0} (hr : r < 1) : HasSum (fun n : ℕ ↦ r ^ n) (1 - r)⁻¹ := by
   apply NNReal.hasSum_coe.1
   push_cast

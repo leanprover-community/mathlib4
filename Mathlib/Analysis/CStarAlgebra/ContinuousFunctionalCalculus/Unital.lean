@@ -101,7 +101,7 @@ b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
 * `ContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A` satisfying
   `p a` has a star algebra homomorphism from the continuous `R`-valued functions on the
   `R`-spectrum of `a` into the algebra `A`. This map is a closed embedding, and satisfies the
-  **spectral mapping theorem**.
+  *spectral mapping theorem*.
 * `cfcHom : p a → C(spectrum R a, R) →⋆ₐ[R] A`: the underlying star algebra homomorphism for an
   element satisfying property `p`.
 * `cfc : (R → R) → A → A`: an unbundled version of `cfcHom` which takes the junk value `0` when
@@ -252,7 +252,7 @@ lemma cfcHom_id :
     cfcHom ha ((ContinuousMap.id R).restrict <| spectrum R a) = a :=
   (ContinuousFunctionalCalculus.exists_cfc_of_predicate a ha).choose_spec.2.2.1
 
-/-- The **spectral mapping theorem** for the continuous functional calculus. -/
+/-- The *spectral mapping theorem* for the continuous functional calculus. -/
 lemma cfcHom_map_spectrum (f : C(spectrum R a, R)) :
     spectrum R (cfcHom ha f) = Set.range f :=
   (ContinuousFunctionalCalculus.exists_cfc_of_predicate a ha).choose_spec.2.2.2.1 f
@@ -391,7 +391,7 @@ lemma cfc_id (ha : p a := by cfc_tac) : cfc (id : R → R) a = a :=
 variable (R) in
 lemma cfc_id' (ha : p a := by cfc_tac) : cfc (fun x : R ↦ x) a = a := cfc_id R a
 
-/-- The **spectral mapping theorem** for the continuous functional calculus. -/
+/-- The *spectral mapping theorem* for the continuous functional calculus. -/
 lemma cfc_map_spectrum (ha : p a := by cfc_tac)
     (hf : ContinuousOn f (spectrum R a) := by cfc_cont_tac) :
     spectrum R (cfc f a) = f '' spectrum R a := by

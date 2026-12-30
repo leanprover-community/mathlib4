@@ -29,9 +29,9 @@ public section
 
 noncomputable section
 
-open TopologicalSpace MeasureTheory MeasureTheory.Lp Filter
+open MeasureTheory.Lp Filter
 
-open scoped NNReal ENNReal MeasureTheory InnerProductSpace
+open scoped ENNReal InnerProductSpace
 
 namespace MeasureTheory
 

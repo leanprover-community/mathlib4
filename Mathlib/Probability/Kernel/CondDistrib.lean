@@ -43,9 +43,9 @@ respect to `m`.
 
 @[expose] public section
 
-open MeasureTheory Set Filter TopologicalSpace
+open MeasureTheory Set Filter
 
-open scoped ENNReal MeasureTheory ProbabilityTheory
+open scoped ENNReal
 
 namespace ProbabilityTheory
 
@@ -53,7 +53,7 @@ variable {α β Ω F : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω]
   [Nonempty Ω] [NormedAddCommGroup F] {mα : MeasurableSpace α} {μ : Measure α} [IsFiniteMeasure μ]
   {X : α → β} {Y : α → Ω}
 
-/-- **Regular conditional probability distribution**: kernel associated with the conditional
+/-- *Regular conditional probability distribution*: kernel associated with the conditional
 expectation of `Y` given `X`.
 For almost all `a`, `condDistrib Y X μ` evaluated at `X a` and a measurable set `s` is equal to
 the conditional expectation `μ⟦Y ⁻¹' s | mβ.comap X⟧ a`. It also satisfies the equality
@@ -382,8 +382,6 @@ theorem condExp_ae_eq_integral_condDistrib' {Ω : Type*} [NormedAddCommGroup Ω]
     (hX : Measurable X) (hY_int : Integrable Y μ) :
     μ[Y | mβ.comap X] =ᵐ[μ] fun a => ∫ y, y ∂condDistrib Y X μ (X a) :=
   condExp_ae_eq_integral_condDistrib hX hY_int.1.aemeasurable stronglyMeasurable_id hY_int
-
-open MeasureTheory
 
 theorem _root_.MeasureTheory.AEStronglyMeasurable.comp_snd_map_prodMk {Ω F} {mΩ : MeasurableSpace Ω}
     {X : Ω → β} {μ : Measure Ω} (hX : AEMeasurable X μ) [TopologicalSpace F] {f : Ω → F}

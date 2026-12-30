@@ -346,7 +346,7 @@ theorem surjective_quotientMap_of_maximal_of_localization {I : Ideal S} [I.IsPri
           (_root_.trans hn ?_))
     rw [← map_mul, ← mk'_eq_mul_mk'_one, mk'_self, map_one]
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 theorem bot_lt_under_prime [IsDomain R] (hM : M ≤ R⁰) (p : Ideal S) [hpp : p.IsPrime]
     (hp0 : p ≠ ⊥) : ⊥ < p.under R := by

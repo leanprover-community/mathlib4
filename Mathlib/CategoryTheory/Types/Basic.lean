@@ -392,8 +392,6 @@ end Equiv
 
 namespace CategoryTheory.Iso
 
-open CategoryTheory
-
 variable {X Y : Type u}
 
 /-- Any isomorphism between types gives an equivalence. -/

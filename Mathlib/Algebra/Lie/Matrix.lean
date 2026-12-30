@@ -32,8 +32,6 @@ universe u v w w₁ w₂
 
 section Matrices
 
-open scoped Matrix
-
 variable {R : Type u} [CommRing R]
 variable {n : Type w} [DecidableEq n] [Fintype n]
 

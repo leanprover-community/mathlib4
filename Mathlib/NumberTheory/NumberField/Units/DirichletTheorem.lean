@@ -28,7 +28,7 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 
 * `NumberField.Units.rank_modTorsion`: the `ℤ`-rank of `(𝓞 K)ˣ ⧸ (torsion K)` is equal to
   `card (InfinitePlace K) - 1`.
-* `NumberField.Units.exist_unique_eq_mul_prod`: **Dirichlet Unit Theorem**. Any unit of `𝓞 K`
+* `NumberField.Units.exist_unique_eq_mul_prod`: *Dirichlet Unit Theorem*. Any unit of `𝓞 K`
   can be written uniquely as the product of a root of unity and powers of the units of the
   fundamental system `fundSystem`.
 
@@ -41,7 +41,7 @@ number field, units, Dirichlet unit theorem
 
 noncomputable section
 
-open Module NumberField NumberField.InfinitePlace NumberField.Units
+open Module NumberField.InfinitePlace
 
 variable (K : Type*) [Field K]
 
@@ -351,7 +351,7 @@ section statements
 
 variable [NumberField K]
 
-open dirichletUnitTheorem Module
+open dirichletUnitTheorem
 
 /-- The unit rank of the number field `K`, it is equal to `card (InfinitePlace K) - 1`. -/
 def rank : ℕ := Fintype.card (InfinitePlace K) - 1
@@ -484,7 +484,7 @@ theorem fun_eq_repr {x ζ : (𝓞 K)ˣ} {f : Fin (rank K) → ℤ} (hζ : ζ ∈
     _ = ∑ i, (f i) • (basisModTorsion K i) := by
           simp_rw [fundSystem, QuotientGroup.out_eq, ofMul_toMul]
 
-/-- **Dirichlet Unit Theorem**. Any unit `x` of `𝓞 K` can be written uniquely as the product of
+/-- *Dirichlet Unit Theorem*. Any unit `x` of `𝓞 K` can be written uniquely as the product of
 a root of unity and powers of the units of the fundamental system `fundSystem`. -/
 theorem exist_unique_eq_mul_prod (x : (𝓞 K)ˣ) : ∃! ζe : torsion K × (Fin (rank K) → ℤ),
     x = ζe.1 * ∏ i, (fundSystem K i) ^ (ζe.2 i) := by

@@ -47,7 +47,8 @@ namespace CategoryTheory
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
-open Localization Limits ZeroObject DerivedCategory Pretriangulated
+open Localization Limits DerivedCategory
+open scoped ZeroObject
 
 /-- The property that morphisms between single complexes in arbitrary degrees are `w`-small
 in the derived category. -/

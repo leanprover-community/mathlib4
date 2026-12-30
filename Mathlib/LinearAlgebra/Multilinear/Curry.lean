@@ -24,7 +24,8 @@ in linear functions), called respectively `multilinearCurryLeftEquiv` and
 
 @[expose] public section
 
-open Fin Function Finset
+open Fin
+open scoped Finset
 
 universe uR uS uι uι' v v' v₁ v₂ v₃
 
@@ -47,8 +48,6 @@ The inverse operations are called `uncurryLeft` and `uncurryRight`.
 We also register linear equiv versions of these correspondences, in
 `multilinearCurryLeftEquiv` and `multilinearCurryRightEquiv`.
 -/
-
-open MultilinearMap
 
 /-! ### Left currying -/
 

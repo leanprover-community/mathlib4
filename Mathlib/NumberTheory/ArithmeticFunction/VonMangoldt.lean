@@ -40,8 +40,6 @@ namespace ArithmeticFunction
 
 open Finset Nat
 
-open scoped ArithmeticFunction
-
 /-- `log` as an arithmetic function `ℕ → ℝ`. Note this is in the `ArithmeticFunction`
 namespace to indicate that it is bundled as an `ArithmeticFunction` rather than being the usual
 real logarithm. -/
@@ -159,7 +157,7 @@ end ArithmeticFunction
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: the von Mangoldt function is nonnegative. -/
 @[positivity ArithmeticFunction.vonMangoldt _]

@@ -37,7 +37,7 @@ and in particular
 
 @[expose] public section
 
-open Set Function Topology TopologicalSpace Relation
+open Set Function Topology Relation
 
 universe u v
 

@@ -54,8 +54,7 @@ then these sets become balls, and we can apply Vitali theorem.
 
 @[expose] public section
 
-open scoped ENNReal NNReal Filter Uniformity Topology
-open Function
+open scoped ENNReal Uniformity
 
 noncomputable section
 
@@ -435,8 +434,6 @@ instance : PseudoMetricSpace (Snowflaking X α hα₀ hα₁) :=
       use C ^ α⁻¹
       intro x hx y hy
       grw [← hC hx hy, dist_toSnowflaking_toSnowflaking, Real.rpow_rpow_inv (by positivity) hα₀.ne']
-
-open Metric
 
 @[simp]
 theorem dist_ofSnowflaking_ofSnowflaking (x y : Snowflaking X α hα₀ hα₁) :

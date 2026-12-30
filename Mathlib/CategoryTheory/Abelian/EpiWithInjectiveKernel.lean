@@ -23,7 +23,8 @@ degreewise.
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject Preadditive
+open Category Limits Preadditive
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] [Abelian C]
 

@@ -16,7 +16,8 @@ in the reals.
 
 public section
 
-open Filter Finset NNReal
+open Filter Finset
+open scoped NNReal
 
 open scoped Topology
 
