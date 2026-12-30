@@ -284,6 +284,11 @@ run_cmd
 @[pibase +not topology S000023]
 theorem s : True := .intro
 
+/-- error: `+not` can only be used with π-Base properties, but `T000001` is not a property identifier. -/
+#guard_msgs in
+@[pibase +not topology T000001]
+theorem t : True := .intro
+
 -- The `+not` option doesn't introduce a new token.
 example (a not : Nat) : a +not = a + not := rfl
 

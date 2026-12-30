@@ -56,9 +56,10 @@ def buildEntries (env : Environment) : Array Json := Id.run do
     let tags := tags.qsort fun a b =>
       (compare a.database b.database).then (compare a.tag b.tag) |>.isLT
     let refs : Array Json := tags.map fun t =>
-      json% { db : $(t.database.shortName), id : $(t.tag), comment : $(t.comment),
-              negated : $(t.negated),
+      let ref := json% { db : $(t.database.shortName), id : $(t.tag), comment : $(t.comment),
               url : $(t.database.url t.tag) }
+      -- Most tags are not negated, so we add this field only if it is `true`.
+      if t.negated then ref.setObjVal! "negated" true else ref
     let (mod, line) := declLocation env decl |>.getD ("", 0)
     json% { decl : $(decl.toString), module : $(mod), line : $(line), refs : $(refs) }
 
