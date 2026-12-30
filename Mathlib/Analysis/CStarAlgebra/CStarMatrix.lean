@@ -216,7 +216,8 @@ theorem conjTranspose_zero [AddMonoid A] [StarAddMonoid A] :
     conjTranspose (0 : CStarMatrix m n A) = 0 := by ext; simp
 
 @[simp]
-protected theorem map_zero [Zero B] (M : CStarMatrix m n A) : M.map (0 : A → B) = 0 := by ext; simp
+protected theorem map_zero_right [Zero B] (M : CStarMatrix m n A) : M.map (0 : A → B) = 0 := by
+  ext; simp
 
 /-! simp-normal form pulls `of` to the outside, to match the `Matrix` API. -/
 
