@@ -1625,6 +1625,7 @@ public import Mathlib.AlgebraicTopology.ModelCategory.PreservesWeakEquivalences
 public import Mathlib.AlgebraicTopology.ModelCategory.QuillenAdjunction
 public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.Transport
+public import Mathlib.AlgebraicTopology.ModelCategory.WeakEquivalenceIffIsIso
 public import Mathlib.AlgebraicTopology.MooreComplex
 public import Mathlib.AlgebraicTopology.Quasicategory.Basic
 public import Mathlib.AlgebraicTopology.Quasicategory.CompStruct

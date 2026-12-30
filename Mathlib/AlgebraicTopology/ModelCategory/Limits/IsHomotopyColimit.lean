@@ -7,9 +7,27 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.DerivedFunctor
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.QuillenAdjunction
+public import Mathlib.AlgebraicTopology.ModelCategory.WeakEquivalenceIffIsIso
 
 /-!
 # Homotopy colimits
+
+Let `C` be a category with weak equivalences and `J` be any category.
+We introduce a typeclass `HasHomotopyColimitsOfShape J C` which allows
+to consider homotopy colimits of shape `J` in `C`. The assumptions
+are that `C` has colimits of shape `J` and that the colimit functor
+`(J ⥤ C) ⥤ C` admits a left derived functor (with respect to
+weak equivalences in `C` and weak equivalences in `J ⥤ C`).
+Under this assumption, we introduce a property `IsHomotopyColimit`
+of a cocone `c` for a functor `F : J ⥤ C` by saying that the
+canonical morphism from the value on `F` of the left derived
+functor of the colimit functor towards the point of `c` is an
+isomorphism in the homotopy category of `C`.
+
+These definitions only depend on the notion of weak equivalences in `C`.
+If `C` is a model category, we show that `HasHomotopyColimitsOfShape J C`
+holds if `C` has colimits of shape `J` and that the projective
+model structure on `J ⥤ C` exists.
 
 -/
 
@@ -112,16 +130,20 @@ variable {D' E' : Type*} [Category* D'] [Category* E']
   (e₂ : E ≌ E') (iso₂ : L₂ ⋙ e₂.functor ≅ L₂')
   {F : J ⥤ C} (c : Cocone F)
 
+/-- Auxiliary definition for `congrHomotopyColimitFunctor`. -/
 noncomputable abbrev postcompNatTrans :
     L₂ ⋙ homotopyColimitFunctor L₁ L₂ ⋙ e₁.functor ⟶ (colim ⋙ L₁) ⋙ e₁.functor :=
   ((associator _ _ _).inv ≫
     whiskerRight (homotopyColimitFunctorCounit L₁ L₂) e₁.functor)
 
+/-- Auxiliary definition for `congrHomotopyColimitFunctor`. -/
 noncomputable abbrev precompNatTrans :
     L₂ ⋙ e₂.functor ⋙ homotopyColimitFunctor L₁' L₂' ⟶ colim ⋙ L₁' :=
     ((associator _ _ _).inv ≫ whiskerRight iso₂.hom _ ≫
       (homotopyColimitFunctorCounit L₁' L₂'))
 
+/-- This is the isomorphism which shows that essentially, `homotopyColimitFunctor`
+does not depend on the choice of the homotopy categories of `C` and `J ⥤ C`. -/
 noncomputable def congrHomotopyColimitFunctor :
     homotopyColimitFunctor L₁ L₂ ⋙ e₁.functor ≅
       e₂.functor ⋙ homotopyColimitFunctor L₁' L₂' :=
@@ -141,6 +163,8 @@ lemma congrHomotopyColimitFunctor_hom_app_comp :
         simp only [congrHomotopyColimitFunctor, leftDerivedNatIso_hom, leftDerivedNatTrans_app]
         simp
 
+/-- The isomorphism of arrows which allows to prove that the definition of homotopy
+colimit cocones is independent on the choices of the homotopy categories of `C` and `J ⥤ C`. -/
 noncomputable def arrowIso' :
     Arrow.mk (e₁.functor.map ((homotopyColimitFunctorCounit L₁ L₂).app F ≫
         L₁.map (colimit.desc F c))) ≅
@@ -150,6 +174,7 @@ noncomputable def arrowIso' :
       (homotopyColimitFunctor L₁' L₂').mapIso (iso₂.app F))
     (iso₁.app c.pt) (by simp [dsimp% iso₁.hom.naturality (colimit.desc F c)])
 
+@[inherit_doc arrowIso']
 noncomputable def arrowIso :
     Arrow.mk (e₁.functor.map ((homotopyColimitFunctorCounit L₁ L₂).app F ≫
         L₁.map (colimit.desc F c))) ≅
@@ -161,8 +186,12 @@ end HasHomotopyColimitsOfShape
 
 end
 
-structure IsHomotopyColimit {F : J ⥤ C} (c : Cocone F) : Prop where
-  isIso' : IsIso ((homotopyColimitFunctorCounit (weakEquivalences C).Q
+/-- A cocone `c` for a functor `F : J ⥤ C` is a homotopy colimit if
+the morphism from the value of homotopy colimit functor on `F` towards
+the point of `c` is an isomorphism in the homotopy category of `C`.
+Use constructors `IsHomotopyColimit.mk` or `IsHomotopyColimit.mk'`. -/
+structure IsHomotopyColimit {F : J ⥤ C} (c : Cocone F) : Prop where private mk'' ::
+  private isIso' : IsIso ((homotopyColimitFunctorCounit (weakEquivalences C).Q
       (weakEquivalences (J ⥤ C)).Q).app F ≫ (weakEquivalences C).Q.map (colimit.desc F c)) := by
     infer_instance
 
@@ -185,19 +214,31 @@ lemma iff :
   rw [← this, isIso_iff_of_reflects_iso]
   exact ⟨fun ⟨_⟩ ↦ inferInstance, fun _ ↦ ⟨inferInstance⟩⟩
 
+lemma mk
+    (_ : IsIso ((homotopyColimitFunctorCounit L₁ L₂).app F ≫ L₁.map (colimit.desc F c)) :=
+      by infer_instance) :
+    IsHomotopyColimit c := by
+  rwa [iff L₁ L₂]
+
 end
 
-lemma iff_of_hasHomotopyCategory [HasHomotopyCategory C] [HasHomotopyCategory (J ⥤ C)] :
+lemma iff' [HasHomotopyCategory C] [HasHomotopyCategory (J ⥤ C)] :
     IsHomotopyColimit c ↔
       IsIso ((homotopyColimitFunctorCounit' J C).app F ≫
         toHomotopyCategory.map (colimit.desc F c)) := by
   rw [iff toHomotopyCategory toHomotopyCategory]
 
+lemma mk' [HasHomotopyCategory C] [HasHomotopyCategory (J ⥤ C)]
+    (_ : IsIso ((homotopyColimitFunctorCounit' J C).app F ≫
+        toHomotopyCategory.map (colimit.desc F c)) := by infer_instance) :
+    IsHomotopyColimit c := by
+  rwa [iff']
+
 attribute [local instance] HasHomotopyCategory.standard in
 lemma iff_of_weakEquivalence
     {c' : Cocone F} (f : c ⟶ c') (hf : WeakEquivalence f.hom := by infer_instance) :
     IsHomotopyColimit c ↔ IsHomotopyColimit c' := by
-  simp only [IsHomotopyColimit.iff_of_hasHomotopyCategory]
+  simp only [IsHomotopyColimit.iff']
   refine (isomorphisms _).arrow_mk_iso_iff (Arrow.isoMk (Iso.refl _)
     (asIso (toHomotopyCategory.map f.hom)) ?_)
   dsimp
@@ -222,7 +263,7 @@ lemma iff_of_weakEquivalences
     (hτ : WeakEquivalence τ := by infer_instance)
     (hf : WeakEquivalence f := by infer_instance) :
     IsHomotopyColimit c ↔ IsHomotopyColimit c' := by
-  simp only [IsHomotopyColimit.iff_of_hasHomotopyCategory]
+  simp only [IsHomotopyColimit.iff']
   refine (isomorphisms _).arrow_mk_iso_iff
     (Arrow.isoMk ((homotopyColimitFunctor' J C).mapIso
       (asIso (toHomotopyCategory.map τ))) (asIso (toHomotopyCategory.map f)) ?_)
@@ -231,13 +272,64 @@ lemma iff_of_weakEquivalences
   congr 2
   cat_disch
 
+@[simp]
+lemma precompose_iff [(weakEquivalences C).ContainsIdentities]
+    (τ : F' ⟶ F) (hτ : WeakEquivalence τ := by infer_instance) :
+    IsHomotopyColimit ((Cocone.precompose τ).obj c) ↔ IsHomotopyColimit c :=
+  iff_of_weakEquivalences τ (𝟙 _)
+
+lemma precompose [(weakEquivalences C).ContainsIdentities]
+    (hc : IsHomotopyColimit c) (τ : F' ⟶ F)
+    (hτ : WeakEquivalence τ := by infer_instance) :
+    IsHomotopyColimit ((Cocone.precompose τ).obj c) := by
+  simpa
+
+lemma of_precompose [(weakEquivalences C).ContainsIdentities]
+    (τ : F' ⟶ F)
+    (hc : IsHomotopyColimit ((Cocone.precompose τ).obj c))
+    (hτ : WeakEquivalence τ := by infer_instance) :
+    IsHomotopyColimit c := by
+  simpa using hc
+
 end IsHomotopyColimit
 
 end
 
+section ModelCategory
+
+variable [ModelCategory C]
+
 attribute [local instance] FunctorCategory.projectiveModelStructure.modelCategory in
-instance [ModelCategory C] [HasColimitsOfShape J C]
+instance [HasColimitsOfShape J C]
     [FunctorCategory.HasProjectiveModelStructure J C] :
     HasHomotopyColimitsOfShape J C where
+
+variable [HasHomotopyColimitsOfShape J C]
+
+namespace IsHomotopyColimit
+
+attribute [local instance] HasHomotopyCategory.standard in
+lemma weakEquivalence {F : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
+    {c' : Cocone F} (hc' : IsHomotopyColimit c') (f : c ⟶ c') :
+    WeakEquivalence f.hom := by
+  simp only [IsHomotopyColimit.iff'] at hc hc'
+  have fac : colimit.desc F c ≫ f.hom = colimit.desc F c' := by cat_disch
+  rw [← fac, Functor.map_comp] at hc'
+  rwa [weakEquivalence_iff_isIso toHomotopyCategory,
+    ← isIso_comp_left_iff ((homotopyColimitFunctorCounit' J C).app F ≫
+      toHomotopyCategory.map (colimit.desc F c)), Category.assoc]
+
+lemma weakEquivalence'
+    {F F' : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
+    {c' : Cocone F'} (hc' : IsHomotopyColimit c')
+    (τ : F ⟶ F') (f : c.pt ⟶ c'.pt)
+    (comm : τ ≫ c'.ι = c.ι ≫ (Functor.const J).map f := by cat_disch)
+    (hτ : WeakEquivalence τ := by infer_instance) :
+    WeakEquivalence f :=
+  weakEquivalence hc (hc'.precompose τ) { hom := f }
+
+end IsHomotopyColimit
+
+end ModelCategory
 
 end HomotopicalAlgebra

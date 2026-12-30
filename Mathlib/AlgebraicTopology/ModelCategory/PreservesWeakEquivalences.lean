@@ -26,26 +26,31 @@ variable [CategoryWithCofibrations C] [CategoryWithCofibrations D]
   [CategoryWithFibrations C] [CategoryWithFibrations D]
   [CategoryWithWeakEquivalences C] [CategoryWithWeakEquivalences D]
 
+/-- The property that a functor preserves weak equivalences. -/
 @[mk_iff]
 class PreservesWeakEquivalences (F : C ⥤ D) where
   weakEquivalences_le_inverseImage (F) :
     weakEquivalences C ≤ (weakEquivalences D).inverseImage F
 
+/-- The property that a functor preserves cofibrations. -/
 @[mk_iff]
 class PreservesCofibrations (F : C ⥤ D) where
   cofibrations_le_inverseImage (F) :
     cofibrations C ≤ (cofibrations D).inverseImage F
 
+/-- The property that a functor preserves trivial cofibrations. -/
 @[mk_iff]
 class PreservesTrivialCofibrations (F : C ⥤ D) where
   trivialCofibrations_le_inverseImage (F) :
     trivialCofibrations C ≤ (trivialCofibrations D).inverseImage F
 
+/-- The property that a functor preserves fibrations. -/
 @[mk_iff]
 class PreservesFibrations (F : C ⥤ D) where
   fibrations_le_inverseImage (F) :
     fibrations C ≤ (fibrations D).inverseImage F
 
+/-- The property that a functor preserves trivial fibrations. -/
 @[mk_iff]
 class PreservesTrivialFibrations (F : C ⥤ D) where
   trivialFibrations_le_inverseImage (F) :
@@ -110,10 +115,14 @@ instance [F.PreservesTrivialFibrations] [Fibration f] [WeakEquivalence f] :
 
 end
 
+/-- The property that a functor sends weak equivalences between cofibrant objects
+to weak equivalences. -/
 class PreservesWeakEquivalencesBetweenCofibrant [HasInitial C] (F : C ⥤ D) : Prop where
   weakEquivalence_map {X Y : C} (f : X ⟶ Y) [IsCofibrant X] [IsCofibrant Y] [WeakEquivalence f] :
     WeakEquivalence (F.map f) := by intros; infer_instance
 
+/-- The property that a functor sends weak equivalences between fibrant objects
+to weak equivalences. -/
 class PreservesWeakEquivalencesBetweenFibrant [HasTerminal C] (F : C ⥤ D) : Prop where
   weakEquivalence_map (F) {X Y : C} (f : X ⟶ Y) [IsFibrant X] [IsFibrant Y] [WeakEquivalence f] :
     WeakEquivalence (F.map f) := by intros; infer_instance

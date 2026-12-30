@@ -10,7 +10,11 @@ public import Mathlib.AlgebraicTopology.ModelCategory.PreservesWeakEquivalences
 public import Mathlib.CategoryTheory.LiftingProperties.WeakFactorizationSystem
 
 /-!
-# Functors which preserves cofibrations, weak equivalences or fibrations
+# Quillen adjunction
+
+## References
+
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
 
 -/
 
@@ -36,6 +40,9 @@ protected lemma preservesTrivialFibrations_iff (adj : F ⊣ G) :
   rw [G.preservesTrivialFibrations_iff, F.preservesCofibrations_iff]
   exact (adj.le_inverseImage_iff_of_wfs _ _ _ _).symm
 
+/-- An adjunction `F ⊣ G` is a Quillen adjunction if `F` preserves cofibrations
+and `G` preserves fibrations. See lemmas `Adjunction.preservesTrivialCofibrations_iff`
+and `Adjunction.preservesTrivialFibrations_iff` for alternative characterizations. -/
 class IsQuillen (adj : F ⊣ G) : Prop where
   preservesCofibrations (adj) : F.PreservesCofibrations := by infer_instance
   preservesFibrations (adj) : G.PreservesFibrations := by infer_instance

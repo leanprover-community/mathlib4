@@ -29,6 +29,9 @@ section
 
 variable [CategoryWithWeakEquivalences C] [HasHomotopyColimitsOfShape WalkingSpan C]
 
+/-- A commutative square is a homotopy pushout square (i.e. a homotopy cocartesian
+square) if it exhibits the bottom right object as the homotopy colimit of
+the span given by the top and left morphisms. -/
 structure IsHomotopyPushout (t : X₁ ⟶ X₂) (l : X₁ ⟶ X₃) (r : X₂ ⟶ X₄) (b : X₃ ⟶ X₄) : Prop
     extends CommSq t l r b where
   isHomotopyColimit : IsHomotopyColimit toCommSq.cocone
