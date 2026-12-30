@@ -43,8 +43,6 @@ Afterwards, when we define `ZMod n` in terms of `Fin n`, we use these definition
 to register the ring structure on `ZMod n` as type class instance.
 -/
 
-open Nat.ModEq Int
-
 open scoped Fin.IntCast Fin.NatCast
 
 @[simp] theorem val_intCast {n : Nat} [NeZero n] (x : Int) :

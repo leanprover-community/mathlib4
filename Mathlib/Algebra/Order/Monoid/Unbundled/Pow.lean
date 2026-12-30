@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual
 public import Mathlib.Tactic.Lift
 public import Mathlib.Tactic.Monotonicity.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about the interaction of power operations with order in terms of `CovariantClass`
 -/
@@ -68,6 +65,12 @@ theorem pow_lt_one_of_lt {a : M} {n : ℕ} (h : a < 1) (hn : n ≠ 0) : a ^ n < 
   exact mul_lt_one_of_lt_of_le h (pow_le_one_of_le h.le _)
 
 end Left
+
+@[to_additive psmul_pos]
+theorem one_lt_ppow [MulLeftStrictMono M] {a : M} (ha : 1 < a) (n : ℕ+) : 1 < a ^ n := by
+  induction n using Semigroup.ppow_induction a
+  · exact ha
+  · exact one_lt_mul' ‹_› ha
 
 @[to_additive psmul_nonneg] alias one_le_ppow_of_one_le := Left.one_le_ppow_of_le
 @[to_additive] alias ppow_le_one := Left.ppow_le_one_of_le

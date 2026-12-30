@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity of series of functions
 
@@ -23,9 +20,7 @@ TODO: update this to use `SummableUniformlyOn`.
 
 public section
 
-open Set Metric TopologicalSpace Function Filter
-
-open scoped Topology NNReal
+open Metric Function Filter
 
 variable {α β F : Type*} [NormedAddCommGroup F] [CompleteSpace F] {u : α → ℝ}
 

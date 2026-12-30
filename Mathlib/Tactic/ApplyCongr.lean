@@ -19,7 +19,7 @@ rewriting inside the operand of a `Finset.sum`.
 
 public meta section
 
-open Lean Expr Parser.Tactic Elab Elab.Tactic Meta Conv
+open Lean Expr Elab.Tactic Meta Conv
 
 /--
 Apply a congruence lemma inside `conv` mode.
@@ -48,7 +48,7 @@ as it provides an extra hypothesis asserting we are inside the domain.
 
 For example:
 
-```lean
+```code lean
 example (f g : ℤ → ℤ) (S : Finset ℤ) (h : ∀ m ∈ S, f m = g m) :
     Finset.sum S f = Finset.sum S g := by
   conv_lhs =>

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injective objects and categories with enough injectives
 
@@ -87,7 +84,7 @@ theorem comp_factorThru {J X Y : C} [Injective J] (g : X ⟶ J) (f : X ⟶ Y) [M
 
 section
 
-open ZeroObject
+open scoped ZeroObject
 
 instance zero_injective [HasZeroObject C] : Injective (0 : C) :=
   (isZero_zero C).injective

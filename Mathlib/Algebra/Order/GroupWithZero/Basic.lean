@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.PPow.Defs
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.Algebra.Order.GroupWithZero.Defs
+public import Mathlib.Algebra.Order.Nonneg.Order
 public import Mathlib.Algebra.Order.ZeroLEOne
 public import Mathlib.Data.Int.Order.Basic
 public import Mathlib.Tactic.Bound.Attribute
@@ -15,9 +16,6 @@ public import Mathlib.Tactic.Monotonicity.Attr
 
 import Mathlib.Data.Set.Function
 import Mathlib.Order.MinMax
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Lemmas on the monotone multiplication typeclasses
@@ -27,7 +25,6 @@ lemmas that do not immediately follow from the typeclass specifications.
 -/
 
 public section
-set_option linter.style.longFile 1600 -- FIXME
 
 open Function
 
@@ -392,8 +389,10 @@ end Preorder
 end MulOneClass
 
 section MulZero
+variable [Mul M₀] [Zero M₀]
 
-variable [Mul M₀] [Zero M₀] [Preorder M₀] [Preorder α] {f g : α → M₀}
+section Preorder
+variable [Preorder M₀] [Preorder α] {a : M₀} {f g : α → M₀}
 
 lemma Monotone.mul [PosMulMono M₀] [MulPosMono M₀] (hf : Monotone f) (hg : Monotone g)
     (hf₀ : ∀ x, 0 ≤ f x) (hg₀ : ∀ x, 0 ≤ g x) : Monotone (f * g) :=
@@ -404,6 +403,27 @@ lemma MonotoneOn.mul [PosMulMono M₀] [MulPosMono M₀] {s : Set α} (hf : Mono
     MonotoneOn (f * g) s :=
   fun _ ha _ hb h ↦ mul_le_mul (hf ha hb h) (hg ha hb h) (hg₀ _ ha) (hf₀ _ hb)
 
+lemma strictMono_mul_left_of_pos [PosMulStrictMono M₀] (ha : 0 < a) :
+    StrictMono fun x ↦ a * x := fun _ _ b_lt_c ↦ mul_lt_mul_of_pos_left b_lt_c ha
+
+lemma strictMono_mul_right_of_pos [MulPosStrictMono M₀] (ha : 0 < a) :
+    StrictMono fun x ↦ x * a := fun _ _ b_lt_c ↦ mul_lt_mul_of_pos_right b_lt_c ha
+
+end Preorder
+
+section LinearOrder
+variable [LinearOrder M₀] {a : M₀}
+
+lemma IsLeftRegular.of_pos [PosMulStrictMono M₀] (ha : 0 < a) : IsLeftRegular a :=
+  (strictMono_mul_left_of_pos ha).injective
+
+lemma IsRightRegular.of_pos [MulPosStrictMono M₀] (ha : 0 < a) : IsRightRegular a :=
+  (strictMono_mul_right_of_pos ha).injective
+
+lemma IsRegular.of_pos [PosMulStrictMono M₀] [MulPosStrictMono M₀] (ha : 0 < a) : IsRegular a :=
+  ⟨.of_pos ha, .of_pos ha⟩
+
+end LinearOrder
 end MulZero
 
 section SemigroupWithZero
@@ -414,6 +434,11 @@ variable [Preorder M₀] {a b : M₀}
   induction n using Semigroup.ppow_induction a
   · exact ha
   · exact mul_nonneg ‹_› ha
+
+@[simp] lemma ppow_pos [PosMulStrictMono M₀] (ha : 0 < a) (n : ℕ+) : 0 < a ^ n := by
+  induction n using Semigroup.ppow_induction a
+  · exact ha
+  · exact mul_pos ‹_› ha
 
 end SemigroupWithZero
 
@@ -508,7 +533,7 @@ lemma pow_lt_one₀ [PosMulMono M₀] (h₀ : 0 ≤ a) (h₁ : a < 1) : ∀ {n :
 
 lemma ppow_lt_one₀ [PosMulMono M₀] (h₀ : 0 ≤ a) (h₁ : a < 1) (n : ℕ+) : a ^ n < 1 := by
   rw [← npow_val_eq_ppow]
-  exact pow_lt_one₀ h₀ h₁ n.prop.ne'
+  exact pow_lt_one₀ h₀ h₁ n.val_pos.ne'
 
 lemma pow_right_mono₀ [ZeroLEOneClass M₀] [PosMulMono M₀] (h : 1 ≤ a) : Monotone (a ^ ·) :=
   monotone_nat_of_le_succ fun n => by
@@ -632,17 +657,11 @@ lemma pow_left_strictMonoOn₀ [MulPosMono M₀] (hn : n ≠ 0) :
     StrictMonoOn (· ^ n : M₀ → M₀) {a | 0 ≤ a} :=
   fun _a ha _b _ hab ↦ pow_lt_pow_left₀ hab ha hn
 
-@[simp] lemma ppow_pos (ha : 0 < a) (n : ℕ+) : 0 < a ^ n := by
-  rcases n with ⟨n, h⟩
-  rw [← npow_val_eq_ppow, PNat.mk_coe]
-  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero h.ne'
-  exact pow_succ_pos ha n
-
 @[gcongr, bound]
 lemma ppow_lt_ppow_left₀ [MulPosMono M₀] (hab : a < b) (ha : 0 ≤ a) {n : ℕ+} :
     a ^ n < b ^ n := by
   rw [← npow_val_eq_ppow, ← npow_val_eq_ppow]
-  exact pow_lt_pow_left₀ hab ha n.prop.ne'
+  exact pow_lt_pow_left₀ hab ha n.val_pos.ne'
 
 /-- See also `ppow_left_strictMono₀` -/
 lemma ppow_left_strictMonoOn₀ [MulPosMono M₀] (n : ℕ+) :
@@ -725,12 +744,6 @@ end strict_mono
 
 variable [Preorder α] {f g : α → M₀}
 
-lemma strictMono_mul_left_of_pos [PosMulStrictMono M₀] (ha : 0 < a) :
-    StrictMono fun x ↦ a * x := fun _ _ b_lt_c ↦ mul_lt_mul_of_pos_left b_lt_c ha
-
-lemma strictMono_mul_right_of_pos [MulPosStrictMono M₀] (ha : 0 < a) :
-    StrictMono fun x ↦ x * a := fun _ _ b_lt_c ↦ mul_lt_mul_of_pos_right b_lt_c ha
-
 lemma StrictMono.mul_const [MulPosStrictMono M₀] (hf : StrictMono f) (ha : 0 < a) :
     StrictMono fun x ↦ f x * a := (strictMono_mul_right_of_pos ha).comp hf
 
@@ -771,8 +784,7 @@ lemma min_pow_of_nonneg (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) :
 end LinearOrder
 
 section LinearOrder
-variable [LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀}
-  {m n : ℕ}
+variable [LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀} {m n : ℕ}
 
 lemma pow_le_pow_iff_left₀ [MulPosMono M₀] (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : n ≠ 0) :
     a ^ n ≤ b ^ n ↔ a ≤ b :=
@@ -1398,7 +1410,7 @@ section PosMulMono
 variable [PosMulMono G₀]
 
 @[simp] lemma inv_neg_iff : a⁻¹ < 0 ↔ a < 0 := by
-  have := PosMulMono.toPosMulReflectLT (α := G₀); simp only [← not_le, inv_nonneg]
+  have := PosMulMono.toPosMulReflectLT (α := G₀); simp [← not_le]
 
 @[deprecated (since := "2026-11-22")] alias inv_neg'' := inv_neg_iff
 
@@ -1569,3 +1581,5 @@ lemma div_lt_comm₀ (hb : 0 < b) (hc : 0 < c) : a / b < c ↔ a / c < b := by
   rw [div_lt_iff₀ hb, div_lt_iff₀' hc]
 
 end CommGroupWithZero
+
+set_option linter.style.longFile 1700

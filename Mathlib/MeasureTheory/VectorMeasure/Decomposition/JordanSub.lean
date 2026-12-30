@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Hahn
 public import Mathlib.MeasureTheory.Measure.Sub
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Jordan decomposition from signed measure subtraction
 
@@ -34,8 +31,6 @@ where `μ ≤ ν` and `ν ≤ μ`, and the measure difference behaves like a sig
 -/
 
 @[expose] public section
-
-open scoped ENNReal NNReal
 
 namespace MeasureTheory.Measure
 

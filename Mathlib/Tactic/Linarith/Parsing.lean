@@ -36,7 +36,7 @@ public meta section
 open Std (TreeMap)
 
 section
-open Lean Elab Tactic Meta
+open Lean Meta
 
 /--
 `findDefeq red m e` looks for a key in `m` that is defeq to `e` (up to transparency `red`),
@@ -62,7 +62,7 @@ local instance {α β : Type*} {c : α → α → Ordering} [Add β] [Zero β] [
 
 namespace Mathlib.Tactic.Linarith
 
-/-! ### Parsing datatypes -/
+/-! ## Parsing datatypes -/
 
 /-- Variables (represented by natural numbers) map to their power. -/
 abbrev Monom : Type := TreeMap ℕ ℕ
@@ -121,9 +121,9 @@ def scalar (z : ℤ) : Sum :=
 def var (n : ℕ) : Sum :=
   TreeMap.empty.insert (TreeMap.empty.insert n 1) 1
 
-/-! ### Parsing algorithms -/
+/-! ## Parsing algorithms -/
 
-open Lean Elab Tactic Meta
+open Lean Meta
 
 /--
 `ExprMap` is used to record atomic expressions which have been seen while processing inequality

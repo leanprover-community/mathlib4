@@ -12,7 +12,6 @@ public import Mathlib.Analysis.Real.Spectrum
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 public import Mathlib.Topology.Algebra.Module.Spaces.CharacterSpace
 
-import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
@@ -57,8 +56,8 @@ non-unital normed algebras too. When `A` is unital, `quasispectrum 𝕜 a = spec
 assert_not_exists ProbabilityTheory.cond
 assert_not_exists HasFDerivAt
 
-open NormedSpace Topology Filter Set WithLp Unitization ENNReal
-open scoped ENNReal NNReal Topology Set.Notation
+open NormedSpace Topology Filter WithLp ENNReal
+open scoped NNReal Set.Notation
 
 variable {𝕜 A : Type*}
 
@@ -218,7 +217,7 @@ instance quasispectrum.instCompactSpaceNNReal (a : A) [CompactSpace (σₙ ℝ a
     CompactSpace (σₙ ℝ≥0 a) := by
   rw [← isCompact_iff_compactSpace] at *
   rw [← preimage_algebraMap ℝ]
-  exact isClosed_nonneg.isClosedEmbedding_subtypeVal.isCompact_preimage ‹_›
+  exact NNReal.isClosedEmbedding_coe.isCompact_preimage ‹_›
 
 @[simp]
 theorem quasispectrum.isCompact_nnReal (a : A) [CompactSpace (σₙ ℝ a)] :
@@ -386,8 +385,6 @@ protected alias spectrum.spectralRadius_lt_of_forall_lt_of_nonempty :=
 end ProperSpace
 section LiminfPow
 
-open Polynomial
-
 variable (𝕜)
 
 -- TODO: generalize this and the next two to `PNat` powers in semigroups once #40785 is merged.
@@ -433,7 +430,7 @@ instance spectrum.instCompactSpaceNNReal (a : A) [CompactSpace (σ ℝ a)] :
     CompactSpace (σ ℝ≥0 a) := by
   rw [← isCompact_iff_compactSpace] at *
   rw [← preimage_algebraMap ℝ]
-  exact isClosed_nonneg.isClosedEmbedding_subtypeVal.isCompact_preimage <| by assumption
+  exact NNReal.isClosedEmbedding_coe.isCompact_preimage <| by assumption
 
 @[simp]
 theorem spectrum.isCompact_nnReal (a : A) [CompactSpace (σ ℝ a)] :
@@ -473,9 +470,7 @@ in complex Banach algebras.
 -/
 section resolvent
 
-open Filter Asymptotics Bornology spectrum
-
-open scoped Topology
+open Asymptotics Bornology spectrum
 
 variable [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A]
 
@@ -543,7 +538,7 @@ theorem isUnit_one_sub_smul_of_lt_inv_spectralRadius {a : A} {z : 𝕜}
     (h : ‖z‖ₑ < (spectralRadius 𝕜 a)⁻¹) :
     IsUnit (1 - z • a) := by
   by_cases hz : z = 0
-  · simp only [hz, isUnit_one, sub_zero, zero_smul]
+  · simp [hz]
   · have : spectralRadius 𝕜 a < ‖z⁻¹‖ₑ := by simpa [hz] using ENNReal.inv_lt_inv' h
     simpa [hz, Algebra.algebraMap_eq_smul_one, smul_sub]
       using spectrum.mem_resolventSet_of_spectralRadius_lt this |>.smul <| Units.mk0 z hz
@@ -569,9 +564,7 @@ section BoundarySpectrum
 variable {𝕜 A SA : Type*}
   [NormedRing A] [HasSummableGeomSeries A] [SetLike SA A] [SubringClass SA A]
 
-open Filter Set
-
-open scoped Topology
+open Set
 
 section NormedField
 
@@ -996,7 +989,7 @@ theorem exp_mem_spectrum_exp [RCLike 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
   have h₃ : exp (a - algebraMap 𝕜 A z) = 1 + (a - algebraMap 𝕜 A z) * b := by
     rw [exp_eq_tsum 𝕜]
     convert (expSeries_summable' (𝕂 := 𝕜) (a - algebraMap 𝕜 A z)).tsum_eq_zero_add
-    · simp only [Nat.factorial_zero, Nat.cast_one, inv_one, pow_zero, one_smul]
+    · simp
     · exact h₀.symm
   rw [spectrum.mem_iff, IsUnit.sub_iff, ← one_mul (algebraMap 𝕜 A (exp z)), hexpmul, ← sub_mul,
     Commute.isUnit_mul_iff (Algebra.commutes (exp z) (exp (a - algebraMap 𝕜 A z) - 1)).symm,

@@ -7,16 +7,13 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotonicity and ℒp seminorms
 -/
 
 public section
 
-open TopologicalSpace MeasureTheory Filter
+open MeasureTheory Filter
 
 open scoped NNReal ENNReal ComplexConjugate
 

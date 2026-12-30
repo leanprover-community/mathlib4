@@ -8,9 +8,6 @@ module
 public meta import Lean.Elab.Command
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `#find_syntax` command
 
@@ -25,7 +22,7 @@ public meta section
 
 namespace Mathlib.FindSyntax
 
-open Lean Elab Command
+open Lean
 
 /--
 `extractSymbols descr acc` takes as input a `ParserDescr`iptor `descr` and an accumulator array

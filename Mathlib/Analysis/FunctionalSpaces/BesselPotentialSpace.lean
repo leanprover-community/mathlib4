@@ -13,7 +13,7 @@ We define the Bessel potential space or Fourier-theoretic Sobolev space, with sm
 `s` and integrability parameter `p`. Informally, this space is given as the set of all tempered
 distributions `u` such that `𝓕⁻ (1 + ‖ξ‖ ^ 2) ^ (s / 2) 𝓕 u` is an `Lp` function.
 
-### Implementation notes
+## Implementation notes
 
 In `Mathlib.Analysis.Distribution.Sobolev` the unbundled version `TemperedDistribution.MemSobolev`
 is defined as `∃ v : Lp, besselPotential E F s u = v`. While it would be possible to define
@@ -34,8 +34,8 @@ variable [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [CompleteSpace F]
 
-open FourierTransform TemperedDistribution ENNReal MeasureTheory
-open scoped SchwartzMap
+open TemperedDistribution MeasureTheory
+open scoped SchwartzMap FourierTransform ENNReal
 
 variable (E F) in
 /--

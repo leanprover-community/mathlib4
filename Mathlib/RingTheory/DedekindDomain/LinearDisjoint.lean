@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.LinearDisjoint
 public import Mathlib.RingTheory.DedekindDomain.Different
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Disjoint extensions with coprime different ideals
 
@@ -32,7 +29,8 @@ and `Frac R` denotes the fraction field of a domain `R`.
 
 @[expose] public section
 
-open FractionalIdeal nonZeroDivisors IntermediateField Algebra Module Submodule
+open FractionalIdeal IntermediateField Algebra Module Submodule
+open scoped nonZeroDivisors
 
 variable (A B : Type*) {K L : Type*} [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
   [CommRing B] [Field L] [Algebra B L] [Algebra A L] [Algebra K L] [FiniteDimensional K L]
@@ -282,7 +280,7 @@ theorem adjoin_union_eq_top_of_isCoprime_differentialIdeal [Module.Free A R₂]
     (hs : Algebra.adjoin A s = ⊤) (ht : Algebra.adjoin A t = ⊤) :
     Algebra.adjoin A (algebraMap R₁ B '' s ∪ algebraMap R₂ B '' t) = ⊤ := by
   rw [Algebra.adjoin_union, ← IsScalarTower.coe_toAlgHom' A R₁, ← IsScalarTower.coe_toAlgHom' A R₂,
-    ← AlgHom.map_adjoin, hs, ← AlgHom.map_adjoin, ht, Algebra.map_top, Algebra.map_top]
+    ← map_adjoin, hs, ← map_adjoin, ht, Algebra.map_top, Algebra.map_top]
   exact range_sup_range_eq_top_of_isCoprime_differentIdeal A B R₁ R₂ h₁ h₂ h₃
 
 end IsDedekindDomain

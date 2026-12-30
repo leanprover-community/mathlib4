@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `L¹` space
 
@@ -33,7 +30,7 @@ function space, l1
 
 noncomputable section
 
-open ENNReal Filter MeasureTheory Set
+open MeasureTheory
 
 variable {α β ε ε' : Type*} {m : MeasurableSpace α} {μ : Measure α}
 variable [NormedAddCommGroup β] [TopologicalSpace ε] [ContinuousENorm ε]

@@ -23,8 +23,6 @@ Where possible, try to keep them in sync.
 
 @[expose] public section
 
-open Set
-
 variable {M N R : Type*}
 
 namespace Ideal
@@ -122,7 +120,7 @@ variable [Group M] [Semiring R] [MulSemiringAction M R]
 open scoped Pointwise
 
 theorem pointwise_smul_eq_comap {a : M} (S : Ideal R) :
-    a • S = S.comap (MulSemiringAction.toRingAut M R a).symm := by
+    a • S = S.comap (MulSemiringAction.toRingAut M R a).symm.toRingHom := by
   ext
   rw [pointwise_smul_def, comap_symm]
   rfl

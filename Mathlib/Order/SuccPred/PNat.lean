@@ -6,10 +6,7 @@ Authors: Javier Burroni
 module
 
 public import Mathlib.Algebra.Order.SuccPred
-public import Mathlib.Data.PNat.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Data.PNat.Basic
 
 /-!
 # Order related instances for `ℕ+`
@@ -18,16 +15,12 @@ set_option doc.verso.suggestions false
 public section
 
 namespace PNat
-open Nat
 
 instance instSuccOrder : SuccOrder ℕ+ :=
   .ofSuccLeIff (· + 1) Iff.rfl
 
 instance instSuccAddOrder : SuccAddOrder ℕ+ where
   succ_eq_add_one _ := rfl
-
-instance instNoMaxOrder : NoMaxOrder ℕ+ where
-  exists_gt n := ⟨n + 1, lt_succ_self n⟩
 
 @[simp]
 lemma succ_eq_add_one (n : ℕ+) : Order.succ n = n + 1 := rfl

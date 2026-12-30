@@ -5,41 +5,30 @@ Authors: Mario Carneiro, Simon Hudon, Yury Kudryashov
 -/
 module
 
+public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Data.Nat.Notation
 
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+/-!
+# Definition and notation for positive natural numbers
 
-/-! # Definition and notation for positive natural numbers -/
+We provide the `One`, `Add` and `Mul` instances on `ℕ+` in this file, even though they could be
+obtained in later files from the analogous instances on `Pos`. We provide them here because they
+are needed in low-level files in the import hierarchy. There is no real possibility of these not
+being definitionally equal to the `Pos` instances at reducible transparency, but nevertheless this
+is tested in `Mathlib/Data/PNat/Basic.lean`.
+-/
 
 @[expose] public section
 
-/-- `ℕ+` is the type of positive natural numbers. It is defined as a subtype,
+/-- `ℕ+` is the type of positive natural numbers. It is defined as `Pos ℕ`,
   and the VM representation of `ℕ+` is the same as `ℕ` because the proof
   is not stored. -/
-@[instance_reducible]
-def PNat := { n : ℕ // 0 < n } deriving DecidableEq, LE, LT
+abbrev PNat := Pos ℕ
 
 @[inherit_doc]
 notation "ℕ+" => PNat
-
-/-- Helper constructor for `PNat`. -/
-abbrev PNat.mk (n : ℕ) (h : 0 < n) : ℕ+ := ⟨n, h⟩
-
-example (n : ℕ+) : n = PNat.mk n.val n.property := by
-  with_reducible_and_instances rfl
-
-/-- The underlying natural number -/
-@[coe]
-abbrev PNat.val : ℕ+ → ℕ := Subtype.val
-
-example (n : ℕ+) : n = PNat.mk (PNat.val n) n.property := by
-  with_reducible_and_instances rfl
-
-instance coePNatNat : Coe ℕ+ ℕ :=
-  ⟨PNat.val⟩
 
 instance : Repr ℕ+ :=
   ⟨fun n n' => reprPrec n.val n'⟩
@@ -50,40 +39,66 @@ instance : One ℕ+ :=
 instance (n : ℕ) [NeZero n] : OfNat ℕ+ n :=
   ⟨⟨n, Nat.pos_of_ne_zero <| NeZero.ne n⟩⟩
 
+instance : Add ℕ+ :=
+  ⟨fun m n ↦ ⟨m.val + n.val, Nat.add_pos_left m.val_pos n.val⟩⟩
+
+instance : Mul ℕ+ :=
+  ⟨fun m n ↦ ⟨m.val * n.val, Nat.mul_pos m.val_pos n.val_pos⟩⟩
+
 namespace PNat
 
-lemma mk_one : PNat.mk 1 Nat.zero_lt_one = (1 : ℕ+) :=
-  rfl
+@[simp]
+theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
+  n.val_pos
 
 @[simp]
-lemma val_one : (1 : ℕ+).val = 1 :=
+theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
+  Nat.ne_of_gt n.val_pos
+
+instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
+  ⟨a.ne_zero⟩
+
+@[norm_cast, basify_simp ←]
+theorem val_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
+  Pos.val_inj
+
+@[deprecated (since := "2026-12-27")] alias coe_inj := val_inj
+
+instance : Inhabited ℕ+ :=
+  ⟨1⟩
+
+-- Some lemmas that rewrite `PNat.mk n h`, for `n` an explicit numeral, into explicit numerals.
+theorem mk_one {h} : (⟨1, h⟩ : ℕ+) = (1 : ℕ+) :=
   rfl
 
--- Note: similar to Subtype.coe_mk
-@[simp]
-theorem mk_coe (n h) : (PNat.val (⟨n, h⟩ : ℕ+) : ℕ) = n :=
+@[norm_cast, basify_op]
+theorem val_one : ((1 : ℕ+) : ℕ) = 1 :=
   rfl
 
-@[simp, norm_cast, basify_simp ←]
-theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
-  Subtype.ext_iff.symm
+@[deprecated (since := "2026-12-27")] alias one_coe := val_one
 
-instance : Add ℕ+ where
-  add m n := ⟨m.val + n.val, Nat.add_pos_right m.val n.property⟩
+@[simp, norm_cast]
+theorem val_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
+  val_inj (n := 1)
 
-protected lemma «exists» {p : ℕ+ → Prop} :
-    (∃ n : ℕ+, p n) ↔ ∃ (n : ℕ) (hn : 0 < n), p (PNat.mk n hn) :=
-  Subtype.exists
+@[deprecated (since := "2026-12-27")] alias coe_eq_one_iff := val_eq_one_iff
 
-protected lemma exists_val {p : ℕ → Prop} :
-    (∃ n : ℕ+, p n) ↔ ∃ (n : ℕ), 0 < n ∧ p n := by
-  simp [PNat.exists]
+@[norm_cast, basify_op]
+theorem val_add (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
+  rfl
+
+@[deprecated (since := "2026-12-27")] alias add_coe := val_add
+
+@[norm_cast, basify_op]
+theorem val_mul (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
+  rfl
+
+@[deprecated (since := "2026-12-27")] alias mul_coe := val_mul
 
 /-- An induction principle for `ℕ+`: it takes values in `Sort*`, so it applies also to Types,
 not only to `Prop`. -/
 @[elab_as_elim, induction_eliminator]
-def recOn (n : ℕ+) {p : ℕ+ → Sort*} (one : p 1) (succ : ∀ n, p n → p (n + 1)) :
-    p n := by
+def recOn (n : ℕ+) {p : ℕ+ → Sort*} (one : p 1) (succ : ∀ n, p n → p (n + 1)) : p n := by
   rcases n with ⟨n, h⟩
   induction n with
   | zero => exact absurd h (by decide)
@@ -103,65 +118,6 @@ theorem recOn_succ (n : ℕ+) {p : ℕ+ → Sort*} (one succ) :
   cases n with
   | zero => exact absurd h (by decide)
   | succ n => rfl
-
-@[simp, norm_cast, basify_op]
-theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
-  rfl
-
-/-- Strong induction on `ℕ+`. -/
-def strongInductionOn {p : ℕ+ → Sort*} (n : ℕ+) :
-    (∀ k, (∀ m, m < k → p m) → p k) → p n
-  | IH => IH _ fun a _ => strongInductionOn a IH
-termination_by n.val
-
-/-- We now define a long list of structures on ℕ+ induced by
-similar structures on ℕ. Most of these behave in a completely
-obvious way, but there are a few things to be said about
-subtraction, division and powers.
--/
-theorem mk_le_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) :
-    (⟨n, hn⟩ : ℕ+) ≤ ⟨k, hk⟩ ↔ n ≤ k :=
-  Iff.rfl
-
-theorem mk_lt_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) :
-    (⟨n, hn⟩ : ℕ+) < ⟨k, hk⟩ ↔ n < k :=
-  Iff.rfl
-
-@[simp high, norm_cast, basify_simp ←]
-theorem coe_le_coe (n k : ℕ+) : (n : ℕ) ≤ k ↔ n ≤ k :=
-  Iff.rfl
-
-@[simp high, norm_cast, basify_simp ←]
-theorem coe_lt_coe (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
-  Iff.rfl
-
-@[simp]
-theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
-  n.property
-
-theorem eq {m n : ℕ+} : (m : ℕ) = n → m = n :=
-  Subtype.ext
-
-theorem coe_injective : Function.Injective PNat.val :=
-  fun _ _ ↦ eq
-
-@[simp]
-theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
-  Nat.ne_of_gt n.property
-
-instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
-  ⟨a.ne_zero⟩
-
-instance : Inhabited ℕ+ :=
-  ⟨1⟩
-
-@[norm_cast, basify_op]
-theorem one_coe : ((1 : ℕ+) : ℕ) = 1 :=
-  rfl
-
-@[simp, norm_cast]
-theorem coe_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
-  coe_injective.eq_iff' one_coe
 
 instance : WellFoundedRelation ℕ+ :=
   measure (fun (a : ℕ+) => (a : ℕ))

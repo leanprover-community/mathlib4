@@ -31,13 +31,13 @@ lemma Semigroup.ppow_induction [Semigroup M] {p : ℕ+ → M → Prop} (x : M) (
 
 @[to_additive psmul_mk_add_one]
 lemma ppow_mk_add_one [Semigroup M] (x : M) {n : ℕ} (hn : n ≠ 0 := by exact Nat.succ_ne_zero _) :
-    x ^ (PNat.mk (n + 1) (Nat.succ_pos n)) = x ^ (PNat.mk n (Nat.pos_of_ne_zero hn)) * x :=
-  ppow_succ x (mk n _)
+    x ^ (⟨n + 1, Nat.succ_pos n⟩ : ℕ+) = x ^ (⟨n, Nat.pos_of_ne_zero hn⟩ : ℕ+) * x :=
+  ppow_succ x ⟨n, _⟩
 
 @[to_additive psmul_mk_add_one']
 lemma ppow_mk_add_one' [Semigroup M] (x : M) {n : ℕ} (hn : n ≠ 0 := by exact Nat.succ_ne_zero _) :
-    x ^ (PNat.mk (n + 1) (Nat.succ_pos n)) = x * x ^ (PNat.mk n (Nat.pos_of_ne_zero hn)) :=
-  ppow_succ' x (mk n _)
+    x ^ (⟨n + 1, Nat.succ_pos n⟩ : ℕ+) = x * x ^ (⟨n, Nat.pos_of_ne_zero hn⟩ : ℕ+) :=
+  ppow_succ' x ⟨n, _⟩
 
 @[to_additive (attr := elab_as_elim)]
 lemma Semigroup.ppow_induction' [Semigroup M] {p : ℕ+ → M → Prop} (x : M) (n : ℕ+)
@@ -51,8 +51,8 @@ lemma Semigroup.ppow_induction' [Semigroup M] {p : ℕ+ → M → Prop} (x : M) 
 @[to_additive (attr := norm_cast)]
 theorem npow_val_eq_ppow [Monoid M] (n : ℕ+) (x : M) : x ^ n.val = x ^ n := by
   induction n using Semigroup.ppow_induction x with
-  | h1 => simp
-  | hsucc n IH => simp [pow_succ, IH]
+  | h1 => rw [PNat.val_one, pow_one]
+  | hsucc n IH => rw [PNat.val_add, PNat.val_one, pow_succ, IH]
 
 -- This lemma is higher priority than later `smul_zero` so that the `simpNF` is happy
 @[to_additive (attr := simp high) psmul_zero] lemma one_ppow [Monoid M] (n : ℕ+) :

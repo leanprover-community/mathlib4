@@ -46,13 +46,14 @@ so `L` is conjugated by the matrix of `τ`, as in LU factorisation with partial 
 
 ## References
 
-* [Bareiss, _Sylvester's identity and multistep integer-preserving Gaussian
-  elimination_][bareiss1968]
+* {cite "bareiss1968"}[E. H. Bareiss, _Sylvester's identity and multistep integer-preserving
+  Gaussian elimination_]
 -/
 
 public meta section
 
-open Lean Meta Qq
+open Lean
+open scoped Qq
 
 initialize registerTraceClass `Tactic.evalRank
 

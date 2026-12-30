@@ -235,8 +235,10 @@ class GMonoid [AddMonoid ι] extends GMul A, GOne A where
 instance GMonoid.toMonoid [AddMonoid ι] [GMonoid A] : Monoid (GradedMonoid A) where
   ppow n a := GradedMonoid.mk _ (GMonoid.gnpow n a.snd)
   ppow_one a := by
-    simp [HPow.hPow, Pow.pow, GMonoid.gnpow_succ', GMonoid.gnpow_zero', GMonoid.one_mul]
-  ppow_succ n a := by simp [HPow.hPow, Pow.pow, GMonoid.gnpow_succ']
+    simp [HPow.hPow, Pow.pow, PNat.val_one, GMonoid.gnpow_succ', GMonoid.gnpow_zero',
+      GMonoid.one_mul]
+  ppow_succ n a := by
+    simp [HPow.hPow, Pow.pow, PNat.val_add, PNat.val_one, GMonoid.gnpow_succ']
   npow n a := GradedMonoid.mk _ (GMonoid.gnpow n a.snd)
   npow_zero a := GMonoid.gnpow_zero' a
   npow_succ n a := GMonoid.gnpow_succ' n a
@@ -618,8 +620,6 @@ instance SetLike.gCommMonoid {S : Type*} [SetLike S R] [CommMonoid R] [AddCommMo
   mul_comm := fun ⟨_, _, _⟩ ⟨_, _, _⟩ => Sigma.subtype_ext (add_comm _ _) (mul_comm _ _)
 
 section DProd
-
-open SetLike SetLike.GradedMonoid
 
 variable {α S : Type*} [SetLike S R] [Monoid R] [AddMonoid ι]
 

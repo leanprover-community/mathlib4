@@ -36,10 +36,9 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 ## References
 
-* [Bryan Gillespie, _Behrend’s Construction_]
-  (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
-* [F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
-  progression*][behrend1946]
+* [Bryan Gillespie, _Behrend’s Construction_](http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
+* {cite "behrend1946"}[F. A. Behrend, _On sets of integers which contain no three terms in
+  arithmetical progression_]
 * [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
@@ -52,7 +51,7 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 assert_not_exists IsConformalMap Conformal
 
 open Nat hiding log
-open Finset Metric Real WithLp
+open Finset Metric WithLp
 open scoped Pointwise
 
 /-- The frontier of a closed strictly convex set only contains trivial arithmetic progressions.
@@ -85,10 +84,10 @@ namespace Behrend
 variable {n d k N : ℕ} {x : Fin n → ℕ}
 
 /-!
-### Turning the sphere into 3AP-free set
+## Turning the sphere into 3AP-free set
 
-We define `Behrend.sphere`, the intersection of the $L^2$ sphere with the positive quadrant of
-integer points. Because the $L^2$ closed ball is strictly convex, the $L^2$ sphere and
+We define `Behrend.sphere`, the intersection of the $`L^2` sphere with the positive quadrant of
+integer points. Because the $`L^2` closed ball is strictly convex, the $`L^2` sphere and
 `Behrend.sphere` are 3AP-free (`threeAPFree_sphere`). Then we can turn this set in
 `Fin n → ℕ` into a set in `ℕ` using `Behrend.map`, which preserves `ThreeAPFree` because it is
 an additive monoid homomorphism.
@@ -219,14 +218,14 @@ theorem card_sphere_le_rothNumberNat (n d k : ℕ) :
   apply threeAPFree_image_sphere.le_rothNumberNat _ _ (card_image_of_injOn _)
   · simp only [mem_image, and_imp, forall_exists_index,
       sphere, mem_filter]
-    rintro _ x hx _ rfl
+    rintro - x hx - rfl
     exact (map_le_of_mem_box hx).trans_lt sum_lt
   apply map_injOn.mono fun x => ?_
   simp only [mem_coe, sphere, mem_filter, mem_box, and_imp, two_mul]
   exact fun h _ i => (h i).trans_le le_self_add
 
 /-!
-### Optimization
+## Optimization
 
 Now that we know how to turn the integer points of any sphere into a 3AP-free set, we find a
 sphere containing many integer points by the pigeonhole principle. This gives us an implicit bound
@@ -269,8 +268,6 @@ theorem bound_aux (hd : d ≠ 0) (hn : 2 ≤ n) :
   rw [cast_mul, cast_pow, mul_comm, ← div_div, pow_sub₀ _ _ hn, ← div_eq_mul_inv, cast_pow]
   rwa [cast_ne_zero]
 
-open scoped Filter Topology
-
 open Real
 
 section NumericalBounds
@@ -287,7 +284,7 @@ theorem two_div_one_sub_two_div_e_le_eight : 2 / (1 - 2 / exp 1) ≤ 8 := by
   · linarith [exp_one_gt_d9]
   rw [sub_pos, div_lt_one] <;> exact exp_one_gt_d9.trans' (by norm_num)
 
-theorem le_sqrt_log (hN : 4096 ≤ N) : log (2 / (1 - 2 / exp 1)) * (69 / 50) ≤ √(log ↑N) := by
+theorem le_sqrt_log (hN : 4096 ≤ N) : log (2 / (1 - 2 / exp 1)) * (69 / 50) ≤ √(log ↑N) :=
   calc
     _ ≤ log (2 ^ 3) * (69 / 50) := by
       gcongr
@@ -319,7 +316,7 @@ theorem div_lt_floor {x : ℝ} (hx : 2 / (1 - 2 / exp 1) ≤ x) : x / exp 1 < (�
   have : 0 < 1 - 2 / exp 1 := by
     rw [sub_pos, div_lt_one (exp_pos _)]
     exact exp_one_gt_two
-  rwa [le_sub_comm, div_eq_mul_one_div x, div_eq_mul_one_div x, ← mul_sub, div_sub', ←
+  rwa [le_sub_comm, div_eq_mul_one_div x, div_eq_mul_one_div x, ← mul_sub, div_sub, ←
     div_eq_mul_one_div, mul_div_assoc', one_le_div, ← div_le_iff₀ this]
   · exact zero_lt_two
   · exact two_ne_zero
@@ -461,8 +458,11 @@ theorem four_zero_nine_six_lt_exp_sixteen : 4096 < exp 16 := by
     ← rpow_natCast, log_rpow zero_lt_two, cast_ofNat]
   linarith [log_two_lt_d9]
 
-theorem lower_bound_le_one' (hN : 2 ≤ N) (hN' : N ≤ 4096) :
+theorem lower_bound_le_one (hN' : N ≤ 4096) :
     (N : ℝ) * exp (-4 * √(log N)) ≤ 1 := by
+  obtain rfl | rfl | hN : N = 0 ∨ N = 1 ∨ 2 ≤ N := by lia
+  · simp
+  · simp
   rw [← log_le_log_iff (mul_pos (cast_pos.2 (zero_lt_two.trans_le hN)) (exp_pos _)) zero_lt_one,
     log_one, log_mul (cast_pos.2 (zero_lt_two.trans_le hN)).ne' (exp_pos _).ne', log_exp, neg_mul, ←
     sub_eq_add_neg, sub_nonpos, ←
@@ -472,18 +472,15 @@ theorem lower_bound_le_one' (hN : 2 ≤ N) (hN' : N ≤ 4096) :
   apply le_trans _ four_zero_nine_six_lt_exp_sixteen.le
   exact mod_cast hN'
 
-theorem lower_bound_le_one (hN : 1 ≤ N) (hN' : N ≤ 4096) :
-    (N : ℝ) * exp (-4 * √(log N)) ≤ 1 := by
-  obtain rfl | hN := hN.eq_or_lt
-  · simp
-  · exact lower_bound_le_one' hN hN'
+@[deprecated (since := "2026-11-04")]
+alias lower_bound_le_one' := lower_bound_le_one
 
 theorem roth_lower_bound : (N : ℝ) * exp (-4 * √(log N)) ≤ rothNumberNat N := by
   obtain rfl | hN := Nat.eq_zero_or_pos N
   · simp
   obtain h₁ | h₁ := le_or_gt 4096 N
   · exact (roth_lower_bound_explicit h₁).le
-  · apply (lower_bound_le_one hN h₁.le).trans
+  · apply (lower_bound_le_one h₁.le).trans
     simpa using! rothNumberNat.monotone hN
 
 end Behrend

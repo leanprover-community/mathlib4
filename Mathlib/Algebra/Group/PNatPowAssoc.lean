@@ -63,10 +63,10 @@ protected theorem ppow_one (x : M) : x ^ (1 : ℕ+) = x :=
 
 protected theorem ppow_mul_assoc (k m n : ℕ+) (x : M) :
     (x ^ k * x ^ m) * x ^ n = x ^ k * (x ^ m * x ^ n) := by
-  simp only [← PNatPowAssoc.ppow_add', add_assoc]
+  simp [← PNatPowAssoc.ppow_add', add_assoc]
 
 protected theorem ppow_mul_comm (m n : ℕ+) (x : M) :
-    x ^ m * x ^ n = x ^ n * x ^ m := by simp only [← PNatPowAssoc.ppow_add', add_comm]
+    x ^ m * x ^ n = x ^ n * x ^ m := by simp [← PNatPowAssoc.ppow_add', add_comm]
 
 protected theorem ppow_mul (x : M) (m n : ℕ+) : x ^ (m * n) = (x ^ m) ^ n := by
   induction n with
@@ -83,9 +83,9 @@ end Mul
 protected theorem ppow_eq_pow [Monoid M] [Pow M ℕ+] [PNatPowAssoc M] (x : M) (n : ℕ+) :
     x ^ n = x ^ (n : ℕ) := by
   induction n with
-  | one => rw [PNatPowAssoc.ppow_one', PNat.one_coe, pow_one]
-  | succ k hk => rw [PNatPowAssoc.ppow_add', PNatPowAssoc.ppow_one', PNat.add_coe, pow_add,
-                     PNat.one_coe, pow_one, ← hk]
+  | one => rw [PNatPowAssoc.ppow_one', PNat.val_one, pow_one]
+  | succ k hk => rw [PNatPowAssoc.ppow_add', PNatPowAssoc.ppow_one', PNat.val_add, pow_add,
+                     PNat.val_one, pow_one, ← hk]
 
 end PNatPowAssoc
 

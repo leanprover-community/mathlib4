@@ -6,7 +6,6 @@ Authors: Yaël Dillies, Christopher Hoskin
 module
 
 public import Mathlib.Algebra.Algebra.Defs  -- shake: keep (`example` dependency)
-public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Module.Hom
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.GroupTheory.GroupAction.Ring
@@ -17,9 +16,9 @@ public import Mathlib.GroupTheory.GroupAction.Ring
 Let `A` be a (nonunital, non-associative) algebra. The centroid of `A` is the set of linear maps
 `T` on `A` such that `T` commutes with left and right multiplication, that is to say, for all `a`
 and `b` in `A`,
-$$
+$$`
 T(ab) = (Ta)b, T(ab) = a(Tb).
-$$
+`
 In mathlib we call elements of the centroid "centroid homomorphisms" (`CentroidHom`) in keeping
 with `AddMonoidHom` etc.
 
@@ -36,8 +35,8 @@ be satisfied by itself and all stricter types.
 
 ## References
 
-* [Jacobson, Structure of Rings][Jacobson1956]
-* [McCrimmon, A taste of Jordan algebras][mccrimmon2004]
+* {cite "Jacobson1956"}[N. Jacobson, _Structure of Rings_]
+* {cite "mccrimmon2004"}[K. McCrimmon, _A taste of Jordan algebras_]
 
 ## Tags
 
@@ -83,7 +82,7 @@ instance [NonUnitalNonAssocSemiring α] [FunLike F α α] [CentroidHomClass F α
       map_mul_left' := map_mul_left f
       map_mul_right' := map_mul_right f }⟩
 
-/-! ### Centroid homomorphisms -/
+/-! ## Centroid homomorphisms -/
 
 namespace CentroidHom
 
@@ -275,16 +274,16 @@ instance hasPPow : Pow (CentroidHom α) ℕ+ :=
         | h1 => exact f.map_mul_left' _ _
         | hsucc n IH =>
           have : f.toEnd (a * b) = a * f.toEnd b := f.map_mul_left' a b
-          refine (congr_fun (AddMonoid.End.coe_mul _ (f.toEnd ^ n) f.toEnd) (a * b)).trans ?_
-          simp only [Function.comp_apply, this]
+          change (f.toEnd ^ n) (f.toEnd (a * b)) = _
+          rw [this]
           exact IH (f.toEnd b)
       map_mul_right' := fun a b ↦ by
         induction n using Semigroup.ppow_induction f.toEnd generalizing a with
         | h1 => exact f.map_mul_right' _ _
         | hsucc n IH =>
           have h a b : f.toEnd (a * b) = f.toEnd a * b := f.map_mul_right' a b
-          refine (congr_fun (AddMonoid.End.coe_mul _ (f.toEnd ^ n) f.toEnd) (a * b)).trans ?_
-          simp only [Function.comp_apply, h]
+          change (f.toEnd ^ n) (f.toEnd (a * b)) = _
+          rw [h]
           exact IH (f.toEnd a)}⟩
 
 instance hasNPowNat : Pow (CentroidHom α) ℕ :=

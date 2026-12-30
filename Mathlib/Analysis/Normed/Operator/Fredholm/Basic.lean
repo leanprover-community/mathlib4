@@ -15,28 +15,28 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 Fix `𝕜` a complete `NontriviallyNormedField`, and let `E`, `F` be two Hausdorff topological vector
 spaces over `𝕜`.
 
-We say that a continuous linear map `T : E →L[𝕜] F` is a **Fredholm operator** if it satisfies
+We say that a continuous linear map `T : E →L[𝕜] F` is a *Fredholm operator* if it satisfies
 the following four equivalent conditions:
 
 1. `T` is strict, its range is closed and has finite codimension, and its kernel is (topologically)
   complemented and has finite dimension. This is chosen as the definition, see `IsFredholm`.
-2. `T` admits a continuous **quasi-inverse**, in the sense of `LinearMap.IsQuasiInverse`.
+2. `T` admits a continuous *quasi-inverse*, in the sense of `LinearMap.IsQuasiInverse`.
 3. There are closed finite-codimension subspaces `E₁` and `F₁` of `E` and `F` between which `T`
   induces an isomorphism.
 4. `T` admits a `FredholmPackage`: there are topological decompositions `E = E₁ ⊕ E₀`,
   `F = F₁ ⊕ F₀`, where `E₀` and `F₀` are finite dimensional, and an isomorphism `Φ : E₁ ≃L[𝕜] F₁`
   such that `T` is zero on `E₀` and coincides with `Φ` on `E₁`; in other words, in these
-  decompositions, `T` is given by the matrix $\begin{pmatrix} Φ & 0 \cr 0 & 0 \end{pmatrix}$.
+  decompositions, `T` is given by the matrix $`\begin{pmatrix} Φ & 0 \cr 0 & 0 \end{pmatrix}`.
 
 ## Main definitions
 
 * `ContinuousLinearMap.IsFredholm`: a continuous linear map `u : E →L[𝕜] F` is a
-  **Fredholm operator** if it is strict, its range is closed and has finite codimension, and its
+  *Fredholm operator* if it is strict, its range is closed and has finite codimension, and its
   kernel is (topologically) complemented and has finite dimension.
-* `FredholmDecomposition`: a **Fredholm decomposition** of a topological vector space `E` is the
+* `FredholmDecomposition`: a *Fredholm decomposition* of a topological vector space `E` is the
   data of two subspaces `X₀` and `X₁` which are topological complements, and where `X₀` is finite
   dimensional.
-* `ContinuousLinearMap.FredholmPackage`: a **Fredholm package** for `u : E →L[𝕜] F` is the data of
+* `ContinuousLinearMap.FredholmPackage`: a *Fredholm package* for `u : E →L[𝕜] F` is the data of
   Fredholm decompositions `decDom` and `decCodom` of `E` and `F` respectively, together with
   a continuous linear equivalence `equiv : decDom.X₁ ≃L[𝕜] decCodom.X₁` between the "essential"
   (i.e. finite codimension) parts of these decompositions, such that `u` equals the composition
@@ -69,9 +69,9 @@ in order to conveniently use the full strength of Fredholmness.
 
 ## Implementation notes
 
-We largely follow [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2][bourbaki2023],
-in particular for the proof of equivalence of the four conditions above.
-Here are some notable changes:
+We largely follow {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 3, n°
+2, in particular for the proof of equivalence of the four conditions above. Here are some notable
+changes:
 
 * Bourbaki restricts itself to locally convex spaces over `ℝ` or `ℂ`. Yet, under close inspection,
   this assumption plays very little role in the beginning of the theory. In fact, at the very mild
@@ -87,7 +87,7 @@ Here are some notable changes:
 
 ## References
 
-* [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2][bourbaki2023]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 3, n° 2
 -/
 
 @[expose] public noncomputable section
@@ -112,7 +112,7 @@ section DefTFAE
 
 section IsFredholm
 
-/-- A continuous linear map `u : E →L[𝕜] F` is a **Fredholm operator** if it is strict,
+/-- A continuous linear map `u : E →L[𝕜] F` is a *Fredholm operator* if it is strict,
 its range is closed and has finite codimension, and its kernel is (topologically) complemented and
 has finite dimension.
 
@@ -139,7 +139,7 @@ end IsFredholm
 section FredholmPackage
 
 variable (𝕜 E) in
-/-- A **Fredholm decomposition** of a topological vector space `E` is the data of two subspaces
+/-- A *Fredholm decomposition* of a topological vector space `E` is the data of two subspaces
 `X₀` and `X₁` which are topological complements, and where `X₀` is finite dimensional.
 
 Note that we purposefully use the index `₀` for the "inessential" (i.e. finite dimensional)
@@ -163,13 +163,13 @@ lemma _root_.FredholmDecomposition.cofg_X₁ (dec : FredholmDecomposition 𝕜 E
   have := dec.finite_X₀
   FG.cofg_of_isCompl dec.isTopCompl.isCompl.symm .of_finite
 
-/-- Let `u : E →L[𝕜] F` be a continuous linear map. A **Fredholm package** for `u` is the data of
+/-- Let `u : E →L[𝕜] F` be a continuous linear map. A *Fredholm package* for `u` is the data of
 Fredholm decompositions `decDom` and `decCodom` of `E` and `F` respectively, together with
 a continuous linear equivalence `equiv : decDom.X₁ ≃L[𝕜] decCodom.X₁` between the "essential"
 (i.e. finite codimension) parts of these decompositions, such that `u` equals the composition
 `decCodom.X₁.subtypeL ∘L equiv ∘L decDom.proj`. In other words, in these
 "essential ⊕ inessential" decompositions, the matrix of `u` is
-$\begin{pmatrix} \texttt{equiv} & 0 \cr 0 & 0 \end{pmatrix}$.
+$`\begin{pmatrix} \texttt{equiv} & 0 \cr 0 & 0 \end{pmatrix}`.
 
 We will show in `isFredholm_tfae` that an operator is Fredholm if and only if it admits
 a Fredholm package. In practice, the condition that `u` is Fredholm (`IsFredholm`) is always easier
@@ -338,8 +338,8 @@ variable [T2Space E] [T2Space F]
 Let `E`, `F` be two Hausdorff topological vector spaces over a complete `NontriviallyNormedField`
 denoted `𝕜`, and `u : E →L[𝕜] F` a continuous linear map. The following conditions are equivalent:
 
-1. `u` is a **Fredholm operator**, in the sense of `ContinuousLinearMap.IsFredholm`.
-2. `u` admits a continuous **quasi-inverse**, in the sense of `LinearMap.IsQuasiInverse`.
+1. `u` is a *Fredholm operator*, in the sense of `ContinuousLinearMap.IsFredholm`.
+2. `u` admits a continuous *quasi-inverse*, in the sense of `LinearMap.IsQuasiInverse`.
 3. There are closed finite-codimension subspaces `E₁` and `F₁` of `E` and `F` between which `u`
   induces an isomorphism.
 4. `u` admits a `FredholmPackage`.

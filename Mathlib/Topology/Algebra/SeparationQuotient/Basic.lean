@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic operations on `SeparationQuotient`
 
@@ -27,8 +24,6 @@ which is a continuous linear map `SeparationQuotient E →L[K] E`.
 @[expose] public section
 
 assert_not_exists LinearIndependent
-
-open scoped Topology
 
 namespace SeparationQuotient
 

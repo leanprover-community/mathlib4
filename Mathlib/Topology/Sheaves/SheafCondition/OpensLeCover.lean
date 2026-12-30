@@ -30,7 +30,7 @@ like `pairwise_intersections` and `equalizer_products`.
 
 ## References
 
-* This is the definition Lurie uses in [Spectral Algebraic Geometry][LurieSAG].
+* This is the definition Lurie uses in {cite "LurieSAG"}[Spectral Algebraic Geometry].
 -/
 
 @[expose] public section
@@ -39,7 +39,7 @@ universe w
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopologicalSpace.Opens Opposite
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 namespace TopCat
 

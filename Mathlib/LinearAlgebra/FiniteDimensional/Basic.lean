@@ -45,7 +45,8 @@ Plenty of the results hold for general finitely generated modules (see
 
 universe u v v' w
 
-open Cardinal Function Module Submodule
+open Function Module Submodule
+open scoped Cardinal
 
 variable {K : Type u} {V : Type v}
 
@@ -138,13 +139,12 @@ noncomputable def basisSingleton (ι : Type*) [Unique ι] (h : finrank K V = 1) 
       left_inv := fun w => by
         apply_fun b.repr using b.repr.toEquiv.injective
         apply_fun Finsupp.uniqueEquiv default
-        simp only [map_smulₛₗ, Finsupp.coe_smul, Finsupp.single_eq_same,
-          smul_eq_mul, Pi.smul_apply, Finsupp.uniqueEquiv_apply]
+        simp only [Finsupp.single_eq_same, map_smul, Finsupp.uniqueEquiv_apply, smul_apply,
+          smul_eq_mul]
         exact div_mul_cancel₀ _ h
       right_inv := fun f => by
         ext
-        simp only [map_smulₛₗ, Finsupp.coe_smul, Finsupp.single_eq_same,
-          RingHom.id_apply, smul_eq_mul, Pi.smul_apply]
+        simp only [map_smul, smul_apply, smul_eq_mul, Finsupp.single_eq_same]
         exact mul_div_cancel_right₀ _ h }
 
 @[simp]
@@ -183,8 +183,6 @@ instance finiteDimensional_bot : FiniteDimensional K (⊥ : Submodule K V) :=
 end ZeroRank
 
 namespace Submodule
-
-open Module
 
 section DivisionRing
 
@@ -272,7 +270,6 @@ variable {K L : Type*} [Field K] [Ring L] [Algebra K L] {F E : Subalgebra K L}
 /-- If a subalgebra is contained in a finite-dimensional
 subalgebra with the same or smaller dimension, they are equal. -/
 theorem eq_of_le_of_finrank_le (h_le : F ≤ E) (h_finrank : finrank K E ≤ finrank K F) : F = E :=
-  haveI : Module.Finite K (Subalgebra.toSubmodule E) := hfin
   toSubmodule_injective <| Submodule.eq_of_le_of_finrank_le h_le h_finrank
 
 /-- If a subalgebra is contained in a finite-dimensional
@@ -283,8 +280,6 @@ theorem eq_of_le_of_finrank_eq (h_le : F ≤ E) (h_finrank : finrank K F = finra
 end Subalgebra
 
 namespace LinearMap
-
-open Module
 
 section DivisionRing
 
@@ -397,7 +392,7 @@ theorem ker_noncommProd_eq_of_supIndep_ker [FiniteDimensional K V] {ι : Type*} 
       ker_comp_eq_of_commute_of_disjoint_ker]
     · simp_rw [Finset.mem_insert_coe, iSup_insert, Finset.mem_coe, ih]
     · exact s.noncommProd_commute _ _ _ fun j hj ↦
-        comm (s.mem_insert_self i) (Finset.mem_insert_of_mem hj) (by lia)
+        comm (s.mem_insert_self i) (Finset.mem_insert_of_mem hj) (by lia -filterFacts)
     · replace h := Finset.supIndep_iff_disjoint_erase.mp h i (s.mem_insert_self i)
       simpa [ih, hi, Finset.sup_eq_iSup] using h
 
@@ -406,8 +401,6 @@ end DivisionRing
 end LinearMap
 
 namespace LinearEquiv
-
-open Module
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable [FiniteDimensional K V]
@@ -474,7 +467,7 @@ theorem isUnit_iff_range_eq_top [FiniteDimensional K V] (f : V →ₗ[K] V) :
 
 end LinearMap
 
-open FiniteDimensional Module
+open FiniteDimensional
 
 section
 
@@ -533,8 +526,6 @@ section DivisionRing
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 
 section Span
-
-open Submodule
 
 theorem finrank_span_singleton {v : V} (hv : v ≠ 0) : finrank K (K ∙ v) = 1 := by
   apply le_antisymm
@@ -673,4 +664,4 @@ end Module
 
 theorem AlgHom.bijective {K S : Type*} [Field K] [Ring S] [IsSimpleRing S]
     [Algebra K S] [FiniteDimensional K S] (f : S →ₐ[K] S) : Function.Bijective f :=
-  ⟨f.toRingHom.injective, f.toLinearMap.injective_iff_surjective.mp f.toRingHom.injective⟩
+  ⟨f.injective, f.toLinearMap.injective_iff_surjective.mp f.injective⟩

@@ -32,7 +32,7 @@ public section
 
 noncomputable section
 
-open Bundle Set FiberBundle
+open Bundle Set
 
 /-! ### The trivial vector bundle -/
 

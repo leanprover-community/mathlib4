@@ -37,12 +37,12 @@ variable [Add S] [Mul S]
 /-- Pullback a `LeftDistribClass` instance along an injective function. -/
 theorem leftDistribClass [Mul R] [Add R] [LeftDistribClass R] (add : ∀ x y, f (x + y) = f x + f y)
     (mul : ∀ x y, f (x * y) = f x * f y) : LeftDistribClass S where
-  left_distrib x y z := hf <| by simp only [*, left_distrib]
+  left_distrib x y z := hf <| by simp [*, left_distrib]
 
 /-- Pullback a `RightDistribClass` instance along an injective function. -/
 theorem rightDistribClass [Mul R] [Add R] [RightDistribClass R] (add : ∀ x y, f (x + y) = f x + f y)
     (mul : ∀ x y, f (x * y) = f x * f y) : RightDistribClass S where
-  right_distrib x y z := hf <| by simp only [*, right_distrib]
+  right_distrib x y z := hf <| by simp [*, right_distrib]
 
 variable [Zero S] [One S] [Neg S] [Sub S] [SMul ℕ+ S] [SMul ℕ S] [SMul ℤ S]
   [Pow S ℕ+] [Pow S ℕ] [NatCast S] [IntCast S]
@@ -66,7 +66,7 @@ protected abbrev hasDistribNeg (f : S → R) (hf : Injective f) [Mul R] [HasDist
 
 /-- A type endowed with `0`, `1` and `+` is an additive monoid with one,
 if it admits an injective map that preserves `0`, `1` and `+` to an additive monoid with one.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev addMonoidWithOne [AddMonoidWithOne R]
     (f : S → R) (hf : Injective f) (zero : f 0 = 0) (one : f 1 = 1)
     (add : ∀ x y, f (x + y) = f x + f y) (psmul : ∀ (n : ℕ+) (x), f (n • x) = n • f x)
@@ -79,7 +79,7 @@ protected abbrev addMonoidWithOne [AddMonoidWithOne R]
 
 /-- A type endowed with `0`, `1` and `+` is an additive commutative monoid with one, if it admits an
 injective map that preserves `0`, `1` and `+` to an additive commutative monoid with one.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev addCommMonoidWithOne {S} [Zero S] [One S] [Add S] [SMul ℕ+ S]
   [SMul ℕ S] [NatCast S] [AddCommMonoidWithOne R] (f : S → R) (hf : Injective f)
   (zero : f 0 = 0) (one : f 1 = 1)
@@ -90,8 +90,8 @@ protected abbrev addCommMonoidWithOne {S} [Zero S] [One S] [Add S] [SMul ℕ+ S]
   __ := hf.addCommMonoid _ zero add (swap psmul) (swap nsmul)
 
 /-- A type endowed with `0`, `1` and `+` is an additive group with one, if it admits an injective
-map that preserves `0`, `1` and `+` to an additive group with one.  See note
-[reducible non-instances]. -/
+map that preserves `0`, `1` and `+` to an additive group with one.  See
+{library_note}`reducible non-instances`. -/
 protected abbrev addGroupWithOne {S} [Zero S] [One S] [Add S] [SMul ℕ+ S] [SMul ℕ S] [Neg S] [Sub S]
     [SMul ℤ S] [NatCast S] [IntCast S] [AddGroupWithOne R] (f : S → R) (hf : Injective f)
     (zero : f 0 = 0) (one : f 1 = 1) (add : ∀ x y, f (x + y) = f x + f y) (neg : ∀ x, f (-x) = -f x)
@@ -106,7 +106,7 @@ protected abbrev addGroupWithOne {S} [Zero S] [One S] [Add S] [SMul ℕ+ S] [SMu
 
 /-- A type endowed with `0`, `1` and `+` is an additive commutative group with one, if it admits an
 injective map that preserves `0`, `1` and `+` to an additive commutative group with one.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev addCommGroupWithOne {S} [Zero S] [One S] [Add S] [SMul ℕ+ S]
   [SMul ℕ S] [Neg S] [Sub S] [SMul ℤ S] [NatCast S] [IntCast S]
   [AddCommGroupWithOne R] (f : S → R) (hf : Injective f)
@@ -303,12 +303,12 @@ variable [Add S] [Mul S]
 /-- Pushforward a `LeftDistribClass` instance along a surjective function. -/
 theorem leftDistribClass [Mul R] [Add R] [LeftDistribClass R] (add : ∀ x y, f (x + y) = f x + f y)
     (mul : ∀ x y, f (x * y) = f x * f y) : LeftDistribClass S where
-  left_distrib := hf.forall₃.2 fun x y z => by simp only [← add, ← mul, left_distrib]
+  left_distrib := hf.forall₃.2 fun x y z => by simp [← add, ← mul, left_distrib]
 
 /-- Pushforward a `RightDistribClass` instance along a surjective function. -/
 theorem rightDistribClass [Mul R] [Add R] [RightDistribClass R] (add : ∀ x y, f (x + y) = f x + f y)
     (mul : ∀ x y, f (x * y) = f x * f y) : RightDistribClass S where
-  right_distrib := hf.forall₃.2 fun x y z => by simp only [← add, ← mul, right_distrib]
+  right_distrib := hf.forall₃.2 fun x y z => by simp [← add, ← mul, right_distrib]
 
 /-- Pushforward a `Distrib` instance along a surjective function. -/
 -- See note [reducible non-instances]
@@ -330,8 +330,8 @@ protected abbrev hasDistribNeg [Mul R] [HasDistribNeg R]
     mul_neg := hf.forall₂.2 fun x y => by rw [← neg, ← mul, mul_neg, neg, mul] }
 
 /-- A type endowed with `0`, `1` and `+` is an additive monoid with one, if it admits a surjective
-map that preserves `0`, `1` and `*` from an additive monoid with one. See note
-[reducible non-instances]. -/
+map that preserves `0`, `1` and `*` from an additive monoid with one. See
+{library_note}`reducible non-instances`. -/
 protected abbrev addMonoidWithOne [AddMonoidWithOne R] (zero : f 0 = 0) (one : f 1 = 1)
     (add : ∀ x y, f (x + y) = f x + f y) (psmul : ∀ (n : ℕ+) (x), f (n • x) = n • f x)
     (nsmul : ∀ (n : ℕ) (x), f (n • x) = n • f x) (natCast : ∀ n : ℕ, f n = n) :
@@ -343,7 +343,7 @@ protected abbrev addMonoidWithOne [AddMonoidWithOne R] (zero : f 0 = 0) (one : f
 
 /-- A type endowed with `0`, `1` and `+` is an additive monoid with one,
 if it admits a surjective map that preserves `0`, `1` and `*` from an additive monoid with one.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev addCommMonoidWithOne [AddCommMonoidWithOne R] (zero : f 0 = 0) (one : f 1 = 1)
     (add : ∀ x y, f (x + y) = f x + f y) (psmul : ∀ (n : ℕ+) (x), f (n • x) = n • f x)
     (nsmul : ∀ (n : ℕ) (x), f (n • x) = n • f x) (natCast : ∀ n : ℕ, f n = n) :
@@ -353,7 +353,7 @@ protected abbrev addCommMonoidWithOne [AddCommMonoidWithOne R] (zero : f 0 = 0) 
 
 /-- A type endowed with `0`, `1`, `+` is an additive group with one,
 if it admits a surjective map that preserves `0`, `1`, and `+` to an additive group with one.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev addGroupWithOne [AddGroupWithOne R]
     (zero : f 0 = 0) (one : f 1 = 1) (add : ∀ x y, f (x + y) = f x + f y) (neg : ∀ x, f (-x) = -f x)
     (sub : ∀ x y, f (x - y) = f x - f y) (psmul : ∀ (n : ℕ+) (x), f (n • x) = n • f x)
@@ -368,7 +368,7 @@ protected abbrev addGroupWithOne [AddGroupWithOne R]
 
 /-- A type endowed with `0`, `1`, `+` is an additive commutative group with one, if it admits a
 surjective map that preserves `0`, `1`, and `+` to an additive commutative group with one.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev addCommGroupWithOne [AddCommGroupWithOne R]
     (zero : f 0 = 0) (one : f 1 = 1) (add : ∀ x y, f (x + y) = f x + f y) (neg : ∀ x, f (-x) = -f x)
     (sub : ∀ x y, f (x - y) = f x - f y) (psmul : ∀ (n : ℕ+) (x), f (n • x) = n • f x)
@@ -378,7 +378,7 @@ protected abbrev addCommGroupWithOne [AddCommGroupWithOne R]
     hf.addCommMonoid _ zero add (swap psmul) (swap nsmul) with }
 
 /-- Pushforward a `NonUnitalNonAssocSemiring` instance along a surjective function.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev nonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring R] (zero : f 0 = 0)
     (add : ∀ x y, f (x + y) = f x + f y) (mul : ∀ x y, f (x * y) = f x * f y)
     (psmul : ∀ (n : ℕ+) (x), f (n • x) = n • f x) (nsmul : ∀ (n : ℕ) (x), f (n • x) = n • f x) :

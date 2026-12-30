@@ -44,7 +44,7 @@ Here is a list of type aliases for `E →L[𝕜] F` endowed with various topolog
 
 ## References
 
-* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -53,8 +53,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Bornology Filter Function Set Topology
-open scoped UniformConvergence Uniformity
+open Bornology Set Topology
+open scoped Filter
 
 namespace ContinuousLinearMap
 
@@ -243,7 +243,7 @@ lemma toUniformConvergenceCLM_continuous [IsTopologicalAddGroup F]
     Continuous (ContinuousLinearMap.toUniformConvergenceCLM σ F 𝔖) :=
   continuous_id_of_le <| UniformConvergenceCLM.topologicalSpace_mono _ _ h
 
-/-- A bilinear map `B : E × F → G` which is (jointly) continuous is **hypocontinuous**:
+/-- A bilinear map `B : E × F → G` which is (jointly) continuous is *hypocontinuous*:
 in curried form, it defines a continuous linear map `E →L[𝕜] F →L[𝕜] G`.
 
 In the normed setting, the converse is true, see `ContinuousLinearMap.continuous₂`.
@@ -666,6 +666,9 @@ theorem symm_conjContinuousAlgEquiv_apply_apply (e : G ≃L[𝕜] H) (f : H →L
 
 theorem conjContinuousAlgEquiv_apply (e : G ≃L[𝕜] H) (f : G →L[𝕜] G) :
     e.conjContinuousAlgEquiv f = e ∘L f ∘L e.symm := rfl
+
+@[simp] theorem toLinearMap_conjContinuousAlgEquiv_apply (e : G ≃L[𝕜] H) (f : G →L[𝕜] G) :
+    (e.conjContinuousAlgEquiv f : H →ₗ[𝕜] H) = e.toLinearEquiv.conj f := rfl
 
 @[simp] theorem symm_conjContinuousAlgEquiv (e : G ≃L[𝕜] H) :
     e.conjContinuousAlgEquiv.symm = e.symm.conjContinuousAlgEquiv := rfl

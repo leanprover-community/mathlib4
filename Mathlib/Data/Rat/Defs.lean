@@ -157,7 +157,7 @@ instance addCommGroup : AddCommGroup ℚ where
   nsmul := (· * ·)
   zsmul := (· * ·)
   psmul_one := Rat.one_mul
-  psmul_succ n q := by simp [HSMul.hSMul, SMul.smul, Rat.add_mul]
+  psmul_succ n q := by simp [HSMul.hSMul, SMul.smul, PNat.val_add, PNat.val_one, Rat.add_mul]
   nsmul_zero := Rat.zero_mul
   nsmul_succ n q := by
     change ((n + 1 : Int) : Rat) * q = _
@@ -280,7 +280,7 @@ end Casts
 
 /--
 A version of `Rat.casesOn` that uses `/` instead of `Rat.mk'`. Use as
-```lean
+```code lean
 cases r with
 | div p q nonzero coprime =>
 ```

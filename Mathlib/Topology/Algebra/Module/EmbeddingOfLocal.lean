@@ -47,7 +47,7 @@ locally closed at `0` is in fact closed, which we don't have yet
 ## Implementation notes
 
 The content of this file is essentially (variations of)
-[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023], except
+{cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1], except
 Bourbaki's proof is very specific to `𝕜 = ℝ` or `𝕜 = ℂ`, since it relies crucially on balanced
 sets being connected.
 
@@ -59,13 +59,13 @@ proof for more details.
 
 ## References
 
-* [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 5, n° 1, lemme 1
 -/
 
 public section
 
 open Topology Filter Set
-open scoped Pointwise Set.Notation
+open scoped Pointwise
 
 variable {𝕜₁ 𝕜₂ E F : Type*} [NontriviallyNormedField 𝕜₁] [NontriviallyNormedField 𝕜₂]
   [AddCommGroup E] [AddCommGroup F] [Module 𝕜₁ E] [Module 𝕜₂ F] {σ : 𝕜₁ →+* 𝕜₂} {f : E →ₛₗ[σ] F}
@@ -99,7 +99,7 @@ lemma ContinuousSMul.topology_eq_of_nhds_inf_principal_eq (t₁ t₂ : Topologic
     simpa [← H, 𝓕₁, set_smul_mem_nhds_zero_iff c_ne]
   -- Furthermore, we know that `𝓕₂` has a basis of balanced sets
   have basis_𝓕₂ : HasBasis 𝓕₂ (fun (s : Set E) ↦ s ∈ 𝓕₂ ∧ Balanced 𝕜₁ s) id :=
-    let := t₂; nhds_basis_balanced 𝕜₁ E
+    nhds_basis_balanced 𝕜₁ E
   -- Hence, we get a balanced set `W ∈ 𝓕₂` such that `W ∩ V ⊆ c • V`.
   obtain ⟨W, ⟨W_mem_𝓕₂, W_bal⟩, hW⟩ := basis_𝓕₂.inf_principal V |>.mem_iff.mp cV_mem
   -- We claim that `W ⊆ V`. This will conclude the proof, since `W ∈ 𝓕₂`.

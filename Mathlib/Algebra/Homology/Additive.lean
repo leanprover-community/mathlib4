@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homology is an additive functor
 
@@ -22,7 +19,7 @@ and `homologyFunctor` is additive.
 
 universe v u
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits HomologicalComplex
+open CategoryTheory CategoryTheory.Limits HomologicalComplex
 
 variable {ι : Type*}
 variable {V : Type u} [Category.{v} V] [Preadditive V]

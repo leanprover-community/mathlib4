@@ -8,7 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Density
 
 import Mathlib.Algebra.Module.NatInt
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Rat.BigOperators
 import Mathlib.Data.Rat.Cast.Lemmas
 
@@ -23,7 +22,7 @@ has an energy greater than the previous one plus some fixed constant.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section

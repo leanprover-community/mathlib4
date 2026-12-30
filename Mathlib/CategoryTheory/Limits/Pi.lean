@@ -19,8 +19,6 @@ Given a functor `F : J ⥤ Π i, C i` into a category of indexed families,
 
 @[expose] public section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory.pi

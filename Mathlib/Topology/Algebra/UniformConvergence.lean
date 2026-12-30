@@ -30,8 +30,8 @@ to `β` endowed with the structures of uniform convergence and `𝔖`-convergenc
 
 ## References
 
-* [N. Bourbaki, _General Topology, Chapter X_][bourbaki1966]
-* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter X
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -42,7 +42,7 @@ public section
 
 open Filter
 
-open scoped Topology Pointwise UniformConvergence Uniformity
+open scoped Topology UniformConvergence
 
 section AlgebraicInstances
 

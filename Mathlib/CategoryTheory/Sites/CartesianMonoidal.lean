@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 public import Mathlib.CategoryTheory.Sites.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chosen finite products on sheaves
 
@@ -25,7 +22,8 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Opposite Category Limits Sieve MonoidalCategory CartesianMonoidalCategory
+open Limits CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {A : Type u₂} [Category.{v₂} A]

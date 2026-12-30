@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Bialgebra.Hom
 public import Mathlib.RingTheory.Coalgebra.Quotient
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bialgebra structure on quotients
 
@@ -31,7 +28,7 @@ coideal, then the quotient `A ⧸ I` inherits a bialgebra structure.
 
 @[expose] public section
 
-open Bialgebra Coalgebra LinearMap TensorProduct
+open Coalgebra TensorProduct
 
 variable {R A : Type*} [CommRing R] [Ring A] [Bialgebra R A]
 variable (I : Ideal A) [I.IsTwoSided] [(I.restrictScalars R).IsCoideal]

@@ -10,9 +10,6 @@ public meta import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Tactic.Ring.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional instances for `ring` over `PNat`
 
@@ -25,8 +22,8 @@ public meta section
 namespace Mathlib.Tactic.Ring
 
 instance : CSLift ℕ+ Nat where
-  lift := PNat.val
-  inj := PNat.coe_injective
+  lift := Pos.val
+  inj := Pos.val_injective
 
 -- FIXME: this `no_index` seems to be in the wrong place, but
 -- #synth CSLiftVal (3 : ℕ+) _ doesn't work otherwise

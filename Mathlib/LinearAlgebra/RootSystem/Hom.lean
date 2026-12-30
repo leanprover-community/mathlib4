@@ -6,6 +6,7 @@ Authors: Scott Carnahan
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Basic
+public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
 /-!
 # Morphisms of root pairings
@@ -225,9 +226,9 @@ lemma weightHom_injective (P : RootPairing ι R M N) : Injective (weightHom P) :
 def coweightHom (P : RootPairing ι R M N) : End P →* (N →ₗ[R] N)ᵐᵒᵖ where
   toFun g := MulOpposite.op (Hom.coweightMap (P := P) (Q := P) g)
   map_mul' g h := by
-    simp only [← MulOpposite.op_mul, coweightMap_mul, Module.End.mul_eq_comp]
+    simp [← MulOpposite.op_mul, Module.End.mul_eq_comp]
   map_one' := by
-    simp only [MulOpposite.op_eq_one_iff, coweightMap_one, Module.End.one_eq_id]
+    simp [Module.End.one_eq_id]
 
 lemma coweightHom_injective (P : RootPairing ι R M N) : Injective (coweightHom P) := by
   intro f g hfg
@@ -238,7 +239,7 @@ lemma coweightHom_injective (P : RootPairing ι R M N) : Injective (coweightHom 
     rw [← f.weight_coweight_transpose, ← g.weight_coweight_transpose] at h
     have : f.weightMap = g.weightMap := by
       have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap
-      refine (Module.dualMap_dualMap_eq_iff R M).mp (congrArg LinearMap.dualMap
+      exact (Module.dualMap_dualMap_eq_iff R M).mp (congrArg LinearMap.dualMap
         ((LinearEquiv.eq_comp_toLinearMap_iff f.weightMap.dualMap g.weightMap.dualMap).mp h))
     exact congrFun (congrArg DFunLike.coe this) x
   · dsimp [coweightHom] at hfg
@@ -561,6 +562,28 @@ lemma coweightEquiv_conj_coreflection :
   ext y
   simp_rw [LinearEquiv.conj_apply_apply, LinearEquiv.coe_toLinearMap, e.coweightEquiv_coreflection,
     Equiv.symm_apply_apply, LinearEquiv.apply_symm_apply]
+
+include e
+
+lemma isRootSystem [P.IsRootSystem] : Q.IsRootSystem where
+  span_root_eq_top := by
+    simpa [Set.range_comp, LinearMap.range_eq_top.mpr e.bijective_weightMap.surjective]
+      using congr(Submodule.span R (Set.range $(e.root_weightMap.symm)))
+  span_coroot_eq_top := by
+    simpa [Set.range_comp, LinearMap.range_eq_top.mpr e.symm.bijective_coweightMap.surjective]
+      using congr(Submodule.span R (Set.range $(e.symm.coroot_coweightMap.symm)))
+
+lemma isValuedIn (S : Type*) [CommRing S] [Algebra S R] [P.IsValuedIn S] : Q.IsValuedIn S where
+  exists_value i j := by
+    obtain ⟨i, rfl⟩ := e.indexEquiv.surjective i
+    obtain ⟨j, rfl⟩ := e.indexEquiv.surjective j
+    simpa using P.exists_value (S := S) i j
+
+lemma isReduced [P.IsReduced] : Q.IsReduced := by
+  have hinj := e.bijective_weightMap.injective
+  simpa only [isReduced_iff, LinearIndependent.pair_iff, e.indexEquiv.surjective.forall₂,
+    ← Hom.root_weightMap_apply P Q, ← map_smul, ← map_add, ← map_neg, hinj.eq_iff,
+    map_eq_zero_iff _ hinj] using ‹P.IsReduced›
 
 end Equiv
 

@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.PPow.Defs
-public import Mathlib.Data.PNat.Algebra
+public import Mathlib.Algebra.Order.Nonneg.Mul
+public import Mathlib.Algebra.Order.Ring.Nat
 
 /-!
 # Algebra of positive powers

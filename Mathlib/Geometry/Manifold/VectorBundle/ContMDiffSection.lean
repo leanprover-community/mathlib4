@@ -22,7 +22,7 @@ sections are `C^n`.
 
 open Bundle Filter Function
 
-open scoped Bundle Manifold ContDiff
+open scoped Manifold ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)

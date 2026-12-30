@@ -28,10 +28,10 @@ structures.
 
 For the Flypitch project:
 
-- [J. Han, F. van Doorn, _A formal proof of the independence of the continuum
-  hypothesis_][flypitch_cpp]
-- [J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
-  the continuum hypothesis_][flypitch_itp]
+* {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
+  hypothesis_]
+* {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
+  the continuum hypothesis_]
 -/
 
 @[expose] public section
@@ -447,8 +447,6 @@ theorem LHom.map_constants_comp_sumInl {f : α → β} :
     (L.lhomWithConstantsMap f).comp LHom.sumInl = L.lhomWithConstants β := by ext <;> rfl
 
 end
-
-open FirstOrder
 
 variable (α : Type*) [(constantsOn α).Structure M]
 

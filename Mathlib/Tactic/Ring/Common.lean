@@ -13,7 +13,7 @@ public import Mathlib.Tactic.NormNum.Pow
 
 The core normalization procedure for ring-like tactics that solve equations in commutative
 (semi)rings where the exponents can also contain variables.
-Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
+Based on {url}`http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf` .
 
 More precisely, expressions of the following form are supported:
 
@@ -90,7 +90,7 @@ open Mathlib.Meta Qq NormNum Lean.Meta AtomM
 
 attribute [local instance] monadLiftOptionMetaM
 
-open Lean (MetaM Expr mkRawNatLit)
+open Lean (Expr mkRawNatLit)
 
 /--
 A typed expression of type `CommSemiring ℕ` used when we are working on

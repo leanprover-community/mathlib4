@@ -20,8 +20,8 @@ Let `R` be a ring and let `M` be an `R`-module.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -31,8 +31,6 @@ Noetherian, noetherian, Noetherian ring, Noetherian module, noetherian ring, noe
 public section
 
 open Filter
-
-open IsNoetherian Submodule
 
 section Semiring
 

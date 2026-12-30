@@ -9,10 +9,6 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Basic.SetLike.Basic
-public import Mathlib.Tactic.GrindAttrs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Subsemigroups: definition
@@ -248,8 +244,6 @@ end Subsemigroup
 namespace MulHom
 
 variable [Mul N]
-
-open Subsemigroup
 
 /-- The subsemigroup of elements `x : M` such that `f x = g x` -/
 @[to_additive /-- The additive subsemigroup of elements `x : M` such that `f x = g x` -/]

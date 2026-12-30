@@ -56,7 +56,6 @@ subgroup, subgroups
 
 assert_not_exists RelIso IsOrderedMonoid Multiset MonoidWithZero
 
-open Function
 open scoped Int
 
 variable {G : Type*} [Group G] {A : Type*} [AddGroup A]

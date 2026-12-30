@@ -25,8 +25,8 @@ equivalences of categories.
 
 ## References
 
-* [Jean Giraud, _Cohomologie non abélienne_][giraud1971]
-* [Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_][laumon-morel-bailly-2000]
+* {cite "giraud1971"}[J. Giraud, _Cohomologie non abélienne_]
+* {cite "laumon-morel-bailly-2000"}[G. Laumon, L. Moret-Bailly, _Champs algébriques_]
 -/
 
 public section
@@ -35,7 +35,7 @@ universe t t' v' v u' u
 
 namespace CategoryTheory
 
-open Bicategory
+open scoped Bicategory
 
 namespace Pseudofunctor
 

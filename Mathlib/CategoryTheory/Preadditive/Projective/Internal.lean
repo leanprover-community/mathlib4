@@ -18,7 +18,7 @@ is internally projective (see `InternallyProjective.ofRetract`).
 
 This property is important in the setting of light condensed abelian groups, when establishing
 the solid theory (see the lecture series on analytic stacks:
-https://www.youtube.com/playlist?list=PLx5f8IelFRgGmu6gmL-Kf_Rl_6Mm7juZO).
+{url}`https://www.youtube.com/playlist?list=PLx5f8IelFRgGmu6gmL-Kf_Rl_6Mm7juZO`).
 -/
 
 @[expose] public section
@@ -27,7 +27,7 @@ noncomputable section
 
 universe u
 
-open CategoryTheory MonoidalCategory MonoidalClosed Limits Functor
+open CategoryTheory MonoidalClosed Functor
 
 namespace CategoryTheory
 

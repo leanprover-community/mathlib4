@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryFan
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binary (co)products
 
@@ -34,8 +31,6 @@ braiding and associating isomorphisms, and the product comparison morphism.
 universe v v₁ u u₁ u₂
 
 namespace CategoryTheory.Limits
-
-open WalkingPair
 
 variable {C : Type u} [Category.{v} C] {X Y : C}
 

@@ -26,11 +26,11 @@ element in a lattice ordered group.
 
 ## References
 
-* [Birkhoff, Lattice-ordered Groups][birkhoff1942]
-* [Bourbaki, Algebra II][bourbaki1981]
-* [Fuchs, Partially Ordered Algebraic Systems][fuchs1963]
-* [Zaanen, Lectures on "Riesz Spaces"][zaanen1966]
-* [Banasiak, Banach Lattices in Applications][banasiak]
+* {cite "birkhoff1942"}[G. Birkhoff, _Lattice-ordered Groups_]
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
+* {cite "fuchs1963"}[L. Fuchs, _Partially Ordered Algebraic Systems_]
+* {cite "zaanen1966"}[A. C. Zaanen, _Lectures on "Riesz Spaces"_]
+* {cite "banasiak"}[J. Banasiak, _Banach Lattices in Applications_]
 
 ## Tags
 

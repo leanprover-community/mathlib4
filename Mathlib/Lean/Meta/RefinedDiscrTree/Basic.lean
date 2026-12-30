@@ -82,6 +82,7 @@ def Key.format : Key → Format
   | .fvar fvarId nargs      => f!"⟨{fvarId.name}, {nargs}⟩"
   | .lit (Literal.natVal n) => f!"{n}"
   | .lit (Literal.strVal s) => f!"{s.quote}"
+  | .lit (Literal.byteArrayVal b) => repr b
   | .sort                   => "Sort"
   | .bvar i nargs           => f!"⟨#{i}, {nargs}⟩"
   | .lam                    => "λ"

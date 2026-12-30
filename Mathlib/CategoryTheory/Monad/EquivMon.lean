@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monad.Basic
 public import Mathlib.CategoryTheory.Monoidal.End
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The equivalence between `Monad C` and `Mon (C ⥤ C)`.
 
@@ -29,7 +26,7 @@ A monad "is just" a monoid in the category of endofunctors.
 
 namespace CategoryTheory
 
-open Category MonObj
+open MonObj
 
 universe v u -- morphism levels before object levels. See note [category_theory universes].
 

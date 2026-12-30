@@ -21,9 +21,9 @@ Create separate definitions for `sInf_mem` and `HImpClosed` (also useful for `Co
 
 ## References
 
-* [J. Picada A. Pultr, _Frames and Locales_][picado2012]
-* https://ncatlab.org/nlab/show/sublocale
-* https://ncatlab.org/nlab/show/nucleus
+* {cite "picado2012"}[J. Picado, A. Pultr, _Frames and Locales: Topology without points_]
+* {url}`https://ncatlab.org/nlab/show/sublocale`
+* {url}`https://ncatlab.org/nlab/show/nucleus`
 -/
 
 @[expose] public section

@@ -87,7 +87,7 @@ end
 section
 
 /-!
-### Riemannian structure on an inner product vector space
+## Riemannian structure on an inner product vector space
 
 We endow an inner product vector space with the canonical Riemannian metric, given by the
 inner product of the vector space in each of the tangent spaces, and we show that this construction
@@ -146,8 +146,6 @@ lemma eNorm_tangentSpace_vectorSpace {x : F} {v : TangentSpace% x} :
 @[deprecated (since := "2026-11-06")]
 alias enorm_tangentSpace_vectorSpace := eNorm_tangentSpace_vectorSpace
 
-open MeasureTheory
-
 lemma lintegral_fderiv_lineMap_eq_edist {x y : E} :
     ∫⁻ t in Icc 0 1, ‖fderivWithin ℝ (ContinuousAffineMap.lineMap (R := ℝ) x y) (Icc 0 1) t 1‖ₑ
       = edist x y := by
@@ -191,7 +189,7 @@ end
 section
 
 /-!
-### Constructing a distance from a Riemannian structure
+## Constructing a distance from a Riemannian structure
 
 Let `M` be a real manifold with a Riemannian structure. We construct the associated distance and
 show that the associated topology coincides with the pre-existing topology. Therefore, one may
@@ -214,7 +212,7 @@ to `y` remains short in the extended chart, and therefore it doesn't have the ti
 the image of the neighborhood in the extended chart.
 -/
 
-open Manifold Metric
+open Metric
 open scoped NNReal
 
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace% x)]

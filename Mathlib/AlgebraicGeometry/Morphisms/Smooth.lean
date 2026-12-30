@@ -60,15 +60,22 @@ class Smooth (f : X ⟶ Y) : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U),
       (f.appLE U V e).hom.Smooth
 
+/-- The morphism property `Smooth`. -/
+abbrev smooth : MorphismProperty Scheme.{u} := @Smooth
+
+@[simp]
+lemma smooth_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    smooth f ↔ Smooth f := Iff.rfl
+
 alias Scheme.Hom.smooth_appLE := Smooth.smooth_appLE
 
 /-- The property of scheme morphisms `Smooth` is associated with the ring
 homomorphism property `Smooth`. -/
-instance : HasRingHomProperty @Smooth RingHom.Smooth where
+instance : HasRingHomProperty smooth RingHom.Smooth where
   isLocal_ringHomProperty := RingHom.Smooth.propertyIsLocal
   eq_affineLocally' := by
     ext X Y f
-    rw [smooth_iff, affineLocally_iff_forall_isAffineOpen]
+    rw [smooth_apply, smooth_iff, affineLocally_iff_forall_isAffineOpen]
 
 /--
 A morphism of schemes is smooth if and only if for each `x : X` there exists an affine open
@@ -79,11 +86,11 @@ lemma Smooth.iff_forall_exists_isStandardSmooth (f : X ⟶ Y) :
     Smooth f ↔
       ∀ (x : X), ∃ (U : Y.Opens) (_ : IsAffineOpen U) (V : X.Opens) (_ : IsAffineOpen V) (_ : x ∈ V)
         (e : V ≤ f ⁻¹ᵁ U), (f.appLE U V e).hom.IsStandardSmooth := by
-  have : HasRingHomProperty @Smooth.{u} (Locally IsStandardSmooth) := by
-    convert! (inferInstance : HasRingHomProperty (@Smooth.{u}) RingHom.Smooth)
+  have : HasRingHomProperty smooth.{u} (Locally IsStandardSmooth) := by
+    convert! (inferInstance : HasRingHomProperty (smooth.{u}) RingHom.Smooth)
     ext f
     rw [RingHom.smooth_iff_locally_isStandardSmooth]
-  rw [HasRingHomProperty.iff_exists_appLE_locally (P := @Smooth)]
+  rw [← smooth_apply, HasRingHomProperty.iff_exists_appLE_locally (P := smooth)]
   · congr!
     simp [Subtype.exists]
     grind [Scheme.affineOpens]
@@ -96,7 +103,7 @@ lemma Smooth.exists_isStandardSmooth (f : X ⟶ Y) [Smooth f] (x : X) :
   (iff_forall_exists_isStandardSmooth f).mp ‹_› x
 
 /-- Being smooth is stable under composition. -/
-instance : MorphismProperty.IsStableUnderComposition @Smooth :=
+instance : MorphismProperty.IsStableUnderComposition smooth :=
   HasRingHomProperty.stableUnderComposition Smooth.stableUnderComposition
 
 /-- The composition of smooth morphisms is smooth. -/
@@ -108,10 +115,10 @@ instance (priority := low) [Smooth f] : Flat f where
   flat_appLE {_} hU {_} hV e := (f.smooth_appLE hU hV e).flat
 
 /-- Smooth is stable under base change. -/
-instance smooth_isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange @Smooth :=
+instance smooth_isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange smooth :=
   HasRingHomProperty.isStableUnderBaseChange Smooth.isStableUnderBaseChange
 
-instance : MorphismProperty.Respects @Smooth @IsOpenImmersion :=
+instance : MorphismProperty.Respects smooth @IsOpenImmersion :=
   HasRingHomProperty.respects_isOpenImmersion
     (RingHom.Smooth.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.Smooth.holdsForLocalizationAway).1
@@ -128,6 +135,14 @@ class SmoothOfRelativeDimension : Prop where
     (V : X.Opens) (_ : IsAffineOpen V) (_ : x ∈ V) (e : V ≤ f ⁻¹ᵁ U),
     IsStandardSmoothOfRelativeDimension n (f.appLE U V e).hom
 
+/-- The morphism property `SmoothOfRelativeDimension`. -/
+abbrev smoothOfRelativeDimension (n : ℕ) :
+    MorphismProperty Scheme.{u} := @SmoothOfRelativeDimension n
+
+@[simp]
+lemma smoothOfRelativeDimension_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    smoothOfRelativeDimension n f ↔ SmoothOfRelativeDimension n f := Iff.rfl
+
 /-- If `f` is smooth of any relative dimension, it is smooth. -/
 lemma SmoothOfRelativeDimension.smooth [SmoothOfRelativeDimension n f] : Smooth f := by
   rw [Smooth.iff_forall_exists_isStandardSmooth]
@@ -137,35 +152,31 @@ lemma SmoothOfRelativeDimension.smooth [SmoothOfRelativeDimension n f] : Smooth 
 
 /-- The property of scheme morphisms `SmoothOfRelativeDimension n` is associated with the ring
 homomorphism property `Locally (IsStandardSmoothOfRelativeDimension n)`. -/
-instance : HasRingHomProperty (@SmoothOfRelativeDimension n)
+instance : HasRingHomProperty (smoothOfRelativeDimension n)
     (Locally (IsStandardSmoothOfRelativeDimension n)) := by
   apply HasRingHomProperty.locally_of_iff
   · exact (isStandardSmoothOfRelativeDimension_localizationPreserves n).away
   · exact isStandardSmoothOfRelativeDimension_stableUnderCompositionWithLocalizationAway n
   · intro X Y f
-    rw [smoothOfRelativeDimension_iff]
+    rw [smoothOfRelativeDimension_apply, smoothOfRelativeDimension_iff]
     congr!
     simp [Subtype.exists]
     grind [Scheme.affineOpens]
 
 /-- Smooth of relative dimension `n` is stable under base change. -/
 instance smoothOfRelativeDimension_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension n) :=
+    MorphismProperty.IsStableUnderBaseChange (smoothOfRelativeDimension n) :=
   HasRingHomProperty.isStableUnderBaseChange <| locally_isStableUnderBaseChange
     isStandardSmoothOfRelativeDimension_respectsIso
     (isStandardSmoothOfRelativeDimension_isStableUnderBaseChange n)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [SmoothOfRelativeDimension n g] :
     SmoothOfRelativeDimension n (pullback.fst f g) :=
-  have := smoothOfRelativeDimension_isStableUnderBaseChange n
-  MorphismProperty.pullback_fst f g inferInstance
+  (smoothOfRelativeDimension n).pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [SmoothOfRelativeDimension n f] :
     SmoothOfRelativeDimension n (pullback.snd f g) :=
-  have := smoothOfRelativeDimension_isStableUnderBaseChange n
-  MorphismProperty.pullback_snd f g inferInstance
+  (smoothOfRelativeDimension n).pullback_snd f g inferInstance
 
 /-- Open immersions are smooth of relative dimension `0`. -/
 instance (priority := 900) [IsOpenImmersion f] : SmoothOfRelativeDimension 0 f :=
@@ -177,19 +188,16 @@ instance (priority := 900) [IsOpenImmersion f] : SmoothOfRelativeDimension 0 f :
 instance (priority := 900) [IsOpenImmersion f] : Smooth f :=
   SmoothOfRelativeDimension.smooth 0 f
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [Smooth g] :
     Smooth (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g inferInstance
+  smooth.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [Smooth f] :
     Smooth (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  smooth.pullback_snd f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [Smooth f] : Smooth (f ∣_ V) :=
-  IsZariskiLocalAtTarget.restrict ‹_› V
+  IsZariskiLocalAtTarget.restrict (P := smooth) ‹_› V
 
 instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [Smooth f] :
     Smooth (f.resLE V U e) := by
@@ -227,14 +235,15 @@ instance {Z : Scheme.{u}} (g : Y ⟶ Z) [SmoothOfRelativeDimension 0 f]
   inferInstanceAs <| SmoothOfRelativeDimension (0 + 0) (f ≫ g)
 
 /-- Smooth of relative dimension `0` is multiplicative. -/
-instance : MorphismProperty.IsMultiplicative (@SmoothOfRelativeDimension 0) where
+instance : MorphismProperty.IsMultiplicative (smoothOfRelativeDimension 0) where
   id_mem _ := inferInstance
   comp_mem _ _ _ _ := inferInstance
 
 /-- Smooth morphisms are locally of finite presentation. -/
 instance (priority := 100) [hf : Smooth f] : LocallyOfFinitePresentation f := by
-  rw [HasRingHomProperty.eq_affineLocally @LocallyOfFinitePresentation]
-  rw [HasRingHomProperty.eq_affineLocally @Smooth] at hf
+  rw [← locallyOfFinitePresentation_apply,
+    HasRingHomProperty.eq_affineLocally locallyOfFinitePresentation]
+  rw [← smooth_apply, HasRingHomProperty.eq_affineLocally smooth] at hf
   exact affineLocally_le (fun hf ↦ hf.finitePresentation) f hf
 
 lemma formallySmooth_stalkMap_iff {f : X ⟶ Y} {x : X} (U : Y.Opens)
@@ -262,9 +271,9 @@ lemma exists_smooth_of_formallySmooth_stalk
     (x : X) (H : (f.stalkMap x).hom.FormallySmooth) :
     ∃ (U : Y.Opens) (_ : IsAffineOpen U) (V : X.Opens) (_ : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U),
       x ∈ V ∧ (f.appLE U V hVU).hom.Smooth := by
-  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+  obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
+  obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxU (U.is_open'.preimage f.continuous)
   have := f.finitePresentation_appLE hU hV hVU
   algebraize [(f.appLE U V hVU).hom]
@@ -306,26 +315,25 @@ lemma Scheme.Hom.smoothLocus_eq_top (f : X ⟶ Y) [Smooth f] :
     f.smoothLocus = ⊤ := by
   rw [← top_le_iff]
   rintro x -
-  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+  obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
+  obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxU (U.is_open'.preimage f.continuous)
   have := f.smooth_appLE hU hV hVU
   algebraize [(f.appLE U V hVU).hom]
   rw [Scheme.Hom.mem_smoothLocus, formallySmooth_stalkMap_iff U hU V hV hVU hxV]
   exact inferInstanceAs (Algebra.IsSmoothAt _ _)
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma Scheme.Hom.smoothLocus_eq_top_iff {f : X ⟶ Y} [LocallyOfFinitePresentation f] :
     f.smoothLocus = ⊤ ↔ Smooth f := by
   refine ⟨fun H ↦ ?_, fun _ ↦ f.smoothLocus_eq_top⟩
-  refine IsZariskiLocalAtSource.iff_exists_resLE.mpr fun x ↦ ?_
+  refine (IsZariskiLocalAtSource.iff_exists_resLE (P := smooth)).mpr fun x ↦ ?_
   obtain ⟨U, hU, V, hV, hVU, hxV, H⟩ :=
     exists_smooth_of_formallySmooth_stalk f _ (H.ge (Set.mem_univ x))
   refine ⟨U, V, hxV, hVU, ?_⟩
   have : IsAffine _ := hU
   have : IsAffine _ := hV
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Smooth)]
+  rw [HasRingHomProperty.iff_of_isAffine (P := smooth)]
   exact (RingHom.Smooth.propertyIsLocal.respectsIso.arrow_mk_iso_iff
     (arrowResLEAppIso f U V hVU)).mpr H
 
@@ -363,7 +371,7 @@ lemma Scheme.Hom.dense_smoothLocus_of_perfectField
   wlog H : CompactSpace X generalizing X
   · rw [dense_iff_closure_eq, Set.eq_univ_iff_forall]
     intro x
-    obtain ⟨_, ⟨U : X.Opens, hU, rfl⟩, hxU, -⟩ :=
+    obtain ⟨-, ⟨U : X.Opens, hU, rfl⟩, hxU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     have := this (U.ι ≫ f) (isCompact_iff_compactSpace.mp hU.isCompact) ⟨x, hxU⟩
     rwa [← preimage_smoothLocus_eq, Scheme.Hom.coe_preimage,

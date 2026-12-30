@@ -58,7 +58,7 @@ open Metric Set Asymptotics ContinuousLinearMap Filter
 
 open scoped Topology NNReal
 
-/-! ### One-dimensional fencing inequalities -/
+/-! ## One-dimensional fencing inequalities -/
 
 /-- General fencing theorem for continuous functions with an estimate on the derivative.
 Let `f` and `B` be continuous functions on `[a, b]` such that
@@ -213,7 +213,7 @@ theorem image_le_of_deriv_right_le_deriv_boundary {f f' : ℝ → ℝ} {a b : �
   image_le_of_liminf_slope_right_le_deriv_boundary hf ha hB hB' fun x hx _ hr =>
     (hf' x hx).liminf_right_slope_le (lt_of_le_of_lt (bound x hx) hr)
 
-/-! ### Vector-valued functions `f : ℝ → E` -/
+/-! ## Vector-valued functions `f : ℝ → E` -/
 
 section
 
@@ -412,7 +412,7 @@ theorem eq_of_derivWithin_eq (fdiff : DifferentiableOn ℝ f (Icc a b))
 end
 
 /-!
-### Vector-valued functions `f : E → G`
+## Vector-valued functions `f : E → G`
 
 Theorems in this section work both for real and complex differentiable functions. We use assumptions
 `[NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E] [NormedSpace 𝕜 G]` to
@@ -587,7 +587,7 @@ then it is a constant on this set. -/
 theorem is_const_of_fderivWithin_eq_zero (hs : Convex ℝ s) (hf : DifferentiableOn 𝕜 f s)
     (hf' : ∀ x ∈ s, fderivWithin 𝕜 f s x = 0) (hx : x ∈ s) (hy : y ∈ s) : f x = f y := by
   have bound : ∀ x ∈ s, ‖fderivWithin 𝕜 f s x‖ ≤ 0 := fun x hx => by
-    simp only [hf' x hx, norm_zero, le_rfl]
+    simp [hf' x hx]
   simpa only [(dist_eq_norm _ _).symm, zero_mul, dist_le_zero, eq_comm] using
     hs.norm_image_sub_le_of_norm_fderivWithin_le hf bound hx hy
 
@@ -830,7 +830,7 @@ end
 section RCLike
 
 /-!
-### Vector-valued functions `f : E → F`. Strict differentiability.
+## Vector-valued functions `f : E → F`. Strict differentiability.
 
 A `C^1` function is strictly differentiable, when the field is `ℝ` or `ℂ`. This follows from the
 mean value inequality on balls, which is a particular case of the above results after restricting

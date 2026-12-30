@@ -44,8 +44,6 @@ The strongest typeclass provided on each interval is:
 
 assert_not_exists RelIso
 
-open Set
-
 variable {R : Type*}
 
 /-! ### Instances for `↥(Set.Icc 0 1)` -/

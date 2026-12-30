@@ -25,11 +25,7 @@ TODO: Prove that `X` is `n`-coskeletal whenever a certain canonical cone is a li
 
 @[expose] public section
 
-open Opposite
-
-open CategoryTheory
-
-open CategoryTheory.Limits CategoryTheory.Functor SimplexCategory
+open CategoryTheory.Functor SimplexCategory
 
 universe v u v' u'
 

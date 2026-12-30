@@ -36,7 +36,7 @@ In this constraint, we have the following instances for example :
 This is also the reason why `R` is included in the alias, or else there will be two different
 instances of `Module R[X] (PolynomialModule R[X])`.
 
-See https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.2315065.20polynomial.20modules
+See {url}`https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.2315065.20polynomial.20modules`
 for the full discussion.
 -/
 @[nolint unusedArguments]
@@ -159,7 +159,7 @@ variable (R) in
 def lsingle (i : ℕ) : M →ₗ[R] PolynomialModule R M :=
   (coeffLinearEquiv R R).symm.comp <| Finsupp.lsingle i
 
-theorem lsingle_apply (i : ℕ) (m : M) (n : ℕ) : (lsingle R i m).coeff n = ite (i = n) m 0 :=
+theorem lsingle_apply (i : ℕ) (m : M) (n : ℕ) : (lsingle R i m).coeff n = ite (n = i) m 0 :=
   Finsupp.single_apply
 
 theorem single_smul (i : ℕ) (r : R) (m : M) : single R i (r • m) = r • single R i m :=

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Enriched.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Closed.Enrichment
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functor categories are monoidal closed
 
@@ -25,7 +22,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory
+open Limits MonoidalCategory
 
 namespace MonoidalClosed
 
