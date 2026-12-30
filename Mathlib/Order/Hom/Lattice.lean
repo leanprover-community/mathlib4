@@ -272,8 +272,8 @@ end Sup
 
 /-- Precomposition with an order isomorphism as an equivalence between types of `⊔`-preserving
 maps. -/
-@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Precomposition with an
-order isomorphism as an equivalence between types of `⊓`-preserving maps. -/]
+@[to_dual (attr := simps! apply symm_apply) /-- Precomposition with an order isomorphism as an
+equivalence between types of `⊓`-preserving maps. -/]
 def _root_.OrderIso.supHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α₁] [SemilatticeSup α₂]
     [Max β] (e : α₁ ≃o α₂) : SupHom α₁ β ≃ SupHom α₂ β where
   toFun := (·.comp <| SupHom.ofClass e.symm)
@@ -283,8 +283,8 @@ def _root_.OrderIso.supHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α�
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of `⊔`-preserving
 maps. -/
-@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Postcomposition with
-an order isomorphism as an equivalence between types of `⊓`-preserving maps. -/]
+@[to_dual (attr := simps! apply symm_apply) /-- Postcomposition with an order isomorphism as an
+equivalence between types of `⊓`-preserving maps. -/]
 def _root_.OrderIso.supHomCongrRight {α β₁ β₂ : Type*} [Max α] [SemilatticeSup β₁]
     [SemilatticeSup β₂] (e : β₁ ≃o β₂) : SupHom α β₁ ≃ SupHom α β₂ where
   toFun := (SupHom.ofClass e).comp
@@ -545,7 +545,7 @@ theorem cancel_left {g : LatticeHom β γ} {f₁ f₂ : LatticeHom α β} (hg : 
 
 /-- Precomposition with an order isomorphism as an equivalence between types of `⊔`- and
 `⊓`-preserving maps. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.latticeHomCongrLeft {α₁ α₂ β : Type*} [Lattice α₁] [Lattice α₂]
     [Lattice β] (e : α₁ ≃o α₂) : LatticeHom α₁ β ≃ LatticeHom α₂ β where
   toFun := (·.comp <| LatticeHom.ofClass e.symm)
@@ -555,7 +555,7 @@ def _root_.OrderIso.latticeHomCongrLeft {α₁ α₂ β : Type*} [Lattice α₁]
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of `⊔`- and
 `⊓`-preserving maps. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.latticeHomCongrRight {α β₁ β₂ : Type*} [Lattice α] [Lattice β₁]
     [Lattice β₂] (e : β₁ ≃o β₂) : LatticeHom α β₁ ≃ LatticeHom α β₂ where
   toFun := (LatticeHom.ofClass e).comp

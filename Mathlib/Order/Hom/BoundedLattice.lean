@@ -291,8 +291,8 @@ theorem cancel_left {g : SupBotHom β γ} {f₁ f₂ : SupBotHom α β} (hg : In
 
 /-- Precomposition with an order isomorphism as an equivalence between types of `⊔`- and
 `⊥`-preserving maps. -/
-@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Precomposition with an
-order isomorphism as an equivalence between types of `⊓`- and `⊤`-preserving maps. -/]
+@[to_dual (attr := simps! apply symm_apply) /-- Precomposition with an order isomorphism as an
+equivalence between types of `⊓`- and `⊤`-preserving maps. -/]
 def _root_.OrderIso.supBotHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α₁] [SemilatticeSup α₂]
     [OrderBot α₁] [OrderBot α₂] [Max β] [Bot β] (e : α₁ ≃o α₂) :
     SupBotHom α₁ β ≃ SupBotHom α₂ β where
@@ -303,8 +303,8 @@ def _root_.OrderIso.supBotHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup 
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of `⊔`- and
 `⊥`-preserving maps. -/
-@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Postcomposition with
-an order isomorphism as an equivalence between types of `⊓`- and `⊤`-preserving maps. -/]
+@[to_dual (attr := simps! apply symm_apply) /-- Postcomposition with an order isomorphism as an
+equivalence between types of `⊓`- and `⊤`-preserving maps. -/]
 def _root_.OrderIso.supBotHomCongrRight {α β₁ β₂ : Type*} [Max α] [Bot α] [SemilatticeSup β₁]
     [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂) :
     SupBotHom α β₁ ≃ SupBotHom α β₂ where
@@ -555,7 +555,7 @@ theorem cancel_left {g : BoundedLatticeHom β γ} {f₁ f₂ : BoundedLatticeHom
 
 /-- Precomposition with an order isomorphism as an equivalence between types of bounded lattice
 homomorphisms. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.boundedLatticeHomCongrLeft (e : α ≃o β) :
     BoundedLatticeHom α γ ≃ BoundedLatticeHom β γ where
   toFun := (·.comp <| .ofClass e.symm)
@@ -565,7 +565,7 @@ def _root_.OrderIso.boundedLatticeHomCongrLeft (e : α ≃o β) :
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of bounded lattice
 homomorphisms. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.boundedLatticeHomCongrRight (e : β ≃o γ) :
     BoundedLatticeHom α β ≃ BoundedLatticeHom α γ where
   toFun := (BoundedLatticeHom.ofClass e).comp

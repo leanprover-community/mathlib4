@@ -345,8 +345,8 @@ variable {_ : CompleteLattice α}
 
 /-- Precomposition with an order isomorphism as an equivalence between types of `sSup`-preserving
 maps. -/
-@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Precomposition with an
-order isomorphism as an equivalence between types of `sInf`-preserving maps. -/]
+@[to_dual (attr := simps! apply symm_apply) /-- Precomposition with an order isomorphism as an
+equivalence between types of `sInf`-preserving maps. -/]
 def _root_.OrderIso.sSupHomCongrLeft {α₁ α₂ β : Type*} [CompleteLattice α₁] [CompleteLattice α₂]
     [SupSet β] (e : α₁ ≃o α₂) : sSupHom α₁ β ≃ sSupHom α₂ β where
   toFun := (·.comp <| sSupHom.ofClass e.symm)
@@ -356,8 +356,8 @@ def _root_.OrderIso.sSupHomCongrLeft {α₁ α₂ β : Type*} [CompleteLattice �
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of `sSup`-preserving
 maps. -/
-@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Postcomposition with
-an order isomorphism as an equivalence between types of `sInf`-preserving maps. -/]
+@[to_dual (attr := simps! apply symm_apply) /-- Postcomposition with an order isomorphism as an
+equivalence between types of `sInf`-preserving maps. -/]
 def _root_.OrderIso.sSupHomCongrRight {α β₁ β₂ : Type*} [SupSet α] [CompleteLattice β₁]
     [CompleteLattice β₂] (e : β₁ ≃o β₂) : sSupHom α β₁ ≃ sSupHom α β₂ where
   toFun := (sSupHom.ofClass e).comp
@@ -505,7 +505,7 @@ theorem cancel_left {g : FrameHom β γ} {f₁ f₂ : FrameHom α β} (hg : Inje
 
 /-- Precomposition with an order isomorphism as an equivalence between types of frame
 homomorphisms. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.frameHomCongrLeft (e : α ≃o β) : FrameHom α γ ≃ FrameHom β γ where
   toFun := (·.comp <| FrameHom.ofClass e.symm)
   invFun := (·.comp <| FrameHom.ofClass e)
@@ -514,7 +514,7 @@ def _root_.OrderIso.frameHomCongrLeft (e : α ≃o β) : FrameHom α γ ≃ Fram
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of frame
 homomorphisms. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.frameHomCongrRight (e : β ≃o γ) : FrameHom α β ≃ FrameHom α γ where
   toFun := (FrameHom.ofClass e).comp
   invFun := (FrameHom.ofClass e.symm).comp
@@ -681,7 +681,7 @@ theorem cancel_left {g : CompleteLatticeHom β γ} {f₁ f₂ : CompleteLatticeH
 
 /-- Precomposition with an order isomorphism as an equivalence between types of complete lattice
 homomorphisms. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.completeLatticeHomCongrLeft (e : α ≃o β) :
     CompleteLatticeHom α γ ≃ CompleteLatticeHom β γ where
   toFun := (·.comp <| CompleteLatticeHom.ofClass e.symm)
@@ -691,7 +691,7 @@ def _root_.OrderIso.completeLatticeHomCongrLeft (e : α ≃o β) :
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of complete lattice
 homomorphisms. -/
-@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+@[simps! apply symm_apply]
 def _root_.OrderIso.completeLatticeHomCongrRight (e : β ≃o γ) :
     CompleteLatticeHom α β ≃ CompleteLatticeHom α γ where
   toFun := (CompleteLatticeHom.ofClass e).comp
