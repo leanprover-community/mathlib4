@@ -138,6 +138,13 @@ def coeff (n : σ →₀ ℕ) : MvPowerSeries σ R →ₗ[R] R :=
 theorem coeff_apply (f : MvPowerSeries σ R) (d : σ →₀ ℕ) : coeff d f = f d :=
   rfl
 
+/-- Constructor for multivariate formal power series. -/
+def mk (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
+
+@[simp]
+theorem coeff_mk (f : (σ →₀ ℕ) → R) (n : σ →₀ ℕ) : coeff n (mk f) = f n :=
+  rfl
+
 /-- Two multivariate formal power series are equal if all their coefficients are equal. -/
 @[ext]
 theorem ext {φ ψ : MvPowerSeries σ R} (h : ∀ n : σ →₀ ℕ, coeff n φ = coeff n ψ) : φ = ψ :=
@@ -669,7 +676,7 @@ variable [Ring R] (p : MvPowerSeries σ R) (T : Subring R) (hp : ∀ n, p.coeff 
 /-- Given a multivariate formal power series `p` and a subring `T` that contains the
 coefficients of `p`, return the corresponding multivariate formal power series
 whose coefficients are in `T`. -/
-def toSubring : MvPowerSeries σ T := fun n => ⟨p.coeff n, hp n⟩
+def toSubring : MvPowerSeries σ T := mk fun n ↦ ⟨p.coeff n, hp n⟩
 
 @[simp]
 theorem coeff_toSubring {n : σ →₀ ℕ} : (p.toSubring T hp).coeff n = p.coeff n := rfl
@@ -692,13 +699,6 @@ theorem map_eq_zero {S : Type*} [DivisionSemiring R] [Semiring S] [Nontrivial S]
 section Semiring
 
 variable [Semiring R]
-
-/-- Constructor for multivariate formal power series. -/
-def mk (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
-
-@[simp]
-theorem coeff_mk (f : (σ →₀ ℕ) → R) (n : σ →₀ ℕ) : coeff n (mk f) = f n :=
-  rfl
 
 theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
     (X s : MvPowerSeries σ R) ^ n ∣ φ ↔ ∀ m : σ →₀ ℕ, m s < n → coeff m φ = 0 := by
@@ -881,8 +881,7 @@ variable {σ : Type*} {R : Type*} [CommSemiring R] (φ ψ : MvPolynomial σ R)
 
 /-- The natural inclusion from multivariate polynomials into multivariate formal power series. -/
 @[coe]
-def toMvPowerSeries : MvPolynomial σ R → MvPowerSeries σ R :=
-  fun φ n => φ.coeff n
+def toMvPowerSeries : MvPolynomial σ R → MvPowerSeries σ R := fun φ ↦ MvPowerSeries.mk (φ.coeff ·)
 
 /-- The natural inclusion from multivariate polynomials into multivariate formal power series. -/
 instance coeToMvPowerSeries : Coe (MvPolynomial σ R) (MvPowerSeries σ R) :=
