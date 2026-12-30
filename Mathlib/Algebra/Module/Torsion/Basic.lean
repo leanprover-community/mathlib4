@@ -387,8 +387,9 @@ theorem torsionBy_isTorsion_nonZeroDivisor (ha : a ∈ nonZeroDivisors R) :
     IsTorsion R (torsionBy R M a) :=
   (⟨⟨a, ha⟩, smul_torsionBy _ ·⟩)
 
-theorem torsionBySet_ideal_isTorsion_of_noZeroDivisors [NoZeroDivisors R] [Nontrivial R]
+theorem torsionBySet_ideal_isTorsion_of_noZeroDivisors [NoZeroDivisors R]
     {I : Ideal R} (hbot : I ≠ ⊥) : IsTorsion R (torsionBySet R M I) := by
+  have : Nontrivial R := (Submodule.nontrivial_iff R).mp ⟨I, ⊥, hbot⟩
   aesop (add norm Submodule.eq_bot_iff)
 
 @[simp]

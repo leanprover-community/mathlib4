@@ -122,12 +122,13 @@ noncomputable def quotientEquivDirectSum (h : Module.finrank R N = Module.finran
   exact ((N.quotientEquivPiSpan b _).restrictScalars F).trans
     (DirectSum.linearEquivFunOnFintype _ _ _).symm
 
-theorem finrank_quotient_eq_sum {ι} [Fintype ι] (b : Basis ι R M) [Nontrivial F]
+theorem finrank_quotient_eq_sum {ι} [Fintype ι] (b : Basis ι R M)
     (h : Module.finrank R N = Module.finrank R M)
     [∀ i, Module.Free F (R ⧸ Ideal.span ({smithNormalFormCoeffs b h i} : Set R))]
     [∀ i, Module.Finite F (R ⧸ Ideal.span ({smithNormalFormCoeffs b h i} : Set R))] :
     Module.finrank F (M ⧸ N) =
       ∑ i, Module.finrank F (R ⧸ Ideal.span ({smithNormalFormCoeffs b h i} : Set R)) := by
+  have : Nontrivial F := (algebraMap F R).domain_nontrivial
   rw [LinearEquiv.finrank_eq <| quotientEquivDirectSum F b h, Module.finrank_directSum]
 
 end Submodule

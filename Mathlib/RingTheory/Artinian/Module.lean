@@ -115,9 +115,12 @@ lemma isArtinian_of_finite [Finite M] : IsArtinian R M :=
 
 open Submodule
 
-theorem IsArtinian.finite_of_linearIndependent [Nontrivial R] [h : IsArtinian R M] {s : Set M}
-    (hs : LinearIndependent R ((↑) : s → M)) : s.Finite :=
-  WellFoundedLT.finite_of_iSupIndep hs.iSupIndep_span_singleton fun i _ ↦ hs.ne_zero i (by simp_all)
+theorem IsArtinian.finite_of_linearIndependent [h : IsArtinian R M] {s : Set M}
+    (hs : LinearIndependent R ((↑) : s → M)) : s.Finite := by
+  nontriviality M
+  have := Module.nontrivial R M
+  exact WellFoundedLT.finite_of_iSupIndep hs.iSupIndep_span_singleton
+    fun i _ ↦ hs.ne_zero i (by simp_all)
 
 /-- A module is Artinian iff every nonempty set of submodules has a minimal submodule among them. -/
 theorem set_has_minimal_iff_artinian :

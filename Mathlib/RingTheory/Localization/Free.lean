@@ -77,12 +77,17 @@ such that `Mₛ` is free over `Rₛ` for some `S : Submonoid R`,
 then `Mᵣ` is already free over `Rᵣ` for some `r ∈ S`.
 -/
 lemma Module.FinitePresentation.exists_free_localizedModule_powers
-    (Rₛ) [CommRing Rₛ] [Algebra R Rₛ] [Module Rₛ M'] [IsScalarTower R Rₛ M'] [Nontrivial Rₛ]
+    (Rₛ) [CommRing Rₛ] [Algebra R Rₛ] [Module Rₛ M'] [IsScalarTower R Rₛ M']
     [IsLocalization S Rₛ] [Module.FinitePresentation R M] [Module.Free Rₛ M'] :
     ∃ r, r ∈ S ∧
       Module.Free (Localization (.powers r)) (LocalizedModule.Away r M) ∧
       Module.finrank (Localization (.powers r)) (LocalizedModule.Away r M) =
         Module.finrank Rₛ M' := by
+  cases subsingleton_or_nontrivial Rₛ
+  · have h0 : (0 : R) ∈ S := IsLocalization.subsingleton_iff.mp ‹Subsingleton Rₛ›
+    have : Subsingleton (Localization (.powers (0 : R))) :=
+      IsLocalization.subsingleton_iff.mpr (Submonoid.mem_powers (0 : R))
+    exact ⟨0, h0, .of_subsingleton' _ _, by simp⟩
   let I := Module.Free.ChooseBasisIndex Rₛ M'
   let b : Basis I Rₛ M' := Module.Free.chooseBasis Rₛ M'
   have : Module.Finite Rₛ M' := Module.Finite.of_isLocalizedModule S (Rₚ := Rₛ) f

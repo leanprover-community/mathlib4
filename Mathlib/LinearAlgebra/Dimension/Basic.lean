@@ -81,6 +81,10 @@ end
 namespace LinearIndependent
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
+theorem cardinal_le_rank' {s : Set M}
+    (hs : LinearIndependent R (fun x => x : s → M)) : #s ≤ Module.rank R M :=
+  le_ciSup (f := fun ι : {s : Set M // LinearIndepOn R id s} ↦ #ι.val) bddAbove_of_small ⟨s, hs⟩
+
 variable [Nontrivial R]
 
 theorem cardinal_lift_le_rank {ι : Type w} {v : ι → M}
@@ -97,10 +101,6 @@ lemma aleph0_le_rank {ι : Type w} [Infinite ι] {v : ι → M}
 theorem cardinal_le_rank {ι : Type v} {v : ι → M}
     (hv : LinearIndependent R v) : #ι ≤ Module.rank R M := by
   simpa using hv.cardinal_lift_le_rank
-
-theorem cardinal_le_rank' {s : Set M}
-    (hs : LinearIndependent R (fun x => x : s → M)) : #s ≤ Module.rank R M :=
-  hs.cardinal_le_rank
 
 theorem _root_.LinearIndepOn.encard_le_toENat_rank {ι : Type*} {v : ι → M} {s : Set ι}
     (hs : LinearIndepOn R v s) : s.encard ≤ (Module.rank R M).toENat := by
@@ -125,9 +125,6 @@ theorem exists_set_linearIndependent_of_lt_rank {c : Cardinal.{v}} (h : c < Modu
     ∃ s : Set M, #s = c ∧ LinearIndepOn R id s := by
   simpa using exists_set_linearIndependent_of_lt_lift_rank (Cardinal.lift_lt.mpr h)
 
-variable [Nontrivial R]
-
--- TODO: the forward directions of the next few theorems don't need [Nontrivial R]
 /-- Note: if the rank of a module is infinite, it may not contain a linear independent subset
 with cardinality equal to the rank, see
 {url}`https://mathoverflow.net/questions/263020/maximum-cardinal-of-a-set-of-linearly-independent-vectors-in-a-module`. -/
@@ -144,6 +141,9 @@ theorem le_rank_iff_exists_finset {n : ℕ} :
     exact ⟨t.map (.subtype _), by simpa using ht.symm, s.property.mono <| by simp⟩
   mpr := fun ⟨s, card_s, ind_s⟩ ↦ ind_s.cardinal_le_rank'.trans_eq' <| by simpa using card_s
 
+variable [Nontrivial R]
+
+-- TODO: the forward directions of the next few theorems don't need [Nontrivial R]
 theorem le_rank_iff {n : ℕ} : n ≤ Module.rank R M ↔ ∃ v : Fin n → M, LinearIndependent R v := by
   refine le_rank_iff_exists_finset.trans ⟨fun ⟨s, s_card, s_ind⟩ ↦ ?_, fun ⟨v, v_ind⟩ ↦ ?_⟩
   · exact ⟨_, s_ind.comp _ (s.equivFinOfCardEq s_card).symm.injective⟩
@@ -509,18 +509,23 @@ lemma Module.rank_bot_le_rank_of_isScalarTower (T : Type u') [Module R R'] [NonA
 
 /-- If every `R`-linearly independent subset of `N` is `R'`-linearly independent, then the
 `R`-rank of `N` is at most the `R'`-rank of its `R'`-span. -/
-theorem Submodule.rank_le_rank_span_of_linearIndepOn [Nontrivial R] [Nontrivial R'] [Module R' M]
+theorem Submodule.rank_le_rank_span_of_linearIndepOn [Module R' M]
     (N : Submodule R M) (H : ∀ s ⊆ (N : Set M), LinearIndepOn R id s → LinearIndepOn R' id s) :
     Module.rank R N ≤ Module.rank R' (span R' (N : Set M)) := by
+  cases subsingleton_or_nontrivial R'
+  · have := Module.subsingleton R' M
+    grw [rank_le_card, rank_subsingleton, Cardinal.le_one_iff_subsingleton]
+    infer_instance
   rw [Module.rank_def]
-  apply ciSup_le'
-  intro ⟨s, hs⟩
-  dsimp only
-  apply LinearIndependent.cardinal_le_rank (v := fun x ↦ ⟨x.val, subset_span x.val.property⟩)
-  apply LinearIndependent.of_comp (span R' (N : Set M)).subtype
-  have hli := hs.linearIndependent.map_injOn N.subtype N.injective_subtype.injOn
-  exact (linearIndepOn_id_range_iff hli.injective).mp
-    (H _ (Set.range_subset_iff.mpr fun x ↦ x.val.property) hli.linearIndepOn_id)
+  refine ciSup_le' fun ⟨s, hs⟩ ↦ ?_
+  have hsN : N.subtype '' s ⊆ N := by
+    rintro _ ⟨x, -, rfl⟩
+    exact x.property
+  have hli : LinearIndepOn R N.subtype s :=
+    hs.linearIndependent.map_injOn N.subtype N.injective_subtype.injOn
+  rw [← mk_image_eq N.injective_subtype]
+  exact ((H _ hsN hli.id_image).linearIndependent.codRestrict (span R' (N : Set M))
+    fun x ↦ subset_span (hsN x.property)).cardinal_le_rank
 
 end
 

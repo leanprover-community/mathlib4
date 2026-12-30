@@ -125,10 +125,12 @@ lemma Ring.neg_one_ne_one_of_char_ne_two {R : Type*} [NonAssocRing R] [Nontrivia
   Ring.two_ne_zero hR (one_add_one_eq_two (R := R) ▸ neg_eq_iff_add_eq_zero.mp h)
 
 /-- Characteristic `≠ 2` in a domain implies that `-a = a` iff `a = 0`. -/
-lemma Ring.eq_self_iff_eq_zero_of_char_ne_two {R : Type*} [NonAssocRing R] [Nontrivial R]
+lemma Ring.eq_self_iff_eq_zero_of_char_ne_two {R : Type*} [NonAssocRing R]
     [NoZeroDivisors R] (hR : ringChar R ≠ 2) {a : R} : -a = a ↔ a = 0 where
-  mp h := (mul_eq_zero.mp <| (two_mul a).trans <| neg_eq_iff_add_eq_zero.mp h).resolve_left
-    (Ring.two_ne_zero hR)
+  mp h := by
+    nontriviality R
+    rw [neg_eq_iff_add_eq_zero, ← two_mul, mul_eq_zero] at h
+    exact h.resolve_left (Ring.two_ne_zero hR)
   mpr h := by simp [h]
 
 end
@@ -177,9 +179,10 @@ end
 
 namespace CharZero
 
-lemma charZero_iff_forall_prime_ne_zero [NonAssocRing R] [NoZeroDivisors R] [Nontrivial R] :
+lemma charZero_iff_forall_prime_ne_zero [NonAssocRing R] [NoZeroDivisors R] :
     CharZero R ↔ ∀ p : ℕ, p.Prime → (p : R) ≠ 0 := by
   refine ⟨fun h p hp => by simp [hp.ne_zero], fun h => ?_⟩
+  have : Nontrivial R := nontrivial_of_ne _ _ (h 2 Nat.prime_two)
   let p := ringChar R
   cases CharP.char_is_prime_or_zero R p with
   | inl hp => simpa using h p hp

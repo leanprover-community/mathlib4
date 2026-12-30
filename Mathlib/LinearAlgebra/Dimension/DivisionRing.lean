@@ -103,13 +103,15 @@ end
 
 namespace Submodule
 
-variable {R : Type*} [CommRing R] [Nontrivial R]
+variable {R : Type*} [CommRing R]
 variable [SMulWithZero R K] [FaithfulSMul R K] [IsScalarTower R K K]
 variable [Module R V] [IsScalarTower R K V]
 variable (M : Submodule R V)
 
 /-- The `K`-rank of the `K`-span of an `R`-submodule `M` of `V` is at most the `R`-rank of `M`. -/
 theorem rank_span_le_rank : Module.rank K (span K (M : Set V)) ≤ Module.rank R M := by
+  nontriviality V
+  have := Module.nontrivial R V
   obtain ⟨b, hbM, hbspan, hbli⟩ := exists_linearIndependent K (M : Set V)
   rw [← hbspan, rank_span_set hbli]
   exact LinearIndependent.cardinal_le_rank (v := Set.inclusion hbM)
@@ -124,6 +126,8 @@ theorem rank_span_le_rank_span (s : Set V) :
 /-- The `K`-rank of the `K`-span of a finitely generated `R`-submodule `M` of `V` is at most
 the `R`-rank of `M`. This is the `Module.finrank` version of `Submodule.rank_span_le_rank`. -/
 theorem finrank_span_le_finrank (h : M.FG) : finrank K (span K (M : Set V)) ≤ finrank R M := by
+  nontriviality V
+  have := Module.nontrivial R V
   apply finrank_le_of_rank_le
   have : Module.Finite R M := Module.Finite.of_fg h
   rw [finrank_eq_rank]
@@ -160,6 +164,9 @@ theorem linearIndepOn_of_finrank_le_finrank_span (hfg : M.FG)
     (h : finrank R M ≤ finrank K (span K (M : Set V)))
     {s : Set V} (hsM : s ⊆ M) (hs : LinearIndepOn R id s) :
     LinearIndepOn K id s := by
+  cases subsingleton_or_nontrivial R
+  · have := Module.subsingleton R V
+    simp [nontriviality] at h
   obtain ⟨b, hbs, hb, hbK⟩ := exists_linearIndependent K s
   obtain ⟨c, hcM, hbc, hMc, hcK⟩ := exists_linearIndepOn_id_extension hbK (hbs.trans hsM)
   suffices c = s ∪ (c \ b) from hcK.mono (by grind)
