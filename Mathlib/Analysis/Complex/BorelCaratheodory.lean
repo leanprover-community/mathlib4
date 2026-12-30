@@ -56,9 +56,9 @@ lemma iteratedDeriv_div_factorial_eq_circleAverage_re
   have cont : ContinuousOn f (sphere c R) := hf.continuousOn_ball.mono sphere_subset_closedBall
   have ne_zero : ∀ x ∈ sphere c R, (x - c) ^ n ≠ 0 := fun x hx ↦ pow_ne_zero _ fun h ↦ (by simp_all)
   rw [circleAverage_fun_sub, circleAverage_fun_add,
-    hf.circleAverage_one_div_sub_center_pow_smul n hR,
-    hf.circleAverage_one_div_sub_center_pow_smul_conj hR hn,
-    diffContOnCl_const.circleAverage_one_div_sub_center_pow_smul n hR]
+    circleAverage_one_div_sub_center_pow_smul n hf hR,
+    circleAverage_one_div_sub_center_pow_smul_conj hR hf hn,
+    circleAverage_one_div_sub_center_pow_smul n diffContOnCl_const hR]
   · simp [iteratedDeriv_const, hn]
     field
   all_goals exact ContinuousOn.circleIntegrable hR.le (by fun_prop)
