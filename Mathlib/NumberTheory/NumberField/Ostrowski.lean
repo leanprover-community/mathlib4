@@ -138,7 +138,7 @@ lemma apply_eq_one_of_adicAbv_eq_one {b : ℝ≥0} (hb : 1 < b) {x : K}
   rw [adicAbv_coe_eq_one_iff, notMem_heightOneSpectrumOfAbsoluteValue] at hy hz
   simp [hy, hz]
 
-/-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
+/-- *Ostrowski's Theorem, non-archimedean case* A nontrivial non-archimedean absolute value on a
 number field is equal to a `v`-adic absolute value attached to a unique
 `v : HeightOneSpectrum (𝓞 K)` and for some base `b`. -/
 theorem exists_heightOneSpectrum_eq_adicAbv :
@@ -158,7 +158,7 @@ theorem exists_heightOneSpectrum_eq_adicAbv :
   ext x
   exact (adicAbv_coe_lt_one_iff Q hc x).symm
 
-/-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
+/-- *Ostrowski's Theorem, non-archimedean case* A nontrivial non-archimedean absolute value on a
 number field is equivalent to a `v`-adic absolute value attached to a unique
 `v : HeightOneSpectrum (𝓞 K)`. -/
 theorem exists_heightOneSpectrum_equiv_adicAbv :
@@ -170,7 +170,7 @@ theorem exists_heightOneSpectrum_equiv_adicAbv :
     exact (adicAbv_coe_lt_one_iff Q _ x).symm.trans <|
       hQ.lt_one_iff.symm.trans (adicAbv_coe_lt_one_iff P hb x)
 
-/-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
+/-- *Ostrowski's Theorem, non-archimedean case* A nontrivial non-archimedean absolute value on a
 number field is equivalent to a unique finite place. -/
 theorem existsUnique_finitePlace_isEquiv : ∃! w : FinitePlace K, f ≈ w.val := by
   refine FinitePlace.equivHeightOneSpectrum.symm.existsUnique_congr_right.mp ?_
@@ -242,7 +242,7 @@ theorem exists_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarc
   rw [map_pow, norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hall (some (.mk σ)) (by simp)).le
 
-/-- **Ostrowski's Theorem, archimedean case**: every archimedean absolute value on a number
+/-- *Ostrowski's Theorem, archimedean case*: every archimedean absolute value on a number
 field `K` is equivalent to the absolute value of a unique infinite place of `K`. -/
 theorem existsUnique_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
     ∃! w : InfinitePlace K, v ≈ w.val := by
@@ -250,7 +250,7 @@ theorem existsUnique_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ Is
   -- Two candidates are equivalent through `v`; equivalent infinite places are equal.
   exact ⟨w, hw, fun w' hw' ↦ InfinitePlace.eq_iff_isEquiv.mpr (hw'.symm.trans hw)⟩
 
-/-- **Ostrowski's Theorem, archimedean case**: every archimedean absolute value `v` on a number
+/-- *Ostrowski's Theorem, archimedean case*: every archimedean absolute value `v` on a number
 field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some
 `t ∈ (0, 1]`. -/
 theorem exists_complexEmbedding_rpow_eq {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
@@ -270,7 +270,7 @@ end Archimedean
 ### The main result
 -/
 
-/-- **Ostrowski's Theorem**: every nontrivial absolute value on a number field `K` is equivalent to
+/-- *Ostrowski's Theorem*: every nontrivial absolute value on a number field `K` is equivalent to
 the absolute value of a unique infinite place of `K` or to the absolute value of a unique finite
 place of `K`. -/
 theorem existsUnique_infinitePlace_or_finitePlace_isEquiv {v : AbsoluteValue K ℝ}

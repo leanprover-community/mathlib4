@@ -1022,6 +1022,12 @@ lemma affineSpan_eq_top_iff_nonempty_of_subsingleton [Subsingleton P] :
     affineSpan k s = ⊤ ↔ s.Nonempty := by
   rw [← bot_lt_affineSpan k, IsSimpleOrder.bot_lt_iff_eq_top]
 
+@[nontriviality]
+lemma affineSpan_eq_top_iff_nonempty_of_subsingleton_scalars [Subsingleton k] :
+    affineSpan k s = ⊤ ↔ s.Nonempty := by
+  have : Subsingleton P := (AddTorsor.subsingleton_iff V P).mp <| Module.subsingleton k V
+  exact affineSpan_eq_top_iff_nonempty_of_subsingleton k
+
 end
 
 variable {k}

@@ -117,7 +117,7 @@ lemma mem_polar_iff_inner {s : Sphere P} {p₁ p₂ : P} : p₁ ∈ s.polar p₂
   convert Iff.rfl using 2
   field [dist_ne_zero.2 hp₂]
 
-/-- **La Hire's theorem**: `p₁` lies on the polar of `p₂` if and only if `p₂` lies on the polar of
+/-- *La Hire's theorem*: `p₁` lies on the polar of `p₂` if and only if `p₂` lies on the polar of
 `p₁`. -/
 theorem mem_polar_iff_mem_polar {s : Sphere P} {p₁ p₂ : P} (hp₁ : p₁ ≠ s.center)
     (hp₂ : p₂ ≠ s.center) : p₁ ∈ s.polar p₂ ↔ p₂ ∈ s.polar p₁ := by

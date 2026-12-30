@@ -33,13 +33,13 @@ lattice.
 
 namespace Submonoid
 
-/-- Given a submonoid `s` of `M`, we say that `s` is **saturated** if it satisfies
+/-- Given a submonoid `s` of `M`, we say that `s` is *saturated* if it satisfies
 `x * y ∈ s → x ∈ s ∧ y ∈ s`.
 
 It is called `MulSaturated` here to be distinguished from `Submonoid.PowSaturated` or
 `AddSubmonoid.NSMulSaturated`, which is also called "saturated" in the literature. -/
 @[to_additive
-/-- Given an additive submonoid `s` of `M`, we say that `s` is **saturated** if it satisfies
+/-- Given an additive submonoid `s` of `M`, we say that `s` is *saturated* if it satisfies
 `x + y ∈ s → x ∈ s ∧ y ∈ s`.
 
 It is called `AddSaturated` here to be distinguished from `Submonoid.PowSaturated` or

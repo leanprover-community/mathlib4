@@ -44,7 +44,7 @@ open SimpleFunc
 
 variable {m : MeasurableSpace α} {μ ν : Measure α} {s : Set α}
 
-/-- The **lower Lebesgue integral** of a function `f` with respect to a measure `μ`. -/
+/-- The *lower Lebesgue integral* of a function `f` with respect to a measure `μ`. -/
 @[no_expose] noncomputable def lintegral (μ : Measure α) (f : α → ℝ≥0∞) : ℝ≥0∞ :=
   ⨆ (g : α →ₛ ℝ≥0∞) (_ : ⇑g ≤ f), g.lintegral μ
 
@@ -125,12 +125,12 @@ theorem setLIntegral_const (s : Set α) (c : ℝ≥0∞) : ∫⁻ _ in s, c ∂�
 
 theorem setLIntegral_one (s) : ∫⁻ _ in s, 1 ∂μ = μ s := by rw [setLIntegral_const, one_mul]
 
-lemma iInf_mul_le_lintegral (f : α → ℝ≥0∞) : (⨅ x, f x) * μ .univ ≤ ∫⁻ x, f x ∂μ := by
+lemma iInf_mul_le_lintegral (f : α → ℝ≥0∞) : (⨅ x, f x) * μ .univ ≤ ∫⁻ x, f x ∂μ :=
   calc (⨅ x, f x) * μ .univ
   _ = ∫⁻ y, ⨅ x, f x ∂μ := by simp
   _ ≤ ∫⁻ x, f x ∂μ := by gcongr; exact iInf_le _ _
 
-lemma lintegral_le_iSup_mul (f : α → ℝ≥0∞) : ∫⁻ x, f x ∂μ ≤ (⨆ x, f x) * μ .univ := by
+lemma lintegral_le_iSup_mul (f : α → ℝ≥0∞) : ∫⁻ x, f x ∂μ ≤ (⨆ x, f x) * μ .univ :=
   calc ∫⁻ x, f x ∂μ
   _ ≤ ∫⁻ y, ⨆ x, f x ∂μ := by gcongr; exact le_iSup _ _
   _ = (⨆ x, f x) * μ .univ := by simp

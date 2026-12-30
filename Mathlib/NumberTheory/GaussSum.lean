@@ -118,7 +118,7 @@ variable {R R' : Type*} [CommRing R] [Fintype R] [CommRing R']
 @[simp]
 theorem gaussSum_one_one : gaussSum (1 : MulChar R R') (1 : AddChar R R') = Nat.card Rˣ := by
   classical
-  simp [gaussSum, MulChar.sum_one_eq_card_units]
+  simp [gaussSum, MulChar.sum_one_eq_card_units, Nat.card_eq_fintype_card]
 
 /-- The Gauss sum of a nontrivial multiplicative character and the trivial additive character
 vanishes. -/

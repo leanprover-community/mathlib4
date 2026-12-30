@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 /-!
 # Typeclasses for `S`-objects and `S`-morphisms
 
-**Warning**: This is not usually how typeclasses should be used.
+*Warning*: This is not usually how typeclasses should be used.
 This is only a sensible approach when the morphism is considered as a structure on `X`,
 typically in algebraic geometry.
 

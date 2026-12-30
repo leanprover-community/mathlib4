@@ -245,13 +245,13 @@ theorem integral_condExp (hm : m ≤ m₀) [hμm : SigmaFinite (μ.trim hm)] :
     exact setIntegral_condExp hm hf .univ
   simp [condExp_of_not_integrable hf, integral_undef hf]
 
-/-- **Law of total probability** using `condExp` as conditional probability. -/
+/-- *Law of total probability* using `condExp` as conditional probability. -/
 theorem integral_condExp_indicator [mβ : MeasurableSpace β] {Y : α → β} (hY : Measurable Y)
     [SigmaFinite (μ.trim hY.comap_le)] {A : Set α} (hA : MeasurableSet A) :
     ∫ x, (μ[(A.indicator fun _ ↦ (1 : ℝ)) | mβ.comap Y]) x ∂μ = μ.real A := by
   rw [integral_condExp, integral_indicator hA, setIntegral_const, smul_eq_mul, mul_one]
 
-/-- **Uniqueness of the conditional expectation**
+/-- *Uniqueness of the conditional expectation*
 If a function is a.e. `m`-measurable, verifies an integrability condition and has same integral
 as `f` on all `m`-measurable sets, then it is a.e. equal to `μ[f|hm]`. -/
 theorem ae_eq_condExp_of_forall_setIntegral_eq (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
@@ -328,7 +328,7 @@ theorem condExp_smul [NormedSpace 𝕜 E] (c : 𝕜) (f : α → E) (m : Measura
   refine (coeFn_smul c (condExpL1 hm μ f)).mono fun x hx1 hx2 => ?_
   simp [hx1, hx2]
 
-theorem condExp_neg (f : α → E) (m : MeasurableSpace α) : μ[-f | m] =ᵐ[μ] -μ[f | m] := by
+theorem condExp_neg (f : α → E) (m : MeasurableSpace α) : μ[-f | m] =ᵐ[μ] -μ[f | m] :=
   calc
     μ[-f | m] = μ[(-1 : ℝ) • f | m] := by rw [neg_one_smul ℝ f]
     _ =ᵐ[μ] (-1 : ℝ) • μ[f | m] := condExp_smul ..
@@ -339,7 +339,7 @@ theorem condExp_sub (hf : Integrable f μ) (hg : Integrable g μ) (m : Measurabl
   simp_rw [sub_eq_add_neg]
   exact (condExp_add hf hg.neg _).trans (EventuallyEq.rfl.add (condExp_neg ..))
 
-/-- **Tower property of the conditional expectation**.
+/-- *Tower property of the conditional expectation*.
 
 Taking the `m₂`-conditional expectation then the `m₁`-conditional expectation, where `m₁` is a
 smaller σ-algebra, is the same as taking the `m₁`-conditional expectation directly. -/
@@ -421,7 +421,7 @@ end NormedRing
 section NormedLatticeAddCommGroup
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Lebesgue dominated convergence theorem**: sufficient conditions under which almost
+/-- *Lebesgue dominated convergence theorem*: sufficient conditions under which almost
   everywhere convergence of a sequence of functions implies the convergence of their image by
   `condExpL1`. -/
 theorem tendsto_condExpL1_of_dominated_convergence (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
@@ -483,8 +483,9 @@ theorem tendsto_condExp_unique (fs gs : ℕ → α → E) (f g : α → E)
       hgs_bound hgs
   exact tendsto_nhds_unique_of_eventuallyEq hcond_gs hcond_fs (Eventually.of_forall hn_eq)
 
-variable [PartialOrder E] [ClosedIciTopology E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+variable [PartialOrder E] [OrderClosedTopology E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
 
+@[to_dual self (reorder := f g, hf hg)]
 lemma condExp_mono (hf : Integrable f μ) (hg : Integrable g μ) (hfg : f ≤ᵐ[μ] g) :
     μ[f | m] ≤ᵐ[μ] μ[g | m] := by
   by_cases hm : m ≤ m₀

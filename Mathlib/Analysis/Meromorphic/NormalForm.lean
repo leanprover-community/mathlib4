@@ -44,7 +44,7 @@ variable
 
 variable (f x) in
 /--
-A function is **meromorphic in normal form** at `x` if it vanishes around `x` or if it can locally
+A function is *meromorphic in normal form* at `x` if it vanishes around `x` or if it can locally
 be written as `fun z ↦ (z - x) ^ n • g` where `g` is analytic and does not vanish at `x`.
 -/
 @[fun_prop]
@@ -162,7 +162,7 @@ Meromorphic functions have normal form outside of a discrete subset in the domai
 theorem MeromorphicOn.meromorphicNFAt_mem_codiscreteWithin {U : Set 𝕜}
     (hf : MeromorphicOn f U) :
     { x | MeromorphicNFAt f x } ∈ Filter.codiscreteWithin U := by
-  filter_upwards [hf.analyticAt_mem_codiscreteWithin] with _ ha
+  filter_upwards [hf.eventually_codiscreteWithin_analyticAt] with _ ha
   exact ha.meromorphicNFAt
 
 /-!
@@ -201,7 +201,7 @@ theorem MeromorphicNFAt.meromorphicOrderAt_eq_zero_iff (hf : MeromorphicNFAt f x
 -/
 
 /--
-**Local identity theorem**: two meromorphic functions in normal form agree in a neighborhood iff
+*Local identity theorem*: two meromorphic functions in normal form agree in a neighborhood iff
 they agree in a pointed neighborhood.
 
 See `ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE` for the analogous statement for
@@ -444,7 +444,7 @@ composition with an analytic function of nonvanishing derivative, such as transl
 theorem meromorphicNFAt_comp_iff_of_deriv_ne_zero [CompleteSpace 𝕜] [CharZero 𝕜] {x : 𝕜}
     {g : 𝕜 → 𝕜} (hg : AnalyticAt 𝕜 g x) (hg' : deriv g x ≠ 0) :
     MeromorphicNFAt (f ∘ g) x ↔ MeromorphicNFAt f (g x) := by
-  simp [meromorphicNFAt_iff_analyticAt_or, analyticAt_comp_iff_of_deriv_ne_zero hg hg',
+  simp [meromorphicNFAt_iff_analyticAt_or, analyticAt_comp_iff_left_of_deriv_ne_zero hg hg',
     meromorphicAt_comp_iff_of_deriv_ne_zero hg hg',
     meromorphicOrderAt_comp_of_deriv_ne_zero hg hg']
 
@@ -826,9 +826,8 @@ noncomputable def toMeromorphicNFOn :
 /-- Conversion to normal form on `U` changes the value only along a discrete subset of `U`. -/
 theorem toMeromorphicNFOn_eqOn_codiscrete (hf : MeromorphicOn f U) :
     f =ᶠ[Filter.codiscreteWithin U] toMeromorphicNFOn f U := by
-  have : U ∈ Filter.codiscreteWithin U := by simp
-  filter_upwards [hf.analyticAt_mem_codiscreteWithin, this] with a h₁a h₂a
-  simp [toMeromorphicNFOn, hf, ← (toMeromorphicNFAt_eq_self.2 h₁a.meromorphicNFAt).symm]
+  filter_upwards [hf.eventually_codiscreteWithin_analyticAt] with a ha
+  simp [toMeromorphicNFOn, hf, ← (toMeromorphicNFAt_eq_self.2 ha.meromorphicNFAt).symm]
 
 /--
 If `f` is meromorphic on `U` and `x ∈ U`, then `f` and its conversion to normal form on `U` agree in
