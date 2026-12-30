@@ -6,6 +6,7 @@ Authors: Matteo Cipollina, Michail Karatarakis
 module
 
 public import Mathlib.Combinatorics.Quiver.Path
+public import Mathlib.Logic.Function.Iterate
 
 /-!
 # Iterated composition of quiver paths
@@ -21,20 +22,19 @@ variable {V : Type*} [Quiver V] {a : V}
 
 /-- Compose a loop with itself `n` times: `replicate n p` is `p.comp (p.comp (... p))`.
 For `n = 0` this is the nil path. -/
-def replicate : ℕ → Path a a → Path a a
-  | 0, _ => .nil
-  | n + 1, p => (replicate n p).comp p
+def replicate (n : ℕ) (p : Path a a) : Path a a := p.comp^[n] .nil
 
 @[simp] lemma replicate_zero (p : Path a a) : replicate 0 p = .nil := rfl
 
-lemma replicate_succ (n : ℕ) (p : Path a a) :
-    replicate (n + 1) p = (replicate n p).comp p := rfl
-
 lemma replicate_succ' (n : ℕ) (p : Path a a) :
-    replicate (n + 1) p = p.comp (replicate n p) := by
+    replicate (n + 1) p = p.comp (replicate n p) :=
+  Function.iterate_succ_apply' ..
+
+lemma replicate_succ (n : ℕ) (p : Path a a) :
+    replicate (n + 1) p = (replicate n p).comp p := by
   induction n with
-  | zero => simp [replicate_succ]
-  | succ k ih => rw [replicate_succ, ih, comp_assoc, ← replicate_succ, ih]
+  | zero => simp [replicate_succ']
+  | succ k ih => rw [replicate_succ', ih, ← comp_assoc, ← replicate_succ', ih]
 
 @[simp]
 lemma length_replicate (n : ℕ) (p : Path a a) : (replicate n p).length = n * p.length := by
