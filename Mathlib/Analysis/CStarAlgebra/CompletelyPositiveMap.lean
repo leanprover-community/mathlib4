@@ -103,8 +103,8 @@ instance [CompletelyPositiveMapClass F A₁ A₂] : OrderHomClass F A₁ A₂ :=
 
 open CStarMatrix in
 /-- The defining property of completely positive maps, for matrices indexed by any finite type. -/
-lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass F A₁ A₂] (φ : F)
-    (M : CStarMatrix n n A₁) (hM : 0 ≤ M) : 0 ≤ M.map φ := by
+lemma _root_.map_cstarMatrix_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass F A₁ A₂]
+    (φ : F) (M : CStarMatrix n n A₁) (hM : 0 ≤ M) : 0 ≤ M.map φ := by
   let k := Fintype.card n
   let e := Fintype.equivFinOfCardEq (rfl : Fintype.card n = k)
   have hmain : 0 ≤ (reindexₐ ℂ A₁ e M).mapₗ (φ : A₁ →ₗ[ℂ] A₂) := by
@@ -114,8 +114,7 @@ lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass
   simpa [reindexₐ_symm] using map_nonneg (reindexₐ ℂ A₂ e).symm hmain
 
 @[deprecated (since := "2026-12-26")]
-alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg :=
-  CompletelyPositiveMapClass.map_cstarMatrix_nonneg
+alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg := map_cstarMatrix_nonneg
 
 end CompletelyPositiveMapClass
 
@@ -168,8 +167,8 @@ protected def id : A₁ →CP A₁ :=
 protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃ :=
   { LinearMap.comp f.toLinearMap g.toLinearMap with
     map_cstarMatrix_nonneg' k M hM := by
-      simpa [← CStarMatrix.map_map] using CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _
-        (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM) }
+      simpa [← CStarMatrix.map_map] using _root_.map_cstarMatrix_nonneg _ _
+        (_root_.map_cstarMatrix_nonneg _ _ hM) }
 
 lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) :
     (f.comp g).comp h = f.comp (g.comp h) := rfl
@@ -189,8 +188,8 @@ instance : IsZeroApply (A₁ →CP A₂) where
 
 instance : Add (A₁ →CP A₂) where
   add f g := .mk (f.toLinearMap + g.toLinearMap) fun k M hM => by
-      simpa using add_nonneg (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM)
-        (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM)
+      simpa using add_nonneg (_root_.map_cstarMatrix_nonneg _ _ hM)
+        (_root_.map_cstarMatrix_nonneg _ _ hM)
 
 instance : IsAddApply (A₁ →CP A₂) where
   add_apply _ _ _ := rfl
