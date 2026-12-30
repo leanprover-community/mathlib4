@@ -22,14 +22,14 @@ In order to do this, we show that the corresponding property
 consists of the union over all open subgroups `H` of `G` of the properties
 `trivialOnSet FintypeCat H` (which are satisfied by the representations
 that are trivial on `H`).
-
 -/
 
 @[expose] public section
 
 universe w
 
-open CategoryTheory Limits FintypeCatDiscrete
+open CategoryTheory Limits
+open scoped FintypeCatDiscrete
 
 namespace Action
 

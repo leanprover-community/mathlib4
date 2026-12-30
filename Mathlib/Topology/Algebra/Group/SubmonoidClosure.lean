@@ -24,7 +24,6 @@ each `x^m`, `m : ℤ` is a limit point (`MapClusterPt`) of the sequence `x^n`, `
 public section
 
 open Filter Function Set
-open scoped Topology
 
 variable {G : Type*}
 

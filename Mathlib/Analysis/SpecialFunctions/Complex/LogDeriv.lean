@@ -13,16 +13,11 @@ public import Mathlib.Tactic.Measurability
 
 /-!
 # Differentiability of the complex `log` function
-
 -/
 
 public section
 
 assert_not_exists IsConformalMap Conformal
-
-open Set
-
-open scoped Real Topology
 
 namespace Complex
 
@@ -58,8 +53,6 @@ end Complex
 section LogDeriv
 
 open Complex
-
-open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 

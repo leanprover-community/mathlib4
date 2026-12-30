@@ -16,7 +16,7 @@ fi
 
 set -x
 
-# https://leanprover-community.github.io/contribute/doc.html#citing-other-works
+# https://mathlib.org/contribute/doc.html#citing-other-works
 cp docs/references.bib docs/references.bib.old
 bibtool --preserve.key.case=on --preserve.keys=on --pass.comments=on --print.use.tab=off -s \
   -i docs/references.bib -o docs/references.bib

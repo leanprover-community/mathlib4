@@ -30,20 +30,19 @@ to `β` endowed with the structures of uniform convergence and `𝔖`-convergenc
 
 ## References
 
-* [N. Bourbaki, *General Topology, Chapter X*][bourbaki1966]
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter X
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
 uniform convergence, strong dual
-
 -/
 
 public section
 
 open Filter
 
-open scoped Topology Pointwise UniformConvergence Uniformity
+open scoped Topology UniformConvergence
 
 section AlgebraicInstances
 

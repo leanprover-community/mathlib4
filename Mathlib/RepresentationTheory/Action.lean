@@ -10,15 +10,13 @@ public import Mathlib.RepresentationTheory.Intertwining
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
 /-!
+# Linearization of `G`-sets as representations
 
-## Main Purpose
-This file is the preliminary for the `linearize` functor from `Action (Type w) G` to `Rep k G`,
-constructing the functor from the `Representation` would reduce the amount of DefEq abuses that we
-currently are doing in the `Rep` file.
-
-TODO (Edison) : Refactor `Rep` to be a concrete category of `Representation` and
-reconstruct the current `linearize` functor using this file.
-
+Given a `G`-set `X`, the action on `X` induces a `G`-representation of the free `k`-module `k[X.V]`
+on `X.V`. This file builds this construction directly in terms of `Representation` and
+`IntertwiningMap`, as a preliminary to the `linearize` functor
+`Action (Type w) G ⥤ Rep k G`. Working with `Representation` here avoids the defeq abuse
+currently present in `Mathlib/RepresentationTheory/Rep.lean`.
 -/
 
 universe w w' u u' v v'
@@ -87,8 +85,6 @@ def ε : (trivial k G k).IntertwiningMap (linearize k G (MonoidalCategoryStruct.
 lemma ε_one : ε k G 1 = .single PUnit.unit 1 := by
   simp [← toLinearMap_apply, types_tensorUnit_def]
 
-open scoped MonoidalCategory
-
 variable (k G) in
 /-- The unit of the linearize functor. -/
 @[simps toLinearMap]
@@ -106,8 +102,6 @@ variable (k G) in
 lemma η_ε : (η k G).comp (ε k G) = .id _ := by ext; simp
 
 section comm
-
-open scoped MonoidalCategory
 
 variable {k : Type u} [CommSemiring k] [Module k V] [Module k W] {σ : Representation k G V}
   {ρ : Representation k G W}
@@ -147,8 +141,9 @@ lemma μ_comp_assoc : ((linearizeMap (α_ X Y Z).hom).comp
   simp only [Action.tensorObj_V, types_tensorObj_def, comp_toLinearMap, μ_toLinearMap,
     toLinearMap_rTensor, LinearMap.coe_comp, Function.comp_apply,
     TensorProduct.AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_self,
-    TensorProduct.curry_apply, LinearEquiv.coe_coe, LinearMap.rTensor_tmul, toLinearMap_apply,
-    toLinearMap_lTensor, toLinearMap_assoc, TensorProduct.assoc_tmul, LinearMap.lTensor_tmul]
+    TensorProduct.curry_apply, LinearEquiv.coe_toLinearMap, LinearMap.rTensor_tmul,
+    toLinearMap_apply, toLinearMap_lTensor, toLinearMap_assoc, TensorProduct.assoc_tmul,
+    LinearMap.lTensor_tmul]
   -- after fixing the defeq problems in `Action` and in the monoidal category structure of `types`
   -- this line should close the goal so this is left as an indicator.
   convert dsimp% linearizeMap_single (α_ X Y Z).hom ((x, y), z) (1 : k)
@@ -239,7 +234,6 @@ variable (k G) in
 def linearizeTrivialIso (X : Type w) : (linearize k G (.trivial _ X)).Equiv (trivial k G k[X]) :=
   .mk (.refl ..) fun g ↦ by erw [linearizeTrivial_def, LinearMap.comp_id]
 
-open CategoryTheory
 lemma linearizeTrivialIso_apply {X : Type w} (f : k[(Action.trivial _ X).V]) :
     linearizeTrivialIso k G X f = f := rfl
 

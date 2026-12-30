@@ -5,16 +5,16 @@ Authors: Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Nat.Prime.Defs
+
+import Mathlib.Algebra.GroupWithZero.Associated
 
 /-!
 # Prime numbers
 
 This file develops the theory of prime numbers: natural numbers `p ≥ 2` whose only divisors are
 `p` and `1`.
-
 -/
 
 public section
@@ -23,7 +23,7 @@ namespace Nat
 variable {n : ℕ}
 
 theorem prime_mul_iff {a b : ℕ} : Nat.Prime (a * b) ↔ a.Prime ∧ b = 1 ∨ b.Prime ∧ a = 1 := by
-  simp only [irreducible_mul_iff, ← irreducible_iff_nat_prime, Nat.isUnit_iff]
+  simp [irreducible_mul_iff, ← irreducible_iff_nat_prime]
 
 theorem not_prime_mul {a b : ℕ} (a1 : a ≠ 1) (b1 : b ≠ 1) : ¬Prime (a * b) := by
   simp [prime_mul_iff, *]
@@ -34,7 +34,7 @@ theorem not_prime_of_mul_eq {a b n : ℕ} (h : a * b = n) (h₁ : a ≠ 1) (h₂
 theorem Prime.dvd_iff_eq {p a : ℕ} (hp : p.Prime) (a1 : a ≠ 1) : a ∣ p ↔ p = a := by
   refine ⟨?_, by rintro rfl; rfl⟩
   rintro ⟨j, rfl⟩
-  rcases prime_mul_iff.mp hp with (⟨_, rfl⟩ | ⟨_, rfl⟩)
+  rcases prime_mul_iff.mp hp with (⟨-, rfl⟩ | ⟨-, rfl⟩)
   · exact mul_one _
   · exact (a1 rfl).elim
 

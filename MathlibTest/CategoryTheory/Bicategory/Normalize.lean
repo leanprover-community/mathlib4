@@ -1,4 +1,9 @@
-import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
+module
+
+public import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 open CategoryTheory Mathlib.Tactic BicategoryLike
 open Bicategory

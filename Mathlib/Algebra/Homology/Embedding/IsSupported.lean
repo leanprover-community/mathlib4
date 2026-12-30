@@ -21,12 +21,12 @@ when the conditions above are satisfied for those `i'` that are of the form `e.f
 (These two predicates are not made typeclasses because in most practical applications,
 they are equivalent to `K.IsSupported e'` or `K.IsStrictlySupported e'` for a
 complementary embedding `e'`.)
-
 -/
 
 public section
 
-open CategoryTheory Limits ZeroObject
+open CategoryTheory Limits
+open scoped ZeroObject
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 
@@ -151,7 +151,6 @@ section
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D]
   (K : HomologicalComplex C c') (F : C ⥤ D) [F.PreservesZeroMorphisms] (e : c.Embedding c')
 
-set_option backward.defeqAttrib.useBackward true in
 instance map_isStrictlySupported [K.IsStrictlySupported e] :
     ((F.mapHomologicalComplex c').obj K).IsStrictlySupported e where
   isZero i' hi' := by

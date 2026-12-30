@@ -23,7 +23,6 @@ way and show equivalent characterisations.
 
 * `galois_iff_pretransitive` : A connected object `X` is Galois if and only if `Aut X`
                                acts transitively on `F.obj X` for a fiber functor `F`.
-
 -/
 
 @[expose] public section
@@ -35,7 +34,7 @@ open GaloisCategory
 
 namespace PreGaloisCategory
 
-open Limits CategoryTheory.Functor
+open Limits
 
 noncomputable instance {G : Type v} [Group G] [Finite G] :
     PreservesColimitsOfShape (SingleObj G) FintypeCat.incl.{w} := by

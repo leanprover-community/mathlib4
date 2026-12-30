@@ -21,7 +21,7 @@ computed from any sum-of-squares representation.
 * `QuadraticForm.sigPos_of_equiv_weightedSumOfSquares`,
   `QuadraticForm.sigNeg_of_equiv_weightedSumOfSquares`: for any isomorphism from `Q` to a
   weighted sum of squares, `Q.sigPos` and `Q.sigNeg` are the number of positive and negative
-  weights. (This is the uniqueness part of **Sylvester's law of inertia**; the existence is
+  weights. (This is the uniqueness part of *Sylvester's law of inertia*; the existence is
   `QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared` in file
   `Mathlib.LinearAlgebra.QuadraticForm.Real`.)
 
@@ -79,7 +79,7 @@ lemma sigPos_isGreatest [Module.Finite R M] [StrongRankCondition R] : IsGreatest
     {r | ∃ V : Submodule R M, Module.finrank R V = r ∧ (Q.restrict V).PosDef} (sigPos Q) := by
   classical
   refine ⟨(mem_filter.mp <| max'_mem _ _).2, ?_⟩
-  rintro _ ⟨V, rfl, hV⟩
+  rintro - ⟨V, rfl, hV⟩
   apply le_max'
   rw [mem_filter, mem_Iic]
   exact ⟨V.finrank_le, V, rfl, hV⟩
@@ -122,13 +122,12 @@ lemma QuadraticMap.Equivalent.sigPos_eq (h : Equivalent Q Q') : sigPos Q = sigPo
   obtain ⟨e⟩ := h
   unfold sigPos
   congr! with j
+  · exact e.toLinearEquiv.finrank_eq
   · apply (Submodule.orderIsoMapComap e.toLinearEquiv).exists_congr
     intro V
     refine .and ?_ (IsometryEquiv.map_posDef_iff _).symm
-    revert j
-    rw [eq_iff_eq_cancel_right]
-    exact (e.finrank_map_eq _).symm
-  · exact e.toLinearEquiv.finrank_eq
+    rw [← (e.finrank_map_eq _)]
+    rfl
 
 lemma QuadraticMap.Equivalent.sigNeg_eq (h : Equivalent Q Q') : sigNeg Q = sigNeg Q' :=
   sigPos_eq <| match h with | ⟨e⟩ => ⟨e, by simp⟩
@@ -200,7 +199,8 @@ lemma sigPos_weightedSumSquares :
     (sigPos_isGreatest _).2 ⟨Pi.spanSubset 𝕜 p, Pi.dim_spanSubset,
       posDef_spanSubset p (by grind)⟩
   suffices sigPos (weightedSumSquares 𝕜 w) + m.ncard ≤ Nat.card ι by lia
-  simpa using sigPos_add_finrank_le_of_nonpos <| negSemidef_spanSubset m (fun _ hi ↦ hi)
+  simpa [Nat.card_eq_fintype_card] using
+    sigPos_add_finrank_le_of_nonpos <| negSemidef_spanSubset m fun _ hi ↦ hi
 
 lemma sigNeg_weightedSumSquares :
     sigNeg (weightedSumSquares 𝕜 w) = {i | w i < 0}.ncard := by
@@ -237,7 +237,7 @@ lemma sigPos_add_sigNeg_add_radical [FiniteDimensional 𝕜 M] :
   convert QuadraticForm.sigPos_add_sigNeg_add_radical₁ (w := w)
   exact Eq.symm (Nat.card_fin (Module.finrank 𝕜 M))
 
-/-- Uniqueness part of **Sylvester's law of inertia** (positive part):
+/-- Uniqueness part of *Sylvester's law of inertia* (positive part):
 for any weighted sum of squares equivalent to `Q`,
 the number of strictly positive weights is equal to `sigPos Q`. -/
 lemma sigPos_of_equiv_weightedSumSquares (hQ : Equivalent Q (weightedSumSquares 𝕜 w)) :
@@ -245,7 +245,7 @@ lemma sigPos_of_equiv_weightedSumSquares (hQ : Equivalent Q (weightedSumSquares 
   rw [hQ.sigPos_eq]
   exact sigPos_weightedSumSquares
 
-/-- Uniqueness part of **Sylvester's law of inertia** (negative part):
+/-- Uniqueness part of *Sylvester's law of inertia* (negative part):
 for any weighted sum of squares equivalent to `Q`,
 the number of strictly negative weights is equal to `sigNeg Q`. -/
 lemma sigNeg_of_equiv_weightedSumSquares (hQ : Equivalent Q (weightedSumSquares 𝕜 w)) :

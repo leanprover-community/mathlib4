@@ -3,8 +3,12 @@ Copyright (c) 2022 Heather Macbeth. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Heather Macbeth, Frédéric Dupuis
 -/
+module
 
-import Mathlib.Logic.Equiv.PartialEquiv
+public import Mathlib.Logic.Equiv.PartialEquiv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
 /-!
@@ -16,7 +20,7 @@ in realistic conditions. Instead, we create stub definitions and lemmas on objec
 
 open Lean Meta Elab Tactic
 
-/-! ## Syntax of objects and lemmas needed for testing `MfldSetTac` -/
+/-! # Syntax of objects and lemmas needed for testing `MfldSetTac` -/
 
 set_option autoImplicit true
 section stub_lemmas
@@ -73,8 +77,7 @@ test_sorry
 
 end stub_lemmas
 
-
-/-! ## Tests for `MfldSetTac` -/
+/-! # Tests for `MfldSetTac` -/
 section tests
 
 example (e : PartialEquiv α β) (e' : PartialEquiv β γ) :

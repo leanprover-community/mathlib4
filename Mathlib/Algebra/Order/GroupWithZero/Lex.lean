@@ -24,7 +24,6 @@ the plain product `αˣ × βˣ` would not be linearly ordered.
 ## TODO
 
 Create the "LinOrdCommGrpWithZero" category.
-
 -/
 
 @[expose] public section
@@ -39,7 +38,7 @@ lemma inl_mono [LinearOrderedCommGroupWithZero M₀] [GroupWithZero N₀] [Preor
   intro x y
   obtain rfl | ⟨x, rfl⟩ := GroupWithZero.eq_zero_or_unit x <;>
   obtain rfl | ⟨y, rfl⟩ := GroupWithZero.eq_zero_or_unit y <;>
-  · simp [WithZero.withZeroUnitsEquiv]
+  simp [WithZero.withZeroUnitsEquiv]
 
 lemma inl_strictMono [LinearOrderedCommGroupWithZero M₀] [GroupWithZero N₀] [PartialOrder N₀]
     [DecidablePred fun x : M₀ ↦ x = 0] : StrictMono (inl M₀ N₀) :=
@@ -51,7 +50,7 @@ lemma inr_mono [GroupWithZero M₀] [Preorder M₀] [LinearOrderedCommGroupWithZ
   intro x y
   obtain rfl | ⟨x, rfl⟩ := GroupWithZero.eq_zero_or_unit x <;>
   obtain rfl | ⟨y, rfl⟩ := GroupWithZero.eq_zero_or_unit y <;>
-  · simp [WithZero.withZeroUnitsEquiv]
+  simp [WithZero.withZeroUnitsEquiv]
 
 lemma inr_strictMono [GroupWithZero M₀] [PartialOrder M₀] [LinearOrderedCommGroupWithZero N₀]
     [DecidablePred fun x : N₀ ↦ x = 0] : StrictMono (inr M₀ N₀) :=
@@ -61,7 +60,6 @@ lemma fst_mono [LinearOrderedCommGroupWithZero M₀] [GroupWithZero N₀] [Preor
     Monotone (fst M₀ N₀) := by
   refine WithZero.forall.mpr ?_
   simp +contextual [WithZero.forall, Prod.le_def]
-
 
 lemma snd_mono [GroupWithZero M₀] [Preorder M₀] [LinearOrderedCommGroupWithZero N₀] :
     Monotone (snd M₀ N₀) := by
@@ -118,7 +116,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem fst_comp_inl : (fst _ _).comp (inl α β) = .id α := by
   ext x
-  obtain rfl | ⟨_, rfl⟩ := GroupWithZero.eq_zero_or_unit x <;>
+  obtain rfl | ⟨-, rfl⟩ := GroupWithZero.eq_zero_or_unit x <;>
   simp
 
 variable {α β}

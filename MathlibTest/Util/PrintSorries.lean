@@ -1,8 +1,15 @@
-import Mathlib.Util.PrintSorries
+module
+
+public import Mathlib.Util.PrintSorries
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 Direct use of `sorry`
 -/
+
+@[expose] public section
 
 /-- warning: declaration uses `sorry` -/
 #guard_msgs in
@@ -186,7 +193,7 @@ warning: declaration uses `sorry`
 #print sorries in theorem in_test_2 : True := trivial
 
 /-!
-### Other sorry-producing commands
+# Other sorry-producing commands
 
 Check that `admit` and `stop` are correctly handled
 -/

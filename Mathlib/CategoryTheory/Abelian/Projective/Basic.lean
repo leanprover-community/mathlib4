@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Preadditive.Yoneda.Projective
 
 In an abelian category, an object `P` is projective iff the functor
 `preadditiveCoyonedaObj P` preserves finite colimits.
-
 -/
 
 public section
@@ -23,7 +22,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits Projective Opposite
+open Limits Projective
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 

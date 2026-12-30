@@ -174,14 +174,14 @@ def mkOfLeComp {n} (i j k : Fin (n + 1)) (h₁ : i ≤ j) (h₂ : j ≤ k) :
 def subinterval {n} (j l : ℕ) (hjl : j + l ≤ n) :
     ⦋l⦌ ⟶ ⦋n⦌ :=
   SimplexCategory.mkHom {
-    toFun := fun i => ⟨i.1 + j, (by lia)⟩
+    toFun := fun i => ⟨i.val + j, (by lia)⟩
     monotone' := fun i i' hii' => by simpa only [Fin.mk_le_mk, add_le_add_iff_right] using! hii'
   }
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma const_subinterval_eq {n} (j l : ℕ) (hjl : j + l ≤ n) (i : Fin (l + 1)) :
     ⦋0⦌.const ⦋l⦌ i ≫ subinterval j l hjl =
-    ⦋0⦌.const ⦋n⦌ ⟨j + i.1, lt_add_of_lt_add_right (Nat.add_lt_add_left i.2 j) hjl⟩  := by
+    ⦋0⦌.const ⦋n⦌ ⟨j + i.val, lt_add_of_lt_add_right (Nat.add_lt_add_left i.isLt j) hjl⟩  := by
   rw [const_comp]
   congr
   ext
@@ -192,7 +192,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma mkOfSucc_subinterval_eq {n} (j l : ℕ) (hjl : j + l ≤ n) (i : Fin l) :
     mkOfSucc i ≫ subinterval j l hjl =
-    mkOfSucc ⟨j + i.1, Nat.lt_of_lt_of_le (Nat.add_lt_add_left i.2 j) hjl⟩ := by
+    mkOfSucc ⟨j + i.val, Nat.lt_of_lt_of_le (Nat.add_lt_add_left i.isLt j) hjl⟩ := by
   unfold subinterval mkOfSucc
   ext (i : Fin 2)
   match i with | 0 | 1 => simp; lia
@@ -246,7 +246,7 @@ theorem δ_comp_δ {n} {i j : Fin (n + 2)} (H : i ≤ j) :
   dsimp [δ, Fin.succAbove]
   rcases i with ⟨i, _⟩
   rcases j with ⟨j, _⟩
-  rcases k with ⟨k, _⟩
+  rcases k with ⟨k, -⟩
   split_ifs <;> simp at *
   all_goals lia
 
@@ -323,8 +323,8 @@ set_option backward.defeqAttrib.useBackward true in
 @[reassoc]
 theorem δ_comp_σ_succ {n} {i : Fin (n + 1)} : δ i.succ ≫ σ i = 𝟙 ⦋n⦌ := by
   ext j
-  rcases i with ⟨i, _⟩
-  rcases j with ⟨j, _⟩
+  rcases i with ⟨i, -⟩
+  rcases j with ⟨j, -⟩
   dsimp [δ, σ, Fin.succAbove, Fin.predAbove]
   split_ifs <;> simp <;> simp at * <;> lia
 
@@ -377,7 +377,7 @@ theorem σ_comp_σ {n} {i j : Fin (n + 1)} (H : i ≤ j) :
   ext k : 3
   dsimp [σ]
   cases k using Fin.lastCases with
-  | last => simp only [len_mk, Fin.predAbove_right_last]
+  | last => simp [len_mk]
   | cast k =>
     cases k using Fin.cases with
     | zero =>
@@ -610,6 +610,12 @@ lemma coe_δ {n : ℕ} (i : Fin (n + 2)) :
 
 lemma coe_σ {n : ℕ} (i : Fin (n + 1)) :
     dsimp% ⇑(σ i) = Fin.predAbove i := rfl
+
+lemma δ_apply {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
+    SimplexCategory.δ i j = Fin.succAbove i j := rfl
+
+lemma σ_apply {n : ℕ} (i : Fin (n + 1)) (j : Fin (n + 2)) :
+    SimplexCategory.σ i j = Fin.predAbove i j := rfl
 
 end Concrete
 
@@ -888,7 +894,9 @@ def toCat : SimplexCategory ⥤ Cat.{0} :=
       forget₂ LinOrd Lat ⋙ forget₂ Lat PartOrd ⋙
       forget₂ PartOrd Preord ⋙ preordToCat
 
-theorem toCat.obj_eq_Fin (n : ℕ) : toCat.obj ⦋n⦌ = Fin (n + 1) := rfl
+theorem toCat.obj_eq_fin (n : ℕ) : toCat.obj ⦋n⦌ = Fin (n + 1) := rfl
+
+@[deprecated (since := "2026-10-27")] alias toCat.obj_eq_Fin := toCat.obj_eq_fin
 
 instance uniqueHomToZero {Δ : SimplexCategory} : Unique (Δ ⟶ ⦋0⦌) where
   default := Δ.const _ 0

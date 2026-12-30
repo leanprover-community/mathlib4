@@ -21,15 +21,12 @@ In this file we prove a formula for the derivative of `EuclideanGeometry.inversi
 Since `fderiv` and related definitions do not work for affine spaces, we deal with an inner product
 space in this file.
 
-## Keywords
+## Tags
 
 inversion, derivative
 -/
 
 public section
-
-open Function Set
-open scoped Topology RealInnerProductSpace
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -55,7 +52,7 @@ protected nonrec theorem ContDiffAt.inversion (hc : ContDiffAt ℝ n c a) (hR : 
     ContDiffAt ℝ n (fun a ↦ inversion (c a) (R a) (x a)) a :=
   hc.inversion hR hx hne
 
-protected nonrec theorem ContDiff.inversion (hc : ContDiff ℝ n c) (hR : ContDiff ℝ n R)
+protected theorem ContDiff.inversion (hc : ContDiff ℝ n c) (hR : ContDiff ℝ n R)
     (hx : ContDiff ℝ n x) (hne : ∀ a, x a ≠ c a) :
     ContDiff ℝ n (fun a ↦ inversion (c a) (R a) (x a)) :=
   contDiff_iff_contDiffAt.2 fun a ↦ hc.contDiffAt.inversion hR.contDiffAt hx.contDiffAt (hne a)
@@ -109,5 +106,32 @@ theorem hasFDerivAt_inversion (hx : x ≠ c) :
       two_mul, this, div_eq_mul_inv, mul_add, add_smul, mul_pow]
   · simp [Submodule.mem_orthogonal_singleton_iff_inner_right.1 hy,
       Submodule.reflection_mem_subspace_eq_self hy, div_eq_mul_inv, mul_pow]
+
+/-- Inversion with nonzero radius is not continuous at its center. -/
+theorem not_continuousAt_inversion_center [Nontrivial F] (hR : R ≠ 0) :
+    ¬ ContinuousAt (inversion c R) c :=
+  not_continuousAt_of_tendsto
+    (tendsto_inversion_nhdsNE_center_cobounded (c := c) (R := R) hR)
+    nhdsWithin_le_nhds (Metric.disjoint_nhds_cobounded _)
+
+/-- The value of `fderiv` for inversion at its center is zero. For nonzero radius in a nontrivial
+space, this is the value assigned by `fderiv` at a point where the map is not differentiable. -/
+@[simp]
+theorem fderiv_inversion_center : fderiv ℝ (inversion c R) c = 0 := by
+  cases subsingleton_or_nontrivial F
+  · exact Subsingleton.elim _ _
+  · obtain rfl | hR := eq_or_ne R 0
+    · simp +unfoldPartialApp [inversion]
+    · exact fderiv_zero_of_not_differentiableAt <| mt DifferentiableAt.continuousAt
+        (not_continuousAt_inversion_center (c := c) (R := R) hR)
+
+/-- Formula for the Fréchet derivative of inversion, valid at every point. -/
+theorem fderiv_inversion (x : F) :
+    fderiv ℝ (inversion c R) x =
+      (R / dist x c) ^ 2 • ((ℝ ∙ (x - c))ᗮ.reflection : F →L[ℝ] F) := by
+  by_cases hx : x = c
+  · subst x
+    simp
+  · simpa using (hasFDerivAt_inversion (c := c) (R := R) (x := x) hx).fderiv
 
 end EuclideanGeometry

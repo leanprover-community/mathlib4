@@ -21,15 +21,13 @@ We provide the complete lattice structure and the basic functoriality properties
 
 ## TODO
 
-- Show the Galois connection between `SubmonoidFunctor.image` and `SubmonoidFunctor.comap`
+* Show the Galois connection between `SubmonoidFunctor.image` and `SubmonoidFunctor.comap`
   and provide the related API.
 -/
 
 @[expose] public section
 
 universe w v u
-
-open CategoryTheory
 
 namespace CategoryTheory
 

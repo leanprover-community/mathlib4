@@ -16,7 +16,6 @@ import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public section
 
 open Set
-open scoped NNReal Topology
 
 namespace Real
 
