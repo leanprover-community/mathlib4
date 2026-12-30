@@ -65,8 +65,6 @@ public section
 
 open MvPolynomial
 
-open Finset (range)
-
 variable (p : ℕ) [hp : Fact p.Prime] {idx : Type*}
 
 -- Notation with ring of coefficients implicit
@@ -197,6 +195,8 @@ theorem vars_wittStructureInt (Φ : MvPolynomial idx ℤ) (n : ℕ) :
   exact xInTermsOfW_vars_subset p n hk
 
 section deprecated
+
+open Finset (range)
 
 -- Notation with ring of coefficients explicit
 local notation "W_" => wittPolynomial p
