@@ -8,10 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 
+import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 import Mathlib.CategoryTheory.Limits.FullSubcategory
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Properties of objects that are closed under finite limits
@@ -56,6 +54,16 @@ instance : PreservesFiniteLimits P.ι where
 
 end IsClosedUnderFiniteLimits
 
+lemma IsClosedUnderFiniteLimits.of_finiteProducts_of_equalizers [HasFiniteProducts C]
+    [HasEqualizers C] [P.IsClosedUnderFiniteProducts]
+    [P.IsClosedUnderLimitsOfShape WalkingParallelPair] : P.IsClosedUnderFiniteLimits where
+  isClosedUnderLimitsOfShape J _ _ := by
+    have := IsClosedUnderBinaryProducts.closedUnderIsomorphisms P
+    refine ⟨fun X ⟨pres, hpres⟩ ↦ ?_⟩
+    refine P.prop_of_iso ((limitConeOfEqualizerAndProduct pres.diag).isLimit.conePointUniqueUpToIso
+      pres.isLimit) (P.prop_limit (parallelPair _ _) ?_)
+    rintro (_ | _) <;> exact P.prop_limit _ fun _ ↦ hpres _
+
 /-- A typeclass expressing that a property of objects is closed under finite colimits. -/
 class IsClosedUnderFiniteColimits : Prop where
   isClosedUnderColimitsOfShape (J : Type) [SmallCategory J] [FinCategory J] :
@@ -81,5 +89,15 @@ instance : PreservesFiniteColimits P.ι where
   preservesFiniteColimits _ _ _ := inferInstance
 
 end IsClosedUnderFiniteColimits
+
+lemma IsClosedUnderFiniteColimits.of_finiteCoproducts_of_coequalizers [HasFiniteCoproducts C]
+    [HasCoequalizers C] [P.IsClosedUnderFiniteCoproducts]
+    [P.IsClosedUnderColimitsOfShape WalkingParallelPair] : P.IsClosedUnderFiniteColimits where
+  isClosedUnderColimitsOfShape J _ _ := by
+    refine ⟨fun X ⟨pres, hpres⟩ ↦ ?_⟩
+    refine P.prop_of_iso ((colimitCoconeOfCoequalizerAndCoproduct
+      pres.diag).isColimit.coconePointUniqueUpToIso pres.isColimit)
+      (P.prop_colimit (parallelPair _ _) ?_)
+    rintro (_ | _) <;> exact P.prop_colimit _ fun _ ↦ hpres _
 
 end CategoryTheory.ObjectProperty

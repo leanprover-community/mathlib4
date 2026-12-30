@@ -20,7 +20,7 @@ namespace Real
 
 open Set Filter
 
-open scoped Topology Real
+open scoped Topology
 
 theorem hasStrictDerivAt_tan {x : ℝ} (h : cos x ≠ 0) : HasStrictDerivAt tan (1 / cos x ^ 2) x :=
   mod_cast (Complex.hasStrictDerivAt_tan (by exact mod_cast h)).real_of_complex
@@ -105,7 +105,7 @@ end Real
 section
 
 /-!
-### Lemmas for derivatives of the composition of `Real.arctan` with a differentiable function
+## Lemmas for derivatives of the composition of `Real.arctan` with a differentiable function
 
 In this section we register lemmas for the derivatives of the composition of `Real.arctan` with a
 differentiable function, for standalone use and use with `simp`. -/

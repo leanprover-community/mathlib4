@@ -42,7 +42,7 @@ class IsDedekindFiniteAddMonoid (M : Type*) [AddZero M] : Prop where
   add_eq_zero_symm {a b : M} : a + b = 0 → b + a = 0
 
 /-- A monoid is Dedekind-finite if every left inverse is also a right inverse.
-It is more common to talk about Dedekind-finite rings, but https://arxiv.org/abs/2102.01598
+It is more common to talk about Dedekind-finite rings, but {url}`https://arxiv.org/abs/2102.01598`
 does define Dedekind-finite monoids in §2.2. -/
 @[to_additive (attr := mk_iff)] class IsDedekindFiniteMonoid (M : Type*) [MulOne M] : Prop where
   mul_eq_one_symm {a b : M} : a * b = 1 → b * a = 1
@@ -99,16 +99,16 @@ end MulOneClass
 
 section IsUnital
 
-/-- A multiplicative magma is **unital** if there exists a unit.
+/-- A multiplicative magma is *unital* if there exists a unit.
 
-**Note**: Do not use this unless it is the only reasonable way to phrase or prove a statement.
+*Note*: Do not use this unless it is the only reasonable way to phrase or prove a statement.
 In general you should use `NonUnitalRing`, `Ring`, etc. -/
 @[mk_iff] class IsUnital (A : Type*) [Mul A] : Prop where
   isUnital : ∃ u : A, ∀ x : A, u * x = x ∧ x * u = x
 
-/-- A multiplicative magma is **not-unital** if there does not exist a unit.
+/-- A multiplicative magma is *not-unital* if there does not exist a unit.
 
-**Note**: Do not use this unless it is the only reasonable way to phrase or prove a statement.
+*Note*: Do not use this unless it is the only reasonable way to phrase or prove a statement.
 In general you should use `NonUnitalRing`, `Ring`, etc. -/
 @[mk_iff] class IsNotUnital (A : Type*) [Mul A] : Prop where
   isNotUnital : ∀ u : A, ∃ x : A, u * x ≠ x ∨ x * u ≠ x
@@ -145,10 +145,10 @@ variable [One M] [Semigroup M] (m n : ℕ) (hn : n ≠ 0) (a : M) (ha : 1 * a = 
 include hn ha
 
 @[to_additive] theorem npowRec_add : npowRec (m + n) a = npowRec m a * npowRec n a := by
-  obtain _ | n := n; · exact (hn rfl).elim
+  obtain - | n := n; · exact (hn rfl).elim
   induction n with
-  | zero => simp only [npowRec, ha]
-  | succ n ih => rw [← Nat.add_assoc, npowRec, ih n.succ_ne_zero]; simp only [npowRec, mul_assoc]
+  | zero => simp [npowRec, ha]
+  | succ n ih => rw [← Nat.add_assoc, npowRec, ih n.succ_ne_zero]; simp [npowRec, mul_assoc]
 
 @[to_additive] theorem npowRec_succ : npowRec (n + 1) a = a * npowRec n a := by
   rw [Nat.add_comm, npowRec_add 1 n hn a ha, npowRec, npowRec, ha]
@@ -207,7 +207,7 @@ analysis](https://hal.inria.fr/hal-02463336).
 -/
 
 /-!
-### Design note on `AddMonoid` and `Monoid`
+## Design note on `AddMonoid` and `Monoid`
 
 An `AddMonoid` has a natural `ℕ`-action, defined by `n • a = a + ... + a`, that we want to declare
 as an instance as it makes it possible to use the language of linear algebra. However, there are
@@ -218,12 +218,31 @@ goes for linear maps, tensor products, and so on (and even for `ℕ` itself).
 
 To solve this issue, we embed an `ℕ`-action in the definition of an `AddMonoid` (which is by
 default equal to the naive action `a + ... + a`, but can be adjusted when needed), and declare
-a `SMul ℕ α` instance using this action. See Note [forgetful inheritance] for more
+a `SMul ℕ α` instance using this action. See {library_note}`forgetful inheritance` for more
 explanations on this pattern.
 
 For example, when we define `Polynomial R`, then we declare the `ℕ`-action to be by multiplication
 on each coefficient (using the `ℕ`-action on `R` that comes from the fact that `R` is
-an `AddMonoid`). In this way, the two natural `SMul ℕ (Polynomial ℕ)` instances are defeq.
+an `AddMonoid`). In this way, the two natural `SMul ℕ (Polynomial ℕ)` instances are defeq. This can
+be tested by writing
+```
+example : (inferInstance : AddMonoid (Polynomial ℕ)).toNSMul =
+    @NSMul.ofSMul (Polynomial ℕ) Polynomial.smulZeroClass.toSMul := by
+  with_implicit rfl
+```
+The comparison here is made using `with_implicit`, since instances are compared at implicit
+transparency. For other types, `Polynomial.smulZeroClass.toSMul` should be replaced by the generic
+`SMul` instance that gives `SMul ℕ` as a special case.
+
+When `inferInstanceAs` is used for defining the instances of a type, the `AddMonoid` instance should
+be defined after the `SMul` instance, otherwise, the two `SMul ℕ` instances will not be defeq at
+implicit transparency. In particular, when a `Module` instance is defined using `inferInstanceAs`, a
+`SMul` instance should be defined first, then `AddCommMonoid` (which extends `AddMonoid`), then
+finally the `Module` instance.
+
+Note that `@[no_expose]` should not be used for the `AddMonoid` instance of a type, especially when
+there is a generic `SMul` instance, as the defeq between the two `SMul ℕ` instances coming from
+them will not hold in downstream modules, even if it holds in the module defining these instances.
 
 The tactic `to_additive` transfers definitions and results from multiplicative monoids to additive
 monoids. To work, it has to map fields to fields. This means that we should also add corresponding
@@ -518,7 +537,7 @@ For additive groups, this is equivalent to `n • a = 0 → a = 0`.
 Thus, this definition reconciles the notions of torsion-free for
 additive groups and commutative additive semigroups.
 
-For more information, see this mathoverflow answer: https://mathoverflow.net/a/377268/95685
+For more information, see this mathoverflow answer: {url}`https://mathoverflow.net/a/377268/95685`
 
 `IsAddTorsionFree` is weaker than `HasUniqueDiv` for general additive monoids, but equivalent to
 it for commutative ones. Prefer using `HasUniqueDiv` for commutative additive monoids, so that
@@ -546,7 +565,7 @@ For groups, this is equivalent to `a ^ n = 1 → a = 1`.
 
 Thus, this definition reconciles the notions of torsion-free for groups and commutative semigroups.
 
-For more information, see this mathoverflow answer: https://mathoverflow.net/a/377268/95685
+For more information, see this mathoverflow answer: {url}`https://mathoverflow.net/a/377268/95685`
 
 `IsMulTorsionFree` is weaker than `HasUniqueRoots` for general monoids, but equivalent to it for
 commutative ones. Prefer using `HasUniqueRoots` over commutative monoids, so that typeclass-search
@@ -568,7 +587,7 @@ alias IsMulTorsionFree.pow_left_injective := eq_of_pow_eq_pow_of_commute
 
 /--
 An additive monoid has unique divisibility if scalar multiplication by every non-zero element
-`n : ℕ` is injective. This is the uniqueness counterpart to `DivisibleBy` which asserts existence.
+`n : ℕ` is injective. This is the uniqueness counterpart to `IsDivisibleBy` which asserts existence.
 
 `HasUniqueDiv` is stronger than `IsAddTorsionFree` for general additive monoids, but equivalent to
 it for commutative ones. Prefer using `HasUniqueDiv` for commutative additive monoids, so that
@@ -585,7 +604,7 @@ export HasUniqueDiv (nsmul_right_injective)
 
 /--
 A monoid has unique roots if exponentiation by every non-zero element `n : ℕ` is injective.
-This is the uniqueness counterpart to `RootableBy` which asserts existence.
+This is the uniqueness counterpart to `IsRootableBy` which asserts existence.
 
 `HasUniqueRoots` is stronger than `IsMulTorsionFree` for general monoids, but equivalent to it for
 commutative ones. Prefer using `HasUniqueRoots` for commutative monoids, so that typeclass-search
@@ -693,7 +712,7 @@ end CancelMonoid
 
 /-! We initialize the projections for the monoid structures for `@[simps]` here.
 
-The lemmas generated for the `npow`/`zpow` projections will *not* apply to `x ^ y`, since the
+The lemmas generated for the `npow`/`zpow` projections will _not_ apply to `x ^ y`, since the
 argument order of these projections does not match the argument order of `^`. The `nsmul`/`zsmul`
 lemmas are correct. -/
 initialize_simps_projections Monoid

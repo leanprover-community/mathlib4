@@ -9,9 +9,6 @@ public import Mathlib.Probability.IdentDistrib
 
 import Mathlib.Probability.Independence.Integration
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Moments and moment-generating function
 
@@ -44,11 +41,11 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-open MeasureTheory Filter Finset Real
+open MeasureTheory Finset Real
 
 noncomputable section
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal
+open scoped ProbabilityTheory ENNReal
 
 namespace ProbabilityTheory
 
@@ -189,13 +186,9 @@ theorem mgf_pos' (hμ : μ ≠ 0) (h_int_X : Integrable (fun ω => exp (t * X ω
   have : ∫ x : Ω, exp (t * X x) ∂μ = ∫ x : Ω in Set.univ, exp (t * X x) ∂μ := by
     simp only [Measure.restrict_univ]
   rw [this, setIntegral_pos_iff_support_of_nonneg_ae _ _]
-  · have h_eq_univ : (Function.support fun x : Ω => exp (t * X x)) = Set.univ := by
-      ext1 x
-      simp only [Function.mem_support, Set.mem_univ, iff_true]
-      exact (exp_pos _).ne'
-    rw [h_eq_univ, Set.inter_univ _]
-    refine Ne.bot_lt ?_
-    simp only [hμ, ENNReal.bot_eq_zero, Ne, Measure.measure_univ_eq_zero, not_false_iff]
+  · suffices Function.support (fun x : Ω ↦ exp (t * X x)) = .univ by simp [this, hμ]
+    ext
+    simp
   · filter_upwards with x
     rw [Pi.zero_apply]
     exact (exp_pos _).le
@@ -428,7 +421,7 @@ theorem mgf_sum_of_identDistrib
 
 section Chernoff
 
-/-- **Chernoff bound** on the upper tail of a real random variable. -/
+/-- *Chernoff bound* on the upper tail of a real random variable. -/
 theorem measure_ge_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | ε ≤ X ω} ≤ exp (-t * ε) * mgf X μ t := by
@@ -450,7 +443,7 @@ theorem measure_ge_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
       rwa [mul_comm (exp (t * ε))⁻¹, ← div_eq_mul_inv, le_div_iff₀' (exp_pos _)]
     _ = exp (-t * ε) * mgf X μ t := by rw [neg_mul, exp_neg]; rfl
 
-/-- **Chernoff bound** on the lower tail of a real random variable. -/
+/-- *Chernoff bound* on the lower tail of a real random variable. -/
 theorem measure_le_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : t ≤ 0)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | X ω ≤ ε} ≤ exp (-t * ε) * mgf X μ t := by
@@ -460,7 +453,7 @@ theorem measure_le_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : t ≤ 0)
   · simp_rw [Pi.neg_apply, neg_mul_neg]
     exact h_int
 
-/-- **Chernoff bound** on the upper tail of a real random variable. -/
+/-- *Chernoff bound* on the upper tail of a real random variable. -/
 theorem measure_ge_le_exp_cgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | ε ≤ X ω} ≤ exp (-t * ε + cgf X μ t) := by
@@ -468,7 +461,7 @@ theorem measure_ge_le_exp_cgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
   rw [exp_add]
   exact mul_le_mul le_rfl (le_exp_log _) mgf_nonneg (exp_pos _).le
 
-/-- **Chernoff bound** on the lower tail of a real random variable. -/
+/-- *Chernoff bound* on the lower tail of a real random variable. -/
 theorem measure_le_le_exp_cgf [IsFiniteMeasure μ] (ε : ℝ) (ht : t ≤ 0)
     (h_int : Integrable (fun ω => exp (t * X ω)) μ) :
     μ.real {ω | X ω ≤ ε} ≤ exp (-t * ε + cgf X μ t) := by

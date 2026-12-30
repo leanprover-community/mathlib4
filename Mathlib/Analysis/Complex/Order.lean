@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.Norm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The partial order on the complex numbers
 
@@ -55,7 +52,7 @@ scoped[ComplexOrder] attribute [instance] Complex.partialOrder
 
 end _root_.ComplexOrder
 
-open ComplexOrder
+open scoped ComplexOrder
 
 theorem le_def {z w : ℂ} : z ≤ w ↔ z.re ≤ w.re ∧ z.im = w.im :=
   Iff.rfl
@@ -130,13 +127,13 @@ lemma re_eq_neg_norm {z : ℂ} : z.re = -‖z‖ ↔ z ≤ 0 := by rw [← neg_e
 
 lemma monotone_ofReal : Monotone ofReal := by
   intro x y hxy
-  simp only [real_le_real, hxy]
+  simp [hxy]
 
 end Complex
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Complex
-open scoped ComplexOrder
+open Complex
+open scoped ComplexOrder Qq
 
 alias ⟨_, ofReal_pos⟩ := zero_lt_real
 alias ⟨_, ofReal_nonneg⟩ := zero_le_real

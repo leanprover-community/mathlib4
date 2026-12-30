@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convolution
 
@@ -21,7 +18,7 @@ well as under the left and right actions on `A`, `B`, and the function argument.
 
 @[expose] public section
 
-open MulOpposite MulAction
+open MulOpposite
 open scoped Pointwise RightActions
 
 namespace Finset

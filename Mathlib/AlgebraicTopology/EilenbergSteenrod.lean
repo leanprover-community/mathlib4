@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ComplexShape
 public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.Topology.Category.TopPair
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Eilenberg-Steenrod homology theories
 
@@ -42,7 +39,7 @@ extends the former by the dimension axiom.
 
 @[expose] public section
 
-open CategoryTheory TopPair ObjectProperty Limits
+open CategoryTheory ObjectProperty Limits
 
 universe u
 

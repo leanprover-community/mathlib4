@@ -17,6 +17,9 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.RingTheory.Algebraic.Pi
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests that instances do not form diamonds -/
 
 /-! ## Scalar action instances -/
@@ -26,30 +29,29 @@ section SMul
 open scoped AddMonoidAlgebra
 
 example : (ZSMul.toSMul : SMul ℤ ℂ) = (Complex.SMul.instSMulRealComplex : SMul ℤ ℂ) := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 example : Module.restrictScalars ℝ ℂ ℂ = Complex.instModule := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
--- fails `with_reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906
 example : Algebra.restrictScalars ℝ ℂ ℂ = Complex.instAlgebraOfReal := by
-  rfl
+  with_implicit rfl
 
 example (α β : Type _) [AddMonoid α] [AddMonoid β] :
     (Prod.instSMul : SMul ℕ (α × β)) = NSMul.toSMul := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 example (α β : Type _) [SubNegMonoid α] [SubNegMonoid β] :
     (Prod.instSMul : SMul ℤ (α × β)) = ZSMul.toSMul := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 example (α : Type _) (β : α → Type _) [∀ a, AddMonoid (β a)] :
     (Pi.instSMul : SMul ℕ (∀ a, β a)) = NSMul.toSMul := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 example (α : Type _) (β : α → Type _) [∀ a, SubNegMonoid (β a)] :
     (Pi.instSMul : SMul ℤ (∀ a, β a)) = ZSMul.toSMul := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 namespace TensorProduct
 
@@ -92,19 +94,19 @@ section Units
 
 example (α : Type _) [Monoid α] :
     (Units.instMulAction : MulAction αˣ (α × α)) = Prod.mulAction := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 example (R α : Type _) (β : α → Type _) [Monoid R] [∀ i, MulAction R (β i)] :
     (Units.instMulAction : MulAction Rˣ (∀ i, β i)) = Pi.mulAction _ := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 example (R α M : Type*) [Monoid R] [Semiring α] [DistribMulAction R α] :
     (Units.instDistribMulAction : DistribMulAction Rˣ α[M]) = AddMonoidAlgebra.distribMulAction := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 /-!
-TODO: https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/units.2Emul_action'.20diamond/near/246402813
-```lean
+TODO: {url}`https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/units.2Emul_action'.20diamond/near/246402813`
+```lean +error
 example {α : Type*} [CommMonoid α] :
     (Units.mulAction' : MulAction αˣ αˣ) = Monoid.toMulAction _ :=
   rfl -- fails
@@ -115,7 +117,7 @@ end Units
 
 example {R S A : Type*} [CommSemiring R] [CommSemiring S] [Semiring A] [Algebra S A] (f : R →+* S) :
     (Algebra.compHom A f).toModule = Module.compHom A f := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 end SMul
 
@@ -125,7 +127,7 @@ section Multiplicative
 
 example : @Monoid.toMulOneClass (Multiplicative ℕ) CommMonoid.toMonoid =
     Multiplicative.mulOneClass := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 end Multiplicative
 
@@ -143,7 +145,7 @@ example {k : Type _} [Semiring k] [Nontrivial k] :
   simp only [SMul.ext_iff, @SMul.smul_eq_hSMul _ _ (_), funext_iff, DFunLike.ext_iff] at h
   replace h := h u (Finsupp.single 1 1) u
   classical
-  rw [comapSMul_single, Finsupp.smul_apply, smul_eq_mul, mul_one, single_eq_same, smul_eq_mul,
+  rw [comapSMul_single, smul_apply, smul_eq_mul, mul_one, single_eq_same, smul_eq_mul,
     single_eq_of_ne hu, MulZeroClass.mul_zero] at h
   exact one_ne_zero h
 
@@ -157,7 +159,7 @@ example {k : Type _} [Semiring k] [Nontrivial kˣ] :
   simp only [SMul.ext_iff, @SMul.smul_eq_hSMul _ _ (_), funext_iff, DFunLike.ext_iff] at h
   replace h := h u (Finsupp.single 1 1) u
   classical
-  rw [comapSMul_single, Finsupp.smul_apply, Units.smul_def, smul_eq_mul, mul_one, single_eq_same,
+  rw [comapSMul_single, smul_apply, Units.smul_def, smul_eq_mul, mul_one, single_eq_same,
     smul_eq_mul, single_eq_of_ne hu, MulZeroClass.mul_zero] at h
   exact one_ne_zero h
 
@@ -187,7 +189,7 @@ example [CommSemiring R] [Nontrivial R] :
   simp_rw [SMul.ext_iff, @SMul.smul_eq_hSMul _ _ (_)] at h
   simpa using congr(($h X 1 1).coeff 0)
 
--- fails `with_reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906
+-- fails `with_implicit` https://github.com/leanprover-community/mathlib4/issues/10906
 /-- `Polynomial.hasSMulPi'` is consistent with `Polynomial.hasSMulPi`. -/
 example [CommSemiring R] [Nontrivial R] :
     Polynomial.hasSMulPi' _ _ _ = (Polynomial.hasSMulPi _ _ : SMul R[X] (R → R[X])) :=
@@ -245,18 +247,15 @@ variable {p : ℕ} [Fact p.Prime]
 example :
     @EuclideanDomain.toCommRing _ (@Field.toEuclideanDomain _ (ZMod.instField p)) =
       ZMod.commRing p := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 set_option backward.isDefEq.respectTransparency false in
--- We need `open Fin.CommRing`, as otherwise `Fin.instCommRing` is not an instance,
--- so `with_reducible_and_instances` doesn't have the desired effect.
-open Fin.CommRing in
 example (n : ℕ) : ZMod.commRing (n + 1) = Fin.instCommRing (n + 1) := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 set_option backward.isDefEq.respectTransparency false in
 example : ZMod.commRing 0 = Int.instCommRing := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 end ZMod
 
@@ -271,11 +270,11 @@ that at least some potential diamonds are avoided. -/
 
 section complexToReal
 
--- fails `with_reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906
 -- the two ways to get `Algebra ℝ ℂ` are definitionally equal
-example : (Algebra.id ℂ).complexToReal = Complex.instAlgebraOfReal := rfl
+example : (Algebra.id ℂ).complexToReal = Complex.instAlgebraOfReal := by
+  with_implicit rfl
 
--- fails `with_reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906
+-- fails `with_implicit` https://github.com/leanprover-community/mathlib4/issues/10906
 /- The complexification of an `ℝ`-algebra `A` (i.e., `ℂ ⊗[ℝ] A`) is a `ℂ`-algebra. Viewing this
 as an `ℝ`-algebra by restricting scalars agrees with the existing `ℝ`-algebra structure on the
 tensor product. -/

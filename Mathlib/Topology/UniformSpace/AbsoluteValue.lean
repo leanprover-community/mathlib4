@@ -19,7 +19,7 @@ follows exactly the same path.
 
 ## References
 
-* [N. Bourbaki, *Topologie générale*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 ## Tags
 
@@ -27,8 +27,6 @@ absolute value, uniform spaces
 -/
 
 @[expose] public section
-
-open Set Filter
 
 open scoped Uniformity
 

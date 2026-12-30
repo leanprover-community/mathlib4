@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.PathCategory.Basic
 /-!
 # Vertex group
 
-This file defines the vertex group (*aka* isotropy group) of a groupoid at a vertex.
+This file defines the vertex group (_aka_ isotropy group) of a groupoid at a vertex.
 
 ## Implementation notes
 

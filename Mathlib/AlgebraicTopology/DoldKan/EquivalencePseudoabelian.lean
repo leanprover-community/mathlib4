@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.DoldKan.Compatibility
 public import Mathlib.AlgebraicTopology.DoldKan.EquivalenceAdditive
 public import Mathlib.CategoryTheory.Idempotents.SimplicialObject
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Dold-Kan correspondence for pseudoabelian categories
 
@@ -40,7 +37,7 @@ the composition of `N₁ : SimplicialObject C ⥤ Karoubi (ChainComplex C ℕ)`
 suppress_compilation
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Idempotents
+open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [Preadditive C]
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Analytic.ConvergenceRadius
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scalar series
 
@@ -32,8 +29,6 @@ This file contains API for analytic functions `∑ cᵢ • xⁱ` defined in ter
 namespace FormalMultilinearSeries
 
 section Field
-
-open ContinuousMultilinearMap
 
 variable {𝕜 : Type*} (E : Type*) [Field 𝕜] [Ring E] [Algebra 𝕜 E] [TopologicalSpace E]
   [IsTopologicalRing E] {c : ℕ → 𝕜}
@@ -162,8 +157,6 @@ theorem ofScalarsSum_unop [T2Space E] (x : Eᵐᵒᵖ) :
 end Field
 
 section Seminormed
-
-open scoped Topology NNReal
 
 variable {𝕜 : Type*} (E : Type*) [NontriviallyNormedField 𝕜] [SeminormedRing E]
     [NormedAlgebra 𝕜 E] (c : ℕ → 𝕜) (n : ℕ)

@@ -9,15 +9,11 @@ public import Mathlib.Data.Set.Lattice.Image
 
 import Mathlib.Data.Nat.Sqrt
 
-set_option doc.verso true
-set_option doc.verso.module false
-set_option doc.verso.suggestions false
-
 /-!
 # Naturals pairing function
 
 This file defines a pairing function for the naturals as follows:
-```text
+```code text
  0  1  4  9 16
  2  3  5 10 17
  6  7  8 11 18
@@ -33,7 +29,7 @@ It has the advantage of being monotone in both directions and sending `⟦0, n^2
 
 assert_not_exists Monoid
 
-open Prod Decidable Function
+open Function
 
 namespace Nat
 

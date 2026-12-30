@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.Embedding.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The restriction functor of an embedding of complex shapes
 
@@ -21,7 +18,7 @@ Given `c` and `c'` complex shapes on two types, and `e : c.Embedding c'`
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

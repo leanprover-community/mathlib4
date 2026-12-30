@@ -12,7 +12,7 @@ public import Mathlib.Topology.Sheaves.Stalks
 # Etale space of a presheaf
 
 Given a presheaf `F` on a topological space `X`,
-its *etale space* is the space of pairs `(base, germ)`,
+its _etale space_ is the space of pairs `(base, germ)`,
 where `base` is a point of `X`, and `germ` is an element of the stalk of `F` at `base`.
 
 This space is equipped with the following topology.

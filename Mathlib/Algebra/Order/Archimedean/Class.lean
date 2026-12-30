@@ -48,7 +48,7 @@ all non-identity elements belong to the same (`Mul`-)`ArchimedeanClass`:
 ## Implementation notes
 
 Archimedean classes are equipped with a linear order, where elements with smaller absolute value
-are placed in a *higher* classes by convention. Ordering backwards this way simplifies
+are placed in a _higher_ classes by convention. Ordering backwards this way simplifies
 formalization of theorems such as the Hahn embedding theorem.
 
 To naturally derive this order, we first define it on the underlying group via the type
@@ -268,8 +268,7 @@ instance : PartialOrder (MulArchimedeanClass M) :=
 noncomputable
 instance : LinearOrder (MulArchimedeanClass M) :=
   open scoped Classical in
-  -- TODO: why does `inferInstanceAs` not work here?
-  fast_instance% (inferInstance : LinearOrder (Antisymmetrization (MulArchimedeanOrder M) (· ≤ ·)))
+  inferInstanceAs% LinearOrder (Antisymmetrization (MulArchimedeanOrder M) (· ≤ ·))
 
 @[to_additive]
 theorem mk_le_mk : mk a ≤ mk b ↔ ∃ n, |b|ₘ ≤ |a|ₘ ^ n := .rfl
@@ -509,7 +508,7 @@ theorem mulArchimedean_of_mk_eq_mk (h : ∀ a ≠ (1 : M), ∀ b ≠ 1, mk a = m
     · use 0
       simpa using hx
     · have hxy : mk x = mk y := h x hx.ne.symm y hy.ne.symm
-      obtain ⟨_, ⟨m, hm⟩⟩ := mk_eq_mk.mp hxy
+      obtain ⟨-, ⟨m, hm⟩⟩ := mk_eq_mk.mp hxy
       rw [mabs_eq_self.mpr hx.le, mabs_eq_self.mpr hy.le] at hm
       exact ⟨m, hm⟩
 

@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Analysis.Matrix.Order
-import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-! # Gram Matrices
 
@@ -29,7 +28,7 @@ Results require `RCLike 𝕜`.
 
 @[expose] public section
 
-open RCLike Real Matrix
+open RCLike
 
 open scoped InnerProductSpace ComplexOrder ComplexConjugate
 

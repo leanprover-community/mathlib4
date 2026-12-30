@@ -36,7 +36,7 @@ to monoid objects.
 
 ## References
 
-See <https://stacks.math.columbia.edu/tag/0FFL>.
+See {url}`https://stacks.math.columbia.edu/tag/0FFL`.
 -/
 
 @[expose] public section
@@ -172,6 +172,10 @@ end
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable {F : C ⥤ D}
     /- unit morphism -/
     (ε : 𝟙_ D ⟶ F.obj (𝟙_ C))
@@ -1321,7 +1325,7 @@ def coreMonoidalTransport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.CoreMon
     congr 1
     slice_lhs 3 4 =>
       rw [← tensorHom_id, tensorHom_comp_tensorHom]
-      simp only [Iso.hom_inv_id_app, Category.id_comp, id_tensorHom]
+      simp
     simp only [Category.assoc]
     rw [← whisker_exchange_assoc]
     simp only [tensor_whiskerLeft, Functor.LaxMonoidal.associativity, Category.assoc,

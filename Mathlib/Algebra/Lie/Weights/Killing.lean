@@ -37,6 +37,10 @@ forms.
 * `LieAlgebra.IsKilling.finrank_rootSpace_eq_one`: root spaces are one-dimensional.
 * `LieAlgebra.IsKilling.lieIdeal_eq_inf_cartan_sup_biSup_rootSpace`: a Lie ideal decomposes as its
   intersection with the Cartan subalgebra plus a sum of root spaces.
+
+## References
+
+* {cite "carter2005"}[R. W. Carter, _Lie algebras of finite and affine type_]
 -/
 
 @[expose] public section
@@ -93,8 +97,7 @@ end IsKilling
 
 section Field
 
-open Module LieModule Set
-open Submodule (span subset_span)
+open LieModule Set
 
 variable [FiniteDimensional K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 
@@ -190,7 +193,6 @@ namespace LieAlgebra
 
 open Module LieModule Set
 open Submodule renaming span → span
-open Submodule renaming subset_span → subset_span
 
 namespace IsKilling
 
@@ -272,7 +274,7 @@ lemma lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg_aux
       LinearMap.BilinForm.apply_toDual_symm_apply (hB := traceForm_cartan_nondegenerate K L H) _ _
     simp [traceForm_comm K L L ⁅e, f⁆, ← traceForm_apply_lie_apply, he, mul_comm _ (α ⟨z, hz⟩), hαz]
 
-/-- This is Proposition 4.18 from [carter2005] except that we use
+/-- This is Proposition 4.18 from {cite "carter2005"}[Carter 2005] except that we use
 `LieModule.exists_forall_lie_eq_smul` instead of Lie's theorem (and so avoid
 assuming `K` has characteristic zero). -/
 lemma cartanEquivDual_symm_apply_mem_corootSpace (α : Weight K H L) :

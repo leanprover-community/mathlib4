@@ -28,7 +28,7 @@ Here is a list of type aliases for `E →L[𝕜] F` endowed with various topolog
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -37,8 +37,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Filter Function Set Topology ContinuousLinearMap
-open scoped UniformConvergence Uniformity
+open Set
+open scoped Topology
 
 section CompactSets
 

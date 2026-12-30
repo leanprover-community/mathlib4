@@ -46,8 +46,8 @@ duplicated.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Incircle_and_excircles
-* https://en.wikipedia.org/wiki/Incenter
+* {url}`https://en.wikipedia.org/wiki/Incircle_and_excircles`
+* {url}`https://en.wikipedia.org/wiki/Incenter`
 -/
 
 @[expose] public section

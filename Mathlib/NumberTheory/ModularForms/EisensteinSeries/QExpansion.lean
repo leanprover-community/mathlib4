@@ -14,9 +14,6 @@ public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
 public import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 public import Mathlib.Tactic.NormNum.Parity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Eisenstein series q-expansions
 
@@ -42,8 +39,7 @@ gives the q-expansion with a Riemann zeta factor, which we simplify using the fo
 
 public section
 
-open Set Metric TopologicalSpace Function Filter Complex ArithmeticFunction
-  ModularForm EisensteinSeries UpperHalfPlane
+open Set Function Filter Complex ModularForm EisensteinSeries UpperHalfPlane
 
 open scoped Real Nat ArithmeticFunction.sigma Topology
 
@@ -153,7 +149,7 @@ private lemma iteratedDerivWithin_tsum_exp_aux_eq {k : ℕ} (hk : 1 ≤ k) (z : 
     rw [iteratedDerivWithin_const_sub hk, iteratedDerivWithin_fun_neg,
       iteratedDerivWithin_const_mul (by simpa using z.coe_im_pos)
         (isOpen_upperHalfPlaneSet.uniqueDiffOn)]
-    · simp only [iteratedDerivWithin_tsum_cexp_eq, neg_mul]
+    · simp [iteratedDerivWithin_tsum_cexp_eq]
     · exact (contDiffOn_tsum_cexp k).contDiffWithinAt (by simpa using z.coe_im_pos)
   have h : -(2 * π * I * (2 * π * I) ^ k) * ∑' (n : ℕ), n ^ k * cexp (2 * π * I * z) ^ n =
         -(2 * π * I) * ∑' n : ℕ, (2 * π * I * n) ^ k * cexp (2 * π * I * z) ^ n := by
@@ -305,8 +301,6 @@ lemma EisensteinSeries.q_expansion_bernoulli {k : ℕ} (hk : 3 ≤ k) (hk2 : Eve
   rw [eisensteinSeries_coeff_identity hk2 (by grind), neg_mul, ← sub_eq_add_neg]
 
 section NonZero
-
-open ModularFormClass
 
 local notation "𝕢" => Periodic.qParam
 

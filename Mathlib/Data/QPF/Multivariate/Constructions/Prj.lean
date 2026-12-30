@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.QPF.Multivariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projection functors as QPFs
 
@@ -23,7 +20,7 @@ universe u v
 
 namespace MvQPF
 
-open MvFunctor
+open scoped MvFunctor
 
 variable {n : ℕ} (i : Fin2 n)
 

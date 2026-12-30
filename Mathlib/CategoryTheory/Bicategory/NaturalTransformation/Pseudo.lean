@@ -31,14 +31,14 @@ See `Pseudofunctor.StrongTrans.categoryStruct`.
 
 ## References
 
-* [Niles Johnson, Donald Yau, *2-Dimensional Categories*](https://arxiv.org/abs/2002.06055)
+* [Niles Johnson, Donald Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055)
 -/
 
 @[expose] public section
 
 namespace CategoryTheory.Pseudofunctor
 
-open Category Bicategory Oplax
+open Category Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

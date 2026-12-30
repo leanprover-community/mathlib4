@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Prime.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Associated elements.
 
@@ -409,8 +406,6 @@ def Associates (M : Type*) [Monoid M] : Type _ :=
   Quotient (Associated.setoid M)
 
 namespace Associates
-
-open Associated
 
 /-- The canonical quotient map from a monoid `M` into the `Associates` of `M` -/
 @[implicit_reducible]

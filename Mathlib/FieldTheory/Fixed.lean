@@ -192,7 +192,7 @@ theorem eval₂ :
     Polynomial.eval₂ (Subring.subtype (FixedPoints.subfield G F).toSubring) x (minpoly G F x) =
       0 := by
   rw [← prodXSubSMul.eval G F x, Polynomial.eval₂_eq_eval_map]
-  simp only [minpoly, Polynomial.map_toSubring]
+  simp [minpoly]
 
 theorem eval₂' :
     Polynomial.eval₂ (Subfield.subtype <| FixedPoints.subfield G F) x (minpoly G F x) = 0 :=
@@ -215,9 +215,9 @@ theorem of_eval₂ (f : Polynomial (FixedPoints.subfield G F))
       QuotientGroup.induction_on y fun g => ?_
   rw [Polynomial.dvd_iff_isRoot, Polynomial.IsRoot.def, MulAction.ofQuotientStabilizer_mk,
     Polynomial.eval_smul',
-    ← IsInvariantSubring.coe_subtypeHom' G (FixedPoints.subfield G F).toSubring,
+    ← IsInvariantSubring.toRingHom_subtypeHom G (FixedPoints.subfield G F).toSubring,
     ← MulSemiringActionHom.coe_polynomial, ← map_smul, smul_polynomial,
-    MulSemiringActionHom.coe_polynomial, IsInvariantSubring.coe_subtypeHom',
+    MulSemiringActionHom.coe_polynomial, IsInvariantSubring.toRingHom_subtypeHom,
     Polynomial.eval_map, Subfield.toSubring_subtype_eq_subtype, hf, smul_zero]
 
 -- Why is this so slow?
@@ -335,8 +335,8 @@ namespace FixedPoints
 
 variable (G F : Type*) [Group G] [Field F] [MulSemiringAction G F]
 
-/-- Let $F$ be a field. Let $G$ be a finite group acting faithfully on $F$.
-Then $[F : F^G] = |G|$. -/
+/-- Let `F` be a field. Let `G` be a finite group acting faithfully on `F`.
+Then $`[F : F^G] = |G|`. -/
 @[stacks 09I3 "second part"]
 theorem finrank_eq_card [Fintype G] [FaithfulSMul G F] :
     finrank (FixedPoints.subfield G F) F = Fintype.card G :=

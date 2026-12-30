@@ -22,9 +22,7 @@ public import Mathlib.Algebra.Polynomial.Degree.Defs
 
 noncomputable section
 
-open AddMonoidAlgebra Finsupp Finset
-
-open Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Fintype.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Computable inverses for injective/surjective functions on finite types
 
@@ -112,8 +109,6 @@ open Finset
 namespace Fintype
 
 section Choose
-
-open Fintype
 
 variable [Fintype α] (p : α → Prop) [DecidablePred p]
 

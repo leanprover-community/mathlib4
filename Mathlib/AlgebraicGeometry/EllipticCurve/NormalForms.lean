@@ -14,7 +14,7 @@ This file defines some normal forms of Weierstrass equations of elliptic curves.
 
 ## Main definitions and results
 
-The following normal forms are in [silverman2009], section III.1, page 42.
+The following normal forms are in {cite "silverman2009"}[Silverman 2009], section III.1, page 42.
 
 * `WeierstrassCurve.IsCharNeTwoNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₂X² + a₄X + a₆`. It is the normal form of characteristic ≠ 2.
@@ -24,7 +24,8 @@ The following normal forms are in [silverman2009], section III.1, page 42.
   it into such normal form (`WeierstrassCurve.exists_variableChange_isCharNeTwoNF`).
   See also `WeierstrassCurve.toCharNeTwoNF` and `WeierstrassCurve.toCharNeTwoNF_spec`.
 
-The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
+The following normal forms are in {cite "silverman2009"}[Silverman 2009], Appendix A,
+Proposition 1.1.
 
 * `WeierstrassCurve.IsShortNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₄X + a₆`. It is the normal form of characteristic ≠ 2 or 3, and
@@ -84,7 +85,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
 
 ## References
 
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 

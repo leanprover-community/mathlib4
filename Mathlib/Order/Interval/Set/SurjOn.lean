@@ -9,9 +9,6 @@ public import Mathlib.Order.Interval.Set.LinearOrder
 
 import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotone surjective functions are surjective on intervals
 
@@ -24,7 +21,7 @@ public section
 
 variable {α : Type*} {β : Type*} [LinearOrder α] [PartialOrder β] {f : α → β}
 
-open Set Function
+open Set
 
 open OrderDual (toDual)
 

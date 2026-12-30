@@ -16,27 +16,30 @@ public import Cache.Requests
 public import Cache.Upload
 public import Cache.Warning
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unit tests for the cache CLI
 
 These tests cover the pure logic of the cache system, including:
 
-- Container model (trust levels, URL shapes)
-- Trust-ordered fallback chains per repo
-- URL construction (`Location`) with support for per-SHA scoping
-- CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
-- `--unsafe` read locations (`readLocationsFrom`) and the
+* Container model (trust levels, URL shapes)
+* Trust-ordered fallback chains per repo
+* URL construction (`Location`) with support for per-SHA scoping
+* CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
+* `--unsafe` read locations (`readLocationsFrom`) and the
   non-default-scope security warning it triggers
-- Decompression-pipeline carry across download rounds (`DecompState`,
+* Decompression-pipeline carry across download rounds (`DecompState`,
   `finalizeDecomp`, `monitorCurl`)
-- Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
+* Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
   miss, skip, or failed, per HTTP status and curl exit code
-- The two retry-flag tiers (`curlRetryArgs`)
-- Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
-- Utility functions (URL extraction, filename hashing, etc.)
-- Module selection for `get` with a module of a downstream project
+* The two retry-flag tiers (`curlRetryArgs`)
+* Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
+* Utility functions (URL extraction, filename hashing, etc.)
+* Module selection for `get` with a module of a downstream project
   (`getHashMemo`, `filterByRootModules`)
-- Module arguments whose root is also a directory of a dependency
+* Module arguments whose root is also a directory of a dependency
   (`leanModulesFromSpec`)
 
 Anything that touches the network is left to CI, which exercises the
@@ -199,7 +202,7 @@ section PerRepoAllowlist
 order and stops at the first hit, so both membership and ordering are part of
 the trust boundary. Key points the tests pin:
 
-- The fork chain leads with `master` (shared upstream deps), then `forks`
+* The fork chain leads with `master` (shared upstream deps), then `forks`
   (PR-specific files).
 -/
 def test_defaultContainersForRepo : IO Unit := do
@@ -243,8 +246,8 @@ def fileURLOf (container? : Option Container) (repo url fileName : String)
 
 /-- URL construction for a cache file. The path shape follows the container
 (`Container.flatPath`), not the repo, so the same repo lands flat in `master`
-and prefixed in `forks`. A `none` container is the user-supplied-URL case
-(`MATHLIB_CACHE_GET_URL` / `_PUT_URL`), where the shape follows the repo alone.
+and prefixed in `forks`. A `none` container is the user-supplied read URL
+(`MATHLIB_CACHE_GET_URL`), which is flat for every repo.
 
 A per-SHA scope (`MATHLIB_CACHE_REPO_SCOPE`) inserts `{sha}` between repo and
 hash on prefixed paths only — `/f/{repo}/{sha}/{hash}` — keeping each commit's
@@ -267,13 +270,12 @@ def test_fileURL : IO Unit := do
   assertEq "forks prefixes by repo for a fork repo"
     "https://cache.example.org/mathlib4-forks/f/alice/mathlib4/abc.ltar"
     (fileURLOf (some .forks) "alice/mathlib4" base "abc.ltar")
-  -- No container (user-supplied URL): the shape follows the repo — flat for the
-  -- canonical repo, prefixed otherwise.
+  -- No container (user-supplied read URL): flat for every repo.
   assertEq "user URL is flat for the canonical repo"
     "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none MATHLIBREPO "https://custom.example/cache" "abc.ltar")
-  assertEq "user URL prefixes by repo for a fork repo"
-    "https://custom.example/cache/f/alice/mathlib4/abc.ltar"
+  assertEq "user URL is flat for a fork repo too"
+    "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none "alice/mathlib4" "https://custom.example/cache" "abc.ltar")
   -- A scope adds a `{sha}` path segment on prefixed paths.
   assertEq "scope adds a SHA segment on a fork path"
@@ -732,8 +734,7 @@ reader off the repo's default trust boundary:
 
 1. a scope is set (`--scope=` or `MATHLIB_CACHE_REPO_SCOPE`) and differs from
    the checked-out HEAD;
-2. `--cache-from=LIST` differs from the repo's default chain (passing the
-   default explicitly is not widening);
+2. `--cache-from=LIST` is not a prefix of the repo's default chain;
 3. `--repo=` is given and differs from the detected git remote, or names a
    non-canonical repo with no detectable remote to compare against.
 
@@ -772,6 +773,17 @@ def test_shouldWarnNonDefaultScope : IO Unit := do
     assertTrue "--cache-from widening the chain warns"
       (← withSuppressedCacheOutput
           (shouldWarnNonDefaultScope none none (some [.master, .forks]) MATHLIBREPO))
+
+    -- A fork can drop the fallback, but skipping master changes which cache serves a hit.
+    assertTrue "--cache-from=master on a fork does not warn"
+      (!(← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.master]) "alice/mathlib4")))
+    assertTrue "--cache-from=forks on a fork warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks]) "alice/mathlib4"))
+    assertTrue "--cache-from reordering the chain warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks, .master]) "alice/mathlib4"))
 
     -- A fork checkout (remote ≠ resolved repo) stays silent without an explicit --repo.
     assertTrue "a fork checkout without --repo does not warn"
@@ -842,6 +854,11 @@ def test_getNonDefaultScopeReason : IO Unit := do
         (getNonDefaultScopeReason none none (some [.forks, .master]) MATHLIBREPO)
     assertTrue "cache-from reason names the container list"
       (reason == "--cache-from=forks, master (explicit container override)")
+
+    let reason ← withSuppressedCacheOutput
+      (getNonDefaultScopeReason none none (some [.forks]) "alice/mathlib4")
+    assertTrue "skipping master on a fork reports the cache-from override"
+      (reason == "--cache-from=forks (explicit container override)")
 
     let reason ← withSuppressedCacheOutput
       (getNonDefaultScopeReason (some "bob/mathlib4") (some "alice/mathlib4") none "bob/mathlib4")
@@ -958,11 +975,11 @@ plain archive without a `.git` directory.
 
 Two distinct failure modes are tested:
 
-* **Nonexistent path** — `IO.Process.output` throws before git even starts
+* *Nonexistent path* — `IO.Process.output` throws before git even starts
   (the OS rejects the invalid cwd). The `try...catch` in `getRemoteRepo` must
   catch the exception and return `none`.
 
-* **Non-git directory** — git runs successfully but the path is not a repo, so
+* *Non-git directory* — git runs successfully but the path is not a repo, so
   every git command exits non-zero. The existing exit-code checks already handle
   this path; the test pins that `none` is returned here too.
 
@@ -1002,9 +1019,9 @@ including inside dependency builds where the checkout may not be a git repo (or
 may lack a local `master`). Both failure modes degrade to `false` (= "not an
 ancestor", so the caller keeps its default behavior):
 
-* **Nonexistent path** — `IO.Process.output` throws before git starts; the
+* *Nonexistent path* — `IO.Process.output` throws before git starts; the
   `try...catch` must intercept it.
-* **Non-git directory** — git runs but exits non-zero; the `exitCode == 0`
+* *Non-git directory* — git runs but exits non-zero; the `exitCode == 0`
   check returns `false`.
 
 The positive topology cases (HEAD on master ⇒ `true`; diverged branch ⇒ `false`)
@@ -1116,8 +1133,8 @@ typo like `--scoop=abc` doesn't silently disable the scope flag.
 
 The recognition rule:
 
-- A named option matches if `--{name}=` is a prefix of the token.
-- A flag matches if the token is exactly `--{name}` (no `=`).
+* A named option matches if `--{name}=` is a prefix of the token.
+* A flag matches if the token is exactly `--{name}` (no `=`).
 
 These tests pin the contract so a future refactor can't accidentally accept
 unknown options or reject known ones. -/
@@ -1170,12 +1187,12 @@ def test_isKnownOpt : IO Unit := do
 /-- `parseNamedOpt` extracts the value of a `--name=value` option from a
 list of args. The rules tests pin:
 
-- Missing option → `none`.
-- Single occurrence → the value after `=`.
-- Empty value (`--scope=`) → `some ""` (caller decides what to do).
-- Multiple occurrences → the *last* one wins (`findRev?`). This mirrors
+* Missing option → `none`.
+* Single occurrence → the value after `=`.
+* Empty value (`--scope=`) → `some ""` (caller decides what to do).
+* Multiple occurrences → the _last_ one wins (`findRev?`). This mirrors
   conventional shell semantics where `--scope=a --scope=b` resolves to `b`.
-- Non-matching args are ignored, even if they look similar (e.g.,
+* Non-matching args are ignored, even if they look similar (e.g.,
   `--scope-other=` is a different option name).
 -/
 def test_parseNamedOpt : IO Unit := do
@@ -1645,7 +1662,7 @@ def test_s3CurlArgs : IO Unit := do
   assertTrue "overwrite drops If-None-Match" (!s3Static.contains "If-None-Match: *")
 
 /-- The transfer-tool policy for the s3 backend: rclone when available, curl
-otherwise; MATHLIB_CACHE_PUT_FORCE_CURL selects curl regardless. The azure
+otherwise; `MATHLIB_CACHE_PUT_FORCE_CURL` selects curl regardless. The azure
 backend has no policy to test: it always transfers with curl
 (`azurePutStaged`). -/
 def test_s3UploadToolFrom : IO Unit := do
@@ -1900,19 +1917,19 @@ def test_readLocationsFrom : IO Unit := do
   assertTrue "unsafe scopes have no effect without forks"
     (paths (readLocationsFrom "Alice/Mathlib4" [(some .master, "U_m")] none ["abc3", "abc4"]) ==
       [("U_m/mathlib4-master/f/x.ltar", none)])
-  assertTrue "a fork endpoint retains its explicit scope"
+  assertTrue "a fork endpoint is flat and takes no explicit scope"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
       (some "abc1") [] (some "abc2")) ==
-      [("U_e/f/alice/mathlib4/abc1/x.ltar", some "abc1")])
+      [("U_e/f/x.ltar", none)])
   assertTrue "an endpoint does not inherit the forks HEAD fallback"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      none [] (some "abc2")) == [("U_e/f/alice/mathlib4/x.ltar", none)])
+      none [] (some "abc2")) == [("U_e/f/x.ltar", none)])
   assertTrue "a canonical endpoint stays flat and has no commit scope"
     (paths (readLocationsFrom MATHLIBREPO [(none, "U_e")] (some "abc1") []) ==
       [("U_e/f/x.ltar", none)])
   assertTrue "unsafe scopes do not expand an endpoint"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      (some "abc1") ["abc3", "abc4"]) == [("U_e/f/alice/mathlib4/x.ltar", none)])
+      (some "abc1") ["abc3", "abc4"]) == [("U_e/f/x.ltar", none)])
   assertTrue "an empty chain gives no locations"
     ((readLocationsFrom "Alice/Mathlib4" [] (some "abc1") ["abc3"]).isEmpty)
 

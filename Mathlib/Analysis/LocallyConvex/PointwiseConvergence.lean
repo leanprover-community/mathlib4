@@ -91,7 +91,8 @@ section ContinuousLinearMap
 variable [AddCommGroup D] [TopologicalSpace D] [Module 𝕜₃ D]
   [NormedAddCommGroup G] [NormedSpace 𝕜₂ G]
 
-open NNReal ContinuousLinearMap
+open ContinuousLinearMap
+open scoped NNReal
 
 variable (F G) in
 /--

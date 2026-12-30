@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Square root on `RCLike`
 
@@ -23,7 +20,7 @@ This file contains the definitions `Complex.sqrt` and `RCLike.sqrt` and builds b
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-open ComplexOrder
+open scoped ComplexOrder
 
 /-- The square root of a complex number. -/
 noncomputable def Complex.sqrt (a : ℂ) : ℂ := a ^ (2⁻¹ : ℂ)

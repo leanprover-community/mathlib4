@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 /-!
 # Bases of dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to R`.
 This file concerns bases on dual vector spaces.
 
 ## Main definitions
@@ -34,7 +34,7 @@ This file concerns bases on dual vector spaces.
 
 @[expose] public section
 
-open Module Submodule LinearMap Function
+open Submodule LinearMap Function
 
 noncomputable section
 
@@ -55,7 +55,7 @@ def toDual : M →ₗ[R] Module.Dual R M :=
 
 theorem toDual_apply (i j : ι) : b.toDual (b i) (b j) = if i = j then 1 else 0 := by
   rw [toDual, constr_basis b, constr_basis b]
-  simp only [eq_comm]
+  simp [eq_comm]
 
 @[simp]
 theorem toDual_linearCombination_left (f : ι →₀ R) (i : ι) :
@@ -163,6 +163,7 @@ theorem toDual_toDual : b.dualBasis.toDual.comp b.toDual = Dual.eval R M := by
   refine b.ext fun i => b.dualBasis.ext fun j => ?_
   rw [LinearMap.comp_apply, toDual_apply_left, coe_toDual_self, ← coe_dualBasis,
     Dual.eval_apply, Basis.repr_self, Finsupp.single_apply, dualBasis_apply_self]
+  exact if_congr eq_comm rfl rfl
 
 end Finite
 
@@ -228,8 +229,6 @@ end DualBases
 
 namespace Module.DualBases
 
-open LinearMap
-
 variable {R M ι : Type*}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable {e : ι → M} {ε : ι → Dual R M}
@@ -252,8 +251,6 @@ def lc {ι} (e : ι → M) (l : ι →₀ R) : M :=
 theorem lc_def (e : ι → M) (l : ι →₀ R) : lc e l = Finsupp.linearCombination R e l :=
   rfl
 
-open Module
-
 variable (h : DualBases e ε)
 include h
 
@@ -269,7 +266,7 @@ theorem coeffs_lc (l : ι →₀ R) : h.coeffs (DualBases.lc e l) = l := by
   ext i
   rw [h.coeffs_apply, h.dual_lc]
 
-/-- For any `m : M n`, $\sum_{p ∈ Q n} (ε p m) • e p = m$ -/
+/-- For any `m : M n`, $`\sum_{p ∈ Q n} (ε p m) • e p = m` -/
 @[simp]
 theorem lc_coeffs (m : M) : DualBases.lc e (h.coeffs m) = m := h.total <| by simp [h.dual_lc]
 

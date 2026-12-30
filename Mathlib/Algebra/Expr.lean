@@ -8,7 +8,6 @@ module
 public import Qq
 
 import Mathlib.Init
-import Qq.Typ
 
 /-! # Helpers to invoke functions involving algebra at tactic time
 
@@ -16,7 +15,7 @@ This file provides instances on `x y : Q($α)` such that `x + y = q($x + $y)`.
 -/
 
 @[expose] public section
-open Qq
+open scoped Qq
 
 /-- Produce a `One` instance for `Q($α)` such that `1 : Q($α)` is `q(1 : $α)`. -/
 @[instance_reducible]

@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete subgroups of topological groups
 
@@ -22,7 +19,7 @@ be used in other files without requiring lots of group-theoretic imports.
 
 @[expose] public section
 
-open Filter Topology
+open Filter
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
@@ -69,7 +66,6 @@ lemma Subgroup.discreteTopology_iff_of_finiteIndex {H : Subgroup G} [H.FiniteInd
 @[to_additive]
 lemma Subgroup.discreteTopology_iff_of_isFiniteRelIndex {H K : Subgroup G} (hHK : H ≤ K)
     [IsFiniteRelIndex H K] : DiscreteTopology H ↔ DiscreteTopology K := by
-  have : (H.subgroupOf K).FiniteIndex := IsFiniteRelIndex.to_finiteIndex_subgroupOf
   rw [← (subgroupOfContinuousMulEquivOfLe hHK).discreteTopology_iff,
     discreteTopology_iff_of_finiteIndex]
 

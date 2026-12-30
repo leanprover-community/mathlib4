@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Group.PowIterate
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
 
 import Mathlib.Algebra.Group.FunLike
-import Mathlib.Algebra.GroupWithZero.InjSurj
-import Mathlib.Algebra.GroupWithZero.Pi
 
 /-! # Group with zero instances for `FunLike` types
 In this file we define various instances related to `GroupWithZero` for `FunLike` types.
@@ -18,7 +16,7 @@ There are two different variants: either the multiplication is given by composit
 pointwise multiplication.
 
 Note that currently, these are not registered as instances, but only `abbrev`s to avoid long
-typeclass searches. See note [IsApply classes].
+typeclass searches. See {library_note}`IsApply classes`.
 -/
 
 @[expose] public section

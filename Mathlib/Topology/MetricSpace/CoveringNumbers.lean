@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2025 Rémy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Rémy Degenne, Markus Himmel, Lorenzo Luccioli, Alessio Rondelli, Etienne Marion
+Authors: Rémy Degenne, Julia Himmel, Lorenzo Luccioli, Alessio Rondelli, Etienne Marion
 -/
 module
 
@@ -49,13 +49,13 @@ in the set), but we have the following inequality:
 
 ## References
 
-* [R. Vershynin, *High-dimensional probability*][vershynin2018high]
+* {cite "vershynin2018high"}[R. Vershynin, _High-Dimensional Probability_]
 -/
 
 @[expose] public section
 
 open Set
-open scoped ENNReal NNReal
+open scoped NNReal
 
 namespace Metric
 
