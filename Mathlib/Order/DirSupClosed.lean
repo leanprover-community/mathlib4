@@ -5,11 +5,10 @@ Authors: Christopher Hoskin, Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.Order.UpperLower.Basic
 
 import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Order.UpperLower.Basic
 
 /-!
 # Sets closed under directed suprema
