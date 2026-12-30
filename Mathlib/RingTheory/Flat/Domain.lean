@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Flat.Localization
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Flat modules in domains
 
@@ -27,7 +24,8 @@ variable {R M N : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
 variable [AddCommGroup N] [Module R N]
 variable {P Q : Type*} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
 
-open TensorProduct Function
+open Function
+open scoped TensorProduct
 
 attribute [local instance 1100] Module.Free.of_divisionRing Module.Flat.of_free in
 /-- Tensor product of injective maps over domains are injective under some flatness conditions.
@@ -53,10 +51,7 @@ lemma TensorProduct.map_injective_of_flat_flat_of_isDomain
     ← @LinearMap.coe_restrictScalars R K]
   congr! 1
   ext p q
-  -- `simp` solves the goal but it times out
-  change (1 : K) ⊗ₜ[R] (f p ⊗ₜ[R] g q) = (AlgebraTensorModule.assoc R R K K M N)
-    (((1 : K) • (algebraMap R K) 1 ⊗ₜ[R] f p) ⊗ₜ[R] g q)
-  simp only [map_one, one_smul, AlgebraTensorModule.assoc_tmul]
+  simp
 
 variable {ι κ : Type*} {v : ι → M} {w : κ → N} {s : Set ι} {t : Set κ}
 

@@ -20,10 +20,12 @@ with the full subcategory defined by `t.heart`, we introduce a typeclass
 the full subcategory `t.heart`.
 
 ## TODO (@joelriou)
+
 * Show that the heart is an abelian category.
 
 ## References
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982]
+
+* {cite "bbd-1982"}[A. A. Beilinson, J. Bernstein, P. Deligne, O. Gabber, _Faisceaux pervers_]
 -/
 
 @[expose] public section
@@ -32,7 +34,7 @@ universe v' u' v u
 
 namespace CategoryTheory.Triangulated.TStructure
 
-open Pretriangulated Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Canonical
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Grothendieck Topology and Sheaves on the Category of Types
 
@@ -21,7 +18,6 @@ Then we prove that the topology defined is the canonical topology.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -62,7 +58,7 @@ theorem Presieve.isSheaf_yoneda' {α : Type u} :
       convert!
         ConcreteCategory.congr_hom (hx (𝟙 _) (↾fun _ => z) (hs <| f z) h rfl) PUnit.unit using 1,
       fun f hf => ConcreteCategory.hom_ext _ _ fun y => by
-        convert! ConcreteCategory.congr_hom (hf _ (hs y)) PUnit.unit⟩
+        exact ConcreteCategory.congr_hom (hf _ (hs y)) PUnit.unit⟩
 
 /-- The sheaf condition for `yoneda'`. -/
 theorem Presheaf.isSheaf_yoneda' {α : Type u} :
@@ -108,7 +104,7 @@ noncomputable def typesGlue (S : Type uᵒᵖ ⥤ Type u)
 theorem eval_typesGlue {S hs α} (f) : eval.{u} S α (typesGlue S hs α f) = f := by
   funext x
   apply (IsSheafFor.valid_glue _ _ _ ⟨PUnit.unit, fun _ => Subsingleton.elim _ _⟩).trans
-  convert! congr($(S.map_id _) _)
+  exact congr($(S.map_id _) _)
 
 theorem typesGlue_eval {S hs α} (s) : typesGlue.{u} S hs α (eval S α s) = s := by
   apply (hs.isSheafFor _ (generate_discretePresieve_mem α)).isSeparatedFor.ext
@@ -149,15 +145,15 @@ noncomputable def equivYoneda (S : Type uᵒᵖ ⥤ Type u)
 /-- Given a sheaf `S`, construct an isomorphism `S ≅ [-, S(*)]`. -/
 @[simps]
 noncomputable def equivYoneda' (S : Sheaf typesGrothendieckTopology (Type u)) :
-    S ≅ yoneda'.obj (S.1.obj (op (PUnit))) where
-  hom := ⟨(equivYoneda S.1 S.2).hom⟩
-  inv := ⟨(equivYoneda S.1 S.2).inv⟩
-  hom_inv_id := by ext1; apply (equivYoneda S.1 S.2).hom_inv_id
-  inv_hom_id := by ext1; apply (equivYoneda S.1 S.2).inv_hom_id
+    S ≅ yoneda'.obj (S.obj.obj (op (PUnit))) where
+  hom := ⟨(equivYoneda S.obj S.property).hom⟩
+  inv := ⟨(equivYoneda S.obj S.property).inv⟩
+  hom_inv_id := by ext1; apply (equivYoneda S.obj S.property).hom_inv_id
+  inv_hom_id := by ext1; apply (equivYoneda S.obj S.property).inv_hom_id
 
 theorem eval_app (S₁ S₂ : Sheaf typesGrothendieckTopology (Type u)) (f : S₁ ⟶ S₂)
-    (α : Type u) (s : S₁.1.obj (op α)) (x : α) :
-    eval S₂.1 α (f.hom.app (op α) s) x = f.hom.app (op PUnit) (eval S₁.1 α s x) :=
+    (α : Type u) (s : S₁.obj.obj (op α)) (x : α) :
+    eval S₂.obj α (f.hom.app (op α) s) x = f.hom.app (op PUnit) (eval S₁.obj α s x) :=
   congr($(f.hom.naturality (↾fun _ => x).op) s).symm
 
 set_option backward.defeqAttrib.useBackward true in
@@ -201,8 +197,7 @@ theorem typesGrothendieckTopology_eq_canonical :
       fun β f hf => by
         dsimp
         ext y
-        exact hsx.elim <| S.2 hf (↾fun _ => y)
+        exact hsx.elim <| S.downward_closed hf (↾fun _ => y)
   simp [ConcreteCategory.hom_ext_iff] at this
-
 
 end CategoryTheory

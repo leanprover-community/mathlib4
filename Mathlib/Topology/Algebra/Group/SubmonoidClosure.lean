@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Order.Filter.AtTopBot.Group
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological closure of the submonoid closure
 
@@ -27,7 +24,6 @@ each `x^m`, `m : ℤ` is a limit point (`MapClusterPt`) of the sequence `x^n`, `
 public section
 
 open Filter Function Set
-open scoped Topology
 
 variable {G : Type*}
 

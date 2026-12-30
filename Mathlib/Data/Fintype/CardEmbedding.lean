@@ -6,9 +6,9 @@ Authors: Eric Rodriguez
 module
 
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Logic.Equiv.Embedding
 
 import Mathlib.Data.Set.Finite.Range
+import Mathlib.Logic.Equiv.Embedding
 
 /-!
 # Number of embeddings
@@ -18,14 +18,11 @@ This file establishes the cardinality of `α ↪ β` in full generality.
 
 public section
 
-
 local notation "|" x "|" => Finset.card x
 
 local notation "‖" x "‖" => Fintype.card x
 
 open Function
-
-open Nat
 
 namespace Fintype
 

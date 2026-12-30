@@ -13,14 +13,15 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 # Finitely generated subalgebras of a base change obtained from an element
 
 ## Main results
-- `exists_fg_and_mem_baseChange`: given an element `x` of a tensor product `A ⊗[R] B` of two
+
+* `exists_fg_and_mem_baseChange`: given an element `x` of a tensor product `A ⊗[R] B` of two
   `R`-algebras `A` and `B`, there exists a finitely generated subalgebra `C` of `B` such that `x`
   is contained in `C ⊗[R] B`.
 -/
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 lemma exists_fg_and_mem_baseChange {R A B : Type*} [CommSemiring R]
     [CommSemiring A] [Semiring B] [Algebra R A] [Algebra R B] (x : A ⊗[R] B) :

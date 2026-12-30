@@ -54,7 +54,7 @@ Cantor-Bendixson derivative sequence of a closed set.
 
 @[expose] public section
 
-open Set Cardinal Order OrdinalApprox Function
+open Set Order OrdinalApprox Function
 
 universe u
 
@@ -238,7 +238,7 @@ alias CantorBendixson.perfectKernel_eq_iteratedDerivedSet_of_mem_fixedPoints :=
 theorem _root_.Perfect.subset_perfectKernel {P : Set X} (hP : Perfect P) (hPs : P ⊆ s) :
     P ⊆ perfectKernel s := by
   refine subset_iInter fun i => ?_
-  rw [← hP.acc.iteratedDerivedSet_eq i]
+  rw [← hP.preperfect.iteratedDerivedSet_eq i]
   exact iteratedDerivedSet_monotone hPs i
 
 /-- The perfect kernel of a closed set is perfect. -/

@@ -24,7 +24,6 @@ so the objects in it are really `AddCommGrpCat.of (H F n)`). To do this, you can
 * `CategoryTheory.Sheaf.H.longSequence`: Given a short exact sequence of sheaves `S`, this
   is the long exact sequence:
   `Hⁿ(S.X₁) ⟶ Hⁿ(S.X₂) ⟶ Hⁿ(S.X₃) ⟶ Hⁿ⁺¹(S.X₁) ⟶ Hⁿ⁺¹(S.X₂) ⟶ Hⁿ⁺¹(S.X₃)`
-
 * `CategoryTheory.Sheaf.H.longSequenceHom`: Given a morphism of short exact sequences of sheaves
   `f : S₁ ⟶ S₂`, this is the induced morphism between their long exact sequences. On each object,
   it is just `CategoryTheory.Sheaf.H.map` applied to the corresponding morphism in `f`. E.g. the
@@ -47,7 +46,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 namespace Sheaf
 
-variable [HasSheafify J AddCommGrpCat.{w}] [HasExt.{w'} (Sheaf J AddCommGrpCat.{w})]
+variable [HasSheafify J AddCommGrpCat.{w}]
+  [HasExt.{w', max u w, max (max u v) (w + 1)} (Sheaf J AddCommGrpCat.{w})]
 
 variable {S : ShortComplex (Sheaf J AddCommGrpCat.{w})} (hS : S.ShortExact) (n₀ n₁ : ℕ)
   (h : n₀ + 1 = n₁)
@@ -73,8 +73,6 @@ noncomputable abbrev longSequence (h : n₀ + 1 = n₁ := by lia) :
     ComposableArrows AddCommGrpCat.{w'} 5 := ComposableArrows.mk₅
   (ofHom (map S.f n₀)) (ofHom (map S.g n₀)) (ofHom (δ hS n₀ n₁ h))
   (ofHom (map S.f n₁)) (ofHom (map S.g n₁))
-
-open ComposableArrows
 
 theorem longSequence_exact : (longSequence hS n₀ n₁ h).Exact :=
   Ext.covariantSequence_exact _ hS n₀ n₁ h

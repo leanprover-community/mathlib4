@@ -23,7 +23,6 @@ This file defines rays in modules.
 
 * `SameRay`: two vectors belong to the same ray if they are proportional with a nonnegative
   coefficient.
-
 * `Module.Ray` is a type for the equivalence class of nonzero vectors in a module with some
   common positive multiple.
 -/
@@ -244,7 +243,7 @@ instance RayVector.Setoid : Setoid (RayVector R M) where
   iseqv :=
     ⟨fun _ => SameRay.refl _, fun h => h.symm, by
       intro x y z hxy hyz
-      exact hxy.trans hyz fun hy => (y.2 hy).elim⟩
+      exact hxy.trans hyz fun hy => (y.property hy).elim⟩
 
 /-- A ray (equivalence class of nonzero vectors with common positive multiples) in a module. -/
 def Module.Ray :=
@@ -476,7 +475,7 @@ variable {M : Type*} [AddCommGroup M] [Module R M]
 /-- `SameRay` follows from membership of `MulAction.orbit` for the `Units.posSubgroup`. -/
 theorem sameRay_of_mem_orbit {v₁ v₂ : M} (h : v₁ ∈ MulAction.orbit (Units.posSubgroup R) v₂) :
     SameRay R v₁ v₂ := by
-  rcases h with ⟨⟨r, hr : 0 < r.1⟩, rfl : r • v₂ = v₁⟩
+  rcases h with ⟨⟨r, hr : 0 < r.val⟩, rfl : r • v₂ = v₁⟩
   exact SameRay.sameRay_pos_smul_left _ hr
 
 /-- Scaling by an inverse unit is the same as scaling by itself. -/
@@ -547,7 +546,7 @@ theorem units_smul_eq_self_iff {u : Rˣ} {v : Module.Ray R M} : u • v = v ↔ 
   simp only [smul_rayOfNeZero, ray_eq_iff, Units.smul_def, sameRay_smul_left_iff_of_ne hv u.ne_zero]
 
 @[simp]
-theorem units_smul_eq_neg_iff {u : Rˣ} {v : Module.Ray R M} : u • v = -v ↔ u.1 < 0 := by
+theorem units_smul_eq_neg_iff {u : Rˣ} {v : Module.Ray R M} : u • v = -v ↔ u.val < 0 := by
   rw [← neg_inj, neg_neg, ← Module.Ray.neg_units_smul, units_smul_eq_self_iff, Units.val_neg,
     neg_pos]
 
@@ -559,7 +558,7 @@ theorem sameRay_or_sameRay_neg_iff_not_linearIndependent {x y : M} :
   by_cases hy : y = 0; · simpa [hy] using fun h : LinearIndependent R ![x, 0] => h.ne_zero 1 rfl
   simp_rw [Fintype.not_linearIndependent_iff]
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · rcases h with ((hx0 | hy0 | ⟨r₁, r₂, hr₁, _, h⟩) | (hx0 | hy0 | ⟨r₁, r₂, hr₁, _, h⟩))
+  · rcases h with ((hx0 | hy0 | ⟨r₁, r₂, hr₁, -, h⟩) | (hx0 | hy0 | ⟨r₁, r₂, hr₁, -, h⟩))
     · exact False.elim (hx hx0)
     · exact False.elim (hy hy0)
     · refine ⟨![r₁, -r₂], ?_⟩

@@ -20,6 +20,7 @@ The categories of bundled ring objects and bundled commutative ring objects are
 denoted `RingObjCat C` and `CommRingObjCat C` respectively.
 
 ## TODO
+
 * develop the theory of bimonoidal categories and relate this with `Rig`-objects
 -/
 
@@ -29,7 +30,8 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory CartesianMonoidalCategory
+open CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 

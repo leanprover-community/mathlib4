@@ -27,8 +27,8 @@ submonoid, then your localization is trivial (see `IsLocalization.uniqueOfZeroMe
 
 public section
 
-
-open Cardinal nonZeroDivisors
+open Cardinal
+open scoped nonZeroDivisors
 
 universe u v
 

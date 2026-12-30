@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.FinMeasAdditive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension from set functions to integrable simple functions
 
@@ -23,7 +20,8 @@ the continuous linear map `L1.SimpleFunc.setToL1SCLM`.
 
 noncomputable section
 
-open Set ENNReal
+open Set
+open scoped ENNReal
 
 namespace MeasureTheory
 

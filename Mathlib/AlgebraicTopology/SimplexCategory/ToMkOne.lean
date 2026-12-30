@@ -39,7 +39,7 @@ def toMk₁ {n : ℕ} (i : Fin (n + 2)) : ⦋n⦌ ⟶ ⦋1⦌ :=
 lemma toMk₁_apply {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
   dsimp% toMk₁ i j = if j.castSucc < i then 0 else 1 := rfl
 
-#adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+#adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
 (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed the goals in
 the four lemmas below. It is not yet clear whether this is due to defeq abuse in Mathlib or a
 problem in the new canonicalizer; a minimization would help. The original proof was: `grind` -/
@@ -109,7 +109,7 @@ lemma toMk₁_injective {n : ℕ} : Function.Injective (toMk₁ (n := n)) := by
   intro i j h
   wlog hij : i < j generalizing i j
   · grind
-  have := congr($h ⟨i.1, lt_of_lt_of_le hij (by dsimp; lia)⟩)
+  have := congr($h ⟨i.val, lt_of_lt_of_le hij (by dsimp; lia)⟩)
   simp [toMk₁_apply, ite_eq_left hij] at this
 
 lemma toMk₁_surjective {n : ℕ} : Function.Surjective (toMk₁ (n := n)) := by
@@ -125,7 +125,7 @@ lemma toMk₁_surjective {n : ℕ} : Function.Surjective (toMk₁ (n := n)) := b
         not_lt] at h
       obtain ⟨j, hj, hij⟩ := h
       have := f.toOrderHom.monotone hij
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
       the new canonicalizer; a minimization would help. The original proof was:
@@ -137,7 +137,7 @@ lemma toMk₁_surjective {n : ℕ} : Function.Surjective (toMk₁ (n := n)) := b
     rw [ite_eq_left (by simp)]
     obtain ⟨j, hj⟩ : ∃ (j : Fin 2), f i = j := ⟨_, rfl⟩
     fin_cases j
-    · #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    · #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
       the new canonicalizer; a minimization would help. The original proof was: `grind` -/

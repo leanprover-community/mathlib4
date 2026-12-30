@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.OuterMeasure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `ℝ≥0∞`-module of measures
 
@@ -22,7 +19,7 @@ measure, module
 
 @[expose] public section
 
-open Set Function
+open Set
 open scoped NNReal ENNReal
 
 namespace MeasureTheory.Measure
