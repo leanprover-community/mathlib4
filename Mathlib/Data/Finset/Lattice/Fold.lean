@@ -32,10 +32,9 @@ namespace Finset
 
 /-! ## sup and inf -/
 
-section Sup
+section Bot
 
--- TODO: define with just `[Bot α]` where some lemmas hold without requiring `[OrderBot α]`
-variable [SemilatticeSup α] [OrderBot α]
+variable [SemilatticeSup α] [Bot α]
 
 /-- Supremum of a finite set: `sup {a, b, c} f = f a ⊔ f b ⊔ f c` -/
 @[to_dual /-- Infimum of a finite set: `inf {a, b, c} f = f a ⊓ f b ⊓ f c` -/]
@@ -69,6 +68,78 @@ theorem sup_image [DecidableEq β] (s : Finset γ) (f : γ → β) (g : β → �
 theorem sup_map (s : Finset γ) (f : γ ↪ β) (g : β → α) : (s.map f).sup g = s.sup (g ∘ f) :=
   fold_map
 
+@[to_dual inf_le]
+theorem le_sup {b : β} (hb : b ∈ s) : f b ≤ s.sup f :=
+  Multiset.le_sup <| Multiset.mem_map.2 ⟨b, hb, rfl⟩
+
+@[to_dual]
+theorem sup_congr {f g : β → α} (hs : s₁ = s₂) (hfg : ∀ a ∈ s₂, f a = g a) :
+    s₁.sup f = s₂.sup g := by
+  subst hs
+  exact Finset.fold_congr hfg
+
+@[to_dual (attr := simp)]
+theorem _root_.map_finset_sup [SemilatticeSup β] [Bot β]
+    [FunLike F α β] [SupBotHomClass F α β]
+    (f : F) (s : Finset ι) (g : ι → α) : f (s.sup g) = s.sup (f ∘ g) :=
+  Finset.cons_induction_on s (map_bot f) fun i s _ h => by
+    rw [sup_cons, sup_cons, map_sup, h, Function.comp_apply]
+
+@[to_dual]
+theorem sup_ite (p : β → Prop) [DecidablePred p] :
+    (s.sup fun i => ite (p i) (f i) (g i)) = (s.filter p).sup f ⊔ (s.filter fun i => ¬p i).sup g :=
+  fold_ite _
+
+@[to_dual (attr := simp)]
+theorem sup_attach (s : Finset β) (f : β → α) : (s.attach.sup fun x => f x) = s.sup f :=
+  (s.attach.sup_map (Function.Embedding.subtype _) f).symm.trans <| congr_arg _ attach_map_val
+
+theorem sup_sdiff_right {α β : Type*} [GeneralizedBooleanAlgebra α] (s : Finset β) (f : β → α)
+    (a : α) : (s.sup fun b => f b \ a) = s.sup f \ a := by
+  induction s using Finset.cons_induction with
+  | empty => rw [sup_empty, sup_empty, bot_sdiff]
+  | cons _ _ _ h => rw [sup_cons, sup_cons, h, sup_sdiff]
+
+@[to_dual]
+theorem apply_sup_eq_sup_comp [SemilatticeSup γ] [Bot γ] {s : Finset β} {f : β → α} (g : α → γ)
+    (g_sup : ∀ x y, g (x ⊔ y) = g x ⊔ g y) (bot : g ⊥ = ⊥) : g (s.sup f) = s.sup (g ∘ f) :=
+  Finset.cons_induction_on s bot fun c t hc ih => by
+    rw [sup_cons, sup_cons, g_sup, ih, Function.comp_apply]
+
+@[simp]
+theorem sup_toFinset {α β} [DecidableEq β] (s : Finset α) (f : α → Multiset β) :
+    (s.sup f).toFinset = s.sup fun x => (f x).toFinset :=
+  apply_sup_eq_sup_comp Multiset.toFinset toFinset_union rfl
+
+@[to_dual]
+theorem _root_.List.foldr_sup_eq_sup_toFinset [DecidableEq α] (l : List α) :
+    l.foldr (· ⊔ ·) ⊥ = l.toFinset.sup id := by
+  rw [← coe_fold_r, ← Multiset.fold_dedup_idem, sup_def, ← List.toFinset_coe, toFinset_val,
+    Multiset.map_id]
+  rfl
+
+@[to_dual]
+theorem sup_induction {p : α → Prop} (hb : p ⊥) (hp : ∀ a₁, p a₁ → ∀ a₂, p a₂ → p (a₁ ⊔ a₂))
+    (hs : ∀ b ∈ s, p (f b)) : p (s.sup f) := by
+  induction s using Finset.cons_induction with
+  | empty => exact hb
+  | cons _ _ _ ih =>
+    simp only [sup_cons, forall_mem_cons] at hs ⊢
+    exact hp _ hs.1 _ (ih hs.2)
+
+-- If we acquire sublattices
+-- the hypotheses should be reformulated as `s : SubsemilatticeSupBot`
+@[to_dual]
+theorem sup_mem (s : Set α) (w₁ : ⊥ ∈ s) (w₂ : ∀ x ∈ s, ∀ y ∈ s, x ⊔ y ∈ s)
+    {ι : Type*} (t : Finset ι) (p : ι → α) (h : ∀ i ∈ t, p i ∈ s) : t.sup p ∈ s :=
+  @sup_induction _ _ _ _ _ _ (· ∈ s) w₁ w₂ h
+
+end Bot
+
+section OrderBot
+
+variable [SemilatticeSup α] [OrderBot α] {s s₁ s₂ : Finset β} {f g : β → α} {a : α}
+
 @[to_dual (attr := simp)]
 theorem sup_singleton {b : β} : ({b} : Finset β).sup f = f b :=
   Multiset.sup_singleton
@@ -81,22 +152,9 @@ theorem sup_sup : s.sup (f ⊔ g) = s.sup f ⊔ s.sup g := by
     rw [sup_cons, sup_cons, sup_cons, ih]
     exact sup_sup_sup_comm _ _ _ _
 
-@[to_dual]
-theorem sup_congr {f g : β → α} (hs : s₁ = s₂) (hfg : ∀ a ∈ s₂, f a = g a) :
-    s₁.sup f = s₂.sup g := by
-  subst hs
-  exact Finset.fold_congr hfg
-
-@[to_dual (attr := simp)]
-theorem _root_.map_finset_sup [SemilatticeSup β] [OrderBot β]
-    [FunLike F α β] [SupBotHomClass F α β]
-    (f : F) (s : Finset ι) (g : ι → α) : f (s.sup g) = s.sup (f ∘ g) :=
-  Finset.cons_induction_on s (map_bot f) fun i s _ h => by
-    rw [sup_cons, sup_cons, map_sup, h, Function.comp_apply]
-
 @[to_dual (attr := simp) le_inf_iff]
 protected theorem sup_le_iff {a : α} : s.sup f ≤ a ↔ ∀ b ∈ s, f b ≤ a := by
-  apply Iff.trans Multiset.sup_le
+  apply Iff.trans Multiset.sup_le_iff
   simp only [Multiset.mem_map, and_imp, exists_imp]
   exact ⟨fun k b hb => k _ _ hb rfl, fun k a' b hb h => h ▸ k _ hb⟩
 
@@ -113,10 +171,6 @@ theorem _root_.BddAbove.range_finsetSup (hf : BddAbove (.range f)) :
 @[to_dual le_inf_const]
 theorem sup_const_le : (s.sup fun _ => a) ≤ a :=
   Finset.sup_le fun _ _ => le_rfl
-
-@[to_dual inf_le]
-theorem le_sup {b : β} (hb : b ∈ s) : f b ≤ s.sup f :=
-  Finset.sup_le_iff.1 le_rfl _ hb
 
 @[to_dual]
 lemma isLUB_sup : IsLUB (f '' s) (s.sup f) := by
@@ -142,11 +196,6 @@ theorem sup_bot (s : Finset β) : (s.sup fun _ => ⊥) = (⊥ : α) := by
   · exact sup_empty
   · exact sup_const hs _
 
-@[to_dual]
-theorem sup_ite (p : β → Prop) [DecidablePred p] :
-    (s.sup fun i => ite (p i) (f i) (g i)) = (s.filter p).sup f ⊔ (s.filter fun i => ¬p i).sup g :=
-  fold_ite _
-
 @[to_dual (attr := gcongr, grind ←)]
 theorem sup_mono_fun {g : β → α} (h : ∀ b ∈ s, f b ≤ g b) : s.sup f ≤ s.sup g :=
   Finset.sup_le fun b hb => le_trans (h b hb) (le_sup hb)
@@ -166,27 +215,11 @@ protected theorem sup_comm (s : Finset β) (t : Finset γ) (f : β → γ → α
   eq_of_forall_ge_iff fun a => by simpa using forall₂_comm
 
 @[to_dual (attr := simp)]
-theorem sup_attach (s : Finset β) (f : β → α) : (s.attach.sup fun x => f x) = s.sup f :=
-  (s.attach.sup_map (Function.Embedding.subtype _) f).symm.trans <| congr_arg _ attach_map_val
-
-@[to_dual (attr := simp)]
 theorem sup_erase_bot [DecidableEq α] (s : Finset α) : (s.erase ⊥).sup id = s.sup id := by
-  refine (sup_mono (s.erase_subset _)).antisymm (Finset.sup_le_iff.2 fun a ha => ?_)
+  refine (sup_mono (s.erase_subset _)).antisymm (Finset.sup_le fun a ha => ?_)
   obtain rfl | ha' := eq_or_ne a ⊥
   · exact bot_le
   · exact le_sup (mem_erase.2 ⟨ha', ha⟩)
-
-theorem sup_sdiff_right {α β : Type*} [GeneralizedBooleanAlgebra α] (s : Finset β) (f : β → α)
-    (a : α) : (s.sup fun b => f b \ a) = s.sup f \ a := by
-  induction s using Finset.cons_induction with
-  | empty => rw [sup_empty, sup_empty, bot_sdiff]
-  | cons _ _ _ h => rw [sup_cons, sup_cons, h, sup_sdiff]
-
-@[to_dual]
-theorem apply_sup_eq_sup_comp [SemilatticeSup γ] [OrderBot γ] {s : Finset β} {f : β → α} (g : α → γ)
-    (g_sup : ∀ x y, g (x ⊔ y) = g x ⊔ g y) (bot : g ⊥ = ⊥) : g (s.sup f) = s.sup (g ∘ f) :=
-  Finset.cons_induction_on s bot fun c t hc ih => by
-    rw [sup_cons, sup_cons, g_sup, ih, Function.comp_apply]
 
 /-- Computing `sup` in a subtype (closed under `sup`) is the same as computing it in `α`. -/
 @[to_dual (rename := Pbot → Ptop, Psup → Pinf)
@@ -200,34 +233,12 @@ theorem sup_coe {P : α → Prop} {Pbot : P ⊥} {Psup : ∀ ⦃x y⦄, P x → 
   let := Subtype.orderBot Pbot
   apply apply_sup_eq_sup_comp Subtype.val <;> intros <;> rfl
 
-@[simp]
-theorem sup_toFinset {α β} [DecidableEq β] (s : Finset α) (f : α → Multiset β) :
-    (s.sup f).toFinset = s.sup fun x => (f x).toFinset :=
-  apply_sup_eq_sup_comp Multiset.toFinset toFinset_union rfl
-
-@[to_dual]
-theorem _root_.List.foldr_sup_eq_sup_toFinset [DecidableEq α] (l : List α) :
-    l.foldr (· ⊔ ·) ⊥ = l.toFinset.sup id := by
-  rw [← coe_fold_r, ← Multiset.fold_dedup_idem, sup_def, ← List.toFinset_coe, toFinset_val,
-    Multiset.map_id]
-  rfl
-
 theorem subset_range_sup_succ (s : Finset ℕ) : s ⊆ range (s.sup id).succ := fun _ hn =>
   mem_range.2 <| Nat.lt_succ_of_le <| @le_sup _ _ _ _ _ id _ hn
 
-@[to_dual]
-theorem sup_induction {p : α → Prop} (hb : p ⊥) (hp : ∀ a₁, p a₁ → ∀ a₂, p a₂ → p (a₁ ⊔ a₂))
-    (hs : ∀ b ∈ s, p (f b)) : p (s.sup f) := by
-  induction s using Finset.cons_induction with
-  | empty => exact hb
-  | cons _ _ _ ih =>
-    simp only [sup_cons, forall_mem_cons] at hs ⊢
-    exact hp _ hs.1 _ (ih hs.2)
-
 @[to_dual le_inf_of_directed_le]
-theorem sup_le_of_le_directed {α : Type*} [SemilatticeSup α] [OrderBot α] (s : Set α)
-    (hs : s.Nonempty) (hdir : DirectedOn (· ≤ ·) s) (t : Finset α) :
-    (∀ x ∈ t, ∃ y ∈ s, x ≤ y) → ∃ x ∈ s, t.sup id ≤ x := by
+theorem sup_le_of_le_directed (s : Set α) (hs : s.Nonempty) (hdir : DirectedOn (· ≤ ·) s)
+    (t : Finset α) : (∀ x ∈ t, ∃ y ∈ s, x ≤ y) → ∃ x ∈ s, t.sup id ≤ x := by
   classical
     induction t using Finset.induction_on with
     | empty =>
@@ -245,15 +256,8 @@ theorem sup_le_of_le_directed {α : Type*} [SemilatticeSup α] [OrderBot α] (s 
       -- z ∈ s is above x and y
       obtain ⟨z, hzs, ⟨hxz, hyz⟩⟩ := hdir x hxs y hys
       use z, hzs
-      rw [sup_insert, id, sup_le_iff]
+      rw [sup_insert, id, _root_.sup_le_iff]
       exact ⟨le_trans hay hyz, le_trans hsx_sup hxz⟩
-
--- If we acquire sublattices
--- the hypotheses should be reformulated as `s : SubsemilatticeSupBot`
-@[to_dual]
-theorem sup_mem (s : Set α) (w₁ : ⊥ ∈ s) (w₂ : ∀ x ∈ s, ∀ y ∈ s, x ⊔ y ∈ s)
-    {ι : Type*} (t : Finset ι) (p : ι → α) (h : ∀ i ∈ t, p i ∈ s) : t.sup p ∈ s :=
-  @sup_induction _ _ _ _ _ _ (· ∈ s) w₁ w₂ h
 
 @[to_dual (attr := simp)]
 protected theorem sup_eq_bot_iff (f : β → α) (S : Finset β) : S.sup f = ⊥ ↔ ∀ s ∈ S, f s = ⊥ := by
@@ -285,10 +289,11 @@ theorem le_sup_dite_neg (p : β → Prop) [DecidablePred p]
     g b h₁ ≤ s.sup fun i ↦ if h : p i then f i h else g i h := by
   grind [le_sup_of_le]
 
-end Sup
+end OrderBot
 
 @[to_dual]
-theorem sup_eq_iSup [CompleteLattice β] (s : Finset α) (f : α → β) : s.sup f = ⨆ a ∈ s, f a :=
+theorem sup_eq_iSup [CompleteLattice β] (s : Finset α) (f : α → β) :
+    s.sup f = ⨆ a ∈ s, f a :=
   le_antisymm
     (Finset.sup_le (fun a ha => le_iSup_of_le a <| le_iSup (fun _ => f a) ha))
     (iSup_le fun _ => iSup_le fun ha => le_sup ha)
@@ -317,7 +322,7 @@ theorem sup_eq_sSup_image [CompleteLattice β] (s : Finset α) (f : α → β) :
   classical rw [← Finset.coe_image, ← sup_id_eq_sSup, sup_image, Function.id_comp]
 
 @[to_dual exists_inf_le]
-theorem exists_sup_ge [SemilatticeSup β] [OrderBot β] [WellFoundedGT β] (f : α → β) :
+theorem exists_sup_ge [SemilatticeSup β] [Bot β] [WellFoundedGT β] (f : α → β) :
     ∃ t : Finset α, ∀ a, f a ≤ t.sup f := by
   cases isEmpty_or_nonempty α
   · exact ⟨⊥, isEmptyElim⟩
@@ -334,7 +339,7 @@ theorem exists_sup_eq_iSup [CompleteLattice β] [WellFoundedGT β] (f : α → �
   ⟨t, (Finset.sup_le fun _ _ ↦ le_iSup ..).antisymm <| iSup_le ht⟩
 
 @[to_dual (attr := simp)]
-theorem toDual_sup [SemilatticeSup α] [OrderBot α] (s : Finset β) (f : β → α) :
+theorem toDual_sup [SemilatticeSup α] [Bot α] (s : Finset β) (f : β → α) :
     toDual (s.sup f) = s.inf (toDual ∘ f) :=
   rfl
 
@@ -424,12 +429,12 @@ section LinearOrder
 
 variable [LinearOrder α]
 
-section OrderBot
+section Bot
 
-variable [OrderBot α] {s : Finset ι} {f : ι → α} {a : α}
+variable [Bot α] {s : Finset ι} {f : ι → α} {a : α}
 
 @[to_dual]
-theorem apply_sup_eq_sup_comp_of_linearOrder [SemilatticeSup β] [OrderBot β] (g : α → β)
+theorem apply_sup_eq_sup_comp_of_linearOrder [SemilatticeSup β] [Bot β] (g : α → β)
     (mono_g : Monotone g) (bot : g ⊥ = ⊥) : g (s.sup f) = s.sup (g ∘ f) :=
   apply_sup_eq_sup_comp g mono_g.map_sup bot
 
@@ -458,6 +463,18 @@ protected theorem Nonempty.sup_eq_top_iff {α : Type*} [LinearOrder α] [Bounded
   · simpa [Subsingleton.elim _ (⊤ : α)]
   · exact Finset.sup_eq_top_iff
 
+@[to_dual (attr := simp) lt_inf_iff]
+protected theorem sup_lt_iff (ha : ⊥ < a) : s.sup f < a ↔ ∀ b ∈ s, f b < a :=
+  ⟨fun hs _ hb => lt_of_le_of_lt (le_sup hb) hs,
+    Finset.cons_induction_on s (fun _ => ha) fun c t hc => by
+      simpa only [sup_cons, sup_lt_iff, mem_cons, forall_eq_or_imp] using And.imp_right⟩
+
+end Bot
+
+section OrderBot
+
+variable [OrderBot α] {s : Finset ι} {f : ι → α} {a : α}
+
 @[to_dual (attr := simp) inf_lt_iff]
 protected theorem lt_sup_iff : a < s.sup f ↔ ∃ b ∈ s, a < f b := by
   apply Iff.intro
@@ -469,12 +486,6 @@ protected theorem lt_sup_iff : a < s.sup f ↔ ∃ b ∈ s, a < f b := by
       | Or.inl h => ⟨c, mem_cons.2 (Or.inl rfl), h⟩
       | Or.inr h => let ⟨b, hb, hlt⟩ := ih h; ⟨b, mem_cons.2 (Or.inr hb), hlt⟩
   · exact fun ⟨b, hb, hlt⟩ => lt_of_lt_of_le hlt (le_sup hb)
-
-@[to_dual (attr := simp) lt_inf_iff]
-protected theorem sup_lt_iff (ha : ⊥ < a) : s.sup f < a ↔ ∀ b ∈ s, f b < a :=
-  ⟨fun hs _ hb => lt_of_le_of_lt (le_sup hb) hs,
-    Finset.cons_induction_on s (fun _ => ha) fun c t hc => by
-      simpa only [sup_cons, sup_lt_iff, mem_cons, forall_eq_or_imp] using And.imp_right⟩
 
 @[to_dual]
 theorem sup_mem_of_nonempty (hs : s.Nonempty) : s.sup f ∈ f '' s := by
@@ -671,7 +682,7 @@ end Sup
 
 @[to_dual (attr := simp)]
 protected theorem sup_apply {C : β → Type*} [∀ b : β, SemilatticeSup (C b)]
-    [∀ b : β, OrderBot (C b)] (s : Finset α) (f : α → ∀ b : β, C b) (b : β) :
+    [∀ b : β, Bot (C b)] (s : Finset α) (f : α → ∀ b : β, C b) (b : β) :
     s.sup f b = s.sup fun a => f a b :=
   apply_sup_eq_sup_comp (fun x : ∀ b : β, C b => x b) (fun _ _ => rfl) rfl
 
