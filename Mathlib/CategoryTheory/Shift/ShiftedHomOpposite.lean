@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Shifted morphisms in the opposite category
 
 If `C` is a category equipped with a shift by `ℤ`, `X` and `Y` are objects
@@ -27,7 +24,8 @@ in a pretriangulated category `C`.
 
 namespace CategoryTheory
 
-open Category Pretriangulated.Opposite Pretriangulated
+open Category Pretriangulated
+open scoped Pretriangulated.Opposite
 
 variable {C : Type*} [Category* C] [HasShift C ℤ] {X Y Z : C}
 

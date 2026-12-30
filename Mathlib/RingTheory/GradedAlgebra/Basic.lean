@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.DirectSum.Internal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Internally-graded rings and algebras
 
@@ -44,7 +41,7 @@ graded algebra, graded ring, graded semiring, decomposition
 
 @[expose] public section
 
-open DirectSum
+open scoped DirectSum
 
 variable {ι R A σ : Type*}
 
@@ -119,8 +116,6 @@ theorem GradedRing.mem_support_iff [∀ (i) (x : 𝒜 i), Decidable (x ≠ 0)] (
 end GradedRing
 
 section AddCancelMonoid
-
-open DirectSum
 
 variable [DecidableEq ι] [Semiring A] [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ)
 variable {i j : ι}
@@ -247,7 +242,7 @@ end GradedAlgebra
 
 section CanonicalOrder
 
-open SetLike.GradedMonoid DirectSum
+open DirectSum
 
 variable [Semiring A] [DecidableEq ι]
 variable [AddCommMonoid ι] [PartialOrder ι] [CanonicallyOrderedAdd ι]
@@ -296,7 +291,7 @@ def GradedRing.projZeroRingHom' : A →+* 𝒜 0 :=
 
 @[simp] lemma GradedRing.projZeroRingHom'_apply_coe (a : 𝒜 0) :
     GradedRing.projZeroRingHom' 𝒜 a = a := by
-  ext; simp only [coe_projZeroRingHom'_apply, projZeroRingHom_apply, decompose_coe, of_eq_same]
+  ext; simp
 
 /-- The ring homomorphism `GradedRing.projZeroRingHom' 𝒜` is surjective. -/
 lemma GradedRing.projZeroRingHom'_surjective :

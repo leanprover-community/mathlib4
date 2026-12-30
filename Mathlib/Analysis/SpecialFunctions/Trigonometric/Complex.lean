@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complex trigonometric functions
 
@@ -25,7 +22,7 @@ public section
 
 namespace Complex
 
-open Set Filter Finset
+open Finset
 
 open scoped Real
 
@@ -210,8 +207,6 @@ theorem tan_eq_one_sub_tan_half_sq_div_one_add_tan_half_sq (x : ℂ) :
     tan x = (2 * tan (x / 2)) / (1 - tan (x / 2) ^ 2) := by
   conv_lhs => rw [← mul_div_cancel₀ x two_ne_zero, tan_two_mul]
 
-open scoped Topology
-
 theorem continuousOn_tan : ContinuousOn tan {x | cos x ≠ 0} :=
   continuousOn_sin.div continuousOn_cos fun _x => id
 
@@ -300,7 +295,6 @@ end Complex
 
 namespace Real
 
-open scoped Real
 open Finset
 
 theorem cos_eq_zero_iff {θ : ℝ} : cos θ = 0 ↔ ∃ k : ℤ, θ = (2 * k + 1) * π / 2 :=

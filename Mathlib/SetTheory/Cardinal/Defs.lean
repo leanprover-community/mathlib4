@@ -12,9 +12,6 @@ public import Mathlib.Util.Delaborators
 
 import Mathlib.Basic.IsEmpty.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinal Numbers
 
@@ -58,8 +55,6 @@ Cantor's theorem, König's theorem, Konig's theorem
 @[expose] public section
 
 assert_not_exists Monoid
-
-open List
 
 noncomputable section
 

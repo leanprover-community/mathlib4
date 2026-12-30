@@ -3,6 +3,9 @@ module
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `positivity` cache
 
 `trace.Tactic.positivity.cache` prints one line for every lookup that is answered from the cache.
@@ -10,7 +13,7 @@ public import Mathlib.Tactic.Positivity
 
 namespace Cache
 
-/-! ### Repeated subterms are analysed only once -/
+/-! ## Repeated subterms are analysed only once -/
 
 /--
 trace: [Tactic.positivity.cache] new: x => nonnegative
@@ -33,7 +36,7 @@ example {x : ℤ} (hx : 0 ≤ x) :
         + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x + x
   := by positivity
 
-/-! ### Failures are cached too, and a cached failure is still a failure -/
+/-! ## Failures are cached too, and a cached failure is still a failure -/
 
 /--
 trace: [Tactic.positivity.cache] new: y => none
@@ -51,7 +54,7 @@ example {y : ℤ} : 0 ≤ |y| + |y * 2| := by positivity
 #guard_msgs in
 example {x y : ℤ} (hx : 0 ≤ x) : 0 ≤ (y + x) * (y + x) := by positivity
 
-/-! ### The cache survives a failing extension
+/-! ## The cache survives a failing extension
 
 The extension for `x * y` fails, since nothing is known about `y`, but the result for `x` that
 was found on the way is still available afterwards. -/
@@ -68,7 +71,7 @@ trace: [Tactic.positivity.cache] new: x => positive
 set_option trace.Tactic.positivity.cache true in
 example {x y : ℤ} (hx : 0 < x) : 0 < |x * y| + x := by positivity
 
-/-! ### Casts into a type without a `PartialOrder` share results with casts into one
+/-! ## Casts into a type without a `PartialOrder` share results with casts into one
 
 `ℂ` has no `PartialOrder` instance here, but the `Nat.cast` extension still analyses `t` with the
 order on `ℕ`, for `(t : ℂ)` as well as for `(t : ℤ)`. So the answer `positive` found for the first
@@ -102,7 +105,7 @@ example (t : ℕ) (c : ℤ) (ht : t ≠ 0) (hc : c ≠ 0) :
 example (t : ℕ) (c : ℤ) (ht : t ≠ 0) (hc : c ≠ 0) :
     (((t : ℤ) * c : ℤ) : ℂ) * (t : ℂ) ≠ 0 := by positivity
 
-/-! ### The cache is shared with subterms under a binder -/
+/-! ## The cache is shared with subterms under a binder -/
 
 /--
 trace: [Tactic.positivity.cache] new: x => nonnegative

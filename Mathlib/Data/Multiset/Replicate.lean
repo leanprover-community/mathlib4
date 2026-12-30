@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Multiset.AddSub
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Repeating elements in multisets
 
@@ -25,7 +22,7 @@ assert_not_exists Monoid
 
 universe v
 
-open List Nat Function
+open List Function
 
 variable {α : Type*} {β : Type v} {γ : Type*}
 

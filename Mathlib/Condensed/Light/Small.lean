@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Condensed.Light.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence of light condensed objects with sheaves on a small site
 -/
@@ -18,7 +15,7 @@ set_option doc.verso.suggestions false
 
 universe u v w
 
-open CategoryTheory Sheaf Functor
+open CategoryTheory Functor
 
 namespace LightCondensed
 
@@ -68,12 +65,12 @@ Taking the free condensed module is preserved under conjugating with the equival
 light condensed objects and sheaves on a small site.
 -/
 noncomputable def equivSmallFreeIso :
-    (equivSmall (Type u)).inverse ⋙ free R ⋙ (equivSmall (ModuleCat R)).functor ≅
+    (equivSmall (Type u)).inverse ⋙ free R ⋙ (equivSmall (ModuleCat.{u} R)).functor ≅
     Sheaf.composeAndSheafify _ (ModuleCat.free R) :=
   conjugateIsoEquiv (Sheaf.adjunction _ (ModuleCat.adj R))
     (((equivSmall _).symm.toAdjunction.comp
       (freeForgetAdjunction R)).comp (equivSmall _).toAdjunction) |>.symm <| by
-  refine NatIso.ofComponents
+  exact NatIso.ofComponents
     (fun X ↦ (fullyFaithfulSheafToPresheaf _ _).preimageIso
       (isoWhiskerRight ((equivSmallModel LightProfinite).op.invFunIdAssoc _).symm _ ≪≫
         (Functor.associator _ _ _)))

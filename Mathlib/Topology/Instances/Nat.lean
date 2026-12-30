@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Instances.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology on the natural numbers
 
@@ -20,7 +17,7 @@ public section
 
 noncomputable section
 
-open Filter Metric Set Topology
+open Metric Set Topology
 
 namespace Nat
 

@@ -9,9 +9,6 @@ public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.UnitInterval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Paths in topological spaces
 

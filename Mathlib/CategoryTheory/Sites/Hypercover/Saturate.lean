@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
 public import Mathlib.CategoryTheory.Sites.Hypercover.Homotopy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Saturation of a `0`-hypercover
 
@@ -118,7 +115,7 @@ set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma toSaturateOfHasPullbacks_fromSaturateOfHasPullbacks :
     E.toSaturateOfHasPullbacks.comp E.fromSaturateOfHasPullbacks = .id _ := by
-  refine PreOneHypercover.Hom.ext' rfl (by simp) (by simp) (by simp)
+  exact PreOneHypercover.Hom.ext' rfl (by simp) (by simp) (by simp)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The composition `E.saturate ⟶ E.toPreOneHypercover ⟶ E.saturate` is homotopic to the

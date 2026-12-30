@@ -11,9 +11,6 @@ public import Mathlib.Algebra.MvPolynomial.Expand
 
 import Mathlib.Data.ZMod.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Witt polynomials
 
@@ -58,8 +55,8 @@ form a basis for `MvPolynomial ℕ R`, equivalent to the standard basis.
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section

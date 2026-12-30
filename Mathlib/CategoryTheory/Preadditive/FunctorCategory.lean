@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preadditive structure on functor categories
 
@@ -23,7 +20,7 @@ then `C ⥤ D` is also preadditive.
 
 namespace CategoryTheory
 
-open CategoryTheory.Limits Preadditive
+open Preadditive
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive D]
 

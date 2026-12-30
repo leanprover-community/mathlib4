@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Order.Interval.Finset.Gaps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sum of gaps
 
@@ -36,7 +33,7 @@ open scoped Finset
 
 public section
 
-open Fin Fin.NatCast
+open scoped Fin.NatCast
 
 variable {α β : Type*} [LinearOrder α] [CommGroup β]
   (F : Finset (α × α)) {k : ℕ} (h : #F = k) {a b : α}

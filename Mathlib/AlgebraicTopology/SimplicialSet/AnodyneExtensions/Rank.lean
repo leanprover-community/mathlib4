@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PairingCore
 public import Mathlib.Order.OrderIsoNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rank functions for pairings
 
@@ -28,7 +25,7 @@ then `P.RankFunction ℕ` is non empty (TODO @joelriou).
 
 ## References
 
-* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
+* {cite "moss-2020"}[S. Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 @[expose] public section

@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.NumberField.EquivReindex
 public import Mathlib.NumberTheory.SiegelsLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # House of an algebraic number
 
@@ -20,7 +17,7 @@ the largest of the modulus of its conjugates.
 ## References
 
 * {cite "marcus1977number"}[D. Marcus, _Number Fields_]
-* {cite "hua1982house"}[Hua, L.-K., _Introduction to number theory_]
+* {cite "hua1982house"}[L.-K. Hua, _Introduction to number theory_]
 
 ## Tags
 
@@ -35,7 +32,7 @@ namespace NumberField
 
 noncomputable section
 
-open Module.Free Module canonicalEmbedding Matrix Finset
+open canonicalEmbedding Finset
 
 attribute [local instance] Matrix.seminormedAddCommGroup
 
@@ -127,7 +124,7 @@ noncomputable section
 
 variable (K)
 
-open Module.Free Module canonicalEmbedding Matrix Finset
+open Module Matrix Finset
 
 attribute [local instance] Matrix.seminormedAddCommGroup
 

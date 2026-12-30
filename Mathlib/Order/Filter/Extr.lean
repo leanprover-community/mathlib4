@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 public import Mathlib.Order.Filter.Tendsto
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimum and maximum w.r.t. a filter and on a set
 
@@ -88,7 +85,8 @@ universe u v w x
 
 variable {α : Type u} {β : Type v} {γ : Type w} {δ : Type x}
 
-open Set Filter Relator
+open Set Filter
+open scoped Relator
 
 section Preorder
 
@@ -483,7 +481,7 @@ lemma isMaxOn_Ioo_of_mono_anti (h₀ : MonotoneOn f (Ioc a b)) (h₁ : AntitoneO
   intro x hx
   by_cases! g₀ : x ≤ b
   · exact h₀ ⟨hx.1, g₀⟩ (right_mem_Ioc.2 (g₀.trans_lt' hx.1)) g₀
-  · refine h₁ (left_mem_Ico.2 (g₀.trans hx.2)) ⟨g₀.le, hx.2⟩ g₀.le
+  · exact h₁ (left_mem_Ico.2 (g₀.trans hx.2)) ⟨g₀.le, hx.2⟩ g₀.le
 
 /-- If `f` is antitone on `Ioc a b` and monotone on `Ico b c`, then the minimum of `f` on
 `Ioo a c` is attained at `b`. -/

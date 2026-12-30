@@ -9,9 +9,6 @@ public meta import ProofWidgets.Component.FilterDetails
 public meta import ProofWidgets.Util
 public import Mathlib.Tactic.ClickSuggestions.Util
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infrastructure for searching and displaying sets of lemmas
 
@@ -21,7 +18,7 @@ This is used for `apply`, `apply at`, `rw` and `grw` suggestions.
 public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
-open Lean Widget ProofWidgets
+open Lean ProofWidgets
 
 /-- `Result` stores the information from a lemma that was successfully applied. -/
 structure Result (α : Type) where

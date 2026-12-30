@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additive operations on derivatives
 
@@ -28,7 +25,7 @@ This file contains the usual formulas (and existence assertions) for the derivat
 
 public section
 
-open Filter Asymptotics ContinuousLinearMap
+open Filter Asymptotics
 
 section
 

@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Finiteness.Attr
 
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ⊤ and ⊥, bounded lattices and variants
 
@@ -471,8 +468,6 @@ theorem bot_lt_top : (⊥ : α) < ⊤ :=
 end Nontrivial
 
 section Bool
-
-open Bool
 
 instance Bool.instBoundedOrder : BoundedOrder Bool where
   top := true

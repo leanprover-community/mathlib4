@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Distributive monoidal categories
 
@@ -54,9 +51,8 @@ pointed types and the coproduct given by the wedge sum is distributive.
 
 ## References
 
-* {cite "MR1268290"}[Hans-Joachim Baues, Mamuka Jibladze, Andy Tonks, Cohomology of
-  monoids in monoidal categories, in: Operads: Proceedings of Renaissance
-  Conferences, Contemporary Mathematics 202, AMS (1997) 137-166]
+* {cite "MR1268290"}[H.-J. Baues, M. Jibladze, A. Tonks, _Cohomology of monoids in monoidal
+  categories_]
 -/
 
 @[expose] public section
@@ -109,7 +105,7 @@ scoped notation "∂L" => leftDistrib
 
 end Distributive
 
-open Distributive
+open scoped Distributive
 
 lemma IsMonoidalLeftDistrib.of_isIso_coprodComparisonTensorLeft
     [i : ∀ {X Y Z : C}, IsIso (coprodComparison (tensorLeft X) Y Z)] : IsMonoidalLeftDistrib C where

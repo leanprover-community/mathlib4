@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Metric separation
 
@@ -56,7 +53,7 @@ protected lemma IsSeparated.singleton : IsSeparated ε {x} := pairwise_singleton
 
 alias _root_.Set.Subsingleton.isSeparated := IsSeparated.of_subsingleton
 
-nonrec lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s := by
+lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s := by
   unfold IsSeparated at *; gconvert hs
 
 lemma IsSeparated.subset (hst : s ⊆ t) (hs : IsSeparated ε t) : IsSeparated ε s := hs.mono hst

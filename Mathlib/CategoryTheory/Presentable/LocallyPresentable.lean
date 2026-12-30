@@ -20,7 +20,8 @@ accessible category, any object is presentable.
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 public section
@@ -57,7 +58,7 @@ example (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory C 
 
 section Finite
 
-open Cardinal
+open scoped Cardinal
 
 /-- A category is locally finitely presentable if it is locally `ℵ₀`-presentable. -/
 abbrev IsLocallyFinitelyPresentable :=

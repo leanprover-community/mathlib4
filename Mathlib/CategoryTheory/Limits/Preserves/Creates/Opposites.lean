@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
 public import Mathlib.CategoryTheory.Limits.Preserves.Opposites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limit creation properties of `Functor.op` and related constructions
 
@@ -23,8 +20,6 @@ public section
 universe w w' v₁ v₂ u₁ u₂
 
 noncomputable section
-
-open CategoryTheory
 
 namespace CategoryTheory
 

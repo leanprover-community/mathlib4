@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunctions between additive functors.
 
@@ -31,7 +28,7 @@ namespace CategoryTheory
 
 namespace Adjunction
 
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory.Functor
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D] [Preadditive C]
   [Preadditive D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)

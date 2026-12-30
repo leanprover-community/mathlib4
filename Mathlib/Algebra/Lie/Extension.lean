@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Lie.Cochain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extensions of Lie algebras
 
@@ -41,9 +38,9 @@ change of signs in the "action" part of the Lie bracket.
 
 ## References
 
-* {cite "chevalley_eilenberg_1948"}[Chevalley, Eilenberg, _Cohomology Theory of Lie Groups and Lie
-  Algebras_]
-* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
+* {cite "chevalley_eilenberg_1948"}[C. Chevalley, S. Eilenberg, _Cohomology Theory of Lie Groups and
+  Lie Algebras_]
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1–3_]
 -/
 
 @[expose] public section

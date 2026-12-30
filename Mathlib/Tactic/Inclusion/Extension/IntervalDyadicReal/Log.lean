@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Real.log` extension for tactic `dyadic_interval`
 
@@ -296,7 +293,7 @@ theorem log_mem_logPos {x : ℝ} {I : Interval Dyadic}
     · simp
   unfold logPos
   rw [mem_iff_mem_map] at hx ⊢
-  rcases I with ⟨_ | ⟨lb⟩, _ | ⟨ub⟩⟩ <;> simp only [Interval.map, WithBot.map_bot, WithTop.map_top,
+  rcases I with ⟨- | ⟨lb⟩, - | ⟨ub⟩⟩ <;> simp only [Interval.map, WithBot.map_bot, WithTop.map_top,
     Interval.mem_def, bot_le, true_and, le_top, and_true]
   exacts [hub <| mem_Iic_coe x ub |>.mp hx, hlb <| mem_Ici_coe x lb |>.mp hx,
     ⟨hlb <| mem_mk_coe x lb ub |>.mp hx |>.left, hub <| mem_mk_coe x lb ub |>.mp hx |>.right⟩]

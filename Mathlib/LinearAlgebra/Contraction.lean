@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Contractions
 
@@ -35,7 +32,7 @@ contraction, dual module, tensor product
 
 @[expose] public section
 
-open Function LinearMap Matrix Module TensorProduct
+open LinearMap Matrix Module TensorProduct
 
 variable {ι R M N P Q : Type*}
 

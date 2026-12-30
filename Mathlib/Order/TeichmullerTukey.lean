@@ -17,8 +17,8 @@ Teichmuller-Tukey lemma.
 
 ## Main definitions
 
-* `IsOfFiniteCharacter` : A family of sets $F$ is of finite character iff for every set $X$,
-  $X ∈ F$ iff every finite subset of $X$ is in $F$.
+* `IsOfFiniteCharacter` : A family of sets `F` is of finite character iff for every set `X`,
+  `X ∈ F` iff every finite subset of `X` is in `F`.
 
 ## Main results
 
@@ -27,7 +27,7 @@ Teichmuller-Tukey lemma.
 
 ## References
 
-- <https://en.wikipedia.org/wiki/Teichm%C3%BCller%E2%80%93Tukey_lemma>
+* {url}`https://en.wikipedia.org/wiki/Teichm%C3%BCller%E2%80%93Tukey_lemma`
 -/
 
 @[expose] public section
@@ -38,11 +38,11 @@ variable {α : Type*} (F : Set (Set α))
 
 namespace Order
 
-/-- A family of sets $F$ is of finite character iff for every set $X$, $X ∈ F$ iff every finite
-subset of $X$ is in $F$ -/
+/-- A family of sets `F` is of finite character iff for every set `X`, `X ∈ F` iff every finite
+subset of `X` is in `F` -/
 def IsOfFiniteCharacter := ∀ x, x ∈ F ↔ ∀ y ⊆ x, y.Finite → y ∈ F
 
-/-- **Teichmuller-Tukey lemma**. Every nonempty family of finite character has a maximal element. -/
+/-- *Teichmuller-Tukey lemma*. Every nonempty family of finite character has a maximal element. -/
 theorem IsOfFiniteCharacter.exists_maximal {F} (hF : IsOfFiniteCharacter F) {x : Set α}
     (xF : x ∈ F) : ∃ m, x ⊆ m ∧ Maximal (· ∈ F) m := by
   /- Apply Zorn's lemma. Take the union of the elements of a chain as its upper bound. -/

@@ -9,6 +9,9 @@ public import Cache.Hashing
 public import Cache.Location
 import Lake.Load.Manifest
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 public section
 
 namespace Cache.Requests

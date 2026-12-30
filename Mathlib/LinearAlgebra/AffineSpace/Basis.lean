@@ -10,12 +10,6 @@ public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.AffineSpace.Pointwise
 public import Mathlib.LinearAlgebra.Basis.SMul
 
-import Mathlib.Algebra.Group.Action.FunLike
-import Mathlib.Algebra.Module.FunLike
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine bases and barycentric coordinates
 
@@ -56,7 +50,7 @@ open scoped Finset
 
 open Module Set
 
-open scoped Affine Pointwise
+open scoped Affine
 
 section Coordinates
 

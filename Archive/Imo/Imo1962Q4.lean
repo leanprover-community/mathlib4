@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 1962 Q4
 
@@ -115,8 +112,6 @@ theorem solve_cos2x_0 {x : ℝ} : cos (2 * x) = 0 ↔ ∃ k : ℤ, x = (2 * ↑k
   constructor <;> intro <;> linarith
 
 end Imo1962Q4
-
-open Imo1962Q4
 
 /-
 Again, the final theorem is now just gluing together our lemmas.

@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentiability of models with corners and (extended) charts
 
@@ -39,9 +36,9 @@ charts, differentiable, bijective
 
 noncomputable section
 
-open Bundle Set
+open Set
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]

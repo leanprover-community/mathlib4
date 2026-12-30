@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Logic.Embedding.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Embeddings of `Fin n`
 
@@ -33,7 +30,7 @@ This file defines embeddings between `Fin n` and other types.
 
 assert_not_exists Monoid Finset
 
-open Fin Nat Function
+open Nat Function
 
 namespace Fin
 

@@ -11,9 +11,6 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Congruence.Hom
 import Mathlib.RingTheory.FiniteType
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Polynomial laws on modules
 
 Let `M` and `N` be a modules over a commutative ring `R`.
@@ -57,8 +54,7 @@ only assumes `R` is a commutative semiring.
 
 ## References
 
-* {cite "Roby-1963"}[Roby, Norbert. 1963. «Lois polynomes et lois formelles en théorie des modules».
-  Annales scientifiques de l’École Normale Supérieure 80 (3): 213‑348]
+* {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des modules_]
 -/
 
 open scoped Finset
@@ -68,8 +64,6 @@ open scoped Finset
 universe u v w
 
 noncomputable section PolynomialLaw
-
-open scoped TensorProduct
 
 open LinearMap TensorProduct AlgHom RingCon
 
@@ -242,12 +236,15 @@ theorem ground_apply (m : M) : f.ground m = TensorProduct.lid R N (f.toFun' R (1
 instance : CoeFun (M →ₚₗ[R] N) (fun _ ↦ M → N) where
   coe := ground
 
-theorem one_tmul_ground_apply' {S : Type u} [CommSemiring S] [Algebra R S] (x : M) :
+theorem one_tmul_ground_apply {S : Type u} [CommSemiring S] [Algebra R S] (x : M) :
     1 ⊗ₜ (f.ground x) = (f.toFun' S) (1 ⊗ₜ x) := by
   rw [ground_apply]
   convert f.isCompat_apply' (Algebra.algHom R R S) (1 ⊗ₜ[R] x)
   · simp only [includeRight_lid]
   · rw [rTensor_tmul, toLinearMap_apply, map_one]
+
+@[deprecated (since := "2026-11-23")]
+alias one_tmul_ground_apply' := PolynomialLaw.one_tmul_ground_apply
 
 /-- The map ground assigning a function `M → N` to a polynomial map `f : M →ₚₗ[R] N` as a
   linear map. -/
@@ -291,8 +288,6 @@ end Composition
 
 section Universe
 
-open scoped TensorProduct
-
 open MvPolynomial
 
 variable (R : Type u) [CommSemiring R]
@@ -302,8 +297,6 @@ variable (R : Type u) [CommSemiring R]
   (f : M →ₚₗ[R] N)
 
 section Lift
-
-open LinearMap
 
 -- The universe of `PolynomialLaw.lifts` is computed by the compiler
 /-- The type of lifts of  `S ⊗[R] M` to a polynomial ring. -/

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Computability.RE
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strong reducibility and degrees.
 
@@ -23,7 +20,7 @@ This file uses the local notation `⊕'` for `Sum.elim` to denote the disjoint u
 
 ## References
 
-* {cite "soare1987"}[Robert Soare, _Recursively enumerable sets and degrees_]
+* {cite "soare1987"}[R. I. Soare, _Recursively enumerable sets and degrees_]
 
 ## Tags
 
@@ -113,8 +110,6 @@ instance isTrans_oneOneReducible {α} [Primcodable α] : IsTrans (α → Prop) O
 namespace ComputablePred
 
 variable {α : Type*} {β : Type*} [Primcodable α] [Primcodable β]
-
-open Computable
 
 theorem computable_of_manyOneReducible {p : α → Prop} {q : β → Prop} (h₁ : p ≤₀ q)
     (h₂ : ComputablePred q) : ComputablePred p := by
@@ -246,8 +241,6 @@ theorem manyOneEquiv_up {α} [Primcodable α] {p : α → Prop} : ManyOneEquiv (
   ManyOneEquiv.of_equiv ULower.down_computable.symm
 
 local infixl:1001 " ⊕' " => Sum.elim
-
-open Nat.Primrec
 
 theorem OneOneReducible.disjoin_left {α β} [Primcodable α] [Primcodable β] {p : α → Prop}
     {q : β → Prop} : p ≤₁ p ⊕' q :=

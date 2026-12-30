@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Data.List.SignVariations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sturm sequences
 
@@ -58,7 +55,7 @@ Proofs about `sturmSeq` should go through `sturmSeq_cons` and the functional ind
 ## References
 
 * {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_], §2.2.2
-* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs]
+* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_]
 -/
 
 @[expose] public section

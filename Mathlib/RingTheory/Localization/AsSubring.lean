@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Localizations of domains as subalgebras of the fraction field.
 
@@ -22,7 +19,7 @@ as a subalgebra of the field `K` over `A`.
 
 namespace Localization
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {A : Type*} (K : Type*) [CommRing A] (S : Submonoid A) (hS : S ≤ A⁰)
 

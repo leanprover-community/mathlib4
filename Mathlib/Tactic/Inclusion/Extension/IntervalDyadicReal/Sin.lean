@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sine enclosures for `interval_dyadic_real`
 
@@ -22,7 +19,6 @@ public section
 namespace Inclusion
 
 namespace IntervalDyadicReal
-open Inclusion.IntervalDyadicReal
 
 /-- The sine of an interval `I`, computed as `cos (π / 2 - I)`.
 

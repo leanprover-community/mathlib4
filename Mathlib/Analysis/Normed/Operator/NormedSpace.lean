@@ -101,7 +101,7 @@ section Normed
 variable [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
   [NormedAddCommGroup Fₗ]
 
-open Metric ContinuousLinearMap
+open Metric
 
 section
 
@@ -159,8 +159,6 @@ theorem antilipschitz_of_comap_nhds_le [h : RingHomIsometric σ₁₂] (f : E �
 end LinearMap
 
 namespace ContinuousLinearMap
-
-open Real
 
 /-- An operator is zero iff its norm vanishes. -/
 theorem opNorm_zero_iff [RingHomIsometric σ₁₂] : ‖f‖ = 0 ↔ f = 0 :=
@@ -333,7 +331,7 @@ end ContinuousLinearEquiv
 
 end Normed
 
-/-- A bounded bilinear form `B` in a real normed space is *coercive*
+/-- A bounded bilinear form `B` in a real normed space is _coercive_
 if there is some positive constant C such that `C * ‖u‖ * ‖u‖ ≤ B u u`.
 -/
 def IsCoercive [SeminormedAddCommGroup E] [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) : Prop :=

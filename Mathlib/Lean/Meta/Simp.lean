@@ -12,7 +12,7 @@ public import Mathlib.Init
 /-!
 # Helper functions for using the simplifier.
 
-[TODO] Needs documentation, cleanup, and possibly reunification of `mkSimpContext'` with core.
+TODO: Needs documentation, cleanup, and possibly reunification of `mkSimpContext'` with core.
 -/
 
 public section
@@ -25,7 +25,6 @@ def Lean.PHashSet.toList.{u} {α : Type u} [BEq α] [Hashable α] (s : Lean.PHas
 namespace Lean
 
 namespace Meta.Simp
-open Elab.Tactic
 
 instance : ToFormat SimpTheorems where
   format s :=

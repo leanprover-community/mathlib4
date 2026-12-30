@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # TemperedDistribution
 
@@ -40,9 +37,9 @@ set_option doc.verso.suggestions false
 
 @[expose] public noncomputable section
 
-open SchwartzMap ContinuousLinearMap MeasureTheory MeasureTheory.Measure
+open SchwartzMap ContinuousLinearMap MeasureTheory
 
-open scoped Nat NNReal ContDiff
+open scoped ContDiff
 
 variable {ι 𝕜 E F : Type*}
 
@@ -303,7 +300,7 @@ theorem smulLeftCLM_sum {g : ι → E → ℂ} {s : Finset ι} (hg : ∀ i ∈ s
 
 end TVS
 
-open ENNReal MeasureTheory
+open scoped ENNReal
 
 variable [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [hμ : μ.HasTemperateGrowth]
@@ -418,7 +415,6 @@ end lineDeriv
 section Laplacian
 
 open Laplacian LineDeriv
-open scoped SchwartzMap
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -532,7 +528,7 @@ theorem fourierInv_toTemperedDistributionCLM_eq (f : 𝓢(E, F)) :
 
 end embedding
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 variable [NormedAddCommGroup F] [NormedSpace ℂ F]
 
@@ -587,7 +583,7 @@ def delta (x : E) : 𝓢'(E, ℂ) :=
 theorem delta_apply (x : E) (f : 𝓢(E, ℂ)) : delta x f = f x :=
   rfl
 
-open MeasureTheory MeasureTheory.Measure
+open MeasureTheory.Measure
 
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
 
@@ -600,7 +596,7 @@ end definition
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-open FourierTransform
+open scoped FourierTransform
 
 /--
 The Fourier transform of the delta distribution is equal to the volume.
@@ -609,7 +605,7 @@ Informally, this is usually represented as `𝓕 δ = 1`.
 -/
 theorem fourier_delta_zero : 𝓕 (delta (0 : E)) = volume.toTemperedDistribution := by
   ext f
-  simp [SchwartzMap.fourier_coe, Real.fourier_eq]
+  simp [← SchwartzMap.fourier_coe, Real.fourier_eq]
 
 end DiracDelta
 

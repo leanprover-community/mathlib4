@@ -11,9 +11,6 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.NormNum.NatFib
 public import Mathlib.Tactic.NormNum.Prime
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The golden ratio and its conjugate
 
@@ -28,8 +25,6 @@ Binet's formula.
 @[expose] public section
 
 noncomputable section
-
-open Polynomial
 
 namespace Real
 
@@ -98,7 +93,7 @@ theorem one_lt_goldenRatio : 1 < φ := by
   refine lt_of_mul_lt_mul_left ?_ (le_of_lt goldenRatio_pos)
   simp [← sq, zero_lt_one]
 
-theorem goldenRatio_lt_two : φ < 2 := by calc
+theorem goldenRatio_lt_two : φ < 2 := calc
   (1 + √5) / 2 < (1 + 3) / 2 := by gcongr; rw [sqrt_lt'] <;> norm_num
   _ = 2 := by norm_num
 
@@ -194,11 +189,11 @@ theorem coe_fib_eq' :
     · exact Submodule.smul_mem fibRec.solSpace (√5)⁻¹ geom_goldenRatio_isSol_fibRec
     · exact Submodule.smul_mem fibRec.solSpace (√5)⁻¹ geom_goldenConj_isSol_fibRec
 
-/-- **Binet's formula** as a dependent equality. -/
+/-- *Binet's formula* as a dependent equality. -/
 theorem coe_fib_eq : ∀ n, (Nat.fib n : ℝ) = (φ ^ n - ψ ^ n) / √5 := by
   rw [← funext_iff, Real.coe_fib_eq']
 
-/-- **Binet's formula** for integer values. -/
+/-- *Binet's formula* for integer values. -/
 theorem coe_intFib_eq (n : ℤ) : (Int.fib n : ℝ) = (φ ^ n - ψ ^ n) / √5 := by
   obtain ⟨n, (rfl | rfl)⟩ := n.eq_nat_or_neg
   · exact coe_fib_eq n

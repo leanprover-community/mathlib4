@@ -8,9 +8,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity of power functions
 
@@ -19,7 +16,8 @@ This file contains lemmas about continuity of the power functions on `ℂ`, `ℝ
 
 public section
 
-open Real NNReal ENNReal Filter Set
+open Real Filter Set
+open scoped NNReal ENNReal
 
 open scoped Topology
 
@@ -402,8 +400,6 @@ theorem eventually_pow_one_div_le (x : ℝ≥0) {y : ℝ≥0} (hy : 1 < y) :
 
 end NNReal
 
-open Filter
-
 theorem Filter.Tendsto.nnrpow {α : Type*} {f : Filter α} {u : α → ℝ≥0} {v : α → ℝ} {x : ℝ≥0}
     {y : ℝ} (hx : Tendsto u f (𝓝 x)) (hy : Tendsto v f (𝓝 y)) (h : x ≠ 0 ∨ 0 < y) :
     Tendsto (fun a => u a ^ v a) f (𝓝 (x ^ y)) :=
@@ -414,7 +410,7 @@ namespace NNReal
 theorem continuousAt_rpow_const {x : ℝ≥0} {y : ℝ} (h : x ≠ 0 ∨ 0 ≤ y) :
     ContinuousAt (fun z => z ^ y) x :=
   h.elim (fun h => tendsto_id.nnrpow tendsto_const_nhds (Or.inl h)) fun h =>
-    h.eq_or_lt.elim (fun h => h ▸ by simp only [rpow_zero, continuousAt_const]) fun h =>
+    h.eq_or_lt.elim (fun h => h ▸ by simp [continuousAt_const]) fun h =>
       tendsto_id.nnrpow tendsto_const_nhds (Or.inr h)
 
 @[fun_prop]
@@ -451,35 +447,42 @@ theorem eventually_pow_one_div_le {x : ℝ≥0∞} (hx : x ≠ ∞) {y : ℝ≥0
     refine this.congr (Eventually.of_forall fun n => ?_)
     rw [← coe_rpow_of_nonneg x (by positivity : 0 ≤ (1 / n : ℝ)), coe_le_coe]
 
-private theorem continuousAt_rpow_const_of_pos {x : ℝ≥0∞} {y : ℝ} (h : 0 < y) :
-    ContinuousAt (fun a : ℝ≥0∞ => a ^ y) x := by
-  by_cases hx : x = ⊤
-  · rw [hx, ContinuousAt]
-    convert ENNReal.tendsto_rpow_at_top h
-    simp [h]
-  lift x to ℝ≥0 using hx
-  rw [continuousAt_coe_iff]
-  convert continuous_coe.continuousAt.comp (NNReal.continuousAt_rpow_const (Or.inr h.le)) using 1
-  ext1 x
-  simp [← coe_rpow_of_nonneg _ h.le]
-
 @[continuity, fun_prop]
-theorem continuous_rpow_const {y : ℝ} : Continuous fun a : ℝ≥0∞ => a ^ y := by
-  refine continuous_iff_continuousAt.2 fun x => ?_
-  rcases lt_trichotomy (0 : ℝ) y with (hy | rfl | hy)
-  · exact continuousAt_rpow_const_of_pos hy
-  · simp only [rpow_zero]
-    exact continuousAt_const
-  · obtain ⟨z, hz⟩ : ∃ z, y = -z := ⟨-y, (neg_neg _).symm⟩
-    have z_pos : 0 < z := by simpa [hz] using hy
-    simp_rw [hz, rpow_neg]
-    exact continuous_inv.continuousAt.comp (continuousAt_rpow_const_of_pos z_pos)
+theorem continuous_rpow_const {y : ℝ} : Continuous fun a : ℝ≥0∞ ↦ a ^ y := by
+  rcases lt_trichotomy y 0 with h | rfl | h
+  · simpa [rpow_neg, Function.comp_def]
+      using continuous_inv.comp (orderIsoRpow (- y) (neg_pos.2 h)).continuous
+  · simp [continuous_const]
+  · exact (orderIsoRpow y h).continuous
+
+/-- `fun x : ℝ≥0∞ ↦ x ^ y` as a homeomorphism when `y : ℝ` is non-zero. -/
+@[expose, simps!]
+noncomputable def rpowHomeomorph {y : ℝ} (h : y ≠ 0) : ℝ≥0∞ ≃ₜ ℝ≥0∞ where
+  toFun := fun x ↦ x ^ y
+  invFun := fun x ↦ x ^ y⁻¹
+  left_inv := rpow_rpow_inv h
+  right_inv := rpow_inv_rpow h
+  continuous_toFun := continuous_rpow_const
+  continuous_invFun := continuous_rpow_const
+
+@[simp]
+theorem map_rpow_nhds (x : ℝ≥0∞) {y : ℝ} (h : y ≠ 0) :
+    map (fun x ↦ x ^ y) (𝓝 x) = 𝓝 (x ^ y) :=
+  (rpowHomeomorph h).map_nhds_eq x
+
+@[simp]
+theorem comap_rpow_nhds (x : ℝ≥0∞) {y : ℝ} (h : y ≠ 0) :
+    comap (fun x ↦ x ^ y) (𝓝 (x ^ y)) = 𝓝 x :=
+  ((rpowHomeomorph h).nhds_eq_comap x).symm
 
 theorem tendsto_const_mul_rpow_nhds_zero_of_pos {c : ℝ≥0∞} (hc : c ≠ ∞) {y : ℝ} (hy : 0 < y) :
-    Tendsto (fun x : ℝ≥0∞ => c * x ^ y) (𝓝 0) (𝓝 0) := by
-  convert ENNReal.Tendsto.const_mul (ENNReal.continuous_rpow_const.tendsto 0) _
-  · simp [hy]
-  · exact Or.inr hc
+    Tendsto (fun x : ℝ≥0∞ ↦ c * x ^ y) (𝓝 0) (𝓝 0) :=
+  Continuous.tendsto' (by fun_prop) _ _ (by simp [hy])
+
+theorem tendsto_rpow_comp_iff_tendsto {α : Type*} {l : Filter α} {f : α → ℝ≥0∞} {a : ℝ≥0∞}
+    {r : ℝ} (hr : r ≠ 0) :
+    Tendsto (fun x ↦ f x ^ r) l (𝓝 (a ^ r)) ↔ Tendsto f l (𝓝 a) := by
+  rw [← comap_rpow_nhds a hr, tendsto_comap_iff, Function.comp_def]
 
 end ENNReal
 

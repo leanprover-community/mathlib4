@@ -10,9 +10,6 @@ public import Mathlib.Probability.Kernel.Posterior
 
 import Mathlib.Probability.Decision.Risk.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bayes estimator
 
@@ -53,7 +50,7 @@ general conditions on the measurable spaces `𝓧` and/or `𝓨`.
 @[expose] public section
 
 open MeasureTheory
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 import Mathlib.RingTheory.Finiteness.Bilinear
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of the tensor product of (sub)modules
 
@@ -24,14 +21,13 @@ is again finitely generated.
 
 public section
 
-open Function (Surjective)
-
 namespace Submodule
 
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M]
   [AddCommMonoid N] [Module R M] [Module R N] {I : Submodule R N}
 
-open TensorProduct LinearMap
+open LinearMap
+open scoped TensorProduct
 /-- Every `x : N ⊗ M` is the image of some `y : J ⊗ M`, where `J` is a finitely generated
 submodule of `N`, under the tensor product of the inclusion `J → N` and the identity `M → M`. -/
 theorem exists_fg_le_eq_rTensor_subtype (x : N ⊗ M) :
@@ -54,7 +50,6 @@ theorem exists_fg_le_subset_range_rTensor_subtype (s : Set (N ⊗[R] M)) (hs : s
     ⟨rTensor M (inclusion <| le_iSup _ ⟨x, hx⟩) (y x), .trans ?_ (eq x).symm⟩⟩
   rw [← comp_apply, ← rTensor_comp]; rfl
 
-open TensorProduct LinearMap
 /-- Every `x : I ⊗ M` is the image of some `y : J ⊗ M`, where `J ≤ I` is finitely generated,
 under the tensor product of `J.inclusion ‹J ≤ I› : J → I` and the identity `M → M`. -/
 theorem exists_fg_le_eq_rTensor_inclusion (x : I ⊗ M) :
@@ -137,7 +132,7 @@ lemma Module.exists_surjective_quotient_of_finite :
   have : Nontrivial (M ⧸ N) := by rwa [Submodule.Quotient.nontrivial_iff]
   simp at hx
 
-open TensorProduct
+open scoped TensorProduct
 
 instance : Nontrivial (M ⊗[R] M) := by
   obtain ⟨I, ϕ, hI, hϕ⟩ := Module.exists_surjective_quotient_of_finite R M
@@ -162,8 +157,7 @@ private lemma RingHom.Finite.tensorProductMap_id
     [Algebra R S] [Algebra R T] [Algebra R S']
     {f : S →ₐ[R] S'} (Hf : f.Finite) :
     (Algebra.TensorProduct.map f (AlgHom.id R T)).toRingHom.Finite := by
-  let := f.toRingHom.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
+  let := f.toAlgebra
   have : Module.Finite S S' := finite_algebraMap.mp Hf
   change (Algebra.TensorProduct.map (Algebra.ofId S S') (AlgHom.id R T)).Finite
   convert_to (((Algebra.TensorProduct.comm _ _ _).trans
@@ -182,7 +176,4 @@ lemma RingHom.Finite.tensorProductMap
       (Algebra.TensorProduct.comm _ _ _).toRingEquiv.finite |>.comp <|
         RingHom.Finite.tensorProductMap_id (T := S) Hg |>.comp <|
           (Algebra.TensorProduct.comm _ _ _).toRingEquiv.finite
-  simp only [AlgHom.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe,
-    AlgEquiv.toRingEquiv_toRingHom, ← AlgEquiv.toAlgHom_toRingHom, ← AlgHom.comp_toRingHom]
-  congr
   ext <;> simp

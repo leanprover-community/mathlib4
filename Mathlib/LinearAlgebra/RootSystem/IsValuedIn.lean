@@ -8,13 +8,9 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Defs
 
 import Mathlib.Algebra.Algebra.Rat
-import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.PerfectPairing.Restrict
 import Mathlib.LinearAlgebra.Span.TensorProduct
 import Mathlib.RingTheory.Flat.Localization
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Root pairings taking values in a subring
@@ -35,7 +31,7 @@ of this theory is the theory of crystallographic root systems, where `S = ℤ`.
 
 @[expose] public section
 
-open Set Function
+open Set
 open Submodule (span)
 open Module
 

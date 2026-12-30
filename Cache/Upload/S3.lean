@@ -8,6 +8,9 @@ module
 public import Cache.Upload.Curl
 public import Cache.Upload.Rclone
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The S3 backend
 

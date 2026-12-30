@@ -84,7 +84,7 @@ The arguments `in` are the same as those as the in `pattern`.
 In fact, `conv in pat => cs` is a macro for `conv => pattern pat; cs`.
 
 The syntax also supports the `occs` clause. Example:
-```lean
+```code lean
 conv in (occs := *) x + y => rw [add_comm]
 ```
 -/
@@ -118,7 +118,7 @@ syntax (name := dischargeConv) "discharge" (" => " tacticSeq)? : conv
 /-- Use `refine` in `conv` mode. -/
 macro (name := refineConv) "refine " e:term : conv => `(conv| tactic => refine $e)
 
-open Elab Tactic
+open Elab
 /--
 The command `#conv tac => e` will run a conv tactic `tac` on `e`, and display the resulting
 expression (discarding the proof).

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.WithTop
 public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Basic.NNReal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of big operators extended non-negative real numbers
 
@@ -21,7 +18,7 @@ interact with the order structure on `ℝ≥0∞`.
 
 public section
 
-open Set NNReal
+open scoped NNReal
 
 namespace ENNReal
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.LinearAlgebra.TensorPower.Pairing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The pairing between the exterior power of the dual and the exterior power
 
@@ -22,7 +19,7 @@ We construct the pairing
 
 namespace exteriorPower
 
-open TensorProduct PiTensorProduct
+open scoped TensorProduct
 
 variable (R : Type*) (M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
 

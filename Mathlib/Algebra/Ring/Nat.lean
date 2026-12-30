@@ -10,9 +10,6 @@ public import Mathlib.Algebra.GroupWithZero.Nat
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Data.Nat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The natural numbers form a semiring
 

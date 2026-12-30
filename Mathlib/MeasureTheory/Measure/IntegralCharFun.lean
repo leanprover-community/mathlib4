@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Sinc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integrals of characteristic functions
 
@@ -35,7 +32,7 @@ relating the measure of some sets to integrals of characteristic functions.
 
 public section
 
-open Real Complex NormedSpace
+open Real Complex
 
 open scoped RealInnerProductSpace
 

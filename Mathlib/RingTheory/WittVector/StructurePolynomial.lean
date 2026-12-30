@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.WittVector.WittPolynomial
 import Mathlib.FieldTheory.Finite.Polynomial
 import Mathlib.RingTheory.MvPolynomial.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Witt structure polynomials
 
@@ -60,8 +57,8 @@ addition and multiplication on the ring of Witt vectors.
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 public section

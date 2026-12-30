@@ -6,15 +6,10 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Tactic.Positivity.Basic
 
-import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.Data.Rat.Cast.CharZero
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Density of a finite set
@@ -57,7 +52,7 @@ overengineering basic definitions is likely to hinder user experience.
 -- TODO
 -- assert_not_exists Ring
 
-open Function Nat
+open Function
 
 variable {𝕜 α β : Type*} [Fintype α] [Fintype β]
 

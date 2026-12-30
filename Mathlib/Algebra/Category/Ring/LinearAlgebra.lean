@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on the category of rings requiring linear algebra
 
@@ -26,7 +23,8 @@ public section
 
 universe u
 
-open CategoryTheory Limits TensorProduct
+open CategoryTheory Limits
+open scoped TensorProduct
 
 namespace CommRingCat
 

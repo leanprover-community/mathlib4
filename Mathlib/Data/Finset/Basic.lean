@@ -14,9 +14,6 @@ public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Order.Directed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic lemmas on finite sets
 
@@ -48,8 +45,6 @@ finite sets, finset
 -- Assert that we define `Finset` without the material on `List.sublists`.
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice Monoid
-
-open Multiset Subtype Function
 
 universe u
 
@@ -322,7 +317,7 @@ theorem disjoint_filter_filter' (s t : Finset α)
     {p q : α → Prop} [DecidablePred p] [DecidablePred q] (h : Disjoint p q) :
     Disjoint (s.filter p) (t.filter q) := by
   simp_rw [disjoint_left, mem_filter]
-  rintro a ⟨_, hp⟩ ⟨_, hq⟩
+  rintro a ⟨-, hp⟩ ⟨-, hq⟩
   rw [Pi.disjoint_iff] at h
   simpa [hp, hq] using h a
 
@@ -439,8 +434,6 @@ end Filter
 /-! ### range -/
 
 section Range
-
-open Nat
 
 variable {n m : ℕ}
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construct a tripartite graph from its triangles
 
@@ -45,7 +42,7 @@ This construction shows up unrelatedly twice in the theory of Roth numbers:
 
 @[expose] public section
 
-open Finset Function Sum3
+open Finset Sum3
 
 variable {α β γ 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   {t : Finset (α × β × γ)}

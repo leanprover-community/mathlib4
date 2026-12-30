@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `reassoc` attribute
 
@@ -31,7 +28,7 @@ to support creating isomorphism reassociation lemmas.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 open CategoryTheory
 
 namespace Mathlib.Tactic.Reassoc

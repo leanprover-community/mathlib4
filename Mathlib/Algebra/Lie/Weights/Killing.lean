@@ -13,9 +13,6 @@ import Mathlib.Algebra.Lie.Derivation.Killing
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.LinearAlgebra.JordanChevalley
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Roots of Lie algebras with non-degenerate Killing forms
 
@@ -100,8 +97,7 @@ end IsKilling
 
 section Field
 
-open Module LieModule Set
-open Submodule (span subset_span)
+open LieModule Set
 
 variable [FiniteDimensional K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 
@@ -197,7 +193,6 @@ namespace LieAlgebra
 
 open Module LieModule Set
 open Submodule renaming span → span
-open Submodule renaming subset_span → subset_span
 
 namespace IsKilling
 

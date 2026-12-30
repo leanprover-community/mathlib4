@@ -5,6 +5,9 @@ public import Mathlib.Algebra.BigOperators.Associated
 public import Mathlib.Tactic.AdaptationNote
 public import Mathlib.Tactic.TacticAnalysis.Declarations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 section terminalReplacement

@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Submodule
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some results on tensor product of subalgebras
 
@@ -38,8 +35,6 @@ mainly used in the definition of linearly disjointness.
 @[expose] public section
 
 open scoped TensorProduct
-
-open Module
 
 noncomputable section
 

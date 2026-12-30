@@ -8,11 +8,6 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 
-import Mathlib.Algebra.Module.LocalizedModule.Submodule
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local properties of modules and submodules
 
@@ -20,8 +15,6 @@ In this file, we show that several conditions on submodules can be checked on st
 -/
 
 public section
-
-open scoped nonZeroDivisors
 
 variable {R M M₁ : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid M₁] [Module R M₁]
@@ -136,7 +129,7 @@ end maximal
 
 section span
 
-open IsLocalizedModule Ideal
+open Ideal
 
 variable (s : Set R) (span_eq : Ideal.span s = ⊤)
 include span_eq

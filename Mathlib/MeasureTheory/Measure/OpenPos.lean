@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measures positive on nonempty opens
 
@@ -23,9 +20,10 @@ about these measures.
 
 public section
 
-open Topology ENNReal MeasureTheory
+open Topology
+open scoped ENNReal
 
-open Set Function Filter
+open Set Filter
 
 namespace MeasureTheory
 

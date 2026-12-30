@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
 public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunctions between categories of sheaves
 
@@ -23,7 +20,7 @@ categories of sheaves. We also show that `G` preserves sheafification.
 
 namespace CategoryTheory
 
-open GrothendieckTopology Limits Opposite CategoryTheory.Functor
+open GrothendieckTopology CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 

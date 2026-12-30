@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trace of a matrix
 
@@ -25,8 +22,6 @@ matrix, trace, diagonal
 -/
 
 @[expose] public section
-
-open Matrix
 
 namespace Matrix
 
@@ -46,7 +41,7 @@ def trace (A : Matrix n n R) : R :=
 
 @[simp] lemma trace_diagonal {o} [Fintype o] [DecidableEq o] (d : o → R) :
     trace (diagonal d) = ∑ i, d i := by
-  simp only [trace, diag_apply, diagonal_apply_eq]
+  simp [trace]
 
 variable (n R)
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ergodic maps and measures
 
@@ -37,7 +34,7 @@ public section
 
 open Set Function Filter MeasureTheory MeasureTheory.Measure
 
-open ENNReal
+open scoped ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α} {s : Set α}
 

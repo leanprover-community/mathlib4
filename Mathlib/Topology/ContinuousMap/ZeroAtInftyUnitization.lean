@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!  # The unitization (over `R`) of `C₀(X, R)` is `C(OnePoint X, R)`
 
 Given a topological space `X` and a topological ring `R` one can extend an element `C₀(X, R)`, the
@@ -37,7 +34,8 @@ have their own simp lemmas for various operations.
 
 @[expose] public section
 
-open Filter Topology OnePoint ZeroAtInfty
+open Filter OnePoint
+open scoped ZeroAtInfty
 
 variable {X R S : Type*} [TopologicalSpace X] [R1Space X]
 

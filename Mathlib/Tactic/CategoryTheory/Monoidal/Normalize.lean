@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normalization of morphisms in monoidal categories
 
@@ -21,7 +18,7 @@ This file provides the implementation of the normalization given in
 
 public meta section
 
-open Lean Meta Elab Qq
+open scoped Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike MonoidalCategory
 
 namespace Mathlib.Tactic.Monoidal
@@ -233,8 +230,6 @@ theorem evalHorizontalComp_cons_cons {f f' g g' h h' i i' : C}
   simp [← e_ηθ, ← e_ηθs, ← e_ηθ₁, ← e_ηθ₂]
 
 end
-
-open Mor₂Iso
 
 instance : MkEvalComp MonoidalM where
   mkEvalCompNilNil α β := do

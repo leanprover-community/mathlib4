@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Subfunctor.Basic
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functors of submonoids
 
@@ -31,8 +28,6 @@ We provide the complete lattice structure and the basic functoriality properties
 @[expose] public section
 
 universe w v u
-
-open CategoryTheory
 
 namespace CategoryTheory
 

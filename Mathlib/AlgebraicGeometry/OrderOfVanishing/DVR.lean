@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order of vanishing at a point whose local ring is a discrete valuation ring
 
@@ -21,7 +18,8 @@ ring at the point in question to be a discrete valuation ring. The results that 
 
 public section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing Order TopologicalSpace WithZero
+open AlgebraicGeometry IsLocalRing Order
+open scoped WithZero
 
 universe u
 

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of presheaves of modules is abelian
 -/
@@ -22,7 +19,7 @@ public section
 
 universe v v₁ u₁ u
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 namespace PresheafOfModules
 
