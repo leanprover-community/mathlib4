@@ -47,27 +47,29 @@ One has to define `mu` as either the left or right inverse of `zeta`. We define 
 inverse, and prove it is also a right inverse by defining `mu'` as the right inverse and using that
 left and right inverses agree if they exist.
 
-## TODOs
+## TODO
 
 Here are some additions to this file that could be made in the future:
-- Generalize the construction of `mu` to invert any element of the incidence algebra `f` which has
+
+* Generalize the construction of `mu` to invert any element of the incidence algebra `f` which has
   `f x x` a unit for all `x`.
-- Give formulas for higher powers of zeta.
-- A formula for the möbius function on a pi type similar to the one for products
-- More examples / applications to different posets.
-- Connection with Galois insertions
-- Finsum version of Möbius inversion that holds even when an order doesn't have top/bot?
-- Connect this theory to (infinite) matrices, giving maps of the incidence algebra to matrix rings
-- Connect to the more advanced theory of arithmetic functions, and Dirichlet convolution.
+* Give formulas for higher powers of zeta.
+* A formula for the möbius function on a pi type similar to the one for products
+* More examples / applications to different posets.
+* Connection with Galois insertions
+* Finsum version of Möbius inversion that holds even when an order doesn't have top/bot?
+* Connect this theory to (infinite) matrices, giving maps of the incidence algebra to matrix rings
+* Connect to the more advanced theory of arithmetic functions, and Dirichlet convolution.
 
 ## References
 
-* [Aigner, *Combinatorial Theory, Chapter IV*][aigner1997]
-* [Jacobson, *Basic Algebra I, 8.6*][jacobson1974]
-* [Doubilet, Rota, Stanley, *On the foundations of Combinatorial Theory
-  VI*][doubilet_rota_stanley_vi]
-* [Spiegel, O'Donnell, *Incidence Algebras*][spiegel_odonnell1997]
-* [Kung, Rota, Yan, *Combinatorics: The Rota Way, Chapter 3*][kung_rota_yan2009]
+* {cite "aigner1997"}[M. Aigner, _Combinatorial Theory_], Chapter IV
+* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 8.6
+* {cite "doubilet_rota_stanley_vi"}[P. Doubilet, G.-C. Rota, R. Stanley,
+  _On the foundations of Combinatorial Theory VI_]
+* {cite "spiegel_odonnell1997"}[E. Spiegel, C. J. O'Donnell, _Incidence Algebras_]
+* {cite "kung_rota_yan2009"}[J. P. S. Kung, G.-C. Rota, C. H. Yan,
+  _Combinatorics: The Rota Way_], Chapter 3
 -/
 
 @[expose] public section
@@ -293,7 +295,7 @@ instance algebraRight [PartialOrder α] [LocallyFiniteOrder α] [DecidableEq α]
   algebraMap :=
   { toFun c := algebraMap 𝕜 𝕝 c • (1 : IncidenceAlgebra 𝕝 α)
     map_one' := by
-      ext; simp only [mul_boole, one_apply, smul_eq_mul, constSMul_apply, map_one]
+      ext; simp
     map_mul' c d := by
         ext a b
         obtain rfl | h := eq_or_ne a b
@@ -357,7 +359,7 @@ private def muFun (a : α) : α → 𝕜
     if a = b then 1
     else
       -∑ x ∈ (Ico a b).attach,
-          let h := mem_Ico.1 x.2
+          let h := mem_Ico.1 x.property
           have : #(Icc a x) < #(Icc a b) :=
             card_lt_card (Icc_ssubset_Icc_right (h.1.trans h.2.le) le_rfl h.2)
           muFun a x
@@ -416,7 +418,7 @@ private def muFun' (b : α) : α → 𝕜
     if a = b then 1
     else
       -∑ x ∈ (Ioc a b).attach,
-          let h := mem_Ioc.1 x.2
+          let h := mem_Ioc.1 x.property
           have : #(Icc ↑x b) < #(Icc a b) :=
             card_lt_card (Icc_ssubset_Icc_left (h.1.le.trans h.2) h.1 le_rfl)
           muFun' b x

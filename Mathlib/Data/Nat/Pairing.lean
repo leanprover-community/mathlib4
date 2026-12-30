@@ -5,14 +5,15 @@ Authors: Leonardo de Moura, Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Set.Lattice.Image
+
+import Mathlib.Data.Nat.Sqrt
 
 /-!
 # Naturals pairing function
 
 This file defines a pairing function for the naturals as follows:
-```text
+```code text
  0  1  4  9 16
  2  3  5 10 17
  6  7  8 11 18

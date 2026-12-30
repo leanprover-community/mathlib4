@@ -13,25 +13,22 @@ public import Mathlib.LinearAlgebra.ExteriorAlgebra.OfAlternating
 
 We study the exterior powers of a module `M` over a commutative ring `R`.
 
-## Definitions
+## Main definitions
 
 * `exteriorPower.ιMulti` is the canonical alternating map on `M` with values in `⋀[R]^n M`.
-
 * `exteriorPower.presentation R n M` is the standard presentation of the `R`-module `⋀[R]^n M`.
-
 * `exteriorPower.map n f : ⋀[R]^n M →ₗ[R] ⋀[R]^n N` is the linear map on `nth` exterior powers
   induced by a linear map `f : M →ₗ[R] N`. (See the file
   `Mathlib/Algebra/Category/ModuleCat/ExteriorPower.lean` for the corresponding functor
   `ModuleCat R ⥤ ModuleCat R`.)
 
-## Theorems
-* `exteriorPower.ιMulti_span`: The image of `exteriorPower.ιMulti` spans `⋀[R]^n M`.
+## Main statements
 
+* `exteriorPower.ιMulti_span`: The image of `exteriorPower.ιMulti` spans `⋀[R]^n M`.
 * We construct `exteriorPower.alternatingMapLinearEquiv` which
   expresses the universal property of the exterior power as a
   linear equivalence `(M [⋀^Fin n]→ₗ[R] N) ≃ₗ[R] ⋀[R]^n M →ₗ[R] N` between
   alternating maps and linear maps from the exterior power.
-
 -/
 
 @[expose] public section
@@ -101,7 +98,7 @@ lemma ιMulti_span_fixedDegree_of_span_eq_top {s : Set M} (hs : span R s = ⊤) 
     · rw [ExteriorAlgebra.ιMulti_apply]
       apply congrArg (List.prod ∘ List.ofFn)
       ext i
-      obtain ⟨m, -, hm⟩ := (Set.mem_image _ _ _).mp (f i).2
+      obtain ⟨m, -, hm⟩ := (Set.mem_image _ _ _).mp (f i).property
       rw [Function.comp_apply, Function.comp_apply, ← hm, ExteriorAlgebra.ι_leftInverse]
 
 /-- The image of `exteriorPower.ιMulti` spans `⋀[R]^n M`. -/
@@ -233,7 +230,7 @@ lemma alternatingMapLinearEquiv_apply_ιMulti (f : M [⋀^Fin n]→ₗ[R] N) (a 
 lemma alternatingMapLinearEquiv_symm_apply (F : ⋀[R]^n M →ₗ[R] N) (m : Fin n → M) :
     alternatingMapLinearEquiv.symm F m = F.compAlternatingMap (ιMulti R n) m := by
   obtain ⟨f, rfl⟩ := alternatingMapLinearEquiv.surjective F
-  simp only [LinearEquiv.symm_apply_apply, alternatingMapLinearEquiv_comp_ιMulti]
+  simp
 
 @[simp]
 lemma alternatingMapLinearEquiv_ιMulti :
@@ -262,12 +259,12 @@ noncomputable def map (f : M →ₗ[R] N) : ⋀[R]^n M →ₗ[R] ⋀[R]^n N :=
 
 @[simp] lemma alternatingMapLinearEquiv_symm_map (f : M →ₗ[R] N) :
     alternatingMapLinearEquiv.symm (map n f) = (ιMulti R n).compLinearMap f := by
-  simp only [map, LinearEquiv.symm_apply_apply]
+  simp [map]
 
 @[simp]
 theorem map_comp_ιMulti (f : M →ₗ[R] N) :
     (map n f).compAlternatingMap (ιMulti R n) = (ιMulti R n).compLinearMap f := by
-  simp only [map, alternatingMapLinearEquiv_comp_ιMulti]
+  simp [map]
 
 @[simp]
 theorem map_apply_ιMulti (f : M →ₗ[R] N) (m : Fin n → M) :
@@ -305,7 +302,7 @@ theorem subtype_comp_map_eq (f : M →ₗ[R] N) :
   linearMap_ext <| AlternatingMap.ext fun m ↦ (by simp)
 
 @[simp]
-theorem coe_map (f : M →ₗ[R] N) (x : ⋀[R]^n M) : map n f x = ExteriorAlgebra.map f x.1 :=
+theorem coe_map (f : M →ₗ[R] N) (x : ⋀[R]^n M) : map n f x = ExteriorAlgebra.map f x.val :=
   congr($(subtype_comp_map_eq f) x)
 
 /-! Exactness properties of the exterior power functor. -/
@@ -356,7 +353,7 @@ private lemma ιMulti_family_span_fixedDegree_aux
     rw [isUnit_iff_exists_inv]
     use (σ.sign : R)
     norm_cast
-    simp only [Int.units_mul_self, Units.val_one, Int.cast_one]
+    simp
   have α_card : (Finset.image α Finset.univ).card = n :=
     (Finset.card_image_of_injective Finset.univ α_inj).trans (Finset.card_fin n)
   use (Finset.orderIsoOfFin (Finset.image α Finset.univ) α_card).toEquiv.trans
@@ -420,8 +417,7 @@ lemma subsingleton_of_span_eq_top_of_card_lt {ι : Type*} [Finite ι] (g : ι �
     Subsingleton (⋀[R]^i M) := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
   let : LinearOrder ι := LinearOrder.lift' e e.injective
-  replace hi : range (ιMulti_family R i g) = ∅ := by
-    rw [range_eq_empty_iff, powersetCard.eq_empty_iff.mpr hi, isEmpty_coe_sort]
+  replace hi : range (ιMulti_family R i g) = ∅ := by simp [ENat.card_eq_coe_natCard, hi]
   suffices (⊥ : Submodule R (⋀[R]^i M)) = ⊤ by
     rwa [subsingleton_iff_bot_eq_top, Submodule.subsingleton_iff] at this
   rw [← ιMulti_family_span_of_span R hg, hi, Submodule.span_empty]
@@ -434,8 +430,8 @@ variable (R M) in
 noncomputable def zeroEquiv : ⋀[R]^0 M ≃ₗ[R] R :=
   .ofLinearMap (alternatingMapLinearEquiv (AlternatingMap.constOfIsEmpty R _ _ 1))
     { toFun := fun r ↦ r • (ιMulti _ _ (by rintro ⟨i, hi⟩; simp at hi))
-      map_add' := by intros; simp only [add_smul]
-      map_smul' := by intros; simp only [smul_eq_mul, mul_smul, RingHom.id_apply] }
+      map_add' := by intros; simp [add_smul]
+      map_smul' := by intros; simp [mul_smul] }
     (by aesop) (by aesop)
 
 @[simp]
@@ -459,11 +455,11 @@ noncomputable def oneEquiv : ⋀[R]^1 M ≃ₗ[R] M :=
       { toFun := fun m ↦ ιMulti _ _ (fun _ ↦ m)
         map_add' := fun m₁ m₂ ↦ by
           rw [h]; nth_rw 2 [h]; nth_rw 3 [h]
-          simp only [Fin.isValue, AlternatingMap.map_update_add]
+          simp
         map_smul' := fun r m ↦ by
           dsimp
           rw [h]; nth_rw 2 [h]
-          simp only [Fin.isValue, AlternatingMap.map_update_smul] })
+          simp })
   (by aesop) (by aesop)
 
 @[simp]

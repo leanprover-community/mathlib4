@@ -37,7 +37,6 @@ Generalise to noncommutative (semi)rings
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set LinearMap Module Submodule
@@ -54,14 +53,14 @@ instance {σ R : Type*} [CommSemiring R] [Small.{u} R] [Small.{u} σ] :
 section CharP
 
 instance [CharP R p] : CharP (MvPolynomial σ R) p where
-  cast_eq_zero_iff n := by rw [← C_eq_coe_nat, ← C_0, C_inj, CharP.cast_eq_zero_iff R p]
+  cast_eq_zero_iff n := by rw [← C_eq_natCast, ← C_0, C_inj, CharP.cast_eq_zero_iff R p]
 
 end CharP
 
 section CharZero
 
 instance [CharZero R] : CharZero (MvPolynomial σ R) where
-  cast_injective x y hxy := by rwa [← C_eq_coe_nat, ← C_eq_coe_nat, C_inj, Nat.cast_inj] at hxy
+  cast_injective x y hxy := by rwa [← C_eq_natCast, ← C_eq_natCast, C_inj, Nat.cast_inj] at hxy
 
 end CharZero
 
@@ -131,7 +130,7 @@ open scoped Pointwise in
     simp only [monomial, AddMonoidAlgebra.lsingle_apply, zero_subset, mem_preimage,
       ← AddMonoidAlgebra.one_def, SetLike.mem_coe, Submodule.mem_one, algebraMap_eq]
     exact ⟨1, by simp⟩
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     simp [mem_restrictSupport_iff, subset_def, AddMonoidAlgebra.one_def, Finsupp.single_apply]
 
 @[simp]
@@ -151,7 +150,7 @@ def restrictSupportIdeal (s : Set (σ →₀ ℕ)) (hs : IsUpperSet s) :
     classical
     simp only [mem_support_iff, coeff_mul, ne_eq] at hm
     obtain ⟨⟨i, j⟩, hij, e⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
-    refine hs (by simp_all [eq_comm]) (hy (show j ∈ y.support by aesop))
+    exact hs (by simp_all [eq_comm]) (hy (show j ∈ y.support by aesop))
 
 @[simp]
 lemma restrictScalars_restrictSupportIdeal (s : Set (σ →₀ ℕ)) (hs) :

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -14,7 +14,6 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -41,7 +40,6 @@ def kernelIsLimit : IsLimit (kernelCone f) :=
     (fun _ => hom_ext <| LinearMap.subtype_comp_codRestrict _ _ _) fun s m h =>
       hom_ext <| LinearMap.ext fun x => Subtype.ext_iff.2 (by simp [← h]; rfl)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Construct an `IsLimit` structure of kernels given `Function.Exact`. -/
 noncomputable
@@ -83,11 +81,11 @@ def isColimitCokernelCofork (f : M ⟶ N) (g : N ⟶ P) (H : Function.Exact f.ho
 end
 
 /-- The category of R-modules has kernels, given by the inclusion of the kernel submodule. -/
-theorem hasKernels_moduleCat : HasKernels (ModuleCat R) :=
+theorem hasKernels_moduleCat : HasKernels (ModuleCat.{v} R) :=
   ⟨fun f => HasLimit.mk ⟨_, kernelIsLimit f⟩⟩
 
 /-- The category of R-modules has cokernels, given by the projection onto the quotient. -/
-theorem hasCokernels_moduleCat : HasCokernels (ModuleCat R) :=
+theorem hasCokernels_moduleCat : HasCokernels (ModuleCat.{v} R) :=
   ⟨fun f => HasColimit.mk ⟨_, cokernelIsColimit f⟩⟩
 
 open ModuleCat

@@ -6,7 +6,8 @@ Authors: Fabrizio Barroero, Laura Capuano, Amos Turchet
 module
 
 public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.Data.Pi.Interval
+
+import Mathlib.Data.Pi.Interval
 
 /-!
 # Siegel's Lemma
@@ -18,18 +19,18 @@ coefficients.
 
 ## Main results
 
-- `exists_ne_zero_int_vec_norm_le`: Given a non-zero `m × n` matrix `A` with `m < n` the linear
+* `exists_ne_zero_int_vec_norm_le`: Given a non-zero `m × n` matrix `A` with `m < n` the linear
   system it determines has a non-zero integer solution `t` with
   `‖t‖ ≤ ((n * ‖A‖) ^ ((m : ℝ) / (n - m)))`
 
 ## Notation
 
-- `‖_‖ ` : Matrix.seminormedAddCommGroup is the sup norm, the maximum of the absolute values of
+* `‖_‖ ` : Matrix.seminormedAddCommGroup is the sup norm, the maximum of the absolute values of
   the entries of the matrix
 
 ## References
 
-See [M. Hindry and J. Silverman, Diophantine Geometry: an Introduction][hindrysilverman00].
+See {cite "hindrysilverman00"}[M. Hindry and J. Silverman, Diophantine Geometry: an Introduction].
 -/
 
 public section
@@ -88,7 +89,7 @@ private lemma card_T_eq [DecidableEq β] : #T = (B + 1) ^ n := by
   simp [Pi.card_Icc]
 
 -- This lemma is necessary to be able to apply the formula #(Icc a b) = b + 1 - a
-private lemma N_le_P_add_one (i : α) : N i ≤ P i + 1 := by
+private lemma N_le_P_add_one (i : α) : N i ≤ P i + 1 :=
   calc
     N i ≤ 0 := by
       simpa using sum_nonneg fun _ _ ↦ by positivity

@@ -17,19 +17,17 @@ This file proves many basic properties of inner product spaces (real or complex)
 
 ## Main results
 
-- `inner_mul_inner_self_le`: the Cauchy-Schwarz inequality (one of many variants).
-- `norm_inner_eq_norm_iff`: the equality criterion in the Cauchy-Schwarz inequality (also in many
+* `inner_mul_inner_self_le`: the Cauchy-Schwarz inequality (one of many variants).
+* `norm_inner_eq_norm_iff`: the equality criterion in the Cauchy-Schwarz inequality (also in many
   variants).
-- `inner_eq_sum_norm_sq_div_four`: the polarization identity.
+* `inner_eq_sum_norm_sq_div_four`: the polarization identity.
 
 ## Tags
 
 inner product space, Hilbert space, norm
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -123,12 +121,13 @@ theorem real_inner_smul_right (x y : F) (r : ℝ) : ⟪x, r • y⟫_ℝ = r * �
 theorem inner_smul_real_right (x y : E) (r : ℝ) : ⟪x, (r : 𝕜) • y⟫ = r • ⟪x, y⟫ := by
   rw [inner_smul_right, Algebra.smul_def]
 
-
 variable (𝕜)
 
-/-- The inner product as a sesquilinear map.
+/--
+The inner product as a sesquilinear map.
 
-Note that in the case `𝕜 = ℝ` this is a bilinear form. -/
+Note that in the case `𝕜 = ℝ` this is a bilinear form.
+-/
 def innerₛₗ : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜 :=
   LinearMap.mk₂'ₛₗ _ _ (fun v w => ⟪v, w⟫) inner_add_left (fun _ _ _ => inner_smul_left _ _ _)
     inner_add_right fun _ _ _ => inner_smul_right _ _ _
@@ -206,7 +205,7 @@ theorem real_inner_self_nonneg {x : F} : 0 ≤ ⟪x, x⟫_ℝ :=
   @inner_self_nonneg ℝ F _ _ _ x
 
 theorem inner_self_ofReal_re (x : E) : (re ⟪x, x⟫ : 𝕜) = ⟪x, x⟫ :=
-  ((RCLike.is_real_TFAE (⟪x, x⟫ : 𝕜)).out 3 4).2 (inner_self_im (𝕜 := 𝕜) x)
+  ((RCLike.is_real_tfae (⟪x, x⟫ : 𝕜)).out 3 4).2 (inner_self_im (𝕜 := 𝕜) x)
 
 @[simp]
 theorem inner_self_eq_norm_sq_to_K (x : E) : ⟪x, x⟫ = (‖x‖ : 𝕜) ^ 2 := by
@@ -276,7 +275,7 @@ theorem parallelogram_law {x y : E} : ⟪x + y, x + y⟫ + ⟪x - y, x - y⟫ = 
   simp only [inner_add_add_self, inner_sub_sub_self]
   ring
 
-/-- **Cauchy–Schwarz inequality**. -/
+/-- *Cauchy–Schwarz inequality*. -/
 @[wikidata Q190546]
 theorem inner_mul_inner_self_le (x y : E) : ‖⟪x, y⟫‖ * ‖⟪y, x⟫‖ ≤ re ⟪x, x⟫ * re ⟪y, y⟫ :=
   letI : PreInnerProductSpace.Core 𝕜 E := PreInnerProductSpace.toCore
@@ -435,7 +434,7 @@ alias norm_sub_pow_two := norm_sub_sq
 
 /-- Expand the square -/
 theorem norm_sub_sq_real (x y : F) : ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + ‖y‖ ^ 2 :=
-  @norm_sub_sq ℝ _ _ _ _ _ _
+  @norm_sub_sq ℝ ..
 
 alias norm_sub_pow_two_real := norm_sub_sq_real
 
@@ -457,12 +456,16 @@ theorem norm_inner_le_norm (x y : E) : ‖⟪x, y⟫‖ ≤ ‖x‖ * ‖y‖ :=
   let : PreInnerProductSpace.Core 𝕜 E := PreInnerProductSpace.toCore
   exact InnerProductSpace.Core.norm_inner_le_norm x y
 
-theorem nnnorm_inner_le_nnnorm (x y : E) : ‖⟪x, y⟫‖₊ ≤ ‖x‖₊ * ‖y‖₊ :=
+theorem nnNorm_inner_le_nnNorm (x y : E) : ‖⟪x, y⟫‖₊ ≤ ‖x‖₊ * ‖y‖₊ :=
   norm_inner_le_norm x y
 
-lemma enorm_inner_le_enorm (x y : E) : ‖⟪x, y⟫‖ₑ ≤ ‖x‖ₑ * ‖y‖ₑ := by
+@[deprecated (since := "2026-10-31")] alias nnnorm_inner_le_nnnorm := nnNorm_inner_le_nnNorm
+
+lemma eNorm_inner_le_eNorm (x y : E) : ‖⟪x, y⟫‖ₑ ≤ ‖x‖ₑ * ‖y‖ₑ := by
   grw [← ofReal_norm, norm_inner_le_norm]
   simp
+
+@[deprecated (since := "2026-11-06")] alias enorm_inner_le_enorm := eNorm_inner_le_eNorm
 
 theorem re_inner_le_norm (x y : E) : re ⟪x, y⟫ ≤ ‖x‖ * ‖y‖ :=
   le_trans (re_le_norm ⟪x, y⟫) (norm_inner_le_norm x y)
@@ -498,14 +501,27 @@ theorem parallelogram_law_with_norm (x y : E) :
   simp_rw [sq, parallelogram_law_with_norm_mul 𝕜 x y]
 
 include 𝕜 in
-theorem parallelogram_law_with_nnnorm_mul (x y : E) :
+theorem parallelogram_law_with_nnNorm_mul (x y : E) :
     ‖x + y‖₊ * ‖x + y‖₊ + ‖x - y‖₊ * ‖x - y‖₊ = 2 * (‖x‖₊ * ‖x‖₊ + ‖y‖₊ * ‖y‖₊) :=
-  Subtype.ext <| parallelogram_law_with_norm_mul 𝕜 x y
+  Nonneg.ext <| parallelogram_law_with_norm_mul 𝕜 x y
+
+@[deprecated (since := "2026-10-31")]
+alias parallelogram_law_with_nnnorm_mul := parallelogram_law_with_nnNorm_mul
 
 include 𝕜 in
-theorem parallelogram_law_with_nnnorm (x y : E) :
+theorem parallelogram_law_with_nnNorm (x y : E) :
     ‖x + y‖₊ ^ 2 + ‖x - y‖₊ ^ 2 = 2 * (‖x‖₊ ^ 2 + ‖y‖₊ ^ 2) := by
-  simp_rw [sq, parallelogram_law_with_nnnorm_mul 𝕜 x y]
+  simp_rw [sq, parallelogram_law_with_nnNorm_mul 𝕜 x y]
+
+@[deprecated (since := "2026-10-31")]
+alias parallelogram_law_with_nnnorm := parallelogram_law_with_nnNorm
+
+include 𝕜 in
+theorem norm_sq_add_norm_sq_add_norm_sq_add_norm_add_add_sq (x y z : E) :
+    ‖x‖ ^ 2 + ‖y‖ ^ 2 + ‖z‖ ^ 2 + ‖x + y + z‖ ^ 2 =
+      ‖x + y‖ ^ 2 + ‖y + z‖ ^ 2 + ‖x + z‖ ^ 2 := by
+  simp only [norm_add_sq (𝕜 := 𝕜), inner_add_left, map_add]
+  ring
 
 variable {𝕜}
 
@@ -709,6 +725,17 @@ theorem real_inner_div_norm_mul_norm_eq_neg_one_of_ne_zero_of_neg_mul {x : F} {r
     mul_assoc, abs_of_neg hr, neg_mul, div_neg_eq_neg_div, div_self]
   exact mul_ne_zero hr.ne (mul_self_ne_zero.2 (norm_ne_zero_iff.2 hx))
 
+/-- Another auxiliary equality related with the *Cauchy–Schwarz inequality*: the square of the
+seminorm of `⟪x, y⟫ • x - ⟪x, x⟫ • y` is equal to `‖x‖ ^ 2 * (‖x‖ ^ 2 * ‖y‖ ^ 2 - ‖⟪x, y⟫‖ ^ 2)`. -/
+private
+theorem cauchy_schwarz_aux (x y : E) : ‖⟪x, y⟫ • x - ⟪x, x⟫ • y‖ ^ 2
+    = ‖x‖ ^ 2 * (‖x‖ ^ 2 * ‖y‖ ^ 2 - ‖⟪x, y⟫‖ ^ 2) := by
+  apply RCLike.ofReal_injective (K := 𝕜)
+  push_cast
+  simp only [← inner_self_eq_norm_sq_to_K, ← RCLike.conj_mul, inner_sub_sub_self, inner_smul_left,
+    inner_smul_right, inner_conj_symm]
+  ring
+
 variable (𝕜) in
 theorem norm_inner_eq_norm_tfae (x y : E) :
     List.TFAE [‖⟪x, y⟫‖ = ‖x‖ * ‖y‖,
@@ -717,13 +744,10 @@ theorem norm_inner_eq_norm_tfae (x y : E) :
       x = 0 ∨ y ∈ 𝕜 ∙ x] := by
   tfae_have 1 → 2 := by
     refine fun h => or_iff_not_imp_left.2 fun hx₀ => ?_
-    have : ‖x‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.2 hx₀)
+    have : ‖x‖ ^ 2 ≠ 0 := by positivity
     rw [← sq_eq_sq₀, mul_pow, ← mul_right_inj' this, eq_comm, ← sub_eq_zero, ← mul_sub] at h <;>
       try positivity
-    simp only [@norm_sq_eq_re_inner 𝕜] at h
-    let : InnerProductSpace.Core 𝕜 E := InnerProductSpace.toCore
-    erw [← InnerProductSpace.Core.cauchy_schwarz_aux (𝕜 := 𝕜) (F := E)] at h
-    rw [InnerProductSpace.Core.normSq_eq_zero, sub_eq_zero] at h
+    rw [← cauchy_schwarz_aux, sq_eq_zero_iff, norm_eq_zero, sub_eq_zero] at h
     rw [div_eq_inv_mul, mul_smul, h, inv_smul_smul₀]
     rwa [inner_self_ne_zero]
   tfae_have 2 → 3 := fun h => h.imp_right fun h' => ⟨_, h'⟩
@@ -889,7 +913,7 @@ variable {G : Type*} [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] [AddC
 /-- A linear map from a `Module` to an `InnerProductSpace` induces an `InnerProductSpace`
 structure on the domain using the `SeminormedAddCommGroup.induced` norm.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev InnerProductSpace.induced {F : Type*} [FunLike F G E] [LinearMapClass F 𝕜 G E] (f : F) :
     letI := SeminormedAddCommGroup.induced G E f
     InnerProductSpace 𝕜 G :=
@@ -946,6 +970,7 @@ def Inner.rclikeToReal : Inner ℝ E where inner x y := re ⟪x, y⟫
 /-- A general inner product space structure implies a real inner product structure.
 
 This is not registered as an instance since
+
 * `𝕜` does not appear in the return type `InnerProductSpace ℝ E`,
 * It is likely to create instance diamonds, as it builds upon the diamond-prone
   `NormedSpace.restrictScalars`.

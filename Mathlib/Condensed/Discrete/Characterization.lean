@@ -9,7 +9,6 @@ public import Mathlib.Condensed.Discrete.Colimit
 public import Mathlib.Condensed.Discrete.Module
 
 /-!
-
 # Characterizing discrete condensed sets and `R`-modules.
 
 This file proves a characterization of discrete condensed sets, discrete condensed `R`-modules over
@@ -43,7 +42,7 @@ namespace Condensed
 variable {C : Type*} [Category* C] [HasWeakSheafify (coherentTopology CompHaus.{u}) C]
 
 /--
-A condensed object is *discrete* if it is constant as a sheaf, i.e. isomorphic to a constant sheaf.
+A condensed object is _discrete_ if it is constant as a sheaf, i.e. isomorphic to a constant sheaf.
 -/
 abbrev IsDiscrete (X : Condensed.{u} C) := X.IsConstant (coherentTopology CompHaus)
 
@@ -89,11 +88,7 @@ theorem isDiscrete_tfae (X : CondensedSet.{u}) :
   tfae_have 1 ↔ 2 := Sheaf.isConstant_iff_isIso_counit_app _ _ _
   tfae_have 1 ↔ 3 := ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _ CompHaus.isTerminalPUnit adjunction _
-  tfae_have 1 ↔ 5 :=
-    have : functor.Faithful := inferInstance
-    have : functor.Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
-    Sheaf.isConstant_iff_isIso_counit_app' _ CompHaus.isTerminalPUnit adjunction _
+  tfae_have 1 ↔ 5 := Sheaf.isConstant_iff_isIso_counit_app' _ CompHaus.isTerminalPUnit adjunction _
   tfae_have 1 ↔ 6 :=
     (Sheaf.isConstant_iff_of_equivalence (coherentTopology Profinite)
       (coherentTopology CompHaus) profiniteToCompHaus Profinite.isTerminalPUnit
@@ -137,9 +132,6 @@ theorem isDiscrete_tfae (M : CondensedMod.{u} R) :
   tfae_have 1 ↔ 3 := ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _ CompHaus.isTerminalPUnit (adjunction R) _
   tfae_have 1 ↔ 5 :=
-    have : (functor R).Faithful := inferInstance
-    have : (functor R).Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
     Sheaf.isConstant_iff_isIso_counit_app' _ CompHaus.isTerminalPUnit (adjunction R) _
   tfae_have 1 ↔ 6 :=
     (Sheaf.isConstant_iff_of_equivalence (coherentTopology Profinite)
@@ -167,7 +159,7 @@ namespace LightCondensed
 variable {C : Type*} [Category* C] [HasWeakSheafify (coherentTopology LightProfinite.{u}) C]
 
 /--
-A light condensed object is *discrete* if it is constant as a sheaf, i.e. isomorphic to a constant
+A light condensed object is _discrete_ if it is constant as a sheaf, i.e. isomorphic to a constant
 sheaf.
 -/
 abbrev IsDiscrete (X : LightCondensed.{u} C) := X.IsConstant (coherentTopology LightProfinite)
@@ -207,9 +199,6 @@ theorem isDiscrete_tfae (X : LightCondSet.{u}) :
   tfae_have 1 ↔ 3 := ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _ LightProfinite.isTerminalPUnit adjunction X
   tfae_have 1 ↔ 5 :=
-    have : functor.Faithful := inferInstance
-    have : functor.Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
     Sheaf.isConstant_iff_isIso_counit_app' _ LightProfinite.isTerminalPUnit adjunction X
   tfae_have 6 → 4 := fun h ↦
     mem_locallyConstant_essImage_of_isColimit_mapCocone X (fun S ↦ (h S).some)
@@ -245,9 +234,6 @@ theorem isDiscrete_tfae (M : LightCondMod.{u} R) :
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _
     LightProfinite.isTerminalPUnit (adjunction R) _
   tfae_have 1 ↔ 5 :=
-    have : (functor R).Faithful := inferInstance
-    have : (functor R).Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
     Sheaf.isConstant_iff_isIso_counit_app' _ LightProfinite.isTerminalPUnit (adjunction R) _
   tfae_have 6 → 1 := by
     intro h

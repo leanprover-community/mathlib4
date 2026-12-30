@@ -275,7 +275,7 @@ noncomputable def IsDenseInducing.extendRingHom {i : α →+* β} {f : α →+* 
     exacts [i.map_one.symm, f.map_one.symm]
   map_zero' := by
     convert IsDenseInducing.extend_eq (ue.isDenseInducing dr) hf.continuous 0 <;>
-    simp only [map_zero]
+    simp
   map_add' := by
     have h := (uniformContinuous_uniformly_extend ue dr hf).continuous
     refine fun x y => DenseRange.induction_on₂ dr ?_ (fun a b => ?_) x y
@@ -288,5 +288,17 @@ noncomputable def IsDenseInducing.extendRingHom {i : α →+* β} {f : α →+* 
     · exact isClosed_eq (by fun_prop) (by fun_prop)
     · simp_rw [← i.map_mul, IsDenseInducing.extend_eq (ue.isDenseInducing dr) hf.continuous _,
         ← f.map_mul]
+
+@[fun_prop]
+theorem IsDenseInducing.continuous_extendRingHom {i : α →+* β} {f : α →+* γ}
+    (ue : IsUniformInducing i) (dr : DenseRange i) (hf : UniformContinuous f) :
+    Continuous (extendRingHom ue dr hf) :=
+  (uniformContinuous_uniformly_extend ue dr hf).continuous
+
+@[simp]
+theorem IsDenseInducing.extendRingHom_eq {i : α →+* β} {f : α →+* γ}
+    (ue : IsUniformInducing i) (dr : DenseRange i) (hf : UniformContinuous f) (a : α) :
+    extendRingHom ue dr hf (i a) = f a :=
+  (ue.isDenseInducing dr).extend_eq hf.continuous a
 
 end UniformExtension

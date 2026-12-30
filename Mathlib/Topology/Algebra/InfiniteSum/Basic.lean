@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 public import Mathlib.Algebra.Group.Submonoid.Defs
-public import Mathlib.Order.Filter.AtTopBot.BigOperators
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Algebra.Monoid.Defs
 
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Order.Filter.AtTopBot.BigOperators
 
 /-!
 # Lemmas on infinite sums and products in topological monoids
@@ -21,7 +21,6 @@ This file contains many simple lemmas on `tsum`, `HasSum` etc, which are placed 
 keep the basic file of definitions as short as possible.
 
 Results requiring a group (rather than monoid) structure on the target should go in `Group.lean`.
-
 -/
 
 public section
@@ -44,7 +43,7 @@ theorem hasProd_empty [IsEmpty β] : HasProd f 1 L := by
   convert hasProd_one
 
 @[to_additive (attr := nontriviality)]
-theorem HasProd.of_subsingleton_cod [Subsingleton α] : HasProd f 1 L := by
+theorem HasProd.of_subsingleton_cod [Subsingleton α] : HasProd f a L := by
   convert hasProd_one
 
 @[to_additive (attr := simp)]
@@ -57,7 +56,7 @@ theorem multipliable_empty [IsEmpty β] : Multipliable f L :=
 
 @[to_additive (attr := nontriviality)]
 theorem Multipliable.of_subsingleton_cod [Subsingleton α] : Multipliable f L :=
-  HasProd.of_subsingleton_cod.multipliable
+  HasProd.of_subsingleton_cod (a := 1) |>.multipliable
 
 /-- See `multipliable_congr_cofinite` for a version allowing the functions to
 disagree on a finite set. -/
@@ -564,17 +563,24 @@ theorem tprod_comp_neg {β : Type*} [InvolutiveNeg β] (f : β → α) :
   (Equiv.neg β).tprod_eq f
 
 @[to_additive]
+theorem HasProd.mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
+    (h_closed : IsClosed (s : Set α)) {f : ι → α} {a : α} (h : ∀ i, f i ∈ s) {L : SummationFilter ι}
+    (hf : HasProd f a L) [L.NeBot] :
+    a ∈ s :=
+  h_closed.mem_of_tendsto hf <| .of_forall fun _ => prod_mem fun i _ => h i
+
+@[to_additive]
 theorem tprod_mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
     (h_closed : IsClosed (s : Set α)) {f : ι → α} (h : ∀ i, f i ∈ s) (L := unconditional ι) :
     ∏'[L] i, f i ∈ s := by
   by_cases hL : L.NeBot
   · by_cases hf : Multipliable f L
-    · exact h_closed.mem_of_tendsto hf.hasProd <| .of_forall fun _ => prod_mem fun i _ => h i
+    · exact hf.hasProd.mem h_closed h
     · simp [tprod_eq_one_of_not_multipliable hf, one_mem]
   · rw [tprod_bot hL]
     exact finprod_induction _ (one_mem _) (fun _ _ => mul_mem) h
 
-/-! ### `tprod` on subsets - part 1 -/
+/-! ## `tprod` on subsets - part 1 -/
 
 @[to_additive]
 theorem tprod_subtype_eq_of_mulSupport_subset {f : β → α} {s : Set β} (hs : mulSupport f ⊆ s) :
@@ -763,11 +769,6 @@ protected theorem Multipliable.tprod_union_of_disjoint {s t : Set β} (hd : Disj
     (hs : Multipliable (f ∘ (↑) : s → α)) (ht : Multipliable (f ∘ (↑) : t → α)) :
     ∏' x : ↑(s ∪ t), f x = (∏' x : s, f x) * ∏' x : t, f x :=
   (hs.hasProd.mul_disjoint hd ht.hasProd).tprod_eq
-
-@[deprecated (since := "2026-05-10")]
-alias Multipliable.tprod_union_disjoint := Multipliable.tprod_union_of_disjoint
-@[deprecated (since := "2026-05-10")]
-alias Summable.tsum_union_disjoint := Summable.tsum_union_of_disjoint
 
 @[to_additive]
 protected theorem Multipliable.tprod_finset_bUnion_disjoint {ι} {s : Finset ι} {t : ι → Set β}

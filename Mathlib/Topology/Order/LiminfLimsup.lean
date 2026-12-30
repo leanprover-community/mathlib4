@@ -32,53 +32,65 @@ open scoped Topology
 
 universe u v
 
-variable {ι α β R S : Type*} {π : ι → Type*}
+variable {ι X Y R S : Type*} {π : ι → Type*}
 
 /-- Ad hoc typeclass stating that neighborhoods are eventually bounded above. -/
-class BoundedLENhdsClass (α : Type*) [Preorder α] [TopologicalSpace α] : Prop where
-  isBounded_le_nhds (a : α) : (𝓝 a).IsBounded (· ≤ ·)
+class BoundedLENhdsClass (X : Type*) [Preorder X] [TopologicalSpace X] : Prop where
+  isBounded_le_nhds (a : X) : (𝓝 a).IsBounded (· ≤ ·)
 
 /-- Ad hoc typeclass stating that neighborhoods are eventually bounded below. -/
-class BoundedGENhdsClass (α : Type*) [Preorder α] [TopologicalSpace α] : Prop where
-  isBounded_ge_nhds (a : α) : (𝓝 a).IsBounded (· ≥ ·)
+@[to_dual BoundedLENhdsClass]
+class BoundedGENhdsClass (X : Type*) [Preorder X] [TopologicalSpace X] : Prop where
+  isBounded_ge_nhds (a : X) : (𝓝 a).IsBounded (· ≥ ·)
 
 section Preorder
-variable [Preorder α] [Preorder β] [TopologicalSpace α] [TopologicalSpace β]
+variable [Preorder X] [Preorder Y] [TopologicalSpace X] [TopologicalSpace Y]
 
 section BoundedLENhdsClass
-variable [BoundedLENhdsClass α] [BoundedLENhdsClass β] {f : Filter ι} {u : ι → α} {a : α}
+variable [BoundedLENhdsClass X] [BoundedLENhdsClass Y] {f : Filter ι} {u : ι → X} {a : X}
 
-theorem isBounded_le_nhds (a : α) : (𝓝 a).IsBounded (· ≤ ·) :=
+@[to_dual isBounded_ge_nhds]
+theorem isBounded_le_nhds (a : X) : (𝓝 a).IsBounded (· ≤ ·) :=
   BoundedLENhdsClass.isBounded_le_nhds _
 
+@[to_dual isBoundedUnder_ge]
 theorem Filter.Tendsto.isBoundedUnder_le (h : Tendsto u f (𝓝 a)) : f.IsBoundedUnder (· ≤ ·) u :=
   (isBounded_le_nhds a).mono h
 
-theorem Filter.Tendsto.bddAbove_range_of_cofinite [IsDirectedOrder α]
+@[to_dual]
+theorem Filter.Tendsto.bddAbove_range_of_cofinite [IsDirectedOrder X]
     (h : Tendsto u cofinite (𝓝 a)) : BddAbove (Set.range u) :=
   h.isBoundedUnder_le.bddAbove_range_of_cofinite
 
-theorem Filter.Tendsto.bddAbove_range [IsDirectedOrder α] {u : ℕ → α}
+@[to_dual]
+theorem Filter.Tendsto.bddAbove_range [IsDirectedOrder X] {u : ℕ → X}
     (h : Tendsto u atTop (𝓝 a)) : BddAbove (Set.range u) :=
   h.isBoundedUnder_le.bddAbove_range
 
-theorem isCobounded_ge_nhds (a : α) : (𝓝 a).IsCobounded (· ≥ ·) :=
+@[to_dual isCobounded_le_nhds]
+theorem isCobounded_ge_nhds (a : X) : (𝓝 a).IsCobounded (fun x y ↦ y ≤ x) :=
   (isBounded_le_nhds a).isCobounded_flip
 
+@[to_dual isCoboundedUnder_le]
 theorem Filter.Tendsto.isCoboundedUnder_ge [NeBot f] (h : Tendsto u f (𝓝 a)) :
-    f.IsCoboundedUnder (· ≥ ·) u :=
+    f.IsCoboundedUnder (fun x y ↦ y ≤ x) u :=
   h.isBoundedUnder_le.isCobounded_flip
 
-instance : BoundedGENhdsClass αᵒᵈ := ⟨@isBounded_le_nhds α _ _ _⟩
+namespace BoundedLENhdsClass
 
-instance Prod.instBoundedLENhdsClass : BoundedLENhdsClass (α × β) := by
+@[to_dual]
+instance : BoundedGENhdsClass Xᵒᵈ := ⟨@isBounded_le_nhds X _ _ _⟩
+
+@[to_dual]
+instance : BoundedLENhdsClass (X × Y) := by
   refine ⟨fun x ↦ ?_⟩
   obtain ⟨a, ha⟩ := isBounded_le_nhds x.1
   obtain ⟨b, hb⟩ := isBounded_le_nhds x.2
   rw [← @Prod.mk.eta _ _ x, nhds_prod_eq]
   exact ⟨(a, b), ha.prod_mk hb⟩
 
-instance Pi.instBoundedLENhdsClass [Finite ι] [∀ i, Preorder (π i)] [∀ i, TopologicalSpace (π i)]
+@[to_dual]
+instance [Finite ι] [∀ i, Preorder (π i)] [∀ i, TopologicalSpace (π i)]
     [∀ i, BoundedLENhdsClass (π i)] : BoundedLENhdsClass (∀ i, π i) := by
   refine ⟨fun x ↦ ?_⟩
   rw [nhds_pi]
@@ -87,89 +99,48 @@ instance Pi.instBoundedLENhdsClass [Finite ι] [∀ i, Preorder (π i)] [∀ i, 
 
 end BoundedLENhdsClass
 
-section BoundedGENhdsClass
-variable [BoundedGENhdsClass α] [BoundedGENhdsClass β] {f : Filter ι} {u : ι → α} {a : α}
-
-theorem isBounded_ge_nhds (a : α) : (𝓝 a).IsBounded (· ≥ ·) :=
-  BoundedGENhdsClass.isBounded_ge_nhds _
-
-theorem Filter.Tendsto.isBoundedUnder_ge (h : Tendsto u f (𝓝 a)) : f.IsBoundedUnder (· ≥ ·) u :=
-  (isBounded_ge_nhds a).mono h
-
-theorem Filter.Tendsto.bddBelow_range_of_cofinite [IsCodirectedOrder α]
-    (h : Tendsto u cofinite (𝓝 a)) : BddBelow (Set.range u) :=
-  h.isBoundedUnder_ge.bddBelow_range_of_cofinite
-
-theorem Filter.Tendsto.bddBelow_range [IsCodirectedOrder α] {u : ℕ → α}
-    (h : Tendsto u atTop (𝓝 a)) : BddBelow (Set.range u) :=
-  h.isBoundedUnder_ge.bddBelow_range
-
-theorem isCobounded_le_nhds (a : α) : (𝓝 a).IsCobounded (· ≤ ·) :=
-  (isBounded_ge_nhds a).isCobounded_flip
-
-theorem Filter.Tendsto.isCoboundedUnder_le [NeBot f] (h : Tendsto u f (𝓝 a)) :
-    f.IsCoboundedUnder (· ≤ ·) u :=
-  h.isBoundedUnder_ge.isCobounded_flip
-
-instance : BoundedLENhdsClass αᵒᵈ := ⟨@isBounded_ge_nhds α _ _ _⟩
-
-instance Prod.instBoundedGENhdsClass : BoundedGENhdsClass (α × β) :=
-  ⟨(Prod.instBoundedLENhdsClass (α := αᵒᵈ) (β := βᵒᵈ)).isBounded_le_nhds⟩
-
-instance Pi.instBoundedGENhdsClass [Finite ι] [∀ i, Preorder (π i)] [∀ i, TopologicalSpace (π i)]
-    [∀ i, BoundedGENhdsClass (π i)] : BoundedGENhdsClass (∀ i, π i) :=
-  ⟨(Pi.instBoundedLENhdsClass (π := fun i ↦ (π i)ᵒᵈ)).isBounded_le_nhds⟩
-
-end BoundedGENhdsClass
+end BoundedLENhdsClass
 
 -- See note [lower instance priority]
-instance (priority := 100) OrderTop.to_BoundedLENhdsClass [OrderTop α] : BoundedLENhdsClass α :=
+@[to_dual]
+instance (priority := 100) BoundedLENhdsClass.instOfOrderTop [OrderTop X] : BoundedLENhdsClass X :=
   ⟨fun _a ↦ isBounded_le_of_top⟩
-
--- See note [lower instance priority]
-instance (priority := 100) OrderBot.to_BoundedGENhdsClass [OrderBot α] : BoundedGENhdsClass α :=
-  ⟨fun _a ↦ isBounded_ge_of_bot⟩
 
 end Preorder
 
 -- See note [lower instance priority]
-instance (priority := 100) BoundedLENhdsClass.of_closedIciTopology [LinearOrder α]
-    [TopologicalSpace α] [ClosedIciTopology α] : BoundedLENhdsClass α :=
+@[to_dual]
+instance (priority := 100) BoundedLENhdsClass.of_closedIciTopology [LinearOrder X]
+    [TopologicalSpace X] [ClosedIciTopology X] : BoundedLENhdsClass X :=
   ⟨fun a ↦ ((isTop_or_exists_gt a).elim fun h ↦ ⟨a, Eventually.of_forall h⟩) <|
     Exists.imp fun _b ↦ eventually_le_nhds⟩
-
--- See note [lower instance priority]
-instance (priority := 100) BoundedGENhdsClass.of_closedIicTopology [LinearOrder α]
-    [TopologicalSpace α] [ClosedIicTopology α] : BoundedGENhdsClass α :=
-  inferInstanceAs <| BoundedGENhdsClass αᵒᵈᵒᵈ
 
 section LiminfLimsup
 
 section ConditionallyCompleteLinearOrder
 
-variable [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
+variable [ConditionallyCompleteLinearOrder X] [TopologicalSpace X] [OrderTopology X]
 
 /-- If the liminf and the limsup of a filter coincide, then this filter converges to
 their common value, at least if the filter is eventually bounded above and below. -/
-theorem le_nhds_of_limsSup_eq_limsInf {f : Filter α} {a : α} (hl : f.IsBounded (· ≤ ·))
+theorem le_nhds_of_limsSup_eq_limsInf {f : Filter X} {a : X} (hl : f.IsBounded (· ≤ ·))
     (hg : f.IsBounded (· ≥ ·)) (hs : f.limsSup = a) (hi : f.limsInf = a) : f ≤ 𝓝 a :=
   tendsto_order.2 ⟨fun _ hb ↦ gt_mem_sets_of_limsInf_gt hg <| hi.symm ▸ hb,
     fun _ hb ↦ lt_mem_sets_of_limsSup_lt hl <| hs.symm ▸ hb⟩
 
-theorem limsSup_nhds (a : α) : limsSup (𝓝 a) = a :=
+@[to_dual]
+theorem limsSup_nhds (a : X) : limsSup (𝓝 a) = a :=
   csInf_eq_of_forall_ge_of_forall_gt_exists_lt (isBounded_le_nhds a)
-    (fun a' (h : { n : α | n ≤ a' } ∈ 𝓝 a) ↦ show a ≤ a' from @mem_of_mem_nhds _ _ a _ h)
+    (fun a' (h : { n : X | n ≤ a' } ∈ 𝓝 a) ↦ show a ≤ a' from @mem_of_mem_nhds _ _ a _ h)
     fun b (hba : a < b) ↦
-    show ∃ c, { n : α | n ≤ c } ∈ 𝓝 a ∧ c < b from
+    show ∃ c, { n : X | n ≤ c } ∈ 𝓝 a ∧ c < b from
       match dense_or_discrete a b with
       | Or.inl ⟨c, hac, hcb⟩ => ⟨c, ge_mem_nhds hac, hcb⟩
       | Or.inr ⟨_, h⟩ => ⟨a, (𝓝 a).sets_of_superset (gt_mem_nhds hba) h, hba⟩
 
-theorem limsInf_nhds (a : α) : limsInf (𝓝 a) = a :=
-  limsSup_nhds (α := αᵒᵈ) a
-
 /-- If a filter is converging, its limsup coincides with its limit. -/
-theorem limsInf_eq_of_le_nhds {f : Filter α} {a : α} [NeBot f] (h : f ≤ 𝓝 a) : f.limsInf = a :=
+@[to_dual /-- If a filter is converging, its liminf coincides with its limit. -/]
+theorem limsInf_eq_of_le_nhds {f : Filter X} {a : X} [NeBot f] (h : f ≤ 𝓝 a) : f.limsInf = a :=
   have hb_ge : IsBounded (· ≥ ·) f := (isBounded_ge_nhds a).mono h
   have hb_le : IsBounded (· ≤ ·) f := (isBounded_le_nhds a).mono h
   le_antisymm
@@ -181,46 +152,33 @@ theorem limsInf_eq_of_le_nhds {f : Filter α} {a : α} [NeBot f] (h : f ≤ 𝓝
       a = (𝓝 a).limsInf := (limsInf_nhds a).symm
       _ ≤ f.limsInf := limsInf_le_limsInf_of_le h (isBounded_ge_nhds a) hb_le.isCobounded_flip)
 
-set_option backward.isDefEq.respectTransparency false in
-/-- If a filter is converging, its liminf coincides with its limit. -/
-theorem limsSup_eq_of_le_nhds {f : Filter α} {a : α} [NeBot f] (h : f ≤ 𝓝 a) : f.limsSup = a :=
-  limsInf_eq_of_le_nhds (α := αᵒᵈ) h
-
 /-- If a function has a limit, then its limsup coincides with its limit. -/
-theorem Filter.Tendsto.limsup_eq {f : Filter β} {u : β → α} {a : α} [NeBot f]
+@[to_dual /-- If a function has a limit, then its liminf coincides with its limit. -/]
+theorem Filter.Tendsto.limsup_eq {f : Filter Y} {u : Y → X} {a : X} [NeBot f]
     (h : Tendsto u f (𝓝 a)) : limsup u f = a :=
   limsSup_eq_of_le_nhds h
 
-/-- If a function has a limit, then its liminf coincides with its limit. -/
-theorem Filter.Tendsto.liminf_eq {f : Filter β} {u : β → α} {a : α} [NeBot f]
-    (h : Tendsto u f (𝓝 a)) : liminf u f = a :=
-  limsInf_eq_of_le_nhds h
-
 /-- The `limsSup` of a filter `f` is a cluster point of `f`. -/
-theorem ClusterPt.limsSup {f : Filter α} [NeBot f]
+@[to_dual]
+theorem ClusterPt.limsSup {f : Filter X} [NeBot f]
     (hc : f.IsCobounded (· ≤ ·) := by isBoundedDefault)
     (hb : f.IsBounded (· ≤ ·) := by isBoundedDefault) : ClusterPt f.limsSup f := by
-  by_cases! hn : Nontrivial α
+  by_cases! hn : Nontrivial X
   · by_cases! htop : ∀ x, x ≤ f.limsSup
-    · let : OrderTop α := { top := f.limsSup, le_top := htop }
+    · let : OrderTop X := { top := f.limsSup, le_top := htop }
       exact nhds_top_basis.clusterPt_iff_frequently |>.mpr fun a => frequently_lt_of_lt_limsSup hc
     · by_cases! hbot : ∀ x, f.limsSup ≤ x
-      · let : OrderBot α := { bot := f.limsSup, bot_le := hbot }
+      · let : OrderBot X := { bot := f.limsSup, bot_le := hbot }
         refine nhds_bot_basis.clusterPt_iff_frequently |>.mpr fun a h => ?_
         exact lt_mem_sets_of_limsSup_lt hb h |>.frequently
       · refine (nhds_basis_Ioo' hbot htop).clusterPt_iff_frequently |>.mpr fun a ⟨hl, hg⟩ => ?_
         exact frequently_lt_of_lt_limsSup hc hl |>.and_eventually <| lt_mem_sets_of_limsSup_lt hb hg
   · simp_all [ClusterPt, Filter.eq_top_of_neBot]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The `limsInf` of a filter `f` is a cluster point of `f`. -/
-theorem ClusterPt.limsInf {f : Filter α} [NeBot f]
-    (hc : f.IsCobounded (· ≥ ·) := by isBoundedDefault)
-    (hb : f.IsBounded (· ≥ ·) := by isBoundedDefault) : ClusterPt f.limsInf f :=
-  ClusterPt.limsSup (α := αᵒᵈ) hc hb
-
 /-- Every cluster point `x` of a filter `f` is less than or equal to `f.limsSup`. -/
-theorem ClusterPt.le_limsSup {f : Filter α} {x : α} (hx : ClusterPt x f)
+@[to_dual limsInf_le
+/-- Every cluster point `x` of a filter `f` is greater than or equal to `f.limsInf`. -/]
+theorem ClusterPt.le_limsSup {f : Filter X} {x : X} (hx : ClusterPt x f)
     (hb : f.IsBounded (· ≤ ·) := by isBoundedDefault) :
     x ≤ f.limsSup := by
   simp only [ClusterPt] at hx
@@ -228,81 +186,55 @@ theorem ClusterPt.le_limsSup {f : Filter α} {x : α} (hx : ClusterPt x f)
   refine this ▸ limsSup_le_limsSup_of_le inf_le_right ?_ hb
   exact (IsBounded.mono inf_le_left (isBounded_ge_nhds x)).isCobounded_le
 
-/-- Every cluster point `x` of a filter `f` is greater than or equal to `f.limsInf`. -/
-theorem ClusterPt.limsInf_le {f : Filter α} {x : α} (hx : ClusterPt x f)
-    (hb : f.IsBounded (· ≥ ·) := by isBoundedDefault) :
-    f.limsInf ≤ x :=
-  hx.le_limsSup (α := αᵒᵈ)
-
 /-- The `limsSup` of a filter `f` is the greatest cluster point of `f`. -/
-theorem isGreatest_clusterPt_limsSup {f : Filter α} [NeBot f]
+@[to_dual /-- The `limsInf` of a filter `f` is the least cluster point of `f`. -/]
+theorem isGreatest_clusterPt_limsSup {f : Filter X} [NeBot f]
     (hc : f.IsCobounded (· ≤ ·) := by isBoundedDefault)
     (hb : f.IsBounded (· ≤ ·) := by isBoundedDefault) :
     IsGreatest {x | ClusterPt x f} f.limsSup :=
   ⟨ClusterPt.limsSup, fun a ha => ha.le_limsSup⟩
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The `limsInf` of a filter `f` is the least cluster point of `f`. -/
-theorem isLeast_clusterPt_limsInf {f : Filter α} [NeBot f]
-    (hc : f.IsCobounded (· ≥ ·) := by isBoundedDefault)
-    (hb : f.IsBounded (· ≥ ·) := by isBoundedDefault) :
-    IsLeast {x | ClusterPt x f} f.limsInf :=
-  isGreatest_clusterPt_limsSup (α := αᵒᵈ)
-
 /-- The `limsup` of a function `u` along a filter `f` is a cluster point of `u` along `f`. -/
-theorem MapClusterPt.limsup {u : β → α} {f : Filter β} [NeBot f]
+@[to_dual
+/-- The `liminf` of a function `u` along a filter `f` is a cluster point of `u` along `f`. -/]
+theorem MapClusterPt.limsup {u : Y → X} {f : Filter Y} [NeBot f]
     (hc : IsCoboundedUnder (· ≤ ·) f u := by isBoundedDefault)
     (hb : IsBoundedUnder (· ≤ ·) f u := by isBoundedDefault) :
     MapClusterPt (f.limsup u) f u :=
   ClusterPt.limsSup
 
-/-- The `liminf` of a function `u` along a filter `f` is a cluster point of `u` along `f`. -/
-theorem MapClusterPt.liminf {u : β → α} {f : Filter β} [NeBot f]
-    (hc : IsCoboundedUnder (· ≥ ·) f u := by isBoundedDefault)
-    (hb : IsBoundedUnder (· ≥ ·) f u := by isBoundedDefault) :
-    MapClusterPt (liminf u f) f u :=
-  ClusterPt.limsInf
-
 /-- Every cluster point `x` of a function `u` along a filter `f` is less than or equal to
 `limsup u f`. -/
-theorem MapClusterPt.le_limsup {u : β → α} {f : Filter β}
-    {x : α} (hx : MapClusterPt x f u) (hb : IsBoundedUnder (· ≤ ·) f u := by isBoundedDefault) :
+@[to_dual liminf_le
+/-- Every cluster point `x` of a function `u` along a filter `f` is greater than or equal to
+`liminf u f`. -/]
+theorem MapClusterPt.le_limsup {u : Y → X} {f : Filter Y}
+    {x : X} (hx : MapClusterPt x f u) (hb : IsBoundedUnder (· ≤ ·) f u := by isBoundedDefault) :
     x ≤ f.limsup u :=
   hx.le_limsSup
 
-/-- Every cluster point `x` of a function `u` along a filter `f` is greater than or equal to
-`liminf u f`. -/
-theorem MapClusterPt.liminf_le {u : β → α} {f : Filter β}
-    {x : α} (hx : MapClusterPt x f u) (hb : IsBoundedUnder (· ≥ ·) f u := by isBoundedDefault) :
-    f.liminf u ≤ x :=
-  hx.limsInf_le
-
 /-- The `limsup` of a function `u` along a filter `f` is the greatest cluster point of `u` along
 `f`. -/
-theorem isGreatest_mapClusterPt_limsup {u : β → α} {f : Filter β} [NeBot f]
+@[to_dual
+/-- The `liminf` of a function `u` along a filter `f` is the least cluster point of `u` along
+`f`. -/]
+theorem isGreatest_mapClusterPt_limsup {u : Y → X} {f : Filter Y} [NeBot f]
     (hc : IsCoboundedUnder (· ≤ ·) f u := by isBoundedDefault)
     (hb : IsBoundedUnder (· ≤ ·) f u := by isBoundedDefault) :
     IsGreatest {x | MapClusterPt x f u} (limsup u f) :=
   isGreatest_clusterPt_limsSup
 
-/-- The `liminf` of a function `u` along a filter `f` is the least cluster point of `u` along
-`f`. -/
-theorem isLeast_mapClusterPt_liminf {u : β → α} {f : Filter β} [NeBot f]
-    (hc : IsCoboundedUnder (· ≥ ·) f u := by isBoundedDefault)
-    (hb : IsBoundedUnder (· ≥ ·) f u := by isBoundedDefault) :
-    IsLeast {x | MapClusterPt x f u} (liminf u f) :=
-  isLeast_clusterPt_limsInf
-
 /-- If the liminf and the limsup of a function coincide, then the limit of the function
 exists and has the same value. -/
-theorem tendsto_of_liminf_eq_limsup {f : Filter β} {u : β → α} {a : α} (hinf : liminf u f = a)
+theorem tendsto_of_liminf_eq_limsup {f : Filter Y} {u : Y → X} {a : X} (hinf : liminf u f = a)
     (hsup : limsup u f = a) (h : f.IsBoundedUnder (· ≤ ·) u := by isBoundedDefault)
     (h' : f.IsBoundedUnder (· ≥ ·) u := by isBoundedDefault) : Tendsto u f (𝓝 a) :=
   le_nhds_of_limsSup_eq_limsInf h h' hsup hinf
 
 /-- If a number `a` is less than or equal to the `liminf` of a function `f` at some filter
 and is greater than or equal to the `limsup` of `f`, then `f` tends to `a` along this filter. -/
-theorem tendsto_of_le_liminf_of_limsup_le {f : Filter β} {u : β → α} {a : α} (hinf : a ≤ liminf u f)
+@[to_dual self (reorder := hinf hsup, h h')]
+theorem tendsto_of_le_liminf_of_limsup_le {f : Filter Y} {u : Y → X} {a : X} (hinf : a ≤ liminf u f)
     (hsup : limsup u f ≤ a) (h : f.IsBoundedUnder (· ≤ ·) u := by isBoundedDefault)
     (h' : f.IsBoundedUnder (· ≥ ·) u := by isBoundedDefault) : Tendsto u f (𝓝 a) := by
   rcases f.eq_or_neBot with rfl | _
@@ -314,11 +246,11 @@ theorem tendsto_of_le_liminf_of_limsup_le {f : Filter β} {u : β → α} {a : �
 above `b`. If it is also ultimately bounded above and below, then it has to converge. This even
 works if `a` and `b` are restricted to a dense subset.
 -/
-theorem tendsto_of_no_upcrossings [DenselyOrdered α] {f : Filter β} {u : β → α} {s : Set α}
+theorem tendsto_of_no_upcrossings [DenselyOrdered X] {f : Filter Y} {u : Y → X} {s : Set X}
     (hs : Dense s) (H : ∀ a ∈ s, ∀ b ∈ s, a < b → ¬((∃ᶠ n in f, u n < a) ∧ ∃ᶠ n in f, b < u n))
     (h : f.IsBoundedUnder (· ≤ ·) u := by isBoundedDefault)
     (h' : f.IsBoundedUnder (· ≥ ·) u := by isBoundedDefault) :
-    ∃ c : α, Tendsto u f (𝓝 c) := by
+    ∃ c : X, Tendsto u f (𝓝 c) := by
   rcases f.eq_or_neBot with rfl | hbot
   · exact ⟨sInf ∅, tendsto_bot⟩
   refine ⟨limsup u f, ?_⟩
@@ -333,53 +265,40 @@ theorem tendsto_of_no_upcrossings [DenselyOrdered α] {f : Filter β} {u : β �
   have B : ∃ᶠ n in f, b < u n := frequently_lt_of_lt_limsup (IsBounded.isCobounded_le h') bu
   exact H a as b bs ab ⟨A, B⟩
 
-variable [FirstCountableTopology α] {f : Filter α}
+variable [FirstCountableTopology X] {f : Filter X}
 
+@[to_dual]
 theorem exists_seq_tendsto_limsSup [NeBot f] [IsCountablyGenerated f]
     (hc : f.IsCobounded (· ≤ ·) := by isBoundedDefault)
     (hb : f.IsBounded (· ≤ ·) := by isBoundedDefault) :
-    ∃ x : ℕ → α, Tendsto x atTop (𝓝 f.limsSup) ∧ Tendsto x atTop f :=
+    ∃ x : ℕ → X, Tendsto x atTop (𝓝 f.limsSup) ∧ Tendsto x atTop f :=
   (ClusterPt.limsSup).exists_seq_tendsto
 
-theorem exists_seq_tendsto_limsInf [NeBot f] [IsCountablyGenerated f]
-    (hc : f.IsCobounded (· ≥ ·) := by isBoundedDefault)
-    (hb : f.IsBounded (· ≥ ·) := by isBoundedDefault) :
-    ∃ x : ℕ → α, Tendsto x atTop (𝓝 f.limsInf) ∧ Tendsto x atTop f :=
-  (ClusterPt.limsInf).exists_seq_tendsto
+variable {f : Filter Y}
 
-variable {f : Filter β}
-
-theorem exists_seq_tendsto_limsup [NeBot f] [IsCountablyGenerated f] {u : β → α}
+@[to_dual]
+theorem exists_seq_tendsto_limsup [NeBot f] [IsCountablyGenerated f] {u : Y → X}
     (hc : IsCoboundedUnder (· ≤ ·) f u := by isBoundedDefault)
     (hb : IsBoundedUnder (· ≤ ·) f u := by isBoundedDefault) :
-    ∃ x : ℕ → β, Tendsto (u ∘ x) atTop (𝓝 (limsup u f)) ∧ Tendsto x atTop f :=
+    ∃ x : ℕ → Y, Tendsto (u ∘ x) atTop (𝓝 (limsup u f)) ∧ Tendsto x atTop f :=
   (MapClusterPt.limsup).exists_seq_tendsto
 
-theorem exists_seq_tendsto_liminf [NeBot f] {u : β → α} [IsCountablyGenerated f]
-    (hc : IsCoboundedUnder (· ≥ ·) f u := by isBoundedDefault)
-    (hb : IsBoundedUnder (· ≥ ·) f u := by isBoundedDefault) :
-    ∃ x : ℕ → β, Tendsto (u ∘ x) atTop (𝓝 (liminf u f)) ∧ Tendsto x atTop f :=
-  (MapClusterPt.liminf).exists_seq_tendsto
+variable [CountableInterFilter f] {u : Y → X}
 
-variable [CountableInterFilter f] {u : β → α}
-
+@[to_dual eventually_liminf_le]
 theorem eventually_le_limsup (hf : IsBoundedUnder (· ≤ ·) f u := by isBoundedDefault) :
     ∀ᶠ b in f, u b ≤ f.limsup u := by
   rw [eventually_le_const_iff_forall_gt_eventually_lt_const]
   exact fun _ hc ↦ eventually_lt_of_limsup_lt hc
 
-theorem eventually_liminf_le (hf : IsBoundedUnder (· ≥ ·) f u := by isBoundedDefault) :
-    ∀ᶠ b in f, f.liminf u ≤ u b :=
-  eventually_le_limsup (α := αᵒᵈ) hf
-
 end ConditionallyCompleteLinearOrder
 
 section CompleteLinearOrder
 
-variable [CompleteLinearOrder α] [TopologicalSpace α] [FirstCountableTopology α] [OrderTopology α]
-  {f : Filter β} [CountableInterFilter f] {u : β → α}
+variable [CompleteLinearOrder X] [TopologicalSpace X] [FirstCountableTopology X] [OrderTopology X]
+  {f : Filter Y} [CountableInterFilter f] {u : Y → X}
 
-@[simp]
+@[to_dual (attr := simp)]
 theorem limsup_eq_bot : f.limsup u = ⊥ ↔ u =ᶠ[f] ⊥ :=
   ⟨fun h =>
     (EventuallyLE.trans eventually_le_limsup <| Eventually.of_forall fun _ => h.le).mono fun _ hx =>
@@ -388,17 +307,13 @@ theorem limsup_eq_bot : f.limsup u = ⊥ ↔ u =ᶠ[f] ⊥ :=
     rw [limsup_congr h]
     exact limsup_const_bot⟩
 
-@[simp]
-theorem liminf_eq_top : f.liminf u = ⊤ ↔ u =ᶠ[f] ⊤ :=
-  limsup_eq_bot (α := αᵒᵈ)
-
-/-- Let `u : ι → α → β` be a sequence of antitone functions `α → β` indexed by `ι`. Suppose that for
+/-- Let `u : ι → α → X` be a sequence of antitone functions `α → X` indexed by `ι`. Suppose that for
 all `i : ι`, `u i` tends to `c` at infinity, and that furthermore the limsup of `i ↦ u i r` along
 the cofinite filter tends to the same `c` as `r` tends to infinity.
 Then the supremum function `r ↦ ⨆ i, u i r` also tends to `c` at infinity. -/
-lemma tendsto_iSup_of_tendsto_limsup {α β : Type*} [ConditionallyCompleteLattice α]
-    [CompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β]
-    {u : ι → α → β} {c : β}
+lemma tendsto_iSup_of_tendsto_limsup {α X : Type*} [ConditionallyCompleteLattice α]
+    [CompleteLinearOrder X] [TopologicalSpace X] [OrderTopology X]
+    {u : ι → α → X} {c : X}
     (h_all : ∀ i, Tendsto (u i) atTop (𝓝 c))
     (h_limsup : Tendsto (fun r : α ↦ limsup (fun i ↦ u i r) cofinite) atTop (𝓝 c))
     (h_anti : ∀ i, Antitone (u i)) :
@@ -468,13 +383,13 @@ lemma tendsto_iSup_of_tendsto_limsup {α β : Type*} [ConditionallyCompleteLatti
     _ ≤ r ⊔ ⨆ n : {n | b'' < u n r}, rs n := le_sup_left
     _ ≤ v := hv
 
-/-- Let `u : ℕ → α → β` be a sequence of antitone functions `α → β` indexed by `ℕ`. Suppose that for
+/-- Let `u : ℕ → α → X` be a sequence of antitone functions `α → X` indexed by `ℕ`. Suppose that for
 all `n : ℕ`, `u n` tends to `c` at infinity, and that furthermore the limsup of `n ↦ u n r`
 tends to the same `c` as `r` tends to infinity.
 Then the supremum function `r ↦ ⨆ n, u n r` also tends to `c` at infinity. -/
-lemma Nat.tendsto_iSup_of_tendsto_limsup {α β : Type*} [ConditionallyCompleteLattice α]
-    [CompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β]
-    {u : ℕ → α → β} {c : β}
+lemma Nat.tendsto_iSup_of_tendsto_limsup {α X : Type*} [ConditionallyCompleteLattice α]
+    [CompleteLinearOrder X] [TopologicalSpace X] [OrderTopology X]
+    {u : ℕ → α → X} {c : X}
     (h_all : ∀ n, Tendsto (u n) atTop (𝓝 c))
     (h_limsup : Tendsto (fun r : α ↦ limsup (fun n ↦ u n r) atTop) atTop (𝓝 c))
     (h_anti : ∀ n, Antitone (u n)) :
@@ -519,7 +434,7 @@ theorem Antitone.map_limsSup_of_continuousAt {F : Filter R} [NeBot F] {f : R →
         intro x hx
         by_contra!
         have : (Set.Ioo c F.limsSup).Nonempty := ⟨x, ⟨hx, this⟩⟩
-        simp only [hc, Set.not_nonempty_empty] at this
+        simp [hc] at this
       apply liminf_le_of_frequently_le _ (bdd_above.isBoundedUnder f_decr)
       exact B.mono fun x hx ↦ f_decr hx
     by_contra! H
@@ -615,10 +530,10 @@ end Monotone
 
 section CompleteLattice
 
-variable [LinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
-  [CompleteLattice β] {f : α → β}
+variable [LinearOrder X] [TopologicalSpace X] [OrderTopology X] [DenselyOrdered X]
+  [CompleteLattice Y] {f : X → Y}
 
-lemma Antitone.liminf_nhdsGT_eq_iSup₂_of_exists_gt (hf : Antitone f) (a : α) (hb : ∃ b, a < b) :
+lemma Antitone.liminf_nhdsGT_eq_iSup₂_of_exists_gt (hf : Antitone f) (a : X) (hb : ∃ b, a < b) :
     (𝓝[>] a).liminf f = ⨆ r > a, f r := by
   rw [(nhdsGT_basis_of_exists_gt hb).liminf_eq_iSup_iInf]
   refine le_antisymm (iSup₂_mono' fun r hr ↦ ?_)
@@ -626,11 +541,11 @@ lemma Antitone.liminf_nhdsGT_eq_iSup₂_of_exists_gt (hf : Antitone f) (a : α) 
   obtain ⟨b, hb⟩ := exists_between hr
   exact ⟨b, hb.1, iInf₂_le b hb⟩
 
-lemma Antitone.liminf_nhdsGT_eq_iSup₂ [NoMaxOrder α] (hf : Antitone f) (a : α) :
+lemma Antitone.liminf_nhdsGT_eq_iSup₂ [NoMaxOrder X] (hf : Antitone f) (a : X) :
     (𝓝[>] a).liminf f = ⨆ r > a, f r :=
   hf.liminf_nhdsGT_eq_iSup₂_of_exists_gt a (exists_gt a)
 
-lemma Monotone.liminf_nhdsLT_eq_iSup₂_of_exists_lt (hf : Monotone f) (a : α) (hb : ∃ b, b < a) :
+lemma Monotone.liminf_nhdsLT_eq_iSup₂_of_exists_lt (hf : Monotone f) (a : X) (hb : ∃ b, b < a) :
     (𝓝[<] a).liminf f = ⨆ r < a, f r := by
   rw [(nhdsLT_basis_of_exists_lt hb).liminf_eq_iSup_iInf]
   refine le_antisymm (iSup₂_mono' fun r hr ↦ ?_)
@@ -638,11 +553,11 @@ lemma Monotone.liminf_nhdsLT_eq_iSup₂_of_exists_lt (hf : Monotone f) (a : α) 
   obtain ⟨b, hb⟩ := exists_between hr
   exact ⟨b, hb.2, iInf₂_le b hb⟩
 
-lemma Monotone.liminf_nhdsLT_eq_iSup₂ [NoMinOrder α] (hf : Monotone f) (a : α) :
+lemma Monotone.liminf_nhdsLT_eq_iSup₂ [NoMinOrder X] (hf : Monotone f) (a : X) :
     (𝓝[<] a).liminf f = ⨆ r < a, f r :=
   hf.liminf_nhdsLT_eq_iSup₂_of_exists_lt a (exists_lt a)
 
-lemma Monotone.limsup_nhdsGT_eq_iInf₂_of_exists_gt (hf : Monotone f) (a : α) (hb : ∃ b, a < b) :
+lemma Monotone.limsup_nhdsGT_eq_iInf₂_of_exists_gt (hf : Monotone f) (a : X) (hb : ∃ b, a < b) :
     (𝓝[>] a).limsup f = ⨅ r > a, f r := by
   rw [(nhdsGT_basis_of_exists_gt hb).limsup_eq_iInf_iSup]
   refine le_antisymm
@@ -651,11 +566,11 @@ lemma Monotone.limsup_nhdsGT_eq_iInf₂_of_exists_gt (hf : Monotone f) (a : α) 
   obtain ⟨b, hb⟩ := exists_between hr
   exact ⟨b, hb.1, le_iSup₂_of_le b hb le_rfl⟩
 
-lemma Monotone.limsup_nhdsGT_eq_iInf₂ [NoMaxOrder α] (hf : Monotone f) (a : α) :
+lemma Monotone.limsup_nhdsGT_eq_iInf₂ [NoMaxOrder X] (hf : Monotone f) (a : X) :
     (𝓝[>] a).limsup f = ⨅ r > a, f r :=
   hf.limsup_nhdsGT_eq_iInf₂_of_exists_gt a (exists_gt a)
 
-lemma Antitone.limsup_nhdsLT_eq_iInf₂_of_exists_lt (hf : Antitone f) (a : α) (hb : ∃ b, b < a) :
+lemma Antitone.limsup_nhdsLT_eq_iInf₂_of_exists_lt (hf : Antitone f) (a : X) (hb : ∃ b, b < a) :
     (𝓝[<] a).limsup f = ⨅ r < a, f r := by
   rw [(nhdsLT_basis_of_exists_lt hb).limsup_eq_iInf_iSup]
   refine le_antisymm
@@ -664,7 +579,7 @@ lemma Antitone.limsup_nhdsLT_eq_iInf₂_of_exists_lt (hf : Antitone f) (a : α) 
   obtain ⟨b, hb⟩ := exists_between hr
   exact ⟨b, hb.2, le_iSup₂_of_le b hb le_rfl⟩
 
-lemma Antitone.limsup_nhdsLT_eq_iInf₂ [NoMinOrder α] (hf : Antitone f) (a : α) :
+lemma Antitone.limsup_nhdsLT_eq_iInf₂ [NoMinOrder X] (hf : Antitone f) (a : X) :
     (𝓝[<] a).limsup f = ⨅ r < a, f r :=
   hf.limsup_nhdsLT_eq_iInf₂_of_exists_lt a (exists_lt a)
 

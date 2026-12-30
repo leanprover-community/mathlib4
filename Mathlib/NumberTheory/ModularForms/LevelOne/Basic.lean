@@ -50,8 +50,8 @@ variable (k) in
 lemma wt_eq_zero_of_eq_const {f : F} {c : ℂ} (hf : ⇑f = Function.const _ c) :
     k = 0 ∨ c = 0 := by
   have : SlashInvariantFormClass F Γ(1) k := Gamma_one_coe_eq_SL ▸ ‹_›
-  have hI := slash_action_eqn_SL'' f (mem_Gamma_one S) I
-  have h2I2 := slash_action_eqn_SL'' f (mem_Gamma_one S) ((⟨2, two_pos⟩ : {x : ℝ // 0 < x}) • .I)
+  have hI := slash_action_eqn_SL'' f (mem_Gamma_one S) .I
+  have h2I2 := slash_action_eqn_SL'' f (mem_Gamma_one S) ((⟨2, two_pos⟩ : Pos ℝ) • .I)
   simp_rw [sl_moeb, hf, Function.const, denom_S] at hI h2I2
   suffices (2 : ℂ) ^ k = 1 ↔ k = 0 by
     simpa [mul_zpow, zpow_ne_zero, this] using h2I2.symm.trans hI
@@ -61,7 +61,7 @@ theorem slash_action_generators_SL2Z {f : ℍ → ℂ} {k : ℤ}
     (hS : f ∣[k] S = f) (hT : f ∣[k] T = f) : ∀ γ : SL(2, ℤ), f ∣[k] γ = f := by
   intro γ
   have h𝒮ℒ : 𝒮ℒ = Subgroup.closure ({↑S, ↑T} : Set (GL (Fin 2) ℝ)) := by
-    rw [MonoidHom.range_eq_map, ← SpecialLinearGroup.SL2Z_generators, MonoidHom.map_closure,
+    rw [MonoidHom.range_eq_map, ← SpecialLinearGroup.SL2Z_generators, Subgroup.map_closure,
       Set.image_pair]
     rfl
   exact (slash_action_generators h𝒮ℒ).mpr (fun g hg ↦ by rcases hg with rfl | rfl <;> assumption)
@@ -94,7 +94,7 @@ private theorem levelOne_nonpos_wt_const (hk : k ≤ 0) (f : F) :
     f = Function.const ℍ (cuspFunction 1 f 0) := by
   ext z
   have hQ : 𝕢 1 z ∈ (Metric.ball 0 1) := by
-    simpa using (norm_qParam_lt_iff zero_lt_one 0 z.1).mpr z.2
+    simpa using (norm_qParam_lt_iff zero_lt_one 0 z.coe).mpr z.coe_im_pos
   simpa [← SlashInvariantFormClass.eq_cuspFunction f _ one_mem_strictPeriods_SL one_ne_zero]
     using cuspFunction_eqOn_const_of_nonpos_wt hk f hQ
 

@@ -64,7 +64,6 @@ Let `Z : FiberBundleCore ι B F`. Then we define
 * `Z.proj`        : projection from `Z.TotalSpace` to `B`. It is continuous.
 * `Z.localTriv i` : for `i : ι`, bundle trivialization above the set `Z.baseSet i`, which is an
                     open set in `B`.
-
 * `FiberPrebundle F E` : structure registering a cover of prebundle trivializations
   and requiring that the relative transition maps are open partial homeomorphisms.
 * `FiberPrebundle.totalSpaceTopology a` : natural topology of the total space, making
@@ -74,7 +73,7 @@ Let `Z : FiberBundleCore ι B F`. Then we define
 
 ### Data vs mixins
 
-For both fiber and vector bundles, one faces a choice: should the definition state the *existence*
+For both fiber and vector bundles, one faces a choice: should the definition state the _existence_
 of local trivializations (a propositional typeclass), or specify a fixed atlas of trivializations (a
 typeclass containing data)?
 
@@ -84,11 +83,11 @@ dimension, the transition function between two trivializations is not automatica
 map from the base `B` to the endomorphisms `F →L[R] F` of the fiber (considered with the
 operator-norm topology), and so the definition needs to be modified by restricting consideration to
 a family of trivializations (constituting the data) which are all mutually-compatible in this sense.
-The PRs https://github.com/leanprover-community/mathlib/pull/13052 and
-https://github.com/leanprover-community/mathlib/pull/13175 implemented this change.
+The PRs {url}`https://github.com/leanprover-community/mathlib/pull/13052` and
+{url}`https://github.com/leanprover-community/mathlib/pull/13175` implemented this change.
 
 There is still the choice about whether to hold this data at the level of fiber bundles or of vector
-bundles. As of PR https://github.com/leanprover-community/mathlib/pull/17505, the data is all held
+bundles. As of PR {url}`https://github.com/leanprover-community/mathlib/pull/17505`, the data is all held
 in `FiberBundle`, with `VectorBundle` a (propositional) mixin stating fiberwise-linearity.
 
 This allows bundles to carry instances of typeclasses in which the scalar field, `R`, does not
@@ -129,6 +128,7 @@ For the practical implementation, it turns out to be more convenient to avoid co
 gluing and quotienting construction above, and to declare above each `x` that the fiber is `F`,
 but thinking that it corresponds to the `F` coming from the choice of one trivialization around `x`.
 This has several practical advantages:
+
 * without any work, one gets a topological space structure on the fiber. And if `F` has more
   structure it is inherited for free by the fiber.
 * In the case of the tangent bundle of manifolds, this implies that on vector spaces the derivative
@@ -163,11 +163,11 @@ Or for the pullback of a `FiberBundleCore`, the indexing type will be the same a
 for the initial bundle.
 
 ## Tags
+
 Fiber bundle, topological bundle, structure group
 -/
 
 @[expose] public section
-
 
 variable {ι B F X : Type*} [TopologicalSpace X]
 
@@ -406,337 +406,7 @@ theorem FiberBundle.exists_trivialization_Icc_subset [ConditionallyCompleteLinea
 
 end FiberBundle
 
-/-! ### Core construction for constructing fiber bundles -/
-
-/-- Core data defining a locally trivial bundle with fiber `F` over a topological
-space `B`. Note that "bundle" is used in its mathematical sense. This is the (computer science)
-bundled version, i.e., all the relevant data is contained in the following structure. A family of
-local trivializations is indexed by a type `ι`, on open subsets `baseSet i` for each `i : ι`.
-Trivialization changes from `i` to `j` are given by continuous maps `coordChange i j` from
-`baseSet i ∩ baseSet j` to the set of homeomorphisms of `F`, but we express them as maps
-`B → F → F` and require continuity on `(baseSet i ∩ baseSet j) × F` to avoid the topology on the
-space of continuous maps on `F`. -/
-structure FiberBundleCore (ι : Type*) (B : Type*) [TopologicalSpace B] (F : Type*)
-    [TopologicalSpace F] where
-  baseSet : ι → Set B
-  isOpen_baseSet : ∀ i, IsOpen (baseSet i)
-  indexAt : B → ι
-  mem_baseSet_at : ∀ x, x ∈ baseSet (indexAt x)
-  coordChange : ι → ι → B → F → F
-  coordChange_self : ∀ i, ∀ x ∈ baseSet i, ∀ v, coordChange i i x v = v
-  continuousOn_coordChange : ∀ i j,
-    ContinuousOn (fun p : B × F => coordChange i j p.1 p.2) ((baseSet i ∩ baseSet j) ×ˢ univ)
-  coordChange_comp : ∀ i j k, ∀ x ∈ baseSet i ∩ baseSet j ∩ baseSet k, ∀ v,
-    (coordChange j k x) (coordChange i j x v) = coordChange i k x v
-
-namespace FiberBundleCore
-
-variable [TopologicalSpace B] [TopologicalSpace F] (Z : FiberBundleCore ι B F)
-
-/-- The index set of a fiber bundle core, as a convenience function for dot notation -/
-@[nolint unusedArguments]
-def Index (_Z : FiberBundleCore ι B F) := ι
-
-/-- The base space of a fiber bundle core, as a convenience function for dot notation -/
-@[nolint unusedArguments, reducible]
-def Base (_Z : FiberBundleCore ι B F) := B
-
-/-- The fiber of a fiber bundle core, as a convenience function for dot notation and
-typeclass inference -/
-@[nolint unusedArguments]
-def Fiber (_ : FiberBundleCore ι B F) (_x : B) := F
-
-instance topologicalSpaceFiber (x : B) : TopologicalSpace (Z.Fiber x) := ‹_›
-
-/-- The total space of the fiber bundle, as a convenience function for dot notation.
-It is by definition equal to `Bundle.TotalSpace F Z.Fiber`. -/
-abbrev TotalSpace := Bundle.TotalSpace F Z.Fiber
-
-/-- The projection from the total space of a fiber bundle core, on its base. -/
-@[reducible, simp, mfld_simps]
-def proj : Z.TotalSpace → B :=
-  Bundle.TotalSpace.proj
-
-/-- Local homeomorphism version of the trivialization change. -/
-def trivChange (i j : ι) : OpenPartialHomeomorph (B × F) (B × F) where
-  source := (Z.baseSet i ∩ Z.baseSet j) ×ˢ univ
-  target := (Z.baseSet i ∩ Z.baseSet j) ×ˢ univ
-  toFun p := ⟨p.1, Z.coordChange i j p.1 p.2⟩
-  invFun p := ⟨p.1, Z.coordChange j i p.1 p.2⟩
-  map_source' p hp := by simpa using hp
-  map_target' p hp := by simpa using hp
-  left_inv' := by
-    rintro ⟨x, v⟩ hx
-    simp only [prodMk_mem_set_prod_eq, mem_inter_iff, and_true, mem_univ] at hx
-    dsimp only
-    rw [coordChange_comp, Z.coordChange_self]
-    exacts [hx.1, ⟨⟨hx.1, hx.2⟩, hx.1⟩]
-  right_inv' := by
-    rintro ⟨x, v⟩ hx
-    simp only [prodMk_mem_set_prod_eq, mem_inter_iff, and_true, mem_univ] at hx
-    dsimp only
-    rw [Z.coordChange_comp, Z.coordChange_self]
-    · exact hx.2
-    · simp [hx]
-  open_source := ((Z.isOpen_baseSet i).inter (Z.isOpen_baseSet j)).prod isOpen_univ
-  open_target := ((Z.isOpen_baseSet i).inter (Z.isOpen_baseSet j)).prod isOpen_univ
-  continuousOn_toFun := continuous_fst.continuousOn.prodMk (Z.continuousOn_coordChange i j)
-  continuousOn_invFun := by
-    simpa [inter_comm] using continuous_fst.continuousOn.prodMk (Z.continuousOn_coordChange j i)
-
-@[simp, mfld_simps]
-theorem mem_trivChange_source (i j : ι) (p : B × F) :
-    p ∈ (Z.trivChange i j).source ↔ p.1 ∈ Z.baseSet i ∩ Z.baseSet j := by
-  rw [trivChange, mem_prod]
-  simp
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Associate to a trivialization index `i : ι` the corresponding trivialization, i.e., a bijection
-between `proj ⁻¹ (baseSet i)` and `baseSet i × F`. As the fiber above `x` is `F` but read in the
-chart with index `index_at x`, the trivialization in the fiber above x is by definition the
-coordinate change from i to `index_at x`, so it depends on `x`.
-The local trivialization will ultimately be an open partial homeomorphism. For now, we only
-introduce the partial equivalence version, denoted with a prime.
-In further developments, avoid this auxiliary version, and use `Z.local_triv` instead. -/
-def localTrivAsPartialEquiv (i : ι) : PartialEquiv Z.TotalSpace (B × F) where
-  source := Z.proj ⁻¹' Z.baseSet i
-  target := Z.baseSet i ×ˢ univ
-  invFun p := ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩
-  toFun p := ⟨p.1, Z.coordChange (Z.indexAt p.1) i p.1 p.2⟩
-  map_source' p hp := by
-    simpa only [Set.mem_preimage, and_true, Set.mem_univ, Set.prodMk_mem_set_prod_eq] using hp
-  map_target' p hp := by
-    simpa only [Set.mem_preimage, and_true, Set.mem_univ, Set.mem_prod] using hp
-  left_inv' := by
-    rintro ⟨x, v⟩ hx
-    replace hx : x ∈ Z.baseSet i := hx
-    dsimp only
-    rw [Z.coordChange_comp, Z.coordChange_self] <;> apply_rules [mem_baseSet_at, mem_inter]
-  right_inv' := by
-    rintro ⟨x, v⟩ hx
-    simp only [prodMk_mem_set_prod_eq, and_true, mem_univ] at hx
-    dsimp only
-    rw [Z.coordChange_comp, Z.coordChange_self]
-    exacts [hx, ⟨⟨hx, Z.mem_baseSet_at _⟩, hx⟩]
-
-variable (i : ι)
-
-theorem mem_localTrivAsPartialEquiv_source (p : Z.TotalSpace) :
-    p ∈ (Z.localTrivAsPartialEquiv i).source ↔ p.1 ∈ Z.baseSet i :=
-  Iff.rfl
-
-theorem mem_localTrivAsPartialEquiv_target (p : B × F) :
-    p ∈ (Z.localTrivAsPartialEquiv i).target ↔ p.1 ∈ Z.baseSet i := by
-  rw [localTrivAsPartialEquiv, mem_prod]
-  simp only [and_true, mem_univ]
-
-theorem localTrivAsPartialEquiv_apply (p : Z.TotalSpace) :
-    (Z.localTrivAsPartialEquiv i) p = ⟨p.1, Z.coordChange (Z.indexAt p.1) i p.1 p.2⟩ :=
-  rfl
-
-/-- The composition of two local trivializations is the trivialization change `Z.trivChange i j`. -/
-theorem localTrivAsPartialEquiv_trans (i j : ι) :
-    (Z.localTrivAsPartialEquiv i).symm.trans (Z.localTrivAsPartialEquiv j) ≈
-      (Z.trivChange i j).toPartialEquiv := by
-  constructor
-  · ext x
-    simp only [mem_localTrivAsPartialEquiv_target, mfld_simps]
-    rfl
-  · rintro ⟨x, v⟩ hx
-    simp only [trivChange, localTrivAsPartialEquiv, PartialEquiv.symm,
-      Prod.mk_inj, prodMk_mem_set_prod_eq, PartialEquiv.trans_source, mem_inter_iff,
-      mem_preimage, proj, mem_univ, (· ∘ ·),
-      PartialEquiv.coe_trans] at hx ⊢
-    simp only [Z.coordChange_comp, hx, mem_inter_iff, and_self_iff, mem_baseSet_at]
-
-/-- Topological structure on the total space of a fiber bundle created from core, designed so
-that all the local trivialization are continuous. -/
-instance toTopologicalSpace : TopologicalSpace (Bundle.TotalSpace F Z.Fiber) :=
-  TopologicalSpace.generateFrom <| ⋃ (i : ι) (s : Set (B × F)) (_ : IsOpen s),
-    {(Z.localTrivAsPartialEquiv i).source ∩ Z.localTrivAsPartialEquiv i ⁻¹' s}
-
-variable (b : B) (a : F)
-
-theorem open_source' (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source := by
-  apply TopologicalSpace.GenerateOpen.basic
-  simp only [exists_prop, mem_iUnion, mem_singleton_iff]
-  refine ⟨i, Z.baseSet i ×ˢ univ, (Z.isOpen_baseSet i).prod isOpen_univ, ?_⟩
-  ext p
-  simp only [localTrivAsPartialEquiv_apply, prodMk_mem_set_prod_eq, mem_inter_iff, and_self_iff,
-    mem_localTrivAsPartialEquiv_source, and_true, mem_univ, mem_preimage]
-
-/-- Extended version of the local trivialization of a fiber bundle constructed from core,
-registering additionally in its type that it is a local bundle trivialization. -/
-def localTriv (i : ι) : Trivialization F Z.proj where
-  baseSet := Z.baseSet i
-  open_baseSet := Z.isOpen_baseSet i
-  source_eq := rfl
-  target_eq := rfl
-  proj_toFun p _ := by
-    simp only [mfld_simps]
-    rfl
-  open_source := Z.open_source' i
-  open_target := (Z.isOpen_baseSet i).prod isOpen_univ
-  continuousOn_toFun := by
-    rw [continuousOn_open_iff (Z.open_source' i)]
-    intro s s_open
-    apply TopologicalSpace.GenerateOpen.basic
-    simp only [exists_prop, mem_iUnion, mem_singleton_iff]
-    exact ⟨i, s, s_open, rfl⟩
-  continuousOn_invFun := by
-    refine continuousOn_isOpen_of_generateFrom fun t ht ↦ ?_
-    simp only [exists_prop, mem_iUnion, mem_singleton_iff] at ht
-    obtain ⟨j, s, s_open, ts⟩ : ∃ j s, IsOpen s ∧
-      t = (localTrivAsPartialEquiv Z j).source ∩ localTrivAsPartialEquiv Z j ⁻¹' s := ht
-    rw [ts]
-    simp only [preimage_inter]
-    let e := Z.localTrivAsPartialEquiv i
-    let e' := Z.localTrivAsPartialEquiv j
-    let f := e.symm.trans e'
-    have : IsOpen (f.source ∩ f ⁻¹' s) := by
-      rw [PartialEquiv.EqOnSource.source_inter_preimage_eq (Z.localTrivAsPartialEquiv_trans i j)]
-      exact (continuousOn_open_iff (Z.trivChange i j).open_source).1
-        (Z.trivChange i j).continuousOn _ s_open
-    convert this using 1
-    dsimp [f, PartialEquiv.trans_source]
-    rw [← preimage_comp, inter_assoc]
-  toPartialEquiv := Z.localTrivAsPartialEquiv i
-
-/-- Preferred local trivialization of a fiber bundle constructed from core, at a given point, as
-a bundle trivialization -/
-def localTrivAt (b : B) : Trivialization F (π F Z.Fiber) :=
-  Z.localTriv (Z.indexAt b)
-
-@[simp, mfld_simps]
-theorem localTrivAt_def (b : B) : Z.localTriv (Z.indexAt b) = Z.localTrivAt b :=
-  rfl
-
-theorem localTrivAt_snd (b : B) (p) :
-    (Z.localTrivAt b p).2 = Z.coordChange (Z.indexAt p.1) (Z.indexAt b) p.1 p.2 :=
-  rfl
-
-/-- If an element of `F` is invariant under all coordinate changes, then one can define a
-corresponding section of the fiber bundle, which is continuous. This applies in particular to the
-zero section of a vector bundle. Another example (not yet defined) would be the identity
-section of the endomorphism bundle of a vector bundle. -/
-theorem continuous_const_section (v : F)
-    (h : ∀ i j, ∀ x ∈ Z.baseSet i ∩ Z.baseSet j, Z.coordChange i j x v = v) :
-    Continuous (show B → Z.TotalSpace from fun x => ⟨x, v⟩) := by
-  refine continuous_iff_continuousAt.2 fun x => ?_
-  have A : Z.baseSet (Z.indexAt x) ∈ 𝓝 x :=
-    IsOpen.mem_nhds (Z.isOpen_baseSet (Z.indexAt x)) (Z.mem_baseSet_at x)
-  refine ((Z.localTrivAt x).toOpenPartialHomeomorph.continuousAt_iff_continuousAt_comp_left ?_).2 ?_
-  · exact A
-  · apply continuousAt_id.prodMk
-    simp only [mfld_simps]
-    have : ContinuousOn (fun _ : B => v) (Z.baseSet (Z.indexAt x)) := continuousOn_const
-    refine (this.congr fun y hy ↦ ?_).continuousAt A
-    exact h _ _ _ ⟨mem_baseSet_at _ _, hy⟩
-
-@[simp, mfld_simps]
-theorem localTrivAsPartialEquiv_coe : ⇑(Z.localTrivAsPartialEquiv i) = Z.localTriv i :=
-  rfl
-
-@[simp, mfld_simps]
-theorem localTrivAsPartialEquiv_source :
-    (Z.localTrivAsPartialEquiv i).source = (Z.localTriv i).source :=
-  rfl
-
-@[simp, mfld_simps]
-theorem localTrivAsPartialEquiv_target :
-    (Z.localTrivAsPartialEquiv i).target = (Z.localTriv i).target :=
-  rfl
-
-@[simp, mfld_simps]
-theorem localTrivAsPartialEquiv_symm :
-    (Z.localTrivAsPartialEquiv i).symm = (Z.localTriv i).toPartialEquiv.symm :=
-  rfl
-
-@[simp, mfld_simps]
-theorem baseSet_at : Z.baseSet i = (Z.localTriv i).baseSet :=
-  rfl
-
-@[simp, mfld_simps]
-theorem localTriv_apply (p : Z.TotalSpace) :
-    (Z.localTriv i) p = ⟨p.1, Z.coordChange (Z.indexAt p.1) i p.1 p.2⟩ :=
-  rfl
-
-set_option backward.isDefEq.respectTransparency false in
-@[simp, mfld_simps]
-theorem localTrivAt_apply (p : Z.TotalSpace) : (Z.localTrivAt p.1) p = ⟨p.1, p.2⟩ := by
-  rw [localTrivAt, localTriv_apply, coordChange_self]
-  exact Z.mem_baseSet_at p.1
-
-@[simp, mfld_simps]
-theorem localTrivAt_apply_mk (b : B) (a : F) : (Z.localTrivAt b) ⟨b, a⟩ = ⟨b, a⟩ :=
-  Z.localTrivAt_apply _
-
-@[simp, mfld_simps]
-theorem mem_localTriv_source (p : Z.TotalSpace) :
-    p ∈ (Z.localTriv i).source ↔ p.1 ∈ (Z.localTriv i).baseSet :=
-  Iff.rfl
-
-@[simp, mfld_simps]
-theorem mem_localTrivAt_source (p : Z.TotalSpace) (b : B) :
-    p ∈ (Z.localTrivAt b).source ↔ p.1 ∈ (Z.localTrivAt b).baseSet :=
-  Iff.rfl
-
-@[simp, mfld_simps]
-theorem mem_localTriv_target (p : B × F) :
-    p ∈ (Z.localTriv i).target ↔ p.1 ∈ (Z.localTriv i).baseSet :=
-  Trivialization.mem_target _
-
-@[simp, mfld_simps]
-theorem mem_localTrivAt_target (p : B × F) (b : B) :
-    p ∈ (Z.localTrivAt b).target ↔ p.1 ∈ (Z.localTrivAt b).baseSet :=
-  Trivialization.mem_target _
-
-@[simp, mfld_simps]
-theorem localTriv_symm_apply (p : B × F) :
-    (Z.localTriv i).toOpenPartialHomeomorph.symm p =
-      ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩ :=
-  rfl
-
-@[simp, mfld_simps]
-theorem mem_localTrivAt_baseSet (b : B) : b ∈ (Z.localTrivAt b).baseSet := by
-  rw [localTrivAt, ← baseSet_at]
-  exact Z.mem_baseSet_at b
-
-theorem mk_mem_localTrivAt_source : (⟨b, a⟩ : Z.TotalSpace) ∈ (Z.localTrivAt b).source := by
-  simp only [mfld_simps]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A fiber bundle constructed from core is indeed a fiber bundle. -/
-instance fiberBundle : FiberBundle F Z.Fiber where
-  totalSpaceMk_isInducing' b := isInducing_iff_nhds.2 fun x ↦ by
-    rw [(Z.localTrivAt b).nhds_eq_comap_inf_principal (mk_mem_localTrivAt_source _ _ _), comap_inf,
-      comap_principal, comap_comap]
-    simp only [Function.comp_def, localTrivAt_apply_mk, Trivialization.coe_coe,
-      ← (isEmbedding_prodMkRight b).nhds_eq_comap]
-    convert_to 𝓝 x = 𝓝 x ⊓ 𝓟 univ
-    · congr
-      exact eq_univ_of_forall (mk_mem_localTrivAt_source Z _)
-    · rw [principal_univ, inf_top_eq]
-  trivializationAtlas' := Set.range Z.localTriv
-  trivializationAt' := Z.localTrivAt
-  mem_baseSet_trivializationAt' := Z.mem_baseSet_at
-  trivialization_mem_atlas' b := ⟨Z.indexAt b, rfl⟩
-
-/-- The inclusion of a fiber into the total space is a continuous map. -/
-@[continuity]
-theorem continuous_totalSpaceMk (b : B) :
-    Continuous (TotalSpace.mk b : Z.Fiber b → Bundle.TotalSpace F Z.Fiber) :=
-  FiberBundle.continuous_totalSpaceMk F Z.Fiber b
-
-/-- The projection on the base of a fiber bundle created from core is continuous -/
-nonrec theorem continuous_proj : Continuous Z.proj :=
-  FiberBundle.continuous_proj F Z.Fiber
-
-/-- The projection on the base of a fiber bundle created from core is an open map -/
-nonrec theorem isOpenMap_proj : IsOpenMap Z.proj :=
-  FiberBundle.isOpenMap_proj F Z.Fiber
-
-end FiberBundleCore
+section Prebundle
 
 /-! ### Prebundle construction for constructing fiber bundles -/
 
@@ -770,7 +440,7 @@ def totalSpaceTopology (a : FiberPrebundle F E) : TopologicalSpace (TotalSpace F
 
 theorem continuous_symm_of_mem_pretrivializationAtlas (he : e ∈ a.pretrivializationAtlas) :
     @ContinuousOn _ _ _ a.totalSpaceTopology e.toPartialEquiv.symm e.target := by
-  refine fun z H U h => preimage_nhdsWithin_coinduced' H (le_def.1 (nhds_mono ?_) U h)
+  refine fun z H U h => preimage_nhdsWithin_coinduced H (le_def.1 (nhds_mono ?_) U h)
   exact le_iSup₂ (α := TopologicalSpace (TotalSpace F E)) e he
 
 theorem isOpen_source (e : Pretrivialization F (π F E)) :
@@ -891,6 +561,346 @@ theorem continuousOn_of_comp_right {X : Type*} [TopologicalSpace X] {f : TotalSp
     exact a.mem_base_pretrivializationAt z.proj
 
 end FiberPrebundle
+
+end Prebundle
+
+/-! ### Core construction for constructing fiber bundles -/
+
+/-- Core data defining a locally trivial bundle with fiber `F` over a topological
+space `B`. Note that "bundle" is used in its mathematical sense. This is the (computer science)
+bundled version, i.e., all the relevant data is contained in the following structure. A family of
+local trivializations is indexed by a type `ι`, on open subsets `baseSet i` for each `i : ι`.
+Trivialization changes from `i` to `j` are given by continuous maps `coordChange i j` from
+`baseSet i ∩ baseSet j` to the set of homeomorphisms of `F`, but we express them as maps
+`B → F → F` and require continuity on `(baseSet i ∩ baseSet j) × F` to avoid the topology on the
+space of continuous maps on `F`. -/
+structure FiberBundleCore (ι : Type*) (B : Type*) [TopologicalSpace B] (F : Type*)
+    [TopologicalSpace F] where
+  baseSet : ι → Set B
+  isOpen_baseSet : ∀ i, IsOpen (baseSet i)
+  indexAt : B → ι
+  mem_baseSet_at : ∀ x, x ∈ baseSet (indexAt x)
+  coordChange : ι → ι → B → F → F
+  coordChange_self : ∀ i, ∀ x ∈ baseSet i, ∀ v, coordChange i i x v = v
+  continuousOn_coordChange : ∀ i j,
+    ContinuousOn (fun p : B × F => coordChange i j p.1 p.2) ((baseSet i ∩ baseSet j) ×ˢ univ)
+  coordChange_comp : ∀ i j k, ∀ x ∈ baseSet i ∩ baseSet j ∩ baseSet k, ∀ v,
+    (coordChange j k x) (coordChange i j x v) = coordChange i k x v
+
+namespace FiberBundleCore
+
+variable [TopologicalSpace B] [TopologicalSpace F] (Z : FiberBundleCore ι B F)
+
+/-- The index set of a fiber bundle core, as a convenience function for dot notation -/
+@[nolint unusedArguments]
+def Index (_Z : FiberBundleCore ι B F) := ι
+
+/-- The base space of a fiber bundle core, as a convenience function for dot notation -/
+@[nolint unusedArguments, reducible]
+def Base (_Z : FiberBundleCore ι B F) := B
+
+/-- The fiber of a fiber bundle core, as a convenience function for dot notation and
+typeclass inference -/
+@[nolint unusedArguments]
+def Fiber (_ : FiberBundleCore ι B F) (_x : B) := F
+
+instance topologicalSpaceFiber (x : B) : TopologicalSpace (Z.Fiber x) := ‹_›
+
+/-- The total space of the fiber bundle, as a convenience function for dot notation.
+It is by definition equal to `Bundle.TotalSpace F Z.Fiber`. -/
+abbrev TotalSpace := Bundle.TotalSpace F Z.Fiber
+
+/-- The projection from the total space of a fiber bundle core, on its base. -/
+@[reducible, simp, mfld_simps]
+def proj : Z.TotalSpace → B :=
+  Bundle.TotalSpace.proj
+
+/-- Local homeomorphism version of the trivialization change. -/
+def trivChange (i j : ι) : OpenPartialHomeomorph (B × F) (B × F) where
+  source := (Z.baseSet i ∩ Z.baseSet j) ×ˢ univ
+  target := (Z.baseSet i ∩ Z.baseSet j) ×ˢ univ
+  toFun p := ⟨p.1, Z.coordChange i j p.1 p.2⟩
+  invFun p := ⟨p.1, Z.coordChange j i p.1 p.2⟩
+  map_source' p hp := by simpa using hp
+  map_target' p hp := by simpa using hp
+  left_inv' := by
+    rintro ⟨x, v⟩ hx
+    simp only [prodMk_mem_set_prod_eq, mem_inter_iff, and_true, mem_univ] at hx
+    dsimp only
+    rw [coordChange_comp, Z.coordChange_self]
+    exacts [hx.1, ⟨⟨hx.1, hx.2⟩, hx.1⟩]
+  right_inv' := by
+    rintro ⟨x, v⟩ hx
+    simp only [prodMk_mem_set_prod_eq, mem_inter_iff, and_true, mem_univ] at hx
+    dsimp only
+    rw [Z.coordChange_comp, Z.coordChange_self]
+    · exact hx.2
+    · simp [hx]
+  open_source := ((Z.isOpen_baseSet i).inter (Z.isOpen_baseSet j)).prod isOpen_univ
+  open_target := ((Z.isOpen_baseSet i).inter (Z.isOpen_baseSet j)).prod isOpen_univ
+  continuousOn_toFun := continuous_fst.continuousOn.prodMk (Z.continuousOn_coordChange i j)
+  continuousOn_invFun := by
+    simpa [inter_comm] using continuous_fst.continuousOn.prodMk (Z.continuousOn_coordChange j i)
+
+@[simp, mfld_simps]
+theorem mem_trivChange_source (i j : ι) (p : B × F) :
+    p ∈ (Z.trivChange i j).source ↔ p.1 ∈ Z.baseSet i ∩ Z.baseSet j := by
+  rw [trivChange, mem_prod]
+  simp
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Associate to a trivialization index `i : ι` the corresponding trivialization, i.e., a bijection
+between `proj ⁻¹ (baseSet i)` and `baseSet i × F`. As the fiber above `x` is `F` but read in the
+chart with index `index_at x`, the trivialization in the fiber above x is by definition the
+coordinate change from i to `index_at x`, so it depends on `x`.
+The local trivialization will ultimately be an open partial homeomorphism. For now, we only
+introduce the partial equivalence version, denoted with a prime.
+In further developments, avoid this auxiliary version, and use `Z.local_triv` instead. -/
+def localTrivAsPartialEquiv (i : ι) : PartialEquiv Z.TotalSpace (B × F) where
+  source := Z.proj ⁻¹' Z.baseSet i
+  target := Z.baseSet i ×ˢ univ
+  invFun p := ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩
+  toFun p := ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩
+  map_source' p hp := by
+    simpa only [Set.mem_preimage, and_true, Set.mem_univ, Set.prodMk_mem_set_prod_eq] using hp
+  map_target' p hp := by
+    simpa only [Set.mem_preimage, and_true, Set.mem_univ, Set.mem_prod] using hp
+  left_inv' := by
+    rintro ⟨x, v⟩ hx
+    replace hx : x ∈ Z.baseSet i := hx
+    dsimp only
+    rw [Z.coordChange_comp, Z.coordChange_self] <;> apply_rules [mem_baseSet_at, mem_inter]
+  right_inv' := by
+    rintro ⟨x, v⟩ hx
+    simp only [prodMk_mem_set_prod_eq, and_true, mem_univ] at hx
+    dsimp only
+    rw [Z.coordChange_comp, Z.coordChange_self]
+    exacts [hx, ⟨⟨hx, Z.mem_baseSet_at _⟩, hx⟩]
+
+variable (i : ι)
+
+theorem mem_localTrivAsPartialEquiv_source (p : Z.TotalSpace) :
+    p ∈ (Z.localTrivAsPartialEquiv i).source ↔ p.proj ∈ Z.baseSet i :=
+  Iff.rfl
+
+theorem mem_localTrivAsPartialEquiv_target (p : B × F) :
+    p ∈ (Z.localTrivAsPartialEquiv i).target ↔ p.1 ∈ Z.baseSet i := by
+  rw [localTrivAsPartialEquiv, mem_prod]
+  simp only [and_true, mem_univ]
+
+theorem localTrivAsPartialEquiv_apply (p : Z.TotalSpace) :
+    (Z.localTrivAsPartialEquiv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
+  rfl
+
+/-- The composition of two local trivializations is the trivialization change `Z.trivChange i j`. -/
+theorem localTrivAsPartialEquiv_trans (i j : ι) :
+    (Z.localTrivAsPartialEquiv i).symm.trans (Z.localTrivAsPartialEquiv j) ≈
+      (Z.trivChange i j).toPartialEquiv := by
+  constructor
+  · ext x
+    simp only [mem_localTrivAsPartialEquiv_target, mfld_simps]
+    rfl
+  · rintro ⟨x, v⟩ hx
+    simp only [trivChange, localTrivAsPartialEquiv, PartialEquiv.symm,
+      Prod.mk_inj, prodMk_mem_set_prod_eq, PartialEquiv.trans_source, mem_inter_iff,
+      mem_preimage, proj, mem_univ, (· ∘ ·),
+      PartialEquiv.coe_trans] at hx ⊢
+    simp only [Z.coordChange_comp, hx, mem_inter_iff, and_self_iff, mem_baseSet_at]
+
+/-- Topological structure on the total space of a fiber bundle created from core, designed so
+that all the local trivialization are continuous. -/
+instance toTopologicalSpace : TopologicalSpace (Bundle.TotalSpace F Z.Fiber) :=
+  TopologicalSpace.generateFrom <| ⋃ (i : ι) (s : Set (B × F)) (_ : IsOpen s),
+    {(Z.localTrivAsPartialEquiv i).source ∩ Z.localTrivAsPartialEquiv i ⁻¹' s}
+
+variable (b : B) (a : F)
+
+theorem open_source (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source := by
+  apply TopologicalSpace.GenerateOpen.basic
+  simp only [exists_prop, mem_iUnion, mem_singleton_iff]
+  refine ⟨i, Z.baseSet i ×ˢ univ, (Z.isOpen_baseSet i).prod isOpen_univ, ?_⟩
+  ext p
+  simp only [localTrivAsPartialEquiv_apply, prodMk_mem_set_prod_eq, mem_inter_iff, and_self_iff,
+    mem_localTrivAsPartialEquiv_source, and_true, mem_univ, mem_preimage]
+
+@[deprecated (since := "2026-11-23")] alias open_source' := FiberBundleCore.open_source
+
+/-- Extended version of the local trivialization of a fiber bundle constructed from core,
+registering additionally in its type that it is a local bundle trivialization. -/
+def localTriv (i : ι) : Trivialization F Z.proj where
+  baseSet := Z.baseSet i
+  open_baseSet := Z.isOpen_baseSet i
+  source_eq := rfl
+  target_eq := rfl
+  proj_toFun p _ := by
+    simp only [mfld_simps]
+    rfl
+  open_source := Z.open_source i
+  open_target := (Z.isOpen_baseSet i).prod isOpen_univ
+  continuousOn_toFun := by
+    rw [continuousOn_open_iff (Z.open_source i)]
+    intro s s_open
+    apply TopologicalSpace.GenerateOpen.basic
+    simp only [exists_prop, mem_iUnion, mem_singleton_iff]
+    exact ⟨i, s, s_open, rfl⟩
+  continuousOn_invFun := by
+    refine continuousOn_isOpen_of_generateFrom fun t ht ↦ ?_
+    simp only [exists_prop, mem_iUnion, mem_singleton_iff] at ht
+    obtain ⟨j, s, s_open, ts⟩ : ∃ j s, IsOpen s ∧
+      t = (localTrivAsPartialEquiv Z j).source ∩ localTrivAsPartialEquiv Z j ⁻¹' s := ht
+    rw [ts]
+    simp only [preimage_inter]
+    let e := Z.localTrivAsPartialEquiv i
+    let e' := Z.localTrivAsPartialEquiv j
+    let f := e.symm.trans e'
+    have : IsOpen (f.source ∩ f ⁻¹' s) := by
+      rw [PartialEquiv.EqOnSource.source_inter_preimage_eq (Z.localTrivAsPartialEquiv_trans i j)]
+      exact (continuousOn_open_iff (Z.trivChange i j).open_source).1
+        (Z.trivChange i j).continuousOn _ s_open
+    convert this using 1
+    dsimp [f, PartialEquiv.trans_source]
+    rw [← preimage_comp, inter_assoc]
+  toPartialEquiv := Z.localTrivAsPartialEquiv i
+
+/-- Preferred local trivialization of a fiber bundle constructed from core, at a given point, as
+a bundle trivialization -/
+def localTrivAt (b : B) : Trivialization F (π F Z.Fiber) :=
+  Z.localTriv (Z.indexAt b)
+
+@[simp, mfld_simps]
+theorem localTrivAt_def (b : B) : Z.localTriv (Z.indexAt b) = Z.localTrivAt b :=
+  rfl
+
+theorem localTrivAt_snd (b : B) (p) :
+    (Z.localTrivAt b p).2 = Z.coordChange (Z.indexAt p.proj) (Z.indexAt b) p.proj p.snd :=
+  rfl
+
+/-- If an element of `F` is invariant under all coordinate changes, then one can define a
+corresponding section of the fiber bundle, which is continuous. This applies in particular to the
+zero section of a vector bundle. Another example (not yet defined) would be the identity
+section of the endomorphism bundle of a vector bundle. -/
+theorem continuous_const_section (v : F)
+    (h : ∀ i j, ∀ x ∈ Z.baseSet i ∩ Z.baseSet j, Z.coordChange i j x v = v) :
+    Continuous (show B → Z.TotalSpace from fun x => ⟨x, v⟩) := by
+  refine continuous_iff_continuousAt.2 fun x => ?_
+  have A : Z.baseSet (Z.indexAt x) ∈ 𝓝 x :=
+    IsOpen.mem_nhds (Z.isOpen_baseSet (Z.indexAt x)) (Z.mem_baseSet_at x)
+  refine ((Z.localTrivAt x).toOpenPartialHomeomorph.continuousAt_iff_continuousAt_comp_left ?_).2 ?_
+  · exact A
+  · apply continuousAt_id.prodMk
+    simp only [mfld_simps]
+    have : ContinuousOn (fun _ : B => v) (Z.baseSet (Z.indexAt x)) := continuousOn_const
+    refine (this.congr fun y hy ↦ ?_).continuousAt A
+    exact h _ _ _ ⟨mem_baseSet_at _ _, hy⟩
+
+@[simp, mfld_simps]
+theorem localTrivAsPartialEquiv_coe : ⇑(Z.localTrivAsPartialEquiv i) = Z.localTriv i :=
+  rfl
+
+@[simp, mfld_simps]
+theorem localTrivAsPartialEquiv_source :
+    (Z.localTrivAsPartialEquiv i).source = (Z.localTriv i).source :=
+  rfl
+
+@[simp, mfld_simps]
+theorem localTrivAsPartialEquiv_target :
+    (Z.localTrivAsPartialEquiv i).target = (Z.localTriv i).target :=
+  rfl
+
+@[simp, mfld_simps]
+theorem localTrivAsPartialEquiv_symm :
+    (Z.localTrivAsPartialEquiv i).symm = (Z.localTriv i).toPartialEquiv.symm :=
+  rfl
+
+@[simp, mfld_simps]
+theorem baseSet_at : Z.baseSet i = (Z.localTriv i).baseSet :=
+  rfl
+
+@[simp, mfld_simps]
+theorem localTriv_apply (p : Z.TotalSpace) :
+    (Z.localTriv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
+  rfl
+
+set_option backward.isDefEq.respectTransparency false in
+@[simp, mfld_simps]
+theorem localTrivAt_apply (p : Z.TotalSpace) : (Z.localTrivAt p.proj) p = ⟨p.proj, p.snd⟩ := by
+  rw [localTrivAt, localTriv_apply, coordChange_self]
+  exact Z.mem_baseSet_at p.proj
+
+@[simp, mfld_simps]
+theorem localTrivAt_apply_mk (b : B) (a : F) : (Z.localTrivAt b) ⟨b, a⟩ = ⟨b, a⟩ :=
+  Z.localTrivAt_apply _
+
+@[simp, mfld_simps]
+theorem mem_localTriv_source (p : Z.TotalSpace) :
+    p ∈ (Z.localTriv i).source ↔ p.proj ∈ (Z.localTriv i).baseSet :=
+  Iff.rfl
+
+@[simp, mfld_simps]
+theorem mem_localTrivAt_source (p : Z.TotalSpace) (b : B) :
+    p ∈ (Z.localTrivAt b).source ↔ p.proj ∈ (Z.localTrivAt b).baseSet :=
+  Iff.rfl
+
+@[simp, mfld_simps]
+theorem mem_localTriv_target (p : B × F) :
+    p ∈ (Z.localTriv i).target ↔ p.1 ∈ (Z.localTriv i).baseSet :=
+  Trivialization.mem_target _
+
+@[simp, mfld_simps]
+theorem mem_localTrivAt_target (p : B × F) (b : B) :
+    p ∈ (Z.localTrivAt b).target ↔ p.1 ∈ (Z.localTrivAt b).baseSet :=
+  Trivialization.mem_target _
+
+@[simp, mfld_simps]
+theorem localTriv_symm_apply (p : B × F) :
+    (Z.localTriv i).toOpenPartialHomeomorph.symm p =
+      ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩ :=
+  rfl
+
+@[simp, mfld_simps]
+theorem mem_localTrivAt_baseSet (b : B) : b ∈ (Z.localTrivAt b).baseSet := by
+  rw [localTrivAt, ← baseSet_at]
+  exact Z.mem_baseSet_at b
+
+theorem mk_mem_localTrivAt_source : (⟨b, a⟩ : Z.TotalSpace) ∈ (Z.localTrivAt b).source := by
+  simp only [mfld_simps]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A fiber bundle constructed from core is indeed a fiber bundle. -/
+instance fiberBundle : FiberBundle F Z.Fiber where
+  totalSpaceMk_isInducing' b := isInducing_iff_nhds.2 fun x ↦ by
+    rw [(Z.localTrivAt b).nhds_eq_comap_inf_principal (mk_mem_localTrivAt_source _ _ _), comap_inf,
+      comap_principal, comap_comap]
+    simp only [Function.comp_def, localTrivAt_apply_mk, Trivialization.coe_coe,
+      ← (isEmbedding_prodMkRight b).nhds_eq_comap]
+    convert_to 𝓝 x = 𝓝 x ⊓ 𝓟 univ
+    · congr
+      exact eq_univ_of_forall (mk_mem_localTrivAt_source Z _)
+    · rw [principal_univ, inf_top_eq]
+  trivializationAtlas' := Set.range Z.localTriv
+  trivializationAt' := Z.localTrivAt
+  mem_baseSet_trivializationAt' := Z.mem_baseSet_at
+  trivialization_mem_atlas' b := ⟨Z.indexAt b, rfl⟩
+
+/-- The inclusion of a fiber into the total space is a continuous map. -/
+@[continuity]
+theorem continuous_totalSpaceMk (b : B) :
+    Continuous (TotalSpace.mk b : Z.Fiber b → Bundle.TotalSpace F Z.Fiber) :=
+  FiberBundle.continuous_totalSpaceMk F Z.Fiber b
+
+/-- The projection on the base of a fiber bundle created from core is continuous -/
+theorem continuous_proj : Continuous Z.proj :=
+  FiberBundle.continuous_proj F Z.Fiber
+
+/-- The projection on the base of a fiber bundle created from core is an open map -/
+theorem isOpenMap_proj : IsOpenMap Z.proj :=
+  FiberBundle.isOpenMap_proj F Z.Fiber
+
+end FiberBundleCore
+
+variable (F)
+variable (E : B → Type*) [TopologicalSpace B] [TopologicalSpace F]
+  [∀ x, TopologicalSpace (E x)]
 
 namespace FiberBundle
 section extend

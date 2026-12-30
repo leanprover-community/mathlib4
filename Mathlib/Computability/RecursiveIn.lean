@@ -36,9 +36,8 @@ and is closed under pairing, composition, primitive recursion, and μ-recursion.
 
 ## References
 
-* [Piergiorgio Odifreddi,
-  *Classical Recursion Theory: The Theory of Functions and Sets of Natural
-  Numbers*][odifreddi1989]
+* {cite "odifreddi1989"}[P. Odifreddi, _Classical Recursion Theory: The Theory of Functions and Sets
+  of Natural Numbers_]
 
 ## Tags
 
@@ -167,7 +166,7 @@ theorem Primrec.computableIn [Primcodable α] [Primcodable σ]
     {f : α → σ} {O} (hf : Primrec f) : ComputableIn O f :=
   (Primrec.to_comp hf).computableIn
 
-nonrec theorem Primrec₂.computableIn₂ [Primcodable α] [Primcodable β] [Primcodable σ]
+theorem Primrec₂.computableIn₂ [Primcodable α] [Primcodable β] [Primcodable σ]
     {f : α → β → σ} {O} (hf : Primrec₂ f) : ComputableIn₂ O f :=
   hf.computableIn
 

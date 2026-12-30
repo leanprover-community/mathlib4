@@ -15,7 +15,6 @@ import Mathlib.LinearAlgebra.Matrix.CharP
 
 public section
 
-
 open Polynomial Matrix
 
 open scoped Polynomial

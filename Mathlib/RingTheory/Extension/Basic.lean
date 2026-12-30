@@ -5,20 +5,18 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Localization.Defs
 
 /-!
-
 # Extension of algebras
 
 ## Main definitions
 
-- `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
+* `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
   surjection `P →ₐ[R] R`.
 
-- `Algebra.Extension.Hom`: Given a commuting square
+* `Algebra.Extension.Hom`: Given a commuting square
   ```
   R --→ P -→ S
   |          |
@@ -27,9 +25,8 @@ public import Mathlib.RingTheory.Localization.Defs
   ```
   A hom between `P` and `P'` is a ring homomorphism that makes the two squares commute.
 
-- `Algebra.Extension.Cotangent`:
+* `Algebra.Extension.Cotangent`:
   The cotangent space w.r.t. an extension `P → S` by `I`, i.e. the space `I/I²`.
-
 -/
 
 @[expose] public section
@@ -146,7 +143,7 @@ def localization (P : Extension.{w} R S) : Extension R S' where
   σ s := Localization.mk (P.σ (IsLocalization.sec M s).1) ⟨P.σ (IsLocalization.sec M s).2, by simp⟩
   algebraMap_σ s := by
     simp [RingHom.algebraMap_toAlgebra, Localization.mk_eq_mk', IsLocalization.lift_mk',
-      Units.mul_inv_eq_iff_eq_mul, IsUnit.coe_liftRight, IsLocalization.sec_spec]
+      algebraMap_σ, Units.mul_inv_eq_iff_eq_mul, IsUnit.coe_liftRight, IsLocalization.sec_spec]
 
 end Localization
 
@@ -234,7 +231,7 @@ def Hom.ofAlgHom [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
     (H : (IsScalarTower.toAlgHom R P'.Ring S').comp f =
       (IsScalarTower.toAlgHom R S S').comp (IsScalarTower.toAlgHom R P.Ring S)) :
     P.Hom P' where
-  toRingHom := f.toRingHom
+  toRingHom := f
   toRingHom_algebraMap := f.commutes'
   algebraMap_toRingHom x := congr($H x)
 
@@ -277,7 +274,7 @@ lemma Hom.id_comp (f : Hom P P') : (Hom.id P').comp f = f := by
 def Hom.mapKer (f : P.Hom P')
     [alg : Algebra P.Ring P'.Ring] (halg : algebraMap P.Ring P'.Ring = f.toRingHom) :
     P.ker →ₗ[P.Ring] P'.ker where
-  toFun x := ⟨f.toRingHom x, by simp [show algebraMap P.Ring S x = 0 from x.2]⟩
+  toFun x := ⟨f.toRingHom x, by simp [show algebraMap P.Ring S x = 0 from x.property]⟩
   map_add' _ _ := Subtype.ext (map_add _ _ _)
   map_smul' := by simp [Algebra.smul_def, ← halg]
 
@@ -480,7 +477,7 @@ def Cotangent.map (f : Hom P P') : P.Cotangent →ₗ[S] P'.Cotangent where
 @[simp]
 lemma Cotangent.map_mk (f : Hom P P') (x) :
     Cotangent.map f (.mk x) =
-      .mk ⟨f.toAlgHom x, by simpa [-map_aeval] using congr(algebraMap S S' $(x.2))⟩ :=
+      .mk ⟨f.toAlgHom x, by simpa using congr(algebraMap S S' $(x.property))⟩ :=
   rfl
 
 @[simp]

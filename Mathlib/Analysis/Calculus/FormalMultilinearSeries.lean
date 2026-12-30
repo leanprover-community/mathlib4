@@ -26,7 +26,6 @@ multilinear, formal series
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set Fin
@@ -324,7 +323,7 @@ theorem mkPiRing_coeff_eq (p : FormalMultilinearSeries 𝕜 𝕜 E) (n : ℕ) :
 @[simp]
 theorem apply_eq_prod_smul_coeff : p n y = (∏ i, y i) • p.coeff n := by
   convert! (p n).toMultilinearMap.map_smul_univ y 1
-  simp only [Pi.one_apply, smul_eq_mul, mul_one]
+  simp
 
 theorem coeff_eq_zero : p.coeff n = 0 ↔ p n = 0 := by
   rw [← mkPiRing_coeff_eq p, ContinuousMultilinearMap.mkPiRing_eq_zero_iff]
@@ -387,10 +386,13 @@ theorem constFormalMultilinearSeries_apply_succ [NontriviallyNormedField 𝕜] [
     constFormalMultilinearSeries 𝕜 E c (n + 1) = 0 :=
   rfl
 
-theorem constFormalMultilinearSeries_apply_of_nonzero [NontriviallyNormedField 𝕜]
+theorem constFormalMultilinearSeries_apply_of_ne_zero [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] {c : F}
     {n : ℕ} (hn : n ≠ 0) : constFormalMultilinearSeries 𝕜 E c n = 0 :=
   Nat.casesOn n (fun hn => (hn rfl).elim) (fun _ _ => rfl) hn
+
+@[deprecated (since := "2026-10-13")]
+alias constFormalMultilinearSeries_apply_of_nonzero := constFormalMultilinearSeries_apply_of_ne_zero
 
 @[simp]
 lemma constFormalMultilinearSeries_zero [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]

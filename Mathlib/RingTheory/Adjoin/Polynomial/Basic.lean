@@ -51,7 +51,7 @@ theorem _root_.Polynomial.adjoin_X : R[(X : R[X])] = ⊤ := by
 
 variable (R)
 theorem adjoin_singleton_eq_range_aeval (x : A) : R[x] = (aeval x).range := by
-  rw [← Algebra.map_top, ← adjoin_X, AlgHom.map_adjoin, Set.image_singleton, aeval_X]
+  rw [← Algebra.map_top, ← adjoin_X, map_adjoin, Set.image_singleton, aeval_X]
 
 @[simp]
 theorem _root_.Polynomial.aeval_mem_adjoin_singleton : aeval x p ∈ R[x] := by
@@ -89,7 +89,7 @@ lemma exists_mvPolynomial_eq_of_adjoin {R A σ : Type*}
     [CommSemiring R] [CommSemiring A] [Algebra R A]
     {S : Set A} {f : σ → A} (hS : S ⊆ Set.range f)
     (a : adjoin R S) : ∃ p : MvPolynomial σ R, p.aeval f = a :=
-  exists_mvPolynomial_aeval_eq_of_mem_adjoin hS a.2
+  exists_mvPolynomial_aeval_eq_of_mem_adjoin hS a.property
 
 /--
 Proving a fact about `a : R[x]` is the same as proving it for
@@ -105,8 +105,7 @@ instance instCommSemiringAdjoinSingleton :
   mul_comm := fun ⟨p, hp⟩ ⟨q, hq⟩ ↦ by
       obtain ⟨p', rfl⟩ := Algebra.adjoin_singleton_eq_range_aeval R x ▸ hp
       obtain ⟨q', rfl⟩ := Algebra.adjoin_singleton_eq_range_aeval R x ▸ hq
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, MulMemClass.mk_mul_mk, ← map_mul,
-        mul_comm p' q']
+      simp [← map_mul, mul_comm p' q']
 
 instance instCommRingAdjoinSingleton {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (x : A) :
     CommRing R[x] where

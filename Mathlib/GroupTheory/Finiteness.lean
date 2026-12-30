@@ -39,7 +39,6 @@ the more general `IsMulFG`.
 
 Previously the subobject predicates `Submonoid.FG` and `Subgroup.FG` were used to define the more
 general `Monoid.FG` and `Group.FG`, but the new `IsMulFG` defines the general predicate directly.
-
 -/
 
 open scoped Finset
@@ -52,11 +51,13 @@ section
 
 open Pointwise
 
-/-- A type with addition is finitely generated if there is a finite subset such that every
+/--
+A type with addition is finitely generated if there is a finite subset such that every
 element of the type can be written as a finite sum of elements from this finite subset.
 
 This generalizes and will eventually replace the four existing definitions
-`AddSubmonoid.FG`, `AddMonoid.FG`, `AddSubgroup.FG`, and `AddGroup.FG`. -/
+`AddSubmonoid.FG`, `AddMonoid.FG`, `AddSubgroup.FG`, and `AddGroup.FG`.
+-/
 class IsAddFG (M : Type*) [Add M] : Prop where
   out (M) : ∃ S : Finset M, AddSubsemigroup.closure (S : Set M) = ⊤
 
@@ -64,11 +65,13 @@ section Mul
 
 variable {M M' : Type*} [Mul M] [Mul M']
 
-/-- A type with multiplication is finitely generated if there is a finite subset such that every
+/--
+A type with multiplication is finitely generated if there is a finite subset such that every
 element of the type can be written as a finite product of elements from this finite subset.
 
 This generalizes and will eventually replace the four existing definitions
-`Submonoid.FG`, `Monoid.FG`, `Subgroup.FG`, and `Group.FG`. -/
+`Submonoid.FG`, `Monoid.FG`, `Subgroup.FG`, and `Group.FG`.
+-/
 @[to_additive existing]
 class IsMulFG (M : Type*) [Mul M] : Prop where
   out (M) : ∃ S : Finset M, Subsemigroup.closure (S : Set M) = ⊤
@@ -85,7 +88,7 @@ theorem IsMulFG.of_surjective {F : Type*} [FunLike F M M'] [MulHomClass F M M'] 
   classical
   obtain ⟨S, hS⟩ := IsMulFG.out M
   use S.image f
-  rwa [Finset.coe_image, ← MulHom.coe_coe, ← MulHom.map_mclosure, hS, ← MulHom.srange_eq_map,
+  rwa [Finset.coe_image, ← MulHom.coe_coe, ← Subsemigroup.map_closure, hS, ← MulHom.srange_eq_map,
     MulHom.srange_eq_top_iff_surjective]
 
 @[to_additive]
@@ -207,7 +210,7 @@ instance [h : ∀ i, IsMulFG (M i)] : IsMulFG (∀ i, M i) := by
   rw [isMulFG_iff]
   use Finset.univ.biUnion fun i ↦ (S i).image (MonoidHom.mulSingle M i)
   simp_rw [Finset.coe_biUnion, Finset.coe_univ, Set.biUnion_univ, closure_iUnion, Finset.coe_image,
-    ← MonoidHom.map_mclosure, hS, iSup_map_mulSingle, pi_top]
+    ← map_closure, hS, iSup_map_mulSingle, pi_top]
 
 end
 
@@ -252,7 +255,7 @@ theorem isMulFG_iff : IsMulFG P ↔ ∃ S : Finset M, Subsemigroup.closure (S : 
   classical
   simp_rw [Semigroup.isMulFG_iff,
     ← (map_injective_of_injective (MulMemClass.subtype_injective P)).eq_iff,
-    ← MulHom.srange_eq_map, range_subtype, MulHom.map_mclosure]
+    ← MulHom.srange_eq_map, range_subtype, map_closure]
   refine ⟨fun ⟨S, hS⟩ ↦ ⟨S.image (MulMemClass.subtype P), by simpa⟩,
     fun ⟨S, hS⟩ ↦ ⟨S.preimage (MulMemClass.subtype P) (MulMemClass.subtype_injective P).injOn, ?_⟩⟩
   have h : ↑S ⊆ Set.range (Subtype.val : P → M) := by simp [← hS]
@@ -288,14 +291,14 @@ end Subsemigroup
 
 namespace Submonoid
 
-variable {M M' : Type*} [MulOneClass M] [MulOneClass M'] {P : Submonoid M} {P' : Submonoid M'}
+variable {M M' : Type*} [MulOneClass M] [MulOneClass M'] {P Q : Submonoid M} {P' : Submonoid M'}
   (f : M →* M')
 
 @[to_additive]
 theorem isMulFG_iff : IsMulFG P ↔ ∃ S : Finset M, Submonoid.closure (S : Set M) = P := by
   classical
   simp_rw [Monoid.isMulFG_iff, ← (map_injective_of_injective P.subtype_injective).eq_iff,
-    ← MonoidHom.mrange_eq_map, mrange_subtype, MonoidHom.map_mclosure]
+    ← MonoidHom.mrange_eq_map, mrange_subtype, map_closure]
   refine ⟨fun ⟨S, hS⟩ ↦ ⟨S.image P.subtype, by simpa⟩,
     fun ⟨S, hS⟩ ↦ ⟨S.preimage P.subtype P.subtype_injective.injOn, ?_⟩⟩
   have h : ↑S ⊆ Set.range (Subtype.val : P → M) := by simp [← hS]
@@ -328,20 +331,57 @@ instance [IsMulFG P] : IsMulFG (P.map f) :=
   .of_surjective (f.submonoidMap P) (f.submonoidMap_surjective P)
 
 @[to_additive]
+instance [IsMulFG P] [IsMulFG Q] : IsMulFG (P ⊔ Q :) := by
+  obtain ⟨s, hs, rfl⟩ := exists_finite_of_isMulFG P
+  obtain ⟨t, ht, rfl⟩ := exists_finite_of_isMulFG Q
+  exact isMulFG_iff_finite.mpr ⟨s ∪ t, hs.union ht, closure_union s t⟩
+
+@[to_additive]
+theorem isMulFG_finset_sup {ι : Type*} (s : Finset ι) (P : ι → Submonoid M)
+    (hP : ∀ i ∈ s, IsMulFG (P i)) : IsMulFG (s.sup P :) :=
+  s.sup_induction (p := fun P : Submonoid M ↦ IsMulFG P)
+    inferInstance (fun _ _ _ _ ↦ inferInstance) hP
+
+@[to_additive]
+theorem isMulFG_biSup_finset {ι : Type*} (s : Finset ι) (P : ι → Submonoid M)
+    (hP : ∀ i ∈ s, IsMulFG (P i)) : IsMulFG (⨆ i ∈ s, P i :) := by
+  rw [← Finset.sup_eq_iSup]
+  exact isMulFG_finset_sup s P hP
+
+@[to_additive]
+theorem isMulFG_biSup {ι : Type*} {s : Set ι} (hs : s.Finite) (P : ι → Submonoid M)
+    (hP : ∀ i ∈ s, IsMulFG (P i)) : IsMulFG (⨆ i ∈ s, P i :) := by
+  convert isMulFG_biSup_finset hs.toFinset P (by simpa) <;> simp
+
+@[to_additive]
+instance {ι : Sort*} [Finite ι] (P : ι → Submonoid M) [∀ i, IsMulFG (P i)] :
+    IsMulFG (iSup P :) := by
+  convert isMulFG_biSup Set.finite_univ (P ∘ PLift.down) _ <;> simp [iSup_plift_down, *]
+
+@[to_additive]
 instance [IsMulFG P] [IsMulFG P'] : IsMulFG (P.prod P') :=
   .of_surjective (P.prodEquiv P').symm (P.prodEquiv P').symm.surjective
+
+@[to_additive]
+instance (s : Set M) [Finite s] : IsMulFG (Submonoid.closure s) :=
+  isMulFG_iff_finite.mpr ⟨s, s.toFinite, rfl⟩
+
+@[to_additive]
+instance {M : Type*} [Monoid M] (x : M) : IsMulFG (Submonoid.powers x) := by
+  rw [Submonoid.powers_eq_closure]
+  infer_instance
 
 end Submonoid
 
 namespace Subgroup
 
-variable {G G' : Type*} [Group G] [Group G'] {H : Subgroup G} {H' : Subgroup G'} (f : G →* G')
+variable {G G' : Type*} [Group G] [Group G'] {H K : Subgroup G} {H' : Subgroup G'} (f : G →* G')
 
 @[to_additive]
 theorem isMulFG_iff : IsMulFG H ↔ ∃ S : Finset G, Subgroup.closure (S : Set G) = H := by
   classical
   simp_rw [Group.isMulFG_iff, ← Subgroup.map_subtype_inj,
-    ← MonoidHom.range_eq_map, range_subtype, MonoidHom.map_closure]
+    ← MonoidHom.range_eq_map, range_subtype, map_closure]
   refine ⟨fun ⟨S, hS⟩ ↦ ⟨S.image H.subtype, by simpa⟩,
     fun ⟨S, hS⟩ ↦ ⟨S.preimage H.subtype H.subtype_injective.injOn, ?_⟩⟩
   have h : ↑S ⊆ Set.range (Subtype.val : H → G) := by simp [← hS]
@@ -374,15 +414,82 @@ instance [IsMulFG H] : IsMulFG (H.map f) :=
   .of_surjective (f.subgroupMap H) (f.subgroupMap_surjective H)
 
 @[to_additive]
+instance [IsMulFG H] [IsMulFG K] : IsMulFG (H ⊔ K :) := by
+  obtain ⟨s, hs, rfl⟩ := exists_finite_of_isMulFG H
+  obtain ⟨t, ht, rfl⟩ := exists_finite_of_isMulFG K
+  exact isMulFG_iff_finite.mpr ⟨s ∪ t, hs.union ht, closure_union s t⟩
+
+@[to_additive]
+theorem isMulFG_finset_sup {ι : Type*} (s : Finset ι) (H : ι → Subgroup G)
+    (hH : ∀ i ∈ s, IsMulFG (H i)) : IsMulFG (s.sup H :) :=
+  s.sup_induction (p := fun H : Subgroup G ↦ IsMulFG H)
+    inferInstance (fun _ _ _ _ ↦ inferInstance) hH
+
+@[to_additive]
+theorem isMulFG_biSup_finset {ι : Type*} (s : Finset ι) (H : ι → Subgroup G)
+    (hH : ∀ i ∈ s, IsMulFG (H i)) : IsMulFG (⨆ i ∈ s, H i :) := by
+  rw [← Finset.sup_eq_iSup]
+  exact isMulFG_finset_sup s H hH
+
+@[to_additive]
+theorem isMulFG_biSup {ι : Type*} {s : Set ι} (hs : s.Finite) (H : ι → Subgroup G)
+    (hH : ∀ i ∈ s, IsMulFG (H i)) : IsMulFG (⨆ i ∈ s, H i :) := by
+  convert isMulFG_biSup_finset hs.toFinset H (by simpa) <;> simp
+
+@[to_additive]
+instance {ι : Sort*} [Finite ι] (H : ι → Subgroup G) [∀ i, IsMulFG (H i)] :
+    IsMulFG (iSup H :) := by
+  convert isMulFG_biSup Set.finite_univ (H ∘ PLift.down) _ <;> simp [iSup_plift_down, *]
+
+@[to_additive]
 instance [IsMulFG H] [IsMulFG H'] : IsMulFG (H.prod H') :=
   .of_surjective (H.prodEquiv H').symm (H.prodEquiv H').symm.surjective
 
+@[to_additive]
+instance (s : Set G) [Finite s] : IsMulFG (Subgroup.closure s) :=
+  isMulFG_iff_finite.mpr ⟨s, s.toFinite, rfl⟩
+
+@[to_additive]
+instance (g : G) : IsMulFG (Subgroup.zpowers g) := by
+  rw [Subgroup.zpowers_eq_closure]
+  infer_instance
+
 end Subgroup
+
+section Extension
+
+variable {G G' : Type*} [Group G] [Group G']
+
+-- Note that the following fails for monoids in place of groups (e.g., consider `ℕ →₀ ℕ` (the free
+-- commutative monoid on countably many generators) and the degree map `x ↦ ∑ i, x i` to `ℕ`.
+-- Its kernel is `⊥` and its image is `ℕ`, both finitely generated, but `ℕ →₀ ℕ` is not.)
+open Subgroup MonoidHom in
+/-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely generated,
+then so is `G`. This implies that `G` is finitely generated when there exists a short exact
+sequence `G'' → G → G' → 1` with `G'` and `G''` finitely generated. -/
+@[to_additive /-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely
+generated, then so is `G`. This implies that `G` is finitely generated when there exists a short
+exact sequence `G'' → G → G' → 0` with `G'` and `G''` finitely generated. -/]
+theorem IsMulFG.of_ker_le {H : Subgroup G} (f : G →* G') (h : f.ker ≤ H) [IsMulFG H]
+    [IsMulFG f.range] :
+    IsMulFG G := by
+  classical
+  obtain ⟨t, ht⟩ := exists_of_isMulFG f.range
+  obtain ⟨s, rfl⟩ := Finset.subset_range_iff.mp (ht ▸ subset_closure)
+  grw [Finset.coe_image, ← Subgroup.map_closure, map_eq_range_iff, h] at ht
+  exact isMulFG_top_iff.mp (ht.eq_top ▸ inferInstance)
+
+@[to_additive]
+theorem IsMulFG.of_subgroup_quotient (H : Subgroup G) [H.Normal] [IsMulFG H] [IsMulFG (G ⧸ H)] :
+    IsMulFG G :=
+  have : IsMulFG (QuotientGroup.mk' H).range := QuotientGroup.range_mk' H ▸ inferInstance
+  .of_ker_le (QuotientGroup.mk' H) (QuotientGroup.ker_mk' H).le
+
+end Extension
 
 end
 
 /-! ### Monoids and submonoids -/
-
 
 open scoped Pointwise
 
@@ -419,35 +526,31 @@ theorem AddSubmonoid.fg_iff_mul_fg {M : Type*} [AddMonoid M] (P : AddSubmonoid M
 
 @[to_additive]
 theorem Submonoid.FG.bot : FG (⊥ : Submonoid M) :=
-  isMulFG_iff.mpr ⟨∅, by simp⟩
+  inferInstance
 
 @[to_additive]
 theorem Submonoid.FG.sup {Q : Submonoid M} (hP : P.FG) (hQ : Q.FG) : (P ⊔ Q).FG := by
-  classical
-  rw [FG, isMulFG_iff] at *
-  rcases hP with ⟨s, rfl⟩
-  rcases hQ with ⟨t, rfl⟩
-  exact ⟨s ∪ t, by simp [closure_union]⟩
+  infer_instance
 
 @[to_additive]
 theorem Submonoid.FG.finset_sup {ι : Type*} (s : Finset ι) (P : ι → Submonoid M)
     (hP : ∀ i ∈ s, (P i).FG) : (s.sup P).FG :=
-  Finset.sup_induction bot (fun _ ha _ hb => ha.sup hb) hP
+  isMulFG_finset_sup s P hP
 
 @[to_additive]
 theorem Submonoid.FG.biSup_finset {ι : Type*} (s : Finset ι) (P : ι → Submonoid M)
     (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  simpa only [Finset.sup_eq_iSup] using finset_sup s P hP
+  exact isMulFG_biSup_finset s P hP
 
 @[to_additive]
 theorem Submonoid.FG.biSup {ι : Type*} {s : Set ι} (hs : s.Finite) (P : ι → Submonoid M)
     (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  simpa using biSup_finset hs.toFinset P (by simpa)
+  exact isMulFG_biSup hs P hP
 
 @[to_additive]
 theorem Submonoid.FG.iSup {ι : Sort*} [Finite ι] (P : ι → Submonoid M) (hP : ∀ i, (P i).FG) :
     (iSup P).FG := by
-  simpa [iSup_plift_down] using biSup Set.finite_univ (P ∘ PLift.down) fun i _ => hP i.down
+  infer_instance
 
 /-- The product of two finitely generated submonoids is finitely generated. -/
 @[to_additive prod
@@ -469,7 +572,7 @@ theorem Submonoid.FG.pi (hP : ∀ i, (P i).FG) : (pi Set.univ P).FG := by
   choose s hs using hP
   refine ⟨Finset.univ.biUnion fun i => (s i).image (MonoidHom.mulSingle M i), ?_⟩
   simp_rw [Finset.coe_biUnion, Finset.coe_univ, Set.biUnion_univ, closure_iUnion, Finset.coe_image,
-    ← MonoidHom.map_mclosure, hs, iSup_map_mulSingle]
+    ← map_closure, hs, iSup_map_mulSingle]
 
 end Pi
 
@@ -532,7 +635,7 @@ theorem Submonoid.FG.map_injective {M' : Type*} [Monoid M'] {P : Submonoid M} (e
   obtain ⟨s, hs⟩ := h
   use s.preimage e he.injOn
   apply Submonoid.map_injective_of_injective he
-  rw [← hs, MonoidHom.map_mclosure e, Finset.coe_preimage]
+  rw [← hs, map_closure e, Finset.coe_preimage]
   congr
   rw [Set.image_preimage_eq_iff, ← MonoidHom.coe_mrange e, ← Submonoid.closure_le, hs,
       MonoidHom.mrange_eq_map e]
@@ -582,36 +685,19 @@ theorem Monoid.fg_iff_exists_freeGroup_hom_surjective_finite :
 
 @[to_additive]
 theorem Submonoid.powers_fg (r : M) : (Submonoid.powers r).FG :=
-  isMulFG_iff.mpr ⟨{r}, (Finset.coe_singleton r).symm ▸ (Submonoid.powers_eq_closure r).symm⟩
-
-@[to_additive]
-instance Monoid.powers_fg (r : M) : Monoid.FG (Submonoid.powers r) :=
-  (Monoid.fg_iff_submonoid_fg _).mpr (Submonoid.powers_fg r)
-
-@[to_additive]
-instance Monoid.closure_finset_fg (s : Finset M) : Monoid.FG (Submonoid.closure (s : Set M)) := by
-  exact Submonoid.isMulFG_iff.mpr ⟨s, rfl⟩
-
-@[to_additive]
-instance Monoid.closure_finite_fg (s : Set M) [Finite s] : Monoid.FG (Submonoid.closure s) :=
-  haveI := Fintype.ofFinite s
-  s.coe_toFinset ▸ Monoid.closure_finset_fg s.toFinset
+  inferInstance
 
 /-! ### Groups and subgroups -/
-
 
 variable {G H : Type*} [Group G] [AddGroup H]
 
 section Subgroup
 
 /-- A subgroup of `G` is finitely generated if it is the closure of a finite subset of `G`. -/
-@[to_additive]
+@[to_additive /-- An additive subgroup of `H` is finitely generated if
+it is the closure of a finite subset of `H`. -/]
 abbrev Subgroup.FG (P : Subgroup G) : Prop :=
   IsMulFG P
-
-/-- An additive subgroup of `H` is finitely generated if it is the closure of a finite subset of
-`H`. -/
-add_decl_doc AddSubgroup.FG
 
 /-- An equivalent expression of `Subgroup.FG` in terms of `Set.Finite` instead of `Finset`. -/
 @[to_additive /-- An equivalent expression of `AddSubgroup.fg` in terms of `Set.Finite` instead of
@@ -636,35 +722,31 @@ theorem AddSubgroup.fg_iff_mul_fg (P : AddSubgroup H) : P.FG ↔ P.toSubgroup.FG
 
 @[to_additive]
 theorem Subgroup.FG.bot : FG (⊥ : Subgroup G) :=
-  isMulFG_iff.mpr ⟨∅, by simp⟩
+  inferInstance
 
 @[to_additive]
 theorem Subgroup.FG.sup {P Q : Subgroup G} (hP : P.FG) (hQ : Q.FG) : (P ⊔ Q).FG := by
-  classical
-  rw [FG, isMulFG_iff] at *
-  rcases hP with ⟨s, rfl⟩
-  rcases hQ with ⟨t, rfl⟩
-  exact ⟨s ∪ t, by simp [closure_union]⟩
+  infer_instance
 
 @[to_additive]
 theorem Subgroup.FG.finset_sup {ι : Type*} (s : Finset ι) (P : ι → Subgroup G)
     (hP : ∀ i ∈ s, (P i).FG) : (s.sup P).FG :=
-  Finset.sup_induction bot (fun _ ha _ hb => ha.sup hb) hP
+  isMulFG_finset_sup s P hP
 
 @[to_additive]
 theorem Subgroup.FG.biSup_finset {ι : Type*} (s : Finset ι) (P : ι → Subgroup G)
     (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  simpa only [Finset.sup_eq_iSup] using finset_sup s P hP
+  exact isMulFG_biSup_finset s P hP
 
 @[to_additive]
 theorem Subgroup.FG.biSup {ι : Type*} {s : Set ι} (hs : s.Finite) (P : ι → Subgroup G)
     (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  simpa using biSup_finset hs.toFinset P (by simpa)
+  exact isMulFG_biSup hs P hP
 
 @[to_additive]
 theorem Subgroup.FG.iSup {ι : Sort*} [Finite ι] (P : ι → Subgroup G) (hP : ∀ i, (P i).FG) :
     (iSup P).FG := by
-  simpa [iSup_plift_down] using biSup Set.finite_univ (P ∘ PLift.down) fun i _ => hP i.down
+  infer_instance
 
 /-- The product of two finitely generated subgroups is finitely generated. -/
 @[to_additive prod
@@ -765,15 +847,6 @@ theorem Group.fg_iff_exists_freeGroup_hom_surjective_finite :
   · intro ⟨α, _, φ, hφ⟩
     exact Group.fg_of_surjective hφ
 
-@[to_additive]
-instance Group.closure_finset_fg (s : Finset G) : Group.FG (Subgroup.closure (s : Set G)) := by
-  exact Subgroup.isMulFG_iff.mpr ⟨s, rfl⟩
-
-@[to_additive]
-instance Group.closure_finite_fg (s : Set G) [Finite s] : Group.FG (Subgroup.closure s) :=
-  haveI := Fintype.ofFinite s
-  s.coe_toFinset ▸ Group.closure_finset_fg s.toFinset
-
 end Group
 
 section QuotientGroup
@@ -847,7 +920,7 @@ cancellative monoid `N`, the submonoid of `M` on which `f` and `g` agree is fini
 @[to_additive /-- If `f` `g` are homomorphisms from a canonically ordered and well-quasi-ordered
 additive monoid `M` to a cancellative additive monoid `N`, the submonoid of `M` on which `f` and `g`
 agree is finitely generated. When `M` and `N` are `ℕ ^ k`, this is also known as a version of
-**Gordan's lemma**. -/]
+*Gordan's lemma*. -/]
 theorem Submonoid.fg_eqLocusM [Monoid N] [IsCancelMul N] (f g : M →* N) : (f.eqLocusM g).FG :=
   fg_of_divisive (by simp_all)
 

@@ -10,7 +10,6 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.ContinuousInv
 
 /-!
-
 # Topology of fundamental group
 
 In this file we define a natural topology on the automorphism group of a functor
@@ -20,8 +19,7 @@ embedding of `Aut F` into `∀ X, Aut (F.obj X)` where
 
 ## References
 
-- [Stacks 0BMQ](https://stacks.math.columbia.edu/tag/0BMQ)
-
+* [Stacks 0BMQ](https://stacks.math.columbia.edu/tag/0BMQ)
 -/
 
 @[expose] public section
@@ -210,7 +208,6 @@ lemma nhds_one_has_basis_stabilizers : (nhds (1 : Aut F)).HasBasis (fun _ ↦ Tr
       apply hU
       apply hmem
       have (X : I) : IsConnected X.val := hc X.val X.property
-      have (X : I) : Nonempty (F.obj X.val) := nonempty_fiber_of_isConnected F X
       intro X
       ext x
       simp only [FintypeCat.id_apply]

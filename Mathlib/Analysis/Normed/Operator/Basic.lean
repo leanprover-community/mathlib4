@@ -27,9 +27,9 @@ Note that most of statements that apply to semilinear maps only hold when the ri
 is isometric, as expressed by the typeclass `[RingHomIsometric σ]`.
 
 ## Main Results
+
 * `ball_subset_range_iff_surjective` (and its variants) shows that a semi-linear map between normed
   spaces is surjective if and only if it contains a ball.
-
 -/
 
 @[expose] public section
@@ -83,7 +83,7 @@ variable {F' 𝓕' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [Nontri
 theorem sphere_subset_range_iff_surjective [RingHomSurjective τ] {f : 𝓕'} {x : F'} {r : ℝ}
     (hr : 0 < r) : sphere x r ⊆ Set.range f ↔ (⇑f).Surjective := by
   refine ⟨fun h ↦ ?_, by simp_all⟩
-  grw [← (closedBall_subset_range_iff_surjective x hr), ← convexHull_sphere_eq_closedBall x hr.le,
+  grw [← (closedBall_subset_range_iff_surjective x hr), ← convexHull_sphere_eq_closedBall x r,
     convexHull_mono h, (convexHull_eq_self (𝕜 := ℝ) (s := Set.range ↑f)).mpr]
   exact Submodule.Convex.semilinear_range (E := F') (F' := E) (σ := τ) f
 
@@ -129,15 +129,15 @@ end
 namespace ContinuousLinearMap
 
 theorem bound [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) : ∃ C, 0 < C ∧ ∀ x : E, ‖f x‖ ≤ C * ‖x‖ :=
-  SemilinearMapClass.bound_of_continuous f f.2
+  SemilinearMapClass.bound_of_continuous f f.cont
 
 theorem nnbound [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ x : E, ‖f x‖₊ ≤ C * ‖x‖₊ :=
-  SemilinearMapClass.nnbound_of_continuous f f.2
+  SemilinearMapClass.nnbound_of_continuous f f.cont
 
 theorem ebound [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ x : E, ‖f x‖ₑ ≤ C * ‖x‖ₑ :=
-  SemilinearMapClass.ebound_of_continuous f f.2
+  SemilinearMapClass.ebound_of_continuous f f.cont
 
 section
 
@@ -202,7 +202,7 @@ theorem opNorm_le_bound' (f : E →SL[σ₁₂] F) {M : ℝ} (hMp : 0 ≤ M)
     (hM : ∀ x, ‖x‖ ≠ 0 → ‖f x‖ ≤ M * ‖x‖) : ‖f‖ ≤ M :=
   opNorm_le_bound f hMp fun x =>
     (ne_or_eq ‖x‖ 0).elim (hM x) fun h => by
-      simp only [h, mul_zero, norm_image_of_norm_eq_zero f f.2 h, le_refl]
+      simp only [h, mul_zero, norm_image_of_norm_eq_zero f f.cont h, le_refl]
 
 theorem opNorm_eq_of_bounds {φ : E →SL[σ₁₂] F} {M : ℝ} (M_nonneg : 0 ≤ M)
     (h_above : ∀ x, ‖φ x‖ ≤ M * ‖x‖) (h_below : ∀ N ≥ 0, (∀ x, ‖φ x‖ ≤ N * ‖x‖) → M ≤ N) :
@@ -335,7 +335,7 @@ theorem opNorm_smul_le {𝕜' : Type*} [DistribSMul 𝕜' F] [SMulCommClass 𝕜
 theorem opNorm_le_iff_lipschitzWith {f : E →SL[σ₁₂] F} {K : ℝ≥0} :
     ‖f‖ ≤ K ↔ LipschitzWith K f :=
   ⟨fun h ↦ by simpa using AddMonoidHomClass.lipschitz_of_bound f K <| le_of_opNorm_le f h,
-    fun hf ↦ f.opNorm_le_bound K.2 <| hf.norm_le_mul (map_zero f)⟩
+    fun hf ↦ f.opNorm_le_bound K.val_nonneg <| hf.norm_le_mul (map_zero f)⟩
 
 alias ⟨lipschitzWith_of_opNorm_le, opNorm_le_of_lipschitzWith⟩ := opNorm_le_iff_lipschitzWith
 
@@ -345,11 +345,13 @@ alias opNorm_le_iff_lipschitz := opNorm_le_iff_lipschitzWith
 @[deprecated (since := "2026-09-27")]
 alias opNorm_le_of_lipschitz := opNorm_le_of_lipschitzWith
 
-/-- Operator seminorm on the space of continuous (semi)linear maps, as `Seminorm`.
+/--
+Operator seminorm on the space of continuous (semi)linear maps, as `Seminorm`.
 
 We use this seminorm to define a `SeminormedGroup` structure on `E →SL[σ] F`,
 but we have to override the projection `UniformSpace`
-so that it is definitionally equal to the one coming from the topologies on `E` and `F`. -/
+so that it is definitionally equal to the one coming from the topologies on `E` and `F`.
+-/
 protected noncomputable def seminorm : Seminorm 𝕜₂ (E →SL[σ₁₂] F) :=
   .ofSMulLE norm opNorm_zero opNorm_add_le opNorm_smul_le
 
@@ -387,8 +389,21 @@ instance toSeminormedAddCommGroup : SeminormedAddCommGroup (E →SL[σ₁₂] F)
 
 /-- If a normed space is (topologically) non-trivial, then the norm of the identity equals `1`. -/
 @[simp]
-theorem nnnorm_id [NontrivialTopology E] : ‖ContinuousLinearMap.id 𝕜 E‖₊ = 1 :=
+theorem nnNorm_id [NontrivialTopology E] : ‖ContinuousLinearMap.id 𝕜 E‖₊ = 1 :=
   NNReal.eq norm_id
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_id := nnNorm_id
+
+theorem nnNorm_id_le : ‖ContinuousLinearMap.id 𝕜 E‖₊ ≤ 1 :=
+  mod_cast norm_id_le
+
+/-- If a normed space is (topologically) non-trivial, then the norm of the identity equals `1`. -/
+@[simp]
+theorem eNorm_id [NontrivialTopology E] : ‖ContinuousLinearMap.id 𝕜 E‖ₑ = 1 := by
+  simp [← ofReal_norm]
+
+theorem eNorm_id_le : ‖ContinuousLinearMap.id 𝕜 E‖ₑ ≤ 1 := by
+  simp [eNorm_eq_nnNorm, nnNorm_id_le]
 
 instance toNormedSpace {𝕜' : Type*} [NormedField 𝕜'] [NormedSpace 𝕜' F] [SMulCommClass 𝕜₂ 𝕜' F] :
     NormedSpace 𝕜' (E →SL[σ₁₂] F) :=
@@ -419,6 +434,19 @@ respect to the operator norm. -/
 instance toNormedAlgebra : NormedAlgebra 𝕜 (E →L[𝕜] E) := { toNormedSpace, algebra with }
 
 end
+
+/-- If `f` has dense range and is `K`-antilipschitz, then the norm of a continuous linear map
+from the codomain of `f` is bounded by `K` multiplied by the norm of the precomposition with `f`.
+See `opNorm_le_mul_opNorm_comp_of_antilipschitz_liftQL` for a version which instead assumes the
+induced map `E ⧸ f.ker →SL[σ₁₂] F` is antilipschitz, rather than `f` itself. -/
+theorem opNorm_le_mul_opNorm_comp_of_antilipschitz [RingHomIsometric σ₁₃] (g : F →SL[σ₂₃] G)
+    {f : E →SL[σ₁₂] F} (hf : DenseRange f) {K : ℝ≥0} (hK : AntilipschitzWith K f) :
+    ‖g‖ ≤ K * ‖g.comp f‖ := by
+  refine g.opNorm_le_bound (by positivity) fun y ↦ ?_
+  refine hf.induction_on y (isClosed_le (by fun_prop) (by fun_prop)) fun x ↦ ?_
+  calc ‖g (f x)‖ ≤ ‖g.comp f‖ * ‖x‖ := (g.comp f).le_opNorm x
+    _ ≤ ‖g.comp f‖ * (K * ‖f x‖) := by grw [f.bound_of_antilipschitz hK]
+    _ = K * ‖g.comp f‖ * ‖f x‖ := by ring
 
 variable [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F)
 

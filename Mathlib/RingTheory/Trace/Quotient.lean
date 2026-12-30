@@ -11,15 +11,15 @@ import Mathlib.RingTheory.DedekindDomain.Dvr
 import Mathlib.RingTheory.LocalRing.Quotient
 
 /-!
+# The trace map on quotients and localizations
 
 We gather results about the relations between the trace map on `B → A` and the trace map on
 quotients and localizations.
 
-## Main Results
+## Main results
 
 * `Algebra.trace_quotient_eq_of_isDedekindDomain` : The trace map on `B → A` coincides with the
   trace map on `B⧸pB → A⧸p`.
-
 -/
 
 public section
@@ -78,11 +78,10 @@ lemma trace_quotient_eq_trace_localization_quotient (x) :
     (equivQuotientMapMaximalIdeal S p Rₚ Sₚ)]
   · congr
   · ext x
-    simp only [AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp, RingHom.coe_coe,
+    simp_rw [RingHom.coe_comp, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv,
       Function.comp_apply, equivQuotMaximalIdeal_apply_mk,
-      Ideal.Quotient.algebraMap_quotient_map_quotient, equivQuotientMapMaximalIdeal_apply_mk]
-    rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
-      Ideal.Quotient.mk_algebraMap]
+      Ideal.Quotient.algebraMap_quotient_map_quotient, equivQuotientMapMaximalIdeal_apply_mk,
+      ← IsScalarTower.algebraMap_apply, Ideal.Quotient.mk_algebraMap]
 
 open nonZeroDivisors in
 /-- The trace map on `B → A` coincides with the trace map on `B⧸pB → A⧸p`. -/

@@ -31,7 +31,7 @@ the weak topology.
 
 ## References
 
-* [Conway, John B., A course in functional analysis][conway1990]
+* {cite "conway1990"}[J. B. Conway, _A course in functional analysis_]
 
 ## Tags
 

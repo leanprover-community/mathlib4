@@ -23,6 +23,7 @@ This file defines these two concepts as a term `Matroid.eRank M : ℕ∞`
 and a function `Matroid.eRk M : Set α → ℕ∞` respectively.
 
 The rank function `Matroid.eRk` satisfies three properties, often known as (R1), (R2), (R3):
+
 * `M.eRk X ≤ Set.encard X`,
 * `M.eRk X ≤ M.eRk Y` for all `X ⊆ Y`,
 * `M.eRk X + M.eRk Y ≥ M.eRk (X ∪ Y) + M.eRk (X ∩ Y)` for all `X, Y`.
@@ -50,7 +51,7 @@ The cardinal-valued rank functions `Matroid.cRank` and `Matroid.cRk` are defined
 `Mathlib/Combinatorics/Matroid/Rank/Cardinal.lean`, but have less desirable properties in general.
 See the module docstring of that file for a discussion.
 
-## Implementation Details
+## Implementation notes
 
 It would be equivalent to define `Matroid.eRank (M : Matroid α) := (Matroid.cRank M).toENat`
 and similar for `Matroid.eRk`, and some of the API for `cRank`/`cRk` would carry over
@@ -72,7 +73,7 @@ section Basic
 
 /-- The rank `Matroid.eRank M` of `M` is the `ℕ∞`-valued cardinality of each base of `M`.
 (See `Matroid.cRank` for a worse-behaved cardinal-valued version) -/
-noncomputable def eRank (M : Matroid α) : ℕ∞ := ⨆ B : {B // M.IsBase B}, B.1.encard
+noncomputable def eRank (M : Matroid α) : ℕ∞ := ⨆ B : {B // M.IsBase B}, B.val.encard
 
 /-- The rank `Matroid.eRk M X` of a set `X` is the `ℕ∞`-valued cardinality of each basis of `X`.
 (See `Matroid.cRk` for a worse-behaved cardinal-valued version) -/
@@ -89,8 +90,8 @@ lemma eRk_ground (M : Matroid α) : M.eRk M.E = M.eRank :=
 lemma eRank_restrict (M : Matroid α) (X : Set α) : (M ↾ X).eRank = M.eRk X := rfl
 
 lemma IsBase.encard_eq_eRank (hB : M.IsBase B) : B.encard = M.eRank := by
-  simp [eRank, show ∀ B' : {B // M.IsBase B}, B'.1.encard = B.encard from
-    fun B' ↦ B'.2.encard_eq_encard_of_isBase hB]
+  simp [eRank, show ∀ B' : {B // M.IsBase B}, B'.val.encard = B.encard from
+    fun B' ↦ B'.property.encard_eq_encard_of_isBase hB]
 
 lemma IsBasis'.encard_eq_eRk (hI : M.IsBasis' I X) : I.encard = M.eRk X :=
   hI.isBase_restrict.encard_eq_eRank
@@ -422,7 +423,7 @@ lemma exists_eRk_insert_eq_add_one_of_lt (h : M.eRk X < M.eRk Y) :
     contrapose! h
     simpa using M.eRk_mono h
   obtain ⟨e, ⟨heZ, heE⟩, heX⟩ := not_subset.1 hz
-  refine ⟨e, ⟨heZ, fun heX' ↦ heX (mem_closure_of_mem' _ heX')⟩, eRk_insert_eq_add_one ⟨heE, heX⟩⟩
+  exact ⟨e, ⟨heZ, fun heX' ↦ heX (mem_closure_of_mem' _ heX')⟩, eRk_insert_eq_add_one ⟨heE, heX⟩⟩
 
 lemma IsRkFinite.closure_eq_closure_of_subset_of_forall_insert (hX : M.IsRkFinite X) (hXY : X ⊆ Y)
     (hY : ∀ e ∈ Y \ X, M.eRk (Insert.insert e X) ≤ M.eRk X) : M.closure X = M.closure Y := by

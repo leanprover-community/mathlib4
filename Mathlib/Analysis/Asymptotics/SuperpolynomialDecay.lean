@@ -30,11 +30,11 @@ Equivalently `f x` decays faster than `p.eval (k x)` for all polynomials `p : β
 The definition is also relative to a filter `l : Filter α` where the decay rate is compared.
 
 When the map `k` is given by `n ↦ ↑n : ℕ → ℝ` this defines negligible functions:
-https://en.wikipedia.org/wiki/Negligible_function
+{url}`https://en.wikipedia.org/wiki/Negligible_function`
 
 When the map `k` is given by `(r₁,...,rₙ) ↦ r₁*...*rₙ : ℝⁿ → ℝ` this is equivalent
   to the definition of rapidly decreasing functions given here:
-https://ncatlab.org/nlab/show/rapidly+decreasing+function
+{url}`https://ncatlab.org/nlab/show/rapidly+decreasing+function`
 
 ## Main statements
 
@@ -45,7 +45,6 @@ https://ncatlab.org/nlab/show/rapidly+decreasing+function
 -/
 
 @[expose] public section
-
 
 namespace Asymptotics
 

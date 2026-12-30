@@ -8,7 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.ConditionalProbability
 
-
 /-!
 # Classical probability
 
@@ -37,7 +36,6 @@ predicates.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -134,7 +132,6 @@ theorem uniformOn_self (hs : s.Finite) (hs' : s.Nonempty) : uniformOn s s = 1 :=
 
 theorem uniformOn_eq_one_of (hs : s.Finite) (hs' : s.Nonempty) (ht : s ⊆ t) :
     uniformOn s t = 1 := by
-  have := isProbabilityMeasure_uniformOn hs hs'
   refine eq_of_le_of_not_lt prob_le_one ?_
   rw [not_lt, ← uniformOn_self hs hs']
   exact measure_mono ht
@@ -159,8 +156,8 @@ theorem uniformOn_of_univ (hs : s.Finite) (hs' : s.Nonempty) : uniformOn s Set.u
 theorem uniformOn_inter (hs : s.Finite) :
     uniformOn s (t ∩ u) = uniformOn (s ∩ t) u * uniformOn s t := by
   by_cases hst : s ∩ t = ∅
-  · rw [hst, uniformOn_empty_meas, Measure.coe_zero, Pi.zero_apply, zero_mul,
-      uniformOn_eq_zero_iff hs, ← Set.inter_assoc, hst, Set.empty_inter]
+  · rw [hst, uniformOn_empty_meas, zero_apply, zero_mul, uniformOn_eq_zero_iff hs,
+      ← Set.inter_assoc, hst, Set.empty_inter]
   rw [uniformOn, uniformOn, cond_apply hs.measurableSet, cond_apply hs.measurableSet,
     cond_apply (hs.inter_of_left _).measurableSet, mul_comm _ (Measure.count (s ∩ t)),
     ← mul_assoc, mul_comm _ (Measure.count (s ∩ t)), ← mul_assoc, ENNReal.mul_inv_cancel, one_mul,

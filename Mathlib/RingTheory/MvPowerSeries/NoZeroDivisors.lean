@@ -7,23 +7,20 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.Order
 
-import Mathlib.Data.Finsupp.WellFounded
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
 /-! # ZeroDivisors in a MvPowerSeries ring
 
-- `mem_nonZeroDivisors_of_constantCoeff` proves that
+* `mem_nonZeroDivisors_of_constantCoeff` proves that
   a multivariate power series whose constant coefficient is not a zero divisor
   is itself not a zero divisor
 
-
-- `MvPowerSeries.order_mul` : multiplicativity of `MvPowerSeries.order`
+* `MvPowerSeries.order_mul` : multiplicativity of `MvPowerSeries.order`
   if the semiring `R` has no zero divisors
 
 ## Instance
 
 If `R` has `NoZeroDivisors`, then so does `MvPowerSeries σ R`.
-
 
 ## TODO
 
@@ -33,7 +30,11 @@ If `R` has `NoZeroDivisors`, then so does `MvPowerSeries σ R`.
 
 The analogue of `Polynomial.notMem_nonZeroDivisors_iff`
 (McCoy theorem) holds for power series over a Noetherian ring,
-but not in general. See [Fields1971]
+but not in general. See {cite "Fields1971"}[Fields 1971]
+
+## References
+
+* {cite "Fields1971"}[D. E. Fields, _Zero divisors and nilpotent elements in power series rings_]
 -/
 
 public section
@@ -65,9 +66,9 @@ theorem mem_nonZeroDivisorsRight_of_constantCoeff {φ : MvPowerSeries σ R}
   convert (coeff_mul e x φ).symm
   rw [Finset.sum_eq_single (e, 0), coeff_zero_eq_constantCoeff]
   · rintro ⟨u, _⟩ huv _
-    suffices u < e by simp only [he u this, zero_mul, map_zero]
+    suffices u < e by simp [he u this]
     apply lt_of_le_of_ne
-    · simp only [← mem_antidiagonal.mp huv, le_add_iff_nonneg_right, zero_le]
+    · simp [← mem_antidiagonal.mp huv]
     · rintro rfl
       simp_all
   · simp
@@ -169,8 +170,9 @@ theorem weightedOrder_mul (w : σ → ℕ) (f g : MvPowerSeries σ R) :
       have : f.weightedHomogeneousComponent w p * g.weightedHomogeneousComponent w q ≠ 0 := by
         simp only [ne_eq, mul_eq_zero]
         intro H
-        rcases H with H | H <;>
-        · refine weightedHomogeneousComponent_of_weightedOrder ?_ H
+        rcases H with H | H
+        all_goals
+          refine weightedHomogeneousComponent_of_weightedOrder ?_ H
           simp only [ENat.natCast_toNat_eq_self, ne_eq, weightedOrder_eq_top_iff, p, q]
           rw [← ne_eq, ne_zero_iff_weightedOrder_finite w]
           exact ENat.natCast_toNat (ne_top_of_lt (by simpa))

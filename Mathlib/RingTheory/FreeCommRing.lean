@@ -30,7 +30,6 @@ In this file we have:
 * `of : α → FreeCommRing α`
 * `lift (f : α → R) : FreeCommRing α →+* R`
 * `map (f : α → β) : FreeCommRing α →+* FreeCommRing β`
-
 * `freeCommRingEquivMvPolynomialInt : FreeCommRing α ≃+* MvPolynomial α ℤ` :
     `FreeCommRing α` is isomorphic to a polynomial ring.
 
@@ -70,7 +69,7 @@ For example if `x` and `y` are terms of type `α` then `3 * x * x * y - 2 * x * 
 "typical" element of `FreeCommRing α`. In particular if `α` is empty
 then `FreeCommRing α` is isomorphic to `ℤ`, and if `α` has one term `t`
 then `FreeCommRing α` is isomorphic to the polynomial ring `ℤ[t]`.
-One can think of `FreeRing α` as the free polynomial ring
+One can think of `FreeCommRing α` as the free polynomial ring
 with coefficients in the integers and variables indexed by `α`.
 -/
 def FreeCommRing (α : Type u) : Type u :=
@@ -248,7 +247,7 @@ theorem isSupported_of {p} {s : Set α} : IsSupported (of p) s ↔ p ∈ s :=
       norm_cast
     · use -1
       rw [map_neg, map_one, Int.cast_neg, Int.cast_one]
-    · rintro _ ⟨z, hzs, rfl⟩ _ _
+    · rintro - ⟨z, hzs, rfl⟩ - -
       use 0
       rw [map_mul, lift_of, ite_eq_left hzs, zero_mul]
       norm_cast
@@ -268,19 +267,22 @@ theorem isSupported_of {p} {s : Set α} : IsSupported (of p) s ↔ p ∈ s :=
   rwa [Polynomial.coeff_C, ite_eq_right (one_ne_zero : 1 ≠ 0), Polynomial.coeff_X,
     ite_eq_left rfl] at this
 
-theorem map_subtype_val_restriction {x} (s : Set α) [DecidablePred (· ∈ s)]
+theorem map_subtypeVal_restriction {x} (s : Set α) [DecidablePred (· ∈ s)]
     (hxs : IsSupported x s) : map (↑) (restriction s x) = x := by
   refine Subring.InClosure.recOn hxs ?_ ?_ ?_ ?_
   · rw [← RingHom.comp_apply, map_one]
   · rw [← RingHom.comp_apply, map_neg, map_one]
-  · rintro _ ⟨p, hps, rfl⟩ n ih
+  · rintro - ⟨p, hps, rfl⟩ n ih
     rw [map_mul, restriction_of, dite_eq_left hps, map_mul, map_of, ih]
   · intro x y ihx ihy
     rw [map_add, map_add, ihx, ihy]
 
+@[deprecated (since := "2026-11-10")]
+alias map_subtype_val_restriction := map_subtypeVal_restriction
+
 theorem exists_finite_support (x : FreeCommRing α) : ∃ s : Set α, Set.Finite s ∧ IsSupported x s :=
   FreeCommRing.induction_on x ⟨∅, Set.finite_empty, isSupported_neg isSupported_one⟩
-    (fun p => ⟨{p}, Set.finite_singleton p, isSupported_of.2 <| Set.mem_singleton _⟩)
+    (fun p => ⟨{p}, Set.finite_singleton p, isSupported_of.2 <| Set.mem_singleton_self _⟩)
     (fun _ _ ⟨s, hfs, hxs⟩ ⟨t, hft, hxt⟩ =>
       ⟨s ∪ t, hfs.union hft,
         isSupported_add (isSupported_upwards hxs Set.subset_union_left)

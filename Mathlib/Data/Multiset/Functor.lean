@@ -15,7 +15,6 @@ public import Mathlib.Data.Multiset.Bind
 
 @[expose] public section
 
-
 universe u
 
 namespace Multiset

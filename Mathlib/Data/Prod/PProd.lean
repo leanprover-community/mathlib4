@@ -14,7 +14,6 @@ import Mathlib.Init
 
 @[expose] public section
 
-
 open Function
 
 variable {α β γ δ : Sort*}

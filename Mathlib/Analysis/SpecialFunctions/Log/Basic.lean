@@ -52,7 +52,6 @@ theorem log_of_pos (hx : 0 < x) : log x = expOrderIso.symm ⟨x, hx⟩ := by
   congr
   exact abs_of_pos hx
 
-set_option backward.isDefEq.respectTransparency false in
 theorem exp_log_eq_abs (hx : x ≠ 0) : exp (log x) = |x| := by
   rw [log_of_ne_zero hx, ← coe_expOrderIso_apply, OrderIso.apply_symm_apply, Subtype.coe_mk]
 
@@ -85,7 +84,7 @@ theorem exp_one_mul_le_exp {x : ℝ} : exp 1 * x ≤ exp x := by
 
 theorem two_mul_le_exp {x : ℝ} : 2 * x ≤ exp x := by
   by_cases hx0 : x < 0
-  · exact le_trans (mul_nonpos_of_nonneg_of_nonpos (by simp only [Nat.ofNat_nonneg]) hx0.le)
+  · exact le_trans (mul_nonpos_of_nonneg_of_nonpos (by simp) hx0.le)
       (exp_nonneg x)
   · apply le_trans (mul_le_mul_of_nonneg_right _ (le_of_not_gt hx0)) exp_one_mul_le_exp
     have := Real.add_one_le_exp 1
@@ -279,7 +278,7 @@ theorem log_eq_zero {x : ℝ} : log x = 0 ↔ x = 0 ∨ x = 1 ∨ x = -1 := by
       exact eq_one_of_pos_of_log_eq_zero (neg_pos.mpr x_lt_zero) h
     · exact Or.inl rfl
     · exact Or.inr (Or.inl (eq_one_of_pos_of_log_eq_zero x_gt_zero h))
-  · rintro (rfl | rfl | rfl) <;> simp only [log_one, log_zero, log_neg_eq_log]
+  · rintro (rfl | rfl | rfl) <;> simp
 
 theorem log_ne_zero {x : ℝ} : log x ≠ 0 ↔ x ≠ 0 ∧ x ≠ 1 ∧ x ≠ -1 := by
   simpa only [not_or] using log_eq_zero.not
@@ -308,6 +307,10 @@ theorem log_le_sub_one_of_pos {x : ℝ} (hx : 0 < x) : log x ≤ x - 1 := by
   rw [le_sub_iff_add_le]
   convert add_one_le_exp (log x)
   rw [exp_log hx]
+
+/-- See `Real.log_le_sub_one_of_pos` for the same statement written for `log x`. -/
+lemma log_one_add_le_self {x : ℝ} (hx : -1 < x) : log (1 + x) ≤ x := by
+  linarith [log_le_sub_one_of_pos (by linarith : 0 < 1 + x)]
 
 lemma one_sub_inv_le_log_of_pos (hx : 0 < x) : 1 - x⁻¹ ≤ log x := by
   simpa [add_comm] using log_le_sub_one_of_pos (inv_pos.2 hx)
@@ -363,8 +366,8 @@ lemma tendsto_log_nhdsLT_zero : Tendsto log (𝓝[<] 0) atBot :=
 theorem continuousOn_log : ContinuousOn log {0}ᶜ := by
   simp +unfoldPartialApp only [continuousOn_iff_continuous_domRestrict,
     domRestrict]
-  conv in log _ => rw [log_of_ne_zero (show (x : ℝ) ≠ 0 from x.2)]
-  exact expOrderIso.symm.continuous.comp (continuous_subtype_val.norm.subtype_mk _)
+  conv in log _ => rw [log_of_ne_zero (show (x : ℝ) ≠ 0 from x.property)]
+  exact expOrderIso.symm.continuous.comp (continuous_subtypeVal.norm.subtype_mk _)
 
 /-- The real logarithm is continuous as a function from nonzero reals. -/
 @[fun_prop]

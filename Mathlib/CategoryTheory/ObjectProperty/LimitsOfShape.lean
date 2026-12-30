@@ -27,7 +27,6 @@ is essentially small.
 
 By requiring `P.limitsOfShape J ≤ P`, we introduce a typeclass
 `P.IsClosedUnderLimitsOfShape J`.
-
 -/
 
 @[expose] public section
@@ -42,7 +41,7 @@ variable {C D : Type*} [Category* C] [Category* D] (P : ObjectProperty C)
   (J : Type u') [Category.{v'} J]
   {J' : Type u''} [Category.{v''} J']
 
-/-- The property of objects that are *equal* to `limit F` for some
+/-- The property of objects that are _equal_ to `limit F` for some
 functor `F : J ⥤ C` where all `F.obj j` satisfy `P`. -/
 inductive strictLimitsOfShape : ObjectProperty C
   | limit (F : J ⥤ C) [HasLimit F] (hF : ∀ j, P (F.obj j)) :
@@ -51,14 +50,14 @@ inductive strictLimitsOfShape : ObjectProperty C
 variable {P} in
 lemma strictLimitsOfShape_monotone {Q : ObjectProperty C} (h : P ≤ Q) :
     P.strictLimitsOfShape J ≤ Q.strictLimitsOfShape J := by
-  rintro _ ⟨F, hF⟩
+  rintro - ⟨F, hF⟩
   exact ⟨F, fun j ↦ h _ (hF j)⟩
 
 @[simp]
 lemma strictLimitsOfShape_bot [Nonempty J] :
     strictLimitsOfShape (⊥ : ObjectProperty C) J = ⊥ := by
   rw [eq_bot_iff]
-  rintro _ ⟨_, h⟩
+  rintro - ⟨_, h⟩
   exact h (Classical.arbitrary J)
 
 /-- A structure expressing that `X : C` is the limit of a functor
@@ -168,8 +167,8 @@ instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [Locall
     ObjectProperty.Small.{w} (P.strictLimitsOfShape J) := by
   refine small_of_surjective
     (f := fun (F : { F : J ⥤ P.FullSubcategory // HasLimit (F ⋙ P.ι) }) ↦
-      (⟨_, letI := F.2; ⟨F.1 ⋙ P.ι, fun j ↦ (F.1.obj j).2⟩⟩)) ?_
-  rintro ⟨_, ⟨F, hF⟩⟩
+      (⟨_, letI := F.property; ⟨F.val ⋙ P.ι, fun j ↦ (F.val.obj j).property⟩⟩)) ?_
+  rintro ⟨-, ⟨F, hF⟩⟩
   exact ⟨⟨P.lift F hF, by assumption⟩, rfl⟩
 
 instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [LocallySmall.{w} J] :
@@ -245,7 +244,7 @@ variable {J} in
 lemma isClosedUnderLimitsOfShape_iff_of_equivalence (e : J ≌ J') :
     P.IsClosedUnderLimitsOfShape J ↔
       P.IsClosedUnderLimitsOfShape J' := by
-  simp only [isClosedUnderLimitsOfShape_iff, P.limitsOfShape_congr e]
+  simp [isClosedUnderLimitsOfShape_iff, P.limitsOfShape_congr e]
 
 variable {P J} in
 lemma IsClosedUnderLimitsOfShape.of_equivalence (e : J ≌ J')

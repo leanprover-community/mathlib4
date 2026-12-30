@@ -32,7 +32,6 @@ open scoped Finset
 
 @[expose] public section
 
-
 open Function Multiset
 
 variable {ι : Type*}
@@ -61,9 +60,6 @@ theorem coe_sigma (s : Finset ι) (t : ∀ i, Finset (α i)) :
 @[simp]
 theorem sigma_nonempty : (s.sigma t).Nonempty ↔ ∃ i ∈ s, (t i).Nonempty := by simp [Finset.Nonempty]
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
-alias ⟨_, Aesop.sigma_nonempty_of_exists_nonempty⟩ := sigma_nonempty
-
 @[simp]
 theorem sigma_eq_empty : s.sigma t = ∅ ↔ ∀ i ∈ s, t i = ∅ := by
   contrapose!; exact sigma_nonempty
@@ -79,7 +75,7 @@ theorem pairwiseDisjoint_map_sigmaMk :
   intro i _ j _ hij
   rw [Function.onFun, disjoint_left]
   simp_rw [mem_map, Function.Embedding.sigmaMk_apply]
-  rintro _ ⟨y, _, rfl⟩ ⟨z, _, hz'⟩
+  rintro - ⟨y, -, rfl⟩ ⟨z, -, hz'⟩
   exact hij congr($(hz'.symm).fst)
 
 @[simp]
@@ -114,7 +110,7 @@ theorem sup_sigma [SemilatticeSup β] [OrderBot β] :
 
 theorem inf_sigma [SemilatticeInf β] [OrderTop β] :
     (s.sigma t).inf f = s.inf fun i => (t i).inf fun b => f ⟨i, b⟩ :=
-  @sup_sigma _ _ βᵒᵈ _ _ _ _ _
+  @sup_sigma _ _ βᵒᵈ ..
 
 theorem _root_.biSup_finsetSigma [CompleteLattice β] (s : Finset ι) (t : ∀ i, Finset (α i))
     (f : Sigma α → β) : ⨆ ij ∈ s.sigma t, f ij = ⨆ (i ∈ s) (j ∈ t i), f ⟨i, j⟩ := by
@@ -175,14 +171,14 @@ theorem mem_sigmaLift (f : ∀ ⦃i⦄, α i → β i → Finset (γ i)) (a : Si
       exact ⟨_, hx, by simp⟩
   · rw [sigmaLift, dite_eq_right h]
     refine iff_of_false (notMem_empty _) ?_
-    rintro ⟨⟨⟩, ⟨⟩, _⟩
+    rintro ⟨⟨⟩, ⟨⟩, -⟩
     exact h rfl
 
 theorem mk_mem_sigmaLift (f : ∀ ⦃i⦄, α i → β i → Finset (γ i)) (i : ι) (a : α i) (b : β i)
     (x : γ i) : (⟨i, x⟩ : Sigma γ) ∈ sigmaLift f ⟨i, a⟩ ⟨i, b⟩ ↔ x ∈ f a b := by
   rw [sigmaLift, dite_eq_left rfl, mem_map]
   refine ⟨?_, fun hx => ⟨_, hx, rfl⟩⟩
-  rintro ⟨x, hx, _, rfl⟩
+  rintro ⟨x, hx, -, rfl⟩
   exact hx
 
 theorem notMem_sigmaLift_of_ne_left (f : ∀ ⦃i⦄, α i → β i → Finset (γ i)) (a : Sigma α)
@@ -199,7 +195,7 @@ variable {f g : ∀ ⦃i⦄, α i → β i → Finset (γ i)} {a : Σ i, α i} {
 
 theorem sigmaLift_nonempty :
     (sigmaLift f a b).Nonempty ↔ ∃ h : a.1 = b.1, (f (h ▸ a.2) b.2).Nonempty := by
-  simp_rw [nonempty_iff_ne_empty, sigmaLift]
+  simp_rw [sigmaLift]
   split_ifs with h <;> simp [h]
 
 theorem sigmaLift_eq_empty : sigmaLift f a b = ∅ ↔ ∀ h : a.1 = b.1, f (h ▸ a.2) b.2 = ∅ := by

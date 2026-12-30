@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Init
 
-import Lean.Meta.AppBuilder
 import Lean.Meta.Coe
 
 /-!
@@ -35,9 +34,10 @@ and instantiate `A` with these, while also reducing `A` if needed.
 It uses `forallMetaTelescopeReducing`.
 
 This function returns a triple `(mvs, bis, out)` where
-- `mvs` is an array containing the new metavariables.
-- `bis` is an array containing the binder infos for the `mvs`.
-- `out` is `e` but instantiated with the `mvs`.
+
+* `mvs` is an array containing the new metavariables.
+* `bis` is an array containing the binder infos for the `mvs`.
+* `out` is `e` but instantiated with the `mvs`.
 -/
 def Lean.Meta.forallMetaTelescopeReducingUntilDefEq
     (e t : Expr) (kind : MetavarKind := MetavarKind.natural) :
@@ -124,3 +124,10 @@ def Lean.Meta.ensureIsSort (e : Expr) : MetaM Expr := do
   if ty.isSort then return e else (← coerceToSort? e).getDM <|
     throwError "Expected{indentD e}\nof type{indentD ty}\nto be a Sort, or to be coercible to \
       a Sort"
+
+-- TODO: should this be in Mathlib.Lean.Expr.Basic instead?
+/-- If an expression `e` is a function application, `e.getApp` returns the head symbol of the
+function application. (Otherwise, it returns `e`.) -/
+meta def _root_.Lean.Expr.getApp : Expr → Expr
+| .app f _ => f
+| e => e

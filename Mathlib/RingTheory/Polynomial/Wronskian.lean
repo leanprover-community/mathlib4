@@ -18,15 +18,15 @@ We also prove basic properties of it.
 
 ## Main declarations
 
-- `Polynomial.wronskian_eq_of_sum_zero`: We have `W(a, b) = W(b, c)` when `a + b + c = 0`.
-- `Polynomial.degree_wronskian_lt_add`: Degree of Wronskian `W(a, b)` is strictly smaller than
+* `Polynomial.wronskian_eq_of_sum_zero`: We have `W(a, b) = W(b, c)` when `a + b + c = 0`.
+* `Polynomial.degree_wronskian_lt_add`: Degree of Wronskian `W(a, b)` is strictly smaller than
   the sum of degrees of `a` and `b`
-- `Polynomial.natDegree_wronskian_lt_add`: `natDegree` version of the above theorem.
+* `Polynomial.natDegree_wronskian_lt_add`: `natDegree` version of the above theorem.
   We need to assume that the Wronskian is nonzero. (Otherwise, `a = b = 1` gives a counterexample.)
 
 ## TODO
 
-- Define Wronskian for n-tuple of polynomials, not necessarily two.
+* Define Wronskian for n-tuple of polynomials, not necessarily two.
 -/
 
 @[expose] public section
@@ -83,7 +83,7 @@ theorem wronskian_eq_of_sum_zero {a b c : R[X]} (hAdd : a + b + c = 0) :
 
 /-- Degree of `W(a,b)` is strictly less than the sum of degrees of `a` and `b` (both nonzero). -/
 theorem degree_wronskian_lt_add {a b : R[X]} (ha : a ≠ 0) (hb : b ≠ 0) :
-    (wronskian a b).degree < a.degree + b.degree := by
+    (wronskian a b).degree < a.degree + b.degree :=
   calc
     (wronskian a b).degree ≤ max (a * derivative b).degree (derivative a * b).degree :=
       Polynomial.degree_sub_le _ _
@@ -137,6 +137,6 @@ theorem _root_.IsCoprime.wronskian_eq_zero_iff
   mpr hdab := by
     obtain ⟨hda, hdb⟩ := hdab
     rw [wronskian]
-    rw [hda, hdb]; simp only [mul_zero, zero_mul, sub_self]
+    rw [hda, hdb]; simp
 
 end Polynomial

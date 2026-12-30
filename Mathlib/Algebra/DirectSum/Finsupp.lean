@@ -16,7 +16,6 @@ public import Mathlib.Algebra.DirectSum.Module
 
 @[expose] public section
 
-
 universe u v w
 
 noncomputable section

@@ -14,13 +14,13 @@ import Mathlib.RepresentationTheory.Submodule
 
 This file contains basic definitions and results about irreducible root systems.
 
-## Main definitions / results:
+## Main definitions and statements
+
 * `RootPairing.isSimpleModule_weylGroupRootRep_iff`: a criterion for the representation of the Weyl
   group on root space to be irreducible.
 * `RootPairing.IsIrreducible`: a typeclass encoding the fact that a root pairing is irreducible.
 * `RootPairing.IsIrreducible.mk'`: an alternative constructor for irreducibility when the
   coefficients are a field.
-
 -/
 
 @[expose] public section
@@ -115,7 +115,7 @@ lemma invtRootSubmodule.eq_span_root {K : Type*} [Field K] [NeZero (2 : K)]
     intro k
     by_cases hk : P.root k ∈ Q
     · refine LinearMap.mem_ker.mp (span_le.mpr ?_ ht)
-      rintro _ ⟨j, hj, rfl⟩
+      rintro - ⟨j, hj, rfl⟩
       rw [SetLike.mem_coe, LinearMap.mem_ker, P.root_coroot'_eq_pairing, P.pairing_eq_zero_iff',
         ← P.root_coroot'_eq_pairing]
       exact LinearMap.mem_ker.mp (invtRootSubmodule.le_ker_coroot' q hj hk)
@@ -281,13 +281,14 @@ lemma span_root_image_eq_top_of_forall_orthogonal (s : Set ι)
     by_cases hj : P.root j ∈ span R (P.root '' s)
     · exact Submodule.mem_invtSubmodule_reflection_of_mem _ _ hj
     · refine (Module.End.mem_invtSubmodule _).mpr fun x hx ↦ ?_
-      rwa [Submodule.mem_comap, LinearEquiv.coe_coe,
+      rwa [Submodule.mem_comap, LinearEquiv.coe_toLinearMap,
         (isFixedPt_reflection_of_isOrthogonal (h _ hj) hx).eq]
   apply IsIrreducible.eq_top_of_invtSubmodule_reflection _ hq
   simpa using ⟨hne.choose, hne.choose_spec, P.ne_zero _⟩
 
 /-
 Note that this actually holds for `RootPairing` provided we:
+
 * assume `RootPairing.IsBalanced`,
 * replace the assumption `q ≠ ⊥` with `¬ Disjoint P.rootSpan q`,
 * replace the conclusion `q = ⊤` with `P.rootSpan ≤ q`.

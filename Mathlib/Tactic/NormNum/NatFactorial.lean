@@ -14,7 +14,6 @@ Extensions for `norm_num` that compute `Nat.factorial`, `Nat.ascFactorial` and `
 
 This is done by reducing each of these to `ascFactorial`, which is computed using a divide and
 conquer strategy that improves performance and avoids exceeding the recursion depth.
-
 -/
 
 public meta section
@@ -60,7 +59,7 @@ partial def proveAscFactorial (n l : ℕ) (en el : Q(ℕ)) :
 lemma isNat_factorial {n x : ℕ} (h₁ : IsNat n x) (a : ℕ) (h₂ : (1).ascFactorial x = a) :
     IsNat (n !) a := by
   constructor
-  simp only [h₁.out, cast_id, ← h₂, one_ascFactorial]
+  simp [h₁.out, ← h₂]
 
 /-- Evaluates the `Nat.factorial` function. -/
 @[nolint unusedHavesSuffices, norm_num Nat.factorial _]

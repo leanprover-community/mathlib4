@@ -20,10 +20,10 @@ on a type-synonym `PresheafOfModules.ModuleColimit` for `cM.pt`. This extends to
 a functor `PresheafOfModules.colimitFunctor : PresheafOfModules R ⥤ ModuleCat cR.pt`.
 
 ## TODO (@joelriou)
+
 * Define fiber functors on categories of (pre)sheaves of modules
 * Refactor `Mathlib/Algebra/Category/ModuleCat/Stalk.lean` so that it uses
-this slightly more general construction.
-
+  this slightly more general construction.
 -/
 
 @[expose] public section
@@ -41,13 +41,12 @@ variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C]
   [IsCofiltered C] [InitiallySmall.{w} C]
   {R : Cᵒᵖ ⥤ RingCat.{w}} {cR : Cocone R} (hcR : IsColimit cR)
 
-set_option backward.defeqAttrib.useBackward true in
 variable (cR) in
 /-- Given a cocone `cR` for a functor `R : Cᵒᵖ ⥤ RingCat`, this is the
 functor `ModuleCat cR.pt ⥤ PresheafOfModules R` which sends a module `M`
 over `cR.pt` to a presheaf of modules whose underlying presheaf of
 abelian groups is the constant functor `Cᵒᵖ ⥤ AddCommGrpCat` with value `M`. -/
-noncomputable def constFunctor : ModuleCat cR.pt ⥤ PresheafOfModules.{w} R where
+noncomputable def constFunctor : ModuleCat.{w} cR.pt ⥤ PresheafOfModules.{w} R where
   obj M :=
     { obj X := (ModuleCat.restrictScalars (cR.ι.app X).hom).obj M
       map {X Y} f :=
@@ -275,8 +274,8 @@ lemma homEquiv_naturality_right {N N' : ModuleCat.{w} cR.pt}
 @[simp]
 lemma homEquiv_symm_apply {N : ModuleCat.{w} cR.pt} (β : M ⟶ (constFunctor cR).obj N)
     {X : Cᵒᵖ} (x : M.obj X) :
-    dsimp% (homEquiv hcR hcM).symm β (cM.ι.app X x) = β.app X x := by
-  exact homEquiv'_symm_apply ..
+    dsimp% (homEquiv hcR hcM).symm β (cM.ι.app X x) = β.app X x :=
+  homEquiv'_symm_apply ..
 
 section
 
@@ -284,7 +283,6 @@ variable {M' : PresheafOfModules.{w} R} {cM' : Cocone M'.presheaf}
   (hcM' : IsColimit cM')
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The linear map between the colimit modules induced by a morphism of modules. -/
 noncomputable def map (f : M ⟶ M') :
     ModuleColimit hcR hcM →ₗ[cR.pt] ModuleColimit hcR hcM' where
@@ -363,13 +361,12 @@ noncomputable def colimitAdjunction :
     colimitFunctor.{w} hcR ⊣ constFunctor.{w} cR :=
   Adjunction.mkOfHomEquiv
     { homEquiv _ _ := (ModuleColimit.homEquiv _ _).toEquiv
-      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm _ _ _ _ _
+      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm ..
       homEquiv_naturality_right _ _ := ModuleColimit.homEquiv_naturality_right _ _ _ _ }
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 lemma colimitAdjunction_homEquiv
-    (F : PresheafOfModules R) (G : ModuleCat cR.pt) :
+    (F : PresheafOfModules R) (G : ModuleCat.{w} cR.pt) :
     dsimp% (colimitAdjunction.{w} hcR).homEquiv F G =
       (ModuleColimit.homEquiv hcR
         (colimit.isColimit F.presheaf)).toEquiv := by
@@ -377,7 +374,7 @@ lemma colimitAdjunction_homEquiv
 
 open ModuleColimit in
 lemma colimitAdjunction_homEquiv_symm_apply
-    {F : PresheafOfModules R} {G : ModuleCat cR.pt}
+    {F : PresheafOfModules R} {G : ModuleCat.{w} cR.pt}
     (β : F ⟶ (constFunctor cR).obj G) {X : Cᵒᵖ} (m : F.obj X) :
     ((colimitAdjunction.{w} hcR).homEquiv F G).symm β
       (ModuleColimit.ιM (hcR := hcR) (hcM := colimit.isColimit F.presheaf) m) =

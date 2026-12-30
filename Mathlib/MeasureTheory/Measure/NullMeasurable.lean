@@ -15,7 +15,7 @@ public import Mathlib.MeasureTheory.Measure.AEDisjoint
 
 ### Null measurable sets and functions
 
-A set `s : Set α` is called *null measurable* (`MeasureTheory.NullMeasurableSet`) if it satisfies
+A set `s : Set α` is called _null measurable_ (`MeasureTheory.NullMeasurableSet`) if it satisfies
 any of the following equivalent conditions:
 
 * there exists a measurable set `t` such that `s =ᵐ[μ] t` (this is used as a definition);
@@ -201,7 +201,7 @@ theorem exists_measurable_superset_ae_eq (h : NullMeasurableSet s μ) :
   rcases h with ⟨t, htm, hst⟩
   refine ⟨t ∪ toMeasurable μ (s \ t), ?_, htm.union (measurableSet_toMeasurable _ _), ?_⟩
   · exact sdiff_subset_iff.1 (subset_toMeasurable _ _)
-  · have : toMeasurable μ (s \ t) =ᵐ[μ] ∅ := by simp [ae_le_set.1 hst.le]
+  · have : toMeasurable μ (s \ t) =ᵐ[μ] ∅ := by simp [ae_subset.1 hst.subset]
     simpa only [union_empty] using hst.symm.union this
 
 theorem toMeasurable_ae_eq (h : NullMeasurableSet s μ) : toMeasurable μ s =ᵐ[μ] s := by
@@ -215,6 +215,16 @@ theorem exists_measurable_subset_ae_eq (h : NullMeasurableSet s μ) :
     ∃ t ⊆ s, MeasurableSet t ∧ t =ᵐ[μ] s :=
   ⟨(toMeasurable μ sᶜ)ᶜ, compl_subset_comm.2 <| subset_toMeasurable _ _,
     (measurableSet_toMeasurable _ _).compl, compl_toMeasurable_compl_ae_eq h⟩
+
+/-- A null measurable set all of whose points have positive mass is measurable. -/
+theorem measurableSet_of_measure_singleton_ne_zero (h : NullMeasurableSet s μ)
+    (hs : ∀ a ∈ s, μ {a} ≠ 0) : MeasurableSet s := by
+  obtain ⟨t, hts, ht, hae⟩ := h.exists_measurable_subset_ae_eq
+  convert ht
+  refine (subset_antisymm hts fun a ha ↦ ?_).symm
+  by_contra hat
+  exact hs a ha <| measure_mono_null (singleton_subset_iff.2 (mem_sdiff_of_mem ha hat))
+    (ae_eq_set.1 hae).2
 
 end NullMeasurableSet
 
@@ -386,11 +396,13 @@ section NullMeasurable
 
 variable [m : MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {f : α → β} {μ : Measure α}
 
-/-- A function `f : α → β` is null measurable if the preimage of a measurable set is a null
+/--
+A function `f : α → β` is null measurable if the preimage of a measurable set is a null
 measurable set.
 
 A similar notion is `AEMeasurable`. That notion is equivalent to `NullMeasurable` if
-the σ-algebra on the codomain is countably generated, but stronger in general. -/
+the σ-algebra on the codomain is countably generated, but stronger in general.
+-/
 def NullMeasurable (f : α → β) (μ : Measure α := by volume_tac) : Prop :=
   ∀ ⦃s : Set β⦄, MeasurableSet s → NullMeasurableSet (f ⁻¹' s) μ
 
@@ -403,6 +415,12 @@ protected theorem _root_.Measurable.nullMeasurable (h : Measurable f) : NullMeas
 protected theorem NullMeasurable.measurable' (h : NullMeasurable f μ) :
     @Measurable (NullMeasurableSpace α μ) β _ _ f :=
   h
+
+omit [MeasurableSpace β] in
+theorem nullMeasurable_generateFrom {s : Set (Set β)}
+    (h : ∀ t ∈ s, NullMeasurableSet (f ⁻¹' t) μ) :
+    @NullMeasurable _ _ _ (MeasurableSpace.generateFrom s) f μ :=
+  measurable_generateFrom h
 
 theorem Measurable.comp_nullMeasurable {g : β → γ} (hg : Measurable g) (hf : NullMeasurable f μ) :
     NullMeasurable (g ∘ f) μ := by
@@ -442,10 +460,10 @@ class Measure.IsComplete {_ : MeasurableSpace α} (μ : Measure α) : Prop where
 variable {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
 
 theorem Measure.isComplete_iff : μ.IsComplete ↔ ∀ s, μ s = 0 → MeasurableSet s :=
-  ⟨fun h => h.1, fun h => ⟨h⟩⟩
+  ⟨fun h => h.out', fun h => ⟨h⟩⟩
 
 theorem Measure.IsComplete.out (h : μ.IsComplete) : ∀ s, μ s = 0 → MeasurableSet s :=
-  h.1
+  h.out'
 
 theorem measurableSet_of_null [μ.IsComplete] (hs : μ s = 0) : MeasurableSet s :=
   MeasureTheory.Measure.IsComplete.out' s hs
@@ -454,8 +472,7 @@ theorem NullMeasurableSet.measurable_of_complete (hs : NullMeasurableSet s μ) [
     MeasurableSet s :=
   sdiff_sdiff_cancel_left (subset_toMeasurable μ s) ▸
     (measurableSet_toMeasurable _ _).diff
-      (measurableSet_of_null (ae_le_set.1 <|
-        EventuallyEq.le (NullMeasurableSet.toMeasurable_ae_eq hs)))
+      (measurableSet_of_null (ae_subset.1 (NullMeasurableSet.toMeasurable_ae_eq hs).subset))
 
 theorem NullMeasurable.measurable_of_complete [μ.IsComplete] {_m1 : MeasurableSpace β} {f : α → β}
     (hf : NullMeasurable f μ) : Measurable f := fun _s hs => (hf hs).measurable_of_complete

@@ -9,11 +9,10 @@ public import Mathlib.Condensed.Functors
 public import Mathlib.Condensed.Limits
 
 /-!
-
 # Solid modules
 
 This file contains the definition of a solid `R`-module: `CondensedMod.isSolid R`. Solid modules
-groups were introduced in [scholze2019condensed], Definition 5.1.
+groups were introduced in {cite "scholze2019condensed"}[Scholze 2019], Definition 5.1.
 
 ## Main definition
 
@@ -22,6 +21,10 @@ groups were introduced in [scholze2019condensed], Definition 5.1.
 
 TODO (hard): prove that `((profiniteSolid ℤ).obj S).IsSolid` for `S : Profinite`.
 TODO (slightly easier): prove that `((profiniteSolid 𝔽ₚ).obj S).IsSolid` for `S : Profinite`.
+
+## References
+
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_]
 -/
 
 @[expose] public section
