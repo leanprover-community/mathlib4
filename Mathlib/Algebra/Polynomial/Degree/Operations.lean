@@ -5,6 +5,7 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 -/
 module
 
+public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Algebra.Polynomial.Degree.Defs
 
@@ -329,17 +330,34 @@ lemma leadingCoeff_add_eq_of_natDegree_eq {f g : R[X]} (h : f.natDegree = g.natD
   · simp
   exact leadingCoeff_add_of_degree_eq (degree_eq_degree_of_natDegree_eq_natDegree h hf hg) hlc
 
-lemma leadingCoeff_add_nonneg [PartialOrder R] [AddLeftMono R]
-    {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
-    0 ≤ (f + g).leadingCoeff := by
+lemma leadingCoeff_add_mem_submonoid {M : AddSubmonoid R} [Subsingleton (AddUnits M)] {f g : R[X]}
+    (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) : (f + g).leadingCoeff ∈ M := by
   rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
   rotate_right
   · exact leadingCoeff_add_eq_left_of_natDegree_lt h ▸ hf
   · exact leadingCoeff_add_eq_right_of_natDegree_lt h ▸ hg
-  have := natDegree_add_of_leadingCoeff_nonneg hf hg
-  rw [← h, max_self] at this
-  rw [leadingCoeff, coeff_add, this, ← leadingCoeff, h, ← leadingCoeff]
-  exact add_nonneg hf hg
+  rcases eq_or_ne f 0 with rfl | hf'
+  · simp [hg]
+  rcases eq_or_ne g 0 with rfl | hg'
+  · simp [hf]
+  rw [leadingCoeff_add_eq_of_natDegree_eq h]
+  · exact add_mem hf hg
+  contrapose hf'
+  have : ⟨_, hf⟩ = (0 : M) := isAddUnit_iff_eq_zero.mp
+    (IsAddUnit.of_add_eq_zero ⟨_, hg⟩ (by simp [hf']))
+  simpa using this
+
+instance [PartialOrder R] [AddLeftMono R] : Subsingleton (AddUnits (AddSubmonoid.nonneg R)) := by
+  refine Subsingleton.addUnits_of_isAddUnit fun ⟨x, hx⟩ hx' ↦ ?_
+  obtain ⟨⟨y, hy⟩, hxy, -⟩ := isAddUnit_iff_exists.mp hx'
+  rw [AddSubmonoid.mk_add_mk, AddSubmonoid.mk_eq_zero] at *
+  exact ((add_eq_zero_iff_of_nonneg_left hx hy).mp hxy).left
+
+lemma leadingCoeff_add_nonneg [PartialOrder R] [AddLeftMono R]
+    {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
+    0 ≤ (f + g).leadingCoeff := by
+  rw [← AddSubmonoid.mem_nonneg] at *
+  exact leadingCoeff_add_mem_submonoid hf hg
 
 lemma le_leadingCoeff_add_of_nonneg [SemilatticeInf R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
