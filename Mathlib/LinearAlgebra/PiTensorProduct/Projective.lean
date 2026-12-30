@@ -24,7 +24,7 @@ modules over a ring to projective modules over a semiring.
 
 ## Main definitions
 
-* `PiTensorProduct.Projective`: The tensor product `⨂[R] i, P i` of a finite collection of
+* `PiTensorProduct.instProjective`: The tensor product `⨂[R] i, P i` of a finite collection of
   projective modules `P i` over a `CommSemiring` is projective.
 
 * `PiTensorProduct.piTensorHomEquiv`: The linear map `PiTensorProduct.piTensorHomMap` is an
