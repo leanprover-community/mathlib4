@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Convex.Set
 public import Mathlib.Order.Closure
 
+import Mathlib.Data.Finsupp.Order
+
 /-!
 # Convex hull
 
@@ -111,6 +113,44 @@ lemma IsConvexSet.sdiff_singleton_iff_notMem_convexHull (hs : IsConvexSet R s) :
     rw [← convexHull_subset_self]
     rintro y hy
     exact ⟨convexHull_min sdiff_subset hs hy, by rintro rfl; exact hx hy⟩
+
+/-- The support of a convex combination of weight distributions is contained in `s` iff the supports
+of all distributions with nonzero weight are. -/
+lemma StdSimplex.support_weights_iConvexComb_subset {I J : Type*} {w : StdSimplex R I}
+    {f : I → StdSimplex R J} {s : Set J} :
+    ↑(w.iConvexComb f).weights.support ⊆ s ↔
+      ∀ i, w.weights i ≠ 0 → ↑(f i).weights.support ⊆ s := by
+  have key j : (w.iConvexComb f).weights j = 0 ↔ ∀ i, w.weights i ≠ 0 → (f i).weights j = 0 := by
+    have : (w.iConvexComb f).weights j =
+        ∑ i ∈ w.weights.support, w.weights i * (f i).weights j := by
+      rw [iConvexComb, weights_sConvexComb, weights_map,
+        Finsupp.sum_mapDomain_index (by simp) (by simp [add_smul])]
+      simp [Finsupp.sum]
+    rw [this, Finset.sum_eq_zero_iff_of_nonneg
+      fun i _ ↦ mul_nonneg (w.weights_nonneg i) ((f i).weights_nonneg j)]
+    simp only [Finsupp.mem_support_iff]
+    refine forall₂_congr fun i hi ↦ ⟨fun h ↦ ?_, fun h ↦ by simp [h]⟩
+    by_contra hj
+    exact (mul_pos ((w.weights_nonneg i).lt_of_ne' hi)
+      (((f i).weights_nonneg j).lt_of_ne' hj)).ne' h
+  simp only [subset_def, SetLike.mem_coe, Finsupp.mem_support_iff, ne_eq, key]
+  grind
+
+/-- The convex hull of `s` is the set of convex combinations of points of `s`. -/
+lemma mem_convexHull_iff_exists_sConvexComb :
+    x ∈ convexHull R s ↔ ∃ w : StdSimplex R X, ↑w.weights.support ⊆ s ∧ w.sConvexComb = x where
+  mp hx := by
+    have : Nonempty X := ⟨x⟩
+    refine convexHull_min
+      (C := {x | ∃ w : StdSimplex R X, ↑w.weights.support ⊆ s ∧ w.sConvexComb = x})
+      (fun x hx ↦ ⟨.single x, by simpa using hx, by simp⟩) (.of_sConvexComb_mem fun w hw ↦ ?_) hx
+    choose! u hus hu using fun x (hx : w.weights x ≠ 0) ↦ hw (by simpa using hx)
+    refine ⟨w.iConvexComb u, StdSimplex.support_weights_iConvexComb_subset.2 hus, ?_⟩
+    simp_rw [← iConvexComb_id, ← iConvexComb_assoc]
+    simp +contextual [hu]
+  mpr := by
+    rintro ⟨w, hw, rfl⟩
+    exact IsConvexSet.convexHull.sConvexComb_mem (hw.trans subset_convexHull_self)
 
 lemma IsAffineMap.image_convexHull {f : X → Y} (hf : IsAffineMap R f) (s : Set X) :
     f '' convexHull R s = convexHull R (f '' s) := by

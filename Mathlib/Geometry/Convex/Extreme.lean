@@ -7,34 +7,40 @@ module
 
 public import Mathlib.Geometry.Convex.Hull
 
+import Mathlib.Data.Finsupp.Order
+
 /-!
 # Extreme sets
 
 This file defines extreme sets and extreme points of a set in a convex space.
 
-An extreme set of `A` is a subset of `A` that is as far as it can get in any outward direction: If
-point `x` is in it and point `y ∈ A`, then the line passing through `x` and `y` leaves `A` at `x`.
+An extreme subset `t` of `s` is one that is as far as it can get in any outward direction: A
+convex combination of points of `s` is in `t` only if all the points involved already lie in it.
 This is an analytic notion of "being on the side of". It is weaker than being exposed.
-
-Since a convex space only comes with convex combinations, we phrase extremeness in terms of
-`Convexity.convexCombPair` rather than of (open) segments: `B` is extreme in `A` when a binary
-convex combination of points of `A` with *positive* weights can only land in `B` if both points
-already lie in `B`.
 
 ## Main declarations
 
-* `Convexity.IsExtremeSet R A B`: States that `B` is an extreme set of `A` (in the literature, `A`
+* `Convexity.IsExtremeSet R s t`: States that `t` is an extreme set of `s` (in the literature, `s`
   is often implicit).
-* `Convexity.extremePoints R A`: Set of extreme points of `A` (corresponding to extreme singletons).
-* `Convexity.IsConvexSet.mem_extremePoints_iff_isConvexSet_sdiff`: A useful equivalent condition to
-  being an extreme point: `x` is an extreme point iff `A \ {x}` is convex. This needs the ambient
-  convex space to be cancellative, see `Convexity.IsCancelConvexSpace`.
+* `Convexity.extremePoints R s`: Set of extreme points of `s` (corresponding to extreme singletons).
+* `Convexity.extremePoints_convexHull`: A set and its convex hull have the same extreme points.
+* `Convexity.mem_extremePoints_iff_mem_sdiff_convexHull_sdiff`: `x ∈ s` is an extreme point of `s`
+  iff it is not in the convex hull of `s \ {x}`. This needs the ambient convex space to be
+  cancellative, see `Convexity.IsCancelConvexSpace`.
+* `Convexity.isExtremeSet_iff_convexCombPair`: Over a division semiring, extremeness in
+  a convex set can be checked on binary convex combinations.
 
 ## Implementation notes
 
-The exact definition of extremeness has been carefully chosen so as to make as many lemmas
-unconditional (in particular, the Krein-Milman lemma doesn't need the set to be convex!).
-In practice, `A` is often assumed to be a convex set.
+To support non-field coefficients, extremeness is defined in terms of all finitary convex
+combinations, instead of merely binary ones (equivalently, open segments) as is customary. This
+mirrors the definition of `Convexity.IsConvexSet`.
+
+When the scalars form a division semiring and `s` is convex, the two definitions agree. When `s`
+isn't convex, the finitary definition is stronger. For example, the centroid of a triangle is not an
+extreme point of the set made of itself and the three vertices, even though it lies on no segment
+between two vertices. This is what makes `Convexity.extremePoints_convexHull` true without assuming
+`s` convex.
 
 ## References
 
@@ -43,10 +49,10 @@ See chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
 ## TODO
 
 Replace `IsExtreme` and `Set.extremePoints` with `Convexity.IsExtremeSet` and
-`Convexity.extremePoints`.
+`Convexity.extremePoints`. Beware that the definitions disagree on non-convex sets.
 -/
 
-open Function Set
+open Finsupp Function Set
 
 public section
 
@@ -57,115 +63,148 @@ section Semiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X] [ConvexSpace R Y]
 
 variable (R) in
-/-- A set `B` is an extreme subset of `A` if `B ⊆ A` and a binary convex combination with positive
-weights of points of `A` lies in `B` only if both points already lie in `B`.
+/-- A set `t` is an extreme subset of `s` if `t ⊆ s` and a convex combination of points of `s` lies
+in `t` only if all the points with nonzero weight already lie in `t`.
 
-Our definition only requires that the first of the two points lies in `B`, but by symmetry of binary
-convex combinations the second point must lie in `B` too.
-See `Convexity.IsExtremeSet.right_mem_of_convexCombPair_mem`. -/
+When the scalars form a division semiring and `s` is convex, this is equivalent to the definition in
+terms of binary combinations. See `Convexity.isExtremeSet_iff_convexCombPair`. -/
 @[mk_iff]
-structure IsExtremeSet (A B : Set X) : Prop where
-  subset : B ⊆ A
-  left_mem_of_convexCombPair_mem : ∀ ⦃x⦄, x ∈ A → ∀ ⦃y⦄, y ∈ A → ∀ ⦃a b : R⦄ (ha : 0 < a)
-    (hb : 0 < b) (hab : a + b = 1), convexCombPair a b ha.le hb.le hab x y ∈ B → x ∈ B
+structure IsExtremeSet (s t : Set X) : Prop where
+  subset : t ⊆ s
+  support_subset_of_sConvexComb_mem : ∀ ⦃w : StdSimplex R X⦄, ↑w.weights.support ⊆ s →
+    w.sConvexComb ∈ t → ↑w.weights.support ⊆ t
 
 variable (R) in
-/-- A point `x` is an extreme point of a set `A` if the only way to write `x` as a binary convex
-combination with positive weights of points of `A` is the trivial one. -/
+/-- A point `x` is an extreme point of a set `s` if the only way to write `x` as a convex
+combination of points of `s` is the trivial one.
+
+When the scalars form a division semiring and `s` is convex, this is equivalent to the definition in
+terms of binary combinations. See `Convexity.IsConvexSet.mem_extremePoints_iff_convexCombPair`. -/
 @[expose]
-def extremePoints (A : Set X) : Set X :=
-  {x ∈ A | ∀ ⦃y⦄, y ∈ A → ∀ ⦃z⦄, z ∈ A → ∀ ⦃a b : R⦄ (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
-    convexCombPair a b ha.le hb.le hab y z = x → y = x}
+def extremePoints (s : Set X) : Set X :=
+  {x ∈ s | ∀ ⦃w : StdSimplex R X⦄, ↑w.weights.support ⊆ s → w.sConvexComb = x → w = .single x}
+
+variable {s t u : Set X} {x y : X}
+
+omit [ConvexSpace R X] in
+private lemma support_weights_subset_singleton {w : StdSimplex R X} :
+    (w.weights.support : Set X) ⊆ {x} ↔ w = .single x := by
+  rw [← Finset.coe_singleton, Finset.coe_subset,
+    w.support_weights_nonempty.subset_singleton_iff, StdSimplex.support_weights_eq_singleton]
 
 @[refl]
-protected lemma IsExtremeSet.refl (A : Set X) : IsExtremeSet R A A :=
-  ⟨Subset.rfl, fun _ hx _ _ _ _ _ _ _ _ ↦ hx⟩
+protected lemma IsExtremeSet.refl (s : Set X) : IsExtremeSet R s s := ⟨.rfl, fun _ hw _ ↦ hw⟩
 
-variable {A B C : Set X} {x : X}
+protected lemma IsExtremeSet.rfl : IsExtremeSet R s s := .refl s
 
-protected lemma IsExtremeSet.rfl : IsExtremeSet R A A := .refl A
+@[simp] protected lemma IsExtremeSet.empty : IsExtremeSet R s ∅ := ⟨empty_subset _, by simp⟩
 
-lemma IsExtremeSet.right_mem_of_convexCombPair_mem (h : IsExtremeSet R A B) {y : X}
-    (hx : x ∈ A) (hy : y ∈ A) {a b : R} (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1)
-    (hmem : convexCombPair a b ha.le hb.le hab x y ∈ B) : y ∈ B :=
+/-- If a convex combination of an indexed family of points of `s` lies in an extreme set `t`, then
+so do all the points with nonzero weight. -/
+lemma IsExtremeSet.mem_of_iConvexComb_mem (h : IsExtremeSet R s t) {w : StdSimplex R ι} {f : ι → X}
+    (hf : ∀ i, w.weights i ≠ 0 → f i ∈ s) (hw : w.iConvexComb f ∈ t) {i : ι}
+    (hi : w.weights i ≠ 0) : f i ∈ t := by
+  classical
+  have hsupp : ((w.map f).weights.support : Set X) = f '' w.weights.support := by
+    simp
+  refine h.support_subset_of_sConvexComb_mem (w := w.map f) ?_ hw ?_
+  · rw [hsupp, image_subset_iff]
+    exact fun i hi ↦ hf i (by simpa using hi)
+  · rw [hsupp]
+    exact mem_image_of_mem _ (by simpa using hi)
+
+lemma IsExtremeSet.left_mem_of_convexCombPair_mem (h : IsExtremeSet R s t)
+    (hx : x ∈ s) (hy : y ∈ s) {a b : R} (ha : 0 < a) (hb : 0 ≤ b) (hab : a + b = 1)
+    (hmem : convexCombPair a b ha.le hb hab x y ∈ t) : x ∈ t := by
+  rw [convexCombPair_def] at hmem
+  exact h.mem_of_iConvexComb_mem (i := 0) (by simp [Fin.forall_fin_two, hx, hy]) hmem
+    (by simp [ha.ne'])
+
+lemma IsExtremeSet.right_mem_of_convexCombPair_mem (h : IsExtremeSet R s t)
+    (hx : x ∈ s) (hy : y ∈ s) {a b : R} (ha : 0 ≤ a) (hb : 0 < b) (hab : a + b = 1)
+    (hmem : convexCombPair a b ha hb.le hab x y ∈ t) : y ∈ t :=
   h.left_mem_of_convexCombPair_mem hy hx hb ha ((add_comm _ _).trans hab) <| by
     rwa [convexCombPair_symm]
 
 @[trans]
-protected lemma IsExtremeSet.trans (hAB : IsExtremeSet R A B) (hBC : IsExtremeSet R B C) :
-    IsExtremeSet R A C where
-  subset := hBC.subset.trans hAB.subset
-  left_mem_of_convexCombPair_mem _ hx _ hy _ _ ha hb hab hmem :=
-    hBC.left_mem_of_convexCombPair_mem
-      (hAB.left_mem_of_convexCombPair_mem hx hy ha hb hab (hBC.subset hmem))
-      (hAB.right_mem_of_convexCombPair_mem hx hy ha hb hab (hBC.subset hmem)) ha hb hab hmem
+protected lemma IsExtremeSet.trans (hst : IsExtremeSet R s t) (htu : IsExtremeSet R t u) :
+    IsExtremeSet R s u where
+  subset := htu.subset.trans hst.subset
+  support_subset_of_sConvexComb_mem _ hw hmem := htu.support_subset_of_sConvexComb_mem
+    (hst.support_subset_of_sConvexComb_mem hw <| htu.subset hmem) hmem
 
 protected lemma IsExtremeSet.antisymm :
     Std.Antisymm (IsExtremeSet R : Set X → Set X → Prop) :=
-  ⟨fun _ _ hAB hBA ↦ hBA.subset.antisymm hAB.subset⟩
+  ⟨fun _ _ hst hts ↦ hts.subset.antisymm hst.subset⟩
 
 instance : IsPartialOrder (Set X) (IsExtremeSet R) where
   refl := .refl
   trans _ _ _ := .trans
   __ := IsExtremeSet.antisymm
 
-protected lemma IsExtremeSet.inter (hAB : IsExtremeSet R A B) (hAC : IsExtremeSet R A C) :
-    IsExtremeSet R A (B ∩ C) where
-  subset := inter_subset_left.trans hAB.subset
-  left_mem_of_convexCombPair_mem _ hx _ hy _ _ ha hb hab hmem :=
-    ⟨hAB.left_mem_of_convexCombPair_mem hx hy ha hb hab hmem.1,
-      hAC.left_mem_of_convexCombPair_mem hx hy ha hb hab hmem.2⟩
+protected lemma IsExtremeSet.inter (hst : IsExtremeSet R s t) (hsu : IsExtremeSet R s u) :
+    IsExtremeSet R s (t ∩ u) where
+  subset := inter_subset_left.trans hst.subset
+  support_subset_of_sConvexComb_mem _ hw hmem := subset_inter
+    (hst.support_subset_of_sConvexComb_mem hw hmem.1)
+    (hsu.support_subset_of_sConvexComb_mem hw hmem.2)
 
-protected lemma IsExtremeSet.mono (hAC : IsExtremeSet R A C) (hBA : B ⊆ A) (hCB : C ⊆ B) :
-    IsExtremeSet R B C :=
-  ⟨hCB, fun _ hx _ hy _ _ ha hb hab hmem ↦
-    hAC.left_mem_of_convexCombPair_mem (hBA hx) (hBA hy) ha hb hab hmem⟩
+protected lemma IsExtremeSet.mono (hsu : IsExtremeSet R s u) (hts : t ⊆ s) (hut : u ⊆ t) :
+    IsExtremeSet R t u :=
+  ⟨hut, fun _ hw ↦ hsu.support_subset_of_sConvexComb_mem (hw.trans hts)⟩
 
 lemma isExtremeSet_iInter {ι : Sort*} [Nonempty ι] {F : ι → Set X}
-    (hAF : ∀ i, IsExtremeSet R A (F i)) : IsExtremeSet R A (⋂ i, F i) := by
+    (hsF : ∀ i, IsExtremeSet R s (F i)) : IsExtremeSet R s (⋂ i, F i) := by
   inhabit ι
-  refine ⟨iInter_subset_of_subset default (hAF default).subset,
-    fun x hx y hy a b ha hb hab hmem ↦ ?_⟩
-  rw [mem_iInter] at hmem ⊢
-  exact fun i ↦ (hAF i).left_mem_of_convexCombPair_mem hx hy ha hb hab (hmem i)
+  refine ⟨iInter_subset_of_subset default (hsF default).subset, fun w hw hmem ↦ ?_⟩
+  rw [mem_iInter] at hmem
+  exact subset_iInter fun i ↦ (hsF i).support_subset_of_sConvexComb_mem hw (hmem i)
 
 lemma isExtremeSet_biInter {F : Set (Set X)} (hF : F.Nonempty)
-    (hA : ∀ B ∈ F, IsExtremeSet R A B) : IsExtremeSet R A (⋂ B ∈ F, B) := by
+    (hs : ∀ t ∈ F, IsExtremeSet R s t) : IsExtremeSet R s (⋂ t ∈ F, t) := by
   have := hF.to_subtype
-  simpa only [iInter_subtype] using isExtremeSet_iInter fun i : F ↦ hA _ i.property
+  simpa only [iInter_subtype] using isExtremeSet_iInter fun i : F ↦ hs _ i.property
 
 lemma isExtremeSet_sInter {F : Set (Set X)} (hF : F.Nonempty)
-    (hAF : ∀ B ∈ F, IsExtremeSet R A B) : IsExtremeSet R A (⋂₀ F) := by
-  simpa [sInter_eq_biInter] using isExtremeSet_biInter hF hAF
+    (hsF : ∀ t ∈ F, IsExtremeSet R s t) : IsExtremeSet R s (⋂₀ F) := by
+  simpa [sInter_eq_biInter] using isExtremeSet_biInter hF hsF
 
-/-- A point `x` is an extreme point of a set `A` iff `x ∈ A` and for any `y`, `z` such that `x` is a
-convex combination of `y` and `z` with positive weights, we have `y = x` and `z = x`.
+/-- The preimage of an extreme set under an affine map is extreme in the preimage. -/
+protected lemma IsExtremeSet.preimage {f : X → Y} {s t : Set Y} (hf : IsAffineMap R f)
+    (hst : IsExtremeSet R s t) : IsExtremeSet R (f ⁻¹' s) (f ⁻¹' t) where
+  subset := preimage_mono hst.subset
+  support_subset_of_sConvexComb_mem w hw hmem x hx := by
+    rw [mem_preimage, hf.map_sConvexComb] at hmem
+    exact hst.mem_of_iConvexComb_mem (fun x hx ↦ hw (by simpa using hx)) hmem (by simpa using hx)
 
-The conclusion `z = x` is redundant, hence the definition of `Convexity.extremePoints` only asks for
-`y = x`. See `Convexity.mem_extremePoints_iff_left`. -/
-lemma mem_extremePoints : x ∈ extremePoints R A ↔ x ∈ A ∧
-    ∀ y ∈ A, ∀ z ∈ A, ∀ (a b : R) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
-      convexCombPair a b ha.le hb.le hab y z = x → y = x ∧ z = x := by
-  refine ⟨fun h ↦ ⟨h.1, fun y hy z hz a b ha hb hab hmem ↦
-      ⟨h.2 hy hz ha hb hab hmem, ?_⟩⟩,
-    fun h ↦ ⟨h.1, fun y hy z hz a b ha hb hab hmem ↦ (h.2 y hy z hz a b ha hb hab hmem).1⟩⟩
-  refine h.2 hz hy hb ha ((add_comm _ _).trans hab) ?_
-  rwa [convexCombPair_symm]
+protected lemma IsExtremeSet.isConvexSet_sdiff (hs : IsConvexSet R s) (hst : IsExtremeSet R s t) :
+    IsConvexSet R (s \ t) := by
+  refine .of_sConvexComb_mem fun w hw ↦ ?_
+  rw [subset_sdiff] at hw
+  refine ⟨hs.sConvexComb_mem hw.1, fun hwt ↦ ?_⟩
+  obtain ⟨x, hx⟩ := w.support_weights_nonempty
+  exact disjoint_left.1 hw.2 hx (hst.support_subset_of_sConvexComb_mem hw.1 hwt hx)
 
-/-- A point `x` is an extreme point of a set `A` iff `x ∈ A` and for any `y`, `z` such that `x` is a
-convex combination of `y` and `z` with positive weights, we have `y = x`. -/
-lemma mem_extremePoints_iff_left : x ∈ extremePoints R A ↔ x ∈ A ∧
-    ∀ y ∈ A, ∀ z ∈ A, ∀ (a b : R) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
-      convexCombPair a b ha.le hb.le hab y z = x → y = x :=
-  .rfl
-
-/-- `x` is an extreme point of `A` iff `{x}` is an extreme set of `A`. -/
-@[simp] lemma isExtremeSet_singleton : IsExtremeSet R A {x} ↔ x ∈ extremePoints R A := by
-  simp [isExtremeSet_iff, extremePoints]
+/-- `x` is an extreme point of `s` iff `{x}` is an extreme set of `s`. -/
+@[simp] lemma isExtremeSet_singleton : IsExtremeSet R s {x} ↔ x ∈ extremePoints R s := by
+  simp only [isExtremeSet_iff, singleton_subset_iff, mem_singleton_iff,
+    support_weights_subset_singleton, extremePoints, mem_ofPred_eq]
 
 alias ⟨IsExtremeSet.mem_extremePoints, _⟩ := isExtremeSet_singleton
 
-lemma extremePoints_subset_self : extremePoints R A ⊆ A := fun _ hx ↦ hx.1
+/-- If an extreme point `x` of `s` is a convex combination of an indexed family of points of `s`,
+then all the points with nonzero weight are equal to `x`. -/
+lemma eq_of_mem_extremePoints_of_iConvexComb_eq (hx : x ∈ extremePoints R s) {w : StdSimplex R ι}
+    {f : ι → X} (hf : ∀ i, w.weights i ≠ 0 → f i ∈ s) (hw : w.iConvexComb f = x) {i : ι}
+    (hi : w.weights i ≠ 0) : f i = x :=
+  (isExtremeSet_singleton.2 hx).mem_of_iConvexComb_mem hf hw hi
+
+lemma mem_extremePoints_iff_support_subset : x ∈ extremePoints R s ↔ x ∈ s ∧
+    ∀ w : StdSimplex R X, ↑w.weights.support ⊆ s → w.sConvexComb = x →
+      ↑w.weights.support ⊆ ({x} : Set X) := by
+  simp only [support_weights_subset_singleton]; rfl
+
+lemma extremePoints_subset_self : extremePoints R s ⊆ s := fun _ hx ↦ hx.1
 
 variable (R) in
 @[simp] lemma extremePoints_empty : extremePoints R (∅ : Set X) = ∅ :=
@@ -173,111 +212,181 @@ variable (R) in
 
 variable (R x) in
 @[simp] lemma extremePoints_singleton : extremePoints R ({x} : Set X) = {x} :=
-  extremePoints_subset_self.antisymm <|
-    singleton_subset_iff.2 ⟨mem_singleton_self x, fun _ hy _ _ _ _ _ _ _ _ ↦ hy⟩
+  extremePoints_subset_self.antisymm <| singleton_subset_iff.2 <| isExtremeSet_singleton.1 .rfl
 
-lemma inter_extremePoints_subset_extremePoints_of_subset (hBA : B ⊆ A) :
-    B ∩ extremePoints R A ⊆ extremePoints R B :=
-  fun _ ⟨hxB, hxA⟩ ↦ ⟨hxB, fun _ hy _ hz _ _ ha hb hab hmem ↦
-    hxA.2 (hBA hy) (hBA hz) ha hb hab hmem⟩
+lemma inter_extremePoints_subset_extremePoints_of_subset (hts : t ⊆ s) :
+    t ∩ extremePoints R s ⊆ extremePoints R t :=
+  fun _ ⟨hxt, hxs⟩ ↦ ⟨hxt, fun _ hw ↦ hxs.2 (hw.trans hts)⟩
 
-lemma IsExtremeSet.extremePoints_subset_extremePoints (hAB : IsExtremeSet R A B) :
-    extremePoints R B ⊆ extremePoints R A :=
-  fun _ ↦ by simpa only [← isExtremeSet_singleton] using hAB.trans
+lemma IsExtremeSet.extremePoints_subset_extremePoints (hst : IsExtremeSet R s t) :
+    extremePoints R t ⊆ extremePoints R s :=
+  fun _ ↦ by simpa only [← isExtremeSet_singleton] using hst.trans
 
-lemma IsExtremeSet.extremePoints_eq_inter (hAB : IsExtremeSet R A B) :
-    extremePoints R B = B ∩ extremePoints R A :=
-  subset_antisymm (fun _ hx ↦ ⟨hx.1, hAB.extremePoints_subset_extremePoints hx⟩)
-    (inter_extremePoints_subset_extremePoints_of_subset hAB.subset)
+lemma IsExtremeSet.extremePoints_eq_inter (hst : IsExtremeSet R s t) :
+    extremePoints R t = t ∩ extremePoints R s :=
+  subset_antisymm (fun _ hx ↦ ⟨hx.1, hst.extremePoints_subset_extremePoints hx⟩)
+    (inter_extremePoints_subset_extremePoints_of_subset hst.subset)
 
 @[nontriviality]
-lemma extremePoints_eq_self_of_subsingleton [Subsingleton X] (A : Set X) : extremePoints R A = A :=
-  extremePoints_subset_self.antisymm fun _ h ↦ ⟨h, fun _ _ _ _ _ _ _ _ _ _ ↦ Subsingleton.elim ..⟩
+lemma extremePoints_eq_self_of_subsingleton [Subsingleton X] (s : Set X) : extremePoints R s = s :=
+  extremePoints_subset_self.antisymm fun _ h ↦ ⟨h, fun _ _ _ ↦ Subsingleton.elim ..⟩
+
+lemma extremePoints_convexHull_subset : extremePoints R (convexHull R s) ⊆ s := by
+  rintro x hx
+  by_contra h
+  exact (convexHull_min (subset_sdiff.2 ⟨subset_convexHull_self, disjoint_singleton_right.2 h⟩)
+    ((isExtremeSet_singleton.2 hx).isConvexSet_sdiff .convexHull) hx.1).2 rfl
+
+/-- A set and its convex hull have the same extreme points. -/
+@[simp] lemma extremePoints_convexHull (s : Set X) :
+    extremePoints R (convexHull R s) = extremePoints R s := by
+  refine subset_antisymm (fun x hx ↦ inter_extremePoints_subset_extremePoints_of_subset
+    subset_convexHull_self ⟨extremePoints_convexHull_subset hx, hx⟩) fun x hx ↦ ?_
+  refine mem_extremePoints_iff_support_subset.2
+    ⟨subset_convexHull_self hx.1, fun w hw hwx y hy ↦ ?_⟩
+  -- Write each point of `w` as a convex combination of points of `s`, and flatten.
+  have : Nonempty X := ⟨x⟩
+  choose! u hus hu using fun y (hy : w.weights y ≠ 0) ↦
+    mem_convexHull_iff_exists_sConvexComb.1 (hw (by simpa using hy))
+  have huw : (w.iConvexComb u).sConvexComb = x := by
+    rw [← hwx]
+    simp_rw [← iConvexComb_id, ← iConvexComb_assoc]
+    exact iConvexComb_congr rfl fun y hy ↦ by simp [hu y hy]
+  have key := support_weights_subset_singleton.2 <|
+    hx.2 (StdSimplex.support_weights_iConvexComb_subset.2 hus) huw
+  rw [SetLike.mem_coe, mem_support_iff] at hy
+  have huy := support_weights_subset_singleton.1 <|
+    StdSimplex.support_weights_iConvexComb_subset.1 key y hy
+  simpa [huy, eq_comm] using hu y hy
 
 @[simp]
 lemma extremePoints_prod (s : Set X) (t : Set Y) :
     extremePoints R (s ×ˢ t) = extremePoints R s ×ˢ extremePoints R t := by
   ext ⟨x, y⟩
   constructor
-  · rintro ⟨⟨hxs, hyt⟩, h⟩
-    refine ⟨⟨hxs, fun x₁ hx₁ x₂ hx₂ a b ha hb hab hmem ↦ ?_⟩,
-      hyt, fun y₁ hy₁ y₂ hy₂ a b ha hb hab hmem ↦ ?_⟩
-    · exact congrArg Prod.fst <| h (mk_mem_prod hx₁ hyt) (mk_mem_prod hx₂ hyt) ha hb hab <|
-        Prod.ext_iff.2 ⟨by simpa using hmem, by simp⟩
-    · exact congrArg Prod.snd <| h (mk_mem_prod hxs hy₁) (mk_mem_prod hxs hy₂) ha hb hab <|
-        Prod.ext_iff.2 ⟨by simp, by simpa using hmem⟩
-  · rintro ⟨⟨hxs, hx⟩, hyt, hy⟩
-    refine ⟨⟨hxs, hyt⟩, ?_⟩
-    rintro ⟨x₁, y₁⟩ hxy₁ ⟨x₂, y₂⟩ hxy₂ a b ha hb hab hmem
-    exact Prod.ext_iff.2 ⟨hx hxy₁.1 hxy₂.1 ha hb hab (by simpa using congrArg Prod.fst hmem),
-      hy hxy₁.2 hxy₂.2 ha hb hab (by simpa using congrArg Prod.snd hmem)⟩
+  · refine fun h ↦ ⟨mem_extremePoints_iff_support_subset.2 ⟨h.1.1, fun w hw hwx x' hx' ↦ ?_⟩,
+      mem_extremePoints_iff_support_subset.2 ⟨h.1.2, fun w hw hwy y' hy' ↦ ?_⟩⟩
+    · exact congrArg Prod.fst <| eq_of_mem_extremePoints_of_iConvexComb_eq h (f := (·, y))
+        (fun i hi ↦ ⟨hw (by simpa using hi), h.1.2⟩) (by ext <;> simp [hwx]) (by simpa using hx')
+    · exact congrArg Prod.snd <| eq_of_mem_extremePoints_of_iConvexComb_eq h (f := (x, ·))
+        (fun i hi ↦ ⟨h.1.1, hw (by simpa using hi)⟩) (by ext <;> simp [hwy]) (by simpa using hy')
+  · rintro ⟨hx, hy⟩
+    refine mem_extremePoints_iff_support_subset.2 ⟨⟨hx.1, hy.1⟩, fun w hw hwxy z hz ↦ ?_⟩
+    rw [SetLike.mem_coe, mem_support_iff] at hz
+    exact Prod.ext
+      (eq_of_mem_extremePoints_of_iConvexComb_eq hx (fun i hi ↦ (hw (by simpa using hi)).1)
+        (congrArg Prod.fst hwxy) hz)
+      (eq_of_mem_extremePoints_of_iConvexComb_eq hy (fun i hi ↦ (hw (by simpa using hi)).2)
+        (congrArg Prod.snd hwxy) hz)
 
 @[simp]
 lemma extremePoints_pi {X : ι → Type*} [∀ i, ConvexSpace R (X i)] (s : ∀ i, Set (X i)) :
     extremePoints R (univ.pi s) = univ.pi fun i ↦ extremePoints R (s i) := by
   classical
   ext x
-  simp only [mem_extremePoints_iff_left, mem_univ_pi, @forall_and ι]
-  refine and_congr_right fun hx ↦ ⟨fun h i ↦ ?_, fun h ↦ ?_⟩
-  · rintro x₁ hx₁ x₂ hx₂ a b ha hb hab hmem
-    rw [← update_self i x₁ x, h (update x i x₁) ?_ (update x i x₂) ?_ a b ha hb hab ?_]
-    · rintro j
+  constructor
+  · refine fun h i _ ↦ mem_extremePoints_iff_support_subset.2
+      ⟨h.1 i trivial, fun w hw hwx y hy ↦ ?_⟩
+    rw [mem_singleton_iff, ← update_self i y x]
+    refine congrFun (eq_of_mem_extremePoints_of_iConvexComb_eq h (w := w) (f := update x i)
+      (fun z hz ↦ ?_) ?_ (by simpa using hy)) i
+    · exact update_mem_pi_iff.2 ⟨fun j _ ↦ h.1 j trivial, fun _ ↦ hw (by simpa using hz)⟩
+    · ext j
       obtain rfl | hji := eq_or_ne j i <;> simp [*]
-    · rintro j
-      obtain rfl | hji := eq_or_ne j i <;> simp [*]
-    · funext j
-      obtain rfl | hji := eq_or_ne j i <;> simp [*]
-  · rintro x₁ hx₁ x₂ hx₂ a b ha hb hab hmem
-    funext i
-    exact h i _ (hx₁ i) _ (hx₂ i) a b ha hb hab (by simpa using congrFun hmem i)
+  · refine fun h ↦ mem_extremePoints_iff_support_subset.2
+      ⟨fun i hi ↦ (h i hi).1, fun w hw hwx y hy ↦ funext fun i ↦ ?_⟩
+    exact eq_of_mem_extremePoints_of_iConvexComb_eq (h i trivial)
+      (fun z hz ↦ hw (by simpa using hz) i trivial) (congrFun hwx i) (by simpa using hy)
 
-/-- The image of the extreme points of `A` under an injective affine map `f` is the set of extreme
-points of the image of `A`. -/
-lemma image_extremePoints {f : X → Y} (hf : IsAffineMap R f) (hfi : Injective f) (A : Set X) :
-    f '' extremePoints R A = extremePoints R (f '' A) := by
+/-- The image of the extreme points of `s` under an injective affine map `f` is the set of extreme
+points of the image of `s`. -/
+lemma image_extremePoints {f : X → Y} (hf : IsAffineMap R f) (hfi : Injective f) (s : Set X) :
+    f '' extremePoints R s = extremePoints R (f '' s) := by
   refine subset_antisymm ?_ ?_
   · rintro _ ⟨x, hx, rfl⟩
-    refine ⟨mem_image_of_mem _ hx.1, ?_⟩
-    rintro _ ⟨y, hy, rfl⟩ _ ⟨z, hz, rfl⟩ a b ha hb hab hmem
-    exact congrArg f <| hx.2 hy hz ha hb hab <| hfi <| by rwa [hf.map_convexCombPair]
+    refine ⟨mem_image_of_mem _ hx.1, fun w hw hwx ↦ ?_⟩
+    obtain ⟨w, rfl⟩ : w ∈ range (StdSimplex.map f) := by
+      refine (StdSimplex.mem_range_map_iff ..).2 fun y hy ↦ ?_
+      contrapose! hy
+      exact image_subset_range _ _ (hw (by simpa using hy))
+    rw [← hf.map_sConvexComb] at hwx
+    rw [hx.2 (fun y hy ↦ ?_) (hfi hwx), StdSimplex.map_single]
+    classical
+    rw [← hfi.mem_set_image]
+    refine hw ?_
+    simpa using mem_image_of_mem f hy
   · rintro _ ⟨⟨x, hx, rfl⟩, hfx⟩
-    refine mem_image_of_mem _ ⟨hx, fun y hy z hz a b ha hb hab hmem ↦ hfi ?_⟩
-    exact hfx (mem_image_of_mem _ hy) (mem_image_of_mem _ hz) ha hb hab <| by
-      rw [← hf.map_convexCombPair, hmem]
+    have hfx := (isExtremeSet_singleton.2 ⟨mem_image_of_mem f hx, hfx⟩).preimage hf
+    rw [hfi.preimage_image, ← image_singleton, hfi.preimage_image, isExtremeSet_singleton] at hfx
+    exact mem_image_of_mem _ hfx
 
 end Semiring
 
-section Field
-variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ConvexSpace K X] {A B : Set X} {x : X}
+section DivisionSemiring
+variable [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K] [ConvexSpace K X]
+  {s t : Set X} {x : X}
 
-protected lemma IsExtremeSet.isConvexSet_sdiff (hA : IsConvexSet K A)
-    (hAB : IsExtremeSet K A B) : IsConvexSet K (A \ B) := by
-  refine .of_convexCombPair_mem fun a b ha hb hab x hx y hy ↦
-    ⟨hA.convexCombPair_mem hx.1 hy.1 ha hb hab, fun hmem ↦ ?_⟩
-  obtain rfl | ha' := ha.eq_or_lt
-  · obtain rfl : b = 1 := by simpa using hab
-    exact hy.2 (by simpa using hmem)
-  obtain rfl | hb' := hb.eq_or_lt
-  · obtain rfl : a = 1 := by simpa using hab
-    exact hx.2 (by simpa using hmem)
-  exact hx.2 <| hAB.left_mem_of_convexCombPair_mem hx.1 hy.1 ha' hb' hab hmem
+/-- Isolate a point from a nontrivial convex combination. -/
+private lemma exists_sConvexComb_eq_convexCombPair {w : StdSimplex K X} (hx : w.weights x ≠ 0)
+    (hw : w ≠ .single x) :
+    ∃ (a b : K) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1) (w' : StdSimplex K X),
+      (w'.weights.support : Set X) = ↑w.weights.support \ {x} ∧
+        w.sConvexComb = convexCombPair a b ha.le hb.le hab x w'.sConvexComb := by
+  classical
+  have hw' : ∃ y ∈ ({x} : Set X)ᶜ, w.weights y ≠ 0 := by
+    contrapose! hw
+    refine support_weights_subset_singleton.1 fun y hy ↦ ?_
+    by_contra hyx
+    exact mem_support_iff.1 hy (hw y hyx)
+  have hpos (p : X → Prop) [DecidablePred p] (hp : ∃ y, p y ∧ w.weights y ≠ 0) :
+      0 < (w.weights.filter p).sum fun _ k ↦ k := by
+    obtain ⟨y, hpy, hy⟩ := hp
+    exact Finset.sum_pos' (by simp [filter_apply, apply_ite])
+      ⟨y, by simp [hpy, hy], by simpa [hpy] using (w.weights_nonneg y).lt_of_ne' hy⟩
+  refine ⟨_, _, hpos (· ∈ ({x} : Set X)) ⟨x, rfl, hx⟩, hpos (· ∉ ({x} : Set X)) hw', by simp,
+    w.restrict {x}ᶜ hw', by ext; simp, ?_⟩
+  conv_lhs => rw [← w.convexCombPair_restrict_restrict_compl {x} ⟨x, rfl, hx⟩ hw']
+  rw [sConvexComb_convexCombPair, StdSimplex.restrict_singleton, sConvexComb_single]
 
-lemma extremePoints_convexHull_subset : extremePoints K (convexHull K A) ⊆ A := by
-  rintro x hx
-  by_contra h
-  exact (convexHull_min (subset_sdiff.2 ⟨subset_convexHull_self, disjoint_singleton_right.2 h⟩)
-    ((isExtremeSet_singleton.2 hx).isConvexSet_sdiff .convexHull) hx.1).2 rfl
+/-- Extremeness in a convex set can be checked via binary combinations if the scalars form a
+division semiring.
+
+The condition is stated for the first point only, but by symmetry it holds for the second one too.
+See `Convexity.IsExtremeSet.right_mem_of_convexCombPair_mem`. -/
+lemma isExtremeSet_iff_convexCombPair (hs : IsConvexSet K s) :
+    IsExtremeSet K s t ↔ t ⊆ s ∧
+      ∀ x ∈ s, ∀ y ∈ s, ∀ (a b : K) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
+        convexCombPair a b ha.le hb.le hab x y ∈ t → x ∈ t where
+  mp h := ⟨h.subset, fun _ hx _ hy _ _ ha hb hab ↦
+    h.left_mem_of_convexCombPair_mem hx hy ha hb.le hab⟩
+  mpr h := by
+    refine ⟨h.1, fun w hws hwt x hx ↦ ?_⟩
+    obtain rfl | hw := eq_or_ne w (.single x)
+    · simpa using hwt
+    obtain ⟨a, b, ha, hb, hab, w', hw', hww'⟩ :=
+      exists_sConvexComb_eq_convexCombPair (by simpa using hx) hw
+    exact h.2 x (hws hx) _ (hs.sConvexComb_mem <| hw' ▸ sdiff_subset.trans hws) a b ha hb hab
+      (hww' ▸ hwt)
+
+/-- Being an extreme point of a convex set can be checked via binary combinations if the scalars
+form a division semiring. -/
+lemma mem_extremePoints_iff_convexCombPair (hs : IsConvexSet K s) :
+    x ∈ extremePoints K s ↔ x ∈ s ∧
+      ∀ y ∈ s, ∀ z ∈ s, ∀ (a b : K) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1),
+        convexCombPair a b ha.le hb.le hab y z = x → y = x := by
+  simp [← isExtremeSet_singleton, isExtremeSet_iff_convexCombPair hs]
 
 variable [IsCancelConvexSpace K X]
 
 /-- A useful restatement allowing the weights to merely be nonnegative: `x` is an extreme point of
-`A` iff the only ways to write `x` as a binary convex combination of points of `A` are the ones
-having `x` as one of the two points. -/
-lemma mem_extremePoints_iff_forall_nonneg : x ∈ extremePoints K A ↔ x ∈ A ∧
-    ∀ y ∈ A, ∀ z ∈ A, ∀ (a b : K) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1),
-      convexCombPair a b ha hb hab y z = x → y = x ∨ z = x := by
-  rw [mem_extremePoints_iff_left]
-  refine and_congr_right fun hxA ↦ ⟨fun h y hy z hz a b ha hb hab hmem ↦ ?_,
+a convex set `s` iff the only ways to write `x` as a binary convex combination of points of `s` are
+the ones having `x` as one of the two points. -/
+lemma mem_extremePoints_iff_forall_nonneg (hs : IsConvexSet K s) :
+    x ∈ extremePoints K s ↔ x ∈ s ∧
+      ∀ y ∈ s, ∀ z ∈ s, ∀ (a b : K) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1),
+        convexCombPair a b ha hb hab y z = x → y = x ∨ z = x := by
+  rw [mem_extremePoints_iff_convexCombPair hs]
+  refine and_congr_right fun hxs ↦ ⟨fun h y hy z hz a b ha hb hab hmem ↦ ?_,
     fun h y hy z hz a b ha hb hab hmem ↦ ?_⟩
   · obtain rfl | ha' := ha.eq_or_lt
     · obtain rfl : b = 1 := by simpa using hab
@@ -290,18 +399,25 @@ lemma mem_extremePoints_iff_forall_nonneg : x ∈ extremePoints K A ↔ x ∈ A 
     · exact hy'
     simpa [ha.ne'] using hmem
 
-lemma IsConvexSet.mem_extremePoints_iff_isConvexSet_sdiff (hA : IsConvexSet K A) :
-    x ∈ extremePoints K A ↔ x ∈ A ∧ IsConvexSet K (A \ {x}) := by
-  refine ⟨fun hx ↦ ⟨hx.1, (isExtremeSet_singleton.2 hx).isConvexSet_sdiff hA⟩, ?_⟩
-  rintro ⟨hxA, hAx⟩
-  refine mem_extremePoints_iff_forall_nonneg.2 ⟨hxA, fun y hy z hz a b ha hb hab hmem ↦ ?_⟩
-  by_contra! h
-  exact (hmem ▸ hAx.convexCombPair_mem ⟨hy, h.1⟩ ⟨hz, h.2⟩ ha hb hab).2 rfl
+/-- A point of `s` is extreme iff it is not a convex combination of the other points of `s`. -/
+lemma mem_extremePoints_iff_mem_sdiff_convexHull_sdiff :
+    x ∈ extremePoints K s ↔ x ∈ s \ convexHull K (s \ {x}) := by
+  refine and_congr_right fun hxs ↦ ⟨fun h hx ↦ ?_, fun h w hws hwx ↦ ?_⟩
+  · obtain ⟨w, hws, hwx⟩ := mem_convexHull_iff_exists_sConvexComb.1 hx
+    obtain rfl := h (hws.trans sdiff_subset) hwx
+    simp at hws
+  by_contra hw
+  by_cases hx : w.weights x = 0
+  · exact h <| mem_convexHull_iff_exists_sConvexComb.2
+      ⟨w, subset_sdiff_singleton hws (by simpa using hx), hwx⟩
+  obtain ⟨a, b, ha, hb, hab, w', hw', hww'⟩ := exists_sConvexComb_eq_convexCombPair hx hw
+  rw [hwx, eq_comm, convexCombPair_eq_left, or_iff_left hb.ne'] at hww'
+  exact h <| mem_convexHull_iff_exists_sConvexComb.2 ⟨w', hw' ▸ sdiff_subset_sdiff_left hws, hww'⟩
 
-lemma IsConvexSet.mem_extremePoints_iff_mem_sdiff_convexHull_sdiff (hA : IsConvexSet K A) :
-    x ∈ extremePoints K A ↔ x ∈ A \ convexHull K (A \ {x}) := by
-  rw [hA.mem_extremePoints_iff_isConvexSet_sdiff, hA.sdiff_singleton_iff_notMem_convexHull,
+lemma mem_extremePoints_iff_isConvexSet_sdiff (hs : IsConvexSet K s) :
+    x ∈ extremePoints K s ↔ x ∈ s ∧ IsConvexSet K (s \ {x}) := by
+  rw [mem_extremePoints_iff_mem_sdiff_convexHull_sdiff, hs.sdiff_singleton_iff_notMem_convexHull,
     mem_sdiff]
 
-end Field
+end DivisionSemiring
 end Convexity
