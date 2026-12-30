@@ -28,13 +28,13 @@ so that `m` factors through the `m'` in any other such factorisation.
   arrow category `Arrow C`. Then `sq : f ⟶ g` is a commutative square in `C`. If `f` and `g` have
   images, then `HasImageMap sq` represents the fact that there is a morphism
   `i : image f ⟶ image g` making the diagram
-
+  ```
   X ----→ image f ----→ Y
   |         |           |
   |         |           |
   ↓         ↓           ↓
   P ----→ image g ----→ Q
-
+  ```
   commute, where the top row is the image factorisation of `f`, the bottom row is the image
   factorisation of `g`, and the outer rectangle is the commutative square `sq`.
 * If a category `HasImages`, then `HasImageMaps` means that every commutative square admits an
