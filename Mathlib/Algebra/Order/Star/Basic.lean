@@ -42,7 +42,6 @@ it usually does _not_ satisfy `IsOrderedRing`.
 public section
 
 open Set
-open scoped NNRat
 
 variable {R A : Type*}
 
@@ -123,9 +122,9 @@ lemma of_le_iff (h_le_iff : ∀ x y : R, x ≤ y ↔ ∃ s, y = x + star s * s) 
     · rintro ⟨p, hp, hpxy⟩
       revert x y hpxy
       refine AddSubmonoid.closure_induction ?_ (fun x y h => add_zero x ▸ h.ge) ?_ hp
-      · rintro _ ⟨s, rfl⟩ x y rfl
+      · rintro - ⟨s, rfl⟩ x y rfl
         exact (h_le_iff _ _).mpr ⟨s, rfl⟩
-      · rintro _ _ _ _ ha hb x y rfl
+      · rintro _ _ - - ha hb x y rfl
         rw [← add_assoc]
         exact (ha _ _ rfl).trans (hb _ _ rfl)
 
@@ -328,7 +327,7 @@ lemma star_le_star_iff {x y : R} : star x ≤ star y ↔ x ≤ y := by
   rw [StarOrderedRing.le_iff] at h ⊢
   obtain ⟨d, hd, rfl⟩ := h
   refine ⟨starAddEquiv d, ?_, star_add _ _⟩
-  refine AddMonoidHom.mclosure_preimage_le _ _ <| AddSubmonoid.closure_mono ?_ hd
+  refine AddSubmonoid.closure_preimage_le _ _ <| AddSubmonoid.closure_mono ?_ hd
   rintro - ⟨s, rfl⟩
   exact ⟨s, by simp⟩
 
@@ -459,7 +458,7 @@ instance [NonUnitalSemiring R] [StarRing R] [PartialOrder R] [StarOrderedRing R]
     rw [← unop_le_unop, StarOrderedRing.le_iff, op_surjective.exists,
       ← (AddSubmonoid.closure _).comap_map_eq_of_injective opAddEquiv.injective]
     congr! with p
-    · simp [AddMonoidHom.map_mclosure, ← range_comp', Function.comp_def,
+    · simp [AddSubmonoid.map_closure, ← range_comp', Function.comp_def,
         ← (star_involutive.surjective.comp op_surjective).range_comp]
     · simp [← op_inj (α := R)]
 

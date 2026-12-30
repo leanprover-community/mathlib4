@@ -36,7 +36,7 @@ fraction fields of discrete valuation rings.
 
 ## References
 
-* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -249,7 +249,7 @@ section Minimal
 variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-open WithZero Multiplicative
+open scoped WithZero
 open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
 
 open scoped Classical in

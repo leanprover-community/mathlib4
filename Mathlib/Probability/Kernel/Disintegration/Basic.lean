@@ -32,14 +32,13 @@ disintegrated by some kernel, then `κ` itself is disintegrated by a kernel, nam
 
 ## See also
 
-`Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean` for a **construction** of
+`Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean` for a *construction* of
 disintegrating kernels.
 -/
 
 @[expose] public section
 
-open MeasureTheory Set Filter MeasurableSpace ProbabilityTheory
-open scoped ENNReal MeasureTheory Topology
+open MeasureTheory Set ProbabilityTheory
 
 variable {α β Ω : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mΩ : MeasurableSpace Ω}
 

@@ -47,7 +47,7 @@ on a terminal object and `Functor.sectionsFunctor`.
 
 universe u v w u₂ v₂
 
-open CategoryTheory Limits Sheaf Opposite GrothendieckTopology
+open CategoryTheory Limits Sheaf Opposite
 
 namespace CategoryTheory
 

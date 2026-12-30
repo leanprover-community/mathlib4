@@ -38,9 +38,8 @@ by `M ≃SL[σ] M₂`, `M ≃L[R] M₂` and `M ≃L⋆[R] M₂`.
 
 assert_not_exists TrivialStar
 
-open LinearMap (ker range)
-open Topology Filter
-open scoped Ring
+open Filter
+open scoped Topology
 
 universe u v w u'
 
@@ -172,7 +171,7 @@ theorem coe_coe (e : M₁ ≃SL[σ₁₂] M₂) : ⇑(e : M₁ →SL[σ₁₂] M
 
 theorem toLinearEquiv_injective :
     Function.Injective (toLinearEquiv : (M₁ ≃SL[σ₁₂] M₂) → M₁ ≃ₛₗ[σ₁₂] M₂) := by
-  rintro ⟨e, _, _⟩ ⟨e', _, _⟩ rfl
+  rintro ⟨e, -, -⟩ ⟨e', -, -⟩ rfl
   rfl
 
 @[ext]

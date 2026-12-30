@@ -57,7 +57,7 @@ We are only interested in Dedekind domains with Krull dimension 1.
 ## References
 
 * {cite "janusz1996"}[G. J. Janusz, _Algebraic Number Fields_]
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 * {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
@@ -491,8 +491,6 @@ def valuationSubringAtPrime : ValuationSubring K :=
     by simpa [IsLocalization.IsInteger] using ValuationRing.isInteger_or_isInteger
         (subalgebra.ofField K _ v.asIdeal.primeCompl_le_nonZeroDivisors) x
 
-open IsDedekindDomain
-
 theorem valuationSubringAtPrime_toSubring : (valuationSubringAtPrime K v).toSubring
     = (subalgebra.ofField K _ v.asIdeal.primeCompl_le_nonZeroDivisors).toSubring := rfl
 
@@ -751,7 +749,7 @@ theorem unitValuation_map_algebraMap (x : Rˣ) :
 /-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
 def unitValuationMod (n : ℕ) : Units.ModPow K n →* Multiplicative (ZMod n) :=
   QuotientGroup.lift _ ((Int.castAddHom (ZMod n)).toMultiplicative.comp v.unitValuation) <| by
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     simp
 
 @[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod := unitValuationMod
@@ -790,8 +788,6 @@ theorem valuationOfNeZeroToFun_eq (x : Kˣ) :
 end IsDedekindDomain.HeightOneSpectrum
 
 namespace Rat
-
-open IsDedekindDomain.HeightOneSpectrum
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R ℚ] [IsFractionRing R ℚ]
 

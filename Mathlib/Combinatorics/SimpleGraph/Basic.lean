@@ -8,6 +8,7 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.Combinatorics.SimpleGraph.Init
 public import Mathlib.Data.Sym.Sym2.Card
+public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.Data.Set.Finite.Lattice
 
@@ -469,6 +470,7 @@ def edgeSetEmbedding (V : Type*) : SimpleGraph V ↪o Set (Sym2 V) :=
 
 /-- `G.edgeSet` is the edge set for `G`.
 This is an abbreviation for `edgeSetEmbedding G` that permits dot notation. -/
+@[wikidata Q124247109]
 abbrev edgeSet (G : SimpleGraph V) : Set (Sym2 V) := edgeSetEmbedding V G
 
 @[simp]
@@ -801,7 +803,7 @@ theorem incidenceSet_inter_incidenceSet_subset (h : a ≠ b) :
 theorem incidenceSet_inter_incidenceSet_of_adj (h : G.Adj a b) :
     G.incidenceSet a ∩ G.incidenceSet b = {s(a, b)} := by
   refine (G.incidenceSet_inter_incidenceSet_subset h.ne).antisymm ?_
-  rintro _ (rfl : _ = s(a, b))
+  rintro - (rfl : _ = s(a, b))
   exact ⟨G.mk'_mem_incidenceSet_left_iff.2 h, G.mk'_mem_incidenceSet_right_iff.2 h⟩
 
 theorem adj_of_mem_incidenceSet (h : a ≠ b) (ha : e ∈ G.incidenceSet a)

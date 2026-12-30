@@ -357,7 +357,7 @@ lemma HasProd.of_nat_of_neg_add_one {f : ℤ → M}
   have : IsCompl (Set.range ((↑) : ℕ → ℤ)) (Set.range Int.negSucc) := by
     constructor
     · rw [disjoint_iff_inf_le]
-      rintro _ ⟨⟨i, rfl⟩, ⟨j, ⟨⟩⟩⟩
+      rintro - ⟨⟨i, rfl⟩, ⟨j, ⟨⟩⟩⟩
     · rw [codisjoint_iff_le_sup]
       rintro (i | j) <;> simp
   exact (Nat.cast_injective.hasProd_range_iff.mpr hf₁).mul_isCompl
@@ -560,7 +560,7 @@ theorem tprod_pnat_eq_tprod_succ {f : ℕ → M} : ∏' n : ℕ+, f n = ∏' n, 
 @[to_additive]
 theorem tprod_pnat_eq_tprod_of_eq_one {f : ℕ → M} (hf : f 0 = 1) :
     ∏' n : ℕ+, f n = ∏' n : ℕ, f n :=
-  PNat.coe_injective.tprod_eq fun n hn ↦ by
+  Pos.val_injective.tprod_eq fun n hn ↦ by
     rcases Nat.eq_zero_or_pos n with rfl | h
     · exact absurd hf hn
     · exact ⟨⟨n, h⟩, rfl⟩

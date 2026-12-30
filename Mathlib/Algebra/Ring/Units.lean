@@ -19,8 +19,6 @@ universe u v w x
 
 variable {α : Type u} {β : Type v} {R : Type x}
 
-open Function
-
 namespace Units
 
 section HasDistribNeg

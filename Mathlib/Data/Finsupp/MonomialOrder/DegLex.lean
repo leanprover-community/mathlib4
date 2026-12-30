@@ -21,7 +21,7 @@ and `MonomialOrder.degLex_lt_iff` rewrite the ordering as comparisons in the typ
 ## References
 
 * {cite "coxlittleoshea1997"}[D. Cox, J. Little, D. O'Shea, _Ideals, varieties, and algorithms_]
-* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner bases_]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section

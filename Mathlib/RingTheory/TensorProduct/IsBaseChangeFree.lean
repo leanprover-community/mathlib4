@@ -72,8 +72,6 @@ section underring
 
 namespace IsBaseChange
 
-open TensorProduct
-
 variable {R : Type*} [CommSemiring R]
   {V : Type*} [AddCommMonoid V] [Module R V]
   (A : Type*) [CommSemiring A] [Algebra A R]

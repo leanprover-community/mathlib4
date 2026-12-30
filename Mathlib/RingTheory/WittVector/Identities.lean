@@ -205,7 +205,7 @@ theorem iterate_frobenius_coeff (x : 𝕎 R) (i k : ℕ) :
   | zero => simp
   | succ i ih => rw [iterate_succ_apply', coeff_frobenius_charP, ih]; ring_nf
 
-/-- This is a slightly specialized form of {cite "Haze09"}[Hazewinkel, _Witt Vectors_] 6.2
+/-- This is a slightly specialized form of {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_], 6.2
 equation 5. -/
 theorem iterate_verschiebung_mul_coeff (x y : 𝕎 R) (i j : ℕ) :
     (verschiebung^[i] x * verschiebung^[j] y).coeff (i + j) =

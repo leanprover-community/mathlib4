@@ -19,7 +19,8 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-open Function Topology
+open Function
+open scoped Topology
 
 section ContinuousMapClass
 

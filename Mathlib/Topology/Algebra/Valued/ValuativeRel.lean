@@ -27,7 +27,7 @@ section
 
 variable {R : Type*} [Ring R] [ValuativeRel R] [TopologicalSpace R]
 
-open ValuativeRel TopologicalSpace Filter Set
+open ValuativeRel Set
 
 open scoped Topology
 
@@ -46,7 +46,7 @@ end
 
 variable {R : Type*} [Ring R] [ValuativeRel R] [TopologicalSpace R] [IsValuativeTopology R]
 
-open ValuativeRel TopologicalSpace Filter Set
+open ValuativeRel
 
 local notation "v" => valuation R
 

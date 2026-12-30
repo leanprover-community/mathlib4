@@ -17,7 +17,7 @@ import Mathlib.Topology.Algebra.Group.Compact
 
 @[expose] public section
 
-open Function Topology
+open Topology
 open scoped Pointwise
 
 variable (A B C E : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup E]

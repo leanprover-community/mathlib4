@@ -28,8 +28,6 @@ This file contains the definition of the sinc function and some of its propertie
 
 @[expose] public section
 
-open scoped Topology
-
 namespace Real
 
 variable {x : ℝ}

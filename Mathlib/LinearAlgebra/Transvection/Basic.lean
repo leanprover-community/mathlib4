@@ -57,8 +57,6 @@ def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
 
 namespace transvection
 
-open LinearMap
-
 theorem apply (f : Dual R V) (v x : V) :
     transvection f v x = x + f x • v :=
   rfl
@@ -244,7 +242,7 @@ theorem symm_mem_transvections_iff {e : V ≃ₗ[R] V} :
     refine ⟨fun h ↦ ?_, this e⟩
     rw [← symm_symm e]
     exact this _ h
-  rintro _ ⟨f, v, hv, rfl⟩
+  rintro - ⟨f, v, hv, rfl⟩
   rw [transvection.symm_eq]
   apply mem_transvections
 
@@ -348,7 +346,7 @@ theorem dilatransvection.apply {f : Dual R V} {v : V} {h : IsUnit (1 + f v)} {x 
 theorem dilatransvection_mem_dilatransvections {f : Dual R V} {v : V} {h : IsUnit (1 + f v)} :
     dilatransvection h ∈ dilatransvections R V := by
   simp only [dilatransvections, Set.mem_ofPred_eq]
-  refine ⟨f, v, by simp⟩
+  exact ⟨f, v, by simp⟩
 
 open scoped Pointwise in
 theorem dilatransvections_pow_mono :
@@ -374,7 +372,7 @@ theorem mem_dilatransvections_iff_rank {e : V ≃ₗ[K] V} :
     rintro ⟨f, v, he⟩
     apply le_trans (rank_mono (t := K ∙ v) ?_)
     · apply le_trans (rank_span_le _) (by simp)
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     simp [mem_span_singleton, he, LinearMap.transvection.apply]
   · intro he
     simp only [Set.mem_ofPred_eq]
@@ -492,7 +490,7 @@ end LinearEquiv.dilatransvections
 
 section baseChange
 
-open IsBaseChange LinearMap LinearEquiv Module
+open LinearMap Module
 
 open scoped TensorProduct
 
@@ -549,8 +547,6 @@ section determinant
 namespace LinearMap.transvection
 
 open Module
-
-open scoped TensorProduct
 
 section Field
 
@@ -628,7 +624,6 @@ See `LinearMap.transvection.det` for the general case.
 private theorem det_ofDomain [Free R V] [Module.Finite R V] [IsDomain R] (f : Dual R V) (v : V) :
     (transvection f v).det = 1 + f v := by
   let K := FractionRing R
-  let : Field K := inferInstance
   apply FaithfulSMul.algebraMap_injective R K
   have := det_ofField (f.baseChange K) (1 ⊗ₜ[R] v)
   rw [← transvection.baseChange, det_baseChange,

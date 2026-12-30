@@ -97,7 +97,7 @@ theorem exists_ideal_in_class_of_norm_le (C : ClassGroup (𝓞 K)) :
     ∃ I : (Ideal (𝓞 K))⁰, ClassGroup.mk0 I = C ∧
       absNorm (I : Ideal (𝓞 K)) ≤ M K := by
   obtain ⟨J, hJ⟩ := ClassGroup.mk0_surjective C⁻¹
-  obtain ⟨_, ⟨a, ha, rfl⟩, h_nz, h_nm⟩ :=
+  obtain ⟨-, ⟨a, ha, rfl⟩, h_nz, h_nm⟩ :=
     exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr K (FractionalIdeal.mk0 K J)
   obtain ⟨I₀, hI⟩ := dvd_iff_le.mpr ((span_singleton_le_iff_mem J).mpr (by exact ha))
   have : I₀ ≠ 0 := by
@@ -219,8 +219,6 @@ end RingOfIntegers
 end NumberField
 
 namespace Rat
-
-open NumberField
 
 theorem classNumber_eq : NumberField.classNumber ℚ = 1 :=
   classNumber_eq_one_iff.mpr <| IsPrincipalIdealRing.of_surjective

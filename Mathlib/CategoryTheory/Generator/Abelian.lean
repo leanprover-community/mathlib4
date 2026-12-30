@@ -21,12 +21,12 @@ import Mathlib.CategoryTheory.Abelian.Subobject
 
 ## References
 
-* {cite "freyd1964abelian"}[Peter J Freyd, _Abelian Categories_ (Theorem 3.37)]
+* {cite "freyd1964abelian"}[P. J. Freyd, _Abelian Categories_], Theorem 3.37
 -/
 
 public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open CategoryTheory.Limits Opposite
 
 universe v u
 

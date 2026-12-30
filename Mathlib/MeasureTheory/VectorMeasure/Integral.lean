@@ -872,7 +872,7 @@ theorem integral_map_equiv {β} [MeasurableSpace β] (e : X ≃ᵐ β) (f : β �
     ∫ᵛ y, f y ∂[B; μ.map e] = ∫ᵛ x, f (e x) ∂[B; μ] :=
   e.measurableEmbedding.integral_map_vectorMeasure
 
-/-- **Lebesgue dominated convergence theorem** provides sufficient conditions under which almost
+/-- *Lebesgue dominated convergence theorem* provides sufficient conditions under which almost
   everywhere convergence of a sequence of functions implies the convergence of their integrals.
   We could weaken the condition `bound_integrable` to require
   `HasFiniteIntegral bound μ.variation` instead (i.e. not requiring that `bound` is

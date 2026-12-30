@@ -181,7 +181,7 @@ theorem mrange_eq_iSup {N} [Monoid N] (f : ∀ i, M i →* N) :
     MonoidHom.mrange (lift f) = ⨆ i, MonoidHom.mrange (f i) := by
   rw [lift, Equiv.coe_fn_mk, Con.lift_range, FreeMonoid.mrange_lift,
     range_sigma_eq_iUnion_range, Submonoid.closure_iUnion]
-  simp +instances only [MonoidHom.mclosure_range]
+  simp +instances only [Submonoid.closure_range]
 
 theorem lift_mrange_le {N} [Monoid N] (f : ∀ i, M i →* N) {s : Submonoid N} :
     MonoidHom.mrange (lift f) ≤ s ↔ ∀ i, MonoidHom.mrange (f i) ≤ s := by
@@ -240,7 +240,7 @@ instance : Group (CoprodI G) :=
 
 theorem lift_range_le {N} [Group N] (f : ∀ i, G i →* N) {s : Subgroup N}
     (h : ∀ i, (f i).range ≤ s) : (lift f).range ≤ s := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   induction x using CoprodI.induction_on with
   | one => exact s.one_mem
   | of i x =>
@@ -253,7 +253,7 @@ theorem lift_range_le {N} [Group N] (f : ∀ i, G i →* N) {s : Subgroup N}
 theorem range_eq_iSup {N} [Group N] (f : ∀ i, G i →* N) : (lift f).range = ⨆ i, (f i).range := by
   apply le_antisymm (lift_range_le _ f fun i => le_iSup (fun i => MonoidHom.range (f i)) i)
   apply iSup_le _
-  rintro i _ ⟨x, rfl⟩
+  rintro i - ⟨x, rfl⟩
   exact ⟨of x, by simp only [lift_of]⟩
 
 end Group
@@ -537,7 +537,7 @@ theorem mem_smul_iff {i j : ι} {m₁ : M i} {m₂ : M j} {w : Word M} :
         cases w.toList
         · simp
         · simp +contextual [Sigma.ext_iff]
-  · rcases w with ⟨_ | _, _, _⟩ <;>
+  · rcases w with ⟨- | -, -, -⟩ <;>
     simp [or_comm, hij, Ne.symm hij, eq_comm]
 
 theorem mem_smul_iff_of_ne {i j : ι} (hij : i ≠ j) {m₁ : M i} {m₂ : M j} {w : Word M} :
@@ -791,7 +791,7 @@ end NeWord
 
 section PingPongLemma
 
-open Cardinal
+open scoped Cardinal
 open scoped Function -- required for scoped `on` notation
 open scoped Pointwise
 

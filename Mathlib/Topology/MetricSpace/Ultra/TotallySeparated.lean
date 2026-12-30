@@ -20,7 +20,6 @@ ultrametric, nonarchimedean, totally separated, totally disconnected
 -/
 
 public section
-open Metric IsUltrametricDist
 
 instance {X : Type*} [MetricSpace X] [IsUltrametricDist X] : TotallySeparatedSpace X :=
   totallySeparatedSpace_iff_exists_isClopen.mpr fun x y h ↦ by

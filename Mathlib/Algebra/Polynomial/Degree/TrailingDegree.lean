@@ -25,9 +25,7 @@ end of a polynomial
 
 noncomputable section
 
-open AddMonoidAlgebra Function Polynomial Finset
-
-open scoped Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 

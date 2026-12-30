@@ -29,7 +29,7 @@ public section
 
 open MeasureTheory Filter Real
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology Nat
+open scoped Topology Nat
 
 namespace ProbabilityTheory
 

@@ -22,13 +22,13 @@ assert_not_exists DivisionSemiring IsOrderedRing
 
 public section
 
-open Filter Set Topology UniformSpace SetRel
+open Filter Set Topology UniformSpace
 
 open scoped Uniformity
 
 namespace TopologicalSpace
 
-variable {ι X Y : Type*} {A : ι → Type*} [TopologicalSpace X] [TopologicalSpace Y] [Finite ι]
+variable {ι X Y : Type*} {A : ι → Type*} [TopologicalSpace X] [TopologicalSpace Y] [Countable ι]
   [∀ i, TopologicalSpace (A i)]
 
 /-- A topological space is _pseudometrizable_ if there exists a pseudometric space structure

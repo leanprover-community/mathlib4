@@ -21,7 +21,7 @@ public section
 
 noncomputable section
 
-open CategoryTheory Limits Injective Opposite
+open CategoryTheory Limits Injective
 
 universe v u
 

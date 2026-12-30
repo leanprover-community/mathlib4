@@ -277,10 +277,10 @@ lemma IsEverywherePos.IsGdelta_of_isMulLeftInvariant
   have : 0 < μ (k \ ((z * x⁻¹) • k)) := h z zk _ this
   exact lt_irrefl _ (C.le.trans_lt this)
 
-/-- **Halmos' theorem: Haar measure is completion regular.** More precisely, any finite measure
+/-- *Halmos' theorem: Haar measure is completion regular.* More precisely, any finite measure
 set can be approximated from inside by a level set of a continuous function with compact support. -/
 @[to_additive innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_addGroup
-/-- **Halmos' theorem: Haar measure is completion regular.** More precisely, any finite measure
+/-- *Halmos' theorem: Haar measure is completion regular.* More precisely, any finite measure
 set can be approximated from inside by a level set of a continuous function with compact
 support. -/]
 theorem innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_group :

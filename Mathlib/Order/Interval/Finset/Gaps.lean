@@ -40,11 +40,10 @@ they are actually satisfied. If they are actually satisfied, then we show that
   for `j < k + 1`.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
-open Fin Fin.NatCast Set
+open Fin Set
+open scoped Fin.NatCast
 
 section IntervalGapsWithin
 
@@ -123,8 +122,8 @@ theorem intervalGapsWithin_surjOn : (Set.Iio k).SurjOn
   replace hz : Lex.toLex z ∈ (F.map toLexEquiv.toEmbedding : Set _) := by simpa using hz
   rw [← (F.map toLexEquiv.toEmbedding).range_orderEmbOfFin (k := k) (by simp [h])] at hz
   obtain ⟨j, hj⟩ := hz
-  use j.val, j.prop
-  simp [intervalGapsWithin_snd_of_lt, intervalGapsWithin_succ_fst_of_lt, j.prop, hj,
+  use j.val, j.isLt
+  simp [intervalGapsWithin_snd_of_lt, intervalGapsWithin_succ_fst_of_lt, j.isLt, hj,
     -coe_eq_castSucc]
 
 theorem intervalGapsWithin_le_fst {a b : α} (hFab : ∀ ⦃z⦄, z ∈ F → a ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ b) :

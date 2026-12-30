@@ -21,7 +21,7 @@ type `X.N` of nondegenerate simplices of `X`).
 
 universe u
 
-open CategoryTheory Limits Simplicial Opposite
+open CategoryTheory Limits
 
 namespace SSet
 

@@ -127,9 +127,9 @@ def map {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing B
       simp only [bracket_def, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
       refine x.inductionOn ?_ ?_
       · intro _ _
-        refine y.inductionOn (fun _ _ ↦ by simp) (fun _ _ h1 h2 ↦ by simp [h1, h2])
+        exact y.inductionOn (fun _ _ ↦ by simp) (fun _ _ h1 h2 ↦ by simp [h1, h2])
       · intro _ _
-        refine y.inductionOn (fun _ _ h ↦ by simp [h]) (by simp_all) }
+        exact y.inductionOn (fun _ _ h ↦ by simp [h]) (by simp_all) }
 
 @[simp]
 lemma map_apply_tmul {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing B]

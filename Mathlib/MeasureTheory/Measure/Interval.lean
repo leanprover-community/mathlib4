@@ -131,9 +131,9 @@ theorem measure_add_measure_le_measure_mul_add_iSup [Mul α] [MulLeftMono α]
       · apply hl a
     _ ≤ μ (A * B ∩ Iic (a * b)) + μ ((A * B) \ Iio (a * b)) := by
       gcongr
-      · rintro _ ⟨x, ⟨hx, hxa⟩, rfl⟩
+      · rintro - ⟨x, ⟨hx, hxa⟩, rfl⟩
         exact ⟨mul_mem_mul hx hb, mul_le_mul_left hxa b⟩
-      · rintro _ ⟨y, ⟨hy, hyb⟩, rfl⟩
+      · rintro - ⟨y, ⟨hy, hyb⟩, rfl⟩
         refine ⟨mul_mem_mul ha hy, (mul_le_mul_right hyb a).not_gt⟩
     _ ≤ μ (A * B ∩ Iic (a * b)) + μ ((A * B) \ Iic (a * b)) + μ {a * b} := by
       grw [add_assoc, ← measure_union_le _ {a * b}, ← Set.sdiff_sdiff_eq_sdiff_union ?_,

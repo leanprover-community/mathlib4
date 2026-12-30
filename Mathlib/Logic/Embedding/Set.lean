@@ -20,7 +20,7 @@ assert_not_exists WithTop
 
 universe u v w x
 
-open Set Set.Notation
+open Set
 
 section Equiv
 

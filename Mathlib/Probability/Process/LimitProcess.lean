@@ -35,8 +35,8 @@ Because several properties often rely on the fact that the limit exists, we also
 
 public section
 
-open MeasureTheory Filter
-open scoped Topology ENNReal NNReal
+open Filter
+open scoped Topology ENNReal
 
 namespace MeasureTheory.Filtration
 

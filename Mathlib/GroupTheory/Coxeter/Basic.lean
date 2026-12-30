@@ -61,8 +61,8 @@ reflections unless necessary; instead, we state our results in terms of `B` wher
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] chapter IV
-  pages 4--5, 13--15
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_], Chapter IV,
+  pages 4–5, 13–15
 * [J. Baez, _Coxeter and Dynkin Diagrams_](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 
 ## TODO
@@ -237,7 +237,7 @@ theorem simple_mul_simple_pow (i i' : B) : (s i * s i') ^ M i i' = 1 := by
 /-- The simple reflections of `W` generate `W` as a group. -/
 theorem subgroupClosure_range_simple : Subgroup.closure (range cs.simple) = ⊤ := by
   unfold simple
-  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← MonoidHom.map_closure,
+  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← Subgroup.map_closure,
     CoxeterMatrix.subgroupClosure_range_simple, Subgroup.map_top]
   exact MonoidHom.range_eq_top.2 (MulEquiv.surjective _)
 
@@ -378,7 +378,7 @@ theorem wordProd_surjective : Surjective cs.wordProd := by
   apply cs.simple_induction_left w
   · use []
     rw [wordProd_nil]
-  · rintro _ i ⟨ω, rfl⟩
+  · rintro - i ⟨ω, rfl⟩
     use i :: ω
     rw [wordProd_cons]
 

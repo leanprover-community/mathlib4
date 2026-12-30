@@ -73,14 +73,14 @@ make no sense. However, the measure is not globally zero if the space is big eno
 
 ## References
 
-* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.9]
+* {cite "Federer1996"}[H. Federer, _Geometric Measure Theory_], Chapter 2.9
 -/
 
 @[expose] public section
 
-open MeasureTheory Metric Set Filter TopologicalSpace MeasureTheory.Measure
+open MeasureTheory Set Filter MeasureTheory.Measure
 
-open scoped Filter ENNReal MeasureTheory NNReal Topology
+open scoped ENNReal Topology
 
 variable {X : Type*} [PseudoMetricSpace X] {m0 : MeasurableSpace X} {μ : Measure X}
   (v : VitaliFamily μ)
@@ -137,7 +137,7 @@ theorem measure_le_of_frequently_le [SecondCountableTopology X] [BorelSpace X] {
         ((v.eventually_filterAt_mem_setsAt x).and
           (v.eventually_filterAt_subset_of_nhds (U_open.mem_nhds (sU hx))))
     apply Frequently.mono this
-    rintro a ⟨ρa, _, aU⟩
+    rintro a ⟨ρa, -, aU⟩
     exact ⟨ρa, aU⟩
   have : Countable h.index := h.index_countable
   calc
@@ -171,7 +171,7 @@ theorem ae_eventually_measure_zero_of_singular (hρ : ρ ⟂ₘ μ) :
       rwa [ENNReal.top_mul hs.ne']
     set s := {x | ¬∀ᶠ a in v.filterAt x, ρ a < ε * μ a} with hs
     change μ s = 0
-    obtain ⟨o, _, ρo, μo⟩ : ∃ o : Set X, MeasurableSet o ∧ ρ o = 0 ∧ μ oᶜ = 0 := hρ
+    obtain ⟨o, -, ρo, μo⟩ : ∃ o : Set X, MeasurableSet o ∧ ρ o = 0 ∧ μ oᶜ = 0 := hρ
     apply le_antisymm _ bot_le
     calc
       μ s ≤ μ (s ∩ o ∪ oᶜ) := by
@@ -682,8 +682,6 @@ almost every point of `s` is a Lebesgue density point for `s`. A version for non
 holds, but it only gives the first conclusion, see `ae_tendsto_measure_inter_div`. -/
 theorem ae_tendsto_measure_inter_div_of_measurableSet {s : Set X} (hs : MeasurableSet s) :
     ∀ᵐ x ∂μ, Tendsto (fun a => μ (s ∩ a) / μ a) (v.filterAt x) (𝓝 (s.indicator 1 x)) := by
-  have : IsLocallyFiniteMeasure (μ.restrict s) :=
-    isLocallyFiniteMeasure_of_le restrict_le_self
   filter_upwards [ae_tendsto_rnDeriv v (μ.restrict s), rnDeriv_restrict_self μ hs]
   intro x hx h'x
   simpa only [h'x, restrict_apply' hs, inter_comm] using hx

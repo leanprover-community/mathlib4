@@ -27,7 +27,8 @@ public section
 
 noncomputable section
 
-open Set Function TopologicalSpace Filter ENNReal Metric
+open Set TopologicalSpace Filter Metric
+open scoped ENNReal
 
 open scoped Topology
 

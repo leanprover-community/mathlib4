@@ -13,8 +13,6 @@ public meta import Mathlib.Lean.Meta
 
 public meta section
 
-open Lean Elab Tactic
-
 namespace Lean.Elab.Tactic
 
 /-- Return expected type for the main goal, cleaning up annotations, using `Lean.MVarId.getType''`.

@@ -21,9 +21,6 @@ deprecated_module "instead, use https://github.com/leanprover/lean4export" (sinc
 
 public meta section
 
-open Lean
-open Std (HashMap HashSet)
-
 namespace Lean
 
 namespace Export

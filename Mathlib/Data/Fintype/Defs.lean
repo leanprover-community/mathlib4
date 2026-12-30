@@ -45,8 +45,6 @@ assert_not_exists Monoid
 
 open Function
 
-open Nat
-
 universe u v
 
 variable {α β : Type*}
@@ -118,7 +116,7 @@ theorem mem_filter_univ {p : α → Prop} [DecidablePred p] : ∀ x, x ∈ univ.
 end Finset
 
 namespace Mathlib.Meta
-open Lean Elab Term Meta Batteries.ExtendedBinder Parser.Term PrettyPrinter.Delaborator SubExpr
+open Lean Elab Term Meta PrettyPrinter.Delaborator SubExpr
 
 /--
 Elaborate set builder notation for `Finset`.
