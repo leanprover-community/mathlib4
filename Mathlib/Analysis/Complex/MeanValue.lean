@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+
 /-!
 # The Mean Value Property of Complex Differentiable Functions
 
@@ -125,3 +127,30 @@ theorem DiffContOnCl.circleAverage_one_div_sub_center_pow_smul (n : ℕ)
   · simp [pow_succ, smul_smul]
   · rw [smul_smul]
     field_simp
+
+open scoped ComplexConjugate Nat in
+/-- Replacing `f` by `conj f` in Cauchy's formula gives an integral which evaluates to `0`.
+The proof expresses the average as the conjugate of an average of a differentiable function. -/
+theorem DiffContOnCl.circleAverage_one_div_sub_center_pow_smul_conj {f : ℂ → ℂ} {n : ℕ} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (ball c R)) (hn : n ≠ 0) :
+    Real.circleAverage (fun z ↦ (1 / (z - c) ^ n) • conj (f z)) c R = 0 := by
+  calc
+  _ = Real.circleAverage (fun z ↦ (1 / ((R : ℂ) ^ 2) ^ n) • conj (f z * (z - c) ^ n)) c R := by
+    refine circleAverage_congr_sphere fun z hz ↦ ?_
+    simp only [map_mul, map_pow, smul_eq_mul]
+    suffices conj (z - c) = R ^ 2 / (z - c) by
+      rw [this, div_pow]
+      field [pow_ne_zero _ (ofReal_ne_zero.mpr hR.ne')]
+    simp only [abs_of_pos hR, mem_sphere_iff_norm] at hz
+    rw [eq_div_iff (fun _ ↦ (by simp_all)), mul_comm, mul_conj, normSq_eq_norm_sq, hz, ofReal_pow]
+  _ = (1 / ((R : ℂ) ^ 2) ^ n) * Real.circleAverage (fun z ↦ conj (f z * (z - c) ^ n)) c R := by
+    rw [circleAverage_fun_smul, smul_eq_mul]
+  _ = (1 / ((R : ℂ) ^ 2) ^ n) * conj (Real.circleAverage (fun z ↦ f z * (z - c) ^ n) c R) := by
+    rw [circleAverage_fun_conj]
+    refine ContinuousOn.circleIntegrable hR.le ?_
+    exact (hf.continuousOn_ball.mono sphere_subset_closedBall).mul (by fun_prop)
+  _ = _ := by
+    rw [DiffContOnCl.circleAverage, sub_self, zero_pow hn, mul_zero, map_zero, mul_zero]
+    rw [abs_of_pos hR]
+    exact DiffContOnCl.mk_ball (hf.differentiableOn.mul (by fun_prop))
+      (hf.continuousOn_ball.mul (by fun_prop))
