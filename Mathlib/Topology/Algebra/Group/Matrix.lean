@@ -53,6 +53,11 @@ lemma _root_.Topology.IsEmbedding.generalLinearGroup_map (hf : IsEmbedding f) :
     IsEmbedding (map (n := n) f) :=
   hf.matrix_map.units_map
 
+instance [ContinuousAdd R] [ContinuousMul R] : ContinuousSMul (GL n R) (n → R) where
+  continuous_smul := by
+    change Continuous fun p : (GL n R) × (n → R) ↦ (p.1 : Matrix n n R) *ᵥ p.2
+    fun_prop
+
 variable [IsTopologicalRing R]
 
 lemma _root_.Topology.IsClosedEmbedding.generalLinearGroup_map [T0Space R]
@@ -134,6 +139,11 @@ instance isTopologicalGroup : IsTopologicalGroup (SL n R) where
     (continuous_induced_dom.comp continuous_fst).mul (continuous_induced_dom.comp continuous_snd)
 
 @[deprecated (since := "2026-08-21")] alias topologicalGroup := isTopologicalGroup
+
+instance : ContinuousSMul (SL n R) (n → R) where
+  continuous_smul := by
+    change Continuous fun p : SL n R × (n → R) ↦ (p.1 : Matrix n n R) *ᵥ p.2
+    fun_prop
 
 /-!
 ## Mapping `SL(n, R)` to `GL(n, R)`

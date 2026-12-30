@@ -5,7 +5,7 @@ Authors: Zayn Blore
 -/
 module
 
-public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.LinearAlgebra.Projectivization.Action
 public import Mathlib.Topology.Algebra.MulAction
 
 /-!
@@ -82,5 +82,15 @@ theorem isOpenMap_mk' : IsOpenMap (mk' K : {v : V // v ≠ 0} → ℙ K V) := fu
 
 theorem isOpenQuotientMap_mk' : IsOpenQuotientMap (mk' K : {v : V // v ≠ 0} → ℙ K V) :=
   ⟨Quotient.mk''_surjective, continuous_mk', isOpenMap_mk'⟩
+
+instance {G : Type*} [Group G] [DistribMulAction G V] [SMulCommClass G K V]
+    [TopologicalSpace G] [ContinuousSMul G V] : ContinuousSMul G (ℙ K V) where
+  continuous_smul := by
+    have hprod : IsOpenQuotientMap (Prod.map (α₁ := G) id (Projectivization.mk' K (V := V))) :=
+      IsOpenQuotientMap.id.prodMap Projectivization.isOpenQuotientMap_mk'
+    rw [← hprod.continuous_comp_iff]
+    change Continuous fun p : G × {v : V // v ≠ 0} ↦
+      Projectivization.mk' K ⟨p.1 • p.2.val, (smul_ne_zero_iff_ne p.1).mpr p.2.property⟩
+    fun_prop
 
 end Projectivization
