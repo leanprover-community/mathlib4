@@ -42,7 +42,7 @@ by explicit test vectors checked by `decide`.
 
 ## References
 
-* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_],
   §11.4
 -/
 

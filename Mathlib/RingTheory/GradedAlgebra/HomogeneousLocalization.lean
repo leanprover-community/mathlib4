@@ -65,7 +65,7 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
 
 ## References
 
-* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section

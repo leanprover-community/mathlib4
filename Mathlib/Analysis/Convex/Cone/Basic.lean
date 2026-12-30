@@ -39,7 +39,7 @@ The next steps are:
 
 ## References
 
-* {cite "gartnerMatousek"}[B. Gartner and J. Matousek, Cone Programming]
+* {cite "gartnerMatousek"}[B. Gärtner, J. Matoušek, _Cone Programming_]
 -/
 
 @[expose] public section

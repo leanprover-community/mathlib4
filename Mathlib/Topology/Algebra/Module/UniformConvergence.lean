@@ -32,7 +32,7 @@ to `β` endowed with the structures of uniform convergence and `𝔖`-convergenc
 
 ## References
 
-* {cite "bourbaki1966"}[N. Bourbaki, _General Topology, Chapter X_]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter X
 * {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags

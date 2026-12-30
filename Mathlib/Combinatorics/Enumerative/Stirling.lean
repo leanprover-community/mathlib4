@@ -38,7 +38,7 @@ The Stirling numbers of the second kind, represent the number of ways to partiti
 
 ## References
 
-* {cite "knuth1997"}[Knuth, _The Art of Computer Programming_, Volume 1, §1.2.6]
+* {cite "knuth1997"}[D. E. Knuth, _The Art of Computer Programming_], Volume 1, §1.2.6
 -/
 
 @[expose] public section

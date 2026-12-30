@@ -80,7 +80,7 @@ considerations:
 
 ## References
 
-* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
+* {cite "billingsley1999"}[P. Billingsley, _Convergence of probability measures_]
 
 ## Tags
 

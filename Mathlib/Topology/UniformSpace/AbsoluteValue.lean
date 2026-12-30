@@ -19,7 +19,7 @@ follows exactly the same path.
 
 ## References
 
-* {cite "bourbaki1966"}[N. Bourbaki, _Topologie générale_]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 ## Tags
 

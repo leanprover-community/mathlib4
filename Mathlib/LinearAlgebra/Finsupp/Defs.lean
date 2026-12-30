@@ -27,7 +27,8 @@ In this file we define `LinearMap` versions of various maps:
 
 ## References
 
-* {cite "Lorenz2008"}[F. Lorenz, _Algebra_]
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+  Topics_]
 
 ## Tags
 

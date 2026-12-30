@@ -22,7 +22,7 @@ In this file we study polar sets in the strong dual `StrongDual` of a normed spa
 
 ## References
 
-* {cite "conway1990"}[Conway, John B., A course in functional analysis]
+* {cite "conway1990"}[J. B. Conway, _A course in functional analysis_]
 
 ## Tags
 

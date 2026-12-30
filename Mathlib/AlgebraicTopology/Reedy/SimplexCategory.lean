@@ -18,7 +18,7 @@ is the degree map of a Reedy structure.
 
 ## References
 
-* {cite "RiehlVerity2022"}[Emily Riehl and Dominic Verity, _Elements of ∞-Category Theory_, C.4]
+* {cite "RiehlVerity2022"}[E. Riehl, D. Verity, _Elements of ∞-Category Theory_], C.4
 -/
 
 @[expose] public section

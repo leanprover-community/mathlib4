@@ -54,14 +54,11 @@ We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 
 ## References
 
-* {cite "vonNeumann-1928"}[Neumann, John von (1928).
-  ”Zur Theorie der Gesellschaftsspiele”. _Mathematische Annalen_ 100 (1): 295‑320]
+* {cite "vonNeumann-1928"}[J. von Neumann, _Zur Theorie der Gesellschaftsspiele_]
 
-* {cite "Sion-1958"}[Sion, Maurice (1958).
-  ”On general minimax theorems”. _Pacific Journal of Mathematics_ 8 (1): 171‑76.]
+* {cite "Sion-1958"}[M. Sion, _On general minimax theorems_]
 
-* {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
-  “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).]
+* {cite "Komiya-1988"}[H. Komiya, _Elementary proof for Sion's minimax theorem_]
 -/
 
 open Set Filter

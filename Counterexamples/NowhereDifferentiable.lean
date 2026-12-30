@@ -25,8 +25,8 @@ which is the original bound given by Karl Weierstrass. There is a better bound $
 
 ## References
 
-* {cite "weierstrass1895"}[Weierstrass, Karl, _Über continuirliche Functionen eines reellen
-  Arguments, die für keinen Werth des letzeren einen bestimmten Differentialquotienten besitzen_]
+* {cite "weierstrass1895"}[K. Weierstrass, _Über continuirliche Functionen eines reellen Arguments,
+  die für keinen Werth des letzeren einen bestimmten Differentialquotienten besitzen_]
 * {cite "hardyweierstrass"}[G. H. Hardy, _Weierstrass's Non-Differentiable Function_]
 -/
 
