@@ -274,9 +274,7 @@ lemma isCardinalIndObject_precomp_iff
     [LocallySmall.{w} D] (P : Cᵒᵖ ⥤ Type w) (κ : Cardinal.{w}) [Fact κ.IsRegular]
     (F : Dᵒᵖ ⥤ Cᵒᵖ) [F.IsEquivalence] :
     (F ⋙ P).IsCardinalIndObject κ ↔ P.IsCardinalIndObject κ :=
-  ⟨fun _ ↦ .of_iso (show F.inv ⋙ F ⋙ P ≅ P from
-    (associator _ _ _).symm ≪≫ isoWhiskerRight F.asEquivalence.counitIso _ ≪≫ P.leftUnitor),
-  fun _ ↦ inferInstance⟩
+  ⟨fun h ↦ .of_equivalence (F.asEquivalence.congrElements P).symm h, fun _ ↦ inferInstance⟩
 
 end Functor
 
