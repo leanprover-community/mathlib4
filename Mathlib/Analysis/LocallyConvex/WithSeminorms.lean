@@ -623,7 +623,7 @@ noncomputable abbrev IsNormableSpace.toNormedSpace :
   letI : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
   { norm_smul_le c x := (map_smul_eq_mul (IsNormableSpace.seminorm 𝕜 E) c x).le }
 
-/-- A T0 normable space can be endowed with a norm defining the same topology. -/
+/-- A T₀ normable space can be endowed with a norm defining the same topology. -/
 noncomputable abbrev IsNormableSpace.toNormedAddCommGroup [T0Space E] : NormedAddCommGroup E :=
   letI : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
   .ofSeparation fun _ hx ↦ (inseparable_zero_iff_norm.2 hx).eq
