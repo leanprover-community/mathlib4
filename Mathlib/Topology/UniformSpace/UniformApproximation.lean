@@ -31,7 +31,7 @@ Uniform limit, uniform convergence, tends uniformly to
 
 public section
 
-open Filter SetRel Set Uniform
+open Filter SetRel Set
 
 open scoped Topology Uniformity
 

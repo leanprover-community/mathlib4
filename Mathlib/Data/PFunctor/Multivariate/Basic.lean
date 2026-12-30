@@ -34,8 +34,6 @@ structure MvPFunctor (n : ℕ) where
 
 namespace MvPFunctor
 
-open MvFunctor (LiftP LiftR)
-
 instance (n : ℕ) : Inhabited (MvPFunctor.{uA, uB} n) :=
   ⟨⟨default, default⟩⟩
 

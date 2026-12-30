@@ -23,7 +23,7 @@ public section
 
 namespace ENNReal
 
-open NNReal TopologicalSpace
+open TopologicalSpace
 
 instance : MetrizableSpace ENNReal :=
   orderIsoUnitIntervalBirational.toHomeomorph.isEmbedding.metrizableSpace

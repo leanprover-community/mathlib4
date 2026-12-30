@@ -28,10 +28,6 @@ public section
 
 universe u v w t t'
 
-open Function (Injective Surjective)
-
-open LinearMap (lsmul rTensor lTensor)
-
 open TensorProduct
 
 namespace Module.Flat

@@ -19,7 +19,8 @@ public section
 
 variable {X : Type*} [LinearOrder X] [TopologicalSpace X] {a b : X} {s : Set X}
 
-open Filter Order Set
+open Order Set
+open scoped Filter
 
 open scoped Topology
 
@@ -46,7 +47,7 @@ theorem isOpen_Ioc : IsOpen (Ioc a b) := by
 /-- In a predecessor order, limit points correspond to limit predecessors. -/]
 theorem isOpen_singleton_iff : IsOpen {a} ↔ ¬ IsSuccLimit a := by
   refine ⟨fun h ha ↦ ?_, fun ha ↦ ?_⟩
-  · obtain ⟨l, h₁, h₂⟩ := exists_Ioc_subset_of_mem_nhds (h.mem_nhds (mem_singleton a))
+  · obtain ⟨l, h₁, h₂⟩ := exists_Ioc_subset_of_mem_nhds (h.mem_nhds (mem_singleton_self a))
       (not_isMin_iff.1 ha.not_isMin)
     exact ha.isSuccPrelimit l ⟨h₁, fun b hlb hba ↦ hba.ne <| h₂ ⟨hlb, hba.le⟩⟩
   · rw [not_isSuccLimit_iff, not_isSuccPrelimit_iff] at ha

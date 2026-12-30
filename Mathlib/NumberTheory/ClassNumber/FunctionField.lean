@@ -35,8 +35,6 @@ variable [FunctionField Fq F] [Algebra.IsSeparable (RatFunc Fq) F]
 
 namespace RingOfIntegers
 
-open FunctionField
-
 open scoped Classical in
 noncomputable instance : Fintype (ClassGroup (ringOfIntegers Fq F)) :=
   ClassGroup.fintypeOfAdmissibleOfFinite (RatFunc Fq) F

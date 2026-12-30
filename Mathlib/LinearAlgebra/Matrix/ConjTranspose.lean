@@ -128,8 +128,6 @@ theorem conjTranspose_vecMulVec [Mul α] [StarMul α] (w : m → α) (v : n → 
 
 section ConjTranspose
 
-open Matrix
-
 /-- Tell `simp` what the entries are in a conjugate transposed matrix.
 
   Compare with `mul_apply`, `diagonal_apply_eq`, etc.
@@ -359,7 +357,6 @@ theorem conjTranspose_map [Star α] [Star β] {A : Matrix m n α} (f : α → β
 
 /-- When `star x = x` on the coefficients (such as the real numbers) `conjTranspose` and `transpose`
 are the same operation. -/
-@[simp]
 theorem conjTranspose_eq_transpose_of_trivial [Star α] [TrivialStar α] (A : Matrix m n α) :
     Aᴴ = Aᵀ := Matrix.ext fun _ _ => star_trivial _
 

@@ -35,8 +35,8 @@ are finsets, and `𝒜, ℬ : Finset (Finset α)` are finset families.
 
 ## References
 
-* https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf
-* http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf
+* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
+* {url}`http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf`
 
 ## Tags
 
@@ -44,8 +44,6 @@ shadow, set family
 -/
 
 @[expose] public section
-
-open Finset Nat
 
 variable {α : Type*}
 
@@ -250,7 +248,7 @@ lemma mem_upShadow_iterate_iff_exists_card :
     constructor
     · rintro ⟨a, hat, u, rfl, ⟨hut, hau⟩, htu⟩
       exact ⟨_, ⟨_, _, hau, rfl, rfl⟩, insert_subset hat hut, htu⟩
-    · rintro ⟨_, ⟨a, u, hau, rfl, rfl⟩, hut, htu⟩
+    · rintro ⟨-, ⟨a, u, hau, rfl, rfl⟩, hut, htu⟩
       rw [insert_subset_iff] at hut
       exact ⟨a, hut.1, _, rfl, ⟨hut.2, hau⟩, htu⟩
 

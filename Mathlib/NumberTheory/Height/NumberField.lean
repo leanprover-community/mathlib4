@@ -22,7 +22,7 @@ and set up some API.
 
 ## Main results
 
-* Heights on number fields satisfy the **Northcott property**: If `K` is a number field,
+* Heights on number fields satisfy the *Northcott property*: If `K` is a number field,
   then the set of elements of `K` of bounded (multiplicative or logarithmic) height is finite;
   see `NumberField.finite_setOfPred_mulHeight₁_le` and `NumberField.finite_setOfPred_logHeight₁_le`.
   We also provide instances for `Northcott (mulHeight₁ (K := K))` (which automatically leads
@@ -176,7 +176,7 @@ private lemma absNorm_mul_finprod_finitePlace_eq_one_aux [Nonempty ι] (hx : ∀
     iSup_eq_bot.not.mpr <| not_forall.mpr ⟨Classical.ofNonempty, H _⟩
   rw [span_range_eq_iSup, ← finprod_finitePlace_pow_multiplicity hx',
     map_finprod _ <| hasFiniteMulSupport_fun_pow_multiplicity (⨆ i, span {x i}) (·),
-    Nat.cast_finprod',
+    Nat.cast_finprod_of_charZero,
     ← finprod_mul_distrib ?hf <| .iSup (FinitePlace.hasFiniteMulSupport <| mod_cast hx ·)]
   case hf =>
     simp only [map_pow, Nat.cast_pow]
@@ -213,7 +213,7 @@ end NumberField
 /-!
 ### The Northcott property for heights on number fields
 
-We show that a number field `K` has the **Northcott property** with respect to the multiplicative
+We show that a number field `K` has the *Northcott property* with respect to the multiplicative
 and with respect to the logarithmic height, i.e., for any `B : ℝ` the set of elements `x : K`
 such that `mulHeight₁ x ≤ B` (resp., `logHeight₁ x ≤ B`) is finite.
 See `NumberField.finite_setOfPred_mulHeight₁_le` and `NumberField.finite_setOfPred_logHeight₁_le`.
@@ -406,7 +406,7 @@ private lemma finite_setOfPred_isIntegral_nat_mul_and_mulHeight₁_le {n : ℕ} 
     rwa [← ha, ← mulHeight₁_div_eq_mulHeight, mul_div_cancel_left₀ x hn']
 
 variable (K) in
-/-- A number field `K` satisfies the **Northcott property**:
+/-- A number field `K` satisfies the *Northcott property*:
 The set of elements of bounded multiplicative height is finite. -/
 theorem finite_setOfPred_mulHeight₁_le (B : ℝ) : {x : K | mulHeight₁ x ≤ B}.Finite := by
   have H : {x : K | mulHeight₁ x ≤ B} =
@@ -427,7 +427,7 @@ instance : Northcott (mulHeight₁ (K := K)) where
   finite_le := finite_setOfPred_mulHeight₁_le K
 
 variable (K) in
-/-- A number field `K` satisfies the **Northcott property**:
+/-- A number field `K` satisfies the *Northcott property*:
 The set of elements of bounded logarithmic height is finite. -/
 theorem finite_setOfPred_logHeight₁_le (B : ℝ) :
     {x : K | logHeight₁ x ≤ B}.Finite :=
@@ -446,7 +446,7 @@ end Northcott
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Qq
 
 /-- Extension for the `positivity` tactic: `Height.totalWeight` is positive for number fields. -/
 @[positivity Height.totalWeight _]

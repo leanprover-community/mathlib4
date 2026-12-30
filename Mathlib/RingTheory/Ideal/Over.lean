@@ -31,8 +31,6 @@ variable {R : Type*} [CommRing R]
 
 namespace Ideal
 
-open Submodule
-
 open scoped Pointwise
 
 section CommRing
@@ -149,7 +147,7 @@ lemma isPrime_of_liesOver [P.LiesOver p] [P.IsPrime] : p.IsPrime := by
 
 variable {P}
 
-theorem LiesOver.of_eq_comap [Q.LiesOver p] (f : B →ₐ[A] C) (h : P = Q.comap f.toRingHom) :
+theorem LiesOver.of_eq_comap [Q.LiesOver p] (f : B →ₐ[A] C) (h : P = Q.comap f) :
     P.LiesOver p where
   over := by
     rw [h]

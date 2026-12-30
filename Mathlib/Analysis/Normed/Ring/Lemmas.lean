@@ -23,7 +23,7 @@ In this file we continue building the theory of (semi)normed rings.
 variable {α : Type*} {ι : Type*}
 
 open Filter Bornology
-open scoped Topology NNReal Pointwise
+open scoped Topology
 
 section NonUnitalSeminormedRing
 
@@ -224,7 +224,7 @@ end NNReal
 instance Int.instNormedCommRing : NormedCommRing ℤ where
   __ := instCommRing
   __ := instNormedAddCommGroup
-  norm_mul_le m n := by simp only [norm, Int.cast_mul, abs_mul, le_rfl]
+  norm_mul_le m n := by simp [norm]
 
 instance Int.instNormOneClass : NormOneClass ℤ :=
   ⟨by simp [← Int.norm_cast_real]⟩

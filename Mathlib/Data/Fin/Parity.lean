@@ -20,11 +20,9 @@ which can be used to prove `d ∘ d = 0` for de Rham cohomologies.
 
 public section
 
-open Fin
-
 namespace Fin
 
-open Fin.CommRing
+open scoped Fin.CommRing
 
 variable {n : ℕ} {k : Fin n}
 

@@ -27,7 +27,7 @@ exp
 
 noncomputable section
 
-open Asymptotics Bornology Finset Filter Function Metric Set Topology
+open Asymptotics Bornology Filter Function Set Topology
 
 open scoped Nat
 

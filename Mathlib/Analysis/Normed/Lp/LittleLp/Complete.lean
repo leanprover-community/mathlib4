@@ -22,7 +22,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 noncomputable section
 
-open scoped NNReal ENNReal Function
+open scoped ENNReal
 
 variable {α : Type*} {E : α → Type*} {p : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
 
@@ -32,7 +32,7 @@ section Topology
 
 open Filter
 
-open scoped Topology uniformity
+open scoped Topology
 
 /-- The coercion from `lp E p` to `Π i, E i` is uniformly continuous. -/
 theorem uniformContinuous_coe [_i : Fact (1 ≤ p)] :
@@ -89,7 +89,7 @@ theorem memℓp_of_tendsto {F : ι → lp E p} (hF : Bornology.IsBounded (Set.ra
   rcases eq_top_or_lt_top p with (rfl | hp)
   · apply memℓp_infty
     use C
-    rintro _ ⟨a, rfl⟩
+    rintro - ⟨a, rfl⟩
     exact norm_apply_le_of_tendsto (Eventually.of_forall hCF) hf a
   · apply memℓp_gen'
     exact sum_rpow_le_of_tendsto hp.ne (Eventually.of_forall hCF) hf

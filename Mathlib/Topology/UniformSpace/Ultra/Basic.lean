@@ -50,7 +50,7 @@ public section
 
 open Set Filter
 
-open scoped Topology SetRel Uniformity
+open scoped Topology Uniformity
 
 variable {X : Type*}
 
@@ -67,8 +67,6 @@ lemma IsTransitiveRel.mem_filter_prod_trans {s : SetRel X X} {f g h : Filter X} 
     s ∈ f ×ˢ h :=
   Eventually.trans_prod (p := (fun x y ↦ (x, y) ∈ s)) (q := (fun x y ↦ (x, y) ∈ s))
     (r := (fun x y ↦ (x, y) ∈ s)) hfg hgh fun _ _ _ ↦ s.trans
-
-open UniformSpace
 
 lemma ball_subset_of_mem {V : SetRel X X} [V.IsTrans] {x y : X} (hy : y ∈ V.ball x) :
     V.ball y ⊆ V.ball x :=
@@ -102,8 +100,8 @@ lemma IsUltraUniformity.mem_nhds_iff_symm_trans [IsUltraUniformity X] {x : X} {s
   · rintro ⟨V, V_in, V_sub⟩
     rw [IsUltraUniformity.hasBasis.mem_iff'] at V_in
     obtain ⟨U, ⟨U_in, U_sym, U_trans⟩, U_sub⟩ := V_in
-    refine ⟨U, U_in, U_sym, U_trans, (SetRel.ball_mono U_sub x).trans V_sub⟩
-  · rintro ⟨V, V_in, _, _, V_sub⟩
+    exact ⟨U, U_in, U_sym, U_trans, (SetRel.ball_mono U_sub x).trans V_sub⟩
+  · rintro ⟨V, V_in, -, -, V_sub⟩
     exact ⟨V, V_in, V_sub⟩
 
 namespace UniformSpace

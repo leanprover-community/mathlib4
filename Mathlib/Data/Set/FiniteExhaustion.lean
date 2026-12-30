@@ -19,8 +19,6 @@ countable set by an increasing sequence of finite sets. Given a countable set `s
 
 @[expose] public section
 
-open Set
-
 /-- A `FiniteExhaustion` of a set `s` is a monotonically increasing sequence
 of finite sets such that their union is `s`. -/
 structure Set.FiniteExhaustion {α : Type*} (s : Set α) where

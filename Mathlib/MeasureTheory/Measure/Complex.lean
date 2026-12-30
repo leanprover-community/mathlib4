@@ -35,7 +35,7 @@ Complex measure
 
 noncomputable section
 
-open scoped MeasureTheory ENNReal NNReal
+open scoped ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α}
 

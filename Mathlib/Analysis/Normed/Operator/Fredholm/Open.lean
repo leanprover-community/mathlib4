@@ -29,7 +29,8 @@ a neighborhood of `T₀`.
 
 @[expose] public noncomputable section
 
-open Topology Submodule Module LinearMap
+open Submodule Module LinearMap
+open scoped Topology
 
 namespace ContinuousLinearMap
 

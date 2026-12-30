@@ -270,7 +270,7 @@ closure of some `s : Set M` then `m ∈ closure s`. -/
 lemma mem_closure_of_mem_span_closure [Nontrivial R]
     (h : of R M m ∈ Submodule.span R (Submonoid.closure <| of R M '' s)) :
     m ∈ Submonoid.closure s := by
-  rw [← MonoidHom.map_mclosure] at h; simpa using of_mem_span_of_iff.1 h
+  rw [← Submonoid.map_closure] at h; simpa using of_mem_span_of_iff.1 h
 
 theorem liftNC_smul (f : S →+* R) (g : M →* R) (c : S) (φ : S[M]) :
     liftNC (f : S →+ R) g (c • φ) = f c * liftNC (f : S →+ R) g φ := by
@@ -349,7 +349,7 @@ lemma mem_closure_of_mem_span_closure [AddMonoid M] [Nontrivial R] {m : M} {s : 
     simpa [← AddSubmonoid.toSubmonoid_closure]
   let s' := @Submonoid.closure (Multiplicative M) Multiplicative.mulOneClass s
   have h' : Submonoid.map (of R M) s' = Submonoid.closure (of R M '' s) :=
-    MonoidHom.map_mclosure _ _
+    Submonoid.map_closure _ _
   rw [Set.image_congr' rfl (show ∀ x, of' R M x = of R M x from fun x ↦ of'_eq_of x), ← h'] at h
   simpa using! of'_mem_span.1 h
 

@@ -17,15 +17,15 @@ We also develop basic API about these equivalences.
 
 ## TODO
 
-- Add missing lemmas (compare to other `*Equiv` structures).
-- Add `DilationEquivInstance` for `IsometryEquiv`.
+* Add missing lemmas (compare to other `*Equiv` structures).
+* Add `DilationEquivInstance` for `IsometryEquiv`.
 -/
 
 @[expose] public section
 
 open scoped NNReal ENNReal
 open Function Filter Bornology
-open Dilation (ratio ratio_ne_zero ratio_pos edist_eq)
+open Dilation (ratio ratio_ne_zero edist_eq)
 
 section Class
 

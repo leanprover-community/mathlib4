@@ -36,8 +36,8 @@ iff its Fréchet derivative `dω : E → E →L[𝕜] E →L[𝕜] F` is symmetr
 
 public section
 
-open scoped unitInterval Interval Pointwise Topology
-open AffineMap Filter Function MeasureTheory Set
+open scoped unitInterval
+open AffineMap Function MeasureTheory Set
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]

@@ -33,15 +33,11 @@ See `CategoryTheory.Adjunction.isIso_unit_of_iso` and
 
 @[expose] public section
 
-open CategoryTheory
-
 namespace CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
 open Category CategoryTheory.Functor
-
-open Opposite
 
 attribute [local simp] Adjunction.homEquiv_unit Adjunction.homEquiv_counit
 

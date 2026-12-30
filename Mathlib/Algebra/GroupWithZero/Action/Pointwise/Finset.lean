@@ -16,8 +16,6 @@ import Mathlib.Algebra.GroupWithZero.Pointwise.Finset
 This file proves properties of pointwise operations of finsets in a group with zero.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
 assert_not_exists Ring
@@ -185,7 +183,7 @@ variable [Monoid α] [AddGroup β] [DistribMulAction α β]
 
 @[simp]
 lemma smul_finset_neg (a : α) (t : Finset β) : a • -t = -(a • t) := by
-  simp only [← image_smul, ← image_neg_eq_neg, Function.comp_def, image_image, smul_neg]
+  simp [← image_smul, ← image_neg_eq_neg, Function.comp_def, image_image]
 
 @[simp]
 protected lemma smul_neg (s : Finset α) (t : Finset β) : s • -t = -(s • t) := by

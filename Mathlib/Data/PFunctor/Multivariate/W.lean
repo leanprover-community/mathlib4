@@ -53,7 +53,7 @@ namespace MvPFunctor
 
 open TypeVec
 
-open MvFunctor
+open scoped MvFunctor
 
 variable {n : ℕ} (P : MvPFunctor.{uA, uB} (n + 1)) {α : TypeVec.{v₁} n} {β : TypeVec.{v₂} n}
 
