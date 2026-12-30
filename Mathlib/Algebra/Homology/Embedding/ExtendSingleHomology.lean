@@ -64,6 +64,6 @@ lemma singleObjHomologySelfIso_inv_homologyMap_extendSingleIso_inv :
     (singleObjHomologySelfIso c i X).inv ≫
       (extendHomologyIso ((single C c i).obj X) e h).inv := by
   simp [← cancel_mono (HomologicalComplex.homologyι _ _),
-    singleObjOpcyclesSelfIso_hom_opcyclesMap_extendSingleIso_inv ]
+    singleObjOpcyclesSelfIso_hom_opcyclesMap_extendSingleIso_inv]
 
 end ComplexShape.Embedding
