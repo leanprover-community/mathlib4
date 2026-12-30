@@ -18,6 +18,42 @@ assert_not_exists MonoidWithZero
 
 namespace Prod
 
+variable {α β : Type*} [Mul α] [Mul β]
+
+@[to_additive]
+instance [Preorder α] [MulLeftMono α] [Preorder β] [MulLeftMono β] : MulLeftMono (α × β) where
+  elim a b c := by
+    simp only [ge_iff_le, le_def, fst_mul, snd_mul, and_imp]
+    exact fun h1 h2 ↦ ⟨mul_le_mul_right h1 _, mul_le_mul_right h2 _⟩
+
+@[to_additive]
+instance [Preorder α] [MulRightMono α] [Preorder β] [MulRightMono β] : MulRightMono (α × β) where
+  elim a b c := by
+    simp only [ge_iff_le, le_def, fst_mul, snd_mul, and_imp]
+    exact fun h1 h2 ↦ ⟨mul_le_mul_left h1 _, mul_le_mul_left h2 _⟩
+
+@[to_additive]
+instance [PartialOrder α] [MulLeftStrictMono α] [PartialOrder β] [MulLeftStrictMono β] :
+    MulLeftStrictMono (α × β) where
+  elim a b c := by
+    let := mulLeftMono_of_mulLeftStrictMono β
+    let := mulLeftMono_of_mulLeftStrictMono α
+    simp only [gt_iff_lt, lt_iff, fst_mul, snd_mul]
+    rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · exact Or.inl ⟨mul_lt_mul_right h1 _, mul_le_mul_right h2 _⟩
+    · exact Or.inr ⟨mul_le_mul_right h1 _, mul_lt_mul_right h2 _⟩
+
+@[to_additive]
+instance [PartialOrder α] [MulRightStrictMono α] [PartialOrder β] [MulRightStrictMono β] :
+    MulRightStrictMono (α × β) where
+  elim a b c := by
+    let := mulRightMono_of_mulRightStrictMono β
+    let := mulRightMono_of_mulRightStrictMono α
+    simp only [gt_iff_lt, lt_iff, fst_mul, snd_mul]
+    rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · exact Or.inl ⟨mul_lt_mul_left h1 _, mul_le_mul_left h2 _⟩
+    · exact Or.inr ⟨mul_le_mul_left h1 _, mul_lt_mul_left h2 _⟩
+
 variable {α β : Type*}
 
 @[to_additive]
@@ -65,6 +101,40 @@ instance isOrderedCancelMonoid [CommMonoid α] [PartialOrder α] [IsOrderedCance
   le_of_mul_le_mul_left _ _ _ hxyz := (le_iff.1 hxyz).elim
     (fun hxy => left _ _ <| lt_of_mul_lt_mul_left' hxy)
     (fun hxy => le_iff.2 <| Or.inr ⟨mul_left_cancel hxy.1, le_of_mul_le_mul_left' hxy.2⟩)
+
+variable [Mul α] [Preorder α] [Mul β] [Preorder β]
+
+@[to_additive]
+instance [MulLeftStrictMono α] [MulLeftMono β] : MulLeftMono (α ×ₗ β) where
+  elim a b c := by
+    simp only [ge_iff_le, le_iff, ofLex_mul, fst_mul, snd_mul]
+    rintro (h | ⟨h1, h2⟩)
+    · exact Or.inl <| mul_lt_mul_right h _
+    · exact Or.inr ⟨h1 ▸ rfl, mul_le_mul_right h2 _⟩
+
+@[to_additive]
+instance [MulRightStrictMono α] [MulRightMono β] : MulRightMono (α ×ₗ β) where
+  elim a b c := by
+    simp only [ge_iff_le, le_iff, ofLex_mul, fst_mul, snd_mul]
+    rintro (h | ⟨h1, h2⟩)
+    · exact Or.inl <| mul_lt_mul_left h _
+    · exact Or.inr ⟨h1 ▸ rfl, mul_le_mul_left h2 _⟩
+
+@[to_additive]
+instance [MulLeftStrictMono α] [MulLeftStrictMono β] : MulLeftStrictMono (α ×ₗ β) where
+  elim a b c := by
+    simp only [gt_iff_lt, lt_iff, ofLex_mul, fst_mul, snd_mul]
+    rintro (h | ⟨h1, h2⟩)
+    · exact Or.inl <| mul_lt_mul_right h _
+    · exact Or.inr ⟨h1 ▸ rfl, mul_lt_mul_right h2 _⟩
+
+@[to_additive]
+instance [MulRightStrictMono α] [MulRightStrictMono β] : MulRightStrictMono (α ×ₗ β) where
+  elim a b c := by
+    simp only [gt_iff_lt, lt_iff, ofLex_mul, fst_mul, snd_mul]
+    rintro (h | ⟨h1, h2⟩)
+    · exact Or.inl <| mul_lt_mul_left h _
+    · exact Or.inr ⟨h1 ▸ rfl, mul_lt_mul_left h2 _⟩
 
 end Lex
 
