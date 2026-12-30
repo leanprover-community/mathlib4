@@ -54,8 +54,7 @@ def effectiveEpiStruct {B X : CompHausLike P} (π : X ⟶ B) (hπ : Function.Sur
     rw [hom_ofHom, ← Equiv.symm_apply_eq
       (IsQuotientMap.of_surjective_continuous hπ π.hom.hom.continuous).liftEquiv]
     ext
-    simp only [IsQuotientMap.liftEquiv_symm_apply_coe, ContinuousMap.comp_apply, ← hm]
-    rfl
+    simp [← hm]
 
 theorem preregular [HasExplicitPullbacks P]
     (hs : ∀ ⦃X Y : CompHausLike P⦄ (f : X ⟶ Y), EffectiveEpi f → Function.Surjective f) :
