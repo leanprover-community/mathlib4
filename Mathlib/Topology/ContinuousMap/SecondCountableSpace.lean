@@ -12,8 +12,8 @@ public import Mathlib.Topology.CompactOpen
 
 In this file we prove that `C(X, Y)` with compact-open topology has second countable topology, if
 
-- both `X` and `Y` have second countable topology;
-- `X` is a locally compact space;
+* both `X` and `Y` have second countable topology;
+* `X` is a locally compact space;
 -/
 
 public section

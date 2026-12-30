@@ -24,9 +24,10 @@ The goal of this file is to prove Fermat's Last Theorem in the case `n = 3`.
 
 ## Implementation notes
 
-We follow the proof in <https://webusers.imj-prg.fr/~marc.hindry/Cours-arith.pdf>, page 43.
+We follow the proof in {url}`https://webusers.imj-prg.fr/~marc.hindry/Cours-arith.pdf`, page 43.
 
 The strategy is the following:
+
 * The so-called "Case 1", when `3 ∣ a * b * c` is completely elementary and is proved using
   congruences modulo `9`.
 * To prove case 2, we consider the generalized equation `a ^ 3 + b ^ 3 = u * c ^ 3`, where `a`, `b`,
@@ -754,7 +755,6 @@ set_option backward.isDefEq.respectTransparency false in
 public theorem fermatLastTheoremThree : FermatLastTheoremFor 3 := by
   let K := CyclotomicField 3 ℚ
   let hζ := IsCyclotomicExtension.zeta_spec 3 ℚ K
-  have : NumberField K := IsCyclotomicExtension.numberField {3} ℚ _
   apply FermatLastTheoremForThree_of_FermatLastTheoremThreeGen hζ
   intro a b c u hc ha hb hcdvd coprime H
   let S' : FermatLastTheoremForThreeGen.Solution' hζ :=

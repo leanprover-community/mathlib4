@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Op
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The preordered type of simplices of a simplicial set
 
@@ -80,10 +77,10 @@ that is equal to `s`, but whose dimension if definitionally equal to `d`. -/
 @[implicit_reducible, simps dim]
 def cast : X.S where
   dim := d
-  simplex := _root_.cast (by simp only [hd]) s.simplex
+  simplex := _root_.cast (by simp [hd]) s.simplex
 
 lemma cast_eq_self : s.cast hd = s := by
-  obtain ⟨d, _, rfl⟩ := s.mk_surjective
+  obtain ⟨d, -, rfl⟩ := s.mk_surjective
   obtain rfl := hd
   rfl
 

@@ -10,8 +10,6 @@ public meta import Mathlib.Lean.Name
 public meta import Mathlib.Lean.PrettyPrinter.Delaborator
 -- Import the other `max`/`min` delaborator to ensure it gets a lower priority.
 public import Mathlib.Order.Notation -- shake: keep
-public import Mathlib.Tactic.Translate.GuessName
-public import Mathlib.Util.AddRelatedDecl
 
 /-!
 # Set notation for order operations
@@ -149,14 +147,16 @@ public opaque SubsetElabAux.{u} {α : Type u} : α → α → Prop
 /-- This operation is an implementation detail of the `∪`/`∩` elaborator. -/
 public opaque UnionInterElabAux.{u} {α : Type u} : α → α → α := fun _ ↦ id
 
-/-- Elaborate a notation like `a ⊆ b` by elaborating `a` and `b`, and then deciding
+/--
+Elaborate a notation like `a ⊆ b` by elaborating `a` and `b`, and then deciding
 based on their type whether to return `a ⊆ b` or `a ≤ b`.
 Use `a ≤ b` whenever `useSetNotationFor` returns true for the type.
 If the type is not known, elaboration of this term is postponed.
 
 We assume that `orderOp` and `setOp` are names for declarations of exactly the form
 `decl.{u} {α : Type u} [Cls.{u} α] (a b : α)`, and that likewise `orderCls` and `setCls` are
-names for declarations of exactly the form  `Cls.{u} (α : Type u) : Type u`. -/
+names for declarations of exactly the form  `Cls.{u} (α : Type u) : Type u`.
+-/
 def elabBinSetNotation (x y : Term) (opaqueAux orderOp orderCls setOp setCls : Name)
     (expectedType? : Option Expr) : TermElabM Expr := do
   let app ← `($(mkCIdent opaqueAux) $x $y)
@@ -323,7 +323,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("iSup", ["IUnion"]),
 ]
 
-/-- Generate a variant of a theorem by restricting the order on the specified types to those
+/--
+Generate a variant of a theorem by restricting the order on the specified types to those
 that are tagged `@[use_set_notation_for_order]`.
 
 Explicitly, `to_set_notation` inserts a `[UsesSetNotationForOrder α]` type class

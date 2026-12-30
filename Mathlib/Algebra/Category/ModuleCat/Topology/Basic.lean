@@ -18,11 +18,12 @@ We define `TopModuleCat R`, the category of topological modules, and show that
 it has all limits and colimits.
 
 We also provide various adjunctions:
-- `TopModuleCat.withModuleTopologyAdj`:
+
+* `TopModuleCat.withModuleTopologyAdj`:
   equipping the module topology is left adjoint to the forgetful functor into `ModuleCat R`.
-- `TopModuleCat.indiscreteAdj`:
+* `TopModuleCat.indiscreteAdj`:
   equipping the indiscrete topology is right adjoint to the forgetful functor into `ModuleCat R`.
-- `TopModuleCat.freeAdj`:
+* `TopModuleCat.freeAdj`:
   the free-forgetful adjunction between `TopModuleCat R` and `TopCat`.
 
 ## TODO
@@ -113,6 +114,11 @@ abbrev ofHom {X Y : Type v}
     (f ≫ g).hom = g.hom.comp f.hom := rfl
 
 @[simp] lemma hom_id (X : TopModuleCat R) : hom (𝟙 X) = .id _ _ := rfl
+
+@[simp] lemma ofHom_id {X : Type v} [AddCommGroup X] [Module R X]
+  [TopologicalSpace X] [ContinuousAdd X] [ContinuousSMul R X] :
+  ofHom (ContinuousLinearMap.id R X) = 𝟙 (of R X) := rfl
+
 
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : TopModuleCat.{v} R) (f : A.Hom B) :=

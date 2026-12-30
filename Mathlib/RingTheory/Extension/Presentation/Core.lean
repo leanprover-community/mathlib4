@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presentations on subrings
 
@@ -154,6 +151,7 @@ variable (P) in
 noncomputable def tensorModelOfHasCoeffsHom : R ⊗[R₀] P.ModelOfHasCoeffs R₀ →ₐ[R] S :=
   Algebra.TensorProduct.lift (Algebra.ofId R S)
     (Ideal.Quotient.liftₐ _ (MvPolynomial.aeval P.val) <| by
+      rw [← AlgHom.coe_toRingHom]
       simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le]
       rintro a ⟨i, rfl⟩
       simp)
@@ -170,16 +168,13 @@ noncomputable def tensorModelOfHasCoeffsInv : S →ₐ[R] R ⊗[R₀] P.ModelOfH
   (Ideal.Quotient.liftₐ _
     ((Algebra.TensorProduct.map (.id R R) (Ideal.Quotient.mkₐ _ _)).comp
       (MvPolynomial.algebraTensorAlgEquiv R₀ R).symm.toAlgHom) <| by
+    rw [← AlgHom.coe_toRingHom]
     simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem]
     rw [← P.span_range_relation_eq_ker, Ideal.span_le]
     rintro a ⟨i, rfl⟩
-    simp only [SetLike.mem_coe, RingHom.mem_ker, AlgHom.coe_comp,
-      AlgEquiv.coe_toAlgHom, Function.comp_apply, algebraTensorAlgEquiv_symm_relation]
-    simp only [TensorProduct.map_tmul, AlgHom.coe_id, id_eq, Ideal.Quotient.mkₐ_eq_mk,
-      Ideal.Quotient.mk_span_range, tmul_zero]).comp
+    simp).comp
     (P.quotientEquiv.restrictScalars R).symm.toAlgHom
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma tensorModelOfHasCoeffsInv_aeval_val (x : MvPolynomial ι R₀) :
     P.tensorModelOfHasCoeffsInv R₀ (MvPolynomial.aeval P.val x) =
@@ -187,7 +182,6 @@ lemma tensorModelOfHasCoeffsInv_aeval_val (x : MvPolynomial ι R₀) :
   rw [← MvPolynomial.aeval_map_algebraMap R, ← Generators.algebraMap_apply, ← quotientEquiv_mk]
   simp [tensorModelOfHasCoeffsInv, -quotientEquiv_symm, -quotientEquiv_mk]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma tensorModelOfHasCoeffsHom_comp :
     (P.tensorModelOfHasCoeffsHom R₀).comp (P.tensorModelOfHasCoeffsInv R₀) = AlgHom.id R S := by
   have h : Function.Surjective

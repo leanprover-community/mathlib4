@@ -29,16 +29,15 @@ This file introduces the following properties of a map `f : X → Y` between top
   open subspace of `Y`. Equivalently, `f` is an embedding and an open map.
 * `IsClosedEmbedding f` similarly means `f` is an embedding with closed image, so it identifies
   `X` with a closed subspace of `Y`. Equivalently, `f` is an embedding and a closed map.
-
 * `IsQuotientMap f` is the dual condition to `IsEmbedding f`: `f` is surjective and the topology
   on `Y` is the one coinduced via `f` from the topology on `X`. Equivalently, `f` identifies
   `Y` with a quotient of `X`. Quotient maps are also sometimes known as identification maps.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Open_and_closed_maps>
-* <https://en.wikipedia.org/wiki/Embedding#General_topology>
-* <https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map>
+* {url}`https://en.wikipedia.org/wiki/Open_and_closed_maps`
+* {url}`https://en.wikipedia.org/wiki/Embedding#General_topology`
+* {url}`https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map`
 
 ## Tags
 
@@ -251,10 +250,12 @@ lemma closure_eq_preimage_closure_image (hf : IsEmbedding f) (s : Set X) :
     closure s = f ⁻¹' closure (f '' s) :=
   hf.toIsInducing.closure_eq_preimage_closure_image s
 
-/-- The topology induced under an inclusion `f : X → Y` from a discrete topological space `Y`
+/--
+The topology induced under an inclusion `f : X → Y` from a discrete topological space `Y`
 is the discrete topology on `X`.
 
-See also `DiscreteTopology.of_continuous_injective`. -/
+See also `DiscreteTopology.of_continuous_injective`.
+-/
 lemma discreteTopology [DiscreteTopology Y] (hf : IsEmbedding f) : DiscreteTopology X :=
   .of_continuous_injective hf.continuous hf.injective
 
@@ -393,7 +394,7 @@ theorem range_mem_nhds (hf : IsOpenMap f) (x : X) : range f ∈ 𝓝 (f x) :=
 
 theorem mapsTo_interior (hf : IsOpenMap f) {s : Set X} {t : Set Y} (h : MapsTo f s t) :
     MapsTo f (interior s) (interior t) :=
-  mapsTo_iff_image_subset.2 <|
+  .of_image_subset <|
     interior_maximal (h.mono interior_subset Subset.rfl).image_subset (hf _ isOpen_interior)
 
 theorem image_interior_subset (hf : IsOpenMap f) (s : Set X) :
@@ -488,10 +489,10 @@ theorem clusterPt_comap_iff (hf : IsOpenMap f) (hfc : Continuous f) {x : X} {l :
 
 end IsOpenMap
 
-/-- A map is open if and only if the `Set.kernImage` of every *closed* set is closed.
+/-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed.
 
 One way to understand this result is that `f : X → Y` is open if and only if its fibers vary in a
-**lower hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
+*lower hemicontinuous* way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
 `(f ⁻¹' {y} ∩ U).Nonempty` is open in `Y`. See `isOpenMap_iff_lowerHemicontinuous`. -/
 lemma isOpenMap_iff_kernImage :
     IsOpenMap f ↔ ∀ {u : Set X}, IsClosed u → IsClosed (kernImage f u) := by
@@ -514,7 +515,7 @@ theorem isOpenMap_iff_image_interior : IsOpenMap f ↔ ∀ s, f '' interior s �
   ⟨IsOpenMap.image_interior_subset, fun hs u hu =>
     subset_interior_iff_isOpen.mp <| by simpa only [hu.interior_eq] using hs u⟩
 
-/-- A map is open if and only if the `Set.kernImage` of every *closed* set is closed. -/
+/-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed. -/
 lemma isOpenMap_iff_closure_kernImage :
     IsOpenMap f ↔ ∀ {s : Set X}, closure (kernImage f s) ⊆ kernImage f (closure s) := by
   rw [isOpenMap_iff_image_interior, compl_surjective.forall]
@@ -577,10 +578,10 @@ theorem isQuotientMap (hcl : IsClosedMap f) (hcont : Continuous f)
 
 end IsClosedMap
 
-/-- A map is closed if and only if the `Set.kernImage` of every *open* set is open.
+/-- A map is closed if and only if the `Set.kernImage` of every _open_ set is open.
 
 One way to understand this result is that `f : X → Y` is closed if and only if its fibers vary in an
-**upper hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
+*upper hemicontinuous* way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
 `f ⁻¹' {y} ⊆ U` is open in `Y`. See `isClosedMap_iff_upperHemicontinuous`. -/
 lemma isClosedMap_iff_kernImage :
     IsClosedMap f ↔ ∀ {u : Set X}, IsOpen u → IsOpen (kernImage f u) := by
@@ -610,7 +611,7 @@ theorem isClosedMap_iff_kernImage_interior :
 /-- A map `f : X → Y` is closed if and only if for all sets `s`, any cluster point of `f '' s` is
 the image by `f` of some cluster point of `s`.
 If you require this for all filters instead of just principal filters, and also that `f` is
-continuous, you get the notion of **proper map**. See `isProperMap_iff_clusterPt`. -/
+continuous, you get the notion of *proper map*. See `isProperMap_iff_clusterPt`. -/
 theorem isClosedMap_iff_clusterPt :
     IsClosedMap f ↔ ∀ s y, MapClusterPt y (𝓟 s) f → ∃ x, f x = y ∧ ClusterPt x (𝓟 s) := by
   simp [MapClusterPt, isClosedMap_iff_closure_image, subset_def, mem_closure_iff_clusterPt,

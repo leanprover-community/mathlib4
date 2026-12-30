@@ -24,16 +24,12 @@ sufficiently small limits in the sheaf category on the essentially small site.
 ## Main definitions
 
 * `CategoryTheory.Equivalence.sheafCongr` is the equivalence of sheaf categories.
-
 * `CategoryTheory.Equivalence.transportAndSheafify` is the functor which takes a presheaf on `C`,
   transports it over the equivalence to `D`, sheafifies there and then transports back to `C`.
-
 * `CategoryTheory.Equivalence.transportSheafificationAdjunction`: `transportAndSheafify` is
   left adjoint to the functor taking a sheaf to its underlying presheaf.
-
 * `CategoryTheory.smallSheafify` is the functor which takes a presheaf on an essentially small site
   `(C, J)`, transports to a small model, sheafifies there and then transports back to `C`.
-
 * `CategoryTheory.smallSheafificationAdjunction`: `smallSheafify` is left adjoint to the functor
   taking a sheaf to its underlying presheaf.
 -/
@@ -253,10 +249,10 @@ lemma W_inverseImage_whiskeringLeft :
     apply congr_arg
     ext P
     constructor
-    · rintro ⟨_, ⟨R, rfl⟩, ⟨e⟩⟩
+    · rintro ⟨-, ⟨R, rfl⟩, ⟨e⟩⟩
       exact ⟨_, ⟨_, rfl⟩, ⟨e.trans ((sheafToPresheaf _ _).mapIso
         ((G.sheafPushforwardContinuous A K J).objObjPreimageIso R).symm)⟩⟩
-    · rintro ⟨_, ⟨R, rfl⟩, ⟨e⟩⟩
+    · rintro ⟨-, ⟨R, rfl⟩, ⟨e⟩⟩
       exact ⟨G.op ⋙ R.obj, ⟨(G.sheafPushforwardContinuous A K J).obj R, rfl⟩, ⟨e⟩⟩
   have h₂ : ∀ (R : Sheaf J A),
     Function.Bijective (fun (g : G.op ⋙ Q ⟶ G.op ⋙ R.obj) ↦ whiskerLeft G.op f ≫ g) ↔
@@ -268,9 +264,9 @@ lemma W_inverseImage_whiskeringLeft :
         (fun g ↦ f ≫ g)
   rw [h₁, J.W_eq_isLocal_range_sheafToPresheaf_obj, MorphismProperty.inverseImage_iff]
   constructor
-  · rintro h _ ⟨R, rfl⟩
+  · rintro h - ⟨R, rfl⟩
     exact (h₂ R).1 (h _ ⟨R, rfl⟩)
-  · rintro h _ ⟨R, rfl⟩
+  · rintro h - ⟨R, rfl⟩
     exact (h₂ R).2 (h _ ⟨R, rfl⟩)
 
 lemma W_whiskerLeft_iff {P Q : Cᵒᵖ ⥤ A} (f : P ⟶ Q) :

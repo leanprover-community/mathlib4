@@ -161,8 +161,12 @@ theorem exists_eq_const [PreconnectedSpace X] [Nonempty Y] {f : X → Y} (hf : I
   · exact ⟨Classical.arbitrary Y, funext h.elim⟩
   · exact ⟨f (Classical.arbitrary X), hf.eq_const _⟩
 
-theorem iff_is_const [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ ∀ x y, f x = f y :=
+theorem iff_isConst [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ Function.IsConst f :=
   ⟨fun h _ _ => h.apply_eq_of_isPreconnected isPreconnected_univ trivial trivial, of_constant _⟩
+
+@[deprecated iff_isConst +typeChanged (since := "2026-12-29")]
+theorem iff_is_const [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ ∀ x y, f x = f y :=
+  iff_isConst
 
 theorem range_finite [CompactSpace X] {f : X → Y} (hf : IsLocallyConstant f) :
     (Set.range f).Finite := by
@@ -229,7 +233,7 @@ instance : FunLike (LocallyConstant X Y) X Y where
   coe := LocallyConstant.toFun
   coe_injective := by rintro ⟨_, _⟩ ⟨_, _⟩ _; congr
 
-/-- See Note [custom simps projections]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.apply (f : LocallyConstant X Y) : X → Y := f
 
 initialize_simps_projections LocallyConstant (toFun → apply)
@@ -528,11 +532,13 @@ end Equiv
 
 section Piecewise
 
-/-- Given two closed sets covering a topological space, and locally constant maps on these two sets,
+/--
+Given two closed sets covering a topological space, and locally constant maps on these two sets,
 then if these two locally constant maps agree on the intersection, we get a piecewise defined
 locally constant map on the whole space.
 
-TODO: Generalise this construction to `ContinuousMap`. -/
+TODO: Generalise this construction to `ContinuousMap`.
+-/
 def piecewise {C₁ C₂ : Set X} (h₁ : IsClosed C₁) (h₂ : IsClosed C₂) (h : C₁ ∪ C₂ = Set.univ)
     (f : LocallyConstant C₁ Z) (g : LocallyConstant C₂ Z)
     (hfg : ∀ (x : X) (hx : x ∈ C₁ ∩ C₂), f ⟨x, hx.1⟩ = g ⟨x, hx.2⟩)
@@ -578,9 +584,11 @@ lemma piecewise_apply_right {C₁ C₂ : Set X} (h₁ : IsClosed C₁) (h₂ : I
   · exact hfg x ⟨h, hx⟩
   · rfl
 
-/-- A variant of `LocallyConstant.piecewise` where the two closed sets cover a subset.
+/--
+A variant of `LocallyConstant.piecewise` where the two closed sets cover a subset.
 
-TODO: Generalise this construction to `ContinuousMap`. -/
+TODO: Generalise this construction to `ContinuousMap`.
+-/
 def piecewise' {C₀ C₁ C₂ : Set X} (h₀ : C₀ ⊆ C₁ ∪ C₂) (h₁ : IsClosed C₁)
     (h₂ : IsClosed C₂) (f₁ : LocallyConstant C₁ Z) (f₂ : LocallyConstant C₂ Z)
     [DecidablePred (· ∈ C₁)] (hf : ∀ x (hx : x ∈ C₁ ∩ C₂), f₁ ⟨x, hx.1⟩ = f₂ ⟨x, hx.2⟩) :

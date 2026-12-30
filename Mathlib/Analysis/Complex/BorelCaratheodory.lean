@@ -203,7 +203,7 @@ public theorem norm_deriv_le_of_re_le_of_eq_zero
 
 end BorelCaratheodory
 
-/-- **Borel-Carathéodory theorem** for functions vanishing at the origin.
+/-- *Borel-Carathéodory theorem* for functions vanishing at the origin.
 
 If `f` is analytic on the open ball `‖z‖ < R`, satisfies `(f z).re ≤ M` for all such `z`,
 and `f 0 = 0`, then `‖f z‖ ≤ 2 * M * ‖z‖ / (R - ‖z‖)` for all `‖z‖ < R`. -/
@@ -213,7 +213,7 @@ public theorem borelCaratheodory_zero (hf : DifferentiableOn ℂ f (ball 0 R))
     (hf₂ : f 0 = 0) : ‖f z‖ ≤ 2 * M * ‖z‖ / (R - ‖z‖) := by
   convert BorelCaratheodory.norm_le_of_re_le_of_eq_zero hf hf₂ hf₁ hz <;> ring
 
-/-- **Borel-Carathéodory theorem**.
+/-- *Borel-Carathéodory theorem*.
 
 If `f` is analytic on the open ball `‖z‖ < R` and satisfies `(f z).re ≤ M` for all such `z`,
 then `‖f z‖ ≤ 2 * M * ‖z‖ / (R - ‖z‖) + ‖f 0‖ * (R + ‖z‖) / (R - ‖z‖)` for all `‖z‖ < R`. -/

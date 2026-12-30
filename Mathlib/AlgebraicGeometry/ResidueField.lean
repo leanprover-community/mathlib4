@@ -16,13 +16,13 @@ import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 
 The following are in the `AlgebraicGeometry.Scheme` namespace:
 
-- `AlgebraicGeometry.Scheme.residueField`: The residue field of the stalk at `x`.
-- `AlgebraicGeometry.Scheme.evaluation`: For open subsets `U` of `X` containing `x`,
+* `AlgebraicGeometry.Scheme.residueField`: The residue field of the stalk at `x`.
+* `AlgebraicGeometry.Scheme.evaluation`: For open subsets `U` of `X` containing `x`,
   the evaluation map from sections over `U` to the residue field at `x`.
-- `AlgebraicGeometry.Scheme.Hom.residueFieldMap`: A morphism of schemes induce a homomorphism of
+* `AlgebraicGeometry.Scheme.Hom.residueFieldMap`: A morphism of schemes induce a homomorphism of
   residue fields.
-- `AlgebraicGeometry.Scheme.fromSpecResidueField`: The canonical map `Spec κ(x) ⟶ X`.
-- `AlgebraicGeometry.Scheme.SpecToEquivOfField`: morphisms `Spec K ⟶ X` for a field `K` correspond
+* `AlgebraicGeometry.Scheme.fromSpecResidueField`: The canonical map `Spec κ(x) ⟶ X`.
+* `AlgebraicGeometry.Scheme.SpecToEquivOfField`: morphisms `Spec K ⟶ X` for a field `K` correspond
   to pairs of `x : X` with embedding `κ(x) ⟶ K`.
 -/
 
@@ -395,8 +395,8 @@ lemma SpecToEquivOfField_eq_iff {K : Type*} [Field K] {X : Scheme}
   constructor
   · rintro rfl
     simp
-  · obtain ⟨f, _⟩ := f₁
-    obtain ⟨g, _⟩ := f₂
+  · obtain ⟨f, -⟩ := f₁
+    obtain ⟨g, -⟩ := f₂
     rintro ⟨(rfl : f = g), h⟩
     simpa
 

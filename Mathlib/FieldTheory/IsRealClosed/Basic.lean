@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Artie Khovanov. All rights reserved.
+Copyright (c) 2025 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
@@ -26,12 +26,12 @@ In this file we define real closed fields and prove some of their properties.
 The real numbers are shown to form a real closed field in
 `Mathlib/Analysis/Polynomial/IsRealClosed.lean`.
 
-TODO (Artie Khovanov) : equivalent conditions for a real field to be real closed
-TODO (Artie Khovanov) : real algebraic numbers, hyperreals form a real closed field
+TODO (Ari Iustus) : equivalent conditions for a real field to be real closed
+TODO (Ari Iustus) : real algebraic numbers, hyperreals form a real closed field
 
 ## Main Definitions
 
-- `IsRealClosed R` is the typeclass saying `R` is a real closed field.
+* `IsRealClosed R` is the typeclass saying `R` is a real closed field.
 
 ## Tags
 
@@ -44,6 +44,7 @@ open Polynomial
 
 /--
 A field `R` is real closed if all of the following hold:
+
 1. `R` is real (that is, `-1` is not a sum of squares in `R`).
 2. for every `x` in `R`, one of `x` or `-x` is a square.
 3. every odd-degree polynomial over `R` has a root in `R`.

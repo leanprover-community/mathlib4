@@ -8,12 +8,10 @@ module
 public import Mathlib.Algebra.Module.LinearMap.Rat
 public import Mathlib.CategoryTheory.Linear.Basic
 
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-
 /-!
 # Linear Functors
 
-An additive functor between two `R`-linear categories is called *linear*
+An additive functor between two `R`-linear categories is called _linear_
 if the induced map on hom types is a morphism of `R`-modules.
 
 ## Implementation notes

@@ -16,7 +16,7 @@ import Mathlib.Algebra.Group.Units.Equiv
 /-!
 # Characters from additive to multiplicative monoids
 
-Let `A` be an additive monoid, and `M` a multiplicative one. An *additive character* of `A` with
+Let `A` be an additive monoid, and `M` a multiplicative one. An _additive character_ of `A` with
 values in `M` is simply a map `A → M` which intertwines the addition operation on `A` with the
 multiplicative operation on `M`.
 
@@ -38,7 +38,7 @@ additive group. This contrasts to their pointwise operations which make them a m
 We simply define both the additive and multiplicative group structures and prove them equal.
 
 For more information on this design decision, see the following zulip thread:
-https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Additive.20characters
+{url}`https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Additive.20characters`
 
 ## Tags
 

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2020 Anatole Dedecker. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Anatole Dedecker, Devon Tuma, Artie Khovanov
+Authors: Anatole Dedecker, Devon Tuma, Ari Iustus
 -/
 module
 
@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Field
 public import Mathlib.Topology.Algebra.Order.Field
 
 import Mathlib.Order.Filter.IsBounded
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Behaviour at infinity of polynomial and rational functions

@@ -69,7 +69,8 @@ def logVariation {m} [Monad m] [MonadLog m] [AddMessageContext m] [MonadOptions 
   -- convert `[min, max, stddev]` to user-facing heartbeats
   logInfo s!"Min: {min / 1000} Max: {max / 1000} StdDev: {stddev / 10}%"
 
-/-- `#count_heartbeats tac` counts the heartbeats used by the tactic sequence `tac`
+/--
+`#count_heartbeats tac` counts the heartbeats used by the tactic sequence `tac`
 and prints an info line with the number of heartbeats.
 
 * `#count_heartbeats! n in tac`, where `n` is an optional natural number literal, runs `tac`
@@ -113,7 +114,7 @@ def roundDownIf (n : Nat) (approx : Bool) : String :=
 set_option linter.style.maxHeartbeats false in
 /--
 `#count_heartbeats in cmd` counts the heartbeats used in the enclosed command `cmd`.
-Use `#count_heartbeats` to count the heartbeats in *all* the following declarations.
+Use `#count_heartbeats` to count the heartbeats in _all_ the following declarations.
 
 This is most useful for setting sufficient but reasonable limits via `set_option maxHeartbeats`
 for long-running declarations.
@@ -124,6 +125,7 @@ other contributors will find that their (likely unrelated) changes
 have pushed the declaration over the limit.
 `count_heartbeats in` will automatically suggest a `set_option maxHeartbeats` via "Try this:"
 using the least number of the form `2^k * 200000` that suffices.
+No suggestion is made under `set_option maxHeartbeats 0`, which means there is no limit.
 
 Note that the internal heartbeat counter accessible via `IO.getNumHeartbeats`
 has granularity 1000 times finer than the limits set by `set_option maxHeartbeats`.
@@ -145,7 +147,10 @@ elab "#count_heartbeats " approx:(&"approximately ")? "in" ppLine cmd:command : 
     let elapsed := (finish - start) / 1000
     let roundElapsed := roundDownIf elapsed approx.isSome
     let max := (← Command.liftCoreM getMaxHeartbeats) / 1000
-    if elapsed < max then
+    if max == 0 then
+      -- `maxHeartbeats 0` means there is no limit, so there is nothing to suggest raising.
+      logInfo m!"Used {roundElapsed} heartbeats; there is no maximum since `maxHeartbeats` is 0."
+    else if elapsed < max then
       logInfo
         m!"Used {roundElapsed} heartbeats, which is less than the current maximum of {max}."
     else
@@ -207,10 +212,12 @@ def elabForHeartbeats (cmd : TSyntax `command) (revert : Bool := true) : Command
 standard deviation. The command `#count_heartbeats! n in cmd` runs it `n` times instead.
 
 Example usage:
+
 ```
 #count_heartbeats! in
 def f := 37
 ```
+
 displays the info message `Min: 7 Max: 8 StdDev: 14%`.
 -/
 elab "#count_heartbeats! " n:(num)? "in" ppLine cmd:command : command => do

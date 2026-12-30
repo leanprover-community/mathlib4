@@ -7,6 +7,7 @@ module
 
 public meta import Mathlib.Data.List.Defs
 public meta import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
+public meta import Mathlib.Tactic.Widget.Penrose.Monoidal
 public meta import ProofWidgets.Component.HtmlDisplay
 public meta import ProofWidgets.Component.Panel.Basic
 public meta import ProofWidgets.Component.PenroseDiagram
@@ -21,14 +22,14 @@ This file provides meta infrastructure for displaying string diagrams for morphi
 categories in the infoview. To enable the string diagram widget, you need to import this file and
 inserting `with_panel_widgets [Mathlib.Tactic.Widget.StringDiagram]` at the beginning of the
 proof. Alternatively, you can also write
-```lean
+```code lean
 open Mathlib.Tactic.Widget
 show_panel_widgets [local StringDiagram]
 ```
 to enable the string diagram widget in the current section.
 
 We also have the `#string_diagram` command. For example,
-```lean
+```code lean
 #string_diagram MonoidalCategory.whisker_exchange
 ```
 displays the string diagram for the exchange law of the left and right whiskerings.
@@ -283,13 +284,11 @@ def mkStringDiagram (nodes : List (List Node)) (strands : List (List Strand)) :
       addConstructor "Mor1" s.toPenroseVar
         "MakeString" [s.startPoint.toPenroseVar, s.endPoint.toPenroseVar]
 
-/-- Penrose dsl file for string diagrams. -/
-def dsl :=
-  include_str ".."/".."/".."/"widget"/"src"/"penrose"/"monoidal.dsl"
+/-- The Penrose domain program for string diagrams. -/
+def dsl := Penrose.monoidalDsl
 
-/-- Penrose sty file for string diagrams. -/
-def sty :=
-  include_str ".."/".."/".."/"widget"/"src"/"penrose"/"monoidal.sty"
+/-- The Penrose style program for string diagrams. -/
+def sty := Penrose.monoidalSty
 
 /-- The kind of the context. -/
 inductive Kind where
@@ -420,6 +419,7 @@ open Command
 Display the string diagram for a given term.
 
 Example usage:
+
 ```
 /- String diagram for the equality theorem. -/
 #string_diagram MonoidalCategory.whisker_exchange

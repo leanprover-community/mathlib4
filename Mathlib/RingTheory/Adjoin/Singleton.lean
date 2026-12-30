@@ -51,7 +51,7 @@ instance : Algebra A[b] A[(algebraMap B C) b] :=
 instance : IsScalarTower A[b] A[(algebraMap B C) b] C :=
   IsScalarTower.of_algebraMap_eq' rfl
 
-/-- If the `algebraMap` injective then we have a Ring isomorphism between A[b] and A[↑b]. -/
+/-- If the `algebraMap` injective then we have a Ring isomorphism between `A[b]` and `A[↑b]`. -/
 noncomputable def RingHom.adjoinAlgebraMapEquiv [FaithfulSMul B C] :
     A[b] ≃+* A[(algebraMap B C) b] := by
   apply RingEquiv.ofBijective (RingHom.adjoinAlgebraMap b)

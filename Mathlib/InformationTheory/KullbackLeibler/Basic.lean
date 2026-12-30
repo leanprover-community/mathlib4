@@ -7,9 +7,6 @@ module
 
 public import Mathlib.InformationTheory.KullbackLeibler.KLFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kullback-Leibler divergence
 
@@ -142,7 +139,7 @@ section Real
 
 variable [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
-/-- **Gibbs' inequality**: the Kullback-Leibler divergence is nonnegative.
+/-- *Gibbs' inequality*: the Kullback-Leibler divergence is nonnegative.
 Note that since `klDiv` takes value in `ℝ≥0∞` (defined when it is finite as `ENNReal.ofReal (...)`),
 it is nonnegative by definition. This lemma proves that the argument of `ENNReal.ofReal`
 is also nonnegative. -/
@@ -333,7 +330,7 @@ lemma integral_llr_add_mul_log_nonneg (hμν : μ ≪ ν) (h_int : Integrable (l
   simpa using! h
 
 lemma mul_klFun_le_toReal_klDiv (hμν : μ ≪ ν) (h_int : Integrable (llr μ ν) μ) :
-    ν.real univ * klFun (μ.real univ / ν.real univ) ≤ (klDiv μ ν).toReal := by
+    ν.real univ * klFun (μ.real univ / ν.real univ) ≤ (klDiv μ ν).toReal :=
   calc ν.real univ * klFun (μ.real univ / ν.real univ)
   _ ≤ ∫ x, klFun (μ.rnDeriv ν x).toReal ∂ν := by
     refine mul_le_integral_rnDeriv_of_ac convexOn_klFun continuous_klFun.continuousWithinAt ?_ hμν
@@ -369,7 +366,7 @@ lemma mul_log_le_klDiv (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMeasur
 
 end Inequalities
 
-/-- **Converse Gibbs' inequality**: the Kullback-Leibler divergence between two finite measures is
+/-- *Converse Gibbs' inequality*: the Kullback-Leibler divergence between two finite measures is
 zero if and only if the two measures are equal. -/
 lemma klDiv_eq_zero_iff [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     klDiv μ ν = 0 ↔ μ = ν := by

@@ -18,9 +18,9 @@ which is defined in the file `Mathlib/CategoryTheory/Sites/DenseSubsite/Basic.le
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.2.
-* https://ncatlab.org/nlab/show/dense+sub-site
-* https://ncatlab.org/nlab/show/comparison+lemma
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
+* {url}`https://ncatlab.org/nlab/show/dense+sub-site`
+* {url}`https://ncatlab.org/nlab/show/comparison+lemma`
 -/
 
 public section

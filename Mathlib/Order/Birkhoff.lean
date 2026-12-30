@@ -23,9 +23,11 @@ This file proves two facts which together are commonly referred to as "Birkhoff 
 ## Main declarations
 
 For a finite nonempty partial order `α`:
+
 * `OrderEmbedding.supIrredLowerSet`: `α` is isomorphic to the order of its irreducible lower sets.
 
 If `α` is moreover a distributive lattice:
+
 * `OrderIso.lowerSetSupIrred`: `α` is isomorphic to the lattice of lower sets of its irreducible
   elements.
 * `OrderEmbedding.birkhoffSet`, `OrderEmbedding.birkhoffFinset`: Order embedding of `α` into the
@@ -44,7 +46,7 @@ partial orders. TODO: extend to morphisms.
 
 ## References
 
-* [G. Birkhoff, *Rings of sets*][birkhoff1937]
+* {cite "birkhoff1937"}[G. Birkhoff, _Rings of sets_]
 
 ## Tags
 
@@ -86,10 +88,10 @@ end LowerSet
 
 namespace OrderEmbedding
 
-/-- The **Birkhoff Embedding** of a finite partial order as sup-irreducible elements in its
+/-- The *Birkhoff Embedding* of a finite partial order as sup-irreducible elements in its
 lattice of lower sets. -/
 @[to_dual
-/-- The **Birkhoff Embedding** of a finite partial order as inf-irreducible elements in its
+/-- The *Birkhoff Embedding* of a finite partial order as inf-irreducible elements in its
 lattice of lower sets. -/]
 def supIrredLowerSet : α ↪o {s : LowerSet α // SupIrred s} where
   toFun a := ⟨Iic a, supIrred_Iic _⟩
@@ -110,10 +112,10 @@ end OrderEmbedding
 namespace OrderIso
 variable [Finite α]
 
-/-- **Birkhoff Representation for partial orders.** Any partial order is isomorphic
+/-- *Birkhoff Representation for partial orders.* Any partial order is isomorphic
 to the partial order of sup-irreducible elements in its lattice of lower sets. -/
 @[to_dual
-/-- **Birkhoff Representation for partial orders.** Any partial order is isomorphic
+/-- *Birkhoff Representation for partial orders.* Any partial order is isomorphic
 to the partial order of inf-irreducible elements in its lattice of upper sets. -/]
 noncomputable def supIrredLowerSet : α ≃o {s : LowerSet α // SupIrred s} :=
   RelIso.ofSurjective _ OrderEmbedding.supIrredLowerSet_surjective
@@ -145,7 +147,7 @@ section DistribLattice
 variable [DistribLattice α] [Fintype α] [@DecidablePred α SupIrred]
 
 open scoped Classical in
-/-- **Birkhoff Representation for finite distributive lattices**. Any nonempty finite distributive
+/-- *Birkhoff Representation for finite distributive lattices*. Any nonempty finite distributive
 lattice is isomorphic to the lattice of lower sets of its sup-irreducible elements. -/
 noncomputable def OrderIso.lowerSetSupIrred [OrderBot α] : α ≃o LowerSet {a : α // SupIrred a} :=
   Equiv.toOrderIso
@@ -167,7 +169,7 @@ noncomputable def OrderIso.lowerSetSupIrred [OrderBot α] : α ≃o LowerSet {a 
 
 namespace OrderEmbedding
 
-/-- **Birkhoff's Representation Theorem**. Any finite distributive lattice can be embedded in a
+/-- *Birkhoff's Representation Theorem*. Any finite distributive lattice can be embedded in a
 powerset lattice. -/
 noncomputable def birkhoffSet : α ↪o Set {a : α // SupIrred a} := by
   by_cases! h : IsEmpty α
@@ -175,7 +177,7 @@ noncomputable def birkhoffSet : α ↪o Set {a : α // SupIrred a} := by
   have := Fintype.toOrderBot α
   exact OrderIso.lowerSetSupIrred.toOrderEmbedding.trans ⟨⟨_, SetLike.coe_injective⟩, Iff.rfl⟩
 
-/-- **Birkhoff's Representation Theorem**. Any finite distributive lattice can be embedded in a
+/-- *Birkhoff's Representation Theorem*. Any finite distributive lattice can be embedded in a
 powerset lattice. -/
 noncomputable def birkhoffFinset : α ↪o Finset {a : α // SupIrred a} :=
   birkhoffSet.trans Fintype.finsetOrderIsoSet.symm.toOrderEmbedding
@@ -215,7 +217,7 @@ end OrderEmbedding
 
 namespace LatticeHom
 
-/-- **Birkhoff's Representation Theorem**. Any finite distributive lattice can be embedded in a
+/-- *Birkhoff's Representation Theorem*. Any finite distributive lattice can be embedded in a
 powerset lattice. -/
 noncomputable def birkhoffSet : LatticeHom α (Set {a : α // SupIrred a}) where
   toFun := OrderEmbedding.birkhoffSet
@@ -223,7 +225,7 @@ noncomputable def birkhoffSet : LatticeHom α (Set {a : α // SupIrred a}) where
   map_inf' := OrderEmbedding.birkhoffSet_inf
 
 open scoped Classical in
-/-- **Birkhoff's Representation Theorem**. Any finite distributive lattice can be embedded in a
+/-- *Birkhoff's Representation Theorem*. Any finite distributive lattice can be embedded in a
 powerset lattice. -/
 noncomputable def birkhoffFinset : LatticeHom α (Finset {a : α // SupIrred a}) where
   toFun := OrderEmbedding.birkhoffFinset

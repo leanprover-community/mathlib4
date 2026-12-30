@@ -31,7 +31,7 @@ C⋆algebras `F : Cpct → CommCStarAlg := X ↦ C(X, ℂ)` and
 
 Then `η₁ : id → F ∘ G := gelfandStarTransform` and
 `η₂ : id → G ∘ F := WeakDual.CharacterSpace.homeoEval` are the natural isomorphisms implementing
-**Gelfand Duality**, i.e., the (contravariant) equivalence of these categories.
+*Gelfand Duality*, i.e., the (contravariant) equivalence of these categories.
 
 ## Main definitions
 
@@ -54,7 +54,7 @@ Then `η₁ : id → F ∘ G := gelfandStarTransform` and
 ## TODO
 
 * After defining the category of commutative unital C⋆-algebras, bundle the existing unbundled
-  **Gelfand duality** into an actual equivalence (duality) of categories associated to the
+  *Gelfand duality* into an actual equivalence (duality) of categories associated to the
   functors `C(·, ℂ)` and `characterSpace ℂ ·` and the natural isomorphisms `gelfandStarTransform`
   and `WeakDual.CharacterSpace.homeoEval`.
 
@@ -152,7 +152,6 @@ theorem gelfandTransform_isometry : Isometry (gelfandTransform ℂ A) := by
   simp only [ENNReal.coe_inj, CStarRing.nnNorm_star_mul_self, ← sq] at this
   simpa only [NNReal.sqrt_sq] using! congr((NNReal.sqrt $this : ℝ))
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The Gelfand transform is bijective when the algebra is a C⋆-algebra over `ℂ`. -/
 theorem gelfandTransform_bijective : Function.Bijective (gelfandTransform ℂ A) := by
   refine ⟨(gelfandTransform_isometry A).injective, ?_⟩
@@ -166,7 +165,7 @@ theorem gelfandTransform_bijective : Function.Bijective (gelfandTransform ℂ A)
         use star a
         ext1 φ
         dsimp
-        simp only [map_star, RCLike.star_def] }
+        simp [map_star] }
   suffices rng = ⊤ from
     fun x => show x ∈ rng from this.symm ▸ StarSubalgebra.mem_top
   /- Because the `gelfandTransform ℂ A` is an isometry, it has closed range, and so by the
@@ -235,13 +234,13 @@ lemma norm_add (h : a ⋆⟂ b) : ‖a + b‖ = max ‖a‖ ‖b‖ := by
   · simpa using h'.mul_star_eq_zero
 
 lemma nnNorm_add (h : a ⋆⟂ b) : ‖a + b‖₊ = max ‖a‖₊ ‖b‖₊ :=
-  Subtype.ext <| h.norm_add
+  Nonneg.ext <| h.norm_add
 
 lemma norm_sub (h : a ⋆⟂ b) : ‖a - b‖ = max ‖a‖ ‖b‖ := by
   simpa [sub_eq_add_neg] using h.neg_right.norm_add
 
 lemma nnNorm_sub (h : a ⋆⟂ b) : ‖a - b‖₊ = max ‖a‖₊ ‖b‖₊ :=
-  Subtype.ext <| h.norm_sub
+  Nonneg.ext <| h.norm_sub
 
 open scoped Function in
 lemma nnNorm_sum {ι : Type*} {s : Finset ι} {f : ι → A}

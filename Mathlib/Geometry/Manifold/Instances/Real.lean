@@ -20,6 +20,7 @@ whenever `x < y`. As a corollary, a product `M × [x, y]` with a manifold `M` wi
 has boundary `M × {x, y}`.
 
 More specifically, we introduce
+
 * `modelWithCornersEuclideanHalfSpace n :
   ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n)` for the model space
   used to define `n`-dimensional real manifolds with boundary
@@ -30,6 +31,7 @@ More specifically, we introduce
 ## Notation
 
 In the scope `Manifold`, we introduce the notations
+
 * `𝓡 n` for the identity model with corners on `EuclideanSpace ℝ (Fin n)`
 * `𝓡∂ n` for `modelWithCornersEuclideanHalfSpace n`.
 
@@ -292,7 +294,7 @@ lemma range_modelWithCornersEuclideanHalfSpace (n : ℕ) [NeZero n] :
     range (𝓡∂ n) = { y | 0 ≤ y 0 } := range_euclideanHalfSpace n
 
 lemma interior_range_modelWithCornersEuclideanHalfSpace (n : ℕ) [NeZero n] :
-    interior (range (𝓡∂ n)) = { y | 0 < y 0 } := by
+    interior (range (𝓡∂ n)) = { y | 0 < y 0 } :=
   calc interior (range (𝓡∂ n))
     _ = interior ({ y | 0 ≤ y 0}) := by
       congr 1
@@ -300,7 +302,7 @@ lemma interior_range_modelWithCornersEuclideanHalfSpace (n : ℕ) [NeZero n] :
     _ = { y | 0 < y 0 } := interior_halfSpace _ _ _
 
 lemma frontier_range_modelWithCornersEuclideanHalfSpace (n : ℕ) [NeZero n] :
-    frontier (range (𝓡∂ n)) = { y | 0 = y 0 } := by
+    frontier (range (𝓡∂ n)) = { y | 0 = y 0 } :=
   calc frontier (range (𝓡∂ n))
     _ = frontier ({ y | 0 ≤ y 0 }) := by
       congr 1
@@ -326,7 +328,7 @@ lemma range_modelWithCornersEuclideanQuadrant (n : ℕ) :
     range (𝓡c n) = { y | ∀ i, 0 ≤ y i } := range_euclideanQuadrant n
 
 lemma interior_range_modelWithCornersEuclideanQuadrant (n : ℕ) :
-    interior (range (𝓡c n)) = { y | ∀ i, 0 < y i } := by
+    interior (range (𝓡c n)) = { y | ∀ i, 0 < y i } :=
   calc interior (range (𝓡c n))
     _ = interior ({ y | ∀ i, 0 ≤ y i}) := by
       congr 1
@@ -334,7 +336,7 @@ lemma interior_range_modelWithCornersEuclideanQuadrant (n : ℕ) :
     _ = { y | ∀ i, 0 < y i } := interior_quadrant _ _
 
 lemma frontier_range_modelWithCornersEuclideanQuadrant (n : ℕ) :
-    frontier (range (𝓡c n)) = { y | (∀ i : Fin n, 0 ≤ y i) ∧ ∃ i : Fin n, 0 = y i } := by
+    frontier (range (𝓡c n)) = { y | (∀ i : Fin n, 0 ≤ y i) ∧ ∃ i : Fin n, 0 = y i } :=
   calc frontier (range (𝓡c n))
     _ = frontier ({ y | ∀ i, 0 ≤ y i }) := by
       congr
@@ -532,7 +534,7 @@ lemma boundary_Icc : (𝓡∂ 1).boundary (Icc x y) = {⊥, ⊤} := by
   rcases Set.eq_endpoints_or_mem_Ioo_of_mem_Icc p.property with (hp | hp | hp)
   · have : p = ⊥ := SetCoe.ext hp
     rw [this]
-    apply iff_of_true Icc_isBoundaryPoint_bot (mem_insert ⊥ {⊤})
+    apply iff_of_true Icc_isBoundaryPoint_bot (mem_insert_self ⊥ {⊤})
   · have : p = ⊤ := SetCoe.ext hp
     rw [this]
     apply iff_of_true Icc_isBoundaryPoint_top (mem_insert_of_mem ⊥ rfl)

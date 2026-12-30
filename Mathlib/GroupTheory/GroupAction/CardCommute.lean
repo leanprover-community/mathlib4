@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 
 import Mathlib.GroupTheory.Coset.Card
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of group actions involving quotient groups
 
@@ -42,11 +39,11 @@ variable [Group α] [MulAction α β]
 
 local notation "Ω" => Quotient <| orbitRel α β
 
-/-- **Class formula** for a finite group acting on a finite type. See
+/-- *Class formula* for a finite group acting on a finite type. See
 `MulAction.card_eq_sum_card_group_div_card_stabilizer` for a specialized version using
 `Quotient.out`. -/
 @[to_additive
-      /-- **Class formula** for a finite group acting on a finite type. See
+      /-- *Class formula* for a finite group acting on a finite type. See
       `AddAction.card_eq_sum_card_addGroup_div_card_stabilizer` for a specialized version using
       `Quotient.out`. -/]
 theorem card_eq_sum_card_group_div_card_stabilizer' [Fintype α] [Fintype β] [Fintype Ω]
@@ -62,8 +59,8 @@ theorem card_eq_sum_card_group_div_card_stabilizer' [Fintype α] [Fintype β] [F
     simp_rw [this, ← Fintype.card_sigma,
       Fintype.card_congr (selfEquivSigmaOrbitsQuotientStabilizer' α β hφ)]
 
-/-- **Class formula** for a finite group acting on a finite type. -/
-@[to_additive /-- **Class formula** for a finite group acting on a finite type. -/]
+/-- *Class formula* for a finite group acting on a finite type. -/
+@[to_additive /-- *Class formula* for a finite group acting on a finite type. -/]
 theorem card_eq_sum_card_group_div_card_stabilizer [Fintype α] [Fintype β] [Fintype Ω]
     [∀ b : β, Fintype <| stabilizer α b] :
     Fintype.card β = ∑ ω : Ω, Fintype.card α / Fintype.card (stabilizer α ω.out) :=

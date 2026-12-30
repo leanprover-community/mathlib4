@@ -27,7 +27,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
 * `PointwiseConvergenceCLM.tendsto_iff_forall_tendsto`: In the topology of pointwise convergence,
   `a` converges to `a₀` iff for every `x : E` the map `a · x` converges to `a₀ x`.
-* `PointwiseConvergenceCLM.continuous_of_continuous_eval`: A map to `g : α → E →SLₚₜ[σ] F` is
+* `PointwiseConvergenceCLM.continuous_of_continuous_eval`: A map to `g : X → E →SLₚₜ[σ] F` is
   continuous if for every `x : E` the evaluation `g · x` is continuous.
 
 ## Notation
@@ -39,7 +39,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
 /-! ### Topology of pointwise convergence -/
 
-variable {α ι : Type*} [TopologicalSpace α]
+variable {X ι : Type*} [TopologicalSpace X]
 variable {𝕜 𝕜₁ 𝕜₂ 𝕜₃ : Type*} [NormedField 𝕜] [NormedField 𝕜₁] [NormedField 𝕜₂] [NormedField 𝕜₃]
 variable {σ : 𝕜₁ →+* 𝕜₂} {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ]
 variable {E F Fᵤ G : Type*} [AddCommGroup E] [TopologicalSpace E]
@@ -52,7 +52,7 @@ open Set Topology
 
 variable (σ E F) in
 /-- The space of continuous linear maps equipped with the topology of pointwise convergence,
-sometimes also called the *strong operator topology*. We avoid this terminology since so many other
+sometimes also called the _strong operator topology_. We avoid this terminology since so many other
 things share similar names, and using "pointwise convergence" in the name is more informative.
 
 This topology is also known as the weak⋆-topology in the case that `σ = RingHom.id 𝕜` and `F = 𝕜` -/
@@ -126,12 +126,12 @@ def evalCLM [ContinuousConstSMul 𝕜₂ F] (a : E) : (E →SLₚₜ[σ] F) →L
 
 /-- A map to `E →SLₚₜ[σ] F` is continuous if for every `x : E` the evaluation `g · x` is
 continuous. -/
-theorem continuous_of_continuous_eval {g : α → E →SLₚₜ[σ] F}
+theorem continuous_of_continuous_eval {g : X → E →SLₚₜ[σ] F}
     (h : ∀ x, Continuous (g · x)) : Continuous g := by
   simp [(PointwiseConvergenceCLM.isEmbedding_coeFn σ E F).continuous_iff, continuous_pi_iff, h]
 
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map for the pointwise
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
 convergence topology. -/
 @[simps! apply]
 def precomp [ContinuousConstSMul 𝕜₃ G] (L : E →SL[σ] F) : (F →SLₚₜ[τ] G) →L[𝕜₃] E →SLₚₜ[ρ] G where
@@ -140,7 +140,7 @@ def precomp [ContinuousConstSMul 𝕜₃ G] (L : E →SL[σ] F) : (F →SLₚₜ
     {(S : Set F) | Finite S} L (fun S hS ↦ letI : Finite S := hS; Finite.Set.finite_image _ _)
 
 variable (E) in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map for the pointwise
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
 convergence topology. -/
 @[simps! apply]
 def postcomp [ContinuousConstSMul 𝕜₂ F] [ContinuousConstSMul 𝕜₃ G] (L : F →SL[τ] G) :

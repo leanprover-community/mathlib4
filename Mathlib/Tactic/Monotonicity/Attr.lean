@@ -8,7 +8,7 @@ module
 public meta import Lean.LabelAttribute
 public import Mathlib.Init
 
-/-! # The @[mono] attribute -/
+/-! # The `@[mono]` attribute -/
 
 public meta section
 

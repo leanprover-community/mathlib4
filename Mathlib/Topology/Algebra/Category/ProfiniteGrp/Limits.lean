@@ -20,10 +20,8 @@ its quotients by open normal subgroups.
 
 * `toFiniteQuotientFunctor` : The functor from `OpenNormalSubgroup P` to `FiniteGrp`
   sending an open normal subgroup `U` to `P ⧸ U`, where `P : ProfiniteGrp`.
-
 * `toLimit` : The continuous homomorphism from a profinite group `P` to
   the projective limit of its quotients by open normal subgroups ordered by inclusion.
-
 * `ContinuousMulEquivLimittoFiniteQuotientFunctor` : The `toLimit` is a
   `ContinuousMulEquiv`
 
@@ -82,7 +80,7 @@ lemma toLimitFun_continuous (P : ProfiniteGrp.{u}) : Continuous (toLimitFun P) :
   convert IsOpen.leftCoset H.toOpenSubgroup.isOpen' (Quotient.out i)
   ext x
   simp only [Set.mem_preimage, Set.mem_singleton_iff]
-  nth_rw 1 [← QuotientGroup.out_eq' i, eq_comm, QuotientGroup.eq]
+  nth_rw 1 [← QuotientGroup.out_eq i, eq_comm, QuotientGroup.eq]
   exact Iff.symm (Set.mem_smul_set_iff_inv_smul_mem)
 
 /-- The morphism in the category of `ProfiniteGrp` from a profinite group `P` to
