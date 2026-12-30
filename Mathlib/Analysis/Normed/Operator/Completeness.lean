@@ -20,9 +20,9 @@ version of the Banach-Alaoglu theorem (`ContinuousLinearMap.isCompact_image_coe_
 
 suppress_compilation
 
-open Bornology Metric Set Real
+open Bornology Metric Set
 open Filter hiding map_smul
-open scoped NNReal Topology Uniformity
+open scoped Topology
 
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
 variable {𝕜 𝕜₂ E F : Type*}

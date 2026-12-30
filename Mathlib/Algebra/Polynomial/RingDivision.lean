@@ -23,8 +23,6 @@ assert_not_exists Ideal.map
 
 noncomputable section
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w z

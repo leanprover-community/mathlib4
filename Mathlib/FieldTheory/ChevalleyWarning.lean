@@ -44,8 +44,6 @@ section FiniteField
 
 open MvPolynomial
 
-open Function hiding eval
-
 open Finset FiniteField
 
 variable {K σ ι : Type*} [Fintype K] [Field K] [Fintype σ] [DecidableEq σ]

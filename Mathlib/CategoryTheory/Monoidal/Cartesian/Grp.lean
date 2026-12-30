@@ -20,7 +20,8 @@ showing that it is fully faithful and its (essential) image is the representable
 
 assert_not_exists Field
 
-open CategoryTheory MonoidalCategory Limits Opposite CartesianMonoidalCategory MonObj
+open CategoryTheory Opposite CartesianMonoidalCategory MonObj
+open scoped MonoidalCategory
 
 namespace CategoryTheory
 universe w v u

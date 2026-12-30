@@ -87,7 +87,7 @@ We will need to refer to this consistently and choose the following formulation:
 
 local notation "‖" x "‖" => Fintype.card x
 
-open Finset SimpleGraph
+open Finset
 
 variable {α : Type*} {a b c : α} {s : Finset α} {G : SimpleGraph α} {r k : ℕ}
 

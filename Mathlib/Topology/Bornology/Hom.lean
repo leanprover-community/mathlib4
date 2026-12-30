@@ -26,7 +26,7 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-open Bornology Filter Function Set
+open Bornology Filter Function
 
 variable {F α β γ δ : Type*}
 

@@ -14,8 +14,6 @@ public import Mathlib.Topology.Separation.Basic
 
 public section
 
-open Filter
-
 variable {X : Type*} [TopologicalSpace X]
 
 @[simp]

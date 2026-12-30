@@ -503,8 +503,6 @@ theorem disjoint_span_of_linearIndepOn_id_union {s t : Set M} (hdj : Disjoint s 
     (hli : LinearIndepOn R id (s ∪ t)) : Disjoint (span R s) (span R t) :=
   ((linearIndepOn_id_union_iff hdj).mp hli).2.2
 
-open LinearMap
-
 theorem LinearIndepOn.image {s : Set M} {f : M →ₗ[R] M'}
     (hs : LinearIndepOn R id s) (hf_inj : Disjoint (span R s) (LinearMap.ker f)) :
     LinearIndepOn R id (f '' s) :=

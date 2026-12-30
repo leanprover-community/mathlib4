@@ -191,7 +191,7 @@ theorem gelfandRadiusNorm_nonneg (x : L) : 0 ≤ gelfandRadiusNorm K L x := by
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 /-- The `positivity` extension which identifies expressions of the form `gelfandRadiusNorm a`. -/
 @[positivity gelfandRadiusNorm _ _ _]
 meta def evalGelfandRadiusNorm : PositivityExt where eval {u α} _ pα? e :=

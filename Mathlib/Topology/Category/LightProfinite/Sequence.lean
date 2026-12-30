@@ -17,7 +17,7 @@ This file defines the light profinite set `ℕ∪{∞}`, defined as the one poin
 
 @[expose] public section
 
-open CategoryTheory OnePoint TopologicalSpace Topology
+open OnePoint TopologicalSpace Topology
 
 namespace LightProfinite
 
@@ -60,8 +60,6 @@ instance : Countable ℕ∪{∞} := (inferInstance : Countable <| Option _)
 instance : Coe ℕ ℕ∪{∞} := optionCoe
 
 open Filter
-
-open scoped Topology
 
 lemma continuous_iff_convergent {Y : Type*} [TopologicalSpace Y] (f : ℕ∪{∞} → Y) :
     Continuous f ↔ Tendsto (fun x : ℕ ↦ f x) atTop (𝓝 (f ∞)) :=

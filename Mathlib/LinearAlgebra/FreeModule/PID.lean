@@ -92,7 +92,7 @@ theorem dvd_generator_iff {R : Type*} [CommSemiring R] {I : Ideal R} [I.IsPrinci
 
 section PrincipalIdealDomain
 
-open Submodule.IsPrincipal Set Submodule
+open Set Submodule
 
 variable {ι : Type*} {R : Type*} [CommRing R]
 variable {M : Type*} [AddCommGroup M] [Module R M] {b : ι → M}

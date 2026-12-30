@@ -29,8 +29,7 @@ cofinality of the ordinal `o` when viewed as a linear order.
 
 public noncomputable section
 
-open Function Cardinal Set Order
-open scoped Ordinal
+open Cardinal Set Order
 
 universe u v w
 

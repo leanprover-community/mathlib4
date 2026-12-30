@@ -206,8 +206,6 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
 
-open scoped Pointwise
-
 variable {I : Ideal R} {N : Submodule R M}
 
 theorem smul_eq_map₂ : I • N = Submodule.map₂ (LinearMap.lsmul R M) I N :=
@@ -772,7 +770,7 @@ theorem mul_eq_inf_of_isCoprime (coprime : IsCoprime I J) : I * J = I ⊓ J :=
 theorem mul_eq_inf_of_coprime (h : I ⊔ J = ⊤) : I * J = I ⊓ J :=
   mul_eq_inf_of_isCoprime (isCoprime_iff_sup_eq.mpr h)
 
-open Function
+open scoped Function
 theorem prod_eq_iInf_of_pairwise_isCoprime {s : Finset ι} {J : ι → Ideal R}
     (hp : (s : Set ι).Pairwise (IsCoprime on J)) :
     ∏ i ∈ s, J i = ⨅ i ∈ s, J i := by
@@ -1316,8 +1314,6 @@ lemma smul_le_span (s : Set R) (I : Ideal R) : s • I ≤ Ideal.span s := by
   simp [← Submodule.set_smul_top_eq_span, smul_le_smul_left]
 
 variable {A B} [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
-
-open Submodule
 
 instance algebraIdeal : Algebra (Ideal R) (Submodule R A) where
   __ := moduleSubmodule

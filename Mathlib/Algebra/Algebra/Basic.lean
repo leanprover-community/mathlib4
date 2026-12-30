@@ -193,8 +193,6 @@ end Ring
 
 end Algebra
 
-open scoped Algebra
-
 namespace Module
 
 variable (R : Type u) (S : Type v) (M : Type w)

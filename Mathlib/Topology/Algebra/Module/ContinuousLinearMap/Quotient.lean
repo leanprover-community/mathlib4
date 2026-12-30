@@ -39,8 +39,6 @@ variable {R R₂ : Type*} [Ring R] [Ring R₂] {σ : R →+* R₂} {M M₂ : Typ
   [TopologicalSpace M₂] [AddCommGroup M₂] [Module R₂ M₂]
   (S : Submodule R M)
 
-open ContinuousLinearMap
-
 /-- `Submodule.mkQ` as a `ContinuousLinearMap`. -/
 def mkQL : M →L[R] M ⧸ S where
   toLinearMap := S.mkQ

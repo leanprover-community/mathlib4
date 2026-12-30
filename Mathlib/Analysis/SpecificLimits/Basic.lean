@@ -27,7 +27,8 @@ assert_not_exists Module.Basis NormedSpace
 
 noncomputable section
 
-open Set Function Filter Finset Metric Nat uniformity NNReal ENNReal
+open Set Filter Finset Nat
+open scoped NNReal ENNReal
 
 open scoped Topology
 

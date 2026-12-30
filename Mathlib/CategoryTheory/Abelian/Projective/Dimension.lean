@@ -33,7 +33,8 @@ universe w v u
 
 namespace CategoryTheory
 
-open Abelian Limits ZeroObject
+open Abelian Limits
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 

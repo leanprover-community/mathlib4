@@ -21,9 +21,8 @@ bounded linear map between Banach spaces has a bounded inverse.
 
 @[expose] public section
 
-open Function Metric Set Filter Finset Topology NNReal
-
-open LinearMap (range ker)
+open Function Metric Set Filter Finset Topology
+open scoped NNReal
 
 variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜'] {σ : 𝕜 →+* 𝕜'}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -638,7 +637,6 @@ lemma _root_.AntilipschitzWith.completeSpace_range_clm {f : E →SL[σ] F} {c : 
 
 variable [RingHomInvPair σ' σ] [RingHomIsometric σ] [RingHomIsometric σ']
 
-open Function
 lemma bijective_iff_dense_range_and_antilipschitz (f : E →SL[σ] F) :
     Bijective f ↔ f.range.topologicalClosure = ⊤ ∧ ∃ c, AntilipschitzWith c f := by
   refine ⟨fun h ↦ ⟨?eq_top, ?anti⟩, fun ⟨hd, c, hf⟩ ↦ ⟨hf.injective, ?surj⟩⟩

@@ -45,7 +45,8 @@ Plenty of the results hold for general finitely generated modules (see
 
 universe u v v' w
 
-open Cardinal Function Module Submodule
+open Function Module Submodule
+open scoped Cardinal
 
 variable {K : Type u} {V : Type v}
 
@@ -183,8 +184,6 @@ end ZeroRank
 
 namespace Submodule
 
-open Module
-
 section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
@@ -281,8 +280,6 @@ theorem eq_of_le_of_finrank_eq (h_le : F ≤ E) (h_finrank : finrank K F = finra
 end Subalgebra
 
 namespace LinearMap
-
-open Module
 
 section DivisionRing
 
@@ -405,8 +402,6 @@ end LinearMap
 
 namespace LinearEquiv
 
-open Module
-
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable [FiniteDimensional K V]
 
@@ -472,7 +467,7 @@ theorem isUnit_iff_range_eq_top [FiniteDimensional K V] (f : V →ₗ[K] V) :
 
 end LinearMap
 
-open FiniteDimensional Module
+open FiniteDimensional
 
 section
 
@@ -531,8 +526,6 @@ section DivisionRing
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 
 section Span
-
-open Submodule
 
 theorem finrank_span_singleton {v : V} (hv : v ≠ 0) : finrank K (K ∙ v) = 1 := by
   apply le_antisymm

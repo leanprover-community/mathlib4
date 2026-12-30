@@ -85,8 +85,6 @@ convention:
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Preadditive
 
 open CategoryTheory.Limits
@@ -118,8 +116,6 @@ attribute [instance 100] Abelian.has_finite_products
 attribute [instance 100] Abelian.has_kernels Abelian.has_cokernels
 
 end CategoryTheory
-
-open CategoryTheory
 
 /-!
 We begin by providing an alternative constructor:

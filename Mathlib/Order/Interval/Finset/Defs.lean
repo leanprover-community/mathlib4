@@ -455,7 +455,7 @@ end Lattice
 end Finset
 
 namespace Mathlib.Meta
-open Lean Elab Term Meta Batteries.ExtendedBinder
+open Lean Elab Term
 
 /--
 Elaborate set builder notation for `Finset`.

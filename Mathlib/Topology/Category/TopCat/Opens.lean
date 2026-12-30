@@ -438,8 +438,6 @@ end Topology.IsInducing
 
 namespace TopologicalSpace.Opens
 
-open TopologicalSpace
-
 @[simp]
 theorem isOpenEmbedding_obj_top {X : TopCat.{u}} (U : Opens X) :
     U.isOpenEmbedding.functor.obj ⊤ = U := by

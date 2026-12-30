@@ -33,7 +33,7 @@ basis, bases
 
 @[expose] public section
 
-open Function Module Set Submodule
+open Function Module Set
 
 variable {ι : Type*} {ι' : Type*} {K : Type*} {V : Type*} {V' : Type*}
 
@@ -304,7 +304,7 @@ theorem LinearMap.exists_extend_of_notMem {p : Submodule K V} {v : V} (f : p →
   · have := LinearPMap.supSpanSingleton_apply_self ⟨p, f⟩ y hv
     simpa using! congr($hg _).trans this
 
-open Submodule LinearMap
+open LinearMap
 
 theorem Submodule.exists_le_ker_of_notMem {p : Submodule K V} {v : V} (hv : v ∉ p) :
     ∃ f : V →ₗ[K] K, f v ≠ 0 ∧ p ≤ ker f := by
@@ -339,7 +339,7 @@ end DivisionRing
 
 section Field
 
-open Submodule LinearMap Module
+open Submodule LinearMap
 
 variable {K : Type*} {V : Type*} [Field K] [AddCommGroup V] [Module K V]
 

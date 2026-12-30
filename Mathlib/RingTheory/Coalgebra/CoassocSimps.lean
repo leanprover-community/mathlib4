@@ -44,7 +44,7 @@ open TensorProduct
 open LinearMap (id)
 open Coalgebra
 
-open Qq
+open scoped Qq
 namespace CoassocSimps
 
 variable {R A M N P M' N' P' Q M₁ M₂ M₃ N₁ N₂ N₃ : Type*}

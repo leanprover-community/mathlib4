@@ -680,8 +680,6 @@ end Semiring
 
 section CommSemiring
 
-open Finset
-
 variable [CommSemiring R]
 
 @[to_additive (dont_translate := R)]

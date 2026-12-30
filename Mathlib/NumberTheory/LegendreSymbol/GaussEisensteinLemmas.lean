@@ -24,8 +24,6 @@ public section
 
 open Finset Nat
 
-open scoped Nat
-
 section GaussEisenstein
 
 namespace ZMod

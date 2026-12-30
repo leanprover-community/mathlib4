@@ -24,7 +24,7 @@ respectively.
 
 @[expose] public section
 
-open Function Set
+open Function
 
 namespace Subgroup
 variable {G H : Type*} [Group G] [Group H] {I : Subgroup (G × H)}

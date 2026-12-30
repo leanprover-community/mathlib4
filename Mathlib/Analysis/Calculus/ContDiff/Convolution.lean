@@ -26,10 +26,10 @@ Criteria for a convolution of functions to be differentiable.
 -/
 
 public section
-open Set Function Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
+open Set Function Filter MeasureTheory.Measure
 
-open Bornology ContinuousLinearMap Metric Topology
-open scoped Pointwise NNReal Filter
+open Bornology Metric Topology
+open scoped Pointwise
 
 universe u𝕜 uG uE uE' uE'' uF uF' uF'' uP
 

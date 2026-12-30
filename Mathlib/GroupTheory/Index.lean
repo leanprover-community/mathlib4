@@ -12,6 +12,7 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+import Mathlib.Order.Interval.Set.Nat
 
 /-!
 # Index of a Subgroup
@@ -912,8 +913,6 @@ end FiniteIndex
 end Subgroup
 
 section Pointwise
-
-open scoped Pointwise
 
 variable {G H : Type*} [Group H] (h : H)
 

@@ -844,7 +844,7 @@ end FormalMultilinearSeries
 
 namespace HasFPowerSeriesOnBall
 
-open FormalMultilinearSeries ENNReal Nat
+open FormalMultilinearSeries Nat
 
 variable {p : FormalMultilinearSeries 𝕜 E F} {f : E → F} {x : E} {r : ℝ≥0∞}
   (h : HasFPowerSeriesOnBall f p x r) (y : E)
@@ -853,8 +853,6 @@ include h in
 theorem iteratedFDeriv_zero_apply_diag : iteratedFDeriv 𝕜 0 f x = p 0 := by
   ext
   simpa using (coeff_zero h _).symm
-
-open ContinuousLinearMap
 
 private theorem factorial_smul' {n : ℕ} : ∀ {F : Type max u v} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [CompleteSpace F] {p : FormalMultilinearSeries 𝕜 E F}

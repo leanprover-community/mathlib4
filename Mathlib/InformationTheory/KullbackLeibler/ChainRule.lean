@@ -79,8 +79,7 @@ Add a version of the chain rule for the integral form of the conditional KL dive
 
 public section
 
-open Real MeasureTheory Set ProbabilityTheory
-open scoped ENNReal
+open Real MeasureTheory ProbabilityTheory
 
 namespace InformationTheory
 
