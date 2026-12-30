@@ -483,7 +483,7 @@ def toMultiplicative : TotalAddMonoidAlgebra R M ≃+* TotalMonoidAlgebra R (Mul
   map_add' x y := by ext; simp
   map_mul' x y := by
     ext m
-    simp only [Function.comp_apply, TotalMonoidAlgebra.coeff_mul, mulAntidiagonal, sum_map]
+    simp only [Function.comp_apply, TotalMonoidAlgebra.coeff_mul]
     exact coeff_mul x y m.toAdd
 
 @[simp]
