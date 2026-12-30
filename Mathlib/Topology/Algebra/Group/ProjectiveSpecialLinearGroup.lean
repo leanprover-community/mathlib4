@@ -14,6 +14,8 @@ public import Mathlib.Topology.Algebra.Projectivization
 # The action of the projective special linear group on projective space is continuous
 -/
 
+public section
+
 open scoped LinearAlgebra.Projectivization
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n]
