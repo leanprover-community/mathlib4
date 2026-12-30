@@ -486,7 +486,7 @@ end
 
 section ModelWithCornersProd
 
-/-- Given two model_with_corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
+/-- Given two models with corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
 corners `I.prod I'` on `(E × E', ModelProd H H')`. This appears in particular for the manifold
 structure on the tangent bundle to a manifold modelled on `(E, H)`: it will be modelled on
 `(E × E, H × E)`. See {library_note}`Manifold type tags` for explanation about `ModelProd H H'`

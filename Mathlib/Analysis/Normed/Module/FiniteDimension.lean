@@ -441,14 +441,14 @@ theorem exists_seq_norm_le_one_le_norm_sub (h : ¬FiniteDimensional 𝕜 E) :
 
 variable (𝕜)
 
-/-- **Riesz's theorem**: if a closed ball with center zero of positive radius is compact in a vector
+/-- *Riesz's theorem*: if a closed ball with center zero of positive radius is compact in a vector
 space, then the space is finite-dimensional. -/
 theorem FiniteDimensional.of_isCompact_closedBall₀ {V : Type*} [NormedAddCommGroup V] [Module 𝕜 V]
     [ContinuousSMul 𝕜 V] {r : ℝ} (rpos : 0 < r) (h : IsCompact (Metric.closedBall (0 : V) r)) :
     FiniteDimensional 𝕜 V :=
   .of_totallyBounded_nhds_zero 𝕜 (Metric.closedBall_mem_nhds 0 rpos) h.totallyBounded
 
-/-- **Riesz's theorem**: if a closed ball of positive radius is compact in a vector space, then the
+/-- *Riesz's theorem*: if a closed ball of positive radius is compact in a vector space, then the
 space is finite-dimensional. -/
 theorem FiniteDimensional.of_isCompact_closedBall {V : Type*} [NormedAddCommGroup V] [Module 𝕜 V]
     [ContinuousSMul 𝕜 V] {r : ℝ} (rpos : 0 < r) {c : V} (h : IsCompact (Metric.closedBall c r)) :

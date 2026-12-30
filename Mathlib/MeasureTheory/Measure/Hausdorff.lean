@@ -155,7 +155,7 @@ theorem finset_iUnion_of_pairwise_separated (hm : IsMetric μ) {I : Finset ι} {
       Metric.AreSeparated.finset_iUnion_right fun j hj =>
         hI i (Or.inl rfl) j (Or.inr hj) (ne_of_mem_of_not_mem hj hiI).symm]
 
-/-- **Carathéodory's theorem**. If `m` is a metric outer measure, then every Borel measurable set
+/-- *Carathéodory's theorem*. If `m` is a metric outer measure, then every Borel measurable set
 `t` is Carathéodory measurable: for any (not necessarily measurable) set `s` we have
 `μ (s ∩ t) + μ (s \ t) = μ s`. -/
 theorem borel_le_caratheodory (hm : IsMetric μ) : borel X ≤ μ.caratheodory := by
@@ -288,7 +288,7 @@ theorem tendsto_pre_nat (m : Set X → ℝ≥0∞) (s : Set X) :
 theorem eq_iSup_nat (m : Set X → ℝ≥0∞) : mkMetric' m = ⨆ n : ℕ, mkMetric'.pre m n⁻¹ := by
   ext1 s
   rw [iSup_apply]
-  refine tendsto_nhds_unique (mkMetric'.tendsto_pre_nat m s)
+  exact tendsto_nhds_unique (mkMetric'.tendsto_pre_nat m s)
     (tendsto_atTop_iSup fun k l hkl => mkMetric'.mono_pre_nat m hkl s)
 
 /-- `MeasureTheory.OuterMeasure.mkMetric'.pre m r` is a trimmed measure provided that
@@ -310,7 +310,7 @@ theorem mkMetric'_isMetric (m : Set X → ℝ≥0∞) : (mkMetric' m).IsMetric :
     (mkMetric'.tendsto_pre _ _) ((mkMetric'.tendsto_pre _ _).add (mkMetric'.tendsto_pre _ _)) ?_
   rw [← pos_iff_ne_zero] at r0
   filter_upwards [Ioo_mem_nhdsGT r0]
-  rintro ε ⟨_, εr⟩
+  rintro ε ⟨-, εr⟩
   refine boundedBy_union_of_top_of_nonempty_inter ?_
   rintro u ⟨x, hxs, hxu⟩ ⟨y, hyt, hyu⟩
   have : ε < ediam u := εr.trans_le ((hr x hxs y hyt).trans <| edist_le_ediam_of_mem hxu hyu)

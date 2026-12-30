@@ -326,7 +326,7 @@ end Memℓp
 The space of elements of `Π i, E i` satisfying the predicate `Memℓp`.
 -/
 
-/-- **The (little) ℓᵖ space**: the type of functions `f : Π i, E i` such that `Memℓp f p` (i.e.,
+/-- *The (little) ℓᵖ space*: the type of functions `f : Π i, E i` such that `Memℓp f p` (i.e.,
 `f` has finite `p`-norm). This is implemented as a structure bundling a function `Π i, E i` with a
 proof of `Memℓp f p`.
 

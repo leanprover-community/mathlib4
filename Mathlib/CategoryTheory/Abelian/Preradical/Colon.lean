@@ -14,7 +14,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 /-!
 # The colon construction on preradicals
 
-Given preradicals `Φ` and `Ψ` on an abelian category `C`, this file defines their **colon** `Φ : Ψ`
+Given preradicals `Φ` and `Ψ` on an abelian category `C`, this file defines their *colon* `Φ : Ψ`
 in the sense of Stenström.  Following Stenström, one can realize the colon object `r : s` evaluated
 at `X : C` as the pullback of `X ⟶ X / r X` along `s (X / r X) ⟶ X / r X`. We encode this
 categorically by constructing `Φ : Ψ` as a pullback in the category of endofunctors of the canonical

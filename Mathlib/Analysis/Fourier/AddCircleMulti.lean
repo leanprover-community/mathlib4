@@ -106,7 +106,7 @@ theorem mFourierSubalgebra_coe :
   refine .trans (fun x ↦ Submonoid.closure_induction (fun _ ↦ id) ⟨0, ?_⟩ ?_) subset_span
   · ext z
     simp [mFourier]
-  · rintro _ _ _ _ ⟨m, rfl⟩ ⟨n, rfl⟩
+  · rintro - - - - ⟨m, rfl⟩ ⟨n, rfl⟩
     refine ⟨m + n, ?_⟩
     ext z
     simp [mFourier, Finset.prod_mul_distrib]
@@ -173,7 +173,7 @@ lemma measurePreserving_equivPiIoc :
     MeasurePreserving (measurableEquivPiIoc a).symm _ _).symm
   have := Measure.map_map (μ := volume.comap Subtype.val) (.of_eval
     (f := fun (x : d → ℝ) => (fun i => x i : UnitAddTorus d))
-    (fun i => AddCircle.measurable_mk'.comp (measurable_pi_apply i)))
+    (fun i => AddCircle.measurable_mk.comp (measurable_pi_apply i)))
     measurable_subtypeVal (α := {x : d → ℝ // ∀ i, x i ∈ Ioc (a i) (a i + 1)})
   simp only [Function.comp_def] at this
   simp_rw [coe_symm_measurableEquivPiIoc, ← this]
@@ -289,7 +289,7 @@ theorem hasSum_mFourier_series_L2 (f : L²(UnitAddTorus d)) :
     HasSum (fun i ↦ mFourierCoeff f i • mFourierLp 2 i) f := by
   simpa [← coe_mFourierBasis, mFourierBasis_repr] using mFourierBasis.hasSum_repr f
 
-/-- **Parseval's identity** for inner products: for `L²` functions `f, g` on `UnitAddTorus d`, the
+/-- *Parseval's identity* for inner products: for `L²` functions `f, g` on `UnitAddTorus d`, the
 inner product of the Fourier coefficients of `f` and `g` is the inner product of `f` and `g`. -/
 theorem hasSum_prod_mFourierCoeff (f g : L²(UnitAddTorus d)) :
     HasSum (fun i ↦ conj (mFourierCoeff f i) * (mFourierCoeff g i)) (∫ t, conj (f t) * g t) := by
@@ -298,7 +298,7 @@ theorem hasSum_prod_mFourierCoeff (f g : L²(UnitAddTorus d)) :
   simp only [← mFourierBasis_repr, HilbertBasis.repr_apply_apply, inner_conj_symm,
     mul_comm (inner ℂ f _)]
 
-/-- **Parseval's identity** for norms: for an `L²` function `f` on `UnitAddTorus d`, the sum of the
+/-- *Parseval's identity* for norms: for an `L²` function `f` on `UnitAddTorus d`, the sum of the
 squared norms of the Fourier coefficients equals the `L²` norm of `f`. -/
 theorem hasSum_sq_mFourierCoeff (f : L²(UnitAddTorus d)) :
     HasSum (fun i ↦ ‖mFourierCoeff f i‖ ^ 2) (∫ t, ‖f t‖ ^ 2) := by

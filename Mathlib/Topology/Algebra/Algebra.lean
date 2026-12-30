@@ -105,7 +105,7 @@ If `R` is a discrete topological ring, then any topological ring `S` which is an
 is also a topological `R`-algebra.
 
 NB: This could be an instance but the signature makes it very expensive in search.
-See https://github.com/leanprover-community/mathlib4/pull/15339
+See {url}`https://github.com/leanprover-community/mathlib4/pull/15339`
 for the regressions caused by making this an instance.
 -/
 theorem DiscreteTopology.instContinuousSMul [IsTopologicalSemiring A] [DiscreteTopology R] :
@@ -608,7 +608,7 @@ theorem Subalgebra.le_topologicalClosure (s : Subalgebra R A) : s ≤ s.topologi
   subset_closure
 
 theorem Subalgebra.isClosed_topologicalClosure (s : Subalgebra R A) :
-    IsClosed (s.topologicalClosure : Set A) := by convert! @isClosed_closure A _ s
+    IsClosed (s.topologicalClosure : Set A) := @isClosed_closure A _ s
 
 theorem Subalgebra.topologicalClosure_minimal {s t : Subalgebra R A} (h : s ≤ t)
     (ht : IsClosed (t : Set A)) : s.topologicalClosure ≤ t :=

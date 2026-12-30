@@ -218,7 +218,6 @@ theorem cons_ne_zero {a : α} {m : Multiset α} : a ::ₘ m ≠ 0 :=
 
 theorem cons_eq_cons {a b : α} {as bs : Multiset α} :
     a ::ₘ as = b ::ₘ bs ↔ a = b ∧ as = bs ∨ a ≠ b ∧ ∃ cs, as = b ::ₘ cs ∧ bs = a ::ₘ cs := by
-  have : DecidableEq α := Classical.decEq α
   constructor
   · intro eq
     by_cases h : a = b
@@ -233,7 +232,7 @@ theorem cons_eq_cons {a b : α} {as bs : Multiset α} :
       have : a ::ₘ as = a ::ₘ b ::ₘ cs := by rwa [cons_swap]
       simpa using this
   · intro h
-    rcases h with (⟨eq₁, eq₂⟩ | ⟨_, cs, eq₁, eq₂⟩)
+    rcases h with (⟨eq₁, eq₂⟩ | ⟨-, cs, eq₁, eq₂⟩)
     · simp [*]
     · simp [*, cons_swap a b]
 

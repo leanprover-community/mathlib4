@@ -32,7 +32,7 @@ a binary biproduct. We introduce `⨁ f` for the indexed biproduct.
 
 ## Implementation notes
 
-Prior to https://github.com/leanprover-community/mathlib3/pull/14046,
+Prior to {url}`https://github.com/leanprover-community/mathlib3/pull/14046`,
 `HasFiniteBiproducts` required a `DecidableEq` instance on the indexing type.
 As this had no pay-off (everything about limits is non-constructive in mathlib),
 and occasional cost

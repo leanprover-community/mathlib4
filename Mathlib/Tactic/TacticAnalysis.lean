@@ -277,7 +277,7 @@ section ComplexConfig
 In this section we define `ComplexConfig` which is supposed to make it easier to build standard
 analysis rounds.
 
-**Work in progress** note: This interface does not feel intuitive yet and might be redesigned.
+*Work in progress* note: This interface does not feel intuitive yet and might be redesigned.
 Please do not rely on it being stable!
 -/
 
@@ -300,9 +300,9 @@ deriving BEq
 
 The overall design will have three user-supplied components:
 
-* **trigger** on a piece of syntax (which could contain multiple tactic calls);
-* **test** if a suggested change is indeed an improvement;
-* **tell** the user where changes can be made.
+* *trigger* on a piece of syntax (which could contain multiple tactic calls);
+* *test* if a suggested change is indeed an improvement;
+* *tell* the user where changes can be made.
 -/
 structure ComplexConfig where
   /-- Type returned by the `.test` function. -/

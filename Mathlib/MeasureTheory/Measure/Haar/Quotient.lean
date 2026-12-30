@@ -39,7 +39,7 @@ is equipped with a sigma-finite Haar measure.
   `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`.
 
 Note that a group `G` with Haar measure that is both left and right invariant is called
-**unimodular**.
+*unimodular*.
 -/
 
 public section
@@ -368,10 +368,10 @@ lemma _root_.MeasureTheory.IsFundamentalDomain.absolutelyContinuous_map
 
 attribute [-instance] Quotient.instMeasurableSpace
 
-/-- This is a simple version of the **Unfolding Trick**: Given a subgroup `Γ` of a group `G`, the
+/-- This is a simple version of the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the
   integral of a function `f` on `G` with respect to a right-invariant measure `μ` is equal to the
   integral over the quotient `G ⧸ Γ` of the automorphization of `f`. -/
-@[to_additive /-- This is a simple version of the **Unfolding Trick**: Given a subgroup `Γ` of an
+@[to_additive /-- This is a simple version of the *Unfolding Trick*: Given a subgroup `Γ` of an
   additive group `G`, the integral of a function `f` on `G` with respect to a right-invariant
   measure `μ` is equal to the integral over the quotient `G ⧸ Γ` of the automorphization of `f`. -/]
 lemma QuotientGroup.integral_eq_integral_automorphize {E : Type*} [NormedAddCommGroup E]
@@ -390,7 +390,7 @@ lemma QuotientGroup.integral_eq_integral_automorphize {E : Type*} [NormedAddComm
     exact ne_of_lt hf₁.2
 
 -- we can't use `to_additive`, because it tries to translate `*` into `+`
-/-- This is the **Unfolding Trick**: Given a subgroup `Γ` of a group `G`, the integral of a
+/-- This is the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the integral of a
   function `f` on `G` times the lift to `G` of a function `g` on the quotient `G ⧸ Γ` with respect
   to a right-invariant measure `μ` on `G`, is equal to the integral over the quotient of the
   automorphization of `f` times `g`. -/
@@ -432,7 +432,7 @@ include h𝓕
 
 local notation "μ_𝓕" => Measure.map (@QuotientAddGroup.mk G' _ Γ') (μ'.restrict 𝓕')
 
-/-- This is the **Unfolding Trick**: Given an additive subgroup `Γ'` of an additive group `G'`, the
+/-- This is the *Unfolding Trick*: Given an additive subgroup `Γ'` of an additive group `G'`, the
   integral of a function `f` on `G'` times the lift to `G'` of a function `g` on the quotient
   `G' ⧸ Γ'` with respect to a right-invariant measure `μ` on `G'`, is equal to the integral over
   the quotient of the automorphization of `f` times `g`. -/

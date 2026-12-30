@@ -42,7 +42,7 @@ section rieszMeasure
 
 variable [BorelSpace X]
 
-/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+/-- The *Riesz-Markov-Kakutani representation theorem*: given a positive linear functional `Λ`,
 the (Bochner) integral of `f` (as a `ℝ`-valued function) with respect to the `rieszMeasure`
 associated to `Λ` is equal to `Λ f`. -/
 @[simp]
@@ -51,7 +51,7 @@ theorem integral_rieszMeasure (f : C_c(X, ℝ≥0)) : ∫ (x : X), (f x : ℝ) �
       ← RealRMK.integral_rieszMeasure (toRealPositiveLinear Λ) f.toReal]
   simp [RealRMK.rieszMeasure, NNRealRMK.rieszMeasure]
 
-/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+/-- The *Riesz-Markov-Kakutani representation theorem*: given a positive linear functional `Λ`,
 the (lower) Lebesgue integral of `f` with respect to the `rieszMeasure` associated to `Λ` is equal
 to `Λ f`. -/
 @[simp]
@@ -82,9 +82,8 @@ theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_nn
     (hμν : ∀ (f : C_c(X, ℝ≥0)), ∫ (x : X), (f x : ℝ) ∂μ = ∫ (x : X), (f x : ℝ) ∂ν) : μ = ν := by
   apply Measure.ext_of_integral_eq_on_compactlySupported
   intro f
-  repeat rw [integral_eq_integral_pos_part_sub_integral_neg_part f.integrable]
-  erw [hμν f.nnrealPart, hμν (-f).nnrealPart]
-  rfl
+  simp_rw [integral_eq_integral_pos_part_sub_integral_neg_part f.integrable,
+    ← CompactlySupportedContinuousMap.neg_apply, ← nnrealPart_apply, hμν]
 
 /-- If two regular measures induce the same linear functional on `C_c(X, ℝ≥0)`, then they are
 equal. -/

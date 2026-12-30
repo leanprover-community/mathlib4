@@ -109,7 +109,7 @@ alias not_mem_of_mem_ofFixingSubgroup := notMem_of_mem_ofFixingSubgroup
 theorem disjoint_val_image {t : Set (ofFixingSubgroup M s)} :
     Disjoint s (Subtype.val '' t) := by
   rw [Set.disjoint_iff]
-  rintro a ⟨hbs, ⟨b, _, rfl⟩⟩; exact (b.prop hbs).elim
+  rintro a ⟨hbs, ⟨b, -, rfl⟩⟩; exact (b.prop hbs).elim
 
 variable (M s) in
 /-- The identity map of the `SubMulAction` of the `fixingSubgroup`
@@ -547,7 +547,7 @@ theorem IsPreprimitive.isPreprimitive_ofFixingSubgroup_inter
   rw [show Nat.card (ofFixingSubgroup M (s ∩ g • s)) = (s ∩ g • s)ᶜ.ncard from
     Nat.card_coe_set_eq _, Set.ncard_range_of_injective ofFixingSubgroupOfInclusion_injective,
     show Nat.card (ofFixingSubgroup M s) = sᶜ.ncard from Nat.card_coe_set_eq _, Set.compl_inter]
-  refine (Set.ncard_union_lt sᶜ.toFinite (g • s)ᶜ.toFinite ?_).trans_le ?_
+  refine (Set.ncard_union_lt sᶜ.toFinite ?_).trans_le ?_
   · rwa [Set.disjoint_compl_right_iff_subset, Set.compl_subset_iff_union]
   · rw [← Set.smul_set_compl, Set.ncard_smul_set, two_mul]
 

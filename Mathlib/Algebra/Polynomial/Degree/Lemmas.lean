@@ -340,7 +340,7 @@ lemma natDegree_eq_one : p.natDegree = 1 ↔ ∃ a ≠ 0, ∃ b, C a * X + C b =
   · rw [← hp, coeff_natDegree, leadingCoeff_eq_zero] at h
     simp_all
   · ext n
-    obtain _ | _ | n := n
+    obtain - | - | n := n
     · simp
     · simp
     · simp only [coeff_add, coeff_mul_X, coeff_C_succ, add_zero]
@@ -467,8 +467,10 @@ theorem irreducible_mul_leadingCoeff_inv {p : K[X]} :
   exact irreducible_mul_isUnit
     (isUnit_C.mpr (IsUnit.mk0 _ (inv_ne_zero (leadingCoeff_ne_zero.mpr hp0))))
 
-lemma dvd_mul_leadingCoeff_inv {p q : K[X]} (hp0 : p ≠ 0) :
+lemma dvd_mul_leadingCoeff_inv {p q : K[X]} :
     q ∣ p * C (leadingCoeff p)⁻¹ ↔ q ∣ p := by
+  rcases eq_or_ne p 0 with rfl | hp0
+  · simp
   simp [hp0]
 
 theorem monic_mul_leadingCoeff_inv {p : K[X]} (h : p ≠ 0) : Monic (p * C (leadingCoeff p)⁻¹) := by

@@ -650,7 +650,7 @@ lemma integral_mono_measure [OrderClosedTopology E] {f : α → E} {ν : Measure
     (Eventually.of_forall <| SimpleFunc.approxOn_range_nonneg hg_nonneg n) hle
     (SimpleFunc.integrable_approxOn_range _ hfi n)
 
-variable [ClosedIciTopology E]
+variable [OrderClosedTopology E]
 
 /-- The integral of a function which is nonnegative almost everywhere is nonnegative. -/
 lemma integral_nonneg_of_ae {f : α → E} (hf : 0 ≤ᵐ[μ] f) :
@@ -1182,7 +1182,7 @@ lemma withDensity_real_apply_eq_integral {f : α → ℝ≥0∞} {s : Set α}
   rw [withDensity_real_apply₀ f hs, ← integral_toReal hf]
   rwa [ae_restrict_iff'₀ hs]
 
-/-- **Markov's inequality** also known as **Chebyshev's first inequality**. -/
+/-- *Markov's inequality* also known as *Chebyshev's first inequality*. -/
 theorem mul_meas_ge_le_integral_of_nonneg {f : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f)
     (hf_int : Integrable f μ) (ε : ℝ) : ε * μ.real { x | ε ≤ f x } ≤ ∫ x, f x ∂μ := by
   rcases eq_top_or_lt_top (μ {x | ε ≤ f x}) with hμ | hμ
@@ -1386,7 +1386,6 @@ theorem eLpNorm_one_le_of_le {r : ℝ≥0} (hfint : Integrable f μ) (hfint' : 0
     · exact le_top
     · simp [hr]
     · simp
-  have := hμ
   rw [integral_eq_integral_pos_part_sub_integral_neg_part hfint, sub_nonneg] at hfint'
   have hposbdd : ∫ ω, max (f ω) 0 ∂μ ≤ μ.real Set.univ • (r : ℝ) := by
     rw [← integral_const]

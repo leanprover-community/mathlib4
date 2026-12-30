@@ -275,7 +275,7 @@ theorem sqrt_ne_zero' : √x ≠ 0 ↔ 0 < x := by rw [← not_le, not_iff_not, 
 
 /-- Variant of `sq_sqrt` without a non-negativity assumption on `x`. -/
 theorem sq_sqrt' : √x ^ 2 = max x 0 := by
-  rcases lt_trichotomy x 0 with _ | _ | _ <;> grind [sqrt_eq_zero', sq_sqrt]
+  rcases lt_trichotomy x 0 with - | - | - <;> grind [sqrt_eq_zero', sq_sqrt]
 
 -- Add the rule for `√x ^ 2` to the grind whiteboard whenever we see a real square root.
 grind_pattern sq_sqrt' => √x
@@ -481,12 +481,12 @@ namespace NNReal
 variable {ι : Type*}
 open Finset
 
-/-- **Cauchy-Schwarz inequality** for finsets using square roots in `ℝ≥0`. -/
+/-- *Cauchy-Schwarz inequality* for finsets using square roots in `ℝ≥0`. -/
 lemma sum_mul_le_sqrt_mul_sqrt (s : Finset ι) (f g : ι → ℝ≥0) :
     ∑ i ∈ s, f i * g i ≤ sqrt (∑ i ∈ s, f i ^ 2) * sqrt (∑ i ∈ s, g i ^ 2) :=
   (le_sqrt_iff_sq_le.2 <| sum_mul_sq_le_sq_mul_sq _ _ _).trans_eq <| sqrt_mul _ _
 
-/-- **Cauchy-Schwarz inequality** for finsets using square roots in `ℝ≥0`. -/
+/-- *Cauchy-Schwarz inequality* for finsets using square roots in `ℝ≥0`. -/
 lemma sum_sqrt_mul_sqrt_le (s : Finset ι) (f g : ι → ℝ≥0) :
     ∑ i ∈ s, sqrt (f i) * sqrt (g i) ≤ sqrt (∑ i ∈ s, f i) * sqrt (∑ i ∈ s, g i) := by
   simpa [*] using sum_mul_le_sqrt_mul_sqrt _ (fun x ↦ sqrt (f x)) (fun x ↦ sqrt (g x))
@@ -497,13 +497,13 @@ namespace Real
 variable {ι : Type*} {f g : ι → ℝ}
 open Finset
 
-/-- **Cauchy-Schwarz inequality** for finsets using square roots in `ℝ`. -/
+/-- *Cauchy-Schwarz inequality* for finsets using square roots in `ℝ`. -/
 lemma sum_mul_le_sqrt_mul_sqrt (s : Finset ι) (f g : ι → ℝ) :
     ∑ i ∈ s, f i * g i ≤ √(∑ i ∈ s, f i ^ 2) * √(∑ i ∈ s, g i ^ 2) :=
   (le_sqrt_of_sq_le <| sum_mul_sq_le_sq_mul_sq _ _ _).trans_eq <| sqrt_mul
     (sum_nonneg fun _ _ ↦ by positivity) _
 
-/-- **Cauchy-Schwarz inequality** for finsets using square roots in `ℝ`. -/
+/-- *Cauchy-Schwarz inequality* for finsets using square roots in `ℝ`. -/
 lemma sum_sqrt_mul_sqrt_le (s : Finset ι) (hf : ∀ i, 0 ≤ f i) (hg : ∀ i, 0 ≤ g i) :
     ∑ i ∈ s, √(f i) * √(g i) ≤ √(∑ i ∈ s, f i) * √(∑ i ∈ s, g i) := by
   simpa [*] using sum_mul_le_sqrt_mul_sqrt _ (fun x ↦ √(f x)) (fun x ↦ √(g x))

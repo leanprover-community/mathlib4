@@ -111,7 +111,6 @@ nonrec theorem algHom_ext' ⦃f g : A[ε] →ₐ[R] B⦄
     change f (inr a) = g (inr a)
     simpa only [inr_eq_smul_eps] using! congr($hinr a))
 
-set_option backward.defeqAttrib.useBackward true in
 /-- For two `R`-algebra morphisms out of `R[ε]` to agree, it suffices for them to agree on `ε`. -/
 @[ext 1200]
 theorem algHom_ext ⦃f g : R[ε] →ₐ[R] A⦄ (hε : f ε = g ε) : f = g := by
@@ -221,7 +220,7 @@ theorem range_lift
     (fe : {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)}) :
     (lift fe).range = fe.val.1.range ⊔ R[fe.val.2] := by
   simp_rw [← Algebra.map_top, ← range_inlAlgHom_sup_adjoin_eps, Algebra.map_sup,
-    AlgHom.map_adjoin, ← AlgHom.range_comp, Set.image_singleton, lift_apply_eps, lift_comp_inlHom,
+    map_adjoin, ← AlgHom.range_comp, Set.image_singleton, lift_apply_eps, lift_comp_inlHom,
     Algebra.map_top]
 
 /-- Show DualNumber with values x and y as an `"x + y*ε"` string -/

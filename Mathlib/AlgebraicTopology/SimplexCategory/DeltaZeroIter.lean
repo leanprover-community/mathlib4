@@ -106,7 +106,7 @@ lemma δ₀Iter_σ' (i : ℕ) {n m : ℕ} (j : Fin (m + 1))
     obtain rfl : j = j' := by lia
     simp
   | succ i hi =>
-    obtain _ | m := m
+    obtain - | m := m
     · grind
     · obtain ⟨j, rfl⟩ := j.eq_succ_of_ne_zero
         (by rintro rfl; dsimp at hj'; lia)
@@ -167,7 +167,7 @@ lemma σ₀Iter_succ (i : ℕ) {n m : ℕ} (h : n + (i + 1) = m) :
   rw [dsimp% ConcreteCategory.comp_apply (σ₀Iter i) (σ 0)]
   by_cases! hk : k.val ≤ i
   · rw [σ₀Iter_coe_eq_of_lt .., coe_σ]
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/14727 (replacing
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/14727` (replacing
     grind's `ToInt` machinery with homomorphism-based translation), the `= Fin.le_def` hints
     were not needed. `grind` has both instances it needs — `Fin.predAbove_of_le_castSucc` as
     `∀ h, (σ₀Iter i _) k ≤ Fin.castSucc 0 → predAbove 0 … = ….castPred _`, and
