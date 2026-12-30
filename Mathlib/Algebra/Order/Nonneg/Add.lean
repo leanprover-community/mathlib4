@@ -6,7 +6,7 @@ Authors: Floris van Doorn, Yury Kudryashov, Jireh Loreaux
 module
 
 public import Mathlib.Algebra.Group.InjSurj
-public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 public import Mathlib.Algebra.Order.Nonneg.Order
 
 import Mathlib.Tactic.TermCongr
@@ -125,14 +125,17 @@ section PSMul
 variable [AddMonoid α] [Preorder α] [AddLeftStrictMono α]
 
 instance psmul : SMul ℕ+ (Pos α) where
-  smul n x := ⟨n • x.val, psmul_pos x.val_pos n⟩
+  smul n x := ⟨n • x.val, by
+    induction n using AddSemigroup.psmul_induction x.val with
+    | h1 => exact x.val_pos
+    | hsucc n ih => exact add_pos ih x.val_pos⟩
 
 @[simp, norm_cast]
 protected theorem val_psmul (n : ℕ+) (a : Pos α) : ((n • a : Pos α) : α) = n • (a : α) := rfl
 
 @[simp]
 theorem psmul_mk (n : ℕ+) {x : α} (hx : 0 < x) :
-    n • (⟨x, hx⟩ : Pos α) = ⟨n • x, psmul_pos hx n⟩ :=
+    n • (⟨x, hx⟩ : Pos α) = ⟨n • x, (n • (⟨x, hx⟩ : Pos α)).val_pos⟩ :=
   rfl
 
 end PSMul

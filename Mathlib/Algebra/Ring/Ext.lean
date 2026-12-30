@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Defs
 
 import Mathlib.Algebra.Group.Ext
-import Mathlib.Tactic.TermCongr
 
 /-!
 # Extensionality lemmas for rings and similar structures
@@ -85,8 +84,8 @@ namespace NonUnitalSemiring
 theorem toNonUnitalNonAssocSemiring_injective :
     Function.Injective (@toNonUnitalNonAssocSemiring R) := by
   intro R₁ R₂ h
-  have h' : R₁.toSemigroup = R₂.toSemigroup := Semigroup.ext congr($(h).mul)
-  have := congr($(h').toPPow)
+  have h' : R₁.toSemigroup = R₂.toSemigroup := Semigroup.ext (congrArg (·.mul) h)
+  have := congrArg (·.toPPow) h'
   rcases R₁ with ⟨⟩
   rcases R₂ with ⟨⟩
   congr
@@ -199,7 +198,7 @@ namespace NonUnitalRing
   have : inst₁.toNonUnitalNonAssocRing = inst₂.toNonUnitalNonAssocRing := by
     ext : 1 <;> assumption
   have : inst₁.toSemigroup = inst₂.toSemigroup := Semigroup.ext h_mul
-  have := congr($(this).toPPow)
+  have := congrArg (·.toPPow) this
   -- Split into fields and prove they are equal using the above.
   cases inst₁; cases inst₂
   congr

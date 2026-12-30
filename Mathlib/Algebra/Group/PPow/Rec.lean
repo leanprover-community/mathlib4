@@ -5,7 +5,6 @@ Authors: Yakov Pechersky
 -/
 module
 
-public import Mathlib.Data.Nat.BinaryRec
 public import Mathlib.Data.PNat.Notation
 public import Mathlib.Tactic.ToAdditive
 
