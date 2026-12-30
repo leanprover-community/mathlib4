@@ -5,9 +5,7 @@ Authors: Jeremy Avigad, Sébastien Gouëzel, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.Asymptotics
-
-import Mathlib.Analysis.Asymptotics.Basic
+public import Mathlib.Analysis.Asymptotics.TVS
 
 /-!
 # The Fréchet derivative: definition
@@ -211,34 +209,12 @@ theorem fderivWithin_univ : fderivWithin 𝕜 f univ = fderiv 𝕜 f := by
 
 end TVS
 
-namespace WithSeminorms
-
-variable {ι E F : Type*}
-  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
-  [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
-  {f : E → F} {f' : E →L[𝕜] F} {s : Set E} {x : E} {p : SeminormFamily 𝕜 F ι} {L : Filter (E × E)}
-
-theorem hasFDerivAtFilter_iff_isLittleO (hp : WithSeminorms p) : HasFDerivAtFilter f f' L ↔
-    ∀ i, (fun x => p i (f x.1 - f x.2 - f' (x.1 - x.2))) =o[L] fun x => x.1 - x.2 := by
-  simp [hasFDerivAtFilter_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
-
-theorem hasFDerivAt_iff_isLittleO (hp : WithSeminorms p) : HasFDerivAt f f' x ↔
-    ∀ i, (fun x' ↦ p i (f x' - f x - f' (x' - x))) =o[𝓝 x] fun x' ↦ x' - x := by
-  simp [hasFDerivAt_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
-
-theorem hasFDerivWithinAt_iff_isLittleO (hp : WithSeminorms p) : HasFDerivWithinAt f f' s x ↔
-    ∀ i, (fun x' ↦ p i (f x' - f x - f' (x' - x))) =o[𝓝[s] x] fun x' ↦ x' - x := by
-  simp [hasFDerivWithinAt_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
-
-theorem hasStrictFDerivAt_iff_isLittleO (hp : WithSeminorms p) : HasStrictFDerivAt f f' x ↔
-    ∀ i, (fun y ↦ p i (f y.1 - f y.2 - f' (y.1 - y.2))) =o[𝓝 (x, x)] fun y ↦ y.1 - y.2 := by
-  simp [hasStrictFDerivAt_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
-
-end WithSeminorms
-
 section Normed
 /-!
 ## Reformulations for seminormed spaces
+
+The corresponding variants for locally convex topological vector spaces are found in
+`LocallyConvex.lean`.
 -/
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
