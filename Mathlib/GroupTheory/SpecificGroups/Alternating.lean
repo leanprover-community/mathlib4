@@ -158,8 +158,6 @@ theorem isMulCommutative_of_card_le_three (hα : Nat.card α ≤ 3) :
 /- The converse assertions will be shown later, after it is proved
 that the center of `alternatingGroup α` is trivial when  `4 ≤ Nat.card α` -/
 
-open Equiv.Perm
-
 instance normal : (alternatingGroup α).Normal :=
   sign.normal_ker
 
@@ -195,8 +193,6 @@ theorem isThreeCycle_isConj (h5 : 5 ≤ Nat.card α) {σ τ : alternatingGroup �
 end alternatingGroup
 
 namespace Equiv.Perm
-
-open alternatingGroup
 
 @[simp]
 theorem closure_three_cycles_eq_alternating :
@@ -290,8 +286,6 @@ theorem isThreeCycle_sq_of_three_mem_cycleType_five {g : Perm (Fin 5)} (h : 3 �
 end Equiv.Perm
 
 namespace alternatingGroup
-
-open Equiv.Perm
 
 theorem eq_bot_of_card_le_two (h2 : Nat.card α ≤ 2) : alternatingGroup α = ⊥ := by
   nontriviality α
@@ -416,8 +410,6 @@ theorem conj_smul_range_ofSubtype (s : Finset α) (g : alternatingGroup α) :
 end alternatingGroup
 
 namespace Equiv.Perm
-
-open Subgroup Group
 
 /-- The alternating group is the only subgroup of index 2 of the permutation group. -/
 theorem eq_alternatingGroup_of_index_eq_two {G : Subgroup (Equiv.Perm α)} (hG : G.index = 2) :

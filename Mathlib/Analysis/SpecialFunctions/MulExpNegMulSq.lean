@@ -32,7 +32,7 @@ boundedness and convergence properties.
 
 @[expose] public section
 
-open NNReal ENNReal BoundedContinuousFunction Filter
+open ENNReal Filter
 
 open scoped Topology
 

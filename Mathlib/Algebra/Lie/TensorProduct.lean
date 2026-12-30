@@ -28,8 +28,6 @@ open LieModule
 
 namespace TensorProduct
 
-open scoped TensorProduct
-
 namespace LieModule
 
 variable {L : Type v} {M : Type w} {N : Type w₁} {P : Type w₂} {Q : Type w₃}
@@ -177,8 +175,6 @@ namespace LieSubmodule
 open scoped TensorProduct
 
 open TensorProduct.LieModule
-
-open LieModule
 
 variable {L : Type v} {M : Type w}
 variable [LieRing L] [LieAlgebra R L]

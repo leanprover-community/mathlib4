@@ -19,7 +19,7 @@ measure, module
 
 @[expose] public section
 
-open Set Function
+open Set
 open scoped NNReal ENNReal
 
 namespace MeasureTheory.Measure

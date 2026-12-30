@@ -19,7 +19,7 @@ The effective epimorphisms in `TopCat` are precisely the quotient maps.
 
 universe u
 
-open CategoryTheory Limits Topology
+open CategoryTheory Topology
 
 namespace TopCat
 

@@ -32,7 +32,7 @@ synonyms.
 
 public section
 
-open NNReal
+open scoped NNReal
 
 section Uniformity
 
@@ -67,7 +67,7 @@ end Uniformity
 
 section Bornology
 
-open Bornology Filter
+open Bornology
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 variable {K₁ K₂ : ℝ≥0} {f : X → Y}

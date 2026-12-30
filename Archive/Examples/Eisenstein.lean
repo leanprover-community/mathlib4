@@ -23,7 +23,7 @@ One argues modulo `3`, with `q := X ^ 2 + 1`.
 
 namespace Polynomial
 
-open Ideal.Quotient Ideal RingHom
+open Ideal.Quotient Ideal
 
 example : Irreducible (X ^ 4 - 10 * X ^ 2 + 1 : ℤ[X]) := by
   -- We will apply the generalized Eisenstein criterion with `q = X ^ 2 + 1` and `K = ZMod 3`.

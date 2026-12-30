@@ -35,7 +35,8 @@ As corollaries, we get:
 
 public section
 
-open Finset Set Convex
+open Finset Set
+open scoped Convex
 
 variable {𝕜 E β ι : Type*}
 

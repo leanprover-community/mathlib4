@@ -18,7 +18,8 @@ universe v₁ v₂ u₁ u₂
 
 open CategoryTheory
 
-open CategoryTheory.MonoidalCategory MonObj
+open CategoryTheory.MonoidalCategory
+open scoped MonObj
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
 

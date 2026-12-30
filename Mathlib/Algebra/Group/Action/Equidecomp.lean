@@ -53,7 +53,8 @@ We take this as our definition as it is easier to work with. It is implemented a
 
 variable {X G : Type*} {A B : Set X}
 
-open Function Set Pointwise PartialEquiv
+open Function Set PartialEquiv
+open scoped Pointwise
 
 namespace Equidecomp
 

@@ -42,8 +42,6 @@ group action
 
 assert_not_exists Equiv.Perm.equivUnitsEnd Prod.fst_mul Ring
 
-open Function
-
 variable {M M₀ M₀' G₀ G₀' N A A' B α β : Type*}
 
 /-- Typeclass for scalar multiplication that preserves `0` on the right. -/

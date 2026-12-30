@@ -37,7 +37,7 @@ namespace Submodule
 variable {R M : Type*} {x y : M} [Ring R] [AddCommGroup M] [Module R M]
 variable (p p' p'' : Submodule R M)
 
-open LinearMap QuotientAddGroup
+open LinearMap
 
 namespace Quotient
 
@@ -358,8 +358,6 @@ theorem Quotient.equiv_trans {R₃ : Type*} {O : Type*} [Ring R₃] [AddCommGrou
   rw [mapQ_comp, LinearMap.comp_apply]
 
 end Submodule
-
-open Submodule
 
 namespace LinearMap
 

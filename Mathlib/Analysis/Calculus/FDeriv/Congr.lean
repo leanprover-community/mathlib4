@@ -19,7 +19,7 @@ derivative, differentiable, Fréchet, calculus
 
 public section
 
-open Filter Asymptotics ContinuousLinearMap Set
+open Filter Asymptotics Set
 
 open scoped Topology
 

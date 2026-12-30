@@ -34,7 +34,7 @@ universe w
 
 namespace CategoryTheory.ObjectProperty
 
-open Limits Opposite
+open Opposite
 
 variable {C : Type*} [Category* C]
 

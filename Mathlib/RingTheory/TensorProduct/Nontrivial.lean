@@ -18,7 +18,7 @@ This file contains some more results on nontriviality of tensor product of algeb
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace Algebra.TensorProduct
 

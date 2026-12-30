@@ -41,7 +41,7 @@ equivalence, isomorphism, morphism, ring hom, hom
 
 noncomputable section
 
-open Polynomial Set Function Finsupp AddMonoidAlgebra
+open Polynomial Function Finsupp AddMonoidAlgebra
 
 universe u v w x
 

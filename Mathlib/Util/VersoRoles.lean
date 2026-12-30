@@ -26,8 +26,7 @@ The roles are declared in the root namespace so that they are available in every
 opening a namespace.
 -/
 
-open Lean Lean.Doc Lean.Doc.Parser
-open scoped Lean.Doc
+open Lean Lean.Doc
 
 public meta section
 

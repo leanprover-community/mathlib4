@@ -23,8 +23,6 @@ public section
 
 open Filter Finset Asymptotics
 
-open scoped Topology
-
 namespace Polynomial
 
 variable {𝕜 : Type*} [NormedField 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] (P Q : 𝕜[X])

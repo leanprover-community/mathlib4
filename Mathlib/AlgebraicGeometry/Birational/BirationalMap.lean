@@ -34,8 +34,6 @@ maps that are mutually inverse. For schemes over a base `S`, the predicate
 
 universe u
 
-open CategoryTheory
-
 namespace AlgebraicGeometry.Scheme
 
 /-- A birational map between irreducible schemes `X` and `Y`. Consists of a pair of dominant

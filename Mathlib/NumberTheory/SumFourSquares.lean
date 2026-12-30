@@ -20,7 +20,7 @@ The proof used is close to Lagrange's original proof.
 
 public section
 
-open Finset Polynomial FiniteField Equiv
+open Equiv
 
 /-- *Euler's four-square identity*. -/
 theorem euler_four_squares {R : Type*} [CommRing R] (a b c d x y z w : R) :

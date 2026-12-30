@@ -29,8 +29,6 @@ public import Mathlib.RingTheory.Polynomial.Basic
 
 @[expose] public section
 
-open Polynomial
-
 section PolynomialDetermination
 
 namespace Polynomial
@@ -525,7 +523,7 @@ section Nodal
 variable {R : Type*} [CommRing R] {ι : Type*}
 variable {s : Finset ι} {v : ι → R}
 
-open Finset Polynomial
+open Finset
 
 /--
 `nodal s v` is the unique monic polynomial whose roots are the nodes defined by `v` and `s`.

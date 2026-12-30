@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs
 
-open MeasureTheory Measure ProbabilityTheory unitInterval
+open unitInterval
 
 namespace SimpleGraph
 variable {V : Type*} {p : I}

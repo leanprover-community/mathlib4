@@ -24,8 +24,6 @@ public section
 
 noncomputable section
 
-open Finset
-
 open Polynomial
 
 namespace Algebra
@@ -35,8 +33,6 @@ universe u v w z
 variable {R : Type u} {S : Type v} {A : Type z} {B : Type*} {a b : R} {n : ℕ}
 
 section aeval
-
-open Algebra
 
 variable [CommSemiring R] [Semiring A] [Semiring B]
 variable [Algebra R A] [Algebra R B]

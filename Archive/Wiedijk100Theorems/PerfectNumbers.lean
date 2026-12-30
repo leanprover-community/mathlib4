@@ -33,7 +33,7 @@ namespace Theorems100
 
 namespace Nat
 
-open ArithmeticFunction Finset
+open ArithmeticFunction
 
 -- access notation `σ`
 open scoped sigma

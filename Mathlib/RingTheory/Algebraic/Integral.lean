@@ -705,8 +705,7 @@ end Polynomial
 
 section FractionRing
 
-open Algebra Module
-open scoped nonZeroDivisors
+open Module
 
 attribute [local instance] FractionRing.liftAlgebra
 

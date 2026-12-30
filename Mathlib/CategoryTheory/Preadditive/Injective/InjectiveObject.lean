@@ -19,7 +19,8 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable (C : Type u) [Category.{v} C]
 

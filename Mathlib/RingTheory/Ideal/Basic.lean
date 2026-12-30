@@ -33,8 +33,6 @@ variable {ι α β : Type*}
 
 open Set Function
 
-open scoped Pointwise
-
 section Semiring
 
 namespace Ideal

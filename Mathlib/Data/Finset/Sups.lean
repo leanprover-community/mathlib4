@@ -42,7 +42,7 @@ We define the following notation in scope `FinsetFamily`:
 
 open Function
 
-open SetFamily
+open scoped SetFamily
 
 variable {F α β : Type*}
 
@@ -60,7 +60,7 @@ protected def hasSups : HasSups (Finset α) :=
 
 scoped[FinsetFamily] attribute [instance] Finset.hasSups
 
-open FinsetFamily
+open scoped FinsetFamily
 
 variable {s t} {a b c : α}
 
@@ -204,7 +204,7 @@ protected def hasInfs : HasInfs (Finset α) :=
 
 scoped[FinsetFamily] attribute [instance] Finset.hasInfs
 
-open FinsetFamily
+open scoped FinsetFamily
 
 variable {s t} {a b c : α}
 

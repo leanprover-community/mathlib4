@@ -435,7 +435,7 @@ def trivialFunctor : ModuleCat.{w} k ⥤ Rep.{w} k G where
 /-- A predicate for representations that fix every element. -/
 abbrev IsTrivial (A : Rep k G) := A.ρ.IsTrivial
 
-instance (X : ModuleCat k) : ((trivialFunctor k G).obj X).IsTrivial where
+instance (X : ModuleCat.{w} k) : ((trivialFunctor k G).obj X).IsTrivial where
 
 instance {V : Type w} [AddCommGroup V] [Module k V] :
     IsTrivial (Rep.trivial k G V) where
@@ -518,15 +518,15 @@ instance : (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)).Additive where
 
 /-- Forgetting `Rep` to `ModuleCat` is the same as first map to `Action`
   then forget to `ModuleCat`. -/
-abbrev forgetNatIsoActionForget : forget₂ (Rep.{w} k G) (ModuleCat k) ≅ (RepToAction k G) ⋙
-    Action.forget (ModuleCat k) G := .refl _
+abbrev forgetNatIsoActionForget : forget₂ (Rep.{w} k G) (ModuleCat.{w} k) ≅ (RepToAction k G) ⋙
+    Action.forget (ModuleCat.{w} k) G := .refl _
 
 instance preservesLimits_forget :
-    Limits.PreservesLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+    Limits.PreservesLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.preservesLimits_of_natIso (forgetNatIsoActionForget k G).symm
 
 instance preservesColimits_forget :
-    Limits.PreservesColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+    Limits.PreservesColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.preservesColimits_of_natIso (forgetNatIsoActionForget k G).symm
 
 variable {k G}
@@ -572,10 +572,10 @@ instance : Limits.HasLimits (Rep.{w} k G) :=
 instance : Limits.HasColimits (Rep.{w} k G) :=
   Adjunction.has_colimits_of_equivalence (repIsoAction k G).functor
 
-instance : Limits.ReflectsLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+instance : Limits.ReflectsLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.reflectsLimits_of_reflectsIsomorphisms
 
-instance : Limits.ReflectsColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+instance : Limits.ReflectsColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.reflectsColimits_of_reflectsIsomorphisms
 
 instance : Abelian (Rep.{w} k G) := abelianOfEquivalence (RepToAction k G)
@@ -647,8 +647,8 @@ abbrev homLinearEquiv (X Y : Rep k G) : (X ⟶ Y) ≃ₗ[k] (X.ρ.IntertwiningMa
 
 section monoidal
 
-open MonoidalCategory CategoryTheory Representation.IntertwiningMap
-  Representation.TensorProduct
+open Representation.IntertwiningMap Representation.TensorProduct
+open scoped MonoidalCategory
 
 instance : MonoidalCategory (Rep.{u} k G) where
   tensorObj X Y := of (X.ρ.tprod Y.ρ)
@@ -758,7 +758,7 @@ instance : SymmetricCategory (Rep.{u} k G) where
 end monoidal
 
 section MonoidalClosed
-open MonoidalCategory Action
+open scoped MonoidalCategory
 
 variable {G : Type v} [Group G] (A B C : Rep.{w} k G)
 
@@ -936,7 +936,7 @@ lemma free_ext (f g : free k G α ⟶ A)
 variable {A}
 section
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable (A B : Rep.{u} k G) (α : Type u) [DecidableEq α]
 
@@ -999,13 +999,9 @@ instance : (linearization k G).Monoidal where
 
 variable {k G}
 
-open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
-
-open scoped MonoidalCategory
-
 section
 
-open MonoidalCategory Representation.LinearizeMonoidal
+open Representation.LinearizeMonoidal
 
 lemma μ_def {X Y : Action (Type u) G} : Functor.LaxMonoidal.μ (linearization k G) X Y =
     ofHom (μ X Y) := rfl

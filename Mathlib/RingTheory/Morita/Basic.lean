@@ -33,7 +33,7 @@ relation and that isomorphic algebras are Morita equivalent.
 
 ## References
 
-* {cite "jacobson1989"}[Nathan Jacobson, _Basic Algebra II_]
+* {cite "jacobson1989"}[N. Jacobson, _Basic Algebra II_]
 
 ## Tags
 

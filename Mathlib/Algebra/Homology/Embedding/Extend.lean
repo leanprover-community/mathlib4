@@ -19,7 +19,8 @@ This construction first appeared in the Liquid Tensor Experiment.
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Category Limits
+open scoped ZeroObject
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

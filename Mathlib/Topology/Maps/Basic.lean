@@ -46,7 +46,7 @@ open map, closed map, embedding, quotient map, identification map
 
 public section
 
-open Set Filter Function
+open Set Function
 
 open TopologicalSpace Topology Filter
 
@@ -538,7 +538,6 @@ section IsClosedMap
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 namespace IsClosedMap
-open Function
 
 protected theorem id : IsClosedMap (@id X) := fun s hs => by rwa [image_id]
 

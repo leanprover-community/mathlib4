@@ -16,7 +16,7 @@ public import Mathlib.Topology.UniformSpace.Compact
 public section
 
 open Filter Metric Set
-open scoped NNReal Topology
+open scoped Topology
 
 variable {ι X : Type*} [PseudoMetricSpace X]
 

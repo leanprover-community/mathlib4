@@ -44,8 +44,7 @@ In the definitions below, we use the following notation:
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
-open scoped Pointwise
+open Function Finsupp AddMonoidAlgebra
 
 universe u v w x
 

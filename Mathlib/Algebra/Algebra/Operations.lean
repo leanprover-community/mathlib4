@@ -534,8 +534,6 @@ end
 
 section
 
-open scoped Pointwise
-
 /--
 `Submodule.pointwiseNeg` distributes over multiplication.
 

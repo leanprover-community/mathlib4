@@ -32,14 +32,14 @@ functor is `shiftFunctor Cᵒᵖ n` and whose inverse functor is `(shiftFunctor 
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open Category Limits Preadditive ZeroObject
+open Category
 
 variable (C : Type*) [Category* C]
 
@@ -71,7 +71,7 @@ instance [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] (n : ℤ) 
 
 end Opposite
 
-open Pretriangulated.Opposite
+open scoped Pretriangulated.Opposite
 
 /-- The shift functor on the opposite category identifies to the opposite functor
 of a shift functor on the original category. -/

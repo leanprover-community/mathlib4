@@ -41,7 +41,7 @@ namespace CategoryTheory.Abelian
 variable {A C : Type*} [Category* C] [Category* A] {ι : C ⥤ A}
   (Λ : LeftResolution ι)
 
-open Idempotents Limits MorphismProperty
+open Idempotents MorphismProperty
 
 namespace LeftResolution
 

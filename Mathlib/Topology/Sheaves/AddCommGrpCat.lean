@@ -20,7 +20,7 @@ public section
 
 universe u
 
-open TopologicalSpace Opposite CategoryTheory TopCat
+open TopologicalSpace Opposite CategoryTheory
 open scoped AlgebraicGeometry
 
 variable {X : TopCat.{u}} {U : Opens X}

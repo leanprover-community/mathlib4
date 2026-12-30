@@ -27,8 +27,6 @@ namespace Polynomial
 
 noncomputable section
 
-open Polynomial
-
 variable {R : Type*}
 
 section Ring
