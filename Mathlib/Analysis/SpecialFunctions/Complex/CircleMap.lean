@@ -391,9 +391,11 @@ theorem Set.Countable.preimage_circlePath {s : Set ℂ} (hs : s.Countable) (c : 
   (hs.preimage_circleMap c hR).preimage <|
     (mul_right_injective₀ Real.two_pi_pos.ne').comp Subtype.val_injective
 
-theorem continuous_circlePath_inv (hw : w ∈ ball c R) :
-    Continuous fun t ↦ (circlePath c R t - w)⁻¹ :=
-  (continuous_circleMap_inv hw).comp (by fun_prop : Continuous fun t : unitInterval ↦ 2 * π * t)
+theorem continuous_circlePath_inv (hw : w ∉ sphere c |R|) :
+    Continuous fun t ↦ (circlePath c R t - w)⁻¹ := by
+  have (t : unitInterval) : circlePath c R t - w ≠ 0 :=
+    sub_ne_zero.2 (ne_of_mem_of_not_mem (circleMap_mem_sphere' c R _) hw)
+  fun_prop
 
 /-- If `R ≠ 0`, then `circlePath c R` is a simple closed path: it only meets itself at its
 endpoints. -/
