@@ -29,7 +29,7 @@ countable.
 
 public section
 
-open MeasureTheory Measure ProbabilityTheory
+open MeasureTheory Measure
 
 namespace ProbabilityTheory
 

@@ -49,7 +49,7 @@ assert_not_exists MonoidWithZero
 
 section
 
-open Pointwise
+open scoped Pointwise
 
 /--
 A type with addition is finitely generated if there is a finite subset such that every
@@ -490,8 +490,6 @@ end Extension
 end
 
 /-! ### Monoids and submonoids -/
-
-open scoped Pointwise
 
 variable {M N : Type*} [Monoid M]
 

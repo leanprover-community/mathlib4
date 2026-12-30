@@ -44,7 +44,6 @@ below proof is free, then the proof works nearly verbatim.
 * {cite "dolan1976"}[S. W. Dolan, _A Proof of Jacobson's Theorem_]
 -/
 
-open scoped Polynomial
 open Fintype
 
 /-! Everything in this namespace is internal to the proof of Wedderburn's little theorem. -/

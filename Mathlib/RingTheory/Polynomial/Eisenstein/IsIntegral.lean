@@ -34,8 +34,6 @@ variable {R : Type u}
 
 open Ideal Algebra Finset
 
-open scoped Polynomial
-
 section Cyclotomic
 
 variable (p : ℕ)

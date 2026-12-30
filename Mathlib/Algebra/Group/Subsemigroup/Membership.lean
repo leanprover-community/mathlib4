@@ -40,7 +40,7 @@ section NonAssoc
 
 variable [Mul M]
 
-open Set Function
+open scoped Function
 
 namespace Subsemigroup
 

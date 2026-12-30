@@ -51,7 +51,7 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 assert_not_exists IsConformalMap Conformal
 
 open Nat hiding log
-open Finset Metric Real WithLp
+open Finset Metric WithLp
 open scoped Pointwise
 
 /-- The frontier of a closed strictly convex set only contains trivial arithmetic progressions.
@@ -268,8 +268,6 @@ theorem bound_aux (hd : d ≠ 0) (hn : 2 ≤ n) :
   rw [cast_mul, cast_pow, mul_comm, ← div_div, pow_sub₀ _ _ hn, ← div_eq_mul_inv, cast_pow]
   rwa [cast_ne_zero]
 
-open scoped Filter Topology
-
 open Real
 
 section NumericalBounds
@@ -286,7 +284,7 @@ theorem two_div_one_sub_two_div_e_le_eight : 2 / (1 - 2 / exp 1) ≤ 8 := by
   · linarith [exp_one_gt_d9]
   rw [sub_pos, div_lt_one] <;> exact exp_one_gt_d9.trans' (by norm_num)
 
-theorem le_sqrt_log (hN : 4096 ≤ N) : log (2 / (1 - 2 / exp 1)) * (69 / 50) ≤ √(log ↑N) := by
+theorem le_sqrt_log (hN : 4096 ≤ N) : log (2 / (1 - 2 / exp 1)) * (69 / 50) ≤ √(log ↑N) :=
   calc
     _ ≤ log (2 ^ 3) * (69 / 50) := by
       gcongr

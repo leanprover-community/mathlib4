@@ -50,7 +50,7 @@ assert_not_exists Cauchy
 
 noncomputable section
 
-open Topology Filter
+open Topology
 
 open scoped Uniformity
 
@@ -171,7 +171,7 @@ end LeftRight
 
 section IsUniformGroup
 
-open Filter Set
+open Filter
 
 variable {α : Type*} {β : Type*}
 

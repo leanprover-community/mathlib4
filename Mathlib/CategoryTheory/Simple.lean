@@ -136,7 +136,7 @@ theorem Simple.not_isZero (X : C) [Simple X] : ¬IsZero X := by
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 variable (C)
 
@@ -226,8 +226,6 @@ end Indecomposable
 section Subobject
 
 variable [HasZeroMorphisms C] [HasZeroObject C]
-
-open ZeroObject
 
 open Subobject
 

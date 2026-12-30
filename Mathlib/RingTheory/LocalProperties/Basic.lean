@@ -44,8 +44,6 @@ In this file, we define local properties in general.
 
 @[expose] public section
 
-open scoped Pointwise
-
 universe u
 
 section Properties
@@ -217,7 +215,7 @@ theorem RingHom.ofLocalizationSpanTarget_iff_finite :
     obtain ⟨s', h₁, h₂⟩ := (Ideal.span_eq_top_iff_finite s).mp hs
     exact h s' h₂ fun x => hs' ⟨_, h₁ x.prop⟩
 
-open TensorProduct
+open scoped TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 lemma RingHom.OfLocalizationSpan.mk (hP : RingHom.RespectsIso P)

@@ -37,8 +37,6 @@ section BilinearMap
 
 variable {b : E × F → G} {u : Set (E × F)}
 
-open NormedField
-
 -- TODO: rewrite/golf using analytic functions?
 @[fun_prop]
 theorem IsBoundedBilinearMap.hasStrictFDerivAt (h : IsBoundedBilinearMap 𝕜 b) (p : E × F) :

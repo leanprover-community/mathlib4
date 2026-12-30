@@ -48,9 +48,7 @@ relevant instances on C⋆-algebra can be found in the `Instances` file.
 
 @[expose] public section
 
-open scoped Pointwise ENNReal NNReal ComplexOrder CStarAlgebra
-
-open WeakDual WeakDual.CharacterSpace
+open WeakDual
 
 variable {A : Type*}
 
@@ -206,7 +204,7 @@ end Normal
 
 section SpectrumRestricts
 
-open NNReal ENNReal
+open scoped NNReal
 
 variable [CStarAlgebra A]
 
@@ -401,7 +399,7 @@ end NonnegSpectrumClass
 
 section cfc_inr
 
-open CStarAlgebra
+open scoped CStarAlgebra
 
 variable [NonUnitalCStarAlgebra A]
 

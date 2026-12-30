@@ -77,8 +77,6 @@ open CategoryTheory CategoryTheory.Limits
 
 variable (k G : Type u) [CommRing k] [Group G]
 
-open MonoidalCategory Representation Finsupp
-
 section Tor
 
 variable {k G} in
@@ -134,8 +132,6 @@ theorem d_single (n : ℕ) (g : Fin (n + 1) → G) (a : A) :
         (-1 : k) ^ ((j : ℕ) + 1) • single (Fin.contractNth j (· * ·) g) a := by
   simp [d]
 
-open ModuleCat.MonoidalCategory
-
 theorem d_eq :
     d A n = (coinvariantsTensorFreeLEquiv A (Fin (n + 1) → G)).toModuleIso.inv ≫
       ((barComplex k G).coinvariantsTensorObj A).d (n + 1) n ≫
@@ -188,8 +184,6 @@ def inhomogeneousChainsIso :
 /-- The `n`-cycles `Zₙ(G, A)` of a `k`-linear `G`-representation `A`, i.e. the kernel of the
 differential `Cₙ(G, A) ⟶ Cₙ₋₁(G, A)` in the complex of inhomogeneous chains. -/
 abbrev cycles (n : ℕ) : ModuleCat.{u} k := (inhomogeneousChains A).cycles n
-
-open HomologicalComplex
 
 variable {A} in
 /-- When `m = 0` this makes a term of `cycles A 0` from any element of `A` (or more precisely

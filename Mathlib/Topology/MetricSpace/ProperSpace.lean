@@ -25,7 +25,7 @@ import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
 public section
 
-open scoped NNReal ENNReal
+open scoped ENNReal
 open Set Filter
 
 universe u v w

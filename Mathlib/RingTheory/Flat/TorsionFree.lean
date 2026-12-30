@@ -32,9 +32,7 @@ public section
 -- TODO: Add definition and properties of Prüfer domains.
 -- TODO: Use `IsTorsionFree`.
 
-open Function (Injective Surjective)
-
-open LinearMap (lsmul rTensor lTensor)
+open LinearMap (rTensor)
 
 open Submodule (IsPrincipal torsion)
 

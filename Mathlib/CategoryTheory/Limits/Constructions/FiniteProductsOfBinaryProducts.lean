@@ -27,7 +27,7 @@ universe v v' u u'
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category CategoryTheory.Limits
 
 namespace CategoryTheory
 

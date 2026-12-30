@@ -33,7 +33,7 @@ group action, proper action, properly discontinuous, compactly generated
 
 open scoped Pointwise
 
-open Prod Set
+open Set
 
 public section
 

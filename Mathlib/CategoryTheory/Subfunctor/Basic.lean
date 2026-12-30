@@ -22,7 +22,7 @@ We define subfunctors of a type-valued functors.
 
 universe w v u
 
-open Opposite CategoryTheory ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 namespace CategoryTheory
 

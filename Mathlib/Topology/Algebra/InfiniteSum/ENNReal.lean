@@ -26,9 +26,7 @@ these sums.
 
 public section
 
-open Set Function
-
-open Filter Function Metric Set
+open Filter Function Set
 
 open scoped Topology Finset ENNReal NNReal
 

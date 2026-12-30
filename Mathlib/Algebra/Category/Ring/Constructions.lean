@@ -34,7 +34,8 @@ In this file we provide the explicit (co)cones for various (co)limits in `CommRi
 
 universe u u'
 
-open CategoryTheory Limits TensorProduct
+open CategoryTheory Limits
+open scoped TensorProduct
 
 namespace CommRingCat
 

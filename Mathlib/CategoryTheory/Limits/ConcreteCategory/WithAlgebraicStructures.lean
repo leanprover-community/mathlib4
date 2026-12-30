@@ -38,8 +38,6 @@ public section
 
 universe t w v u r
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits.Concrete
 
 variable (R : Type*) [Ring R] {J : Type w} [Category.{r} J]

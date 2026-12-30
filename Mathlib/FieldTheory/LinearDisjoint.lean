@@ -136,7 +136,7 @@ linearly disjoint, linearly independent, tensor product
 
 open scoped TensorProduct
 
-open Module IntermediateField
+open Module
 
 noncomputable section
 

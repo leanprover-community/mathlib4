@@ -143,8 +143,6 @@ end CommRingCat
 
 variable (P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop)
 
-open RingHom
-
 variable {P}
 
 set_option backward.isDefEq.respectTransparency.types false in

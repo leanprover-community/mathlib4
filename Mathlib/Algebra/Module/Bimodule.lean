@@ -58,7 +58,7 @@ Develop the theory of two-sided ideals, which have type `Submodule (R ⊗[ℕ] R
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 attribute [local instance] TensorProduct.Algebra.module
 

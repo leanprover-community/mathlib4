@@ -31,7 +31,7 @@ coefficients match Fourier coefficients and prove Parseval's identity for polyno
   square of the polynomial.
 -/
 
-open Complex MeasureTheory Set AddCircle
+open MeasureTheory AddCircle
 open scoped Real
 
 namespace Polynomial

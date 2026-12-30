@@ -32,8 +32,6 @@ variable {K : Type u} {V : Type v}
 
 namespace Submodule
 
-open Module
-
 section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
@@ -162,8 +160,6 @@ end FiniteDimensional
 
 namespace LinearMap
 
-open Module
-
 section Ring
 
 variable [Ring K] [HasRankNullity.{v} K] [StrongRankCondition K] [AddCommGroup V] [Module K V]
@@ -251,8 +247,6 @@ theorem finrank_eq_finrank_quotient_range_add_finrank_ker [StrongRankCondition R
   rw [e.finrank_eq, Module.finrank_prod]
 
 end Function.Exact
-
-open Module
 
 namespace LinearMap
 
@@ -426,8 +420,6 @@ end finrank_eq_one
 end DivisionRing
 
 section SubalgebraRank
-
-open Module
 
 variable {F E : Type*} [Field F] [Ring E] [Algebra F E]
 

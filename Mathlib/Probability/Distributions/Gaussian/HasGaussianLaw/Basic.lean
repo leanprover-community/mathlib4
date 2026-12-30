@@ -28,8 +28,8 @@ Gaussian random variable
 
 public section
 
-open MeasureTheory ENNReal WithLp Complex
-open scoped RealInnerProductSpace
+open MeasureTheory WithLp Complex
+open scoped RealInnerProductSpace ENNReal
 
 namespace ProbabilityTheory
 

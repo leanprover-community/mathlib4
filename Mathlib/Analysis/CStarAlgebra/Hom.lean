@@ -19,8 +19,6 @@ Here we collect properties of C⋆-algebra homomorphisms.
 
 public section
 
-open CStarAlgebra
-
 open ContinuousFunctionalCalculus in
 lemma IsSelfAdjoint.map_spectrum_real {F 𝕜 A B : Type*} [RCLike 𝕜]
     [Ring A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A] [Algebra 𝕜 A]

@@ -105,7 +105,7 @@ derivative, manifold
 
 noncomputable section
 
-open scoped Topology ContDiff
+open scoped Topology
 open Set ChartedSpace
 
 section DerivativesDefinitions

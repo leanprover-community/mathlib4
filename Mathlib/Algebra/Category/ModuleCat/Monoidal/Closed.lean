@@ -53,7 +53,7 @@ theorem ihom_map_apply {M N P : ModuleCat.{u} R} (f : N ⟶ P) (g : ModuleCat.of
     (ihom M).map f g = g ≫ f :=
   rfl
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 theorem monoidalClosed_curry {M N P : ModuleCat.{u} R} (f : M ⊗ N ⟶ P) (x : M) (y : N) :
     ((MonoidalClosed.curry f).hom y).hom x = f (x ⊗ₜ[R] y) :=

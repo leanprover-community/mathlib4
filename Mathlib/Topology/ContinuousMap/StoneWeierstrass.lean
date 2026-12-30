@@ -441,7 +441,6 @@ end RCLike
 section PolynomialFunctions
 
 open StarSubalgebra Polynomial
-open scoped Polynomial
 
 /--
 Polynomial functions in are dense in `C(s, ℝ)` when `s` is compact.

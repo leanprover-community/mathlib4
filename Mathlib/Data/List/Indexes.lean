@@ -27,8 +27,6 @@ assert_not_exists MonoidWithZero
 
 universe u v
 
-open Function
-
 namespace List
 
 variable {α : Type u} {β : Type v}

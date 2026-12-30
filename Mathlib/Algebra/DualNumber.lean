@@ -55,8 +55,6 @@ scoped[DualNumber] notation "ε" => DualNumber.eps
 @[inherit_doc]
 scoped[DualNumber] postfix:1024 "[ε]" => DualNumber
 
-open DualNumber
-
 namespace DualNumber
 
 open TrivSqZeroExt Algebra

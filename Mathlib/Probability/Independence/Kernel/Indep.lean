@@ -51,8 +51,6 @@ definitions in the particular case of the usual independence notion.
 
 open Set MeasureTheory MeasurableSpace
 
-open scoped MeasureTheory ENNReal
-
 namespace ProbabilityTheory.Kernel
 
 variable {α Ω ι : Type*}

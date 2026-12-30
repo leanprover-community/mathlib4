@@ -23,7 +23,7 @@ Most proofs just invoke the corresponding fact about continuous multilinear maps
 
 noncomputable section
 
-open scoped NNReal Nat
+open scoped NNReal
 open Finset
 
 /-!
@@ -441,8 +441,6 @@ theorem LinearIsometry.norm_compContinuousAlternatingMap (g : F →ₗᵢ[𝕜] 
     ‖g.toContinuousLinearMap.compContinuousAlternatingMap f‖ = ‖f‖ :=
   g.norm_compContinuousMultilinearMap f.toContinuousMultilinearMap
 
-open ContinuousAlternatingMap
-
 section
 
 namespace ContinuousAlternatingMap
@@ -554,8 +552,6 @@ lemma fderivCompContinuousLinearMapCLM_apply (f : F [⋀^ι]→L[𝕜] G) (g : E
 end ContinuousAlternatingMap
 
 end
-
-open ContinuousAlternatingMap
 
 namespace AlternatingMap
 

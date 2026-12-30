@@ -37,9 +37,9 @@ conditional expectation, pull-out, bilinear map
 
 public section
 
-open MeasureTheory.Lp Filter ContinuousLinearMap
+open Filter
 
-open scoped NNReal ENNReal Topology MeasureTheory
+open scoped Topology
 
 namespace MeasureTheory
 

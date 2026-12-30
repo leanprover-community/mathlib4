@@ -35,8 +35,6 @@ public section
 
 open Set
 
-open Filter
-
 namespace Filter
 
 variable {α β γ δ : Type*} {ι : Sort*}

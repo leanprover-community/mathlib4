@@ -234,7 +234,7 @@ end SzemerediRegularity
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `SzemerediRegularity.initialBound` is always positive. -/
 @[positivity SzemerediRegularity.initialBound _ _]

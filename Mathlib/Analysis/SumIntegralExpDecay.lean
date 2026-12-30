@@ -17,7 +17,7 @@ using the Gamma function.
 -/
 
 open scoped Nat
-open Real MeasureTheory Set Filter
+open Real MeasureTheory Set
 
 public section
 

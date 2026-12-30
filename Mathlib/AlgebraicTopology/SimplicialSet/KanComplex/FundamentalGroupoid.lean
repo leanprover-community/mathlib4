@@ -25,7 +25,8 @@ and commutative triangles in the fundamental groupoid of `X` all arise from
 
 universe u
 
-open HomotopicalAlgebra CategoryTheory Simplicial
+open CategoryTheory
+open scoped Simplicial
 
 namespace SSet
 

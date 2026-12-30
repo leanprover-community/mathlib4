@@ -51,7 +51,7 @@ multiples of `1 / s` and `1 / (1 - s)`.
 @[expose] public section
 noncomputable section
 
-open Complex Filter Asymptotics Real Set MeasureTheory
+open Complex Filter Asymptotics Real Set
 
 open scoped Topology
 

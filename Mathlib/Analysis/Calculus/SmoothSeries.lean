@@ -26,9 +26,9 @@ We also give versions of these statements which are localized to a set.
 
 public section
 
-open Set TopologicalSpace Function Filter
+open Set Function Filter
 
-open scoped Topology NNReal
+open scoped Topology
 
 variable {α 𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [CompleteSpace F] {u : α → ℝ}
