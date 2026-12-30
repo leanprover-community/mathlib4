@@ -260,7 +260,7 @@ lemma isCardinalIndObject_iff
   obtain ⟨J, _, _, F, _⟩ :=
     (isCardinalFiltered_and_finallySmall_iff P.Elementsᵒᵖ κ).mp
       ⟨inferInstance, inferInstance⟩
-  exact ⟨J, inferInstance, inferInstance, F ⋙ (Elements.π P).leftOp,  _,
+  exact ⟨J, inferInstance, inferInstance, F ⋙ (Elements.π P).leftOp, _,
     ⟨(Functor.Final.isColimitWhiskerEquiv F _).symm (Elements.isColimitShrinkYonedaCocone P)⟩⟩
 
 lemma IsCardinalIndObject.small_hom
