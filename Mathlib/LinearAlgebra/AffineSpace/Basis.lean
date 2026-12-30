@@ -240,6 +240,16 @@ theorem affineCombination_coord_eq_self [Fintype ι] (q : P) :
   ext i
   exact b.coord_apply_combination_of_mem (Finset.mem_univ i) hw
 
+lemma coord_eq_affineCoordWeightsOfMemAffineSpan (i : ι) (q : P) :
+    b.coord i q = affineCoordWeightsOfMemAffineSpan q b (b.tot ▸ AffineSubspace.mem_top _ _ _)
+      i := by
+  generalize_proofs h
+  nth_rw 1 [← affineCombination_affineCoordWeightsOfMemAffineSpan h]
+  by_cases hi : i ∈ affineCoordFinsetOfMemAffineSpan q b h
+  · exact b.coord_apply_combination_of_mem hi (sum_affineCoordWeightsOfMemAffineSpan h)
+  · rw [b.coord_apply_combination_of_notMem hi (sum_affineCoordWeightsOfMemAffineSpan h),
+      affineCoordWeightsOfMemAffineSpan_eq_zero h hi]
+
 /-- A variant of `AffineBasis.affineCombination_coord_eq_self` for the special case when the
 affine space is a module so we can talk about linear combinations. -/
 @[simp]
