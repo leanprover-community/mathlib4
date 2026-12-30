@@ -53,12 +53,12 @@ lemma _root_.Topology.IsEmbedding.generalLinearGroup_map (hf : IsEmbedding f) :
     IsEmbedding (map (n := n) f) :=
   hf.matrix_map.units_map
 
-instance [ContinuousAdd R] [ContinuousMul R] : ContinuousSMul (GL n R) (n → R) where
+variable [IsTopologicalRing R]
+
+instance : ContinuousSMul (GL n R) (n → R) where
   continuous_smul := by
     change Continuous fun p : (GL n R) × (n → R) ↦ (p.1 : Matrix n n R) *ᵥ p.2
     fun_prop
-
-variable [IsTopologicalRing R]
 
 lemma _root_.Topology.IsClosedEmbedding.generalLinearGroup_map [T0Space R]
     (hf : IsClosedEmbedding f) : IsClosedEmbedding (map (n := n) f) :=
