@@ -138,7 +138,7 @@ def absoluteValue (v : Valuation L Γ₀) [hv : RankLeOne v] : AbsoluteValue L �
   map_mul' := by simp [norm_def]
   nonneg'  := by simp [norm_def]
   eq_zero' := by simp [norm_def]
-  add_le' x y := by
+  add_le' x y :=
     calc
       v.norm (x + y) ≤ max (v.norm x) (v.norm y) := by
         simp [norm_def, hv.strictMono'.le_iff_le]

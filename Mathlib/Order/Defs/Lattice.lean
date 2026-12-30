@@ -292,6 +292,13 @@ class DistribLattice (α) extends Lattice α where
   /-- The infimum distributes over the supremum -/
   protected le_sup_inf : ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z
 
+to_dual_for DistribLattice.le_sup_inf := by
+  grw [← DistribLattice.le_sup_inf]
+  apply le_inf
+  · grw [← le_sup_right, inf_le_left]
+  · grw [sup_comm (min x y) z, ← DistribLattice.le_sup_inf, sup_comm z y,
+      inf_le_inf_right _ le_sup_right]
+
 -- See note [reducible non-instances]
 /-- Prove distributivity of an existing lattice from the dual distributive law. -/
 @[to_dual existing mk]
@@ -307,31 +314,17 @@ section DistribLattice
 
 variable [DistribLattice α] {x y z : α}
 
+@[to_dual inf_sup_le]
 theorem le_sup_inf {x y z : α} : (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z :=
   DistribLattice.le_sup_inf x y z
 
+@[to_dual]
 theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) :=
   le_antisymm sup_inf_le le_sup_inf
 
+@[to_dual]
 theorem sup_inf_right (a b c : α) : a ⊓ b ⊔ c = (a ⊔ c) ⊓ (b ⊔ c) := by
   simp only [sup_inf_left, sup_comm _ c]
-
-@[to_dual existing]
-theorem inf_sup_left (a b c : α) : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c :=
-  calc
-    a ⊓ (b ⊔ c) = a ⊓ (a ⊔ c) ⊓ (b ⊔ c) := by rw [inf_sup_self]
-    _ = a ⊓ (a ⊓ b ⊔ c) := by simp only [inf_assoc, sup_inf_right]
-    _ = (a ⊔ a ⊓ b) ⊓ (a ⊓ b ⊔ c) := by rw [sup_inf_self]
-    _ = (a ⊓ b ⊔ a) ⊓ (a ⊓ b ⊔ c) := by rw [sup_comm]
-    _ = a ⊓ b ⊔ a ⊓ c := by rw [sup_inf_left]
-
-@[to_dual existing le_sup_inf]
-theorem inf_sup_le {x y z : α} : x ⊓ (y ⊔ z) ≤ (x ⊓ y) ⊔ (x ⊓ z) := by
-  rw [inf_sup_left]
-
-@[to_dual existing]
-theorem inf_sup_right (a b c : α) : (a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c := by
-  simp only [inf_sup_left, inf_comm _ c]
 
 @[to_dual self (reorder := x y, h₁ h₂)]
 theorem le_of_inf_le_sup_le (h₁ : x ⊓ z ≤ y ⊓ z) (h₂ : x ⊔ z ≤ y ⊔ z) : x ≤ y :=

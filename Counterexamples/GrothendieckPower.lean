@@ -570,7 +570,7 @@ theorem algHom_ext {S : Type*} [Semiring S] [Algebra R S]
   ext x
   have h_embed (z : B) :
       algebraMap B A z = algebraMap R A z.re + algebraMap R A z.im * V := by
-    have hz : z = algebraMap R B z.re + algebraMap R B z.im * VB := by
+    have hz : z = algebraMap R B z.re + algebraMap R B z.im * VB :=
       calc
         z = ⟨z.re, z.im⟩ := rfl
         _ = algebraMap R B z.re + z.im • VB :=
