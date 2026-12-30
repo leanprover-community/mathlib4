@@ -21,14 +21,15 @@ cochain complexes `φ : K ⟶ L`.
 This result first appeared in the Liquid Tensor Experiment. In the LTE, the
 formalization followed the Stacks Project: in particular, the distinguished
 triangles were defined using degreewise-split short exact sequences of cochain
-complexes. Here, we follow the original definitions in [Verdier's thesis, I.3][verdier1996]
+complexes. Here, we follow the original definitions in {cite "verdier1996"}[Verdier's thesis, I.3]
 (with the better sign conventions from the introduction of
-[Brian Conrad's book *Grothendieck duality and base change*][conrad2000]).
+{cite "conrad2000"}[Brian Conrad's book _Grothendieck duality and base change_]).
 
 ## References
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
-* [Brian Conrad, Grothendieck duality and base change][conrad2000]
-* https://stacks.math.columbia.edu/tag/014P
+
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
+* {url}`https://stacks.math.columbia.edu/tag/014P`
 -/
 
 @[expose] public section
@@ -95,7 +96,7 @@ is commutative up to homotopy. -/
 noncomputable def mapOfHomotopy :
     mappingCone φ₁ ⟶ mappingCone φ₂ :=
   desc φ₁ ((Cochain.ofHom a).comp (inl φ₂) (zero_add _) +
-    ((Cochain.equivHomotopy _ _) H).1.comp (Cochain.ofHom (inr φ₂)) (add_zero _))
+    ((Cochain.equivHomotopy _ _) H).val.comp (Cochain.ofHom (inr φ₂)) (add_zero _))
     (b ≫ inr φ₂) (by simp)
 
 @[map (attr := reassoc)]
@@ -301,12 +302,12 @@ noncomputable def shiftTriangleIso (n : ℤ) :
       smul_zero, lift_f_snd_v, inr_f_snd_v, and_true]
   · ext p
     dsimp
-    simp only [triangle, Triangle.mk_mor₃, Cocycle.homOf_f, Cocycle.rightShift_coe,
+    simp only [triangle, Cocycle.homOf_f, Cocycle.rightShift_coe,
       Cocycle.coe_neg, Cochain.rightShift_neg, Cochain.neg_v, shiftFunctor_obj_X',
-      (fst φ).1.rightShift_v 1 0 (zero_add 1) (p + n) (p + n) (add_zero (p + n)) (p + 1 + n)
+      (fst φ).val.rightShift_v 1 0 (zero_add 1) (p + n) (p + n) (add_zero (p + n)) (p + 1 + n)
         (by lia), shiftFunctorObjXIso, shiftFunctorComm_hom_app_f, Preadditive.neg_comp,
       assoc, Iso.inv_hom_id, comp_id, smul_neg, Units.smul_def, shiftIso, Int.reduceNeg,
-      (fst (φ⟦n⟧')).1.rightShift_v 1 0 (zero_add 1) p p (add_zero p) (p + 1) rfl,
+      (fst (φ⟦n⟧')).val.rightShift_v 1 0 (zero_add 1) p p (add_zero p) (p + 1) rfl,
       HomologicalComplex.XIsoOfEq_rfl, Iso.refl_inv, Preadditive.comp_neg, lift_f_fst_v,
       Cocycle.coe_smul, Cocycle.shift_coe, Cochain.smul_v, Cochain.shift_v']
 
@@ -418,19 +419,23 @@ lemma shift_distinguished_triangle (T : Triangle (HomotopyCategory C (ComplexSha
   obtain ⟨K, L, φ, ⟨e⟩⟩ := hT
   exact ⟨_, _, _, ⟨Functor.mapIso _ e ≪≫ CochainComplex.mappingCone.shiftTrianglehIso φ n⟩⟩
 
-lemma invRotate_distinguished_triangle' (T : Triangle (HomotopyCategory C (ComplexShape.up ℤ)))
+lemma invRotate_distinguished_triangle (T : Triangle (HomotopyCategory C (ComplexShape.up ℤ)))
     (hT : T ∈ distinguishedTriangles C) : T.invRotate ∈ distinguishedTriangles C :=
   isomorphic_distinguished _
     (shift_distinguished_triangle _ (rotate_distinguished_triangle' _
       (rotate_distinguished_triangle' _ hT)) _) _
     ((invRotateIsoRotateRotateShiftFunctorNegOne _).app T)
 
+@[deprecated (since := "2026-11-23")]
+alias invRotate_distinguished_triangle' :=
+  HomotopyCategory.Pretriangulated.invRotate_distinguished_triangle
+
 lemma rotate_distinguished_triangle (T : Triangle (HomotopyCategory C (ComplexShape.up ℤ))) :
     T ∈ distinguishedTriangles C ↔ T.rotate ∈ distinguishedTriangles C := by
   constructor
   · exact rotate_distinguished_triangle' T
   · intro hT
-    exact isomorphic_distinguished _ (invRotate_distinguished_triangle' T.rotate hT) _
+    exact isomorphic_distinguished _ (invRotate_distinguished_triangle T.rotate hT) _
       ((triangleRotation _).unitIso.app T)
 
 open CochainComplex.mappingCone in
@@ -459,18 +464,7 @@ lemma complete_distinguished_triangle_morphism
   have comm₃ := γ.comm₃
   dsimp [γ] at comm₂ comm₃
   simp only [ha', hb'] at comm₂ comm₃
-  refine ⟨γ.hom₃, ?_, ?_⟩
-  -- the following list of lemmas was obtained by doing simpa? [γ] using comm₂
-  · simpa only [triangleCategory_comp, Functor.mapTriangle_obj, triangle_obj₁, triangle_obj₂,
-      triangle_obj₃, triangle_mor₁, triangle_mor₂, TriangleMorphism.comp_hom₃, Triangle.mk_obj₃,
-      trianglehMapOfHomotopy_hom₃, TriangleMorphism.comm₂_assoc, Triangle.mk_obj₂,
-      Triangle.mk_mor₂, assoc, Iso.hom_inv_id_triangle_hom₂, comp_id,
-      Iso.hom_inv_id_triangle_hom₂_assoc, γ] using comm₂
-  -- the following list of lemmas was obtained by doing simpa? [γ] using comm₃
-  · simpa only [triangleCategory_comp, Functor.mapTriangle_obj, triangle_obj₁, triangle_obj₂,
-      triangle_obj₃, triangle_mor₁, triangle_mor₂, TriangleMorphism.comp_hom₃, Triangle.mk_obj₃,
-      trianglehMapOfHomotopy_hom₃, assoc, Triangle.mk_obj₁, Iso.hom_inv_id_triangle_hom₁, comp_id,
-      Iso.hom_inv_id_triangle_hom₁_assoc, γ] using comm₃
+  exact ⟨γ.hom₃, by simpa [γ] using comm₂, by simpa [γ] using comm₃⟩
 
 end Pretriangulated
 

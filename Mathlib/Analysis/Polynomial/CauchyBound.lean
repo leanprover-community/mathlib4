@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Field.Basic
 
 import Mathlib.Algebra.Order.Field.GeomSum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cauchy's bound on polynomial roots.
 
@@ -71,6 +68,18 @@ lemma cauchyBound_smul {x : K} (hx : x ≠ 0) (p : K[X]) : cauchyBound (x • p)
     ← mul_finset_sup, leadingCoeff_smul_of_smul_regular, add_left_inj]
   apply mul_div_mul_left
   simpa
+
+/-- If the non-leading coefficients of `p` have norm at most `B`, then
+`cauchyBound p ≤ B / ‖p.leadingCoeff‖₊ + 1`. -/
+lemma cauchyBound_le {p : K[X]} {B : ℝ≥0} (h : ∀ i < p.natDegree, ‖p.coeff i‖₊ ≤ B) :
+    cauchyBound p ≤ B / ‖p.leadingCoeff‖₊ + 1 := by
+  grw [cauchyBound, Finset.sup_le_iff.2 (by simpa)]
+
+/-- If `p` is monic and its non-leading coefficients have norm at most `B`, then
+`cauchyBound p ≤ B + 1`. -/
+lemma Monic.cauchyBound_le {p : K[X]} (hp : p.Monic) {B : ℝ≥0}
+    (h : ∀ i < p.natDegree, ‖p.coeff i‖₊ ≤ B) : cauchyBound p ≤ B + 1 := by
+  simpa [hp.leadingCoeff] using Polynomial.cauchyBound_le h
 
 /--
 `cauchyBound` is a bound on the norm of polynomial roots.

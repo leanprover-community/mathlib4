@@ -28,7 +28,8 @@ which assert the existence of a right or left Kan extension, and chosen Kan exte
 are obtained as `leftKanExtension L F` and `rightKanExtension L F`.
 
 ## References
-* https://ncatlab.org/nlab/show/Kan+extension
+
+* {url}`https://ncatlab.org/nlab/show/Kan+extension`
 -/
 
 @[expose] public section
@@ -146,7 +147,6 @@ noncomputable def rightKanExtensionUniqueOfIso {G : C ⥤ H} (i : F ≅ G) (G' :
 noncomputable def rightKanExtensionUnique
     (F'' : D ⥤ H) (α' : L ⋙ F'' ⟶ F) [F''.IsRightKanExtension α'] : F' ≅ F'' :=
   rightKanExtensionUniqueOfIso F' α (Iso.refl _) F'' α'
-
 
 lemma isRightKanExtension_iff_isIso {F' : D ⥤ H} {F'' : D ⥤ H} (φ : F'' ⟶ F')
     {L : C ⥤ D} {F : C ⥤ H} (α : L ⋙ F' ⟶ F) (α' : L ⋙ F'' ⟶ F)
@@ -614,8 +614,8 @@ lemma isLeftKanExtension_iff_of_iso₂ {F₁' F₂' : D ⥤ H} (α₁ : F₁ ⟶
   let eq := LeftExtension.isUniversalEquivOfIso₂ (LeftExtension.mk _ α₁)
     (LeftExtension.mk _ α₂) e e' h
   constructor
-  · exact fun _ => ⟨⟨eq.1 (isUniversalOfIsLeftKanExtension F₁' α₁)⟩⟩
-  · exact fun _ => ⟨⟨eq.2 (isUniversalOfIsLeftKanExtension F₂' α₂)⟩⟩
+  · exact fun _ => ⟨⟨eq.toFun (isUniversalOfIsLeftKanExtension F₁' α₁)⟩⟩
+  · exact fun _ => ⟨⟨eq.invFun (isUniversalOfIsLeftKanExtension F₂' α₂)⟩⟩
 
 instance {F' : D ⥤ H} (α : F₁ ⟶ L ⋙ F') [F'.IsLeftKanExtension α]
     (f : F₂ ⟶ F₁) [IsIso f] :
@@ -640,8 +640,8 @@ lemma isRightKanExtension_iff_of_iso₂ {F₁' F₂' : D ⥤ H} (α₁ : L ⋙ F
   let eq := RightExtension.isUniversalEquivOfIso₂ (RightExtension.mk _ α₁)
     (RightExtension.mk _ α₂) e e' h
   constructor
-  · exact fun _ => ⟨⟨eq.1 (isUniversalOfIsRightKanExtension F₁' α₁)⟩⟩
-  · exact fun _ => ⟨⟨eq.2 (isUniversalOfIsRightKanExtension F₂' α₂)⟩⟩
+  · exact fun _ => ⟨⟨eq.toFun (isUniversalOfIsRightKanExtension F₁' α₁)⟩⟩
+  · exact fun _ => ⟨⟨eq.invFun (isUniversalOfIsRightKanExtension F₂' α₂)⟩⟩
 
 instance {F' : D ⥤ H} (α : L ⋙ F' ⟶ F₁) [F'.IsRightKanExtension α]
     (f : F₁ ⟶ F₂) [IsIso f] :
@@ -792,7 +792,7 @@ section postcompose₂
 variable (F' : D ⥤ H) {L : C ⥤ D} {F : C ⥤ H}
 
 -- Note: the forward direction of this lemma becomes an instance if we import
--- the file `Mathlib/CategoryTheory/Functor/KanExtension/PreservesAdjunction.lean`
+-- the file `Mathlib/CategoryTheory/Functor/KanExtension/AdjunctionPreserves.lean`
 set_option backward.isDefEq.respectTransparency false in
 lemma isLeftKanExtension_postcompose₂_iff
     (α : F ⟶ L ⋙ F') (G : H ⥤ H') [G.IsEquivalence] :
@@ -804,7 +804,7 @@ lemma isLeftKanExtension_postcompose₂_iff
   exact StructuredArrow.isoMk (Iso.refl _)
 
 -- Note: the forward direction of this lemma becomes an instance if we import
--- the file `Mathlib/CategoryTheory/Functor/KanExtension/PreservesAdjunction.lean`
+-- the file `Mathlib/CategoryTheory/Functor/KanExtension/AdjunctionPreserves.lean`
 set_option backward.isDefEq.respectTransparency false in
 lemma isRightKanExtension_postcompose₂_iff
     (β : L ⋙ F' ⟶ F) (G : H ⥤ H') [G.IsEquivalence] :

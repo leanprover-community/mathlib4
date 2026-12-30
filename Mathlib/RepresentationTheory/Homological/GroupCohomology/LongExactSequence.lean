@@ -5,10 +5,7 @@ Authors: Amelia Livingston
 -/
 module
 
-public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
 /-!
 # Long exact sequence in group cohomology
@@ -134,7 +131,7 @@ theorem δ_apply {i j : ℕ} (hij : i + 1 = j)
 theorem mem_cocycles₁_of_comp_eq_d₀₁
     {y : X.X₂} {x : G → X.X₁} (hx : X.f.hom ∘ x = d₀₁ X.X₂ y) :
     x ∈ cocycles₁ X.X₁ := by
-  apply Function.Injective.comp_left ((Rep.mono_iff_injective X.f).1 hX.2)
+  apply Function.Injective.comp_left ((Rep.mono_iff_injective X.f).1 hX.mono_f)
   have := congr($((mapShortComplexH1 (MonoidHom.id G) X.f).comm₂₃.symm) x)
   simp_all [shortComplexH1, LinearMap.compLeft]
 
@@ -147,7 +144,7 @@ theorem δ₀_apply
     -- Then `x` is a 1-cocycle and `δ z = x` in `H¹(X₁)`.
     δ hX 0 1 rfl ((H0Iso X.X₃).inv z) = H1π X.X₁ ⟨x, mem_cocycles₁_of_comp_eq_d₀₁ hX hx⟩ := by
   simpa [H0Iso, H1π, ← cocyclesMk₁_eq X.X₁, ← cocyclesMk₀_eq z] using!
-    δ_apply hX rfl ((cochainsIso₀ X.X₃).inv z.1) (by
+    δ_apply hX rfl ((cochainsIso₀ X.X₃).inv z.val) (by
       rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, eq_d₀₁_comp_inv]; simp)
       ((cochainsIso₀ X.X₂).inv y)
     (by ext; simp [← hy, cochainsIso₀]) ((cochainsIso₁ X.X₁).inv x) <| by
@@ -160,7 +157,7 @@ theorem δ₀_apply
 theorem mem_cocycles₂_of_comp_eq_d₁₂
     {y : G → X.X₂} {x : G × G → X.X₁} (hx : X.f.hom ∘ x = d₁₂ X.X₂ y) :
     x ∈ cocycles₂ X.X₁ := by
-  apply Function.Injective.comp_left ((Rep.mono_iff_injective X.f).1 hX.2)
+  apply Function.Injective.comp_left ((Rep.mono_iff_injective X.f).1 hX.mono_f)
   have := congr($((mapShortComplexH2 (MonoidHom.id G) X.f).comm₂₃.symm) x)
   simp_all [shortComplexH2, LinearMap.compLeft]
 
@@ -183,8 +180,8 @@ theorem δ₁_apply
         ⟨cochainsMap_f_2_comp_cochainsIso₂ (MonoidHom.id G) X.f⟩).w) x g)
 
 /-- `S.map (cochainsFunctor k G)` is short exact in each degree. -/
-lemma map_cochainsFunctor_eval_shortExact (n : ℕ) :
-    ShortExact (X.map <| cochainsFunctor k G ⋙ HomologicalComplex.eval (ModuleCat k) (.up ℕ) n) :=
+lemma map_cochainsFunctor_eval_shortExact (n : ℕ) : ShortExact
+    (X.map <| cochainsFunctor k G ⋙ HomologicalComplex.eval (ModuleCat.{u} k) (.up ℕ) n) :=
   (map_cochainsFunctor_shortExact hX).map_of_exact (HomologicalComplex.eval ..)
 
 omit hX in

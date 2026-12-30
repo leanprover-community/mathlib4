@@ -6,6 +6,7 @@ Authors: Emlis
 module
 
 meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
 
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic
 
@@ -43,7 +44,8 @@ example : 2 - √2 ∈ Set.Icc 0.58 0.59 := by dyadic_interval [prec := 20]
 
 example : √2 * √2 ∈ Set.Icc 1.99 2.01 := by dyadic_interval [prec := 20]
 
-example : √((5 + √5) * 0.5) - (1 + √5) * 0.5 ∈ Set.Ioo 0.284 0.285 := by
+-- OEIS A158934
+example : √((5 + √5) / 2) - (1 + √5) / 2 ∈ Set.Ioo 0.284 0.285 := by
   dyadic_interval [prec := 20]
 
 example {x : ℝ} : 0 ≤ √x := by dyadic_interval
@@ -76,7 +78,6 @@ example {x : ℝ} (hx : x ∈ Set.Icc 0 1) : √x * (1 - x) ∈ Set.Icc 0 0.4 :=
 /-- error: The inclusion check failed:
 The proposition is provably false -/
 #guard_msgs in
-set_option linter.unusedTactic false in
 example (h : False) : √2 < 1.414 := by
   dyadic_interval? [prec := 7]
   exact h.elim

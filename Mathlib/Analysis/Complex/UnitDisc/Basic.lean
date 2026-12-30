@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.NatPowAssoc
 public import Mathlib.Algebra.Group.PNatPowAssoc
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.Ball.Action
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
 /-!
 # Poincaré disc
@@ -68,10 +69,17 @@ theorem coe_inj {z w : 𝔻} : (z : ℂ) = w ↔ z = w := Subtype.val_inj
 theorem isEmbedding_coe : Topology.IsEmbedding ((↑) : 𝔻 → ℂ) := .subtypeVal
 
 @[fun_prop]
+theorem isOpenEmbedding_coe : Topology.IsOpenEmbedding ((↑) : 𝔻 → ℂ) :=
+  isOpen_ball.isOpenEmbedding_subtypeVal
+
+@[simp]
+theorem range_coe : range ((↑) : 𝔻 → ℂ) = ball 0 1 := Subtype.range_coe
+
+@[fun_prop]
 theorem continuous_coe : Continuous ((↑) : 𝔻 → ℂ) := isEmbedding_coe.continuous
 
 theorem norm_lt_one (z : 𝔻) : ‖(z : ℂ)‖ < 1 :=
-  mem_ball_zero_iff.1 z.2
+  mem_ball_zero_iff.1 z.property
 
 theorem norm_ne_one (z : 𝔻) : ‖(z : ℂ)‖ ≠ 1 :=
   z.norm_lt_one.ne
@@ -199,7 +207,7 @@ theorem tendsto_pow_atTop_nhds_zero (z : 𝔻) :
     Tendsto (fun n : ℕ+ ↦ z ^ n) atTop (𝓝 0) := by
   simp only [isEmbedding_coe.tendsto_nhds_iff, comp_def, coe_pow]
   exact tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.mpr z.norm_lt_one
-    |>.comp tendsto_PNat_val_atTop_atTop
+    |>.comp Pos.tendsto_val_atTop_atTop
 
 /-- Real part of a point of the unit disc. -/
 def re (z : 𝔻) : ℝ :=
@@ -253,20 +261,36 @@ instance : InvolutiveStar 𝔻 where
 instance : StarMul 𝔻 where
   star_mul z w := coe_injective <| by simp [mul_comm]
 
+section ofComplex
+
+/-- A section `ℂ → 𝔻` of the natural inclusion map, bundled as an `OpenPartialHomeomorph`. -/
+def ofComplex : OpenPartialHomeomorph ℂ 𝔻 := (isOpenEmbedding_coe.toOpenPartialHomeomorph _).symm
+
+@[simp]
+theorem ofComplex_coe (z : 𝔻) : ofComplex (z : ℂ) = z :=
+  isOpenEmbedding_coe.toOpenPartialHomeomorph_left_inv ..
+
+@[simp] lemma coe_symm_ofComplex : ⇑ofComplex.symm = UnitDisc.coe := rfl
+
+theorem ofComplex_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ofComplex z = mk z hz :=
+  ofComplex_coe (mk z hz)
+
+theorem coe_ofComplex {z : ℂ} (hz : ‖z‖ < 1) : (ofComplex z : ℂ) = z := by
+  rw [ofComplex_of_norm_lt_one hz, coe_mk]
+
+theorem coe_comp_ofComplex_eventuallyEq_id {z : ℂ} (hz : ‖z‖ < 1) :
+    UnitDisc.coe ∘ ofComplex =ᶠ[𝓝 z] id := by
+  filter_upwards [isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hz)] with w hw
+  exact coe_ofComplex (mem_ball_zero_iff.mp hw)
+
+end ofComplex
+
 end UnitDisc
 
 namespace UnitClosedDisc
 
 /-- Coercion to `ℂ`. -/
 @[coe] protected def coe : 𝕔𝔻 → ℂ := Subtype.val
-
-instance : MonoidWithZero 𝕔𝔻 := inferInstanceAs <| MonoidWithZero (closedBall _ _)
-
-instance : IsCancelMulZero 𝕔𝔻 :=
-  inferInstanceAs <| IsCancelMulZero (closedBall _ _)
-
-instance : HasDistribNeg 𝕔𝔻 :=
-  inferInstanceAs <| HasDistribNeg (closedBall _ _)
 
 instance : Coe 𝕔𝔻 ℂ := ⟨UnitClosedDisc.coe⟩
 
@@ -284,7 +308,7 @@ theorem isEmbedding_coe : Topology.IsEmbedding ((↑) : 𝕔𝔻 → ℂ) := .su
 theorem continuous_coe : Continuous ((↑) : 𝕔𝔻 → ℂ) := isEmbedding_coe.continuous
 
 theorem norm_le_one (z : 𝕔𝔻) : ‖(z : ℂ)‖ ≤ 1 :=
-  mem_closedBall_zero_iff.1 z.2
+  mem_closedBall_zero_iff.1 z.property
 
 theorem sq_norm_lt_one (z : 𝕔𝔻) : ‖(z : ℂ)‖ ^ 2 ≤ 1 := by
   rw [sq_le_one_iff_abs_le_one, abs_norm]
@@ -293,6 +317,17 @@ theorem sq_norm_lt_one (z : 𝕔𝔻) : ‖(z : ℂ)‖ ^ 2 ≤ 1 := by
 theorem normSq_lt_one (z : 𝕔𝔻) : normSq z ≤ 1 := by
   rw [← Complex.norm_mul_self_eq_normSq, ← sq]
   exact z.sq_norm_lt_one
+
+instance : Pow 𝕔𝔻 ℕ where
+  pow z n := ⟨z ^ n, by simp [pow_le_one₀ (norm_nonneg _) z.norm_le_one]⟩
+
+instance : MonoidWithZero 𝕔𝔻 := inferInstanceAs <| MonoidWithZero (closedBall _ _)
+
+instance : IsCancelMulZero 𝕔𝔻 :=
+  inferInstanceAs <| IsCancelMulZero (closedBall _ _)
+
+instance : HasDistribNeg 𝕔𝔻 :=
+  inferInstanceAs <| HasDistribNeg (closedBall _ _)
 
 @[simp, norm_cast]
 theorem coe_mul (z w : 𝕔𝔻) : ↑(z * w) = (z * w : ℂ) :=
@@ -414,9 +449,6 @@ theorem coe_closedBall_smul (z : 𝕔𝔻) (w : 𝔻) : ↑(z • w) = (z * w : 
 theorem coe_circle_smul (z : Circle) (w : 𝕔𝔻) : ↑(z • w) = (z * w : ℂ) :=
   rfl
 
-instance : Pow 𝕔𝔻 ℕ where
-  pow z n := ⟨z ^ n, by simp [pow_le_one₀ (norm_nonneg _) z.norm_le_one]⟩
-
 @[simp, norm_cast]
 theorem coe_pow (z : 𝕔𝔻) (n : ℕ) : ((z ^ n : 𝕔𝔻) : ℂ) = z ^ (n : ℕ) := rfl
 
@@ -424,11 +456,6 @@ theorem coe_pow (z : 𝕔𝔻) (n : ℕ) : ((z ^ n : 𝕔𝔻) : ℂ) = z ^ (n :
 theorem continuous_pow (n : ℕ) : Continuous (· ^ n : 𝕔𝔻 → 𝕔𝔻) := by
   simp only [isEmbedding_coe.continuous_iff, Function.comp_def, coe_pow]
   fun_prop
-
-instance : NatPowAssoc 𝕔𝔻 where
-  npow_add m n z := mod_cast pow_add (z : ℂ) m n
-  npow_one z := by simp [← coe_inj]
-  npow_zero z := by simp [← coe_inj]
 
 /-- Real part of a point of the unit disc. -/
 def re (z : 𝕔𝔻) : ℝ :=

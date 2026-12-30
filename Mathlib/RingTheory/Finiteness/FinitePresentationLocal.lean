@@ -5,8 +5,9 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
+
+import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 
 /-!
 # `Algebra.FinitePresentation` is local
@@ -15,7 +16,7 @@ In this file we show that being a finitely presented algebra is local.
 
 ## Main results
 
-- `Algebra.FinitePresentation.of_span_eq_top_target`: finite presentation is local on the
+* `Algebra.FinitePresentation.of_span_eq_top_target`: finite presentation is local on the
   (algebraic) target
 -/
 
@@ -46,15 +47,12 @@ lemma of_span_eq_top_target_aux {A : Type*} [CommRing A] [Algebra R A]
   let f' : Localization.Away g.val →ₐ[R] Localization.Away (f g) :=
     Localization.awayMapₐ f g.val
   have (g : t) : Algebra.FinitePresentation R (Localization.Away g.val) :=
-    haveI : Algebra.FinitePresentation A (Localization.Away g.val) :=
-      IsLocalization.Away.finitePresentation g.val
     Algebra.FinitePresentation.trans R A (Localization.Away g.val)
   apply Algebra.FinitePresentation.ker_fG_of_surjective f'
   exact IsLocalization.Away.mapₐ_surjective_of_surjective _ hf
 
 universe u
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Finite-presentation can be checked on a standard covering of the target. -/
 lemma of_span_eq_top_target (s : Set S) (hs : Ideal.span (s : Set S) = ⊤)
     (h : ∀ i ∈ s, Algebra.FinitePresentation R (Localization.Away i)) :
@@ -116,7 +114,7 @@ lemma of_span_eq_top_target (s : Set S) (hs : Ideal.span (s : Set S) = ⊤)
     obtain ⟨r, hr, hrr⟩ := this
     simp only [f']
     rw [← hrr, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk]
-    simp_rw +instances [RingHom.coe_coe]
+    simp_rw +instances [AlgHom.coe_toRingHom]
     rw [hg']
     apply h
   exact of_span_eq_top_target_aux f' hf' t ht Ht

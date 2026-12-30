@@ -7,6 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
+public import Mathlib.CategoryTheory.Localization.LocallySmall
 
 import Mathlib.CategoryTheory.Localization.CalculusOfFractions.OfAdjunction
 import Mathlib.CategoryTheory.Quotient.LocallySmall
@@ -97,7 +98,6 @@ lemma inverts_iff_factors (F : BifibrantObject C ⥤ D) :
       homRel C f g → F.map f = F.map g := by
   refine ⟨fun H K L f g h ↦ ?_, fun h X Y f hf ↦ ?_⟩
   · obtain ⟨P, _, ⟨h⟩⟩ := h.exists_very_good_pathObject
-    have := isCofibrant_of_cofibration P.ι
     have : IsIso (F.map (homMk P.ι)) := H _ (by
       rw [← weakEquivalence_iff, weakEquivalence_iff_of_objectProperty]
       exact inferInstanceAs (WeakEquivalence P.ι))
@@ -270,7 +270,7 @@ instance (X : CofibrantObject C) :
   infer_instance
 
 instance (X : BifibrantObject C) :
-    IsFibrant (ι.obj (BifibrantObject.ιCofibrantObject.obj X)) := X.2.2
+    IsFibrant (ι.obj (BifibrantObject.ιCofibrantObject.obj X)) := X.property.2
 
 set_option backward.isDefEq.respectTransparency false in
 lemma exists_bifibrant_map {X₁ X₂ : CofibrantObject C} (f : X₁ ⟶ X₂) :
@@ -546,5 +546,14 @@ lemma locallySmall_of_isLocalization {D : Type*} [Category* D]
     LocallySmall.{w} D :=
   locallySmall_of_faithful ((BifibrantObject.localizerMorphism C).localizedFunctor
     BifibrantObject.toHoCat L).inv
+
+variable (C) in
+/-- If `C` is a locally `w`-small model category, then there is a locally `w`-small
+localized category of `C` with respect to weak equivalences. -/
+@[irreducible]
+noncomputable def ModelCategory.hasLocalization [LocallySmall.{w} C] :
+    MorphismProperty.HasLocalization.{w} (weakEquivalences C) :=
+  have := locallySmall_of_isLocalization.{w} (weakEquivalences C).Q
+  MorphismProperty.hasLocalizationOfLocallySmall _ (weakEquivalences C).Q
 
 end HomotopicalAlgebra

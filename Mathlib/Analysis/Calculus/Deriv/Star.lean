@@ -28,7 +28,7 @@ variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [StarRing 𝕜]
   {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [StarAddMonoid F] [StarModule 𝕜 F]
   [ContinuousStar F] {f : 𝕜 → F} {f' : F} {x : 𝕜}
 
-/-! ### Derivative of `x ↦ star x` -/
+/-! ## Derivative of `x ↦ star x` -/
 
 section TrivialStar
 
@@ -46,7 +46,7 @@ protected theorem HasDerivAt.star (h : HasDerivAt f f' x) :
     HasDerivAt (fun x => star (f x)) (star f') x :=
   HasDerivAtFilter.star h
 
-protected nonrec theorem HasStrictDerivAt.star (h : HasStrictDerivAt f f' x) :
+protected theorem HasStrictDerivAt.star (h : HasStrictDerivAt f f' x) :
     HasStrictDerivAt (fun x => star (f x)) (star f') x :=
   HasDerivAtFilter.star h
 

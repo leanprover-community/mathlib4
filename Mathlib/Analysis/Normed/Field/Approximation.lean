@@ -16,22 +16,25 @@ import Mathlib.RingTheory.LocalRing.Basic
 In this file, we prove several approximation lemmas on a normed field.
 
 ## Main results
-- `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` :  **Continuity of Roots.**
-Let `f` and `g` be two monic polynomials such that `g` splits. If the coefficients of two
-polynomials `f` and `g` are sufficiently close, then every root of `f` has a corresponding root
-of `g` nearby.
 
-- `Polynomial.exists_monic_and_natDegree_eq_and_norm_map_algebraMap_coeff_sub_lt` : Let `K` be a
-dense subfield of a normed field `L`. Every monic polynomial in `L` can be approximated by
-a monic polynomial in `K` of the same degree.
+* `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` :  *Continuity of Roots.*
+  Let `f` and `g` be two monic polynomials such that `g` splits. If the coefficients of two
+  polynomials `f` and `g` are sufficiently close, then every root of `f` has a corresponding root
+  of `g` nearby.
+
+* `Polynomial.exists_monic_and_natDegree_eq_and_norm_map_algebraMap_coeff_sub_lt` : Let `K` be a
+  dense subfield of a normed field `L`. Every monic polynomial in `L` can be approximated by
+  a monic polynomial in `K` of the same degree.
 
 ## TODO
+
 Use the fact that `f.discr` is polynomial of the coefficients of `f` to show that
-every polynomial `f` can be approximated by a *separable* polynomial. This result can be used
+every polynomial `f` can be approximated by a _separable_ polynomial. This result can be used
 to show that the completion a separably closed field is algebraically closed, upgrading the
 current theorem `IsAlgClosed.of_denseRange`.
 
 ## Tags
+
 Approximation, polynomial, normed field, continuity of roots
 -/
 
@@ -46,7 +49,7 @@ section ContinuityOfRoots
 variable [NormedField K] [NormedField L] [NormedAlgebra K L] {f g : Polynomial K}
   {f g : Polynomial K} {ε : ℝ}
 
-/-- **Continuity of Roots.** Let `f` and `g` be two monic polynomials with `g` splits.
+/-- *Continuity of Roots.* Let `f` and `g` be two monic polynomials with `g` splits.
 If the coefficients of two polynomials `f` and `g` are sufficiently close, then every root of `f`
 has a corresponding root of `g` nearby. -/
 theorem exists_roots_norm_sub_lt_of_norm_coeff_sub_lt (hε : 0 < ε) {a : K} (ha : f.eval a = 0)
@@ -109,7 +112,7 @@ theorem exists_roots_norm_sub_lt_of_norm_coeff_sub_lt (hε : 0 < ε) {a : K} (ha
         exact pow_le_pow_right₀ (le_max_right ‖a‖ 1) (Nat.le_of_lt_succ hi)
       all_goals positivity
 
-/-- **Continuity of Roots.** A variation of
+/-- *Continuity of Roots.* A variation of
 `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` allowing roots of `g` lives in a
 field extension. -/
 theorem exists_aroots_norm_sub_lt_of_norm_coeff_sub_lt (hε : 0 < ε) {a : L} (ha : f.aeval a = 0)
@@ -142,7 +145,7 @@ theorem exists_monic_and_natDegree_eq_and_norm_map_algebraMap_coeff_sub_lt
     · exact h
   choose c hc using fun i ↦ Metric.denseRange_iff.mp hd (f.coeff i) ε hε
   have hdeg : (C 1 * X ^ f.natDegree + ∑ i < f.natDegree, C (c i) * X ^ i).natDegree
-      = f.natDegree := by
+      = f.natDegree :=
     calc
       _ = (C (1 : K) * X ^ f.natDegree).natDegree := by
         apply Polynomial.natDegree_add_eq_left_of_natDegree_lt

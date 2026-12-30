@@ -15,11 +15,13 @@ public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 Nontrivial nonarchimedean norms correspond to rank one valuations.
 
 ## Main Definitions
+
 * `NormedField.toValued` : the valued field structure on a nonarchimedean normed field `K`,
   determined by the norm.
 * `Valued.toNormedField` : the normed field structure determined by a rank one valuation.
 
 ## Main Results
+
 * The valuation of a normed field has rank at most one.
 
 ## Tags
@@ -28,7 +30,6 @@ norm, nonarchimedean, nontrivial, valuation, rank one
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -93,7 +94,7 @@ def toValued : Valued K ℝ≥0 :=
           apply lt_trans hy
           simpa [RankLeOne.hom', valuation.restrict_def] using! hxy
       · rintro ⟨ε, hε⟩
-        refine ⟨(embedding ε.1 : ℝ≥0), ?_, fun x hx ↦ hε ?_⟩
+        refine ⟨(embedding ε.val : ℝ≥0), ?_, fun x hx ↦ hε ?_⟩
         · exact NNReal.coe_pos.mpr <| embedding_unit_pos _
         · simpa [restrict_lt_iff_lt_embedding] using! (mem_ball_zero_iff.mp hx) }
 
@@ -108,7 +109,6 @@ instance {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] :
 end NormedField
 
 end
-
 
 namespace Valuation
 
@@ -138,7 +138,7 @@ def absoluteValue (v : Valuation L Γ₀) [hv : RankLeOne v] : AbsoluteValue L �
   map_mul' := by simp [norm_def]
   nonneg'  := by simp [norm_def]
   eq_zero' := by simp [norm_def]
-  add_le' x y := by
+  add_le' x y :=
     calc
       v.norm (x + y) ≤ max (v.norm x) (v.norm y) := by
         simp [norm_def, hv.strictMono'.le_iff_le]
@@ -160,7 +160,7 @@ def toNormedField : NormedField L :=
     norm := val.v.norm
     dist := fun x y => val.v.norm (x - y)
     dist_self := fun x => by
-      simp only [sub_self, Valuation.norm, Valuation.map_zero, hv.hom.map_zero, NNReal.coe_zero]
+      simp [Valuation.norm, Valuation.map_zero, hv.hom.map_zero]
     dist_comm := fun x y => by simp only [Valuation.norm]; rw [← neg_sub, Valuation.map_neg]
     dist_triangle := fun x y z => by
       simp only [← sub_add_sub_cancel x y z]
@@ -170,7 +170,7 @@ def toNormedField : NormedField L :=
     dist_eq := fun x y => by
       simp only [Valuation.norm]
       rw [← v.restrict.map_neg, neg_sub, sub_eq_add_neg, add_comm]
-    norm_mul := fun x y => by simp only [Valuation.norm, ← NNReal.coe_mul, map_mul]
+    norm_mul := fun x y => by simp [Valuation.norm, ← NNReal.coe_mul]
     toUniformSpace := Valued.toUniformSpace
     uniformity_dist := by
       have : Nonempty { ε : ℝ // ε > 0 } := nonempty_Ioi_subtype

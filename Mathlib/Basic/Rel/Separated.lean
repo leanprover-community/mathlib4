@@ -18,6 +18,7 @@ For a relation `R`, an `R`-separated set `s` is a set such that every pair of el
 `R`-unrelated.
 
 The concept of uniformly separated sets is used to define two further notions of separation:
+
 * Metric separation: `Metric.IsSeparated`, defined using the small distance relation.
 * Dynamical nets: `Dynamics.IsDynNetIn`, defined using the dynamical relation.
 
@@ -45,7 +46,7 @@ protected lemma IsSeparated.singleton : IsSeparated R {x} := pairwise_singleton 
 
 alias _root_.Set.Subsingleton.relIsSeparated := IsSeparated.of_subsingleton
 
-nonrec lemma IsSeparated.mono_left (hUV : R ⊆ S) (hs : IsSeparated S s) : IsSeparated R s :=
+lemma IsSeparated.mono_left (hUV : R ⊆ S) (hs : IsSeparated S s) : IsSeparated R s :=
   hs.mono' fun _x _y hxy h ↦ hxy <| hUV h
 
 lemma IsSeparated.mono_right (hst : s ⊆ t) (ht : IsSeparated R t) : IsSeparated R s := ht.mono hst

@@ -15,19 +15,19 @@ This file defines isomorphisms between objects of a category.
 
 ## Main definitions
 
-- `structure Iso` : a bundled isomorphism between two objects of a category;
-- `class IsIso` : an unbundled version of `Iso`;
+* `structure Iso` : a bundled isomorphism between two objects of a category;
+* `class IsIso` : an unbundled version of `Iso`;
   note that `IsIso f` is a `Prop`, and only asserts the existence of an inverse.
   Of course, this inverse is unique, so it doesn't cost us much to use choice to retrieve it.
-- `inv f`, for the inverse of a morphism with `[IsIso f]`
-- `asIso` : convert from `IsIso` to `Iso` (noncomputable);
-- `of_iso` : convert from `Iso` to `IsIso`;
-- standard operations on isomorphisms (composition, inverse etc)
+* `inv f`, for the inverse of a morphism with `[IsIso f]`
+* `asIso` : convert from `IsIso` to `Iso` (noncomputable);
+* `of_iso` : convert from `Iso` to `IsIso`;
+* standard operations on isomorphisms (composition, inverse etc)
 
 ## Notation
 
-- `X ≅ Y` : same as `Iso X Y`;
-- `α ≪≫ β` : composition of two isomorphisms; it is called `Iso.trans`
+* `X ≅ Y` : same as `Iso X Y`;
+* `α ≪≫ β` : composition of two isomorphisms; it is called `Iso.trans`
 
 ## Tags
 
@@ -45,11 +45,13 @@ namespace CategoryTheory
 
 open Category
 
-/-- An isomorphism (a.k.a. an invertible morphism) between two objects of a category.
+/--
+An isomorphism (a.k.a. an invertible morphism) between two objects of a category.
 The inverse morphism is bundled.
 
 See also `CategoryTheory.Core` for the category with the same objects and isomorphisms playing
-the role of morphisms. -/
+the role of morphisms.
+-/
 @[stacks 0017, wikidata Q189112]
 structure Iso {C : Type u} [Category.{v} C] (X Y : C) where
   /-- The forward direction of an isomorphism. -/
@@ -159,7 +161,7 @@ theorem trans_symm (α : X ≅ Y) (β : Y ≅ Z) : (α ≪≫ β).symm = β.symm
 @[simp, grind _=_]
 theorem trans_assoc {Z' : C} (α : X ≅ Y) (β : Y ≅ Z) (γ : Z ≅ Z') :
     (α ≪≫ β) ≪≫ γ = α ≪≫ β ≪≫ γ := by
-  ext; simp only [trans_hom, Category.assoc]
+  ext; simp
 
 @[simp]
 theorem refl_trans (α : X ≅ Y) : Iso.refl X ≪≫ α = α := by ext; apply Category.id_comp
@@ -231,10 +233,12 @@ def homToEquiv (α : X ≅ Y) {Z : C} : (Z ⟶ X) ≃ (Z ⟶ Y) where
 end Iso
 
 set_option linter.translate.warnInvalid false in
-/-- The `IsIso` typeclass expresses that a morphism is invertible.
+/--
+The `IsIso` typeclass expresses that a morphism is invertible.
 
 Given a morphism `f` with `IsIso f`, one can view `f` as an isomorphism via `asIso f` and get
-the inverse using `inv f`. -/
+the inverse using `inv f`.
+-/
 @[to_dual self]
 class IsIso (f : X ⟶ Y) : Prop where
   /-- The existence of an inverse morphism. -/
@@ -245,28 +249,26 @@ to_dual_for IsIso.mk := ⟨by simpa only [and_comm] using out⟩
 /-- The inverse of a morphism `f` when we have `[IsIso f]`. -/
 @[to_dual self, no_expose]
 noncomputable def inv (f : X ⟶ Y) [I : IsIso f] : Y ⟶ X :=
-  Classical.choose I.1
+  Classical.choose I.out
 
 attribute [to_dual self] inv.congr_simp
 
 namespace IsIso
 
 theorem hom_inv_id (f : X ⟶ Y) [I : IsIso f] : f ≫ inv f = 𝟙 X :=
-  (Classical.choose_spec I.1).left
+  (Classical.choose_spec I.out).left
 
 @[to_dual existing (attr := reassoc (attr := simp), map, grind =) hom_inv_id]
 theorem inv_hom_id (f : X ⟶ Y) [I : IsIso f] : inv f ≫ f = 𝟙 Y :=
-  (Classical.choose_spec I.1).right
+  (Classical.choose_spec I.out).right
 
 attribute [reassoc] hom_inv_id_map inv_hom_id_map
 
 end IsIso
 
+@[to_dual isIso_inv]
 instance Iso.isIso_hom (e : X ≅ Y) : IsIso e.hom :=
-  ⟨e.inv, by simp only [hom_inv_id], by simp⟩
-
-@[to_dual existing isIso_hom]
-instance Iso.isIso_inv (e : X ≅ Y) : IsIso e.inv := e.symm.isIso_hom
+  ⟨e.inv, by simp, by simp⟩
 
 open IsIso
 
@@ -419,16 +421,15 @@ rather than typeclasses, with coercions back to `X ⟶ Y`.
 Presumably we could write `X ↪ Y` and `X ↠ Y`.
 -/
 
-
 @[to_dual (attr := simp) (reorder := f g' g) cancel_iso_inv_right]
 theorem cancel_iso_hom_left {X Y Z : C} (f : X ≅ Y) (g g' : Y ⟶ Z) :
     f.hom ≫ g = f.hom ≫ g' ↔ g = g' := by
-  simp only [cancel_epi]
+  simp [cancel_epi]
 
 @[to_dual (attr := simp) (reorder := f f' g) cancel_iso_inv_left]
 theorem cancel_iso_hom_right {X Y Z : C} (f f' : X ⟶ Y) (g : Y ≅ Z) :
     f ≫ g.hom = f' ≫ g.hom ↔ f = f' := by
-  simp only [cancel_mono]
+  simp [cancel_mono]
 
 /-
 Unfortunately cancelling an isomorphism from the right of a chain of compositions is awkward.
@@ -440,12 +441,12 @@ but then stop.
 @[simp, to_dual none]
 theorem cancel_iso_hom_right_assoc {W X X' Y Z : C} (f : W ⟶ X) (g : X ⟶ Y) (f' : W ⟶ X')
     (g' : X' ⟶ Y) (h : Y ≅ Z) : f ≫ g ≫ h.hom = f' ≫ g' ≫ h.hom ↔ f ≫ g = f' ≫ g' := by
-  simp only [← Category.assoc, cancel_mono]
+  simp [← Category.assoc, cancel_mono]
 
 @[simp, to_dual none]
 theorem cancel_iso_inv_right_assoc {W X X' Y Z : C} (f : W ⟶ X) (g : X ⟶ Y) (f' : W ⟶ X')
     (g' : X' ⟶ Y) (h : Z ≅ Y) : f ≫ g ≫ h.inv = f' ≫ g' ≫ h.inv ↔ f ≫ g = f' ≫ g' := by
-  simp only [← Category.assoc, cancel_mono]
+  simp [← Category.assoc, cancel_mono]
 
 section
 

@@ -15,7 +15,7 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import Mathlib.RingTheory.Polynomial.Subring
 
 /-!
-# # Integral closure as a characteristic predicate
+# Integral closure as a characteristic predicate
 
 We prove basic properties of `IsIntegralClosure`.
 -/
@@ -76,6 +76,15 @@ theorem IsIntegral.mem_of_inv_mem (int : IsIntegral R x) (inv_mem : x⁻¹ ∈ A
 
 end inv
 
+section div
+
+variable {R S : Type*} [Field R] [Field S] [Algebra R S] {x y : S}
+
+theorem IsIntegral.div (hx : IsIntegral R x) (hy : IsIntegral R y) : IsIntegral R (x / y) := by
+  simpa [div_eq_mul_inv] using hx.mul hy.inv
+
+end div
+
 section
 
 variable {R A B S : Type*}
@@ -84,7 +93,7 @@ variable [Algebra R A] [Algebra R B] {f : R →+* S}
 
 /-- The [Kurosh problem](https://en.wikipedia.org/wiki/Kurosh_problem) asks to show that
   this is still true when `A` is not necessarily commutative and `R` is a field, but it has
-  been solved in the negative. See https://arxiv.org/pdf/1706.02383.pdf for criteria for a
+  been solved in the negative. See {url}`https://arxiv.org/pdf/1706.02383.pdf` for criteria for a
   finitely generated algebraic (= integral) algebra over a field to be finite dimensional.
 
 This could be an `instance`, but we tend to go from `Module.Finite` to `IsIntegral`/`IsAlgebraic`,
@@ -187,7 +196,7 @@ theorem AlgEquiv.coe_mapIntegralClosure [Algebra R S] (f : A ≃ₐ[R] S)
     (x : integralClosure R A) : (f.mapIntegralClosure x : S) = f (x : A) := rfl
 
 theorem integralClosure.isIntegral (x : integralClosure R A) : IsIntegral R x :=
-  let ⟨p, hpm, hpx⟩ := x.2
+  let ⟨p, hpm, hpx⟩ := x.property
   ⟨p, hpm,
     Subtype.ext <| by
       rwa [← aeval_def, ← Subalgebra.val_apply, aeval_algHom_apply] at hpx⟩
@@ -539,9 +548,6 @@ theorem isIntegral_trans [Algebra.IsIntegral R A] (x : B) (hx : IsIntegral A x) 
   refine .of_mem_of_fg ((S[x]).restrictScalars R) ?_ _
     ((Subalgebra.mem_restrictScalars R).mpr <| subset_adjoin rfl)
   rw [← Module.Finite.iff_fg]
-  let : SMul S Sx := { MSx with } -- need this even though MSx is there
-  have : IsScalarTower R S Sx :=
-    Submodule.isScalarTower Sx -- Lean looks for `Module A Sx` without this
   exact Module.Finite.trans S Sx
 
 variable (A) in
@@ -697,7 +703,6 @@ end Algebra
 
 theorem integralClosure_idem {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] :
     integralClosure (integralClosure R A) A = ⊥ :=
-  letI := (integralClosure R A).algebra
   eq_bot_iff.2 fun x hx ↦ Algebra.mem_bot.2
     ⟨⟨x, isIntegral_trans (A := integralClosure R A) x hx⟩, rfl⟩
 

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of minimizers (Hilbert projection theorem)
 
@@ -33,7 +30,7 @@ open RCLike Real Filter InnerProductSpace
 
 open scoped Topology
 
-/-- **Existence of minimizers**, aka the **Hilbert projection theorem**.
+/-- *Existence of minimizers*, aka the *Hilbert projection theorem*.
 
 Let `u` be a point in a real inner product space, and let `K` be a nonempty complete convex subset.
 Then there exists a (unique) `v` in `K` that minimizes the distance `‖u - v‖` to `u`. -/
@@ -66,10 +63,8 @@ theorem exists_norm_eq_iInf_of_complete_convex {K : Set F} (ne : K.Nonempty) (h�
     -- splits into three goals
     let b := fun n : ℕ => 8 * δ * (1 / (n + 1)) + 4 * (1 / (n + 1)) * (1 / (n + 1))
     use fun n => √(b n)
-    constructor
     -- first goal :  `∀ (n : ℕ), 0 ≤ √(b n)`
-    · intro n
-      exact sqrt_nonneg _
+    refine ⟨fun _ ↦ by positivity, ?_⟩
     constructor
     -- second goal : `∀ (n m N : ℕ), N ≤ n → N ≤ m → dist ↑(w n) ↑(w m) ≤ √(b N)`
     · intro p q N hp hq
@@ -115,8 +110,7 @@ theorem exists_norm_eq_iInf_of_complete_convex {K : Set F} (ne : K.Nonempty) (h�
       have eq₂ : ‖a‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hq]
       have eq₂' : ‖b‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hp]
       rw [dist_eq_norm]
-      apply nonneg_le_nonneg_of_sq_le_sq
-      · exact sqrt_nonneg _
+      apply nonneg_le_nonneg_of_sq_le_sq (by positivity)
       rw [mul_self_sqrt]
       · calc
         ‖wp - wq‖ * ‖wp - wq‖ =
@@ -208,14 +202,14 @@ theorem norm_eq_iInf_iff_real_inner_le_zero {K : Set F} (h : Convex ℝ K) {u : 
     · apply le_ciInf
       intro w
       apply nonneg_le_nonneg_of_sq_le_sq (norm_nonneg _)
-      have := h w w.2
+      have := h w w.property
       calc
         ‖u - v‖ * ‖u - v‖ ≤ ‖u - v‖ * ‖u - v‖ - 2 * ⟪u - v, w - v⟫_ℝ := by linarith
         _ ≤ ‖u - v‖ ^ 2 - 2 * ⟪u - v, w - v⟫_ℝ + ‖w - v‖ ^ 2 := by
           rw [sq]
           refine le_add_of_nonneg_right ?_
           exact sq_nonneg _
-        _ = ‖u - v - (w - v)‖ ^ 2 := (@norm_sub_sq ℝ _ _ _ _ _ _).symm
+        _ = ‖u - v - (w - v)‖ ^ 2 := (@norm_sub_sq ℝ ..).symm
         _ = ‖u - w‖ * ‖u - w‖ := by
           have : u - v - (w - v) = u - w := by abel
           rw [this, sq]

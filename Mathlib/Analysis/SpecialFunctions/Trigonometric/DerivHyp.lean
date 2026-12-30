@@ -438,11 +438,11 @@ theorem cosh_lt_cosh : cosh x < cosh y ↔ |x| < |y| :=
 
 @[simp]
 theorem one_le_cosh (x : ℝ) : 1 ≤ cosh x :=
-  cosh_zero ▸ cosh_le_cosh.2 (by simp only [_root_.abs_zero, _root_.abs_nonneg])
+  cosh_zero ▸ cosh_le_cosh.2 (by simp)
 
 @[simp]
 theorem one_lt_cosh : 1 < cosh x ↔ x ≠ 0 :=
-  cosh_zero ▸ cosh_lt_cosh.trans (by simp only [_root_.abs_zero, abs_pos])
+  cosh_zero ▸ cosh_lt_cosh.trans (by simp)
 
 theorem sinh_sub_id_strictMono : StrictMono fun x => sinh x - x := by
   refine strictMono_of_odd_strictMonoOn_nonneg (fun x => by simp; abel) ?_
@@ -471,6 +471,19 @@ theorem self_lt_sinh_iff : x < sinh x ↔ 0 < x :=
 @[simp]
 theorem sinh_lt_self_iff : sinh x < x ↔ x < 0 :=
   lt_iff_lt_of_le_iff_le self_le_sinh_iff
+
+theorem coth_gt_one {x : ℝ} (hx : 0 < x) : 1 < coth x := by
+  rw [coth_eq_cosh_div_sinh]
+  exact (one_lt_div (sinh_pos_iff.2 hx)).2 (sinh_lt_cosh x)
+
+theorem coth_pos_of_pos {x : ℝ} (hx : 0 < x) : 0 < coth x :=
+  one_pos.trans (coth_gt_one hx)
+
+theorem coth_lt_neg_one {x : ℝ} (hx : x < 0) : coth x < -1 := by
+  simpa using neg_lt_neg (coth_gt_one (neg_pos.2 hx))
+
+theorem coth_neg_of_neg {x : ℝ} (hx : x < 0) : coth x < 0 :=
+  (coth_lt_neg_one hx).trans neg_one_lt_zero
 
 end Real
 

@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Density
 public import Mathlib.Order.Partition.Equipartition
-public import Mathlib.SetTheory.Cardinal.Order
 
 import Mathlib.Data.Nat.Cast.Order.Field
 
@@ -39,18 +38,16 @@ greater than `(1 - ε)`.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
-
 
 open Finset
 
 variable {α 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 /-! ### Graph uniformity -/
-
 
 namespace SimpleGraph
 
@@ -191,7 +188,6 @@ end SimpleGraph
 
 /-! ### Uniform partitions -/
 
-
 variable [DecidableEq α] {A : Finset α} (P : Finpartition A) (G : SimpleGraph α)
   [DecidableRel G.Adj] {ε δ : 𝕜} {u v : Finset α}
 
@@ -230,7 +226,7 @@ theorem nonUniforms_bot (hε : 0 < ε) : (⊥ : Finpartition A).nonUniforms G ε
   rintro ⟨u, v⟩
   simp only [mk_mem_nonUniforms, parts_bot, mem_map, not_and,
     Classical.not_not, exists_imp]; dsimp
-  rintro x ⟨_, rfl⟩ y ⟨_, rfl⟩ _
+  rintro x ⟨-, rfl⟩ y ⟨-, rfl⟩ -
   rwa [SimpleGraph.isUniform_singleton]
 
 /-- A finpartition of a graph's vertex set is `ε`-uniform (aka `ε`-regular) iff the proportion of
@@ -310,7 +306,7 @@ lemma IsEquipartition.card_interedges_sparsePairs_le' (hP : P.IsEquipartition)
     exact Nat.sub_le _ _
 
 lemma IsEquipartition.card_interedges_sparsePairs_le (hP : P.IsEquipartition) (hε : 0 ≤ ε) :
-    #((P.sparsePairs G ε).biUnion fun (U, V) ↦ G.interedges U V) ≤ 4 * ε * #A ^ 2 := by
+    #((P.sparsePairs G ε).biUnion fun (U, V) ↦ G.interedges U V) ≤ 4 * ε * #A ^ 2 :=
   calc
     _ ≤ _ := hP.card_interedges_sparsePairs_le' hε
     _ ≤ ε * (#A + #A) ^ 2 := by gcongr; exact P.card_parts_le_card
@@ -350,7 +346,7 @@ lemma IsEquipartition.card_biUnion_offDiag_le (hε : 0 < ε) (hP : P.IsEquiparti
   rw [div_le_iff₀ (Nat.cast_pos.2 (P.parts_nonempty hA.ne_empty).card_pos)]
   have : (#A : 𝕜) + #P.parts ≤ 2 * #A := by
     rw [two_mul]; gcongr; exact P.card_parts_le_card
-  refine (mul_le_mul_of_nonneg_left this <| by positivity).trans ?_
+  grw [this]
   suffices 1 ≤ ε / 4 * #P.parts by
     rw [mul_left_comm, ← sq]
     convert mul_le_mul_of_nonneg_left this (mul_nonneg zero_le_two <| sq_nonneg (#A : 𝕜)) using 1
@@ -379,7 +375,7 @@ lemma IsEquipartition.sum_nonUniforms_lt' (hA : A.Nonempty) (hε : 0 < ε) (hP :
 
 lemma IsEquipartition.sum_nonUniforms_lt (hA : A.Nonempty) (hε : 0 < ε) (hP : P.IsEquipartition)
     (hG : P.IsUniform G ε) :
-    #((P.nonUniforms G ε).biUnion fun (U, V) ↦ U ×ˢ V) < 4 * ε * #A ^ 2 := by
+    #((P.nonUniforms G ε).biUnion fun (U, V) ↦ U ×ˢ V) < 4 * ε * #A ^ 2 :=
   calc
     _ ≤ ∑ i ∈ P.nonUniforms G ε, (#i.1 * #i.2 : 𝕜) := by
         norm_cast; simp_rw [← card_product]; exact card_biUnion_le

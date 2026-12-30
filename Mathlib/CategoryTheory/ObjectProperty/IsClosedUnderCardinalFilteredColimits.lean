@@ -23,7 +23,9 @@ the condition `P.IsClosedUnderCardinalFilteredColimits κ` means
 that the subcategory `P.FullSubcategory` is accessibly embedded in `C`.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -43,7 +45,7 @@ class IsClosedUnderCardinalFilteredColimits
     (P : ObjectProperty C) (κ : Cardinal.{w}) [Fact κ.IsRegular] : Prop where
   isCardinalClosedUnderColimitsOfShape'
       (P) (κ) (J : Type w) [SmallCategory J] [IsCardinalFiltered J κ] :
-    P.IsClosedUnderColimitsOfShape J := by infer_instance
+    P.IsClosedUnderColimitsOfShape J := by intros; infer_instance
 
 namespace IsClosedUnderCardinalFilteredColimits
 

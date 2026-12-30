@@ -16,9 +16,9 @@ In this file we introduce Hamiltonian paths, cycles and graphs.
 
 ## Main definitions
 
-- `SimpleGraph.Walk.IsHamiltonian`: Predicate for a walk to be Hamiltonian.
-- `SimpleGraph.Walk.IsHamiltonianCycle`: Predicate for a walk to be a Hamiltonian cycle.
-- `SimpleGraph.IsHamiltonian`: Predicate for a graph to be Hamiltonian.
+* `SimpleGraph.Walk.IsHamiltonian`: Predicate for a walk to be Hamiltonian.
+* `SimpleGraph.Walk.IsHamiltonianCycle`: Predicate for a walk to be a Hamiltonian cycle.
+* `SimpleGraph.IsHamiltonian`: Predicate for a graph to be Hamiltonian.
 -/
 
 @[expose] public section
@@ -161,7 +161,7 @@ theorem isHamiltonian_iff_finite_and_isPath_and_length_eq :
   rcases finite_or_infinite α |>.symm with hinf | hfin
   · simp [hinf]
   cases nonempty_fintype α
-  simp [isHamiltonian_iff_isPath_and_length_eq, hfin]
+  simp [isHamiltonian_iff_isPath_and_length_eq, hfin, Nat.card_eq_fintype_card]
 
 @[simp]
 theorem isHamiltonian_copy {a' b' : α} {ha : a = a'} {hb : b = b'} :
@@ -208,7 +208,7 @@ lemma IsHamiltonianCycle.map (hf : Bijective f)
   isHamiltonian_tail := by
     simp only [IsHamiltonian, hf.surjective.forall]
     intro x
-    rcases p with (_ | ⟨y, p⟩)
+    rcases p with (- | ⟨y, p⟩)
     · cases hp.ne_nil rfl
     simp only [map_cons, getVert_cons_succ, tail_cons, support_copy, support_map]
     rw [List.count_map_of_injective _ _ hf.injective]
@@ -237,7 +237,7 @@ lemma isHamiltonianCycle_iff_isCycle_and_support_count_tail_eq_one :
 lemma IsHamiltonianCycle.mem_support (hp : p.IsHamiltonianCycle) (b : α) :
     b ∈ p.support :=
   List.mem_of_mem_tail <|
-    support_tail_of_not_nil p hp.1.not_nil ▸ hp.isHamiltonian_tail.mem_support _
+    support_tail_of_not_nil p hp.toIsCycle.not_nil ▸ hp.isHamiltonian_tail.mem_support _
 
 /-- The length of a Hamiltonian cycle is the number of vertices. -/
 lemma IsHamiltonianCycle.length_eq [Fintype α] (hp : p.IsHamiltonianCycle) :
@@ -247,11 +247,11 @@ lemma IsHamiltonianCycle.length_eq [Fintype α] (hp : p.IsHamiltonianCycle) :
 lemma IsHamiltonianCycle.count_support_self (hp : p.IsHamiltonianCycle) :
     p.support.count a = 2 := by
   rw [← cons_tail_support, List.count_cons_self,
-    ← support_tail_of_not_nil _ hp.1.not_nil, hp.isHamiltonian_tail]
+    ← support_tail_of_not_nil _ hp.toIsCycle.not_nil, hp.isHamiltonian_tail]
 
 lemma IsHamiltonianCycle.support_count_of_ne (hp : p.IsHamiltonianCycle) (h : a ≠ b) :
     p.support.count b = 1 := by
-  rw [← cons_support_tail hp.1.not_nil, List.count_cons_of_ne h, hp.isHamiltonian_tail]
+  rw [← cons_support_tail hp.toIsCycle.not_nil, List.count_cons_of_ne h, hp.isHamiltonian_tail]
 
 theorem isHamiltonianCycle_iff_isCycle_and_forall_mem_support :
     p.IsHamiltonianCycle ↔ p.IsCycle ∧ ∀ v, v ∈ p.support := by
@@ -270,7 +270,7 @@ theorem isHamiltonianCycle_iff_isCycle_and_length_eq_natCard :
   cases (finite_or_infinite α).symm
   · simpa using IsCycle.not_nil
   cases nonempty_fintype α
-  simp [isHamiltonianCycle_iff_isCycle_and_length_eq]
+  simp [isHamiltonianCycle_iff_isCycle_and_length_eq, Nat.card_eq_fintype_card]
 
 @[simp]
 theorem isHamiltonianCycle_copy {p : G.Walk a a} {h : a = b} :
@@ -280,6 +280,12 @@ theorem isHamiltonianCycle_copy {p : G.Walk a a} {h : a = b} :
 theorem IsHamiltonianCycle.copy {p : G.Walk a a} (ha : a = b) (h : p.IsHamiltonianCycle) :
     (p.copy ha ha).IsHamiltonianCycle :=
   isHamiltonianCycle_copy.mpr h
+
+@[simp]
+theorem isHamiltonianCycle_cons {h : G.Adj a b} {p : G.Walk b a} :
+    (p.cons h).IsHamiltonianCycle ↔ p.IsHamiltonian ∧ s(a, b) ∉ p.edges := by
+  simp [isHamiltonianCycle_isCycle_and_isHamiltonian_tail, cons_isCycle_iff]
+  grind only [IsHamiltonian.isPath]
 
 @[simp]
 lemma isHamiltonianCycle_rotate (hv : v ∈ p.support) :
@@ -318,12 +324,14 @@ end Walk
 
 variable [Fintype α]
 
-/-- A Hamiltonian graph is a graph that contains a Hamiltonian cycle.
+/--
+A Hamiltonian graph is a graph that contains a Hamiltonian cycle.
 
 This is equivalent to there being an Hamiltonian cycle based at each vertex.
 See `IsHamiltonian.exists_isHamiltonianCycle`.
 
-By convention, the singleton graph is considered to be Hamiltonian and the empty graph is not. -/
+By convention, the singleton graph is considered to be Hamiltonian and the empty graph is not.
+-/
 def IsHamiltonian (G : SimpleGraph α) : Prop :=
   Fintype.card α ≠ 1 → ∃ a, ∃ p : G.Walk a a, p.IsHamiltonianCycle
 
@@ -389,7 +397,7 @@ theorem isHamiltonian_iff_exists_adj_and_isHamiltonian [Nontrivial α] :
 
 /-- A finite simple graph with a bridge is not hamiltonian. -/
 theorem IsBridge.not_isHamiltonian {e : Sym2 α} (he : G.IsBridge e) : ¬G.IsHamiltonian := by
-  induction e with | h u v
+  induction e with | mk u v
   have := he.nontrivial
   intro hG
   obtain ⟨p, hp⟩ := hG.exists_isHamiltonianCycle u

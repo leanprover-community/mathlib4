@@ -29,7 +29,6 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 
 @[expose] public section
 
-
 variable {ι α β : Type*}
 
 open Set Function
@@ -126,9 +125,7 @@ theorem add_pow_add_pred_mem_of_pow_mem {m n : ℕ}
 theorem pow_multiset_sum_mem_span_pow [DecidableEq α] (s : Multiset α) (n : ℕ) :
     s.sum ^ (Multiset.card s * n + 1) ∈
     span ((s.map fun (x : α) ↦ x ^ (n + 1)).toFinset : Set α) := by
-  induction s using Multiset.induction_on with
-  | empty => simp
-  | cons a s hs => ?_
+  induction s using Multiset.induction_on with | zero => simp | cons a s hs
   simp only [Finset.coe_insert, Multiset.map_cons, Multiset.toFinset_cons, Multiset.sum_cons,
     Multiset.card_cons, add_pow]
   refine Submodule.sum_mem _ ?_
@@ -154,7 +151,7 @@ theorem sum_pow_mem_span_pow {ι} (s : Finset ι) (f : ι → α) (n : ℕ) :
     (∑ i ∈ s, f i) ^ (s.card * n + 1) ∈ span ((fun i => f i ^ (n + 1)) '' s) := by
   classical
   simpa only [Multiset.card_map, Multiset.map_map, comp_apply, Multiset.toFinset_map,
-    Finset.coe_image, Finset.val_toFinset] using! pow_multiset_sum_mem_span_pow (s.1.map f) n
+    Finset.coe_image, Finset.val_toFinset] using! pow_multiset_sum_mem_span_pow (s.val.map f) n
 
 theorem span_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : ℕ) :
     span ((fun (x : α) => x ^ n) '' s) = ⊤ := by
@@ -166,14 +163,13 @@ theorem span_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : ℕ) :
     · exact subset_span ⟨_, hx, pow_zero _⟩
   rw [eq_top_iff_one, span, Finsupp.mem_span_iff_linearCombination] at hs
   rcases hs with ⟨f, hf⟩
-  simp only [Finsupp.linearCombination, Finsupp.coe_lsum, Finsupp.sum, LinearMap.coe_smulRight,
-    LinearMap.id_coe, id_eq, smul_eq_mul] at hf
+  simp_rw [Finsupp.linearCombination_apply, Finsupp.sum, smul_eq_mul] at hf
   have := sum_pow_mem_span_pow f.support (fun a => f a * a) n
   rw [hf, one_pow] at this
   refine span_le.mpr ?_ this
   rintro _ hx
   simp_rw [Set.mem_image] at hx
-  rcases hx with ⟨x, _, rfl⟩
+  rcases hx with ⟨x, -, rfl⟩
   have : span ({(x : α) ^ (n + 1)} : Set α) ≤ span ((fun x : α => x ^ (n + 1)) '' s) := by
     rw [span_le, Set.singleton_subset_iff]
     exact subset_span ⟨x, x.prop, rfl⟩
@@ -182,11 +178,11 @@ theorem span_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : ℕ) :
   exact ⟨f x ^ (n + 1), mul_comm _ _⟩
 
 theorem span_range_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : s → ℕ) :
-    span (Set.range fun x ↦ x.1 ^ n x) = ⊤ := by
+    span (Set.range fun x ↦ x.val ^ n x) = ⊤ := by
   have ⟨t, hts, mem⟩ := Submodule.mem_span_finite_of_mem_span ((eq_top_iff_one _).mp hs)
   refine top_unique ((span_pow_eq_top _ ((eq_top_iff_one _).mpr mem) <|
-    t.attach.sup fun x ↦ n ⟨x, hts x.2⟩).ge.trans <| span_le.mpr ?_)
-  rintro _ ⟨x, hxt, rfl⟩
+    t.attach.sup fun x ↦ n ⟨x, hts x.property⟩).ge.trans <| span_le.mpr ?_)
+  rintro - ⟨x, hxt, rfl⟩
   rw [← Nat.sub_add_cancel (Finset.le_sup <| t.mem_attach ⟨x, hxt⟩)]
   simp_rw [pow_add]
   exact mul_mem_left _ _ (subset_span ⟨_, rfl⟩)
@@ -264,7 +260,7 @@ theorem exists_maximal_of_not_isField [Nontrivial R] (h : ¬ IsField R) :
     ∃ p : Ideal R, p ≠ ⊥ ∧ p.IsMaximal := by
   contrapose! h
   simp only [← bot_lt_iff_ne_bot] at h
-  refine isField_iff_maximal_bot.mpr ⟨⟨bot_ne_top, Ideal.maximal_of_no_maximal h⟩⟩
+  exact isField_iff_maximal_bot.mpr ⟨⟨bot_ne_top, Ideal.maximal_of_no_maximal h⟩⟩
 
 theorem not_isField_of_ne_of_ne {I : Ideal R} (h_bot : I ≠ ⊥) (h_top : I ≠ ⊤) :
     ¬ IsField R := by
@@ -284,10 +280,12 @@ theorem not_isField_iff_exists_prime [Nontrivial R] :
   obtain ⟨I, hI, hIm⟩ := exists_maximal_of_not_isField h
   exact ⟨I, hI, hIm.isPrime⟩
 
-/-- Also see `Ideal.isSimpleOrder` for the forward direction as an instance when `R` is a
+/--
+Also see `Ideal.isSimpleOrder` for the forward direction as an instance when `R` is a
 division (semi)ring.
 
-This result actually holds for all division semirings, but we lack the predicate to state it. -/
+This result actually holds for all division semirings, but we lack the predicate to state it.
+-/
 theorem isField_iff_isSimpleOrder_ideal : IsField R ↔ IsSimpleOrder (Ideal R) := by
   cases subsingleton_or_nontrivial R
   · exact
@@ -296,7 +294,7 @@ theorem isField_iff_isSimpleOrder_ideal : IsField R ↔ IsSimpleOrder (Ideal R) 
   rw [← not_iff_not, Ring.not_isField_iff_exists_ideal_bot_lt_and_lt_top]
   contrapose! +distrib
   simp_rw [not_lt_top_iff, not_bot_lt_iff]
-  exact ⟨fun h => ⟨h⟩, fun h => h.2⟩
+  exact ⟨fun h => ⟨h⟩, fun h => h.eq_bot_or_eq_top⟩
 
 /-- When a ring is not a field, the maximal ideals are nontrivial. -/
 theorem ne_bot_of_isMaximal_of_not_isField [Nontrivial R] {M : Ideal R} (max : M.IsMaximal)

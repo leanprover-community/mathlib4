@@ -5,6 +5,7 @@ Authors: Stefan Kebekus
 -/
 module
 
+public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.Meromorphic.FactorizedRational
 
 import Mathlib.Analysis.Meromorphic.RCLike
@@ -15,16 +16,16 @@ import Mathlib.Analysis.Normed.Module.Connected
 
 If a function `f` is meromorphic on a compact set `U`, then it has only finitely many zeros and
 poles on the disk, and the theorem `MeromorphicOn.extract_zeros_poles` can be used to re-write `f`
-as `(∏ᶠ u, (· - u) ^ divisor f U u) • g`, where `g` is analytic without zeros on `U`. In case where
-`U` is a disk, one consider a similar decomposition, called *Finite Canonical Decomposition* or
-*Finite Blaschke Product* that replaces the factors `(· - u)` by canonical factors that take only
+as `factorizedRational (divisor f U) • g`, where `g` is analytic without zeros on `U`. In case where
+`U` is a disk, one consider a similar decomposition, called _Finite Canonical Decomposition_ or
+_Finite Blaschke Product_ that replaces the factors `(· - u)` by canonical factors that take only
 values of norm one on the boundary of the disk. This file introduces the canonical factors and
 provides API for the canonical decomposition.
 
 This file also formulates an extended version of the canonical decomposition that takes zeros on
 poles on the boundary of the ball into account.
 
-See Page 160f of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] for a detailed
+See Page 160f of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a detailed
 discussion.
 -/
 
@@ -99,8 +100,8 @@ The canonical factor `CanonicalFactor R w` has a simple pole at `z = w`.
 theorem meromorphicOrderAt_canonicalFactor (h : w ∈ ball 0 R) :
     meromorphicOrderAt (canonicalFactor R w) w = -1 := by
   unfold canonicalFactor
-  rw [fun_meromorphicOrderAt_div (by fun_prop) (by fun_prop),
-    fun_meromorphicOrderAt_mul (by fun_prop) (by fun_prop)]
+  rw [meromorphicOrderAt_fun_div (by fun_prop) (by fun_prop),
+    meromorphicOrderAt_fun_mul (by fun_prop) (by fun_prop)]
   have : meromorphicOrderAt (fun z ↦ ↑R ^ 2 - (starRingEnd ℂ) w * z) w = 0 := by
     refine (MeromorphicNFAt.meromorphicOrderAt_eq_zero_iff ?_).2 ?_
     · apply AnalyticAt.meromorphicNFAt
@@ -169,6 +170,36 @@ theorem norm_canonicalFactor_eval_circle_eq_one {z : ℂ} (hw : w ∈ ball 0 R) 
   rw [← ofReal_pow, ← normSq_eq_norm_sq, normSq_eq_conj_mul_self, ← sub_mul, mul_comm _ z]
   simp [← map_sub]
 
+/--
+The canonical factor `canonicalFactor R w` takes values of norm strictly greater
+than one at every point `z` of the open ball `ball 0 R` other than its pole `w`.
+-/
+theorem one_lt_norm_canonicalFactor {z : ℂ} (hw : w ∈ ball 0 R) (hz : z ∈ ball 0 R)
+    (hzw : z ≠ w) :
+    1 < ‖canonicalFactor R w z‖ := by
+  have hR : 0 < R := pos_of_mem_ball hw
+  have hd : 0 < ‖(R : ℂ) * (z - w)‖ := by simp [hR.ne', sub_ne_zero.2 hzw]
+  rw [mem_ball_zero_iff] at hw hz
+  rw [canonicalFactor_apply, norm_div, one_lt_div hd, ← sq_lt_sq₀ hd.le (norm_nonneg _), ← sub_pos]
+  calc 0 < (R ^ 2 - ‖w‖ ^ 2) * (R ^ 2 - ‖z‖ ^ 2) := by
+        apply mul_pos <;> rw [sub_pos] <;> gcongr
+    _ = ‖(R : ℂ) ^ 2 - conj w * z‖ ^ 2 - ‖(R : ℂ) * (z - w)‖ ^ 2 := by
+        simp [← normSq_eq_norm_sq, normSq_apply, ← ofReal_pow, mul_pow]
+        ring
+
+/--
+Finite Blaschke products, i.e., products of powers of canonical factors `canonicalFactor R u` with
+`u ∈ ball 0 R`, take values of norm one on `sphere 0 R`.
+-/
+theorem norm_finprod_canonicalFactor_zpow_eq_one {F : ℂ → ℤ} (hF : F.support ⊆ ball 0 R) {z : ℂ}
+    (hz : z ∈ sphere 0 R) :
+    ‖(∏ᶠ u, (canonicalFactor R u) ^ (F u)) z‖ = 1 := by
+  refine finprod_induction (fun f : ℂ → ℂ ↦ ‖f z‖ = 1) (by simp)
+    (fun _ _ ha hb ↦ by simp [ha, hb]) fun u ↦ ?_
+  by_cases hu : F u = 0
+  · simp [hu]
+  · simp [norm_canonicalFactor_eval_circle_eq_one (hF hu) hz]
+
 /-!
 ### Orders and Divisors
 -/
@@ -208,6 +239,43 @@ theorem divisor_canonicalFactor (hw : w ∈ ball 0 R) :
         exact canonicalFactor_ne_zero hw (ball_subset_closedBall hz) h₂z
       simp [this, h₂z, Function.locallyFinsuppWithin.restrict_apply, hz]
   · simp_all
+
+/-!
+### The Logarithmic Derivative
+-/
+
+/--
+The logarithmic derivative of the canonical factor, away from its zero and pole.
+-/
+theorem logDeriv_canonicalFactor {z : ℂ} (hz : canonicalFactor R w z ≠ 0) :
+    logDeriv (canonicalFactor R w) z = -((z - w)⁻¹ + conj w / (R ^ 2 - conj w * z)) := by
+  obtain ⟨h₁, hR, h₂⟩ : (R : ℂ) ^ 2 - conj w * z ≠ 0 ∧ (R : ℂ) ≠ 0 ∧ z - w ≠ 0 := by
+    simpa [canonicalFactor_apply] using hz
+  rw [canonicalFactor_def, logDeriv_fun_div z h₁ (by positivity) (by fun_prop) (by fun_prop),
+    logDeriv_const_mul z _ hR]
+  simp [logDeriv_apply]
+  ring
+
+/--
+Norm bound for the logarithmic derivative of the canonical factor on the open ball: for `w` and `z`
+in `ball 0 R`, we have `‖logDeriv (canonicalFactor R w) z‖ ≤ ‖z - w‖⁻¹ + (R - ‖z‖)⁻¹`.
+-/
+theorem norm_logDeriv_canonicalFactor_le {z : ℂ} (hw : w ∈ ball 0 R) (hz : z ∈ ball 0 R) :
+    ‖logDeriv (canonicalFactor R w) z‖ ≤ ‖z - w‖⁻¹ + (R - ‖z‖)⁻¹ := by
+  have hR : 0 < R := pos_of_mem_ball hw
+  obtain rfl | h₁z := eq_or_ne z w
+  · simpa [logDeriv_apply] using (mem_ball_zero_iff.1 hz).le
+  rw [logDeriv_canonicalFactor (canonicalFactor_ne_zero hw (ball_subset_closedBall hz) h₁z),
+    norm_neg]
+  rw [mem_ball_zero_iff] at hw hz
+  suffices R * (R - ‖z‖) ≤ ‖(R : ℂ) ^ 2 - conj w * z‖ by
+    grw [norm_add_le, norm_inv, norm_div, norm_conj, add_le_add_iff_left, ← this]
+    field_simp
+    exact hw.le
+  calc
+    R * (R - ‖z‖) = R ^ 2 - R * ‖z‖ := by ring
+    _ ≤ R ^ 2 - ‖w‖ * ‖z‖ := by gcongr
+    _ ≤ ‖(R : ℂ) ^ 2 - conj w * z‖ := by grw [← norm_sub_norm_le]; simp
 
 /-!
 ## Canonical Decomposition
@@ -308,7 +376,7 @@ private lemma canonicalDecomposition_aux₃ {z : ℂ} (hR : 0 < R) :
   simp [← WithTop.coe_mul]
 
 /--
-**Canonical decomposition:** A meromorphic function `f` on a disk is equal, up to modification over
+*Canonical decomposition:* A meromorphic function `f` on a disk is equal, up to modification over
 a discrete set, to a product of canonical factors and a meromorphic function `g` without zeros or
 poles in the interior of the disk.
 -/
@@ -415,7 +483,7 @@ theorem CanonicalDecomp.divisor_eq_divisor {x : ℂ} (D : CanonicalDecomp f g R)
         (η₁.meromorphicAt.smul (D.meromorphicNFOn.meromorphicOn x (by aesop))) (by aesop) ?_
         D.eventuallyEq
       rw [← closure_ball 0 hR.ne']
-      exact isOpen_ball.perfect_closure.2
+      exact isOpen_ball.perfect_closure.preperfect
     have : meromorphicOrderAt (∏ᶠ u, canonicalFactor R u ^ (-(divisor f (ball 0 R)) u)) x = 0 := by
       refine η₁.meromorphicNFAt.meromorphicOrderAt_eq_zero_iff.2 (finprod_apply_ne_zero fun a ↦ ?_)
       by_cases ha : a ∈ ball 0 R
@@ -459,10 +527,10 @@ structure ECanonicalDecomp (f g : ℂ → E) (R : ℝ) where
   -/
   eventuallyEq : f =ᶠ[codiscreteWithin (closedBall 0 R)]
     ((∏ᶠ u, (canonicalFactor R u) ^ (-divisor f (ball 0 R) u))
-    * (∏ᶠ v, (· - v) ^ (divisor f (sphere 0 R)) v)) • g
+    * factorizedRational (divisor f (sphere 0 R))) • g
 
 /--
-**Extended canonical decomposition:** A meromorphic function on a closed disk is equal, up to
+*Extended canonical decomposition:* A meromorphic function on a closed disk is equal, up to
 modification over a discrete set, to a product of a non-vanishing analytic function, canonical
 factors and meromorphic functions of the form `(x - const) ^ n` where `const` is on the
 circumference of the disk.
@@ -494,11 +562,11 @@ theorem _root_.MeromorphicOn.exists_ecanonicalDecomp (h₁f : MeromorphicOn f (c
         apply subsingleton_singleton.mem_codiscreteWithin
     }
   obtain ⟨g, D⟩ := h₁f.exists_canonicalDecomp h₂f
-  have h₄g : ∀ (u : closedBall (0 : ℂ) R), meromorphicOrderAt g u ≠ ⊤ := by
-    rw [← D.meromorphicNFOn.meromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall
+  have h₄g : ∀ u ∈ closedBall (0 : ℂ) R, meromorphicOrderAt g u ≠ ⊤ := by
+    rw [← D.meromorphicNFOn.meromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem
       (Metric.isConnected_closedBall hR.le)]
     have s₁ : (0 : ℂ) ∈ closedBall 0 R := by simp [hR.le]
-    use ⟨0, s₁⟩
+    use 0, s₁
     simp [(D.meromorphicNFOn s₁).meromorphicOrderAt_eq_zero_iff.2 (D.ne_zero 0 (by simp [hR]))]
   obtain ⟨h, h₁h, h₂h, h₃h⟩ := D.meromorphicNFOn.meromorphicOn.extract_zeros_poles h₄g <|
     (divisor g (closedBall 0 R)).finiteSupport <| isCompact_closedBall 0 R
@@ -506,19 +574,13 @@ theorem _root_.MeromorphicOn.exists_ecanonicalDecomp (h₁f : MeromorphicOn f (c
   exact {
     meromorphicOn := h₁f
     analyticOnNhd := h₁h
-    ne_zero := (h₂h ⟨·, ·⟩)
+    ne_zero := h₂h
     eventuallyEq := by
       filter_upwards [D.eventuallyEq, h₃h] with a h₁a h₂a
-      simp_rw [← D.divisor_eq_divisor hR]
+      rw [(funext fun _ ↦ (D.divisor_eq_divisor hR).symm :
+        ⇑(divisor f (sphere 0 R)) = divisor g (closedBall 0 R))]
       simp_all [← smul_assoc]
     }
-
-private lemma mulSupport_pow_subset_support {α β : Type*} [DivInvMonoid α] (f : β → α)
-    (g : β → ℤ) : (fun x ↦ f x ^ g x).mulSupport ⊆ g.support := by
-  simp only [mulSupport_subset_iff, ne_eq, mem_support]
-  intro
-  contrapose
-  simp +contextual
 
 /--
 Companion lemma to `MeromorphicOn.exists_ecanonicalDecomp`: In the setting of the extended canonical
@@ -545,22 +607,22 @@ lemma ECanonicalDecomp.eq_smul_meromorphicTrailingCoeffAt
     _ = ((∏ᶠ (i : ℂ), meromorphicTrailingCoeffAt (canonicalFactor R i) w ^ (divisor f B₀R) i)
       * ∏ᶠ (i : ℂ), meromorphicTrailingCoeffAt (· - i) w ^ (-divisor f S₀R) i)
       • meromorphicTrailingCoeffAt (((∏ᶠ (u : ℂ), canonicalFactor R u ^ (-(divisor f B₀R) u))
-        * ∏ᶠ (v : ℂ), (· - v) ^ (divisor f S₀R) v) • h) w := by
+        * factorizedRational (divisor f S₀R)) • h) w := by
       rw [meromorphicTrailingCoeffAt_congr_nhdsNE
         ((D.meromorphicOn w hw).eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin_preperfect
         (by fun_prop) hw ?η₁ D.eventuallyEq)]
       case η₁ =>
         rw [← closure_ball _ hR.ne']
-        exact isOpen_ball.perfect_closure.2
+        exact isOpen_ball.perfect_closure.preperfect
     _ = ((∏ i ∈ t₂, meromorphicTrailingCoeffAt (canonicalFactor R i) w ^ (divisor f B₀R) i)
       * ∏ i ∈ t₁, meromorphicTrailingCoeffAt (· - i) w ^ (-divisor f S₀R) i)
       • meromorphicTrailingCoeffAt (((∏ i ∈ t₂, canonicalFactor R i ^ (-(divisor f B₀R) i))
         * ∏ i ∈ t₁, (· - i) ^ (divisor f S₀R) i) • h) w := by
-      rw [finprod_eq_prod_of_mulSupport_subset (s := t₂) _ _,
+      rw [factorizedRational, finprod_eq_prod_of_mulSupport_subset (s := t₂) _ _,
         finprod_eq_prod_of_mulSupport_subset (s := t₁) _ _,
         finprod_eq_prod_of_mulSupport_subset (s := t₂) _ _,
         finprod_eq_prod_of_mulSupport_subset (s := t₁) _ _]
-      <;> simpa [ht₁, ht₂] using mulSupport_pow_subset_support ..
+      <;> simpa [ht₁, ht₂] using mulSupport_zpow_subset_support ..
     _ = ((∏ i ∈ t₂, meromorphicTrailingCoeffAt (canonicalFactor R i) w ^ (divisor f B₀R) i)
       * ∏ i ∈ t₁, meromorphicTrailingCoeffAt (· - i) w ^ (-divisor f S₀R) i)
       • ((∏ n ∈ t₂, meromorphicTrailingCoeffAt (canonicalFactor R n ^ (-(divisor f B₀R) n)) w)
@@ -641,7 +703,7 @@ lemma ECanonicalDecomp.log_norm_eq
         * ∏ i ∈ t₁, (w - i) ^ (-divisor f S₀R) i) • meromorphicTrailingCoeffAt f w‖ := by
       rw [finprod_eq_prod_of_mulSupport_subset (s := t₂) _ _,
         finprod_eq_prod_of_mulSupport_subset (s := t₁) _ _]
-      <;> simpa [ht₁, ht₂] using mulSupport_pow_subset_support ..
+      <;> simpa [ht₁, ht₂] using mulSupport_zpow_subset_support ..
     _ =  ∑ i ∈ t₂, log (‖canonicalFactor R i w‖ ^ (divisor f B₀R) i)
         + ∑ i ∈ t₁, log (‖w - i‖ ^ (-divisor f S₀R) i) + log ‖meromorphicTrailingCoeffAt f w‖ := by
       have η₀ (x) (hx : x ∈ t₁) : ‖w - x‖ ^ (-divisor f S₀R) x ≠ 0 := by
@@ -668,5 +730,26 @@ lemma ECanonicalDecomp.log_norm_eq
       case η₀ | η₁ => intro _ _; simp_all [S₀R, B₀R]
       rw [sub_eq_add_neg, ← Finset.sum_neg_distrib]
       congr! 3 with i hi i hi <;> simp
+
+/--
+Companion lemma to `MeromorphicOn.exists_ecanonicalDecomp`: In the setting of the extended canonical
+decomposition, the function `log ‖f‖` agrees on the circle `sphere 0 R`, up to modification over a
+discrete set, with `log ‖factorizedRational (divisor f (sphere 0 R)) ·‖ + log ‖h ·‖`. The canonical
+factors do not contribute because they have norm one on the circle.
+-/
+lemma ECanonicalDecomp.log_norm_eventuallyEq {f h : ℂ → E} (D : ECanonicalDecomp f h R) :
+    (Real.log ‖f ·‖) =ᶠ[codiscreteWithin (sphere 0 R)]
+      (Real.log ‖factorizedRational (divisor f (sphere 0 R)) ·‖) + (Real.log ‖h ·‖) := by
+  -- The Blaschke product has norm one on the circle
+  have h₀ {u : ℂ} (hu : u ∈ sphere 0 R) :
+      ‖(∏ᶠ u, (canonicalFactor R u) ^ (-divisor f (ball 0 R) u)) u‖ = 1 :=
+    norm_finprod_canonicalFactor_zpow_eq_one
+      (fun _ hu ↦ (divisor f (ball 0 R)).supportWithinDomain (by simpa using hu)) hu
+  filter_upwards [D.eventuallyEq.filter_mono (codiscreteWithin_mono sphere_subset_closedBall),
+    (divisor f (sphere 0 R)).eq_zero_codiscreteWithin, self_mem_codiscreteWithin _]
+    with z hz h₁z h₂z
+  rw [Pi.add_apply, hz, Pi.smul_apply', Pi.mul_apply, norm_smul, norm_mul, h₀ h₂z, one_mul, log_mul]
+  · simpa using FactorizedRational.ne_zero h₁z
+  · simpa using D.ne_zero z <| sphere_subset_closedBall h₂z
 
 end Complex

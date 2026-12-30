@@ -38,11 +38,13 @@ protected theorem Continuous.eval (hf : Continuous f) (hg : Continuous g) :
     Continuous fun z ↦ f z (g z) :=
   continuous_eval.comp (hf.prodMk hg)
 
-/-- If a type `F'` of bundled morphisms admits a continuous projection
+/--
+If a type `F'` of bundled morphisms admits a continuous projection
 to a type satisfying `ContinuousEval`,
 then `F'` satisfies this predicate too.
 
-The word "forget" in the name is motivated by the term "forgetful functor". -/
+The word "forget" in the name is motivated by the term "forgetful functor".
+-/
 theorem ContinuousEval.of_continuous_forget {F' : Type*} [FunLike F' X Y] [TopologicalSpace F']
     {f : F' → F} (hc : Continuous f) (hf : ∀ g, ⇑(f g) = g := by intro; rfl) :
     ContinuousEval F' X Y where
@@ -59,14 +61,17 @@ protected theorem Filter.Tendsto.eval {α : Type*} {l : Filter α} {f : α → F
     Tendsto (fun a ↦ f a (g a)) l (𝓝 (f₀ x₀)) :=
   (ContinuousEval.continuous_eval.tendsto _).comp (hf.prodMk_nhds hg)
 
+@[fun_prop]
 protected nonrec theorem ContinuousAt.eval (hf : ContinuousAt f z) (hg : ContinuousAt g z) :
     ContinuousAt (fun z ↦ f z (g z)) z :=
   hf.eval hg
 
+@[fun_prop]
 protected nonrec theorem ContinuousWithinAt.eval (hf : ContinuousWithinAt f s z)
     (hg : ContinuousWithinAt g s z) : ContinuousWithinAt (fun z ↦ f z (g z)) s z :=
   hf.eval hg
 
+@[fun_prop]
 protected theorem ContinuousOn.eval (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
     ContinuousOn (fun z ↦ f z (g z)) s :=
   fun z hz ↦ (hf z hz).eval (hg z hz)

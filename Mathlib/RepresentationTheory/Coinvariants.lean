@@ -57,9 +57,11 @@ def Coinvariants := V ⧸ Coinvariants.ker ρ
 
 namespace Coinvariants
 
-instance : AddCommGroup (Coinvariants ρ) := inferInstanceAs <| AddCommGroup (_ ⧸ _)
+instance : AddCommGroup (Coinvariants ρ) := fast_instance% inferInstanceAs <| AddCommGroup (_ ⧸ _)
 
-instance : Module k (Coinvariants ρ) := inferInstanceAs <| Module k (_ ⧸ _)
+/-- This is a local fix for issue #47740.-/
+instance (priority := 1100) : Module k (Coinvariants ρ) :=
+  fast_instance% inferInstanceAs <| Module k (_ ⧸ _)
 
 instance [Module.Finite k V] : Module.Finite k (Coinvariants ρ) :=
   inferInstanceAs <| Module.Finite k (V ⧸ Coinvariants.ker ρ)
@@ -157,7 +159,7 @@ lemma Coinvariants.le_comap_ker (g : G) :
     ker (ρ.comp S.subtype) ≤ (ker <| ρ.comp S.subtype).comap (ρ g) :=
   Submodule.span_le.2 fun _ ⟨⟨s, x⟩, hs⟩ => by
     simpa [← hs] using mem_ker_of_eq
-      ⟨g * s * g⁻¹, Subgroup.Normal.conj_mem s.1 s.2 g⟩ (ρ g x) _ <| by simp
+      ⟨g * s * g⁻¹, Subgroup.Normal.conj_mem s.val s.property g⟩ (ρ g x) _ <| by simp
 
 /-- Given a normal subgroup `S ≤ G`, a `G`-representation `ρ` restricts to a `G`-representation on
 the kernel of the quotient map to the coinvariants of `ρ|_S`. -/
@@ -192,7 +194,6 @@ noncomputable abbrev quotientToCoinvariants :
   ofQuotient (toCoinvariants ρ S) S
 
 end
-
 
 section Finsupp
 
@@ -329,7 +330,7 @@ def coinvariantsShortComplex : ShortComplex (Rep.{w} k G) where
   X₃ := toCoinvariants A S
   f := ofHom ⟨Submodule.subtype _, fun g ↦ by ext; simp⟩
   g := toCoinvariantsMkQ A S
-  zero := by ext x; exact (Submodule.Quotient.mk_eq_zero _).2 x.2
+  zero := by ext x; exact (Submodule.Quotient.mk_eq_zero _).2 x.property
 
 lemma coinvariantsShortComplex_shortExact : (coinvariantsShortComplex.{w} A S).ShortExact where
   exact := (forget₂ (Rep.{w} k G) (ModuleCat k)).reflects_exact_of_faithful _ <|
@@ -345,7 +346,7 @@ variable (k G) [Monoid G] (A B : Rep.{w} k G)
 
 /-- The functor sending a representation to its coinvariants. -/
 @[implicit_reducible, simps! obj_carrier map_hom]
-noncomputable def coinvariantsFunctor : Rep.{w} k G ⥤ ModuleCat k where
+noncomputable def coinvariantsFunctor : Rep.{w} k G ⥤ ModuleCat.{w} k where
   obj A := ↧A.ρ.Coinvariants
   map f := ModuleCat.ofHom (Representation.Coinvariants.map _ _ f.hom)
   map_id _ := by simp
@@ -354,7 +355,8 @@ noncomputable def coinvariantsFunctor : Rep.{w} k G ⥤ ModuleCat k where
 /-- The quotient map from a representation to its coinvariants induces a natural transformation
 from the forgetful functor `Rep k G ⥤ ModuleCat k` to the coinvariants functor. -/
 @[simps! app_hom]
-noncomputable def coinvariantsMk : forget₂ (Rep k G) (ModuleCat k) ⟶ coinvariantsFunctor k G where
+noncomputable def coinvariantsMk :
+    forget₂ (Rep k G) (ModuleCat.{w} k) ⟶ coinvariantsFunctor k G where
   app (X : Rep k G) := ModuleCat.ofHom <| Representation.Coinvariants.mk X.ρ
 
 instance (X : Rep k G) : Epi ((coinvariantsMk k G).app X) :=
@@ -363,7 +365,7 @@ instance (X : Rep k G) : Epi ((coinvariantsMk k G).app X) :=
 variable {k G A B}
 
 @[ext]
-lemma coinvariantsFunctor_hom_ext {M : ModuleCat k} {f g : (coinvariantsFunctor k G).obj A ⟶ M}
+lemma coinvariantsFunctor_hom_ext {M : ModuleCat.{w} k} {f g : (coinvariantsFunctor k G).obj A ⟶ M}
     (hfg : (coinvariantsMk k G).app A ≫ f = (coinvariantsMk k G).app A ≫ g) :
     f = g := (cancel_epi _).1 hfg
 
@@ -372,7 +374,7 @@ representation, factors through `A_G`. -/
 noncomputable abbrev desc [B.ρ.IsTrivial] (f : A ⟶ B) :
     (coinvariantsFunctor k G).obj A ⟶ ↧B.V :=
   ModuleCat.ofHom <| Representation.Coinvariants.lift _ f.hom.toLinearMap <| by
-    simp [f.hom.2, isTrivial_def]
+    simp [f.hom.isIntertwining', isTrivial_def]
 
 variable (k G)
 
@@ -387,14 +389,14 @@ noncomputable def coinvariantsAdjunction : coinvariantsFunctor.{w} k G ⊣ trivi
   counit := { app X := desc (B := trivial k G X) (𝟙 _) }
 
 @[simp]
-theorem coinvariantsAdjunction_homEquiv_apply_hom {X : Rep.{w} k G} {Y : ModuleCat k}
+theorem coinvariantsAdjunction_homEquiv_apply_hom {X : Rep.{w} k G} {Y : ModuleCat.{w} k}
     (f : (coinvariantsFunctor k G).obj X ⟶ Y) :
     ((coinvariantsAdjunction k G).homEquiv X Y f).hom.toLinearMap =
     ((coinvariantsMk k G).app X ≫ f).hom := by
   rfl
 
 @[simp]
-theorem coinvariantsAdjunction_homEquiv_symm_apply_hom {X : Rep.{w} k G} {Y : ModuleCat k}
+theorem coinvariantsAdjunction_homEquiv_symm_apply_hom {X : Rep.{w} k G} {Y : ModuleCat.{w} k}
     (f : X ⟶ (trivialFunctor k G).obj Y) :
     ((coinvariantsAdjunction k G).homEquiv X Y).symm f = desc f := by
   ext
@@ -406,7 +408,7 @@ instance : (coinvariantsFunctor k G).IsLeftAdjoint := (coinvariantsAdjunction k 
 /-- The functor sending `A, B` to `(A ⊗[k] B)_G`. This is naturally isomorphic to the functor
 sending `A, B` to `A ⊗[k[G]] B`, where we give `A` the `k[G]ᵐᵒᵖ`-module structure defined by
 `g • a := A.ρ g⁻¹ a`. -/
-noncomputable abbrev coinvariantsTensor : Rep k G ⥤ Rep k G ⥤ ModuleCat k :=
+noncomputable abbrev coinvariantsTensor : Rep k G ⥤ Rep k G ⥤ ModuleCat.{u} k :=
   (Functor.postcompose₂.obj (coinvariantsFunctor k G)).obj (MonoidalCategory.curriedTensor _)
 
 variable {k G} (A B)
@@ -422,7 +424,7 @@ lemma coinvariantsTensorMk_apply {A B : Rep.{u} k G} (a : A) (b : B) :
     coinvariantsTensorMk A B a b = Coinvariants.mk _ (a ⊗ₜ[k] b) := rfl
 
 @[ext]
-lemma coinvariantsTensor_hom_ext {A B : Rep.{u} k G} {M : ModuleCat k}
+lemma coinvariantsTensor_hom_ext {A B : Rep.{u} k G} {M : ModuleCat.{u} k}
     {f g : ((coinvariantsTensor k G).obj A).obj B ⟶ M}
     (hfg : (coinvariantsTensorMk A B).compr₂ f.hom = (coinvariantsTensorMk A B).compr₂ g.hom) :
     f = g := coinvariantsFunctor_hom_ext <| ModuleCat.hom_ext <| TensorProduct.ext hfg
@@ -447,7 +449,6 @@ noncomputable def quotientToCoinvariantsFunctor (S : Subgroup G) [S.Normal] :
   map_comp f g := by ext; simp
 
 section Finsupp
-
 
 open MonoidalCategory Finsupp
 
@@ -495,7 +496,6 @@ variable (A α)
 /-- Given a `k`-linear `G`-representation `(A, ρ)` and a type `α`, this is the linear equivalence
 `(A ⊗ (α →₀ k[G]))_G ≃ₗ[k] (α →₀ A)` sending
 `⟦a ⊗ single x (single g r)⟧ ↦ single x (r • ρ(g⁻¹)(a)).` -/
-@[simps! symm_apply]
 noncomputable abbrev coinvariantsTensorFreeLEquiv :
     Coinvariants (A ⊗ free k G α).ρ ≃ₗ[k] (α →₀ A) :=
   .ofLinearMap (coinvariantsTensorFreeToFinsupp A α) (finsuppToCoinvariantsTensorFree A α)
@@ -507,11 +507,16 @@ noncomputable abbrev coinvariantsTensorFreeLEquiv :
         simp [coinvariantsTensorFreeToFinsupp_mk_tmul_single _,
           finsuppToCoinvariantsTensorFree_single (A := A) i, TensorProduct.smul_tmul]
 
-@[simp]
+@[deprecated "This is proved by `simp`" (since := "2026-10-06")]
 lemma coinvariantsTensorFreeLEquiv_apply (x : (A ⊗ free k G α).ρ.Coinvariants) :
     DFunLike.coe (F := (A.ρ.tprod (Representation.free k G α)).Coinvariants →ₗ[k] α →₀ A)
       (A.coinvariantsTensorFreeToFinsupp α) x = coinvariantsTensorFreeToFinsupp A α x := by
-  rfl
+  simp
+
+@[deprecated "This is proved by `simp`" (since := "2026-10-06")]
+lemma coinvariantsTensorFreeLEquiv_symm_apply (a : α →₀ ↑A) :
+    (A.coinvariantsTensorFreeLEquiv α).symm a = (A.finsuppToCoinvariantsTensorFree α) a := by
+  simp
 
 end Finsupp
 

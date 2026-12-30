@@ -33,7 +33,6 @@ sieve, pullback
 
 @[expose] public section
 
-
 universe v₁ u₁
 
 namespace CategoryTheory
@@ -65,7 +64,7 @@ variable {S R : Sieve X}
 attribute [simp] downward_closed
 
 theorem arrows_ext : ∀ {R S : Sieve X}, R.arrows = S.arrows → R = S := by
-  rintro ⟨_, _⟩ ⟨_, _⟩ rfl
+  rintro ⟨-, -⟩ ⟨-, -⟩ rfl
   rfl
 
 @[ext]
@@ -182,7 +181,6 @@ def generate (R : Presieve X) : Sieve X where
     rintro Y Z _ ⟨W, g, f, hf, rfl⟩ h
     exact ⟨_, h ≫ g, _, hf, by simp⟩
 
-
 /-- Given a presieve on `X`, and a sieve on each domain of an arrow in the presieve, we can bind to
 produce a sieve on `X`.
 -/
@@ -282,7 +280,7 @@ variable {Y f} {W : C} {g : W ⟶ X} (hg : ofArrows Y f g)
 
 include hg in
 lemma ofArrows.exists : ∃ (i : I) (h : W ⟶ Y i), g = h ≫ f i := by
-  obtain ⟨_, h, _, ⟨i⟩, rfl⟩ := hg
+  obtain ⟨-, h, -, ⟨i⟩, rfl⟩ := hg
   exact ⟨i, h, rfl⟩
 
 /-- When `hg : Sieve.ofArrows Y f g`, this is a choice of `i` such that `g`
@@ -305,9 +303,9 @@ lemma ofArrows_category' {S : C} (R : Presieve S) :
     Sieve.ofArrows _ (fun (f : R.category) ↦ f.obj.hom) = generate R := by
   refine le_antisymm ?_ ?_
   · rw [Sieve.generate_le_iff]
-    rintro _ _ ⟨f, hf⟩
+    rintro - - ⟨f, hf⟩
     exact ⟨_, 𝟙 _, f.hom, hf, by simp⟩
-  · rintro _ _ ⟨_, a, b, h, rfl⟩
+  · rintro - - ⟨_, a, b, h, rfl⟩
     exact ⟨_, _, _, .mk (ι := R.category) ⟨Over.mk b, h⟩, rfl⟩
 
 lemma ofArrows_category {S : C} (R : Sieve S) :
@@ -388,7 +386,7 @@ lemma pullback_ofArrows_of_iso
   constructor
   · rintro ⟨T, b, c, ⟨i⟩, fac⟩
     exact ⟨_, b, _, ⟨i⟩, by simp [reassoc_of% fac]⟩
-  · rintro ⟨_, a, _, ⟨i⟩, rfl⟩
+  · rintro ⟨-, a, -, ⟨i⟩, rfl⟩
     exact ⟨_, a, _, ⟨i⟩, by simp⟩
 
 theorem mem_iff_pullback_eq_top (f : Y ⟶ X) : S f ↔ S.pullback f = ⊤ := by
@@ -465,7 +463,7 @@ lemma pushforward_eq_bot_iff {f : Y ⟶ X} {S : Sieve Y} : S.pushforward f = ⊥
 
 theorem pushforward_le_bind_of_mem (S : Presieve X) (R : ∀ ⦃Y : C⦄ ⦃f : Y ⟶ X⦄, S f → Sieve Y)
     (f : Y ⟶ X) (h : S f) : (R h).pushforward f ≤ bind S R := by
-  rintro Z _ ⟨g, rfl, hg⟩
+  rintro Z - ⟨g, rfl, hg⟩
   exact ⟨_, g, f, h, hg, rfl⟩
 
 theorem le_pullback_bind (S : Presieve X) (R : ∀ ⦃Y : C⦄ ⦃f : Y ⟶ X⦄, S f → Sieve Y) (f : Y ⟶ X)
@@ -492,7 +490,7 @@ theorem pullbackArrows_comm {X Y : C} (f : Y ⟶ X) (R : Presieve X) [R.HasPullb
     Sieve.generate (R.pullbackArrows f) = (Sieve.generate R).pullback f := by
   ext W g
   constructor
-  · rintro ⟨_, h, k, ⟨W, g, hg⟩, rfl⟩
+  · rintro ⟨-, h, k, ⟨W, g, hg⟩, rfl⟩
     have := R.hasPullback f hg
     rw [Sieve.pullback_apply, assoc, ← pullback.condition, ← assoc]
     exact Sieve.downward_closed _ (by exact Sieve.le_generate R W _ hg) (h ≫ pullback.fst g f)
@@ -513,7 +511,6 @@ lemma generate_pushforward {X Y : C} (f : X ⟶ Y) (R : Presieve X) :
   ext
   grind [generate_apply, Presieve.pushforward, pushforward_apply]
 
-
 lemma ofArrows_eq_pullback_of_isPullback {ι : Type*} {S : C} {X : ι → C} (f : (i : ι) → X i ⟶ S)
     {Y : C} {g : Y ⟶ S} {P : ι → C} {p₁ : (i : ι) → P i ⟶ Y} {p₂ : (i : ι) → P i ⟶ X i}
     (h : ∀ (i : ι), IsPullback (p₁ i) (p₂ i) g (f i)) :
@@ -526,7 +523,6 @@ lemma ofArrows_eq_pullback_of_isPullback {ι : Type*} {S : C} {X : ι → C} (f 
   · rintro W u ⟨Z, v, s, ⟨i⟩, heq⟩
     use P i, (h i).lift u v heq.symm, p₁ i, ⟨i⟩
     simp
-
 
 end Sieve
 

@@ -19,14 +19,18 @@ root of unity in `K`, `η` is the element in the units of the ring of integers c
 and `λ = η - 1`.
 
 ## Main results
+
 * `IsCyclotomicExtension.Rat.Three.Units.mem`: Given a unit `u : (𝓞 K)ˣ`, we have that
   `u ∈ {1, -1, η, -η, η^2, -η^2}`.
-
 * `IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`: Given a unit
   `u : (𝓞 K)ˣ`, if `u` is congruent to an integer modulo `3`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called *Kummer's lemma* (see for example [washington_cyclotomic],
-Theorem 5.36).
+This is a special case of the so-called _Kummer's lemma_ (see for example
+{cite "washington_cyclotomic"}[Washington 1997], Theorem 5.36).
+
+## References
+
+* {cite "washington_cyclotomic"}[L. C. Washington, _Introduction to cyclotomic fields_]
 -/
 
 public section
@@ -57,13 +61,13 @@ theorem Units.mem [NumberField K] [IsCyclotomicExtension {3} ℚ K] :
     rfl
   obtain ⟨⟨x, e⟩, hxu, -⟩ := exist_unique_eq_mul_prod _ u
   replace hxu : u = x := by
-    rw [← mul_one x.1, hxu]
+    rw [← mul_one x.val, hxu]
     apply congr_arg
     rw [← Finset.prod_empty]
     congr
     rw [Finset.univ_eq_empty_iff, hrank]
     infer_instance
-  obtain ⟨n, hnpos, hn⟩ := isOfFinOrder_iff_pow_eq_one.1 <| (CommGroup.mem_torsion _).1 x.2
+  obtain ⟨n, hnpos, hn⟩ := isOfFinOrder_iff_pow_eq_one.1 <| (CommGroup.mem_torsion _).1 x.property
   replace hn : (↑u : K) ^ ((⟨n, hnpos⟩ : ℕ+) : ℕ) = 1 := by
     rw [← map_pow]
     convert map_one (algebraMap (𝓞 K) K)
@@ -96,7 +100,7 @@ lemma eta_sq : (η ^ 2 : 𝓞 K) = -η - 1 := by
 set_option backward.isDefEq.respectTransparency.types false in
 /-- If a unit `u` is congruent to an integer modulo `λ ^ 2`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called *Kummer's lemma*. -/
+This is a special case of the so-called _Kummer's lemma_. -/
 theorem eq_one_or_neg_one_of_unit_of_congruent
     [NumberField K] [IsCyclotomicExtension {3} ℚ K] (hcong : ∃ n : ℤ, λ ^ 2 ∣ (u - n : 𝓞 K)) :
     u = 1 ∨ u = -1 := by
@@ -180,7 +184,7 @@ lemma lambda_dvd_mul_sub_one_mul_sub_eta_add_one : λ ∣ x * (x - 1) * (x - (η
 lemma lambda_pow_four_dvd_cube_sub_one_of_dvd_sub_one {x : 𝓞 K} (h : λ ∣ x - 1) :
     λ ^ 4 ∣ x ^ 3 - 1 := by
   obtain ⟨y, hy⟩ := h
-  have : x ^ 3 - 1 = λ ^ 3 * (y * (y - 1) * (y - (η + 1))) := by
+  have : x ^ 3 - 1 = λ ^ 3 * (y * (y - 1) * (y - (η + 1))) :=
     calc _ = (x - 1) * (x - 1 - λ) * (x - 1 - λ * (η + 1)) := by
           simp only [coe_eta, cube_sub_one_eq_mul hζ x]; ring
     _ = _ := by rw [hy]; ring

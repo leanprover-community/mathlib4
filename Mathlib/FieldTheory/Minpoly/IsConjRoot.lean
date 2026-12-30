@@ -10,7 +10,7 @@ public import Mathlib.FieldTheory.Extension
 /-!
 # Conjugate roots
 
-Given two elements `x` and `y` of some `K`-algebra, these two elements are *conjugate roots*
+Given two elements `x` and `y` of some `K`-algebra, these two elements are _conjugate roots_
 over `K` if they have the same minimal polynomial over `K`.
 
 ## Main definitions
@@ -27,16 +27,16 @@ over `K` if they have the same minimal polynomial over `K`.
   there exists a different conjugate root of `x` in `L` over `K`.
 
 ## TODO
-* Move `IsConjRoot` to earlier files and refactor the theorems in field theory using `IsConjRoot`.
 
+* Move `IsConjRoot` to earlier files and refactor the theorems in field theory using `IsConjRoot`.
 * Prove `IsConjRoot.smul`, if `x` and `y` are conjugate roots, then so are `r • x` and `r • y`.
 
 ## Tags
+
 conjugate root, minimal polynomial
 -/
 
 @[expose] public section
-
 
 open Polynomial minpoly Module IntermediateField
 
@@ -374,7 +374,7 @@ root of `x` over `K` in `L` which is not equal to `x` itself.
 -/
 theorem notMem_iff_exists_ne_and_isConjRoot {x : L} (h : IsSeparable K x)
     (sp : ((minpoly K x).map (algebraMap K L)).Splits) :
-    x ∉ (⊥ : Subalgebra K L) ↔ ∃ y : L, x ≠ y ∧ IsConjRoot K x y := by
+    x ∉ (⊥ : Subalgebra K L) ↔ ∃ y : L, x ≠ y ∧ IsConjRoot K x y :=
   calc
     _ ↔ 2 ≤ (minpoly K x).natDegree := (minpoly.two_le_natDegree_iff h.isIntegral).symm
     _ ↔ 2 ≤ Fintype.card ((minpoly K x).rootSet L) :=

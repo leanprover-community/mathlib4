@@ -5,7 +5,6 @@ Authors: Devon Tuma
 -/
 module
 
-public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Jacobson.Polynomial
 
@@ -19,18 +18,22 @@ The following conditions are equivalent for a ring `R`:
 
 Any ring satisfying any of these equivalent conditions is said to be Jacobson.
 Some particular examples of Jacobson rings are also proven.
-- `isJacobsonRing_quotient` says that the quotient of a Jacobson ring is Jacobson.
-- `isJacobsonRing_localization` says the localization of a Jacobson ring
+
+* `isJacobsonRing_quotient` says that the quotient of a Jacobson ring is Jacobson.
+* `isJacobsonRing_localization` says the localization of a Jacobson ring
   to a single element is Jacobson.
-- `isJacobsonRing_polynomial_iff_isJacobsonRing` says polynomials over a Jacobson ring
+* `isJacobsonRing_polynomial_iff_isJacobsonRing` says polynomials over a Jacobson ring
   form a Jacobson ring.
 
 ## Main definitions
+
 Let `R` be a commutative ring. Jacobson rings are defined using the first of the above conditions
+
 * `IsJacobsonRing R` is the proposition that `R` is a Jacobson ring. It is a class,
   implemented as the predicate that for any ideal, `I.isRadical` implies `I.jacobson = I`.
 
 ## Main statements
+
 * `isJacobsonRing_iff_prime_eq` is the equivalence between conditions 1 and 3 above.
 * `isJacobsonRing_iff_sInf_maximal` is the equivalence between conditions 1 and 2 above.
 * `isJacobsonRing_of_surjective` says that if `R` is a Jacobson ring and
@@ -39,6 +42,7 @@ Let `R` be a commutative ring. Jacobson rings are defined using the first of the
   over a Jacobson ring are Jacobson.
 
 ## Tags
+
 Jacobson, Jacobson Ring
 -/
 
@@ -62,7 +66,7 @@ class IsJacobsonRing (R : Type*) [CommRing R] : Prop where
 
 theorem isJacobsonRing_iff {R} [CommRing R] :
     IsJacobsonRing R ↔ ∀ I : Ideal R, I.IsRadical → I.jacobson = I :=
-  ⟨fun h => h.1, fun h => ⟨h⟩⟩
+  ⟨fun h => h.out', fun h => ⟨h⟩⟩
 
 theorem IsJacobsonRing.out {R} [CommRing R] :
     IsJacobsonRing R → ∀ {I : Ideal R}, I.IsRadical → I.jacobson = I :=
@@ -120,8 +124,8 @@ instance (priority := 100) isJacobsonRing_quotient [IsJacobsonRing R] : IsJacobs
     rfl⟩
 
 theorem isJacobsonRing_iso (e : R ≃+* S) : IsJacobsonRing R ↔ IsJacobsonRing S where
-  mp _ := isJacobsonRing_of_surjective ⟨(e : R →+* S), e.surjective⟩
-  mpr _ := isJacobsonRing_of_surjective ⟨(e.symm : S →+* R), e.symm.surjective⟩
+  mp _ := isJacobsonRing_of_surjective ⟨e.toRingHom, e.surjective⟩
+  mpr _ := isJacobsonRing_of_surjective ⟨e.symm.toRingHom, e.symm.surjective⟩
 
 theorem isJacobsonRing_of_isIntegral [Algebra R S] [Algebra.IsIntegral R S] [IsJacobsonRing R] :
     IsJacobsonRing S := by
@@ -129,7 +133,6 @@ theorem isJacobsonRing_of_isIntegral [Algebra R S] [Algebra.IsIntegral R S] [IsJ
   intro P hP
   by_cases hP_top : comap (algebraMap R S) P = ⊤
   · simp [comap_eq_top_iff.1 hP_top]
-  have : Nontrivial (R ⧸ comap (algebraMap R S) P) := by rwa [Quotient.nontrivial_iff]
   rw [jacobson_eq_iff_jacobson_quotient_eq_bot]
   refine eq_bot_of_under_eq_bot (R := R ⧸ comap (algebraMap R S) P) ?_
   rw [eq_bot_iff, ← jacobson_eq_iff_jacobson_quotient_eq_bot.1
@@ -170,7 +173,7 @@ theorem IsLocalization.isMaximal_iff_isMaximal_disjoint [H : IsJacobsonRing R] (
       h.ne_top (Ideal.eq_top_of_isUnit_mem _ hy (map_units _ ⟨y, Submonoid.mem_powers _⟩))⟩
     have hJ : J.IsPrime := IsMaximal.isPrime h
     rw [isPrime_iff_isPrime_disjoint (Submonoid.powers y)] at hJ
-    have : y ∉ (J.under R).1 := Set.disjoint_left.1 hJ.right (Submonoid.mem_powers _)
+    have : y ∉ (J.under R).toAddSubmonoid := Set.disjoint_left.1 hJ.right (Submonoid.mem_powers _)
     rw [← H.out hJ.left.isRadical, jacobson, Submodule.mem_toAddSubmonoid, Ideal.mem_sInf] at this
     push Not at this
     rcases this with ⟨I, ⟨hJI, hIm⟩, hI'⟩
@@ -182,7 +185,7 @@ theorem IsLocalization.isMaximal_iff_isMaximal_disjoint [H : IsJacobsonRing R] (
         refine isPrime_of_isPrime_disjoint (powers y) _ I hIm.isPrime ?_
         rwa [disjoint_powers_iff_notMem_of_isPrime]
       have : J ≤ I.map (algebraMap R S) := map_under (Submonoid.powers y) S J ▸ map_mono hJI
-      exact absurd (h.1.2 _ (lt_of_le_of_ne this hJ)) hI_p.1
+      exact absurd (h.out.2 _ (lt_of_le_of_ne this hJ)) hI_p.ne_top'
   · simp only [Ideal.mem_comap, and_imp]
     exact (fun _ _ ↦ isMaximal_of_isMaximal_under (powers y) S J)
 
@@ -200,9 +203,10 @@ theorem IsLocalization.isMaximal_of_isMaximal_notMem
 correspond to maximal ideals in the original ring `R` that don't contain `y` -/
 def IsLocalization.orderIsoOfMaximal [IsJacobsonRing R] :
     { p : Ideal S // p.IsMaximal } ≃o { p : Ideal R // p.IsMaximal ∧ y ∉ p } where
-  toFun p := ⟨Ideal.comap (algebraMap R S) p.1, (isMaximal_iff_isMaximal_disjoint S y p.1).1 p.2⟩
-  invFun p := ⟨Ideal.map (algebraMap R S) p.1,
-    isMaximal_of_isMaximal_notMem y p.1 p.2.1 p.2.2⟩
+  toFun p := ⟨Ideal.comap (algebraMap R S) p.val,
+    (isMaximal_iff_isMaximal_disjoint S y p.val).1 p.property⟩
+  invFun p := ⟨Ideal.map (algebraMap R S) p.val,
+    isMaximal_of_isMaximal_notMem y p.val p.property.1 p.property.2⟩
   left_inv J := Subtype.ext (map_under (powers y) S J)
   right_inv := fun ⟨_, hIm, hI⟩ ↦ Subtype.ext <| under_map_of_isPrime_disjoint _ S hIm.isPrime
     ((disjoint_powers_iff_notMem_of_isPrime y).2 hI)
@@ -261,7 +265,7 @@ lemma mem_closure_X_union_C {R : Type*} [Ring R] (p : R[X]) :
     rw [pow_succ, ← mul_assoc]
     apply Subring.mul_mem _ hr
     apply Subring.subset_closure
-    apply Set.mem_insert
+    apply Set.mem_insert_self
 
 variable {R S : Type*} [CommRing R] [CommRing S] [IsDomain S]
 variable {Rₘ Sₘ : Type*} [CommRing Rₘ] [CommRing Sₘ]
@@ -346,9 +350,6 @@ theorem Ring.jacobson_eq_bot_of_integral_localization
       hJ.2 ▸ this J hJ.1.2⟩
   intro I hI
   -- Remainder of the proof is pulling and pushing ideals around the square and the quotient square
-  have : (I.comap (algebraMap S Sₘ)).IsPrime := comap_isPrime _ I
-  have : (I.comap φ').IsPrime := comap_isPrime φ' I
-  have : (⊥ : Ideal (S ⧸ I.comap (algebraMap S Sₘ))).IsPrime := isPrime_bot
   have hcomm : φ'.comp (algebraMap R Rₘ) = (algebraMap S Sₘ).comp φ := IsLocalization.map_comp _
   let f := quotientMap (I.comap (algebraMap S Sₘ)) φ le_rfl
   let g := quotientMap I (algebraMap S Sₘ) le_rfl
@@ -388,7 +389,6 @@ private theorem isJacobsonRing_polynomial_of_domain (R : Type*) [CommRing R] [Is
         (by simpa only [Ideal.jacobson_bot] using hR.out isRadical_bot))
   · rw [jacobson_eq_iff_jacobson_quotient_eq_bot]
     let P' := P.comap (C : R →+* R[X])
-    have : P'.IsPrime := comap_isPrime C P
     have hR' : IsJacobsonRing (R ⧸ P') := by infer_instance
     obtain ⟨p, pP, p0⟩ := exists_ne_zero_mem_of_ne_bot Pb hP
     let x := (Polynomial.map (Ideal.Quotient.mk P') p).leadingCoeff
@@ -449,7 +449,7 @@ theorem isMaximal_comap_C_of_isMaximal [IsJacobsonRing R] [Nontrivial R]
     (hP' : ∀ x : R, C x ∈ P → x = 0) :
     IsMaximal (comap (C : R →+* R[X]) P : Ideal R) := by
   let P' := comap (C : R →+* R[X]) P
-  have hP'_prime : P'.IsPrime := comap_isPrime C P
+  have hP'_prime : P'.IsPrime := comap_isPrime P C
   obtain ⟨⟨m, hmem_P⟩, hm⟩ :=
     Submodule.nonzero_mem_of_bot_lt (bot_lt_of_maximal P (Polynomial.not_isField R))
   have hm' : m ≠ 0 := by
@@ -499,7 +499,7 @@ private theorem quotient_mk_comp_C_isIntegral_of_jacobson' [Nontrivial R] (hR : 
   let a : R ⧸ P' := (pX.map (Ideal.Quotient.mk P')).leadingCoeff
   let M : Submonoid (R ⧸ P') := Submonoid.powers a
   let φ : R ⧸ P' →+* R[X] ⧸ P := quotientMap P C le_rfl
-  have hP'_prime : P'.IsPrime := comap_isPrime C P
+  have hP'_prime : P'.IsPrime := comap_isPrime P C
   have hM : (0 : R ⧸ P') ∉ M := fun ⟨n, hn⟩ =>
     hp0 <| leadingCoeff_eq_zero.mp (eq_zero_of_pow_eq_zero hn)
   let M' : Submonoid (R[X] ⧸ P) := M.map φ
@@ -532,7 +532,6 @@ variable [IsJacobsonRing R]
 theorem quotient_mk_comp_C_isIntegral_of_isJacobsonRing :
     ((Ideal.Quotient.mk P).comp C : R →+* R[X] ⧸ P).IsIntegral := by
   let P' : Ideal R := P.comap C
-  have : P'.IsPrime := comap_isPrime C P
   let f : R[X] →+* Polynomial (R ⧸ P') := Polynomial.mapRingHom (Ideal.Quotient.mk P')
   have hf : Function.Surjective ↑f := map_surjective (Ideal.Quotient.mk P') Quotient.mk_surjective
   have hPJ : P = (P.map f).comap f := by
@@ -610,7 +609,7 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
     (v : S[X] ≃ₐ[R] T) (P : Ideal T) (hP : P.IsMaximal) :
     RingHom.IsIntegral (algebraMap R (T ⧸ P)) := by
   let Q := P.comap v.toAlgHom.toRingHom
-  have hw : Ideal.map v Q = P := map_comap_of_surjective v v.surjective P
+  have hw : Ideal.map v Q = P := map_comap_of_surjective v.toRingHom v.surjective P
   have hQ : IsMaximal Q := comap_isMaximal_of_surjective _ v.surjective
   let w : (S[X] ⧸ Q) ≃ₐ[R] (T ⧸ P) := Ideal.quotientEquivAlg Q P v hw.symm
   let Q' := Q.comap (Polynomial.C)
@@ -618,15 +617,13 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
   have h_eq : algebraMap R (T ⧸ P) =
     w.toRingEquiv.toRingHom.comp (w'.toRingHom.comp (algebraMap R (S ⧸ Q'))) := by
     ext r
-    simp only [AlgHom.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, AlgHom.comp_algebraMap_of_tower, coe_comp, coe_coe,
-      AlgEquiv.coe_toRingEquiv, Function.comp_apply, AlgEquiv.commutes]
+    simp
   rw [h_eq]
   apply RingHom.IsIntegral.trans
   · apply RingHom.IsIntegral.trans
     · apply IH
       apply Polynomial.isMaximal_comap_C_of_isJacobsonRing
-    · suffices w'.toRingHom = Ideal.quotientMap Q (Polynomial.C) le_rfl by
+    · suffices w' = Ideal.quotientMap Q (Polynomial.C) le_rfl by
         rw [this]
         rw [isIntegral_quotientMap_iff _]
         apply Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing
@@ -674,7 +671,7 @@ theorem comp_C_integral_of_surjective_of_isJacobsonRing {R : Type*} [CommRing R]
   rw [RingHom.comp_assoc] at this
   convert this
   refine RingHom.ext fun x => ?_
-  exact ((renameEquiv R e).commutes' x).symm
+  exact ((renameEquiv R e).commutes x).symm
 
 end MvPolynomial
 
@@ -687,7 +684,7 @@ lemma RingHom.FiniteType.isJacobsonRing {A B : Type*} [CommRing A] [CommRing B]
     {f : A →+* B} [IsJacobsonRing A] (H : f.FiniteType) : IsJacobsonRing B :=
   @isJacobsonRing_of_finiteType A B _ _ f.toAlgebra _ H
 
-@[stacks 0CY7 "See also https://en.wikipedia.org/wiki/Zariski%27s_lemma."]
+@[stacks 0CY7 "See also {url}`https://en.wikipedia.org/wiki/Zariski%27s_lemma`."]
 lemma finite_of_finite_type_of_isJacobsonRing (R S : Type*) [CommRing R] [Field S]
     [Algebra R S] [IsJacobsonRing R] [Algebra.FiniteType R S] :
     Module.Finite R S := by
@@ -731,4 +728,4 @@ nonrec theorem RingHom.finite_of_algHom_finiteType_of_isJacobsonRing
     (f : K →+* L) (g : L →+* A) (hfg : (g.comp f).FiniteType) :
     f.Finite := by
   algebraize [f, (g.comp f)]
-  exact finite_of_algHom_finiteType_of_isJacobsonRing ⟨g, fun _ ↦ rfl⟩
+  exact finite_of_algHom_finiteType_of_isJacobsonRing { toRingHom := g, commutes' _ := rfl }

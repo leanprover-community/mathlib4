@@ -129,7 +129,7 @@ theorem comap_eval_le_generateFrom_squareCylinders_singleton
       convert! ht
       simp only [cast_heq]
     · simp only [hji, not_false_iff, dite_eq_right, MeasurableSet.univ]
-  · #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  · #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was: `grind` -/
@@ -181,7 +181,7 @@ theorem cylinder_eq_empty_iff [h_nonempty : Nonempty (∀ i, α i)] (s : Finset 
     cylinder s S = ∅ ↔ S = ∅ := by
   refine ⟨fun h ↦ ?_, fun h ↦ by (rw [h]; exact cylinder_empty _)⟩
   by_contra hS
-  rw [← Ne, ← nonempty_iff_ne_empty] at hS
+  rw [← Ne, ne_empty_iff_nonempty] at hS
   let f := hS.some
   have hf : f ∈ S := hS.choose_spec
   classical
@@ -391,7 +391,7 @@ theorem measurableCylinders_nat {X : ℕ → Type*} [∀ n, MeasurableSpace (X n
     Finset.measurable_restrict₂ _ mS, ?_⟩
   unfold cylinder
   rw [← preimage_comp, Finset.restrict₂_comp_restrict]
-  exact mem_singleton _
+  exact mem_singleton_self _
 
 end cylinders
 
@@ -467,7 +467,7 @@ lemma measurable_update_cylinderEvents_left {a : ι} [DecidableEq ι] {x : X a} 
 
 lemma measurable_restrict_cylinderEvents (Δ : Set ι) :
     Measurable[cylinderEvents (X := X) Δ] (domRestrict Δ) := by
-  rw [@measurable_pi_iff]; exact fun i ↦ measurable_cylinderEvent_apply i.2
+  rw [@measurable_pi_iff]; exact fun i ↦ measurable_cylinderEvent_apply i.property
 
 end cylinderEvents
 
@@ -489,7 +489,7 @@ lemma MeasurableSet.eq_preimage_restrict_countable
   simp only [hf, mem_iUnion, mem_preimage, preimage_iUnion, mem_image]
   refine ⟨fun ⟨i, hi⟩ ↦ ⟨i, x, hi, rfl⟩, fun ⟨n, x', hn, hx⟩ ↦ ⟨n, ?_⟩⟩
   have (x : Π i, α i) : (I n).domRestrict x =
-      (fun (x : Π (i : ⋃ k, I k), α i) (i : I n) ↦ x ⟨i.1, subset_iUnion I n i.2⟩)
+      (fun (x : Π (i : ⋃ k, I k), α i) (i : I n) ↦ x ⟨i.val, subset_iUnion I n i.property⟩)
       ((⋃ k, I k).domRestrict x) := rfl
   rwa [this, ← hx, ← this]
 

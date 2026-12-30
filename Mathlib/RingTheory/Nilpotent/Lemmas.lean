@@ -25,9 +25,9 @@ open Function Module Set
 
 variable {R S : Type*} {x y : R}
 
-theorem RingHom.ker_isRadical_iff_reduced_of_surjective {S F} [CommSemiring R] [Semiring S]
-    [FunLike F R S] [RingHomClass F R S] {f : F} (hf : Function.Surjective f) :
-    (RingHom.ker f).IsRadical ↔ IsReduced S := by
+theorem RingHom.ker_isRadical_iff_reduced_of_surjective {S} [CommSemiring R] [Semiring S]
+    {f : R →+* S} (hf : Function.Surjective f) :
+    f.ker.IsRadical ↔ IsReduced S := by
   simp_rw [isReduced_iff, hf.forall, IsNilpotent, ← map_pow, ← RingHom.mem_ker]
   rfl
 
@@ -66,7 +66,7 @@ theorem nilradical_eq_zero (R : Type*) [CommSemiring R] [IsReduced R] : nilradic
   Ideal.ext fun _ => isNilpotent_iff_eq_zero
 
 theorem nilradical_eq_bot_iff : nilradical R = ⊥ ↔ IsReduced R := by
-  simp_rw [eq_bot_iff, IsConcreteLE.le_iff, Submodule.mem_bot, mem_nilradical, isReduced_iff]
+  simp_rw [eq_bot_iff, le_iff_mem_imp_mem, Submodule.mem_bot, mem_nilradical, isReduced_iff]
 
 open UniqueFactorizationMonoid in
 lemma Ideal.radical_span_singleton_eq_span_radical [UniqueFactorizationMonoid R]
@@ -112,12 +112,17 @@ lemma isNilpotent_toMatrix_iff (b : Basis ι R M) (f : M →ₗ[R] M) :
 end LinearMap
 
 @[simp]
-lemma Matrix.isNilpotent_toLin'_iff {ι : Type*} [DecidableEq ι] [Fintype ι] [CommSemiring R]
+lemma Matrix.isNilpotent_mulVecLin_iff {ι : Type*} [DecidableEq ι] [Fintype ι] [CommSemiring R]
     (A : Matrix ι ι R) :
-    IsNilpotent A.toLin' ↔ IsNilpotent A := by
-  have : A.toLin'.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A := LinearMap.toMatrix'_toLin' A
+    IsNilpotent A.mulVecLin ↔ IsNilpotent A := by
+  have : A.mulVecLin.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A := A.toMatrix'_mulVecLin
   conv_rhs => rw [← this]
   rw [LinearMap.isNilpotent_toMatrix_iff]
+
+@[deprecated Matrix.isNilpotent_mulVecLin_iff +typeChanged (since := "2026-11-25")]
+lemma Matrix.isNilpotent_toLin'_iff {ι : Type*} [DecidableEq ι] [Fintype ι] [CommSemiring R]
+    (A : Matrix ι ι R) : IsNilpotent A.toLin' ↔ IsNilpotent A :=
+  A.isNilpotent_mulVecLin_iff
 
 namespace Module.End
 
@@ -125,7 +130,6 @@ section
 
 variable {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
     {hp : MapsTo f p p} {hq : MapsTo f q q} (h : p ≤ q) (hf : IsNilpotent (f.restrict hq)) :
     IsNilpotent (f.restrict hp) := by
@@ -138,7 +142,6 @@ lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
   ext
   congrm $(hn).val
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent.restrict
     {f : M →ₗ[R] M} {p : Submodule R M} (hf : MapsTo f p p) (hnil : IsNilpotent f) :
     IsNilpotent (f.restrict hf) := by

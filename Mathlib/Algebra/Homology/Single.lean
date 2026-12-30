@@ -51,7 +51,7 @@ noncomputable def single (j : ι) : V ⥤ HomologicalComplex V c where
     · #adaptation_note /-- nightly-2024-03-07
       previously was `rw [ite_eq_right h]; simp`, but that fails with "motive not type correct"
       This is because dsimp does not simplify numerals;
-      this note should be removable once https://github.com/leanprover/lean4/pull/8433 lands. -/
+      this note should be removable once {url}`https://github.com/leanprover/lean4/pull/8433` lands. -/
       convert! (id_zero (C := V)).symm
       all_goals simp [ite_eq_right h]
   map_comp f g := by
@@ -150,7 +150,7 @@ noncomputable def mkHomToSingle {K : HomologicalComplex V c} {j : ι} {A : V} (�
     rw [comp_zero]
     split_ifs with hk
     · subst hk
-      simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp, reassoc_of% hφ i hik, zero_comp]
+      simp [reassoc_of% hφ i hik]
     · apply (isZero_single_obj_X c j A k hk).eq_of_tgt
 
 @[simp]
@@ -174,7 +174,7 @@ noncomputable def mkHomFromSingle {K : HomologicalComplex V c} {j : ι} {A : V} 
     rw [zero_comp]
     split_ifs with hi
     · subst hi
-      simp only [XIsoOfEq_rfl, Iso.refl_inv, comp_id, assoc, hφ k hik, comp_zero]
+      simp [hφ k hik]
     · apply (isZero_single_obj_X c j A i hi).eq_of_src
 
 @[simp]
@@ -219,9 +219,9 @@ are the same as morphisms `f : C.X 0 ⟶ X` such that `C.d 1 0 ≫ f = 0`.
 noncomputable def toSingle₀Equiv (C : ChainComplex V ℕ) (X : V) :
     (C ⟶ (single₀ V).obj X) ≃ { f : C.X 0 ⟶ X // C.d 1 0 ≫ f = 0 } where
   toFun φ := ⟨φ.f 0, by rw [← φ.comm 1 0, HomologicalComplex.single_obj_d, comp_zero]⟩
-  invFun f := HomologicalComplex.mkHomToSingle f.1 (fun i hi => by
+  invFun f := HomologicalComplex.mkHomToSingle f.val (fun i hi => by
     obtain rfl : i = 1 := by simpa using hi.symm
-    exact f.2)
+    exact f.property)
   left_inv φ := by cat_disch
   right_inv f := by simp
 
@@ -284,9 +284,9 @@ are the same as morphisms `f : X ⟶ C.X 0` such that `f ≫ C.d 0 1 = 0`. -/
 noncomputable def fromSingle₀Equiv (C : CochainComplex V ℕ) (X : V) :
     ((single₀ V).obj X ⟶ C) ≃ { f : X ⟶ C.X 0 // f ≫ C.d 0 1 = 0 } where
   toFun φ := ⟨φ.f 0, by rw [φ.comm 0 1, HomologicalComplex.single_obj_d, zero_comp]⟩
-  invFun f := HomologicalComplex.mkHomFromSingle f.1 (fun i hi => by
+  invFun f := HomologicalComplex.mkHomFromSingle f.val (fun i hi => by
     obtain rfl : i = 1 := by simpa using hi.symm
-    exact f.2)
+    exact f.property)
   left_inv φ := by cat_disch
   right_inv := by cat_disch
 

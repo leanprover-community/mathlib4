@@ -8,9 +8,9 @@ module
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Multiset.Sort
-public import Mathlib.Order.RelIso.Set
 
 import Mathlib.Data.List.Pairwise
+import Mathlib.Order.RelIso.Set
 
 /-!
 # Construct a sorted list from a finset.
@@ -24,8 +24,7 @@ open Multiset Nat
 
 variable {α β : Type*}
 
-/-! ### sort -/
-
+/-! ## sort -/
 
 section sort
 
@@ -33,7 +32,7 @@ section sort
   (Uses merge sort algorithm.) -/
 def sort (s : Finset α) (r : α → α → Prop := by exact fun a b => a ≤ b)
     [DecidableRel r] [IsTrans α r] [Std.Antisymm r] [Std.Total r] : List α :=
-  Multiset.sort s.1 r
+  Multiset.sort s.val r
 
 section
 
@@ -50,12 +49,12 @@ theorem pairwise_sort : List.Pairwise r (sort s r) :=
   Multiset.pairwise_sort _ _
 
 @[simp]
-theorem sort_eq : ↑(sort s r) = s.1 :=
+theorem sort_eq : ↑(sort s r) = s.val :=
   Multiset.sort_eq _ _
 
 @[simp]
 theorem sort_nodup : (sort s r).Nodup :=
-  (by rw [sort_eq]; exact s.2 : @Multiset.Nodup α (sort s r))
+  (by rw [sort_eq]; exact s.nodup : @Multiset.Nodup α (sort s r))
 
 @[simp]
 theorem sort_toFinset [DecidableEq α] : (sort s r).toFinset = s :=
@@ -174,7 +173,7 @@ theorem sorted_last_eq_max'_aux (s : Finset α)
   · have : s.max' H ∈ l := (s.mem_sort (· ≤ ·)).mpr (s.max'_mem H)
     obtain ⟨i, hi⟩ : ∃ i, l.get i = s.max' H := List.mem_iff_get.1 this
     rw [← hi]
-    exact (s.pairwise_sort (· ≤ ·)).rel_get_of_le (Nat.le_sub_one_of_lt i.prop)
+    exact (s.pairwise_sort (· ≤ ·)).rel_get_of_le (Nat.le_sub_one_of_lt i.isLt)
 
 theorem sorted_last_eq_max' {s : Finset α}
     {h : s.sort.length - 1 < s.sort.length} :
@@ -213,13 +212,13 @@ theorem orderIsoOfFin_symm_apply (s : Finset α) {k : ℕ} (h : s.card = k) (x :
   rfl
 
 theorem orderEmbOfFin_apply (s : Finset α) {k : ℕ} (h : s.card = k) (i : Fin k) :
-    s.orderEmbOfFin h i = s.sort[i]'(by rw [length_sort, h]; exact i.2) :=
+    s.orderEmbOfFin h i = s.sort[i]'(by rw [length_sort, h]; exact i.isLt) :=
   rfl
 
 @[simp]
 theorem orderEmbOfFin_mem (s : Finset α) {k : ℕ} (h : s.card = k) (i : Fin k) :
     s.orderEmbOfFin h i ∈ s :=
-  (s.orderIsoOfFin h i).2
+  (s.orderIsoOfFin h i).property
 
 @[simp]
 theorem range_orderEmbOfFin (s : Finset α) {k : ℕ} (h : s.card = k) :
@@ -271,7 +270,7 @@ theorem orderEmbOfFin_unique {s : Finset α} {k : ℕ} (h : s.card = k) {f : Fin
   rw [← hmono.range_inj_of_wellFoundedLT (s.orderEmbOfFin h).strictMono, range_orderEmbOfFin,
     ← Set.image_univ, ← coe_univ, ← coe_image, coe_inj]
   refine eq_of_subset_of_card_le (fun x hx => ?_) ?_
-  · rcases mem_image.1 hx with ⟨x, _, rfl⟩
+  · rcases mem_image.1 hx with ⟨x, -, rfl⟩
     exact hfs x
   · rw [h, card_image_of_injective _ hmono.injective, card_univ, Fintype.card_fin]
 
@@ -330,7 +329,7 @@ end SortLinearOrder
 unsafe instance [Repr α] : Repr (Finset α) where
   reprPrec s _ :=
     -- multiset uses `0` not `∅` for empty sets
-    if s.card = 0 then "∅" else repr s.1
+    if s.card = 0 then "∅" else repr s.val
 
 end Finset
 

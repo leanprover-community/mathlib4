@@ -207,7 +207,7 @@ protected def norm [ℋ.HasDetPlusMinusOne] : SlashInvariantForm ℋ (k * Nat.ca
   toFun := let := Fintype.ofFinite 𝒬; ∏ q : 𝒬, quotientFunc f q
   slash_action_eq' h hh := by
     let := Fintype.ofFinite 𝒬
-    simpa [← Finset.card_univ, ModularForm.prod_slash,
+    simpa [← Finset.card_univ, ModularForm.prod_slash, Nat.card_eq_fintype_card,
       quotientFunc_smul f hh, Subgroup.HasDetPlusMinusOne.abs_det hh,
       -Matrix.GeneralLinearGroup.val_det_apply] using Equiv.prod_comp (MulAction.toPerm (_ : ℋ)) _
 
@@ -285,7 +285,7 @@ omit [Subgroup.IsFiniteRelIndex 𝒢 ℋ] in
 lemma quotientFunc_restrict (hGH : 𝒢 ≤ ℋ) (q : ℋ ⧸ 𝒢.subgroupOf ℋ) :
     quotientFunc (f.restrict hGH) q = f := by
   induction q using QuotientGroup.induction_on' with
-  | H g => simp [slash_action_eqn _ _ (inv_mem g.2)]
+  | H g => simp [slash_action_eqn _ _ (inv_mem g.property)]
 
 /-- Composite of trace and restriction maps. -/
 lemma trace_restrict (hGH : 𝒢 ≤ ℋ) :
@@ -293,7 +293,7 @@ lemma trace_restrict (hGH : 𝒢 ≤ ℋ) :
   let : Fintype 𝒬 := Fintype.ofFinite _
   ext
   rw [ModularForm.coe_trace, Finset.sum_apply]
-  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex]
+  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex, Nat.card_eq_fintype_card]
 
 /-- Composite of norm and restriction maps. Formulated as an equality after coercing to functions,
 to avoid issues with type equality. -/
@@ -302,7 +302,7 @@ lemma norm_restrict (hGH : 𝒢 ≤ ℋ) [ℋ.HasDetPlusMinusOne] :
   let : Fintype 𝒬 := Fintype.ofFinite _
   ext
   rw [ModularForm.coe_norm, Finset.prod_apply]
-  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex]
+  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex, Nat.card_eq_fintype_card]
 
 end norm_trace_restrict
 
@@ -322,14 +322,14 @@ private lemma ModularForm.eq_const_of_weight_zero₀ [𝒢.IsArithmetic] [𝒢.H
   let : ModularFormClass (ModularForm 𝒮ℒ (0 * Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ))) 𝒮ℒ 0 := by
     rw [zero_mul]; infer_instance
   obtain ⟨c, hc⟩ := ModularFormClass.levelOne_weight_zero_const
-    (ModularForm.norm 𝒮ℒ (f - .const (f I)))
+    (ModularForm.norm 𝒮ℒ (f - .const (f .I)))
   -- But the constant must be 0, since `f - f I` vanishes at `I`.
-  have : ModularForm.norm 𝒮ℒ (f - .const (f I)) I = 0 := by
+  have : ModularForm.norm 𝒮ℒ (f - .const (f .I)) .I = 0 := by
     simpa [Finset.prod_eq_zero_iff, QuotientGroup.exists_mk] using ⟨1, by simp⟩
   obtain rfl : c = 0 := by simpa [hc]
   -- So `f - f I` has zero norm, hence it's the zero form.
   simp only [Function.const_zero, FunLike.coe_zero_iff, norm_eq_zero_iff, sub_eq_zero] at hc
-  exact ⟨f I, by rw [hc, ModularForm.coe_const, Function.const_apply]⟩
+  exact ⟨f .I, by rw [hc, ModularForm.coe_const, Function.const_apply]⟩
 
 lemma ModularForm.eq_const_of_weight_zero [𝒢.IsArithmetic] (f : ModularForm 𝒢 0) :
     ∃ c, (f : ℍ → ℂ) = Function.const ℍ c :=

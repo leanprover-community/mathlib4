@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2022 Jakob von Raumer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Jakob von Raumer
+Authors: Julia Himmel, Jakob von Raumer
 -/
 module
 
@@ -25,7 +25,6 @@ preserves kernels. The dual result holds for right exact functors and cokernels.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 

@@ -69,8 +69,8 @@ lemma arrowMk_iterationFunctor_map (i₁ i₂ : J) (h₁₂ : i₁ ≤ i₂)
       Arrow.mk (iter.F.map (homOfLE h₁₂ : ⟨i₁, h₁₂.trans hj⟩ ⟶ ⟨i₂, hj⟩)) := by
   dsimp [iterationFunctor]
   rw [Iteration.arrow_mk_mapObj]
-  exact Arrow.ext (Iteration.congr_obj _ _ _ _ _)
-    (Iteration.congr_obj _ _ _ _ _) (Iteration.congr_map _ _ _ _ _)
+  exact Arrow.ext (Iteration.congr_obj ..)
+    (Iteration.congr_obj ..) (Iteration.congr_map ..)
 
 variable (J)
 
@@ -83,7 +83,7 @@ instance : (Φ.iterationFunctor J).IsWellOrderContinuous where
         rintro ⟨k₁, h₁⟩ ⟨k₂, h₂⟩ f
         apply Arrow.mk_injective
         simpa using! Φ.arrowMk_iterationFunctor_map k₁ k₂ (leOfHom f) (Φ.iter i) h₂.le)
-    refine (IsColimit.precomposeInvEquiv e _).1 ?_
+    refine (IsColimit.precomposeInvEquiv e _).toFun ?_
     refine IsColimit.ofIsoColimit ((Φ.iter i).isColimit i hi (by simp)) ?_
     refine Cocone.ext (eqToIso (Φ.iterationFunctor_obj i (Φ.iter i) (by simp)).symm) ?_
     rintro ⟨k, hk⟩
