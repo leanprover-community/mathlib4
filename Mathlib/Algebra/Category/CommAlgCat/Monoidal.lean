@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The co-Cartesian monoidal category structure on commutative `R`-algebras
 
@@ -20,7 +17,8 @@ explicitly using the tensor product.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory Limits TensorProduct Opposite
+open CategoryTheory CartesianMonoidalCategory Limits
+open scoped MonoidalCategory TensorProduct
 open Algebra.TensorProduct
 open Algebra.TensorProduct (lid rid assoc comm)
 

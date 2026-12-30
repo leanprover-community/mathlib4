@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.CommBialgCat
 public import Mathlib.CategoryTheory.Monoidal.Grp
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of commutative Hopf algebras over a commutative ring
 
@@ -21,7 +18,7 @@ commutative ring `R` along with the forgetful functor to `CommBialgCat`.
 
 public noncomputable section
 
-open CategoryTheory Coalgebra HopfAlgebra Limits
+open CategoryTheory Coalgebra HopfAlgebra
 
 universe v u
 variable {R : Type u} [CommRing R]
@@ -192,7 +189,8 @@ instance CommAlgCat.grpObjOpOf {A : Type u} [CommRing A] [HopfAlgebra R A] :
       Bialgebra.counitAlgHom_apply, Algebra.ofId_apply]
     exact mul_antipode_lTensor_comul_apply (R := R) x
 
-open Opposite MonObj
+open Opposite
+open scoped MonObj
 
 @[simp]
 lemma CommAlgCat.inv_op_of_unop_hom {A : Type u} [CommRing A] [HopfAlgebra R A] :

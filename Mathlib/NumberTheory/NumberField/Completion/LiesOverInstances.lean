@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `LiesOver` instances for completions of number fields
 
@@ -25,8 +22,6 @@ deprecated_module
 public section
 
 namespace NumberField.LiesOver
-
-open InfinitePlace
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (v : InfinitePlace K) (w : InfinitePlace L)
 variable [w.LiesOver v]

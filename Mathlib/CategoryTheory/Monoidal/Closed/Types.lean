@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cartesian closure of Type
 
@@ -26,7 +23,7 @@ namespace CategoryTheory
 
 noncomputable section
 
-open Category Limits MonoidalCategory
+open Limits MonoidalCategory
 
 universe v₁ v₂ u₁ u₂
 

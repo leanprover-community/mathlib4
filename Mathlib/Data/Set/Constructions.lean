@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Set.Lattice.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructions involving sets of sets.
 
@@ -117,7 +114,7 @@ open Set
 
 theorem mk₂ (h : ∀ ⦃s⦄, s ∈ S → ∀ ⦃t⦄, t ∈ S → s ∩ t ∈ S) :
     FiniteInter (insert (univ : Set α) S) where
-  univ_mem := Set.mem_insert Set.univ S
+  univ_mem := mem_insert_self Set.univ S
   inter_mem s hs t ht := by aesop
 
 end FiniteInter

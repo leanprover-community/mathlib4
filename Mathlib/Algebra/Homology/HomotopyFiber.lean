@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import Mathlib.Algebra.Homology.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homotopy fiber of a morphism of homological complexes
 
@@ -22,7 +19,7 @@ in order to define the path object of a homological complex.
 
 @[expose] public section
 
-open CategoryTheory Category Limits Preadditive Opposite
+open CategoryTheory Limits Opposite
 
 variable {C : Type*} [Category* C] [Preadditive C]
 

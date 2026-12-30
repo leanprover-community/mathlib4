@@ -55,10 +55,12 @@ lemma ResidueField.exists_smul_eq_tmul_one
     ← IsLocalRing.ResidueField.algebraMap_eq, ← algebraMap.coe_smul,
     ← IsScalarTower.algebraMap_apply] using congr(t • $e)
 
-/-- The fiber of a prime `p` of `R` in an `R`-algebra `S`, defined to be `κ(p) ⊗ S`.
+/--
+The fiber of a prime `p` of `R` in an `R`-algebra `S`, defined to be `κ(p) ⊗ S`.
 
 See `PrimeSpectrum.preimageHomeomorphFiber` for the homeomorphism between the spectrum of it
-and the actual set-theoretic fiber of `PrimeSpectrum S → PrimeSpectrum R` at `p`. -/
+and the actual set-theoretic fiber of `PrimeSpectrum S → PrimeSpectrum R` at `p`.
+-/
 abbrev Fiber (p : Ideal R) [p.IsPrime] (S : Type*) [AddCommGroup S] [Module R S] : Type _ :=
   p.ResidueField ⊗[R] S
 
@@ -68,7 +70,7 @@ instance (q : Ideal (p.Fiber S)) [q.IsPrime] : q.LiesOver p :=
 lemma Fiber.exists_smul_eq_one_tmul (x : p.Fiber S) : ∃ r ∉ p, ∃ s, r • x = 1 ⊗ₜ[R] s := by
   obtain ⟨r, hr, s, e⟩ := Ideal.ResidueField.exists_smul_eq_tmul_one _
     (Algebra.TensorProduct.comm _ _ _ x)
-  refine ⟨r, hr, s, by simpa using congr((Algebra.TensorProduct.comm _ _ _).symm $e)⟩
+  exact ⟨r, hr, s, by simpa using congr((Algebra.TensorProduct.comm _ _ _).symm $e)⟩
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- `p.Fiber S` is isomorphic to the quotient `Sₚ ⧸ pSₚ`. -/
@@ -80,7 +82,7 @@ noncomputable def Fiber.algEquivQuotient :
     p.Fiber S ≃ₐ[S] Sp ⧸ pSp :=
   (commRight R S p.ResidueField).symm.trans <| (tensorQuotientEquiv S _ S _).trans
     (.ofCommutes (Ideal.quotientEquiv _ _ (Localization.tensorLeftAlgEquiv p.primeCompl S) (by
-        rw [← Ideal.map_coe includeRight, Ideal.map_map]
+        rw [Ideal.map_map]
         congr
         ext
         simp [Localization.tensorLeftAlgEquiv_apply_one_tmul p.primeCompl]))
@@ -99,7 +101,7 @@ noncomputable def Fiber.algEquivAux₁ :
 
 /-- The localization of the fiber `p.Fiber S` is isomorphic to a quotient of a localization. -/
 noncomputable def Fiber.algEquivAux₂ (q : Ideal (p.Fiber S)) [q.IsPrime] :
-    letI r := q.comap includeRight
+    letI r := q.comap includeRight.toRingHom
     letI Sr := Localization.AtPrime r
     letI pS := p.map (algebraMap R S)
     Localization.AtPrime q ≃ₐ[R] Sr ⧸ pS.map (algebraMap S Sr) :=
@@ -107,10 +109,10 @@ noncomputable def Fiber.algEquivAux₂ (q : Ideal (p.Fiber S)) [q.IsPrime] :
   letI Sp := Localization (algebraMapSubmonoid S p.primeCompl)
   letI pS := p.map (algebraMap R S)
   letI SpS := S ⧸ pS
-  letI r := q.comap includeRight
+  letI r := q.comap includeRight.toRingHom
   letI Sr := Localization.AtPrime r
   letI e₁ : p.Fiber S ≃ₐ[S] Sp ⧸ pS.map (algebraMap S Sp) := algEquivAux₁ p
-  letI q' : Ideal (Sp ⧸ pS.map (algebraMap S Sp)) := q.comap e₁.symm
+  letI q' : Ideal (Sp ⧸ pS.map (algebraMap S Sp)) := q.comap e₁.symm.toAlgHom.toRingHom
   haveI : (q'.under SpS).LiesOver r := under_liesOver_of_liesOver SpS q' (q.under S)
   haveI : algebraMapSubmonoid SpS r.primeCompl = (q'.under SpS).primeCompl :=
     algebraMapSubmonoid_primeCompl_of_liesOver_surjective (q'.under SpS) r Quotient.mk_surjective
@@ -125,17 +127,17 @@ noncomputable def Fiber.algEquivAux₂ (q : Ideal (p.Fiber S)) [q.IsPrime] :
 
 /-- The localization of the fiber `p.Fiber S` is isomorphic to a quotient of a localization. -/
 noncomputable def Fiber.localizationAlgEquivQuotient (q : Ideal (p.Fiber S)) [q.IsPrime]
-    [Algebra (Localization.AtPrime p) (Localization.AtPrime (q.comap includeRight))]
-    [IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime (q.comap includeRight))] :
-    letI r := q.comap includeRight
+    [Algebra (Localization.AtPrime p)
+      (Localization.AtPrime (q.comap includeRight.toRingHom))]
+    [IsScalarTower R (Localization.AtPrime p)
+      (Localization.AtPrime (q.comap includeRight.toRingHom))] :
+    letI r := q.comap includeRight.toRingHom
     letI Sr := Localization.AtPrime r
     Localization.AtPrime q ≃ₐ[Localization.AtPrime p] Sr ⧸ p.map (algebraMap R Sr) :=
   ((algEquivAux₂ p q).extendScalarsOfIsLocalization (Localization.AtPrime p) p.primeCompl).trans
     (quotientEquivAlgOfEq (Localization.AtPrime p) (map_map _ _))
 
 end Ideal
-
-@[deprecated (since := "2026-05-11")] alias Fiber.algEquivQuotient := Ideal.Fiber.algEquivQuotient
 
 set_option backward.isDefEq.respectTransparency false in
 variable (R S) in
@@ -149,8 +151,7 @@ noncomputable def PrimeSpectrum.preimageEquivFiber (p : PrimeSpectrum R) :
         congr($(q.property.symm).asIdeal))
       (IsScalarTower.toAlgHom _ _ _) fun _ _ ↦ .all _ _).toRingHom, RingHom.ker_isPrime _⟩
   invFun q := ⟨q.comap Algebra.TensorProduct.includeRight.toRingHom, by
-    simp only [AlgHom.toRingHom_eq_coe, Set.mem_preimage, ← comap_comp_apply,
-      AlgHom.comp_algebraMap_of_tower]
+    simp only [Set.mem_preimage, ← comap_comp_apply, AlgHom.comp_algebraMap_of_tower]
     exact (residueField_comap _).le ⟨q.comap (algebraMap _ _), rfl⟩⟩
   left_inv q := by ext x; simp
   right_inv q := by
@@ -226,5 +227,6 @@ noncomputable def PrimeSpectrum.preimageHomeomorphFiber (R S : Type*) [CommRing 
 
 @[simp]
 theorem PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply (q : PrimeSpectrum (p.Fiber S)) :
-    (primesOverOrderIsoFiber R S p).symm q = q.asIdeal.comap Algebra.TensorProduct.includeRight :=
+    (primesOverOrderIsoFiber R S p).symm q =
+    q.asIdeal.comap includeRight.toRingHom :=
   rfl

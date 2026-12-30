@@ -19,6 +19,7 @@ In order to accommodate `Set.image2`, the file includes results on union/interse
 ## Naming convention
 
 In lemma names,
+
 * `⋃ i, s i` is called `iUnion`
 * `⋂ i, s i` is called `iInter`
 * `⋃ i j, s i j` is called `iUnion₂`. This is an `iUnion` inside an `iUnion`.
@@ -38,7 +39,7 @@ In lemma names,
 
 public section
 
-open Function Set
+open Function
 
 universe u
 
@@ -179,8 +180,6 @@ theorem image2_sInter_left_subset (S : Set (Set α)) (t : Set β) (f : α → β
 /-! ### `restrictPreimage` -/
 
 section
-
-open Function
 
 variable {f : α → β} {U : ι → Set β} (hU : iUnion U = univ)
 include hU

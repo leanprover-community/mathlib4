@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.TangentCone.Basic
 
 import Mathlib.Topology.Algebra.Module.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Indexed product of sets with unique differentiability property
 
@@ -22,7 +19,7 @@ has the same property, see `UniqueDiffOn.pi` and  `UniqueDiffOn.univ_pi`.
 
 public section
 
-open Filter Set
+open Set
 open scoped Topology
 
 section Semiring

@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `C^n` bundled maps
 
@@ -47,8 +44,6 @@ scoped[Manifold] notation "C^" n "⟮" I ", " M "; " I' ", " M' "⟯" => ContMDi
 @[inherit_doc]
 scoped[Manifold]
   notation "C^" n "⟮" I ", " M "; " k "⟯" => ContMDiffMap I (modelWithCornersSelf k k) M k n
-
-open scoped Manifold ContDiff
 
 namespace ContMDiffMap
 

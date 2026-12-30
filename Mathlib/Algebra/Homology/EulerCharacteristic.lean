@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 import Mathlib.Algebra.GroupWithZero.Indicator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Euler characteristic of homological complexes
 
@@ -93,8 +90,6 @@ instance eulerCharSignsDownNat : (down ℕ).EulerCharSigns where
   χ_next := by rintro _ _ rfl; simp [pow_add]
 
 end ComplexShape
-
-open ComplexShape CategoryTheory
 
 variable {R : Type*} [Ring R] {ι : Type*}
 

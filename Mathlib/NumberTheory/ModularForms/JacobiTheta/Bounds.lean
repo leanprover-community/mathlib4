@@ -37,7 +37,7 @@ hence Dirichlet L-functions, etc).
 
 @[expose] public section
 
-open Set Filter Topology Asymptotics Real
+open Set Filter Asymptotics Real
 
 noncomputable section
 

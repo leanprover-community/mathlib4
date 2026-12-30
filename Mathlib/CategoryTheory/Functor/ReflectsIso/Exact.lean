@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exactness properties of functors which jointly reflect isomorphisms
 
@@ -32,7 +29,8 @@ public section
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] {I : Type*} {D : I → Type*} [∀ i, Category* (D i)]
   {F : ∀ i, C ⥤ D i}

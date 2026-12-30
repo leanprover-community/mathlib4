@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Basis.MulOpposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inner product space on `Hᵐᵒᵖ`
 
@@ -22,8 +19,6 @@ the inner product naturally. We also define `OrthonormalBasis.mulOpposite`.
 
 namespace MulOpposite
 variable {𝕜 H : Type*}
-
-open MulOpposite
 
 /-- The inner product of `Hᵐᵒᵖ` is given by `⟪x, y⟫ ↦ ⟪x.unop, y.unop⟫`. -/
 instance [Inner 𝕜 H] : Inner 𝕜 Hᵐᵒᵖ where inner x y := inner 𝕜 x.unop y.unop

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.HomologicalComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homological complexes supported in a single degree
 
@@ -25,7 +22,8 @@ an augmented exact complex of projectives.)
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Category Limits
+open scoped ZeroObject
 
 universe v u
 
@@ -54,7 +52,7 @@ noncomputable def single (j : ι) : V ⥤ HomologicalComplex V c where
     · #adaptation_note /-- nightly-2024-03-07
       previously was `rw [ite_eq_right h]; simp`, but that fails with "motive not type correct"
       This is because dsimp does not simplify numerals;
-      this note should be removable once https://github.com/leanprover/lean4/pull/8433 lands. -/
+      this note should be removable once {url}`https://github.com/leanprover/lean4/pull/8433` lands. -/
       convert! (id_zero (C := V)).symm
       all_goals simp [ite_eq_right h]
   map_comp f g := by
@@ -153,7 +151,7 @@ noncomputable def mkHomToSingle {K : HomologicalComplex V c} {j : ι} {A : V} (�
     rw [comp_zero]
     split_ifs with hk
     · subst hk
-      simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp, reassoc_of% hφ i hik, zero_comp]
+      simp [reassoc_of% hφ i hik]
     · apply (isZero_single_obj_X c j A k hk).eq_of_tgt
 
 @[simp]
@@ -177,7 +175,7 @@ noncomputable def mkHomFromSingle {K : HomologicalComplex V c} {j : ι} {A : V} 
     rw [zero_comp]
     split_ifs with hi
     · subst hi
-      simp only [XIsoOfEq_rfl, Iso.refl_inv, comp_id, assoc, hφ k hik, comp_zero]
+      simp [hφ k hik]
     · apply (isZero_single_obj_X c j A i hi).eq_of_src
 
 @[simp]

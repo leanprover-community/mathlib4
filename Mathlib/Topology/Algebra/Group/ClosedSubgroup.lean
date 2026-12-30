@@ -8,9 +8,6 @@ module
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Topology.Algebra.Group.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closed subgroups of a topological group
 
@@ -60,6 +57,11 @@ theorem toSubgroup_injective : Function.Injective
   ext
   rw [h]
 
+variable {G} in
+@[to_additive (attr := simp)]
+theorem toSubgroup_inj {H K : ClosedSubgroup G} : H.toSubgroup = K.toSubgroup ↔ H = K :=
+  toSubgroup_injective.eq_iff
+
 @[to_additive]
 instance : SetLike (ClosedSubgroup G) G where
   coe U := U.toSubgroup
@@ -90,8 +92,6 @@ instance [CompactSpace G] (H : ClosedSubgroup G) : CompactSpace H :=
   isCompact_iff_compactSpace.mp (IsClosed.isCompact H.isClosed')
 
 end ClosedSubgroup
-
-open scoped Pointwise
 
 namespace Subgroup
 

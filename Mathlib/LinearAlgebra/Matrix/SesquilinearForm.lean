@@ -35,7 +35,6 @@ Sesquilinear form, Sesquilinear map, matrix, basis
 @[expose] public section
 
 open Finset LinearMap Matrix Module
-open scoped RightActions
 
 variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' ι : Type*}
 
@@ -46,9 +45,11 @@ variable [Semiring R₁] [Semiring S₁] [Semiring R₂] [Semiring S₂] [AddCom
 variable [Fintype n] [Fintype m]
 variable (σ₁ : R₁ →+* S₁) (σ₂ : R₂ →+* S₂)
 
-/-- The map from `Matrix n n R` to bilinear maps on `n → R`.
+/--
+The map from `Matrix n n R` to bilinear maps on `n → R`.
 
-This is an auxiliary definition for the equivalence `Matrix.toLinearMap₂'`. -/
+This is an auxiliary definition for the equivalence `Matrix.toLinearMap₂'`.
+-/
 def Matrix.toLinearMap₂'Aux (f : Matrix n m N₂) : (n → R₁) →ₛₗ[σ₁] (m → R₂) →ₛₗ[σ₂] N₂ :=
   -- porting note: we don't seem to have `∑ i j` as valid notation yet
   mk₂'ₛₗ σ₁ σ₂ (fun (v : n → R₁) (w : m → R₂) => ∑ i, ∑ j, σ₂ (w j) • σ₁ (v i) • f i j)
@@ -84,10 +85,12 @@ variable [AddCommMonoid M₁] [Module R₁ M₁] [AddCommMonoid M₂] [Module R�
 variable {σ₁ : R₁ →+* S₁} {σ₂ : R₂ →+* S₂}
 variable (R)
 
-/-- The linear map from sesquilinear maps to `Matrix n m N₂` given an `n`-indexed basis for `M₁`
+/--
+The linear map from sesquilinear maps to `Matrix n m N₂` given an `n`-indexed basis for `M₁`
 and an `m`-indexed basis for `M₂`.
 
-This is an auxiliary definition for the equivalence `Matrix.toLinearMapₛₗ₂'`. -/
+This is an auxiliary definition for the equivalence `Matrix.toLinearMapₛₗ₂'`.
+-/
 def LinearMap.toMatrix₂Aux (b₁ : n → M₁) (b₂ : m → M₂) :
     (M₁ →ₛₗ[σ₁] M₂ →ₛₗ[σ₂] N₂) →ₗ[R] Matrix n m N₂ where
   toFun f := of fun i j => f (b₁ i) (b₂ j)
@@ -528,8 +531,6 @@ end ToMatrix
 
 section MatrixAdjoints
 
-open Matrix
-
 variable [CommRing R]
 variable [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
 variable [Fintype n] [Fintype n']
@@ -650,8 +651,6 @@ end MatrixAdjoints
 namespace LinearMap
 
 /-! ### Nondegenerate bilinear forms -/
-
-open Matrix
 
 variable [CommRing R] [DecidableEq m] [Fintype m] [DecidableEq n] [Fintype n]
   {M : Matrix m n R}
@@ -832,17 +831,29 @@ theorem separatingRight_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by
   simpa using separatingRight_iff_det_ne_zero
 
-theorem separatingLeft_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+theorem separatingLeft_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingLeft (S₁ := R) (S₂ := R) :=
   separatingLeft_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem separatingRight_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingLeft_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingLeft_toLinearMap₂'_of_det_ne_zero
+
+theorem separatingRight_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) :=
   separatingRight_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem nondegenerate_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingRight_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingRight_toLinearMap₂'_of_det_ne_zero
+
+theorem nondegenerate_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) :=
   nondegenerate_toLinearMap₂'_iff_det_ne_zero.mpr h
+
+@[deprecated (since := "2026-11-23")]
+alias nondegenerate_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.nondegenerate_toLinearMap₂'_of_det_ne_zero
 
 end DecidableEq
 

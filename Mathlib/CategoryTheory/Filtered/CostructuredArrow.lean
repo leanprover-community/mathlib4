@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Final
 
 import Mathlib.CategoryTheory.Filtered.OfColimitCommutesFiniteLimit
-import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 import Mathlib.CategoryTheory.Limits.Preserves.Grothendieck
@@ -18,7 +17,7 @@ import Mathlib.CategoryTheory.Limits.Preserves.Grothendieck
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.1.8
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Proposition 3.1.8
 -/
 
 public section

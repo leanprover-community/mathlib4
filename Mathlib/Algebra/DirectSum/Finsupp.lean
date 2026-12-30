@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on direct sums and finitely supported functions.
 
@@ -24,8 +21,6 @@ universe u v w
 noncomputable section
 
 open DirectSum
-
-open LinearMap
 
 variable {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
 

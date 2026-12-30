@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complex trigonometric functions
 
@@ -25,7 +22,7 @@ public section
 
 namespace Complex
 
-open Set Filter Finset
+open Finset
 
 open scoped Real
 
@@ -210,8 +207,6 @@ theorem tan_eq_one_sub_tan_half_sq_div_one_add_tan_half_sq (x : ℂ) :
     tan x = (2 * tan (x / 2)) / (1 - tan (x / 2) ^ 2) := by
   conv_lhs => rw [← mul_div_cancel₀ x two_ne_zero, tan_two_mul]
 
-open scoped Topology
-
 theorem continuousOn_tan : ContinuousOn tan {x | cos x ≠ 0} :=
   continuousOn_sin.div continuousOn_cos fun _x => id
 
@@ -291,11 +286,15 @@ theorem sum_cos (n : ℕ) {a : ℂ} (h : ∀ k : ℤ, a ≠ k * (2 * π)) (b : �
   rw [← sin_mul_sum_cos]
   grind [sin_ne_zero_iff]
 
+theorem norm_pi_div_two_sub_add_cos_le {x : ℂ} (hx : ‖π / 2 - x‖ ≤ 1) :
+    ‖π / 2 - (x + cos x)‖ ≤ ‖cos x‖ ^ 3 := by
+  simpa only [sin_pi_div_two_sub, norm_sub_rev (cos x), sub_sub] using
+    norm_sin_sub_le_norm_sin_pow_three hx
+
 end Complex
 
 namespace Real
 
-open scoped Real
 open Finset
 
 theorem cos_eq_zero_iff {θ : ℝ} : cos θ = 0 ↔ ∃ k : ℤ, θ = (2 * k + 1) * π / 2 :=
@@ -390,5 +389,9 @@ theorem sum_cos (n : ℕ) {a : ℝ} (h : ∀ k : ℤ, a ≠ k * (2 * π)) (b : �
     ∑ i ∈ range n, cos (a * i + b) = sin (n * a / 2) * cos ((n - 1) * a / 2 + b) / sin (a / 2) := by
   have h := Complex.sum_cos n (a := a) (mod_cast h) b
   exact_mod_cast congr($(h).re)
+
+theorem abs_pi_div_two_sub_add_cos_le {x : ℝ} (hx : |π / 2 - x| ≤ 1) :
+    |π / 2 - (x + cos x)| ≤ |cos x| ^ 3 :=
+  mod_cast Complex.norm_pi_div_two_sub_add_cos_le (x := x) (mod_cast hx)
 
 end Real

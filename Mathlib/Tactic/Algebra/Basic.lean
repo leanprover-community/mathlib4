@@ -24,9 +24,9 @@ except that the constants are expressions in the base ring that are kept in ring
 This tactic is implemented using the machinery of `Ring.Common`
 
 * Normalized expressions are stored as an `Common.ExSum`, with a custom type for
-representing coefficients in `R`.
+  representing coefficients in `R`.
 * While `ring` stores coefficients as rational numbers normalized by `norm_num`, `algebra` stores
-coefficients as expressions in the base ring `R`, normalized by `ring`.
+  coefficients as expressions in the base ring `R`, normalized by `ring`.
 * These coefficients are sums, not products. The normal form of `a • x + b • x` is `(a + b) • x`.
 
 This tactic is used internally to implement the `polynomial` tactic.
@@ -42,7 +42,7 @@ in the sense that either `R` is an `S`-algebra or `S` is an `R`-algebra.
 -/
 
 open Lean hiding Module
-open Meta Elab Qq Mathlib.Tactic Mathlib.Meta AtomM
+open Meta Qq Mathlib.Meta
 
 public meta section
 
@@ -290,7 +290,7 @@ def ringCompute (cR : Algebra.Cache sR) (cA : Algebra.Cache sA) :
 
 end BaseType
 
-open Lean Parser.Tactic Elab Command Elab.Tactic Meta Qq
+open Elab.Tactic
 
 theorem Nat.cast_eq_algebraMap (A : Type*) [CommSemiring A] (n : ℕ) :
     Nat.cast n = algebraMap ℕ A n := rfl
@@ -307,7 +307,8 @@ def preprocess (e : Expr) : MetaM Simp.Result := do
   let ctx ← Simp.mkContext { failIfUnchanged := false } (simpTheorems := #[thms])
   return (← Simp.main e ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
 
-/-- Collect all scalar rings from scalar multiplications using a state monad for performance.
+/--
+Collect all scalar rings from scalar multiplications using a state monad for performance.
 
 Note: The match in this definition should be kept up to date with the `Common.eval` function.
 -/
@@ -417,7 +418,8 @@ where
       have : $a =Q $b := ⟨⟩
       return q($pb ▸ $pa)
 
-/-- `algebra` solves equalities in the language of algebras: ring operations and scalar
+/--
+`algebra` solves equalities in the language of algebras: ring operations and scalar
 multiplications.
 
 Given a goal which is an equality in a commutative `R`-algebra `A`, `algebra` parses the LHS and
@@ -431,7 +433,7 @@ and `S` that appear are comparable, in the sense that either `R` is an `S`-algeb
 `R`-algebra.
 
 * `algebra with R` uses the term `R` as the scalar ring, instead of attempting to infer it
-automatically.
+  automatically.
 -/
 elab (name := algebra) "algebra":tactic =>
   withMainContext do

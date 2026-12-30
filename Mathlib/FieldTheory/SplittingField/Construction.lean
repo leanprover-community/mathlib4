@@ -51,7 +51,7 @@ theorem irreducible_factor (f : K[X]) : Irreducible (factor f) := by
   · exact (Classical.choose_spec H).1
   · exact irreducible_X
 
-/-- See note [fact non-instances]. -/
+/-- See {library_note}`fact non-instances`. -/
 theorem fact_irreducible_factor (f : K[X]) : Fact (Irreducible (factor f)) :=
   ⟨irreducible_factor f⟩
 
@@ -96,7 +96,8 @@ theorem natDegree_removeFactor (f : K[X]) : f.removeFactor.natDegree = f.natDegr
 theorem natDegree_removeFactor' {f : K[X]} {n : ℕ} (hfn : f.natDegree = n + 1) :
     f.removeFactor.natDegree = n := by rw [natDegree_removeFactor, hfn, n.add_sub_cancel]
 
-/-- Auxiliary construction to a splitting field of a polynomial, which removes
+/--
+Auxiliary construction to a splitting field of a polynomial, which removes
 `n` (arbitrarily-chosen) factors.
 
 It constructs the type, proves that is a field and algebra over the base field.
@@ -212,7 +213,7 @@ def SplittingField (f : K[X]) :=
   -- This definition is equivalent to just `SplittingFieldAux f.natDegree f`,
   -- but defining it like that would lead to `smul` instance diamonds.
   MvPolynomial (SplittingFieldAux f.natDegree f) K ⧸
-    RingHom.ker (MvPolynomial.aeval (R := K) id).toRingHom
+    (MvPolynomial.aeval (R := K) id).ker
 deriving Inhabited
 
 namespace SplittingField

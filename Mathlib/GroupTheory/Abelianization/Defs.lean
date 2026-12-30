@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.Commutator.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The abelianization of a group
 
@@ -50,8 +47,6 @@ assert_not_exists Cardinal Field
 
 -- Let G be a group.
 variable (G A : Type*) [Group G] [Group A]
-
-open Subgroup (centralizer)
 
 namespace Group
 

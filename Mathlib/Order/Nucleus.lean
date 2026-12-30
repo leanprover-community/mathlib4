@@ -19,8 +19,8 @@ A nucleus is an endomorphism of a frame which corresponds to a sublocale.
 
 ## References
 
-https://ncatlab.org/nlab/show/sublocale
-https://ncatlab.org/nlab/show/nucleus
+{url}`https://ncatlab.org/nlab/show/sublocale`
+{url}`https://ncatlab.org/nlab/show/nucleus`
 -/
 
 @[expose] public section
@@ -29,17 +29,23 @@ open Order InfHom Set
 
 variable {X : Type*}
 
-/-- A nucleus is an inflationary idempotent `inf`-preserving endomorphism of a semilattice.
+/--
+A nucleus is an inflationary idempotent `inf`-preserving endomorphism of a semilattice.
 
-In a frame, nuclei correspond to sublocales. See `nucleusIsoSublocale`. -/
+In a frame, nuclei correspond to sublocales. See `nucleusIsoSublocale`.
+-/
 structure Nucleus (X : Type*) [SemilatticeInf X] extends InfHom X X where
-  /-- A nucleus is idempotent.
+  /--
+  A nucleus is idempotent.
 
-  Do not use this directly. Instead use `NucleusClass.idempotent`. -/
+  Do not use this directly. Instead use `NucleusClass.idempotent`.
+  -/
   idempotent' (x : X) : toFun (toFun x) ≤ toFun x
-  /-- A nucleus is increasing.
+  /--
+  A nucleus is increasing.
 
-  Do not use this directly. Instead use `NucleusClass.le_apply`. -/
+  Do not use this directly. Instead use `NucleusClass.le_apply`.
+  -/
   le_apply' (x : X) : x ≤ toFun x
 
 /-- `NucleusClass F X` states that F is a type of nuclei. -/
@@ -59,7 +65,7 @@ instance : FunLike (Nucleus X) X X where
   coe x := x.toFun
   coe_injective f g h := by obtain ⟨⟨_, _⟩, _⟩ := f; congr!
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (n : Nucleus X) : X → X := n
 
 lemma toFun_eq_coe (n : Nucleus X) : n.toFun = n := rfl
@@ -240,17 +246,14 @@ lemma mem_range : x ∈ range n ↔ n x = x where
   mp := by rintro ⟨x, rfl⟩; exact idempotent _
   mpr h := ⟨x, h⟩
 
-set_option backward.privateInPublic true in
 /-- See `Nucleus.giRestrict` for the public-facing version. -/
-private def giAux (n : Nucleus X) : GaloisInsertion (rangeFactorization n) Subtype.val where
+@[no_expose] def giAux (n : Nucleus X) : GaloisInsertion (rangeFactorization n) Subtype.val where
   choice x hx := ⟨x, mem_range.2 <| hx.antisymm n.le_apply⟩
   gc x y := ClosureOperator.IsClosed.closure_le_iff (c := n.toClosureOperator) <|
     mem_range.1 y.property
   le_l_u x := le_apply
   choice_eq x hx := by ext; exact le_apply.antisymm hx
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : CompleteLattice (range n) := n.giAux.liftCompleteLattice
 
 instance : Frame (range n) := .ofMinimalAxioms {
@@ -268,8 +271,6 @@ instance : Frame (range n) := .ofMinimalAxioms {
   map_top' := by ext; exact map_top n
   map_sSup' s := by rw [n.giAux.gc.l_sSup, sSup_image]
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- The restriction of a nucleus to its range forms a Galois insertion with the forgetful map from
 the range to the original frame. -/
 def giRestrict (n : Nucleus X) : GaloisInsertion n.restrict Subtype.val := n.giAux

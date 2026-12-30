@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Final
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conditions for `parallelPair` to be initial
 
@@ -40,7 +37,7 @@ lemma parallelPair_initial_mk' {X Y : C} (f g : X ⟶ Y)
       ⟨mk (Y := zero) (h₁ Z).some⟩
     have : ∀ (x : CostructuredArrow (parallelPair f g) Z), Zigzag x
       (mk (Y := zero) (h₁ Z).some) := by
-        rintro ⟨(_ | _), ⟨⟩, φ⟩
+        rintro ⟨(- | -), ⟨⟩, φ⟩
         · apply h₂
         · refine Zigzag.trans ?_ (h₂ (f ≫ φ) _)
           exact Zigzag.of_inv (homMk left)

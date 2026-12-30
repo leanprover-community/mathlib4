@@ -33,10 +33,7 @@ public meta section
 
 namespace Mathlib.Tactic.Qify
 
-open Lean
-open Lean.Meta
 open Lean.Parser.Tactic
-open Lean.Elab.Tactic
 
 /--
 `qify` rewrites the main goal by shifting propositions from `ℕ` or `ℤ` to `ℚ`.
@@ -56,6 +53,7 @@ propositions concerning `q` will still be over `ℚ`. `qify` changes proposition
   type `· ≤ ·` or `· ∣ ·` will allow `push_cast` to do more work.
 
 Examples:
+
 ```
 example (a b c x y z : ℕ) (h : ¬ x*y*z < 0) : c < a + 3*b := by
   qify
