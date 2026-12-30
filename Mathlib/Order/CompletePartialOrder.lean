@@ -67,6 +67,9 @@ variable [CompletePartialOrder α] [Preorder β] {f : ι → α} {d : Set α} {a
 protected lemma DirectedOn.isLUB_sSup : DirectedOn (· ≤ ·) d → IsLUB d (sSup d) :=
   CompletePartialOrder.lubOfDirected _
 
+theorem DirectedOn.isLUB_iff_sSup_eq (h : DirectedOn (· ≤ ·) d) {a : α} : IsLUB d a ↔ sSup d = a :=
+  h.isLUB_sSup.isLUB_iff_eq
+
 protected lemma DirectedOn.le_sSup (hd : DirectedOn (· ≤ ·) d) (ha : a ∈ d) : a ≤ sSup d :=
   hd.isLUB_sSup.1 ha
 

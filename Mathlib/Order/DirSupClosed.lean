@@ -6,6 +6,7 @@ Authors: Christopher Hoskin, Violeta Hernández Palacios
 module
 
 public import Mathlib.Order.CompleteLattice.Defs
+public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Order.UpperLower.Basic
 
 import Mathlib.Data.Set.Lattice.Bounded
@@ -324,23 +325,75 @@ protected lemma DirSupInaccOn.Ioi (a : α) : DirSupInaccOn D (Ioi a) :=
 
 end LinearOrder
 
-section CompleteLattice
-variable [CompleteLattice α]
+section CompletePartialOrder
+variable [CompletePartialOrder α]
 
-lemma dirSupClosedOn_iff_forall_sSup : DirSupClosedOn D s ↔
-    ∀ ⦃d⦄, d ∈ D → d ⊆ s → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s := by
-  simp [DirSupClosedOn, isLUB_iff_sSup_eq]
+lemma dirSupClosedOn_iff_forall_sSup :
+    DirSupClosedOn D s ↔ ∀ ⦃d⦄, d ∈ D → d ⊆ s → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s := by
+  simp +contextual [DirSupClosedOn, DirectedOn.isLUB_iff_sSup_eq]
 
-lemma dirSupInaccOn_iff_forall_sSup : DirSupInaccOn D s ↔
-    ∀ ⦃d⦄, d ∈ D → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s → (d ∩ s).Nonempty := by
-  simp [DirSupInaccOn, isLUB_iff_sSup_eq]
+alias ⟨DirSupClosedOn.sSup_mem, _⟩ := dirSupClosedOn_iff_forall_sSup
 
-lemma dirSupClosed_iff_forall_sSup : DirSupClosed s ↔
-    ∀ ⦃d⦄, d ⊆ s → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s := by
-  simp [DirSupClosed, isLUB_iff_sSup_eq]
+lemma dirSupInaccOn_iff_forall_sSup :
+    DirSupInaccOn D s ↔
+      ∀ ⦃d⦄, d ∈ D → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s → (d ∩ s).Nonempty := by
+  simp +contextual [DirSupInaccOn, DirectedOn.isLUB_iff_sSup_eq]
 
-lemma dirSupInacc_iff_forall_sSup : DirSupInacc s ↔
-    ∀ ⦃d⦄, d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s → (d ∩ s).Nonempty := by
-  simp [DirSupInacc, isLUB_iff_sSup_eq]
+alias ⟨DirSupInaccOn.sSup_mem, _⟩ := dirSupInaccOn_iff_forall_sSup
 
-end CompleteLattice
+lemma dirSupClosed_iff_forall_sSup :
+    DirSupClosed s ↔ ∀ ⦃d⦄, d ⊆ s → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s := by
+  simp +contextual [DirSupClosed, DirectedOn.isLUB_iff_sSup_eq]
+
+alias ⟨DirSupClosed.sSup_mem, _⟩ := dirSupClosed_iff_forall_sSup
+
+lemma dirSupInacc_iff_forall_sSup :
+    DirSupInacc s ↔ ∀ ⦃d⦄, d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s → (d ∩ s).Nonempty := by
+  simp +contextual [DirSupInacc, DirectedOn.isLUB_iff_sSup_eq]
+
+alias ⟨DirSupInacc.sSup_mem, _⟩ := dirSupInacc_iff_forall_sSup
+
+end CompletePartialOrder
+
+section ConditionallyCompletePartialOrder
+variable [ConditionallyCompletePartialOrder α]
+
+theorem dirSupClosedOn_iff_forall_csSup (h : BddAbove s := by bddDefault) :
+    DirSupClosedOn D s ↔ ∀ ⦃d⦄, d ∈ D → d ⊆ s → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s := by
+  simp +contextual [DirSupClosedOn, DirectedOn.isLUB_iff_csSup_eq _ _ <| h.mono _]
+
+theorem dirSupInaccOn_iff_forall_csSup (h : BddAbove sᶜ := by bddDefault) :
+    DirSupInaccOn D s ↔
+      ∀ ⦃d⦄, d ∈ D → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s → (d ∩ s).Nonempty := by
+  simp_rw [← dirSupClosedOn_compl, dirSupClosedOn_iff_forall_csSup h, ← s.notMem_compl_iff,
+    ← not_disjoint_iff_nonempty_inter, le_compl_iff_disjoint_right]
+  grind only
+
+theorem dirSupClosed_iff_forall_csSup (h : BddAbove s := by bddDefault) :
+    DirSupClosed s ↔ ∀ ⦃d⦄, d ⊆ s → d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s := by
+  simp [← dirSupClosedOn_univ, dirSupClosedOn_iff_forall_csSup h]
+
+theorem dirSupInacc_iff_forall_csSup (h : BddAbove sᶜ := by bddDefault) :
+    DirSupInacc s ↔ ∀ ⦃d⦄, d.Nonempty → DirectedOn (· ≤ ·) d → sSup d ∈ s → (d ∩ s).Nonempty := by
+  simp [← dirSupInaccOn_univ, dirSupInaccOn_iff_forall_csSup h]
+
+theorem DirSupClosedOn.csSup_mem (h : DirSupClosedOn D s) {d : Set α} (hmem : d ∈ D) (hsub : d ⊆ s)
+    (hne : d.Nonempty) (hdir : DirectedOn (· ≤ ·) d) (hbdd : BddAbove d := by bddDefault) :
+    sSup d ∈ s :=
+  h hmem hsub hne hdir <| hdir.isLUB_csSup hne hbdd
+
+theorem DirSupClosed.csSup_mem (h : DirSupClosed s) {d : Set α} (hsub : d ⊆ s) (hne : d.Nonempty)
+    (hdir : DirectedOn (· ≤ ·) d) (hbdd : BddAbove d := by bddDefault) : sSup d ∈ s :=
+  h hsub hne hdir <| hdir.isLUB_csSup hne hbdd
+
+theorem DirSupInaccOn.csSup_mem (h : DirSupInaccOn D s) {d : Set α} (hmem : d ∈ D)
+    (hne : d.Nonempty) (hdir : DirectedOn (· ≤ ·) d) (hsup : sSup d ∈ s)
+    (hbdd : BddAbove d := by bddDefault) : (d ∩ s).Nonempty :=
+  h hmem hne hdir (hdir.isLUB_csSup hne hbdd) hsup
+
+theorem DirSupInacc.csSup_mem (h : DirSupInacc s) {d : Set α} (hne : d.Nonempty)
+    (hdir : DirectedOn (· ≤ ·) d) (hsup : sSup d ∈ s) (hbdd : BddAbove d := by bddDefault) :
+    (d ∩ s).Nonempty :=
+  h hne hdir (hdir.isLUB_csSup hne hbdd) hsup
+
+end ConditionallyCompletePartialOrder

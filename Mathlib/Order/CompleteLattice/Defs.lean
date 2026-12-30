@@ -100,7 +100,7 @@ theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
 
 @[to_dual]
 lemma isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a :=
-  ⟨(isLUB_sSup s).unique, by rintro rfl; exact isLUB_sSup _⟩
+  isLUB_sSup s |>.isLUB_iff_eq
 
 @[to_dual]
 theorem sSup_mem_upperBounds : sSup s ∈ upperBounds s :=

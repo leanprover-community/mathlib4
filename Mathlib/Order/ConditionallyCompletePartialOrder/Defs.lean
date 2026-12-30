@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Directed
 public import Mathlib.Order.SetNotation
 
+import Mathlib.Order.Bounds.Basic
+
 /-! # Conditionally complete partial orders
 
 This file defines _conditionally complete partial orders_ with suprema, infima or both. These are
@@ -77,6 +79,14 @@ variable {f : ι → α} {s : Set α} {a : α}
 protected lemma DirectedOn.isLUB_csSup (h_dir : DirectedOn (· ≤ ·) s)
     (h_non : s.Nonempty) (h_bdd : BddAbove s) : IsLUB s (sSup s) :=
   ConditionallyCompletePartialOrderSup.isLUB_csSup_of_directed s h_dir h_non h_bdd
+
+theorem DirectedOn.isLUB_iff_csSup_eq (h : DirectedOn (· ≤ ·) s) (hne : s.Nonempty)
+    (hbdd : BddAbove s) {a : α} : IsLUB s a ↔ sSup s = a :=
+  h.isLUB_csSup hne hbdd |>.isLUB_iff_eq
+
+theorem DirectedOn.csSup_eq (hdir : DirectedOn (· ≤ ·) s) (hne : s.Nonempty) {a : α}
+    (hlub : IsLUB s a) : sSup s = a :=
+  hdir.isLUB_csSup hne hlub.bddAbove |>.unique hlub
 
 @[to_dual csInf_le]
 protected lemma DirectedOn.le_csSup (hs : DirectedOn (· ≤ ·) s)
