@@ -26,6 +26,11 @@ section
 variable [CategoryWithWeakEquivalences C]
 
 variable (J C) in
+/-- If `C` is a category with weak equivalences and `J` is a category, this typeclass
+assumes that colimits of shape `J` exist in `C` and that the colimit functor
+`(J ⥤ C) ⥤ C` admits a left derived functor. This allows to define the homotopy colimit
+functor `HomotopyCategory (J ⥤ C) ⥤ HomotopyCategory C`, see `homotopyColimitFunctor`
+and `homotopyColimitFunctor'`. -/
 class HasHomotopyColimitsOfShape where
   hasColimitsOfShape : HasColimitsOfShape J C := by infer_instance
   hasLeftDerivedFunctor :
@@ -65,9 +70,15 @@ section
 variable (L₁ : C ⥤ D) [L₁.IsHomotopyCategory]
   (L₂ : (J ⥤ C) ⥤ E) [L₂.IsHomotopyCategory]
 
+/-- If `C` is a category with weak equivalences, `J` is a category such that
+`HasHomotopyColimitsOfShape J C` holds, and `L₁ : C ⥤ D` and `L₂ : (J ⥤ C) ⥤ E`
+are localization functors with respect to weak equivalences, this is the
+homotopy colimit functor `E ⥤ D`, as a left derived functor of `colim : (J ⥤ C) ⥤ C`. -/
 noncomputable abbrev homotopyColimitFunctor : E ⥤ D :=
   (colim ⋙ L₁).totalLeftDerived L₂ (weakEquivalences _)
 
+/-- The natural transformation which exhibits `homotopyColimitFunctor`
+as a left derived functor of `colim : (J ⥤ C) ⥤ C`. -/
 noncomputable abbrev homotopyColimitFunctorCounit :
     L₂ ⋙ homotopyColimitFunctor L₁ L₂ ⟶ colim ⋙ L₁ :=
   (colim ⋙ L₁).totalLeftDerivedCounit L₂ (weakEquivalences _)
@@ -76,9 +87,14 @@ section
 
 variable (J C) [HasHomotopyCategory C] [HasHomotopyCategory (J ⥤ C)]
 
+/-- If `C` is a category with weak equivalences, `J` is a category such that
+`HasHomotopyColimitsOfShape J C` holds, this is the left derived functor
+`HomotopyCategory (J ⥤ C) ⥤ HomotopyCategory C` of `colim : (J ⥤ C) ⥤ C`. -/
 noncomputable abbrev homotopyColimitFunctor' : HomotopyCategory (J ⥤ C) ⥤ HomotopyCategory C :=
   homotopyColimitFunctor toHomotopyCategory toHomotopyCategory
 
+/-- The natural transformation which exhibits `homotopyColimitFunctor'`
+as a left derived functor of `colim : (J ⥤ C) ⥤ C`. -/
 noncomputable abbrev homotopyColimitFunctorCounit' :
     toHomotopyCategory ⋙ homotopyColimitFunctor' J C ⟶ colim ⋙ toHomotopyCategory :=
   homotopyColimitFunctorCounit toHomotopyCategory toHomotopyCategory
