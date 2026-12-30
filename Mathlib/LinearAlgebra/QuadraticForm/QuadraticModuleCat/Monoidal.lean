@@ -143,6 +143,7 @@ instance instMonoidalCategory : MonoidalCategory (QuadraticModuleCat.{u} R) :=
           Category.id_comp] }
 
 /-- `forget₂ (QuadraticModuleCat R) (ModuleCat R)` is a monoidal functor. -/
-example : (forget₂ (QuadraticModuleCat R) (ModuleCat R)).Monoidal := inferInstance
+instance : (forget₂ (QuadraticModuleCat.{u} R) (ModuleCat R)).Monoidal :=
+  Monoidal.fromInducedMonoidal _ _
 
 end QuadraticModuleCat

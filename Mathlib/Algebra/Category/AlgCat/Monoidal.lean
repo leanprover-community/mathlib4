@@ -103,7 +103,8 @@ noncomputable instance instMonoidalCategory : MonoidalCategory (AlgCat.{u} R) :=
       rightUnitor_eq := fun _ => ModuleCat.hom_ext <| TensorProduct.ext' (fun _ _ => rfl) }
 
 /-- `forget₂ (AlgCat R) (ModuleCat R)` as a monoidal functor. -/
-example : (forget₂ (AlgCat R) (ModuleCat R)).Monoidal := inferInstance
+noncomputable instance : (forget₂ (AlgCat.{u} R) (ModuleCat R)).Monoidal :=
+  Monoidal.fromInducedMonoidal _ _
 
 end
 
