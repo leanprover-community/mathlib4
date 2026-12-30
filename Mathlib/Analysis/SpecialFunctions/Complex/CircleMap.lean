@@ -351,54 +351,11 @@ theorem circlePath_three_div_four (c : ℂ) (R : ℝ) :
   rw [circlePath_apply, ← circleMap_neg_pi_div_two, ← periodic_circleMap c R (-π / 2)]
   ring_nf
 
-theorem circlePath_sub_center (c : ℂ) (R : ℝ) (t : unitInterval) :
-    circlePath c R t - c = circlePath 0 R t := by
-  simp
-
-theorem circlePath_zero_center (R : ℝ) (t : unitInterval) :
-    circlePath 0 R t = R * exp (2 * π * t * I) := by
-  simp [circleMap]
-
-theorem norm_circlePath_zero (R : ℝ) (t : unitInterval) : ‖circlePath 0 R t‖ = |R| := by
-  simp
-
-theorem circlePath_mem_sphere' (c : ℂ) (R : ℝ) (t : unitInterval) :
-    circlePath c R t ∈ sphere c |R| :=
-  circleMap_mem_sphere' c R _
-
-theorem circlePath_mem_sphere (c : ℂ) (hR : 0 ≤ R) (t : unitInterval) :
-    circlePath c R t ∈ sphere c R :=
-  circleMap_mem_sphere c hR _
-
-theorem circlePath_mem_closedBall (c : ℂ) (hR : 0 ≤ R) (t : unitInterval) :
-    circlePath c R t ∈ closedBall c R :=
-  circleMap_mem_closedBall c hR _
-
-theorem circlePath_notMem_ball (c : ℂ) (R : ℝ) (t : unitInterval) : circlePath c R t ∉ ball c R :=
-  circleMap_notMem_ball c R _
-
-theorem circlePath_ne_mem_ball (hw : w ∈ ball c R) (t : unitInterval) : circlePath c R t ≠ w :=
-  circleMap_ne_mem_ball hw _
-
-theorem norm_circlePath_sub_le (c : ℂ) (R : ℝ) (t : unitInterval) (x : ℂ) :
-    ‖circlePath c R t - x‖ ≤ |R| + dist c x :=
-  norm_circleMap_sub_le c R _ x
-
-theorem circlePath_eq_center_iff {t : unitInterval} : circlePath c R t = c ↔ R = 0 := by
-  simp
-
-theorem circlePath_ne_center (hR : R ≠ 0) {t : unitInterval} : circlePath c R t ≠ c :=
-  circleMap_ne_center hR
-
 /-- The circle path of radius `0` is constant. -/
 @[simp]
 theorem circlePath_zero_radius (c : ℂ) :
     circlePath c 0 = (Path.refl c).cast (by simp) (by simp) :=
   Path.ext <| funext fun _ ↦ congr_fun (circleMap_zero_radius c) _
-
-theorem circlePath_neg_radius (c : ℂ) (R : ℝ) (t : unitInterval) :
-    circlePath c (-R) t = circleMap c R (2 * π * t + π) :=
-  circleMap_neg_radius
 
 /-- The reverse of `circlePath c R` traverses the circle clockwise. -/
 theorem circlePath_symm_apply (c : ℂ) (R : ℝ) (t : unitInterval) :
@@ -414,7 +371,7 @@ theorem conj_circlePath (c : ℂ) (R : ℝ) (t : unitInterval) :
 /-- The image of `(0, 1]` under `circlePath c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
 theorem image_circlePath_Ioc (c : ℂ) (R : ℝ) : circlePath c R '' Ioc 0 1 = sphere c |R| := by
-  refine (image_subset_range _ _).trans (range_subset_iff.2 (circlePath_mem_sphere' c R))
+  refine (image_subset_range _ _).trans (range_subset_iff.2 (fun _ ↦ circleMap_mem_sphere' c R _))
     |>.antisymm ?_
   rw [← image_circleMap_Ioc]
   rintro _ ⟨θ, ⟨h₀, h₁⟩, rfl⟩
@@ -426,7 +383,7 @@ theorem image_circlePath_Ioc (c : ℂ) (R : ℝ) : circlePath c R '' Ioc 0 1 = s
 /-- The range of `circlePath c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
 theorem range_circlePath (c : ℂ) (R : ℝ) : range (circlePath c R) = sphere c |R| :=
-  (range_subset_iff.2 (circlePath_mem_sphere' c R)).antisymm <|
+  (range_subset_iff.2 (fun _ ↦ circleMap_mem_sphere' c R _)).antisymm <|
     (image_circlePath_Ioc c R).symm.trans_subset (image_subset_range _ _)
 
 theorem Set.Countable.preimage_circlePath {s : Set ℂ} (hs : s.Countable) (c : ℂ) (hR : R ≠ 0) :
@@ -473,13 +430,9 @@ theorem lipschitzWith_circlePath (c : ℂ) (R : ℝ) :
 
 /-! The derivative of a path is expressed in terms of `Path.extend`. -/
 
-theorem extend_circlePath_apply (c : ℂ) (R : ℝ) {t : ℝ} (ht : t ∈ unitInterval) :
-    (circlePath c R).extend t = circleMap c R (2 * π * t) := by
-  simp [ht]
-
 theorem eqOn_extend_circlePath (c : ℂ) (R : ℝ) :
     EqOn (circlePath c R).extend (fun t ↦ circleMap c R (2 * π * t)) unitInterval :=
-  fun _ ↦ extend_circlePath_apply c R
+  fun t ht ↦ by simp [ht]
 
 theorem contDiffOn_extend_circlePath (c : ℂ) (R : ℝ) {n : WithTop ℕ∞} :
     ContDiffOn ℝ n (circlePath c R).extend unitInterval :=
@@ -489,7 +442,7 @@ theorem hasDerivWithinAt_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (ht : t
     HasDerivWithinAt (circlePath c R).extend (2 * π * (circleMap 0 R (2 * π * t) * I))
       unitInterval t := by
   have h := (hasDerivAt_circleMap c R (2 * π * t)).scomp t ((hasDerivAt_id t).const_mul (2 * π))
-  simpa using h.hasDerivWithinAt.congr (eqOn_extend_circlePath c R) (extend_circlePath_apply c R ht)
+  simpa using h.hasDerivWithinAt.congr (eqOn_extend_circlePath c R) (eqOn_extend_circlePath c R ht)
 
 theorem derivWithin_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (ht : t ∈ unitInterval) :
     derivWithin (circlePath c R).extend unitInterval t =
