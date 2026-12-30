@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Topology.Bornology.PowerBounded
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -15,19 +16,13 @@ set_option doc.verso.suggestions false
 # Power bounded elements
 
 An element `a` of a seminormed ring is *power bounded* if the norms `‖a ^ n‖` are bounded uniformly
-in `n : ℕ`.
-
-Results specific to continuous linear maps can be found in
-`Mathlib/Analysis/Normed/Operator/PowerBounded.lean`.
-
-## Main definitions
-
-* `IsPowerBounded a`: the powers of `a` are uniformly bounded in norm.
+in `n : ℕ`. This is the general notion `IsPowerBounded` from
+`Mathlib/Topology/Bornology/PowerBounded.lean` applied to the metric bornology.
 
 ## Main statements
 
-* `IsPowerBounded.of_norm_le_one`: elements of norm at most one are power bounded.
-* `IsPowerBounded.mul`: the product of two commuting power bounded elements is power bounded.
+* `isPowerBounded_iff_exists_norm_pow_le`: an element is power bounded if and only if the norms of
+  its powers are uniformly bounded.
 * `IsPowerBounded.map`: power boundedness is preserved by continuous algebra homomorphisms.
 * `IsPowerBounded.gelfandRadius_le_one`: the Gelfand radius of a power bounded element is at most
   one.
@@ -47,46 +42,30 @@ section SeminormedRing
 
 variable [SeminormedRing A] {a b : A}
 
-/-- An element of a seminormed ring is power bounded if the norms of its powers are uniformly
-bounded. -/
-def IsPowerBounded (a : A) : Prop := ∃ C : ℝ, ∀ n : ℕ, ‖a ^ n‖ ≤ C
+/-- An element of a seminormed ring is power bounded if and only if the norms of its powers are
+uniformly bounded. -/
+theorem isPowerBounded_iff_exists_norm_pow_le :
+    IsPowerBounded a ↔ ∃ C : ℝ, ∀ n : ℕ, ‖a ^ n‖ ≤ C := by
+  simp [isPowerBounded_iff_isBounded_range, isBounded_iff_forall_norm_le]
 
-theorem isPowerBounded_iff_isBounded_range :
-    IsPowerBounded a ↔ Bornology.IsBounded (Set.range (a ^ · : ℕ → A)) := by
-  simp [IsPowerBounded, isBounded_iff_forall_norm_le]
+alias ⟨IsPowerBounded.exists_norm_pow_le, _⟩ := isPowerBounded_iff_exists_norm_pow_le
 
 namespace IsPowerBounded
 
+theorem of_norm_pow_le {C : ℝ} (h : ∀ n : ℕ, ‖a ^ n‖ ≤ C) : IsPowerBounded a :=
+  isPowerBounded_iff_exists_norm_pow_le.2 ⟨C, h⟩
+
 theorem of_norm_le_one (ha : ‖a‖ ≤ 1) : IsPowerBounded a := by
-  refine ⟨max ‖(1 : A)‖ 1, fun n ↦ ?_⟩
+  refine of_norm_pow_le (C := max ‖(1 : A)‖ 1) fun n ↦ ?_
   rcases n.eq_zero_or_pos with rfl | hn
   · simp
-  · exact (norm_pow_le' a hn).trans <| (pow_le_one₀ (norm_nonneg a) ha).trans (le_max_right _ _)
-
-@[simp]
-protected theorem zero : IsPowerBounded (0 : A) :=
-  of_norm_le_one (by simp)
-
-@[simp]
-protected theorem one : IsPowerBounded (1 : A) :=
-  ⟨‖(1 : A)‖, by simp⟩
-
-protected theorem pow (ha : IsPowerBounded a) (k : ℕ) : IsPowerBounded (a ^ k) := by
-  obtain ⟨C, hC⟩ := ha
-  exact ⟨C, fun n ↦ by simpa only [← pow_mul] using hC (k * n)⟩
-
-protected theorem mul (ha : IsPowerBounded a) (hb : IsPowerBounded b) (hab : Commute a b) :
-    IsPowerBounded (a * b) := by
-  obtain ⟨C, hC⟩ := ha
-  obtain ⟨D, hD⟩ := hb
-  refine ⟨C * D, fun n ↦ ?_⟩
-  rw [hab.mul_pow]
-  exact norm_mul_le_of_le (hC n) (hD n)
+  · grw [norm_pow_le' a hn, pow_le_one₀ (norm_nonneg a) ha]
+    exact le_max_right _ _
 
 protected theorem smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra 𝕜 A] {c : 𝕜}
     (ha : IsPowerBounded a) (hc : ‖c‖ ≤ 1) : IsPowerBounded (c • a) := by
-  obtain ⟨C, hC⟩ := ha
-  refine ⟨C, fun n ↦ ?_⟩
+  obtain ⟨C, hC⟩ := ha.exists_norm_pow_le
+  refine of_norm_pow_le (C := C) fun n ↦ ?_
   rw [smul_pow, norm_smul, norm_pow]
   exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg c) hc)).trans (hC n)
 
@@ -95,8 +74,8 @@ protected theorem smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra 𝕜 A] 
 theorem map_of_bound {B F : Type*} [SeminormedRing B] [FunLike F A B] [MonoidHomClass F A B]
     (ha : IsPowerBounded a) (f : F) {K : ℝ} (hK : 0 ≤ K) (hf : ∀ x, ‖f x‖ ≤ K * ‖x‖) :
     IsPowerBounded (f a) := by
-  obtain ⟨C, hC⟩ := ha
-  exact ⟨K * C, fun n ↦ by grw [← map_pow, hf, hC n]⟩
+  obtain ⟨C, hC⟩ := ha.exists_norm_pow_le
+  exact of_norm_pow_le fun n ↦ by grw [← map_pow, hf, hC n]
 
 /-- Power boundedness is preserved by continuous algebra homomorphisms. -/
 protected theorem map {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A]
@@ -105,12 +84,12 @@ protected theorem map {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [NormedAlg
   ha.map_of_bound f (norm_nonneg _) f.toContinuousLinearMap.le_opNorm
 
 theorem gelfandRadius_le_one (ha : IsPowerBounded a) : gelfandRadius a ≤ 1 := by
-  obtain ⟨C, hC⟩ := ha
-  exact gelfandRadius_le_of_bound zero_le_one (C := C) (by simpa using hC)
+  obtain ⟨C, hC⟩ := ha.exists_norm_pow_le
+  exact gelfandRadius_le_of_bound zero_le_one (by simpa using hC)
 
 theorem of_gelfandRadius_lt_one (ha : gelfandRadius a < 1) : IsPowerBounded a := by
   obtain ⟨C, -, hC⟩ := norm_pow_le_mul_pow_of_gelfandRadius_lt a ha
-  exact ⟨C, by simpa using hC⟩
+  exact of_norm_pow_le (by simpa using hC)
 
 end IsPowerBounded
 
@@ -118,23 +97,12 @@ end IsPowerBounded
 theorem isPowerBounded_neg_iff : IsPowerBounded (-a) ↔ IsPowerBounded a := by
   have (n : ℕ) : ‖(-a) ^ n‖ = ‖a ^ n‖ := by
     rcases neg_one_pow_eq_or A n with h | h <;> simp [neg_pow a, h]
-  simp [IsPowerBounded, this]
+  simp [isPowerBounded_iff_exists_norm_pow_le, this]
 
 @[simp]
 theorem isPowerBounded_star_iff [StarRing A] [NormedStarGroup A] :
     IsPowerBounded (star a) ↔ IsPowerBounded a := by
-  simp [IsPowerBounded, ← star_pow]
-
-/-- Power boundedness is invariant under powers. -/
-theorem isPowerBounded_pow_iff {k : ℕ} (hk : k ≠ 0) :
-    IsPowerBounded (a ^ k) ↔ IsPowerBounded a := by
-  refine ⟨fun ⟨C, hC⟩ ↦ ⟨C * ∑ i ∈ Finset.range k, ‖a ^ i‖, fun n ↦ ?_⟩, fun h ↦ h.pow k⟩
-  have hr : ‖a ^ (n % k)‖ ≤ ∑ i ∈ Finset.range k, ‖a ^ i‖ :=
-    Finset.single_le_sum (f := fun i ↦ ‖a ^ i‖) (fun _ _ ↦ norm_nonneg _)
-      (Finset.mem_range.mpr (n.mod_lt (Nat.pos_of_ne_zero hk)))
-  calc ‖a ^ n‖ = ‖(a ^ k) ^ (n / k) * a ^ (n % k)‖ := by
-        rw [← pow_mul, ← pow_add, Nat.div_add_mod]
-    _ ≤ C * ∑ i ∈ Finset.range k, ‖a ^ i‖ := norm_mul_le_of_le (hC _) hr
+  simp [isPowerBounded_iff_exists_norm_pow_le, ← star_pow]
 
 end SeminormedRing
 

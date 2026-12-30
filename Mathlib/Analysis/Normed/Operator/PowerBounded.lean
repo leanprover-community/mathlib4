@@ -17,8 +17,8 @@ set_option doc.verso.suggestions false
 A continuous linear map `T : E →L[𝕜] E` is *power bounded* if the norms `‖T ^ n‖` are bounded
 uniformly in `n : ℕ`.
 
-This is a specifial case of power boundedness for seminormed rings; the general theory of which
-can be found in `Mathlib/Analysis/Normed/Algebra/PowerBounded.lean`.
+This is a specifial case of power boundedness for seminormed rings see
+`Mathlib/Analysis/Normed/Algebra/PowerBounded.lean`.
 
 ## Main statements
 
@@ -52,6 +52,7 @@ theorem isPowerBounded_conj_iff (e : E ≃L[𝕜] F) :
 /-- Power boundedness is equivalent to having uniformly bounded orbits. -/
 theorem isPowerBounded_iff_forall_exists_norm_le [CompleteSpace E] :
     IsPowerBounded T ↔ ∀ x, ∃ C : ℝ, ∀ n : ℕ, ‖(T ^ n) x‖ ≤ C :=
-  ⟨fun ⟨C, hC⟩ x ↦ ⟨C * ‖x‖, fun n ↦ (T ^ n).le_of_opNorm_le (hC n) x⟩, banach_steinhaus⟩
+  isPowerBounded_iff_exists_norm_pow_le.trans
+    ⟨fun ⟨C, hC⟩ x ↦ ⟨C * ‖x‖, fun n ↦ (T ^ n).le_of_opNorm_le (hC n) x⟩, banach_steinhaus⟩
 
 end ContinuousLinearMap
