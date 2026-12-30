@@ -41,13 +41,13 @@ section LocallyConvexSpace
 variable [AddCommMonoid E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E]
 
 variable (𝕜) in
-lemma locallyConvexSpace_real_iff_rcLike : LocallyConvexSpace ℝ E ↔ LocallyConvexSpace 𝕜 E := by
+lemma locallyConvexSpace_rcLike_iff_real : LocallyConvexSpace 𝕜 E ↔ LocallyConvexSpace ℝ E := by
   simp only [locallyConvexSpace_iff, convex_rcLike_iff_convex_real 𝕜]
 
 lemma LocallyConvexSpace.of_rcLike (h : LocallyConvexSpace 𝕜 E) : LocallyConvexSpace ℝ E :=
-  (locallyConvexSpace_real_iff_rcLike 𝕜).mpr h
+  (locallyConvexSpace_rcLike_iff_real 𝕜).mp h
 
-alias ⟨LocallyConvexSpace.rcLike, _⟩ := locallyConvexSpace_real_iff_rcLike
+alias ⟨_, LocallyConvexSpace.rcLike⟩ := locallyConvexSpace_rcLike_iff_real
 
 end LocallyConvexSpace
 
