@@ -28,7 +28,7 @@ guarded by a finite set `G` (the guards) iff `∀ a ∈ A, ∃ g ∈ G, IsVisibl
 
 @[expose] public section
 
-open AffineMap Filter Finset Set
+open AffineMap Finset Set
 open scoped Cardinal Pointwise Topology
 
 variable {𝕜 V P : Type*}

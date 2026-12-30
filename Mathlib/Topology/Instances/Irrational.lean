@@ -33,9 +33,9 @@ irrational, residual
 
 public section
 
-open Set Filter Metric
+open Set Metric
 
-open Filter Topology
+open scoped Topology
 
 protected theorem IsGδ.setOfPred_irrational : IsGδ { x | Irrational x } :=
   (countable_range _).isGδ_compl

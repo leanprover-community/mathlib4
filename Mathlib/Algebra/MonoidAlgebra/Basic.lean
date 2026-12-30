@@ -14,8 +14,6 @@ public import Mathlib.Algebra.MonoidAlgebra.Module
 
 @[expose] public noncomputable section
 
-open Finset
-
 open Finsupp hiding single mapDomain
 
 variable {R S T A B C M N O : Type*}

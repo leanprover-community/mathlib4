@@ -48,8 +48,7 @@ The main results are:
 
 @[expose] public section
 
-open AffineSubspace Set Topology
-open scoped Pointwise
+open AffineSubspace Set
 
 variable {𝕜 V W Q P : Type*}
 

@@ -29,8 +29,6 @@ namespace Language
 
 variable (L : Language) {M : Type*}
 
-open FirstOrder
-
 open Structure
 
 /-- A prestructure is a first-order structure with a `Setoid` equivalence relation on it,

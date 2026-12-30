@@ -18,7 +18,7 @@ public section
 
 universe u
 
-open Cardinal
+open scoped Cardinal
 
 namespace Localization
 

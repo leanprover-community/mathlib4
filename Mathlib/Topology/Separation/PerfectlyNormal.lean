@@ -20,7 +20,7 @@ Prove that the product of a perfectly normal space and a metric space is perfect
 
 public section
 
-open Set Topology
+open Set
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 

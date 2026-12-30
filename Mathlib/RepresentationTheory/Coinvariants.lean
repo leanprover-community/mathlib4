@@ -247,8 +247,6 @@ end Finsupp
 
 section TensorProduct
 
-open Coinvariants Finsupp
-
 variable {k G V W : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W] (ρ : Representation k G V) (τ : Representation k G W)
 
@@ -450,7 +448,8 @@ noncomputable def quotientToCoinvariantsFunctor (S : Subgroup G) [S.Normal] :
 
 section Finsupp
 
-open MonoidalCategory Finsupp
+open Finsupp
+open scoped MonoidalCategory
 
 variable {k G : Type u} [CommRing k] [Group G] (A : Rep.{u} k G) (α : Type u)
 

@@ -1073,7 +1073,7 @@ section Integration
 
 /-! ### Integration -/
 
-open Real Filter MeasureTheory MeasureTheory.Measure Module
+open Real Filter MeasureTheory MeasureTheory.Measure
 
 variable [RCLike 𝕜]
 variable [NormedAddCommGroup D] [NormedSpace ℝ D]
@@ -1249,7 +1249,7 @@ section Lp
 /-! ### Inclusion into L^p space -/
 
 open MeasureTheory
-open scoped NNReal ENNReal
+open scoped ENNReal
 
 variable [NormedAddCommGroup D] [MeasurableSpace D] [MeasurableSpace E] [OpensMeasurableSpace E]
   [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]

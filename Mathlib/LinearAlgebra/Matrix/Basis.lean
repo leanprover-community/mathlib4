@@ -38,7 +38,7 @@ matrix, basis
 
 noncomputable section
 
-open Function LinearMap Matrix Module Set Submodule
+open Function LinearMap Matrix Module Submodule
 
 variable {ι ι' κ κ' : Type*}
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
@@ -163,8 +163,6 @@ section MulLinearMapToMatrix
 variable {N : Type*} [AddCommMonoid N] [Module R N]
 variable (b : Basis ι R M) (b' : Basis ι' R M) (c : Basis κ R N) (c' : Basis κ' R N)
 variable (f : M →ₗ[R] N)
-
-open LinearMap
 
 section Fintype
 

@@ -59,8 +59,6 @@ namespace Matrix
 
 universe u v
 
-open LinearMap
-
 section
 
 variable (n : Type u) [DecidableEq n] [Fintype n] (R : Type v) [CommRing R]

@@ -526,8 +526,6 @@ theorem map_commutator_of_surjective {f : G →* G'} (hf : Function.Surjective f
 
 section commutatorRepresentatives
 
-open Subgroup
-
 /-- Representatives `(g₁, g₂) : G × G` of commutators `⁅g₁, g₂⁆ ∈ G`. -/
 @[to_additive /-- Representatives `(g₁, g₂) : G × G` of additive commutators `⁅g₁, g₂⁆ ∈ G`. -/]
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.

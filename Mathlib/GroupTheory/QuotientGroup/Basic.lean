@@ -39,7 +39,6 @@ isomorphism theorems, quotient groups
 @[expose] public section
 
 open Function
-open scoped Pointwise
 
 universe u v w x
 namespace QuotientGroup

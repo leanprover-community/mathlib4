@@ -23,7 +23,8 @@ public section
 
 universe u
 
-open CategoryTheory Limits TensorProduct
+open CategoryTheory Limits
+open scoped TensorProduct
 
 namespace CommRingCat
 

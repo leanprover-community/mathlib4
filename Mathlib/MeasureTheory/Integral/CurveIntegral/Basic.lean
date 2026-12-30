@@ -88,7 +88,8 @@ and a future formalization of Poincaré lemma.
 
 @[expose] public section
 
-open Metric MeasureTheory Set AffineMap Convex Filter
+open Metric MeasureTheory Set AffineMap Filter
+open scoped Convex
 
 open scoped Topology Interval Pointwise unitInterval
 

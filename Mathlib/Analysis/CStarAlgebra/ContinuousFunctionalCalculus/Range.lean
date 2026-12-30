@@ -31,10 +31,6 @@ consequences thereof.
 
 public section
 
-open Topology
-
-open scoped CStarAlgebra
-
 section Unital
 
 section RCLike

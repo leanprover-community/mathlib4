@@ -94,8 +94,7 @@ meta def unexpander : Unexpander
 
 end Polynomial
 
-open AddMonoidAlgebra Finset Module
-open Finsupp hiding single
+open AddMonoidAlgebra Finset
 open Function hiding Commute
 
 namespace Polynomial
@@ -681,8 +680,6 @@ theorem support_C_mul_X_pow (n : ℕ) {c : R} (h : c ≠ 0) :
 theorem support_C_mul_X_pow_subset (n : ℕ) (c : R) :
     Polynomial.support (C c * X ^ n) ⊆ singleton n := by
   simpa only [C_mul_X_pow_eq_monomial] using support_monomial_subset n c
-
-open Finset
 
 theorem support_binomial_subset (k m : ℕ) (x y : R) :
     Polynomial.support (C x * X ^ k + C y * X ^ m) ⊆ {k, m} :=

@@ -36,7 +36,7 @@ variable {α} {n : ℕ}
 
 namespace Set.powersetCard
 
-open Finset Set Function
+open Finset
 
 @[simp]
 theorem mem_iff {s : Finset α} :

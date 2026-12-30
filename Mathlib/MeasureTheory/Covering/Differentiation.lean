@@ -73,14 +73,14 @@ make no sense. However, the measure is not globally zero if the space is big eno
 
 ## References
 
-* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.9]
+* {cite "Federer1996"}[H. Federer, _Geometric Measure Theory_], Chapter 2.9
 -/
 
 @[expose] public section
 
-open MeasureTheory Metric Set Filter TopologicalSpace MeasureTheory.Measure
+open MeasureTheory Set Filter MeasureTheory.Measure
 
-open scoped Filter ENNReal MeasureTheory NNReal Topology
+open scoped ENNReal Topology
 
 variable {X : Type*} [PseudoMetricSpace X] {m0 : MeasurableSpace X} {μ : Measure X}
   (v : VitaliFamily μ)

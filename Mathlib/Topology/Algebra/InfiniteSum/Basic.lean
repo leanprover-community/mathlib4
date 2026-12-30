@@ -25,7 +25,7 @@ Results requiring a group (rather than monoid) structure on the target should go
 
 public section
 
-open Filter Finset Function Topology SummationFilter
+open Filter Finset Function SummationFilter
 
 variable {α β γ : Type*}
 

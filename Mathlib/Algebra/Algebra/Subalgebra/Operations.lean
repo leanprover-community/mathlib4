@@ -34,8 +34,6 @@ end AlgHom
 
 namespace Subalgebra
 
-open Algebra
-
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 variable (S' : Subalgebra R S)
 

@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Meromorphic.Order
 
 @[expose] public section
 
-open Filter Function Set Topology
+open Filter Function
 
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]

@@ -57,8 +57,6 @@ def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
 
 namespace transvection
 
-open LinearMap
-
 theorem apply (f : Dual R V) (v x : V) :
     transvection f v x = x + f x • v :=
   rfl
@@ -492,7 +490,7 @@ end LinearEquiv.dilatransvections
 
 section baseChange
 
-open IsBaseChange LinearMap LinearEquiv Module
+open LinearMap Module
 
 open scoped TensorProduct
 
@@ -549,8 +547,6 @@ section determinant
 namespace LinearMap.transvection
 
 open Module
-
-open scoped TensorProduct
 
 section Field
 

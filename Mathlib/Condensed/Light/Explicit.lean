@@ -30,7 +30,7 @@ postcomposing with the forgetful functor.
 
 universe v u w
 
-open CategoryTheory Limits Opposite Functor Presheaf regularTopology
+open CategoryTheory Limits Presheaf regularTopology
 
 variable {A : Type*} [Category* A]
 

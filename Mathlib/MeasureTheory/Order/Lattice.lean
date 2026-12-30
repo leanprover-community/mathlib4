@@ -188,8 +188,6 @@ end Inf
 
 section SemilatticeSup
 
-open Finset
-
 variable {δ : Type*} [MeasurableSpace δ] [SemilatticeSup α] [MeasurableSup₂ α]
 
 @[fun_prop]

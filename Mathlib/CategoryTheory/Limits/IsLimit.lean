@@ -33,7 +33,7 @@ See also `CategoryTheory.Limits.HasLimits` which further builds:
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Functor Opposite
+open CategoryTheory.Category CategoryTheory.Functor Opposite
 
 namespace CategoryTheory.Limits
 

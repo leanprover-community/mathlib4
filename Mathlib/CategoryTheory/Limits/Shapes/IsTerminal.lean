@@ -31,7 +31,7 @@ noncomputable section
 
 universe w w' v v₁ v₂ u u₁ u₂
 
-open CategoryTheory Opposite
+open Opposite
 
 namespace CategoryTheory.Limits
 

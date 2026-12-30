@@ -17,8 +17,6 @@ public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
 assert_not_exists Submonoid Finset TrivialStar
 
-open Function
-
 universe u u' v w x y z
 
 variable {R R' S M M' : Type*}

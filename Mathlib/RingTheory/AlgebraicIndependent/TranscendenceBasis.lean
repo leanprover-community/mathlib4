@@ -355,7 +355,7 @@ theorem matroid_spanning_iff [IsDomain A] {s : Set A} :
   simp_rw [Matroid.spanning_iff, matroid_e, subset_univ, and_true, eq_univ_iff_forall,
     matroid_closure_eq, SetLike.mem_coe, mem_algebraicClosure, Algebra.isAlgebraic_def]
 
-open Subsingleton -- brings the Subsingleton.to_noZeroDivisors instance into scope
+open scoped Subsingleton -- brings the Subsingleton.to_noZeroDivisors instance into scope
 
 theorem matroid_isFlat_of_subsingleton [Subsingleton A] (s : Set A) : (matroid R A).IsFlat s := by
   simp_rw [Matroid.isFlat_iff, matroid_e, subset_univ,
@@ -409,7 +409,7 @@ theorem isAlgebraic_iff_exists_isTranscendenceBasis_subset
   simp_rw [← matroid_spanning_iff, ← matroid_isBase_iff, and_comm (a := _ ⊆ s)]
   exact Matroid.spanning_iff_exists_isBase_subset (subset_univ _)
 
-open Cardinal AlgebraicIndependent
+open Cardinal
 
 namespace IsTranscendenceBasis
 

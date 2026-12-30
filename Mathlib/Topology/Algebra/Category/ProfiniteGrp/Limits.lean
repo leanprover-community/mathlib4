@@ -35,7 +35,7 @@ its quotients by open normal subgroups.
 
 universe u
 
-open CategoryTheory IsTopologicalGroup
+open CategoryTheory
 
 namespace ProfiniteGrp
 

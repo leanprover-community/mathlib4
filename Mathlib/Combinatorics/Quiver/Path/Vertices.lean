@@ -173,8 +173,6 @@ section
 
 variable {a b : V} (p : Path a b)
 
-open List
-
 /-- Given a path `p : Path a b` and an index `n ≤ p.length`,
     we can split `p = p₁.comp p₂` with `p₁.length = n`. -/
 theorem exists_eq_comp_of_le_length {n : ℕ} (hn : n ≤ p.length) :

@@ -27,7 +27,8 @@ valuation, discrete, rank one
 
 namespace Valuation.IsRankOneDiscrete
 
-open WithZero MonoidWithZeroHom NNReal WithZeroMulInt
+open WithZero MonoidWithZeroHom WithZeroMulInt
+open scoped NNReal
 
 variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
 

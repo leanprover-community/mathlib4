@@ -23,7 +23,7 @@ public section
 
 universe v u
 
-open CategoryTheory.Preadditive Opposite CategoryTheory.Limits
+open Opposite CategoryTheory.Limits
 
 noncomputable section
 

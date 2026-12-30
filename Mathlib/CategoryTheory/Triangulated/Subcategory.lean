@@ -33,7 +33,7 @@ of an additive category is not closed under isomorphisms.
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
@@ -42,7 +42,8 @@ assert_not_exists TwoSidedIdeal
 
 namespace CategoryTheory
 
-open Category Limits Preadditive ZeroObject Pretriangulated Triangulated
+open Category Limits Preadditive Pretriangulated Triangulated
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]

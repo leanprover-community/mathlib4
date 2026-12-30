@@ -46,7 +46,7 @@ but we reference them here because all theorems about set integrals are in this 
 
 assert_not_exists InnerProductSpace
 
-open Filter Function MeasureTheory RCLike Set TopologicalSpace Topology
+open Filter Function MeasureTheory Set TopologicalSpace Topology
 open scoped ENNReal NNReal Finset
 
 variable {X Y E F : Type*}

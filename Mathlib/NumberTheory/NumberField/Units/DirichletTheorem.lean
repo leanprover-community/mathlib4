@@ -41,7 +41,7 @@ number field, units, Dirichlet unit theorem
 
 noncomputable section
 
-open Module NumberField NumberField.InfinitePlace NumberField.Units
+open Module NumberField.InfinitePlace
 
 variable (K : Type*) [Field K]
 
@@ -351,7 +351,7 @@ section statements
 
 variable [NumberField K]
 
-open dirichletUnitTheorem Module
+open dirichletUnitTheorem
 
 /-- The unit rank of the number field `K`, it is equal to `card (InfinitePlace K) - 1`. -/
 def rank : ℕ := Fintype.card (InfinitePlace K) - 1

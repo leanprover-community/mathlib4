@@ -88,8 +88,6 @@ theorem hasKernels_moduleCat : HasKernels (ModuleCat.{v} R) :=
 theorem hasCokernels_moduleCat : HasCokernels (ModuleCat.{v} R) :=
   ⟨fun f => HasColimit.mk ⟨_, cokernelIsColimit f⟩⟩
 
-open ModuleCat
-
 attribute [local instance] hasKernels_moduleCat
 
 attribute [local instance] hasCokernels_moduleCat

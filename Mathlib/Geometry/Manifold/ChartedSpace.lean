@@ -117,7 +117,7 @@ composition of partial equivs with `≫`.
 
 noncomputable section
 
-open TopologicalSpace Topology
+open Topology
 
 universe u
 

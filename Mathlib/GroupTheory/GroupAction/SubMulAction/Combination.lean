@@ -38,7 +38,7 @@ namespace Set.powersetCard
 
 open scoped Pointwise
 
-open MulAction Finset Set Equiv Equiv.Perm
+open MulAction Finset Equiv Equiv.Perm
 
 variable (G : Type*) [Group G] {α : Type*} [MulAction G α]
   {n : ℕ} {s : powersetCard α n}

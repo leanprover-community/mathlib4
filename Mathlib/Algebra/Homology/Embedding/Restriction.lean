@@ -18,7 +18,7 @@ Given `c` and `c'` complex shapes on two types, and `e : c.Embedding c'`
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

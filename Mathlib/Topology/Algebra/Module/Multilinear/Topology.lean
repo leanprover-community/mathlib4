@@ -24,7 +24,7 @@ and `F` is a topological vector space.
 @[expose] public section
 
 open Bornology Function Set Topology
-open scoped UniformConvergence Filter
+open scoped UniformConvergence
 
 namespace ContinuousMultilinearMap
 

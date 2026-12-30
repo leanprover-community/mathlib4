@@ -77,7 +77,7 @@ lemma Nat.Prime.of_mersenne {p : ℕ} (h : (mersenne p).Prime) : Nat.Prime p := 
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 
 alias ⟨_, mersenne_ne_zero_of_ne_zero⟩ := mersenne_ne_zero
 
@@ -628,7 +628,8 @@ up through `mersenne 4423`.
 -/
 
 namespace norm_num_ext
-open Qq Lean Elab.Tactic Mathlib.Meta.NormNum
+open Lean Mathlib.Meta.NormNum
+open scoped Qq
 
 /-- Version of `sMod` that is `ℕ`-valued. One should have `q = 2 ^ p - 1`.
 This can be reduced by the kernel. -/

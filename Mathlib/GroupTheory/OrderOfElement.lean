@@ -41,8 +41,8 @@ order of an element
 
 assert_not_exists Field
 
-open Function Fintype Nat Pointwise Subgroup Submonoid
-open scoped Finset
+open Function Fintype Nat Subgroup Submonoid
+open scoped Finset Pointwise
 
 variable {G H A α β : Type*}
 

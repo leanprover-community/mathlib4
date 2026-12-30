@@ -22,8 +22,8 @@ free on the images of the relations of `P'`.
 * {url}`https://stacks.math.columbia.edu/tag/07CF`
 -/
 
-open scoped Pointwise
-open MvPolynomial TensorProduct
+open scoped Pointwise TensorProduct
+open MvPolynomial
 
 namespace Algebra.Generators
 

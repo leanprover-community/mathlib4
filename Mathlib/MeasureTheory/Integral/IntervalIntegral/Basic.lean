@@ -58,7 +58,7 @@ noncomputable section
 
 open MeasureTheory Set Filter Function TopologicalSpace
 
-open scoped Topology Filter ENNReal Interval NNReal
+open scoped Topology ENNReal Interval
 
 variable {ι 𝕜 ε ε' E F A : Type*} [NormedAddCommGroup E]
   [TopologicalSpace ε] [ENormedAddMonoid ε] [TopologicalSpace ε'] [ENormedAddMonoid ε']

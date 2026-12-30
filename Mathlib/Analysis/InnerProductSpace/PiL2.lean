@@ -58,8 +58,8 @@ For consequences in infinite dimension (Hilbert bases, etc.), see the file
 
 @[expose] public section
 
-open Module Real Set Filter RCLike Submodule Function Uniformity Topology NNReal ENNReal
-  ComplexConjugate DirectSum WithLp
+open Module Real Set RCLike Submodule Function WithLp
+open scoped ComplexConjugate DirectSum
 
 noncomputable section
 
@@ -122,7 +122,7 @@ instance : IsOrderedAddMonoid (EuclideanSpace ℝ n) :=
 end EuclideanSpace
 
 section Notation
-open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
+open Lean PrettyPrinter.Delaborator SubExpr
 open Mathlib.Tactic (subscriptTerm)
 
 /--
@@ -725,8 +725,6 @@ protected theorem span_apply [DecidableEq E] {v' : ι' → E} (h : Orthonormal �
     OrthonormalBasis.map_apply, OrthonormalBasis.coe_mk, LinearIsometryEquiv.coe_ofEq_apply,
     comp_apply]
 
-open Submodule
-
 /-- A finite orthonormal family of vectors whose span has trivial orthogonal complement is an
 orthonormal basis. -/
 protected def mkOfOrthogonalEqBot (hon : Orthonormal 𝕜 v) (hsp : (span 𝕜 (Set.range v))ᗮ = ⊥) :
@@ -900,8 +898,6 @@ theorem Complex.isometryOfOrthonormal_apply (v : OrthonormalBasis (Fin 2) ℝ F)
   simp [Complex.isometryOfOrthonormal, ← v.sum_repr_symm]
 
 end Complex
-
-open Module
 
 /-! ### Matrix representation of an orthonormal basis with respect to another -/
 
@@ -1144,8 +1140,6 @@ section LinearIsometry
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 variable {S : Submodule 𝕜 V} {L : S →ₗᵢ[𝕜] V}
-
-open Module
 
 /--
 Let `S` be a subspace of a finite-dimensional complex inner product space `V`.  A linear

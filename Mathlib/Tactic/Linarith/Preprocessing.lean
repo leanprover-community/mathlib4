@@ -39,7 +39,6 @@ namespace Mathlib.Tactic.Linarith
 
 open Lean
 open Elab Tactic Meta
-open Qq
 open Std (TreeSet TreeMap)
 
 /-- Processor that recursively replaces `P ∧ Q` hypotheses with the pair `P` and `Q`. -/

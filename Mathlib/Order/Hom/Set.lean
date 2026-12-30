@@ -16,7 +16,7 @@ public import Mathlib.Order.WellFounded
 
 @[expose] public section
 
-open OrderDual Set
+open Set
 
 variable {α β γ : Type*}
 
@@ -110,8 +110,6 @@ theorem preimage_image (e : α ≃o β) (s : Set α) : e ⁻¹' e '' s = s :=
   e.toEquiv.preimage_image s
 
 end LE
-
-open Set
 
 variable [Preorder α]
 

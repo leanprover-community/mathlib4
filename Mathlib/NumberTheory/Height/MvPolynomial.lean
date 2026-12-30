@@ -434,8 +434,6 @@ private lemma mulHeight_eval_ge_aux {M N : ℕ} {q : ι × ι' → MvPolynomial 
 
 variable [AdmissibleAbsValues K] [Finite ι]
 
-open AdmissibleAbsValues
-
 /-- If
 * `p : ι' → MvPolynomial ι K` is a family of polynomials (which in practice will be homogeneous
   of the same degree `N`),
@@ -557,8 +555,6 @@ lemma mulHeight_mul_mulHeight {a b c d : K} (hab : ![a, b] ≠ 0) (hcd : ![c, d]
   simp only [← mulHeight_fun_mul_eq hab hcd]
   convert! mulHeight_comp_equiv finProdFinEquiv _ with i
   fin_cases i <;> simp [finProdFinEquiv]
-
-open MvPolynomial
 
 variable (K)
 

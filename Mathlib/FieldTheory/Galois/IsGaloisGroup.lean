@@ -39,11 +39,9 @@ extensions of rings `B/A` seems to outweigh these terminological issues.
 
 @[expose] public section
 
-open Module
-
 section Field
 
-open NumberField
+open scoped NumberField
 
 instance (K L : Type*) [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
     (G : Type*) [Group G] [MulSemiringAction G L] [IsGaloisGroup G K L] :

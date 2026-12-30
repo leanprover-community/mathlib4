@@ -42,7 +42,6 @@ it usually does _not_ satisfy `IsOrderedRing`.
 public section
 
 open Set
-open scoped NNRat
 
 variable {R A : Type*}
 

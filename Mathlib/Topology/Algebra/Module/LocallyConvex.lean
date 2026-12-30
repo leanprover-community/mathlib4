@@ -38,9 +38,10 @@ public section
 
 assert_not_exists NormedSpace
 
-open TopologicalSpace Filter Set
+open Filter Set
 
-open Topology Pointwise
+open Topology
+open scoped Pointwise
 
 section Semimodule
 

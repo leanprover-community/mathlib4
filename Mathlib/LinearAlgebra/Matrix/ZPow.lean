@@ -26,8 +26,6 @@ matrix inverse, matrix powers
 
 public section
 
-open Matrix
-
 namespace Matrix
 
 variable {n' : Type*} [DecidableEq n'] [Fintype n'] {R : Type*} [CommRing R]

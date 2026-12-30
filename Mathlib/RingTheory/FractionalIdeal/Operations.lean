@@ -40,7 +40,8 @@ fractional ideal, fractional ideals, invertible ideal
 
 @[expose] public section
 
-open IsLocalization Pointwise nonZeroDivisors
+open IsLocalization
+open scoped Pointwise nonZeroDivisors
 
 namespace FractionalIdeal
 

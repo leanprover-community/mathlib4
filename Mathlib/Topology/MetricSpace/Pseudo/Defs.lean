@@ -59,7 +59,7 @@ pseudometric space, dist
 
 assert_not_exists compactSpace_uniformity
 
-open Set Filter TopologicalSpace Bornology
+open Set Filter Bornology
 open scoped ENNReal NNReal Uniformity Topology
 
 universe u v w
@@ -254,7 +254,7 @@ theorem dist_nonneg {x y : X} : 0 ≤ dist x y :=
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open Qq
 
 /-- Extension for the `positivity` tactic: distances are nonnegative. -/
 @[positivity Dist.dist _ _]

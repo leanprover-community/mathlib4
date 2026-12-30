@@ -28,7 +28,8 @@ relation is `G.Adj` for `G : SimpleGraph α`, this corresponds to independent se
 
 assert_not_exists CompleteLattice
 
-open Function Set Set.Notation
+open Function Set
+open scoped Set.Notation
 
 section General
 

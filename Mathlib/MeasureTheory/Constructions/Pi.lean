@@ -59,7 +59,7 @@ noncomputable section
 
 open Function Set MeasureTheory.OuterMeasure Filter MeasurableSpace Encodable
 
-open scoped Topology ENNReal
+open scoped ENNReal
 
 universe u v
 

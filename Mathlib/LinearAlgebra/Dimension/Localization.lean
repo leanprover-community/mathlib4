@@ -28,7 +28,8 @@ import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 
 public section
 
-open Cardinal Module nonZeroDivisors
+open Cardinal Module
+open scoped nonZeroDivisors
 
 section CommRing
 
@@ -192,7 +193,7 @@ instance IsDomain.hasRankNullity [IsDomain R] : HasRankNullity.{w} R where
 
 namespace IsBaseChange
 
-open Cardinal TensorProduct
+open TensorProduct
 
 section
 

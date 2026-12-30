@@ -21,8 +21,8 @@ commutative ring `R` along with the forgetful functor to `CommAlgCat`.
 
 noncomputable section
 
-open Bialgebra Coalgebra Opposite CategoryTheory Limits MonObj
-open scoped MonoidalCategory
+open Bialgebra Coalgebra Opposite CategoryTheory
+open scoped MonObj
 
 universe v u
 variable {R : Type u} [CommRing R]

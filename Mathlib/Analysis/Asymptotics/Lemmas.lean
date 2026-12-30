@@ -850,8 +850,6 @@ namespace Homeomorph
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable {E : Type*} [Norm E] {F : Type*} [Norm F]
 
-open Asymptotics
-
 /-- Transfer `IsBigOWith` over a `Homeomorph`. -/
 theorem isBigOWith_congr (e : X ≃ₜ Y) {b : Y} {f : Y → E} {g : Y → F} {C : ℝ} :
     IsBigOWith C (𝓝 b) f g ↔ IsBigOWith C (𝓝 (e.symm b)) (f ∘ e) (g ∘ e) :=

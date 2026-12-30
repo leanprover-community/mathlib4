@@ -69,7 +69,7 @@ theorem ncard_boxPoly : (boxPoly n B₁ B₂).ncard = ∏ i, (⌊B₂ i⌋ - ⌈
   · norm_cast
     grind [Pi.card_Icc, card_Icc]
 
-open NNReal
+open scoped NNReal
 
 private lemma card_mahlerMeasure (n : ℕ) (B : ℝ≥0) :
     Set.Finite {p : ℤ[X] | p.natDegree ≤ n ∧ (p.map (castRingHom ℂ)).mahlerMeasure ≤ B} ∧

@@ -27,8 +27,6 @@ noncomputable section
 
 open AddMonoidAlgebra Finset
 
-open Polynomial
-
 open scoped Nat
 
 namespace Polynomial

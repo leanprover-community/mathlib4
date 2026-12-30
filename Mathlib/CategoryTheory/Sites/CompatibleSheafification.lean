@@ -19,11 +19,7 @@ preserve the correct limits and colimits.
 
 namespace CategoryTheory.GrothendieckTopology
 
-open CategoryTheory
-
 open CategoryTheory.Limits CategoryTheory.Functor
-
-open Opposite
 
 universe v u
 

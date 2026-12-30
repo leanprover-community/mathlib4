@@ -39,7 +39,7 @@ itself, or simply Artinian if it is both left and right Artinian.
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
@@ -112,8 +112,6 @@ theorem LinearEquiv.isArtinian_iff (f : M ≃ₗ[R] P) : IsArtinian R M ↔ IsAr
 -- but it doesn't appear to be used and has been implicated in slow typeclass resolutions.
 lemma isArtinian_of_finite [Finite M] : IsArtinian R M :=
   Finite.wellFounded_of_trans_of_irrefl _
-
-open Submodule
 
 theorem IsArtinian.finite_of_linearIndependent [Nontrivial R] [h : IsArtinian R M] {s : Set M}
     (hs : LinearIndependent R ((↑) : s → M)) : s.Finite :=
@@ -277,7 +275,7 @@ theorem IsArtinian.isSemisimpleModule_iff_jacobson [IsArtinian R M] :
       exact fun m hm ↦ hs ⟨m, hm⟩ <| Submodule.mem_finsetInf.mpr fun i hi ↦
         (Submodule.Quotient.mk_eq_zero i.val).mp congr($hx ⟨i, hi⟩)⟩
 
-open Submodule Function
+open Function
 
 namespace LinearMap
 
@@ -380,7 +378,7 @@ instance (priority := low) (R) [Semiring R] [IsArtinianRing R] : IsDedekindFinit
       (.toSpanSingleton R R a) (isRightRegular_of_mul_eq_one hab) 1
     rwa [← left_inv_eq_right_inv hca hab]
 
-open Submodule Function
+open Function
 
 instance isArtinian_of_fg_of_artinian' {R M} [Ring R] [AddCommGroup M] [Module R M]
     [IsArtinianRing R] [Module.Finite R M] : IsArtinian R M :=
@@ -462,7 +460,7 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 /-- If an element of an Artinian ring is not a zero divisor then it is a unit. -/
 theorem isUnit_of_mem_nonZeroDivisors [IsArtinianRing R] {a : R} (ha : a ∈ R⁰) : IsUnit a := by

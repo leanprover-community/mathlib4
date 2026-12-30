@@ -25,7 +25,7 @@ to clopen sets.
 
 @[expose] public section
 
-open Set Function Topology TopologicalSpace
+open Set Function Topology
 
 universe u v
 

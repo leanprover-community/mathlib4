@@ -185,7 +185,7 @@ section Field
 
 variable (A A' : Type*) [Ring A] [Ring A'] [Algebra ℚ A] [Algebra ℚ A']
 
-open Nat
+open scoped Nat
 
 /-- Power series for the sine function at zero. -/
 def sin : PowerSeries A :=

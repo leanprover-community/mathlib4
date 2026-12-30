@@ -42,7 +42,8 @@ any commutative monoid.
 * {cite "eilenberg1969"}[S. Eilenberg, M.-P. Schützenberger, _Rational Sets in Commutative Monoids_]
 -/
 
-open Set Pointwise AddSubmonoid Matrix
+open Set AddSubmonoid Matrix
+open scoped Pointwise
 
 /-!
 ### Semilinearity from slice property

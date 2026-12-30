@@ -28,7 +28,7 @@ noncomputable section
 
 universe u v v' w
 
-open Cardinal Function Set Module
+open Cardinal Module
 
 section Tower
 
@@ -177,8 +177,6 @@ lemma rank_eq_mk_of_infinite_lt [Infinite R] (h_lt : lift.{v} #R < lift.{u} #M) 
 end Module.Free
 
 open Module.Free
-
-open Cardinal
 
 theorem lift_rank_le_iff_exists_linearMap :
     Cardinal.lift.{v'} (Module.rank R M) ≤ Cardinal.lift.{v} (Module.rank R M') ↔

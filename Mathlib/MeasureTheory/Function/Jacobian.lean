@@ -94,8 +94,7 @@ Change of variables in integrals
 
 public section
 
-open MeasureTheory MeasureTheory.Measure Metric Filter Set Module Asymptotics
-  TopologicalSpace
+open MeasureTheory MeasureTheory.Measure Metric Filter Set Module
 
 open scoped NNReal ENNReal Topology Pointwise
 

@@ -29,7 +29,7 @@ assert_not_exists Monoid Multiset.sort
 
 noncomputable section
 
-open Function Set Encodable
+open Function Encodable
 
 universe u v w x
 

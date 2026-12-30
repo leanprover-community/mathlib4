@@ -30,7 +30,7 @@ This file expands on the development in the core library.
 
 assert_not_exists Monoid Finset Preorder
 
-open Fin Nat Function
+open Nat Function
 
 attribute [simp] Fin.succ_ne_zero Fin.castSucc_lt_last
 
@@ -367,7 +367,7 @@ lemma val_sub_one_of_ne_zero {i : Fin n} :
 section OfNatCoe
 
 -- We allow the coercion from `Nat` to `Fin` in this section.
-open Fin.NatCast
+open scoped Fin.NatCast
 
 @[simp]
 theorem ofNat_eq_cast (n : ℕ) [NeZero n] (a : ℕ) : Fin.ofNat n a = (a : Fin n) :=

@@ -43,8 +43,6 @@ variable {ι X G : Type*} [Preorder ι] [TopologicalSpace X]
 
 section Unbundled
 
-open Metric
-
 variable {F : ι → X → G} {f : X → G}
 
 namespace Monotone

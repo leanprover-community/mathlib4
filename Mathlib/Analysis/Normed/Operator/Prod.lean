@@ -18,8 +18,6 @@ Interaction of operator norm with Cartesian products.
 
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
 
-open Set Real ContinuousLinearMap
-
 section SemiNormed
 
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]

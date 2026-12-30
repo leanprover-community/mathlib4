@@ -64,7 +64,7 @@ This file proves that `(∇_X σ) x` depends only on the germ of `σ` at `x`, bu
 statement that it depends only the 1-jet of `σ` at `x`. This will be proved in a later file.
 -/
 
-open Bundle NormedSpace
+open Bundle
 open scoped Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

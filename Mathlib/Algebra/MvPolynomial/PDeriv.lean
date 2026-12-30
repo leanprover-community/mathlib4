@@ -47,7 +47,7 @@ universe u v
 
 namespace MvPolynomial
 
-open Function Finsupp
+open Finsupp
 
 variable {R : Type u} {σ : Type v} {a : R} {s : σ →₀ ℕ}
 

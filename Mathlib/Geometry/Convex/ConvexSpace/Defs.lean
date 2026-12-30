@@ -271,6 +271,9 @@ lemma mem_range_map_iff
       simp only [hm, ← Finsupp.notMem_support_iff] at hy
       exact hy z.prop
 
+lemma map_surjective {f : X → Y} (hf : f.Surjective) : Function.Surjective (map (R := R) f) :=
+  fun w ↦ (mem_range_map_iff f w).mpr (by simp [hf.range_eq])
+
 section
 
 variable {R' : Type*} [Ring R'] [PartialOrder R'] [IsStrictOrderedRing R']
@@ -402,7 +405,7 @@ class ConvexSpace (R : Type u) (X : Type v)
   assoc (f : StdSimplex R (StdSimplex R X)) :
     sConvexComb (f.map sConvexComb) = sConvexComb f.join
 
-open ConvexSpace StdSimplex
+open StdSimplex
 
 variable [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
   [ConvexSpace R X] [ConvexSpace R Y] [ConvexSpace R Z]
@@ -887,7 +890,7 @@ lemma convexCombPair_eq_right (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
 end Convexity
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Convexity
+open Qq Convexity
 
 /--
 Extension for the `positivity` tactic: the weights of a `StdSimplex` are always nonnegative
