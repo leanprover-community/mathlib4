@@ -11,6 +11,7 @@ import Mathlib.Combinatorics.Pigeonhole
 
 /-!
 # Conservative systems
+
 In this file we define `f : α → α` to be a _conservative_ system w.r.t. a measure `μ` if `f` is
 non-singular (`MeasureTheory.QuasiMeasurePreserving`) and every measureable subset `s` is recurrent
 for `μ`, i.e. `μ`-a.e. point `x ∈ s` returns back to `s` after some number of iterations of `f`.
