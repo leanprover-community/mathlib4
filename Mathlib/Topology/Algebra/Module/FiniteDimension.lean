@@ -131,7 +131,7 @@ theorem unique_topology_of_t2 {t : TopologicalSpace 𝕜} (h₁ : @IsTopological
       by_contra! h
       suffices (ξ₀ * ξ⁻¹) • ξ ∈ balancedCore 𝕜 {ξ₀}ᶜ by
         rw [smul_eq_mul, mul_assoc, inv_mul_cancel₀ hξ0, mul_one] at this
-        exact notMem_compl_iff.mpr (mem_singleton ξ₀) ((balancedCore_subset _) this)
+        exact notMem_compl_iff.mpr (mem_singleton_self ξ₀) ((balancedCore_subset _) this)
       -- For that, we use that `𝓑` is balanced : since `‖ξ₀‖ < ε < ‖ξ‖`, we have `‖ξ₀ / ξ‖ ≤ 1`,
       -- hence `ξ₀ = (ξ₀ / ξ) • ξ ∈ 𝓑` because `ξ ∈ 𝓑`.
       refine (balancedCore.balanced _).smul_mem ?_ hξ
@@ -703,7 +703,7 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [ContinuousSMul 𝕜 E] [ContinuousSMul 𝕜 Eᵤ]
 
 open scoped Pointwise in
-/-- **Riesz's theorem**: a T2 topological vector space over a complete non-trivial normed field
+/-- *Riesz's theorem*: a T2 topological vector space over a complete non-trivial normed field
 which admits a totally bounded neighborhood of `0` is finite-dimensional. -/
 theorem FiniteDimensional.of_totallyBounded_nhds_zero {U : Set Eᵤ} (hU_nhds : U ∈ 𝓝 (0 : Eᵤ))
     (hU_tb : TotallyBounded U) : FiniteDimensional 𝕜 Eᵤ := by
@@ -744,7 +744,7 @@ theorem FiniteDimensional.of_totallyBounded_nhds_zero {U : Set Eᵤ} (hU_nhds : 
   exact FiniteDimensional.of_surjective M.subtype fun x ↦ ⟨⟨x, by simp [hM_top]⟩, rfl⟩
 
 open scoped Pointwise in
-/-- **Riesz's theorem**: if a T2 topological vector space over a complete non-trivial
+/-- *Riesz's theorem*: if a T2 topological vector space over a complete non-trivial
 normed field admits a totally bounded neighborhood of some point, then it is
 finite-dimensional. -/
 theorem FiniteDimensional.of_totallyBounded_nhds {x : Eᵤ} {U : Set Eᵤ} (hU_nhds : U ∈ 𝓝 x)
@@ -755,7 +755,7 @@ theorem FiniteDimensional.of_totallyBounded_nhds {x : Eᵤ} {U : Set Eᵤ} (hU_n
   have : -x +ᵥ U = (· - x) '' U := by simp [← Set.image_vadd, neg_add_eq_sub]
   exact this ▸ hU_tb.image (uniformContinuous_id.sub uniformContinuous_const)
 
-/-- **Riesz's theorem**: in a T2 topological vector space over a complete non-trivial normed field,
+/-- *Riesz's theorem*: in a T2 topological vector space over a complete non-trivial normed field,
 if there exists a totally bounded neighborhood of some point, then the space is finite-dimensional.
 -/
 theorem FiniteDimensional.of_exists_totallyBounded_nhds
@@ -763,7 +763,7 @@ theorem FiniteDimensional.of_exists_totallyBounded_nhds
   rcases h with ⟨x, U, hU_nhds, hU_tb⟩
   exact FiniteDimensional.of_totallyBounded_nhds (𝕜 := 𝕜) hU_nhds hU_tb
 
-/-- **Riesz's theorem**: a locally compact topological vector space is finite-dimensional. -/
+/-- *Riesz's theorem*: a locally compact topological vector space is finite-dimensional. -/
 theorem FiniteDimensional.of_locallyCompactSpace [WeaklyLocallyCompactSpace E] :
     FiniteDimensional 𝕜 E :=
   let : UniformSpace E := IsTopologicalAddGroup.rightUniformSpace E

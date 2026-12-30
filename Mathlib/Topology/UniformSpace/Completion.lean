@@ -191,7 +191,7 @@ theorem isDenseEmbedding_pureCauchy : IsDenseEmbedding (pureCauchy : X → Cauch
 theorem nonempty_cauchyFilter_iff : Nonempty (CauchyFilter X) ↔ Nonempty X := by
   constructor <;> rintro ⟨c⟩
   · have := eq_univ_iff_forall.1 isDenseEmbedding_pureCauchy.isDenseInducing.closure_range c
-    obtain ⟨_, ⟨_, a, _⟩⟩ := mem_closure_iff.1 this _ isOpen_univ trivial
+    obtain ⟨-, ⟨-, a, -⟩⟩ := mem_closure_iff.1 this _ isOpen_univ trivial
     exact ⟨a⟩
   · exact ⟨pureCauchy c⟩
 
@@ -256,7 +256,7 @@ theorem inseparable_iff_of_le_nhds {f g : CauchyFilter X} {a b : X}
     (ha : f.val ≤ 𝓝 a) (hb : g.val ≤ 𝓝 b) : Inseparable a b ↔ Inseparable f g := by
   rw [← tendsto_id'] at ha hb
   rw [inseparable_iff, (ha.comp tendsto_fst).inseparable_iff_uniformity (hb.comp tendsto_snd)]
-  simp only [Function.comp_apply, id_eq, Prod.mk.eta, ← Function.id_def, tendsto_id']
+  simp [← Function.id_def, tendsto_id']
 
 theorem inseparable_lim_iff [CompleteSpace X] {f g : CauchyFilter X} :
     haveI := f.property.1.nonempty; Inseparable (lim f.val) (lim g.val) ↔ Inseparable f g :=

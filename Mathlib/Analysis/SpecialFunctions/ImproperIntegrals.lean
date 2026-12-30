@@ -190,7 +190,7 @@ theorem integral_Ioi_rpow_of_lt {a : ℝ} (ha : a < -1) {c : ℝ} (hc : 0 < c) :
     apply Tendsto.div_const
     simpa only [neg_neg] using tendsto_rpow_neg_atTop (by linarith : 0 < -(a + 1))
   convert integral_Ioi_of_hasDerivAt_of_tendsto' hd (integrableOn_Ioi_rpow_of_lt ha hc) ht using 1
-  simp only [neg_div, zero_div, zero_sub]
+  simp [neg_div]
 
 theorem integrableOn_Ioi_norm_cpow_of_lt {a : ℂ} (ha : a.re < -1) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun t : ℝ ↦ ‖(t : ℂ) ^ a‖) (Ioi c) := by
@@ -209,7 +209,7 @@ theorem integrableOn_Ioi_norm_cpow_iff {s : ℂ} {t : ℝ} (ht : 0 < t) :
   refine (integrableOn_Ioi_rpow_iff ht).mp <| h.congr_fun (fun a ha ↦ ?_) measurableSet_Ioi
   #adaptation_note /-- 2026-05-17(kmill) added `dsimp only` because a slightly different
   instantiation order leads to a term with a beta redex.
-  https://github.com/leanprover/lean4/pull/13762
+  {url}`https://github.com/leanprover/lean4/pull/13762`
   This will be removed once app elaboration itself does beta reduction. -/
   dsimp only
   rw [Complex.norm_cpow_eq_rpow_re_of_pos (ht.trans ha)]

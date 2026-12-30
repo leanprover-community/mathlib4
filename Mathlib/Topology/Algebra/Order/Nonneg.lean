@@ -5,15 +5,13 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.Order.Nonneg.Basic
 public import Mathlib.Algebra.Order.Nonneg.Interval
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.Lattice
 public import Mathlib.Topology.Order.Nonneg
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Topological algebra on the nonnegative elements of an ordered type

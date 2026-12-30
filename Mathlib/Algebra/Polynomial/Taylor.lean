@@ -36,7 +36,7 @@ variable {R : Type*} [Semiring R] (r : R) (f : R[X])
 def taylor (r : R) : R[X] →ₗ[R] R[X] where
   toFun f := f.comp (X + C r)
   map_add' _ _ := add_comp
-  map_smul' c f := by simp only [smul_eq_C_mul, C_mul_comp, RingHom.id_apply]
+  map_smul' c f := by simp [smul_eq_C_mul]
 
 theorem taylor_apply : taylor r f = f.comp (X + C r) :=
   rfl
@@ -115,6 +115,15 @@ theorem eq_zero_of_hasseDeriv_eq_zero (f : R[X]) (r : R)
   ext k
   rw [taylor_coeff, h, coeff_zero]
 
+theorem coeff_taylor_eq_of_natDegree_le {n : ℕ} (h : f.natDegree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  grind [coeff_taylor_natDegree, leadingCoeff, coeff_eq_zero_of_natDegree_lt, natDegree_taylor]
+
+theorem coeff_taylor_eq_of_degree_le {n : ℕ} (h : f.degree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  rw [← natDegree_le_iff_degree_le] at h
+  exact coeff_taylor_eq_of_natDegree_le r f h
+
 @[simp] lemma map_taylor {R S : Type*} [Semiring R] [Semiring S] (p : R[X]) (r : R) (f : R →+* S) :
     (p.taylor r).map f = (p.map f).taylor (f r) := by
   simp [taylor_apply, Polynomial.map_comp]
@@ -157,10 +166,10 @@ theorem taylor_pow (n : ℕ) : taylor r (f ^ n) = taylor r f ^ n :=
   rfl
 
 theorem taylor_taylor (f : R[X]) (r s : R) : taylor r (taylor s f) = taylor (r + s) f := by
-  simp only [taylor_apply, comp_assoc, map_add, add_comp, X_comp, C_comp, add_assoc]
+  simp [taylor_apply, comp_assoc, add_assoc]
 
 theorem taylor_eval (r : R) (f : R[X]) (s : R) : (taylor r f).eval s = f.eval (s + r) := by
-  simp only [taylor_apply, eval_comp, eval_C, eval_X, eval_add]
+  simp [taylor_apply]
 
 /-- Taylor expansion commutes with differentiation. -/
 theorem taylor_derivative (r : R) (p : R[X]) :
@@ -186,7 +195,7 @@ theorem eval_add_of_sq_eq_zero (p : R[X]) (x y : R) (hy : y ^ 2 = 0) :
 theorem aeval_add_of_sq_eq_zero {S : Type*} [CommRing S] [Algebra R S]
     (p : R[X]) (x y : S) (hy : y ^ 2 = 0) :
     p.aeval (x + y) = p.aeval x + p.derivative.aeval x * y := by
-  simp only [← eval_map_algebraMap, Polynomial.eval_add_of_sq_eq_zero _ _ _ hy, derivative_map]
+  simp [← eval_map_algebraMap, Polynomial.eval_add_of_sq_eq_zero _ _ _ hy]
 
 end CommSemiring
 
