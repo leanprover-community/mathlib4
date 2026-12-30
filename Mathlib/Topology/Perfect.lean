@@ -28,7 +28,7 @@ including a version of the Cantor-Bendixson Theorem.
 * `Perfect.splitting`: A perfect nonempty set contains two disjoint perfect nonempty subsets.
   The main inductive step in the construction of an embedding from the Cantor space to a
   perfect nonempty complete metric space.
-* `exists_countable_union_perfect_of_isClosed`: One version of the **Cantor-Bendixson Theorem**:
+* `exists_countable_union_perfect_of_isClosed`: One version of the *Cantor-Bendixson Theorem*:
   A closed set in a second countable space can be written as the union of a countable set and a
   perfect set.
 
@@ -232,11 +232,11 @@ end Preperfect
 
 section Kernel
 
-/-- The **Cantor-Bendixson Theorem**: Any closed subset of a second countable space
+/-- The *Cantor-Bendixson Theorem*: Any closed subset of a second countable space
 can be written as the union of a countable set and a perfect set. -/
 theorem exists_countable_union_perfect_of_isClosed [SecondCountableTopology X]
     (hclosed : IsClosed C) : ∃ V D : Set X, V.Countable ∧ Perfect D ∧ C = V ∪ D := by
-  obtain ⟨b, bct, _, bbasis⟩ := TopologicalSpace.exists_countable_basis X
+  obtain ⟨b, bct, -, bbasis⟩ := TopologicalSpace.exists_countable_basis X
   let v := { U ∈ b | (U ∩ C).Countable }
   let V := ⋃ U ∈ v, U
   let D := C \ V

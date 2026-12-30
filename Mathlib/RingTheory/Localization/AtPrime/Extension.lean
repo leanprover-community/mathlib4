@@ -70,13 +70,10 @@ theorem liesOver_comap_of_liesOver {T : Type*} [CommRing T] [Algebra R T] [Algeb
   exact comap_liesOver Q p <| IsScalarTower.toAlgHom R S T
 
 include p in
-theorem liesOver_map_of_liesOver [Algebra R Sₚ] [IsScalarTower R S Sₚ] [IsScalarTower R Rₚ Sₚ]
-    [P.IsPrime] :
+theorem liesOver_map_of_liesOver [Algebra R Sₚ] [IsScalarTower R S Sₚ] [IsScalarTower R Rₚ Sₚ] :
     (P.map (algebraMap S Sₚ)).LiesOver (IsLocalRing.maximalIdeal Rₚ) := by
   rw [liesOver_iff, eq_comm, ← map_eq_maximalIdeal p, over_def P p]
-  exact under_map_eq_map_under _
-    (over_def P p ▸ map_eq_maximalIdeal p Rₚ ▸ maximalIdeal.isMaximal Rₚ)
-    (isPrime_map_of_liesOver S p Sₚ P).ne_top
+  exact under_map_eq_map_under p.primeCompl P
 
 attribute [local instance] Ideal.Quotient.field
 

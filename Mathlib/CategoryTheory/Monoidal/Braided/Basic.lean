@@ -341,7 +341,7 @@ theorem leftUnitor_inv_braiding (X : C) : (λ_ X).inv ≫ (β_ (𝟙_ C) X).hom 
 @[reassoc]
 theorem rightUnitor_inv_braiding (X : C) : (ρ_ X).inv ≫ (β_ X (𝟙_ C)).hom = (λ_ X).inv := by
   apply (cancel_mono (λ_ X).hom).1
-  simp only [assoc, braiding_leftUnitor, Iso.inv_hom_id]
+  simp [braiding_leftUnitor]
 
 @[reassoc, simp]
 theorem braiding_tensorUnit_right (X : C) : (β_ X (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := by
@@ -393,7 +393,7 @@ instance (F : C ⥤ D) (G : D ⥤ E) [F.LaxBraided] [G.LaxBraided] :
     slice_lhs 2 3 =>
       rw [← CategoryTheory.Functor.map_comp, braided, CategoryTheory.Functor.map_comp]
     slice_lhs 1 2 => rw [braided]
-    simp only [Category.assoc]
+    simp
 
 /--
 Given two lax monoidal, monoidally isomorphic functors, if one is lax braided, so is the other.
@@ -646,7 +646,7 @@ theorem tensorμ_natural {X₁ X₂ Y₁ Y₂ U₁ U₂ V₁ V₂ : C} (f₁ : X
     rw [tensorHom_comp_tensorHom, comp_id f₁, ← id_comp f₁, associator_naturality,
       ← tensorHom_comp_tensorHom]
   slice_lhs 5 6 => rw [associator_inv_naturality]
-  simp only [assoc]
+  simp
 
 @[reassoc]
 theorem tensorμ_natural_left {X₁ X₂ Y₁ Y₂ : C} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (Z₁ Z₂ : C) :

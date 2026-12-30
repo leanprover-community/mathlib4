@@ -27,7 +27,7 @@ variable {𝕜 V P : Type*} [SeminormedAddCommGroup V] [NormedField 𝕜] [Norme
 namespace Affine.Triangle
 
 variable [PseudoMetricSpace P] [NormedAddTorsor V P] in
-/-- **Ceva's theorem** for a triangle, expressed in terms of multiplying distances. -/
+/-- *Ceva's theorem* for a triangle, expressed in terms of multiplying distances. -/
 lemma prod_dist_eq_prod_dist_of_mem_line_of_mem_line {t : Triangle 𝕜 P} {p : Fin 3 → P} {p' : P}
     (hp : ∀ i : Fin 3, p i ∈ line[𝕜, t.points (i + 1), t.points (i + 2)])
     (hp' : ∀ i : Fin 3, p' ∈ line[𝕜, t.points i, p i]) :
@@ -39,7 +39,7 @@ lemma prod_dist_eq_prod_dist_of_mem_line_of_mem_line {t : Triangle 𝕜 P} {p : 
     prod_eq_prod_one_sub_of_mem_line_point_lineMap hp']
 
 variable [MetricSpace P] [NormedAddTorsor V P] in
-/-- **Ceva's theorem** for a triangle, expressed using division of distances. -/
+/-- *Ceva's theorem* for a triangle, expressed using division of distances. -/
 lemma prod_dist_div_dist_eq_one_of_mem_line_of_mem_line {t : Triangle 𝕜 P} {p : Fin 3 → P} {p' : P}
     (hp0 : ∀ i, p i ≠ t.points (i + 2))
     (hp : ∀ i : Fin 3, p i ∈ line[𝕜, t.points (i + 1), t.points (i + 2)])

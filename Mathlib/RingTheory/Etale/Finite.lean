@@ -180,7 +180,7 @@ noncomputable def FiniteEtale.equivOfIsSepClosed (Ω : Type u) [Field Ω] [IsSep
       dsimp
       rw [FintypeCat.equivEquivIso_apply_hom, FintypeCat.homMk_apply]
       dsimp
-      rw [← Pi.coe_evalAlgHom Ω]
+      rw [← Pi.toRingHom_evalAlgHom Ω]
       simp [Algebra.FormallyEtale.equivPiOfIsSepClosed_comap,
         Algebra.FormallyEtale.equivPiOfIsSepClosed_self_apply] }
 

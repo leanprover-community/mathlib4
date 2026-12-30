@@ -70,7 +70,7 @@ theorem isPreprimitive_fixingSubgroup_insert_iff {a : α} {t : Set (ofStabilizer
       IsPreprimitive (fixingSubgroup (stabilizer G a) t)
         (ofFixingSubgroup (stabilizer G a) t) :=
   isPreprimitive_congr (fixingSubgroupInsertEquiv a t).surjective
-    ofFixingSubgroup_insert_map_bijective
+    ofFixingSubgroupInsertMap_bijective
 
 end Preprimitive
 
@@ -147,7 +147,7 @@ theorem isMultiplyPreprimitive_ofStabilizer
       apply IsMultiplyPreprimitive.isPreprimitive_ofFixingSubgroup M n.succ
       rw [Set.encard_insert_of_notMem, Subtype.coe_injective.encard_image, hs, Nat.cast_succ]
       aesop
-    exact IsPreprimitive.of_surjective ofFixingSubgroup_insert_map_bijective.surjective
+    exact IsPreprimitive.of_surjective ofFixingSubgroupInsertMap_bijective.surjective
 
 /-- A pretransitive action is `n.succ-`preprimitive
 iff the action of stabilizers is `n`-preprimitive. -/

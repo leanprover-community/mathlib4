@@ -18,7 +18,7 @@ supremum.
 
 ## Main definitions
 
-- `ChainCompletePartialOrder`: A partial order such that every nonempty chain has a supremum
+* `ChainCompletePartialOrder`: A partial order such that every nonempty chain has a supremum
 -/
 
 public section
@@ -31,14 +31,23 @@ variable (α) in
 structure NonemptyChain [LE α] where
   /-- The underlying set of a nonempty chain -/
   carrier : Set α
-  Nonempty' : carrier.Nonempty
-  isChain' : IsChain (· ≤ ·) carrier
+  nonempty' : carrier.Nonempty
+  isLEChain' : IsLEChain carrier
+
+@[deprecated (since := "2026-12-24")] alias NonemptyChain.Nonempty' := NonemptyChain.nonempty'
+@[deprecated (since := "2026-12-24")] alias NonemptyChain.isChain' := NonemptyChain.isLEChain'
 
 instance [LE α] : SetLike (NonemptyChain α) α where
   coe := NonemptyChain.carrier
   coe_injective _ _ := NonemptyChain.ext
 
 instance [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
+
+protected theorem NonemptyChain.nonempty [LE α] (c : NonemptyChain α) : (c : Set α).Nonempty :=
+  c.nonempty'
+
+protected theorem NonemptyChain.isLEChain [LE α] (c : NonemptyChain α) : IsLEChain (c : Set α) :=
+  c.isLEChain'
 
 variable (α) in
 /-- A chain complete partial order (CCPO) is a partial order such that every
@@ -54,6 +63,6 @@ class ChainCompletePartialOrder extends PartialOrder α where
 open ChainCompletePartialOrder
 
 instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
-  ωSup c := cSup (.mk (Set.range c) (Set.range_nonempty c) c.isChain_range)
+  ωSup c := cSup (.mk (Set.range c) (Set.range_nonempty c) c.isLEChain_range)
   le_ωSup _ i := le_cSup _ _ (Set.mem_range_self i)
   ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)

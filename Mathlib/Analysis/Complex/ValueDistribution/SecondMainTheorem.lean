@@ -40,7 +40,7 @@ If `w` keeps distance at least `c` from every point of a finite set `s`, then
 -/
 private lemma sum_posLog_inv_norm_sub_le {s : Finset 𝕜} {w : 𝕜} {c : ℝ} (hc : 0 < c)
     (h : ∀ a ∈ s, c ≤ ‖w - a‖) :
-    ∑ a ∈ s, log⁺ ‖w - a‖⁻¹ ≤ #s * log⁺ c⁻¹ := by
+    ∑ a ∈ s, log⁺ ‖w - a‖⁻¹ ≤ #s * log⁺ c⁻¹ :=
   calc ∑ a ∈ s, log⁺ ‖w - a‖⁻¹
       ≤ ∑ a ∈ s, log⁺ c⁻¹ := by
         refine sum_le_sum fun a ha ↦

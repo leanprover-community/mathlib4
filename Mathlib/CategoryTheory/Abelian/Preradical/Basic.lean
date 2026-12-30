@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 /-!
 # Preradicals
 
-A **preradical** on an abelian category `C` is a monomorphism in the functor category `C ⥤ C`
+A *preradical* on an abelian category `C` is a monomorphism in the functor category `C ⥤ C`
 with codomain `𝟭 C`, i.e. an element of `MonoOver (𝟭 C)`.
 
 ## Main definitions

@@ -437,7 +437,7 @@ theorem isClosed_range_toBCF : IsClosed (range (toBCF : C₀(X, β) → X →ᵇ
   rw [clusterPt_principal_iff] at hf
   have : Tendsto f (cocompact X) (𝓝 0) := by
     refine Metric.tendsto_nhds.mpr fun ε hε => ?_
-    obtain ⟨_, hg, g, rfl⟩ := hf (ball f (ε / 2)) (ball_mem_nhds f <| half_pos hε)
+    obtain ⟨-, hg, g, rfl⟩ := hf (ball f (ε / 2)) (ball_mem_nhds f <| half_pos hε)
     refine (Metric.tendsto_nhds.mp (zero_at_infty g) (ε / 2) (half_pos hε)).mp
       (Eventually.of_forall fun x hx => ?_)
     calc
@@ -451,6 +451,16 @@ complete space. -/
 instance instCompleteSpace [CompleteSpace β] : CompleteSpace C₀(X, β) :=
   (completeSpace_iff_isComplete_range isometry_toBCF.isUniformInducing).mpr
     isClosed_range_toBCF.isComplete
+
+theorem lipschitzWith_one_eval (x : X) : LipschitzWith 1 fun f : C₀(X, β) ↦ f x :=
+  LipschitzWith.mk_one fun _ _ => by
+    simp_rw [← dist_toBCF_eq_dist, ← toBCF_apply]
+    apply dist_coe_le_dist x
+
+/-- The evaluation map is continuous, as a joint function of `u` and `x`. -/
+instance : ContinuousEval C₀(X, β) X β where
+  continuous_eval := continuous_prod_of_continuous_lipschitzWith _ 1
+    (fun f ↦ f.continuous) lipschitzWith_one_eval
 
 end Metric
 
