@@ -200,15 +200,20 @@ theorem Set.Countable.preimage_circleMap {s : Set ℂ} (hs : s.Countable) (c : �
       mul_right_injective₀ <| ofReal_ne_zero.2 hR).preimage_cexp.preimage <|
         mul_left_injective₀ I_ne_zero).preimage ofReal_injective
 
-lemma circleMap_eq_circleMap_iff {a b R : ℝ} (c : ℂ) (h_R : R ≠ 0) :
+lemma circleMap_eq_circleMap_iff {a b R : ℝ} (c : ℂ) (hR : R ≠ 0) :
     circleMap c R a = circleMap c R b ↔ ∃ (n : ℤ), a * I = b * I + n * (2 * π * I) := by
   have : circleMap c R a = circleMap c R b ↔ (exp (a * I)).arg = (exp (b * I)).arg := by
-    simp [circleMap, ext_norm_arg_iff, h_R]
+    simp [circleMap, ext_norm_arg_iff, hR]
   simp [this, arg_eq_arg_iff, exp_eq_exp_iff_exists_int]
 
-lemma eq_of_circleMap_eq {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (h_dist : |a - b| < 2 * π)
+lemma circleMap_eq_circleMap_iff' {a b R : ℝ} (c : ℂ) (hR : R ≠ 0) :
+    circleMap c R a = circleMap c R b ↔ ∃ n : ℤ, a = b + n * (2 * π) := by
+  simp_rw [circleMap_eq_circleMap_iff c hR, ← mul_assoc, ← add_mul, mul_left_inj' I_ne_zero]
+  norm_cast
+
+lemma eq_of_circleMap_eq {a b R : ℝ} {c : ℂ} (hR : R ≠ 0) (h_dist : |a - b| < 2 * π)
     (h : circleMap c R a = circleMap c R b) : a = b := by
-  rw [circleMap_eq_circleMap_iff c h_R] at h
+  rw [circleMap_eq_circleMap_iff c hR] at h
   obtain ⟨n, hn⟩ := h
   simp only [show n * (2 * π * I) = (n * 2 * π) * I by ring, ← add_mul, mul_eq_mul_right_iff,
     I_ne_zero, or_false] at hn
@@ -221,18 +226,18 @@ lemma eq_of_circleMap_eq {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (h_dist : |a - 
 
 open scoped Interval in
 /-- `circleMap` is injective on `Ι a b` if the distance between `a` and `b` is at most `2π`. -/
-theorem injOn_circleMap_of_abs_sub_le {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (_ : |a - b| ≤ 2 * π) :
+theorem injOn_circleMap_of_abs_sub_le {a b R : ℝ} {c : ℂ} (hR : R ≠ 0) (hab : |a - b| ≤ 2 * π) :
     (Ι a b).InjOn (circleMap c R) := by
   rintro _ ⟨_, _⟩ _ ⟨_, _⟩ h
-  apply eq_of_circleMap_eq h_R _ h
+  apply eq_of_circleMap_eq hR _ h
   rw [abs_lt]
   constructor <;> linarith [max_sub_min_eq_abs' a b]
 
 /-- `circleMap` is injective on `Ico a b` if the distance between `a` and `b` is at most `2π`. -/
-theorem injOn_circleMap_of_abs_sub_le' {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (_ : b - a ≤ 2 * π) :
+theorem injOn_circleMap_of_abs_sub_le' {a b R : ℝ} {c : ℂ} (hR : R ≠ 0) (hab : b - a ≤ 2 * π) :
     (Set.Ico a b).InjOn (circleMap c R) := by
   rintro _ ⟨_, _⟩ _ ⟨_, _⟩ h
-  apply eq_of_circleMap_eq h_R _ h
+  apply eq_of_circleMap_eq hR _ h
   grind
 
 section
@@ -341,6 +346,16 @@ theorem circlePath_mem_sphere' (c : ℂ) (R : ℝ) (t : unitInterval) :
     circlePath c R t ∈ sphere c |R| := by
   simp
 
+theorem circlePath_mem_sphere (c : ℂ) (hR : 0 ≤ R) (t : unitInterval) :
+    circlePath c R t ∈ sphere c R := by
+  simpa
+
+theorem circlePath_ne_mem_ball (hw : w ∈ ball c R) (t : unitInterval) : circlePath c R t ≠ w :=
+  circleMap_ne_mem_ball hw _
+
+theorem circlePath_ne_center (hR : R ≠ 0) {t : unitInterval} : circlePath c R t ≠ c :=
+  circleMap_ne_center hR
+
 theorem circlePath_half (c : ℂ) (R : ℝ) : circlePath c R unitInterval.half = c - R := by
   rw [circlePath_apply, unitInterval.coe_half, ← circleMap_pi]
   ring_nf
@@ -358,10 +373,14 @@ theorem circlePath_three_div_four (c : ℂ) (R : ℝ) :
 /-- The circle path of radius `0` is constant. -/
 @[simp]
 theorem circlePath_zero_radius (c : ℂ) :
-    circlePath c 0 = (Path.refl c).cast (by simp) (by simp) :=
-  Path.ext <| funext fun _ ↦ congr_fun (circleMap_zero_radius c) _
+    circlePath c 0 = (Path.refl c).cast (by simp) (by simp) := by
+  ext
+  simp [circlePath]
 
-/-- The reverse of `circlePath c R` traverses the circle clockwise. -/
+theorem circlePath_neg_radius (c : ℂ) (R : ℝ) (t : unitInterval) :
+    circlePath c (-R) t = circleMap c R (2 * π * t + π) := by
+  simp [circleMap_neg_radius]
+
 theorem circlePath_symm_apply (c : ℂ) (R : ℝ) (t : unitInterval) :
     (circlePath c R).symm t = circleMap c R (-(2 * π * t)) := by
   rw [← periodic_circleMap c R]
@@ -375,10 +394,10 @@ theorem conj_circlePath (c : ℂ) (R : ℝ) (t : unitInterval) :
 /-- The image of `(0, 1]` under `circlePath c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
 theorem image_circlePath_Ioc (c : ℂ) (R : ℝ) : circlePath c R '' Ioc 0 1 = sphere c |R| := by
-  refine (image_subset_range _ _).trans (range_subset_iff.2 (circlePath_mem_sphere' c R))
-    |>.antisymm ?_
+  refine Subset.antisymm ?_ ?_
+  · exact (image_subset_range _ _).trans (range_subset_iff.2 (circlePath_mem_sphere' c R))
   rw [← image_circleMap_Ioc]
-  rintro _ ⟨θ, ⟨h₀, h₁⟩, rfl⟩
+  rintro - ⟨θ, ⟨h₀, h₁⟩, rfl⟩
   have h : 0 < θ / (2 * π) := by positivity
   have h' : θ / (2 * π) ≤ 1 := div_le_one_of_le₀ h₁ (by positivity)
   refine ⟨⟨θ / (2 * π), h.le, h'⟩, ⟨h, h'⟩, ?_⟩
@@ -386,37 +405,20 @@ theorem image_circlePath_Ioc (c : ℂ) (R : ℝ) : circlePath c R '' Ioc 0 1 = s
 
 /-- The range of `circlePath c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
-theorem range_circlePath (c : ℂ) (R : ℝ) : range (circlePath c R) = sphere c |R| :=
-  (range_subset_iff.2 (circlePath_mem_sphere' c R)).antisymm <|
-    (image_circlePath_Ioc c R).symm.trans_subset (image_subset_range _ _)
+theorem range_circlePath (c : ℂ) (R : ℝ) : range (circlePath c R) = sphere c |R| := by
+  refine Subset.antisymm ?_ ?_
+  · exact range_subset_iff.2 (circlePath_mem_sphere' c R)
+  · exact (image_circlePath_Ioc c R).symm.trans_subset (image_subset_range _ _)
 
-theorem Set.Countable.preimage_circlePath {s : Set ℂ} (hs : s.Countable) (c : ℂ) (hR : R ≠ 0) :
-    (circlePath c R ⁻¹' s).Countable :=
-  (hs.preimage_circleMap c hR).preimage <|
-    (mul_right_injective₀ Real.two_pi_pos.ne').comp Subtype.val_injective
-
-theorem continuous_circlePath_inv (hw : w ∉ sphere c |R|) :
-    Continuous fun t ↦ (circlePath c R t - w)⁻¹ := by
-  have (t : unitInterval) : circlePath c R t - w ≠ 0 :=
-    sub_ne_zero.2 (ne_of_mem_of_not_mem (circlePath_mem_sphere' c R t) hw)
-  fun_prop
-
-/-- If `R ≠ 0`, then `circlePath c R` is a simple closed path: it only meets itself at its
+/-- If `R ≠ 0`, then `circlePath c R` is almost injective; it only meets itself at its
 endpoints. -/
 theorem circlePath_eq_circlePath_iff (c : ℂ) (hR : R ≠ 0) {s t : unitInterval} :
     circlePath c R s = circlePath c R t ↔ s = t ∨ s = 0 ∧ t = 1 ∨ s = 1 ∧ t = 0 := by
   refine ⟨fun h ↦ ?_, by rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> simp⟩
-  by_cases hst : |(s : ℝ) - t| < 1
-  · left
-    have := eq_of_circleMap_eq hR (by
-      rw [← mul_sub, abs_mul, abs_of_pos Real.two_pi_pos]
-      exact mul_lt_of_lt_one_right Real.two_pi_pos hst) h
-    exact Subtype.ext (mul_left_cancel₀ Real.two_pi_pos.ne' this)
-  · right
-    have hs := s.property
-    have ht := t.property
-    simp only [Subtype.ext_iff, Icc.coe_zero, Icc.coe_one, mem_Icc] at hs ht ⊢
-    grind
+  have h' (hst : |(s : ℝ) - t| < 1) : s = t := by
+    refine Subtype.ext (mul_left_cancel₀ Real.two_pi_pos.ne' (eq_of_circleMap_eq hR ?_ h))
+    rwa [← mul_sub, abs_mul, abs_of_pos Real.two_pi_pos, mul_lt_iff_lt_one_right Real.two_pi_pos]
+  grind [Subtype.ext_iff, Icc.coe_zero, Icc.coe_one]
 
 /-- `circlePath c R` is injective away from its starting point. -/
 theorem injOn_circlePath_Ioc (c : ℂ) (hR : R ≠ 0) : (Ioc 0 1).InjOn (circlePath c R) := by
@@ -440,41 +442,42 @@ theorem eqOn_extend_circlePath (c : ℂ) (R : ℝ) :
     EqOn (circlePath c R).extend (fun t ↦ circleMap c R (2 * π * t)) unitInterval :=
   fun t ht ↦ by simp [ht]
 
+@[fun_prop]
 theorem contDiffOn_extend_circlePath (c : ℂ) (R : ℝ) {n : WithTop ℕ∞} :
     ContDiffOn ℝ n (circlePath c R).extend unitInterval :=
   ContDiff.contDiffOn (by fun_prop) |>.congr (eqOn_extend_circlePath c R)
 
-theorem hasDerivWithinAt_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (ht : t ∈ unitInterval) :
+theorem hasDerivWithinAt_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t ≤ 1) :
     HasDerivWithinAt (circlePath c R).extend (2 * π * (circleMap 0 R (2 * π * t) * I))
       unitInterval t := by
   have h := (hasDerivAt_circleMap c R (2 * π * t)).scomp t ((hasDerivAt_id t).const_mul (2 * π))
-  simpa using h.hasDerivWithinAt.congr (eqOn_extend_circlePath c R) (eqOn_extend_circlePath c R ht)
+  have h' := eqOn_extend_circlePath c R
+  simpa using h.hasDerivWithinAt.congr h' (h' ⟨h₀, h₁⟩)
 
-theorem derivWithin_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (ht : t ∈ unitInterval) :
+theorem derivWithin_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t ≤ 1) :
     derivWithin (circlePath c R).extend unitInterval t =
       2 * π * (circleMap 0 R (2 * π * t) * I) :=
-  (hasDerivWithinAt_extend_circlePath c R ht).derivWithin (uniqueDiffOn_Icc_zero_one t ht)
+  (hasDerivWithinAt_extend_circlePath c R h₀ h₁).derivWithin (uniqueDiffOn_Icc_zero_one t ⟨h₀, h₁⟩)
 
-theorem derivWithin_extend_circlePath_eq_zero_iff {t : ℝ} (ht : t ∈ unitInterval) :
+theorem derivWithin_extend_circlePath_eq_zero_iff {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t ≤ 1) :
     derivWithin (circlePath c R).extend unitInterval t = 0 ↔ R = 0 := by
-  simp [derivWithin_extend_circlePath c R ht, Real.pi_ne_zero]
+  simp [derivWithin_extend_circlePath c R h₀ h₁, Real.pi_ne_zero]
 
-theorem derivWithin_extend_circlePath_ne_zero (hR : R ≠ 0) {t : ℝ} (ht : t ∈ unitInterval) :
+theorem derivWithin_extend_circlePath_ne_zero (hR : R ≠ 0) {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t ≤ 1) :
     derivWithin (circlePath c R).extend unitInterval t ≠ 0 :=
-  mt (derivWithin_extend_circlePath_eq_zero_iff ht).1 hR
+  mt (derivWithin_extend_circlePath_eq_zero_iff h₀ h₁).1 hR
 
-theorem hasDerivAt_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (ht : t ∈ Ioo 0 1) :
+theorem hasDerivAt_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (h₀ : 0 < t) (h₁ : t < 1) :
     HasDerivAt (circlePath c R).extend (2 * π * (circleMap 0 R (2 * π * t) * I)) t :=
-  (hasDerivWithinAt_extend_circlePath c R (Ioo_subset_Icc_self ht)).hasDerivAt
-    (Icc_mem_nhds ht.1 ht.2)
+  (hasDerivWithinAt_extend_circlePath c R h₀.le h₁.le).hasDerivAt (Icc_mem_nhds h₀ h₁)
 
-theorem deriv_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (ht : t ∈ Ioo 0 1) :
+theorem deriv_extend_circlePath (c : ℂ) (R : ℝ) {t : ℝ} (h₀ : 0 < t) (h₁ : t < 1) :
     deriv (circlePath c R).extend t = 2 * π * (circleMap 0 R (2 * π * t) * I) :=
-  (hasDerivAt_extend_circlePath c R ht).deriv
+  (hasDerivAt_extend_circlePath c R h₀ h₁).deriv
 
-theorem deriv_extend_circlePath_ne_zero (hR : R ≠ 0) {t : ℝ} (ht : t ∈ Ioo 0 1) :
+theorem deriv_extend_circlePath_ne_zero (hR : R ≠ 0) {t : ℝ} (h₀ : 0 < t) (h₁ : t < 1) :
     deriv (circlePath c R).extend t ≠ 0 := by
-  rw [← derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
-  exact derivWithin_extend_circlePath_ne_zero hR (Ioo_subset_Icc_self ht)
+  rw [← derivWithin_of_mem_nhds (Icc_mem_nhds h₀ h₁)]
+  exact derivWithin_extend_circlePath_ne_zero hR h₀.le h₁.le
 
 end circlePath
