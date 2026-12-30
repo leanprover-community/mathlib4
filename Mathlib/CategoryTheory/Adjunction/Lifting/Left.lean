@@ -177,7 +177,7 @@ noncomputable def constructLeftAdjoint (h : ∀ X : B, RegularEpi (adj₁.counit
   dsimp
   -- This used to be `rw`, but we need `erw` after https://github.com/leanprover/lean4/pull/2644
   erw [Cofork.IsColimit.homIso_natural, Cofork.IsColimit.homIso_natural]
-  erw [adj₂.homEquiv_naturality_right]
+  rw [adj₂.homEquiv_naturality_right]
   simp_rw [Functor.comp_map]
   -- This used to be `simp`, but we need `cat_disch` after https://github.com/leanprover/lean4/pull/2644
   cat_disch
@@ -207,9 +207,7 @@ lemma isRightAdjoint_triangle_lift_monadic (U : B ⥤ C) [MonadicRightAdjoint U]
     [HasReflexiveCoequalizers A] [(R ⋙ U).IsRightAdjoint] : R.IsRightAdjoint := by
   let R' : A ⥤ _ := R ⋙ Monad.comparison (monadicAdjunction U)
   rsuffices : R'.IsRightAdjoint
-  · let : (R' ⋙ (Monad.comparison (monadicAdjunction U)).inv).IsRightAdjoint := by
-      infer_instance
-    refine ((Adjunction.ofIsRightAdjoint
+  · refine ((Adjunction.ofIsRightAdjoint
       (R' ⋙ (Monad.comparison (monadicAdjunction U)).inv)).ofNatIsoRight ?_).isRightAdjoint
     exact Functor.isoWhiskerLeft R (Monad.comparison _).asEquivalence.unitIso.symm ≪≫ R.rightUnitor
   let : (R' ⋙ Monad.forget (monadicAdjunction U).toMonad).IsRightAdjoint := by

@@ -95,7 +95,6 @@ works for `x = c`. -/
 theorem dist_inversion_center (c x : P) (R : ℝ) : dist (inversion c R x) c = R ^ 2 / dist x c := by
   rcases eq_or_ne x c with (rfl | hx)
   · simp
-  have : dist x c ≠ 0 := dist_ne_zero.2 hx
   simp only [inversion]
   field_simp
   simp only [sq, dist_vadd_left, norm_smul, norm_div, norm_mul, Real.norm_eq_abs, abs_mul_abs_self,
@@ -173,7 +172,7 @@ theorem dist_inversion_mul_dist_center_eq (hx : x ≠ c) (hy : y ≠ c) :
 -/
 
 include V in
-/-- **Ptolemy's inequality**: in a quadrangle `ABCD`, `|AC| * |BD| ≤ |AB| * |CD| + |BC| * |AD|`. If
+/-- *Ptolemy's inequality*: in a quadrangle `ABCD`, `|AC| * |BD| ≤ |AB| * |CD| + |BC| * |AD|`. If
 `ABCD` is a convex cyclic polygon, then this inequality becomes an equality, see
 `EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical`. -/
 theorem mul_dist_le_mul_dist_add_mul_dist (a b c d : P) :

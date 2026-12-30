@@ -207,7 +207,7 @@ lemma isCompact_setOfPred_finiteMeasure_le_of_isCompact
         ofPred_subset_ofPred, F, T]
       intro μ hμ
       rw [Measure.map_apply hf.continuous.measurable hK.measurableSet.compl]
-      refine ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
+      exact ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
   rw [this]
   apply IsCompact.image _ (by fun_prop)
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -353,7 +353,7 @@ lemma MeasureTheory.FiniteMeasure.apply_le_of_tendsto_of_isOpen [NormalSpace E]
   _ = ρ a s := by simp [integral_indicator hs.measurableSet]
   _ ≤ c := mod_cast ha
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending
 to zero, the finite measures of mass at most `C` giving mass at most `uₙ` to the complement of `Kₙ`
 form a compact set. -/
 lemma isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
@@ -504,7 +504,7 @@ lemma isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
 alias isCompact_setOf_finiteMeasure_mass_le_compl_isCompact_le :=
   isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
 zero, the finite measures of mass `C` giving mass at most `uₙ` to the complement of `Kₙ` form a
 compact set. -/
 lemma isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le {u : ℕ → ℝ≥0}
@@ -522,7 +522,7 @@ lemma isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le {u : ℕ → 
 alias isCompact_setOf_finiteMeasure_mass_eq_compl_isCompact_le :=
   isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
 zero, the probability measures giving mass at most `uₙ` to the complement of `Kₙ` form a
 compact set. -/
 lemma isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le {u : ℕ → ℝ≥0}
@@ -548,7 +548,7 @@ lemma isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le {u : ℕ
 alias isCompact_setOf_probabilityMeasure_mass_eq_compl_isCompact_le :=
   isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le
 
-/-- **Prokhorov theorem**: the closure of a tight set of probability measures is compact.
+/-- *Prokhorov theorem*: the closure of a tight set of probability measures is compact.
 We only require the space to be T2. -/
 lemma isCompact_closure_of_isTightMeasureSet {S : Set (ProbabilityMeasure E)}
     (hS : IsTightMeasureSet {((μ : ProbabilityMeasure E) : Measure E) | μ ∈ S}) :
@@ -601,7 +601,7 @@ lemma exists_measure_iUnion_gt_of_isCompact_closure
       ← NNReal.coe_le_coe, NNReal.coe_one] at hε hεbound
   by_contra! nh
   choose μ hμInS hcontradiction using nh
-  obtain ⟨μlim, _, sub, hsubmono, hμconverges⟩ :=
+  obtain ⟨μlim, -, sub, hsubmono, hμconverges⟩ :=
       hcomp.isSeqCompact (fun n ↦ subset_closure <| hμInS n)
   have Measurebound n : (μlim (⋃ (i ≤ n), U i) : ℝ) ≤ 1 - ε := calc
     (μlim (⋃ (i ≤ n), U i) : ℝ)

@@ -27,6 +27,8 @@ closure of the relevant subgroups of `Lp` are the whole space.
   in the sense that `eLpNorm (f - g) p μ` is small.
 * `MeasureTheory.MemLp.exists_hasCompactSupport_integral_rpow_sub_le`: same result, but expressed in
   terms of `∫ ‖f - g‖^p`.
+* `MeasureTheory.Lp.dense_hasCompactSupport_continuous`: in a locally compact space with a
+  regular measure, compactly supported continuous functions are dense in `Lp` when `p < ∞`.
 
 Versions with `Integrable` instead of `MemLp` are specialized to the case `p = 1`.
 Versions with `boundedContinuous` instead of `HasCompactSupport` drop the locally
@@ -159,6 +161,15 @@ theorem Integrable.exists_hasCompactSupport_integral_sub_le
     at hf ⊢
   simpa using hf.exists_hasCompactSupport_integral_rpow_sub_le zero_lt_one hε
 
+theorem Lp.dense_hasCompactSupport_continuous [R1Space X] [WeaklyLocallyCompactSpace X]
+    [μ.Regular] [Fact (1 ≤ p)] (hp : p ≠ ∞) :
+    Dense {f : Lp E p μ | ∃ g : X → E, f =ᵐ[μ] g ∧ HasCompactSupport g ∧ Continuous g} := by
+  intro f
+  refine (mem_closure_iff_nhds_basis Metric.nhds_basis_closedEBall).mpr fun ε hε ↦ ?_
+  obtain ⟨g, hg₁, hg₂, hg₃, hg₄⟩ := (Lp.memLp f).exists_hasCompactSupport_eLpNorm_sub_le hp hε.ne'
+  refine ⟨hg₄.toLp g, ⟨g, hg₄.coeFn_toLp, hg₁, hg₃⟩, ?_⟩
+  rwa [Metric.mem_closedEBall', ← Lp.toLp_coeFn f (Lp.memLp f), Lp.edist_toLp_toLp]
+
 variable [NormalSpace X]
 
 /-- A variant of Urysohn's lemma, `ℒ^p` version, for an outer regular measure `μ`:
@@ -206,7 +217,7 @@ theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠
     · simp [hgv hv, show x ∉ s from fun h => hv (hsv h)]
   have gc_support : (Function.support fun x : X => g x • c) ⊆ v := by
     refine Function.support_subset_iff'.2 fun x hx => ?_
-    simp only [hgv hx, Pi.zero_apply, zero_smul]
+    simp [hgv hx]
   have gc_mem : MemLp (fun x => g x • c) p μ := by
     refine MemLp.smul ?_ (memLp_top_const _) (p := p) (q := ∞)
     refine MemLp.mono' (g := v.indicator fun _x ↦ (1 : ℝ)) ?_ g.continuous.aestronglyMeasurable ?_

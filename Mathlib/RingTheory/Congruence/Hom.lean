@@ -194,7 +194,7 @@ theorem lift_unique (H : c ≤ ker f) (g : c.Quotient →+* P) (Hg : g.comp c.mk
 of a ring congruence relation induce a surjective homomorphism on the quotient. -/
 theorem lift_surjective_iff {h : c ≤ ker f} :
     Surjective (c.lift f h) ↔ Surjective f := by
-  refine ⟨fun H ↦ (Quot.surjective_lift fun x x_1 h_1 ↦ h h_1).mp H,
+  exact ⟨fun H ↦ (Quot.surjective_lift fun x x_1 h_1 ↦ h h_1).mp H,
     fun H ↦ AddCon.lift_surjective_of_surjective h H⟩
 
 /-- Surjective ring homomorphisms constant on the equivalence classes
@@ -214,7 +214,7 @@ theorem lift_injective_iff {h : c ≤ ker f} :
 theorem lift_bijective_iff {h : c ≤ ker f} :
     Function.Bijective (c.lift f h) ↔ c = ker f ∧ Surjective f := by
   unfold Function.Bijective
-  simp only [lift_injective_iff, lift_surjective_iff]
+  simp [lift_injective_iff, lift_surjective_iff]
 
 /-- Given a ring homomorphism `f` from `M` to `P`, the kernel of `f` is the
 unique ring congruence relation on `M` whose induced map from the quotient of
@@ -280,7 +280,7 @@ on the quotient by `f`'s kernel has the same image as `f`. -/
 
 variable (c)
 
-/-- The **first isomorphism theorem for semirings**. -/
+/-- The *first isomorphism theorem for semirings*. -/
 noncomputable def quotientKerEquivRangeS (f : M →+* P) :
     (ker f).Quotient ≃+* f.rangeS where
   __ := RingHom.codRestrict (kerLift f) _ _
@@ -338,12 +338,12 @@ set_option backward.isDefEq.respectTransparency false in
 /-- This version infers the surjectivity of the function from a RingEquiv function -/
 @[simp] lemma comapQuotientEquivOfSurj_symm_mk' (c : RingCon M) (f : N ≃+* M)
     {d : RingCon N} (hcd : d = c.comap f) (x : N) :
-    (comapQuotientEquivOfSurj c (f : N →+* M) f.surjective hcd).symm ⟦f x⟧ = ↑x := by
+    (comapQuotientEquivOfSurj c f.toRingHom f.surjective hcd).symm ⟦f x⟧ = ↑x := by
   convert! RingEquiv.symm_apply_apply _ _
   rw [comapQuotientEquivOfSurj_mk]
   rfl
 
-/-- The **second isomorphism theorem for semirings**. -/
+/-- The *second isomorphism theorem for semirings*. -/
 noncomputable def comapQuotientEquivRangeS (f : N →+* M)
     {d : RingCon N} (hcd : d = comap c f) :
     d.Quotient ≃+* RingHom.rangeS (c.mk'.comp f) :=
@@ -360,7 +360,7 @@ noncomputable def comapQuotientEquivRangeS (f : N →+* M)
       (⟨f x, RingHom.mem_rangeS_self (c.mk'.comp f) x ⟩) = x := by
   simp [RingEquiv.symm_apply_eq]
 
-/-- The **third isomorphism theorem for (semi-)rings**. -/
+/-- The *third isomorphism theorem for (semi-)rings*. -/
 def quotientQuotientEquivQuotient (c d : RingCon M) (h : c ≤ d) :
     (RingCon.ker (c.map d h)).Quotient ≃+* d.Quotient :=
   { Setoid.quotientQuotientEquivQuotient c.toSetoid d.toSetoid h with
@@ -412,12 +412,12 @@ on the quotient by `f`'s kernel has the same image as `f`. -/
 
 variable (c)
 
-/-- The **first isomorphism theorem for rings**. -/
+/-- The *first isomorphism theorem for rings*. -/
 noncomputable def quotientKerEquivRange (f : M →+* P) :
     (ker f).Quotient ≃+* f.range :=
   quotientKerEquivRangeS f
 
-/-- The **second isomorphism theorem for rings**. -/
+/-- The *second isomorphism theorem for rings*. -/
 noncomputable def comapQuotientEquivRange (f : N →+* M) {d : RingCon N} (hcd : d = c.comap f) :
     d.Quotient ≃+* RingHom.range (c.mk'.comp f) :=
   c.comapQuotientEquivRangeS f hcd
@@ -476,8 +476,13 @@ def liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
   { c.lift f H with
     commutes' r := AlgHomClass.commutes ↑f r }
 
+theorem toRingHom_liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
+    (c.liftₐ f H).toRingHom = c.lift f.toRingHom H :=
+  rfl
+
+@[deprecated toRingHom_liftₐ +typeChanged (since := "2026-12-11")]
 theorem liftₐ_coe_toRingHom (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
-    (c.liftₐ f H).toRingHom = c.lift f H :=
+    (c.liftₐ f H).toRingHom = c.lift (.ofClass f) H :=
   rfl
 
 theorem coe_liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
@@ -507,7 +512,7 @@ theorem Quotient.hom_extₐ {f g : c.Quotient →ₐ[R] P}
 /-- `liftₐ` as an equivalence. -/
 @[simps]
 def liftₐEquiv (c : RingCon M) :
-    { f : M →ₐ[R] P // c ≤ ker (f : M →+* P)} ≃ (c.Quotient →ₐ[R] P) where
+    { f : M →ₐ[R] P // c ≤ ker f.toRingHom} ≃ (c.Quotient →ₐ[R] P) where
   toFun f := liftₐ c f.val f.property
   invFun F := ⟨F.comp (c.mkₐ R), fun x y h => congr(F $(Quotient.sound h))⟩
 
@@ -562,9 +567,9 @@ on the quotient by `f`'s kernel has the same image as `f`. -/
 
 variable (c)
 
-/-- The **first isomorphism theorem for algebra morphisms**. -/
+/-- The *first isomorphism theorem for algebra morphisms*. -/
 noncomputable def quotientKerEquivRangeₐ (f : M →ₐ[R] P) :
-    (ker (f : M →+* P)).Quotient ≃ₐ[R] f.range where
+    (ker f.toRingHom).Quotient ≃ₐ[R] f.range where
   __ := AlgHom.codRestrict (kerLiftₐ f) _ _
   __ := quotientKerEquivRangeS f.toRingHom
 
@@ -578,10 +583,10 @@ theorem coe_quotientKerEquivRangeₐ_mkₐ (f : M →ₐ[R] P) (x : M) :
   rfl
 
 theorem quotientKerEquivRangeₐ_comp_mkₐ (φ : M →ₐ[R] N) :
-    ((quotientKerEquivRangeₐ φ).toAlgHom.comp ((ker (φ : M →+* N)).mkₐ R)) = φ.rangeRestrict :=
+    ((quotientKerEquivRangeₐ φ).toAlgHom.comp ((ker φ.toRingHom).mkₐ R)) = φ.rangeRestrict :=
   rfl
 
-/-- The **second isomorphism theorem for algebras**. -/
+/-- The *second isomorphism theorem for algebras*. -/
 noncomputable def comapQuotientEquivRangeₐ (f : N →ₐ[R] M) {d : RingCon N} (h : d = comap c f) :
     d.Quotient ≃ₐ[R] AlgHom.range ((c.mkₐ _).comp f) :=
   (RingCon.congrₐ R .refl (h.trans comap_eq)).trans <| quotientKerEquivRangeₐ ((c.mkₐ _).comp f)
@@ -602,9 +607,9 @@ theorem comapQuotientEquivRangeₐ_mk (f : N →ₐ[R] M) {d : RingCon N} (h : d
 
 variable (R)
 
-/-- The **third isomorphism theorem for algebras**. -/
+/-- The *third isomorphism theorem for algebras*. -/
 def quotientQuotientEquivQuotientₐ {c d : RingCon M} (h : c ≤ d) :
-    (RingCon.ker (factorₐ R h : c.Quotient →+* d.Quotient)).Quotient ≃ₐ[R] d.Quotient :=
+    (RingCon.ker (factorₐ R h).toRingHom).Quotient ≃ₐ[R] d.Quotient :=
   .ofCommutes (quotientQuotientEquivQuotient c d h) fun _ ↦ by rfl
 
 @[simp]

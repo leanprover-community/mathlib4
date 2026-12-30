@@ -180,7 +180,7 @@ theorem dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO {f : E → F} {c z : E} 
   rw [map_sub] at hgf
   simpa [hgf, h, dist_eq_norm_sub] using schwarz_aux hdiff hmaps hn hmem
 
-/-- The **Schwarz Lemma**. Let `f : E → F` be a complex analytic function
+/-- The *Schwarz Lemma*. Let `f : E → F` be a complex analytic function
 on an open ball with center `c` and radius `R₁`.
 If `f` sends this ball to a closed ball with center `f c` and radius `R₂`,
 then for any `z` in the former ball we have `dist (f z) (f c) ≤ (R₂ / R₁) * dist z c`.
@@ -193,7 +193,7 @@ theorem dist_le_div_mul_dist_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c
       (ball_mem_nhds _ <| nonempty_ball.mp ⟨_, hz⟩) |>.sub_const (f c)
   · simp [field]
 
-/-- The **Schwarz Lemma**. Let `f : E → F` be a complex analytic function
+/-- The *Schwarz Lemma*. Let `f : E → F` be a complex analytic function
 on an open ball with center `c` and positive radius `R₁`.
 If `f` sends this ball to a closed ball with center `f c` and radius `R₂`,
 then the norm of the Fréchet derivative of `f` at `c` is at most `R₂ / R₁`.
@@ -202,11 +202,11 @@ theorem norm_fderiv_le_div_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R
     (h_maps : MapsTo f (ball c R₁) (closedBall (f c) R₂)) (h₀ : 0 < R₁) :
     ‖fderiv ℂ f c‖ ≤ R₂ / R₁ := by
   have : 0 ≤ R₂ := nonempty_closedBall.mp <| h_maps.nonempty <| nonempty_ball.mpr h₀
-  refine norm_fderiv_le_of_lip' _ (by positivity) ?_
+  refine norm_fderiv_le_of_lip _ (by positivity) ?_
   filter_upwards [ball_mem_nhds _ h₀] with z hz
   simpa [dist_eq_norm_sub] using dist_le_div_mul_dist_of_mapsTo_ball hd h_maps hz
 
-/-- The **Schwarz Lemma**. Let `f : E → F` be a complex analytic function
+/-- The *Schwarz Lemma*. Let `f : E → F` be a complex analytic function
 on an open ball with center `c`.
 If `f` sends this ball to a closed ball with center `f c` and the same radius,
 then for any `z` in the former ball we have `dist (f z) (f c) ≤ dist z c`.
@@ -216,7 +216,7 @@ theorem dist_le_dist_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R))
     dist (f z) (f c) ≤ dist z c := by
   simpa [(nonempty_ball.1 ⟨z, hz⟩).ne'] using dist_le_div_mul_dist_of_mapsTo_ball hd h_maps hz
 
-/-- The **Schwarz Lemma**. Let `f : E → F` be a complex analytic function
+/-- The *Schwarz Lemma*. Let `f : E → F` be a complex analytic function
 on an open ball with center `c` and a positive radius.
 If `f` sends this ball to a closed ball with center `f c` and the same radius,
 then the norm of the Fréchet derivative of `f` at `c` is at most one.
@@ -226,7 +226,7 @@ theorem norm_fderiv_le_one_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R
     ‖fderiv ℂ f c‖ ≤ 1 := by
   simpa [hR.ne'] using norm_fderiv_le_div_of_mapsTo_ball hd h_maps hR
 
-/-- The **Schwarz Lemma**.
+/-- The *Schwarz Lemma*.
 Let `f : E → F` be a complex analytic on an open ball with center at the origin.
 If `f` sends this ball to the closed ball with center `0` of the same radius and `f 0 = 0`,
 then for any point `z` of this disk we have `‖f z‖ ≤ ‖z‖`. -/
@@ -242,7 +242,7 @@ section DimOne
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {R R₁ R₂ : ℝ} {f : ℂ → E}
   {c z z₀ : ℂ}
 
-/-- The **Schwarz Lemma**: if `f : ℂ → E` is complex analytic
+/-- The *Schwarz Lemma*: if `f : ℂ → E` is complex analytic
 on an open disk with center `c` and a positive radius `R₁`,
 and it sends this disk to a closed ball with center `f c` and radius `R₂`,
 then the norm of the derivative of `f` at `c` is at most the ratio `R₂ / R₁`. -/
@@ -252,7 +252,7 @@ theorem norm_deriv_le_div_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R�
   rw [norm_deriv_eq_norm_fderiv]
   exact norm_fderiv_le_div_of_mapsTo_ball hd h_maps h₀
 
-/-- The **Schwarz Lemma**: if `f : ℂ → E` is complex analytic
+/-- The *Schwarz Lemma*: if `f : ℂ → E` is complex analytic
 on an open disk with center `c` and a positive radius `R₁`,
 and it sends this disk to a closed ball with center `f c` and radius the same radius,
 then the norm of the derivative of `f` at the center of this disk is at most `1`.
@@ -261,7 +261,7 @@ theorem norm_deriv_le_one_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R)
     (h_maps : MapsTo f (ball c R) (closedBall (f c) R)) (h₀ : 0 < R) : ‖deriv f c‖ ≤ 1 :=
   (norm_deriv_le_div_of_mapsTo_ball hd h_maps h₀).trans_eq (div_self h₀.ne')
 
-/-- Two cases of the **Schwarz Lemma** (derivative and distance), merged together.
+/-- Two cases of the *Schwarz Lemma* (derivative and distance), merged together.
 
 If `f : ℂ → E` is a complex analytic function on an open ball `ball c R₁`
 hat sends it to a closed ball `closedBall (f c) R₂`, then the norm of `dslope f c z`,
@@ -278,7 +278,7 @@ theorem norm_dslope_le_div_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R
     · exact dist_le_div_mul_dist_of_mapsTo_ball hd h_maps hz
     · simpa
 
-/-- Equality case in the **Schwarz Lemma**: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
+/-- Equality case in the *Schwarz Lemma*: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
 if `‖dslope f c z₀‖ = R₂ / R₁` holds at a point in the ball
 then the map `f` is affine with slope `dslope f c z₀`.
 
@@ -318,25 +318,26 @@ theorem affine_of_mapsTo_ball_of_norm_dslope_eq_div [StrictConvexSpace ℝ E]
       using norm_eqOn_of_isPreconnected_of_isMaxOn (convex_ball c R₁).isPreconnected
         isOpen_ball (g_diff.add_const (g z₀)) h_z₀ g_max.norm_add_self hz
   have : dslope f c z = dslope f c z₀ := eq_of_norm_eq_of_norm_add_eq heq <| by
-    simp only [heq, SameRay.rfl.norm_add, heq_add]
+    simp [heq, SameRay.rfl.norm_add, heq_add]
   simp [← this]
 
-/-- Equality case in the **Schwarz Lemma**: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
+/-- Equality case in the *Schwarz Lemma*: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
 if there exists a point `z₀` in the ball such that `‖dslope f c z₀‖ = R₂ / R₁`,
 then the map `f` is affine with the absolute value of the slope equal to `R₂ / R₁`.
 
 This is an existence version of `affine_of_mapsTo_ball_of_norm_dslope_eq_div` above.
-
-TODO: once the deprecated alias `affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div` is gone,
-rename this theorem to `affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div`.
 -/
-theorem affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div'
+theorem affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div
     [StrictConvexSpace ℝ E] (hd : DifferentiableOn ℂ f (ball c R₁))
     (h_maps : Set.MapsTo f (ball c R₁) (closedBall (f c) R₂))
     (h_z₀ : ∃ z₀ ∈ ball c R₁, ‖dslope f c z₀‖ = R₂ / R₁) :
     ∃ C : E, ‖C‖ = R₂ / R₁ ∧ Set.EqOn f (fun z => f c + (z - c) • C) (ball c R₁) :=
   let ⟨z₀, h_z₀, h_eq⟩ := h_z₀
   ⟨dslope f c z₀, h_eq, affine_of_mapsTo_ball_of_norm_dslope_eq_div hd h_maps h_z₀ h_eq⟩
+
+@[deprecated (since := "2026-11-23")]
+alias affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div' :=
+  Complex.affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div
 
 end DimOne
 

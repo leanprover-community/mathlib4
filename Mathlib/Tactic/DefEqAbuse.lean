@@ -11,7 +11,7 @@ public import Mathlib.Init
 /-!
 # The `#defeq_abuse` tactic and command combinators
 
-**WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking changes to
+*WARNING:* `#defeq_abuse` is an experimental tool intended to assist with breaking changes to
 transparency handling (associated with `backward.isDefEq.respectTransparency`). Its syntax may
 change at any time, and it may not behave as expected. Please report unexpected behavior
 [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
@@ -219,7 +219,7 @@ partial def findTransitionFailures (permSuccesses : Std.HashSet String)
 
 /-- Within a synthesis trace, find failing `apply @Instance to Goal` nodes
 and their `isDefEq` transition failures.
-Once https://github.com/leanprover/lean4/pull/12699 is available, the `headerStr.contains "apply"`
+Once {url}`https://github.com/leanprover/lean4/pull/12699` is available, the `headerStr.contains "apply"`
 check can be replaced with ``td.cls == `Meta.synthInstance.apply``. -/
 partial def findSynthAppFailures (permSuccesses permFailures : Std.HashSet String)
     (msg : MessageData) : BaseIO (Array (MessageData × Array MessageData)) :=
@@ -250,7 +250,7 @@ partial def findSynthFailures (permSuccesses permFailures : Std.HashSet String)
     else return .ascend
 
 /-- Collect instance names from successful `apply @Instance to Goal` trace nodes.
-Once https://github.com/leanprover/lean4/pull/12699 is available, the `headerStr.contains "apply"`
+Once {url}`https://github.com/leanprover/lean4/pull/12699` is available, the `headerStr.contains "apply"`
 check can be replaced with ``td.cls == `Meta.synthInstance.apply``. -/
 partial def findSynthSuccessApps (msg : MessageData) : BaseIO (Std.HashSet String) :=
   msg.visitTraceNodesM fun td header children => do
@@ -299,7 +299,7 @@ def analyzeTraces (strictMsgs permMsgs : Array MessageData) (includeSynth : Bool
 (e.g. `"⊤ =?= ⊤"` or `"Quiver C =?= Quiver C"`).
 Comparison is whitespace-insensitive to handle cases where LHS and RHS are semantically identical
 but rendered with different line breaks or spacing.
-TODO: once https://github.com/leanprover/lean4/pull/12698 is available, refactor to use
+TODO: once {url}`https://github.com/leanprover/lean4/pull/12698` is available, refactor to use
 `TraceData.result?` and compare the LHS/RHS `Expr`s structurally instead of string-matching. -/
 def isIdenticalSidesStr (raw : String) : Bool :=
   if let [lhs, rhs] := raw.splitOn " =?= " then
@@ -362,7 +362,7 @@ def reportDefEqAbuse {m : Type → Type} [Monad m] [MonadLog m] [AddMessageConte
         The following isDefEq checks are the root causes of the failure:\n{failureList}"
 
 /--
-> **WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking
+> *WARNING:* `#defeq_abuse` is an experimental tool intended to assist with breaking
 changes to transparency handling. Its syntax may change at any time, and it may not behave as
 expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
 
@@ -430,7 +430,7 @@ elab (name := defeqAbuse) "#defeq_abuse " "in " tac:tactic : tactic => withMainC
           evalTactic tac
 
 /--
-> **WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking
+> *WARNING:* `#defeq_abuse` is an experimental tool intended to assist with breaking
 changes to transparency handling. Its syntax may change at any time, and it may not behave as
 expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
 

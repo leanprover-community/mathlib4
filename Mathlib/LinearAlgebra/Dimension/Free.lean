@@ -126,7 +126,7 @@ theorem exists_linearMap_injective_of_linearIndependent_of_lift_rank_le
   replace cnd := (Cardinal.lift_le.2 B.linearIndependent.cardinal_le_rank).trans cnd
   rw [Cardinal.lift_mk_le'] at cnd
   rcases cnd with ⟨i, hi⟩
-  refine ⟨B.constr ℕ (v ∘ i), B.injective_constr_of_linearIndependent (hv.comp _ hi)⟩
+  exact ⟨B.constr ℕ (v ∘ i), B.injective_constr_of_linearIndependent (hv.comp _ hi)⟩
 
 theorem exists_linearMap_injective_of_linearIndependent_of_rank_le
     {ι : Type v} {v : ι → N} (hv : LinearIndependent R v) (cnd : Module.rank R M ≤ #ι) :
@@ -248,7 +248,7 @@ alias LinearEquiv.nonempty_equiv_iff_rank_eq := Module.nonempty_linearEquiv_iff_
 theorem FiniteDimensional.nonempty_linearEquiv_of_finrank_eq
     [Module.Finite R M] [Module.Finite R M'] (cond : finrank R M = finrank R M') :
     Nonempty (M ≃ₗ[R] M') :=
-  nonempty_linearEquiv_of_lift_rank_eq <| by simp only [← finrank_eq_rank, cond, lift_natCast]
+  nonempty_linearEquiv_of_lift_rank_eq <| by simp [← finrank_eq_rank, cond]
 
 /-- Two finite and free modules are isomorphic if and only if they have the same (finite) rank. -/
 theorem FiniteDimensional.nonempty_linearEquiv_iff_finrank_eq [Module.Finite R M]

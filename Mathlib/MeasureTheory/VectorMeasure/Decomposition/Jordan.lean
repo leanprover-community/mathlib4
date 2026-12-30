@@ -216,7 +216,7 @@ theorem toJordanDecomposition_spec (s : SignedMeasure α) :
   obtain ⟨hi₁, hi₂, hi₃⟩ := s.exists_compl_positive_negative.choose_spec
   exact ⟨i, hi₁, hi₂, hi₃, rfl, rfl⟩
 
-/-- **The Jordan decomposition theorem**: Given a signed measure `s`, there exists a pair of
+/-- *The Jordan decomposition theorem*: Given a signed measure `s`, there exists a pair of
 mutually singular measures `μ` and `ν` such that `s = μ - ν`. In this case, the measures `μ`
 and `ν` are given by `s.toJordanDecomposition.posPart` and
 `s.toJordanDecomposition.negPart` respectively.

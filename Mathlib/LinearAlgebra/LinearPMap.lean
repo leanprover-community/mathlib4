@@ -468,7 +468,7 @@ instance instInvolutiveNeg : InvolutiveNeg (E →ₛₗ.[σ] F) :=
   ⟨fun f => by
     ext x y hxy
     · rfl
-    · simp only [LinearPMap.neg_apply, neg_neg]⟩
+    · simp⟩
 
 section Add
 
@@ -487,7 +487,7 @@ instance instAddSemigroup : AddSemigroup (E →ₛₗ.[σ] F) :=
   ⟨fun f g h => by
     ext x y hxy
     · simp only [add_domain, inf_assoc]
-    · simp only [LinearPMap.add_apply, add_assoc]⟩
+    · simp [LinearPMap.add_apply, add_assoc]⟩
 
 instance instAddZeroClass : AddZeroClass (E →ₛₗ.[σ] F) where
   zero_add := fun f => by
@@ -510,7 +510,7 @@ instance instAddCommMonoid : AddCommMonoid (E →ₛₗ.[σ] F) :=
   ⟨fun f g => by
     ext x y hxy
     · simp only [add_domain, inf_comm]
-    · simp only [LinearPMap.add_apply, add_comm]⟩
+    · simp [LinearPMap.add_apply, add_comm]⟩
 
 end Add
 
@@ -839,7 +839,7 @@ theorem graph_map_fst_eq_domain [Module R F] (f : E →ₗ.[R] F) :
   simp only [Submodule.mem_map, mem_graph_iff, Subtype.exists, exists_and_left, exists_eq_left,
     LinearMap.fst_apply, Prod.exists, exists_and_right, exists_eq_right]
   constructor <;> intro h
-  · rcases h with ⟨x, hx, _⟩
+  · rcases h with ⟨x, hx, -⟩
     exact hx
   · use f ⟨x, h⟩
     simp only [h, exists_const]

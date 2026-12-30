@@ -512,6 +512,10 @@ def mapAddMonoidHom : MvPowerSeries σ R →+ MvPowerSeries σ S where
   map_zero' := funext fun _ => f.map_zero
   map_add' _ _ := funext fun _ => f.map_add _ _
 
+theorem mapAddMonoidHom_apply (φ : MvPowerSeries σ R) (n : σ →₀ ℕ) :
+    mapAddMonoidHom f φ n = f (φ n) :=
+  rfl
+
 @[simp]
 theorem mapAddMonoidHom_id : mapAddMonoidHom (σ := σ) (AddMonoidHom.id R) = AddMonoidHom.id _ :=
   rfl
@@ -525,7 +529,11 @@ theorem mapAddMonoidHom_mapAddMonoidHom (p : MvPowerSeries σ R) :
     mapAddMonoidHom g (mapAddMonoidHom f p) = mapAddMonoidHom (g.comp f) p :=
   rfl
 
-variable {R S : Type*} [Semiring R] [Semiring S] (f : R →+ S)
+end MapAddMonoidHom
+
+section Semiring
+
+variable {S : Type*} [Semiring R] [Semiring S] (f : R →+ S)
 
 @[simp]
 theorem coeff_mapAddMonoidHom (n : σ →₀ ℕ) (φ : MvPowerSeries σ R) :
@@ -548,7 +556,7 @@ theorem mapAddMonoidHom_monomial (n : σ →₀ ℕ) (a : R) :
 theorem mapAddMonoidHom_C (a : R) : mapAddMonoidHom (σ := σ) f (C a) = C (f a) :=
   mapAddMonoidHom_monomial _ _ _
 
-end MapAddMonoidHom
+end Semiring
 
 section LMap
 
@@ -607,22 +615,17 @@ section Map
 variable {S T : Type*} [Semiring R] [Semiring S] [Semiring T]
 variable (f : R →+* S) (g : S →+* T)
 
-lemma mapAddMonoidHom_one : mapAddMonoidHom (σ := σ) f.toAddMonoidHom 1 = 1 := by
-  classical
-  ext n
-  simp [coeff_one, apply_ite f]
-
-lemma mapAddMonoidHom_mul (φ ψ : MvPowerSeries σ R) :
-    mapAddMonoidHom f.toAddMonoidHom (φ * ψ) = mapAddMonoidHom f φ * mapAddMonoidHom f ψ := by
-  classical
-  ext n
-  simp [coeff_mul]
-
 /-- The map between multivariate formal power series induced by a map on the coefficients. -/
 def map : MvPowerSeries σ R →+* MvPowerSeries σ S where
   __ := mapAddMonoidHom f.toAddMonoidHom
-  map_one' := mapAddMonoidHom_one f
-  map_mul' := mapAddMonoidHom_mul f
+  map_one' := by
+    classical
+    ext n
+    simp [coeff_one, apply_ite f]
+  map_mul' φ ψ := by
+    classical
+    ext n
+    simp [coeff_mul]
 
 @[simp]
 theorem map_id : map (σ := σ) (RingHom.id R) = RingHom.id _ :=
@@ -641,10 +644,8 @@ theorem constantCoeff_map (φ : MvPowerSeries σ R) :
   rfl
 
 @[simp]
-theorem map_monomial (n : σ →₀ ℕ) (a : R) : map f (monomial n a) = monomial n (f a) := by
-  classical
-  ext m
-  simp [coeff_monomial, apply_ite f]
+theorem map_monomial (n : σ →₀ ℕ) (a : R) : map f (monomial n a) = monomial n (f a) :=
+  mapAddMonoidHom_monomial f.toAddMonoidHom _ _
 
 @[simp]
 theorem map_C (a : R) : map (σ := σ) f (C a) = C (f a) :=
@@ -654,9 +655,12 @@ theorem map_C (a : R) : map (σ := σ) f (C a) = C (f a) :=
 theorem map_X (s : σ) : map f (X s) = X s := by simp [MvPowerSeries.X]
 
 @[simp]
-theorem map_map (p : MvPowerSeries σ R) : map g (map f p) = map (g.comp f) p := by
-  ext n
-  simp
+theorem map_map (p : MvPowerSeries σ R) : map g (map f p) = map (g.comp f) p :=
+  rfl
+
+theorem toAddMonoidHom_map :
+    (map (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=
+  rfl
 
 theorem toAddMonoidHom_map :
     (map (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=
@@ -891,10 +895,7 @@ theorem algebraMap_apply {r : R} :
 def mapAlgHom (φ : A →ₐ[R] B) :
     MvPowerSeries σ A →ₐ[R] MvPowerSeries σ B where
   toRingHom := MvPowerSeries.map φ
-  commutes' r := by
-    simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-      MonoidHom.coe_ofClass, MvPowerSeries.algebraMap_apply, map_C, RingHom.coe_coe,
-      AlgHom.commutes]
+  commutes' r := by simp [MvPowerSeries.algebraMap_apply]
 
 theorem mapAlgHom_apply (φ : A →ₐ[R] B) (f : MvPowerSeries σ A) :
     mapAlgHom (σ := σ) φ f = MvPowerSeries.map φ f := rfl
@@ -1092,7 +1093,7 @@ namespace MvPowerSeries
 variable {σ R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : MvPowerSeries σ R)
 
 instance algebraMvPolynomial : Algebra (MvPolynomial σ R) (MvPowerSeries σ A) :=
-  RingHom.toAlgebra (MvPolynomial.coeToMvPowerSeries.algHom A).toRingHom
+  (MvPolynomial.coeToMvPowerSeries.algHom A).toAlgebra
 
 instance algebraMvPowerSeries : Algebra (MvPowerSeries σ R) (MvPowerSeries σ A) :=
   (map (algebraMap R A)).toAlgebra

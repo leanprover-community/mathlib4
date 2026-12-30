@@ -46,22 +46,22 @@ def quotientSpanEquivZMod (a : ℤ) : ℤ ⧸ Ideal.span ({a} : Set ℤ) ≃+* Z
 
 @[simp]
 theorem quotientSpanNatEquivZMod_comp_Quotient_mk (n : ℕ) :
-    (Int.quotientSpanNatEquivZMod n : _ →+* _).comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
+    (Int.quotientSpanNatEquivZMod n).toRingHom.comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
       Int.castRingHom (ZMod n) := rfl
 
 @[simp]
 theorem quotientSpanNatEquivZMod_comp_castRingHom (n : ℕ) :
-    ((Int.quotientSpanNatEquivZMod n).symm : _ →+* _).comp (Int.castRingHom (ZMod n)) =
+    (Int.quotientSpanNatEquivZMod n).symm.toRingHom.comp (Int.castRingHom (ZMod n)) =
       Ideal.Quotient.mk (Ideal.span {(n : ℤ)}) := by ext; simp
 
 @[simp]
 theorem quotientSpanEquivZMod_comp_Quotient_mk (n : ℤ) :
-    (Int.quotientSpanEquivZMod n : _ →+* _).comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
+    (Int.quotientSpanEquivZMod n).toRingHom.comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
       Int.castRingHom (ZMod n.natAbs) := rfl
 
 @[simp]
 theorem quotientSpanEquivZMod_comp_castRingHom (n : ℤ) :
-    ((Int.quotientSpanEquivZMod n).symm : _ →+* _).comp (Int.castRingHom (ZMod n.natAbs)) =
+    (Int.quotientSpanEquivZMod n).symm.toRingHom.comp (Int.castRingHom (ZMod n.natAbs)) =
       Ideal.Quotient.mk (Ideal.span {(n : ℤ)}) := by ext; simp
 
 instance {n : ℤ} [NeZero n] : Finite (ℤ ⧸ Ideal.span {n}) :=
@@ -73,7 +73,7 @@ noncomputable section ChineseRemainder
 open Ideal
 
 open scoped Function in -- required for scoped `on` notation
-/-- The **Chinese remainder theorem**, elementary version for `ZMod`. See also
+/-- The *Chinese remainder theorem*, elementary version for `ZMod`. See also
 `Mathlib/Data/ZMod/Basic.lean` for versions involving only two numbers. -/
 def ZMod.prodEquivPi {ι : Type*} [Fintype ι] (a : ι → ℕ)
     (coprime : Pairwise (Nat.Coprime on a)) : ZMod (∏ i, a i) ≃+* Π i, ZMod (a i) :=
@@ -92,7 +92,7 @@ theorem ZMod.prodEquivPi_apply {ι : Type*} [Fintype ι] (a : ι → ℕ)
   congr($(Subsingleton.elim ((Pi.evalRingHom (fun _ ↦ ZMod _) i).comp
     (prodEquivPi a coprime).toRingHom) _) b)
 
-/-- The **Chinese remainder theorem**, version for `ZMod n`. -/
+/-- The *Chinese remainder theorem*, version for `ZMod n`. -/
 def ZMod.equivPi (hn : n ≠ 0) :
     ZMod n ≃+* Π (p : n.primeFactors), ZMod (p ^ (n.factorization p)) :=
   (ringEquivCongr <| Nat.prod_primeFactors_coe_pow_factorization hn).trans

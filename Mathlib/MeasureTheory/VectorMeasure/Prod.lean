@@ -172,7 +172,6 @@ lemma prod_eq_of_forall_apply_prod {ρ : VectorMeasure (X × Y) G} (hρ : ∀ (s
     (μ.prod ν B).map Prod.swap = ν.prod μ B.flip := by
   by_cases h : HasProd μ ν B; swap
   · simp [prod_eq_zero_of_not_hasProd, h, hasProd_flip_iff]
-  have : HasProd ν μ B.flip := h.flip
   apply (prod_eq_of_forall_apply_prod (fun s t hs ht ↦ ?_)).symm
   rw [map_apply _ measurable_swap (hs.prod ht)]
   simp
@@ -210,7 +209,7 @@ instance [CompleteSpace G] [IsFiniteMeasure μ.variation] [IsFiniteMeasure ν.va
 
 omit [NormedSpace ℝ H] in
 lemma _root_.MeasureTheory.Integrable.prod_vectorMeasure
-    [CompleteSpace G] [IsFiniteMeasure μ.variation] [IsFiniteMeasure ν.variation]
+    [CompleteSpace G] [IsFiniteMeasure μ.variation] [SFinite ν.variation]
     {f : X × Y → H} (hf : Integrable f (μ.variation.prod ν.variation)) :
     (μ.prod ν B).Integrable f :=
   Integrable.of_measure_le_smul (by simp) variation_prod_le hf
@@ -308,7 +307,7 @@ theorem continuous_integral_integral {B : G →L[ℝ] F →L[ℝ] H} {C : H →L
   rw [← tendsto_iff_eNorm_sub_tendsto_zero]
   exact tendsto_id
 
-/-- **Fubini's Theorem**: For integrable functions on `X × Y`,
+/-- *Fubini's Theorem*: For integrable functions on `X × Y`,
 the vector measure integral of `f` for the product vector measure is equal to the iterated vector
 measure integral. We express this with respect to general pairing functions, with a compatibility
 condition saying that the compositions coincide up to reordering. -/
@@ -320,7 +319,7 @@ theorem integral_prod {B : G →L[ℝ] F →L[ℝ] J} {C : J →L[ℝ] E →L[�
     (h : ∀ x y z, D x (A y z) = C (B x z) y) :
     ∫ᵛ z, f z ∂[D; μ.prod ν A] = ∫ᵛ x, (∫ᵛ y, f (x, y) ∂[B; ν]) ∂[C; μ] := by
   by_cases hI : CompleteSpace I; swap
-  · simp only [integral_of_not_completeSpace hI]
+  · simp [integral_of_not_completeSpace hI]
   revert f
   apply Integrable.induction
   · intro c s hs h2s
@@ -357,7 +356,7 @@ theorem integral_prod {B : G →L[ℝ] F →L[ℝ] J} {C : J →L[ℝ] E →L[�
     filter_upwards [Measure.ae_ae_of_ae_prod hfg] with x hx
     exact integral_congr_ae hx
 
-/-- **Fubini's Theorem**: For integrable functions on `X × Y`,
+/-- *Fubini's Theorem*: For integrable functions on `X × Y`,
 the vector measure integral of `f` for the product vector measure is equal to the iterated vector
 measure integral. Version where `f` is scalar. -/
 theorem integral_prod_smul [CompleteSpace F] {B : E →L[ℝ] F →L[ℝ] H}
@@ -368,7 +367,7 @@ theorem integral_prod_smul [CompleteSpace F] {B : E →L[ℝ] F →L[ℝ] H}
   · exact integral_prod hf (by simp)
   · simp [integral_of_not_completeSpace, h]
 
-/-- Symmetric version of **Fubini's Theorem**: For integrable functions on `X × Y`,
+/-- Symmetric version of *Fubini's Theorem*: For integrable functions on `X × Y`,
 the vector measure integral of `f` for the product vector measure is equal to the iterated vector
 measure integral. We express this with respect to general pairing functions, with a compatibility
 condition saying that the compositions coincide up to reordering.
@@ -383,7 +382,7 @@ theorem integral_prod_symm {B : G →L[ℝ] E →L[ℝ] J} {C : J →L[ℝ] F �
   rw [← integral_prod_swap f]
   exact integral_prod hf.swap h
 
-/-- **Fubini's Theorem**: For integrable functions on `X × Y`,
+/-- *Fubini's Theorem*: For integrable functions on `X × Y`,
 the vector measure integral of `f` for the product vector measure is equal to the iterated vector
 measure integral. Version where `f` is scalar.
 This version has the integrals on the right-hand side in the other order. -/
@@ -395,7 +394,7 @@ theorem integral_prod_smul_symm [CompleteSpace E] {B : E →L[ℝ] F →L[ℝ] H
   · exact integral_prod_symm hf (fun x y z ↦ by simp)
   · simp [integral_of_not_completeSpace, h]
 
-/-- Reversed version of **Fubini's Theorem**. -/
+/-- Reversed version of *Fubini's Theorem*. -/
 theorem integral_integral {B : G →L[ℝ] F →L[ℝ] J} {C : J →L[ℝ] E →L[ℝ] I}
     {A : E →L[ℝ] F →L[ℝ] H} {D : G →L[ℝ] H →L[ℝ] I}
     [CompleteSpace H] [CompleteSpace J]
@@ -405,14 +404,14 @@ theorem integral_integral {B : G →L[ℝ] F →L[ℝ] J} {C : J →L[ℝ] E →
     ∫ᵛ x, (∫ᵛ y, f x y ∂[B; ν]) ∂[C; μ] = ∫ᵛ z, f z.1 z.2 ∂[D; μ.prod ν A] :=
   (integral_prod hf h).symm
 
-/-- Reversed version of **Fubini's Theorem**, version with a scalar function. -/
+/-- Reversed version of *Fubini's Theorem*, version with a scalar function. -/
 theorem integral_integral_smul [CompleteSpace F] {B : E →L[ℝ] F →L[ℝ] H}
     [IsFiniteMeasure ν.variation] [IsFiniteMeasure μ.variation]
     {f : X → Y → ℝ} (hf : Integrable (uncurry f) (μ.variation.prod ν.variation)) :
     ∫ᵛ x, (∫ᵛ y, f x y ∂•ν) ∂[B.flip; μ] = ∫ᵛ z, f z.1 z.2 ∂•(μ.prod ν B) :=
   (integral_prod_smul hf).symm
 
-/-- Reversed version of **Fubini's Theorem** (symmetric version). -/
+/-- Reversed version of *Fubini's Theorem* (symmetric version). -/
 theorem integral_integral_symm {B : G →L[ℝ] E →L[ℝ] J} {C : J →L[ℝ] F →L[ℝ] I}
     {A : E →L[ℝ] F →L[ℝ] H} {D : G →L[ℝ] H →L[ℝ] I}
     [CompleteSpace H] [CompleteSpace J]
@@ -422,7 +421,7 @@ theorem integral_integral_symm {B : G →L[ℝ] E →L[ℝ] J} {C : J →L[ℝ] 
     ∫ᵛ y, (∫ᵛ x, f x y ∂[B; μ]) ∂[C; ν] = ∫ᵛ z, f z.1 z.2 ∂[D; μ.prod ν A] :=
   (integral_prod_symm hf h).symm
 
-/-- Reversed version of **Fubini's Theorem** (symmetric version), version with a scalar function. -/
+/-- Reversed version of *Fubini's Theorem* (symmetric version), version with a scalar function. -/
 theorem integral_integral_smul_symm [CompleteSpace E] {B : E →L[ℝ] F →L[ℝ] H}
     [IsFiniteMeasure ν.variation] [IsFiniteMeasure μ.variation]
     {f : X → Y → ℝ} (hf : Integrable (uncurry f) (μ.variation.prod ν.variation)) :

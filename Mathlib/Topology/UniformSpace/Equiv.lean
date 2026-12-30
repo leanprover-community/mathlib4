@@ -195,7 +195,7 @@ theorem preimage_image (h : X ≃ᵤ Y) (s : Set X) : h ⁻¹' h '' s = s :=
 
 theorem isUniformInducing (h : X ≃ᵤ Y) : IsUniformInducing h :=
   IsUniformInducing.of_comp h.uniformContinuous h.symm.uniformContinuous <| by
-    simp only [symm_comp_self, IsUniformInducing.id]
+    simp [IsUniformInducing.id]
 
 @[simp]
 theorem comp_uniformContinuous_iff (h : X ≃ᵤ Y) {f : Z → X} :

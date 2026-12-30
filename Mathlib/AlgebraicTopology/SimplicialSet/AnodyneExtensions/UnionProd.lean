@@ -369,7 +369,7 @@ lemma strictMono_φ : StrictMono (φ x hd) := by
   · exact Prod.lt_of_lt_of_le (by simp) (by simp)
   · rw [φ_of_gt _ _ _ (by grind), φ_of_gt _ _ _ (by grind)]
     #adaptation_note /--
-    Before https://github.com/leanprover/lean4/pull/14727, `rw [Fin.lt_def]` was unnecessary
+    Before {url}`https://github.com/leanprover/lean4/pull/14727`, `rw [Fin.lt_def]` was unnecessary
     -/
     exact hx' (by rw [Fin.lt_def]; grind)
 
