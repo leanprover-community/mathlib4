@@ -18,12 +18,11 @@ A functor `F : C ⥤ Type w` is a flat Type-valued functor if the category
 `F.Elements` is cofiltered. (This is not equivalent to saying that `F`
 is representably flat in the sense of the typeclass `RepresentablyFlat`
 defined in the file `Mathlib/CategoryTheory/Functor/Flat.lean`, see also
-https://golem.ph.utexas.edu/category/2011/06/flat_functors_and_morphisms_of.html
+{url}`https://golem.ph.utexas.edu/category/2011/06/flat_functors_and_morphisms_of.html`
 for a clarification about the differences between these notions.)
 
 In this file, we show that if finite limits exist in `C` and are preserved by `F`,
 then `F.Elements` is cofiltered.
-
 -/
 
 public section
@@ -43,7 +42,7 @@ lemma Functor.isCofiltered_elements
   cone_objs x y := by
     let h := mapIsLimitOfPreservesOfIsLimit F _ _ (prodIsProd x.obj y.obj)
     let h' := Types.binaryProductLimit (F.obj x.obj) (F.obj y.obj)
-    refine ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, y.val⟩),
+    exact ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, y.val⟩),
       Elements.homMk prod.fst
         (ConcreteCategory.congr_hom (h'.conePointUniqueUpToIso_hom_comp h (.mk .left)) _),
       Elements.homMk prod.snd
@@ -52,7 +51,7 @@ lemma Functor.isCofiltered_elements
   cone_maps x y f g := by
     let h := isLimitForkMapOfIsLimit F _ (equalizerIsEqualizer f.hom g.hom)
     let h' := (Types.equalizerLimit (g := F.map f.hom) (h := F.map g.hom)).isLimit
-    refine ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, by simp⟩),
+    exact ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, by simp⟩),
       Elements.homMk (equalizer.ι f.hom g.hom)
         congr($(h'.conePointUniqueUpToIso_hom_comp h .zero) ⟨x.val, by simp⟩),
       by ext; exact equalizer.condition f.hom g.hom⟩
@@ -88,16 +87,16 @@ with the `Over` category of `x` considered as an object of `F.Elements`. -/
 def fromOverFunctorElementsEquivalence :
     (fromOverFunctor F x).Elements ≌ Over (F.elementsMk X x) where
   functor.obj u :=
-    Over.mk (homMk (x := F.elementsMk u.obj.left u.val.1) u.obj.hom u.val.2)
+    Over.mk (homMk (x := F.elementsMk u.obj.left u.val.val) u.obj.hom u.val.property)
   functor.map f :=
     Over.homMk (homMk f.hom.left (Subtype.ext_iff.1 f.map_val))
   inverse.obj u :=
-    Functor.elementsMk _ (Over.mk u.hom.1) ⟨u.left.val, u.hom.2⟩
+    Functor.elementsMk _ (Over.mk u.hom.hom) ⟨u.left.val, u.hom.map_val⟩
   inverse.map f := homMk (Over.homMk f.left.hom (congr_arg Hom.hom (Over.w f)))
   unitIso := Iso.refl _
   counitIso := Iso.refl _
   -- `cat_disch` can fill in this proof, but is unfortunately quite slow.
-  functor_unitIso_comp X := by simp_all; rfl
+  functor_unitIso_comp X := by simp; rfl
 
 instance [IsCofiltered F.Elements] : IsCofiltered (fromOverFunctor F x).Elements :=
   .of_equivalence (fromOverFunctorElementsEquivalence F x).symm

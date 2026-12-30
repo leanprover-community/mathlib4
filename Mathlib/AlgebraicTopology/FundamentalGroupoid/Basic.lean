@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Homotopy.Path
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fundamental groupoid of a space
 
@@ -32,7 +29,7 @@ variable {x₀ x₁ : X}
 
 noncomputable section
 
-open unitInterval
+open scoped unitInterval
 
 namespace Path
 
@@ -276,11 +273,20 @@ instance (X : Type*) [Subsingleton X] :
     Subsingleton (FundamentalGroupoid X) :=
   equiv _ |>.subsingleton
 
--- TODO: It seems that `Equiv.nontrivial_congr` doesn't exist.
--- Once it is added, please add the corresponding lemma and instance.
+@[simp]
+lemma nontrivial_iff (X : Type*) :
+    Nontrivial (FundamentalGroupoid X) ↔ Nontrivial X :=
+  equiv _ |>.nontrivial_congr
+
+instance (X : Type*) [Nontrivial X] :
+    Nontrivial (FundamentalGroupoid X) :=
+  equiv _ |>.nontrivial
 
 instance {X : Type*} [Inhabited X] : Inhabited (FundamentalGroupoid X) :=
   ⟨⟨default⟩⟩
+
+instance {X : Type*} [Unique X] : Unique (FundamentalGroupoid X) :=
+  Unique.mk' _
 
 instance : Groupoid (FundamentalGroupoid X) where
   Hom x y := Path.Homotopic.Quotient x.as y.as

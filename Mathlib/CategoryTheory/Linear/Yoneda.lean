@@ -14,11 +14,9 @@ public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 The Yoneda embedding for `R`-linear categories `C`,
 sends an object `X : C` to the `ModuleCat R`-valued presheaf on `C`,
 with value on `Y : Cᵒᵖ` given by `ModuleCat.of R (unop Y ⟶ X)`.
-
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -34,8 +32,8 @@ variable (C)
 /-- The Yoneda embedding for `R`-linear categories `C`
 sending an object `X : C` to the `ModuleCat R`-valued presheaf on `C`,
 with value on `Y : Cᵒᵖ` given by `ModuleCat.of R (unop Y ⟶ X)`. -/
-@[simps]
-def linearYoneda : C ⥤ Cᵒᵖ ⥤ ModuleCat R where
+@[simps, implicit_reducible]
+def linearYoneda : C ⥤ Cᵒᵖ ⥤ ModuleCat.{v} R where
   obj X :=
     { obj := fun Y => ↧(unop Y ⟶ X)
       map := fun f => ModuleCat.ofHom (Linear.leftComp R _ f.unop) }
@@ -46,8 +44,8 @@ def linearYoneda : C ⥤ Cᵒᵖ ⥤ ModuleCat R where
 /-- The Yoneda embedding for `R`-linear categories `C`,
 sending an object `Y : Cᵒᵖ` to the `ModuleCat R`-valued copresheaf on `C`,
 with value on `X : C` given by `ModuleCat.of R (unop Y ⟶ X)`. -/
-@[simps]
-def linearCoyoneda : Cᵒᵖ ⥤ C ⥤ ModuleCat R where
+@[simps, implicit_reducible]
+def linearCoyoneda : Cᵒᵖ ⥤ C ⥤ ModuleCat.{v} R where
   obj Y :=
     { obj := fun X => ↧(unop Y ⟶ X)
       map := fun f => ModuleCat.ofHom (Linear.rightComp R _ f) }

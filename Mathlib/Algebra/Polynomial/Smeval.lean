@@ -36,7 +36,6 @@ is a generalization of `Algebra.Polynomial.Eval`.
 
 * `smeval_neg` and `smeval_intCast` for `R` a ring and `S` an `AddCommGroup`.
 * Nonunital evaluation for polynomials with vanishing constant term for `Pow S ℕ+` (different file?)
-
 -/
 
 @[expose] public section
@@ -49,22 +48,25 @@ variable {R : Type*} [Semiring R] (r : R) (p : R[X]) {S : Type*} [AddCommMonoid 
   [MulActionWithZero R S] (x : S)
 
 /-- Scalar multiplication together with taking a natural number power. -/
-def smul_pow : ℕ → R → S := fun n r => r • x ^ n
+def smulPow : ℕ → R → S := fun n r => r • x ^ n
+
+@[deprecated (since := "2026-12-21")]
+alias smul_pow := smulPow
 
 /-- Evaluate a polynomial `p` in the scalar semiring `R` at an element `x` in the target `S` using
 scalar multiple `R`-action. -/
-@[no_expose] def smeval : S := p.sum (smul_pow x)
+@[no_expose] def smeval : S := p.sum (smulPow x)
 
-theorem smeval_eq_sum : p.smeval x = p.sum (smul_pow x) := (rfl)
+theorem smeval_eq_sum : p.smeval x = p.sum (smulPow x) := (rfl)
 
 @[simp]
 theorem smeval_C : (C r).smeval x = r • x ^ 0 := by
-  simp only [smeval_eq_sum, smul_pow, zero_smul, sum_C_index]
+  simp [smeval_eq_sum, smulPow]
 
 @[simp]
 theorem smeval_monomial (n : ℕ) :
     (monomial n r).smeval x = r • x ^ n := by
-  simp only [smeval_eq_sum, smul_pow, zero_smul, sum_monomial_index]
+  simp [smeval_eq_sum, smulPow]
 
 theorem eval_eq_smeval : p.eval r = p.smeval r := by
   rw [eval_eq_sum, smeval_eq_sum]
@@ -75,7 +77,7 @@ theorem eval₂_smulOneHom_eq_smeval (R : Type*) [Semiring R] {S : Type*} [Semir
     p.eval₂ RingHom.smulOneHom x = p.smeval x := by
   rw [smeval_eq_sum, eval₂_eq_sum]
   congr 1 with e a
-  simp only [RingHom.smulOneHom_apply, smul_one_mul, smul_pow]
+  simp [smulPow]
 
 variable (R)
 
@@ -91,12 +93,12 @@ theorem smeval_one : (1 : R[X]).smeval x = 1 • x ^ 0 := by
 @[simp]
 theorem smeval_X :
     (X : R[X]).smeval x = x ^ 1 := by
-  simp only [smeval_eq_sum, smul_pow, zero_smul, sum_X_index, one_smul]
+  simp [smeval_eq_sum, smulPow]
 
 @[simp]
 theorem smeval_X_pow {n : ℕ} :
     (X ^ n : R[X]).smeval x = x ^ n := by
-  simp only [smeval_eq_sum, smul_pow, X_pow_eq_monomial, zero_smul, sum_monomial_index, one_smul]
+  simp [smeval_eq_sum, smulPow, X_pow_eq_monomial]
 
 end MulActionWithZero
 
@@ -108,9 +110,9 @@ variable (R : Type*) [Semiring R] (p q : R[X]) {S : Type*} [AddCommMonoid S] [Po
 @[simp]
 theorem smeval_add : (p + q).smeval x = p.smeval x + q.smeval x := by
   simp only [smeval_eq_sum]
-  refine sum_add_index p q (smul_pow x) (fun _ ↦ ?_) (fun _ _ _ ↦ ?_)
-  · rw [smul_pow, zero_smul]
-  · rw [smul_pow, smul_pow, smul_pow, add_smul]
+  refine sum_add_index p q (smulPow x) (fun _ ↦ ?_) (fun _ _ _ ↦ ?_)
+  · rw [smulPow, zero_smul]
+  · rw [smulPow, smulPow, smulPow, add_smul]
 
 theorem smeval_natCast (n : ℕ) : (n : R[X]).smeval x = n • x ^ 0 := by
   induction n with
@@ -161,7 +163,7 @@ theorem smeval_sub : (p - q).smeval x = p.smeval x - q.smeval x := by
 theorem smeval_neg_nat (S : Type*) [NonAssocRing S] [Pow S ℕ] [NatPowAssoc S] (q : ℕ[X])
     (n : ℕ) : q.smeval (-(n : S)) = q.smeval (-n : ℤ) := by
   rw [smeval_eq_sum, smeval_eq_sum]
-  simp only [Polynomial.smul_pow, sum_def]
+  simp only [Polynomial.smulPow, sum_def]
   simp
 
 end Neg

@@ -14,11 +14,11 @@ import Mathlib.Combinatorics.Enumerative.Pentagonal.Ring
 /-!
 # Euler function and pentagonal number theorem
 
-This file proves the pentagonal number theorem for $‖x‖ < 1$ in a complete normed ring (e.g. `ℂ`):
+This file proves the pentagonal number theorem for `‖x‖ < 1` in a complete normed ring (e.g. `ℂ`):
 
-$$ \prod_{n = 0}^{\infty} (1 - x^{n + 1}) = \sum_{k=-\infty}^{\infty} (-1)^k x^{a_k} $$
+$$`\prod_{n = 0}^{\infty} (1 - x^{n + 1}) = \sum_{k=-\infty}^{\infty} (-1)^k x^{a_k}`
 
-where $a_k = k(3k - 1)/2$ are the pentagonal numbers. We state the theorem in two parts by
+where $`a_k = k(3k - 1)/2` are the pentagonal numbers. We state the theorem in two parts by
 introducing the Euler function `eulerFunction`, defined as a power series whose coefficients are
 related to pentagonal numbers. We then show that this function is equal to both sides.
 
@@ -30,7 +30,7 @@ related to pentagonal numbers. We then show that this function is equal to both 
 
 ## References
 
-* https://en.wikipedia.org/wiki/Euler_function
+* {url}`https://en.wikipedia.org/wiki/Euler_function`
 -/
 
 open Filter Finset
@@ -44,7 +44,7 @@ lemma pow_mul_prod_bound (k n : ℕ) {x : R} (hx : ‖x‖ < 1) :
     ‖x ^ ((k + 1) * n) * ∏ i ∈ range (n + 1), (1 - x ^ (k + i + 1))‖ ≤
       ‖x‖ ^ ((k + 1) * n) * ∏' i, (1 + ‖x‖ ^ i) := by
   grw [norm_mul_le, Finset.norm_prod_le, norm_pow_le]
-  refine mul_le_mul_of_nonneg_left ?_ (by simp)
+  gcongr
   trans ∏ i ∈ Ico (k + 1) (n + 1 + (k + 1)), (1 + ‖x‖ ^ i)
   · rw [prod_Ico_eq_prod_range, Nat.add_sub_cancel]
     gcongr
@@ -82,7 +82,7 @@ end Pentagonal
 
 public section
 
-/-- The Euler function $\phi(x) = \sum_{k=-\infty}^{\infty}(-1)^k x^{k (3k - 1) / 2}$, defined
+/-- The Euler function $`\phi(x) = \sum_{k=-\infty}^{\infty}(-1)^k x^{k (3k - 1) / 2}`, defined
 as a power series with the same coefficients as `PowerSeries.pentagonalSeries`. See
 `eulerFunction_eq_tsum_pentagonal` for the expression using pentagonal numbers. -/
 noncomputable def eulerFunction (x : R) : R :=
@@ -129,7 +129,7 @@ theorem eulerFunction_eq_tsum_pentagonal_pair {x : R} (hx : ‖x‖ < 1) :
     eulerFunction x = ∑' k : ℕ, (-1) ^ k * (x ^ pentagonal (-k) - x ^ pentagonal (k + 1)) :=
   (hasSum_eulerFunction_pentagonal_pair hx).tsum_eq.symm
 
-/-- **Pentagonal number theorem** for Euler function, expressed as an infinite product.
+/-- *Pentagonal number theorem* for Euler function, expressed as an infinite product.
 See `eulerFunction_eq_tsum_pentagonal` that expresses `eulerFunction` as an infinite sum. -/
 theorem eulerFunction_eq_tprod {x : R} (hx : ‖x‖ < 1) :
     eulerFunction x = ∏' n : ℕ, (1 - x ^ (n + 1)) := by
@@ -146,7 +146,7 @@ theorem eulerFunction_eq_tprod {x : R} (hx : ‖x‖ < 1) :
       exact fun k ↦ ⟨k, fun n hn ↦ hn.trans (by grind)⟩
     · exact isBoundedUnder_of ⟨_, fun k ↦ Pentagonal.tsum_pow_mul_prod_bound k hx⟩
 
-/-- **Pentagonal number theorem** for Euler function, expressed as an infinite product.
+/-- *Pentagonal number theorem* for Euler function, expressed as an infinite product.
 See `hasSum_eulerFunction_pentagonal` that expresses `eulerFunction` as an infinite sum. -/
 theorem hasProd_eulerFunction {x : R} (hx : ‖x‖ < 1) :
     HasProd (fun n ↦ 1 - x ^ (n + 1)) (eulerFunction x) := by

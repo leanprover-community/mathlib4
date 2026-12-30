@@ -15,22 +15,20 @@ public import Mathlib.Topology.Instances.AddCircle.Real  -- shake: keep (used in
 We define the normed group structure on `AddCircle p`, for `p : ℝ`. For example if `p = 1` then:
 `‖(x : AddCircle 1)‖ = |x - round x|` for any `x : ℝ` (see `UnitAddCircle.norm_eq`).
 
-## Main definitions:
+## Main definitions
 
 * `AddCircle.norm_eq`: a characterisation of the norm on `AddCircle p`
 
 ## TODO
 
 * The fact `InnerProductGeometry.angle (Real.cos θ) (Real.sin θ) = ‖(θ : Real.Angle)‖`
-
 -/
 
 public section
 
-
 noncomputable section
 
-open Metric QuotientAddGroup Set
+open QuotientAddGroup Set
 
 open Int hiding mem_zmultiples_iff
 
@@ -87,7 +85,7 @@ theorem norm_eq {x : ℝ} : ‖(x : AddCircle p)‖ = |x - round (p⁻¹ * x) * 
 
 theorem norm_eq' (hp : 0 < p) {x : ℝ} : ‖(x : AddCircle p)‖ = p * |p⁻¹ * x - round (p⁻¹ * x)| := by
   conv_rhs =>
-    congr
+    enter [1]
     rw [← abs_eq_self.mpr hp.le]
   rw [← abs_mul, mul_sub, mul_inv_cancel_left₀ hp.ne.symm, norm_eq, mul_comm p]
 

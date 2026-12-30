@@ -24,7 +24,6 @@ is defined by sending `j : J` to the previously defined `enrichedHom`
 for the "restriction" of `F₁` and `F₂` to the category `Under j`.
 The definition `isLimitConeFunctorEnrichedHom` shows that
 `enriched V F₁ F₂` is the limit of the functor `functorEnrichedHom V F₁ F₂`.
-
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -241,7 +240,7 @@ noncomputable def enrichedOrdinaryCategory [∀ (F₁ F₂ : J ⥤ C), HasEnrich
   Hom F₁ F₂ := enrichedHom V F₁ F₂
   id F := enrichedId V F
   comp F₁ F₂ F₃ := enrichedComp V F₁ F₂ F₃
-  assoc _ _ _ _ := enriched_assoc _ _ _ _ _
+  assoc _ _ _ _ := enriched_assoc ..
   homEquiv := homEquiv V
   homEquiv_id _ := homEquiv_id V _
   homEquiv_comp f g := homEquiv_comp V f g
@@ -284,7 +283,6 @@ noncomputable abbrev precompEnrichedHom
   precompEnrichedHom' V G (Iso.refl _) (Iso.refl _)
 
 end
-
 
 section
 

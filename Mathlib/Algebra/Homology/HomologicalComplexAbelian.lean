@@ -16,12 +16,11 @@ category for any complex shape `c : ComplexShape ι`.
 
 We also obtain that a short complex in `HomologicalComplex C c`
 is exact (resp. short exact) iff degreewise it is so.
-
 -/
 
 public section
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 namespace HomologicalComplex
 
@@ -102,8 +101,6 @@ end
 end HomologicalComplex
 
 namespace CategoryTheory
-
-open Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 variable {D : Type*} [Category* D] [HasZeroMorphisms D]

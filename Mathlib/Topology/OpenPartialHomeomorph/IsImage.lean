@@ -59,7 +59,8 @@ In this section we transfer API about `PartialEquiv.IsImage` to open partial hom
 add a few `OpenPartialHomeomorph`-specific lemmas like `OpenPartialHomeomorph.IsImage.closure`.
 -/
 
-/-- We say that `t : Set Y` is an image of `s : Set X` under an open partial homeomorphism `e`
+/--
+We say that `t : Set Y` is an image of `s : Set X` under an open partial homeomorphism `e`
 if any of the following equivalent conditions hold:
 
 * `e '' (e.source ∩ s) = e.target ∩ t`;
@@ -205,7 +206,6 @@ theorem preimage_frontier (s : Set Y) :
 
 end IsImage
 
-
 section restrOpen
 /-!
 ## Restriction
@@ -300,7 +300,6 @@ theorem ofSet_univ_eq_refl : ofSet univ isOpen_univ = OpenPartialHomeomorph.refl
   ext <;> simp
 
 end ofSet
-
 
 /-! `EqOnSource`: equivalence on their source -/
 section EqOnSource

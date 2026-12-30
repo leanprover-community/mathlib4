@@ -15,12 +15,11 @@ In this file, we construct the homotopy fiber of a morphism `φ : F ⟶ G`
 between homological complexes. Moreover, we dualise the definition
 of the cylinder (which is a particular case of a homotopy cofiber)
 in order to define the path object of a homological complex.
-
 -/
 
 @[expose] public section
 
-open CategoryTheory Category Limits Preadditive Opposite
+open CategoryTheory Limits Opposite
 
 variable {C : Type*} [Category* C] [Preadditive C]
 

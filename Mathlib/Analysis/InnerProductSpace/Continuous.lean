@@ -16,19 +16,15 @@ We show that the inner product is continuous, `continuous_inner`.
 ## Tags
 
 inner product space, Hilbert space, norm
-
 -/
 
 public section
 
-
-open RCLike Real Filter
-open LinearMap renaming BilinForm → BilinForm
+open RCLike
 
 open scoped Topology
 
 variable {𝕜 E : Type*} [RCLike 𝕜]
-
 
 section Continuous
 

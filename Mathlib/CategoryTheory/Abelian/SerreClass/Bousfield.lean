@@ -19,14 +19,13 @@ is the localization of `C` with respect to the Serre class
 `G.kernel` consisting of the objects in `D`
 that are sent to a zero object by `G`.
 (We also translate this in terms of a left Bousfield localization.)
-
 -/
 
 public section
 
 namespace CategoryTheory
 
-open Localization Limits MorphismProperty
+open Limits MorphismProperty
 
 variable {C D : Type*} [Category* C] [Category* D]
   [Abelian C] [Abelian D] (G : D ⥤ C)

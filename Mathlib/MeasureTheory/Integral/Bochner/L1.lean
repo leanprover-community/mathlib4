@@ -49,18 +49,15 @@ Note: `ₛ` is typed using `\_s`. Sometimes it shows as a box if the font is mis
 ## Tags
 
 Bochner integral, simple function, function space, Lebesgue dominated convergence theorem
-
 -/
 
 @[expose] public section
-
 
 assert_not_exists Differentiable
 
 noncomputable section
 
-open Filter ENNReal Set
-open scoped NNReal ENNReal MeasureTheory
+open ENNReal Set
 
 namespace MeasureTheory
 
@@ -182,7 +179,6 @@ section Integral
 Define the Bochner integral of simple functions of the type `α →ₛ β` where `β` is a normed group,
 and prove basic properties of this integral.
 -/
-
 
 open Finset
 
@@ -453,8 +449,6 @@ variable {α E μ 𝕜}
 
 local notation "Integral" => integralCLM α E μ
 
-open ContinuousLinearMap
-
 theorem norm_Integral_le_one : ‖Integral‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one fun f ↦ by
     simpa [one_mul] using norm_integral_le_norm f
@@ -602,7 +596,7 @@ theorem norm_integral_le (f : α →₁[μ] E) : ‖integral f‖ ≤ ‖f‖ :=
   calc
     ‖integral f‖ = ‖integralCLM f‖ := by simp only [integral]
     _ ≤ ‖integralCLM (α := α) (μ := μ)‖ * ‖f‖ := le_opNorm _ _
-    _ ≤ 1 * ‖f‖ := mul_le_mul_of_nonneg_right norm_Integral_le_one <| norm_nonneg _
+    _ ≤ 1 * ‖f‖ := by grw [norm_Integral_le_one]
     _ = ‖f‖ := one_mul _
 
 theorem nnNorm_integral_le (f : α →₁[μ] E) : ‖integral f‖₊ ≤ ‖f‖₊ :=

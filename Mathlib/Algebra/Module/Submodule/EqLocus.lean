@@ -15,8 +15,8 @@ public import Mathlib.Algebra.Module.Submodule.Ker
 * `LinearMap.eqLocus`: the submodule of elements `x : M` such that `f x = g x`
 
 ## Tags
-linear algebra, vector space, module
 
+linear algebra, vector space, module
 -/
 
 @[expose] public section
@@ -26,7 +26,6 @@ variable {M : Type*} {M₂ : Type*}
 
 /-! ### Properties of linear maps -/
 
-
 namespace LinearMap
 
 section AddCommMonoid
@@ -34,8 +33,6 @@ section AddCommMonoid
 variable [Semiring R] [Semiring R₂]
 variable [AddCommMonoid M] [AddCommMonoid M₂]
 variable [Module R M] [Module R₂ M₂]
-
-open Submodule
 
 variable {τ₁₂ : R →+* R₂}
 
@@ -96,8 +93,6 @@ variable [Ring R] [Ring R₂]
 variable [AddCommGroup M] [AddCommGroup M₂]
 variable [Module R M] [Module R₂ M₂]
 variable {τ₁₂ : R →+* R₂}
-
-open Submodule
 
 theorem eqLocus_eq_ker_sub (f g : M →ₛₗ[τ₁₂] M₂) : eqLocus f g = ker (f - g) :=
   SetLike.ext fun _ => sub_eq_zero.symm

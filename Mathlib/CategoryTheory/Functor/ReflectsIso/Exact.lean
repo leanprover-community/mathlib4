@@ -23,14 +23,14 @@ between short complexes or homological complexes in `C`.
 `Mathlib/Algebra/Homology/QuasiIso.lean` and
 `ShortComplex.quasiIso_map_iff_of_preservesLeftHomology`
 `Mathlib/Algebra/Homology/ShortComplex/PreservesHomology.lean`.)
-
 -/
 
 public section
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] {I : Type*} {D : I → Type*} [∀ i, Category* (D i)]
   {F : ∀ i, C ⥤ D i}

@@ -24,14 +24,14 @@ If `f` is not a.e. measurable, then we define `map f μ` to be zero.
 
 * `map_apply`: for `s` a measurable set, `μ.map f s = μ (f ⁻¹' s)`
 * `map_map`: `(μ.map f).map g = μ.map (g ∘ f)`
-
 -/
 
 @[expose] public section
 
 variable {α β γ : Type*}
 
-open Set Function ENNReal NNReal
+open Set Function
+open scoped ENNReal
 open Filter hiding map
 
 namespace MeasureTheory
@@ -183,8 +183,7 @@ theorem map_toOuterMeasure (hf : AEMeasurable f μ) :
   rw [mapₗ_apply_of_measurable hf, map_eq_zero_iff hf.aemeasurable]
 
 /-- If `map f μ = μ`, then the measure of the preimage of any null measurable set `s`
-is equal to the measure of `s`.
-Note that this lemma does not assume (a.e.) measurability of `f`. -/
+is equal to the measure of `s`. -/
 lemma measure_preimage_of_map_eq_self {f : α → α} (hf : map f μ = μ) (hfm : AEMeasurable f μ)
     {s : Set α} (hs : NullMeasurableSet s μ) : μ (f ⁻¹' s) = μ s := by
   rw [← map_apply₀ hfm, hf]
@@ -296,7 +295,7 @@ namespace MeasurableEquiv
 
 /-! Interactions of measurable equivalences and measures -/
 
-open Equiv MeasureTheory MeasureTheory.Measure
+open MeasureTheory MeasureTheory.Measure
 
 variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
 

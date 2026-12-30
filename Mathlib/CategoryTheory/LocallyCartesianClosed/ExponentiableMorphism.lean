@@ -17,13 +17,12 @@ the pushforward functor along `f`.
 
 ## Main results
 
-- The identity morphisms are exponentiable.
-- The composition of exponentiable morphisms is exponentiable.
+* The identity morphisms are exponentiable.
+* The composition of exponentiable morphisms is exponentiable.
 
 ### TODO
 
-- Any pullback of an exponentiable morphism is exponentiable.
-
+* Any pullback of an exponentiable morphism is exponentiable.
 -/
 
 @[expose] public section
@@ -32,7 +31,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Category MonoidalCategory CategoryTheory.Functor Adjunction
+open CategoryTheory.Functor Adjunction
 
 open ChosenPullbacksAlong
 

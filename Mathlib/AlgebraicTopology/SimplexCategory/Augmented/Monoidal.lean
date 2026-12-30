@@ -24,7 +24,6 @@ there are maps `AugmentedSimplexCategory.inl x y : x ⟶ x ⊗ y` and
 of maps is given by  `AugmentedSimplexCategory.tensorObj_hom_ext`, which characterizes maps
 `x ⊗ y ⟶ z` in terms of their composition with these two maps. We also characterize the behaviour
 of the associator isomorphism with respect to these maps.
-
 -/
 
 @[expose] public section
@@ -33,8 +32,8 @@ namespace AugmentedSimplexCategory
 
 attribute [local aesop safe cases (rule_sets := [CategoryTheory])] CategoryTheory.WithInitial
 
-open CategoryTheory MonoidalCategory
-open scoped Simplicial
+open CategoryTheory
+open scoped Simplicial MonoidalCategory
 
 @[simp]
 lemma eqToHom_toOrderHom {x y : SimplexCategory} (h : WithInitial.of x = WithInitial.of y) :

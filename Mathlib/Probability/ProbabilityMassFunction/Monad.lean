@@ -17,17 +17,15 @@ and then sampling from `pb a : PMF β` to get a final result `b : β`.
 
 `bindOnSupport` generalizes `bind` to allow binding to a partial function,
 so that the second argument only needs to be defined on the support of the first argument.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
 variable {α β γ : Type*}
 
-open ENNReal CompleteLattice
+open CompleteLattice
 
 open MeasureTheory
 

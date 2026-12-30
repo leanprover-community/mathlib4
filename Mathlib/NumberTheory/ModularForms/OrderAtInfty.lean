@@ -6,9 +6,6 @@ Authors: David Loeffler
 
 module
 
-public import Mathlib.Analysis.Asymptotics.Theta
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Data.EReal.Inv
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 
 /-!
@@ -20,14 +17,14 @@ independent of any holomorphy or periodicity hypotheses; but if `f` is periodic 
 holomorphic on `ℍ ∪ ∞`, we show that the order of vanishing is determined by the order of
 vanishing of its `q`-expansion (divided by the period).
 
-### Main statements (general functions)
+## Main statements (general functions)
 
 * `UpperHalfPlane.le_orderAtInfty_iff`: the order is at least `t` iff there is an exponential
   bound at every rate `s < t`.
 * `orderAtInfty_eq_of_isTheta`: matching exponential upper and lower bounds determine the order at
   infinity.
 
-### Main statements (periodic holomorphic functions)
+## Main statements (periodic holomorphic functions)
 
 Here the functions are holomorphic on `ℍ`, bounded at infinity, and periodic with positive
 period `h`. (The obvious examples are modular forms, but we keep the hypotheses un-bundled, since
@@ -39,7 +36,6 @@ only the periodicity is relevant here.)
   given by its order at infinity.
 * `UpperHalfPlane.orderAtInfty_eq_top_iff_eq_zero`: the order is infinite iff the function is zero.
 * `UpperHalfPlane.orderAtInfty_mul_of_holo`: the order of a product equals the sum of the orders.
-
 -/
 
 open Real Function Asymptotics
@@ -132,7 +128,7 @@ lemma orderAtInfty_comp_equiv (e : ℍ ≃ ℍ) {a : ℝ} (ha : 0 < a) (he : ∀
       grind
   refine le_antisymm (iSup_le fun t ↦ ?_) ?_
   · rw [← EReal.div_le_iff_le_mul (EReal.coe_pos.mpr ha) (EReal.coe_ne_top a), ← EReal.coe_div]
-    exact le_orderAtInfty_of_isBigO ((hbigO t).mp t.2)
+    exact le_orderAtInfty_of_isBigO ((hbigO t).mp t.property)
   · rw [EReal.mul_comm, ← EReal.le_div_iff_mul_le (EReal.coe_pos.mpr ha) (EReal.coe_ne_top a)]
     refine iSup_le fun ⟨s, hs⟩ ↦ ?_
     rw [EReal.le_div_iff_mul_le (EReal.coe_pos.mpr ha) (EReal.coe_ne_top a), ← EReal.coe_mul]
@@ -151,7 +147,7 @@ variable {F : Type*} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] {g : 
 
 lemma _root_.Asymptotics.IsBigO.orderAtInfty_le (hfg : f =O[atImInfty] g) :
     orderAtInfty g ≤ orderAtInfty f :=
-  iSup_le fun t ↦ le_orderAtInfty_of_isBigO (hfg.trans t.2)
+  iSup_le fun t ↦ le_orderAtInfty_of_isBigO (hfg.trans t.property)
 
 lemma _root_.Asymptotics.IsTheta.orderAtInfty_eq (hfg : f =Θ[atImInfty] g) :
     orderAtInfty f = orderAtInfty g :=
@@ -200,7 +196,7 @@ lemma orderAtInfty_slash_of_upperTriangular (f : ℍ → ℂ) (k : ℤ) (g : GL 
     ext
     simp [slash_def, denom, hg, mul_assoc, mul_comm ‖f _‖]
   rw [← orderAtInfty_norm (f ∣[k] g), hnorm,
-    orderAtInfty_const_mul (by simp [hd, g.det_ne_zero, zpow_ne_zero])]
+    orderAtInfty_const_mul (by simp [hd, g.det_ne_zero])]
   simpa only [Function.comp_def, MulAction.toPerm_apply, orderAtInfty_norm] using
     orderAtInfty_comp_equiv (fun τ ↦ ‖f τ‖) (MulAction.toPerm g) ha him
 
@@ -237,7 +233,7 @@ theorem isTheta_analyticOrderAt (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex)
         (analyticOrderAt_cuspFunction_ne_top hh hfper hfhol hfbdd hfne) |>.comp_tendsto
           (qParam_tendsto_atImInfty hh)
   convert! htheta.norm_right using 2
-  simp [Periodic.norm_qParam, ← exp_nat_mul, field]
+  simp [Periodic.norm_qParam, ← exp_natCast_mul, field]
 
 /-- The order at infinity is the order of the cusp function divided by the period. -/
 lemma orderAtInfty_eq_analyticOrderAt_div (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)

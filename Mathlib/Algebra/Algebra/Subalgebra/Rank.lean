@@ -9,14 +9,12 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 /-!
-
 # Some results on the ranks of subalgebras
 
 This file contains some results on the ranks of subalgebras,
 which are corollaries of `rank_mul_rank`.
 Since their proof essentially depends on the fact that a non-trivial commutative ring
 satisfies the strong rank condition, we put them into a separate file.
-
 -/
 
 public section
@@ -36,10 +34,6 @@ theorem rank_sup_eq_rank_left_mul_rank_of_free :
   rcases subsingleton_or_nontrivial R with _ | _
   · have := Module.subsingleton R S; simp
   nontriviality S using rank_subsingleton'
-  let : Algebra A (Algebra.adjoin A (B : Set S)) := Subalgebra.algebra _
-  let : SMul A (Algebra.adjoin A (B : Set S)) := Algebra.toSMul
-  have : IsScalarTower R A (Algebra.adjoin A (B : Set S)) :=
-    IsScalarTower.of_algebraMap_eq (congrFun rfl)
   rw [rank_mul_rank R A (Algebra.adjoin A (B : Set S))]
   change _ = Module.rank R ((Algebra.adjoin A (B : Set S)).restrictScalars R)
   rw [Algebra.restrictScalars_adjoin]; rfl

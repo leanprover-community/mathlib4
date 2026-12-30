@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -26,7 +26,6 @@ pointwise.
 
 There is also a relative version of this statement where `F : J ⥤ Over A` for some presheaf
 `A`, see `Mathlib/CategoryTheory/Comma/Presheaf/Colimit.lean`.
-
 -/
 
 @[expose] public section

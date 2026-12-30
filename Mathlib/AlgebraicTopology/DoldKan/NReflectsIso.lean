@@ -11,7 +11,6 @@ public import Mathlib.CategoryTheory.Idempotents.HomologicalComplex
 public import Mathlib.CategoryTheory.Idempotents.KaroubiKaroubi
 
 /-!
-
 # N₁ and N₂ reflect isomorphisms
 
 In this file, it is shown that the functors
@@ -20,11 +19,9 @@ In this file, it is shown that the functors
 reflect isomorphisms for any preadditive category `C`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Idempotents Opposite
 
@@ -83,7 +80,7 @@ theorem compatibility_N₂_N₁_karoubi :
       · rfl
       · dsimp
         simp only [karoubi_PInfty_f, comp_id, PInfty_f_naturality, id_comp]
-    · rintro _ n (rfl : n + 1 = _)
+    · rintro - n (rfl : n + 1 = _)
       ext
       have h := (AlternatingFaceMapComplex.map P.p).comm (n + 1) n
       dsimp [N₂, karoubiChainComplexEquivalence,

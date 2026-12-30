@@ -27,15 +27,13 @@ an s-finite kernel.
 
 * `ProbabilityTheory.Kernel.lintegral_withDensity`:
   `∫⁻ b, g b ∂(withDensity κ f a) = ∫⁻ b, f a b * g b ∂(κ a)`
-
 -/
 
 @[expose] public section
 
+open MeasureTheory CompleteLattice
 
-open MeasureTheory ProbabilityTheory CompleteLattice
-
-open scoped MeasureTheory ENNReal NNReal
+open scoped ENNReal NNReal
 
 namespace ProbabilityTheory.Kernel
 
