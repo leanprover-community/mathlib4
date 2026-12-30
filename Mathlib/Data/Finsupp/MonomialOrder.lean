@@ -44,8 +44,8 @@ and `MonomialOrder.lex_lt_iff` rewrite the ordering as comparisons in the type `
 
 ## References
 
-* [Cox, Little and O'Shea, _Ideals, varieties, and algorithms_][coxlittleoshea1997]
-* [Becker and Weispfenning, _Gröbner bases_][Becker-Weispfenning1993]
+* {cite "coxlittleoshea1997"}[D. Cox, J. Little, D. O'Shea, _Ideals, varieties, and algorithms_]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner bases_]
 
 ## Note
 
@@ -185,7 +185,7 @@ noncomputable instance {α N : Type*} [LinearOrder α]
   le_of_add_le_add_left a b c h := by simpa only [add_le_add_iff_left] using h
   add_le_add_left a b h c := by simpa using h
 
-/-- for the lexicographic ordering, X 0 * X 1 < X 0 ^ 2 -/
+/-- for the lexicographic ordering, `X 0 * X 1 < X 0 ^ 2` -/
 example : toLex (Finsupp.single 0 2) > toLex (Finsupp.single 0 1 + Finsupp.single 1 1) := by
   use 0; simp
 

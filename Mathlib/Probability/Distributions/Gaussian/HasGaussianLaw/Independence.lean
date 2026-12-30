@@ -28,10 +28,10 @@ We also prove that independent Gaussian random variables are jointly Gaussian.
   indexed version.
 * `IndepFun.hasGaussianLaw`: Independent Gaussian random variables are jointly Gaussian,
   product version.
-* `HasGaussianLaw.iIndepFun_of_covariance_eq_zero`: If $(X_i)_{i \in \iota}$ are jointly Gaussian,
-  then they are independent if for all $i \ne j$, $\mathrm{Cov}(X_i, X_j) = 0$.
-* `HasGaussianLaw.indepFun_of_covariance_eq_zero`: If $(X, Y)$ is Gaussian,
-  then $X$ and $Y$ are independent if $\mathrm{Cov}(X, Y) = 0$.
+* `HasGaussianLaw.iIndepFun_of_covariance_eq_zero`: If $`(X_i)_{i \in \iota}` are jointly Gaussian,
+  then they are independent if for all $`i \ne j`, $`\mathrm{Cov}(X_i, X_j) = 0`.
+* `HasGaussianLaw.indepFun_of_covariance_eq_zero`: If `(X, Y)` is Gaussian,
+  then `X` and `Y` are independent if $`\mathrm{Cov}(X, Y) = 0`.
 
 ## Tags
 
@@ -186,7 +186,7 @@ lemma iIndepFun.hasGaussianLaw (hX1 : ∀ i, HasGaussianLaw (X i) P) (hX2 : iInd
     · exact (hX1 i).isGaussian_map.memLp_two_id
     · exact (hX1 i).isGaussian_map.integrable_id
 
-/-- If $(X_i)_{i \in \iota}$ are jointly Gaussian and uncorrelated, then they are independent. -/
+/-- If $`(X_i)_{i \in \iota}` are jointly Gaussian and uncorrelated, then they are independent. -/
 lemma HasGaussianLaw.iIndepFun_of_covariance_strongDual (hX : HasGaussianLaw (fun ω i ↦ X i ω) P)
     (h : ∀ i j, i ≠ j → ∀ (L₁ : StrongDual ℝ (E i)) (L₂ : StrongDual ℝ (E j)),
       cov[L₁ ∘ (X i), L₂ ∘ (X j); P] = 0) :
@@ -217,7 +217,7 @@ section InnerProductSpace
 
 variable [∀ i, InnerProductSpace ℝ (E i)]
 
-/-- If $(X_i)_{i \in \iota}$ are jointly Gaussian and uncorrelated, then they are independent. -/
+/-- If $`(X_i)_{i \in \iota}` are jointly Gaussian and uncorrelated, then they are independent. -/
 lemma HasGaussianLaw.iIndepFun_of_covariance_inner
     {X : Π i, Ω → (E i)} (hX : HasGaussianLaw (fun ω i ↦ X i ω) P)
     (h : ∀ i j, i ≠ j → ∀ (x : E i) (y : E j),
@@ -230,9 +230,9 @@ end InnerProductSpace
 
 section Real
 
-/-- If $((X_{i,j})_{j \in \kappa_i})_{i \in \iota}$ are jointly Gaussian, then they are independent
-if for all $i_1 \ne i_2 \in \iota$ and for all $j_1 \in \kappa_{i_1}, j_2 \in \kappa_{i_2}$,
-$\mathrm{Cov}(X_{i_1, j_1}, X_{i_2, j_2}) = 0$. -/
+/-- If $`((X_{i,j})_{j \in \kappa_i})_{i \in \iota}` are jointly Gaussian, then they are independent
+if for all $`i_1 \ne i_2 \in \iota` and for all $`j_1 \in \kappa_{i_1}, j_2 \in \kappa_{i_2}`,
+$`\mathrm{Cov}(X_{i_1, j_1}, X_{i_2, j_2}) = 0`. -/
 lemma HasGaussianLaw.iIndepFun_of_covariance_eval {κ : ι → Type*} [∀ i, Finite (κ i)]
     {X : (i : ι) → κ i → Ω → ℝ} (hX : HasGaussianLaw (fun ω i j ↦ X i j ω) P)
     (h : ∀ i j, i ≠ j → ∀ k l, cov[X i k, X j l; P] = 0) :
@@ -254,8 +254,8 @@ lemma HasGaussianLaw.iIndepFun_of_covariance_eval {κ : ι → Type*} [∀ i, Fi
   · simpa using fun j ↦ ((hX.eval i).eval j).memLp_two.const_mul _
   · simpa using fun i ↦ ((hX.eval j).eval i).memLp_two.const_mul _
 
-/-- If $(X_i)_{i \in \iota}$ are jointly Gaussian, then they are independent if for all $i \ne j$,
-$\mathrm{Cov}(X_i, X_j) = 0$. -/
+/-- If $`(X_i)_{i \in \iota}` are jointly Gaussian, then they are independent if for all $`i \ne j`,
+$`\mathrm{Cov}(X_i, X_j) = 0`. -/
 lemma HasGaussianLaw.iIndepFun_of_covariance_eq_zero {X : ι → Ω → ℝ}
     (hX : HasGaussianLaw (fun ω ↦ (X · ω)) P) (h : ∀ i j : ι, i ≠ j → cov[X i, X j; P] = 0) :
     iIndepFun X P :=
@@ -304,7 +304,7 @@ lemma IndepFun.hasGaussianLaw [NormedSpace ℝ E] [NormedSpace ℝ F] {X : Ω �
       · exact hY.isGaussian_map.memLp_two_id
       · exact hY.isGaussian_map.integrable_id
 
-/-- If $(X, Y)$ is Gaussian, then $X$ and $Y$ are independent if they are uncorrelated. -/
+/-- If `(X, Y)` is Gaussian, then `X` and `Y` are independent if they are uncorrelated. -/
 lemma HasGaussianLaw.indepFun_of_covariance_strongDual [NormedSpace ℝ E] [NormedSpace ℝ F]
     {X : Ω → E} {Y : Ω → F} (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P)
     (h : ∀ (L₁ : StrongDual ℝ E) (L₂ : StrongDual ℝ F), cov[L₁ ∘ X, L₂ ∘ Y; P] = 0) :
@@ -323,7 +323,7 @@ lemma HasGaussianLaw.indepFun_of_covariance_strongDual [NormedSpace ℝ E] [Norm
   · exact (hXY.fst.map _).integrable
   · exact (hXY.snd.map _).integrable
 
-/-- If $(X, Y)$ is Gaussian, then $X$ and $Y$ are independent if they are uncorrelated. -/
+/-- If `(X, Y)` is Gaussian, then `X` and `Y` are independent if they are uncorrelated. -/
 lemma HasGaussianLaw.indepFun_of_covariance_inner [InnerProductSpace ℝ E] [InnerProductSpace ℝ F]
     {X : Ω → E} {Y : Ω → F} (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P)
     (h : ∀ x y, cov[fun ω ↦ ⟪x, X ω⟫, fun ω ↦ ⟪y, Y ω⟫; P] = 0) :
@@ -331,9 +331,9 @@ lemma HasGaussianLaw.indepFun_of_covariance_inner [InnerProductSpace ℝ E] [Inn
   hXY.indepFun_of_covariance_strongDual fun L₁ L₂ ↦ by
     simpa using! h ((toDual ℝ E).symm L₁) ((toDual ℝ F).symm L₂)
 
-/-- If $((X_i)_{i \in \iota}, (Y_j)_{j \in \kappa})$ is Gaussian, then $(X_i)_{i \in \iota}$ and
-$(Y_j)_{j \in \kappa}$ are independent if for all $i \in \iota, j \in \kappa$,
-$\mathrm{Cov}(X_i, Y_j) = 0$. -/
+/-- If $`((X_i)_{i \in \iota}, (Y_j)_{j \in \kappa})` is Gaussian, then $`(X_i)_{i \in \iota}` and
+$`(Y_j)_{j \in \kappa}` are independent if for all $`i \in \iota, j \in \kappa`,
+$`\mathrm{Cov}(X_i, Y_j) = 0`. -/
 lemma HasGaussianLaw.indepFun_of_covariance_eval {ι κ : Type*} [Finite ι] [Finite κ]
     {X : ι → Ω → ℝ} {Y : κ → Ω → ℝ}
     (hXY : HasGaussianLaw (fun ω ↦ (fun i ↦ X i ω, fun j ↦ Y j ω)) P)
@@ -363,7 +363,7 @@ lemma HasGaussianLaw.indepFun_of_covariance_eval {ι κ : Type*} [Finite ι] [Fi
       EuclideanSpace.basisFun_inner]
     exact fun j ↦ (hXY.snd.eval j).memLp_two.const_mul _
 
-/-- If $(X, Y)$ is Gaussian, then $X$ and $Y$ are independent if $\mathrm{Cov}(X, Y) = 0$. -/
+/-- If `(X, Y)` is Gaussian, then `X` and `Y` are independent if $`\mathrm{Cov}(X, Y) = 0`. -/
 lemma HasGaussianLaw.indepFun_of_covariance_eq_zero {X Y : Ω → ℝ}
     (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) (h : cov[X, Y; P] = 0) :
     IndepFun X Y P :=

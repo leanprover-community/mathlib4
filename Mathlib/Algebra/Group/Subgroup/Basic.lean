@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Algebra.Group.Subgroup.Ker
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on subgroups
 
@@ -23,17 +20,17 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `A` is an `AddGroup`
+* `A` is an `AddGroup`
 
-- `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
+* `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
 
-- `x` is an element of type `G` or type `A`
+* `x` is an element of type `G` or type `A`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
-- `s k` are sets of elements of type `G`
+* `s k` are sets of elements of type `G`
 
 Definitions in the file:
 
@@ -143,6 +140,10 @@ theorem prod_le_iff {H : Subgroup G} {K : Subgroup N} {J : Subgroup (G × N)} :
 @[to_additive (attr := simp) prod_eq_bot_iff]
 theorem prod_eq_bot_iff {H : Subgroup G} {K : Subgroup N} : H.prod K = ⊥ ↔ H = ⊥ ∧ K = ⊥ := by
   simpa only [← Subgroup.toSubmonoid_inj] using! Submonoid.prod_eq_bot_iff
+
+@[to_additive (attr := simp) prod_eq_top_iff]
+theorem prod_eq_top_iff {H : Subgroup G} {K : Subgroup N} : H.prod K = ⊤ ↔ H = ⊤ ∧ K = ⊤ := by
+  simpa only [← Subgroup.toSubmonoid_inj] using! Submonoid.prod_eq_top_iff
 
 @[to_additive closure_prod]
 theorem closure_prod {s : Set G} {t : Set N} (hs : 1 ∈ s) (ht : 1 ∈ t) :
@@ -470,7 +471,7 @@ theorem mem_normalizer_iff_map_conj_eq {H : Subgroup G} {g : G} :
 theorem normalizer_le_normalizer_closure (s : Set G) : normalizer s ≤ normalizer (closure s) := by
   intro g hg
   rw [mem_normalizer_iff_conj_image_eq] at hg
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure, MonoidHom.coe_ofClass, hg]
+  rw [mem_normalizer_iff_map_conj_eq, map_closure, MonoidHom.coe_ofClass, hg]
 
 variable {H}
 
@@ -509,9 +510,9 @@ theorem le_normalizer_iff : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h *
 theorem le_normalizer_closure_iff {s : Set G} :
     H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by
   refine ⟨fun hH h hh g hg ↦ hH hh g |>.mp <| mem_closure_of_mem hg, fun hH h hh ↦ ?_⟩
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure]
+  rw [mem_normalizer_iff_map_conj_eq, map_closure]
   apply le_antisymm <| by simpa using! hH h hh
-  rw [closure_le, ← MonoidHom.map_closure]
+  rw [closure_le, ← map_closure]
   exact fun g hg ↦ ⟨_, hH _ (inv_mem hh) g hg, by simp [mul_assoc]⟩
 
 variable {N : Type*} [Group N]
@@ -852,7 +853,10 @@ open Subgroup
 
 section Ker
 
-@[to_additive prodMap_comap_prod]
+/-- This theorem uses `Subgroup.prod`. For `Submonoid.prod` see the primed version
+`MonoidHom.prodMap_comap_prod'`. -/
+@[to_additive prodMap_comap_prod /-- This theorem uses `AddSubgroup.prod`. For `AddSubmonoid.prod`
+  see the primed version `AddMonoidHom.prodMap_comap_prod'`. -/]
 theorem prodMap_comap_prod {G' : Type*} {N' : Type*} [Group G'] [Group N'] (f : G →* N)
     (g : G' →* N') (S : Subgroup N) (S' : Subgroup N') :
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
@@ -1221,7 +1225,7 @@ theorem normalClosure_eq_top_of {N : Subgroup G} [hn : N.Normal] {g g' : G} {hg 
   rw [Set.singleton_subset_iff, SetLike.mem_coe]
   simp only [MonoidHom.codRestrict_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
     MonoidHom.domRestrict_apply, mem_comap]
-  exact subset_normalClosure (Set.mem_singleton _)
+  exact subset_normalClosure (Set.mem_singleton_self _)
 
 end IsConj
 

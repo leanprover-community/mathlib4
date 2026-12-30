@@ -11,7 +11,6 @@ public import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -40,8 +39,8 @@ inequality since for an antichain `𝒜` and every `A ∈ 𝒜` we have
 
 ## References
 
-* [R. Ahlswede, Z. Zhang, _An identity in combinatorial extremal theory_](https://doi.org/10.1016/0001-8708(90)90023-G)
-* [D. T. Tru, _An AZ-style identity and Bollobás deficiency_](https://doi.org/10.1016/j.jcta.2007.03.005)
+* {cite "AhlswedeZhang1990"}[R. Ahlswede, Z. Zhang, _An identity in combinatorial extremal theory_]
+* {cite "Thu2007"}[T. D. Thu, _An AZ-style identity and Bollobás deficiency_]
 -/
 
 @[expose] public section
@@ -71,7 +70,6 @@ private lemma binomial_sum_eq (h : n < m) :
   push_cast at this
   rw [(eq_mul_inv_iff_mul_eq₀ hi₄).mpr this]
   have : (m - i : ℚ) ≠ 0 := sub_ne_zero_of_ne (cast_lt.mpr h₂).ne'
-  have : (m.choose i : ℚ) ≠ 0 := cast_ne_zero.2 (choose_pos h₂.le).ne'
   simp [field, *]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -395,7 +393,7 @@ variable [Nonempty α]
   rw [mul_div_assoc, ← nsmul_eq_mul]
   exact sum_powersetCard n s fun m ↦ (card α - #s : ℚ) / ((card α - m) * (card α).choose m)
 
-/-- The **Ahlswede-Zhang Identity**. -/
+/-- The *Ahlswede-Zhang Identity*. -/
 lemma infSum_compls_add_supSum (𝒜 : Finset (Finset α)) :
     infSum 𝒜ᶜˢ + supSum 𝒜 = card α * ∑ k ∈ range (card α), (k : ℚ)⁻¹ + 1 := by
   unfold infSum supSum
@@ -426,7 +424,7 @@ lemma supSum_of_univ_notMem (h𝒜₁ : 𝒜.Nonempty) (h𝒜₂ : univ ∉ 𝒜
   · exact h𝒜
   · exact fun h ↦ h𝒜₂ (mem_insert_of_mem h)
 
-/-- The **Ahlswede-Zhang Identity**. -/
+/-- The *Ahlswede-Zhang Identity*. -/
 lemma infSum_eq_one (h𝒜₁ : 𝒜.Nonempty) (h𝒜₀ : ∅ ∉ 𝒜) : infSum 𝒜 = 1 := by
   rw [← compls_compls 𝒜, eq_sub_of_add_eq (infSum_compls_add_supSum _),
     supSum_of_univ_notMem h𝒜₁.compls, add_sub_cancel_left]

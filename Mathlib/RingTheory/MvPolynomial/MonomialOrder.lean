@@ -74,7 +74,7 @@ and a monomial order `m : MonomialOrder σ`.
 
 ## References
 
-[Becker-Weispfenning1993]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section
@@ -1127,25 +1127,25 @@ variable (m) in
 
 Denoting
 
-* the leading monomial of polynomial $f$ and $g$ as $lm(f)$ and $lm(g)$,
-* the leading coefficient of $f$ and $g$ as $lc(f)$ and $lc(g)$
+* the leading monomial of polynomial `f` and `g` as `lm(f)` and `lm(g)`,
+* the leading coefficient of `f` and `g` as `lc(f)` and `lc(g)`
   (formalized as `m.leadingCoeff f` and `m.leadingCoeff g`), and
-* the least common multiple of $lm(f)$ and $lm(g)$ as $lcm(lm(f),lm(g))$,
+* the least common multiple of `lm(f)` and `lm(g)` as `lcm(lm(f),lm(g))`,
 
-the S-polynomial of $f$ and $g$ is defined as
-$$sPoly(f,g) := (lcm(lm(f),lm(g)) / lm(f)) * lc(g) * f - (lcm(lm(f),lm(g)) / lm(g)) * lc(f) * g.$$
+the S-polynomial of `f` and `g` is defined as
+$$`sPoly(f,g) := (lcm(lm(f),lm(g)) / lm(f)) * lc(g) * f - (lcm(lm(f),lm(g)) / lm(g)) * lc(f) * g.`
 
-$(lcm(lm(f),lm(g)) / lm(f))$ and $lcm(lm(f),lm(g)) / lm(g)$ is formalized as
+`(lcm(lm(f),lm(g)) / lm(f))` and `lcm(lm(f),lm(g)) / lm(g)` is formalized as
 `monomial (m.degree g - m.degree f) 1` and `monomial (m.degree g - m.degree f) 1`, while there is
 also another more direct formalization in `sPolynomial_def`.
 
 Notice that, when the polynomial ring is over a field, S-polynomial is usually defined as
-$$sPoly'(f,g) :=
-  (lcm(lm(f),lm(g)) / (lm(f) * lc(f))) * f - (lcm(lm(f),lm(g)) / (lm(g) * lc(g))) * g,$$
-while we avoid inverting $lc(f)$ and $lc(g)$ in this formalization so that it doesn't require a
+$$`sPoly'(f,g) :=
+  (lcm(lm(f),lm(g)) / (lm(f) * lc(f))) * f - (lcm(lm(f),lm(g)) / (lm(g) * lc(g))) * g,`
+while we avoid inverting `lc(f)` and `lc(g)` in this formalization so that it doesn't require a
 field or units (`IsUnit`) over ring.
 
-An equality between these two versions holds: $$sPoly(f,g) = lc(f) * lc(g) * sPoly'(f,g).$$
+An equality between these two versions holds: $$`sPoly(f,g) = lc(f) * lc(g) * sPoly'(f,g).`
 -/
 noncomputable def sPolynomial (f g : MvPolynomial σ R) : MvPolynomial σ R :=
   monomial (m.degree g - m.degree f) (m.leadingCoeff g) * f -

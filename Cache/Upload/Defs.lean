@@ -8,6 +8,9 @@ module
 public import Cache.Upload.Azure
 public import Cache.Upload.S3
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The upload contract
 

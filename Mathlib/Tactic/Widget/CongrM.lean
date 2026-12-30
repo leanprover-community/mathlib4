@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Widget.SelectPanelUtils
 
 meta import ProofWidgets.Component.OfRpcMethod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # CongrM widget
 
 This file defines a `congrm?` tactic that displays a widget panel allowing to generate

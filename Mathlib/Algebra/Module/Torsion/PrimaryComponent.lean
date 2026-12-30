@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # I-Primary Components of modules
 

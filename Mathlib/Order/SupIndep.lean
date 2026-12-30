@@ -14,9 +14,6 @@ public import Mathlib.Tactic.FinCases
 
 import Mathlib.Data.Finset.Lattice.Union
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Supremum independence
 
@@ -224,7 +221,7 @@ protected theorem SupIndep.disjoint_sup_sup {s : Finset ι} {f : ι → α} {u v
     · unfold SupIndep at hs
       grind
 
-theorem supIndep_sigma_iff' {β : ι → Type*} {s : Finset ι} {g : ∀ i, Finset (β i)}
+theorem supIndep_sigma_iff {β : ι → Type*} {s : Finset ι} {g : ∀ i, Finset (β i)}
     {f : Sigma β → α} : (s.sigma g).SupIndep f ↔ (s.SupIndep fun i => (g i).sup fun b => f ⟨i, b⟩)
       ∧ ∀ i ∈ s, (g i).SupIndep fun b => f ⟨i, b⟩ := by
   classical
@@ -235,6 +232,8 @@ theorem supIndep_sigma_iff' {β : ι → Type*} {s : Finset ι} {g : ∀ i, Fins
     apply SupIndep.disjoint_sup_sup h <;> grind [disjoint_left]
   · suffices Disjoint (f ⟨i, j⟩) ((t.image fun b ↦ ⟨i, b⟩).sup f) by simpa only [sup_image]
     grind [= SupIndep]
+
+@[deprecated (since := "2026-11-23")] alias supIndep_sigma_iff' := Finset.supIndep_sigma_iff
 
 theorem supIndep_product_iff {s : Finset ι} {t : Finset ι'} {f : ι × ι' → α} :
     (s.product t).SupIndep f ↔ (s.SupIndep fun i => t.sup fun i' => f (i, i'))
@@ -331,7 +330,7 @@ theorem sSupIndep_pair {a b : α} (hab : a ≠ b) :
     sSupIndep ({a, b} : Set α) ↔ Disjoint a b := by
   constructor
   · intro h
-    exact h.pairwiseDisjoint (mem_insert _ _) (mem_insert_of_mem _ (mem_singleton _)) hab
+    exact h.pairwiseDisjoint (mem_insert_self _ _) (mem_insert_of_mem _ (mem_singleton_self _)) hab
   · rintro h c ((rfl : c = a) | (rfl : c = b))
     · convert h using 1
       simp [hab, sSup_singleton]
@@ -343,8 +342,8 @@ include hs in
 subset of the rest. -/
 theorem sSupIndep.disjoint_sSup {x : α} {y : Set α} (hx : x ∈ s) (hy : y ⊆ s) (hxy : x ∉ y) :
     Disjoint x (sSup y) := by
-  have := (hs.mono <| insert_subset_iff.mpr ⟨hx, hy⟩) (mem_insert x _)
-  rw [insert_sdiff_of_mem _ (mem_singleton _), sdiff_singleton_eq_self hxy] at this
+  have := (hs.mono <| insert_subset_iff.mpr ⟨hx, hy⟩) (mem_insert_self x _)
+  rw [insert_sdiff_of_mem _ (mem_singleton_self _), sdiff_singleton_eq_self hxy] at this
   exact this
 
 /-- An independent indexed family of elements in a complete lattice is one in which every element
@@ -427,7 +426,7 @@ theorem iSupIndep_ne_bot :
     bot_le]
 
 theorem iSupIndep.injOn (ht : iSupIndep t) : InjOn t {i | t i ≠ ⊥} := by
-  rintro i _ j (hj : t j ≠ ⊥) h
+  rintro i - j (hj : t j ≠ ⊥) h
   by_contra! contra
   apply hj
   suffices t j ≤ ⨆ (k) (_ : k ≠ i), t k by

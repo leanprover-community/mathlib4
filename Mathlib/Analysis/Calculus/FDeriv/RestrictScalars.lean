@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative of the scalar restriction of a linear map
 

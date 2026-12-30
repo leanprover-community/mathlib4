@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.FieldTheory.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Frobenius operator
 
@@ -298,7 +295,7 @@ variable (R)
 def frobeniusEquiv [PerfectRing R p] : WittVector p R ≃+* WittVector p R :=
   { (WittVector.frobenius : WittVector p R →+* WittVector p R) with
     toFun := WittVector.frobenius
-    invFun := map (_root_.frobeniusEquiv R p).symm
+    invFun := map (_root_.frobeniusEquiv R p).symm.toRingHom
     left_inv := fun f => ext fun n => by
       rw [frobenius_eq_map_frobenius]
       exact frobeniusEquiv_symm_apply_frobenius R p _

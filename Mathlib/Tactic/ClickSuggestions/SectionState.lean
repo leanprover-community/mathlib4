@@ -9,9 +9,6 @@ public meta import ProofWidgets.Component.FilterDetails
 public meta import ProofWidgets.Util
 public import Mathlib.Tactic.ClickSuggestions.Util
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infrastructure for searching and displaying sets of lemmas
 

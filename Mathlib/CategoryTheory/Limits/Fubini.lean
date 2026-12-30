@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
 
 import Mathlib.CategoryTheory.Products.Bifunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A Fubini theorem for categorical (co)limits
 
@@ -447,7 +444,9 @@ showing that $`\lim_k \lim_j G(j,k) ≅ \lim_j \lim_k G(j,k)`.
 -/
 @[to_dual
 /-- A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
-showing that $`\colim_k \colim_j G(j,k) ≅ \colim_j \colim_k G(j,k)`.
+showing that
+$`\operatorname{colim}_k \operatorname{colim}_j G(j,k) ≅
+\operatorname{colim}_j \operatorname{colim}_k G(j,k)`.
 -/]
 noncomputable def limitCurrySwapCompLimIsoLimitCurryCompLim :
     limit (curry.obj (Prod.swap K J ⋙ G) ⋙ lim) ≅ limit (curry.obj G ⋙ lim) :=

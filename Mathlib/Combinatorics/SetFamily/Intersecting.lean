@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Order.UpperLower.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intersecting families
 
@@ -74,8 +71,8 @@ protected theorem Intersecting.insert (hs : s.Intersecting) (ha : a ≠ ⊥)
 theorem intersecting_insert :
     (insert a s).Intersecting ↔ s.Intersecting ∧ a ≠ ⊥ ∧ ∀ b ∈ s, ¬Disjoint a b :=
   ⟨fun h =>
-    ⟨h.mono <| subset_insert _ _, h.ne_bot <| mem_insert _ _, fun _b hb =>
-      h (mem_insert _ _) <| mem_insert_of_mem _ hb⟩,
+    ⟨h.mono <| subset_insert _ _, h.ne_bot <| mem_insert_self _ _, fun _b hb =>
+      h (mem_insert_self _ _) <| mem_insert_of_mem _ hb⟩,
     fun h => h.1.insert h.2.1 h.2.2⟩
 
 theorem intersecting_iff_pairwise_not_disjoint :
@@ -109,7 +106,7 @@ protected theorem Intersecting.isUpperSet (hs : s.Intersecting)
     (h : ∀ t : Set α, t.Intersecting → s ⊆ t → s = t) : IsUpperSet s := by
   rintro a b hab ha
   rw [h (Insert.insert b s) _ (subset_insert _ _)]
-  · exact mem_insert _ _
+  · exact mem_insert_self _ _
   exact
     hs.insert (mt (eq_bot_mono hab) <| hs.ne_bot ha) fun c hc hbc => hs ha hc <| hbc.mono_left hab
 
@@ -119,7 +116,7 @@ theorem Intersecting.isUpperSet' {s : Finset α} (hs : (s : Set α).Intersecting
   classical
     rintro a b hab ha
     rw [h (Insert.insert b s) _ (Finset.subset_insert _ _)]
-    · exact mem_insert_self _ _
+    · exact Finset.mem_insert_self _ _
     rw [coe_insert]
     exact
       hs.insert (mt (eq_bot_mono hab) <| hs.ne_bot ha) fun c hc hbc => hs ha hc <| hbc.mono_left hab

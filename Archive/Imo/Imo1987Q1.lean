@@ -12,8 +12,8 @@ public import Mathlib.Dynamics.FixedPoints.Basic
 /-!
 # Formalization of IMO 1987, Q1
 
-Let $p_{n, k}$ be the number of permutations of a set of cardinality `n ≥ 1` that fix exactly `k`
-elements. Prove that $∑_{k=0}^n k p_{n,k}=n!$.
+Let $`p_{n, k}` be the number of permutations of a set of cardinality `n ≥ 1` that fix exactly `k`
+elements. Prove that $`∑_{k=0}^n k p_{n,k}=n!`.
 
 To prove this identity, we show that both sides are equal to the cardinality of the set
 `{(x : α, σ : Perm α) | σ x = x}`, regrouping by `card (fixedPoints σ)` for the left-hand side and

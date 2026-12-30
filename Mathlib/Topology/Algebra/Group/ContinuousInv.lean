@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous inversion
 
@@ -176,6 +173,23 @@ theorem tendsto_inv_iff {l : Filter α} {m : α → G} {a : G} :
 theorem IsCompact.inv (hs : IsCompact s) : IsCompact s⁻¹ := by
   rw [← image_inv_eq_inv]
   exact hs.image continuous_inv
+
+@[to_additive]
+lemma IsSigmaCompact.inv (hs : IsSigmaCompact s) : IsSigmaCompact s⁻¹ := by
+  rw [← image_inv_eq_inv]
+  exact hs.image continuous_inv
+
+@[to_additive]
+lemma IsCompact.zpow {G : Type*} [DivisionMonoid G] [TopologicalSpace G] [ContinuousMul G]
+    [ContinuousInv G] {s : Set G} (hs : IsCompact s) : ∀ {n : ℤ}, IsCompact (s ^ n)
+  | .ofNat n => by simpa using hs.pow
+  | .negSucc n => by simpa using (hs.pow (n := n + 1)).inv
+
+@[to_additive]
+lemma IsSigmaCompact.zpow {G : Type*} [DivisionMonoid G] [TopologicalSpace G] [ContinuousMul G]
+    [ContinuousInv G] {s : Set G} (hs : IsSigmaCompact s) : ∀ {n : ℤ}, IsSigmaCompact (s ^ n)
+  | .ofNat n => by simpa using hs.pow
+  | .negSucc n => by simpa using (hs.pow (n := n + 1)).inv
 
 variable (G)
 

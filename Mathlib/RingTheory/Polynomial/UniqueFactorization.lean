@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Polynomial.Content
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finite
 public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unique factorization for univariate and multivariate polynomials
 
@@ -141,9 +138,9 @@ instance (priority := 100) uniqueFactorizationMonoid :
     ⟨w.map (rename (↑)), fun b hb =>
       let ⟨b', hb', he⟩ := Multiset.mem_map.1 hb
       he ▸ (prime_rename_iff (σ := σ) ↑s).2 (h b' hb'),
-      Units.map (@rename s σ D _ (↑)).toRingHom.toMonoidHom u, by
-      rw [Multiset.prod_hom, Units.coe_map, AlgHom.toRingHom_eq_coe, RingHom.toMonoidHom_eq_coe,
-        AlgHom.toRingHom_toMonoidHom, MonoidHom.coe_ofClass, ← map_mul, hw]⟩
+      Units.map (@rename s σ D _ (↑)).toMonoidHom u, by
+      rw [Multiset.prod_hom, Units.coe_map, RingHom.coe_toMonoidHom, AlgHom.coe_toRingHom,
+        ← map_mul, hw]⟩
 
 end MvPolynomial
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hofer's lemma
 
@@ -45,7 +42,6 @@ theorem hofer {X : Type*} [MetricSpace X] [CompleteSpace X] (x : X) (ε : ℝ) (
     intro k x'
     have := H (ε / 2 ^ k) (by positivity) x' (div_le_self ε_pos.le <| one_le_pow₀ one_le_two)
     simpa [reformulation] using! this
-  have : Nonempty X := ⟨x⟩
   choose! F hF using H
   -- Use the axiom of choice
   -- Now define u by induction starting at x, with u_{n+1} = F(n, u_n)
@@ -89,7 +85,7 @@ theorem hofer {X : Type*} [MetricSpace X] [CompleteSpace X] (x : X) (ε : ℝ) (
   have lim_top : Tendsto (ϕ ∘ u) atTop atTop := by
     let v n := (ϕ ∘ u) (n + 1)
     suffices Tendsto v atTop atTop by rwa [tendsto_add_atTop_iff_nat] at this
-    have hv₀ : 0 < v 0 := by
+    have hv₀ : 0 < v 0 :=
       calc
         0 ≤ 2 * ϕ (u 0) := by specialize nonneg (u 0); positivity
         _ < ϕ (u (0 + 1)) := key₂ 0

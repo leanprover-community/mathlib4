@@ -11,9 +11,6 @@ public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Vector.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Turing machines
 
@@ -229,7 +226,7 @@ theorem Machine.map_step {S : Set Λ} (f₂₁ : Function.RightInverse f₁ f₂
   | ⟨q, T⟩, h => by
     unfold step Machine.map Cfg.map
     simp only [Turing.Tape.map_fst, g₂₁ q h, f₂₁ _]
-    rcases M q T.head with (_ | ⟨q', d | a⟩); · rfl
+    rcases M q T.head with (- | ⟨q', d | a⟩); · rfl
     · simp only [Option.map_some, Tape.map_move f₁]
       rfl
     · simp only [Option.map_some, Tape.map_write]
@@ -563,7 +560,7 @@ theorem tr_supports {S : Finset Λ} (ss : TM1.Supports M S) :
       exact ⟨_, ss.1, TM1.stmts₁_self⟩
     · apply Finset.mem_univ
   · intro q a q' s h₁ h₂
-    rcases q with ⟨_ | q, v⟩; · cases h₁
+    rcases q with ⟨- | q, v⟩; · cases h₁
     obtain ⟨q', v'⟩ := q'
     simp only [trStmts, Finset.mem_coe] at h₂ ⊢
     rw [Finset.mem_product] at h₂ ⊢
@@ -702,7 +699,10 @@ theorem stepAux_move (d : Dir) (q : Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (T : T
 theorem supportsStmt_move {S : Finset (Λ' Γ Λ σ)} {d : Dir} {q : Stmt Bool (Λ' Γ Λ σ) σ} :
     SupportsStmt S (move n d q) = SupportsStmt S q := by
   suffices ∀ {i}, SupportsStmt S ((Stmt.move d)^[i] q) = _ from this
-  intro i; induction i generalizing q <;> simp only [*, iterate]; rfl
+  intro i
+  induction i generalizing q with
+  | zero => rfl
+  | succ i ih => exact ih
 
 theorem supportsStmt_write {S : Finset (Λ' Γ Λ σ)} {l : List Bool} {q : Stmt Bool (Λ' Γ Λ σ) σ} :
     SupportsStmt S (write l q) = SupportsStmt S q := by
@@ -730,8 +730,7 @@ variable {enc}
 
 /-- The low level tape corresponding to the given tape over alphabet `Γ`. -/
 def trTape' (L R : ListBlank Γ) : Tape Bool := by
-  refine
-      Tape.mk' (L.flatMap (fun x ↦ (enc x).toList.reverse) ⟨n, ?_⟩)
+  refine Tape.mk' (L.flatMap (fun x ↦ (enc x).toList.reverse) ⟨n, ?_⟩)
         (R.flatMap (fun x ↦ (enc x).toList) ⟨n, ?_⟩) <;>
     simp only [enc0, List.Vector.replicate, List.reverse_replicate, Bool.default_bool,
       List.Vector.toList_mk]
@@ -820,7 +819,7 @@ theorem stepAux_read (f : Γ → Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (L R : Li
     exact this n f (L.flatMap (fun x => (enc x).val.reverse) _)
       (R.flatMap (fun x => (enc x).val) _) [] _ (enc a).property
   clear f L a R
-  rintro _ f L' R' l₁ l₂ rfl
+  rintro - f L' R' l₁ l₂ rfl
   induction l₂ generalizing l₁ with
   | nil => rfl
   | cons a l₂ IH =>

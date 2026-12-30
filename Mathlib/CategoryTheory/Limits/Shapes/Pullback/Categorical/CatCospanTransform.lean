@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.CatCommSq
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Morphisms of categorical cospans.
 
 Given `F : A ⥤ B`, `G : C ⥤ B`, `F' : A' ⥤ B'` and `G' : C' ⥤ B'`,

@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The reals are complete
 

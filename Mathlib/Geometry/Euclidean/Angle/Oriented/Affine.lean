@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Side
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Oriented angles.
 
@@ -759,13 +756,9 @@ theorem _root_.Collinear.oangle_sign_of_sameRay_vsub {p₁ p₂ p₃ p₄ : P} (
     (hr : SameRay ℝ (p₂ -ᵥ p₁) (p₄ -ᵥ p₃)) : (∡ p₁ p₅ p₂).sign = (∡ p₃ p₅ p₄).sign := by
   by_cases hc₅₁₂ : Collinear ℝ ({p₅, p₁, p₂} : Set P)
   · have hc₅₁₂₃₄ : Collinear ℝ ({p₅, p₁, p₂, p₃, p₄} : Set P) :=
-      (hc.collinear_insert_iff_of_ne (Set.mem_insert _ _)
-        (Set.mem_insert_of_mem _ (Set.mem_insert _ _)) hp₁p₂).2 hc₅₁₂
+      (hc.collinear_insert_iff_of_ne (by simp) (by simp) hp₁p₂).2 hc₅₁₂
     have hc₅₃₄ : Collinear ℝ ({p₅, p₃, p₄} : Set P) :=
-      (hc.collinear_insert_iff_of_ne
-        (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
-        (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _
-          (Set.mem_singleton _)))) hp₃p₄).1 hc₅₁₂₃₄
+      (hc.collinear_insert_iff_of_ne (by simp) (by simp) hp₃p₄).1 hc₅₁₂₃₄
     rw [Set.insert_comm] at hc₅₁₂ hc₅₃₄
     have hs₁₅₂ := oangle_eq_zero_or_eq_pi_iff_collinear.2 hc₅₁₂
     have hs₃₅₄ := oangle_eq_zero_or_eq_pi_iff_collinear.2 hc₅₃₄
@@ -823,9 +816,7 @@ theorem _root_.Collinear.oangle_sign_of_sameRay_vsub {p₁ p₂ p₃ p₄ : P} (
     have hp₃p₄s : (p₃, p₅, p₄) ∈ s := by
       simp_rw [s, Set.mem_image, Set.mem_prod, Set.mem_ofPred, Set.mem_univ, true_and,
         Prod.ext_iff]
-      refine ⟨⟨⟨p₃, hc.mem_affineSpan_of_mem_of_ne (Set.mem_insert _ _)
-        (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
-        (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))) hp₁p₂⟩, p₄ -ᵥ p₃⟩,
+      refine ⟨⟨⟨p₃, hc.mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) hp₁p₂⟩, p₄ -ᵥ p₃⟩,
         ⟨hr, vsub_ne_zero.2 hp₃p₄.symm⟩, ?_⟩
       simp
     convert Real.Angle.sign_eq_of_continuousOn hco hf hsp hp₃p₄s hp₁p₂s

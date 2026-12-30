@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 import Mathlib.RingTheory.Finiteness.Bilinear
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of the tensor product of (sub)modules
 
@@ -162,8 +159,7 @@ private lemma RingHom.Finite.tensorProductMap_id
     [Algebra R S] [Algebra R T] [Algebra R S']
     {f : S →ₐ[R] S'} (Hf : f.Finite) :
     (Algebra.TensorProduct.map f (AlgHom.id R T)).toRingHom.Finite := by
-  let := f.toRingHom.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
+  let := f.toAlgebra
   have : Module.Finite S S' := finite_algebraMap.mp Hf
   change (Algebra.TensorProduct.map (Algebra.ofId S S') (AlgHom.id R T)).Finite
   convert_to (((Algebra.TensorProduct.comm _ _ _).trans
@@ -182,7 +178,4 @@ lemma RingHom.Finite.tensorProductMap
       (Algebra.TensorProduct.comm _ _ _).toRingEquiv.finite |>.comp <|
         RingHom.Finite.tensorProductMap_id (T := S) Hg |>.comp <|
           (Algebra.TensorProduct.comm _ _ _).toRingEquiv.finite
-  simp only [AlgHom.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe,
-    AlgEquiv.toRingEquiv_toRingHom, ← AlgEquiv.toAlgHom_toRingHom, ← AlgHom.comp_toRingHom]
-  congr
   ext <;> simp

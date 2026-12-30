@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.ZMod.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic Theorems About Bitvectors
 
@@ -66,12 +63,12 @@ open Fin.NatCast
 lemma toFin_nsmul (n : ℕ) (x : BitVec w) : toFin (n • x) = n • x.toFin :=
   toFin_mul _ _ |>.trans <| by
     open scoped Fin.CommRing in
-    simp only [natCast_eq_ofNat, toFin_ofNat, Fin.ofNat_eq_cast, nsmul_eq_mul]
+    simp
 
 lemma toFin_zsmul (z : ℤ) (x : BitVec w) : toFin (z • x) = z • x.toFin :=
   toFin_mul _ _ |>.trans <| by
     open scoped Fin.CommRing in
-    simp only [zsmul_eq_mul, toFin_intCast]
+    simp
 
 lemma toFin_pow (x : BitVec w) (n : ℕ) : toFin (x ^ n) = x.toFin ^ n := by
   induction n with

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.GroupWithZero.Action.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group actions and (endo)morphisms
 -/

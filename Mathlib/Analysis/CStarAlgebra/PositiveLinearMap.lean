@@ -8,11 +8,7 @@ module
 public import Mathlib.Analysis.CStarAlgebra.SpecialFunctions.PosPart
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 
-import Mathlib.Algebra.Order.Module.PositiveLinearMap
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Positive linear maps in C⋆-algebras
 
@@ -26,7 +22,7 @@ This file develops the API for positive linear maps over C⋆-algebras.
 ## References
 
 * The proof that positive maps are bounded was taken from
-  https://math.stackexchange.com/questions/426487/why-is-every-positive-linear-map-between-c-algebras-bounded
+  {url}`https://math.stackexchange.com/questions/426487/why-is-every-positive-linear-map-between-c-algebras-bounded`
 -/
 
 public section

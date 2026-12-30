@@ -8,12 +8,8 @@ module
 public import Mathlib.Topology.Algebra.Order.Archimedean
 
 import Mathlib.GroupTheory.ArchimedeanDensely
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Order.DenselyOrdered
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Discreteness of subgroups in archimedean ordered groups
@@ -48,7 +44,7 @@ instance instDiscreteTopologyZMultiples (g : G) : DiscreteTopology (zpowers g) :
   · simp only [Set.mem_preimage, Set.mem_Ioo, Set.mem_singleton_iff, and_imp]
     intro hn hn'
     rw [zpow_lt_zpow_iff_right ha] at hn hn'
-    simp only [Subtype.ext_iff, show n = 0 by lia, zpow_zero, coe_one]
+    simp [Subtype.ext_iff, show n = 0 by lia]
   · simp_all
 
 variable [MulArchimedean G]

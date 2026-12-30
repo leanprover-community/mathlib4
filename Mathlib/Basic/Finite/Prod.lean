@@ -11,9 +11,6 @@ public import Mathlib.Data.Set.NAry
 
 import Mathlib.Data.ULift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of products
 -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Nat.Log
 public import Mathlib.SetTheory.Ordinal.Family
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordinal exponential
 
@@ -75,14 +72,16 @@ theorem opow_limit {a b : Ordinal} (ha : a ≠ 0) (hb : IsSuccLimit b) :
     a ^ b = ⨆ x : Iio b, a ^ x.val := by
   simp_rw [opow_of_ne_zero ha, limitRecOn_limit _ _ _ _ hb]
 
-theorem opow_le_of_isSuccLimit {a b c : Ordinal} (a0 : a ≠ 0) (h : IsSuccLimit b) :
+theorem opow_le_of_isSuccLimit {a b c : Ordinal} (h : a ≠ 0 ∨ c ≠ 0) (hb : IsSuccLimit b) :
     a ^ b ≤ c ↔ ∀ b' < b, a ^ b' ≤ c := by
-  rw [opow_limit a0 h, Ordinal.iSup_le_iff, Subtype.forall]
-  rfl
+  rcases eq_or_ne a 0 with rfl | ha
+  · constructor <;> intros <;> grw [zero_opow_le, one_le_iff_ne_zero.mpr <| h.resolve_left (· rfl)]
+  · rw [opow_limit ha hb, Ordinal.iSup_le_iff, Subtype.forall]
+    rfl
 
-theorem lt_opow_of_isSuccLimit {a b c : Ordinal} (b0 : b ≠ 0) (h : IsSuccLimit c) :
+theorem lt_opow_of_isSuccLimit {a b c : Ordinal} (h : a ≠ 0 ∨ b ≠ 0) (hc : IsSuccLimit c) :
     a < b ^ c ↔ ∃ c' < c, a < b ^ c' := by
-  simpa using (opow_le_of_isSuccLimit b0 h).not
+  simpa using (opow_le_of_isSuccLimit h.symm hc).not
 
 @[simp]
 theorem opow_one (a : Ordinal) : a ^ (1 : Ordinal) = a := by
@@ -95,7 +94,7 @@ theorem one_opow (a : Ordinal) : (1 : Ordinal) ^ a = 1 := by
   | add_one _ IH => simp [IH, mul_one]
   | limit b l IH =>
     refine eq_of_forall_ge_iff fun c => ?_
-    rw [opow_le_of_isSuccLimit one_ne_zero l]
+    rw [opow_le_of_isSuccLimit (.inl one_ne_zero) l]
     exact ⟨fun H => by simpa only [opow_zero] using H 0 l.bot_lt, fun H b' h => by rwa [IH _ h]⟩
 
 theorem opow_pos {a : Ordinal} (b : Ordinal) (a0 : 0 < a) : 0 < a ^ b := by
@@ -103,7 +102,7 @@ theorem opow_pos {a : Ordinal} (b : Ordinal) (a0 : 0 < a) : 0 < a ^ b := by
   induction b using limitRecOn with
   | zero => exact h0
   | add_one b IH => simpa using mul_pos IH a0
-  | limit b l _ => exact (lt_opow_of_isSuccLimit (pos_iff_ne_zero.1 a0) l).2 ⟨0, l.pos, h0⟩
+  | limit b l _ => exact (lt_opow_of_isSuccLimit (.inr a0.ne') l).2 ⟨0, l.pos, h0⟩
 
 theorem opow_ne_zero {a : Ordinal} (b : Ordinal) (a0 : a ≠ 0) : a ^ b ≠ 0 :=
   pos_iff_ne_zero.1 <| opow_pos b <| pos_iff_ne_zero.2 a0
@@ -128,7 +127,7 @@ theorem isNormal_opow {a : Ordinal} (h : 1 < a) : IsNormal (a ^ · : Ordinal →
   refine IsNormal.of_succ_lt ?_ fun hl ↦ ?_
   · simpa only [succ_eq_add_one, mul_one, opow_add_one] using
       fun b ↦ mul_lt_mul_of_pos_left h (opow_pos b ha)
-  · simp [IsLUB, IsLeast, upperBounds, lowerBounds, ← opow_le_of_isSuccLimit ha.ne' hl]
+  · simp [IsLUB, IsLeast, upperBounds, lowerBounds, ← opow_le_of_isSuccLimit (.inl ha.ne') hl]
 
 @[simp]
 theorem opow_lt_opow_iff_right {a b c : Ordinal} (a1 : 1 < a) : a ^ b < a ^ c ↔ b < c :=
@@ -193,7 +192,7 @@ theorem opow_le_opow_left {a b : Ordinal} (c : Ordinal) (ab : a ≤ b) : a ^ c �
     | zero => simp
     | add_one c IH => simpa using mul_le_mul' IH ab
     | limit c l IH =>
-      exact (opow_le_of_isSuccLimit ha l).2 fun b' h ↦
+      exact (opow_le_of_isSuccLimit (.inl ha) l).2 fun b' h ↦
         (IH _ h).trans (opow_le_opow_right ((pos_iff_ne_zero.2 ha).trans_le ab) h.le)
 
 @[gcongr]
@@ -224,7 +223,6 @@ theorem opow_lt_opow_left_of_succ {a b c : Ordinal} (ab : a < b) : a ^ succ c < 
 theorem opow_add (a b c : Ordinal) : a ^ (b + c) = a ^ b * a ^ c := by
   obtain rfl | ha := eq_zero_or_pos a
   · obtain rfl | hc := eq_zero_or_pos c; · simp
-    have : b + c ≠ 0 := (hc.trans_le le_add_self).ne'
     rw [zero_opow hc.ne', zero_opow, mul_zero]
     exact (hc.trans_le le_add_self).ne'
   obtain rfl | ha' := (one_le_iff_ne_zero.2 ha.ne').eq_or_lt; · simp
@@ -262,7 +260,7 @@ theorem opow_mul (a b c : Ordinal) : a ^ (b * c) = (a ^ b) ^ c := by
   | limit c l IH =>
     refine eq_of_forall_ge_iff fun d ↦
       (((isNormal_opow ha').comp (isNormal_mul_right hb)).le_iff_forall_le l).trans ?_
-    simpa +contextual [IH] using (opow_le_of_isSuccLimit (opow_ne_zero _ ha) l).symm
+    simpa +contextual [IH] using (opow_le_of_isSuccLimit (.inl <| opow_ne_zero _ ha) l).symm
 
 theorem opow_mul_add_pos {b v : Ordinal} (hb : b ≠ 0) (u : Ordinal) (hv : v ≠ 0) (w : Ordinal) :
     0 < b ^ u * v + w :=

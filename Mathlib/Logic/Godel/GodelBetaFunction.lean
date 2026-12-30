@@ -12,7 +12,6 @@ import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Order.Fin.Basic
 
 /-!
 # Gödel's Beta Function Lemma
@@ -33,12 +32,12 @@ definability is needed for the proof of the First Incompleteness Theorem.
 ## Implementation notes
 
 This code is a step towards eventually including a proof of Gödel's First Incompleteness Theorem
-and other key results from the repository https://github.com/iehality/lean4-logic.
+and other key results from the repository {url}`https://github.com/iehality/lean4-logic`.
 
 ## References
 
-* [R. Kaye, _Models of Peano arithmetic_][kaye1991]
-* <https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function>
+* {cite "kaye1991"}[R. Kaye, _Models of Peano arithmetic_]
+* {url}`https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function`
 
 ## Tags
 
@@ -81,7 +80,7 @@ private lemma pairwise_coprime_coprimes (a : Fin m → ℕ) : Pairwise (Coprime 
   wlog! ltij : i < j
   · exact (this a hij.symm (lt_of_le_of_ne ltij hij.symm)).symm
   unfold Function.onFun coprimes
-  have hja : j < supOfSeq a := lt_of_lt_of_le j.prop (le_succ_of_le (le_max_left _ _))
+  have hja : j < supOfSeq a := lt_of_lt_of_le j.isLt (le_succ_of_le (le_max_left _ _))
   exact coprime_mul_succ
     (Nat.dvd_factorial (by lia)
       (by simpa only [Nat.succ_sub_succ] using le_of_lt (lt_of_le_of_lt (sub_le j i) hja)))
@@ -98,7 +97,7 @@ to prove that it is arithmetically definable. -/
     (by simpa using Set.pairwise_univ.mpr (pairwise_coprime_coprimes _)) : ℕ).pair
   (supOfSeq (m := l.length) (l[·]))!
 
-/-- **Gödel's Beta Function Lemma** -/
+/-- *Gödel's Beta Function Lemma* -/
 lemma beta_unbeta_coe (l : List ℕ) (i : Fin l.length) : beta (unbeta l) i = l[i] := by
   simpa [beta, unbeta, coprimes] using mod_eq_of_modEq
     ((chineseRemainderOfFinset (l[·]) (coprimes (l[·])) Finset.univ

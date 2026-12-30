@@ -44,8 +44,10 @@ primitive spectrum of the lattice of M-ideals of a Banach space.
 
 ## References
 
-* [Gierz et al, _A Compendium of Continuous Lattices_][GierzEtAl1980]
-* [Henriksen et al, _Joincompact spaces, continuous lattices and C⋆-algebras_][henriksen_et_al1997]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove, D. S.
+  Scott, _A Compendium of Continuous Lattices_]
+* {cite "henriksen_et_al1997"}[M. Henriksen, R. Kopperman, J. Mack, D. W. B. Somerset,
+  _Joincompact spaces, continuous lattices and C⋆-algebras_]
 
 ## Tags
 
@@ -206,7 +208,7 @@ lemma hull_kernel_of_isClosed [TopologicalSpace α] [IsLower α]
 
 lemma closedsGC_closureOperator [TopologicalSpace α] [IsLower α]
     (hT : ∀ p ∈ T, InfPrime p) (hG : OrderGenerates T) (S : Set T) :
-    (TopologicalSpace.Closeds.gc (α := T)).closureOperator S = hull T (kernel S) := by
+    (TopologicalSpace.Closeds.gc (X := T)).closureOperator S = hull T (kernel S) := by
   simp only [GaloisConnection.closureOperator_apply, Closeds.coe_closure, closure, le_antisymm_iff]
   constructor
   · exact fun ⦃a⦄ a ↦ a (hull T (kernel S)) ⟨(isClosed_iff hT).mpr ⟨kernel S, rfl⟩,

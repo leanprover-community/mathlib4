@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Group.Semiconj.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conjugacy of group elements
 

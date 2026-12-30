@@ -44,7 +44,7 @@ distributive lattice.
 ## References
 
 * [Wikipedia, _Complete Heyting algebra_](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
-* [Francis Borceux, _Handbook of Categorical Algebra III_][borceux-vol3]
+* {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra III_]
 -/
 
 @[expose] public section
@@ -270,7 +270,7 @@ private lemma iSup_iInf_eq [CompleteLattice α] (minAx : MinimalAxioms α) (f : 
 `CompleteDistribLattice`. -/
 theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α) :
     CompleteDistribLattice.MinimalAxioms α where
-  inf_sSup_le_iSup_inf a s := by
+  inf_sSup_le_iSup_inf a s :=
     calc
       _ = ⨅ i : ULift.{u} Bool, ⨆ j : match i with | .up true => PUnit.{u + 1} | .up false => s,
           match i with
@@ -279,7 +279,7 @@ theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α)
       _ ≤ _ := by
         simp only [minAx.iInf_iSup_eq, iInf_ulift, iInf_bool_eq, iSup_le_iff]
         exact fun x ↦ le_biSup _ (x (.up false)).property
-  iInf_sup_le_sup_sInf a s := by
+  iInf_sup_le_sup_sInf a s :=
     calc
       _ ≤ ⨆ i : ULift.{u} Bool, ⨅ j : match i with | .up true => PUnit.{u + 1} | .up false => s,
           match i with
@@ -668,7 +668,7 @@ end CompleteBooleanAlgebra
 A complete atomic Boolean algebra is a complete Boolean algebra
 that is also completely distributive.
 
-We take iSup_iInf_eq as the definition here,
+We take `iSup_iInf_eq` as the definition here,
 and prove later on that this implies atomicity.
 -/
 -- We do not directly extend `CompletelyDistribLattice` to avoid having the `hnot` field

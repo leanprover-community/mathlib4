@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extending an `ℝ`-linear functional to a `𝕜`-linear functional
 
@@ -69,7 +66,7 @@ theorem extendRCLike_apply (fr : Dual ℝ F) (x : F) :
 
 @[simp]
 theorem re_extendRCLike_apply (fr : Dual ℝ F) (x : F) : re (fr.extendRCLike x : 𝕜) = fr x := by
-  simp only [extendRCLike_apply, map_sub, zero_mul, mul_zero, sub_zero, rclike_simps]
+  simp [extendRCLike_apply, rclike_simps]
 
 @[simp]
 lemma im_extendRCLike_apply (g : Dual ℝ F) (x : F) :

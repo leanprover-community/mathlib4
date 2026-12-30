@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.ZeroCons
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Empty and nonempty finite sets
 
@@ -106,7 +103,7 @@ theorem empty_val : (∅ : Finset α).val = 0 :=
 
 @[simp, grind ←]
 theorem notMem_empty (a : α) : a ∉ (∅ : Finset α) := by
-  simp only [mem_def, empty_val, notMem_zero, not_false_iff]
+  simp [mem_def]
 
 @[simp]
 theorem not_nonempty_empty : ¬(∅ : Finset α).Nonempty := fun ⟨x, hx⟩ => notMem_empty x hx

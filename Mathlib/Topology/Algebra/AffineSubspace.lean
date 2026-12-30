@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Restrict
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology of affine subspaces.
 
@@ -106,6 +103,6 @@ theorem isClosed_direction_iff [T1Space V] (s : AffineSubspace R P) :
   rcases s.eq_bot_or_nonempty with (rfl | ⟨x, hx⟩); · simp
   rw [← (Homeomorph.vaddConst x).symm.isClosed_image,
     AffineSubspace.coe_direction_eq_vsub_set_right hx]
-  simp only [Homeomorph.vaddConst_symm_apply]
+  simp
 
 end AffineSubspace

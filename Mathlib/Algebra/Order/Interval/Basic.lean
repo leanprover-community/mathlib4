@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.Order.Interval.Basic
 public import Mathlib.Tactic.Positivity.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interval arithmetic
 

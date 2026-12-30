@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.UniformRing
 
 import Mathlib.RingTheory.Ideal.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Evaluation of multivariate power series
 
 Let `σ`, `R`, `S` be types, with `CommRing R`, `CommRing S`.
@@ -28,9 +25,9 @@ If `f` is (the coercion of) a polynomial, it coincides with the evaluation of th
 Otherwise, it is defined by density from polynomials;
 its values are irrelevant unless `φ` is continuous and `a` satisfies two conditions
 bundled in `MvPowerSeries.HasEval a` :
-  * for all `s : σ`, `a s` is topologically nilpotent,
-    meaning that `(a s) ^ n` tends to 0 when `n` tends to infinity
-  * when `a s` tends to zero for the filter of cofinite subsets of `σ`.
+* for all `s : σ`, `a s` is topologically nilpotent,
+  meaning that `(a s) ^ n` tends to 0 when `n` tends to infinity
+* when `a s` tends to zero for the filter of cofinite subsets of `σ`.
 
 Under `Continuous φ` and `HasEval a`, the following lemmas furnish the properties of evaluation:
 
@@ -298,7 +295,7 @@ theorem comp_eval₂ (hφ : Continuous φ) (ha : HasEval a)
     simp only [Function.comp_apply, eval₂_coe]
     rw [← MvPolynomial.coe_eval₂Hom, ← comp_apply, MvPolynomial.comp_eval₂Hom,
       MvPolynomial.coe_eval₂Hom]
-  · simp only [coe_comp, Continuous.comp hε hφ]
+  · simp [Continuous.comp hε hφ]
 
 variable [Algebra R S] [ContinuousSMul R S]
 
@@ -312,7 +309,7 @@ noncomputable def aeval (ha : HasEval a) : MvPowerSeries σ R →ₐ[R] S where
 
 theorem coe_aeval (ha : HasEval a) :
     ↑(aeval ha) = eval₂ (algebraMap R S) a := by
-  simp only [aeval, AlgHom.coe_mk, coe_eval₂Hom]
+  simp [aeval, coe_eval₂Hom]
 
 theorem continuous_aeval (ha : HasEval a) :
     Continuous (aeval ha : MvPowerSeries σ R → S) := by
@@ -354,10 +351,10 @@ theorem comp_aeval (ha : HasEval a)
     ε.comp (aeval ha) = aeval (ha.map hε) := by
   apply DFunLike.ext'
   simp only [AlgHom.coe_comp, coe_aeval ha]
-  rw [← RingHom.coe_coe,
-    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous (ε : S →+* T) from hε), coe_aeval]
+  rw [← AlgHom.coe_toRingHom,
+    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous ε from hε), coe_aeval]
   congr!
-  simp only [AlgHom.comp_algebraMap_of_tower]
+  simp
 
 end Evaluation
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 public import Mathlib.Order.BooleanGenerators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semisimple Lie algebras
 
@@ -142,7 +139,7 @@ lemma isSimple_of_isAtom (I : LieIdeal R L) (hI : IsAtom I) : IsSimple R I where
     let J' : LieIdeal R L :=
     { __ := J.toSubmodule.map I.incl.toLinearMap
       lie_mem := by
-        rintro x _ ⟨y, hy, rfl⟩
+        rintro x - ⟨y, hy, rfl⟩
         -- We need to show that `⁅x, y⁆ ∈ J` for any `x ∈ L` and `y ∈ J`.
         -- Since `L` is semisimple, `x` is contained
         -- in the supremum of `I` and the atoms not equal to `I`.
@@ -151,7 +148,7 @@ lemma isSimple_of_isAtom (I : LieIdeal R L) (hI : IsAtom I) : IsSimple R I where
           rw [← sSup_union, Set.union_sdiff_self, Set.union_eq_self_of_subset_left,
             IsSemisimple.sSup_atoms_eq_top]
           · apply LieSubmodule.mem_top
-          · simp only [Set.singleton_subset_iff, Set.mem_ofPred_eq, hI]
+          · simp [hI]
         -- Hence we can write `x` as `a + b` with `a ∈ I`
         -- and `b` in the supremum of the atoms not equal to `I`.
         rw [LieSubmodule.mem_sup] at hx
@@ -165,7 +162,7 @@ lemma isSimple_of_isAtom (I : LieIdeal R L) (hI : IsAtom I) : IsSimple R I where
           simp only [exists_and_right, exists_eq_right, ha, lie_mem_left, exists_true_left]
           exact lie_mem_right R I J ⟨a, ha⟩ y hy
         -- Finally `⁅b, y⁆ = 0`, by the independence of the atoms.
-        · suffices ⁅b, y.val⁆ = 0 by erw [this]; simp only [zero_mem]
+        · suffices ⁅b, y.val⁆ = 0 by erw [this]; simp
           rw [← LieSubmodule.mem_bot (R := R) (L := L),
               ← (IsSemisimple.sSupIndep_isAtom hI).eq_bot]
           exact ⟨lie_mem_right R L I b y y.property, lie_mem_left _ _ _ _ _ hb⟩ }
@@ -190,7 +187,7 @@ lemma isSimple_of_isAtom (I : LieIdeal R L) (hI : IsAtom I) : IsSimple R I where
     rw [lt_iff_le_and_ne]
     constructor
     -- We know that `J ≤ I` since `J` is an ideal of `I`.
-    · rintro _ ⟨x, -, rfl⟩
+    · rintro - ⟨x, -, rfl⟩
       exact x.property
     -- So we need to show `J ≠ I` as ideals of `L`.
     -- This follows from our assumption that `J ≠ ⊤` as ideals of `I`.

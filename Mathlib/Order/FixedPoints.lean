@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.End
 public import Mathlib.Dynamics.FixedPoints.Defs
 public import Mathlib.Order.Hom.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fixed point construction on complete lattices
 
@@ -251,7 +248,7 @@ instance : SemilatticeInf (fixedPoints f) where
   inf x y := f.prevFixed (x ⊓ y) (f.map_inf_fixedPoints_le x y)
   __ := OrderDual.instSemilatticeInf (fixedPoints f.dual)
 
-/-- **Knaster-Tarski Theorem**: The fixed points of `f` form a complete lattice. -/
+/-- *Knaster-Tarski Theorem*: The fixed points of `f` form a complete lattice. -/
 instance completeLattice : CompleteLattice (fixedPoints f) where
   sSup s :=
     f.nextFixed (sSup (Subtype.val '' s))

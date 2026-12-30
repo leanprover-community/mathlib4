@@ -23,6 +23,8 @@ variable [AddCommGroup M] [Module R M] [Module Sᵐᵒᵖ M] [SMulCommClass R S�
 ```
 The key fact is:
 ```lean
+open scoped TensorProduct
+
 example : Module (R ⊗[ℕ] Sᵐᵒᵖ) M := TensorProduct.Algebra.module
 ```
 Note that the corresponding result holds for the canonically isomorphic ring `R ⊗[ℤ] Sᵐᵒᵖ` but it is

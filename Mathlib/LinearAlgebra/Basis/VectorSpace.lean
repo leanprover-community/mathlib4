@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Field
 
 import Mathlib.LinearAlgebra.LinearPMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases in a vector space
 
@@ -254,7 +251,6 @@ theorem LinearMap.exists_leftInverse_of_injective (f : V →ₗ[K] V') (hf_inj :
   let C := this.extend (subset_univ _)
   have BC := this.subset_extend (subset_univ _)
   let hC := Basis.extend this
-  have Vinh : Inhabited V := ⟨0⟩
   refine ⟨(hC.constr ℕ : _ → _) (C.domRestrict (invFun f)), hB.ext fun b => ?_⟩
   rw [image_subset_iff] at BC
   have fb_eq : f b = hC ⟨f b, BC b.property⟩ := by
@@ -377,7 +373,7 @@ theorem exists_basis_of_pairing_ne_zero
     simp only [hs, mem_ker, map_add, map_smul, smul_eq_mul]
     field
   set b := Basis.mk H₁ (by simpa using H₂)
-  set i : n := ⟨v, s.mem_insert v⟩
+  set i : n := ⟨v, s.mem_insert_self v⟩
   have hi : b i = v := by simp [b, i]
   refine ⟨n, b, i, by simp [b, i], ?_⟩
   rw [← hi]
