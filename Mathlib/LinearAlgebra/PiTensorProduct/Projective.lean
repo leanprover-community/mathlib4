@@ -5,13 +5,11 @@ Authors: Daniel Horton
 -/
 module
 
-public import Mathlib.Algebra.Module.Projective
-public import Mathlib.LinearAlgebra.PiTensorProduct.Finite
+public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 
-import Mathlib.LinearAlgebra.Contraction
+import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 import Mathlib.LinearAlgebra.PiTensorProduct.Generators
-import Mathlib.RingTheory.PiTensorProduct
 
 /-!
 
@@ -76,6 +74,7 @@ instance instProjective : Projective R (⨂[R] i, P i) := by
       rw [← Fintype.card_eq_nat_card, Fintype.card_compl_set, Fintype.card_eq_nat_card, hι,
         Fintype.card_unique, add_tsub_cancel_right]
     have : Projective R (⨂[R] i : ({i₀}ᶜ : Set ι), P i) := hn hi₀
+    have : Projective R (P i₀) := by infer_instance
     exact .of_equiv' (equivPiTensorComplSingletonTensor R P i₀).symm
 
 /-- A helper for `piTensorHomEquiv` which constructs the underlying equivalence recursively
@@ -86,7 +85,7 @@ private noncomputable def piTensorHomEquiv_of_Fin (n : ℕ) {P' M' : Fin n → T
     (⨂[R] i, P' i →ₗ[R] M' i) ≃ₗ[R] (⨂[R] i, P' i) →ₗ[R] ⨂[R] i, M' i := by
   cases n with
     | zero =>
-      exact isEmptyEquiv _ ≪≫ₗ (Dual.dualBaseRingEquiv R).symm ≪≫ₗ
+      exact isEmptyEquiv _ ≪≫ₗ (Dual.dualSelfLinearEquiv R).symm ≪≫ₗ
         (LinearEquiv.arrowCongr (isEmptyEquiv _) (isEmptyEquiv _)).symm
     | succ n =>
       classical
