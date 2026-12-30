@@ -235,24 +235,25 @@ theorem IsSumSq.nonneg {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrdered
   | zero          => simp
   | sq_add hx _ h => exact add_nonneg (IsSquare.nonneg hx) h
 
-theorem isSumSq_iff_eq_sum_mul_self [AddCommMonoid R] [Mul R] {ι : Type*} [Infinite ι] {a : R} :
-    IsSumSq a ↔ ∃ I : Finset ι, ∃ b : ι → R, a = ∑ i ∈ I, b i * b i := by
-  classical
-  refine ⟨fun hx ↦ ?_, fun ⟨I, b, hb⟩ ↦ by simp [hb]⟩
-  induction hx with
-  | zero => exact ⟨∅, by simp⟩
-  | sq_add c hs hd =>
-    obtain ⟨I, b, rfl⟩ := hd
-    obtain ⟨j, hj⟩ := Infinite.exists_notMem_finset I
-    refine ⟨insert j I, Function.update b j c, ?_⟩
-    rw [Finset.sum_insert hj, Function.update_self]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro i hi
-    congr
-    <;> exact Function.update_of_ne (ne_of_mem_of_not_mem hi hj) .. |>.symm
+theorem isSumSq_iff_eq_sum_mul_self [AddCommMonoid R] [Mul R] {a : R} :
+    IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x * x).sum := by
+  constructor
+  · intro h
+    induction h with
+    | zero => exact ⟨∅, by simp⟩
+    | sq_add b hs hd =>
+      obtain ⟨s, hs⟩ := hd
+      exact ⟨s.cons b, by simp [hs]⟩
+  · intro ⟨s, hs⟩
+    induction s using Multiset.induction generalizing a with
+    | zero =>
+      rw [Multiset.map_zero, Multiset.sum_zero] at hs
+      exact hs ▸ IsSumSq.zero
+    | cons b s hd =>
+      rw [Multiset.map_cons, Multiset.sum_cons] at hs
+      exact hs ▸ IsSumSq.add (IsSumSq.mul_self b) (by simp [hd])
 
-theorem isSumSq_iff_eq_sum_sq {R ι : Type*} [AddCommMonoid R] [Monoid R] [Infinite ι] {a : R} :
-    IsSumSq a ↔ ∃ I : Finset ι, ∃ b : ι → R, a = ∑ i ∈ I, b i ^ 2 := by
+theorem isSumSq_iff_eq_sum_sq [AddCommMonoid R] [Monoid R] {a : R} :
+    IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x ^ 2).sum := by
   simp only [sq]
   exact isSumSq_iff_eq_sum_mul_self
