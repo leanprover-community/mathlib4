@@ -20,15 +20,19 @@ section Convex
 
 variable [AddCommMonoid E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] {s : Set E}
 
-lemma convex_RCLike_iff_convex_real : Convex 𝕜 s ↔ Convex ℝ s :=
+lemma convex_rcLike_iff_convex_real : Convex 𝕜 s ↔ Convex ℝ s :=
   ⟨Convex.lift ℝ, fun hs =>
     convex_of_nonneg_surjective_algebraMap _ (fun _ => RCLike.nonneg_iff_exists_ofReal.mp) hs⟩
 
-alias ⟨Convex.of_rcLike, _⟩ := convex_RCLike_iff_convex_real
+alias ⟨Convex.of_rcLike, _⟩ := convex_rcLike_iff_convex_real
 
 variable (𝕜) in
 lemma Convex.rcLike (hs : Convex ℝ s) : Convex 𝕜 s :=
-  convex_RCLike_iff_convex_real.mpr hs
+  convex_rcLike_iff_convex_real.mpr hs
+
+@[deprecated convex_rcLike_iff_convex_real (since := "2026-12-30")]
+lemma convex_RCLike_iff_convex_real : Convex 𝕜 s ↔ Convex ℝ s :=
+  convex_rcLike_iff_convex_real
 
 end Convex
 
@@ -37,7 +41,7 @@ section LocallyConvexSpace
 variable [AddCommMonoid E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E]
 
 lemma locallyConvexSpace_real_iff_rcLike : LocallyConvexSpace ℝ E ↔ LocallyConvexSpace 𝕜 E := by
-  simp only [locallyConvexSpace_iff, convex_RCLike_iff_convex_real (𝕜 := 𝕜)]
+  simp only [locallyConvexSpace_iff, convex_rcLike_iff_convex_real (𝕜 := 𝕜)]
 
 alias ⟨_, LocallyConvexSpace.of_rcLike⟩ := locallyConvexSpace_real_iff_rcLike
 
