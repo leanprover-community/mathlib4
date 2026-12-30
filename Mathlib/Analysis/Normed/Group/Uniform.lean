@@ -412,6 +412,10 @@ theorem mul_div_lipschitzWith (hf : AntilipschitzWith Kf f) (hg : LipschitzWith 
 theorem le_mul_norm_div {f : E → F} (hf : AntilipschitzWith K f) (x y : E) :
     ‖x⁻¹ * y‖ ≤ K * ‖(f x)⁻¹ * f y‖ := by simp [← dist_eq_norm_inv_mul, hf.le_mul_dist x y]
 
+@[to_additive le_mul_nnNorm_sub]
+theorem le_mul_nnNorm_div {f : E → F} (hf : AntilipschitzWith K f) (x y : E) :
+    ‖x⁻¹ * y‖₊ ≤ K * ‖(f x)⁻¹ * f y‖₊ := le_mul_norm_div hf x y
+
 end AntilipschitzWith
 end PseudoEMetricSpace
 
@@ -513,6 +517,14 @@ theorem lipschitzWith_iff_norm_div_le {f : E → F} {C : ℝ≥0} :
 alias ⟨LipschitzWith.norm_div_le, _⟩ := lipschitzWith_iff_norm_div_le
 
 attribute [to_additive] LipschitzWith.norm_div_le
+
+@[to_additive]
+theorem lipschitzWith_iff_nnNorm_div_le {f : E → F} {C : ℝ≥0} :
+    LipschitzWith C f ↔ ∀ x y, ‖f x / f y‖₊ ≤ C * ‖x / y‖₊ := lipschitzWith_iff_norm_div_le
+
+alias ⟨LipschitzWith.nnNorm_div_le, _⟩ := lipschitzWith_iff_nnNorm_div_le
+
+attribute [to_additive] LipschitzWith.nnNorm_div_le
 
 @[to_additive]
 theorem LipschitzWith.norm_div_le_of_le {f : E → F} {C : ℝ≥0} {a b : E} {r : ℝ}
