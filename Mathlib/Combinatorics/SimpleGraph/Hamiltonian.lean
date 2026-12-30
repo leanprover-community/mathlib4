@@ -161,7 +161,7 @@ theorem isHamiltonian_iff_finite_and_isPath_and_length_eq :
   rcases finite_or_infinite α |>.symm with hinf | hfin
   · simp [hinf]
   cases nonempty_fintype α
-  simp [isHamiltonian_iff_isPath_and_length_eq, hfin]
+  simp [isHamiltonian_iff_isPath_and_length_eq, hfin, Nat.card_eq_fintype_card]
 
 @[simp]
 theorem isHamiltonian_copy {a' b' : α} {ha : a = a'} {hb : b = b'} :
@@ -208,7 +208,7 @@ lemma IsHamiltonianCycle.map (hf : Bijective f)
   isHamiltonian_tail := by
     simp only [IsHamiltonian, hf.surjective.forall]
     intro x
-    rcases p with (_ | ⟨y, p⟩)
+    rcases p with (- | ⟨y, p⟩)
     · cases hp.ne_nil rfl
     simp only [map_cons, getVert_cons_succ, tail_cons, support_copy, support_map]
     rw [List.count_map_of_injective _ _ hf.injective]
@@ -270,7 +270,7 @@ theorem isHamiltonianCycle_iff_isCycle_and_length_eq_natCard :
   cases (finite_or_infinite α).symm
   · simpa using IsCycle.not_nil
   cases nonempty_fintype α
-  simp [isHamiltonianCycle_iff_isCycle_and_length_eq]
+  simp [isHamiltonianCycle_iff_isCycle_and_length_eq, Nat.card_eq_fintype_card]
 
 @[simp]
 theorem isHamiltonianCycle_copy {p : G.Walk a a} {h : a = b} :

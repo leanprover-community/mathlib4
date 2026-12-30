@@ -445,10 +445,14 @@ theorem CauchySeq.tendsto_limUnder [Preorder X] [CompleteSpace α] {u : X → α
     haveI := h.1.nonempty; Tendsto u atTop (𝓝 <| limUnder atTop u) :=
   h.le_nhds_lim
 
+theorem IsComplete.of_isClosed_subset {s t : Set α} (hs : IsComplete s) (ht : IsClosed t)
+    (hts : t ⊆ s) : IsComplete t :=
+  fun _ cf ft ↦
+  let ⟨x, _, hx⟩ := hs _ cf (ft.trans (principal_mono.mpr hts))
+  ⟨x, isClosed_iff_clusterPt.mp ht x (cf.left.mono (le_inf hx ft)), hx⟩
+
 theorem IsClosed.isComplete [CompleteSpace α] {s : Set α} (h : IsClosed s) : IsComplete s :=
-  fun _ cf fs =>
-  let ⟨x, hx⟩ := CompleteSpace.complete cf
-  ⟨x, isClosed_iff_clusterPt.mp h x (cf.left.mono (le_inf hx fs)), hx⟩
+  isComplete_univ.of_isClosed_subset h (subset_univ s)
 
 namespace DiscreteUniformity
 
@@ -460,7 +464,7 @@ theorem eq_pure_of_cauchy {f : Filter α} (hf : Cauchy f) : ∃ x : α, f = pure
   rcases hf with ⟨f_ne_bot, f_le⟩
   simp only [DiscreteUniformity.eq_principal_setRelId, le_principal_iff, mem_prod_iff] at f_le
   obtain ⟨S, hS, T, hT, H⟩ := f_le
-  obtain ⟨x, rfl, _, _, _⟩ := SetRel.exists_eq_singleton_of_prod_subset_id
+  obtain ⟨x, rfl, -, -, -⟩ := SetRel.exists_eq_singleton_of_prod_subset_id
     (f_ne_bot.nonempty_of_mem hS) (f_ne_bot.nonempty_of_mem hT) H
   exact ⟨x, f_ne_bot.le_pure_iff.mp <| le_pure_iff.mpr hS⟩
 

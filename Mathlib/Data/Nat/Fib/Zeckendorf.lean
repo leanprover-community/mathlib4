@@ -173,7 +173,7 @@ lemma zeckendorf_sum_fib : ∀ {l}, IsZeckendorfRep l → zeckendorf (l.map fib)
 @[simp] lemma sum_zeckendorf_fib (n : ℕ) : (n.zeckendorf.map fib).sum = n := by
   induction n using zeckendorf.induct <;> simp_all [fib_greatestFib_le]
 
-/-- **Zeckendorf's Theorem** as an equivalence between natural numbers and Zeckendorf
+/-- *Zeckendorf's Theorem* as an equivalence between natural numbers and Zeckendorf
 representations. Every natural number can be written uniquely as a sum of non-consecutive Fibonacci
 numbers (if we forget about the first two terms `F₀ = 0`, `F₁ = 1`). -/
 def zeckendorfEquiv : ℕ ≃ {l // IsZeckendorfRep l} where

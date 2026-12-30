@@ -11,7 +11,7 @@ public import Mathlib.Topology.UniformSpace.Equicontinuity
 /-!
 # Ascoli Theorem
 
-In this file, we prove the general **Arzela-Ascoli theorem**, and various related statements about
+In this file, we prove the general *Arzela-Ascoli theorem*, and various related statements about
 the topology of equicontinuous subsets of `X →ᵤ[𝔖] Y`, where `X` is a topological space, `𝔖` is
 a family of compact subsets of `X`, and `Y` is a uniform space.
 
@@ -31,7 +31,7 @@ a family of compact subsets of `X`, and `Y` is a uniform space.
   * in terms of `IsUniformInducing`: `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi'`
   * in terms of `IsInducing`: `EquicontinuousOn.inducing_uniformOnFun_iff_pi'`
   * in terms of convergence along a filter: `EquicontinuousOn.tendsto_uniformOnFun_iff_pi'`
-* The **Arzela-Ascoli theorem** follows from the previous fact and Tykhonov's theorem.
+* The *Arzela-Ascoli theorem* follows from the previous fact and Tykhonov's theorem.
   All of its variations can be found under the `ArzelaAscoli` namespace.
 
 ## Implementation notes
@@ -423,7 +423,7 @@ theorem EquicontinuousOn.isClosed_range_uniformOnFun_iff_pi
 alias ⟨EquicontinuousOn.isClosed_range_pi_of_uniformOnFun, _⟩ :=
   EquicontinuousOn.isClosed_range_uniformOnFun_iff_pi
 
-/-- A version of the **Arzela-Ascoli theorem**.
+/-- A version of the *Arzela-Ascoli theorem*.
 
 Let `X` be a topological space, `𝔖` a family of compact subsets of `X`, `Y` a uniform space,
 and `F : ι → (X → Y)`. Assume that:
@@ -433,7 +433,7 @@ and `F : ι → (X → Y)`. Assume that:
 * For all `x ∈ ⋃₀ 𝔖`, the range of `i ↦ F i x` is contained in some fixed compact subset.
 
 Then `ι` is compact. -/
-theorem ArzelaAscoli.compactSpace_of_closed_inducing' [TopologicalSpace ι] {𝔖 : Set (Set X)}
+theorem ArzelaAscoli.compactSpace_of_closed_inducing [TopologicalSpace ι] {𝔖 : Set (Set X)}
     (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K) (F_ind : IsInducing (UniformOnFun.ofFun 𝔖 ∘ F))
     (F_cl : IsClosed <| range <| UniformOnFun.ofFun 𝔖 ∘ F)
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K)
@@ -454,11 +454,14 @@ theorem ArzelaAscoli.compactSpace_of_closed_inducing' [TopologicalSpace ι] {�
   -- the range of `(⋃₀ 𝔖).domRestrict ∘ F` is still closed in the product topology.
   -- But it's contained in the product of the `Q x`s, which is compact by Tykhonov, hence
   -- it is compact as well.
-  refine IsCompact.of_isClosed_subset (isCompact_univ_pi fun x ↦ Q_compact x x.property)
+  exact IsCompact.of_isClosed_subset (isCompact_univ_pi fun x ↦ Q_compact x x.property)
     (EquicontinuousOn.isClosed_range_pi_of_uniformOnFun' 𝔖_compact F_eqcont F_cl)
     (range_subset_iff.mpr fun i x _ ↦ F_in_Q x x.property i)
 
-/-- A version of the **Arzela-Ascoli theorem**.
+@[deprecated (since := "2026-11-23")]
+alias ArzelaAscoli.compactSpace_of_closed_inducing' := ArzelaAscoli.compactSpace_of_closed_inducing
+
+/-- A version of the *Arzela-Ascoli theorem*.
 
 Let `X, ι` be topological spaces, `𝔖` a covering of `X` by compact subsets, `Y` a uniform space,
 and `F : ι → (X → Y)`. Assume that:
@@ -474,10 +477,10 @@ theorem ArzelaAscoli.compactSpace_of_isClosedEmbedding [TopologicalSpace ι] {�
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K)
     (F_pointwiseCompact : ∀ K ∈ 𝔖, ∀ x ∈ K, ∃ Q, IsCompact Q ∧ ∀ i, F i x ∈ Q) :
     CompactSpace ι :=
-  compactSpace_of_closed_inducing' 𝔖_compact F_clemb.isInducing F_clemb.isClosed_range
+  compactSpace_of_closed_inducing 𝔖_compact F_clemb.isInducing F_clemb.isClosed_range
     F_eqcont F_pointwiseCompact
 
-/-- A version of the **Arzela-Ascoli theorem**.
+/-- A version of the *Arzela-Ascoli theorem*.
 
 Let `X, ι` be topological spaces, `𝔖` a covering of `X` by compact subsets, `Y` a T2 uniform space,
 `F : ι → (X → Y)`, and `s` a subset of `ι`. Assume that:
@@ -508,7 +511,7 @@ theorem ArzelaAscoli.isCompact_closure_of_isClosedEmbedding [TopologicalSpace ι
     (F_clemb.comp isClosed_closure.isClosedEmbedding_subtypeVal) cls_eqcont
     fun K hK x hx ↦ (cls_pointwiseCompact K hK x hx).imp fun Q hQ ↦ ⟨hQ.1, by simpa using! hQ.2⟩
 
-/-- A version of the **Arzela-Ascoli theorem**.
+/-- A version of the *Arzela-Ascoli theorem*.
 
 If an equicontinuous family of continuous functions is compact in the pointwise topology, then it
 is compact in the compact open topology. -/
@@ -520,6 +523,7 @@ theorem ArzelaAscoli.isCompact_of_equicontinuous
     exact (Equiv.toHomeomorphOfIsInducing _ h).symm.compactSpace
   rw [← IsInducing.subtypeVal.of_comp_iff, ← EquicontinuousOn.isInducing_uniformOnFun_iff_pi]
   · exact ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.isInducing.comp .subtypeVal
-  · exact eq_univ_iff_forall.mpr (fun x ↦ mem_sUnion_of_mem (mem_singleton x) isCompact_singleton)
+  · exact eq_univ_iff_forall.mpr
+      (fun x ↦ mem_sUnion_of_mem (mem_singleton_self x) isCompact_singleton)
   · exact fun _ ↦ id
   · exact fun K _ ↦ hS2.equicontinuousOn K

@@ -8,10 +8,13 @@ module
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Topology.Algebra.Order.Nonneg
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Instances.Nat
 
-import Mathlib.Algebra.Order.Ring.NNRat
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 
 /-!
 # Topology on the rational numbers
@@ -109,9 +112,6 @@ end Rat
 
 namespace NNRat
 
-instance : MetricSpace ℚ≥0 :=
-  inferInstanceAs <| MetricSpace (Nonneg ℚ)
-
 set_option linter.style.whitespace false in -- linter false positive
 @[simp ←, push_cast]
 lemma dist_eq (p q : ℚ≥0) : dist p q = dist (p : ℚ) (q : ℚ) := rfl
@@ -121,16 +121,6 @@ set_option linter.style.whitespace false in -- linter false positive
 lemma nnDist_eq (p q : ℚ≥0) : nnDist p q = nnDist (p : ℚ) (q : ℚ) := rfl
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq := nnDist_eq
-
-instance : IsTopologicalSemiring ℚ≥0 where
-  toContinuousAdd := continuousAdd_induced Nonneg.coeRingHom
-  toContinuousMul := continuousMul_induced Nonneg.coeRingHom
-
-instance : ContinuousSub ℚ≥0 := ⟨Continuous.nonnegMk (by fun_prop) _⟩
-
-instance : OrderTopology ℚ≥0 :=
-  ⟨Nonneg.strictMono_val.induced_topology_eq_preorder <| by
-    rw [Nonneg.range_val]; exact Set.ordConnected_Ici⟩
 
 instance : ContinuousInv₀ ℚ≥0 := inferInstance
 

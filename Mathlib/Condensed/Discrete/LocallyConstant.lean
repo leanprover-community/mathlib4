@@ -346,7 +346,7 @@ noncomputable def adjunction [HasExplicitFiniteCoproducts.{u} P] :
     intro a
     erw [incl_of_counitAppApp]
     simp only [counitAppAppImage]
-    erw [← map_eq_image _ a ⟨PUnit.unit, by simp [mem_iff_eq_image, ← map_preimage_eq_image]⟩]
+    rw [← map_eq_image _ a ⟨PUnit.unit, by simp [mem_iff_eq_image, ← map_preimage_eq_image]⟩]
     rfl
 
 instance [HasExplicitFiniteCoproducts.{u} P] : IsIso (adjunction P hs).unit :=

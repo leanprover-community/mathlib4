@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Data.EReal.Inv
 
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-
 /-!
 # Big operators on extended real numbers
 

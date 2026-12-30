@@ -12,7 +12,7 @@ public import Mathlib.Probability.Martingale.Basic
 
 Any `ℕ`-indexed stochastic process which is strongly adapted and integrable can be written as the
 sum of a martingale and a predictable process. This result is also known as
-**Doob's decomposition theorem**. From a process `f`, a filtration `ℱ` and a measure `μ`, we define
+*Doob's decomposition theorem*. From a process `f`, a filtration `ℱ` and a measure `μ`, we define
 two processes `martingalePart f ℱ μ` and `predictablePart f ℱ μ`.
 
 ## Main definitions
@@ -111,8 +111,8 @@ theorem stronglyAdapted_predictablePart :
   fun _ => Finset.stronglyMeasurable_sum _ fun _ hin =>
     stronglyMeasurable_condExp.mono (ℱ.mono (Finset.mem_range_succ_iff.mp hin))
 
-lemma isPredictable_predictablePart [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] :
-    IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
+lemma isPredictable_predictablePart [SecondCountableTopology E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] : IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
   IsStronglyPredictable.of_measurable_add_one (by measurability)
     fun n ↦ (stronglyAdapted_predictablePart n)
 

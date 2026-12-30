@@ -176,7 +176,7 @@ below. The reason for this is that when this is applied, to prove e.g. `100 + 20
 by the `AddMonoidWithOne` instance, and rather than attempting to prove the instances equal lean
 will sometimes decide to evaluate `100 + 200` directly (into whatever `+` is defined to do in this
 ring), which is definitely not what we want; if the subterms are expensive to kernel-reduce then
-this could cause a `(kernel) deep recursion detected` error (see https://github.com/leanprover/lean4/issues/2171, https://github.com/leanprover-community/mathlib4/pull/4048).
+this could cause a `(kernel) deep recursion detected` error (see {url}`https://github.com/leanprover/lean4/issues/2171`, {url}`https://github.com/leanprover-community/mathlib4/pull/4048`).
 
 By using an equality for the unapplied `+` function and proving it by `rfl` we take away the
 opportunity for lean to unfold the numerals (and the instance defeq problem is usually comparatively
@@ -199,7 +199,7 @@ theorem isNNRat_add {α} [Semiring α] {f : α → α → α} {a b : α} {na nb 
     Nat.add (Nat.mul na db) (Nat.mul nb da) = Nat.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsNNRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   use this
@@ -221,7 +221,7 @@ theorem isRat_add {α} [Ring α] {f : α → α → α} {a b : α} {na nb nc : �
     Int.add (Int.mul na db) (Int.mul nb da) = Int.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   use this
@@ -447,7 +447,7 @@ theorem isNNRat_mul {α} [Semiring α] {f : α → α → α} {a b : α} {na nb 
     Nat.mul na nb = Nat.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsNNRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   refine ⟨this, ?_⟩
@@ -467,7 +467,7 @@ theorem isRat_mul {α} [Ring α] {f : α → α → α} {a b : α} {na nb nc : �
     Int.mul na nb = Int.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   refine ⟨this, ?_⟩

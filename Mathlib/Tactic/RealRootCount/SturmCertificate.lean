@@ -21,15 +21,15 @@ coefficients, after clearing the denominators of its coefficients, as a `SturmCe
 
 ## Main definitions
 
-- `SturmCertificate`: the certificate.
-- `SturmCertificate.entries?`: validate the certificate and compute the entries of the Sturm
+* `SturmCertificate`: the certificate.
+* `SturmCertificate.entries?`: validate the certificate and compute the entries of the Sturm
   sequence that it describes.
-- `realRootCount?`: validate the certificate and compute the number of distinct real roots of the
+* `realRootCount?`: validate the certificate and compute the number of distinct real roots of the
   certificate's polynomial.
-- `realRootCountIoo?`: validate the certificate and compute the number of distinct real roots in an
+* `realRootCountIoo?`: validate the certificate and compute the number of distinct real roots in an
   open interval of the certificate's polynomial, with endpoints given as fractions of elements of
   `R`.
-- `SturmCertificate.fromCoeffList`: computes the factor that clears the denominators of a
+* `SturmCertificate.fromCoeffList`: computes the factor that clears the denominators of a
   coefficient list, and the `SturmCertificate` for the resulting polynomial.
 
 ## Implementation Notes

@@ -419,6 +419,12 @@ lemma eq_zero_of_zpow_eq_zero {n : ℤ} : a ^ n = 0 → a = 0 := not_imp_not.1 (
 lemma zpow_eq_zero_iff {n : ℤ} (hn : n ≠ 0) : a ^ n = 0 ↔ a = 0 :=
   ⟨eq_zero_of_zpow_eq_zero, fun ha => ha.symm ▸ zero_zpow _ hn⟩
 
+@[simp]
+lemma zpow_eq_zero_iff' {n : ℤ} : a ^ n = 0 ↔ a = 0 ∧ n ≠ 0 := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp
+  · simp [zpow_eq_zero_iff, hn]
+
 lemma zpow_ne_zero_iff {n : ℤ} (hn : n ≠ 0) : a ^ n ≠ 0 ↔ a ≠ 0 := (zpow_eq_zero_iff hn).ne
 
 lemma zpow_neg_mul_zpow_self (n : ℤ) (ha : a ≠ 0) : a ^ (-n) * a ^ n = 1 := by

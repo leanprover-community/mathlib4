@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Set.Notation
 public import Mathlib.Order.Filter.CountableInter
+public import Mathlib.Topology.Defs.GDelta
 public import Mathlib.Topology.Defs.Induced
 
 import Mathlib.Topology.Constructions
@@ -14,12 +15,12 @@ import Mathlib.Topology.Constructions
 /-!
 # `Gδ` sets
 
-In this file we define `Gδ` sets and prove their basic properties.
+In this file we prove basic properties of `Gδ` sets.
 
 ## Main definitions
 
-* `IsGδ`: a set `s` is a `Gδ` set if it can be represented as an intersection
-  of countably many open sets;
+* `IsGδ` (defined in `Mathlib/Topology/Defs/GDelta.lean`): a set `s` is a `Gδ` set if it can be
+  represented as an intersection of countably many open sets;
 * `residual`: the σ-filter of residual sets. A set `s` is called _residual_ if it includes a
   countable intersection of dense open sets.
 
@@ -29,6 +30,10 @@ In this file we define `Gδ` sets and prove their basic properties.
 ## Main results
 
 We prove that finite or countable intersections of Gδ sets are Gδ sets.
+
+* `IsGδ.exists_antitone`: a Gδ set is the intersection of an antitone sequence of open sets.
+* `IsOpen.exists_iUnion_isClosed`: in a `GDeltaSpace`, every open set is the union
+  of a monotone sequence of closed sets.
 
 * `isClosed_isNowhereDense_iff_compl`: a closed set is nowhere dense iff
   its complement is open and dense
@@ -57,11 +62,6 @@ variable {X Y ι : Type*} {ι' : Sort*}
 section IsGδ
 
 variable [TopologicalSpace X]
-
-/-- A Gδ set is a countable intersection of open sets. -/
-@[wikidata Q127244]
-def IsGδ (s : Set X) : Prop :=
-  ∃ T : Set (Set X), (∀ t ∈ T, IsOpen t) ∧ T.Countable ∧ s = ⋂₀ T
 
 /-- An open set is a Gδ set. -/
 theorem IsOpen.isGδ {s : Set X} (h : IsOpen s) : IsGδ s :=
@@ -95,6 +95,17 @@ lemma isGδ_iff_eq_iInter_nat {s : Set X} :
     exact .iInter_of_isOpen hf
 
 alias ⟨IsGδ.eq_iInter_nat, _⟩ := isGδ_iff_eq_iInter_nat
+
+/-- A Gδ set can be represented as the intersection
+of an antitone sequence of open supersets. -/
+theorem IsGδ.exists_antitone {s : Set X} (hs : IsGδ s) :
+    ∃ U : ℕ → Set X, (∀ n, IsOpen (U n)) ∧ (∀ n, s ⊆ U n) ∧ ⋂ n, U n = s ∧ Antitone U := by
+  obtain ⟨f, hfo, rfl⟩ := hs.eq_iInter_nat
+  refine ⟨fun n ↦ ⋂ k ≤ n, f k, fun n ↦ (finite_le_nat n).isOpen_biInter fun k _ ↦ hfo k,
+    fun n ↦ subset_iInter₂ fun k _ ↦ iInter_subset f k, ?_,
+    fun _ _ hmn ↦ iInter₂_mono' fun k hk ↦ ⟨k, hk.trans hmn, Subset.rfl⟩⟩
+  exact Subset.antisymm (iInter_mono fun n ↦ iInter₂_subset (s := fun k _ ↦ f k) n le_rfl)
+    (subset_iInter fun n ↦ subset_iInter₂ fun k _ ↦ iInter_subset f k)
 
 /-- The intersection of an encodable family of Gδ sets is a Gδ set. -/
 protected theorem IsGδ.iInter [Countable ι'] {s : ι' → Set X} (hs : ∀ i, IsGδ (s i)) :
@@ -154,6 +165,29 @@ theorem IsGδ.preimage [TopologicalSpace Y] {f : X → Y} {s : Set Y} (hf : Cont
 
 end IsGδ
 
+section GDeltaSpace
+
+variable [TopologicalSpace X] [TopologicalSpace Y]
+
+theorem Topology.IsInducing.gDeltaSpace [GDeltaSpace Y] {e : X → Y} (he : IsInducing e) :
+    GDeltaSpace X where
+  closed_gdelta _ hs := (he.isClosed_iff.1 hs).elim fun _ ht =>
+    ht.2 ▸ ht.1.isGδ.preimage he.continuous
+
+instance {s : Set X} [GDeltaSpace X] : GDeltaSpace s :=
+  IsInducing.subtypeVal.gDeltaSpace
+
+/-- In a Gδ space, an open set can be represented as the union
+of a monotone sequence of closed subsets. -/
+theorem IsOpen.exists_iUnion_isClosed [GDeltaSpace X] {U : Set X} (hU : IsOpen U) :
+    ∃ F : ℕ → Set X, (∀ n, IsClosed (F n)) ∧ (∀ n, F n ⊆ U) ∧ ⋃ n, F n = U ∧ Monotone F := by
+  obtain ⟨V, hVo, hUV, hV, hV_anti⟩ := hU.isClosed_compl.isGδ.exists_antitone
+  refine ⟨fun n ↦ (V n)ᶜ, fun n ↦ (hVo n).isClosed_compl, fun n ↦ compl_subset_comm.1 (hUV n),
+    ?_, fun _ _ h ↦ compl_subset_compl.2 (hV_anti h)⟩
+  rw [← compl_iInter, hV, compl_compl]
+
+end GDeltaSpace
+
 section residual
 
 variable [TopologicalSpace X]
@@ -189,7 +223,7 @@ section IsMeagre
 open Function TopologicalSpace Set
 variable [TopologicalSpace X]
 
-/-- A set is called **nowhere dense** iff its closure has empty interior. -/
+/-- A set is called *nowhere dense* iff its closure has empty interior. -/
 @[wikidata Q1991405]
 def IsNowhereDense (s : Set X) := interior (closure s) = ∅
 
@@ -278,7 +312,7 @@ lemma IsNowhereDense.image_val {Y : Set X} {s : Set Y}
     (hs : IsNowhereDense s) : IsNowhereDense (s : Set X) :=
   Topology.IsInducing.subtypeVal.isNowhereDense_image hs
 
-/-- A set is called **meagre** iff its complement is a residual (or comeagre) set. -/
+/-- A set is called *meagre* iff its complement is a residual (or comeagre) set. -/
 @[wikidata Q1747745]
 def IsMeagre (s : Set X) := sᶜ ∈ residual X
 
@@ -334,7 +368,7 @@ theorem isMeagre_iff_eq_countable_union_isNowhereDense {s : Set X} :
     IsMeagre s ↔ ∃ S : Set (Set X), (∀ t ∈ S, IsNowhereDense t) ∧ S.Countable ∧ s = ⋃₀ S := by
   refine isMeagre_iff_countable_union_isNowhereDense.trans ⟨fun ⟨S, hd, hc, hsub⟩ ↦ ?_, by grind⟩
   refine ⟨(s ∩ ·) '' S, ?_, hc.image _, by simpa [← inter_iUnion₂, ← sUnion_eq_biUnion]⟩
-  rintro _ ⟨t, htS, rfl⟩
+  rintro - ⟨t, htS, rfl⟩
   exact hd t htS |>.mono inter_subset_right
 
 /-- A set of second category (i.e. non-meagre) is nonempty. -/

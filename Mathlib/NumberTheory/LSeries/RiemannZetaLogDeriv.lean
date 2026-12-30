@@ -25,7 +25,7 @@ relating `ζ'/ζ (s)` and `ζ'/ζ (1 - s)`, involving the digamma function `ψ` 
 open scoped Real
 open Complex Filter Topology
 
-/-- **The functional equation for the Riemann zeta function, in logarithmic-derivative form.**
+/-- *The functional equation for the Riemann zeta function, in logarithmic-derivative form.*
 For `s` not an integer with `riemannZeta s ≠ 0`,
 `ζ'/ζ (s) = -ζ'/ζ (1 - s) + log (2 π) - ψ s + (π / 2) * tan (π s / 2)`, where `ψ` is the digamma
 function. -/
@@ -37,8 +37,6 @@ theorem logDeriv_riemannZeta_one_sub {s : ℂ} (hs : ∀ n : ℤ, s ≠ n) (hz :
   have : s ≠ 1 := mod_cast hs 1
   have : cos (π * s / 2) ≠ 0 :=
     mt cos_eq_zero_iff.mp fun ⟨k, _⟩ ↦ hs (2 * k + 1) (mod_cast by grind)
-  have : HasDerivAt (fun z : ℂ ↦ π * z / 2) (π / 2) s := by
-    simpa using ((hasDerivAt_id s).const_mul (π : ℂ)).div_const 2
   have := (hasDerivAt_neg' s).differentiableAt.const_cpow (Or.inl h2π)
   have : riemannZeta ∘ (1 - ·) =ᶠ[𝓝 s]
       fun z ↦ 2 * (2 * π) ^ (-z) * Gamma z * cos (π * z / 2) * riemannZeta z := by

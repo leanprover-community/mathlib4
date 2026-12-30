@@ -10,7 +10,6 @@ public import Mathlib.Topology.Algebra.Module.Multilinear.Bounded
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
-import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Topology.Algebra.Module.UniformConvergence
 
 /-!
@@ -68,7 +67,7 @@ instance instTopologicalSpace [TopologicalSpace F] [IsTopologicalAddGroup F] :
 instance instUniformSpace [UniformSpace F] [IsUniformAddGroup F] :
     UniformSpace (ContinuousMultilinearMap 𝕜 E F) :=
   .replaceTopology (.comap toUniformOnFun <| UniformOnFun.uniformSpace _ _ _) <| by
-    rw [instTopologicalSpace, IsUniformAddGroup.rightUniformSpace_eq]; rfl
+    rw [instTopologicalSpace, IsRightUniformAddGroup.rightUniformSpace_eq]; rfl
 
 section IsUniformAddGroup
 

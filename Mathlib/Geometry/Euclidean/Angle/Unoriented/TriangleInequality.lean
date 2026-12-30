@@ -186,7 +186,7 @@ lemma angle_expression_of_angle_eq_angle_sum :
 
 end UnitVectorAngles
 
-/-- **Triangle inequality** for angles between vectors. -/
+/-- *Triangle inequality* for angles between vectors. -/
 public theorem angle_le_angle_add_angle (x y z : V) :
     angle x z ≤ angle x y + angle y z := by
   by_cases hx : x = 0
@@ -234,7 +234,7 @@ public theorem angle_eq_angle_add_angle_iff {x y z : V} (hy : y ≠ 0) :
     by_cases hxz₂ : angle x z = 0
     · have hxy : angle x y = 0 := by grind [angle_nonneg]
       rw [angle_eq_zero_iff] at hxy hxz₂
-      obtain ⟨_, ⟨r2, ⟨hr2, rfl⟩⟩⟩ := hxy
+      obtain ⟨-, ⟨r2, ⟨hr2, rfl⟩⟩⟩ := hxy
       lift r2 to ℝ≥0 using hr2.le
       exact Submodule.smul_mem _ _ (Submodule.mem_span_of_mem (by simp))
     have h_sin_xz : Real.sin (angle x z) ≠ 0 := by
@@ -242,7 +242,7 @@ public theorem angle_eq_angle_add_angle_iff {x y z : V} (hy : y ≠ 0) :
     by_cases hx : x = 0
     · subst x; simp only [angle_zero_left, left_eq_add] at h
       rw [angle_eq_zero_iff] at h
-      obtain ⟨_, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
+      obtain ⟨-, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
       lift r to ℝ≥0 using hr.le
       rw [← NNReal.smul_def, Submodule.span_insert_zero, Submodule.span_singleton_smul_eq]
       · simp
@@ -251,7 +251,7 @@ public theorem angle_eq_angle_add_angle_iff {x y z : V} (hy : y ≠ 0) :
     by_cases hz : z = 0
     · subst z; simp only [angle_zero_right, right_eq_add] at h
       rw [angle_eq_zero_iff] at h
-      obtain ⟨_, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
+      obtain ⟨-, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
       lift r to ℝ≥0 using hr.le
       exact Submodule.smul_mem _ _ (Submodule.mem_span_of_mem (by simp))
     have hnneg₁ : 0 ≤ Real.sin (angle y z) / ‖x‖ := by
@@ -281,7 +281,7 @@ namespace EuclideanGeometry
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
 
-/-- **Triangle inequality** for angles in Euclidean geometry. -/
+/-- *Triangle inequality* for angles in Euclidean geometry. -/
 public theorem angle_le_angle_add_angle (p p₁ p₂ p₃ : P) : ∠ p₁ p p₃ ≤ ∠ p₁ p p₂ + ∠ p₂ p p₃ :=
   InnerProductGeometry.angle_le_angle_add_angle _ _ _
 
