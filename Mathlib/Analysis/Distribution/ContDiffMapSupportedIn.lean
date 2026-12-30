@@ -85,7 +85,7 @@ distributions
 @[expose] public section
 
 open TopologicalSpace Set Function UniformSpace WithSeminorms
-open scoped BoundedContinuousFunction Topology NNReal ContDiff
+open scoped BoundedContinuousFunction ContDiff
 
 variable (𝕜 E F F' : Type*) [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1054,14 +1054,12 @@ section Multiplication
 
 section bilin
 
-open ContDiffMapSupportedIn
-
 variable {𝕜} {F₁ F₂ F₃ G : Type*} [NormedAlgebra ℝ 𝕜]
   [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedSpace ℝ F₁]
   [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] [NormedSpace ℝ F₂]
   [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] [NormedSpace ℝ F₃]
 
-open ContinuousLinearMap Finset
+open Finset
 
 /-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_{K}(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function.

@@ -21,7 +21,7 @@ universe v u
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
+open CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 
 namespace CategoryTheory.Functor
 

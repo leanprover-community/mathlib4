@@ -15,7 +15,7 @@ Continuity results for integer powers and integer scalar multiplication in topol
 
 public section
 
-open Filter Topology
+open scoped Topology
 
 variable {G X : Type*}
 

@@ -31,7 +31,8 @@ secants) in spheres in real inner product spaces and Euclidean affine spaces.
 
 @[expose] public section
 
-open Real EuclideanGeometry Real Module
+open Module
+open scoped Real
 
 open scoped RealInnerProductSpace
 
@@ -73,7 +74,7 @@ namespace EuclideanGeometry
 This section develops some results on spheres in Euclidean affine spaces.
 -/
 
-open InnerProductGeometry EuclideanGeometry
+open InnerProductGeometry
 
 variable {P : Type*} [MetricSpace P] [NormedAddTorsor V P]
 

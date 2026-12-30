@@ -41,9 +41,7 @@ public section
 
 assert_not_exists legendreSym.quadratic_reciprocity
 
-open Finset Nat FiniteField ZMod
-
-open scoped Nat
+open Finset Nat FiniteField
 
 namespace ZMod
 

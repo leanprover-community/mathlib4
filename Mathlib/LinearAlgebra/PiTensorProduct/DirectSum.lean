@@ -23,7 +23,7 @@ This file shows that taking `PiTensorProduct`s commutes with taking `DirectSum`s
 
 namespace PiTensorProduct
 
-open PiTensorProduct DirectSum TensorProduct
+open scoped DirectSum TensorProduct
 
 variable {R ι : Type*} {κ : ι → Type*} {M : (i : ι) → κ i → Type*}
   [CommSemiring R] [Π i (j : κ i), AddCommMonoid (M i j)] [Π i (j : κ i), Module R (M i j)]

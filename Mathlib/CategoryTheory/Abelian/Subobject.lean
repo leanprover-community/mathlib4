@@ -14,7 +14,7 @@ public import Mathlib.CategoryTheory.Subobject.Limits
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open CategoryTheory.Limits Opposite
 
 universe w v u
 

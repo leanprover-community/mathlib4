@@ -17,8 +17,6 @@ This file provides some basic results about the pullback (and pushout) of an iso
 
 noncomputable section
 
-open CategoryTheory
-
 universe w v₁ v₂ v u u₂
 
 namespace CategoryTheory.Limits

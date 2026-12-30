@@ -26,8 +26,6 @@ subsets form an open basis. Prime spectra of commutative semirings are spectral 
 
 public section
 
-open Topology
-
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 
 /--

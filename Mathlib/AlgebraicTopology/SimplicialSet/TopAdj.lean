@@ -29,7 +29,8 @@ universe u
 
 noncomputable instance : TopCat.toSSet.{u}.Monoidal := .ofChosenFiniteProducts _
 
-open CategoryTheory MonoidalCategory Opposite Convexity
+open CategoryTheory Opposite Convexity
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

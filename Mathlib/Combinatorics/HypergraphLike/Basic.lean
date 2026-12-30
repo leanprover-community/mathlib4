@@ -63,7 +63,8 @@ primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
 
 @[expose] public section
 
-open Set Function
+open Set
+open scoped Function
 
 /-- `HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
 incidence, and edge labels.

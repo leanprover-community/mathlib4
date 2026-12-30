@@ -40,7 +40,8 @@ property phrased via the Albanese torsor `Pic¹`; neither is recorded in this bl
 
 universe u
 
-open CategoryTheory MonoidalCategory MonObj
+open CategoryTheory
+open scoped MonoidalCategory MonObj
 
 namespace AlgebraicGeometry
 

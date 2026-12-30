@@ -242,7 +242,7 @@ end Monoid
 
 section Semiring
 
-open Ring
+open scoped Ring
 
 variable [NonAssocSemiring R] [StarRing R]
 

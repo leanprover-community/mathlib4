@@ -36,7 +36,7 @@ noncomputable section
 
 open scoped NNReal
 
-open Multiplicative WithZero
+open WithZero
 
 namespace WithZeroMulInt
 

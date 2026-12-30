@@ -27,8 +27,6 @@ universe u
 
 open CategoryTheory ConcreteCategory
 
-open CategoryTheory.Subobject
-
 theorem subtypeVal_mono {α : Type u} (s : Set α) : Mono (↾(Subtype.val : s → α)) :=
   (mono_iff_injective _).mpr Subtype.val_injective
 

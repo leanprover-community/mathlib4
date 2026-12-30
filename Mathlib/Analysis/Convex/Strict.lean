@@ -19,15 +19,11 @@ A set is strictly convex if the open segment between any two distinct points lie
 
 @[expose] public section
 
-open Set
-
-open Convex Pointwise
+open scoped Pointwise
 
 variable {𝕜 𝕝 E F β : Type*}
 
 open Function Set
-
-open Convex
 
 section OrderedSemiring
 

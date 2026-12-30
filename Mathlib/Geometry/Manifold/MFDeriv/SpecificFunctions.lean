@@ -25,8 +25,8 @@ In this file, we establish differentiability results for
 
 public section
 
-open scoped Manifold
-open Bundle Set Topology
+open scoped Manifold Topology
+open Set
 
 section SpecificFunctions
 
