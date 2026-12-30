@@ -847,7 +847,7 @@ lemma eq_of_iConvexComb {I : Type*} (w : StdSimplex R I) {i : I} (hi : 0 < w.wei
   classical
   refine eq_of_sConvexComb hi (mapDomain_eq_single_add_mapDomain_erase f i) ?_ h
   rw [StdSimplex.weights_map, mapDomain_eq_single_add_mapDomain_erase g i,
-    mapDomain_congr fun j hj ↦ hfg j (Finset.ne_of_mem_erase hj)]
+    mapDomain_congr rfl fun j hj ↦ hfg j (Finset.ne_of_mem_erase hj)]
 
 lemma convexCombPair_left_injective (ha : 0 < a) (hb : 0 ≤ b) (hab : a + b = 1) (y : X) :
     Function.Injective fun x ↦ convexCombPair a b ha.le hb hab x y := fun x₁ x₂ h ↦
