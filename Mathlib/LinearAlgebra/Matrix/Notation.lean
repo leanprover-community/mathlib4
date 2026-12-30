@@ -9,9 +9,6 @@ public meta import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrix and vector notation
 
@@ -48,11 +45,10 @@ universe u uₘ uₙ uₒ
 
 variable {α : Type u} {o n m : ℕ} {m' : Type uₘ} {n' : Type uₙ} {o' : Type uₒ}
 
-open Matrix
-
 section toExpr
 
-open Lean Qq
+open Lean
+open scoped Qq
 
 open Qq in
 /-- `Matrix.mkLiteralQ !![a, b; c, d]` produces the term `q(!![$a, $b; $c, $d])`. -/
@@ -78,7 +74,7 @@ protected meta instance toExpr [ToLevel.{u}] [ToLevel.{uₘ}] [ToLevel.{uₙ}]
 end toExpr
 
 section Parser
-open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
+open Lean Meta PrettyPrinter.Delaborator SubExpr
 
 /-- Notation for m×n matrices, aka `Matrix (Fin m) (Fin n) α`.
 

@@ -10,9 +10,6 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 
 import Mathlib.Order.Filter.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Filter.atTop` and `Filter.atBot` filters on products
 -/
@@ -20,8 +17,6 @@ set_option doc.verso.suggestions false
 public section
 
 variable {ι ι' α β γ : Type*}
-
-open Set
 
 namespace Filter
 

@@ -13,9 +13,6 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cusp form submodule and IsCuspForm predicate
 
@@ -42,8 +39,7 @@ q-expansion coefficient (for `𝒮ℒ`).
 
 @[expose] public noncomputable section
 
-open UpperHalfPlane ModularForm Complex SlashInvariantForm SlashInvariantFormClass
- ModularFormClass OnePoint Filter
+open UpperHalfPlane SlashInvariantFormClass OnePoint Filter
 
 open scoped MatrixGroups
 

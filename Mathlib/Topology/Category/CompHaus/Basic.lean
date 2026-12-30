@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.UrysohnsLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Compact Hausdorff Spaces
 
@@ -22,7 +19,7 @@ The type of compact Hausdorff spaces is denoted `CompHaus`, and it is endowed wi
 instance making it a full subcategory of `TopCat`.
 The fully faithful functor `CompHaus ⥤ TopCat` is denoted `compHausToTop`.
 
-**Note:** The file `Mathlib/Topology/Category/Compactum.lean` provides the equivalence between
+*Note:* The file `Mathlib/Topology/Category/Compactum.lean` provides the equivalence between
 `Compactum`, which is defined as the category of algebras for the ultrafilter monad, and `CompHaus`.
 `CompactumToCompHaus` is the functor from `Compactum` to `CompHaus` which is proven to be an
 equivalence of categories in `CompactumToCompHaus.isEquivalence`.
@@ -198,8 +195,6 @@ theorem epi_iff_surjective {X Y : CompHaus.{u}} (f : X ⟶ Y) : Epi f ↔ Functi
       rintro ⟨y', hy'⟩
       exact hy y' hy'
     obtain ⟨φ, hφ0, hφ1, hφ01⟩ := exists_continuous_zero_one_of_isClosed hC hD hCD
-    have : CompactSpace (ULift.{u} <| Set.Icc (0 : ℝ) 1) := Homeomorph.ulift.symm.compactSpace
-    have : T2Space (ULift.{u} <| Set.Icc (0 : ℝ) 1) := Homeomorph.ulift.symm.t2Space
     let Z := of (ULift.{u} <| Set.Icc (0 : ℝ) 1)
     let g : Y ⟶ Z := ofHom _
       ⟨fun y' => ⟨⟨φ y', hφ01 y'⟩⟩,
@@ -212,7 +207,7 @@ theorem epi_iff_surjective {X Y : CompHaus.{u}} (f : X ⟶ Y) : Epi f ↔ Functi
       simp [g, h, Z, hφ0 (Set.mem_range_self x)]
     apply_fun fun e => (e y).down.val at H
     dsimp [g, h, Z] at H
-    simp only [hφ1 (Set.mem_singleton y), Pi.one_apply] at H
+    simp only [hφ1 (Set.mem_singleton_self y), Pi.one_apply] at H
     exact zero_ne_one H
   · rw [← CategoryTheory.ofHom_epi_iff_surjective]
     apply (forget CompHaus).epi_of_epi_map

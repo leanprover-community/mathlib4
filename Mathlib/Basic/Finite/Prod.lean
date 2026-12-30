@@ -11,9 +11,6 @@ public import Mathlib.Data.Set.NAry
 
 import Mathlib.Data.ULift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of products
 -/
@@ -77,7 +74,7 @@ instance MulEquiv.finite_left {α β : Type*} [Mul α] [Mul β] [Finite α] : Fi
 instance MulEquiv.finite_right {α β : Type*} [Mul α] [Mul β] [Finite β] : Finite (α ≃* β) :=
   Finite.of_injective toEquiv toEquiv_injective
 
-open Set Function
+open Set
 
 variable {γ : Type*}
 

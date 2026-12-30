@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of pullback/pushout squares
 
@@ -31,7 +28,7 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Opposite Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 

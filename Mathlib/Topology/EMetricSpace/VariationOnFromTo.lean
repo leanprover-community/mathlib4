@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Signed variation
 
@@ -28,7 +25,7 @@ open Set Filter
 variable {α : Type*} [LinearOrder α] {E M : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpace E]
   [PseudoEMetricSpace M]
 
-/-- The **signed** variation of `f` on the interval `Icc a b` intersected with the set `s`,
+/-- The *signed* variation of `f` on the interval `Icc a b` intersected with the set `s`,
 squashed to a real (therefore only really meaningful if the variation is finite)
 -/
 noncomputable def variationOnFromTo (f : α → E) (s : Set α) (a b : α) : ℝ :=

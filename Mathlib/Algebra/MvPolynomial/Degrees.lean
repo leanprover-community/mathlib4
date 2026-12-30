@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Degree
 public import Mathlib.Algebra.MvPolynomial.Rename
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Degrees of polynomials
 
@@ -54,7 +51,7 @@ As in other polynomial files, we typically use the notation:
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
+open Function Finsupp AddMonoidAlgebra
 
 universe u v w
 

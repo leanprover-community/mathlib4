@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunctions between functors
 
@@ -699,8 +696,6 @@ lemma comp_map_bijective_iff (adj : F ⊣ G) {X Y : D} (g : X ⟶ Y) (Z : C) :
   simp
 
 end Adjunction
-
-open Adjunction
 
 /--
 If the unit and counit for the adjunction corresponding to a right adjoint functor are (pointwise)

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Sym.Sym2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Unordered tuples of elements of a list
 
 Defines `List.sym` and the specialized `List.sym2` for computing lists of all unordered n-tuples
@@ -114,7 +111,7 @@ protected theorem Nodup.sym2 {xs : List α} (h : xs.Nodup) : xs.sym2.Nodup := by
     case disj =>
       intro z hz hz'
       simp only [mem_cons, mem_map] at hz
-      obtain ⟨_, (rfl | _), rfl⟩ := hz
+      obtain ⟨_, (rfl | -), rfl⟩ := hz
         <;> simp [left_mem_of_mk_mem_sym2 hz'] at h
     case notmem =>
       intro h'

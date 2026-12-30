@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinitely smooth "bump" functions
 
@@ -56,7 +53,7 @@ smooth function, smooth bump function
 noncomputable section
 
 open Function Set Filter
-open scoped Topology Filter ContDiff
+open scoped Topology ContDiff
 
 variable {E X : Type*}
 

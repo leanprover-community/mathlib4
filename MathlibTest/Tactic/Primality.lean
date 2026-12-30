@@ -4,6 +4,9 @@ import Mathlib.Tactic.NormNum.Pow
 
 import Mathlib.Tactic.Primality
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `primality` tactic -/
 
 /-! ## Lucas certificates

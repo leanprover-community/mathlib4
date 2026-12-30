@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
 
 import Mathlib.Topology.Instances.Irrational
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Liouville numbers with a given exponent
 
@@ -41,7 +38,7 @@ Liouville number, irrational, irrationality exponent
 
 open Filter Real Set
 
-open scoped Filter Topology
+open scoped Topology
 
 /--
 We say that a real number `x` is a Liouville number with exponent `p : ℝ` if there exists a real

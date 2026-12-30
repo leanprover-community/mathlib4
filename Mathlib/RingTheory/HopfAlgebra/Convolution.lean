@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convolution product on Hopf algebra maps
 
@@ -29,9 +26,9 @@ diagrammatically, where `μ` stands for multiplication and `δ` for comultiplica
 
 It also provides:
 
-- `HopfAlgebra.ofAntipodeOfAdjoin`, which upgrades a bialgebra `A` to a Hopf algebra
+* `HopfAlgebra.ofAntipodeOfAdjoin`, which upgrades a bialgebra `A` to a Hopf algebra
   given an algebra hom `S : A →ₐ[R] Aᵐᵒᵖ` satisfying the antipode identities on a generating set.
-- `HopfAlgebra.ofSurjective`, which transfers the Hopf algebra axioms along a
+* `HopfAlgebra.ofSurjective`, which transfers the Hopf algebra axioms along a
   surjective bialgebra homomorphism intertwining the antipodes.
 -/
 

@@ -9,9 +9,6 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Tactic.Attr.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # insertIdx
 
@@ -21,10 +18,6 @@ Proves various lemmas about `List.insertIdx`.
 public section
 
 assert_not_exists Set.range Preorder
-
-open Function
-
-open Nat hiding one_pos
 
 namespace List
 

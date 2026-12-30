@@ -15,9 +15,6 @@ import Mathlib.Algebra.Group.Embedding
 import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally Finite Linearly Ordered Abelian Groups
 

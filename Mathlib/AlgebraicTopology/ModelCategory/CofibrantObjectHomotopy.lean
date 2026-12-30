@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Bifibrant
 public import Mathlib.AlgebraicTopology.ModelCategory.Homotopy
 public import Mathlib.CategoryTheory.MorphismProperty.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homotopy category of cofibrant objects
 
@@ -22,7 +19,7 @@ in `C`, and we define a cofibrant resolution functor
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
 -/
 
 @[expose] public section

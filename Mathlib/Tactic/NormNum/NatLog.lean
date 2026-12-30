@@ -10,9 +10,6 @@ public meta import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `norm_num` extensions for `Nat.log` and `Nat.clog`
 
 This module defines `norm_num` extensions for `Nat.log` and `Nat.clog`.
@@ -22,7 +19,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq Lean Elab.Tactic
+open Lean
+open scoped Qq
 
 lemma nat_log_zero (n : Nat) : Nat.log 0 n = 0 := Nat.log_zero_left n
 lemma nat_log_one (n : Nat) : Nat.log 1 n = 0 := Nat.log_one_left n

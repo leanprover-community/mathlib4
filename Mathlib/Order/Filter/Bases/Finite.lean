@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Filter.Bases.Basic
 public import Mathlib.Order.Filter.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness results on filter bases
 
@@ -21,7 +18,7 @@ the collection.
 
 @[expose] public section
 
-open Set Filter
+open Set
 
 variable {α : Type*} {ι ι' : Sort*}
 

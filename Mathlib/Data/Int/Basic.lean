@@ -13,9 +13,6 @@ public import Mathlib.Tactic.OfNat
 
 import Mathlib.Data.Nat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic operations on the integers
 
@@ -24,8 +21,6 @@ depending on Mathlib definitions.
 -/
 
 public section
-
-open Nat
 
 namespace Int
 variable {a b c m n : ℤ}

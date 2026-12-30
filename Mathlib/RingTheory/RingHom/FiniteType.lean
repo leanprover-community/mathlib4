@@ -11,9 +11,6 @@ import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 import Mathlib.RingTheory.Localization.InvSubmonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The meta properties of finite-type ring homomorphisms.
 
@@ -31,8 +28,6 @@ Let `R` be a commutative ring, `S` is an `R`-algebra, `M` be a submonoid of `R`.
 public section
 
 namespace RingHom
-
-open scoped Pointwise TensorProduct
 
 universe u
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homotopy equivalences between topological spaces
 
@@ -71,7 +68,7 @@ end HomotopyEquiv
 
 end ContinuousMap
 
-open ContinuousMap
+open scoped ContinuousMap
 
 namespace Homeomorph
 

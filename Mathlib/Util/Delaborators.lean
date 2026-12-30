@@ -8,9 +8,6 @@ module
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Util.PPOptions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Pi type notation
 
 Provides the `Π x : α, β x` notation as an alternative to Lean 4's built-in
@@ -104,7 +101,7 @@ def delabPi' : Delab := whenPPOption Lean.getPPNotation do
 end PiNotation
 
 section existential
-open Lean Parser Term PrettyPrinter Delaborator
+open Lean PrettyPrinter Delaborator
 
 /-- Delaborator for existential quantifier, including extended binders. -/
 -- TODO: reduce the duplication in this code
@@ -170,7 +167,7 @@ def exists_delab : Delab := whenPPOption Lean.getPPNotation do
   | _ => pure stx
 end existential
 
-open Lean Lean.PrettyPrinter.Delaborator
+open Lean.PrettyPrinter.Delaborator
 
 /-- Delaborator for `∉`. -/
 @[app_delab Not] def delabNotIn := whenPPOption Lean.getPPNotation do

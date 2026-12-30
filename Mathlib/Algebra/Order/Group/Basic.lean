@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Monoid.Defs
 import Mathlib.Algebra.Order.Group.Unbundled.Basic
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about the interaction of power operations with order
 -/
@@ -21,8 +18,6 @@ public section
 
 -- We should need only a minimal development of sets in order to get here.
 assert_not_exists Set.Subsingleton
-
-open Function Int
 
 variable {α : Type*}
 

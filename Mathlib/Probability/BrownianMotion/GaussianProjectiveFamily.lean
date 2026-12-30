@@ -11,9 +11,6 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite dimensional distributions of Brownian motion
 
@@ -47,8 +44,8 @@ Brownian motion, covariance matrix, projective family
 
 @[expose] public section
 
-open MeasureTheory NormedSpace Set WithLp
-open scoped ENNReal NNReal
+open MeasureTheory Set WithLp
+open scoped NNReal
 
 namespace ProbabilityTheory.BrownianReal
 
@@ -71,7 +68,7 @@ lemma posSemidef_covMatrix (I : Finset ℝ≥0) :
   have : covMatrix I = .of fun s t ↦ volume.real ((Icc 0 s.val.val) ∩ (Icc 0 t.val.val)) := by
     ext; simp [Icc_inter_Icc]
   rw [this]
-  exact posSemidef_matrix_measure_inter (fun _ ↦ measurableSet_Icc)
+  exact posSemidef_matrix_measure_inter (fun _ ↦ measurableSet_Icc.nullMeasurableSet)
     (fun _ ↦ isCompact_Icc.measure_ne_top)
 
 /--

@@ -9,9 +9,6 @@ public import Mathlib.Data.Bool.Basic
 public import Mathlib.Data.Num.Basic
 public import Mathlib.Data.Vector.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bitwise operations using binary representation of integers
 
@@ -362,8 +359,6 @@ def drec' {C : SNum → Sort*} (z : ∀ b, C (SNum.zero b)) (s : ∀ b p, C p �
 end NzsNum
 
 namespace SNum
-
-open NzsNum
 
 /-- The `head` of a `SNum` is the Boolean value of its LSB. -/
 def head : SNum → Bool

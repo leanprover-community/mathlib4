@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Algebra.Order.BigOperators.Group.List
 public import Mathlib.Order.WellFoundedSet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise instances on `Submonoid`s and `AddSubmonoid`s
 
@@ -42,7 +39,8 @@ on `Set`s.
 
 assert_not_exists GroupWithZero
 
-open Set Pointwise
+open Set
+open scoped Pointwise
 
 variable {α G M S : Type*}
 variable [Monoid M]
@@ -101,6 +99,17 @@ lemma closure_pow_anti {m n : ℕ} (hmn : m ∣ n) : closure (s ^ n) ≤ closure
 @[to_additive]
 lemma closure_pow {n : ℕ} (hs : 1 ∈ s) (hn : n ≠ 0) : closure (s ^ n) = closure s :=
   closure_pow_le.antisymm <| by grw [← subset_pow hs hn]
+
+@[to_additive]
+lemma coe_closure_eq_iUnion_pow (s : Set M) : (closure s : Set M) = ⋃ n : ℕ, s ^ n := by
+  refine subset_antisymm (fun x hx ↦ ?_) (iUnion_subset fun n ↦ pow_subset subset_closure)
+  induction hx using closure_induction with
+  | mem x hx => exact mem_iUnion.2 ⟨1, by simpa using hx⟩
+  | one => exact mem_iUnion.2 ⟨0, by simp⟩
+  | mul x y _ _ hx hy =>
+    obtain ⟨m, hm⟩ := mem_iUnion.1 hx
+    obtain ⟨n, hn⟩ := mem_iUnion.1 hy
+    exact mem_iUnion.2 ⟨m + n, by rw [pow_add]; exact mul_mem_mul hm hn⟩
 
 @[to_additive]
 theorem sup_eq_closure_mul (H K : Submonoid M) : H ⊔ K = closure ((H : Set M) * (K : Set M)) :=
@@ -257,7 +266,7 @@ theorem smul_sup (a : α) (S T : Submonoid M) : a • (S ⊔ T) = a • S ⊔ a 
   map_sup _ _ _
 
 theorem smul_closure (a : α) (s : Set M) : a • closure s = closure (a • s) :=
-  MonoidHom.map_mclosure _ _
+  map_closure _ _
 
 lemma pointwise_isCentralScalar [MulDistribMulAction αᵐᵒᵖ M] [IsCentralScalar α M] :
     IsCentralScalar α (Submonoid M) :=

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 public import Mathlib.CategoryTheory.Abelian.Opposite
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exact short complexes
 
@@ -30,7 +27,8 @@ see `Exact.op` and `Exact.unop`.
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject Preadditive
+open Category Limits Preadditive
+open scoped ZeroObject
 
 variable {C D : Type*} [Category* C] [Category* D]
 

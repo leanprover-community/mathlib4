@@ -41,15 +41,16 @@ the literature while the compact coherentification is often called the k-ificati
 
 ## References
 
-* [J. Munkres, _Topology_][Munkres2000]
-* <https://en.wikipedia.org/wiki/Compactly_generated_space>
+* {cite "Munkres2000"}[J. Munkres, _Topology_]
+* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
 -/
 
 public section
 
 noncomputable section
 
-open Set Set.Notation Topology
+open Set Topology
+open scoped Set.Notation
 
 /-! ### Compactly coherent spaces-/
 

@@ -9,9 +9,6 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.PiLex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order properties on tuples
 -/
@@ -20,7 +17,7 @@ set_option doc.verso.suggestions false
 
 assert_not_exists Monoid
 
-open Function Set
+open Set
 
 namespace Fin
 variable {n : ℕ} {α : Fin (n + 1) → Type*} (x : α 0) (q : ∀ i, α i) (p : ∀ i : Fin n, α i.succ)

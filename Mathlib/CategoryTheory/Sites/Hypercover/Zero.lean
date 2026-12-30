@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Precoverage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # 0-hypercovers
 
@@ -27,7 +24,7 @@ universe w'' w' w v u
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C]
 

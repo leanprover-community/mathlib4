@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Johan Commelin, Kim Morrison
+Authors: Julia Himmel, Johan Commelin, Kim Morrison
 -/
 module
 
@@ -77,15 +77,13 @@ convention:
 
 ## References
 
-* [F. Borceux, _Handbook of Categorical Algebra 2_][borceux-vol2]
-* [P. Aluffi, _Algebra: Chapter 0_][aluffi2016]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
+* {cite "aluffi2016"}[P. Aluffi, _Algebra: Chapter 0_]
 -/
 
 @[expose] public section
 
 noncomputable section
-
-open CategoryTheory
 
 open CategoryTheory.Preadditive
 
@@ -118,8 +116,6 @@ attribute [instance 100] Abelian.has_finite_products
 attribute [instance 100] Abelian.has_kernels Abelian.has_cokernels
 
 end CategoryTheory
-
-open CategoryTheory
 
 /-!
 We begin by providing an alternative constructor:
@@ -198,9 +194,6 @@ lemma isNormalMonoCategory : IsNormalMonoCategory C where
       g := cokernel.π f
       w := by simp
       isLimit := by
-        haveI : Limits.HasImages C := hasImages
-        haveI : HasEqualizers C := Preadditive.hasEqualizers_of_hasKernels
-        haveI : HasZeroObject C := Limits.hasZeroObject_of_hasFiniteBiproducts _
         have aux (s : KernelFork (cokernel.π f)) :
             (limit.lift (parallelPair (cokernel.π f) 0) s ≫ inv (imageMonoFactorisation f).e) ≫
             Fork.ι (KernelFork.ofι _ (cokernel.condition f)) = Fork.ι s := ?_
@@ -223,9 +216,6 @@ lemma isNormalEpiCategory : IsNormalEpiCategory C where
       g := kernel.ι _
       w := kernel.condition _
       isColimit := by
-        haveI : Limits.HasImages C := hasImages
-        haveI : HasEqualizers C := Preadditive.hasEqualizers_of_hasKernels
-        haveI : HasZeroObject C := Limits.hasZeroObject_of_hasFiniteBiproducts _
         have aux (s : CokernelCofork (kernel.ι f)) :
             Cofork.π (CokernelCofork.ofπ _ (kernel.condition f)) ≫
               inv (imageMonoFactorisation f).m ≫ inv (Abelian.coimageImageComparison f) ≫
@@ -447,7 +437,7 @@ abbrev imageIsoImage : Abelian.image f ≅ image f :=
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_hom_comp_image_ι : (imageIsoImage f).hom ≫ Limits.image.ι _ = kernel.ι _ := by
-  simp only [IsImage.isoExt_hom, IsImage.lift_ι, imageStrongEpiMonoFactorisation_m]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_inv :
@@ -640,7 +630,8 @@ section EpiPullback
 variable {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
 
 /-- In an abelian category, the pullback of an epimorphism is an epimorphism.
-    Proof from [aluffi2016, IX.2.3], cf. [borceux-vol2, 1.7.6] -/
+    Proof from {cite "aluffi2016"}[Aluffi 2016], IX.2.3, cf.
+    {cite "borceux-vol2"}[Borceux 1994], 1.7.6 -/
 instance epi_pullback_of_epi_f [Epi f] : Epi (pullback.snd f g) :=
   -- It will suffice to consider some morphism e : Y ⟶ R such that
     -- pullback.snd f g ≫ e = 0 and show that e = 0.

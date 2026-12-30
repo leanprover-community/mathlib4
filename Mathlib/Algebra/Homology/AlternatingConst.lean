@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 
 import Mathlib.Algebra.Module.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The alternating constant complex
 
@@ -28,7 +25,7 @@ to the single complex where `X` is in degree `0`.
 @[expose] public section
 universe v u
 
-open CategoryTheory Limits
+open CategoryTheory
 
 namespace ComplexShape
 
@@ -73,8 +70,6 @@ noncomputable def alternatingConst {c : ComplexShape ℕ} [DecidableRel c.Rel]
     · exact False.elim <| hj <| by simp_all [Nat.odd_add]
 
 variable {c : ComplexShape ℕ} [DecidableRel c.Rel] (hc : ∀ i j, c.Rel i j → Odd (i + j))
-
-open HomologicalComplex hiding mk
 
 /-- The `i, j, k`th short complex associated to the alternating constant complex on `φ, ψ : A ⟶ A`
 is `A --ψ--> A --φ--> A` when `i ~ j, j ~ k` and `j` is even. -/
@@ -134,7 +129,7 @@ noncomputable def alternatingConstHomologyIsoOdd [CategoryWithHomology C]
 
 end HomologicalComplex
 
-open CategoryTheory Limits AlgebraicTopology
+open Limits AlgebraicTopology
 
 variable {C : Type*} [Category* C]
 
@@ -151,8 +146,6 @@ noncomputable def alternatingConst [HasZeroMorphisms C] : C ⥤ ChainComplex C �
     comm' i j hij := by by_cases Even i <;> simp_all [-Nat.not_even_iff_odd] }
 
 variable [HasZeroMorphisms C] [HasZeroObject C]
-
-open ZeroObject
 
 /-- The `n`-th homology of the alternating constant complex is zero for non-zero even `n`. -/
 noncomputable

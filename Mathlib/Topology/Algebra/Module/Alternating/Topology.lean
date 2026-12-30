@@ -5,12 +5,8 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Topology on continuous alternating maps
@@ -24,8 +20,7 @@ and most of the lemmas follow from the corresponding lemmas about `ContinuousMul
 
 @[expose] public section
 
-open Bornology Function Set Topology
-open scoped UniformConvergence Filter
+open Bornology Set Topology
 
 namespace ContinuousAlternatingMap
 

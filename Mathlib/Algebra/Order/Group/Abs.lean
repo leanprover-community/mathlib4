@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute values in ordered groups
 
@@ -20,8 +17,8 @@ negation. This generalizes the usual absolute value on real numbers (`|x| = max 
 
 ## Notation
 
-- `|a|`: The _absolute value_ of an element `a` of an additive lattice ordered group
-- `|a|ₘ`: The _absolute value_ of an element `a` of a multiplicative lattice ordered group
+* `|a|`: The _absolute value_ of an element `a` of an additive lattice ordered group
+* `|a|ₘ`: The _absolute value_ of an element `a` of a multiplicative lattice ordered group
 -/
 
 public section
@@ -47,7 +44,7 @@ variable [CommGroup G] [LinearOrder G] [IsOrderedMonoid G] {a b c : G}
   have : (|a * b|ₘ = a⁻¹ * b ↔ b ≤ 1) ↔
     (|a * b|ₘ = |a|ₘ * |b|ₘ ↔ 1 ≤ a ∧ 1 ≤ b ∨ a ≤ 1 ∧ b ≤ 1) := by
     simp [ha.le, ha.not_ge, hb, mabs_of_le_one, mabs_of_one_le]
-  refine this.mp ⟨fun h ↦ ?_, fun h ↦ by simp only [h.antisymm hb, mabs_of_lt_one ha, mul_one]⟩
+  refine this.mp ⟨fun h ↦ ?_, fun h ↦ by simp [h.antisymm hb, mabs_of_lt_one ha]⟩
   obtain ab | ab := le_or_gt (a * b) 1
   · refine (eq_one_of_inv_eq ?_).le
     rwa [mabs_of_le_one ab, mul_inv_rev, mul_comm, mul_right_inj] at h
@@ -142,7 +139,7 @@ theorem mabs_div_lt_of_one_le_of_lt {a b n : G} (one_le_a : 1 ≤ a) (a_lt_n : a
 @[to_additive]
 theorem mabs_eq (hb : 1 ≤ b) : |a|ₘ = b ↔ a = b ∨ a = b⁻¹ := by
   refine ⟨eq_or_eq_inv_of_mabs_eq, ?_⟩
-  rintro (rfl | rfl) <;> simp only [mabs_inv, mabs_of_one_le hb]
+  rintro (rfl | rfl) <;> simp [mabs_of_one_le hb]
 
 @[to_additive]
 theorem mabs_le_max_mabs_mabs (hab : a ≤ b) (hbc : b ≤ c) : |b|ₘ ≤ max |a|ₘ |c|ₘ :=

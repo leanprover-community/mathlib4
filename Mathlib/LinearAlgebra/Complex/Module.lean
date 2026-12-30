@@ -16,9 +16,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.Monoid.Submonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complex number as a vector space over `ℝ`
 
@@ -327,7 +324,7 @@ theorem adjoin_I : ℝ[I] = ⊤ := by
 
 @[simp]
 theorem range_liftAux (I' : A) (hI') : (liftAux I' hI').range = ℝ[I'] := by
-  simp_rw [← Algebra.map_top, ← adjoin_I, AlgHom.map_adjoin, Set.image_singleton, liftAux_apply_I]
+  simp_rw [← Algebra.map_top, ← adjoin_I, map_adjoin, Set.image_singleton, liftAux_apply_I]
 
 /--
 A universal property of the complex numbers, providing a unique `ℂ →ₐ[ℝ] A` for every element
@@ -408,7 +405,7 @@ scoped[ComplexStarModule] notation "ℜ" => realPart
 @[inherit_doc]
 scoped[ComplexStarModule] notation "ℑ" => imaginaryPart
 
-open ComplexStarModule
+open scoped ComplexStarModule
 
 theorem realPart_apply_coe (a : A) : (ℜ a : A) = (2 : ℝ)⁻¹ • (a + star a) := by
   simp [realPart]

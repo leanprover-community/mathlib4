@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Measure.MutuallySingular
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn
 public import Mathlib.MeasureTheory.VectorMeasure.Relations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Jordan decomposition
 
@@ -49,7 +46,7 @@ Jordan decomposition theorem
 
 noncomputable section
 
-open scoped MeasureTheory ENNReal NNReal
+open scoped ENNReal NNReal
 
 variable {α : Type*} [MeasurableSpace α]
 
@@ -191,7 +188,7 @@ end JordanDecomposition
 
 namespace SignedMeasure
 
-open JordanDecomposition Measure Set VectorMeasure
+open Measure Set VectorMeasure
 
 variable {s : SignedMeasure α}
 
@@ -219,7 +216,7 @@ theorem toJordanDecomposition_spec (s : SignedMeasure α) :
   obtain ⟨hi₁, hi₂, hi₃⟩ := s.exists_compl_positive_negative.choose_spec
   exact ⟨i, hi₁, hi₂, hi₃, rfl, rfl⟩
 
-/-- **The Jordan decomposition theorem**: Given a signed measure `s`, there exists a pair of
+/-- *The Jordan decomposition theorem*: Given a signed measure `s`, there exists a pair of
 mutually singular measures `μ` and `ν` such that `s = μ - ν`. In this case, the measures `μ`
 and `ν` are given by `s.toJordanDecomposition.posPart` and
 `s.toJordanDecomposition.negPart` respectively.
@@ -333,7 +330,7 @@ end SignedMeasure
 
 namespace JordanDecomposition
 
-open Measure VectorMeasure SignedMeasure Function
+open Measure SignedMeasure Function
 
 private theorem eq_of_posPart_eq_posPart {j₁ j₂ : JordanDecomposition α}
     (hj : j₁.posPart = j₂.posPart) (hj' : j₁.toSignedMeasure = j₂.toSignedMeasure) : j₁ = j₂ := by

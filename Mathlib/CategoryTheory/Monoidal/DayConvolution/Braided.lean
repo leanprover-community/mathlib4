@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Braidings for Day convolution
 
@@ -29,7 +26,6 @@ universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
 namespace CategoryTheory.MonoidalCategory.DayConvolution
 open scoped ExternalProduct
-open Opposite
 
 noncomputable section
 

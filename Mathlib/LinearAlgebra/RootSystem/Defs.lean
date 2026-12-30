@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.Reflection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Root data and root systems
 
@@ -65,8 +62,7 @@ require that it is compatible with reflections and coreflections.
 
 open Set Function
 open Module hiding reflection
-open Submodule (span span_image)
-open AddSubgroup (zmultiples)
+open Submodule (span)
 
 noncomputable section
 

@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.ThickenedIndicator
 
 import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Set integral
 
@@ -49,7 +46,7 @@ but we reference them here because all theorems about set integrals are in this 
 
 assert_not_exists InnerProductSpace
 
-open Filter Function MeasureTheory RCLike Set TopologicalSpace Topology
+open Filter Function MeasureTheory Set TopologicalSpace Topology
 open scoped ENNReal NNReal Finset
 
 variable {X Y E F : Type*}
@@ -196,7 +193,7 @@ theorem setIntegral_indicator (ht : MeasurableSet t) :
     ∫ x in s, t.indicator f x ∂μ = ∫ x in s ∩ t, f x ∂μ := by
   rw [integral_indicator ht, Measure.restrict_restrict ht, Set.inter_comm]
 
-/-- **Inclusion-exclusion principle** for the integral of a function over a union.
+/-- *Inclusion-exclusion principle* for the integral of a function over a union.
 
 The integral of a function `f` over the union of the `s i` over `i ∈ t` is the alternating sum of
 the integrals of `f` over the intersections of the `s i`. -/
@@ -242,7 +239,7 @@ theorem setIntegral_one_eq_measureReal {X : Type*} {m : MeasurableSpace X}
     {μ : Measure X} {s : Set X} :
     ∫ _ in s, (1 : ℝ) ∂μ = μ.real s := by simp
 
-/-- **Inclusion-exclusion principle** for the measure of a union of sets of finite measure.
+/-- *Inclusion-exclusion principle* for the measure of a union of sets of finite measure.
 
 The measure of the union of the `s i` over `i ∈ t` is the alternating sum of the measures of the
 intersections of the `s i`. -/
@@ -536,21 +533,16 @@ theorem integral_indicator_one ⦃s : Set X⦄ (hs : MeasurableSet s) :
   (integral_indicator_const 1 hs).trans ((smul_eq_mul ..).trans (mul_one _))
 
 theorem setIntegral_indicatorConstLp [CompleteSpace E]
-    {p : ℝ≥0∞} (hs : MeasurableSet s) (ht : MeasurableSet t) (hμt : μ t ≠ ∞) (e : E) :
-    ∫ x in s, indicatorConstLp p ht hμt e x ∂μ = μ.real (t ∩ s) • e :=
-  calc
-    ∫ x in s, indicatorConstLp p ht hμt e x ∂μ = ∫ x in s, t.indicator (fun _ => e) x ∂μ := by
-      rw [setIntegral_congr_ae hs (indicatorConstLp_coeFn.mono fun x hx _ => hx)]
-    _ = (μ.real (t ∩ s)) • e := by rw [integral_indicator_const _ ht, measureReal_restrict_apply ht]
+    {p : ℝ≥0∞} (ht : NullMeasurableSet t μ) (hμt : μ t ≠ ∞) (e : E) :
+    ∫ x in s, indicatorConstLp p ht hμt e x ∂μ = μ.real (t ∩ s) • e := by
+  have ht' : NullMeasurableSet t (μ.restrict s) := ht.mono Measure.restrict_le_self
+  rw [integral_congr_ae (ae_restrict_of_ae indicatorConstLp_coeFn), integral_indicator₀ ht',
+    setIntegral_const, measureReal_restrict_apply₀ ht']
 
 theorem integral_indicatorConstLp [CompleteSpace E]
-    {p : ℝ≥0∞} (ht : MeasurableSet t) (hμt : μ t ≠ ∞) (e : E) :
-    ∫ x, indicatorConstLp p ht hμt e x ∂μ = μ.real t • e :=
-  calc
-    ∫ x, indicatorConstLp p ht hμt e x ∂μ = ∫ x in univ, indicatorConstLp p ht hμt e x ∂μ := by
-      rw [setIntegral_univ]
-    _ = μ.real (t ∩ univ) • e := setIntegral_indicatorConstLp MeasurableSet.univ ht hμt e
-    _ = μ.real t • e := by rw [inter_univ]
+    {p : ℝ≥0∞} (ht : NullMeasurableSet t μ) (hμt : μ t ≠ ∞) (e : E) :
+    ∫ x, indicatorConstLp p ht hμt e x ∂μ = μ.real t • e := by
+  rw [← setIntegral_univ, setIntegral_indicatorConstLp, inter_univ]
 
 theorem setIntegral_map {Y} [MeasurableSpace Y] {g : X → Y} {f : Y → E} {s : Set Y}
     (hs : MeasurableSet s) (hf : AEStronglyMeasurable f (Measure.map g μ)) (hg : AEMeasurable g μ) :
@@ -647,14 +639,13 @@ theorem setIntegral_gt_gt {R : ℝ} {f : X → ℝ} (hR : 0 ≤ R)
       Real.nnNorm_of_nonneg (hR.trans <| le_of_lt hx)]
     exact le_of_lt hx
   rw [← sub_pos, ← smul_eq_mul, ← setIntegral_const, ← integral_sub hfint this,
-    setIntegral_pos_iff_support_of_nonneg_ae]
+    setIntegral_pos_iff_support_of_nonneg_ae _ (by fun_prop)]
   · rw [← pos_iff_ne_zero] at hμ
     rwa [Set.inter_eq_self_of_subset_right]
     exact fun x hx => Ne.symm (ne_of_lt <| sub_pos.2 hx)
   · rw [Pi.zero_def, EventuallyLE, ae_restrict_iff₀]
     · exact Eventually.of_forall fun x hx => sub_nonneg.2 <| le_of_lt hx
     · exact nullMeasurableSet_le aemeasurable_zero (hfint.1.aemeasurable.sub aemeasurable_const)
-  · exact Integrable.sub hfint this
 
 theorem setIntegral_trim {X} {m m0 : MeasurableSpace X} {μ : Measure X} (hm : m ≤ m0) {f : X → E}
     (hf_meas : StronglyMeasurable[m] f) {s : Set X} (hs : MeasurableSet[m] s) :
@@ -744,7 +735,7 @@ theorem setIntegral_le_integral [OrderClosedTopology E] (hfi : Integrable f μ) 
     ∫ x in s, f x ∂μ ≤ ∫ x, f x ∂μ :=
   integral_mono_measure (Measure.restrict_le_self) hf hfi
 
-variable [ClosedIciTopology E]
+variable [OrderClosedTopology E]
 
 section
 variable (hf : IntegrableOn f s μ) (hg : IntegrableOn g s μ)
@@ -756,6 +747,7 @@ theorem setIntegral_mono_ae_restrict (h : f ≤ᵐ[μ.restrict s] g) :
   · exact integral_mono_ae hf hg h
   · simp [integral_of_not_completeSpace hE]
 
+@[to_dual self (reorder := f g, hf hg)]
 theorem setIntegral_mono_ae (h : f ≤ᵐ[μ] g) : ∫ x in s, f x ∂μ ≤ ∫ x in s, g x ∂μ :=
   setIntegral_mono_ae_restrict hf hg (ae_restrict_of_ae h)
 
@@ -919,7 +911,7 @@ theorem integrableOn_iUnion_of_summable_integral_norm {f : X → E} {s : ι → 
   simp_rw [ENNReal.coe_nnreal_eq, NNReal.coe_mk, coe_nnNorm] at S''
   convert! ENNReal.ofReal_lt_top
 
-variable [TopologicalSpace X] [BorelSpace X] [T2Space X] [IsLocallyFiniteMeasure μ]
+variable [TopologicalSpace X] [OpensMeasurableSpace X] [T2Space X] [IsFiniteMeasureOnCompacts μ]
 
 /-- If `s` is a countable family of compact sets, `f` is a continuous function, and the sequence
 `‖f.restrict (s i)‖ * μ (s i)` is summable, then `f` is integrable on the union of the `s i`. -/
@@ -1009,7 +1001,6 @@ theorem LpToLpRestrictCLM_coeFn [Fact (1 ≤ p)] (s : Set X) (f : Lp F p μ) :
 @[continuity]
 theorem continuous_setIntegral [NormedSpace ℝ E] (s : Set X) :
     Continuous fun f : X →₁[μ] E => ∫ x in s, f x ∂μ := by
-  have : Fact ((1 : ℝ≥0∞) ≤ 1) := ⟨le_rfl⟩
   have h_comp :
     (fun f : X →₁[μ] E => ∫ x in s, f x ∂μ) =
       integral (μ.restrict s) ∘ fun f => LpToLpRestrictCLM X E ℝ μ 1 s f := by
@@ -1131,7 +1122,7 @@ open Metric ContinuousLinearMap
   under mild assumptions on the topologies involved. -/
 theorem continuous_parametric_integral_of_continuous
     [FirstCountableTopology X] [LocallyCompactSpace X]
-    [SecondCountableTopologyEither Y E] [IsLocallyFiniteMeasure μ]
+    [SecondCountableTopologyEither Y E] [IsFiniteMeasureOnCompacts μ]
     {f : X → Y → E} (hf : Continuous f.uncurry) {s : Set Y} (hs : IsCompact s) :
     Continuous (∫ y in s, f · y ∂μ) := by
   rw [continuous_iff_continuousAt]

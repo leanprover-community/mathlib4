@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 
 import Mathlib.FieldTheory.Minpoly.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A predicate on adjoining roots of polynomial
 
@@ -91,7 +88,7 @@ structure IsAdjoinRoot {R : Type u} (S : Type v) [CommSemiring R] [Semiring S] [
     (f : R[X]) : Type max u v where
   map : R[X] →ₐ[R] S
   map_surjective : Function.Surjective map
-  ker_map : RingHom.ker (map : R[X] →+* S) = Ideal.span {f}
+  ker_map : map.ker = Ideal.span {f}
 
 -- This class doesn't really make sense on a predicate
 /--
@@ -123,7 +120,7 @@ def root : S := h.map X
 theorem algebraMap_apply (x : R) :
     algebraMap R S x = h.map (Polynomial.C x) := AlgHom.algebraMap_eq_apply h.map rfl
 
-theorem mem_ker_map {p} : p ∈ RingHom.ker (h.map : R[X] →+* S) ↔ f ∣ p := by
+theorem mem_ker_map {p} : p ∈ h.map.ker ↔ f ∣ p := by
   rw [h.ker_map, Ideal.mem_span_singleton]
 
 @[simp]
@@ -334,7 +331,10 @@ def liftHom : S →ₐ[R] T :=
   { h.lift (algebraMap R T) x hx' with commutes' a := h.lift_algebraMap hx' a }
 
 @[simp]
-theorem coe_liftHom : (h.liftHom x hx' : S →+* T) = h.lift (algebraMap R T) x hx' := rfl
+theorem toRingHom_liftHom : (h.liftHom x hx').toRingHom = h.lift (algebraMap R T) x hx' := rfl
+
+@[deprecated toRingHom_liftHom +typeChanged (since := "2026-12-11")]
+theorem coe_liftHom : RingHom.ofClass (h.liftHom x hx') = h.lift (algebraMap R T) x hx' := rfl
 
 theorem lift_algebraMap_apply (z : S) : h.lift (algebraMap R T) x hx' z = h.liftHom x hx' z := rfl
 
@@ -396,13 +396,13 @@ variable (h : IsAdjoinRootMonic S f)
 open IsAdjoinRoot
 
 theorem map_modByMonic (g : R[X]) : h.map (g %ₘ f) = h.map g := by
-  rw [← RingHom.coe_coe, ← RingHom.sub_mem_ker_iff, mem_ker_map, modByMonic_eq_sub_mul_div,
+  rw [← AlgHom.coe_toRingHom, ← RingHom.sub_mem_ker_iff, mem_ker_map, modByMonic_eq_sub_mul_div,
     sub_right_comm, sub_self, zero_sub, dvd_neg]
   exact ⟨_, rfl⟩
 
 theorem modByMonic_repr_map (g : R[X]) : h.repr (h.map g) %ₘ f = g %ₘ f :=
   modByMonic_eq_of_dvd_sub h.monic <| by
-    rw [← h.mem_ker_map, RingHom.sub_mem_ker_iff, RingHom.coe_coe, map_repr]
+    rw [← h.mem_ker_map, RingHom.sub_mem_ker_iff, AlgHom.coe_toRingHom, map_repr]
 
 /-- `IsAdjoinRoot.modByMonicHom` sends the equivalence class of `f` mod `g` to `f %ₘ g`. -/
 def modByMonicHom : S →ₗ[R] R[X] where
@@ -467,7 +467,7 @@ def basis : Basis (Fin (natDegree f)) R S where
     rw [Finsupp.mapDomain_of_notMem_range]
     rw [Set.mem_range, not_exists]
     rintro i rfl
-    exact i.prop.not_ge hm
+    exact i.isLt.not_ge hm
   repr.map_add' := by simp [Finsupp.comapDomain_add_of_injective Fin.val_injective]
   repr.map_smul' := by simp [Finsupp.comapDomain_smul_of_injective Fin.val_injective]
 
@@ -535,7 +535,7 @@ theorem coeff_apply_lt (z : S) (i : ℕ) (hi : i < natDegree f) :
   simp [coeff]
 
 theorem coeff_apply_coe (z : S) (i : Fin (natDegree f)) : h.coeff z i = h.basis.repr z i :=
-  h.coeff_apply_lt z i i.prop
+  h.coeff_apply_lt z i i.isLt
 
 theorem coeff_apply_le (z : S) (i : ℕ) (hi : natDegree f ≤ i) : h.coeff z i = 0 := by
   simp only [coeff, liftPolyₗ_apply, LinearMap.coe_mk, AddHom.coe_mk]
@@ -582,7 +582,7 @@ theorem ext_elem ⦃x y : S⦄ (hxy : ∀ i < natDegree f, h.coeff x i = h.coeff
   EquivLike.injective h.basis.equivFun <|
     funext fun i => by
       rw [Basis.equivFun_apply, ← h.coeff_apply_coe, Basis.equivFun_apply, ← h.coeff_apply_coe,
-        hxy i i.prop]
+        hxy i i.isLt]
 
 theorem ext_elem_iff {x y : S} : x = y ↔ ∀ i < natDegree f, h.coeff x i = h.coeff y i :=
   ⟨fun hxy _ _=> hxy ▸ rfl, fun hxy => h.ext_elem hxy⟩
@@ -707,7 +707,7 @@ end IsAdjoinRootMonic
 
 section Algebra
 
-open AdjoinRoot IsAdjoinRoot minpoly PowerBasis IsAdjoinRootMonic Algebra
+open AdjoinRoot minpoly PowerBasis IsAdjoinRootMonic
 
 theorem Algebra.adjoin.powerBasis'_minpoly_gen [IsDomain R] [IsDomain S] [IsTorsionFree R S]
     [IsIntegrallyClosed R] {x : S} (hx' : IsIntegral R x) :

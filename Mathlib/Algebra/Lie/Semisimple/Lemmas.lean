@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.LieTheorem
 public import Mathlib.Algebra.Lie.Semisimple.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about semisimple Lie algebras
 
@@ -35,7 +32,7 @@ public section
 
 namespace LieAlgebra
 
-open LieModule LieSubmodule Module Set
+open LieModule LieSubmodule Module
 
 variable (k L M : Type*) [Field k] [CharZero k]
   [LieRing L] [LieAlgebra k L] [Module.Finite k L]

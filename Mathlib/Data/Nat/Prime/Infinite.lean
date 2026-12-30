@@ -10,9 +10,6 @@ public import Mathlib.Order.Bounds.Basic
 
 import Mathlib.Data.Nat.Factorial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinitude of the primes
 
@@ -25,15 +22,11 @@ set_option doc.verso.suggestions false
 
 public section
 
-open Bool Subtype
-
-open Nat
-
 namespace Nat
 
 section Infinite
 
-/-- Euclid's theorem on the **infinitude of primes**.
+/-- Euclid's theorem on the *infinitude of primes*.
 Here given in the form: for every `n`, there exists a prime number `p ≥ n`. -/
 theorem exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p :=
   let p := minFac (n ! + 1)

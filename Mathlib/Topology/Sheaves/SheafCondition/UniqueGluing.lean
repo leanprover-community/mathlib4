@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Sheaves.Forget
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sheaf condition in terms of unique gluings
 
@@ -40,8 +37,8 @@ isomorphism-reflecting functor leaves the sheaf condition invariant, as shown in
 
 noncomputable section
 
-open TopCat TopCat.Presheaf CategoryTheory CategoryTheory.Limits
-  TopologicalSpace TopologicalSpace.Opens Opposite
+open TopCat.Presheaf CategoryTheory CategoryTheory.Limits TopologicalSpace TopologicalSpace.Opens
+  Opposite
 
 universe x
 
@@ -169,8 +166,6 @@ end Presheaf
 
 namespace Sheaf
 
-open CategoryTheory
-
 section
 
 variable [HasLimitsOfSize.{x, x} C] [(CategoryTheory.forget C).ReflectsIsomorphisms]
@@ -246,7 +241,7 @@ theorem eq_of_locally_eq₂ {U₁ U₂ V : Opens X} (i₁ : U₁ ⟶ V) (i₂ : 
     constructor
     · exact le_iSup (fun t : Bool => if t then U₁ else U₂) true
     · exact le_iSup (fun t : Bool => if t then U₁ else U₂) false
-  · rintro ⟨_ | _⟩
+  · rintro ⟨- | -⟩
     · exact h₂
     · exact h₁
 

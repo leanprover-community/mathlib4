@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # One-dimensional derivatives of sums etc
 
@@ -28,10 +25,6 @@ derivative
 public section
 
 universe u v w
-
-open scoped Topology Filter ENNReal
-
-open Set
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -351,7 +344,7 @@ theorem HasStrictDerivAt.sub (hf : HasStrictDerivAt f f' x) (hg : HasStrictDeriv
 theorem derivWithin_sub (hf : DifferentiableWithinAt 𝕜 f s x)
     (hg : DifferentiableWithinAt 𝕜 g s x) :
     derivWithin (f - g) s x = derivWithin f s x - derivWithin g s x := by
-  simp only [sub_eq_add_neg, derivWithin_add hf hg.neg, derivWithin.neg]
+  simp [sub_eq_add_neg, derivWithin_add hf hg.neg, derivWithin.neg]
 
 @[to_fun (attr := simp) deriv_fun_sub]
 theorem deriv_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :

@@ -10,9 +10,6 @@ public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Tactic.Qify -- shake: keep (for `@[qify_simps]`)
 public import Mathlib.Tactic.Zify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `rify` tactic
 
@@ -45,7 +42,6 @@ namespace Mathlib.Tactic.Rify
 open Lean
 open Lean.Meta
 open Lean.Parser.Tactic
-open Lean.Elab.Tactic
 
 /--
 `rify` rewrites the main goal by shifting propositions from `ℕ`, `ℤ`, `ℚ` or `ℝ≥0` to `ℝ`.

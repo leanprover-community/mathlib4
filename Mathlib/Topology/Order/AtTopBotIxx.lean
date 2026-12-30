@@ -10,9 +10,6 @@ public import Mathlib.Topology.Order.Basic
 
 import Mathlib.Topology.Order.LeftRightNhds
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Filter.atTop` and `Filter.atBot` for intervals in a linear order topology
 
@@ -31,7 +28,7 @@ see `Order.IsSuccPrelimit.of_dense`.
 
 public section
 
-open Set Filter Order OrderDual
+open Set Filter Order
 open scoped Topology
 
 variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]

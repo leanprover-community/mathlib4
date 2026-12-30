@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.MonoOver
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subterminal objects
 
@@ -36,7 +33,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Limits Category
+open Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {A : C}
 

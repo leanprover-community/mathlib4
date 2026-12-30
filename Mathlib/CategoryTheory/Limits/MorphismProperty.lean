@@ -8,11 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
-import Mathlib.CategoryTheory.Limits.Comma
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)limits in subcategories of comma categories defined by morphism properties
 -/
@@ -271,7 +266,7 @@ instance [P.ContainsIdentities] (Y : P.Over ⊤ X) :
     ext
     simp only [mk_left, homMk_hom, Over.homMk_left]
     rw [← Over.w a]
-    simp only [mk_left, Functor.const_obj_obj, mk_hom, Category.comp_id]
+    simp
 
 /-- `X ⟶ X` is the terminal object of `P.Over ⊤ X`. -/
 def mkIdTerminal [P.ContainsIdentities] :

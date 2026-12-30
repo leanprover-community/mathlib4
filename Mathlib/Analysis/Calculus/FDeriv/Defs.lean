@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Asymptotics.TVS
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Fréchet derivative: definition
 
@@ -85,7 +82,7 @@ derivative, differentiable, Fréchet, calculus
 
 @[expose] public section
 
-open Filter Asymptotics ContinuousLinearMap Set
+open Asymptotics Set
 
 open scoped Topology
 

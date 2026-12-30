@@ -10,9 +10,6 @@ public import Mathlib.Data.Nat.Choose.Central
 public import Mathlib.Data.Nat.Digits.Lemmas
 public import Mathlib.Data.Nat.Factorization.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Factorization of Binomial Coefficients
 
@@ -33,12 +30,12 @@ These results appear in the {cite "aigner1999proofs"}[Erdős proof of Bertrand's
 
 public section
 
-open Finset List Finsupp
+open Finset
 
 namespace Nat
 variable {a b c : ℕ}
 
-/-- **Legendre's Theorem**
+/-- *Legendre's Theorem*
 
 The multiplicity of a prime in `n!` is the sum of the quotients `n / p ^ i`. This sum is expressed
 over the finset `Ico 1 b` where `b` is any bound greater than `log p n`. -/

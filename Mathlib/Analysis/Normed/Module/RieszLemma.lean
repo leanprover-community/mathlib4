@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Applications of the Hausdorff distance in normed spaces
 
@@ -29,7 +26,7 @@ the closure of a set `s` of optimal distance from a point in `x` to the frontier
 
 public section
 
-open Set Metric
+open Set
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

@@ -9,6 +9,9 @@ import Mathlib.Tactic.Linter.LongDeclaration
 import Lean.Elab.GuardMsgs
 import Mathlib.Tactic.Lemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Regression tests for the long-declaration linter -/
 
 set_option linter.longDeclaration true

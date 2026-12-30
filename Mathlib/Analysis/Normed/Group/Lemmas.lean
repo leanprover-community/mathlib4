@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further lemmas about normed groups
 
@@ -25,7 +22,7 @@ This file contains further lemmas about normed groups, requiring heavier imports
 public section
 
 variable {E : Type*} [SeminormedAddCommGroup E]
-open NNReal
+open scoped NNReal
 
 open scoped Topology
 

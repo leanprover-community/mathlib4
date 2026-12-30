@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
 import Mathlib.CategoryTheory.Limits.Opposites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products and coproducts in `C` and `Cᵒᵖ`
 
@@ -23,10 +20,6 @@ We construct products and coproducts in the opposite categories.
 universe v₁ v₂ u₁ u₂
 
 noncomputable section
-
-open CategoryTheory
-
-open CategoryTheory.Functor
 
 open Opposite
 

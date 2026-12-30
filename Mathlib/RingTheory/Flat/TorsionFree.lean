@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Flat.Tensor
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Ideal.IsPrincipal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relationships between flatness and torsionfreeness.
 
@@ -35,9 +32,7 @@ public section
 -- TODO: Add definition and properties of Prüfer domains.
 -- TODO: Use `IsTorsionFree`.
 
-open Function (Injective Surjective)
-
-open LinearMap (lsmul rTensor lTensor)
+open LinearMap (rTensor)
 
 open Submodule (IsPrincipal torsion)
 

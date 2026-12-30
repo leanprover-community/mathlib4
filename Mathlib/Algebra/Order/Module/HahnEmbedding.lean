@@ -14,9 +14,6 @@ public import Mathlib.RingTheory.HahnSeries.Lex
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hahn embedding theorem on ordered modules
 
@@ -44,7 +41,7 @@ to a proof of the classic Hahn embedding theorem. (See `hahnEmbedding_isOrderedA
 
 ## References
 
-* {cite "hausnerwendel1952"}[M. Hausner, J.G. Wendel, _Ordered vector spaces_]
+* {cite "hausnerwendel1952"}[M. Hausner, J. G. Wendel, _Ordered vector spaces_]
 -/
 
 @[expose] public section
@@ -61,7 +58,8 @@ If `ArchimedeanClass M` is finite, the direct sum is the entire `M` and we are d
 following steps.
 -/
 
-open FiniteArchimedeanClass DirectSum HahnSeries
+open FiniteArchimedeanClass DirectSum
+open scoped HahnSeries
 
 variable {K : Type*} [DivisionRing K] [LinearOrder K] [IsOrderedRing K] [Archimedean K]
 variable {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
@@ -261,7 +259,7 @@ structure IsPartial (f : M →ₗ.[K] Lex R⟦FiniteArchimedeanClass M⟧) : Pro
   strictMono : StrictMono f
   /-- A partial Hahn embedding always extends `baseEmbedding`. -/
   baseEmbedding_le : seed.baseEmbedding ≤ f
-  /-- If a Hahn series $f$ is in the range, then any truncation of $f$ is also in the range. -/
+  /-- If a Hahn series `f` is in the range, then any truncation of `f` is also in the range. -/
   truncLT_mem_range : ∀ x, ∀ c,
     toLex (HahnSeries.truncLTLinearMap K c (ofLex (f x))) ∈ LinearMap.range f.toFun
 
@@ -891,7 +889,7 @@ theorem sSupFun_strictMono [IsOrderedAddMonoid R] {c : Set (Partial seed)}
   have : (sSupFun hc) (y - x) = f ⟨(y - x).val, hf⟩ :=
     LinearPMap.sSup_apply _ hmem ⟨(y - x).val, hf⟩
   rw [this]
-  obtain ⟨f', _, hf'⟩ := (Set.mem_image _ _ _).mp hmem
+  obtain ⟨f', -, hf'⟩ := (Set.mem_image _ _ _).mp hmem
   have hmono : StrictMono f := hf'.symm ▸ f'.prop.strictMono
   rw [show 0 = f 0 by simp]
   apply hmono
@@ -964,7 +962,7 @@ end Partial
 
 end HahnEmbedding
 
-/-- **Hahn embedding theorem for an ordered module**
+/-- *Hahn embedding theorem for an ordered module*
 
 There exists a strictly monotone `M →ₗ[K] Lex R⟦FiniteArchimedeanClass M⟧` that maps
 `ArchimedeanClass M` to `HahnSeries.orderTop` in the expected way, as long as

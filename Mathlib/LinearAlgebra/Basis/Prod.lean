@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Finsupp.SumProd
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases for the product of modules
 -/
@@ -23,8 +20,6 @@ assert_not_exists Ordinal
 noncomputable section
 
 universe u
-
-open Function Finsupp
 
 variable {ι : Type*} {ι' : Type*} {R : Type*} {M : Type*} {M' : Type*}
 
