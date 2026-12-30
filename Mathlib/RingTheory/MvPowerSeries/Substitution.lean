@@ -534,7 +534,6 @@ theorem le_weightedOrder_subst_of_forall_ne_zero
   refine fun i hi ↦ (weightedOrder_le _ hi).trans ?_
   simp [Finsupp.weight_apply, Finsupp.sum, (ne_zero_iff_weightedOrder_finite _).mp (ha0 _)]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem le_order_subst (ha : HasSubst a) (f : MvPowerSeries σ R) :
     (⨅ i, (a i).order) * f.order ≤ (f.subst a).order := by
   refine .trans ?_ (MvPowerSeries.le_weightedOrder_subst _ ha _)
@@ -542,8 +541,8 @@ theorem le_order_subst (ha : HasSubst a) (f : MvPowerSeries σ R) :
   intro i hi
   trans (⨅ (i : σ), (order ∘ a) i) * ↑i.degree
   · refine mul_le_mul_right (order_le hi) _
-  · simp only [Function.comp_apply, order, Finsupp.degree, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
-      Nat.cast_sum, Finset.mul_sum, Finsupp.weight_apply, nsmul_eq_mul]
+  · simp only [Function.comp_apply, order, Finsupp.degree_apply, Nat.cast_sum, Finset.mul_sum,
+      Finsupp.weight_apply, nsmul_eq_mul]
     exact Finset.sum_le_sum fun j hj => by
       simp [mul_comm, mul_le_mul_right (iInf_le_iff.mpr fun _ a ↦ a j)]
 
@@ -573,7 +572,6 @@ theorem truncTotal_subst_eq_truncTotal_subst_truncTotal_of_le (ha : HasSubst a)
     · exact ha.truncTotal
   simp_rw [coeff_truncTotal_eq_zero _ (not_lt.mp hd)]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem truncTotal_subst_eq_truncTotal_subst_sum (ha : HasSubst a)
     (ha₁ : ∀ i, (a i).constantCoeff = 0) :
     truncTotal k (f.subst a) =
@@ -581,8 +579,8 @@ theorem truncTotal_subst_eq_truncTotal_subst_sum (ha : HasSubst a)
   ext d
   by_cases hd : d.degree < k
   · simp_rw [coeff_truncTotal _ hd, coeff_subst ha]
-    have h1 := coeff_subst_finite ha f d
-    have h2 := coeff_subst_finite ha (∑ i ∈ range k, (homogeneousComponent i) f) d
+    have h1 := (coeff_subst_finite ha f d).finite_support
+    have h2 := (coeff_subst_finite ha (∑ i ∈ range k, (homogeneousComponent i) f) d).finite_support
     rw [finsum_eq_sum _ h1, finsum_eq_sum _ h2]
     have : h2.toFinset ⊆ h1.toFinset := by simp +contextual [coeff_homogeneousComponent]
     have aux {n : σ →₀ ℕ} : coeff d (n.prod fun s e ↦ a s ^ e) ≠ 0 → n.degree ≤ d.degree := by

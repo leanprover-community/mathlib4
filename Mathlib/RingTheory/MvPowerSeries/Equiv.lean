@@ -295,14 +295,11 @@ theorem coeff_toAdicCompletion_val_apply_out {x : σ →₀ ℕ} {p : MvPowerSer
       Ideal.Quotient.mk_out]
   exact hx
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem toAdicCompletion_coe (p : MvPolynomial σ R) :
     toAdicCompletion σ R p = .of (MvPolynomial.idealOfVars σ R) (MvPolynomial σ R) p := by
-  symm; ext n
-  suffices p - (truncTotal n) p ∈ MvPolynomial.idealOfVars σ R ^ n by
-    simpa [toAdicCompletion, AdicCompletion.liftAlgHom, AdicCompletion.liftRingHom,
-      Ideal.Quotient.mk_eq_mk_iff_sub_mem]
-  exact (MvPolynomial.mem_pow_idealOfVars_iff' ..).mpr fun x hx ↦ by simp [coeff_truncTotal _ hx]
+  rw [← RingHom.id_apply p.toMvPowerSeries, ← map_id, ← Algebra.algebraMap_self,
+    ← algebraMap_apply', (toAdicCompletion σ R).commutes p]
+  simp [AdicCompletion.algebraMap_apply]
 
 /-- An inverse function of `toAdicCompletion`. -/
 def toAdicCompletionInv (σ R : Type*) [CommRing R]
