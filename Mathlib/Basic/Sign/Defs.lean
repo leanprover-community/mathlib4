@@ -282,7 +282,7 @@ end cast
 
 section Ordering
 
-/-- The function {lean}`(cmp · 0)`, as an {name}`Equiv`. -/
+/-- The function `(cmp · 0)`, as an {name}`Equiv`. -/
 def orderingEquiv : SignType ≃ Ordering where
   toFun
   | zero => .eq
