@@ -164,8 +164,8 @@ theorem coe_toCoalgHom (f : A →ₐc[R] B) : ⇑f.toCoalgHom = f :=
 
 lemma toCoalgHom_apply (f : A →ₐc[R] B) (a : A) : f.toCoalgHom a = f a := rfl
 
-@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `LinearMap.ofClass`
-theorem coe_toLinearMap (f : A →ₐc[R] B) : ⇑(f : A →ₗ[R] B) = f :=
+@[simp, norm_cast]
+theorem coe_toLinearMap (f : A →ₐc[R] B) : ⇑f.toLinearMap = f :=
   rfl
 
 /-- Turn a bialgebra homomorphism into an algebra homomorphism. -/
@@ -182,8 +182,14 @@ instance : Coe (A →ₐc[R] B) (A →ₐ[R] B) := ⟨toAlgHom⟩
 theorem coe_toAlgHom (f : A →ₐc[R] B) : ⇑(f : A →ₐ[R] B) = f :=
   rfl
 
+@[simp]
+theorem toLinearMap_toAlgHom (f : A →ₐc[R] B) :
+    f.toAlgHom.toLinearMap = f.toLinearMap :=
+  rfl
+
+@[deprecated toLinearMap_toAlgHom +typeChanged (since := "2026-12-23")]
 theorem toAlgHom_toLinearMap (f : A →ₐc[R] B) :
-    ((f : A →ₐ[R] B) : A →ₗ[R] B) = f := by
+    LinearMap.ofClass (f : A →ₐ[R] B) = .ofClass f :=
   rfl
 
 variable (φ : A →ₐc[R] B)
@@ -204,7 +210,12 @@ theorem coe_toAlgHom_injective : Function.Injective ((↑) : (A →ₐc[R] B) �
   fun φ₁ φ₂ H => coe_fn_injective <|
     show ((φ₁ : A →ₐ[R] B) : A → B) = ((φ₂ : A →ₐ[R] B) : A → B) from congr_arg _ H
 
-theorem coe_linearMap_injective : Function.Injective ((↑) : (A →ₐc[R] B) → A →ₗ[R] B) :=
+theorem toLinearMap_injective : Function.Injective ((·.toLinearMap) : (A →ₐc[R] B) → A →ₗ[R] B) :=
+  CoalgHom.linearMapOfClass_injective.comp toCoalgHom_injective
+
+@[deprecated toLinearMap_injective +typeChanged (since := "2026-12-23")]
+theorem coe_linearMap_injective :
+    Function.Injective (LinearMap.ofClass : (A →ₐc[R] B) → A →ₗ[R] B) :=
   CoalgHom.linearMapOfClass_injective.comp toCoalgHom_injective
 
 protected theorem congr_fun {φ₁ φ₂ : A →ₐc[R] B} (H : φ₁ = φ₂) (x : A) : φ₁ x = φ₂ x :=
@@ -219,7 +230,7 @@ theorem ext {φ₁ φ₂ : A →ₐc[R] B} (H : ∀ x, φ₁ x = φ₂ x) : φ�
 
 @[ext high]
 theorem ext_of_ring {f g : R →ₐc[R] A} : f = g :=
-  coe_linearMap_injective (by ext; exact (map_one f).trans (map_one g).symm)
+  toLinearMap_injective (by ext; exact (map_one f).trans (map_one g).symm)
 
 /-- Copy of a `BialgHom` with a new `toFun` equal to the old one. Useful to fix definitional
 equalities. -/

@@ -250,7 +250,10 @@ variable {R A B : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [NonUnitalNonAssocSemiring B] [Module R B]
 
 /-- Interpret a `NonUnitalAlgHom` as a `LinearMap`. -/
+@[coe]
 protected def toLinearMap (f : A →ₙₐ[R] B) : A →ₗ[R] B where __ := f
+
+instance : CoeOut (A →ₙₐ[R] B) (A →ₗ[R] B) := ⟨NonUnitalAlgHom.toLinearMap⟩
 
 @[simp] lemma coe_toLinearMap (f : A →ₙₐ[R] B) : ⇑f.toLinearMap = f := rfl
 

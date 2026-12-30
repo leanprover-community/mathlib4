@@ -159,6 +159,10 @@ instance instSemilinearIsometryClass : SemilinearIsometryClass (E →ₛₗᵢ[�
   map_smulₛₗ f := map_smulₛₗ f.toLinearMap
   norm_map f := f.norm_map'
 
+attribute [coe] toLinearMap
+
+instance : CoeOut (E →ₛₗᵢ[σ₁₂] E₂) (E →ₛₗ[σ₁₂] E₂) := ⟨toLinearMap⟩
+
 @[simp]
 theorem coe_toLinearMap : ⇑f.toLinearMap = f :=
   rfl
