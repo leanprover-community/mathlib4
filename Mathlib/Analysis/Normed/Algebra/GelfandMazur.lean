@@ -233,7 +233,7 @@ lemma exists_norm_sub_smul_one_eq_zero (x : F) :
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)] at key
   linarith only [key]
 
-variable (F) [Nontrivial F]
+variable (F)
 
 open Algebra in
 /-- A version of the *Gelfand-Mazur Theorem*.
@@ -243,6 +243,7 @@ If `F` is a nontrivial normed `ℂ`-algebra with multiplicative norm, then we ob
 noncomputable
 def algEquivOfNormMul : ℂ ≃ₐ[ℂ] F :=
   .ofBijective (ofId ℂ F) <| by
+    have : Nontrivial F := NormOneClass.nontrivial
     refine ⟨FaithfulSMul.algebraMap_injective ℂ F, fun x ↦ ?_⟩
     obtain ⟨z, hz⟩ := exists_norm_sub_smul_one_eq_zero x
     refine ⟨z, ?_⟩

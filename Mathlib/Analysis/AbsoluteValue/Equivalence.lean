@@ -59,26 +59,30 @@ theorem IsEquiv.lt_iff_lt (h : v.IsEquiv w) {x y : R} : v x < v y ↔ w x < w y 
 theorem IsEquiv.eq_iff_eq (h : v.IsEquiv w) {x y : R} : v x = v y ↔ w x = w y := by
   simp [le_antisymm_iff, h x y, h y x]
 
-variable [IsDomain S] [Nontrivial R]
-
-theorem IsEquiv.lt_one_iff (h : v.IsEquiv w) {x : R} :
-    v x < 1 ↔ w x < 1 := by
-  simpa only [map_one] using h.lt_iff_lt (y := 1)
-
-theorem IsEquiv.one_lt_iff (h : v.IsEquiv w) {x : R} :
-    1 < v x ↔ 1 < w x := by
-  simpa only [map_one] using h.lt_iff_lt (x := 1)
+variable [IsDomain S]
 
 theorem IsEquiv.le_one_iff (h : v.IsEquiv w) {x : R} :
     v x ≤ 1 ↔ w x ≤ 1 := by
+  cases subsingleton_or_nontrivial R
+  · simp [Subsingleton.eq_zero x]
   simpa only [map_one] using h x 1
 
 theorem IsEquiv.one_le_iff (h : v.IsEquiv w) {x : R} :
     1 ≤ v x ↔ 1 ≤ w x := by
+  cases subsingleton_or_nontrivial R
+  · simp [Subsingleton.eq_zero x]
   simpa only [map_one] using h 1 x
 
+theorem IsEquiv.lt_one_iff (h : v.IsEquiv w) {x : R} :
+    v x < 1 ↔ w x < 1 :=
+  lt_iff_lt_of_le_iff_le' h.one_le_iff h.le_one_iff
+
+theorem IsEquiv.one_lt_iff (h : v.IsEquiv w) {x : R} :
+    1 < v x ↔ 1 < w x :=
+  lt_iff_lt_of_le_iff_le' h.le_one_iff h.one_le_iff
+
 theorem IsEquiv.eq_one_iff (h : v.IsEquiv w) {x : R} : v x = 1 ↔ w x = 1 := by
-  simpa only [map_one] using h.eq_iff_eq (x := x) (y := 1)
+  simp [le_antisymm_iff, h.le_one_iff, h.one_le_iff]
 
 theorem IsEquiv.isNontrivial_congr {w : AbsoluteValue R S} (h : v.IsEquiv w) :
     v.IsNontrivial ↔ w.IsNontrivial :=

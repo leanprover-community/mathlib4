@@ -128,10 +128,12 @@ open ContinuousFunctionalCalculus in
 /-- In a unital `ℝ`-algebra `A` with a continuous functional calculus, an element `a : A` is larger
 than some `algebraMap ℝ A r` if and only if every element of the `ℝ`-spectrum is positive. -/
 lemma CFC.exists_pos_algebraMap_le_iff {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A]
-    [PartialOrder A] [StarOrderedRing A] [Algebra ℝ A] [Nontrivial A]
+    [PartialOrder A] [StarOrderedRing A] [Algebra ℝ A]
     [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
     (∃ r > 0, algebraMap ℝ A r ≤ a) ↔ (∀ x ∈ spectrum ℝ a, 0 < x) := by
+  cases subsingleton_or_nontrivial A
+  · simpa [nontriviality] using exists_gt 0
   have h_cpct : IsCompact (spectrum ℝ a) := isCompact_iff_compactSpace.mpr inferInstance
   simp_rw [algebraMap_le_iff_le_spectrum (a := a)]
   refine ⟨?_, fun h ↦ ?_⟩
@@ -315,7 +317,6 @@ lemma CFC.conjugate_rpow_neg_one_half (a : A) (ha : IsStrictlyPositive a := by c
 invertible. -/
 lemma CStarAlgebra.isUnit_of_le (a : A) {b : A} (hab : a ≤ b)
     (h : IsStrictlyPositive a := by cfc_tac) : IsUnit b := by
-  nontriviality A
   rw [← spectrum.zero_notMem_iff ℝ]
   obtain ⟨r, hr, hr_le⟩ : ∃ r > 0, (algebraMap ℝ A) r ≤ a :=
     (exists_pos_algebraMap_le_iff a).2 fun x hx ↦ h.spectrum_pos hx

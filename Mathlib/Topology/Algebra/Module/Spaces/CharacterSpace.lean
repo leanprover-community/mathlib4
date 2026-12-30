@@ -167,8 +167,11 @@ theorem eq_set_map_one_map_mul [Nontrivial 𝕜] :
 
 /-- under suitable mild assumptions on `𝕜`, the character space is a closed set in
 `WeakDual 𝕜 A`. -/
-protected theorem isClosed [Nontrivial 𝕜] [T2Space 𝕜] [ContinuousMul 𝕜] :
+protected theorem isClosed [T2Space 𝕜] [ContinuousMul 𝕜] :
     IsClosed (characterSpace 𝕜 A) := by
+  cases subsingleton_or_nontrivial 𝕜
+  · have := Module.subsingleton 𝕜 A
+    simp [Set.isEmpty_coe_sort.mp (instIsEmpty (𝕜 := 𝕜) (A := A))]
   rw [eq_set_map_one_map_mul, Set.ofPred_and]
   refine IsClosed.inter (isClosed_eq (by fun_prop) continuous_const) ?_
   simpa only [(union_zero 𝕜 A).symm] using union_zero_isClosed _ _
@@ -180,8 +183,11 @@ section Ring
 variable [CommRing 𝕜] [NoZeroDivisors 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
   [ContinuousConstSMul 𝕜 𝕜] [TopologicalSpace A] [Ring A] [Algebra 𝕜 A]
 
-theorem apply_mem_spectrum [Nontrivial 𝕜] (φ : characterSpace 𝕜 A) (a : A) : φ a ∈ spectrum 𝕜 a :=
-  AlgHom.apply_mem_spectrum φ a
+theorem apply_mem_spectrum (φ : characterSpace 𝕜 A) (a : A) : φ a ∈ spectrum 𝕜 a := by
+  cases subsingleton_or_nontrivial 𝕜
+  · have := Module.subsingleton 𝕜 A
+    exact isEmptyElim φ
+  exact AlgHom.apply_mem_spectrum φ a
 
 /-- Reinterpret a character as a ring homomorphism. -/
 noncomputable def toRingHom (φ : characterSpace 𝕜 A) : A →+* 𝕜 := .ofClass φ

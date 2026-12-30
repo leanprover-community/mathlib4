@@ -135,10 +135,15 @@ theorem spectralValueTerms_nonneg (p : R[X]) (n : ℕ) : 0 ≤ spectralValueTerm
 theorem spectralValue_nonneg (p : R[X]) : 0 ≤ spectralValue p :=
   iSup_nonneg (spectralValueTerms_nonneg p)
 
-variable [Nontrivial R]
+/-- Every polynomial over a trivial ring has spectral value `0`. -/
+@[nontriviality]
+theorem spectralValue_of_subsingleton [Subsingleton R] (p : R[X]) : spectralValue p = 0 :=
+  (iSup_congr fun _ ↦ spectralValueTerms_of_natDegree_le p <| by
+    simp [natDegree_of_subsingleton]).trans ciSup_const
 
 /-- The polynomial `X - r` has spectral value `‖ r ‖`. -/
 theorem spectralValue_X_sub_C (r : R) : spectralValue (X - C r) = ‖r‖ := by
+  nontriviality R
   rw [spectralValue]
   unfold spectralValueTerms
   simp only [natDegree_X_sub_C, lt_one_iff, coeff_sub, cast_one, one_div]
@@ -158,6 +163,7 @@ theorem spectralValue_X_sub_C (r : R) : spectralValue (X - C r) = ‖r‖ := by
 
 /-- The polynomial `X ^ n` has spectral value `0`. -/
 theorem spectralValue_X_pow (n : ℕ) : spectralValue (X ^ n : R[X]) = 0 := by
+  nontriviality R
   rw [spectralValue]
   unfold spectralValueTerms
   simp_rw [coeff_X_pow n, natDegree_X_pow]
@@ -178,8 +184,9 @@ section Normed
 variable [NormedRing R]
 
 /-- The spectral value of `p` equals zero if and only if `p` is of the form `X ^ n`. -/
-theorem spectralValue_eq_zero_iff [Nontrivial R] {p : R[X]} (hp : p.Monic) :
+theorem spectralValue_eq_zero_iff {p : R[X]} (hp : p.Monic) :
     spectralValue p = 0 ↔ p = X ^ p.natDegree := by
+  nontriviality R
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ spectralValue_X_pow p.natDegree⟩
   refine hp.eq_X_pow_iff_natDegree_le_natTrailingDegree.mpr <|
     le_natTrailingDegree hp.ne_zero fun n hn ↦ ?_

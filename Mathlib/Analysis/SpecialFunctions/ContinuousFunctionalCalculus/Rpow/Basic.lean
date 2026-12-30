@@ -650,8 +650,9 @@ lemma sqrt_eq_one_iff (a : A) (ha : 0 ≤ a := by cfc_tac) :
     sqrt a = 1 ↔ a = 1 := by
   rw [sqrt_eq_iff a _, mul_one, eq_comm]
 
-lemma sqrt_eq_one_iff' [Nontrivial A] (a : A) :
+lemma sqrt_eq_one_iff' (a : A) :
     sqrt a = 1 ↔ a = 1 := by
+  nontriviality A
   refine ⟨fun h ↦ sqrt_eq_one_iff a ?_ |>.mp h, fun h ↦ by subst h; exact sqrt_one⟩
   contrapose h
   rw [sqrt, cfcₙ_apply_of_not_predicate _ h]
