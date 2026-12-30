@@ -144,7 +144,7 @@ theorem image_eq_iff_eq_preimage [DecidableEq β] {s : Finset α} {t : Finset β
   rw [← image_inj hf.injective, t.image_preimage_of_bijective hf]
 
 @[simp]
-theorem sup_preimage_self {α β : Type*} [Nonempty α] [SemilatticeSup β] [OrderBot β]
+theorem sup_preimage_self {α β : Type*} [Nonempty α] [SemilatticeSup β] [Bot β]
     {s : Finset β} {f : α → β} (hf : Set.BijOn f (f ⁻¹' ↑s) s) :
     (preimage s f hf.2.1).sup f = s.sup id := by
   classical
@@ -153,14 +153,14 @@ theorem sup_preimage_self {α β : Type*} [Nonempty α] [SemilatticeSup β] [Ord
   congr
   exact (image_eq_preimage_of_leftInvOn_injOn hf.invOn_invFunOn.2 hf.2.1).symm
 
-lemma sup_preimage_val_id [Lattice α] [OrderBot α] {P : α → Prop}
+lemma sup_preimage_val_id [Lattice α] [Bot α] {P : α → Prop}
     (Psup : ∀ ⦃s t : α⦄, P s → P t → P (s ⊔ t)) (Pbot : P ⊥) {t : Finset α}
     (ht : ∀ x ∈ t, P x) :
     letI := Subtype.semilatticeSup Psup
-    letI := Subtype.orderBot Pbot
+    letI : Bot {x // P x} := ⟨⟨⊥, Pbot⟩⟩
     (t.preimage Subtype.val Subtype.val_injective.injOn).sup id =
       (⟨t.sup id, sup_induction Pbot (fun _ h _ => Psup h) ht⟩ : Subtype P) := by
-  let : OrderBot (Subtype P) := Subtype.orderBot Pbot
+  let : Bot (Subtype P) := ⟨⟨⊥, Pbot⟩⟩
   ext
   simp only [sup_coe, id_eq]
   apply sup_preimage_self

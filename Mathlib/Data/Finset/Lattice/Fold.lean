@@ -106,6 +106,18 @@ theorem apply_sup_eq_sup_comp [SemilatticeSup γ] [Bot γ] {s : Finset β} {f : 
   Finset.cons_induction_on s bot fun c t hc ih => by
     rw [sup_cons, sup_cons, g_sup, ih, Function.comp_apply]
 
+/-- Computing `sup` in a subtype (closed under `sup`) is the same as computing it in `α`. -/
+@[to_dual (rename := Pbot → Ptop, Psup → Pinf)
+/-- Computing `inf` in a subtype (closed under `inf`) is the same as computing it in `α`. -/]
+theorem sup_coe {P : α → Prop} {Pbot : P ⊥} {Psup : ∀ ⦃x y⦄, P x → P y → P (x ⊔ y)} (t : Finset β)
+    (f : β → { x : α // P x }) :
+    letI := Subtype.semilatticeSup Psup
+    letI : Bot { x // P x} := ⟨⟨⊥, Pbot⟩⟩
+    (t.sup f).val = t.sup fun x => ↑(f x) := by
+  let := Subtype.semilatticeSup Psup
+  let : Bot { x // P x} := ⟨⟨⊥, Pbot⟩⟩
+  apply apply_sup_eq_sup_comp Subtype.val <;> intros <;> rfl
+
 @[simp]
 theorem sup_toFinset {α β} [DecidableEq β] (s : Finset α) (f : α → Multiset β) :
     (s.sup f).toFinset = s.sup fun x => (f x).toFinset :=
@@ -220,18 +232,6 @@ theorem sup_erase_bot [DecidableEq α] (s : Finset α) : (s.erase ⊥).sup id = 
   obtain rfl | ha' := eq_or_ne a ⊥
   · exact bot_le
   · exact le_sup (mem_erase.2 ⟨ha', ha⟩)
-
-/-- Computing `sup` in a subtype (closed under `sup`) is the same as computing it in `α`. -/
-@[to_dual (rename := Pbot → Ptop, Psup → Pinf)
-/-- Computing `inf` in a subtype (closed under `inf`) is the same as computing it in `α`. -/]
-theorem sup_coe {P : α → Prop} {Pbot : P ⊥} {Psup : ∀ ⦃x y⦄, P x → P y → P (x ⊔ y)} (t : Finset β)
-    (f : β → { x : α // P x }) :
-    letI := Subtype.semilatticeSup Psup
-    letI := Subtype.orderBot Pbot
-    (t.sup f).val = t.sup fun x => ↑(f x) := by
-  let := Subtype.semilatticeSup Psup
-  let := Subtype.orderBot Pbot
-  apply apply_sup_eq_sup_comp Subtype.val <;> intros <;> rfl
 
 theorem subset_range_sup_succ (s : Finset ℕ) : s ⊆ range (s.sup id).succ := fun _ hn =>
   mem_range.2 <| Nat.lt_succ_of_le <| @le_sup _ _ _ _ _ id _ hn
