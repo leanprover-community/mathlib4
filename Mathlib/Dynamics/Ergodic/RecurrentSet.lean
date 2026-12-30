@@ -8,6 +8,8 @@ module
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+import Mathlib.Combinatorics.Pigeonhole
+
 /-!
 # Measure-theoretic recurrence
 In this file, we implement notions of measure-theoretic recurrence of sets.
@@ -215,8 +217,11 @@ theorem isRecurrent_iff_ae_iUnion_eq_limsup (s : Set α) (hf : QuasiMeasurePrese
     exact .of_subset (subset_iUnion_of_subset 0 (by simp))
 
 theorem _root_.MeasureTheory.MeasurePreserving.isRecurrent [IsFiniteMeasure μ]
-    (hf : MeasurePreserving f μ μ) (hs : NullMeasurableSet s μ) : s.IsRecurrent f μ :=
-  isRecurrent_iff_ae_iterate_mem_of_mem.2 (hf.ae_mem_exists_iterate_mem hs)
+    (hf : MeasurePreserving f μ μ) (hs : NullMeasurableSet s μ) : s.IsRecurrent f μ := by
+  apply (isRecurrent_iff_exists_mem_iterate_mem hf.quasiMeasurePreserving hs).2
+  intro t ht hst hμt
+  obtain ⟨x, hxt, n, hn, hxn⟩ := hf.exists_mem_iterate_mem ht.nullMeasurableSet hμt
+  exact ⟨x, hxt, n, hn, hst hxn⟩
 
 @[simp]
 protected theorem IsRecurrent.id : s.IsRecurrent id μ := s.mapsTo_id.isRecurrent
