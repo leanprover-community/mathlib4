@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
-import Mathlib.CategoryTheory.Preadditive.Basic
-
 /-!
 # Linear categories
 
@@ -36,10 +34,6 @@ a category enriched in `Module R`.
 
 universe w v u
 
-open CategoryTheory.Limits
-
-open LinearMap
-
 namespace CategoryTheory
 
 /-- A category is called `R`-linear if `P ⟶ Q` is an `R`-module such that composition is
@@ -59,8 +53,6 @@ attribute [simp] Linear.smul_comp Linear.comp_smul
 
 -- (the linter doesn't like `simp` on the `_assoc` lemma)
 end CategoryTheory
-
-open CategoryTheory
 
 namespace CategoryTheory.Linear
 

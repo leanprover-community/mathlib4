@@ -32,8 +32,6 @@ commutative ring, field of fractions
 variable {R : Type*} [CommRing R] (M : Submonoid R) (S : Type*) [CommRing S]
 variable [Algebra R S]
 
-open Function
-
 namespace IsLocalization
 
 section InvSubmonoid
@@ -45,7 +43,7 @@ def invSubmonoid : Submonoid S :=
 variable [IsLocalization M S]
 
 theorem submonoid_map_le_is_unit : M.map (algebraMap R S) ≤ IsUnit.submonoid S := by
-  rintro _ ⟨a, ha, rfl⟩
+  rintro - ⟨a, ha, rfl⟩
   exact IsLocalization.map_units S ⟨_, ha⟩
 
 /-- There is an equivalence of monoids between the image of `M` and `invSubmonoid`. -/

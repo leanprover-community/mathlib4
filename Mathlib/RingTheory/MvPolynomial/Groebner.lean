@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-
 /-! # Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.
@@ -45,8 +43,6 @@ The proof is done by induction, using two standard constructions
 namespace MonomialOrder
 
 open MvPolynomial
-
-open scoped MonomialOrder
 
 variable {σ : Type*} {m : MonomialOrder σ} {R : Type*} [CommRing R]
 

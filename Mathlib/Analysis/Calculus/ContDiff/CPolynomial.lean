@@ -16,9 +16,7 @@ of continuous multilinear maps.
 
 public section
 
-open Filter
-
-open scoped ENNReal ContDiff
+open scoped ContDiff
 
 universe u v
 

@@ -8,8 +8,6 @@ module
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Sets.Closeds
 
-import Mathlib.Topology.Compactness.Bases
-
 /-!
 # Clopen subsets in Cartesian products
 
@@ -28,14 +26,13 @@ Cartesian products of compact spaces (this is relevant to the theory of light pr
 
 ## References
 
-* {cite "buzyakovaClopenBox"}[R. Z. Buzyakova, _On clopen sets in Cartesian products_], 2001.
-* {cite "engelking1989"}[R. Engelking, _General Topology_], 1989.
+* {cite "buzyakovaClopenBox"}[R. Z. Buzyakova, _On clopen sets in Cartesian products_]
+* {cite "engelking1989"}[R. Engelking, _General Topology_]
 -/
 
 public section
 
-open Function Set TopologicalSpace
-open scoped Topology
+open Function Set
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace Y]
 

@@ -27,9 +27,7 @@ multisets are typically used computationally.
 
 public section
 
-open Finset DFinsupp
-
-open scoped Pointwise
+open Finset
 
 variable {α : Type*}
 

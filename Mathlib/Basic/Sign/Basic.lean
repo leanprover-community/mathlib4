@@ -152,7 +152,7 @@ theorem sign_sum {ι : Type*} {s : Finset ι} {f : ι → α} (hs : s.Nonempty) 
 
 end LinearOrderedAddCommGroup
 
-open Finset Nat
+open Finset
 
 section exists_signed_sum
 

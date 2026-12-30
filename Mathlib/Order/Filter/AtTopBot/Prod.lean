@@ -18,8 +18,6 @@ public section
 
 variable {ι ι' α β γ : Type*}
 
-open Set
-
 namespace Filter
 
 @[to_dual]

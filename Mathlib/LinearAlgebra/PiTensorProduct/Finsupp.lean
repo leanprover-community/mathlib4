@@ -19,7 +19,7 @@ public import Mathlib.RingTheory.PiTensorProduct
 
 namespace PiTensorProduct
 
-open PiTensorProduct TensorProduct
+open scoped TensorProduct
 
 attribute [local ext] TensorProduct.ext
 

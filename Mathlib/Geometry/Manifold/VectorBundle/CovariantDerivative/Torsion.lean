@@ -25,8 +25,8 @@ bundle `TM` of some manifold `M`.
 
 public noncomputable section
 
-open Bundle Set NormedSpace FiberBundle
-open scoped Manifold ContDiff
+open Set FiberBundle
+open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

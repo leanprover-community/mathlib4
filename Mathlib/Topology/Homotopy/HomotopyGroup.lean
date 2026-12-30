@@ -98,7 +98,7 @@ def GenLoop : Set C(I^N, X) :=
 
 @[inherit_doc] scoped[Topology.Homotopy] notation "Ω^" => GenLoop
 
-open Topology.Homotopy
+open scoped Topology.Homotopy
 
 variable {N X x}
 

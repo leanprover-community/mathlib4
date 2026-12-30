@@ -20,8 +20,6 @@ import Mathlib.Order.RelIso.Set
 
 namespace Finset
 
-open Multiset Nat
-
 variable {α β : Type*}
 
 /-! ## sort -/
@@ -173,7 +171,7 @@ theorem sorted_last_eq_max'_aux (s : Finset α)
   · have : s.max' H ∈ l := (s.mem_sort (· ≤ ·)).mpr (s.max'_mem H)
     obtain ⟨i, hi⟩ : ∃ i, l.get i = s.max' H := List.mem_iff_get.1 this
     rw [← hi]
-    exact (s.pairwise_sort (· ≤ ·)).rel_get_of_le (Nat.le_sub_one_of_lt i.prop)
+    exact (s.pairwise_sort (· ≤ ·)).rel_get_of_le (Nat.le_sub_one_of_lt i.isLt)
 
 theorem sorted_last_eq_max' {s : Finset α}
     {h : s.sort.length - 1 < s.sort.length} :
@@ -270,7 +268,7 @@ theorem orderEmbOfFin_unique {s : Finset α} {k : ℕ} (h : s.card = k) {f : Fin
   rw [← hmono.range_inj_of_wellFoundedLT (s.orderEmbOfFin h).strictMono, range_orderEmbOfFin,
     ← Set.image_univ, ← coe_univ, ← coe_image, coe_inj]
   refine eq_of_subset_of_card_le (fun x hx => ?_) ?_
-  · rcases mem_image.1 hx with ⟨x, _, rfl⟩
+  · rcases mem_image.1 hx with ⟨x, -, rfl⟩
     exact hfs x
   · rw [h, card_image_of_injective _ hmono.injective, card_univ, Fintype.card_fin]
 

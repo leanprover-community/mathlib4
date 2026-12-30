@@ -10,7 +10,6 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Defs
 public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 
 import Mathlib.MeasureTheory.VectorMeasure.AddContent
-import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
 /-!
 # Vector valued Stieltjes measure associated to a bounded variation function
@@ -37,7 +36,7 @@ control its variation on the different kinds of intervals in terms of the `eVari
 @[expose] public section
 
 open Filter Set MeasureTheory MeasurableSpace
-open scoped symmDiff Topology NNReal ENNReal
+open scoped Topology
 
 variable {X : Type*} [LinearOrder X] [DenselyOrdered X] [TopologicalSpace X] [OrderTopology X]
   [SecondCountableTopology X] [CompactIccSpace X] [hα : MeasurableSpace X] [BorelSpace X]

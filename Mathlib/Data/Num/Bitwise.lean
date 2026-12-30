@@ -360,8 +360,6 @@ end NzsNum
 
 namespace SNum
 
-open NzsNum
-
 /-- The `head` of a `SNum` is the Boolean value of its LSB. -/
 def head : SNum → Bool
   | zero z => z

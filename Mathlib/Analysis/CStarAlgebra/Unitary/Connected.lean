@@ -59,7 +59,7 @@ products of exponential unitaries.
 
 variable {A : Type*} [CStarAlgebra A]
 
-open Complex Metric NormedSpace selfAdjoint Unitary
+open Complex Metric selfAdjoint Unitary
 open scoped Real
 
 lemma Unitary.two_mul_one_sub_le_norm_sub_one_sq {u : A} (hu : u ∈ unitary A)
@@ -98,7 +98,7 @@ lemma Unitary.norm_sub_one_lt_two_iff {u : A} (hu : u ∈ unitary A) :
     norm_num at this
   · contrapose!
     obtain ⟨x, hx⟩ := spectrum.isCompact (𝕜 := ℂ) u |>.image continuous_re |>.exists_isLeast <|
-      (spectrum.nonempty _).image _
+      (Complex.nonempty_spectrum _).image _
     rw [norm_sub_one_sq_eq hu hx]
     obtain ⟨z, hz, rfl⟩ := hx.1
     intro key

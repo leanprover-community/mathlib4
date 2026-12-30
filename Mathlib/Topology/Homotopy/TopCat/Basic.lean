@@ -19,7 +19,8 @@ between two morphisms in the category `TopCat`.
 
 universe u
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
+open CategoryTheory CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 namespace TopCat
 

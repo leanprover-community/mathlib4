@@ -21,7 +21,7 @@ universe v
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type*} [Category* C] {X Y Z W : C}
   {f : X ⟶ Y} {s : X ⟶ Z} {g : Z ⟶ W} {t : Y ⟶ W}

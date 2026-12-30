@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -16,8 +16,8 @@ public import Mathlib.CategoryTheory.Monoidal.Grp
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory Category Limits MonoidalCategory CartesianMonoidalCategory Mon Grp CommMon
-open MonObj
+open CategoryTheory Limits
+open scoped MonObj MonoidalCategory
 
 namespace CategoryTheory
 variable (C : Type u₁) [Category.{v₁} C] [CartesianMonoidalCategory.{v₁} C] [BraidedCategory C]
@@ -187,8 +187,6 @@ variable {C}
 
 namespace Functor
 variable {F F' : C ⥤ D} [F.Braided] [F'.Braided] {G : D ⥤ E} [G.Braided]
-
-open Monoidal
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

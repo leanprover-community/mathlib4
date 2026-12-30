@@ -17,8 +17,6 @@ public section
 
 open Polynomial Matrix
 
-open scoped Polynomial
-
 variable {n : Type*} [DecidableEq n] [Fintype n]
 
 @[simp]

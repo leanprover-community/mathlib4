@@ -37,8 +37,6 @@ namespace leftTransversals
 
 open Finset MulAction
 
-open scoped Pointwise
-
 variable (R S T : H.LeftTransversal) [FiniteIndex H]
 
 /-- The difference of two left transversals -/
@@ -276,7 +274,7 @@ theorem transferSylow_domRestrict_eq_pow : ⇑((transferSylow P hP).domRestrict 
 @[deprecated (since := "2026-07-19")]
 alias transferSylow_restrict_eq_pow := transferSylow_domRestrict_eq_pow
 
-/-- **Burnside's normal p-complement theorem**: If `N(P) ≤ C(P)`, then `P` has a normal
+/-- *Burnside's normal p-complement theorem*: If `N(P) ≤ C(P)`, then `P` has a normal
 complement. -/
 theorem ker_transferSylow_isComplement' : IsComplement' (transferSylow P hP).ker P := by
   have hf : Function.Bijective ((transferSylow P hP).domRestrict (P : Subgroup G)) :=

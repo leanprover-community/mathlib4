@@ -24,7 +24,7 @@
 			"",
 			"## References",
 			"",
-			"* [F. Bar, *Quuxes*][bibkey]",
+			"* {cite \"bibkey\"}[F. Bar, _Quuxes_]",
 			"",
 			"## Tags",
 			"",

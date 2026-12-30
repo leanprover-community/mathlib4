@@ -32,7 +32,7 @@ public section
 
 namespace LieAlgebra
 
-open LieModule LieSubmodule Module Set
+open LieModule LieSubmodule Module
 
 variable (k L M : Type*) [Field k] [CharZero k]
   [LieRing L] [LieAlgebra k L] [Module.Finite k L]
