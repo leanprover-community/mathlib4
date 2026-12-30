@@ -73,7 +73,7 @@ variable [PseudoMetricSpace X]
 /-- A proper pseudometric space is sigma compact, and therefore second countable. -/
 instance (priority := 100) secondCountable_of_proper [ProperSpace X] :
     SecondCountableTopology X := by
-  -- We already have `sigmaCompactSpace_of_locallyCompact_secondCountable`, so we don't
+  -- We already have `SigmaCompactSpace.of_lindelofSpace`, so we don't
   -- add an instance for `SigmaCompactSpace`.
   suffices SigmaCompactSpace X from EMetric.secondCountable_of_sigmaCompact X
   rcases em (Nonempty X) with (⟨⟨x⟩⟩ | hn)
