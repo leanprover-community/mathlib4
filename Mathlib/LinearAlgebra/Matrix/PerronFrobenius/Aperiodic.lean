@@ -6,88 +6,89 @@ Authors: Matteo Cipollina, Michail Karatarakis
 module
 
 public import Mathlib.Combinatorics.Quiver.Cyclic
-public import Mathlib.Combinatorics.Quiver.Path.PerronFrobenius
+public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
+
+import Mathlib.Order.Filter.Finite
 
 /-!
 # Aperiodic matrices
 
-Index of imprimitivity and the equivalence between aperiodicity and primitivity for
-irreducible non-negative matrices.
+The _index of imprimitivity_ of a nonnegative matrix `A` is that of its quiver `Matrix.toQuiver A`,
+i.e. the greatest common divisor of the lengths of the cycles in that quiver. An irreducible matrix
+is _aperiodic_ if its index of imprimitivity is `1`. We show that this is equivalent to being
+primitive.
 
 ## Main definitions
 
-* `indexOfImprimitivity`: gcd of cycle lengths in the directed graph of the matrix.
+* `Matrix.imprimitivityIndex`: the index of imprimitivity of a matrix.
+* `Matrix.IsAperiodic`: predicate for a matrix to be irreducible with index of imprimitivity `1`.
 
-## Main results
+## Main statements
 
-* `IsAperiodic_iff_IsPrimitive`: for an irreducible matrix, aperiodicity is equivalent to
-  primitivity.
+* `Matrix.isAperiodic_iff_isPrimitive`: a matrix is aperiodic if and only if it is primitive.
 
 ## References
 
-* [E. Seneta, *Non-negative Matrices and Markov Chains*][seneta2006]
+* {cite "seneta2006"}[E. Seneta, _Non-negative Matrices and Markov Chains_]
 
 ## Tags
 
-aperiodic matrix, primitive matrix, index of imprimitivity
+aperiodic matrix, primitive matrix, index of imprimitivity, Perron–Frobenius theorem
 -/
 
 @[expose] public section
 
+open Filter Quiver
+
 namespace Matrix
 
-open Quiver
+variable {n R : Type*} [Nonempty n] [Ring R] [LinearOrder R] {A : Matrix n n R}
 
-variable {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
+/-- The index of imprimitivity of a matrix: the common period of the vertices of its quiver.
 
-/-- Index of imprimitivity of an irreducible matrix. -/
-noncomputable def indexOfImprimitivity [Nonempty n] (A : Matrix n n ℝ) : ℕ :=
-  Quiver.indexOfImprimitivity (toQuiver A)
+This is only meaningful for irreducible matrices, see `Quiver.imprimitivityIndex`. -/
+noncomputable def imprimitivityIndex (A : Matrix n n R) : ℕ :=
+  letI := toQuiver A
+  Quiver.imprimitivityIndex n
 
-/-- An irreducible matrix with index of imprimitivity `1`. -/
-def IsAperiodic [Nonempty n] (A : Matrix n n ℝ) : Prop :=
-  IsIrreducible A ∧ indexOfImprimitivity A = 1
+/-- A matrix is aperiodic if it is irreducible and its index of imprimitivity is `1`. -/
+@[mk_iff] structure IsAperiodic (A : Matrix n n R) : Prop where
+  isIrreducible : IsIrreducible A
+  imprimitivityIndex_eq_one : imprimitivityIndex A = 1
 
-/-- A primitive matrix is irreducible and aperiodic. -/
-theorem primitive_implies_irreducible_and_aperiodic [Nonempty n]
-    (hA_nonneg : ∀ i j, 0 ≤ A i j) :
-    IsPrimitive A → IsAperiodic A := by
-  intro h_prim
-  refine ⟨h_prim.isIrreducible, ?_⟩
-  obtain ⟨_, k, hk_pos, hk_pos_entries⟩ := h_prim
-  let i0 : n := Classical.arbitrary n
-  letI : Quiver n := toQuiver A
-  have hP : ∀ v, Nonempty { p : Path i0 v // p.length = k } := fun v ↦
-    (pow_apply_pos_iff_nonempty_path hA_nonneg k i0 v).mp (hk_pos_entries i0 v)
-  obtain ⟨⟨p0, hp0⟩⟩ := hP i0
-  obtain ⟨j, e0, s, _, _⟩ := Quiver.Path.path_decomposition_first_edge p0 (hp0 ▸ hk_pos)
-  obtain ⟨⟨Pj, hPj⟩⟩ := hP j
-  obtain ⟨⟨Pi0, hPi0⟩⟩ := hP i0
-  dsimp [indexOfImprimitivity, Quiver.indexOfImprimitivity]
-  have hc1 : (Pj.comp s).length ∈ Quiver.CycleLengths (i := i0) := by
-    refine ⟨?_, Pj.comp s, rfl⟩
-    simp only [Path.length_comp, hPj]
-    exact Nat.lt_of_lt_of_le hk_pos (Nat.le_add_right _ _)
-  have hc2 :
-      ((Path.nil.cons e0).comp (s.comp Pi0)).length ∈ Quiver.CycleLengths (i := i0) := by
-    refine ⟨?_, (Path.nil.cons e0).comp (s.comp Pi0), rfl⟩
-    simp only [Path.length_comp, Path.length_cons, Path.length_nil, hPi0]
-    grind
-  apply Nat.dvd_one.mp
-  have hdiv := Nat.dvd_sub (Quiver.divides_cycle_length hc2) (Quiver.divides_cycle_length hc1)
-  have h_eq : ((Path.nil.cons e0).comp (s.comp Pi0)).length - (Pj.comp s).length = 1 := by
-    simp only [Path.length_comp, Path.length_cons, Path.length_nil, hPj, hPi0]
-    rw [Nat.add_comm k s.length, Nat.add_sub_cancel]
-  exact h_eq ▸ hdiv
+variable [Fintype n] [DecidableEq n] [IsOrderedRing R] [PosMulStrictMono R]
 
-/-- `P` is a permutation matrix. -/
-def IsPermutationMatrix (P : Matrix n n ℝ) : Prop :=
-  ∃ σ : Equiv.Perm n, ∀ i j, P i j = if σ i = j then 1 else 0
+theorem IsPrimitive.isAperiodic (hA : IsPrimitive A) : IsAperiodic A := by
+  let : Quiver n := toQuiver A
+  have hirr := hA.isIrreducible
+  obtain ⟨k, -, hk⟩ := hA.exists_pos_pow
+  let i := Classical.arbitrary n
+  obtain ⟨j, hj⟩ := hirr.exists_pos i
+  have : Nontrivial R := nontrivial_of_lt _ _ hj
+  obtain ⟨⟨p, hp⟩⟩ := (pow_apply_pos_iff_nonempty_path hA.nonneg k i i).1 (hk i i)
+  obtain ⟨⟨q, hq⟩⟩ := (pow_apply_pos_iff_nonempty_path hA.nonneg k j i).1 (hk j i)
+  have hk : period i ∣ k := period_dvd_of_mem_cycleLengths ⟨p, hp⟩
+  have hk' : period i ∣ k + 1 :=
+    period_dvd_of_mem_cycleLengths ⟨(Hom.toPath (PLift.up hj)).comp q, by simp [hq, add_comm]⟩
+  exact ⟨hirr, Nat.dvd_one.1 ((Nat.dvd_add_right hk).1 hk')⟩
 
-/-- Frobenius normal form (placeholder). -/
-theorem exists_frobenius_normal_form [Nonempty n] (_hA_irred : IsIrreducible A)
-    (_h_h_gt_1 : indexOfImprimitivity A > 1) :
-    ∃ P : Matrix n n ℝ, IsPermutationMatrix P :=
-  ⟨1, ⟨Equiv.refl _, fun i j ↦ by simp [Matrix.one_apply]⟩⟩
+theorem IsAperiodic.isPrimitive (hA : IsAperiodic A) : IsPrimitive A := by
+  let : Quiver n := toQuiver A
+  have hirr := hA.isIrreducible
+  obtain ⟨_, hpos⟩ := hirr.exists_pos (Classical.arbitrary n)
+  have : Nontrivial R := nontrivial_of_lt _ _ hpos
+  have h (i j : n) : ∀ᶠ k in atTop, 0 < (A ^ k) i j := by
+    obtain ⟨p, -⟩ := hirr.connected i j
+    have hi : period i = 1 :=
+      (period_congr hirr.connected i _).trans hA.imprimitivityIndex_eq_one
+    filter_upwards [(tendsto_sub_atTop_nat p.length).eventually (eventually_mem_cycleLengths.2 hi),
+      eventually_ge_atTop p.length] with k ⟨c, hc⟩ hk
+    exact (pow_apply_pos_iff_nonempty_path hirr.nonneg k i j).2 ⟨c.comp p, by simp; lia⟩
+  obtain ⟨k, hk, hk0⟩ := ((eventually_all.2 fun i ↦ eventually_all.2 (h i)).and
+    (eventually_gt_atTop 0)).exists
+  exact ⟨hirr.nonneg, k, hk0, hk⟩
+
+theorem isAperiodic_iff_isPrimitive : IsAperiodic A ↔ IsPrimitive A :=
+  ⟨IsAperiodic.isPrimitive, IsPrimitive.isAperiodic⟩
 
 end Matrix
