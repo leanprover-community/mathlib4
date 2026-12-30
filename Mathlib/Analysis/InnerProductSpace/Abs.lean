@@ -126,6 +126,11 @@ theorem orthogonal_range_abs (T : E →L[ℂ] F) :
 protected theorem norm_abs (T : E →L[ℂ] F) : ‖T.abs‖ = ‖T‖ := by
   simp_rw [norm_def T.abs, norm_abs_apply, norm_def]
 
+@[simp]
+theorem isometry_abs_iff {T : E →L[ℂ] F} :
+    Isometry T.abs ↔ Isometry T := by
+  simp [AddMonoidHomClass.isometry_iff_norm]
+
 protected theorem abs_nnrpow_two (T : E →L[ℂ] F) : T.abs ^ (2 : ℝ≥0) = T† ∘L T := by
   rw [CFC.nnrpow_two .., mul_def]
   exact abs_comp_abs T
