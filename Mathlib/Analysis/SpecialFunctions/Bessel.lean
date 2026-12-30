@@ -44,6 +44,8 @@ $`J_a(0) = 0` for all complex $`a \ne 0`. For `a = 0`, we have $`J_0(0) = 1`.
 
 @[expose] public noncomputable section
 
+open scoped Nat
+
 namespace Complex
 
 local notation "F₀₁(" a ")" => regularizedHGFun 0 {(a : ℂ)}
@@ -251,7 +253,7 @@ theorem tsum_zpow_mul_besselJ (x : ℂ) {t : ℂ} (ht : t ≠ 0) :
 theorem hasSum_zpow_mul_besselJ (x : ℂ) {t : ℂ} (ht : t ≠ 0) :
     HasSum (fun a : ℤ ↦ t ^ a * J a x) (exp (x / 2 * (t - t⁻¹))) :=
   let ⟨u, v, h⟩ := zpow_mul_besselJ_le t (Bornology.isBounded_singleton (x := x))
-  ((summable_bound u v t).of_norm_bounded fun a ↦ h a x (Set.mem_singleton x)).hasSum_iff.mpr
+  ((summable_bound u v t).of_norm_bounded fun a ↦ h a x (Set.mem_singleton_self x)).hasSum_iff.mpr
     (tsum_zpow_mul_besselJ x ht)
 
 end Complex
