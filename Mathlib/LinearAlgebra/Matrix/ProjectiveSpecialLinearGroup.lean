@@ -23,8 +23,6 @@ namespace Matrix
 
 universe u v
 
-open Matrix
-
 variable (n : Type u) [DecidableEq n] [Fintype n] (R : Type v) [CommRing R]
 
 /-- A projective special linear group is the quotient of a special linear group by its center. -/

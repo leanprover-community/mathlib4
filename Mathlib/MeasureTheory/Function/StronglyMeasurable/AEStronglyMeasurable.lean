@@ -44,9 +44,9 @@ measurable functions, as a basis for the Bochner integral.
 
 @[expose] public section
 
-open MeasureTheory Filter TopologicalSpace Function Set MeasureTheory.Measure
+open Filter TopologicalSpace Function Set MeasureTheory.Measure
 
-open Topology MeasureTheory
+open Topology
 open scoped ENNReal
 
 variable {α β X ι : Type*} [Countable ι]

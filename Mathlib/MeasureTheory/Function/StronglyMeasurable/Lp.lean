@@ -26,7 +26,7 @@ Functions in `Lp` for `p < ∞` are finitely strongly measurable.
 
 public section
 
-open MeasureTheory TopologicalSpace
+open TopologicalSpace
 
 open scoped ENNReal
 

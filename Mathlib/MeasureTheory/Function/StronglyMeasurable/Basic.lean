@@ -46,9 +46,9 @@ We provide a solid API for strongly measurable functions, as a basis for the Boc
 -- Guard against import creep
 assert_not_exists InnerProductSpace
 
-open MeasureTheory Filter TopologicalSpace Function Set
+open Filter TopologicalSpace Function Set
 
-open ENNReal Topology MeasureTheory
+open ENNReal Topology
 
 variable {α β X ι : Type*} [Countable ι]
 

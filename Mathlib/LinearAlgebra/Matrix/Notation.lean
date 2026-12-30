@@ -45,8 +45,6 @@ universe u uₘ uₙ uₒ
 
 variable {α : Type u} {o n m : ℕ} {m' : Type uₘ} {n' : Type uₙ} {o' : Type uₒ}
 
-open Matrix
-
 section toExpr
 
 open Lean

@@ -553,8 +553,6 @@ attribute [local instance] Ideal.Quotient.field
 variable {S R : Type*} [CommRing R] (p : Ideal R) [p.IsMaximal]
 variable (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ]
 
-open IsLocalRing
-
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The isomorphism `R ⧸ p ^ n ≃ₐ[R] Rₚ ⧸ maximalIdeal Rₚ ^ n`, where `Rₚ` satisfies
 `IsLocalization.AtPrime Rₚ p`. -/
