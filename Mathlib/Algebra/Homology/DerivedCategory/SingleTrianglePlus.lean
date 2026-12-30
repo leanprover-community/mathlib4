@@ -50,8 +50,10 @@ noncomputable def singleTrianglePlus.map : hS.singleTrianglePlus ⟶ hS'.singleT
   comm₂ := by ext; simp [← Functor.map_comp, φ.comm₂₃]
   comm₃ := by
     ext
-    dsimp
-    rw [Category.assoc, ← dsimp% (singleTriangle.map hS hS' φ).comm₃_assoc]
+    have := (singleTriangle.map hS hS' φ).comm₃
+    dsimp at this ⊢
+    simp only [singleTriangle.map_hom₁, singleTriangle.map_hom₃] at this
+    rw [Category.assoc, ← reassoc_of% this]
     congr 1
     symm
     apply DerivedCategory.Plus.ι.commShiftIso_inv_naturality
