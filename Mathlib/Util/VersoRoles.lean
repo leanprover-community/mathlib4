@@ -79,7 +79,7 @@ end Mathlib.VersoRoles
 A link to a URL.
 
 The code literal contains the target, which is also used as the link text, as
-in {lit}`` {url}`https://leanprover.org` ``.
+in {lit}`` {url}`https://example.com` ``.
 -/
 @[doc_role]
 def url (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inline ElabInline) := do

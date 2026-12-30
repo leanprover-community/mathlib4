@@ -467,7 +467,7 @@ def basis : Basis (Fin (natDegree f)) R S where
     rw [Finsupp.mapDomain_of_notMem_range]
     rw [Set.mem_range, not_exists]
     rintro i rfl
-    exact i.prop.not_ge hm
+    exact i.isLt.not_ge hm
   repr.map_add' := by simp [Finsupp.comapDomain_add_of_injective Fin.val_injective]
   repr.map_smul' := by simp [Finsupp.comapDomain_smul_of_injective Fin.val_injective]
 
@@ -535,7 +535,7 @@ theorem coeff_apply_lt (z : S) (i : ℕ) (hi : i < natDegree f) :
   simp [coeff]
 
 theorem coeff_apply_coe (z : S) (i : Fin (natDegree f)) : h.coeff z i = h.basis.repr z i :=
-  h.coeff_apply_lt z i i.prop
+  h.coeff_apply_lt z i i.isLt
 
 theorem coeff_apply_le (z : S) (i : ℕ) (hi : natDegree f ≤ i) : h.coeff z i = 0 := by
   simp only [coeff, liftPolyₗ_apply, LinearMap.coe_mk, AddHom.coe_mk]
@@ -582,7 +582,7 @@ theorem ext_elem ⦃x y : S⦄ (hxy : ∀ i < natDegree f, h.coeff x i = h.coeff
   EquivLike.injective h.basis.equivFun <|
     funext fun i => by
       rw [Basis.equivFun_apply, ← h.coeff_apply_coe, Basis.equivFun_apply, ← h.coeff_apply_coe,
-        hxy i i.prop]
+        hxy i i.isLt]
 
 theorem ext_elem_iff {x y : S} : x = y ↔ ∀ i < natDegree f, h.coeff x i = h.coeff y i :=
   ⟨fun hxy _ _=> hxy ▸ rfl, fun hxy => h.ext_elem hxy⟩

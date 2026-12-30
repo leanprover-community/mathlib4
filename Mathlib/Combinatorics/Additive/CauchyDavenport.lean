@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Additive.ETransform
 public import Mathlib.GroupTheory.Order.Min
 
+import Mathlib.Algebra.Group.Pointwise.Set.Card
+
 /-!
 # The Cauchy-Davenport theorem
 
@@ -156,8 +158,7 @@ lemma cauchy_davenport_minOrder_mul (hs : s.Nonempty) (ht : t.Nonempty) :
       s.finite_toSet.smul_set.subset hS).trans <| WithTop.coe_le_coe.2 <|
         ((Nat.card_mono s.finite_toSet.smul_set hS).trans_eq <| ?_).trans <|
           card_le_card_mul_right ht)
-    rw [← coe_smul_finset]
-    simp [-coe_smul_finset]
+    simp
   -- Else, we can transform `s`, `t` to `s'`, `t'` and `s''`, `t''`, such that one of `(s', t')` and
   -- `(s'', t'')` is strictly smaller than `(s, t)` according to `DevosMulRel`.
   replace hsg : #(s ∩ op g • s) < #s := card_lt_card ⟨inter_subset_left, fun h ↦

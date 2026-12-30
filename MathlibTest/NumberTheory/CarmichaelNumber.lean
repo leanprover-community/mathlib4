@@ -1,5 +1,8 @@
 import Mathlib.NumberTheory.CarmichaelNumber
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Nat
 
 example : IsCarmichael 561 := by norm_num1
@@ -39,7 +42,7 @@ example : ¬ IsCarmichael (3 * 11 * 17 * 241) := by norm_num1
 
 example (n : ℕ) (hn : n < 561) : ¬ IsCarmichael n := by interval_cases n <;> norm_num1
 
-/-! ### Decidability instance -/
+/-! # Decidability instance -/
 
 #guard (List.range 20000).filter IsCarmichael =
   [561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841]

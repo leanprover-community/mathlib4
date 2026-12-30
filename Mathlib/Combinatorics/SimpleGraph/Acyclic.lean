@@ -343,7 +343,7 @@ theorem IsTree.ncard_edgeSet_add_one [Finite V] (hG : G.IsTree) :
     G.edgeSet.ncard + 1 = Nat.card V := by
   have := Fintype.ofFinite V
   have := Fintype.ofFinite G.edgeSet
-  simpa [edgeFinset] using hG.card_edgeFinset
+  simpa [edgeFinset, Nat.card_eq_fintype_card] using hG.card_edgeFinset
 
 /-- A minimally connected graph is a tree. -/
 lemma isTree_of_minimal_connected (h : Minimal Connected G) : IsTree G := by
