@@ -41,3 +41,18 @@ instance : FunLike (FooBarHom α β) α β where
 instance : FunLike (FooBazHom α β) α β where
   coe f := f.toFun
   coe_injective f g h := by cases! f; cases! g; congr
+
+variable (α β) in
+structure FooBazHom' where
+  toFooHom : FooHom α β
+  isBaz : Baz toFooHom
+
+instance : FunLike (FooBazHom' α β) α β where
+  coe f := f.toFooHom
+  coe_injective f g h := by
+    cases! f
+    cases! g
+    congr
+    /- If `cases!` treated inherited fields the same as fields that happen to be structures, then
+    there would be no goals left. -/
+    simpa using h
