@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 
-import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.Algebra.Group.Action.Pi
 
 /-!
 # Symmetry groups
@@ -114,7 +114,7 @@ variable (G) in
 
 lemma mem_symmetryGroup_smul_iff {t : ι → X} {g g' : G} :
     g' ∈ symmetryGroup G (g • t) ↔ g⁻¹ * g' * g ∈ symmetryGroup G t := by
-  simp [mem_symmetryGroup_iff_exists, mul_smul, inv_smul_eq_iff]
+  simp [mem_symmetryGroup_iff_exists, mul_smul, inv_smul_eq_iff, Pi.smul_comp]
 
 lemma conj_mem_symmetryGroup_smul_iff {t : ι → X} (g : G) {g' : G} :
     g * g' * g⁻¹ ∈ symmetryGroup G (g • t) ↔ g' ∈ symmetryGroup G t := by
