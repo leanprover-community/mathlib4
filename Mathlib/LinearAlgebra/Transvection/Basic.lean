@@ -628,7 +628,6 @@ See `LinearMap.transvection.det` for the general case.
 private theorem det_ofDomain [Free R V] [Module.Finite R V] [IsDomain R] (f : Dual R V) (v : V) :
     (transvection f v).det = 1 + f v := by
   let K := FractionRing R
-  let : Field K := inferInstance
   apply FaithfulSMul.algebraMap_injective R K
   have := det_ofField (f.baseChange K) (1 ⊗ₜ[R] v)
   rw [← transvection.baseChange, det_baseChange,

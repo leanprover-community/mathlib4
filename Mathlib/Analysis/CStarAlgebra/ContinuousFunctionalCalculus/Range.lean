@@ -54,7 +54,7 @@ theorem range_cfcHom {a : A} (ha : p a) :
     (cfcHom ha (R := 𝕜)).range = elemental 𝕜 a := by
   rw [StarAlgHom.range_eq_map_top, ← ContinuousMap.elemental_id_eq_top, StarAlgebra.elemental,
     ← StarSubalgebra.topologicalClosure_map _ _ (cfcHom_isClosedEmbedding ha (R := 𝕜)).isClosedMap
-      (cfcHom_continuous ha), StarAlgHom.map_adjoin]
+      (cfcHom_continuous ha), map_adjoin]
   congr
   simp
 
@@ -71,7 +71,7 @@ theorem range_cfcHom_le {a : A} (ha : p a) :
     (cfcHom ha (R := 𝕜)).range ≤ elemental 𝕜 a := by
   grw [StarAlgHom.range_eq_map_top, ← ContinuousMap.elemental_id_eq_top, StarAlgebra.elemental,
     StarSubalgebra.map_topologicalClosure_le _ _ (cfcHom_continuous ha (R := 𝕜)),
-    StarAlgHom.map_adjoin]
+    map_adjoin]
   simp [cfcHom_id ha, elemental]
 
 lemma range_cfc_subset {a : A} (ha : p a) : Set.range (cfc (R := 𝕜) · a) ⊆ elemental 𝕜 a := by
@@ -168,7 +168,7 @@ theorem range_cfcₙHom {a : A} (ha : p a) :
   rw [← NonUnitalStarAlgebra.map_top, ← ContinuousMapZero.elemental_eq_top,
     NonUnitalStarAlgebra.elemental, ← NonUnitalStarSubalgebra.topologicalClosure_map _
     (cfcₙHom_isClosedEmbedding ha (R := 𝕜)).isClosedMap (cfcₙHom_continuous ha),
-    NonUnitalStarAlgHom.map_adjoin]
+    map_adjoin]
   congr
   simp
 
@@ -185,7 +185,7 @@ theorem range_cfcₙHom_le {a : A} (ha : p a) :
   grw [← NonUnitalStarAlgebra.map_top, ← ContinuousMapZero.elemental_eq_top,
     NonUnitalStarAlgebra.elemental,
     NonUnitalStarSubalgebra.map_topologicalClosure_le (R := 𝕜) _ (cfcₙHom_continuous ha),
-    NonUnitalStarAlgHom.map_adjoin]
+    map_adjoin]
   simp [cfcₙHom_id ha, elemental]
 
 theorem range_cfcₙ_subset {a : A} (ha : p a) : Set.range (cfcₙ (R := 𝕜) · a) ⊆ elemental 𝕜 a := by

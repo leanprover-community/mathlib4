@@ -391,7 +391,7 @@ abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     · have : 0 < p.toReal := by rw [ENNReal.toReal_pos_iff_ne_top]; rintro rfl; norm_num at h
       simp only [prod_edist_eq_add, edist_dist, one_div, prod_dist_eq_add, this]
       rw [← ENNReal.ofReal_rpow_of_nonneg, ENNReal.ofReal_add, ← ENNReal.ofReal_rpow_of_nonneg,
-        ← ENNReal.ofReal_rpow_of_nonneg] <;> simp [Real.rpow_nonneg, add_nonneg]
+        ← ENNReal.ofReal_rpow_of_nonneg] <;> positivity
 
 attribute [local instance] WithLp.prodPseudoMetricAux
 

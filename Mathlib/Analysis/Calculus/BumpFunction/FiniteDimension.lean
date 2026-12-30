@@ -103,7 +103,7 @@ theorem IsOpen.exists_contDiff_support_eq {n : ℕ∞} {s : Set E} (hs : IsOpen 
         simp only [g, hf.2.2.2.2, mem_support, Ne, one_ne_zero, not_false_iff]
       exact mem_iUnion_of_mem _ this
     simp_rw [← this]
-    apply isOpen_iUnion_countable
+    apply exists_countable_biUnion_eq_iUnion_of_isOpen
     rintro ⟨f, hf⟩
     exact hf.2.2.1.continuous.isOpen_support
   obtain ⟨g0, hg⟩ : ∃ g0 : ℕ → ι, T = range g0 := by
@@ -292,10 +292,8 @@ theorem w_def (D : ℝ) :
 
 theorem w_nonneg (D : ℝ) (x : E) : 0 ≤ w D x := by
   apply mul_nonneg _ (u_nonneg _)
-  apply inv_nonneg.2
-  apply mul_nonneg (u_int_pos E).le
-  norm_cast
-  apply pow_nonneg (abs_nonneg D)
+  rw [inv_nonneg]
+  positivity [(u_int_pos E).le]
 
 theorem w_mul_φ_nonneg (D : ℝ) (x y : E) : 0 ≤ w D y * φ (x - y) :=
   mul_nonneg (w_nonneg D y) (indicator_nonneg (by simp only [zero_le_one, imp_true_iff]) _)

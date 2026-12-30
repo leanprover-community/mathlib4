@@ -99,7 +99,7 @@ lemma ContinuousSMul.topology_eq_of_nhds_inf_principal_eq (t₁ t₂ : Topologic
     simpa [← H, 𝓕₁, set_smul_mem_nhds_zero_iff c_ne]
   -- Furthermore, we know that `𝓕₂` has a basis of balanced sets
   have basis_𝓕₂ : HasBasis 𝓕₂ (fun (s : Set E) ↦ s ∈ 𝓕₂ ∧ Balanced 𝕜₁ s) id :=
-    let := t₂; nhds_basis_balanced 𝕜₁ E
+    nhds_basis_balanced 𝕜₁ E
   -- Hence, we get a balanced set `W ∈ 𝓕₂` such that `W ∩ V ⊆ c • V`.
   obtain ⟨W, ⟨W_mem_𝓕₂, W_bal⟩, hW⟩ := basis_𝓕₂.inf_principal V |>.mem_iff.mp cV_mem
   -- We claim that `W ⊆ V`. This will conclude the proof, since `W ∈ 𝓕₂`.

@@ -20,7 +20,7 @@ with inverse given by `fun f ↦ (f 0, fun x ↦ f x - f 0)`.
 
 * `ContinuousMapZero.unitizationStarAlgEquiv`: the star algebra isomorphism
   `Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R)`
-+ `ContinuousMapZero.continuous_unitizationStarAlgEquiv` and
+* `ContinuousMapZero.continuous_unitizationStarAlgEquiv` and
   `ContinuousMapZero.continuous_symm_unitizationStarAlgEquiv`: when `X` is compact and `R` is a
   normed field, `ContinuousMapZero.unitizationStarAlgEquiv` is a homeomorphism.
 -/

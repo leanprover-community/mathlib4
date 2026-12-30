@@ -725,6 +725,17 @@ theorem real_inner_div_norm_mul_norm_eq_neg_one_of_ne_zero_of_neg_mul {x : F} {r
     mul_assoc, abs_of_neg hr, neg_mul, div_neg_eq_neg_div, div_self]
   exact mul_ne_zero hr.ne (mul_self_ne_zero.2 (norm_ne_zero_iff.2 hx))
 
+/-- Another auxiliary equality related with the *Cauchy–Schwarz inequality*: the square of the
+seminorm of `⟪x, y⟫ • x - ⟪x, x⟫ • y` is equal to `‖x‖ ^ 2 * (‖x‖ ^ 2 * ‖y‖ ^ 2 - ‖⟪x, y⟫‖ ^ 2)`. -/
+private
+theorem cauchy_schwarz_aux (x y : E) : ‖⟪x, y⟫ • x - ⟪x, x⟫ • y‖ ^ 2
+    = ‖x‖ ^ 2 * (‖x‖ ^ 2 * ‖y‖ ^ 2 - ‖⟪x, y⟫‖ ^ 2) := by
+  apply RCLike.ofReal_injective (K := 𝕜)
+  push_cast
+  simp only [← inner_self_eq_norm_sq_to_K, ← RCLike.conj_mul, inner_sub_sub_self, inner_smul_left,
+    inner_smul_right, inner_conj_symm]
+  ring
+
 variable (𝕜) in
 theorem norm_inner_eq_norm_tfae (x y : E) :
     List.TFAE [‖⟪x, y⟫‖ = ‖x‖ * ‖y‖,
@@ -733,13 +744,10 @@ theorem norm_inner_eq_norm_tfae (x y : E) :
       x = 0 ∨ y ∈ 𝕜 ∙ x] := by
   tfae_have 1 → 2 := by
     refine fun h => or_iff_not_imp_left.2 fun hx₀ => ?_
-    have : ‖x‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.2 hx₀)
+    have : ‖x‖ ^ 2 ≠ 0 := by positivity
     rw [← sq_eq_sq₀, mul_pow, ← mul_right_inj' this, eq_comm, ← sub_eq_zero, ← mul_sub] at h <;>
       try positivity
-    simp only [@norm_sq_eq_re_inner 𝕜] at h
-    let : InnerProductSpace.Core 𝕜 E := InnerProductSpace.toCore
-    erw [← InnerProductSpace.Core.cauchy_schwarz_aux (𝕜 := 𝕜) (F := E)] at h
-    rw [InnerProductSpace.Core.normSq_eq_zero, sub_eq_zero] at h
+    rw [← cauchy_schwarz_aux, sq_eq_zero_iff, norm_eq_zero, sub_eq_zero] at h
     rw [div_eq_inv_mul, mul_smul, h, inv_smul_smul₀]
     rwa [inner_self_ne_zero]
   tfae_have 2 → 3 := fun h => h.imp_right fun h' => ⟨_, h'⟩

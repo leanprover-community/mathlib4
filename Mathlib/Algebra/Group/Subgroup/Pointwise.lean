@@ -484,7 +484,7 @@ theorem smul_sup (a : α) (S T : Subgroup G) : a • (S ⊔ T) = a • S ⊔ a �
   map_sup _ _ _
 
 theorem smul_closure (a : α) (s : Set G) : a • closure s = closure (a • s) :=
-  MonoidHom.map_closure _ _
+  map_closure _ _
 
 instance pointwise_isCentralScalar [MulDistribMulAction αᵐᵒᵖ G] [IsCentralScalar α G] :
     IsCentralScalar α (Subgroup G) :=

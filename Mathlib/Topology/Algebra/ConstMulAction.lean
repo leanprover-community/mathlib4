@@ -319,8 +319,14 @@ lemma nhds_smul (c : G) (x : α) : 𝓝 (c • x) = c • 𝓝 x :=
 
 open scoped Pointwise in
 @[to_additive]
-lemma punctured_nhds_smul (c : G) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
-  (Homeomorph.smul c).map_punctured_nhds_eq x |>.symm
+lemma nhdsNE_smul (c : G) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
+  (Homeomorph.smul c).map_nhdsNE_eq x |>.symm
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_smul := nhdsNE_smul
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_vadd := nhdsNE_vadd
 
 @[to_additive]
 theorem IsOpen.smul_left {s : Set G} {t : Set α} (ht : IsOpen t) : IsOpen (s • t) := by
@@ -434,8 +440,11 @@ lemma nhds_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝 (c • x) = c • �
   nhds_smul (Units.mk0 c hc) x
 
 open scoped Pointwise in
-lemma punctured_nhds_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
-  punctured_nhds_smul (Units.mk0 c hc) x
+lemma nhdsNE_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
+  nhdsNE_smul (Units.mk0 c hc) x
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_smul₀ := nhdsNE_smul₀
 
 /--
 `smul` is a closed map in the second argument.

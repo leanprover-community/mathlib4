@@ -146,6 +146,20 @@ public theorem LinearIsometryEquiv.conjStarAlgEquiv_surjective :
     Function.Surjective (conjStarAlgEquiv (𝕜 := 𝕜) (H := V) (K := W)) :=
   fun f ↦ f.eq_linearIsometryEquivConjStarAlgEquiv.imp fun _ h ↦ h.symm
 
+/- TODO: Remove instance when the continuous functional calculus works for general `𝕜`, since
+this then becomes an instance for star algebra equivalences between C⋆-algebras over `𝕜`. -/
+public instance (priority := 100) {F : Type*} [EquivLike F (V →L[𝕜] V) (W →L[𝕜] W)]
+    [AlgEquivClass F 𝕜 _ _] [StarHomClass F _ _] : IsometryClass F _ _ where
+  isometry f := AddMonoidHomClass.isometry_of_norm (StarAlgEquiv.ofClass f) fun _ ↦ by
+    obtain ⟨U, hU⟩ := StarAlgEquiv.eq_linearIsometryEquivConjStarAlgEquiv (.ofClass f)
+    simp [hU, U.conjStarAlgEquiv_apply, -LinearIsometryEquiv.toContinuousLinearEquiv_symm]
+
+/- TODO: Remove instance when the continuous functional calculus works for general `𝕜`, since
+this then becomes an instance for star algebra homomorphisms between C⋆-algebras over `𝕜`. -/
+public instance (priority := 100) {F : Type*} [EquivLike F (V →L[𝕜] V) (W →L[𝕜] W)]
+    [AlgEquivClass F 𝕜 _ _] [StarHomClass F _ _] : ContinuousLinearEquivClass F 𝕜 _ _ where
+  inv_continuous f := (IsometryClass.isometry (StarAlgEquiv.ofClass f).symm).continuous
+
 /- TODO: Remove instance when we have `StarOrderedRing (V →L[𝕜] V)` since
 this then becomes an instance from `StarRingEquivClass.instOrderIsoClass`. -/
 public instance (priority := 100) {F : Type*} [EquivLike F (V →L[𝕜] V) (W →L[𝕜] W)]

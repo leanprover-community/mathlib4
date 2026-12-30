@@ -66,7 +66,8 @@ theorem borel_eq_generateFrom_of_subbasis {s : Set (Set α)} [t : TopologicalSpa
       | univ => exact @MeasurableSet.univ α (generateFrom s)
       | inter s₁ s₂ _ _ hs₁ hs₂ => exact @MeasurableSet.inter α (generateFrom s) _ _ hs₁ hs₂
       | sUnion f hf ih =>
-        rcases isOpen_sUnion_countable f (by rwa [hs]) with ⟨v, hv, vf, vu⟩
+        rcases exists_countable_sUnion_eq_sUnion_of_isOpen (S := f) (by rwa [hs])
+          with ⟨v, vf, hv, vu⟩
         rw [← vu]
         exact @MeasurableSet.sUnion α (generateFrom s) _ hv fun x xv => ih _ (vf xv))
     (generateFrom_le fun u hu =>

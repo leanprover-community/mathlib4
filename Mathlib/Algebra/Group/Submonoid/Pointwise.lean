@@ -265,7 +265,7 @@ theorem smul_sup (a : α) (S T : Submonoid M) : a • (S ⊔ T) = a • S ⊔ a 
   map_sup _ _ _
 
 theorem smul_closure (a : α) (s : Set M) : a • closure s = closure (a • s) :=
-  MonoidHom.map_mclosure _ _
+  map_closure _ _
 
 lemma pointwise_isCentralScalar [MulDistribMulAction αᵐᵒᵖ M] [IsCentralScalar α M] :
     IsCentralScalar α (Submonoid M) :=

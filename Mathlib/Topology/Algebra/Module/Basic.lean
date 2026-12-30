@@ -89,15 +89,15 @@ alias Submodule.eq_top_of_nonempty_interior' := Submodule.eq_top_of_nonempty_int
 variable (R M) [IsDomain R]
 
 /-- Let `R` be a topological ring such that zero is not an isolated point (e.g., a nontrivially
-normed field, see `NormedField.punctured_nhds_neBot`). Let `M` be a nontrivial module over `R`
+normed field, see `NormedField.nhdsNE_neBot`). Let `M` be a nontrivial module over `R`
 such that `c • x = 0` implies `c = 0 ∨ x = 0`. Then `M` has no isolated points. We formulate this
 using `NeBot (𝓝[≠] x)`.
 
 This lemma is not an instance because Lean would need to find `[ContinuousSMul ?m_1 M]` with
-unknown `?m_1`. We register this as an instance for `R = ℝ` in `Real.punctured_nhds_module_neBot`.
-One can also use `haveI := Module.punctured_nhds_neBot R M` in a proof.
+unknown `?m_1`. We register this as an instance for `R = ℝ` in `Real.nhdsNE_module_neBot`.
+One can also use `haveI := Module.nhdsNE_neBot R M` in a proof.
 -/
-theorem Module.punctured_nhds_neBot [Nontrivial M] [NeBot (𝓝[≠] (0 : R))] [Module.IsTorsionFree R M]
+theorem Module.nhdsNE_neBot [Nontrivial M] [NeBot (𝓝[≠] (0 : R))] [Module.IsTorsionFree R M]
     (x : M) : NeBot (𝓝[≠] x) := by
   rcases exists_ne (0 : M) with ⟨y, hy⟩
   suffices Tendsto (fun c : R => x + c • y) (𝓝[≠] 0) (𝓝[≠] x) from this.neBot
@@ -106,6 +106,9 @@ theorem Module.punctured_nhds_neBot [Nontrivial M] [NeBot (𝓝[≠] (0 : R))] [
     rw [add_zero]
   · intro c hc
     simpa [hy] using hc
+
+@[deprecated (since := "2026-12-19")]
+alias Module.punctured_nhds_neBot := Module.nhdsNE_neBot
 
 end
 
