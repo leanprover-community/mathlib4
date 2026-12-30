@@ -24,7 +24,7 @@ noncomputable section
 
 universe w v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
@@ -97,7 +97,7 @@ lemma PreservesProduct.of_iso_comparison [i : IsIso (piComparison G f)] :
 lemma inv_piComparison_comp_map_π [IsIso (piComparison G f)] (j : J) :
      inv (piComparison G f) ≫ G.map (Pi.π _ j) =
       Pi.π (fun x ↦ (G.obj (f x))) j := by
-  simp only [IsIso.inv_comp_eq, piComparison_comp_π]
+  simp
 
 variable [PreservesLimit (Discrete.functor f) G]
 

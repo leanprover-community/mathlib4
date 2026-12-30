@@ -67,6 +67,10 @@ theorem eventuallyConst_iff_exists_eventuallyEq [Nonempty β] :
 
 alias ⟨EventuallyConst.eventuallyEq_const, _⟩ := eventuallyConst_iff_exists_eventuallyEq
 
+theorem EventuallyConst.eventuallyEq {a : α} (h : EventuallyConst f l) (ha : pure a ≤ l) :
+    f =ᶠ[l] Function.const α (f a) :=
+  tendsto_pure.mp (h.eq_pure (map_mono ha)).le
+
 theorem eventuallyConst_pred' {p : α → Prop} :
     EventuallyConst p l ↔ (p =ᶠ[l] fun _ ↦ False) ∨ (p =ᶠ[l] fun _ ↦ True) := by
   simp only [eventuallyConst_iff_exists_eventuallyEq, Prop.exists]

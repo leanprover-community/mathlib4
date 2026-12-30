@@ -16,7 +16,7 @@ subgroups, and properly discontinuous actions by closed normal subgroups.
 
 @[expose] public section
 
-open Set Filter Function Topology Pointwise
+open Set Filter Function Topology
 
 variable {G H : Type*}
 
@@ -99,7 +99,7 @@ theorem mul_mem_connectedComponent_one {G : Type*} [TopologicalSpace G] [MulOneC
   have hmul : g ∈ connectedComponent (g * h) := by
     apply Continuous.image_connectedComponent_subset (continuous_const_mul g)
     rw [← connectedComponent_eq hh]
-    exact ⟨(1 : G), mem_connectedComponent, by simp only [mul_one]⟩
+    exact ⟨(1 : G), mem_connectedComponent, by simp⟩
   simpa [← connectedComponent_eq hmul] using mem_connectedComponent
 
 @[to_additive]
@@ -147,6 +147,12 @@ variable (G) in
 @[to_additive]
 lemma Subgroup.coe_topologicalClosure_bot :
     ((⊥ : Subgroup G).topologicalClosure : Set G) = _root_.closure ({1} : Set G) := by simp
+
+@[to_additive]
+lemma Subgroup.isSigmaCompact_closure {s : Set G} (hs : IsSigmaCompact s) :
+    IsSigmaCompact (Subgroup.closure s : Set G) := by
+  rw [← coe_toSubmonoid, closure_toSubmonoid]
+  exact Submonoid.isSigmaCompact_closure (hs.union hs.inv)
 
 end IsTopologicalGroup
 

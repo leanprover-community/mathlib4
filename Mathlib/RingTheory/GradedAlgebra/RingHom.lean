@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 This file defines bundled homomorphisms of graded (semi)rings. We use the same structure
 `GradedRingHom 𝒜 ℬ`, a.k.a. `𝒜 →+*ᵍ ℬ`, for both types of homomorphisms.
 
-We do **not** define a separate class of graded ring homomorphisms; instead, we use
+We do *not* define a separate class of graded ring homomorphisms; instead, we use
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]`.
 
 ## Main definitions
@@ -65,7 +65,7 @@ these general constructions from hom classes.
 -/
 @[coe]
 protected def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
-  __ := (f : A →+* B)
+  __ := RingHom.ofClass f
   map_mem := map_mem f
 
 end ofClass
@@ -96,7 +96,9 @@ initialize_simps_projections GradedRingHom (toFun → apply)
 attribute [coe] GradedRingHom.toRingHom
 
 @[simp]
-theorem toRingHom_eq_toRingHom (f : 𝒜 →+*ᵍ ℬ) : RingHomClass.toRingHom f = f.toRingHom := rfl
+theorem ringHomOfClass_eq_toRingHom (f : 𝒜 →+*ᵍ ℬ) : RingHom.ofClass f = f.toRingHom := rfl
+
+@[deprecated (since := "2026-12-09")] alias toRingHom_eq_toRingHom := ringHomOfClass_eq_toRingHom
 
 @[simp]
 theorem coe_toRingHom (f : 𝒜 →+*ᵍ ℬ) : ⇑f.toRingHom = f := rfl

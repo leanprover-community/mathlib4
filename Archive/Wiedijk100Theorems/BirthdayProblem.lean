@@ -26,7 +26,7 @@ namespace Theorems100
 local notation "|" x "|" => Finset.card x
 local notation "‖" x "‖" => Fintype.card x
 
-/-- **Birthday Problem**: set cardinality interpretation. -/
+/-- *Birthday Problem*: set cardinality interpretation. -/
 theorem birthday :
     2 * ‖Fin 23 ↪ Fin 365‖ < ‖Fin 23 → Fin 365‖ ∧ 2 * ‖Fin 22 ↪ Fin 365‖ > ‖Fin 22 → Fin 365‖ := by
   simp only [Fintype.card_fin, Fintype.card_embedding_eq, Fintype.card_fun]
@@ -45,7 +45,7 @@ theorem Fin.measure_apply {s : Set <| Fin n → Fin m} :
     ℙ s = |s.toFinite.toFinset| / ‖Fin n → Fin m‖ := by
   rw [volume, measureSpace, uniformOn_univ, Measure.count_apply_finite]
 
-/-- **Birthday Problem**: first probabilistic interpretation. -/
+/-- *Birthday Problem*: first probabilistic interpretation. -/
 theorem birthday_measure :
     ℙ ({f | f.Injective} : Set (Fin 23 → Fin 365)) < 1 / 2 := by
   rw [Fin.measure_apply]

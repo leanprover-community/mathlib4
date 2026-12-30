@@ -16,7 +16,7 @@ import Mathlib.RingTheory.TensorProduct.Finite
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- If `I` is a finitely generated nilpotent ideal of an `R`-algebra `S`, and `T = S / I` is
 `R`-finite, then `S` is also `R`-finite. -/

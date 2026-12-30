@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -18,7 +18,7 @@ commonly presented by diagrams and natural transformations in `I ⥤ C`.
 ## References
 
 * {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Proposition 6.1.15
-  (though our proof is more direct).
+  (though our proof is more direct)
 -/
 
 @[expose] public section

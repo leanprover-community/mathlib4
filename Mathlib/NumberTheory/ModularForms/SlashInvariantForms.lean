@@ -20,15 +20,13 @@ open scoped Finset
 
 @[expose] public section
 
-open Complex UpperHalfPlane ModularForm
+open UpperHalfPlane ModularForm
 
 open scoped MatrixGroups
 
 noncomputable section
 
 section SlashInvariantForms
-
-open ModularForm
 
 variable (F : Type*) (Γ : outParam <| Subgroup (GL (Fin 2) ℝ)) (k : outParam ℤ)
 

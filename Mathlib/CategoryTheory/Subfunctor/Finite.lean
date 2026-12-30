@@ -23,8 +23,6 @@ universe w'' w' w v u
 
 namespace CategoryTheory
 
-open Opposite
-
 variable {C : Type u} [Category.{v} C] {F : Cᵒᵖ ⥤ Type w}
 
 namespace Subfunctor

@@ -17,8 +17,7 @@ This file proves that finitely many conditions eventually hold if each of them e
 
 public section
 
-open Function Set Order
-open scoped symmDiff
+open Function Set
 
 universe u v w x y
 

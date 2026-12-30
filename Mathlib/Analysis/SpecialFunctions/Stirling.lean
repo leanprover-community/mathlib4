@@ -37,7 +37,7 @@ formula for `π`.
 
 @[expose] public section
 
-open scoped Topology Real Nat Asymptotics
+open scoped Topology Asymptotics
 
 open Nat hiding log log_pow
 open Finset Filter Real
@@ -101,7 +101,7 @@ theorem log_stirlingSeq'_antitone : Antitone (Real.log ∘ stirlingSeq ∘ succ)
 `log (stirlingSeq n) - log (stirlingSeq (n+1)) ≤ 1 / (12 n (n + 1))`. -/
 theorem log_stirlingSeq_sdiff_le (n : ℕ) :
     log (stirlingSeq n) - log (stirlingSeq (n + 1)) ≤ 1 / (12 * n * (n + 1)) := by
-  rcases n with (_ | n)
+  rcases n with (- | n)
   · suffices 0 ≤ Real.log (Real.exp 1 / Real.sqrt 2) by simpa
     apply Real.log_nonneg
     grw [one_le_div (by positivity), Real.sqrt_le_left (by positivity), ← Real.add_one_le_exp]
@@ -269,7 +269,7 @@ See also `log_stirlingSeq_sdiff_le` for Robbins' sharp bound of `1/(12k(k+1))` o
 differences in the Stirling sequence, which provides finer control over the convergence rate.
 -/
 theorem le_log_factorial_stirling {n : ℕ} (hn : n ≠ 0) :
-    n * log n - n + log n / 2 + log (2 * π) / 2 ≤ log n ! := by
+    n * log n - n + log n / 2 + log (2 * π) / 2 ≤ log n ! :=
   calc
     _ = (log (2 * π) + log n) / 2 + n * (log n - 1) := by ring
     _ = log (√(2 * π * n) * (n / rexp 1) ^ n) := by

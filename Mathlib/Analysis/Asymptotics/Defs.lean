@@ -53,8 +53,6 @@ $`f(n) = n ^ {1 + O(g(n))}`. This can be expressed using the existential pattern
 
 assert_not_exists IsBoundedSMul Summable OpenPartialHomeomorph BoundedLENhdsClass
 
-open Filter
-
 namespace Asymptotics
 
 variable {α E F : Type*} {c : ℝ} {f : α → E} {g : α → F} {l : Filter α}
@@ -116,7 +114,7 @@ theorem isBigO_iff' :
     exact le_max_left _ _
   case mpr =>
     rw [isBigO_iff]
-    obtain ⟨c, ⟨_, hc⟩⟩ := h
+    obtain ⟨c, ⟨-, hc⟩⟩ := h
     exact ⟨c, hc⟩
 
 /-- Definition of `IsBigO` in terms of filters, with the constant in the lower bound. -/

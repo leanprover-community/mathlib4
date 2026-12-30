@@ -22,7 +22,7 @@ This file defines the valuation at infinity on the field of rational functions `
 ## References
 
 * {cite "marcus1977number"}[D. Marcus, _Number Fields_]
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
@@ -42,7 +42,8 @@ variable (F : Type*) [Field F]
 
 section InftyValuation
 
-open Multiplicative WithZero Polynomial
+open WithZero
+open scoped Polynomial
 
 variable [DecidableEq (RatFunc F)]
 

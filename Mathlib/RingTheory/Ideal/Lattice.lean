@@ -24,10 +24,6 @@ universe u v w
 
 variable {α : Type u}
 
-open Set
-
-open scoped Pointwise
-
 section Semiring
 
 namespace Ideal

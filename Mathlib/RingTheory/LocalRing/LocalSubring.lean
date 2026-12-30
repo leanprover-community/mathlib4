@@ -20,8 +20,6 @@ public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
-open IsLocalRing Set
-
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable {K : Type*} [Field K]
 

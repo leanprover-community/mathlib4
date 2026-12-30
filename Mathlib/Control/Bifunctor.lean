@@ -30,8 +30,6 @@ public section
 
 universe u₀ u₁ u₂ v₀ v₁ v₂
 
-open Function
-
 /-- Lawless bifunctor. This typeclass only holds the data for the bimap. -/
 class Bifunctor (F : Type u₀ → Type u₁ → Type u₂) where
   bimap : ∀ {α α' β β'}, (α → α') → (β → β') → F α β → F α' β'
@@ -124,8 +122,6 @@ instance Sum.bifunctor : Bifunctor Sum where bimap := @Sum.map
 instance Sum.lawfulBifunctor : LawfulBifunctor Sum where
   id_bimap := by aesop
   bimap_bimap := by aesop
-
-open Bifunctor
 
 instance (priority := 10) Bifunctor.functor {α} : Functor (F α) where map f x := snd f x
 

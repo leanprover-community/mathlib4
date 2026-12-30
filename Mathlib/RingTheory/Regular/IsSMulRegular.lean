@@ -115,7 +115,8 @@ end Ring
 
 section CommRing
 
-open Submodule Pointwise
+open Submodule
+open scoped Pointwise
 
 variable (M) [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup M'] [Module R M'] [AddCommGroup M''] [Module R M'']

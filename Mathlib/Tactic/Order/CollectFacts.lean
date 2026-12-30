@@ -20,7 +20,7 @@ public meta section
 
 namespace Mathlib.Tactic.Order
 
-open Lean Qq Elab Meta Tactic
+open Lean Qq Meta
 
 /-- A structure for storing facts about variables. -/
 inductive AtomicFact

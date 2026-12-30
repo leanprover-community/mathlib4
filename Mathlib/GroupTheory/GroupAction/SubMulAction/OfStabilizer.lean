@@ -202,8 +202,6 @@ end SubMulAction
 
 section Pointwise
 
-open MulAction Set
-
 variable (G : Type*) [Group G] (α : Type*) [MulAction G α]
 
 /-- The stabilizer of a set acts on that set. -/

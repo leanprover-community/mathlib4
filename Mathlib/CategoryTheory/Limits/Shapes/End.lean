@@ -37,7 +37,7 @@ variable {J : Type u} [Category.{v} J] {C : Type u'} [Category.{v'} C]
 
 variable (J) in
 /-- The shape of multiequalizer diagrams involved in the definition of ends. -/
-@[simps]
+@[simps, implicit_reducible]
 def multicospanShapeEnd : MulticospanShape where
   L := J
   R := Arrow J
@@ -46,7 +46,7 @@ def multicospanShapeEnd : MulticospanShape where
 
 variable (J) in
 /-- The shape of multicoequalizer diagrams involved in the definition of coends. -/
-@[simps]
+@[simps, implicit_reducible]
 def multispanShapeCoend : MultispanShape where
   L := Arrow J
   R := J
@@ -55,7 +55,7 @@ def multispanShapeCoend : MultispanShape where
 
 /-- Given `F : Jᵒᵖ ⥤ J ⥤ C`, this is the multicospan index which shall be used
 to define the end of `F`. -/
-@[simps]
+@[simps, implicit_reducible]
 def multicospanIndexEnd : MulticospanIndex (multicospanShapeEnd J) C where
   left j := (F.obj (op j)).obj j
   right f := (F.obj (op f.left)).obj f.right
@@ -64,7 +64,7 @@ def multicospanIndexEnd : MulticospanIndex (multicospanShapeEnd J) C where
 
 /-- Given `F : Jᵒᵖ ⥤ J ⥤ C`, this is the multispan used to define the coend
 of `F`. -/
-@[simps]
+@[simps, implicit_reducible]
 def multispanIndexCoend : MultispanIndex (multispanShapeCoend J) C where
   left f := (F.obj (op f.right)).obj f.left
   right j := (F.obj (op j)).obj j
@@ -104,9 +104,6 @@ lemma mk_ι (j : J) : (mk pt π hπ).ι j = π j := rfl
 
 end Constructor
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma condition (c : Wedge F) {i j : J} (f : i ⟶ j) :
     c.ι i ≫ (F.obj (op i)).map f = c.ι j ≫ (F.map f.op).app j :=
@@ -145,7 +142,6 @@ namespace Cowedge
 
 variable {F}
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- A variant of `CategoryTheory.Limits.Cocone.ext` specialized to produce
 isomorphisms of cowedges. -/
 @[simps!]
@@ -170,9 +166,6 @@ lemma mk_π (j : J) : (mk pt ι hι).π j = ι j := rfl
 
 end Constructor
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma condition (c : Cowedge F) {i j : J} (f : i ⟶ j) :
     (F.map f.op).app i ≫ c.π i = (F.obj (op j)).map f ≫ c.π j :=

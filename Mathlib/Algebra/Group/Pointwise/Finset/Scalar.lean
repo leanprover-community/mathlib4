@@ -52,8 +52,6 @@ assert_not_exists Cardinal Finset.dens MonoidWithZero MulAction IsOrderedMonoid
 
 open MulOpposite
 
-open scoped Pointwise
-
 variable {α β γ : Type*}
 
 namespace Finset
@@ -218,11 +216,7 @@ lemma biUnion_smul_finset (s : Finset α) (t : Finset β) : s.biUnion (· • t)
 
 end SMul
 
-open scoped Pointwise
-
 /-! ### Instances -/
-
-open scoped Pointwise
 
 /-! ### Scalar division and subtraction of finsets -/
 

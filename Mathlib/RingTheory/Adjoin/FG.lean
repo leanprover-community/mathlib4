@@ -30,7 +30,7 @@ adjoin, algebra, finitely-generated algebra
 
 universe u v w
 
-open Ring Submodule
+open Submodule
 
 open scoped Pointwise
 

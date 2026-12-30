@@ -861,7 +861,7 @@ theorem preimage_extChartAt_eventuallyEqSet_compl_singleton (y : M) (h : s =ᶠ[
     ((extChartAt I x).symm ⁻¹' t ∩ range I : Set E) := by
   have : T1Space M := I.t1Space M
   obtain ⟨u, u_mem, hu⟩ : ∃ u ∈ 𝓝 x, u ∩ {x}ᶜ ⊆ {y | y ∈ s ↔ y ∈ t} :=
-    mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (nhdsWithin_compl_singleton_le x y h)
+    mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (nhdsNE_le_nhdsWithin_compl_singleton x y h)
   rw [← extChartAt_to_inv (I := I) x] at u_mem
   have B : (extChartAt I x).target ∪ (range I)ᶜ ∈ 𝓝 (extChartAt I x x) := by
     rw [← nhdsWithin_univ, ← union_compl_self (range I), nhdsWithin_union]
@@ -1005,7 +1005,7 @@ theorem MDifferentiableWithinAt.congr_of_eventuallyEq_of_mem
 
 theorem MDifferentiableWithinAt.congr_of_eventuallyEq_insert
     (h : MDiffAt[s] f x) (h₁ : f₁ =ᶠ[𝓝[insert x s] x] f) : MDiffAt[s] f₁ x :=
-  (h.insert.congr_of_eventuallyEq_of_mem h₁ (mem_insert x s)).of_insert
+  (h.insert.congr_of_eventuallyEq_of_mem h₁ (mem_insert_self x s)).of_insert
 
 theorem Filter.EventuallyEq.mdifferentiableWithinAt_iff (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) :
     MDiffAt[s] f x ↔ MDiffAt[s] f₁ x :=
@@ -1152,7 +1152,7 @@ theorem HasMFDerivWithinAt.comp (hg : HasMFDerivAt[u] g (f x) g')
   apply A.congr_of_eventuallyEq (writtenInExtChartAt_comp hf.1)
   simp only [mfld_simps]
 
-/-- The **chain rule for manifolds**. -/
+/-- The *chain rule for manifolds*. -/
 theorem HasMFDerivAt.comp (hg : HasMFDerivAt% g (f x) g') (hf : HasMFDerivAt% f x f') :
     HasMFDerivAt% (g ∘ f) x (g'.comp f') := by
   rw [← hasMFDerivWithinAt_univ] at *

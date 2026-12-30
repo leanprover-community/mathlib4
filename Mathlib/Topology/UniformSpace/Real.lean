@@ -22,7 +22,7 @@ assert_not_exists IsTopologicalRing UniformContinuousConstSMul UniformOnFun
 
 noncomputable section
 
-open Filter Metric Set
+open Filter Metric
 
 instance Real.instCompleteSpace : CompleteSpace ℝ := by
   apply complete_of_cauchySeq_tendsto

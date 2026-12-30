@@ -18,7 +18,7 @@ function with finite support, module, linear algebra
 
 public section
 
-open Set LinearMap Submodule
+open LinearMap Submodule
 
 namespace Finsupp
 

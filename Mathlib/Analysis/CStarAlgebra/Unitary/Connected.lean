@@ -59,7 +59,7 @@ products of exponential unitaries.
 
 variable {A : Type*} [CStarAlgebra A]
 
-open Complex Metric NormedSpace selfAdjoint Unitary
+open Complex Metric selfAdjoint Unitary
 open scoped Real
 
 lemma Unitary.two_mul_one_sub_le_norm_sub_one_sq {u : A} (hu : u ∈ unitary A)

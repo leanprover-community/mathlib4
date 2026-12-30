@@ -102,7 +102,8 @@ this reason, `Matroid.map` requires injectivity to be well-defined in general.
 
 assert_not_exists Field
 
-open Set Function Set.Notation
+open Set Function
+open scoped Set.Notation
 namespace Matroid
 variable {α β : Type*} {f : α → β} {E I : Set α} {M : Matroid α} {N : Matroid β}
 
@@ -400,7 +401,7 @@ lemma map_image_isBase_iff {hf} {B : Set α} (hB : B ⊆ M.E) :
 lemma IsBasis.map {X : Set α} (hIX : M.IsBasis I X) {f : α → β} (hf) :
     (M.map f hf).IsBasis (f '' I) (f '' X) := by
   refine (hIX.indep.map f hf).isBasis_of_forall_insert (image_mono hIX.subset) ?_
-  rintro _ ⟨⟨e, he, rfl⟩, he'⟩
+  rintro - ⟨⟨e, he, rfl⟩, he'⟩
   have hss := insert_subset (hIX.subset_ground he) hIX.indep.subset_ground
   rw [← not_indep_iff (by simpa using image_mono hss)]
   simp only [map_indep_iff, not_exists, not_and]
