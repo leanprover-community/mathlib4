@@ -104,6 +104,22 @@ elab "slowTrivial%" : term => do
 set_option autoImplicit true in
 theorem slow : True := slowTrivial%
 
+-- The proof in the type of `h` becomes an auxiliary theorem, even if `auxTheorem` does not use `h`.
+-- Later statements reuse it, but without the option, other modules do not see it.
+section AuxTheorem
+
+@[expose] public section
+
+variable (h : (⟨0, by simp⟩ : Fin 3) = 0)
+
+#guard_msgs in
+set_option backward.privateInPublic true in
+def auxTheorem (n : Nat) : Nat := n
+
+end
+
+end AuxTheorem
+
 /-! ## Options that change something, but may not be needed
 
 Without `tryHarder`, the linter does not flag them: see `NoSizeOfSpec`, `exportedTheorem` and
@@ -168,6 +184,21 @@ theorem boundName' : natToTrue% := fun _ => trivial
 #guard_msgs (substring := true) in
 set_option backward.privateInPublic true in
 private theorem exportedTheorem' : True := trivial
+
+section AuxTheorem'
+
+@[expose] public section
+
+variable (h : (⟨0, by simp⟩ : Fin 4) = 0)
+
+/-- is not visible in other modules -/
+#guard_msgs (substring := true) in
+set_option backward.privateInPublic true in
+def auxTheorem' (n : Nat) : Nat := n
+
+end
+
+end AuxTheorem'
 
 /-- * the equation lemmas of `oneEquation'` are different -/
 #guard_msgs (substring := true) in
