@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Complex.Harmonic.Poisson
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 
+import Mathlib.Analysis.SpecialFunctions.Integrability.PosLog
+
 /-!
 # Jensen's Formula of Complex Analysis
 
@@ -436,6 +438,64 @@ theorem MeromorphicOn.log_norm_meromorphicTrailingCoeffAt (h₁w : w ∈ ball c 
     rwa [meromorphicOrderAt_fun_comp_add_const_eq_meromorphicOrderAt, sub_add_cancel]
   · rwa [← meromorphicOn_closedBall_fun_comp_sub_const_iff_meromorphicOn_closedBall (c := c),
       ← hfg]
+
+/--
+Poisson–Jensen estimate: if `f` is analytic on `closedBall c R` and `w` lies in `ball c R`, then
+`log ‖f w‖` is bounded by `(R + ‖w - c‖) / (R - ‖w - c‖)` times the circle average of `log⁺ ‖f ·‖`.
+-/
+theorem AnalyticOnNhd.log_norm_le_mul_circleAverage_posLog_norm
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hw : w ∈ ball c R) :
+    Real.log ‖f w‖ ≤ (R + ‖w - c‖) / (R - ‖w - c‖) * circleAverage (log⁺ ‖f ·‖) c R := by
+  have hR : 0 < R := pos_of_mem_ball hw
+  have hwc : ‖w - c‖ < R := mem_ball_iff_norm.1 hw
+  have hfw' : AnalyticAt ℂ f w := hf w (ball_subset_closedBall hw)
+  -- If `f w = 0`, the left side vanishes and the right side is nonnegative.
+  obtain hfw | hfw := eq_or_ne (f w) 0
+  · rw [hfw, norm_zero, Real.log_zero]
+    exact mul_nonneg (div_nonneg (by positivity) (sub_nonneg.2 hwc.le))
+      (circleAverage_nonneg_of_nonneg fun _ _ ↦ posLog_nonneg)
+  have h₂w : meromorphicOrderAt f w = 0 :=
+    hfw'.meromorphicNFAt.meromorphicOrderAt_eq_zero_iff.2 hfw
+  have h₃f : MeromorphicOn f (sphere c |R|) := by
+    rw [abs_of_pos hR]
+    exact (hf.mono sphere_subset_closedBall).meromorphicOn
+  have h₄w : w ∉ sphere c |R| := by grind [mem_sphere, mem_ball, le_abs_self R]
+  have hint : CircleIntegrable (log⁺ ‖f ·‖) c R := by fun_prop
+  calc Real.log ‖f w‖
+    _ = Real.log ‖meromorphicTrailingCoeffAt f w‖ := by
+      rw [hfw'.meromorphicTrailingCoeffAt_of_ne_zero hfw]
+    _ ≤ circleAverage (poissonKernel c w • (Real.log ‖f ·‖)) c R := by
+      -- Poisson–Jensen formula: the zeros of `f` contribute nonnegative terms.
+      rw [MeromorphicOn.log_norm_meromorphicTrailingCoeffAt hw h₂w hf.meromorphicOn]
+      refine sub_le_self _ (finsum_nonneg fun i ↦ ?_)
+      by_cases hi : i ∈ (divisor f (ball c R)).support
+      · refine mul_nonneg (mod_cast (hf.mono ball_subset_closedBall).divisor_nonneg i)
+          (log_nonneg (Complex.one_lt_norm_canonicalFactor ?_ ?_ ?_).le)
+        · exact mem_ball_zero_iff.2
+            (mem_ball_iff_norm.1 ((divisor f (ball c R)).supportWithinDomain hi))
+        · exact mem_ball_zero_iff.2 hwc
+        · intro h
+          obtain rfl : w = i := by simpa using h
+          simp [divisor_def, h₂w] at hi
+      · simp [notMem_support.1 hi]
+    _ ≤ circleAverage (poissonKernel c w • (log⁺ ‖f ·‖)) c R := by
+      refine circleAverage_mono ((circleIntegrable_log_norm h₃f).continuousOn_smul
+        (continuousOn_poissonKernel_sphere h₄w))
+        (hint.continuousOn_smul (continuousOn_poissonKernel_sphere h₄w)) fun x hx ↦ ?_
+      rw [abs_of_pos hR] at hx
+      simp only [Pi.smul_apply', smul_eq_mul]
+      gcongr
+      · exact poissonKernel_nonneg hx hw
+      · exact Real.log_le_posLog _
+    _ ≤ circleAverage (((R + ‖w - c‖) / (R - ‖w - c‖)) • (log⁺ ‖f ·‖)) c R := by
+      refine circleAverage_mono (hint.continuousOn_smul (continuousOn_poissonKernel_sphere h₄w))
+        (by fun_prop) fun x hx ↦ ?_
+      rw [abs_of_pos hR] at hx
+      simp only [Pi.smul_apply', Pi.smul_apply, smul_eq_mul]
+      gcongr
+      · exact posLog_nonneg
+      · exact poissonKernel_le hx hw
+    _ = (R + ‖w - c‖) / (R - ‖w - c‖) * circleAverage (log⁺ ‖f ·‖) c R := circleAverage_smul
 
 /-!
 ## Jensen's Formula

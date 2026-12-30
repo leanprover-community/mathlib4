@@ -151,6 +151,11 @@ lemma posLog_le_posLog (hx : -1 ≤ x) (hxy : x ≤ y) : log⁺ x ≤ log⁺ y :
 ## Trivial Estimates
 -/
 
+/-- The logarithm is bounded from above by its positive part. -/
+theorem log_le_posLog (x : ℝ) : Real.log x ≤ log⁺ x := by
+  rw [posLog_apply]
+  exact le_max_right _ _
+
 /-- For nonnegative `x`, the positive part of the logarithm is bounded by `log (1 + x)`. -/
 lemma posLog_le_log_one_add {x : ℝ} (hx : 0 ≤ x) : log⁺ x ≤ log (1 + x) := by
   rw [posLog_eq_log_max_one hx]

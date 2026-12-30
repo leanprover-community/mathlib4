@@ -145,6 +145,30 @@ theorem le_re_herglotzRieszKernel {c z : ℂ} (hz : z ∈ sphere c R) (hw : w �
     (by simpa using h₁w) (mem_ball_iff_norm.1 hw)
 
 /--
+Companion theorem to the Poisson Integral Formula: Lower estimate for the Poisson kernel on the
+circle of integration.
+-/
+theorem le_poissonKernel {z : ℂ} (hz : z ∈ sphere c R) (hw : w ∈ ball c R) :
+    (R - ‖w - c‖) / (R + ‖w - c‖) ≤ poissonKernel c w z := by
+  rw [poissonKernel_eq_re_herglotzRieszKernel, Function.comp_apply, herglotzRieszKernel_def]
+  exact le_re_herglotzRieszKernel hz hw
+
+/--
+Companion theorem to the Poisson Integral Formula: Upper estimate for the Poisson kernel on the
+circle of integration.
+-/
+theorem poissonKernel_le {z : ℂ} (hz : z ∈ sphere c R) (hw : w ∈ ball c R) :
+    poissonKernel c w z ≤ (R + ‖w - c‖) / (R - ‖w - c‖) := by
+  rw [poissonKernel_eq_re_herglotzRieszKernel, Function.comp_apply, herglotzRieszKernel_def]
+  exact re_herglotzRieszKernel_le hz hw
+
+/-- The Poisson kernel is nonnegative on the circle of integration. -/
+theorem poissonKernel_nonneg {z : ℂ} (hz : z ∈ sphere c R) (hw : w ∈ ball c R) :
+    0 ≤ poissonKernel c w z :=
+  (div_nonneg (sub_nonneg.2 (mem_ball_iff_norm.1 hw).le)
+    (add_nonneg (pos_of_mem_ball hw).le (norm_nonneg _))).trans (le_poissonKernel hz hw)
+
+/--
 The Herglotz–Riesz kernel `herglotzRieszKernel c w` is continuous on the circle `sphere c |R|`
 whenever `w` does not lie on the circle.
 -/
