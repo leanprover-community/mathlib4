@@ -308,7 +308,7 @@ theorem sup_mul_inf (I J : Ideal A) : (I ⊔ J) * (I ⊓ J) = I * J := by
   let := UniqueFactorizationMonoid.toNormalizedGCDMonoid (Ideal A)
   have hgcd : gcd I J = I ⊔ J := by
     rw [gcd_eq_normalize _ _, normalize_eq]
-    · rw [dvd_iff_le, sup_le_iff, ← dvd_iff_le, ← dvd_iff_le]
+    · rw [dvd_iff_le, _root_.sup_le_iff, ← dvd_iff_le, ← dvd_iff_le]
       exact ⟨gcd_dvd_left _ _, gcd_dvd_right _ _⟩
     · rw [dvd_gcd_iff, dvd_iff_le, dvd_iff_le]
       simp
@@ -397,7 +397,7 @@ theorem sup_eq_prod_inf_factors (hI : I ≠ ⊥) (hJ : J ≠ ⊥) :
     I ⊔ J = (normalizedFactors I ∩ normalizedFactors J).prod := by
   have := prod_inter_normalizedFactors_ne_zero I J
   apply le_antisymm
-  · rw [sup_le_iff, ← dvd_iff_le, ← dvd_iff_le]
+  · rw [_root_.sup_le_iff, ← dvd_iff_le, ← dvd_iff_le]
     constructor <;>
       rw [dvd_iff_normalizedFactors_le_normalizedFactors this (by assumption),
         normalizedFactors_prod_inter_eq_inter]
