@@ -5,6 +5,7 @@ Authors: Jeremy Tan, Heather Macbeth, Ansar Azhdarov
 -/
 module
 
+import Mathlib.Algebra.Ring.SumsOfSquares
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Algebra.Order.Ring.Finset
@@ -26,7 +27,7 @@ proves the two properties.
 
 - `motzkin` : The Motzkin polynomial x⁴y² + x²y⁴ - 3x²y² + 1.
 - `motzkin_nonneg` : The Motzkin polynomial is nonnegative everywhere.
-- `motzkin_ne_sos` : The Motzkin polynomial is not expressible as a polynomial sum of squares.
+- `not_isSumSq_motzkin` : The Motzkin polynomial is not expressible as a polynomial sum of squares.
 -/
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -215,8 +216,7 @@ private lemma auxₜ : {x ∈ t ×ˢ t | x.1 + x.2 = ⟪2, 2⟫} = {(⟪1, 1⟫,
   · intro ⟨hx, hy⟩
     exact ⟨⟨by simp [hx], by simp [hy]⟩, by simp [hx, hy, Finsupp.ext_iff]⟩
 
-/-- The **Motzkin polynomial** is not expressible as a polynomial sum of squares. -/
-theorem motzkin_ne_sos {ι : Type*} (s : Finset ι) (g : ι → MvPolynomial (Fin 2) K) :
+private theorem motzkin_ne_sos {ι : Type*} (s : Finset ι) (g : ι → MvPolynomial (Fin 2) K) :
     motzkin ≠ ∑ i ∈ s, g i ^ 2 := by
   -- Assume the contrary. Take the coefficient of x²y² on both sides of the equation.
   by_contra hcontra
@@ -238,5 +238,11 @@ theorem motzkin_ne_sos {ι : Type*} (s : Finset ι) (g : ι → MvPolynomial (Fi
   -- Hence, it is nonnegative. Contradiction.
   have : 0 ≤ ∑ i ∈ s, (g i).coeff ⟪1, 1⟫ ^ 2 := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
   order
+
+/-- The **Motzkin polynomial** is not expressible as a polynomial sum of squares. -/
+theorem not_isSumSq_motzkin : ¬IsSumSq (motzkin (K := K)) := by
+  intro h
+  obtain ⟨s, g, h⟩ := isSumSq_iff_eq_sum_sq (ι := ℕ) |>.mp h
+  exact motzkin_ne_sos s g h
 
 end MvPolynomial
