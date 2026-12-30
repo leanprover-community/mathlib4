@@ -793,32 +793,6 @@ noncomputable def tensorLeftIsoProd [HasBinaryProducts C] (X : C) :
     (CartesianMonoidalCategory.tensorProductIsBinaryProduct X Y).conePointUniqueUpToIso
       (limit.isLimit _)
 
-open Limits
-
-variable {P : ObjectProperty C}
-
--- TODO: Introduce `ClosedUnderFiniteProducts`?
-/-- The restriction of a Cartesian-monoidal category along an object property that's closed under
-finite products is Cartesian-monoidal. -/
-@[simps!]
-instance fullSubcategory
-    [P.IsClosedUnderLimitsOfShape (Discrete PEmpty)]
-    [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] :
-    CartesianMonoidalCategory P.FullSubcategory where
-  __ := MonoidalCategory.fullSubcategory P
-      (P.prop_of_isLimit isTerminalTensorUnit (by simp))
-      (fun X Y hX hY ↦ P.prop_of_isLimit (tensorProductIsBinaryProduct X Y)
-        (by rintro (_ | _) <;> assumption))
-  isTerminalTensorUnit := .ofUniqueHom (fun X ↦ ObjectProperty.homMk (toUnit X.obj))
-    fun _ _ ↦ by ext; apply toUnit_unique
-  fst X Y := ObjectProperty.homMk (fst X.obj Y.obj)
-  snd X Y := ObjectProperty.homMk (snd X.obj Y.obj)
-  tensorProductIsBinaryProduct X Y :=
-    BinaryFan.IsLimit.mk _ (fun f g ↦ ObjectProperty.homMk (lift f.hom g.hom))
-      (by aesop_cat) (by aesop_cat) (by aesop_cat)
-  fst_def X Y := by ext; exact fst_def X.obj Y.obj
-  snd_def X Y := by ext; exact snd_def X.obj Y.obj
-
 end CartesianMonoidalCategory
 
 open MonoidalCategory CartesianMonoidalCategory
@@ -984,23 +958,7 @@ instance : Subsingleton F.Braided := (Braided.toMonoidal_injective F).subsinglet
 
 end Braided
 
-namespace EssImageSubcategory
-variable [F.Full] [F.Faithful] [PreservesFiniteProducts F] {T X Y Z : F.EssImageSubcategory}
-
-lemma tensor_obj (X Y : F.EssImageSubcategory) : (X ⊗ Y).obj = X.obj ⊗ Y.obj := rfl
-
-lemma lift_def (f : T ⟶ X) (g : T ⟶ Y) : lift f g = ObjectProperty.homMk (lift f.hom g.hom) := rfl
-
-lemma associator_hom_def (X Y Z : F.EssImageSubcategory) :
-    (α_ X Y Z).hom = ObjectProperty.homMk (α_ X.obj Y.obj Z.obj).hom := rfl
-
-lemma associator_inv_def (X Y Z : F.EssImageSubcategory) :
-    (α_ X Y Z).inv = ObjectProperty.homMk (α_ X.obj Y.obj Z.obj).inv := rfl
-
-lemma toUnit_def (X : F.EssImageSubcategory) :
-    toUnit X = ObjectProperty.homMk (toUnit X.obj) := rfl
-
-end Functor.EssImageSubcategory
+end Functor
 
 namespace NatTrans
 variable (F G : C ⥤ D) [F.Monoidal] [G.Monoidal]
