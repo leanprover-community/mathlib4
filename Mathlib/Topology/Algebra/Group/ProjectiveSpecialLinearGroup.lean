@@ -6,8 +6,8 @@ Authors: Sébastien Gouëzel
 
 module
 
-public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.Group.Matrix
+public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.Projectivization
 
 /-!
