@@ -51,7 +51,7 @@ namespace VectorField
 
 section LieBracket
 
-/-! ### The Lie bracket of vector fields in manifolds -/
+/-! ## The Lie bracket of vector fields in manifolds -/
 
 variable {V W V₁ W₁ : Π (x : M), TangentSpace I x}
 
@@ -98,7 +98,7 @@ lemma mlieBracketWithin_eq_lieBracketWithin {V W : Π (x : E), TangentSpace 𝓘
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -168,7 +168,7 @@ lemma mlieBracket_swap : mlieBracket I V W = - mlieBracket I W V :=
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. This is the same failure as for `mlieBracketWithin_eq_zero_of_eq_zero` above, reached
@@ -314,7 +314,7 @@ protected theorem _root_.Filter.EventuallyEq.mlieBracketWithin_vectorField
 protected theorem _root_.Filter.EventuallyEq.mlieBracketWithin_vectorField_of_insert
     (hV : V₁ =ᶠ[𝓝[insert x s] x] V) (hW : W₁ =ᶠ[𝓝[insert x s] x] W) :
     mlieBracketWithin I V₁ W₁ s x = mlieBracketWithin I V W s x := by
-  apply mem_of_mem_nhdsWithin (mem_insert x s)
+  apply mem_of_mem_nhdsWithin (mem_insert_self x s)
     (hV.mlieBracketWithin_vectorField' hW (subset_insert x s))
 
 theorem _root_.Filter.EventuallyEq.mlieBracketWithin_vectorField_eq_nhds
@@ -386,7 +386,7 @@ private lemma mfderiv_extChart_inverse_comp_aux :
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -995,12 +995,15 @@ lemma _root_.ContMDiffOn.mlieBracketWithin_vectorField {m n : ℕ∞}
   fun x hx ↦ (hU x hx).mlieBracketWithin_vectorField (hV x hx) hs hx hmn
 
 /-- If two vector fields are `C^n` with `n ≥ m + 1`, then their Lie bracket is `C^m`. -/
-lemma _root_.ContDiff.mlieBracket_vectorField {m n : ℕ∞}
+lemma _root_.ContMDiff.mlieBracket_vectorField {m n : ℕ∞}
     [IsManifold I (n + 1) M] {U V : Π (x : M), TangentSpace I x}
     (hU : CMDiff n (T% U)) (hV : CMDiff n (T% V)) (hmn : minSmoothness 𝕜 (m + 1) ≤ n) :
     CMDiff m (T% (mlieBracket I U V)) := by
   simp only [← contMDiffOn_univ] at hU hV ⊢
   exact hU.mlieBracketWithin_vectorField hV uniqueMDiffOn_univ hmn
+
+@[deprecated (since := "2026-12-10")]
+alias _root_.ContDiff.mlieBracket_vectorField := ContMDiff.mlieBracket_vectorField
 
 end Invariance
 

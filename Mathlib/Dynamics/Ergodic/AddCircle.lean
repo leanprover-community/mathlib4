@@ -12,9 +12,6 @@ import Mathlib.Dynamics.FixedPoints.Prufer
 import Mathlib.MeasureTheory.Covering.DensityTheorem
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ergodic maps of the additive circle
 
@@ -106,7 +103,7 @@ theorem ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero {s : Set 
       min_eq_right (div_le_self hT₀.le (by norm_cast)), ← ENNReal.ofReal_natCast,
       ← ENNReal.ofReal_mul (by positivity), div_mul_cancel₀ _ (by positivity)]
   have hF := isAddFundamentalDomain_of_ae_ball (I j) (u j) d huj closedBall_ae_eq_ball
-  have h₀ (k : ℕ) (hk : k ≤ n j) : μ (s ∩ I j) ≤ μ ((k • u j +ᵥ s) ∩ I j) + n j • ε j := by
+  have h₀ (k : ℕ) (hk : k ≤ n j) : μ (s ∩ I j) ≤ μ ((k • u j +ᵥ s) ∩ I j) + n j • ε j :=
     calc μ (s ∩ I j)
         ≤ μ ((k • u j +ᵥ s) ∩ I j) + μ ((s ∩ I j) ∆ ((k • u j +ᵥ s) ∩ I j)) :=
           tsub_le_iff_left.mp le_measure_symmDiff
@@ -117,7 +114,7 @@ theorem ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero {s : Set 
   have h₁ : μ s = ∑ k ∈ Finset.range (n j), μ ((k • u j +ᵥ s) ∩ I j) := by
     rw [hF.measure_eq_tsum s, ← (finEquivZMultiples huj).tsum_eq, tsum_fintype, Finset.sum_range]
     congr
-  have h₂ : n j • μ (s ∩ I j) ≤ μ s + n j ^ 2 • ε j := by
+  have h₂ : n j • μ (s ∩ I j) ≤ μ s + n j ^ 2 • ε j :=
     calc n j • μ (s ∩ I j)
         = ∑ k ∈ Finset.range (n j), μ (s ∩ I j) := by simp
       _ ≤ ∑ k ∈ Finset.range (n j), (μ ((k • u j +ᵥ s) ∩ I j) + n j • ε j) :=
@@ -129,15 +126,26 @@ theorem ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero {s : Set 
         rw [← hI, nsmul_eq_mul, mul_comm, ENNReal.mul_div_mul_right _ _ (by aesop) (by simp)]
       _ ≤ (μ s + n j ^ 2 • ε j) / T' := by gcongr
 
-/-- If a null-measurable subset of the circle is almost invariant under rotation by a family of
-rational angles with denominators tending to infinity, then it must be almost empty or almost full.
--/
+/-- Let `u` be a family of points on the circle whose additive orders tend to infinity along a
+filter `l`. If a null-measurable subset of the circle is almost invariant under rotation by `u i`
+for frequently many `i` along `l`, then it must be almost empty or almost full. -/
+theorem ae_empty_or_univ_of_frequently_vadd_ae_eq_self {s : Set <| AddCircle T}
+    (hs : NullMeasurableSet s volume) {ι : Type*} {l : Filter ι} {u : ι → AddCircle T}
+    (hu₁ : ∃ᶠ i in l, u i +ᵥ s =ᵐ[volume] s) (hu₂ : Tendsto (addOrderOf ∘ u) l atTop) :
+    s =ᵐ[volume] (∅ : Set <| AddCircle T) ∨ s =ᵐ[volume] univ := by
+  have : (l ⊓ 𝓟 {i | u i +ᵥ s =ᵐ[volume] s}).NeBot := frequently_iff_neBot.mp hu₁
+  refine ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero hs
+    (l := l ⊓ 𝓟 {i | u i +ᵥ s =ᵐ[volume] s})
+    (tendsto_const_nhds.congr' ?_) (hu₂.mono_left inf_le_left)
+  refine eventually_inf_principal.mpr <| .of_forall fun i hi ↦ ?_
+  simp [measure_symmDiff_eq_zero_iff.mpr (show u i +ᵥ s =ᵐ[volume] s from hi)]
+
+@[deprecated ae_empty_or_univ_of_frequently_vadd_ae_eq_self +typeChanged (since := "2026-12-28")]
 theorem ae_empty_or_univ_of_forall_vadd_ae_eq_self {s : Set <| AddCircle T}
     (hs : NullMeasurableSet s volume) {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → AddCircle T}
     (hu₁ : ∀ i, u i +ᵥ s =ᵐ[volume] s) (hu₂ : Tendsto (addOrderOf ∘ u) l atTop) :
     s =ᵐ[volume] (∅ : Set <| AddCircle T) ∨ s =ᵐ[volume] univ :=
-  ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero hs
-    (by simp [measure_symmDiff_eq_zero_iff.mpr (hu₁ _)]) hu₂
+  ae_empty_or_univ_of_frequently_vadd_ae_eq_self hs (.of_forall hu₁) hu₂
 
 theorem ergodic_zsmul {n : ℤ} (hn : 1 < |n|) : Ergodic fun y : AddCircle T => n • y :=
   Ergodic.of_preimage_eq (measurePreserving_zsmul volume (abs_pos.mp <| lt_trans zero_lt_one hn))
@@ -156,29 +164,27 @@ theorem ergodic_zsmul {n : ℤ} (hn : 1 < |n|) : Ergodic fun y : AddCircle T => 
       have hu₂ : Tendsto (fun j => addOrderOf <| u j) atTop atTop := by
         simp_rw [hu₀]; exact tendsto_pow_atTop_atTop_of_one_lt hn
       rw [eventuallyEmptyOrUniv_iff']
-      exact ae_empty_or_univ_of_forall_vadd_ae_eq_self hs.nullMeasurableSet hu₁ hu₂
+      exact ae_empty_or_univ_of_frequently_vadd_ae_eq_self hs.nullMeasurableSet (.of_forall hu₁) hu₂
 
 theorem ergodic_nsmul {n : ℕ} (hn : 1 < n) : Ergodic fun y : AddCircle T => n • y :=
   ergodic_zsmul (by simp [hn] : 1 < |(n : ℤ)|)
 
 theorem ergodic_zsmul_add (x : AddCircle T) {n : ℤ} (h : 1 < |n|) : Ergodic fun y => n • y + x := by
-  set f : AddCircle T → AddCircle T := fun y => n • y + x
-  let e : AddCircle T ≃ᵐ AddCircle T := MeasurableEquiv.addLeft (DivisibleBy.div x <| n - 1)
-  have he : MeasurePreserving e volume volume :=
-    measurePreserving_add_left volume (DivisibleBy.div x <| n - 1)
+  have h' : n - 1 ≠ 0 := by grind
+  obtain ⟨d, rfl⟩ := IsDivisibleBy.exists_div x h'
+  set f : AddCircle T → AddCircle T := fun y => n • y + (n - 1) • d
+  let e : AddCircle T ≃ᵐ AddCircle T := MeasurableEquiv.addLeft d
+  have he : MeasurePreserving e volume volume := measurePreserving_add_left volume d
   suffices e ∘ f ∘ e.symm = fun y => n • y by
     rw [← he.ergodic_conjugate_iff, this]; exact ergodic_zsmul h
-  replace h : n - 1 ≠ 0 := by
-    rw [← abs_one] at h; rw [sub_ne_zero]; exact ne_of_apply_ne _ (ne_of_gt h)
-  have hnx : n • DivisibleBy.div x (n - 1) = x + DivisibleBy.div x (n - 1) := by
-    conv_rhs => enter [1]; rw [← DivisibleBy.div_cancel x h]
+  have hnx : n • d = ((n - 1) • d) + d := by
     rw [sub_smul, one_smul, sub_add_cancel]
   ext y
   simp only [f, e, hnx, MeasurableEquiv.coe_addLeft, MeasurableEquiv.symm_addLeft, comp_apply,
-    smul_add, zsmul_neg', neg_smul, neg_add_rev]
+    smul_add, zsmul_neg', neg_smul]
   abel
 
 theorem ergodic_nsmul_add (x : AddCircle T) {n : ℕ} (h : 1 < n) : Ergodic fun y => n • y + x :=
-  ergodic_zsmul_add x (by simp [h] : 1 < |(n : ℤ)|)
+  ergodic_zsmul_add x (n := n) (mod_cast h)
 
 end AddCircle

@@ -118,7 +118,7 @@ def botEquivPUnit : (⊥ : Submodule R M) ≃ₗ[R] PUnit.{v + 1} where
 
 theorem subsingleton_iff_eq_bot : Subsingleton p ↔ p = ⊥ := by
   rw [subsingleton_iff, Submodule.eq_bot_iff]
-  refine ⟨fun h x hx ↦ by simpa using h ⟨x, hx⟩ ⟨0, p.zero_mem⟩,
+  exact ⟨fun h x hx ↦ by simpa using h ⟨x, hx⟩ ⟨0, p.zero_mem⟩,
     fun h ⟨x, hx⟩ ⟨y, hy⟩ ↦ by simp [h x hx, h y hy]⟩
 
 theorem eq_bot_of_subsingleton [Subsingleton p] : p = ⊥ :=
@@ -172,9 +172,11 @@ instance : OrderTop (Submodule R M) where
 theorem eq_top_iff' {p : Submodule R M} : p = ⊤ ↔ ∀ x, x ∈ p :=
   eq_top_iff.trans ⟨fun h _ ↦ h trivial, fun h x _ ↦ h x⟩
 
-/-- The top submodule is linearly equivalent to the module.
+/--
+The top submodule is linearly equivalent to the module.
 
-This is the module version of `AddSubmonoid.topEquiv`. -/
+This is the module version of `AddSubmonoid.topEquiv`.
+-/
 @[simps]
 def topEquiv : (⊤ : Submodule R M) ≃ₗ[R] M where
   toFun x := x

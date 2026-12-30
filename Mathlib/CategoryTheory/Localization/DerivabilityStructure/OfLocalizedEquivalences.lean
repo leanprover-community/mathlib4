@@ -23,6 +23,7 @@ L|        |R
  W₁' ---> W₂'
       B
 ```
+
 In this file, we obtain the lemma
 `LocalizerMorphism.isRightDerivabilityStructure_of_isLocalizedEquivalence` which shows
 that if both `L` and `R` are localized equivalences (with `R.functor` essentially surjective),

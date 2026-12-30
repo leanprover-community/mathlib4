@@ -7,8 +7,6 @@ module
 
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 
-import Mathlib.Order.Cofinal
-
 /-!
 # Principal ordinals
 
@@ -255,7 +253,7 @@ theorem isPrincipal_add_opow_of_isPrincipal_add {a} (ha : IsPrincipal (· + ·) 
 
 theorem isPrincipal_add_mul_of_isPrincipal_add (a : Ordinal.{u}) {b : Ordinal.{u}} (hb₁ : b ≠ 1)
     (hb : IsPrincipal (· + ·) b) : IsPrincipal (· + ·) (a * b) := by
-  rcases eq_zero_or_pos a with (rfl | _)
+  rcases eq_zero_or_pos a with (rfl | -)
   · rw [zero_mul]
     exact isPrincipal_zero
   · rcases eq_zero_or_pos b with (rfl | hb₁')
@@ -344,7 +342,7 @@ theorem mul_omega0_opow_opow (a0 : 0 < a) (h : a < ω ^ ω ^ b) : a * ω ^ ω ^ 
     exact mul_omega0 a0 h
   · apply le_antisymm
     · obtain ⟨x, xb, ax⟩ :=
-        (lt_opow_of_isSuccLimit omega0_ne_zero (isSuccLimit_opow_left isSuccLimit_omega0 b0)).1 h
+        (lt_opow_of_isSuccLimit (by simp) (isSuccLimit_opow_left isSuccLimit_omega0 b0)).1 h
       grw [ax, ← opow_add, add_omega0_opow xb]
     · conv_lhs => rw [← one_mul (ω ^ _)]
       grw [one_le_iff_pos.2 a0]
@@ -426,7 +424,7 @@ theorem omega0_lt_and_isPrincipal_opow_iff : ω < o ∧ IsPrincipal (· ^ ·) o 
     refine ⟨hoω, fun a b ha hb ↦ ?_⟩
     have hom : IsPrincipal (· * ·) o := by simpa [ho] using isPrincipal_mul_omega0_opow_opow o
     have hol := isSuccLimit_of_isPrincipal_mul ((natCast_lt_omega0 2).trans hoω) hom
-    have ⟨c, hc, hac⟩ := (lt_opow_of_isSuccLimit omega0_ne_zero hol).1 (ha.trans_eq ho.symm)
+    have ⟨c, hc, hac⟩ := (lt_opow_of_isSuccLimit (by simp) hol).1 (ha.trans_eq ho.symm)
     refine (opow_le_opow_left b hac.le).trans_lt ?_
     grw [← opow_mul, ← ho, opow_lt_opow_iff_right one_lt_omega0, ← hom hc hb]
 
@@ -456,7 +454,7 @@ theorem isPrincipal_opow_iff_zero_or_two_or_omega0_or_omega0_opow_eq :
     · exact (omega0_lt_and_isPrincipal_opow_iff.2 ho).2
 
 theorem opow_omega0 (a1 : 1 < a) (h : a < ω) : a ^ ω = ω :=
-  ((opow_le_of_isSuccLimit (one_le_iff_ne_zero.1 <| le_of_lt a1) isSuccLimit_omega0).2 fun _ hb =>
+  ((opow_le_of_isSuccLimit (by simp) isSuccLimit_omega0).2 fun _ hb =>
       (isPrincipal_opow_omega0 h hb).le).antisymm
   (right_le_opow _ a1)
 

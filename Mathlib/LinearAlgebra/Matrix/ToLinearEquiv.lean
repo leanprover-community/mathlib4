@@ -67,7 +67,8 @@ section ToLinearEquiv'
 
 variable [DecidableEq n]
 
-/-- An invertible matrix yields a linear equivalence from the free module to itself.
+/--
+An invertible matrix yields a linear equivalence from the free module to itself.
 
 See `Matrix.toLinearEquiv` for the same map on arbitrary modules.
 -/
@@ -91,7 +92,8 @@ section ToLinearEquiv
 
 variable (b : Basis n R M)
 
-/-- Given `hA : IsUnit A.det` and `b : Basis R b`, `A.toLinearEquiv b hA` is
+/--
+Given `hA : IsUnit A.det` and `b : Basis R b`, `A.toLinearEquiv b hA` is
 the `LinearEquiv` arising from `toLin b b A`.
 
 See `Matrix.toLinearEquiv'` for this result on `n → R`.
@@ -141,8 +143,9 @@ private theorem exists_mulVec_eq_zero_iff_aux {K : Type*} [DecidableEq n] [Field
     exact Matrix.det_ne_zero_of_right_inverse this
 
 private theorem exists_mulVec_eq_zero_iff' {A : Type*} (K : Type*) [DecidableEq n] [CommRing A]
-    [Nontrivial A] [Field K] [Algebra A K] [IsFractionRing A K] {M : Matrix n n A} :
+    [Field K] [Algebra A K] [IsFractionRing A K] {M : Matrix n n A} :
     (∃ v ≠ 0, M *ᵥ v = 0) ↔ M.det = 0 := by
+  have : Nontrivial A := Module.nontrivial A K
   have : (∃ v ≠ 0, (algebraMap A K).mapMatrix M *ᵥ v = 0) ↔ _ :=
     exists_mulVec_eq_zero_iff_aux
   rw [← RingHom.map_det, IsFractionRing.to_map_eq_zero_iff] at this

@@ -13,9 +13,6 @@ import Mathlib.Data.PNat.Prime
 import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Primitive roots in cyclotomic fields
 
@@ -87,13 +84,13 @@ variable (n)
 /-- If `B` is an `n`-th cyclotomic extension of `A`, then `zeta n A B` is a primitive root of
 unity in `B`. -/
 noncomputable def zeta : B :=
-  (exists_isPrimitiveRoot A B (Set.mem_singleton n) (NeZero.ne _) :
+  (exists_isPrimitiveRoot A B (Set.mem_singleton_self n) (NeZero.ne _) :
     ∃ r : B, IsPrimitiveRoot r n).choose
 
 /-- `zeta n A B` is a primitive `n`-th root of unity. -/
 @[simp]
 theorem zeta_spec : IsPrimitiveRoot (zeta n A B) n :=
-  (exists_isPrimitiveRoot A B (Set.mem_singleton n) (NeZero.ne _) :
+  (exists_isPrimitiveRoot A B (Set.mem_singleton_self n) (NeZero.ne _) :
     ∃ r : B, IsPrimitiveRoot r n).choose_spec
 
 theorem aeval_zeta [IsDomain B] [NeZero (n : B)] :
@@ -232,7 +229,7 @@ theorem dvd_of_isCyclotomicExtension [IsCyclotomicExtension {n} ℚ K] {ζ : K}
   replace key := (mul_le_iff_le_one_right (Nat.totient_pos.2 (NeZero.pos n))).mp (le_trans ineq key)
   have rpos : 0 < r := by
     refine Nat.pos_of_ne_zero (fun h ↦ ?_)
-    simp only [h, mul_zero, _root_.lcm_eq_zero_iff, NeZero.ne _, or_false] at hr
+    simp [h, NeZero.ne _] at hr
   replace key := (Nat.dvd_prime Nat.prime_two).1 (Nat.dvd_two_of_totient_le_one rpos key)
   rcases key with (key | key)
   · rw [key, mul_one] at hr
@@ -255,7 +252,6 @@ theorem exists_neg_pow_of_isOfFinOrder [IsCyclotomicExtension {n} ℚ K]
   obtain ⟨k, hkpos, hkn⟩ := isOfFinOrder_iff_pow_eq_one.1 hx
   obtain ⟨l, hl, hlroot⟩ := (isRoot_of_unity_iff hkpos _).1 hkn
   have hlzero : NeZero l := ⟨fun h ↦ by simp [h] at hl⟩
-  have : NeZero (l : K) := ⟨NeZero.natCast_ne l K⟩
   rw [isRoot_cyclotomic_iff] at hlroot
   obtain ⟨a, ha⟩ := hlroot.dvd_of_isCyclotomicExtension n hlzero.out
   replace hlroot : x ^ (2 * n) = 1 := by rw [ha, pow_mul, hlroot.pow_eq_one, one_pow]
@@ -394,7 +390,7 @@ theorem norm_pow_sub_one_of_prime_pow_ne_two {k s : ℕ} (hζ : IsPrimitiveRoot 
     (hirr : Irreducible (cyclotomic (p ^ (k + 1)) K)) (hs : s ≤ k)
     (htwo : p ^ (k - s + 1) ≠ 2) : norm K (ζ ^ p ^ s - 1) = (p : K) ^ p ^ s := by
   have hirr₁ : Irreducible (cyclotomic (p ^ (k - s + 1)) K) :=
-    cyclotomic_irreducible_pow_of_irreducible_pow hpri.out (by lia) hirr
+    irreducible_cyclotomic_pow_mono p (by lia) hirr
   set η := ζ ^ p ^ s - 1
   let η₁ : K⟮η⟯ := IntermediateField.AdjoinSimple.gen K η
   have hη : IsPrimitiveRoot (η + 1) (p ^ (k + 1 - s)) := by
@@ -420,8 +416,6 @@ theorem norm_pow_sub_one_of_prime_pow_ne_two {k s : ℕ} (hζ : IsPrimitiveRoot 
     apply coe_submonoidClass_iff.1
     convert! hη using 1
     rw [Nat.sub_add_comm hs]
-  have := IsCyclotomicExtension.finiteDimensional {p ^ (k + 1)} K L
-  have := IsCyclotomicExtension.isGalois {p ^ (k + 1)} K L
   rw [norm_eq_norm_adjoin K]
   have H := hη.sub_one_norm_isPrimePow ?_ hirr₁ htwo
   swap; · exact hpri.out.isPrimePow.pow (Nat.succ_ne_zero _)

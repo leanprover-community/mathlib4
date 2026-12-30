@@ -26,6 +26,9 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Positivity.Finset
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `positivity` tactic
 
 This tactic proves goals of the form `0 ≤ a` and `0 < a`.
@@ -225,6 +228,31 @@ example {a b : ℤ} (ha : 0 < a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
 example {a b : ℤ} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by positivity
 example {a b : ℤ} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
 
+section GroupWithZero
+
+variable {k} [GroupWithZero k]
+
+example {a b : k} (ha : a ≠ 0) (hb : b ≠ 0) : a / b ≠ 0 := by positivity
+example {a : k} (ha : a ≠ 0) : a⁻¹ ≠ 0 := by positivity
+example (a : k) : a ^ (0 : ℤ) ≠ 0 := by positivity
+
+variable [PartialOrder k] [PosMulReflectLT k]
+
+example {a b : k} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by positivity
+example {a b : k} (ha : 0 < a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
+example {a b : k} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by positivity
+example {a b : k} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
+example {a : k} (ha : 0 < a) : 0 < a / a := by positivity
+
+example {a : k} (ha : 0 < a) : 0 < a⁻¹ := by positivity
+example {a : k} (ha : 0 ≤ a) : 0 ≤ a⁻¹ := by positivity
+
+variable [ZeroLEOneClass k]
+
+example (a : k) : 0 < a ^ (0 : ℤ) := by positivity
+
+end GroupWithZero
+
 example {a : ℚ} (ha : 0 < a) : 0 < a⁻¹ := by positivity
 example {a : ℚ} (ha : 0 ≤ a) : 0 ≤ a⁻¹ := by positivity
 example {a : ℚ} (ha : a ≠ 0) : a⁻¹ ≠ 0 := by positivity
@@ -354,7 +382,7 @@ example (_ha : 0 ≤ a) : 0 < 2 * a + 3 := by positivity
 
 end EReal
 
-/-! ### Powers -/
+/-! ## Powers -/
 
 section Powers
 
@@ -485,7 +513,7 @@ end Norms
 -- example {G : SimpleGraph α} [DecidableRel G.adj] {s t : finset α} :
 --   0 ≤ G.edgeDensity s t := by positivity
 
-/-! ### Special functions -/
+/-! ## Special functions -/
 
 section SpecialFunctions
 
@@ -517,7 +545,7 @@ example (x : ℝ) : 0 ≤ Chebyshev.psi x := by positivity
 
 end SpecialFunctions
 
-/-! ### `sqrt` on `ℝ` and `ℝ≥0` -/
+/-! ## `sqrt` on `ℝ` and `ℝ≥0` -/
 
 section Sqrt
 

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.IsTensorProduct
 
 import Mathlib.Algebra.FiveLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about `IsBaseChange` under exact sequences
 
@@ -26,13 +23,14 @@ see `Mathlib.RingTheory.Flat.IsBaseChange`.
 For `S` an `R`-algebra, consider the following commutative diagram with exact rows,
 `M₁` `M₂` `M₃` `R`-modules, `N₁` `N₂` `N₃` `S`-modules,
 `R`-linear maps `f₁` `f₂` `i₁` `i₂` `i₃` and `S`-linear maps `g₁` `g₂`.
-
+```
 M₁ --f₁--> M₂ --f₂--> M₃
 |          |          |
 i₁         i₂         i₃
 |          |          |
 v          v          v
 N₁ --g₁--> N₂ --g₂--> N₃
+```
 
 * `IsBaseChange.of_right_exact` : If `f₂` and `g₂` are surjective,
   `i₁` and `i₂` is base change by `S`, then `i₃` is base change by `S`.

@@ -82,7 +82,7 @@ theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_last {n : ℕ} (σ : Perm (Fi
 
 section CycleRange
 
-/-! ### `cycleRange` section
+/-! ## `cycleRange` section
 
 Define the permutations `Fin.cycleRange i`, the cycle `(0 1 2 ... i)`.
 -/
@@ -243,7 +243,7 @@ theorem sign_cycleRange (i : Fin n) : Perm.sign (cycleRange i) = (-1) ^ (i : ℕ
 theorem succAbove_cycleRange (i j : Fin n) :
     i.succ.succAbove (i.cycleRange j) = swap 0 i.succ j.succ := by
   cases n
-  · rcases j with ⟨_, ⟨⟩⟩
+  · rcases j with ⟨-, ⟨⟩⟩
   rcases lt_trichotomy j i with (hlt | heq | hgt)
   · have : castSucc (j + 1) = j.succ := by
       ext
@@ -330,7 +330,7 @@ end CycleRange
 
 section cycleIcc
 
-/-! ### The permutation `cycleIcc`
+/-! ## The permutation `cycleIcc`
 
 In this section, we define the permutation `cycleIcc i j`, which is the cycle `(i i+1 .... j)`
 leaving `(0 ... i-1)` and `(j+1 ... n-1)` unchanged when `i ≤ j` and returning the dummy value `id`

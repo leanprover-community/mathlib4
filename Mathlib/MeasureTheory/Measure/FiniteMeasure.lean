@@ -80,7 +80,7 @@ considerations:
 
 ## References
 
-* [Billingsley, *Convergence of probability measures*][billingsley1999]
+* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
 
 ## Tags
 
@@ -460,7 +460,7 @@ theorem testAgainstNN_lipschitz_estimate (μ : FiniteMeasure Ω) (f g : Ω →�
   apply lintegral_mono
   have le_dist : ∀ ω, dist (f ω) (g ω) ≤ nnDist f g := BoundedContinuousFunction.dist_coe_le_dist
   intro ω
-  have le' : f ω ≤ g ω + nnDist f g := by
+  have le' : f ω ≤ g ω + nnDist f g :=
     calc f ω
      _ ≤ g ω + nnDist (f ω) (g ω) := NNReal.le_add_nnDist (f ω) (g ω)
      _ ≤ g ω + nnDist f g := (add_le_add_iff_left (g ω)).mpr (le_dist ω)
@@ -629,7 +629,8 @@ This section is about bounded convergence theorems for finite measures.
 
 variable {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
 
-/-- A bounded convergence theorem for a finite measure:
+/--
+A bounded convergence theorem for a finite measure:
 If a sequence of bounded continuous non-negative functions are uniformly bounded by a constant
 and tend pointwise to a limit, then their integrals (`MeasureTheory.lintegral`) against the finite
 measure tend to the integral of the limit.

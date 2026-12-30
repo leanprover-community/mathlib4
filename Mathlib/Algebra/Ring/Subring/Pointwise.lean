@@ -44,9 +44,11 @@ section Monoid
 
 variable [Monoid M] [Ring R] [MulSemiringAction M R]
 
-/-- The action on a subring corresponding to applying the action to every element.
+/--
+The action on a subring corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def pointwiseMulAction : MulAction M (Subring R) where
   smul a S := S.map (MulSemiringAction.toRingHom _ _ a)
@@ -94,7 +96,7 @@ theorem smul_sup (a : M) (S T : Subring R) : a • (S ⊔ T) = a • S ⊔ a •
   map_sup _ _ _
 
 theorem smul_closure (a : M) (s : Set R) : a • closure s = closure (a • s) :=
-  RingHom.map_closure _ _
+  map_closure _ _
 
 instance pointwise_central_scalar [MulSemiringAction Mᵐᵒᵖ R] [IsCentralScalar M R] :
     IsCentralScalar M (Subring R) :=

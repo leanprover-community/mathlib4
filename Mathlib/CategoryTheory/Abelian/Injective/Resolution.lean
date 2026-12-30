@@ -28,7 +28,6 @@ When the underlying category is abelian:
   object are homotopy equivalent.
 * `CategoryTheory.injectiveResolutions`: If every object admits an injective resolution, we can
   construct a functor `injectiveResolutions C : C ⥤ HomotopyCategory C`.
-
 * `CategoryTheory.exact_f_d`: `f` and `Injective.d f` are exact.
 * `CategoryTheory.InjectiveResolution.of`: Hence, starting from a monomorphism `X ⟶ J`, where `J`
   is injective, we can apply `Injective.d` repeatedly to obtain an injective resolution of `X`.

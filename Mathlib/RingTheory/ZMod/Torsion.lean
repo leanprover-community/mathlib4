@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 
 import Mathlib.FieldTheory.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Torsion group of `ZMod p` for prime `p`
 
@@ -32,6 +29,6 @@ instance {p : ℕ} [Fact p.Prime] : HasEnoughRootsOfUnity (ZMod p) (p - 1) := by
   refine HasEnoughRootsOfUnity.of_card_le ?_
   have := Nat.card_congr (MulEquiv.subgroupCongr (ZMod.rootsOfUnity_eq_top (p := p))).toEquiv
   rw [this]
-  simp [Fintype.card_units]
+  simp [Nat.card_units]
 
 end ZMod

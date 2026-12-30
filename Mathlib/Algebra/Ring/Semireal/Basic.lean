@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Artie Khovanov. All rights reserved.
+Copyright (c) 2026 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
@@ -20,7 +20,7 @@ and to ring preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 public section

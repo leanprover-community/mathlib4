@@ -5,6 +5,7 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
+public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.RingTheory.MvPolynomial.Basic
@@ -24,19 +25,14 @@ occurring in `φ` have the same weighted degree `m`.
 
 * `weightedTotalDegree' w φ` : the weighted total degree of a multivariate polynomial with respect
   to the weights `w`, taking values in `WithBot M`.
-
 * `weightedTotalDegree w φ` : When `M` has a `⊥` element, we can define the weighted total degree
   of a multivariate polynomial as a function taking values in `M`.
-
 * `IsWeightedHomogeneous w φ m`: a predicate that asserts that `φ` is weighted homogeneous
   of weighted degree `m` with respect to the weights `w`.
-
 * `weightedHomogeneousSubmodule R w m`: the submodule of homogeneous polynomials
   of weighted degree `m`.
-
 * `weightedHomogeneousComponent w m`: the additive morphism that projects polynomials
   onto their summand that is weighted homogeneous of degree `n` with respect to `w`.
-
 * `sum_weightedHomogeneousComponent`: every polynomial is the sum of its weighted homogeneous
   components.
 -/
@@ -79,6 +75,22 @@ theorem weightedTotalDegree'_zero (w : σ → M) :
     weightedTotalDegree' w (0 : MvPolynomial σ R) = ⊥ := by
   simp only [weightedTotalDegree', support_zero, Finset.sup_empty]
 
+theorem weightedTotalDegree'_toMvPolynomial [IsOrderedAddMonoid M] (p : Polynomial R) {i : σ}
+    {w : σ → M} (hw : 0 ≤ w i) :
+    (p.toMvPolynomial i).weightedTotalDegree' w = p.degree.map (· • w i) := by
+  classical
+  have hmono : Monotone (WithBot.map (· • w i : ℕ → M)) := (nsmul_left_monotone hw).withBot_map
+  rw [Polynomial.degree, Finset.max_eq_sup_withBot,
+    Finset.apply_sup_eq_sup_comp_of_linearOrder _ hmono (WithBot.map_bot _)]
+  simp [weightedTotalDegree', Polynomial.support_toMvPolynomial, Function.comp_def,
+    Finsupp.weight_single]
+
+@[simp]
+theorem weightedTotalDegree'_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree' w = p.degree.map (· • w i) :=
+  weightedTotalDegree'_toMvPolynomial p zero_le
+
 section OrderBot
 
 variable [OrderBot M]
@@ -102,10 +114,27 @@ theorem weightedTotalDegree_coe (w : σ → M) (p : MvPolynomial σ R) (hp : p �
     rw [← hm]
     simpa [weightedTotalDegree'] using hm'
 
+theorem weightedTotalDegree_toMvPolynomial [IsOrderedAddMonoid M] {p : Polynomial R} (hp : p ≠ 0)
+    {i : σ} {w : σ → M} (hw : 0 ≤ w i) :
+    (p.toMvPolynomial i).weightedTotalDegree w = p.natDegree • w i := by
+  have hp' : p.toMvPolynomial i ≠ 0 :=
+    (map_ne_zero_iff _ (Polynomial.toMvPolynomial_injective i)).mpr hp
+  rw [← WithBot.coe_inj, ← weightedTotalDegree_coe w _ hp',
+    weightedTotalDegree'_toMvPolynomial p hw, Polynomial.degree_eq_natDegree hp]
+  simp
+
 /-- The `weightedTotalDegree` of the zero polynomial is `⊥`. -/
 theorem weightedTotalDegree_zero (w : σ → M) :
     weightedTotalDegree w (0 : MvPolynomial σ R) = ⊥ := by
   simp only [weightedTotalDegree, support_zero, Finset.sup_empty]
+
+@[simp]
+theorem weightedTotalDegree_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree w = p.natDegree • w i := by
+  by_cases hp : p = 0
+  · simp [hp, weightedTotalDegree_zero, bot_eq_zero]
+  exact weightedTotalDegree_toMvPolynomial hp zero_le
 
 theorem le_weightedTotalDegree (w : σ → M) {φ : MvPolynomial σ R} {d : σ →₀ ℕ}
     (hd : d ∈ φ.support) : weight w d ≤ φ.weightedTotalDegree w :=
@@ -130,7 +159,7 @@ def weightedHomogeneousSubmodule (w : σ → M) (m : M) : Submodule R (MvPolynom
     exact ha (right_ne_zero_of_mul hc)
   zero_mem' _ hd := False.elim (hd <| by simp)
   add_mem' {a} {b} ha hb c hc := by
-    rw [coeff_add, Finsupp.add_apply] at hc
+    rw [coeff_add, add_apply] at hc
     obtain h | h : a.coeff c ≠ 0 ∨ b.coeff c ≠ 0 := by
       contrapose! hc
       simp only [hc, add_zero]
@@ -569,11 +598,11 @@ theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [HasUniqueDi
   ext1 d
   rcases Classical.em (d = 0) with (rfl | hd)
   · simp only [coeff_weightedHomogeneousComponent, ite_eq_left, map_zero, coeff_zero_C]
-  · rw [coeff_weightedHomogeneousComponent, ite_eq_right, coeff_C, ite_eq_right (Ne.symm hd)]
+  · rw [coeff_weightedHomogeneousComponent, ite_eq_right, coeff_C, ite_eq_right hd]
     simp only [weight, LinearMap.toAddMonoidHom_coe, Finsupp.linearCombination_apply, Finsupp.sum,
       sum_eq_zero_iff, Finsupp.mem_support_iff, Ne, smul_eq_zero, not_forall, not_or,
       and_self_left, exists_prop]
-    simp only [DFunLike.ext_iff, Finsupp.coe_zero, Pi.zero_apply, not_forall] at hd
+    simp only [DFunLike.ext_iff, zero_apply, not_forall] at hd
     obtain ⟨i, hi⟩ := hd
     exact ⟨i, hi, hw i⟩
 
@@ -591,8 +620,7 @@ theorem nonTorsionWeight_of [HasUniqueDiv M] (hw : ∀ i : σ, w i ≠ 0) :
 theorem weightedDegree_eq_zero_iff [CanonicallyOrderedAdd M]
     (hw : NonTorsionWeight w) {m : σ →₀ ℕ} :
     weight w m = 0 ↔ ∀ x : σ, m x = 0 := by
-  simp only [weight, Finsupp.linearCombination, LinearMap.toAddMonoidHom_coe, coe_lsum,
-    LinearMap.coe_smulRight, LinearMap.id_coe, id_eq]
+  simp_rw [weight, LinearMap.toAddMonoidHom_coe, linearCombination_apply]
   rw [Finsupp.sum, Finset.sum_eq_zero_iff]
   apply forall_congr'
   intro x

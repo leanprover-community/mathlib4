@@ -42,7 +42,7 @@ vertices `V` and a directed edge `x → ι(s) • x` for each `x : V` and `s : S
 
 ## Examples
 
-* The (left) **Cayley graph** of a group `M` with generators `ι : S → M` is the Schreier graph
+* The (left) *Cayley graph* of a group `M` with generators `ι : S → M` is the Schreier graph
   where `V = M` and the action is left multiplication.
 
 ## Implementation notes
@@ -52,7 +52,7 @@ edges between nodes and so are implemented here as quivers.
 
 ## References
 
-* [Y. Vorobets, *Notes on the Schreier graphs of the Grigorchuk group*][Vorobets2012]
+* {cite "Vorobets2012"}[Y. Vorobets, _Notes on the Schreier graphs of the Grigorchuk group_]
 -/
 
 @[expose] public section

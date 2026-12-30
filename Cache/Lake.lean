@@ -12,6 +12,9 @@ import Lake.Load.Workspace
 import Cache.Cli
 import Cache.Env
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lake's cache, keyed by the mathlib commit
 
@@ -19,8 +22,10 @@ import Cache.Env
 packages in its manifest in the format of Lake's cache (`lake cache`). Every package has an artifact
 scope, and a revision scope for each mathlib commit:
 
-    artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
-    revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl
+```
+artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
+revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl
+```
 
 `<package-revision>` is the revision of the package that mathlib's manifest pins, and the mathlib
 commit for mathlib. `put` uploads with the S3 credentials of `cache put` (`getS3Auth`), which can

@@ -442,12 +442,12 @@ variable [∀ i, Zero (β i)] [∀ (i) (x : β i), Decidable (x ≠ 0)]
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_dfinsuppProd [MulOneClass R] [CommMonoid S] (f : Π₀ i, β i) (g : ∀ i, β i → R →* S) :
     ⇑(f.prod g) = f.prod fun a b => ⇑(g a b) :=
-  coe_finsetProd _ _
+  FunLike.coe_prod _ _
 
 @[to_additive]
 theorem dfinsuppProd_apply [MulOneClass R] [CommMonoid S] (f : Π₀ i, β i) (g : ∀ i, β i → R →* S)
     (r : R) : (f.prod g) r = f.prod fun a b => (g a b) r :=
-  finsetProd_apply _ _ _
+  prod_apply _ _ _
 
 end MonoidHom
 
@@ -473,8 +473,8 @@ theorem dfinsuppSumAddHom_apply [AddZeroClass R] [AddCommMonoid S] [∀ i, AddZe
 @[simp, norm_cast]
 theorem coe_dfinsuppSumAddHom [AddZeroClass R] [AddCommMonoid S] [∀ i, AddZeroClass (β i)]
     (f : Π₀ i, β i) (g : ∀ i, β i →+ R →+ S) :
-    ⇑(sumAddHom g f) = sumAddHom (fun i => (coeFn R S).comp (g i)) f :=
-  map_dfinsuppSumAddHom (coeFn R S) f g
+    ⇑(sumAddHom g f) = sumAddHom (fun i => (FunLike.coeAddMonoidHom (R →+ S)).comp (g i)) f :=
+  map_dfinsuppSumAddHom (FunLike.coeAddMonoidHom (R →+ S)) f g
 
 end AddMonoidHom
 

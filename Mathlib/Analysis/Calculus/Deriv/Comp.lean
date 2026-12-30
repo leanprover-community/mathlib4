@@ -235,18 +235,22 @@ theorem HasDerivWithinAt.comp_of_eq (hh₂ : HasDerivWithinAt h₂ h₂' s' y)
     HasDerivWithinAt (h₂ ∘ h) (h₂' * h') s x := by
   rw [hy] at hh₂; exact hh₂.comp x hh hst
 
-/-- The chain rule.
+/--
+The chain rule.
 
 Note that the function `h₂` is a function on an algebra. If you are looking for the chain rule
-with `h₂` taking values in a vector space, use `HasDerivAt.scomp`. -/
+with `h₂` taking values in a vector space, use `HasDerivAt.scomp`.
+-/
 theorem HasDerivAt.comp (hh₂ : HasDerivAt h₂ h₂' (h x)) (hh : HasDerivAt h h' x) :
     HasDerivAt (h₂ ∘ h) (h₂' * h') x :=
   HasDerivAtFilter.comp hh₂ hh <| hh.continuousAt.tendsto.prodMap <| tendsto_pure_pure _ _
 
-/-- The chain rule.
+/--
+The chain rule.
 
 Note that the function `h₂` is a function on an algebra. If you are looking for the chain rule
-with `h₂` taking values in a vector space, use `HasDerivAt.scomp_of_eq`. -/
+with `h₂` taking values in a vector space, use `HasDerivAt.scomp_of_eq`.
+-/
 theorem HasDerivAt.comp_of_eq
     (hh₂ : HasDerivAt h₂ h₂' y) (hh : HasDerivAt h h' x) (hy : y = h x) :
     HasDerivAt (h₂ ∘ h) (h₂' * h') x := by
@@ -303,7 +307,7 @@ theorem deriv_comp_of_eq (hh₂ : DifferentiableAt 𝕜' h₂ y) (hh : Different
     deriv (h₂ ∘ h) x = deriv h₂ (h x) * deriv h x := by
   subst hy; exact deriv_comp x hh₂ hh
 
-protected nonrec theorem HasDerivAtFilter.iterate {f : 𝕜 → 𝕜} {f' : 𝕜}
+protected theorem HasDerivAtFilter.iterate {f : 𝕜 → 𝕜} {f' : 𝕜}
     (hf : HasDerivAtFilter f f' L) (hL : Tendsto (Prod.map f f) L L) (n : ℕ) :
     HasDerivAtFilter f^[n] (f' ^ n) L := by
   have := hf.hasFDerivAtFilter.iterate hL n

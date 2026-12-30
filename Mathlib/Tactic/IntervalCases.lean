@@ -330,11 +330,13 @@ and if bounds are found,
 splits into separate cases for each possible value of `n`.
 
 As an example, in
+
 ```
 example (n : ℕ) (w₁ : n ≥ 3) (w₂ : n < 5) : n = 3 ∨ n = 4 := by
   interval_cases n
   all_goals simp
 ```
+
 after `interval_cases n`, the goals are `3 = 3 ∨ 3 = 4` and `4 = 3 ∨ 4 = 4`.
 
 You can also explicitly specify a lower and upper bound to use,

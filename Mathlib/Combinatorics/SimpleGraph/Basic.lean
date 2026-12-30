@@ -8,10 +8,9 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.Combinatorics.SimpleGraph.Init
 public import Mathlib.Data.Sym.Sym2.Card
+public import Mathlib.Tactic.CrossRefAttribute
 
-import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Order.CompleteBooleanAlgebra
 
 /-!
 # Simple graphs
@@ -21,13 +20,9 @@ This module defines simple graphs on a vertex type `V` as an irreflexive symmetr
 ## Main definitions
 
 * `SimpleGraph` is a structure for symmetric, irreflexive relations.
-
 * `SimpleGraph.neighborSet` is the `Set` of vertices adjacent to a given vertex.
-
 * `SimpleGraph.commonNeighbors` is the intersection of the neighbor sets of two given vertices.
-
 * `SimpleGraph.incidenceSet` is the `Set` of edges containing a given vertex.
-
 * `CompleteAtomicBooleanAlgebra` instance: Under the subgraph relation, `SimpleGraph` forms a
   `CompleteAtomicBooleanAlgebra`. In other words, this is the complete lattice of spanning subgraphs
   of the complete graph.
@@ -50,9 +45,9 @@ attribute [aesop norm (rule_sets := [SimpleGraph])] irrefl_def
 A variant of the `aesop` tactic for use in the graph library. Changes relative
 to standard `aesop`:
 
-- We use the `SimpleGraph` rule set in addition to the default rule sets.
-- We instruct Aesop's `intro` rule to unfold with `default` transparency.
-- We instruct Aesop to fail if it can't fully solve the goal. This allows us to
+* We use the `SimpleGraph` rule set in addition to the default rule sets.
+* We instruct Aesop's `intro` rule to unfold with `default` transparency.
+* We instruct Aesop to fail if it can't fully solve the goal. This allows us to
   use `aesop_graph` for auto-params.
 -/
 macro (name := aesop_graph) "aesop_graph" c:Aesop.tactic_clause* : tactic =>
@@ -99,6 +94,7 @@ structure SimpleGraph (V : Type u) where
 initialize_simps_projections SimpleGraph (Adj → adj)
 
 attribute [grind ext] SimpleGraph.ext
+attribute [instance] SimpleGraph.symm SimpleGraph.loopless
 
 /-- Constructor for simple graphs using a symmetric irreflexive Boolean function. -/
 @[simps]
@@ -459,7 +455,8 @@ section EdgeSet
 
 variable {G₁ G₂ : SimpleGraph V}
 
-/-- The edges of G consist of the unordered pairs of vertices related by
+/--
+The edges of G consist of the unordered pairs of vertices related by
 `G.Adj`. This is the order embedding; for the edge set of a particular graph, see
 `SimpleGraph.edgeSet`.
 
@@ -473,6 +470,7 @@ def edgeSetEmbedding (V : Type*) : SimpleGraph V ↪o Set (Sym2 V) :=
 
 /-- `G.edgeSet` is the edge set for `G`.
 This is an abbreviation for `edgeSetEmbedding G` that permits dot notation. -/
+@[wikidata Q124247109]
 abbrev edgeSet (G : SimpleGraph V) : Set (Sym2 V) := edgeSetEmbedding V G
 
 @[simp]
@@ -805,7 +803,7 @@ theorem incidenceSet_inter_incidenceSet_subset (h : a ≠ b) :
 theorem incidenceSet_inter_incidenceSet_of_adj (h : G.Adj a b) :
     G.incidenceSet a ∩ G.incidenceSet b = {s(a, b)} := by
   refine (G.incidenceSet_inter_incidenceSet_subset h.ne).antisymm ?_
-  rintro _ (rfl : _ = s(a, b))
+  rintro - (rfl : _ = s(a, b))
   exact ⟨G.mk'_mem_incidenceSet_left_iff.2 h, G.mk'_mem_incidenceSet_right_iff.2 h⟩
 
 theorem adj_of_mem_incidenceSet (h : a ≠ b) (ha : e ∈ G.incidenceSet a)
@@ -1032,6 +1030,9 @@ theorem isCompleteBetween_comm : G.IsCompleteBetween s t ↔ G.IsCompleteBetween
   mpr h _ h₁ _ h₂ := (h h₂ h₁).symm
 
 alias ⟨IsCompleteBetween.symm, _⟩ := isCompleteBetween_comm
+
+instance : Std.Symm G.IsCompleteBetween where
+  symm _ _ := .symm G
 
 theorem IsCompleteBetween.completeBipartiteGraph (V W : Type*) :
     (completeBipartiteGraph V W).IsCompleteBetween (.range .inl) (.range .inr) := by

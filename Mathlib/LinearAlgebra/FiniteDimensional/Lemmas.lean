@@ -38,10 +38,12 @@ section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- The dimension of a strict submodule is strictly bounded by the dimension of the ambient
+/--
+The dimension of a strict submodule is strictly bounded by the dimension of the ambient
 space.
 
-See also `Submodule.length_lt`. -/
+See also `Submodule.length_lt`.
+-/
 theorem finrank_lt [FiniteDimensional K V] {s : Submodule K V} (h : s ≠ ⊤) :
     finrank K s < finrank K V := by
   rw [← s.finrank_quotient_add_finrank, add_comm]
@@ -329,7 +331,6 @@ noncomputable def finsetBasisOfLinearIndependentOfCardEqFinrank {s : Finset V} (
 theorem coe_finsetBasisOfLinearIndependentOfCardEqFinrank {s : Finset V} (hs : s.Nonempty)
     (lin_ind : LinearIndependent K ((↑) : s → V)) (card_eq : s.card = finrank K V) :
     ⇑(finsetBasisOfLinearIndependentOfCardEqFinrank hs lin_ind card_eq) = ((↑) : s → V) := by
-  have : Nonempty s := ⟨⟨hs.choose, hs.choose_spec⟩⟩
   simp [finsetBasisOfLinearIndependentOfCardEqFinrank]
 
 /-- A linear independent set of `finrank K V`-many vectors forms a basis. -/
@@ -381,8 +382,6 @@ theorem Subalgebra.isSimpleOrder_of_finrank (hr : finrank F E = 2) :
     eq_bot_or_eq_top := by
       intro S
       have : FiniteDimensional F E := .of_finrank_eq_succ hr
-      have : FiniteDimensional F S :=
-        FiniteDimensional.finiteDimensional_submodule (Subalgebra.toSubmodule S)
       have : finrank F S ≤ 2 := hr ▸ S.toSubmodule.finrank_le
       have : 0 < finrank F S := finrank_pos_iff.mpr inferInstance
       interval_cases h : finrank F { x // x ∈ S }

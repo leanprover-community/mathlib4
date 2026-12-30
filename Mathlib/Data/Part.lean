@@ -24,6 +24,7 @@ translate back and forth between a partial value with a decidable domain and an 
 ## Main declarations
 
 `Option`-like declarations:
+
 * `Part.none`: The partial value whose domain is `False`.
 * `Part.some a`: The partial value whose domain is `True` and whose value is `a`.
 * `Part.ofOption`: Converts an `Option α` to a `Part α` by sending `none` to `none` and `some a` to
@@ -442,7 +443,7 @@ theorem mem_bind_iff {f : Part α} {g : α → Part β} {b} : b ∈ f.bind g ↔
 `some b`. This is the `Part` analogue of `Option.bind_eq_some_iff`. -/
 theorem bind_eq_some_iff {b : β} {x : Part α} {f : α → Part β} :
     x.bind f = some b ↔ ∃ a, x = some a ∧ f a = some b := by
-  simp only [eq_some_iff, mem_bind_iff]
+  simp [eq_some_iff]
 
 protected theorem Dom.bind {o : Part α} (h : o.Dom) (f : α → Part β) : o.bind f = f (o.get h) := by
   ext b

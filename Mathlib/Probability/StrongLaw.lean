@@ -32,7 +32,7 @@ of Banach-space-valued random variables follows from this case and approximation
 functions. The real version is given in `ProbabilityTheory.strong_law_ae_real`.
 
 We follow the proof by Etemadi
-[Etemadi, *An elementary proof of the strong law of large numbers*][etemadi_strong_law],
+{cite "etemadi_strong_law"}[Etemadi, _An elementary proof of the strong law of large numbers_],
 which goes as follows.
 
 It suffices to prove the result for nonnegative `X`, as one can prove the general result by
@@ -430,7 +430,7 @@ theorem strong_law_aux1 {c : ℝ} (c_one : 1 < c) {ε : ℝ} (εpos : 0 < ε) : 
         rcases eq_zero_or_pos j with (rfl | hj)
         · simp only [Nat.cast_zero]
           simp only [Y, Nat.cast_zero, truncation_zero, variance_zero, mul_zero, le_rfl]
-        apply mul_le_mul_of_nonneg_right _ (variance_nonneg _ _)
+        gcongr
         convert! sum_div_nat_floor_pow_sq_le_div_sq N (Nat.cast_pos.2 hj) c_one using 2
         · simp only [u, Nat.cast_lt]
         · simp only [u, one_div]
@@ -590,7 +590,7 @@ theorem strong_law_aux7 :
 
 end StrongLawNonneg
 
-/-- **Strong law of large numbers**, almost sure version: if `X n` is a sequence of independent
+/-- *Strong law of large numbers*, almost sure version: if `X n` is a sequence of independent
 identically distributed integrable real-valued random variables, then `∑ i ∈ range n, X i / n`
 converges almost surely to `𝔼[X 0]`. We give here the strong version, due to Etemadi, that only
 requires pairwise independence. Superseded by `strong_law_ae`, which works for random variables
@@ -780,7 +780,7 @@ lemma strong_law_ae_of_measurable
   _ < ε := hδ
 
 omit [IsProbabilityMeasure μ] in
-/-- **Strong law of large numbers**, almost sure version: if `X n` is a sequence of independent
+/-- *Strong law of large numbers*, almost sure version: if `X n` is a sequence of independent
 identically distributed integrable random variables taking values in a Banach space,
 then `n⁻¹ • ∑ i ∈ range n, X i` converges almost surely to `𝔼[X 0]`. We give here the strong
 version, due to Etemadi, that only requires pairwise independence. -/
@@ -825,7 +825,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Strong law of large numbers**, Lᵖ version: if `X n` is a sequence of independent
+/-- *Strong law of large numbers*, Lᵖ version: if `X n` is a sequence of independent
 identically distributed random variables in Lᵖ, then `n⁻¹ • ∑ i ∈ range n, X i`
 converges in `Lᵖ` to `𝔼[X 0]`. -/
 theorem strong_law_Lp {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) (X : ℕ → Ω → E)

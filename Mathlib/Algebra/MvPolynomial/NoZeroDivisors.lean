@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 
 import Mathlib.Algebra.MvPolynomial.Division
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multivariate polynomials over integral domains
 
@@ -61,8 +58,12 @@ lemma degreeOf_prod_eq {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ 
       simp [a_not_mem, not_false_eq_true, prod_insert, sum_insert, degreeOf_mul_eq ha
         (by rw [prod_ne_zero_iff]; exact hs), ih hs]
 
-theorem degreeOf_pow_eq (i : σ) (p : MvPolynomial σ R) (n : ℕ) (hp : p ≠ 0) :
+theorem degreeOf_pow_eq (i : σ) (p : MvPolynomial σ R) (n : ℕ) :
     degreeOf i (p ^ n) = n * degreeOf i p := by
+  rcases n.eq_zero_or_pos with rfl | hn
+  · simp
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp [zero_pow hn.ne']
   rw [pow_eq_prod_const, degreeOf_prod_eq (range n) (fun _ ↦ p) (fun _ _ ↦ hp)]
   simp
 
@@ -176,7 +177,7 @@ theorem dvd_smul_X_iff_exists {i : σ} {r : R} (hr : r ≠ 0) :
     by_cases hm : m i = 0
     · left
       ext j
-      simp only [Finsupp.coe_zero, Pi.zero_apply, ← Nat.le_zero]
+      simp only [zero_apply, ← Nat.le_zero]
       by_cases hj : j = i
       · rw [← hm, hj]
       · exact (hmn j).trans (Finsupp.single_eq_of_ne hj).le
