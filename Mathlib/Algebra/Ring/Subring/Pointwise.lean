@@ -9,9 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.Subgroup
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Algebra.Ring.Subsemiring.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Pointwise instances on `Subring`s
 
 This file provides the action `Subring.pointwiseMulAction` which matches the action of
@@ -99,7 +96,7 @@ theorem smul_sup (a : M) (S T : Subring R) : a • (S ⊔ T) = a • S ⊔ a •
   map_sup _ _ _
 
 theorem smul_closure (a : M) (s : Set R) : a • closure s = closure (a • s) :=
-  RingHom.map_closure _ _
+  map_closure _ _
 
 instance pointwise_central_scalar [MulSemiringAction Mᵐᵒᵖ R] [IsCentralScalar M R] :
     IsCentralScalar M (Subring R) :=

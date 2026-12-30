@@ -16,18 +16,18 @@ import Mathlib.Topology.MetricSpace.CauSeqFilter
 # Hensel's lemma on `ℤ_p`
 
 This file proves Hensel's lemma on `ℤ_p`, roughly following Keith Conrad's writeup:
-<http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf>
+{url}`http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf`
 
 Hensel's lemma gives a simple condition for the existence of a root of a polynomial.
 
 The proof and motivation are described in the paper
-[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019].
+{cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_].
 
 ## References
 
-* <http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf>
-* [R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019]
-* <https://en.wikipedia.org/wiki/Hensel%27s_lemma>
+* {url}`http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf`
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/Hensel%27s_lemma`
 
 ## Tags
 
@@ -106,7 +106,7 @@ private theorem a_soln_is_unique {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemir
   let h := z' - a
   obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binom_expansion a h
   simp only [Polynomial.eval_map_algebraMap, Polynomial.derivative_map] at hq
-  have : (F.derivative.aeval a + q * h) * h = 0 := by calc
+  have : (F.derivative.aeval a + q * h) * h = 0 := calc
     _ = F.aeval (a + h) := by rw [hq, ha, zero_add, sq, right_distrib, mul_assoc]
     _ = _ := show F.aeval (a + (z' - a)) = 0 by simp [hz']
   have : h = 0 := by_contra fun hne ↦
@@ -213,7 +213,7 @@ private theorem calc_eval_z' {z z' z1 : ℤ_[p]} (hz' : z' = z - z1) {n} (hz : i
   obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binom_expansion z (-z1)
   have : ‖(↑(F.derivative.aeval z) * (↑(F.aeval z) / ↑(F.derivative.aeval z)) : ℚ_[p])‖ ≤ 1 := by
     rw [norm_mul, PadicInt.norm_coe]; bound
-  have : F.derivative.aeval z * -z1 = -F.aeval z := by
+  have : F.derivative.aeval z * -z1 = -F.aeval z :=
     calc
       F.derivative.aeval z * -z1 =
           F.derivative.aeval z * -((F.aeval z) / (F.derivative.aeval z) : ℚ_[p]).lift h1 := by
@@ -229,7 +229,7 @@ omit hnorm in
 private theorem calc_eval_z'_norm {z z' z1 : ℤ_[p]} {n} (hz : ih n z) {q}
     (heq : F.aeval z' = q * z1 ^ 2)
     (h1 : ‖(↑(F.aeval z) : ℚ_[p]) / ↑(F.derivative.aeval z)‖ ≤ 1) (hzeq : z1 = Padic.lift _ h1) :
-    ‖F.aeval z'‖ ≤ ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ (n + 1) := by
+    ‖F.aeval z'‖ ≤ ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ (n + 1) :=
   calc
     ‖F.aeval z'‖ = ‖q‖ * ‖z1‖ ^ 2 := by simp [heq]
     _ ≤ 1 * ‖z1‖ ^ 2 := by gcongr; apply PadicInt.norm_le_one

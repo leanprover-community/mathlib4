@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.LinearAlgebra.Multilinear.Curry
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Multilinear maps over finite-dimensional spaces
 
 The main results are that multilinear maps over finitely-generated, free modules are
@@ -37,7 +34,6 @@ private theorem free_and_finite_fin (n : ℕ) (N : Fin n → Type*) [∀ i, AddC
     Module.Free R ((Π i, N i) →ₘₗ[R] M₂) ∧ Module.Finite R ((Π i, N i) →ₘₗ[R] M₂) := by
   induction n with
   | zero =>
-    have : IsEmpty (Fin Nat.zero) := inferInstanceAs (IsEmpty (Fin 0))
     exact
       ⟨Module.Free.of_equiv (constLinearEquivOfIsEmpty R _ N M₂),
         Module.Finite.equiv (constLinearEquivOfIsEmpty R _ N M₂)⟩

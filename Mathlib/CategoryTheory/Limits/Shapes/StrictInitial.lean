@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strict initial objects
 
@@ -38,7 +35,7 @@ The dual notion (strict terminal objects) occurs much less frequently in practic
 
 ## References
 
-* https://ncatlab.org/nlab/show/strict+initial+object
+* {url}`https://ncatlab.org/nlab/show/strict+initial+object`
 -/
 
 @[expose] public section
@@ -156,7 +153,6 @@ has strict initial objects. -/
 theorem hasStrictInitialObjects_of_initial_is_strict [HasInitial C]
     (h : ∀ (A) (f : A ⟶ ⊥_ C), IsIso f) : HasStrictInitialObjects C :=
   { out := fun {I A} f hI =>
-      haveI := h A (f ≫ hI.to _)
       ⟨⟨hI.to _ ≫ inv (f ≫ hI.to (⊥_ C)), by rw [← assoc, IsIso.hom_inv_id], hI.hom_ext _ _⟩⟩ }
 
 instance [Quiver.IsThin C] : HasStrictInitialObjects C where
@@ -255,7 +251,6 @@ has strict terminal objects. -/
 theorem hasStrictTerminalObjects_of_terminal_is_strict (I : C) (h : ∀ (A) (f : I ⟶ A), IsIso f) :
     HasStrictTerminalObjects C :=
   { out := fun {I' A} f hI' =>
-      haveI := h A (hI'.from _ ≫ f)
       ⟨⟨inv (hI'.from I ≫ f) ≫ hI'.from I, hI'.hom_ext _ _, by rw [assoc, IsIso.inv_hom_id]⟩⟩ }
 
 instance [Quiver.IsThin C] : HasStrictTerminalObjects C where

@@ -9,9 +9,6 @@ public import Mathlib.Order.ChainCompletePartialOrder
 public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complete Partial Orders
 
@@ -30,7 +27,7 @@ These are partial orders for which every directed set has a least upper bound.
 
 ## References
 
-- {cite "davey_priestley"}[B. A. Davey and H. A. Priestley, Introduction to lattices and order]
+* {cite "davey_priestley"}[B. A. Davey and H. A. Priestley, Introduction to lattices and order]
 
 ## Tags
 
@@ -86,8 +83,8 @@ protected lemma Directed.iSup_le (hf : Directed (· ≤ ·) f) (ha : ∀ i, f i 
 
 instance : ChainCompletePartialOrder α where
   cSup c := sSup c
-  le_cSup c _ := c.isChain'.directedOn.le_sSup
-  cSup_le c _ := c.isChain'.directedOn.sSup_le
+  le_cSup c _ := c.isLEChain'.directedOn.le_sSup
+  cSup_le c _ := c.isLEChain'.directedOn.sSup_le
 
 /-- Scott-continuity takes on a simpler form in complete partial orders. -/
 lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :

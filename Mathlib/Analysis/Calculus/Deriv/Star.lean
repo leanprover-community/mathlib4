@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Star operations on derivatives
 
@@ -49,7 +46,7 @@ protected theorem HasDerivAt.star (h : HasDerivAt f f' x) :
     HasDerivAt (fun x => star (f x)) (star f') x :=
   HasDerivAtFilter.star h
 
-protected nonrec theorem HasStrictDerivAt.star (h : HasStrictDerivAt f f' x) :
+protected theorem HasStrictDerivAt.star (h : HasStrictDerivAt f f' x) :
     HasStrictDerivAt (fun x => star (f x)) (star f') x :=
   HasDerivAtFilter.star h
 

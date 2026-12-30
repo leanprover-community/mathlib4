@@ -10,9 +10,6 @@ public import Mathlib.Order.UpperLower.Basic
 
 import Mathlib.Data.Set.Lattice.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sets closed under directed suprema
 

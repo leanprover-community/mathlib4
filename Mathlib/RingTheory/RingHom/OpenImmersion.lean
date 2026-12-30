@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Standard Open Immersion
 
 We define the property `RingHom.IsStandardOpenImmersion` on ring homomorphisms: it means that the

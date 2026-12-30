@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Euclidean.Angle.Sphere
 public import Mathlib.Geometry.Euclidean.Sphere.SecondInter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2019 Q2
 
@@ -193,7 +190,7 @@ theorem A_ne_A₁ : cfg.A ≠ cfg.A₁ := by
 theorem collinear_PAA₁A₂ : Collinear ℝ ({cfg.P, cfg.A, cfg.A₁, cfg.A₂} : Set Pt) := by
   rw [A₂,
     (cfg.triangleABC.circumsphere.secondInter_collinear cfg.A cfg.A₁).collinear_insert_iff_of_ne
-      (Set.mem_insert _ _) (Set.mem_insert_of_mem _ (Set.mem_insert _ _)) cfg.A_ne_A₁,
+      (by simp) (by simp) cfg.A_ne_A₁,
     Set.insert_comm]
   exact cfg.wbtw_A_P_A₁.collinear
 
@@ -288,11 +285,7 @@ theorem A₁_ne_B : cfg.A₁ ≠ cfg.B := by
   have hBQ₁ : cfg.B ≠ cfg.Q₁ := by rw [← h]; exact cfg.sbtw_Q_A₁_Q₁.ne_right
   have hQQ₁ : cfg.Q ≠ cfg.Q₁ := cfg.sbtw_Q_A₁_Q₁.left_ne_right
   have hBQ₁Q : AffineIndependent ℝ ![cfg.B, cfg.Q₁, cfg.Q] :=
-    hc.affineIndependent_of_mem_of_ne (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
-      (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
-      (Set.mem_insert_of_mem _
-        (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
-      hBQ₁ cfg.Q_ne_B.symm hQQ₁.symm
+    hc.affineIndependent_of_mem_of_ne (by simp) (by simp) (by simp) hBQ₁ cfg.Q_ne_B.symm hQQ₁.symm
   rw [affineIndependent_iff_not_collinear_set] at hBQ₁Q
   refine hBQ₁Q ?_
   rw [← h, Set.pair_comm, Set.insert_comm]
@@ -342,7 +335,7 @@ theorem A₂_ne_C : cfg.A₂ ≠ cfg.C := by
   refine hc.subset ?_
   gcongr
   rw [Set.singleton_subset_iff]
-  exact Set.mem_insert _ _
+  exact Set.mem_insert_self _ _
 
 theorem B₂_ne_B : cfg.B₂ ≠ cfg.B := by rw [← symm_A₂]; exact cfg.symm.A₂_ne_A
 
@@ -372,12 +365,8 @@ theorem two_zsmul_oangle_QPA₂_eq_two_zsmul_oangle_BAA₂ :
     (2 : ℤ) • ∡ cfg.Q cfg.P cfg.A₂ = (2 : ℤ) • ∡ cfg.B cfg.A cfg.A₂ := by
   refine two_zsmul_oangle_of_parallel cfg.QP_parallel_BA ?_
   convert! AffineSubspace.Parallel.refl (k := ℝ) (P := Pt) _ using 1
-  rw [cfg.collinear_PAA₁A₂.affineSpan_eq_of_ne (Set.mem_insert_of_mem _
-    (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
-    (Set.mem_insert_of_mem _ (Set.mem_insert _ _)) cfg.A₂_ne_A,
-      cfg.collinear_PAA₁A₂.affineSpan_eq_of_ne (Set.mem_insert_of_mem _
-    (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
-    (Set.mem_insert _ _) cfg.A₂_ne_P]
+  rw [cfg.collinear_PAA₁A₂.affineSpan_eq_of_ne (by simp) (by simp) cfg.A₂_ne_A,
+    cfg.collinear_PAA₁A₂.affineSpan_eq_of_ne (by simp) (by simp) cfg.A₂_ne_P]
 
 end Oriented
 

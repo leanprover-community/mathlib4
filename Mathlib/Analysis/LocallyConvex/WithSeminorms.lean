@@ -12,11 +12,6 @@ public import Mathlib.Topology.Algebra.FilterBasis
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.MetricSpace.Equicontinuity
 
-import Mathlib.Topology.Algebra.Module.Equiv.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology induced by a family of seminorms
 
@@ -107,8 +102,8 @@ theorem basisSets_univ_mem : univ ∈ p.basisSets :=
   (basisSets_iff _).mpr ⟨∅, _, one_pos, by
     rw [Finset.sup_empty, Seminorm.bot_eq_zero, ball_zero' _ one_pos]⟩
 
-theorem basisSets_nonempty : p.basisSets.Nonempty := by
-  refine nonempty_def.mpr ⟨univ, basisSets_univ_mem _⟩
+theorem basisSets_nonempty : p.basisSets.Nonempty :=
+  nonempty_def.mpr ⟨univ, basisSets_univ_mem _⟩
 
 theorem basisSets_intersect (U V : Set E) (hU : U ∈ p.basisSets) (hV : V ∈ p.basisSets) :
     ∃ z ∈ p.basisSets, z ⊆ U ∩ V := by
@@ -141,7 +136,7 @@ theorem basisSets_add (U) (hU : U ∈ p.basisSets) :
 
 theorem basisSets_neg (U) (hU' : U ∈ p.basisSets) :
     ∃ V ∈ p.basisSets, V ⊆ (fun x : E => -x) ⁻¹' U := by
-  rcases p.basisSets_iff.mp hU' with ⟨s, r, _, hU⟩
+  rcases p.basisSets_iff.mp hU' with ⟨s, r, -, hU⟩
   rw [hU, neg_preimage, neg_ball (s.sup p), neg_zero]
   exact ⟨U, hU', Eq.subset hU⟩
 
@@ -267,7 +262,7 @@ theorem isBounded_sup {p : ι → Seminorm 𝕜 E} {q : ι' → Seminorm 𝕜₂
     (hf : IsBounded p q f) (s' : Finset ι') :
     ∃ (C : ℝ≥0) (s : Finset ι), (s'.sup q).comp f ≤ C • s.sup p := by
   classical
-  obtain rfl | _ := s'.eq_empty_or_nonempty
+  obtain rfl | - := s'.eq_empty_or_nonempty
   · exact ⟨1, ∅, by simp [Seminorm.bot_eq_zero]⟩
   choose fₛ fC hf using hf
   use #s' • s'.sup fC, Finset.biUnion s' fₛ
@@ -293,7 +288,7 @@ structure WithSeminorms (p : SeminormFamily 𝕜 E ι) [topology : TopologicalSp
   topology_eq_withSeminorms : topology = p.moduleFilterBasis.topology
 
 variable (𝕜 E) in
-/-- A topological vector space `E` is **normable** over `𝕜` if its topology is induced by
+/-- A topological vector space `E` is *normable* over `𝕜` if its topology is induced by
 _some_ `𝕜`-seminorm. Note that this does not imply that the space is Hausdorff.
 To endow such a space with a normed space structure with the same topology, use:
 ```
@@ -305,7 +300,7 @@ class IsNormableSpace [topology : TopologicalSpace E] where
   withSeminorms' : ∃ (p : Seminorm 𝕜 E), WithSeminorms (fun (_ : Unit) ↦ p)
 
 variable (𝕜 E) in
-/-- A topological vector space `E` is **polynormable** over `𝕜` if its topology is induced by
+/-- A topological vector space `E` is *polynormable* over `𝕜` if its topology is induced by
 _some_ family of `𝕜`-seminorms. Equivalently, its topology is induced by _all_ its continuous
 seminorm.
 
@@ -628,6 +623,11 @@ noncomputable abbrev IsNormableSpace.toNormedSpace :
   letI : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
   { norm_smul_le c x := (map_smul_eq_mul (IsNormableSpace.seminorm 𝕜 E) c x).le }
 
+/-- A T₀ normable space can be endowed with a norm defining the same topology. -/
+noncomputable abbrev IsNormableSpace.toNormedAddCommGroup [T0Space E] : NormedAddCommGroup E :=
+  letI : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
+  .ofSeparation fun _ hx ↦ (inseparable_zero_iff_norm.2 hx).eq
+
 instance [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsNormableSpace 𝕜 F] :
     IsNormableSpace 𝕜 (E × F) := by
   let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
@@ -677,7 +677,7 @@ theorem WithSeminorms.isVonNBounded_iff_finset_seminorm_bounded {s : Set E} (hp 
   intro h s' hs'
   rcases p.basisSets_iff.mp hs' with ⟨I, r, hr, hs'⟩
   rw [id, hs']
-  rcases h I with ⟨r', _, h'⟩
+  rcases h I with ⟨r', -, h'⟩
   simp_rw [← (I.sup p).mem_ball_zero] at h'
   refine Absorbs.mono_right ?_ h'
   exact (Finset.sup I p).ball_zero_absorbs_ball_zero hr
@@ -947,7 +947,7 @@ protected theorem congr {p : SeminormFamily 𝕜 E ι} {q : SeminormFamily 𝕜 
   clear hp t
   refine le_antisymm ?_ ?_ <;>
   rw [← continuous_id_iff_le] <;>
-  refine continuous_of_isBounded (.mk (topology := _) rfl) (.mk (topology := _) rfl)
+  exact continuous_of_isBounded (.mk (topology := _) rfl) (.mk (topology := _) rfl)
     LinearMap.id (by assumption)
 
 protected theorem finset_sups {p : SeminormFamily 𝕜 E ι} [TopologicalSpace E]
@@ -1123,7 +1123,7 @@ theorem WithSeminorms.toLocallyConvexSpace {p : SeminormFamily 𝕜 E ι} (hp : 
   · intro s hs
     change s ∈ Set.iUnion _ at hs
     simp_rw [Set.mem_iUnion, Set.mem_singleton_iff] at hs
-    rcases hs with ⟨I, r, _, rfl⟩
+    rcases hs with ⟨I, r, -, rfl⟩
     exact convex_ball _ _ _
 
 /--

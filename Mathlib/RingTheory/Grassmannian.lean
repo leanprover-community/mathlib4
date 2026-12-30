@@ -8,16 +8,13 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Grassmannians
 
 ## Main definitions
 
 * `Module.Grassmannian`: `G(k, M; R)` is the `k`ᵗʰ Grassmannian of the `R`-module `M`. It is defined
-  to be the set of submodules of `M` whose **quotient** is locally free of rank `k`. Note that there
+  to be the set of submodules of `M` whose *quotient* is locally free of rank `k`. Note that there
   is another convention in literature where the `k`ᵗʰ Grassmannian would instead be `k`-dimensional
   subspaces of a given vector space over a field. See implementation notes below.
 
@@ -28,9 +25,9 @@ set_option doc.verso.suggestions false
 
 In the literature, two conventions exist:
 
-1. The `k`ᵗʰ Grassmannian parametrises `k`-dimensional **subspaces** of a given finite-dimensional
+1. The `k`ᵗʰ Grassmannian parametrises `k`-dimensional *subspaces* of a given finite-dimensional
    vector space over a field.
-2. The `k`ᵗʰ Grassmannian parametrises **quotients** that are locally free of rank `k`, of a given
+2. The `k`ᵗʰ Grassmannian parametrises *quotients* that are locally free of rank `k`, of a given
    module over a ring.
 
 For the purposes of Algebraic Geometry, the first definition here cannot be generalised to obtain
@@ -129,7 +126,7 @@ def map (N : G(k, (A ⊗[R] M); A)) : G(k, (B ⊗[R] M); B) :=
   { toSubmodule := (baseChangeMkQ B N.toSubmodule).ker
     finite_quotient := Module.Finite.equiv equiv.symm
     projective_quotient := Module.Projective.of_equiv equiv.symm
-    rankAtStalk_eq p := by
+    rankAtStalk_eq p :=
       calc
         _ = rankAtStalk (R := B) (B ⊗[A] ((A ⊗[R] M) ⧸ N.toSubmodule)) p := by
           simpa using congrArg (fun g => g p) <| Module.rankAtStalk_eq_of_equiv equiv

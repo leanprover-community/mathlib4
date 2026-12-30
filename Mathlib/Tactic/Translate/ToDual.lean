@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.Translate.TagUnfoldBoundary
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `@[to_dual]` attribute.
 
@@ -212,6 +209,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("coframe", ["Frame"]),
   ("epigraph", ["Hypograph"]),
   ("hypograph", ["Epigraph"]),
+  ("submartingale", ["Supermartingale"]),
+  ("supermartingale", ["Submartingale"]),
 
   ("epi", ["Mono"]),
   /- `mono` can also refer to monotone, so we don't translate it. -/

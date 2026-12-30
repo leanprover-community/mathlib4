@@ -274,7 +274,7 @@ end Casts
 
 /--
 A version of `Rat.casesOn` that uses `/` instead of `Rat.mk'`. Use as
-```lean
+```code lean
 cases r with
 | div p q nonzero coprime =>
 ```

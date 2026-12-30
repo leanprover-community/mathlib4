@@ -12,9 +12,6 @@ public meta import Batteries.Linter -- shake: keep
 public meta import Lean.Linter.Deprecated
 public import Mathlib.Tactic.DeclarationNames
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linters for Mathlib
 

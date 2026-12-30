@@ -13,9 +13,6 @@ import Mathlib.RepresentationTheory.Maschke
 import Mathlib.RepresentationTheory.Rep.Iso
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Applications of Maschke's theorem
 
@@ -93,7 +90,6 @@ a `k`-vector space of dimension `1`.
 -/
 lemma simple_iff_end_is_rank_one [NeZero (Nat.card G : k)] (V : FDRep k G) :
     Simple V ↔ Module.finrank k (V ⟶ V) = 1 := by
-  have : Finite G := Nat.finite_of_card_ne_zero fun h ↦ NeZero.ne (Nat.card G : k) (by simp [h])
   refine ⟨fun _ ↦ finrank_endomorphism_simple_eq_one k V, fun h ↦ ?_⟩
   refine { mono_isIso_iff_nonzero {W} f _ := ⟨fun hf habs ↦ ?_, fun hf ↦ ?_⟩ }
   · rw [habs, isIsoZero_iff_source_target_isZero] at hf
@@ -126,7 +122,8 @@ lemma simple_iff_char_is_norm_one [CharZero k] [Fintype G] (V : FDRep k G) :
     Simple V ↔ ∑ g : G, V.character g * V.character g⁻¹ = Nat.card G := by
   have := invertibleOfNonzero (NeZero.ne (Nat.card G : k))
   constructor <;> intro h
-  · symm; simpa [Nonempty.intro (Iso.refl V), inv_mul_eq_one₀] using char_orthonormal V V
+  · symm; simpa [Nonempty.intro (Iso.refl V), inv_mul_eq_one₀, Nat.card_eq_fintype_card]
+      using char_orthonormal V V
   · have eq := V.scalar_product_char_eq_finrank_equivariant V
     rw [h, inv_mul_cancel_of_invertible] at eq
     rw [simple_iff_end_is_rank_one, ← Nat.cast_inj (R := k), ← eq, Nat.cast_one]

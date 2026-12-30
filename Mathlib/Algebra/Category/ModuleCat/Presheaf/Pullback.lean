@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pullback of presheaves of modules
 
@@ -93,7 +90,7 @@ lemma pullbackObjIsDefined_eq_top :
   simp only [Pi.top_apply, Prop.top_eq_true, iff_true]
   apply leftAdjointObjIsDefined_of_isColimit
     M.isColimitFreeYonedaCoproductsCokernelCofork
-  rintro (_ | _)
+  rintro (- | -)
   all_goals
     apply leftAdjointObjIsDefined_colimit _
       (fun _ ↦ pullbackObjIsDefined_free_yoneda _ _)

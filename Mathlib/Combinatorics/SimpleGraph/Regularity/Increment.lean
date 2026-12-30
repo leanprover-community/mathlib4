@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Chunk
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Energy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Increment partition for Szemerédi Regularity Lemma
 
@@ -51,7 +48,7 @@ local notation3 "m" => (card α / stepBound #P.parts : ℕ)
 
 namespace SzemerediRegularity
 
-/-- The **increment partition** in Szemerédi's Regularity Lemma.
+/-- The *increment partition* in Szemerédi's Regularity Lemma.
 
 If an equipartition is _not_ uniform, then the increment partition is a (much bigger) equipartition
 with a slightly higher energy. This is helpful since the energy is bounded by a constant (see
@@ -113,7 +110,7 @@ private lemma pairwiseDisjoint_distinctPairs :
       (distinctPairs hP G ε) := by
   simp +unfoldPartialApp only [distinctPairs, Set.PairwiseDisjoint,
     Function.onFun, Finset.disjoint_left, mem_product]
-  rintro ⟨⟨s₁, s₂⟩, hs⟩ _ ⟨⟨t₁, t₂⟩, ht⟩ _ hst ⟨u, v⟩ huv₁ huv₂
+  rintro ⟨⟨s₁, s₂⟩, hs⟩ - ⟨⟨t₁, t₂⟩, ht⟩ - hst ⟨u, v⟩ huv₁ huv₂
   rw [mem_offDiag] at hs ht
   obtain ⟨a, ha⟩ := Finpartition.nonempty_of_mem_parts _ huv₁.1
   obtain ⟨b, hb⟩ := Finpartition.nonempty_of_mem_parts _ huv₁.2

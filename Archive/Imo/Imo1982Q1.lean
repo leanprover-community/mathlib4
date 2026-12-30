@@ -9,9 +9,6 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Data.PNat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 1982 Q1
 
@@ -81,7 +78,7 @@ lemma superhomogeneous {m n : ℕ+} : ↑n * f m ≤ f (n * m) := by
   | one => simp
   | succ n' ih =>
     calc
-    ↑(n' + 1) * f m = ↑n' * f m + f m := by rw [PNat.add_coe, add_mul, PNat.val_ofNat, one_mul]
+    ↑(n' + 1) * f m = ↑n' * f m + f m := by rw [PNat.val_add, add_mul, PNat.val_ofNat, one_mul]
     _ ≤ f (n' * m) + f m := by gcongr
     _ ≤ f (n' * m + m) := hf.superadditive
     _ = f ((n' + 1) * m) := by congr; rw [add_mul, one_mul]
@@ -97,7 +94,7 @@ lemma part_1 : 660 ≤ f (1980) := by
   exact hf.le_mul_three_apply 660
 
 lemma part_2 : f 1980 ≤ 660 := by
-  have h : 5 * f 1980 + 33 * f 3 ≤ 5 * 660 + 33 := by
+  have h : 5 * f 1980 + 33 * f 3 ≤ 5 * 660 + 33 :=
     calc (5 : ℕ+) * f 1980 + (33 : ℕ+) * f 3 ≤ f (5 * 1980 + 33 * 3) := by apply hf.superlinear
     _ = f 9999 := rfl
     _ = 5 * 660 + 33 := by rw [hf.f_9999]

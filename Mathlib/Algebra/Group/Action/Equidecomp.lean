@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Logic.Equiv.PartialEquiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equidecompositions
 
@@ -184,7 +181,7 @@ variable [Group G] [MulAction G X]
 open scoped Classical in
 theorem IsDecompOn.of_leftInvOn {f g : X → X} {A : Set X} {S : Finset G}
     (hf : IsDecompOn f A S) (h : LeftInvOn g f A) : IsDecompOn g (f '' A) S⁻¹ := by
-  rintro _ ⟨a, ha, rfl⟩
+  rintro - ⟨a, ha, rfl⟩
   rcases hf a ha with ⟨γ, γ_mem, hγ⟩
   use γ⁻¹, Finset.inv_mem_inv γ_mem
   rw [hγ, inv_smul_smul, ← hγ, h ha]

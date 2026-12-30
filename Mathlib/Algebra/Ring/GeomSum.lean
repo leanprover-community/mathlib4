@@ -11,9 +11,6 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.GrindInstances
 import Mathlib.Algebra.Ring.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial sums of geometric series in a ring
 
@@ -38,7 +35,7 @@ variable [Semiring R] [Semiring S] {x y : R}
 
 lemma geom_sum_succ {x : R} {n : ℕ} :
     ∑ i ∈ range (n + 1), x ^ i = (x * ∑ i ∈ range n, x ^ i) + 1 := by
-  simp only [mul_sum, ← pow_succ', sum_range_succ', pow_zero]
+  simp [mul_sum, ← pow_succ', sum_range_succ']
 
 lemma geom_sum_succ' {x : R} {n : ℕ} :
     ∑ i ∈ range (n + 1), x ^ i = x ^ n + ∑ i ∈ range n, x ^ i :=
@@ -288,7 +285,7 @@ protected lemma Commute.geom_sum₂_Ico_mul (h : Commute x y) {m n : ℕ}
     have hp := Commute.pow_pow (Commute.op h.symm) (n - 1 - k) k
     simpa [Commute, SemiconjBy] using hp
   simp only [this]
-  convert (Commute.op h).mul_geom_sum₂_Ico hmn
+  exact (Commute.op h).mul_geom_sum₂_Ico hmn
 
 lemma geom_sum_Ico_mul (x : R) {m n : ℕ} (hmn : m ≤ n) :
     (∑ i ∈ Finset.Ico m n, x ^ i) * (x - 1) = x ^ n - x ^ m := by

@@ -14,7 +14,7 @@ This file defines the grade reversal and grade involution functions on multivect
 `involute`.
 Together, these operations compose to form the "Clifford conjugate", hence the name of this file.
 
-https://en.wikipedia.org/wiki/Clifford_algebra#Antiautomorphisms
+{url}`https://en.wikipedia.org/wiki/Clifford_algebra#Antiautomorphisms`
 
 ## Main definitions
 
@@ -142,8 +142,8 @@ theorem reverse_comp_involute :
   induction x using CliffordAlgebra.induction with
   | algebraMap => simp
   | ι => simp
-  | mul a b ha hb => simp only [ha, hb, reverse.map_mul, map_mul]
-  | add a b ha hb => simp only [ha, hb, reverse.map_add, map_add]
+  | mul a b ha hb => simp [ha, hb]
+  | add a b ha hb => simp [ha, hb, reverse.map_add]
 
 /-- `CliffordAlgebra.reverse` and `CliffordAlgebra.involute` commute. Note that the composition
 is sometimes referred to as the "clifford conjugate". -/
@@ -157,20 +157,20 @@ theorem reverse_involute :
 end Reverse
 
 /-!
-### Statements about conjugations of products of lists
+## Statements about conjugations of products of lists
 -/
 
 section List
 
-/-- Taking the reverse of the product a list of $n$ vectors lifted via `ι` is equivalent to
+/-- Taking the reverse of the product a list of `n` vectors lifted via `ι` is equivalent to
 taking the product of the reverse of that list. -/
 theorem reverse_prod_map_ι :
     ∀ l : List M, reverse (l.map <| ι Q).prod = (l.map <| ι Q).reverse.prod
   | [] => by simp
   | x::xs => by simp [reverse_prod_map_ι xs]
 
-/-- Taking the involute of the product a list of $n$ vectors lifted via `ι` is equivalent to
-premultiplying by ${-1}^n$. -/
+/-- Taking the involute of the product a list of `n` vectors lifted via `ι` is equivalent to
+premultiplying by $`{-1}^n`. -/
 theorem involute_prod_map_ι :
     ∀ l : List M, involute (l.map <| ι Q).prod = (-1 : R) ^ l.length • (l.map <| ι Q).prod
   | [] => by simp
@@ -179,7 +179,7 @@ theorem involute_prod_map_ι :
 end List
 
 /-!
-### Statements about `Submodule.map` and `Submodule.comap`
+## Statements about `Submodule.map` and `Submodule.comap`
 -/
 
 section Submodule
@@ -290,7 +290,7 @@ theorem reverse_mem_evenOdd_iff {x : CliffordAlgebra Q} {n : ZMod 2} :
 end Submodule
 
 /-!
-### Related properties of the even and odd submodules
+## Related properties of the even and odd submodules
 
 TODO: show that these are `iff`s when `Invertible (2 : R)`.
 -/

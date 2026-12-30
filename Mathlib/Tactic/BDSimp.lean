@@ -14,6 +14,10 @@ import Mathlib.Init
 depended-on positions.
 -/
 
+deprecated_module "Support for `bdsimp` has been dropped: manually enable
+`set_option backward.defeqAttrib.useBackward true` if you need this functionality."
+(since := "2026-12-25")
+
 public meta section
 
 open Lean.Parser.Tactic
@@ -26,7 +30,7 @@ reflexivity, while `dsimp` requires the proof to hold at `.instances` transparen
 This tactic is a temporary workaround.
 `bdsimp` also rewrites in depended-on positions, which means the result can fail to typecheck at
 the expected `.instances` transparency level. For example:
-```lean
+```code lean
 @[expose] def two := 2
 @[defeq] lemma two_eq : two = 2 := by rfl
 instance : NeZero two := inferInstanceAs (NeZero 2)
@@ -38,6 +42,8 @@ example (x : Fin two) : x * 0 = 0 := by
 
 This tactic supports all options supported by `dsimp`.
 -/
+@[deprecated "Use `set_option backward.defeqAttrib.useBackward true in dsimp` instead."
+  (since := "2026-12-25")]
 syntax (name := bdsimp) "bdsimp" optConfig (discharger)? (&" only")?
   (" [" withoutPosition((simpErase <|> simpLemma),*,?) "]")? (location)? : tactic
 

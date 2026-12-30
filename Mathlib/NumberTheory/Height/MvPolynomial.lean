@@ -171,7 +171,7 @@ theorem logHeight_linearMap_apply_le (A : ι' × ι → K) (x : ι → K) :
   · suffices 0 ≤ logHeight A + logHeight x by simp
     positivity
   simp only [logHeight_eq_log_mulHeight]
-  have : (Nat.card ι : ℝ) ^ totalWeight K ≠ 0 := by simp
+  have : (Nat.card ι : ℝ) ^ totalWeight K ≠ 0 := by simp [Nat.card_pos.ne']
   pull (disch := first | assumption | positivity) log
   exact (log_le_log <| by positivity) <| mulHeight_linearMap_apply_le ..
 
@@ -510,7 +510,7 @@ theorem logHeight_eval_ge {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
   rcases isEmpty_or_nonempty ι'
   · simp [show q = 0 from Subsingleton.elim .., mulHeight_eval_ge_aux p h,
       max_mulHeightBound_zero_one_eq_one K ι (ι × ι')]
-  have : (Nat.card ι' : ℝ) ^ totalWeight K ≠ 0 := by simp
+  have : (Nat.card ι' : ℝ) ^ totalWeight K ≠ 0 := by simp [Nat.card_pos.ne']
   pull (disch := first | assumption | positivity) log
   exact (log_le_log <| by positivity) <| mulHeight_eval_ge hq p h
 
@@ -536,7 +536,7 @@ theorem logHeight_eval_ge' {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
 end Height
 
 /-!
-## Bounds for the height of ![x*y, x+y, 1]
+## Bounds for the height of `![x*y, x+y, 1]`
 
 We show that the multiplicative height of `![a*c, a*d + b*c, b*d]` is bounded from above and from
 below by a positive constant times the product of the multiplicative heights of `![a, b]` and

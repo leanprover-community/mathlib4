@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Von Neumann Mean Ergodic Theorem in a Hilbert Space
 
@@ -31,7 +28,7 @@ open scoped Topology
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
 
-/-- **Von Neumann Mean Ergodic Theorem**, a version for a normed space.
+/-- *Von Neumann Mean Ergodic Theorem*, a version for a normed space.
 
 Let `f : E → E` be a contracting linear self-map of a normed space.
 Let `S` be the subspace of fixed points of `f`.
@@ -82,7 +79,7 @@ variable [InnerProductSpace 𝕜 E] [CompleteSpace E]
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **Von Neumann Mean Ergodic Theorem** for an operator in a Hilbert space.
+/-- *Von Neumann Mean Ergodic Theorem* for an operator in a Hilbert space.
 For a contracting continuous linear self-map `f : E →L[𝕜] E` of a Hilbert space, `‖f‖ ≤ 1`,
 the Birkhoff averages
 ```

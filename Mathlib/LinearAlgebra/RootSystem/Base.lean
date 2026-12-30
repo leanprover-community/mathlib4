@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Chain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases for root pairings / systems
 
@@ -199,7 +196,7 @@ private lemma map_aux_pos [DecidableEq ι₂] (s : Finset ι) {f : ι → M} {f�
     f₂ i ∈ AddSubmonoid.closure (f₂ '' (s.image e₁)) := by
   have aux₁ : f (e₁.symm i) = e₂.symm (f₂ i) := by have := congr($he (e₁.symm i)); simp_all
   have aux₂ : AddSubmonoid.closure (f₂ '' e₁ '' s) = (AddSubmonoid.closure (f '' s)).map e₂ := by
-    rw [AddMonoidHom.map_mclosure, ← image_comp, ← image_comp, he]
+    rw [AddSubmonoid.map_closure, ← image_comp, ← image_comp, he]
   aesop
 
 private lemma map_aux_neg [DecidableEq ι₂] (s : Finset ι) {f : ι → M} {f₂ : ι₂ → M₂}
@@ -208,7 +205,7 @@ private lemma map_aux_neg [DecidableEq ι₂] (s : Finset ι) {f : ι → M} {f�
     -f₂ i ∈ AddSubmonoid.closure (f₂ '' (s.image e₁)) := by
   have aux₁ : f (e₁.symm i) = e₂.symm (f₂ i) := by have := congr($he (e₁.symm i)); simp_all
   have aux₂ : AddSubmonoid.closure (f₂ '' e₁ '' s) = (AddSubmonoid.closure (f '' s)).map e₂ := by
-    rw [AddMonoidHom.map_mclosure, ← image_comp, ← image_comp, he]
+    rw [AddSubmonoid.map_closure, ← image_comp, ← image_comp, he]
   aesop
 
 /-- The push forward of a base along an equivalence. -/
@@ -410,7 +407,7 @@ lemma sub_notMem_range_root
   let f : ι → ℤ := fun k ↦ if k = i then 1 else if k = j then -1 else 0
   have hf : ∑ k ∈ b.support, f k • P.root k = P.root i - P.root j := by
     have : {i, j} ⊆ b.support := by aesop (add simp Finset.insert_subset_iff)
-    rw [← Finset.sum_subset (s₁ := {i, j}) (s₂ := b.support) (by lia) (by aesop),
+    rw [← Finset.sum_subset (s₁ := {i, j}) (s₂ := b.support) (by lia -filterFacts) (by aesop),
       Finset.sum_insert (by grind), Finset.sum_singleton]
     simp [f, hij, sub_eq_add_neg]
   intro contra
@@ -772,7 +769,7 @@ lemma exists_eq_sum_and_forall_sum_mem_of_isPos {i : ι} (hi : b.IsPos i) :
   · by_cases hm : m < n
     · have : m = (⟨m, hm⟩ : Fin n).castSucc := rfl
       rw [this, Fin.sum_Iic_castSucc]
-      simp only [Fin.snoc_castSucc, h₄]
+      simp [h₄]
     · replace hm : m = n := by lia
       replace hm : Finset.Iic m = Finset.univ := by ext; simp [hm, Fin.le_def, Fin.is_le]
       simp [hm, Fin.sum_univ_castSucc, ← h₃, ← h₁]
