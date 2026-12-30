@@ -246,11 +246,6 @@ lemma sum_eq_zero_iff_forall_eq (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α 
     ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j :=
   sum_eq_zero_iff_isConst hp hζ α
 
-@[deprecated sum_eq_zero_iff_isConst +typeChanged (since := "2026-12-29")]
-lemma sum_eq_zero_iff_forall_eq (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℚ) :
-    ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j :=
-  sum_eq_zero_iff_isConst hp hζ α
-
 /-- Variant of `sum_eq_zero_iff_isConst` with integer coefficients. -/
 lemma sum_eq_zero_iff_isConst_int (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℤ) :
     ∑ i, α i * ζ ^ i.val = 0 ↔ Function.IsConst α := by
