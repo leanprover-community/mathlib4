@@ -6,6 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
+public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 public import Mathlib.CategoryTheory.LiftingProperties.Over
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
@@ -29,7 +30,7 @@ public section
 
 universe v u
 
-open CategoryTheory
+open CategoryTheory Limits
 
 variable {C : Type u} [Category.{v} C] (S : C)
 
@@ -64,6 +65,28 @@ instance {X Y : Over S} (f : X ⟶ Y) [Cofibration f] : Cofibration f.left := by
 
 instance {X Y : Under S} (f : X ⟶ Y) [Cofibration f] : Cofibration f.right := by
   rwa [← cofibrations_under_iff]
+
+instance {X Y : Under S} (f : X.right ⟶ Y.right) (hf : X.hom ≫ f = Y.hom) [Cofibration f] :
+    Cofibration (Under.homMk f hf) := by
+  simpa [cofibrations_under_iff]
+
+instance {X Y : Over S} (f : X.left ⟶ Y.left) (hf : f ≫ Y.hom = X.hom) [Cofibration f] :
+    Cofibration (Over.homMk f hf) := by
+  simpa [cofibrations_over_iff]
+
+instance [(cofibrations (Over S)).IsMultiplicative] [(cofibrations (Over S)).RespectsIso]
+    [HasInitial C] {X : C} (f : X ⟶ S) [IsCofibrant X] : IsCofibrant (Over.mk f) := by
+  let T := Over.mk (initial.to S)
+  -- this should be moved
+  have hT : IsInitial T :=
+    IsInitial.ofUniqueHom (fun Y ↦ Over.homMk (initial.to _)) (by cat_disch)
+  have := isCofibrant_of_isInitial hT
+  exact isCofibrant_of_cofibration (Over.homMk (initial.to X) : T ⟶ Over.mk f)
+
+instance [(cofibrations (Under S)).RespectsIso]
+    {X : C} (f : S ⟶ X) [Cofibration f] : IsCofibrant (Under.mk f) := by
+  rwa [isCofibrant_iff_of_isInitial (Under.homMk f) Under.mkIdInitial,
+    cofibrations_under_iff]
 
 instance [(cofibrations C).IsStableUnderRetracts] :
     (cofibrations (Over S)).IsStableUnderRetracts := by
@@ -106,6 +129,28 @@ instance {X Y : Over S} (f : X ⟶ Y) [Fibration f] : Fibration f.left := by
 
 instance {X Y : Under S} (f : X ⟶ Y) [Fibration f] : Fibration f.right := by
   rwa [← fibrations_under_iff]
+
+instance {X Y : Over S} (f : X.left ⟶ Y.left) (hf : f ≫ Y.hom = X.hom) [Fibration f] :
+    Fibration (Over.homMk f hf) := by
+  simpa [fibrations_over_iff]
+
+instance {X Y : Under S} (f : X.right ⟶ Y.right) (hf : X.hom ≫ f = Y.hom) [Fibration f] :
+    Fibration (Under.homMk f hf) := by
+  simpa [fibrations_under_iff]
+
+instance [(fibrations (Under S)).IsMultiplicative] [(fibrations (Under S)).RespectsIso]
+    [HasTerminal C] {X : C} (f : S ⟶ X) [IsFibrant X] : IsFibrant (Under.mk f) := by
+  let T := Under.mk (terminal.from S)
+  -- this should be moved
+  have hT : IsTerminal T :=
+    IsTerminal.ofUniqueHom (fun Y ↦ Under.homMk (terminal.from _)) (by cat_disch)
+  have := isFibrant_of_isTerminal hT
+  exact isFibrant_of_fibration (Under.homMk (terminal.from X) : _ ⟶ T)
+
+instance [(fibrations (Over S)).RespectsIso]
+    {X : C} (f : X ⟶ S) [Fibration f] : IsFibrant (Over.mk f) := by
+  rwa [isFibrant_iff_of_isTerminal (Over.homMk f) Over.mkIdTerminal,
+    fibrations_over_iff]
 
 instance [(fibrations C).IsStableUnderRetracts] :
     (fibrations (Over S)).IsStableUnderRetracts := by

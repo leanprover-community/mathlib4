@@ -39,12 +39,14 @@ lemma exists_rightHomotopyRel_of_isIso
   obtain ⟨g, hg⟩ := map_surjective_of_isLocalization L _ _ (inv (L.map f))
   exact ⟨g, by simp only [RightHomotopyRel.iff_map_eq L]; cat_disch⟩
 
-lemma strong_deformation_retract_of_cofibration_of_weakEquivalence
+lemma strong_deformation_retract_of_isIso
     {X Y : C} [IsCofibrant X] [IsFibrant X] [IsCofibrant Y] [IsFibrant Y]
-    (f : X ⟶ Y) [Cofibration f] [WeakEquivalence f] :
-    ∃ (g : Y ⟶ X) (h₁ : f ≫ g = 𝟙 X),
-      RightHomotopyRel (𝟙 (Under.mk (𝟙 X)))
-        (Under.homMk (V := Under.mk f) f ≫ Under.homMk g) := sorry
+    (f : X ⟶ Y) [Cofibration f] (_ : IsIso (L.map f) := by infer_instance) :
+    ∃ (g : Y ⟶ X) (_ : f ≫ g = 𝟙 X),
+      RightHomotopyRel
+        (Under.homMk (V := Under.mk (𝟙 X)) g ≫ Under.homMk (V := Under.mk f) f)
+        (𝟙 (Under.mk f)) := by
+  sorry
 
 lemma weakEquivalence_of_isIso {X Y : C} (f : X ⟶ Y) (hf : IsIso (L.map f) := by infer_instance) :
     WeakEquivalence f := by
@@ -69,7 +71,25 @@ lemma weakEquivalence_of_isIso {X Y : C} (f : X ⟶ Y) (hf : IsIso (L.map f) := 
     rw [← Φ.fac, ← Ψ.fac]
     infer_instance
   obtain ⟨_, _, _⟩ := h
-  sorry
+  obtain ⟨g, hg₁, hg₂⟩ := strong_deformation_retract_of_isIso L f
+  rw [← leftHomotopyRel_iff_rightHomotopyRel] at hg₂
+  obtain ⟨P, _, ⟨h⟩⟩ := hg₂.exists_good_cylinder
+  have Φ := (trivialCofibrations C).factorizationData (fibrations C) f
+  let p' : Under.mk Φ.i ⟶ Under.mk f := Under.homMk Φ.p
+  obtain ⟨l, h', h₁⟩ :=
+    h.covering_homotopy p' (Under.homMk (g ≫ Φ.i) (by simp [reassoc_of% hg₁])) (by cat_disch)
+  have r : RetractArrow f Φ.i :=
+    { i := Arrow.homMk (𝟙 X) l.right (by simp [dsimp% l.w])
+      r := Arrow.homMk (𝟙 X) Φ.p
+      retract := by
+        ext
+        · simp
+        · replace h₁ := (Under.forget _).congr_map h₁
+          have h₂ := (Under.forget _).congr_map h'.h₁
+          have h₃ := (Under.forget _).congr_map h.h₁
+          dsimp [p'] at h₁ h₂ h₃
+          simp [← reassoc_of% h₂, h₁, h₃] }
+  exact r.weakEquivalence
 
 lemma weakEquivalence_iff_isIso {X Y : C} (f : X ⟶ Y) :
     WeakEquivalence f ↔ IsIso (L.map f) :=

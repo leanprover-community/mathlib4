@@ -48,6 +48,17 @@ lemma isCofibrant_of_cofibration [(cofibrations C).IsStableUnderComposition]
   rw [Subsingleton.elim (initial.to Y) (initial.to X ≫ i)]
   infer_instance
 
+lemma isCofibrant_of_isInitial [(cofibrations C).RespectsIso]
+    [(cofibrations C).ContainsIdentities]
+    {X : C} (hX : IsInitial X) :
+    IsCofibrant X := by
+  rw [isCofibrant_iff_of_isInitial (𝟙 X) hX, cofibration_iff]
+  apply MorphismProperty.id_mem
+
+instance [(cofibrations C).ContainsIdentities] : IsCofibrant (⊥_ C) := by
+  rw [isCofibrant_iff, show initial.to (⊥_ C) = 𝟙 _ by cat_disch, cofibration_iff]
+  apply MorphismProperty.id_mem
+
 section
 
 variable (X Y : C) [(cofibrations C).IsStableUnderCobaseChange] [HasBinaryCoproduct X Y]
@@ -95,6 +106,17 @@ lemma isFibrant_of_fibration [(fibrations C).IsStableUnderComposition]
   rw [isFibrant_iff] at hY ⊢
   rw [Subsingleton.elim (terminal.from X) (p ≫ terminal.from Y)]
   infer_instance
+
+lemma isFibrant_of_isTerminal [(fibrations C).RespectsIso]
+    [(fibrations C).ContainsIdentities]
+    {X : C} (hX : IsTerminal X) :
+    IsFibrant X := by
+  rw [isFibrant_iff_of_isTerminal (𝟙 X) hX, fibration_iff]
+  apply MorphismProperty.id_mem
+
+instance [(fibrations C).ContainsIdentities] : IsFibrant (⊤_ C) := by
+  rw [isFibrant_iff, show terminal.from (⊤_ C) = 𝟙 _ by cat_disch, fibration_iff]
+  apply MorphismProperty.id_mem
 
 section
 
