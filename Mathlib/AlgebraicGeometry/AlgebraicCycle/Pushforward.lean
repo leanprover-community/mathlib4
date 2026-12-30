@@ -1,5 +1,7 @@
-import Mathlib.AlgebraicGeometry.AlgebraicCycle.Pullback
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
+module
+
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Pullback
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 
 /-!
 # Proper Pushforward (Norm) and Projection Formula for Dedekind Domains
@@ -18,6 +20,8 @@ Scope: codimension one throughout. Pullback is defined for injective ring homomo
 of Dedekind domains, where torsion-freeness gives flatness. Pushforward is defined for
 finite extensions only. Nothing here covers `CHⁱ` for `i > 1`.
 -/
+
+@[expose] public section
 
 namespace PMP3
 

@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.ClassGroup.Basic
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindDivisor
+module
+
+public import Mathlib.RingTheory.ClassGroup.Basic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindDivisor
 
 /-!
   # PMP 3 — Codimension-1 Chow Group & Ideal Class Group Isomorphism
@@ -11,6 +13,8 @@ import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindDivisor
   of Dedekind domains, where torsion-freeness gives flatness. Pushforward is defined for
   finite extensions only. Nothing here covers `CHⁱ` for `i > 1`.
 -/
+
+@[expose] public section
 
 namespace PMP3
 
@@ -153,7 +157,22 @@ theorem ker_le_weilRationallyEquivalentToZero (R : Type*) [CommRing R] [IsDedeki
       codimOneToClassGroupFun, I]
     rw [map_finprod]
     · simp only [map_zpow, heightOneClass, ClassGroup.mk_mk0]
-      rfl
+      have h_prod_eq : ∏ᶠ v : HeightOneSpectrum R,
+          ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩ ^
+            D.1 { asIdeal := v.asIdeal, isPrime := v.isPrime } =
+          Additive.toMul (∑ᶠ v : HeightOneSpectrum R,
+            D.1 { asIdeal := v.asIdeal, isPrime := v.isPrime } •
+              Additive.ofMul (ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩)) := by
+        rw [finsum_eq_sum_of_support_subset _ (s := hfin_v.toFinset) (fun v hv => by
+          rw [Function.mem_support] at hv
+          rw [Finset.mem_coe, hfin_v.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        rw [finprod_eq_prod_of_mulSupport_subset _ (s := hfin_v.toFinset) (fun v hv => by
+          rw [Function.mem_mulSupport] at hv
+          rw [Finset.mem_coe, hfin_v.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        simp [toMul_sum, toMul_zsmul, toMul_ofMul]
+      exact h_prod_eq
     · exact hfin_v.subset (fun v hv h0 => hv (by simp [h0]))
   obtain ⟨k, hk⟩ := ClassGroup.mk_eq_one_iff.mp hI_mk
   have hk_ne : k ≠ 0 := by
@@ -357,7 +376,20 @@ theorem weilRationallyEquivalentToZero_le_ker (R : Type*) [CommRing R] [IsDedeki
             Additive (ClassGroup R)) = _
         simp [dedekindOrderAtPoint, v.ne_bot]; rfl
       rw [h_eq_v]
-      rfl
+      have h_prod_eq : Additive.toMul (∑ᶠ v : HeightOneSpectrum R,
+          dedekindOrderAt v f • Additive.ofMul (ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩)) =
+          ∏ᶠ v : HeightOneSpectrum R, ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩ ^
+            dedekindOrderAt v f := by
+        rw [finsum_eq_sum_of_support_subset _ (s := hfin_v.toFinset) (fun v hv => by
+          rw [Function.mem_support] at hv
+          rw [Finset.mem_coe, hfin_v.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        rw [finprod_eq_prod_of_mulSupport_subset _ (s := hfin_v.toFinset) (fun v hv => by
+          rw [Function.mem_mulSupport] at hv
+          rw [Finset.mem_coe, hfin_v.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        simp [toMul_sum, toMul_zsmul, toMul_ofMul]
+      exact h_prod_eq
     · exact hfin_v.subset (fun v hv h0 => hv (by simp [h0]))
   exact hgen hD
 
@@ -437,7 +469,22 @@ theorem codimOneToClassGroup_surjective (R : Type*) [CommRing R] [IsDedekindDoma
         ext v
         simp [Dfun, v.ne_bot, heightOneClass]
       rw [h_eq_v]
-      rfl
+      have h_prod_eq : ∏ᶠ v : HeightOneSpectrum R,
+          ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩ ^
+            FractionalIdeal.count (FractionRing R) v I.1 =
+          Additive.toMul (∑ᶠ v : HeightOneSpectrum R,
+            FractionalIdeal.count (FractionRing R) v I.1 •
+              Additive.ofMul (ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩)) := by
+        rw [finsum_eq_sum_of_support_subset _ (s := hfin_I.toFinset) (fun v hv => by
+          rw [Function.mem_support] at hv
+          rw [Finset.mem_coe, hfin_I.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        rw [finprod_eq_prod_of_mulSupport_subset _ (s := hfin_I.toFinset) (fun v hv => by
+          rw [Function.mem_mulSupport] at hv
+          rw [Finset.mem_coe, hfin_I.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        simp [toMul_sum, toMul_zsmul, toMul_ofMul]
+      exact h_prod_eq
     · exact hfin_I.subset (fun v hv h0 => hv (by simp [h0]))
   exact h_mk_eq.symm.trans hI
 

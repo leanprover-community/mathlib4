@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.AlgebraicGeometry.AlgebraicCycle.ClassGroupIso
+module
+
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.ClassGroupIso
 
 /-!
   # PMP 3 — Downstream Corollaries of `WeilChowGroup R ≃+ Additive (ClassGroup R)`
@@ -12,6 +14,8 @@ import Mathlib.AlgebraicGeometry.AlgebraicCycle.ClassGroupIso
   of Dedekind domains, where torsion-freeness gives flatness. Pushforward is defined for
   finite extensions only. Nothing here covers `CHⁱ` for `i > 1`.
 -/
+
+@[expose] public section
 
 namespace PMP3
 

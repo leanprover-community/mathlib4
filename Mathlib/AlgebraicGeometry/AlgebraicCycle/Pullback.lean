@@ -1,6 +1,8 @@
-import Mathlib.AlgebraicGeometry.AlgebraicCycle.ClassGroupIso
-import Mathlib.RingTheory.ClassGroup.ExtendedHom
-import Mathlib.RingTheory.DedekindDomain.Factorization
+module
+
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.ClassGroupIso
+public import Mathlib.RingTheory.ClassGroup.ExtendedHom
+public import Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-!
 # Flat Pullback on Codimension-1 Chow Groups of Dedekind Domains
@@ -18,6 +20,8 @@ Scope: codimension one throughout. Pullback is defined for injective ring homomo
 of Dedekind domains, where torsion-freeness gives flatness. Pushforward is defined for
 finite extensions only. Nothing here covers `CHⁱ` for `i > 1`.
 -/
+
+@[expose] public section
 
 namespace PMP3
 

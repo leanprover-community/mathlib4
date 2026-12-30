@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+module
+
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 
 /-!
   # PMP 3 — Dedekind Principal Divisors (Short Path)
@@ -12,6 +14,8 @@ import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
   of Dedekind domains, where torsion-freeness gives flatness. Pushforward is defined for
   finite extensions only. Nothing here covers `CHⁱ` for `i > 1`.
 -/
+
+@[expose] public section
 
 namespace PMP3
 

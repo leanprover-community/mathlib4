@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindChowCorollaries
+module
+
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindChowCorollaries
 
 /-!
   # PMP 3 — Two-Chart Model of `CH¹(ℙ¹_ℚ) ≃+ ℤ`
@@ -19,6 +21,8 @@ import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindChowCorollaries
   4. `p1ChowGroupEquivInt : P1ChowGroup ≃+ ℤ`, using `weilChowGroup_subsingleton_of_pid (Polynomial ℚ)`
      and `p1Degree (p1PrincipalDivisor f) = 0`.
 -/
+
+@[expose] public section
 
 namespace PMP3
 
@@ -135,7 +139,22 @@ theorem a1_codimOne_exists_principal (D : CodimOneCycle (Polynomial ℚ)) :
       codimOneToClassGroupFun, I]
     rw [map_finprod]
     · simp only [map_zpow, heightOneClass, ClassGroup.mk_mk0]
-      rfl
+      have h_prod_eq : ∏ᶠ v : HeightOneSpectrum (Polynomial ℚ),
+          ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩ ^
+            D.1 { asIdeal := v.asIdeal, isPrime := v.isPrime } =
+          Additive.toMul (∑ᶠ v : HeightOneSpectrum (Polynomial ℚ),
+            D.1 { asIdeal := v.asIdeal, isPrime := v.isPrime } •
+              Additive.ofMul (ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩)) := by
+        rw [finsum_eq_sum_of_support_subset _ (s := hfin_v.toFinset) (fun v hv => by
+          rw [Function.mem_support] at hv
+          rw [Finset.mem_coe, hfin_v.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        rw [finprod_eq_prod_of_mulSupport_subset _ (s := hfin_v.toFinset) (fun v hv => by
+          rw [Function.mem_mulSupport] at hv
+          rw [Finset.mem_coe, hfin_v.mem_toFinset, Function.mem_support]
+          intro h0; apply hv; simp [h0])]
+        simp [toMul_sum, toMul_zsmul, toMul_ofMul]
+      exact h_prod_eq
     · exact hfin_v.subset (fun v hv h0 => hv (by simp [h0]))
   obtain ⟨k, hk⟩ := ClassGroup.mk_eq_one_iff.mp hI_mk
   have hk_ne : k ≠ 0 := by
