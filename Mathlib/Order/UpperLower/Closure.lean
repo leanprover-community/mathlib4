@@ -6,8 +6,9 @@ Authors: Yaël Dillies, Sara Rousta
 module
 
 public import Mathlib.Order.Interval.Set.OrdConnected
-public import Mathlib.Order.Minimal
 public import Mathlib.Order.UpperLower.Principal
+
+import Mathlib.Order.Minimal
 
 /-!
 # Upper and lower closures
@@ -63,7 +64,7 @@ protected theorem IsUpperSet.upperClosure (hs : IsUpperSet s) : ↑(upperClosure
 
 @[to_dual (attr := simp)]
 protected theorem UpperSet.upperClosure (s : UpperSet α) : upperClosure (s : Set α) = s :=
-  SetLike.coe_injective s.2.upperClosure
+  SetLike.coe_injective s.upper'.upperClosure
 
 @[to_dual (attr := simp)]
 theorem upperClosure_image (f : α ≃o β) :
@@ -157,6 +158,12 @@ theorem ordConnected_iff_upperClosure_inter_lowerClosure :
   rw [← h]
   exact (UpperSet.upper _).ordConnected.inter (LowerSet.lower _).ordConnected
 
+/-- An antichain is maximal if and only if its upper and lower closures cover the whole order. -/
+theorem IsAntichain.isMaxAntichain_iff_codisjoint_upperClosure_lowerClosure
+    (hs : IsAntichain (· ≤ ·) s) :
+    IsMaxAntichain (· ≤ ·) s ↔ Codisjoint (upperClosure s : Set α) (lowerClosure s : Set α) := by
+  simp [codisjoint_iff, eq_univ_iff_forall, ← exists_or, ← and_or_left, hs.isMaxAntichain_iff]
+
 @[to_dual (attr := simp)]
 theorem lowerBounds_upperClosure : lowerBounds (upperClosure s : Set α) = lowerBounds s :=
   (lowerBounds_mono_set subset_upperClosure).antisymm
@@ -193,7 +200,7 @@ variable [PartialOrder α] {s : Set α} {x : α}
 
 lemma IsAntichain.minimal_mem_upperClosure_iff_mem (hs : IsAntichain (· ≤ ·) s) :
     Minimal (· ∈ upperClosure s) x ↔ x ∈ s := by
-  simp only [upperClosure, UpperSet.mem_mk, mem_setOf_eq]
+  simp only [upperClosure]
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨⟨x, h, rfl.le⟩, fun b ⟨a, has, hab⟩ hbx ↦ ?_⟩⟩
   · obtain ⟨a, has, hax⟩ := h.prop
     rwa [h.eq_of_ge ⟨a, has, rfl.le⟩ hax]
@@ -246,8 +253,8 @@ lemma coe_erase (s : UpperSet α) (a : α) : s.erase a = (s : Set α) \ LowerSet
 lemma sdiff_singleton (s : UpperSet α) (a : α) : s.sdiff {a} = s.erase a := by
   simp [sdiff, erase]
 
-@[to_dual sdiff_le_left] lemma le_sdiff_left : s ≤ s.sdiff t := diff_subset
-@[to_dual erase_le] lemma le_erase : s ≤ s.erase a := diff_subset
+@[to_dual sdiff_le_left] lemma le_sdiff_left : s ≤ s.sdiff t := sdiff_subset
+@[to_dual erase_le] lemma le_erase : s ≤ s.erase a := sdiff_subset
 
 @[to_dual (attr := simp)]
 protected lemma sdiff_eq_left : s.sdiff t = s ↔ Disjoint ↑s t := by

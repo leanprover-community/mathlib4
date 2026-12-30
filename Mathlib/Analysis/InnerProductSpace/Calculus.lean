@@ -6,10 +6,11 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-public import Mathlib.Analysis.Calculus.ContDiff.WithLp
-public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
 /-!
 # Calculus in inner product spaces
@@ -32,7 +33,7 @@ The last part of the file should be generalized to `PiLp`.
 
 noncomputable section
 
-open RCLike Real Filter
+open RCLike Real
 
 section DerivInner
 
@@ -197,7 +198,7 @@ open scoped RealInnerProductSpace
 theorem hasStrictFDerivAt_norm_sq (x : F) :
     HasStrictFDerivAt (fun x => ‖x‖ ^ 2) (2 • (innerSL ℝ x)) x := by
   simp only [sq, ← @inner_self_eq_norm_mul_norm ℝ]
-  convert! (hasStrictFDerivAt_id x).inner ℝ (hasStrictFDerivAt_id x)
+  apply ((hasStrictFDerivAt_id x).inner ℝ (hasStrictFDerivAt_id x)).congr_fderiv
   ext y
   simp [two_smul, real_inner_comm]
 
@@ -283,8 +284,6 @@ end DerivInner
 section PiLike
 
 /-! ### Convenience aliases of `PiLp` lemmas for `EuclideanSpace` -/
-
-open ContinuousLinearMap
 
 variable {𝕜 ι H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
   {f : H → EuclideanSpace 𝕜 ι} {f' : H →L[𝕜] EuclideanSpace 𝕜 ι} {t : Set H} {y : H}

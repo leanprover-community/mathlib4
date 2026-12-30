@@ -6,6 +6,7 @@ Authors: Jan-David Salchow, Sébastien Gouëzel, Jean Lo
 module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
 /-!
 # Operator norm: Cartesian products
@@ -16,8 +17,6 @@ Interaction of operator norm with Cartesian products.
 @[expose] public section
 
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
-
-open Set Real Metric ContinuousLinearMap
 
 section SemiNormed
 
@@ -33,12 +32,12 @@ variable (𝕜 E F)
 /-- The operator norm of the first projection `E × F → E` is at most 1. (It is 0 if `E` is zero, so
 the inequality cannot be improved without further assumptions.) -/
 lemma norm_fst_le : ‖fst 𝕜 E F‖ ≤ 1 :=
-  opNorm_le_bound _ zero_le_one (fun ⟨e, f⟩ ↦ by simpa only [one_mul] using le_max_left ‖e‖ ‖f‖)
+  opNorm_le_bound _ zero_le_one (fun ⟨e, f⟩ ↦ by simpa only [one_mul] using! le_max_left ‖e‖ ‖f‖)
 
 /-- The operator norm of the second projection `E × F → F` is at most 1. (It is 0 if `F` is zero, so
 the inequality cannot be improved without further assumptions.) -/
 lemma norm_snd_le : ‖snd 𝕜 E F‖ ≤ 1 :=
-  opNorm_le_bound _ zero_le_one (fun ⟨e, f⟩ ↦ by simpa only [one_mul] using le_max_right ‖e‖ ‖f‖)
+  opNorm_le_bound _ zero_le_one (fun ⟨e, f⟩ ↦ by simpa only [one_mul] using! le_max_right ‖e‖ ‖f‖)
 
 end FirstSecond
 
@@ -56,11 +55,9 @@ theorem opNorm_prod (f : E →L[𝕜] F) (g : E →L[𝕜] G) : ‖f.prod g‖ =
       (opNorm_le_bound _ (norm_nonneg _) fun x =>
         (le_max_right _ _).trans ((f.prod g).le_opNorm x))
 
-
 @[simp]
 theorem opNNNorm_prod (f : E →L[𝕜] F) (g : E →L[𝕜] G) : ‖f.prod g‖₊ = ‖(f, g)‖₊ :=
-  Subtype.ext <| opNorm_prod f g
-
+  Nonneg.ext <| opNorm_prod f g
 
 /-- `ContinuousLinearMap.prod` as a `LinearIsometryEquiv`. -/
 noncomputable def prodₗᵢ (R : Type*)
@@ -70,7 +67,6 @@ noncomputable def prodₗᵢ (R : Type*)
   ⟨prodₗ R, fun ⟨f, g⟩ => opNorm_prod f g⟩
 
 end OpNorm
-
 
 section Prod
 

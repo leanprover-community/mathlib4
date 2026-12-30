@@ -13,7 +13,7 @@ public import Mathlib.Data.NNRat.Defs
 
 This file contains the field instance on the rational numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## Tags
 
@@ -55,13 +55,13 @@ end Rat
 namespace NNRat
 
 instance instInv : Inv ℚ≥0 where
-  inv x := ⟨x⁻¹, Rat.inv_nonneg x.2⟩
+  inv x := ⟨x⁻¹, Rat.inv_nonneg x.val_nonneg⟩
 
 instance instDiv : Div ℚ≥0 where
-  div x y := ⟨x / y, Rat.div_nonneg x.2 y.2⟩
+  div x y := ⟨x / y, Rat.div_nonneg x.val_nonneg y.val_nonneg⟩
 
 instance instZPow : Pow ℚ≥0 ℤ where
-  pow x n := ⟨x ^ n, Rat.zpow_nonneg x.2⟩
+  pow x n := ⟨x ^ n, Rat.zpow_nonneg x.val_nonneg⟩
 
 @[simp, norm_cast] lemma coe_inv (q : ℚ≥0) : ((q⁻¹ : ℚ≥0) : ℚ) = (q : ℚ)⁻¹ := rfl
 @[simp, norm_cast] lemma coe_div (p q : ℚ≥0) : ((p / q : ℚ≥0) : ℚ) = p / q := rfl
@@ -70,6 +70,10 @@ instance instZPow : Pow ℚ≥0 ℤ where
 lemma inv_def (q : ℚ≥0) : q⁻¹ = divNat q.den q.num := by ext; simp [Rat.inv_def, num_coe, den_coe]
 lemma div_def (p q : ℚ≥0) : p / q = divNat (p.num * q.den) (p.den * q.num) := by
   ext; simp [Rat.div_def', num_coe, den_coe]
+
+theorem divNat_eq_div (a b : ℕ) : divNat a b = a / b := by
+  ext
+  simp [Rat.mkRat_eq_div]
 
 lemma num_inv_of_ne_zero {q : ℚ≥0} (hq : q ≠ 0) : q⁻¹.num = q.den := by
   rw [inv_def, divNat, num, coe_mk, Rat.divInt_ofNat, ← Rat.mk_eq_mkRat _ _ (num_ne_zero.mpr hq),
@@ -98,3 +102,15 @@ instance instSemifield : Semifield ℚ≥0 where
   zpow_neg' n a := by ext; apply Field.zpow_neg'
 
 end NNRat
+
+theorem NNRatCast.ofScientific_eq_ite {K} [NNRatCast K] (m : ℕ) (b : Bool) (d : ℕ) :
+    (OfScientific.ofScientific m b d : K) =
+      if b = true then NNRat.divNat m (10 ^ d) else ↑(m * 10 ^ d) := by
+  rw [NNRatCast.toOfScientific_def]
+  split_ifs
+  · congr 2
+    rw [← Rat.ofScientific_ofNat_ofNat, Rat.ofScientific_def, ite_eq_left ‹_›]
+    congr
+  · congr 2
+    rw [← Rat.ofScientific_ofNat_ofNat, Rat.ofScientific_def, ite_eq_right ‹_›]
+    congr

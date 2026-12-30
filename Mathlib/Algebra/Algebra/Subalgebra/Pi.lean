@@ -21,8 +21,6 @@ In this file we define the product of subalgebras as a subalgebra of the product
 
 @[expose] public section
 
-open Algebra
-
 namespace Subalgebra
 variable {ι R : Type*} {S : ι → Type*} [CommSemiring R] [∀ i, Semiring (S i)] [∀ i, Algebra R (S i)]
   {s : Set ι} {t t₁ t₂ : ∀ i, Subalgebra R (S i)} {x : ∀ i, S i}
@@ -44,5 +42,8 @@ lemma pi_top (s : Set ι) : pi s (fun i ↦ (⊤ : Subalgebra R (S i))) = ⊤ :=
   SetLike.coe_injective <| Set.pi_univ _
 
 @[gcongr] lemma pi_mono (h : ∀ i ∈ s, t₁ i ≤ t₂ i) : pi s t₁ ≤ pi s t₂ := Set.pi_mono h
+
+protected theorem center_pi : center R (Π i, S i) = pi .univ fun i ↦ center R (S i) :=
+  SetLike.coe_injective Set.center_pi
 
 end Subalgebra

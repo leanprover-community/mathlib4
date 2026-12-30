@@ -6,7 +6,6 @@ Authors: Johan Commelin, Damiano Testa, Yaël Dillies
 module
 
 public import Mathlib.Logic.Equiv.Defs
-public import Mathlib.Order.Basic
 
 /-!
 # Type synonyms
@@ -42,7 +41,6 @@ assert_not_exists OrderDual
 variable {α : Type*}
 
 /-! ### Lexicographic order -/
-
 
 /-- A type synonym to equip a type with its lexicographic order. -/
 def Lex (α : Type*) :=
@@ -81,13 +79,13 @@ theorem ofLex_inj {a b : Lex α} : ofLex a = ofLex b ↔ a = b := by simp
 instance (α : Type*) [BEq α] : BEq (Lex α) where
   beq a b := ofLex a == ofLex b
 
-instance (α : Type*) [BEq α] [h : LawfulBEq α] : LawfulBEq (Lex α) := h
-instance (α : Type*) [h : DecidableEq α] : DecidableEq (Lex α) := h
+instance (α : Type*) [BEq α] [LawfulBEq α] : LawfulBEq (Lex α) := inferInstanceAs <| LawfulBEq α
+instance (α : Type*) [DecidableEq α] : DecidableEq (Lex α) := inferInstanceAs <| DecidableEq α
 
-instance (α : Type*) [h : Inhabited α] : Inhabited (Lex α) := h
-instance (α : Type*) [h : Nonempty α] : Nonempty (Lex α) := h
-instance (α : Type*) [h : Nontrivial α] : Nontrivial (Lex α) := h
-instance (α : Type*) [h : Unique α] : Unique (Lex α) := h
+instance (α : Type*) [Inhabited α] : Inhabited (Lex α) := inferInstanceAs <| Inhabited α
+instance (α : Type*) [Nonempty α] : Nonempty (Lex α) := inferInstanceAs <| Nonempty α
+instance (α : Type*) [Nontrivial α] : Nontrivial (Lex α) := inferInstanceAs <| Nontrivial α
+instance (α : Type*) [Unique α] : Unique (Lex α) := inferInstanceAs <| Unique α
 
 instance {α γ} [H : CoeFun α γ] : CoeFun (Lex α) γ where
   coe f := H.coe (ofLex f)
@@ -100,7 +98,6 @@ protected def Lex.rec {β : Lex α → Sort*} (h : ∀ a, β (toLex a)) : ∀ a,
 @[simp] lemma Lex.exists {p : Lex α → Prop} : (∃ a, p a) ↔ ∃ a, p (toLex a) := Iff.rfl
 
 /-! ### Colexicographic order -/
-
 
 /-- A type synonym to equip a type with its lexicographic order. -/
 def Colex (α : Type*) :=
@@ -139,13 +136,13 @@ theorem ofColex_inj {a b : Colex α} : ofColex a = ofColex b ↔ a = b := by sim
 instance (α : Type*) [BEq α] : BEq (Colex α) where
   beq a b := ofColex a == ofColex b
 
-instance (α : Type*) [BEq α] [h : LawfulBEq α] : LawfulBEq (Colex α) := h
-instance (α : Type*) [h : DecidableEq α] : DecidableEq (Colex α) := h
+instance (α : Type*) [BEq α] [LawfulBEq α] : LawfulBEq (Colex α) := inferInstanceAs <| LawfulBEq α
+instance (α : Type*) [DecidableEq α] : DecidableEq (Colex α) := inferInstanceAs <| DecidableEq α
 
-instance (α : Type*) [h : Inhabited α] : Inhabited (Colex α) := h
-instance (α : Type*) [h : Nonempty α] : Nonempty (Colex α) := h
-instance (α : Type*) [h : Nontrivial α] : Nontrivial (Colex α) := h
-instance (α : Type*) [h : Unique α] : Unique (Colex α) := h
+instance (α : Type*) [Inhabited α] : Inhabited (Colex α) := inferInstanceAs <| Inhabited α
+instance (α : Type*) [Nonempty α] : Nonempty (Colex α) := inferInstanceAs <| Nonempty α
+instance (α : Type*) [Nontrivial α] : Nontrivial (Colex α) := inferInstanceAs <| Nontrivial α
+instance (α : Type*) [Unique α] : Unique (Colex α) := inferInstanceAs <| Unique α
 
 instance {α γ} [H : CoeFun α γ] : CoeFun (Colex α) γ where
   coe f := H.coe (ofColex f)

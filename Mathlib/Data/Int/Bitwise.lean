@@ -5,12 +5,11 @@ Authors: Jeremy Avigad
 -/
 module
 
-public import Mathlib.Algebra.Ring.Int.Defs
-public import Mathlib.Data.Nat.Bitwise
-public import Mathlib.Data.Nat.Size
 public import Batteries.Data.Int
-import all Init.Data.Nat.Bitwise.Basic  -- for unfolding `Nat.bitwise`
-import all Init.Data.Int.Bitwise.Basic  -- for unfolding `Int.bitwise`
+public import Mathlib.Data.Nat.Bitwise
+
+import Mathlib.Algebra.Ring.Int.Defs
+import Mathlib.Data.Nat.Size
 
 /-!
 # Bitwise operations on integers
@@ -163,8 +162,8 @@ theorem bodd_add_div2 : ∀ n, cond (bodd n) 1 0 + 2 * div2 n = n
       rfl
 
 theorem div2_val : ∀ n, div2 n = n / 2
-  | (n : ℕ) => congr_arg ofNat n.div2_val
-  | -[n+1] => congr_arg negSucc n.div2_val
+  | (n : ℕ) => congr(ofNat $n.div2_val)
+  | -[n+1] => congr(negSucc $n.div2_val)
 
 theorem bit_val (b n) : bit b n = 2 * n + cond b 1 0 := by
   cases b
@@ -185,9 +184,11 @@ theorem bit_zero : bit false 0 = 0 :=
   rfl
 
 @[simp]
-theorem bit_coe_nat (b) (n : ℕ) : bit b n = Nat.bit b n := by
+theorem bit_natCast (b) (n : ℕ) : bit b n = Nat.bit b n := by
   rw [bit_val, Nat.bit_val]
   cases b <;> rfl
+
+@[deprecated (since := "2026-10-13")] alias bit_coe_nat := bit_natCast
 
 @[simp]
 theorem bit_negSucc (b) (n : ℕ) : bit b -[n+1] = -[Nat.bit (not b) n+1] := by
@@ -201,80 +202,39 @@ theorem bodd_bit (b n) : bodd (bit b n) = b := by
 
 @[simp]
 theorem testBit_bit_zero (b) : ∀ n, testBit (bit b n) 0 = b
-  | (n : ℕ) => by rw [bit_coe_nat]; apply Nat.testBit_bit_zero
+  | (n : ℕ) => by rw [bit_natCast]; apply Nat.testBit_bit_zero
   | -[n+1] => by
     rw [bit_negSucc]; dsimp [testBit]; rw [Nat.testBit_bit_zero, Bool.not_not]
 
 @[simp]
 theorem testBit_bit_succ (m b) : ∀ n, testBit (bit b n) (Nat.succ m) = testBit n m
-  | (n : ℕ) => by rw [bit_coe_nat]; apply Nat.testBit_bit_succ
+  | (n : ℕ) => by rw [bit_natCast]; apply Nat.testBit_bit_succ
   | -[n+1] => by
     dsimp only [testBit]
     simp only [bit_negSucc]
     cases b <;> simp only [Bool.not_false, Bool.not_true, Nat.testBit_bit_succ]
 
--- Porting note (https://github.com/leanprover-community/mathlib4/issues/11215): TODO
--- private unsafe def bitwise_tac : tactic Unit :=
---   sorry
-
--- Porting note: Was `bitwise_tac` in mathlib
 theorem bitwise_or : bitwise or = lor := by
-  funext m n
-  rcases m with m | m <;> rcases n with n | n <;> try {rfl}
-    <;> simp only [bitwise, natBitwise, Bool.not_false, Bool.or_true, cond_true, lor, Nat.ldiff,
-      negSucc.injEq, Bool.true_or]
-  · rw [Nat.bitwise_swap, Function.swap]
-    congr
-    funext x y
-    cases x <;> cases y <;> rfl
-  · simp
-  · congr
-    simp
+  ext m n
+  cases m <;> cases n <;> simp [bitwise, natBitwise, lor, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
--- Porting note: Was `bitwise_tac` in mathlib
 theorem bitwise_and : bitwise and = land := by
-  funext m n
-  rcases m with m | m <;> rcases n with n | n <;> try {rfl}
-    <;> simp only [bitwise, natBitwise, Bool.not_false,
-      cond_false, cond_true, Bool.and_true,
-      Bool.and_false]
-  · rw [Nat.bitwise_swap, Function.swap]
-    congr
-    funext x y
-    cases x <;> cases y <;> rfl
-  · congr
-    simp
+  ext m n
+  cases m <;> cases n <;> simp [bitwise, natBitwise, land, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
--- Porting note: Was `bitwise_tac` in mathlib
-theorem bitwise_diff : (bitwise fun a b => a && not b) = ldiff := by
-  funext m n
-  rcases m with m | m <;> rcases n with n | n <;> try {rfl}
-    <;> simp only [bitwise, natBitwise, Bool.not_false,
-      cond_false, cond_true, Nat.ldiff, Bool.and_true, negSucc.injEq,
-      Bool.and_false, Bool.not_true, ldiff]
-  · congr
-    simp
-  · congr
-    simp
-  · rw [Nat.bitwise_swap, Function.swap]
-    congr
-    funext x y
-    cases x <;> cases y <;> rfl
+theorem bitwise_diff : (bitwise fun a b ↦ a && not b) = ldiff := by
+  ext m n
+  cases m <;> cases n <;> simp [bitwise, natBitwise, ldiff, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
--- Porting note: Was `bitwise_tac` in mathlib
 theorem bitwise_xor : bitwise xor = Int.xor := by
-  funext m n
-  rcases m with m | m <;> rcases n with n | n <;> try {rfl}
-    <;> simp only [bitwise, natBitwise, Bool.not_false, Bool.bne_eq_xor,
-      cond_false, cond_true, negSucc.injEq, Bool.false_xor,
-      Bool.true_xor, Bool.not_true,
-      Int.xor, HXor.hXor, XorOp.xor, Nat.xor] <;> simp
+  ext m n
+  cases m <;> cases n <;> simp [bitwise, natBitwise, Int.xor, Nat.eq_iff_testBit_eq]
 
 @[simp]
 theorem bitwise_bit (f : Bool → Bool → Bool) (a m b n) :
     bitwise f (bit a m) (bit b n) = bit (f a b) (bitwise f m n) := by
   rcases m with m | m <;> rcases n with n | n <;>
-  simp [bitwise, ofNat_eq_natCast, bit_coe_nat, natBitwise, Bool.not_false,
+  simp [bitwise, ofNat_eq_natCast, bit_natCast, natBitwise, Bool.not_false,
     bit_negSucc]
   · by_cases h : f false false <;> simp +decide [h]
   · by_cases h : f false true <;> simp +decide [h]
@@ -381,13 +341,12 @@ lemma shiftRight_natCast_right (m : ℤ) (n : ℕ) :
 
 theorem shiftLeft_add' : ∀ (m : ℤ) (n : ℕ) (k : ℤ), m <<< (n + k) = (m <<< (n : ℤ)) <<< k
   | (m : ℕ), n, (k : ℕ) =>
-    congr_arg ofNat (by simp [Nat.shiftLeft_eq, Nat.pow_add, mul_assoc])
-  | -[_+1], _, (k : ℕ) => congr_arg negSucc (Nat.shiftLeft'_add _ _ _ _)
+    congr(ofNat $(by simp [Nat.shiftLeft_eq, Nat.pow_add, mul_assoc]))
+  | -[_+1], _, (k : ℕ) => congr(negSucc $(Nat.shiftLeft'_add ..))
   | (m : ℕ), n, -[k+1] =>
     subNatNat_elim n k.succ (fun n k i => (↑m) <<< i = (Nat.shiftLeft' false m n) >>> k)
       (fun (i n : ℕ) => by simp [← Nat.shiftLeft_sub _])
       fun i n => by
-        dsimp only [← Int.natCast_shiftRight]
         simp_rw [negSucc_eq, shiftLeft_neg, Nat.shiftLeft'_false, Nat.shiftRight_add,
           ← Nat.shiftLeft_sub _ le_rfl, Nat.sub_self, Nat.shiftLeft_zero, ← shiftRight_natCast,
           ← shiftRight_add', Nat.cast_one]

@@ -27,7 +27,7 @@ namespace HahnSeries
 
 variable {Γ R S α : Type*}
 
-/-! ### Cardinality function -/
+/-! ## Cardinality function -/
 
 section PartialOrder
 variable [PartialOrder Γ]
@@ -133,7 +133,7 @@ theorem cardSupp_hsum_powers_le [AddCommMonoid Γ] [IsOrderedCancelAddMonoid Γ]
 theorem cardSupp_inv_le [AddCommGroup Γ] [IsOrderedAddMonoid Γ] [Field R] (x : R⟦Γ⟧) :
     x⁻¹.cardSupp ≤ max ℵ₀ x.cardSupp := by
   obtain rfl | hx := eq_or_ne x 0; · simp
-  apply (cardSupp_single_mul_le ..).trans <| (cardSupp_hsum_powers_le ..).trans _
+  apply (cardSupp_single_mul_le ..).trans (cardSupp_hsum_powers_le ..) |>.trans
   gcongr
   refine (cardSupp_single_mul_le _ (-x.order) x.leadingCoeff⁻¹).trans' <| cardSupp_mono fun _ ↦ ?_
   aesop (add simp [coeff_single_mul])
@@ -144,7 +144,7 @@ theorem cardSupp_div_le [AddCommGroup Γ] [IsOrderedAddMonoid Γ] [Field R] (x y
 
 end LinearOrder
 
-/-! ### Substructures -/
+/-! ## Substructures -/
 
 variable (κ : Cardinal)
 

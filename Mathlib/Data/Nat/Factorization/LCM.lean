@@ -6,7 +6,8 @@ Authors: Paul Lezeau
 module
 
 public import Mathlib.Data.Nat.Factorization.Basic
-public import Mathlib.Data.Nat.GCD.BigOperators
+
+import Mathlib.Data.Nat.GCD.BigOperators
 
 /-!
 # Lemmas about `factorizationLCMLeft`
@@ -17,7 +18,7 @@ These were split from `Mathlib.Data.Nat.Factorization.Basic` to reduce transitiv
 
 public section
 
-open Finset List Finsupp
+open Finset Finsupp
 
 namespace Nat
 
@@ -99,6 +100,5 @@ lemma factorizationLCMRight_dvd_right : factorizationLCMRight a b ∣ b := by
   · intro p hp; rw [mem_support_iff] at hp ⊢
     rw [factorization_lcm ha hb]; exact (lt_sup_iff.mpr <| .inr <| Nat.pos_of_ne_zero hp).ne'
   · intros; rw [pow_zero]
-
 
 end Nat

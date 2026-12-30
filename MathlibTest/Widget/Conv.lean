@@ -1,5 +1,10 @@
-import Mathlib.Tactic.Widget.Conv
-import Lean.Elab.Tactic.ElabTerm
+module
+
+public import Lean.Elab.Tactic.ElabTerm
+public import Mathlib.Tactic.Widget.Conv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 Instead of testing `conv?` directly, we test the `insertEnterSyntax` function.
@@ -83,8 +88,7 @@ conv =>
     enter [1, x, 5]
     skip
 ---
-trace: case h
-x : False
+trace: x : False
 | true
 -/
 #guard_msgs in
@@ -115,8 +119,7 @@ conv =>
     enter [1, 0, x, 1]
     skip
 ---
-trace: case h
-x : Unit
+trace: x : Unit
 | false
 -/
 #guard_msgs in
@@ -154,7 +157,6 @@ example : 1 = Nat.log2 4 → False := by
   test "/0/1/1"
   exact test_sorry
 
-set_option pp.mvars.anonymous false in
 /--
 info: `conv?` would output:
 conv =>
@@ -247,7 +249,8 @@ conv =>
 trace: k : Nat
 l : List Nat
 h : ∃ h, k < l.length → l[k] = 0
-| h.2
+| let p := Exists.rec (fun w h => w) h;
+  Exists.rec (motive := fun e => k < l.length → l[k] = 0) (fun w h => h) h
 -/
 #guard_msgs in
 example (k : Nat) (l : List Nat) (h : ∃ (h : k < l.length), k < l.length → l[k] = 0) :
@@ -336,7 +339,7 @@ conv =>
     enter [1, 2, 2]
     skip
 ---
-trace: f : ∀ {a : Nat} ⦃b : Nat⦄, optParam (0 < 1) Nat.zero_lt_one → ∀ (c : Nat), 1 < 0
+trace: f : ∀ {a : Nat} ⦃b : Nat⦄ (x : 0 < 1 := Nat.zero_lt_one) (c : Nat), 1 < 0
 | 17
 -/
 #guard_msgs in
@@ -384,8 +387,7 @@ conv =>
     enter [1, 0, x0, x1, x2, 2]
     skip
 ---
-trace: case h.h.h
-x0 x1 x2 : Bool → Nat
+trace: x0 x1 x2 : Bool → Nat
 | x2 true
 -/
 #guard_msgs in

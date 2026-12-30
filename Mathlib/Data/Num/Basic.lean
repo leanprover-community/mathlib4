@@ -5,10 +5,9 @@ Authors: Leonardo de Moura, Mario Carneiro
 -/
 module
 
-public import Lean.Linter.Deprecated
-public import Mathlib.Data.Nat.Notation
 public import Mathlib.Data.Int.Notation
 public import Mathlib.Data.Nat.BinaryRec
+public import Mathlib.Data.Nat.Notation
 
 /-!
 # Binary representation of integers using inductive types
@@ -358,8 +357,6 @@ def ofInt' : ℤ → ZNum
 end ZNum
 
 namespace PosNum
-
-open ZNum
 
 /-- Subtraction of two `PosNum`s, producing a `ZNum`. -/
 def sub' : PosNum → PosNum → ZNum

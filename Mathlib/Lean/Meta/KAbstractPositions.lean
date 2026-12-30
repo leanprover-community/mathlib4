@@ -5,13 +5,13 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public import Mathlib.Init
 public import Lean.HeadIndex
-public import Lean.Meta.ExprLens
 public import Lean.Meta.Check
+public import Lean.Meta.ExprLens
+
+import Mathlib.Init
 
 /-!
-
 # Find the positions of a pattern in an expression
 
 This file defines some tools for dealing with subexpressions and occurrence numbers.
@@ -23,17 +23,15 @@ the subexpression using `kabstract` (which is what `rw` uses to find the positio
 
 `rw` can fail if the motive is not type correct. `kabstractIsTypeCorrect` checks
 whether this is the case.
-
 -/
 
-@[expose] public section
+public section
 
 namespace Lean.Meta
 
 /-- Return the positions that `kabstract` would abstract for pattern `p` in expression `e`.
 i.e. the positions that unify with `p`. -/
 def kabstractPositions (p e : Expr) : MetaM (Array SubExpr.Pos) := do
-  let e ← instantiateMVars e
   let mctx ← getMCtx
   let pHeadIdx := p.toHeadIndex
   let pNumArgs := p.headNumArgs
@@ -78,7 +76,8 @@ def viewKAbstractSubExpr (e : Expr) (pos : SubExpr.Pos) : MetaM (Option (Expr ×
   let some n := positions.idxOf? pos | unreachable!
   return some (subExpr, if positions.size == 1 then none else some (n + 1))
 
-/-- Determine whether the result of abstracting `subExpr` from `e` at position `pos` results
+/--
+Determine whether the result of abstracting `subExpr` from `e` at position `pos` results
 in a well-typed expression. This is important if you want to rewrite at this position.
 
 Here is an example of what goes wrong with an ill-typed kabstract result:

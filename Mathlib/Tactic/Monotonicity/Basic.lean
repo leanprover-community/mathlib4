@@ -27,14 +27,14 @@ for this in Lean 3 was `mono*`. Both `mono` and `mono*` implement this behavior 
 
 public meta section
 
-open Lean Elab Tactic Parser Tactic
+open Lean Elab Parser
 open Tactic SolveByElim
 
 namespace Mathlib.Tactic.Monotonicity
 
 /--
 `mono` applies monotonicity rules and local hypotheses repetitively.  For example,
-```lean
+```code lean
 example (x y z k : ℤ)
     (h : 3 ≤ (4 : ℤ))
     (h' : z ≤ y) :

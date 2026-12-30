@@ -27,12 +27,13 @@ open Scheme
 
 variable {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- A presheaf of types is a sheaf for the `P`-qc topology if and only if it is a sheaf
 for the Zariski topology and satisfies the sheaf property for all single object coverings
 `{ f : Spec S ⟶ Spec R }` where `f` satisfies `P`. -/
 @[stacks 022H]
-nonrec lemma isSheaf_type_propQCTopology_iff [P.IsMultiplicative] (F : Scheme.{u}ᵒᵖ ⥤ Type*)
+lemma isSheaf_type_propQCTopology_iff [P.IsMultiplicative] (F : Scheme.{u}ᵒᵖ ⥤ Type*)
     [IsZariskiLocalAtSource P] :
     Presieve.IsSheaf (propQCTopology P) F ↔
       Presieve.IsSheaf Scheme.zariskiTopology F ∧
@@ -96,7 +97,7 @@ variable {A : Type*} [Category* A]
 for the Zariski topology and satisfies the sheaf property for all single object coverings
 `{ f : Spec S ⟶ Spec R }` where `f` satisfies `P`. -/
 @[stacks 022H]
-nonrec lemma isSheaf_propQCTopology_iff [P.IsMultiplicative] (F : Scheme.{u}ᵒᵖ ⥤ A)
+lemma isSheaf_propQCTopology_iff [P.IsMultiplicative] (F : Scheme.{u}ᵒᵖ ⥤ A)
     [IsZariskiLocalAtSource P] :
     Presheaf.IsSheaf (propQCTopology P) F ↔
       Presheaf.IsSheaf Scheme.zariskiTopology F ∧

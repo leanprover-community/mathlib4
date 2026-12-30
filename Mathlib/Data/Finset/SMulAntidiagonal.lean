@@ -15,10 +15,10 @@ Given sets `G` and `P`, with an action of `G` on `P`, we construct, for any elem
 the `Finset` of all pairs of an element in `s` and an element in `t` that scalar-multiply to `a`,
 assuming that set is finite.
 
-## Definitions
+## Main definitions
+
 * Finset.SMulAntidiagonal : Finset antidiagonal for PWO inputs.
 * Finset.VAddAntidiagonal : Finset antidiagonal for PWO inputs.
-
 -/
 
 @[expose] public section
@@ -46,7 +46,7 @@ theorem IsWF.min_smul [LinearOrder G] [LinearOrder P] [SMul G P] [IsOrderedSMul 
     (hs.smul ht).min (hsn.smul htn) = hs.min hsn • ht.min htn := by
   refine le_antisymm (IsWF.min_le _ _ (mem_smul.2 ⟨_, hs.min_mem _, _, ht.min_mem _, rfl⟩)) ?_
   rw [IsWF.le_min_iff]
-  rintro _ ⟨x, hx, y, hy, rfl⟩
+  rintro - ⟨x, hx, y, hy, rfl⟩
   exact IsOrderedSMul.smul_le_smul (hs.min_le _ hx) (ht.min_le _ hy)
 
 end Set
@@ -73,8 +73,7 @@ noncomputable def SMulAntidiagonal {s : Set G}
 theorem mem_smulAntidiagonal {s : Set G}
     {t : Set P} (a : P) (h : (s.smulAntidiagonal t a).Finite) {x : G × P} :
     x ∈ SMulAntidiagonal a h ↔ x.1 ∈ s ∧ x.2 ∈ t ∧ x.1 • x.2 = a := by
-  simp only [SMulAntidiagonal, Set.Finite.mem_toFinset]
-  exact Set.mem_sep_iff
+  simp [SMulAntidiagonal]
 
 @[to_additive]
 theorem smulAntidiagonal_mono_left {s u : Set G} {t : Set P} (a : P) (h : u ⊆ s)
@@ -96,8 +95,7 @@ theorem support_smulAntidiagonal_subset_smul {s : Set G}
   grind [mem_smul, mem_smulAntidiagonal]
 
 variable [PartialOrder G] [PartialOrder P] [IsOrderedCancelSMul G P] {s : Set G}
-    {t : Set P} (hs : s.IsPWO) (ht : t.IsPWO) (a : P) {u : Set G} {hu : u.IsPWO} {v : Set P}
-    {hv : v.IsPWO} {x : G × P}
+    {t : Set P} (hs : s.IsPWO) (ht : t.IsPWO) (a : P)
 
 @[to_additive]
 theorem isPWO_support_smulAntidiagonal :

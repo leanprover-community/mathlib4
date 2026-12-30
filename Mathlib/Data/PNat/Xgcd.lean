@@ -5,14 +5,16 @@ Authors: Neil Strickland
 -/
 module
 
-public import Mathlib.Tactic.Ring
 public import Mathlib.Data.PNat.Prime
+
+import Mathlib.Tactic.Ring
 
 /-!
 # Euclidean algorithm for ℕ
 
 This file sets up a version of the Euclidean algorithm that only works with natural numbers.
 Given `0 < a, b`, it computes the unique `(w, x, y, z, d)` such that the following identities hold:
+
 * `a = (w + x) d`
 * `b = (y + z) d`
 * `w * z = x * y + 1`
@@ -35,7 +37,6 @@ See `Nat.Xgcd` for a very similar algorithm allowing values in `ℤ`.
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -138,9 +139,9 @@ def IsSpecial' : Prop :=
 theorem isSpecial_iff : u.IsSpecial ↔ u.IsSpecial' := by
   dsimp [IsSpecial, IsSpecial']
   let ⟨wp, x, y, zp, ap, bp⟩ := u
-  constructor <;> intro h <;> simp only [w, succPNat, succ_eq_add_one, z] at * <;>
-    simp only [← coe_inj, mul_coe, mk_coe] at *
-  · simp_all [← h]; ring
+  constructor <;> intro h <;> simp only [w, succPNat, Nat.succ_eq_add_one, z] at * <;>
+    simp only [← val_inj, val_mul] at *
+  · simp [← h]; ring
   · simp only [Nat.mul_add, Nat.add_mul, one_mul, mul_one, ← Nat.add_assoc,
       Nat.add_right_cancel_iff] at h
     rw [← h]; ring
@@ -234,7 +235,9 @@ theorem start_v (a b : ℕ+) : (start a b).v = ⟨a, b⟩ := by
   dsimp [start, v, XgcdType.a, XgcdType.b, w, z]
   have := a.pos
   have := b.pos
-  lia
+  #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
+  we need to re-enable model-based theory combination in `lia` for this to go through. -/
+  lia +mbtc -filterFacts
 
 /-- `finish` happens when the reducing process ends. -/
 def finish : XgcdType :=
@@ -306,11 +309,11 @@ decreasing_by apply u.step_wf _h
 
 theorem reduce_a {u : XgcdType} (h : u.r = 0) : u.reduce = u.finish := by
   rw [reduce]
-  exact if_pos h
+  exact ite_eq_left h
 
 theorem reduce_b {u : XgcdType} (h : u.r ≠ 0) : u.reduce = u.step.reduce.flip := by
   rw [reduce]
-  exact if_neg h
+  exact ite_eq_right h
 
 theorem reduce_isReduced : ∀ u : XgcdType, u.reduce.IsReduced
   | u =>
@@ -384,13 +387,17 @@ def gcdA' : ℕ+ :=
 def gcdB' : ℕ+ :=
   succPNat ((xgcd a b).y + (xgcd a b).zp)
 
-theorem gcdA'_coe : (gcdA' a b : ℕ) = gcdW a b + gcdX a b := by
+theorem val_gcdA' : (gcdA' a b : ℕ) = gcdW a b + gcdX a b := by
   dsimp [gcdA', gcdX, gcdW, XgcdType.w]
   rw [add_right_comm]
 
-theorem gcdB'_coe : (gcdB' a b : ℕ) = gcdY a b + gcdZ a b := by
+@[deprecated (since := "2026-12-27")] alias gcdA'_coe := val_gcdA'
+
+theorem val_gcdB' : (gcdB' a b : ℕ) = gcdY a b + gcdZ a b := by
   dsimp [gcdB', gcdY, gcdZ, XgcdType.z]
   rw [add_assoc]
+
+@[deprecated (since := "2026-12-27")] alias gcdB'_coe := val_gcdB'
 
 theorem gcd_props :
     let d := gcdD a b
@@ -409,21 +416,21 @@ theorem gcd_props :
   let u := XgcdType.start a b
   let ur := u.reduce
   have hb : d = ur.b := u.reduce_isReduced'
-  have ha' : (a' : ℕ) = w + x := gcdA'_coe a b
-  have hb' : (b' : ℕ) = y + z := gcdB'_coe a b
+  have ha' : (a' : ℕ) = w + x := val_gcdA' a b
+  have hb' : (b' : ℕ) = y + z := val_gcdB' a b
   have hdet : w * z = succPNat (x * y) := u.reduce_isSpecial' rfl
   constructor
   · exact hdet
-  have hdet' : (w * z : ℕ) = x * y + 1 := by rw [← mul_coe, hdet, succPNat_coe]
+  have hdet' : (w * z : ℕ) = x * y + 1 := by rw [← val_mul, hdet, val_succPNat]
   let hv : Prod.mk (w * d + x * ur.b : ℕ) (y * d + z * ur.b : ℕ) = ⟨a, b⟩ :=
     u.reduce_v.trans (XgcdType.start_v a b)
   rw [← hb, ← add_mul, ← add_mul, ← ha', ← hb'] at hv
-  have ha'' : (a : ℕ) = a' * d := (congr_arg Prod.fst hv).symm
-  have hb'' : (b : ℕ) = b' * d := (congr_arg Prod.snd hv).symm
+  have ha'' : (a : ℕ) = a' * d := congr($(hv).fst).symm
+  have hb'' : (b : ℕ) = b' * d := congr($(hv).snd).symm
   constructor
-  · exact eq ha''
+  · exact Pos.ext ha''
   constructor
-  · exact eq hb''
+  · exact Pos.ext hb''
   have hza' : (z * a' : ℕ) = x * b' + 1 := by
     rw [ha', hb', mul_add, mul_add, mul_comm (z : ℕ), hdet']
     ring
@@ -431,15 +438,15 @@ theorem gcd_props :
     rw [ha', hb', mul_add, mul_add, hdet']
     ring
   constructor
-  · apply eq
-    rw [succPNat_coe, Nat.succ_eq_add_one, mul_coe, hza']
+  · apply Pos.ext
+    rw [val_succPNat, Nat.succ_eq_add_one, val_mul, hza']
   constructor
-  · apply eq
-    rw [succPNat_coe, Nat.succ_eq_add_one, mul_coe, hwb']
+  · apply Pos.ext
+    rw [val_succPNat, Nat.succ_eq_add_one, val_mul, hwb']
   grind
 
 theorem gcd_eq : gcdD a b = gcd a b := by
-  rcases gcd_props a b with ⟨_, h₁, h₂, _, _, h₅, _⟩
+  rcases gcd_props a b with ⟨-, h₁, h₂, -, -, h₅, -⟩
   apply dvd_antisymm
   · apply dvd_gcd
     · exact Dvd.intro (gcdA' a b) (h₁.trans (mul_comm _ _)).symm
