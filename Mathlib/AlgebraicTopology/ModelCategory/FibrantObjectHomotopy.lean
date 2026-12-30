@@ -22,7 +22,7 @@ This file was obtained by dualizing the definitions in
 
 ## References
 
-* [Daniel G. Quillen, Homotopical algebra][Quillen1967]
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
 -/
 
 @[expose] public section

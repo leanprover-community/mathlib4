@@ -34,9 +34,9 @@ instead turn on the corresponding `ofChosenFiniteProducts` declaration for that 
 
 ## Projects
 
-- Construct an instance of chosen finite products in the category of affine scheme, using
+* Construct an instance of chosen finite products in the category of affine scheme, using
   the tensor product.
-- Construct chosen finite products in other categories appearing "in nature".
+* Construct chosen finite products in other categories appearing "in nature".
 -/
 
 @[expose] public section
@@ -122,11 +122,11 @@ abbrev tensorHom (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) : tensorObj ℬ X₁ X�
       (((ℬ X₁ X₂).cone.π.app ⟨.right⟩ : (ℬ X₁ X₂).cone.pt ⟶ X₂) ≫ g)).val
 
 lemma id_tensorHom_id (X Y : C) : tensorHom ℬ (𝟙 X) (𝟙 Y) = 𝟙 (tensorObj ℬ X Y) :=
-  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨_ | _⟩ <;> simp [tensorHom]
+  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨- | -⟩ <;> simp [tensorHom]
 
 lemma tensorHom_comp_tensorHom (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (g₁ : Y₁ ⟶ Z₁) (g₂ : Y₂ ⟶ Z₂) :
     tensorHom ℬ f₁ f₂ ≫ tensorHom ℬ g₁ g₂ = tensorHom ℬ (f₁ ≫ g₁) (f₂ ≫ g₂) :=
-  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨_ | _⟩ <;> simp [tensorHom]
+  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨- | -⟩ <;> simp [tensorHom]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma pentagon (W X Y Z : C) :
@@ -137,20 +137,20 @@ lemma pentagon (W X Y Z : C) :
         (BinaryFan.associatorOfLimitCone ℬ W X (tensorObj ℬ Y Z)).hom := by
   dsimp [tensorHom]
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩
+  rintro ⟨- | -⟩
   · simp
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩
+  rintro ⟨- | -⟩
   · simp
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩ <;> simp
+  rintro ⟨- | -⟩ <;> simp
 
 set_option backward.isDefEq.respectTransparency false in
 lemma triangle (X Y : C) :
     (BinaryFan.associatorOfLimitCone ℬ X 𝒯.cone.pt Y).hom ≫
         tensorHom ℬ (𝟙 X) (BinaryFan.leftUnitor 𝒯.isLimit (ℬ 𝒯.cone.pt Y).isLimit).hom =
       tensorHom ℬ (BinaryFan.rightUnitor 𝒯.isLimit (ℬ X 𝒯.cone.pt).isLimit).hom (𝟙 Y) :=
-  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨_ | _⟩ <;> simp
+  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨- | -⟩ <;> simp
 
 lemma leftUnitor_naturality (f : X₁ ⟶ X₂) :
     tensorHom ℬ (𝟙 𝒯.cone.pt) f ≫ (BinaryFan.leftUnitor 𝒯.isLimit (ℬ 𝒯.cone.pt X₂).isLimit).hom =
@@ -168,10 +168,10 @@ lemma associator_naturality (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ 
       (BinaryFan.associatorOfLimitCone ℬ X₁ X₂ X₃).hom ≫ tensorHom ℬ f₁ (tensorHom ℬ f₂ f₃) := by
   dsimp [tensorHom]
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩
+  rintro ⟨- | -⟩
   · simp
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩ <;> simp
+  rintro ⟨- | -⟩ <;> simp
 
 end ofChosenFiniteProducts
 
@@ -870,10 +870,12 @@ instance (X Y : C) : IsIso (δ F X Y) :=
   δ_of_cartesianMonoidalCategory F X Y ▸ isIso_prodComparison_of_preservesLimit_pair F X Y
 
 omit [F.OplaxMonoidal] in
-/-- Any functor between Cartesian-monoidal categories is oplax monoidal.
+/--
+Any functor between Cartesian-monoidal categories is oplax monoidal.
 
 This is not made an instance because it would create a diamond for the oplax monoidal structure on
-the identity and composition of functors. -/
+the identity and composition of functors.
+-/
 @[instance_reducible]
 def ofChosenFiniteProducts (F : C ⥤ D) : F.OplaxMonoidal where
   η := terminalComparison F
@@ -928,10 +930,12 @@ lemma μ_of_cartesianMonoidalCategory (X Y : C) : μ F X Y = (prodComparisonIso 
 
 attribute [local instance] Functor.OplaxMonoidal.ofChosenFiniteProducts in
 omit [F.Monoidal] in
-/-- A finite-product-preserving functor between Cartesian monoidal categories is monoidal.
+/--
+A finite-product-preserving functor between Cartesian monoidal categories is monoidal.
 
 This is not made an instance because it would create a diamond for the monoidal structure on
-the identity and composition of functors. -/
+the identity and composition of functors.
+-/
 @[instance_reducible]
 noncomputable def ofChosenFiniteProducts (F : C ⥤ D) [PreservesFiniteProducts F] : F.Monoidal :=
   .ofOplaxMonoidal F
@@ -966,10 +970,12 @@ namespace Braided
 variable [BraidedCategory C] [BraidedCategory D]
 
 attribute [local instance] Functor.Monoidal.ofChosenFiniteProducts in
-/-- A finite-product-preserving functor between Cartesian monoidal categories is braided.
+/--
+A finite-product-preserving functor between Cartesian monoidal categories is braided.
 
 This is not made an instance because it would create a diamond for the monoidal structure on
-the identity and composition of functors. -/
+the identity and composition of functors.
+-/
 @[instance_reducible]
 noncomputable def ofChosenFiniteProducts (F : C ⥤ D) [PreservesFiniteProducts F] : F.Braided where
   braided X Y := by rw [← cancel_mono (Monoidal.μIso _ _ _).inv]; ext <;> simp [← F.map_comp]

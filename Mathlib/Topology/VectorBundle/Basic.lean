@@ -488,7 +488,7 @@ theorem apply_eq_prod_continuousLinearEquivAt (e : Trivialization F (π F E)) [e
   · refine e.coe_fst ?_
     rw [e.source_eq]
     exact hb
-  · simp only [continuousLinearEquivAt_apply]
+  · simp
 
 protected theorem zeroSection (e : Trivialization F (π F E)) [e.IsLinear R] {x : B}
     (hx : x ∈ e.baseSet) : e (zeroSection F E x) = (x, 0) := by
@@ -677,8 +677,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The standard local trivializations of a vector bundle constructed from core are linear. -/
 instance localTriv.isLinear (i : ι) : (Z.localTriv i).IsLinear R where
   linear x _ :=
-    { map_add := fun _ _ => by simp only [map_add, localTriv_apply, mfld_simps]
-      map_smul := fun _ _ => by simp only [map_smul, localTriv_apply, mfld_simps] }
+    { map_add := fun _ _ => by simp [mfld_simps]
+      map_smul := fun _ _ => by simp [mfld_simps] }
 
 variable (i j : ι)
 
@@ -815,7 +815,8 @@ open TopologicalSpace
 
 open VectorBundle
 
-/-- This structure permits to define a vector bundle when trivializations are given as local
+/--
+This structure permits to define a vector bundle when trivializations are given as local
 equivalences but there is not yet a topology on the total space or the fibers.
 The total space is hence given a topology in such a way that there is a fiber bundle structure for
 which the partial equivalences are also open partial homeomorphisms and hence vector bundle
@@ -824,7 +825,8 @@ trivializations. The topology on the fibers is induced from the one on the total
 The field `exists_coordChange` is stated as an existential statement (instead of 3 separate
 fields), since it depends on propositional information (namely `e e' ∈ pretrivializationAtlas`).
 This makes it inconvenient to explicitly define a `coordChange` function when constructing a
-`VectorPrebundle`. -/
+`VectorPrebundle`.
+-/
 structure VectorPrebundle where
   pretrivializationAtlas : Set (Pretrivialization F (π F E))
   pretrivialization_linear' : ∀ e, e ∈ pretrivializationAtlas → e.IsLinear R
@@ -932,10 +934,10 @@ establishes that for the topology constructed on the sigma-type using
 theorem toVectorBundle : @VectorBundle R _ F E _ _ _ _ _ _ a.totalSpaceTopology _ a.toFiberBundle :=
   letI := a.totalSpaceTopology; letI := a.toFiberBundle
   { trivialization_linear' := by
-      rintro _ ⟨e, he, rfl⟩
+      rintro - ⟨e, he, rfl⟩
       apply linear_trivializationOfMemPretrivializationAtlas
     continuousOn_coordChange' := by
-      rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+      rintro - - ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
       refine (a.continuousOn_coordChange he he').congr fun b hb ↦ ?_
       ext v
       have h₁ := a.linear_trivializationOfMemPretrivializationAtlas he
@@ -960,7 +962,8 @@ variable [FiberBundle F E] [VectorBundle 𝕜₁ F E]
 variable [∀ x, TopologicalSpace (E' x)] [FiberBundle F' E'] [VectorBundle 𝕜₂ F' E']
 variable (F' E')
 
-/-- When `ϕ` is a continuous (semi)linear map between the fibers `E x` and `E' y` of two vector
+/--
+When `ϕ` is a continuous (semi)linear map between the fibers `E x` and `E' y` of two vector
 bundles `E` and `E'`, `ContinuousLinearMap.inCoordinates F E F' E' x₀ x y₀ y ϕ` is a coordinate
 change of this continuous linear map w.r.t. the chart around `x₀` and the chart around `y₀`.
 

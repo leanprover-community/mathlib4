@@ -45,21 +45,16 @@ is not differentiable on the right at that point, and similarly differentiabilit
 
 * `exists_ratio_hasDerivAt_eq_ratio_slope` and `exists_ratio_deriv_eq_ratio_slope` :
   Cauchy's Mean Value Theorem.
-
 * `exists_hasDerivAt_eq_slope` and `exists_deriv_eq_slope` : Lagrange's Mean Value Theorem.
-
 * `domain_mvt` : Lagrange's Mean Value Theorem, applied to a segment in a convex domain.
-
 * `Convex.image_sub_lt_mul_sub_of_deriv_lt`, `Convex.mul_sub_lt_image_sub_of_lt_deriv`,
   `Convex.image_sub_le_mul_sub_of_deriv_le`, `Convex.mul_sub_le_image_sub_of_le_deriv`,
   if `∀ x, C (</≤/>/≥) (f' x)`, then `C * (y - x) (</≤/>/≥) (f y - f x)` whenever `x < y`.
-
 * `monotoneOn_of_deriv_nonneg`, `antitoneOn_of_deriv_nonpos`,
   `strictMono_of_deriv_pos`, `strictAnti_of_deriv_neg` :
   if the derivative of a function is non-negative/non-positive/positive/negative, then
   the function is monotone/antitone/strictly monotone/strictly monotonically
   decreasing.
-
 * `convexOn_of_deriv`, `convexOn_of_deriv2_nonneg` : if the derivative of a function
   is increasing or its second derivative is nonnegative, then the original function is convex.
 -/
@@ -80,7 +75,7 @@ variable (f f' : ℝ → ℝ) {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (I
   (hgd : DifferentiableOn ℝ g (Ioo a b))
 
 include hab hfc hff' hgc hgg' in
-/-- Cauchy's **Mean Value Theorem**, `HasDerivAt` version. -/
+/-- Cauchy's *Mean Value Theorem*, `HasDerivAt` version. -/
 theorem exists_ratio_hasDerivAt_eq_ratio_slope :
     ∃ c ∈ Ioo a b, (g b - g a) * f' c = (f b - f a) * g' c := by
   let h x := (g b - g a) * f x - (f b - f a) * g x
@@ -94,7 +89,7 @@ theorem exists_ratio_hasDerivAt_eq_ratio_slope :
   exact ⟨c, cmem, sub_eq_zero.1 hc⟩
 
 include hab in
-/-- Cauchy's **Mean Value Theorem**, extended `HasDerivAt` version. -/
+/-- Cauchy's *Mean Value Theorem*, extended `HasDerivAt` version. -/
 theorem exists_ratio_hasDerivAt_eq_ratio_slope' {lfa lga lfb lgb : ℝ}
     (hff' : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) (hgg' : ∀ x ∈ Ioo a b, HasDerivAt g (g' x) x)
     (hfa : Tendsto f (𝓝[>] a) (𝓝 lfa)) (hga : Tendsto g (𝓝[>] a) (𝓝 lga))
@@ -149,13 +144,13 @@ theorem exists_ratio_deriv_eq_ratio_slope' {lfa lga lfb lgb : ℝ}
     (fun x hx => ((hdg x hx).differentiableAt <| Ioo_mem_nhds hx.1 hx.2).hasDerivAt) hfa hga hfb hgb
 
 include hab hfc hfd in
-/-- Lagrange's **Mean Value Theorem**, `deriv` version. -/
+/-- Lagrange's *Mean Value Theorem*, `deriv` version. -/
 theorem exists_deriv_eq_slope : ∃ c ∈ Ioo a b, deriv f c = (f b - f a) / (b - a) :=
   exists_hasDerivAt_eq_slope f (deriv f) hab hfc fun x hx =>
     ((hfd x hx).differentiableAt <| IsOpen.mem_nhds isOpen_Ioo hx).hasDerivAt
 
 include hab hfc hfd in
-/-- Lagrange's **Mean Value Theorem**, `deriv` version. -/
+/-- Lagrange's *Mean Value Theorem*, `deriv` version. -/
 theorem exists_deriv_eq_slope' : ∃ c ∈ Ioo a b, deriv f c = slope f a b := by
   rw [slope_def_field]
   exact exists_deriv_eq_slope f hab hfc hfd
@@ -511,7 +506,7 @@ lemma antitone_of_hasDerivAt_nonpos {f f' : ℝ → ℝ} (hf : ∀ x, HasDerivAt
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Lagrange's **Mean Value Theorem**, applied to convex domains. -/
+/-- Lagrange's *Mean Value Theorem*, applied to convex domains. -/
 theorem domain_mvt {f : E → ℝ} {s : Set E} {x y : E} {f' : E → StrongDual ℝ E}
     (hf : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hs : Convex ℝ s) (xs : x ∈ s) (ys : y ∈ s) :
     ∃ z ∈ segment ℝ x y, f y - f x = f' z (y - x) := by

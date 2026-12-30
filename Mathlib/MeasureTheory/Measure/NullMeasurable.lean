@@ -15,7 +15,7 @@ public import Mathlib.MeasureTheory.Measure.AEDisjoint
 
 ### Null measurable sets and functions
 
-A set `s : Set α` is called *null measurable* (`MeasureTheory.NullMeasurableSet`) if it satisfies
+A set `s : Set α` is called _null measurable_ (`MeasureTheory.NullMeasurableSet`) if it satisfies
 any of the following equivalent conditions:
 
 * there exists a measurable set `t` such that `s =ᵐ[μ] t` (this is used as a definition);
@@ -216,6 +216,16 @@ theorem exists_measurable_subset_ae_eq (h : NullMeasurableSet s μ) :
   ⟨(toMeasurable μ sᶜ)ᶜ, compl_subset_comm.2 <| subset_toMeasurable _ _,
     (measurableSet_toMeasurable _ _).compl, compl_toMeasurable_compl_ae_eq h⟩
 
+/-- A null measurable set all of whose points have positive mass is measurable. -/
+theorem measurableSet_of_measure_singleton_ne_zero (h : NullMeasurableSet s μ)
+    (hs : ∀ a ∈ s, μ {a} ≠ 0) : MeasurableSet s := by
+  obtain ⟨t, hts, ht, hae⟩ := h.exists_measurable_subset_ae_eq
+  convert ht
+  refine (subset_antisymm hts fun a ha ↦ ?_).symm
+  by_contra hat
+  exact hs a ha <| measure_mono_null (singleton_subset_iff.2 (mem_sdiff_of_mem ha hat))
+    (ae_eq_set.1 hae).2
+
 end NullMeasurableSet
 
 open NullMeasurableSet
@@ -386,11 +396,13 @@ section NullMeasurable
 
 variable [m : MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {f : α → β} {μ : Measure α}
 
-/-- A function `f : α → β` is null measurable if the preimage of a measurable set is a null
+/--
+A function `f : α → β` is null measurable if the preimage of a measurable set is a null
 measurable set.
 
 A similar notion is `AEMeasurable`. That notion is equivalent to `NullMeasurable` if
-the σ-algebra on the codomain is countably generated, but stronger in general. -/
+the σ-algebra on the codomain is countably generated, but stronger in general.
+-/
 def NullMeasurable (f : α → β) (μ : Measure α := by volume_tac) : Prop :=
   ∀ ⦃s : Set β⦄, MeasurableSet s → NullMeasurableSet (f ⁻¹' s) μ
 

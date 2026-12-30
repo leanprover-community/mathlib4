@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 
 Given a category `𝒮` and any pseudofunctor `F` from `𝒮` to `Cat`, we associate to it a category
 `∫ F`, defined as follows:
+
 * Objects: pairs `(S, a)` where `S` is an object of the base category and `a` is an object of the
   category `F(S)`.
 * Morphisms: morphisms `(R, b) ⟶ (S, a)` are defined as pairs `(f, h)` where `f : R ⟶ S` is a
@@ -58,8 +59,8 @@ This is consistent with the convention for the Grothendieck construction on 1-fu
 
 ## References
 
-[vistoli2004] "Notes on Grothendieck Topologies, Fibered Categories and Descent Theory" by
-Angelo Vistoli
+* {cite "vistoli2004"}[A. Vistoli,
+  _Notes on Grothendieck topologies, fibered categories and descent theory_]
 -/
 
 @[expose] public section

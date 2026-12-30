@@ -29,7 +29,7 @@ In other words, there exists a local flow `α : E → ℝ → E` defined on `clo
 
 The proof relies on demonstrating the existence of a solution `α` to the following integral
 equation:
-$$\alpha(t) = x_0 + \int_{t_0}^t f(\tau, \alpha(\tau))\,\mathrm{d}\tau.$$
+$$`\alpha(t) = x_0 + \int_{t_0}^t f(\tau, \alpha(\tau))\,\mathrm{d}\tau.`
 This is done via the contraction mapping theorem, applied to the space of Lipschitz continuous
 functions from a closed interval to a Banach space. The needed contraction map is constructed by
 repeated applications of the right-hand side of this equation.
@@ -110,8 +110,8 @@ lemma picard_apply {x₀ : E} {t : ℝ} : picard f t₀ x₀ α t = x₀ + ∫ �
 
 lemma picard_apply₀ {x₀ : E} : picard f t₀ x₀ α t₀ = x₀ := by simp
 
-/-- Given a $C^n$ time-dependent vector field `f` and a $C^n$ curve `α`, the composition `f t (α t)`
-is $C^n$ in `t`. -/
+/-- Given a $`C^n` time-dependent vector field `f` and a $`C^n` curve `α`, the composition
+`f t (α t)` is $`C^n` in `t`. -/
 lemma contDiffOn_comp {n : WithTop ℕ∞}
     (hf : ContDiffOn ℝ n (uncurry f) (s ×ˢ u))
     (hα : ContDiffOn ℝ n α s) (hmem : ∀ t ∈ s, α t ∈ u) :
@@ -163,7 +163,7 @@ lemma ext {α β : FunSpace t₀ x₀ r L} (h : ∀ t, α t = β t) : α = β :=
 
 /-- `FunSpace t₀ x₀ r L` contains the constant map at `x₀`. -/
 instance : Inhabited (FunSpace t₀ x₀ r L) :=
-  ⟨fun _ ↦ x₀, (LipschitzWith.const _).weaken zero_le, mem_closedBall_self r.property⟩
+  ⟨fun _ ↦ x₀, (LipschitzWith.const _).weaken zero_le, mem_closedBall_self r.val_nonneg⟩
 
 protected lemma continuous (α : FunSpace t₀ x₀ L r) : Continuous α := α.lipschitzWith.continuous
 
@@ -217,7 +217,7 @@ lemma compProj_apply {α : FunSpace t₀ x₀ r L} {t : ℝ} :
     α.compProj t = α (projIcc tmin tmax (le_trans t₀.property.1 t₀.property.2) t) := rfl
 
 lemma compProj_val {α : FunSpace t₀ x₀ r L} {t : Icc tmin tmax} :
-    α.compProj t = α t := by simp only [compProj_apply, projIcc_val]
+    α.compProj t = α t := by simp
 
 lemma compProj_of_mem {α : FunSpace t₀ x₀ r L} {t : ℝ} (ht : t ∈ Icc tmin tmax) :
     α.compProj t = α ⟨t, ht⟩ := by rw [compProj_apply, projIcc_of_mem]
@@ -361,7 +361,7 @@ lemma dist_iterate_next_apply_le (hf : IsPicardLindelof f t₀ x₀ a r L K)
           ← Nat.cast_succ, ← Nat.cast_mul, ← Nat.factorial_succ, Nat.abs_cast, ← mul_pow]
 
 /-- The `n`-th iterate of `next` is Lipschitz continuous with respect to `FunSpace`, with constant
-$(K \max(t_{\mathrm{max}}, t_{\mathrm{min}})^n / n!$. -/
+$`(K \max(t_{\mathrm{max}}, t_{\mathrm{min}})^n / n!`. -/
 lemma dist_iterate_next_iterate_next_le (hf : IsPicardLindelof f t₀ x₀ a r L K)
     (hx : x ∈ closedBall x₀ r) (α β : FunSpace t₀ x₀ r L) (n : ℕ) :
     dist ((next hf hx)^[n] α) ((next hf hx)^[n] β) ≤
@@ -435,7 +435,6 @@ lemma dist_iterate_iterate_next_le_of_lipschitzWith (hf : IsPicardLindelof f t�
   rw [Finset.mul_sum, Finset.sum_mul]
   apply dist_le_range_sum_of_dist_le (f := fun i ↦ (next hf hx)^[m]^[i] α)
   intro i hi
-  rw [iterate_succ_apply]
   apply le_trans <| hm.dist_iterate_succ_le_geometric α i
   rw [mul_assoc, mul_comm ((C : ℝ) ^ i), ← mul_assoc]
   gcongr
@@ -465,7 +464,7 @@ lemma exists_forall_closedBall_funSpace_dist_le_mul [CompleteSpace E]
   · nth_rw 1 [← hα, dist_next_next]
     apply Filter.Tendsto.mul_const
     apply Filter.Tendsto.const_mul
-    convert! hasSum_geometric_of_lt_one C.property (h y hy).1 |>.tendsto_sum_nat
+    convert! hasSum_geometric_of_lt_one C.val_nonneg (h y hy).1 |>.tendsto_sum_nat
     simp [NNReal.coe_sub <| le_of_lt (h y hy).1, NNReal.coe_one]
 
 end
@@ -512,8 +511,8 @@ lemma picard_eq_of_hasDerivAt {t : ℝ}
   apply HasDerivAt.hasDerivWithinAt
   exact hα t' (Ioo_subset_Icc_self ht') |>.hasDerivAt <| Icc_mem_nhds ht'.1 ht'.2
 
-/-- If the time-dependent vector field `f` is $C^n$ and the curve `α` is continuous, then
-`picard f t₀ x₀ α` is also $C^n$. This version works for `n : ℕ`. -/
+/-- If the time-dependent vector field `f` is $`C^n` and the curve `α` is continuous, then
+`picard f t₀ x₀ α` is also $`C^n`. This version works for `n : ℕ`. -/
 lemma contDiffOn_nat_picard_Icc
     (ht₀ : t₀ ∈ Icc tmin tmax) {n : ℕ}
     (hf : ContDiffOn ℝ n (uncurry f) ((Icc tmin tmax) ×ˢ u))
@@ -540,8 +539,8 @@ lemma contDiffOn_nat_picard_Icc
     rw [eq_of_mem_singleton ht]
     exact contDiffWithinAt_singleton
 
-/-- If the time-dependent vector field `f` is $C^n$ and the curve `α` is continuous, then
-`picard f t₀ x₀ α` is also $C^n$. This version works for `n : ℕ∞`.
+/-- If the time-dependent vector field `f` is $`C^n` and the curve `α` is continuous, then
+`picard f t₀ x₀ α` is also $`C^n`. This version works for `n : ℕ∞`.
 
 TODO: Extend to the analytic `n = ⊤` case. -/
 lemma contDiffOn_enat_picard_Icc
@@ -557,7 +556,7 @@ lemma contDiffOn_enat_picard_Icc
     exact fun k ↦ contDiffOn_nat_picard_Icc ht₀ (hf k) hα hmem x₀ heqon
   | coe n => exact contDiffOn_nat_picard_Icc ht₀ hf hα hmem x₀ heqon
 
-/-- Solutions to ODEs defined by $C^n$ vector fields are also $C^n$. -/
+/-- Solutions to ODEs defined by $`C^n` vector fields are also $`C^n`. -/
 theorem contDiffOn_enat_Icc_of_hasDerivWithinAt {n : ℕ∞}
     (hf : ContDiffOn ℝ n (uncurry f) ((Icc tmin tmax) ×ˢ u))
     (hα : ∀ t ∈ Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Icc tmin tmax) t)
@@ -647,7 +646,7 @@ lemma exists_shrink_radius {f : ℝ → E → E} {t₀ ε : ℝ} (hε : 0 < ε) 
     {a' r' : ℝ≥0} (ha : a' ≤ a) (hr : r' < a') :
     ∃ (ε' : ℝ) (hε' : 0 < ε'), IsPicardLindelof f (tmin := t₀ - ε') (tmax := t₀ + ε')
       ⟨t₀, by simp [le_of_lt hε']⟩ x₀ a' r' L K := by
-  have ha'r' : (0 : ℝ) < a' - r' := by simp only [sub_pos, NNReal.coe_lt_coe, hr]
+  have ha'r' : (0 : ℝ) < a' - r' := by simp [hr]
   let ε' := min ε ((a' - r') / (L + 1))
   have hε'pos : 0 < ε' := lt_min hε (by positivity)
   have hε'_le : ε' ≤ ε := min_le_left _ _
@@ -717,7 +716,7 @@ open ODE
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {f : ℝ → E → E} {tmin tmax : ℝ} {t₀ : Icc tmin tmax} {x₀ x : E} {a r L K : ℝ≥0}
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, integral form. This version shows the existence
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, integral form. This version shows the existence
 of a local solution whose initial point `x` may be different from the centre `x₀` of the closed
 ball within which the properties of the vector field hold. -/
 theorem exists_eq_forall_mem_Icc_eq_picard

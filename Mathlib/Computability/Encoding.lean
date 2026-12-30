@@ -18,12 +18,12 @@ It also contains several examples:
 
 ## Examples
 
-- `encodingNatBool`  : a binary encoding of `ℕ` in a simple alphabet.
-- `encodingNatΓ'`    : a binary encoding of `ℕ` in the alphabet used for TM's.
-- `unaryEncodingNat` : a unary encoding of `ℕ`
-- `encodingBoolBool` : an encoding of `Bool`.
-- `encodingList`     : an encoding of `List α` in the alphabet `α`.
-- `encodingProd`     : an encoding of `α × β` from encodings of `α` and `β`.
+* `encodingNatBool`  : a binary encoding of `ℕ` in a simple alphabet.
+* `encodingNatΓ'`    : a binary encoding of `ℕ` in the alphabet used for TM's.
+* `unaryEncodingNat` : a unary encoding of `ℕ`
+* `encodingBoolBool` : an encoding of `Bool`.
+* `encodingList`     : an encoding of `List α` in the alphabet `α`.
+* `encodingProd`     : an encoding of `α × β` from encodings of `α` and `β`.
 -/
 
 @[expose] public section

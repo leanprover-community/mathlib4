@@ -135,7 +135,7 @@ theorem Asymptotics.IsEquivalent.log {α : Type*} {l : Filter α} {f g : α → 
 
 open Finset
 
-theorem Asymptotics.IsLittleO.sum_range {α : Type*} [NormedAddCommGroup α] {f : ℕ → α} {g : ℕ → ℝ}
+theorem Asymptotics.IsLittleO.sum_range {E : Type*} [NormedAddCommGroup E] {f : ℕ → E} {g : ℕ → ℝ}
     (h : f =o[atTop] g) (hg : 0 ≤ g) (h'g : Tendsto (fun n => ∑ i ∈ range n, g i) atTop atTop) :
     (fun n => ∑ i ∈ range n, f i) =o[atTop] fun n => ∑ i ∈ range n, g i := by
   have A : ∀ i, ‖g i‖ = g i := fun i => Real.norm_of_nonneg (hg i)
@@ -165,8 +165,8 @@ theorem Asymptotics.IsLittleO.sum_range {α : Type*} [NormedAddCommGroup α] {f 
       simp only [B]
       ring
 
-theorem Asymptotics.isLittleO_sum_range_of_tendsto_zero {α : Type*} [NormedAddCommGroup α]
-    {f : ℕ → α} (h : Tendsto f atTop (𝓝 0)) :
+theorem Asymptotics.isLittleO_sum_range_of_tendsto_zero {E : Type*} [NormedAddCommGroup E]
+    {f : ℕ → E} (h : Tendsto f atTop (𝓝 0)) :
     (fun n => ∑ i ∈ range n, f i) =o[atTop] fun n => (n : ℝ) := by
   have := ((isLittleO_one_iff ℝ).2 h).sum_range fun i => zero_le_one
   simp only [sum_const, card_range, Nat.smul_one_eq_cast] at this

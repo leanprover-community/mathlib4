@@ -67,7 +67,7 @@ end LinearOrder
 
 end Set
 
-/-! ### Monotone lemmas for sets -/
+/-! ## Monotone lemmas for sets -/
 
 section Monotone
 variable {α β : Type*}

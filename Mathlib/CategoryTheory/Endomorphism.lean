@@ -112,7 +112,8 @@ theorem isUnit_iff_isIso {C : Type u} [Category.{v} C] {X : C} (f : End X) :
 
 variable {C : Type u} [Category.{v} C] (X : C)
 
-/-- Automorphisms of an object in a category.
+/--
+Automorphisms of an object in a category.
 
 The order of arguments in multiplication agrees with
 `Function.comp`, not with `CategoryTheory.CategoryStruct.comp`.

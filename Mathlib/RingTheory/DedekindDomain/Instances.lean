@@ -27,7 +27,7 @@ tower extension `R ⊆ S ⊆ T` and thus we work with `Rₚ ⊆ Sₚ ⊆ Tₚ` w
 
 In general one wants all the results below for any algebra satisfying `IsLocalization`, but those
 cannot be instances (since Lean has no way of guessing the submonoid). Having the instances in the
-special case of *the* localization at a prime ideal is useful in working with Dedekind domains.
+special case of _the_ localization at a prime ideal is useful in working with Dedekind domains.
 -/
 
 public section
@@ -76,10 +76,10 @@ theorem FractionRing.isSeparable_of_isLocalization (hM : M ≤ R⁰) :
     (FractionRing.algEquiv Sₘ L).symm.toRingEquiv
   apply ringHom_ext R⁰
   ext
-  simp only [RingHom.coe_comp,
-      RingHom.coe_coe, Function.comp_apply, ← algebraMap_apply]
-  rw [algebraMap_apply R Rₘ (FractionRing R), AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes,
-    algebraMap_apply R S L, algebraMap_apply S Sₘ L, AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes]
+  simp only [RingHom.coe_comp, Function.comp_apply, ← algebraMap_apply]
+  rw [algebraMap_apply R Rₘ (FractionRing R), RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv,
+    AlgEquiv.commutes, algebraMap_apply R S L, algebraMap_apply S Sₘ L, RingEquiv.coe_toRingHom,
+    AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes]
   simp only [← algebraMap_apply]
   rw [algebraMap_apply R Rₘ (FractionRing Rₘ), ← algebraMap_apply Rₘ, ← algebraMap_apply]
 
@@ -177,10 +177,14 @@ Let `R ⊆ S ⊆ T` be a tower of rings. Let `Sₚ` and `Tₚ` denote the locali
 the prime ideal `P` of `R`. Then `Tₚ` is a `Sₚ`-algebra.
 This cannot be an instance since it creates a diamond when `S = T`.
 -/
-noncomputable abbrev Localization.AtPrime.algebra_localization_localization :
+noncomputable abbrev Localization.AtPrime.algebraLocalizationLocalization :
     Algebra Sₚ Tₚ := localizationAlgebra P' T
 
-attribute [local instance] Localization.AtPrime.algebra_localization_localization
+@[deprecated (since := "2026-12-21")]
+alias Localization.AtPrime.algebra_localization_localization :=
+  Localization.AtPrime.algebraLocalizationLocalization
+
+attribute [local instance] Localization.AtPrime.algebraLocalizationLocalization
 
 instance : IsScalarTower S Sₚ Tₚ :=
   IsScalarTower.of_algebraMap_eq' <|

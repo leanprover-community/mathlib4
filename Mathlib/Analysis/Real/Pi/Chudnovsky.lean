@@ -34,8 +34,8 @@ but at present we are a long way off.
 
 ## References
 
-* [Milla, *A detailed proof of the Chudnovsky formula*][Milla_2018]
-* [Chen and Glebov, *On Chudnovsky--Ramanujan type formulae*][Chen_Glebov_2018]
+* {cite "Milla_2018"}[Milla, _A detailed proof of the Chudnovsky formula_]
+* {cite "Chen_Glebov_2018"}[Chen and Glebov, _On Chudnovsky--Ramanujan type formulae_]
 -/
 
 @[expose] public section

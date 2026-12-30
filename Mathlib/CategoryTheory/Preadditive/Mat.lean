@@ -157,7 +157,8 @@ open CategoryTheory.Limits
 
 set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
-/-- We now prove that `Mat_ C` has finite biproducts.
+/--
+We now prove that `Mat_ C` has finite biproducts.
 
 Be warned, however, that `Mat_ C` is not necessarily Krull-Schmidt,
 and so the internal indexing of a biproduct may have nothing to do with the external indexing,
@@ -194,7 +195,7 @@ instance hasFiniteBiproducts : HasFiniteBiproducts (Mat_ C) where
                 Finset.sum_const_zero, Finset.sum_dite_eq']
               split_ifs with h h'
               · subst h h'
-                simp only [CategoryTheory.eqToHom_refl, CategoryTheory.Mat_.id_apply_self]
+                simp
               · subst h
                 rw [eqToHom_refl, id_apply_of_ne _ _ _ h']
               · rfl }
@@ -360,14 +361,13 @@ lemma additiveObjIsoBiproduct_hom_π (F : Mat_ C ⥤ D) [Functor.Additive F] (M 
   erw [biproduct.lift_π, ← F.map_comp]
   simp
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma ι_additiveObjIsoBiproduct_inv (F : Mat_ C ⥤ D) [Functor.Additive F] (M : Mat_ C) (i : M.ι) :
     biproduct.ι _ i ≫ (additiveObjIsoBiproduct F M).inv =
       F.map (biproduct.ι _ i ≫ M.isoBiproductEmbedding.inv) := by
   dsimp [additiveObjIsoBiproduct, Functor.mapBiproduct, Functor.mapBicone]
-  simp only [biproduct.ι_desc, biproduct.ι_desc_assoc, ← F.map_comp]
+  simp [← F.map_comp]
 
 variable [HasFiniteBiproducts D]
 

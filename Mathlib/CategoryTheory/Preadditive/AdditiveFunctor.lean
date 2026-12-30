@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 /-!
 # Additive Functors
 
-A functor between two preadditive categories is called *additive*
+A functor between two preadditive categories is called _additive_
 provided that the induced map on hom types is a morphism of abelian
 groups.
 

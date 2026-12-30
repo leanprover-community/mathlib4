@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.End
 
 import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extra lemmas about permutations
 
@@ -21,7 +18,7 @@ This file proves miscellaneous lemmas about `Equiv.Perm`.
 ## TODO
 
 Most of the content of this file was moved to `Mathlib/Algebra/Group/End.lean` in
-https://github.com/leanprover-community/mathlib4/pull/22141.
+{url}`https://github.com/leanprover-community/mathlib4/pull/22141`.
 It would be good to merge the remaining lemmas with other files, e.g.
 `GroupTheory.Perm.ViaEmbedding` looks like it could benefit from such a treatment (splitting into
 the algebra and non-algebra parts).

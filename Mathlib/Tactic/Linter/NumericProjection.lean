@@ -22,7 +22,7 @@ downstream).
 
 ## TODO
 
-- Should we necessarily see through type defs? Maybe we should insist that the typedefs themselves
+* Should we necessarily see through type defs? Maybe we should insist that the typedefs themselves
   are tagged instead.
 -/
 

@@ -132,9 +132,11 @@ structure Hom where
   /-- The underlying modification of strong transformations. -/
   as : Modification η θ
 
-/-- Category structure on the strong transformations between pseudofunctors.
+/--
+Category structure on the strong transformations between pseudofunctors.
 
-Note that this a scoped instance in the `Pseudofunctor.StrongTrans` namespace. -/
+Note that this a scoped instance in the `Pseudofunctor.StrongTrans` namespace.
+-/
 @[simps!]
 scoped instance homCategory : Category (F ⟶ G) where
   Hom := Hom

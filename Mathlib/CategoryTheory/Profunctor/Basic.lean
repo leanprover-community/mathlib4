@@ -21,7 +21,7 @@ of a profunctor with functors, and the profunctors in both directions correspond
 
 ## TODO
 
-- Use profunctor composition to define the bicategory of categories and profunctors.
+* Use profunctor composition to define the bicategory of categories and profunctors.
 -/
 
 @[expose] public section

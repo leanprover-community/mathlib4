@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Algebra.Equiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra structures on the multiplicative opposite
 
@@ -48,7 +45,7 @@ instance instAlgebra : Algebra R Aᵐᵒᵖ where
     simp only [unop_smul, RingHom.toOpposite_apply, Function.comp_apply, unop_mul,
       Algebra.smul_def, Algebra.commutes, unop_op]
   commutes' r := MulOpposite.rec' fun x => by
-    simp only [RingHom.toOpposite_apply, Function.comp_apply, ← op_mul, Algebra.commutes]
+    simp [← op_mul, Algebra.commutes]
 
 @[simp]
 theorem algebraMap_apply (c : R) : algebraMap R Aᵐᵒᵖ c = op (algebraMap R A c) :=
@@ -87,7 +84,7 @@ theorem toLinearMap_fromOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x
 
 @[simp]
 theorem toRingHom_fromOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x) (f y)) :
-    (f.fromOpposite hf : Aᵐᵒᵖ →+* B) = (f : A →+* B).fromOpposite hf :=
+    (f.fromOpposite hf).toRingHom = f.toRingHom.fromOpposite hf :=
   rfl
 
 /--
@@ -106,7 +103,7 @@ theorem toLinearMap_toOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x) 
 
 @[simp]
 theorem toRingHom_toOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x) (f y)) :
-    (f.toOpposite hf : A →+* Bᵐᵒᵖ) = (f : A →+* B).toOpposite hf :=
+    (f.toOpposite hf).toRingHom = f.toRingHom.toOpposite hf :=
   rfl
 
 /-- An algebra hom `A →ₐ[R] B` can equivalently be viewed as an algebra hom `Aᵐᵒᵖ →ₐ[R] Bᵐᵒᵖ`.

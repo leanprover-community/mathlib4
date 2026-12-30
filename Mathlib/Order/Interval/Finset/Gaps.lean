@@ -18,10 +18,10 @@ If `LinearOrder α`, `F` is a finite subset of `α × α` such that for any `(x,
 `a ≤ x ≤ y ≤ b` and all such `[x, y]`'s are pairwise disjoint, `h` is a proof of `#F = k`,
 `i` is in `Fin (k + 1)`, we order `F` from left to right as
 `(x 0, y 0), ..., (x (k - 1), y (k - 1))`, then `F.intervalGapsWithin h a b i` is
-- `(a, b)` if `0 = i = k`;
-- `(a, x 0)` if `0 = i < k`;
-- `(y (i - 1), x i)` if `0 < i < k`;
-- `(y (i - 1), b)` if `0 < i = k`.
+* `(a, b)` if `0 = i = k`;
+* `(a, x 0)` if `0 = i < k`;
+* `(y (i - 1), x i)` if `0 < i < k`;
+* `(y (i - 1), b)` if `0 < i = k`.
 
 Technically, the definition `F.intervalGapsWithin a b` does not require `F` to be pairwise disjoint
 or endpoints to be within `[a, b]` or even require that `a ≤ b`, but it makes the most sense if
@@ -56,10 +56,10 @@ variable {α : Type*} [LinearOrder α] (F : Finset (α × α)) {k : ℕ} (h : #F
 /-- We order `F` in the lexicographic order as `(x 0, y 0), ..., (x (k - 1), y (k - 1))`.
 Then `F.intervalGapsWithin h a b i` is
 
-- `(a, b)` if `0 = i = k`;
-- `(a, x 0)` if `0 = i < k`;
-- `(y (i - 1), x i)` if `0 < i < k`;
-- `(y (i - 1), b)` if `0 < i = k`.
+* `(a, b)` if `0 = i = k`;
+* `(a, x 0)` if `0 = i < k`;
+* `(y (i - 1), x i)` if `0 < i < k`;
+* `(y (i - 1), b)` if `0 < i = k`.
 -/
 noncomputable def intervalGapsWithin (i : Fin (k + 1)) : α × α := (fst, snd) where
   /-- The first coordinate of `F.intervalGapsWithin h a b i` is `a` if `i = 0`,
@@ -121,8 +121,8 @@ theorem intervalGapsWithin_surjOn : (Set.Iio k).SurjOn
   intro z hz
   rw [← F.range_orderEmbOfFin h (α := α ×ₗ α)] at hz
   obtain ⟨j, hj⟩ := hz
-  use j.val, j.prop
-  simp [intervalGapsWithin_snd_of_lt, intervalGapsWithin_succ_fst_of_lt, j.prop, hj,
+  use j.val, j.isLt
+  simp [intervalGapsWithin_snd_of_lt, intervalGapsWithin_succ_fst_of_lt, j.isLt, hj,
     -coe_eq_castSucc]
 
 theorem intervalGapsWithin_le_fst {a b : α} (hFab : ∀ ⦃z⦄, z ∈ F → a ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ b) :

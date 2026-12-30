@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Sheaves.Forget
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sheaf condition in terms of unique gluings
 
@@ -246,7 +243,7 @@ theorem eq_of_locally_eq₂ {U₁ U₂ V : Opens X} (i₁ : U₁ ⟶ V) (i₂ : 
     constructor
     · exact le_iSup (fun t : Bool => if t then U₁ else U₂) true
     · exact le_iSup (fun t : Bool => if t then U₁ else U₂) false
-  · rintro ⟨_ | _⟩
+  · rintro ⟨- | -⟩
     · exact h₂
     · exact h₁
 

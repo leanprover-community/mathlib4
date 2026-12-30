@@ -36,7 +36,7 @@ variable {μ ν : Measure α} {s s' t : Set α}
 
 namespace Measure
 
-/-! ### Restricting a measure -/
+/-! ## Restricting a measure -/
 
 /-- Restrict a measure `μ` to a set `s` as an `ℝ≥0∞`-linear map. -/
 @[irreducible]
@@ -428,7 +428,7 @@ theorem exists_mem_of_measure_ne_zero_of_ae (hs : μ s ≠ 0) {p : α → Prop}
   rw [← μ.restrict_apply_self, ← frequently_ae_mem_iff] at hs
   exact (hs.and_eventually hp).exists
 
-/-! ### Extensionality results -/
+/-! ## Extensionality results -/
 
 /-- Two measures are equal if they have equal restrictions on a spanning collection of sets
   (formulated using `Union`). -/
@@ -492,9 +492,9 @@ theorem ext_of_generateFrom_of_iUnion (C : Set (Set α)) (B : ℕ → Set α) (h
     (hC : IsPiSystem C) (h1B : ⋃ i, B i = univ) (h2B : ∀ i, B i ∈ C) (hμB : ∀ i, μ (B i) ≠ ∞)
     (h_eq : ∀ s ∈ C, μ s = ν s) : μ = ν := by
   refine ext_of_generateFrom_of_cover_subset hA hC ?_ (countable_range B) h1B ?_ h_eq
-  · rintro _ ⟨i, rfl⟩
+  · rintro - ⟨i, rfl⟩
     apply h2B
-  · rintro _ ⟨i, rfl⟩
+  · rintro - ⟨i, rfl⟩
     apply hμB
 
 @[simp]
@@ -783,7 +783,7 @@ namespace Measure
 
 section Subtype
 
-/-! ### Subtype of a measure space -/
+/-! ## Subtype of a measure space -/
 
 section ComapAnyMeasure
 
@@ -967,7 +967,7 @@ theorem ae_restrict_iff_subtype {m0 : MeasurableSpace α} {μ : Measure α} {s :
 variable [MeasureSpace α] {s t : Set α}
 
 /-!
-### Volume on `s : Set α`
+## Volume on `s : Set α`
 
 Note the instance is provided earlier as `Subtype.measureSpace`.
 -/

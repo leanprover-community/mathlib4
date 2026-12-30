@@ -21,7 +21,6 @@ All the following definitions are in the `SeparationQuotient` namespace. Hence w
 `SeparationQuotient.normedMk` as `normedMk`.
 
 * `normedMk` : the normed group hom from `M` to `SeparationQuotient M`.
-
 * `liftNormedAddGroupHom` : any bounded group hom `f : M → N` such that `∀ x, ‖x‖ = 0 → f x = 0`
   descends to a bounded group hom `SeparationQuotient M → N`.
   Here, `(f : NormedAddGroupHom M N)`, `(hf : ∀ x : M, ‖x‖ = 0 → f x = 0)`
@@ -31,7 +30,6 @@ All the following definitions are in the `SeparationQuotient` namespace. Hence w
 ## Main results
 
 * `norm_normedMk_eq_one` : the operator norm of the projection is `1` if the subspace is not `⊤`.
-
 * `norm_liftNormedAddGroupHom_le` : `‖liftNormedAddGroupHom f hf‖ ≤ ‖f‖`.
 -/
 
@@ -134,7 +132,7 @@ theorem normedMk_eq_zero_iff : normedMk (M := M) = 0 ↔ ∀ (x : M), ‖x‖ = 
     rw [SeparationQuotient.mk_eq_zero_iff.mp]
     have : normedMk x = 0 := by
       rw [h]
-      simp only [NormedAddGroupHom.zero_apply]
+      simp
     rw [← this]
     simp
   · intro h

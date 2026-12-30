@@ -171,7 +171,7 @@ theorem preimage_spanningSetsIndex_singleton (μ : Measure α) [SigmaFinite μ] 
 
 theorem spanningSetsIndex_eq_iff (μ : Measure α) [SigmaFinite μ] {x : α} {n : ℕ} :
     spanningSetsIndex μ x = n ↔ x ∈ disjointed (spanningSets μ) n := by
-  convert! Set.ext_iff.1 (preimage_spanningSetsIndex_singleton μ n) x
+  exact Set.ext_iff.1 (preimage_spanningSetsIndex_singleton μ n) x
 
 theorem mem_disjointed_spanningSetsIndex (μ : Measure α) [SigmaFinite μ] (x : α) :
     x ∈ disjointed (spanningSets μ) (spanningSetsIndex μ x) :=
@@ -602,9 +602,11 @@ instance (priority := 100) IsFiniteMeasure.toSigmaFinite {_m0 : MeasurableSpace 
     [IsFiniteMeasure μ] : SigmaFinite μ :=
   ⟨⟨⟨fun _ => univ, fun _ => trivial, fun _ => measure_lt_top μ _, iUnion_const _⟩⟩⟩
 
-/-- A measure on a countable space is sigma-finite iff it gives finite mass to every singleton.
+/--
+A measure on a countable space is sigma-finite iff it gives finite mass to every singleton.
 
-See `measure_singleton_lt_top` for the forward direction without the countability assumption. -/
+See `measure_singleton_lt_top` for the forward direction without the countability assumption.
+-/
 lemma Measure.sigmaFinite_iff_measure_singleton_lt_top [Countable α] :
     SigmaFinite μ ↔ ∀ a, μ {a} < ∞ where
   mp _ a := measure_singleton_lt_top
@@ -617,7 +619,6 @@ lemma Measure.sigmaFinite_iff_measure_singleton_lt_top [Countable α] :
 
 theorem sigmaFinite_bot_iff (μ : @Measure α ⊥) : SigmaFinite μ ↔ IsFiniteMeasure μ := by
   refine ⟨fun h => ⟨?_⟩, fun h => by infer_instance⟩
-  have : SigmaFinite μ := h
   let s := spanningSets μ
   have hs_univ : ⋃ i, s i = Set.univ := iUnion_spanningSets μ
   have hs_meas : ∀ i, MeasurableSet[⊥] (s i) := measurableSet_spanningSets μ
@@ -745,7 +746,7 @@ instance (priority := 100) SigmaFinite.of_isFiniteMeasureOnCompacts [Topological
 instance (priority := 100) sigmaFinite_of_locallyFinite [TopologicalSpace α]
     [SecondCountableTopology α] [IsLocallyFiniteMeasure μ] : SigmaFinite μ := by
   choose s hsx hsμ using μ.finiteAt_nhds
-  rcases TopologicalSpace.countable_cover_nhds hsx with ⟨t, htc, htU⟩
+  rcases LindelofSpace.elim_nhds_subcover s hsx with ⟨t, htc, htU⟩
   refine Measure.sigmaFinite_of_countable (htc.image s) (forall_mem_image.2 fun x _ => hsμ x) ?_
   rwa [sUnion_image]
 

@@ -12,7 +12,7 @@ public import Mathlib.Topology.Path
 # H-spaces
 
 This file defines H-spaces mainly following the approach proposed by Serre in his paper
-*Homologie singulière des espaces fibrés*. The idea beneath `H-spaces` is that they are topological
+_Homologie singulière des espaces fibrés_. The idea beneath `H-spaces` is that they are topological
 spaces with a binary operation `⋀ : X → X → X` that is a homotopy-theoretic weakening of an
 operation that would make `X` into a topological monoid.
 In particular, there exists a "neutral element" `e : X` such that `fun x ↦ e ⋀ x` and
@@ -46,8 +46,7 @@ Some notable properties of `H-spaces` are
 
 ## References
 
-* [J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*,
-  Ann. of Math (2) 1951, 54, 425–505][serre1951]
+* {cite "serre1951"}[J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_]
 -/
 
 @[expose] public section
@@ -149,8 +148,8 @@ end IsTopologicalGroup
 
 namespace unitInterval
 
-/-- `qRight` is analogous to the function `Q` defined on p. 475 of [serre1951] that helps proving
-continuity of `delayReflRight`. -/
+/-- `qRight` is analogous to the function `Q` defined on p. 475 of
+{cite "serre1951"}[Serre 1951] that helps proving continuity of `delayReflRight`. -/
 def qRight (p : I × I) : I :=
   Set.projIcc 0 1 zero_le_one (2 * p.1 / (1 + p.2))
 
@@ -160,7 +159,7 @@ theorem continuous_qRight : Continuous qRight :=
     Continuous.div (by fun_prop) (by fun_prop) fun _ ↦ (add_pos zero_lt_one).ne'
 
 theorem qRight_zero_left (θ : I) : qRight (0, θ) = 0 :=
-  Set.projIcc_of_le_left _ <| by simp only [coe_zero, mul_zero, zero_div, le_refl]
+  Set.projIcc_of_le_left _ <| by simp [coe_zero]
 
 theorem qRight_one_left (θ : I) : qRight (1, θ) = 1 :=
   Set.projIcc_of_right_le _ <|
@@ -192,8 +191,8 @@ open unitInterval
 
 variable {X : Type u} [TopologicalSpace X] {x y : X}
 
-/-- This is the function analogous to the one on p. 475 of [serre1951], defining a homotopy from
-the product path `γ ∧ e` to `γ`. -/
+/-- This is the function analogous to the one on p. 475 of {cite "serre1951"}[Serre 1951], defining
+a homotopy from the product path `γ ∧ e` to `γ`. -/
 def delayReflRight (θ : I) (γ : Path x y) : Path x y where
   toFun t := γ (qRight (t, θ))
   continuous_toFun := by fun_prop
@@ -220,8 +219,8 @@ theorem delayReflRight_one (γ : Path x y) : delayReflRight 1 γ = γ := by
   ext t
   congrm γ $(qRight_one_right t)
 
-/-- This is the function on p. 475 of [serre1951], defining a homotopy from a path `γ` to the
-product path `e ∧ γ`. -/
+/-- This is the function on p. 475 of {cite "serre1951"}[Serre 1951], defining a homotopy from
+a path `γ` to the product path `e ∧ γ`. -/
 def delayReflLeft (θ : I) (γ : Path x y) : Path x y :=
   (delayReflRight θ γ.symm).symm
 
@@ -231,10 +230,10 @@ theorem continuous_delayReflLeft : Continuous fun p : I × Path x y => delayRefl
       continuous_fst.prodMk <| Path.continuous_symm.comp continuous_snd
 
 theorem delayReflLeft_zero (γ : Path x y) : delayReflLeft 0 γ = (Path.refl x).trans γ := by
-  simp only [delayReflLeft, delayReflRight_zero, trans_symm, refl_symm, Path.symm_symm]
+  simp [delayReflLeft, delayReflRight_zero]
 
 theorem delayReflLeft_one (γ : Path x y) : delayReflLeft 1 γ = γ := by
-  simp only [delayReflLeft, delayReflRight_one, Path.symm_symm]
+  simp [delayReflLeft, delayReflRight_one]
 
 /-- The loop space at x carries a structure of an H-space. Note that the field `eHmul`
 (resp. `hmulE`) neither implies nor is implied by `Path.Homotopy.reflTrans`

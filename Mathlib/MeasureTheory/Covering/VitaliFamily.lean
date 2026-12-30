@@ -45,7 +45,7 @@ Let `v` be such a Vitali family.
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.8][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.8]
   (Vitali families are called Vitali relations there)
 -/
 
@@ -56,7 +56,8 @@ open scoped Topology
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- On a metric space `X` with a measure `μ`, consider for each `x : X` a family of measurable sets
+/--
+On a metric space `X` with a measure `μ`, consider for each `x : X` a family of measurable sets
 with nonempty interiors, called `setsAt x`. This family is a Vitali family if it satisfies the
 following property: consider a (possibly non-measurable) set `s`, and for any `x` in `s` a
 subfamily `f x` of `setsAt x` containing sets of arbitrarily small diameter. Then one can extract

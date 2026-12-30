@@ -24,7 +24,7 @@ to pages of spectral sequences:
 * `ComplexShape.spectralSequenceFin`: for any `u : ℤ × ℤ` and `l : ℕ`,
   this is a similar definition as `ComplexShape.spectralSequenceNat`
   but for `ℤ × Fin l` (identified as a subset of `ℤ × ℤ`). (This could
-  be used for spectral sequences associated to a *finite* filtration.)
+  be used for spectral sequences associated to a _finite_ filtration.)
 -/
 
 @[expose] public section

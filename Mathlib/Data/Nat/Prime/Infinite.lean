@@ -15,7 +15,7 @@ import Mathlib.Data.Nat.Factorial.Basic
 
 ## Main statements
 
-- `Nat.exists_infinite_primes`: Euclid's theorem that there exist infinitely many prime numbers.
+* `Nat.exists_infinite_primes`: Euclid's theorem that there exist infinitely many prime numbers.
   This also appears as `Nat.not_bddAbove_setOfPred_prime` and `Nat.infinite_setOfPred_prime`
   (the latter in `Data.Nat.PrimeFin`).
 -/
@@ -30,7 +30,7 @@ namespace Nat
 
 section Infinite
 
-/-- Euclid's theorem on the **infinitude of primes**.
+/-- Euclid's theorem on the *infinitude of primes*.
 Here given in the form: for every `n`, there exists a prime number `p ≥ n`. -/
 theorem exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p :=
   let p := minFac (n ! + 1)

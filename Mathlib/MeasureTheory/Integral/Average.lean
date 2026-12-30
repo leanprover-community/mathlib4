@@ -61,45 +61,55 @@ namespace MeasureTheory
 section ENNReal
 variable (μ) {f g : α → ℝ≥0∞}
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`, denoted `⨍⁻ x, f x ∂μ`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`, denoted `⨍⁻ x, f x ∂μ`.
 
 It is equal to `(μ univ)⁻¹ * ∫⁻ x, f x ∂μ`, so it takes value zero if `μ` is an infinite measure. If
 `μ` is a probability measure, then the average of any function is equal to its integral.
 
 For the average on a set, use `⨍⁻ x in s, f x ∂μ`, defined as `⨍⁻ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 noncomputable def laverage (f : α → ℝ≥0∞) := ∫⁻ x, f x ∂(μ univ)⁻¹ • μ
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`.
 
 It is equal to `(μ univ)⁻¹ * ∫⁻ x, f x ∂μ`, so it takes value zero if `μ` is an infinite measure. If
 `μ` is a probability measure, then the average of any function is equal to its integral.
 
 For the average on a set, use `⨍⁻ x in s, f x ∂μ`, defined as `⨍⁻ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍⁻ " (...) ", " r:60:(scoped f => f) " ∂" μ:70 => laverage μ r
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure.
 
 It is equal to `(volume univ)⁻¹ * ∫⁻ x, f x`, so it takes value zero if the space has infinite
 measure. In a probability space, the average of any function is equal to its integral.
 
-For the average on a set, use `⨍⁻ x in s, f x`, defined as `⨍⁻ x, f x ∂(volume.restrict s)`. -/
+For the average on a set, use `⨍⁻ x in s, f x`, defined as `⨍⁻ x, f x ∂(volume.restrict s)`.
+-/
 notation3 "⨍⁻ " (...) ", " r:60:(scoped f => laverage volume f) => r
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ` on a set `s`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ` on a set `s`.
 
 It is equal to `(μ s)⁻¹ * ∫⁻ x, f x ∂μ`, so it takes value zero if `s` has infinite measure. If `s`
 has measure `1`, then the average of any function is equal to its integral.
 
-For the average w.r.t. the volume, one can omit `∂volume`. -/
+For the average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍⁻ " (...) " in " s ", " r:60:(scoped f => f) " ∂" μ:70 =>
   laverage (Measure.restrict μ s) r
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure on a set `s`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure on a set `s`.
 
 It is equal to `(volume s)⁻¹ * ∫⁻ x, f x`, so it takes value zero if `s` has infinite measure. If
-`s` has measure `1`, then the average of any function is equal to its integral. -/
+`s` has measure `1`, then the average of any function is equal to its integral.
+-/
 notation3
   "⨍⁻ " (...) " in " s ", " r:60:(scoped f => laverage (Measure.restrict volume s) f) => r
 
@@ -268,51 +278,61 @@ section NormedAddCommGroup
 variable {f g : α → E}
 
 variable (μ) in
-/-- Average value of a function `f` w.r.t. a measure `μ`, denoted `⨍ x, f x ∂μ`.
+/--
+Average value of a function `f` w.r.t. a measure `μ`, denoted `⨍ x, f x ∂μ`.
 
 It is equal to `(μ.real univ)⁻¹ • ∫ x, f x ∂μ`, so it takes value zero if `f` is not integrable or
 if `μ` is an infinite measure. If `μ` is a probability measure, then the average of any function is
 equal to its integral.
 
 For the average on a set, use `⨍ x in s, f x ∂μ`, defined as `⨍ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 noncomputable def average (f : α → E) :=
   ∫ x, f x ∂(μ univ)⁻¹ • μ
 
-/-- Average value of a function `f` w.r.t. a measure `μ`.
+/--
+Average value of a function `f` w.r.t. a measure `μ`.
 
 It is equal to `(μ.real univ)⁻¹ • ∫ x, f x ∂μ`, so it takes value zero if `f` is not integrable or
 if `μ` is an infinite measure. If `μ` is a probability measure, then the average of any function is
 equal to its integral.
 
 For the average on a set, use `⨍ x in s, f x ∂μ`, defined as `⨍ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍ " (...) ", " r:60:(scoped f => f) " ∂" μ:70 => average μ r
 
-/-- Average value of a function `f` w.r.t. the standard measure.
+/--
+Average value of a function `f` w.r.t. the standard measure.
 
 It is equal to `(volume.real univ)⁻¹ * ∫ x, f x`, so it takes value zero if `f` is not integrable
 or if the space has infinite measure. In a probability space, the average of any function is equal
 to its integral.
 
-For the average on a set, use `⨍ x in s, f x`, defined as `⨍ x, f x ∂(volume.restrict s)`. -/
+For the average on a set, use `⨍ x in s, f x`, defined as `⨍ x, f x ∂(volume.restrict s)`.
+-/
 notation3 "⨍ " (...) ", " r:60:(scoped f => average volume f) => r
 
-/-- Average value of a function `f` w.r.t. a measure `μ` on a set `s`.
+/--
+Average value of a function `f` w.r.t. a measure `μ` on a set `s`.
 
 It is equal to `(μ.real s)⁻¹ * ∫ x, f x ∂μ`, so it takes value zero if `f` is not integrable on
 `s` or if `s` has infinite measure. If `s` has measure `1`, then the average of any function is
 equal to its integral.
 
-For the average w.r.t. the volume, one can omit `∂volume`. -/
+For the average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍ " (...) " in " s ", " r:60:(scoped f => f) " ∂" μ:70 =>
   average (Measure.restrict μ s) r
 
-/-- Average value of a function `f` w.r.t. the standard measure on a set `s`.
+/--
+Average value of a function `f` w.r.t. the standard measure on a set `s`.
 
 It is equal to `(volume.real s)⁻¹ * ∫ x, f x`, so it takes value zero `f` is not integrable on `s`
 or if `s` has infinite measure. If `s` has measure `1`, then the average of any function is equal to
-its integral. -/
+its integral.
+-/
 notation3 "⨍ " (...) " in " s ", " r:60:(scoped f => average (Measure.restrict volume s) f) => r
 
 variable (μ) in
@@ -480,7 +500,7 @@ theorem average_mem_openSegment_compl_self [IsFiniteMeasure μ] {f : α → E} {
   simp [average, Finset.expect, ← NNRat.cast_smul_eq_nnqsmul ℝ]
 
 section PartialOrder
-variable [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] [ClosedIciTopology E]
+variable [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] [OrderClosedTopology E]
 
 /-- The average of a function which is nonnegative almost everywhere is nonnegative. -/
 lemma average_nonneg_of_ae (hf : 0 ≤ᵐ[μ] f) : 0 ≤ ⨍ a, f a ∂μ :=
@@ -559,7 +579,7 @@ theorem toReal_setLAverage {f : α → ℝ≥0∞} (hf : AEMeasurable f (μ.rest
 section FirstMomentReal
 variable {N : Set α} {f : α → ℝ}
 
-/-- **First moment method**. An integrable function is smaller than its mean on a set of positive
+/-- *First moment method*. An integrable function is smaller than its mean on a set of positive
 measure. -/
 theorem measure_le_setAverage_pos (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞) (hf : IntegrableOn f s μ) :
     0 < μ ({x ∈ s | f x ≤ ⨍ a in s, f a ∂μ}) := by
@@ -579,19 +599,19 @@ theorem measure_le_setAverage_pos (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞) (hf
     refine measure_mono_null ?_ (measure_inter_eq_zero_of_restrict H)
     exact inter_subset_inter_left _ fun a ha => (sub_eq_zero.1 <| of_not_not ha).le
 
-/-- **First moment method**. An integrable function is greater than its mean on a set of positive
+/-- *First moment method*. An integrable function is greater than its mean on a set of positive
 measure. -/
 theorem measure_setAverage_le_pos (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞) (hf : IntegrableOn f s μ) :
     0 < μ ({x ∈ s | ⨍ a in s, f a ∂μ ≤ f x}) := by
   simpa [integral_neg, neg_div] using measure_le_setAverage_pos hμ hμ₁ hf.neg
 
-/-- **First moment method**. The minimum of an integrable function is smaller than its mean. -/
+/-- *First moment method*. The minimum of an integrable function is smaller than its mean. -/
 theorem exists_le_setAverage (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞) (hf : IntegrableOn f s μ) :
     ∃ x ∈ s, f x ≤ ⨍ a in s, f a ∂μ :=
   let ⟨x, hx, h⟩ := nonempty_of_measure_ne_zero (measure_le_setAverage_pos hμ hμ₁ hf).ne'
   ⟨x, hx, h⟩
 
-/-- **First moment method**. The maximum of an integrable function is greater than its mean. -/
+/-- *First moment method*. The maximum of an integrable function is greater than its mean. -/
 theorem exists_setAverage_le (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞) (hf : IntegrableOn f s μ) :
     ∃ x ∈ s, ⨍ a in s, f a ∂μ ≤ f x :=
   let ⟨x, hx, h⟩ := nonempty_of_measure_ne_zero (measure_setAverage_le_pos hμ hμ₁ hf).ne'
@@ -601,31 +621,31 @@ section FiniteMeasure
 
 variable [IsFiniteMeasure μ]
 
-/-- **First moment method**. An integrable function is smaller than its mean on a set of positive
+/-- *First moment method*. An integrable function is smaller than its mean on a set of positive
 measure. -/
 theorem measure_le_average_pos (hμ : μ ≠ 0) (hf : Integrable f μ) :
     0 < μ {x | f x ≤ ⨍ a, f a ∂μ} := by
   simpa using measure_le_setAverage_pos (Measure.measure_univ_ne_zero.2 hμ) (measure_ne_top _ _)
     hf.integrableOn
 
-/-- **First moment method**. An integrable function is greater than its mean on a set of positive
+/-- *First moment method*. An integrable function is greater than its mean on a set of positive
 measure. -/
 theorem measure_average_le_pos (hμ : μ ≠ 0) (hf : Integrable f μ) :
     0 < μ {x | ⨍ a, f a ∂μ ≤ f x} := by
   simpa using measure_setAverage_le_pos (Measure.measure_univ_ne_zero.2 hμ) (measure_ne_top _ _)
     hf.integrableOn
 
-/-- **First moment method**. The minimum of an integrable function is smaller than its mean. -/
+/-- *First moment method*. The minimum of an integrable function is smaller than its mean. -/
 theorem exists_le_average (hμ : μ ≠ 0) (hf : Integrable f μ) : ∃ x, f x ≤ ⨍ a, f a ∂μ :=
   let ⟨x, hx⟩ := nonempty_of_measure_ne_zero (measure_le_average_pos hμ hf).ne'
   ⟨x, hx⟩
 
-/-- **First moment method**. The maximum of an integrable function is greater than its mean. -/
+/-- *First moment method*. The maximum of an integrable function is greater than its mean. -/
 theorem exists_average_le (hμ : μ ≠ 0) (hf : Integrable f μ) : ∃ x, ⨍ a, f a ∂μ ≤ f x :=
   let ⟨x, hx⟩ := nonempty_of_measure_ne_zero (measure_average_le_pos hμ hf).ne'
   ⟨x, hx⟩
 
-/-- **First moment method**. The minimum of an integrable function is smaller than its mean, while
+/-- *First moment method*. The minimum of an integrable function is smaller than its mean, while
 avoiding a null set. -/
 theorem exists_notMem_null_le_average (hμ : μ ≠ 0) (hf : Integrable f μ) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ f x ≤ ⨍ a, f a ∂μ := by
@@ -634,7 +654,7 @@ theorem exists_notMem_null_le_average (hμ : μ ≠ 0) (hf : Integrable f μ) (h
   obtain ⟨x, hx, hxN⟩ := nonempty_of_measure_ne_zero this.ne'
   exact ⟨x, hxN, hx⟩
 
-/-- **First moment method**. The maximum of an integrable function is greater than its mean, while
+/-- *First moment method*. The maximum of an integrable function is greater than its mean, while
 avoiding a null set. -/
 theorem exists_notMem_null_average_le (hμ : μ ≠ 0) (hf : Integrable f μ) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ ⨍ a, f a ∂μ ≤ f x := by
@@ -646,34 +666,34 @@ section ProbabilityMeasure
 
 variable [IsProbabilityMeasure μ]
 
-/-- **First moment method**. An integrable function is smaller than its integral on a set of
+/-- *First moment method*. An integrable function is smaller than its integral on a set of
 positive measure. -/
 theorem measure_le_integral_pos (hf : Integrable f μ) : 0 < μ {x | f x ≤ ∫ a, f a ∂μ} := by
   simpa only [average_eq_integral] using
     measure_le_average_pos (IsProbabilityMeasure.ne_zero μ) hf
 
-/-- **First moment method**. An integrable function is greater than its integral on a set of
+/-- *First moment method*. An integrable function is greater than its integral on a set of
 positive measure. -/
 theorem measure_integral_le_pos (hf : Integrable f μ) : 0 < μ {x | ∫ a, f a ∂μ ≤ f x} := by
   simpa only [average_eq_integral] using
     measure_average_le_pos (IsProbabilityMeasure.ne_zero μ) hf
 
-/-- **First moment method**. The minimum of an integrable function is smaller than its integral. -/
+/-- *First moment method*. The minimum of an integrable function is smaller than its integral. -/
 theorem exists_le_integral (hf : Integrable f μ) : ∃ x, f x ≤ ∫ a, f a ∂μ := by
   simpa only [average_eq_integral] using exists_le_average (IsProbabilityMeasure.ne_zero μ) hf
 
-/-- **First moment method**. The maximum of an integrable function is greater than its integral. -/
+/-- *First moment method*. The maximum of an integrable function is greater than its integral. -/
 theorem exists_integral_le (hf : Integrable f μ) : ∃ x, ∫ a, f a ∂μ ≤ f x := by
   simpa only [average_eq_integral] using exists_average_le (IsProbabilityMeasure.ne_zero μ) hf
 
-/-- **First moment method**. The minimum of an integrable function is smaller than its integral,
+/-- *First moment method*. The minimum of an integrable function is smaller than its integral,
 while avoiding a null set. -/
 theorem exists_notMem_null_le_integral (hf : Integrable f μ) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ f x ≤ ∫ a, f a ∂μ := by
   simpa only [average_eq_integral] using
     exists_notMem_null_le_average (IsProbabilityMeasure.ne_zero μ) hf hN
 
-/-- **First moment method**. The maximum of an integrable function is greater than its integral,
+/-- *First moment method*. The maximum of an integrable function is greater than its integral,
 while avoiding a null set. -/
 theorem exists_notMem_null_integral_le (hf : Integrable f μ) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ ∫ a, f a ∂μ ≤ f x := by
@@ -686,7 +706,7 @@ end FirstMomentReal
 section FirstMomentENNReal
 variable {N : Set α} {f : α → ℝ≥0∞}
 
-/-- **First moment method**. A measurable function is smaller than its mean on a set of positive
+/-- *First moment method*. A measurable function is smaller than its mean on a set of positive
 measure. -/
 theorem measure_le_setLAverage_pos (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞)
     (hf : AEMeasurable f (μ.restrict s)) : 0 < μ {x ∈ s | f x ≤ ⨍⁻ a in s, f a ∂μ} := by
@@ -705,7 +725,7 @@ theorem measure_le_setLAverage_pos (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞)
   simp_rw [ae_iff, not_ne_iff]
   exact measure_eq_top_of_lintegral_ne_top hf h
 
-/-- **First moment method**. A measurable function is greater than its mean on a set of positive
+/-- *First moment method*. A measurable function is greater than its mean on a set of positive
 measure. -/
 theorem measure_setLAverage_le_pos (hμ : μ s ≠ 0) (hs : NullMeasurableSet s μ)
     (hint : ∫⁻ a in s, f a ∂μ ≠ ∞) : 0 < μ {x ∈ s | ⨍⁻ a in s, f a ∂μ ≤ f x} := by
@@ -727,31 +747,31 @@ theorem measure_setLAverage_le_pos (hμ : μ s ≠ 0) (hs : NullMeasurableSet s 
   · simp_rw [ae_iff, not_ne_iff]
     exact measure_eq_top_of_lintegral_ne_top hg.aemeasurable hint
 
-/-- **First moment method**. The minimum of a measurable function is smaller than its mean. -/
+/-- *First moment method*. The minimum of a measurable function is smaller than its mean. -/
 theorem exists_le_setLAverage (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞) (hf : AEMeasurable f (μ.restrict s)) :
     ∃ x ∈ s, f x ≤ ⨍⁻ a in s, f a ∂μ :=
   let ⟨x, hx, h⟩ := nonempty_of_measure_ne_zero (measure_le_setLAverage_pos hμ hμ₁ hf).ne'
   ⟨x, hx, h⟩
 
-/-- **First moment method**. The maximum of a measurable function is greater than its mean. -/
+/-- *First moment method*. The maximum of a measurable function is greater than its mean. -/
 theorem exists_setLAverage_le (hμ : μ s ≠ 0) (hs : NullMeasurableSet s μ)
     (hint : ∫⁻ a in s, f a ∂μ ≠ ∞) : ∃ x ∈ s, ⨍⁻ a in s, f a ∂μ ≤ f x :=
   let ⟨x, hx, h⟩ := nonempty_of_measure_ne_zero (measure_setLAverage_le_pos hμ hs hint).ne'
   ⟨x, hx, h⟩
 
-/-- **First moment method**. A measurable function is greater than its mean on a set of positive
+/-- *First moment method*. A measurable function is greater than its mean on a set of positive
 measure. -/
 theorem measure_laverage_le_pos (hμ : μ ≠ 0) (hint : ∫⁻ a, f a ∂μ ≠ ∞) :
     0 < μ {x | ⨍⁻ a, f a ∂μ ≤ f x} := by
   simpa [hint] using
     @measure_setLAverage_le_pos _ _ _ _ f (measure_univ_ne_zero.2 hμ) nullMeasurableSet_univ
 
-/-- **First moment method**. The maximum of a measurable function is greater than its mean. -/
+/-- *First moment method*. The maximum of a measurable function is greater than its mean. -/
 theorem exists_laverage_le (hμ : μ ≠ 0) (hint : ∫⁻ a, f a ∂μ ≠ ∞) : ∃ x, ⨍⁻ a, f a ∂μ ≤ f x :=
   let ⟨x, hx⟩ := nonempty_of_measure_ne_zero (measure_laverage_le_pos hμ hint).ne'
   ⟨x, hx⟩
 
-/-- **First moment method**. The maximum of a measurable function is greater than its mean, while
+/-- *First moment method*. The maximum of a measurable function is greater than its mean, while
 avoiding a null set. -/
 theorem exists_notMem_null_laverage_le (hμ : μ ≠ 0) (hint : ∫⁻ a : α, f a ∂μ ≠ ∞) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ ⨍⁻ a, f a ∂μ ≤ f x := by
@@ -763,19 +783,19 @@ theorem exists_notMem_null_laverage_le (hμ : μ ≠ 0) (hint : ∫⁻ a : α, f
 section FiniteMeasure
 variable [IsFiniteMeasure μ]
 
-/-- **First moment method**. A measurable function is smaller than its mean on a set of positive
+/-- *First moment method*. A measurable function is smaller than its mean on a set of positive
 measure. -/
 theorem measure_le_laverage_pos (hμ : μ ≠ 0) (hf : AEMeasurable f μ) :
     0 < μ {x | f x ≤ ⨍⁻ a, f a ∂μ} := by
   simpa using
     measure_le_setLAverage_pos (measure_univ_ne_zero.2 hμ) (measure_ne_top _ _) hf.restrict
 
-/-- **First moment method**. The minimum of a measurable function is smaller than its mean. -/
+/-- *First moment method*. The minimum of a measurable function is smaller than its mean. -/
 theorem exists_le_laverage (hμ : μ ≠ 0) (hf : AEMeasurable f μ) : ∃ x, f x ≤ ⨍⁻ a, f a ∂μ :=
   let ⟨x, hx⟩ := nonempty_of_measure_ne_zero (measure_le_laverage_pos hμ hf).ne'
   ⟨x, hx⟩
 
-/-- **First moment method**. The minimum of a measurable function is smaller than its mean, while
+/-- *First moment method*. The minimum of a measurable function is smaller than its mean, while
 avoiding a null set. -/
 theorem exists_notMem_null_le_laverage (hμ : μ ≠ 0) (hf : AEMeasurable f μ) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ f x ≤ ⨍⁻ a, f a ∂μ := by
@@ -790,35 +810,35 @@ section ProbabilityMeasure
 
 variable [IsProbabilityMeasure μ]
 
-/-- **First moment method**. A measurable function is smaller than its integral on a set f
+/-- *First moment method*. A measurable function is smaller than its integral on a set f
 positive measure. -/
 theorem measure_le_lintegral_pos (hf : AEMeasurable f μ) : 0 < μ {x | f x ≤ ∫⁻ a, f a ∂μ} := by
   simpa only [laverage_eq_lintegral] using
     measure_le_laverage_pos (IsProbabilityMeasure.ne_zero μ) hf
 
-/-- **First moment method**. A measurable function is greater than its integral on a set f
+/-- *First moment method*. A measurable function is greater than its integral on a set f
 positive measure. -/
 theorem measure_lintegral_le_pos (hint : ∫⁻ a, f a ∂μ ≠ ∞) : 0 < μ {x | ∫⁻ a, f a ∂μ ≤ f x} := by
   simpa only [laverage_eq_lintegral] using
     measure_laverage_le_pos (IsProbabilityMeasure.ne_zero μ) hint
 
-/-- **First moment method**. The minimum of a measurable function is smaller than its integral. -/
+/-- *First moment method*. The minimum of a measurable function is smaller than its integral. -/
 theorem exists_le_lintegral (hf : AEMeasurable f μ) : ∃ x, f x ≤ ∫⁻ a, f a ∂μ := by
   simpa only [laverage_eq_lintegral] using exists_le_laverage (IsProbabilityMeasure.ne_zero μ) hf
 
-/-- **First moment method**. The maximum of a measurable function is greater than its integral. -/
+/-- *First moment method*. The maximum of a measurable function is greater than its integral. -/
 theorem exists_lintegral_le (hint : ∫⁻ a, f a ∂μ ≠ ∞) : ∃ x, ∫⁻ a, f a ∂μ ≤ f x := by
   simpa only [laverage_eq_lintegral] using
     exists_laverage_le (IsProbabilityMeasure.ne_zero μ) hint
 
-/-- **First moment method**. The minimum of a measurable function is smaller than its integral,
+/-- *First moment method*. The minimum of a measurable function is smaller than its integral,
 while avoiding a null set. -/
 theorem exists_notMem_null_le_lintegral (hf : AEMeasurable f μ) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ f x ≤ ∫⁻ a, f a ∂μ := by
   simpa only [laverage_eq_lintegral] using
     exists_notMem_null_le_laverage (IsProbabilityMeasure.ne_zero μ) hf hN
 
-/-- **First moment method**. The maximum of a measurable function is greater than its integral,
+/-- *First moment method*. The maximum of a measurable function is greater than its integral,
 while avoiding a null set. -/
 theorem exists_notMem_null_lintegral_le (hint : ∫⁻ a, f a ∂μ ≠ ∞) (hN : μ N = 0) :
     ∃ x, x ∉ N ∧ ∫⁻ a, f a ∂μ ≤ f x := by

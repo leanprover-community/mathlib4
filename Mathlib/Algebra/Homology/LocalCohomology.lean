@@ -7,9 +7,7 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
-public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
-public import Mathlib.CategoryTheory.Limits.Final
 public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Noetherian.Defs
@@ -26,13 +24,13 @@ Ext into `M`.  One can, of course, take the collection to simply be the integral
 
 ## References
 
-* [M. Hochster, *Local cohomology*][hochsterunpublished]
-  <https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf>
-* [R. Hartshorne, *Local cohomology: A seminar given by A. Grothendieck*][hartshorne61]
-* [M. Brodmann and R. Sharp, *Local cohomology: An algebraic introduction with geometric
-  applications*][brodmannsharp13]
-* [S. Iyengar, G. Leuschke, A. Leykin, Anton, C. Miller, E. Miller, A. Singh, U. Walther,
-  *Twenty-four hours of local cohomology*][iyengaretal07]
+* {cite "hochsterunpublished"}[M. Hochster, _Local cohomology_]
+  {url}`https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf`
+* {cite "hartshorne61"}[R. Hartshorne, _Local cohomology: A seminar given by A. Grothendieck_]
+* {cite "brodmannsharp13"}[M. Brodmann and R. Sharp, _Local cohomology: An algebraic introduction
+  with geometric applications_]
+* {cite "iyengaretal07"}[S. B. Iyengar, G. J. Leuschke, A. Leykin, C. Miller, E. Miller, A. K.
+  Singh, U. Walther, _Twenty-four hours of local cohomology_]
 
 ## Tags
 
@@ -159,7 +157,7 @@ end Diagrams
 end localCohomology
 
 /-! We give two models for the local cohomology with support in an ideal `J`: first in terms of
-the powers of `J` (`localCohomology`), then in terms of *all* ideals with radical
+the powers of `J` (`localCohomology`), then in terms of _all_ ideals with radical
 containing `J` (`localCohomology.ofSelfLERadical`). -/
 
 section ModelsForLocalCohomology
@@ -174,7 +172,7 @@ of `Ext^i(R/J^t, M)` over all powers `t : ℕ`. -/
 def localCohomology (J : Ideal R) (i : ℕ) : ModuleCat.{u} R ⥤ ModuleCat.{u} R :=
   ofDiagram (idealPowersDiagram J) i
 
-/-- Local cohomology as the direct limit of `Ext^i(R/J', M)` over *all* ideals `J'` with radical
+/-- Local cohomology as the direct limit of `Ext^i(R/J', M)` over _all_ ideals `J'` with radical
 containing `J`. -/
 def localCohomology.ofSelfLERadical (J : Ideal R) (i : ℕ) : ModuleCat.{u} R ⥤ ModuleCat.{u} R :=
   ofDiagram.{u} (selfLERadicalDiagram.{u} J) i
@@ -185,10 +183,10 @@ namespace localCohomology
 
 /-!
 Showing equivalence of different definitions of local cohomology.
-  * `localCohomology.isoSelfLERadical` gives the isomorphism
-      `localCohomology J i ≅ localCohomology.ofSelfLERadical J i`
-  * `localCohomology.isoOfSameRadical` gives the isomorphism
-      `localCohomology J i ≅ localCohomology K i` when `J.radical = K.radical`.
+* `localCohomology.isoSelfLERadical` gives the isomorphism
+  `localCohomology J i ≅ localCohomology.ofSelfLERadical J i`
+* `localCohomology.isoOfSameRadical` gives the isomorphism
+  `localCohomology J i ≅ localCohomology K i` when `J.radical = K.radical`.
 -/
 
 section LocalCohomologyEquiv
@@ -202,7 +200,7 @@ def idealPowersToSelfLERadical (J : Ideal R) : ℕᵒᵖ ⥤ SelfLERadical J :=
     change _ ≤ (J ^ unop k).radical
     rcases unop k with - | n
     · simp [Ideal.radical_top, pow_zero, Ideal.one_eq_top, le_top]
-    · simp only [J.radical_pow n.succ_ne_zero, Ideal.le_radical]
+    · simp [J.radical_pow n.succ_ne_zero, Ideal.le_radical]
 
 variable {J K : Ideal R}
 
