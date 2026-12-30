@@ -128,7 +128,7 @@ theorem topologicalSpace_eq [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (
       (UniformOnFun.topologicalSpace E F 𝔖) := by
   rw [instTopologicalSpace]
   congr
-  exact IsUniformAddGroup.rightUniformSpace_eq
+  exact IsRightUniformAddGroup.rightUniformSpace_eq F
 
 /-- The uniform structure associated with `ContinuousLinearMap.strongTopology`. We make sure
 that this has nice definitional properties. -/
@@ -137,7 +137,8 @@ instance instUniformSpace [UniformSpace F] [IsUniformAddGroup F]
   UniformSpace.replaceTopology
     ((UniformOnFun.uniformSpace E F 𝔖).comap (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe))
     (by
-      rw [UniformConvergenceCLM.instTopologicalSpace, IsUniformAddGroup.rightUniformSpace_eq]; rfl)
+      rw [UniformConvergenceCLM.instTopologicalSpace, IsRightUniformAddGroup.rightUniformSpace_eq]
+      rfl)
 
 theorem uniformSpace_eq [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
     instUniformSpace σ F 𝔖 =
@@ -417,7 +418,7 @@ theorem topologicalSpace_mono [TopologicalSpace F] [IsTopologicalAddGroup F] (h 
 variable {𝕜₁ : Type*} [NontriviallyNormedField 𝕜₁] {σ : 𝕜₁ →+* 𝕜₂} [Module 𝕜₁ E] in
 variable {F} in
 /-- Let `𝔖` be a family of bounded subsets of `F`, and `B : E × F → G` a bilinear map.
-If `B` is (jointly) continuous, then it is `𝔖`-**hypocontinuous**:
+If `B` is (jointly) continuous, then it is `𝔖`-*hypocontinuous*:
 in curried form, it defines a continuous linear map `E →L[𝕜] (F →Lᵤ[𝕜, 𝔖] G)`.
 
 Note that, in full generality, the converse is not true.

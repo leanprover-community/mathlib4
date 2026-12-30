@@ -107,26 +107,26 @@ theorem commutatorElement_inv_left (a b : G) : ⁅a⁻¹, b⁆ = a⁻¹ * ⁅b, 
 theorem commutatorElement_inv_right (a b : G) : ⁅a, b⁻¹⁆ = b⁻¹ * ⁅b, a⁆ * b := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem conj_commutatorElement_left_commutatorElement_mul (a b c : G) :
     a * ⁅⁅a⁻¹, b⁆, c⁆ * a⁻¹ * c * ⁅⁅c⁻¹, a⁆, b⁆ * c⁻¹ * b * ⁅⁅b⁻¹, c⁆, a⁆ * b⁻¹ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem conj_commutatorElement_right_commutatorElement_mul (a b c : G) :
     b * ⁅a, ⁅b⁻¹, c⁆⁆ * b⁻¹ * c * ⁅b, ⁅c⁻¹, a⁆⁆ * c⁻¹ * a * ⁅c, ⁅a⁻¹, b⁆⁆ * a⁻¹ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem commutatorElement_commutatorElement_conj_mul (a b c : G) :
     ⁅⁅a, b⁆, b * c * b⁻¹⁆ * ⁅⁅b, c⁆, c * a * c⁻¹⁆ * ⁅⁅c, a⁆, a * b * a⁻¹⁆ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem commutatorElement_conj_commutatorElement_mul (a b c : G) :
     ⁅a * b * a⁻¹, ⁅c, a⁆⁆ * ⁅c * a * c⁻¹, ⁅b, c⁆⁆ * ⁅b * c * b⁻¹, ⁅a, b⁆⁆ = 1 := by
   simp [mul_assoc, commutatorElement_def]
@@ -181,8 +181,8 @@ theorem commutator_eq_bot_iff_le_centralizer : ⁅H₁, H₂⁆ = ⊥ ↔ H₁ �
     forall_congr' fun _hp => forall_congr' fun q => forall_congr' fun hq => ?_
   rw [mem_bot, commutatorElement_eq_one_iff_mul_comm, eq_comm]
 
-/-- **The Three Subgroups Lemma** (via the Hall-Witt identity) -/
-@[to_additive /-- **The Three Subgroups Lemma** (via the Hall-Witt identity) -/]
+/-- *The Three Subgroups Lemma* (via the Hall-Witt identity) -/
+@[to_additive /-- *The Three Subgroups Lemma* (via the Hall-Witt identity) -/]
 theorem commutator_commutator_eq_bot_of_rotate (h1 : ⁅⁅H₂, H₃⁆, H₁⁆ = ⊥) (h2 : ⁅⁅H₃, H₁⁆, H₂⁆ = ⊥) :
     ⁅⁅H₁, H₂⁆, H₃⁆ = ⊥ := by
   simp_rw [commutator_eq_bot_iff_le_centralizer, commutator_le,

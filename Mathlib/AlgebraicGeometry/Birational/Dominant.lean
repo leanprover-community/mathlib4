@@ -62,6 +62,13 @@ lemma isDominant_hom_iff_of_equiv (f g : X.PartialMap Y) (h : f.equiv g) :
   dsimp only [restrict_domain, restrict_hom] at ⊢ e₁ e₂ h
   rw [e₁, h, ← e₂]
 
+/-- The preimage of a nonempty open under a dominant partial map is dense. -/
+lemma dense_ι_domain_image_preimage_hom [PreirreducibleSpace X] (f : X.PartialMap Y)
+    [IsDominant f.hom] {V : Y.Opens} (hV : (V : Set Y).Nonempty) :
+    Dense (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V : Set X) := by
+  apply (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V).is_open'.dense
+  simpa [← Set.nonempty_preimage_iff] using f.hom.denseRange.inter_open_nonempty _ V.is_open' hV
+
 end PartialMap
 
 /-- A rational map is dominant if some (equivalently, any) representative partial map has

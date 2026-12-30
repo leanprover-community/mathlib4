@@ -16,8 +16,8 @@ public import Mathlib.Tactic.Monotonicity.Attr
 
 This file defines two `ℕ`-valued analogs of the logarithm of `n` with base `b`:
 
-* `log b n`: Lower logarithm, or floor **log**. Greatest `k` such that `b^k ≤ n`.
-* `clog b n`: Upper logarithm, or **c**eil **log**. Least `k` such that `n ≤ b^k`.
+* `log b n`: Lower logarithm, or floor *log*. Greatest `k` such that `b^k ≤ n`.
+* `clog b n`: Upper logarithm, or *c*eil *log*. Least `k` such that `n ≤ b^k`.
 
 These are interesting because, for `1 < b`, `Nat.log b` and `Nat.clog b` are respectively right and
 left adjoints of `(b ^ ·)`. See `le_log_iff_pow_le` and `clog_le_iff_le_pow`.
@@ -29,7 +29,7 @@ In order to compute, e.g., `Nat.log b n`, we compute `e = Nat.log (b * b) n` fir
 then figure out whether the answer is `2 * e` or `2 * e + 1`.
 The actual implementations use fuel recursion so that `(by decide : Nat.log 2 20 = 4)` works.
 
-Adapted from https://downloads.haskell.org/~ghc/9.0.1/docs/html/libraries/ghc-bignum-1.0/GHC-Num-BigNat.html#v:bigNatLogBase-35-
+Adapted from {url}`https://downloads.haskell.org/~ghc/9.0.1/docs/html/libraries/ghc-bignum-1.0/GHC-Num-BigNat.html#v:bigNatLogBase-35-`
 
 Note a tail-recursive version of `Nat.log` is also possible:
 ```

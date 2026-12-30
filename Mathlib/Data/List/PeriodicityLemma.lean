@@ -162,7 +162,7 @@ lemma HasPeriod.take_append (p n : ℕ) (w : List α) (dvd : p ∣ n)
     · -- larger indices are indices of `w` decreased by `n`
       have j_minus : j - n < w.length := by lia
       have n_le_j : n ≤ j := le_of_not_gt j_lt_n; clear j_lt_n;
-      have j_mod : (j - n) % p = j % p := by
+      have j_mod : (j - n) % p = j % p :=
         calc
           (j - n) % p = (j - p * (n / p)) % p := by rw [Nat.mul_div_cancel' dvd]
           _ = j % p := sub_mul_mod ((Nat.mul_div_cancel' dvd).symm ▸ n_le_j)
@@ -182,7 +182,7 @@ lemma HasPeriod.drop_of_hasPeriod_add {q k : ℕ} {w : List α}
   rw [hasPeriod_iff_getElem?] at per_plus per_q ⊢
   grind
 
-/-- The **Periodicity Lemma**, also known as the **Fine and Wilf theorem**, shows that
+/-- The *Periodicity Lemma*, also known as the *Fine and Wilf theorem*, shows that
 if word `w` of length at least `p + q - gcd p q` has two periods `p` and `q`,
 then it has a period `gcd p q`.
 The proof is similar to the Euclidean algorithm for computing `gcd`.

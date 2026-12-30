@@ -66,7 +66,7 @@ public lemma discr_def :
 
 /-- On the top exterior power, the pairing is the discriminant times the product of the volumes. -/
 @[simp] public lemma discr_mul_vol_mul_vol (x y : ⋀[R]^(finrank R M) M) :
-    B.discr vol * (vol x * vol y) = B.exteriorPower (finrank R M) x y := by
+    B.discr vol * (vol x * vol y) = B.exteriorPower (finrank R M) x y :=
   calc
     _ = B.exteriorPower _ (vol x • vol.symm 1) (vol y • vol.symm 1) := by
       rw [discr_def, LinearMap.map_smul₂, map_smul]

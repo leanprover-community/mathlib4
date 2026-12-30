@@ -208,8 +208,9 @@ lemma det_one_add_smul (r : R) (M : Matrix n n R) :
       1 + trace M * r + (det (1 + (X : R[X]) • M.map C)).divX.divX.eval r * r ^ 2 := by
   simpa [eval_det, ← smul_eq_mul_diagonal] using congr(eval r $(Matrix.det_one_add_X_smul M))
 
-lemma charpoly_of_card_eq_two [Nontrivial R] (hn : Fintype.card n = 2) :
+lemma charpoly_of_card_eq_two (hn : Fintype.card n = 2) :
     M.charpoly = X ^ 2 - C M.trace * X + C M.det := by
+  nontriviality R
   have : Nonempty n := by rw [← Fintype.card_pos_iff]; lia
   ext i
   by_cases hi : i ∈ Finset.range 3
@@ -224,7 +225,7 @@ lemma charpoly_of_card_eq_two [Nontrivial R] (hn : Fintype.card n = 2) :
     apply coeff_eq_zero_of_natDegree_lt
     simpa [charpoly_natDegree_eq_dim, hn] using hi
 
-lemma charpoly_fin_two [Nontrivial R] (M : Matrix (Fin 2) (Fin 2) R) :
+lemma charpoly_fin_two (M : Matrix (Fin 2) (Fin 2) R) :
     M.charpoly = X ^ 2 - C M.trace * X + C M.det :=
   M.charpoly_of_card_eq_two <| Fintype.card_fin _
 

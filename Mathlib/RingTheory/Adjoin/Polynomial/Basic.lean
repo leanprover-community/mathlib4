@@ -52,7 +52,7 @@ theorem _root_.Polynomial.adjoin_X : R[(X : R[X])] = ⊤ := by
 
 variable (R)
 theorem adjoin_singleton_eq_range_aeval (x : A) : R[x] = (aeval x).range := by
-  rw [← Algebra.map_top, ← adjoin_X, AlgHom.map_adjoin, Set.image_singleton, aeval_X]
+  rw [← Algebra.map_top, ← adjoin_X, map_adjoin, Set.image_singleton, aeval_X]
 
 @[simp]
 theorem _root_.Polynomial.aeval_mem_adjoin_singleton : aeval x p ∈ R[x] := by

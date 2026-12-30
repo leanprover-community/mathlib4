@@ -272,7 +272,7 @@ theorem eval_matrixOfPolynomials_eq_vandermonde_mul_matrixOfPolynomials (v : Fin
   simp only [eval, eval₂_eq_sum_coeff, RingHom.id_apply, of_apply, Matrix.mul_apply,
     vandermonde_apply]
   have : (p j).support ⊆ range n := supp_subset_range <|
-    degree_le_natDegree.trans_lt <| mod_cast Nat.lt_of_le_of_lt (h_deg j) <| Fin.prop j
+    degree_le_natDegree.trans_lt <| mod_cast Nat.lt_of_le_of_lt (h_deg j) j.isLt
   rw [Finsupp.sum_of_support_subset _ this _ (fun j _ => zero_mul ((v i) ^ j)),
     ← Fin.sum_univ_eq_sum_range]
   simp [mul_comm]
