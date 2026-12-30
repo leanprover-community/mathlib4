@@ -268,7 +268,7 @@ def setOptionLinter (stx : Syntax) : CommandElabM Unit := do
 
 /-! ## The combined syntax linter -/
 
-/-- Run a selection of linters on `stx`. -/
+/-- Run a selection of linters on the command `stx`. -/
 def lintCommandSyntax (stx : Syntax) : CommandElabM Unit := do
   SetOptionCommandLinter stx
 
