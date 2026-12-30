@@ -47,6 +47,7 @@ A normal Gδ space is called a _perfectly normal space_, see `PerfectlyNormalSpa
 Some authors (e.g., Engelking) call these spaces _perfect spaces_.
 In Mathlib, `PerfectSpace` means a space with no isolated points
 (i.e., `Set.univ` is a perfect set), which is an unrelated notion. -/
+@[pibase topology P000132]
 class GDeltaSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a Gδ space, all closed sets are Gδ sets. -/
   closed_gdelta : ∀ ⦃s : Set X⦄, IsClosed s → IsGδ s
