@@ -8,9 +8,6 @@ module
 public import Mathlib.GroupTheory.MonoidLocalization.Basic
 public import Mathlib.GroupTheory.OreLocalization.Cardinality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of localizations of commutative monoids
 
@@ -21,7 +18,7 @@ public section
 
 universe u
 
-open Cardinal
+open scoped Cardinal
 
 namespace Localization
 

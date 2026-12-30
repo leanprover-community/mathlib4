@@ -15,7 +15,7 @@ is a (not necessarily commutative) `K`-algebra.
 
 ## Main definitions
 
-- `Algebra.IsCentral K D` : `D` is a central algebra over `K` iff the center of `D` is exactly `K`.
+* `Algebra.IsCentral K D` : `D` is a central algebra over `K` iff the center of `D` is exactly `K`.
 
 ## Implementation notes
 
@@ -26,7 +26,7 @@ direction is trivial.
 ### Central Simple Algebras
 
 To define central simple algebras, we could do the following:
-```lean
+```code lean
 class Algebra.IsCentralSimple (K : Type u) [Field K] (D : Type v) [Ring D] [Algebra K D] where
   [is_central : IsCentral K D]
   [is_simple : IsSimpleRing D]
@@ -43,7 +43,7 @@ to our definition, if `K` is not a field.
 The theory of central simple algebras really is a theory over fields.
 
 Thus to declare a central simple algebra, one should use the following:
-```lean
+```code lean
 variable (k D : Type*) [Field k] [Ring D] [Algebra k D]
 variable [Algebra.IsCentral k D] [IsSimpleRing D]
 variable [FiniteDimensional k D]

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.Data.Set.Lattice.Image
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subfunctor of types
 
@@ -23,10 +20,9 @@ We define subfunctors of a type-valued functors.
 
 @[expose] public section
 
-
 universe w v u
 
-open Opposite CategoryTheory ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 namespace CategoryTheory
 

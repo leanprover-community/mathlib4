@@ -8,9 +8,6 @@ module
 public import Mathlib.Probability.Kernel.Composition.CompMap
 public import Mathlib.Probability.Kernel.Composition.ParallelComp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Product and composition of kernels
 
@@ -34,7 +31,6 @@ a kernel from `α` to `β × γ`.
 -/
 
 @[expose] public section
-
 
 open MeasureTheory
 
@@ -129,15 +125,20 @@ theorem lintegral_prod_id {f : (α × β) → ℝ≥0∞} (hf : Measurable f) (�
     ∫⁻ p, f p ∂(κ ×ₖ Kernel.id) b = ∫⁻ a, f (a, b) ∂κ b := by
   rw [Kernel.id, lintegral_prod_deterministic _ _ _ hf, id_eq]
 
-theorem deterministic_prod_apply' {f : α → β} (mf : Measurable f) (κ : Kernel α γ)
+theorem deterministic_prod_apply {f : α → β} (mf : Measurable f) (κ : Kernel α γ)
     [IsSFiniteKernel κ] (a : α) {s : Set (β × γ)} (hs : MeasurableSet s) :
     ((Kernel.deterministic f mf) ×ₖ κ) a s = κ a (Prod.mk (f a) ⁻¹' s) := by
   rw [prod_apply' _ _ _ hs, lintegral_deterministic']
   exact measurable_measure_prodMk_left hs
 
-theorem id_prod_apply' (κ : Kernel α β) [IsSFiniteKernel κ] (a : α) {s : Set (α × β)}
+@[deprecated (since := "2026-11-23")]
+alias deterministic_prod_apply' := ProbabilityTheory.Kernel.deterministic_prod_apply
+
+theorem id_prod_apply (κ : Kernel α β) [IsSFiniteKernel κ] (a : α) {s : Set (α × β)}
     (hs : MeasurableSet s) : (Kernel.id ×ₖ κ) a s = κ a (Prod.mk a ⁻¹' s) := by
-  rw [Kernel.id, deterministic_prod_apply' _ _ _ hs, id_eq]
+  rw [Kernel.id, deterministic_prod_apply _ _ _ hs, id_eq]
+
+@[deprecated (since := "2026-11-23")] alias id_prod_apply' := ProbabilityTheory.Kernel.id_prod_apply
 
 instance IsMarkovKernel.prod (κ : Kernel α β) [IsMarkovKernel κ] (η : Kernel α γ)
     [IsMarkovKernel η] : IsMarkovKernel (κ ×ₖ η) := by rw [Kernel.prod]; infer_instance
@@ -180,8 +181,10 @@ lemma map_prod_map {ε} {mε : MeasurableSpace ε} (κ : Kernel α β) [IsSFinit
   rw [map_apply _ (hf.prodMap hg), prod_apply κ, ← Measure.map_prod_map _ _ hf hg, prod_apply,
     map_apply _ hf, map_apply _ hg]
 
-lemma map_prod_eq (κ : Kernel α β) [IsSFiniteKernel κ] (η : Kernel α γ) [IsSFiniteKernel η]
+lemma map_prod_eq (κ : Kernel α β) [IsSFiniteKernel κ] (η : Kernel α γ)
     {f : β → δ} (hf : Measurable f) : (κ.map f) ×ₖ η = (κ ×ₖ η).map (Prod.map f id) := by
+  by_cases hη : IsSFiniteKernel η
+  swap; · simp [hη]
   rw [← map_prod_map _ _ hf measurable_id, map_id]
 
 lemma comap_prod_swap (κ : Kernel α β) (η : Kernel γ δ) [IsSFiniteKernel κ] [IsSFiniteKernel η] :
@@ -197,8 +200,12 @@ lemma comap_prod_swap (κ : Kernel α β) (η : Kernel γ δ) [IsSFiniteKernel �
   refine (lintegral_lintegral_swap ?_).symm
   fun_prop
 
-lemma map_prod_swap (κ : Kernel α β) (η : Kernel α γ) [IsSFiniteKernel κ] [IsSFiniteKernel η] :
+lemma map_prod_swap (κ : Kernel α β) (η : Kernel α γ) :
     map (κ ×ₖ η) Prod.swap = η ×ₖ κ := by
+  by_cases hκ : IsSFiniteKernel κ
+  swap; · simp [hκ]
+  by_cases hη : IsSFiniteKernel η
+  swap; · simp [hη]
   rw [ext_fun_iff]
   intro x f hf
   rw [lintegral_map _ measurable_swap _ hf, lintegral_prod, lintegral_prod _ _ _ hf]
@@ -206,12 +213,12 @@ lemma map_prod_swap (κ : Kernel α β) (η : Kernel α γ) [IsSFiniteKernel κ]
   refine (lintegral_lintegral_swap ?_).symm
   fun_prop
 
-lemma prodComm_prod {κ : Kernel α β} [IsSFiniteKernel κ] {η : Kernel α γ} [IsSFiniteKernel η] :
+lemma prodComm_prod {κ : Kernel α β} {η : Kernel α γ} :
     (κ ×ₖ η).map MeasurableEquiv.prodComm = η ×ₖ κ :=
   map_prod_swap κ η
 
 @[simp]
-lemma swap_prod {κ : Kernel α β} [IsSFiniteKernel κ] {η : Kernel α γ} [IsSFiniteKernel η] :
+lemma swap_prod {κ : Kernel α β} {η : Kernel α γ} :
     (swap β γ) ∘ₖ (κ ×ₖ η) = (η ×ₖ κ) := by
   rw [swap_comp_eq_map, map_prod_swap]
 
@@ -226,15 +233,19 @@ lemma id_prod_eq : @Kernel.id (α × β) inferInstance =
   rw [deterministic_prod_deterministic]
   rfl
 
-lemma prodAssoc_prod (κ : Kernel α β) [IsSFiniteKernel κ] (η : Kernel α γ) [IsSFiniteKernel η]
-    (ξ : Kernel α δ) [IsSFiniteKernel ξ] :
+lemma prodAssoc_prod (κ : Kernel α β) (η : Kernel α γ) (ξ : Kernel α δ) :
     ((κ ×ₖ ξ) ×ₖ η).map MeasurableEquiv.prodAssoc = κ ×ₖ (ξ ×ₖ η) := by
+  by_cases hκ : IsSFiniteKernel κ
+  swap; · simp [hκ]
+  by_cases hη : IsSFiniteKernel η
+  swap; · simp [hη]
+  by_cases hξ : IsSFiniteKernel ξ
+  swap; · simp [hξ]
   ext1 a
   rw [map_apply _ (by fun_prop), prod_apply, prod_apply, Measure.prodAssoc_prod, prod_apply,
     prod_apply]
 
-lemma prodAssoc_symm_prod (κ : Kernel α β) [IsSFiniteKernel κ] (η : Kernel α γ) [IsSFiniteKernel η]
-    (ξ : Kernel α δ) [IsSFiniteKernel ξ] :
+lemma prodAssoc_symm_prod (κ : Kernel α β) (η : Kernel α γ) (ξ : Kernel α δ) :
     (κ ×ₖ (ξ ×ₖ η)).map MeasurableEquiv.prodAssoc.symm = (κ ×ₖ ξ) ×ₖ η := by
   rw [← prodAssoc_prod, ← Kernel.map_comp_right _ (by fun_prop) (by fun_prop)]
   simp

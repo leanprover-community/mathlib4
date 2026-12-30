@@ -7,10 +7,6 @@ module
 
 public import Mathlib.Algebra.Category.CommAlgCat.FiniteType
 
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Smallness results on the category of `CommRing` -/
 
 public section
@@ -53,7 +49,7 @@ lemma essentiallySmall_of_localizationAway [ObjectProperty.EssentiallySmall.{u} 
       (RingEquiv.piCongrLeft (S' ·) hs'.equivFin.symm).symm).toRingHom.comp (algebraMap _ _)
   have hφ : Function.Injective φ := by
     dsimp only [RingHom.coe_comp, φ]
-    refine (RingEquiv.injective _).comp (Localization.algebraMap_injective_of_span_eq_top _ hs)
+    exact (RingEquiv.injective _).comp (Localization.algebraMap_injective_of_span_eq_top _ hs)
   refine ⟨_, ⟨Nat.card s, (fun f ↦ ⟨S' f, hS' f⟩) ∘ hs'.equivFin.symm, φ.range⟩, ⟨?_⟩⟩
   exact (RingEquiv.ofBijective φ.rangeRestrict
     ⟨φ.injective_codRestrict.mpr hφ, φ.rangeRestrict_surjective⟩).toCommRingCatIso

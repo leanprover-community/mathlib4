@@ -55,9 +55,11 @@ instance : CoeSort (MfldCat I n) (Type u) := ⟨MfldCat.carrier⟩
 
 attribute [coe] MfldCat.carrier
 
-/-- The object of `ModelWithCorners.MfldCat I n` associated to a `C^n` manifold `X` modeled on `I`.
+/--
+The object of `ModelWithCorners.MfldCat I n` associated to a `C^n` manifold `X` modeled on `I`.
 
-This is the preferred way to construct a term of `ModelWithCorners.MfldCat I n`. -/
+This is the preferred way to construct a term of `ModelWithCorners.MfldCat I n`.
+-/
 abbrev of (X : Type u) [TopologicalSpace X] [ChartedSpace H X] [IsManifold I n X] :
     MfldCat I n := ⟨X⟩
 

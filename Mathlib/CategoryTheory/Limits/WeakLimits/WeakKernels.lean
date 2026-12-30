@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakEqualizers
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weak kernels
 
@@ -26,7 +23,7 @@ universe u v w
 
 noncomputable section
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 variable {C : Type*} [Category* C]
 

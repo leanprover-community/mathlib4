@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Isomorphisms about functors which preserve (co)limits
 
@@ -24,14 +21,13 @@ the files in the directory `Mathlib/CategoryTheory/Limits/Preserves/Shapes/`.
 
 @[expose] public section
 
-
 universe w' w v₁ v₂ u₁ u₂
 
 noncomputable section
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Subobject.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Factoring through subobjects
 
@@ -20,12 +17,11 @@ asserts the existence of some `P.factorThru f : X ⟶ (P : C)` making the obviou
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {X Y Z : C}
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.GroupTheory.Congruence.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Congruence relations and homomorphisms
 
@@ -31,10 +28,9 @@ quotient monoid
 
 @[expose] public section
 
-
 variable (M : Type*) {N : Type*} {P : Type*}
 
-open Function Setoid
+open Function
 
 variable {M}
 

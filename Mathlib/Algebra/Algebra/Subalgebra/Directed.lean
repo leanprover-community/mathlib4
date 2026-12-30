@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subalgebras and directed Unions of sets
 
@@ -23,8 +20,6 @@ set_option doc.verso.suggestions false
 @[expose] public section
 
 namespace Subalgebra
-
-open Algebra
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 variable (S : Subalgebra R A)
@@ -92,7 +87,6 @@ noncomputable def iSupLift (dir : Directed (· ≤ ·) K) (f : ∀ i, K i →ₐ
         exact
           Set.iUnionLift_const _ (fun i : ι => algebraMap R (K i) r) (fun _ => rfl) _ (by simp) }
   exact liftSup.comp (inclusion hT)
-
 
 @[simp]
 theorem iSupLift_inclusion {dir : Directed (· ≤ ·) K} {f : ∀ i, K i →ₐ[R] B}

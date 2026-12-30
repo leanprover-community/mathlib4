@@ -12,9 +12,6 @@ public import Mathlib.Order.Nat
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition and basic properties of extended natural numbers
 
@@ -38,8 +35,6 @@ similarly for multiplication.
 -/
 
 @[expose] public section
-
-open Function
 
 assert_not_exists MonoidWithZero IsOrderedRing
 
@@ -335,6 +330,10 @@ lemma forall_ne_top {p : ℕ∞ → Prop} : (∀ x, x ≠ ⊤ → p x) ↔ ∀ x
 lemma exists_ne_top {p : ℕ∞ → Prop} : (∃ x ≠ ⊤, p x) ↔ ∃ x : ℕ, p x := WithTop.exists_ne_top
 lemma eq_top_iff_forall_gt : n = ⊤ ↔ ∀ m : ℕ, m < n := WithTop.eq_top_iff_forall_gt
 lemma eq_top_iff_forall_ge : n = ⊤ ↔ ∀ m : ℕ, m ≤ n := WithTop.eq_top_iff_forall_ge
+
+lemma range_natCast_eq_top_compl : Set.range ((↑) : ℕ → ℕ∞) = {⊤}ᶜ := by
+  ext
+  simp [← ne_top_iff_exists, singleton, Set.singleton]
 
 /-- Version of `WithTop.forall_natCast_le_iff_le` using `Nat.cast` rather than `WithTop.some`. -/
 lemma forall_natCast_le_iff_le : (∀ a : ℕ, a ≤ m → a ≤ n) ↔ m ≤ n := WithTop.forall_coe_le_iff_le

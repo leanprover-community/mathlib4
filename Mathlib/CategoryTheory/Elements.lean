@@ -26,9 +26,9 @@ so this is mostly just a more convenient API. We prove the equivalence in
 
 ## References
 
-* [Emily Riehl, *Category Theory in Context*, Section 2.4][riehl2017]
-* <https://en.wikipedia.org/wiki/Category_of_elements>
-* <https://ncatlab.org/nlab/show/category+of+elements>
+* {cite "riehl2017"}[E. Riehl, _Category Theory in Context_], Section 2.4
+* {url}`https://en.wikipedia.org/wiki/Category_of_elements`
+* {url}`https://ncatlab.org/nlab/show/category+of+elements`
 
 ## Tags
 
@@ -36,7 +36,6 @@ category of elements, Grothendieck construction, comma category
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 

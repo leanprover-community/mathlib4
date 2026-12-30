@@ -16,8 +16,8 @@ algebra (e.g., a Cartan subalgebra of a semisimple Lie algebra) a character is j
 
 ## Main definitions
 
-  * `LieAlgebra.LieCharacter`
-  * `LieAlgebra.lieCharacterEquivLinearDual`
+* `LieAlgebra.LieCharacter`
+* `LieAlgebra.lieCharacterEquivLinearDual`
 
 ## Tags
 
@@ -25,7 +25,6 @@ lie algebra, lie character
 -/
 
 @[expose] public section
-
 
 universe u v w w₁
 

@@ -19,16 +19,16 @@ polynomial with these coefficients.
 
 ## Main definitions
 
-- `charpolyCoeffList`: computes the coefficient list of the characteristic polynomial of a matrix
+* `charpolyCoeffList`: computes the coefficient list of the characteristic polynomial of a matrix
   literal with a proof that `Matrix.charpoly` is the polynomial with these coefficients.
-- `CoeffListResult`: the coefficient list literal of a matrix literal, with its proof.
-- `inferCharpolyRing`: checks that the characteristic polynomial computation can be performed on
+* `CoeffListResult`: the coefficient list literal of a matrix literal, with its proof.
+* `inferCharpolyRing`: checks that the characteristic polynomial computation can be performed on
   `S`.
 -/
 
 public meta section
 
-open Lean Meta Qq
+open Lean Qq
 
 namespace Mathlib.Tactic.Hessenberg
 

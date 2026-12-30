@@ -20,15 +20,15 @@ the following isomorphisms:
 
 ## Main results
 
-- `TensorProduct.quotientTensorQuotientEquiv`:
+* `TensorProduct.quotientTensorQuotientEquiv`:
   `(M ⧸ m) ⊗[R] (N ⧸ n) ≃ₗ[R] (M ⊗[R] N) ⧸ (m ⊗ N ⊔ M ⊗ n)`
-- `TensorProduct.quotientTensorEquiv`:
+* `TensorProduct.quotientTensorEquiv`:
   `(M ⧸ m) ⊗[R] N ≃ₗ[R] (M ⊗[R] N) ⧸ (m ⊗ N)`
-- `TensorProduct.tensorQuotientEquiv`:
+* `TensorProduct.tensorQuotientEquiv`:
   `M ⊗[R] (N ⧸ n) ≃ₗ[R] (M ⊗[R] N) ⧸ (M ⊗ n)`
-- `TensorProduct.quotTensorEquivQuotSMul`:
+* `TensorProduct.quotTensorEquivQuotSMul`:
   `(R ⧸ I) ⊗[R] M ≃ₗ[R] M ⧸ (I • M)`
-- `TensorProduct.tensorQuotEquivQuotSMul`:
+* `TensorProduct.tensorQuotEquivQuotSMul`:
   `M ⊗[R] (R ⧸ I) ≃ₗ[R] M ⧸ (I • M)`
 
 ## Tags
@@ -258,8 +258,6 @@ noncomputable def tensorQuotMapSMulEquivTensorQuot (I : Ideal R) :
 
 end TensorProduct
 
-open TensorProduct
-
 namespace TensorProduct.AlgebraTensorModule
 
 variable {R : Type*} (A B : Type*) [CommRing R] [CommRing A] [Algebra R A]
@@ -293,7 +291,6 @@ lemma tensorQuotientEquiv_symm_apply_mk_tmul (n : Submodule B N) (x : M) (y : N)
     (tensorQuotientEquiv A B M n).symm (Submodule.Quotient.mk (x ⊗ₜ[R] y)) =
       x ⊗ₜ[R] Submodule.Quotient.mk y :=
   rfl
-
 
 variable [Module A N] [IsScalarTower R A N]
 

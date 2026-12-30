@@ -42,7 +42,6 @@ lemma ArithmeticFunction.one_eq_delta : ↗(1 : ArithmeticFunction ℂ) = δ := 
   ext
   simp [ArithmeticFunction.one_apply, LSeries.delta]
 
-
 section Moebius
 
 /-!
@@ -56,7 +55,7 @@ namespace ArithmeticFunction
 -- access notation `μ`
 open scoped Moebius
 
-open LSeries Nat Complex
+open LSeries Complex
 
 lemma not_LSeriesSummable_moebius_at_one : ¬ LSeriesSummable ↗μ 1 := by
   refine fun h ↦ not_summable_one_div_on_primes <| summable_ofReal.mp <| .of_neg ?_
@@ -82,12 +81,9 @@ end ArithmeticFunction
 
 end Moebius
 
-
 /-!
 ### L-series of Dirichlet characters
 -/
-
-open Nat
 
 open scoped ArithmeticFunction.zeta in
 lemma ArithmeticFunction.const_one_eq_zeta {R : Type*} [AddMonoidWithOne R] {n : ℕ} (hn : n ≠ 0) :
@@ -121,7 +117,7 @@ lemma apply_eq_toArithmeticFunction_apply {N : ℕ} {R : Type*} [CommMonoidWithZ
     χ n = toArithmeticFunction (χ ·) n := by
   simp [toArithmeticFunction, hn]
 
-open LSeries Nat Complex
+open LSeries Nat
 
 /-- Twisting by a Dirichlet character `χ` distributes over convolution. -/
 lemma mul_convolution_distrib {R : Type*} [CommSemiring R] {n : ℕ} (χ : DirichletCharacter R n)
@@ -224,7 +220,6 @@ lemma LSeries.mul_mu_eq_one {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ}
           LSeriesSummable_mul χ <| ArithmeticFunction.LSeriesSummable_moebius_iff.mpr hs,
     convolution_mul_moebius, LSeries_delta, Pi.one_apply]
 
-
 /-!
 ### L-series of Dirichlet characters do not vanish on re s > 1
 -/
@@ -236,7 +231,6 @@ lemma LSeries_ne_zero_of_one_lt_re {N : ℕ} (χ : DirichletCharacter ℂ N) {s 
 
 end DirichletCharacter
 
-
 section zeta
 
 /-!
@@ -247,7 +241,7 @@ see `ArithmeticFunction.LSeries_zeta_eq`), which agrees with the Riemann zeta fu
 on `re s > 1`. We state most results in two versions, one for `1` and one for `↗ζ`.
 -/
 
-open LSeries Nat Complex DirichletCharacter
+open LSeries Complex DirichletCharacter
 
 /-- The abscissa of (absolute) convergence of the constant sequence `1` is `1`. -/
 lemma LSeries.abscissaOfAbsConv_one : abscissaOfAbsConv 1 = 1 :=
@@ -256,7 +250,6 @@ lemma LSeries.abscissaOfAbsConv_one : abscissaOfAbsConv 1 = 1 :=
 /-- The `LSeries` of the constant sequence `1` converges at `s` if and only if `re s > 1`. -/
 theorem LSeriesSummable_one_iff {s : ℂ} : LSeriesSummable 1 s ↔ 1 < s.re :=
   modOne_eq_one (χ := χ₁) ▸ LSeriesSummable_iff one_ne_zero χ₁
-
 
 namespace ArithmeticFunction
 
@@ -356,14 +349,13 @@ end ComplexOrderLemmas
 
 end zeta
 
-
 section vonMangoldt
 
 /-!
 ### The L-series of the von Mangoldt function
 -/
 
-open LSeries Nat Complex ArithmeticFunction
+open LSeries Complex ArithmeticFunction
 
 namespace ArithmeticFunction
 

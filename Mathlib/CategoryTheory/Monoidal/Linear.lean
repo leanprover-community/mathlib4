@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear monoidal categories
 
@@ -20,10 +17,7 @@ tensor product of morphisms is `R`-linear in both factors.
 
 public section
 
-
 namespace CategoryTheory
-
-open CategoryTheory.Limits
 
 open CategoryTheory.MonoidalCategory
 

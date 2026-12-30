@@ -11,13 +11,12 @@ public import Mathlib.RingTheory.Valuation.Basic
 /-!
 # Extending valuations to a localization
 
-We show that, given a valuation `v` taking values in a linearly ordered commutative *group*
+We show that, given a valuation `v` taking values in a linearly ordered commutative _group_
 with zero `Γ`, and a submonoid `S` of `v.supp.primeCompl`, the valuation `v` can be naturally
 extended to the localization `S⁻¹A`.
 -/
 
 @[expose] public section
-
 
 variable {A : Type*} [CommRing A] {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
   (v : Valuation A Γ) {S : Submonoid A} (hS : S ≤ v.supp.primeCompl) (B : Type*) [CommRing B]

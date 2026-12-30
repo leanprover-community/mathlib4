@@ -11,6 +11,8 @@ public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Pi
 public import Mathlib.Logic.Function.Iterate
 
+set_option doc.verso.libraryNote.warnOnMissing false
+
 /-! # Typeclasses for `FunLike` and algebraic operations
 In this file we provide typeclasses for the compatibility of algebraic structures and `FunLike`
 instances.
@@ -20,9 +22,10 @@ negation are given by the pointwise operations, and moreover we provide classes 
 the identity and multiplication acting as composition.
 
 The algebraic `FunLike` typeclasses provide a `simp` lemma of the form `add_apply` and a `norm_cast`
-lemma `coe_add`.
+lemma `coe_add`. See {library_note}`IsApply classes` for how these classes are intended to be used.
 
 The following pointwise `Is*Apply` typeclasses are available:
+
 * `IsZeroApply`, `IsOneApply`: `0 x = 0` and `1 x = 1`, respectively
 * `IsAddApply`, `IsMulApply`: `(f + g) x = f x + g x` and `(f * g) x = f x * g x`, respectively
 * `IsSubApply`, `IsDivApply`: `(f - g) x = f x - g x` and `(f / g) x = f x / g x`, respectively
@@ -34,6 +37,7 @@ The following pointwise `Is*Apply` typeclasses are available:
 We allow the above even for dependent function-like types `DFunLike F α β`.
 
 But for endomorphism-like objects, we allow only `FunLike F α α`, and we have the addition classes:
+
 * `IsOneApplyEqSelf`: `1 x = x`
 * `IsMulApplyEqComp`: `(f * g) x = f (g x)`
 * `IsNatCastApplyEqSMul`, `IsIntCastApplyEqSMul`: `(n : F) x = n • x` for `n : ℕ` and `n : ℤ`,
@@ -43,16 +47,15 @@ For every type that declares a `FunLike` instance and an `Add` instance, there s
 an `IsAddApply` instance with the proof usually being solved automatically using `rfl`.
 So for instance for the continuous linear maps equipped with the uniform convergence topology,
 we have the instance
-```
+```code lean
 instance instIsAddApply [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
     IsAddApply (E →SLᵤ[σ, 𝔖] F) where
 ```
 
-
 There are a few lemmas that apply to any function space as long as they have an `IsAddApply`
 instance. Then it is now possible to define generic lemmas as follows:
 
-```
+```code lean
 section FunLike
 
 variable {F α β : Type*} [CommMonoid β] [CommMonoid F]
@@ -70,10 +73,40 @@ end FunLike
 ```
 -/
 
+set_option doc.verso.libraryNote.warnOnMissing true
 
 public section
 
 assert_not_exists Monoid
+
+library_note «IsApply classes»
+/--
+The `Is*Apply` classes are used to register that a type of bundled morphisms has a specified
+behavior of the corresponding algebraic operation on the underlying functions. These come in two
+flavors: the pointwise operations (`IsZeroApply`, `IsAddApply`, `IsSMulApply`, `IsPowApply`,
+`IsNatCastApply`, etc.) and the endomorphism-like operations (`IsOneApplyEqSelf`,
+`IsMulApplyEqComp`, `IsNatCastApplyEqSMul` and `IsIntCastApplyEqSMul`) where `1` is the identity
+and `*` is composition. For example, `ContinuousMap` is equipped with instances of all the pointwise
+variants, while `LinearMap` is equipped with pointwise operations for addition and subtraction,
+but with endomorphism-like operations for multiplication.
+
+These instances give access to generic lemmas for morphisms applied to elements of the domain,
+such as `add_apply`, `smul_apply`, `pow_apply` (tagged with `simp`, `grind =`), as well as their
+unapplied variants `FunLike.coe_add`, `FunLike.coe_smul`, etc. (tagged with `simp`, `norm_cast`).
+This obviates the need for type-specific lemmas like `ContinuousMap.add_apply` or
+`LinearMap.coe_add`. Pre-existing type-specific lemmas should be deprecated (and `protected`) in
+favor of the generic ones.
+
+In addition to generic `simp` lemmas, the `Is*Apply` classes also provide means to transfer
+algebraic structures from bare functions to bundled morphisms via the coercion to functions.
+These are simply applications of `Function.Injective.addCommMonoid` (or similar) to the coercion
+to function `DFunLike.coe` (using `DFunLike.coe_injective`). These are registered in the `FunLike`
+namespace as `FunLike.addCommMonoid`.
+
+Finally, various bundlings of `DFunLike.coe` into bundled morphisms are provided for classes
+possessing the relevant `Is*Apply` instances, such as `FunLike.coeAddMonoidHom`. These are
+type-agnostic, and can be used generically.
+-/
 
 section Def
 

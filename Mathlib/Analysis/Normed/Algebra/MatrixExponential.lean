@@ -9,7 +9,6 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Topology.Instances.Matrix
 
 import Mathlib.Analysis.Matrix.Normed
-import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.UniformSpace.Matrix
 
 /-!
@@ -58,12 +57,10 @@ results for general rings are instead stated about `Ring.inverse`:
 
 ## References
 
-* https://en.wikipedia.org/wiki/Matrix_exponential
+* {url}`https://en.wikipedia.org/wiki/Matrix_exponential`
 -/
 
 public section
-
-open scoped Matrix
 
 open NormedSpace -- For `exp`.
 

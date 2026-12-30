@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homotopy between paths
 
@@ -35,7 +32,6 @@ In this file, we define a `Homotopy` between two `Path`s. In addition, we define
 
 @[expose] public section
 
-
 universe u v
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
@@ -43,7 +39,7 @@ variable {x₀ x₁ x₂ x₃ : X}
 
 noncomputable section
 
-open unitInterval
+open scoped unitInterval
 
 namespace Path
 

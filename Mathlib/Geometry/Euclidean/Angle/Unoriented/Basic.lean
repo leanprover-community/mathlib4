@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Angles between vectors
 
@@ -23,7 +20,6 @@ This file defines unoriented angles in real inner product spaces.
 -/
 
 @[expose] public section
-
 
 assert_not_exists HasFDerivAt ConformalAt
 
@@ -210,7 +206,7 @@ theorem angle_eq_pi_iff {x y : V} : angle x y = π ↔ x ≠ 0 ∧ ∃ r : ℝ, 
 vectors and a third vector add to π. -/
 theorem angle_add_angle_eq_pi_of_angle_eq_pi {x y : V} (z : V) (h : angle x y = π) :
     angle x z + angle y z = π := by
-  rcases angle_eq_pi_iff.1 h with ⟨_, ⟨r, ⟨hr, rfl⟩⟩⟩
+  rcases angle_eq_pi_iff.1 h with ⟨-, ⟨r, ⟨hr, rfl⟩⟩⟩
   rw [angle_smul_left_of_neg x z hr, angle_neg_left, add_sub_cancel]
 
 /-- Two vectors have inner product 0 if and only if the angle between

@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplexOne
 public import Mathlib.AlgebraicTopology.SimplicialSet.RelativeMorphism
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplicial homotopies
 
@@ -27,7 +24,8 @@ a family of maps `X _⦋n⦌ → Y _⦋n + 1⦌` for all `n : ℕ` and `i : Fin 
 
 @[expose] public section
 
-open CategoryTheory SimplicialObject MonoidalCategory Opposite
+open CategoryTheory SimplicialObject
+open scoped MonoidalCategory
 
 open scoped Simplicial
 
@@ -64,7 +62,6 @@ lemma h₀ (H : Homotopy f g) : ι₀ ≫ H.h = f :=
 lemma h₁ (H : Homotopy f g) : ι₁ ≫ H.h = g :=
   RelativeMorphism.Homotopy.h₁ H
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `H : Homotopy f g` is a homotopy between morphisms of simplicial sets
 `f : X ⟶ Y` and `g : X ⟶ Y` (i.e. `H.h` is a morphism `X ⊗ Δ[1] ⟶ Y` inducing
 `f` and `g`), then this is the corresponding (combinatorial) homotopy of

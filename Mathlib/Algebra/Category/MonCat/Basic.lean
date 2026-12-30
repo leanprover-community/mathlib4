@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 # Category instances for `Monoid`, `AddMonoid`, `CommMonoid`, and `AddCommMonoid`.
 
 We introduce the bundled categories:
+
 * `MonCat`
 * `AddMonCat`
 * `CommMonCat`
@@ -453,14 +454,11 @@ section
 variable [CommMonoid X] [CommMonoid Y]
 
 /-- Build an isomorphism in the category `CommMonCat` from a `MulEquiv` between `CommMonoid`s. -/
-@[to_additive (attr := simps) AddEquiv.toAddCommMonCatIso]
+@[to_additive (attr := simps) AddEquiv.toAddCommMonCatIso /-- Build an isomorphism in the category
+`AddCommMonCat` from an `AddEquiv` between `AddCommMonoid`s. -/]
 def MulEquiv.toCommMonCatIso (e : X ≃* Y) : CommMonCat.of X ≅ CommMonCat.of Y where
   hom := CommMonCat.ofHom e.toMonoidHom
   inv := CommMonCat.ofHom e.symm.toMonoidHom
-
-/-- Build an isomorphism in the category `AddCommMonCat`
-from an `AddEquiv` between `AddCommMonoid`s. -/
-add_decl_doc AddEquiv.toAddCommMonCatIso
 
 end
 
@@ -483,27 +481,21 @@ end CategoryTheory.Iso
 
 /-- multiplicative equivalences between `Monoid`s are the same as (isomorphic to) isomorphisms
 in `MonCat` -/
-@[to_additive addEquivIsoAddMonCatIso]
+@[to_additive addEquivIsoAddMonCatIso /-- additive equivalences between `AddMonoid`s are the same
+as (isomorphic to) isomorphisms in `AddMonCat` -/]
 def mulEquivIsoMonCatIso {X Y : Type u} [Monoid X] [Monoid Y] :
     (X ≃* Y) ≅ (MonCat.of X ≅ MonCat.of Y) where
   hom := ↾fun e ↦ e.toMonCatIso
   inv := ↾fun i ↦ i.monCatIsoToMulEquiv
 
-/-- additive equivalences between `AddMonoid`s are the same
-as (isomorphic to) isomorphisms in `AddMonCat` -/
-add_decl_doc addEquivIsoAddMonCatIso
-
 /-- multiplicative equivalences between `CommMonoid`s are the same as (isomorphic to) isomorphisms
 in `CommMonCat` -/
-@[to_additive addEquivIsoAddCommMonCatIso]
+@[to_additive addEquivIsoAddCommMonCatIso /-- additive equivalences between `AddCommMonoid`s are
+the same as (isomorphic to) isomorphisms in `AddCommMonCat` -/]
 def mulEquivIsoCommMonCatIso {X Y : Type u} [CommMonoid X] [CommMonoid Y] :
     (X ≃* Y) ≅ (CommMonCat.of X ≅ CommMonCat.of Y) where
   hom := ↾fun e ↦ e.toCommMonCatIso
   inv := ↾fun i ↦ i.commMonCatIsoToMulEquiv
-
-/-- additive equivalences between `AddCommMonoid`s are
-the same as (isomorphic to) isomorphisms in `AddCommMonCat` -/
-add_decl_doc addEquivIsoAddCommMonCatIso
 
 @[to_additive]
 instance MonCat.forget_reflects_isos : (forget MonCat.{u}).ReflectsIsomorphisms where

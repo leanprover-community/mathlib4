@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.Data.Nat.Prime.Int
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Divisibility over ℤ
 
@@ -34,7 +31,6 @@ prime, irreducible, integers, normalization monoid, gcd monoid, greatest common 
 public section
 
 namespace Int
-
 
 theorem isCoprime_iff_nat_coprime {a b : ℤ} : IsCoprime a b ↔ Nat.Coprime a.natAbs b.natAbs := by
   rw [isCoprime_iff_gcd_eq_one, Nat.coprime_iff_gcd_eq_one, gcd_eq_natAbs]

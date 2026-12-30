@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.VectorMeasure.Relations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complex measure
 
@@ -36,10 +33,9 @@ Complex measure
 
 @[expose] public section
 
-
 noncomputable section
 
-open scoped MeasureTheory ENNReal NNReal
+open scoped ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α}
 

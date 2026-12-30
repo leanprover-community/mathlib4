@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Data.Rat.Cast.Defs
 public import Mathlib.Tactic.Positivity.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some exiled lemmas about casting
 
@@ -81,7 +78,6 @@ theorem cast_zpow_of_ne_zero {K} [DivisionSemiring K] (q : ℚ≥0) (z : ℤ) (h
     congr
     rw [cast_inv_of_ne_zero hq]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem cast_mk {K} [DivisionRing K] (q : ℚ) (h : 0 ≤ q) :
     (NNRat.cast ⟨q, h⟩ : K) = (q : K) := by
@@ -91,6 +87,6 @@ theorem cast_mk {K} [DivisionRing K] (q : ℚ) (h : 0 ≤ q) :
 open OfScientific in
 theorem Nonneg.coe_ofScientific {K} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (m : ℕ) (s : Bool) (e : ℕ) :
-    (ofScientific m s e : {x : K // 0 ≤ x}).val = ofScientific m s e := rfl
+    (ofScientific m s e : Nonneg K).val = ofScientific m s e := rfl
 
 end NNRat

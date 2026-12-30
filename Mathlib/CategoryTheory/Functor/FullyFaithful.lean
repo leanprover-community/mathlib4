@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.NatIso
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Full and faithful functors
 
@@ -31,7 +28,6 @@ equivalence if and only if it is fully faithful and essentially surjective.
 -/
 
 @[expose] public section
-
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -73,6 +69,7 @@ theorem mapIso_injective (F : C ⥤ D) [Faithful F] :
     Function.Injective (F.mapIso : (X ≅ Y) → (F.obj X ≅ F.obj Y)) := fun _ _ h =>
   Iso.ext (map_injective F congr($(h).hom))
 
+@[to_dual self]
 theorem map_surjective (F : C ⥤ D) [Full F] :
     Function.Surjective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) :=
   Full.map_surjective
@@ -138,6 +135,7 @@ structure FullyFaithful where
 namespace FullyFaithful
 
 attribute [to_dual self] preimage map_preimage preimage_map
+attribute [to_dual self (reorder := preimage (X Y), map_preimage (X Y), preimage_map (X Y))] mk
 attribute [simp] map_preimage preimage_map
 
 variable (F) in
@@ -255,7 +253,6 @@ end FullyFaithful
 
 end Functor
 
-
 section
 
 variable (F : C ⥤ D) [F.Full] [F.Faithful] {X Y : C}
@@ -265,7 +262,6 @@ then the original morphisms is also an isomorphism.
 -/
 theorem isIso_of_fully_faithful (f : X ⟶ Y) [IsIso (F.map f)] : IsIso f :=
   ⟨⟨F.preimage (inv (F.map f)), ⟨F.map_injective (by simp), F.map_injective (by simp)⟩⟩⟩
-
 
 end
 
@@ -342,7 +338,7 @@ theorem Faithful.div_comp (F : C ⥤ E) (G : D ⥤ E) [G.Faithful] (obj : C → 
     (h_obj : ∀ X, G.obj (obj X) = F.obj X) (map : ∀ {X Y}, (X ⟶ Y) → (obj X ⟶ obj Y))
     (h_map : ∀ {X Y} {f : X ⟶ Y}, G.map (map f) ≍ F.map f) :
     Faithful.div F G obj @h_obj @map @h_map ⋙ G = F := by
-  obtain ⟨F_obj, _, _, _⟩ := F; obtain ⟨G_obj, _, _, _⟩ := G
+  obtain ⟨F_obj, -, -, -⟩ := F; obtain ⟨G_obj, -, -, -⟩ := G
   unfold Faithful.div Functor.comp
   have : F_obj = G_obj ∘ obj := (funext h_obj).symm
   subst this

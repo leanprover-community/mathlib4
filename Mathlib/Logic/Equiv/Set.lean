@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Function
 
+import Batteries.Tactic.SeqFocus
+
 /-!
 # Equivalences and sets
 
@@ -23,7 +25,6 @@ on sets before defining what an equivalence is.
 -/
 
 @[expose] public section
-
 
 open Function Set
 
@@ -43,9 +44,11 @@ end EquivLike
 namespace Set
 variable {α : Type*} {s t : Set α}
 
-/-- The subtypes corresponding to equal sets are equivalent.
+/--
+The subtypes corresponding to equal sets are equivalent.
 
-See also `Finset.equivOfEq`. -/
+See also `Finset.equivOfEq`.
+-/
 @[simps! apply symm_apply]
 def equivOfEq (h : s = t) : s ≃ t := Equiv.subtypeEquivProp <| h ▸ rfl
 
@@ -60,7 +63,7 @@ alias _root_.Equiv.Set.congr_symm_apply := equivOfEq_symm_apply
 end Set
 
 namespace Equiv
-variable {α β : Type*}
+variable {α β γ δ : Type*}
 
 theorem range_eq_univ (e : α ≃ β) : range e = univ := EquivLike.range_eq_univ e
 
@@ -170,9 +173,11 @@ def setProdEquivSigma {α β : Type*} (s : Set (α × β)) :
   toFun x := ⟨x.val.1, x.val.2, by simp⟩
   invFun x := ⟨(x.1, x.2.val), x.2.property⟩
 
-/-- If `α` is equivalent to `β`, then `Set α` is equivalent to `Set β`.
+/--
+If `α` is equivalent to `β`, then `Set α` is equivalent to `Set β`.
 
-See also `Equiv.finsetCongr`. -/
+See also `Equiv.finsetCongr`.
+-/
 @[simps]
 def setCongr {α β : Type*} (e : α ≃ β) : Set α ≃ Set β :=
   ⟨fun s => e '' s, fun t => e.symm '' t, symm_image_image e, symm_image_image e.symm⟩
@@ -197,16 +202,16 @@ section order
 variable {α β : Type*} [Preorder α] [Preorder β] {e : α ≃ β} (s : Set α)
 
 lemma image_monotone (hs : Monotone e) : Monotone (e.image s) :=
-  hs.comp (Subtype.mono_coe _)
+  hs.comp (Subtype.val_monotone _)
 
 lemma image_antitone (hs : Antitone e) : Antitone (e.image s) :=
-  hs.comp_monotone (Subtype.mono_coe _)
+  hs.comp_monotone (Subtype.val_monotone _)
 
 lemma image_strictMono (hs : StrictMono e) : StrictMono (e.image s) :=
-  hs.comp (Subtype.strictMono_coe _)
+  hs.comp (Subtype.val_strictMono _)
 
 lemma image_strictAnti (hs : StrictAnti e) : StrictAnti (e.image s) :=
-  hs.comp_strictMono (Subtype.strictMono_coe _)
+  hs.comp_strictMono (Subtype.val_strictMono _)
 
 end order
 
@@ -268,13 +273,9 @@ theorem union_symm_apply_right {α} {s t : Set α} [DecidablePred fun x => x ∈
 
 /-- A singleton set is equivalent to a `PUnit` type. -/
 protected def singleton {α} (a : α) : ({a} : Set α) ≃ PUnit.{u} :=
-  ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton _⟩, fun ⟨x, h⟩ => by
+  ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton_self _⟩, fun ⟨x, h⟩ => by
     subst x
     rfl, fun ⟨⟩ => rfl⟩
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias Equiv.strictMono_setCongr := _root_.Set.strictMono_equivOfEq
 
 /-- If `a ∉ s`, then `insert a s` is equivalent to `s ⊕ PUnit`. -/
 protected def insert {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a : α} (H : a ∉ s) :
@@ -304,9 +305,11 @@ theorem insert_apply_right {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a :
     Equiv.Set.insert H ⟨b, Or.inr b.property⟩ = Sum.inl b :=
   (Equiv.Set.insert H).eq_symm_apply.1 rfl
 
-/-- If `s : Set α` is a set with decidable membership, then `s ⊕ sᶜ` is equivalent to `α`.
+/--
+If `s : Set α` is a set with decidable membership, then `s ⊕ sᶜ` is equivalent to `α`.
 
-See also `Equiv.sumCompl`. -/
+See also `Equiv.sumCompl`.
+-/
 protected def sumCompl {α} (s : Set α) [DecidablePred (· ∈ s)] : s ⊕ (sᶜ : Set α) ≃ α :=
   Equiv.sumCompl (· ∈ s)
 
@@ -517,13 +520,15 @@ def rangeInr (α β : Type*) : Set.range (Sum.inr : β → α ⊕ β) ≃ β whe
 
 end Set
 
-/-- If `f : α → β` has a left-inverse when `α` is nonempty, then `α` is computably equivalent to the
+/--
+If `f : α → β` has a left-inverse when `α` is nonempty, then `α` is computably equivalent to the
 range of `f`.
 
 While awkward, the `Nonempty α` hypothesis on `f_inv` and `hf` allows this to be used when `α` is
 empty too. This hypothesis is absent on analogous definitions on stronger `Equiv`s like
 `LinearEquiv.ofLeftInverse` and `RingEquiv.ofLeftInverse` as their typeclass assumptions
-are already sufficient to ensure non-emptiness. -/
+are already sufficient to ensure non-emptiness.
+-/
 @[simps]
 def ofLeftInverse {α β : Sort _} (f : α → β) (f_inv : Nonempty α → β → α)
     (hf : ∀ h : Nonempty α, LeftInverse (f_inv h) f) :
@@ -534,10 +539,12 @@ def ofLeftInverse {α β : Sort _} (f : α → β) (f_inv : Nonempty α → β �
   right_inv := fun ⟨b, a, ha⟩ =>
     Subtype.ext <| show f (f_inv ⟨a⟩ b) = b from Eq.trans (congr_arg f <| ha ▸ hf _ a) ha
 
-/-- If `f : α → β` has a left-inverse, then `α` is computably equivalent to the range of `f`.
+/--
+If `f : α → β` has a left-inverse, then `α` is computably equivalent to the range of `f`.
 
 Note that if `α` is empty, no such `f_inv` exists and so this definition can't be used, unlike
-the stronger but less convenient `ofLeftInverse`. -/
+the stronger but less convenient `ofLeftInverse`.
+-/
 abbrev ofLeftInverse' {α β : Sort _} (f : α → β) (f_inv : β → α) (hf : LeftInverse f_inv f) :
     α ≃ range f :=
   ofLeftInverse f (fun _ => f_inv) fun _ => hf
@@ -580,6 +587,45 @@ theorem ofLeftInverse'_eq_ofInjective {α β : Type*} (f : α → β) (f_inv : �
     (hf : LeftInverse f_inv f) : ofLeftInverse' f f_inv hf = ofInjective f hf.injective := by
   ext
   simp
+
+/-- If two functions are injective and have the same range, the corresponding equivalence between
+the domains. -/
+noncomputable def ofInjectiveRange (f : α → γ) (g : β → γ) (h₁ : Injective f) (h₂ : Injective g)
+    (h : range f = range g) : α ≃ β :=
+  ((ofInjective f h₁).trans (Equiv.cast (congrArg _ h))).trans
+    (ofInjective g h₂).symm
+
+@[simp] lemma ofInjectiveRange_symm {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : range f = range g) :
+    (ofInjectiveRange f g h₁ h₂ h).symm = ofInjectiveRange g f h₂ h₁ h.symm := by
+  ext
+  simp [ofInjectiveRange, ← Equiv.cast_symm, Equiv.cast_apply]
+
+@[simp] lemma ofInjectiveRange_self {f : α → γ} (h : Injective f) :
+    ofInjectiveRange f f h h rfl = Equiv.refl _ := by
+  simp [ofInjectiveRange]
+
+@[simp] lemma ofInjectiveRange_trans {f₁ : α → δ} {f₂ : β → δ} {f₃ : γ → δ} (h₁ : Injective f₁)
+    (h₂ : Injective f₂) (h₃ : Injective f₃) (h₁₂ : range f₁ = range f₂)
+    (h₂₃ : range f₂ = range f₃) :
+    (ofInjectiveRange f₁ f₂ h₁ h₂ h₁₂).trans (ofInjectiveRange f₂ f₃ h₂ h₃ h₂₃) =
+      ofInjectiveRange f₁ f₃ h₁ h₃ (h₁₂.trans h₂₃) := by
+  ext
+  simp [ofInjectiveRange]
+
+lemma map_ofInjectiveRange_apply {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : Set.range f = Set.range g) (x : α) :
+    g (ofInjectiveRange f g h₁ h₂ h x) = f x := by
+  simp only [ofInjectiveRange, Equiv.coe_trans, comp_apply,
+    Equiv.ofInjective_apply, Equiv.cast_apply]
+  rw [Equiv.apply_ofInjective_symm h₂]
+  simp [h]
+
+@[simp] lemma comp_ofInjectiveRange {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : Set.range f = Set.range g) :
+    g ∘ ofInjectiveRange f g h₁ h₂ h = f := by
+  ext
+  simp [map_ofInjectiveRange_apply]
 
 protected theorem set_forall_iff {α β} (e : α ≃ β) {p : Set α → Prop} :
     (∀ a, p a) ↔ ∀ a, p (e ⁻¹' a) :=

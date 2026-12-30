@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Basic.Finite.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of finite groups
 

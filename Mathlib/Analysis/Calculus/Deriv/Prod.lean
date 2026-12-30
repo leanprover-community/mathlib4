@@ -27,8 +27,6 @@ public section
 
 universe u v w
 
-open Filter Set
-
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {f₁ : 𝕜 → F} {f₁' : F} {x : 𝕜} {s : Set 𝕜} {L : Filter (𝕜 × 𝕜)}
@@ -36,7 +34,6 @@ variable {f₁ : 𝕜 → F} {f₁' : F} {x : 𝕜} {s : Set 𝕜} {L : Filter (
 section CartesianProduct
 
 /-! ### Derivative of the Cartesian product of two functions -/
-
 
 variable {G : Type w} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 variable {f₂ : 𝕜 → G} {f₂' : G}
@@ -100,7 +97,6 @@ theorem deriv_pi (h : ∀ i, DifferentiableAt 𝕜 (fun x => φ x i) x) :
   simp
 
 end Pi
-
 
 /-!
 ### Derivatives of tuples `f : 𝕜 → Π i : Fin n.succ, F' i`

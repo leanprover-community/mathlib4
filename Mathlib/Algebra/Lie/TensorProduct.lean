@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor products of Lie modules
 
@@ -30,8 +27,6 @@ variable {R : Type u} [CommRing R]
 open LieModule
 
 namespace TensorProduct
-
-open scoped TensorProduct
 
 namespace LieModule
 
@@ -180,8 +175,6 @@ namespace LieSubmodule
 open scoped TensorProduct
 
 open TensorProduct.LieModule
-
-open LieModule
 
 variable {L : Type v} {M : Type w}
 variable [LieRing L] [LieAlgebra R L]

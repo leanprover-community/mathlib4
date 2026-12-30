@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.Affine
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous affine maps.
 
@@ -28,7 +25,6 @@ for `ContinuousLinearMap R E F`.
 -/
 
 @[expose] public section
-
 
 /-- A continuous map of affine spaces -/
 structure ContinuousAffineMap (R : Type*) {V W : Type*} (P Q : Type*) [Ring R] [AddCommGroup V]

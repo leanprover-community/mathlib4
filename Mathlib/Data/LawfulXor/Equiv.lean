@@ -9,9 +9,6 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Data.LawfulXor.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # LawfulXor equivalences
 -/
@@ -19,8 +16,6 @@ set_option doc.verso.suggestions false
 @[expose] public section
 
 namespace Equiv
-
-open LawfulXor
 
 variable {α : Type*} [XorOp α] [Zero α] [LawfulXor α] {a b : α}
 

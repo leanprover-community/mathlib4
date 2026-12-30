@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Order.Star.Prod
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi
@@ -21,10 +20,10 @@ square root is also defined via the non-unital CFC.
 
 ## Main declarations
 
-+ `CFC.nnrpow`: the `ℝ≥0` power function based on the non-unital CFC, i.e. `cfcₙ NNReal.rpow`
+* `CFC.nnrpow`: the `ℝ≥0` power function based on the non-unital CFC, i.e. `cfcₙ NNReal.rpow`
   composed with `(↑) : ℝ≥0 → ℝ`.
-+ `CFC.sqrt`: the square root function based on the non-unital CFC, i.e. `cfcₙ NNReal.sqrt`
-+ `CFC.rpow`: the real power function based on the unital CFC, i.e. `cfc NNReal.rpow`
+* `CFC.sqrt`: the square root function based on the non-unital CFC, i.e. `cfcₙ NNReal.sqrt`
+* `CFC.rpow`: the real power function based on the unital CFC, i.e. `cfc NNReal.rpow`
 
 ## Implementation notes
 
@@ -36,16 +35,16 @@ only makes sense for nonnegative exponents, and hence we define it such that the
 
 ## Notation
 
-+ We define a `Pow A ℝ` instance for `CFC.rpow`, i.e `a ^ y` with `A` an operator and `y : ℝ` works
+* We define a `Pow A ℝ` instance for `CFC.rpow`, i.e `a ^ y` with `A` an operator and `y : ℝ` works
   as expected. Likewise, we define a `Pow A ℝ≥0` instance for `CFC.nnrpow`. Note that these are
   low-priority instances, in order to avoid overriding instances such as `Pow ℝ ℝ`,
   `Pow (A × B) ℝ` or `Pow (∀ i, A i) ℝ`.
 
 ## TODO
 
-+ Relate these to the log and exp functions
-+ Lemmas about how these functions interact with commuting `a` and `b`.
-+ Prove the order properties (operator monotonicity and concavity/convexity)
+* Relate these to the log and exp functions
+* Lemmas about how these functions interact with commuting `a` and `b`.
+* Prove the order properties (operator monotonicity and concavity/convexity)
 -/
 
 @[expose] public section
@@ -78,7 +77,6 @@ section NonUnital
 variable {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [StarRing A]
   [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-
 
 /- ## `nnrpow` -/
 
@@ -245,6 +243,9 @@ lemma sqrt_of_not_nonneg {a : A} (ha : ¬0 ≤ a) : sqrt a = 0 :=
 @[simp]
 lemma sqrt_zero : sqrt (0 : A) = 0 := by simp [sqrt]
 
+@[simp] lemma sqrt_star (a : A) : CFC.sqrt (star a) = CFC.sqrt a := by
+  if ha : 0 ≤ a then rw [ha.star_eq] else rw [sqrt_of_not_nonneg ha, sqrt_of_not_nonneg (by simpa)]
+
 variable [IsSemitopologicalRing A] [T2Space A]
 
 @[simp]
@@ -299,6 +300,21 @@ lemma sqrt_eq_real_sqrt (a : A) (ha : 0 ≤ a := by cfc_tac) :
       ← sqrt_eq_iff _ (hb := cfcₙ_nonneg (fun x _ ↦ Real.sqrt_nonneg x))] at this
   exact cfcₙ_congr fun x hx ↦ Real.mul_self_sqrt <| quasispectrum_nonneg_of_nonneg a ha x hx
 
+section map
+
+variable {F B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
+  [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B] [StarOrderedRing B]
+  [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
+  [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
+  [MulHomClass F A B] [OrderHomClass F A B] [ZeroHomClass F A B]
+
+lemma map_sqrt (f : F) (a : A) (ha : 0 ≤ a := by cfc_tac) :
+    f (sqrt a) = sqrt (f a) := by
+  refine (sqrt_unique ?_ (by grind [map_nonneg])).symm
+  rw [← map_mul, sqrt_mul_sqrt_self a]
+
+end map
+
 section prod
 
 variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
@@ -340,7 +356,8 @@ end pi
 6. `a = b * star b` for some `b`
 7. `a = a⁺`
 8. `a` is self-adjoint and `a⁻ = 0`
-9. `a` is self-adjoint and has nonnegative spectrum -/
+9. `a` is self-adjoint and has nonnegative spectrum
+-/
 theorem _root_.CStarAlgebra.nonneg_tfae {a : A} :
     [ 0 ≤ a,
       a = sqrt a * sqrt a,
@@ -424,7 +441,7 @@ lemma cfc_rpow [IsSemitopologicalRing A] [T2Space A] {a : A} {y : ℝ} {f : ℝ 
   rfl
 
 lemma rpow_one (a : A) (ha : 0 ≤ a := by cfc_tac) : a ^ (1 : ℝ) = a := by
-  simp only [rpow_def, NNReal.rpow_one, cfc_id' ℝ≥0 a]
+  simp [rpow_def, cfc_id' ℝ≥0 a]
 
 @[simp]
 lemma one_rpow {x : ℝ} : (1 : A) ^ x = (1 : A) := by simp [rpow_def]
@@ -505,7 +522,7 @@ lemma rpow_neg_one_eq_cfc_inv {A : Type*} [PartialOrder A] [NormedRing A] [StarR
 lemma inverse_eq_rpow_neg_one {a : A} (ha : IsStrictlyPositive a := by cfc_tac) :
     Ring.inverse a = a ^ (-1 : ℝ) := by
   obtain ⟨ax, hax⟩ := ha.isUnit
-  simp only [← hax, Ring.inverse_invertible, invOf_units, CFC.rpow_neg_one_eq_inv ax]
+  simp [← hax, CFC.rpow_neg_one_eq_inv ax]
 
 lemma rpow_neg [IsSemitopologicalRing A] [T2Space A] (a : Aˣ) (x : ℝ)
     (ha' : (0 : A) ≤ a := by cfc_tac) : (a : A) ^ (-x) = (↑a⁻¹ : A) ^ x := by
@@ -613,7 +630,7 @@ end pi
 
 section unital_vs_nonunital
 
-open Ring
+open scoped Ring
 variable [IsSemitopologicalRing A] [T2Space A]
 
 -- provides instance `ContinuousFunctionalCalculus.compactSpace_spectrum`
@@ -800,7 +817,8 @@ lemma sqrt_ringInverse {a : A} : sqrt a⁻¹ʳ = (sqrt a)⁻¹ʳ := by
 6. `a = star b * b` for some invertible `b`,
 7. `a = b * star b` for some invertible `b`,
 8. `0 ≤ a` and `a` is invertible,
-9. `a` is self-adjoint and has positive spectrum. -/
+9. `a` is self-adjoint and has positive spectrum.
+-/
 theorem _root_.CStarAlgebra.isStrictlyPositive_tfae {a : A} :
     [IsStrictlyPositive a,
      IsStrictlyPositive (sqrt a) ∧ a = sqrt a * sqrt a,

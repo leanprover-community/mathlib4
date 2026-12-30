@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.PushoutProduct
 
 import Mathlib.CategoryTheory.Monoidal.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoidal structure on the arrow category of a cartesian closed category.
 
@@ -30,7 +27,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits MonoidalCategory CategoryTheory.Functor PushoutObjObj
+open Limits CategoryTheory.Functor PushoutObjObj
 
 variable {C : Type u} [Category.{v} C]
 
