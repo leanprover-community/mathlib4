@@ -178,7 +178,7 @@ This is also a generalization of `PiTensorProduct.dualDistribEquiv` from
 noncomputable def dualDistribEquivOfProjective :
     (⨂[R] i, Dual R (P i)) ≃ₗ[R] Dual R (⨂[R] i, P i) :=
   have := Fintype.ofFinite ι
-  piTensorHomEquiv R P _ ≪≫ₗ (LinearEquiv.congrRight (constantBaseRingEquiv ι R).toLinearEquiv)
+  piTensorHomEquiv R P _ ≪≫ₗ (constantBaseRingEquiv ι R).toLinearEquiv.congrRight
 
 @[simp]
 lemma dualDistribEquivOfProjective_toLinearMap :
