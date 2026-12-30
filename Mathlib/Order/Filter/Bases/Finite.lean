@@ -18,7 +18,7 @@ the collection.
 
 @[expose] public section
 
-open Set Filter
+open Set
 
 variable {α : Type*} {ι ι' : Sort*}
 

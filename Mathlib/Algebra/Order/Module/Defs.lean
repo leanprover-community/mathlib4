@@ -133,8 +133,6 @@ In the future, it would be good to make the corresponding typeclasses in
 
 assert_not_exists Field Finset
 
-open OrderDual
-
 variable (α β : Type*)
 
 section Defs
@@ -1010,14 +1008,14 @@ variable [Semiring α] [PartialOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE
 section PosSMulMono
 variable [PosSMulMono α β] {a₁ a₂ : α} {b₁ b₂ : β}
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma smul_add_smul_le_smul_add_smul (ha : a₁ ≤ a₂) (hb : b₁ ≤ b₂) :
     a₁ • b₂ + a₂ • b₁ ≤ a₁ • b₁ + a₂ • b₂ := by
   obtain ⟨a, ha₀, rfl⟩ := exists_nonneg_add_of_le ha
   rw [add_smul, add_smul, add_left_comm]
   gcongr
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma smul_add_smul_le_smul_add_smul' (ha : a₂ ≤ a₁) (hb : b₂ ≤ b₁) :
     a₁ • b₂ + a₂ • b₁ ≤ a₁ • b₁ + a₂ • b₂ := by
   simp_rw [add_comm (a₁ • _)]; exact smul_add_smul_le_smul_add_smul ha hb
@@ -1027,14 +1025,14 @@ end PosSMulMono
 section PosSMulStrictMono
 variable [PosSMulStrictMono α β] {a₁ a₂ : α} {b₁ b₂ : β}
 
-/-- Binary strict **rearrangement inequality**. -/
+/-- Binary strict *rearrangement inequality*. -/
 lemma smul_add_smul_lt_smul_add_smul (ha : a₁ < a₂) (hb : b₁ < b₂) :
     a₁ • b₂ + a₂ • b₁ < a₁ • b₁ + a₂ • b₂ := by
   obtain ⟨a, ha₀, rfl⟩ := lt_iff_exists_pos_add.1 ha
   rw [add_smul, add_smul, add_left_comm]
   gcongr
 
-/-- Binary strict **rearrangement inequality**. -/
+/-- Binary strict *rearrangement inequality*. -/
 lemma smul_add_smul_lt_smul_add_smul' (ha : a₂ < a₁) (hb : b₂ < b₁) :
     a₁ • b₂ + a₂ • b₁ < a₁ • b₁ + a₂ • b₂ := by
   simp_rw [add_comm (a₁ • _)]; exact smul_add_smul_lt_smul_add_smul ha hb

@@ -58,8 +58,8 @@ compatible with the application of additive functors (see `map_Hσ`).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Preadditive
-  CategoryTheory.SimplicialObject Homotopy Opposite
+open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.SimplicialObject
+  Homotopy Opposite
 
 open scoped Simplicial DoldKan
 
@@ -108,7 +108,7 @@ theorem hσ'_eq {q n a m : ℕ} (ha : n = a + q) (hnm : c.Rel m n) :
     (hσ' q n m hnm : X _⦋n⦌ ⟶ X _⦋m⦌) =
       ((-1 : ℤ) ^ a • X.σ ⟨a, Nat.lt_succ_iff.mpr (Nat.le.intro (Eq.symm ha))⟩) ≫
         eqToHom (by congr) := by
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
   It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
   canonicalizer; a minimization would help. The original proof was: `grind [hσ', hσ]` -/
@@ -131,7 +131,7 @@ def homotopyHσToZero (q : ℕ) : Homotopy (Hσ q : K[X] ⟶ K[X]) 0 :=
 theorem Hσ_eq_zero (q : ℕ) : (Hσ q : K[X] ⟶ K[X]).f 0 = 0 := by
   unfold Hσ
   rw [nullHomotopicMap'_f_of_not_rel_left (c_mk 1 0 rfl) cs_down_0_not_rel_left]
-  rcases q with (_ | q)
+  rcases q with (- | q)
   · rw [hσ'_eq (show 0 = 0 + 0 by rfl) (c_mk 1 0 rfl)]
     suffices X.σ 0 ≫ X.δ 0 + -X.σ 0 ≫ X.δ 1 = 0 by simpa
     rw [← Fin.succ_zero_eq_one, δ_comp_σ_succ, δ_comp_σ_self' X (Fin.castSucc_zero.symm)]
@@ -156,7 +156,7 @@ def natTransHσ (q : ℕ) : alternatingFaceMapComplex C ⟶ alternatingFaceMapCo
     rw [nullHomotopicMap'_comp, comp_nullHomotopicMap']
     congr
     ext n m hnm
-    simp only [alternatingFaceMapComplex_map_f, hσ'_naturality]
+    simp [hσ'_naturality]
 
 /-- The maps `hσ' q n m hnm` are compatible with the application of additive functors. -/
 theorem map_hσ' {D : Type*} [Category* D] [Preadditive D] (G : C ⥤ D) [G.Additive]
@@ -165,7 +165,7 @@ theorem map_hσ' {D : Type*} [Category* D] [Preadditive D] (G : C ⥤ D) [G.Addi
       G.map (hσ' q n m hnm : K[X].X n ⟶ _) := by
   unfold hσ' hσ
   split_ifs
-  · simp only [Functor.map_zero, zero_comp]
+  · simp
   · simp only [eqToHom_map, Functor.map_comp, Functor.map_zsmul]
     rfl
 

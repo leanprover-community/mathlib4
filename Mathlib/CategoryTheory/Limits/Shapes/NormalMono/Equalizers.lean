@@ -20,8 +20,6 @@ public section
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
@@ -153,7 +151,7 @@ section
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- If `f ≫ g = 0` implies `g = 0` for all `g`, then `g` is a monomorphism. -/
 theorem epi_of_zero_cancel {X Y : C} (f : X ⟶ Y)
@@ -315,7 +313,7 @@ section
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- If `g ≫ f = 0` implies `g = 0` for all `g`, then `f` is a monomorphism. -/
 theorem mono_of_cancel_zero {X Y : C} (f : X ⟶ Y)

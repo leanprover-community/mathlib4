@@ -26,7 +26,7 @@ of a field with a valuation, as well as their unit balls.
 
 @[expose] public section
 
-open Function Valuation
+open Function
 open scoped WithZero
 
 variable {K : Type*} [Field K] (v : Valuation K ℤᵐ⁰) (L : Type*) [Field L] [Algebra K L]

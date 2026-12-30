@@ -21,7 +21,7 @@ and `MonomialOrder.degLex_lt_iff` rewrite the ordering as comparisons in the typ
 ## References
 
 * {cite "coxlittleoshea1997"}[D. Cox, J. Little, D. O'Shea, _Ideals, varieties, and algorithms_]
-* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner bases_]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section
@@ -138,7 +138,7 @@ theorem le_iff {x y : DegLex (α →₀ ℕ)} :
   · simp [h]
   · by_cases k : (ofDegLex x).degree < (ofDegLex y).degree
     · simp [k]
-    · simp only [h, k, false_or]
+    · simp [h, k]
 
 instance : IsOrderedCancelAddMonoid (DegLex (α →₀ ℕ)) where
   le_of_add_le_add_left a b c h := by

@@ -15,7 +15,7 @@ public import Mathlib.Data.Finset.Lattice.Fold
 
 assert_not_exists IsOrderedMonoid MonoidWithZero
 
-open Function Multiset OrderDual
+open OrderDual
 
 variable {α β ι : Type*}
 

@@ -33,7 +33,7 @@ variable (C D : Type*)
 variable [Category* C] [MonoidalCategory C] [Category* D]
 
 namespace MonoidalLeftAction
-open scoped MonoidalLeftAction MonoidalRightAction
+open scoped MonoidalRightAction
 open MonoidalOpposite
 
 /-- Define a left action of `C` on `D` from a right action of `Cᴹᵒᵖ` on `D` via
@@ -249,7 +249,7 @@ end
 end MonoidalLeftAction
 
 namespace MonoidalRightAction
-open scoped MonoidalLeftAction MonoidalRightAction
+open scoped MonoidalLeftAction
 open MonoidalOpposite
 
 /-- Define a right action of `C` on `D` from a left action of `Cᴹᵒᵖ` on `D` via

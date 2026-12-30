@@ -31,7 +31,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Category MonoidalCategory CategoryTheory.Functor Adjunction
+open CategoryTheory.Functor Adjunction
 
 open ChosenPullbacksAlong
 

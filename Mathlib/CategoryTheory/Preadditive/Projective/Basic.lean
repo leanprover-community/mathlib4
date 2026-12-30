@@ -94,7 +94,7 @@ theorem factorThru_comp {P X E : C} [Projective P] (f : P ⟶ X) (e : E ⟶ X) [
 
 section
 
-open ZeroObject
+open scoped ZeroObject
 
 instance zero_projective [HasZeroObject C] : Projective (0 : C) :=
   (isZero_zero C).projective
@@ -136,10 +136,9 @@ instance {β : Type v} (g : β → C) [HasZeroMorphisms C] [HasBiproduct g] [∀
 
 theorem projective_iff_preservesEpimorphisms_coyoneda_obj (P : C) :
     Projective P ↔ (coyoneda.obj (op P)).PreservesEpimorphisms :=
-  ⟨fun hP =>
+  ⟨fun _ =>
     ⟨fun f _ =>
       (epi_iff_surjective _).2 fun g =>
-        have : Projective (unop (op P)) := hP
         ⟨factorThru g f, factorThru_comp _ _⟩⟩,
     fun _ =>
     ⟨fun f e _ =>

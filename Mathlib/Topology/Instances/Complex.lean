@@ -20,7 +20,7 @@ public section
 
 section ComplexSubfield
 
-open Complex Set
+open Set
 
 open scoped ComplexConjugate
 
@@ -38,8 +38,8 @@ theorem Complex.subfield_eq_of_closed {K : Subfield ℂ} (hc : IsClosed (K : Set
     refine subset_trans this ?_
     rw [← IsClosed.closure_eq hc]
     apply closure_mono
-    rintro _ ⟨_, rfl⟩
-    simp only [Function.comp_apply, ofReal_ratCast, SetLike.mem_coe, SubfieldClass.ratCast_mem]
+    rintro - ⟨-, rfl⟩
+    simp
   nth_rw 1 [range_comp]
   refine subset_trans ?_ (image_closure_subset_closure_image continuous_ofReal)
   rw [DenseRange.closure_range Rat.isDenseEmbedding_coe_real.dense]
@@ -51,9 +51,6 @@ continuous, then `ψ` is either the inclusion map or the composition of the incl
 complex conjugation. -/
 theorem Complex.uniformContinuous_ringHom_eq_id_or_conj (K : Subfield ℂ) {ψ : K →+* ℂ}
     (hc : UniformContinuous ψ) : ψ.toFun = K.subtype ∨ ψ.toFun = conj ∘ K.subtype := by
-  let : IsTopologicalDivisionRing ℂ := IsTopologicalDivisionRing.mk
-  let : IsTopologicalRing K.topologicalClosure :=
-    Subring.instIsTopologicalRing K.topologicalClosure.toSubring
   set ι : K → K.topologicalClosure := ⇑(Subfield.inclusion K.le_topologicalClosure)
   have ui : IsUniformInducing ι :=
     ⟨by

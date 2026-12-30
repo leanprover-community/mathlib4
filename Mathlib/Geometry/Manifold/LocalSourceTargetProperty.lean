@@ -39,7 +39,7 @@ local property of this form.
 
 public section
 
-open scoped Manifold Topology ContDiff
+open scoped ContDiff
 
 open Set
 

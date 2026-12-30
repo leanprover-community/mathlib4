@@ -26,8 +26,6 @@ public section
 
 open Polynomial Submodule
 
-open scoped Pointwise
-
 /-- This technical lemma asserts the existence of a polynomial `p` in an ideal `P ⊂ R[x]`
 that is non-zero in the quotient `R / (P ∩ R) [x]`.  The assumptions are equivalent to
 `P ≠ 0` and `P ∩ R = (0)`.

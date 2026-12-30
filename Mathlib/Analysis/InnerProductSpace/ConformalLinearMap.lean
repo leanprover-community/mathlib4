@@ -20,7 +20,7 @@ variable {E F : Type*}
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]
 variable [InnerProductSpace ℝ E] [InnerProductSpace ℝ F]
 
-open LinearIsometry ContinuousLinearMap
+open LinearIsometry
 
 open scoped RealInnerProductSpace
 

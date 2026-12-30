@@ -47,8 +47,7 @@ composition-product requires s-finiteness while the composition does not.
 
 public section
 
-open Set Function Real ENNReal MeasureTheory Filter ProbabilityTheory ProbabilityTheory.Kernel
-open scoped Topology ENNReal MeasureTheory
+open Set Real ENNReal MeasureTheory Filter ProbabilityTheory ProbabilityTheory.Kernel
 
 variable {α β γ E : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {mγ : MeasurableSpace γ} [NormedAddCommGroup E] {a : α}

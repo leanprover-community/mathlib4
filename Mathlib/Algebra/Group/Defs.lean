@@ -18,8 +18,6 @@ defined in `Mathlib.Algebra.Group.DivInvMonoid`.
 
 assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
 
-open Function
-
 variable {G : Type*}
 
 /--

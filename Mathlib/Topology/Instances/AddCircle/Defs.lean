@@ -30,6 +30,8 @@ See also `Circle` and `Real.Angle`.  For the normed group structure on `AddCircl
 
 * `AddCircle`: the additive circle `𝕜 ⧸ ℤ ∙ p` for some period `p : 𝕜`
 * `UnitAddCircle`: the special case `ℝ ⧸ ℤ`
+* `AddCircle.map`: the homomorphism `AddCircle p →+ AddCircle q` induced by `f : 𝕜 →+ 𝕜'` with
+  `f p ∈ zmultiples q`
 * `AddCircle.equivAddCircle`: the rescaling equivalence `AddCircle p ≃+ AddCircle q`
 * `AddCircle.equivIco` and `AddCircle.equivIoc`: the natural equivalences
   `AddCircle p ≃ Ico a (a + p)` and `AddCircle p ≃ Ioc a (a + p)`
@@ -57,7 +59,7 @@ the rational circle `AddCircle (1 : ℚ)`, and so we set things up more generall
 
 noncomputable section
 
-open AddCommGroup Set Function AddSubgroup TopologicalSpace
+open AddCommGroup Set Function AddSubgroup
 
 open Topology
 
@@ -236,6 +238,59 @@ theorem coe_add_period (x : 𝕜) : ((x + p : 𝕜) : AddCircle p) = x := by
 protected theorem continuous_mk' [TopologicalSpace 𝕜] :
     Continuous (QuotientAddGroup.mk' (zmultiples p) : 𝕜 → AddCircle p) :=
   continuous_coinduced_rng
+
+section Map
+
+variable {𝕜' : Type*} [AddCommGroup 𝕜'] {q : 𝕜'}
+
+/-- A group homomorphism `f : 𝕜 →+ 𝕜'` with `f p ∈ zmultiples q` induces a homomorphism
+`AddCircle p →+ AddCircle q`. -/
+def map (f : 𝕜 →+ 𝕜') (h : f p ∈ zmultiples q) : AddCircle p →+ AddCircle q :=
+  QuotientAddGroup.map _ _ f <| zmultiples_le.2 h
+
+@[simp]
+theorem map_id : map p (.id 𝕜) (mem_zmultiples p) = .id (AddCircle p) :=
+  QuotientAddGroup.map_id _
+
+@[simp]
+theorem map_map {𝕜'' : Type*} [AddCommGroup 𝕜''] {r : 𝕜''} (f : 𝕜 →+ 𝕜') (g : 𝕜' →+ 𝕜'')
+    (hf : f p ∈ zmultiples q) (hg : g q ∈ zmultiples r) (x : AddCircle p) :
+    map q g hg (map p f hf x) =
+      map p (g.comp f) (mem_comap.1 <| zmultiples_le.2 (mem_comap.2 hg) hf) x :=
+  QuotientAddGroup.map_map ..
+
+@[simp]
+theorem map_comp_map {𝕜'' : Type*} [AddCommGroup 𝕜''] {r : 𝕜''} (f : 𝕜 →+ 𝕜') (g : 𝕜' →+ 𝕜'')
+    (hf : f p ∈ zmultiples q) (hg : g q ∈ zmultiples r) :
+    (map q g hg).comp (map p f hf) =
+      map p (g.comp f) (mem_comap.1 <| zmultiples_le.2 (mem_comap.2 hg) hf) :=
+  QuotientAddGroup.map_comp_map ..
+
+@[simp]
+theorem map_coe (f : 𝕜 →+ 𝕜') (h : f p ∈ zmultiples q) (x : 𝕜) :
+    map p f h x = (f x : AddCircle q) :=
+  rfl
+
+theorem map_injective_iff {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} :
+    Injective (map p f h) ↔ (zmultiples q).comap f ≤ zmultiples p :=
+  QuotientAddGroup.map_injective_iff ..
+
+theorem map_injective {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} (hf : Injective f)
+    (hq : q ∈ zmultiples (f p)) : Injective (map p f h) := by
+  grw [map_injective_iff, zmultiples_le.2 hq, ← AddMonoidHom.map_zmultiples,
+    comap_map_eq_self_of_injective hf]
+
+theorem map_surjective {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} (hf : Surjective f) :
+    Surjective (map p f h) := by
+  apply QuotientAddGroup.map_surjective_of_surjective
+  exact QuotientAddGroup.mk_surjective.comp hf
+
+@[continuity, fun_prop]
+theorem continuous_map [TopologicalSpace 𝕜] [TopologicalSpace 𝕜'] {f : 𝕜 →+ 𝕜'}
+    {h : f p ∈ zmultiples q} (hf : Continuous f) : Continuous (map p f h) :=
+  QuotientAddGroup.continuous_map hf
+
+end Map
 
 section Torsion
 
@@ -863,7 +918,7 @@ theorem liftIco_eq_lift_Icc {f : 𝕜 → B} (h : f a = f (a + p)) :
     liftIco p a f =
       Quot.lift (domRestrict (Icc a <| a + p) f)
           (by
-            rintro _ _ ⟨_⟩
+            rintro - - ⟨-⟩
             exact h) ∘
         equivIccQuot p a :=
   rfl
@@ -872,7 +927,7 @@ theorem liftIoc_eq_lift_Icc {f : 𝕜 → B} (h : f a = f (a + p)) :
     liftIoc p a f =
       Quot.lift (domRestrict (Icc a <| a + p) f)
           (by
-            rintro _ _ ⟨_⟩
+            rintro - - ⟨-⟩
             exact h) ∘
         equivIccQuot p a := by
   rw [← liftIco_eq_lift_Icc h]

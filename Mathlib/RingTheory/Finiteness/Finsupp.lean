@@ -17,7 +17,6 @@ public import Mathlib.RingTheory.Finiteness.Basic
 
 public section
 
-open Function (Surjective)
 open Finsupp
 
 namespace LinearMap
@@ -68,9 +67,7 @@ finitely generated then so is M. -/
 theorem fg_of_fg_map_of_fg_inf_ker (f : M →ₗ[R] P) {s : Submodule R M}
     (hs1 : (s.map f).FG)
     (hs2 : (s ⊓ LinearMap.ker f).FG) : s.FG := by
-  have := Classical.decEq R
-  have := Classical.decEq M
-  have := Classical.decEq P
+  classical
   obtain ⟨t1, ht1⟩ := hs1
   obtain ⟨t2, ht2⟩ := hs2
   have : ∀ y ∈ t1, ∃ x ∈ s, f x = y := by
@@ -114,7 +111,6 @@ theorem fg_of_fg_map_of_fg_inf_ker (f : M →ₗ[R] P) {s : Submodule R M}
         add_sub_cancel _ _⟩
   · rw [← Set.image_id (g '' ↑t1), Finsupp.mem_span_image_iff_linearCombination]
     refine ⟨_, ?_, rfl⟩
-    have : Inhabited P := ⟨0⟩
     rw [← Finsupp.lmapDomain_supported _ _ g, mem_map]
     refine ⟨l, hl1, ?_⟩
     rfl

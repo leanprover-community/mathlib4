@@ -16,16 +16,54 @@ This file proves that for two topological vector spaces `E` and `F` over nontriv
 if `E` is first countable, then every locally bounded linear map `E →ₛₗ[σ] F` is continuous
 (this is `LinearMap.continuous_of_locally_bounded`).
 
+We also show that an additive group homomorphism from a topological group to a topological vector
+space over a normed division ring in which `(n : 𝕜)⁻¹` tends to zero (such as `ℝ` or `ℂ`) is
+continuous as soon as it is bounded on a neighborhood of zero
+(this is `AddMonoidHom.continuous_of_isVonNBounded_nhds_zero`).
+
 ## References
 
-* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 -/
 
 @[expose] public section
 
-open TopologicalSpace Bornology Filter Pointwise
+open Bornology Filter
+open scoped Pointwise
 
 open scoped Topology
+
+section AddMonoidHom
+
+variable {G H : Type*} [AddGroup G] [TopologicalSpace G] [ContinuousAdd G] {s : Set G}
+
+/-- A group homomorphism from a topological group to a topological vector space,
+von Neumann bounded on a neighborhood of `0`, must be continuous.
+
+The assumptions `[CharZero 𝕜] [ContinuousSMul ℚ≥0 𝕜]` ensure that `(n : 𝕜)⁻¹` tends to `0`. -/
+lemma AddMonoidHom.continuous_of_isVonNBounded_nhds_zero {𝕜 : Type*} [NormedDivisionRing 𝕜]
+    [CharZero 𝕜] [ContinuousSMul ℚ≥0 𝕜] [AddCommGroup H] [Module 𝕜 H] [TopologicalSpace H]
+    [ContinuousAdd H] (f : G →+ H) (hs : s ∈ 𝓝 (0 : G))
+    (hbounded : IsVonNBounded 𝕜 (f '' s)) : Continuous f := by
+  refine continuous_of_continuousAt_zero f ?_
+  rw [ContinuousAt, map_zero]
+  intro V hV
+  -- Since `f '' s` is bounded, `n⁻¹ • f '' s ⊆ V` for some `n ≠ 0`.
+  obtain ⟨n, hnV, hn⟩ := ((hbounded.tendsto_smallSets_nhds.comp
+    tendsto_inv_atTop_nhds_zero_nat).eventually (eventually_smallSets_subset.2 hV)
+    |>.and <| eventually_ne_atTop 0).exists
+  rw [mem_map]
+  filter_upwards [(continuous_nsmul n).tendsto' 0 0 (nsmul_zero n) hs] with x hx
+  simpa [← Nat.cast_smul_eq_nsmul 𝕜, hn] using
+    hnV <| Set.smul_mem_smul_set <| Set.mem_image_of_mem f hx
+
+/-- A group homomorphism from a topological group to a real normed space,
+bounded on a neighborhood of `0`, must be continuous. -/
+lemma AddMonoidHom.continuous_of_isBounded_nhds_zero [SeminormedAddCommGroup H] [NormedSpace ℝ H]
+    (f : G →+ H) (hs : s ∈ 𝓝 (0 : G)) (hbounded : IsBounded (f '' s)) : Continuous f :=
+  f.continuous_of_isVonNBounded_nhds_zero hs <| NormedSpace.isVonNBounded_of_isBounded ℝ hbounded
+
+end AddMonoidHom
 
 variable {𝕜 𝕜' E F : Type*}
 variable [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
