@@ -282,6 +282,9 @@ theorem aemeasurable_restrict_of_measurable_subtype {s : Set α} (hs : Measurabl
     (hf : Measurable fun x : s => f x) : AEMeasurable f (μ.restrict s) :=
   (aemeasurable_restrict_iff_comap_subtype hs).2 hf.aemeasurable
 
+protected theorem MeasurableEquiv.aemeasurable (e : α ≃ᵐ β) : AEMeasurable e μ :=
+  e.measurable.aemeasurable
+
 theorem aemeasurable_map_equiv_iff (e : α ≃ᵐ β) {f : β → γ} :
     AEMeasurable f (μ.map e) ↔ AEMeasurable (f ∘ e) μ :=
   e.measurableEmbedding.aemeasurable_map_iff

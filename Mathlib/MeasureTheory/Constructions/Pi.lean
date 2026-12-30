@@ -719,7 +719,7 @@ theorem measurePreserving_piEquivPiSubtypeProd (p : ι → Prop) [DecidablePred 
       ((Measure.pi fun i : Subtype p => μ i).prod (Measure.pi fun i => μ i)) := by
   set e := (MeasurableEquiv.piEquivPiSubtypeProd α p).symm
   refine MeasurePreserving.symm e ?_
-  refine ⟨e.measurable.aemeasurable, (pi_eq fun s _ => ?_).symm⟩
+  refine ⟨e.aemeasurable, (pi_eq fun s _ => ?_).symm⟩
   have : e ⁻¹' pi univ s =
       (pi univ fun i : { i // p i } => s i) ×ˢ pi univ fun i : { i // ¬p i } => s i :=
     Equiv.preimage_piEquivPiSubtypeProd_symm_pi p s
@@ -734,7 +734,7 @@ theorem volume_preserving_piEquivPiSubtypeProd (α : ι → Type*)
 theorem measurePreserving_piCongrLeft (f : ι' ≃ ι) :
     MeasurePreserving (MeasurableEquiv.piCongrLeft α f)
       (Measure.pi fun i' => μ (f i')) (Measure.pi μ) where
-  aemeasurable := (MeasurableEquiv.piCongrLeft α f).measurable.aemeasurable
+  aemeasurable := (MeasurableEquiv.piCongrLeft α f).aemeasurable
   map_eq := by
     refine (pi_eq fun s _ => ?_).symm
     rw [MeasurableEquiv.map_apply, MeasurableEquiv.coe_piCongrLeft f,
@@ -757,7 +757,7 @@ theorem measurePreserving_arrowProdEquivProdArrow (α β γ : Type*) [Measurable
     MeasurePreserving (MeasurableEquiv.arrowProdEquivProdArrow α β γ)
       (.pi fun i ↦ (μ i).prod (ν i))
         ((Measure.pi fun i ↦ μ i).prod (Measure.pi fun i ↦ ν i)) where
-  aemeasurable := (MeasurableEquiv.arrowProdEquivProdArrow α β γ).measurable.aemeasurable
+  aemeasurable := (MeasurableEquiv.arrowProdEquivProdArrow α β γ).aemeasurable
   map_eq := by
     refine (FiniteSpanningSetsIn.ext ?_ (isPiSystem_pi.prod isPiSystem_pi)
       ((FiniteSpanningSetsIn.pi fun i ↦ (μ i).toFiniteSpanningSetsIn).prod
@@ -783,7 +783,7 @@ theorem measurePreserving_sumPiEquivProdPi_symm {X : ι ⊕ ι' → Type*}
     {m : ∀ i, MeasurableSpace (X i)} (μ : ∀ i, Measure (X i)) [∀ i, SigmaFinite (μ i)] :
     MeasurePreserving (MeasurableEquiv.sumPiEquivProdPi X).symm
       ((Measure.pi fun i => μ (.inl i)).prod (Measure.pi fun i => μ (.inr i))) (Measure.pi μ) where
-  aemeasurable := (MeasurableEquiv.sumPiEquivProdPi X).symm.measurable.aemeasurable
+  aemeasurable := (MeasurableEquiv.sumPiEquivProdPi X).symm.aemeasurable
   map_eq := by
     refine (pi_eq fun s _ => ?_).symm
     simp_rw [MeasurableEquiv.map_apply, MeasurableEquiv.coe_sumPiEquivProdPi_symm,
@@ -813,7 +813,7 @@ theorem measurePreserving_piFinSuccAbove {n : ℕ} {α : Fin (n + 1) → Type u}
       ((μ i).prod <| Measure.pi fun j => μ (i.succAbove j)) := by
   set e := (MeasurableEquiv.piFinSuccAbove α i).symm
   refine MeasurePreserving.symm e ?_
-  refine ⟨e.measurable.aemeasurable, (pi_eq fun s _ => ?_).symm⟩
+  refine ⟨e.aemeasurable, (pi_eq fun s _ => ?_).symm⟩
   rw [e.map_apply, i.prod_univ_succAbove _, ← pi_pi, ← prod_prod]
   congr 1 with ⟨x, f⟩
   simp [e, i.forall_iff_succAbove]
@@ -826,7 +826,7 @@ theorem volume_preserving_piFinSuccAbove {n : ℕ} (α : Fin (n + 1) → Type u)
 theorem measurePreserving_piUnique {X : ι → Type*} [Unique ι] {m : ∀ i, MeasurableSpace (X i)}
     (μ : ∀ i, Measure (X i)) :
     MeasurePreserving (MeasurableEquiv.piUnique X) (Measure.pi μ) (μ default) where
-  aemeasurable := (MeasurableEquiv.piUnique X).measurable.aemeasurable
+  aemeasurable := (MeasurableEquiv.piUnique X).aemeasurable
   map_eq := by
     set e := MeasurableEquiv.piUnique X
     have : (piPremeasure fun i => (μ i).toOuterMeasure) = Measure.map e.symm (μ default) := by
@@ -852,7 +852,7 @@ theorem volume_preserving_funUnique (α : Type u) (β : Type v) [Unique α] [Mea
 theorem measurePreserving_piFinTwo {α : Fin 2 → Type u} {m : ∀ i, MeasurableSpace (α i)}
     (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] :
     MeasurePreserving (MeasurableEquiv.piFinTwo α) (Measure.pi μ) ((μ 0).prod (μ 1)) := by
-  refine ⟨(MeasurableEquiv.measurable _).aemeasurable, (Measure.prod_eq fun s t _ _ => ?_).symm⟩
+  refine ⟨MeasurableEquiv.aemeasurable _, (Measure.prod_eq fun s t _ _ => ?_).symm⟩
   rw [MeasurableEquiv.map_apply, MeasurableEquiv.piFinTwo_apply, Fin.preimage_apply_01_prod,
     Measure.pi_pi, Fin.prod_univ_two]
   rfl
@@ -884,7 +884,7 @@ theorem measurePreserving_pi_empty {ι : Type u} {α : ι → Type v} [Fintype �
     MeasurePreserving (MeasurableEquiv.ofUniqueOfUnique (∀ i, α i) Unit) (Measure.pi μ)
       (Measure.dirac ()) := by
   set e := MeasurableEquiv.ofUniqueOfUnique (∀ i, α i) Unit
-  refine ⟨e.measurable.aemeasurable, ?_⟩
+  refine ⟨e.aemeasurable, ?_⟩
   rw [Measure.pi_of_empty, Measure.map_dirac' e.measurable]
 
 theorem volume_preserving_pi_empty {ι : Type u} (α : ι → Type v) [Fintype ι] [IsEmpty ι]

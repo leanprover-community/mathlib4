@@ -360,7 +360,7 @@ variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α}
 
 theorem quasiMeasurePreserving_symm (μ : Measure α) (e : α ≃ᵐ β) :
     QuasiMeasurePreserving e.symm (μ.map e) μ :=
-  ⟨e.symm.measurable.aemeasurable, by
+  ⟨e.symm.aemeasurable, by
     rw [Measure.map_map, e.symm_comp_self, Measure.map_id] <;> measurability⟩
 
 end MeasurableEquiv

@@ -783,7 +783,7 @@ theorem prodAssoc_prod [SFinite τ] :
     rw [Measure.sum_apply _ hs, Measure.sum_apply _ hs, ← (Equiv.prodAssoc _ _ _).tsum_eq]
     simp only [Equiv.prodAssoc_apply]
   rw [← sum_sfiniteSeq μ, ← sum_sfiniteSeq ν, ← sum_sfiniteSeq τ, prod_sum, prod_sum,
-    map_sum MeasurableEquiv.prodAssoc.measurable.aemeasurable, prod_sum, prod_sum, this]
+    map_sum MeasurableEquiv.prodAssoc.aemeasurable, prod_sum, prod_sum, this]
   congr
   ext1 i
   refine (prod_eq_generateFrom generateFrom_measurableSet generateFrom_prod
@@ -1283,7 +1283,7 @@ theorem _root_.MeasureTheory.measurePreserving_prodAssoc (μa : Measure α) (μb
     (μc : Measure γ) [SFinite μb] [SFinite μc] :
     MeasurePreserving (MeasurableEquiv.prodAssoc : (α × β) × γ ≃ᵐ α × β × γ)
       ((μa.prod μb).prod μc) (μa.prod (μb.prod μc)) where
-  aemeasurable := MeasurableEquiv.prodAssoc.measurable.aemeasurable
+  aemeasurable := MeasurableEquiv.prodAssoc.aemeasurable
   map_eq := by
     ext s hs
     have A (x : α) : MeasurableSet (Prod.mk x ⁻¹' s) := measurable_prodMk_left hs

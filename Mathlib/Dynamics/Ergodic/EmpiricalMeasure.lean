@@ -193,7 +193,7 @@ theorem exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant
     rfl
   have hfmeas : AEMeasurable f ν :=
     (MeasurableEmbedding.subtypeVal hcomp.measurableSet).aemeasurable_map_iff.2
-      hfcont.domRestrict.measurable.aemeasurable
+      hfcont.domRestrict.aemeasurable
   refine ⟨hιmp.of_semiconj hμ hsemi hfmeas, inferInstance, inferInstance, ?_⟩
   -- Now we prove that the invariant measure is supported on the forward invariant set
   apply Measure.support_subset_of_isClosed hcomp.isClosed
