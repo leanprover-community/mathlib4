@@ -173,19 +173,15 @@ instance : AddCommMonoid (SummableFamily Γ R α) := fast_instance%
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The coefficient function of a summable family, as a finsupp on the parameter type. -/
-def coeff (s : SummableFamily Γ R α) (g : Γ) : α →₀ R :=
-  .ofSupportFinite (fun a ↦ (s a).coeff g) (s.finite_co_support g)
-
-@[simp]
-theorem coeff_support (s : SummableFamily Γ R α) (g : Γ) :
-    (s.coeff g).support = (s.finite_co_support g).toFinset :=
-  Finsupp.ofSupportFinite_support _
+@[simps]
+def coeff (s : SummableFamily Γ R α) (g : Γ) : α →₀ R where
+  support := (s.finite_co_support g).toFinset
+  toFun a := (s a).coeff g
+  mem_support_toFun a := by simp
 
 @[simp]
 theorem coeff_def (s : SummableFamily Γ R α) (a : α) (g : Γ) : s.coeff g a = (s a).coeff g :=
   rfl
-
-@[deprecated (since := "2026-12-29")] alias coeff_apply := coeff_def
 
 /-- The infinite sum of a `SummableFamily` of Hahn series. -/
 def hsum (s : SummableFamily Γ R α) : R⟦Γ⟧ where
