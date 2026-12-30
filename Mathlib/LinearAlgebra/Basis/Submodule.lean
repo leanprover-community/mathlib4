@@ -190,9 +190,7 @@ omit [Nontrivial S] in
 coordinates of `m` on the basis `b` are in `R` (see `Basis.mem_span` for the case `R = S`). -/
 theorem mem_span_iff_repr_mem (m : M) :
     m ∈ span R (Set.range b) ↔ ∀ i, b.repr m i ∈ Set.range (algebraMap R S) := by
-  nontriviality M using
-    Subsingleton.eq_zero m, (⟨0, map_zero _⟩ : ∃ x, algebraMap R S x = 0)
-  have : Nontrivial S := Module.nontrivial S M
+  nontriviality S using Module.subsingleton S M
   refine
     ⟨fun hm i => ⟨(b.restrictScalars R).repr ⟨m, hm⟩ i, b.restrictScalars_repr_apply R ⟨m, hm⟩ i⟩,
       fun h => ?_⟩
