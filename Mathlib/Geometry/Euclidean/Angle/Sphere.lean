@@ -74,7 +74,7 @@ namespace Sphere
 
 open Real InnerProductSpace InnerProductGeometry
 
-/-- **Thales' theorem**: The angle inscribed in a semicircle is a right angle. -/
+/-- *Thales' theorem*: The angle inscribed in a semicircle is a right angle. -/
 theorem angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter {p₁ p₂ p₃ : P} {s : Sphere P}
     (hd : s.IsDiameter p₁ p₃) :
     ∠ p₁ p₂ p₃ = π / 2 ↔ p₂ ∈ s := by
@@ -93,7 +93,7 @@ theorem angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter {p₁ p₂ p₃ : P} {s
     mem_sphere.mp hd.right_mem]
   exact eq_comm
 
-/-- **Thales' theorem**: For three distinct points, the angle at the second point
+/-- *Thales' theorem*: For three distinct points, the angle at the second point
 is a right angle if and only if the second point lies on the sphere having the first and third
 points as diameter endpoints. -/
 theorem angle_eq_pi_div_two_iff_mem_sphere_ofDiameter {p₁ p₂ p₃ : P} :
@@ -299,7 +299,7 @@ theorem IsTangentAt.two_zsmul_oangle_eq_pi {s : Sphere P} {p q : P} {as : Affine
     ← angle_eq_abs_oangle_toReal hqp hcp]
   exact h.angle_eq_pi_div_two hq
 
-/-- **Alternate segment theorem**: Oriented angle version of "the angle between a tangent and
+/-- *Alternate segment theorem*: Oriented angle version of "the angle between a tangent and
 a chord equals the inscribed angle subtending that chord", for oriented angles mod π,
 represented here as equality of twice the angles. -/
 theorem two_zsmul_oangle_tangent_eq {s : Sphere P} {p₁ p₂ p₃ p₄ : P} (hp₁ : p₁ ∈ s) (hp₂ : p₂ ∈ s)
@@ -588,8 +588,7 @@ theorem cospherical_or_collinear_of_two_zsmul_oangle_eq {p₁ p₂ p₃ p₄ : P
     Cospherical ({p₁, p₂, p₃, p₄} : Set P) ∨ Collinear ℝ ({p₁, p₂, p₃, p₄} : Set P) := by
   by_cases hc : Collinear ℝ ({p₁, p₂, p₄} : Set P)
   · by_cases he : p₁ = p₄
-    · rw [he, Set.insert_eq_self.2
-        (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _)))]
+    · rw [he, Set.insert_eq_self.2 (by simp)]
       by_cases hl : Collinear ℝ ({p₂, p₃, p₄} : Set P); · exact Or.inr hl
       rw [or_iff_left hl]
       let t : Affine.Triangle ℝ P := ⟨![p₂, p₃, p₄], affineIndependent_iff_not_collinear_set.2 hl⟩
@@ -601,8 +600,7 @@ theorem cospherical_or_collinear_of_two_zsmul_oangle_eq {p₁ p₂ p₃ p₄ : P
       rwa [← collinear_iff_of_two_zsmul_oangle_eq h]
     refine Or.inr ?_
     rw [Set.insert_comm p₁ p₂] at hc
-    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (Set.mem_insert _ _)
-      (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))) he]
+    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (by simp) (by simp) he]
   · exact Or.inl (cospherical_of_two_zsmul_oangle_eq_of_not_collinear h hc)
 
 /-- Converse of "angles in same segment are equal" and "opposite angles of a cyclic quadrilateral

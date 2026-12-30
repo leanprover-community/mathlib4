@@ -111,7 +111,7 @@ as adding a vector to the first point. -/
 theorem centroid_pair_fin [NeZero (2 : k)] (p : Fin 2 → P) :
     univ.centroid k p = (2⁻¹ : k) • (p 1 -ᵥ p 0) +ᵥ p 0 := by
   rw [univ_fin2]
-  convert centroid_pair k p 0 1
+  exact centroid_pair k p 0 1
 
 /-- A centroid, over the image of an embedding, equals a centroid with
 the same points and weights over the original `Finset`. -/
@@ -185,7 +185,7 @@ theorem centroid_eq_centroid_image_of_inj_on {p : ι → P}
     ext x
     rw [mem_map]
     constructor
-    · rintro ⟨i, _, rfl⟩
+    · rintro ⟨i, -, rfl⟩
       exact (hf' i).1
     · intro hx
       use ⟨p x, hps.symm ▸ Set.mem_image_of_mem _ hx⟩, mem_univ _

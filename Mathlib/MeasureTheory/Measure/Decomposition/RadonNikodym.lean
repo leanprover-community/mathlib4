@@ -64,7 +64,7 @@ theorem withDensity_rnDeriv_eq (μ ν : Measure α) [HaveLebesgueDecomposition �
 
 variable {μ ν : Measure α}
 
-/-- **The Radon-Nikodym theorem**: Given two measures `μ` and `ν`, if
+/-- *The Radon-Nikodym theorem*: Given two measures `μ` and `ν`, if
 `HaveLebesgueDecomposition μ ν`, then `μ` is absolutely continuous to `ν` if and only if
 `ν.withDensity (rnDeriv μ ν) = μ`. -/
 theorem absolutelyContinuous_iff_withDensity_rnDeriv_eq
@@ -200,7 +200,7 @@ lemma rnDeriv_eq_zero_of_mutuallySingular {ν' : Measure α} [HaveLebesgueDecomp
   exact rnDeriv_zero _
 
 variable (μ ν) in
-lemma rnDeriv_eq_zero_ae_singularPart [SigmaFinite μ] [SigmaFinite ν] :
+lemma rnDeriv_eq_zero_ae_singularPart [SFinite μ] [SigmaFinite ν] :
     ∀ᵐ x ∂(ν.singularPart μ), μ.rnDeriv ν x = 0 := by
   refine rnDeriv_eq_zero_of_mutuallySingular (mutuallySingular_singularPart ν μ).symm ?_
   exact (Measure.singularPart_le _ _).absolutelyContinuous
@@ -660,7 +660,7 @@ theorem rnDeriv_mconv [SFinite μ] {ν₁ ν₂ : Measure G} [IsFiniteMeasure ν
   exact (lintegral_rnDeriv_lt_top (ν₁ ∗ₘ ν₂) μ).ne
 
 @[to_additive]
-theorem rnDeriv_mconv' [SigmaFinite μ] {ν₁ ν₂ : Measure G} [SigmaFinite ν₁] [SigmaFinite ν₂]
+theorem rnDeriv_mconv' [SigmaFinite μ] {ν₁ ν₂ : Measure G} [SFinite ν₁] [SFinite ν₂]
     (hν₁ : ν₁ ≪ μ) (hν₂ : ν₂ ≪ μ) :
     (ν₁ ∗ₘ ν₂).rnDeriv μ =ᵐ[μ] (ν₁.rnDeriv μ) ⋆ₘₗ[μ] (ν₂.rnDeriv μ) := by
   rw [← withDensity_eq_iff_of_sigmaFinite (by fun_prop) (by fun_prop),

@@ -398,7 +398,7 @@ theorem mk_eq_nat_iff {α : Type u} {n : ℕ} : #α = n ↔ Nonempty (α ≃ Fin
   rw [← lift_mk_fin, ← lift_uzero #α, lift_mk_eq']
 
 theorem mk_lt_aleph0_iff {α : Type u} : #α < ℵ₀ ↔ Finite α := by
-  simp only [lt_aleph0, mk_eq_nat_iff, finite_iff_exists_equiv_fin]
+  simp [lt_aleph0, mk_eq_nat_iff, finite_iff_exists_equiv_fin]
 
 @[deprecated (since := "2026-11-10")] alias lt_aleph0_iff_finite := mk_lt_aleph0_iff
 
@@ -988,7 +988,6 @@ theorem exists_notMem_of_length_lt {α : Type*} (l : List α) (h : ↑l.length <
     _ ≤ l.length := Nat.cast_le.mpr (List.toFinset_card_le l)
 
 theorem exists_ne_ne_of_three_le {α : Type*} (h : 3 ≤ #α) (x y : α) : ∃ z : α, z ≠ x ∧ z ≠ y := by
-  have : ↑(3 : ℕ) ≤ #α := by simpa using h
   have : ↑(2 : ℕ) < #α := by rwa [← natCast_add_one_le_iff, ← Nat.cast_add_one]
   have := exists_notMem_of_length_lt [x, y] this
   simpa [not_or] using this

@@ -80,7 +80,7 @@ lemma boundary_obj_eq_univ (m n : ℕ) (h : m < n := by lia) :
   ext x
   obtain ⟨f, rfl⟩ := stdSimplex.objEquiv.symm.surjective x
   simp only [Set.mem_univ, iff_true]
-  obtain _ | n := n
+  obtain - | n := n
   · simp at h
   · obtain ⟨i, q, rfl⟩ := SimplexCategory.eq_comp_δ_of_not_surjective f (fun hf ↦ by
       rw [← SimplexCategory.epi_iff_surjective] at hf
@@ -214,7 +214,7 @@ lemma hom_ext_tensorLeft {n : ℕ} {X Y : SSet.{u}}
     {f g : Y ⊗ ∂Δ[n + 1] ⟶ X}
     (h : ∀ (i : Fin (n + 2)), Y ◁ ι i ≫ f = Y ◁ ι i ≫ g) :
     f = g :=
-  curry_injective (hom_ext fun i ↦ by simp only [← curry_natural_left, h])
+  curry_injective (hom_ext fun i ↦ by simp [← curry_natural_left, h])
 
 @[ext]
 lemma hom_ext_tensorRight {n : ℕ} {X Y : SSet.{u}}

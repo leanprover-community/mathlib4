@@ -61,7 +61,7 @@ section approximate
 
 variable [TopologicalSpace β] [ContinuousSMul ℝ β]
 
-/-- **Michael's selection theorem (approximate):** A correspondence with open lower sections and
+/-- *Michael's selection theorem (approximate):* A correspondence with open lower sections and
 convex, nonempty values admits a continuous selection. This holds in any topological vector space
 over `ℝ`. -/
 lemma HasOpenLowerSections.exists_continuous_selection [ContinuousAdd β]
@@ -74,7 +74,7 @@ lemma HasOpenLowerSections.exists_continuous_selection [ContinuousAdd β]
     (hf_convex y).finsum_mem (fun i ↦ φ.nonneg i y) (φ.sum_eq_one (mem_univ y)) fun x' hx' ↦
       hφ x' (subset_tsupport _ hx')⟩
 
-/-- **Michael's selection theorem (iteration):** An approximate continuous selection `g` to a
+/-- *Michael's selection theorem (iteration):* An approximate continuous selection `g` to a
 correspondence `f` with open lower sections and convex values can be refined to an approximate
 continuous selection `h` whose values `h x` are both closer to `f x` and are close to `g x`. -/
 private lemma LowerHemicontinuous.exists_continuous_selection_refine [IsTopologicalAddGroup β]
@@ -90,8 +90,8 @@ private lemma LowerHemicontinuous.exists_continuous_selection_refine [IsTopologi
   have h₂ (x : X) : ((f x + W) ∩ ({g x} + V)).Nonempty := by
     obtain ⟨a, ha, b, hb, hab⟩ := hgV x
     refine ⟨g x + (-b), ?_, ?_⟩
-    · refine ⟨a, ha, 0, by grind⟩
-    · refine ⟨g x, rfl, -b, by rw [hV_symm]; simpa, by simp⟩
+    · exact ⟨a, ha, 0, by grind⟩
+    · exact ⟨g x, rfl, -b, by rw [hV_symm]; simpa, by simp⟩
   have h₃ (x : X) : Convex ℝ ((f x + W) ∩ ({g x} + V)) := by
     apply_rules [Convex.add, Convex.inter, convex_singleton]
   grind [h₁.exists_continuous_selection h₂ h₃]
@@ -103,7 +103,7 @@ section michael
 variable [UniformSpace β] [IsUniformAddGroup β] [ContinuousSMul ℝ β]
   [LocallyConvexSpace ℝ β] [FirstCountableTopology β] [CompleteSpace β]
 
-/-- **Michael's selection theorem**: A lower hemicontinuous function from a paracompact normal
+/-- *Michael's selection theorem*: A lower hemicontinuous function from a paracompact normal
 space to a Fréchet space with nonempty convex closed values admits a continuous selection -/
 theorem LowerHemicontinuous.exists_continuous_selection (hf : LowerHemicontinuous f)
     (hf_nonempty : ∀ x, (f x).Nonempty) (hf_convex : ∀ x, Convex ℝ (f x))
@@ -140,7 +140,7 @@ theorem LowerHemicontinuous.exists_continuous_selection (hf : LowerHemicontinuou
         intro k j x _; simpa using mem_of_mem_nhds (hV_anti.mem k)
       | succ m ih =>
         intro k j x hj
-        obtain ⟨_, rfl, v, hv, hv'⟩ := hh_mem_ball j x
+        obtain ⟨-, rfl, v, hv, hv'⟩ := hh_mem_ball j x
         have h1 : h (j + 1) x - h j x ∈ V (k + 1) := by
           simpa [← hv'] using hV_anti.antitone hj hv
         have h2 : h (j + 1 + m) x - h (j + 1) x ∈ V (k + 1) := ih (k + 1) (j + 1) x (by lia)

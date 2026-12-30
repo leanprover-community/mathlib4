@@ -73,7 +73,7 @@ theorem isLUB_of_mem_closure {s : Set X} {a : X} (hsa : a ∈ upperBounds s) (hs
 theorem IsLUB.mem_upperBounds_of_tendsto [Preorder Y] [TopologicalSpace Y] [OrderClosedTopology Y]
     {f : X → Y} {s : Set X} {a : X} {b : Y} (hf : MonotoneOn f s) (ha : IsLUB s a)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : b ∈ upperBounds (f '' s) := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   replace ha := ha.inter_Ici_of_mem hx
   have := ha.nhdsWithin_neBot ⟨x, hx, le_rfl⟩
   refine ge_of_tendsto (hb.mono_left (nhdsWithin_mono a (inter_subset_left (t := Ici x)))) ?_
@@ -193,7 +193,6 @@ protected lemma ConditionallyCompleteLinearOrder.isCompact_Icc (a b : X) :
     have ⟨j, hj, hij, hjc⟩ := hsc.exists_between hic
     filter_upwards [f.compl_mem_iff_notMem.mpr hj.2, hfab]; grind
   have ⟨x, hx, hxf⟩ : ∃ x, c < x ∧ Iio x ∉ f := by simpa [nhds_eq_order, eq_true this] using hf c hc
-  have : Icc a c ∉ f := mt (mem_of_superset · (by grind)) hxf
   have : x ∈ Icc a b := ⟨by grind, le_of_not_gt fun h ↦ hxf (mem_of_superset hfab (by grind))⟩
   have : Icc a x ∈ f := by simpa [s, this.1, this.2] using notMem_of_csSup_lt hx ⟨b, hsb⟩
   exact hpt _ ‹_› (by filter_upwards [f.compl_mem_iff_notMem.mpr hxf, this]; grind)

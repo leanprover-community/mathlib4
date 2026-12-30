@@ -22,7 +22,7 @@ the literature).
 
 * Construct the Reedy model category structure on the category of
   functors `C ⥤ D` when `C` is a Reedy category and `D` a model category
-  https://github.com/leanprover-community/project-intentions/issues/5
+  {url}`https://github.com/leanprover-community/project-intentions/issues/5`
 
 ## References
 
