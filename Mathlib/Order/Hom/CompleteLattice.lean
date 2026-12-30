@@ -343,17 +343,61 @@ theorem bot_apply (a : α) : (⊥ : sSupHom α β) a = ⊥ :=
 
 variable {_ : CompleteLattice α}
 
-/-- Order isomorphisms between domains and codomains gives an equivalence between the types of
-`⨆`-preserving maps. -/
-@[to_dual (attr := simps) /-- Order isomorphisms between domains and codomains gives an equivalence
-between the types of `⨅`-preserving maps. -/]
-def _root_.OrderIso.sSupHomCongr {α β γ δ : Type*} [CompleteLattice α] [CompleteLattice β]
-    [CompleteLattice γ] [CompleteLattice δ] (e : α ≃o γ) (e' : β ≃o δ) :
-    sSupHom α β ≃ sSupHom γ δ where
-  toFun f := (e' : sSupHom β δ).comp (f.comp e.symm)
-  invFun f := (e'.symm : sSupHom δ β).comp (f.comp e)
-  left_inv _ := by ext; simp
-  right_inv _ := by ext; simp
+/-- Precomposition with an order isomorphism as an equivalence between types of `sSup`-preserving
+maps. -/
+@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Precomposition with an
+order isomorphism as an equivalence between types of `sInf`-preserving maps. -/]
+def _root_.OrderIso.sSupHomCongrLeft {α₁ α₂ β : Type*} [CompleteLattice α₁] [CompleteLattice α₂]
+    [SupSet β] (e : α₁ ≃o α₂) : sSupHom α₁ β ≃ sSupHom α₂ β where
+  toFun := (·.comp <| sSupHom.ofClass e.symm)
+  invFun := (·.comp <| sSupHom.ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+/-- Postcomposition with an order isomorphism as an equivalence between types of `sSup`-preserving
+maps. -/
+@[to_dual (attr := simps! apply apply_toFun symm_apply symm_apply_toFun) /-- Postcomposition with
+an order isomorphism as an equivalence between types of `sInf`-preserving maps. -/]
+def _root_.OrderIso.sSupHomCongrRight {α β₁ β₂ : Type*} [SupSet α] [CompleteLattice β₁]
+    [CompleteLattice β₂] (e : β₁ ≃o β₂) : sSupHom α β₁ ≃ sSupHom α β₂ where
+  toFun := (sSupHom.ofClass e).comp
+  invFun := (sSupHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.sSupHomCongrLeft_refl {α β : Type*} [CompleteLattice α] [SupSet β] :
+    (OrderIso.refl α).sSupHomCongrLeft = Equiv.refl (sSupHom α β) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.sSupHomCongrRight_refl {α β : Type*} [SupSet α] [CompleteLattice β] :
+    (OrderIso.refl β).sSupHomCongrRight = Equiv.refl (sSupHom α β) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.symm_sSupHomCongrLeft {α₁ α₂ β : Type*} [CompleteLattice α₁]
+    [CompleteLattice α₂] [SupSet β] (e : α₁ ≃o α₂) :
+    e.sSupHomCongrLeft.symm = e.symm.sSupHomCongrLeft (β := β) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.symm_sSupHomCongrRight {α β₁ β₂ : Type*} [SupSet α] [CompleteLattice β₁]
+    [CompleteLattice β₂] (e : β₁ ≃o β₂) :
+    e.sSupHomCongrRight.symm = e.symm.sSupHomCongrRight (α := α) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.sSupHomCongrLeft_trans {α₁ α₂ α₃ β : Type*} [CompleteLattice α₁]
+    [CompleteLattice α₂] [CompleteLattice α₃] [SupSet β] (e₁ : α₁ ≃o α₂) (e₂ : α₂ ≃o α₃) :
+    (e₁.trans e₂).sSupHomCongrLeft (β := β) = e₁.sSupHomCongrLeft.trans e₂.sSupHomCongrLeft := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.sSupHomCongrRight_trans {α β₁ β₂ β₃ : Type*} [SupSet α] [CompleteLattice β₁]
+    [CompleteLattice β₂] [CompleteLattice β₃] (e₁ : β₁ ≃o β₂) (e₂ : β₂ ≃o β₃) :
+    (e₁.trans e₂).sSupHomCongrRight (α := α) = e₁.sSupHomCongrRight.trans e₂.sSupHomCongrRight := by
+  ext; rfl
 
 end sSupHom
 
@@ -459,16 +503,54 @@ theorem cancel_left {g : FrameHom β γ} {f₁ f₂ : FrameHom α β} (hg : Inje
     g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
-/-- Order isomorphisms between domains and codomains gives an equivalence between the types of
-frame homomorphisms. -/
-@[simps]
-def _root_.OrderIso.frameHomCongr {α β γ δ : Type*} [CompleteLattice α] [CompleteLattice β]
-    [CompleteLattice γ] [CompleteLattice δ] (e : α ≃o γ) (e' : β ≃o δ) :
-    FrameHom α β ≃ FrameHom γ δ where
-  toFun f := (e' : FrameHom β δ).comp (f.comp e.symm)
-  invFun f := (e'.symm : FrameHom δ β).comp (f.comp e)
-  left_inv _ := by ext; simp
-  right_inv _ := by ext; simp
+/-- Precomposition with an order isomorphism as an equivalence between types of frame
+homomorphisms. -/
+@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+def _root_.OrderIso.frameHomCongrLeft (e : α ≃o β) : FrameHom α γ ≃ FrameHom β γ where
+  toFun := (·.comp <| FrameHom.ofClass e.symm)
+  invFun := (·.comp <| FrameHom.ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+/-- Postcomposition with an order isomorphism as an equivalence between types of frame
+homomorphisms. -/
+@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+def _root_.OrderIso.frameHomCongrRight (e : β ≃o γ) : FrameHom α β ≃ FrameHom α γ where
+  toFun := (FrameHom.ofClass e).comp
+  invFun := (FrameHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+@[simp]
+lemma _root_.OrderIso.frameHomCongrLeft_refl :
+    (OrderIso.refl α).frameHomCongrLeft = Equiv.refl (FrameHom α β) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.frameHomCongrRight_refl :
+    (OrderIso.refl β).frameHomCongrRight = Equiv.refl (FrameHom α β) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.symm_frameHomCongrLeft (e : α ≃o β) :
+    e.frameHomCongrLeft.symm = e.symm.frameHomCongrLeft (γ := γ) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.symm_frameHomCongrRight (e : β ≃o γ) :
+    e.frameHomCongrRight.symm = e.symm.frameHomCongrRight (α := α) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.frameHomCongrLeft_trans (e₁ : α ≃o β) (e₂ : β ≃o γ) :
+    (e₁.trans e₂).frameHomCongrLeft (γ := δ) = e₁.frameHomCongrLeft.trans e₂.frameHomCongrLeft := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.frameHomCongrRight_trans (e₁ : β ≃o γ) (e₂ : γ ≃o δ) :
+    (e₁.trans e₂).frameHomCongrRight (α := α) =
+      e₁.frameHomCongrRight.trans e₂.frameHomCongrRight := by
+  ext; rfl
 
 instance : PartialOrder (FrameHom α β) :=
   PartialOrder.lift _ DFunLike.coe_injective
@@ -597,16 +679,57 @@ theorem cancel_left {g : CompleteLatticeHom β γ} {f₁ f₂ : CompleteLatticeH
     (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
-/-- Order isomorphisms between domains and codomains gives an equivalence between the types of
-complete lattice homomorhpisms. -/
-@[simps]
-def _root_.OrderIso.completeLatticeHomCongr {α β γ δ : Type*} [CompleteLattice α]
-    [CompleteLattice β] [CompleteLattice γ] [CompleteLattice δ] (e : α ≃o γ) (e' : β ≃o δ) :
-    CompleteLatticeHom α β ≃ CompleteLatticeHom γ δ where
-  toFun f := (e' : CompleteLatticeHom β δ).comp (f.comp e.symm)
-  invFun f := (e'.symm : CompleteLatticeHom δ β).comp (f.comp e)
-  left_inv _ := by ext; simp
-  right_inv _ := by ext; simp
+/-- Precomposition with an order isomorphism as an equivalence between types of complete lattice
+homomorphisms. -/
+@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+def _root_.OrderIso.completeLatticeHomCongrLeft (e : α ≃o β) :
+    CompleteLatticeHom α γ ≃ CompleteLatticeHom β γ where
+  toFun := (·.comp <| CompleteLatticeHom.ofClass e.symm)
+  invFun := (·.comp <| CompleteLatticeHom.ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+/-- Postcomposition with an order isomorphism as an equivalence between types of complete lattice
+homomorphisms. -/
+@[simps! apply apply_toFun symm_apply symm_apply_toFun]
+def _root_.OrderIso.completeLatticeHomCongrRight (e : β ≃o γ) :
+    CompleteLatticeHom α β ≃ CompleteLatticeHom α γ where
+  toFun := (CompleteLatticeHom.ofClass e).comp
+  invFun := (CompleteLatticeHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+@[simp]
+lemma _root_.OrderIso.completeLatticeHomCongrLeft_refl :
+    (OrderIso.refl α).completeLatticeHomCongrLeft = Equiv.refl (CompleteLatticeHom α β) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.completeLatticeHomCongrRight_refl :
+    (OrderIso.refl β).completeLatticeHomCongrRight = Equiv.refl (CompleteLatticeHom α β) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.symm_completeLatticeHomCongrLeft (e : α ≃o β) :
+    e.completeLatticeHomCongrLeft.symm = e.symm.completeLatticeHomCongrLeft (γ := γ) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.symm_completeLatticeHomCongrRight (e : β ≃o γ) :
+    e.completeLatticeHomCongrRight.symm = e.symm.completeLatticeHomCongrRight (α := α) := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.completeLatticeHomCongrLeft_trans (e₁ : α ≃o β) (e₂ : β ≃o γ) :
+    (e₁.trans e₂).completeLatticeHomCongrLeft (γ := δ) =
+      e₁.completeLatticeHomCongrLeft.trans e₂.completeLatticeHomCongrLeft := by
+  ext; rfl
+
+@[simp]
+lemma _root_.OrderIso.completeLatticeHomCongrRight_trans (e₁ : β ≃o γ) (e₂ : γ ≃o δ) :
+    (e₁.trans e₂).completeLatticeHomCongrRight (α := α) =
+      e₁.completeLatticeHomCongrRight.trans e₂.completeLatticeHomCongrRight := by
+  ext; rfl
 
 end CompleteLatticeHom
 
