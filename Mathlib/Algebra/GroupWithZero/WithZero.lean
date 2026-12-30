@@ -72,7 +72,7 @@ instance instMulZeroClass : MulZeroClass (WithZero α) where
 
 lemma unzero_mul {x y : WithZero α} (hxy : x * y ≠ 0) :
     unzero hxy = unzero (left_ne_zero_of_mul hxy) * unzero (right_ne_zero_of_mul hxy) := by
-  simp only [← coe_inj, coe_mul, coe_unzero]
+  simp [← coe_inj]
 
 instance instNoZeroDivisors : NoZeroDivisors (WithZero α) := ⟨Option.map₂_eq_none_iff.1⟩
 
@@ -137,7 +137,7 @@ theorem monoidWithZeroHom_ext ⦃f g : WithZero α →*₀ β⦄
 
 /-- The (multiplicative) universal property of `WithZero`. -/
 @[simps! symm_apply_apply]
-nonrec def lift' : (α →* β) ≃ (WithZero α →*₀ β) where
+def lift' : (α →* β) ≃ (WithZero α →*₀ β) where
   toFun f :=
     { toFun := recZeroCoe 0 f
       map_zero' := rfl

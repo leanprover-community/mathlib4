@@ -233,7 +233,7 @@ integral of `g` on the set where `a < birkhoffAverageSup f g x`. -/
 theorem mul_measureReal_lt_birkhoffAverageSup_le_integral [IsFiniteMeasure μ]
     (hf : MeasurePreserving f μ μ) (hg : Integrable g μ) (a : ℝ) (ha : 0 ≤ a) :
     a * μ.real {x | a < birkhoffAverageSup f g x}
-    ≤ ∫ x in {x | a < birkhoffAverageSup f g x}, g x ∂μ := by
+    ≤ ∫ x in {x | a < birkhoffAverageSup f g x}, g x ∂μ :=
   calc
     a * μ.real {x | a < birkhoffAverageSup f g x}
     _ = ∫ x in {x | 0 < birkhoffSumSup f (g - fun _ ↦ a) x}, a ∂μ := by

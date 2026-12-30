@@ -40,17 +40,17 @@ the colors.
 
 ## TODO
 
-  * Gather material from:
-    * {url}`https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean`
-    * {url}`https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean`
+* Gather material from:
+  * {url}`https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean`
+  * {url}`https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean`
 
-  * Trees
+* Trees
 
-  * Planar graphs
+* Planar graphs
 
-  * Chromatic polynomials
+* Chromatic polynomials
 
-  * develop API for partial colorings, likely as colorings of subgraphs (`H.coe.Coloring α`)
+* develop API for partial colorings, likely as colorings of subgraphs (`H.coe.Coloring α`)
 -/
 
 @[expose] public section
@@ -535,14 +535,16 @@ theorem CompleteBipartiteGraph.chromaticNumber {V W : Type*} [Nonempty V] [Nonem
 
 theorem IsClique.card_le_of_colorable {s : Finset V} (h : G.IsClique s) (hc : G.Colorable n) :
     s.card ≤ n := by
-  simpa using! hc.card_le_of_pairwise_adj (Subtype.val : s → V) <| by simpa [Pairwise] using! h
+  simpa [Nat.card_eq_finsetCard] using hc.card_le_of_pairwise_adj (Subtype.val : s → V) <|
+    by simpa [Pairwise] using! h
 
 theorem IsClique.card_le_of_coloring {s : Finset V} (h : G.IsClique s) [Fintype α]
     (C : G.Coloring α) : s.card ≤ Fintype.card α := h.card_le_of_colorable C.colorable
 
 theorem IsClique.card_le_chromaticNumber {s : Finset V} (h : G.IsClique s) :
     s.card ≤ G.chromaticNumber :=
-  le_chromaticNumber_of_pairwise_adj (by simp) (Subtype.val : s → V) <| by simpa [Pairwise] using! h
+  le_chromaticNumber_of_pairwise_adj (Nat.card_eq_finsetCard s).ge (Subtype.val : s → V) <|
+    by simpa [Pairwise] using! h
 
 theorem cliqueNum_le_chromaticNumber : G.cliqueNum ≤ G.chromaticNumber := by
   have ⟨s, hs⟩ := G.exists_isNClique_cliqueNum

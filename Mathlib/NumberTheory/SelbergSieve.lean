@@ -129,7 +129,7 @@ theorem prod_primeFactors_nu {d : ℕ} (hd : d ∣ s.prodPrimes) :
   rw [← s.nu_mult.map_prod_of_subset_primeFactors _ _ subset_rfl,
     Nat.prod_primeFactors_of_squarefree <| Squarefree.squarefree_of_dvd hd s.prodPrimes_squarefree]
 
-theorem nu_pos_of_dvd_prodPrimes {d : ℕ} (hd : d ∣ s.prodPrimes) : 0 < s.nu d := by
+theorem nu_pos_of_dvd_prodPrimes {d : ℕ} (hd : d ∣ s.prodPrimes) : 0 < s.nu d :=
   calc
     0 < ∏ p ∈ d.primeFactors, s.nu p := by
       apply prod_pos
@@ -156,7 +156,7 @@ theorem nu_lt_one_of_dvd_prodPrimes {d : ℕ} (hdP : d ∣ s.prodPrimes) (hd_ne_
         apply s.nu_pos_of_prime p hp.1 (hp.2.1.trans hdP)
       · intro p hpd; rw [mem_primeFactors_of_ne_zero hd_sq.ne_zero] at hpd
         apply s.nu_lt_one_of_prime p hpd.left (hpd.2.trans hdP)
-      · simp only [nonempty_primeFactors, show 1 < d by lia]
+      · simp [show 1 < d by lia]
     _ = 1 := by
       simp
 

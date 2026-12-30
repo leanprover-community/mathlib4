@@ -386,7 +386,7 @@ theorem coeff_map (p : MvPolynomial σ R) : ∀ m : σ →₀ ℕ, (map f p).coe
   · intro r m
     simp_rw [map_C, coeff_C, apply_ite f, f.map_zero]
   · intro p q hp hq m
-    simp only [hp, hq, (map f).map_add, coeff_add, add_apply, f.map_add]
+    simp [hp, hq, (map f).map_add, f.map_add]
   · intro p i hp m
     simp only [(map f).map_mul, map_X, hp, coeff_mul_X', f.map_zero, apply_ite f]
 
@@ -494,12 +494,12 @@ lemma coeffs_map (f : R →+* S₁) (p : MvPolynomial σ R) [DecidableEq S₁] :
   | C a => aesop (add simp coeffs_C)
   | mul_X p n ih => simpa
   | monomial_add a s p ha hs hp ih =>
-    rw [coeffs_add (disjoint_support_monomial ha hs), map_add, coeffs_add]
+    rw [coeffs_add (disjoint_support_monomial ha), map_add, coeffs_add]
     · rw [Finset.image_union, Finset.union_subset_iff]
       exact ⟨ih.trans (by simp), hp.trans (by simp)⟩
     · exact Finset.disjoint_of_subset_left (support_map_subset _ _) <|
         Finset.disjoint_of_subset_right (support_map_subset _ _) <|
-          disjoint_support_monomial ha hs
+          disjoint_support_monomial ha
 
 @[simp]
 lemma coe_coeffs_map (f : R →+* S₁) (p : MvPolynomial σ R) :
@@ -526,7 +526,7 @@ lemma mem_range_map_iff_coeffs_subset {f : R →+* S₁} {x : MvPolynomial σ S�
       obtain ⟨q, rfl⟩ := ih hx
       exact ⟨q * X n, by simp⟩
     | monomial_add a s p ha hs hp ih =>
-      rw [coeffs_add (disjoint_support_monomial ha hs)] at hx
+      rw [coeffs_add (disjoint_support_monomial ha)] at hx
       simp only [Finset.coe_union, Set.union_subset_iff] at hx
       obtain ⟨q, hq⟩ := ih hx.1
       obtain ⟨u, hu⟩ := hp hx.2
@@ -748,7 +748,7 @@ variable (R)
 
 theorem _root_.Algebra.adjoin_range_eq_range_aeval :
     Algebra.adjoin R (Set.range f) = (MvPolynomial.aeval f).range := by
-  simp only [← Algebra.map_top, ← MvPolynomial.adjoin_range_X, AlgHom.map_adjoin, ← Set.range_comp,
+  simp only [← Algebra.map_top, ← MvPolynomial.adjoin_range_X, Algebra.map_adjoin, ← Set.range_comp,
     Function.comp_def, MvPolynomial.aeval_X]
 
 theorem _root_.Algebra.adjoin_eq_range (s : Set S₁) :

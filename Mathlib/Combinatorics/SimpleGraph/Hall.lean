@@ -55,7 +55,7 @@ abbrev hall_subgraph {p : Set V} [DecidablePred (· ∈ p)] (f : p → V) (h₁ 
 
 variable [G.LocallyFinite] {p₁ p₂ : Set V}
 
-/-- This is the version of **Hall's marriage theorem** for bipartite graphs that finds a matching
+/-- This is the version of *Hall's marriage theorem* for bipartite graphs that finds a matching
 for a single partition given that the neighborhood-condition only holds for elements of that
 partition. -/
 theorem exists_isMatching_of_forall_ncard_le (h₁ : G.IsBipartiteWith p₁ p₂)
@@ -82,7 +82,7 @@ theorem exists_isMatching_of_forall_ncard_le (h₁ : G.IsBipartiteWith p₁ p₂
 lemma union_eq_univ_of_forall_ncard_le (h₁ : G.IsBipartiteWith p₁ p₂)
     (h₂ : ∀ s : Set V, s.ncard ≤ (⋃ x ∈ s, G.neighborSet x).ncard) : p₁ ∪ p₂ = Set.univ := by
   classical
-  obtain ⟨f, _, hf₂⟩ := Finset.all_card_le_biUnion_card_iff_exists_injective
+  obtain ⟨f, -, hf₂⟩ := Finset.all_card_le_biUnion_card_iff_exists_injective
       (fun x ↦ G.neighborFinset x) |>.mp fun s ↦ by
     have := h₂ s
     simpa [← Set.ncard_coe_finset, neighborFinset_def]
@@ -112,7 +112,7 @@ lemma exists_bijective_of_forall_ncard_le (h₁ : G.IsBipartiteWith p₁ p₂)
   · exact fun v ↦ mem_neighborFinset _ _ _ |>.mp (hf₂ v)
   · exact fun v ↦ mem_neighborFinset _ _ _ |>.mp (hf₂ v) |>.symm
 
-/-- This is the version of **Hall's marriage theorem** for bipartite graphs that finds a perfect
+/-- This is the version of *Hall's marriage theorem* for bipartite graphs that finds a perfect
 matching given that the neighborhood-condition holds globally. -/
 theorem exists_isPerfectMatching_of_forall_ncard_le
     (h₁ : G.IsBipartiteWith p₁ p₂) (h₂ : ∀ s : Set V, s.ncard ≤ (⋃ x ∈ s, G.neighborSet x).ncard) :

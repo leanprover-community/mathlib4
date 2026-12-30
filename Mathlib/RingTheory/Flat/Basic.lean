@@ -130,7 +130,6 @@ theorem rTensor_preserves_injective_linearMap [Flat R M] (f : N →ₗ[R] P)
   rw [← Finite.iff_fg] at Nfg Pfg
   have := Finite.small R P
   let se := (Shrink.linearEquiv R P).symm
-  have := Module.Finite.equiv se
   rw [rTensor_injective_iff_subtype (fun _ _ ↦ (Subtype.ext <| hf <| Subtype.ext_iff.mp ·)) se]
   exact (flat_iff R M).mp ‹_› _ (Finite.iff_fg.mp inferInstance)
 
@@ -534,7 +533,7 @@ independent under some flatness conditions.
 The flatness condition could be removed over domains.
 See `LinearIndepOn.tmul_of_isDomain`.
 -/
-nonrec lemma LinearIndepOn.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndepOn R v s)
+lemma LinearIndepOn.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_left hw).comp _ (Equiv.Set.prod _ _).injective :)
 
@@ -558,7 +557,7 @@ independent under some flatness conditions.
 The flatness condition could be removed over domains.
 See `LinearIndepOn.tmul_of_isDomain`.
 -/
-nonrec lemma LinearIndepOn.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndepOn R v s)
+lemma LinearIndepOn.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_right hw).comp _ (Equiv.Set.prod _ _).injective :)
 

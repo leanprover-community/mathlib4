@@ -37,7 +37,7 @@ theorem _root_.Memℓp.infty_mul {f g : Π i, B i} (hf : Memℓp f ∞) (hg : Me
   rw [memℓp_infty_iff]
   obtain ⟨⟨Cf, hCf⟩, ⟨Cg, hCg⟩⟩ := hf.bddAbove, hg.bddAbove
   refine ⟨Cf * Cg, ?_⟩
-  rintro _ ⟨i, rfl⟩
+  rintro - ⟨i, rfl⟩
   calc
     ‖(f * g) i‖ ≤ ‖f i‖ * ‖g i‖ := norm_mul_le (f i) (g i)
     _ ≤ Cf * Cg :=

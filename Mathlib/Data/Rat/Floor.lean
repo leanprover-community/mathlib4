@@ -226,7 +226,7 @@ theorem isNNRat_intFract_of_isNNRat (r : α) (n d : ℕ) :
     IsNNRat r n d → IsNNRat (Int.fract r) (n % d) d := by
   rintro ⟨inv, rfl⟩
   refine ⟨inv, ?_⟩
-  simp only [invOf_eq_inv, ← div_eq_mul_inv, fract_div_natCast_eq_div_natCast_mod]
+  simp [← div_eq_mul_inv, fract_div_natCast_eq_div_natCast_mod]
 
 theorem isRat_intFract_of_isRat_negOfNat (r : α) (n d : ℕ) :
     IsRat r (negOfNat n) d → IsRat (Int.fract r) (-n % d) d := by
@@ -343,7 +343,7 @@ theorem num_lt_succ_floor_mul_den (q : ℚ) : q.num < (⌊q⌋ + 1) * q.den := b
     have : (⌊q⌋ : ℚ) = q - fract q := eq_sub_of_add_eq <| floor_add_fract q
     rwa [this]
   suffices (q.num : ℚ) < q.num + (1 - fract q) * q.den by
-    have : (q - fract q + 1) * q.den = q.num + (1 - fract q) * q.den := by
+    have : (q - fract q + 1) * q.den = q.num + (1 - fract q) * q.den :=
       calc
         (q - fract q + 1) * q.den = (q + (1 - fract q)) * q.den := by ring
         _ = q * q.den + (1 - fract q) * q.den := by rw [add_mul]

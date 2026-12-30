@@ -34,8 +34,8 @@ of mathlib consists of:
 
 - [The mathlib4 docs](https://leanprover-community.github.io/mathlib4_docs/index.html): documentation [generated
   automatically](https://github.com/leanprover/doc-gen4) from the source `.lean` files.
-- A description of [currently covered theories](https://leanprover-community.github.io/theories.html),
-  as well as an [overview](https://mathlib.org/mathlib-overview.html) for mathematicians.
+- an [overview](https://mathlib.org/mathlib-overview.html) for mathematicians,
+- a ["phrasebook"](https://leanprover-community.github.io/mathlib-phrasebook/) to get you started using some mathematical theory in mathlib quickly
 - Some [extra Lean documentation](https://leanprover-community.github.io/learn.html) not specific to mathlib (see "Miscellaneous topics")
 - Documentation for people who would like to [contribute to mathlib](https://mathlib.org/contribute/index.html)
 
@@ -48,22 +48,7 @@ for quick reference.
 
 ## Contributing
 
-The complete documentation for contributing to ``mathlib`` is located
-[on the community guide contribute to mathlib](https://mathlib.org/contribute/index.html)
-
-You may want to subscribe to the `mathlib4` channel on [Zulip](https://leanprover.zulipchat.com/) to introduce yourself and your plan to the community.
-Often you can find community members willing to help you get started and advise you on the fit and
-feasibility of your project.
-
-* To obtain precompiled `olean` files, run `lake exe cache get`. (Skipping this step means the next step will be very slow.)
-* To build `mathlib4` run `lake build`.
-* To build and run all tests, run `lake test`.
-* You can use `lake build Mathlib.Import.Path` to build a particular file, e.g. `lake build Mathlib.Algebra.Group.Defs`.
-* If you added a new file, run the following command to update `Mathlib.lean`
-
-  ```shell
-  lake exe mk_all
-  ```
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Guidelines
 
