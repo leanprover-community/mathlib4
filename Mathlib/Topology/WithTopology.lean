@@ -85,8 +85,6 @@ lemma continuous_ofTopology : Continuous[_, t] (ofTopology (t := t)) :=
 
 /-! ### Set-theoretic lemmas -/
 
-open Set
-
 lemma image_ofTopology (s : Set (WithTopology X t)) : ofTopology '' s = toTopology t ⁻¹' s :=
   WithTopology.equiv X t |>.symm.image_symm_eq_preimage _
 

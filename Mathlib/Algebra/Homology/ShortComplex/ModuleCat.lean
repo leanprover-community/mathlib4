@@ -112,14 +112,14 @@ lemma moduleCatLeftHomologyData_f'_hom :
     S.moduleCatLeftHomologyData.f'.hom = S.moduleCatToCycles := rfl
 
 @[simp]
-lemma moduleCatLeftHomologyData_descH_hom {M : ModuleCat R}
+lemma moduleCatLeftHomologyData_descH_hom {M : ModuleCat.{v} R}
     (φ : S.moduleCatLeftHomologyData.K ⟶ M) (h : S.moduleCatLeftHomologyData.f' ≫ φ = 0) :
     (S.moduleCatLeftHomologyData.descH φ h).hom =
       (LinearMap.range <| ModuleCat.Hom.hom _).liftQ
          φ.hom (LinearMap.range_le_ker_iff.2 <| ModuleCat.hom_ext_iff.1 h) := rfl
 
 @[simp]
-lemma moduleCatLeftHomologyData_liftK_hom {M : ModuleCat R} (φ : M ⟶ S.X₂) (h : φ ≫ S.g = 0) :
+lemma moduleCatLeftHomologyData_liftK_hom {M : ModuleCat.{v} R} (φ : M ⟶ S.X₂) (h : φ ≫ S.g = 0) :
     (S.moduleCatLeftHomologyData.liftK φ h).hom =
       φ.hom.codRestrict (LinearMap.ker S.g.hom) (fun m => congr($h m)) := rfl
 
@@ -240,12 +240,14 @@ variable (eM : M ≃ₗ[R] M') (eN : N ≃ₗ[R] N') (eL : L ≃ₗ[R] L') (f : 
 Suppose that `f` and `g` are linear maps that compose to zero, and that `eM`, `eN`, and `eL`
 indicated in the diagram below are linear equivalences to modules that all belong to the same
 universe. Then this is the short complex in `ModuleCat` given by the bottom row in the diagram.
+```
 M --f--> N --g--> L
 |        |        |
 eM       eN       eL
 |        |        |
 v        v        v
 M'-----> N'-----> L'
+```
 This complex is exact when we have `Function.Exact f g`, see
 `ModuleCat.shortComplexOfConj_exact`.
 -/

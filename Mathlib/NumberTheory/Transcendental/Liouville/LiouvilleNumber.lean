@@ -37,7 +37,7 @@ noncomputable section
 
 open scoped Nat
 
-open Real Finset
+open Finset
 
 /-- For a real number `m`, Liouville's constant is
 $$`

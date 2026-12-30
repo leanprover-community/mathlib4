@@ -34,7 +34,7 @@ archimedean. We also construct the natural map from a linearly ordered field to 
 
 ## References
 
-* https://mathoverflow.net/questions/362991/who-first-characterized-the-real-numbers-as-the-unique-complete-ordered-field
+* {url}`https://mathoverflow.net/questions/362991/who-first-characterized-the-real-numbers-as-the-unique-complete-ordered-field`
 
 ## Tags
 
@@ -47,7 +47,7 @@ variable {α β γ : Type*}
 
 noncomputable section
 
-open Function Rat Set
+open Rat Set
 
 open scoped Pointwise
 
@@ -125,7 +125,7 @@ theorem cutMap_add (a b : α) : cutMap β (a + b) = cutMap β a + cutMap β b :=
     norm_cast
     rw [coe_mem_cutMap_iff]
     exact mod_cast sub_lt_comm.mp hq₁q
-  · rintro _ ⟨_, ⟨qa, ha, rfl⟩, _, ⟨qb, hb, rfl⟩, rfl⟩
+  · rintro - ⟨-, ⟨qa, ha, rfl⟩, -, ⟨qb, hb, rfl⟩, rfl⟩
     -- After https://github.com/leanprover/lean4/pull/2734, `norm_cast` needs help with beta reduction.
     refine ⟨qa + qb, ?_, by beta_reduce; norm_cast⟩
     rw [mem_ofPred_eq, cast_add]
@@ -298,8 +298,6 @@ theorem inducedOrderRingIso_symm : (inducedOrderRingIso β γ).symm = inducedOrd
 @[simp]
 theorem inducedOrderRingIso_self : inducedOrderRingIso β β = OrderRingIso.refl β :=
   OrderRingIso.ext inducedMap_self
-
-open OrderRingIso
 
 /-- There is a unique ordered ring homomorphism from an archimedean linear ordered field to a
 conditionally complete linear ordered field. -/

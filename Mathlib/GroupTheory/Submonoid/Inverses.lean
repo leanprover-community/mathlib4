@@ -25,7 +25,7 @@ details on related constructions.
 ## TODO
 
 Define the submonoid of right inverses and two-sided inverses.
-See the comments of https://github.com/leanprover-community/mathlib4/pull/10679 for a possible
+See the comments of {url}`https://github.com/leanprover-community/mathlib4/pull/10679` for a possible
 implementation.
 -/
 
@@ -45,7 +45,7 @@ noncomputable instance [Monoid M] : Group (IsUnit.submonoid M) :=
 @[to_additive]
 noncomputable instance [CommMonoid M] : CommGroup (IsUnit.submonoid M) :=
   { (inferInstance : Group (IsUnit.submonoid M)) with
-    mul_comm := fun a b ↦ by convert mul_comm a b }
+    mul_comm := fun a b ↦ mul_comm a b }
 
 @[to_additive]
 theorem _root_.IsUnit.submonoid.coe_inv [Monoid M] (x : IsUnit.submonoid M) :

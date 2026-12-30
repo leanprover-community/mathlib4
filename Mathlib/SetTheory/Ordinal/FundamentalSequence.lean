@@ -101,7 +101,7 @@ theorem comp_isNormal {g : Ordinal → Ordinal}
     rintro ⟨b, hb⟩
     rw [mem_Iio, hg.lt_iff_exists_lt ho] at hb
     obtain ⟨c, hc, hc'⟩ := hb
-    obtain ⟨_, ⟨d, rfl⟩, hd⟩ := hf.isCofinal_range ⟨c, hc⟩
+    obtain ⟨-, ⟨d, rfl⟩, hd⟩ := hf.isCofinal_range ⟨c, hc⟩
     refine ⟨⟨_, hg.strictMono (f d).property⟩, ?_, hc'.le.trans (hg.monotone hd)⟩
     simp
 

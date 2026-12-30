@@ -35,7 +35,7 @@ small colimits.
 
 ## References
 
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * {url}`https://stacks.math.columbia.edu/tag/00XI`
 -/
@@ -46,11 +46,7 @@ universe w' w v v₁ v₂ v₃ u u₁ u₂ u₃
 
 noncomputable section
 
-open CategoryTheory
-
 open Opposite
-
-open CategoryTheory.Presieve.FamilyOfElements
 
 open CategoryTheory.Presieve
 
@@ -116,7 +112,7 @@ lemma Adjunction.isCocontinuous_iff_coverPreserving (adj : F ⊣ G) :
   · intro U S hS
     refine J.superset_covering ?_ <| h.cover_lift (K.pullback_stable (adj.counit.app _) hS)
     intro X f hf
-    refine ⟨F.obj X, F.map f ≫ adj.counit.app _, adj.unit.app _, hf, by simp⟩
+    exact ⟨F.obj X, F.map f ≫ adj.counit.app _, adj.unit.app _, hf, by simp⟩
   · intro U S hS
     refine J.superset_covering ?_ (J.pullback_stable (adj.unit.app U) <| h.cover_preserve hS)
     intro X f ⟨Y, g, u, hg, heq⟩

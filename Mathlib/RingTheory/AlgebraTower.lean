@@ -27,9 +27,6 @@ base rings to be a field, so we also generalize the lemma to rings in this file.
 
 @[expose] public section
 
-open Module
-open scoped Pointwise
-
 variable (R S A B : Type*)
 
 namespace IsScalarTower

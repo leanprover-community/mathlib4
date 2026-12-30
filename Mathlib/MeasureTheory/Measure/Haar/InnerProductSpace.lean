@@ -22,7 +22,7 @@ the canonical `volume` from the `MeasureSpace` instance.
 
 @[expose] public section
 
-open Module MeasureTheory MeasureTheory.Measure Set WithLp
+open Module MeasureTheory MeasureTheory.Measure WithLp
 
 variable {ι E F : Type*}
 

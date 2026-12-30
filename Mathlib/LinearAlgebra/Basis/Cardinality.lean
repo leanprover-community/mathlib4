@@ -19,7 +19,8 @@ public section
 
 section Finite
 
-open Module Cardinal Set Submodule Finsupp
+open Module Set Submodule Finsupp
+open scoped Cardinal
 
 universe u v w w'
 

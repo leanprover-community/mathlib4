@@ -39,7 +39,7 @@ Together, these two results prove the Galois correspondence.
 
 @[expose] public section
 
-open scoped Polynomial IntermediateField
+open scoped Polynomial
 
 open Module AlgEquiv IntermediateField
 
@@ -439,9 +439,6 @@ in the Galois correspondence and its related results. -/
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-open IntermediateField
-
-open scoped Pointwise
 -- #count_heartbeats in
 lemma IntermediateField.restrictNormalHom_ker (E : IntermediateField K L) [Normal K E] :
     (restrictNormalHom E).ker = E.fixingSubgroup := by
@@ -702,7 +699,7 @@ theorem map_fixingSubgroup [Normal F E] :
     apply_fun _ using (algebraMap E E').injective
     rw [AlgEquiv.restrictNormal_commutes]
     exact h _ ⟨x, hx, rfl⟩
-  · rintro h _ ⟨x, hx, rfl⟩
+  · rintro h - ⟨x, hx, rfl⟩
     replace h := congr(algebraMap E E' $(show f.restrictNormal E x = x from h x hx))
     rwa [AlgEquiv.restrictNormal_commutes] at h
 
@@ -815,7 +812,7 @@ instance IsQuadraticExtension.isCyclic : IsCyclic Gal(K/F) := by
   have := finrank_eq_two F K ▸ AlgEquiv.card_le
   rw [← Nat.card_eq_fintype_card] at this
   interval_cases h : Nat.card Gal(K/F)
-  · simp_all
+  · simp_all [Nat.card_pos.ne']
   · exact @isCyclic_of_subsingleton _ _ (Finite.card_le_one_iff_subsingleton.mp h.le)
   · exact isCyclic_of_prime_card h
 

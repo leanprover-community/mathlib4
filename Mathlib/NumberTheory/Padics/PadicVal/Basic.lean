@@ -61,8 +61,8 @@ p-adic, p adic, padic, norm, valuation
 
 universe u
 
-open Nat Rat
-open scoped Finset
+open Nat
+open scoped Finset Rat
 
 namespace Nat
 
@@ -543,9 +543,9 @@ theorem multiplicity_mul_pow_right {q : ℕ} [hp : Fact p.Prime] [hq : Fact q.Pr
 
 /-- The p-adic valuation of `n` is less than or equal to its logarithm w.r.t. `p`. -/
 lemma multiplicity_le_nat_log (n : ℕ) : multiplicity p n ≤ Nat.log p n := by
-  rcases n with _ | n
+  rcases n with - | n
   · simp
-  rcases p with _ | _ | p
+  rcases p with - | - | p
   · simp
   · simp
   exact Nat.le_log_of_pow_le p.one_lt_succ_succ (le_of_dvd n.succ_pos (pow_multiplicity_dvd ..))
@@ -556,7 +556,7 @@ lemma multiplicity_add_le_self {a : ℕ} [hp : Fact p.Prime] (ha : p < a) :
     multiplicity p a + p ≤ a := by
   by_cases dvd : p ∣ a
   · rcases dvd with ⟨k, hk⟩
-    have : multiplicity p k < k := by calc
+    have : multiplicity p k < k := calc
       _ ≤ log p k := multiplicity_le_nat_log k
       _ < _ := log_lt_self p (by lia)
     rw [hk, Nat.multiplicity_mul (by lia) (by lia), Nat.Prime.multiplicity_self]

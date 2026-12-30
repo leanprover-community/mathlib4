@@ -50,7 +50,7 @@ variable {α E G : Type*}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   {m : MeasurableSpace α} {μ : Measure α}
 
-/-- **Lebesgue dominated convergence theorem** provides sufficient conditions under which almost
+/-- *Lebesgue dominated convergence theorem* provides sufficient conditions under which almost
   everywhere convergence of a sequence of functions implies the convergence of their integrals.
   We could weaken the condition `bound_integrable` to require `HasFiniteIntegral bound μ` instead
   (i.e. not requiring that `bound` is measurable), but in all applications proving integrability
@@ -303,8 +303,6 @@ theorem continuous_of_dominated_interval {F : X → ℝ → E} {bound : ℝ → 
 end DCT
 
 section ContinuousPrimitive
-
-open scoped Interval
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]
   {a b b₀ b₁ b₂ : ℝ} {μ : Measure ℝ} {f : ℝ → E}

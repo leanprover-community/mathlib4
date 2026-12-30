@@ -115,7 +115,7 @@ The `@[univ_out_params]` attribute
 * `@[univ_out_params]` — no universe parameters are output (all kept in cache key)
 * `@[univ_out_params v]` — only `v` is output
 
-**Rule of thumb:** if the class is typically used with explicit universe annotations
+*Rule of thumb:* if the class is typically used with explicit universe annotations
 (e.g., `HasLimitsOfSize.{v₁, u₁} C`) or is marked `@[pp_with_univ]`, its "extra" universe
 parameters are likely inputs, not outputs, and the class should be annotated with
 `@[univ_out_params]`.
@@ -303,7 +303,7 @@ theorem eq_of_comp_left_eq {f g : X ⟶ Y} (w : ∀ {Z : C} (h : Y ⟶ Z), f ≫
 @[to_dual eq_of_comp_right_eq']
 theorem eq_of_comp_left_eq' (f g : X ⟶ Y)
     (w : (fun {Z} (h : Y ⟶ Z) => f ≫ h) = fun {Z} (h : Y ⟶ Z) => g ≫ h) : f = g :=
-  eq_of_comp_left_eq @fun Z h => by convert congr_fun (congr_fun w Z) h
+  eq_of_comp_left_eq @fun Z h => congr_fun (congr_fun w Z) h
 
 @[to_dual id_of_comp_right_id]
 theorem id_of_comp_left_id (f : X ⟶ X) (w : ∀ {Y : C} (g : X ⟶ Y), f ≫ g = g) : f = 𝟙 X := by

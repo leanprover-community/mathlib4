@@ -77,7 +77,7 @@ theorem derivCLM_apply (f : 𝓢(ℝ, F)) (x : ℝ) : derivCLM 𝕜 F f x = deri
 theorem hasDerivAt (f : 𝓢(ℝ, F)) (x : ℝ) : HasDerivAt f (deriv f x) x :=
   f.differentiableAt.hasDerivAt
 
-open LineDeriv
+open scoped LineDeriv
 
 section fderiv
 
@@ -199,7 +199,8 @@ section Laplacian
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-open Laplacian LineDeriv
+open LineDeriv
+open scoped Laplacian
 
 instance : Laplacian 𝓢(E, F) 𝓢(E, F) where
   laplacian := laplacianCLM ℝ E 𝓢(E, F)
@@ -333,7 +334,8 @@ end integration_by_parts
 
 section laplacian_integration_by_parts
 
-open MeasureTheory Laplacian LineDeriv
+open MeasureTheory
+open scoped Laplacian LineDeriv
 
 /-! ### Integration by parts -/
 

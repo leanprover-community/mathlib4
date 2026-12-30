@@ -50,9 +50,10 @@ The converse is true in some special cases, but not in general
 
 ## References
 
-* {cite "abramsky_gabbay_maibaum_1994"}[Abramsky and Jung, _Domain Theory_]
-* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
-* {cite "Karner2004"}[Karner, _Continuous monoids and semirings_]
+* {cite "abramsky_gabbay_maibaum_1994"}[S. Abramsky, A. Jung, _Domain Theory_]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove,
+  D. S. Scott, _A Compendium of Continuous Lattices_]
+* {cite "Karner2004"}[G. Karner, _Continuous monoids and semirings_]
 
 ## Tags
 
@@ -194,7 +195,7 @@ private theorem continuous_of_image [Preorder Y] [TopologicalSpace Y] [IsScottHa
     {f : X → Y} (hf : LeftOrdContinuous f) (H : ∀ s, DirectedOn (· ≤ ·) (f '' s)) :
     Continuous f := by
   rw [continuous_iff_image_closure_subset_closure_image]
-  rintro s _ ⟨y, hy, rfl⟩
+  rintro s - ⟨y, hy, rfl⟩
   obtain ⟨d, hd, hd₀, hx⟩ := exists_isLUB_of_mem_closure hy
   exact mem_closure_of_isLUB (mem_univ _) (image_mono hd) (hd₀.image _) (H d) (hf hd₀ hx)
 
@@ -442,8 +443,12 @@ instance : TopologicalSpace (WithScott X) :=
 
 instance : IsScott (WithScott X) univ := ⟨rfl⟩
 
-lemma isOpen_iff_isUpperSet_and_scottHausdorff_open' {u : Set X} :
+lemma isOpen_iff_isUpperSet_and_scottHausdorff_open {u : Set X} :
     IsOpen (WithScott.ofScott ⁻¹' u) ↔ IsUpperSet u ∧ (scottHausdorff X univ).IsOpen u := Iff.rfl
+
+@[deprecated (since := "2026-11-23")]
+alias isOpen_iff_isUpperSet_and_scottHausdorff_open' :=
+  Topology.WithScott.isOpen_iff_isUpperSet_and_scottHausdorff_open
 
 end WithScott
 end Scott

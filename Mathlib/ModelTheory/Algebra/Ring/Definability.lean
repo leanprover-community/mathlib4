@@ -22,7 +22,7 @@ namespace FirstOrder
 
 namespace Ring
 
-open MvPolynomial Language BoundedFormula
+open MvPolynomial Language
 
 theorem mvPolynomial_zeroLocus_definable {ι K : Type*} [Field K]
     [CompatibleRing K] (S : Finset (MvPolynomial ι K)) :

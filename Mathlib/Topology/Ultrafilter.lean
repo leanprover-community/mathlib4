@@ -12,7 +12,7 @@ public import Mathlib.Topology.Continuous
 
 public section
 
-open Set Filter
+open Filter
 
 open scoped Topology
 
