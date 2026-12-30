@@ -85,7 +85,7 @@ def MvPowerSeries (σ : Type*) (R : Type*) :=
   (σ →₀ ℕ) → R
 
 /-- Constructor for multivariate formal power series. -/
-def MvPowerSeries.mk {σ : Type*} {R : Type*} (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
+def MvPowerSeries.mk {σ R : Type*} (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
 
 namespace MvPowerSeries
 
