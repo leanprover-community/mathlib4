@@ -183,6 +183,15 @@ instance InducedCategory.concreteCategory {C : Type u} {D : Type u'} [Category.{
   comp_apply _ _ _ := ConcreteCategory.comp_apply _ _ _
   id_apply _ := ConcreteCategory.id_apply _
 
+/-- The map underlying a morphism `f` of an induced category can be written as `f.hom` or as `f`. We
+use `f`, since this is what the lemmas about concrete categories use. -/
+@[simp]
+theorem InducedCategory.hom_apply {C : Type u} {D : Type u'} [Category.{v'} D]
+    {FD : D → D → Type*} {CD : D → Type w} [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)]
+    [ConcreteCategory.{w} D FD] {F : C → D} {X Y : InducedCategory D F} (f : X ⟶ Y)
+    (x : ToType (F X)) : f.hom x = f x :=
+  rfl
+
 instance ObjectProperty.FullSubcategory.concreteCategory {C : Type u} [Category.{v} C]
     {FC : C → C → Type*} {CC : C → Type w} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
     [ConcreteCategory.{w} C FC]

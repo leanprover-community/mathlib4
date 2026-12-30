@@ -55,10 +55,7 @@ noncomputable def isColimitLocallyConstantPresheaf (hc : IsLimit c) [∀ i, Epi 
     ext x
     obtain ⟨x, hx⟩ := ((Profinite.epi_iff_surjective (c.π.app k)).mp inferInstance) x
     rw [← hx]
-    change fi ((c.π.app k ≫ (F ⋙ toProfinite).map _) x) =
-      fj ((c.π.app k ≫ (F ⋙ toProfinite).map _) x)
-    rw [c.w, c.w]
-    exact congr($h x)
+    simpa [dsimp% c.w_apply] using congr($h x)
 
 @[simp]
 lemma isColimitLocallyConstantPresheaf_desc_apply (hc : IsLimit c) [∀ i, Epi (c.π.app i)]
@@ -338,10 +335,7 @@ noncomputable def isColimitLocallyConstantPresheaf (hc : IsLimit c) [∀ i, Epi 
     ext x
     obtain ⟨x, hx⟩ := ((LightProfinite.epi_iff_surjective (c.π.app k)).mp inferInstance) x
     rw [← hx]
-    change fi ((c.π.app k ≫ (F ⋙ toLightProfinite).map _) x) =
-      fj ((c.π.app k ≫ (F ⋙ toLightProfinite).map _) x)
-    rw [c.w, c.w]
-    exact congr($h x)
+    simpa [dsimp% c.w_apply] using congr($h x)
 
 @[simp]
 lemma isColimitLocallyConstantPresheaf_desc_apply (hc : IsLimit c) [∀ i, Epi (c.π.app i)]
