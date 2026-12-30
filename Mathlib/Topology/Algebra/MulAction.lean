@@ -33,7 +33,8 @@ or `Filter.Tendsto.smul` that provide dot-syntax access to `ContinuousSMul`.
 
 public section
 
-open Topology Pointwise
+open Topology
+open scoped Pointwise
 
 open Filter
 

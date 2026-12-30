@@ -16,8 +16,6 @@ namespace MvPolynomial
 
 open MonomialOrder Finsupp
 
-open scoped MonomialOrder
-
 variable {σ : Type*} {R : Type*}
 
 section CommSemiring

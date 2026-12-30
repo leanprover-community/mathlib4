@@ -28,7 +28,7 @@ _property of Baire_ if it satisfies either of the following equivalent condition
 
 variable (X : Type*) {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-open Topology
+open scoped Topology
 
 /-- Notation for `=ᶠ[residual _]`. That is, eventual equality with respect to
 the filter of residual sets.
@@ -181,8 +181,6 @@ theorem BaireMeasurableSet.iff_residualEq_isOpen :
   ⟨fun h => h.residualEq_isOpen, fun ⟨_, uo, ueq⟩ => uo.baireMeasurableSet.congr ueq.symm⟩
 
 section Map
-
-open Set
 
 variable {f : X → Y}
 

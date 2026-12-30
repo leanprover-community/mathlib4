@@ -28,7 +28,7 @@ The dual results are also obtained.
 
 ## References
 
-* https://ncatlab.org/nlab/show/left+Bousfield+localization+of+model+categories
+* {url}`https://ncatlab.org/nlab/show/left+Bousfield+localization+of+model+categories`
 -/
 
 @[expose] public section
@@ -275,8 +275,6 @@ lemma isLocalization_isColocal : F.IsLocalization (isColocal (· ∈ Set.range G
 end
 
 end ObjectProperty
-
-open Localization
 
 lemma ObjectProperty.le_isLocal_isLocal (P : ObjectProperty C) :
     P ≤ P.isLocal.isLocal := by

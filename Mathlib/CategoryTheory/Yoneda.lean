@@ -697,8 +697,6 @@ def Functor.CorepresentableBy.id : (𝟭 (Type v)).CorepresentableBy PUnit :=
 instance : Functor.IsCorepresentable (𝟭 (Type v)) :=
   Functor.CorepresentableBy.id.isCorepresentable
 
-open Opposite
-
 variable (C)
 
 -- We need to help typeclass inference with some awkward universe levels here.

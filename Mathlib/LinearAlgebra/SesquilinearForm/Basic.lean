@@ -188,7 +188,7 @@ section PositiveSemidefinite
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] {I₁ I₂ : R →+* R}
 
-/-- A sesquilinear form `B` is **nonnegative** if for any `x` we have `0 ≤ B x x`. -/
+/-- A sesquilinear form `B` is *nonnegative* if for any `x` we have `0 ≤ B x x`. -/
 structure IsNonneg [LE R] (B : M →ₛₗ[I₁] M →ₛₗ[I₂] R) where
   nonneg : ∀ x, 0 ≤ B x x
 
@@ -206,7 +206,7 @@ protected lemma IsNonneg.smul [Preorder R] [PosMulMono R] {B : M →ₛₗ[I₁]
     (hB : B.IsNonneg) (hc : 0 ≤ c) : (c • B).IsNonneg where
   nonneg x := mul_nonneg hc (hB.nonneg x)
 
-/-- A sesquilinear form `B` is **positive semidefinite** if it is symmetric and nonnegative. -/
+/-- A sesquilinear form `B` is *positive semidefinite* if it is symmetric and nonnegative. -/
 structure IsPosSemidef [LE R] (B : M →ₛₗ[I₁] M →ₗ[R] R) extends
   isSymm : B.IsSymm,
   isNonneg : B.IsNonneg
@@ -839,7 +839,7 @@ lemma apply_smul_sub_smul_sub_eq [CommRing R] [AddCommGroup M] [Module R M]
 variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M] (B : LinearMap.BilinForm R M)
 
-/-- The **Cauchy-Schwarz inequality** for positive semidefinite forms. -/
+/-- The *Cauchy-Schwarz inequality* for positive semidefinite forms. -/
 @[wikidata Q190546]
 lemma apply_mul_apply_le_of_forall_zero_le (hs : ∀ x, 0 ≤ B x x) (x y : M) :
     (B x y) * (B y x) ≤ (B x x) * (B y y) := by
@@ -859,13 +859,13 @@ lemma apply_mul_apply_le_of_forall_zero_le (hs : ∀ x, 0 ≤ B x x) (x y : M) :
       · simpa [hx, hy, le_neg_iff_add_nonpos_left] using hs (x - y)
       · simpa [hx, hy] using hs (x + y)
 
-/-- The **Cauchy-Schwarz inequality** for positive semidefinite symmetric forms. -/
+/-- The *Cauchy-Schwarz inequality* for positive semidefinite symmetric forms. -/
 lemma apply_sq_le_of_symm (hs : ∀ x, 0 ≤ B x x) (hB : B.IsSymm) (x y : M) :
     (B x y) ^ 2 ≤ (B x x) * (B y y) := by
   rw [show (B x y) ^ 2 = (B x y) * (B y x) by rw [sq, ← hB.eq, RingHom.id_apply]]
   exact apply_mul_apply_le_of_forall_zero_le B hs x y
 
-/-- The equality case of **Cauchy-Schwarz**. -/
+/-- The equality case of *Cauchy-Schwarz*. -/
 lemma not_linearIndependent_of_apply_mul_apply_eq (hp : ∀ x, x ≠ 0 → 0 < B x x)
     (x y : M) (he : (B x y) * (B y x) = (B x x) * (B y y)) :
     ¬ LinearIndependent R ![x, y] := by
@@ -919,7 +919,7 @@ lemma nondegenerate_restrict_iff_disjoint_ker (hs : ∀ x, 0 ≤ B x x) (hB : B.
 
 variable [IsTorsionFree R M]
 
-/-- Strict **Cauchy-Schwarz** is equivalent to linear independence for positive definite forms. -/
+/-- Strict *Cauchy-Schwarz* is equivalent to linear independence for positive definite forms. -/
 lemma apply_mul_apply_lt_iff_linearIndependent (hp : ∀ x, x ≠ 0 → 0 < B x x) (x y : M) :
     B x y * B y x < B x x * B y y ↔ LinearIndependent R ![x, y] := by
   have hle z : 0 ≤ B z z := by obtain rfl | hz := eq_or_ne z 0 <;> simp [le_of_lt, *]
@@ -945,7 +945,7 @@ lemma apply_mul_apply_lt_iff_linearIndependent (hp : ∀ x, x ≠ 0 → 0 < B x 
     exact not_linearIndependent_of_apply_mul_apply_eq B hp x y (le_antisymm
       (apply_mul_apply_le_of_forall_zero_le B hle x y) h)
 
-/-- Strict **Cauchy-Schwarz** is equivalent to linear independence for positive definite symmetric
+/-- Strict *Cauchy-Schwarz* is equivalent to linear independence for positive definite symmetric
 forms. -/
 lemma apply_sq_lt_iff_linearIndependent_of_symm (hp : ∀ x, x ≠ 0 → 0 < B x x) (hB : B.IsSymm)
     (x y : M) : B x y ^ 2 < B x x * B y y ↔ LinearIndependent R ![x, y] := by

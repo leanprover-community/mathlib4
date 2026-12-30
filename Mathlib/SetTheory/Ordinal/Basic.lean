@@ -62,7 +62,7 @@ assert_not_exists Module Field
 noncomputable section
 
 open Function Cardinal Set Equiv Order
-open scoped Cardinal InitialSeg
+open scoped InitialSeg
 
 universe u v w
 

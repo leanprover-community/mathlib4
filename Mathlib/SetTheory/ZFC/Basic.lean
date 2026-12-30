@@ -143,7 +143,7 @@ end ZFSet
 
 namespace Classical
 
-open PSet ZFSet
+open ZFSet
 
 /-- All functions are classically definable. -/
 @[instance_reducible]

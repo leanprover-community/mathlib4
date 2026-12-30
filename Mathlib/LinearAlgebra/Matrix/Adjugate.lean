@@ -51,7 +51,8 @@ universe u v w
 variable {m : Type u} {n : Type v} {α : Type w}
 variable [DecidableEq n] [Fintype n] [DecidableEq m] [Fintype m] [CommRing α]
 
-open Matrix Polynomial Equiv Equiv.Perm Finset
+open Equiv Finset
+open scoped Polynomial
 
 section Cramer
 
@@ -274,7 +275,7 @@ theorem adjugate_smul (r : α) (A : Matrix n n α) :
   rw [adjugate, adjugate, transpose_smul, cramer_smul]
   rfl
 
-/-- A stronger form of **Cramer's rule** that allows us to solve some instances of `A * x = b` even
+/-- A stronger form of *Cramer's rule* that allows us to solve some instances of `A * x = b` even
 if the determinant is not a unit. A sufficient (but still not necessary) condition is that `A.det`
 divides `b`. -/
 @[simp]

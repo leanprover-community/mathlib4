@@ -20,7 +20,7 @@ computer science such as the POSIX standard.
 
 Currently, we do not show that regular expressions and DFAs/NFAs are equivalent.
 Multiple competing PRs towards that goal are in review.
-See https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Regular.20languages.3A.20the.20review.20queue
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Regular.20languages.3A.20the.20review.20queue`
 -/
 
 @[expose] public section

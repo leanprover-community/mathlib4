@@ -34,7 +34,8 @@ namespace Mathlib.Meta
 
 namespace NormNum
 
-open Qq Lean Elab.Tactic Mathlib.Meta.NormNum
+open Lean
+open scoped Qq
 
 section lemmas
 

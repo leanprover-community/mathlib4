@@ -32,7 +32,7 @@ either `Algebra R S` or `Algebra S R`.
 public section
 
 open Lean hiding Module
-open Meta Elab Qq Mathlib.Tactic List
+open Meta Elab Qq
 
 namespace Mathlib.Tactic.Module
 

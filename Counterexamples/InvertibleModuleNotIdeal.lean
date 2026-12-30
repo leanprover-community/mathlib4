@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.PicardGroup
 /-!
 # A class of examples of invertible modules that are not isomorphic to ideals
 
-References: https://math.stackexchange.com/a/5090562 or https://mathoverflow.net/a/499258
+References: {url}`https://math.stackexchange.com/a/5090562` or {url}`https://mathoverflow.net/a/499258`
 -/
 
 public section

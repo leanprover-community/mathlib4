@@ -22,7 +22,8 @@ an augmented exact complex of projectives.)
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Category Limits
+open scoped ZeroObject
 
 universe v u
 
@@ -51,7 +52,7 @@ noncomputable def single (j : ι) : V ⥤ HomologicalComplex V c where
     · #adaptation_note /-- nightly-2024-03-07
       previously was `rw [ite_eq_right h]; simp`, but that fails with "motive not type correct"
       This is because dsimp does not simplify numerals;
-      this note should be removable once https://github.com/leanprover/lean4/pull/8433 lands. -/
+      this note should be removable once {url}`https://github.com/leanprover/lean4/pull/8433` lands. -/
       convert! (id_zero (C := V)).symm
       all_goals simp [ite_eq_right h]
   map_comp f g := by

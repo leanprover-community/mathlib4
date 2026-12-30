@@ -19,7 +19,8 @@ with the differential `X₀ ⟶ X₁` given by `f`, and zero everywhere else.
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject Opposite
+open CategoryTheory Category Limits Opposite
+open scoped ZeroObject
 
 namespace HomologicalComplex
 

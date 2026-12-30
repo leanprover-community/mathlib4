@@ -53,8 +53,6 @@ $`f(n) = n ^ {1 + O(g(n))}`. This can be expressed using the existential pattern
 
 assert_not_exists IsBoundedSMul Summable OpenPartialHomeomorph BoundedLENhdsClass
 
-open Filter
-
 namespace Asymptotics
 
 variable {α E F : Type*} {c : ℝ} {f : α → E} {g : α → F} {l : Filter α}

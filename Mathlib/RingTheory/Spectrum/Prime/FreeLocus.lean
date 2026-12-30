@@ -79,7 +79,6 @@ lemma freeLocus_congr {M'} [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') 
   exact mem_freeLocus_of_isLocalization _ _ _
     (LocalizedModule.mkLinearMap p.asIdeal.primeCompl M' ∘ₗ e.toLinearMap)
 
-set_option backward.isDefEq.respectTransparency false in
 open TensorProduct in
 lemma comap_freeLocus_le {A} [CommRing A] [Algebra R A] :
     comap (algebraMap R A) ⁻¹' freeLocus R M ≤ freeLocus A (A ⊗[R] M) := by
@@ -251,7 +250,7 @@ lemma rankAtStalk_eq_finrank_of_free [Module.Free R M] :
 lemma rankAtStalk_self [Nontrivial R] : rankAtStalk (R := R) R = 1 := by
   simp
 
-open LocalizedModule Localization
+open LocalizedModule
 
 /-- The rank of `Π i, M i` at a prime `p` is the sum of the ranks of `M i` at `p`. -/
 lemma rankAtStalk_pi {ι : Type*} [Finite ι] (M : ι → Type*)

@@ -340,7 +340,7 @@ section CommStrictOrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (P : Polynomial R)
 
-/-- **Descartes' Rule of Signs**: the number of positive roots is at most the number of sign
+/-- *Descartes' Rule of Signs*: the number of positive roots is at most the number of sign
 variations. -/
 theorem roots_countP_pos_le_signVariations : P.roots.countP (0 < ·) ≤ signVariations P := by
   generalize h : P.roots.countP (0 < ·) = num_pos_roots

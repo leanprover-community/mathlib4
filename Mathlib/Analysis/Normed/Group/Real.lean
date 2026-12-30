@@ -22,7 +22,7 @@ public section
 variable {E : Type*}
 
 open Filter
-open ENNReal Filter NNReal
+open scoped ENNReal
 
 namespace NNReal
 

@@ -213,7 +213,7 @@ open ShrinkingLemma
 
 variable {u : ι → Set X} {s : Set X} [NormalSpace X]
 
-/-- **Shrinking lemma**. A point-finite open cover of a closed subset of a normal space can be
+/-- *Shrinking lemma*. A point-finite open cover of a closed subset of a normal space can be
 "shrunk" to a new open cover so that the closure of each new open set is contained in the
 corresponding original open set. -/
 theorem exists_subset_iUnion_closure_subset (hs : IsClosed s) (uo : ∀ i, IsOpen (u i))
@@ -231,7 +231,7 @@ theorem exists_subset_iUnion_closure_subset (hs : IsClosed s) (uo : ∀ i, IsOpe
   rcases v.exists_gt hs i hi with ⟨v', hlt⟩
   exact hv.not_lt hlt
 
-/-- **Shrinking lemma**. A point-finite open cover of a closed subset of a normal space can be
+/-- *Shrinking lemma*. A point-finite open cover of a closed subset of a normal space can be
 "shrunk" to a new closed cover so that each new closed set is contained in the corresponding
 original open set. See also `exists_subset_iUnion_closure_subset` for a stronger statement. -/
 theorem exists_subset_iUnion_closed_subset (hs : IsClosed s) (uo : ∀ i, IsOpen (u i))
@@ -336,7 +336,7 @@ theorem exists_gt_t2space (v : PartialRefinement u s (fun w => IsCompact (closur
   · simp only [update_self]
     exact hvi.2.2.2
 
-/-- **Shrinking lemma** . A point-finite open cover of a compact subset of a `T2Space`
+/-- *Shrinking lemma* . A point-finite open cover of a compact subset of a `T2Space`
 `LocallyCompactSpace` can be "shrunk" to a new open cover so that the closure of each new open set
 is contained in the corresponding original open set. -/
 theorem exists_subset_iUnion_closure_subset_t2space (hs : IsCompact s) (uo : ∀ i, IsOpen (u i))
@@ -358,7 +358,7 @@ theorem exists_subset_iUnion_closure_subset_t2space (hs : IsCompact s) (uo : ∀
     rcases exists_gt_t2space v hs i hi with ⟨v', hlt, -⟩
     exact hv.not_lt hlt
 
-/-- **Shrinking lemma**. A point-finite open cover of a compact subset of a locally compact T2 space
+/-- *Shrinking lemma*. A point-finite open cover of a compact subset of a locally compact T2 space
 can be "shrunk" to a new closed cover so that each new closed set is contained in the corresponding
 original open set. See also `exists_subset_iUnion_closure_subset_t2space` for a stronger statement.
 -/

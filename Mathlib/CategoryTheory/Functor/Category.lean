@@ -35,7 +35,7 @@ namespace CategoryTheory
 -- declare the `v`'s first; see note [category theory universes].
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-open NatTrans Category CategoryTheory.Functor
+open NatTrans
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 variable {E : Type u₃} [Category.{v₃} E] {E' : Type u₄} [Category.{v₄} E']

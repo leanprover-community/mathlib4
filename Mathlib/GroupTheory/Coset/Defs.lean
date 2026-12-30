@@ -48,7 +48,7 @@ Properly merge with pointwise actions on sets, by renaming and deduplicating lem
 
 assert_not_exists Cardinal
 
-open Function Set
+open Set
 open scoped Pointwise
 
 variable {α : Type*}

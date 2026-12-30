@@ -32,7 +32,7 @@ distinct, and the count is bounded by the number of strings of each length.
 
 ## References
 
-* {cite "mcmillan1956"}[B. McMillan, *Two inequalities implied by unique decipherability*]
+* {cite "mcmillan1956"}[B. McMillan, _Two inequalities implied by unique decipherability_]
 -/
 
 namespace InformationTheory
@@ -138,7 +138,7 @@ private lemma kraft_mcmillan_inequality_aux {S : Finset (List α)} [Fintype α] 
 
 open Filter
 
-/-- **Kraft-McMillan Inequality**: If `S` is a finite uniquely decodable code,
+/-- *Kraft-McMillan Inequality*: If `S` is a finite uniquely decodable code,
 then `Σ D^{-|w|} ≤ 1`. -/
 public theorem IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one
     {S : Finset (List α)} [Fintype α] [Nonempty α]

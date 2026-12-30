@@ -19,7 +19,7 @@ the number $`z = n^4 + a` is not prime for any natural number `n`.
 
 @[expose] public section
 
-open Int Nat
+open Int
 
 namespace Imo1969Q1
 

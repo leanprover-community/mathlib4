@@ -33,7 +33,7 @@ public meta section
 
 namespace Mathlib.Tactic.Group
 
-open Lean Meta Parser Tactic
+open Lean Parser Tactic
 
 -- The next five lemmas are not general purpose lemmas, they are intended for use only by
 -- the `group` tactic.

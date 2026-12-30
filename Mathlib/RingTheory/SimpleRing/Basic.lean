@@ -11,7 +11,7 @@ import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
 /-! # Basic Properties of Simple rings
 
-A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `⊤`.
+A ring `R` is *simple* if it has only two two-sided ideals, namely `⊥` and `⊤`.
 
 ## Main results
 

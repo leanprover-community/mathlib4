@@ -53,7 +53,6 @@ free group, Newman's diamond lemma, Church-Rosser theorem
 @[expose] public section
 
 open Relation
-open scoped List
 
 universe u v w
 
@@ -185,11 +184,11 @@ theorem Step.diamond :
 theorem Step.to_red : Step L₁ L₂ → Red L₁ L₂ :=
   ReflTransGen.single
 
-/-- **Church-Rosser theorem** for word reduction: If `w1 w2 w3` are words such that `w1` reduces
+/-- *Church-Rosser theorem* for word reduction: If `w1 w2 w3` are words such that `w1` reduces
 to `w2` and `w3` respectively, then there is a word `w4` such that `w2` and `w3` reduce to `w4`
 respectively. This is also known as Newman's diamond lemma. -/
 @[to_additive
-  /-- **Church-Rosser theorem** for word reduction: If `w1 w2 w3` are words such that `w1` reduces
+  /-- *Church-Rosser theorem* for word reduction: If `w1 w2 w3` are words such that `w1` reduces
   to `w2` and `w3` respectively, then there is a word `w4` such that `w2` and `w3` reduce to `w4`
   respectively. This is also known as Newman's diamond lemma. -/]
 theorem church_rosser : Red L₁ L₂ → Red L₁ L₃ → Join Red L₂ L₃ :=
@@ -309,7 +308,7 @@ theorem inv_of_red_of_ne {x1 b1 x2 b2} (H1 : (x1, b1) ≠ (x2, b2))
     rw [red_iff_irreducible H1] at h₁
     rwa [h₁] at h₂
 
-open List -- for <+ notation
+open scoped List -- for <+ notation
 
 @[to_additive]
 theorem Step.sublist (H : Red.Step L₁ L₂) : L₂ <+ L₁ := by

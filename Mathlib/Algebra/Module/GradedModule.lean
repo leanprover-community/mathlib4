@@ -25,8 +25,6 @@ graded module
 
 section
 
-open DirectSum
-
 variable {ιA ιB : Type*} (A : ιA → Type*) (M : ιB → Type*)
 
 namespace DirectSum
@@ -77,8 +75,6 @@ def smulAddMonoidHom [DecidableEq ιA] [DecidableEq ιB] [GMonoid A] [Gmodule A 
       toAddMonoid fun _j => AddMonoidHom.flip <| (of M _).compHom.comp <| gsmulHom A M
 
 section
-
-open GradedMonoid DirectSum
 
 instance [DecidableEq ιA] [DecidableEq ιB] [GMonoid A] [Gmodule A M] :
     SMul (⨁ i, A i) (⨁ i, M i) where
