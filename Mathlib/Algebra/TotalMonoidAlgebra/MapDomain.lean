@@ -482,9 +482,9 @@ def toMultiplicative : TotalAddMonoidAlgebra R M ≃+* TotalMonoidAlgebra R (Mul
   right_inv x := by ext; simp
   map_add' x y := by ext; simp
   map_mul' x y := by
-    ext
-    simp [coeff_mul, TotalMonoidAlgebra.coeff_mul, mulAntidiagonal]
-    rfl
+    ext m
+    simp only [Function.comp_apply, TotalMonoidAlgebra.coeff_mul, mulAntidiagonal, sum_map]
+    exact coeff_mul x y m.toAdd
 
 @[simp]
 lemma toMultiplicative_single [DecidableEq M] (m : M) (r : R) :
@@ -509,9 +509,9 @@ def toAdditive : TotalMonoidAlgebra R M ≃+* TotalAddMonoidAlgebra R (Additive 
   right_inv x := by ext; simp
   map_add' x y := by ext; simp
   map_mul' x y := by
-    ext
-    simp [coeff_mul, TotalAddMonoidAlgebra.coeff_mul, antidiagonal]
-    rfl
+    ext m
+    simp only [Function.comp_apply, TotalAddMonoidAlgebra.coeff_mul]
+    exact coeff_mul x y m.toMul
 
 @[simp]
 lemma toAdditive_single [DecidableEq M] (m : M) (r : R) :
