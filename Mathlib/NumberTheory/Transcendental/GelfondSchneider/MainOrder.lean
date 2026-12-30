@@ -10,14 +10,21 @@ public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainAlgSetup
 
 /-!
-This PR is the third component in the formalization of the Gelfond-Schneider Theorem
-(Hilbert's Seventh Problem). It connects the algebraically constructed auxiliary function `R(x)`
-to its analytical properties, establishing the exact order of vanishing and the fundamental lower
-bound on the norm of its non-zero derivative evaluation.
+# Gelfond-Schneider Theorem: the auxiliary function
 
-Following the argument in Loo-Keng Hua's "Introduction to Number Theory"
-Chapter 17.9, equations (4) and (5)), we define the minimal non-vanishing derivative
-order $r$ and scale the evaluation to an algebraic integer to compute its norm.
+This file defines the auxiliary function `R`, an exponential polynomial whose coefficients come
+from the solution vector `η` of the linear system in `MainAlg`. It shows that `R` is not
+identically zero, that its first `n` derivatives vanish at the points `1, …, m`, and that its order
+of vanishing is minimal at one of these points.
+
+## Main results
+
+* `iteratedDeriv_R_eq_zero`: the first `n` derivatives of `R` vanish at `1, …, m`.
+* `R_ne_zero`: `R` is not identically zero.
+* `exists_min_analyticOrderAt`: the order of `R` is minimal at one of the points `1, …, m`.
+
+## References
+* Loo-Keng Hua, Introduction to Number Theory, Springer, 1982. Chapter 17.9.
 -/
 
 @[expose] public section
