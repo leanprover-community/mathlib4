@@ -106,7 +106,7 @@ theorem swap_induction_on [Finite α] {motive : Perm α → Prop} (f : Perm α)
   obtain ⟨l, hl⟩ := (truncSwapFactors f).out
   induction l generalizing f with
   | nil =>
-    simp only [one, hl.left.symm, List.prod_nil]
+    simp [one, hl.left.symm]
   | cons g l ih =>
     rcases hl.2 g (by simp) with ⟨x, y, hxy⟩
     rw [← hl.1, List.prod_cons, hxy.2]
@@ -127,7 +127,7 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
     Submonoid.closure (Set.range fun i : Fin n ↦ swap i.castSucc i.succ) = ⊤ := by
   apply top_unique
   rw [← mclosure_isSwap, Submonoid.closure_le]
-  rintro _ ⟨i, j, ne, rfl⟩
+  rintro - ⟨i, j, ne, rfl⟩
   wlog lt : i < j generalizing i j
   · rw [swap_comm]; exact this _ _ ne.symm (ne.lt_or_gt.resolve_left lt)
   induction j using Fin.induction with
@@ -260,7 +260,7 @@ private theorem signAux_swap_zero_one' (n : ℕ) : signAux (swap (0 : Fin (n + 2
       rw [swap_apply_of_ne_of_ne (ne_of_gt H) ha₂, h01, ite_eq_right this.not_ge]
     · have le : 1 ≤ a₂ := Nat.succ_le_of_lt H'
       have lt : 1 < a₁ := le.trans_lt ha₁
-      have h01 : Equiv.swap (0 : Fin (n + 2)) 1 1 = 0 := by simp only [swap_apply_right]
+      have h01 : Equiv.swap (0 : Fin (n + 2)) 1 1 = 0 := by simp
       rcases le.eq_or_lt with (rfl | lt')
       · rw [swap_apply_of_ne_of_ne H.ne' lt.ne', h01, ite_eq_right H.not_ge]
       · rw [swap_apply_of_ne_of_ne (ne_of_gt H) (ne_of_gt lt),
@@ -269,7 +269,7 @@ private theorem signAux_swap_zero_one' (n : ℕ) : signAux (swap (0 : Fin (n + 2
 private theorem signAux_swap_zero_one {n : ℕ} (hn : 2 ≤ n) :
     signAux (swap (⟨0, lt_of_lt_of_le (by decide) hn⟩ : Fin n) ⟨1, lt_of_lt_of_le (by decide) hn⟩) =
       -1 := by
-  rcases n with (_ | _ | n)
+  rcases n with (- | - | n)
   · simp at hn
   · simp at hn
   · exact signAux_swap_zero_one' n
@@ -317,7 +317,7 @@ theorem signAux_eq_signAux2 {n : ℕ} :
         split_ifs <;> rfl
       have hefx : e x ≠ e (f x) := mt e.injective.eq_iff.1 hfx
       rw [ite_eq_right hfx, ← signAux_eq_signAux2 _ _ e hy, this, signAux_mul, signAux_swap hefx]
-      simp only [neg_neg, one_mul, neg_mul]
+      simp
 
 /-- When the multiset `s : Multiset α` contains all nonfixed points of the permutation `f : Perm α`,
   `signAux2 f _` recursively calculates the sign of `f`. -/
@@ -504,7 +504,7 @@ theorem prod_prodExtendRight {α : Type*} [DecidableEq α] (σ : α → Perm β)
   -- but we have to keep track of whether we already passed `a` in the list.
   suffices a ∈ l ∧ (l.map fun a => prodExtendRight a (σ a)).prod (a, b) = (a, σ a b) ∨
       a ∉ l ∧ (l.map fun a => prodExtendRight a (σ a)).prod (a, b) = (a, b) by
-    obtain ⟨_, prod_eq⟩ := Or.resolve_right this (not_and.mpr fun h _ => h (mem_l a))
+    obtain ⟨-, prod_eq⟩ := Or.resolve_right this (not_and.mpr fun h _ => h (mem_l a))
     rw [prod_eq, prodCongrRight_apply]
   clear mem_l
   induction l with
@@ -587,7 +587,7 @@ theorem sign_subtypeCongr {p : α → Prop} [DecidablePred p] (ep : Perm { a // 
 @[simp]
 theorem sign_extendDomain (e : Perm α) {p : β → Prop} [DecidablePred p] (f : α ≃ Subtype p) :
     Equiv.Perm.sign (e.extendDomain f) = Equiv.Perm.sign e := by
-  simp only [Equiv.Perm.extendDomain, sign_subtypeCongr, sign_permCongr, sign_refl, mul_one]
+  simp [Equiv.Perm.extendDomain]
 
 @[simp]
 theorem sign_ofSubtype {p : α → Prop} [DecidablePred p] [Fintype (Subtype p)]

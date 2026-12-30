@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.Tactic.Linarith
 
-import Mathlib.Algebra.Module.Equiv.Basic
-
 /-! # Shifting cochains
 
 Let `C` be a preadditive category. Given two cochain complexes (indexed by `ℤ`),
@@ -30,7 +28,7 @@ appearing in the introduction of
 
 ## References
 
-* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 -/
 
 @[expose] public section

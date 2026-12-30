@@ -524,8 +524,10 @@ theorem support_mul [DecidableEq σ] (p q : MvPolynomial σ R) :
   AddMonoidAlgebra.support_coeff_mul_subset p q
 
 lemma disjoint_support_monomial {a : σ →₀ ℕ} {p : MvPolynomial σ R} {s : R}
-    (ha : a ∉ p.support) (hs : s ≠ 0) : Disjoint (monomial a s).support p.support := by
+    (ha : a ∉ p.support) : Disjoint (monomial a s).support p.support := by
   classical
+  rcases eq_or_ne s 0 with rfl | hs
+  · simp
   simpa [support_monomial, hs] using notMem_support_iff.mp ha
 
 @[ext]
@@ -1019,7 +1021,7 @@ lemma coeffsIn_eq_span_monomial : coeffsIn σ M = .span R {monomial i m | (m ∈
   · rintro p hp
     rw [p.as_sum]
     exact sum_mem fun i hi ↦ Submodule.subset_span ⟨_, hp i, _, rfl⟩
-  · rintro _ ⟨m, hm, s, n, rfl⟩ i
+  · rintro - ⟨m, hm, s, n, rfl⟩ i
     simp
     split <;> simp [hm]
 

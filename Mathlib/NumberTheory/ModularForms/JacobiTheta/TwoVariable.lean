@@ -386,12 +386,26 @@ lemma continuousAt_jacobiTheta₂' (z : ℂ) {τ : ℂ} (hτ : 0 < im τ) :
 -/
 
 /-- The two-variable Jacobi theta function is periodic in `τ` with period 2. -/
-lemma jacobiTheta₂_add_right (z τ : ℂ) : jacobiTheta₂ z (τ + 2) = jacobiTheta₂ z τ := by
+lemma jacobiTheta₂_add_two_right (z τ : ℂ) : jacobiTheta₂ z (τ + 2) = jacobiTheta₂ z τ := by
   refine tsum_congr (fun n ↦ ?_)
   simp_rw [jacobiTheta₂_term, Complex.exp_add]
   suffices cexp (π * I * n ^ 2 * 2 : ℂ) = 1 by rw [mul_add, Complex.exp_add, this, mul_one]
   rw [(by push_cast; ring : (π * I * n ^ 2 * 2 : ℂ) = (n ^ 2 :) * (2 * π * I)),
     Complex.exp_intCast_mul, exp_two_pi_mul_I, one_zpow]
+
+@[deprecated (since := "2026-12-18")] alias jacobiTheta₂_add_right := jacobiTheta₂_add_two_right
+
+lemma jacobiTheta₂_term_add_one_right (n : ℤ) (z τ : ℂ) :
+    jacobiTheta₂_term n z (τ + 1) = jacobiTheta₂_term n (z + 1 / 2) τ := by
+  obtain ⟨m, hm⟩ := Int.even_mul_pred_self n
+  rw [jacobiTheta₂_term, jacobiTheta₂_term, Complex.exp_eq_exp_iff_exists_int]
+  refine ⟨m, ?_⟩
+  have : (n * (n - 1) : ℂ) = m + m := mod_cast hm
+  linear_combination π * I * this
+
+lemma jacobiTheta₂_add_one_right (z τ : ℂ) :
+    jacobiTheta₂ z (τ + 1) = jacobiTheta₂ (z + 1 / 2) τ :=
+  tsum_congr (jacobiTheta₂_term_add_one_right · z τ)
 
 /-- The two-variable Jacobi theta function is periodic in `z` with period 1. -/
 lemma jacobiTheta₂_add_left (z τ : ℂ) : jacobiTheta₂ (z + 1) τ = jacobiTheta₂ z τ := by
@@ -421,12 +435,18 @@ lemma jacobiTheta₂_conj (z τ : ℂ) :
   simp only [jacobiTheta₂_term, mul_neg, ← exp_conj, map_add, map_neg, map_mul, map_ofNat,
     conj_ofReal, conj_I, map_intCast, neg_mul, neg_neg, map_pow]
 
-lemma jacobiTheta₂'_add_right (z τ : ℂ) : jacobiTheta₂' z (τ + 2) = jacobiTheta₂' z τ := by
+lemma jacobiTheta₂'_add_two_right (z τ : ℂ) : jacobiTheta₂' z (τ + 2) = jacobiTheta₂' z τ := by
   refine tsum_congr (fun n ↦ ?_)
   simp_rw [jacobiTheta₂'_term, jacobiTheta₂_term, Complex.exp_add]
   suffices cexp (π * I * n ^ 2 * 2 : ℂ) = 1 by rw [mul_add, Complex.exp_add, this, mul_one]
   rw [(by push_cast; ring : (π * I * n ^ 2 * 2 : ℂ) = (n ^ 2 :) * (2 * π * I)),
     Complex.exp_intCast_mul, exp_two_pi_mul_I, one_zpow]
+
+@[deprecated (since := "2026-12-18")] alias jacobiTheta₂'_add_right := jacobiTheta₂'_add_two_right
+
+lemma jacobiTheta₂'_add_one_right (z τ : ℂ) :
+    jacobiTheta₂' z (τ + 1) = jacobiTheta₂' (z + 1 / 2) τ :=
+  tsum_congr fun n ↦ by simp_rw [jacobiTheta₂'_term, jacobiTheta₂_term_add_one_right]
 
 lemma jacobiTheta₂'_add_left (z τ : ℂ) : jacobiTheta₂' (z + 1) τ = jacobiTheta₂' z τ := by
   unfold jacobiTheta₂' jacobiTheta₂'_term jacobiTheta₂_term

@@ -26,7 +26,7 @@ a cokernel cofork.
 
 ## References
 
-* {cite "posur2021Freyd"}[Posur, S., _A constructive approach to Freyd categories_]
+* {cite "posur2021Freyd"}[S. Posur, _A constructive approach to Freyd categories_]
 -/
 
 @[expose] public section

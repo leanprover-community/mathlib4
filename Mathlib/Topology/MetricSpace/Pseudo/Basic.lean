@@ -8,8 +8,6 @@ module
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-import Mathlib.Topology.Metrizable.Basic
-
 /-!
 # Pseudo-metric spaces
 
@@ -63,7 +61,7 @@ namespace Metric
 
 -- instantiate pseudometric space as a topology
 
-nonrec theorem isUniformInducing_iff [PseudoMetricSpace Y] {f : X → Y} :
+theorem isUniformInducing_iff [PseudoMetricSpace Y] {f : X → Y} :
     IsUniformInducing f ↔ UniformContinuous f ∧
       ∀ δ > 0, ∃ ε > 0, ∀ {a b : X}, dist (f a) (f b) < ε → dist a b < δ :=
   isUniformInducing_iff'.trans <| Iff.rfl.and <|
@@ -213,7 +211,6 @@ protected lemma IsInducing.isSeparable_preimage {X : Type*} [TopologicalSpace X]
   let : UniformSpace X := TopologicalSpace.pseudoMetrizableSpaceUniformity X
   have := pseudoMetrizableSpaceUniformity_countably_generated
   have : SeparableSpace s := hs.separableSpace
-  have : SecondCountableTopology s := UniformSpace.secondCountable_of_separable _
   have : IsInducing ((mapsTo_preimage f s).restrict _ _ _) :=
     (hf.comp IsInducing.subtypeVal).codRestrict _
   have := this.secondCountableTopology

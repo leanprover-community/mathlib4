@@ -16,10 +16,6 @@ public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 The `admit` tactic is a synonym for the much more common `sorry`, so the latter should be preferred.
 
-The `native_decide` tactic is not allowed in mathlib, as it trusts the entire Lean compiler
-(and not just the Lean kernel). Because the latter is large and complicated, at present it is
-probably possible to prove `False` using `native_decide`.
-
 The `include_str` term elaborator is not allowed in mathlib, as the Mathlib cache and Lake would
 not track the file that it reads.
 
@@ -64,15 +60,20 @@ public register_option linter.style.admit : Bool := {
   descr := "enable the admit linter"
 }
 
-/-- The option `linter.style.native` of the deprecated syntax linter flags usages of
-tactics which use `nativeEqTrue` such as `native_decide` and `decide +native`, which are
-disallowed in mathlib. -/
--- Note: this linter is purely for user information. Running `lean4checker` in CI catches *any*
--- additional axioms that are introduced (not just `ofReduceBool`): the point of this check is to
--- alert the user quickly, not to be airtight.
+/-- Lean now checks for native computation by default. -/
+@[deprecated "this option has no effect. Lean now checks for native computation by default"
+  (since := "2026-12-18")]
 public register_option linter.style.native : Bool := {
   defValue := false
-  descr := "enable the native-evaluation linter"
+  descr := "deprecated: Lean now checks for native computation by default"
+}
+
+/-- Lean now checks for native computation by default. -/
+@[deprecated "this option has no effect. Lean now checks for native computation by default"
+  (since := "2026-08-28")]
+public register_option linter.style.nativeDecide : Bool := {
+  defValue := false
+  descr := "deprecated: Lean now checks for native computation by default"
 }
 
 /-- The option `linter.style.includeStr` of the deprecated syntax linter flags usages of the
@@ -81,13 +82,6 @@ track the file that it reads. -/
 public register_option linter.style.includeStr : Bool := {
   defValue := false
   descr := "enable the `include_str` linter"
-}
-
-/-- Deprecated in favor of `linter.style.native`. -/
-@[deprecated linter.style.native (since := "2026-08-28")]
-public register_option linter.style.nativeDecide : Bool := {
-  defValue := false
-  descr := "deprecated: use the `linter.style.native` option instead"
 }
 
 /--
@@ -124,20 +118,6 @@ def getSetOptionMaxHeartbeatsComment : Syntax → Option (Name × Nat × Substri
         some default
   | _ => none
 
-/-- Whether the config item `stx` enables the `native` option. This may have false negatives for
-`(config := term)` syntax if `term` is not of the form `{..., native := true, ...}`. -/
-def usesNativeConfig : Syntax → Bool
-  | `(Parser.Term.configItem|   +native)
-  | `(Parser.Tactic.configItem| +native) => true
-  | `(Parser.Term.configItem|   (native := true))
-  | `(Parser.Tactic.configItem| (native := true)) => true
-  | `(Parser.Term.configItem|   (config := {$t:structInstField,*}))
-  | `(Parser.Tactic.configItem| (config := {$t:structInstField,*})) =>
-    t.getElems.any fun
-      | `(Parser.Term.structInstField| native := true) => true
-      | _ => false
-  | _ => false
-
 /-- `getDeprecatedSyntax t` returns all usages of deprecated syntax in the input syntax `t`. -/
 partial
 def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageData)
@@ -148,17 +128,6 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
       rargs.push (kind, stx,
         "The `admit` tactic is discouraged: \
          please strongly consider using the synonymous `sorry` instead.")
-    | ``Parser.Term.configItem | ``Parser.Tactic.configItem =>
-      if usesNativeConfig stx then
-        rargs.push (kind, stx, m!"Using `+native` is not allowed in mathlib: \
-          because it trusts the entire Lean compiler (not just the Lean kernel), \
-          it could quite possibly be used to prove `{.ofConstName ``False}`.")
-      else
-        rargs
-    | ``Lean.Parser.Tactic.nativeDecide =>
-      rargs.push (kind, stx, m!"Using `native_decide` is not allowed in mathlib: \
-        because it trusts the entire Lean compiler (not just the Lean kernel), \
-        it could quite possibly be used to prove `{.ofConstName ``False}`.")
     | ``Lean.includeStr =>
       rargs.push (kind, stx, m!"Using `include_str` is not allowed in mathlib.\n\n\
         This is because the cache and Lake only track the Lean imports of any given module. \
@@ -184,15 +153,11 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
     | _ => rargs
   | _ => default
 
--- TODO: Remove this `set_option` with `linter.style.nativeDecide`.
-set_option linter.deprecated false in
 /--
 The deprecated syntax linter flags usages of deprecated syntax and suggests
 replacement syntax. For each individual case, linting can be turned on or off separately.
 
 * `admit`, superseded by `sorry` (controlled by `linter.style.admit`)
-* `native_decide` and any config setting `+native`, which trust the Lean compiler
-  (controlled by `linter.style.native`)
 * `include_str`, which reads a file that the Mathlib cache and Lake would not track
   (controlled by `linter.style.includeStr`)
 * `set_option maxHeartbeats`, should contain an explanatory comment
@@ -201,10 +166,7 @@ replacement syntax. For each individual case, linting can be turned on or off se
 def deprecatedSyntaxLinter : Linter where run stx := do
   unless getLinterValue linter.style.admit (← getLinterOptions) ||
       getLinterValue linter.style.includeStr (← getLinterOptions) ||
-      getLinterValue linter.style.maxHeartbeats (← getLinterOptions) ||
-      getLinterValue linter.style.native (← getLinterOptions) ||
-      -- TODO: Remove this line with `linter.style.nativeDecide`.
-      getLinterValue linter.style.nativeDecide (← getLinterOptions) do
+      getLinterValue linter.style.maxHeartbeats (← getLinterOptions) do
     return
   if (← MonadState.get).messages.hasErrors then
     return
@@ -218,15 +180,6 @@ def deprecatedSyntaxLinter : Linter where run stx := do
     for (kind, stx', msg) in deprecations do
       match kind with
       | ``Lean.Parser.Tactic.tacticAdmit => Linter.logLintIf linter.style.admit stx' msg
-      | ``Lean.Parser.Tactic.nativeDecide
-      | ``Parser.Term.configItem | ``Parser.Tactic.configItem => do
-        -- TODO: this block should be removed when `linter.style.nativeDecide` is removed and
-        -- replaced with just `Linter.logLint linter.style.native stx' msg`
-        let options ← getLinterOptions
-        if getLinterValue linter.style.native options then
-          Linter.logLint linter.style.native stx' msg
-        else if getLinterValue linter.style.nativeDecide options then
-          Linter.logLint linter.style.nativeDecide stx' msg
       | ``Lean.includeStr => Linter.logLintIf linter.style.includeStr stx' msg
       | `MaxHeartbeats => Linter.logLintIf linter.style.maxHeartbeats stx' msg
       | _ => continue) stx

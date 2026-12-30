@@ -44,7 +44,7 @@ is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 * {cite "lam1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
 
@@ -293,7 +293,7 @@ theorem IsNoetherian.disjoint_partialSups_eventually_bot
   suffices t : ∃ n : ℕ, ∀ m, n ≤ m → f (m + 1) = ⊥ by
     obtain ⟨n, w⟩ := t
     use n + 1
-    rintro (_ | m) p
+    rintro (- | m) p
     · cases p
     · apply w
       exact Nat.succ_le_succ_iff.mp p

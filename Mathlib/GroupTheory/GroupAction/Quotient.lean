@@ -99,9 +99,14 @@ theorem Quotient.smul_coe [QuotientAction X H] (b : X) (g : G) :
     b • (g : G ⧸ H) = (↑(b • g) : G ⧸ H) :=
   rfl
 
+@[to_additive]
+protected theorem _root_.QuotientGroup.smul_eq_mul [H.Normal] (b : G) (g : G ⧸ H) :
+    b • g = b * g :=
+  rfl
+
 @[to_additive (attr := simp)]
 theorem Quotient.mk_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) :
-    QuotientGroup.mk (b • q.out) = b • q := by rw [← Quotient.smul_mk, QuotientGroup.out_eq']
+    QuotientGroup.mk (b • q.out) = b • q := by rw [← Quotient.smul_mk, QuotientGroup.out_eq]
 
 @[to_additive]
 theorem Quotient.coe_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) : ↑(b • q.out) = b • q := by
@@ -109,7 +114,7 @@ theorem Quotient.coe_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) : ↑(b
 
 theorem _root_.QuotientGroup.out_conj_pow_minimalPeriod_mem (g : G) (q : G ⧸ H) :
     q.out⁻¹ * g ^ Function.minimalPeriod (g • ·) q * q.out ∈ H := by
-  rw [mul_assoc, ← QuotientGroup.eq, QuotientGroup.out_eq', ← smul_eq_mul, Quotient.mk_smul_out,
+  rw [mul_assoc, ← QuotientGroup.eq, QuotientGroup.out_eq, ← smul_eq_mul, Quotient.mk_smul_out,
     eq_comm, pow_smul_eq_iff_minimalPeriod_dvd]
 
 end QuotientAction
@@ -165,7 +170,7 @@ theorem injective_ofQuotientStabilizer : Function.Injective (ofQuotientStabilize
       change (g₁⁻¹ * g₂) • x = x
       rw [mul_smul, ← H, inv_smul_smul]
 
-/-- **Orbit-stabilizer theorem**. -/
+/-- *Orbit-stabilizer theorem*. -/
 @[to_additive /-- Orbit-stabilizer theorem. -/]
 noncomputable def orbitEquivQuotientStabilizer (b : X) : orbit G b ≃ G ⧸ stabilizer G b :=
   Equiv.symm <|
@@ -202,14 +207,14 @@ variable (X)
 
 local notation "Ω" => Quotient <| orbitRel G X
 
-/-- **Class formula** : let `G` be a group acting on `X` and let `φ` be a function mapping each
+/-- *Class formula* : let `G` be a group acting on `X` and let `φ` be a function mapping each
 orbit of `X` under this action (that is, each element of the quotient of `G` by the relation
 `orbitRel G X`) to an element in this orbit. We provide a  (noncomputable) bijection between `X`
 and the disjoint union of `G/Stab(φ(ω))` over all orbits `ω : Ω`. In most cases you'll want `φ`
 to be `Quotient.out`, so we provide `MulAction.selfEquivSigmaOrbitsQuotientStabilizer'` as a
 special case. -/
 @[to_additive
-    /-- **Class formula** : let `G` be an additive group acting on `X` and let `φ` be a function
+    /-- *Class formula* : let `G` be an additive group acting on `X` and let `φ` be a function
     mapping each orbit of `X` under this action (that is, each element of the quotient of `X` by
     the relation `orbitRel G X`) to an element in this orbit. This definition is a (noncomputable)
     bijection between `X` and the disjoint union of `G/Stab(φ(ω))` over all orbits `ω : Ω`. In
@@ -224,19 +229,19 @@ noncomputable def selfEquivSigmaOrbitsQuotientStabilizer' {φ : Ω → X}
         (Set.equivOfEq <| orbitRel.Quotient.orbit_eq_orbit_out _ hφ).trans <|
           orbitEquivQuotientStabilizer G (φ ω)
 
-/-- **Class formula**. This is a special case of
+/-- *Class formula*. This is a special case of
 `MulAction.self_equiv_sigma_orbits_quotient_stabilizer'` with `φ = Quotient.out`. -/
 @[to_additive
-      /-- **Class formula**. This is a special case of
+      /-- *Class formula*. This is a special case of
       `AddAction.self_equiv_sigma_orbits_quotient_stabilizer'` with `φ = Quotient.out`. -/]
 noncomputable def selfEquivSigmaOrbitsQuotientStabilizer : X ≃ Σ ω : Ω, G ⧸ stabilizer G ω.out :=
   selfEquivSigmaOrbitsQuotientStabilizer' G X Quotient.out_eq'
 
-/-- **Burnside's lemma** : a (noncomputable) bijection between the disjoint union of all
+/-- *Burnside's lemma* : a (noncomputable) bijection between the disjoint union of all
 `{x ∈ X | g • x = x}` for `g ∈ G` and the product `G × Ω`, where `G` is a group acting on `X`
 and `Ω = X/G` denotes the quotient of `X` by the relation `orbitRel G X`. -/
 @[to_additive AddAction.sigmaFixedByEquivOrbitsProdAddGroup
-      /-- **Burnside's lemma** : a (noncomputable) bijection between the disjoint union of all
+      /-- *Burnside's lemma* : a (noncomputable) bijection between the disjoint union of all
       `{x ∈ X | g • x = x}` for `g ∈ G` and the product `G × Ω`, where `G` is an additive group
       acting on `X` and `Ω = X/G` denotes the quotient of `X` by the relation `orbitRel G X`. -/]
 noncomputable def sigmaFixedByEquivOrbitsProdGroup : (Σ g : G, fixedBy X g) ≃ Ω × G :=
@@ -258,11 +263,11 @@ noncomputable def sigmaFixedByEquivOrbitsProdGroup : (Σ g : G, fixedBy X g) ≃
     _ ≃ Σ _ : Ω, G := Equiv.sigmaCongrRight fun ω => orbitProdStabilizerEquivGroup G ω.out
     _ ≃ Ω × G := Equiv.sigmaEquivProd Ω G
 
-/-- **Burnside's lemma** : given a finite group `G` acting on a type `X`, the sum the orders of the
+/-- *Burnside's lemma* : given a finite group `G` acting on a type `X`, the sum the orders of the
 stabilisers coincides with the number of orbits multiplied by the order of `G`. -/
 @[to_additive (attr := wikidata Q1330377)
       AddAction.sum_card_fixedBy_eq_card_orbits_mul_card_addGroup
-      /-- **Burnside's lemma** : given a finite additive group `G` acting on a type `X`,
+      /-- *Burnside's lemma* : given a finite additive group `G` acting on a type `X`,
       the sum the orders of the stabilisers coincides with the number of orbits multiplied by the
       order of `G`. -/]
 theorem sum_card_fixedBy_eq_card_orbits_mul_card_group [Fintype G] [∀ g : G, Fintype <| fixedBy X g]
@@ -275,7 +280,7 @@ instance isPretransitive_quotient (G) [Group G] (H : Subgroup G) : IsPretransiti
   exists_smul_eq := by
     { rintro ⟨x⟩ ⟨y⟩
       refine ⟨y * x⁻¹, QuotientGroup.eq.mpr ?_⟩
-      simp only [smul_eq_mul, H.one_mem, inv_mul_cancel, inv_mul_cancel_right]}
+      simp [H.one_mem]}
 
 variable {G}
 

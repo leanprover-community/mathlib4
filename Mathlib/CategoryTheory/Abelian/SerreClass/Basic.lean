@@ -8,8 +8,6 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 
-import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
-
 /-!
 # Serre classes
 
@@ -24,7 +22,7 @@ and is closed under subobjects, quotients and extensions.
 
 ## References
 
-* {cite "serre1958"}[Jean-Pierre Serre, _Groupes d'homotopie et classes de groupes abéliens_]
+* {cite "serre1958"}[J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_]
 -/
 
 public section
