@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
+
 /-!
 # Basic properties of Haar measures on real vector spaces
 -/
@@ -16,8 +18,8 @@ public section
 
 noncomputable section
 
-open Function Filter Inv MeasureTheory.Measure Module Set TopologicalSpace
-open scoped NNReal ENNReal Pointwise Topology
+open MeasureTheory.Measure Module Set TopologicalSpace
+open scoped Pointwise Topology
 
 namespace MeasureTheory
 

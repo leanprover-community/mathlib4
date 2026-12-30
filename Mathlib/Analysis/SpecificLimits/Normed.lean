@@ -29,7 +29,7 @@ well as such computations in `ℝ` when the natural proof passes through a fact 
 
 noncomputable section
 
-open Set Function Filter Finset Metric Module Asymptotics Nat
+open Set Function Filter Finset Metric Asymptotics Nat
 
 open scoped Topology Ring
 
@@ -328,7 +328,7 @@ instance [CompleteSpace R] : HasSummableGeomSeries R where
   summable_geometric_of_norm_lt_one x hx := by
     have h1 : Summable fun n : ℕ ↦ ‖x‖ ^ (n + 1) :=
       summable_nat_add_iff 1 |>.mpr <| summable_geometric_of_lt_one (norm_nonneg _) hx
-    refine h1.of_norm_bounded_eventually_nat <| .of_forall <| norm_iterate_mul_le x
+    exact h1.of_norm_bounded_eventually_nat <| .of_forall <| norm_iterate_mul_le x
 
 protected theorem Summable.add_geom_series_mul_self {x : R} (h : Summable ((· * x)^[·] x)) :
     x + (∑' i : ℕ, (· * x)^[i] x) * x = (∑' i : ℕ, (· * x)^[i] x) := by
@@ -847,7 +847,7 @@ theorem NormedAddCommGroup.cauchy_series_of_le_geometric'' {C : ℝ} {u : ℕ �
 /-- The term norms of any convergent series are bounded by a constant. -/
 lemma exists_norm_le_of_cauchySeq (h : CauchySeq fun n ↦ ∑ k ∈ range n, f k) :
     ∃ C, ∀ n, ‖f n‖ ≤ C := by
-  obtain ⟨b, ⟨_, key, _⟩⟩ := cauchySeq_iff_le_tendsto_0.mp h
+  obtain ⟨b, ⟨-, key, -⟩⟩ := cauchySeq_iff_le_tendsto_0.mp h
   refine ⟨b 0, fun n ↦ ?_⟩
   simpa only [dist_partial_sum'] using key n (n + 1) 0 zero_le zero_le
 
@@ -1141,7 +1141,7 @@ open Bornology
 
 variable {K E : Type*}
 
-section NormedAddCommGroup
+section SeminormedAddCommGroup
 variable [SeminormedRing K] [SeminormedAddCommGroup E]
 variable [Module K E] [NormSMulClass K E]
 
@@ -1173,7 +1173,23 @@ lemma tendsto_smul_congr_of_tendsto_left_cobounded_of_isBoundedUnder
   · rw [← tendsto_zero_iff_norm_tendsto_zero]
     exact tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded hmul.norm.isBoundedUnder_le hf₁
 
-end NormedAddCommGroup
+end SeminormedAddCommGroup
+
+lemma Filter.Tendsto.cobounded_smul_nhds
+    [SeminormedRing K] [NormedAddCommGroup E] [Module K E] [NormSMulClass K E]
+    {f : α → K} {g : α → E} {l : Filter α} {x : E}
+    (hf : Tendsto f l (cobounded K)) (hg : Tendsto g l (𝓝 x)) (hx : x ≠ 0) :
+    Tendsto (f • g) l (cobounded E) := by
+  simp only [← tendsto_norm_atTop_iff_cobounded, Pi.smul_apply', norm_smul] at *
+  exact hf.atTop_mul_pos (by simpa) hg.norm
+
+lemma Filter.Tendsto.nhds_smul_cobounded
+    [NormedRing K] [SeminormedAddCommGroup E] [Module K E] [NormSMulClass K E]
+    {f : α → K} {g : α → E} {l : Filter α} {x : K}
+    (hf : Tendsto f l (𝓝 x)) (hg : Tendsto g l (cobounded E)) (hx : x ≠ 0) :
+    Tendsto (f • g) l (cobounded E) := by
+  simp only [← tendsto_norm_atTop_iff_cobounded, Pi.smul_apply', norm_smul] at *
+  exact hf.norm.pos_mul_atTop (by simpa) hg
 
 section Floor
 

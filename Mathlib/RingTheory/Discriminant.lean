@@ -51,8 +51,6 @@ then `trace A B = 0` by definition, so `discr A b = 0` for any `b`.
 
 universe u v w z
 
-open scoped Matrix
-
 open Matrix Module Fintype Polynomial Finset
 
 namespace Algebra
@@ -267,7 +265,7 @@ theorem discr_mul_isIntegral_mem_adjoin [Algebra.IsSeparable K L] [IsIntegrallyC
     rw [← smul_assoc, ← hr, algebraMap_smul]
     refine Subalgebra.smul_mem _ ?_ _
     rw [B.basis_eq_pow i]
-    exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton _)) _
+    exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton_self _)) _
   intro i
   rw [← H, ← mulVec_smul] at cramer
   replace cramer := congr((mulVec (traceMatrix K B.basis)⁻¹) $cramer)

@@ -599,7 +599,7 @@ theorem ContDiffWithinAt.hasFDerivWithinAt_nhds {f : E → F → G} {g : E → F
     ⟨(fun z => (z, g z)) ⁻¹' v ∩ insert x₀ s, ?_, inter_subset_right, fun z =>
       (f' (z, g z)).comp (ContinuousLinearMap.inr 𝕜 E F), ?_, ?_⟩
   · refine inter_mem ?_ self_mem_nhdsWithin
-    have := mem_of_mem_nhdsWithin (mem_insert _ _) hv
+    have := mem_of_mem_nhdsWithin (mem_insert_self _ _) hv
     refine mem_nhdsWithin_insert.mpr ⟨this, ?_⟩
     refine (continuousWithinAt_id.prodMk hg.continuousWithinAt).preimage_mem_nhdsWithin' ?_
     rw [← nhdsWithin_le_iff] at hst hv ⊢

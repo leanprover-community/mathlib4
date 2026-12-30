@@ -17,10 +17,9 @@ public section
 
 suppress_compilation
 
-open Filter hiding map_smul
-open scoped NNReal Topology Uniformity ENNReal
+open scoped NNReal Topology ENNReal
 open Metric ContinuousLinearMap
-open Set Real
+open Set
 
 variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*}
 
@@ -165,6 +164,43 @@ protected theorem lipschitzWith (e : E ≃SL[σ₁₂] F) : LipschitzWith ‖(e 
 @[deprecated (since := "2026-08-16")] alias lipschitz := lipschitzWith
 
 end ContinuousLinearEquiv
+
+namespace ContinuousLinearMap
+
+/-- A continuous linear map sufficiently close to an antilipschitz one is antilipschitz. -/
+theorem antilipschitzWith_of_nnNorm_sub_lt {f g : E →SL[σ₁₂] F} {K : ℝ≥0}
+    (hf : AntilipschitzWith K f) (hfg : ‖g - f‖₊ < K⁻¹) :
+    AntilipschitzWith (K⁻¹ - ‖g - f‖₊)⁻¹ g :=
+  hf.add_sub_lipschitzWith (g - f).lipschitzWith hfg
+
+/-- If a continuous linear map `f` is antilipschitz with constant `K`, then for every `K' > K` all
+continuous linear maps in a neighbourhood of `f` are antilipschitz with constant `K'`. -/
+theorem eventually_nhds_antilipschitzWith {f : E →SL[σ₁₂] F} {K K' : ℝ≥0} (hK : K < K')
+    (hf : AntilipschitzWith K f) : ∀ᶠ g : E →SL[σ₁₂] F in 𝓝 f, AntilipschitzWith K' g := by
+  obtain ⟨L, hKL, hLK'⟩ := exists_between hK
+  have hL : 0 < L := hKL.pos
+  have hr : 0 < L⁻¹ - K'⁻¹ := tsub_pos_of_lt ((inv_lt_inv₀ (hL.trans hLK') hL).2 hLK')
+  filter_upwards [ball_mem_nhds f (NNReal.coe_pos.2 hr)] with g hg
+  have hg : ‖g - f‖₊ < L⁻¹ - K'⁻¹ := mem_ball_iff_norm.1 hg
+  exact (antilipschitzWith_of_nnNorm_sub_lt (hf.mono hKL.le) (hg.trans_le tsub_le_self)).mono <|
+    inv_le_of_inv_le₀ (hL.trans hLK') (le_tsub_of_add_le_right (lt_tsub_iff_left.1 hg).le)
+
+/-- If all maps in a compact set `S` of continuous linear maps are antilipschitz, then all maps in
+a neighbourhood of `S` are antilipschitz with a common constant. -/
+theorem exists_eventually_nhdsSet_antilipschitzWith {S : Set (E →SL[σ₁₂] F)}
+    (hS : IsCompact S) (h : ∀ f ∈ S, ∃ K, AntilipschitzWith K f) :
+    ∃ K, ∀ᶠ g : E →SL[σ₁₂] F in 𝓝ˢ S, AntilipschitzWith K g := by
+  have hmono : Monotone fun K : ℝ≥0 ↦ interior {g : E →SL[σ₁₂] F | AntilipschitzWith K g} :=
+    fun _ _ hK ↦ interior_mono fun _ hg ↦ hg.mono hK
+  have hcover : S ⊆ ⋃ K : ℝ≥0, interior {g : E →SL[σ₁₂] F | AntilipschitzWith K g} := by
+    intro f hf
+    obtain ⟨K, hK⟩ := h f hf
+    exact mem_iUnion.2 ⟨K + 1, mem_interior_iff_mem_nhds.2 <|
+      eventually_nhds_antilipschitzWith (lt_add_one K) hK⟩
+  obtain ⟨K, hK⟩ := hS.elim_directed_cover _ (fun _ ↦ isOpen_interior) hcover hmono.directed_le
+  exact ⟨K, subset_interior_iff_mem_nhdsSet.1 hK⟩
+
+end ContinuousLinearMap
 
 end NontriviallySemiNormed
 

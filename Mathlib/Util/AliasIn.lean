@@ -36,7 +36,7 @@ alias Foo.Bar.d := A.B.C.d
 -/
 syntax (name := aliasIn) "alias_in " ident (ppSpace num)? : attr
 
-open Lean Meta Elab Command
+open Lean Elab Command
 @[inherit_doc aliasIn]
 initialize registerBuiltinAttribute {
     name := `aliasIn

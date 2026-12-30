@@ -35,8 +35,6 @@ public section
 
 universe u
 
-open scoped Polynomial
-
 open ContinuousLinearMap (smulRight)
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {s : Set 𝕜}

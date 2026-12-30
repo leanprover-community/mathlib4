@@ -27,8 +27,8 @@ It closes the goal at non-structural parts with `rfl` and the goal at structural
 
 public meta section
 
-open Lean Meta Elab
-open CategoryTheory Mathlib.Tactic.BicategoryLike
+open Lean Meta
+open CategoryTheory
 
 namespace Mathlib.Tactic.BicategoryLike
 

@@ -20,7 +20,7 @@ universe u v
 
 namespace CategoryTheory
 
-open Category MonoidalCategory
+open MonoidalCategory
 
 namespace MonoidalClosed
 

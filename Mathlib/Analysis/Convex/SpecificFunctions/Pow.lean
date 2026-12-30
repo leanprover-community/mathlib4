@@ -66,7 +66,7 @@ end NNReal
 
 namespace Real
 
-open NNReal
+open scoped NNReal
 
 lemma strictConcaveOn_rpow {p : ℝ} (hp₀ : 0 < p) (hp₁ : p < 1) :
     StrictConcaveOn ℝ (Set.Ici 0) fun x : ℝ ↦ x ^ p := by

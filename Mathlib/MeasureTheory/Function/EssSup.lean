@@ -31,7 +31,7 @@ sense). We do not define that quantity here, which is simply the supremum of a m
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory Set TopologicalSpace
+open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal NNReal
 
 variable {α β : Type*} {m : MeasurableSpace α} {μ ν : Measure α}

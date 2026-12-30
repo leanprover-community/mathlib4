@@ -147,9 +147,9 @@ lemma Continuous.invFun {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 end PartialEquiv
 
-open Set Filter Function PartialEquiv
+open Set Filter Function
 
-open scoped Manifold Topology ContDiff
+open scoped Manifold ContDiff
 
 /-! ### Models with corners. -/
 
@@ -448,8 +448,6 @@ protected theorem locallyCompactSpace [LocallyCompactSpace E] (I : ModelWithCorn
   rintro x s ⟨-, hsc⟩
   exact (hsc.inter_right I.isClosed_range).image I.continuous_symm
 
-open TopologicalSpace
-
 protected theorem secondCountableTopology [SecondCountableTopology E] (I : ModelWithCorners 𝕜 E H) :
     SecondCountableTopology H :=
   I.isClosedEmbedding.isEmbedding.secondCountableTopology
@@ -486,7 +484,7 @@ end
 
 section ModelWithCornersProd
 
-/-- Given two model_with_corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
+/-- Given two models with corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
 corners `I.prod I'` on `(E × E', ModelProd H H')`. This appears in particular for the manifold
 structure on the tangent bundle to a manifold modelled on `(E, H)`: it will be modelled on
 `(E × E, H × E)`. See {library_note}`Manifold type tags` for explanation about `ModelProd H H'`
@@ -501,7 +499,7 @@ def ModelWithCorners.prod {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Ty
     toFun := fun x => (I x.1, I' x.2)
     invFun := fun x => (I.symm x.1, I'.symm x.2)
     source := { x | x.1 ∈ I.source ∧ x.2 ∈ I'.source }
-    source_eq := by simp only [ofPred_true, mfld_simps]
+    source_eq := by simp [mfld_simps]
     convex_range' := by
       have : range (fun (x : ModelProd H H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
       rw [this, Set.range_prodMap]
@@ -524,7 +522,7 @@ def ModelWithCorners.pi {𝕜 : Type u} [NontriviallyNormedField 𝕜] {ι : Typ
     [∀ i, TopologicalSpace (H i)] (I : ∀ i, ModelWithCorners 𝕜 (E i) (H i)) :
     ModelWithCorners 𝕜 (∀ i, E i) (ModelPi H) where
   toPartialEquiv := PartialEquiv.pi fun i => (I i).toPartialEquiv
-  source_eq := by simp only [pi_univ, mfld_simps]
+  source_eq := by simp [mfld_simps]
   convex_range' := by
     rw [PartialEquiv.pi_apply, Set.range_piMap]
     split_ifs with h
@@ -645,7 +643,7 @@ def contDiffPregroupoid : Pregroupoid H where
     rintro x ⟨_, hx2⟩
     rcases mem_range.1 hx2 with ⟨y, hy⟩
     rw [← hy]
-    simp only [mfld_simps]
+    simp [mfld_simps]
   locality {f u} _ H := by
     apply contDiffOn_of_locally_contDiffOn
     rintro y ⟨hy1, hy2⟩
@@ -1001,8 +999,6 @@ theorem Topology.IsOpenEmbedding.isManifold_singleton {𝕜 E H : Type*}
   (h.toOpenPartialHomeomorph f).isManifold_singleton (by simp)
 
 namespace TopologicalSpace.Opens
-
-open TopologicalSpace
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω}

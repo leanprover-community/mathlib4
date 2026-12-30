@@ -288,8 +288,8 @@ theorem compProd_restrict {s : Set β} {t : Set γ} (hs : MeasurableSet s) (ht :
     classical
     rw [Set.indicator_apply]
     split_ifs with h
-    · simp only [h, true_and, Set.inter_def, Set.mem_ofPred]
-    · simp only [h, false_and, and_false, Set.ofPred_false, measure_empty]
+    · simp [h, Set.inter_def]
+    · simp [h]
   simp_rw [this]
   rw [lintegral_indicator hs]
 
@@ -547,8 +547,6 @@ lemma comapRight_compProd_id_prod {δ : Type*} {mδ : MeasurableSpace δ}
   · exact (MeasurableEmbedding.id.prodMap hf).measurableSet_image.mpr ht
 
 end CompositionProduct
-
-open scoped ProbabilityTheory
 
 section FstSnd
 

@@ -50,7 +50,6 @@ Notes:
 -/
 syntax "polyrith" (&" only")? (" [" term,* "]")? : tactic
 
-open Tactic
 elab_rules : tactic
   | `(tactic| polyrith $[only]? $[[$hyps,*]]?) => do
     throwError "`polyrith` is no longer available, \
