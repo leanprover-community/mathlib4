@@ -51,7 +51,7 @@ theorem not_prime_zero : ¬ Prime 0
 /--
 A copy of `not_prime_zero` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+See {url}`https://github.com/leanprover-community/aesop/issues/197` for an explanation.
 -/
 @[aesop safe destruct] theorem prime_zero_false : Prime 0 → False :=
   not_prime_zero
@@ -62,7 +62,7 @@ theorem not_prime_one : ¬ Prime 1
 /--
 A copy of `not_prime_one` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+See {url}`https://github.com/leanprover-community/aesop/issues/197` for an explanation.
 -/
 @[aesop safe destruct] theorem prime_one_false : Prime 1 → False :=
   not_prime_one
@@ -120,7 +120,7 @@ theorem prime_def_lt' {p : ℕ} : Prime p ↔ 2 ≤ p ∧ ∀ m, 2 ≤ m → m <
     and_congr_right fun p2 =>
       forall_congr' fun m =>
         ⟨fun h m2 l d => not_lt_of_ge m2 ((h l d).symm ▸ by decide), fun h l d => by
-          rcases m with (_ | _ | m)
+          rcases m with (- | - | m)
           · omega
           · rfl
           · exact (h (le_add_left 2 m) l).elim d⟩
@@ -275,7 +275,7 @@ private theorem minFac_has_prop {n : ℕ} (n1 : n ≠ 1) : minFacProp n (minFac 
   · simp [n0, minFacProp]
   have n2 : 2 ≤ n := by
     revert n0 n1
-    rcases n with (_ | _ | _) <;> simp [succ_le_succ]
+    rcases n with (- | - | -) <;> simp [succ_le_succ]
   simp only [minFac_eq]
   by_cases d2 : 2 ∣ n <;> simp only [d2, ↓reduceIte]
   · exact ⟨le_rfl, d2, fun k k2 _ => k2⟩
@@ -448,7 +448,7 @@ instance instDecidablePredIrreducible : DecidablePred (Irreducible : ℕ → Pro
 /-- The type of prime numbers -/
 def Primes :=
   { p : ℕ // p.Prime }
-  deriving DecidableEq
+  deriving DecidableEq, LinearOrder
 
 namespace Primes
 

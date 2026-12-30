@@ -408,7 +408,7 @@ theorem exists_null_frontier_thickening (μ : Measure Ω) [SFinite μ] (s : Set 
 theorem exists_null_frontiers_thickening (μ : Measure Ω) [SFinite μ] (s : Set Ω) :
     ∃ rs : ℕ → ℝ,
       Tendsto rs atTop (𝓝 0) ∧ ∀ n, 0 < rs n ∧ μ (frontier (Metric.thickening (rs n) s)) = 0 := by
-  rcases exists_seq_strictAnti_tendsto (0 : ℝ) with ⟨Rs, ⟨_, ⟨Rs_pos, Rs_lim⟩⟩⟩
+  rcases exists_seq_strictAnti_tendsto (0 : ℝ) with ⟨Rs, ⟨-, ⟨Rs_pos, Rs_lim⟩⟩⟩
   have obs := fun n : ℕ => exists_null_frontier_thickening μ s (Rs_pos n)
   refine ⟨fun n : ℕ => (obs n).choose, ⟨?_, ?_⟩⟩
   · exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds Rs_lim
@@ -803,7 +803,7 @@ lemma ProbabilityMeasure.exists_lt_measure_biUnion_of_isOpen
   obtain ⟨T, TS, T_count, hT⟩ : ∃ T : Set (Set Ω), T ⊆ S ∧ T.Countable ∧ ⋃ t ∈ T, t = G := by
     have : ∀ (x : G), ∃ s ∈ S, s ∈ 𝓝 (x : Ω) ∧ s ⊆ G := fun x ↦ h G hG x x.property
     choose! s hsS hs_nhds hsG using this
-    rcases TopologicalSpace.isOpen_iUnion_countable (fun i ↦ interior (s i))
+    rcases exists_countable_biUnion_eq_iUnion_of_isOpen (U := fun i ↦ interior (s i))
       (fun i ↦ isOpen_interior) with ⟨T₀, T₀_count, hT₀⟩
     refine ⟨s '' T₀, by grind, T₀_count.image s, ?_⟩
     refine Subset.antisymm (by simp; grind) ?_

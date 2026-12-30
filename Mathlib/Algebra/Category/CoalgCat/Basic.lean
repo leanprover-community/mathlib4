@@ -110,19 +110,19 @@ lemma hom_ext {M N : CoalgCat.{v} R} (f g : M ⟶ N) (h : f.toCoalgHom = g.toCoa
     Hom.toCoalgHom (𝟙 M) = CoalgHom.id _ _ :=
   rfl
 
-instance hasForgetToModule : HasForget₂ (CoalgCat R) (ModuleCat R) where
+instance hasForgetToModule : HasForget₂ (CoalgCat R) (ModuleCat.{v} R) where
   forget₂ :=
     { obj := fun M => ↧M
       map := fun f => ⇓f.toCoalgHom.toLinearMap }
 
 @[simp]
 theorem forget₂_obj (X : CoalgCat R) :
-    (forget₂ (CoalgCat R) (ModuleCat R)).obj X = ↧X :=
+    (forget₂ (CoalgCat R) (ModuleCat.{v} R)).obj X = ↧X :=
   rfl
 
 @[simp]
 theorem forget₂_map (X Y : CoalgCat R) (f : X ⟶ Y) :
-    (forget₂ (CoalgCat R) (ModuleCat R)).map f = ⇓f.toCoalgHom :=
+    (forget₂ (CoalgCat R) (ModuleCat.{v} R)).map f = ⇓f.toCoalgHom :=
   rfl
 
 end CoalgCat

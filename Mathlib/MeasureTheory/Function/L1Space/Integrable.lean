@@ -601,7 +601,7 @@ theorem Integrable.abs {β}
 
 -- TODO: generalise the following lemmas to eNorm classes
 
-/-- **Hölder's inequality for integrable functions**: the scalar multiplication of an integrable
+/-- *Hölder's inequality for integrable functions*: the scalar multiplication of an integrable
 vector-valued function by a scalar function with finite essential supremum is integrable. -/
 theorem Integrable.essSup_smul {R : Type*} [NormedRing R] [Module R β] [IsBoundedSMul R β]
     {f : α → β} (hf : Integrable f μ) {g : α → R}

@@ -146,9 +146,6 @@ set_option backward.isDefEq.respectTransparency false in
 lemma of_specializingMap (H : (topologically @SpecializingMap).universally f) :
     ValuativeCriterion.Existence f := by
   rintro ⟨R, K, i₁, i₂, ⟨w⟩⟩
-  have : IsDomain (CommRingCat.of R) := ‹_›
-  have : ValuationRing (CommRingCat.of R) := ‹_›
-  let : Field (CommRingCat.of K) := ‹_›
   replace H := H (pullback.snd i₂ f) i₂ (pullback.fst i₂ f) (.of_hasPullback i₂ f)
   let lft := pullback.lift (Spec.map ⇓(algebraMap R K)) i₁ w.symm
   obtain ⟨x, h₁, h₂⟩ := @H (lft (closedPoint _)) _ (specializes_closedPoint (R := R) _)
@@ -227,13 +224,13 @@ protected lemma eq :
 
 end ValuativeCriterion.Existence
 
-/-- The **valuative criterion** for universally closed morphisms. -/
+/-- The *valuative criterion* for universally closed morphisms. -/
 @[stacks 01KF]
 lemma UniversallyClosed.eq_valuativeCriterion :
     universallyClosed = ValuativeCriterion.Existence ⊓ quasiCompact := by
   rw [universallyClosed_eq_universallySpecializing, ValuativeCriterion.Existence.eq]
 
-/-- The **valuative criterion** for universally closed morphisms. -/
+/-- The *valuative criterion* for universally closed morphisms. -/
 @[stacks 01KF]
 lemma UniversallyClosed.of_valuativeCriterion [QuasiCompact f]
     (hf : ValuativeCriterion.Existence f) : UniversallyClosed f := by
@@ -242,7 +239,7 @@ lemma UniversallyClosed.of_valuativeCriterion [QuasiCompact f]
 
 section Uniqueness
 
-/-- The **valuative criterion** for separated morphisms. -/
+/-- The *valuative criterion* for separated morphisms. -/
 @[stacks 01L0]
 lemma IsSeparated.of_valuativeCriterion [QuasiSeparated f]
     (hf : ValuativeCriterion.Uniqueness f) : IsSeparated f where
@@ -317,7 +314,7 @@ lemma IsSeparated.valuativeCriterion [IsSeparated f] : ValuativeCriterion.Unique
       @HasAffineProperty.iff_of_isAffine isClosedImmersion] at this
     exact this.right
 
-/-- The **valuative criterion** for separated morphisms. -/
+/-- The *valuative criterion* for separated morphisms. -/
 lemma IsSeparated.eq_valuativeCriterion :
     isSeparated = ValuativeCriterion.Uniqueness ⊓ quasiSeparated := by
   ext X Y f
@@ -326,7 +323,7 @@ lemma IsSeparated.eq_valuativeCriterion :
 
 end Uniqueness
 
-/-- The **valuative criterion** for proper morphisms. -/
+/-- The *valuative criterion* for proper morphisms. -/
 @[stacks 0BX5]
 lemma IsProper.eq_valuativeCriterion :
     isProper = ValuativeCriterion ⊓ quasiCompact ⊓ quasiSeparated ⊓ locallyOfFiniteType := by
@@ -337,7 +334,7 @@ lemma IsProper.eq_valuativeCriterion :
   change _ ∧ _ ∧ _ ∧ _ ∧ _ ↔ _ ∧ _ ∧ _ ∧ _ ∧ _
   tauto
 
-/-- The **valuative criterion** for proper morphisms. -/
+/-- The *valuative criterion* for proper morphisms. -/
 @[stacks 0BX5]
 lemma IsProper.of_valuativeCriterion [QuasiCompact f] [QuasiSeparated f] [LocallyOfFiniteType f]
     (H : ValuativeCriterion f) : IsProper f := by

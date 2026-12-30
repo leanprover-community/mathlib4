@@ -106,7 +106,7 @@ theorem reduce.not {p : Prop} :
       split_ifs with h <;> intro H
       · rw [H] at r
         exact @reduce.not _ L1 ((y, c) :: L2) L3 x' b' r
-      rcases L2 with (_ | ⟨a, L2⟩)
+      rcases L2 with (- | ⟨a, L2⟩)
       · injections; subst_vars
         simp at h
       · refine @reduce.not _ L1 L2 L3 x' b' ?_
@@ -283,9 +283,9 @@ lemma toWord_mul_sublist (x y : FreeGroup α) : (x * y).toWord <+ x.toWord ++ y.
   rw [this]
   exact FreeGroup.reduce.red
 
-/-- **Constructive Church-Rosser theorem** (compare `FreeGroup.Red.church_rosser`). -/
+/-- *Constructive Church-Rosser theorem* (compare `FreeGroup.Red.church_rosser`). -/
 @[to_additive
-/-- **Constructive Church-Rosser theorem** (compare `FreeAddGroup.Red.church_rosser`). -/]
+/-- *Constructive Church-Rosser theorem* (compare `FreeAddGroup.Red.church_rosser`). -/]
 def reduce.churchRosser (H12 : Red L₁ L₂) (H13 : Red L₁ L₃) : { L₄ // Red L₂ L₄ ∧ Red L₃ L₄ } :=
   ⟨reduce L₁, reduce.rev H12, reduce.rev H13⟩
 

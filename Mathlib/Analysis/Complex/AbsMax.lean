@@ -169,14 +169,14 @@ theorem norm_max_aux₃ {f : ℂ → F} {z w : ℂ} {r : ℝ} (hr : dist w z = r
 ### Maximum modulus principle for any codomain
 
 If we do not assume that the codomain is a strictly convex space, then we can only claim that the
-**norm** `‖f x‖` is locally constant.
+*norm* `‖f x‖` is locally constant.
 -/
 
 /-!
 Finally, we generalize the theorem from a disk in `ℂ` to a closed ball in any normed space.
 -/
 
-/-- **Maximum modulus principle** on a closed ball: if `f : E → F` is continuous on a closed ball,
+/-- *Maximum modulus principle* on a closed ball: if `f : E → F` is continuous on a closed ball,
 is complex differentiable on the corresponding open ball, and the norm `‖f w‖` takes its maximum
 value on the open ball at its center, then the norm `‖f w‖` is constant on the closed ball. -/
 theorem norm_eqOn_closedBall_of_isMaxOn {f : E → F} {z : E} {r : ℝ}
@@ -196,7 +196,7 @@ theorem norm_eqOn_closedBall_of_isMaxOn {f : E → F} {z : E} {r : ℝ}
   exact norm_max_aux₃ hr (hd.comp hde.diffContOnCl hball)
       (hz.comp_of_mapsTo hball (lineMap_apply_zero z w))
 
-/-- **Maximum modulus principle**: if `f : E → F` is complex differentiable on a set `s`, the norm
+/-- *Maximum modulus principle*: if `f : E → F` is complex differentiable on a set `s`, the norm
 of `f` takes it maximum on `s` at `z`, and `w` is a point such that the closed ball with center `z`
 and radius `dist w z` is included in `s`, then `‖f w‖ = ‖f z‖`. -/
 theorem norm_eq_norm_of_isMaxOn_of_ball_subset {f : E → F} {s : Set E} {z w : E}
@@ -204,7 +204,7 @@ theorem norm_eq_norm_of_isMaxOn_of_ball_subset {f : E → F} {s : Set E} {z w : 
     ‖f w‖ = ‖f z‖ :=
   norm_eqOn_closedBall_of_isMaxOn (hd.mono hsub) (hz.of_subset hsub) (mem_closedBall.2 le_rfl)
 
-/-- **Maximum modulus principle**: if `f : E → F` is complex differentiable in a neighborhood of `c`
+/-- *Maximum modulus principle*: if `f : E → F` is complex differentiable in a neighborhood of `c`
 and the norm `‖f z‖` has a local maximum at `c`, then `‖f z‖` is locally constant in a neighborhood
 of `c`. -/
 theorem norm_eventually_eq_of_isLocalMax {f : E → F} {c : E}
@@ -226,7 +226,7 @@ theorem isOpen_setOfPred_mem_nhds_and_isMaxOn_norm {f : E → F} {s : Set E}
 @[deprecated (since := "2026-07-09")]
 alias isOpen_setOf_mem_nhds_and_isMaxOn_norm := isOpen_setOfPred_mem_nhds_and_isMaxOn_norm
 
-/-- **Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
+/-- *Maximum modulus principle* on a connected set. Let `U` be a (pre)connected open set in a
 complex normed space. Let `f : E → F` be a function that is complex differentiable on `U`. Suppose
 that `‖f x‖` takes its maximum value on `U` at `c ∈ U`. Then `‖f x‖ = ‖f c‖` for all `x ∈ U`. -/
 theorem norm_eqOn_of_isPreconnected_of_isMaxOn {f : E → F} {U : Set E} {c : E}
@@ -247,7 +247,7 @@ theorem norm_eqOn_of_isPreconnected_of_isMaxOn {f : E → F} {U : Set E} {c : E}
       (And.intro hx)
   exact hc.subset_left_of_subset_union hVo hWo hdVW hUVW hVne
 
-/-- **Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
+/-- *Maximum modulus principle* on a connected set. Let `U` be a (pre)connected open set in a
 complex normed space.  Let `f : E → F` be a function that is complex differentiable on `U` and is
 continuous on its closure. Suppose that `‖f x‖` takes its maximum value on `U` at `c ∈ U`. Then
 `‖f x‖ = ‖f c‖` for all `x ∈ closure U`. -/
@@ -273,7 +273,7 @@ above twice: for `f` and for `(f · + f c)`.  Then we have `‖f w‖ = ‖f z�
 
 variable [StrictConvexSpace ℝ F]
 
-/-- **Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
+/-- *Maximum modulus principle* on a connected set. Let `U` be a (pre)connected open set in a
 complex normed space.  Let `f : E → F` be a function that is complex differentiable on `U`. Suppose
 that `‖f x‖` takes its maximum value on `U` at `c ∈ U`. Then `f x = f c` for all `x ∈ U`.
 
@@ -286,7 +286,7 @@ theorem eqOn_of_isPreconnected_of_isMaxOn_norm {f : E → F} {U : Set E} {c : E}
     norm_eqOn_of_isPreconnected_of_isMaxOn hc ho (hd.add_const _) hcU hm.norm_add_self hx
   eq_of_norm_eq_of_norm_add_eq H₁ <| by simp [H₂, SameRay.rfl.norm_add, H₁, Function.const]
 
-/-- **Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
+/-- *Maximum modulus principle* on a connected set. Let `U` be a (pre)connected open set in a
 complex normed space.  Let `f : E → F` be a function that is complex differentiable on `U` and is
 continuous on its closure. Suppose that `‖f x‖` takes its maximum value on `U` at `c ∈ U`. Then
 `f x = f c` for all `x ∈ closure U`. -/
@@ -296,7 +296,7 @@ theorem eqOn_closure_of_isPreconnected_of_isMaxOn_norm {f : E → F} {U : Set E}
   (eqOn_of_isPreconnected_of_isMaxOn_norm hc ho hd.differentiableOn hcU hm).of_subset_closure
     hd.continuousOn continuousOn_const subset_closure Subset.rfl
 
-/-- **Maximum modulus principle**. Let `f : E → F` be a function between complex normed spaces.
+/-- *Maximum modulus principle*. Let `f : E → F` be a function between complex normed spaces.
 Suppose that the codomain `F` is a strictly convex space, `f` is complex differentiable on a set
 `s`, `f` is continuous on the closure of `s`, the norm of `f` takes it maximum on `s` at `z`, and
 `w` is a point such that the closed ball with center `z` and radius `dist w z` is included in `s`,
@@ -308,7 +308,7 @@ theorem eq_of_isMaxOn_of_ball_subset {f : E → F} {s : Set E} {z w : E} (hd : D
     norm_eq_norm_of_isMaxOn_of_ball_subset (hd.add_const _) hz.norm_add_self hsub
   eq_of_norm_eq_of_norm_add_eq H₁ <| by simp [H₂, SameRay.rfl.norm_add, H₁]
 
-/-- **Maximum modulus principle** on a closed ball. Suppose that a function `f : E → F` from a
+/-- *Maximum modulus principle* on a closed ball. Suppose that a function `f : E → F` from a
 normed complex space to a strictly convex normed complex space has the following properties:
 
 * it is continuous on a closed ball `Metric.closedBall z r`,
@@ -345,7 +345,7 @@ lemma eq_const_of_exists_le [ProperSpace E] {f : E → F} {r b : ℝ}
   obtain ⟨w, hw, hw'⟩ := hr z hz
   exact hw'.trans (hx_max hw)
 
-/-- **Maximum modulus principle**: if `f : E → F` is complex differentiable in a neighborhood of `c`
+/-- *Maximum modulus principle*: if `f : E → F` is complex differentiable in a neighborhood of `c`
 and the norm `‖f z‖` has a local maximum at `c`, then `f` is locally constant in a neighborhood
 of `c`. -/
 theorem eventually_eq_of_isLocalMax_norm {f : E → F} {c : E}
@@ -378,7 +378,7 @@ function on a set to its values on the frontier of this set.
 
 variable [Nontrivial E]
 
-/-- **Maximum modulus principle**: if `f : E → F` is complex differentiable on a nonempty bounded
+/-- *Maximum modulus principle*: if `f : E → F` is complex differentiable on a nonempty bounded
 set `U` and is continuous on its closure, then there exists a point `z ∈ frontier U` such that
 `(‖f ·‖)` takes it maximum value on `closure U` at `z`. -/
 theorem exists_mem_frontier_isMaxOn_norm [FiniteDimensional ℂ E] {f : E → F} {U : Set E}
@@ -396,7 +396,7 @@ theorem exists_mem_frontier_isMaxOn_norm [FiniteDimensional ℂ E] {f : E → F}
   rw [dist_comm, ← hzw]
   exact ball_infDist_compl_subset.trans interior_subset
 
-/-- **Maximum modulus principle**: if `f : E → F` is complex differentiable on a bounded set `U` and
+/-- *Maximum modulus principle*: if `f : E → F` is complex differentiable on a bounded set `U` and
 `‖f z‖ ≤ C` for any `z ∈ frontier U`, then the same is true for any `z ∈ closure U`. -/
 theorem norm_le_of_forall_mem_frontier_norm_le {f : E → F} {U : Set E} (hU : IsBounded U)
     (hd : DiffContOnCl ℂ f U) {C : ℝ} (hC : ∀ z ∈ frontier U, ‖f z‖ ≤ C) {z : E}

@@ -14,10 +14,10 @@ In this file we prove the Schur-Zassenhaus theorem.
 
 ## Main results
 
-* `Subgroup.exists_right_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
+* `Subgroup.exists_right_complement'_of_coprime`: The *Schur-Zassenhaus* theorem:
   If `H : Subgroup G` is normal and has order coprime to its index,
   then there exists a subgroup `K` which is a (right) complement of `H`.
-* `Subgroup.exists_left_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
+* `Subgroup.exists_left_complement'_of_coprime`: The *Schur-Zassenhaus* theorem:
   If `H : Subgroup G` is normal and has order coprime to its index,
   then there exists a subgroup `K` which is a (left) complement of `H`.
 -/
@@ -192,7 +192,7 @@ private theorem step2 (K : Subgroup G) [K.Normal] (hK : K ≤ N) : K = ⊥ ∨ K
   contrapose! h4
   have h5 : Nat.card (G ⧸ K) < Nat.card G := by
     rw [← index_eq_card, ← K.index_mul_card]
-    refine
+    exact
       lt_mul_of_one_lt_right (Nat.pos_of_ne_zero index_ne_zero_of_finite)
         (K.one_lt_card_iff_ne_bot.mpr h4.1)
   have h6 :
@@ -270,7 +270,7 @@ private theorem exists_right_complement'_of_coprime_aux' [Finite G] (hG : Nat.ca
   have := SchurZassenhausInduction.step7 hN (fun G' _ _ hG' => by apply ih _ hG'; rfl) h3
   exact not_exists_of_forall_not h3 (exists_right_complement'_of_coprime_aux hN)
 
-/-- **Schur-Zassenhaus** for normal subgroups:
+/-- *Schur-Zassenhaus* for normal subgroups:
   If `H : Subgroup G` is normal, and has order coprime to its index, then there exists a
   subgroup `K` which is a (right) complement of `H`. -/
 theorem exists_right_complement'_of_coprime {N : Subgroup G} [N.Normal]
@@ -290,7 +290,7 @@ theorem exists_right_complement'_of_coprime {N : Subgroup G} [N.Normal]
     exact mul_ne_zero hN1 hN2
   exact exists_right_complement'_of_coprime_aux' rfl hN
 
-/-- **Schur-Zassenhaus** for normal subgroups:
+/-- *Schur-Zassenhaus* for normal subgroups:
   If `H : Subgroup G` is normal, and has order coprime to its index, then there exists a
   subgroup `K` which is a (left) complement of `H`. -/
 theorem exists_left_complement'_of_coprime {N : Subgroup G} [N.Normal]

@@ -127,7 +127,7 @@ theorem RemoveNone.fiber_none : RemoveNone.fiber (@none α) = ∅ := by
   rw [Set.eq_empty_iff_forall_notMem]
   intro f hyp
   rw [RemoveNone.mem_fiber] at hyp
-  rcases hyp with ⟨F, F_derangement, F_none, _⟩
+  rcases hyp with ⟨F, F_derangement, F_none, -⟩
   exact F_derangement none F_none
 
 /-- For any `a : α`, the fiber over `some a` is the set of permutations
@@ -173,7 +173,7 @@ variable [DecidableEq α]
 /-- The set of derangements on `Option α` is equivalent to the union over `a : α`
 of "permutations with `a` the only possible fixed point". -/
 def derangementsOptionEquivSigmaAtMostOneFixedPoint :
-    derangements (Option α) ≃ Σ a : α, { f : Perm α | fixedPoints f ⊆ {a} } := by
+    derangements (Option α) ≃ Σ a : α, { f : Perm α | fixedPoints f ⊆ {a} } :=
   calc
     derangements (Option α) ≃ Equiv.Perm.decomposeOption '' derangements (Option α) :=
       Equiv.image _ _

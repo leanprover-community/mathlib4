@@ -7,6 +7,9 @@ module
 
 import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Tests for the notation `K⟮S, n⟯` for `IsDedekindDomain.selmerGroup`. -/
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]

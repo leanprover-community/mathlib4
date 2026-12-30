@@ -354,7 +354,7 @@ theorem coeff_zero_X_mul (φ : R⟦X⟧) : coeff 0 (X * φ) = 0 := by simp
 theorem constantCoeff_surj : Function.Surjective (constantCoeff (R := R)) :=
   fun r => ⟨C r, constantCoeff_C r⟩
 
--- The following section duplicates the API of `Mathlib.Data.Polynomial.Coeff` and should attempt
+-- The following section duplicates the API of `Mathlib.Algebra.Polynomial.Coeff` and should attempt
 -- to keep up to date with that
 section
 
@@ -513,7 +513,7 @@ theorem X_pow_dvd_iff {n : ℕ} {φ : R⟦X⟧} :
   convert! @MvPowerSeries.X_pow_dvd_iff Unit R _ () n φ
   constructor <;> intro h m hm
   · rw [Finsupp.unique_single m]
-    convert! h _ hm
+    exact h _ hm
   · apply h
     simpa only [Finsupp.single_eq_same] using hm
 

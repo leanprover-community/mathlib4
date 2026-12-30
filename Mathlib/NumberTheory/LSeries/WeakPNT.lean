@@ -29,9 +29,9 @@ Chebyshev functions `Chebyshev.psi` and `Chebyshev.theta`.
   (equivalently `Chebyshev.tendsto_psi_div_atTop`, `ψ x / x → 1`); this is the `q = 1` case of
   the previous result.
 * `Chebyshev.isEquivalent_theta_id`: the `θ`-form, `θ x ~ x`.
-* `Nat.isEquivalent_primeCounting`: **the prime number theorem** `π x ~ x / log x`, deduced
+* `Nat.isEquivalent_primeCounting`: *the prime number theorem* `π x ~ x / log x`, deduced
   from the `θ`-form by Abel summation (`Chebyshev.isLittleO_primeCounting_mul_log_sub_theta`).
-* `Nat.isEquivalent_card_prime_modEq`: **the prime number theorem in arithmetic progressions**:
+* `Nat.isEquivalent_card_prime_modEq`: *the prime number theorem in arithmetic progressions*:
   for `a` coprime to `q`, the number of primes `p ≤ x` with `p ≡ a [MOD q]` is asymptotic to
   `x / (φ q * log x)`.
 * `Nat.eventually_exists_prime_mem_Ioc`: for every `ε > 0` and every sufficiently large `x`, there
@@ -57,7 +57,7 @@ open Nat hiding log
 open ArithmeticFunction.vonMangoldt Filter LSeries Chebyshev Real Finset ZMod Asymptotics
 open scoped Topology
 
-/-- **The prime number theorem in arithmetic progressions**, von Mangoldt form, stated for a unit
+/-- *The prime number theorem in arithmetic progressions*, von Mangoldt form, stated for a unit
 `a` of `ZMod q`: the average of `residueClass a` over `[0, x]` tends to `(φ q)⁻¹`. -/
 theorem ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop {q : ℕ} [NeZero q]
     {a : ZMod q} (ha : IsUnit a) :
@@ -69,7 +69,7 @@ theorem ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop {q : �
       continuousOn := continuousOn_LFunctionResidueClassAux a
       eqOn s hs := by rw [eqOn_LFunctionResidueClassAux ha hs]; push_cast; ring }
 
-/-- **The prime number theorem in arithmetic progressions**, von Mangoldt form.  For `a` coprime
+/-- *The prime number theorem in arithmetic progressions*, von Mangoldt form.  For `a` coprime
 to `q`, the von Mangoldt function summed over `n ≤ x` with `n ≡ a [MOD q]` grows like
 `x / φ q`. -/
 theorem ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop {q a : ℕ} [NeZero q]
@@ -80,31 +80,31 @@ theorem ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop {q a : ℕ} [
 
 namespace Chebyshev
 
-/-- **The prime number theorem, `ψ` form**: `ψ x / x → 1` as `x → ∞`, where
+/-- *The prime number theorem, `ψ` form*: `ψ x / x → 1` as `x → ∞`, where
 `ψ x = ∑ n ≤ x, Λ n` is the Chebyshev function `Chebyshev.psi`. -/
 theorem tendsto_psi_div_atTop : Tendsto (fun x ↦ ψ x / x) atTop (𝓝 1) := by
   simpa [Nat.modEq_one, totient_one, psi_eq_sum_Icc] using
     tendsto_sum_modEq_div_atTop (q := 1) (a := 0) (by simp)
 
-/-- **The prime number theorem, `ψ` form**: `ψ x ∼ x`, where `ψ x = ∑ n ≤ x, Λ n` is the
+/-- *The prime number theorem, `ψ` form*: `ψ x ∼ x`, where `ψ x = ∑ n ≤ x, Λ n` is the
 Chebyshev function `Chebyshev.psi`. -/
 theorem isEquivalent_psi_id : ψ ~[atTop] id := by
   rw [isEquivalent_iff_tendsto_one (by exact eventually_ne_atTop 0)]
   exact tendsto_psi_div_atTop.congr (by simp)
 
-/-- **The prime number theorem, `θ` form**: `θ x / x → 1` as `x → ∞`, where
+/-- *The prime number theorem, `θ` form*: `θ x / x → 1` as `x → ∞`, where
 `θ x = ∑ p ≤ x, log p` (over primes `p`) is the Chebyshev function `Chebyshev.theta`. -/
 theorem tendsto_theta_div_atTop : Tendsto (fun x ↦ θ x / x) atTop (𝓝 1) := by
   simpa using (tendsto_psi_div_atTop.sub isLittleO_psi_sub_theta_id.tendsto_div_nhds_zero).congr
     fun x ↦ by grind [Pi.sub_apply]
 
-/-- **The prime number theorem, `θ` form**: `θ x ~ x`, where `θ x = ∑ p ≤ x, log p` (over
+/-- *The prime number theorem, `θ` form*: `θ x ~ x`, where `θ x = ∑ p ≤ x, log p` (over
 primes `p`) is the Chebyshev function `Chebyshev.theta`. -/
 theorem isEquivalent_theta_id : θ ~[atTop] id := by
   rw [isEquivalent_iff_tendsto_one (by exact eventually_ne_atTop 0)]
   exact tendsto_theta_div_atTop.congr (by simp)
 
-/-- **The prime number theorem in arithmetic progressions**, `θ` form.  For `a` coprime to `q`,
+/-- *The prime number theorem in arithmetic progressions*, `θ` form.  For `a` coprime to `q`,
 `∑ p ≤ x, p ≡ a [MOD q], log p` (over primes `p`) is asymptotic to `x / φ q`. -/
 theorem tendsto_sum_log_prime_modEq_div_atTop {q a : ℕ} [NeZero q] (ha : a.Coprime q) :
     Tendsto (fun x : ℝ ↦ (∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime ∧ p ≡ a [MOD q], log p) / x) atTop
@@ -140,7 +140,7 @@ end Chebyshev
 
 namespace Nat
 
-/-- **The prime number theorem**: the prime counting function satisfies `π x ~ x / Real.log x`. -/
+/-- *The prime number theorem*: the prime counting function satisfies `π x ~ x / Real.log x`. -/
 theorem isEquivalent_primeCounting :
     (fun x : ℝ ↦ (primeCounting ⌊x⌋₊ : ℝ)) ~[atTop] fun x ↦ x / Real.log x := by
   have h := tendsto_theta_div_atTop.add
@@ -152,7 +152,7 @@ theorem isEquivalent_primeCounting :
   filter_upwards [eventually_gt_atTop 1]
   grind [Pi.div_apply, Real.log_pos]
 
-/-- **The prime number theorem in arithmetic progressions**: for `a` coprime to `q`, the number
+/-- *The prime number theorem in arithmetic progressions*: for `a` coprime to `q`, the number
 `π(x; q, a)` of primes `p ≤ x` with `p ≡ a [MOD q]` satisfies
 `π(x; q, a) * log x / x → 1 / φ(q)`. -/
 theorem tendsto_card_prime_modEq_mul_log_div_atTop {q a : ℕ} [NeZero q] (ha : a.Coprime q) :
@@ -162,7 +162,7 @@ theorem tendsto_card_prime_modEq_mul_log_div_atTop {q a : ℕ} [NeZero q] (ha : 
     (isLittleO_card_prime_with_mul_log_sum_prime_log_with
       (· ≡ a [MOD q])).tendsto_div_nhds_zero).congr fun x ↦ by grind
 
-/-- **The prime number theorem in arithmetic progressions**: for `a` coprime to `q`, the number
+/-- *The prime number theorem in arithmetic progressions*: for `a` coprime to `q`, the number
 `π(x; q, a)` of primes `p ≤ x` with `p ≡ a [MOD q]` satisfies `π(x; q, a) ~ x / (φ(q) log x)`. -/
 theorem isEquivalent_card_prime_modEq {q a : ℕ} [NeZero q] (ha : a.Coprime q) :
     (fun x : ℝ ↦ (#{p ∈ Ioc 0 ⌊x⌋₊ | p.Prime ∧ p ≡ a [MOD q]} : ℝ)) ~[atTop]
@@ -176,7 +176,7 @@ theorem isEquivalent_card_prime_modEq {q a : ℕ} [NeZero q] (ha : a.Coprime q) 
   · filter_upwards [eventually_gt_atTop 1]
     grind [Pi.div_apply, Real.log_pos]
 
-/-- **Small prime gaps.**  Let `ε > 0`.  Then for every sufficiently large `x`, there exists a
+/-- *Small prime gaps.*  Let `ε > 0`.  Then for every sufficiently large `x`, there exists a
 prime in the interval `(x, (1 + ε) * x]`. -/
 theorem eventually_exists_prime_mem_Ioc {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x : ℝ in atTop, ∃ p : ℕ, p.Prime ∧ ↑p ∈ Set.Ioc x ((1 + ε) * x) := by
@@ -191,7 +191,7 @@ theorem eventually_exists_prime_mem_Ioc {ε : ℝ} (hε : 0 < ε) :
   filter_upwards [this.eventually_const_lt hε, eventually_gt_atTop 0] with x _ hx
   exact exists_prime_of_theta_lt (by grind [lt_div_iff₀ hx])
 
-/-- **Small prime gaps**, dual form.  Let `ε > 0`.  Then for every sufficiently large `x`, there
+/-- *Small prime gaps*, dual form.  Let `ε > 0`.  Then for every sufficiently large `x`, there
 exists a prime in the interval `((1 - ε) * x, x]`. -/
 theorem eventually_exists_prime_mem_Ioc_sub {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x : ℝ in atTop, ∃ p : ℕ, p.Prime ∧ ↑p ∈ Set.Ioc ((1 - ε) * x) x := by
@@ -203,7 +203,7 @@ theorem eventually_exists_prime_mem_Ioc_sub {ε : ℝ} (hε : 0 < ε) :
     (eventually_exists_prime_mem_Ioc hε), eventually_ge_atTop 0] with x ⟨p, hp, h1, h2⟩ hx
   exact ⟨p, hp, h1, h2.trans (by rw [id_eq]; nlinarith [mul_nonneg (sq_nonneg ε) hx])⟩
 
-/-- **Consecutive primes are asymptotically equal**: the `(n + 1)`-th prime is asymptotic to the
+/-- *Consecutive primes are asymptotically equal*: the `(n + 1)`-th prime is asymptotic to the
 `n`-th prime. -/
 theorem isEquivalent_nth_prime_succ :
     (fun n ↦ ↑(nth Nat.Prime (n + 1))) ~[atTop] fun n ↦ (nth Nat.Prime n : ℝ) := by
@@ -224,23 +224,23 @@ theorem isEquivalent_nth_prime_succ :
     grw [this, hq2, ← hεc]
     simp [field]
 
-/-- **Least common multiple asymptotics**: `Real.log (lcmUpto n) / n → 1`. -/
+/-- *Least common multiple asymptotics*: `Real.log (lcmUpto n) / n → 1`. -/
 theorem tendsto_log_lcmUpto_div_atTop : Tendsto (fun n ↦ Real.log (lcmUpto n) / n) atTop (𝓝 1) :=
   (tendsto_psi_div_atTop.comp tendsto_natCast_atTop_atTop).congr (by simp [psi_eq_log_lcmUpto])
 
-/-- **Least common multiple asymptotics**: `Real.log (lcmUpto n) ~ n`. -/
+/-- *Least common multiple asymptotics*: `Real.log (lcmUpto n) ~ n`. -/
 theorem isEquivalent_log_lcmUpto_id : (fun n ↦ Real.log (lcmUpto n)) ~[atTop] (↑·) := by
   rw [isEquivalent_iff_tendsto_one
     (by filter_upwards [eventually_gt_atTop 0] with _ _ using by positivity)]
   exact tendsto_log_lcmUpto_div_atTop.congr (by simp)
 
-/-- **Primorial asymptotics**: `Real.log (primorial n) / n → 1`. -/
+/-- *Primorial asymptotics*: `Real.log (primorial n) / n → 1`. -/
 theorem tendsto_log_primorial_div_atTop :
     Tendsto (fun n ↦ Real.log (primorial n) / n) atTop (𝓝 1) :=
   (tendsto_theta_div_atTop.comp tendsto_natCast_atTop_atTop).congr
   (by simp [theta_eq_log_primorial])
 
-/-- **Primorial asymptotics**: `Real.log (primorial n) ~ n`. -/
+/-- *Primorial asymptotics*: `Real.log (primorial n) ~ n`. -/
 theorem isEquivalent_log_primorial_id : (fun n ↦ Real.log (primorial n)) ~[atTop] (↑·) := by
   rw [isEquivalent_iff_tendsto_one
     (by filter_upwards [eventually_gt_atTop 0] with _ _ using by positivity)]

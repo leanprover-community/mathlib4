@@ -273,11 +273,20 @@ instance (X : Type*) [Subsingleton X] :
     Subsingleton (FundamentalGroupoid X) :=
   equiv _ |>.subsingleton
 
--- TODO: It seems that `Equiv.nontrivial_congr` doesn't exist.
--- Once it is added, please add the corresponding lemma and instance.
+@[simp]
+lemma nontrivial_iff (X : Type*) :
+    Nontrivial (FundamentalGroupoid X) ↔ Nontrivial X :=
+  equiv _ |>.nontrivial_congr
+
+instance (X : Type*) [Nontrivial X] :
+    Nontrivial (FundamentalGroupoid X) :=
+  equiv _ |>.nontrivial
 
 instance {X : Type*} [Inhabited X] : Inhabited (FundamentalGroupoid X) :=
   ⟨⟨default⟩⟩
+
+instance {X : Type*} [Unique X] : Unique (FundamentalGroupoid X) :=
+  Unique.mk' _
 
 instance : Groupoid (FundamentalGroupoid X) where
   Hom x y := Path.Homotopic.Quotient x.as y.as

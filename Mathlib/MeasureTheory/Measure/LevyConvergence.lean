@@ -93,7 +93,7 @@ lemma isTightMeasureSet_of_tendsto_charFun {μ : ℕ → Measure E} [∀ i, IsPr
   -- This is where we use that `charFun (μ n)` converges to `f`.
   have h_limsup_le r (hr : 0 < r) :
       limsup (fun n ↦ (μ n).real {x | r < |⟪z, x⟫|}) atTop
-        ≤ 2⁻¹ * r * ‖∫ t in -2 * r⁻¹..2 * r⁻¹, 1 - f (t • z)‖ := by
+        ≤ 2⁻¹ * r * ‖∫ t in -2 * r⁻¹..2 * r⁻¹, 1 - f (t • z)‖ :=
     calc limsup (fun n ↦ (μ n).real {x | r < |⟪z, x⟫|}) atTop
     _ ≤ limsup (fun n ↦ 2⁻¹ * r
         * ‖∫ t in -2 * r⁻¹..2 * r⁻¹, 1 - charFun (μ n) (t • z)‖) atTop := by
@@ -179,7 +179,7 @@ lemma ProbabilityMeasure.tendsto_of_tight_of_separatesPoints (𝕜 : Type*) [RCL
     (hμ : ∀ g ∈ A, Tendsto (fun n ↦ ∫ x, g x ∂(μ n)) 𝓕 (𝓝 (∫ x, g x ∂μ₀))) :
     Tendsto μ 𝓕 (𝓝 μ₀) := by
   let := TopologicalSpace.upgradeIsCompletelyMetrizable E
-  obtain rfl | _ := 𝓕.eq_or_neBot
+  obtain rfl | - := 𝓕.eq_or_neBot
   · simp
   refine (Filter.tendsto_iff_ultrafilter _ _ _).2 fun U hU ↦ ?_
   have h_compact : IsCompact (closure {μ n | n}) :=
@@ -209,7 +209,7 @@ lemma ProbabilityMeasure.tendsto_of_tendsto_charFun
     exact fun v hv ↦ DFunLike.ne_iff.mpr ⟨v, inner_self_ne_zero.mpr hv⟩
   · exact fun g ↦ tendsto_charPoly_of_tendsto_charFun h
 
-/-- The **Lévy convergence theorem**: the weak convergence of probability measures is equivalent
+/-- The *Lévy convergence theorem*: the weak convergence of probability measures is equivalent
 to the pointwise convergence of their characteristic functions. -/
 theorem ProbabilityMeasure.tendsto_iff_tendsto_charFun :
     Tendsto μ atTop (𝓝 μ₀) ↔

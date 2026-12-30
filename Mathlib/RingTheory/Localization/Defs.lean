@@ -735,7 +735,7 @@ theorem isLocalization_of_base_ringEquiv [IsLocalization M S] (h : R ≃+* P) :
     IsLocalization (M.map h) S := by
   let : Algebra P S := ((algebraMap R S).comp h.symm.toRingHom).toAlgebra
   constructor; constructor
-  · rintro ⟨_, ⟨y, hy, rfl⟩⟩
+  · rintro ⟨-, ⟨y, hy, rfl⟩⟩
     convert IsLocalization.map_units S ⟨y, hy⟩
     dsimp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
     exact congr_arg _ (h.symm_apply_apply _)
@@ -785,6 +785,19 @@ theorem nonZeroDivisors_le_comap [IsLocalization M S] :
 theorem map_nonZeroDivisors_le [IsLocalization M S] :
     (nonZeroDivisors R).map (algebraMap R S) ≤ nonZeroDivisors S :=
   (toLocalizationMap M S).map_nonZeroDivisors_le
+
+section MulSemiringAction
+
+variable {G A K : Type*} [Group G] [CommSemiring A] [MulSemiringAction G A]
+  [CommSemiring K] [Algebra A K] [IsLocalization (nonZeroDivisors A) K]
+  [MulSemiringAction G K] [SMulDistribClass G A K]
+
+theorem map_toRingHom_apply (g : G) (x : K) :
+    map K (MulSemiringAction.toRingHom G A g) (nonZeroDivisors_le_comap_toRingHom g) x = g • x :=
+  RingHom.congr_fun (g := MulSemiringAction.toRingHom G K g)
+    (ringHom_ext (nonZeroDivisors A) <| RingHom.ext fun a ↦ by simp [algebraMap.smul']) x
+
+end MulSemiringAction
 
 end IsLocalization
 

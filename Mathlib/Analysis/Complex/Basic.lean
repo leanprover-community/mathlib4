@@ -314,7 +314,7 @@ lemma _root_.Filter.Tendsto.ofReal {α : Type*} {l : Filter α} {f : α → ℝ}
 
 /-- The only continuous ring homomorphism from `ℝ` to `ℂ` is the identity. -/
 theorem ringHom_eq_ofReal_of_continuous {f : ℝ →+* ℂ} (h : Continuous f) : f = ofRealHom := by
-  convert!
+  exact
     congr_arg AlgHom.toRingHom <|
       Subsingleton.elim (AlgHom.mk' f <| map_real_smul f h) (Algebra.ofId ℝ ℂ)
 
@@ -768,7 +768,7 @@ lemma realPart.norm_le (x : A) : ‖realPart x‖ ≤ ‖x‖ := by
   gcongr
   exact norm_add_le _ _ |>.trans <| by simp [two_mul]
 
-lemma imaginaryPart.norm_le (x : A) : ‖imaginaryPart x‖ ≤ ‖x‖ := by
+lemma imaginaryPart.norm_le (x : A) : ‖imaginaryPart x‖ ≤ ‖x‖ :=
   calc ‖imaginaryPart x‖ = ‖realPart (Complex.I • (-x))‖ := by simp
     _ ≤ ‖x‖ := by simpa only [smul_neg, map_neg, realPart_I_smul, neg_neg,
         AddSubgroupClass.coe_norm, norm_neg, norm_smul, Complex.norm_I, one_mul] using

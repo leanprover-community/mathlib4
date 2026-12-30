@@ -470,7 +470,7 @@ theorem det_traceMatrix_ne_zero [Algebra.IsSeparable K L] : det (traceMatrix K p
       embeddingsMatrixReindex_eq_vandermonde, det_mul, det_transpose]
     refine mt mul_self_eq_zero.mp ?_
     simp only [det_vandermonde, Finset.prod_eq_zero_iff, not_exists, sub_eq_zero]
-    rintro i ⟨_, j, hij, h⟩
+    rintro i ⟨-, j, hij, h⟩
     exact (Finset.mem_Ioi.mp hij).ne' (e.injective <| pb.algHom_ext h)
   · rw [AlgHom.card, pb.finrank]
 
@@ -616,7 +616,7 @@ lemma Module.Basis.traceDual_powerBasis_eq (pb : PowerBasis K L) (i) :
   intro i j
   apply (algebraMap K (AlgebraicClosure K)).injective
   have := congr($(sum_smul_minpolyDiv_eq_X_pow (AlgebraicClosure K)
-    pb.adjoin_gen_eq_top (r := j) (pb.finrank.symm ▸ j.prop)).coeff i)
+    pb.adjoin_gen_eq_top (r := j) (pb.finrank.symm ▸ j.isLt)).coeff i)
   simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom,
     AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_smul, sum_apply, smul_apply, coeff_map,
     smul_eq_mul, coeff_X_pow, ← Fin.ext_iff, @eq_comm _ i] at this
