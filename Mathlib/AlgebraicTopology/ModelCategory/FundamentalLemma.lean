@@ -29,7 +29,7 @@ open CategoryTheory
 namespace HomotopicalAlgebra
 
 variable {C : Type*} [Category* C] [ModelCategory C] {H : Type*} [Category* H]
-  (L : C ⥤ H) [L.IsLocalization (weakEquivalences _)]
+  (L : C ⥤ H) [L.IsHomotopyCategory]
   {X Y : C}
 
 /-- The map `LeftHomotopyClass X Y → (L.obj X ⟶ L.obj Y)` when `L` is

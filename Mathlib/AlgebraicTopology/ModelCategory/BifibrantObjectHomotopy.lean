@@ -129,7 +129,7 @@ def strictUniversalPropertyFixedTargetToHoCat :
 
 end
 
-instance : toHoCat.IsLocalization (weakEquivalences (BifibrantObject C)) :=
+instance : (toHoCat (C := C)).IsHomotopyCategory :=
   .mk' _ _ strictUniversalPropertyFixedTargetToHoCat
     strictUniversalPropertyFixedTargetToHoCat
 
@@ -456,7 +456,7 @@ instance (X : CofibrantObject.HoCat C) : WeakEquivalence (HoCat.adj.unit.app X) 
   dsimp [HoCat.adj]
   infer_instance
 
-instance : HoCat.bifibrantResolution.IsLocalization (weakEquivalences (HoCat C)) :=
+instance : (HoCat.bifibrantResolution (C := C)).IsHomotopyCategory :=
   HoCat.adj.isLocalization_leftAdjoint _ (by
     intro X Y f hf
     obtain ⟨X, rfl⟩ := toHoCat_obj_surjective X
@@ -512,36 +512,33 @@ instance : (ιCofibrantObjectLocalizerMorphism C).IsLocalizedEquivalence :=
     (ιCofibrantObjectLocalizerMorphism C) BifibrantObject.toHoCat
     (CofibrantObject.toHoCat ⋙ CofibrantObject.HoCat.bifibrantResolution) (𝟭 _)
 
-instance {D : Type*} [Category D] (L : CofibrantObject C ⥤ D)
-    [L.IsLocalization (weakEquivalences _)] :
-    (ιCofibrantObject ⋙ L).IsLocalization (weakEquivalences _) :=
-  inferInstanceAs (((ιCofibrantObjectLocalizerMorphism C).functor ⋙ L).IsLocalization _)
+instance {D : Type*} [Category D] (L : CofibrantObject C ⥤ D) [L.IsHomotopyCategory] :
+    (ιCofibrantObject ⋙ L).IsHomotopyCategory :=
+  inferInstanceAs ((ιCofibrantObjectLocalizerMorphism C).functor ⋙ L).IsHomotopyCategory
 
 instance : (localizerMorphism C).IsLocalizedEquivalence :=
   inferInstanceAs ((ιCofibrantObjectLocalizerMorphism C).comp
     (CofibrantObject.localizerMorphism C)).IsLocalizedEquivalence
 
-instance {D : Type*} [Category* D] (L : C ⥤ D)
-    [L.IsLocalization (weakEquivalences C)] :
-    (ι ⋙ L).IsLocalization (weakEquivalences (BifibrantObject C)) :=
-  inferInstanceAs (((localizerMorphism C).functor ⋙ L).IsLocalization _)
+instance {D : Type*} [Category* D] (L : C ⥤ D) [L.IsHomotopyCategory] :
+    (ι ⋙ L).IsHomotopyCategory :=
+  inferInstanceAs ((localizerMorphism C).functor ⋙ L).IsHomotopyCategory
 
 instance : (ιFibrantObjectLocalizerMorphism C).IsLocalizedEquivalence :=
   let L := FibrantObject.ι ⋙ (weakEquivalences C).Q
-  have : ((ιFibrantObjectLocalizerMorphism C).functor ⋙ L).IsLocalization
-    (weakEquivalences _) :=
-    inferInstanceAs ((ι ⋙ (weakEquivalences C).Q).IsLocalization (weakEquivalences _))
+  have : ((ιFibrantObjectLocalizerMorphism C).functor ⋙ L).IsHomotopyCategory :=
+    inferInstanceAs (ι ⋙ (weakEquivalences C).Q).IsHomotopyCategory
   LocalizerMorphism.IsLocalizedEquivalence.of_isLocalization_of_isLocalization _ L
 
 instance {D : Type*} [Category D] (L : FibrantObject C ⥤ D)
-    [L.IsLocalization (weakEquivalences _)] :
-    (ιFibrantObject ⋙ L).IsLocalization (weakEquivalences _) :=
-  inferInstanceAs (((ιFibrantObjectLocalizerMorphism C).functor ⋙ L).IsLocalization _)
+    [L.IsHomotopyCategory] :
+    (ιFibrantObject ⋙ L).IsHomotopyCategory :=
+  inferInstanceAs ((ιFibrantObjectLocalizerMorphism C).functor ⋙ L).IsHomotopyCategory
 
 end BifibrantObject
 
 lemma locallySmall_of_isLocalization {D : Type*} [Category* D]
-    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)] [LocallySmall.{w} C] :
+    (L : C ⥤ D) [L.IsHomotopyCategory] [LocallySmall.{w} C] :
     LocallySmall.{w} D :=
   locallySmall_of_faithful ((BifibrantObject.localizerMorphism C).localizedFunctor
     BifibrantObject.toHoCat L).inv

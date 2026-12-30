@@ -5,20 +5,21 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.ModelCategory.FundamentalLemma
 public import Mathlib.AlgebraicTopology.ModelCategory.HomotopyCategory
-public import Mathlib.AlgebraicTopology.ModelCategory.Over
+public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
+
+import Mathlib.AlgebraicTopology.ModelCategory.FundamentalLemma
 
 /-!
 # Weak equivalences are the morphisms which become isomorphisms in the homotopy category
 
--- Add reference to Hirschhorn 7.8.5
+-- Add reference to Hovey Prop. 1.2.8 and 1.2.10 (iv)
 
 -/
 
 public section
 
-open CategoryTheory
+open CategoryTheory Limits
 
 namespace HomotopicalAlgebra
 
@@ -38,15 +39,6 @@ lemma exists_rightHomotopyRel_of_isIso
     ∃ (g : Y ⟶ X), RightHomotopyRel (f ≫ g) (𝟙 X) ∧ RightHomotopyRel (g ≫ f) (𝟙 Y) := by
   obtain ⟨g, hg⟩ := map_surjective_of_isLocalization L _ _ (inv (L.map f))
   exact ⟨g, by simp only [RightHomotopyRel.iff_map_eq L]; cat_disch⟩
-
-lemma strong_deformation_retract_of_isIso
-    {X Y : C} [IsCofibrant X] [IsFibrant X] [IsCofibrant Y] [IsFibrant Y]
-    (f : X ⟶ Y) [Cofibration f] (_ : IsIso (L.map f) := by infer_instance) :
-    ∃ (g : Y ⟶ X) (_ : f ≫ g = 𝟙 X),
-      RightHomotopyRel
-        (Under.homMk (V := Under.mk (𝟙 X)) g ≫ Under.homMk (V := Under.mk f) f)
-        (𝟙 (Under.mk f)) := by
-  sorry
 
 lemma weakEquivalence_of_isIso {X Y : C} (f : X ⟶ Y) (hf : IsIso (L.map f) := by infer_instance) :
     WeakEquivalence f := by
@@ -71,25 +63,17 @@ lemma weakEquivalence_of_isIso {X Y : C} (f : X ⟶ Y) (hf : IsIso (L.map f) := 
     rw [← Φ.fac, ← Ψ.fac]
     infer_instance
   obtain ⟨_, _, _⟩ := h
-  obtain ⟨g, hg₁, hg₂⟩ := strong_deformation_retract_of_isIso L f
-  rw [← leftHomotopyRel_iff_rightHomotopyRel] at hg₂
-  obtain ⟨P, _, ⟨h⟩⟩ := hg₂.exists_good_cylinder
-  have Φ := (trivialCofibrations C).factorizationData (fibrations C) f
-  let p' : Under.mk Φ.i ⟶ Under.mk f := Under.homMk Φ.p
-  obtain ⟨l, h', h₁⟩ :=
-    h.covering_homotopy p' (Under.homMk (g ≫ Φ.i) (by simp [reassoc_of% hg₁])) (by cat_disch)
-  have r : RetractArrow f Φ.i :=
-    { i := Arrow.homMk (𝟙 X) l.right (by simp [dsimp% l.w])
-      r := Arrow.homMk (𝟙 X) Φ.p
-      retract := by
-        ext
-        · simp
-        · replace h₁ := (Under.forget _).congr_map h₁
-          have h₂ := (Under.forget _).congr_map h'.h₁
-          have h₃ := (Under.forget _).congr_map h.h₁
-          dsimp [p'] at h₁ h₂ h₃
-          simp [← reassoc_of% h₂, h₁, h₃] }
-  exact r.weakEquivalence
+  obtain ⟨g, h₁, h₂⟩ := exists_rightHomotopyRel_of_isIso L f
+  obtain ⟨P, _, ⟨h₁⟩⟩ := h₁.exists_good_pathObject
+  obtain ⟨l, h₃, h₄⟩ := h₁.homotopy_extension f g
+  have h₅ : f ≫ l = 𝟙 _ := by simpa using h₄ =≫ P.p₁
+  have : WeakEquivalence (l ≫ f) := by
+    rw [((h₃.rightHomotopyRel.symm.postcomp f).trans h₂).weakEquivalence_iff]
+    infer_instance
+  have h₆ : RetractArrow f (l ≫ f) :=
+    { i := Arrow.homMk f (𝟙 Y) (by simp [reassoc_of% h₅])
+      r := Arrow.homMk l (𝟙 Y) }
+  exact h₆.weakEquivalence
 
 lemma weakEquivalence_iff_isIso {X Y : C} (f : X ⟶ Y) :
     WeakEquivalence f ↔ IsIso (L.map f) :=
