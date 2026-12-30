@@ -43,7 +43,6 @@ These definitions may have junk values from `finsum` (0 for infinite support) an
   the finite sum when the complex has finite support contained in the given set
 * `HomologicalComplex.homologyEulerChar_eq_sum_finSet_of_finrankSupport_subset`: The `finsum`
   homological Euler characteristic equals the finite sum when homology has finite support
-
 -/
 
 @[expose] public section
@@ -91,8 +90,6 @@ instance eulerCharSignsDownNat : (down ℕ).EulerCharSigns where
   χ_next := by rintro _ _ rfl; simp [pow_add]
 
 end ComplexShape
-
-open ComplexShape CategoryTheory
 
 variable {R : Type*} [Ring R] {ι : Type*}
 

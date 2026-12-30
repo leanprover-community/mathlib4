@@ -11,14 +11,11 @@ import Mathlib.Data.Fintype.Lattice
 
 /-!
 # Finite suprema of finite modules
-
 -/
 
 public section
 
 namespace Submodule
-
-open Module
 
 variable {R V} [Ring R] [AddCommGroup V] [Module R V]
 

@@ -28,7 +28,7 @@ nontrivial ring `R` and the additive group `G` with a torsion element can be any
 `A` with a non-zero periodic element.
 
 Besides this example, we also address a comment in `Data.Finsupp.Lex` to the effect that the proof
-that addition is monotone on `α →₀ N` uses that it is *strictly* monotone on `N`.
+that addition is monotone on `α →₀ N` uses that it is _strictly_ monotone on `N`.
 
 The specific statement is about `Finsupp.Lex.addLeftStrictMono` and its analogue
 `Finsupp.Lex.addRightStrictMono`.  We do not need two separate counterexamples, since the
@@ -38,7 +38,7 @@ The example is very simple.  Let `F = {0, 1}` with order determined by `0 < 1` a
 addition (which is the same as `max` in this case).  We denote a function `f : F → F` (which is
 automatically finitely supported!) by `[f 0, f 1]`, listing its values.  Recall that the order on
 finitely supported function is lexicographic, matching the list notation.  The inequality
-`[0, 1] ≤ [1, 0]` holds.  However, adding `[1, 0]` to both sides yields the *reversed* inequality
+`[0, 1] ≤ [1, 0]` holds.  However, adding `[1, 0]` to both sides yields the _reversed_ inequality
 `[1, 1] > [1, 0]`.
 -/
 
@@ -50,20 +50,21 @@ open AddMonoidAlgebra
 namespace Counterexample
 
 /-- This is a simple example showing that if `R` is a non-trivial ring and `A` is an additive
-monoid with an element `a` satisfying `n • a = a` and `(n - 1) • a ≠ a`, for some `2 ≤ n`,
+monoid with an element `a` satisfying `n • a = a` and `(n - 1) • a ≠ a`, for some `n`,
 then `R[A]` contains non-zero zero-divisors.  The elements are easy to write down:
 `[a]` and `[a] ^ (n - 1) - 1` are non-zero elements of `R[A]` whose product
 is zero.
 
-Observe that such an element `a` *cannot* be invertible.  In particular, this lemma never applies
+Observe that such an element `a` _cannot_ be invertible.  In particular, this lemma never applies
 if `A` is a group. -/
 theorem zero_divisors_of_periodic {R A} [Nontrivial R] [Ring R] [AddMonoid A] {n : ℕ} (a : A)
-    (n2 : 2 ≤ n) (na : n • a = a) (na1 : (n - 1) • a ≠ 0) :
+    (na : n • a = a) (na1 : (n - 1) • a ≠ 0) :
     ∃ f g : R[A], f ≠ 0 ∧ g ≠ 0 ∧ f * g = 0 := by
+  have hn : 0 < n := pos_of_ne_zero (by rintro rfl; simp at na1)
   refine ⟨single a 1, single ((n - 1) • a) 1 - single 0 1, by simp, ?_, ?_⟩
   · simpa [sub_ne_zero, single_inj]
   · rw [mul_sub, AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single,
-      sub_eq_zero, add_zero, ← succ_nsmul', Nat.sub_add_cancel (one_le_two.trans n2), na]
+      sub_eq_zero, add_zero, ← succ_nsmul', Nat.sub_add_cancel hn, na]
 
 theorem single_zero_one {R A} [Semiring R] [Zero A] :
     single (0 : A) (1 : R) = (1 : R[A]) :=
@@ -84,7 +85,7 @@ theorem zero_divisors_of_torsion {R A} [Nontrivial R] [Ring R] [AddMonoid A] (a 
       ?_⟩
   · apply_fun fun x : R[A] => x.coeff 0
     refine ne_of_eq_of_ne (?_ : (_ : R) = 1) one_ne_zero
-    simp only [single_pow, one_pow, coeff_sum, coeff_single, Finset.sum_apply']
+    simp only [single_pow, one_pow, coeff_sum, coeff_single, sum_apply]
     refine (Finset.sum_eq_single 0 ?_ ?_).trans ?_
     · intro b hb b0
       rw [Finsupp.single_eq_of_ne']
@@ -97,7 +98,7 @@ theorem zero_divisors_of_torsion {R A} [Nontrivial R] [Ring R] [AddMonoid A] (a 
   · convert Commute.geom_sum₂_mul (R := AddMonoidAlgebra R A) _ (addOrderOf a)
     · rw [single_zero_one, one_pow, mul_one]
     · rw [single_pow, one_pow, addOrderOf_nsmul_eq_zero, single_zero_one, one_pow, sub_self]
-    · simp only [single_zero_one, Commute.one_right]
+    · simp [single_zero_one]
 
 example {R} [Ring R] [Nontrivial R] (n : ℕ) (n0 : 2 ≤ n) :
     ∃ f g : AddMonoidAlgebra R (ZMod n), f ≠ 0 ∧ g ≠ 0 ∧ f * g = 0 :=
@@ -112,7 +113,7 @@ inductive F
 
 /-- The same as `List.getRest`, except that we take the "rest" from the first match, rather than
 from the beginning, returning `[]` if there is no match.  For instance,
-```lean
+```code lean
 #eval dropUntil [1,2] [3,1,2,4,1,2]  -- [4, 1, 2]
 ```
 -/
@@ -122,7 +123,7 @@ def List.dropUntil {α} [DecidableEq α] : List α → List α → List α
 
 open Lean Elab Command in
 /-- `guard_decl na mod` makes sure that the declaration with name `na` is in the module `mod`.
-```lean
+```code lean
 guard_decl Nat.nontrivial Mathlib.Algebra.Ring.Nat -- does nothing
 
 guard_decl Nat.nontrivial Not.In.Here
@@ -226,7 +227,7 @@ example : ¬AddLeftMono (Lex (F →₀ F)) := by
   · simp [(by boom : ∀ j : F, j < 1 ↔ j = 0), ofLex_add, f010, f1, f110, f011, f111]
 
 example {α} [Ring α] [Nontrivial α] : ∃ f g : AddMonoidAlgebra α F, f ≠ 0 ∧ g ≠ 0 ∧ f * g = 0 :=
-  zero_divisors_of_periodic (1 : F) le_rfl (by simp [two_smul]) z01.ne'
+  zero_divisors_of_periodic (n := 2) (1 : F) (by simp [two_smul]) z01.ne'
 
 example {α} [Zero α] :
     2 • (Finsupp.single 0 1 : α →₀ F) = (Finsupp.single 0 1 : α →₀ F)
@@ -239,7 +240,7 @@ end F
 example : ¬UniqueProds ℕ := by
   rintro ⟨h⟩
   refine not_not.mpr (h (Finset.singleton_nonempty 0) (Finset.insert_nonempty 0 {1})) ?_
-  simp [UniqueMul, not_or]
+  simp [UniqueMul]
 
 /-- Some Types that do not have `UniqueSums`. -/
 example (n : ℕ) (n2 : 2 ≤ n) : ¬UniqueSums (ZMod n) := by

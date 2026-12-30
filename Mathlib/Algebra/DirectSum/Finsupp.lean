@@ -16,14 +16,11 @@ public import Mathlib.Algebra.DirectSum.Module
 
 @[expose] public section
 
-
 universe u v w
 
 noncomputable section
 
 open DirectSum
-
-open LinearMap
 
 variable {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
 

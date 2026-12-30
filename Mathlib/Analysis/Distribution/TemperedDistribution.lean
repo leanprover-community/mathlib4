@@ -30,15 +30,16 @@ public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 * `TemperedDistribution.fourierTransformCLM`: The Fourier transform on tempered distributions.
 
 ## Notation
+
 * `𝓢'(E, F)`: The space of tempered distributions `TemperedDistribution E F` scoped in
   `SchwartzMap`
 -/
 
 @[expose] public noncomputable section
 
-open SchwartzMap ContinuousLinearMap MeasureTheory MeasureTheory.Measure
+open SchwartzMap ContinuousLinearMap MeasureTheory
 
-open scoped Nat NNReal ContDiff
+open scoped ContDiff
 
 variable {ι 𝕜 E F : Type*}
 
@@ -172,7 +173,8 @@ theorem toTemperedDistribution_apply {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (f :
   simp only [toTemperedDistribution, toPointwiseConvergenceCLM_apply, comp_apply _, toLpCLM_apply,
     lpPairing_eq_integral, lsmul_flip_apply, toSpanSingleton_apply]
   apply integral_congr_ae
-  filter_upwards [g.coeFn_toLp (1 - p⁻¹)⁻¹ μ] with x hg
+  have : (1 - p⁻¹)⁻¹ ≠ 0 := by simp
+  filter_upwards [g.coeFn_toLp this μ] with x hg
   rw [hg]
 
 /-- This coercion has to be a `CoeHead`, because `𝓢'(E, F)` can't infer the value of `p` or `μ`. -/
@@ -186,7 +188,7 @@ theorem toTemperedDistribution_toLp_eq [SecondCountableTopology E] {p : ℝ≥0�
   ext g
   simp only [Lp.toTemperedDistribution_apply, toTemperedDistributionCLM_apply_apply]
   apply integral_congr_ae
-  filter_upwards [f.coeFn_toLp p μ] with x hf
+  filter_upwards [f.coeFn_toLp (zero_lt_one.trans_le hp.out).ne' μ] with x hf
   rw [hf]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -298,7 +300,7 @@ theorem smulLeftCLM_sum {g : ι → E → ℂ} {s : Finset ι} (hg : ∀ i ∈ s
 
 end TVS
 
-open ENNReal MeasureTheory
+open scoped ENNReal
 
 variable [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [hμ : μ.HasTemperateGrowth]
@@ -398,7 +400,7 @@ instance : LineDerivLeftSMul ℝ E 𝓢'(E, F) 𝓢'(E, F) where
     simp [lineDerivOp_left_smul, map_smul_of_tower f]
 
 variable
-  [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
 theorem lineDerivOp_toTemperedDistributionCLM_eq (f : 𝓢(E, F)) (m : E) :
@@ -413,7 +415,6 @@ end lineDeriv
 section Laplacian
 
 open Laplacian LineDeriv
-open scoped SchwartzMap
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -527,7 +528,7 @@ theorem fourierInv_toTemperedDistributionCLM_eq (f : 𝓢(E, F)) :
 
 end embedding
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 variable [NormedAddCommGroup F] [NormedSpace ℂ F]
 
@@ -582,7 +583,7 @@ def delta (x : E) : 𝓢'(E, ℂ) :=
 theorem delta_apply (x : E) (f : 𝓢(E, ℂ)) : delta x f = f x :=
   rfl
 
-open MeasureTheory MeasureTheory.Measure
+open MeasureTheory.Measure
 
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
 
@@ -595,14 +596,16 @@ end definition
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-open FourierTransform
+open scoped FourierTransform
 
-/-- The Fourier transform of the delta distribution is equal to the volume.
+/--
+The Fourier transform of the delta distribution is equal to the volume.
 
-Informally, this is usually represented as `𝓕 δ = 1`. -/
+Informally, this is usually represented as `𝓕 δ = 1`.
+-/
 theorem fourier_delta_zero : 𝓕 (delta (0 : E)) = volume.toTemperedDistribution := by
   ext f
-  simp [SchwartzMap.fourier_coe, Real.fourier_eq]
+  simp [← SchwartzMap.fourier_coe, Real.fourier_eq]
 
 end DiracDelta
 

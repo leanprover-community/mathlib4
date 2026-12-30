@@ -12,7 +12,6 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Some lemmas on the spectrum and quasispectrum of elements and positivity
-
 -/
 
 public section
@@ -58,7 +57,7 @@ end SpectrumRestricts
 
 namespace QuasispectrumRestricts
 
-open NNReal
+open scoped NNReal
 local notation "σₙ" => quasispectrum
 
 variable {A : Type*} [NonUnitalRing A]

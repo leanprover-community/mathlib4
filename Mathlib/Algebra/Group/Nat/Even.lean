@@ -19,7 +19,7 @@ assert_not_exists MonoidWithZero DenselyOrdered
 
 namespace Nat
 
-/-! #### Parity -/
+/-! ## Parity -/
 
 variable {m n : ℕ}
 

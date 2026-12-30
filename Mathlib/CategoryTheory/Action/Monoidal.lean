@@ -27,7 +27,7 @@ We show:
 
 universe u
 
-open CategoryTheory Limits MonoidalCategory
+open CategoryTheory
 
 variable {V : Type*} [Category* V] {G : Type*} [Monoid G]
 
@@ -35,7 +35,7 @@ namespace Action
 
 section Monoidal
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable [MonoidalCategory V]
 
@@ -62,7 +62,6 @@ def tensorUnitIso {X : V} (f : 𝟙_ V ≅ X) : 𝟙_ (Action V G) ≅ Action.mk
 
 variable (V G)
 
-set_option backward.defeqAttrib.useBackward true in
 instance : (Action.forget V G).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
@@ -84,7 +83,6 @@ section
 
 variable [BraidedCategory V]
 
-set_option backward.defeqAttrib.useBackward true in
 instance : BraidedCategory (Action V G) :=
   .ofFaithful (Action.forget V G) fun X Y ↦ mkIso (β_ _ _) fun g ↦ by simp
 
@@ -94,7 +92,6 @@ theorem β_hom_hom {X Y : Action V G} : (β_ X Y).hom.hom = (β_ X.V Y.V).hom :=
 @[simp]
 theorem β_inv_hom {X Y : Action V G} : (β_ X Y).inv.hom = (β_ X.V Y.V).inv := rfl
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `V` is braided the forgetful functor `Action V G` to `V` is braided. -/
 instance : (Action.forget V G).Braided where
 
@@ -154,7 +151,6 @@ lemma FunctorCategoryEquivalence.functor_μ (A B : Action V G) :
 @[simp]
 lemma FunctorCategoryEquivalence.functor_δ (A B : Action V G) :
     δ FunctorCategoryEquivalence.functor A B = 𝟙 _ := rfl
-
 
 variable (H : Type*) [Group H]
 
@@ -234,7 +230,6 @@ noncomputable def leftRegularTensorIso (X : Action (Type u) G) :
       simp [types_tensorObj_def]
       rfl
 
-
 /-- An isomorphism of `G`-sets `Gⁿ⁺¹ ≅ G × Gⁿ`, where `G` acts by left multiplication on `Gⁿ⁺¹` and
 `G` but trivially on `Gⁿ`. The map sends `(g₀, ..., gₙ) ↦ (g₀, (g₀⁻¹g₁, g₁⁻¹g₂, ..., gₙ₋₁⁻¹gₙ))`,
 and the inverse is `(g₀, (g₁, ..., gₙ)) ↦ (g₀, g₀g₁, g₀g₁g₂, ..., g₀g₁...gₙ).` -/
@@ -295,7 +290,7 @@ open Action
 variable {W : Type*} [Category* W] [MonoidalCategory V] [MonoidalCategory W]
   (F : V ⥤ W)
 
-open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
+open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 /-- A lax monoidal functor induces a lax monoidal functor between
 the categories of `G`-actions within those categories. -/

@@ -7,20 +7,19 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 public import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
-/-!
 
+/-!
 # Effective epimorphisms in `TopCat`
 
 This file proves the result `TopCat.effectiveEpi_iff_isQuotientMap`:
 The effective epimorphisms in `TopCat` are precisely the quotient maps.
-
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory Limits Topology
+open CategoryTheory Topology
 
 namespace TopCat
 

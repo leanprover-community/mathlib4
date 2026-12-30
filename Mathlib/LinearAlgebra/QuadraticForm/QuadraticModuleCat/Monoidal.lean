@@ -56,7 +56,6 @@ end instMonoidalCategory
 
 open instMonoidalCategory
 
-
 instance : MonoidalCategoryStruct (QuadraticModuleCat.{u} R) where
   tensorObj := instMonoidalCategory.tensorObj
   whiskerLeft X _ _ f := tensorHom (𝟙 X) f
@@ -66,7 +65,6 @@ instance : MonoidalCategoryStruct (QuadraticModuleCat.{u} R) where
   associator X Y Z := ofIso (tensorAssoc X.form Y.form Z.form)
   leftUnitor X := ofIso (tensorLId X.form)
   rightUnitor X := ofIso (tensorRId X.form)
-
 
 theorem toIsometry_tensorHom {K L M N : QuadraticModuleCat.{u} R} (f : K ⟶ L) (g : M ⟶ N) :
     (f ⊗ₘ g).toIsometry = f.toIsometry.tmul g.toIsometry :=
@@ -110,11 +108,11 @@ theorem hom_inv_associator {M N K : QuadraticModuleCat.{u} R} :
     (X ⊗ Y).toModuleCat = X.toModuleCat ⊗ Y.toModuleCat := rfl
 
 theorem forget₂_map_associator_hom (X Y Z : QuadraticModuleCat.{u} R) :
-    (forget₂ (QuadraticModuleCat R) (ModuleCat R)).map (α_ X Y Z).hom =
+    (forget₂ (QuadraticModuleCat R) (ModuleCat.{u} R)).map (α_ X Y Z).hom =
       (α_ X.toModuleCat Y.toModuleCat Z.toModuleCat).hom := rfl
 
 theorem forget₂_map_associator_inv (X Y Z : QuadraticModuleCat.{u} R) :
-    (forget₂ (QuadraticModuleCat R) (ModuleCat R)).map (α_ X Y Z).inv =
+    (forget₂ (QuadraticModuleCat R) (ModuleCat.{u} R)).map (α_ X Y Z).inv =
       (α_ X.toModuleCat Y.toModuleCat Z.toModuleCat).inv := rfl
 
 instance instMonoidalCategory : MonoidalCategory (QuadraticModuleCat.{u} R) :=

@@ -12,28 +12,29 @@ public import Mathlib.Topology.Sets.OpenCover
 # Properties of maps that are local at the target or at the source.
 
 We show that the following properties of continuous maps are local at the target :
-- `Topology.IsInducing`
-- `IsOpenMap`
-- `IsClosedMap`
-- `Topology.IsEmbedding`
-- `Topology.IsOpenEmbedding`
-- `Topology.IsClosedEmbedding`
-- `GeneralizingMap`
+
+* `Topology.IsInducing`
+* `IsOpenMap`
+* `IsClosedMap`
+* `Topology.IsEmbedding`
+* `Topology.IsOpenEmbedding`
+* `Topology.IsClosedEmbedding`
+* `GeneralizingMap`
 
 We show that the following properties of continuous maps are local at the source:
-- `IsOpenMap`
-- `GeneralizingMap`
 
+* `IsOpenMap`
+* `GeneralizingMap`
 -/
 
 public section
 
 open Filter Set TopologicalSpace Topology
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
-variable {ι : Type*} {U : ι → Opens β}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+variable {ι : Type*} {U : ι → Opens Y}
 
-theorem Set.restrictPreimage_isInducing (s : Set β) (h : IsInducing f) :
+theorem Set.restrictPreimage_isInducing (s : Set Y) (h : IsInducing f) :
     IsInducing (s.restrictPreimage f) := by
   simp_rw [← IsInducing.subtypeVal.of_comp_iff, isInducing_iff_nhds, restrictPreimage,
     MapsTo.coe_restrict, domRestrict_eq, ← @Filter.comap_comap _ _ _ _ _ f,
@@ -43,27 +44,27 @@ theorem Set.restrictPreimage_isInducing (s : Set β) (h : IsInducing f) :
 
 alias Topology.IsInducing.restrictPreimage := Set.restrictPreimage_isInducing
 
-theorem Set.restrictPreimage_isEmbedding (s : Set β) (h : IsEmbedding f) :
+theorem Set.restrictPreimage_isEmbedding (s : Set Y) (h : IsEmbedding f) :
     IsEmbedding (s.restrictPreimage f) :=
-  ⟨h.1.restrictPreimage s, h.2.restrictPreimage s⟩
+  ⟨h.toIsInducing.restrictPreimage s, h.injective.restrictPreimage s⟩
 
 alias Topology.IsEmbedding.restrictPreimage := Set.restrictPreimage_isEmbedding
 
-theorem Set.restrictPreimage_isOpenEmbedding (s : Set β) (h : IsOpenEmbedding f) :
+theorem Set.restrictPreimage_isOpenEmbedding (s : Set Y) (h : IsOpenEmbedding f) :
     IsOpenEmbedding (s.restrictPreimage f) :=
-  ⟨h.1.restrictPreimage s,
-    (s.range_restrictPreimage f).symm ▸ continuous_subtype_val.isOpen_preimage _ h.isOpen_range⟩
+  ⟨h.toIsEmbedding.restrictPreimage s,
+    (s.range_restrictPreimage f).symm ▸ continuous_subtypeVal.isOpen_preimage _ h.isOpen_range⟩
 
 alias Topology.IsOpenEmbedding.restrictPreimage := Set.restrictPreimage_isOpenEmbedding
 
-theorem Set.restrictPreimage_isClosedEmbedding (s : Set β) (h : IsClosedEmbedding f) :
+theorem Set.restrictPreimage_isClosedEmbedding (s : Set Y) (h : IsClosedEmbedding f) :
     IsClosedEmbedding (s.restrictPreimage f) :=
-  ⟨h.1.restrictPreimage s,
+  ⟨h.toIsEmbedding.restrictPreimage s,
     (s.range_restrictPreimage f).symm ▸ IsInducing.subtypeVal.isClosed_preimage _ h.isClosed_range⟩
 
 alias Topology.IsClosedEmbedding.restrictPreimage := Set.restrictPreimage_isClosedEmbedding
 
-theorem IsClosedMap.restrictPreimage (H : IsClosedMap f) (s : Set β) :
+theorem IsClosedMap.restrictPreimage (H : IsClosedMap f) (s : Set Y) :
     IsClosedMap (s.restrictPreimage f) := by
   intro t
   suffices ∀ u, IsClosed u → Subtype.val ⁻¹' u = t →
@@ -71,7 +72,7 @@ theorem IsClosedMap.restrictPreimage (H : IsClosedMap f) (s : Set β) :
       simpa [isClosed_induced_iff]
   exact fun u hu e => ⟨f '' u, H u hu, by simp [← e, image_restrictPreimage]⟩
 
-theorem IsOpenMap.restrictPreimage (H : IsOpenMap f) (s : Set β) :
+theorem IsOpenMap.restrictPreimage (H : IsOpenMap f) (s : Set Y) :
     IsOpenMap (s.restrictPreimage f) := by
   intro t
   suffices ∀ u, IsOpen u → Subtype.val ⁻¹' u = t →
@@ -79,21 +80,21 @@ theorem IsOpenMap.restrictPreimage (H : IsOpenMap f) (s : Set β) :
       simpa [isOpen_induced_iff]
   exact fun u hu e => ⟨f '' u, H u hu, by simp [← e, image_restrictPreimage]⟩
 
-lemma GeneralizingMap.restrictPreimage (H : GeneralizingMap f) (s : Set β) :
+lemma GeneralizingMap.restrictPreimage (H : GeneralizingMap f) (s : Set Y) :
     GeneralizingMap (s.restrictPreimage f) := by
   intro x y h
-  obtain ⟨a, ha, hy⟩ := H (h.map <| continuous_subtype_val (p := (· ∈ s)))
+  obtain ⟨a, ha, hy⟩ := H (h.map <| continuous_subtypeVal (p := (· ∈ s)))
   use ⟨a, by simp [hy]⟩
   simp [hy, subtype_specializes_iff, ha]
 
-lemma IsProperMap.restrictPreimage (H : IsProperMap f) (s : Set β) :
+lemma IsProperMap.restrictPreimage (H : IsProperMap f) (s : Set Y) :
     IsProperMap (s.restrictPreimage f) := by
   rw [isProperMap_iff_isClosedMap_and_compact_fibers]
   refine ⟨H.continuous.restrictPreimage, H.isClosedMap.restrictPreimage _, fun y ↦ ?_⟩
   rw [IsEmbedding.subtypeVal.isCompact_iff, image_val_preimage_restrictPreimage, image_singleton]
   exact H.isCompact_preimage isCompact_singleton
 
-lemma IsOpenQuotientMap.restrictPreimage (H : IsOpenQuotientMap f) (s : Set β) :
+lemma IsOpenQuotientMap.restrictPreimage (H : IsOpenQuotientMap f) (s : Set Y) :
     IsOpenQuotientMap (s.restrictPreimage f) :=
   ⟨H.surjective.restrictPreimage _, H.continuous.restrictPreimage, H.isOpenMap.restrictPreimage _⟩
 
@@ -101,7 +102,7 @@ namespace TopologicalSpace.IsOpenCover
 
 section LocalAtTarget
 
-variable {U : ι → Opens β} {s : Set β} (hU : IsOpenCover U)
+variable {U : ι → Opens Y} {s : Set Y} (hU : IsOpenCover U)
 include hU
 
 theorem isOpen_iff_inter :
@@ -113,41 +114,42 @@ theorem isOpen_iff_inter :
 
 theorem isOpen_iff_coe_preimage :
     IsOpen s ↔ ∀ i, IsOpen ((↑) ⁻¹' s : Set (U i)) := by
-  simp [hU.isOpen_iff_inter (s := s), (U _).2.isOpenEmbedding_subtypeVal.isOpen_iff_image_isOpen,
+  simp [hU.isOpen_iff_inter (s := s),
+    (U _).is_open'.isOpenEmbedding_subtypeVal.isOpen_iff_image_isOpen,
     image_preimage_eq_inter_range]
 
-theorem isClosed_iff_coe_preimage {s : Set β} :
+theorem isClosed_iff_coe_preimage {s : Set Y} :
     IsClosed s ↔ ∀ i, IsClosed ((↑) ⁻¹' s : Set (U i)) := by
   simpa using hU.isOpen_iff_coe_preimage (s := sᶜ)
 
-theorem isLocallyClosed_iff_coe_preimage {s : Set β} :
+theorem isLocallyClosed_iff_coe_preimage {s : Set Y} :
     IsLocallyClosed s ↔ ∀ i, IsLocallyClosed ((↑) ⁻¹' s : Set (U i)) := by
   have (i : _) : coborder ((↑) ⁻¹' s : Set (U i)) = Subtype.val ⁻¹' coborder s :=
     (U i).isOpen.isOpenEmbedding_subtypeVal.coborder_preimage _
   simp [isLocallyClosed_iff_isOpen_coborder, hU.isOpen_iff_coe_preimage, this]
 
 theorem isOpenMap_iff_restrictPreimage :
-    IsOpenMap f ↔ ∀ i, IsOpenMap ((U i).1.restrictPreimage f) := by
+    IsOpenMap f ↔ ∀ i, IsOpenMap ((U i).carrier.restrictPreimage f) := by
   refine ⟨fun h i ↦ h.restrictPreimage _, fun H s hs ↦ ?_⟩
   rw [hU.isOpen_iff_coe_preimage]
   intro i
-  convert! H i _ (hs.preimage continuous_subtype_val)
+  convert! H i _ (hs.preimage continuous_subtypeVal)
   ext ⟨x, hx⟩
   suffices (∃ y, y ∈ s ∧ f y = x) ↔ ∃ y, y ∈ s ∧ f y ∈ U i ∧ f y = x by simpa [← Subtype.coe_inj]
   exact ⟨fun ⟨a, b, c⟩ ↦ ⟨a, b, c.symm ▸ hx, c⟩, by tauto⟩
 
 theorem isClosedMap_iff_restrictPreimage :
-    IsClosedMap f ↔ ∀ i, IsClosedMap ((U i).1.restrictPreimage f) := by
+    IsClosedMap f ↔ ∀ i, IsClosedMap ((U i).carrier.restrictPreimage f) := by
   refine ⟨fun h i => h.restrictPreimage _, fun H s hs ↦ ?_⟩
   rw [hU.isClosed_iff_coe_preimage]
   intro i
-  convert! H i _ ⟨⟨_, hs.1, eq_compl_comm.mpr rfl⟩⟩
+  convert! H i _ ⟨⟨_, hs.isOpen_compl, eq_compl_comm.mpr rfl⟩⟩
   ext ⟨x, hx⟩
   suffices (∃ y, y ∈ s ∧ f y = x) ↔ ∃ y, y ∈ s ∧ f y ∈ U i ∧ f y = x by simpa [← Subtype.coe_inj]
   exact ⟨fun ⟨a, b, c⟩ => ⟨a, b, c.symm ▸ hx, c⟩, by tauto⟩
 
 theorem isInducing_iff_restrictPreimage (h : Continuous f) :
-    IsInducing f ↔ ∀ i, IsInducing ((U i).1.restrictPreimage f) := by
+    IsInducing f ↔ ∀ i, IsInducing ((U i).carrier.restrictPreimage f) := by
   simp_rw [← IsInducing.subtypeVal.of_comp_iff, isInducing_iff_nhds, restrictPreimage,
     MapsTo.coe_restrict, domRestrict_eq, ← Filter.comap_comap]
   constructor
@@ -155,16 +157,16 @@ theorem isInducing_iff_restrictPreimage (h : Continuous f) :
     rw [Function.comp_apply, ← H, ← IsInducing.subtypeVal.nhds_eq_comap]
   · intro H x
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (show f x ∈ iSup U by simp [hU.iSup_eq_top])
-    simpa [← ((h.1 _ (U i).2).isOpenEmbedding_subtypeVal).map_nhds_eq ⟨x, hi⟩, H i ⟨x, hi⟩,
-      subtype_coe_map_comap] using preimage_mem_comap ((U i).2.mem_nhds hi)
+    simpa [← ((h.isOpen_preimage _ (U i).is_open').isOpenEmbedding_subtypeVal).map_nhds_eq ⟨x, hi⟩,
+      H i ⟨x, hi⟩, subtypeVal_map_comap] using preimage_mem_comap ((U i).is_open'.mem_nhds hi)
 
 theorem isEmbedding_iff_restrictPreimage (h : Continuous f) :
-    IsEmbedding f ↔ ∀ i, IsEmbedding ((U i).1.restrictPreimage f) := by
+    IsEmbedding f ↔ ∀ i, IsEmbedding ((U i).carrier.restrictPreimage f) := by
   simpa [isEmbedding_iff, forall_and] using and_congr (hU.isInducing_iff_restrictPreimage h)
     (injective_iff_injective_of_iUnion_eq_univ hU.iSup_set_eq_univ)
 
 theorem isOpenEmbedding_iff_restrictPreimage (h : Continuous f) :
-    IsOpenEmbedding f ↔ ∀ i, IsOpenEmbedding ((U i).1.restrictPreimage f) := by
+    IsOpenEmbedding f ↔ ∀ i, IsOpenEmbedding ((U i).carrier.restrictPreimage f) := by
   simp_rw [isOpenEmbedding_iff, forall_and]
   apply and_congr
   · exact hU.isEmbedding_iff_restrictPreimage h
@@ -172,7 +174,7 @@ theorem isOpenEmbedding_iff_restrictPreimage (h : Continuous f) :
     exact hU.isOpen_iff_coe_preimage
 
 theorem isClosedEmbedding_iff_restrictPreimage (h : Continuous f) :
-    IsClosedEmbedding f ↔ ∀ i, IsClosedEmbedding ((U i).1.restrictPreimage f) := by
+    IsClosedEmbedding f ↔ ∀ i, IsClosedEmbedding ((U i).carrier.restrictPreimage f) := by
   simp_rw [isClosedEmbedding_iff, forall_and]
   apply and_congr
   · exact hU.isEmbedding_iff_restrictPreimage h
@@ -180,17 +182,17 @@ theorem isClosedEmbedding_iff_restrictPreimage (h : Continuous f) :
     exact hU.isClosed_iff_coe_preimage
 
 theorem isHomeomorph_iff_restrictPreimage (h : Continuous f) :
-    IsHomeomorph f ↔ ∀ i, IsHomeomorph ((U i).1.restrictPreimage f) := by
+    IsHomeomorph f ↔ ∀ i, IsHomeomorph ((U i).carrier.restrictPreimage f) := by
   simp_rw [isHomeomorph_iff_isEmbedding_surjective, forall_and,
     ← isEmbedding_iff_restrictPreimage hU h,
     surjective_iff_surjective_of_iUnion_eq_univ hU.iSup_set_eq_univ, Opens.carrier_eq_coe]
 
-omit [TopologicalSpace α] in
+omit [TopologicalSpace X] in
 theorem denseRange_iff_restrictPreimage :
-    DenseRange f ↔ ∀ i, DenseRange ((U i).1.restrictPreimage f) := by
+    DenseRange f ↔ ∀ i, DenseRange ((U i).carrier.restrictPreimage f) := by
   simp_rw [denseRange_iff_closure_range, Set.range_restrictPreimage,
-    ← (U _).2.isOpenEmbedding_subtypeVal.isOpenMap.preimage_closure_eq_closure_preimage
-      continuous_subtype_val]
+    ← (U _).is_open'.isOpenEmbedding_subtypeVal.isOpenMap.preimage_closure_eq_closure_preimage
+      continuous_subtypeVal]
   simp only [Opens.carrier_eq_coe, SetLike.coe_sort_coe, preimage_eq_univ_iff,
     Subtype.range_coe_subtype, SetLike.mem_coe]
   rw [← iUnion_subset_iff, ← Set.univ_subset_iff, iff_iff_eq]
@@ -198,11 +200,11 @@ theorem denseRange_iff_restrictPreimage :
   exact hU.iSup_set_eq_univ.symm
 
 lemma generalizingMap_iff_restrictPreimage :
-    GeneralizingMap f ↔ ∀ i, GeneralizingMap ((U i).1.restrictPreimage f) := by
+    GeneralizingMap f ↔ ∀ i, GeneralizingMap ((U i).carrier.restrictPreimage f) := by
   refine ⟨fun hf ↦ fun i ↦ hf.restrictPreimage _, fun hf ↦ fun x y h ↦ ?_⟩
   obtain ⟨i, hx⟩ := hU.exists_mem (f x)
-  have h : (⟨y, (U i).2.stableUnderGeneralization h hx⟩ : U i) ⤳
-    (U i).1.restrictPreimage f ⟨x, hx⟩ := by rwa [subtype_specializes_iff]
+  have h : (⟨y, (U i).is_open'.stableUnderGeneralization h hx⟩ : U i) ⤳
+    (U i).carrier.restrictPreimage f ⟨x, hx⟩ := by rwa [subtype_specializes_iff]
   obtain ⟨a, ha, heq⟩ := hf i h
   refine ⟨a, ?_, congr(($heq).val)⟩
   rwa [subtype_specializes_iff] at ha
@@ -211,10 +213,10 @@ end LocalAtTarget
 
 section LocalAtSource
 
-variable {U : ι → Opens α} (hU : IsOpenCover U)
+variable {U : ι → Opens X} (hU : IsOpenCover U)
 include hU
 
-lemma isOpenMap_iff_comp : IsOpenMap f ↔ ∀ i, IsOpenMap (f ∘ ((↑) : U i → α)) := by
+lemma isOpenMap_iff_comp : IsOpenMap f ↔ ∀ i, IsOpenMap (f ∘ ((↑) : U i → X)) := by
   refine ⟨fun hf ↦ fun i ↦ hf.comp (U i).isOpenEmbedding'.isOpenMap, fun hf ↦ ?_⟩
   intro V hV
   convert isOpen_iUnion (fun i ↦ hf i _ <| isOpen_induced hV)
@@ -222,10 +224,10 @@ lemma isOpenMap_iff_comp : IsOpenMap f ↔ ∀ i, IsOpenMap (f ∘ ((↑) : U i 
     Subtype.range_coe_subtype, SetLike.setOfPred_mem_eq, hU.iUnion_inter]
 
 lemma generalizingMap_iff_comp :
-    GeneralizingMap f ↔ ∀ i, GeneralizingMap (f ∘ ((↑) : U i → α)) := by
+    GeneralizingMap f ↔ ∀ i, GeneralizingMap (f ∘ ((↑) : U i → X)) := by
   refine ⟨fun hf i ↦ ((U i).isOpenEmbedding'.generalizingMap).comp hf, fun hf ↦ fun x y h ↦ ?_⟩
   obtain ⟨i, hi⟩ := hU.exists_mem x
-  replace h : y ⤳ (f ∘ ((↑) : U i → α)) ⟨x, hi⟩ := h
+  replace h : y ⤳ (f ∘ ((↑) : U i → X)) ⟨x, hi⟩ := h
   obtain ⟨a, ha, rfl⟩ := hf i h
   use a.val
   simp [ha.map (U i).isOpenEmbedding'.continuous]
@@ -233,7 +235,6 @@ lemma generalizingMap_iff_comp :
 end LocalAtSource
 
 end TopologicalSpace.IsOpenCover
-
 
 /--
 Given a continuous map `f : X → Y` between topological spaces.
@@ -252,15 +253,15 @@ theorem isEmbedding_of_iSup_eq_top_of_preimage_subset_range
   wlog hU' : iSup U = ⊤
   · let f₀ : X → Set.range f := fun x ↦ ⟨f x, ⟨x, rfl⟩⟩
     suffices IsEmbedding f₀ from IsEmbedding.subtypeVal.comp this
-    have hU'' : (⨆ i, (U i).comap ⟨Subtype.val, continuous_subtype_val⟩ :
+    have hU'' : (⨆ i, (U i).comap ⟨Subtype.val, continuous_subtypeVal⟩ :
         Opens (Set.range f)) = ⊤ := by
       rw [← top_le_iff]
-      simpa [Set.range_subset_iff, IsConcreteLE.le_iff] using hU
+      simpa [Set.range_subset_iff, le_iff_mem_imp_mem] using hU
     refine this _ ?_ _ ?_ V iV hiV ?_ ?_ hU''
     · fun_prop
     · rw [hU'']; simp
     · exact hV
-    · exact fun i ↦ IsEmbedding.of_comp (by fun_prop) continuous_subtype_val (hV' i)
+    · exact fun i ↦ IsEmbedding.of_comp (by fun_prop) continuous_subtypeVal (hV' i)
   rw [(IsOpenCover.mk hU').isEmbedding_iff_restrictPreimage h]
   intro i
   let f' := (Subtype.val ∘ (f ⁻¹' U i).restrictPreimage (iV i))
@@ -269,7 +270,7 @@ theorem isEmbedding_of_iSup_eq_top_of_preimage_subset_range
   have hf' : Set.range f' = f ⁻¹' U i := by
     simpa [f', Set.range_comp, Set.range_restrictPreimage] using hV i
   let e := this.toHomeomorph.trans (Homeomorph.setCongr hf')
-  refine IsEmbedding.of_comp (by fun_prop) continuous_subtype_val ?_
+  refine IsEmbedding.of_comp (by fun_prop) continuous_subtypeVal ?_
   convert! ((hV' i).comp IsEmbedding.subtypeVal).comp e.symm.isEmbedding
   ext x
   obtain ⟨x, rfl⟩ := e.surjective x

@@ -19,7 +19,6 @@ We define polar coordinates, as an open partial homeomorphism in `ℝ^2` between
 
 It satisfies the following change of variables formula (see `integral_comp_polarCoord_symm`):
 `∫ p in polarCoord.target, p.1 • f (polarCoord.symm p) = ∫ p, f p`
-
 -/
 
 @[expose] public section
@@ -28,7 +27,7 @@ noncomputable section Real
 
 open Real Set MeasureTheory
 
-open scoped ENNReal Real Topology
+open scoped ENNReal
 
 /-- The polar coordinates are an open partial homeomorphism in `ℝ^2`, mapping `(r cos θ, r sin θ)`
 to `(r, θ)`. It is a homeomorphism between `ℝ^2 - (-∞, 0]` and `(0, +∞) × (-π, π)`. -/
@@ -223,7 +222,8 @@ end Complex
 
 section Pi
 
-open ENNReal MeasureTheory MeasureTheory.Measure
+open MeasureTheory MeasureTheory.Measure
+open scoped ENNReal
 
 variable {ι : Type*}
 

@@ -10,20 +10,17 @@ public import Mathlib.Order.Monotone.Basic
 
 /-!
 # Monotone functions on bounded orders
-
 -/
 
 public section
 
 assert_not_exists SemilatticeSup
 
-open Function OrderDual
-
 universe u v
 
 variable {α : Type u} {β : Type v}
 
-/-! ### Top, bottom element -/
+/-! ## Top, bottom element -/
 
 section OrderTop
 
@@ -51,9 +48,8 @@ theorem StrictMono.maximal_preimage_top [LinearOrder α] [Preorder β] [OrderTop
 section Logic
 
 /-!
-#### In this section we prove some properties about monotone and antitone operations on `Prop`
+### In this section we prove some properties about monotone and antitone operations on `Prop`
 -/
-
 
 section Preorder
 

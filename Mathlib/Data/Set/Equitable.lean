@@ -22,10 +22,7 @@ useful when the codomain of `f` is `ℕ` or `ℤ` (or more generally a successor
 latter yet.
 -/
 
-open scoped Finset
-
 @[expose] public section
-
 
 variable {α β : Type*}
 
