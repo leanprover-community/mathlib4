@@ -9,10 +9,10 @@ public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
-# Countable disjoint coverings of almost all points of a set
+# Countable a.e. disjoint coverings of almost all points of a set
 
 In this file we define a structure `MeasureTheory.Measure.AECoveringOn ι μ s`.
-A term of this structure is a countable family of pairwise disjoint measurable sets
+A term of this structure is a countable family of pairwise a.e. disjoint measurable sets
 that covers `μ`-almost every point of `s`, indexed by `i : ι`.
 The set `s` is not assumed to be measurable, and the sets of the family need not be subsets of `s`.
 
@@ -21,7 +21,7 @@ produce coverings of this type.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.AECoveringOn ι μ s`: a family of pairwise disjoint measurable sets
+* `MeasureTheory.Measure.AECoveringOn ι μ s`: a family of pairwise a.e. disjoint measurable sets
   that covers almost every point of `s`, indexed by `i : ι`.
 * `MeasureTheory.Measure.AECoveringOn.ofSets`: the covering given by a set of sets.
 * `MeasureTheory.Measure.AECoveringOn.toAESubset`,
@@ -38,7 +38,7 @@ produce coverings of this type.
   if `μ s ≠ ∞`, then a finite subfamily covers `s` up to a set of arbitrarily small measure.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open MeasureTheory Set Filter
 open scoped ENNReal Function Topology
@@ -49,7 +49,8 @@ namespace MeasureTheory.Measure
 
 variable [MeasurableSpace X]
 
-/-- A countable family of pairwise disjoint measurable sets that covers almost every point of `s`.
+/-- A countable family of pairwise a.e. disjoint measurable sets
+that covers almost every point of `s`.
 
 We require neither that `s` is measurable, nor that the sets of the family are subsets of `s`. -/
 structure AECoveringOn (ι : Type*) (μ : Measure X) (s : Set X) where
@@ -57,8 +58,8 @@ structure AECoveringOn (ι : Type*) (μ : Measure X) (s : Set X) where
   covering : ι → Set X
   /-- The family is countable. -/
   countable_index : Countable ι
-  /-- The sets of the family are pairwise disjoint. -/
-  pairwise_disjoint : Pairwise (Disjoint on covering)
+  /-- The sets of the family are pairwise a.e. disjoint. -/
+  pairwise_aedisjoint : Pairwise (AEDisjoint μ on covering)
   /-- The sets of the family are measurable. -/
   measurableSet_covering (i : ι) : MeasurableSet (covering i)
   /-- The family covers almost every point of `s`. -/
@@ -89,19 +90,28 @@ theorem measure_le_tsum (f : μ.AECoveringOn ι s) : μ s ≤ ∑' x, μ (f.cove
 
 /-- Interpret an a.e. covering of `s` as an a.e. covering of `t`,
 where `t` is a set such that almost every point of `t` belongs to `s`. -/
-@[simps]
 def toAESubset (f : AECoveringOn ι μ s) (t : Set X) (h : t ≤ᵐ[μ] s) :
     AECoveringOn ι μ t where
   __ := f
   ae_subset_iUnion := h.trans f.ae_subset_iUnion
 
+@[simp]
+theorem covering_toAESubset (f : AECoveringOn ι μ s) (t : Set X) (h : t ≤ᵐ[μ] s) :
+    (f.toAESubset t h).covering = f.covering :=
+  (rfl)
+
 /-- Interpret an a.e. covering with respect to `μ` as an a.e. covering with respect to `ν`,
 where `ν` is a measure absolutely continuous with respect to `μ`. -/
-@[simps]
 def ofAbsolutelyContinuous (f : AECoveringOn ι μ s) (ν : Measure X) (hν : ν ≪ μ) :
     AECoveringOn ι ν s where
   __ := f
+  pairwise_aedisjoint := f.pairwise_aedisjoint.mono fun _ _ h ↦ hν h
   ae_subset_iUnion := f.ae_subset_iUnion.filter_mono hν.ae_le
+
+@[simp]
+theorem covering_ofAbsolutelyContinuous (f : AECoveringOn ι μ s) (ν : Measure X) (hν : ν ≪ μ) :
+    (f.ofAbsolutelyContinuous ν hν).covering = f.covering :=
+  (rfl)
 
 /-- If `s` has finite measure, then the measure of the part of `s`
 not covered by a finite subfamily of an a.e. covering tends to zero. -/
@@ -123,16 +133,22 @@ theorem exists_finset_measure_sdiff_biUnion_lt (f : μ.AECoveringOn ι s) (hs : 
   ((f.tendsto_measure_sdiff_biUnion_finset hs).eventually_lt_const
     (pos_iff_ne_zero.2 hε)).exists
 
-/-- A countable family of pairwise disjoint measurable sets that covers almost all points of `s`,
+/-- A countable family of pairwise a.e. disjoint measurable sets
+that covers almost all points of `s`,
 interpreted as an a.e. covering indexed by the elements of the family. -/
-@[simps]
-def ofSets (S : Set (Set X)) (hc : S.Countable) (hd : S.PairwiseDisjoint id)
+def ofSets (S : Set (Set X)) (hc : S.Countable) (hd : S.Pairwise (AEDisjoint μ))
     (hm : ∀ t ∈ S, MeasurableSet t) (hs : s ≤ᵐ[μ] ⋃₀ S) : μ.AECoveringOn S s where
   covering := (↑)
   countable_index := hc.to_subtype
-  pairwise_disjoint := hd.subtype
+  pairwise_aedisjoint := hd.subtype
   measurableSet_covering t := hm t t.property
   ae_subset_iUnion := by rwa [← sUnion_eq_iUnion]
+
+@[simp]
+theorem covering_ofSets (S : Set (Set X)) (hc : S.Countable) (hd : S.Pairwise (AEDisjoint μ))
+    (hm : ∀ t ∈ S, MeasurableSet t) (hs : s ≤ᵐ[μ] ⋃₀ S) :
+    (ofSets S hc hd hm hs).covering = (↑) :=
+  (rfl)
 
 end AECoveringOn
 
