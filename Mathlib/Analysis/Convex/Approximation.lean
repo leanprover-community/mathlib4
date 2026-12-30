@@ -5,9 +5,12 @@ Authors: Yongxi Lin
 -/
 module
 
+public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Topology.Semicontinuity.Defs
 
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Semicontinuity.Lindelof
 
 /-!
