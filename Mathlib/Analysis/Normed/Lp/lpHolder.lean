@@ -26,7 +26,7 @@ leave `B` unbundled.
 
 @[expose] public section
 
-open scoped lp ENNReal NNReal
+open scoped ENNReal NNReal
 
 namespace lp
 -- the material in this section could be moved to `LittleLp/Basic`, but would require some extra

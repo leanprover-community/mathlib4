@@ -28,7 +28,8 @@ that are trivial on `H`).
 
 universe w
 
-open CategoryTheory Limits FintypeCatDiscrete
+open CategoryTheory Limits
+open scoped FintypeCatDiscrete
 
 namespace Action
 

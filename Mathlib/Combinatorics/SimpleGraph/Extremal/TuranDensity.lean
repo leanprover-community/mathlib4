@@ -16,11 +16,11 @@ import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # Turán density
 
-This file defines the **Turán density** of a simple graph.
+This file defines the *Turán density* of a simple graph.
 
 ## Main definitions
 
-* `SimpleGraph.turanDensity H` is the **Turán density** of the simple graph `H`, defined as the
+* `SimpleGraph.turanDensity H` is the *Turán density* of the simple graph `H`, defined as the
   limit of `extremalNumber n H / n.choose 2` as `n` approaches `∞`.
 * `SimpleGraph.tendsto_turanDensity` is the proof that `SimpleGraph.turanDensity` is well-defined.
 * `SimpleGraph.isEquivalent_extremalNumber` is the proof that `extremalNumber n H` is
@@ -69,7 +69,7 @@ lemma antitoneOn_extremalNumber_div_choose_two (H : SimpleGraph W) :
     simpa [edgeFinset_deleteIncidenceSet_eq_filter]
       using! card_edgeFinset_deleteIncidenceSet_le_extremalNumber h v
 
-/-- The **Turán density** of a simple graph `H` is the limit of `extremalNumber n H / n.choose 2`
+/-- The *Turán density* of a simple graph `H` is the limit of `extremalNumber n H / n.choose 2`
 as `n` approaches `∞`.
 
 See `SimpleGraph.tendsto_turanDensity` for proof of existence. -/
@@ -100,7 +100,7 @@ theorem turanDensity_le_extremalNumber_div_choose_two (H : SimpleGraph W) {n : �
 theorem turanDensity_nonneg (H : SimpleGraph W) : 0 ≤ turanDensity H := by
   rw [turanDensity_eq_csInf]
   apply le_csInf <| Set.nonempty_Ici.image _
-  rintro _ ⟨m, hm, rfl⟩
+  rintro - ⟨m, hm, rfl⟩
   positivity
 
 theorem turanDensity_le_one (H : SimpleGraph W) : turanDensity H ≤ 1 := by
@@ -109,7 +109,7 @@ theorem turanDensity_le_one (H : SimpleGraph W) : turanDensity H ≤ 1 := by
   rw [div_le_iff₀ (mod_cast Nat.choose_pos le_rfl), one_mul, Nat.cast_le]
   exact extremalNumber_le_choose_two
 
-/-- The **Turán density** of a simple graph `H` is well-defined. -/
+/-- The *Turán density* of a simple graph `H` is well-defined. -/
 theorem tendsto_turanDensity (H : SimpleGraph W) :
     Tendsto (fun n ↦ (extremalNumber n H / n.choose 2 : ℝ)) atTop (𝓝 (turanDensity H)) := by
   have h_tendsto := Real.tendsto_atTop_csInf_of_antitoneOn_bddBelow_nat_Ici

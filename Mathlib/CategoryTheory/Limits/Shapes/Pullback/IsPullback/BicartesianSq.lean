@@ -32,8 +32,6 @@ We show that the pullback and pushout squares for a biproduct are bi-Cartesian.
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
@@ -59,7 +57,7 @@ structure BicartesianSq {W X Y Z : C} (f : W ⟶ X) (g : W ⟶ Y) (h : X ⟶ Z) 
     extends IsPullback f g h i, IsPushout f g h i
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
-open ZeroObject
+open scoped ZeroObject
 
 namespace IsPullback
 
@@ -344,7 +342,7 @@ is a bi-Cartesian square.
 @[simp]
 theorem of_has_biproduct₁ [HasBinaryBiproduct X Y] :
     BicartesianSq biprod.fst biprod.snd (0 : X ⟶ 0) (0 : Y ⟶ 0) := by
-  convert of_is_biproduct₁ (BinaryBiproduct.isBilimit X Y)
+  exact of_is_biproduct₁ (BinaryBiproduct.isBilimit X Y)
 
 /--
 ```
@@ -361,7 +359,7 @@ is a bi-Cartesian square.
 @[simp]
 theorem of_has_biproduct₂ [HasBinaryBiproduct X Y] :
     BicartesianSq (0 : 0 ⟶ X) (0 : 0 ⟶ Y) biprod.inl biprod.inr := by
-  convert of_is_biproduct₂ (BinaryBiproduct.isBilimit X Y)
+  exact of_is_biproduct₂ (BinaryBiproduct.isBilimit X Y)
 
 end BicartesianSq
 end CategoryTheory

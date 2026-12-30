@@ -63,7 +63,7 @@ def Lean.Name.prefixToName (p : Name) (ns : Array Name) : Option Name :=
 
 namespace Mathlib.Linter
 
-open Lean Elab Command Linter
+open Lean Elab Command
 
 /--
 The `directoryDependency` linter detects imports between directories that are supposed to be

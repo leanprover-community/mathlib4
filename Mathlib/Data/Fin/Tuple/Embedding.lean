@@ -26,7 +26,7 @@ import Mathlib.Data.Set.Disjoint
 
 @[expose] public section
 
-open Function.Embedding Fin Set Nat
+open Fin Set Nat
 
 namespace Fin.Embedding
 

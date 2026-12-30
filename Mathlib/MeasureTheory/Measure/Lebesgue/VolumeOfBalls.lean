@@ -328,7 +328,7 @@ end EuclideanSpace
 namespace InnerProductSpace
 
 open scoped Nat
-open MeasureTheory MeasureTheory.Measure ENNReal Real Module Metric
+open MeasureTheory MeasureTheory.Measure Real Module Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
@@ -346,7 +346,7 @@ theorem volume_ball (x : E) (r : ℝ) :
   have := EuclideanSpace.volume_ball (Fin (finrank ℝ E)) ((stdOrthonormalBasis ℝ E).repr x) r
   simp_rw [Fintype.card_fin] at this
   convert this
-  simp only [LinearIsometryEquiv.preimage_ball, LinearIsometryEquiv.symm_symm]
+  simp
 
 theorem volume_closedBall (x : E) (r : ℝ) :
     volume (Metric.closedBall x r) = (.ofReal r) ^ finrank ℝ E *
@@ -385,7 +385,8 @@ end InnerProductSpace
 
 namespace EuclideanSpace
 
-open Real MeasureTheory MeasureTheory.Measure ENNReal Metric
+open MeasureTheory MeasureTheory.Measure Metric
+open scoped Real
 
 @[simp]
 lemma volume_ball_fin_two (x : EuclideanSpace ℝ (Fin 2)) (r : ℝ) :

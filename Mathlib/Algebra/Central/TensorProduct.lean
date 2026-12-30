@@ -34,7 +34,7 @@ public section
 
 universe u v
 
-open TensorProduct
+open scoped TensorProduct
 
 variable (K B C : Type*) [CommSemiring K] [Semiring B] [Semiring C] [Algebra K B] [Algebra K C]
 

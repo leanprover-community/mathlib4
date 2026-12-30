@@ -35,8 +35,6 @@ variable {ι α β γ : Type*}
 
 namespace Finset
 
-open Multiset
-
 variable [CommMonoidWithZero α] [NormalizedGCDMonoid α]
 
 /-! ### lcm -/

@@ -123,7 +123,7 @@ what is the best way to do this. The exact design may be decided when it is need
 
 noncomputable section
 
-open CategoryTheory Category Idempotents
+open CategoryTheory Idempotents
 
 variable {A : Type*} [Category* A] [Abelian A]
 
@@ -157,7 +157,7 @@ def comparisonN : (N : SimplicialObject A ⥤ _) ≅ Idempotents.DoldKan.N :=
     _ ≅ (N ⋙ (toKaroubiEquivalence _).functor) ⋙ (toKaroubiEquivalence _).inverse :=
           Iso.refl _
     _ ≅ N₁ ⋙ (toKaroubiEquivalence _).inverse :=
-          Functor.isoWhiskerRight (N₁_iso_normalizedMooreComplex_comp_toKaroubi A).symm _
+          Functor.isoWhiskerRight (N₁IsoNormalizedMooreComplexCompToKaroubi A).symm _
     _ ≅ Idempotents.DoldKan.N := Iso.refl _
 
 /-- The Dold-Kan equivalence for abelian categories -/

@@ -243,7 +243,6 @@ theorem id_apply (x : X) :
 end MulActionHom
 
 namespace MulActionHom
-open MulActionHom
 
 variable {φ ψ χ X Y Z}
 
@@ -295,7 +294,7 @@ def inverse (f : X →[M] Y₁) (g : Y₁ → X)
   map_smul' m x :=
     calc
       g (m • x) = g (m • f (g x)) := by rw [h₂]
-      _ = g (f (m • g x)) := by simp only [map_smul]
+      _ = g (f (m • g x)) := by simp
       _ = m • g x := by rw [h₁]
 
 /-- The inverse of a bijective equivariant map is equivariant. -/
@@ -1011,7 +1010,6 @@ theorem id_apply (x : R) : MulSemiringActionHom.id M x = x :=
 end MulSemiringActionHom
 
 namespace MulSemiringActionHom
-open MulSemiringActionHom
 
 variable {R S T}
 

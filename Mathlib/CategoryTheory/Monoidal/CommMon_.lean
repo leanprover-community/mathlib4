@@ -15,7 +15,8 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
-open CategoryTheory MonoidalCategory MonObj
+open CategoryTheory
+open scoped MonoidalCategory MonObj
 
 namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C] [BraidedCategory.{v₁} C]
@@ -285,8 +286,6 @@ def mapCommMon (e : C ≌ D) [e.functor.Braided] [e.inverse.Braided] [e.IsMonoid
 end Equivalence
 
 namespace CommMon
-
-open LaxBraidedFunctor
 
 namespace EquivLaxBraidedFunctorPUnit
 

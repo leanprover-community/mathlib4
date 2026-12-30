@@ -15,7 +15,7 @@ This file defines Følner sequences and filters for measurable spaces acted on b
 ## Definitions
 
 * `IsFoelner G μ l F` : Consider a group `G` acting on a measure space `X`.
-  A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action, the measure `μ`,
+  A sequence of sets `F : ι → Set X` is *Følner* with respect to the `G`-action, the measure `μ`,
   and a filter `l` on the indexing type `ι`, if:
   1. Eventually, as `i` tends to `l`, the set `F i` is measurable with finite non-zero measure,
   2. For all `g : G`, `μ ((g • F i) ∆ F i) / μ (F i)` tends to `0`.
@@ -59,7 +59,7 @@ Foelner, Følner filter, amenability, amenable group
 @[expose] public section
 
 open MeasureTheory Filter Set
-open scoped ENNReal Pointwise symmDiff Topology Filter
+open scoped ENNReal Pointwise symmDiff Topology
 
 variable {G X : Type*} [MeasurableSpace X] {μ : Measure X} [Group G] [MulAction G X]
 variable {ι : Type*} {l : Filter ι} {u : Ultrafilter ι} {F : ι → Set X}
@@ -67,7 +67,7 @@ variable {ι : Type*} {l : Filter ι} {u : Ultrafilter ι} {F : ι → Set X}
 variable (G : Type*) {X : Type*} [MeasurableSpace X] (μ : Measure X) [AddGroup G] [AddAction G X]
          {ι : Type*} (l : Filter ι) (F : ι → Set X) in
 /-- Consider an additive group `G` acting on a measure space `X`.
-  A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action,
+  A sequence of sets `F : ι → Set X` is *Følner* with respect to the `G`-action,
   the measure `μ`, and a filter `l` on the indexing type `ι`, if:
   1. Each `s` in `l` is eventually measurable with finite non-zero measure,
   2. For all `g : G`, `μ ((g +ᵥ F i) ∆ F i) / μ (F i)` tends to `0`. -/
@@ -80,7 +80,7 @@ structure IsAddFoelner : Prop where
 
 variable (G μ l F) in
 /-- Consider a group `G` acting on a measure space `X`.
-  A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action,
+  A sequence of sets `F : ι → Set X` is *Følner* with respect to the `G`-action,
   the measure `μ`, and a filter `l` on the indexing type `ι`, if:
   1. Each `s` in `l` is eventually measurable with finite non-zero measure,
   2. For all `g : G`, `μ ((g • F i) ∆ F i) / μ (F i)` tends to `0`. -/
@@ -157,13 +157,19 @@ theorem mean_union_eq_add_of_disjoint (hfoel : IsFoelner G μ u F)
     measure_union (hdisj.inter_left _ |>.inter_right _) (ht.inter hi), ENNReal.add_div]
 
 @[to_additive]
-theorem tendsto_meas_smul_symmDiff_smul [SMulInvariantMeasure G X μ]
-    (hfoel : IsFoelner G μ u F) (g h : G) :
+theorem tendsto_meas_smul_symmDiff_smul (hfoel : IsFoelner G μ u F) (g h : G) :
     Tendsto (fun i ↦ μ ((g • F i) ∆ (h • F i)) / μ (F i)) u (𝓝 0) := by
-  simpa [← smul_smul] using hfoel.tendsto_meas_smul_symmDiff (h⁻¹ * g)
+  have key := (hfoel.tendsto_meas_smul_symmDiff g).add (hfoel.tendsto_meas_smul_symmDiff h)
+  rw [add_zero] at key
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds key
+    (fun _ ↦ zero_le) fun i ↦ ?_
+  dsimp only
+  rw [← ENNReal.add_div, symmDiff_comm (h • F i)]
+  gcongr
+  exact measure_symmDiff_le _ _ _
 
 @[to_additive]
-theorem mean_smul_eq_mean_smul [SMulInvariantMeasure G X μ]
+theorem mean_smul_eq_mean_smul [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
     (hfoel : IsFoelner G μ u F) (g h : G) (s : Set X) :
     mean μ u F (g • s) = mean μ u F (h • s) := by
   suffices hle : ∀ g h, mean μ u F (g • s) ≤ mean μ u F (h • s) by
@@ -179,7 +185,7 @@ theorem mean_smul_eq_mean_smul [SMulInvariantMeasure G X μ]
   simpa [inter_symmDiff_distrib_left, ← measure_inter_inv_smul] using le_measure_symmDiff
 
 @[to_additive]
-theorem mean_smul_eq_mean [SMulInvariantMeasure G X μ]
+theorem mean_smul_eq_mean [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
     (hfoel : IsFoelner G μ u F) (g : G) (s : Set X) :
     mean μ u F (g • s) = mean μ u F s := by
   simpa using hfoel.mean_smul_eq_mean_smul g 1 s
@@ -190,7 +196,8 @@ theorem mean_smul_eq_mean [SMulInvariantMeasure G X μ]
 /-- If there exists a non-trivial Følner filter with respect to some additive group
     `G` acting on a measure space `X`, then there exists a `G`-invariant finitely additive
     probability measure on `X`. -/]
-theorem amenable [SMulInvariantMeasure G X μ] [NeBot l] (hfoel : IsFoelner G μ l F) :
+theorem amenable [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] [NeBot l]
+    (hfoel : IsFoelner G μ l F) :
     ∃ m : Set X → ℝ≥0∞, m .univ = 1 ∧
       (∀ s t, MeasurableSet t → Disjoint s t → m (s ∪ t) = m s + m t) ∧
         ∀ (g : G) (s : Set X), m (g • s) = m s := by
@@ -225,7 +232,8 @@ theorem isFoelner_maxFoelner : IsFoelner G μ (maxFoelner G μ) id :=
   isFoelner_iff_tendsto _ _ |>.2 <| @tendsto_id _ (maxFoelner G μ)
 
 @[to_additive amenable_of_maxAddFoelner_neBot]
-theorem amenable_of_maxFoelner_neBot [SMulInvariantMeasure G X μ] [NeBot (maxFoelner G μ)] :
+theorem amenable_of_maxFoelner_neBot [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
+    [NeBot (maxFoelner G μ)] :
     ∃ m : Set X → ℝ≥0∞, m .univ = 1 ∧
       (∀ s t, MeasurableSet t → Disjoint s t → m (s ∪ t) = m s + m t) ∧
         ∀ (g : G) (s : Set X), m (g • s) = m s :=

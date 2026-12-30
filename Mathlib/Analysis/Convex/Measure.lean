@@ -21,8 +21,6 @@ public section
 
 open MeasureTheory MeasureTheory.Measure Set Metric Filter Bornology
 
-open Module (finrank)
-
 open scoped Topology NNReal ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]

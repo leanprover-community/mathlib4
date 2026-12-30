@@ -43,9 +43,9 @@ derived functors.
 
 ## References
 
-* https://ncatlab.org/nlab/show/exact+square
-* {cite "Guitart1980"}[René Guitart, _Relations et carrés exacts_]
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* {url}`https://ncatlab.org/nlab/show/exact+square`
+* {cite "Guitart1980"}[R. Guitart, _Relations et carrés exacts_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section
@@ -53,8 +53,6 @@ derived functors.
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory
-
-open Category
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃} {C₄ : Type u₄}
   [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₃} C₃] [Category.{v₄} C₄]

@@ -27,7 +27,7 @@ for this short complex where:
 
 namespace CategoryTheory
 
-open Category Limits ComposableArrows Preadditive
+open Category Limits ComposableArrows
 
 namespace Abelian
 

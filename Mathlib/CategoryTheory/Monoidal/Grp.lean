@@ -588,8 +588,6 @@ scoped[CategoryTheory.Obj] attribute [instance] CategoryTheory.Functor.grpObjObj
 @[to_additive (attr := reassoc, simp) neg_def]
 lemma obj.ι_def {G : C} [GrpObj G] : ι[F.obj G] = F.map ι := rfl
 
-open Monoidal
-
 variable (F) in
 /-- A finite-product-preserving functor takes group objects to group objects. -/
 @[to_additive (attr := simps!)

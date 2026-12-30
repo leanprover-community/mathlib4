@@ -22,7 +22,7 @@ Define the beta distribution over the reals.
 
 @[expose] public section
 
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 open MeasureTheory Complex Set
 

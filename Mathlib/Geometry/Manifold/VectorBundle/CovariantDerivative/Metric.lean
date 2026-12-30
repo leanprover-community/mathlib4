@@ -40,8 +40,8 @@ metric `g` if and only if the differentiated metric tensor `∇ g` (defined by
   `CovariantDerivative.derivMetricTensor`, to be simply the covariant derivative of the
   metric tensor (considered as a section of `Hom(V, Hom(V, ℝ))`).
 -/
-open Bundle NormedSpace
-open scoped Manifold ContDiff
+open Bundle
+open scoped Manifold
 
 variable
   -- Let `M` be a real manifold modeled on `(E, H)`

@@ -299,7 +299,7 @@ alias isPrincipal_add_opow_of_isPrincipal_add := IsAddPrincipal.opow
 
 protected theorem IsAddPrincipal.mul (a : Ordinal) {b : Ordinal} (hb₁ : b ≠ 1)
     (hb : IsAddPrincipal b) : IsAddPrincipal (a * b) := by
-  rcases eq_zero_or_pos a with (rfl | _)
+  rcases eq_zero_or_pos a with (rfl | -)
   · simp
   · rcases eq_zero_or_pos b with (rfl | hb₁')
     · simp

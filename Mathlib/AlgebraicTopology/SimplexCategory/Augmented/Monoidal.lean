@@ -32,8 +32,8 @@ namespace AugmentedSimplexCategory
 
 attribute [local aesop safe cases (rule_sets := [CategoryTheory])] CategoryTheory.WithInitial
 
-open CategoryTheory MonoidalCategory
-open scoped Simplicial
+open CategoryTheory
+open scoped Simplicial MonoidalCategory
 
 @[simp]
 lemma eqToHom_toOrderHom {x y : SimplexCategory} (h : WithInitial.of x = WithInitial.of y) :

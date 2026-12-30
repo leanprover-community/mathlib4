@@ -36,7 +36,7 @@ open Set
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Qq
 
 variable {α : Type*}
 
@@ -461,7 +461,7 @@ theorem floor_add_eq_add_add_one_iff :
   rw [floor_add_eq, add_right_inj, floor_eq_iff, cast_one, and_iff_left_iff_imp]
   exact fun _ ↦ add_lt_add_of_lt_of_lt (fract_lt_one a) (fract_lt_one b)
 
-/-- **Floor-additivity dichotomy**: `⌊a + b⌋` is either `⌊a⌋ + ⌊b⌋` or `⌊a⌋ + ⌊b⌋ + 1`. -/
+/-- *Floor-additivity dichotomy*: `⌊a + b⌋` is either `⌊a⌋ + ⌊b⌋` or `⌊a⌋ + ⌊b⌋ + 1`. -/
 theorem floor_add_eq_or (a b : R) :
     ⌊a + b⌋ = ⌊a⌋ + ⌊b⌋ ∨ ⌊a + b⌋ = ⌊a⌋ + ⌊b⌋ + 1 := by
   grind [floor_add_eq_add_iff, floor_add_eq_add_add_one_iff]
@@ -542,7 +542,7 @@ theorem fract_add_eq_add_sub_one_iff :
     and_iff_left_iff_imp]
   exact fun _ ↦ add_lt_add_of_lt_of_lt (fract_lt_one a) (fract_lt_one b)
 
-/-- **Fractional-part dichotomy**: `fract (a + b)` is either `fract a + fract b`
+/-- *Fractional-part dichotomy*: `fract (a + b)` is either `fract a + fract b`
 or `fract a + fract b - 1`. -/
 theorem fract_add_eq_or (a b : R) :
     fract (a + b) = fract a + fract b ∨ fract (a + b) = fract a + fract b - 1 := by
@@ -812,7 +812,7 @@ end ceil
 section LinearOrderedField
 variable {k : Type*} [Field k] [LinearOrder k] [IsOrderedRing k] [FloorRing k] {a b : k}
 
-lemma mul_lt_floor (hb₀ : 0 < b) (hb : b < 1) (hba : ⌈b / (1 - b)⌉ ≤ a) : b * a < ⌊a⌋ := by
+lemma mul_lt_floor (hb₀ : 0 < b) (hb : b < 1) (hba : ⌈b / (1 - b)⌉ ≤ a) : b * a < ⌊a⌋ :=
   calc
     b * a < b * (⌊a⌋ + 1) := by gcongr; apply lt_floor_add_one
     _ ≤ ⌊a⌋ := by
@@ -822,7 +822,6 @@ lemma mul_lt_floor (hb₀ : 0 < b) (hb : b < 1) (hba : ⌈b / (1 - b)⌉ ≤ a) 
 lemma ceil_div_ceil_inv_sub_one (ha : 1 ≤ a) : ⌈⌈(a - 1)⁻¹⌉ / a⌉ = ⌈(a - 1)⁻¹⌉ := by
   obtain rfl | ha := ha.eq_or_lt
   · simp
-  have : 0 < a - 1 := by linarith
   refine le_antisymm (ceil_le.2 <| div_le_self (by positivity) ha.le) <| ?_
   rw [le_ceil_iff, sub_lt_comm, div_eq_mul_inv, ← mul_one_sub,
     ← lt_div_iff₀ (sub_pos.2 <| inv_lt_one_of_one_lt₀ ha)]
@@ -976,7 +975,8 @@ theorem subsingleton_floorRing {R} [Ring R] [LinearOrder R] : Subsingleton (Floo
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Lean.Meta
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Int.fract` is always nonnegative. -/
 @[positivity Int.fract _]

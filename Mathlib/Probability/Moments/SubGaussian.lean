@@ -117,15 +117,14 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 ## References
 
-* {cite "vershynin2018high"}[R. Vershynin,
-  _High-dimensional probability: An introduction with applications in data science_]
+* {cite "vershynin2018high"}[R. Vershynin, _High-Dimensional Probability_]
 -/
 
 @[expose] public section
 
 open MeasureTheory Real
 
-open scoped ENNReal NNReal Topology
+open scoped NNReal Topology
 
 namespace ProbabilityTheory
 
@@ -731,7 +730,7 @@ lemma add_of_indepFun {Y : Ω → ℝ} {cX cY : ℝ≥0} (hX : HasSubgaussianMGF
     convert MemLp.integrable_mul (hX.memLp_exp_mul t 2) (hY.memLp_exp_mul t 2)
     norm_cast
     infer_instance
-  mgf_le t := by
+  mgf_le t :=
     calc mgf (X + Y) μ t
     _ = mgf X μ t * mgf Y μ t :=
       hindep.mgf_add (hX.integrable_exp_mul t).1 (hY.integrable_exp_mul t).1
@@ -776,14 +775,14 @@ lemma sum_of_iIndepFun {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun
   rw [Finset.sum_coe_sort] at this
   exact this.congr (ae_of_all _ fun ω ↦ Finset.sum_attach s (fun i ↦ X i ω))
 
-/-- **Hoeffding inequality** for sub-Gaussian random variables. -/
+/-- *Hoeffding inequality* for sub-Gaussian random variables. -/
 lemma measure_sum_ge_le_of_iIndepFun {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun X μ)
     {c : ι → ℝ≥0}
     {s : Finset ι} (h_subG : ∀ i ∈ s, HasSubgaussianMGF (X i) (c i) μ) {ε : ℝ} (hε : 0 ≤ ε) :
     μ.real {ω | ε ≤ ∑ i ∈ s, X i ω} ≤ exp (-ε ^ 2 / (2 * ∑ i ∈ s, c i)) :=
   (sum_of_iIndepFun h_indep h_subG).measure_ge_le hε
 
-/-- **Hoeffding inequality** for sub-Gaussian random variables. -/
+/-- *Hoeffding inequality* for sub-Gaussian random variables. -/
 lemma measure_sum_range_ge_le_of_iIndepFun {X : ℕ → Ω → ℝ} (h_indep : iIndepFun X μ) {c : ℝ≥0}
     {n : ℕ} (h_subG : ∀ i < n, HasSubgaussianMGF (X i) c μ) {ε : ℝ} (hε : 0 ≤ ε) :
     μ.real {ω | ε ≤ ∑ i ∈ Finset.range n, X i ω} ≤ exp (-ε ^ 2 / (2 * n * c)) := by
@@ -797,7 +796,7 @@ lemma measureReal_le_le_exp {Y : Ω → ℝ} {cX cY : ℝ≥0}
     (hX : HasSubgaussianMGF (fun ω ↦ X ω - μ[X]) cX μ)
     (hY : HasSubgaussianMGF (fun ω ↦ Y ω - μ[Y]) cY μ)
     (hindep : IndepFun X Y μ) (h_le : μ[Y] ≤ μ[X]) :
-    μ.real {ω | X ω ≤ Y ω} ≤ Real.exp (- (μ[Y] - μ[X]) ^ 2 / (2 * (cX + cY))) := by
+    μ.real {ω | X ω ≤ Y ω} ≤ Real.exp (- (μ[Y] - μ[X]) ^ 2 / (2 * (cX + cY))) :=
   calc μ.real {ω | X ω ≤ Y ω}
   _ = μ.real {ω | (μ[X] - μ[Y]) ≤ (Y ω - μ[Y]) - (X ω - μ[X])} := by
     grind
@@ -835,7 +834,7 @@ protected lemma mgf_le_of_mem_Icc_of_integral_eq_zero [IsProbabilityMeasure μ] 
     · exact hm.mono_ac (tilted_absolutelyContinuous μ (u * X ·))
   _ = (‖b - a‖₊ / 2) ^ 2 := by simp [field]
 
-/-- **Hoeffding's lemma**: with respect to a probability measure `μ`, if `X` is a random variable
+/-- *Hoeffding's lemma*: with respect to a probability measure `μ`, if `X` is a random variable
 that has expectation zero and is almost surely in `Set.Icc a b` for some `a ≤ b`, then `X` has a
 sub-Gaussian moment-generating function with parameter `((b - a) / 2) ^ 2`. -/
 lemma hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero [IsProbabilityMeasure μ] {a b : ℝ}
@@ -921,7 +920,7 @@ lemma HasSubgaussianMGF.sum_of_hasCondSubgaussianMGF [IsZeroOrProbabilityMeasure
       simp only [Finset.mem_range] at hm
       lia
 
-/-- **Azuma-Hoeffding inequality** for sub-Gaussian random variables. -/
+/-- *Azuma-Hoeffding inequality* for sub-Gaussian random variables. -/
 lemma measure_sum_ge_le_of_hasCondSubgaussianMGF [IsZeroOrProbabilityMeasure μ]
     (h_adapted : StronglyAdapted ℱ Y) (h0 : HasSubgaussianMGF (Y 0) (cY 0) μ) (n : ℕ)
     (h_subG : ∀ i < n - 1, HasCondSubgaussianMGF (ℱ i) (ℱ.le i) (Y (i + 1)) (cY (i + 1)) μ)

@@ -32,7 +32,8 @@ special case of _the_ localization at a prime ideal is useful in working with De
 
 public section
 
-open nonZeroDivisors IsLocalization Algebra Module IsFractionRing IsScalarTower
+open IsLocalization Algebra Module IsFractionRing IsScalarTower
+open scoped nonZeroDivisors
 
 attribute [local instance] FractionRing.liftAlgebra
 
@@ -177,10 +178,14 @@ Let `R ⊆ S ⊆ T` be a tower of rings. Let `Sₚ` and `Tₚ` denote the locali
 the prime ideal `P` of `R`. Then `Tₚ` is a `Sₚ`-algebra.
 This cannot be an instance since it creates a diamond when `S = T`.
 -/
-noncomputable abbrev Localization.AtPrime.algebra_localization_localization :
+noncomputable abbrev Localization.AtPrime.algebraLocalizationLocalization :
     Algebra Sₚ Tₚ := localizationAlgebra P' T
 
-attribute [local instance] Localization.AtPrime.algebra_localization_localization
+@[deprecated (since := "2026-12-21")]
+alias Localization.AtPrime.algebra_localization_localization :=
+  Localization.AtPrime.algebraLocalizationLocalization
+
+attribute [local instance] Localization.AtPrime.algebraLocalizationLocalization
 
 instance : IsScalarTower S Sₚ Tₚ :=
   IsScalarTower.of_algebraMap_eq' <|

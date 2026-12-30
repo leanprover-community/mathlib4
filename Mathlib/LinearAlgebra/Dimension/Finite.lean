@@ -23,7 +23,7 @@ variable {R : Type u} {M : Type v} {ι : Type w}
 variable [Semiring R] [AddCommMonoid M]
 variable [Module R M]
 
-open Cardinal Function Module Set Submodule
+open Cardinal Function Module Submodule
 
 /-- If every finite set of linearly independent vectors has cardinality at most `n`,
 then the same is true for arbitrary sets of linearly independent vectors.
@@ -204,7 +204,7 @@ lemma exists_finset_linearIndependent_of_le_rank {n : ℕ} (hn : n ≤ Module.ra
     rw [← Module.rank_def, ← h] at hs'
     have : Finite s := mk_lt_aleph0_iff.mp (hs' ▸ natCast_lt_aleph0)
     cases nonempty_fintype s
-    refine ⟨s.toFinset, by simpa using hs', by simpa⟩
+    exact ⟨s.toFinset, by simpa using hs', by simpa⟩
   · obtain ⟨s, hs, hs'⟩ := exists_set_linearIndependent_of_lt_rank h
     have : Finite s := mk_lt_aleph0_iff.mp (hs ▸ natCast_lt_aleph0)
     cases nonempty_fintype s

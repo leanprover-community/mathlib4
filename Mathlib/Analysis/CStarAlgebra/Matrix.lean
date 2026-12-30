@@ -14,7 +14,7 @@ public import Mathlib.Topology.UniformSpace.Matrix
 # Analytic properties of the `star` operation on matrices
 
 This transports the operator norm on `EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 m` to
-`Matrix m n 𝕜`. See the file `Mathlib/Analysis/Matrix.lean` for many other matrix norms.
+`Matrix m n 𝕜`. See the file `Mathlib/Analysis/Matrix/Normed.lean` for many other matrix norms.
 
 ## Main definitions
 
@@ -61,7 +61,7 @@ theorem entry_norm_bound_of_unitary {U : Matrix n n 𝕜} (hU : U ∈ Matrix.uni
       apply sq_nonneg
     · rw [Multiset.mem_map]
       use j
-      simp only [Finset.mem_univ_val, and_self_iff]
+      simp
   -- The L2 norm of a row is a diagonal entry of U * Uᴴ
   have diag_eq_norm_sum : (U * Uᴴ) i i = (∑ x : n, ‖U i x‖ ^ 2 : ℝ) := by
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, ← starRingEnd_apply, RCLike.mul_conj]
@@ -74,7 +74,7 @@ theorem entry_norm_bound_of_unitary {U : Matrix n n 𝕜} (hU : U ∈ Matrix.uni
   -- Since U is unitary, the diagonal entries of U * Uᴴ are all 1
   have mul_eq_one : U * Uᴴ = 1 := Unitary.mul_star_self_of_mem hU
   have diag_eq_one : RCLike.re ((U * Uᴴ) i i) = 1 := by
-    simp only [mul_eq_one, Matrix.one_apply_eq, RCLike.one_re]
+    simp [mul_eq_one, Matrix.one_apply_eq, RCLike.one_re]
   -- Putting it all together
   rw [← sq_le_one_iff₀ (norm_nonneg (U i j)), ← diag_eq_one, re_diag_eq_norm_sum]
   exact norm_sum
@@ -168,13 +168,10 @@ def l2OpNormedRingAux : NormedRing (Matrix n n 𝕜) :=
   @NormedRing.induced ((Matrix n n 𝕜) ≃⋆ₐ[𝕜] (EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n)) _
     _ _ _ ContinuousLinearMap.toNormedRing _ _ toEuclideanCLM.injective
 
-open Filter
-open scoped Topology Uniformity
-
 /-- The metric on `Matrix m n 𝕜` arising from the operator norm given by the identification with
 (continuous) linear maps of `EuclideanSpace`. -/
 @[instance_reducible]
-def instL2OpMetricSpace : MetricSpace (Matrix m n 𝕜) := by
+def instL2OpMetricSpace : MetricSpace (Matrix m n 𝕜) :=
   /- We first replace the topology so that we can automatically replace the uniformity using
   `IsUniformAddGroup.toUniformSpace_eq`. -/
   letI normed_add_comm_group : NormedAddCommGroup (Matrix m n 𝕜) :=
@@ -183,10 +180,8 @@ def instL2OpMetricSpace : MetricSpace (Matrix m n 𝕜) := by
         |>.toContinuousLinearEquiv.toHomeomorph.isInducing.eq_induced with
       norm := l2OpNormedAddCommGroupAux.norm
       dist_eq := l2OpNormedAddCommGroupAux.dist_eq }
-  exact normed_add_comm_group.replaceUniformity <| by
-    congr
-    rw [← @IsUniformAddGroup.rightUniformSpace_eq _ (Matrix.instUniformSpace m n 𝕜) _ _]
-    rw [@IsUniformAddGroup.rightUniformSpace_eq _ PseudoEMetricSpace.toUniformSpace _ _]
+  normed_add_comm_group.replaceUniformity <| by
+    rw [@uniformity_eq_comap_add_neg_nhds_zero, @uniformity_eq_comap_add_neg_nhds_zero]
 
 scoped[Matrix.Norms.L2Operator] attribute [instance] Matrix.instL2OpMetricSpace
 

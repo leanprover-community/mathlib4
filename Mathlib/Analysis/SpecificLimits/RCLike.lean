@@ -16,7 +16,6 @@ import Mathlib.Data.EReal.Inv
 public section
 
 open Filter
-open scoped Topology
 
 namespace RCLike
 
