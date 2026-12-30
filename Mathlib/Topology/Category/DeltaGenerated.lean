@@ -18,17 +18,19 @@ This is a particular case of the construction in the file
 for all `n : ℕ`.
 
 ## TODO
+
 * `DeltaGenerated` is Cartesian closed (@joelriou).
 
 ## References
-* https://ncatlab.org/nlab/show/Delta-generated+topological+space
+
+* {url}`https://ncatlab.org/nlab/show/Delta-generated+topological+space`
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 /-- The category of delta-generated topological spaces. -/
 abbrev DeltaGenerated := GeneratedByTopCat.{u} (fun n ↦ Fin n → ℝ)

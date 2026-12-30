@@ -39,7 +39,7 @@ tactic so that finiteness goals are discharged automatically in `Set.ncard` theo
 * `toFinite_tac` is a tactic that tries to synthesize a `Set.Finite s` argument with
   `Set.toFinite`. This will work for `s : Set α` where there is a `Finite α` instance.
 
-## Implementation Notes
+## Implementation notes
 
 The theorems in this file are very similar to those in `Mathlib/Data/Finset/Card.lean`, but with
 `Set` operations instead of `Finset`. We first prove all the theorems for `Set.encard`, and then
@@ -112,10 +112,10 @@ theorem coe_fintypeCard [Fintype s] : Fintype.card s = s.encard := by
   rw [encard_eq_zero]
 
 theorem nonempty_of_encard_ne_zero (h : s.encard ≠ 0) : s.Nonempty := by
-  rwa [nonempty_iff_ne_empty, Ne, ← encard_eq_zero]
+  simpa using h
 
 theorem encard_ne_zero : s.encard ≠ 0 ↔ s.Nonempty := by
-  rw [ne_eq, encard_eq_zero, nonempty_iff_ne_empty]
+  simp
 
 @[simp] theorem encard_pos : 0 < s.encard ↔ s.Nonempty := by
   rw [pos_iff_ne_zero, encard_ne_zero]
@@ -215,7 +215,7 @@ theorem encard_sdiff (h : s ⊆ t) (hs : s.Finite) :
 @[deprecated (since := "2026-06-03")] alias encard_diff := encard_sdiff
 
 @[simp] theorem one_le_encard_iff_nonempty : 1 ≤ s.encard ↔ s.Nonempty := by
-  rw [nonempty_iff_ne_empty, Ne, ← encard_eq_zero, Order.one_le_iff_ne_zero]
+  simp [Order.one_le_iff_ne_zero]
 
 lemma encard_lt_one : s.encard < 1 ↔ s = ∅ := by simp
 
@@ -334,7 +334,7 @@ theorem encard_insert_le (s : Set α) (x : α) : (insert x s).encard ≤ s.encar
   rw [← union_singleton, ← encard_singleton x]; apply encard_union_le
 
 theorem one_le_encard_insert (s : Set α) : 1 ≤ (insert a s).encard :=
-  Order.one_le_iff_ne_zero.mpr <| encard_ne_zero_of_mem (mem_insert a s)
+  Order.one_le_iff_ne_zero.mpr <| encard_ne_zero_of_mem (mem_insert_self a s)
 
 theorem encard_singleton_inter (s : Set α) (x : α) : ({x} ∩ s).encard ≤ 1 := by
   grw [← encard_singleton x, inter_subset_left]
@@ -408,7 +408,7 @@ theorem encard_le_one_iff_eq : s.encard ≤ 1 ↔ s = ∅ ∨ ∃ x, s = {x} := 
     encard_eq_one]
 
 theorem encard_le_one_iff : s.encard ≤ 1 ↔ ∀ a b, a ∈ s → b ∈ s → a = b := by
-  rw [encard_le_one_iff_eq, or_iff_not_imp_left, ← Ne, ← nonempty_iff_ne_empty]
+  rw [encard_le_one_iff_eq, or_iff_not_imp_left, ← Ne, ne_empty_iff_nonempty]
   refine ⟨fun h a b has hbs ↦ ?_,
     fun h ⟨x, hx⟩ ↦ ⟨x, ((singleton_subset_iff.2 hx).antisymm' (fun y hy ↦ h _ _ hy hx))⟩⟩
   obtain ⟨x, rfl⟩ := h ⟨_, has⟩
@@ -504,7 +504,7 @@ theorem le_encard_iff_exists_fin_injective (s : Set α) (n : ℕ) :
     obtain ⟨t, hts, hte⟩ := exists_subset_encard_eq h
     let := (finite_of_encard_eq_coe hte).fintype
     let e := Fintype.equivFinOfCardEq <| ENat.natCast_inj.mp <| (coe_fintypeCard t).trans hte
-    exact ⟨Subtype.val ∘ e.symm, fun i ↦ hts (e.symm i).2,
+    exact ⟨Subtype.val ∘ e.symm, fun i ↦ hts (e.symm i).property,
       (Equiv.injective_comp e.symm Subtype.val).mpr Subtype.val_injective⟩
   · rintro ⟨f, hf, hfi⟩
     simpa only [ENat.card_eq_coe_fintype_card, Fintype.card_fin,
@@ -610,10 +610,12 @@ theorem Finite.exists_bijOn_of_encard_eq [Nonempty β] (hs : s.Finite) (h : s.en
   rw [(hs.image f).eq_of_subset_of_encard_le (image_subset_iff.mpr hf)
     (h.symm.trans hinj.encard_image.symm).le]
 
-/-- A version of the pigeonhole principle for `Set`s rather than `Finset`s.
+/--
+A version of the pigeonhole principle for `Set`s rather than `Finset`s.
 
 See also `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` and
-`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`. -/
+`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`.
+-/
 lemma exists_ne_map_eq_of_encard_lt_of_maps_to (hc : t.encard < s.encard) (hf : MapsTo f s t) :
     ∃ a₁ ∈ s, ∃ a₂ ∈ s, a₁ ≠ a₂ ∧ f a₁ = f a₂ := by
   contrapose! hc
@@ -639,7 +641,6 @@ syntax "to_encard_tac" : tactic
 macro_rules
   | `(tactic| to_encard_tac) => `(tactic|
       simp only [← Nat.cast_le (α := ℕ∞), ← Nat.cast_inj (R := ℕ∞), Nat.cast_add, Nat.cast_one])
-
 
 /-- The cardinality of `s : Set α` . Has the junk value `0` if `s` is infinite -/
 noncomputable def ncard (s : Set α) : ℕ := ENat.toNat s.encard
@@ -713,7 +714,7 @@ theorem ncard_le_card [Finite α] (s : Set α) : s.ncard ≤ Nat.card α :=
   rw [ncard_eq_zero]
 
 theorem ncard_pos (hs : s.Finite := by toFinite_tac) : 0 < s.ncard ↔ s.Nonempty := by
-  rw [pos_iff_ne_zero, Ne, ncard_eq_zero hs, nonempty_iff_ne_empty]
+  simp [pos_iff_ne_zero, ncard_eq_zero hs]
 
 protected alias ⟨_, Nonempty.ncard_pos⟩ := ncard_pos
 
@@ -727,7 +728,7 @@ theorem finite_of_ncard_pos (hs : 0 < s.ncard) : s.Finite :=
   finite_of_ncard_ne_zero hs.ne.symm
 
 theorem nonempty_of_ncard_ne_zero (hs : s.ncard ≠ 0) : s.Nonempty := by
-  rw [nonempty_iff_ne_empty]; rintro rfl; simp at hs
+  by_contra! rfl; simp at hs
 
 @[simp] theorem ncard_singleton (a : α) : ({a} : Set α).ncard = 1 := by
   simp [ncard]
@@ -765,7 +766,7 @@ theorem ncard_insert_le (a : α) (s : Set α) : (insert a s).ncard ≤ s.ncard +
 
 theorem one_le_ncard_insert (a : α) (s : Set α) (hs : s.Finite := by toFinite_tac) :
     1 ≤ (insert a s).ncard :=
-  Nat.one_le_iff_ne_zero.mpr <| ncard_ne_zero_of_mem (mem_insert a s) (by simp [hs])
+  Nat.one_le_iff_ne_zero.mpr <| ncard_ne_zero_of_mem (mem_insert_self a s) (by simp [hs])
 
 theorem ncard_insert_eq_ite {a : α} [Decidable (a ∈ s)] (hs : s.Finite := by toFinite_tac) :
     ncard (insert a s) = if a ∈ s then s.ncard else s.ncard + 1 := by
@@ -931,7 +932,7 @@ theorem ncard_eq_of_bijective {n : ℕ} (f : ∀ i, i < n → α)
 theorem ncard_congr {t : Set β} (f : ∀ a ∈ s, β) (h₁ : ∀ a ha, f a ha ∈ t)
     (h₂ : ∀ a b ha hb, f a ha = f b hb → a = b) (h₃ : ∀ b ∈ t, ∃ a ha, f a ha = b) :
     s.ncard = t.ncard := by
-  set f' : s → t := fun x ↦ ⟨f x.1 x.2, h₁ _ _⟩
+  set f' : s → t := fun x ↦ ⟨f x.val x.property, h₁ _ _⟩
   have hbij : f'.Bijective := by
     constructor
     · rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
@@ -959,10 +960,12 @@ theorem ncard_range_of_injective (hf : Function.Injective f) :
 
 theorem BijOn.ncard_eq {t : Set β} (h : Set.BijOn f s t) : s.ncard = t.ncard := ncard_congr' h.equiv
 
-/-- A version of the pigeonhole principle for `Set`s rather than `Finset`s.
+/--
+A version of the pigeonhole principle for `Set`s rather than `Finset`s.
 
 See also `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` and
-`Set.exists_ne_map_eq_of_encard_lt_of_maps_to`. -/
+`Set.exists_ne_map_eq_of_encard_lt_of_maps_to`.
+-/
 theorem exists_ne_map_eq_of_ncard_lt_of_maps_to {t : Set β} (hc : t.ncard < s.ncard) {f : α → β}
     (hf : ∀ a ∈ s, f a ∈ t) (ht : t.Finite := by toFinite_tac) :
     ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ f x = f y := by
@@ -980,42 +983,29 @@ theorem surj_on_of_inj_on_of_ncard_le {t : Set β} (f : ∀ a ∈ s, β) (hf : �
     (hinj : ∀ a₁ a₂ ha₁ ha₂, f a₁ ha₁ = f a₂ ha₂ → a₁ = a₂) (hst : t.ncard ≤ s.ncard)
     (ht : t.Finite := by toFinite_tac) :
     ∀ b ∈ t, ∃ a ha, b = f a ha := by
+  classical
   intro b hb
-  set f' : s → t := fun x ↦ ⟨f x.1 x.2, hf _ _⟩
-  have finj : f'.Injective := by
-    rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
-    simp only [f', Subtype.mk.injEq] at hxy ⊢
-    apply hinj _ _ hx hy hxy
-  have hft := ht.fintype
-  have hft' := Fintype.ofInjective f' finj
-  set f'' : ∀ a, a ∈ s.toFinset → β := fun a h ↦ f a (by simpa using h)
-  convert @Finset.surj_on_of_inj_on_of_card_le _ _ _ t.toFinset f'' _ _ _ _ (by simpa) using 1
-  · simp [f'']
-  · simp [f'', hf]
-  · intro a₁ a₂ ha₁ ha₂ h
-    rw [mem_toFinset] at ha₁ ha₂
-    exact hinj _ _ ha₁ ha₂ h
-  rwa [← ncard_eq_toFinset_card', ← ncard_eq_toFinset_card']
+  let F a := if h : a ∈ s then f a h else b
+  have hFt : F '' s ⊆ t := by
+    rintro - ⟨a, ha, rfl⟩
+    simp [F, ha, hf a ha]
+  have hF : InjOn F s := fun a₁ ha₁ a₂ ha₂ h ↦ hinj a₁ a₂ ha₁ ha₂ (by simpa [F, ha₁, ha₂] using h)
+  obtain ⟨a, ha, hab⟩ := (eq_of_subset_of_ncard_le hFt (by rwa [hF.ncard_image]) ht).symm ▸ hb
+  exact ⟨a, ha, by simpa [F, ha, eq_comm] using hab⟩
 
-theorem inj_on_of_surj_on_of_ncard_le {t : Set β} (f : ∀ a ∈ s, β) (hf : ∀ a ha, f a ha ∈ t)
+theorem inj_on_of_surj_on_of_ncard_le {t : Set β} (f : ∀ a ∈ s, β)
     (hsurj : ∀ b ∈ t, ∃ a ha, f a ha = b) (hst : s.ncard ≤ t.ncard) ⦃a₁⦄ (ha₁ : a₁ ∈ s) ⦃a₂⦄
     (ha₂ : a₂ ∈ s) (ha₁a₂ : f a₁ ha₁ = f a₂ ha₂) (hs : s.Finite := by toFinite_tac) :
     a₁ = a₂ := by
   classical
-  set f' : s → t := fun x ↦ ⟨f x.1 x.2, hf _ _⟩
-  have hsurj : f'.Surjective := by
-    rintro ⟨y, hy⟩
-    obtain ⟨a, ha, rfl⟩ := hsurj y hy
-    simp only [Subtype.exists]
-    exact ⟨_, ha, rfl⟩
-  have := hs.fintype
-  have := Fintype.ofSurjective _ hsurj
-  set f'' : ∀ a, a ∈ s.toFinset → β := fun a h ↦ f a (by simpa using h)
-  exact
-    @Finset.inj_on_of_surj_on_of_card_le _ _ _ t.toFinset f''
-      (fun a ha ↦ by { rw [mem_toFinset] at ha ⊢; exact hf a ha }) (by simpa)
-      (by { rwa [← ncard_eq_toFinset_card', ← ncard_eq_toFinset_card'] }) a₁
-      (by simpa) a₂ (by simpa) (by simpa)
+  let F a := if h : a ∈ s then f a h else f a₁ ha₁
+  have hts : t ⊆ F '' s := by
+    intro b hb
+    obtain ⟨a, ha, rfl⟩ := hsurj b hb
+    exact ⟨a, ha, by simp [F, ha]⟩
+  apply injOn_of_ncard_image_eq ((ncard_image_le hs).antisymm
+    (hst.trans (ncard_le_ncard hts (hs.image F)))) hs ha₁ ha₂
+  simp [F, ha₁, ha₂, ha₁a₂]
 
 theorem ncard_coe {α : Type*} (s : Set α) :
     Set.ncard (Set.univ : Set (Set.Elem s)) = s.ncard := by simp
@@ -1067,10 +1057,19 @@ theorem ncard_union_eq_iff (hs : s.Finite := by toFinite_tac)
   rw [← ncard_union_add_ncard_inter s t hs ht, left_eq_add,
     ncard_eq_zero (hs.inter_of_left t), disjoint_iff_inter_eq_empty]
 
-theorem ncard_union_lt (hs : s.Finite := by toFinite_tac)
-    (ht : t.Finite := by toFinite_tac) (h : ¬ Disjoint s t) :
-    (s ∪ t).ncard < s.ncard + t.ncard :=
-  (ncard_union_le s t).lt_of_ne (mt (ncard_union_eq_iff hs ht).mp h)
+theorem ncard_union_lt (hs : s.Finite := by toFinite_tac) (h : ¬ Disjoint s t) :
+    (s ∪ t).ncard < s.ncard + t.ncard := by
+  by_cases! ht : t.Finite
+  · exact (ncard_union_le s t).lt_of_ne (mt (ncard_union_eq_iff hs ht).mp h)
+  · rw [ht.ncard, (ht.mono subset_union_right).ncard, add_zero]
+    apply Nonempty.ncard_pos hs
+    contrapose! h
+    grind
+
+theorem ncard_union_lt' (ht : t.Finite := by toFinite_tac) (h : ¬ Disjoint s t) :
+    (s ∪ t).ncard < s.ncard + t.ncard := by
+  rw [union_comm, add_comm]
+  exact ncard_union_lt ht (by rwa [disjoint_comm])
 
 theorem ncard_sdiff_add_ncard_of_subset (h : s ⊆ t) (ht : t.Finite := by toFinite_tac) :
     (t \ s).ncard + s.ncard = t.ncard := by
@@ -1127,9 +1126,8 @@ theorem ncard_sdiff_add_ncard (s t : Set α) (hs : s.Finite := by toFinite_tac)
 @[deprecated (since := "2026-06-03")] alias ncard_diff_add_ncard := ncard_sdiff_add_ncard
 
 theorem sdiff_nonempty_of_ncard_lt_ncard (h : s.ncard < t.ncard)
-    (hs : s.Finite := by toFinite_tac) : (t \ s).Nonempty := by
-  rw [Set.nonempty_iff_ne_empty, Ne, sdiff_eq_empty]
-  exact fun h' ↦ h.not_ge (ncard_le_ncard h' hs)
+    (hs : s.Finite := by toFinite_tac) : (t \ s).Nonempty :=
+  sdiff_nonempty.2 fun h' ↦ h.not_ge (ncard_le_ncard h' hs)
 
 @[deprecated (since := "2026-06-03")]
 alias diff_nonempty_of_ncard_lt_ncard := sdiff_nonempty_of_ncard_lt_ncard
@@ -1179,18 +1177,22 @@ theorem ncard_eq_ncard_iff_ncard_sdiff_eq_ncard_sdiff (hs : s.Finite := by toFin
 @[deprecated (since := "2026-06-03")]
 alias ncard_eq_ncard_iff_ncard_diff_eq_ncard_diff := ncard_eq_ncard_iff_ncard_sdiff_eq_ncard_sdiff
 
-theorem ncard_le_ncard_iff_ncard_sdiff_le_ncard_sdiff (hs : s.Finite := by toFinite_tac)
+theorem ncard_le_ncard_iff_ncard_sdiff_le_ncard_sdiff
     (ht : t.Finite := by toFinite_tac) : s.ncard ≤ t.ncard ↔ (s \ t).ncard ≤ (t \ s).ncard := by
-  rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs, ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht,
-    inter_comm, add_le_add_iff_left]
+  by_cases! hs : s.Finite
+  · rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs,
+      ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht, inter_comm, add_le_add_iff_left]
+  · simp [hs.ncard, (hs.sdiff ht).ncard]
 
 @[deprecated (since := "2026-06-03")]
 alias ncard_le_ncard_iff_ncard_diff_le_ncard_diff := ncard_le_ncard_iff_ncard_sdiff_le_ncard_sdiff
 
-theorem ncard_lt_ncard_iff_ncard_sdiff_lt_ncard_sdiff (hs : s.Finite := by toFinite_tac)
-    (ht : t.Finite := by toFinite_tac) : s.ncard < t.ncard ↔ (s \ t).ncard < (t \ s).ncard := by
-  rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs, ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht,
-    inter_comm, add_lt_add_iff_left]
+theorem ncard_lt_ncard_iff_ncard_sdiff_lt_ncard_sdiff (hs : s.Finite := by toFinite_tac) :
+    s.ncard < t.ncard ↔ (s \ t).ncard < (t \ s).ncard := by
+  by_cases! ht : t.Finite
+  · rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs,
+      ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht, inter_comm, add_lt_add_iff_left]
+  · simp [ht.ncard, (ht.sdiff hs).ncard]
 
 @[deprecated (since := "2026-06-03")]
 alias ncard_lt_ncard_iff_ncard_diff_lt_ncard_diff := ncard_lt_ncard_iff_ncard_sdiff_lt_ncard_sdiff

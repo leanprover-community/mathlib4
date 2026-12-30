@@ -219,7 +219,7 @@ theorem comparisonAdjunction_unit_app
 
 end ComonadicityInternal
 
-open CategoryTheory Adjunction Comonad ComonadicityInternal
+open ComonadicityInternal
 
 variable {C : Type u₁} {D : Type u₂}
 variable [Category.{v₁} C] [Category.{v₁} D]

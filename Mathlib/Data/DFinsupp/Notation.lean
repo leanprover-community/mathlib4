@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.DFinsupp.Defs
 public import Mathlib.Data.Finsupp.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Notation for `DFinsupp`
 
@@ -26,10 +23,10 @@ public section
 
 namespace DFinsupp
 
-open Lean Parser Term
+open Lean
 
 namespace Internal
-open Finsupp.Internal
+open scoped Finsupp.Internal
 
 /-- `DFinsupp` elaborator for `single₀`. -/
 @[term_elab Finsupp.Internal.stxSingle₀]

@@ -33,12 +33,12 @@ probability mass function, discrete probability measure
 
 @[expose] public section
 
-
 noncomputable section
 
 variable {α : Type*}
 
-open NNReal ENNReal MeasureTheory CompleteLattice
+open MeasureTheory CompleteLattice
+open scoped ENNReal
 
 /-- A probability mass function, or discrete probability measures is a function `α → ℝ≥0∞` such
   that the values have (infinite) sum `1`. -/
@@ -49,7 +49,7 @@ namespace PMF
 
 @[macro_inline]
 instance instFunLike : FunLike (PMF α) α ℝ≥0∞ where
-  coe p a := p.1 a
+  coe p a := p.val a
   coe_injective _ _ h := Subtype.ext h
 
 @[ext]
@@ -57,7 +57,7 @@ protected theorem ext {p q : PMF α} (h : ∀ x, p x = q x) : p = q :=
   DFunLike.ext p q h
 
 theorem hasSum_coe_one (p : PMF α) : HasSum p 1 :=
-  p.2
+  p.property
 
 @[simp]
 theorem tsum_coe (p : PMF α) : ∑' a, p a = 1 :=
@@ -293,8 +293,6 @@ end Measure
 end PMF
 
 namespace MeasureTheory
-
-open PMF
 
 namespace Measure
 

@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.Polynomial.RationalRoot
 
 import Mathlib.Analysis.Complex.IsIntegral
 import Mathlib.Tactic.Peel
-import Mathlib.Tactic.Qify
 import Mathlib.Tactic.Rify
 
 /-! # Niven's Theorem
@@ -33,7 +32,7 @@ section IsIntegral
 namespace Complex
 
 lemma exp_rat_mul_pi_mul_I_pow_two_mul_den (q : ℚ) : exp (q * π * I) ^ (2 * q.den) = 1 := by
-  nth_rw 1 [← q.num_div_den, ← exp_nat_mul]
+  nth_rw 1 [← q.num_div_den, ← exp_natCast_mul]
   push_cast
   rw [show 2 * q.den * (q.num / q.den * π * I) = q.num * (2 * π * I) by field,
     exp_int_mul_two_pi_mul_I]
@@ -102,7 +101,7 @@ end Real
 
 end IsIntegral
 
-/-- **Niven's theorem**: The only rational values of `cos` that occur at rational multiples of π
+/-- *Niven's theorem*: The only rational values of `cos` that occur at rational multiples of π
 are `{-1, -1/2, 0, 1/2, 1}`. -/
 theorem niven (hθ : ∃ r : ℚ, θ = r * π) (hcos : ∃ q : ℚ, cos θ = q) :
     cos θ ∈ ({-1, -1 / 2, 0, 1 / 2, 1} : Set ℝ) := by

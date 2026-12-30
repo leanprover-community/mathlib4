@@ -25,14 +25,15 @@ converge uniformly to `f` as `n` tends to infinity.
 This statement directly applies to the cases when the codomain is a (semi)normed space
 or, more generally, has a topology defined by a family of seminorms.
 
-Our proof follows [Richard Beals' *Analysis, an introduction*][beals-analysis], §7D.
-The original proof, due to [Bernstein][bernstein1912] in 1912, is probabilistic,
+Our proof follows {cite "beals2004"}[Richard Beals' _Analysis, an introduction_], §7D.
+The original proof, due to [Bernstein](bernstein1912) in 1912, is probabilistic,
 and relies on Bernoulli's theorem,
 which gives bounds for how quickly the observed frequencies in a
 Bernoulli trial approach the underlying probability.
 
 The proof here does not directly rely on Bernoulli's theorem,
 but can also be given a probabilistic account.
+
 * Consider a weighted coin which with probability `x` produces heads,
   and with probability `1-x` produces tails.
 * The value of `bernstein n k x` is the probability that
@@ -56,7 +57,7 @@ although we defer an abstract statement of this until later.
 noncomputable section
 
 open Filter
-open scoped unitInterval Topology Uniformity
+open scoped unitInterval Topology
 
 /-- The Bernstein polynomials, as continuous functions on `[0,1]`.
 -/
@@ -77,7 +78,7 @@ theorem bernstein_nonneg {n ν : ℕ} {x : I} : 0 ≤ bernstein n ν x := by
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open Lean Meta
 
 /-- Extension of the `positivity` tactic for Bernstein polynomials: they are always non-negative. -/
 @[positivity DFunLike.coe (bernstein _ _) _]
@@ -92,7 +93,6 @@ end Mathlib.Meta.Positivity
 /-!
 We now give a slight reformulation of `bernsteinPolynomial.variance`.
 -/
-
 
 namespace bernstein
 
@@ -169,15 +169,13 @@ theorem apply_one {n : ℕ} (hn : n ≠ 0) (f : C(I, E)) : bernsteinApproximatio
 
 end bernsteinApproximation
 
-open bernsteinApproximation
-
 /-- The Bernstein approximations
 ```
 ∑ k : Fin (n+1), f (k/n : ℝ) * n.choose k * x^k * (1-x)^(n-k)
 ```
 for a continuous function `f : C([0,1], ℝ)` converge uniformly to `f` as `n` tends to infinity.
 
-This is the proof given in [Richard Beals' *Analysis, an introduction*][beals-analysis], §7D,
+This is the proof given in {cite "beals2004"}[Richard Beals' _Analysis, an introduction_], §7D,
 and reproduced on wikipedia.
 -/
 theorem bernsteinApproximation_uniform [LocallyConvexSpace ℝ E] (f : C(I, E)) :

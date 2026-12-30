@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Rat.Cast.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Casts of rational numbers into characteristic zero fields (or division rings).
 -/
@@ -70,7 +67,7 @@ lemma cast_zpow (p : ℚ) (n : ℤ) : ↑(p ^ n) = (p ^ n : α) := map_zpow₀ (
 
 @[norm_cast]
 theorem cast_divInt (a b : ℤ) : (a /. b : α) = a / b := by
-  simp only [divInt_eq_div, cast_div, cast_intCast]
+  simp [divInt_eq_div]
 
 end Rat
 
