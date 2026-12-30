@@ -261,7 +261,7 @@ theorem summable_iff_summable_coeff :
     exact ⟨coeff n a, h n⟩
   · intro h
     choose a h using h
-    exact ⟨a, by simpa using! h⟩
+    exact ⟨.mk a, by simpa using h⟩
 
 variable [LinearOrder ι] [LocallyFiniteOrderBot ι]
 

@@ -369,7 +369,7 @@ theorem C_injective : Function.Injective (C : R → MvPowerSeries σ R) := by
   rw [← coeff_zero_C a, h, coeff_zero_C]
 
 theorem C_surjective [IsEmpty σ] : Function.Surjective (C : R → MvPowerSeries σ R) :=
-  fun p => ⟨p 0, by ext n; simpa [coeff_C, Subsingleton.eq_zero n] using! coeff_apply _ _⟩
+  fun p => ⟨coeff 0 p, by ext n; simp [coeff_C, Subsingleton.eq_zero n]⟩
 
 @[simp] theorem C_inj (r s : R) : (C r : MvPowerSeries σ R) = C s ↔ r = s := (C_injective).eq_iff
 
