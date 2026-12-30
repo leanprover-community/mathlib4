@@ -57,6 +57,7 @@ def buildEntries (env : Environment) : Array Json := Id.run do
       (compare a.database b.database).then (compare a.tag b.tag) |>.isLT
     let refs : Array Json := tags.map fun t =>
       json% { db : $(t.database.shortName), id : $(t.tag), comment : $(t.comment),
+              negated : $(t.negated),
               url : $(t.database.url t.tag) }
     let (mod, line) := declLocation env decl |>.getD ("", 0)
     json% { decl : $(decl.toString), module : $(mod), line : $(line), refs : $(refs) }

@@ -19,7 +19,8 @@ to entries in external mathematical databases:
 * `@[kerodon TAG]` — [Kerodon](https://kerodon.net/tag/)
 * `@[wikidata QID]` — [Wikidata](https://www.wikidata.org)
 * `@[lmfdb ID]` — [LMFDB](https://www.lmfdb.org)
-* `@[pibase <topic> ID]` — [π-Base](https://pi-base.org/) databases (by topic)
+* `@[pibase <topic> ID]` — [π-Base](https://pi-base.org/) databases (by topic);
+  use `@[pibase +not <topic> ID]` if the declaration formalizes the negation of a π-Base property
 * `@[dlmf REF]` — [DLMF](https://dlmf.nist.gov/)
 * `@[oeis ID]` — [OEIS](https://oeis.org/)
 
@@ -127,6 +128,8 @@ structure Tag where
   tag : String
   /-- An optional comment supplied with the attribute. -/
   comment : String
+  /-- Whether the declaration formalizes the *negation* of the database entry. -/
+  negated : Bool := false
   deriving BEq, Hashable
 
 /-- The environment extension storing all cross-references.
@@ -137,11 +140,12 @@ initialize tagExt : SimplePersistentEnvExtension Tag (Array (Array Tag)) ←
     addEntryFn tags _ := tags
   }
 
-/-- `addTagEntry declName db tag comment` records a cross-reference for `declName` in `tagExt`. -/
+/-- `addTagEntry declName db tag comment negated` records a cross-reference for `declName`
+in `tagExt`. If `negated` is `true`, then `declName` formalizes the negation of the entry. -/
 def addTagEntry {m : Type → Type} [MonadEnv m]
-    (declName : Name) (db : Database) (tag comment : String) : m Unit :=
+    (declName : Name) (db : Database) (tag comment : String) (negated : Bool := false) : m Unit :=
   modifyEnv (tagExt.addEntry ·
-    { declName := declName, database := db, tag := tag, comment := comment })
+    { declName := declName, database := db, tag := tag, comment := comment, negated := negated })
 
 /-- Escape punctuation characters in a string so it can be included inline in Markdown or Verso. -/
 def escapeFormatting (str : String) : String :=
@@ -153,14 +157,23 @@ def escapeFormatting (str : String) : String :=
 /-- Append a cross-reference link to the docstring of `decl` and record it in `tagExt`.
 This is the database-agnostic core of every cross-reference attribute's `add` handler.
 
+If `negated` is `true`, then the link is marked as referring to the negation of the database entry.
+
+If `decl` is imported from another module (e.g., it is defined in Lean core), then its docstring
+can't be modified, so we only record the cross-reference in `tagExt`.
+
 TODO: due to the docstring extension being `.async .asyncEnv`, this can only add new docstrings
 and not replace them. We do not know a good alternative.
 See Zulip: {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Cross-reference.20attributes.20don.27t.20change.20the.20docstring/with/631664323`
 -/
-def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String) : CoreM Unit := do
+def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String)
+    (negated : Bool := false) : CoreM Unit := do
+  addTagEntry decl db idStr comment negated
+  if (← getEnv).getModuleIdxFor? decl |>.isSome then return
   let oldDoc := (← findDocString? (← getEnv) decl).getD ""
   let commentInDoc := if comment.isEmpty then "" else s!" ({comment})"
-  let link := s!"[{db.label} {escapeFormatting idStr}]({db.url idStr}){commentInDoc}"
+  let negation := if negated then "Negation of " else ""
+  let link := s!"{negation}[{db.label} {escapeFormatting idStr}]({db.url idStr}){commentInDoc}"
   let newDoc := "\n\n".intercalate ([oldDoc, link].filter (· != ""))
   if doc.verso.get (← getOptions) then Meta.MetaM.run' <| Term.TermElabM.run' <| do
     -- Verso docstrings expect to be elaborated in the context of an existing declaration.
@@ -171,7 +184,6 @@ def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String) : Core
     addVersoDocStringCore decl toVersoDocString deferredChecks
   else
     addDocStringCore decl newDoc
-  addTagEntry decl db idStr comment
 
 open Parser
 
@@ -577,6 +589,10 @@ def getPiBaseTopic? : TSyntax ``pibaseTopic → Option PiBaseTopic
   | `(pibaseTopic| topology) => some .topology
   | _ => none
 
+/-- The `+not` option of the `pibase` attribute: the declaration formalizes the negation of
+the given π-Base property. -/
+syntax pibaseNot := " +" noWs &"not"
+
 /-- The `pibase` attribute.
 Use it as `@[pibase <topic> P000001 "Optional comment"]` to associate a Mathlib declaration with
 the corresponding [π-Base](https://pi-base.org/) property, space, or theorem.
@@ -588,19 +604,29 @@ Each `<topic>` identifies a different π-Base database. The possible values of `
 This list will be expanded in the future.
 
 The identifier must start with `P`, `S`, or `T`, followed by exactly six digits.
+
+Use `@[pibase +not <topic> P000001 "Optional comment"]` if the declaration formalizes
+the *negation* of a π-Base property. This option is only allowed for properties,
+i.e., for identifiers that start with `P`.
 -/
-syntax (name := pibaseTag) "pibase" pibaseTopic pibaseIdParser (ppSpace str)? : attr
+syntax (name := pibaseTag) "pibase" (pibaseNot)? pibaseTopic pibaseIdParser (ppSpace str)? : attr
 
 initialize Lean.registerBuiltinAttribute {
   name := `pibaseTag
   descr := "Apply a π-Base identifier to a declaration."
   add decl stx _attrKind := do
-    let (id, topic, comment) ← match stx with
-      | `(attr| pibase $topic $id $[$comment]?) =>
+    let (neg, id, topic, comment) ← match stx with
+      | `(attr| pibase $[$neg:pibaseNot]? $topic $id $[$comment]?) =>
         let some topic := getPiBaseTopic? topic | throwUnsupportedSyntax
-        pure (id, topic, comment)
+        pure (neg, id, topic, comment)
       | _ => throwUnsupportedSyntax
-    addCrossRefDoc (.pibase topic) decl (← id.getPibaseId) ((comment.map (·.getString)).getD "")
+    let idStr ← id.getPibaseId
+    if let some neg := neg then
+      unless idStr.startsWith "P" do
+        throwErrorAt neg "`+not` can only be used with π-Base properties, but `{idStr}` is not a \
+          property identifier."
+    addCrossRefDoc (.pibase topic) decl idStr ((comment.map (·.getString)).getD "")
+      (negated := neg.isSome)
   -- docstrings are immutable once an asynchronous elaboration task has been started
   applicationTime := .beforeElaboration
 }
@@ -672,8 +698,9 @@ def traceCrossRefs (db : Database) (verbose : Bool := false) :
   for d in entries do
     let (parL, parR) := if d.comment.isEmpty then ("", "") else (" (", ")")
     let cmt := parL ++ d.comment ++ parR
+    let negation := if d.negated then "Negation of " else ""
     msgs := msgs.push
-      m!"[{db.label} {d.tag}]({db.url d.tag}) \
+      m!"{negation}[{db.label} {d.tag}]({db.url d.tag}) \
         corresponds to declaration `{.ofConstName d.declName}`.{cmt}"
     if verbose then
       let dType := ((env.find? d.declName).getD default).type
@@ -737,6 +764,8 @@ For each found declaration, it prints a line
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+Declarations tagged with `pibase +not` are reported as corresponding to the negation of the tag.
+
 The variant `#pibase_tags! topic` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/

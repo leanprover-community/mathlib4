@@ -299,6 +299,7 @@ class CompactSpace : Prop where
 
 variable (X) in
 /-- `X` is a noncompact topological space if it is not a compact space. -/
+@[pibase +not topology P000016]
 class NoncompactSpace : Prop where
   /-- In a noncompact space, `Set.univ` is not a compact set. -/
   noncompact_univ : ¬IsCompact (Set.univ : Set X)

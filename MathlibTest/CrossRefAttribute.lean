@@ -254,6 +254,64 @@ example (topology : Nat) : Nat := topology
 
 end Pibase
 
+namespace PibaseNot
+
+@[pibase +not topology P000002 "A vacuous comment"]
+theorem p : True := .intro
+
+/-- This docstring should appear before the π-Base reference. -/
+@[pibase +not topology P000003]
+theorem withDoc : True := .intro
+
+set_option doc.verso true in
+/-- This docstring should appear before the π-Base reference. -/
+@[pibase +not topology P000004]
+theorem versoWithDoc : True := .intro
+
+-- `Nonempty` is defined in Lean core, so we can't modify its docstring,
+-- but we can still record the cross-reference.
+attribute [pibase +not topology P000137] Nonempty
+
+/--
+info: some (Negation of [π-Base (Topology) P000002](https://topology.pi-base.org/properties/P000002) (A vacuous comment))
+-/
+#guard_msgs in
+run_cmd
+  Lean.logInfo m!"{← Lean.findDocString? (← Lean.getEnv) `PibaseNot.p}"
+
+/-- error: `+not` can only be used with π-Base properties, but `S000023` is not a property identifier. -/
+#guard_msgs in
+@[pibase +not topology S000023]
+theorem s : True := .intro
+
+-- The `+not` option doesn't introduce a new token.
+example (a not : Nat) : a +not = a + not := rfl
+
+/--
+info: @[pibase +not topology P000002 "A vacuous comment"]
+example : True✝ :=
+  .intro✝
+-/
+#guard_msgs in
+run_cmd
+  let stx ← `(command| @[pibase +not topology P000002 "A vacuous comment"] example : True := .intro)
+  Lean.logInfo stx
+
+/--
+info:
+[π-Base (Topology) P000001](https://topology.pi-base.org/properties/P000001) corresponds to declaration `Pibase.p`. (A vacuous comment)
+Negation of [π-Base (Topology) P000002](https://topology.pi-base.org/properties/P000002) corresponds to declaration `p`. (A vacuous comment)
+Negation of [π-Base (Topology) P000003](https://topology.pi-base.org/properties/P000003) corresponds to declaration `withDoc`.
+Negation of [π-Base (Topology) P000004](https://topology.pi-base.org/properties/P000004) corresponds to declaration `versoWithDoc`.
+Negation of [π-Base (Topology) P000137](https://topology.pi-base.org/properties/P000137) corresponds to declaration `Nonempty`.
+[π-Base (Topology) S000023](https://topology.pi-base.org/spaces/S000023) corresponds to declaration `Pibase.s`.
+[π-Base (Topology) T000001](https://topology.pi-base.org/theorems/T000001) corresponds to declaration `Pibase.t`.
+-/
+#guard_msgs in
+#pibase_tags topology
+
+end PibaseNot
+
 namespace DLMF
 
 @[dlmf 5.5.E1 "A vacuous comment"]
