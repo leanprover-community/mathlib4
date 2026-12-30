@@ -211,6 +211,16 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
 instance (κ : Cardinal.{w}) [Fact κ.IsRegular] :
     (isCardinalIndObject C κ).IsClosedUnderCardinalFilteredColimits κ where
 
+lemma IsCardinalIndObject.of_equivalence
+    [LocallySmall.{w} D] {P : Cᵒᵖ ⥤ Type w} {Q : Dᵒᵖ ⥤ Type w}
+    (e : P.Elements ≌ Q.Elements) {κ : Cardinal.{w}} [Fact κ.IsRegular]
+    (hP : P.IsCardinalIndObject κ := by infer_instance) :
+    Q.IsCardinalIndObject κ where
+  isCardinalFiltered_elements_op := .of_equivalence κ e.op
+  initiallySmall_elements :=
+    have := IsCardinalIndObject.initiallySmall_elements P κ
+    initiallySmall_of_initial_of_initiallySmall e.functor
+
 instance (κ : Cardinal.{w}) [Fact κ.IsRegular] :
     (isCardinalIndObject C κ).IsClosedUnderIsomorphisms where
   of_iso e hX :=
