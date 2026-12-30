@@ -328,7 +328,7 @@ variable [HasCoproducts.{w} C]
 
 /-- If `C` has coproducts and suitable limits, and `W : J ⥤ Type w`, the
 functor `weightedLimLeftAdj.obj W : C ⥤ J ⥤ C` is a left adjoint to
-`W.weightedLimObj : (J ⥤ C) ⥤ C`.-/
+`W.weightedLimObj : (J ⥤ C) ⥤ C`. -/
 noncomputable def weightedLimObjAdj :
     (weightedLimLeftAdj (C := C)).obj W ⊣ W.weightedLimObj :=
   Adjunction.mkOfHomEquiv { homEquiv _ _ := weightedLimHomEquiv }
