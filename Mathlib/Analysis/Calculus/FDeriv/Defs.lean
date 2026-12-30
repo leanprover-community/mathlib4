@@ -212,6 +212,9 @@ end TVS
 section Normed
 /-!
 ## Reformulations for seminormed spaces
+
+The corresponding variants for locally convex topological vector spaces are found in
+`LocallyConvex.lean`.
 -/
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -219,21 +222,21 @@ variable {F : Type*} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {f : E → F} {f' : E →L[𝕜] F} {s : Set E} {x : E}
 
 theorem hasFDerivAtFilter_iff_isLittleO {L : Filter (E × E)} :
-    HasFDerivAtFilter f f' L ↔ (fun p => f p.1 - f p.2 - f' (p.1 - p.2)) =o[L] fun p => p.1 - p.2 :=
+    HasFDerivAtFilter f f' L ↔ (fun p => f p.1 - f p.2 - f' (p.1 - p.2)) =o[L] fun p ↦ p.1 - p.2 :=
   (hasFDerivAtFilter_iff_isLittleOTVS ..).trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasFDerivAtFilter.isLittleO, HasFDerivAtFilter.of_isLittleO⟩ :=
   hasFDerivAtFilter_iff_isLittleO
 
 theorem hasFDerivAt_iff_isLittleO :
-    HasFDerivAt f f' x ↔ (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝 x] (fun x' ↦ x' - x) :=
+    HasFDerivAt f f' x ↔ (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝 x] fun x' ↦ x' - x :=
   hasFDerivAt_iff_isLittleOTVS.trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasFDerivAt.isLittleO, HasFDerivAt.of_isLittleO⟩ := hasFDerivAt_iff_isLittleO
 
 theorem hasFDerivWithinAt_iff_isLittleO :
     HasFDerivWithinAt f f' s x ↔
-      (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝[s] x] (fun x' ↦ x' - x) :=
+      (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝[s] x] fun x' ↦ x' - x :=
   hasFDerivWithinAt_iff_isLittleOTVS.trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasFDerivWithinAt.isLittleO, HasFDerivWithinAt.of_isLittleO⟩ :=
@@ -241,7 +244,7 @@ alias ⟨HasFDerivWithinAt.isLittleO, HasFDerivWithinAt.of_isLittleO⟩ :=
 
 theorem hasStrictFDerivAt_iff_isLittleO :
     HasStrictFDerivAt f f' x ↔
-      (fun p : E × E => f p.1 - f p.2 - f' (p.1 - p.2)) =o[𝓝 (x, x)] fun p : E × E => p.1 - p.2 :=
+      (fun p : E × E => f p.1 - f p.2 - f' (p.1 - p.2)) =o[𝓝 (x, x)] fun p ↦ p.1 - p.2 :=
   (hasStrictFDerivAt_iff_isLittleOTVS ..).trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasStrictFDerivAt.isLittleO, HasStrictFDerivAt.of_isLittleO⟩ :=
