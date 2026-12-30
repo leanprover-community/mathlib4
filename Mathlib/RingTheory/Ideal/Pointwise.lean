@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Action.End
 public import Mathlib.RingTheory.Ideal.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Pointwise instances on `Ideal`s
 
 This file provides the action `Ideal.pointwiseMulAction` which morally matches the action of
@@ -125,7 +122,7 @@ variable [Group M] [Semiring R] [MulSemiringAction M R]
 open scoped Pointwise
 
 theorem pointwise_smul_eq_comap {a : M} (S : Ideal R) :
-    a • S = S.comap (MulSemiringAction.toRingAut M R a).symm := by
+    a • S = S.comap (MulSemiringAction.toRingAut M R a).symm.toRingHom := by
   ext
   rw [pointwise_smul_def, comap_symm]
   rfl

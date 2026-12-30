@@ -23,7 +23,7 @@ supported.
 Uses a bilinear map `L : E →ₗ[S] E' →ₗ[S] F` to combine values, following
 `MeasureTheory.convolution`.
 
-The index monoid `M` can be non-commutative (group algebras R[G] with non-abelian G).
+The index monoid `M` can be non-commutative (group algebras `R[G]` with non-abelian G).
 
 `@[to_additive]` generates multiplicative and additive versions from a single definition.
 The `mul/add` distinction refers to the index monoid `M`: multiplicative sums over
@@ -235,7 +235,7 @@ variable [Monoid M] [Finset.HasMulAntidiagonal M]
 private lemma mulFiber_eq_mulAntidiagonal (x : M) :
     mulFiber x = ↑(Finset.mulAntidiagonal x) := by
   ext ab
-  simp only [Finset.mem_coe, Finset.mem_mulAntidiagonal, mem_mulFiber]
+  simp [mem_mulFiber]
 
 /-- Multiplication fibers are finite when the index monoid has `Finset.HasMulAntidiagonal`. -/
 @[to_additive

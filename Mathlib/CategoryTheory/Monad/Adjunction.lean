@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.Monad.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunctions and (co)monads
 
@@ -46,7 +43,7 @@ namespace Adjunction
 /-- For a pair of functors `L : C ⥤ D`, `R : D ⥤ C`, an adjunction `h : L ⊣ R` induces a monad on
 the category `C`.
 -/
-@[simps! coe η μ]
+@[simps! coe η μ, implicit_reducible]
 def toMonad (h : L ⊣ R) : Monad C where
   toFunctor := L ⋙ R
   η := h.unit
@@ -63,7 +60,7 @@ def toMonad (h : L ⊣ R) : Monad C where
 /-- For a pair of functors `L : C ⥤ D`, `R : D ⥤ C`, an adjunction `h : L ⊣ R` induces a comonad on
 the category `D`.
 -/
-@[simps coe ε δ]
+@[simps coe ε δ, implicit_reducible]
 def toComonad (h : L ⊣ R) : Comonad D where
   toFunctor := R ⋙ L
   ε := h.counit

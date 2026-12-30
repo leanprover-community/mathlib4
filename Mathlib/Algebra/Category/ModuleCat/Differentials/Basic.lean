@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.RingTheory.Kaehler.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The differentials of a morphism in the category of commutative rings
 
@@ -118,12 +115,12 @@ noncomputable abbrev d (b : B) : KaehlerDifferential f := (D f).d b
 
 set_option backward.isDefEq.respectTransparency false in
 @[ext]
-lemma ext {M : ModuleCat B} {α β : KaehlerDifferential f ⟶ M}
+lemma ext {M : ModuleCat.{u} B} {α β : KaehlerDifferential f ⟶ M}
     (h : ∀ (b : B), α (d b) = β (d b)) : α = β := by
   rw [← sub_eq_zero]
   have : ⊤ ≤ LinearMap.ker (α - β).hom := by
     rw [← KaehlerDifferential.span_range_derivation, Submodule.span_le]
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     rw [SetLike.mem_coe, LinearMap.mem_ker, ModuleCat.hom_sub, LinearMap.sub_apply, sub_eq_zero]
     apply h
   rw [top_le_iff, LinearMap.ker_eq_top] at this

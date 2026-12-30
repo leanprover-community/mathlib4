@@ -1,14 +1,11 @@
 /-
-Copyright (c) 2026 Artie Khovanov. All rights reserved.
+Copyright (c) 2026 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
 public import Mathlib.Basic.SetLike.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Lattice operations agreeing with set operations

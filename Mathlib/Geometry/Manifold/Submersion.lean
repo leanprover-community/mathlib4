@@ -13,9 +13,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Topology.Algebra.Module.TransferInstance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Smooth submersions
 
 In this file, we define `C^n` submersions between `C^n` manifolds.
@@ -89,7 +86,7 @@ The implementation strategy is identical to the one for immersions. See the impl
   geometry_]
 * Note that Margelef-Roig and Dominguez have a slightly different definition of submersions.
 
-**Please talk** to Michael Rothgang before working on this file, to avoid duplicate work.
+*Please talk* to Michael Rothgang before working on this file, to avoid duplicate work.
 The above TODOs are the topic of Samantha Naranjo's master's thesis; it's nicer to coordinate.
 -/
 

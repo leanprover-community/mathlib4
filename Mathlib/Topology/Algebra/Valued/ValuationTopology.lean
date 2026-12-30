@@ -80,7 +80,7 @@ theorem subgroups_basis :
       rintro x γ
       rcases GroupWithZero.eq_zero_or_unit (v x) with (Hx | ⟨γx, Hx⟩)
       · use (1 : v.ValueGroup₀ˣ)
-        rintro y _
+        rintro y -
         simp only [coe_ltAddSubgroup, preimage_ofPred_eq, mem_ofPred_eq]
         rw [Valuation.map_mul, Hx, zero_mul]
         exact Units.zero_lt _
@@ -98,7 +98,7 @@ theorem subgroups_basis :
       rintro x γ
       rcases GroupWithZero.eq_zero_or_unit (v x) with (Hx | ⟨γx, Hx⟩)
       · use 1
-        rintro y _
+        rintro y -
         simp only [coe_ltAddSubgroup, preimage_ofPred_eq, mem_ofPred_eq, Valuation.map_mul, Hx,
           mul_zero, Units.zero_lt]
       · set u : v.ValueGroup₀ˣ := Units.mk0 (restrict₀ (v : R →*₀ Γ₀) x)
@@ -119,7 +119,7 @@ is designed for the situation that there is a canonical valuation on the ring.
 TODO: show that there always exists an equivalent valuation taking values in a type belonging to
 the same universe as the ring.
 
-See Note [forgetful inheritance] for why we extend `UniformSpace`, `IsUniformAddGroup`. -/
+See {library_note}`forgetful inheritance` for why we extend `UniformSpace`, `IsUniformAddGroup`. -/
 class Valued (R : Type u) [Ring R] (Γ₀ : outParam (Type v))
   [LinearOrderedCommGroupWithZero Γ₀] extends UniformSpace R, IsUniformAddGroup R where
   v : Valuation R Γ₀

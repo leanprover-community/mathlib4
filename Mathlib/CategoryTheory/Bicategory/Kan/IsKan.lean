@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Bicategory.Extension
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kan extensions and Kan lifts in bicategories
 
@@ -42,7 +39,7 @@ in the namespace `StructuredArrow.IsUniversal`.
 
 ## References
 
-https://ncatlab.org/nlab/show/Kan+extension
+{url}`https://ncatlab.org/nlab/show/Kan+extension`
 -/
 
 @[expose] public section

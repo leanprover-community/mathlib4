@@ -62,12 +62,11 @@ def liftAddHom (f : M →+ N →+ P)
       match x, y, hxy with
       | _, _, .of_zero_left n =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero,
-          AddMonoidHom.zero_apply]
+          zero_apply]
       | _, _, .of_zero_right m =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero]
       | _, _, .of_add_left m₁ m₂ n =>
-        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add,
-          AddMonoidHom.add_apply]
+        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add, add_apply]
       | _, _, .of_add_right m n₁ n₂ =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add]
       | _, _, .of_smul s m n =>
@@ -161,7 +160,7 @@ it in some cases, notably when one wants to show equality of two linear maps. Th
 attribute is now added locally where it is needed. Using this as the `@[ext]` lemma instead of
 `TensorProduct.ext'` allows `ext` to apply lemmas specific to `M →ₗ _` and `N →ₗ _`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 theorem ext {g h : M ⊗ N →ₛₗ[σ₁₂] P₂} (H : (mk R M N).compr₂ₛₗ g = (mk R M N).compr₂ₛₗ h) :
     g = h := by
   rw [← lift_mk_compr₂ₛₗ g, H, lift_mk_compr₂ₛₗ]
@@ -326,7 +325,6 @@ def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
 @[simp] theorem mapOfCompatibleSMulAddMonoidHom_tmul (m n) :
     mapOfCompatibleSMulAddMonoidHom R A M N (m ⊗ₜ n) = m ⊗ₜ n := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If M and N are both R- and A-modules and their actions on them commute,
 and if the A-action on `M ⊗[R] N` can switch between the two factors, then there is a
 canonical S-linear map from `M ⊗[A] N` to `M ⊗[R] N`,

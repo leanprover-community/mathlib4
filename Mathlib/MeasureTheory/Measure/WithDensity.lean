@@ -20,6 +20,13 @@ An important result about `withDensity` is the Radon-Nikodym theorem. It states 
 `ν` if and only if there exists a measurable function `f : α → ℝ≥0∞` such that
 `μ = ν.withDensity f`.
 See `MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq`.
+
+## References
+
+* {cite "tao2010"}[T. Tao,
+  _An Epsilon of Room, I: Real Analysis: Pages from Year Three of a Mathematical Blog_]
+* {cite "wasserman2004"}[L. Wasserman,
+  _All of Statistics: A Concise Course in Statistical Inference_]
 -/
 
 @[expose] public section
@@ -106,16 +113,27 @@ lemma withDensity_mono {f g : α → ℝ≥0∞} (hfg : f ≤ᵐ[μ] g) :
   refine setLIntegral_mono_ae' hs ?_
   filter_upwards [hfg] with x h_le using fun _ ↦ h_le
 
-theorem withDensity_add_left {f : α → ℝ≥0∞} (hf : Measurable f) (g : α → ℝ≥0∞) :
+theorem le_withDensity_add (f g : α → ℝ≥0∞) :
+    μ.withDensity f + μ.withDensity g ≤ μ.withDensity (f + g) := by
+  refine le_iff.mpr fun s hs ↦ ?_
+  simp [hs, le_lintegral_add]
+
+theorem withDensity_add_left₀ {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) (g : α → ℝ≥0∞) :
     μ.withDensity (f + g) = μ.withDensity f + μ.withDensity g := by
-  refine Measure.ext fun s hs => ?_
-  rw [withDensity_apply _ hs, add_apply, withDensity_apply _ hs, withDensity_apply _ hs,
-    ← lintegral_add_left hf]
-  simp only [Pi.add_apply]
+  ext s hs
+  simp [hs, lintegral_add_left' hf.restrict]
+
+theorem withDensity_add_left {f : α → ℝ≥0∞} (hf : Measurable f) (g : α → ℝ≥0∞) :
+    μ.withDensity (f + g) = μ.withDensity f + μ.withDensity g :=
+  withDensity_add_left₀ hf.aemeasurable g
+
+theorem withDensity_add_right₀ (f : α → ℝ≥0∞) {g : α → ℝ≥0∞} (hg : AEMeasurable g μ) :
+    μ.withDensity (f + g) = μ.withDensity f + μ.withDensity g := by
+  rw [add_comm, withDensity_add_left₀ hg, add_comm]
 
 theorem withDensity_add_right (f : α → ℝ≥0∞) {g : α → ℝ≥0∞} (hg : Measurable g) :
-    μ.withDensity (f + g) = μ.withDensity f + μ.withDensity g := by
-  simpa only [add_comm] using withDensity_add_left hg f
+    μ.withDensity (f + g) = μ.withDensity f + μ.withDensity g :=
+  withDensity_add_right₀ f hg.aemeasurable
 
 theorem withDensity_add_measure {m : MeasurableSpace α} (μ ν : Measure α) (f : α → ℝ≥0∞) :
     (μ + ν).withDensity f = μ.withDensity f + ν.withDensity f := by
@@ -127,12 +145,19 @@ theorem withDensity_sum {ι : Type*} {m : MeasurableSpace α} (μ : ι → Measu
   ext1 s hs
   simp_rw [Measure.sum_apply _ hs, withDensity_apply f hs, restrict_sum μ hs, lintegral_sum_measure]
 
-theorem withDensity_smul (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : Measurable f) :
+theorem le_withDensity_smul (r : ℝ≥0∞) (f : α → ℝ≥0∞) :
+    r • μ.withDensity f ≤ μ.withDensity (r • f) := by
+  refine le_iff.mpr fun s hs ↦ ?_
+  simp [hs, lintegral_const_mul_le]
+
+theorem withDensity_smul₀ (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) :
     μ.withDensity (r • f) = r • μ.withDensity f := by
-  refine Measure.ext fun s hs => ?_
-  rw [withDensity_apply _ hs, smul_apply, withDensity_apply _ hs, smul_eq_mul,
-    ← lintegral_const_mul r hf]
-  simp only [Pi.smul_apply, smul_eq_mul]
+  ext s hs
+  simp [hs, smul_eq_mul, lintegral_const_mul'' _ hf.restrict]
+
+theorem withDensity_smul (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : Measurable f) :
+    μ.withDensity (r • f) = r • μ.withDensity f :=
+  withDensity_smul₀ r hf.aemeasurable
 
 theorem withDensity_smul' (r : ℝ≥0∞) (f : α → ℝ≥0∞) (hr : r ≠ ∞) :
     μ.withDensity (r • f) = r • μ.withDensity f := by
@@ -199,13 +224,15 @@ theorem withDensity_const (c : ℝ≥0∞) : μ.withDensity (fun _ ↦ c) = c �
   ext1 s hs
   simp [withDensity_apply _ hs]
 
+theorem withDensity_tsum₀ {ι : Type*} [Countable ι] {f : ι → α → ℝ≥0∞}
+    (h : ∀ i, AEMeasurable (f i) μ) :
+    μ.withDensity (∑' n, f n) = sum fun n ↦ μ.withDensity (f n) := by
+  ext s hs
+  simp [hs, ENNReal.tsum_apply, lintegral_tsum fun i ↦ (h i).restrict]
+
 theorem withDensity_tsum {ι : Type*} [Countable ι] {f : ι → α → ℝ≥0∞} (h : ∀ i, Measurable (f i)) :
-    μ.withDensity (∑' n, f n) = sum fun n => μ.withDensity (f n) := by
-  ext1 s hs
-  simp_rw [Measure.sum_apply _ hs, withDensity_apply _ hs]
-  change ∫⁻ x in s, (∑' n, f n) x ∂μ = ∑' i, ∫⁻ x, f i x ∂μ.restrict s
-  rw [← lintegral_tsum fun i => (h i).aemeasurable]
-  exact lintegral_congr fun x => Pi.tsum_apply (Pi.summable.2 fun _ => CompleteLattice.summable)
+    μ.withDensity (∑' n, f n) = sum fun n => μ.withDensity (f n) :=
+  withDensity_tsum₀ fun i ↦ (h i).aemeasurable
 
 theorem withDensity_indicator {s : Set α} (hs : MeasurableSet s) (f : α → ℝ≥0∞) :
     μ.withDensity (s.indicator f) = (μ.restrict s).withDensity f := by
@@ -400,14 +427,15 @@ theorem measurable_withDensity {β : Type*} [MeasurableSpace β] {f : β → α 
 
 open MeasureTheory.SimpleFunc
 
-/-- This is Exercise 1.2.1 from [tao2010]. It allows you to express integration of a measurable
-function with respect to `(μ.withDensity f)` as an integral with respect to `μ`, called the base
-measure. `μ` is often the Lebesgue measure, and in this circumstance `f` is the probability density
-function, and `(μ.withDensity f)` represents any continuous random variable as a
-probability measure, such as the uniform distribution between 0 and 1, the Gaussian distribution,
-the exponential distribution, the Beta distribution, or the Cauchy distribution (see Section 2.4
-of [wasserman2004]). Thus, this method shows how to one can calculate expectations, variances,
-and other moments as a function of the probability density function.
+/-- This is Exercise 1.2.1 from {cite "tao2010"}[Tao 2010]. It
+allows you to express integration of a measurable function with respect to `(μ.withDensity f)` as an
+integral with respect to `μ`, called the base measure. `μ` is often the Lebesgue measure, and in
+this circumstance `f` is the probability density function, and `(μ.withDensity f)` represents any
+continuous random variable as a probability measure, such as the uniform distribution between 0 and
+1, the Gaussian distribution, the exponential distribution, the Beta distribution, or the Cauchy
+distribution (see Section 2.4 of {cite "wasserman2004"}[Wasserman 2004]). Thus, this
+method shows how to one can calculate expectations, variances, and other moments as a function of
+the probability density function.
 -/
 theorem lintegral_withDensity_eq_lintegral_mul (μ : Measure α) {f : α → ℝ≥0∞}
     (h_mf : Measurable f) :

@@ -5,6 +5,9 @@ Authors: Marcelo Lynch
 -/
 module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cache CLI option parsing
 

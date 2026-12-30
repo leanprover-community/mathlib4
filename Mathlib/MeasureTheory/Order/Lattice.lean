@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Typeclasses for measurability of lattice operations
 

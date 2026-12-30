@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra norms
 
@@ -64,12 +61,9 @@ def toRingSeminorm' (f : AlgebraNorm R S) : RingSeminorm S :=
 instance : FunLike (AlgebraNorm R S) S ℝ where
   coe f := f.toFun
   coe_injective f f' h := by
-    simp only [AddGroupSeminorm.toFun_eq_coe, RingSeminorm.toFun_eq_coe] at h
-    cases f; cases f'; congr
-    simp only at h
-    ext s
-    erw [h]
-    rfl
+    rcases f with ⟨⟨⟨⟨_⟩⟩⟩⟩
+    rcases f' with ⟨⟨⟨⟨_⟩⟩⟩⟩
+    congr
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 instance algebraNormClass : AlgebraNormClass (AlgebraNorm R S) R S where

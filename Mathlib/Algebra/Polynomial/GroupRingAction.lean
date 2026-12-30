@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 
 import Mathlib.Algebra.Polynomial.AlgebraMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group action on rings applied to polynomials
 
@@ -87,7 +84,7 @@ theorem prodXSubSMul.monic (x : R) : (prodXSubSMul G R x).Monic :=
 
 theorem prodXSubSMul.eval (x : R) : (prodXSubSMul G R x).eval x = 0 :=
   letI := Classical.decEq R
-  (map_prod ((Polynomial.aeval x).toRingHom.toMonoidHom : R[X] →* R) _ _).trans <|
+  (map_prod ((Polynomial.aeval x).toMonoidHom : R[X] →* R) _ _).trans <|
     Finset.prod_eq_zero (Finset.mem_univ <| QuotientGroup.mk 1) <| by simp
 
 theorem prodXSubSMul.smul (x : R) (g : G) : g • prodXSubSMul G R x = prodXSubSMul G R x :=
@@ -112,23 +109,23 @@ open Polynomial
 
 /-- An equivariant map induces an equivariant map on polynomials. -/
 protected noncomputable def polynomial (g : P →+*[M] Q) : P[X] →+*[M] Q[X] where
-  toFun := map g
+  toFun := map g.toRingHom
   map_smul' m p :=
     Polynomial.induction_on p
-      (fun b ↦ by rw [MonoidHom.id_apply, smul_C, map_C, coe_fn_coe, g.map_smul, map_C,
-          coe_fn_coe, smul_C])
+      (fun b ↦ by rw [MonoidHom.id_apply, smul_C, map_C, coe_toRingHom, g.map_smul, map_C,
+          coe_toRingHom, smul_C])
       (fun p q ihp ihq ↦ by
         rw [smul_add, Polynomial.map_add, ihp, ihq, Polynomial.map_add, smul_add])
       fun n b _ ↦ by rw [MonoidHom.id_apply, smul_mul', smul_C, smul_pow', smul_X,
-        Polynomial.map_mul, map_C, Polynomial.map_pow,
-        map_X, coe_fn_coe, g.map_smul, Polynomial.map_mul, map_C, Polynomial.map_pow, map_X,
-        smul_mul', smul_C, smul_pow', smul_X, coe_fn_coe]
-  map_zero' := Polynomial.map_zero (g : P →+* Q)
-  map_add' _ _ := Polynomial.map_add (g : P →+* Q)
-  map_one' := Polynomial.map_one (g : P →+* Q)
-  map_mul' _ _ := Polynomial.map_mul (g : P →+* Q)
+        Polynomial.map_mul, map_C, Polynomial.map_pow, map_X, coe_toRingHom, g.map_smul,
+        Polynomial.map_mul, map_C, Polynomial.map_pow, map_X, smul_mul', smul_C, smul_pow', smul_X,
+        coe_toRingHom]
+  map_zero' := Polynomial.map_zero g.toRingHom
+  map_add' _ _ := Polynomial.map_add g.toRingHom
+  map_one' := Polynomial.map_one g.toRingHom
+  map_mul' _ _ := Polynomial.map_mul g.toRingHom
 
 @[simp]
-theorem coe_polynomial (g : P →+*[M] Q) : (g.polynomial : P[X] → Q[X]) = map g := rfl
+theorem coe_polynomial (g : P →+*[M] Q) : (g.polynomial : P[X] → Q[X]) = map g.toRingHom := rfl
 
 end MulSemiringActionHom

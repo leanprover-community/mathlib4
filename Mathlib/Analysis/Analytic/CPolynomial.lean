@@ -145,7 +145,7 @@ theorem CPolynomialOn.prodMk {g : E → G} (hf : CPolynomialOn 𝕜 f s) (hg : C
   fun x hx ↦ (hf x hx).prodMk (hg x hx)
 
 /-!
-### Continuous multilinear maps
+## Continuous multilinear maps
 
 We show that continuous multilinear maps are continuously polynomial, and therefore analytic.
 -/
@@ -164,7 +164,7 @@ protected theorem hasFiniteFPowerSeriesOnBall :
 
 lemma cpolynomialAt : CPolynomialAt 𝕜 f x :=
   f.hasFiniteFPowerSeriesOnBall.cpolynomialAt_of_mem
-    (by simp only [Metric.eball_top, Set.mem_univ])
+    (by simp)
 
 lemma cpolynomialOn : CPolynomialOn 𝕜 f s := fun _ _ ↦ f.cpolynomialAt
 
@@ -296,7 +296,7 @@ lemma analyticWithinAt_compContinuousLinearMapCLM (s : Set (E →L[𝕜] F)) (f�
 end ContinuousAlternatingMap
 
 /-!
-### Continuous linear maps into continuous multilinear maps
+## Continuous linear maps into continuous multilinear maps
 
 We show that a continuous linear map into continuous multilinear maps is continuously polynomial
 (as a function of two variables, i.e., uncurried). Therefore, it is also analytic.
@@ -330,7 +330,7 @@ protected theorem hasFiniteFPowerSeriesOnBall_uncurry_of_multilinear :
 lemma cpolynomialAt_uncurry_of_multilinear :
     CPolynomialAt 𝕜 (fun (p : G × (Π i, Em i)) ↦ f p.1 p.2) x :=
   f.hasFiniteFPowerSeriesOnBall_uncurry_of_multilinear.cpolynomialAt_of_mem
-    (by simp only [Metric.eball_top, Set.mem_univ])
+    (by simp)
 
 lemma cpolynomialOn_uncurry_of_multilinear :
     CPolynomialOn 𝕜 (fun (p : G × (Π i, Em i)) ↦ f p.1 p.2) s :=

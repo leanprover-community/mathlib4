@@ -14,9 +14,6 @@ public import Mathlib.CategoryTheory.Monoidal.Limits.Preserves
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Products.Associator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sifted categories
 
@@ -37,8 +34,8 @@ preserves finite products. We achieve this characterization in this file.
 
 ## References
 
-- [nLab, _Sifted category_](https://ncatlab.org/nlab/show/sifted+category)
-- {cite "Adamek_Rosicky_Vitale_2010"}[_Algebraic Theories_, Chapter 2.]
+* [nLab, _Sifted category_](https://ncatlab.org/nlab/show/sifted+category)
+* {cite "Adamek_Rosicky_Vitale_2010"}[_Algebraic Theories_, Chapter 2.]
 -/
 
 public section

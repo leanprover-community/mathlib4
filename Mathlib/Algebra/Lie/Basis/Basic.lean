@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Sl2
 public import Mathlib.Algebra.Lie.Weights.Cartan
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases of semisimple Lie algebras
 
@@ -27,7 +24,7 @@ relations:
 This concept appears not to have a name in the informal literature and so we call it simply a basis.
 With further axioms (constraining the structure constants which appear in products of the form
 `⁅e i, e j⁆`, `⁅f i, f j⁆`) one obtains the concept of a Weyl or Chevalley basis.
-See e.g., [serre1965](Ch. V, §4, §6).
+See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §4, §6)].
 
 ## Main definitions / results:
 
@@ -80,7 +77,6 @@ variable {ι R L : Type*} [Finite ι] [CommRing R] [LieRing L] [LieAlgebra R L]
   {H : LieSubalgebra R L} (b : Basis ι H)
 
 @[simp] lemma A_diag_eq_two [HasUniqueDiv L] (i : ι) : b.A i i = 2 := by
-  have : NoZeroSMulDivisors ℤ L := HasUniqueDiv.to_noZeroSMulDivisors_int
   have aux : (b.A i i - 2) • b.e i = 0 := by
     rw [sub_smul, ofNat_smul_eq_nsmul, ← (b.sl2 i).lie_h_e_nsmul, b.lie_h_e i i]; abel
   rwa [IsAddTorsionFree.zsmul_eq_zero_iff_left (b.sl2 i).e_ne_zero, sub_eq_zero] at aux
@@ -272,7 +268,7 @@ def baseSupp (i : ι) : Dual R H :=
   let e := LinearEquiv.ofEq _ _ b.coe_cartan_eq_span
   let f (k : ι) : R := b.A i k • (Basis.span b.linInd).repr (e <| b.h' j) k
   change ∑ k, f k = _
-  have : f = fun k ↦ if j = k then (b.A i k : R) else 0 := by
+  have : f = fun k ↦ if k = j then (b.A i k : R) else 0 := by
     have : (Basis.span b.linInd).repr (e <| b.h' j) = .single j 1 := Basis.span_repr_eq_single _ _
     ext k
     simp [f, this, Finsupp.single_apply]

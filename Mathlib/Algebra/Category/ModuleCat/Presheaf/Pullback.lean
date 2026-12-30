@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pullback of presheaves of modules
 
@@ -77,7 +74,9 @@ noncomputable def pushforwardCompCoyonedaFreeYonedaCorepresentableBy (X : C) :
   homEquiv_comp {M N} g f := freeYonedaEquiv.injective (by
     dsimp
     erw [Equiv.apply_symm_apply, freeYonedaEquiv_comp]
-    conv_rhs => erw [freeYonedaEquiv_comp]
+    conv_rhs => erw [Equiv.trans_apply, freeYonedaEquiv_comp
+      ((freeYonedaEquiv (M := (pushforward φ).obj M)).symm (freeYonedaEquiv (M := M) f))
+      ((pushforward φ).map g)]
     erw [Equiv.apply_symm_apply]
     rfl)
 
@@ -91,7 +90,7 @@ lemma pullbackObjIsDefined_eq_top :
   simp only [Pi.top_apply, Prop.top_eq_true, iff_true]
   apply leftAdjointObjIsDefined_of_isColimit
     M.isColimitFreeYonedaCoproductsCokernelCofork
-  rintro (_ | _)
+  rintro (- | -)
   all_goals
     apply leftAdjointObjIsDefined_colimit _
       (fun _ ↦ pullbackObjIsDefined_free_yoneda _ _)

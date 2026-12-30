@@ -23,7 +23,7 @@ open Multiset
 
 variable {α β γ : Type*}
 
-/-! ### fold -/
+/-! ## fold -/
 
 section Fold
 

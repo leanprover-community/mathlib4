@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.MeasureTheory.Measure.PreVariation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Total variation for vector-valued measures
 

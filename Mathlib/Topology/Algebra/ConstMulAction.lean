@@ -14,9 +14,6 @@ public import Mathlib.Topology.Algebra.Support
 
 import Mathlib.Algebra.Group.Pointwise.Set.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoid actions continuous in the second variable
 
@@ -273,17 +270,15 @@ theorem continuous_const_smul_iff (c : G) : (Continuous fun x => c • f x) ↔ 
 set_option backward.defeqAttrib.useBackward true in
 /-- The homeomorphism given by scalar multiplication by a given element of a group `Γ` acting on
   `T` is a homeomorphism from `T` to itself. -/
-@[to_additive (attr := simps!)]
+@[to_additive (attr := simps!)
+/-- The homeomorphism given by affine addition of an element of an additive group `Γ` acting on
+`T` is a homeomorphism from `T` to itself. -/]
 def Homeomorph.smul (γ : G) : α ≃ₜ α where
   toEquiv := MulAction.toPerm γ
 
 @[to_additive]
 lemma Homeomorph.smul_symm {g : G} : (Homeomorph.smul (α := α) g).symm = Homeomorph.smul g⁻¹ :=
   Homeomorph.ext_iff.mpr <| smul_symm_apply g
-
-/-- The homeomorphism given by affine-addition by an element of an additive group `Γ` acting on
-  `T` is a homeomorphism from `T` to itself. -/
-add_decl_doc Homeomorph.vadd
 
 @[to_additive]
 theorem isHomeomorph_smul (c : G) : IsHomeomorph fun x : α ↦ c • x :=
@@ -324,8 +319,14 @@ lemma nhds_smul (c : G) (x : α) : 𝓝 (c • x) = c • 𝓝 x :=
 
 open scoped Pointwise in
 @[to_additive]
-lemma punctured_nhds_smul (c : G) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
-  (Homeomorph.smul c).map_punctured_nhds_eq x |>.symm
+lemma nhdsNE_smul (c : G) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
+  (Homeomorph.smul c).map_nhdsNE_eq x |>.symm
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_smul := nhdsNE_smul
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_vadd := nhdsNE_vadd
 
 @[to_additive]
 theorem IsOpen.smul_left {s : Set G} {t : Set α} (ht : IsOpen t) : IsOpen (s • t) := by
@@ -439,8 +440,11 @@ lemma nhds_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝 (c • x) = c • �
   nhds_smul (Units.mk0 c hc) x
 
 open scoped Pointwise in
-lemma punctured_nhds_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
-  punctured_nhds_smul (Units.mk0 c hc) x
+lemma nhdsNE_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
+  nhdsNE_smul (Units.mk0 c hc) x
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_smul₀ := nhdsNE_smul₀
 
 /--
 `smul` is a closed map in the second argument.
@@ -589,7 +593,7 @@ variable [T2Space T] [LocallyCompactSpace T] [ContinuousConstSMul Γ T] (x : T)
   choose u v hu hv u_v_disjoint using fun γ : Γ₀ ↦ t2_separation_nhds γ.property.2
   refine ⟨V ∩ ⋂ γ : Γ₀, (γ.val • ·) ⁻¹' u γ ∩ v γ, inter_mem V_nhd (iInter_mem.mpr fun γ ↦
     inter_mem ((continuous_const_smul _).continuousAt <| hu γ) (hv γ)), fun γ hγ ↦ ?_⟩
-  obtain ⟨_, ⟨z, hz, rfl⟩, hγz⟩ := hγ
+  obtain ⟨-, ⟨z, hz, rfl⟩, hγz⟩ := hγ
   by_contra h
   rw [mem_inter_iff, mem_iInter] at hz hγz
   let γ : Γ₀ := ⟨γ, ⟨_, ⟨z, hz.1, rfl⟩, hγz.1⟩, h⟩

@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.CategoryTheory.ConcreteCategory.ReflectsIso
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of (commutative) (additive) groups has all limits
 
@@ -356,14 +353,18 @@ instance forget₂Group_preservesLimits :
   CommGrpCat.forget₂Group_preservesLimitsOfSize.{u, u}
 
 /-- An auxiliary declaration to speed up typechecking. -/
-@[to_additive AddCommGrpCat.forget₂AddCommMon_preservesLimitsAux
+@[to_additive AddCommGrpCat.forget₂AddCommMonPreservesLimitsAux
 /-- An auxiliary declaration to speed up typechecking. -/]
-noncomputable def forget₂CommMon_preservesLimitsAux
+noncomputable def forget₂CommMonPreservesLimitsAux
     [Small.{u} (F ⋙ forget CommGrpCat).sections] :
     IsLimit ((forget₂ CommGrpCat.{u} CommMonCat.{u}).mapCone (limitCone.{v, u} F)) :=
   letI : Small.{u} (Functor.sections ((F ⋙ forget₂ _ CommMonCat) ⋙ forget CommMonCat)) :=
     inferInstanceAs <| Small (Functor.sections (F ⋙ forget CommGrpCat))
   CommMonCat.limitConeIsLimit.{v, u} (F ⋙ forget₂ CommGrpCat.{u} CommMonCat.{u})
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))
+  AddCommGrpCat.forget₂AddCommMon_preservesLimitsAux]
+alias forget₂CommMon_preservesLimitsAux := forget₂CommMonPreservesLimitsAux
 
 /-- If `J` is `u`-small, the forgetful functor from `CommGrpCat.{u}` to `CommMonCat.{u}`
 preserves limits of shape `J`. -/
@@ -373,7 +374,7 @@ to `AddCommMonCat.{u}` preserves limits of shape `J`. -/]
 instance forget₂CommMon_preservesLimitsOfShape [Small.{u} J] :
     PreservesLimitsOfShape J (forget₂ CommGrpCat.{u} CommMonCat.{u}) where
   preservesLimit {F} := preservesLimit_of_preserves_limit_cone (limitConeIsLimit.{v, u} F)
-      (forget₂CommMon_preservesLimitsAux.{v, u} F)
+      (forget₂CommMonPreservesLimitsAux.{v, u} F)
 
 /-- The forgetful functor from commutative groups to commutative monoids preserves all limits.
 (That is, the underlying commutative monoids could have been computed instead as limits
@@ -445,7 +446,7 @@ def kernelIsoKer {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
     { toFun := fun g => ⟨kernel.ι f g, congr($(kernel.condition f) g)⟩
       map_zero' := by
         refine Subtype.ext ?_
-        simp only [map_zero, ZeroMemClass.coe_zero]
+        simp
       map_add' := fun g g' => by
         refine Subtype.ext ?_
         simp }

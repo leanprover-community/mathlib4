@@ -8,18 +8,21 @@ module
 public meta import Batteries
 public meta import Mathlib.Data.String.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 This script extracts all unique non-ascii characters from what is given via stdin
 (and deliberately excludes a few).
 It is designed to update the unicode character list in
 `Mathlib/Tactic/Linter/TextBased/UnicodeLinter.lean`
 from
-https://github.com/leanprover/vscode-lean4/blob/master/lean4-unicode-input/src/abbreviations.json
+{url}`https://github.com/leanprover/vscode-lean4/blob/master/lean4-unicode-input/src/abbreviations.json`
 
 Note: We should disallow any characters which cause right-to-left alignment.
 For more information about Unicode's bidirectional classes, see
-https://www.unicode.org/reports/tr44/tr44-34.html#Bidi_Class_Values
-When using this script, **please manually check** any newly added characters conform to the guidelines,
+{url}`https://www.unicode.org/reports/tr44/tr44-34.html#Bidi_Class_Values`
+When using this script, *please manually check* any newly added characters conform to the guidelines,
 see `Mathlib.Linter.TextBased.UnicodeLinter.withVSCodeAbbrev` and
 `Mathlib.Linter.TextBased.UnicodeLinter.othersInMathlib`.
 
@@ -27,7 +30,7 @@ Note: this script will be used very rarely (if at all).
 Therefore we probably shouldn't register it in `lakefile.lean` to avoid clutter.
 
 Example usage:
-```sh
+```code sh
 URL="https://raw.githubusercontent.com/leanprover/vscode-lean4/refs/heads/master/lean4-unicode-input/src/abbreviations.json"
 curl $URL | lake env lean --run scripts/extract-unique-nonascii.lean
 ```

@@ -26,7 +26,7 @@ meta section
 open Lean Elab Command Linter
 
 /-!
-### The "minImports" linter
+## The "minImports" linter
 
 The "minImports" linter tracks information about minimal imports over several commands.
 -/

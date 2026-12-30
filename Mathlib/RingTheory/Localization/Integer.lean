@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.RingTheory.Localization.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integer elements of a localization
 
@@ -157,7 +154,7 @@ theorem finsetIntegerMultiple_image [DecidableEq R] (s : Finset S) :
   rw [Finset.coe_image]
   ext
   constructor
-  · rintro ⟨_, ⟨x, -, rfl⟩, rfl⟩
+  · rintro ⟨-, ⟨x, -, rfl⟩, rfl⟩
     rw [map_integerMultiple]
     exact Set.mem_image_of_mem _ x.prop
   · rintro ⟨x, hx, rfl⟩

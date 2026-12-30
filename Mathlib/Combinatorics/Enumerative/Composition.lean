@@ -86,7 +86,7 @@ Composition, partition
 
 ## References
 
-<https://en.wikipedia.org/wiki/Composition_(combinatorics)>
+{url}`https://en.wikipedia.org/wiki/Composition_(combinatorics)`
 -/
 
 @[expose] public section

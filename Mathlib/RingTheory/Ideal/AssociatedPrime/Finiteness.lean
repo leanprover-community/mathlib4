@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely generated module over Noetherian ring have finitely many associated primes.
 
@@ -99,7 +96,7 @@ theorem IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime :
   obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ x
   have hxN : x ∉ N := fun h ↦ hp.ne_top (by rw [show N.mkQ x = 0 by simpa]; simp)
   have := Submodule.isQuotientEquivQuotientPrime_iff.mpr ⟨x, hp, rfl⟩
-  refine ⟨_, by simpa [hs₂], s.snoc _ (hs₂ ▸ this), by simpa, rfl⟩
+  exact ⟨_, by simpa [hs₂], s.snoc _ (hs₂ ▸ this), by simpa, rfl⟩
 
 /-- If a property on finitely generated modules over a Noetherian ring satisfies that:
 
@@ -111,7 +108,7 @@ theorem IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime :
 then the property holds for every finitely generated modules.
 
 NOTE: This should be the induction principle for `M`, but due to the bug
-https://github.com/leanprover/lean4/issues/4246
+{url}`https://github.com/leanprover/lean4/issues/4246`
 currently it is induction for `Module.Finite A M`. -/
 @[elab_as_elim]
 theorem IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime
@@ -185,12 +182,12 @@ variable {A}
 /--
 An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
 some nonzero element. This is not true in general for finitely generated modules in commutative
-rings, see https://math.stackexchange.com/q/1189814 and http://dx.doi.org/10.2140/pjm.1979.83.375
+rings, see {url}`https://math.stackexchange.com/q/1189814` and {url}`http://dx.doi.org/10.2140/pjm.1979.83.375`
 (keywords: Property (A), Quentel's Condition (C)).
 
 It is also not true that every finitely generated module over every commutative Noetherian ring
 is annihilated by some nonzero element if each element is annihilated by some nonzero element,
-see https://math.stackexchange.com/a/3187153.
+see {url}`https://math.stackexchange.com/a/3187153`.
 -/
 theorem Ideal.bot_lt_annihilator_of_disjoint_nonZeroDivisors {I : Ideal A}
     (h : Disjoint (I : Set A) (nonZeroDivisors A)) : ⊥ < Module.annihilator A I := by

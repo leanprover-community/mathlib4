@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.FreeRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free commutative rings
 
@@ -250,7 +247,7 @@ theorem isSupported_of {p} {s : Set α} : IsSupported (of p) s ↔ p ∈ s :=
       norm_cast
     · use -1
       rw [map_neg, map_one, Int.cast_neg, Int.cast_one]
-    · rintro _ ⟨z, hzs, rfl⟩ _ _
+    · rintro - ⟨z, hzs, rfl⟩ - -
       use 0
       rw [map_mul, lift_of, ite_eq_left hzs, zero_mul]
       norm_cast
@@ -275,7 +272,7 @@ theorem map_subtypeVal_restriction {x} (s : Set α) [DecidablePred (· ∈ s)]
   refine Subring.InClosure.recOn hxs ?_ ?_ ?_ ?_
   · rw [← RingHom.comp_apply, map_one]
   · rw [← RingHom.comp_apply, map_neg, map_one]
-  · rintro _ ⟨p, hps, rfl⟩ n ih
+  · rintro - ⟨p, hps, rfl⟩ n ih
     rw [map_mul, restriction_of, dite_eq_left hps, map_mul, map_of, ih]
   · intro x y ihx ihy
     rw [map_add, map_add, ihx, ihy]
@@ -285,7 +282,7 @@ alias map_subtype_val_restriction := map_subtypeVal_restriction
 
 theorem exists_finite_support (x : FreeCommRing α) : ∃ s : Set α, Set.Finite s ∧ IsSupported x s :=
   FreeCommRing.induction_on x ⟨∅, Set.finite_empty, isSupported_neg isSupported_one⟩
-    (fun p => ⟨{p}, Set.finite_singleton p, isSupported_of.2 <| Set.mem_singleton _⟩)
+    (fun p => ⟨{p}, Set.finite_singleton p, isSupported_of.2 <| Set.mem_singleton_self _⟩)
     (fun _ _ ⟨s, hfs, hxs⟩ ⟨t, hft, hxt⟩ =>
       ⟨s ∪ t, hfs.union hft,
         isSupported_add (isSupported_upwards hxs Set.subset_union_left)
