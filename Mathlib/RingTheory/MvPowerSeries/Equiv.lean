@@ -60,13 +60,14 @@ section optionEquivLeft
 variable (R σ) in
 /-- Implementation detail for `optionEquivLeft`. Use `MvPowerSeries.optionEquivLeft` instead. -/
 private def optionFunLeft (p : MvPowerSeries (Option σ) R) : PowerSeries (MvPowerSeries σ R) :=
-  .mk fun n ↦ fun x ↦ p.coeff (x.optionElim n)
+  .mk fun n ↦ .mk fun x ↦ p.coeff (x.optionElim n)
 
-set_option backward.isDefEq.respectTransparency false in
+private lemma optionFunLeft_apply (p : MvPowerSeries (Option σ) R) :
+    optionFunLeft _ _ p = .mk fun n ↦ .mk fun x ↦ p.coeff (x.optionElim n) := rfl
+
 private lemma coeff_coeff_optionFunLeft (p : MvPowerSeries (Option σ) R) (n : ℕ) (x : σ →₀ ℕ) :
     coeff x (PowerSeries.coeff n (optionFunLeft σ R p)) = coeff (x.optionElim n) p := by
-  rw [optionFunLeft, PowerSeries.coeff_mk]
-  exact LinearMap.proj_apply ..
+  rw [optionFunLeft_apply, PowerSeries.coeff_mk, coeff_mk]
 
 private theorem optionFunLeft_monomial (x : Option σ →₀ ℕ) (r : R) :
     optionFunLeft σ R (monomial x r) = PowerSeries.monomial (x none) (monomial x.some r) := by
@@ -103,7 +104,7 @@ private lemma optionFunLeft_mul (p q : MvPowerSeries (Option σ) R) :
 variable (R σ) in
 /-- An inverse function of `optionFunLeft`. -/
 private def optionInvFunLeft (p : PowerSeries (MvPowerSeries σ R)) :
-    MvPowerSeries (Option σ) R := fun x ↦ (p.coeff (x none)).coeff x.some
+    MvPowerSeries (Option σ) R := mk fun x ↦ (p.coeff (x none)).coeff x.some
 
 private lemma coeff_optionInvFunLeft (p : PowerSeries (MvPowerSeries σ R)) (x : Option σ →₀ ℕ) :
     coeff x (optionInvFunLeft σ R p) = (p.coeff (x none)).coeff x.some := rfl
@@ -306,7 +307,7 @@ theorem toAdicCompletion_coe (p : MvPolynomial σ R) :
 /-- An inverse function of `toAdicCompletion`. -/
 def toAdicCompletionInv (σ R : Type*) [CommRing R]
     (f : AdicCompletion (MvPolynomial.idealOfVars σ R) (MvPolynomial σ R)) :
-      MvPowerSeries σ R := fun x ↦ (f.val (degree x + 1)).out.coeff x
+      MvPowerSeries σ R := mk fun x ↦ (f.val (degree x + 1)).out.coeff x
 
 omit [Finite σ] in
 lemma coeff_toAdicCompletionInv {x : σ →₀ ℕ}

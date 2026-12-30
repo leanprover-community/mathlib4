@@ -51,7 +51,7 @@ variable [Semiring R] [Semiring S]
 
 /-- Implementation detail for `rename`. Use `MvPowerSeries.rename` instead. -/
 def renameFun : MvPowerSeries σ R → MvPowerSeries τ R :=
-  TendstoCofinite.mapDomain (Finsupp.mapDomain f)
+  fun p ↦ mk (TendstoCofinite.mapDomain (Finsupp.mapDomain f) (p.coeff ·))
 
 private lemma coeff_renameFun {p : MvPowerSeries σ R} {x : τ →₀ ℕ} : (renameFun f p).coeff x =
     (TendstoCofinite.finite_preimage_singleton (Finsupp.mapDomain f) x).toFinset.sum (p.coeff ·) :=
@@ -208,7 +208,7 @@ variable {e : σ ↪ τ}
 
 /-- Implementation detail for `killCompl`. Use `MvPowerSeries.killCompl` instead. -/
 def killComplFun (e : σ ↪ τ) (p : MvPowerSeries τ R) : MvPowerSeries σ R :=
-  fun x ↦ coeff (embDomain e x) p
+  mk fun x ↦ coeff (embDomain e x) p
 
 private theorem coeff_killComplFun (p : MvPowerSeries τ R) (x : σ →₀ ℕ) :
     coeff x (killComplFun e p) = coeff (embDomain e x) p := rfl

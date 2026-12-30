@@ -97,12 +97,12 @@ lemma tendsto_antidiagonal {M S : Type*} [AddMonoid M] [Finset.HasAntidiagonal M
 
 lemma isRestricted_map {S : Type*} [NormedRing S] (c : σ → ℝ) (π : R → S) {C : ℝ}
     (hCπ : ∀ x, ‖π x‖ ≤ C * ‖x‖) {f : MvPowerSeries σ R} (hf : IsRestricted c f) :
-    IsRestricted c (fun t ↦ π (coeff t f) : MvPowerSeries σ S) := by
+    IsRestricted c (mk fun t ↦ π (coeff t f)) := by
   rw [← isRestricted_abs_iff, IsRestricted] at hf
   refine (isRestricted_abs_iff ..).mp <| tendsto_const_nhds.squeeze
     (mul_zero C ▸ hf.const_mul C) (fun t ↦ ?_) fun t ↦ ?_
   · dsimp [Finsupp.prod]; positivity
-  · rw [coeff_apply, ← mul_assoc]
+  · rw [coeff_mk, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right (hCπ _) (by dsimp [Finsupp.prod]; positivity)
 
 namespace IsRestricted
@@ -318,7 +318,7 @@ necessarily multiplicative), this gives an additive map between restricted power
 noncomputable
 def mapAdditive (π : S →+ R) {K : ℝ} (hK : ∀ x, ‖π x‖ ≤ K * ‖x‖) :
     Restricted S c →+ Restricted R c where
-  toFun A := ⟨fun t ↦ π (coeff t A.val), isRestricted_map c π hK A.property⟩
+  toFun A := ⟨mk fun t ↦ π (coeff t A.val), isRestricted_map c π hK A.property⟩
   map_zero' := Restricted.ext (MvPowerSeries.ext fun t ↦ by aesop)
   map_add' A B := Restricted.ext (MvPowerSeries.ext fun t ↦ by aesop)
 
