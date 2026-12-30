@@ -42,7 +42,7 @@ variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
 
 /-- If a locally integrable function `f` on a finite-dimensional real manifold has zero integral
 when multiplied by any smooth compactly supported function, then `f` vanishes almost everywhere. -/
-theorem ae_eq_zero_of_integral_contMDiff_smul_eq_zero [LindelofSpace M]
+theorem ae_eq_zero_of_integral_contMDiff_smul_eq_zero [SigmaCompactSpace M]
     (hf : LocallyIntegrable f μ)
     (h : ∀ g : M → ℝ, CMDiff ∞ g → HasCompactSupport g → ∫ x, g x • f x ∂μ = 0) :
     ∀ᵐ x ∂μ, f x = 0 := by
@@ -122,7 +122,7 @@ instance (U : Opens M) : BorelSpace U := inferInstanceAs (BorelSpace (U : Set M)
   manifold has zero integral when multiplied by any smooth function compactly supported
   in `U`, then `f` vanishes almost everywhere in `U`. -/
 theorem IsOpen.ae_eq_zero_of_integral_contMDiff_smul_eq_zero' {U : Set M} (hU : IsOpen U)
-    (hLin : IsLindelof U) (hf : LocallyIntegrableOn f U μ)
+    (hSig : IsSigmaCompact U) (hf : LocallyIntegrableOn f U μ)
     (h : ∀ g : M → ℝ,
       CMDiff ∞ g → HasCompactSupport g → tsupport g ⊆ U → ∫ x, g x • f x ∂μ = 0) :
     ∀ᵐ x ∂μ, x ∈ U → f x = 0 := by
@@ -130,7 +130,7 @@ theorem IsOpen.ae_eq_zero_of_integral_contMDiff_smul_eq_zero' {U : Set M} (hU : 
   rw [← ae_restrict_iff' meas_U, ae_restrict_iff_subtype meas_U]
   let U : Opens M := ⟨U, hU⟩
   change ∀ᵐ (x : U) ∂_, _
-  have : LindelofSpace U := isLindelof_iff_lindelofSpace.mp hLin
+  have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp hSig
   refine ae_eq_zero_of_integral_contMDiff_smul_eq_zero I ?_ fun g g_smth g_supp ↦ ?_
   · exact (locallyIntegrable_comap meas_U).mpr hf
   specialize h (Subtype.val.extend g 0) (g_smth.extend_zero g_supp)
@@ -144,7 +144,7 @@ theorem IsOpen.ae_eq_zero_of_integral_contMDiff_smul_eq_zero' {U : Set M} (hU : 
   · apply zero_smul
   · rintro ⟨x, rfl⟩; exact x.property
 
-variable [LindelofSpace M]
+variable [SigmaCompactSpace M]
 
 theorem IsOpen.ae_eq_zero_of_integral_contMDiff_smul_eq_zero {U : Set M} (hU : IsOpen U)
     (hf : LocallyIntegrableOn f U μ)
@@ -157,7 +157,7 @@ theorem IsOpen.ae_eq_zero_of_integral_contMDiff_smul_eq_zero {U : Set M} (hU : I
   haveI := I.secondCountableTopology
   haveI := ChartedSpace.secondCountable_of_lindelofSpace H M
   hU.ae_eq_zero_of_integral_contMDiff_smul_eq_zero' _
-    (HereditarilyLindelofSpace.isLindelof U) hf h
+    (isSigmaCompact_iff_sigmaCompactSpace.mpr inferInstance) hf h
 
 /-- If two locally integrable functions on a finite-dimensional real manifold have the same integral
 when multiplied by any smooth compactly supported function, then they coincide almost everywhere. -/
