@@ -29,9 +29,11 @@ section Semiring
 
 variable [Semiring R] (L : (ι →₀ R) →ₗ[R] (τ →₀ R)) {v : ι → MvPowerSeries σ R}
 
-/-- The family of components of a power series with coefficients in `ι →₀ R`. -/
-def toFamily (F : MvPowerSeries σ (ι →₀ R)) (i : ι) : MvPowerSeries σ R :=
-  fun d ↦ F d i
+/-- The family of components of a power series with coefficients in `ι →₀ R`, as a linear map. -/
+def toFamily : MvPowerSeries σ (ι →₀ R) →ₗ[R] ι → MvPowerSeries σ R where
+  toFun F i := fun d ↦ F d i
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
 
 @[simp]
 theorem coeff_toFamily (F : MvPowerSeries σ (ι →₀ R)) (i : ι) (d : σ →₀ ℕ) :
@@ -74,6 +76,19 @@ theorem ofFamily_apply_eq_zero {d : σ →₀ ℕ} (h : ∀ i, coeff d (v i) = 0
 @[simp]
 theorem ofFamily_zero : ofFamily (0 : ι → MvPowerSeries σ R) = 0 :=
   funext fun _ ↦ ofFamily_apply_eq_zero fun _ ↦ by simp
+
+variable (ι σ R) in
+/-- For a finite index type `ι`, families of power series indexed by `ι` are linearly equivalent to
+power series with coefficients in `ι →₀ R`. -/
+@[simps -fullyApplied]
+def ofFamilyLinearEquiv [Finite ι] :
+    (ι → MvPowerSeries σ R) ≃ₗ[R] MvPowerSeries σ (ι →₀ R) where
+  __ := toFamily.inverse ofFamily ofFamily_toFamily
+    fun _ ↦ toFamily_ofFamily fun _ ↦ Set.toFinite _
+  toFun := ofFamily
+  invFun := toFamily
+  left_inv _ := toFamily_ofFamily fun _ ↦ Set.toFinite _
+  right_inv := ofFamily_toFamily
 
 theorem constantCoeff_toFamily_lmap_ofFamily (hv0 : ∀ i, constantCoeff (v i) = 0) (j : τ) :
     constantCoeff ((lmap L (ofFamily v)).toFamily j) = 0 := by
