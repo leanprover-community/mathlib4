@@ -257,7 +257,6 @@ lemma exists_lift_of_germInjective_aux {U : X.Opens} {x : X} (hxU)
     rw [← SetLike.mem_coe, TopologicalSpace.Opens.coe_inf, TopologicalSpace.Opens.coe_finset_inf]
     exact ⟨by simpa using fun x _ ↦ hxW x, hxU⟩
   refine ⟨s.inf W ⊓ U, H, inf_le_right, ?_⟩
-  let := φRX.hom.toAlgebra
   let := (φRX ≫ X.presheaf.germ U x hxU).hom.toAlgebra
   let := (φRX ≫ X.presheaf.map (homOfLE (inf_le_right (a := s.inf W))).op).hom.toAlgebra
   let φ' : A →ₐ[R] X.presheaf.stalk x :=
@@ -265,7 +264,7 @@ lemma exists_lift_of_germInjective_aux {U : X.Opens} {x : X} (hxU)
   let ψ : Γ(X, s.inf W ⊓ U) →ₐ[R] X.presheaf.stalk x :=
     { (X.presheaf.germ _ x H).hom with commutes' := fun x ↦ X.presheaf.germ_res_apply _ _ _ _ }
   change AlgHom.range φ' ≤ AlgHom.range ψ
-  rw [← Algebra.map_top, ← hs, AlgHom.map_adjoin, Algebra.adjoin_le_iff]
+  rw [← Algebra.map_top, ← hs, Algebra.map_adjoin, Algebra.adjoin_le_iff]
   rintro - ⟨i, hi, rfl : φ i = _⟩
   refine ⟨X.presheaf.map (homOfLE (inf_le_left.trans (Finset.inf_le hi))).op (f i), ?_⟩
   exact (X.presheaf.germ_res_apply _ _ _ _).trans (hf _)
