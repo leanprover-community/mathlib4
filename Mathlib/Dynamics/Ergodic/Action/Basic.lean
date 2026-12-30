@@ -62,9 +62,8 @@ theorem aeconst_of_forall_preimage_smul_ae_eq [SMul G α] [ErgodicSMul G α μ] 
     refine .congr ?_ hst.symm
     refine ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq htm fun g : G ↦ ?_
     refine .trans (.trans ?_ (h g)) hst
-    have hg := Measure.tendsto_ae_map (hG g)
-    rw [MeasureTheory.map_smul] at hg
-    exact hg hst.symm
+    rw [← MeasureTheory.map_smul g μ] at hst
+    exact Measure.tendsto_ae_map (hG g) |>.eventually hst.symm
   · -- If one of the maps is not a.e. measurable, then `μ` is a Dirac measure.
     obtain ⟨g, hg⟩ := hG
     obtain ⟨x, rfl⟩ := exists_eq_dirac_of_not_aemeasurable_smul hg
