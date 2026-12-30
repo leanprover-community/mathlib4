@@ -141,7 +141,7 @@ theorem natDegree_minpoly_integralGen : (minpoly ℤ (integralGen K)).natDegree 
 
 /-- The ring of integers of a quadratic field is monogenic. -/
 theorem adjoin_integralGen_eq_top : Algebra.adjoin ℤ {integralGen K} = ⊤ := by
-  rw [integralGen, ← AlgEquiv.coe_toAlgHom, ← AlgHom.map_adjoin_singleton,
+  rw [integralGen, ← AlgEquiv.coe_toAlgHom, ← Algebra.map_adjoin_singleton,
     QuadraticAlgebra.adjoin_omega_eq_top, Algebra.map_top, AlgEquiv.range_eq_top]
 
 /-- The power basis of `𝓞 K` over `ℤ` given by `integralGen K`. -/

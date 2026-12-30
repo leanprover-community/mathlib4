@@ -119,7 +119,7 @@ theorem closure_mul_image_eq (hR : IsComplement H R) (hR1 : (1 : G) ∈ R)
 theorem closure_mul_image_eq_top (hR : IsComplement H R) (hR1 : (1 : G) ∈ R)
     (hS : closure S = ⊤) : closure ((R * S).image fun g =>
       ⟨g * (hR.toRightFun g : G)⁻¹, hR.mul_inv_toRightFun_mem g⟩ : Set H) = ⊤ := by
-  rw [eq_top_iff, ← map_subtype_le_map_subtype, MonoidHom.map_closure, Set.image_image]
+  rw [eq_top_iff, ← map_subtype_le_map_subtype, map_closure, Set.image_image]
   exact (map_subtype_le ⊤).trans (ge_of_eq (closure_mul_image_eq hR hR1 hS))
 
 /-- *Schreier's Lemma*: If `R : Finset G` and `H : Subgroup G` are complements with `1 ∈ R`, and

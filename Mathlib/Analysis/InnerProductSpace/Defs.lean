@@ -322,7 +322,7 @@ theorem re_inner_smul_ofReal_smul_self (x : F) {t : ℝ} :
 standard argument involving the discriminant of quadratic form. -/
 private
 lemma cauchy_schwarz_aux'' (x y : F) (t : ℝ) : 0 ≤ normSqF x * t * t + 2 * re ⟪x, y⟫ * t
-    + normSqF y := by
+    + normSqF y :=
   calc 0 ≤ re ⟪(ofReal t : 𝕜) • x + y, (ofReal t : 𝕜) • x + y⟫ := inner_self_nonneg
   _ = re (⟪(ofReal t : 𝕜) • x, (ofReal t : 𝕜) • x⟫ + ⟪(ofReal t : 𝕜) • x, y⟫
       + ⟪y, (ofReal t : 𝕜) • x⟫ + ⟪y, y⟫) := by rw [inner_add_add_self ((ofReal t : 𝕜) • x) y]

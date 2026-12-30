@@ -855,13 +855,20 @@ namespace AlgHom
 
 variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-theorem map_adjoin (φ : A →ₐ[R] B) (s : Set A) : (adjoin R s).map φ = adjoin R (φ '' s) :=
+theorem _root_.Algebra.map_adjoin (φ : A →ₐ[R] B) (s : Set A) :
+    (adjoin R s).map φ = adjoin R (φ '' s) :=
   (adjoin_image _ _ _).symm
 
+@[deprecated (since := "2026-12-27")]
+alias map_adjoin := Algebra.map_adjoin
+
 @[simp]
-theorem map_adjoin_singleton (e : A →ₐ[R] B) (x : A) :
+theorem _root_.Algebra.map_adjoin_singleton (e : A →ₐ[R] B) (x : A) :
     (R[x]).map e = R[e x] := by
-  rw [map_adjoin, Set.image_singleton]
+  rw [Algebra.map_adjoin, Set.image_singleton]
+
+@[deprecated (since := "2026-12-27")]
+alias map_adjoin_singleton := Algebra.map_adjoin_singleton
 
 theorem adjoin_le_equalizer (φ₁ φ₂ : A →ₐ[R] B) {s : Set A} (h : s.EqOn φ₁ φ₂) :
     adjoin R s ≤ equalizer φ₁ φ₂ :=
@@ -991,7 +998,7 @@ theorem comap_map_eq (f : A →ₐ[R] B) (S : Subalgebra R A) :
     rw [← Algebra.adjoin_eq S, ← Algebra.adjoin_union, ← add_sub_cancel y x]
     exact Subalgebra.add_mem _
       (Algebra.subset_adjoin <| Or.inl hy) (Algebra.subset_adjoin <| Or.inr hxy)
-  · rw [← map_le, Algebra.map_sup, f.map_adjoin]
+  · rw [← map_le, Algebra.map_sup, map_adjoin]
     apply le_of_eq
     rw [sup_eq_left, Algebra.adjoin_le_iff]
     exact (Set.image_preimage_subset f {0}).trans (Set.singleton_subset_iff.2 (S.map f).zero_mem)

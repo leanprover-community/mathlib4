@@ -139,7 +139,7 @@ lemma IsTranscendenceBasis.algebraMap_comp
   let f := IsScalarTower.toAlgHom R S A
   refine hx.1.map (f := f) (FaithfulSMul.algebraMap_injective S A).injOn
     |>.isTranscendenceBasis_iff_isAlgebraic.mpr ?_
-  rw [Set.range_comp, ← AlgHom.map_adjoin]
+  rw [Set.range_comp, ← map_adjoin]
   set Rx := adjoin R (range x)
   let e := Rx.equivMapOfInjective f (FaithfulSMul.algebraMap_injective S A)
   let := e.toRingHom.toAlgebra

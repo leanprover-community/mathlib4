@@ -58,8 +58,9 @@ These notations are scoped in the `ProbabilityTheory` namespace.
 ## Implementation notes
 
 The definitions of conditional independence in this file are a particular case of independence with
-respect to a kernel and a measure, as defined in the file
-`Mathlib/Probability/Independence/Kernel.lean`.
+respect to a kernel and a measure, as defined in the files
+`Mathlib/Probability/Independence/Kernel/Indep.lean` and
+`Mathlib/Probability/Independence/Kernel/IndepFun.lean`.
 The kernel used is `ProbabilityTheory.condExpKernel`.
 -/
 
@@ -875,7 +876,7 @@ theorem condIndepFun_iff_condDistrib_prod_ae_eq_prodMkRight
     Measure.compProd_eq_comp_prod]
   let e : γ × β' × β ≃ᵐ (γ × β') × β := MeasurableEquiv.prodAssoc.symm
   have h_eq : ((Kernel.id ×ₖ condDistrib g k μ) ×ₖ condDistrib f k μ) ∘ₘ μ.map k =
-      (Kernel.id ×ₖ (condDistrib f k μ).prodMkRight _) ∘ₘ μ.map (fun a ↦ (k a, g a)) := by
+      (Kernel.id ×ₖ (condDistrib f k μ).prodMkRight _) ∘ₘ μ.map (fun a ↦ (k a, g a)) :=
     calc ((Kernel.id ×ₖ condDistrib g k μ) ×ₖ condDistrib f k μ) ∘ₘ μ.map k
     _ = (Kernel.id ×ₖ (condDistrib f k μ).prodMkRight _) ∘ₘ (μ.map k ⊗ₘ condDistrib g k μ) := by
       rw [Measure.compProd_eq_comp_prod, Measure.comp_assoc]

@@ -88,7 +88,7 @@ theorem IsMulFG.of_surjective {F : Type*} [FunLike F M M'] [MulHomClass F M M'] 
   classical
   obtain ⟨S, hS⟩ := IsMulFG.out M
   use S.image f
-  rwa [Finset.coe_image, ← MulHom.coe_coe, ← MulHom.map_mclosure, hS, ← MulHom.srange_eq_map,
+  rwa [Finset.coe_image, ← MulHom.coe_coe, ← Subsemigroup.map_closure, hS, ← MulHom.srange_eq_map,
     MulHom.srange_eq_top_iff_surjective]
 
 @[to_additive]
@@ -210,7 +210,7 @@ instance [h : ∀ i, IsMulFG (M i)] : IsMulFG (∀ i, M i) := by
   rw [isMulFG_iff]
   use Finset.univ.biUnion fun i ↦ (S i).image (MonoidHom.mulSingle M i)
   simp_rw [Finset.coe_biUnion, Finset.coe_univ, Set.biUnion_univ, closure_iUnion, Finset.coe_image,
-    ← MonoidHom.map_mclosure, hS, iSup_map_mulSingle, pi_top]
+    ← map_closure, hS, iSup_map_mulSingle, pi_top]
 
 end
 
@@ -255,7 +255,7 @@ theorem isMulFG_iff : IsMulFG P ↔ ∃ S : Finset M, Subsemigroup.closure (S : 
   classical
   simp_rw [Semigroup.isMulFG_iff,
     ← (map_injective_of_injective (MulMemClass.subtype_injective P)).eq_iff,
-    ← MulHom.srange_eq_map, range_subtype, MulHom.map_mclosure]
+    ← MulHom.srange_eq_map, range_subtype, map_closure]
   refine ⟨fun ⟨S, hS⟩ ↦ ⟨S.image (MulMemClass.subtype P), by simpa⟩,
     fun ⟨S, hS⟩ ↦ ⟨S.preimage (MulMemClass.subtype P) (MulMemClass.subtype_injective P).injOn, ?_⟩⟩
   have h : ↑S ⊆ Set.range (Subtype.val : P → M) := by simp [← hS]
@@ -298,7 +298,7 @@ variable {M M' : Type*} [MulOneClass M] [MulOneClass M'] {P Q : Submonoid M} {P'
 theorem isMulFG_iff : IsMulFG P ↔ ∃ S : Finset M, Submonoid.closure (S : Set M) = P := by
   classical
   simp_rw [Monoid.isMulFG_iff, ← (map_injective_of_injective P.subtype_injective).eq_iff,
-    ← MonoidHom.mrange_eq_map, mrange_subtype, MonoidHom.map_mclosure]
+    ← MonoidHom.mrange_eq_map, mrange_subtype, map_closure]
   refine ⟨fun ⟨S, hS⟩ ↦ ⟨S.image P.subtype, by simpa⟩,
     fun ⟨S, hS⟩ ↦ ⟨S.preimage P.subtype P.subtype_injective.injOn, ?_⟩⟩
   have h : ↑S ⊆ Set.range (Subtype.val : P → M) := by simp [← hS]
@@ -381,7 +381,7 @@ variable {G G' : Type*} [Group G] [Group G'] {H K : Subgroup G} {H' : Subgroup G
 theorem isMulFG_iff : IsMulFG H ↔ ∃ S : Finset G, Subgroup.closure (S : Set G) = H := by
   classical
   simp_rw [Group.isMulFG_iff, ← Subgroup.map_subtype_inj,
-    ← MonoidHom.range_eq_map, range_subtype, MonoidHom.map_closure]
+    ← MonoidHom.range_eq_map, range_subtype, map_closure]
   refine ⟨fun ⟨S, hS⟩ ↦ ⟨S.image H.subtype, by simpa⟩,
     fun ⟨S, hS⟩ ↦ ⟨S.preimage H.subtype H.subtype_injective.injOn, ?_⟩⟩
   have h : ↑S ⊆ Set.range (Subtype.val : H → G) := by simp [← hS]
@@ -476,7 +476,7 @@ theorem IsMulFG.of_ker_le {H : Subgroup G} (f : G →* G') (h : f.ker ≤ H) [Is
   classical
   obtain ⟨t, ht⟩ := exists_of_isMulFG f.range
   obtain ⟨s, rfl⟩ := Finset.subset_range_iff.mp (ht ▸ subset_closure)
-  grw [Finset.coe_image, ← map_closure, map_eq_range_iff, h] at ht
+  grw [Finset.coe_image, ← Subgroup.map_closure, map_eq_range_iff, h] at ht
   exact isMulFG_top_iff.mp (ht.eq_top ▸ inferInstance)
 
 @[to_additive]
@@ -572,7 +572,7 @@ theorem Submonoid.FG.pi (hP : ∀ i, (P i).FG) : (pi Set.univ P).FG := by
   choose s hs using hP
   refine ⟨Finset.univ.biUnion fun i => (s i).image (MonoidHom.mulSingle M i), ?_⟩
   simp_rw [Finset.coe_biUnion, Finset.coe_univ, Set.biUnion_univ, closure_iUnion, Finset.coe_image,
-    ← MonoidHom.map_mclosure, hs, iSup_map_mulSingle]
+    ← map_closure, hs, iSup_map_mulSingle]
 
 end Pi
 
@@ -635,7 +635,7 @@ theorem Submonoid.FG.map_injective {M' : Type*} [Monoid M'] {P : Submonoid M} (e
   obtain ⟨s, hs⟩ := h
   use s.preimage e he.injOn
   apply Submonoid.map_injective_of_injective he
-  rw [← hs, MonoidHom.map_mclosure e, Finset.coe_preimage]
+  rw [← hs, map_closure e, Finset.coe_preimage]
   congr
   rw [Set.image_preimage_eq_iff, ← MonoidHom.coe_mrange e, ← Submonoid.closure_le, hs,
       MonoidHom.mrange_eq_map e]
