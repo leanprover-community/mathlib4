@@ -19,7 +19,7 @@ then it is either null or conull.
 
 public section
 
-open Set Filter MeasureTheory MulAction
+open Set Filter MeasureTheory Measure MulAction
 open scoped Pointwise
 
 /--
@@ -52,19 +52,29 @@ namespace MeasureTheory
 variable (G : Type*) {α : Type*} {m : MeasurableSpace α} {μ : Measure α}
 
 @[to_additive]
-theorem aeconst_of_forall_preimage_smul_ae_eq [SMul G α] [MeasurableConstSMul G α]
-    [ErgodicSMul G α μ] {s : Set α}
+theorem aeconst_of_forall_preimage_smul_ae_eq [SMul G α] [ErgodicSMul G α μ] {s : Set α}
     (hm : NullMeasurableSet s μ) (h : ∀ g : G, (g • ·) ⁻¹' s =ᵐ[μ] s) :
     EventuallyEmptyOrUniv s (ae μ) := by
   rcases hm with ⟨t, htm, hst⟩
   refine .congr ?_ hst.symm
-  refine ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq htm fun g : G ↦ ?_
-  refine .trans (.trans ?_ (h g)) hst
-  exact tendsto_smul_ae _ _ hst.symm
+  by_cases hG : ∀ g : G, AEMeasurable (g • · : α → α) μ
+  · refine ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq htm fun g : G ↦ ?_
+    refine .trans (.trans ?_ (h g)) hst
+    have hg := tendsto_ae_map (hG g)
+    rw [MeasureTheory.map_smul] at hg
+    exact hg hst.symm
+  · -- If one of the maps is not a.e. measurable, then `μ` is a Dirac measure.
+    push Not at hG
+    obtain ⟨g, hg⟩ := hG
+    obtain ⟨x, rfl⟩ := exists_eq_dirac_of_not_aemeasurable_smul hg
+    rw [eventuallyEmptyOrUniv_iff']
+    by_cases hx : x ∈ t
+    · exact .inr <| eventuallyEqSet_univ.2 <| by simp [mem_ae_iff, dirac_apply' _ htm.compl, hx]
+    · exact .inl <| ae_eq_empty.2 <| by simp [dirac_apply' _ htm, hx]
 
 section Group
 
-variable [Group G] [MulAction G α] [MeasurableConstSMul G α] [ErgodicSMul G α μ] {s : Set α}
+variable [Group G] [MulAction G α] [ErgodicSMul G α μ] {s : Set α}
 
 @[to_additive]
 theorem aeconst_of_forall_smul_ae_eq (hm : NullMeasurableSet s μ) (h : ∀ g : G, g • s =ᵐ[μ] s) :
@@ -73,7 +83,7 @@ theorem aeconst_of_forall_smul_ae_eq (hm : NullMeasurableSet s μ) (h : ∀ g : 
     simpa only [preimage_smul] using h g⁻¹
 
 @[to_additive]
-theorem _root_.MulAction.aeconst_of_aestabilizer_eq_top
+theorem _root_.MulAction.aeconst_of_aestabilizer_eq_top [MeasurableConstSMul G α]
     (hm : NullMeasurableSet s μ) (h : aestabilizer G μ s = ⊤) : EventuallyEmptyOrUniv s (ae μ) :=
   aeconst_of_forall_smul_ae_eq G hm <| (Subgroup.eq_top_iff' _).1 h
 

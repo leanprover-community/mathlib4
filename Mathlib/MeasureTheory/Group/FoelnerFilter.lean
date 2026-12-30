@@ -157,10 +157,16 @@ theorem mean_union_eq_add_of_disjoint (hfoel : IsFoelner G μ u F)
     measure_union (hdisj.inter_left _ |>.inter_right _) (ht.inter hi), ENNReal.add_div]
 
 @[to_additive]
-theorem tendsto_meas_smul_symmDiff_smul [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
-    (hfoel : IsFoelner G μ u F) (g h : G) :
+theorem tendsto_meas_smul_symmDiff_smul (hfoel : IsFoelner G μ u F) (g h : G) :
     Tendsto (fun i ↦ μ ((g • F i) ∆ (h • F i)) / μ (F i)) u (𝓝 0) := by
-  simpa [← smul_smul] using hfoel.tendsto_meas_smul_symmDiff (h⁻¹ * g)
+  have key := (hfoel.tendsto_meas_smul_symmDiff g).add (hfoel.tendsto_meas_smul_symmDiff h)
+  rw [add_zero] at key
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds key
+    (fun _ ↦ zero_le) fun i ↦ ?_
+  dsimp only
+  rw [← ENNReal.add_div, symmDiff_comm (h • F i)]
+  gcongr
+  exact measure_symmDiff_le _ _ _
 
 @[to_additive]
 theorem mean_smul_eq_mean_smul [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
