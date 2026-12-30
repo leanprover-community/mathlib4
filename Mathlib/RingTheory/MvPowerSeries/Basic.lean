@@ -196,6 +196,16 @@ theorem ne_zero_iff_exists_coeff_ne_zero (f : MvPowerSeries σ R) :
     f ≠ 0 ↔ (∃ d : σ →₀ ℕ, coeff d f ≠ 0) := by
   simp only [MvPowerSeries.ext_iff, ne_eq, coeff_zero, not_forall]
 
+/-- The set of exponents whose coefficient in `φ` is nonzero. -/
+def support (φ : MvPowerSeries σ R) : Set (σ →₀ ℕ) := {d | coeff d φ ≠ 0}
+
+@[simp]
+theorem mem_support {φ : MvPowerSeries σ R} {d : σ →₀ ℕ} :
+    d ∈ φ.support ↔ coeff d φ ≠ 0 := Iff.rfl
+
+theorem support_nonempty_iff {φ : MvPowerSeries σ R} : φ.support.Nonempty ↔ φ ≠ 0 :=
+  (ne_zero_iff_exists_coeff_ne_zero φ).symm
+
 variable (m n : σ →₀ ℕ) (φ ψ : MvPowerSeries σ R)
 
 instance : One (MvPowerSeries σ R) :=

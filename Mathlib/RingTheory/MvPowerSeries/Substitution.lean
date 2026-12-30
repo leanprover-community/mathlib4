@@ -729,7 +729,6 @@ theorem rescale_mul (a b : σ → R) : rescale (a * b) = (rescale b).comp (resca
   ext
   simp [← rescale_rescale]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Rescaling a homogeneous power series -/
 lemma rescale_homogeneous_eq_smul {n : ℕ} {r : R} {f : MvPowerSeries σ R}
     (hf : ∀ d ∈ f.support, d.degree = n) :
@@ -739,8 +738,8 @@ lemma rescale_homogeneous_eq_smul {n : ℕ} {r : R} {f : MvPowerSeries σ R}
     Finset.prod_pow_eq_pow_sum, smul_eq_mul]
   by_cases he : e ∈ f.support
   · rw [← hf e he, Finsupp.degree_apply]
-  · simp only [Function.mem_support, ne_eq, not_not] at he
-    simp [he, mul_zero, coeff_apply]
+  · rw [mem_support, not_not] at he
+    simp [he]
 
 /-- Rescale a multivariate power series, as a `MonoidHom` in the scaling parameters. -/
 noncomputable def rescaleMonoidHom :

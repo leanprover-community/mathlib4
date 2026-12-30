@@ -135,10 +135,10 @@ theorem ne_zero_iff_exists_coeff_ne_zero_and_weight :
 
 /-- The weighted order with respect to `w : σ → ℕ`. This is the minimum value
 of `weight w d` over all exponents `d` with nonzero coefficient `coeff d f`. -/
-def weightedOrder (f : MvPowerSeries σ R) : ℕ∞ := by
-  classical
-  exact dite (f = 0) (fun _ => ⊤) fun h =>
-    Nat.find ((ne_zero_iff_exists_coeff_ne_zero_and_weight w).mp h)
+def weightedOrder (f : MvPowerSeries σ R) : ℕ∞ :=
+  letI := Classical.propDecidable
+  if h : f = 0 then ⊤
+  else Nat.find ((ne_zero_iff_exists_coeff_ne_zero_and_weight w).mp h)
 
 @[simp] theorem weightedOrder_zero : (0 : MvPowerSeries σ R).weightedOrder w = ⊤ := by
   rw [weightedOrder, dite_eq_left rfl]

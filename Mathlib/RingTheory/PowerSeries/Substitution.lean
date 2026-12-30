@@ -422,12 +422,12 @@ theorem coe_rescaleAlgHom (r : R) : RingHom.ofClass (rescaleAlgHom r) = rescale 
 
 /-- Substitution by `p` commutes with scalar homothety. -/
 lemma subst_rescale_of_degree_eq_one (a : R) {σ : Type*} (p : MvPowerSeries σ R)
-    (hp_lin : ∀ d ∈ Function.support p, d.degree = 1) (f : PowerSeries R) :
+    (hp_lin : ∀ d ∈ p.support, d.degree = 1) (f : PowerSeries R) :
     subst p (rescale a f) = MvPowerSeries.rescale (Function.const σ a) (subst p f) := by
   have hp : PowerSeries.HasSubst p := by
     apply HasSubst.of_constantCoeff_zero
-    rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_apply]
-    have : (p 0 ≠ 0) → (0 : σ →₀ ℕ).degree = 1 := hp_lin 0
+    rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
+    have : p.coeff 0 ≠ 0 → (0 : σ →₀ ℕ).degree = 1 := hp_lin 0
     grind
   rw [rescale_eq_subst, MvPowerSeries.rescale_eq_subst,
     subst_comp_subst_apply (HasSubst.smul_X' a) hp]
