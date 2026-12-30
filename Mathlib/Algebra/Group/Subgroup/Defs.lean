@@ -88,6 +88,9 @@ set_option linter.existingAttributeWarning false in
 class HasMemOrInvMem {S G : Type*} [Inv G] [SetLike S G] (s : S) : Prop where
   mem_or_inv_mem (s) (a : G) : a ∈ s ∨ a⁻¹ ∈ s
 
+export HasMemOrNegMem (mem_or_neg_mem)
+export HasMemOrInvMem (mem_or_inv_mem)
+
 set_option linter.deprecated false in
 @[to_additive (attr := deprecated "no replacement" (since := "2026-12-30"), aesop unsafe 70% apply)]
 theorem HasMemOrInvMem.inv_mem_of_notMem {S G : Type*} [Inv G] [SetLike S G] (s : S)
