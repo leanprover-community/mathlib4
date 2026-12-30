@@ -29,7 +29,7 @@ variable {R : Type*}
 namespace Int
 section OrderedAddCommGroupWithOne
 
-variable [AddCommGroupWithOne R] [PartialOrder R] [AddLeftMono R]
+variable [AddCommGroupWithOne R] [PartialOrder R] [IsOrderedAddMonoid R]
 variable [ZeroLEOneClass R]
 
 @[gcongr]
