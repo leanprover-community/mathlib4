@@ -395,8 +395,9 @@ end LinearMap
 /-- If `S` is an `R`-algebra that is free of rank `1` over `R`, the map `R →+* S` is an
 isomorphism. -/
 lemma Module.Free.bijective_algebraMap_of_finrank_eq_one {R S : Type*} [CommRing R] [Ring S]
-    [Algebra R S] [Nontrivial R] [Free R S] (h : finrank R S = 1) :
+    [Algebra R S] [Free R S] (h : finrank R S = 1) :
     Function.Bijective (algebraMap R S) := by
+  nontriviality R using Module.subsingleton R S
   have : Module.Finite R S := finite_of_finrank_pos (by grind)
   let f : S →ₐ[R] (S →ₗ[R] S) := Algebra.lmul R S
   have h1 : LinearMap.trace R S ∘ₗ f ∘ₗ Algebra.linearMap R S = LinearMap.id := by ext; simp [h]
