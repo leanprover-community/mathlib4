@@ -199,14 +199,15 @@ theorem under_ne_bot_of_algebraic_mem [IsDomain S] {x : S} (x_ne_zero : x ≠ 0)
 @[deprecated (since := "2026-09-03")] alias comap_ne_bot_of_algebraic_mem :=
   under_ne_bot_of_algebraic_mem
 
-theorem under_ne_bot_of_integral_mem [Nontrivial R] [IsDomain S] {x : S} (x_ne_zero : x ≠ 0)
+theorem under_ne_bot_of_integral_mem [IsDomain S] {x : S} (x_ne_zero : x ≠ 0)
     (x_mem : x ∈ I) (hx : IsIntegral R x) : I.under R ≠ ⊥ :=
+  have := (algebraMap R S).domain_nontrivial
   under_ne_bot_of_algebraic_mem x_ne_zero x_mem hx.isAlgebraic
 
 @[deprecated (since := "2026-09-03")] alias comap_ne_bot_of_integral_mem :=
   under_ne_bot_of_integral_mem
 
-theorem eq_bot_of_under_eq_bot [Nontrivial R] [IsDomain S] [Algebra.IsIntegral R S]
+theorem eq_bot_of_under_eq_bot [IsDomain S] [Algebra.IsIntegral R S]
     (hI : I.under R = ⊥) : I = ⊥ := by
   refine eq_bot_iff.2 fun x hx => ?_
   by_cases hx0 : x = 0
@@ -258,7 +259,7 @@ theorem IsIntegral.mem_minimalPrimes_map_under (I : Ideal A) [I.IsPrime] :
 variable [IsDomain A]
 
 variable (R) in
-theorem IsIntegral.under_ne_bot [Nontrivial R] {I : Ideal A} (I_ne_bot : I ≠ ⊥) :
+theorem IsIntegral.under_ne_bot {I : Ideal A} (I_ne_bot : I ≠ ⊥) :
     I.under R ≠ ⊥ :=
   let ⟨x, x_mem, x_ne_zero⟩ := I.ne_bot_iff.mp I_ne_bot
   under_ne_bot_of_integral_mem x_ne_zero x_mem (Algebra.IsIntegral.isIntegral x)
@@ -266,7 +267,7 @@ theorem IsIntegral.under_ne_bot [Nontrivial R] {I : Ideal A} (I_ne_bot : I ≠ �
 @[deprecated (since := "2026-09-03")] alias IsIntegral.comap_ne_bot := IsIntegral.under_ne_bot
 
 variable (R) in
-theorem IsIntegral.eq_bot_of_under_eq_bot [Nontrivial R] {I : Ideal A} :
+theorem IsIntegral.eq_bot_of_under_eq_bot {I : Ideal A} :
     I.under R = ⊥ → I = ⊥ := by
   contrapose
   exact IsIntegral.under_ne_bot R
@@ -411,12 +412,12 @@ theorem IsMaximal.of_isMaximal_liesOver [P.IsMaximal] : p.IsMaximal := by
   exact isMaximal_under_of_isIntegral_of_isMaximal P
 
 variable (A) in
-theorem eq_bot_of_liesOver_bot [Nontrivial A] [IsDomain B] [h : P.LiesOver (⊥ : Ideal A)] :
+theorem eq_bot_of_liesOver_bot [IsDomain B] [h : P.LiesOver (⊥ : Ideal A)] :
     P = ⊥ :=
   eq_bot_of_under_eq_bot ((liesOver_iff _ _).mp h).symm
 
 variable (A) {P} in
-theorem under_ne_bot [Nontrivial A] [IsDomain B] (hP : P ≠ ⊥) : under A P ≠ ⊥ :=
+theorem under_ne_bot [IsDomain B] (hP : P ≠ ⊥) : under A P ≠ ⊥ :=
   fun h ↦ hP <| eq_bot_of_under_eq_bot h
 
 /-- `B ⧸ P` is an integral `A ⧸ p`-algebra if `B` is an integral `A`-algebra. -/

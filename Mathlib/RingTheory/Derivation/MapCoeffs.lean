@@ -150,10 +150,11 @@ lemma deriv_aeval_eq_implicitDeriv (x : R) (v : A[X]) (h : x′ = aeval x v) (p 
   simp [deriv_aeval_eq, implicitDeriv, h, mul_comm]
 
 variable {R' : Type*} [CommRing R'] [Differential R'] [Algebra A R'] [DifferentialAlgebra A R']
-variable [IsDomain R'] [Nontrivial R]
+variable [IsDomain R']
 
 lemma algHom_deriv (f : R →ₐ[A] R') (hf : Function.Injective f) (x : R) (h : IsSeparable A x) :
     f (x′) = (f x)′ := by
+  have := f.toRingHom.domain_nontrivial
   let p := minpoly A x
   apply mul_left_cancel₀ (a := aeval (f x) (derivative p))
   · rw [Polynomial.aeval_algHom]
@@ -166,10 +167,8 @@ lemma algHom_deriv (f : R →ₐ[A] R') (hf : Function.Injective f) (x : R) (h :
   simp only [aeval_algHom, AlgHom.coe_comp, Function.comp_apply, ← map_add, ← deriv_aeval_eq,
     minpoly.aeval, map_zero, p]
 
-omit [Nontrivial R] in
 lemma algEquiv_deriv (f : R ≃ₐ[A] R') (x : R) (h : IsSeparable A x) :
     f (x′) = (f x)′ :=
-  haveI := f.nontrivial
   algHom_deriv f.toAlgHom f.injective x h
 
 variable [Algebra.IsSeparable A R]
@@ -180,13 +179,11 @@ variable [Algebra.IsSeparable A R]
 lemma algHom_deriv' (f : R →ₐ[A] R') (hf : Function.Injective f) (x : R) :
     f (x′) = (f x)′ := algHom_deriv f hf x (Algebra.IsSeparable.isSeparable' x)
 
-omit [Nontrivial R] in
 /--
 `algEquiv_deriv` in a separable algebra
 -/
 lemma algEquiv_deriv' (f : R ≃ₐ[A] R') (x : R) :
     f (x′) = (f x)′ :=
-  haveI := f.nontrivial
   algHom_deriv' f.toAlgHom f.injective x
 
 end Differential

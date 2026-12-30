@@ -366,18 +366,26 @@ theorem order_X_pow (n : ℕ) : order ((X : R⟦X⟧) ^ n) = n := by
   rw [X_pow_eq, order_monomial_of_ne_zero]
   exact one_ne_zero
 
+end OrderZeroNeOne
+
+section DivXPowOrder
+
+variable [Semiring R]
+
 /-- Dividing `X` by the maximal power of `X` dividing it leaves `1`. -/
 @[simp]
 theorem divXPowOrder_X :
     divXPowOrder X = (1 : R⟦X⟧) := by
+  nontriviality R
   ext n
   simp [coeff_X]
 
 theorem divXPowOrder_one : divXPowOrder 1 = (1 : R⟦X⟧) := by
+  nontriviality R
   ext k
   simp
 
-end OrderZeroNeOne
+end DivXPowOrder
 
 section NoZeroDivisors
 
@@ -418,6 +426,22 @@ theorem divXPowOrder_mul {f g : R⟦X⟧} :
     _ = X ^ (f.order.toNat + g.order.toNat) * (f.divXPowOrder * g.divXPowOrder) := by
         rw [X_pow_mul, add_comm]
 
+/-- `PowerSeries.divXPowOrder` as a `MonoidHom`. -/
+def divXPowOrderHom : R⟦X⟧ →* R⟦X⟧ where
+  toFun g := g.divXPowOrder
+  map_one' := divXPowOrder_one
+  map_mul' f g := divXPowOrder_mul (f := f) (g := g)
+
+@[simp, norm_cast]
+lemma coe_divXPowOrderHom : (divXPowOrderHom : R⟦X⟧ → R⟦X⟧) = divXPowOrder := rfl
+
+theorem divXPowOrder_pow (φ : R⟦X⟧) (n : ℕ) : divXPowOrder (φ ^ n) = (divXPowOrder φ) ^ n :=
+  map_pow divXPowOrderHom φ n
+
+theorem divXPowOrder_prod {R : Type*} [CommSemiring R] [NoZeroDivisors R] {ι : Type*}
+    (φ : ι → R⟦X⟧) (s : Finset ι) : (∏ i ∈ s, φ i).divXPowOrder = ∏ i ∈ s, (φ i).divXPowOrder :=
+  map_prod divXPowOrderHom φ s
+
 variable [Nontrivial R]
 
 /-- `PowerSeries.order` as a `MonoidHom`. -/
@@ -435,22 +459,6 @@ theorem order_pow (φ : R⟦X⟧) (n : ℕ) : order (φ ^ n) = n • order φ :=
 theorem order_prod {R : Type*} [CommSemiring R] [NoZeroDivisors R] [Nontrivial R] {ι : Type*}
     (φ : ι → R⟦X⟧) (s : Finset ι) : (∏ i ∈ s, φ i).order = ∑ i ∈ s, (φ i).order :=
   map_prod orderHom φ s
-
-/-- `PowerSeries.divXPowOrder` as a `MonoidHom`. -/
-def divXPowOrderHom : R⟦X⟧ →* R⟦X⟧ where
-  toFun g := g.divXPowOrder
-  map_one' := divXPowOrder_one
-  map_mul' f g := divXPowOrder_mul (f := f) (g := g)
-
-@[simp, norm_cast]
-lemma coe_divXPowOrderHom : (divXPowOrderHom : R⟦X⟧ → R⟦X⟧) = divXPowOrder := rfl
-
-theorem divXPowOrder_pow (φ : R⟦X⟧) (n : ℕ) : divXPowOrder (φ ^ n) = (divXPowOrder φ) ^ n :=
-  map_pow divXPowOrderHom φ n
-
-theorem divXPowOrder_prod {R : Type*} [CommSemiring R] [NoZeroDivisors R] [Nontrivial R] {ι : Type*}
-    (φ : ι → R⟦X⟧) (s : Finset ι) : (∏ i ∈ s, φ i).divXPowOrder = ∏ i ∈ s, (φ i).divXPowOrder :=
-  map_prod divXPowOrderHom φ s
 
 end NoZeroDivisors
 

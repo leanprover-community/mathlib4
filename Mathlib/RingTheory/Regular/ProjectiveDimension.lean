@@ -139,7 +139,7 @@ lemma projectiveDimension_quotSMulTop_eq_succ_of_isSMulRegular (M : ModuleCat.{v
     | coe n => simpa using aux n
 
 lemma projectiveDimension_quotient_eq_add_length_of_isWeaklyRegular (M : ModuleCat.{v} R)
-    [Nontrivial M] [Module.Finite R M] (rs : List R) (reg : IsWeaklyRegular M rs)
+    [Module.Finite R M] (rs : List R) (reg : IsWeaklyRegular M rs)
     (mem : ∀ r ∈ rs, r ∈ maximalIdeal R) :
     projectiveDimension (ModuleCat.of R (M ⧸ Ideal.ofList rs • (⊤ : Submodule R M))) =
     projectiveDimension M + rs.length := by
@@ -154,7 +154,6 @@ lemma projectiveDimension_quotient_eq_add_length_of_isWeaklyRegular (M : ModuleC
     | x :: rs' =>
       simp only [List.mem_cons, forall_eq_or_imp] at mem
       simp only [isWeaklyRegular_cons_iff] at reg
-      have := nontrivial_quotSMulTop_of_mem_maximalIdeal M mem.1
       simp only [List.length_cons, Nat.add_right_cancel_iff] at len
       rw [Nat.cast_add, Nat.cast_one, projectiveDimension_eq_of_iso
         (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M x rs').toModuleIso, add_comm _ 1,

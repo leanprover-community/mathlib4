@@ -125,9 +125,10 @@ cardinality is the same as that of a transcendence basis.
 For a simpler, but less universe-polymorphic statement, see
 `IsAlgClosed.cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt'`
 -/
-theorem cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt [Nontrivial R]
+theorem cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt
     (hv : IsTranscendenceBasis R v) (hR : #R ≤ ℵ₀) (hK : ℵ₀ < #K) :
     Cardinal.lift.{w} #K = Cardinal.lift.{v} #ι :=
+  have := (algebraMap R K).domain_nontrivial
   have : ℵ₀ ≤ Cardinal.lift.{max u v} #ι := le_of_not_gt fun h => not_le_of_gt
     (show ℵ₀ < Cardinal.lift.{max u w} #K by simpa) <|
     calc
@@ -154,7 +155,7 @@ cardinality is the same as that of a transcendence basis.
 This is a simpler, but less general statement of
 `cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt`.
 -/
-theorem cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt' [Nontrivial R]
+theorem cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt'
     (hv : IsTranscendenceBasis R v') (hR : #R ≤ ℵ₀) (hK : ℵ₀ < #K') : #K' = #ι' := by
   simpa using cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt v' hv hR hK
 

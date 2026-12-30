@@ -37,9 +37,10 @@ open AlgebraicIndependent
 open Cardinal
 
 theorem IsTranscendenceBasis.lift_cardinalMk_eq_max_lift
-    {F : Type u} {E : Type v} [CommRing F] [Nontrivial F] [CommRing E] [IsDomain E] [Algebra F E]
+    {F : Type u} {E : Type v} [CommRing F] [CommRing E] [IsDomain E] [Algebra F E]
     {ι : Type w} {x : ι → E} [Nonempty ι] (hx : IsTranscendenceBasis F x) :
     lift.{max u w} #E = lift.{max v w} #F ⊔ lift.{max u v} #ι ⊔ ℵ₀ := by
+  have := (algebraMap F E).domain_nontrivial
   let K := Algebra.adjoin F (Set.range x)
   suffices #E = #K by simp [K, this, ← lift_mk_eq'.2 ⟨hx.1.aevalEquiv.toEquiv⟩]
   have : Algebra.IsAlgebraic K E := hx.isAlgebraic

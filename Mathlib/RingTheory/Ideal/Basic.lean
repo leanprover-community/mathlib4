@@ -250,7 +250,9 @@ theorem exists_not_isUnit_of_not_isField [Nontrivial R] (hf : ¬IsField R) :
   exact ⟨x, hx, not_unit⟩
 
 open Ideal in
-theorem isField_iff_maximal_bot [Nontrivial R] : IsField R ↔ (⊥ : Ideal R).IsMaximal := by
+theorem isField_iff_maximal_bot : IsField R ↔ (⊥ : Ideal R).IsMaximal := by
+  cases subsingleton_or_nontrivial R
+  · exact iff_of_false (not_isField_of_subsingleton R) fun h ↦ h.ne_top (Subsingleton.elim _ _)
   refine ⟨fun h ↦ let := h.toSemifield; bot_isMaximal, fun hmax ↦ ?_⟩
   by_contra hf
   obtain ⟨x, hx0, hxu⟩ := exists_not_isUnit_of_not_isField hf
@@ -265,7 +267,6 @@ theorem exists_maximal_of_not_isField [Nontrivial R] (h : ¬ IsField R) :
 theorem not_isField_of_ne_of_ne {I : Ideal R} (h_bot : I ≠ ⊥) (h_top : I ≠ ⊤) :
     ¬ IsField R := by
   contrapose h_bot
-  have := h_bot.nontrivial
   exact ((isField_iff_maximal_bot.mp h_bot).eq_of_le h_top bot_le).symm
 
 theorem not_isField_iff_exists_ideal_bot_lt_and_lt_top [Nontrivial R] :
@@ -297,17 +298,16 @@ theorem isField_iff_isSimpleOrder_ideal : IsField R ↔ IsSimpleOrder (Ideal R) 
   exact ⟨fun h => ⟨h⟩, fun h => h.eq_bot_or_eq_top⟩
 
 /-- When a ring is not a field, the maximal ideals are nontrivial. -/
-theorem ne_bot_of_isMaximal_of_not_isField [Nontrivial R] {M : Ideal R} (max : M.IsMaximal)
+theorem ne_bot_of_isMaximal_of_not_isField {M : Ideal R} (max : M.IsMaximal)
     (not_field : ¬IsField R) : M ≠ ⊥ := by
   rintro rfl
-  obtain ⟨I, hIbot, hItop⟩ := not_isField_iff_exists_ideal_bot_lt_and_lt_top.mp not_field
-  exact hIbot.ne (max.eq_of_le hItop.ne bot_le)
+  exact not_field (isField_iff_maximal_bot.mpr max)
 
 end Ring
 
 namespace Ideal
 
-variable {R : Type*} [CommSemiring R] [Nontrivial R]
+variable {R : Type*} [CommSemiring R]
 
 theorem bot_lt_of_maximal (M : Ideal R) [hm : M.IsMaximal] (non_field : ¬IsField R) : ⊥ < M :=
   (Ring.ne_bot_of_isMaximal_of_not_isField hm non_field).bot_lt

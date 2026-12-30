@@ -146,7 +146,7 @@ set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-03")] alias inertiaDeg_map_eq := inertiaDeg'_map_eq
 
 @[deprecated "Use `Ideal.inertiaDeg` instead." (since := "2026-08-14")]
-theorem inertiaDeg'_bot [Nontrivial R] [IsDomain S] [Algebra.IsIntegral R S]
+theorem inertiaDeg'_bot [IsDomain S] [Algebra.IsIntegral R S]
     [hP : P.LiesOver (⊥ : Ideal R)] :
     (⊥ : Ideal R).inertiaDeg' P = finrank R S := by
   rw [inertiaDeg', dite_eq_left (over_def P (⊥ : Ideal R)).symm]

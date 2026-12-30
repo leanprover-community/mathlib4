@@ -734,11 +734,13 @@ end Order
 section FG
 
 variable {R : Type*} [CommRing R] [IsDomain R] {S : Submonoid R}
-variable {P : Type*} [Nontrivial P] [CommRing P] [Algebra R P] [Module.IsTorsionFree R P]
+variable {P : Type*} [CommRing P] [Algebra R P] [Module.IsTorsionFree R P]
 
 /-- The fractional ideals of a Noetherian ring are finitely generated. -/
 lemma fg_of_isNoetherianRing [hR : IsNoetherianRing R] (hS : S ≤ R⁰) (I : FractionalIdeal S P) :
     FG I.coeToSubmodule := by
+  cases subsingleton_or_nontrivial P
+  · exact .of_finite
   have := hR.noetherian I.num
   rw [← Module.Finite.iff_fg] at this ⊢
   exact .equiv (I.equivNum <| coe_ne_zero ⟨(I.den : R), hS (SetLike.coe_mem I.den)⟩).symm

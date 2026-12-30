@@ -159,8 +159,9 @@ instance instIsScalarTowerInteger : IsScalarTower vR.integer vA.integer A where
 instance instIsTorsionFreeInteger [IsDomain R] [IsTorsionFree R A] :
     IsTorsionFree vR.integer vA.integer := .of_smul_eq_zero <| by simp
 
-theorem algebraMap_injective [vK.HasExtension vA] [Nontrivial A] :
+theorem algebraMap_injective [vK.HasExtension vA] :
     Function.Injective (algebraMap vK.integer vA.integer) :=
+  have : Nontrivial A := domain_nontrivial vA (map_zero vA) (map_one vA)
   FaithfulSMul.algebraMap_injective _ _
 
 @[instance]

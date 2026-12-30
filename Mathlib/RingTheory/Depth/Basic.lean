@@ -149,13 +149,22 @@ lemma depth_eq_sSup_lt_top (N M : ModuleCat.{v} R) : N.depth M =
     ext n
     exact ⟨fun mem ↦ ⟨top_notMem_iff.mp h n mem, mem⟩, fun mem ↦ mem.2⟩
 
+omit [Small.{v} R] in
+private lemma nontrivial_of_support_eq_zeroLocus {I : Ideal R} {N M : ModuleCat.{v} R}
+    (smul_lt : I • (⊤ : Submodule R M) < ⊤)
+    (hsupp : Module.support R N = PrimeSpectrum.zeroLocus I) : Nontrivial N := by
+  by_contra! h
+  rw [Module.support_eq_empty, eq_comm, PrimeSpectrum.zeroLocus_empty_iff_eq_top] at hsupp
+  simp [hsupp] at smul_lt
+
 /-- This lemma relates the general depth between two modules and the depth of a module
 with respect to an ideal, which is used more frequently. -/
 lemma depth_eq_depth_of_support_eq [IsNoetherianRing R] (I : Ideal R)
     (N M : ModuleCat.{v} R) [Module.Finite R M] [Module.Finite R N]
-    [Nontrivial N] (smul_lt : I • (⊤ : Submodule R M) < ⊤)
+    (smul_lt : I • (⊤ : Submodule R M) < ⊤)
     (hsupp : Module.support R N = PrimeSpectrum.zeroLocus I) :
     N.depth M = I.depth M := by
+  have := nontrivial_of_support_eq_zeroLocus smul_lt hsupp
   have (n : ℕ) : (∀ i < n, Subsingleton (Ext N M i)) ↔
     (∀ i < n, Subsingleton (Ext ↧(Shrink.{v} (R ⧸ I)) M i)) := by
     refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -312,10 +321,11 @@ lemma depth_min_snd_fst_sub_one_le_trd_right
 
 lemma depth_eq_sSup_length_isRegular [IsNoetherianRing R] (I : Ideal R)
     (N M : ModuleCat.{v} R) [Module.Finite R M] [Module.Finite R N]
-    [Nontrivial N] (smul_lt : I • (⊤ : Submodule R M) < ⊤)
+    (smul_lt : I • (⊤ : Submodule R M) < ⊤)
     (hsupp : Module.support R N = PrimeSpectrum.zeroLocus I) :
     N.depth M = sSup {(List.length rs : ℕ∞) | (rs : List R)
       (_ : RingTheory.Sequence.IsRegular M rs) (_ : ∀ r ∈ rs, r ∈ I) } := by
+  have := nontrivial_of_support_eq_zeroLocus smul_lt hsupp
   rw [depth_eq_sSup_lt_top]
   congr
   ext m
@@ -370,8 +380,10 @@ lemma IsLocalRing.depth_eq_sSup_length_isRegular [IsLocalRing R] [IsNoetherianRi
   IsLocalRing.ideal_depth_eq_sSup_length_isRegular (maximalIdeal R) IsPrime.ne_top' M
 
 lemma IsLocalRing.ideal_depth_le_depth [IsLocalRing R] [IsNoetherianRing R]
-    (I : Ideal R) (netop : I ≠ ⊤) (M : ModuleCat.{v} R) [Module.Finite R M] [Nontrivial M] :
+    (I : Ideal R) (netop : I ≠ ⊤) (M : ModuleCat.{v} R) [Module.Finite R M] :
     I.depth M ≤ IsLocalRing.depth M := by
+  cases subsingleton_or_nontrivial M
+  · simp [IsLocalRing.depth_eq_top_of_subsingleton]
   rw [ideal_depth_eq_sSup_length_isRegular I netop, depth_eq_sSup_length_isRegular]
   apply sSup_le (fun n hn ↦ le_sSup ?_)
   rcases hn with ⟨rs, reg, mem, len⟩

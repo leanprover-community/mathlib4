@@ -419,8 +419,16 @@ theorem isUniformizer_of_maximalIdeal_eq_span [v.IsRankOneDiscrete] {r : K₀}
   rw [Uniformizer.is_generator ⟨π, hπ⟩, span_singleton_eq_span_singleton] at hr
   exact hπ.of_associated hr
 
-theorem ideal_isPrincipal [IsCyclic v.valueGroup]
-    [Nontrivial v.valueGroup] (I : Ideal K₀) : I.IsPrincipal := by
+theorem ideal_isPrincipal [IsCyclic v.valueGroup] (I : Ideal K₀) : I.IsPrincipal := by
+  cases subsingleton_or_nontrivial v.valueGroup
+  · by_cases hI : I = ⊥
+    · rw [hI]; exact bot_isPrincipal
+    obtain ⟨x, hxI, hx₀⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
+    have hvx₀ : v x ≠ 0 := by simpa [zero_iff] using hx₀
+    have hvx : v x = 1 := congr(($(Subsingleton.elim
+      (⟨.mk0 (v x) hvx₀, mem_valueGroup _ ⟨x, rfl⟩⟩ : v.valueGroup) 1) : Γˣ).val)
+    rw [Ideal.eq_top_of_isUnit_mem I hxI ((integer.isIntegers v).isUnit_of_one' hvx)]
+    exact top_isPrincipal
   suffices ∀ P : Ideal K₀, P.IsPrime → Submodule.IsPrincipal P by
     exact (IsPrincipalIdealRing.of_prime this).principal I
   intro P hP
@@ -441,8 +449,8 @@ theorem ideal_isPrincipal [IsCyclic v.valueGroup]
       rw [← Ideal.IsMaximal.eq_of_le (IsLocalRing.maximalIdeal.isMaximal K₀) hP.ne_top hx_mem]
       exact ⟨π.val, π.is_generator⟩
 
-theorem valuationSubring_isPrincipalIdealRing [IsCyclic v.valueGroup]
-    [Nontrivial v.valueGroup] : IsPrincipalIdealRing K₀ :=
+theorem valuationSubring_isPrincipalIdealRing [IsCyclic v.valueGroup] :
+    IsPrincipalIdealRing K₀ :=
   ⟨(ideal_isPrincipal v ·)⟩
 
 /-- This is Chapter I, Section 1, Proposition 1 in Serre's Local Fields -/

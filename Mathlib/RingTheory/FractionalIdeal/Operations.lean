@@ -292,8 +292,9 @@ variable [Algebra R K] [IsFractionRing R K] [Algebra R K'] [IsFractionRing R K']
 variable {I J : FractionalIdeal R⁰ K} (h : K →ₐ[R] K')
 
 /-- Nonzero fractional ideals contain a nonzero integer. -/
-theorem exists_ne_zero_mem_isInteger [Nontrivial R] (hI : I ≠ 0) :
+theorem exists_ne_zero_mem_isInteger (hI : I ≠ 0) :
     ∃ x, x ≠ 0 ∧ algebraMap R K x ∈ I := by
+  have := (algebraMap R K).domain_nontrivial
   obtain ⟨y : K, y_mem, y_notMem⟩ :=
     exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have y_ne_zero : y ≠ 0 := by simpa using y_notMem
@@ -304,14 +305,14 @@ theorem exists_ne_zero_mem_isInteger [Nontrivial R] (hI : I ≠ 0) :
   · rw [hx]
     exact smul_mem _ _ y_mem
 
-theorem map_ne_zero [Nontrivial R] (hI : I ≠ 0) : I.map h ≠ 0 := by
+theorem map_ne_zero (hI : I ≠ 0) : I.map h ≠ 0 := by
   obtain ⟨x, x_ne_zero, hx⟩ := exists_ne_zero_mem_isInteger hI
   contrapose x_ne_zero with map_eq_zero
   refine IsFractionRing.to_map_eq_zero_iff.mp (eq_zero_iff.mp map_eq_zero _ (mem_map.mpr ?_))
   exact ⟨algebraMap R K x, hx, h.commutes x⟩
 
 @[simp]
-theorem map_eq_zero_iff [Nontrivial R] : I.map h = 0 ↔ I = 0 :=
+theorem map_eq_zero_iff : I.map h = 0 ↔ I = 0 :=
   ⟨not_imp_not.mp (map_ne_zero _), fun hI => hI.symm ▸ FractionalIdeal.map_zero h⟩
 
 theorem coeIdeal_injective : Function.Injective (fun (I : Ideal R) ↦ (I : FractionalIdeal R⁰ K)) :=

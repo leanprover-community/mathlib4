@@ -134,8 +134,11 @@ theorem isTranscendenceBasis_iff_algebraicIndependent_isAlgebraic [Nontrivial R]
     fun ⟨ind, alg⟩ ↦ ind.isTranscendenceBasis_iff_isAlgebraic.mpr alg⟩
 
 lemma IsTranscendenceBasis.algebraMap_comp
-    [Nontrivial R] [NoZeroDivisors S] [Algebra.IsAlgebraic S A] [FaithfulSMul S A]
+    [NoZeroDivisors S] [Algebra.IsAlgebraic S A] [FaithfulSMul S A]
     {x : ι → S} (hx : IsTranscendenceBasis R x) : IsTranscendenceBasis R (algebraMap S A ∘ x) := by
+  cases subsingleton_or_nontrivial R
+  · rw [isTranscendenceBasis_iff_of_subsingleton] at hx ⊢
+    exact hx
   let f := IsScalarTower.toAlgHom R S A
   refine hx.1.map (f := f) (FaithfulSMul.algebraMap_injective S A).injOn
     |>.isTranscendenceBasis_iff_isAlgebraic.mpr ?_
@@ -219,9 +222,13 @@ theorem IsTranscendenceBasis.sumElim_comp [NoZeroDivisors A] {x : ι → S} {y :
 
 /-- If `x` is a transcendence basis of `A/R`, then it is empty if and only if
 `A/R` is algebraic. -/
-theorem IsTranscendenceBasis.isEmpty_iff_isAlgebraic [Nontrivial R]
-    (hx : IsTranscendenceBasis R x) :
+theorem IsTranscendenceBasis.isEmpty_iff_isAlgebraic (hx : IsTranscendenceBasis R x) :
     IsEmpty ι ↔ Algebra.IsAlgebraic R A := by
+  cases subsingleton_or_nontrivial R
+  · have := (isTranscendenceBasis_iff_of_subsingleton x).mp hx
+    refine iff_of_false (not_isEmpty_of_nonempty ι) fun h ↦ ?_
+    obtain ⟨p, hp, -⟩ := h.isAlgebraic 0
+    exact hp (Subsingleton.elim _ _)
   refine ⟨fun _ ↦ ?_, fun _ ↦ hx.1.isEmpty_of_isAlgebraic⟩
   have := hx.isAlgebraic
   rw [Set.range_eq_empty x, adjoin_empty] at this
@@ -229,8 +236,7 @@ theorem IsTranscendenceBasis.isEmpty_iff_isAlgebraic [Nontrivial R]
 
 /-- If `x` is a transcendence basis of `A/R`, then it is not empty if and only if
 `A/R` is transcendental. -/
-theorem IsTranscendenceBasis.nonempty_iff_transcendental [Nontrivial R]
-    (hx : IsTranscendenceBasis R x) :
+theorem IsTranscendenceBasis.nonempty_iff_transcendental (hx : IsTranscendenceBasis R x) :
     Nonempty ι ↔ Algebra.Transcendental R A := by
   rw [← not_isEmpty_iff, Algebra.transcendental_iff_not_isAlgebraic, hx.isEmpty_iff_isAlgebraic]
 
@@ -508,11 +514,15 @@ end Algebra.IsAlgebraic
 
 namespace AlgebraicIndependent
 
-variable [Nontrivial R] [NoZeroDivisors A]
+variable [NoZeroDivisors A]
 
 theorem isTranscendenceBasis_of_lift_trdeg_le (hx : AlgebraicIndependent R x)
     (fin : trdeg R A < ℵ₀) (le : lift.{u} (trdeg R A) ≤ lift.{w} #ι) :
     IsTranscendenceBasis R x := by
+  cases subsingleton_or_nontrivial R
+  · rw [isTranscendenceBasis_iff_of_subsingleton, ← Cardinal.mk_ne_zero_iff]
+    intro h
+    simp [h, trdeg_subsingleton] at le
   have := (faithfulSMul_iff_algebraMap_injective R A).mpr hx.algebraMap_injective
   rw [← matroid_cRank_eq, ← Matroid.rankFinite_iff_cRank_lt_aleph0] at fin
   exact .of_subtype_range hx.injective <| matroid_indep_iff.mpr hx.to_subtype_range
