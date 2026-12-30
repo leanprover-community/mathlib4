@@ -189,7 +189,8 @@ namespace quasispectrum
 variable {𝕜 A : Type*} [Field 𝕜] [NonUnitalRing A] [Module 𝕜 A] [IsScalarTower 𝕜 A A]
   [SMulCommClass 𝕜 A A]
 
-theorem pow_mem_mul_left_iterate (a : A) (n : ℕ) {k : 𝕜} (hk : k ∈ quasispectrum 𝕜 a) :
+@[membership .]
+theorem pow_mem_mul_left_iterate {a : A} (n : ℕ) {k : 𝕜} (hk : k ∈ quasispectrum 𝕜 a) :
     k ^ (n + 1) ∈ quasispectrum 𝕜 ((a * ·)^[n] a) := by
   rw [Unitization.quasispectrum_eq_spectrum_inr 𝕜] at hk ⊢
   rw [Unitization.inr_mul_left_iterate]
@@ -198,7 +199,6 @@ theorem pow_mem_mul_left_iterate (a : A) (n : ℕ) {k : 𝕜} (hk : k ∈ quasis
 theorem map_mul_left_iterate [IsAlgClosed 𝕜] (a : A) (n : ℕ) :
     quasispectrum 𝕜 ((a * ·)^[n] a) = (· ^ (n + 1)) '' quasispectrum 𝕜 a := by
   rw [Unitization.quasispectrum_eq_spectrum_inr 𝕜, Unitization.quasispectrum_eq_spectrum_inr 𝕜,
-    Unitization.inr_mul_left_iterate]
-  exact spectrum.map_pow_of_pos _ n.succ_pos
+    Unitization.inr_mul_left_iterate, spectrum.map_pow_of_pos _ n.succ_pos]
 
 end quasispectrum

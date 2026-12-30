@@ -21,14 +21,16 @@ This file contains results on the spectrum of elements in a complex Banach algeb
 *Gelfand's formula* and the *Gelfand-Mazur theorem* and the fact that every element in a
 complex Banach algebra has nonempty spectrum.
 
+We establish Gelfand's formula even for non-unital algebras.
+
 ## Main results
 
 * `hasDerivAt_resolvent_const_left`: the resolvent function is differentiable on the
   resolvent set.
 * `pow_eNorm_rPow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
   spectral radius in Banach algebras over `ℂ`.
-* `mul_left_iterate_eNorm_rPow_one_div_tendsto_nhds_spectralRadius`,
-  `mul_left_iterate_norm_rPow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
+* `eNorm_mul_left_iterate_rPow_one_div_tendsto_nhds_spectralRadius`,
+  `norm_mul_left_iterate_rPow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
   spectral radius in non-unital Banach algebras over `ℂ`.
 * `Complex.nonempty_spectrum`: the spectrum of any element in a complex Banach algebra is nonempty.
 * `NormedRing.algEquivComplexOfComplete`: *Gelfand-Mazur theorem* For a complex
@@ -108,7 +110,7 @@ theorem differentiableOn_inverse_one_sub_smul [NontriviallyNormedField 𝕜] [No
 protected alias spectrum.differentiableOn_inverse_one_sub_smul :=
   differentiableOn_inverse_one_sub_smul
 
-section Complex
+section Unital
 
 variable [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
@@ -141,45 +143,43 @@ theorem spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius (a : A) :
 alias spectrum.limsup_pow_nnnorm_pow_one_div_le_spectralRadius :=
   spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius
 
-end Complex
+end Unital
 
 section NonUnital
-
-open WithLp
 
 variable [NonUnitalNormedRing A] [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
   [CompleteSpace A]
 
 open WithLp Unitization in
-theorem limsup_mul_left_iterate_eNorm_rPow_one_div_le_spectralRadius (a : A) :
+theorem limsup_eNorm_mul_left_iterate_rPow_one_div_le_spectralRadius (a : A) :
     limsup (fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ)) atTop ≤ spectralRadius ℂ a := by
   let (eq := he) e := (unitizationAlgEquiv ℂ).symm.toNonUnitalAlgHom.comp (inrNonUnitalAlgHom ℂ A)
   convert limsup_nat_add (_ : ℕ → ℝ≥0∞) 1 ▸ limsup_pow_eNorm_rPow_one_div_le_spectralRadius (e a)
-    using 3 with n
+    using 3
   · rw [he, ← mul_left_iterate_apply_self, ← map_mul_left_iterate]
     simp [unitization_eNorm_inr]
   · simp [-unitizationAlgEquiv_symm_apply, e]
 
 /-- *Gelfand's formula*: Given an element `a : A` of a non-unital complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1))`. -/
-theorem mul_left_iterate_eNorm_rPow_one_div_tendsto_nhds_spectralRadius (a : A) :
+theorem eNorm_mul_left_iterate_rPow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ)) atTop
       (𝓝 (spectralRadius ℂ a)) :=
   tendsto_of_le_liminf_of_limsup_le
-    (spectralRadius_le_liminf_mul_left_iterate_eNorm_rPow_one_div ℂ a)
-    (limsup_mul_left_iterate_eNorm_rPow_one_div_le_spectralRadius a)
+    (spectralRadius_le_liminf_eNorm_mul_left_iterate_rPow_one_div ℂ a)
+    (limsup_eNorm_mul_left_iterate_rPow_one_div_le_spectralRadius a)
 
 /-- *Gelfand's formula*: Given an element `a : A` of a non-unital complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖(a * ·)^[n] a‖ ^ (1 / (n + 1))`. -/
-theorem mul_left_iterate_norm_rPow_one_div_tendsto_nhds_spectralRadius (a : A) :
+theorem norm_mul_left_iterate_rPow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ ↦ ENNReal.ofReal (‖(a * ·)^[n] a‖ ^ (1 / (n + 1) : ℝ))) atTop
       (𝓝 (spectralRadius ℂ a)) := by
-  convert mul_left_iterate_eNorm_rPow_one_div_tendsto_nhds_spectralRadius a using 2
+  convert eNorm_mul_left_iterate_rPow_one_div_tendsto_nhds_spectralRadius a using 2
   rw [← ofReal_rpow_of_nonneg (norm_nonneg _) (by positivity), ofReal_norm]
 
 end NonUnital
 
-section Complex
+section Unital
 
 variable [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
@@ -189,7 +189,7 @@ theorem pow_eNorm_rPow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ a)) := by
   rw [← tendsto_add_atTop_iff_nat 1]
   simpa only [mul_left_iterate_apply_self, Nat.cast_add, Nat.cast_one] using
-    mul_left_iterate_eNorm_rPow_one_div_tendsto_nhds_spectralRadius a
+    eNorm_mul_left_iterate_rPow_one_div_tendsto_nhds_spectralRadius a
 
 @[deprecated (since := "2026-12-28")]
 alias pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius :=
@@ -336,4 +336,4 @@ noncomputable def NormedRing.algEquivComplexOfComplete (hA : ∀ {a : A}, IsUnit
     right_inv := fun a =>
       algebraMap_eq_of_mem_spectrum (@hA) (@Complex.nonempty_spectrum _ _ _ _ nt a).some_mem }
 
-end Complex
+end Unital

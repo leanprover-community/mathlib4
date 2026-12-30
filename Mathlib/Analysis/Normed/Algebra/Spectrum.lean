@@ -132,7 +132,7 @@ lemma spectralRadius_pow_le_mul_left_iterate [IsScalarTower 𝕜 A A] [SMulCommC
     (a : A) (n : ℕ) : spectralRadius 𝕜 a ^ (n + 1) ≤ spectralRadius 𝕜 ((a * ·)^[n] a) := by
   simp only [spectralRadius_def, ENNReal.iSup₂_pow_of_ne_zero _ n.succ_ne_zero]
   refine iSup₂_le fun x hx ↦ ?_
-  apply le_iSup₂_of_le (x ^ (n + 1)) <| quasispectrum.pow_mem_mul_left_iterate a n hx
+  apply le_iSup₂_of_le (x ^ (n + 1)) <| quasispectrum.pow_mem_mul_left_iterate n hx
   simp
 
 end NotNormed
@@ -189,21 +189,21 @@ theorem quasispectrum.isClosed (a : A) : IsClosed (σₙ 𝕜 a) := by
 
 -- TODO: state this and the next two with `PNat` powers once #40785 is merged.
 variable (𝕜) in
-theorem spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div (a : A) (n : ℕ) :
+theorem spectralRadius_le_eNorm_mul_left_iterate_rPow_one_div (a : A) (n : ℕ) :
     spectralRadius 𝕜 a ≤ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ) := by
-  rw [one_div, le_rpow_inv_iff (by positivity), ← Nat.cast_one, ← Nat.cast_add, rpow_natCast]
-  grw [spectralRadius_pow_le_mul_left_iterate, spectralRadius_le_eNorm]
+  grw [one_div, le_rpow_inv_iff (by positivity), ← Nat.cast_one, ← Nat.cast_add, rpow_natCast,
+    spectralRadius_pow_le_mul_left_iterate, spectralRadius_le_eNorm]
 
 variable (𝕜) in
-theorem spectralRadius_le_iInf_mul_left_iterate_eNorm_rPow_one_div (a : A) :
+theorem spectralRadius_le_iInf_eNorm_mul_left_iterate_rPow_one_div (a : A) :
     spectralRadius 𝕜 a ≤ ⨅ n : ℕ, ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ) :=
-  le_iInf <| spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div 𝕜 a
+  le_iInf <| spectralRadius_le_eNorm_mul_left_iterate_rPow_one_div 𝕜 a
 
 variable (𝕜) in
-theorem spectralRadius_le_liminf_mul_left_iterate_eNorm_rPow_one_div (a : A) :
+theorem spectralRadius_le_liminf_eNorm_mul_left_iterate_rPow_one_div (a : A) :
     spectralRadius 𝕜 a ≤ atTop.liminf fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ) :=
   le_liminf_of_le (by isBoundedDefault) <|
-    .of_forall <| spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div 𝕜 a
+    .of_forall <| spectralRadius_le_eNorm_mul_left_iterate_rPow_one_div 𝕜 a
 
 variable [ProperSpace 𝕜]
 
@@ -306,7 +306,7 @@ theorem spectrum.mem_resolventSet_of_spectralRadius_lt {a : A} {k : 𝕜}
 lemma spectralRadius_pow_le (a : A) (n : ℕ) (hn : n ≠ 0) :
     (spectralRadius 𝕜 a) ^ n ≤ spectralRadius 𝕜 (a ^ n) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn
-  simpa only [mul_left_iterate_apply_self] using spectralRadius_pow_le_mul_left_iterate (𝕜 := 𝕜) a n
+  simpa only [mul_left_iterate_apply_self] using spectralRadius_pow_le_mul_left_iterate a n
 
 @[deprecated (since := "2026-11-10")]
 protected alias spectrum.spectralRadius_pow_le := spectralRadius_pow_le
@@ -421,7 +421,7 @@ variable (𝕜)
 theorem spectralRadius_le_pow_eNorm_rPow_one_div (a : A) (n : ℕ) :
     spectralRadius 𝕜 a ≤ ‖a ^ (n + 1)‖ₑ ^ (1 / (n + 1) : ℝ) := by
   simpa only [mul_left_iterate_apply_self] using
-    spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div 𝕜 a n
+    spectralRadius_le_eNorm_mul_left_iterate_rPow_one_div 𝕜 a n
 
 @[deprecated (since := "2026-10-31")]
 alias spectrum.spectralRadius_le_pow_nnnorm_pow_one_div := spectralRadius_le_pow_eNorm_rPow_one_div
