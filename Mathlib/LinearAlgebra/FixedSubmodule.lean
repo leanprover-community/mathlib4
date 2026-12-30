@@ -24,7 +24,7 @@ namespace LinearMap
 
 variable {R : Type*} [Semiring R]
   {V : Type*} [AddCommMonoid V]
-  [Module R V] (e : V ≃ₗ[R] V)
+  [Module R V]
 
 /-- The fixed submodule of a linear map. -/
 def fixedSubmodule (f : V →ₗ[R] V) : Submodule R V where

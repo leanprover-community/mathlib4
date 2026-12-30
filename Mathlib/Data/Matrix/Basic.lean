@@ -36,7 +36,7 @@ assert_not_exists TrivialStar
 
 universe u u' v w
 
-variable {l m n : Type*}
+variable {m n : Type*}
 variable {R S T A α β γ : Type*}
 
 namespace Matrix

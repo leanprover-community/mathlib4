@@ -942,7 +942,7 @@ namespace MultilinearMap
 
 section Semiring
 
-variable {R₁ R₂ R₃ R₄ S : Type*} [Semiring R₁] [Semiring R₂] {σ₁₂ : R₁ →+* R₂}
+variable {R₁ R₂ S : Type*} [Semiring R₁] [Semiring R₂] {σ₁₂ : R₁ →+* R₂}
   {ι : Type*} {M₁ : ι → Type*} {N₁ N₂ N₂' : Type*}
   [∀ i, AddCommMonoid (M₁ i)] [AddCommMonoid N₁] [AddCommMonoid N₂] [AddCommMonoid N₂']
   [∀ i, Module R₁ (M₁ i)] [Module R₁ N₁] [Module R₂ N₂] [Module R₂ N₂']

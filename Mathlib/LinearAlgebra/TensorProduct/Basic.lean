@@ -26,10 +26,10 @@ bilinear, tensor, tensor product
 
 section Semiring
 
-variable {R R₂ R₃ R' : Type*}
+variable {R R₂ R₃ : Type*}
 variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃]
 variable {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃}
-variable {A M N P Q : Type*}
+variable {M N P Q : Type*}
 variable {P₂ P₃ : Type*}
 variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q]
 variable [AddCommMonoid P₂]

@@ -26,7 +26,7 @@ noncomputable section
 
 open Finset
 
-variable {α ι γ A B C : Type*} [AddCommMonoid A] [AddCommMonoid B]
+variable {α ι γ A B : Type*} [AddCommMonoid A] [AddCommMonoid B]
 variable {s : Finset α} {f : α → ι →₀ A} (i : ι)
 variable (g : ι →₀ A) (k : ι → A → γ → B) (x : γ)
 variable {β M M' N P G S : Type*}

@@ -22,7 +22,7 @@ public import Mathlib.Algebra.Module.Prod
 open Function
 
 variable {R : Type*} {R₂ : Type*}
-variable {K : Type*} {S : Type*} {M : Type*} {M₁ : Type*} {M₂ : Type*} {M₃ : Type*}
+variable {K : Type*} {S : Type*} {M : Type*} {M₂ : Type*} {M₃ : Type*}
 
 section AddCommMonoid
 

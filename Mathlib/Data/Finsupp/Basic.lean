@@ -39,7 +39,7 @@ noncomputable section
 
 open Finset Function
 
-variable {α β γ ι M N P G R : Type*}
+variable {α β γ ι M N G R : Type*}
 
 namespace Finsupp
 
