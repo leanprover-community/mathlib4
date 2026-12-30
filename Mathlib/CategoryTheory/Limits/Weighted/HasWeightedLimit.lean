@@ -460,7 +460,7 @@ lemma WeightedCone.IsLimit.iso_inv_π {j : J} (x : W.obj j) :
 
 end
 
-/-- If `C` has coproducts and suitable limits, this is parametrized adjunction
+/-- If `C` has coproducts and suitable limits, this is the parametrized adjunction
 between `Functor.weightedLimLeftAdj : (J ⥤ Type w) ⥤ C ⥤ J ⥤ C`
 and `weightedLim : (J ⥤ Type w)ᵒᵖ ⥤ (J ⥤ C) ⥤ C`. It is induced by the
 adjunction `Functor.weightedLimObjAdj` for any `W : J ⥤ Type w`. -/
