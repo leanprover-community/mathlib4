@@ -172,7 +172,8 @@ lemma triangle_removal (hG : #(G.cliqueFinset 3) < triangleRemovalBound ε * car
 end SimpleGraph
 
 namespace Mathlib.Meta.Positivity
-open Lean.Meta Qq SimpleGraph
+open SimpleGraph
+open scoped Qq
 
 /--
 Extension for the `positivity` tactic: `SimpleGraph.triangleRemovalBound ε` is positive

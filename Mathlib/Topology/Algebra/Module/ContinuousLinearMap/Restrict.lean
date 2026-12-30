@@ -38,7 +38,7 @@ to subspaces of the domain/codomain.
 
 @[expose] public section
 
-open LinearMap (ker range)
+open LinearMap (ker)
 
 namespace Submodule
 

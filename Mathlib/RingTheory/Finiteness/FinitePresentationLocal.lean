@@ -22,8 +22,6 @@ In this file we show that being a finitely presented algebra is local.
 
 public section
 
-open scoped Pointwise TensorProduct
-
 namespace Algebra.FinitePresentation
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]

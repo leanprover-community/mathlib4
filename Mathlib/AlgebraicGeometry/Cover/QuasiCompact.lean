@@ -25,7 +25,7 @@ flat covers that are quasi-compact.
 
 universe w' w u v
 
-open CategoryTheory Limits MorphismProperty TopologicalSpace.Opens AlgebraicGeometry
+open CategoryTheory Limits MorphismProperty TopologicalSpace.Opens
 
 namespace AlgebraicGeometry
 

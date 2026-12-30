@@ -33,7 +33,7 @@ accumulation point, perfect set, cantor-bendixson.
 
 public section
 
-open Set Filter Metric Function
+open Set Filter Function
 open scoped ENNReal
 
 section CantorInjMetric

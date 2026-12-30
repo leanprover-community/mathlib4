@@ -39,9 +39,7 @@ As a corollary, we also obtain results about the local structure of etale and sm
 
 @[expose] public section
 
-open Polynomial TensorProduct Algebra
-
-open scoped nonZeroDivisors
+open Polynomial Algebra
 
 variable {R A S : Type*} [CommRing R] [CommRing A] [CommRing S] [Algebra R S] [Algebra R A]
 

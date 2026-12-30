@@ -34,7 +34,7 @@ dense, which allows to show that if `S : Scheme.{u}`, then we can sheafify
 
 universe u v u'
 
-open CategoryTheory Opposite Limits MorphismProperty
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme
 

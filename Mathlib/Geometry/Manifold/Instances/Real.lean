@@ -402,7 +402,7 @@ scoped instance : Fact (x ≤ y) := Fact.mk hxy.out.le
 
 end Fact.Manifold
 
-open Fact.Manifold
+open scoped Fact.Manifold
 
 lemma IccLeftChart_extend_bot : (IccLeftChart x y).extend (𝓡∂ 1) ⊥ = 0 := by
   norm_num [IccLeftChart, modelWithCornersEuclideanHalfSpace_zero]

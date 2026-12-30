@@ -169,8 +169,6 @@ lemma is_prime_of_minimal_nat_zero_lt_and_lt_one : p.Prime := by
 
 -- ## Step 3: if p does not divide m, then f m = 1
 
-open Real
-
 include hp0 hp1 hmin bdd in
 /-- A natural number not divisible by `p` has absolute value 1. -/
 lemma eq_one_of_not_dvd {m : ℕ} (hpm : ¬ p ∣ m) : f m = 1 := by

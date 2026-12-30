@@ -27,9 +27,7 @@ integral curve, vector field, global existence
 
 public section
 
-open scoped Topology
-
-open Function Set
+open Set
 
 open scoped Manifold
 

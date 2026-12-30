@@ -41,7 +41,7 @@ assert_not_exists Submodule
 
 noncomputable section
 
-open Set LinearMap
+open LinearMap
 
 namespace Finsupp
 
@@ -317,8 +317,6 @@ end Finsupp
 
 variable {R : Type*} {M : Type*} {N : Type*}
 variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
-
-open Finsupp
 
 section
 

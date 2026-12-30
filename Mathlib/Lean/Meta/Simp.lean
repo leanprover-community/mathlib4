@@ -25,7 +25,6 @@ def Lean.PHashSet.toList.{u} {α : Type u} [BEq α] [Hashable α] (s : Lean.PHas
 namespace Lean
 
 namespace Meta.Simp
-open Elab.Tactic
 
 instance : ToFormat SimpTheorems where
   format s :=

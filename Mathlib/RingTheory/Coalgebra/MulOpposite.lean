@@ -18,8 +18,6 @@ public section
 
 namespace MulOpposite
 
-open scoped TensorProduct
-
 open TensorProduct Coalgebra LinearMap
 
 variable {R A : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A]

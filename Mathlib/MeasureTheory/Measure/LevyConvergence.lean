@@ -30,8 +30,8 @@ characteristic functions and convergence in distribution in finite dimensional i
 
 public section
 
-open Filter BoundedContinuousFunction Real RCLike
-open scoped Topology RealInnerProductSpace ENNReal
+open Filter BoundedContinuousFunction Real
+open scoped Topology RealInnerProductSpace
 
 namespace MeasureTheory
 

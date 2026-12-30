@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 @[expose] public section
 
-open Function Set Submodule Finsupp Module
+open Set Submodule Finsupp Module
 
 assert_not_exists Ordinal
 
@@ -160,8 +160,6 @@ variable {S : Type*} [CommRing R] [IsDomain R] [Ring S] [Nontrivial S] [AddCommG
 variable [Algebra R S] [Module S M] [Module R M]
 variable [IsScalarTower R S M] [IsTorsionFree R S] (b : Basis ι S M)
 variable (R)
-
-open Submodule
 
 /-- Let `b` be an `S`-basis of `M`. Let `R` be a CommRing such that `Algebra R S` has no zero smul
 divisors, then the submodule of `M` spanned by `b` over `R` admits `b` as an `R`-basis. -/

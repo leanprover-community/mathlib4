@@ -9,7 +9,7 @@ public import Mathlib.Probability.CondVar
 public import Mathlib.Probability.Distributions.Binomial
 
 open MeasureTheory
-open scoped ProbabilityTheory unitInterval
+open scoped unitInterval
 
 namespace ProbabilityTheory
 variable {Ω : Type*} {m : MeasurableSpace Ω} {P : Measure Ω} {n : ℕ} {p : I} {X : Ω → ℝ}

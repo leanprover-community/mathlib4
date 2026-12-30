@@ -405,7 +405,7 @@ scoped[ComplexStarModule] notation "ℜ" => realPart
 @[inherit_doc]
 scoped[ComplexStarModule] notation "ℑ" => imaginaryPart
 
-open ComplexStarModule
+open scoped ComplexStarModule
 
 theorem realPart_apply_coe (a : A) : (ℜ a : A) = (2 : ℝ)⁻¹ • (a + star a) := by
   simp [realPart]

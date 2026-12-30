@@ -48,8 +48,6 @@ noncomputable section
 
 open Module RCLike
 
-open scoped ComplexConjugate
-
 variable {𝕜 E F G : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
 variable [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 F] [InnerProductSpace 𝕜 G]
@@ -1069,8 +1067,6 @@ lemma LinearMap.toMatrixOrthonormal_reindex (e : n ≃ m) (f : E →ₗ[𝕜] E)
       _ = (v₁.reindex e).repr (f (v₁.reindex e j)) i := f.toMatrix_apply ..
       _ = v₁.repr (f (v₁ (e.symm j))) (e.symm i) := by simp
       _ = toMatrixOrthonormal v₁ f (e.symm i) (e.symm j) := Eq.symm (f.toMatrix_apply ..)
-
-open scoped ComplexConjugate
 
 /-- The adjoint of the linear map associated to a matrix is the linear map associated to the
 conjugate transpose of that matrix. -/

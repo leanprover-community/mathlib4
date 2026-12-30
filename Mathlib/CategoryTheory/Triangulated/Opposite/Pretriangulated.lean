@@ -42,14 +42,15 @@ assert_not_exists TwoSidedIdeal
 
 namespace CategoryTheory
 
-open Category Limits Preadditive ZeroObject
+open Category Limits
+open scoped ZeroObject
 
 variable (C : Type*) [Category* C] [HasShift C ℤ] [HasZeroObject C] [Preadditive C]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
 
 namespace Pretriangulated
 
-open Pretriangulated.Opposite
+open scoped Pretriangulated.Opposite
 
 namespace Opposite
 
@@ -190,7 +191,8 @@ end Pretriangulated
 
 namespace Functor
 
-open Pretriangulated.Opposite Pretriangulated
+open Pretriangulated
+open scoped Pretriangulated.Opposite
 
 variable {C}
 

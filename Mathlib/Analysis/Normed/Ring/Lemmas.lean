@@ -23,7 +23,7 @@ In this file we continue building the theory of (semi)normed rings.
 variable {α : Type*} {ι : Type*}
 
 open Filter Bornology
-open scoped Topology NNReal Pointwise
+open scoped Topology
 
 section NonUnitalSeminormedRing
 

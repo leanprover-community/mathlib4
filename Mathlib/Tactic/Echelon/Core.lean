@@ -52,7 +52,8 @@ so `L` is conjugated by the matrix of `τ`, as in LU factorisation with partial 
 
 public meta section
 
-open Lean Meta Qq
+open Lean
+open scoped Qq
 
 initialize registerTraceClass `Tactic.evalRank
 

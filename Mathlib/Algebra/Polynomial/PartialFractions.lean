@@ -414,7 +414,7 @@ variable (K : Type*) [Field K] [Algebra R[X] K] [FaithfulSMul R[X] K]
 
 section NDenominators
 
-open algebraMap
+open scoped algebraMap
 
 /-- Let `R` be an integral domain and `f : R[X]`. Let `s` be a finite index set.
 Then a fraction of the form `f / ∏ i ∈ s, g i` evaluated in a field `K` containing `R[X]`

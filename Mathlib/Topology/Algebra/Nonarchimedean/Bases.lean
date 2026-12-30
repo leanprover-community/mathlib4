@@ -28,9 +28,10 @@ sub-modules in a commutative algebra. This important example gives rise to the a
 
 @[expose] public section
 
-open Set Filter Function Lattice
+open Set
 
-open Filter Pointwise
+open Filter
+open scoped Pointwise
 
 open scoped Topology
 

@@ -89,7 +89,7 @@ We close numerical goals with `norm_num` and `linarith`.
 public meta section
 
 open Lean Mathlib.Tactic
-open Lean.Elab.Tactic (liftMetaTactic liftMetaTactic' TacticM getMainGoal)
+open Lean.Elab.Tactic (liftMetaTactic)
 
 namespace Mathlib.Tactic.Bound
 

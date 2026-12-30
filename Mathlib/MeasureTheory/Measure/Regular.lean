@@ -198,8 +198,8 @@ closure of `k` is a compact closed set still contained in `u`, see
 
 @[expose] public section
 
-open Set Filter ENNReal NNReal TopologicalSpace CompleteLattice
-open scoped symmDiff Topology
+open Set Filter ENNReal TopologicalSpace CompleteLattice
+open scoped symmDiff Topology NNReal
 
 namespace MeasureTheory
 

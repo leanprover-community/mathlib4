@@ -27,8 +27,6 @@ cofree functors, respectively from and to the original category.
 
 namespace CategoryTheory
 
-open Category
-
 universe v₁ u₁
 
 -- morphism levels before object levels. See note [category_theory universes].

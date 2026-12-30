@@ -28,7 +28,6 @@ are measurable.
 public section
 
 open Function Metric Set
-open scoped Pointwise
 
 variable {α ι : Type*}
 

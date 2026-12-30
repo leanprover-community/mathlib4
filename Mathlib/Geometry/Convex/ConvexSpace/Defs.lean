@@ -405,7 +405,7 @@ class ConvexSpace (R : Type u) (X : Type v)
   assoc (f : StdSimplex R (StdSimplex R X)) :
     sConvexComb (f.map sConvexComb) = sConvexComb f.join
 
-open ConvexSpace StdSimplex
+open StdSimplex
 
 variable [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
   [ConvexSpace R X] [ConvexSpace R Y] [ConvexSpace R Z]
@@ -890,7 +890,7 @@ lemma convexCombPair_eq_right (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
 end Convexity
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Convexity
+open Qq Convexity
 
 /--
 Extension for the `positivity` tactic: the weights of a `StdSimplex` are always nonnegative

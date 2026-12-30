@@ -47,7 +47,7 @@ file because it is easily deducible from the `Monovary` API.
 
 public section
 
-open Equiv Equiv.Perm Finset Function OrderDual
+open Equiv Finset Function
 
 variable {ι α β : Type*}
 

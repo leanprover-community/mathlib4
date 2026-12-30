@@ -54,9 +54,7 @@ noncomputable section
 
 namespace AlgebraicGeometry
 
-open scoped DirectSum Pointwise
-
-open DirectSum SetLike Localization TopCat TopologicalSpace CategoryTheory Opposite
+open SetLike Localization TopCat TopologicalSpace CategoryTheory Opposite
 
 variable {A σ : Type*}
 variable [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
@@ -94,7 +92,7 @@ namespace SectionSubring
 
 variable {𝒜}
 
-open Submodule SetLike.GradedMonoid HomogeneousLocalization
+open HomogeneousLocalization
 
 theorem zero_mem' (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ) :
     (isLocallyFraction 𝒜).pred (0 : ∀ x : U.unop, at x.val) := fun x =>
@@ -196,7 +194,7 @@ end ProjectiveSpectrum.StructureSheaf
 
 namespace ProjectiveSpectrum
 
-open TopCat.Presheaf ProjectiveSpectrum.StructureSheaf Opens
+open TopCat.Presheaf ProjectiveSpectrum.StructureSheaf
 
 /-- The structure sheaf on `Proj` 𝒜, valued in `CommRing`. -/
 def Proj.structureSheaf : Sheaf CommRingCat (ProjectiveSpectrum.top 𝒜) :=
@@ -210,7 +208,7 @@ end ProjectiveSpectrum
 
 section
 
-open AlgebraicGeometry.ProjectiveSpectrum ProjectiveSpectrum.StructureSheaf Opens
+open AlgebraicGeometry.ProjectiveSpectrum Opens
 
 section
 variable {U V : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ} (i : V ⟶ U)

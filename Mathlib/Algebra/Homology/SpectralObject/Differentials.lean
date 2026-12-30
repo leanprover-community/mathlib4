@@ -27,7 +27,7 @@ namespace CategoryTheory
 
 variable {C ι : Type*} [Category* C] [Category* ι] [Abelian C]
 
-open Category ComposableArrows Limits Preadditive
+open Category ComposableArrows Limits
 
 namespace Abelian
 

@@ -61,7 +61,7 @@ We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 * {cite "Komiya-1988"}[H. Komiya, _Elementary proof for Sion's minimax theorem_]
 -/
 
-open Set Filter
+open Set
 
 namespace Sion
 

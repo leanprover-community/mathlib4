@@ -31,7 +31,7 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Limits ZeroObject
+open Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (P : ObjectProperty C)
   {D : Type u'} [Category.{v'} D] [Abelian D]

@@ -111,7 +111,7 @@ end NoZeroDivisors
 
 section nonZeroDivisors
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 theorem degreeOf_C_mul (j : σ) (c : R) (hc : c ∈ R⁰) : degreeOf j (C c * p) = degreeOf j p := by
   by_cases hp : p = 0

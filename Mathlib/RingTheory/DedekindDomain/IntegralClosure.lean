@@ -38,7 +38,7 @@ dedekind domain, dedekind ring
 public section
 
 open Algebra Module
-open scoped nonZeroDivisors Polynomial
+open scoped nonZeroDivisors
 
 variable (A K : Type*) [CommRing A] [Field K]
 

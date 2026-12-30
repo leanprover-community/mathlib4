@@ -80,8 +80,6 @@ assert_not_exists MeasureTheory.Integrable
 
 open MeasureTheory MeasurableSpace Set
 
-open scoped MeasureTheory ENNReal
-
 namespace ProbabilityTheory
 
 variable {Ω ι β γ : Type*} {κ : ι → Type*}

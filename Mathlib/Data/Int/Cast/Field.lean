@@ -22,8 +22,6 @@ public section
 
 namespace Int
 
-open Nat
-
 variable {α : Type*}
 
 /-- Auxiliary lemma for `norm_cast` to move the cast `-↑n` upwards to `↑-↑n`.

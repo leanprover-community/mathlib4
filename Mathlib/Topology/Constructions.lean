@@ -699,8 +699,6 @@ theorem frontier_inter_open_inter {s t : Set X} (ht : IsOpen t) :
 
 section SetNotation
 
-open scoped Set.Notation
-
 lemma IsOpen.preimage_val {s t : Set X} (ht : IsOpen t) : IsOpen (s ↓∩ t) :=
   ht.preimage continuous_subtypeVal
 

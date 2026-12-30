@@ -25,7 +25,7 @@ naturally isomorphic to the constant sheaf functor (and the analogues for light 
 
 universe w u
 
-open CategoryTheory LocallyConstant CompHausLike Functor Category Functor Opposite
+open CategoryTheory LocallyConstant Category Functor
 
 variable {P : TopCat.{u} → Prop}
 

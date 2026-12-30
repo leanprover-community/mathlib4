@@ -65,7 +65,8 @@ open scoped Finset
 
 open NormedField Set Seminorm TopologicalSpace Filter List Bornology
 
-open NNReal Pointwise Topology Uniformity
+open Topology
+open scoped NNReal Pointwise
 
 variable {R 𝕜 𝕜₂ 𝕝 𝕝₂ E F G ι ι' : Type*}
 

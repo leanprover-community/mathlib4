@@ -81,7 +81,7 @@ inequality) to explicit subsets, many proofs are easily closed by `aesop` or `om
 
 @[expose] public section
 
-open Set Function Filter Metric
+open Set Filter Metric
 
 /- We remove the "usual" instances of (discrete) topological space and of (discrete) uniform space
 from `ℕ`. -/

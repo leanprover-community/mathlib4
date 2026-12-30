@@ -94,8 +94,6 @@ open MvPolynomial
 
 open Finset (range)
 
-open Finsupp (single)
-
 -- This lemma reduces a bundled morphism to a "mere" function,
 -- and consequently the simplifier cannot use a lot of powerful simp-lemmas.
 -- We disable this locally, and probably it should be disabled globally in mathlib.

@@ -18,8 +18,8 @@ We introduce the following typeclasses for measures:
 
 @[expose] public section
 
-open scoped NNReal Topology
-open Set MeasureTheory Measure Filter Function MeasurableSpace ENNReal
+open scoped NNReal Topology Function
+open Set MeasureTheory Measure Filter MeasurableSpace ENNReal
 
 variable {α β X ι : Type*}
 
@@ -584,8 +584,6 @@ noncomputable def MeasureTheory.Measure.finiteSpanningSetsInCompact
   set_mem := isCompact_compactCovering α
   finite n := (isCompact_compactCovering α n).measure_lt_top
   spanning := iUnion_compactCovering α
-
-open TopologicalSpace
 
 private theorem exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ [TopologicalSpace α]
     [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :

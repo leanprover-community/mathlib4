@@ -33,7 +33,7 @@ open scoped Finset
 
 @[expose] public section
 
-open Filter Metric Real Set
+open Filter Metric
 
 namespace ValueDistribution
 

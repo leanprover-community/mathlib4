@@ -46,7 +46,7 @@ Computability, Oracle, Turing Degrees, Reducibility, Equivalence Relation
 
 @[expose] public section
 
-open Encodable Primrec Nat.Partrec Part
+open Encodable Part
 
 variable {α β σ : Type*}
 

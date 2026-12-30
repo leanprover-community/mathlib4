@@ -24,7 +24,7 @@ correspond to the notion of left t-exact, right t-exact and t-exact functors.
 
 namespace CategoryTheory.Functor
 
-open Limits Triangulated Pretriangulated
+open Limits Triangulated
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   [HasZeroObject C] [HasZeroObject D] [HasShift C ℤ] [HasShift D ℤ]

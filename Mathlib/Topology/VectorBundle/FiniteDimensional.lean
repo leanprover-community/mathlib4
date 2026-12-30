@@ -14,7 +14,7 @@ public section
 
 namespace VectorBundle
 
-open Bundle FiberBundle
+open Bundle
 
 variable (R : Type*) {B : Type*} (F : Type*) (E : B → Type*)
   [NontriviallyNormedField R] [TopologicalSpace B]

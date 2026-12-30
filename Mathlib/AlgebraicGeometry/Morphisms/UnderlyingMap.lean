@@ -26,7 +26,7 @@ of the underlying map of topological spaces, including
 
 @[expose] public section
 
-open CategoryTheory Topology TopologicalSpace
+open CategoryTheory Topology
 
 namespace AlgebraicGeometry
 

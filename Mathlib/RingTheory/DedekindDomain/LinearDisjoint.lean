@@ -29,7 +29,8 @@ and `Frac R` denotes the fraction field of a domain `R`.
 
 @[expose] public section
 
-open FractionalIdeal nonZeroDivisors IntermediateField Algebra Module Submodule
+open FractionalIdeal IntermediateField Algebra Module Submodule
+open scoped nonZeroDivisors
 
 variable (A B : Type*) {K L : Type*} [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
   [CommRing B] [Field L] [Algebra B L] [Algebra A L] [Algebra K L] [FiniteDimensional K L]

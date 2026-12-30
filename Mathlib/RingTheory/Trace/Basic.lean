@@ -54,12 +54,9 @@ variable {ι κ : Type w}
 
 open Module
 
-open LinearMap (BilinForm)
 open LinearMap
 
 open Matrix
-
-open scoped Matrix
 
 theorem Algebra.traceForm_toMatrix_powerBasis (h : PowerBasis R S) :
     (traceForm R S).toMatrix h.basis = of fun i j => trace R S (h.gen ^ (i.val + j.val)) := by
@@ -92,8 +89,6 @@ theorem PowerBasis.trace_gen_eq_sum_roots [Nontrivial S] (pb : PowerBasis K S)
     neg_neg]
 
 namespace IntermediateField.AdjoinSimple
-
-open IntermediateField
 
 theorem trace_gen_eq_zero {x : L} (hx : ¬IsIntegral K x) :
     Algebra.trace K K⟮x⟯ (AdjoinSimple.gen K x) = 0 := by

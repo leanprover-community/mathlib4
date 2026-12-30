@@ -59,7 +59,7 @@ abbrev instPreOrder : Preorder (Matrix n n R) where
 
 scoped[MatrixOrder] attribute [instance] Matrix.instPreOrder
 
-open MatrixOrder
+open scoped MatrixOrder
 
 lemma le_iff {A B : Matrix n n R} : A ≤ B ↔ (B - A).PosSemidef := Iff.rfl
 

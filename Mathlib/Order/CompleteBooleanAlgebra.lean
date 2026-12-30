@@ -49,7 +49,8 @@ distributive lattice.
 
 @[expose] public section
 
-open Function Set
+open Set
+open scoped Function
 
 universe u v w w'
 

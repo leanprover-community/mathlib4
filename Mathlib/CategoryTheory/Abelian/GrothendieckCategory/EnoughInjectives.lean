@@ -70,7 +70,8 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject
+open Category Limits
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -314,8 +315,6 @@ lemma generatingMonomorphisms_rlp [IsGrothendieckAbelian.{w} C] (hG : IsSeparato
       generatingMonomorphisms.exists_transfiniteCompositionOfShape hG i
     exact transfiniteCompositionsOfShape_le_llp_rlp _ _ _ h.mem _ (by simpa)
   · exact antitone_rlp (generatingMonomorphisms_le_monomorphisms _)
-
-open MorphismProperty
 
 variable [IsGrothendieckAbelian.{w} C]
 

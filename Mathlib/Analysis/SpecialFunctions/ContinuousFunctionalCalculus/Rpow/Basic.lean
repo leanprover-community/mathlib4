@@ -630,7 +630,7 @@ end pi
 
 section unital_vs_nonunital
 
-open Ring
+open scoped Ring
 variable [IsSemitopologicalRing A] [T2Space A]
 
 -- provides instance `ContinuousFunctionalCalculus.compactSpace_spectrum`

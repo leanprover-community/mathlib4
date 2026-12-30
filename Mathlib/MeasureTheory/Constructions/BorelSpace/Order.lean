@@ -42,7 +42,7 @@ public section
 
 open Set Filter MeasureTheory MeasurableSpace TopologicalSpace
 
-open scoped Topology NNReal ENNReal MeasureTheory
+open scoped Topology ENNReal
 
 universe u v w x y
 

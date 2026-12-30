@@ -31,11 +31,9 @@ inner product space, Hilbert space, norm
 
 noncomputable section
 
-open RCLike Real Filter Topology Finsupp
+open RCLike Real
 
 open scoped ComplexConjugate
-
-open LinearMap (BilinForm)
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 

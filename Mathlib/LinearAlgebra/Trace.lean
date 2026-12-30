@@ -34,8 +34,8 @@ universe u v w
 
 namespace LinearMap
 
-open scoped Matrix
-open Module TensorProduct
+open Module
+open scoped TensorProduct
 
 section
 

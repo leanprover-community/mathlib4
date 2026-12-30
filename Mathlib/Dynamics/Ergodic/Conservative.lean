@@ -41,7 +41,7 @@ public section
 
 namespace MeasureTheory
 
-open Set Filter Finset Function TopologicalSpace
+open Set Filter Function TopologicalSpace
 
 open scoped Topology
 

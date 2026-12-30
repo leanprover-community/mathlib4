@@ -30,7 +30,8 @@ Furthermore, the strict version `{y | ∀ x ∈ s, 0 < p x y}` is a candidate to
 
 assert_not_exists TopologicalSpace Real Cardinal
 
-open Function LinearMap Pointwise Set
+open Function LinearMap Set
+open scoped Pointwise
 
 namespace PointedCone
 

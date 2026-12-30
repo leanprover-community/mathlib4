@@ -29,7 +29,7 @@ universe v' u u'
 
 namespace CategoryTheory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u}
 

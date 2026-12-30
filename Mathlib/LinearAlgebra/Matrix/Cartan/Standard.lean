@@ -45,7 +45,7 @@ family obtained by continuing the E-type Dynkin diagram.
 cartan matrix, lie algebra, dynkin diagram
 -/
 
-open Function Matrix Set
+open Matrix
 
 @[expose] public section
 

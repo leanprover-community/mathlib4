@@ -46,8 +46,7 @@ equality is proven using two inequalities by considering `Λ f` and `Λ (-f)` fo
 
 @[expose] public section
 
-open CompactlySupportedContinuousMap Filter Function Set
-  TopologicalSpace MeasureTheory
+open CompactlySupportedContinuousMap Filter Set TopologicalSpace MeasureTheory
 
 open scoped ENNReal BoundedContinuousFunction CompactlySupported Topology
 

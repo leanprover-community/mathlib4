@@ -168,7 +168,7 @@ lemma map_distinguished [F.IsTriangulated] (T : Triangle C) (hT : T ∈ distTria
 
 namespace IsTriangulated
 
-open ZeroObject
+open scoped ZeroObject
 
 instance (priority := 100) [F.IsTriangulated] : PreservesZeroMorphisms F where
   map_zero X Y := by

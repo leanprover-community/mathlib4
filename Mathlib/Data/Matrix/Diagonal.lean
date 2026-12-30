@@ -337,8 +337,6 @@ end Diag
 
 end Matrix
 
-open Matrix
-
 namespace Matrix
 
 section Transpose

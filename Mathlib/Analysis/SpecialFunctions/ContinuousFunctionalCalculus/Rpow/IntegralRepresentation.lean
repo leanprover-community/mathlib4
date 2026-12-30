@@ -55,7 +55,7 @@ relevant in applications, and would needlessly complicate the proof.
 @[expose] public section
 
 open MeasureTheory Set Filter
-open scoped NNReal Topology
+open scoped NNReal
 
 namespace Real
 

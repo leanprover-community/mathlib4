@@ -21,8 +21,8 @@ We introduce the following typeclasses for measures:
 
 namespace MeasureTheory
 
-open Set Filter Function Measure MeasurableSpace NNReal ENNReal
-open scoped Topology
+open Set Filter Measure MeasurableSpace ENNReal
+open scoped Topology Function NNReal
 
 variable {α β ι : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] {μ ν : Measure α}
   {s t : Set α} {a : α}

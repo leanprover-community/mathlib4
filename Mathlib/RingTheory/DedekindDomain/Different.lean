@@ -52,7 +52,8 @@ variable (A K : Type*) {L : Type u} {B} [CommRing A] [Field K] [CommRing B] [Fie
 variable [Algebra A K] [Algebra B L] [Algebra A B] [Algebra K L] [Algebra A L]
 variable [IsScalarTower A K L] [IsScalarTower A B L]
 
-open nonZeroDivisors IsLocalization Matrix Algebra Pointwise Polynomial Submodule
+open IsLocalization Matrix Algebra Polynomial Submodule
+open scoped nonZeroDivisors Pointwise
 section BIsDomain
 
 /-- Under the AKLB setting, `Iᵛ := traceDual A K (I : Submodule B L)` is the
@@ -141,8 +142,6 @@ lemma traceDual_top [Decidable (IsField A)] :
   simp [le_iff_mem_imp_mem]
 
 end Submodule
-
-open Submodule
 
 variable [IsFractionRing A K]
 
@@ -258,8 +257,6 @@ variable [IsDomain A] [IsFractionRing A K]
 namespace FractionalIdeal
 
 variable [IsFractionRing B L] [IsIntegrallyClosed A]
-
-open Submodule
 
 local notation:max I:max "ᵛ" => Submodule.traceDual A K I
 
@@ -809,8 +806,6 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
 
 @[deprecated (since := "2026-09-28")]
 alias not_dvd_differentIdeal_of_intTrace_not_mem := not_dvd_differentIdeal_of_intTrace_notMem
-
-open nonZeroDivisors
 
 theorem not_dvd_differentIdeal_of_isCoprime_of_isSeparable
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)]

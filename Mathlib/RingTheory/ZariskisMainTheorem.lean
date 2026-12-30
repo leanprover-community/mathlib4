@@ -65,7 +65,7 @@ We follow {url}`https://stacks.math.columbia.edu/tag/00PI` and proceed in the fo
 
 variable {R S T : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing T] [Algebra R T]
 
-open scoped TensorProduct nonZeroDivisors
+open scoped nonZeroDivisors
 
 open Polynomial
 

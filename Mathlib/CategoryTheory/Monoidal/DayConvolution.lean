@@ -658,7 +658,7 @@ end DayConvolutionUnit
 
 section triangle
 
-open DayConvolution
+open scoped DayConvolution
 open DayConvolutionUnit
 open ExternalProduct
 

@@ -33,8 +33,6 @@ We also prove basic properties of it.
 
 noncomputable section
 
-open scoped Polynomial
-
 namespace Polynomial
 
 variable {R : Type*} [CommRing R]

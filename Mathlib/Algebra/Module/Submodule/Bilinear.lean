@@ -34,8 +34,6 @@ universe uι u v
 
 open Set
 
-open scoped Pointwise
-
 namespace Submodule
 
 variable {ι : Sort uι} {R M N P : Type*}

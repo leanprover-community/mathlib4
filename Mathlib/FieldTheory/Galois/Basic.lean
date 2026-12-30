@@ -39,7 +39,7 @@ Together, these two results prove the Galois correspondence.
 
 @[expose] public section
 
-open scoped Polynomial IntermediateField
+open scoped Polynomial
 
 open Module AlgEquiv IntermediateField
 
@@ -429,9 +429,6 @@ in the Galois correspondence and its related results. -/
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-open IntermediateField
-
-open scoped Pointwise
 -- #count_heartbeats in
 lemma IntermediateField.restrictNormalHom_ker (E : IntermediateField K L) [Normal K E] :
     (restrictNormalHom E).ker = E.fixingSubgroup := by

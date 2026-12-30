@@ -1047,8 +1047,6 @@ end Quotient
 
 end TopologicalSpace
 
-open TopologicalSpace
-
 variable {X Y : Type*} [TopologicalSpace X] {f : X → Y}
 
 protected theorem Topology.IsInducing.secondCountableTopology [TopologicalSpace Y]

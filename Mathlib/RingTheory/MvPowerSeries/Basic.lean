@@ -762,7 +762,7 @@ end Semiring
 
 section CommSemiring
 
-open Finset.HasAntidiagonal Finset
+open Finset
 
 variable {R : Type*} [CommSemiring R] {ι : Type*}
 

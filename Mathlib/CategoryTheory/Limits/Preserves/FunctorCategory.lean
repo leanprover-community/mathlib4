@@ -34,7 +34,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Category Limits CategoryTheory.Functor
+open Limits CategoryTheory.Functor
 
 section
 

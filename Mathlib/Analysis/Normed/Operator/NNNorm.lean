@@ -17,10 +17,9 @@ public section
 
 suppress_compilation
 
-open Filter hiding map_smul
-open scoped NNReal Topology Uniformity ENNReal
+open scoped NNReal Topology ENNReal
 open Metric ContinuousLinearMap
-open Set Real
+open Set
 
 variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*}
 
