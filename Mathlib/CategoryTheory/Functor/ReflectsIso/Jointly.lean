@@ -23,7 +23,7 @@ public section
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type*} [Category C] {I : Type*} {D : I → Type*} [∀ i, Category (D i)]
 

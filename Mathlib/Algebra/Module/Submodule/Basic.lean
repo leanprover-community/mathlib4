@@ -24,8 +24,6 @@ submodule, subspace, linear map
 
 public section
 
-open Function
-
 universe u'' u' u v w
 
 variable {S : Type u'} {R : Type u} {M : Type v} {ι : Type w}

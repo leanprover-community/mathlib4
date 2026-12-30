@@ -27,8 +27,6 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice Monoid
 
-open Multiset Function
-
 variable {ι α β γ : Type*}
 
 namespace Finset

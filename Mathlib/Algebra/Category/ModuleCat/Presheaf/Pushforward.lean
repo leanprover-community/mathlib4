@@ -198,7 +198,7 @@ noncomputable def pushforwardNatTrans (α : F' ⟶ F) :
       naturality := fun {X Y} i ↦ by
         ext x
         have h : F.op.map i ≫ (α.app Y.unop).op = (α.app X.unop).op ≫ F'.op.map i := by
-          simp only [Functor.op_map, ← op_comp, α.naturality]
+          simp [← op_comp, α.naturality]
         exact (M.map_comp_apply (F.op.map i) (α.app Y.unop).op x).symm.trans
           ((M.congr_map_apply h x).trans (M.map_comp_apply (α.app X.unop).op (F'.op.map i) x)) }
   naturality _ _ f := by

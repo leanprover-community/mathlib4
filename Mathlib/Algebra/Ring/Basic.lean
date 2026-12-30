@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Opposites
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Tactic.TFAE
 
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Algebra.Group.SelfInv
 import Mathlib.Algebra.GroupWithZero.NeZero
 
 /-!
@@ -130,8 +128,6 @@ section HasDistribNeg
 section Mul
 
 variable {α : Type*} [Mul α] [HasDistribNeg α]
-
-open MulOpposite
 
 instance MulOpposite.instHasDistribNeg : HasDistribNeg αᵐᵒᵖ where
   neg_mul _ _ := unop_injective <| mul_neg _ _

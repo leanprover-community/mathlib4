@@ -13,7 +13,6 @@ public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.UniformSpace.UniformEmbedding
 
 /-!
 # Extended metric spaces
@@ -29,7 +28,7 @@ universe u v w
 
 variable {X Z : Type u} {Y : Type v} {W : Type*}
 
-open scoped Uniformity Topology NNReal ENNReal Pointwise
+open scoped Topology NNReal ENNReal
 
 variable [TopologicalSpace X] [WeakPseudoEMetricSpace X] [PseudoEMetricSpace Z]
 

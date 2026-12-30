@@ -124,7 +124,7 @@ theorem Orientation.map_of_isEmpty [IsEmpty ι] (x : Orientation R M ι) (f : M 
   ext i
   rw [AlternatingMap.compLinearMap_apply]
   congr
-  simp only [LinearEquiv.coe_toLinearMap, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 end OrderedCommSemiring
 
@@ -359,7 +359,7 @@ variable {ι : Type*}
 
 namespace Orientation
 
-open FiniteDimensional Module
+open FiniteDimensional
 
 /-- If the index type has cardinality equal to the finite dimension, an orientation equals the
 negation of another orientation if and only if they are not equal. -/

@@ -12,7 +12,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 import Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
 
@@ -71,7 +70,7 @@ section MittagLeffler
 
 open Filter Function
 
-open scoped Topology Nat Complex
+open scoped Topology
 
 variable {x : ℂ} {Z : Set ℂ}
 

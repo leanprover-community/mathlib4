@@ -22,8 +22,6 @@ Examples of approximate units include:
 
 public section
 
-open Filter
-
 open scoped Topology
 
 /-- An _approximate unit_ is a proper filter (i.e., `≠ ⊥`) such that multiplication on the left

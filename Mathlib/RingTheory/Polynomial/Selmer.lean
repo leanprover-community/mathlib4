@@ -25,8 +25,6 @@ public section
 
 namespace Polynomial
 
-open scoped Polynomial
-
 variable {n : ℕ}
 
 theorem X_pow_sub_X_sub_one_irreducible_aux (z : ℂ) : ¬(z ^ n = z + 1 ∧ z ^ n + z ^ 2 = 0) := by

@@ -32,8 +32,7 @@ generalizes the Jensen formula from the circle centre to an arbitrary interior p
 
 public section
 
-open Filter Function MeromorphicAt MeasureTheory MeromorphicOn Metric Real Set Topology
-open scoped ComplexConjugate
+open Filter Function MeasureTheory MeromorphicOn Metric Real Set Topology
 
 /-!
 ## Preparatory Material
@@ -202,7 +201,7 @@ theorem circleAverage_re_herglotzRieszKernel_mul_log₀ {w ρ : ℂ} {R : ℝ} (
   exact circleAverage_poissonKernel_smul_log₀ hρ hw
 
 /--
-Analogue of the **Poisson Integral Formula** for the circle average function `log ‖· - ρ‖` along the
+Analogue of the *Poisson Integral Formula* for the circle average function `log ‖· - ρ‖` along the
 circle with radius `‖ρ‖`.
 
 * See `InnerProductSpace.HarmonicContOnCl.circleAverage_poissonKernel_smul` in the file
@@ -331,7 +330,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /--
 Reformulation of a finsum that appears in Jensen's formula and in the definition of the counting
 function of Value Distribution Theory, as discussed in
-`Mathlib/Analysis/Complex/ValueDistribution/CountingFunction.lean`.
+`Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.lean`.
 -/
 lemma countingFunction_finsum_eq_finsum_add {c : ℂ} {R : ℝ} {D : ℂ → ℤ} (hR : R ≠ 0)
     (hD : D.HasFiniteSupport) :
@@ -408,7 +407,7 @@ private lemma MeromorphicOn.log_norm_meromorphicTrailingCoeffAt₀ (h₁w : w �
   ring
 
 /--
-**The Poisson–Jensen Formula.** If `f` is meromorphic on `closedBall c R` and has vanishing order at
+*The Poisson–Jensen Formula.* If `f` is meromorphic on `closedBall c R` and has vanishing order at
 an interior point `w ∈ ball c R`, then the logarithm of the norm of the trailing coefficient of `f`
 at `w` equals the Poisson integral of `log ‖f ·‖` at `w`, corrected by a finite sum over the divisor
 of `f`.
@@ -441,7 +440,7 @@ theorem MeromorphicOn.log_norm_meromorphicTrailingCoeffAt (h₁w : w ∈ ball c 
       ← hfg]
 
 /--
-**Poisson integral formula** for `log ‖f ·‖`: if `f` is meromorphic on the closed ball, and analytic
+*Poisson integral formula* for `log ‖f ·‖`: if `f` is meromorphic on the closed ball, and analytic
 without zeros on the open ball, then the Poisson integral of `log ‖f ·‖` at a point `w` of the open
 ball equals `log ‖f w‖`. In contrast to
 `InnerProductSpace.HarmonicContOnCl.circleAverage_poissonKernel_smul`, the function `f` may have
@@ -494,7 +493,7 @@ private lemma MeromorphicOn.logDeriv_eq_circleAverage₀
   simp [derivHerglotzRieszKernel_def]
 
 /--
-**Differentiated Poisson formula**: if `f` is meromorphic on the closed ball, and analytic without
+*Differentiated Poisson formula*: if `f` is meromorphic on the closed ball, and analytic without
 zeros on the open ball, then the logarithmic derivative of `f` at a point `w` of the open ball is
 the circle average of `log ‖f ·‖` against the derivative of the Herglotz–Riesz kernel. The function
 `f` may have zeros and poles on the boundary circle.
@@ -536,7 +535,7 @@ theorem circleAverage_derivHerglotzRieszKernel_smul_log {ρ : ℂ} (hρ : ρ ∈
 -/
 
 /--
-**Jensen's Formula**: If `f : ℂ → ℂ` is meromorphic on the closed ball with center `c` and radius
+*Jensen's Formula*: If `f : ℂ → ℂ` is meromorphic on the closed ball with center `c` and radius
 `R`, then the `circleAverage (log ‖f ·‖) c R` equals `log ‖meromorphicTrailingCoeffAt f c‖` plus a
 correction term that accounts for the zeros and poles of `f` within the ball.
 
@@ -553,7 +552,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
   by_cases h₂f : ∀ u ∈ CB, meromorphicOrderAt f u ≠ ⊤
   · have h₃f := (divisor f CB).finiteSupport (isCompact_closedBall c |R|)
     -- Extract zeros & poles and compute
-    obtain ⟨g, h₁g, h₂g, h₃g⟩ := h₁f.extract_zeros_poles (by simp_all) h₃f
+    obtain ⟨g, h₁g, h₂g, h₃g⟩ := h₁f.extract_zeros_poles h₂f h₃f
     calc circleAverage (log ‖f ·‖) c R
     _ = circleAverage ((log ‖factorizedRational (divisor f CB) ·‖) + (log ‖g ·‖)) c R := by
       have h₄g := log_norm_extract_zeros_poles h₂g h₃g
@@ -566,7 +565,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
     _ = ∑ᶠ u, divisor f CB u * log R + log ‖g c‖ := by
       simp only [circleAverage_log_norm_factorizedRational, add_right_inj]
       rw [h₁g.circleAverage_log_norm_of_ne_zero]
-      exact fun u hu ↦ h₂g ⟨u, hu⟩
+      exact fun u hu ↦ h₂g u hu
     _ = ∑ᶠ u, divisor f CB u * log R
       + (log ‖meromorphicTrailingCoeffAt f c‖ - ∑ᶠ u, divisor f CB u * log ‖c - u‖) := by
       have t₀ : c ∈ CB := by simp [CB]
@@ -577,7 +576,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
         use ball c |R|
         simpa [hR] using! fun _ ⟨h, _⟩ ↦ ball_subset_closedBall h
       simp [MeromorphicOn.log_norm_meromorphicTrailingCoeffAt_extract_zeros_poles h₃f t₀ t₁
-        (h₁f c t₀) (h₁g c t₀) (h₂g ⟨c, t₀⟩) h₃g]
+        (h₁f c t₀) (h₁g c t₀) (h₂g c t₀) h₃g]
     _ = ∑ᶠ u, divisor f CB u * log R - ∑ᶠ u, divisor f CB u * log ‖c - u‖
       + log ‖meromorphicTrailingCoeffAt f c‖ := by
       ring
@@ -611,7 +610,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
     filter_upwards [this] with z hz
     simp_all
 
-/-- **Jensen's Formula** specialized to the case that `f` is analytic and `f c ≠ 0`. -/
+/-- *Jensen's Formula* specialized to the case that `f` is analytic and `f c ≠ 0`. -/
 theorem AnalyticOnNhd.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → ℂ}
     (h₁f : AnalyticOnNhd ℂ f (closedBall c |R|))
     (h₂f : f c ≠ 0) :
@@ -625,7 +624,7 @@ theorem AnalyticOnNhd.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
   simp
 
 /--
-**Jensen's Inequality**: Estimates the number of zeros of `f` in a ball of radius `r`
+*Jensen's Inequality*: Estimates the number of zeros of `f` in a ball of radius `r`
 given that `f` is analytic and bounded by `M` on a larger ball of radius `R`.
 -/
 theorem AnalyticOnNhd.sum_divisor_le {c : ℂ} {r R M : ℝ} {f : ℂ → ℂ} (r_pos : 0 < |r|)
@@ -634,9 +633,7 @@ theorem AnalyticOnNhd.sum_divisor_le {c : ℂ} {r R M : ℝ} {f : ℂ → ℂ} (
     (f_bound : ∀ z ∈ sphere c |R|, ‖f z‖ ≤ M) :
     ∑ᶠ u, divisor f (closedBall c |r|) u ≤ Real.log (M / ‖f c‖) / Real.log (R / r) := by
   -- Push the coercion inside the sum
-  trans ∑ᶠ u, (divisor f (closedBall c |r|) u : ℝ)
-  · exact map_finsum (Int.castRingHom ℝ)
-      ((divisor _ _).finiteSupport <| isCompact_closedBall ..) |>.le
+  rw [Int.cast_finsum_of_charZero]
   -- Rearrange: move `log R/r` to the LHS and inside the sum.
   have hrR : 1 < |R / r| := by simpa [abs_div, one_lt_div r_pos]
   suffices ∑ᶠ u, divisor f (closedBall c |r|) u * Real.log (R / r) ≤ Real.log (M / ‖f c‖) by

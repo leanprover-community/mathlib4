@@ -358,8 +358,6 @@ end ZNum
 
 namespace PosNum
 
-open ZNum
-
 /-- Subtraction of two `PosNum`s, producing a `ZNum`. -/
 def sub' : PosNum → PosNum → ZNum
   | a, 1 => (pred' a).toZNum

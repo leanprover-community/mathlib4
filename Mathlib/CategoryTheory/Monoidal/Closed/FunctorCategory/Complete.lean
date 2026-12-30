@@ -22,7 +22,7 @@ categories.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory MonoidalClosed Limits
+open CategoryTheory MonoidalCategory Limits
 
 noncomputable section
 

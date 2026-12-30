@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.MeanValue
 /-!
 # Poisson Integral Formula
 
-We present two versions of the **Poisson Integral Formula** for ℂ-differentiable functions on
+We present two versions of the *Poisson Integral Formula* for ℂ-differentiable functions on
 arbitrary disks in the complex plane, formulated with the real part of the Herglotz–Riesz kernel of
 integration and with the Poisson kernel, respectively.
 -/
@@ -298,7 +298,7 @@ private lemma DiffContOnCl.circleAverage_re_smul_on_ball_zero [CompleteSpace E]
       simp [← hf.circleAverage_smul_div hw, circleAverage_eq_circleIntegral (ne_of_lt hR).symm, h0]
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the real part of the Herglotz–Riesz kernel of integration.
 -/
 theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul [CompleteSpace E] {c : ℂ}
@@ -313,7 +313,7 @@ theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul [CompleteSpace E]
     using circleAverage_re_smul_on_ball_zero h₁g h₂g
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the real part of the Herglotz–Riesz kernel of integration expanded.
 -/
 theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul' [CompleteSpace E] {c : ℂ}
@@ -322,7 +322,7 @@ theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul' [CompleteSpace E
   hf.circleAverage_re_herglotzRieszKernel_smul hw
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the Poisson kernel of integration.
 -/
 theorem DiffContOnCl.circleAverage_poissonKernel_smul [CompleteSpace E] {c : ℂ}
@@ -332,7 +332,7 @@ theorem DiffContOnCl.circleAverage_poissonKernel_smul [CompleteSpace E] {c : ℂ
   apply hf.circleAverage_re_herglotzRieszKernel_smul hw
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the Poisson kernel of integration expanded.
 -/
 theorem DiffContOnCl.circleAverage_poissonKernel_smul' [CompleteSpace E] {c : ℂ}
@@ -346,7 +346,7 @@ theorem DiffContOnCl.circleAverage_poissonKernel_smul' [CompleteSpace E] {c : �
 -/
 
 /--
-**Derivative of the Herglotz–Riesz kernel integral**: if `f` is circle integrable and `w` does
+*Derivative of the Herglotz–Riesz kernel integral*: if `f` is circle integrable and `w` does
 not lie on the circle, then `w ↦ circleAverage (fun ζ ↦ herglotzRieszKernel 0 w ζ • f ζ) 0 R`
 has derivative `circleAverage (fun ζ ↦ (2 * ζ / (ζ - w) ^ 2) • f ζ) 0 R` at `w`.
 -/

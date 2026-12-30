@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Jakob von Raumer
+Authors: Julia Himmel, Jakob von Raumer
 -/
 module
 
@@ -259,7 +259,7 @@ theorem comp_left_eq_zero [IsIso f] : f ≫ g = 0 ↔ g = 0 := by
 
 end IsIso
 
-open ZeroObject
+open scoped ZeroObject
 
 variable [HasZeroObject C]
 

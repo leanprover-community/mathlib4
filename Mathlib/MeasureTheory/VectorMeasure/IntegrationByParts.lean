@@ -40,7 +40,7 @@ We denote by `f⁻ x` the left limit of `f` at `x`, and by `f⁺ x` its right li
 public section
 
 open Filter Set MeasureTheory VectorMeasure
-open scoped Topology ENNReal
+open scoped Topology
 
 namespace BoundedVariationOn
 

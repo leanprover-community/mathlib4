@@ -29,7 +29,7 @@ see the file `Mathlib.AlgebraicGeometry.Sites.AffineEtale`.
 
 universe u
 
-open CategoryTheory Opposite Limits MorphismProperty
+open CategoryTheory MorphismProperty
 
 namespace AlgebraicGeometry.Scheme
 

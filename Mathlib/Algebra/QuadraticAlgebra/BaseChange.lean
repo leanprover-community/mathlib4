@@ -36,7 +36,7 @@ is a pushout.
 
 namespace QuadraticAlgebra
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] (a b : R)
 

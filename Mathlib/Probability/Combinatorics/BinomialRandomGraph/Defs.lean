@@ -36,7 +36,6 @@ Erdos-Renyi graph
 public section
 
 open MeasureTheory Measure ProbabilityTheory unitInterval
-open scoped Finset
 
 namespace SimpleGraph
 variable {V : Type*} {p : I}
