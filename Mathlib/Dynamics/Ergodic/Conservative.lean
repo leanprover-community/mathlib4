@@ -152,7 +152,7 @@ theorem ae_forall_image_mem_imp_frequently_image_mem (hf : Conservative f μ)
     (hs.preimage <| hf.toQuasiMeasurePreserving.iterate k)).mono fun x hx hk => ?_
   rw [← map_add_atTop_eq_nat k, frequently_map]
   refine (hx hk).mono fun n hn => ?_
-  rwa [add_comm, f.iterate_add_apply]
+  rwa [add_comm, iterate_add_apply]
 
 /-- If `f` is a conservative self-map and `s` is a measurable set of positive measure, then
 `ae μ`-frequently we have `x ∈ s` and `s` returns to `s` under infinitely many iterations of `f`. -/
