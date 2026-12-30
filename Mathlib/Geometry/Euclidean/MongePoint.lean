@@ -98,7 +98,7 @@ theorem mongePoint_map {V₂ P₂ : Type*} [NormedAddCommGroup V₂] [InnerProdu
   rw [← Simplex.centroid, ← Simplex.centroid]
   simp [centroid_map, circumcenter_map]
 
-/-- **Sylvester's theorem**: The position of the Monge point relative to the circumcenter via the
+/-- *Sylvester's theorem*: The position of the Monge point relative to the circumcenter via the
 sum of vectors to the vertices. -/
 theorem smul_mongePoint_vsub_circumcenter_eq_sum_vsub {n : ℕ} (s : Simplex ℝ P (n + 2)) :
     (n + 1) • (s.mongePoint -ᵥ s.circumcenter) = ∑ i, (s.points i -ᵥ s.circumcenter) := by
@@ -379,7 +379,7 @@ theorem orthocenter_eq_smul_vsub_vadd_circumcenter (t : Triangle ℝ P) :
   rw [orthocenter_eq_mongePoint, mongePoint_eq_smul_vsub_vadd_circumcenter]
   simp
 
-/-- **Sylvester's theorem**, specialized to triangles. -/
+/-- *Sylvester's theorem*, specialized to triangles. -/
 theorem orthocenter_vsub_circumcenter_eq_sum_vsub (t : Triangle ℝ P) :
     t.orthocenter -ᵥ t.circumcenter = ∑ i, (t.points i -ᵥ t.circumcenter) := by
   rw [← t.smul_mongePoint_vsub_circumcenter_eq_sum_vsub, zero_add, one_smul,
@@ -402,7 +402,7 @@ theorem altitude_eq_mongePlane (t : Triangle ℝ P) {i₁ i₂ i₃ : Fin 3} (h�
   have hs : ({i₂, i₃}ᶜ : Finset (Fin 3)) = {i₁} := by decide +revert
   have he : ({i₁}ᶜ : Set (Fin 3)) = {i₂, i₃} := by grind
   rw [mongePlane_def, altitude_def, direction_affineSpan, hs, he, centroid_singleton,
-    vectorSpan_image_eq_span_vsub_set_left_ne ℝ _ (Set.mem_insert i₂ _)]
+    vectorSpan_image_eq_span_vsub_set_left_ne ℝ _ (Set.mem_insert_self i₂ _)]
   simp [h₂₃]
 
 /-- The orthocenter lies in the altitudes. -/
@@ -528,7 +528,7 @@ theorem altitude_replace_orthocenter_eq_affineSpan {t₁ t₂ : Triangle ℝ P}
   refine hle ((t₁.vectorSpan_isOrtho_altitude_direction i₃) ?_)
   have hui : ({i₃}ᶜ : Set _) = {i₁, i₂} := by grind
   rw [hui, Set.image_insert_eq, Set.image_singleton]
-  exact vsub_mem_vectorSpan ℝ (Set.mem_insert _ _) (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+  exact vsub_mem_vectorSpan ℝ (by simp) (by simp)
 
 /-- Suppose we are given a triangle `t₁`, and replace one of its
 vertices by its orthocenter, yielding triangle `t₂` (with vertices not
@@ -540,9 +540,9 @@ theorem orthocenter_replace_orthocenter_eq_point {t₁ t₂ : Triangle ℝ P} {i
     (h₃ : t₂.points j₃ = t₁.points i₃) : t₂.orthocenter = t₁.points i₁ := by
   refine (Triangle.eq_orthocenter_of_forall_mem_altitude hj₂₃ ?_ ?_).symm
   · rw [altitude_replace_orthocenter_eq_affineSpan hi₁₂ hi₁₃ hi₂₃ hj₁₂ hj₁₃ hj₂₃ h₁ h₂ h₃]
-    exact mem_affineSpan ℝ (Set.mem_insert _ _)
+    exact mem_affineSpan ℝ (Set.mem_insert_self _ _)
   · rw [altitude_replace_orthocenter_eq_affineSpan hi₁₃ hi₁₂ hi₂₃.symm hj₁₃ hj₁₂ hj₂₃.symm h₁ h₃ h₂]
-    exact mem_affineSpan ℝ (Set.mem_insert _ _)
+    exact mem_affineSpan ℝ (Set.mem_insert_self _ _)
 
 end Triangle
 
@@ -620,12 +620,9 @@ theorem exists_dist_eq_circumradius_of_subset_insert_orthocenter {t : Triangle �
     repeat' rcases h₁₂₃ with h₁₂₃ | h₁₂₃
     · convert Triangle.dist_orthocenter_reflection_circumcenter t hj₂₃
     · rw [← h₂, dist_reflection_eq_of_mem _
-       (mem_affineSpan ℝ (Set.mem_image_of_mem _ (Set.mem_insert _ _)))]
+       (mem_affineSpan ℝ (Set.mem_image_of_mem _ (Set.mem_insert_self _ _)))]
       exact t.dist_circumcenter_eq_circumradius _
-    · rw [← h₃,
-        dist_reflection_eq_of_mem _
-          (mem_affineSpan ℝ
-            (Set.mem_image_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))))]
+    · rw [← h₃, dist_reflection_eq_of_mem _ (mem_affineSpan ℝ (by simp))]
       exact t.dist_circumcenter_eq_circumradius _
   · use t.circumcenter, t.circumcenter_mem_affineSpan
     intro p₁ hp₁
@@ -638,7 +635,7 @@ theorem OrthocentricSystem.affineIndependent {s : Set P} (ho : OrthocentricSyste
     (hps : Set.range p ⊆ s) (hpi : Function.Injective p) : AffineIndependent ℝ p := by
   rcases ho with ⟨t, hto, hst⟩
   rw [hst] at hps
-  rcases exists_dist_eq_circumradius_of_subset_insert_orthocenter hto hps hpi with ⟨c, _, hc⟩
+  rcases exists_dist_eq_circumradius_of_subset_insert_orthocenter hto hps hpi with ⟨c, -, hc⟩
   exact Cospherical.affineIndependent ⟨c, t.circumradius, hc⟩ Set.Subset.rfl hpi
 
 /-- Any three points in an orthocentric system span the same subspace
@@ -647,7 +644,7 @@ theorem affineSpan_of_orthocentricSystem {s : Set P} (ho : OrthocentricSystem s)
     (hps : Set.range p ⊆ s) (hpi : Function.Injective p) :
     affineSpan ℝ (Set.range p) = affineSpan ℝ s := by
   have ha := ho.affineIndependent hps hpi
-  rcases ho with ⟨t, _, hts⟩
+  rcases ho with ⟨t, -, hts⟩
   have hs : affineSpan ℝ s = affineSpan ℝ (Set.range t.points) := by
     rw [hts, affineSpan_insert_eq_affineSpan ℝ t.orthocenter_mem_affineSpan]
   refine ext_of_direction_eq ?_

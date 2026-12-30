@@ -145,7 +145,7 @@ lemma subsingleton_ext_of_exists_isRegular [Small.{v} R] [IsNoetherianRing R] (I
         exact AddCommGrpCat.subsingleton_of_isZero (IsZero.of_mono_eq_zero _ zero_gk)
 
 /--
-**The Rees theorem**
+*The Rees theorem*
 For any `n : ℕ`, Noetherian ring `R`, `I : Ideal R`, and finitely generated and nontrivial
 `R`-module `M` satisfying `IM < M`, the following are equivalent:
 * for any `N : ModuleCat R` finitely generated and nontrivial with support contained in the
@@ -160,7 +160,7 @@ lemma exists_isRegular_tfae [Small.{v} R] [IsNoetherianRing R] (I : Ideal R) (n 
     [∀ N : ModuleCat.{v} R, Nontrivial N → Module.Finite R N →
       Module.support R N ⊆ PrimeSpectrum.zeroLocus I → ∀ i < n, Subsingleton (Ext N M i),
       ∀ i < n, Subsingleton (Ext ↧(Shrink.{v} (R ⧸ I)) M i),
-      ∃ N : ModuleCat R, Nontrivial N ∧ Module.Finite R N ∧
+      ∃ N : ModuleCat.{v} R, Nontrivial N ∧ Module.Finite R N ∧
       Module.support R N = PrimeSpectrum.zeroLocus I ∧ ∀ i < n, Subsingleton (Ext N M i),
       ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs
       ].TFAE := by

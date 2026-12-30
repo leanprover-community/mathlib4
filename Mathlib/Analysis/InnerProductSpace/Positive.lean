@@ -56,7 +56,7 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 namespace LinearMap
 
-/-- A linear operator `T` on a Hilbert space is **positive** if it is symmetric and
+/-- A linear operator `T` on a Hilbert space is *positive* if it is symmetric and
   `∀ x, 0 ≤ re ⟪T x, x⟫`. -/
 def IsPositive (T : E →ₗ[𝕜] E) : Prop :=
   IsSymmetric T ∧ ∀ x, 0 ≤ re ⟪T x, x⟫
@@ -269,7 +269,7 @@ end LinearMap
 
 namespace ContinuousLinearMap
 
-/-- A continuous linear endomorphism `T` of a Hilbert space is **positive** if it is symmetric
+/-- A continuous linear endomorphism `T` of a Hilbert space is *positive* if it is symmetric
   and `∀ x, 0 ≤ re ⟪T x, x⟫`. -/
 def IsPositive (T : E →L[𝕜] E) : Prop :=
   T.IsSymmetric ∧ ∀ x, 0 ≤ T.reApplyInnerSelf x
@@ -277,7 +277,7 @@ def IsPositive (T : E →L[𝕜] E) : Prop :=
 theorem isPositive_def {T : E →L[𝕜] E} :
     T.IsPositive ↔ T.IsSymmetric ∧ ∀ x, 0 ≤ T.reApplyInnerSelf x := Iff.rfl
 
-/-- In a complete space, a continuous linear endomorphism `T` is **positive** if it is
+/-- In a complete space, a continuous linear endomorphism `T` is *positive* if it is
 symmetric and `∀ x, 0 ≤ re ⟪T x, x⟫`. -/
 theorem isPositive_def' [CompleteSpace E] {T : E →L[𝕜] E} :
     T.IsPositive ↔ IsSelfAdjoint T ∧ ∀ x, 0 ≤ T.reApplyInnerSelf x := by
@@ -566,7 +566,7 @@ theorem Submodule.starProjection_le_starProjection_iff {U V : Submodule 𝕜 E}
 theorem Submodule.starProjection_inj {U V : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] :
     U.starProjection = V.starProjection ↔ U = V := by
-  simp only [le_antisymm_iff, ← starProjection_le_starProjection_iff]
+  simp [le_antisymm_iff, ← starProjection_le_starProjection_iff]
 
 theorem LinearMap.IsPositive.toLinearMap_symm {T : E ≃ₗ[𝕜] E} (hT : T.IsPositive) :
     T.symm.IsPositive := by

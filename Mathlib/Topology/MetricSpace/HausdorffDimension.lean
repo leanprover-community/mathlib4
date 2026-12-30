@@ -237,11 +237,12 @@ second countable topology, then there exists a point `x ∈ s` such that every n
 theorem exists_mem_nhdsWithin_lt_dimH_of_lt_dimH {s : Set X} {r : ℝ≥0∞} (h : r < dimH s) :
     ∃ x ∈ s, ∀ t ∈ 𝓝[s] x, r < dimH t := by
   contrapose! h; choose! t htx htr using h
-  rcases countable_cover_nhdsWithin htx with ⟨S, hSs, hSc, hSU⟩
+  rcases s.isLindelof.elim_nhdsWithin_subcover t htx
+    with ⟨S, hSc, hSs, hSU⟩
   calc
     dimH s ≤ dimH (⋃ x ∈ S, t x) := dimH_mono hSU
     _ = ⨆ x ∈ S, dimH (t x) := dimH_bUnion hSc _
-    _ ≤ r := iSup₂_le fun x hx => htr x <| hSs hx
+    _ ≤ r := iSup₂_le fun x hx => htr x <| hSs x hx
 
 /-- In an (extended) metric space with second countable topology, the Hausdorff dimension
 of a set `s` is the supremum over `x ∈ s` of the limit superiors of `dimH t` along
@@ -313,10 +314,11 @@ theorem dimH_image_le_of_locally_holder_on [SecondCountableTopology X] {r : ℝ�
     (hr : 0 < r) {s : Set X} (hf : ∀ x ∈ s, ∃ C : ℝ≥0, ∃ t ∈ 𝓝[s] x, HolderOnWith C r f t) :
     dimH (f '' s) ≤ dimH s / r := by
   choose! C t htn hC using hf
-  rcases countable_cover_nhdsWithin htn with ⟨u, hus, huc, huU⟩
+  rcases s.isLindelof.elim_nhdsWithin_subcover t htn
+    with ⟨u, huc, hus, huU⟩
   replace huU := inter_eq_self_of_subset_left huU; rw [inter_iUnion₂] at huU
   rw [← huU, image_iUnion₂, dimH_bUnion huc, dimH_bUnion huc]; simp only [ENNReal.iSup_div]
-  exact iSup₂_mono fun x hx => ((hC x (hus hx)).mono inter_subset_right).dimH_image_le hr
+  exact iSup₂_mono fun x hx => ((hC x (hus x hx)).mono inter_subset_right).dimH_image_le hr
 
 /-- If `f : X → Y` is Hölder continuous in a neighborhood of every point `x : X` with the same
 positive exponent `r` but possibly different coefficients, then the Hausdorff dimension of the range

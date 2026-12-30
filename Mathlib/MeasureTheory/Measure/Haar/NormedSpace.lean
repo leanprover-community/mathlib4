@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
+
 /-!
 # Basic properties of Haar measures on real vector spaces
 -/

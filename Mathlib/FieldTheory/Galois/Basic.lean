@@ -15,25 +15,25 @@ In this file we define Galois extensions as extensions which are both separable 
 
 ## Main definitions
 
-- `IsGalois F E` where `E` is an extension of `F`
-- `fixedField H` where `H : Subgroup Gal(E/F)`
-- `fixingSubgroup K` where `K : IntermediateField F E`
-- `intermediateFieldEquivSubgroup` where `E/F` is finite dimensional and Galois
+* `IsGalois F E` where `E` is an extension of `F`
+* `fixedField H` where `H : Subgroup Gal(E/F)`
+* `fixingSubgroup K` where `K : IntermediateField F E`
+* `intermediateFieldEquivSubgroup` where `E/F` is finite dimensional and Galois
 
 ## Main results
 
-- `IntermediateField.fixingSubgroup_fixedField` : If `E/F` is finite dimensional (but not
+* `IntermediateField.fixingSubgroup_fixedField` : If `E/F` is finite dimensional (but not
   necessarily Galois) then `fixingSubgroup (fixedField H) = H`
-- `IsGalois.fixedField_fixingSubgroup`: If `E/F` is finite dimensional and Galois
+* `IsGalois.fixedField_fixingSubgroup`: If `E/F` is finite dimensional and Galois
   then `fixedField (fixingSubgroup K) = K`
 
 Together, these two results prove the Galois correspondence.
 
-- `IsGalois.tfae` : Equivalent characterizations of a Galois extension of finite degree
+* `IsGalois.tfae` : Equivalent characterizations of a Galois extension of finite degree
 
 ## Additional results
 
-- Instances for `Algebra.IsQuadraticExtension`: a quadratic extension is Galois (if separable)
+* Instances for `Algebra.IsQuadraticExtension`: a quadratic extension is Galois (if separable)
   with cyclic and thus abelian Galois group.
 -/
 
@@ -692,7 +692,7 @@ theorem map_fixingSubgroup [Normal F E] :
     apply_fun _ using (algebraMap E E').injective
     rw [AlgEquiv.restrictNormal_commutes]
     exact h _ ⟨x, hx, rfl⟩
-  · rintro h _ ⟨x, hx, rfl⟩
+  · rintro h - ⟨x, hx, rfl⟩
     replace h := congr(algebraMap E E' $(show f.restrictNormal E x = x from h x hx))
     rwa [AlgEquiv.restrictNormal_commutes] at h
 
@@ -805,7 +805,7 @@ instance IsQuadraticExtension.isCyclic : IsCyclic Gal(K/F) := by
   have := finrank_eq_two F K ▸ AlgEquiv.card_le
   rw [← Nat.card_eq_fintype_card] at this
   interval_cases h : Nat.card Gal(K/F)
-  · simp_all
+  · simp_all [Nat.card_pos.ne']
   · exact @isCyclic_of_subsingleton _ _ (Finite.card_le_one_iff_subsingleton.mp h.le)
   · exact isCyclic_of_prime_card h
 

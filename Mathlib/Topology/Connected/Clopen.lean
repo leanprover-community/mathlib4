@@ -620,7 +620,7 @@ lemma exists_fun_isClopen_of_infinite [Infinite (ConnectedComponents X)] (n : �
       Pairwise (Function.onFun Disjoint U) ∧ ⋃ i, U i = Set.univ := by
   cases isEmpty_or_nonempty X
   · exact (not_finite (ConnectedComponents X)).elim
-  obtain (_ | n) := n
+  obtain (- | n) := n
   · simp at hn
   clear hn
   induction n with

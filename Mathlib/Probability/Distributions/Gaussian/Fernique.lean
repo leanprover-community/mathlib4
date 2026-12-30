@@ -18,7 +18,7 @@ As a consequence, a Gaussian measure has finite moments of all orders.
 
 ## Main statements
 
-* `IsGaussian.exists_integrable_exp_sq`: **Fernique's theorem**. For a Gaussian measure on a
+* `IsGaussian.exists_integrable_exp_sq`: *Fernique's theorem*. For a Gaussian measure on a
   second-countable normed space, there exists `C > 0` such that the function
   `x ↦ exp (C * ‖x‖ ^ 2)` is integrable.
 * `IsGaussian.memLp_id`: a Gaussian measure in a second-countable Banach space has finite moments
@@ -36,19 +36,21 @@ open scoped ENNReal NNReal Real Topology
 
 namespace ProbabilityTheory.IsGaussian
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {μ : Measure E} [IsGaussian μ]
-
-section Rotation
 
 /-- Characteristic function of a centered Gaussian measure.
 For a Gaussian measure, the hypothesis `∀ L : StrongDual ℝ E, μ[L] = 0` is equivalent to the simpler
 `μ[id] = 0`, but at this point we don't know yet that `μ` has a first moment so we can't use it.
 See `charFunDual_eq_of_integral_eq_zero` -/
-lemma charFunDual_eq_of_forall_strongDual_eq_zero (hμ : ∀ L : StrongDual ℝ E, μ[L] = 0)
-    (L : StrongDual ℝ E) :
+lemma charFunDual_eq_of_forall_strongDual_eq_zero [OpensMeasurableSpace E]
+    (hμ : ∀ L : StrongDual ℝ E, μ[L] = 0) (L : StrongDual ℝ E) :
     charFunDual μ L = exp (- Var[L; μ] / 2) := by
   simp [charFunDual_eq L, integral_complex_ofReal, hμ L, neg_div]
+
+variable [BorelSpace E]
+
+section Rotation
 
 /-- For a centered Gaussian measure `μ`, the product measure `μ.prod μ` is invariant under rotation.
 The hypothesis `∀ L : StrongDual ℝ E, μ[L] = 0` is equivalent to the simpler
@@ -157,7 +159,7 @@ lemma integrable_exp_sq_of_conv_neg (μ : Measure E) [IsGaussian μ] {C C' : ℝ
   _ ≤ C' * ((1 + ε) * ‖x - y‖ ^ 2 + (1 + 1 / ε) * ‖y‖ ^ 2) := by gcongr
   _ = C / ε * ‖y‖ ^ 2 + C * ‖x - y‖ ^ 2 := by grind
 
-/-- **Fernique's theorem**: for a Gaussian measure, there exists `C > 0` such that the function
+/-- *Fernique's theorem*: for a Gaussian measure, there exists `C > 0` such that the function
 `x ↦ exp (C * ‖x‖ ^ 2)` is integrable. -/
 theorem exists_integrable_exp_sq [CompleteSpace E] (μ : Measure E) [IsGaussian μ] :
     ∃ C, 0 < C ∧ Integrable (fun x ↦ rexp (C * ‖x‖ ^ 2)) μ := by

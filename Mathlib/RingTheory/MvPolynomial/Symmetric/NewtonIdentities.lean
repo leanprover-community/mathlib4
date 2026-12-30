@@ -215,7 +215,7 @@ end NewtonIdentities
 
 variable (σ : Type*) [Fintype σ] (R : Type*) [CommRing R]
 
-/-- **Newton's identities** give a recurrence relation for the kth elementary symmetric polynomial
+/-- *Newton's identities* give a recurrence relation for the kth elementary symmetric polynomial
 in terms of lower degree elementary symmetric polynomials and power sums. -/
 theorem mul_esymm_eq_sum (k : ℕ) :
     k * esymm σ R k = (-1) ^ (k + 1) *
@@ -260,7 +260,7 @@ theorem psum_eq_mul_esymm_sub_sum (k : ℕ) (h : 0 < k) :
     ext a
     rw [mem_filter, mem_antidiagonal, mem_singleton]
     refine ⟨?_, by rintro rfl; lia⟩
-    rintro ⟨ha, ⟨_, ha0⟩⟩
+    rintro ⟨ha, ⟨-, ha0⟩⟩
     rw [← ha, Nat.eq_zero_of_not_pos ha0, zero_add, ← Nat.eq_zero_of_not_pos ha0]
   rw [this, sum_singleton] at sub_both_sides
   simp only [_root_.pow_zero, esymm_zero, mul_one, one_mul, filter_filter] at sub_both_sides

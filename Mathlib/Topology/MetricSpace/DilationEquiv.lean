@@ -17,8 +17,8 @@ We also develop basic API about these equivalences.
 
 ## TODO
 
-- Add missing lemmas (compare to other `*Equiv` structures).
-- Add `DilationEquivInstance` for `IsometryEquiv`.
+* Add missing lemmas (compare to other `*Equiv` structures).
+* Add `DilationEquivInstance` for `IsometryEquiv`.
 -/
 
 @[expose] public section

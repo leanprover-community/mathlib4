@@ -24,7 +24,15 @@ open BoundedContinuousFunction MeasureTheory Filter
 open scoped ENNReal
 
 variable {X E : Type*} {m0 : MeasurableSpace X} {p : ℝ≥0∞} {μ : Measure X}
-  [TopologicalSpace X] [BorelSpace X] [NormedAddCommGroup E] [SecondCountableTopologyEither X E]
+  [TopologicalSpace X] [NormedAddCommGroup E] [SecondCountableTopologyEither X E]
+
+/-- A bounded continuous function is in `L∞`. -/
+theorem BoundedContinuousFunction.memLp_top [OpensMeasurableSpace X] (f : X →ᵇ E) :
+    MemLp f ⊤ μ := by
+  rw [memLp_exponent_top (by fun_prop)]
+  exact eLpNormEssSup_lt_top_of_ae_bound <| univ_mem' (id norm_coe_le_norm f)
+
+variable [BorelSpace X]
 
 variable (E p μ) in
 /-- An additive subgroup of `Lp E p μ`, consisting of the equivalence classes which contain a
@@ -41,11 +49,6 @@ theorem MeasureTheory.Lp.mem_boundedContinuousFunction_iff {f : Lp E p μ} :
   AddSubgroup.mem_addSubgroupOf
 
 namespace BoundedContinuousFunction
-
-/-- A bounded continuous function is in `L∞`. -/
-theorem memLp_top (f : X →ᵇ E) : MemLp f ⊤ μ := by
-  rw [memLp_exponent_top (by fun_prop)]
-  exact eLpNormEssSup_lt_top_of_ae_bound <| univ_mem' (id norm_coe_le_norm f)
 
 variable [IsFiniteMeasure μ]
 

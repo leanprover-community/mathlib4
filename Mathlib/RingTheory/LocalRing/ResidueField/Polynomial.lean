@@ -96,17 +96,16 @@ lemma residueFieldMapCAlgEquiv_symm_X (hJ : J = I.map C) :
     (residueFieldMapCAlgEquiv I J hJ).symm .X = algebraMap R[X] _ .X :=
   (residueFieldMapCAlgEquiv I J hJ).injective (by simp)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `κ(p) ⊗[R] (R[X] ⧸ I) = κ(p)[X] / I` -/
 noncomputable
 def fiberEquivQuotient (f : R[X] →ₐ[R] S) (hf : Function.Surjective f) (p : Ideal R) [p.IsPrime] :
     p.Fiber S ≃ₐ[p.ResidueField] p.ResidueField[X] ⧸
-      (f.toRingHom.ker.map (mapRingHom (algebraMap R p.ResidueField))) := by
+      (f.ker.map (mapRingHom (algebraMap R p.ResidueField))) := by
   refine .ofAlgHom (Algebra.TensorProduct.lift (Algebra.ofId _ _) (AlgHom.liftOfSurjective _ hf
     ((Ideal.Quotient.mkₐ _ _).comp (mapAlgHom (Algebra.ofId _ _))) ?_) fun _ _ ↦ .all _ _)
     (Ideal.Quotient.liftₐ _ (aeval (1 ⊗ₜ f .X)) ?_) ?_ ?_
   · simp [AlgHom.toRingHom_comp, ← RingHom.comap_ker, ← Ideal.map_le_iff_le_comap]
-  · change Ideal.map _ _ ≤ RingHom.ker (aeval _).toRingHom
+  · change Ideal.map _ _ ≤ (aeval _).ker
     rw [Ideal.map_le_iff_le_comap, RingHom.comap_ker]
     have : ((aeval (1 ⊗ₜ[R] f X : p.Fiber S)).restrictScalars R).comp
         (mapAlgHom (Algebra.ofId R p.ResidueField)) =
@@ -120,7 +119,6 @@ def fiberEquivQuotient (f : R[X] →ₐ[R] S) (hf : Function.Surjective f) (p : 
     simpa [-coe_mapRingHom] using aeval_algHom_apply
       ((Algebra.TensorProduct.includeRight : S →ₐ[_] p.Fiber S).comp f) X x
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma fiberEquivQuotient_tmul
     (f : R[X] →ₐ[R] S) (hf : Function.Surjective f) (p : Ideal R) [p.IsPrime] (a b) :
     fiberEquivQuotient f hf p (a ⊗ₜ f b) = Ideal.Quotient.mk _ (C a * b.map (algebraMap _ _)) := by

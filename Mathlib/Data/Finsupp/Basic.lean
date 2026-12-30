@@ -165,7 +165,7 @@ theorem equivMapDomain_single (f : α ≃ β) (a : α) (b : M) :
     equivMapDomain f (single a b) = single (f a) b := by
   classical
     ext x
-    simp only [single_apply, Equiv.symm_apply_eq, equivMapDomain_apply]
+    simp [single_apply, Equiv.symm_apply_eq]
 
 @[simp]
 theorem equivMapDomain_zero {f : α ≃ β} : equivMapDomain f (0 : α →₀ M) = (0 : β →₀ M) := by
@@ -175,6 +175,11 @@ theorem equivMapDomain_zero {f : α ≃ β} : equivMapDomain f (0 : α →₀ M)
 theorem prod_equivMapDomain [CommMonoid N] (f : α ≃ β) (l : α →₀ M) (g : β → M → N) :
     prod (equivMapDomain f l) g = prod l (fun a m => g (f a) m) := by
   simp [prod, equivMapDomain]
+
+@[simp]
+theorem range_equivMapDomain (f : α ≃ β) (l : α →₀ M) :
+    Set.range (equivMapDomain f l) = Set.range l :=
+  f.symm.surjective.range_comp l
 
 /--
 Given `f : α ≃ β`, the finitely supported function spaces are also in bijection:
@@ -488,6 +493,10 @@ theorem mapDomain_injOn (S : Set α) {f : α → β} (hf : Set.InjOn f S) :
 
 theorem equivMapDomain_eq_mapDomain {M} [AddCommMonoid M] (f : α ≃ β) (l : α →₀ M) :
     equivMapDomain f l = mapDomain f l := by ext x; simp
+
+@[simp]
+theorem range_mapDomain_of_equiv (f : α ≃ β) : Set.range (mapDomain f v) = Set.range v := by
+  rw [← equivMapDomain_eq_mapDomain, range_equivMapDomain]
 
 end MapDomain
 

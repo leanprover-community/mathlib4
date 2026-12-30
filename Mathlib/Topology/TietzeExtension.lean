@@ -62,7 +62,7 @@ variable {X : Type u} [TopologicalSpace X] [NormalSpace X] {s : Set X}
 variable {e : X₁ → X}
 variable {Y : Type v} [TopologicalSpace Y] [TietzeExtension.{u, v} Y]
 
-/-- **Tietze extension theorem** for `TietzeExtension` spaces, a version for a closed set. Let
+/-- *Tietze extension theorem* for `TietzeExtension` spaces, a version for a closed set. Let
 `s` be a closed set in a normal topological space `X`. Let `f` be a continuous function
 on `s` with values in a `TietzeExtension` space `Y`. Then there exists a continuous function
 `g : C(X, Y)` such that `g.restrict s = f`. -/
@@ -71,7 +71,7 @@ theorem ContinuousMap.exists_restrict_eq (hs : IsClosed s) (f : C(s, Y)) :
   TietzeExtension.exists_restrict_eq' s hs f
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **Tietze extension theorem** for `TietzeExtension` spaces. Let `e` be a closed embedding of a
+/-- *Tietze extension theorem* for `TietzeExtension` spaces. Let `e` be a closed embedding of a
 nonempty topological space `X₁` into a normal topological space `X`. Let `f` be a continuous
 function on `X₁` with values in a `TietzeExtension` space `Y`. Then there exists a
 continuous function `g : C(X, Y)` such that `g ∘ e = f`. -/
@@ -81,7 +81,7 @@ theorem ContinuousMap.exists_extension (he : IsClosedEmbedding e) (f : C(X₁, Y
   obtain ⟨g, hg⟩ := (f.comp e'.symm.toContinuousMap).exists_restrict_eq he.isClosed_range
   exact ⟨g, by ext x; simpa using! congr($hg ⟨e' x, x, rfl⟩)⟩
 
-/-- **Tietze extension theorem** for `TietzeExtension` spaces. Let `e` be a closed embedding of a
+/-- *Tietze extension theorem* for `TietzeExtension` spaces. Let `e` be a closed embedding of a
 nonempty topological space `X₁` into a normal topological space `X`. Let `f` be a continuous
 function on `X₁` with values in a `TietzeExtension` space `Y`. Then there exists a
 continuous function `g : C(X, Y)` such that `g ∘ e = f`.
@@ -218,7 +218,7 @@ theorem tietze_extension_step (f : X →ᵇ ℝ) (e : C(X, Y)) (he : IsClosedEmb
               abs_of_nonneg (sub_nonneg.2 hle₂)]
           _ ≤ 2 / 3 * ‖f‖ := by linarith
 
-/-- **Tietze extension theorem** for real-valued bounded continuous maps, a version with a closed
+/-- *Tietze extension theorem* for real-valued bounded continuous maps, a version with a closed
 embedding and bundled composition. If `e : C(X, Y)` is a closed embedding of a topological space
 into a normal topological space and `f : X →ᵇ ℝ` is a bounded continuous function, then there exists
 a bounded continuous function `g : Y →ᵇ ℝ` of the same norm such that `g ∘ e = f`. -/
@@ -267,7 +267,7 @@ theorem exists_extension_norm_eq_of_isClosedEmbedding' (f : X →ᵇ ℝ) (e : C
   · rw [← hge]
     exact norm_compContinuous_le _ _
 
-/-- **Tietze extension theorem** for real-valued bounded continuous maps, a version with a closed
+/-- *Tietze extension theorem* for real-valued bounded continuous maps, a version with a closed
 embedding and unbundled composition. If `e : C(X, Y)` is a closed embedding of a topological space
 into a normal topological space and `f : X →ᵇ ℝ` is a bounded continuous function, then there exists
 a bounded continuous function `g : Y →ᵇ ℝ` of the same norm such that `g ∘ e = f`. -/
@@ -276,7 +276,7 @@ theorem exists_extension_norm_eq_of_isClosedEmbedding (f : X →ᵇ ℝ) {e : X 
   rcases exists_extension_norm_eq_of_isClosedEmbedding' f ⟨e, he.continuous⟩ he with ⟨g, hg, rfl⟩
   exact ⟨g, hg, rfl⟩
 
-/-- **Tietze extension theorem** for real-valued bounded continuous maps, a version for a closed
+/-- *Tietze extension theorem* for real-valued bounded continuous maps, a version for a closed
 set. If `f` is a bounded continuous real-valued function defined on a closed set in a normal
 topological space, then it can be extended to a bounded continuous function of the same norm defined
 on the whole space. -/
@@ -288,7 +288,7 @@ theorem exists_norm_eq_domRestrict_eq_of_closed {s : Set Y} (f : s →ᵇ ℝ) (
 @[deprecated (since := "2026-07-19")]
 alias exists_norm_eq_restrict_eq_of_closed := exists_norm_eq_domRestrict_eq_of_closed
 
-/-- **Tietze extension theorem** for real-valued bounded continuous maps, a version for a closed
+/-- *Tietze extension theorem* for real-valued bounded continuous maps, a version for a closed
 embedding and a bounded continuous function that takes values in a non-trivial closed interval.
 See also `exists_extension_forall_mem_of_isClosedEmbedding` for a more general statement that works
 for any interval (finite or infinite, open or closed).
@@ -311,7 +311,7 @@ theorem exists_extension_forall_mem_Icc_of_isClosedEmbedding (f : X →ᵇ ℝ) 
     have : g (e x) = f x - (a + b) / 2 := congr($hge x)
     simp [this]
 
-/-- **Tietze extension theorem** for real-valued bounded continuous maps, a version for a closed
+/-- *Tietze extension theorem* for real-valued bounded continuous maps, a version for a closed
 embedding. Let `e` be a closed embedding of a nonempty topological space `X` into a normal
 topological space `Y`. Let `f` be a bounded continuous real-valued function on `X`. Then there
 exists a bounded continuous function `g : Y →ᵇ ℝ` such that `g ∘ e = f` and each value `g y` belongs
@@ -353,7 +353,7 @@ theorem exists_extension_forall_exists_le_ge_of_isClosedEmbedding [Nonempty X] (
     have hd : Disjoint (range e ∪ g ⁻¹' Ici c) (g ⁻¹' {a}) := by
       refine disjoint_union_left.2 ⟨?_, Disjoint.preimage _ ?_⟩
       · rw [Set.disjoint_left]
-        rintro _ ⟨x, rfl⟩ (rfl : g (e x) = a)
+        rintro - ⟨x, rfl⟩ (rfl : g (e x) = a)
         exact ha' ⟨x, congr($hgf x).symm⟩
       · exact Set.disjoint_singleton_right.2 hac.not_ge
     rcases exists_bounded_mem_Icc_of_closed_of_le
@@ -371,7 +371,7 @@ theorem exists_extension_forall_exists_le_ge_of_isClosedEmbedding [Nonempty X] (
           0 < c - g y := sub_pos.2 hac
           _ = dg y := (dga rfl).symm
       · exact hlt.trans_le (le_add_of_nonneg_right (dgmem y).1)
-    rcases ha.exists_between hay with ⟨_, ⟨x, rfl⟩, _, hxy⟩
+    rcases ha.exists_between hay with ⟨-, ⟨x, rfl⟩, -, hxy⟩
     refine ⟨x, hxy.le, ?_⟩
     rcases le_total c (g y) with hc | hc
     · simp [dg0 (Or.inr hc), (hg_mem y).2]
@@ -386,7 +386,7 @@ theorem exists_extension_forall_exists_le_ge_of_isClosedEmbedding [Nonempty X] (
   have hd : Disjoint (range e ∪ g ⁻¹' Iic c) (g ⁻¹' {b}) := by
     refine disjoint_union_left.2 ⟨?_, Disjoint.preimage _ ?_⟩
     · rw [Set.disjoint_left]
-      rintro _ ⟨x, rfl⟩ (rfl : g (e x) = b)
+      rintro - ⟨x, rfl⟩ (rfl : g (e x) = b)
       exact hb' ⟨x, congr($hgf x).symm⟩
     · exact Set.disjoint_singleton_right.2 hcb.not_ge
   rcases exists_bounded_mem_Icc_of_closed_of_le
@@ -404,9 +404,9 @@ theorem exists_extension_forall_exists_le_ge_of_isClosedEmbedding [Nonempty X] (
         0 < g y - c := sub_pos.2 hcb
         _ = dg y := (dgb rfl).symm
     · exact ((sub_le_self_iff _).2 (dgmem _).1).trans_lt hlt
-  rcases hb.exists_between hyb with ⟨_, ⟨xu, rfl⟩, hyxu, _⟩
+  rcases hb.exists_between hyb with ⟨-, ⟨xu, rfl⟩, hyxu, -⟩
   rcases lt_or_ge c (g y) with hc | hc
-  · rcases em (a ∈ range f) with (⟨x, rfl⟩ | _)
+  · rcases em (a ∈ range f) with (⟨x, rfl⟩ | -)
     · refine ⟨x, xu, ?_, hyxu.le⟩
       calc
         f x = c - (b - c) := by rw [← hsub, sub_sub_cancel]
@@ -416,12 +416,12 @@ theorem exists_extension_forall_exists_le_ge_of_isClosedEmbedding [Nonempty X] (
           a = c - (b - c) := by rw [← hsub, sub_sub_cancel]
           _ < g y - (b - c) := sub_lt_sub_right hc _
           _ ≤ g y - dg y := sub_le_sub_left (dgmem _).2 _
-      rcases ha.exists_between hay with ⟨_, ⟨x, rfl⟩, _, hxy⟩
+      rcases ha.exists_between hay with ⟨-, ⟨x, rfl⟩, -, hxy⟩
       exact ⟨x, xu, hxy.le, hyxu.le⟩
   · refine ⟨xl y, xu, ?_, hyxu.le⟩
     simp [dg0 (Or.inr hc), hxl]
 
-/-- **Tietze extension theorem** for real-valued bounded continuous maps, a version for a closed
+/-- *Tietze extension theorem* for real-valued bounded continuous maps, a version for a closed
 embedding. Let `e` be a closed embedding of a nonempty topological space `X` into a normal
 topological space `Y`. Let `f` be a bounded continuous real-valued function on `X`. Let `t` be
 a nonempty convex set of real numbers (we use `OrdConnected` instead of `Convex` to automatically
@@ -439,7 +439,7 @@ theorem exists_extension_forall_mem_of_isClosedEmbedding (f : X →ᵇ ℝ) {t :
   rcases hg y with ⟨xl, xu, h⟩
   exact hs.out (hf _) (hf _) h
 
-/-- **Tietze extension theorem** for real-valued bounded continuous maps, a version for a closed
+/-- *Tietze extension theorem* for real-valued bounded continuous maps, a version for a closed
 set. Let `s` be a closed set in a normal topological space `Y`. Let `f` be a bounded continuous
 real-valued function on `s`. Let `t` be a nonempty convex set of real numbers (we use
 `OrdConnected` instead of `Convex` to automatically deduce this argument by typeclass search) such
@@ -459,7 +459,7 @@ end BoundedContinuousFunction
 
 namespace ContinuousMap
 
-/-- **Tietze extension theorem** for real-valued continuous maps, a version for a closed
+/-- *Tietze extension theorem* for real-valued continuous maps, a version for a closed
 embedding. Let `e` be a closed embedding of a nonempty topological space `X` into a normal
 topological space `Y`. Let `f` be a continuous real-valued function on `X`. Let `t` be a nonempty
 convex set of real numbers (we use `OrdConnected` instead of `Convex` to automatically deduce this
@@ -478,7 +478,7 @@ theorem exists_extension_forall_mem_of_isClosedEmbedding (f : C(X, ℝ)) {t : Se
   have ht_sub : t' ⊆ Ioo (-1 : ℝ) 1 := image_subset_iff.2 fun x _ => (h x).property
   have : OrdConnected t' := by
     constructor
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ z hz
+    rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩ z hz
     lift z to Ioo (-1 : ℝ) 1 using Icc_subset_Ioo (h x).property.1 (h y).property.2 hz
     change z ∈ Icc (h x) (h y) at hz
     rw [← h.image_Icc] at hz
@@ -498,7 +498,7 @@ theorem exists_extension_forall_mem_of_isClosedEmbedding (f : C(X, ℝ)) {t : Se
   · ext x
     exact hgG.2 congr($hGF _)
 
-/-- **Tietze extension theorem** for real-valued continuous maps, a version for a closed set. Let
+/-- *Tietze extension theorem* for real-valued continuous maps, a version for a closed set. Let
 `s` be a closed set in a normal topological space `Y`. Let `f` be a continuous real-valued function
 on `s`. Let `t` be a nonempty convex set of real numbers (we use `OrdConnected` instead of `Convex`
 to automatically deduce this argument by typeclass search) such that `f x ∈ t` for all `x : s`. Then
@@ -513,7 +513,7 @@ theorem exists_restrict_eq_forall_mem_of_closed {s : Set Y} (f : C(s, ℝ)) {t :
 
 end ContinuousMap
 
-/-- **Tietze extension theorem** for real-valued continuous maps.
+/-- *Tietze extension theorem* for real-valued continuous maps.
 `ℝ` is a `TietzeExtension` space. -/
 instance Real.instTietzeExtension : TietzeExtension ℝ where
   exists_restrict_eq' _s hs f :=
@@ -521,7 +521,7 @@ instance Real.instTietzeExtension : TietzeExtension ℝ where
       fun _ ↦ (And.right ·)
 
 open NNReal in
-/-- **Tietze extension theorem** for nonnegative real-valued continuous maps.
+/-- *Tietze extension theorem* for nonnegative real-valued continuous maps.
 `ℝ≥0` is a `TietzeExtension` space. -/
 instance NNReal.instTietzeExtension : TietzeExtension ℝ≥0 :=
   .of_retract ⟨((↑) : ℝ≥0 → ℝ), by fun_prop⟩ ⟨Real.toNNReal, continuous_real_toNNReal⟩ <| by

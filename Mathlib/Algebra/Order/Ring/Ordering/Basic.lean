@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
@@ -19,7 +19,7 @@ We prove basic properties of (pre)orderings on rings.
 
 ## References
 
-- {cite "lam_1984"}[_An introduction to real algebra_, T.Y. Lam]
+* {cite "lam_1984"}[_An introduction to real algebra_, T.Y. Lam]
 -/
 
 @[expose] public section

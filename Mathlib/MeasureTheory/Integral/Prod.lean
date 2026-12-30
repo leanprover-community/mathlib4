@@ -433,14 +433,14 @@ theorem continuous_integral_integral :
   refine (continuous_ofReal.tendsto 0).comp ?_
   rw [← tendsto_iff_norm_sub_tendsto_zero]; exact tendsto_id
 
-/-- **Fubini's Theorem**: For integrable functions on `α × β`,
+/-- *Fubini's Theorem*: For integrable functions on `α × β`,
   the Bochner integral of `f` is equal to the iterated Bochner integral.
   `integrable_prod_iff` can be useful to show that the function in question in integrable.
   `MeasureTheory.Integrable.integral_prod_right` is useful to show that the inner integral
   of the right-hand side is integrable. -/
 theorem integral_prod (f : α × β → E) (hf : Integrable f (μ.prod ν)) :
     ∫ z, f z ∂μ.prod ν = ∫ x, ∫ y, f (x, y) ∂ν ∂μ := by
-  by_cases hE : CompleteSpace E; swap; · simp only [integral_of_not_completeSpace hE]
+  by_cases hE : CompleteSpace E; swap; · simp [integral_of_not_completeSpace hE]
   revert f
   apply Integrable.induction
   · intro c s hs h2s
@@ -458,19 +458,19 @@ theorem integral_prod (f : α × β → E) (hf : Integrable f (μ.prod ν)) :
     · apply integral_congr_ae
       filter_upwards [ae_ae_of_ae_prod hfg] with x hfgx using integral_congr_ae (ae_eq_symm hfgx)
 
-/-- Symmetric version of **Fubini's Theorem**: For integrable functions on `α × β`,
+/-- Symmetric version of *Fubini's Theorem*: For integrable functions on `α × β`,
   the Bochner integral of `f` is equal to the iterated Bochner integral.
   This version has the integrals on the right-hand side in the other order. -/
 theorem integral_prod_symm (f : α × β → E) (hf : Integrable f (μ.prod ν)) :
     ∫ z, f z ∂μ.prod ν = ∫ y, ∫ x, f (x, y) ∂μ ∂ν := by
   rw [← integral_prod_swap f]; exact integral_prod _ hf.swap
 
-/-- Reversed version of **Fubini's Theorem**. -/
+/-- Reversed version of *Fubini's Theorem*. -/
 theorem integral_integral {f : α → β → E} (hf : Integrable (uncurry f) (μ.prod ν)) :
     ∫ x, ∫ y, f x y ∂ν ∂μ = ∫ z, f z.1 z.2 ∂μ.prod ν :=
   (integral_prod _ hf).symm
 
-/-- Reversed version of **Fubini's Theorem** (symmetric version). -/
+/-- Reversed version of *Fubini's Theorem* (symmetric version). -/
 theorem integral_integral_symm {f : α → β → E} (hf : Integrable (uncurry f) (μ.prod ν)) :
     ∫ x, ∫ y, f x y ∂ν ∂μ = ∫ z, f z.2 z.1 ∂ν.prod μ :=
   (integral_prod_symm _ hf.swap).symm
@@ -501,7 +501,7 @@ lemma intervalIntegral_intervalIntegral_swap {F : ℝ → ℝ → E} {a b c d : 
   · simp_rw [intervalIntegral.intervalIntegral_eq_integral_uIoc]
   · rwa [← integrable_swap_iff, Measure.prod_restrict, ← Measure.volume_eq_prod, ← IntegrableOn]
 
-/-- **Fubini's Theorem** for set integrals. -/
+/-- *Fubini's Theorem* for set integrals. -/
 theorem setIntegral_prod (f : α × β → E) {s : Set α} {t : Set β}
     (hf : IntegrableOn f (s ×ˢ t) (μ.prod ν)) :
     ∫ z in s ×ˢ t, f z ∂μ.prod ν = ∫ x in s, ∫ y in t, f (x, y) ∂ν ∂μ := by
@@ -555,26 +555,28 @@ section ContinuousLinearMap
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {mE : MeasurableSpace E}
   [NormedAddCommGroup F] [NormedSpace ℝ F] {mF : MeasurableSpace F}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {μ : Measure E} [IsProbabilityMeasure μ] {ν : Measure F} [IsProbabilityMeasure ν]
-  {L : E × F →L[ℝ] G}
+  {μ : Measure E} {ν : Measure F} {L : E × F →L[ℝ] G}
 
-lemma integrable_continuousLinearMap_prod'
+lemma integrable_continuousLinearMap_prod' [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hLμ : Integrable (L.comp (.inl ℝ E F)) μ) (hLν : Integrable (L.comp (.inr ℝ E F)) ν) :
     Integrable L (μ.prod ν) := by
   change Integrable (fun v ↦ L v) (μ.prod ν)
   simp_rw [← L.comp_inl_add_comp_inr]
   exact (hLμ.comp_fst ν).add (hLν.comp_snd μ)
 
-lemma integrable_continuousLinearMap_prod (hμ : Integrable id μ) (hν : Integrable id ν) :
-    Integrable L (μ.prod ν) :=
+lemma integrable_continuousLinearMap_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (hμ : Integrable id μ) (hν : Integrable id ν) : Integrable L (μ.prod ν) :=
   integrable_continuousLinearMap_prod' (ContinuousLinearMap.integrable_comp _ hμ)
     (ContinuousLinearMap.integrable_comp _ hν)
 
-variable [CompleteSpace G]
+variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
 lemma integral_continuousLinearMap_prod'
     (hLμ : Integrable (L.comp (.inl ℝ E F)) μ) (hLν : Integrable (L.comp (.inr ℝ E F)) ν) :
     ∫ p, L p ∂(μ.prod ν) = ∫ x, L.comp (.inl ℝ E F) x ∂μ + ∫ y, L.comp (.inr ℝ E F) y ∂ν := by
+  by_cases hG : CompleteSpace G
+  swap
+  · simp [integral_of_not_completeSpace hG]
   simp_rw [← L.comp_inl_add_comp_inr]
   replace hLμ := ((memLp_one_iff_integrable.mpr hLμ).comp_fst ν).integrable le_rfl
   replace hLν := ((memLp_one_iff_integrable.mpr hLν).comp_snd μ).integrable le_rfl

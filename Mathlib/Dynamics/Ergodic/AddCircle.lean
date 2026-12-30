@@ -126,15 +126,26 @@ theorem ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero {s : Set 
         rw [← hI, nsmul_eq_mul, mul_comm, ENNReal.mul_div_mul_right _ _ (by aesop) (by simp)]
       _ ≤ (μ s + n j ^ 2 • ε j) / T' := by gcongr
 
-/-- If a null-measurable subset of the circle is almost invariant under rotation by a family of
-rational angles with denominators tending to infinity, then it must be almost empty or almost full.
--/
+/-- Let `u` be a family of points on the circle whose additive orders tend to infinity along a
+filter `l`. If a null-measurable subset of the circle is almost invariant under rotation by `u i`
+for frequently many `i` along `l`, then it must be almost empty or almost full. -/
+theorem ae_empty_or_univ_of_frequently_vadd_ae_eq_self {s : Set <| AddCircle T}
+    (hs : NullMeasurableSet s volume) {ι : Type*} {l : Filter ι} {u : ι → AddCircle T}
+    (hu₁ : ∃ᶠ i in l, u i +ᵥ s =ᵐ[volume] s) (hu₂ : Tendsto (addOrderOf ∘ u) l atTop) :
+    s =ᵐ[volume] (∅ : Set <| AddCircle T) ∨ s =ᵐ[volume] univ := by
+  have : (l ⊓ 𝓟 {i | u i +ᵥ s =ᵐ[volume] s}).NeBot := frequently_iff_neBot.mp hu₁
+  refine ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero hs
+    (l := l ⊓ 𝓟 {i | u i +ᵥ s =ᵐ[volume] s})
+    (tendsto_const_nhds.congr' ?_) (hu₂.mono_left inf_le_left)
+  refine eventually_inf_principal.mpr <| .of_forall fun i hi ↦ ?_
+  simp [measure_symmDiff_eq_zero_iff.mpr (show u i +ᵥ s =ᵐ[volume] s from hi)]
+
+@[deprecated ae_empty_or_univ_of_frequently_vadd_ae_eq_self +typeChanged (since := "2026-12-28")]
 theorem ae_empty_or_univ_of_forall_vadd_ae_eq_self {s : Set <| AddCircle T}
     (hs : NullMeasurableSet s volume) {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → AddCircle T}
     (hu₁ : ∀ i, u i +ᵥ s =ᵐ[volume] s) (hu₂ : Tendsto (addOrderOf ∘ u) l atTop) :
     s =ᵐ[volume] (∅ : Set <| AddCircle T) ∨ s =ᵐ[volume] univ :=
-  ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero hs
-    (by simp [measure_symmDiff_eq_zero_iff.mpr (hu₁ _)]) hu₂
+  ae_empty_or_univ_of_frequently_vadd_ae_eq_self hs (.of_forall hu₁) hu₂
 
 theorem ergodic_zsmul {n : ℤ} (hn : 1 < |n|) : Ergodic fun y : AddCircle T => n • y :=
   Ergodic.of_preimage_eq (measurePreserving_zsmul volume (abs_pos.mp <| lt_trans zero_lt_one hn))
@@ -153,7 +164,7 @@ theorem ergodic_zsmul {n : ℤ} (hn : 1 < |n|) : Ergodic fun y : AddCircle T => 
       have hu₂ : Tendsto (fun j => addOrderOf <| u j) atTop atTop := by
         simp_rw [hu₀]; exact tendsto_pow_atTop_atTop_of_one_lt hn
       rw [eventuallyEmptyOrUniv_iff']
-      exact ae_empty_or_univ_of_forall_vadd_ae_eq_self hs.nullMeasurableSet hu₁ hu₂
+      exact ae_empty_or_univ_of_frequently_vadd_ae_eq_self hs.nullMeasurableSet (.of_forall hu₁) hu₂
 
 theorem ergodic_nsmul {n : ℕ} (hn : 1 < n) : Ergodic fun y : AddCircle T => n • y :=
   ergodic_zsmul (by simp [hn] : 1 < |(n : ℤ)|)

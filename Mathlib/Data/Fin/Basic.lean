@@ -73,8 +73,7 @@ lemma size_positive : Fin n → 0 < n := Fin.pos
 lemma size_positive' [Nonempty (Fin n)] : 0 < n :=
   ‹Nonempty (Fin n)›.elim Fin.pos
 
-protected theorem prop (a : Fin n) : a.val < n :=
-  a.isLt
+@[deprecated (since := "2026-12-25")] protected alias prop := isLt
 
 lemma lt_last_iff_ne_last {a : Fin (n + 1)} : a < last n ↔ a ≠ last n := by
   simp [Fin.lt_iff_le_and_ne, le_last]
@@ -353,7 +352,7 @@ lemma one_le_of_ne_zero {n : ℕ} {k : Fin n} :
   intro hk
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   cases n with
-  | zero => simp only [Fin.isValue, Fin.zero_le]
+  | zero => simp
   | succ n => rwa [Fin.le_iff_val_le_val, Fin.val_one, Nat.one_le_iff_ne_zero, val_ne_zero_iff]
 
 lemma val_sub_one_of_ne_zero {i : Fin n} :

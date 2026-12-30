@@ -118,7 +118,7 @@ theorem le_mul_ediam_image (hf : AntilipschitzWith K f) (s : Set X) :
   (ediam_mono (subset_preimage_image _ _)).trans (hf.ediam_preimage_le (f '' s))
 
 protected theorem id : AntilipschitzWith 1 (id : X → X) := fun x y => by
-  simp only [ENNReal.coe_one, one_mul, id, le_refl]
+  simp [id]
 
 theorem comp {Kg : ℝ≥0} {g : Y → Z} (hg : AntilipschitzWith Kg g) {Kf : ℝ≥0} {f : X → Y}
     (hf : AntilipschitzWith Kf f) : AntilipschitzWith (Kf * Kg) (g ∘ f) := fun x y =>
@@ -199,7 +199,7 @@ theorem subtypeVal (s : Set X) : AntilipschitzWith 1 ((↑) : s → X) :=
 
 @[nontriviality]
 theorem of_subsingleton [Subsingleton X] {K : ℝ≥0} : AntilipschitzWith K f := fun x y => by
-  simp only [Subsingleton.elim x y, edist_self, zero_le]
+  simp [Subsingleton.elim x y]
 
 /-- If `f : X → Y` is `0`-antilipschitz, then `X` is a `subsingleton`. -/
 protected theorem subsingleton {X Y} [EMetricSpace X] [PseudoEMetricSpace Y] {f : X → Y}

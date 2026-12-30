@@ -103,7 +103,7 @@ private lemma card_mahlerMeasure (n : ℕ) (B : ℝ≥0) :
     grind
   exact ⟨h_finite.subset h_subset, Set.ncard_le_ncard h_subset h_finite⟩
 
-/-- **Northcott's Theorem:** the set of integer polynomials of degree at most `n` and
+/-- *Northcott's Theorem:* the set of integer polynomials of degree at most `n` and
 Mahler measure at most `B` is finite. -/
 theorem finite_mahlerMeasure_le (n : ℕ) (B : ℝ≥0) :
     Set.Finite {p : ℤ[X] | p.natDegree ≤ n ∧ (p.map (castRingHom ℂ)).mahlerMeasure ≤ B} :=

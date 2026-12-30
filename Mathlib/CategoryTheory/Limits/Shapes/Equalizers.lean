@@ -204,6 +204,7 @@ def parallelPairObj (X Y : C) (x : WalkingParallelPair) : C :=
 variable [Category.{v} C]
 
 /-- Implementation of `parallelPair`, do not use directly. -/
+@[implicit_reducible]
 def parallelPairHom (f g : X ⟶ Y) {x y : WalkingParallelPair} (h : x ⟶ y) :
     parallelPairObj X Y x ⟶ parallelPairObj X Y y :=
   match h with
@@ -471,7 +472,7 @@ This is a special case of `IsColimit.homIso'`, often useful to construct adjunct
 -/]
 def Fork.IsLimit.homIso {X Y : C} {f g : X ⟶ Y} {t : Fork f g} (ht : IsLimit t) (Z : C) :
     (Z ⟶ t.pt) ≃ { h : Z ⟶ X // h ≫ f = h ≫ g } where
-  toFun k := ⟨k ≫ t.ι, by simp only [Category.assoc, t.condition]⟩
+  toFun k := ⟨k ≫ t.ι, by simp [t.condition]⟩
   invFun h := (Fork.IsLimit.lift' ht _ h.prop).val
   left_inv _ := Fork.IsLimit.hom_ext ht (Fork.IsLimit.lift' _ _ _).prop
   right_inv _ := Subtype.ext (Fork.IsLimit.lift' ht _ _).prop
@@ -979,7 +980,7 @@ variable {C} [IsSplitMono f]
 /-- A split mono `f` equalizes `(retraction f ≫ f)` and `(𝟙 Y)`.
 Here we build the cone, and show in `isSplitMonoEqualizes` that it is a limit cone.
 -/
-@[to_dual (attr := simps (rhsMd := default))
+@[to_dual (attr := simps (rhsMd := default), implicit_reducible)
 /-- A split epi `f` coequalizes `(f ≫ section_ f)` and `(𝟙 X)`.
 Here we build the cocone, and show in `isSplitEpiCoequalizes` that it is a colimit cocone.
 -/]
@@ -990,7 +991,6 @@ noncomputable def coneOfIsSplitMono : Fork (𝟙 Y) (retraction f ≫ f) :=
 theorem coneOfIsSplitMono_ι : (coneOfIsSplitMono f).ι = f :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A split mono `f` equalizes `(retraction f ≫ f)` and `(𝟙 Y)`. -/
 @[to_dual /-- A split epi `f` coequalizes `(f ≫ section_ f)` and `(𝟙 X)`. -/]
 noncomputable def isSplitMonoEqualizes {X Y : C} (f : X ⟶ Y) [IsSplitMono f] :
