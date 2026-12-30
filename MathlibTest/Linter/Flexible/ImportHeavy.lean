@@ -211,7 +211,7 @@ example {a b : Nat} (h : a + b = a + (b + 1)) : a + b = b + a + 0 + 1 := by
   abel_nf
   assumption
 
--- So are `abel_nf!` and `group`.
+-- So are `abel_nf!` and `group_nf`.
 set_option warn.abelTransparency false in
 #guard_msgs in
 example {a b : Nat} (h : a + b = a + (b + 1)) : a + b = b + a + 0 + 1 := by
@@ -219,10 +219,16 @@ example {a b : Nat} (h : a + b = a + (b + 1)) : a + b = b + a + 0 + 1 := by
   abel_nf!
   assumption
 
+-- This test used to run `group at h ⊢` on the goal in `ℕ` above. That is outdated: the old `group`
+-- ended in `ring_nf`, so it also normalised commutative semirings such as `ℕ`, and it took a
+-- location. `group` now closes equations in a `Group` and takes no location; the tactic which
+-- leaves a normal form, and so stops the linter, is `group_nf`, which only rewrites expressions in
+-- a `Group`. It writes exponents in `ℤ`, hence `a ^ (2 : ℤ)`.
 #guard_msgs in
-example {a b : Nat} (h : a + b = a + (b + 1)) : a + b = b + a + 0 + 1 := by
+example {G : Type*} [Group G] (P : G → Prop) (a b : G) (h : P (a ^ (2 : ℤ))) :
+    P (a * b * b⁻¹ * a) ∧ True := by
   simp
-  group at h ⊢
+  group_nf
   assumption
 
 #guard_msgs in

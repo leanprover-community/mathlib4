@@ -308,6 +308,7 @@ def stoppers : Std.HashSet Name :=
     `Mathlib.Tactic.RingNF.ringNF,
     `Mathlib.Tactic.RingNF.tacticRing_nf!__,
     `Mathlib.Tactic.Group.group,
+    `Mathlib.Tactic.Group.GroupNF.groupNF,
     `Mathlib.Tactic.FieldSimp.fieldSimp,
     `Mathlib.Tactic.FieldSimp.field,
     `finiteness_nonterminal,

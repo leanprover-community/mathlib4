@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Algebra.Notation.Bracket
+public import Mathlib.Tactic.Attr.Register
 
 /-!
 # The bracket on a group given by commutator.
@@ -41,7 +42,7 @@ end addCommutatorElement
 
 open scoped commutatorElement
 
-@[to_additive]
+@[to_additive, group_simps]
 theorem commutatorElement_def {G : Type*} [Group G] (g₁ g₂ : G) :
     ⁅g₁, g₂⁆ = g₁ * g₂ * g₁⁻¹ * g₂⁻¹ :=
   rfl
