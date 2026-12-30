@@ -78,7 +78,7 @@ theorem tendsto_order_genFun_term_atTop_nhds_top (f : ℕ → ℕ → R) (i : �
   norm_cast
   grind
 
-/-- Term for part $i$ of the generating function associated with character $f(i, c)$ for partition
+/-- Term for part `i` of the generating function associated with character `f(i, c)` for partition
 functions. -/
 def genFunTerm (f : ℕ → ℕ → R) (i : ℕ) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ if n ≠ 0 ∧ i ∣ n then f i (n / i) else 0

@@ -18,9 +18,9 @@ Statements about a single morphism `f` should assume `[IsFinite f] [Etale f]`.
 
 ## Main definitions and results
 
-- `AlgebraicGeometry.finiteEtale`: The morphism property of finite étale morphisms.
-- `AlgebraicGeometry.Scheme.FiniteEtale`: The category of schemes finite étale over a scheme `X`.
-- `AlgebraicGeometry.mono_iff_isOpenImmersion_and_isClosedImmersion`: A finite étale morphism is a
+* `AlgebraicGeometry.finiteEtale`: The morphism property of finite étale morphisms.
+* `AlgebraicGeometry.Scheme.FiniteEtale`: The category of schemes finite étale over a scheme `X`.
+* `AlgebraicGeometry.mono_iff_isOpenImmersion_and_isClosedImmersion`: A finite étale morphism is a
   monomorphism if and only if it is an open and closed immersion.
 -/
 

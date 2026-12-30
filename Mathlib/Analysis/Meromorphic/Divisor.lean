@@ -540,7 +540,7 @@ theorem divisor_sphere_comp_sub_const_eq_divisor_sphere {c : 𝕜} {R : ℝ} {f 
 
 open Finset in
 /--
-**Pole divisor of a polynomial expression**: the pole divisor of `Σ_{j≤d} a j * f ^ j` is bounded by
+*Pole divisor of a polynomial expression*: the pole divisor of `Σ_{j≤d} a j * f ^ j` is bounded by
 the sum of the pole divisors of the coefficients plus `d` times the pole divisor of `f`. Note the
 factor `d` (and not `Σ_{j≤d} j`).
 -/
@@ -562,7 +562,7 @@ theorem negPart_divisor_sum_mul_pow_le {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 →
 
 open Finset in
 /--
-**Pole divisor of a monic polynomial in `f`**: `d` times the pole divisor of `f` is bounded by the
+*Pole divisor of a monic polynomial in `f`*: `d` times the pole divisor of `f` is bounded by the
 pole divisor of `f ^ d + Σ_{j<d} a j * f ^ j` plus `d` times the sum of the pole divisors of the
 coefficients.
 

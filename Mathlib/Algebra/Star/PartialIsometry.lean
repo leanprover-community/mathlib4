@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Star.Unitary
 /-! # Partial isometries on ⋆-rings
 
 In this file we define partial isometries on ⋆-rings.
-An element `x` is a *star partial isometry* (`IsStarPartialIsometry`) when `x * star x * x = x`.
+An element `x` is a _star partial isometry_ (`IsStarPartialIsometry`) when `x * star x * x = x`.
 
 In a ⋆-ring with a proper star, a partial isometry `x` is equivalent to `star x * x`
 being a star projection.
@@ -23,7 +23,7 @@ of equivalences for idempotent elements. -/
 
 public section
 
-/-- An element `x` is a *star partial isometry* when `x * star x * x = x`.
+/-- An element `x` is a _star partial isometry_ when `x * star x * x = x`.
 
 This is equivalent to `star x * x` being a star projection
 (see `isStarPartialIsometry_iff_isStarProjection_star_mul_self` and
