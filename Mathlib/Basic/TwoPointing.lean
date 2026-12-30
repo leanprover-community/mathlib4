@@ -10,9 +10,6 @@ public import Mathlib.Basic.Nonempty
 public import Mathlib.Basic.Nontrivial.Defs
 public import Mathlib.Tactic.Simps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Two-pointings
 

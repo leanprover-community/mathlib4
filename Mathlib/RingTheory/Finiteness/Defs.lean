@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Algebraize
 
 import Mathlib.Data.Set.Finite.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness conditions in commutative algebra
 
@@ -36,8 +33,6 @@ finite generation in the group theory folder.
 @[expose] public section
 
 assert_not_exists Module.Basis Ideal.radical Matrix Subalgebra
-
-open Function (Surjective)
 
 namespace Submodule
 

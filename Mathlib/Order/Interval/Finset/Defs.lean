@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally finite orders
 
@@ -458,7 +455,7 @@ end Lattice
 end Finset
 
 namespace Mathlib.Meta
-open Lean Elab Term Meta Batteries.ExtendedBinder
+open Lean Elab Term
 
 /--
 Elaborate set builder notation for `Finset`.

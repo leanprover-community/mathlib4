@@ -9,9 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.Action.End
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Composing modules with a ring hom
 
@@ -28,8 +25,6 @@ semimodule, module, vector space
 @[expose] public section
 
 assert_not_exists Field Invertible Multiset Pi.single_smul₀ Set.indicator
-
-open Function
 
 universe u v
 

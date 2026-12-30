@@ -9,9 +9,6 @@ public meta import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `norm_num` extension for `Nat.fib`
 
 This `norm_num` extension uses a strategy parallel to that of `Nat.fastFib`, but it instead
@@ -22,7 +19,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq Lean Elab.Tactic
+open Lean
+open scoped Qq
 open Nat
 
 /-- Auxiliary definition for `proveFib` extension. -/

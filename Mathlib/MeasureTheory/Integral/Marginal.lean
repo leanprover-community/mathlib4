@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Marginals of multivariate functions
 
@@ -60,7 +57,7 @@ since there is no well-behaved measure on the domain of `f`.
 @[expose] public section
 
 open scoped ENNReal
-open Function Equiv Finset
+open Function Finset
 
 noncomputable section
 

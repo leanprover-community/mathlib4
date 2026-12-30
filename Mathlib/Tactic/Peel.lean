@@ -10,9 +10,6 @@ public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Order.Filter.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `peel` tactic
 
@@ -31,7 +28,7 @@ may be paired with any of the other features of `peel`.
 public meta section
 
 namespace Mathlib.Tactic.Peel
-open Lean Expr Meta Elab Tactic
+open Lean Meta Elab Tactic
 
 /--
 Peels matching quantifiers off of a given term and the goal and introduces the relevant variables.

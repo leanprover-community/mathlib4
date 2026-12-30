@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fourier Coefficients of Polynomials
 
@@ -34,7 +31,7 @@ coefficients match Fourier coefficients and prove Parseval's identity for polyno
   square of the polynomial.
 -/
 
-open Complex MeasureTheory Set AddCircle
+open MeasureTheory AddCircle
 open scoped Real
 
 namespace Polynomial
@@ -93,7 +90,7 @@ theorem fourierCoeff_toAddCircle_eq_zero_of_lt_zero (n : ℤ) (hn : n < 0) :
     AddCircle.fourierCoeff (T := 2 * π) p.toAddCircle n = 0 := by
   simp [fourierCoeff_toAddCircle, hn]
 
-/-- **Parseval's Identity** for polynomials -/
+/-- *Parseval's Identity* for polynomials -/
 theorem sum_sq_norm_coeff_eq_circleAverage : ∑ i ∈ p.support, ‖p.coeff i‖ ^ 2 =
     Real.circleAverage (fun θ ↦ ‖p.eval θ‖ ^ 2) 0 1 := by
   -- Rewrite coefficients as Fourier coefficients

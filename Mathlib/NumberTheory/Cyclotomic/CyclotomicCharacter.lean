@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 import Mathlib.RingTheory.RootsOfUnity.Minpoly
 import Mathlib.Topology.Algebra.Group.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The cyclotomic character
 
@@ -343,7 +340,7 @@ lemma cyclotomicCharacter.continuous (p : ℕ) [Fact p.Prime]
   refine Continuous.of_coeHom_comp ?_
   apply continuous_of_continuousAt_one
   rw [ContinuousAt, map_one, (galGroupBasis K L).nhds_one_hasBasis.tendsto_iff
-    (Metric.nhds_basis_ball (α := ℤ_[p]) (x := 1))]
+    (Metric.nhds_basis_ball (X := ℤ_[p]) (x := 1))]
   intro ε hε
   obtain ⟨k, hk', hk⟩ : ∃ k : ℕ, k ≠ 0 ∧ p ^ (-k : ℤ) < ε := by
     obtain ⟨k, hk⟩ := PadicInt.exists_pow_neg_lt p hε

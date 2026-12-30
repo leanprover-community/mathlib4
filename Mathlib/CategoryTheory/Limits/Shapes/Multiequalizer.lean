@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.ConeCategory
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multi-(co)equalizers
 
@@ -168,7 +165,7 @@ lemma functor_ext {C : Type*} [Category* C] {F G : WalkingMulticospan J ⥤ C}
     F = G :=
   Functor.ext_of_iso
     (functorExt (fun _ ↦ eqToIso (left _)) (fun _ ↦ eqToIso (right _)) wl wr)
-    (by rintro (_ | _) <;> cat_disch) (by rintro (_ | _) <;> cat_disch)
+    (by rintro (- | -) <;> cat_disch) (by rintro (- | -) <;> cat_disch)
 
 end WalkingMulticospan
 
@@ -553,7 +550,7 @@ def ofι {J : MulticospanShape.{w, w'}} (I : MulticospanIndex J C)
         | WalkingMulticospan.left _ => ι _
         | WalkingMulticospan.right b => ι (J.fst b) ≫ I.fst b
       naturality := by
-        rintro (_ | _) (_ | _) (_ | _ | _) <;> simp [w] }
+        rintro (- | -) (- | -) (- | - | -) <;> simp [w] }
 
 @[simp]
 lemma ι_ofι {J : MulticospanShape.{w, w'}} (I : MulticospanIndex J C)
@@ -602,7 +599,7 @@ variable {K}
 lemma IsLimit.hom_ext (hK : IsLimit K) {T : C} {f g : T ⟶ K.pt}
     (h : ∀ a, f ≫ K.ι a = g ≫ K.ι a) : f = g := by
   apply hK.hom_ext
-  rintro (_ | b)
+  rintro (- | b)
   · apply h
   · dsimp
     rw [app_right_eq_ι_comp_fst, reassoc_of% h]
@@ -822,7 +819,7 @@ def ofπ {J : MultispanShape.{w, w'}} (I : MultispanIndex J C)
         | WalkingMultispan.left a => I.fst a ≫ π _
         | WalkingMultispan.right _ => π _
       naturality := by
-        rintro (_ | _) (_ | _) (_ | _ | _) <;> simp [w] }
+        rintro (- | -) (- | -) (- | - | -) <;> simp [w] }
 
 @[reassoc (attr := simp)]
 theorem condition (a) : I.fst a ≫ K.π (J.fst a) = I.snd a ≫ K.π (J.snd a) := by
@@ -853,7 +850,7 @@ variable {K}
 lemma IsColimit.hom_ext (hK : IsColimit K) {T : C} {f g : K.pt ⟶ T}
     (h : ∀ a, K.π a ≫ f = K.π a ≫ g) : f = g := by
   apply hK.hom_ext
-  rintro (_ | _) <;> simp [h]
+  rintro (- | -) <;> simp [h]
 
 /-- Constructor for morphisms from the point of a colimit multicofork. -/
 def IsColimit.desc (hK : IsColimit K) {T : C} (k : ∀ a, I.right a ⟶ T)

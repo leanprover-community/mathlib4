@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
 import Mathlib.CategoryTheory.Adjunction.ParametrizedLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closed braided monoidal categories
 
@@ -23,7 +20,7 @@ public section
 
 namespace CategoryTheory
 
-open Category MonoidalCategory Limits
+open MonoidalCategory Limits
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 

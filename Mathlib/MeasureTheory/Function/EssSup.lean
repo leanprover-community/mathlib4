@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Filter.ENNReal
 public import Mathlib.Probability.UniformOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Essential supremum and infimum
 
@@ -34,7 +31,7 @@ sense). We do not define that quantity here, which is simply the supremum of a m
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory Set TopologicalSpace
+open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal NNReal
 
 variable {α β : Type*} {m : MeasurableSpace α} {μ ν : Measure α}

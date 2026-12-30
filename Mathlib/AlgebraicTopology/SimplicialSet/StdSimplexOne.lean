@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
 import Mathlib.AlgebraicTopology.SimplexCategory.ToMkOne
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplices in `Δ[1]`
 
@@ -22,8 +19,6 @@ for any `n : ℕ`.
 @[expose] public section
 
 universe u
-
-open CategoryTheory
 
 open scoped Simplicial
 

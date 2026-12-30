@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Rayleigh quotient
 
@@ -45,8 +42,6 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
-
-open scoped NNReal
 
 open Module.End Metric RCLike InnerProductSpace
 

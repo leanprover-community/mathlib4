@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.List.Infix
 public import Mathlib.Data.Multiset.Dedup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preparations for defining operations on `Finset`.
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Tactic.NormNum.Prime  -- shake: keep (`Nat.Prime` extension for `deriveBool`)
 public import Mathlib.Tactic.Primality.Lucas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Primality certificates
 
@@ -19,7 +16,8 @@ The type of primality certificates and the certifier that constructs a `Nat.Prim
 
 public meta section
 
-open Lean Meta Qq
+open Lean
+open scoped Qq
 
 namespace Mathlib.Tactic.Primality
 

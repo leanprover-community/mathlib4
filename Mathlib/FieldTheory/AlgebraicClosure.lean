@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Normal.Closure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relative Algebraic Closure
 
@@ -25,7 +22,7 @@ In this file we construct the relative algebraic closure of a field extension.
 @[expose] public section
 noncomputable section
 
-open Polynomial IntermediateField Field
+open Polynomial IntermediateField
 
 variable (F E : Type*) [Field F] [Field E] [Algebra F E]
 variable {K : Type*} [Field K] [Algebra F K]

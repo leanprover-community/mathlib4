@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normalization of 2-morphisms in bicategories
 
@@ -21,7 +18,7 @@ This file provides the implementation of the normalization given in
 
 public meta section
 
-open Lean Meta Elab Qq
+open scoped Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike Bicategory
 
 namespace Mathlib.Tactic.Bicategory
@@ -159,8 +156,6 @@ theorem eval_bicategoricalComp
   simp [e_η, e_θ, e_αθ, e_ηαθ]
 
 end
-
-open Mor₂Iso
 
 instance : MkEvalComp BicategoryM where
   mkEvalCompNilNil α β := do

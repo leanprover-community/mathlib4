@@ -9,9 +9,6 @@ public meta import Lean.Elab.Command
 public meta import Lean.Elab.Tactic.Conv.Basic
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional conversion tactics
 
@@ -121,7 +118,7 @@ syntax (name := dischargeConv) "discharge" (" => " tacticSeq)? : conv
 /-- Use `refine` in `conv` mode. -/
 macro (name := refineConv) "refine " e:term : conv => `(conv| tactic => refine $e)
 
-open Elab Tactic
+open Elab
 /--
 The command `#conv tac => e` will run a conv tactic `tac` on `e`, and display the resulting
 expression (discarding the proof).

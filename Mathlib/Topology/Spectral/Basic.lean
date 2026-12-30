@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Sober
 public import Mathlib.Topology.Spectral.Prespectral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spectral spaces
 
@@ -28,8 +25,6 @@ subsets form an open basis. Prime spectra of commutative semirings are spectral 
 -/
 
 public section
-
-open Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 

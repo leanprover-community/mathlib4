@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further results on (semi)linear equivalences.
 -/
@@ -184,9 +181,9 @@ namespace Module
 /-- `g : R ≃+* S` is `R`-linear when the module structure on `S` is `Module.compHom S g` . -/
 @[simps]
 def compHom.toLinearEquiv {R S : Type*} [Semiring R] [Semiring S] (g : R ≃+* S) :
-    haveI := compHom S (↑g : R →+* S)
+    haveI := compHom S g.toRingHom
     R ≃ₗ[R] S :=
-  letI := compHom S (↑g : R →+* S)
+  letI := compHom S g.toRingHom
   { g with
     toFun := (g : R → S)
     invFun := (g.symm : S → R)
@@ -648,8 +645,6 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
 variable [Module R M] [Module R M₂] [Module R M₃]
-
-open LinearMap
 
 /-- Multiplying by a unit `a` of the ring `R` is a linear equivalence. -/
 def smulOfUnit (a : Rˣ) : M ≃ₗ[R] M :=

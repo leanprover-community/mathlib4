@@ -13,9 +13,6 @@ public import Mathlib.Order.Fin.Finset
 import Mathlib.Order.Fin.SuccAboveOrderIso
 import Mathlib.Order.Preorder.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The standard simplex
 
@@ -29,7 +26,8 @@ for their boundaries `∂Δ[n]` and horns `Λ[n, i]`.
 
 universe u
 
-open CategoryTheory Limits Simplicial Opposite
+open CategoryTheory Limits Opposite
+open scoped Simplicial
 
 namespace SSet
 
@@ -49,7 +47,7 @@ instance {n} : Inhabited (SSet.Truncated n) :=
 
 namespace stdSimplex
 
-open Finset Opposite SimplexCategory
+open SimplexCategory
 
 /-- The functor `stdSimplex : SimplexCategory ⥤ SSet` is fully faithful. -/
 abbrev fullyFaithful : stdSimplex.{u}.FullyFaithful :=
@@ -131,6 +129,14 @@ lemma σ_objEquiv_symm_apply
     dsimp% (stdSimplex.{u}.obj _).σ i (objEquiv.symm f) =
       (objEquiv (n := m) (m := op ⦋n + 1⦌)).symm (SimplexCategory.σ i ≫ f) := rfl
 
+lemma δ_app_apply
+    {n m : ℕ} (i : Fin (n + 2)) (x : Δ[n] _⦋m⦌) (j : Fin (m + 1)) :
+    (stdSimplex.{u}.δ i).app (op ⦋m⦌) x j = Fin.succAbove i (x j) := rfl
+
+lemma σ_app_apply
+    {n m : ℕ} (i : Fin (n + 1)) (x : Δ[n + 1] _⦋m⦌) (j : Fin (m + 1)) :
+    (stdSimplex.{u}.σ i).app (op ⦋m⦌) x j = Fin.predAbove i (x j) := rfl
+
 /-- Constructor for simplices of the standard simplex which takes a `OrderHom` as an input. -/
 abbrev objMk {n : SimplexCategory} {m : SimplexCategoryᵒᵖ}
     (f : Fin (len m.unop + 1) →o Fin (n.len + 1)) :
@@ -186,7 +192,6 @@ lemma _root_.SSet.yonedaEquiv_const {X : SSet.{u}} (x : X _⦋0⦌) :
     yonedaEquiv (const x : Δ[0] ⟶ X) = x := by
   simp [yonedaEquiv, uliftYonedaEquiv]
 
-@[simp]
 lemma _root_.SSet.yonedaEquiv_symm_zero {X : SSet.{u}} (x : X _⦋0⦌) :
     yonedaEquiv.symm x = const x := by
   apply yonedaEquiv.injective
@@ -206,7 +211,7 @@ lemma yonedaEquiv_symm_stdSimplex_id (n : SimplexCategory) :
     yonedaEquiv.symm (SSet.stdSimplex.objEquiv.symm (β := n ⟶ _) (𝟙 n)) = 𝟙 (stdSimplex.obj n) :=
   yonedaEquiv.symm_apply_eq.mpr rfl
 
-open Finset Opposite SimplexCategory
+open Finset SimplexCategory
 
 @[simp]
 lemma yonedaEquiv_symm_app_objEquiv_symm {X : SSet.{u}} {n : SimplexCategory}
@@ -222,6 +227,12 @@ lemma opObjEquiv_yonedaEquiv_const {X : SSet.{u}} {n : SimplexCategory} (x : X.o
 lemma opObjEquiv_symm_yonedaEquiv_const {X : SSet.{u}} {n : SimplexCategory} (x : X _⦋0⦌) :
     (opObjEquiv (n := op n)).symm (yonedaEquiv (const x)) =
       yonedaEquiv (const (opObjEquiv.symm x)) := rfl
+
+lemma yonedaEquiv_δ_apply {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
+    yonedaEquiv (stdSimplex.{u}.δ i) j = i.succAbove j := rfl
+
+lemma yonedaEquiv_σ_apply {n : ℕ} (i : Fin (n + 1)) (j : Fin (n + 2)) :
+    yonedaEquiv (stdSimplex.{u}.σ i) j = i.predAbove j := rfl
 
 namespace stdSimplex
 
@@ -280,7 +291,7 @@ def triangle {n : ℕ} (a b c : Fin (n + 1)) (hab : a ≤ b) (hbc : b ≤ c) : �
   rw [Fin.monotone_iff_le_succ]
   simp only [unop_op, len_mk, Fin.forall_fin_two]
   dsimp
-  simp only [*, true_and]
+  simp [*]
 
 lemma coe_triangle_down_toOrderHom {n : ℕ} (a b c : Fin (n + 1)) (hab : a ≤ b) (hbc : b ≤ c) :
     ↑(triangle a b c hab hbc).down.toOrderHom = ![a, b, c] :=
@@ -341,11 +352,13 @@ lemma yonedaEquiv_symm_naturality_left {X : SSet} {m n : SimplexCategory}
     stdSimplex.map f ≫ yonedaEquiv.symm g = yonedaEquiv.symm (X.map f.op g) := by
   rw [yonedaEquiv.eq_symm_apply, ← yonedaEquiv_naturality, yonedaEquiv.apply_symm_apply]
 
+@[reassoc]
 lemma stdSimplex.δ_comp_yonedaEquiv_symm
     {X : SSet.{u}} {n : ℕ} (x : X _⦋n + 1⦌) (i : Fin (n + 2)) :
     stdSimplex.δ i ≫ yonedaEquiv.symm x = yonedaEquiv.symm (X.δ i x) :=
   yonedaEquiv_symm_naturality_left ..
 
+@[reassoc]
 lemma stdSimplex.σ_comp_yonedaEquiv_symm
     {X : SSet.{u}} {n : ℕ} (x : X _⦋n⦌) (i : Fin (n + 1)) :
     stdSimplex.σ i ≫ yonedaEquiv.symm x = yonedaEquiv.symm (X.σ i x) :=
@@ -704,7 +717,7 @@ between `Fin (d + 1)` and the corresponding subset of `Fin (n + 1)` of cardinali
       apply h
       obtain h'' | h'' := (monotone_apply x.val h'.le).lt_or_eq
       · assumption
-      · simp only [this h'', lt_self_iff_false] at h'
+      · simp [this h''] at h'
     · intro h
       exact monotone_apply _ h
 
@@ -746,7 +759,7 @@ lemma hasDimensionLT_face {n : ℕ} (S : Finset (Fin (n + 1)))
     (d : ℕ) (hd : S.card ≤ d) :
     HasDimensionLT (face.{u} S) d := by
   generalize hm : S.card = m
-  obtain _ | m := m
+  obtain - | m := m
   · obtain rfl : S = ∅ := by rwa [← Finset.card_eq_zero]
     rw [face_empty]
     infer_instance
@@ -809,8 +822,7 @@ def opIso (n : SimplexCategory) :
     ext g
     refine stdSimplex.ext _ _ (fun i ↦ ?_)
     dsimp
-    rw [stdSimplex.opObjEquiv_apply, op_map]
-    erw [Equiv.apply_symm_apply]
+    rw [stdSimplex.opObjEquiv_apply, op_map, Equiv.apply_symm_apply]
     dsimp
     rw [map_rev_map_op_apply]
     aesop)
@@ -827,8 +839,6 @@ lemma mem_ofSimplex_obj_iff {X : SSet.{u}} {n m : ℕ} (x : X _⦋n⦌) (y : X _
 end stdSimplex
 
 section Examples
-
-open Simplicial
 
 /-- The simplicial circle. -/
 noncomputable def S1 : SSet :=

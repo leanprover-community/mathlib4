@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modular character of a locally compact group
 
@@ -31,7 +28,6 @@ TODO: Show that the character is continuous.
 
 @[expose] public section
 
-open MeasureTheory
 open scoped NNReal
 
 namespace MeasureTheory

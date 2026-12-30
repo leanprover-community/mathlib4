@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Topology.Algebra.Group.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous Monoid Homs
 

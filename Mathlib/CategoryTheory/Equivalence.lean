@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.Tactic.CategoryTheory.Slice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence of categories
 
@@ -63,7 +60,7 @@ We write `C ≌ D` (`\backcong`, not to be confused with `≅`/`\cong`) for a bu
 
 namespace CategoryTheory
 
-open CategoryTheory.Functor NatIso Category
+open CategoryTheory.Functor Category
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -259,7 +256,7 @@ theorem counit_app_functor (e : C ≌ D) (X : C) :
   simpa using Iso.hom_comp_eq_id (e.functor.mapIso (e.unitIso.app X)) (f := e.counit.app _)
 
 /-- The other triangle equality. The proof follows the following proof in Globular:
-  http://globular.science/1905.001 -/
+  {url}`http://globular.science/1905.001` -/
 @[to_dual (attr := reassoc (attr := simp)) inverse_counitInv_comp]
 theorem unit_inverse_comp (e : C ≌ D) (Y : D) :
     dsimp% e.unit.app (e.inverse.obj Y) ≫ e.inverse.map (e.counit.app Y) = 𝟙 (e.inverse.obj Y) := by
@@ -316,7 +313,7 @@ variable {F : C ⥤ D} {G : D ⥤ C} (η : 𝟭 C ≅ F ⋙ G) (ε : G ⋙ F ≅
 /-- If `η : 𝟭 C ≅ F ⋙ G` is part of a (not necessarily half-adjoint) equivalence, we can upgrade it
 to a refined natural isomorphism `adjointifyη η : 𝟭 C ≅ F ⋙ G` which exhibits the properties
 required for a half-adjoint equivalence. See `Equivalence.mk`. -/
-def adjointifyη : 𝟭 C ≅ F ⋙ G := by
+def adjointifyη : 𝟭 C ≅ F ⋙ G :=
   calc
     𝟭 C ≅ F ⋙ G := η
     _ ≅ F ⋙ 𝟭 D ⋙ G := isoWhiskerLeft F (leftUnitor G).symm

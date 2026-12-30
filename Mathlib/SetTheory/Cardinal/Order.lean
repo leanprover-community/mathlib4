@@ -14,9 +14,6 @@ public import Mathlib.SetTheory.Cardinal.SchroederBernstein
 
 import Mathlib.Order.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order on cardinal numbers
 
@@ -323,7 +320,7 @@ theorem self_le_power (a : Cardinal) {b : Cardinal} (hb : 1 ≤ b) : a ≤ a ^ b
   · convert power_le_power_left ha hb
     exact (power_one a).symm
 
-/-- **Cantor's theorem** -/
+/-- *Cantor's theorem* -/
 theorem cantor (a : Cardinal.{u}) : a < 2 ^ a := by
   induction a using Cardinal.inductionOn with | _ α
   rw [← mk_set]
@@ -527,13 +524,13 @@ instance IsWellOrder.subtype_nonempty : Nonempty { r // IsWellOrder α r } :=
   ⟨⟨WellOrderingRel, inferInstance⟩⟩
 
 variable (α) in
-/-- The **well-ordering theorem** (or **Zermelo's theorem**): every type can be well-ordered. -/
+/-- The *well-ordering theorem* (or *Zermelo's theorem*): every type can be well-ordered. -/
 theorem exists_wellFoundedLT : ∃ (_ : LinearOrder α), WellFoundedLT α := by
   classical
   exact ⟨linearOrderOfSTO WellOrderingRel, WellOrderingRel.isWellOrder.wf⟩
 
 variable (α) in
-/-- The **well-ordering theorem** (or **Zermelo's theorem**): every type can be co-well-ordered. -/
+/-- The *well-ordering theorem* (or *Zermelo's theorem*): every type can be co-well-ordered. -/
 @[to_dual existing]
 lemma exists_wellFoundedGT : ∃ (_ : LinearOrder α), WellFoundedGT α := by
   classical
@@ -543,7 +540,7 @@ namespace Cardinal
 
 /-! ### Indexed cardinal `prod` -/
 
-/-- **König's theorem** -/
+/-- *König's theorem* -/
 theorem sum_lt_prod {ι} (f g : ι → Cardinal) (H : ∀ i, f i < g i) : sum f < prod g :=
   lt_of_not_ge fun ⟨F⟩ => by
     have : Inhabited (∀ i : ι, (g i).out) := by

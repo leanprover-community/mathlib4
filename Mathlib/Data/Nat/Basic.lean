@@ -13,9 +13,6 @@ public import Mathlib.Tactic.GCongr
 
 import Mathlib.Basic.Logic.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic operations on the natural numbers
 

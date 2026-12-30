@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.Order.Setoid.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sets invariant to a `MulAction`
 
@@ -35,8 +32,6 @@ submodule, multiplicative action
 -/
 
 @[expose] public section
-
-open Function
 
 universe u u' u'' v
 
@@ -141,7 +136,7 @@ open scoped Pointwise in
 @[to_additive]
 theorem smul_subset_self {S R M : Type*} [SetLike S M] [SMul R M] [SMulMemClass S R M]
     (r : R) (s : S) : (r • s : Set M) ⊆ s := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   simpa using SMulMemClass.smul_mem (r : R) hx
 
 open scoped Pointwise in

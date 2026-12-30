@@ -12,9 +12,6 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Order.AtTopBotIxx
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complex and real exponential
 
@@ -30,7 +27,7 @@ exp
 
 noncomputable section
 
-open Asymptotics Bornology Finset Filter Function Metric Set Topology
+open Asymptotics Bornology Filter Function Set Topology
 
 open scoped Nat
 

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Topology.Homology
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.RepresentationTheory.Continuous.TopRep
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous cohomology
 
@@ -50,7 +47,7 @@ See `TopRep.d`.
 variable {k G : Type*} [Ring k] [Group G] [TopologicalSpace k]
   [TopologicalSpace G] [IsTopologicalGroup G]
 
-open CategoryTheory ContRepresentation
+open CategoryTheory
 
 namespace TopRep
 

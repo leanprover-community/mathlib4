@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.LocallyCartesianClosed.ChosenPullbacksAlong
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exponentiable morphisms
 
@@ -34,7 +31,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Category MonoidalCategory CategoryTheory.Functor Adjunction
+open CategoryTheory.Functor Adjunction
 
 open ChosenPullbacksAlong
 

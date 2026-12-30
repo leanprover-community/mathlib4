@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Lean.Elab.Tactic.Basic
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `setm` tactic
 
@@ -31,7 +28,7 @@ binders to the local declarations).
 
 meta section
 
-open Lean Mathlib Elab Tactic Meta Term Syntax
+open Lean Elab Tactic Meta Term
 
 namespace Mathlib.Tactic.SetM
 

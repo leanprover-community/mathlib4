@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounded at infinity
 
@@ -22,8 +19,6 @@ infinity. Both of which are relevant for defining modular forms.
 @[expose] public section
 
 open Complex Filter
-
-open scoped Topology UpperHalfPlane
 
 noncomputable section
 

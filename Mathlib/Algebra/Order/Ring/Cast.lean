@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Data.Nat.Cast.Order.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order properties of cast of integers
 
@@ -26,8 +23,6 @@ Move order lemmas about `Nat.cast`, `Rat.cast`, `NNRat.cast` here.
 -/
 
 public section
-
-open Nat
 
 variable {R : Type*}
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.Graph.Delete
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edge cuts and bridges of graphs
 
@@ -26,7 +23,8 @@ public section
 
 variable {α β : Type*} {G H K : Graph α β} {S S' : Set α} {F F' B : Set β} {e : β} {u v : α}
 
-open Set symmDiff
+open Set
+open scoped symmDiff
 
 namespace Graph
 

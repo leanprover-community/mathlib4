@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 public import Mathlib.MeasureTheory.Measure.Count
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lebesgue integral over finite and countable types, sets and measures
 
@@ -26,7 +23,8 @@ public section
 
 namespace MeasureTheory
 
-open Set ENNReal NNReal Measure
+open Set ENNReal Measure
+open scoped NNReal
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 

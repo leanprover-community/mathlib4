@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nonsingular simplicial sets
 
@@ -26,8 +23,8 @@ exists a monomorphism `X ⟶ nerve T` where `T` is a partially ordered type.
 
 ## References
 
-* {cite "fjellbo-rognes-2022"}[Vegard Fjellbo and John Rognes,
-  _Exponentials of non-singular simplicial sets_]
+* {cite "fjellbo-rognes-2022"}[V. Fjellbo, J. Rognes, _Exponentials of non-singular simplicial
+  sets_]
 * {cite "jardine-2004"}[J. F. Jardine, _Simplicial approximation_]
 -/
 
@@ -35,7 +32,7 @@ public section
 
 universe u
 
-open CategoryTheory Opposite
+open CategoryTheory
 
 open scoped MonoidalCategory Simplicial
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Fundamental theorem of calculus for `C^1` functions
 
 We give versions of the second fundamental theorem of calculus under the strong assumption
@@ -19,9 +16,7 @@ that the function is `C^1` on the interval. This is restrictive, but satisfied i
 
 public section
 
-open MeasureTheory Set Filter Function
-
-open scoped Topology ENNReal Interval NNReal
+open MeasureTheory Set
 
 variable {𝕜 E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : ℝ → E} {a b : ℝ}

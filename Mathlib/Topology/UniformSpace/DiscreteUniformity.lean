@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.UniformSpace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Discrete uniformity
 
 The discrete uniformity is the smallest possible uniformity, the one for which
@@ -22,7 +19,8 @@ It is complete.
 
 public section
 
-open Filter UniformSpace
+open UniformSpace
+open scoped Filter
 
 /-- The discrete uniformity -/
 @[mk_iff discreteUniformity_iff_eq_bot]
@@ -76,6 +74,6 @@ variable {x} in
 /-- On a space with a discrete uniformity, any function is uniformly continuous. -/
 theorem uniformContinuous {Y : Type*} [UniformSpace Y] (f : X → Y) :
     UniformContinuous f := by
-  simp only [uniformContinuous_iff_le_comap, DiscreteUniformity.eq_bot, bot_le]
+  simp [uniformContinuous_iff_le_comap, DiscreteUniformity.eq_bot]
 
 end DiscreteUniformity

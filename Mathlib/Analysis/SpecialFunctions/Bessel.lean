@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bessel function
 
@@ -56,7 +53,6 @@ integer `a`, they unify into `Complex.besselI_int_eq_mul_besselJ`.
 
 @[expose] public noncomputable section
 
-open Nat FormalMultilinearSeries
 open scoped Real
 
 namespace Complex

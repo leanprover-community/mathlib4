@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convexity properties of `rpow`
 
@@ -69,7 +66,7 @@ end NNReal
 
 namespace Real
 
-open NNReal
+open scoped NNReal
 
 lemma strictConcaveOn_rpow {p : ℝ} (hp₀ : 0 < p) (hp₁ : p < 1) :
     StrictConcaveOn ℝ (Set.Ici 0) fun x : ℝ ↦ x ^ p := by

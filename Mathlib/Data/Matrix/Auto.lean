@@ -11,9 +11,6 @@ import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike
 import Mathlib.Util.CompileInductive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Automatically generated lemmas for working with concrete matrices
 
 In Mathlib3, this file contained "magic" lemmas which autogenerate to the correct size of matrix.

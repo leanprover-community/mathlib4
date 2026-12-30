@@ -9,9 +9,6 @@ public import Mathlib.Probability.Independence.Basic
 
 import Mathlib.MeasureTheory.Constructions.Cylinders
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of stochastic processes
 
@@ -30,7 +27,7 @@ independence, stochastic processes
 
 public section
 
-open MeasureTheory MeasurableSpace Set
+open MeasureTheory MeasurableSpace
 
 namespace ProbabilityTheory
 

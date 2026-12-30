@@ -11,9 +11,6 @@ import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.Field
 import Mathlib.Tactic.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic discriminants and roots of a quadratic
 

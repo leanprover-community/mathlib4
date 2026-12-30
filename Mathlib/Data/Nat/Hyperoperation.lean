@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Nat.Even
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hyperoperation sequence
 

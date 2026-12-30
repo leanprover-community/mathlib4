@@ -7,6 +7,9 @@ module
 
 import Cli.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nightly testing checklist
 
@@ -76,7 +79,7 @@ def getCIRun (repo branch workflow : String) : IO (Except String CIRun) := do
   | .error e => return .error e
   | .ok output => return parseCIRun (output.splitOn "\n")
 
-/-- Get the most recent *completed* CI run for a repo/branch/workflow. -/
+/-- Get the most recent _completed_ CI run for a repo/branch/workflow. -/
 def getLastCompletedCIRun (repo branch workflow : String) : IO (Except String CIRun) := do
   match ← runCmd "gh" #["run", "list", "-R", repo, "-b", branch, "-w", workflow,
       "--status", "completed", "-L", "1",
@@ -236,7 +239,7 @@ def buildAndCaptureErrors (dir : String) : IO (Array BuildError) := do
         errors := errors.push e
   return errors
 
-/-- Copy the find_command_range.lean helper to the target repo. -/
+/-- Copy the `find_command_range.lean` helper to the target repo. -/
 def deployHelper (dir : String) : IO String := do
   let helperSrc := "scripts/find_command_range.lean"
   let helperDst := s!"{dir}/find_command_range.lean"
@@ -261,7 +264,7 @@ def findCommandRange (dir : String) (file : String) (line col : Nat) :
     | _ => return none
   | _ => return none
 
-/-- Remove the byte range [start, end) from a file, trimming trailing whitespace at the cut. -/
+/-- Remove the byte range `[start, end)` from a file, trimming trailing whitespace at the cut. -/
 def removeByteRange (filePath : String) (start stop : Nat) : IO Unit := do
   let contents ← IO.FS.readFile filePath
   -- Convert Nat byte positions to String slice operations

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.Sort
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Currying of multilinear maps
 
@@ -27,7 +24,8 @@ in linear functions), called respectively `multilinearCurryLeftEquiv` and
 
 @[expose] public section
 
-open Fin Function Finset
+open Fin
+open scoped Finset
 
 universe uR uS uι uι' v v' v₁ v₂ v₃
 
@@ -50,8 +48,6 @@ The inverse operations are called `uncurryLeft` and `uncurryRight`.
 We also register linear equiv versions of these correspondences, in
 `multilinearCurryLeftEquiv` and `multilinearCurryRightEquiv`.
 -/
-
-open MultilinearMap
 
 /-! ### Left currying -/
 
@@ -145,7 +141,7 @@ def MultilinearMap.curryRight (f : (Π i, M i) →ₘₛₗ[σ] M₂) :
   MultilinearMap.mk' fun m ↦
     { toFun := fun x => f (snoc m x)
       map_add' := fun x y => by simp_rw [f.snoc_add]
-      map_smul' := fun c x => by simp only [f.snoc_smul] }
+      map_smul' := fun c x => by simp [f.snoc_smul] }
 
 @[simp]
 theorem MultilinearMap.curryRight_apply (f : (Π i, M i) →ₘₛₗ[σ] M₂)

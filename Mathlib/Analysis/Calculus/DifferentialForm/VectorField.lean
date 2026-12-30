@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Calculus.VectorField
 
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Evaluation of the derivative of differential forms on vector fields
 
@@ -41,7 +38,6 @@ For this reason, we have `-` before the sum in our formal statement.
 public section
 
 open ContinuousAlternatingMap Finset VectorField
-open scoped Topology
 
 variable {𝕜 E F : Type*}
   [NontriviallyNormedField 𝕜]

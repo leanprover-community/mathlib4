@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.Multilinear.TensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exterior product of alternating maps
 
@@ -30,7 +27,7 @@ taking values in the tensor product of the codomains of the original maps.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {ιa ιb : Type*} [Fintype ιa] [Fintype ιb]
 variable {R' : Type*} {Mᵢ N₁ N₂ : Type*} [CommSemiring R'] [AddCommGroup N₁] [Module R' N₁]

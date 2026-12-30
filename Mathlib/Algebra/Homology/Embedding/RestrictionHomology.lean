@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Restriction
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The homology of a restriction
 
 Under favourable circumstances, we may relate the
@@ -22,7 +19,7 @@ and `restriction.hasHomology`.
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Category Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

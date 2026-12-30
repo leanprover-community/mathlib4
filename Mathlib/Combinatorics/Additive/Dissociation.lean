@@ -14,9 +14,6 @@ import Mathlib.Algebra.Notation.Indicator
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Order.Preorder.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dissociation and span
 
@@ -29,8 +26,6 @@ independence and linear span of sets in a vector space but where the scalars are
 * `MulDissociated`/`AddDissociated`: Predicate for a set to be dissociated.
 * `Finset.mulSpan`/`Finset.addSpan`: Span of a finset.
 -/
-
-open scoped Finset
 
 @[expose] public section
 

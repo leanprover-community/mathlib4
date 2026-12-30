@@ -10,12 +10,6 @@ public meta import Qq
 public import Mathlib.Data.List.Pairwise  -- shake: keep (dependency of Qq output)
 public import Mathlib.Util.AtomM
 
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.ExtendDoc
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Following Are Equivalent (TFAE)
 
@@ -169,7 +163,8 @@ syntax (name := tfaeFinish) "tfae_finish" : tactic
 
 /-! ## Setup -/
 
-open List Lean Meta Expr Elab Tactic Mathlib.Tactic Qq
+open List Lean Meta Elab Tactic
+open scoped Qq
 
 /-- Extract a list of `Prop` expressions from an expression of the form `TFAE [P₁, P₂, ...]` as
 long as `[P₁, P₂, ...]` is an explicit list. -/

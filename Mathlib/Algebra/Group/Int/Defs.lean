@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.Nat.FoundationalLibraryNote
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The integers form a group
 
@@ -22,8 +19,6 @@ See {library_note}`foundational algebra order theory`.
 public section
 
 assert_not_exists Ring DenselyOrdered
-
-open Nat
 
 namespace Int
 

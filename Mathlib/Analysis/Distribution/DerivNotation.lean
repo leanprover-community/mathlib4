@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Type classes for derivatives and the Laplacian
 
 In this file we define notation type classes for line derivatives, also known as partial
@@ -70,9 +67,9 @@ theorem iteratedLineDerivOp_succ_right {n : ℕ} (m : Fin (n + 1) → V) (f : E)
   | zero => rfl
   -- The proof is `∂^{n + 2} = ∂ ∂^{n + 1} = ∂ ∂^n ∂ = ∂^{n+1} ∂`
   | succ n IH =>
-    have hmzero : init m 0 = m 0 := by simp only [init_def, castSucc_zero]
+    have hmzero : init m 0 = m 0 := by simp [init_def]
     have hmtail : tail m (last n) = m (last n.succ) := by
-      simp only [tail_def, succ_last]
+      simp [tail_def]
     calc
       _ = ∂_{m 0} (∂^{tail m} f) := iteratedLineDerivOp_succ_left _ _
       _ = ∂_{m 0} (∂^{init <| tail m} (∂_{tail m <| last n} f)) := by
@@ -92,7 +89,7 @@ theorem iteratedLineDerivOp_const_eq_iter_lineDerivOp (n : ℕ) (y : V) (f : E) 
 
 end LineDeriv
 
-open LineDeriv
+open scoped LineDeriv
 
 /--
 The line derivative is additive, `∂_{v} (x + y) = ∂_{v} x + ∂_{v} y` for all `x y : E`
@@ -324,7 +321,7 @@ variable [Module ℝ V₂] [Module ℝ V₃]
   [LineDerivAdd E V₁ V₂] [LineDerivAdd E V₂ V₃]
   [LineDerivSMul ℝ E V₂ V₃] [LineDerivLeftSMul ℝ E V₁ V₂] [LineDerivLeftSMul ℝ E V₂ V₃]
 
-open TensorProduct InnerProductSpace
+open InnerProductSpace
 
 theorem tensorLineDerivTwo_canonicalCovariantTensor_eq_sum [Fintype ι] (v : OrthonormalBasis ι ℝ E)
     (f : V₁) : tensorLineDerivTwo ℝ f (canonicalCovariantTensor E) = ∑ i, ∂_{v i} (∂_{v i} f) := by

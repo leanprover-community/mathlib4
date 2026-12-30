@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The set lattice and (pre)images of functions
 
@@ -42,7 +39,7 @@ In lemma names,
 
 public section
 
-open Function Set
+open Function
 
 universe u
 
@@ -183,8 +180,6 @@ theorem image2_sInter_left_subset (S : Set (Set α)) (t : Set β) (f : α → β
 /-! ### `restrictPreimage` -/
 
 section
-
-open Function
 
 variable {f : α → β} {U : ι → Set β} (hU : iUnion U = univ)
 include hU

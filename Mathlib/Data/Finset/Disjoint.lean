@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Finset.Insert
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Disjoint finite sets
 
@@ -29,8 +26,6 @@ finite sets, finset
 -- Assert that we define `Finset` without the material on `List.sublists`.
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice Monoid
-
-open Multiset Function
 
 variable {ι α β γ : Type*}
 

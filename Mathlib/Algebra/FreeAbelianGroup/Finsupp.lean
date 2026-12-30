@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Module.End
 public import Mathlib.GroupTheory.FreeAbelianGroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
 
@@ -76,8 +73,6 @@ theorem Finsupp.toFreeAddCommGroup_toFinsupp {X} (x : FreeAddCommGroup X) :
 
 namespace FreeAddCommGroup
 
-open Finsupp
-
 @[simp]
 theorem toFinsupp_toFreeAddCommGroup (f : X →₀ ℤ) :
     FreeAddCommGroup.toFinsupp (Finsupp.toFreeAddCommGroup f) = f := by
@@ -117,7 +112,7 @@ theorem notMem_support_iff (x : X) (a : FreeAddCommGroup X) : x ∉ a.support �
 
 @[simp]
 theorem support_zero : support (0 : FreeAddCommGroup X) = ∅ := by
-  simp only [support, Finsupp.support_zero, map_zero]
+  simp [support]
 
 @[simp]
 theorem support_of (x : X) : support (of x) = {x} := by
@@ -125,7 +120,7 @@ theorem support_of (x : X) : support (of x) = {x} := by
 
 @[simp]
 theorem support_neg (a : FreeAddCommGroup X) : support (-a) = support a := by
-  simp only [support, map_neg, Finsupp.support_neg]
+  simp [support]
 
 @[simp]
 theorem support_zsmul (k : ℤ) (h : k ≠ 0) (a : FreeAddCommGroup X) :

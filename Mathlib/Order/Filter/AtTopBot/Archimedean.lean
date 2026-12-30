@@ -10,9 +10,7 @@ public import Mathlib.Order.Filter.AtTopBot.Group
 public import Mathlib.Order.Filter.CountablyGenerated
 
 import Mathlib.Algebra.Order.Group.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Order.Filter.AtTopBot.Map
 
 /-!
 # `Filter.atTop` filter and archimedean (semi)rings/fields
@@ -27,7 +25,7 @@ public section
 
 variable {α R : Type*}
 
-open Filter Set Function
+open Filter Set
 
 @[simp]
 theorem Nat.comap_cast_atTop [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R] :
@@ -39,17 +37,27 @@ theorem tendsto_natCast_atTop_iff [Semiring R] [PartialOrder R] [IsStrictOrdered
     {l : Filter α} : Tendsto (fun n => (f n : R)) l atTop ↔ Tendsto f l atTop :=
   tendsto_atTop_embedding (fun _ _ => Nat.cast_le) exists_nat_ge
 
-theorem PNat.tendsto_comp_val_iff {β : Type*} {f : ℕ → β} {l : Filter β} :
-    Tendsto (fun x : ℕ+ => f x) atTop l ↔ Tendsto f atTop l :=
-  tendsto_comp_val_Ioi_atTop
+theorem Pos.tendsto_comp_val_iff [Zero α] [Preorder α] [IsDirectedOrder α] [NoMaxOrder α]
+    {β : Type*} {f : α → β} {l : Filter β} :
+    Tendsto (fun x : Pos α ↦ f x) atTop l ↔ Tendsto f atTop l := by
+  rw [← tendsto_comp_val_Ioi_atTop (a := (0 : α)), ← (Pos.orderIsoIoi (α := α)).map_atTop,
+    tendsto_map'_iff]
+  rfl
+
+@[deprecated (since := "2026-12-27")]
+alias PNat.tendsto_comp_val_iff := Pos.tendsto_comp_val_iff
 
 theorem tendsto_natCast_atTop_atTop [Semiring R] [PartialOrder R] [IsOrderedRing R]
     [Archimedean R] :
     Tendsto ((↑) : ℕ → R) atTop atTop :=
   Nat.mono_cast.tendsto_atTop_atTop exists_nat_ge
 
-lemma tendsto_PNat_val_atTop_atTop : Tendsto PNat.val atTop atTop :=
-  tendsto_atTop_atTop_of_monotone (fun _ _ h ↦ h) fun a ↦ ⟨Nat.succPNat a, Nat.le_succ a⟩
+lemma Pos.tendsto_val_atTop_atTop [Zero α] [Preorder α] [IsDirectedOrder α] :
+    Tendsto (Pos.val (α := α)) atTop atTop :=
+  tendsto_Ioi_atTop.mp Pos.orderIsoIoi.tendsto_atTop
+
+@[deprecated (since := "2026-12-27")]
+alias tendsto_PNat_val_atTop_atTop := Pos.tendsto_val_atTop_atTop
 
 theorem Filter.Eventually.natCast_atTop [Semiring R] [PartialOrder R] [IsOrderedRing R]
     [Archimedean R] {p : R → Prop}

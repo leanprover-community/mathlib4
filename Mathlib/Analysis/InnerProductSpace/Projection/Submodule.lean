@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subspaces associated with orthogonal projections
 
@@ -124,7 +121,7 @@ theorem orthogonal_eq_bot_iff [K.HasOrthogonalProjection] : Kᗮ = ⊥ ↔ K = �
   have : K ⊔ Kᗮ = ⊤ := Submodule.sup_orthogonal_of_hasOrthogonalProjection
   rwa [h, sup_comm, bot_sup_eq] at this
 
-open RCLike Real Filter
+open Filter
 
 open scoped Topology
 

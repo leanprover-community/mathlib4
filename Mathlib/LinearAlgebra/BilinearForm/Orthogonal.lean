@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bilinear form
 
@@ -196,7 +193,7 @@ theorem toLin_restrict_range_dualCoannihilator_eq_orthogonal (B : BilinForm K V)
     rw [Submodule.mem_dualCoannihilator] at hx
     exact hx (B.domRestrict W ⟨y, hy⟩) ⟨⟨y, hy⟩, rfl⟩
   · rw [Submodule.mem_dualCoannihilator]
-    rintro _ ⟨⟨w, hw⟩, rfl⟩
+    rintro - ⟨⟨w, hw⟩, rfl⟩
     exact hx w hw
 
 lemma ker_restrict_eq_of_codisjoint {p q : Submodule R M} (hpq : Codisjoint p q)
@@ -222,7 +219,7 @@ lemma inf_orthogonal_self_le_ker_restrict {W : Submodule R M} (b₁ : B.IsRefl) 
 
 variable [FiniteDimensional K V]
 
-open Module Submodule
+open Submodule
 
 variable {B : BilinForm K V}
 

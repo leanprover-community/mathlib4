@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Empty
 public import Mathlib.Data.Multiset.Filter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Filtering a finite set
 
@@ -29,8 +26,6 @@ finite sets, finset
 -- Assert that we define `Finset` without the material on `List.sublists`.
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice IsOrderedMonoid
-
-open Multiset Subtype Function
 
 universe u
 
@@ -57,7 +52,7 @@ def filter (s : Finset α) : Finset α :=
 end Finset.Filter
 
 namespace Mathlib.Meta
-open Lean Elab Term Meta Batteries.ExtendedBinder
+open Lean Elab Term Meta
 
 /-- Return `true` if `expectedType?` is `some (Finset ?α)`, throws `throwUnsupportedSyntax` if it is
 `some (Set ?α)`, and returns `false` otherwise. -/

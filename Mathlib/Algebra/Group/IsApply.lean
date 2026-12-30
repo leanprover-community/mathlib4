@@ -11,8 +11,6 @@ public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Pi
 public import Mathlib.Logic.Function.Iterate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
 set_option doc.verso.libraryNote.warnOnMissing false
 
 /-! # Typeclasses for `FunLike` and algebraic operations

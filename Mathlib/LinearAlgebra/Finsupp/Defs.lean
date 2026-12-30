@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Finsupp.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the module `α →₀ M`
 
@@ -30,7 +27,8 @@ In this file we define `LinearMap` versions of various maps:
 
 ## References
 
-* {cite "Lorenz2008"}[F. Lorenz, _Algebra_]
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+  Topics_]
 
 ## Tags
 
@@ -43,7 +41,7 @@ assert_not_exists Submodule
 
 noncomputable section
 
-open Set LinearMap
+open LinearMap
 
 namespace Finsupp
 
@@ -320,8 +318,6 @@ end Finsupp
 variable {R : Type*} {M : Type*} {N : Type*}
 variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-open Finsupp
-
 section
 
 variable (R)
@@ -335,7 +331,7 @@ def Module.subsingletonEquiv (R M ι : Type*) [Semiring R] [Subsingleton R] [Add
   left_inv m :=
     have := Module.subsingleton R M
     Subsingleton.elim _ _
-  right_inv f := by simp only [eq_iff_true_of_subsingleton]
+  right_inv f := by simp [eq_iff_true_of_subsingleton]
   map_add' _ _ := (add_zero 0).symm
   map_smul' r _ := (smul_zero r).symm
 

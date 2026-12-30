@@ -15,9 +15,6 @@ public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Normalize
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # String Diagram Widget
 
@@ -69,7 +66,6 @@ public meta section
 namespace Mathlib.Tactic
 
 open Lean Meta Elab
-open _root_.CategoryTheory
 
 open BicategoryLike
 

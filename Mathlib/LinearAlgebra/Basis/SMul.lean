@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.LinearAlgebra.Basis.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases and scalar multiplication
 
@@ -25,8 +22,6 @@ assert_not_exists Ordinal
 noncomputable section
 
 universe u
-
-open Function Set Submodule Finsupp
 
 variable {ι R R₂ M : Type*}
 

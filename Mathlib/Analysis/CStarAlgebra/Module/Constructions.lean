@@ -12,9 +12,6 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Topology.MetricSpace.Bilipschitz
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Constructions of Hilbert C⋆-modules
 
 In this file we define the following constructions of `CStarModule`s where `A` denotes a C⋆-algebra.
@@ -72,7 +69,7 @@ and then replace the uniformity and bornology with the correct ones.
 
 @[expose] public section
 
-open CStarModule CStarRing
+open CStarModule
 
 namespace WithCStarModule
 
@@ -180,7 +177,7 @@ noncomputable def normedAddCommGroupProdAux : NormedAddCommGroup C⋆ᵐᵒᵈ(A
 
 attribute [local instance] normedAddCommGroupProdAux
 
-open Filter Bornology
+open Bornology
 
 open scoped Uniformity
 
@@ -349,7 +346,7 @@ end Pi
 
 section InnerProductSpace
 
-open ComplexOrder
+open scoped ComplexOrder
 
 variable {E : Type*}
 variable [NormedAddCommGroup E] [InnerProductSpace ℂ E]

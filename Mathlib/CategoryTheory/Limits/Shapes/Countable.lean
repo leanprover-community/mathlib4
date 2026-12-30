@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Countable
 public import Mathlib.CategoryTheory.Limits.Final
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Countable limits and colimits
 
@@ -112,29 +109,32 @@ attribute [local instance] IsFiltered.nonempty
 variable {C} [Preorder J] [IsFiltered J]
 
 /-- The object part of the initial functor `ℕᵒᵖ ⥤ J` -/
-noncomputable def sequentialFunctor_obj : ℕ → J := fun
+noncomputable def sequentialFunctorObj : ℕ → J := fun
   | .zero => (exists_surjective_nat _).choose 0
   | .succ n => (IsFilteredOrEmpty.cocone_objs ((exists_surjective_nat _).choose n)
-      (sequentialFunctor_obj n)).choose
+      (sequentialFunctorObj n)).choose
 
-theorem sequentialFunctor_map : Monotone (sequentialFunctor_obj J) :=
+@[deprecated (since := "2026-12-21")]
+alias sequentialFunctor_obj := sequentialFunctorObj
+
+theorem sequentialFunctor_map : Monotone (sequentialFunctorObj J) :=
   monotone_nat_of_le_succ fun n ↦
     leOfHom (IsFilteredOrEmpty.cocone_objs ((exists_surjective_nat _).choose n)
-      (sequentialFunctor_obj J n)).choose_spec.choose_spec.choose
+      (sequentialFunctorObj J n)).choose_spec.choose_spec.choose
 
 /--
 The initial functor `ℕᵒᵖ ⥤ J`, which allows us to turn cofiltered limits over countable preorders
 into sequential limits.
 -/
 noncomputable def sequentialFunctor : ℕ ⥤ J where
-  obj n := sequentialFunctor_obj J n
+  obj n := sequentialFunctorObj J n
   map h := homOfLE (sequentialFunctor_map J (leOfHom h))
 
-theorem sequentialFunctor_final_aux (j : J) : ∃ (n : ℕ), j ≤ sequentialFunctor_obj J n := by
+theorem sequentialFunctor_final_aux (j : J) : ∃ (n : ℕ), j ≤ sequentialFunctorObj J n := by
   obtain ⟨m, h⟩ := (exists_surjective_nat _).choose_spec j
   refine ⟨m + 1, ?_⟩
   simpa only [h] using! leOfHom (IsFilteredOrEmpty.cocone_objs ((exists_surjective_nat _).choose m)
-    (sequentialFunctor_obj J m)).choose_spec.choose
+    (sequentialFunctorObj J m)).choose_spec.choose
 
 instance sequentialFunctor_final : (sequentialFunctor J).Final where
   out d := by
@@ -160,15 +160,18 @@ attribute [local instance] IsCofiltered.nonempty
 variable {C} [Preorder J] [IsCofiltered J]
 
 /-- The object part of the initial functor `ℕᵒᵖ ⥤ J` -/
-noncomputable def sequentialFunctor_obj : ℕ → J := fun
+noncomputable def sequentialFunctorObj : ℕ → J := fun
   | .zero => (exists_surjective_nat _).choose 0
   | .succ n => (IsCofilteredOrEmpty.cone_objs ((exists_surjective_nat _).choose n)
-      (sequentialFunctor_obj n)).choose
+      (sequentialFunctorObj n)).choose
 
-theorem sequentialFunctor_map : Antitone (sequentialFunctor_obj J) :=
+@[deprecated (since := "2026-12-21")]
+alias sequentialFunctor_obj := sequentialFunctorObj
+
+theorem sequentialFunctor_map : Antitone (sequentialFunctorObj J) :=
   antitone_nat_of_succ_le fun n ↦
     leOfHom (IsCofilteredOrEmpty.cone_objs ((exists_surjective_nat _).choose n)
-      (sequentialFunctor_obj J n)).choose_spec.choose_spec.choose
+      (sequentialFunctorObj J n)).choose_spec.choose_spec.choose
 
 /--
 The initial functor `ℕᵒᵖ ⥤ J`, which allows us to turn cofiltered limits over countable preorders
@@ -178,14 +181,14 @@ TODO: redefine this as `(IsFiltered.sequentialFunctor Jᵒᵖ).leftOp`. This wou
 final functors of the form `leftOp`/`rightOp`.
 -/
 noncomputable def sequentialFunctor : ℕᵒᵖ ⥤ J where
-  obj n := sequentialFunctor_obj J (unop n)
+  obj n := sequentialFunctorObj J (unop n)
   map h := homOfLE (sequentialFunctor_map J (leOfHom h.unop))
 
-theorem sequentialFunctor_initial_aux (j : J) : ∃ (n : ℕ), sequentialFunctor_obj J n ≤ j := by
+theorem sequentialFunctor_initial_aux (j : J) : ∃ (n : ℕ), sequentialFunctorObj J n ≤ j := by
   obtain ⟨m, h⟩ := (exists_surjective_nat _).choose_spec j
   refine ⟨m + 1, ?_⟩
   simpa only [h] using! leOfHom (IsCofilteredOrEmpty.cone_objs ((exists_surjective_nat _).choose m)
-    (sequentialFunctor_obj J m)).choose_spec.choose
+    (sequentialFunctorObj J m)).choose_spec.choose
 
 instance sequentialFunctor_initial : (sequentialFunctor J).Initial where
   out d := by

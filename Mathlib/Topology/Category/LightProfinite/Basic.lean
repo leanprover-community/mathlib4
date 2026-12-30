@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.Profinite.AsLimit
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 import Mathlib.Topology.ClopenBox
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Light profinite spaces
 
@@ -338,8 +335,6 @@ instance : lightDiagramToLightProfinite.IsEquivalence :=
   show LightProfinite.equivDiagram.inverse.IsEquivalence from inferInstance
 
 noncomputable section EssentiallySmall
-
-open LightDiagram
 
 /--
 This is an auxiliary definition used to show that `LightDiagram` is essentially small.

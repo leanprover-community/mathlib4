@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.Quotient
 public import Mathlib.ModelTheory.Semantics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients of First-Order Structures
 
@@ -31,8 +28,6 @@ namespace FirstOrder
 namespace Language
 
 variable (L : Language) {M : Type*}
-
-open FirstOrder
 
 open Structure
 
@@ -73,7 +68,7 @@ theorem Term.realize_quotient_mk' {β : Type*} (t : L.Term β) (x : β → M) :
     (t.realize fun i => (⟦x i⟧ : Quotient s)) = ⟦@Term.realize _ _ ps.toStructure _ x t⟧ := by
   induction t with
   | var => rfl
-  | func _ _ ih => simp only [ih, funMap_quotient_mk', Term.realize]
+  | func _ _ ih => simp [ih, funMap_quotient_mk', Term.realize]
 
 end Language
 

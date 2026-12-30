@@ -12,9 +12,6 @@ import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
 import Mathlib.Algebra.ContinuedFractions.TerminatedStable
 import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Correctness of Terminating Continued Fraction Computations (`GenContFract.of`)
 
@@ -187,8 +184,6 @@ theorem compExactValue_correctness_of_stream_eq_some :
       simp [compExactValue, contsAux_recurrence s_nth_eq ppconts_eq pconts_eq,
         nextConts, nextNum, nextDen]
       grind
-
-open GenContFract (of_terminatedAt_n_iff_succ_nth_intFractPair_stream_eq_none)
 
 /-- The convergent of `GenContFract.of v` at step `n - 1` is exactly `v` if the
 `IntFractPair.stream` of the corresponding continued fraction terminated at step `n`. -/

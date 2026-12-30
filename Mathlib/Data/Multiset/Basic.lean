@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Multiset.ZeroCons
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on multisets
 -/
@@ -21,7 +18,7 @@ assert_not_exists Monoid
 
 universe v
 
-open List Subtype Nat Function
+open List
 
 variable {α : Type*}
 

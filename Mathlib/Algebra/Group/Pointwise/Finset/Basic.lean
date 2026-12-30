@@ -12,9 +12,6 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.NAry
 public import Mathlib.Data.Finset.Preimage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise operations of finsets
 
@@ -56,7 +53,7 @@ pointwise subtraction
 
 assert_not_exists Cardinal Finset.dens MonoidWithZero MulAction IsOrderedMonoid
 
-open Function MulOpposite
+open MulOpposite
 
 open scoped Pointwise
 
@@ -269,8 +266,6 @@ lemma map_op_inv (s : Finset α) : s⁻¹.map opEquiv.toEmbedding = (s.map opEqu
 
 end Inv
 
-open scoped Pointwise
-
 section InvolutiveInv
 variable [DecidableEq α] [InvolutiveInv α] {s : Finset α} {a : α}
 
@@ -308,8 +303,6 @@ lemma inv_product [DecidableEq β] [InvolutiveInv β] (s : Finset α) (t : Finse
     (s ×ˢ t)⁻¹ = s⁻¹ ×ˢ t⁻¹ := mod_cast (s : Set α).inv_prod (t : Set β)
 
 end InvolutiveInv
-
-open scoped Pointwise
 
 /-! ### Finset addition/multiplication -/
 
@@ -892,7 +885,7 @@ theorem mem_pow {a : α} {n : ℕ} :
 @[to_additive]
 lemma card_pow_le : ∀ {n}, #(s ^ n) ≤ #s ^ n
   | 0 => by simp
-  | n + 1 => by rw [pow_succ, pow_succ]; refine card_mul_le.trans (by gcongr; exact card_pow_le)
+  | n + 1 => by rw [pow_succ, pow_succ]; exact card_mul_le.trans (by gcongr; exact card_pow_le)
 
 @[to_additive]
 theorem mul_univ_of_one_mem [Fintype α] (hs : (1 : α) ∈ s) : s * univ = univ :=
@@ -1269,8 +1262,6 @@ lemma piFinset_inv [∀ i, Inv (α i)] (s : ∀ i, Finset (α i)) :
     piFinset (fun i ↦ (s i)⁻¹) = (piFinset s)⁻¹ := piFinset_image _ _
 
 end Fintype
-
-open scoped Pointwise
 
 namespace Set
 

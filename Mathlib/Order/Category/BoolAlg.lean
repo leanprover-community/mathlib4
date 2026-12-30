@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Category.HeytAlg
 public import Mathlib.Order.Hom.CompleteLattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Boolean algebras
 
@@ -19,7 +16,7 @@ This defines `BoolAlg`, the category of Boolean algebras.
 
 @[expose] public section
 
-open OrderDual Opposite Set
+open Opposite
 
 universe u
 

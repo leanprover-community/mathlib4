@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Localization.Predicate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Morphism properties equipped with a localized category
 
 If `C : Type u` is a category (with `[Category.{v} C]`), and

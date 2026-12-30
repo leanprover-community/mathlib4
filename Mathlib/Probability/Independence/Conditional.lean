@@ -10,9 +10,6 @@ public import Mathlib.Probability.Kernel.Condexp
 
 import Mathlib.Probability.Kernel.CompProdEqIff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conditional Independence
 
@@ -61,8 +58,9 @@ These notations are scoped in the `ProbabilityTheory` namespace.
 ## Implementation notes
 
 The definitions of conditional independence in this file are a particular case of independence with
-respect to a kernel and a measure, as defined in the file
-`Mathlib/Probability/Independence/Kernel.lean`.
+respect to a kernel and a measure, as defined in the files
+`Mathlib/Probability/Independence/Kernel/Indep.lean` and
+`Mathlib/Probability/Independence/Kernel/IndepFun.lean`.
 The kernel used is `ProbabilityTheory.condExpKernel`.
 -/
 
@@ -70,7 +68,7 @@ The kernel used is `ProbabilityTheory.condExpKernel`.
 
 open MeasureTheory MeasurableSpace
 
-open scoped MeasureTheory ENNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 
@@ -729,7 +727,7 @@ lemma condIndepFun_of_measurable_left {mβ : MeasurableSpace β} {mβ' : Measura
     {X : Ω → β} {Y : Ω → β'} (hX : Measurable[m'] X) (hY : Measurable Y) :
     CondIndepFun m' hm' X Y μ := by
   rw [condIndepFun_iff _ hm' _ _ (hX.mono hm' le_rfl) hY]
-  rintro _ _ ⟨s, hs, rfl⟩ ⟨t, ht, rfl⟩
+  rintro - - ⟨s, hs, rfl⟩ ⟨t, ht, rfl⟩
   rw [show (fun ω : Ω ↦ (1 : ℝ)) = 1 from rfl, Set.inter_indicator_one]
   calc μ[(X ⁻¹' s).indicator 1 * (Y ⁻¹' t).indicator 1 | m']
   _ =ᵐ[μ] (X ⁻¹' s).indicator 1 * μ[(Y ⁻¹' t).indicator 1 | m'] := by
@@ -878,7 +876,7 @@ theorem condIndepFun_iff_condDistrib_prod_ae_eq_prodMkRight
     Measure.compProd_eq_comp_prod]
   let e : γ × β' × β ≃ᵐ (γ × β') × β := MeasurableEquiv.prodAssoc.symm
   have h_eq : ((Kernel.id ×ₖ condDistrib g k μ) ×ₖ condDistrib f k μ) ∘ₘ μ.map k =
-      (Kernel.id ×ₖ (condDistrib f k μ).prodMkRight _) ∘ₘ μ.map (fun a ↦ (k a, g a)) := by
+      (Kernel.id ×ₖ (condDistrib f k μ).prodMkRight _) ∘ₘ μ.map (fun a ↦ (k a, g a)) :=
     calc ((Kernel.id ×ₖ condDistrib g k μ) ×ₖ condDistrib f k μ) ∘ₘ μ.map k
     _ = (Kernel.id ×ₖ (condDistrib f k μ).prodMkRight _) ∘ₘ (μ.map k ⊗ₘ condDistrib g k μ) := by
       rw [Measure.compProd_eq_comp_prod, Measure.comp_assoc]

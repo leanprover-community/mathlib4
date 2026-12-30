@@ -21,11 +21,12 @@ In a simple graph,
 * A _cycle_ is a nonempty trail whose first and last vertices are the
   same and whose vertices except for the first appear no more than once.
 
-**Warning:** graph theorists mean something different by "path" than do homotopy theorists.
+*Warning:* graph theorists mean something different by "path" than do homotopy theorists.
 A "walk" in graph theory is a "path" in homotopy theory.
 Another warning: some graph theorists use "path" and "simple path" for "walk" and "path."
 
-Some definitions and theorems have inspiration from multigraph counterparts in [Chou1994].
+Some definitions and theorems have inspiration from multigraph counterparts in
+{cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 
@@ -33,6 +34,10 @@ Some definitions and theorems have inspiration from multigraph counterparts in [
 * `SimpleGraph.Path`
 * `SimpleGraph.Path.map` for the induced map on paths,
   given an (injective) graph homomorphism.
+
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
 
 ## Tags
 
@@ -794,7 +799,7 @@ theorem nodup_support {u v : V} (p : G.Path u v) : (p : G.Walk u v).support.Nodu
   (Walk.isPath_def _).mp p.property
 
 theorem loop_eq {v : V} (p : G.Path v v) : p = Path.nil := by
-  obtain ⟨_ | _, h⟩ := p
+  obtain ⟨- | -, h⟩ := p
   · rfl
   · simp at h
 

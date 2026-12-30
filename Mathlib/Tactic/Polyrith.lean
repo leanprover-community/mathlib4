@@ -9,9 +9,6 @@ public meta import Lean.Elab.Tactic.Basic
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # polyrith Tactic
 
@@ -53,7 +50,6 @@ Notes:
 -/
 syntax "polyrith" (&" only")? (" [" term,* "]")? : tactic
 
-open Tactic
 elab_rules : tactic
   | `(tactic| polyrith $[only]? $[[$hyps,*]]?) => do
     throwError "`polyrith` is no longer available, \

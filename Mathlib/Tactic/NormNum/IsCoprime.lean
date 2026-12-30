@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Tactic.NormNum.GCD
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `norm_num` extension for `IsCoprime`
 
 This module defines a `norm_num` extension for `IsCoprime` over `ℤ`.
@@ -25,7 +22,8 @@ namespace Mathlib.Meta
 
 namespace NormNum
 
-open Qq Lean Elab.Tactic Mathlib.Meta.NormNum
+open Lean
+open scoped Qq
 
 theorem int_not_isCoprime_helper (x y : ℤ) (d : ℕ) (hd : Int.gcd x y = d)
     (h : Nat.beq d 1 = false) : ¬ IsCoprime x y := by

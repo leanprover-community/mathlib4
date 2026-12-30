@@ -7,9 +7,6 @@ module
 
 public import Mathlib.ModelTheory.Satisfiability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence of Formulas
 
@@ -27,8 +24,6 @@ set_option doc.verso.suggestions false
 @[expose] public section
 
 universe u v w w'
-
-open FirstOrder
 
 namespace FirstOrder
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Riesz–Markov–Kakutani representation theorem for `ℝ≥0`
 
@@ -25,7 +22,7 @@ reducing the statement to the `ℝ`-version of the theorem.
 
 ## References
 
-* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 public section
@@ -37,12 +34,15 @@ open CompactlySupportedContinuousMap MeasureTheory
 open scoped CompactlySupported
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [MeasurableSpace X]
-  [BorelSpace X]
 variable (Λ : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0)
 
 namespace NNRealRMK
 
-/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+section rieszMeasure
+
+variable [BorelSpace X]
+
+/-- The *Riesz-Markov-Kakutani representation theorem*: given a positive linear functional `Λ`,
 the (Bochner) integral of `f` (as a `ℝ`-valued function) with respect to the `rieszMeasure`
 associated to `Λ` is equal to `Λ f`. -/
 @[simp]
@@ -51,7 +51,7 @@ theorem integral_rieszMeasure (f : C_c(X, ℝ≥0)) : ∫ (x : X), (f x : ℝ) �
       ← RealRMK.integral_rieszMeasure (toRealPositiveLinear Λ) f.toReal]
   simp [RealRMK.rieszMeasure, NNRealRMK.rieszMeasure]
 
-/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+/-- The *Riesz-Markov-Kakutani representation theorem*: given a positive linear functional `Λ`,
 the (lower) Lebesgue integral of `f` with respect to the `rieszMeasure` associated to `Λ` is equal
 to `Λ f`. -/
 @[simp]
@@ -68,6 +68,8 @@ theorem lintegral_rieszMeasure (f : C_c(X, ℝ≥0)) : ∫⁻ (x : X), f x ∂(r
 instance rieszMeasure_regular (Λ : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0) : (rieszMeasure Λ).Regular :=
   (rieszContent Λ).regular
 
+end rieszMeasure
+
 section integralLinearMap
 
 /-! We show that `NNRealRMK.rieszMeasure` is a bijection between linear functionals on `C_c(X, ℝ≥0)`
@@ -76,21 +78,22 @@ and regular measures with inverse `NNRealRMK.integralLinearMap`. -/
 /-- If two regular measures give the same integral for every function in `C_c(X, ℝ≥0)`, then they
 are equal. -/
 theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_nnreal
-    {μ ν : Measure X} [μ.Regular] [ν.Regular]
+    [OpensMeasurableSpace X] {μ ν : Measure X} [μ.Regular] [ν.Regular]
     (hμν : ∀ (f : C_c(X, ℝ≥0)), ∫ (x : X), (f x : ℝ) ∂μ = ∫ (x : X), (f x : ℝ) ∂ν) : μ = ν := by
   apply Measure.ext_of_integral_eq_on_compactlySupported
   intro f
-  repeat rw [integral_eq_integral_pos_part_sub_integral_neg_part f.integrable]
-  erw [hμν f.nnrealPart, hμν (-f).nnrealPart]
-  rfl
+  simp_rw [integral_eq_integral_pos_part_sub_integral_neg_part f.integrable,
+    ← CompactlySupportedContinuousMap.neg_apply, ← nnrealPart_apply, hμν]
 
 /-- If two regular measures induce the same linear functional on `C_c(X, ℝ≥0)`, then they are
 equal. -/
 @[simp]
-theorem integralLinearMap_inj {μ ν : Measure X} [μ.Regular] [ν.Regular] :
+theorem integralLinearMap_inj [OpensMeasurableSpace X] {μ ν : Measure X} [μ.Regular] [ν.Regular] :
     integralLinearMap μ = integralLinearMap ν ↔ μ = ν :=
   ⟨fun hμν ↦ Measure.ext_of_integral_eq_on_compactlySupported_nnreal fun f ↦
       by simpa using congr(($hμν f).toReal), fun _ ↦ by congr⟩
+
+variable [BorelSpace X]
 
 /-- Every regular measure is induced by a positive linear functional on `C_c(X, ℝ≥0)`.
 That is, `NNRealRMK.rieszMeasure` is a surjective function onto regular measures. -/

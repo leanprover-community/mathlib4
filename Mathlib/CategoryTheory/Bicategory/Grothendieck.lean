@@ -59,8 +59,8 @@ This is consistent with the convention for the Grothendieck construction on 1-fu
 
 ## References
 
-[vistoli2004] "Notes on Grothendieck Topologies, Fibered Categories and Descent Theory" by
-Angelo Vistoli
+* {cite "vistoli2004"}[A. Vistoli,
+  _Notes on Grothendieck topologies, fibered categories and descent theory_]
 -/
 
 @[expose] public section
@@ -69,7 +69,7 @@ namespace CategoryTheory.Pseudofunctor
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory.Functor Category Opposite Discrete Bicategory StrongTrans
+open CategoryTheory.Functor Category Opposite Bicategory StrongTrans
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
 

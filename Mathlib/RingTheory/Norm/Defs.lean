@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norm for (finite) ring extensions
 
@@ -49,10 +46,6 @@ open Module
 
 open LinearMap
 
-open Matrix
-
-open scoped Matrix
-
 namespace Algebra
 
 variable (R)
@@ -60,7 +53,7 @@ variable (R)
 /-- The norm of an element `s` of an `R`-algebra is the determinant of `(*) s`. -/
 @[stacks 0BIF "Norm"]
 noncomputable def norm : S →* R :=
-  LinearMap.det.comp (lmul R S).toRingHom.toMonoidHom
+  LinearMap.det.comp (lmul R S).toMonoidHom
 
 theorem norm_apply (x : S) : norm R x = LinearMap.det (lmul R S x) := rfl
 

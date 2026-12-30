@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Coinvariants
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induced representations
 
@@ -91,7 +88,7 @@ end Representation
 
 namespace Rep
 
-open CategoryTheory Finsupp
+open CategoryTheory
 
 variable {k : Type u} {G : Type v} {H : Type v'} [CommRing k] [Group G] [Group H] (φ : G →* H)
   (A : Rep.{w} k G)

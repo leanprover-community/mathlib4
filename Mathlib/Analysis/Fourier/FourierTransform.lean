@@ -13,9 +13,6 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Fourier transform
 
@@ -64,9 +61,7 @@ noncomputable section
 
 local notation "𝕊" => Circle
 
-open MeasureTheory Filter
-
-open scoped Topology
+open MeasureTheory
 
 /-! ## Fourier theory for functions on general vector spaces -/
 
@@ -370,11 +365,9 @@ end Defs
 
 end Fourier
 
-open scoped Real
-
 namespace Real
 
-open FourierTransform
+open scoped FourierTransform
 
 variable {V W E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 

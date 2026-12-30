@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor Product of (multivariate) polynomial rings
 
@@ -47,8 +44,6 @@ noncomputable section
 namespace MvPolynomial
 
 open TensorProduct
-
-open LinearMap
 
 variable {R : Type u} {N : Type v} [CommSemiring R]
 

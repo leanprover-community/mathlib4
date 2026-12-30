@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.RestrictedProduct.Units
 
 import Mathlib.RingTheory.DedekindDomain.Factorization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The finite adèle ring of a Dedekind domain
 
@@ -31,7 +28,7 @@ field, its finite adèle ring is just defined to be the trivial ring.
 
 ## References
 
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -79,7 +76,7 @@ end IsDedekindDomain
 
 noncomputable section
 
-open Function Set IsDedekindDomain.HeightOneSpectrum
+open IsDedekindDomain.HeightOneSpectrum
 
 namespace IsDedekindDomain
 

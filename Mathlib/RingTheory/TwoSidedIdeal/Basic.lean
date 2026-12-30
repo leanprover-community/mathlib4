@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Congruence.Opposite
 public import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Two Sided Ideals
 
@@ -26,8 +23,6 @@ In this file, for any `Ring R`, we reinterpret `I : RingCon R` as a two-sided-id
 -/
 
 @[expose] public section
-
-open MulOpposite
 
 section definitions
 

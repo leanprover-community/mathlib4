@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 import Mathlib.CategoryTheory.GuitartExact.Prod
 import Mathlib.CategoryTheory.Localization.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Product of derivability structures
 
@@ -40,8 +37,6 @@ variables (e.g. the tensor product as a bifunctor).
 @[expose] public section
 
 namespace CategoryTheory
-
-open Category Localization
 
 variable {C₁ D₁ C₂ D₂ : Type*}
   [Category* C₁] [Category* C₂] [Category* D₁] [Category* D₂]

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functoriality of Tate cohomology
 
@@ -35,7 +32,8 @@ covariant in the group, and the cochain complex, which is contravariant.
 
 universe u
 
-open CategoryTheory groupCohomology groupHomology LinearMap Rep
+open groupCohomology groupHomology Rep
+open scoped CategoryTheory
 
 variable {R G H : Type u} [CommRing R] [Group G] [Fintype G] [Group H] [Fintype H]
   {M : Rep R G} {N : Rep R H}

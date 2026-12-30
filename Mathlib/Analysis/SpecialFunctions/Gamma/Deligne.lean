@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deligne's archimedean Gamma-factors
 
@@ -34,8 +31,7 @@ formula which is an important input in functional equations of (un-completed) Di
 
 @[expose] public section
 
-open Filter Asymptotics Real Set MeasureTheory
-open Complex
+open Filter Real
 open scoped ComplexConjugate
 
 open scoped Topology

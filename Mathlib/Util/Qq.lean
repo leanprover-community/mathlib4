@@ -9,10 +9,6 @@ public import Lean.Meta.Tactic.Assumption
 public import Qq
 
 import Mathlib.Init
-import Qq.Typ
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Extra `Qq` helpers
@@ -22,7 +18,7 @@ This file contains some additional functions for using the quote4 library more c
 
 public section
 
-open Lean Elab Tactic Meta
+open Lean Meta
 
 namespace Qq
 

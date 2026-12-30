@@ -10,9 +10,6 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Coe
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotonicity
 
@@ -38,7 +35,7 @@ to mean "decreasing".
 Some of these definitions used to only require `LE α` or `LT α`. The advantage of this is
 unclear and it led to slight elaboration issues. Now, everything requires `Preorder α` and seems to
 work fine. Related Zulip discussion:
-https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Order.20diamond/near/254353352.
+{url}`https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Order.20diamond/near/254353352`.
 
 ## Tags
 
@@ -380,7 +377,7 @@ theorem Antitone.comp_monotone (hg : Antitone g) (hf : Monotone f) : Antitone (g
   fun _ _ h ↦ hg (hf h)
 
 protected theorem Monotone.iterate {f : α → α} (hf : Monotone f) (n : ℕ) : Monotone f^[n] :=
-  Nat.recOn n monotone_id fun _ h ↦ h.comp hf
+  Nat.recOn n monotone_id fun _ h ↦ hf.comp h
 
 protected theorem Monotone.comp_monotoneOn (hg : Monotone g) (hf : MonotoneOn f s) :
     MonotoneOn (g ∘ f) s :=
@@ -409,7 +406,7 @@ theorem StrictAnti.comp_strictMono (hg : StrictAnti g) (hf : StrictMono f) : Str
   fun _ _ h ↦ hg (hf h)
 
 protected theorem StrictMono.iterate {f : α → α} (hf : StrictMono f) (n : ℕ) : StrictMono f^[n] :=
-  Nat.recOn n strictMono_id fun _ h ↦ h.comp hf
+  Nat.recOn n strictMono_id fun _ h ↦ hf.comp h
 
 protected theorem StrictMono.comp_strictMonoOn (hg : StrictMono g) (hf : StrictMonoOn f s) :
     StrictMonoOn (g ∘ f) s :=
