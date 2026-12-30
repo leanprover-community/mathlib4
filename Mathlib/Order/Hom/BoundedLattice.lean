@@ -291,68 +291,6 @@ theorem cancel_left {g : SupBotHom β γ} {f₁ f₂ : SupBotHom α β} (hg : In
     g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => SupBotHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
-/-- Precomposition with an order isomorphism as an equivalence between types of `⊔`- and
-`⊥`-preserving maps. -/
-@[to_dual (attr := simps! apply symm_apply) /-- Precomposition with an order isomorphism as an
-equivalence between types of `⊓`- and `⊤`-preserving maps. -/]
-def _root_.OrderIso.supBotHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α₁] [SemilatticeSup α₂]
-    [OrderBot α₁] [OrderBot α₂] [Max β] [Bot β] (e : α₁ ≃o α₂) :
-    SupBotHom α₁ β ≃ SupBotHom α₂ β where
-  toFun := (·.comp <| SupBotHom.ofClass e.symm)
-  invFun := (·.comp <| SupBotHom.ofClass e)
-  left_inv f := by ext; simp
-  right_inv f := by ext; simp
-
-/-- Postcomposition with an order isomorphism as an equivalence between types of `⊔`- and
-`⊥`-preserving maps. -/
-@[to_dual (attr := simps! apply symm_apply) /-- Postcomposition with an order isomorphism as an
-equivalence between types of `⊓`- and `⊤`-preserving maps. -/]
-def _root_.OrderIso.supBotHomCongrRight {α β₁ β₂ : Type*} [Max α] [Bot α] [SemilatticeSup β₁]
-    [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂) :
-    SupBotHom α β₁ ≃ SupBotHom α β₂ where
-  toFun := (SupBotHom.ofClass e).comp
-  invFun := (SupBotHom.ofClass e.symm).comp
-  left_inv f := by ext; simp
-  right_inv f := by ext; simp
-
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.supBotHomCongrLeft_refl {α β : Type*} [SemilatticeSup α] [OrderBot α] [Max β]
-    [Bot β] : (OrderIso.refl α).supBotHomCongrLeft = Equiv.refl (SupBotHom α β) := by
-  ext; rfl
-
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.supBotHomCongrRight_refl {α β : Type*} [Max α] [Bot α] [SemilatticeSup β]
-    [OrderBot β] : (OrderIso.refl β).supBotHomCongrRight = Equiv.refl (SupBotHom α β) := by
-  ext; rfl
-
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.symm_supBotHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α₁]
-    [SemilatticeSup α₂] [OrderBot α₁] [OrderBot α₂] [Max β] [Bot β] (e : α₁ ≃o α₂) :
-    e.supBotHomCongrLeft.symm = e.symm.supBotHomCongrLeft (β := β) := by
-  ext; rfl
-
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.symm_supBotHomCongrRight {α β₁ β₂ : Type*} [Max α] [Bot α] [SemilatticeSup β₁]
-    [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂) :
-    e.supBotHomCongrRight.symm = e.symm.supBotHomCongrRight (α := α) := by
-  ext; rfl
-
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.supBotHomCongrLeft_trans {α₁ α₂ α₃ β : Type*} [SemilatticeSup α₁]
-    [SemilatticeSup α₂] [SemilatticeSup α₃] [OrderBot α₁] [OrderBot α₂] [OrderBot α₃] [Max β]
-    [Bot β] (e₁ : α₁ ≃o α₂) (e₂ : α₂ ≃o α₃) :
-    (e₁.trans e₂).supBotHomCongrLeft (β := β) =
-      e₁.supBotHomCongrLeft.trans e₂.supBotHomCongrLeft := by
-  ext; rfl
-
-@[to_dual (attr := simp)]
-lemma _root_.OrderIso.supBotHomCongrRight_trans {α β₁ β₂ β₃ : Type*} [Max α] [Bot α]
-    [SemilatticeSup β₁] [SemilatticeSup β₂] [SemilatticeSup β₃] [OrderBot β₁] [OrderBot β₂]
-    [OrderBot β₃] (e₁ : β₁ ≃o β₂) (e₂ : β₂ ≃o β₃) :
-    (e₁.trans e₂).supBotHomCongrRight (α := α) =
-      e₁.supBotHomCongrRight.trans e₂.supBotHomCongrRight := by
-  ext; rfl
-
 end Sup
 
 variable [SemilatticeSup β] [OrderBot β]
@@ -389,6 +327,96 @@ theorem sup_apply (f g : SupBotHom α β) (a : α) : (f ⊔ g) a = f a ⊔ g a :
 @[to_dual (attr := simp)]
 theorem bot_apply (a : α) : (⊥ : SupBotHom α β) a = ⊥ :=
   rfl
+
+@[to_dual]
+lemma le_def {f g : SupBotHom α β} : f ≤ g ↔ ∀ x, f x ≤ g x := .rfl
+
+/-- Precomposition with an order isomorphism as an order isomorphism between types of `⊔`- and
+`⊥`-preserving maps. -/
+@[to_dual /-- Precomposition with an order isomorphism as an order isomorphism between types of
+`⊓`- and `⊤`-preserving maps. -/]
+def _root_.OrderIso.supBotHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α₁] [SemilatticeSup α₂]
+    [OrderBot α₁] [OrderBot α₂] [SemilatticeSup β] [OrderBot β] (e : α₁ ≃o α₂) :
+    SupBotHom α₁ β ≃o SupBotHom α₂ β where
+  toFun := (·.comp <| SupBotHom.ofClass e.symm)
+  invFun := (·.comp <| SupBotHom.ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+  map_rel_iff' := by
+    simp_rw [Equiv.coe_fn_mk, ge_iff_le, le_def, comp_apply, SupBotHom.coe_ofClass]
+    exact e.symm.forall_congr (by simp)
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrLeft_apply {α₁ α₂ β : Type*} [SemilatticeSup α₁]
+    [SemilatticeSup α₂] [OrderBot α₁] [OrderBot α₂] [SemilatticeSup β] [OrderBot β] (e : α₁ ≃o α₂)
+    (f : SupBotHom α₁ β) : e.supBotHomCongrLeft f = f.comp (SupBotHom.ofClass e.symm) := rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrLeft_symm_apply {α₁ α₂ β : Type*} [SemilatticeSup α₁]
+    [SemilatticeSup α₂] [OrderBot α₁] [OrderBot α₂] [SemilatticeSup β] [OrderBot β] (e : α₁ ≃o α₂)
+    (f : SupBotHom α₂ β) : e.supBotHomCongrLeft.symm f = f.comp (SupBotHom.ofClass e) := rfl
+
+/-- Postcomposition with an order isomorphism as an order isomorphism between types of `⊔`- and
+`⊥`-preserving maps. -/
+@[to_dual /-- Postcomposition with an order isomorphism as an order isomorphism between types of
+`⊓`- and `⊤`-preserving maps. -/]
+def _root_.OrderIso.supBotHomCongrRight {α β₁ β₂ : Type*} [Max α] [Bot α] [SemilatticeSup β₁]
+    [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂) :
+    SupBotHom α β₁ ≃o SupBotHom α β₂ where
+  toFun := (SupBotHom.ofClass e).comp
+  invFun := (SupBotHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+  map_rel_iff' := by simp [le_def]
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrRight_apply {α β₁ β₂ : Type*} [Max α] [Bot α]
+    [SemilatticeSup β₁] [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂)
+    (f : SupBotHom α β₁) : e.supBotHomCongrRight f = (SupBotHom.ofClass e).comp f := rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrRight_symm_apply {α β₁ β₂ : Type*} [Max α] [Bot α]
+    [SemilatticeSup β₁] [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂)
+    (f : SupBotHom α β₂) : e.supBotHomCongrRight.symm f = (SupBotHom.ofClass e.symm).comp f := rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrLeft_refl {α β : Type*} [SemilatticeSup α] [OrderBot α]
+    [SemilatticeSup β] [OrderBot β] :
+    (OrderIso.refl α).supBotHomCongrLeft = OrderIso.refl (SupBotHom α β) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrRight_refl {α β : Type*} [Max α] [Bot α] [SemilatticeSup β]
+    [OrderBot β] : (OrderIso.refl β).supBotHomCongrRight = OrderIso.refl (SupBotHom α β) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.symm_supBotHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α₁]
+    [SemilatticeSup α₂] [OrderBot α₁] [OrderBot α₂] [SemilatticeSup β] [OrderBot β] (e : α₁ ≃o α₂) :
+    e.supBotHomCongrLeft.symm = e.symm.supBotHomCongrLeft (β := β) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.symm_supBotHomCongrRight {α β₁ β₂ : Type*} [Max α] [Bot α] [SemilatticeSup β₁]
+    [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂) :
+    e.supBotHomCongrRight.symm = e.symm.supBotHomCongrRight (α := α) := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrLeft_trans {α₁ α₂ α₃ β : Type*} [SemilatticeSup α₁]
+    [SemilatticeSup α₂] [SemilatticeSup α₃] [OrderBot α₁] [OrderBot α₂] [OrderBot α₃]
+    [SemilatticeSup β] [OrderBot β] (e₁ : α₁ ≃o α₂) (e₂ : α₂ ≃o α₃) :
+    (e₁.trans e₂).supBotHomCongrLeft (β := β) =
+      e₁.supBotHomCongrLeft.trans e₂.supBotHomCongrLeft := by
+  ext; rfl
+
+@[to_dual (attr := simp)]
+lemma _root_.OrderIso.supBotHomCongrRight_trans {α β₁ β₂ β₃ : Type*} [Max α] [Bot α]
+    [SemilatticeSup β₁] [SemilatticeSup β₂] [SemilatticeSup β₃] [OrderBot β₁] [OrderBot β₂]
+    [OrderBot β₃] (e₁ : β₁ ≃o β₂) (e₂ : β₂ ≃o β₃) :
+    (e₁.trans e₂).supBotHomCongrRight (α := α) =
+      e₁.supBotHomCongrRight.trans e₂.supBotHomCongrRight := by
+  ext; rfl
 
 /-- `Subtype.val` as a `SupBotHom`. -/
 @[to_dual (rename := Pbot → Ptop, Psup → Pinf) /-- `Subtype.val` as an `InfTopHom`. -/]
@@ -566,7 +594,8 @@ def _root_.OrderIso.boundedLatticeHomCongrLeft (e : α ≃o β) :
   right_inv f := by ext; simp
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of bounded lattice
-homomorphisms. -/
+homomorphisms. TODO: with an instance `BoundedLattice (BoundedLatticeHom α β)` this can be promoted
+to an order isomorphism. -/
 @[simps! apply symm_apply]
 def _root_.OrderIso.boundedLatticeHomCongrRight (e : β ≃o γ) :
     BoundedLatticeHom α β ≃ BoundedLatticeHom α γ where
