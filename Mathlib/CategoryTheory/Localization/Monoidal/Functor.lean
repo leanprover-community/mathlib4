@@ -24,7 +24,7 @@ universe u
 
 namespace CategoryTheory
 
-open CategoryTheory MonoidalCategory CategoryTheory.Functor MonoidalCategory.Functor Monoidal
+open MonoidalCategory CategoryTheory.Functor MonoidalCategory.Functor Monoidal
 open LaxMonoidal OplaxMonoidal
 
 namespace Localization.Monoidal

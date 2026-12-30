@@ -56,7 +56,8 @@ The following may be useful for composing vertex operators, but they seem to tak
 
 @[expose] public section
 
-open Finset Function HahnSeries Pointwise
+open Finset HahnSeries
+open scoped Pointwise
 
 noncomputable section
 

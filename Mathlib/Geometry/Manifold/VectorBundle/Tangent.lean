@@ -39,9 +39,9 @@ This defines a vector bundle `TangentBundle` with fibers `TangentSpace`.
 
 @[expose] public section
 
-open Bundle Set IsManifold OpenPartialHomeomorph ContinuousLinearMap
+open Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff
+open scoped Manifold ContDiff
 
 noncomputable section
 
@@ -67,8 +67,6 @@ theorem contDiffOn_fderiv_coord_change {e e' : OpenPartialHomeomorph M H}
     <| h hx).mono h
   refine (I.contDiffOn_extendCoordChange he he' x hx).mono_of_mem_nhdsWithin ?_
   exact I.extendCoordChange_source_mem_nhdsWithin hx
-
-open IsManifold
 
 variable [IsManifold I 1 M] [IsManifold I' 1 M']
 

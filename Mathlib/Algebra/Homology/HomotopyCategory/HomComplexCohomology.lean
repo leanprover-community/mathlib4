@@ -30,7 +30,7 @@ the type of morphisms between `K` and `L⟦n⟧` in the homotopy category.
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory Limits
 
 universe v u
 

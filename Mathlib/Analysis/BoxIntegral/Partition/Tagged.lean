@@ -28,7 +28,8 @@ rectangular box, box partition
 
 noncomputable section
 
-open Finset Function NNReal Set
+open Set
+open scoped Finset NNReal
 
 namespace BoxIntegral
 

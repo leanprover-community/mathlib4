@@ -29,7 +29,7 @@ of the basis).
 
 @[expose] public section
 
-open Set TopologicalSpace MeasureTheory MeasureTheory.Measure Module
+open Set TopologicalSpace MeasureTheory MeasureTheory.Measure
 
 noncomputable section
 

@@ -7,8 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
-open CategoryTheory
-
 variable {C : Type*} [Category* C]
 
 namespace CategoryTheory.Limits

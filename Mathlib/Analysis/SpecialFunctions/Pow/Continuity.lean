@@ -16,7 +16,8 @@ This file contains lemmas about continuity of the power functions on `ℂ`, `ℝ
 
 public section
 
-open Real NNReal ENNReal Filter Set
+open Real Filter Set
+open scoped NNReal ENNReal
 
 open scoped Topology
 
@@ -398,8 +399,6 @@ theorem eventually_pow_one_div_le (x : ℝ≥0) {y : ℝ≥0} (hy : 1 < y) :
     NNReal.rpow_natCast] using hm.le.trans (pow_right_mono₀ hy.le (m.le_succ.trans hn))
 
 end NNReal
-
-open Filter
 
 theorem Filter.Tendsto.nnrpow {α : Type*} {f : Filter α} {u : α → ℝ≥0} {v : α → ℝ} {x : ℝ≥0}
     {y : ℝ} (hx : Tendsto u f (𝓝 x)) (hy : Tendsto v f (𝓝 y)) (h : x ≠ 0 ∨ 0 < y) :

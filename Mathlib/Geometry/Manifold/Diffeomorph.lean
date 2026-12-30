@@ -58,7 +58,7 @@ diffeomorphism, manifold
 
 @[expose] public section
 
-open scoped Manifold Topology ContDiff
+open scoped Manifold ContDiff
 
 open Function Set
 

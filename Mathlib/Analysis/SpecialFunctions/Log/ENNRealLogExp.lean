@@ -38,7 +38,8 @@ ENNReal, EReal, logarithm, exponential
 
 @[expose] public section
 
-open EReal ENNReal Topology
+open EReal ENNReal
+open scoped Topology
 section LogExp
 
 @[simp] lemma EReal.log_exp (x : EReal) : log (exp x) = x := by

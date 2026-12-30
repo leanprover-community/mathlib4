@@ -25,7 +25,7 @@ This file contains basic definitions and results about irreducible root systems.
 
 @[expose] public section
 
-open Function Set
+open Set
 open Submodule (span span_le)
 open LinearMap (ker)
 open MulAction (orbit mem_orbit_self mem_orbit_iff)

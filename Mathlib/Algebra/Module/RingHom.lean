@@ -26,8 +26,6 @@ semimodule, module, vector space
 
 assert_not_exists Field Invertible Multiset Pi.single_smul₀ Set.indicator
 
-open Function
-
 universe u v
 
 variable {R S M : Type*}

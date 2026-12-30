@@ -19,7 +19,7 @@ is a limit if it is so after applying the functors `Fᵢ`.
 @[expose] public section
 
 namespace CategoryTheory.JointlyReflectIsomorphisms
-open Category Limits
+open Limits
 
 variable {C : Type*} [Category C] {I : Type*} {D : I → Type*} [∀ i, Category (D i)]
   {F : ∀ i, C ⥤ D i} (hF : JointlyReflectIsomorphisms F)

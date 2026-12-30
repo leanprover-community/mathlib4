@@ -50,7 +50,7 @@ Jacobson, Jacobson Ring
 
 universe u
 
-open Polynomial
+open scoped Polynomial
 open Ideal
 
 section IsJacobsonRing
@@ -572,7 +572,7 @@ end
 
 end Polynomial
 
-open MvPolynomial RingHom
+open RingHom
 
 namespace MvPolynomial
 

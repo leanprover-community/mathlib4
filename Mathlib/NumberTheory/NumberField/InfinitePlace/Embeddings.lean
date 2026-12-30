@@ -32,8 +32,6 @@ number field, embeddings
 
 @[expose] public section
 
-open scoped Finset
-
 namespace NumberField.Embeddings
 
 section Fintype
@@ -69,7 +67,7 @@ end Fintype
 
 section Roots
 
-open Set Polynomial
+open Set
 
 variable (K A : Type*) [Field K] [NumberField K] [Field A] [Algebra ℚ A] [IsAlgClosed A] (x : K)
 
@@ -161,7 +159,7 @@ end Place
 
 namespace NumberField.ComplexEmbedding
 
-open Complex NumberField
+open Complex
 
 open scoped ComplexConjugate
 

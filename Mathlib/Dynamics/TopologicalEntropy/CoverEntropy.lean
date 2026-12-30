@@ -67,7 +67,7 @@ Get versions of the topological entropy on (pseudo-e)metric spaces.
 
 @[expose] public section
 
-open Set UniformSpace
+open Set
 open SetRel hiding ball ball_mono ball_inter ball_iInter
 
 open scoped Uniformity Finset

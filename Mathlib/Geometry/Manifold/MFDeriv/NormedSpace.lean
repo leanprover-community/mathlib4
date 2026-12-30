@@ -41,7 +41,7 @@ This file contains
 
 public section
 
-open Set ChartedSpace IsManifold
+open Set
 open scoped Topology Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
@@ -609,9 +609,8 @@ noncomputable def mvfderiv (g : M → F) :
   fun x ↦ (NormedSpace.fromTangentSpace <| g x).toContinuousLinearMap ∘L (mfderiv% g x)
 
 namespace Manifold
-open scoped Bundle Manifold ContDiff
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 
 /-- `d[s] f x` (scoped to the `Manifold` namespace) elaborates to `mvfderivWithin I f s x`,
 trying to determine `I` and `J` from the local context. -/
@@ -628,7 +627,7 @@ scoped elab:max "d%" ppSpace t:term:arg : term => do
   let (srcI, _tgtI) ← findModels e none
   mkAppM ``mvfderiv #[srcI, e]
 
-open Bundle PrettyPrinter Delaborator SubExpr
+open PrettyPrinter Delaborator SubExpr
 
 /-- Delaborator for `mvfderivWithin`. -/
 -- There is no need to special-case any arguments which could use the `T%` elaborator:

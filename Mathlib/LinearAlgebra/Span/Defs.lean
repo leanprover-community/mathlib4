@@ -701,8 +701,6 @@ theorem LinearEquiv.isPrincipal_iff (e : M ≃ₗ[R] M₂) :
 
 section NonUnitalAlgebra
 
-open Submodule
-
 variable {R A : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A]
 

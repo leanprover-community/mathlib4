@@ -584,8 +584,6 @@ section LocalStructomorph
 
 variable (G)
 
-open OpenPartialHomeomorph
-
 /-- A function from a model space `H` to itself is a local structomorphism, with respect to a
 structure groupoid `G` for `H`, relative to a set `s` in `H`, if for all points `x` in the set, the
 function agrees with a `G`-structomorphism on `s` in a neighbourhood of `x`. -/

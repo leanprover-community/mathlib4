@@ -19,7 +19,8 @@ This is defined algebraically, compared to `logDeriv` which is analytical.
 
 namespace Differential
 
-open algebraMap Polynomial IntermediateField
+open Polynomial
+open scoped algebraMap IntermediateField
 
 variable {R : Type*} [Field R] [Differential R] (a b : R)
 
@@ -146,7 +147,6 @@ lemma differentialAlgebraFiniteDimensional [FiniteDimensional F K] :
     letI := differentialFiniteDimensional F K
     DifferentialAlgebra F K := by
   let k := (Field.exists_primitive_element F K).choose
-  have h : F⟮k⟯ = ⊤ := (Field.exists_primitive_element F K).choose_spec
   have : Fact (minpoly F k).Monic := ⟨minpoly.monic (IsAlgebraic.of_finite ..).isIntegral⟩
   have : Fact (Irreducible (minpoly F k)) :=
     ⟨minpoly.irreducible (IsAlgebraic.of_finite ..).isIntegral⟩

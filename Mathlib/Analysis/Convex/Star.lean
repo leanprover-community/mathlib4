@@ -47,7 +47,7 @@ Replace with `Convexity.IsStarConvexSet`.
 
 open Set
 
-open Convex Pointwise
+open scoped Convex Pointwise
 
 variable {𝕜 E F : Type*}
 

@@ -14,7 +14,7 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 
 @[expose] public section
 
-open Function Metric Module Set Submodule
+open Metric Module Submodule
 
 noncomputable section
 

@@ -42,7 +42,7 @@ public section
 
 universe u v
 
-open Opposite AlgebraicGeometry Localization IsLocalization TopologicalSpace CategoryTheory
+open Opposite Localization TopologicalSpace CategoryTheory
 
 namespace AlgebraicGeometry
 
