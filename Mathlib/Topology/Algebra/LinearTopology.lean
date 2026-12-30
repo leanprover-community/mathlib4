@@ -281,8 +281,6 @@ section Ring
 
 variable {R : Type*} [Ring R] [TopologicalSpace R]
 
-/-- If the topology on `R` is linear over a subring `S`, then the subspace topology on `S` is
-`S`-linear. -/
 instance (S : Subring R) [IsLinearTopology S R] : IsLinearTopology S S :=
   Topology.IsInducing.subtypeVal.isLinearTopology (⟨S.subtype, fun _ _ ↦ rfl⟩ : S →ₗ[S] R)
 
