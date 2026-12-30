@@ -64,10 +64,13 @@ theorem MeasurableSet.eventuallyMeasurableSet (hs : MeasurableSet s) :
 theorem le_eventuallyMeasurableSpace : m ≤ eventuallyMeasurableSpace m l :=
   fun _ hs => hs.eventuallyMeasurableSet
 
+theorem eventuallyMeasurableSpace_mono {m' : MeasurableSpace α} (h : m ≤ m') :
+    eventuallyMeasurableSpace m l ≤ eventuallyMeasurableSpace m' l :=
+  fun _ ⟨t, ht, hst⟩ ↦ ⟨t, h t ht, hst⟩
+
 theorem eventuallyMeasurableSpace_anti {l' : Filter α} [CountableInterFilter l'] (hl : l' ≤ l) :
-    eventuallyMeasurableSpace m l ≤ eventuallyMeasurableSpace m l' := by
-  rintro _ ⟨t, ht, h⟩
-  exact ⟨t, ht, h.filter_mono hl⟩
+    eventuallyMeasurableSpace m l ≤ eventuallyMeasurableSpace m l' :=
+  fun _ ⟨t, ht, h⟩ ↦ ⟨t, ht, h.filter_mono hl⟩
 
 theorem eventuallyMeasurableSet_of_mem_filter (hs : s ∈ l) : EventuallyMeasurableSet m l s :=
   ⟨univ, MeasurableSet.univ, eventuallyEqSet_univ.mpr hs⟩
@@ -78,6 +81,12 @@ theorem EventuallyMeasurableSet.congr
     (ht : EventuallyMeasurableSet m l t) (hst : s =ᶠ[l] t) : EventuallyMeasurableSet m l s := by
   rcases ht with ⟨t', ht', htt'⟩
   exact ⟨t', ht', hst.trans htt'⟩
+
+theorem eventuallyMeasurableSpace_le_iff {m' : MeasurableSpace α} :
+    eventuallyMeasurableSpace m l ≤ eventuallyMeasurableSpace m' l ↔
+      m ≤ eventuallyMeasurableSpace m' l := by
+  refine ⟨le_eventuallyMeasurableSpace.trans, fun h _ ⟨s, hs, hts⟩ ↦ ?_⟩
+  exact EventuallyMeasurableSet.congr (h s hs) hts
 
 section instances
 
