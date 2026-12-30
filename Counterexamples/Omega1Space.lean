@@ -31,7 +31,7 @@ universe u v
 namespace Counterexample
 
 open Filter Set Topology
-open scoped Cardinal Ordinal
+open scoped Ordinal
 
 namespace Omega1Space
 

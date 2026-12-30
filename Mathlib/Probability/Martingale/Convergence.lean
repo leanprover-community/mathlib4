@@ -42,9 +42,9 @@ theorems.
 
 public section
 
-open TopologicalSpace Filter MeasureTheory.Filtration
+open Filter MeasureTheory.Filtration
 
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory Topology
+open scoped ENNReal Topology
 
 namespace MeasureTheory
 

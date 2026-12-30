@@ -46,7 +46,7 @@ public section
 
 open Set MeasureTheory TopologicalSpace MeasureTheory.Measure
 
-open scoped Pointwise NNReal ENNReal
+open scoped Pointwise ENNReal
 
 section
 

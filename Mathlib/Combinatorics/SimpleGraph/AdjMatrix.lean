@@ -419,8 +419,6 @@ end fintype
 section hadamard
 variable (α) [DecidableEq V] [MulZeroOneClass α]
 
-open Matrix
-
 @[simp] theorem adjMatrix_hadamard_diagonal (d : V → α) :
     G.adjMatrix α ⊙ diagonal d = 0 := by simp [hadamard_diagonal]
 

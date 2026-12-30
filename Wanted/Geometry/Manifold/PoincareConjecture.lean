@@ -17,7 +17,7 @@ local macro:max "𝕊" noWs n:superscript(term) : term =>
 
 variable (M : Type*) [TopologicalSpace M]
 
-open ContinuousMap
+open scoped ContinuousMap
 
 /-- The generalized topological Poincaré conjecture.
 * For `n = 2` it follows from the classification of surfaces.

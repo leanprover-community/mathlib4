@@ -723,8 +723,6 @@ end Order
 
 section Superset
 
-open ContinuousMapZero
-
 variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R] [StarRing R]
     [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
     [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
@@ -788,7 +786,7 @@ end IsClosedEmbedding
 
 section UnitalToNonUnital
 
-open ContinuousMapZero Set ContinuousMap
+open Set ContinuousMap
 
 open scoped Uniformity
 

@@ -27,10 +27,6 @@ public section
 
 namespace RingHom
 
-open scoped TensorProduct
-
-open TensorProduct Algebra.TensorProduct
-
 theorem finite_stableUnderComposition : StableUnderComposition @Finite := by
   introv R hf hg
   exact hg.comp hf
@@ -49,8 +45,6 @@ theorem finite_isStableUnderBaseChange : IsStableUnderBaseChange @Finite := by
   infer_instance
 
 end RingHom
-
-open scoped Pointwise
 
 universe u
 

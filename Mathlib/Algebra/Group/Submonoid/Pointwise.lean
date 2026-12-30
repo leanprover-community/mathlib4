@@ -39,7 +39,8 @@ on `Set`s.
 
 assert_not_exists GroupWithZero
 
-open Set Pointwise
+open Set
+open scoped Pointwise
 
 variable {α G M S : Type*}
 variable [Monoid M]

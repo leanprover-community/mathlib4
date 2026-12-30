@@ -54,8 +54,6 @@ for specific types.
 
 open Set Filter TopologicalSpace Topology Function
 
-open OrderDual (toDual ofDual)
-
 universe u v w
 
 variable {X : Type u} {β : Type v} {γ : Type w}

@@ -31,8 +31,6 @@ This file constructs the direct limit of a directed system of first-order embedd
 
 universe v w w' u₁ u₂
 
-open FirstOrder
-
 namespace FirstOrder
 
 namespace Language

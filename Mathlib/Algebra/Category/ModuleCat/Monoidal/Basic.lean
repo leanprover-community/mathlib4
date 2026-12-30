@@ -45,7 +45,7 @@ namespace MonoidalCategory
 -- The definitions inside this namespace are essentially private.
 -- After we build the `MonoidalCategory (Module R)` instance,
 -- you should use that API.
-open TensorProduct
+open scoped TensorProduct
 
 attribute [local ext] TensorProduct.ext
 
@@ -315,7 +315,7 @@ instance monoidalCategory : MonoidalCategory (ModuleCat.{u} R) :=
     leftUnitor_eq _ := by ext1; exact TensorProduct.ext rfl
     rightUnitor_eq _ := by ext1; exact TensorProduct.ext rfl }
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 /-- Remind ourselves that the monoidal unit, being just `R`, is still a commutative ring. -/
 instance : CommRing ((𝟙_ (ModuleCat.{u} R) : ModuleCat.{u} R) : Type u) :=
@@ -443,8 +443,6 @@ lemma tensor_ext₃ {f g : M₁ ⊗ (M₂ ⊗ M₃) ⟶ M₄}
   exact tensor_ext₃' h
 
 end MonoidalCategory
-
-open Opposite
 
 instance : MonoidalPreadditive (ModuleCat.{u} R) := by
   refine ⟨?_, ?_, ?_, ?_⟩

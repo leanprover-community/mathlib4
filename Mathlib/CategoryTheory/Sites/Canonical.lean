@@ -40,7 +40,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open CategoryTheory Category Limits Sieve
+open Sieve
 
 variable {C : Type u} [Category.{v} C]
 

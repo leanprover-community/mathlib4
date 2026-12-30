@@ -339,7 +339,7 @@ theorem mker_norm_eq_unitary :
     MonoidHom.mker (@norm R a b _) = unitary (QuadraticAlgebra R a b) :=
   Submonoid.ext fun _ => norm_eq_one_iff_mem_unitary
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 theorem algebraMap_mem_nonZeroDivisors_iff {r : R} :
     algebraMap R (QuadraticAlgebra R a b) r ∈ (QuadraticAlgebra R a b)⁰ ↔ r ∈ R⁰ := by

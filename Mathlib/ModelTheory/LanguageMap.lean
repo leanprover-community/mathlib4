@@ -448,8 +448,6 @@ theorem LHom.map_constants_comp_sumInl {f : α → β} :
 
 end
 
-open FirstOrder
-
 variable (α : Type*) [(constantsOn α).Structure M]
 
 instance withConstantsStructure : L[[α]].Structure M :=

@@ -48,7 +48,7 @@ section NonAssoc
 
 variable [MulOneClass M]
 
-open Function Set
+open scoped Function
 
 namespace Submonoid
 

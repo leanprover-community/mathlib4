@@ -240,12 +240,14 @@ variable (eM : M ≃ₗ[R] M') (eN : N ≃ₗ[R] N') (eL : L ≃ₗ[R] L') (f : 
 Suppose that `f` and `g` are linear maps that compose to zero, and that `eM`, `eN`, and `eL`
 indicated in the diagram below are linear equivalences to modules that all belong to the same
 universe. Then this is the short complex in `ModuleCat` given by the bottom row in the diagram.
+```
 M --f--> N --g--> L
 |        |        |
 eM       eN       eL
 |        |        |
 v        v        v
 M'-----> N'-----> L'
+```
 This complex is exact when we have `Function.Exact f g`, see
 `ModuleCat.shortComplexOfConj_exact`.
 -/

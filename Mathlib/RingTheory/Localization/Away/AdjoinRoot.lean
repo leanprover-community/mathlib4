@@ -16,7 +16,7 @@ The `R`-`AlgEquiv` between the localization of `R` away from `r` and
 
 @[expose] public section
 
-open Polynomial AdjoinRoot Localization
+open Polynomial AdjoinRoot
 
 variable {R : Type*} [CommRing R]
 

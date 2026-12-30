@@ -52,7 +52,6 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
 variable {G G' : Type*} [Group G] [Group G']
 variable {A : Type*} [AddGroup A]
@@ -76,8 +75,6 @@ variable (H K : Subgroup G)
 @[to_additive]
 protected theorem div_mem_comm_iff {a b : G} : a / b ∈ H ↔ b / a ∈ H :=
   div_mem_comm_iff
-
-open Set
 
 variable {N : Type*} [Group N]
 
@@ -853,7 +850,10 @@ open Subgroup
 
 section Ker
 
-@[to_additive prodMap_comap_prod]
+/-- This theorem uses `Subgroup.prod`. For `Submonoid.prod` see the primed version
+`MonoidHom.prodMap_comap_prod'`. -/
+@[to_additive prodMap_comap_prod /-- This theorem uses `AddSubgroup.prod`. For `AddSubmonoid.prod`
+  see the primed version `AddMonoidHom.prodMap_comap_prod'`. -/]
 theorem prodMap_comap_prod {G' : Type*} {N' : Type*} [Group G'] [Group N'] (f : G →* N)
     (g : G' →* N') (S : Subgroup N) (S' : Subgroup N') :
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
@@ -893,8 +893,6 @@ theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function
 end Subgroup
 
 namespace Subgroup
-
-open MonoidHom
 
 variable {N : Type*} [Group N] (f : G →* N)
 

@@ -45,7 +45,7 @@ Properly merge with pointwise actions on sets, by renaming and deduplicating lem
 
 assert_not_exists Cardinal Multiset
 
-open Function MulOpposite Set
+open MulOpposite Set
 open scoped Pointwise
 
 variable {α : Type*}
@@ -116,8 +116,6 @@ end CosetMonoid
 
 section CosetSubmonoid
 
-open Submonoid
-
 variable [Monoid α] (s : Submonoid α)
 
 @[to_additive mem_own_leftAddCoset]
@@ -155,8 +153,6 @@ theorem mem_rightCoset_iff (a : α) : x ∈ op a • s ↔ x * a⁻¹ ∈ s :=
 end CosetGroup
 
 section CosetSubgroup
-
-open Subgroup
 
 variable [Group α] (s : Subgroup α)
 

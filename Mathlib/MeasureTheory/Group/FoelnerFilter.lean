@@ -59,7 +59,7 @@ Foelner, Følner filter, amenability, amenable group
 @[expose] public section
 
 open MeasureTheory Filter Set
-open scoped ENNReal Pointwise symmDiff Topology Filter
+open scoped ENNReal Pointwise symmDiff Topology
 
 variable {G X : Type*} [MeasurableSpace X] {μ : Measure X} [Group G] [MulAction G X]
 variable {ι : Type*} {l : Filter ι} {u : Ultrafilter ι} {F : ι → Set X}

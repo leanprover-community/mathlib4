@@ -25,8 +25,7 @@ public section
 
 assert_not_exists IsConformalMap Conformal
 
-open Filter Asymptotics Set Function
-open scoped Topology
+open Asymptotics Set Function
 
 /-! ## `Complex.exp` -/
 

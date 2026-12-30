@@ -18,7 +18,8 @@ We discuss several of its properties that are analogous to properties of measura
 
 public section
 
-open MeasureTheory MeasureTheory.Measure Filter Set Function ENNReal
+open MeasureTheory MeasureTheory.Measure Filter Set Function
+open scoped ENNReal
 
 variable {ι α β γ δ R : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] [MeasurableSpace γ]
   [MeasurableSpace δ] {f g : α → β} {μ ν : Measure α}

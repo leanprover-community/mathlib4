@@ -15,8 +15,6 @@ public import Mathlib.CategoryTheory.Discrete.Basic
 
 universe w v u
 
-open CategoryTheory
-
 namespace CategoryTheory.prod
 
 open scoped CategoryTheory.Prod

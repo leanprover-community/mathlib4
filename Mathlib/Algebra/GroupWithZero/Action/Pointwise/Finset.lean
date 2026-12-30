@@ -16,8 +16,6 @@ import Mathlib.Algebra.GroupWithZero.Pointwise.Finset
 This file proves properties of pointwise operations of finsets in a group with zero.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
 assert_not_exists Ring

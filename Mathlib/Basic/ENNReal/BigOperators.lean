@@ -18,7 +18,7 @@ interact with the order structure on `ℝ≥0∞`.
 
 public section
 
-open Set NNReal
+open scoped NNReal
 
 namespace ENNReal
 

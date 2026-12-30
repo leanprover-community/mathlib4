@@ -23,8 +23,8 @@ We use the class `ContinuousSMul` for topological (semi) modules and topological
 
 assert_not_exists Cardinal TrivialStar
 
-open LinearMap (ker range)
-open Topology Filter Pointwise
+open Topology Filter
+open scoped Pointwise
 
 universe u v w u'
 

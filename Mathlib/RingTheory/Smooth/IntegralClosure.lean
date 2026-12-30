@@ -29,7 +29,8 @@ and show that it is bijective when `S` is `R`-smooth.
 
 @[expose] public section
 
-open Polynomial TensorProduct
+open Polynomial
+open scoped TensorProduct
 
 variable {R S B : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing B] [Algebra R B]
 
@@ -271,8 +272,6 @@ lemma exists_derivative_mul_eq_and_isIntegral_coeff
   refine ⟨_, ?_, Polynomial.isIntegral_iff_isIntegral_coeff.mp H''⟩
   rw [modByMonic_eq_sub_mul_div, map_sub, map_mul, map_mul,
     show φ f = 0 from hfx.ge (Ideal.mem_span_singleton_self _), zero_mul, sub_zero]
-
-open TensorProduct
 
 set_option backward.isDefEq.respectTransparency false in
 attribute [local instance] Polynomial.algebra in

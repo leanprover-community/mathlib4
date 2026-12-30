@@ -38,7 +38,7 @@ In this file, we define:
 
 @[expose] public section
 
-open LinearMap Submodule Module
+open Submodule Module
 
 namespace LinearMap
 

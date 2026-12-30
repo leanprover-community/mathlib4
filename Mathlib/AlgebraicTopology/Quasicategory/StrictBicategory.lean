@@ -43,7 +43,7 @@ universe u
 
 namespace SSet
 
-open CategoryTheory Simplicial
+open CategoryTheory
 
 /-- `QCat` is the category of quasi-categories defined as the full subcategory of the category
 `SSet` of simplicial sets. -/

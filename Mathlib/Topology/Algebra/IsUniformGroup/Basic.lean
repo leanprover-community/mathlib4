@@ -29,13 +29,14 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
 
 noncomputable section
 
-open Filter Pointwise
+open Filter
+open scoped Pointwise
 
 open scoped Uniformity Topology
 
 section IsUniformGroup
 
-open Filter Set
+open Set
 
 variable {α : Type*} {β : Type*}
 
@@ -427,7 +428,7 @@ theorem tendstoLocallyUniformlyOn_iff [TopologicalSpace α] (F : ι → α → G
 
 end IsTopologicalGroup
 
-open Filter Set Function
+open Set
 
 section
 
@@ -539,8 +540,6 @@ private theorem extend_Z_bilin_key (x₀ : α) (y₀ : γ) : ∃ U ∈ comap e (
   have h₄ := H x₁ x₁_in x xU₁ y yV₁ y' y'V₁
   exact W4 h₁ h₂ h₃ h₄
 
-open IsDenseInducing
-
 variable [T0Space G] [CompleteSpace G]
 
 /-- Bourbaki GT III.6.5 Theorem I:
@@ -580,8 +579,6 @@ end IsDenseInducing
 section CompleteQuotient
 
 universe u
-
-open TopologicalSpace
 
 /-- The quotient `G ⧸ N` of a complete first countable topological group `G` by a normal subgroup
 is itself complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4

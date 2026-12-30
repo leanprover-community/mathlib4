@@ -39,9 +39,7 @@ predicates.
 
 noncomputable section
 
-open ProbabilityTheory
-
-open MeasureTheory MeasurableSpace Finset
+open MeasureTheory Finset
 
 namespace ProbabilityTheory
 

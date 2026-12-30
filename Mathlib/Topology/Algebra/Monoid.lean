@@ -23,7 +23,7 @@ the definitions.
 universe u v
 
 open Set Filter TopologicalSpace Topology
-open scoped Topology Pointwise
+open scoped Pointwise
 
 variable {ι α M N X : Type*} [TopologicalSpace X]
 
@@ -235,8 +235,6 @@ instance (priority := 100) continuousMul_of_indiscreteTopology [TopologicalSpace
     [IndiscreteTopology N] : ContinuousMul N :=
   ⟨continuous_of_indiscreteTopology⟩
 
-open Filter
-
 open Function
 
 @[to_additive]
@@ -423,8 +421,6 @@ instance Submonoid.separatelyContinuousMul [TopologicalSpace M] [Monoid M]
     [SeparatelyContinuousMul M] (S : Submonoid M) : SeparatelyContinuousMul S :=
   S.toSubsemigroup.separatelyContinuousMul
 section MulZeroClass
-
-open Filter
 
 variable {X Y : Type*}
 variable [TopologicalSpace M] [MulZeroClass M] [ContinuousMul M]
@@ -936,8 +932,6 @@ instance (priority := 100) SMulCommClass.continuousConstSMul {R A : Type*} [Mono
 end ContinuousMul
 
 namespace Units
-
-open MulOpposite
 
 variable [TopologicalSpace α] [Monoid α] [ContinuousMul α]
 

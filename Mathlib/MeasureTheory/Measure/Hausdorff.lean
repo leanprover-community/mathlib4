@@ -104,7 +104,7 @@ dimension.
 
 ## References
 
-* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.10]
+* {cite "Federer1996"}[H. Federer, _Geometric Measure Theory_], Chapter 2.10
 
 ## Tags
 
@@ -667,8 +667,6 @@ end MeasureTheory
 /-!
 ### Hausdorff measure, Hausdorff dimension, and Hölder or Lipschitz continuous maps
 -/
-
-open scoped MeasureTheory
 
 open MeasureTheory MeasureTheory.Measure
 

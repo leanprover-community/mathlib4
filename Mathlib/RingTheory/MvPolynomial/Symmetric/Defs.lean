@@ -336,7 +336,7 @@ end ElementarySymmetric
 
 section CompleteHomogeneousSymmetric
 
-open Finset Multiset Sym
+open Multiset Sym
 
 variable [DecidableEq σ] [DecidableEq τ]
 
@@ -376,8 +376,6 @@ theorem hsymm_isSymmetric (n : ℕ) : IsSymmetric (hsymm σ R n) := rename_hsymm
 end CompleteHomogeneousSymmetric
 
 section PowerSum
-
-open Finset
 
 /-- The degree-`n` power sum symmetric `MvPolynomial σ R`.
 It is the sum over all the `n`-th powers of the variables. -/

@@ -179,7 +179,7 @@ to the "pairwise intersections" sheaf condition.
 
 namespace SheafConditionPairwiseIntersections
 
-open CategoryTheory.Pairwise CategoryTheory.Pairwise.Hom
+open CategoryTheory.Pairwise
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/

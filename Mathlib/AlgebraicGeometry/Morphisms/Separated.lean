@@ -28,11 +28,9 @@ public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
-
-open scoped AlgebraicGeometry
 
 namespace AlgebraicGeometry
 

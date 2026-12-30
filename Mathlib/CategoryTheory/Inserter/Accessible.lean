@@ -565,7 +565,6 @@ lemma ξ_map_eq (S : ISeg κ Λ E j) (i i' i'' : Λ)
   simp [ξ, this, ξObjIso, eqToIso, trunc]
 
 section
-open Opposite
 
 variable (S : ISeg κ Λ E j)
 

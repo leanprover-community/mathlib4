@@ -37,9 +37,9 @@ integrable function
 
 public section
 
-open scoped MeasureTheory Topology Interval NNReal ENNReal
+open scoped Topology Interval
 
-open MeasureTheory TopologicalSpace Set Filter Asymptotics intervalIntegral
+open MeasureTheory Set Filter Asymptotics intervalIntegral
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
 

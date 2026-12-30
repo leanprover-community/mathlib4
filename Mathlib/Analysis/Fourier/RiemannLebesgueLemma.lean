@@ -48,7 +48,7 @@ public section
 
 open MeasureTheory Filter Complex Set Module
 
-open scoped Filter Topology Real ENNReal FourierTransform RealInnerProductSpace NNReal
+open scoped Topology Real FourierTransform RealInnerProductSpace NNReal
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : V → E}
 

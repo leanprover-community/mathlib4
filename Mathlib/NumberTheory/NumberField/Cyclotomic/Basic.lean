@@ -35,7 +35,7 @@ universe u
 
 open Algebra IsCyclotomicExtension Polynomial NumberField
 
-open scoped Cyclotomic Nat
+open scoped Nat
 
 variable {p k n : ℕ} {K : Type u} [Field K] {ζ : K} [hp : Fact p.Prime]
 
@@ -601,7 +601,8 @@ section discr
 
 namespace IsCyclotomicExtension.Rat
 
-open nonZeroDivisors IsPrimitiveRoot
+open IsPrimitiveRoot
+open scoped nonZeroDivisors
 
 variable (K p k)
 variable [CharZero K]

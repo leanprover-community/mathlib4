@@ -55,7 +55,7 @@ will report the synthesis failures grouped by instance application.
 
 meta section
 
-open Lean MessageData Meta Elab Tactic Command
+open Lean MessageData Elab Tactic Command
 
 namespace Lean.MessageData
 

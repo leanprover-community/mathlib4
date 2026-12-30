@@ -845,8 +845,6 @@ instance map.instIsMonHom : IsMonHom (F.map f) where
   one_hom := by simp [← map_comp]
   mul_hom := by simp [← map_comp]
 
-open MonObj
-
 -- TODO: mapMod F A : Mod A ⥤ Mod (F.mapMon A)
 variable (F) in
 /--
@@ -1220,8 +1218,6 @@ class IsCommAddMonObj (X : C) [AddMonObj X] where
 @[to_additive]
 class IsCommMonObj (X : C) [MonObj X] where
   mul_comm (X) : (β_ X X).hom ≫ μ = μ := by cat_disch
-
-open scoped MonObj
 
 namespace IsCommMonObj
 

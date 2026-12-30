@@ -23,7 +23,7 @@ variable
   {f f₁ f₂ : E → F}
   {x : E} {s : Set E} {c : ℝ}
 
-open Laplacian Metric
+open Metric
 
 namespace InnerProductSpace
 

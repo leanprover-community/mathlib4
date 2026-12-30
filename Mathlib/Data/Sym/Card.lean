@@ -53,7 +53,7 @@ stars and bars, multichoose
 
 @[expose] public section
 
-open Finset Fintype Function Sum Nat
+open Finset Fintype Nat
 
 variable {α : Type*}
 

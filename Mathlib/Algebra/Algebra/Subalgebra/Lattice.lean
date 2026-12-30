@@ -471,7 +471,7 @@ section Adjoin
 
 universe uR uS uA uB
 
-open Submodule Subsemiring
+open Submodule
 
 variable {R : Type uR} {S : Type uS} {A : Type uA} {B : Type uB}
 
@@ -510,8 +510,6 @@ where
       let xs ← withNaryArg 4 delabInsertArray
       return x :: xs
     failure
-
-open Algebra
 
 section Semiring
 

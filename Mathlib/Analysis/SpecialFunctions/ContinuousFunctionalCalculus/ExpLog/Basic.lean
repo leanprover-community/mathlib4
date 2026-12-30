@@ -108,8 +108,6 @@ end ComplexNormed
 
 section real_log
 
-open scoped ComplexOrder
-
 variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 

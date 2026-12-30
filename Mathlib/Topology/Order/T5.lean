@@ -18,7 +18,7 @@ topological space.
 
 public section
 
-open Filter Set OrderDual
+open Filter OrderDual
 
 open scoped Topology
 

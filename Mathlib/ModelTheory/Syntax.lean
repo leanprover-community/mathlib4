@@ -70,9 +70,7 @@ namespace Language
 variable (L : Language.{u, v}) {L' : Language}
 variable {M : Type w} {α : Type u'} {β : Type v'} {γ : Type*}
 
-open FirstOrder
-
-open Structure Fin
+open Fin
 
 /-- A term on `α` is either a variable indexed by an element of `α` or a function symbol applied to
 simpler terms. -/
@@ -266,8 +264,6 @@ end Term
 scoped[FirstOrder] prefix:arg "&" => FirstOrder.Language.Term.var ∘ Sum.inr
 
 namespace LHom
-
-open Term
 
 /-- Maps a term's symbols along a language map. -/
 @[simp]
