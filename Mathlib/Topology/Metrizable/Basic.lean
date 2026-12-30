@@ -193,13 +193,13 @@ theorem IsSeparable.exists_countable_dense_subset [PseudoMetrizableSpace X]
   obtain ⟨y, hyx, hyt⟩ := mem_closure_iff_ball.1 (hst hx) (symmetrize_mem_uniformity hU)
   exact mem_biUnion hyt (SetRel.symmetrize_subset_inv hyx)
 
-/-- A Lindelöf set is separable. -/
+/-- A Lindelöf set in a pseudometrizable space is separable. -/
 theorem _root_.IsLindelof.isSeparable {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
     {s : Set X} (hs : IsLindelof s) : IsSeparable s :=
-  haveI : LindelofSpace s := isLindelof_iff_lindelofSpace.mp hs
+  haveI := hs.to_subtype
   .of_subtype s
 
-/-- A compact set is separable. -/
+/-- A compact set in a pseudometrizable space is separable. -/
 theorem _root_.IsCompact.isSeparable {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
     {s : Set X} (hs : IsCompact s) : IsSeparable s :=
   hs.isLindelof.isSeparable
