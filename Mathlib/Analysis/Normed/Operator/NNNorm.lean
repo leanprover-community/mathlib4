@@ -17,7 +17,7 @@ public section
 
 suppress_compilation
 
-open scoped NNReal ENNReal
+open scoped NNReal Topology ENNReal
 open Metric ContinuousLinearMap
 open Set
 
