@@ -28,10 +28,10 @@ is injective.
 
 ## References
 
-* {cite "orzech1971"}[Orzech, Morris. _Onto endomorphisms are isomorphisms_]
-* {cite "djokovic1973"}[Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_]
-* {cite "ribenboim1971"}[Ribenboim, Paulo. _Épimorphismes de modules qui sont nécessairement
-  des isomorphismes_]
+* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
+* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
+* {cite "ribenboim1971"}[P. Ribenboim, _Épimorphismes de modules qui sont nécessairement des
+  isomorphismes_]
 -/
 
 /-- Shortcut instance for the fact that any nontrivial commutative ring satisfies

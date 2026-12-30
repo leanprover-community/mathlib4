@@ -45,7 +45,7 @@ fractional ideal, fractional ideals, extended, extension
 -- See https://github.com/leanprover/lean4/issues/14084.
 @[expose] public noncomputable section
 
-open IsLocalization FractionalIdeal Module Submodule
+open IsLocalization Module Submodule
 
 namespace FractionalIdeal
 

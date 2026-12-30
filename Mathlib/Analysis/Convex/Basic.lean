@@ -30,7 +30,7 @@ Generalize all this file to affine spaces.
 
 variable {𝕜 E F β : Type*}
 
-open LinearMap Set
+open Set
 
 open scoped Convex Pointwise
 

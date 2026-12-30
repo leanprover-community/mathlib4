@@ -54,7 +54,7 @@ So, all such results are filtered out. This is implemented with `isUserFriendly`
 
 meta section
 
-open Lean Meta ProofWidgets
+open Lean Meta
 
 namespace Mathlib.Tactic.ClickSuggestions
 

@@ -50,8 +50,6 @@ assert_not_exists IsOrderedMonoid
 
 variable {ι κ M N G α : Type*}
 
-open Fin Function
-
 namespace Finset
 
 /-- `∏ x ∈ s, f x` is the product of `f x` as `x` ranges over the elements of the finite set `s`.
@@ -97,7 +95,7 @@ In practice, this means that parentheses should be placed as follows:
 -/
 
 namespace BigOperators
-open Batteries.ExtendedBinder Lean Meta
+open Lean
 
 -- TODO: contribute this modification back to `extBinder`
 
@@ -222,7 +220,6 @@ macro_rules (kind := bigprod)
     | _, none => `(Finset.prod $s (fun $x ↦ $v))
 
 open PrettyPrinter.Delaborator SubExpr
-open scoped Batteries.ExtendedBinder
 
 /-- The possibilities we distinguish to delaborate the finset indexing a big operator:
 * `finset s` corresponds to `∑ x ∈ s, f x`
@@ -605,8 +602,6 @@ open List
 theorem sum_filter_count_eq_countP [DecidableEq ι] (p : ι → Prop) [DecidablePred p] (l : List ι) :
     ∑ x ∈ l.toFinset with p x, l.count x = l.countP p := by
   simp [Finset.sum, sum_map_count_dedup_filter_eq_countP p l]
-
-open Multiset
 
 @[to_additive]
 theorem prod_mem_multiset [DecidableEq ι] (m : Multiset ι) (f : { x // x ∈ m } → M) (g : ι → M)

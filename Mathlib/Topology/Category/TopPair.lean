@@ -25,7 +25,8 @@ homotopies between them.
 
 universe u
 
-open TopologicalSpace TopCat CategoryTheory MonoidalCategory
+open TopCat CategoryTheory
+open scoped MonoidalCategory
 
 /-- A pair of topological spaces consists of an embedding `f : A ⟶ X` in `TopCat`. -/
 abbrev TopPair :=

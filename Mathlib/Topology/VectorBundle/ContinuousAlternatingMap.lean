@@ -29,7 +29,6 @@ norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `Vecto
 noncomputable section
 
 open Bundle Set Topology
-open scoped Bundle
 
 /-!
 ## Continuous alternating map between fibers written in coordinates

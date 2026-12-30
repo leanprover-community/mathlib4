@@ -59,8 +59,8 @@ This file is adapted from the `PrimeNumberTheoremAnd` project.
 noncomputable section
 
 open Complex hiding log
-open Real MeasureTheory Filter Set FourierTransform LSeries Asymptotics SchwartzMap Function
-open scoped Topology ContDiff ComplexConjugate LSeries.notation
+open Real MeasureTheory Filter Set FourierTransform LSeries SchwartzMap Function
+open scoped Topology ContDiff LSeries.notation
 
 /-- The hypotheses of the Wiener-Ikehara theorem: `f : ℕ → ℝ` is non-negative and obeys the
 Chebyshev-type bound `∑ i < n, f i ≤ C * n`, and `G` is a continuous extension of

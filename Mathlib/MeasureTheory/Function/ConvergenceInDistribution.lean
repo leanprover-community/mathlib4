@@ -42,8 +42,8 @@ and convergence in distribution.
 
 public section
 
-open Filter ProbabilityTheory BoundedContinuousFunction
-open scoped Topology
+open Filter ProbabilityTheory
+open scoped Topology BoundedContinuousFunction
 
 namespace MeasureTheory
 

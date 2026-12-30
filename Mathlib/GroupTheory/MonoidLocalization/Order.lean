@@ -14,8 +14,6 @@ public import Mathlib.GroupTheory.MonoidLocalization.Basic
 
 @[expose] public section
 
-open Function
-
 namespace Localization
 
 variable {α : Type*}

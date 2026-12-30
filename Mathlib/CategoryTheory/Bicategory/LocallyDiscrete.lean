@@ -128,7 +128,7 @@ end CategoryTheory
 
 section
 
-open CategoryTheory LocallyDiscrete
+open CategoryTheory
 
 universe v u
 

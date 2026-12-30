@@ -50,7 +50,8 @@ A module `M` over a commutative ring `R` is _faithfully flat_ if it is flat and 
 
 universe u v
 
-open TensorProduct DirectSum
+open TensorProduct
+open scoped DirectSum
 
 namespace Module
 
@@ -551,7 +552,7 @@ end linearMap
 
 section trans
 
-open TensorProduct LinearMap
+open LinearMap
 
 variable (R : Type*) [CommRing R]
 variable (S : Type*) [CommRing S] [Algebra R S]

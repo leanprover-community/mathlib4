@@ -28,7 +28,7 @@ public section
 
 universe u v
 
-open Function Cardinal Set Order Ordinal
+open Set Order Ordinal
 
 namespace Cardinal
 variable {c : Cardinal}

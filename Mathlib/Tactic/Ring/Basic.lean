@@ -74,7 +74,7 @@ open Common (Result)
 
 attribute [local instance] monadLiftOptionMetaM
 
-open Lean (MetaM Expr mkRawNatLit)
+open Lean (Expr mkRawNatLit)
 
 variable {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
 
@@ -539,7 +539,7 @@ theorem of_lift {α β} [inst : CSLift α β] {a b : α} {a' b' : β}
     [h1 : CSLiftVal a a'] [h2 : CSLiftVal b b'] (h : a' = b') : a = b :=
   inst.inj <| by rwa [← h1.eq, ← h2.eq]
 
-open Lean Parser.Tactic Elab Command Elab.Tactic
+open Lean Elab.Tactic
 
 theorem of_eq {α} {a b c : α} (_ : (a : α) = c) (_ : b = c) : a = b := by subst_vars; rfl
 

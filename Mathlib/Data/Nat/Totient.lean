@@ -106,8 +106,6 @@ theorem Ico_filter_coprime_le {a : ℕ} (k n : ℕ) (a_ne_zero : a ≠ 0) :
       apply card_union_le
     _ ≤ a.totient * i + a.totient + a.totient := by grw [← mul_add_one, ih]
 
-open ZMod
-
 /-- Note this takes an explicit `Fintype ((ZMod n)ˣ)` argument to avoid trouble with instance
 diamonds. -/
 @[simp]
@@ -445,7 +443,7 @@ theorem prod_primeFactors_pow_totient_ediv_dvd (n : ℕ) :
 end Nat
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq
+open Qq
 
 /-- Extension for `Nat.totient`. -/
 @[positivity Nat.totient _]

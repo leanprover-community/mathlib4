@@ -143,7 +143,7 @@ theorem LocallyIntegrableOn.exists_countable_integrableOn [SecondCountableTopolo
   choose u u_open xu hu using this
   obtain ⟨T, T_count, hT⟩ : ∃ T : Set s, T.Countable ∧ s ⊆ ⋃ i ∈ T, u i := by
     have : s ⊆ ⋃ x : s, u x := fun y hy => mem_iUnion_of_mem ⟨y, hy⟩ (xu ⟨y, hy⟩)
-    obtain ⟨T, hT_count, hT_un⟩ := isOpen_iUnion_countable u u_open
+    obtain ⟨T, hT_count, hT_un⟩ := exists_countable_biUnion_eq_iUnion_of_isOpen u_open
     exact ⟨T, hT_count, by rwa [hT_un]⟩
   refine ⟨u '' T, T_count.image _, ?_, by rwa [biUnion_image], ?_⟩
   · rintro v ⟨w, -, rfl⟩
@@ -517,8 +517,6 @@ theorem LocallyIntegrable.integrable_smul_right_of_hasCompactSupport
     fun_prop
   · exact hg.memLp_top_of_hasCompactSupport h'g μ
 
-open Filter
-
 variable [PseudoMetrizableSpace ε]
 
 theorem integrable_iff_integrableAtFilter_cocompact :
@@ -583,8 +581,6 @@ theorem integrableOn_Ioi_iff_integrableAtFilter_atTop_nhdsWithin
   integrableOn_Iio_iff_integrableAtFilter_atBot_nhdsWithin (X := Xᵒᵈ)
 
 end MeasureTheory
-
-open MeasureTheory
 
 section borel
 
@@ -667,8 +663,6 @@ theorem Continuous.integrable_of_hasCompactSupport (hf : Continuous f) (hcf : Ha
     hf.continuousOn.integrableOn_compact' hcf (isClosed_tsupport _).measurableSet
 
 end borel
-
-open scoped ENNReal
 
 section Monotone
 

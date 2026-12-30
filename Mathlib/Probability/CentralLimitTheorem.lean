@@ -40,8 +40,8 @@ central limit theorem
 
 public section
 
-open MeasureTheory ProbabilityTheory Complex Filter
-open scoped Real Topology
+open MeasureTheory Complex Filter
+open scoped Topology
 
 namespace ProbabilityTheory
 

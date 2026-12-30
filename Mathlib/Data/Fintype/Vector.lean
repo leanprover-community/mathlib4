@@ -14,8 +14,6 @@ public import Mathlib.Data.Sym.Basic
 
 public section
 
-open List (Vector)
-
 variable {α : Type*}
 
 namespace List.Vector

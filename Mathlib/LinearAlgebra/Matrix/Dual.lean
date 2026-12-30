@@ -20,7 +20,8 @@ matrix, linear map, transpose, dual
 
 @[expose] public section
 
-open Matrix Module
+open Module
+open scoped Matrix
 
 section Transpose
 

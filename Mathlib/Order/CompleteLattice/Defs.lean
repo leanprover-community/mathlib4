@@ -44,7 +44,7 @@ In lemma names,
 
 @[expose] public section
 
-open OrderDual Set
+open Set
 
 variable {α β : Type*} {ι : Sort*}
 

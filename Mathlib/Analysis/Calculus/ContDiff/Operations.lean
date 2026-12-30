@@ -31,14 +31,14 @@ derivative, differentiability, higher derivative, `C^n`, multilinear, Taylor ser
 
 @[expose] public section
 
-open scoped NNReal Nat ContDiff Pointwise
+open scoped ContDiff Pointwise
 
 universe u uE uF uG
 
 attribute [local instance 1001]
   NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
 
-open Set Fin Filter Function
+open Set Filter Function
 
 open scoped Topology
 
@@ -870,8 +870,6 @@ section AlgebraInverse
 
 variable (𝕜)
 variable {R : Type*} [NormedRing R] [NormedAlgebra 𝕜 R]
-
-open NormedRing Ring
 
 /-- In a complete normed algebra, the operation of inversion is `C^n`, for all `n`, at each
 invertible element, as it is analytic. -/

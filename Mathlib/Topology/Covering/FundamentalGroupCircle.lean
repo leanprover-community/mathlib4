@@ -22,7 +22,7 @@ number `n` (`AddCircle.windingNumber_zsmulLoop`).
 
 @[expose] public section
 
-open unitInterval
+open scoped unitInterval
 
 namespace AddCircle
 

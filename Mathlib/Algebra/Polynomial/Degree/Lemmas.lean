@@ -17,7 +17,7 @@ Some of the main results include
 
 public section
 
-open AddMonoidAlgebra Finset Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 

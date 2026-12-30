@@ -30,8 +30,7 @@ generalizes the Jensen formula from the circle centre to an arbitrary interior p
 
 public section
 
-open Filter Function MeromorphicAt MeasureTheory MeromorphicOn Metric Real Set Topology
-open scoped ComplexConjugate
+open Filter Function MeasureTheory MeromorphicOn Metric Real Set
 
 /-!
 ## Preparatory Material
@@ -329,7 +328,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /--
 Reformulation of a finsum that appears in Jensen's formula and in the definition of the counting
 function of Value Distribution Theory, as discussed in
-`Mathlib/Analysis/Complex/ValueDistribution/CountingFunction.lean`.
+`Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.lean`.
 -/
 lemma countingFunction_finsum_eq_finsum_add {c : ℂ} {R : ℝ} {D : ℂ → ℤ} (hR : R ≠ 0)
     (hD : D.HasFiniteSupport) :
@@ -541,9 +540,7 @@ theorem AnalyticOnNhd.sum_divisor_le {c : ℂ} {r R M : ℝ} {f : ℂ → ℂ} (
     (f_bound : ∀ z ∈ sphere c |R|, ‖f z‖ ≤ M) :
     ∑ᶠ u, divisor f (closedBall c |r|) u ≤ Real.log (M / ‖f c‖) / Real.log (R / r) := by
   -- Push the coercion inside the sum
-  trans ∑ᶠ u, (divisor f (closedBall c |r|) u : ℝ)
-  · exact map_finsum (Int.castRingHom ℝ)
-      ((divisor _ _).finiteSupport <| isCompact_closedBall ..) |>.le
+  rw [Int.cast_finsum_of_charZero]
   -- Rearrange: move `log R/r` to the LHS and inside the sum.
   have hrR : 1 < |R / r| := by simpa [abs_div, one_lt_div r_pos]
   suffices ∑ᶠ u, divisor f (closedBall c |r|) u * Real.log (R / r) ≤ Real.log (M / ‖f c‖) by

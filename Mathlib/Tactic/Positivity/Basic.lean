@@ -26,7 +26,7 @@ public meta section
 variable {α : Type*}
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Function
+open Lean Meta Qq
 
 section ite
 variable [Zero α] (p : Prop) [Decidable p] {a b : α}

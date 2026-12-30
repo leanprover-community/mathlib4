@@ -940,7 +940,8 @@ end LieIdeal
 
 section ExtendScalars
 
-open LieModule TensorProduct
+open LieModule
+open scoped TensorProduct
 
 variable (R A L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]

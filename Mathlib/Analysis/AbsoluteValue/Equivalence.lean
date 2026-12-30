@@ -290,7 +290,8 @@ end LinearOrderedField
 
 section Real
 
-open Real Topology
+open Real
+open scoped Topology
 
 variable {F : Type*} [Field F] {v w : AbsoluteValue F ℝ}
 

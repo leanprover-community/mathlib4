@@ -44,7 +44,8 @@ universe v' v u' u
 
 namespace CategoryTheory
 
-open Opposite Bicategory
+open Opposite
+open scoped Bicategory
 
 namespace Pseudofunctor
 
