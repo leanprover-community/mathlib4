@@ -60,6 +60,112 @@ private theorem exportedTheorem : True := trivial
 set_option backward.privateInPublic true in
 private def exportedDef : Nat := 0
 
+/-! ## Options that change something, but may not be needed
+
+Without `tryHarder`, the linter does not flag them: see `NoSizeOfSpec`, `exportedTheorem` and
+`exportedDef` above. -/
+
+section TryHarder
+
+-- These options have an effect only later, on the equation lemmas...
+/-- warning: `backward.eqns.nonrecursive` has been deprecated -/
+#guard_msgs in
+set_option backward.eqns.nonrecursive false in
+def oneEquation : Nat → Nat
+  | 0 => 1
+  | _ + 1 => 2
+
+def patternF (n : Nat) : Nat := n
+def patternG (n : Nat) : Nat := n
+
+-- ... on `grind`...
+#guard_msgs in
+set_option backward.grind.inferPattern true in
+@[grind .] theorem oldPattern (n : Nat) : patternF (patternG n) = n := rfl
+
+inductive Three where
+  | a | b | c
+
+-- This is a separate type, since otherwise `threeCases'` would reuse the definition for `match`.
+inductive Three' where
+  | a | b | c
+
+-- ... and on an auxiliary definition.
+#guard_msgs in
+set_option backward.match.sparseCases false in
+def threeCases : Three → Nat
+  | .a => 1
+  | _ => 0
+
+set_option linter.unnecessarySetOptionIn.tryHarder true
+
+/--
+warning: `set_option genSizeOfSpec false in` may be unnecessary, but it changes something. Without
+it, there are no errors or new warnings on this command, but
+* there is also `NoSizeOfSpec'.mk.sizeOf_spec`
+
+Hint: If nothing relies on this, then remove it.
+  [apply] (delete)
+
+Note: This linter can be disabled with
+`set_option linter.unnecessarySetOptionIn.tryHarder false`
+-/
+#guard_msgs (whitespace := lax) in
+set_option genSizeOfSpec false in
+structure NoSizeOfSpec' where
+  n : Nat
+
+/-- * `exportedTheorem'` is not visible in other modules -/
+#guard_msgs (substring := true) in
+set_option backward.privateInPublic true in
+private theorem exportedTheorem' : True := trivial
+
+/-- * the equation lemmas of `oneEquation'` are different -/
+#guard_msgs (substring := true) in
+set_option backward.eqns.nonrecursive false in
+def oneEquation' : Nat → Nat
+  | 0 => 1
+  | _ + 1 => 2
+
+/-- * the data in `Lean.Meta.Grind.grindExt` is different -/
+#guard_msgs (substring := true) in
+set_option backward.grind.inferPattern true in
+@[grind .] theorem oldPattern' (n : Nat) : patternF (patternG n) = n := rfl
+
+/-- * the value of `threeCases'.match_1` is different -/
+#guard_msgs (substring := true) in
+set_option backward.match.sparseCases false in
+def threeCases' : Three' → Nat
+  | .a => 1
+  | _ => 0
+
+-- An option that does nothing still gets the other message, and an option that is needed gets none.
+/-- warning: `set_option autoImplicit true in` is unnecessary: the result is the same without it. -/
+#guard_msgs (substring := true) in
+set_option autoImplicit true in
+theorem unneeded' : True := trivial
+
+#guard_msgs in
+set_option autoImplicit true in
+theorem needed' (x : α) : x = x := rfl
+
+-- The two options are independent.
+#guard_msgs in
+set_option linter.unnecessarySetOptionIn false in
+set_option autoImplicit true in
+theorem onlyTryHarder : True := trivial
+
+end TryHarder
+
+-- Lean stores this option with the definition, for later use. This alone is not a difference.
+/--
+warning: `set_option backward.isDefEq.respectTransparency false in` is unnecessary: the result is
+the same without it.
+-/
+#guard_msgs (substring := true, whitespace := lax) in
+set_option backward.isDefEq.respectTransparency false in
+def unneededBackwardDef (n : Nat) : Nat := n + 1
+
 /-! ## Options that affect warnings -/
 
 @[deprecated "for testing" (since := "2026-12-30")]
