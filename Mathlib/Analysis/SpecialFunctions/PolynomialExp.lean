@@ -21,6 +21,7 @@ line.
 * `Polynomial.tendsto_div_exp_mul_atTop`: for $`b>0`, $`\lim_{x\to\infty}P(x)/e^{bx}=0`.
 * `Polynomial.tendsto_mul_exp_neg_mul_atTop`: for $`b>0`, $`\lim_{x\to\infty}P(x)e^{-bx}=0`.
 * `Polynomial.tendsto_mul_exp_mul_atBot`: for $`b>0`, $`\lim_{x\to-\infty}P(x)e^{bx}=0`.
+* `Polynomial.tendsto_div_exp_neg_mul_atBot`: for $`b>0`, $`\lim_{x\to-\infty}P(x)/e^{-bx}=0`.
 
 ## Tags
 
@@ -55,9 +56,10 @@ theorem tendsto_div_exp_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x / exp (b * x)) atTop (𝓝 0) := by
   simpa [div_eq_mul_inv, exp_neg] using tendsto_mul_exp_neg_mul_atTop p hb
 
-theorem tendsto_div_exp_mul_atBot (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
+theorem tendsto_div_exp_neg_mul_atBot (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x / exp ((-b * x))) atBot (𝓝 0) := by
-  sorry
+  simpa [div_eq_mul_inv, exp_neg] using tendsto_mul_exp_mul_atBot p hb
+
 theorem tendsto_mul_exp_atBot (p : ℝ[X]) : Tendsto (fun x ↦ p.eval x * exp x) atBot (𝓝 0) := by
   simpa using tendsto_mul_exp_mul_atBot p (b := 1)
 
