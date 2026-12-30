@@ -1433,6 +1433,7 @@ import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindChowCorollaries
 import Mathlib.AlgebraicGeometry.AlgebraicCycle.P1Chow
 import Mathlib.AlgebraicGeometry.AlgebraicCycle.Pullback
 import Mathlib.AlgebraicGeometry.AlgebraicCycle.Pushforward
+import Mathlib.AlgebraicGeometry.AlgebraicCycle.RegularInCodimOne
 public import Mathlib.AlgebraicGeometry.Artinian
 public import Mathlib.AlgebraicGeometry.Birational.Birational
 public import Mathlib.AlgebraicGeometry.Birational.BirationalMap
