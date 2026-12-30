@@ -197,27 +197,16 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
     (isCardinalIndObject C κ).IsClosedUnderColimitsOfShape J where
   colimitsOfShape_le := fun P ⟨p⟩ ↦ by
     have (j : J) := (p.prop_diag_obj j).isCardinalFiltered_elements_op
-    have (j : J) := isFiltered_of_isCardinalFiltered (p.diag.obj j).Elementsᵒᵖ κ
-    have h (j : J) := (p.prop_diag_obj j).initiallySmall_elements
+    have (j : J) := (p.prop_diag_obj j).initiallySmall_elements
     have : IsCardinalFiltered P.Elementsᵒᵖ κ :=
       (Presheaf.isCardinalFilteredElementsOp Cᵒᵖ κ).prop_of_isColimit p.isColimit inferInstance
     have := isFiltered_of_isCardinalFiltered P.Elementsᵒᵖ κ
-    refine ⟨inferInstance, ?_⟩
-    simp only [initiallySmall_iff_of_isCofiltered] at h ⊢
-    choose Q _ hQ using h
-    simp only [ObjectProperty.initial_ι_iff_of_isCofilteredOrEmpty] at hQ ⊢
-    choose e he he' using hQ
-    refine ⟨⨆ (j : J), (Q j).strictMap (p.ι.app j).mapElements, inferInstance, fun x ↦ ?_⟩
-    obtain ⟨j, y, hy⟩ := Types.jointly_surjective_of_isColimit
-      (isColimitOfPreserves ((evaluation _ _).obj x.obj) p.isColimit) x.val
-    dsimp at y hy
-    refine ⟨(p.ι.app j).mapElements.obj (e j (elementsMk _ _ y)), ?_, ?_⟩
-    · simp only [const_obj_obj, ObjectProperty.prop_iSup_iff]
-      exact ⟨j, ObjectProperty.strictMap_obj _ _ (he _ _)⟩
-    · obtain ⟨f⟩ := he' j (((p.diag.obj j)).elementsMk x.obj y)
-      refine ⟨Elements.homMk f.hom ?_⟩
-      dsimp
-      simp only [← hy, ← dsimp% f.map_val, NatTrans.naturality_apply]
+    refine ⟨inferInstance, initiallySmall_of_forall_exists_hom
+      (fun j ↦ (p.ι.app j).mapElements) ?_⟩
+    rintro ⟨x⟩
+    obtain ⟨j, y, rfl⟩ := Types.jointly_surjective_of_isColimit
+      (isColimitOfPreserves ((evaluation _ _).obj _) p.isColimit) x
+    exact ⟨j, elementsMk _ _ y, ⟨𝟙 _⟩⟩
 
 instance (κ : Cardinal.{w}) [Fact κ.IsRegular] :
     (isCardinalIndObject C κ).IsClosedUnderCardinalFilteredColimits κ where
