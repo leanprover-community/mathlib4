@@ -130,6 +130,14 @@ instance : MetricSpace (Nonneg M) where
 
 end Nonneg
 
+namespace Pos
+variable {M : Type*} [Zero M] [LT M] [MetricSpace M]
+
+instance : MetricSpace (Pos M) where
+  eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.mp h
+
+end Pos
+
 section NNReal
 
 instance : MetricSpace ℝ≥0 :=

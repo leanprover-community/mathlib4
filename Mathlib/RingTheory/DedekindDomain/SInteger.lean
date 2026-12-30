@@ -214,7 +214,7 @@ instance [Fact (IsMulTorsion (ClassGroup R))] :
     rintro ⟨r, hr⟩
     have h₀ : algebraMap R K r ≠ 0 :=
       IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hr.2
-    refine ⟨⟨⟨_, fun v _ ↦ v.valuation_le_one r⟩, ⟨(algebraMap R K r)⁻¹,
+    exact ⟨⟨⟨_, fun v _ ↦ v.valuation_le_one r⟩, ⟨(algebraMap R K r)⁻¹,
         fun _ _ ↦ by simp_all [HeightOneSpectrum.valuation_of_algebraMap,
           HeightOneSpectrum.intValuation_eq_one_iff.2]⟩,
       by simp [Subtype.ext_iff, h₀], by simp [Subtype.ext_iff, h₀]⟩, rfl⟩
@@ -308,7 +308,7 @@ variable {S K}
 
 /-- The `S`-units are finitely generated when the units (of `R`) are and `S` is finite.
 For the ring of integers of a number field this is the finite generation in
-**Dirichlet's S-unit theorem**. -/
+*Dirichlet's S-unit theorem*. -/
 instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
   have : IsMulFG ((∅ : Set (HeightOneSpectrum R)).unit K) := unit_empty R K ▸ inferInstance
   .of_ker_le (S.unitValuation K) <|
@@ -316,7 +316,7 @@ instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
 
 /-- The `S`-units are finitely generated when the units (of `R`) are and `S` is finite.
 For the ring of integers of a number field this is the finite generation in
-**Dirichlet's S-unit theorem**. -/
+*Dirichlet's S-unit theorem*. -/
 instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.integer K)ˣ :=
   .of_surjective (S.unitEquivUnitsInteger K) (S.unitEquivUnitsInteger K).surjective
 

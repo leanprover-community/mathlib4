@@ -543,7 +543,7 @@ instance : InfSet (Concept α β r) where
 instance : SupSet (Concept α β r) where
   sSup S := ofIsIntent _ _ (.iInter₂ _ fun c (_ : c ∈ S) ↦ c.isIntent_intent)
 
-/-- One half of the **fundamental theorem of concept lattices**: every concept lattice is a complete
+/-- One half of the *fundamental theorem of concept lattices*: every concept lattice is a complete
 lattice.
 
 See `DedekindCut.principalIso` for the second half. -/

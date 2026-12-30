@@ -15,12 +15,12 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The Erdős-Stone-Simonovits theorem
 
-This file proves the **Erdős-Stone-Simonovits theorem** for simple graphs.
+This file proves the *Erdős-Stone-Simonovits theorem* for simple graphs.
 
 ## Main definitions
 
 * `SimpleGraph.eventually_completeEquipartiteGraph_isContained_of_minDegree` is the proof of the
-  minimal degree version of the **Erdős-Stone theorem** for simple graphs.
+  minimal degree version of the *Erdős-Stone theorem* for simple graphs.
 -/
 
 open Filter Finset Fintype Real
@@ -80,7 +80,7 @@ lemma degree_between_verts_lt_of_mem_sdiff
     obtain ⟨s, hs⟩ := powersetCard_nonempty.mpr hs
     have hs' : s ∈ p.powersetCard t := powersetCard_mono (filter_subset _ _) hs
     refine ⟨s, hs', fun w hw ↦ ?_⟩
-    obtain ⟨_, hadj, _⟩ := by
+    obtain ⟨-, hadj, -⟩ := by
       rw [mem_powersetCard] at hs
       apply hs.1 at hw
       rwa [mem_filter, between_adj] at hw
@@ -186,7 +186,7 @@ end ErdosStone
 /-- If `G` has a minimal degree of at least `(1 - 1 / r + o(1)) * n`, then `G` contains a
 copy of a `completeEquipartiteGraph` in `r + 1` parts each of size `t`.
 
-This is the minimal-degree version of the **Erdős-Stone theorem**. -/
+This is the minimal-degree version of the *Erdős-Stone theorem*. -/
 public theorem eventually_completeEquipartiteGraph_isContained_of_minDegree
     {ε : ℝ} (hε : 0 < ε) (r t : ℕ) :
     ∀ᶠ n in atTop, ∀ {G : SimpleGraph (Fin n)} [DecidableRel G.Adj],

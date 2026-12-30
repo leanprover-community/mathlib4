@@ -452,7 +452,7 @@ theorem not_and_not_right : ¬(a ∧ ¬b) ↔ a → b := by
 
 /-! ### De Morgan's laws -/
 
-/-- One of **de Morgan's laws**: the negation of a conjunction is logically equivalent to the
+/-- One of *de Morgan's laws*: the negation of a conjunction is logically equivalent to the
 disjunction of the negations. -/
 theorem not_and_or : ¬(a ∧ b) ↔ ¬a ∨ ¬b := by
   classical

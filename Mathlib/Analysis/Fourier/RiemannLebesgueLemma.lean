@@ -225,7 +225,7 @@ theorem Real.tendsto_integral_cpow_mul_I_smul_atTop (f : ℝ → E) :
   simp [← mul_div_assoc, Circle.smul_def, fourierChar_mul_log_div_two_pi hx]
 
 /-- Riemann-Lebesgue lemma for functions on a finite-dimensional inner-product space, formulated
-via dual space. **Do not use** -- it is only a stepping stone to
+via dual space. *Do not use* -- it is only a stepping stone to
 `tendsto_integral_exp_smul_cocompact` where the inner-product-space structure isn't required. -/
 private
 theorem tendsto_integral_exp_smul_cocompact_of_inner_product (μ : Measure V) [μ.IsAddHaarMeasure] :

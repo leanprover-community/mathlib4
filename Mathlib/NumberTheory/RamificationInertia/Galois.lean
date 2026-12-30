@@ -260,7 +260,7 @@ variable {A : Type*} [CommRing A] [IsDomain A] (p : Ideal A) [p.IsPrime]
   (B : Type*) [CommRing B] [IsDomain B] [Algebra A B] [Module.Finite A B] [Flat A B]
   (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
 
-/-- The form of the **fundamental identity** in the case of Galois extension. -/
+/-- The form of the *fundamental identity* in the case of Galois extension. -/
 theorem ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn :
     (primesOver p B).ncard * (ramificationIdxIn p B * inertiaDegIn p B) = Nat.card G := by
   have : Fintype (primesOver p B) := (QuasiFinite.finite_primesOver p).fintype
@@ -394,7 +394,6 @@ lemma exists_comap_galRestrict_eq [IsDedekindDomain R] [IsGalois K L] {p : Ideal
     ∃ σ, P₁.comap (galRestrict R K L S σ).toRingHom = P₂ := by
   have : IsDomain S :=
     (IsIntegralClosure.equiv R S L (integralClosure R L)).toMulEquiv.isDomain (integralClosure R L)
-  have := IsIntegralClosure.isDedekindDomain R K L S
   have : Module.Finite R S := IsIntegralClosure.finite R K L S
   have := hP₁.1
   have := hP₁.2

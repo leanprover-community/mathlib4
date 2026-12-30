@@ -228,7 +228,7 @@ theorem mellin_convergent_zero_of_isBigO {b : ℝ} {f : ℝ → ℝ}
     (hfc : AEStronglyMeasurable f <| volume.restrict (Ioi 0))
     (hf : f =O[𝓝[>] 0] (· ^ (-b))) {s : ℝ} (hs : b < s) :
     ∃ c : ℝ, 0 < c ∧ IntegrableOn (fun t : ℝ => t ^ (s - 1) * f t) (Ioc 0 c) := by
-  obtain ⟨d, _, hd'⟩ := hf.exists_pos
+  obtain ⟨d, -, hd'⟩ := hf.exists_pos
   simp_rw [isBigOWith_iff, eventually_nhdsWithin_iff, Metric.eventually_nhds_iff, gt_iff_lt] at hd'
   obtain ⟨ε, hε, hε'⟩ := hd'
   refine ⟨ε, hε, Iff.mpr integrableOn_Ioc_iff_integrableOn_Ioo ⟨?_, ?_⟩⟩
@@ -367,8 +367,7 @@ theorem mellin_hasDerivAt_of_isBigO_rpow [NormedSpace ℂ E] {a b : ℝ}
     simp_rw [bound, add_mul, mul_assoc]
     suffices ∀ {j : ℝ}, b < j → j < a →
         IntegrableOn (fun t : ℝ => t ^ (j - 1) * (|log t| * ‖f t‖)) (Ioi 0) volume by
-      refine Integrable.add (this ?_ ?_) (this ?_ ?_)
-      all_goals linarith
+      fun_prop (disch := linarith)
     intro j hj hj'
     obtain ⟨w, hw1, hw2⟩ := exists_between hj
     obtain ⟨w', hw1', hw2'⟩ := exists_between hj'

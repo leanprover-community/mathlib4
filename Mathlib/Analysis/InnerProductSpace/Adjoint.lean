@@ -188,7 +188,7 @@ theorem orthogonal_ker (T : E →L[𝕜] F) :
   all_goals refine Submodule.orthogonal_le fun x hx ↦ ?_
   · refine ext_inner_left 𝕜 fun y ↦ ?_
     simp [← T.adjoint_inner_left, hx _]
-  · rintro _ ⟨y, rfl⟩
+  · rintro - ⟨y, rfl⟩
     simp_all [T.adjoint_inner_left]
 
 theorem orthogonal_range (T : E →L[𝕜] F) : T.rangeᗮ = T†.ker := by
@@ -207,7 +207,7 @@ the adjoint of `A` sends the residual `y - A x` to zero. -/
 theorem forall_norm_sub_apply_le_iff_adjoint_apply_sub_eq_zero
     (A : E →L[𝕜] F) (y : F) (x : E) :
     (∀ z : E, ‖y - A x‖ ≤ ‖y - A z‖) ↔ (A†) (y - A x) = 0 := by
-  have hb : BddBelow (Set.range fun w : A.range => ‖y - w‖) := ⟨0, by rintro - ⟨_, rfl⟩; positivity⟩
+  have hb : BddBelow (Set.range fun w : A.range => ‖y - w‖) := ⟨0, by rintro - ⟨-, rfl⟩; positivity⟩
   rw [← A.norm_eq_iInf_range_iff_adjoint_apply_eq_zero y x, le_antisymm_iff,
     and_iff_left (ciInf_le hb ⟨A x, x, rfl⟩), le_ciInf_iff hb]
   simp
@@ -500,14 +500,14 @@ lemma isStarProjection_iff_eq_starProjection [CompleteSpace E] {p : E →L[𝕜]
     IsStarProjection p
       ↔ ∃ (K : Submodule 𝕜 E) (_ : K.HasOrthogonalProjection), p = K.starProjection :=
   ⟨fun h ↦ ⟨p.range, isStarProjection_iff_eq_starProjection_range.mp h⟩,
-    by rintro ⟨_, _, rfl⟩; simp⟩
+    by rintro ⟨-, -, rfl⟩; simp⟩
 
 namespace LinearMap
 
 variable [CompleteSpace E]
 variable {T : E →ₗ[𝕜] E}
 
-/-- The **Hellinger--Toeplitz theorem**: Construct a self-adjoint operator from an everywhere
+/-- The *Hellinger--Toeplitz theorem*: Construct a self-adjoint operator from an everywhere
   defined symmetric operator. -/
 def IsSymmetric.toSelfAdjoint (hT : IsSymmetric T) : selfAdjoint (E →L[𝕜] E) :=
   ⟨⟨T, hT.continuous⟩, ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr hT⟩
@@ -1044,19 +1044,44 @@ theorem Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A : Matrix m n 𝕜) :
 end Matrix
 
 @[simp]
-theorem LinearIsometry.adjoint_comp_self {E E' : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
-    [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E'] (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.adjoint_comp_toContinuousLinearMap [CompleteSpace E] [CompleteSpace F]
+    (f : E →ₗᵢ[𝕜] F) :
     f.toContinuousLinearMap.adjoint ∘L f.toContinuousLinearMap = 1 :=
   f.toContinuousLinearMap.isometry_iff_adjoint_comp_self.mp f.isometry
 
-/-- A version of `LinearIsometry.adjoint_comp_self` in terms of `LinearMap.adjoint`. -/
+@[deprecated (since := "2026-12-22")]
+alias LinearIsometry.adjoint_comp_self := LinearIsometry.adjoint_comp_toContinuousLinearMap
+
+/-- A version of `LinearIsometry.adjoint_comp_toContinuousLinearMap` in terms of
+`LinearMap.adjoint`. -/
 @[simp]
-theorem LinearIsometry.adjoint_comp_self' {E E' : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
-    [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [FiniteDimensional 𝕜 E'] (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.adjoint_comp_toLinearMap [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
+    (f : E →ₗᵢ[𝕜] F) :
     f.adjoint ∘ₗ f.toLinearMap = LinearMap.id := by
   have := FiniteDimensional.completeSpace 𝕜 E
-  have := FiniteDimensional.completeSpace 𝕜 E'
+  have := FiniteDimensional.completeSpace 𝕜 F
   ext x
-  congrm $f.adjoint_comp_self x
+  congrm $f.adjoint_comp_toContinuousLinearMap x
+
+@[deprecated (since := "2026-12-22")]
+alias LinearIsometry.adjoint_comp_self' := LinearIsometry.adjoint_comp_toLinearMap
+
+@[simp]
+theorem LinearIsometry.toContinuousLinearMap_comp_adjoint [CompleteSpace E] [CompleteSpace F]
+    (f : E →ₗᵢ[𝕜] F) :
+    f.toContinuousLinearMap ∘L f.toContinuousLinearMap.adjoint = f.range.starProjection := by
+  ext
+  symm
+  refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero (LinearMap.mem_range_self _ _) ?_
+  simp [inner_sub_left, ContinuousLinearMap.adjoint_inner_left]
+
+/-- A version of `LinearIsometry.toContinuousLinearMap_comp_adjoint` in terms of
+`LinearMap.adjoint`. -/
+@[simp]
+theorem LinearIsometry.toLinearMap_comp_adjoint [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
+    (f : E →ₗᵢ[𝕜] F) :
+    f.toLinearMap ∘ₗ f.adjoint = f.range.starProjection.toLinearMap := by
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 F
+  ext x
+  congrm $f.toContinuousLinearMap_comp_adjoint x

@@ -48,8 +48,8 @@ open scoped Topology ENNReal
 open Set
 
 variable {X E ι : Type*} {hm : MeasurableSpace X} {μ : Measure X} [TopologicalSpace X]
-  [BorelSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] {g : X → E} {l : Filter ι} {x₀ : X}
-  {s t : Set X} {φ : ι → X → ℝ} {a : E}
+  [OpensMeasurableSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] {g : X → E} {l : Filter ι}
+  {x₀ : X} {s t : Set X} {φ : ι → X → ℝ} {a : E}
 
 /-- If a sequence of peak functions `φᵢ` converges uniformly to zero away from a point `x₀`, and
 `g` is integrable and has a limit at `x₀`, then `φᵢ • g` is eventually integrable. -/

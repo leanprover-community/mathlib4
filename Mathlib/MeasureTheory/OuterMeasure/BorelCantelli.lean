@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.OuterMeasure.AE
 /-!
 # Borel-Cantelli lemma, part 1
 
-In this file we show one implication of the **Borel-Cantelli lemma**:
+In this file we show one implication of the *Borel-Cantelli lemma*:
 if `s i` is a countable family of sets such that `∑' i, μ (s i)` is finite,
 then a.e. all points belong to finitely many sets of the family.
 
@@ -35,7 +35,7 @@ namespace MeasureTheory
 
 variable {α ι F : Type*} [FunLike F (Set α) ℝ≥0∞] [OuterMeasureClass F α] [Countable ι] {μ : F}
 
-/-- One direction of the **Borel-Cantelli lemma**
+/-- One direction of the *Borel-Cantelli lemma*
 (sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a countable family of sets such that `∑' i, μ (s i)` is finite,
 then the limit superior of the `s i` along the cofinite filter is a null set.
@@ -52,7 +52,7 @@ theorem measure_limsup_cofinite_eq_zero {s : ι → Set α} (hs : ∑' i, μ (s 
       exact iInter₂_subset _ t.finite_toSet
     _ ≤ ∑' i : {i // i ∉ t}, μ (s i) := measure_iUnion_le _
 
-/-- One direction of the **Borel-Cantelli lemma**
+/-- One direction of the *Borel-Cantelli lemma*
 (sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a sequence of sets such that `∑' i, μ (s i)` is finite,
 then the limit superior of the `s i` along the `atTop` filter is a null set.
@@ -63,7 +63,7 @@ theorem measure_limsup_atTop_eq_zero {s : ℕ → Set α} (hs : ∑' i, μ (s i)
     μ (limsup s atTop) = 0 := by
   rw [← Nat.cofinite_eq_atTop, measure_limsup_cofinite_eq_zero hs]
 
-/-- One direction of the **Borel-Cantelli lemma**
+/-- One direction of the *Borel-Cantelli lemma*
 (sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a countable family of sets such that `∑' i, μ (s i)` is finite,
 then a.e. all points belong to finitely many sets of the family. -/
@@ -76,7 +76,7 @@ theorem ae_finite_setOfPred_mem {s : ι → Set α} (h : ∑' i, μ (s i) ≠ �
 @[deprecated (since := "2026-07-09")]
 alias ae_finite_setOf_mem := ae_finite_setOfPred_mem
 
-/-- A version of the **Borel-Cantelli lemma**: if `pᵢ` is a sequence of predicates such that
+/-- A version of the *Borel-Cantelli lemma*: if `pᵢ` is a sequence of predicates such that
 `∑' i, μ {x | pᵢ x}` is finite, then the measure of `x` such that `pᵢ x` holds frequently as `i → ∞`
 (or equivalently, `pᵢ x` holds for infinitely many `i`) is equal to zero. -/
 theorem measure_setOfPred_frequently_eq_zero {p : ℕ → α → Prop} (hp : ∑' i, μ { x | p i x } ≠ ∞) :
@@ -87,7 +87,7 @@ theorem measure_setOfPred_frequently_eq_zero {p : ℕ → α → Prop} (hp : ∑
 @[deprecated (since := "2026-07-09")]
 alias measure_setOf_frequently_eq_zero := measure_setOfPred_frequently_eq_zero
 
-/-- A version of the **Borel-Cantelli lemma**: if `sᵢ` is a sequence of sets such that
+/-- A version of the *Borel-Cantelli lemma*: if `sᵢ` is a sequence of sets such that
 `∑' i, μ sᵢ` is finite, then for almost all `x`, `x` does not belong to `sᵢ` for large `i`. -/
 theorem ae_eventually_notMem {s : ℕ → Set α} (hs : (∑' i, μ (s i)) ≠ ∞) :
     ∀ᵐ x ∂μ, ∀ᶠ n in atTop, x ∉ s n :=

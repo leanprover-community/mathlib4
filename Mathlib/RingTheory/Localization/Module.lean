@@ -74,7 +74,7 @@ theorem LinearIndependent.of_isLocalizedModule_of_isRegular {ι : Type*} {v : ι
     (hv : LinearIndependent R v) (h : ∀ s : S, IsRegular (s : R)) : LinearIndependent R (f ∘ v) :=
   hv.map_injOn _ <| by
     rw [← Finsupp.range_linearCombination]
-    rintro _ ⟨_, r, rfl⟩ _ ⟨_, r', rfl⟩ eq
+    rintro - ⟨_, r, rfl⟩ - ⟨_, r', rfl⟩ eq
     congr; ext i
     have ⟨s, eq⟩ := IsLocalizedModule.exists_of_eq (S := S) eq
     simp_rw [Submonoid.smul_def, ← map_smul] at eq
@@ -127,7 +127,7 @@ theorem ofIsLocalizedModule_repr_apply (m : M) (i : ι) :
     Finsupp.mapRange_single, Algebra.linearMap_apply, map_one]
 
 theorem ofIsLocalizedModule_span :
-    span R (Set.range (b.ofIsLocalizedModule Rₛ S f)) = LinearMap.range f := by
+    span R (Set.range (b.ofIsLocalizedModule Rₛ S f)) = LinearMap.range f :=
   calc span R (Set.range (b.ofIsLocalizedModule Rₛ S f))
     _ = span R (f '' (Set.range b)) := by congr; ext; simp
     _ = map f (span R (Set.range b)) := by rw [Submodule.map_span]
