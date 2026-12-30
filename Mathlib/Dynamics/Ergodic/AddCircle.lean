@@ -103,7 +103,7 @@ theorem ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero {s : Set 
       min_eq_right (div_le_self hT₀.le (by norm_cast)), ← ENNReal.ofReal_natCast,
       ← ENNReal.ofReal_mul (by positivity), div_mul_cancel₀ _ (by positivity)]
   have hF := isAddFundamentalDomain_of_ae_ball (I j) (u j) d huj closedBall_ae_eq_ball
-  have h₀ (k : ℕ) (hk : k ≤ n j) : μ (s ∩ I j) ≤ μ ((k • u j +ᵥ s) ∩ I j) + n j • ε j := by
+  have h₀ (k : ℕ) (hk : k ≤ n j) : μ (s ∩ I j) ≤ μ ((k • u j +ᵥ s) ∩ I j) + n j • ε j :=
     calc μ (s ∩ I j)
         ≤ μ ((k • u j +ᵥ s) ∩ I j) + μ ((s ∩ I j) ∆ ((k • u j +ᵥ s) ∩ I j)) :=
           tsub_le_iff_left.mp le_measure_symmDiff
@@ -114,7 +114,7 @@ theorem ae_empty_or_univ_of_tendsto_addOrderOf_sq_volume_symmDiff_zero {s : Set 
   have h₁ : μ s = ∑ k ∈ Finset.range (n j), μ ((k • u j +ᵥ s) ∩ I j) := by
     rw [hF.measure_eq_tsum s, ← (finEquivZMultiples huj).tsum_eq, tsum_fintype, Finset.sum_range]
     congr
-  have h₂ : n j • μ (s ∩ I j) ≤ μ s + n j ^ 2 • ε j := by
+  have h₂ : n j • μ (s ∩ I j) ≤ μ s + n j ^ 2 • ε j :=
     calc n j • μ (s ∩ I j)
         = ∑ k ∈ Finset.range (n j), μ (s ∩ I j) := by simp
       _ ≤ ∑ k ∈ Finset.range (n j), (μ ((k • u j +ᵥ s) ∩ I j) + n j • ε j) :=

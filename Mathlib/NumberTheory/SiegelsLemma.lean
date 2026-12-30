@@ -89,7 +89,7 @@ private lemma card_T_eq [DecidableEq β] : #T = (B + 1) ^ n := by
   simp [Pi.card_Icc]
 
 -- This lemma is necessary to be able to apply the formula #(Icc a b) = b + 1 - a
-private lemma N_le_P_add_one (i : α) : N i ≤ P i + 1 := by
+private lemma N_le_P_add_one (i : α) : N i ≤ P i + 1 :=
   calc
     N i ≤ 0 := by
       simpa using sum_nonneg fun _ _ ↦ by positivity

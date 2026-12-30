@@ -90,7 +90,7 @@ against a restricted vector measure is bounded by the variation of its density m
 lemma sum_eNorm_setIntegral_le_variation_withDensity {ι : Type*} (t : Finset ι)
     {A : ι → Set X} (hf : μ.Integrable f) (hs : MeasurableSet s)
     (hA : ∀ i ∈ t, MeasurableSet (A i)) (hdisj : (t : Set ι).PairwiseDisjoint A) :
-    ∑ i ∈ t, ‖∫ᵛ x in A i, f x ∂[B; μ.restrict s]‖ₑ ≤ (μ.withDensity f B).variation s := by
+    ∑ i ∈ t, ‖∫ᵛ x in A i, f x ∂[B; μ.restrict s]‖ₑ ≤ (μ.withDensity f B).variation s :=
   calc
     ∑ i ∈ t, ‖∫ᵛ x in A i, f x ∂[B; μ.restrict s]‖ₑ =
         ∑ i ∈ t, ‖(μ.withDensity f B).restrict s (A i)‖ₑ := by
