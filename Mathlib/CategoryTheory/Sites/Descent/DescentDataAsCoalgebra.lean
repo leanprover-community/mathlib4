@@ -76,9 +76,6 @@ structure DescentDataAsCoalgebra
 
 namespace DescentDataAsCoalgebra
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 attribute [reassoc (attr := simp)] counit coassoc
 
 section
@@ -132,7 +129,6 @@ def isoMk {D₁ D₂ : F.DescentDataAsCoalgebra f} (e : ∀ (i : ι), D₁.obj i
 
 end
 
-set_option backward.defeqAttrib.useBackward true in
 variable (F) in
 /-- When the index type `ι` contains a unique element, the category
 `DescentDataAsCoalgebra` identifies to the category of coalgebras
@@ -173,7 +169,7 @@ end DescentDataAsCoalgebra
 variable (F) in
 /-- The functor `(F.obj (.mk (op S))).obj ⥤ F.DescentDataAsCoalgebra f`
 when `f i : X i ⟶ S` is a family of morphisms. -/
-@[simps]
+@[simps, implicit_reducible]
 def toDescentDataAsCoalgebra
     {ι : Type t} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S) :
     (F.obj (.mk (op S))).obj ⥤ F.DescentDataAsCoalgebra f where

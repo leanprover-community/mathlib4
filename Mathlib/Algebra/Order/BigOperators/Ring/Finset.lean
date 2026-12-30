@@ -103,9 +103,11 @@ lemma abs_prod [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (s : Finset 
   map_prod absHom _ _
 
 @[simp, norm_cast]
-theorem PNat.coe_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
+theorem PNat.val_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
     ↑(∏ i ∈ s, f i) = (∏ i ∈ s, f i : ℕ) :=
-  map_prod PNat.coeMonoidHom _ _
+  map_prod PNat.valMonoidHom _ _
+
+@[deprecated (since := "2026-12-27")] alias PNat.coe_prod := PNat.val_prod
 
 section CanonicallyOrderedAdd
 variable [CommSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]

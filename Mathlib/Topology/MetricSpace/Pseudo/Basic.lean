@@ -61,7 +61,7 @@ namespace Metric
 
 -- instantiate pseudometric space as a topology
 
-nonrec theorem isUniformInducing_iff [PseudoMetricSpace Y] {f : X → Y} :
+theorem isUniformInducing_iff [PseudoMetricSpace Y] {f : X → Y} :
     IsUniformInducing f ↔ UniformContinuous f ∧
       ∀ δ > 0, ∃ ε > 0, ∀ {a b : X}, dist (f a) (f b) < ε → dist a b < δ :=
   isUniformInducing_iff'.trans <| Iff.rfl.and <|

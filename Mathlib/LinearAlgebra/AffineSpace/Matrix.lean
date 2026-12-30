@@ -126,8 +126,10 @@ theorem isUnit_toMatrix : IsUnit (b.toMatrix b₂) :=
       val_inv := b.toMatrix_mul_toMatrix b₂
       inv_val := b₂.toMatrix_mul_toMatrix b }, rfl⟩
 
-theorem isUnit_toMatrix_iff [Nontrivial k] (p : ι → P) :
+theorem isUnit_toMatrix_iff (p : ι → P) :
     IsUnit (b.toMatrix p) ↔ AffineIndependent k p ∧ affineSpan k (range p) = ⊤ := by
+  have := b.nonempty
+  nontriviality k using range_nonempty
   constructor
   · rintro ⟨⟨B, A, hA, hA'⟩, rfl : B = b.toMatrix p⟩
     exact ⟨b.affineIndependent_of_toMatrix_right_inv p hA,
