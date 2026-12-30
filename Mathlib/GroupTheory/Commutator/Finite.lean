@@ -78,7 +78,7 @@ lemma card_commutatorSet_closureCommutatorRepresentatives :
 lemma card_commutator_closureCommutatorRepresentatives :
     Nat.card (commutator (closureCommutatorRepresentatives G)) = Nat.card (commutator G) := by
   rw [commutator_eq_closure G, ← image_commutatorSet_closureCommutatorRepresentatives, ←
-    MonoidHom.map_closure, ← commutator_eq_closure]
+    map_closure, ← commutator_eq_closure]
   exact Nat.card_congr (Equiv.Set.image _ _ (subtype_injective _))
 
 variable [Finite (commutatorSet G)]

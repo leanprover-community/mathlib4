@@ -21,7 +21,7 @@ suitable ring, but `ℝ` is the motivating case), into the following classes:
 
 This classification is used (among other places) in classifying the fixed points of elements of
 `GL(2, ℝ)⁺` acting on the upper half-plane. See
-[Wikipedia:SL2(R)#Classification\_of\_elements](https://en.wikipedia.org/wiki/SL2\(R\)#Classification_of_elements).
+[Wikipedia:SL2(R)#Classification\_of\_elements](https://en.wikipedia.org/wiki/SL2%28R%29#Classification_of_elements).
 -/
 
 @[expose] public section

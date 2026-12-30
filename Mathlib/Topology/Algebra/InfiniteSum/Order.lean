@@ -458,8 +458,8 @@ theorem tsum_image_le_tsum_comp (f : ι → α) (g : ι' → ι) (s : Set ι') :
 theorem tsum_mono_subtype (f : ι → α) (h : s ⊆ t) : ∑' x : s, f x ≤ ∑' x : t, f x :=
   tsum_comp_le_tsum_of_injective (inclusion_injective h) (f ∘ (↑))
 
-@[simp] theorem tsum_top [Nonempty α] : ∑' _ : α, (⊤ : α) = ⊤ :=
-  let ⟨a⟩ := ‹Nonempty α›
+@[simp] theorem tsum_top [Nonempty ι] : ∑' _ : ι, (⊤ : α) = ⊤ :=
+  let ⟨a⟩ := ‹Nonempty ι›
   tsum_eq_top_of_eq_top ⟨a, rfl⟩
 
 theorem ne_top_of_tsum_ne_top (h : ∑' a, f a ≠ ⊤) (i : ι) : f i ≠ ⊤ :=
@@ -488,7 +488,7 @@ theorem tsum_iUnion_le [Fintype ι'] (f : ι → α) (t : ι' → Set ι) :
   exact (tsum_fintype fun b ↦ ∑' (x : ↑(t b)), f ↑x).symm
 
 theorem tsum_iUnion_eq_tsum (f : ι → α) (t : ι' → Set ι) (ht : Pairwise (Disjoint on t)) :
-    ∑' x : ⋃ i, t i, f x = ∑' i, ∑' x : t i, f x := by
+    ∑' x : ⋃ i, t i, f x = ∑' i, ∑' x : t i, f x :=
   calc ∑' x : ⋃ i, t i, f x = ∑' x : Σ i, t i, f x.2 :=
     (tsum_comp_eq_tsum_of_bijective (sigmaToiUnion_bijective t (fun _ _ hij ↦ ht hij)) _).symm
     _ = _ := tsum_sigma' _

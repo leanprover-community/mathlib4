@@ -539,7 +539,7 @@ def transnumAuxSeq (n : ℕ) : ℝ :=
   (f ^ (2 ^ n : ℕ)) 0 / 2 ^ n
 
 /-- The translation number of a `CircleDeg1Lift`, $`τ(f)=\lim_{n→∞}\frac{f^n(x)-x}{n}`. We use
-an auxiliary sequence `\frac{f^{2^n}(0)}{2^n}` to define `τ(f)` because some proofs are simpler
+an auxiliary sequence $`\frac{f^{2^n}(0)}{2^n}` to define `τ(f)` because some proofs are simpler
 this way. -/
 def translationNumber : ℝ :=
   limUnder atTop f.transnumAuxSeq
