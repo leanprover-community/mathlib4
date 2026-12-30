@@ -244,6 +244,24 @@ instance (X : C) [LocallySmall.{w} C] [IsCardinalPresentable X κ] :
       (shrinkCoyonedaObjCompUliftFunctorIso (op X)).symm
     preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
 
+lemma isCardinalPresentable_iff_isCardinalAccessible_shrinkCoyoneda_obj [LocallySmall.{w} C] :
+    IsCardinalPresentable X κ ↔ (shrinkCoyoneda.{w}.obj (op X)).IsCardinalAccessible κ := by
+  refine ⟨fun _ ↦ inferInstance, fun _ ↦ ⟨fun J _ _ ↦ ?_⟩⟩
+  have := (shrinkCoyoneda.{w}.obj (op X)).preservesColimitsOfShape_of_isCardinalAccessible κ J
+  have := preservesColimitsOfShape_of_natIso (J := J)
+     (shrinkCoyonedaObjCompUliftFunctorIso (op X))
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
+
+lemma isCardinalPresentable_of_full_of_faithful
+    [LocallySmall.{w} C] [LocallySmall.{w} D] (F : C ⥤ D) [F.Full] [F.Faithful]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [F.IsCardinalAccessible κ]
+    (X : C) (hX : IsCardinalPresentable (F.obj X) κ := by infer_instance) :
+    IsCardinalPresentable X κ := by
+  rw [isCardinalPresentable_iff_isCardinalAccessible_shrinkCoyoneda_obj]
+  let e : shrinkCoyoneda.{w}.obj (op X) ≅ F ⋙ shrinkCoyoneda.obj (op (F.obj X)) :=
+    asIso (shrinkCoyonedaMap.{w} F (op X))
+  exact Functor.isCardinalAccessible_of_natIso e.symm κ
+
 instance (X : C) [LocallySmall.{w} C] :
     PreservesColimitsOfSize.{w, w} (coyoneda.obj (op (shrinkYoneda.{w}.obj X))) :=
   have e : coyoneda.obj (op (shrinkYoneda.{w}.obj X)) ≅
