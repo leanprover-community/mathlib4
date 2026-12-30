@@ -19,7 +19,7 @@ We define the full subcategory `CardinalInd C κ` of `Cᵒᵖ ⥤ Type w` consis
 `κ`-ind objects in `C`. We show that `CardinalInd C κ` is also locally `w`-small and
 that the corresponding property of objects `isCardinalIndObject C κ`
 of `Cᵒᵖ ⥤ Type w` is closed under `κ`-filtered colimits.
-The inclusion `CardinalInd C κ ⥤ Cᵒᵖ ⥤ Type w` preserves with all limits.
+The fully faithful embedding `C ⥤ CardinalInd C κ` preserves all limits.
 
 When `C` is essentially `w`-small, we show that `CardinalInd C κ` is a `κ`-accessible
 category.
