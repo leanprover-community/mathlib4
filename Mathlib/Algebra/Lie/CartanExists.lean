@@ -110,7 +110,7 @@ lemma lieCharpoly_map_eval (r : R) :
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-lemma lieCharpoly_coeff_natDegree [Nontrivial R] (i j : ℕ) (hij : i + j = finrank R M) :
+lemma lieCharpoly_coeff_natDegree (i j : ℕ) (hij : i + j = finrank R M) :
     ((lieCharpoly R M x y).coeff i).natDegree ≤ j := by
   rw [← mul_one j, lieCharpoly, coeff_map]
   apply MvPolynomial.aeval_natDegree_le

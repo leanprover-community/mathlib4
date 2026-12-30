@@ -231,8 +231,11 @@ lemma IsIrreducible.mk' {K : Type*} [Field K] [Module K M] [Module K N] [Nontriv
     simpa using h ne_bot
 
 lemma isIrreducible_iff_invtRootSubmodule
-    {K : Type*} [Field K] [Module K M] [Module K N] [Nontrivial M] (P : RootPairing ι K M N) :
+    {K : Type*} [Field K] [Module K M] [Module K N] (P : RootPairing ι K M N) :
     P.IsIrreducible ↔ IsSimpleOrder P.invtRootSubmodule := by
+  cases subsingleton_or_nontrivial M
+  · exact iff_of_false (fun h ↦ not_nontrivial M h.nontrivial)
+      (fun h ↦ not_nontrivial P.invtRootSubmodule h.toNontrivial)
   refine ⟨fun h ↦ ⟨fun ⟨q, hq⟩ ↦ ?_⟩, fun h ↦ IsIrreducible.mk' P fun q hq hq' ↦ ?_⟩
   · simp only [invtRootSubmodule.bot_mem, invtRootSubmodule.top_mem, Subtype.mk_eq_bot_iff,
       Subtype.mk_eq_top_iff]

@@ -288,10 +288,13 @@ theorem esymm_isSymmetric (n : ℕ) : IsSymmetric (esymm σ R n) := by
   intro
   rw [rename_esymm]
 
-theorem support_esymm'' [DecidableEq σ] [Nontrivial R] (n : ℕ) :
+theorem support_esymm'' [DecidableEq σ] (n : ℕ) :
     (esymm σ R n).support =
       (powersetCard n (univ : Finset σ)).biUnion fun t =>
         (Finsupp.single (∑ i ∈ t, Finsupp.single i 1) (1 : R)).support := by
+  cases subsingleton_or_nontrivial R
+  · ext
+    simp [Subsingleton.eq_zero (esymm σ R n), Subsingleton.eq_zero (1 : R)]
   rw [esymm_eq_sum_monomial]
   simp only [← single_eq_monomial]
   simp only [support, MvPolynomial, AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_single]

@@ -593,8 +593,13 @@ lemma Monic.pow
 
 lemma Monic.supDegree_pow
     (hzero : D 0 = 0) (hadd : ∀ a1 a2, D (a1 + a2) = D a1 + D a2) (hD : D.Injective)
-    [Nontrivial R] (hp : p.Monic D) :
+    (hp : p.Monic D) :
     (p ^ n).supDegree D = n • p.supDegree D := by
+  cases subsingleton_or_nontrivial R
+  · have hbot : (⊥ : B) = 0 := by
+      by_contra h
+      exact not_lt_bot (add_lt_of_neg_left ⊥ (bot_lt_iff_ne_bot.2 (Ne.symm h)))
+    simp [Subsingleton.eq_zero p, Subsingleton.eq_zero (0 ^ n : R[A]), hbot]
   induction n with
   | zero =>
     rw [pow_zero, zero_nsmul, one_def, supDegree_single 0 1, ite_eq_right one_ne_zero, hzero]

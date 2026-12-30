@@ -267,11 +267,12 @@ theorem separable_C_mul_X_pow_add_C_mul_X_add_C'
     (C a * X ^ n + C b * X + C c).Separable :=
   separable_C_mul_X_pow_add_C_mul_X_add_C a b c ((CharP.cast_eq_zero_iff R p n).2 hn) hb
 
-theorem rootMultiplicity_le_one_of_separable [Nontrivial R] {p : R[X]} (hsep : Separable p)
+theorem rootMultiplicity_le_one_of_separable {p : R[X]} (hsep : Separable p)
     (x : R) : rootMultiplicity x p ≤ 1 := by
   classical
   by_cases hp : p = 0
   · simp [hp]
+  have := Nontrivial.of_polynomial_ne hp
   rw [rootMultiplicity_eq_multiplicity, ite_eq_right hp, ← Nat.cast_le (α := ℕ∞),
     Nat.cast_one, ← (finiteMultiplicity_X_sub_C x hp).emultiplicity_eq_multiplicity]
   apply emultiplicity_le_one_of_separable (not_isUnit_X_sub_C _) hsep

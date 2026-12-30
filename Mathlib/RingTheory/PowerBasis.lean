@@ -429,9 +429,12 @@ theorem linearIndependent_pow [Algebra K S] (x : S) :
       Finset.sum_ite_eq] at h0
     exact (ite_eq_left <| Finset.mem_univ _).symm.trans h0
 
-theorem IsIntegral.mem_span_pow [Nontrivial R] {x y : S} (hx : IsIntegral R x)
+theorem IsIntegral.mem_span_pow {x y : S} (hx : IsIntegral R x)
     (hy : ∃ f : R[X], y = aeval x f) :
     y ∈ Submodule.span R (Set.range fun i : Fin (minpoly R x).natDegree => x ^ (i : ℕ)) := by
+  cases subsingleton_or_nontrivial R
+  · have := Module.subsingleton R S
+    simp [Subsingleton.eq_zero y]
   obtain ⟨f, rfl⟩ := hy
   apply mem_span_pow'.mpr _
   have := minpoly.monic hx

@@ -249,10 +249,13 @@ protected def map :
 end Map
 
 include b in
-lemma root_ne_neg_of_ne [Nontrivial R] {i j : ι}
+lemma root_ne_neg_of_ne {i j : ι}
     (hi : i ∈ b.support) (hj : j ∈ b.support) (hij : i ≠ j) :
     P.root i ≠ -P.root j := by
   classical
+  cases subsingleton_or_nontrivial R
+  · have := Module.subsingleton R M
+    exact absurd (P.root.injective (Subsingleton.elim _ _)) hij
   intro contra
   have := linearIndepOn_iff'.mp b.linearIndepOn_root ({i, j} : Finset ι) 1
     (by simp [Set.insert_subset_iff, hi, hj]) (by simp [Finset.sum_pair hij, contra])

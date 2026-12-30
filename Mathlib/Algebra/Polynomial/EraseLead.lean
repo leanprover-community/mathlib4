@@ -260,8 +260,9 @@ theorem nextCoeff_eq_zero_of_eraseLead_eq_zero (h : f.eraseLead = 0) : f.nextCoe
 /-- If we erase the leading coefficient of a `Polynomial.coeffList` like `[+,0,...]`, and then
 multiply by a linear term, it's equivalent to erasing the first two coefficients of the product. -/
 lemma eraseLead_mul_eq_mul_eraseLead_of_nextCoeff_zero {R : Type*} [Ring R] [NoZeroDivisors R]
-    [Nontrivial R] {x : R} {P : R[X]} (hx : x ≠ 0) (h : P.nextCoeff = 0) :
+    {x : R} {P : R[X]} (hx : x ≠ 0) (h : P.nextCoeff = 0) :
     ((X - C x) * P).eraseLead.eraseLead = (X - C x) * P.eraseLead := by
+  have : Nontrivial R := nontrivial_of_ne x 0 hx
   -- if `P = 0` this is trivial
   by_cases hp : P = 0
   · simp [hp]
