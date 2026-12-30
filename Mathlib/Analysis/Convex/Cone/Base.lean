@@ -81,8 +81,8 @@ theorem ProperCone.exists_forall_pos_of_isPointed (C : ProperCone ℝ E) (hC : C
     ∃ f : StrongDual ℝ E, ∀ x ∈ C, x ≠ 0 → 0 < f x := by
   -- Countably many functionals that are nonnegative on `C` suffice to detect its nonzero elements.
   let D := {g : StrongDual ℝ E | ∀ y ∈ C, 0 ≤ g y}
-  obtain ⟨T, hT, hTU⟩ := isOpen_iUnion_countable (fun g : D ↦ {y : E | 0 < g.val y})
-    fun g ↦ isOpen_lt continuous_const g.val.continuous
+  obtain ⟨T, hT, hTU⟩ := exists_countable_biUnion_eq_iUnion_of_isOpen
+    (U := fun g : D ↦ {y : E | 0 < g.val y}) fun g ↦ isOpen_lt continuous_const g.val.continuous
   have := hT.toEncodable
   let φ : T → StrongDual ℝ E := fun g ↦ g.val.val
   -- Take a convergent positive combination of them.
