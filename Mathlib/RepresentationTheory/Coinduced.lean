@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 public import Mathlib.RepresentationTheory.Rep.Res
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Coinduced representations
 
@@ -264,12 +261,12 @@ lemma resCoindToHom_hom_apply_coe (B : Rep k H) (A : Rep k G) (f : res φ B ⟶ 
     (Hom.hom f) ((B.ρ i) c) := rfl
 
 -- this `no_index` is to prevent simp discrimination tree from acting weird, i.e before
--- adding it the discrimination tree looks like: _.1 (@DFunLike.coe
--- (@Representation.IntertwiningMap _ _ _.1 (@Rep.mk✝ ..).1 ..)) which is bad because `Rep.mk` is
--- private and should never be used.
+-- adding it the discrimination tree looks like: (@DFunLike.coe
+-- (@Representation.IntertwiningMap _ _ _.1 (@Rep.mk✝ ..).1 ..)).1 _ which is bad because
+-- `Rep.mk` is private and should never be used.
 
 /--
-info: _.1 (@DFunLike.coe _ _.1 _ _ (@ConcreteCategory.hom (Rep _ _ _ _) _ _ _ _ _ _ _ (@resCoindToHom _ _ _ _ _ _ _ _ _ _)) _)
+info: (@DFunLike.coe _ _.1 _ _ (@ConcreteCategory.hom (Rep _ _ _ _) _ _ _ _ _ _ _ (@resCoindToHom _ _ _ _ _ _ _ _ _ _)) _).1 _
 -/
 #guard_msgs in
 #discr_tree_simp_key resCoindToHom_hom_apply_coe
@@ -298,7 +295,7 @@ def resCoindHomEquiv (B : Rep.{max w t} k H) (A : Rep.{max w t} k G) :
   left_inv x := by ext; simp
   right_inv z := by ext; simp [resCoindToHom, hom_comm_apply z]
 
-#adaptation_note /-- After https://github.com/leanprover/lean4/pull/12179
+#adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/12179`
 the simpNF linter complains about `@[simps! counit_app_hom_hom unit_app_hom_hom]`,
 but removing it seems to be harmless. -/
 variable (k) in

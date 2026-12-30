@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
 import Mathlib.CategoryTheory.Monoidal.Limits.Colimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fiber functors are monoidal
 

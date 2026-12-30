@@ -221,7 +221,7 @@ def addGCongrLemmaEntry (m : GCongrLemmas) (l : GCongrLemma) : GCongrLemmas :=
     | none    => [l]
     | some es => insert l es
 where
-  /--- Insert a `GCongrLemma` in the correct place in a list of lemmas. -/
+  /-- Insert a `GCongrLemma` in the correct place in a list of lemmas. -/
   insert (l : GCongrLemma) : List GCongrLemma → List GCongrLemma
     | []     => [l]
     | l'::ls => if l'.prioLE l then l::l'::ls else l' :: insert l ls
@@ -517,7 +517,7 @@ def _root_.Lean.MVarId.applyRflOrId (goal : MVarId) : MetaM Unit := goal.withCon
 /--
 `gcongr_discharger` is used by `gcongr` to discharge side goals.
 
-This is an extensible tactic using [`macro_rules`](lean-manual://section/tactic-macro-extension).
+This is an extensible tactic using {manual section "tactic-macro-extension"}[`macro_rules`].
 By default it calls `positivity` (after importing the `positivity` tactic).
 Example: ``macro_rules | `(tactic| gcongr_discharger) => `(tactic| positivity)``.
 -/

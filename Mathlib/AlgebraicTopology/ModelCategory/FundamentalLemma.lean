@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.BifibrantObjectHomotopy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The fundamental lemma of homotopical algebra
 

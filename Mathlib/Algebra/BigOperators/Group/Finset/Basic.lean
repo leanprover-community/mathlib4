@@ -173,7 +173,7 @@ theorem prod_filter_xor (p q : ι → Prop) [DecidablePred p] [DecidablePred q] 
     (∏ x ∈ s with (Xor (p x) (q x)), f x) =
       (∏ x ∈ s with (p x ∧ ¬ q x), f x) * (∏ x ∈ s with (q x ∧ ¬ p x), f x) := by
   classical rw [← prod_union (disjoint_filter_and_not_filter _ _), ← filter_or]
-  simp only [Xor]
+  simp [Xor]
 
 @[to_additive]
 theorem _root_.IsCompl.prod_mul_prod [Fintype ι] {s t : Finset ι} (h : IsCompl s t) (f : ι → M) :
@@ -256,11 +256,11 @@ lemma prod_fiberwise_eq_prod_filter (s : Finset ι) (t : Finset κ) (g : ι → 
   rw [← prod_disjiUnion, disjiUnion_filter_eq]
   #adaptation_note /-- 2025-09-12 (kmill) copied from private lemma pairwiseDisjoint_fibers -/
   intro x' hx y' hy hne
-  simp_rw [disjoint_left, mem_filter]; rintro i ⟨_, rfl⟩ ⟨_, rfl⟩; exact hne rfl
+  simp_rw [disjoint_left, mem_filter]; rintro i ⟨-, rfl⟩ ⟨-, rfl⟩; exact hne rfl
 
 @[to_additive]
 lemma prod_fiberwise_eq_prod_filter' (s : Finset ι) (t : Finset κ) (g : ι → κ) (f : κ → M) :
-    ∏ j ∈ t, ∏ i ∈ s with g i = j, f j = ∏ i ∈ s with g i ∈ t, f (g i) := by
+    ∏ j ∈ t, ∏ i ∈ s with g i = j, f j = ∏ i ∈ s with g i ∈ t, f (g i) :=
   calc
     _ = ∏ j ∈ t, ∏ i ∈ s with g i = j, f (g i) :=
         prod_congr rfl fun j _ ↦ prod_congr rfl fun i hi ↦ by rw [(mem_filter.1 hi).2]
@@ -272,11 +272,11 @@ lemma prod_fiberwise_of_maps_to {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f 
   rw [← prod_disjiUnion, disjiUnion_filter_eq_of_maps_to h]
   #adaptation_note /-- 2025-09-12 (kmill) copied from private lemma pairwiseDisjoint_fibers -/
   intro x' hx y' hy hne
-  simp_rw [disjoint_left, mem_filter]; rintro i ⟨_, rfl⟩ ⟨_, rfl⟩; exact hne rfl
+  simp_rw [disjoint_left, mem_filter]; rintro i ⟨-, rfl⟩ ⟨-, rfl⟩; exact hne rfl
 
 @[to_additive]
 lemma prod_fiberwise_of_maps_to' {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : κ → M) :
-    ∏ j ∈ t, ∏ i ∈ s with g i = j, f j = ∏ i ∈ s, f (g i) := by
+    ∏ j ∈ t, ∏ i ∈ s with g i = j, f j = ∏ i ∈ s, f (g i) :=
   calc
     _ = ∏ j ∈ t, ∏ i ∈ s with g i = j, f (g i) :=
         prod_congr rfl fun y _ ↦ prod_congr rfl fun x hx ↦ by rw [(mem_filter.1 hx).2]
@@ -348,7 +348,7 @@ theorem prod_filter (p : ι → Prop) [DecidablePred p] (f : ι → M) :
 
 @[to_additive]
 theorem prod_eq_single_of_mem {s : Finset ι} {f : ι → M} (a : ι) (h : a ∈ s)
-    (h₀ : ∀ b ∈ s, b ≠ a → f b = 1) : ∏ x ∈ s, f x = f a := by
+    (h₀ : ∀ b ∈ s, b ≠ a → f b = 1) : ∏ x ∈ s, f x = f a :=
   calc
     ∏ x ∈ s, f x = ∏ x ∈ {a}, f x := by
       { refine (prod_subset ?_ ?_).symm
@@ -360,7 +360,6 @@ theorem prod_eq_single_of_mem {s : Finset ι} {f : ι → M} (a : ι) (h : a ∈
 @[to_additive]
 theorem prod_eq_single {s : Finset ι} {f : ι → M} (a : ι) (h₀ : ∀ b ∈ s, b ≠ a → f b = 1)
     (h₁ : a ∉ s → f a = 1) : ∏ x ∈ s, f x = f a :=
-  haveI := Classical.decEq ι
   by_cases (prod_eq_single_of_mem a · h₀) fun this =>
     (prod_congr rfl fun b hb => h₀ b hb <| by rintro rfl; exact this hb).trans <|
       prod_const_one.trans (h₁ this).symm
@@ -565,7 +564,7 @@ theorem prod_range_succ_comm (f : ℕ → M) (n : ℕ) :
 @[to_additive]
 theorem prod_range_succ (f : ℕ → M) (n : ℕ) :
     (∏ x ∈ range (n + 1), f x) = (∏ x ∈ range n, f x) * f n := by
-  simp only [mul_comm, prod_range_succ_comm]
+  simp [mul_comm, prod_range_succ_comm]
 
 @[to_additive]
 theorem prod_range_succ' (f : ℕ → M) :
@@ -599,7 +598,7 @@ open List
 theorem prod_list_map_count [DecidableEq ι] (l : List ι) (f : ι → M) :
     (l.map f).prod = ∏ m ∈ l.toFinset, f m ^ l.count m := by
   induction l with
-  | nil => simp only [map_nil, prod_nil, count_nil, pow_zero, prod_const_one]
+  | nil => simp
   | cons a s IH =>
   simp only [List.map, List.prod_cons, toFinset_cons, IH]
   by_cases has : a ∈ s.toFinset
@@ -1156,8 +1155,8 @@ end Multiset
 lemma IsUnit.multisetProd_iff [CommMonoid M] {s : Multiset M} :
     IsUnit s.prod ↔ ∀ a ∈ s, IsUnit a := by
   induction s using Multiset.induction with
-  | empty => simp
-  | cons a s ih => simpa using fun _ ↦ ih
+  | zero => simp
+  | cons a s ih => simp [ih]
 
 @[to_additive (attr := simp)]
 lemma IsUnit.prod_iff [CommMonoid M] {f : ι → M} :

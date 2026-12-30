@@ -13,9 +13,9 @@ public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 We define the (generalised) quaternion groups `QuaternionGroup n` of order `4n`, also known as
 dicyclic groups, with elements `a i` and `xa i` for `i : ZMod n`. The (generalised) quaternion
 groups can be defined by the presentation
-$\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle$. We write `a i` for
-$a^i$ and `xa i` for $x * a^i$. For `n=2` the quaternion group `QuaternionGroup 2` is isomorphic to
-the unit integral quaternions `(Quaternion ℤ)ˣ`.
+$`\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle`. We write `a i` for
+$`a^i` and `xa i` for $`x * a^i`. For `n=2` the quaternion group `QuaternionGroup 2` is isomorphic
+to the unit integral quaternions `(Quaternion ℤ)ˣ`.
 
 ## Main definition
 
@@ -32,8 +32,8 @@ inconvenient to carry around this condition we define `QuaternionGroup` also for
 
 ## References
 
-* https://en.wikipedia.org/wiki/Dicyclic_group
-* https://en.wikipedia.org/wiki/Quaternion_group
+* {url}`https://en.wikipedia.org/wiki/Dicyclic_group`
+* {url}`https://en.wikipedia.org/wiki/Quaternion_group`
 
 ## TODO
 
@@ -43,8 +43,8 @@ Show that `QuaternionGroup 2 ≃* (Quaternion ℤ)ˣ`.
 @[expose] public section
 
 /-- The (generalised) quaternion group `QuaternionGroup n` of order `4n`. It can be defined by the
-presentation $\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle$. We write `a i` for
-$a^i$ and `xa i` for $x * a^i$.
+presentation $`\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle`. We write `a i` for
+$`a^i` and `xa i` for $`x * a^i`.
 -/
 inductive QuaternionGroup (n : ℕ) : Type
   | a : ZMod (2 * n) → QuaternionGroup n
@@ -189,7 +189,7 @@ theorem a_one_pow_n : (a 1 : QuaternionGroup n) ^ (2 * n) = 1 := by
 theorem xa_sq (i : ZMod (2 * n)) : xa i ^ 2 = a n := by simp [sq]
 
 @[simp]
-theorem xa_pow_four (i : ZMod (2 * n)) : xa i ^ 4 = 1 := by
+theorem xa_pow_four (i : ZMod (2 * n)) : xa i ^ 4 = 1 :=
   calc xa i ^ 4
       = a (n + n) := by simp [pow_succ, add_sub_assoc, sub_sub_cancel]
     _ = a ↑(2 * n) := by simp [Nat.cast_add, two_mul]
@@ -200,7 +200,6 @@ theorem xa_pow_four (i : ZMod (2 * n)) : xa i ^ 4 = 1 := by
 @[simp]
 theorem orderOf_xa [NeZero n] (i : ZMod (2 * n)) : orderOf (xa i) = 4 := by
   change _ = 2 ^ 2
-  have : Fact (Nat.Prime 2) := Fact.mk Nat.prime_two
   apply orderOf_eq_prime_pow
   · intro h
     simp only [pow_one, xa_sq] at h
@@ -226,7 +225,6 @@ theorem orderOf_a_one : orderOf (a 1 : QuaternionGroup n) = 2 * n := by
     intro n h
     rw [one_def, a_one_pow]
     apply mt a.inj
-    have : CharZero (ZMod (2 * 0)) := ZMod.charZero
     simpa using h.ne'
   apply (Nat.le_of_dvd
     (NeZero.pos _) (orderOf_dvd_of_pow_eq_one (@a_one_pow_n n))).lt_or_eq.resolve_left

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Fin.Tuple.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lists from functions
 
@@ -41,9 +38,11 @@ theorem get_ofFn {n} (f : Fin n → α) (i) : get (ofFn f) i = f (Fin.cast (by s
   simp; congr
 
 /-- Useful if `rw [← map_ofFn]` complains that `g ∘ f` is not the same as `fun i => g (f i)`. -/
-theorem ofFn_comp' {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
+theorem ofFn_comp {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
     ofFn (fun i => g (f i)) = map g (ofFn f) :=
   map_ofFn.symm
+
+@[deprecated (since := "2026-11-23")] alias ofFn_comp' := List.ofFn_comp
 
 @[congr]
 theorem ofFn_congr {m n : ℕ} (h : m = n) (f : Fin m → α) :
@@ -70,8 +69,8 @@ theorem ofFn_mul {m n} (f : Fin (m * n) → α) :
     List.ofFn f = List.flatten (List.ofFn fun i : Fin m => List.ofFn fun j : Fin n => f ⟨i * n + j,
     calc
       ↑i * n + j < (i + 1) * n :=
-        (Nat.add_lt_add_left j.prop _).trans_eq (by rw [Nat.add_mul, Nat.one_mul])
-      _ ≤ _ := Nat.mul_le_mul_right _ i.prop⟩) := by
+        (Nat.add_lt_add_left j.isLt _).trans_eq (by rw [Nat.add_mul, Nat.one_mul])
+      _ ≤ _ := Nat.mul_le_mul_right _ i.isLt⟩) := by
   induction m with
   | zero => simp [ofFn_zero, Nat.zero_mul, ofFn_zero]
   | succ m IH =>
@@ -84,8 +83,8 @@ theorem ofFn_mul' {m n} (f : Fin (m * n) → α) :
     List.ofFn f = List.flatten (List.ofFn fun i : Fin n => List.ofFn fun j : Fin m => f ⟨m * i + j,
     calc
       m * i + j < m * (i + 1) :=
-        (Nat.add_lt_add_left j.prop _).trans_eq (by rw [Nat.mul_add, Nat.mul_one])
-      _ ≤ _ := Nat.mul_le_mul_left _ i.prop⟩) := by simp_rw [m.mul_comm, ofFn_mul, Fin.cast_mk]
+        (Nat.add_lt_add_left j.isLt _).trans_eq (by rw [Nat.mul_add, Nat.mul_one])
+      _ ≤ _ := Nat.mul_le_mul_left _ i.isLt⟩) := by simp_rw [m.mul_comm, ofFn_mul, Fin.cast_mk]
 
 @[simp]
 theorem ofFn_get : ∀ l : List α, (ofFn (get l)) = l

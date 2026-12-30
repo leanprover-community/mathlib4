@@ -10,7 +10,6 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Instances.ZMultiples
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
 /-!
 # The action of the modular group SL(2, ℤ) on the upper half-plane
@@ -61,7 +60,12 @@ instead using abstract theory on the properness of certain maps (phrased in term
 existence of `g` maximizing `(g•z).im` (see `ModularGroup.exists_max_im`), and then among
 those, to minimize `|(g•z).re|` (see `ModularGroup.exists_row_one_eq_and_min_re`).
 
-The characterization of cases with `z ∈ 𝒟` and `g • z ∈ 𝒟` follows Theorem VII.1 [serre1973].
+The characterization of cases with `z ∈ 𝒟` and `g • z ∈ 𝒟` follows Theorem VII.1 of
+{cite "serre1973"}[Serre 1973].
+
+## References
+
+* {cite "serre1973"}[J.-P. Serre, _A course in arithmetic_]
 -/
 
 @[expose] public section
@@ -111,9 +115,6 @@ attribute [local simp] FunLike.coe_smul
 -/
 theorem tendsto_normSq_coprime_pair :
     Filter.Tendsto (fun p : Fin 2 → ℤ => normSq ((p 0 : ℂ) * z + p 1)) cofinite atTop := by
-  -- using this instance rather than the automatic `Function.module` makes unification issues in
-  -- `LinearEquiv.isClosedEmbedding_of_injective` less bad later in the proof.
-  let : Module ℝ (Fin 2 → ℝ) := NormedSpace.toModule
   let π₀ : (Fin 2 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 0
   let π₁ : (Fin 2 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 1
   let f : (Fin 2 → ℝ) →ₗ[ℝ] ℂ := π₀.smulRight (z : ℂ) + π₁.smulRight 1
@@ -168,7 +169,7 @@ theorem lcRow0_apply (p : Fin 2 → ℤ) (g : Matrix (Fin 2) (Fin 2) ℝ) :
     lcRow0 p g = p 0 * g 0 0 + p 1 * g 0 1 :=
   rfl
 
-/-- Linear map sending the matrix [a, b; c, d] to the matrix [ac₀ + bd₀, - ad₀ + bc₀; c, d], for
+/-- Linear map sending the matrix \[a, b; c, d\] to the matrix \[ac₀ + bd₀, - ad₀ + bc₀; c, d\], for
 some fixed `(c₀, d₀)`. -/
 @[simps!]
 def lcRow0Extend {cd : Fin 2 → ℤ} (hcd : IsCoprime (cd 0) (cd 1)) :

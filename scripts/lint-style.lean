@@ -11,6 +11,9 @@ import Mathlib.Tactic.Linter.TextBased
 import ImportGraph.Imports.FromSource
 import Cli.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open ImportGraph
 
 /-!
@@ -21,8 +24,8 @@ The linters themselves are defined in `Mathlib/Tactic/Linter/TextBased.lean`.
 
 In addition, this checks that
 
-- `Mathlib.Init` is (transitively) imported in all of mathlib, and
-- every file in `scripts` is documented in its top-level README.
+* `Mathlib.Init` is (transitively) imported in all of mathlib, and
+* every file in `scripts` is documented in its top-level README.
 -/
 
 open Cli Lean.Linter Mathlib.Linter.TextBased System.FilePath

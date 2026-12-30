@@ -10,9 +10,6 @@ public import Mathlib.Order.UpperLower.Principal
 
 import Mathlib.Order.Minimal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Upper and lower closures
 
@@ -160,6 +157,12 @@ theorem ordConnected_iff_upperClosure_inter_lowerClosure :
   refine ⟨Set.OrdConnected.upperClosure_inter_lowerClosure, fun h => ?_⟩
   rw [← h]
   exact (UpperSet.upper _).ordConnected.inter (LowerSet.lower _).ordConnected
+
+/-- An antichain is maximal if and only if its upper and lower closures cover the whole order. -/
+theorem IsAntichain.isMaxAntichain_iff_codisjoint_upperClosure_lowerClosure
+    (hs : IsAntichain (· ≤ ·) s) :
+    IsMaxAntichain (· ≤ ·) s ↔ Codisjoint (upperClosure s : Set α) (lowerClosure s : Set α) := by
+  simp [codisjoint_iff, eq_univ_iff_forall, ← exists_or, ← and_or_left, hs.isMaxAntichain_iff]
 
 @[to_dual (attr := simp)]
 theorem lowerBounds_upperClosure : lowerBounds (upperClosure s : Set α) = lowerBounds s :=

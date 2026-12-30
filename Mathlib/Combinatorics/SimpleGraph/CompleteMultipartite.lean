@@ -28,7 +28,7 @@ A graph is complete multipartite iff non-adjacency is transitive.
   The lemma `colorable_iff_isCompleteMultipartite_of_maximal_cliqueFree` states that a maximally
   `r + 1`-cliquefree graph is `r`-colorable iff it is complete multipartite.
 
-* `SimpleGraph.completeEquipartiteGraph`: the **complete equipartite graph** in parts of _equal_
+* `SimpleGraph.completeEquipartiteGraph`: the *complete equipartite graph* in parts of _equal_
   size such that two vertices are adjacent if and only if they are in different parts.
 * `SimpleGraph.CompleteEquipartiteSubgraph G r t` is a complete equipartite subgraph, that is,
   `r` subsets of vertices each of size `t` such that the vertices in distinct subsets are
@@ -102,7 +102,7 @@ lemma isCompleteMultipartite_iff : G.IsCompleteMultipartite ↔ ∃ (ι : Type u
     (_ : ∀ i, Nonempty (V i)), Nonempty (G ≃g completeMultipartiteGraph V) := by
   constructor <;> intro h
   · exact ⟨_, _, fun _ ↦ ⟨_, h.setoid.refl _⟩, ⟨h.iso⟩⟩
-  · obtain ⟨_, _, _, ⟨e⟩⟩ := h
+  · obtain ⟨_, _, -, ⟨e⟩⟩ := h
     refine ⟨fun _ _ _ h1 h2 ↦ ?_⟩
     rw [← e.map_rel_iff] at *
     exact completeMultipartiteGraph.isCompleteMultipartite _ |>.trans _ _ _ h1 h2
@@ -208,8 +208,8 @@ section CompleteEquipartiteGraph
 
 variable {r t : ℕ}
 
-/-- The **complete equipartite graph** in `r` parts each of _equal_ size `t` such that two
-vertices are adjacent if and only if they are in different parts, often denoted $K_r(t)$.
+/-- The *complete equipartite graph* in `r` parts each of _equal_ size `t` such that two
+vertices are adjacent if and only if they are in different parts, often denoted $`K_r(t)`.
 
 This is isomorphic to a corresponding `completeMultipartiteGraph` and `turanGraph`. The difference
 is that the former vertices are a product type.
@@ -240,27 +240,27 @@ def completeEquipartiteGraph.turanGraph :
     refine fun v ↦ ⟨v.2 * r + v.1, ?_⟩
     conv_rhs =>
       rw [← Nat.sub_one_add_one_eq_of_pos v.2.pos, Nat.mul_add_one, mul_comm r (t - 1)]
-    exact add_lt_add_of_le_of_lt (Nat.mul_le_mul_right r (Nat.le_pred_of_lt v.2.prop)) v.1.prop
+    exact add_lt_add_of_le_of_lt (Nat.mul_le_mul_right r (Nat.le_pred_of_lt v.2.isLt)) v.1.isLt
   invFun := by
     refine fun v ↦ (⟨v % r, ?_⟩, ⟨v / r, ?_⟩)
     · have ⟨hr, _⟩ := CanonicallyOrderedAdd.mul_pos.mp v.pos
       exact Nat.mod_lt v hr
-    · exact Nat.div_lt_of_lt_mul v.prop
+    · exact Nat.div_lt_of_lt_mul v.isLt
   left_inv v := by
     refine Prod.ext (Fin.ext ?_) (Fin.ext ?_)
     · conv =>
         enter [1, 1, 1, 1, 1]
         rw [Nat.mul_add_mod_self_right]
-      exact Nat.mod_eq_of_lt v.1.prop
+      exact Nat.mod_eq_of_lt v.1.isLt
     · apply le_antisymm
       · rw [Nat.div_le_iff_le_mul_add_pred v.1.pos, mul_comm r ↑v.2]
-        exact Nat.add_le_add_left (Nat.le_pred_of_lt v.1.prop) (↑v.2 * r)
+        exact Nat.add_le_add_left (Nat.le_pred_of_lt v.1.isLt) (↑v.2 * r)
       · rw [Nat.le_div_iff_mul_le v.1.pos]
         exact Nat.le_add_right (↑v.2 * r) ↑v.1
   right_inv v := Fin.ext (Nat.div_add_mod' v r)
   map_rel_iff' {v w} := by
-    rw [turanGraph_adj, Equiv.coe_fn_mk, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt v.1.prop,
-      Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt w.1.prop, ← Fin.ext_iff.ne,
+    rw [turanGraph_adj, Equiv.coe_fn_mk, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt v.1.isLt,
+      Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt w.1.isLt, ← Fin.ext_iff.ne,
       ← completeEquipartiteGraph_adj]
 
 /-- `completeEquipartiteGraph r t` contains no edges when `r ≤ 1` or `t = 0`. -/
@@ -508,7 +508,6 @@ theorem completeEquipartiteGraph_succ_isContained_iff :
       · simp_rw [mem_cons, forall_eq_or_imp]
         exact ⟨hs, fun p ↦ K.card_mem_parts⟩
       · rw [coe_cons]
-        have : Std.Symm G.IsCompleteBetween := by simp [symm_def, isCompleteBetween_comm]
         exact K.isCompleteBetween.insert_of_symm fun p hp _ ↦ hadj p hp |>.symm
 
 end CompleteEquipartiteSubgraph

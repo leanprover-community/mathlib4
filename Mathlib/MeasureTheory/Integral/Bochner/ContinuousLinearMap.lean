@@ -11,9 +11,6 @@ public import Mathlib.Topology.ContinuousMap.ContinuousMapZero
 
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous linear maps composed with integration
 
@@ -130,7 +127,7 @@ variable [NormedSpace ℝ F] [NormedSpace 𝕜 F] [NormedSpace ℝ E]
 theorem integral_comp_comm (L : E ≃L[𝕜] F) (φ : X → E) : ∫ x, L (φ x) ∂μ = L (∫ x, φ x ∂μ) := by
   have : CompleteSpace E ↔ CompleteSpace F :=
     completeSpace_congr (e := L.toEquiv) L.isUniformEmbedding
-  obtain ⟨_, _⟩ | ⟨_, _⟩ := iff_iff_and_or_not_and_not.mp this
+  obtain ⟨_, _⟩ | ⟨-, _⟩ := iff_iff_and_or_not_and_not.mp this
   · exact L.toContinuousLinearMap.integral_comp_comm' L.antilipschitzWith _
   · simp [integral_of_not_completeSpace, *]
 
@@ -141,7 +138,7 @@ section ContinuousMap
 variable [TopologicalSpace Y] [CompactSpace Y]
 
 lemma ContinuousMap.integral_apply [NormedSpace ℝ E] [CompleteSpace E] {f : X → C(Y, E)}
-    (hf : Integrable f μ) (y : Y) : (∫ x, f x ∂μ) y = ∫ x, f x y ∂μ := by
+    (hf : Integrable f μ) (y : Y) : (∫ x, f x ∂μ) y = ∫ x, f x y ∂μ :=
   calc (∫ x, f x ∂μ) y = ContinuousMap.evalCLM ℝ y (∫ x, f x ∂μ) := rfl
     _ = ∫ x, ContinuousMap.evalCLM ℝ y (f x) ∂μ :=
           (ContinuousLinearMap.integral_comp_comm _ hf).symm
@@ -151,7 +148,7 @@ open scoped ContinuousMapZero in
 theorem ContinuousMapZero.integral_apply {R : Type*} [NormedCommRing R] [Zero Y]
     [NormedAlgebra ℝ R] [CompleteSpace R] {f : X → C(Y, R)₀}
     (hf : MeasureTheory.Integrable f μ) (y : Y) :
-    (∫ (x : X), f x ∂μ) y = ∫ (x : X), (f x) y ∂μ := by
+    (∫ (x : X), f x ∂μ) y = ∫ (x : X), (f x) y ∂μ :=
   calc (∫ x, f x ∂μ) y = ContinuousMapZero.evalCLM ℝ y (∫ x, f x ∂μ) := rfl
     _ = ∫ x, ContinuousMapZero.evalCLM ℝ y (f x) ∂μ :=
           (ContinuousLinearMap.integral_comp_comm _ hf).symm
@@ -206,7 +203,7 @@ theorem fst_integral [CompleteSpace F] {f : X → E × F} (hf : Integrable f μ)
     (∫ x, f x ∂μ).1 = ∫ x, (f x).1 ∂μ := by
   by_cases hE : CompleteSpace E
   · exact ((ContinuousLinearMap.fst ℝ E F).integral_comp_comm hf).symm
-  · have : ¬(CompleteSpace (E × F)) := fun h ↦ hE <| .fst_of_prod (β := F)
+  · have : ¬(CompleteSpace (E × F)) := fun h ↦ hE <| .fst_of_prod (X := F)
     simp [integral_of_not_completeSpace, *]
 
 theorem snd_integral [CompleteSpace E] {f : X → E × F} (hf : Integrable f μ) :
@@ -293,7 +290,7 @@ theorem integral_withDensity_eq_integral_smul {f : X → ℝ≥0} (f_meas : Meas
     apply integral_congr_ae
     filter_upwards [(ae_withDensity_iff f_meas.coe_nnreal_ennreal).1 huv] with x hx
     rcases eq_or_ne (f x) 0 with (h'x | h'x)
-    · simp only [h'x, zero_smul]
+    · simp [h'x]
     · rw [hx _]
       simpa only [Ne, ENNReal.coe_eq_zero] using h'x
 

@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Nonunits
 public import Mathlib.Tactic.NoncommRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spectrum of an element in an algebra
 
@@ -388,8 +385,9 @@ theorem one_eq [Nontrivial A] : σ (1 : A) = {1} :=
 
 /-- the assumption `(σ a).Nonempty` is necessary and cannot be removed without
 further conditions on the algebra `A` and scalar field `𝕜`. -/
-theorem smul_eq_smul [Nontrivial A] (k : 𝕜) (a : A) (ha : (σ a).Nonempty) :
+theorem smul_eq_smul (k : 𝕜) (a : A) (ha : (σ a).Nonempty) :
     σ (k • a) = k • σ a := by
+  nontriviality A
   rcases eq_or_ne k 0 with (rfl | h)
   · simpa [ha, zero_smul_set] using (show {(0 : 𝕜)} = (0 : Set 𝕜) from rfl)
   · exact unit_smul_eq_smul a (Units.mk0 k h)
@@ -439,11 +437,11 @@ local notation "σ" => spectrum R
 local notation "↑ₐ" => algebraMap R A
 
 theorem apply_mem_spectrum [Nontrivial R] (φ : F) (a : A) : φ a ∈ σ a := by
-  have h : ↑ₐ (φ a) - a ∈ RingHom.ker (φ : A →+* R) := by
-    simp only [RingHom.mem_ker, map_sub, RingHom.coe_coe, AlgHomClass.commutes,
+  have h : ↑ₐ (φ a) - a ∈ RingHom.ker (.ofClass φ) := by
+    simp only [RingHom.mem_ker, map_sub, RingHom.coe_ofClass, AlgHomClass.commutes,
       Algebra.algebraMap_self, RingHom.id_apply, sub_self]
   simp only [spectrum.mem_iff, ← mem_nonunits_iff,
-    coe_subset_nonunits (RingHom.ker_ne_top (φ : A →+* R)) h]
+    coe_subset_nonunits (RingHom.ker_ne_top (.ofClass φ)) h]
 
 end CommRing
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The L-function of a Dirichlet character does not vanish on Re(s) ≥ 1
 
@@ -22,8 +19,8 @@ As a consequence, we have the corresponding statement for the Riemann ζ functio
 `riemannZeta_ne_zero_of_one_le_re` (which does not require `s ≠ 1`, since the junk value at `s = 1`
 happens to be non-zero).
 
-These results are prerequisites for the **Prime Number Theorem** and
-**Dirichlet's Theorem** on primes in arithmetic progressions.
+These results are prerequisites for the *Prime Number Theorem* and
+*Dirichlet's Theorem* on primes in arithmetic progressions.
 
 Using the functional equation, these results are extended to the left half-plane in
 `LFunction_eq_zero_iff_of_re_nonpos` and `riemannZeta_eq_zero_iff_of_re_nonpos`, excluding negative
@@ -176,7 +173,7 @@ private lemma F_differentiable (B : BadChar N) : Differentiable ℂ B.F := by
   rcases ne_or_eq s 1 with hs | rfl
   · exact B.F_differentiableAt_of_ne hs
   -- now need to deal with `s = 1`
-  refine (analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt ?_ ?_).differentiableAt
+  refine (analyticAt_of_eventually_nhdsNE_differentiableAt_of_continuousAt ?_ ?_).differentiableAt
   · filter_upwards [self_mem_nhdsWithin] with t ht
     exact B.F_differentiableAt_of_ne ht
   -- now reduced to showing *continuity* at s = 1
@@ -330,7 +327,7 @@ lemma LFunctionTrivChar_isBigO_near_one_horizontal :
       convert (LFunctionTrivChar_residue_one (N := N)).comp (f := fun w ↦ 1 + w) ?_ using 1
       · simp only [Function.comp_def, add_sub_cancel_left]
       · simpa only [tendsto_iff_comap, Homeomorph.coe_addLeft, add_zero, map_le_iff_le_comap] using
-          ((Homeomorph.addLeft (1 : ℂ)).map_punctured_nhds_eq 0).le
+          ((Homeomorph.addLeft (1 : ℂ)).map_nhdsNE_eq 0).le
     exact (isBigO_mul_iff_isBigO_div eventually_mem_nhdsWithin).mp <| H.isBigO_one ℂ
   exact (isBigO_comp_ofReal_nhds_ne this).mono <| nhdsGT_le_nhdsNE 0
 
@@ -452,21 +449,21 @@ theorem rootNumber_ne_zero (hχ : χ.IsPrimitive) : rootNumber χ ≠ 0 := by
 theorem norm_gaussSum_inv (ψ : AddChar (ZMod N) ℂ) : ‖gaussSum χ⁻¹ ψ‖ = ‖gaussSum χ ψ‖ := by
   simp [gaussSum_inv_eq_conj]
 
-/-- **The root number of a primitive Dirichlet character has absolute value one.** -/
+/-- *The root number of a primitive Dirichlet character has absolute value one.* -/
 theorem norm_rootNumber (hχ : χ.IsPrimitive) : ‖rootNumber χ‖ = 1 := by
   have : ‖rootNumber χ‖ = ‖rootNumber χ⁻¹‖ := by simp [rootNumber, -pow_ite, χ.norm_gaussSum_inv]
   have : ‖rootNumber χ‖ * ‖rootNumber χ⁻¹‖ = 1 := by
     simp [← norm_mul, rootNumber_mul_rootNumber_inv hχ]
   nlinarith [norm_nonneg (rootNumber χ)]
 
-/-- **The Gauss sum of a primitive Dirichlet character has absolute value `√N`.** -/
+/-- *The Gauss sum of a primitive Dirichlet character has absolute value `√N`.* -/
 theorem norm_gaussSum_stdAddChar (hχ : χ.IsPrimitive) :
     ‖gaussSum χ ZMod.stdAddChar‖ = .sqrt N := by
   suffices ‖gaussSum χ ZMod.stdAddChar‖ / .sqrt N = ‖rootNumber χ‖ by grind [norm_rootNumber]
   simp [rootNumber, -pow_ite, norm_natCast_cpow_of_pos, NeZero.pos, Real.sqrt_eq_rpow]
 
-/-- **The zeros of a primitive Dirichlet `L`-function in the closed left half-plane `re s ≤ 0`
-are exactly those of its archimedean Gamma factor**, with the sole exception
+/-- *The zeros of a primitive Dirichlet `L`-function in the closed left half-plane `re s ≤ 0`
+are exactly those of its archimedean Gamma factor*, with the sole exception
 of `s = 0` for the trivial character. -/
 theorem LFunction_eq_zero_iff_of_re_nonpos (hχ : χ.IsPrimitive) {s : ℂ} (hs : s.re ≤ 0) :
     LFunction χ s = 0 ↔ χ.gammaFactor s = 0 ∧ (N ≠ 1 ∨ s ≠ 0):= by
@@ -482,7 +479,7 @@ theorem LFunction_eq_zero_iff_of_re_nonpos (hχ : χ.IsPrimitive) {s : ℂ} (hs 
     completedLFunction_ne_zero_of_one_le_re]
   <;> grind [cpow_eq_zero_iff, Nat.cast_eq_zero, sub_re, one_re, inv_eq_one, sub_ne_zero]
 
-/-- **The zeros of `ζ` in the closed left half-plane `re s ≤ 0` are exactly the trivial ones**. -/
+/-- *The zeros of `ζ` in the closed left half-plane `re s ≤ 0` are exactly the trivial ones*. -/
 theorem _root_.riemannZeta_eq_zero_iff_of_re_nonpos {s : ℂ} (hs : s.re ≤ 0) :
     riemannZeta s = 0 ↔ ∃ n : ℕ, s = -2 * (n + 1) := by
   rw [← LFunction_modOne_eq (χ := 1), LFunction_eq_zero_iff_of_re_nonpos

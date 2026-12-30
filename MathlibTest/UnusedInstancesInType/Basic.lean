@@ -3,6 +3,9 @@ module
 public meta import Lean.Elab.Command
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Basic definitions used for testing the unused instances in type linters. The definitions here "use"
 instances in a straightforward way.

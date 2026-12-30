@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Order.Monoid.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The integers form a linear ordered group
 

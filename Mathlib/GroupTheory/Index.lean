@@ -12,10 +12,7 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.SetTheory.Cardinal.NatCard
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Order.Interval.Set.Nat
 
 /-!
 # Index of a Subgroup

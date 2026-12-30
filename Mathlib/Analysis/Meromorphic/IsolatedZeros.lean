@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Principles of Isolated Zeros and Identity Principles for Meromorphic Functions
 
@@ -76,7 +73,7 @@ constant zero, then its zero set is discrete within its domain of meromorphicity
 theorem _root_.MeromorphicOn.codiscreteWithin_setOfPred_ne_zero (h₁f : MeromorphicOn f U)
     (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) :
     ∀ᶠ x in codiscreteWithin U, f x ≠ 0 := by
-  filter_upwards [h₁f.analyticAt_mem_codiscreteWithin,
+  filter_upwards [h₁f.eventually_codiscreteWithin_analyticAt,
     h₁f.codiscreteWithin_setOfPred_meromorphicOrderAt_eq_zero_or_top] with x h₁x h₂x
   have := h₂f x h₂x.1
   simp_all [← h₁x.analyticOrderAt_eq_zero, h₁x.meromorphicOrderAt_eq]
@@ -135,7 +132,7 @@ theorem eventually_nhdsSet_eventuallyEq_codiscreteWithin (hf : MeromorphicOn f U
   use {x | f =ᶠ[𝓝[≠] x] g}
   simp only [Set.mem_ofPred_eq, imp_self, implies_true, and_true]
   constructor
-  · apply isOpen_setOfPred_eventually_nhdsWithin
+  · apply isOpen_setOfPred_eventually_nhdsNE
   · intro x hx
     rw [Set.mem_ofPred]
     exact eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin (hf x hx) (hg x hx) hx (hU x hx) h

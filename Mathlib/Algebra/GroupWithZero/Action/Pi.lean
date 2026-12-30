@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.GroupWithZero.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pi instances for multiplicative actions with zero
 

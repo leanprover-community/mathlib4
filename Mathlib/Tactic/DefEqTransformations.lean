@@ -8,9 +8,6 @@ module
 public meta import Lean.Elab.Tactic.Conv.Basic
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Tactics that transform types into definitionally equal types
 
 This module defines a standard wrapper that can be used to create tactics that

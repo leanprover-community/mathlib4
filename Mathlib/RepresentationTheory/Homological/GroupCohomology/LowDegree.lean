@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 public import Mathlib.RepresentationTheory.Invariants
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The low-degree cohomology of a `k`-linear `G`-representation
 
@@ -443,7 +440,7 @@ theorem coboundaries₁_ext {f₁ f₂ : coboundaries₁ A} (h : ∀ g : G, f₁
 
 variable (A) in
 lemma coboundaries₁_le_cocycles₁ : coboundaries₁ A ≤ cocycles₁ A := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact d₀₁_apply_mem_cocycles₁ x
 
 variable (A) in
@@ -477,7 +474,7 @@ theorem coboundaries₂_ext {f₁ f₂ : coboundaries₂ A} (h : ∀ g h : G, f�
 
 variable (A) in
 lemma coboundaries₂_le_cocycles₂ : coboundaries₂ A ≤ cocycles₂ A := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact d₁₂_apply_mem_cocycles₂ x
 
 variable (A) in

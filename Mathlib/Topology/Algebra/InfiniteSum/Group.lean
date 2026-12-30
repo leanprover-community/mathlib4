@@ -12,9 +12,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Cauchy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite sums and products in topological groups
 
@@ -79,7 +76,7 @@ theorem HasProd.update [L.LeAtTop] (hf : HasProd f a₁ L) (b : β) [DecidableEq
   by_cases h : b' = b
   · rw [h, update_self]
     simp
-  · simp only [h, update_of_ne, ite_false, Ne, one_mul, not_false_iff]
+  · simp [h, Ne]
 
 @[to_additive]
 theorem Multipliable.update [L.LeAtTop] (hf : Multipliable f L) (b : β) [DecidableEq β] (a : α) :
@@ -200,9 +197,9 @@ section IsUniformGroup
 
 variable [UniformSpace α]
 
-/-- The **Cauchy criterion** for infinite products, also known as the **Cauchy convergence test** -/
-@[to_additive /-- The **Cauchy criterion** for infinite sums, also known as the
-**Cauchy convergence test** -/]
+/-- The *Cauchy criterion* for infinite products, also known as the *Cauchy convergence test* -/
+@[to_additive /-- The *Cauchy criterion* for infinite sums, also known as the
+*Cauchy convergence test* -/]
 theorem multipliable_iff_cauchySeq_finset [CommMonoid α] [CompleteSpace α] {f : β → α} :
     Multipliable f ↔ CauchySeq fun s : Finset β ↦ ∏ b ∈ s, f b :=
   cauchy_map_iff_exists_tendsto.symm
@@ -249,7 +246,7 @@ theorem cauchySeq_finset_iff_tprod_vanishing :
       rw [← prod_subtype_map_embedding fun _ _ ↦ by rfl]
       apply hs
       simp_rw [Finset.mem_map]
-      rintro _ ⟨b, -, rfl⟩
+      rintro - ⟨b, -, rfl⟩
       exact hts b.prop
     · exact tprod_eq_one_of_not_multipliable ht ▸ mem_of_mem_nhds ho
   · obtain ⟨s, hs⟩ := vanish _ he
@@ -375,7 +372,6 @@ theorem Multipliable.tendsto_cofinite_one (hf : Multipliable f) : Tendsto f cofi
 theorem Multipliable.hasFiniteMulSupport_of_discreteTopology
     {α : Type*} [CommGroup α] [TopologicalSpace α] [DiscreteTopology α]
     {β : Type*} (f : β → α) (h : Multipliable f) : HasFiniteMulSupport f :=
-  haveI : IsTopologicalGroup α := ⟨⟩
   h.tendsto_cofinite_one (discreteTopology_iff_singleton_mem_nhds.mp ‹_› 1)
 
 @[to_additive]

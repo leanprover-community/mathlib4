@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 
 import Mathlib.FieldTheory.Finiteness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinal of the general linear group over finite rings
 
@@ -131,7 +128,7 @@ theorem card_GL_field :
 /-- The cardinal of the special linear group over a finite field. -/
 theorem card_SL_field [NeZero n] :
     Nat.card (SpecialLinearGroup (Fin n)  𝔽) = (∏ i : Fin n, (q ^ n - q ^ (i : ℕ))) / (q - 1) := by
-  simp [card_SL, card_GL_field, Nat.card_units]
+  simp [card_SL, card_GL_field, Nat.card_units, Nat.card_eq_fintype_card]
 
 end field
 

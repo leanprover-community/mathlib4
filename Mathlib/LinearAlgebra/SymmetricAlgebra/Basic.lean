@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric Algebras
 
@@ -102,7 +99,7 @@ R-algebra homomorphism from `SymmetricAlgebra R M` to `A`. -/
 def lift : (M →ₗ[R] A) ≃ (SymmetricAlgebra R M →ₐ[R] A) :=
   let equiv : (TensorAlgebra R M →ₐ[R] A) ≃
     {f : TensorAlgebra R M →ₐ[R] A //
-      TensorAlgebra.symRingCon R M ≤ RingCon.ker (f : TensorAlgebra R M →+* A)} :=
+      TensorAlgebra.symRingCon R M ≤ RingCon.ker f.toRingHom} :=
       (Equiv.subtypeUnivEquiv fun h _ _ h' ↦ ?_).symm
   (TensorAlgebra.lift R).trans <| equiv.trans <| RingCon.liftₐEquiv (symRingCon R M)
 where finally
@@ -112,7 +109,6 @@ where finally
 
 variable (f : M →ₗ[R] A)
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma lift_ι_apply (a : M) : lift f (ι R M a) = f a := by
   simp [lift, ι, algHom, RingCon.liftₐEquiv]

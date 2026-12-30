@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pivots of a matrix
 
@@ -160,7 +157,7 @@ theorem rank_eq (hA : A.IsPivotedBy l) : A.rank = #{i | l i ≠ ⊤} := by
   calc #{i | l i ≠ ⊤}
       = (A.submatrix Subtype.val g).rank := by
         rw [rank_of_det_ne_zero hdet, Fintype.card_subtype]
-    _ ≤ A.rank := rank_submatrix_le A Subtype.val g
+    _ ≤ A.rank := rank_submatrix_le_of_finite_width A Subtype.val g
 
 end IsPivotedBy
 

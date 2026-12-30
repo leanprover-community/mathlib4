@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submodules of presheaves of modules
 
@@ -138,7 +135,7 @@ instance : CompleteLattice M.Submodule where
       map f := by
         simp_rw [Submodule.comap_iInf, le_iInf₂_iff]
         intro N hN
-        refine iInf₂_le_of_le _ hN (N.map _) }
+        exact iInf₂_le_of_le _ hN (N.map _) }
   isGLB_sInf _ :=
     ⟨fun N hN _ ↦ iInf₂_le N hN, fun _ hb X ↦ le_iInf₂ fun _ hN ↦ hb hN X⟩
   bot.obj := ⊥

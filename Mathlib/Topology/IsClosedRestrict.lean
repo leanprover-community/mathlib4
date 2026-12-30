@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Maps.Proper.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Restriction of a closed compact set in a product space to a set of coordinates
 
 We show that the image of a compact closed set `s` in a product `Π i : ι, α i` by
@@ -115,7 +112,7 @@ lemma image_snd_preimageImageRestrict [∀ i, TopologicalSpace (α i)] :
     mem_image, mem_preimage, Subtype.exists, exists_and_left, Prod.exists, Prod.mk.injEq,
     exists_and_right, exists_eq_right, Subtype.mk.injEq, exists_prop]
   constructor
-  · rintro ⟨y, _, z, hz_mem, _, hzx⟩
+  · rintro ⟨y, -, z, hz_mem, -, hzx⟩
     exact ⟨z, hz_mem, hzx⟩
   · rintro ⟨z, hz_mem, hzx⟩
     exact ⟨Sᶜ.domRestrict z, mem_image_of_mem Sᶜ.domRestrict hz_mem, z, hz_mem,

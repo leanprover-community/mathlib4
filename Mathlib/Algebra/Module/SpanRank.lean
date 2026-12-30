@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.RingTheory.Finiteness.Ideal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimum Cardinality of generating set of a submodule
 
@@ -274,6 +271,11 @@ lemma spanRank_sup_le_sum_spanRank {p q : Submodule R M} :
   obtain ⟨sq, ⟨hq₁, rfl⟩⟩ := exists_span_set_card_eq_spanRank q
   exact ⟨sp ∪ sq, ⟨hp₁ ▸ hq₁ ▸ (Cardinal.mk_union_le sp sq), span_union sp sq⟩⟩
 
+lemma FG.spanFinrank_sup_le {p q : Submodule R M} (hp : p.FG) (hq : q.FG) :
+    (p ⊔ q).spanFinrank ≤ p.spanFinrank + q.spanFinrank := by
+  simpa [hp.spanRank_eq_spanFinrank, hq.spanRank_eq_spanFinrank, ← Nat.cast_add,
+    (hp.sup hq).spanRank_eq_spanFinrank] using spanRank_sup_le_sum_spanRank (p := p) (q := q)
+
 lemma spanFinrank_eq_zero_iff_eq_bot {p : Submodule R M} (h : p.FG) :
     p.spanFinrank = 0 ↔ p = ⊥ := by
   refine ⟨fun heq ↦ ?_, fun h ↦ by simp [h]⟩
@@ -400,17 +402,17 @@ lemma Ideal.lift_spanRank_map_le (f : R →+* T) (I : Ideal R) :
   exact mem_map_of_mem f hr
 
 lemma Ideal.lift_spanRank_map_eq_of_ringEquiv (f : R ≃+* T) (I : Ideal R) :
-    Cardinal.lift.{u} (I.map (f : R →+* T)).spanRank = Cardinal.lift.{v} I.spanRank := by
-  apply (I.lift_spanRank_map_le (f : R →+* T)).antisymm
+    Cardinal.lift.{u} (I.map f.toRingHom).spanRank = Cardinal.lift.{v} I.spanRank := by
+  apply (I.lift_spanRank_map_le f.toRingHom).antisymm
   nth_rw 1 [← Ideal.map_of_equiv f (I := I)]
-  exact Ideal.lift_spanRank_map_le (f.symm : T →+* R) _
+  exact Ideal.lift_spanRank_map_le f.symm.toRingHom _
 
 lemma Ideal.spanRank_map_le (f : R →+* S) (I : Ideal R) : (I.map f).spanRank ≤ I.spanRank := by
   simpa using I.lift_spanRank_map_le f
 
 @[simp]
 lemma Ideal.spanRank_map_eq_of_ringEquiv (f : R ≃+* S) (I : Ideal R) :
-    (I.map (f : R →+* S)).spanRank = I.spanRank := by
+    (I.map f.toRingHom).spanRank = I.spanRank := by
   simpa using I.lift_spanRank_map_eq_of_ringEquiv f
 
 lemma Ideal.spanFinrank_map_le_of_fg (f : R →+* T) {I : Ideal R} (hI : I.FG) :
@@ -421,7 +423,7 @@ lemma Ideal.spanFinrank_map_le_of_fg (f : R →+* T) {I : Ideal R} (hI : I.FG) :
 
 @[simp]
 lemma Ideal.spanFinrank_map_eq_of_ringEquiv (f : R ≃+* T) (I : Ideal R) :
-    (I.map (f : R →+* T)).spanFinrank = I.spanFinrank := by
+    (I.map f.toRingHom).spanFinrank = I.spanFinrank := by
   rw [Submodule.spanFinrank, Submodule.spanFinrank, ← Cardinal.toNat_lift.{u, v},
     ← Cardinal.toNat_lift.{v, u}, I.lift_spanRank_map_eq_of_ringEquiv f]
 

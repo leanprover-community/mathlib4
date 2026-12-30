@@ -12,9 +12,6 @@ import Mathlib.Algebra.MvPolynomial.Variables
 import Mathlib.Data.Multiset.Fintype
 import Mathlib.RingTheory.AdjoinRoot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results about coefficients of polynomials being integral
 
@@ -66,7 +63,7 @@ open scoped TensorProduct in
 lemma isIntegral_coeff_of_dvd (p : R[X]) (q : S[X]) (hp : p.Monic) (hq : q.Monic)
     (H : q ∣ p.map (algebraMap R S)) (i : ℕ) : IsIntegral R (q.coeff i) := by
   nontriviality S
-  obtain ⟨T, _, _, _, _, _, hqT⟩ := hq.exists_splits_map
+  obtain ⟨T, _, _, -, _, _, hqT⟩ := hq.exists_splits_map
   algebraize [(algebraMap S T).comp (algebraMap R S)]
   refine (isIntegral_algHom_iff (IsScalarTower.toAlgHom R S T)
     (FaithfulSMul.algebraMap_injective S _)).mp ?_
@@ -209,7 +206,7 @@ theorem MvPolynomial.isIntegral_iff_isIntegral_coeff.{w} {σ : Type w} {f : MvPo
       exact this (f := g) (RingHom.IsIntegralElem.of_map
         (g := (rename ((↑) : f.vars → σ)).toRingHom) (rename_injective _ Subtype.val_injective)
         (.of_comp (f := (killCompl (f := ((↑) : f.vars → σ)) Subtype.val_injective).toRingHom) <| by
-        simp only [AlgHom.toRingHom_eq_coe, algebraMap_def, RingHom.coe_coe, hg]
+        simp only [algebraMap_def, AlgHom.coe_toRingHom, hg]
         convert
           H.map
             ((rename Subtype.val).comp

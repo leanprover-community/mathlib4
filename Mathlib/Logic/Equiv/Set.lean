@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Function
 
 import Batteries.Tactic.SeqFocus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalences and sets
 
@@ -66,7 +63,7 @@ alias _root_.Equiv.Set.congr_symm_apply := equivOfEq_symm_apply
 end Set
 
 namespace Equiv
-variable {α β : Type*}
+variable {α β γ δ : Type*}
 
 theorem range_eq_univ (e : α ≃ β) : range e = univ := EquivLike.range_eq_univ e
 
@@ -276,7 +273,7 @@ theorem union_symm_apply_right {α} {s t : Set α} [DecidablePred fun x => x ∈
 
 /-- A singleton set is equivalent to a `PUnit` type. -/
 protected def singleton {α} (a : α) : ({a} : Set α) ≃ PUnit.{u} :=
-  ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton _⟩, fun ⟨x, h⟩ => by
+  ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton_self _⟩, fun ⟨x, h⟩ => by
     subst x
     rfl, fun ⟨⟩ => rfl⟩
 
@@ -590,6 +587,45 @@ theorem ofLeftInverse'_eq_ofInjective {α β : Type*} (f : α → β) (f_inv : �
     (hf : LeftInverse f_inv f) : ofLeftInverse' f f_inv hf = ofInjective f hf.injective := by
   ext
   simp
+
+/-- If two functions are injective and have the same range, the corresponding equivalence between
+the domains. -/
+noncomputable def ofInjectiveRange (f : α → γ) (g : β → γ) (h₁ : Injective f) (h₂ : Injective g)
+    (h : range f = range g) : α ≃ β :=
+  ((ofInjective f h₁).trans (Equiv.cast (congrArg _ h))).trans
+    (ofInjective g h₂).symm
+
+@[simp] lemma ofInjectiveRange_symm {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : range f = range g) :
+    (ofInjectiveRange f g h₁ h₂ h).symm = ofInjectiveRange g f h₂ h₁ h.symm := by
+  ext
+  simp [ofInjectiveRange, ← Equiv.cast_symm, Equiv.cast_apply]
+
+@[simp] lemma ofInjectiveRange_self {f : α → γ} (h : Injective f) :
+    ofInjectiveRange f f h h rfl = Equiv.refl _ := by
+  simp [ofInjectiveRange]
+
+@[simp] lemma ofInjectiveRange_trans {f₁ : α → δ} {f₂ : β → δ} {f₃ : γ → δ} (h₁ : Injective f₁)
+    (h₂ : Injective f₂) (h₃ : Injective f₃) (h₁₂ : range f₁ = range f₂)
+    (h₂₃ : range f₂ = range f₃) :
+    (ofInjectiveRange f₁ f₂ h₁ h₂ h₁₂).trans (ofInjectiveRange f₂ f₃ h₂ h₃ h₂₃) =
+      ofInjectiveRange f₁ f₃ h₁ h₃ (h₁₂.trans h₂₃) := by
+  ext
+  simp [ofInjectiveRange]
+
+lemma map_ofInjectiveRange_apply {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : Set.range f = Set.range g) (x : α) :
+    g (ofInjectiveRange f g h₁ h₂ h x) = f x := by
+  simp only [ofInjectiveRange, Equiv.coe_trans, comp_apply,
+    Equiv.ofInjective_apply, Equiv.cast_apply]
+  rw [Equiv.apply_ofInjective_symm h₂]
+  simp [h]
+
+@[simp] lemma comp_ofInjectiveRange {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : Set.range f = Set.range g) :
+    g ∘ ofInjectiveRange f g h₁ h₂ h = f := by
+  ext
+  simp [map_ofInjectiveRange_apply]
 
 protected theorem set_forall_iff {α β} (e : α ≃ β) {p : Set α → Prop} :
     (∀ a, p a) ↔ ∀ a, p (e ⁻¹' a) :=

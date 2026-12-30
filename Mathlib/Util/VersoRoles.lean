@@ -11,8 +11,6 @@ public meta import Mathlib.Tactic.Linter.Style -- To silence `defsWithUnderscore
 
 import Mathlib.Tactic.Linter.Header -- Since this file is imported by `Mathlib.Init`.
 
-set_option doc.verso true
-
 /-!
 # Verso docstring roles
 
@@ -81,7 +79,7 @@ end Mathlib.VersoRoles
 A link to a URL.
 
 The code literal contains the target, which is also used as the link text, as
-in {lit}`` {url}`https://leanprover.org` ``.
+in {lit}`` {url}`https://example.com` ``.
 -/
 @[doc_role]
 def url (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inline ElabInline) := do
@@ -130,7 +128,7 @@ emitted when the key is not found in {lit}`docs/references.bib`.
 
 TODO: this performs an O(n) lookup of bibliographic entries for every reference appearing in each
 docstring. For potential optimization, see:
-https://github.com/leanprover-community/mathlib4/pull/44135/changes#r4258754031
+{url}`https://github.com/leanprover-community/mathlib4/pull/44135/changes#r4258754031`
 -/
 @[doc_role]
 def cite (key : StrLit) (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inline ElabInline) := do

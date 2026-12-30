@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Alternating.Curry
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 public import Mathlib.Order.Hom.PowersetCard
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exterior Algebras
 

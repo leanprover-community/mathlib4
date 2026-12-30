@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.Data.Set.Image
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete categories
 
@@ -334,7 +331,7 @@ end Discrete
 lemma Discrete.forall {α : Type*} {p : Discrete α → Prop} :
     (∀ (a : Discrete α), p a) ↔ ∀ (a' : α), p ⟨a'⟩ := by
   rw [iff_iff_eq, discreteEquiv.forall_congr_left]
-  simp only [discreteEquiv, Equiv.symm_mk, Equiv.coe_fn_mk]
+  simp [discreteEquiv]
 
 @[simp]
 lemma Discrete.exists {α : Type*} {p : Discrete α → Prop} :

@@ -40,8 +40,8 @@ so we could deduce the facts here from an equivalence `HopfAlgCat R ≌ Hopf (Mo
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Hopf_algebra>
-* [C. Kassel, _Quantum Groups_ (§III.3)][Kassel1995]
+* {url}`https://en.wikipedia.org/wiki/Hopf_algebra`
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§III.3)
 -/
 
 public section
@@ -114,7 +114,7 @@ lemma sum_mul_antipode_eq_smul (repr : Repr R a ι) :
       counit (R := R) a • 1 := by
   rw [sum_mul_antipode_eq_algebraMap_counit, Algebra.smul_def, mul_one]
 
-@[simp] lemma counit_antipode (a : A) : counit (R := R) (antipode R a) = counit a := by
+@[simp] lemma counit_antipode (a : A) : counit (R := R) (antipode R a) = counit a :=
   calc
         counit (antipode R a)
     _ = counit (∑ i ∈ (ℛ R a).index, (ℛ R a).left i * antipode R ((ℛ R a).right i)) := by
