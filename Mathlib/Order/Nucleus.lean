@@ -96,6 +96,15 @@ lemma map_inf : n (x ⊓ y) = n x ⊓ n y :=
 @[ext] lemma ext {m n : Nucleus X} (h : ∀ a, m a = n a) : m = n :=
   DFunLike.ext m n h
 
+/-- `id` as a `Nucleus`. -/
+protected def id : Nucleus X where
+  toInfHom := InfHom.id X
+  idempotent' := by simp
+  le_apply' := by simp
+
+instance : Inhabited (Nucleus X) :=
+  ⟨Nucleus.id⟩
+
 instance : PartialOrder (Nucleus X) := .lift (⇑) DFunLike.coe_injective
 
 @[simp, norm_cast] lemma coe_le_coe : ⇑m ≤ n ↔ m ≤ n := .rfl
@@ -124,10 +133,7 @@ instance : SemilatticeInf (Nucleus X) :=
 
 /-- The smallest nucleus is the identity. -/
 instance instBot : OrderBot (Nucleus X) where
-  bot.toFun x := x
-  bot.idempotent' := by simp
-  bot.le_apply' := by simp
-  bot.map_inf' := by simp
+  bot := Nucleus.id
   bot_le n _ := n.le_apply
 
 @[simp, norm_cast] lemma coe_bot : ⇑(⊥ : Nucleus X) = id := rfl
