@@ -182,8 +182,10 @@ lemma of_mono_bounded (f : ℕ → α) {a : α} {m : ℕ} (ham : ∀ n ≥ m, |f
     (hnm : ∀ n ≥ m, f n ≤ f n.succ) : IsCauSeq abs f :=
   (of_decreasing_bounded (-f) (a := a) (m := m) (by simpa using ham) <| by simpa using hnm).of_neg
 
-lemma geo_series [Nontrivial β] (x : β) (hx1 : abv x < 1) :
+lemma geo_series (x : β) (hx1 : abv x < 1) :
     IsCauSeq abv fun n ↦ ∑ m ∈ range n, x ^ m := by
+  cases subsingleton_or_nontrivial β
+  · simpa only [Subsingleton.elim _ (0 : β)] using const (0 : β)
   have hx1' : abv x ≠ 1 := fun h ↦ by simp [h] at hx1
   refine of_abv ?_
   simp only [abv_pow abv, geom_sum_eq hx1']
