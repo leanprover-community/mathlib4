@@ -113,7 +113,7 @@ theorem measurableSet_Ici [ClosedIciTopology X] : MeasurableSet (Ici a) :=
 theorem nullMeasurableSet_Ici [ClosedIciTopology X] : NullMeasurableSet (Ici a) μ :=
   measurableSet_Ici.nullMeasurableSet
 
-@[simp, measurability]
+@[to_dual existing, simp, measurability]
 theorem measurableSet_Iic [ClosedIicTopology X] : MeasurableSet (Iic a) :=
   isClosed_Iic.measurableSet
 
@@ -688,6 +688,7 @@ instance (priority := 100) ContinuousInf.measurableInf₂ [SecondCountableTopolo
 
 end Lattice
 
+@[to_dual]
 lemma measurableSet_bddAbove_range [LinearOrder X] [OrderTopology X] [SecondCountableTopology X]
     {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
     MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} := by
@@ -696,7 +697,7 @@ lemma measurableSet_bddAbove_range [LinearOrder X] [OrderTopology X] [SecondCoun
     simp [this]
   have A : ∀ (i : ι) (c : X), MeasurableSet {x | f i x ≤ c} := by
     intro i c
-    exact measurableSet_le (hf i) measurable_const
+    exact hf i measurableSet_Iic
   have B : ∀ (c : X), MeasurableSet {x | ∀ i, f i x ≤ c} := by
     intro c
     rw [ofPred_forall]
@@ -916,12 +917,6 @@ theorem aemeasurable_restrict_of_antitoneOn {μ : Measure Y}
   aemeasurable_restrict_of_monotoneOn (X := Xᵒᵈ) hs hf
 
 end Monotone
-
-omit [HereditarilyLindelofSpace X] in
-lemma measurableSet_bddBelow_range [SecondCountableTopology X] {ι} [Countable ι] {f : ι → δ → X}
-    (hf : ∀ i, Measurable (f i)) :
-    MeasurableSet {b | BddBelow (range (fun i ↦ f i b))} :=
-  measurableSet_bddAbove_range (X := Xᵒᵈ) hf
 
 end LinearOrder
 
