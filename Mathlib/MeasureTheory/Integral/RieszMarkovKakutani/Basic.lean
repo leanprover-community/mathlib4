@@ -25,7 +25,7 @@ literature.
 
 ## References
 
-* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 @[expose] public section
@@ -35,7 +35,7 @@ noncomputable section
 open Set Function TopologicalSpace CompactlySupportedContinuousMap
   MeasureTheory
 
-open scoped BoundedContinuousFunction NNReal ENNReal CompactlySupported
+open scoped NNReal CompactlySupported
 
 variable {X : Type*} [TopologicalSpace X]
 variable (Λ : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0)

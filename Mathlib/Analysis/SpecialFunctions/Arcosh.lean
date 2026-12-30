@@ -47,9 +47,7 @@ arcosh, arccosh, argcosh, acosh
 
 noncomputable section
 
-open Function Set
-
-open scoped Topology
+open Set
 
 namespace Real
 

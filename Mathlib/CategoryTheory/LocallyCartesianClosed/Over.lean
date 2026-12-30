@@ -47,11 +47,9 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category
-
 namespace ChosenPullbacksAlong
 
-open CartesianMonoidalCategory MonoidalCategory
+open CartesianMonoidalCategory
 
 variable {C : Type u₁} [Category.{v₁} C]
 
@@ -93,7 +91,7 @@ def cartesianMonoidalCategoryOver [ChosenPullbacks C] (X : C) :
 
 namespace Over
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable [ChosenPullbacks C] {X : C}
 
@@ -268,7 +266,8 @@ end ChosenPullbacksAlong
 
 section ToOver
 
-open ChosenPullbacksAlong CartesianMonoidalCategory MonoidalCategory
+open ChosenPullbacksAlong CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [CartesianMonoidalCategory C]
 

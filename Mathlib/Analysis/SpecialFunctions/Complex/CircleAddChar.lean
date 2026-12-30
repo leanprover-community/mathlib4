@@ -26,8 +26,6 @@ the imports of that file.
 
 open Complex Function
 
-open scoped Real
-
 /-- The canonical map from the additive to the multiplicative circle, as an `AddChar`. -/
 noncomputable def AddCircle.toCircleAddChar {T : ℝ} : AddChar (AddCircle T) Circle where
   toFun := toCircle

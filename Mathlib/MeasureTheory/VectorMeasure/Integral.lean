@@ -690,10 +690,6 @@ theorem integral_dirac' [MeasurableSpace X] [CompleteSpace G] {a : X} {v : F}
     (hfm : StronglyMeasurable f) :
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = B (f a) v := by
   borelize E
-  have : IsFiniteMeasure ((dirac a v).transpose B).variation := by
-    have : ‖B.flip v‖ₑ • Measure.dirac a = ‖B.flip v‖₊ • Measure.dirac a := rfl
-    simp only [transpose_dirac, variation_dirac, this]
-    infer_instance
   calc
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = ∫ᵛ _, f a ∂[B; VectorMeasure.dirac a v] := by
       apply integral_congr_ae
@@ -705,10 +701,6 @@ theorem integral_dirac' [MeasurableSpace X] [CompleteSpace G] {a : X} {v : F}
 theorem integral_dirac [MeasurableSpace X] [MeasurableSingletonClass X] [CompleteSpace G]
     {a : X} {v : F} :
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = B (f a) v := by
-  have : IsFiniteMeasure ((dirac a v).transpose B).variation := by
-    have : ‖B.flip v‖ₑ • Measure.dirac a = ‖B.flip v‖₊ • Measure.dirac a := rfl
-    simp only [transpose_dirac, variation_dirac, this]
-    infer_instance
   calc
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = ∫ᵛ _, f a ∂[B; VectorMeasure.dirac a v] := by
       apply integral_congr_ae
@@ -880,7 +872,7 @@ theorem integral_map_equiv {β} [MeasurableSpace β] (e : X ≃ᵐ β) (f : β �
     ∫ᵛ y, f y ∂[B; μ.map e] = ∫ᵛ x, f (e x) ∂[B; μ] :=
   e.measurableEmbedding.integral_map_vectorMeasure
 
-/-- **Lebesgue dominated convergence theorem** provides sufficient conditions under which almost
+/-- *Lebesgue dominated convergence theorem* provides sufficient conditions under which almost
   everywhere convergence of a sequence of functions implies the convergence of their integrals.
   We could weaken the condition `bound_integrable` to require
   `HasFiniteIntegral bound μ.variation` instead (i.e. not requiring that `bound` is

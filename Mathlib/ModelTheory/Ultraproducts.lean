@@ -34,7 +34,7 @@ universe u v
 
 variable {α : Type*} (M : α → Type*) (u : Ultrafilter α)
 
-open FirstOrder Filter
+open Filter
 
 namespace FirstOrder
 
@@ -149,7 +149,7 @@ theorem realize_formula_cast {β : Type*} (φ : L.Formula β) (x : β → ∀ a,
   simp_rw [Formula.Realize, ← boundedFormula_realize_cast φ x, iff_eq_eq]
   exact congr rfl (Subsingleton.elim _ _)
 
-/-- **Łoś's Theorem**: A sentence is true in an ultraproduct if and only if the set of structures
+/-- *Łoś's Theorem*: A sentence is true in an ultraproduct if and only if the set of structures
 it is true in is in the ultrafilter. -/
 theorem sentence_realize (φ : L.Sentence) :
     (u : Filter α).Product M ⊨ φ ↔ ∀ᶠ a : α in u, M a ⊨ φ := by
@@ -157,7 +157,7 @@ theorem sentence_realize (φ : L.Sentence) :
   rw [← realize_formula_cast φ, iff_eq_eq]
   exact congr rfl (Subsingleton.elim _ _)
 
-nonrec instance Product.instNonempty : Nonempty ((u : Filter α).Product M) :=
+instance Product.instNonempty : Nonempty ((u : Filter α).Product M) :=
   letI : ∀ a, Inhabited (M a) := fun _ => Classical.inhabited_of_nonempty'
   inferInstance
 

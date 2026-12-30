@@ -190,8 +190,6 @@ inductive WalkingReflexivePair : Type where
   | one
   deriving DecidableEq, Inhabited
 
-open WalkingReflexivePair
-
 namespace WalkingReflexivePair
 
 -- Don't generate unnecessary `sizeOf_spec` lemma which the `simpNF` linter will complain about.
@@ -635,8 +633,6 @@ end
 end Limits
 
 namespace Limits
-
-open WalkingReflexivePair
 
 variable {C : Type u} [Category.{v} C]
 

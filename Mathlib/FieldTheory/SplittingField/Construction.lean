@@ -42,8 +42,6 @@ namespace Polynomial
 
 variable [Field K] [Field L]
 
-open Polynomial
-
 section SplittingField
 
 open scoped Classical in

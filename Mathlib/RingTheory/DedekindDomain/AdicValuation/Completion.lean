@@ -31,7 +31,7 @@ dedekind domain, dedekind ring, adic valuation, completion
 
 noncomputable section
 
-open WithZero Multiplicative IsDedekindDomain
+open WithZero IsDedekindDomain
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K S : Type*} [Field K] [CommSemiring S]
   [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
@@ -70,7 +70,7 @@ end Notation
 
 namespace adicCompletion
 
-open UniformSpace MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀ Filter Topology Valuation
+open MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀ Valuation
 
 /-- `adicCompletion.toCompletion` and `adicCompletion.ofCompletion` as an equivalence. -/
 @[simps]
@@ -502,6 +502,6 @@ theorem adicCompletionIntegers.mem_units_iff_valued_eq_one {a : (v.adicCompletio
     a ∈ (v.adicCompletionIntegers K).units ↔ Valued.v a.val = 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦
      ⟨h.le, by simp [mem_adicCompletionIntegers, inv_le_one_iff₀, h.symm.le]⟩⟩
-  convert! isUnit_iff_valued_eq_one.1 (Submonoid.unitsEquivIsUnitSubmonoid _ ⟨_, h⟩).property
+  exact isUnit_iff_valued_eq_one.1 (Submonoid.unitsEquivIsUnitSubmonoid _ ⟨_, h⟩).property
 
 end IsDedekindDomain.HeightOneSpectrum

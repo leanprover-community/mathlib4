@@ -31,8 +31,6 @@ variable {R : Type*} [CommRing R]
 
 namespace Ideal
 
-open Submodule
-
 open scoped Pointwise
 
 section CommRing

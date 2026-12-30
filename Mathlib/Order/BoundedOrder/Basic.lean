@@ -469,8 +469,6 @@ end Nontrivial
 
 section Bool
 
-open Bool
-
 instance Bool.instBoundedOrder : BoundedOrder Bool where
   top := true
   le_top := Bool.le_true

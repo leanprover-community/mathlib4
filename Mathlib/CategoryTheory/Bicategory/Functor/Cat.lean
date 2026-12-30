@@ -20,7 +20,7 @@ universe w v v' u u'
 
 namespace CategoryTheory
 
-open Bicategory
+open scoped Bicategory
 
 namespace Pseudofunctor
 

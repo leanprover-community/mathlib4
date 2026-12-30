@@ -17,7 +17,8 @@ neighborhood homomorphism.
 
 @[expose] public section
 
-open Set Filter Function Topology Pointwise
+open Set Filter Function Topology
+open scoped Pointwise
 
 variable {G : Type*}
 
@@ -174,7 +175,7 @@ lemma MonoidHom.isOpenQuotientMap_of_isQuotientMap {A : Type*} [Group A]
       · rintro ⟨y, hyU, hyx⟩
         apply Set.mem_iUnion_of_mem (x⁻¹ * y)
         simp_all
-      · rintro ⟨_, ⟨k, rfl⟩, _, ⟨(hk : φ k = 1), rfl⟩, hx⟩
+      · rintro ⟨-, ⟨k, rfl⟩, -, ⟨(hk : φ k = 1), rfl⟩, hx⟩
         use x * k, hx
         rw [map_mul, hk, mul_one]
 

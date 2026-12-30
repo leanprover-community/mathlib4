@@ -32,7 +32,7 @@ A typeclass cannot mediate this notation while keeping the elaborated term synta
 abstracted away. Instead, `↧` guesses the relevant `of` function from the expected type `FooCat ..`,
 and in particular assumes it is named `FooCat.of`.
 
-We further assume of `FooCat.of` that the carrier is its **last explicit argument**. This
+We further assume of `FooCat.of` that the carrier is its *last explicit argument*. This
 covers both categories whose `of` is the structure constructor (`CommRingCat.of R`) and
 parameterised categories, where the parameters come first (`ModuleCat.of R M`): in the latter case
 the leading explicit arguments are elaborated as `_` and solved by unification with the expected

@@ -33,7 +33,7 @@ public section
 
 namespace Polynomial.Chebyshev
 
-open Real Polynomial Finset
+open Real Finset
 open Complex (exp I)
 
 private lemma exp_sub_one_ne_zero {n : ℕ} {k : ℤ} (hn : n ≠ 0) (hk : ¬ (2 * n : ℤ) ∣ k) :

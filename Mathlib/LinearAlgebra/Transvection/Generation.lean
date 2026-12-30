@@ -56,7 +56,7 @@ public section
 
 namespace LinearEquiv
 
-open Module.End Module MulAction Submodule LinearMap
+open Module Submodule LinearMap
 
 open scoped Pointwise
 
@@ -312,7 +312,7 @@ private theorem exists_dual_of_fixedReduce_ne_smul
     contrapose! he
     obtain ⟨a, ha⟩ :=
       LinearMap.exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent h.ne' he
-    refine ⟨a, fun x ↦ by
+    exact ⟨a, fun x ↦ by
       simp [← coe_toLinearMap, ha, Subring.smul_def]⟩
   obtain ⟨v, hu⟩ := this
   -- We lift `v` to `u : V`.

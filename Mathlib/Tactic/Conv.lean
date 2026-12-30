@@ -118,7 +118,7 @@ syntax (name := dischargeConv) "discharge" (" => " tacticSeq)? : conv
 /-- Use `refine` in `conv` mode. -/
 macro (name := refineConv) "refine " e:term : conv => `(conv| tactic => refine $e)
 
-open Elab Tactic
+open Elab
 /--
 The command `#conv tac => e` will run a conv tactic `tac` on `e`, and display the resulting
 expression (discarding the proof).
