@@ -1427,7 +1427,7 @@ public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
-import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindChow
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindChow
 public import Mathlib.AlgebraicGeometry.Artinian
 public import Mathlib.AlgebraicGeometry.Birational.Birational
 public import Mathlib.AlgebraicGeometry.Birational.BirationalMap
