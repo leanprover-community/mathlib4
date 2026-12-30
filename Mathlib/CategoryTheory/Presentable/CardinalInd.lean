@@ -356,11 +356,10 @@ lemma isCardinalFilteredGenerator_essImage_ι :
     exact ObjectProperty.isCardinalPresentable_of_fullSubcategory _ _ (by dsimp; infer_instance)
   exists_colimitsOfShape P := by
     obtain ⟨J, _, _, F, ι, ⟨h⟩⟩ := P.exists_presentation
-    exact ⟨J, inferInstance, inferInstance,
-    ⟨{diag := F ⋙ CardinalInd.ι
-      ι :=
-        { app j := ObjectProperty.homMk (ι.app j)
-          naturality _ _ f := by ext : 1; simp [dsimp% ι.naturality f] }
+    exact ⟨J, inferInstance, inferInstance, ⟨{
+      diag := F ⋙ CardinalInd.ι
+      ι.app j := ObjectProperty.homMk (ι.app j)
+      ι.naturality _ _ f := by ext : 1; simp [dsimp% ι.naturality f]
       isColimit := isColimitOfReflects (ObjectProperty.ι _) h
       prop_diag_obj _ := Functor.obj_mem_essImage _ _ }⟩⟩
 
