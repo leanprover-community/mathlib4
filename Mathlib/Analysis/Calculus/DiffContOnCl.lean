@@ -17,7 +17,7 @@ this property and prove basic facts about this predicate.
 
 public section
 
-open Set Filter Metric
+open Set Metric
 
 open scoped Topology
 

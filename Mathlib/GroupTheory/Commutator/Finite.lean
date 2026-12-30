@@ -36,7 +36,7 @@ theorem commutator_pi_pi_of_finite {η : Type*} [Finite η] {Gs : η → Type*} 
     all_goals
       rw [le_pi_iff]
       intro j _hj
-      rintro _ ⟨x, hx, rfl⟩
+      rintro - ⟨x, hx, rfl⟩
       by_cases h : j = i
       · subst h
         simpa using hx
@@ -78,7 +78,7 @@ lemma card_commutatorSet_closureCommutatorRepresentatives :
 lemma card_commutator_closureCommutatorRepresentatives :
     Nat.card (commutator (closureCommutatorRepresentatives G)) = Nat.card (commutator G) := by
   rw [commutator_eq_closure G, ← image_commutatorSet_closureCommutatorRepresentatives, ←
-    MonoidHom.map_closure, ← commutator_eq_closure]
+    map_closure, ← commutator_eq_closure]
   exact Nat.card_congr (Equiv.Set.image _ _ (subtype_injective _))
 
 variable [Finite (commutatorSet G)]

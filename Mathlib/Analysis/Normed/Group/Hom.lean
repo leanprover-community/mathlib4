@@ -31,7 +31,7 @@ theory of `SeminormedAddGroupHom` and we specialize to `NormedAddGroupHom` when 
 
 noncomputable section
 
-open NNReal
+open scoped NNReal
 
 -- TODO: migrate to the new morphism / morphism_class style
 /-- A morphism of seminormed abelian groups is a bounded group homomorphism. -/
@@ -691,6 +691,10 @@ theorem mem_range (v : V₂) : v ∈ f.range ↔ ∃ w, f w = v := Iff.rfl
 @[simp]
 theorem mem_range_self (v : V₁) : f v ∈ f.range :=
   ⟨v, rfl⟩
+
+@[simp]
+theorem range_id : (id V).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem comp_range : (g.comp f).range = AddSubgroup.map g.toAddMonoidHom f.range := by
   unfold range

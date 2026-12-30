@@ -24,7 +24,7 @@ that are already right associated.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta
 open CategoryTheory
 
 namespace Mathlib.Tactic.Reassoc

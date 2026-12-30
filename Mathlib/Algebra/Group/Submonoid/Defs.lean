@@ -232,7 +232,7 @@ instance : Top (Submonoid M) :=
 @[to_additive /-- The trivial `AddSubmonoid` `{0}` of an `AddMonoid` `M`. -/]
 instance : Bot (Submonoid M) :=
   ⟨{  carrier := {1}
-      one_mem' := Set.mem_singleton 1
+      one_mem' := Set.mem_singleton_self 1
       mul_mem' := fun ha hb => by
         push _ ∈ _ at *
         rw [ha, hb, mul_one] }⟩
@@ -310,8 +310,6 @@ end Submonoid
 namespace MonoidHom
 
 variable [MulOneClass N]
-
-open Submonoid
 
 /-- The submonoid of elements `x : M` such that `f x = g x` -/
 @[to_additive /-- The additive submonoid of elements `x : M` such that `f x = g x` -/]

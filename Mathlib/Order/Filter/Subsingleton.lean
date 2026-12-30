@@ -80,6 +80,9 @@ theorem subsingleton_iff_exists_singleton_mem [Nonempty α] : l.Subsingleton ↔
 /-- A subsingleton filter on a nonempty type is less than or equal to `pure a` for some `a`. -/
 alias ⟨Subsingleton.exists_le_pure, _⟩ := subsingleton_iff_exists_le_pure
 
+theorem Subsingleton.eq_pure {a : α} (hl : l.Subsingleton) (ha : pure a ≤ l) : l = pure a := by
+  rcases subsingleton_iff_bot_or_pure.mp hl with rfl | ⟨b, rfl⟩ <;> simp_all
+
 lemma Subsingleton.isCountablyGenerated (hl : l.Subsingleton) : IsCountablyGenerated l := by
   rcases subsingleton_iff_bot_or_pure.1 hl with rfl | ⟨x, rfl⟩
   · exact isCountablyGenerated_bot

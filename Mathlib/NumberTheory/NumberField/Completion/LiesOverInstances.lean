@@ -23,8 +23,6 @@ public section
 
 namespace NumberField.LiesOver
 
-open InfinitePlace
-
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (v : InfinitePlace K) (w : InfinitePlace L)
 variable [w.LiesOver v]
 

@@ -114,7 +114,7 @@ Every bounded absolute value on `ℚ` is equivalent to a `p`-adic absolute value
 /-- The real-valued `AbsoluteValue` corresponding to the p-adic norm on `ℚ`. -/
 noncomputable def padic (p : ℕ) [Fact p.Prime] : AbsoluteValue ℚ ℝ where
   toFun x := (padicNorm p x : ℝ)
-  map_mul' := by simp only [padicNorm.mul, Rat.cast_mul, forall_const]
+  map_mul' := by simp
   nonneg' x := cast_nonneg.mpr <| padicNorm.nonneg x
   eq_zero' _ :=
     ⟨fun H ↦ padicNorm.zero_of_padicNorm_eq_zero <| cast_eq_zero.mp H,
@@ -169,8 +169,6 @@ lemma is_prime_of_minimal_nat_zero_lt_and_lt_one : p.Prime := by
 
 -- ## Step 3: if p does not divide m, then f m = 1
 
-open Real
-
 include hp0 hp1 hmin bdd in
 /-- A natural number not divisible by `p` has absolute value 1. -/
 lemma eq_one_of_not_dvd {m : ℕ} (hpm : ¬ p ∣ m) : f m = 1 := by
@@ -181,7 +179,7 @@ lemma eq_one_of_not_dvd {m : ℕ} (hpm : ¬ p ∣ m) : f m = 1 := by
   obtain ⟨a, b, bezout⟩ : IsCoprime (p ^ k : ℤ) (m ^ k) :=
     is_prime_of_minimal_nat_zero_lt_and_lt_one hp0 hp1 hmin
       |>.coprime_iff_not_dvd |>.mpr hpm |>.isCoprime |>.pow
-  have le_half {x} (hx0 : 0 < x) (hx1 : x < 1) (hxM : x ≤ M) : x ^ k < 1 / 2 := by
+  have le_half {x} (hx0 : 0 < x) (hx1 : x < 1) (hxM : x ≤ M) : x ^ k < 1 / 2 :=
     calc
     x ^ k = x ^ (k : ℝ) := (rpow_natCast x k).symm
     _ < x ^ M.logb (1 / 2) := by
@@ -232,14 +230,14 @@ theorem equiv_padic_of_bounded :
   refine ⟨p, ⟨inferInstance, t⁻¹, inv_pos.mpr ht, fun n ↦ ?_⟩, fun q ⟨hq, heq⟩ ↦ ?_⟩
   · rcases eq_or_ne n 0 with rfl | hn
     · simp [ht.ne']
-    · rcases Nat.exists_eq_pow_mul_and_not_dvd hn p hp.ne_one with ⟨_, m, hpm, rfl⟩
+    · rcases Nat.exists_eq_pow_mul_and_not_dvd hn p hp.ne_one with ⟨-, m, hpm, rfl⟩
       have := (padicNorm.nat_eq_one_iff m).mpr hpm
       simp_all [← rpow_natCast, ← rpow_mul, mul_comm t, mul_inv_cancel_right₀ ht.ne',
         eq_one_of_not_dvd bdd hp0 hp1 hmin hpm]
   · by_contra! hpq
     apply hq.elim.ne_one
     rw [ne_comm, ← Nat.coprime_primes hp hq.elim, hp.coprime_iff_not_dvd] at hpq
-    rcases heq with ⟨_, _, heq⟩
+    rcases heq with ⟨_, -, heq⟩
     simpa [eq_one_of_not_dvd bdd hp0 hp1 hmin hpq] using heq q
 
 end Non_archimedean
@@ -440,7 +438,7 @@ end Archimedean
 ### The main result
 -/
 
-/-- **Ostrowski's Theorem**: every absolute value (with values in `ℝ`) on `ℚ` is equivalent
+/-- *Ostrowski's Theorem*: every absolute value (with values in `ℝ`) on `ℚ` is equivalent
 to either the standard absolute value or a `p`-adic absolute value for a prime `p`. -/
 theorem equiv_real_or_padic (f : AbsoluteValue ℚ ℝ) (hf_nontriv : f.IsNontrivial) :
     f ≈ real ∨ ∃! p, ∃ (_ : Fact p.Prime), f ≈ (padic p) := by

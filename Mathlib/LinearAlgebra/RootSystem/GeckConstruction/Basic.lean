@@ -47,7 +47,7 @@ We comment on these as follows:
 3. This construction takes a root system with base as input and is implemented here.
 
 There seems to be no known construction of a Lie algebra from a root system without first choosing
-a base: https://mathoverflow.net/questions/495434/
+a base: {url}`https://mathoverflow.net/questions/495434/`
 -/
 
 @[expose] public section

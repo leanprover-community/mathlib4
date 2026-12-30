@@ -25,7 +25,7 @@ that the range of a dense functor is a strong generator.
 
 ## References
 
-* https://ncatlab.org/nlab/show/dense+subcategory
+* {url}`https://ncatlab.org/nlab/show/dense+subcategory`
 -/
 
 @[expose] public section
@@ -33,8 +33,6 @@ that the range of a dense functor is a strong generator.
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
-
-open Limits Opposite ConcreteCategory
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   {C' : Type u₃} [Category.{v₃} C']

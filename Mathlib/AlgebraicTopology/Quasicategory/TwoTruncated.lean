@@ -35,7 +35,8 @@ edges and triangles in a 2-truncated simplicial set.
 
 @[expose] public section
 
-open CategoryTheory SimplicialObject.Truncated
+open CategoryTheory
+open scoped SimplicialObject.Truncated
 
 namespace SSet.Truncated
 open Edge CompStruct

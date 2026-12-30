@@ -30,7 +30,8 @@ public section
 
 namespace MeasureTheory.Dieudonne
 
-open Cardinal Order Set
+open Order Set
+open scoped Cardinal
 
 variable {α : Type*} {s : Set α} [LinearOrder α] [WellFoundedLT α] [h₀ : Fact (cof α ≠ ℵ₀)]
 include h₀

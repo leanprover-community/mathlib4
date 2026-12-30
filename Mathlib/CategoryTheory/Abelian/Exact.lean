@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Adam Topaz, Johan Commelin, Jakob von Raumer
+Authors: Julia Himmel, Adam Topaz, Johan Commelin, Jakob von Raumer
 -/
 module
 
@@ -223,7 +223,7 @@ end Functor
 
 namespace Functor
 
-open Limits Abelian
+open Abelian
 
 variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]
 variable [Abelian A] [Abelian B]
@@ -235,7 +235,7 @@ variable [L.PreservesZeroMorphisms]
 variable (hL : ∀ (S : ShortComplex A), S.Exact → (S.map L).Exact)
 include hL
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- A functor which preserves exactness preserves monomorphisms. -/
 theorem preservesMonomorphisms_of_map_exact : L.PreservesMonomorphisms where

@@ -53,7 +53,7 @@ lemma Commute.pow_add_mul_le_add_pow_of_sq_nonneg (Hcomm : Commute a b) (ha : 0 
         apply Commute.pow_add_mul_le_add_pow_of_sq_nonneg <;> assumption
       _ = (a + b) ^ (n + 3) := by simp [pow_succ', mul_assoc]
 
-/-- **Bernoulli's inequality**. This version works for semirings but requires
+/-- *Bernoulli's inequality*. This version works for semirings but requires
 additional hypotheses `0 ≤ a ^ 2` and `0 ≤ (1 + a) ^ 2`. -/
 lemma one_add_mul_le_pow_of_sq_nonneg (Hsq : 0 ≤ a ^ 2) (Hsq' : 0 ≤ (1 + a) ^ 2) (H : 0 ≤ 2 + a)
     (n : ℕ) : 1 + n * a ≤ (1 + a) ^ n := by
@@ -101,11 +101,11 @@ lemma one_add_le_pow_of_two_add_nonneg [Semiring R] [LinearOrder R] [IsOrderedRi
 section LinearOrderedRing
 variable [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {a : R} {n : ℕ}
 
-/-- **Bernoulli's inequality** for `n : ℕ`, `-2 ≤ a`. -/
+/-- *Bernoulli's inequality* for `n : ℕ`, `-2 ≤ a`. -/
 lemma one_add_mul_le_pow (H : -2 ≤ a) (n : ℕ) : 1 + n * a ≤ (1 + a) ^ n :=
   one_add_le_pow_of_two_add_nonneg (neg_le_iff_add_nonneg'.mp H) n
 
-/-- **Bernoulli's inequality** reformulated to estimate `a^n`. -/
+/-- *Bernoulli's inequality* reformulated to estimate `a^n`. -/
 lemma one_add_mul_sub_le_pow (H : -1 ≤ a) (n : ℕ) : 1 + n * (a - 1) ≤ a ^ n := by
   have : -2 ≤ a - 1 := by
     rwa [← one_add_one_eq_two, neg_add, ← sub_eq_add_neg, sub_le_sub_iff_right]

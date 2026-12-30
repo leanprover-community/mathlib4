@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -29,8 +29,6 @@ We provide the following results:
 universe v u v₁ v₂ v₃ u₁ u₂ u₃
 
 noncomputable section
-
-open CategoryTheory
 
 open CategoryTheory.Limits
 
@@ -130,7 +128,7 @@ section ZeroObject
 
 variable [HasZeroObject C] [HasZeroObject D]
 
-open ZeroObject
+open scoped ZeroObject
 
 variable [HasZeroMorphisms C] [HasZeroMorphisms D] (F : C ⥤ D)
 

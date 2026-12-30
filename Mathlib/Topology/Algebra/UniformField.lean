@@ -36,9 +36,9 @@ type class and the main results are the instances `UniformSpace.Completion.Field
 
 noncomputable section
 
-open uniformity Topology
+open scoped Topology
 
-open Set UniformSpace UniformSpace.Completion Filter
+open Set UniformSpace Filter
 
 variable (K : Type*) [Field K] [UniformSpace K]
 
@@ -118,7 +118,6 @@ theorem coe_inv (x : K) : (x : hat K)⁻¹ = ((x⁻¹ : K) : hat K) := by
 variable [IsUniformAddGroup K]
 
 theorem mul_hatInv_cancel {x : hat K} (x_ne : x ≠ 0) : x * hatInv x = 1 := by
-  have : T1Space (hat K) := T2Space.t1Space
   let f := fun x : hat K => x * hatInv x
   let c := (fun (x : K) => (x : hat K))
   change f x = 1
@@ -133,7 +132,7 @@ theorem mul_hatInv_cancel {x : hat K} (x_ne : x ≠ 0) : x * hatInv x = 1 := by
   have fxclo : f x ∈ closure (f '' c '' {0}ᶜ) := mem_closure_image cont clo
   have : f '' c '' {0}ᶜ ⊆ {1} := by
     rw [image_image]
-    rintro _ ⟨z, z_ne, rfl⟩
+    rintro - ⟨z, z_ne, rfl⟩
     rw [mem_singleton_iff]
     rw [mem_compl_singleton_iff] at z_ne
     dsimp [f]
@@ -143,8 +142,8 @@ theorem mul_hatInv_cancel {x : hat K} (x_ne : x ≠ 0) : x * hatInv x = 1 := by
   rwa [closure_singleton, mem_singleton_iff] at fxclo
 
 instance instField : Field (hat K) where
-  mul_inv_cancel := fun x x_ne => by simp only [Inv.inv, ite_eq_right x_ne, mul_hatInv_cancel x_ne]
-  inv_zero := by simp only [Inv.inv, ite_true]
+  mul_inv_cancel := fun x x_ne => by simp [Inv.inv, ite_eq_right x_ne, mul_hatInv_cancel x_ne]
+  inv_zero := by simp [Inv.inv]
   -- TODO: use a better defeq
   nnqsmul := _
   nnqsmul_def := fun _ _ => rfl
@@ -205,7 +204,7 @@ theorem IsUniformInducing.completableTopField
   refine CompletableTopField.mk (fun F F_cau inf_F => ?_)
   rw [← IsUniformInducing.cauchy_map_iff hf] at F_cau ⊢
   have h_comm : (f ∘ fun x => x⁻¹) = (fun x => x⁻¹) ∘ f := by
-    ext; simp only [Function.comp_apply, map_inv₀]
+    ext; simp
   rw [Filter.map_comm h_comm]
   apply CompletableTopField.nice _ F_cau
   rw [← Filter.push_pull', ← map_zero f, ← hf.isInducing.nhds_eq_comap, inf_F, Filter.map_bot]

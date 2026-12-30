@@ -48,7 +48,7 @@ is obtained by removing `x (l.pred _)` from the walk.
 
 ## References
 
-* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
+* {cite "moss-2020"}[S. Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 open scoped Finset
@@ -57,7 +57,8 @@ open scoped Finset
 
 universe u
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 open scoped Simplicial
 
@@ -369,7 +370,7 @@ lemma strictMono_φ : StrictMono (φ x hd) := by
   · exact Prod.lt_of_lt_of_le (by simp) (by simp)
   · rw [φ_of_gt _ _ _ (by grind), φ_of_gt _ _ _ (by grind)]
     #adaptation_note /--
-    Before https://github.com/leanprover/lean4/pull/14727, `rw [Fin.lt_def]` was unnecessary
+    Before {url}`https://github.com/leanprover/lean4/pull/14727`, `rw [Fin.lt_def]` was unnecessary
     -/
     exact hx' (by rw [Fin.lt_def]; grind)
 

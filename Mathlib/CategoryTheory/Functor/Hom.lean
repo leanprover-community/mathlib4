@@ -19,8 +19,6 @@ universe v u
 
 open Opposite
 
-open CategoryTheory
-
 namespace CategoryTheory.Functor
 
 variable (C : Type u) [Category.{v} C]
