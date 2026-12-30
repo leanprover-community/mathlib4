@@ -48,6 +48,7 @@ lemma descShortComplex_triangleOfSESδ :
       (Functor.commShiftIso Q 1).hom.app S.X₁ := by
   simp [triangleOfSESδ]
 
+@[reassoc]
 lemma triangleOfSESδ_liftShortComplex :
     triangleOfSESδ hS ≫ (Q.map (CochainComplex.mappingCocone.liftShortComplex S))⟦(1 : ℤ)⟧' =
       Q.map (CochainComplex.mappingCocone.triangle S.g).mor₃ ≫
