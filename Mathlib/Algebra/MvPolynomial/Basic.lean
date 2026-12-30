@@ -760,6 +760,12 @@ theorem X_ne_zero [Nontrivial R] (s : σ) :
   simp only [coeff_X_same, ne_eq, one_ne_zero, not_false_eq_true]
 
 @[simp]
+lemma X_pow_ne_zero [Nontrivial R] (s : σ) (n : ℕ) : X (R := R) s ^ n ≠ 0 := by
+  rw [ne_zero_iff]
+  use Finsupp.single s n
+  classical simp [coeff_X_pow]
+
+@[simp]
 theorem support_eq_empty {p : MvPolynomial σ R} : p.support = ∅ ↔ p = 0 := by simp [support]
 
 @[simp]
