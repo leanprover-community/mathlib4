@@ -337,6 +337,10 @@ theorem circlePath_apply (c : ℂ) (R : ℝ) (t : unitInterval) :
     circlePath c R t = circleMap c R (2 * π * t) :=
   rfl
 
+theorem circlePath_mem_sphere' (c : ℂ) (R : ℝ) (t : unitInterval) :
+    circlePath c R t ∈ sphere c |R| := by
+  simp
+
 theorem circlePath_half (c : ℂ) (R : ℝ) : circlePath c R unitInterval.half = c - R := by
   rw [circlePath_apply, unitInterval.coe_half, ← circleMap_pi]
   ring_nf
@@ -371,7 +375,7 @@ theorem conj_circlePath (c : ℂ) (R : ℝ) (t : unitInterval) :
 /-- The image of `(0, 1]` under `circlePath c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
 theorem image_circlePath_Ioc (c : ℂ) (R : ℝ) : circlePath c R '' Ioc 0 1 = sphere c |R| := by
-  refine (image_subset_range _ _).trans (range_subset_iff.2 (fun _ ↦ circleMap_mem_sphere' c R _))
+  refine (image_subset_range _ _).trans (range_subset_iff.2 (circlePath_mem_sphere' c R))
     |>.antisymm ?_
   rw [← image_circleMap_Ioc]
   rintro _ ⟨θ, ⟨h₀, h₁⟩, rfl⟩
@@ -383,7 +387,7 @@ theorem image_circlePath_Ioc (c : ℂ) (R : ℝ) : circlePath c R '' Ioc 0 1 = s
 /-- The range of `circlePath c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
 theorem range_circlePath (c : ℂ) (R : ℝ) : range (circlePath c R) = sphere c |R| :=
-  (range_subset_iff.2 (fun _ ↦ circleMap_mem_sphere' c R _)).antisymm <|
+  (range_subset_iff.2 (circlePath_mem_sphere' c R)).antisymm <|
     (image_circlePath_Ioc c R).symm.trans_subset (image_subset_range _ _)
 
 theorem Set.Countable.preimage_circlePath {s : Set ℂ} (hs : s.Countable) (c : ℂ) (hR : R ≠ 0) :
@@ -394,7 +398,7 @@ theorem Set.Countable.preimage_circlePath {s : Set ℂ} (hs : s.Countable) (c : 
 theorem continuous_circlePath_inv (hw : w ∉ sphere c |R|) :
     Continuous fun t ↦ (circlePath c R t - w)⁻¹ := by
   have (t : unitInterval) : circlePath c R t - w ≠ 0 :=
-    sub_ne_zero.2 (ne_of_mem_of_not_mem (circleMap_mem_sphere' c R _) hw)
+    sub_ne_zero.2 (ne_of_mem_of_not_mem (circlePath_mem_sphere' c R t) hw)
   fun_prop
 
 /-- If `R ≠ 0`, then `circlePath c R` is a simple closed path: it only meets itself at its
