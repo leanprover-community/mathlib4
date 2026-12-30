@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Segments in vector spaces
@@ -48,6 +49,7 @@ section SMul
 variable (𝕜) [SMul 𝕜 E] {s : Set E} {x y : E}
 
 /-- Segments in a vector space. Denoted as `[x -[𝕜] y]` within the `Convex` namespace. -/
+@[wikidata Q166154]
 def segment (x y : E) : Set E :=
   { z : E | ∃ a b : 𝕜, 0 ≤ a ∧ 0 ≤ b ∧ a + b = 1 ∧ a • x + b • y = z }
 
@@ -247,7 +249,7 @@ theorem image_openSegment (f : E →ᵃ[𝕜] F) (a b : E) :
 @[simp]
 theorem vadd_segment [AddTorsor G E] [VAddCommClass G E E] (a : G) (b c : E) :
     a +ᵥ [b -[𝕜] c] = [a +ᵥ b -[𝕜] a +ᵥ c] :=
-  #adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12286/
+  #adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12286/`
   we didn't need this `let` statement. -/
   let : AddTorsor E E := AddGroup.instAddTorsor E
   image_segment 𝕜 ⟨_, LinearMap.id, fun _ _ => vadd_comm _ _ _⟩ b c
@@ -255,7 +257,7 @@ theorem vadd_segment [AddTorsor G E] [VAddCommClass G E E] (a : G) (b c : E) :
 @[simp]
 theorem vadd_openSegment [AddTorsor G E] [VAddCommClass G E E] (a : G) (b c : E) :
     a +ᵥ openSegment 𝕜 b c = openSegment 𝕜 (a +ᵥ b) (a +ᵥ c) :=
-  #adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12286/
+  #adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12286/`
   we didn't need this `let` statement. -/
   let : AddTorsor E E := AddGroup.instAddTorsor E
   image_openSegment 𝕜 ⟨_, LinearMap.id, fun _ _ => vadd_comm _ _ _⟩ b c

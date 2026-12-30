@@ -17,7 +17,9 @@ In this file, we introduce morphisms which allow to study the commutation of lim
 with colimits.
 
 In the case of an uncurried functor `F : J × K ⥤ C` there is always a
-morphism $`\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)` (see `colimitLimitToLimitColimit`).
+morphism
+$`\operatorname{colim}_k \lim_j F(j,k) → \lim_j \operatorname{colim}_k F(j, k)`
+(see `colimitLimitToLimitColimit`).
 While it is not usually an isomorphism, with additional hypotheses on `J` and `K` it may be,
 in which case we say that "colimits commute with limits".
 
@@ -66,7 +68,7 @@ variable [HasLimitsOfShape J C]
 variable [HasColimitsOfShape K C]
 
 /-- The universal morphism
-$`\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)`.
+$`\operatorname{colim}_k \lim_j F(j,k) → \lim_j \operatorname{colim}_k F(j, k)`.
 -/
 noncomputable def colimitLimitToLimitColimit :
     colimit (curry.obj (Prod.swap K J ⋙ F) ⋙ lim) ⟶ limit (curry.obj F ⋙ colim) :=

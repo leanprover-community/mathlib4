@@ -66,7 +66,8 @@ lemma ruzsa_covering_mul (hA : A.Finite) (hB : B.Finite) (hB₀ : B.Nonempty)
   lift A to Finset G using hA
   lift B to Finset G using hB
   classical
-  obtain ⟨F, hFA, hF, hAF⟩ := Finset.ruzsa_covering_mul hB₀ (by simpa [← Finset.coe_mul] using hK)
-  exact ⟨F, by norm_cast; simp [*]⟩
+  obtain ⟨F, hFA, hF, hAF⟩ := Finset.ruzsa_covering_mul hB₀
+    (by simpa [← Finset.coe_mul, Nat.card_eq_fintype_card] using hK)
+  exact ⟨F, by norm_cast; simp [Nat.card_eq_fintype_card, *]⟩
 
 end Set

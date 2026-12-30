@@ -10,9 +10,6 @@ public import Mathlib.Order.Interval.Finset.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Signed distance in a locally finite linear order
 
