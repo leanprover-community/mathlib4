@@ -331,12 +331,6 @@ noncomputable def fullyFaithfulι : (ι : C ⥤ CardinalInd C κ).FullyFaithful 
   Functor.FullyFaithful.ofCompFaithful
     (.ofIso (fullyFaithfulShrinkYoneda C) (ιCompInclusion C κ).symm)
 
-instance : (ι : C ⥤ CardinalInd C κ).Faithful :=
-  (fullyFaithfulι C κ).faithful
-
-instance : (ι : C ⥤ CardinalInd C κ).Full :=
-  (fullyFaithfulι C κ).full
-
 instance : PreservesLimitsOfSize.{w₁, w₂} (CardinalInd.ι : C ⥤ CardinalInd C κ) where
   preservesLimitsOfShape {J _} :=
     have := preservesLimitsOfShape_of_natIso (J := J) (ιCompInclusion C κ).symm
