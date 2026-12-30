@@ -84,6 +84,9 @@ and `R` is the coefficient ring. -/
 def MvPowerSeries (σ : Type*) (R : Type*) :=
   (σ →₀ ℕ) → R
 
+/-- Constructor for multivariate formal power series. -/
+def MvPowerSeries.mk {σ : Type*} {R : Type*} (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
+
 namespace MvPowerSeries
 
 open Finsupp
@@ -137,9 +140,6 @@ def coeff (n : σ →₀ ℕ) : MvPowerSeries σ R →ₗ[R] R :=
 
 theorem coeff_apply (f : MvPowerSeries σ R) (d : σ →₀ ℕ) : coeff d f = f d :=
   rfl
-
-/-- Constructor for multivariate formal power series. -/
-def mk (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
 
 @[simp]
 theorem coeff_mk (f : (σ →₀ ℕ) → R) (n : σ →₀ ℕ) : coeff n (mk f) = f n :=
@@ -217,7 +217,7 @@ instance : AddMonoidWithOne (MvPowerSeries σ R) where
 
 instance : Mul (MvPowerSeries σ R) :=
   letI := Classical.decEq σ
-  ⟨fun φ ψ n => ∑ p ∈ antidiagonal n, coeff p.1 φ * coeff p.2 ψ⟩
+  ⟨fun φ ψ ↦ .mk fun n ↦ ∑ p ∈ antidiagonal n, coeff p.1 φ * coeff p.2 ψ⟩
 
 theorem coeff_mul [DecidableEq σ] :
     coeff n (φ * ψ) = ∑ p ∈ antidiagonal n, coeff p.1 φ * coeff p.2 ψ := by
@@ -513,7 +513,7 @@ variable {S T : Type*} [AddMonoid R] [AddMonoid S] [AddMonoid T] (f : R →+ S) 
 /-- The additive map between multivariate formal power series obtained by applying an additive
 map `f : R →+ S` to each coefficient. -/
 def mapAddMonoidHom : MvPowerSeries σ R →+ MvPowerSeries σ S where
-  toFun φ n := f (φ n)
+  toFun φ := .mk fun n ↦ f (φ n)
   map_zero' := funext fun _ => f.map_zero
   map_add' _ _ := funext fun _ => f.map_add _ _
 
@@ -888,7 +888,7 @@ def toMvPowerSeries : MvPolynomial σ R → MvPowerSeries σ R :=
 instance coeToMvPowerSeries : Coe (MvPolynomial σ R) (MvPowerSeries σ R) :=
   ⟨toMvPowerSeries⟩
 
-theorem coe_def : (φ : MvPowerSeries σ R) = fun n => φ.coeff n :=
+theorem coe_def : (φ : MvPowerSeries σ R) = .mk (φ.coeff ·) :=
   rfl
 
 @[simp]
