@@ -36,8 +36,6 @@ Bernoulli polynomials are defined using `bernoulli`, the Bernoulli numbers.
 
 noncomputable section
 
-open Nat Polynomial
-
 open Nat Finset
 
 namespace Polynomial

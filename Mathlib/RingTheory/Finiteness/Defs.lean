@@ -34,8 +34,6 @@ finite generation in the group theory folder.
 
 assert_not_exists Module.Basis Ideal.radical Matrix Subalgebra
 
-open Function (Surjective)
-
 namespace Submodule
 
 variable {R : Type*} {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]

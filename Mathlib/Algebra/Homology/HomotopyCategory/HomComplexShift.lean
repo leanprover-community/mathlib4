@@ -35,7 +35,7 @@ appearing in the introduction of
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory Category Preadditive
 
 universe v u
 

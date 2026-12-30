@@ -23,7 +23,7 @@ public section
 
 namespace CategoryTheory
 
-open Preadditive Limits
+open Limits
 
 namespace Pretriangulated
 

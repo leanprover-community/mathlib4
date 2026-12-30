@@ -78,7 +78,6 @@ lemma inner_mapIncl_mapIncl (E' : Submodule 𝕜 E) (F' : Submodule 𝕜 F) (x y
     inner 𝕜 (mapIncl E' F' x) (mapIncl E' F' y) = inner 𝕜 x y :=
   inner_map_map E'.subtypeₗᵢ F'.subtypeₗᵢ x y
 
-open scoped ComplexOrder
 open Module
 
 /-- This holds in any inner product space, but we need this to set up the instance.

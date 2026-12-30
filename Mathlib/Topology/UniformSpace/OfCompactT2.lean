@@ -28,7 +28,7 @@ uniform space, uniform continuity, compact space
 
 @[expose] public section
 
-open Filter UniformSpace Set
+open Filter Set
 
 open scoped Topology SetRel
 

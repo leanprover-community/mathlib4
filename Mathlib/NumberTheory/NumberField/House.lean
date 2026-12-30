@@ -32,7 +32,7 @@ namespace NumberField
 
 noncomputable section
 
-open Module.Free Module canonicalEmbedding Matrix Finset
+open canonicalEmbedding Finset
 
 attribute [local instance] Matrix.seminormedAddCommGroup
 
@@ -124,7 +124,7 @@ noncomputable section
 
 variable (K)
 
-open Module.Free Module canonicalEmbedding Matrix Finset
+open Module Matrix Finset
 
 attribute [local instance] Matrix.seminormedAddCommGroup
 

@@ -165,8 +165,6 @@ end Module
 
 end OrderedSemiring
 
-open scoped Convex
-
 section OrderedRing
 
 variable (𝕜) [Ring 𝕜] [PartialOrder 𝕜] [AddRightMono 𝕜]

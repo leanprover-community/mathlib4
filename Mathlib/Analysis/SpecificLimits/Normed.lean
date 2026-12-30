@@ -29,7 +29,7 @@ well as such computations in `ℝ` when the natural proof passes through a fact 
 
 noncomputable section
 
-open Set Function Filter Finset Metric Module Asymptotics Nat
+open Set Function Filter Finset Metric Asymptotics Nat
 
 open scoped Topology Ring
 

@@ -65,7 +65,7 @@ It is separated to avoid extraneous imports in this file.
 noncomputable section
 
 open WithLp
-open scoped NNReal Matrix
+open scoped NNReal
 
 namespace Matrix
 
@@ -602,8 +602,6 @@ When the matrix is over the real or complex numbers, this norm is submultiplicat
 -/
 
 section frobenius
-
-open scoped Matrix
 
 /-- Seminormed group instance (using the Frobenius norm) for matrices over a seminormed group. Not
 declared as an instance because there are several natural choices for defining the norm of a

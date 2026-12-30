@@ -35,7 +35,7 @@ noncomputable section
 open Set Function TopologicalSpace CompactlySupportedContinuousMap
   MeasureTheory
 
-open scoped BoundedContinuousFunction NNReal ENNReal CompactlySupported
+open scoped NNReal CompactlySupported
 
 variable {X : Type*} [TopologicalSpace X]
 variable (Λ : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0)

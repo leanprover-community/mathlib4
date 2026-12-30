@@ -34,7 +34,7 @@ theory.
 
 public section
 
-open Real Set NNReal
+open Real Set
 
 /-- `Real.exp` is strictly convex on the whole real line. -/
 theorem strictConvexOn_exp : StrictConvexOn ℝ univ exp := by

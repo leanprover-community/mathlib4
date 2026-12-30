@@ -79,7 +79,7 @@ and so the equality can just be substituted.
 
 /- TODO: Improve variables and section organization in this file. -/
 
-open Fin Function Finset Set
+open Fin Function Finset
 
 universe uR uS uι u v
 
@@ -529,7 +529,7 @@ section ApplySum
 
 variable {α : ι → Type*} (g : ∀ i, α i → M i) (A : ∀ i, Finset (α i))
 
-open Fintype Finset
+open Fintype
 
 /-- If `f` is multilinear, then `f (Σ_{j₁ ∈ A₁} g₁ j₁, ..., Σ_{jₙ ∈ Aₙ} gₙ jₙ)` is the sum of
 `f (g₁ (r 1), ..., gₙ (r n))` where `r` ranges over all functions with `r 1 ∈ A₁`, ...,

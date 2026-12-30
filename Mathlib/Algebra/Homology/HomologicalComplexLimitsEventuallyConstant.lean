@@ -22,7 +22,7 @@ isomorphism, and that `cf.π.app j` is a quasi-isomorphism in degree `q`.
 
 public section
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 variable {C J ι : Type*} [Category C] [Category J]
   {c : ComplexShape ι} [IsCofiltered J]

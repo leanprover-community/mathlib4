@@ -110,7 +110,8 @@ derivative, differentiable, Fréchet, calculus
 
 public section
 
-open Filter Asymptotics ContinuousLinearMap Set Topology NNReal
+open Filter Asymptotics ContinuousLinearMap Set
+open scoped Topology NNReal
 
 section
 section DerivativeUniqueness

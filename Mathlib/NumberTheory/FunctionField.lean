@@ -45,7 +45,7 @@ function field, ring of integers
 
 noncomputable section
 
-open scoped nonZeroDivisors Polynomial WithZero RatFunc
+open scoped nonZeroDivisors Polynomial RatFunc
 
 variable (F K : Type*) [Field F] [Field K]
 
@@ -194,8 +194,6 @@ variable [Algebra F[X] K] [FaithfulSMul F[X] K] [FunctionField F K]
 attribute [local instance] Polynomial.algebra
 
 section Unbundled
-
-open Polynomial
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra E[X] K] [FaithfulSMul E[X] K]
 

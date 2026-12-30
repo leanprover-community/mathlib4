@@ -40,8 +40,6 @@ def Ext (n : ℕ) : Cᵒᵖ ⥤ C ⥤ ModuleCat.{v_1} R :=
     { obj := fun Y => (((linearYoneda R C).obj Y).rightOp.leftDerived n).leftOp
       map := fun f => ((((linearYoneda R C).map f).rightOp).leftDerived n).leftOp }
 
-open ZeroObject
-
 variable {R C}
 
 namespace CategoryTheory

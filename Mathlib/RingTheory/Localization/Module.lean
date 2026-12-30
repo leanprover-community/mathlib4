@@ -28,7 +28,7 @@ This file contains some results about vector spaces over the field of fractions 
 
 @[expose] public section
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 section Localization
 variable {R : Type*} (Rₛ : Type*)
@@ -205,8 +205,6 @@ variable (A : Type*) [CommSemiring A] [Algebra R A] [IsLocalization S A]
 variable {M N : Type*}
   [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
   [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N]
-
-open IsLocalization
 
 /-- An `R`-linear map between two `S⁻¹R`-modules is actually `S⁻¹R`-linear. -/
 def LinearMap.extendScalarsOfIsLocalization (f : M →ₗ[R] N) : M →ₗ[A] N where

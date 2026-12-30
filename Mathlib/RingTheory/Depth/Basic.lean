@@ -49,11 +49,11 @@ all modules refer to `R`-module.
 
 @[expose] public section
 
-open IsLocalRing LinearMap Module
+open IsLocalRing
 
 universe v u
 
-open RingTheory.Sequence Ideal CategoryTheory Abelian Limits Pointwise ModuleCat IsSMulRegular
+open RingTheory.Sequence Ideal CategoryTheory Abelian Limits
 
 variable {R : Type u} [CommRing R] [Small.{v} R]
 

@@ -58,9 +58,9 @@ We mostly follow the proof from
 
 @[expose] public section
 
-open TopologicalSpace Filter Function
+open Filter Function
 
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory Topology
+open scoped NNReal ENNReal ProbabilityTheory
 
 namespace MeasureTheory
 

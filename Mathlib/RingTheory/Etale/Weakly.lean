@@ -23,7 +23,7 @@ public section
 
 universe u u₁ u₂ u₃
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace Algebra
 

@@ -32,7 +32,7 @@ universe t t' w w' u v
 
 variable (n m : ℕ)
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace RingHom
 

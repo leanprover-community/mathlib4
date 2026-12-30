@@ -39,7 +39,7 @@ our notion of `EffectiveEpi` is often called "strict epi" in the literature.
 
 namespace CategoryTheory
 
-open Limits Category
+open Limits
 
 variable {C : Type*} [Category* C]
 

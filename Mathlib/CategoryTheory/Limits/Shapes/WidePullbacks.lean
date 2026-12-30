@@ -29,7 +29,7 @@ pullbacks and finite wide pullbacks.
 
 universe w w' v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Limits
 

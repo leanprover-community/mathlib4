@@ -27,8 +27,7 @@ duplication, we provide an ad hoc axiomatisation of the properties we need.
 
 public section
 
-open Filter TopologicalSpace
-open scoped Topology
+open Filter
 
 universe u v
 
@@ -94,8 +93,6 @@ lemma liminf_add_le (h₁ : IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) f u := by i
 end LiminfLimsupAdd
 
 section LiminfLimsupMul
-
-open Filter Real
 
 variable {f : Filter ι} {u v : ι → ℝ}
 

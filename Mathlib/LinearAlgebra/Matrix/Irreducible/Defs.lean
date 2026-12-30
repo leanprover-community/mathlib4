@@ -68,7 +68,7 @@ matrix, nonnegative, positive, power, quiver, graph, irreducible, primitive, per
 @[expose] public section
 namespace Matrix
 
-open Quiver Quiver.Path
+open Quiver
 
 variable {n R : Type*} [Ring R] [LinearOrder R]
 

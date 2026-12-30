@@ -29,8 +29,8 @@ Prove the `integral` versions of the `lintegral` lemmas below
 
 public section
 
-open MeasureTheory ENNReal Set
-open scoped ProbabilityTheory
+open MeasureTheory Set
+open scoped ENNReal
 
 namespace ProbabilityTheory.Kernel
 variable {X : Type*} {𝓑 𝓧 : MeasurableSpace X} {π : Kernel[𝓑, 𝓧] X X} {A B : Set X}

@@ -103,8 +103,6 @@ noncomputable def finprod (f : α → M) : M :=
 
 end
 
-open Batteries.ExtendedBinder
-
 /-- `∑ᶠ x, f x` is notation for `finsum f`. It is the sum of `f x`, where `x` ranges over the
 support of `f`, if it's finite, zero otherwise. Taking the sum over multiple arguments or
 conditions is possible, e.g. `∏ᶠ (x) (y), f x y` and `∏ᶠ (x) (h: x ∈ s), f x` -/

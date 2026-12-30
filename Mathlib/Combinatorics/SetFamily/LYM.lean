@@ -52,7 +52,7 @@ shadow, lym, slice, sperner, antichain
 
 @[expose] public section
 
-open Finset Nat
+open Nat
 open scoped FinsetFamily
 
 variable {𝕜 α : Type*} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]

@@ -47,7 +47,7 @@ topology are defined elsewhere; see `Analysis.Normed.Affine.AddTorsor` and
 @[expose] public section
 noncomputable section
 
-open Affine
+open scoped Affine
 
 open Set
 open scoped Pointwise

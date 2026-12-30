@@ -54,9 +54,7 @@ Weyl group.
 
 noncomputable section
 
-open Set Function
 open Module hiding reflection
-open Submodule (span)
 
 namespace RootPairing
 

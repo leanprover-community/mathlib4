@@ -49,7 +49,8 @@ Hausdorff, discrete group, properly discontinuous, quotient space
 
 assert_not_exists IsOrderedRing
 
-open Topology Pointwise Filter Set TopologicalSpace
+open Topology Filter Set
+open scoped Pointwise
 
 /--
 Class `ContinuousConstSMul Γ T` says that the scalar multiplication `(•) : Γ → T → T`

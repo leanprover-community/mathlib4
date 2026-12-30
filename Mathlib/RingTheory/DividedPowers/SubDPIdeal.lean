@@ -70,8 +70,6 @@ lattice.
 
 @[expose] public section
 
-open Subtype
-
 namespace DividedPowers
 
 /-- A sub-ideal `J` of a divided power ideal `(I, hI)` is a sub-dp-ideal if for all `n > 0` and

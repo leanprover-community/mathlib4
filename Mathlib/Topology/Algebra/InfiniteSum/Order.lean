@@ -621,7 +621,7 @@ theorem Summable.tendsto_atTop_of_pos [Field α] [LinearOrder α] [IsStrictOrder
 
 namespace Mathlib.Meta.Positivity
 
-open Qq Lean Meta Finset
+open Qq Lean Meta
 
 attribute [local instance] monadLiftOptionMetaM in
 /--

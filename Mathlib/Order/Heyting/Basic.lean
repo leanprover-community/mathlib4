@@ -54,7 +54,7 @@ Heyting, Brouwer, algebra, implication, negation, intuitionistic
 
 assert_not_exists RelIso
 
-open Function OrderDual
+open OrderDual
 
 to_dual_name_hint Compl HNot
 to_dual_name_hint SDiff HImp

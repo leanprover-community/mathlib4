@@ -20,8 +20,8 @@ that the variation of the vector measure `μ.withDensity f B` is the positive me
 density `‖f‖` with respect to the positive measure `μ.variation`.
 -/
 
-open Set Filter
-open scoped Topology ENNReal
+open Set
+open scoped ENNReal
 
 @[expose] public section
 

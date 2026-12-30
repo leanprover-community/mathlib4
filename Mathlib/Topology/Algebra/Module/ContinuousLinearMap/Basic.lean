@@ -51,7 +51,7 @@ Later files endow it with a topological structure, see the docstring of
 
 assert_not_exists TrivialStar
 
-open LinearMap (ker range)
+open LinearMap (range)
 
 universe u v w u'
 

@@ -62,7 +62,6 @@ prove the version with a sum here, as it is simpler and more relevant for algori
 public section
 
 open Finset Real Filter Asymptotics
-open scoped Topology
 
 namespace AkraBazziRecurrence
 

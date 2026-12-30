@@ -294,8 +294,6 @@ set_option backward.isDefEq.respectTransparency false in
 def fromInduced (i) : induced f ⟶ X i :=
   ofHom (X := induced f) ⟨(f i).hom, continuous_iff_le_induced.mpr (iInf_le _ i)⟩
 
-open Limits
-
 /-- The cone of topological modules associated to a cone over the underlying modules, where
 the cone point is given the induced topology. This is limiting when the given cone is. -/
 def ofCone {J : Type*} [Category* J] {F : J ⥤ TopModuleCat R}

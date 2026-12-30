@@ -26,7 +26,8 @@ Archimedean classes of the group. The theorem is stated as `hahnEmbedding_isOrde
 
 public section
 
-open ArchimedeanClass HahnSeries
+open ArchimedeanClass
+open scoped HahnSeries
 
 variable (M : Type*) [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
 

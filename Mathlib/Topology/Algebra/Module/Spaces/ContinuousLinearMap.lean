@@ -53,8 +53,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Bornology Filter Function Set Topology
-open scoped UniformConvergence Uniformity
+open Bornology Set Topology
+open scoped Filter
 
 namespace ContinuousLinearMap
 

@@ -18,7 +18,7 @@ derived category of an abelian category.
 
 @[expose] public section
 
-open CategoryTheory Category Pretriangulated Triangulated Limits Preadditive
+open CategoryTheory Category Pretriangulated Triangulated Limits
 
 universe w v u
 

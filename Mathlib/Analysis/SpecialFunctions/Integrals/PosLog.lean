@@ -19,7 +19,7 @@ the circle average of `log ‖· - a‖` over the unit circle.
 
 public section
 
-open Filter intervalIntegral MeasureTheory Metric Real
+open Filter intervalIntegral Metric Real
 
 open scoped Interval
 

@@ -914,8 +914,6 @@ end Subgroup
 
 section Pointwise
 
-open scoped Pointwise
-
 variable {G H : Type*} [Group H] (h : H)
 
 -- NB: `to_additive` does not work to generate the second lemma from the first here, because it

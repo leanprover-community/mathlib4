@@ -18,7 +18,7 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq
+open scoped Qq
 
 /-- `norm_num` extension for `Nat.ModEq`. -/
 @[norm_num _ ≡ _ [MOD _]]

@@ -491,8 +491,6 @@ def valuationSubringAtPrime : ValuationSubring K :=
     by simpa [IsLocalization.IsInteger] using ValuationRing.isInteger_or_isInteger
         (subalgebra.ofField K _ v.asIdeal.primeCompl_le_nonZeroDivisors) x
 
-open IsDedekindDomain
-
 theorem valuationSubringAtPrime_toSubring : (valuationSubringAtPrime K v).toSubring
     = (subalgebra.ofField K _ v.asIdeal.primeCompl_le_nonZeroDivisors).toSubring := rfl
 
@@ -790,8 +788,6 @@ theorem valuationOfNeZeroToFun_eq (x : Kˣ) :
 end IsDedekindDomain.HeightOneSpectrum
 
 namespace Rat
-
-open IsDedekindDomain.HeightOneSpectrum
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R ℚ] [IsFractionRing R ℚ]
 

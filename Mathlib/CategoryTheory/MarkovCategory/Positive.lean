@@ -49,7 +49,7 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory CopyDiscardCategory ComonObj
+open scoped MonoidalCategory ComonObj
 
 /-- Markov category where copy is natural given deterministic composition of morphisms. -/
 class PositiveCategory (C : Type u) [Category.{v} C] [MonoidalCategory C] extends

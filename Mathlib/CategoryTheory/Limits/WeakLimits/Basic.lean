@@ -34,7 +34,7 @@ if it has weak kernels.
 
 noncomputable section
 
-open CategoryTheory Category Limits
+open CategoryTheory Category
 
 variable {J : Type*} [Category* J] {K : Type*} [Category* K] {C : Type*}
     [Category* C] {F : Functor J C} {D : Type*} [Category* D] {G : Functor K D}

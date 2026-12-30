@@ -42,7 +42,8 @@ assert_not_exists TwoSidedIdeal
 
 namespace CategoryTheory
 
-open Category Limits Preadditive ZeroObject Pretriangulated Triangulated
+open Category Limits Preadditive Pretriangulated Triangulated
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]

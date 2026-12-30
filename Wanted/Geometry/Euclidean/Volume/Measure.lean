@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 
-open MeasureTheory Measure Module
+open scoped MeasureTheory
 
 /-- show the scaling factor equals to the ratio between the volume of `d`-dimensional
 `Metric.ball` with Euclidean metric and with sup metric (i.e. a cube), or explicitly,

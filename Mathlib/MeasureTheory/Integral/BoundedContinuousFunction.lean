@@ -21,7 +21,7 @@ convergence of probability measures and finite measures.
 public section
 
 open MeasureTheory Filter
-open scoped ENNReal NNReal BoundedContinuousFunction Topology
+open scoped ENNReal NNReal Topology
 
 namespace BoundedContinuousFunction
 

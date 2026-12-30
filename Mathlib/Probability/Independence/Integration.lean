@@ -32,7 +32,7 @@ public section
 
 open Set MeasureTheory ENNReal
 
-open scoped NNReal MeasureTheory
+open scoped NNReal
 
 variable {Ω 𝕜 : Type*} [RCLike 𝕜] {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {f g : Ω → ℝ≥0∞}
     {X Y : Ω → 𝕜}

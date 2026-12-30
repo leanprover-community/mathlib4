@@ -28,7 +28,7 @@ noncomputable section circleMap
 
 open Complex Function Metric Real Set Filter
 
-open scoped ComplexConjugate Pointwise
+open scoped ComplexConjugate
 
 /-- The exponential map $`θ ↦ c + R e^{θi}`. The range of this map is the circle in `ℂ` with center
 `c` and radius `|R|`. -/

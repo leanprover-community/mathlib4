@@ -39,7 +39,7 @@ namespace NormedSpace
 
 section PolarSets
 
-open Metric Set StrongDual
+open Metric Set
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜]
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]

@@ -29,7 +29,7 @@ a suitable measure).
 
 open Filter
 
-open scoped Manifold ContDiff MatrixGroups Topology
+open scoped Manifold ContDiff Topology
 
 variable {n : ℕ∞ω}
 

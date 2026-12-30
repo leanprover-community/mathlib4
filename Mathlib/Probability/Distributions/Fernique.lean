@@ -76,8 +76,8 @@ the first moment.
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Complex NormedSpace Filter
-open scoped ENNReal NNReal Real Topology
+open MeasureTheory Filter
+open scoped ENNReal Real
 
 section Aux
 

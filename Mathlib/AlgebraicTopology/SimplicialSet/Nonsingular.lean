@@ -32,7 +32,7 @@ public section
 
 universe u
 
-open CategoryTheory Opposite
+open CategoryTheory
 
 open scoped MonoidalCategory Simplicial
 

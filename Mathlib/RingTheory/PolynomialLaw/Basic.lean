@@ -66,8 +66,6 @@ universe u v w
 
 noncomputable section PolynomialLaw
 
-open scoped TensorProduct
-
 open LinearMap TensorProduct AlgHom RingCon
 
 /--
@@ -291,8 +289,6 @@ end Composition
 
 section Universe
 
-open scoped TensorProduct
-
 open MvPolynomial
 
 variable (R : Type u) [CommSemiring R]
@@ -302,8 +298,6 @@ variable (R : Type u) [CommSemiring R]
   (f : M →ₚₗ[R] N)
 
 section Lift
-
-open LinearMap
 
 -- The universe of `PolynomialLaw.lifts` is computed by the compiler
 /-- The type of lifts of  `S ⊗[R] M` to a polynomial ring. -/

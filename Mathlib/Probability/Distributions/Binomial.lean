@@ -45,7 +45,7 @@ use `map_cast_binomial`.
 public section
 
 open MeasureTheory Set Measure
-open scoped NNReal ProbabilityTheory unitInterval ENNReal
+open scoped unitInterval
 
 namespace ProbabilityTheory
 variable {R Ω : Type*} [MeasurableSpace R] [AddMonoidWithOne R] {m : MeasurableSpace Ω}

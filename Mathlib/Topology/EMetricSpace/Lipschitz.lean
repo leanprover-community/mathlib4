@@ -44,7 +44,8 @@ argument, and return `LipschitzWith (Real.toNNReal K) f`.
 
 universe u v w x
 
-open Filter Function Set NNReal ENNReal
+open Filter Function Set
+open scoped NNReal ENNReal
 
 open scoped Topology
 

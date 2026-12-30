@@ -30,7 +30,6 @@ arise in practice.
 @[expose] public section
 
 open Real Filter Asymptotics
-open scoped Topology
 
 namespace AkraBazziRecurrence
 

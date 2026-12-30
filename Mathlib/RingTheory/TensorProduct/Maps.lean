@@ -31,8 +31,6 @@ This file provides results about maps between tensor products of `R`-algebras.
 
 assert_not_exists Equiv.Perm.cycleType
 
-open scoped TensorProduct
-
 open TensorProduct
 
 namespace Module.End
@@ -869,7 +867,6 @@ variable (R A M N : Type*) [CommSemiring R] [CommSemiring A] [Algebra R A]
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
 open Module
-open scoped TensorProduct
 
 /-- The natural linear map $`A ⊗ \text{Hom}_R(M, N) → \text{Hom}_A (M_A, N_A)`,
 where $`M_A` and $`N_A` are the respective modules over `A` obtained by extension of scalars.

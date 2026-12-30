@@ -40,7 +40,7 @@ public section
 
 universe v u
 
-open LinearMap RingTheory.Sequence Ideal CategoryTheory Abelian Limits Pointwise IsSMulRegular
+open RingTheory.Sequence Ideal CategoryTheory Abelian Limits IsSMulRegular
 
 variable {R : Type u} [CommRing R]
 

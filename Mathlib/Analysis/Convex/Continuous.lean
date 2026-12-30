@@ -18,7 +18,7 @@ continuous.
 
 public section
 
-open FiniteDimensional Metric Set List Bornology
+open Metric Set List Bornology
 open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

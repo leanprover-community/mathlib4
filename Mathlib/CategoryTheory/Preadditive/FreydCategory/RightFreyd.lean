@@ -33,7 +33,7 @@ a cokernel cofork.
 
 noncomputable section
 
-open CategoryTheory Category Limits Arrow
+open CategoryTheory Limits Arrow
 
 variable (V : Type*) [Category* V] [Preadditive V]
 

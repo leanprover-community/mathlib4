@@ -49,7 +49,7 @@ composition is deterministic, the equation fails.
 
 public section
 
-open MeasureTheory ProbabilityTheory Set
+open MeasureTheory Set
 
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
 

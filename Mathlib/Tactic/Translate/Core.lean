@@ -28,10 +28,9 @@ See the docstring of `to_additive` for more information.
 
 public meta section
 
-open Lean Meta Elab Command Std
+open Lean Meta Elab
 
 namespace Mathlib.Tactic.Translate
-open Translate -- currently needed to enable projection notation
 
 /-- `(attr := ...)` applies the given attributes to the original and the translated declaration.
 In the case of `to_additive`, we may want to apply it multiple times,

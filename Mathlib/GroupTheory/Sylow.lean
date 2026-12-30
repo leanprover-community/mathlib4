@@ -557,7 +557,7 @@ end Sylow
 
 end InfiniteSylow
 
-open Equiv Equiv.Perm Finset Function QuotientGroup
+open Equiv Finset Function QuotientGroup
 
 universe u
 

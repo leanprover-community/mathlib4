@@ -26,8 +26,6 @@ Binet's formula.
 
 noncomputable section
 
-open Polynomial
-
 namespace Real
 
 /-- The golden ratio `φ := (1 + √5)/2`. -/

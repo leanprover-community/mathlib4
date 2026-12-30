@@ -32,7 +32,8 @@ assert_not_exists Module.Basis Norm MeasureTheory.MeasurePreserving
 
 open Set hiding restrict restrict_apply
 
-open Filter ENNReal Topology NNReal
+open Filter ENNReal
+open scoped Topology NNReal
 
 namespace MeasureTheory
 

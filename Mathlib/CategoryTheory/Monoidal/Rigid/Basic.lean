@@ -271,7 +271,7 @@ abbrev ExactPairing.hasLeftDual {X Y : C} (p : ExactPairing X Y) : HasLeftDual Y
 attribute [instance_reducible, instance] HasRightDual.exact
 attribute [instance_reducible, instance] HasLeftDual.exact
 
-open ExactPairing HasRightDual HasLeftDual MonoidalCategory
+open ExactPairing HasRightDual HasLeftDual
 
 #adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/4596`
 The overlapping notation for `leftDual` and `leftAdjointMate` become more problematic in

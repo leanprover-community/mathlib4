@@ -39,9 +39,9 @@ integral, center mass, average value, set average
 
 @[expose] public section
 
-open ENNReal MeasureTheory MeasureTheory.Measure Set Filter TopologicalSpace Function
+open ENNReal MeasureTheory MeasureTheory.Measure Set Filter
 
-open scoped BigOperators Topology ENNReal Convex
+open scoped BigOperators Topology Convex
 
 variable {α E F : Type*} {m0 : MeasurableSpace α} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {μ ν : Measure α}

@@ -41,8 +41,7 @@ public section
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory Opposite CategoryTheory.Presieve.FamilyOfElements CategoryTheory.Presieve
-  CategoryTheory.Limits
+open CategoryTheory.Presieve CategoryTheory.Limits
 
 namespace CategoryTheory
 

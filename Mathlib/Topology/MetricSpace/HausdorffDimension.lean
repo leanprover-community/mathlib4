@@ -86,9 +86,9 @@ Hausdorff measure, Hausdorff dimension, dimension
 
 @[expose] public section
 
-open scoped MeasureTheory ENNReal NNReal Topology
+open scoped ENNReal NNReal Topology
 
-open MeasureTheory MeasureTheory.Measure Set TopologicalSpace Module Filter
+open MeasureTheory MeasureTheory.Measure Set Module Filter
 
 variable {ι X Y : Type*} [EMetricSpace X] [EMetricSpace Y]
 

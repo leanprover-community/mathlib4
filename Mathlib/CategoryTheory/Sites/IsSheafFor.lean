@@ -77,7 +77,7 @@ universe w w' v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite Category Limits Sieve
 
 namespace Presieve
 

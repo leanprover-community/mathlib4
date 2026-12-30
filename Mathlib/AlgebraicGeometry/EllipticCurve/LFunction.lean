@@ -61,7 +61,8 @@ end LocalField
 
 section NumberField
 
-open ArithmeticFunction IsDedekindDomain NumberField
+open ArithmeticFunction IsDedekindDomain
+open scoped NumberField
 
 variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 

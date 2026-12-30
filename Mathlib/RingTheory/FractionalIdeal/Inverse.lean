@@ -36,7 +36,7 @@ assert_not_exists IsDedekindDomain
 
 variable (K : Type*) [Field K]
 
-open scoped nonZeroDivisors Polynomial
+open scoped nonZeroDivisors
 
 namespace FractionalIdeal
 

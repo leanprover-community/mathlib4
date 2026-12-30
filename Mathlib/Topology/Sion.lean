@@ -64,7 +64,7 @@ We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
   “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).]
 -/
 
-open Set Filter
+open Set
 
 namespace Sion
 

@@ -31,7 +31,7 @@ open scoped Nat
 
 open Equiv Fintype Function
 
-open Finset (range sum_const)
+open Finset (range)
 
 namespace Imo1987Q1
 

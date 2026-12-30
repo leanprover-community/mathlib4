@@ -80,8 +80,6 @@ private theorem card_pow_eq_one_eq_orderOf_aux (a : α) : #{b : α | b ^ orderOf
           fun _ _ h => Subtype.ext (Subtype.mk.inj h))
       _ = #{b : α | b ^ orderOf a = 1} := Fintype.card_ofFinset _ _)
 
--- Use φ for `Nat.totient`
-open Nat
 @[to_additive]
 private theorem card_orderOf_eq_totient_aux₁ {d : ℕ} (hd : d ∣ Fintype.card α)
     (hpos : 0 < #{a : α | orderOf a = d}) : #{a : α | orderOf a = d} = φ d := by

@@ -249,7 +249,7 @@ section Minimal
 variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-open WithZero Multiplicative
+open scoped WithZero
 open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
 
 open scoped Classical in

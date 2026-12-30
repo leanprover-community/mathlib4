@@ -67,7 +67,7 @@ polynomial, multivariate polynomial, multivariable polynomial
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
+open Set Finsupp AddMonoidAlgebra
 open scoped Pointwise
 
 universe u v w x

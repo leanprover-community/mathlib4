@@ -30,8 +30,7 @@ generalizes the Jensen formula from the circle centre to an arbitrary interior p
 
 public section
 
-open Filter Function MeromorphicAt MeasureTheory MeromorphicOn Metric Real Set Topology
-open scoped ComplexConjugate
+open Filter Function MeasureTheory MeromorphicOn Metric Real Set
 
 /-!
 ## Preparatory Material

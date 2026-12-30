@@ -28,7 +28,7 @@ larger than the dimension.
 
 public section
 
-open scoped NNReal Filter Topology ENNReal
+open scoped ENNReal
 
 open Filter Set Real MeasureTheory Module
 

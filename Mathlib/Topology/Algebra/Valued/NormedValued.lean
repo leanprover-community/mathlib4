@@ -33,7 +33,7 @@ norm, nonarchimedean, nontrivial, valuation, rank one
 
 noncomputable section
 
-open Filter Set Valuation MonoidWithZeroHom
+open Filter Set Valuation
 
 open scoped NNReal
 
@@ -151,8 +151,6 @@ namespace Valued
 variable (L : Type*) [Field L] (Γ₀ : Type*) [LinearOrderedCommGroupWithZero Γ₀]
   [val : Valued L Γ₀] [hv : RankOne val.v]
 
-open Valuation
-
 /-- The normed field structure determined by a rank one valuation. -/
 @[instance_reducible]
 def toNormedField : NormedField L :=
@@ -211,8 +209,6 @@ scoped[Valued] attribute [instance] Valued.toNormedField
 scoped[NormedField] attribute [instance] NormedField.toValued
 
 section NormedField
-
-open scoped Valued
 
 protected lemma isNonarchimedean_norm : IsNonarchimedean ((‖·‖) : L → ℝ) :=
   Valuation.norm_add_le _

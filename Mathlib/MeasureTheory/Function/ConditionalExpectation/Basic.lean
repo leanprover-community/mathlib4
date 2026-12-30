@@ -74,8 +74,8 @@ conditional expectation, conditional expected value
 
 public section
 
-open TopologicalSpace MeasureTheory.Lp Filter
-open scoped ENNReal Topology MeasureTheory
+open MeasureTheory.Lp Filter
+open scoped ENNReal Topology
 
 namespace MeasureTheory
   -- 𝕜 for ℝ or ℂ

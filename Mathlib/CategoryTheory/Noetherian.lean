@@ -29,8 +29,6 @@ public section
 
 namespace CategoryTheory
 
-open CategoryTheory.Limits
-
 variable (C : Type*) [Category* C]
 
 /-- A category is Noetherian if it is essentially small and all objects are Noetherian. -/

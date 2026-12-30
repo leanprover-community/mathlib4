@@ -93,8 +93,6 @@ abbrev DividedPowerAlgebra := DividedPowerAlgebra.ringCon R M |>.Quotient
 
 namespace DividedPowerAlgebra
 
-open MvPolynomial
-
 variable {R M}
 
 lemma mkAlgHom_surjective : Function.Surjective (RingCon.mkₐ R (ringCon R M)) :=

@@ -61,8 +61,8 @@ p-adic, p adic, padic, norm, valuation
 
 universe u
 
-open Nat Rat
-open scoped Finset
+open Nat
+open scoped Finset Rat
 
 namespace Nat
 

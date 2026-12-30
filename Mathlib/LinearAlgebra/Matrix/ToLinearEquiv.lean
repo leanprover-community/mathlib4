@@ -123,8 +123,6 @@ end ToLinearEquiv
 
 section Nondegenerate
 
-open Matrix
-
 /-- This holds for all integral domains (see `Matrix.exists_mulVec_eq_zero_iff`),
 not just fields, but it's easier to prove it for the field of fractions first. -/
 private theorem exists_mulVec_eq_zero_iff_aux {K : Type*} [DecidableEq n] [Field K]

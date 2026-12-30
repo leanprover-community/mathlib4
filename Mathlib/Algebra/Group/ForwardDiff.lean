@@ -29,7 +29,8 @@ We also prove some auxiliary results about iterated forward differences of the f
 
 @[expose] public section
 
-open Finset Nat Function Polynomial
+open Finset Nat Function
+open scoped Polynomial
 
 variable {M G : Type*} [AddCommMonoid M] [AddCommGroup G] (h : M)
 
@@ -41,7 +42,7 @@ def fwdDiff (h : M) (f : M → G) : M → G := fun n ↦ f (n + h) - f n
 
 @[inherit_doc] scoped[fwdDiff] notation "Δ_[" h "]" => fwdDiff h
 
-open fwdDiff
+open scoped fwdDiff
 
 @[simp] lemma fwdDiff_add (h : M) (f g : M → G) :
     Δ_[h] (f + g) = Δ_[h] f + Δ_[h] g :=

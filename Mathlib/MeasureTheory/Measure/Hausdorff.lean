@@ -668,8 +668,6 @@ end MeasureTheory
 ### Hausdorff measure, Hausdorff dimension, and Hölder or Lipschitz continuous maps
 -/
 
-open scoped MeasureTheory
-
 open MeasureTheory MeasureTheory.Measure
 
 variable [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y]

@@ -15,8 +15,6 @@ public import Mathlib.Order.Filter.Germ.OrderedMonoid
 public section
 namespace Filter
 
-open Filter
-
 universe u v
 
 variable {α : Type u} {β : Type v}

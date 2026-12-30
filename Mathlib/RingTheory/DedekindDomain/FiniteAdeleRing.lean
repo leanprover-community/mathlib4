@@ -76,7 +76,7 @@ end IsDedekindDomain
 
 noncomputable section
 
-open Function Set IsDedekindDomain.HeightOneSpectrum
+open IsDedekindDomain.HeightOneSpectrum
 
 namespace IsDedekindDomain
 

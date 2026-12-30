@@ -531,8 +531,6 @@ lemma card_eq_card_isUnramifiedIn [NumberField k] [IsGalois k K] :
 
 end NumberField.InfinitePlace
 
-open NumberField
-
 variable (k : Type*) [Field k] (K : Type*) [Field K] (F : Type*) [Field F]
 
 variable [Algebra k K] [Algebra k F] [Algebra K F] [IsScalarTower k K F]
@@ -597,7 +595,7 @@ lemma IsUnramifiedAtInfinitePlaces.card_infinitePlace [NumberField k] [NumberFie
 
 namespace NumberField.InfinitePlace
 
-open ComplexEmbedding AbsoluteValue
+open AbsoluteValue
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 

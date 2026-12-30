@@ -63,7 +63,7 @@ multiple of a single monomial. If `p` maps to zero, then `r (1, 1) = 0` because 
 
 public noncomputable section
 
-open UpperHalfPlane ModularForm ModularFormClass EisensteinSeries
+open UpperHalfPlane EisensteinSeries
 
 open scoped MatrixGroups
 

@@ -47,8 +47,6 @@ The two approaches are equivalent but serve different purposes:
 
 public section
 
-open TopCat
-
 universe u
 
 open CategoryTheory Limits HomotopicalAlgebra

@@ -656,7 +656,7 @@ end Module.Invertible
 
 namespace Submodule
 
-open Module Invertible
+open Module
 
 variable {R M A}
 
@@ -837,7 +837,7 @@ section PicardGroup
 
 variable [CommSemiring A] [Algebra R A] [FaithfulSMul R A]
 
-open CommRing Pic LinearMap Module.Flat
+open CommRing Pic Module.Flat
 
 theorem Submodule.range_unitsToPic : (unitsToPic R A).range = relPic R A := by
   ext M; constructor <;> intro h

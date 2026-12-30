@@ -33,7 +33,7 @@ quotient monoid, isomorphism theorems
 
 variable (M : Type*) {N : Type*} {P : Type*}
 
-open Function Setoid
+open Function
 
 variable {M}
 

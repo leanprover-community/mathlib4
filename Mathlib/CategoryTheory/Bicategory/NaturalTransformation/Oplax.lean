@@ -56,7 +56,7 @@ We also provide API for going between oplax transformations and strong transform
 
 namespace CategoryTheory.Oplax
 
-open Category Bicategory
+open Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

@@ -48,7 +48,8 @@ balanced
 
 @[expose] public section
 
-open Set Pointwise Filter
+open Set Filter
+open scoped Pointwise
 
 open scoped Topology
 

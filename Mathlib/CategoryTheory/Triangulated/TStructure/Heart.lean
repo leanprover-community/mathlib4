@@ -34,7 +34,7 @@ universe v' u' v u
 
 namespace CategoryTheory.Triangulated.TStructure
 
-open Pretriangulated Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]

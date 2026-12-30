@@ -35,7 +35,7 @@ This is a special case of the so-called _Kummer's lemma_ (see for example
 
 public section
 
-open NumberField Units InfinitePlace nonZeroDivisors Polynomial
+open NumberField Units InfinitePlace
 
 namespace IsCyclotomicExtension.Rat.Three
 

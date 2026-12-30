@@ -36,7 +36,7 @@ universe v u u₂
 
 namespace CategoryTheory
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C]
 variable {R X Y Z : C} (f : X ⟶ Y) (a b : R ⟶ X)

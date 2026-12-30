@@ -32,7 +32,7 @@ show the sequence $`x_n = 2^{-n}` satisfies the desired inequality.
 
 @[expose] public section
 
-open Finset NNReal
+open Finset
 
 variable {x : ℕ → ℝ} {n : ℕ} (hn : n ≠ 0) (hx : Antitone x)
 

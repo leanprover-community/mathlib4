@@ -39,7 +39,7 @@ public section
 
 open MeasureTheory
 
-open scoped MeasureTheory ENNReal ProbabilityTheory
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

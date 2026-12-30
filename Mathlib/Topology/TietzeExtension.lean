@@ -163,7 +163,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [NormalSpace Y]
 
 open Metric Set Filter
 
-open BoundedContinuousFunction Topology
+open scoped BoundedContinuousFunction
 
 noncomputable section
 

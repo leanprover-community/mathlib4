@@ -691,8 +691,6 @@ variable [Module R M] [Module R₂ M₂]
 
 section DFinsupp
 
-open DFinsupp
-
 variable {γ : ι → Type*} [DecidableEq ι]
 
 section Sum
@@ -731,8 +729,6 @@ namespace LinearEquiv
 variable {R : Type*} {R₂ : Type*} {M : Type*} {M₂ : Type*} {ι : Type*}
 
 section DFinsupp
-
-open DFinsupp
 
 variable [Semiring R] [Semiring R₂]
 variable [AddCommMonoid M] [AddCommMonoid M₂]

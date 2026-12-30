@@ -25,7 +25,6 @@ This file proves the corners theorem and Roth's theorem on arithmetic progressio
 @[expose] public section
 
 open Finset SimpleGraph TripartiteFromTriangles
-open Function hiding graph
 open Fintype (card)
 
 variable {G : Type*} [AddCommGroup G] {A : Finset (G × G)} {a b c : G} {n : ℕ} {ε : ℝ}

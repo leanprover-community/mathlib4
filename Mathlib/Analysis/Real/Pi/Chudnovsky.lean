@@ -40,8 +40,7 @@ but at present we are a long way off.
 
 @[expose] public section
 
-open scoped Real
-open Nat
+open scoped Nat
 
 /-- The numerator of the nth term in Chudnovsky's series -/
 def chudnovskyNum (n : ℕ) : ℤ :=

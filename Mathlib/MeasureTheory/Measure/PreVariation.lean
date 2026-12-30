@@ -30,7 +30,8 @@ measure.
 
 variable {X : Type*} [MeasurableSpace X]
 
-open NNReal ENNReal Function CompleteLattice
+open ENNReal CompleteLattice
+open scoped NNReal Function
 
 namespace MeasureTheory
 

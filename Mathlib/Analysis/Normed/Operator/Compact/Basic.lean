@@ -56,7 +56,8 @@ Compact operator
 
 @[expose] public section
 
-open Function Set Filter Bornology Metric Pointwise Topology
+open Set Filter Bornology Metric
+open scoped Pointwise Topology
 
 /--
 A compact operator between two topological vector spaces. This definition is usually

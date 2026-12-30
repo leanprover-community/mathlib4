@@ -53,7 +53,7 @@ set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
 
-open CategoryTheory Category SimplicialObject.Augmented Opposite
+open CategoryTheory Category Opposite
 
 open scoped Simplicial
 
@@ -395,7 +395,7 @@ namespace Augmented
 
 namespace ExtraDegeneracy
 
-open AlgebraicTopology CategoryTheory Limits
+open AlgebraicTopology
 variable {C : Type*} [Category* C]
 
 /-- The constant augmented simplicial object has an extra degeneracy. -/

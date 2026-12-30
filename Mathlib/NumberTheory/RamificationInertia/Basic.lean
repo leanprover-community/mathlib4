@@ -63,8 +63,6 @@ attribute [local instance] Ideal.Quotient.field
 
 section FinrankQuotientMap
 
-open scoped nonZeroDivisors
-
 variable {K : Type*} [Field K] [Algebra R K]
 variable {L : Type*} [Field L] [Algebra S L] [IsFractionRing S L]
 variable {V V' V'' : Type*}
@@ -72,8 +70,6 @@ variable [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 variable [AddCommGroup V'] [Module R V'] [Module S V'] [IsScalarTower R S V']
 variable [AddCommGroup V''] [Module R V'']
 variable (K)
-
-open scoped Matrix
 
 variable {K} in
 /-- If `b` mod `p` spans `S/p` as `R/p`-space, then `b` itself spans `Frac(S)` as `K`-space.

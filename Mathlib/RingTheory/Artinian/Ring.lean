@@ -45,8 +45,6 @@ Artinian, artinian, Artinian ring, artinian ring
 
 public section
 
-open Set Submodule IsArtinian
-
 namespace IsArtinianRing
 
 @[stacks 00J8]

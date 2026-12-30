@@ -27,7 +27,8 @@ convex, totally bounded
 
 public section
 
-open Set Pointwise
+open Set
+open scoped Pointwise
 
 variable {E : Type*} {s : Set E}
 variable [AddCommGroup E] [Module ℝ E]

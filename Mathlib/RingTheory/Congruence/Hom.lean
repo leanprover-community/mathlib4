@@ -41,7 +41,7 @@ quotient ring
 
 variable {M : Type*} {N : Type*} {P : Type*}
 
-open Function Setoid
+open Function
 
 namespace RingCon
 

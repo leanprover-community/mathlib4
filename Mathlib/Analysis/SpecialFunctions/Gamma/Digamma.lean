@@ -291,8 +291,7 @@ the non-positive integers.
 
 namespace Complex
 
-open scoped Real Topology
-open Filter Set
+open Filter
 
 variable {s : ℂ} {x : ℝ}
 
@@ -373,8 +372,7 @@ end Complex
 
 namespace Real
 
-open Complex Filter
-open scoped Topology
+open Filter
 
 variable {x : ℝ}
 
@@ -406,8 +404,8 @@ end Real
 
 namespace Complex
 
-open scoped Real Topology
-open Filter Set
+open scoped Topology
+open Filter
 
 variable {s : ℂ}
 

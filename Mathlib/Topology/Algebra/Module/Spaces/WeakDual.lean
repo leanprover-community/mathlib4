@@ -46,7 +46,8 @@ weak-star, weak dual, duality
 
 noncomputable section
 
-open Filter Topology LinearMap
+open Filter
+open scoped Topology
 
 variable {X 𝕜 𝕝 E F : Type*}
 

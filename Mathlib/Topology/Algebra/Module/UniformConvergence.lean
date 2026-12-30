@@ -43,7 +43,7 @@ uniform convergence, strong dual
 public section
 
 open Filter Topology
-open scoped Pointwise UniformConvergence Uniformity
+open scoped UniformConvergence
 
 section Module
 

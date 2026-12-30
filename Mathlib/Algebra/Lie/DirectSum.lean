@@ -26,8 +26,6 @@ namespace DirectSum
 
 open DFinsupp
 
-open scoped DirectSum
-
 variable {R : Type u} {ι : Type v} [CommRing R]
 
 section Modules

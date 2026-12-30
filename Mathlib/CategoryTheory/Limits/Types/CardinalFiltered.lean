@@ -16,8 +16,6 @@ can be equalized at some stage of the diagram. -/
 
 @[expose] public section
 
-open CategoryTheory Limits ConcreteCategory
-
 universe w v u
 
 namespace CategoryTheory.Limits.Types.FilteredColimit

@@ -38,7 +38,7 @@ open Bundle FiberBundle Module
 
 open scoped Topology
 
-open scoped Manifold ContDiff
+open scoped Manifold
 
 @[expose] public section
 

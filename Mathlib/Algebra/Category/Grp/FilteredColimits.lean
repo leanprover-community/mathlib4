@@ -30,8 +30,6 @@ noncomputable section
 
 open CategoryTheory Limits
 
-open IsFiltered renaming max → max' -- avoid name collision with `_root_.max`.
-
 namespace GrpCat.FilteredColimits
 
 section

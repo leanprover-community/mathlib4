@@ -45,7 +45,7 @@ variable (K : Type*) [Field K]
 
 namespace NumberField.mixedEmbedding
 
-open NumberField NumberField.InfinitePlace Module
+open NumberField.InfinitePlace Module
 
 section convexBodyLT
 
@@ -78,7 +78,7 @@ theorem convexBodyLT_neg_mem (x : mixedSpace K) (hx : x ∈ (convexBodyLT K f)) 
 theorem convexBodyLT_convex : Convex ℝ (convexBodyLT K f) :=
   Convex.prod (convex_pi (fun _ _ => convex_ball _ _)) (convex_pi (fun _ _ => convex_ball _ _))
 
-open Fintype MeasureTheory MeasureTheory.Measure ENNReal
+open MeasureTheory MeasureTheory.Measure ENNReal
 
 variable [NumberField K]
 
@@ -251,9 +251,9 @@ end convexBodyLT'
 
 section convexBodySum
 
-open ENNReal MeasureTheory Fintype
+open ENNReal MeasureTheory
 
-open scoped Real NNReal
+open scoped NNReal
 
 variable [NumberField K] (B : ℝ)
 variable {K}
@@ -428,7 +428,7 @@ end convexBodySum
 
 section minkowski
 
-open MeasureTheory MeasureTheory.Measure Module ZSpan Real Submodule
+open MeasureTheory ZSpan Real Submodule
 
 open scoped ENNReal NNReal nonZeroDivisors IntermediateField
 

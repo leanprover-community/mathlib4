@@ -46,7 +46,7 @@ class NumberField (K : Type*) [Field K] : Prop where
   [to_charZero : CharZero K]
   [to_finiteDimensional : FiniteDimensional ℚ K]
 
-open Function Module
+open Module
 
 open scoped nonZeroDivisors
 

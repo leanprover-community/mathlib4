@@ -132,8 +132,8 @@ Bochner integral, simple function, function space, Lebesgue dominated convergenc
 
 noncomputable section
 
-open Filter ENNReal EMetric Set TopologicalSpace Topology
-open scoped NNReal ENNReal MeasureTheory
+open Filter ENNReal Set TopologicalSpace Topology
+open scoped NNReal
 
 namespace MeasureTheory
 
@@ -177,7 +177,7 @@ notation3 "∫ "(...)" in "s", "r:60:(scoped f => integral (Measure.restrict vol
 
 section Properties
 
-open ContinuousLinearMap MeasureTheory.SimpleFunc
+open MeasureTheory.SimpleFunc
 
 variable [NormedSpace ℝ E]
 variable {f : α → E} {m : MeasurableSpace α} {μ : Measure α}

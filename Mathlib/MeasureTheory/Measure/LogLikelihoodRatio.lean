@@ -26,7 +26,7 @@ This file contains a definition of the log-likelihood ratio (llr) and its proper
 
 open Real
 
-open scoped ENNReal NNReal Topology
+open scoped ENNReal NNReal
 
 namespace MeasureTheory
 

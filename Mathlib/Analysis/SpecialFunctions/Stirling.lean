@@ -37,7 +37,7 @@ formula for `π`.
 
 @[expose] public section
 
-open scoped Topology Real Nat Asymptotics
+open scoped Topology Asymptotics
 
 open Nat hiding log log_pow
 open Finset Filter Real

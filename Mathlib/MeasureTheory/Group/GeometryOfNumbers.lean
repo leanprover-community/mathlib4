@@ -40,7 +40,7 @@ public section
 
 namespace MeasureTheory
 
-open ENNReal Module MeasureTheory MeasureTheory.Measure Set Filter
+open ENNReal Module MeasureTheory.Measure
 
 open scoped Pointwise NNReal
 

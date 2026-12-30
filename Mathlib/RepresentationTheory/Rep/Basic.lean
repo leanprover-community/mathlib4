@@ -647,8 +647,8 @@ abbrev homLinearEquiv (X Y : Rep k G) : (X ⟶ Y) ≃ₗ[k] (X.ρ.IntertwiningMa
 
 section monoidal
 
-open MonoidalCategory CategoryTheory Representation.IntertwiningMap
-  Representation.TensorProduct
+open Representation.IntertwiningMap Representation.TensorProduct
+open scoped MonoidalCategory
 
 instance : MonoidalCategory (Rep.{u} k G) where
   tensorObj X Y := of (X.ρ.tprod Y.ρ)
@@ -758,7 +758,7 @@ instance : SymmetricCategory (Rep.{u} k G) where
 end monoidal
 
 section MonoidalClosed
-open MonoidalCategory Action
+open scoped MonoidalCategory
 
 variable {G : Type v} [Group G] (A B C : Rep.{w} k G)
 
@@ -936,7 +936,7 @@ lemma free_ext (f g : free k G α ⟶ A)
 variable {A}
 section
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable (A B : Rep.{u} k G) (α : Type u) [DecidableEq α]
 
@@ -999,13 +999,9 @@ instance : (linearization k G).Monoidal where
 
 variable {k G}
 
-open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
-
-open scoped MonoidalCategory
-
 section
 
-open MonoidalCategory Representation.LinearizeMonoidal
+open Representation.LinearizeMonoidal
 
 lemma μ_def {X Y : Action (Type u) G} : Functor.LaxMonoidal.μ (linearization k G) X Y =
     ofHom (μ X Y) := rfl

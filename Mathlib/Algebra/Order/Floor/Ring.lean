@@ -36,7 +36,7 @@ open Set
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Qq
 
 variable {α : Type*}
 
@@ -975,7 +975,8 @@ theorem subsingleton_floorRing {R} [Ring R] [LinearOrder R] : Subsingleton (Floo
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Lean.Meta
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Int.fract` is always nonnegative. -/
 @[positivity Int.fract _]

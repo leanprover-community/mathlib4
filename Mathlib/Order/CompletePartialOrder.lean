@@ -97,8 +97,6 @@ lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :
 @[deprecated (since := "2026-11-08")]
 alias CompletePartialOrder.scottContinuous := CompletePartialOrder.upperScottContinuous_iff
 
-open OmegaCompletePartialOrder
-
 /-- A complete partial order is an conditionally complete partial order. -/
 instance (priority := 100) : ConditionallyCompletePartialOrderSup α where
   isLUB_csSup_of_directed _ h_dir _ _ := h_dir.isLUB_sSup

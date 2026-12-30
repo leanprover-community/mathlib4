@@ -40,7 +40,7 @@ noncomputable section
 
 open scoped ArithmeticFunction.Moebius
 
-open Finset Real Nat ArithmeticFunction
+open Finset Nat
 
 /--
 We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
@@ -88,7 +88,7 @@ attribute [arith_mult] BoundingSieve.nu_mult
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `BoundingSieve.weights`. -/
 @[positivity BoundingSieve.weights _ _]
@@ -103,7 +103,6 @@ meta def evalBoundingSieveWeights : PositivityExt where eval {u α} _zα pα? e 
 end Mathlib.Meta.Positivity
 
 namespace BoundingSieve
-open SelbergSieve
 
 theorem one_le_y {s : SelbergSieve} : 1 ≤ s.level := s.one_le_level
 

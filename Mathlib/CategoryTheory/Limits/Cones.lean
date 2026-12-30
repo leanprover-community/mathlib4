@@ -45,10 +45,6 @@ variable {C : Type u₃} [Category.{v₃} C]
 variable {D : Type u₄} [Category.{v₄} D]
 variable {E : Type u₅} [Category.{v₅} E]
 
-open CategoryTheory
-
-open CategoryTheory.Category
-
 open CategoryTheory.Functor
 
 open Opposite

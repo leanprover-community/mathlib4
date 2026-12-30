@@ -28,7 +28,7 @@ instance of `Cone`, please refer to `Mathlib/CategoryTheory/Limits/Cones.lean`.
 
 namespace CategoryTheory.Limits
 
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 

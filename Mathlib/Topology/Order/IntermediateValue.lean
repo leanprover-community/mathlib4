@@ -49,8 +49,8 @@ intermediate value theorem, connected space, connected set
 
 public section
 
-open Filter OrderDual TopologicalSpace Function Set
-open scoped Topology Filter Interval
+open Filter OrderDual Function Set
+open scoped Topology Interval
 
 universe u v
 

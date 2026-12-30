@@ -28,9 +28,10 @@ continuous as soon as it is bounded on a neighborhood of zero
 
 @[expose] public section
 
-open TopologicalSpace Bornology Filter Pointwise
+open Bornology Filter
+open scoped Pointwise
 
-open scoped NNRat Topology
+open scoped Topology
 
 section AddMonoidHom
 

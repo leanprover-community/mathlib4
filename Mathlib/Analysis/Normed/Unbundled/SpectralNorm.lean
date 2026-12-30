@@ -81,8 +81,6 @@ spectral, spectral norm, spectral value, seminorm, norm, nonarchimedean
 
 open Polynomial
 
-open scoped Polynomial
-
 noncomputable section
 
 variable {R : Type*}
@@ -562,8 +560,6 @@ end FiniteNormal
 
 -- Now we let `L/K` be any algebraic extension.
 
-open scoped IntermediateField
-
 instance : SeminormClass (AlgebraNorm K ↥(normalClosure K (↥E) (AlgebraicClosure ↥E))) K
     ↥(normalClosure K (↥E) (AlgebraicClosure ↥E)) := AlgebraNormClass.toSeminormClass
 
@@ -681,8 +677,6 @@ end IsAlgebraic
 end NormedField
 
 section NontriviallyNormedField
-
-open IntermediateField
 
 universe u v
 

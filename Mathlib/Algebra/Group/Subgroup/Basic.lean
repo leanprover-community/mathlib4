@@ -52,7 +52,6 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
 variable {G G' : Type*} [Group G] [Group G']
 variable {A : Type*} [AddGroup A]
@@ -76,8 +75,6 @@ variable (H K : Subgroup G)
 @[to_additive]
 protected theorem div_mem_comm_iff {a b : G} : a / b ∈ H ↔ b / a ∈ H :=
   div_mem_comm_iff
-
-open Set
 
 variable {N : Type*} [Group N]
 
@@ -896,8 +893,6 @@ theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function
 end Subgroup
 
 namespace Subgroup
-
-open MonoidHom
 
 variable {N : Type*} [Group N] (f : G →* N)
 

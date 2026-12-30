@@ -45,7 +45,7 @@ open scoped ComplexConjugate
 
 namespace InnerProductSpace
 
-open RCLike ContinuousLinearMap
+open ContinuousLinearMap
 
 variable (𝕜 E : Type*)
 
@@ -82,8 +82,6 @@ theorem _root_.innerSL_inj {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
   (toDualMap 𝕜 E).injective.eq_iff
 
 section NullSubmodule
-
-open LinearMap
 
 /-- For each `x : E`, the kernel of `⟪x, ⬝⟫` includes the null space. -/
 lemma nullSubmodule_le_ker_toDualMap_right (x : E) : nullSubmodule 𝕜 E ≤ (toDualMap 𝕜 E x).ker :=

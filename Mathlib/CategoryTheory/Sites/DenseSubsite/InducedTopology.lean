@@ -37,7 +37,7 @@ namespace CategoryTheory
 
 universe v u
 
-open Limits Opposite Presieve CategoryTheory
+open Limits
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] (G : C ⥤ D)
 variable {J : GrothendieckTopology C} (K : GrothendieckTopology D)

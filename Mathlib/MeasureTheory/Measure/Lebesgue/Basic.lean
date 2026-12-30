@@ -34,7 +34,7 @@ assert_not_exists MeasureTheory.integral
 
 noncomputable section
 
-open Set Filter MeasureTheory MeasureTheory.Measure TopologicalSpace Metric
+open Set Filter MeasureTheory MeasureTheory.Measure Metric
 
 open ENNReal (ofReal)
 

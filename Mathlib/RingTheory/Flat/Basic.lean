@@ -78,7 +78,7 @@ open TensorProduct
 
 namespace Module
 
-open Function (Injective Surjective)
+open Function (Injective)
 
 open LinearMap Submodule DirectSum
 

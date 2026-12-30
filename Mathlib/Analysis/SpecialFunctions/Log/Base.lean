@@ -587,8 +587,6 @@ end Continuity
 
 section TendstoCompAddSub
 
-open Filter
-
 namespace Real
 
 variable {b : ℝ}

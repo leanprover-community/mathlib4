@@ -39,8 +39,6 @@ with respect to `ℱ` and for all `i ≤ j`, `f i ≤ᵐ[μ] μ[f j | ℱ i]`.
 
 open Filter
 
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
-
 namespace MeasureTheory
 
 variable {Ω E ι : Type*} [Preorder ι] {m0 : MeasurableSpace Ω} {μ : Measure Ω}

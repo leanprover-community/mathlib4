@@ -75,8 +75,6 @@ variable {A K}
 
 namespace FractionalIdeal
 
-open Ideal
-
 theorem exists_notMem_one_of_ne_bot [IsDedekindDomain A] {I : Ideal A} (hI0 : I ≠ ⊥)
     (hI1 : I ≠ ⊤) : ∃ x ∈ (I⁻¹ : FractionalIdeal A⁰ K), x ∉ (1 : FractionalIdeal A⁰ K) :=
   Set.not_subset.1 <| not_inv_le_one_of_ne_bot hI0 hI1
@@ -949,7 +947,7 @@ end Ideal
 
 section PID
 
-open UniqueFactorizationMonoid Ideal
+open UniqueFactorizationMonoid
 
 variable {R}
 variable [IsDomain R] [IsPrincipalIdealRing R]

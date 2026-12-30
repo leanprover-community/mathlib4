@@ -51,7 +51,7 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 assert_not_exists IsConformalMap Conformal
 
 open Nat hiding log
-open Finset Metric Real WithLp
+open Finset Metric WithLp
 open scoped Pointwise
 
 /-- The frontier of a closed strictly convex set only contains trivial arithmetic progressions.
@@ -267,8 +267,6 @@ theorem bound_aux (hd : d ≠ 0) (hn : 2 ≤ n) :
   convert bound_aux' n d using 1
   rw [cast_mul, cast_pow, mul_comm, ← div_div, pow_sub₀ _ _ hn, ← div_eq_mul_inv, cast_pow]
   rwa [cast_ne_zero]
-
-open scoped Filter Topology
 
 open Real
 

@@ -93,7 +93,7 @@ variable {ι 𝕜 E F : Type*}
 
 open TopologicalSpace
 
-open scoped Topology NNReal
+open scoped NNReal
 
 section
 

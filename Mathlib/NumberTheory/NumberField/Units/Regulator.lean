@@ -35,16 +35,13 @@ number field, units, regulator
 
 @[expose] public section
 
-open scoped NumberField
-
 noncomputable section
 
 namespace NumberField.Units
 
 variable (K : Type*) [Field K]
 
-open MeasureTheory NumberField.InfinitePlace Module Submodule
-  NumberField NumberField.Units.dirichletUnitTheorem
+open MeasureTheory NumberField.InfinitePlace Module Submodule NumberField.Units.dirichletUnitTheorem
 
 variable [NumberField K]
 

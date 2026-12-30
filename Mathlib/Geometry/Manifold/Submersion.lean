@@ -92,8 +92,8 @@ The above TODOs are the topic of Samantha Naranjo's master's thesis; it's nicer 
 
 public noncomputable section
 
-open scoped Topology ContDiff Manifold
-open OpenPartialHomeomorph Function Set
+open scoped Topology
+open OpenPartialHomeomorph Set
 
 namespace Manifold
 
