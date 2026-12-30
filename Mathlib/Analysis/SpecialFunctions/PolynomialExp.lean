@@ -50,8 +50,8 @@ theorem tendsto_mul_exp_neg_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
 
 theorem tendsto_mul_exp_mul_atBot (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x * exp (b * x)) atBot (𝓝 0) := by
-  simpa [Function.comp_def, exp_neg] using
-    (tendsto_mul_exp_neg_mul_atTop (p.comp (-X)) hb).comp tendsto_neg_atBot_atTop
+  convert (tendsto_mul_exp_neg_mul_atTop (p.comp (-X)) hb).comp tendsto_neg_atBot_atTop
+  simp
 
 theorem tendsto_div_exp_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x / exp (b * x)) atTop (𝓝 0) := by
