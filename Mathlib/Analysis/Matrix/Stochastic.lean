@@ -20,6 +20,8 @@ bounds. Norms are the `L∞` operator norm, from `Matrix.Norms.Operator`.
 
 ## Main statements
 
+* `Matrix.linfty_opNorm_eq_one_of_mem_rowStochastic`: a nonempty row-stochastic matrix has `L∞`
+  operator norm `1`.
 * `Matrix.linfty_opNorm_le_one_of_mem_rowStochastic`: a row-stochastic matrix has `L∞` operator
   norm at most `1`.
 * `Matrix.norm_mulVec_le_of_mem_rowStochastic`: a row-stochastic matrix is nonexpansive for
@@ -41,11 +43,17 @@ open scoped ComplexOrder Matrix.Norms.Operator
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {A : Matrix n n 𝕜}
 
-theorem linfty_opNorm_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) : ‖A‖ ≤ 1 := by
-  have hrow (i : n) : ∑ j, ‖A i j‖ = 1 := RCLike.ofReal_injective (K := 𝕜) <| by
+theorem linfty_opNorm_eq_one_of_mem_rowStochastic [Nonempty n] (hA : A ∈ rowStochastic 𝕜 n) :
+    ‖A‖ = 1 := by
+  have hrow (i : n) : ∑ j, ‖A i j‖₊ = 1 := NNReal.eq <| RCLike.ofReal_injective (K := 𝕜) <| by
     push_cast [RCLike.norm_of_nonneg' (nonneg_of_mem_rowStochastic hA)]
     exact sum_row_of_mem_rowStochastic hA i
-  simp [linfty_opNorm_def, ← NNReal.coe_le_coe, hrow]
+  simp [linfty_opNorm_def, hrow, Finset.sup_const Finset.univ_nonempty]
+
+theorem linfty_opNorm_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) : ‖A‖ ≤ 1 := by
+  cases isEmpty_or_nonempty n
+  · simp [Subsingleton.elim A 0]
+  · exact (linfty_opNorm_eq_one_of_mem_rowStochastic hA).le
 
 theorem norm_mulVec_le_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) (v : n → 𝕜) :
     ‖A *ᵥ v‖ ≤ ‖v‖ := by

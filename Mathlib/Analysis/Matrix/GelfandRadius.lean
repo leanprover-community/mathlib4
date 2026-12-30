@@ -44,8 +44,7 @@ theorem gelfandRadius_mul_comm (A : Matrix m n R) (B : Matrix n m R) :
 theorem gelfandRadius_transpose (A : Matrix m m R) : gelfandRadius Aᵀ = gelfandRadius A := by
   have h (B : Matrix m m R) : gelfandRadius Bᵀ ≤ gelfandRadius B :=
     gelfandRadius_le_of_norm_pow_le (Fintype.card m) fun k ↦ by
-      rw [← transpose_pow]
-      exact linfty_opNorm_transpose_le _
+      simpa [transpose_pow] using linfty_opNorm_transpose_le (B ^ k)
   exact (h A).antisymm (h Aᵀ)
 
 theorem gelfandRadius_blockDiagonal (M : n → Matrix m m R) :
