@@ -722,10 +722,8 @@ lemma acyclic_iff :
 
 variable {K} in
 lemma Acyclic.of_iso (hK : K.Acyclic) {L : HomologicalComplex C c} (e : K ≅ L) :
-    L.Acyclic := by
-  rw [acyclic_iff] at hK ⊢
-  intro i
-  exact .of_iso (hK _) e
+    L.Acyclic :=
+  fun i ↦ .of_iso (hK i) e
 
 lemma acyclic_of_isZero (hK : IsZero K) :
     K.Acyclic := by
