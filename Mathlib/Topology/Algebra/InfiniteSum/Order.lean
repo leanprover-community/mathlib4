@@ -488,7 +488,7 @@ theorem tsum_iUnion_le [Fintype ι'] (f : ι → α) (t : ι' → Set ι) :
   exact (tsum_fintype fun b ↦ ∑' (x : ↑(t b)), f ↑x).symm
 
 theorem tsum_iUnion_eq_tsum (f : ι → α) (t : ι' → Set ι) (ht : Pairwise (Disjoint on t)) :
-    ∑' x : ⋃ i, t i, f x = ∑' i, ∑' x : t i, f x := by
+    ∑' x : ⋃ i, t i, f x = ∑' i, ∑' x : t i, f x :=
   calc ∑' x : ⋃ i, t i, f x = ∑' x : Σ i, t i, f x.2 :=
     (tsum_comp_eq_tsum_of_bijective (sigmaToiUnion_bijective t (fun _ _ hij ↦ ht hij)) _).symm
     _ = _ := tsum_sigma' _

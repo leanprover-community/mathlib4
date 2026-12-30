@@ -1184,6 +1184,17 @@ theorem finprod_eq_zero {M₀ : Type*} [CommMonoidWithZero M₀] (f : α → M�
   refine Finset.prod_eq_zero (hf.mem_toFinset.2 ?_) hx
   simp [hx]
 
+/-- A finite product is zero if and only if one of the factors is zero.
+See `finprod_eq_zero` for the implication from right to left
+with weaker typeclass assumptions on `M₀`. -/
+theorem finprod_eq_zero_iff {M₀ : Type*} [CommMonoidWithZero M₀] [NoZeroDivisors M₀] [Nontrivial M₀]
+    {f : α → M₀} (hf : HasFiniteMulSupport f) :
+    ∏ᶠ x, f x = 0 ↔ ∃ x, f x = 0 := by
+  rw [finprod_eq_prod f hf, Finset.prod_eq_zero_iff]
+  refine exists_congr fun x ↦ ?_
+  unfold HasFiniteMulSupport at hf
+  simp +contextual
+
 @[to_additive]
 theorem finprod_prod_comm (s : Finset β) (f : α → β → M)
     (h : ∀ b ∈ s, HasFiniteMulSupport fun a ↦ f a b) :
