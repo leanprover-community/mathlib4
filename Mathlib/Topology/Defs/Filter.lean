@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Order.Setoid.Basic
+public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.Defs.Basic
 
 import Mathlib.Tactic.IrreducibleDef
@@ -281,6 +282,7 @@ def MapClusterPt {ι : Type*} (x : X) (F : Filter ι) (u : ι → X) : Prop :=
 
 /-- A point `x` is an accumulation point of a filter `F` if `𝓝[≠] x ⊓ F ≠ ⊥`.
 See also `ClusterPt`. -/
+@[wikidata Q858223]
 def AccPt (x : X) (F : Filter X) : Prop :=
   NeBot (𝓝[≠] x ⊓ F)
 

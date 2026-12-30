@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Data.List.Cycle
 public import Mathlib.Data.PNat.Notation
 public import Mathlib.Dynamics.FixedPoints.Basic
+public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Algebra.Order.Sub.Basic
@@ -58,6 +59,7 @@ variable {α : Type*} {β : Type*} {f fa : α → α} {fb : β → β} {x y : α
 /-- A point `x` is a periodic point of `f : α → α` of period `n` if `f^[n] x = x`.
 Note that we do not require `0 < n` in this definition. Many theorems about periodic points
 need this assumption. -/
+@[wikidata Q116301]
 def IsPeriodicPt (f : α → α) (n : ℕ) (x : α) :=
   IsFixedPt f^[n] x
 
