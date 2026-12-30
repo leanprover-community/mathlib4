@@ -289,7 +289,6 @@ theorem equiv {C : Type*} [CommRing C] [Algebra A C] [h : IsCyclotomicExtension 
     (f : B ≃ₐ[A] C) : IsCyclotomicExtension S A C := by
   let : Algebra B C := f.toAlgHom.toAlgebra
   have : IsCyclotomicExtension {1} B C := singleton_one_of_algebraMap_bijective f.surjective
-  have : IsScalarTower A B C := IsScalarTower.of_algHom f.toAlgHom
   exact (iff_union_singleton_one _ _ _).2 (trans S {1} A B C f.injective)
 
 theorem neZero_of_mem [IsCyclotomicExtension S A B] [IsDomain B] (hn : n ∈ S) : NeZero (n : B) :=
@@ -631,7 +630,6 @@ theorem splitting_field_cyclotomic : IsSplittingField K L (cyclotomic n K) :=
   { splits' := splits_cyclotomic K L (mem_singleton_self n)
     adjoin_rootSet' := by
       rw [← ((iff_adjoin_eq_top {n} K L).1 inferInstance).2]
-      let := Classical.decEq L
       obtain ⟨ζ : L, hζ⟩ :=
         IsCyclotomicExtension.exists_isPrimitiveRoot K L (mem_singleton_self n) (NeZero.ne _)
       exact adjoin_roots_cyclotomic_eq_adjoin_nth_roots hζ }
@@ -661,7 +659,7 @@ deriving instance SMul A, Field, Algebra A, IsScalarTower A K for CyclotomicFiel
 
 instance algebra : Algebra K (CyclotomicField n K) := inferInstance
 
-/-- Ensure there are no diamonds when `A = ℤ` but there are `reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906 -/
+/-- Ensure there are no diamonds when `A = ℤ` but there are `reducible_and_instances` {url}`https://github.com/leanprover-community/mathlib4/issues/10906` -/
 example : Ring.toIntAlgebra (CyclotomicField n ℚ) = CyclotomicField.instAlgebra _ _ _ := rfl
 
 instance [CharZero K] : CharZero (CyclotomicField n K) :=
@@ -878,7 +876,7 @@ theorem isCyclotomicExtension_iff_eq_adjoin (C : Subalgebra A B)
     IsCyclotomicExtension S A C ↔ C = Algebra.adjoin A {x : B | ∃ n ∈ S, n ≠ 0 ∧ x ^ n = 1} := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ isCyclotomicExtension_adjoin_of_exists_isPrimitiveRoot S A B hS⟩
   have := congr(Subalgebra.map C.val $(((IsCyclotomicExtension.iff_adjoin_eq_top ..).mp h).2))
-  rw [← Subalgebra.range_val C, ← Algebra.map_top, ← this, AlgHom.map_adjoin]
+  rw [← Subalgebra.range_val C, ← Algebra.map_top, ← this, map_adjoin]
   congr; ext
   simp only [Subalgebra.coe_val, ne_eq, ← Subalgebra.coe_eq_one, SubmonoidClass.coe_pow,
     Set.mem_image, Set.mem_ofPred_eq, Subtype.exists, exists_and_left, exists_prop,

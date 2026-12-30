@@ -233,7 +233,7 @@ theorem adjoin_range_ι : Algebra.adjoin R (Set.range (ι Q)) = ⊤ := by
 @[simp]
 theorem range_lift (f : M →ₗ[R] A) (cond : ∀ m, f m * f m = algebraMap _ _ (Q m)) :
     (lift Q ⟨f, cond⟩).range = Algebra.adjoin R (Set.range f) := by
-  simp_rw [← Algebra.map_top, ← adjoin_range_ι, AlgHom.map_adjoin, ← Set.range_comp,
+  simp_rw [← Algebra.map_top, ← adjoin_range_ι, Algebra.map_adjoin, ← Set.range_comp,
     Function.comp_def, lift_ι_apply]
 
 theorem mul_add_swap_eq_polar_of_forall_mul_self_eq {A : Type*} [Ring A] [Algebra R A]

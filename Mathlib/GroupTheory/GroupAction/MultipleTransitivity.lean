@@ -558,10 +558,10 @@ theorem eq_top_of_isMultiplyPretransitive [Finite α] {G : Subgroup (Equiv.Perm 
       (g • x) i = (k • x) i :=
     Function.Embedding.ext_iff.mp hg' ⟨i.val, hi⟩
   have hgk (i : Fin (Fintype.card α)) : (g • x) i = (k • x) i := by
-    rcases lt_or_eq_of_le (le_sub_one_of_lt i.prop) with hi | hi
+    rcases lt_or_eq_of_le (le_sub_one_of_lt i.isLt) with hi | hi
     · exact hgk' i hi
     · obtain ⟨j, hxj : (k • x) j = (g • x) i⟩ := hx (k • x) ((g • x) i)
-      rcases lt_or_eq_of_le (le_sub_one_of_lt j.prop) with hj | hj
+      rcases lt_or_eq_of_le (le_sub_one_of_lt j.isLt) with hj | hj
       · suffices i = j by
           rw [← this, ← hi] at hj
           exact (lt_irrefl _ hj).elim

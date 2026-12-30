@@ -222,7 +222,7 @@ theorem adjoin_range_ι : Algebra.adjoin R (Set.range (ι R (M := M))) = ⊤ := 
 @[simp]
 theorem range_lift {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A) :
     (lift R f).range = Algebra.adjoin R (Set.range f) := by
-  simp_rw [← Algebra.map_top, ← adjoin_range_ι, AlgHom.map_adjoin, ← Set.range_comp,
+  simp_rw [← Algebra.map_top, ← adjoin_range_ι, Algebra.map_adjoin, ← Set.range_comp,
     Function.comp_def, lift_ι_apply]
 
 /-- The left-inverse of `algebraMap`. -/

@@ -83,11 +83,11 @@ dimension, the transition function between two trivializations is not automatica
 map from the base `B` to the endomorphisms `F →L[R] F` of the fiber (considered with the
 operator-norm topology), and so the definition needs to be modified by restricting consideration to
 a family of trivializations (constituting the data) which are all mutually-compatible in this sense.
-The PRs https://github.com/leanprover-community/mathlib/pull/13052 and
-https://github.com/leanprover-community/mathlib/pull/13175 implemented this change.
+The PRs {url}`https://github.com/leanprover-community/mathlib/pull/13052` and
+{url}`https://github.com/leanprover-community/mathlib/pull/13175` implemented this change.
 
 There is still the choice about whether to hold this data at the level of fiber bundles or of vector
-bundles. As of PR https://github.com/leanprover-community/mathlib/pull/17505, the data is all held
+bundles. As of PR {url}`https://github.com/leanprover-community/mathlib/pull/17505`, the data is all held
 in `FiberBundle`, with `VectorBundle` a (propositional) mixin stating fiberwise-linearity.
 
 This allows bundles to carry instances of typeclasses in which the scalar field, `R`, does not
@@ -731,11 +731,11 @@ theorem continuous_totalSpaceMk (b : B) :
   FiberBundle.continuous_totalSpaceMk F Z.Fiber b
 
 /-- The projection on the base of a fiber bundle created from core is continuous -/
-nonrec theorem continuous_proj : Continuous Z.proj :=
+theorem continuous_proj : Continuous Z.proj :=
   FiberBundle.continuous_proj F Z.Fiber
 
 /-- The projection on the base of a fiber bundle created from core is an open map -/
-nonrec theorem isOpenMap_proj : IsOpenMap Z.proj :=
+theorem isOpenMap_proj : IsOpenMap Z.proj :=
   FiberBundle.isOpenMap_proj F Z.Fiber
 
 end FiberBundleCore

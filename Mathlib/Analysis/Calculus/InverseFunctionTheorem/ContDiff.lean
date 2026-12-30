@@ -73,3 +73,14 @@ theorem to_localInverse (hf : ContDiffAt 𝕂 n f a)
   · convert! hf
 
 end ContDiffAt
+
+theorem contDiffAt_comp_iff_right_of_hasFDerivAt {𝕂 E F G : Type*} [RCLike 𝕂]
+    [NormedAddCommGroup E] [NormedSpace 𝕂 E] [NormedAddCommGroup F] [NormedSpace 𝕂 F]
+    [NormedAddCommGroup G] [NormedSpace 𝕂 G] [CompleteSpace F] {f : E → F} {g : F → G}
+    {g' : F ≃L[𝕂] G} {x : E} {n : WithTop ℕ∞} (hg : ContDiffAt 𝕂 n g (f x))
+    (hg' : HasFDerivAt g (g' : F →L[𝕂] G) (f x)) (hf : ContinuousAt f x) (hn : n ≠ 0) :
+    ContDiffAt 𝕂 n (g ∘ f) x ↔ ContDiffAt 𝕂 n f x := by
+  refine ⟨fun h ↦ ?_, (hg.comp x ·)⟩
+  refine ((hg.to_localInverse hg' hn).comp x h).congr_of_eventuallyEq ?_
+  exact hf.eventually ((hg.hasStrictFDerivAt hg' hn).eventually_left_inverse.mono
+    fun _ ↦ Eq.symm)

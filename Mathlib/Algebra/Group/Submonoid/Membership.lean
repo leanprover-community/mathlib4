@@ -245,7 +245,7 @@ end Submonoid
 @[to_additive]
 theorem _root_.FreeMonoid.mrange_lift {α} (f : α → M) :
     mrange (FreeMonoid.lift f) = closure (Set.range f) := by
-  rw [mrange_eq_map, ← FreeMonoid.closure_range_of, map_mclosure, ← Set.range_comp,
+  rw [mrange_eq_map, ← FreeMonoid.closure_range_of, map_closure, ← Set.range_comp,
     FreeMonoid.lift_comp_of]
 
 @[to_additive]
@@ -433,7 +433,7 @@ theorem log_pow_int_eq_self {x : ℤ} (h : 1 < x.natAbs) (m : ℕ) : log (pow x 
 theorem map_powers {N : Type*} {F : Type*} [Monoid N] [FunLike F M N] [MonoidHomClass F M N]
     (f : F) (m : M) :
     (powers m).map f = powers (f m) := by
-  simp only [powers_eq_closure, map_mclosure f, Set.image_singleton]
+  simp only [powers_eq_closure, map_closure f, Set.image_singleton]
 
 end Submonoid
 

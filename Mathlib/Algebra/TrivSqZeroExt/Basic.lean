@@ -1023,7 +1023,7 @@ theorem range_liftAux (f : R →ₐ[S] A) (g : M →ₗ[S] A)
     (hgf : ∀ r x, g (x <• r) = g x * f r) :
     (lift f g hg hfg hgf).range = f.range ⊔ Algebra.adjoin S (Set.range g) := by
   simp_rw [← Algebra.map_top, ← range_inlAlgHom_sup_adjoin_range_inr, Algebra.map_sup,
-    AlgHom.map_adjoin, ← AlgHom.range_comp, lift_comp_inlHom, ← Set.range_comp, Function.comp_def,
+    Algebra.map_adjoin, ← AlgHom.range_comp, lift_comp_inlHom, ← Set.range_comp, Function.comp_def,
     lift_apply_inr, Algebra.map_top]
 
 /--
