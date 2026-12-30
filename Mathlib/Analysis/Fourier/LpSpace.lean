@@ -167,7 +167,7 @@ def fourierTransformZeroAtInftyCLM : (Lp (α := E) F 1) →L[ℂ] C₀(E, F) :=
 
 @[simp]
 theorem fourierTransformZeroAtInftyCLM_toLp_apply (f : 𝓢(E, F)) (x : E) :
-    fourierTransformZeroAtInftyCLM E F (f.toLp 1) x = 𝓕 f x := by
+    fourierTransformZeroAtInftyCLM E F (f.toLp 1) x = 𝓕 f x :=
   calc
     _ = ((fourierTransformZeroAtInftyCLM E F) (toLpCLM ℂ (E := E) F 1 volume f)) x := by simp
     _ = (toZeroAtInftyCLM ℂ E F ∘L (fourierCLM ℂ 𝓢(E, F))) f x := by

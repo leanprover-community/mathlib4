@@ -80,7 +80,7 @@ variable {H : Type*} [Group H]
 
 @[to_additive]
 theorem card_dvd_of_injective (f : α →* H) (hf : Function.Injective f) :
-    Nat.card α ∣ Nat.card H := by
+    Nat.card α ∣ Nat.card H :=
   calc
       Nat.card α = Nat.card (f.range : Subgroup H) := Nat.card_congr (Equiv.ofInjective f hf)
       _ ∣ Nat.card H := card_subgroup_dvd_card _
