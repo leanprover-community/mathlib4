@@ -92,7 +92,7 @@ alias CantorBendixson.iteratedDerivedSet_zero :=
 theorem iteratedDerivedSet_add_one (s : Set X) (a : Ordinal) : sᵈ[a + 1] = relDerivedSet sᵈ[a] :=
   gfpApprox_add_one _ relDerivedSet_subset a
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-30")]
 alias iteratedDerivedSet_succ := iteratedDerivedSet_add_one
 
 @[deprecated (since := "2026-11-11")]
@@ -123,7 +123,7 @@ theorem preperfect_iff_iteratedDerivedSet_eq_const :
 theorem _root_.Preperfect.iteratedDerivedSet_eq (hs : Preperfect s) (i : Ordinal) : sᵈ[i] = s := by
   rw [preperfect_iff_iteratedDerivedSet_eq_const.1 hs, const_apply]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-30")]
 alias iteratedDerivedSet_constant_iff_preperfect := preperfect_iff_iteratedDerivedSet_eq_const
 
 @[deprecated (since := "2026-11-11")]
@@ -151,7 +151,7 @@ alias CantorBendixson.iteratedDerivedSet_antitone := iteratedDerivedSet_antitone
 theorem iteratedDerivedSet_monotone : Monotone (fun s : Set X => iteratedDerivedSet s) :=
   gfpApprox_mono_mid _
 
-@[deprecated (since := "2026-11-12")] alias iteratedDerivedSet_mono :=
+@[deprecated (since := "2026-12-30")] alias iteratedDerivedSet_mono :=
   iteratedDerivedSet_monotone
 
 @[deprecated (since := "2026-11-11")] alias CantorBendixson.iteratedDerivedSet_mono :=
@@ -201,7 +201,7 @@ theorem perfectKernel_monotone : Monotone (perfectKernel (X := X)) := by
   intro s t hst
   simpa [perfectKernel] using Set.iInter_mono'' (iteratedDerivedSet_monotone hst)
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-30")]
 alias perfectKernel_mono := perfectKernel_monotone
 
 @[deprecated (since := "2026-11-11")]
