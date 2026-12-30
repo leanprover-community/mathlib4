@@ -5,6 +5,9 @@ Authors: Kim Morrison
 -/
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Tests for commands followed by `in section`. -/
 
 set_option linter.mathlibStandardSet true

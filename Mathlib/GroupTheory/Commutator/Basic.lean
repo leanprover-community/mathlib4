@@ -107,26 +107,26 @@ theorem commutatorElement_inv_left (a b : G) : ⁅a⁻¹, b⁆ = a⁻¹ * ⁅b, 
 theorem commutatorElement_inv_right (a b : G) : ⁅a, b⁻¹⁆ = b⁻¹ * ⁅b, a⁆ * b := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem conj_commutatorElement_left_commutatorElement_mul (a b c : G) :
     a * ⁅⁅a⁻¹, b⁆, c⁆ * a⁻¹ * c * ⁅⁅c⁻¹, a⁆, b⁆ * c⁻¹ * b * ⁅⁅b⁻¹, c⁆, a⁆ * b⁻¹ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem conj_commutatorElement_right_commutatorElement_mul (a b c : G) :
     b * ⁅a, ⁅b⁻¹, c⁆⁆ * b⁻¹ * c * ⁅b, ⁅c⁻¹, a⁆⁆ * c⁻¹ * a * ⁅c, ⁅a⁻¹, b⁆⁆ * a⁻¹ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem commutatorElement_commutatorElement_conj_mul (a b c : G) :
     ⁅⁅a, b⁆, b * c * b⁻¹⁆ * ⁅⁅b, c⁆, c * a * c⁻¹⁆ * ⁅⁅c, a⁆, a * b * a⁻¹⁆ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem commutatorElement_conj_commutatorElement_mul (a b c : G) :
     ⁅a * b * a⁻¹, ⁅c, a⁆⁆ * ⁅c * a * c⁻¹, ⁅b, c⁆⁆ * ⁅b * c * b⁻¹, ⁅a, b⁆⁆ = 1 := by
   simp [mul_assoc, commutatorElement_def]
@@ -181,8 +181,8 @@ theorem commutator_eq_bot_iff_le_centralizer : ⁅H₁, H₂⁆ = ⊥ ↔ H₁ �
     forall_congr' fun _hp => forall_congr' fun q => forall_congr' fun hq => ?_
   rw [mem_bot, commutatorElement_eq_one_iff_mul_comm, eq_comm]
 
-/-- **The Three Subgroups Lemma** (via the Hall-Witt identity) -/
-@[to_additive /-- **The Three Subgroups Lemma** (via the Hall-Witt identity) -/]
+/-- *The Three Subgroups Lemma* (via the Hall-Witt identity) -/
+@[to_additive /-- *The Three Subgroups Lemma* (via the Hall-Witt identity) -/]
 theorem commutator_commutator_eq_bot_of_rotate (h1 : ⁅⁅H₂, H₃⁆, H₁⁆ = ⊥) (h2 : ⁅⁅H₃, H₁⁆, H₂⁆ = ⊥) :
     ⁅⁅H₁, H₂⁆, H₃⁆ = ⊥ := by
   simp_rw [commutator_eq_bot_iff_le_centralizer, commutator_le,
@@ -304,7 +304,7 @@ theorem commutator_le_of_le (h₁ : K₁ ≤ K) (h₂ : K₂ ≤ K) : ⁅K₁, K
 @[to_additive]
 theorem normalizer_commutator_ge_left : H₁ ≤ normalizer (⁅H₁, H₂⁆ : Subgroup G) := by
   apply le_normalizer_closure_iff.mpr
-  rintro g hg _ ⟨g₁, hg₁, g₂, hg₂, rfl⟩
+  rintro g hg - ⟨g₁, hg₁, g₂, hg₂, rfl⟩
   apply (mul_mem_cancel_right <| commutator_mem_commutator hg hg₂).mp
   rw [← commutatorElement_mul_left_eq_conj_mul g g₁ g₂]
   exact commutator_mem_commutator (mul_mem hg hg₁) hg₂
@@ -325,7 +325,7 @@ theorem map_commutator (f : G →* G') : map f ⁅H₁, H₂⁆ = ⁅map f H₁,
   constructor
   · intro p hp q hq
     exact commutator_mem_commutator (mem_map_of_mem _ hp) (mem_map_of_mem _ hq)
-  · rintro _ ⟨p, hp, rfl⟩ _ ⟨q, hq, rfl⟩
+  · rintro - ⟨p, hp, rfl⟩ - ⟨q, hq, rfl⟩
     rw [← map_commutatorElement]
     exact mem_map_of_mem _ (commutator_mem_commutator hp hq)
 
@@ -511,7 +511,7 @@ lemma mem_commutatorSet_of_isConj_sq {g : G} (hg : IsConj g (g ^ 2)) : g ∈ com
   obtain ⟨h, hg⟩ := hg
   use h, g
   rw [commutatorElement_def, hg]
-  simp only [IsUnit.mul_inv_cancel_right, Units.isUnit, mul_inv_eq_iff_eq_mul, pow_two]
+  simp [pow_two]
 
 variable {G} in
 @[to_additive]

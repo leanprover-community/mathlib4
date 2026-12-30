@@ -16,10 +16,10 @@ Let `X` be a topological space, `ℱ` and `𝒢` presheaves on `X`, `T : ℱ ⟶
 In this file we formulate two notions for what it means for
 `T` to be locally surjective:
 
-  1. For each open set `U`, each section `t : 𝒢(U)` is in the image of `T`
-     after passing to some open cover of `U`.
+1. For each open set `U`, each section `t : 𝒢(U)` is in the image of `T`
+   after passing to some open cover of `U`.
 
-  2. For each `x : X`, the map of _stalks_ `Tₓ : ℱₓ ⟶ 𝒢ₓ` is surjective.
+2. For each `x : X`, the map of _stalks_ `Tₓ : ℱₓ ⟶ 𝒢ₓ` is surjective.
 
 We prove that these are equivalent.
 -/
@@ -46,7 +46,7 @@ variable {C : Type u} [Category.{v} C] {FC : C → C → Type*} {CC : C → Type
 variable [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC] {X : TopCat.{v}}
 variable {ℱ 𝒢 : X.Presheaf C}
 
-/-- A map of presheaves `T : ℱ ⟶ 𝒢` is **locally surjective** if for any open set `U`,
+/-- A map of presheaves `T : ℱ ⟶ 𝒢` is *locally surjective* if for any open set `U`,
 section `t` over `U`, and `x ∈ U`, there exists an open set `x ∈ V ⊆ U` and a section `s` over `V`
 such that `$T_*(s_V) = t|_V$`.
 
@@ -103,7 +103,7 @@ theorem locally_surjective_iff_surjective_on_stalks (T : ℱ ⟶ 𝒢) :
     have key_W := 𝒢.germ_eq x hxV hxU (T.app _ s) t <| by
       convert! hs_x using 1
       symm
-      convert stalkFunctor_map_germ_apply _ _ _ _ s
+      exact stalkFunctor_map_germ_apply _ _ _ _ s
     obtain ⟨W, hxW, hWV, hWU, h_eq⟩ := key_W
     refine ⟨W, hWU, ⟨ℱ.map hWV.op s, ?_⟩, hxW⟩
     convert h_eq using 1

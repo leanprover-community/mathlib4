@@ -16,7 +16,7 @@ of continuity is equivalent to continuity in ωCPOs.
 
 ## References
 
-* https://ncatlab.org/nlab/show/Scott+topology
+* {url}`https://ncatlab.org/nlab/show/Scott+topology`
 -/
 
 @[expose] public section

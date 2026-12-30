@@ -77,7 +77,7 @@ private lemma stolzCone_subset_stolzSet_aux' (s : ℝ) :
       √(x ^ 2 + y ^ 2) < M * (1 - √((1 - x) ^ 2 + y ^ 2)) := by
   refine ⟨2 * √(1 + s ^ 2) + 1, 1 / (1 + s ^ 2), by positivity, by positivity,
     fun x y hx₀ hx₁ hy ↦ ?_⟩
-  have H : √((1 - x) ^ 2 + y ^ 2) ≤ 1 - x / 2 := by
+  have H : √((1 - x) ^ 2 + y ^ 2) ≤ 1 - x / 2 :=
     calc √((1 - x) ^ 2 + y ^ 2)
       _ ≤ √((1 - x) ^ 2 + (s * x) ^ 2) := sqrt_le_sqrt <| by rw [← sq_abs y]; gcongr
       _ = √(1 - 2 * x + (1 + s ^ 2) * x * x) := by congr 1; ring
@@ -112,7 +112,7 @@ lemma stolzCone_subset_stolzSet_aux {s : ℝ} (hs : 0 < s) :
 
 lemma nhdsWithin_stolzCone_le_nhdsWithin_stolzSet {s : ℝ} (hs : 0 < s) :
     ∃ M, 𝓝[stolzCone s] 1 ≤ 𝓝[stolzSet M] 1 := by
-  obtain ⟨M, ε, _, hε, H⟩ := stolzCone_subset_stolzSet_aux hs
+  obtain ⟨M, ε, -, hε, H⟩ := stolzCone_subset_stolzSet_aux hs
   use M
   rw [nhdsWithin_le_iff, mem_nhdsWithin]
   refine ⟨{w | 1 - ε < w.re}, isOpen_lt continuous_const continuous_re, ?_, H⟩
@@ -156,7 +156,7 @@ lemma abel_aux (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) {
     apply Tendsto.add (Tendsto.div_const (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hz) (z - 1))
     simp only [zero_div, zero_add, tendsto_const_nhds_iff]
 
-/-- **Abel's limit theorem**. Given a power series converging at 1, the corresponding function
+/-- *Abel's limit theorem*. Given a power series converging at 1, the corresponding function
 is continuous at 1 when approaching 1 within a fixed Stolz set. -/
 theorem tendsto_tsum_powerSeries_nhdsWithin_stolzSet
     (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) {M : ℝ} :
@@ -236,7 +236,7 @@ theorem tendsto_tsum_powerSeries_nhdsWithin_stolzSet
   convert add_lt_add S₁ S₂ using 1
   linarith only
 
-/-- **Abel's limit theorem**. Given a power series converging at 1, the corresponding function
+/-- *Abel's limit theorem*. Given a power series converging at 1, the corresponding function
 is continuous at 1 when approaching 1 within any fixed Stolz cone. -/
 theorem tendsto_tsum_powerSeries_nhdsWithin_stolzCone
     (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) {s : ℝ} (hs : 0 < s) :
@@ -258,7 +258,7 @@ open Complex
 
 variable {f : ℕ → ℝ} {l : ℝ}
 
-/-- **Abel's limit theorem**. Given a real power series converging at 1, the corresponding function
+/-- *Abel's limit theorem*. Given a real power series converging at 1, the corresponding function
 is continuous at 1 when approaching 1 from the left. -/
 theorem tendsto_tsum_powerSeries_nhdsWithin_lt
     (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) :

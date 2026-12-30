@@ -176,15 +176,15 @@ lemma mem_span_iff_mem_addSubgroup_closure_absorbing {s : Set R}
     (h_left : ∀ x y, y ∈ s → x * y ∈ s) (h_right : ∀ y x, y ∈ s → y * x ∈ s) {z : R} :
     z ∈ span s ↔ z ∈ closure s := by
   have h_left' {x y} (hy : y ∈ closure s) : x * y ∈ closure s := by
-    have := (AddMonoidHom.mulLeft x).map_closure s ▸ mem_map_of_mem _ hy
-    refine closure_mono ?_ this
-    rintro - ⟨y, hy, rfl⟩
-    exact h_left x y hy
+    rw [← AddMonoidHom.coe_mulLeft, ← AddSubgroup.mem_comap]
+    revert y hy
+    rw [← IsMemLE.le_iff_mem_imp_mem, closure_le]
+    exact fun y hy => AddSubgroup.subset_closure (h_left x y hy)
   have h_right' {y x} (hy : y ∈ closure s) : y * x ∈ closure s := by
-    have := (AddMonoidHom.mulRight x).map_closure s ▸ mem_map_of_mem _ hy
-    refine closure_mono ?_ this
-    rintro - ⟨y, hy, rfl⟩
-    exact h_right y x hy
+    rw [← congrFun (AddMonoidHom.coe_mulRight x), ← AddSubgroup.mem_comap]
+    revert y hy
+    rw [← IsMemLE.le_iff_mem_imp_mem, closure_le]
+    exact fun y hy => AddSubgroup.subset_closure (h_right y x hy)
   let I : TwoSidedIdeal R := .mk' (closure s) (AddSubgroup.zero_mem _)
     (AddSubgroup.add_mem _) (AddSubgroup.neg_mem _) h_left' h_right'
   suffices z ∈ span s ↔ z ∈ I by simpa only [I, mem_mk', SetLike.mem_coe]

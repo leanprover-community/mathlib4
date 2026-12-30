@@ -33,12 +33,13 @@ variable {X Y Z : Type*}
 /-- We say that `f : X → Y` is `AntilipschitzWith K` if for any two points `x`, `y` we have
 `edist x y ≤ K * edist (f x) (f y)`. This can also be used as a predicate for bounded below
 linear operators, see `antilipschitzWith_iff_exists_mul_le_norm`. -/
-def AntilipschitzWith [PseudoEMetricSpace X] [PseudoEMetricSpace Y] (K : ℝ≥0) (f : X → Y) :=
+def AntilipschitzWith [EDist X] [EDist Y] (K : ℝ≥0) (f : X → Y) :=
   ∀ x y, edist x y ≤ K * edist (f x) (f y)
 
-protected lemma AntilipschitzWith.edist_lt_top [PseudoEMetricSpace X] [PseudoMetricSpace Y]
-    {K : ℝ≥0} {f : X → Y} (h : AntilipschitzWith K f) (x y : X) : edist x y < ⊤ :=
-  (h x y).trans_lt <| by finiteness
+protected lemma AntilipschitzWith.edist_lt_top [EDist X] [PseudoMetricSpace Y] {K : ℝ≥0} {f : X → Y}
+    (h : AntilipschitzWith K f) (x y : X) :
+    edist x y < ⊤ :=
+  (h x y).trans_lt <| ENNReal.mul_lt_top ENNReal.coe_lt_top (edist_lt_top _ _)
 
 theorem AntilipschitzWith.edist_ne_top [PseudoEMetricSpace X] [PseudoMetricSpace Y] {K : ℝ≥0}
     {f : X → Y} (h : AntilipschitzWith K f) (x y : X) : edist x y ≠ ⊤ :=
@@ -89,10 +90,15 @@ end Metric
 
 namespace AntilipschitzWith
 
-variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
 variable {K : ℝ≥0} {f : X → Y}
 
 open Metric
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+  [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
 
 -- uses neither `f` nor `hf`
 /-- Extract the constant from `hf : AntilipschitzWith K f`. This is useful, e.g.,
@@ -103,6 +109,11 @@ protected def k (_hf : AntilipschitzWith K f) : ℝ≥0 := K
 protected theorem injective {X : Type*} {Y : Type*} [EMetricSpace X] [PseudoEMetricSpace Y]
     {K : ℝ≥0} {f : X → Y} (hf : AntilipschitzWith K f) : Function.Injective f := fun x y h => by
   simpa only [h, edist_self, mul_zero, edist_le_zero] using hf x y
+
+@[gcongr]
+protected theorem mono (hf : AntilipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') :
+    AntilipschitzWith K' f :=
+  fun x y ↦ (hf x y).trans <| by gcongr
 
 theorem mul_le_edist (hf : AntilipschitzWith K f) (x y : X) :
     (K : ℝ≥0∞)⁻¹ * edist x y ≤ edist (f x) (f y) := by
@@ -118,7 +129,7 @@ theorem le_mul_ediam_image (hf : AntilipschitzWith K f) (s : Set X) :
   (ediam_mono (subset_preimage_image _ _)).trans (hf.ediam_preimage_le (f '' s))
 
 protected theorem id : AntilipschitzWith 1 (id : X → X) := fun x y => by
-  simp only [ENNReal.coe_one, one_mul, id, le_refl]
+  simp [id]
 
 theorem comp {Kg : ℝ≥0} {g : Y → Z} (hg : AntilipschitzWith Kg g) {Kf : ℝ≥0} {f : X → Y}
     (hf : AntilipschitzWith Kf f) : AntilipschitzWith (Kf * Kg) (g ∘ f) := fun x y =>
@@ -149,6 +160,12 @@ theorem to_rightInverse (hf : AntilipschitzWith K f) {g : Y → X} (hg : Functio
   intro x y
   have := hf (g x) (g y)
   rwa [hg x, hg y] at this
+
+end WeakPseudoEMetricSpace
+
+section PseudoEMetricSpace
+
+variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
 
 theorem comap_uniformity_le (hf : AntilipschitzWith K f) : (𝓤 Y).comap (Prod.map f f) ≤ 𝓤 X := by
   refine ((uniformity_basis_edist.comap _).le_basis_iff uniformity_basis_edist).2 fun ε h₀ => ?_
@@ -192,6 +209,13 @@ theorem isClosedEmbedding {X : Type*} {Y : Type*} [EMetricSpace X] [EMetricSpace
     IsClosedEmbedding f :=
   { (hf.isUniformEmbedding hfc).isEmbedding with isClosed_range := hf.isClosed_range hfc }
 
+end PseudoEMetricSpace
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+
 theorem subtypeVal (s : Set X) : AntilipschitzWith 1 ((↑) : s → X) :=
   AntilipschitzWith.id.domRestrict s
 
@@ -199,19 +223,21 @@ theorem subtypeVal (s : Set X) : AntilipschitzWith 1 ((↑) : s → X) :=
 
 @[nontriviality]
 theorem of_subsingleton [Subsingleton X] {K : ℝ≥0} : AntilipschitzWith K f := fun x y => by
-  simp only [Subsingleton.elim x y, edist_self, zero_le]
+  simp [Subsingleton.elim x y]
 
 /-- If `f : X → Y` is `0`-antilipschitz, then `X` is a `subsingleton`. -/
-protected theorem subsingleton {X Y} [EMetricSpace X] [PseudoEMetricSpace Y] {f : X → Y}
+protected theorem subsingleton {X Y} [TopologicalSpace X] [WeakEMetricSpace X] [EDist Y] {f : X → Y}
     (h : AntilipschitzWith 0 f) : Subsingleton X :=
   ⟨fun x y => edist_le_zero.1 <| (h x y).trans_eq <| zero_mul _⟩
 
 /-- If `f : X → Y` is `K`-antilipschitz and `X` is nontrivial, `K` is positive. -/
-protected theorem pos {X} [EMetricSpace X] [Nontrivial X] {f : X → Y}
+protected theorem pos {X} [TopologicalSpace X] [WeakEMetricSpace X] [Nontrivial X] {f : X → Y}
     (hf : AntilipschitzWith K f) : 0 < K := by
   by_contra! h₀
   obtain rfl := h₀.eq_zero
   exact not_subsingleton X hf.subsingleton
+
+end WeakPseudoEMetricSpace
 
 end AntilipschitzWith
 
@@ -261,6 +287,6 @@ theorem isBounded_of_image2_right {f : X → Y → Z} {K₂ : ℝ≥0} (hf : ∀
 
 end AntilipschitzWith
 
-theorem LipschitzWith.to_rightInverse [PseudoEMetricSpace X] [PseudoEMetricSpace Y] {K : ℝ≥0}
+theorem LipschitzWith.to_rightInverse [EDist X] [EDist Y] {K : ℝ≥0}
     {f : X → Y} (hf : LipschitzWith K f) {g : Y → X} (hg : Function.RightInverse g f) :
     AntilipschitzWith K g := fun x y => by simpa only [hg _] using hf (g x) (g y)

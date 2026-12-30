@@ -194,7 +194,7 @@ abbrev Eq1 : Prop :=
 /-- Bird's equation (2), assuming equation (1) at `p` as the induction hypothesis. -/
 theorem paper_eq2 (i : Fin n) (hEq1 : Eq1 A p) :
     (-∑ k ∈ Finset.Ioi i, (Spec.stepEntry A)^[p] A k k) =
-      (-1) ^ (p + 1) * ∑ α ∈ S (p + 1) i, pminor A α := by
+      (-1) ^ (p + 1) * ∑ α ∈ S (p + 1) i, pminor A α :=
   calc
     (-∑ k ∈ Finset.Ioi i, (Spec.stepEntry A)^[p] A k k) =
         (-1) ^ (p + 1) * ∑ k ∈ Finset.Ioi i, ∑ α ∈ S p k, bminor A k k α := by

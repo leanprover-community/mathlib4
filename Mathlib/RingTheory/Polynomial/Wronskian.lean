@@ -83,7 +83,7 @@ theorem wronskian_eq_of_sum_zero {a b c : R[X]} (hAdd : a + b + c = 0) :
 
 /-- Degree of `W(a,b)` is strictly less than the sum of degrees of `a` and `b` (both nonzero). -/
 theorem degree_wronskian_lt_add {a b : R[X]} (ha : a ≠ 0) (hb : b ≠ 0) :
-    (wronskian a b).degree < a.degree + b.degree := by
+    (wronskian a b).degree < a.degree + b.degree :=
   calc
     (wronskian a b).degree ≤ max (a * derivative b).degree (derivative a * b).degree :=
       Polynomial.degree_sub_le _ _
@@ -137,6 +137,6 @@ theorem _root_.IsCoprime.wronskian_eq_zero_iff
   mpr hdab := by
     obtain ⟨hda, hdb⟩ := hdab
     rw [wronskian]
-    rw [hda, hdb]; simp only [mul_zero, zero_mul, sub_self]
+    rw [hda, hdb]; simp
 
 end Polynomial
