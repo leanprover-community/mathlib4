@@ -85,6 +85,8 @@ lemma coxeterWeightIn_mem_set_of_isCrystallographic :
   lia
 
 variable [IsDomain R]
+-- This makes an `HasUniqueDiv R` instance available, which `grind` needs below.
+open scoped IsDomain
 
 lemma pairingIn_pairingIn_mem_set_of_isCrystallographic :
     (P.pairingIn ℤ i j, P.pairingIn ℤ j i) ∈
