@@ -3,6 +3,7 @@ module
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.Linter.DocPrime
 import Mathlib.Tactic.Linter.UnnecessarySetOptionIn
+public meta import Lean.Elab.Term
 
 /-! Tests for the `unnecessarySetOptionIn` linter. -/
 
@@ -60,6 +61,49 @@ private theorem exportedTheorem : True := trivial
 set_option backward.privateInPublic true in
 private def exportedDef : Nat := 0
 
+-- `@[no_expose]` has an effect on elaboration, so the linter has to take it into account: without
+-- it, the value of `usesHidden` could not use a private definition.
+section Exposed
+
+private def hidden : Nat := 0
+
+@[expose] public section
+
+/--
+warning: `set_option backward.privateInPublic true in` is unnecessary: the result is the same
+without it.
+-/
+#guard_msgs (substring := true, whitespace := lax) in
+set_option backward.privateInPublic true in
+@[no_expose] def usesHidden : Nat := hidden
+
+end
+
+end Exposed
+
+open Lean Elab Term in
+/-- `Nat → True`, where the name of the bound variable depends on the option `autoImplicit`. -/
+elab "natToTrue%" : term => do
+  let name := if autoImplicit.get (← getOptions) then `x else `y
+  return .forallE name (Lean.mkConst ``Nat) (Lean.mkConst ``True) .default
+
+-- Without the option, the bound variable has another name.
+#guard_msgs in
+set_option autoImplicit true in
+theorem boundName : natToTrue% := fun _ => trivial
+
+open Lean Elab Term in
+/-- A proof of `True` that takes 100,000 heartbeats. -/
+elab "slowTrivial%" : term => do
+  IO.addHeartbeats (100000 * 1000)
+  Core.checkMaxHeartbeats "slowTrivial%"
+  return Lean.mkConst ``True.intro
+
+-- The option does nothing, but the first run of the linter reaches its limit of 50,000 heartbeats.
+#guard_msgs in
+set_option autoImplicit true in
+theorem slow : True := slowTrivial%
+
 /-! ## Options that change something, but may not be needed
 
 Without `tryHarder`, the linter does not flag them: see `NoSizeOfSpec`, `exportedTheorem` and
@@ -114,6 +158,11 @@ Note: This linter can be disabled with
 set_option genSizeOfSpec false in
 structure NoSizeOfSpec' where
   n : Nat
+
+/-- * the type of `boundName'` has different names or kinds of variables -/
+#guard_msgs (substring := true) in
+set_option autoImplicit true in
+theorem boundName' : natToTrue% := fun _ => trivial
 
 /-- * `exportedTheorem'` is not visible in other modules -/
 #guard_msgs (substring := true) in
@@ -244,6 +293,11 @@ theorem commentAfter : True := trivial
 -- a comment
 set_option autoImplicit true in
 theorem commentBefore : True := trivial
+
+#guard_msgs in
+/- a block comment -/
+set_option autoImplicit true in
+theorem blockCommentBefore : True := trivial
 
 #guard_msgs in
 set_option linter.unnecessarySetOptionIn false in

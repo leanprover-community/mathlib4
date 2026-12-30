@@ -5,6 +5,7 @@ Authors: Damiano Testa
 -/
 module
 
+public meta import Lean.Compiler.LCNF.PhaseExt
 public meta import Lean.DefEqAttrib
 public meta import Lean.Elab.Command
 public meta import Lean.Linter.Basic
@@ -40,9 +41,11 @@ not already have, including warnings from other linters, then the `set_option` i
 the linter compares
 
 * the new declarations: names, types, values of definitions, visibility and `defeq` tags, also for
-  the auxiliary definitions that they use, such as the ones for `match`;
+  the auxiliary definitions that they use, such as the ones for `match`. The names and the kinds of
+  bound variables matter, since they are part of how a declaration is used;
 * the equation lemmas of the new definitions;
-* all other data that the file stores for the files that import it, such as what attributes add.
+* all other data that the file stores for the files that import it, such as what attributes add,
+  except for the intermediate code of the compiler.
 
 Proofs are not compared, nor are declarations that only appear in proofs.
 
@@ -56,10 +59,13 @@ unnecessary.
 
 ## What is not flagged
 
-* A `set_option ... in` with a comment right after the `in` or on the line before: the comment is
-  taken as a sign that the option is there on purpose. `scripts/rm_set_option.py` does the same.
+* A `set_option ... in` with a comment right after the `in` or right before the option: the comment
+  is taken as a sign that the option is there on purpose. `scripts/rm_set_option.py` does the same.
+  An `#adaptation_note` does not count as a comment: it marks something to look at again later.
 * Options that only affect output or compilation, such as `pp` and `trace`.
 * Options of environment linters, since those linters do not run while the file is elaborated.
+* An option in front of a declaration that takes more than 50,000 heartbeats without it: see the
+  implementation notes.
 * `maxHeartbeats`, unless `linter.unnecessarySetOptionIn.heartbeats` is `true`, since the number of
   heartbeats changes easily with unrelated modifications.
 * A `set_option ... in` inside a term or a tactic block, and a `set_option` without `in`.
@@ -67,10 +73,18 @@ unnecessary.
 
 ## Implementation notes
 
-Usually the `set_option` is needed and the second run has errors. Lean still adds such a broken
-declaration to the environment and applies its attributes to it, and this can panic, for instance
-with `@[simps]`. In CI, a panic stops the build of the file. This is why the linter first elaborates
-the command without its attributes, and goes on only if this has no errors.
+Usually the `set_option` is needed and the second run has errors. This is why the linter begins with
+a *first run* that is only a filter: if it has errors, then the option counts as needed, and
+otherwise the linter elaborates the command once more, and only this decides. The first run is
+different in two ways.
+
+* It leaves out most attributes. Lean adds also a broken declaration to the environment and applies
+  its attributes to it, and this can panic, for instance with `@[simps]`. In CI, a panic stops the
+  build of the file. The attributes in `keptAttributes` stay, since they have an effect on how Lean
+  elaborates the declaration itself.
+* It has a limit of 50,000 heartbeats. Without an option that it needs, a declaration often runs
+  until it reaches the limit, and this is where the linter would spend most of its time. A lower
+  limit can only hide an option that is unnecessary: it never flags one that is needed.
 
 Some options have a delayed effect. Lean generates the equation lemmas of a definition only when
 they are needed, possibly in another file, and it uses the options that were set at the definition:
@@ -86,8 +100,9 @@ The re-elaboration itself is in an ordinary linter that reads that state, not in
 each run of the stateful linters waits for the previous one, so slow work there would be sequential
 through the whole file.
 
-The linter is off by default, because it elaborates every command with a tested `set_option` at
-least twice. Mathlib turns it on in its `lakefile.lean`.
+The linter is off by default, also in Mathlib, because it elaborates every command with a tested
+`set_option` again. This would slow down not only the build, but also the editor, after each edit.
+It is meant for an occasional run on all of Mathlib, or for a single file.
 -/
 
 meta section
@@ -149,6 +164,9 @@ def testedKinds : List SyntaxNodeKind := [
     ``Parser.Command.mixfix
   ]
 
+/-- The options that limit heartbeats. -/
+def heartbeatLimits : List Name := [`maxHeartbeats, `synthInstance.maxHeartbeats]
+
 /-- Options starting with one of these have effects that the linter does not see. -/
 def ignoredRoots : List Name := [
     `pp, `trace, `profiler, `diagnostics, `format, `doc,
@@ -159,7 +177,7 @@ def ignoredRoots : List Name := [
 def isTested (opt : Name) (heartbeats : Bool) : CommandElabM Bool := do
   if ignoredRoots.any (·.isPrefixOf opt) then return false
   if linter.unnecessarySetOptionIn.name.isPrefixOf opt then return false
-  if opt == `maxHeartbeats || opt == `synthInstance.maxHeartbeats then return heartbeats
+  if heartbeatLimits.contains opt then return heartbeats
   return !(← envLinterOptionsRef.get).any fun envOpt => envOpt.name == opt
 
 /--
@@ -176,7 +194,8 @@ def joinIn (layers : Array Syntax) (cmd : Syntax) : Syntax :=
   layers.foldr (init := cmd) fun layer inner => layer.setArg 2 inner
 
 /--
-Does the `... in` node `layer` have a comment right after its `in` or on the line before it?
+Does the `... in` node `layer` have a comment right after its `in` or right before it? An
+`#adaptation_note` and a module docstring do not count.
 Returns `true` also if `layer` has no position, since then it does not come from the source file.
 -/
 def hasComment (layer : Syntax) : CommandElabM Bool := do
@@ -184,18 +203,52 @@ def hasComment (layer : Syntax) : CommandElabM Bool := do
   let some inStop := layer[1].getTailPos? | return true
   let some next := layer[2].getPos? | return true
   let map ← getFileMap
-  let text (a b : String.Pos.Raw) : String :=
-    (String.Pos.Raw.extract map.source a b).trimAscii.copy
+  let text (a b : String.Pos.Raw) : String := String.Pos.Raw.extract map.source a b
   -- Only whitespace and comments can be between `in` and the next command.
-  unless (text inStop next).isEmpty do return true
+  unless (text inStop next).trimAscii.isEmpty do return true
   let line := (map.toPosition start).line
   if line ≤ 1 then return false
-  return (text (map.lineStart (line - 1)) (map.lineStart line)).startsWith "--"
+  if (text (map.lineStart (line - 1)) (map.lineStart line)).trimAscii.startsWith "--" then
+    return true
+  -- Is there a block comment that ends on the line before?
+  let before := (text 0 start).trimAsciiEnd.copy
+  unless before.endsWith "-/" && line ≤ (map.toPosition ⟨before.utf8ByteSize⟩).line + 1 do
+    return false
+  -- `/-!` begins a module docstring and `/--` begins the text of an `#adaptation_note`.
+  let comment := (before.splitOn "/-").getLastD ""
+  return !(comment.startsWith "!" || comment.startsWith "-")
 
-/-- Removes the attributes from all declarations in `cmd`: see the implementation notes. -/
+/--
+The attributes that have an effect while Lean elaborates the declaration itself, for instance on
+whether its value can use private declarations.
+-/
+def keptAttributes : List Name := [
+    `expose, `no_expose, `instance,
+    `reducible, `instance_reducible, `implicit_reducible, `semireducible, `irreducible
+  ]
+
+/--
+Removes the attributes from all declarations in `cmd`, except for the ones in `keptAttributes`: see
+the implementation notes.
+-/
 def eraseAttributes (cmd : Syntax) : Syntax :=
-  cmd.rewriteBottomUp fun stx =>
-    if stx.isOfKind ``Parser.Command.declModifiers then stx.setArg 1 mkNullNode else stx
+  cmd.rewriteBottomUp fun stx => Id.run do
+    unless stx.isOfKind ``Parser.Command.declModifiers do return stx
+    let attrs := stx[1][0]
+    let kept := attrs[1].getSepArgs.filter fun attr =>
+      -- The name is an identifier, or an atom if it is a keyword, such as `instance`.
+      let name := match attr[1][0] with
+        | .atom _ val => .mkSimple val.trimAscii.copy
+        | stx => stx.getId.eraseMacroScopes
+      keptAttributes.contains name
+    if kept.isEmpty then return stx.setArg 1 mkNullNode
+    return stx.setArg 1 (stx[1].setArg 0 (attrs.setArg 1 (Syntax.mkSep kept (mkAtom ","))))
+
+/-- Lowers `maxHeartbeats` to 50,000 for the first run: see the implementation notes. -/
+def limitHeartbeats (opts : Options) : Options :=
+  let limit := maxHeartbeats.get opts
+  -- `0` means that there is no limit.
+  if limit == 0 || 50000 < limit then maxHeartbeats.set opts 50000 else opts
 
 /-- The result of elaborating a command and running the linters on it. -/
 structure Outcome where
@@ -301,16 +354,25 @@ def runInEnv {α : Type} (env : Environment) (act : MetaM α) : CommandElabM α 
     set saved
 
 /--
+The environment extensions that the linter does not compare:
+
+* the options for the equation lemmas: see the implementation notes in the module documentation;
+* the intermediate code of the compiler, which later files use only to compile their own code. The
+  linter still compares the final code.
+-/
+def ignoredExtensions : List Name :=
+  [``Meta.eqnOptionsExt, ``Compiler.LCNF.baseExt, ``Compiler.LCNF.monoExt]
+
+/--
 What the environment extensions store for the files that import the current one.
 
-We leave out the options for the equation lemmas: see the implementation notes in the module
-documentation.
+We leave out the data in `ignoredExtensions`.
 -/
 def storedData (env : Environment) :
     BaseIO (Array (Name × OLeanEntries (Array EnvExtensionEntry))) := do
   let mut data := #[]
   for ext in ← persistentEnvExtensionsRef.get do
-    if ext.name == ``Meta.eqnOptionsExt then continue
+    if ignoredExtensions.contains ext.name then continue
     -- `Lean.mkModuleData` reads the states in the same way.
     let mode := match ext.toEnvExtension.asyncMode with
       | .async _ => .sync
@@ -331,6 +393,14 @@ environment extension. It may return `false` on equal data that contains functio
 opaque sameObject {α : Type} (a b : α) : Bool
 
 /--
+Are the equation lemmas `a` and `b` the same? Unlike `==`, this looks also at the names and at the
+kinds of the bound variables in the types.
+-/
+def sameEqns (a b : Array (Name × Expr × Bool × Bool)) : Bool :=
+  a.size == b.size && (a.zip b).all fun ((name₁, type₁, tags₁), (name₂, type₂, tags₂)) =>
+    name₁ == name₂ && type₁.equal type₂ && tags₁ == tags₂
+
+/--
 The differences between `env₁` and `env₂`, two ways to extend `old`. Each one says what is the case
 in `env₂`, but not in `env₁`. See the module documentation for what is compared.
 -/
@@ -344,6 +414,9 @@ def differences (old env₁ env₂ : Environment) : CommandElabM (Array String) 
         continue
     if info₁.type != info₂.type || info₁.levelParams != info₂.levelParams then
       diffs := diffs.push s!"the type of {show' name} is different"
+    -- `==` ignores the names and the kinds of bound variables, but `Expr.equal` does not.
+    else if !info₁.type.equal info₂.type then
+      diffs := diffs.push s!"the type of {show' name} has different names or kinds of variables"
     if info₁.value? != info₂.value? || info₁.isTheorem != info₂.isTheorem then
       diffs := diffs.push s!"the value of {show' name} is different"
     match exportedForm env₁ name, exportedForm env₂ name with
@@ -367,7 +440,7 @@ def differences (old env₁ env₂ : Environment) : CommandElabM (Array String) 
   let eqns₁ ← runInEnv env₁ <| defs.mapM eqnsOf
   let eqns₂ ← runInEnv env₂ <| defs.mapM eqnsOf
   for name in defs, eqns in eqns₁.zip eqns₂ do
-    if eqns.1 != eqns.2 then
+    unless sameEqns eqns.1 eqns.2 do
       diffs := diffs.push s!"the equation lemmas of {show' name} are different"
   for (name, data₁) in ← storedData env₁, (_, data₂) in ← storedData env₂ do
     unless sameObject data₁ data₂ do diffs := diffs.push s!"the data in `{name}` is different"
@@ -403,10 +476,10 @@ def unnecessarySetOptionInLinter : Linter where run stx := do
     let setOpts : Options → Options :=
       if silencesLinter then fun opts => opts.setBool opt true else id
     let rest := kept.filter (·.getPos? != some start)
-    -- Usually the option is needed and the linter stops here, after a single elaboration.
-    let bare := eraseAttributes cmd
-    if bare != cmd then
-      if (← elabFrom env setOpts (joinIn rest bare) (lint := false)).failed then continue
+    -- Usually the option is needed and the linter stops here, after a single short run.
+    let firstOpts := if heartbeatLimits.contains opt then setOpts else limitHeartbeats ∘ setOpts
+    let first ← elabFrom env firstOpts (joinIn rest (eraseAttributes cmd)) (lint := false)
+    if first.failed then continue
     let trial ← elabFrom env setOpts (joinIn rest cmd)
     if trial.failed then continue
     let current ← match current? with
