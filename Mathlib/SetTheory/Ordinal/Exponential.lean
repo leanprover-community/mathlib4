@@ -301,7 +301,7 @@ theorem log_eq_zero_of_left {b : Ordinal} (h : b ≤ 1) (x : Ordinal) : log b x 
   · simp_rw [log, one_opow, preimage_const]
     split_ifs <;> simp
 
-@[deprecated (since := "2026-12-14")] alias log_of_left_le_one := log_eq_zero_of_left
+@[deprecated (since := "2026-12-30")] alias log_of_left_le_one := log_eq_zero_of_left
 
 theorem log_zero_left (x : Ordinal) : log 0 x = 0 := by simp
 theorem log_one_left (x : Ordinal) : log 1 x = 0 := by simp
@@ -400,7 +400,7 @@ theorem log_eq_zero_of_right {b x : Ordinal} (hbx : x < b) : log b x = 0 := by
     · exact log_one_left x
   · rwa [← nonpos_iff_eq_zero, ← lt_add_one_iff, zero_add, ← lt_opow_iff_log_lt hb hx, opow_one]
 
-@[deprecated (since := "2026-12-14")] alias log_eq_zero := log_eq_zero_of_right
+@[deprecated (since := "2026-12-30")] alias log_eq_zero := log_eq_zero_of_right
 
 @[simp]
 theorem log_eq_zero_iff {b x : Ordinal} : log b x = 0 ↔ b ≤ 1 ∨ x < b := by
