@@ -23,7 +23,7 @@ open scoped TensorProduct
 namespace MonoidAlgebra
 variable {R M N S A B : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring A] [CommSemiring B]
   [Algebra R S] [Algebra R A] [Algebra R B] [Algebra S A] [IsScalarTower R S A]
-  [CommMonoid M]
+  [CommMonoid M] [CommMonoid N]
 
 -- Note: Cannot be additivised automatically because of the use of `Multiplicative`
 -- in `AddMonoidAlgebra.liftNCAlgHom` and `of`
@@ -129,7 +129,7 @@ instance instIsPushout [IsPushout R S A B] : IsPushout R S A[M] B[M] where
 instance instIsPushout' [IsPushout R A S B] : IsPushout R A[M] S B[M] :=
   have : IsPushout R S A B := .symm ‹_›; .symm inferInstance
 
-omit [CommMonoid M]
+omit [CommMonoid M] [CommMonoid N]
 
 -- TODO: Generalise to different base rings
 variable (R) in

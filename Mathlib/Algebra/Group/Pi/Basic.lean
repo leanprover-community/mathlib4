@@ -38,8 +38,9 @@ variable {I : Type u}
 -- The indexing type
 variable {α β γ : Type*}
 
--- The family of types already equipped with instances
-variable {f : I → Type v₁}
+-- The families of types already equipped with instances
+variable {f : I → Type v₁} {g : I → Type v₂} {h : I → Type v₃}
+variable (x : ∀ i, f i) (i : I)
 
 namespace Pi
 

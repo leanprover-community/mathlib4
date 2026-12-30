@@ -115,7 +115,7 @@ end Ring
 
 section Field
 
-variable {K} [Field K] [Ring A] [Algebra K A]
+variable {K L} [Field K] [Ring A] [Algebra K A]
 
 theorem Transcendental.of_mem_nonZeroDivisors_of_not_isUnit {a : A} (ha : a ∈ A⁰)
     (hu : ¬ IsUnit a) : Transcendental K a :=
@@ -143,7 +143,7 @@ theorem transcendental_aeval_iff {r : A} {f : K[X]} :
 
 variable [Field L] [Algebra K L]
 
-variable (K) in
+variable (K L) in
 /-- Bijection between algebra equivalences and algebra homomorphisms -/
 noncomputable abbrev algEquivEquivAlgHom [FiniteDimensional K L] :
     (L ≃ₐ[K] L) ≃* (L →ₐ[K] L) :=

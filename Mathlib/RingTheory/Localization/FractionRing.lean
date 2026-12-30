@@ -42,7 +42,7 @@ assert_not_exists Ideal
 
 open scoped nonZeroDivisors
 
-variable (R : Type*) [CommRing R] (S : Type*) [CommRing S]
+variable (R : Type*) [CommRing R] {M : Submonoid R} (S : Type*) [CommRing S]
 variable [Algebra R S] {P : Type*} [CommRing P]
 variable {A : Type*} [CommRing A] (K : Type*)
 
@@ -259,7 +259,7 @@ theorem isDomain_iff_isField : IsDomain R ↔ IsField K := by
 
 end CommRing
 
-variable {B : Type*} [CommRing B] [Field K] {L : Type*} [Field L] [Algebra A K]
+variable {B : Type*} [CommRing B] [IsDomain B] [Field K] {L : Type*} [Field L] [Algebra A K]
   [IsFractionRing A K] {g : A →+* L}
 
 theorem mk'_mk_eq_div {r s} (hs : s ∈ nonZeroDivisors A) :
@@ -310,6 +310,8 @@ variable [Algebra A B] {K₁ K₂ : Type*} [Field K₁] [Field K₂] [Algebra A 
   [IsFractionRing A K₁] {L₁ L₂ : Type*} [Field L₁] [Field L₂] [Algebra B L₁] [Algebra B L₂]
   [Algebra K₁ L₁] [Algebra K₂ L₂] [Algebra A L₁] [Algebra A L₂] [IsScalarTower A K₁ L₁]
   [IsScalarTower A K₂ L₂] [IsScalarTower A B L₁] [IsScalarTower A B L₂]
+
+omit [IsDomain B]
 
 theorem algHom_commutes (e : K₁ →ₐ[A] K₂) (f : L₁ →ₐ[B] L₂) (x : K₁) :
     algebraMap K₂ L₂ (e x) = f (algebraMap K₁ L₁ x) := by
