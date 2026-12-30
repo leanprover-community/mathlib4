@@ -85,9 +85,6 @@ def equivAugmentedCosimplicialObjectFunctorCompToArrowIso :
       (evaluation _ _ |>.obj <| .mk <| WithInitial.homTo <| .mk 0) :=
   .refl _
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The equivalence between functors out of `AugmentedSimplexCategory` and augmented simplicial
 objects. -/
 @[simps!]

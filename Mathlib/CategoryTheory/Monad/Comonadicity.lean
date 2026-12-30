@@ -56,7 +56,6 @@ variable {C : Type u₁} {D : Type u₂}
 variable [Category.{v₁} C] [Category.{v₁} D]
 variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The "main pair" for a coalgebra `(A, α)` is the pair of morphisms `(G α, η_GA)`. It is always a
 coreflexive pair, and will be used to construct the left adjoint to the comparison functor and show
 it is an equivalence.
@@ -147,7 +146,6 @@ theorem comparisonAdjunction_counit_f_aux
       (adj.homEquiv _ A.A).symm (equalizer.ι (G.map A.a) (adj.unit.app (G.obj A.A))) :=
   congr((adj.homEquiv ..).symm $(Category.id_comp _))
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- This is a fork which is helpful for establishing comonadicity: the morphism from this fork to
 the Beck equalizer is the counit for the adjunction on the comparison functor.
 -/
@@ -371,7 +369,6 @@ instance [PreservesLimitOfIsCoreflexivePair F] : ∀ X : Coalgebra adj.toComonad
 
 variable [PreservesLimitOfIsCoreflexivePair F]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Coreflexive (crude) comonadicity theorem. If `F` has a right adjoint, `C` has and `F` preserves
 coreflexive equalizers and `F` reflects isomorphisms, then `F` is comonadic.
 -/

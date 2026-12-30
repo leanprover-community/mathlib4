@@ -81,7 +81,6 @@ instance : IsFibered (forget F) :=
 
 variable (F) (S : 𝒮)
 
-set_option backward.isDefEq.respectTransparency false in
 attribute [local simp] PrelaxFunctor.map₂_eqToHom in
 /-- The inclusion map from `F(S)` into `∫ᶜ F`. -/
 @[simps]

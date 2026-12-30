@@ -116,14 +116,12 @@ theorem toSubsemiring_mono : Monotone (toSubsemiring : RingPreordering R → _) 
 theorem toSubsemiring_strictMono : StrictMono (toSubsemiring : RingPreordering R → _) :=
   fun _ _ => id
 
-set_option linter.deprecated false in
 @[deprecated Subsemiring.IsPreordering.unitsInv_mem +typeChanged (since := "2026-10-28"),
   aesop unsafe 90% apply (rule_sets := [SetLike])]
 theorem unitsInv_mem {P : RingPreordering R} {a : Rˣ} (ha : ↑a ∈ P) : ↑a⁻¹ ∈ P := by
   have : (a * (a⁻¹ * a⁻¹) : R) ∈ P := by aesop (config := { enableSimp := false })
   simp_all
 
-set_option linter.deprecated false in
 @[deprecated Subsemiring.IsPreordering.inv_mem +typeChanged (since := "2026-10-28"),
   aesop unsafe 90% apply (rule_sets := [SetLike])]
 theorem inv_mem {F : Type*} [Field F] {P : RingPreordering F} {a : F} (ha : a ∈ P) :
@@ -132,7 +130,6 @@ theorem inv_mem {F : Type*} [Field F] {P : RingPreordering F} {a : F} (ha : a �
   field_simp at mem
   simp_all
 
-set_option linter.deprecated false in
 @[deprecated Subsemiring.IsPreordering.mem_of_isSumSq +typeChanged (since := "2026-10-28"),
   aesop unsafe 80% apply (rule_sets := [SetLike])]
 theorem mem_of_isSumSq {P : RingPreordering R} {x : R} (hx : IsSumSq x) : x ∈ P := by
@@ -231,7 +228,6 @@ section Field
 
 variable {F : Type*} [Field F]
 
-set_option linter.deprecated false in
 @[deprecated Subsemiring.IsPreordering.isPointed +typeChanged (since := "2026-10-28"),
   aesop unsafe 70% apply]
 protected theorem eq_zero_of_mem_of_neg_mem

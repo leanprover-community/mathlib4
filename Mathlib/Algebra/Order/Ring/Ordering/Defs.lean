@@ -143,7 +143,6 @@ instance : SubsemiringClass (RingPreordering R) R where
 
 variable {R}
 
-set_option linter.deprecated false in
 @[deprecated Subsemiring.IsPreordering.mem_of_isSquare +typeChanged (since := "2026-10-28"),
   aesop unsafe 80% (rule_sets := [SetLike])]
 protected theorem mem_of_isSquare (P : RingPreordering R) {x : R} (hx : IsSquare x) : x ∈ P :=
@@ -155,7 +154,6 @@ protected theorem mul_self_mem (P : RingPreordering R) (x : R) : x * x ∈ P := 
 @[deprecated Subsemiring.IsPreordering.pow_two_mem +typeChanged (since := "2026-10-28"), simp]
 protected theorem pow_two_mem (P : RingPreordering R) (x : R) : x ^ 2 ∈ P := by aesop
 
-set_option linter.deprecated false in
 @[deprecated Subsemiring.IsPreordering.neg_one_notMem +typeChanged (since := "2026-10-28"),
   aesop unsafe 20% forward (rule_sets := [SetLike])]
 protected theorem neg_one_notMem (P : RingPreordering R) : -1 ∉ P :=
