@@ -45,13 +45,12 @@ the argmin in a measurable way.
 
 Once Mathlib has measurable selection theorems, we will be able to prove `HasArgminEstimator` under
 general conditions on the measurable spaces `𝓧` and/or `𝓨`.
-
 -/
 
 @[expose] public section
 
 open MeasureTheory
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

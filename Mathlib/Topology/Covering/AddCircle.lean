@@ -11,7 +11,6 @@ public import Mathlib.Topology.Instances.AddCircle.Defs
 
 /-!
 # Covering maps involving `AddCircle`
-
 -/
 
 public section
@@ -38,8 +37,6 @@ theorem isLocalHomeomorph_coe : IsLocalHomeomorph ((↑) : 𝕜 → AddCircle p)
 end AddCommGroup
 
 section Field
-
-open Topology
 
 variable {𝕜 : Type*} [TopologicalSpace 𝕜] [Ring 𝕜] [IsTopologicalRing 𝕜]
 variable (p : 𝕜) [T0Space (AddCircle p)]

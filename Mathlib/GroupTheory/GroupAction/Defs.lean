@@ -23,7 +23,6 @@ This file defines orbits, stabilizers, and other objects defined in terms of act
 * `MulAction.fixedPoints`
 * `MulAction.fixedBy`
 * `MulAction.stabilizer`
-
 -/
 
 @[expose] public section
@@ -77,7 +76,7 @@ theorem nonempty_orbit (a : α) : Set.Nonempty (orbit M a) :=
 
 @[to_additive]
 theorem mapsTo_smul_orbit (m : M) (a : α) : Set.MapsTo (m • ·) (orbit M a) (orbit M a) :=
-  Set.mapsTo_iff_subset_preimage.mpr <| Set.range_subset_iff.mpr fun m' => ⟨m * m', mul_smul _ _ _⟩
+  .of_subset_preimage <| Set.range_subset_iff.mpr fun m' => ⟨m * m', mul_smul _ _ _⟩
 
 @[to_additive]
 theorem smul_orbit_subset (m : M) (a : α) : m • orbit M a ⊆ orbit M a :=
@@ -191,7 +190,7 @@ lemma FixedPoints.mem_submonoid (a : α) : a ∈ submonoid M α ↔ ∀ m : M, m
   Iff.rfl
 
 instance : SMulCommClass M (FixedPoints.submonoid M α) α where
-  smul_comm g x y := by simp_rw [Submonoid.smul_def, smul_eq_mul, smul_mul', x.2 g]
+  smul_comm g x y := by simp_rw [Submonoid.smul_def, smul_eq_mul, smul_mul', x.property g]
 
 end Monoid
 
@@ -237,11 +236,11 @@ theorem orbit_eq_iff {a b : α} : orbit G a = orbit G b ↔ a ∈ orbit G b :=
 
 @[to_additive]
 theorem mem_orbit_smul (g : G) (a : α) : a ∈ orbit G (g • a) := by
-  simp only [orbit_smul, mem_orbit_self]
+  simp
 
 @[to_additive]
 theorem smul_mem_orbit_smul (g h : G) (a : α) : g • a ∈ orbit G (h • a) := by
-  simp only [orbit_smul, mem_orbit]
+  simp
 
 @[to_additive]
 lemma subgroup_smul_def {H : Subgroup G} (a : H) (b : α) : a • b = (a : G) • b := rfl
@@ -317,7 +316,7 @@ theorem quotient_preimage_image_eq_union_mul (U : Set α) :
     refine ⟨g⁻¹ • a, ?_, by simp +instances [f, orbitRel, Quotient.eq']⟩
     rw [← hu₂]
     convert hu₁
-    simp only [inv_smul_smul]
+    simp
 
 @[to_additive]
 theorem disjoint_image_image_iff {U V : Set α} :
@@ -368,7 +367,7 @@ theorem orbitRel.Quotient.orbit_mk (a : α) :
 @[to_additive]
 theorem orbitRel.Quotient.mem_orbit {a : α} {x : orbitRel.Quotient G α} :
     a ∈ x.orbit ↔ Quotient.mk'' a = x := by
-  induction x using Quotient.inductionOn'
+  induction x using Quotient.inductionOn
   rw [Quotient.eq'']
   rfl
 
@@ -527,7 +526,7 @@ theorem mem_stabilizer_iff {a : α} {g : G} : g ∈ stabilizer G a ↔ g • a =
 @[to_additive]
 lemma le_stabilizer_smul_left [SMul α β] [IsScalarTower G α β] (a : α) (b : β) :
     stabilizer G a ≤ stabilizer G (a • b) := by
-  simp_rw [IsConcreteLE.le_iff, mem_stabilizer_iff, ← smul_assoc]; rintro a h; rw [h]
+  simp_rw [le_iff_mem_imp_mem, mem_stabilizer_iff, ← smul_assoc]; rintro a h; rw [h]
 
 -- This lemma does not need `MulAction G α`, only `SMul G α`.
 -- We use `G'` instead of `G` to locally reduce the typeclass assumptions.
@@ -535,7 +534,7 @@ lemma le_stabilizer_smul_left [SMul α β] [IsScalarTower G α β] (a : α) (b :
 lemma le_stabilizer_smul_right {G'} [Group G'] [SMul α β] [MulAction G' β]
     [SMulCommClass G' α β] (a : α) (b : β) :
     stabilizer G' b ≤ stabilizer G' (a • b) := by
-  simp_rw [IsConcreteLE.le_iff, mem_stabilizer_iff, smul_comm]; rintro a h; rw [h]
+  simp_rw [le_iff_mem_imp_mem, mem_stabilizer_iff, smul_comm]; rintro a h; rw [h]
 
 @[to_additive (attr := simp)]
 lemma stabilizer_smul_eq_left [SMul α β] [IsScalarTower G α β] (a : α) (b : β)

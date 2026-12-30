@@ -25,6 +25,7 @@ f * g = f g
          δ
          |
 ```
+
 diagrammatically, where `μ` stands for multiplication and `δ` for comultiplication.
 
 ## Implementation notes
@@ -133,7 +134,7 @@ instance convNonUnitalSemiring : NonUnitalSemiring (WithConv (C →ₗ[R] A)) wh
       ext; simp [comp_assoc, coassoc_symm, convMul_def]
     _ = (μ ∘ₗ rTensor A μ ∘ₗ ↑(TensorProduct.assoc R A A A).symm) ∘ₗ
         (f.ofConv ⊗ₘ (g.ofConv ⊗ₘ h.ofConv)) ∘ₗ lTensor C δ ∘ₗ δ := by
-      simp only [map_map_comp_assoc_symm_eq, comp_assoc]
+      simp [map_map_comp_assoc_symm_eq, comp_assoc]
     _ = (μ ∘ₗ .lTensor _ μ) ∘ₗ (f.ofConv ⊗ₘ (g.ofConv ⊗ₘ h.ofConv)) ∘ₗ (lTensor C δ ∘ₗ δ) := by
       congr 1
       ext
@@ -197,7 +198,7 @@ instance convAlgebra [CommSemiring S] [Algebra S A] [SMulCommClass R S A] :
   .ofModule smul_mul_assoc mul_smul_comm
 
 @[simp]
-lemma convAlgebraMap_apply [CommSemiring S] [Algebra S A] [SMulCommClass R S A] (s : S) (c : C) :
+lemma convAlgebraMap_apply [CommSemiring S] [Algebra S A] (s : S) (c : C) :
     algebraMap S (WithConv (C →ₗ[R] A)) s c = s • algebraMap R A (counit c) := rfl
 
 end Semiring

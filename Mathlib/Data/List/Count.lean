@@ -22,8 +22,6 @@ public section
 
 assert_not_exists Monoid Set.range
 
-open Nat
-
 variable {α β : Type*}
 
 namespace List

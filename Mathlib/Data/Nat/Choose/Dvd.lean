@@ -14,7 +14,6 @@ public import Mathlib.Data.Nat.Prime.Factorial
 
 public section
 
-
 namespace Nat
 
 namespace Prime

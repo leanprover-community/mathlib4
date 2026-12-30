@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Combinatorics.Additive.PluenneckeRuzsa
 
-import Mathlib.Data.Finset.Density
-
 /-!
 # Doubling and difference constants
 
@@ -17,7 +15,6 @@ This file defines the doubling and difference constants of two finsets in a grou
 
 @[expose] public section
 
-open Finset
 open scoped Pointwise
 
 namespace Finset

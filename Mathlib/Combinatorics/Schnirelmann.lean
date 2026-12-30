@@ -17,7 +17,7 @@ import Mathlib.Tactic.Rify
 # Schnirelmann density
 
 We define the Schnirelmann density of a set `A` of natural numbers as
-$inf_{n > 0} |A ∩ {1,...,n}| / n$. As this density is very sensitive to changes in small values,
+$`inf_{n > 0} |A ∩ {1,...,n}| / n`. As this density is very sensitive to changes in small values,
 we must exclude `0` from the infimum, and from the intersection.
 
 ## Main statements
@@ -35,6 +35,7 @@ Further, we use `Finset.Ioc` rather than a set intersection since the set is fin
 which reduces the proof obligations later that would arise with `Nat.card`.
 
 ## TODO
+
 * Give other calculations of the density, for example powers and their sumsets.
 * Define other densities like the lower and upper asymptotic density, and the natural density,
   and show how these relate to the Schnirelmann density.
@@ -42,14 +43,14 @@ which reduces the proof obligations later that would arise with `Nat.card`.
 
 ## References
 
-* [Ruzsa, Imre, *Sumsets and structure*][ruzsa2009]
+* {cite "ruzsa2009"}[I. Ruzsa, _Sumsets and structure_]
 -/
 
 @[expose] public section
 
 open Finset
 
-/-- The Schnirelmann density is defined as the infimum of $|A ∩ {1, ..., n}| / n$ as n ranges over
+/-- The Schnirelmann density is defined as the infimum of $`|A ∩ {1, ..., n}| / n` as n ranges over
 the positive naturals. -/
 noncomputable def schnirelmannDensity (A : Set ℕ) [DecidablePred (· ∈ A)] : ℝ :=
   ⨅ n : {n : ℕ // 0 < n}, #{a ∈ Ioc 0 n | a ∈ A} / n
@@ -102,7 +103,7 @@ lemma schnirelmannDensity_le_of_notMem {k : ℕ} (hk : k ∉ A) :
   gcongr
   rw [← Nat.cast_pred hk', Nat.cast_le]
   suffices {a ∈ Ioc 0 k | a ∈ A} ⊆ Ioo 0 k from (card_le_card this).trans_eq (by simp)
-  rw [← Ioo_insert_right hk', filter_insert, ite_eq_right hk]
+  rw [← insert_right_Ioo hk', filter_insert, ite_eq_right hk]
   exact filter_subset _ _
 
 /-- The Schnirelmann density of a set not containing `1` is `0`. -/
@@ -251,7 +252,7 @@ lemma schnirelmannDensity_setOfPred_mod_eq_one {m : ℕ} (hm : m ≠ 1) :
   simp only [Set.mem_ofPred_eq]
   have : (Icc 0 ((n - 1) / m)).image (· * m + 1) ⊆ {x ∈ Ioc 0 n | x % m = 1} := by
     simp only [subset_iff, mem_image, forall_exists_index, mem_filter, mem_Ioc, mem_Icc, and_imp]
-    rintro _ y _ hy' rfl
+    rintro - y - hy' rfl
     have hm : 2 ≤ m := hm.lt_of_le' hm'
     simp only [Nat.mul_add_mod', Nat.mod_eq_of_lt hm, add_pos_iff, or_true, and_true, true_and,
       ← Nat.le_sub_iff_add_le hn, zero_lt_one]
@@ -297,7 +298,7 @@ theorem add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity {A B : 
     [DecidablePred (· ∈ A)] [DecidablePred (· ∈ B)] (hA : 0 ∈ A) (hB : 0 ∈ B)
     (h : 1 ≤ schnirelmannDensity A + schnirelmannDensity B) : A + B = .univ := by
   rw [Set.eq_univ_iff_forall]
-  rintro (_ | m)
+  rintro (- | m)
   · exact ⟨0, hA, 0, ⟨hB, rfl⟩⟩
   set n := m + 1
   by_cases hnA : n ∈ A

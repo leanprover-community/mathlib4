@@ -92,7 +92,7 @@ end Definition
 
 section Whisker
 
-open TypeCat Limits Types
+open Limits Types
 
 variable {C D E : Type u} [Category* C] [Category* D] [Category* E]
 
@@ -175,7 +175,7 @@ section LeftUnitor
 
 variable {C : Type u} [Category.{u} C] {D : Type u} [Category* D]
 
-open Limits TypeCat
+open Limits
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -194,7 +194,6 @@ def leftUnitor (P : Profunctor.{u} C D) : Profunctor.id.comp P ≅ P :=
     (fun f ↦ by dsimp; ext; simp [compDiagram, chosenCoend.ι_apply _]))
     (fun f ↦ by ext _ ⟨_, _⟩; simp [Types.chosenCoend_def, chosenCoend.map_apply])
 
-set_option backward.defeqAttrib.useBackward true in
 attribute [local simp] Types.chosenCoend_def in
 @[simp]
 lemma leftUnitor_hom_app_app_mk (P : Profunctor.{u} C D) (X : C) (Y : Dᵒᵖ)
@@ -216,7 +215,7 @@ end LeftUnitor
 
 section RightUnitor
 
-open Limits TypeCat
+open Limits
 
 variable {C : Type u} [Category* C] {D : Type u} [Category.{u} D]
 
@@ -261,7 +260,7 @@ section Associator
 variable {C D E F : Type u} [Category* C] [Category* D] [Category* E] [Category* F]
   (P : Profunctor.{max w u} C D) (Q : Profunctor.{max w u} D E) (R : Profunctor.{max w u} E F)
 
-open TypeCat Limits Types
+open Limits Types
 
 /-- The map on representatives underlying `associatorHom`. -/
 def associatorHomFun (X : C) (Y : Fᵒᵖ) (e : E) (r : (R.obj e).obj (op (unop Y))) :
@@ -370,7 +369,6 @@ def associator : (P.comp Q).comp R ≅ P.comp (Q.comp R) :=
       simp [associatorComponents, associatorHom, associatorHomFun, chosenCoend_def,
         chosenCoend.map_apply, Quot.map]
 
-set_option backward.defeqAttrib.useBackward true in
 attribute [local simp] Types.chosenCoend_def in
 @[simp]
 lemma associator_hom_app_app_mk (X : C) (Y : Fᵒᵖ) (d : D) (e : E)
@@ -379,7 +377,6 @@ lemma associator_hom_app_app_mk (X : C) (Y : Fᵒᵖ) (d : D) (e : E)
       (Quot.mk _ ⟨e, Quot.mk _ ⟨d, p, q⟩, r⟩)) =
       Quot.mk _ ⟨d, p, Quot.mk _ ⟨e, q, r⟩⟩ := rfl
 
-set_option backward.defeqAttrib.useBackward true in
 attribute [local simp] Types.chosenCoend_def in
 @[simp]
 lemma associator_inv_app_app_mk (X : C) (Y : Fᵒᵖ) (d : D) (e : E)

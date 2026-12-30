@@ -10,12 +10,9 @@ public import Mathlib.GroupTheory.MonoidLocalization.Basic
 
 /-!
 # Ordered structures on localizations of commutative monoids
-
 -/
 
 @[expose] public section
-
-open Function
 
 namespace Localization
 

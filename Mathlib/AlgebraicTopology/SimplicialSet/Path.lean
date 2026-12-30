@@ -32,7 +32,8 @@ open scoped Simplicial
 namespace SSet
 namespace Truncated
 
-open SimplexCategory.Truncated Truncated.Hom SimplicialObject.Truncated
+open Truncated.Hom
+open scoped SimplexCategory.Truncated SimplicialObject.Truncated
 
 /-- A path of length `n` in a 1-truncated simplicial set `X` is a directed path
 of `n` edges. -/
@@ -136,7 +137,6 @@ lemma map_vertex (f : Path X m) (σ : X ⟶ Y) (i : Fin (m + 1)) :
 lemma map_arrow (f : Path X m) (σ : X ⟶ Y) (i : Fin m) :
     (f.map σ).arrow i = σ.app (op ⦋1⦌ₙ₊₁) (f.arrow i) :=
   rfl
-
 
 lemma map_interval (f : Path X m) (σ : X ⟶ Y) (j l : ℕ) (h : j + l ≤ m) :
     (f.map σ).interval j l h = (f.interval j l h).map σ :=
@@ -302,7 +302,7 @@ lemma spine_arrow (Δ : X _⦋n⦌) (i : Fin n) :
 
 lemma spine_δ₀ {m : ℕ} (x : X _⦋m + 1⦌) :
     X.spine m (X.δ 0 x) = (X.spine (m + 1) x).interval 1 m := by
-  obtain _ | m := m
+  obtain - | m := m
   · ext
     simp [spine, Path.vertex, Truncated.Path.vertex,
       Truncated.spine, Path.interval, Truncated.Path.interval,
@@ -375,7 +375,7 @@ def horn.spineId {n : ℕ} (i : Fin (n + 3))
     (h₀ : 0 < i) (hₙ : i < Fin.last (n + 2)) :
     Path (Λ[n + 2, i] : SSet.{u}) (n + 2) :=
   Λ[n + 2, i].liftPath (stdSimplex.spineId (n + 2)) (by simp) (fun j ↦ by
-    convert (horn.primitiveEdge.{u} h₀ hₙ j).2
+    convert (horn.primitiveEdge.{u} h₀ hₙ j).property
     ext a
     fin_cases a <;> rfl)
 
