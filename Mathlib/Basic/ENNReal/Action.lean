@@ -22,8 +22,6 @@ open scoped NNReal
 
 namespace ENNReal
 
-variable {a b c : ℝ≥0∞} {r : ℝ≥0}
-
 -- TODO: generalize some of these to `WithTop α`
 section Actions
 

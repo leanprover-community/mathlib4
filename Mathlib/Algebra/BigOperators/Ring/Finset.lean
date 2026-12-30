@@ -27,7 +27,7 @@ assert_not_exists Field
 
 open Fintype
 
-variable {ι κ M R : Type*} {s s₁ s₂ : Finset ι} {i : ι}
+variable {ι κ M R : Type*} {s : Finset ι}
 
 namespace Finset
 
@@ -296,7 +296,7 @@ end Finset
 open Finset
 
 namespace Fintype
-variable {ι κ R : Type*} [Fintype ι] [Fintype κ] [CommSemiring R]
+variable {ι κ R : Type*} [Fintype ι] [CommSemiring R]
 
 lemma sum_pow (f : ι → R) (n : ℕ) : (∑ a, f a) ^ n = ∑ p : Fin n → ι, ∏ i, f (p i) := by
   simp [sum_pow']

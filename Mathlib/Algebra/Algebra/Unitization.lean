@@ -398,7 +398,7 @@ theorem linearMap_ext {N} [CommSemiring S] [AddCommMonoid R] [AddCommMonoid A] [
   (linearEquiv S R A).arrowCongr (.refl ..) |>.injective <|
     LinearMap.prod_ext (LinearMap.ext hl) (LinearMap.ext hr)
 
-variable [Semiring S] [Semiring R] [AddCommMonoid A] [SMul R A] [Module S R] [Module S A]
+variable [Semiring S] [Semiring R] [AddCommMonoid A] [Module S R] [Module S A]
 
 variable (S R A) in
 /-- The canonical `S`-linear inclusion `A → Unitization R A`. -/
@@ -408,7 +408,6 @@ def inrHom : A →ₗ[S] Unitization R A where
   map_add' := inr_add R
   map_smul' := inr_smul R
 
-omit [SMul R A] in
 lemma inrHom_injective : Function.Injective (inrHom S R A) := Unitization.inr_injective
 
 variable (S R A) in
@@ -665,7 +664,7 @@ protected theorem fst_algebraMap (s : S) :
 protected theorem snd_algebraMap (s : S) : (algebraMap S (Unitization R A) s).snd = 0 :=
   rfl
 
-variable (S R A)
+variable (R A)
 
 /-- The canonical `R`-algebra projection `Unitization R A → R`. -/
 @[simps]

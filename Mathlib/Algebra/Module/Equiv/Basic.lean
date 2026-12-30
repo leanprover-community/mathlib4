@@ -28,7 +28,7 @@ section AddCommMonoid
 
 namespace LinearEquiv
 
-variable [Semiring R] [Semiring S] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂]
+variable [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid M₂]
 
 section RestrictScalars
 

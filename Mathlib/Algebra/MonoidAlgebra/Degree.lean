@@ -397,7 +397,7 @@ variable (D) in
 lemma supDegree_mem_range (hp : p ≠ 0) : p.supDegree D ∈ Set.range D := by
   obtain ⟨a, -, he⟩ := exists_supDegree_mem_support D hp; exact ⟨a, he.symm⟩
 
-variable {ι : Type*} {s : Finset ι} {i : ι} (hi : i ∈ s) {f : ι → R[A]}
+variable {ι : Type*} {s : Finset ι} {i : ι} {f : ι → R[A]}
 
 lemma supDegree_sum_lt (hs : s.Nonempty) {b : B}
     (h : ∀ i ∈ s, (f i).supDegree D < b) : (∑ i ∈ s, f i).supDegree D < b := by

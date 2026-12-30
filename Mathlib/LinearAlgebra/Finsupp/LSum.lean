@@ -247,8 +247,8 @@ end Equiv
 
 end Finsupp
 
-variable {R : Type*} {M : Type*} {N : Type*}
-variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
+variable {R : Type*} {M : Type*}
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section
 

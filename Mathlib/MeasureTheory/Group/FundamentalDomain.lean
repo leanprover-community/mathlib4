@@ -604,14 +604,12 @@ end IsFundamentalDomain
 
 section FundamentalDomainMeasure
 
-variable (G) [Group G] [MulAction G α] [MeasurableSpace α]
+variable [Group G] [MulAction G α] [MeasurableSpace α]
   (μ : Measure α)
 
 local notation "α_mod_G" => MulAction.orbitRel G α
 
 local notation "π" => @Quotient.mk _ α_mod_G
-
-variable {G}
 
 @[to_additive addMeasure_map_restrict_apply]
 lemma measure_map_restrict_apply (s : Set α) {U : Set (Quotient α_mod_G)}

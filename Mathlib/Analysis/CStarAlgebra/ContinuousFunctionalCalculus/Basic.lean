@@ -393,8 +393,6 @@ end SpectralOrder
 
 section NonnegSpectrumClass
 
-variable [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
-
 end NonnegSpectrumClass
 
 section cfc_inr

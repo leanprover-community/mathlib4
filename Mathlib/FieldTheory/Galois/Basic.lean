@@ -64,14 +64,12 @@ theorem isGalois_iff : IsGalois F E ↔ Algebra.IsSeparable F E ∧ Normal F E :
 attribute [instance 100] IsGalois.to_isSeparable IsGalois.to_normal
 
 -- see Note [lower instance priority]
-variable (F E)
+variable (F)
 
 namespace IsGalois
 
 instance self : IsGalois F F :=
   ⟨⟩
-
-variable {E}
 
 theorem integral [IsGalois F E] (x : E) : IsIntegral F x :=
   to_normal.isIntegral x
@@ -596,8 +594,7 @@ end GaloisEquivalentDefinitions
 
 section normalClosure
 
-variable (k K F : Type*) [Field k] [Field K] [Field F] [Algebra k K] [Algebra k F] [Algebra K F]
-  [IsScalarTower k K F]
+variable (k K F : Type*) [Field k] [Field K] [Field F] [Algebra k K] [Algebra k F]
 
 /-- Let `F / K / k` be a tower of field extensions. If `K` is separable over `k` and `F` is normal
 over `k`, then the normal closure of `K` over `k` in `F` is Galois over `k`. -/

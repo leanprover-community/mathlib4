@@ -45,7 +45,6 @@ private def torsionAux
 
 variable [IsManifold I 2 M] [CompleteSpace E]
   {cov : (Π x : M, TangentSpace I x) → (Π x : M, TangentSpace I x →L[𝕜] TangentSpace I x)}
-  {X Y : Π x : M, TangentSpace I x}
 
 private theorem torsionAux_tensorial₁ (hcov : IsCovariantDerivativeOn E cov) (x : M)
     (Y : Π x, TangentSpace I x) :
@@ -89,13 +88,11 @@ theorem torsion_apply_eq_extend (hcov : IsCovariantDerivativeOn E cov univ) {x}
         VectorField.mlieBracket I (extend E X₀) (extend E Y₀) x := by
   simp [torsion, torsionAux, TensorialAt.mkHom₂_apply_eq_extend]
 
-variable (X) in
 @[simp]
 lemma torsion_self (hcov : IsCovariantDerivativeOn E cov univ) (X₀ : TangentSpace I x) :
     hcov.torsion x X₀ X₀ = 0 := by
   simp [torsion_apply_eq_extend]
 
-variable (X Y) in
 lemma torsion_antisymm (hcov : IsCovariantDerivativeOn E cov univ) (X₀ Y₀ : TangentSpace I x) :
     hcov.torsion x X₀ Y₀ = - hcov.torsion x Y₀ X₀ := by
   simp only [torsion_apply_eq_extend, neg_sub]

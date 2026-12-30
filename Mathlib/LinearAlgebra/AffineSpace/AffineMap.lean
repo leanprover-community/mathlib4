@@ -787,7 +787,6 @@ def pi (f : (i : ι) → (P1 →ᵃ[k] φp i)) : P1 →ᵃ[k] ((i : ι) → φp 
 --fp for when the image is a dependent AffineSpace φp i, fv for when the
 --image is a Module φv i, f' for when the image isn't dependent.
 variable (fp : (i : ι) → (P1 →ᵃ[k] φp i)) (fv : (i : ι) → (P1 →ᵃ[k] φv i))
-  (f' : ι → P1 →ᵃ[k] P2)
 
 @[simp]
 theorem pi_apply (c : P1) (i : ι) : pi fp c i = fp i c :=
@@ -852,8 +851,8 @@ end Ring
 
 section CommRing
 
-variable [CommRing k] [AddCommGroup V1] [AffineSpace V1 P1] [AddCommGroup V2]
-variable [Module k V1] [Module k V2]
+variable [CommRing k] [AddCommGroup V1] [AffineSpace V1 P1]
+variable [Module k V1]
 
 /-- `homothety c r` is the homothety (also known as dilation) about `c` with scale factor `r`. -/
 def homothety (c : P1) (r : k) : P1 →ᵃ[k] P1 :=

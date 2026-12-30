@@ -198,7 +198,7 @@ lemma algHom_ext' {f g : AdjoinRoot p →ₐ[S] T}
 
 end Algebra
 
-variable {f g}
+variable {f}
 
 instance hasCoeT : CoeTC R (AdjoinRoot f) :=
   ⟨of f⟩
@@ -527,7 +527,7 @@ lemma algEquivOfEq_root (f g : S[X]) (hfg) : algEquivOfEq R f g hfg (root f) = r
   rw [coe_algEquivOfEq, algHomOfDvd_root]
 
 section comp
-variable (f g) (x : R)
+variable (f) (x : R)
 
 /-- Adjoining a root of `f(g(x))` is the same as first adjoining a root of `f(x)`,
 and then adjoining a root of `g(x) - root f`. -/
@@ -1080,11 +1080,9 @@ end
 
 section TensorProduct
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
-  {p : Polynomial S}
 
 open Algebra TensorProduct
 
-variable (p) in
 /-- Adjoining a root is preserved under base change. -/
 def tensorAlgEquiv (p : S[X]) (q : (T ⊗[R] S)[X]) (h : p.map includeRight.toRingHom = q) :
     T ⊗[R] AdjoinRoot p ≃ₐ[T] AdjoinRoot q := by

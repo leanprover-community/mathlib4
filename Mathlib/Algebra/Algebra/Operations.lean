@@ -385,13 +385,12 @@ theorem pow_eq_bot [IsReduced A] {M : Submodule R A} {n : ℕ} (hn : n ≠ 0) :
 
 end Module
 
-variable {ι : Sort uι}
 variable {R : Type u} [CommSemiring R]
 
 section AlgebraSemiring
 
 variable {A : Type v} [Semiring A] [Algebra R A]
-variable (S T : Set A) {M N P Q : Submodule R A} {m n : A}
+variable (S T : Set A) {M N P : Submodule R A}
 
 theorem one_eq_range : (1 : Submodule R A) = LinearMap.range (Algebra.linearMap R A) := by
   rw [one_eq_span, LinearMap.span_singleton_eq_range,
@@ -450,7 +449,7 @@ theorem span_mul_span : span R S * span R T = span R (S * T) := by
 
 lemma mul_def : M * N = span R (M * N : Set A) := by simp [← span_mul_span]
 
-variable {R} (P Q)
+variable {R}
 
 protected theorem mul_one : M * 1 = M := by
   conv_lhs => rw [one_eq_span, ← span_eq M]
@@ -570,7 +569,7 @@ theorem mem_span_mul_finite_of_mem_mul {P Q : Submodule R A} {x : A} (hx : x ∈
   Submodule.mem_span_mul_finite_of_mem_span_mul
     (by rwa [← span_eq P, ← span_eq Q, span_mul_span] at hx)
 
-variable {M N P}
+variable {N}
 
 theorem mem_span_singleton_mul {x y : A} : x ∈ span R {y} * P ↔ ∃ z ∈ P, y * z = x := by
   simp_rw [mul_eq_map₂, map₂_span_singleton_eq_map, mem_map, LinearMap.mul_apply_apply]
@@ -593,7 +592,7 @@ lemma mul_mem_smul_iff {S} [Ring S] [Algebra R S] {x : S} {p : Submodule R S} {y
     x * y ∈ x • p ↔ y ∈ p := by
   simp [mem_smul_pointwise_iff_exists, mul_cancel_left_mem_nonZeroDivisors hx]
 
-variable (M N) in
+variable (N) in
 theorem mul_smul_mul_eq_smul_mul_smul (x y : R) : (x * y) • (M * N) = (x • M) * (y • N) :=
   mul_smul_mul_comm x y M N
 
@@ -603,8 +602,6 @@ instance idemSemiring : IdemSemiring (Submodule R A) where
   mul_one := Submodule.mul_one
 
 instance : IsOrderedRing (Submodule R A) where
-
-variable (M)
 
 theorem span_pow (s : Set A) : ∀ n : ℕ, span R s ^ n = span R (s ^ n)
   | 0 => by rw [pow_zero, pow_zero, one_eq_span_one_set]

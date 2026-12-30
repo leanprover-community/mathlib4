@@ -295,7 +295,7 @@ lemma hasMap_of_iso (e : X ≅ Y) (p : I → J) [HasMap X p] : HasMap Y p := fun
   exact hasColimit_of_iso α.symm
 
 section
-variable [X.HasMap p] [Y.HasMap p]
+variable [X.HasMap p]
 
 /-- Given `X : GradedObject I C` and `p : I → J`, `X.mapObj p` is the graded object by `J`
 which in degree `j` consists of the coproduct of the `X i` such that `p i = j`. -/
@@ -419,7 +419,7 @@ noncomputable def map [∀ (j : J), HasColimitsOfShape (Discrete (p ⁻¹' {j}))
   obj X := X.mapObj p
   map φ := mapMap φ p
 
-variable {C} (X Y)
+variable {C} (X)
 variable (q : J → K) (r : I → K) (hpqr : ∀ i, q (p i) = r i)
 
 section
@@ -484,7 +484,7 @@ lemma ιMapObjOrZero_eq (h : p i = j) : X.ιMapObjOrZero p i j = X.ιMapObj p i 
 
 lemma ιMapObjOrZero_eq_zero (h : p i ≠ j) : X.ιMapObjOrZero p i j = 0 := dite_eq_right h
 
-variable {X Y} in
+variable {X} in
 @[reassoc (attr := simp)]
 lemma ιMapObjOrZero_mapMap :
     X.ιMapObjOrZero p i j ≫ mapMap φ p j = φ i ≫ Y.ιMapObjOrZero p i j := by

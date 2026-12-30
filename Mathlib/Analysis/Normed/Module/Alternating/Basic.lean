@@ -53,7 +53,7 @@ instance ContinuousAlternatingMap.instContinuousEval {𝕜 ι E F : Type*}
 section Seminorm
 
 universe u wE wF wG v
-variable {𝕜 : Type u} {n : ℕ} {E : Type wE} {F : Type wF} {G : Type wG} {ι : Type v}
+variable {𝕜 : Type u} {E : Type wE} {F : Type wF} {G : Type wG} {ι : Type v}
   [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]

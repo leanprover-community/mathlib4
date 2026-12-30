@@ -38,7 +38,7 @@ a matrix is nonsingular if and only if its determinant is not a zero divisor).
 
 public section
 
-variable {R m n : Type*} [CommSemiring R] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+variable {R n : Type*} [CommSemiring R] [Fintype n] [DecidableEq n]
 variable {A : Matrix n n R}
 
 namespace Matrix

@@ -46,7 +46,7 @@ open scoped Topology ENNReal
 
 universe u v w x y
 
-variable {X Y Z δ : Type*} {ι : Sort y} {s t u : Set X}
+variable {X Y Z δ : Type*} {s : Set X}
 
 section OrderTopology
 
@@ -161,7 +161,7 @@ end Preorder
 
 section PartialOrder
 
-variable [PartialOrder X] [OrderClosedTopology X] [SecondCountableTopology X] {a : X}
+variable [PartialOrder X] [OrderClosedTopology X] [SecondCountableTopology X]
 
 theorem measurableSet_le' : MeasurableSet { p : X × X | p.1 ≤ p.2 } :=
   OrderClosedTopology.isClosed_le'.measurableSet

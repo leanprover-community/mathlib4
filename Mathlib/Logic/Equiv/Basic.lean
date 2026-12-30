@@ -184,8 +184,6 @@ end
 
 section prodCongr
 
-variable (e : α₁ → β₁ ≃ β₂)
-
 -- See also `Equiv.ofPreimageEquiv`.
 /-- A family of equivalences between fibers gives an equivalence between domains. -/
 @[simps!]

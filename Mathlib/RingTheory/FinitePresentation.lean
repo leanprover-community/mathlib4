@@ -49,7 +49,7 @@ variable [CommRing R] [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
 
 namespace FiniteType
 
-variable {R A B}
+variable {R A}
 
 /-- A finitely presented algebra is of finite type. -/
 instance of_finitePresentation [FinitePresentation R A] : FiniteType R A := by

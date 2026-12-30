@@ -31,8 +31,6 @@ public section
 
 open UpperHalfPlane Set Topology
 
-variable (z : ℍ)
-
 namespace EisensteinSeries
 
 /-- The sum defining the Eisenstein series (of weight `k` and level `Γ(N)` with congruence

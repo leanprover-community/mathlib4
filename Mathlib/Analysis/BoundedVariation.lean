@@ -47,7 +47,7 @@ variable {α : Type*} [LinearOrder α] {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {s : Set α} {f : α → E} {g : α → F} {C D : ℝ≥0∞} {B : E →L[ℝ] F →L[ℝ] G}
+  {s : Set α} {f : α → E} {g : α → F} {C D : ℝ≥0∞}
 
 lemma eVariationOn_bilinear_comp_le (hf : ∀ x ∈ s, ‖f x‖ₑ ≤ C) (hg : ∀ x ∈ s, ‖g x‖ₑ ≤ D)
     (B : E →L[ℝ] F →L[ℝ] G) :

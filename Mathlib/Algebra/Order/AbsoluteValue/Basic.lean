@@ -28,7 +28,7 @@ This file defines a bundled type of absolute values `AbsoluteValue R S`.
 
 @[expose] public section
 
-variable {α R S : Type*}
+variable {R S : Type*}
 
 /-- `AbsoluteValue R S` is the type of absolute values on `R` mapping to `S`:
 the maps that preserve `*`, are nonnegative, positive definite and satisfy
@@ -573,13 +573,12 @@ end LinearOrderedCommRing
 
 section IsCancelMulZero
 
-variable {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S] [IsCancelMulZero S]
+variable {S : Type*} [Semiring S] [PartialOrder S] [IsCancelMulZero S]
 
 section Semiring
 
 variable {R : Type*} [Semiring R] [Nontrivial R] (abv : R → S) [IsAbsoluteValue abv]
 
-omit [IsOrderedRing S] in
 theorem abv_one' : abv 1 = 1 :=
   (toAbsoluteValue abv).map_one_of_isLeftRegular
     (IsRegular.of_ne_zero <| (toAbsoluteValue abv).ne_zero one_ne_zero).left
