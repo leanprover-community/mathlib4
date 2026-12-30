@@ -17,11 +17,9 @@ import Mathlib.Algebra.Group.Basic
 
 public section
 
-open Nat
-
 namespace Int
 
-/-! #### Units -/
+/-! ## Units -/
 
 variable {u v : ℤ}
 

@@ -27,8 +27,6 @@ public section
 
 universe u v w u₁ v₁ w₁
 
-open Submodule
-
 variable (F : Type u) (K : Type v) (A : Type w)
 
 namespace Module.Finite
@@ -36,7 +34,8 @@ namespace Module.Finite
 variable [Ring F] [Ring K] [Module F K]
   [AddCommGroup A] [Module K A] [Module.IsTorsionFree K A]
   [Module F A] [IsNoetherian F A] [IsScalarTower F K A] in
-/-- In a tower of field extensions `A / K / F`, if `A / F` is finite, so is `K / F`.
+/--
+In a tower of field extensions `A / K / F`, if `A / F` is finite, so is `K / F`.
 
 (In fact, it suffices that `A` is a nontrivial ring.)
 

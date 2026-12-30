@@ -44,7 +44,8 @@ public section
 
 variable {α : Type*}
 
-/-- `OrderedSub α` means that `α` has a subtraction characterized by `a - b ≤ c ↔ a ≤ c + b`.
+/--
+`OrderedSub α` means that `α` has a subtraction characterized by `a - b ≤ c ↔ a ≤ c + b`.
 In other words, `a - b` is the least `c` such that `a ≤ b + c`.
 
 This is satisfied both by the subtraction in additive ordered groups and by truncated subtraction
@@ -321,7 +322,7 @@ theorem add_tsub_cancel_left (a b : α) : a + b - a = b :=
   Contravariant.AddLECancellable.add_tsub_cancel_left
 
 /-- A more general version of the reverse direction of `sub_eq_sub_iff_add_eq_add` -/
-theorem tsub_eq_tsub_of_add_eq_add (h : a + d = c + b) : a - b = c - d := by
+theorem tsub_eq_tsub_of_add_eq_add (h : a + d = c + b) : a - b = c - d :=
   calc a - b = a + d - d - b := by rw [add_tsub_cancel_right]
            _ = c + b - b - d := by rw [h, tsub_right_comm]
            _ = c - d := by rw [add_tsub_cancel_right]

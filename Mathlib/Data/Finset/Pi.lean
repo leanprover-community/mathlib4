@@ -18,8 +18,6 @@ public import Mathlib.Logic.Function.DependsOn
 * `Finset.pi`: Cartesian product of finsets indexed by a finset.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
 open Function

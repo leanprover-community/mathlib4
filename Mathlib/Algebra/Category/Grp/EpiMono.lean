@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monomorphisms and epimorphisms in `Group`
 
@@ -98,7 +95,7 @@ inductive XWithInfinity
   | fromCoset : X → XWithInfinity
   | infinity : XWithInfinity
 
-open XWithInfinity Equiv.Perm
+open XWithInfinity
 
 local notation "X'" => XWithInfinity f
 
@@ -119,7 +116,7 @@ theorem mul_smul (b b' : B) (x : X') : (b * b') • x = b • b' • x :=
   match x with
   | fromCoset y => by
     change fromCoset _ = fromCoset _
-    simp only [leftCoset_assoc]
+    simp [leftCoset_assoc]
   | ∞ => rfl
 
 theorem one_smul (x : X') : (1 : B) • x = x :=

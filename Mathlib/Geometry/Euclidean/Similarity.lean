@@ -10,9 +10,6 @@ public import Mathlib.Topology.MetricSpace.Similarity
 
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangle Similarity
 
@@ -22,9 +19,7 @@ for similarity based on sides and angles.
 
 public section
 
-open scoped Congruent EuclideanGeometry
-
-open Similar
+open scoped Similar
 
 namespace EuclideanGeometry
 

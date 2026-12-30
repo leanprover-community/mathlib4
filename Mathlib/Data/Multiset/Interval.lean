@@ -11,9 +11,6 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Algebra.Order.Group.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite intervals of multisets
 
@@ -30,9 +27,7 @@ multisets are typically used computationally.
 
 public section
 
-open Finset DFinsupp
-
-open scoped Pointwise
+open Finset
 
 variable {α : Type*}
 

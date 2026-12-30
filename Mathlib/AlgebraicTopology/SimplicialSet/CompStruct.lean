@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.CompStructTruncated
 public import Mathlib.AlgebraicTopology.SimplicialSet.Op
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edges, "triangles" and isos in simplicial sets
 
@@ -36,8 +33,6 @@ of an edge `inv : Edge x₁ x₀` and simplices `homInvId : CompStruct hom inv (
 @[expose] public section
 
 universe v u
-
-open CategoryTheory
 
 open scoped Simplicial
 

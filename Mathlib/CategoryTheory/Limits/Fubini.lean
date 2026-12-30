@@ -13,7 +13,7 @@ import Mathlib.CategoryTheory.Products.Bifunctor
 /-!
 # A Fubini theorem for categorical (co)limits
 
-We prove that $lim_{J × K} G = lim_J (lim_K G(j, -))$ for a functor `G : J × K ⥤ C`,
+We prove that $`lim_{J × K} G = lim_J (lim_K G(j, -))` for a functor `G : J × K ⥤ C`,
 when all the appropriate limits exist.
 
 We begin working with a functor `F : J ⥤ K ⥤ C`. We'll write `G : J × K ⥤ C` for the associated
@@ -437,14 +437,14 @@ section
 
 variable [HasLimitsOfShape K C] [HasLimitsOfShape J C]
 
-open CategoryTheory.prod
-
 /-- A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
-showing that $\lim_k \lim_j G(j,k) ≅ \lim_j \lim_k G(j,k)$.
+showing that $`\lim_k \lim_j G(j,k) ≅ \lim_j \lim_k G(j,k)`.
 -/
 @[to_dual
 /-- A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
-showing that $\colim_k \colim_j G(j,k) ≅ \colim_j \colim_k G(j,k)$.
+showing that
+$`\operatorname{colim}_k \operatorname{colim}_j G(j,k) ≅
+\operatorname{colim}_j \operatorname{colim}_k G(j,k)`.
 -/]
 noncomputable def limitCurrySwapCompLimIsoLimitCurryCompLim :
     limit (curry.obj (Prod.swap K J ⋙ G) ⋙ lim) ≅ limit (curry.obj G ⋙ lim) :=
@@ -476,8 +476,6 @@ end
 section
 
 variable [HasColimitsOfShape K C] [HasColimitsOfShape J C]
-
-open CategoryTheory.prod
 
 @[simp]
 theorem colimitCurrySwapCompColimIsoColimitCurryCompColim_ι_ι_hom {j} {k} :

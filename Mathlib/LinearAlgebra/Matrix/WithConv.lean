@@ -111,11 +111,13 @@ variable [CommSemiring α] [StarRing α] [Fintype n] [DecidableEq n]
 namespace WithConv
 
 variable (m n α) in
-/-- `WithConv (Matrix m n α)` is ⋆-algebraically equivalent to `WithConv ((n → α) →ₗ m → α)`.
+/--
+`WithConv (Matrix m n α)` is ⋆-algebraically equivalent to `WithConv ((n → α) →ₗ m → α)`.
 
 In particular, the convolutive product on linear maps corresponds to the Hadamard product
 on matrices and the intrinsic star on linear maps corresponds to taking the star of each element in
-the matrix. -/
+the matrix.
+-/
 def matrixToLin'StarAlgEquiv :
     WithConv (Matrix m n α) ≃⋆ₐ[α] WithConv ((n → α) →ₗ[α] m → α) where
   __ := congrLinearEquiv toLin'

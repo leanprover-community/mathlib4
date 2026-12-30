@@ -34,7 +34,7 @@ stones towards proving that the canonical functor
 
 ## TODO
 
-- Show that every `P_δ` admits a unique normal form.
+* Show that every `P_δ` admits a unique normal form.
 -/
 
 @[expose] public section
@@ -146,14 +146,16 @@ end IsAdmissible
 
 end IsAdmissible
 
-/-- The construction `simplicialInsert` describes inserting an element in a list of integer and
+/--
+The construction `simplicialInsert` describes inserting an element in a list of integer and
 moving it to its "right place" according to the simplicial relations. Somewhat miraculously,
 the algorithm is the same for the first or the fifth simplicial relations, making it "valid"
 when we treat the list as a normal form for a morphism satisfying `P_δ`, or for a morphism
 satisfying `P_σ`!
 
 This is similar in nature to `List.orderedInsert`, but note that we increment one of the element
-every time we perform an exchange, making it a different construction. -/
+every time we perform an exchange, making it a different construction.
+-/
 @[local grind]
 def simplicialInsert (a : ℕ) : List ℕ → List ℕ
   | [] => [a]
@@ -257,7 +259,7 @@ lemma simplicialEvalσ_of_isAdmissible
       · simp only [Fin.lt_def, Fin.val_castSucc, IsAdmissible.head_val, not_lt] at h₁; grind
       · rfl
     have := h_rec _ _ hL.of_cons (by grind) hj
-    have ha₀ : Fin.ofNat (m₂ + 1) a = a₀ := by ext; simpa [a₀] using hL.head.prop
+    have ha₀ : Fin.ofNat (m₂ + 1) a = a₀ := by ext; simpa [a₀] using hL.head.isLt
     simpa only [toSimplexCategory_obj_mk, SimplexCategory.len_mk, standardσ_cons, Functor.map_comp,
       toSimplexCategory_map_σ, SimplexCategory.σ, SimplexCategory.mkHom,
       SimplexCategory.comp_toOrderHom, SimplexCategory.Hom.toOrderHom_mk, OrderHom.comp_coe,
@@ -306,7 +308,7 @@ theorem exists_normal_form_P_σ {x y : SimplexCategoryGenRel} (f : x ⟶ y) (hf 
     use simplicialInsert k.val L₁, m, b₁ + 1, rfl, by grind, by grind, by grind
     subst_vars
     have := standardσ (m₁ := m + 1 + L₁.length) [] (by grind) ≫=
-      (standardσ_simplicialInsert L₁ k k.prop _ rfl).symm
+      (standardσ_simplicialInsert L₁ k k.isLt _ rfl).symm
     simp_all [Fin.ofNat_eq_cast, Fin.cast_val_eq_self, standardσ_comp_standardσ_assoc,
       standardσ_comp_standardσ]
 

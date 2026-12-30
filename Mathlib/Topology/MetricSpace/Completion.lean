@@ -11,9 +11,6 @@ public import Mathlib.Topology.MetricSpace.Isometry
 
 import Mathlib.Topology.Algebra.Ring.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The completion of a metric space
 
@@ -25,9 +22,9 @@ it defines the same uniformity as the already defined uniform structure on the c
 
 @[expose] public section
 
-open Set Filter UniformSpace Metric
+open Set Metric
 
-open Filter Topology
+open Filter
 
 open scoped Uniformity
 
@@ -184,7 +181,8 @@ instance {M} [Zero M] [Zero α] [SMul M α] [PseudoMetricSpace M] [IsBoundedSMul
 
 end UniformSpace.Completion
 
-open UniformSpace Completion NNReal
+open UniformSpace Completion
+open scoped NNReal
 
 theorem LipschitzWith.completion_extension [MetricSpace β] [CompleteSpace β] {f : α → β}
     {K : ℝ≥0} (h : LipschitzWith K f) : LipschitzWith K (Completion.extension f) :=
@@ -200,7 +198,7 @@ theorem Isometry.completion_extension [PseudoMetricSpace β] [CompleteSpace β] 
     {f : α → β} (h : Isometry f) : Isometry (Completion.extension f) :=
   Isometry.of_dist_eq fun x y => induction_on₂ x y
     (isClosed_eq (by fun_prop) (by fun_prop)) fun _ _ ↦ by
-      simp only [extension_coe h.uniformContinuous, Completion.dist_eq, h.dist_eq]
+      simp [extension_coe h.uniformContinuous, h.dist_eq]
 
 theorem Isometry.completion_map [PseudoMetricSpace β] {f : α → β}
     (h : Isometry f) : Isometry (Completion.map f) :=

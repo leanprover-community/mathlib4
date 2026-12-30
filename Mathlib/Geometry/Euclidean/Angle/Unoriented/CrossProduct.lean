@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 public import Mathlib.LinearAlgebra.CrossProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norm of cross-products
 
@@ -21,7 +18,8 @@ cross-product of two real vectors with their individual norms.
 
 public section
 
-open Matrix Real WithLp
+open Real WithLp
+open scoped Matrix
 
 namespace InnerProductGeometry
 

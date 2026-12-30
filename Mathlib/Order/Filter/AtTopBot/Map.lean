@@ -7,12 +7,8 @@ module
 
 public import Mathlib.Order.Filter.AtTopBot.Defs
 
-import Mathlib.Order.Filter.Map
 import Mathlib.Order.Filter.Tendsto
 import Mathlib.Order.Interval.Set.OrderIso
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Map and comap of `Filter.atTop` and `Filter.atBot`
@@ -23,8 +19,6 @@ public section
 assert_not_exists Finset
 
 variable {α β γ : Type*}
-
-open Set
 
 namespace OrderIso
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Evaluation of polynomials in an algebra
 
@@ -21,7 +18,7 @@ TODO: merge with parts of `Mathlib/Algebra/Polynomial/AlgebraMap.lean`?
 
 public section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 

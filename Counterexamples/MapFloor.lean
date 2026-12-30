@@ -15,6 +15,7 @@ public import Mathlib.Algebra.Polynomial.Reverse
 
 Intuitively, if `f : α → β` is an ordered ring homomorphism, then floors and ceils should be
 preserved by `f` because:
+
 * `f` preserves the naturals/integers in `α` and `β` because it's a ring hom.
 * `f` preserves what's between `n` and `n + 1` because it's monotone.
 
@@ -41,7 +42,7 @@ But it does not preserve floors (nor ceils) as `⌊-ε⌋ = -1` while `⌊f (-ε
 
 namespace Counterexample
 
-open Function Int Polynomial
+open Int Polynomial
 
 /-- The integers with infinitesimals adjoined. Higher powers of `ε` are smaller than lower
 powers. -/

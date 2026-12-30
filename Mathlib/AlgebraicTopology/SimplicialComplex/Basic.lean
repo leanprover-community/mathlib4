@@ -6,15 +6,13 @@ Authors: Bolton Bailey
 module
 
 public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.BourbakiWitt
 public import Mathlib.Order.UpperLower.Relative
 
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Pow
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Abstract Simplicial complexes
@@ -42,7 +40,7 @@ name `Geometry.SimplicialComplex` using affine combinations in another file.
 
 @[expose] public section
 
-open Finset Set
+open Set
 
 variable (ι : Type*)
 

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Final
 
 import Mathlib.CategoryTheory.HomCongr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Colimits of connected index categories
 
@@ -52,22 +49,22 @@ namespace Limits.Types
 variable (C : Type u) [Category.{v} C]
 
 /-- The functor mapping every object to `PUnit`. -/
+@[implicit_reducible]
 def constPUnitFunctor : C ⥤ Type w := (Functor.const C).obj PUnit.{w + 1}
 
 /-- The cocone on `constPUnitFunctor` with cone point `PUnit`. -/
-@[simps]
+@[simps, implicit_reducible]
 def pUnitCocone : Cocone (constPUnitFunctor.{w} C) where
   pt := PUnit
   ι := 𝟙 _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `C` is connected, the cocone on `constPUnitFunctor` with cone point `PUnit` is a colimit
 cocone. -/
 noncomputable def isColimitPUnitCocone [IsConnected C] : IsColimit (pUnitCocone.{w} C) where
   desc s := s.ι.app Classical.ofNonempty
   fac s j := by
     ext ⟨⟩
-    refine constant_of_preserves_morphisms (α := s.pt)
+    refine isConst_of_preserves_morphisms (α := s.pt)
       (fun (k : C) ↦ s.ι.app k PUnit.unit) ?_ Classical.ofNonempty j
     intro X Y f
     congrm $((s.ι.naturality f).symm) .unit
@@ -84,7 +81,7 @@ instance instSubsingletonColimitPUnit
   allEq a b := by
     obtain ⟨c, ⟨⟩, rfl⟩ := jointly_surjective' a
     obtain ⟨d, ⟨⟩, rfl⟩ := jointly_surjective' b
-    apply constant_of_preserves_morphisms (colimit.ι (constPUnitFunctor C) · PUnit.unit)
+    apply isConst_of_preserves_morphisms (colimit.ι (constPUnitFunctor C) · PUnit.unit)
     exact fun c d f => colimit_sound f rfl
 
 /-- Given a connected index category, the colimit of the constant unit-valued functor is `PUnit`. -/

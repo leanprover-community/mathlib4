@@ -20,6 +20,7 @@ representable presheaves is now proven in the fil
 In this file, We show that every presheaf of types on a category `C` (with `Category.{v₁} C`)
 is a colimit of representables. This result is also known as the density theorem,
 the co-Yoneda lemma and the Ninja Yoneda lemma. Three formulations are given:
+
 * `colimitOfRepresentable` uses the category of elements of a functor to types;
 * `isColimitTautologicalCocone` uses the category of costructured arrows
   for `yoneda : C ⥤ Cᵒᵖ ⥤ Type v₁`;
@@ -52,8 +53,9 @@ colimit, representable, presheaf, free cocompletion
 
 ## References
 
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
-* https://ncatlab.org/nlab/show/Yoneda+extension
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {url}`https://ncatlab.org/nlab/show/Yoneda+extension`
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 @[expose] public section
@@ -169,19 +171,19 @@ of the category of elements of `X` which sends an element in `P.obj (op X)` to t
 presheaf represented by `X`. The definition `coconeOfRepresentable`
 gives a cocone for this functor which is a colimit and has point `P`.
 -/
-@[simps! obj map, deprecated "See `denseAtUliftYoneda`" (since := "2026-08-17")]
+@[simps! obj map, implicit_reducible, deprecated "See `denseAtUliftYoneda`" (since := "2026-08-17")]
 def functorToRepresentables (P : Cᵒᵖ ⥤ Type max w v₁) :
     P.Elementsᵒᵖ ⥤ Cᵒᵖ ⥤ Type max w v₁ :=
   (Functor.Elements.π P).leftOp ⋙ uliftYoneda.{w}
 
-set_option backward.defeqAttrib.useBackward true in
 /-- This is a cocone with point `P` for the functor `functorToRepresentables P`. It is shown in
 `colimitOfRepresentable P` that this cocone is a colimit: that is, we have exhibited an arbitrary
 presheaf `P` as a colimit of representables.
 
-The construction of [MM92], Chapter I, Section 5, Corollary 3.
+The construction of {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992],
+Chapter I, Section 5, Corollary 3.
 -/
-@[simps, deprecated "See `denseAtUliftYoneda`" (since := "2026-08-17")]
+@[simps, implicit_reducible, deprecated "See `denseAtUliftYoneda`" (since := "2026-08-17")]
 def coconeOfRepresentable (P : Cᵒᵖ ⥤ Type max w v₁) :
     Cocone (functorToRepresentables P) where
   pt := P
@@ -191,8 +193,6 @@ def coconeOfRepresentable (P : Cᵒᵖ ⥤ Type max w v₁) :
         dsimp
         rw [comp_id, ← uliftYonedaEquiv_symm_map, f.unop.map_val] }
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The legs of the cocone `coconeOfRepresentable` are natural in the choice of presheaf. -/
 @[deprecated "No replacement" (since := "2026-08-17")]
 theorem coconeOfRepresentable_naturality
@@ -202,12 +202,11 @@ theorem coconeOfRepresentable_naturality
   ext T f
   simp [uliftYonedaEquiv]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The cocone with point `P` given by `coconeOfRepresentable` is a colimit:
 that is, we have exhibited an arbitrary presheaf `P` as a colimit of representables.
 
-The result of [MM92], Chapter I, Section 5, Corollary 3.
+The result of {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992],
+Chapter I, Section 5, Corollary 3.
 -/
 @[deprecated denseAtUliftYoneda +typeChanged (since := "2026-08-17")]
 def colimitOfRepresentable (P : Cᵒᵖ ⥤ Type max w v₁) :
@@ -254,8 +253,9 @@ variable [uliftYoneda.{max w v₂}.HasPointwiseLeftKanExtension A]
 /-- Show that `uliftYoneda.leftKanExtension A` is the unique colimit-preserving
 functor which extends `A` to the presheaf category.
 
-The second part of [MM92], Chapter I, Section 5, Corollary 4.
-See Property 3 of https://ncatlab.org/nlab/show/Yoneda+extension#properties.
+The second part of {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter I,
+Section 5, Corollary 4. See Property 3 of
+{url}`https://ncatlab.org/nlab/show/Yoneda+extension#properties`.
 -/
 @[deprecated "No replacement" (since := "2026-08-17")]
 noncomputable def uniqueExtensionAlongULiftYoneda (L : (Cᵒᵖ ⥤ Type max w v₁ v₂) ⥤ ℰ)
@@ -306,7 +306,6 @@ lemma coconeApp_naturality {P : Cᵒᵖ ⥤ Type max w v₁ v₂} {x y : P.Eleme
     ← eq₃, ← eq₄, ← eq₂, ← eq₁, Functor.map_comp, NatTrans.comp_app, comp_apply]
   simp [uliftYoneda]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given functors `F : C ⥤ D` and
 `G : (Cᵒᵖ ⥤ Type max w v₁ v₂) ⥤ (Dᵒᵖ ⥤ Type max w v₁ v₂)`,
 and a natural transformation `φ : F ⋙ uliftYoneda ⟶ uliftYoneda ⋙ G`, this is the
@@ -413,7 +412,7 @@ def tautologicalCocone' (P : Cᵒᵖ ⥤ Type max w v₁) :
     representables. (In this version, we allow the presheaf `P` to have values in
     a larger universe.)
 
-    Proposition 2.6.3(i) in [Kashiwara2006] -/
+    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 @[deprecated "denseAtUliftYoneda" (since := "2026-09-20")]
 noncomputable def isColimitTautologicalCocone' (P : Cᵒᵖ ⥤ Type max w v₁) :
     IsColimit (tautologicalCocone'.{w} P) :=
@@ -432,7 +431,7 @@ def tautologicalCocone (P : Cᵒᵖ ⥤ Type v₁) :
 /-- The tautological cocone with point `P` is a colimit cocone, exhibiting `P` as a colimit of
     representables.
 
-    Proposition 2.6.3(i) in [Kashiwara2006] -/
+    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 @[deprecated "See `denseAtYoneda`" (since := "2026-09-20")]
 noncomputable def isColimitTautologicalCocone (P : Cᵒᵖ ⥤ Type v₁) :
     IsColimit (tautologicalCocone P) :=
@@ -447,7 +446,7 @@ variable [LocallySmall.{w} C] (F : C ⥤ Type w)
 /-- If `F : C ⥤ Type w` and `C` is locally `w`-small, then for any `X : C`,
 this is the colimit cocone which identifies `F.obj X` to the colimit of
 `(CategoryOfElements.π F).op ⋙ shrinkYoneda.obj X`. -/
-@[simps, deprecated "Use shrinkCoyonedaCocone" (since := "2026-09-20")]
+@[simps, implicit_reducible, deprecated "Use shrinkCoyonedaCocone" (since := "2026-09-20")]
 noncomputable def coconeπOpCompShrinkYonedaObj (X : C) :
     Cocone ((Functor.Elements.π F).op ⋙ shrinkYoneda.{w}.obj X) where
   pt := F.obj X
@@ -465,7 +464,6 @@ noncomputable def isColimitCoconeπOpCompShrinkYonedaObj (X : C) :
     IsColimit (coconeπOpCompShrinkYonedaObj F X) :=
   isColimitShrinkCoyonedaCoconeObj F X
 
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp),
 deprecated shrinkYoneda_map_app_shrinkCoyonedaCocone_ι_app_app +typeChanged (since := "2026-09-20")]
 lemma shrinkYoneda_map_app_coconeπOpCompShrinkYonedaObj_ι_app

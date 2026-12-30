@@ -34,13 +34,14 @@ see `EReal.left_distrib_of_nonneg_of_ne_top`, or `0 ≤ y, z`. See `EReal.left_d
 
 @[expose] public section
 
-open ENNReal NNReal
+open ENNReal
+open scoped NNReal
 
 noncomputable section
 
 namespace EReal
 
-/-! ### Addition -/
+/-! ## Addition -/
 
 @[simp]
 theorem add_bot (x : EReal) : x + ⊥ = ⊥ :=
@@ -195,7 +196,7 @@ lemma add_ne_top_iff_ne_top_right {x y : EReal} (hx : x ≠ ⊥) (hx' : x ≠ �
 @[simp] lemma coe_add_eq_top_iff {x : ℝ} {y : EReal} : x + y = ⊤ ↔ y = ⊤ := by
   simp [add_eq_top_iff_eq_top_right]
 
-/-! ### Negation -/
+/-! ## Negation -/
 
 /-- negation on `EReal` -/
 protected def neg : EReal → EReal
@@ -336,7 +337,7 @@ theorem recENNReal_neg_coe_ennreal {motive : EReal → Sort*} (coe : ∀ x : ℝ
   rfl
 
 /-!
-### Subtraction
+## Subtraction
 
 Subtraction on `EReal` is defined by `x - y = x + (-y)`. Since addition is badly behaved at some
 points, so is subtraction. There is no standard algebraic typeclass involving subtraction that is
@@ -522,7 +523,7 @@ lemma sub_lt_sub_of_le_of_gt {x y z t : EReal} (h : x ≤ y) (h' : z < t)
   · rw [← add_zero x]
     exact add_lt_add (by grind) (sub_pos.mpr h')
 
-/-! ### Addition and order -/
+/-! ## Addition and order -/
 
 set_option backward.isDefEq.respectTransparency false in
 lemma le_of_forall_lt_iff_le {x y : EReal} : (∀ z : ℝ, x < z → y ≤ z) ↔ y ≤ x := by
@@ -566,7 +567,47 @@ lemma _root_.ENNReal.toEReal_sub {x y : ℝ≥0∞} (hy_top : y ≠ ∞) (h_le :
   | coe x =>
     simp only [coe_nnreal_eq_coe_real, ← ENNReal.coe_sub, NNReal.coe_sub (mod_cast h_le), coe_sub]
 
-/-! ### Multiplication -/
+section iSupInf
+
+variable {ι : Sort*} {a : EReal} (u : ι → EReal)
+
+lemma iSup_add : (⨆ i, u i) + a = ⨆ i, u i + a := by
+  refine le_antisymm (add_le_of_forall_lt fun b hb c hc ↦ ?_) (iSup_le fun i ↦ by grw [← le_iSup])
+  obtain ⟨i, hi⟩ := lt_iSup_iff.1 hb
+  exact le_iSup_of_le i (by gcongr)
+
+lemma add_iSup : a + ⨆ i, u i = ⨆ i, a + u i := by
+  simp [add_comm a, iSup_add]
+
+lemma iInf_add [Nonempty ι] (ha : a ≠ ⊤) : (⨅ i, u i) + a = ⨅ i, u i + a := by
+  rcases eq_or_ne a ⊥ with rfl | ha'
+  · simp
+  refine le_antisymm (le_iInf fun i ↦ by grw [iInf_le]) ?_
+  refine le_add_of_forall_gt (.inr ha) (.inr ha') fun b hb c hc ↦ ?_
+  obtain ⟨i, hi⟩ := iInf_lt_iff.1 hb
+  exact iInf_le_of_le i (by gcongr)
+
+lemma add_iInf [Nonempty ι] (ha : a ≠ ⊤) : a + ⨅ i, u i = ⨅ i, a + u i := by
+  simp [add_comm a, iInf_add _ ha]
+
+lemma neg_iSup : -⨆ i, u i = ⨅ i, -u i := negOrderIso.map_iSup u
+
+lemma neg_iInf : -⨅ i, u i = ⨆ i, -u i := negOrderIso.map_iInf u
+
+lemma iSup_sub : (⨆ i, u i) - a = ⨆ i, u i - a := iSup_add u
+
+lemma sub_iSup [Nonempty ι] (ha : a ≠ ⊤) : a - ⨆ i, u i = ⨅ i, a - u i := by
+  simp [sub_eq_add_neg, neg_iSup, add_iInf _ ha]
+
+lemma iInf_sub [Nonempty ι] (ha : a ≠ ⊥) : (⨅ i, u i) - a = ⨅ i, u i - a :=
+  iInf_add u (by simpa)
+
+lemma sub_iInf : a - ⨅ i, u i = ⨆ i, a - u i := by
+  simp [sub_eq_add_neg, neg_iInf, add_iSup]
+
+end iSupInf
+
+/-! ## Multiplication -/
 
 @[simp] lemma top_mul_top : (⊤ : EReal) * ⊤ = ⊤ := rfl
 
@@ -868,7 +909,7 @@ end EReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: sum of two `EReal`s. -/
 @[positivity (_ + _ : EReal)]

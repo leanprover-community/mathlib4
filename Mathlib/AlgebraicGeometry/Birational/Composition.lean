@@ -15,16 +15,16 @@ This file defines composition for partial maps and rational maps between schemes
 
 ## Main definitions
 
-- `Scheme.PartialMap.comp`: given a dominant partial map `f : X.PartialMap Y` and any partial map
+* `Scheme.PartialMap.comp`: given a dominant partial map `f : X.PartialMap Y` and any partial map
   `g : Y.PartialMap Z`, their composition `f.comp g : X.PartialMap Z` is defined on the preimage
   of `g`'s domain under `f`.
-- `Scheme.RationalMap.comp`: composition of rational maps, defined via a dominant representative.
+* `Scheme.RationalMap.comp`: composition of rational maps, defined via a dominant representative.
 
 ## Main statements
 
-- `Scheme.PartialMap.comp_equiv_of_equiv`: Composition respects equivalence of partial maps.
-- `Scheme.PartialMap.comp_assoc`: Composition of partial maps is associative.
-- `Scheme.RationalMap.comp_assoc`: Composition of rational maps is associative.
+* `Scheme.PartialMap.comp_equiv_of_equiv`: Composition respects equivalence of partial maps.
+* `Scheme.PartialMap.comp_assoc`: Composition of partial maps is associative.
+* `Scheme.RationalMap.comp_assoc`: Composition of rational maps is associative.
 -/
 
 @[expose] public section
@@ -45,17 +45,14 @@ namespace PartialMap
 
 /-- Composition of partial maps. The domain of `f.comp g` is the preimage of `g.domain` under `f`,
 viewed as an open subscheme of `X`. Requires `f.hom` to be dominant so that the domain is dense. -/
-@[simps]
+@[implicit_reducible, simps]
 noncomputable def comp (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.PartialMap Z) :
     X.PartialMap Z where
   domain := f.domain.ι ''ᵁ f.hom ⁻¹ᵁ g.domain
-  dense_domain := (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ g.domain).is_open'.dense <| by
-    simpa [← Set.nonempty_preimage_iff] using
-      f.hom.denseRange.inter_open_nonempty _ g.domain.is_open' g.dense_domain.nonempty
+  dense_domain := f.dense_ι_domain_image_preimage_hom g.dense_domain.nonempty
   hom := (f.domain.ι.isoImage _).inv ≫ f.hom ∣_ g.domain ≫ g.hom
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 lemma comp_restrict_left (f : X.PartialMap Y) [IsDominant f.hom] (U : X.Opens)
     (hU : Dense (U : Set X)) (hU' : U ≤ f.domain) (g : Y.PartialMap Z) :
     (f.restrict U hU hU').comp g = (f.comp g).restrict (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ g.domain ⊓ U)
@@ -64,21 +61,16 @@ lemma comp_restrict_left (f : X.PartialMap Y) [IsDominant f.hom] (U : X.Opens)
   · simp [ι_image_homOfLE_eq_ι_image_inf]
   · simp [morphismRestrict_comp, isoImage_ι_inv_morphismRestrict_homOfLE_assoc, isoOfEq_hom]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 lemma comp_restrict_right (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.PartialMap Z)
     (V : Y.Opens) (hV : Dense (V : Set Y)) (hV' : V ≤ g.domain) :
     f.comp (g.restrict V hV hV') = (f.comp g).restrict
-      (f.domain.ι ''ᵁ (f.hom ⁻¹ᵁ V)) ((f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V).is_open'.dense <| by
-        simpa [← Set.nonempty_preimage_iff] using
-          f.hom.denseRange.inter_open_nonempty _ V.is_open' hV.nonempty)
+      (f.domain.ι ''ᵁ (f.hom ⁻¹ᵁ V)) (f.dense_ι_domain_image_preimage_hom hV.nonempty)
       (f.domain.ι.image_mono (f.hom.preimage_mono hV')) := by
   ext
   · simp
   · simp [← f.domain.ι.isoImage_inv_homOfLE_assoc _ _ (f.hom.preimage_mono hV'),
       ← morphismRestrict_homOfLE_assoc f.hom _ _ hV']
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Composition respects equivalence of partial maps on the left. -/
 lemma comp_equiv_of_equiv_left {f₁ f₂ : X.PartialMap Y} [IsDominant f₁.hom] [IsDominant f₂.hom]
     (h : f₁.equiv f₂) (g : Y.PartialMap Z) :
@@ -90,7 +82,6 @@ lemma comp_equiv_of_equiv_left {f₁ f₂ : X.PartialMap Y} [IsDominant f₁.hom
   rw [comp_restrict_left, comp_restrict_left] at e
   exact equiv_of_restrict_eq _ _ e
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Composition respects equivalence of partial maps on the right. -/
 lemma comp_equiv_of_equiv_right (f : X.PartialMap Y) [IsDominant f.hom] {g₁ g₂ : Y.PartialMap Z}
     (h : g₁.equiv g₂) : (f.comp g₁).equiv (f.comp g₂) := by
@@ -107,7 +98,6 @@ lemma comp_equiv_of_equiv (f₁ f₂ : X.PartialMap Y) [IsDominant f₁.hom] [Is
     (f₁.comp g₁).equiv (f₂.comp g₂) :=
   equivalence_rel.trans (comp_equiv_of_equiv_left hf _) (comp_equiv_of_equiv_right _ hg)
 
-set_option backward.defeqAttrib.useBackward true in
 instance isDominant_comp_hom (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.PartialMap Z)
     [IsDominant g.hom] : IsDominant (f.comp g).hom := by
   dsimp only [comp_domain, comp_hom]
@@ -115,7 +105,6 @@ instance isDominant_comp_hom (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.Part
   infer_instance
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 @[simp, grind _=_]
 lemma comp_assoc {X₁ X₂ X₃ Y : Scheme.{u}} [PreirreducibleSpace X₁] [IrreducibleSpace X₂]
     [Nonempty X₃] (f : X₁.PartialMap X₂) [IsDominant f.hom] (g : X₂.PartialMap X₃)
@@ -132,8 +121,6 @@ lemma comp_assoc {X₁ X₂ X₃ Y : Scheme.{u}} [PreirreducibleSpace X₁] [Irr
     congr 1
     simp [← cancel_mono (Opens.ι _)]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma comp_toPartialMap (f : X.PartialMap Y) [IsDominant f.hom] (g : Y ⟶ Z) :
     f.comp g.toPartialMap = f.compHom g := by
@@ -219,7 +206,6 @@ lemma RationalMap.id_comp {X Y : Scheme.{u}} [IrreducibleSpace X] (f : X ⤏ Y) 
     (RationalMap.id X).comp f = f := by
   rw [← f.toRationalMap_representative, toRationalMap_comp, PartialMap.id_comp]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma PartialIso.toPartialMap_comp_symm [PreirreducibleSpace X] [Nonempty Y] (f : X.PartialIso Y) :
     f.toPartialMap.comp f.symm.toPartialMap =
       (PartialMap.id X).restrict f.source f.dense_source le_top := by
@@ -235,7 +221,6 @@ lemma PartialIso.toPartialMap_comp_symm [PreirreducibleSpace X] [Nonempty Y] (f 
       PartialMap.restrict_hom, PartialMap.id_domain, PartialMap.id_hom, topIso_hom, homOfLE_ι]
     exact (X.homOfLE_ι _).symm
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma PartialIso.symm_toPartialMap_comp [Nonempty X] [PreirreducibleSpace Y] (f : X.PartialIso Y) :
     f.symm.toPartialMap.comp f.toPartialMap =
       (PartialMap.id Y).restrict f.target f.dense_target le_top := by
@@ -250,5 +235,60 @@ lemma PartialIso.symm_toPartialMap_comp [Nonempty X] [PreirreducibleSpace Y] (f 
       morphismRestrict_ι, Category.assoc, Iso.inv_hom_id_assoc, Hom.isoImage_inv_ι, isoOfEq_hom,
       PartialMap.restrict_hom, PartialMap.id_domain, PartialMap.id_hom, topIso_hom, homOfLE_ι]
     exact (Y.homOfLE_ι _).symm
+
+/-- One-sided helper lemma for `PartialMap.exists_partialIso_of_comp_equiv_id`. -/
+private lemma PartialMap.exists_partialIso_of_comp_equiv_id_aux
+    [PreirreducibleSpace X] [Nonempty Y]
+    (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.PartialMap X)
+    {W : X.Opens} (hW : W ≤ (f.comp g).domain)
+    (h : X.homOfLE hW ≫ (f.comp g).hom = W.ι) (W' : Y.Opens) :
+    ∃ F : (W ⊓ f.domain.ι ''ᵁ f.hom ⁻¹ᵁ W').toScheme ⟶ (W' ⊓ g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W).toScheme,
+      F ≫ Opens.ι _ = X.homOfLE (inf_le_right.trans (f.domain.ι_image_le _)) ≫ f.hom ∧
+      F ≫ Y.homOfLE (inf_le_right.trans (g.domain.ι_image_le _)) ≫ g.hom = Opens.ι _ := by
+  have hWf : W ≤ f.domain := hW.trans (f.domain.ι_image_le _)
+  let k := X.homOfLE hW ≫ (f.domain.ι.isoImage _).inv ≫ f.hom ∣_ g.domain
+  have hk₁ : k ≫ g.domain.ι = X.homOfLE hWf ≫ f.hom := by simp [k]
+  have hk₂ : k ≫ g.hom = W.ι := by simpa [k] using h
+  let A := W ⊓ f.domain.ι ''ᵁ f.hom ⁻¹ᵁ W'
+  let B := W' ⊓ g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W
+  have hA : A ≤ W := inf_le_left
+  have hB : B ≤ g.domain := inf_le_right.trans (g.domain.ι_image_le _)
+  have : Set.range (X.homOfLE hA ≫ k) ⊆ Set.range (Y.homOfLE hB) := by
+    rintro _ ⟨a, rfl⟩
+    rw [← Hom.coe_opensRange, opensRange_homOfLE]
+    refine ⟨?_, (X.homOfLE hA ≫ k) a, ?_, rfl⟩
+    · rw [← Scheme.Hom.comp_apply, Category.assoc, hk₁, homOfLE_homOfLE_assoc,
+        Scheme.Hom.comp_apply, SetLike.mem_coe, ← Scheme.Hom.mem_preimage,
+        ← f.domain.ι.apply_mem_image_iff, ← Scheme.Hom.comp_apply, homOfLE_ι]
+      exact a.property.2
+    · rw [TopologicalSpace.Opens.map_coe, Set.mem_preimage, ← Scheme.Hom.comp_apply,
+        Category.assoc, hk₂]
+      exact (X.homOfLE hA a).property
+  refine ⟨IsOpenImmersion.lift (Y.homOfLE hB) _ this, ?_, ?_⟩
+  · rw [← Y.homOfLE_ι hB, IsOpenImmersion.lift_fac_assoc, Category.assoc, hk₁,
+      homOfLE_homOfLE_assoc]
+  · rw [IsOpenImmersion.lift_fac_assoc, Category.assoc, hk₂, homOfLE_ι]
+
+/-- If a pair of dominant partial maps `f` and `g` compose to the identity on both sides
+(up to equivalence), they can be represented by a partial isomorphism. -/
+lemma PartialMap.exists_partialIso_of_comp_equiv_id [IrreducibleSpace X] [IrreducibleSpace Y]
+    {f : X.PartialMap Y} [IsDominant f.hom] {g : Y.PartialMap X} [IsDominant g.hom]
+    (hfg : (f.comp g).equiv (.id X)) (hgf : (g.comp f).equiv (.id Y)) :
+    ∃ (φ : X.PartialIso Y) (hf : φ.source ≤ f.domain) (hg : φ.target ≤ g.domain),
+      φ.toPartialMap = f.restrict φ.source φ.dense_source hf ∧
+      φ.symm.toPartialMap = g.restrict φ.target φ.dense_target hg := by
+  rw [PartialMap.equiv_id_iff] at hfg hgf
+  obtain ⟨W, hW₁, hW₂, h₁⟩ := hfg
+  obtain ⟨W', hW'₁, hW'₂, h₂⟩ := hgf
+  obtain ⟨F, hF₁, hF₂⟩ := f.exists_partialIso_of_comp_equiv_id_aux g hW₂ h₁ W'
+  obtain ⟨G, hG₁, hG₂⟩ := g.exists_partialIso_of_comp_equiv_id_aux f hW'₂ h₂ W
+  refine ⟨⟨_, ?_, _, ?_, ⟨F, G, ?_, ?_⟩⟩, inf_le_right.trans (f.domain.ι_image_le _),
+    inf_le_right.trans (g.domain.ι_image_le _), ?_, ?_⟩
+  · exact hW₁.inter_of_isOpen_left (f.dense_ι_domain_image_preimage_hom hW'₁.nonempty) W.is_open'
+  · exact hW'₁.inter_of_isOpen_left (g.dense_ι_domain_image_preimage_hom hW₁.nonempty) W'.is_open'
+  · rw [← cancel_mono (Opens.ι _), Category.assoc, hG₁, hF₂, Category.id_comp]
+  · rw [← cancel_mono (Opens.ι _), Category.assoc, hF₁, hG₂, Category.id_comp]
+  · exact PartialMap.ext _ _ rfl (by simp [hF₁])
+  · exact PartialMap.ext _ _ rfl (by simp [hG₁])
 
 end AlgebraicGeometry.Scheme

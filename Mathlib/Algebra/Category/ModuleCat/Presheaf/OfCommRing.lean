@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modules over presheaves of commutative rings
 
@@ -22,7 +19,7 @@ repeatedly writing the relevant forgetful functor.
 
 universe v v₁ v₂ u₁ u₂ u
 
-open CategoryTheory Functor Limits
+open CategoryTheory Functor
 
 /-- The category of presheaves of modules over a presheaf of commutative rings. -/
 abbrev PresheafOfModulesOfCommRing {C : Type u₁} [Category.{v₁} C]

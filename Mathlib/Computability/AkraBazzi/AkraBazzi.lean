@@ -53,15 +53,15 @@ prove the version with a sum here, as it is simpler and more relevant for algori
 
 ## References
 
-* [M. Akra, L. Bazzi, *On the solution of linear recurrence equations*][akrabazzi1998]
-* [T. Leighton, *Notes on better master theorems for divide-and-conquer recurrences*][leighton1996]
-* [M. Eberl, *Asymptotic reasoning in a proof assistant*][eberl2021]
+* {cite "akrabazzi1998"}[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_]
+* {cite "leighton1996"}[T. Leighton, _Notes on better master theorems for divide-and-conquer
+  recurrences_]
+* {cite "eberl2021"}[M. Eberl, _Asymptotic reasoning in a proof assistant_]
 -/
 
 public section
 
 open Finset Real Filter Asymptotics
-open scoped Topology
 
 namespace AkraBazziRecurrence
 
@@ -179,7 +179,7 @@ lemma growsPolynomially_deriv_rpow_p_mul_one_sub_smoothingFn (p : ℝ) :
         =ᶠ[atTop] fun z => z⁻¹ / (log z ^ 2) := by
       filter_upwards [eventually_deriv_one_sub_smoothingFn, eventually_gt_atTop 1] with x hx hx_pos
       have : 0 ≤ x⁻¹ / (log x ^ 2) := by positivity
-      simp only [hp, Real.rpow_zero, one_mul, hx, Real.norm_of_nonneg this]
+      simp [hp, hx, Real.norm_of_nonneg this]
     refine GrowsPolynomially.congr_of_eventuallyEq h₁ ?_
     refine GrowsPolynomially.div (GrowsPolynomially.inv growsPolynomially_id)
       (GrowsPolynomially.pow 2 growsPolynomially_log ?_)
@@ -224,7 +224,7 @@ lemma isBigO_apply_r_sub_b (q : ℝ → ℝ) (hq_diff : DifferentiableOn ℝ q (
   have hb' (i) : b' ≤ b i := calc b (min_bi b) / 2
     _ ≤ b i / 2 := by gcongr; aesop
     _ ≤ b i := le_of_lt <| div_two_lt_of_pos (R.b_pos i)
-  obtain ⟨c₁, _, c₂, _, hq_poly⟩ := hq_poly b' hb
+  obtain ⟨c₁, -, c₂, -, hq_poly⟩ := hq_poly b' hb
   rw [isBigO_iff]
   refine ⟨c₂, ?_⟩
   have h_tendsto : Tendsto (fun x => b' * x) atTop atTop :=
@@ -303,7 +303,7 @@ lemma rpow_p_mul_one_sub_smoothingFn_le :
       _ =Θ[atTop] fun (n : ℕ) => (b i) ^ (p a b) * n ^ (p a b) * (ε (b i * n) - ε n) :=
         IsTheta.symm <| IsTheta.mul (isTheta_refl _ _) <| R.isTheta_smoothingFn_sub_self i
   have h_main : (fun (n : ℕ) => q (r i n) - q (b i * n))
-      ≤ᶠ[atTop] fun (n : ℕ) => (b i) ^ (p a b) * n ^ (p a b) * (ε (b i * n) - ε n) := by
+      ≤ᶠ[atTop] fun (n : ℕ) => (b i) ^ (p a b) * n ^ (p a b) * (ε (b i * n) - ε n) :=
     calc (fun (n : ℕ) => q (r i n) - q (b i * n))
       _ ≤ᶠ[atTop] fun (n : ℕ) => ‖q (r i n) - q (b i * n)‖ := by
         filter_upwards with _ using le_norm_self _
@@ -396,7 +396,7 @@ lemma rpow_p_mul_one_add_smoothingFn_ge :
         _ =Θ[atTop] fun (n : ℕ) => (b i) ^ (p a b) * n ^ (p a b) * (ε (b i * n) - ε n) :=
           IsTheta.symm <| IsTheta.mul (isTheta_refl _ _) <| R.isTheta_smoothingFn_sub_self i
   have h_main : (fun (n : ℕ) => q (b i * n) - q (r i n))
-      ≤ᶠ[atTop] fun (n : ℕ) => (b i) ^ (p a b) * n ^ (p a b) * (ε (b i * n) - ε n) := by
+      ≤ᶠ[atTop] fun (n : ℕ) => (b i) ^ (p a b) * n ^ (p a b) * (ε (b i * n) - ε n) :=
     calc (fun (n : ℕ) => q (b i * n) - q (r i n))
       _ ≤ᶠ[atTop] fun (n : ℕ) => ‖q (r i n) - q (b i * n)‖ := by
         filter_upwards with _; rw [norm_sub_rev]; exact le_norm_self _
@@ -638,7 +638,7 @@ lemma smoothingFn_mul_asympBound_isBigO_T :
     _ = (1 + ε n) * asympBound g a b n + (C - c₁ * (1 + ε n)) * g n := by ring
     _ ≥ (1 + ε n) * asympBound g a b n + 0 := by
       gcongr
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
       the new canonicalizer; a minimization would help. The original proof was:
@@ -647,8 +647,8 @@ lemma smoothingFn_mul_asympBound_isBigO_T :
       exact mul_nonneg (by grw [sub_nonneg, this, mul_comm, hC]) g_pos
     _ = ((1 + ε n) * asympBound g a b n) := by ring
 
-/-- The **Akra-Bazzi theorem**: `T ∈ O(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
-theorem isBigO_asympBound : T =O[atTop] asympBound g a b := by
+/-- The *Akra-Bazzi theorem*: `T ∈ O(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+theorem isBigO_asympBound : T =O[atTop] asympBound g a b :=
   calc T
     _ =O[atTop] (fun n => (1 - ε n) * asympBound g a b n) := by
       exact R.T_isBigO_smoothingFn_mul_asympBound
@@ -659,8 +659,8 @@ theorem isBigO_asympBound : T =O[atTop] asympBound g a b := by
         tendsto_natCast_atTop_atTop
     _ = asympBound g a b := by simp
 
-/-- The **Akra-Bazzi theorem**: `T ∈ Ω(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
-theorem isBigO_symm_asympBound : asympBound g a b =O[atTop] T := by
+/-- The *Akra-Bazzi theorem*: `T ∈ Ω(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+theorem isBigO_symm_asympBound : asympBound g a b =O[atTop] T :=
   calc asympBound g a b
     _ = (fun n => 1 * asympBound g a b n) := by simp
     _ ~[atTop] (fun n => (1 + ε n) * asympBound g a b n) := by
@@ -671,7 +671,7 @@ theorem isBigO_symm_asympBound : asympBound g a b =O[atTop] T := by
         tendsto_natCast_atTop_atTop
     _ =O[atTop] T := R.smoothingFn_mul_asympBound_isBigO_T
 
-/-- The **Akra-Bazzi theorem**: `T ∈ Θ(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+/-- The *Akra-Bazzi theorem*: `T ∈ Θ(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
 theorem isTheta_asympBound : T =Θ[atTop] asympBound g a b :=
   ⟨R.isBigO_asympBound, R.isBigO_symm_asympBound⟩
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Local
 public import Mathlib.CategoryTheory.Sites.MorphismProperty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local closure of morphism properties
 
@@ -22,7 +19,7 @@ weakest property containing `P` that is `K`-local on the source.
 
 universe w v u
 
-open CategoryTheory Limits MorphismProperty
+open CategoryTheory Limits
 
 variable {C : Type u} [Category.{v} C]
 

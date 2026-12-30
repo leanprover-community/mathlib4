@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Filter.Cofinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Computational realization of filters (experimental)
 
@@ -24,7 +21,7 @@ This file provides infrastructure to compute with filters.
 
 @[expose] public section
 
-open Set Filter
+open Set
 
 -- TODO write doc strings
 /-- A `CFilter α σ` is a realization of a filter (base) on `α`,

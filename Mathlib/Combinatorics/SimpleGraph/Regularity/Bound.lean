@@ -27,7 +27,7 @@ This entire file is internal to the proof of Szemerédi Regularity Lemma.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
@@ -234,7 +234,7 @@ end SzemerediRegularity
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `SzemerediRegularity.initialBound` is always positive. -/
 @[positivity SzemerediRegularity.initialBound _ _]

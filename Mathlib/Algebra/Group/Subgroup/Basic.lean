@@ -20,17 +20,17 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `A` is an `AddGroup`
+* `A` is an `AddGroup`
 
-- `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
+* `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
 
-- `x` is an element of type `G` or type `A`
+* `x` is an element of type `G` or type `A`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
-- `s k` are sets of elements of type `G`
+* `s k` are sets of elements of type `G`
 
 Definitions in the file:
 
@@ -52,7 +52,6 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
 variable {G G' : Type*} [Group G] [Group G']
 variable {A : Type*} [AddGroup A]
@@ -76,8 +75,6 @@ variable (H K : Subgroup G)
 @[to_additive]
 protected theorem div_mem_comm_iff {a b : G} : a / b ∈ H ↔ b / a ∈ H :=
   div_mem_comm_iff
-
-open Set
 
 variable {N : Type*} [Group N]
 
@@ -113,11 +110,11 @@ theorem prod_mono_left (H : Subgroup N) : Monotone fun K : Subgroup G => K.prod 
 
 @[to_additive prod_top]
 theorem prod_top (K : Subgroup G) : K.prod (⊤ : Subgroup N) = K.comap (MonoidHom.fst G N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_fst]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive top_prod]
 theorem top_prod (H : Subgroup N) : (⊤ : Subgroup G).prod H = H.comap (MonoidHom.snd G N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_snd]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive (attr := simp) top_prod_top]
 theorem top_prod_top : (⊤ : Subgroup G).prod (⊤ : Subgroup N) = ⊤ :=
@@ -141,6 +138,10 @@ theorem prod_le_iff {H : Subgroup G} {K : Subgroup N} {J : Subgroup (G × N)} :
 theorem prod_eq_bot_iff {H : Subgroup G} {K : Subgroup N} : H.prod K = ⊥ ↔ H = ⊥ ∧ K = ⊥ := by
   simpa only [← Subgroup.toSubmonoid_inj] using! Submonoid.prod_eq_bot_iff
 
+@[to_additive (attr := simp) prod_eq_top_iff]
+theorem prod_eq_top_iff {H : Subgroup G} {K : Subgroup N} : H.prod K = ⊤ ↔ H = ⊤ ∧ K = ⊤ := by
+  simpa only [← Subgroup.toSubmonoid_inj] using! Submonoid.prod_eq_top_iff
+
 @[to_additive closure_prod]
 theorem closure_prod {s : Set G} {t : Set N} (hs : 1 ∈ s) (ht : 1 ∈ t) :
     closure (s ×ˢ t) = (closure s).prod (closure t) :=
@@ -156,6 +157,58 @@ theorem closure_prod {s : Set G} {t : Set N} (hs : 1 ∈ s) (ht : 1 ∈ t) :
       as additive groups -/]
 def prodEquiv (H : Subgroup G) (K : Subgroup N) : H.prod K ≃* H × K :=
   { Equiv.Set.prod (H : Set G) (K : Set N) with map_mul' := fun _ _ => rfl }
+
+section FstSnd
+
+variable (G N)
+
+/-- `G` as a subgroup of `G × N`. -/
+@[to_additive
+  /-- `G` as a subgroup of `G × N`. -/]
+protected def fst : Subgroup (G × N) :=
+  (⊥ : Subgroup N).comap (MonoidHom.snd G N)
+
+/-- `G` as a subgroup of `G × N` is isomorphic to `G`. -/
+@[to_additive (attr := simps)
+  /-- `G` as a subgroup of `G × N` is isomorphic to `G`. -/]
+def fstEquiv : Subgroup.fst G N ≃* G where
+  toFun x := x.val.1
+  invFun g := ⟨⟨g, 1⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Subgroup.fst)
+
+@[to_additive]
+theorem fst_map_fst : (Subgroup.fst G N).map (MonoidHom.fst G N) = ⊤ := by
+  aesop
+
+@[to_additive]
+theorem fst_map_snd : (Subgroup.fst G N).map (MonoidHom.snd G N) = ⊥ := by
+  aesop (add simp Subgroup.fst)
+
+/-- `N` as a subgroup of `G × N`. -/
+@[to_additive
+  /-- `N` as a subgroup of `G × N`. -/]
+protected def snd : Subgroup (G × N) :=
+  (⊥ : Subgroup G).comap (MonoidHom.fst G N)
+
+/-- `N` as a subgroup of `G × N` is isomorphic to `N`. -/
+@[to_additive (attr := simps)
+  /-- `N` as a subgroup of `G × N` is isomorphic to `N`. -/]
+def sndEquiv : Subgroup.snd G N ≃* N where
+  toFun x := x.val.2
+  invFun n := ⟨⟨1, n⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Subgroup.snd)
+
+@[to_additive]
+theorem snd_map_fst : (Subgroup.snd G N).map (MonoidHom.fst G N) = ⊥ := by
+  aesop (add simp Subgroup.snd)
+
+@[to_additive]
+theorem snd_map_snd : (Subgroup.snd G N).map (MonoidHom.snd G N) = ⊤ := by
+  aesop
+
+end FstSnd
 
 section Pi
 
@@ -415,7 +468,7 @@ theorem mem_normalizer_iff_map_conj_eq {H : Subgroup G} {g : G} :
 theorem normalizer_le_normalizer_closure (s : Set G) : normalizer s ≤ normalizer (closure s) := by
   intro g hg
   rw [mem_normalizer_iff_conj_image_eq] at hg
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure, MonoidHom.coe_ofClass, hg]
+  rw [mem_normalizer_iff_map_conj_eq, map_closure, MonoidHom.coe_ofClass, hg]
 
 variable {H}
 
@@ -454,9 +507,9 @@ theorem le_normalizer_iff : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h *
 theorem le_normalizer_closure_iff {s : Set G} :
     H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by
   refine ⟨fun hH h hh g hg ↦ hH hh g |>.mp <| mem_closure_of_mem hg, fun hH h hh ↦ ?_⟩
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure]
+  rw [mem_normalizer_iff_map_conj_eq, map_closure]
   apply le_antisymm <| by simpa using! hH h hh
-  rw [closure_le, ← MonoidHom.map_closure]
+  rw [closure_le, ← map_closure]
   exact fun g hg ↦ ⟨_, hH _ (inv_mem hh) g hg, by simp [mul_assoc]⟩
 
 variable {N : Type*} [Group N]
@@ -797,7 +850,10 @@ open Subgroup
 
 section Ker
 
-@[to_additive prodMap_comap_prod]
+/-- This theorem uses `Subgroup.prod`. For `Submonoid.prod` see the primed version
+`MonoidHom.prodMap_comap_prod'`. -/
+@[to_additive prodMap_comap_prod /-- This theorem uses `AddSubgroup.prod`. For `AddSubmonoid.prod`
+  see the primed version `AddMonoidHom.prodMap_comap_prod'`. -/]
 theorem prodMap_comap_prod {G' : Type*} {N' : Type*} [Group G'] [Group N'] (f : G →* N)
     (g : G' →* N') (S : Subgroup N) (S' : Subgroup N') :
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
@@ -837,8 +893,6 @@ theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function
 end Subgroup
 
 namespace Subgroup
-
-open MonoidHom
 
 variable {N : Type*} [Group N] (f : G →* N)
 
@@ -1166,7 +1220,7 @@ theorem normalClosure_eq_top_of {N : Subgroup G} [hn : N.Normal] {g g' : G} {hg 
   rw [Set.singleton_subset_iff, SetLike.mem_coe]
   simp only [MonoidHom.codRestrict_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
     MonoidHom.domRestrict_apply, mem_comap]
-  exact subset_normalClosure (Set.mem_singleton _)
+  exact subset_normalClosure (Set.mem_singleton_self _)
 
 end IsConj
 

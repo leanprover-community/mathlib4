@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.Algebra.Opposites
 
-import Mathlib.Algebra.Group.Commute.Defs
 import Mathlib.Tactic.Conv
 
 /-!
@@ -25,7 +24,7 @@ variable {α : Type*}
 namespace MulOpposite
 
 /-!
-### Additive structures on `αᵐᵒᵖ`
+## Additive structures on `αᵐᵒᵖ`
 -/
 
 instance instAddSemigroup [AddSemigroup α] : AddSemigroup αᵐᵒᵖ :=
@@ -117,7 +116,7 @@ instance [Add α] [IsAddCommutative α] : IsAddCommutative αᵐᵒᵖ :=
   isAddCommutative_op_iff.mpr ‹_›
 
 /-!
-### Multiplicative structures on `αᵐᵒᵖ`
+## Multiplicative structures on `αᵐᵒᵖ`
 
 We also generate additive structures on `αᵃᵒᵖ` using `to_additive`
 -/
@@ -272,7 +271,7 @@ theorem op_div [DivInvMonoid α] (x y : α) : op (x / y) = (op y)⁻¹ * op x :=
 
 @[to_additive (attr := simp)]
 theorem semiconjBy_op [Mul α] {a x y : α} : SemiconjBy (op a) (op y) (op x) ↔ SemiconjBy a x y := by
-  simp only [SemiconjBy, ← op_mul, op_inj, eq_comm]
+  simp [SemiconjBy, ← op_mul, eq_comm]
 
 @[to_additive (attr := simp, nolint simpComm)]
 theorem semiconjBy_unop [Mul α] {a x y : αᵐᵒᵖ} :
@@ -329,7 +328,7 @@ instance [Mul α] [IsMulCommutative α] : IsMulCommutative αᵐᵒᵖ :=
 end MulOpposite
 
 /-!
-### Multiplicative structures on `αᵃᵒᵖ`
+## Multiplicative structures on `αᵃᵒᵖ`
 -/
 
 namespace AddOpposite

@@ -21,7 +21,7 @@ This file underwent a refactor from a version where minimality and maximality we
 sets rather than predicates, and with an unbundled order relation rather than a `LE` instance.
 
 A side effect is that it has become less straightforward to state that something is minimal
-with respect to a relation that is *not* defeq to the default `LE`.
+with respect to a relation that is _not_ defeq to the default `LE`.
 One possible way would be with a type synonym,
 and another would be with an ad hoc `LE` instance and `@` notation.
 This was not an issue in practice anywhere in mathlib at the time of the refactor,
@@ -31,12 +31,9 @@ but it may be worth re-examining this to make it easier in the future; see the T
 
 * In the linearly ordered case, versions of lemmas like `minimal_mem_image` will hold with
   `MonotoneOn`/`AntitoneOn` assumptions rather than the stronger `x ≤ y ↔ f x ≤ f y` assumptions.
-
 * `Set.maximal_iff_forall_insert` and `Set.minimal_iff_forall_sdiff_singleton` will generalize to
   lemmas about covering in the case of an `IsStronglyAtomic`/`IsStronglyCoatomic` order.
-
 * `Finset` versions of the lemmas about sets.
-
 * API to allow for easily expressing min/maximality with respect to an arbitrary non-`LE` relation.
 * API for `MinimalFor`/`MaximalFor`
 -/
@@ -337,7 +334,7 @@ theorem Minimal.not_ssubset (h : Minimal P s) (ht : P t) : ¬ t ⊂ s :=
   h.not_lt ht
 
 theorem Maximal.mem_of_prop_insert (h : Maximal P s) (hx : P (insert x s)) : x ∈ s :=
-  h.eq_of_subset hx (subset_insert _ _) ▸ mem_insert ..
+  h.eq_of_subset hx (subset_insert _ _) ▸ mem_insert_self ..
 
 theorem Minimal.notMem_of_prop_sdiff_singleton (h : Minimal P s) (hx : P (s \ {x})) : x ∉ s :=
   fun hxs ↦ ((h.eq_of_superset hx sdiff_subset).subset hxs).2 rfl
@@ -433,7 +430,7 @@ variable {f : α → β}
 theorem minimal_mem_image_monotone (hf : ∀ ⦃x y⦄, x ∈ s → y ∈ s → (f x ≤ f y ↔ x ≤ y))
     (hx : Minimal (· ∈ s) x) : Minimal (· ∈ f '' s) (f x) := by
   refine ⟨mem_image_of_mem f hx.prop, ?_⟩
-  rintro _ ⟨y, hy, rfl⟩
+  rintro - ⟨y, hy, rfl⟩
   rw [hf hx.prop hy, hf hy hx.prop]
   exact hx.le_of_le hy
 
@@ -524,7 +521,7 @@ theorem minimal_apply_mem_inter_range_iff :
   refine ⟨fun h ↦ ⟨h.prop.1, fun y hy ↦ ?_⟩, fun h ↦ ⟨⟨h.prop, mem_range_self x⟩, ?_⟩⟩
   · rw [← f.le_iff_le, ← f.le_iff_le]
     exact h.le_of_le ⟨hy, mem_range_self y⟩
-  rintro _ ⟨hyt, ⟨y, rfl⟩⟩
+  rintro - ⟨hyt, ⟨y, rfl⟩⟩
   simp_rw [f.le_iff_le]
   exact h.le_of_le hyt
 

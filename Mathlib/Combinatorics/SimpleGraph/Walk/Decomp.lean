@@ -12,9 +12,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks
 
 ## Main definitions
 
-- `takeUntil`: The walk obtained by taking edges of an existing walk until a given vertex.
-- `dropUntil`: The walk obtained by dropping edges of an existing walk until a given vertex.
-- `rotate`: Rotate a loop walk such that it is centered at the given vertex.
+* `takeUntil`: The walk obtained by taking edges of an existing walk until a given vertex.
+* `dropUntil`: The walk obtained by dropping edges of an existing walk until a given vertex.
+* `rotate`: Rotate a loop walk such that it is centered at the given vertex.
 -/
 
 @[expose] public section
@@ -137,7 +137,7 @@ theorem mem_support_iff_exists_append {V : Type u} {G : SimpleGraph V} {u v w : 
   constructor
   · exact fun h => ⟨_, _, (p.take_spec h).symm⟩
   · rintro ⟨q, r, rfl⟩
-    simp only [mem_support_append_iff, end_mem_support, start_mem_support, or_self_iff]
+    simp
 
 @[simp]
 theorem count_support_takeUntil_eq_one {u v w : V} (p : G.Walk v w) (h : u ∈ p.support) :

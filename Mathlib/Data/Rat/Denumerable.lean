@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Ring.Rat
 public import Mathlib.Basic.Denumerable
 public import Mathlib.Data.Rat.Encodable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Denumerability of ℚ
 
@@ -29,7 +26,7 @@ namespace Rat
 
 open Denumerable
 
-/-- **Denumerability of the Rational Numbers** -/
+/-- *Denumerability of the Rational Numbers* -/
 instance instDenumerable : Denumerable ℚ := ofEncodableOfInfinite ℚ
 
 end Rat

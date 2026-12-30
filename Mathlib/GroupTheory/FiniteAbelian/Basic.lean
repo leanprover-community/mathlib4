@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.PID
 
 import Mathlib.Data.ZMod.QuotientRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Structure of finite(ly generated) abelian groups
 
@@ -116,7 +113,7 @@ namespace AddCommGroup
 
 variable [AddCommGroup G]
 
-/-- **Structure theorem of finitely generated abelian groups** : Any finitely generated abelian
+/-- *Structure theorem of finitely generated abelian groups* : Any finitely generated abelian
 group is the product of a power of `ℤ` and a direct sum of some `ZMod (p i ^ e i)` for some
 prime powers `p i ^ e i`. -/
 theorem equiv_free_prod_directSum_zmod [hG : IsAddFG G] :
@@ -133,7 +130,7 @@ theorem equiv_free_prod_directSum_zmod [hG : IsAddFG G] :
           ((Int.quotientSpanEquivZMod _).trans <|
               ZMod.ringEquivCongr <| (p i).natAbs_pow _).toAddEquiv)
 
-/-- **Structure theorem of finite abelian groups** : Any finite abelian group is a direct sum of
+/-- *Structure theorem of finite abelian groups* : Any finite abelian group is a direct sum of
 some `ZMod (p i ^ e i)` for some prime powers `p i ^ e i`. -/
 theorem equiv_directSum_zmod_of_finite [Finite G] :
     ∃ (ι : Type) (_ : Fintype ι) (p : ι → ℕ) (_ : ∀ i, Nat.Prime <| p i) (e : ι → ℕ),
@@ -149,7 +146,7 @@ theorem equiv_directSum_zmod_of_finite [Finite G] :
       (Fintype.ofSurjective (fun f : Fin n.succ →₀ ℤ => f 0) fun a =>
             ⟨Finsupp.single 0 a, Finsupp.single_eq_same⟩).false.elim
 
-/-- **Structure theorem of finite abelian groups** : Any finite abelian group is a direct sum of
+/-- *Structure theorem of finite abelian groups* : Any finite abelian group is a direct sum of
 some `ZMod (n i)` for some natural numbers `n i > 1`. -/
 lemma equiv_directSum_zmod_of_finite' (G : Type*) [AddCommGroup G] [Finite G] :
     ∃ (ι : Type) (_ : Fintype ι) (n : ι → ℕ),
@@ -167,6 +164,12 @@ theorem finite_of_fg_isAddTorsion [hG' : IsAddFG G] (hG : IsAddTorsion G) : Fini
 
 @[deprecated (since := "2026-07-01")] alias finite_of_fg_torsion := finite_of_fg_isAddTorsion
 
+variable {G} in
+/-- A subgroup of a finitely generated commutative additive group is finitely generated, since `ℤ`
+is a Noetherian ring. -/
+instance isAddFG_addSubgroup [IsAddFG G] {H : AddSubgroup G} : IsAddFG H :=
+  H.fg_toIntSubmodule_iff.mp .of_finite
+
 end AddCommGroup
 
 namespace CommGroup
@@ -177,7 +180,7 @@ theorem finite_of_fg_isMulTorsion [CommGroup G] [IsMulFG G] (hG : IsMulTorsion G
 
 @[deprecated (since := "2026-07-01")] alias finite_of_fg_torsion := finite_of_fg_isMulTorsion
 
-/-- The **Structure Theorem For Finite Abelian Groups** in a multiplicative version:
+/-- The *Structure Theorem For Finite Abelian Groups* in a multiplicative version:
 A finite abelian group `G` is isomorphic to a finite product of finite cyclic groups. -/
 theorem equiv_prod_multiplicative_zmod_of_finite (G : Type*) [CommGroup G] [Finite G] :
     ∃ (ι : Type) (_ : Fintype ι) (n : ι → ℕ),
@@ -186,7 +189,7 @@ theorem equiv_prod_multiplicative_zmod_of_finite (G : Type*) [CommGroup G] [Fini
   exact ⟨ι, inst, n, h₁, ⟨MulEquiv.toAdditive.symm <| h₂.some.trans <|
     (DirectSum.addEquivProd _).trans (MulEquiv.piMultiplicative _).toAdditiveRight⟩⟩
 
-/-- The **Structure theorem of finitely generated abelian groups** in a multiplicative version:
+/-- The *Structure theorem of finitely generated abelian groups* in a multiplicative version:
 Any finitely generated abelian group is the product of a power of `ℤ`
 and a direct product of some `ZMod (p i ^ e i)` for some prime powers `p i ^ e i`. -/
 theorem equiv_free_prod_prod_multiplicative_zmod (G : Type*) [CommGroup G] [hG : IsMulFG G] :
@@ -199,7 +202,22 @@ theorem equiv_free_prod_prod_multiplicative_zmod (G : Type*) [CommGroup G] [hG :
         (AddEquiv.additiveMultiplicative ℤ).arrowCongr (Equiv.refl _)).symm).prodCongr
           (DirectSum.addEquivProd _ )).trans (AddEquiv.prodAdditive _ _).symm⟩⟩
 
+variable {G} in
+/-- A subgroup of a finitely generated commutative group is finitely generated, since `ℤ` is a
+Noetherian ring. -/
+@[to_additive existing]
+instance isMulFG_subgroup [CommGroup G] [IsMulFG G] {H : Subgroup G} : IsMulFG H :=
+  H.fg_iff_add_fg.mpr inferInstance
+
 end CommGroup
+
+/-- The domain of an injective homomorphism into a finitely generated commutative group is
+finitely generated. -/
+@[to_additive /-- The domain of an injective homomorphism into a finitely generated commutative
+additive group is finitely generated. -/]
+theorem IsMulFG.of_injective {G G' : Type*} [Group G] [CommGroup G'] [IsMulFG G'] (f : G →* G')
+    (hf : Function.Injective f) : IsMulFG G :=
+  .of_surjective (MonoidHom.ofInjective hf).symm (MulEquiv.surjective _)
 
 namespace Subgroup
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Analysis.Asymptotics.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Zero and Bounded at filter
 

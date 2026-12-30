@@ -15,6 +15,7 @@ public import Mathlib.Tactic.Polynomial.Core
 
 An extensible tactic for proving equality of polynomial expressions implemented using `algebra`.
 To add support for a new polynomial-like type, one needs to do three things:
+
 * Implement a polynomial extension that lets `polynomial` infer the base ring from the algebraic
   type. For example:
   ```
@@ -25,13 +26,13 @@ To add support for a new polynomial-like type, one needs to do three things:
     | Polynomial R _ => pure R
     | _ => failure
   ```
-* Tag any preprocessing lemmas with @[polynomial_pre]. This would include a lemma saying that
+* Tag any preprocessing lemmas with `@[polynomial_pre]`. This would include a lemma saying that
   `C = algebraMap _ _` so that `algebra` knows how to normalize it.
-* Tag any postprocessing lemmas with @[polynomial_post], so that `polynomial_nf` produces a pretty
+* Tag any postprocessing lemmas with `@[polynomial_post]`, so that `polynomial_nf` produces a pretty
   expression.
 -/
 
-open Lean Mathlib.Tactic Mathlib.Tactic.Algebra Parser.Tactic Elab Meta Qq
+open Lean Mathlib.Tactic.Algebra Parser.Tactic Elab Meta Qq
 
 public meta section
 
@@ -64,8 +65,6 @@ theorem map_algebraMap (r : R) :
 
 end Lemmas
 
-open Mathlib.Meta AtomM
-
 attribute [polynomial_pre] Polynomial.C_eq_algebraMap
   Polynomial.monomial_eq_smul Polynomial.map_add Polynomial.map_mul Polynomial.map_pow
   Polynomial.map_X Polynomial.map_natCast Polynomial.map_intCast
@@ -96,7 +95,8 @@ def proveEq (g : MVarId) : AtomM Unit := do
     default | return
   Algebra.proveEq (some (← getLevelQ' β)) g
 
-/-- `polynomial` solves equalities of `Polynomial`s and similar types.
+/--
+`polynomial` solves equalities of `Polynomial`s and similar types.
 
 Given a goal which is an equality in `Polynomial R` with a commutative ring `R`, `polynomial`
 turns both sides of the equation into a normal form by expanding out the brackets. It then closes
@@ -104,6 +104,7 @@ the goal if both sides contain the same terms and fails otherwise. `polynomial_n
 subexpressions at a given location.
 
 Variants of `polynomial` include:
+
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
 * `polynomial!`: run `polynomial` at default transparency
 * `polynomial_nf`: normalize all subexpression of the goal
@@ -172,7 +173,5 @@ macro "polynomial_nf!" loc:(location)? : tactic =>
   `(tactic| polynomial_nf ! $(loc)?)
 
 end Mathlib.Tactic.Polynomial
-
-open Polynomial
 
 end

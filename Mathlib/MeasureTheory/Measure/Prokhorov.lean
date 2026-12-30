@@ -45,7 +45,7 @@ we rely on the compactness of the space of measures inside each compact set to g
 of the restriction there, and argue that the full measure converges to the sum of the individual
 limits of the disjointed components. There is a subtlety that the space of finite measures
 giving mass `uₙ` to `Kₙᶜ` doesn't have to be closed in our general setting, but we only need to
-find *a* limit satisfying this condition. To ensure this, we need a technical condition
+find _a_ limit satisfying this condition. To ensure this, we need a technical condition
 (monotonicity of `K` or normality of the space). In the first case, the bound follows readily
 from the construction. In the second case, we modify the individual limits
 (again using Riesz-Markov-Kakutani) to make sure that they are inner-regular, and then one can
@@ -207,7 +207,7 @@ lemma isCompact_setOfPred_finiteMeasure_le_of_isCompact
         ofPred_subset_ofPred, F, T]
       intro μ hμ
       rw [Measure.map_apply hf.continuous.measurable hK.measurableSet.compl]
-      refine ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
+      exact ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
   rw [this]
   apply IsCompact.image _ (by fun_prop)
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -353,7 +353,7 @@ lemma MeasureTheory.FiniteMeasure.apply_le_of_tendsto_of_isOpen [NormalSpace E]
   _ = ρ a s := by simp [integral_indicator hs.measurableSet]
   _ ≤ c := mod_cast ha
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending
 to zero, the finite measures of mass at most `C` giving mass at most `uₙ` to the complement of `Kₙ`
 form a compact set. -/
 lemma isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
@@ -504,7 +504,7 @@ lemma isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
 alias isCompact_setOf_finiteMeasure_mass_le_compl_isCompact_le :=
   isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
 zero, the finite measures of mass `C` giving mass at most `uₙ` to the complement of `Kₙ` form a
 compact set. -/
 lemma isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le {u : ℕ → ℝ≥0}
@@ -522,7 +522,7 @@ lemma isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le {u : ℕ → 
 alias isCompact_setOf_finiteMeasure_mass_eq_compl_isCompact_le :=
   isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
 zero, the probability measures giving mass at most `uₙ` to the complement of `Kₙ` form a
 compact set. -/
 lemma isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le {u : ℕ → ℝ≥0}
@@ -548,7 +548,7 @@ lemma isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le {u : ℕ
 alias isCompact_setOf_probabilityMeasure_mass_eq_compl_isCompact_le :=
   isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le
 
-/-- **Prokhorov theorem**: the closure of a tight set of probability measures is compact.
+/-- *Prokhorov theorem*: the closure of a tight set of probability measures is compact.
 We only require the space to be T2. -/
 lemma isCompact_closure_of_isTightMeasureSet {S : Set (ProbabilityMeasure E)}
     (hS : IsTightMeasureSet {((μ : ProbabilityMeasure E) : Measure E) | μ ∈ S}) :
@@ -596,12 +596,12 @@ lemma exists_measure_iUnion_gt_of_isCompact_closure
     ∃ (k : ℕ), ∀ μ ∈ S, 1 - ε < μ (⋃ i ≤ k, U i) := by
   have εfin : ε ≠ ∞ := ne_top_of_le_ne_top (by simp) hεbound
   lift ε to ℝ≥0 using εfin
-  obtain ⟨ε, hε', rfl⟩ : ∃ (ε' : ℝ) (hε' : 0 ≤ ε'), ε = .mk ε' hε' := ⟨↑ε, ε.property, rfl⟩
+  obtain ⟨ε, hε', rfl⟩ : ∃ (ε' : ℝ) (hε' : 0 ≤ ε'), ε = .mk ε' hε' := ⟨↑ε, ε.val_nonneg, rfl⟩
   simp only [ENNReal.coe_pos, ← NNReal.coe_lt_coe, NNReal.coe_zero, coe_mk, coe_le_one_iff,
       ← NNReal.coe_le_coe, NNReal.coe_one] at hε hεbound
   by_contra! nh
   choose μ hμInS hcontradiction using nh
-  obtain ⟨μlim, _, sub, hsubmono, hμconverges⟩ :=
+  obtain ⟨μlim, -, sub, hsubmono, hμconverges⟩ :=
       hcomp.isSeqCompact (fun n ↦ subset_closure <| hμInS n)
   have Measurebound n : (μlim (⋃ (i ≤ n), U i) : ℝ) ≤ 1 - ε := calc
     (μlim (⋃ (i ≤ n), U i) : ℝ)

@@ -8,9 +8,6 @@ module
 public import Mathlib.Condensed.Light.Basic
 public import Mathlib.Condensed.TopComparison
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The functor from topological spaces to light condensed sets
 
@@ -21,7 +18,7 @@ public section
 
 universe u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 /--
 Associate to a `u`-small topological space the corresponding light condensed set, given by

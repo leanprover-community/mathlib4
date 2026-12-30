@@ -14,7 +14,7 @@ public import Mathlib.Logic.Equiv.Defs
 
 This file constructs a term elaborator for "obvious" equivalences between iterated products.
 For example,
-```lean
+```code lean
 (prod_assoc% : (α × β) × (γ × δ) ≃ α × (β × γ) × δ)
 ```
 gives the "obvious" equivalence between `(α × β) × (γ × δ)` and `α × (β × γ) × δ`.
@@ -24,7 +24,7 @@ public meta section
 
 namespace Lean.Expr
 
-open Lean Meta
+open Meta
 
 /-- A helper type to keep track of universe levels and types in iterated products. -/
 inductive ProdTree where
@@ -56,7 +56,8 @@ partial def mkProdTree (e : Expr) : MetaM ProdTree :=
       let some u := (← whnfD <| ← inferType X).type? | throwError "Not a type{indentExpr X}"
       return .type X u
 
-/-- Given `P : ProdTree` representing an iterated product and `e : Expr` which
+/--
+Given `P : ProdTree` representing an iterated product and `e : Expr` which
 should correspond to a term of the iterated product, this will return
 a list, whose items correspond to the leaves of `P` (i.e. the types appearing in the product),
 where each item is the appropriate composition of `Prod.fst` and `Prod.snd` applied to `e`
@@ -146,7 +147,7 @@ For example, `(prod_assoc% : (α × β) × (γ × δ) ≃ α × (β × γ) × δ
 
 The elaborator can handle holes in the expected type,
 so long as they eventually get filled by unification.
-```lean
+```code lean
 example : (α × β) × (γ × δ) ≃ α × (β × γ) × δ :=
   (prod_assoc% : _ ≃ α × β × γ × δ).trans prod_assoc%
 ```
