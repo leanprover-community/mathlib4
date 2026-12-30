@@ -457,7 +457,7 @@ theorem star_eq_self_iff [IsDomain R] (h : (trace : QuadraticAlgebra R a b →�
   simp [QuadraticAlgebra.ext_iff, neg_eq_iff_add_eq_zero, ← two_mul]
   grind
 
-theorem algHom_eq_or_eq_comp_star {B : Type*} [CommRing B] [IsDomain B] [Algebra R B]
+theorem algHom_eq_or_eq_comp_star {B : Type*} [CommRing B] [NoZeroDivisors B] [Algebra R B]
     (f g : QuadraticAlgebra R a b →ₐ[R] B) : g = f ∨ g = f.comp starAlgEquiv.toAlgHom := by
   have hf := congr_arg f omega_mul_omega_eq_algebraMap
   have hg := congr_arg g omega_mul_omega_eq_algebraMap

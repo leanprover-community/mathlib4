@@ -150,7 +150,8 @@ theorem conj_eq_self_iff [IsDomain R] (h : trace R A ≠ 0) (x : A) :
   simpa [← map_conj, ← conj_quadraticAlgebra, ← QuadraticAlgebra.starAlgEquiv_apply,
     ← e.commutes, -AlgEquiv.commutes] using this
 
-theorem eq_or_eq_comp_conj {B : Type*} [CommRing B] [IsDomain B] [Algebra R B] (φ ψ : A →ₐ[R] B) :
+theorem eq_or_eq_comp_conj {B : Type*} [CommRing B] [NoZeroDivisors B] [Algebra R B]
+    (φ ψ : A →ₐ[R] B) :
     ψ = φ ∨ ψ = φ.comp (conj R A : A →ₐ[R] A) := by
   obtain ⟨a, b, ⟨e⟩⟩ := exists_algEquiv_quadraticAlgebra (R := R) (A := A)
   simpa [AlgHom.ext_iff, e.surjective.forall, ← map_conj, ← conj_quadraticAlgebra,
@@ -159,7 +160,7 @@ theorem eq_or_eq_comp_conj {B : Type*} [CommRing B] [IsDomain B] [Algebra R B] (
 
 /-- If `star` fixes the image of `R` under `φ : A →+* B` but not `φ` itself, then `φ` turns the
 conjugation of `A/R` into `star`. -/
-theorem map_conj_eq_star {B : Type*} [CommRing B] [IsDomain B] [StarRing B] {φ : A →+* B}
+theorem map_conj_eq_star {B : Type*} [CommRing B] [NoZeroDivisors B] [StarRing B] {φ : A →+* B}
     (h₁ : IsSelfAdjoint (φ.comp (algebraMap R A))) (h₂ : ¬ IsSelfAdjoint φ) (x : A) :
     φ (conj R A x) = star (φ x) := by
   let : Algebra R B := (φ.comp (algebraMap R A)).toAlgebra
