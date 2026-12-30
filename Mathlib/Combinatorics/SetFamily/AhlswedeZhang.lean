@@ -82,7 +82,7 @@ private lemma Fintype.sum_div_mul_card_choose_card :
       card α / ((card α - x) * (card α).choose x) := by
     intro n s hs
     rw [mem_powersetCard_univ.1 hs]
-  simp_rw [Finset.sum_congr rfl this, sum_const, card_powersetCard, card_univ, nsmul_eq_mul,
+  simp_rw [Finset.sum_congr rfl this, sum_const, card_powersetCard, Finset.card_univ, nsmul_eq_mul,
     mul_div, mul_comm, ← mul_div]
   rw [← mul_sum, ← mul_inv_cancel₀ (cast_ne_zero.mpr card_ne_zero : (card α : ℚ) ≠ 0), ← mul_add,
     add_comm _ ((card α)⁻¹ : ℚ), ← sum_insert (f := fun x : ℕ ↦ (x⁻¹ : ℚ)) notMem_range_self,
