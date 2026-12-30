@@ -34,7 +34,7 @@ open GaloisCategory
 
 namespace PreGaloisCategory
 
-open Limits CategoryTheory.Functor
+open Limits
 
 noncomputable instance {G : Type v} [Group G] [Finite G] :
     PreservesColimitsOfShape (SingleObj G) FintypeCat.incl.{w} := by

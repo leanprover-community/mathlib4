@@ -26,7 +26,8 @@ the roots of `p` for a polynomial `p` that splits (i.e. having as many roots as 
 
 public section
 
-open Finset Polynomial
+open Polynomial
+open scoped Finset
 
 namespace Multiset
 
@@ -130,7 +131,7 @@ end Multiset
 
 section MvPolynomial
 
-open Finset Polynomial Fintype
+open Finset Fintype
 
 variable (R σ : Type*) [CommSemiring R] [Fintype σ]
 

@@ -20,8 +20,7 @@ A universal partial recursive function, Rice's theorem, and the halting problem.
 
 public section
 
-open Denumerable
-open Computable Part
+open Computable
 open Nat.Partrec (Code)
 open Nat.Partrec.Code
 

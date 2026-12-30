@@ -18,8 +18,6 @@ public import Mathlib.Algebra.Polynomial.Degree.Operations
 
 public section
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v

@@ -14,8 +14,6 @@ public import Mathlib.RingTheory.Finiteness.Cardinality
 
 public section
 
-open Function (Surjective)
-
 namespace Module
 
 namespace Finite

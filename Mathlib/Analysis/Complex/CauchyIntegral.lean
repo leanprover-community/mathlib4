@@ -178,7 +178,7 @@ Cauchy-Goursat theorem, Cauchy integral formula
 
 public section
 
-open TopologicalSpace Set MeasureTheory intervalIntegral Metric Filter Function
+open Set MeasureTheory Metric Filter Function
 
 open scoped Interval Real NNReal ENNReal Topology
 
@@ -811,10 +811,6 @@ section unbounded
 /-!
 ## Integrals over unbounded rectangular contours
 -/
-
-open Set Real Complex intervalIntegral Metric Filter MeasureTheory
-
-open scoped Interval Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {x₁ x₂ : ℝ} (y : ℝ)
 

@@ -32,8 +32,6 @@ variable {K : Type u} {V : Type v}
 
 namespace Submodule
 
-open Module
-
 section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
@@ -162,8 +160,6 @@ end FiniteDimensional
 
 namespace LinearMap
 
-open Module
-
 section Ring
 
 variable [Ring K] [HasRankNullity.{v} K] [StrongRankCondition K] [AddCommGroup V] [Module K V]
@@ -194,8 +190,6 @@ lemma ker_ne_bot_of_finrank_lt [FiniteDimensional K V] [FiniteDimensional K V₂
 end DivisionRing
 
 end LinearMap
-
-open Module
 
 namespace LinearMap
 
@@ -369,8 +363,6 @@ end finrank_eq_one
 end DivisionRing
 
 section SubalgebraRank
-
-open Module
 
 variable {F E : Type*} [Field F] [Ring E] [Algebra F E]
 

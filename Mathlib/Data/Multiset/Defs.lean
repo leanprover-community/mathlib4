@@ -58,7 +58,7 @@ assert_not_exists Monoid OrderHom
 
 universe v
 
-open List Subtype Nat
+open List
 
 variable {α : Type*} {β : Type v}
 

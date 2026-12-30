@@ -34,11 +34,9 @@ dual, Lax-Milgram
 
 noncomputable section
 
-open RCLike LinearMap ContinuousLinearMap InnerProductSpace
+open InnerProductSpace
 
-open LinearMap (ker range)
-
-open NNReal
+open scoped NNReal
 
 universe u
 

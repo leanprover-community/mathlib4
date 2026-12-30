@@ -30,7 +30,6 @@ original set.
 
 open Finset Nat Real SimpleGraph SimpleGraph.TripartiteFromTriangles
 open Fintype (card)
-open scoped Pointwise
 
 variable {α β : Type*}
 

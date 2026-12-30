@@ -20,7 +20,7 @@ The `applyWith` tactic is like `apply`, but allows passing a custom configuratio
 public meta section
 
 namespace Mathlib.Tactic
-open Lean Parser Meta Elab Tactic Term
+open Lean Parser Meta Elab Tactic
 
 /--
 A configuration with at least one configuration option.

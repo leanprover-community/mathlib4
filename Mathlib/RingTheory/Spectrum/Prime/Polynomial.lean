@@ -30,7 +30,8 @@ Also see `AlgebraicGeometry/AffineSpace` for the affine space over arbitrary sch
 
 public section
 
-open Polynomial TensorProduct PrimeSpectrum
+open Polynomial PrimeSpectrum
+open scoped TensorProduct
 
 variable {R A} [CommRing R] [CommRing A] [Algebra R A]
 

@@ -22,8 +22,8 @@ public section
 
 assert_not_exists InnerProductSpace
 
-open Filter Function MeasureTheory RCLike Set TopologicalSpace Topology ContinuousLinearMap
-open scoped ENNReal NNReal Finset
+open Filter MeasureTheory Set Topology ContinuousLinearMap
+open scoped ENNReal Function
 
 variable {ι X E F G H : Type*} {mX : MeasurableSpace X}
   [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G] [NormedAddCommGroup H]

@@ -21,7 +21,7 @@ public section
 -- Guard against import creep
 assert_not_exists Multiset
 
-open OrderDual Set
+open Set
 
 variable {α : Type*}
 

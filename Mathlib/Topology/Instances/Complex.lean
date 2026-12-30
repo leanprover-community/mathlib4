@@ -20,7 +20,7 @@ public section
 
 section ComplexSubfield
 
-open Complex Set
+open Set
 
 open scoped ComplexConjugate
 

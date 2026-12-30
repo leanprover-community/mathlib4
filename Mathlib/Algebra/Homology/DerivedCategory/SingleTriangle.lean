@@ -31,7 +31,7 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
-open Category DerivedCategory Pretriangulated
+open DerivedCategory Pretriangulated
 
 namespace ShortComplex
 

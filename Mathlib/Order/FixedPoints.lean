@@ -227,8 +227,6 @@ end OrderHom
 
 namespace fixedPoints
 
-open OrderHom
-
 variable [CompleteLattice α] (f : α →o α)
 
 instance : BoundedOrder (fixedPoints f) where

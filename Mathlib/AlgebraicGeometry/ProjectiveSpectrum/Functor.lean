@@ -16,7 +16,7 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Maps
 universe u
 
 open HomogeneousIdeal HomogeneousLocalization TopologicalSpace CategoryTheory Graded
-open AlgebraicGeometry ProjectiveSpectrum Proj
+open AlgebraicGeometry ProjectiveSpectrum
 
 namespace AlgebraicGeometry
 

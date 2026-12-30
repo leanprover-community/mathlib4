@@ -22,7 +22,7 @@ on the category of schemes.
 
 universe v u
 
-open CategoryTheory MorphismProperty Limits
+open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme
 

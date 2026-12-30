@@ -56,9 +56,9 @@ assert_not_exists AddCircle.fourierCoeffOn -- guard against import creep
 
 @[expose] public noncomputable section
 
-open ModularForm Complex Filter Function Matrix.SpecialLinearGroup Metric Set UpperHalfPlane
+open Complex Filter Function UpperHalfPlane
 
-open scoped Real MatrixGroups CongruenceSubgroup Topology Manifold
+open scoped Real Topology Manifold
 
 variable {k : ℤ} {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup (GL (Fin 2) ℝ)} {h : ℝ} (f : F)
 

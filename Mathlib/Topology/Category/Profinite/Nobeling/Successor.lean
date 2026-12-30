@@ -78,7 +78,7 @@ The main results in the section `GoodProducts` are as follows:
 
 ## References
 
-* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4
 -/
 
 @[expose] public section

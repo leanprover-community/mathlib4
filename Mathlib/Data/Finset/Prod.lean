@@ -29,8 +29,6 @@ This file defines finset constructions on the product type `α × β`. Beware no
 
 assert_not_exists MonoidWithZero
 
-open Multiset
-
 variable {α β γ : Type*}
 
 namespace Finset

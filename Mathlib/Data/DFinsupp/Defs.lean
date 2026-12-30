@@ -1034,8 +1034,6 @@ end DecidableEq
 
 section Equiv
 
-open Finset
-
 variable {κ : Type*}
 
 /-- Reindexing (and possibly removing) terms of a dfinsupp. -/

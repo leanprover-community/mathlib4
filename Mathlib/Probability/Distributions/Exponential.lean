@@ -28,9 +28,9 @@ Define the Exponential measure over the reals.
 
 @[expose] public section
 
-open scoped ENNReal NNReal
+open scoped ENNReal
 
-open MeasureTheory Real Set Filter Topology
+open MeasureTheory Real Set Filter
 
 namespace ProbabilityTheory
 
@@ -79,16 +79,12 @@ lemma exponentialPDFReal_pos {x r : ℝ} (hr : 0 < r) (hx : 0 < x) :
 lemma exponentialPDFReal_nonneg {r : ℝ} (hr : 0 < r) (x : ℝ) :
     0 ≤ exponentialPDFReal r x := gammaPDFReal_nonneg zero_lt_one hr x
 
-open Measure
-
 /-- The pdf of the exponential distribution integrates to 1 -/
 @[simp]
 lemma lintegral_exponentialPDF_eq_one {r : ℝ} (hr : 0 < r) : ∫⁻ x, exponentialPDF r x = 1 :=
   lintegral_gammaPDF_eq_one zero_lt_one hr
 
 end ExponentialPDF
-
-open MeasureTheory
 
 /-- Measure defined by the exponential distribution -/
 @[wikidata Q237193]
@@ -107,8 +103,6 @@ lemma cdf_expMeasure_eq_integral {r : ℝ} (hr : 0 < r) (x : ℝ) :
 lemma cdf_expMeasure_eq_lintegral {r : ℝ} (hr : 0 < r) (x : ℝ) :
     cdf (expMeasure r) x = ENNReal.toReal (∫⁻ x in Iic x, exponentialPDF r x) :=
   cdf_gammaMeasure_eq_lintegral zero_lt_one hr x
-
-open Topology
 
 lemma hasDerivAt_neg_exp_mul_exp {r x : ℝ} :
     HasDerivAt (fun a ↦ -exp (-(r * a))) (r * exp (-(r * x))) x := by

@@ -39,7 +39,7 @@ such a derived functor is an isomorphism on objects coming from
 
 @[expose] public section
 
-open HomotopicalAlgebra CategoryTheory Limits
+open HomotopicalAlgebra CategoryTheory
 
 variable {C H : Type*} [Category* C] [Abelian C] [Category* H]
 
@@ -123,7 +123,7 @@ lemma mem_essImage_mapCochainComplexPlus_injectiveObjectι_iff (K : Plus C) :
 
 variable [EnoughInjectives C]
 
-open modelCategoryQuillen
+open scoped modelCategoryQuillen
 
 instance (K : FibrantObject (Plus C)) (n : ℤ) :
     Injective (K.obj.obj.X n) := by

@@ -232,8 +232,6 @@ end LieSubmodule
 
 namespace LieIdeal
 
-open LieAlgebra
-
 variable {R : Type u} {L : Type v} {L' : Type w₂}
 variable [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
 variable (f : L →ₗ⁅R⁆ L') (I : LieIdeal R L) (J : LieIdeal R L')
