@@ -203,19 +203,16 @@ def Ioo (n m : ℕ) : List ℕ :=
 
 @[simp]
 theorem Ioo_self {a : ℕ} : Ioo a a = [] := by
-  rw [Ioo]
-  simp
+  simp [Ioo]
 
 @[simp]
 protected theorem length_Ioo (n m : ℕ) : (Ioo n m).length = m - n - 1 := by
-  rw [Ioo]
-  simp
+  simp [Ioo]
   rfl
 
 @[simp]
 theorem mem_Ioo {n m x : ℕ} : x ∈ Ioo n m ↔ n < x ∧ x < m := by
-  rw [Ioo]
-  simp only [mem_range'_1]
+  simp only [Ioo, mem_range'_1]
   lia
 
 @[simp]
@@ -234,18 +231,15 @@ def Icc (n m : ℕ) : List ℕ :=
 
 @[simp]
 theorem Icc_self {a : ℕ} : Icc a a = [a] := by
-  rw [Icc]
-  simp
+  simp [Icc]
 
 @[simp]
 protected theorem length_Icc (n m : ℕ) : (Icc n m).length = m + 1 - n := by
-  rw [Icc]
-  simp
+  simp [Icc]
 
 @[simp]
 theorem mem_Icc {n m x : ℕ} : x ∈ Icc n m ↔ n ≤ x ∧ x ≤ m := by
-  rw [Icc]
-  simp only [mem_range'_1, and_congr_right_iff]
+  simp only [Icc, mem_range'_1, and_congr_right_iff]
   lia
 
 @[simp]
