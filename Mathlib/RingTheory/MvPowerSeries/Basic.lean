@@ -662,10 +662,6 @@ theorem toAddMonoidHom_map :
     (map (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=
   rfl
 
-theorem toAddMonoidHom_map :
-    (map (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=
-  rfl
-
 end Map
 
 section toSubring
