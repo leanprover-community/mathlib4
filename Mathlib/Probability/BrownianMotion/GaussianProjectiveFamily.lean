@@ -44,8 +44,8 @@ Brownian motion, covariance matrix, projective family
 
 @[expose] public section
 
-open MeasureTheory NormedSpace Set WithLp
-open scoped ENNReal NNReal
+open MeasureTheory Set WithLp
+open scoped NNReal
 
 namespace ProbabilityTheory.BrownianReal
 

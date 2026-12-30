@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 /-!
 # Simplicial cones
 
-A **simplicial cone** is a pointed convex cone that equals the conic hull of a finite linearly
+A *simplicial cone* is a pointed convex cone that equals the conic hull of a finite linearly
 independent set of vectors. We do not require that the generators span the ambient module.
 However, when the cone is also generating, its generators linearly span the module.
 
@@ -26,7 +26,8 @@ However, when the cone is also generating, its generators linearly span the modu
 
 ## References
 
-* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
+* {cite "aubrunEntangleabilityCones2021"}[G. Aubrun, L. Lami, C. Palazuelos, M. Plávala,
+  _Entangleability of cones_]
 -/
 
 @[expose] public section

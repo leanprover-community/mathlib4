@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -21,7 +21,7 @@ about families of presheaves over `A`, i.e., functors `F : J ⥤ Over A`.
 
 namespace CategoryTheory
 
-open Category Opposite Limits
+open Limits
 
 universe w v u
 

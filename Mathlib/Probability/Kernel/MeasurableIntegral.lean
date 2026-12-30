@@ -24,7 +24,7 @@ public section
 
 open MeasureTheory ProbabilityTheory Function Set Filter
 
-open scoped MeasureTheory ENNReal Topology
+open scoped Topology
 
 variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
   {κ : Kernel α β} {η : Kernel β γ} {a : α} {E : Type*} [NormedAddCommGroup E]
@@ -41,8 +41,6 @@ theorem ProbabilityTheory.measurableSet_kernel_integrable ⦃f : α → β → E
     MeasurableSet {x | Integrable (f x) (κ x)} := by
   simp_rw [Integrable, hf.of_uncurry_left.aestronglyMeasurable, true_and]
   exact measurableSet_lt (Measurable.lintegral_kernel_prod_right hf.eNorm) measurable_const
-
-open ProbabilityTheory.Kernel
 
 namespace MeasureTheory
 

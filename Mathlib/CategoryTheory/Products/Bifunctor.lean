@@ -13,8 +13,6 @@ public import Mathlib.CategoryTheory.Products.Basic
 
 public section
 
-open CategoryTheory
-
 namespace CategoryTheory.Bifunctor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃

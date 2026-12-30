@@ -27,7 +27,8 @@ see `Exact.op` and `Exact.unop`.
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject Preadditive
+open Category Limits Preadditive
+open scoped ZeroObject
 
 variable {C D : Type*} [Category* C] [Category* D]
 

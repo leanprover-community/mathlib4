@@ -22,7 +22,7 @@ and is closed under subobjects, quotients and extensions.
 
 ## References
 
-* {cite "serre1958"}[Jean-Pierre Serre, _Groupes d'homotopie et classes de groupes abéliens_]
+* {cite "serre1958"}[J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_]
 -/
 
 public section
@@ -31,7 +31,7 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Limits ZeroObject
+open Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (P : ObjectProperty C)
   {D : Type u'} [Category.{v'} D] [Abelian D]

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
 
-open MulAction SubMulAction Subgroup
+open MulAction SubMulAction
 
 section Jordan
 

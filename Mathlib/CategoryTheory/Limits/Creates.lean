@@ -21,7 +21,7 @@ limits for `K`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open CategoryTheory.Limits CategoryTheory.Functor
 
 noncomputable section
 
@@ -338,7 +338,7 @@ def createsLimitOfFullyFaithfulOfIso' {K : J ⥤ C} {F : C ⥤ D} [F.Full] [F.Fa
           naturality := fun Y Z f =>
             F.map_injective <| by
               simpa using (l.w f).symm } }
-    (Cone.ext i fun j => by simp only [Functor.map_preimage, Functor.mapCone_π_app])
+    (Cone.ext i fun j => by simp)
 
 -- Notice however that even if the isomorphism is `Iso.refl _`,
 -- this construction will insert additional identity morphisms in the cone maps,

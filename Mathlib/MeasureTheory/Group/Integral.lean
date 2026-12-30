@@ -19,9 +19,7 @@ public section
 
 namespace MeasureTheory
 
-open Measure TopologicalSpace
-
-open scoped ENNReal
+open Measure
 
 variable {α G E F : Type*} [MeasurableSpace G]
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
