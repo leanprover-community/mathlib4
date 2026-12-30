@@ -203,9 +203,9 @@ variable {W F} [HasCoproducts.{w} C] {X : C}
 /-- If `C` has coproducts, this bifunctor `(J ⥤ Type w) ⥤ C ⥤ (J ⥤ C)` sends
 `W : J ⥤ Type w` and `X : C` to the functor `J ⥤ C` which sends `j : J` to
 the coproduct of copies of `X` indexed by `W.obj j`.
-When suitable limits exists in `C`, this is the parametrized left adjoint
+When suitable limits exist in `C`, this is the parametrized left adjoint
 bifunctor to the weighted limit bifunctor `weightedLim : (J ⥤ Type w)ᵒᵖ ⥤ (J ⥤ C) ⥤ C`,
-see `Functor.weightedLimHomEquiv`, `Functor.weightedLimObjAdj`. and `weightedLimAdj₂`. -/
+see `Functor.weightedLimHomEquiv`, `Functor.weightedLimObjAdj` and `weightedLimAdj₂`. -/
 noncomputable abbrev weightedLimLeftAdj : (J ⥤ Type w) ⥤ C ⥤ (J ⥤ C) :=
   (sigmaConst.{w} ⋙ Functor.whiskeringRight _ _ _).flip
 
