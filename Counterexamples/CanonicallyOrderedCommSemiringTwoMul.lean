@@ -100,8 +100,6 @@ end Nxzmod2
 
 namespace ExL
 
-open Nxzmod2 Subtype
-
 /-- Initially, `L` was defined as the subsemiring closure of `(1,0)`. -/
 def L : Type :=
   { l : ℕ × ZMod 2 // l ≠ (0, 1) }

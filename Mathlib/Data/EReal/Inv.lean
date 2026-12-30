@@ -82,8 +82,6 @@ theorem abs_mul (x y : EReal) : (x * y).abs = x.abs * y.abs := by
 
 /-! ## Sign -/
 
-open SignType (sign)
-
 theorem sign_top : sign (⊤ : EReal) = 1 := rfl
 
 theorem sign_bot : sign (⊥ : EReal) = -1 := rfl
@@ -560,7 +558,7 @@ end EReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: inverse of an `EReal`. -/
 @[positivity (_⁻¹ : EReal)]

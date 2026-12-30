@@ -205,7 +205,7 @@ end StrictOrderedSemiring
 
 section Factorial
 
-open Nat
+open scoped Nat
 
 variable (S : Type*) [Semiring S] (r n : ℕ)
 

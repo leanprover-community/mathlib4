@@ -919,9 +919,7 @@ section Ring
 
 namespace PiTensorProduct
 
-open PiTensorProduct
-
-open TensorProduct
+open scoped TensorProduct
 
 variable {ι : Type*} {R : Type*} [CommRing R]
 variable {s : ι → Type*} [∀ i, AddCommGroup (s i)] [∀ i, Module R (s i)]

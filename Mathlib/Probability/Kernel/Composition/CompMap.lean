@@ -22,8 +22,6 @@ public section
 
 open MeasureTheory
 
-open scoped ENNReal
-
 namespace ProbabilityTheory
 
 namespace Kernel

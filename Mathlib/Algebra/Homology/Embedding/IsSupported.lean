@@ -25,7 +25,8 @@ complementary embedding `e'`.)
 
 public section
 
-open CategoryTheory Limits ZeroObject
+open CategoryTheory Limits
+open scoped ZeroObject
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

@@ -32,7 +32,8 @@ open scoped Simplicial
 namespace SSet
 namespace Truncated
 
-open SimplexCategory.Truncated Truncated.Hom SimplicialObject.Truncated
+open Truncated.Hom
+open scoped SimplexCategory.Truncated SimplicialObject.Truncated
 
 /-- A path of length `n` in a 1-truncated simplicial set `X` is a directed path
 of `n` edges. -/

@@ -27,7 +27,7 @@ public section
 
 open Real Set MeasureTheory Filter Asymptotics
 
-open scoped Real Topology
+open scoped Topology
 
 open Complex hiding exp
 

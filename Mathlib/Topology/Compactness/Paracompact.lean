@@ -44,9 +44,10 @@ compact space, paracompact space, locally finite covering
 
 public section
 
-open Set Filter Function
+open Set
 
-open Filter Topology
+open Filter
+open scoped Topology
 
 universe u v w
 

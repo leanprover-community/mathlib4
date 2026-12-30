@@ -630,7 +630,7 @@ end separableClosure
 
 section
 
-open TensorProduct
+open scoped TensorProduct
 
 section Subalgebra
 

@@ -62,8 +62,6 @@ perfect ring, perfect closure, purely inseparable
 
 @[expose] public section
 
-open Field
-
 noncomputable section
 
 /-- Given a natural number `p`, the `p`-nilradical of a ring is defined to be the

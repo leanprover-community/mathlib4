@@ -22,9 +22,8 @@ that all standard intervals are `OrdConnected`.
 
 public section
 
-open scoped Interval
 open Set
-open OrderDual (toDual ofDual)
+open OrderDual (ofDual)
 
 namespace Set
 

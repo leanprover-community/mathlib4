@@ -26,7 +26,7 @@ which were not available in the import dependencies of `Data.Int.Cast.Basic`.
 
 assert_not_exists RelIso IsOrderedMonoid Field
 
-open Additive Function Multiplicative Nat
+open Additive Function Multiplicative
 
 variable {F α β : Type*}
 
@@ -122,8 +122,6 @@ theorem cast_dvd_cast [Ring α] (m n : ℤ) (h : m ∣ n) : (m : α) ∣ (n : α
 end cast
 
 end Int
-
-open Int
 
 namespace SemiconjBy
 variable [Ring α] {a x y : α}

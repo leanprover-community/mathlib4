@@ -29,7 +29,8 @@ We call this the AKLB setup.
 
 @[expose] public section
 
-open Module nonZeroDivisors
+open Module
+open scoped nonZeroDivisors
 
 variable (A K L L₂ L₃ B B₂ B₃ : Type*)
 variable [CommRing A] [CommRing B] [CommRing B₂] [CommRing B₃]
@@ -283,8 +284,6 @@ lemma Algebra.intTrace_eq_trace [Module.Free A B] : Algebra.intTrace A B = Algeb
   ext x
   apply IsFractionRing.injective A (FractionRing A)
   rw [Algebra.algebraMap_intTrace_fractionRing, Algebra.trace_localization A A⁰]
-
-open nonZeroDivisors
 
 variable [IsDomain Aₘ] [IsIntegrallyClosed Aₘ] [IsDomain Bₘ] [IsIntegrallyClosed Bₘ]
 variable [IsTorsionFree Aₘ Bₘ] [Module.Finite Aₘ Bₘ]

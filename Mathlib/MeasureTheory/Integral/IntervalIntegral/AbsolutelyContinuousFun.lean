@@ -34,7 +34,8 @@ public section
 
 variable {X F : Type*} [PseudoMetricSpace X] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-open Filter Fin.NatCast Function MeasureTheory Set
+open Filter Function MeasureTheory Set
+open scoped Fin.NatCast
 
 open scoped Topology
 

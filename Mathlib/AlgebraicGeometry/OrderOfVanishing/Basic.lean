@@ -18,7 +18,7 @@ Noetherian integral scheme at a point of codimension `1`, and develop its basic 
 
 @[expose] public section
 
-open WithZero AlgebraicGeometry Order TopologicalSpace CategoryTheory
+open WithZero AlgebraicGeometry Order
 
 universe u
 

@@ -34,7 +34,8 @@ giry monad
 
 noncomputable section
 
-open ENNReal Set Filter
+open Set Filter
+open scoped ENNReal
 
 variable {α β : Type*}
 

@@ -441,7 +441,6 @@ end RCLike
 section PolynomialFunctions
 
 open StarSubalgebra Polynomial
-open scoped Polynomial
 
 /--
 Polynomial functions in are dense in `C(s, ℝ)` when `s` is compact.
@@ -630,7 +629,7 @@ lemma ContinuousMapZero.adjoin_id_dense (s : Set 𝕜) [Fact (0 ∈ s)]
   rw [dense_iff_closure_eq,
     ← isClosedEmbedding_toContinuousMap.injective.preimage_image (closure _),
     ← isClosedEmbedding_toContinuousMap.closure_image_eq, ← coe_toContinuousMapHom,
-    ← NonUnitalStarSubalgebra.coe_map, NonUnitalStarAlgHom.map_adjoin_singleton,
+    ← NonUnitalStarSubalgebra.coe_map, map_adjoin_singleton,
     coe_toContinuousMapHom, toContinuousMap_id,
     ← ContinuousMap.ker_evalStarAlgHom_eq_closure_adjoin_id s h0']
   apply Set.eq_univ_of_forall fun f ↦ ?_

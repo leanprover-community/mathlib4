@@ -37,7 +37,7 @@ As in other polynomial files, we typically use the notation:
 
 noncomputable section
 
-open Function Finsupp AddMonoidAlgebra
+open AddMonoidAlgebra
 
 universe u v
 

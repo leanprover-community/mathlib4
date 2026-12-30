@@ -202,7 +202,7 @@ theorem Quotient.isUnit_mk_span_singleton_iff {R : Type*} [CommRing R] {a b : R}
     ← isCoprime_iff_sup_eq, isCoprime_span_singleton_iff, isCoprime_comm]
 
 section ChineseRemainder
-open Function Ideal.Quotient Finset
+open Ideal.Quotient
 
 variable {ι : Type*}
 

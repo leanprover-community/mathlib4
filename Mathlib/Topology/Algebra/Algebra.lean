@@ -34,7 +34,7 @@ the topological `R`-algebras `A` and `B`.
 
 assert_not_exists Module.Basis
 
-open Algebra Set TopologicalSpace Topology
+open Algebra Set Topology
 
 universe u v w
 

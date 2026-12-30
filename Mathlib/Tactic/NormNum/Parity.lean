@@ -19,7 +19,7 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq
+open scoped Qq
 
 /-- `norm_num` extension for `Even`.
 

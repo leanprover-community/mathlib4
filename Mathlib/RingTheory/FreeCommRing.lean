@@ -50,7 +50,7 @@ assert_not_exists Cardinal
 
 noncomputable section
 
-open Polynomial
+open scoped Polynomial
 
 universe u v
 

@@ -761,8 +761,6 @@ theorem TopologicalSpace.nontrivial_iff_exists_not_inseparable {t : TopologicalS
 alias ⟨NontrivialTopology.exists_not_inseparable, NontrivialTopology.of_exists_not_inseparable⟩ :=
   TopologicalSpace.nontrivial_iff_exists_not_inseparable
 
-open TopologicalSpace
-
 variable {Z : Type*} {f : X → Y} {ι : Sort*}
 
 theorem continuous_iff_coinduced_le {t₁ : TopologicalSpace X} {t₂ : TopologicalSpace Y} :

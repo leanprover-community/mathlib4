@@ -584,7 +584,7 @@ end
 
 namespace unitInterval
 
-open NNReal
+open scoped NNReal
 
 /-- The coercion from `I` to `ℝ≥0`. -/
 def toNNReal : I → ℝ≥0 := fun i ↦ ⟨i.val, i.property.1⟩
