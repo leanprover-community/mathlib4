@@ -209,10 +209,10 @@ see `Functor.weightedLimHomEquiv`, `Functor.weightedLimObjAdj` and `weightedLimA
 noncomputable abbrev weightedLimLeftAdj : (J ⥤ Type w) ⥤ C ⥤ (J ⥤ C) :=
   (sigmaConst.{w} ⋙ Functor.whiskeringRight _ _ _).flip
 
-/-- If `W : J ⥤ Type w`, `X : C` and `F : J ⥤ Type w`, this is the bijection
+/-- If `W : J ⥤ Type w`, `X : C` and `F : J ⥤ C`, this is the bijection
 `((weightedLimLeftAdj.obj W).obj X ⟶ F) ≃ (X ⟶ W.weightedLimObjObj F)` which is
 part of the adjunction `Functor.weightedLimObjAdj` and the parametrized
-adjuncton `weightedLimAdj₂`. -/
+adjunction `weightedLimAdj₂`. -/
 @[no_expose]
 noncomputable def weightedLimHomEquiv :
     ((weightedLimLeftAdj.obj W).obj X ⟶ F) ≃ (X ⟶ W.weightedLimObjObj F) where
