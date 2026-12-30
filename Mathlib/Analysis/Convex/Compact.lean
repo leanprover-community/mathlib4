@@ -49,23 +49,20 @@ theorem Set.convexHull_eq_range_iConvexComb_fin [ConvexSpace 𝕜 E] [IsModuleCo
     letI d := finrank 𝕜 (vectorSpan 𝕜 K) + 1
     convexHull 𝕜 K = range
       (fun p : StdSimplex 𝕜 (Fin d) × (Fin d → K) ↦ p.1.iConvexComb (p.2 · : Fin d → E)) := by
-  refine Subset.antisymm (fun x hx ↦ ?_) (range_subset_iff.mpr fun ⟨w, z⟩ ↦ ?_)
-  · rw [convexHull_eq_union] at hx
-    simp only [mem_iUnion, exists_prop] at hx
-    obtain ⟨t, htK, hind, hxt⟩ := hx
-    have hcard : Fintype.card ↥(t : Set E) ≤ finrank 𝕜 (vectorSpan 𝕜 K) + 1 :=
-      hind.card_le_finrank_succ.trans <| Nat.succ_le_succ <| Submodule.finrank_mono <|
-        vectorSpan_mono 𝕜 (Subtype.range_coe ▸ htK)
-    obtain ⟨w, hw⟩ := (convexHull_eq_range_iConvexComb (t : Set E)).subset hxt
+  refine Subset.antisymm ?_ ?_
+  · rw [convexHull_eq_union]
+    simp only [iUnion_subset_iff, convexHull_eq_range_iConvexComb]
+    rintro t htK hind _ ⟨w, rfl⟩
     have := w.nonempty
-    obtain ⟨s, hs⟩ : ∃ s : Fin (finrank 𝕜 (vectorSpan 𝕜 K) + 1) → ↥(t : Set E), s.Surjective :=
-      Function.exists_surjective_iff.mpr
-        ⟨inferInstance, Function.Embedding.nonempty_of_card_le (by simpa using hcard)⟩
-    obtain ⟨v, rfl⟩ := StdSimplex.map_surjective hs w
-    refine ⟨⟨v, fun i ↦ ⟨s i, htK (s i).property⟩⟩, ?_⟩
-    simpa only [StdSimplex.affineMapMk_apply, iConvexComb_map] using hw
-  · refine (convexHull_eq_range_iConvexComb K).superset ⟨w.map z, ?_⟩
-    simp only [StdSimplex.affineMapMk_apply, iConvexComb_map]
+    obtain ⟨e⟩ : Nonempty (t ↪ Fin (finrank 𝕜 (vectorSpan 𝕜 K) + 1)) := by
+      refine Function.Embedding.nonempty_of_card_le ?_
+      grw [hind.card_le_finrank_succ, Fintype.card_fin,
+        Submodule.finrank_mono (vectorSpan_mono 𝕜 (by simpa))]
+    refine ⟨(w.map e, inclusion htK ∘ Function.invFun e), ?_⟩
+    simp [StdSimplex.affineMapMk_apply, Function.leftInverse_invFun e.injective _,
+      -iConvexComb_eq_sum]
+  · rw [convexHull_eq_range_iConvexComb, range_subset_iff]
+    exact fun ⟨w, z⟩ ↦ ⟨w.map z, iConvexComb_map ..⟩
 
 variable (𝕜) [TopologicalSpace 𝕜] [OrderClosedTopology 𝕜] [CompactIccSpace 𝕜] [IsTopologicalRing 𝕜]
   [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]

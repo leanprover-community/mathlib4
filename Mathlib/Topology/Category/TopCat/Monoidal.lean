@@ -20,7 +20,8 @@ We also introduce the unit interval as an object `TopCat.I` of `TopCat`.
 
 universe u
 
-open CategoryTheory Limits MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 namespace TopCat
 

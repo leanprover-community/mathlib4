@@ -22,8 +22,6 @@ universe w w' v u
 
 namespace CategoryTheory
 
-open Opposite
-
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] [CartesianMonoidalCategory C]
 
 set_option backward.defeqAttrib.useBackward true in
@@ -45,7 +43,7 @@ noncomputable def shrinkYonedaMon :
   obj X := MonCat.shrinkFunctor (yonedaMon.obj X)
   map f := MonCat.shrinkFunctorMap (yonedaMon.map f)
 
-open MonObj
+open scoped MonObj
 
 /-- The type `(shrinkYonedaMon.obj M).obj Y` is equivalent to `Y.unop ⟶ M.X`. -/
 noncomputable def shrinkYonedaMonObjObjEquiv {M : Mon C} {Y : Cᵒᵖ} :

@@ -18,7 +18,7 @@ then `C ⥤ D` is also `R`-linear.
 
 namespace CategoryTheory
 
-open CategoryTheory.Limits Linear
+open Linear
 
 variable {R : Type*} [Semiring R]
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive D] [Linear R D]

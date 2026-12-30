@@ -16,7 +16,7 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 In algebraic number theory, if `L/K` is a finite Galois extension of number fields, with rings of
 integers `𝓞L/𝓞K`, and if `q` is prime ideal of `𝓞L` lying over a prime ideal `p` of `𝓞K`, then
-there exists a **Frobenius element** `Frob p` in `Gal(L/K)` with the property that
+there exists a *Frobenius element* `Frob p` in `Gal(L/K)` with the property that
 `Frob p x ≡ x ^ #(𝓞K/p) (mod q)` for all `x ∈ 𝓞L`.
 
 Following `Mathlib/RingTheory/Invariant/Basic.lean`, we develop the theory in the setting that
@@ -145,7 +145,8 @@ lemma localize_algebraMap [Q.IsPrime] (x : S) :
     H.localize (algebraMap _ _ x) = algebraMap _ _ (φ x) :=
   Localization.localRingHom_to_map _ _ _ H.comap_eq.symm _
 
-open IsLocalRing nonZeroDivisors
+open IsLocalRing
+open scoped nonZeroDivisors
 
 lemma isArithFrobAt_localize [Q.IsPrime] : H.localize.IsArithFrobAt (maximalIdeal _) := by
   have h : Nat.card (R ⧸ (maximalIdeal _).comap (algebraMap R (Localization.AtPrime Q))) =
@@ -250,7 +251,7 @@ lemma exists_primesOver_isConj (P : Ideal R)
     Algebra.IsInvariant.exists_smul_of_under_eq R S G _ _ (hQ₂.over.symm.trans Q'.property.2.over)
   choose τ hτ using this
   obtain ⟨σ, hσ⟩ := exists_of_isInvariant R G Q
-  refine ⟨fun Q' ↦ τ Q' * σ * (τ Q')⁻¹, fun Q' ↦ hτ Q' ▸ hσ.conj (τ Q'), fun Q₁ Q₂ ↦
+  exact ⟨fun Q' ↦ τ Q' * σ * (τ Q')⁻¹, fun Q' ↦ hτ Q' ▸ hσ.conj (τ Q'), fun Q₁ Q₂ ↦
     .trans (.symm (isConj_iff.mpr ⟨τ Q₁, rfl⟩)) (isConj_iff.mpr ⟨τ Q₂, rfl⟩)⟩
 
 variable (R G Q)

@@ -19,8 +19,6 @@ See `Mathlib/GroupTheory/Perm/Support/Finset/Basic.lean` for `Equiv.Perm.support
 
 public section
 
-open Equiv Function
-
 namespace Equiv.Perm
 
 variable {α : Type*}

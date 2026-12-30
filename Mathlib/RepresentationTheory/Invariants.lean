@@ -27,8 +27,6 @@ universe w u v
 
 open MonoidAlgebra
 
-open Representation
-
 namespace GroupAlgebra
 
 variable (k G : Type*) [CommSemiring k] [Group G]
@@ -72,9 +70,9 @@ variable (ρ : Representation k G V) (σ : Representation k G W)
 -/
 def invariants : Submodule k V where
   carrier := Set.ofPred fun v => ∀ g : G, ρ g v = v
-  zero_mem' g := by simp only [map_zero]
-  add_mem' hv hw g := by simp only [hv g, hw g, map_add]
-  smul_mem' r v hv g := by simp only [hv g, map_smulₛₗ, RingHom.id_apply]
+  zero_mem' g := by simp
+  add_mem' hv hw g := by simp [hv g, hw g]
+  smul_mem' r v hv g := by simp [hv g]
 
 /-- The restricted `k`-module structure on the invariants submodule, registered at priority 1100.
 At `k = ℤ` this wins over `AddCommGroup.toIntModule`, keeping the inferred `Module ℤ` instance on
@@ -188,7 +186,7 @@ end Invariants
 
 namespace linHom
 
-open CategoryTheory Action
+open CategoryTheory
 
 section Rep
 
@@ -239,7 +237,7 @@ end Representation
 
 namespace Rep
 
-open CategoryTheory
+open scoped CategoryTheory
 
 variable {k : Type u} {G : Type v} [CommRing k] [Group G] (A : Rep.{w} k G)
   (S : Subgroup G) [S.Normal]
@@ -256,7 +254,7 @@ variable (k G)
 
 /-- The functor sending a representation to its submodule of invariants. -/
 @[implicit_reducible, simps! obj_carrier map_hom]
-noncomputable def invariantsFunctor : Rep.{w} k G ⥤ ModuleCat k where
+noncomputable def invariantsFunctor : Rep.{w} k G ⥤ ModuleCat.{w} k where
   obj A := ↧A.ρ.invariants
   map {A B} f := ModuleCat.ofHom <| (f.hom ∘ₗ A.ρ.invariants.subtype).codRestrict
     B.ρ.invariants fun ⟨c, hc⟩ g => by
@@ -287,13 +285,13 @@ noncomputable def invariantsAdjunction : trivialFunctor k G ⊣ invariantsFuncto
 
 @[simp]
 lemma invariantsAdjunction_homEquiv_apply_hom
-    {X : ModuleCat k} {Y : Rep k G} (f : (trivialFunctor k G).obj X ⟶ Y) :
+    {X : ModuleCat.{w} k} {Y : Rep k G} (f : (trivialFunctor k G).obj X ⟶ Y) :
     ((invariantsAdjunction k G).homEquiv _ _ f).hom =
       f.hom.codRestrict _ (by intro _ _; exact (hom_comm_apply f _ _).symm) := rfl
 
 @[simp]
 lemma invariantsAdjunction_homEquiv_symm_apply_hom
-    {X : ModuleCat k} {Y : Rep k G} (f : X ⟶ (invariantsFunctor k G).obj Y) :
+    {X : ModuleCat.{w} k} {Y : Rep k G} (f : X ⟶ (invariantsFunctor k G).obj Y) :
     (((invariantsAdjunction k G).homEquiv _ _).symm f).hom.toLinearMap =
       Submodule.subtype _ ∘ₗ f.hom := rfl
 

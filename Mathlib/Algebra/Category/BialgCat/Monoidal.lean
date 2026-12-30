@@ -27,7 +27,8 @@ using `Monoidal.induced`.
 universe u
 
 namespace BialgCat
-open CategoryTheory TensorProduct
+open CategoryTheory
+open scoped TensorProduct
 
 variable (R : Type u) [CommRing R]
 

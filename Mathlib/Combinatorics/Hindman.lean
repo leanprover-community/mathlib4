@@ -125,7 +125,7 @@ theorem exists_idempotent_ultrafilter_le_FP {M} [Semigroup M] (a : Stream' M) :
   have h := exists_idempotent_in_compact_subsemigroup ?_ S ?_ ?_ ?_
   · rcases h with ⟨U, hU, U_idem⟩
     refine ⟨U, U_idem, ?_⟩
-    convert! Set.mem_iInter.mp hU 0
+    exact Set.mem_iInter.mp hU 0
   · exact Ultrafilter.continuous_mul_left
   · apply IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
     · intro n U hU
@@ -185,9 +185,9 @@ theorem exists_FP_of_large {M} [Semigroup M] (U : Ultrafilter M) (U_idem : U * U
     · simpa only using! this
     rw [Stream'.corec_eq, Stream'.tail_cons]
 
-/-- The strong form of **Hindman's theorem**: in any finite cover of an FP-set, one the parts
+/-- The strong form of *Hindman's theorem*: in any finite cover of an FP-set, one the parts
 contains an FP-set. -/
-@[to_additive FS_partition_regular /-- The strong form of **Hindman's theorem**: in any finite
+@[to_additive FS_partition_regular /-- The strong form of *Hindman's theorem*: in any finite
 cover of an FS-set, one the parts contains an FS-set. -/]
 theorem FP_partition_regular {M} [Semigroup M] (a : Stream' M) (s : Set (Set M)) (sfin : s.Finite)
     (scov : ∀ m, FP a m → m ∈ ⋃₀ s) : ∃ c ∈ s, ∃ b : Stream' M, ∀ m, FP b m → m ∈ c :=
@@ -196,9 +196,9 @@ theorem FP_partition_regular {M} [Semigroup M] (a : Stream' M) (s : Set (Set M))
     (Ultrafilter.finite_sUnion_mem_iff sfin).mp (mem_of_superset aU (Set.ofPred_subset.2 scov))
   ⟨c, cs, exists_FP_of_large U idem c hc⟩
 
-/-- The weak form of **Hindman's theorem**: in any finite cover of a nonempty semigroup, one of the
+/-- The weak form of *Hindman's theorem*: in any finite cover of a nonempty semigroup, one of the
 parts contains an FP-set. -/
-@[to_additive exists_FS_of_finite_cover /-- The weak form of **Hindman's theorem**: in any finite
+@[to_additive exists_FS_of_finite_cover /-- The weak form of *Hindman's theorem*: in any finite
 cover of a nonempty additive semigroup, one of the parts contains an FS-set. -/]
 theorem exists_FP_of_finite_cover {M} [Semigroup M] [Nonempty M] (s : Set (Set M)) (sfin : s.Finite)
     (scov : ⊤ ⊆ ⋃₀ s) : ∃ c ∈ s, ∃ a : Stream' M, ∀ m, FP a m → m ∈ c :=

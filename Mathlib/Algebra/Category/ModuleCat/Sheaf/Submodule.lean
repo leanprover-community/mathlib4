@@ -29,8 +29,6 @@ open CategoryTheory Opposite
 
 namespace SheafOfModules
 
-open PresheafOfModules
-
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
 

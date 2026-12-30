@@ -28,7 +28,8 @@ The proof proceeds in two steps:
 
 ## References
 
-- {cite "condelago2016shortproofsmoothimplies"}[Conde-Lago, A short proof of smooth implies flat]
+* {cite "condelago2016shortproofsmoothimplies"}[J. Conde-Lago, _A short proof of smooth implies
+  flat_]
 -/
 
 public section

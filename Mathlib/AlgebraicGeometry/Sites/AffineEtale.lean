@@ -34,7 +34,7 @@ dense, which allows to show that if `S : Scheme.{u}`, then we can sheafify
 
 universe u v u'
 
-open CategoryTheory Opposite Limits MorphismProperty
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme
 
@@ -78,7 +78,6 @@ instance : Functor.IsDenseSubsite (topology S) S.smallEtaleTopology (AffineEtale
   dsimp [topology]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : Functor.IsOneHypercoverDense.{u} (AffineEtale.Spec S)
     (topology S) S.smallEtaleTopology :=
   isOneHypercoverDense_toOver_Spec _

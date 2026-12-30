@@ -38,7 +38,7 @@ This is preliminary to defining semisimple categories.
 
 @[expose] public section
 
-open Matrix CategoryTheory.Limits
+open CategoryTheory.Limits
 
 universe v u
 

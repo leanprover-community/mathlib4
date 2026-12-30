@@ -30,14 +30,12 @@ public section
 
 noncomputable section
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 open scoped Function -- required for scoped `on` notation
 namespace MeasureTheory
 
 variable {α β : Type*} {m : MeasurableSpace α}
-
-open Set
 
 namespace VectorMeasure
 
@@ -173,7 +171,7 @@ theorem restrict_le_restrict_union (hi₁ : MeasurableSet i) (hi₂ : v ≤[i] w
   rw [Set.union_eq_iUnion]
   refine restrict_le_restrict_countable_iUnion v w ?_ ?_
   · measurability
-  · rintro (_ | _) <;> simpa
+  · rintro (- | -) <;> simpa
 
 end
 
@@ -243,8 +241,6 @@ end VectorMeasure
 namespace SignedMeasure
 
 open VectorMeasure
-
-open MeasureTheory
 
 /-- The underlying function for `SignedMeasure.toMeasureOfZeroLE`. -/
 def toMeasureOfZeroLE' (s : SignedMeasure α) (i : Set α) (hi : 0 ≤[i] s) (j : Set α)
