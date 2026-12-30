@@ -149,7 +149,7 @@ theorem wittStructureInt_uniq_apply (Φ : MvPolynomial idx ℤ) (φ : ℕ → Mv
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   rw [map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
   simp_rw [← map_wittPolynomial p (Algebra.ofId ℤ ℚ).toRingHom, ← map_rename,
-    AlgHom.toRingHom_eq_coe, ← toRingHom_mapAlgHom, RingHom.coe_coe, ← comp_aeval_apply, ← h,
+    ← toRingHom_mapAlgHom, AlgHom.coe_toRingHom, ← comp_aeval_apply, ← h,
     comp_aeval_apply, mapAlgHom_apply, Algebra.toRingHom_ofId, algebraMap_int_eq]
   rw [← funext (aeval_map_algebraMap ℚ fun i => map (Int.castRingHom ℚ) (φ i)),
     ← comp_aeval_apply]
