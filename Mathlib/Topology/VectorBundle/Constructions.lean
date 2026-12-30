@@ -16,7 +16,6 @@ This file contains several standard constructions on vector bundles:
 
 * `Bundle.Trivial.vectorBundle 𝕜 B F`: the trivial vector bundle with scalar field `𝕜` and model
   fiber `F` over the base `B`
-
 * `VectorBundle.prod`: for vector bundles `E₁` and `E₂` with scalar field `𝕜` over a common base,
   a vector bundle structure on their direct sum `E₁ ×ᵇ E₂` (the notation stands for
   `fun x ↦ E₁ x × E₂ x`).

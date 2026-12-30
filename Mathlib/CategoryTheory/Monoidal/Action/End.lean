@@ -210,7 +210,8 @@ def curriedActionActionOfMonoidalFunctorToEndofunctorIso
 end MonoidalRightAction
 
 namespace endofunctorMonoidalCategory
-/-- Functor evaluation gives a right action of `C ⥤ C`.
+/--
+Functor evaluation gives a right action of `C ⥤ C`.
 
 Note that in the literature, this is defined as a left action, but mathlib's
 monoidal structure on `C ⥤ C` is the monoidal opposite of the one usually

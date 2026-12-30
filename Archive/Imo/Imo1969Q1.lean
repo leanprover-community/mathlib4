@@ -13,8 +13,8 @@ public import Mathlib.Tactic.Linarith
 /-!
 # IMO 1969 Q1
 
-Prove that there are infinitely many natural numbers $a$ with the following property:
-the number $z = n^4 + a$ is not prime for any natural number $n$.
+Prove that there are infinitely many natural numbers `a` with the following property:
+the number $`z = n^4 + a` is not prime for any natural number `n`.
 -/
 
 @[expose] public section
@@ -29,8 +29,8 @@ def goodNats : Set ℕ :=
   {a : ℕ | ∀ n : ℕ, ¬Nat.Prime (n ^ 4 + a)}
 
 /-!
-The key to the solution is that you can factor $z$ into the product of two polynomials,
-if $a = 4*m^4$. This is Sophie Germain's identity, called `pow_four_add_four_mul_pow_four`
+The key to the solution is that you can factor `z` into the product of two polynomials,
+if $`a = 4*m^4`. This is Sophie Germain's identity, called `pow_four_add_four_mul_pow_four`
 in mathlib.
 -/
 
@@ -64,7 +64,8 @@ theorem polynomial_not_prime {m : ℕ} (h1 : 1 < m) (n : ℕ) : ¬Nat.Prime (n ^
   refine not_prime_of_int_mul' (left_factor_large (n : ℤ) h2) (right_factor_large (n : ℤ) h2) ?_
   apply factorization
 
-/-- We define $a_{choice}(b) := 4*(2+b)^4$, so that we can take $m = 2+b$ in `polynomial_not_prime`.
+/-- We define $`a_{choice}(b) := 4*(2+b)^4`, so that we can take `m = 2+b` in
+`polynomial_not_prime`.
 -/
 def aChoice (b : ℕ) : ℕ :=
   4 * (2 + b) ^ 4

@@ -36,6 +36,7 @@ variable [Module R M] [Module R M₁] [Module R M']
 
 /--
 `HasRankNullity.{u}` is a class of rings satisfying
+
 1. Every `R`-module `M : Type u` has a linear independent subset of cardinality `Module.rank R M`.
 2. `rank (M ⧸ N) + rank N = rank M` for every `R`-module `M : Type u` and every `N : Submodule R M`.
 
@@ -74,13 +75,11 @@ theorem nontrivial_of_hasRankNullity : Nontrivial R := inferInstance
 theorem LinearMap.lift_rank_range_add_rank_ker (f : M →ₗ[R] M') :
     lift.{u} (Module.rank R (LinearMap.range f)) + lift.{v} (Module.rank R (LinearMap.ker f)) =
       lift.{v} (Module.rank R M) := by
-  have := fun p : Submodule R M => Classical.decEq (M ⧸ p)
   rw [← f.quotKerEquivRange.lift_rank_eq, ← lift_add, rank_quotient_add_rank]
 
-/-- The **rank-nullity theorem** -/
+/-- The *rank-nullity theorem* -/
 theorem LinearMap.rank_range_add_rank_ker (f : M →ₗ[R] M₁) :
     Module.rank R (LinearMap.range f) + Module.rank R (LinearMap.ker f) = Module.rank R M := by
-  have := fun p : Submodule R M => Classical.decEq (M ⧸ p)
   rw [← f.quotKerEquivRange.rank_eq, rank_quotient_add_rank]
 
 theorem LinearMap.lift_rank_eq_of_surjective {f : M →ₗ[R] M'} (h : Surjective f) :
@@ -153,7 +152,7 @@ theorem exists_linearIndepOn_of_lt_rank [StrongRankCondition R]
   have hsec' : (Submodule.mkQ _) ∘ sec = _root_.id := funext hsec
   have hst : Disjoint s (sec '' t) := by
     rw [Set.disjoint_iff]
-    rintro _ ⟨hxs, ⟨x, hxt, rfl⟩⟩
+    rintro - ⟨hxs, ⟨x, hxt, rfl⟩⟩
     apply ht'.ne_zero ⟨x, hxt⟩
     rw [Subtype.coe_mk, ← hsec x, mkQ_apply, Quotient.mk_eq_zero]
     exact Submodule.subset_span hxs

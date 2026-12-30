@@ -27,14 +27,14 @@ a `Fintype` instance must be supplied for true DFAs.
 
 ## Main definitions
 
-- `DFA α σ`: automaton over alphabet `α` and set of states `σ`
-- `M.accepts`: the language accepted by the DFA `M`
-- `Language.IsRegular L`: a predicate stating that `L` is a regular language, i.e. there exists
+* `DFA α σ`: automaton over alphabet `α` and set of states `σ`
+* `M.accepts`: the language accepted by the DFA `M`
+* `Language.IsRegular L`: a predicate stating that `L` is a regular language, i.e. there exists
   a DFA that recognizes the language
 
 ## Main theorems
 
-- `DFA.pumping_lemma` : every sufficiently long string accepted by the DFA has a substring that can
+* `DFA.pumping_lemma` : every sufficiently long string accepted by the DFA has a substring that can
   be repeated arbitrarily many times (and have the overall string still be accepted)
 
 ## Implementation notes
@@ -44,8 +44,8 @@ Currently, there are two disjoint sets of simp lemmas: one for `DFA.eval`, and a
 
 ## TODO
 
-- Should we unify these simp sets, such that `eval` is rewritten to `evalFrom` automatically?
-- Should `mem_accepts` and `mem_acceptsFrom` be marked `@[simp]`?
+* Should we unify these simp sets, such that `eval` is rewritten to `evalFrom` automatically?
+* Should `mem_accepts` and `mem_acceptsFrom` be marked `@[simp]`?
 -/
 
 @[expose] public section
@@ -90,7 +90,7 @@ theorem evalFrom_singleton (s : σ) (a : α) : M.evalFrom s [a] = M.step s a :=
 @[simp]
 theorem evalFrom_append_singleton (s : σ) (x : List α) (a : α) :
     M.evalFrom s (x ++ [a]) = M.step (M.evalFrom s x) a := by
-  simp only [evalFrom, List.foldl_append, List.foldl_cons, List.foldl_nil]
+  simp [evalFrom]
 
 /-- `M.eval x` evaluates `M` with input `x` starting from the state `M.start`. -/
 def eval : List α → σ :=
@@ -167,7 +167,7 @@ theorem pumping_lemma [Fintype σ] {x : List α} (hx : x ∈ M.accepts)
     ∃ a b c,
       x = a ++ b ++ c ∧
         a.length + b.length ≤ Fintype.card σ ∧ b ≠ [] ∧ {a} * {b}∗ * {c} ≤ M.accepts := by
-  obtain ⟨_, a, b, c, hx, hlen, hnil, rfl, hb, hc⟩ := M.evalFrom_split (s := M.start) hlen rfl
+  obtain ⟨-, a, b, c, hx, hlen, hnil, rfl, hb, hc⟩ := M.evalFrom_split (s := M.start) hlen rfl
   use a, b, c, hx, hlen, hnil
   intro y hy
   rw [Language.mem_mul] at hy

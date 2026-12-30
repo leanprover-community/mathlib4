@@ -10,9 +10,6 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 
 import Mathlib.Algebra.GroupWithZero.Pointwise.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise operations of finsets in a group with zero
 
@@ -188,7 +185,7 @@ variable [Monoid α] [AddGroup β] [DistribMulAction α β]
 
 @[simp]
 lemma smul_finset_neg (a : α) (t : Finset β) : a • -t = -(a • t) := by
-  simp only [← image_smul, ← image_neg_eq_neg, Function.comp_def, image_image, smul_neg]
+  simp [← image_smul, ← image_neg_eq_neg, Function.comp_def, image_image]
 
 @[simp]
 protected lemma smul_neg (s : Finset α) (t : Finset β) : s • -t = -(s • t) := by

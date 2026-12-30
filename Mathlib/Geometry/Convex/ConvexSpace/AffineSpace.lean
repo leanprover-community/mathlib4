@@ -19,10 +19,13 @@ This file shows that every affine space is a convex space.
 * `AddTorsor.sConvexComb_eq_affineCombination`: The convex combination equals the affine
   combination.
 * `AddTorsor.convexCombPair_eq_lineMap`: Binary convex combinations are given by `lineMap`.
+* `Convexity.IsCancelConvexSpace.of_addTorsor`: An affine space modelled on a torsion-free module
+  over linearly ordered scalars is a cancellative convex space.
 -/
 
 public noncomputable section
 
+open AddTorsor Convexity
 open scoped Affine
 
 variable {R V P I : Type*}
@@ -81,7 +84,7 @@ theorem convexCombination_assoc (f : StdSimplex R (StdSimplex R P)) :
   -- Both sides are now double sums; show the inner sums match
   congr 1
   ext d
-  simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   -- Show that d.support = (f.weights d • d.weights).support
   by_cases hd : f.weights d = 0
   · simp [hd]
@@ -92,17 +95,18 @@ theorem convexCombination_assoc (f : StdSimplex R (StdSimplex R P)) :
     · intro hp
       exact (mul_pos ((f.nonneg d).lt_of_ne' hd) ((d.nonneg p).lt_of_ne' hp)).ne'
     · intro hp hp'
-      simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, hp', mul_zero,
-        not_true_eq_false] at hp
+      simp [hp'] at hp
 
 end AddTorsor
 
 namespace Convexity
 
-/-- Any affine space is a convex space.
+/--
+Any affine space is a convex space.
 
 This is not an instance because its convex combination operation is defined through the choice of an
-arbitrary basepoint, which makes it very diamond-prone. -/
+arbitrary basepoint, which makes it very diamond-prone.
+-/
 @[implicit_reducible]
 def ConvexSpace.ofAddTorsor : ConvexSpace R P where
   sConvexComb := AddTorsor.convexCombination
@@ -133,9 +137,6 @@ instance IsModuleConvexSpace.isAffineConvexSpace [ConvexSpace R V] [IsModuleConv
 end Convexity
 
 namespace AddTorsor
-
-open Convexity
-
 variable [ConvexSpace R P] [IsAffineConvexSpace R V P]
 
 export IsAffineConvexSpace (sConvexComb_eq_convexComb)
@@ -158,6 +159,28 @@ theorem iConvexComb_eq_affineCombination (s : StdSimplex R I) (f : I → P) :
     s.weights.sum fun x r ↦ r • (f x -ᵥ p) by simpa
   simp [Finsupp.sum_mapDomain_index, add_smul]
 
+section Module
+variable [ConvexSpace R V] [IsModuleConvexSpace R V]
+
+/-- Subtracting a fixed base point is an affine map from an affine space to its model module. -/
+@[fun_prop]
+lemma isAffineMap_vsub_const (p : P) : IsAffineMap R ((· -ᵥ p) : P → V) where
+  map_sConvexComb s := by
+    have := Finset.map_affineCombination s.weights.support id s.weights s.total
+      (AffineEquiv.vaddConst R p).symm.toAffineMap
+    rw [Finset.affineCombination_eq_linear_combination _ _ _ s.total] at this
+    rw [sConvexComb_map, iConvexComb_eq_sum, sConvexComb_eq_affineCombination]
+    simpa [Finsupp.sum] using this
+
+end Module
+
+/-- Subtracting a base point from a convex combination in an affine space gives the corresponding
+linear combination in the model module. -/
+lemma sConvexComb_vsub (s : StdSimplex R P) (p : P) :
+    s.sConvexComb -ᵥ p = s.weights.sum fun x r ↦ r • (x -ᵥ p) := by
+  let : ConvexSpace R V := .ofModule
+  rw [(isAffineMap_vsub_const (V := V) p).map_sConvexComb, sConvexComb_map, iConvexComb_eq_sum]
+
 /-- `convexCombPair` in an affine space is the affine line map. -/
 theorem convexCombPair_eq_lineMap (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t)
     (h : s + t = 1) (x y : P) :
@@ -172,7 +195,7 @@ theorem convexCombPair_eq_lineMap (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t)
     trans (Finsupp.single x s + Finsupp.single y t).sum fun _ r => r
     · apply Finset.sum_congr rfl
       intro i _
-      simp only [Finsupp.coe_add, Pi.add_apply]
+      simp
     · rw [Finsupp.sum_add_index (by simp) (by simp), Finsupp.sum_single_index (by simp),
         Finsupp.sum_single_index (by simp), h]
   -- Now simplify the weighted subtraction
@@ -188,9 +211,6 @@ theorem convexCombPair_eq_lineMap (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t)
 end AddTorsor
 
 section
-
-open AddTorsor Convexity
-
 variable {V₁ V₂ P₁ P₂ : Type*}
   [AddCommGroup V₁] [Module R V₁]
   [AddCommGroup V₂] [Module R V₂]
@@ -204,3 +224,15 @@ lemma AffineMap.isAffineMap (f : P₁ →ᵃ[R] P₂) : IsAffineMap R f  where
        ← iConvexComb_eq_affineCombination, Function.comp_id, iConvexComb]
 
 end
+
+namespace Convexity
+variable {R V P : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup V]
+  [Module R V] [AddTorsor V P] [ConvexSpace R P] [IsAffineConvexSpace R V P]
+
+/-- An affine space modelled on a torsion-free module over linearly ordered scalars is a
+cancellative convex space. -/
+instance IsCancelConvexSpace.of_addTorsor [Module.IsTorsionFree R V] : IsCancelConvexSpace R P :=
+  let : ConvexSpace R V := .ofModule
+  .of_injective (isAffineMap_vsub_const (Classical.arbitrary P)) fun _ _ ↦ vsub_left_cancel
+
+end Convexity

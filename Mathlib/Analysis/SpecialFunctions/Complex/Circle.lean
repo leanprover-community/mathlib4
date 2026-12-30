@@ -128,7 +128,7 @@ theorem bijOn_exp_Ioo_centeredArc {r : ℝ} (hr : r ≤ π) :
   grind
 
 theorem centeredArc_mono {r s : ℝ} (h : r ≤ s) : centeredArc r ⊆ centeredArc s := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   exact ⟨x, hx.trans_le h, rfl⟩
 
 theorem mem_centeredArc {r : ℝ} (hr : r ≤ π) {z : Circle} :
@@ -366,7 +366,7 @@ namespace AddCircle
 
 variable {T : ℝ}
 
-/-! ### Map from `AddCircle` to `Circle` -/
+/-! ## Map from `AddCircle` to `Circle` -/
 
 theorem scaled_exp_map_periodic : Function.Periodic (fun x => Circle.exp (2 * π / T * x)) T := by
   -- The case T = 0 is not interesting, but it is true, so we prove it to save hypotheses

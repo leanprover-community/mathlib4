@@ -32,7 +32,7 @@ disintegrated by some kernel, then `κ` itself is disintegrated by a kernel, nam
 
 ## See also
 
-`Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean` for a **construction** of
+`Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean` for a *construction* of
 disintegrating kernels.
 -/
 
@@ -80,7 +80,7 @@ private lemma IsCondKernel.apply_of_ne_zero_of_measurableSet [MeasurableSingleto
       simp
     · simp only [singleton_prod, mem_singleton_iff, hax, not_false_eq_true, indicator_of_notMem]
       have : Prod.mk a ⁻¹' Prod.mk x '' s = ∅ := by ext y; simp [Ne.symm hax]
-      simp only [this, measure_empty]
+      simp [this]
   simp_rw [this]
   rw [MeasureTheory.lintegral_indicator (measurableSet_singleton x)]
   simp only [Measure.restrict_singleton, lintegral_smul_measure, lintegral_dirac, smul_eq_mul]

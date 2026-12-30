@@ -31,6 +31,7 @@ structures on the hom-types, consists of
 A prelax functor `F` between bicategories `B` and `C` is a `PrelaxFunctorStruct` such that the
 associated prefunctors between the hom types are all functors. In other words, it is a
 `PrelaxFunctorStruct` that satisfies
+
 * `F.map₂ (𝟙 f) = 𝟙 (F.map f)`,
 * `F.map₂ (η ≫ θ) = F.map₂ η ≫ F.map₂ θ`.
 

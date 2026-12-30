@@ -14,16 +14,16 @@ public import Mathlib.RingTheory.RingHomProperties
 This file provides some constructors to obtain morphism properties of schemes from other morphism
 properties:
 
-- `AffineTargetMorphismProperty.diagonal` : Given an affine target morphism property `P`,
+* `AffineTargetMorphismProperty.diagonal` : Given an affine target morphism property `P`,
   `P.diagonal f` holds if `P (pullback.mapDesc f₁ f₂ f)` holds for two affine open
   immersions `f₁` and `f₂`.
-- `AffineTargetMorphismProperty.of`: Given a morphism property `P` of schemes,
+* `AffineTargetMorphismProperty.of`: Given a morphism property `P` of schemes,
   this is the restriction of `P` to morphisms with affine target. If `P` is local at the
   target, we have `(toAffineTargetMorphismProperty P).targetAffineLocally = P`, see:
   `MorphismProperty.targetAffineLocally_toAffineTargetMorphismProperty_eq_of_isZariskiLocalAtTarget`
-- `MorphismProperty.topologically`: Given a property `P` of maps of topological spaces,
+* `MorphismProperty.topologically`: Given a property `P` of maps of topological spaces,
   `(topologically P) f` holds if `P` holds for the underlying continuous map of `f`.
-- `MorphismProperty.stalkwise`: Given a property `P` of ring homomorphisms,
+* `MorphismProperty.stalkwise`: Given a property `P` of ring homomorphisms,
   `(stalkwise P) f` holds if `P` holds for all stalk maps.
 
 Also provides API for showing the standard locality and stability properties for these
@@ -145,9 +145,10 @@ theorem AffineTargetMorphismProperty.diagonal_of_openCover_source
   have : IsPullback (pullback.fst _ _ ≫ 𝒰.f _) (pullback.mapDesc (𝒰.f i.1) (𝒰.f i.2) f)
       (pullback.diagonal f) (pullback.map _ _ _ _ (𝒰.f _) (𝒰.f _) (𝟙 Y) (by simp) (by simp)) :=
     .of_iso (pullback_fst_map_snd_isPullback f (𝟙 _) (𝒰.f i.1 ≫ pullback.lift (𝟙 _) f)
-      (𝒰.f i.2 ≫ pullback.lift (𝟙 _) f)) (asIso (pullback.map _ _ _ _ (𝟙 _) (𝟙 _)
-      (pullback.fst _ _) (by simp) (by simp))) (.refl _) (pullback.congrHom (by simp) (by simp))
-      (.refl _) (by simp) (by cat_disch) (by simp) (by cat_disch)
+      (𝒰.f i.2 ≫ pullback.lift (𝟙 _) f)) (pullback.mapIso (.refl _) (.refl _)
+      (asIso (pullback.fst _ _)) (by simp) (by simp)) (.refl _)
+      (pullback.congrHom (by simp) (by simp)) (.refl _)
+      (by simp) (by cat_disch) (by simp) (by cat_disch)
   rw [← Q.cancel_left_of_respectsIso this.isoPullback.hom, IsPullback.isoPullback_hom_snd]
   exact h𝒰 _ _
 
@@ -234,12 +235,12 @@ lemma universally_isZariskiLocalAtSource (P : MorphismProperty Scheme)
   refine .mk_of_iff_of_zeroHypercover ?_
   intro X Y f 𝒰
   refine ⟨fun hf i ↦ ?_, fun hf ↦ ?_⟩
-  · apply MorphismProperty.universally_mk'
+  · apply MorphismProperty.universally_mk
     intro T g _
     rw [← P.cancel_left_of_respectsIso (pullbackLeftPullbackSndIso g f _).hom,
       pullbackLeftPullbackSndIso_hom_fst]
     exact IsZariskiLocalAtSource.comp (hf _ _ _ (IsPullback.of_hasPullback ..)) _
-  · apply MorphismProperty.universally_mk'
+  · apply MorphismProperty.universally_mk
     intro T g _
     rw [IsZariskiLocalAtSource.iff_of_openCover (P := P) (𝒰.pullback₁ <| pullback.snd g f)]
     intro i

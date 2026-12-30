@@ -48,10 +48,12 @@ octahedron axiom (TR 4). The input is given by the following diagram:
           Z₁₂ ───> X₁⟦1⟧
               w₁₂
 ```
+
 where `u₁₂ ≫ u₂₃ = u₁₃` and `(u₁₂,v₁₂,w₁₂), (u₁₃,v₁₃,w₁₃)` and `(u₂₃,v₂₃,w₂₃)`
 are distinguished triangles.. An `Octahedron` for this data consists of
 maps `m₁ : Z₁₂ ⟶ Z₁₃` and `m₃ : Z₁₃ ⟶ Z₂₃` such that `(m₁, m₃, w₂₃ ≫ v₁₂⟦1⟧')` is
 a distinguished triangle and the completed diagram commutes:
+
 ```
      u₁₃      v₂₃
   X₁ ────> X₃ ────> Z₂₃ ────> Z₁₂⟦1⟧
@@ -162,12 +164,10 @@ def ofIso {X₁' X₂' X₃' Z₁₂' Z₂₃' Z₁₃' : C} (u₁₂' : X₁' �
   have rel₁₃ := H.triangleMorphism₁.comm₃
   have rel₂₂ := H.triangleMorphism₂.comm₂
   have rel₂₃ := H.triangleMorphism₂.comm₃
-  simp only [Triangle.mk_obj₁, Triangle.mk_obj₂, Triangle.mk_obj₃,
-    Triangle.mk_mor₂, Triangle.mk_mor₃,
-    triangleMorphism₁_hom₁, triangleMorphism₂_hom₁, triangleMorphism₂_hom₃,
+  simp only [triangleMorphism₁_hom₁, triangleMorphism₂_hom₁, triangleMorphism₂_hom₃,
     triangleMorphism₁_hom₂, triangleMorphism₂_hom₂,
     iso₁₂, iso₁₃, iso₂₃,
-    isoTriangleOfIso₁₂_hom_hom₂, Triangle.mk_obj₂, isoTriangleOfIso₁₂_hom_hom₁,
+    isoTriangleOfIso₁₂_hom_hom₂, isoTriangleOfIso₁₂_hom_hom₁,
     triangleMorphism₁_hom₃, Functor.map_id, comp_id, id_comp]
     at eq₁₂ eq₁₂' eq₁₃ eq₁₃' eq₂₃ eq₂₃' rel₁₂ rel₁₃ rel₂₂ rel₂₃
   refine ⟨iso₁₂.hom.hom₃ ≫ H.m₁ ≫ iso₁₃.inv.hom₃,
@@ -206,10 +206,12 @@ The input is given by the following diagram:
               /     V
            Z₂₃      Z₁₂⟦1⟧
 ```
+
 where `u₁₂ ≫ u₂₃ = u₁₃` and `(v₁₂,u₁₂,w₁₂), (v₁₃,u₁₃,w₁₃)` and `(v₂₃,u₂₃,w₂₃)`
 are distinguished triangles.. An `Octahedron'` for this data consists of
 maps `m₁ : Z₁₂ ⟶ Z₁₃` and `m₃ : Z₁₃ ⟶ Z₂₃` such that `(m₁, m₃, v₂₃ ≫ w₁₂)` is
 a distinguished triangle and the completed diagram commutes:
+
 ```
        v₁₂       u₁₃      w₂₃
   Z₁₂ ────> X₁ ─────> X₃ ─────> Z₂₃⟦1⟧
@@ -334,8 +336,6 @@ variable {C}
   have eq₂ := o.comm₂
   have eq₃ := o.comm₃
   have eq₄ := o.comm₄
-  dsimp only [Triangle.mk_obj₁, Triangle.mk_obj₂, Triangle.mk_mor₁, Triangle.mk_mor₃]
-    at eq₁ eq₂ eq₃ eq₄
   rw [comp_neg, neg_inj] at eq₂
   rw [neg_comp, comp_neg, neg_inj] at eq₄
   refine ⟨m₁, m₃, ?_, ?_, ?_, ?_, ?_⟩

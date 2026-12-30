@@ -49,7 +49,7 @@ We also provide API for going between lax transformations and strong transformat
 
 ## References
 
-* [Niles Johnson, Donald Yau, *2-Dimensional Categories*](https://arxiv.org/abs/2002.06055),
+* [Niles Johnson, Donald Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055),
   section 4.2.
 -/
 
@@ -241,7 +241,7 @@ abbrev vCompNaturality {a b : B} (f : a ⟶ b) :
 
 theorem vComp_naturality_naturality {a b : B} {f g : a ⟶ b} (β : f ⟶ g) :
     F.map₂ β ▷ η.vCompApp θ b ≫ η.vCompNaturality θ g =
-      η.vCompNaturality θ f ≫ η.vCompApp θ a ◁ H.map₂ β := by
+      η.vCompNaturality θ f ≫ η.vCompApp θ a ◁ H.map₂ β :=
   calc
     _ = 𝟙 _ ⊗≫ (F.map₂ β ▷ η.app b ≫ η.naturality g) ▷ θ.app b ⊗≫
           η.app a ◁ θ.naturality g ⊗≫ 𝟙 _ := by
@@ -256,7 +256,7 @@ theorem vComp_naturality_naturality {a b : B} {f g : a ⟶ b} (β : f ⟶ g) :
 
 theorem vComp_naturality_id (a : B) :
     F.mapId a ▷ η.vCompApp θ a ≫ η.vCompNaturality θ (𝟙 a) =
-      (λ_ (η.vCompApp θ a)).hom ≫ (ρ_ (η.vCompApp θ a)).inv ≫ η.vCompApp θ a ◁ H.mapId a := by
+      (λ_ (η.vCompApp θ a)).hom ≫ (ρ_ (η.vCompApp θ a)).inv ≫ η.vCompApp θ a ◁ H.mapId a :=
   calc
     _ = 𝟙 _ ⊗≫ (F.mapId a ▷ η.app a ≫ η.naturality (𝟙 a)) ▷ θ.app a ⊗≫
           η.app a ◁ θ.naturality (𝟙 a) ⊗≫ 𝟙 _ := by
@@ -274,7 +274,7 @@ theorem vComp_naturality_comp {a b c : B} (f : a ⟶ b) (g : b ⟶ c) :
         F.map f ◁ η.vCompNaturality θ g ≫
           (α_ (F.map f) (η.vCompApp θ b) (H.map g)).inv ≫
             η.vCompNaturality θ f ▷ H.map g ≫
-              (α_ (η.vCompApp θ a) (H.map f) (H.map g)).hom ≫ η.vCompApp θ a ◁ H.mapComp f g := by
+              (α_ (η.vCompApp θ a) (H.map f) (H.map g)).hom ≫ η.vCompApp θ a ◁ H.mapComp f g :=
   calc
     _ = 𝟙 _ ⊗≫ (F.mapComp f g ▷ η.app c ≫ η.naturality (f ≫ g)) ▷ θ.app c ⊗≫
           η.app a ◁ θ.naturality (f ≫ g) ⊗≫ 𝟙 _ := by
@@ -346,9 +346,11 @@ attribute [nolint docBlame] CategoryTheory.Lax.StrongTrans.app
 attribute [reassoc (attr := simp)] StrongTrans.naturality_naturality
   StrongTrans.naturality_id StrongTrans.naturality_comp
 
-/-- A structure on a lax transformation that promotes it to a strong transformation.
+/--
+A structure on a lax transformation that promotes it to a strong transformation.
 
-See `StrongTrans.mkOfLax`. -/
+See `StrongTrans.mkOfLax`.
+-/
 structure LaxTrans.StrongCore {F G : B ⥤ᴸ C} (η : F ⟶ G) where
   /-- The underlying 2-isomorphisms of the naturality constraint. -/
   naturality {a b : B} (f : a ⟶ b) : η.app a ≫ G.map f ≅ F.map f ≫ η.app b

@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.RingTheory.RingHom.PurelyInseparable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Universally injective morphism
 
@@ -48,24 +45,30 @@ along any morphism `Y' ⟶ Y` is injective (on points).
 class UniversallyInjective (f : X ⟶ Y) : Prop where
   universally_injective : universally (topologically (Injective ·)) f
 
+/-- The morphism property `UniversallyInjective`. -/
+abbrev universallyInjective : MorphismProperty Scheme.{u} := @UniversallyInjective
+
+@[simp]
+lemma universallyInjective_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    universallyInjective f ↔ UniversallyInjective f := Iff.rfl
+
 theorem Scheme.Hom.injective (f : X ⟶ Y) [UniversallyInjective f] :
     Function.Injective f :=
   UniversallyInjective.universally_injective _ _ _ .of_id_snd
 
 theorem universallyInjective_eq :
-    @UniversallyInjective = universally (topologically (Injective ·)) := by
-  ext X Y f; rw [universallyInjective_iff]
+    universallyInjective = universally (topologically (Injective ·)) := by
+  ext X Y f; rw [universallyInjective_apply, universallyInjective_iff]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem universallyInjective_eq_diagonal :
-    @UniversallyInjective = diagonal @Surjective := by
+    universallyInjective = diagonal surjective := by
   apply le_antisymm
   · intro X Y f hf
     refine ⟨fun x ↦ ⟨pullback.fst f f x,
       hf.universally_injective _ _ _ (IsPullback.of_hasPullback f f) ?_⟩⟩
     rw [← Scheme.Hom.comp_apply, pullback.diagonal_fst]
     rfl
-  · rw [← universally_eq_iff.mpr (inferInstance : IsStableUnderBaseChange (diagonal @Surjective)),
+  · rw [← universally_eq_iff.mpr (inferInstance : IsStableUnderBaseChange (diagonal surjective)),
       universallyInjective_eq]
     apply universally_mono
     intro X Y f hf x₁ x₂ e
@@ -76,31 +79,28 @@ theorem universallyInjective_eq_diagonal :
 
 theorem UniversallyInjective.iff_diagonal :
     UniversallyInjective f ↔ Surjective (pullback.diagonal f) := by
-  rw [universallyInjective_eq_diagonal]; rfl
+  rw [← universallyInjective_apply, universallyInjective_eq_diagonal]; rfl
 
 instance (priority := 900) [Mono f] : UniversallyInjective f :=
   have := (pullback.isIso_diagonal_iff f).mpr inferInstance
   (UniversallyInjective.iff_diagonal f).mpr inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
-theorem UniversallyInjective.respectsIso : RespectsIso @UniversallyInjective :=
+theorem UniversallyInjective.respectsIso : RespectsIso universallyInjective :=
   universallyInjective_eq_diagonal.symm ▸ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance UniversallyInjective.isStableUnderBaseChange :
-    IsStableUnderBaseChange @UniversallyInjective :=
+    IsStableUnderBaseChange universallyInjective :=
   universallyInjective_eq_diagonal.symm ▸ inferInstance
 
 instance universallyInjective_isStableUnderComposition :
-    IsStableUnderComposition @UniversallyInjective :=
+    IsStableUnderComposition universallyInjective :=
   universallyInjective_eq ▸ inferInstance
 
-instance : MorphismProperty.IsMultiplicative @UniversallyInjective where
+instance : MorphismProperty.IsMultiplicative universallyInjective where
   id_mem _ := inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance universallyInjective_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget @UniversallyInjective :=
+    IsZariskiLocalAtTarget universallyInjective :=
   universallyInjective_eq_diagonal.symm ▸ inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -151,8 +151,8 @@ theorem tfae_universallyInjective :
       rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at this
       congrm $(this).2.hom
     let q := pullback.lift (f := f) (g := f) g₁ g₂ <| by
-      simp only [g₁, g₂, Scheme.SpecToEquivOfField_symm_apply, AlgHom.toRingHom_eq_coe,
-        Category.assoc, ← f.SpecMap_residueFieldMap_fromSpecResidueField x, ← Spec.map_comp_assoc]
+      simp only [g₁, g₂, Scheme.SpecToEquivOfField_symm_apply, Category.assoc,
+        ← f.SpecMap_residueFieldMap_fromSpecResidueField x, ← Spec.map_comp_assoc]
       congr 2
       ext a
       simp only [CommRingCat.hom_comp, RingHom.comp_apply]

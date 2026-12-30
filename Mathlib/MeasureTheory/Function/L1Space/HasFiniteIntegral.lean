@@ -37,8 +37,8 @@ open scoped Topology
 
 open Set Filter TopologicalSpace ENNReal MeasureTheory
 
-variable {α β γ ε ε' ε'' : Type*} {m : MeasurableSpace α} {μ ν : Measure α}
-variable [NormedAddCommGroup β] [NormedAddCommGroup γ] [ENorm ε] [ENorm ε']
+variable {α β E ε ε' ε'' : Type*} {m : MeasurableSpace α} {μ ν : Measure α}
+variable [NormedAddCommGroup β] [NormedAddCommGroup E] [ENorm ε] [ENorm ε']
   [TopologicalSpace ε''] [ESeminormedAddMonoid ε'']
 
 namespace MeasureTheory
@@ -128,7 +128,7 @@ theorem HasFiniteIntegral.mono_eNorm {f : α → ε} {g : α → ε'} (hg : HasF
 @[deprecated (since := "2026-11-06")]
 alias HasFiniteIntegral.mono_enorm := HasFiniteIntegral.mono_eNorm
 
-theorem HasFiniteIntegral.mono {f : α → β} {g : α → γ} (hg : HasFiniteIntegral g μ)
+theorem HasFiniteIntegral.mono {f : α → β} {g : α → E} (hg : HasFiniteIntegral g μ)
     (h : ∀ᵐ a ∂μ, ‖f a‖ ≤ ‖g a‖) : HasFiniteIntegral f μ :=
   hg.mono_eNorm <| h.mono fun _x hx ↦ eNorm_le_iff_norm_le.mpr hx
 
@@ -158,7 +158,7 @@ theorem HasFiniteIntegral.congr'_eNorm {f : α → ε} {g : α → ε'} (hf : Ha
 @[deprecated (since := "2026-11-06")]
 alias HasFiniteIntegral.congr'_enorm := HasFiniteIntegral.congr'_eNorm
 
-theorem HasFiniteIntegral.congr' {f : α → β} {g : α → γ} (hf : HasFiniteIntegral f μ)
+theorem HasFiniteIntegral.congr' {f : α → β} {g : α → E} (hf : HasFiniteIntegral f μ)
     (h : ∀ᵐ a ∂μ, ‖f a‖ = ‖g a‖) : HasFiniteIntegral g μ :=
   hf.mono <| EventuallyEq.le <| EventuallyEq.symm h
 
@@ -169,7 +169,7 @@ theorem hasFiniteIntegral_congr'_eNorm {f : α → ε} {g : α → ε'} (h : ∀
 @[deprecated (since := "2026-11-06")]
 alias hasFiniteIntegral_congr'_enorm := hasFiniteIntegral_congr'_eNorm
 
-theorem hasFiniteIntegral_congr' {f : α → β} {g : α → γ} (h : ∀ᵐ a ∂μ, ‖f a‖ = ‖g a‖) :
+theorem hasFiniteIntegral_congr' {f : α → β} {g : α → E} (h : ∀ᵐ a ∂μ, ‖f a‖ = ‖g a‖) :
     HasFiniteIntegral f μ ↔ HasFiniteIntegral g μ :=
   ⟨fun hf => hf.congr' h, fun hg => hg.congr' <| EventuallyEq.symm h⟩
 

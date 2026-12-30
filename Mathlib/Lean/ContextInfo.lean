@@ -83,11 +83,13 @@ def runTactic (ctx : ContextInfo) (i : TacticInfo) (goal : MVarId) (x : MVarId �
     let goal ← Meta.mkFreshExprSyntheticOpaqueMVar type
     x goal.mvarId!
 
-/-- Run tactic code, given by a piece of syntax, in the context of an infotree node.
+/--
+Run tactic code, given by a piece of syntax, in the context of an infotree node.
 The optional `MetaM` argument `m` performs postprocessing on the goals produced.
 
 Messages logged by `code` (for example `Try this` suggestions) are discarded:
-use `runTacticCodeCapturingInfoTree` to inspect them. -/
+use `runTacticCodeCapturingInfoTree` to inspect them.
+-/
 def runTacticCode (ctx : ContextInfo) (i : TacticInfo) (goal : MVarId) (code : Syntax)
     (m : Σ α : Type, MVarId → MetaM α := ⟨MVarId, pure⟩) :
     CommandElabM (List m.1) := do
@@ -139,10 +141,12 @@ def runTacticCapturingInfoTree (ctx : ContextInfo) (i : TacticInfo) (goal : MVar
     let goal ← Meta.mkFreshExprSyntheticOpaqueMVar type
     x goal.mvarId!
 
-/-- Run tactic code in the context of an infotree node, capturing InfoTrees for suggestion extraction.
+/--
+Run tactic code in the context of an infotree node, capturing InfoTrees for suggestion extraction.
 
 Returns both the resulting goals and the InfoTrees produced during tactic execution.
-Use `collectTryThisSuggestions` from `Mathlib.Lean.Elab.InfoTree` to extract suggestions. -/
+Use `collectTryThisSuggestions` from `Mathlib.Lean.Elab.InfoTree` to extract suggestions.
+-/
 def runTacticCodeCapturingInfoTree (ctx : ContextInfo) (i : TacticInfo) (goal : MVarId)
     (code : Syntax) : CommandElabM (List MVarId × PersistentArray InfoTree) := do
   let termCtx ← liftTermElabM read

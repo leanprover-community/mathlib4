@@ -165,7 +165,7 @@ variable [StrongRankCondition R]
 theorem cardinalMk_le_finrank [Module.Finite R M]
     {ι : Type w} {b : ι → M} (h : LinearIndependent R b) : #ι ≤ finrank R M := by
   rw [← lift_le.{max v w}]
-  simpa only [← finrank_eq_rank, lift_natCast, lift_le_nat_iff] using h.cardinal_lift_le_rank
+  simpa [← finrank_eq_rank] using h.cardinal_lift_le_rank
 
 theorem fintype_card_le_finrank [Module.Finite R M]
     {ι : Type*} [Fintype ι] {b : ι → M} (h : LinearIndependent R b) :
@@ -204,7 +204,7 @@ lemma exists_finset_linearIndependent_of_le_rank {n : ℕ} (hn : n ≤ Module.ra
     rw [← Module.rank_def, ← h] at hs'
     have : Finite s := mk_lt_aleph0_iff.mp (hs' ▸ natCast_lt_aleph0)
     cases nonempty_fintype s
-    refine ⟨s.toFinset, by simpa using hs', by simpa⟩
+    exact ⟨s.toFinset, by simpa using hs', by simpa⟩
   · obtain ⟨s, hs, hs'⟩ := exists_set_linearIndependent_of_lt_rank h
     have : Finite s := mk_lt_aleph0_iff.mp (hs ▸ natCast_lt_aleph0)
     cases nonempty_fintype s
@@ -291,11 +291,13 @@ noncomputable def iSupIndep.fintypeNeBotOfFiniteDimensional
   refine lt_of_le_of_lt hp.subtype_ne_bot_le_finrank_aux ?_
   simp [Cardinal.natCast_lt_aleph0]
 
-/-- If `p` is an independent family of submodules of an `R`-finite module `M`, then the
+/--
+If `p` is an independent family of submodules of an `R`-finite module `M`, then the
 number of nontrivial subspaces in the family `p` is bounded above by the dimension of `M`.
 
 Note that the `Fintype` hypothesis required here can be provided by
-`iSupIndep.fintypeNeBotOfFiniteDimensional`. -/
+`iSupIndep.fintypeNeBotOfFiniteDimensional`.
+-/
 theorem iSupIndep.subtype_ne_bot_le_finrank
     {p : ι → Submodule R M} (hp : iSupIndep p) [Fintype { i // p i ≠ ⊥ }] :
     Fintype.card { i // p i ≠ ⊥ } ≤ finrank R M := by simpa using hp.subtype_ne_bot_le_finrank_aux
@@ -553,7 +555,7 @@ variable {ι : Type*}
     simp only [or_iff_not_imp_left, not_subsingleton_iff_nontrivial, not_isEmpty_iff]
     rintro h ⟨i⟩ _
     obtain ⟨s, hs⟩ := id h
-    exact ⟨.of_surjective (Finsupp.lapply (R := R) (M := M) i) (Finsupp.apply_surjective i),
+    exact ⟨.of_surjective (FunLike.evalLinearMap R (ι →₀ M) i) (Finsupp.apply_surjective i),
        finite_of_span_finite_eq_top_finsupp s.finite_toSet hs⟩
   mpr
   | .inl _ => inferInstance

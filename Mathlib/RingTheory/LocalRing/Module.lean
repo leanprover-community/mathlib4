@@ -20,13 +20,13 @@ This file gathers various results about finite modules over a local ring `(R, �
 
 ## Main results
 
-- `IsLocalRing.subsingleton_tensorProduct`: If `M` is finitely generated, `k ⊗ M = 0 ↔ M = 0`.
-- `Module.free_of_maximalIdeal_rTensor_injective`:
+* `IsLocalRing.subsingleton_tensorProduct`: If `M` is finitely generated, `k ⊗ M = 0 ↔ M = 0`.
+* `Module.free_of_maximalIdeal_rTensor_injective`:
   If `M` is a finitely presented module such that `m ⊗ M → M` is injective
   (for example when `M` is flat), then `M` is free.
-- `Module.free_of_lTensor_residueField_injective`: If `N → M → P → 0` is a presentation of `P` with
+* `Module.free_of_lTensor_residueField_injective`: If `N → M → P → 0` is a presentation of `P` with
   `N` finite and `M` finite free, then injectivity of `k ⊗ N → k ⊗ M` implies that `P` is free.
-- `IsLocalRing.split_injective_iff_lTensor_residueField_injective`:
+* `IsLocalRing.split_injective_iff_lTensor_residueField_injective`:
   Given an `R`-linear map `l : M → N` with `M` finite and `N` finite free,
   `l` is a split injection if and only if `k ⊗ l` is a (split) injection.
 -/
@@ -171,7 +171,7 @@ lemma exists_basis_of_basis_baseChange [Module.FinitePresentation R M]
   let i := Finsupp.linearCombination R v
   have hi : Surjective i := by
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination]
-    refine IsLocalRing.span_eq_top_of_tmul_eq_basis (R := R) (f := v) bk
+    exact IsLocalRing.span_eq_top_of_tmul_eq_basis (R := R) (f := v) bk
       (fun _ ↦ by simp [bk])
   have : Module.Finite R (LinearMap.ker i) :=
     .of_fg (Module.FinitePresentation.fg_ker i hi)
@@ -244,7 +244,7 @@ injective, then `M` is free.
 theorem free_of_maximalIdeal_rTensor_injective [Module.FinitePresentation R M]
     (H : Function.Injective ((𝔪).subtype.rTensor M)) :
     Module.Free R M := by
-  obtain ⟨_, _, b, _⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
+  obtain ⟨_, -, b, -⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
   exact Free.of_basis b
 
 set_option backward.isDefEq.respectTransparency.types false in

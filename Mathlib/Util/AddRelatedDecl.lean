@@ -53,7 +53,8 @@ private def checkImplicitTransparency (declType : Expr) : MetaM (Option (List Na
   modify ({ · with diag := origDiag })
   return result
 
-/-- Extension of `linter.tacticCheckInstances` to lemmas produced by Mathlib attributes such as
+/--
+Extension of `linter.tacticCheckInstances` to lemmas produced by Mathlib attributes such as
 `@[simps]`, `@[reassoc]`, and `@[elementwise]`. Call sites pass the syntax of the user's
 attribute (`ref`), the name of the generated lemma (`declName`), and the lemma's type
 (`declType`); a warning is emitted at `ref` if `declType` is type-correct at `.default` but
@@ -61,7 +62,7 @@ not at `.implicit`, listing the semireducible definitions that would need to be
 marked `@[implicit_reducible]` to fix the mismatch.
 
 The check is gated by the existing core option `linter.tacticCheckInstances` and is silent
-otherwise; following the convention of the core linter, it does *not* participate in
+otherwise; following the convention of the core linter, it does _not_ participate in
 `linter.all`. -/
 def warnIfImplicitIllTyped (ref : Syntax) (declName : Name) (declType : Expr) : MetaM Unit := do
   let lintOpt : Lean.Option Bool :=

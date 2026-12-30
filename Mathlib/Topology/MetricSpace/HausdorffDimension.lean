@@ -16,8 +16,8 @@ import Mathlib.Analysis.Convex.Intrinsic
 The Hausdorff dimension of a set `X` in an (extended) metric space is the unique number
 `dimH s : ℝ≥0∞` such that for any `d : ℝ≥0` we have
 
-- `μH[d] s = 0` if `dimH s < d`, and
-- `μH[d] s = ∞` if `d < dimH s`.
+* `μH[d] s = 0` if `dimH s < d`, and
+* `μH[d] s = ∞` if `d < dimH s`.
 
 In this file we define `dimH s` to be the Hausdorff dimension of `s`, then prove some basic
 properties of Hausdorff dimension.
@@ -67,7 +67,7 @@ properties of Hausdorff dimension.
 We use the following notation localized in `MeasureTheory`. It is defined in
 `MeasureTheory.Measure.Hausdorff`.
 
-- `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
+* `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
 
 ## Implementation notes
 
@@ -77,7 +77,6 @@ We use the following notation localized in `MeasureTheory`. It is defined in
 
   Lemma `dimH_def` unfolds this definition using whatever `[MeasurableSpace X]` instance we have in
   the environment (as long as it is equal to `borel X`).
-
 * The definition `dimH` is irreducible; use API lemmas or `dimH_def` instead.
 
 ## Tags
@@ -238,11 +237,12 @@ second countable topology, then there exists a point `x ∈ s` such that every n
 theorem exists_mem_nhdsWithin_lt_dimH_of_lt_dimH {s : Set X} {r : ℝ≥0∞} (h : r < dimH s) :
     ∃ x ∈ s, ∀ t ∈ 𝓝[s] x, r < dimH t := by
   contrapose! h; choose! t htx htr using h
-  rcases countable_cover_nhdsWithin htx with ⟨S, hSs, hSc, hSU⟩
+  rcases s.isLindelof.elim_nhdsWithin_subcover t htx
+    with ⟨S, hSc, hSs, hSU⟩
   calc
     dimH s ≤ dimH (⋃ x ∈ S, t x) := dimH_mono hSU
     _ = ⨆ x ∈ S, dimH (t x) := dimH_bUnion hSc _
-    _ ≤ r := iSup₂_le fun x hx => htr x <| hSs hx
+    _ ≤ r := iSup₂_le fun x hx => htr x <| hSs x hx
 
 /-- In an (extended) metric space with second countable topology, the Hausdorff dimension
 of a set `s` is the supremum over `x ∈ s` of the limit superiors of `dimH t` along
@@ -314,10 +314,11 @@ theorem dimH_image_le_of_locally_holder_on [SecondCountableTopology X] {r : ℝ�
     (hr : 0 < r) {s : Set X} (hf : ∀ x ∈ s, ∃ C : ℝ≥0, ∃ t ∈ 𝓝[s] x, HolderOnWith C r f t) :
     dimH (f '' s) ≤ dimH s / r := by
   choose! C t htn hC using hf
-  rcases countable_cover_nhdsWithin htn with ⟨u, hus, huc, huU⟩
+  rcases s.isLindelof.elim_nhdsWithin_subcover t htn
+    with ⟨u, huc, hus, huU⟩
   replace huU := inter_eq_self_of_subset_left huU; rw [inter_iUnion₂] at huU
   rw [← huU, image_iUnion₂, dimH_bUnion huc, dimH_bUnion huc]; simp only [ENNReal.iSup_div]
-  exact iSup₂_mono fun x hx => ((hC x (hus hx)).mono inter_subset_right).dimH_image_le hr
+  exact iSup₂_mono fun x hx => ((hC x (hus x hx)).mono inter_subset_right).dimH_image_le hr
 
 /-- If `f : X → Y` is Hölder continuous in a neighborhood of every point `x : X` with the same
 positive exponent `r` but possibly different coefficients, then the Hausdorff dimension of the range
@@ -494,7 +495,7 @@ theorem dimH_univ : dimH (univ : Set ℝ) = 1 := by
 variable {E}
 
 /-- The Hausdorff dimension of any set in a finite-dimensional real normed space is finite. -/
-theorem dimH_lt_top (s : Set E) : dimH s < ⊤ := by calc
+theorem dimH_lt_top (s : Set E) : dimH s < ⊤ := calc
   dimH s ≤ dimH (univ : Set E) := dimH_mono (subset_univ s)
   _ = finrank ℝ E := dimH_univ_eq_finrank E
   _ < ⊤ := by simp
@@ -575,7 +576,7 @@ theorem DifferentiableOn.hausdorffMeasure_image_eq_zero [MeasurableSpace E] [Bor
 theorem DifferentiableOn.dimH_image_le (hf : DifferentiableOn 𝕜 f t) :
     dimH (f '' t) ≤ dimH t := by
   borelize E F
-  simpa [dimH_eq_iInf] using biInf_mono (fun r ↦ hf.hausdorffMeasure_image_eq_zero r.property)
+  simpa [dimH_eq_iInf] using biInf_mono (fun r ↦ hf.hausdorffMeasure_image_eq_zero r.val_nonneg)
 
 variable [NormedSpace ℝ E] [NormedSpace ℝ F]
 

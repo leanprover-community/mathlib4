@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 
 import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
 /-!
@@ -48,7 +47,8 @@ open scoped Polynomial
 
 variable (R : Type*) [CommRing R]
 
-/-- `bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
+/--
+`bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
 
 Although the coefficients are integers, it is convenient to work over an arbitrary commutative ring.
 -/
@@ -258,7 +258,8 @@ theorem linearIndependent_aux (n k : ℕ) (h : k ≤ n + 1) :
       · intro x y _ _ hx hy; simp [hx, hy]
       · intro a x _ h; simp [h]
 
-/-- The Bernstein polynomials are linearly independent.
+/--
+The Bernstein polynomials are linearly independent.
 
 We prove by induction that the collection of `bernsteinPolynomial n ν` for `ν = 0, ..., k`
 are linearly independent.
@@ -298,7 +299,7 @@ theorem sum_smul (n : ℕ) :
     have w : ∀ k : ℕ, k • bernsteinPolynomial R n k =
         (k : R[X]) * Polynomial.X ^ (k - 1) * (1 - Polynomial.X) ^ (n - k) * (n.choose k : R[X]) *
           Polynomial.X := by
-      rintro (_ | k)
+      rintro (- | k)
       · simp
       · rw [bernsteinPolynomial]
         simp only [← natCast_mul, Nat.add_succ_sub_one, add_zero, pow_succ]
@@ -335,7 +336,7 @@ theorem sum_mul_smul (n : ℕ) :
     have w : ∀ k : ℕ, (k * (k - 1)) • bernsteinPolynomial R n k =
         (n.choose k : R[X]) * ((1 - Polynomial.X) ^ (n - k) *
           ((k : R[X]) * ((↑(k - 1) : R[X]) * Polynomial.X ^ (k - 1 - 1)))) * Polynomial.X ^ 2 := by
-      rintro (_ | _ | k)
+      rintro (- | - | k)
       · simp
       · simp
       · rw [bernsteinPolynomial]

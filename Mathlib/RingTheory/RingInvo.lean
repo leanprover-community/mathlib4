@@ -8,10 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.Opposite
 
-set_option doc.verso true
-set_option doc.verso.module false
-set_option doc.verso.suggestions false
-
 /-!
 # Ring involutions
 
@@ -24,7 +20,7 @@ We provide a coercion to a function `R → Rᵐᵒᵖ`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Involution_(mathematics)#Ring_theory>
+* {url}`https://en.wikipedia.org/wiki/Involution_(mathematics)#Ring_theory`
 
 ## Tags
 

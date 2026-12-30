@@ -194,9 +194,11 @@ instance instInfSet : InfSet (BooleanSubalgebra α) where
 
 instance instInhabited : Inhabited (BooleanSubalgebra α) := ⟨⊥⟩
 
-/-- The top Boolean subalgebra is isomorphic to the original Boolean algebra.
+/--
+The top Boolean subalgebra is isomorphic to the original Boolean algebra.
 
-This is the Boolean subalgebra version of `Equiv.Set.univ α`. -/
+This is the Boolean subalgebra version of `Equiv.Set.univ α`.
+-/
 def topEquiv : (⊤ : BooleanSubalgebra α) ≃o α where
   toEquiv := Equiv.Set.univ _
   map_rel_iff' := .rfl
@@ -406,7 +408,7 @@ theorem mem_closure_iff_sup_sdiff {a : α} :
   · rintro ⟨t, rfl⟩
     exact t.sup_mem _ (subset_closure bot_mem) (fun _ h _ ↦ sup_mem h) _
       fun x hx ↦ sdiff_mem (subset_closure x.1.property) (subset_closure x.2.property)
-  · rintro _ - _ - ⟨t₁, rfl⟩ ⟨t₂, rfl⟩
+  · rintro - - - - ⟨t₁, rfl⟩ ⟨t₂, rfl⟩
     exact ⟨t₁ ∪ t₂, by rw [Finset.sup_union]⟩
   rintro x - ⟨t, rfl⟩
   refine t.induction ⟨{(⟨⊤, top_mem⟩, ⟨⊥, bot_mem⟩)}, by simp⟩ fun ⟨x, y⟩ t _ ⟨tc, eq⟩ ↦ ?_

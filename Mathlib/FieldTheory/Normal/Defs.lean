@@ -16,7 +16,7 @@ In this file we define normal field extensions.
 
 ## Main Definitions
 
-- `Normal F K` where `K` is a field extension of `F`.
+* `Normal F K` where `K` is a field extension of `F`.
 -/
 
 @[expose] public section
@@ -27,7 +27,7 @@ open Polynomial IsScalarTower
 
 variable (F K : Type*) [Field F] [Field K] [Algebra F K]
 
-/-- Typeclass for normal field extensions: an algebraic extension of fields `K/F` is *normal*
+/-- Typeclass for normal field extensions: an algebraic extension of fields `K/F` is _normal_
 if the minimal polynomial of every element `x` in `K` splits in `K`, i.e. every `F`-conjugate
 of `x` is in `K`. -/
 @[stacks 09HM]
@@ -90,7 +90,7 @@ theorem AlgEquiv.transfer_normal (f : E ≃ₐ[F] E') : Normal F E ↔ Normal F 
 
 theorem Normal.of_equiv_equiv {M N : Type*} [Field N] [Field M] [Algebra M N]
     [h : Normal F E] {f : F ≃+* M} {g : E ≃+* N}
-    (hcomp : (algebraMap M N).comp f = (g : E →+* N).comp (algebraMap F E)) :
+    (hcomp : (algebraMap M N).comp f.toRingHom = g.toRingHom.comp (algebraMap F E)) :
     Normal M N := by
   have := h
   rw [normal_iff] at h ⊢
@@ -136,7 +136,7 @@ def AlgHom.restrictNormalAux [h : Normal F E] :
       refine ((h.splits z).of_dvd (map_ne_zero (minpoly.ne_zero (h.isIntegral z)))
         (minpoly.dvd E _ (by simp [aeval_algHom_apply]))).degree_eq_one_of_irreducible
         (minpoly.irreducible ?_)
-      simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+      simp only [AlgHom.coe_toRingHom]
       suffices IsIntegral F _ by exact this.tower_top
       exact ((h.isIntegral z).map <| toAlgHom F E K₁).map ϕ⟩
   map_zero' := Subtype.ext (map_zero _)

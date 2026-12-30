@@ -13,14 +13,14 @@ public import Mathlib.NumberTheory.LSeries.HurwitzZetaOdd
 
 This file gives the definition and properties of the following two functions:
 
-* The **Hurwitz zeta function**, which is the meromorphic continuation to all `s ∈ ℂ` of the
+* The *Hurwitz zeta function*, which is the meromorphic continuation to all `s ∈ ℂ` of the
   function defined for `1 < re s` by the series
 
   `∑' n, 1 / (n + a) ^ s`
 
   for a parameter `a ∈ ℝ`, with the sum taken over all `n` such that `n + a > 0`;
 
-* the related sum, which we call the "**exponential zeta function**" (does it have a standard name?)
+* the related sum, which we call the "*exponential zeta function*" (does it have a standard name?)
 
   `∑' n : ℕ, exp (2 * π * I * n * a) / n ^ s`.
 
@@ -97,7 +97,7 @@ determining what that value is). -/
 lemma tendsto_hurwitzZeta_sub_one_div_nhds_one (a : UnitAddCircle) :
     Tendsto (fun s ↦ hurwitzZeta a s - 1 / (s - 1) / Gammaℝ s) (𝓝 1) (𝓝 (hurwitzZeta a 1)) := by
   simp only [hurwitzZeta, add_sub_right_comm]
-  refine (tendsto_hurwitzZetaEven_sub_one_div_nhds_one a).add
+  exact (tendsto_hurwitzZetaEven_sub_one_div_nhds_one a).add
     (differentiable_hurwitzZetaOdd a 1).continuousAt.tendsto
 
 /-- The difference of two Hurwitz zeta functions is differentiable everywhere. -/

@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 public import Mathlib.Geometry.Convex.Hull
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
 /-!
 # Convex polytopes
@@ -31,13 +30,13 @@ The H-representation describes a polytope as the bounded intersection of finitel
 halfspaces. Without boundedness assumption sets that can be represented via such an intersection
 are more commonly referred to as "polyhedra".
 
-In vector spaces over linearly ordered fields the *Minkowski-Weyl theorem* states that a polytope
+In vector spaces over linearly ordered fields the _Minkowski-Weyl theorem_ states that a polytope
 has both a V- and an H-representation. Our setting is more general, working in any convex space
 over a strictly ordered semiring. Here, an H-representation might not exist. This generality
 permits working with polytopes over ℤ (lattice polytopes) or the tropical semiring (tropical
 polytopes).
 
-In vector spaces over linearly ordered fields the *Krein-Milman theorem* states that a polytope
+In vector spaces over linearly ordered fields the _Krein-Milman theorem_ states that a polytope
 can be written as the convex hull of its vertices (or extreme points). Note that the generators in
 the definition of `IsPolytope` are not necessarily the vertices, but may have convex dependencies.
 
@@ -57,7 +56,7 @@ We decided not to implement bundled polytopes until a clear use case comes up.
 
 ## References
 
-* [G. M. Ziegler, *Lectures on Polytopes*][ziegler1995]
+* {cite "ziegler1995"}[G. M. Ziegler, _Lectures on Polytopes_]
 -/
 
 public section
@@ -74,7 +73,7 @@ variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
 variable [ConvexSpace R X]
 
 variable (R) in
-/-- A set is a *polytope* if it is the convex hull of finitely many points. This is the
+/-- A set is a _polytope_ if it is the convex hull of finitely many points. This is the
 V-definition of a convex polytope. -/
 def IsPolytope (P : Set X) : Prop := ∃ t : Finset X, convexHull R t = P
 
@@ -101,7 +100,7 @@ theorem exists_finite_convexHull (hP : IsPolytope R P) :
   exact ⟨t, by simp [h]⟩
 
 lemma isConvexSet (hP : IsPolytope R P) : IsConvexSet R P := by
-  obtain ⟨_, rfl⟩ := hP.exists_finset_convexHull
+  obtain ⟨-, rfl⟩ := hP.exists_finset_convexHull
   exact .convexHull
 
 @[simp] protected lemma empty : IsPolytope R (∅ : Set X) := by
@@ -136,7 +135,7 @@ lemma convexHull_iUnion_of_finite {ι : Type*} [Finite ι] (P : ι → Set X)
     (h : ∀ i, IsPolytope R (P i)) : IsPolytope R (convexHull R (⋃ i, P i)) := by
   rw [← Set.sUnion_range]
   apply convexHull_sUnion_of_finite (Set.finite_range P)
-  rintro _ ⟨i, rfl⟩
+  rintro - ⟨i, rfl⟩
   exact h i
 
 variable [ConvexSpace R Y] {f : X → Y}

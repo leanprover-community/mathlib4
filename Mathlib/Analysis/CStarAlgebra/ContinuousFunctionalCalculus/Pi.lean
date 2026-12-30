@@ -15,9 +15,9 @@ This file contains results about the continuous functional calculus on (indexed)
 
 ## Main theorems
 
-+ `cfc_map_pi` and `cfcₙ_map_pi`: given `a : ∀ i, A i`, then `cfc f a = fun i => cfc f (a i)`
+* `cfc_map_pi` and `cfcₙ_map_pi`: given `a : ∀ i, A i`, then `cfc f a = fun i => cfc f (a i)`
   (and likewise for the non-unital version)
-+ `cfc_map_prod` and `cfcₙ_map_prod`: given `a : A` and `b : B`, then
+* `cfc_map_prod` and `cfcₙ_map_prod`: given `a : A` and `b : B`, then
   `cfc f (a, b) = (cfc f a, cfc f b)` (and likewise for the non-unital version)
 -/
 
@@ -47,7 +47,7 @@ lemma cfcₙ_map_pi (f : R → R) (a : ∀ i, A i)
     have : Nonempty ι := ⟨i⟩
     let φ := Pi.evalNonUnitalStarAlgHom S A i
     exact φ.map_cfcₙ f a (by rwa [Pi.quasispectrum_eq]) hf₀ (continuous_apply i) ha (ha' i)
-  · simp only [cfcₙ_apply_of_not_map_zero _ hf₀, Pi.zero_def]
+  · simp [cfcₙ_apply_of_not_map_zero _ hf₀, Pi.zero_def]
 
 end nonunital_pi
 

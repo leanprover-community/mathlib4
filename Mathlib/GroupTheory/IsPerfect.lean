@@ -19,7 +19,7 @@ Among the basic results, we show that
 
 ## Main Definition
 
-* `Group.IsPerfect`: a group `G` is *perfect* if it equals its own commutator,
+* `Group.IsPerfect`: a group `G` is _perfect_ if it equals its own commutator,
   that is `⁅⊤, ⊤⁆ = ⊤`, where `⊤` is the full subgroup `G`.
 
 ## Main Theorems
@@ -169,7 +169,7 @@ theorem upperCentralSeries_eq_center [IsPerfect G] {n : ℕ} (hn : n ≠ 0) :
   apply commutator_upperCentralSeries_top_le
 
 variable (G) in
-/-- **Grün's lemma** -/
+/-- *Grün's lemma* -/
 @[to_additive (attr := simp)]
 theorem center_quotient_center_eq_bot [IsPerfect G] : center (G ⧸ center G) = ⊥ := by
   rw [← Subgroup.upperCentralSeries_one (G ⧸ center G),

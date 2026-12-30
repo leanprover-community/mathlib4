@@ -99,7 +99,8 @@ section RankCondition
 
 variable [RankCondition R]
 
-/-- An auxiliary lemma for `Basis.le_span`.
+/--
+An auxiliary lemma for `Basis.le_span`.
 
 If `R` satisfies the rank condition,
 then for any finite basis `b : Basis ι R M`,
@@ -177,14 +178,11 @@ theorem linearIndependent_le_span_aux' {ι : Type*} [Fintype ι] (v : ι → M)
   -- by thinking of `f : ι → R` as a linear combination of the finite family `v`,
   -- and expressing that (using the axiom of choice) as a linear combination over `w`.
   -- We can do this linearly by constructing the map on a basis.
-  fapply card_le_of_injective' R
-  · apply Finsupp.linearCombination
-    exact fun i => Span.repr R w ⟨v i, s (mem_range_self i)⟩
-  · intro f g h
-    apply_fun linearCombination R ((↑) : w → M) at h
-    simp only [linearCombination_linearCombination,
-               Span.finsupp_linearCombination_repr] at h
-    exact i h
+  apply card_le_of_injective' R <| linearCombination R (Span.repr R w ⟨_, s <| mem_range_self ·⟩)
+  intro f g h
+  apply_fun linearCombination R ((↑) : w → M) at h
+  simp only [linearCombination_linearCombination, Span.finsupp_linearCombination_repr] at h
+  exact i h
 
 /-- If `R` satisfies the strong rank condition,
 then any linearly independent family `v : ι → M`
@@ -280,14 +278,11 @@ and spanning set `w : Set M`, the cardinality of `ι` is bounded by the cardinal
 -/
 theorem linearIndependent_le_span'' {ι : Type v} {v : ι → M} (i : LinearIndependent R v) (w : Set M)
     (s : span R w = ⊤) : #ι ≤ #w := by
-  fapply card_le_of_injective'' (R := R)
-  · apply Finsupp.linearCombination
-    exact fun i ↦ Span.repr R w ⟨v i, s ▸ trivial⟩
-  · intro f g h
-    apply_fun linearCombination R ((↑) : w → M) at h
-    simp only [linearCombination_linearCombination,
-               Span.finsupp_linearCombination_repr] at h
-    exact i h
+  apply card_le_of_injective'' <| linearCombination R (Span.repr R w ⟨v ·, s ▸ trivial⟩)
+  intro f g h
+  apply_fun linearCombination R ((↑) : w → M) at h
+  simp only [linearCombination_linearCombination, Span.finsupp_linearCombination_repr] at h
+  exact i h
 
 /-- Let `R` satisfy the strong rank condition. If `m` elements of a free rank `n` `R`-module are
 linearly independent, then `m ≤ n`. -/
@@ -301,7 +296,7 @@ if `b` is an infinite basis for a module `M`,
 then every maximal linearly independent set has the same cardinality as `b`.
 
 This proof (along with some of the lemmas above) comes from
-[Les familles libres maximales d'un module ont-elles le meme cardinal?][lazarus1973]
+{cite "lazarus1973"}[Les familles libres maximales d'un module ont-elles le meme cardinal?]
 -/
 theorem maximal_linearIndependent_eq_infinite_basis {ι : Type w} (b : Basis ι R M) [Infinite ι]
     {κ : Type w} (v : κ → M) (i : LinearIndependent R v) (m : i.Maximal) : #κ = #ι := by
@@ -421,7 +416,7 @@ theorem rank_pos_iff_of_free [Module.Free R M] :
   refine ⟨fun h ↦ ?_, fun _ ↦ rank_pos_of_free⟩
   rw [← not_subsingleton_iff_nontrivial]
   intro h'
-  simp only [rank_subsingleton', lt_self_iff_false] at h
+  simp at h
 
 theorem rank_zero_iff_of_free [Module.Free R M] :
     Module.rank R M = 0 ↔ Subsingleton M := by
@@ -600,12 +595,14 @@ theorem strongRankCondition_iff_forall_zero_lt_finrank [Nontrivial R] :
     rw [← n.succ_pred_eq_of_pos pos] at eq ⊢
     exact eq ⟨.single R (fun _ ↦ _) 0, Pi.single_injective (M := fun _ ↦ _) _⟩
 
-/-- If each `Rⁿ` is a Noetherian `R`-module, then `R` satisfies the strong rank condition.
+/--
+If each `Rⁿ` is a Noetherian `R`-module, then `R` satisfies the strong rank condition.
 Not an instance for performance reasons.
 
 If `R` is a ring, the assumption is equivalent to `R` being a left-Noetherian ring, but this
 is not necessarily the case for semirings: `ℕ` is a Noetherian semiring but `ℕ²` is not a
-Noetherian `ℕ`-module. (`ℕ` does satisfy the strong rank condition.) -/
+Noetherian `ℕ`-module. (`ℕ` does satisfy the strong rank condition.)
+-/
 theorem StrongRankCondition.of_isNoetherian [Nontrivial R] [∀ n, IsNoetherian R (Fin n → R)] :
     StrongRankCondition R :=
   (strongRankCondition_iff_succ R).2 fun n f hf ↦

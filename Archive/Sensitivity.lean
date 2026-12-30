@@ -24,15 +24,15 @@ vertex has at least √n colored neighbors.
 A fun summer collaboration by
 Reid Barton, Johan Commelin, Jesse Michael Han, Chris Hughes, Robert Y. Lewis, and Patrick Massot,
 based on Don Knuth's account of the story
-(https://www.cs.stanford.edu/~knuth/papers/huang.pdf),
-using the Lean theorem prover (https://leanprover.github.io/),
+({url}`https://www.cs.stanford.edu/~knuth/papers/huang.pdf`),
+using the Lean theorem prover ({url}`https://leanprover.github.io/`),
 by Leonardo de Moura at Microsoft Research, and his collaborators
-(https://leanprover.github.io/people/),
+({url}`https://leanprover.github.io/people/`),
 and using Lean's user maintained mathematics library
-(https://github.com/leanprover-community/mathlib).
+({url}`https://github.com/leanprover-community/mathlib`).
 
-The project was developed at https://github.com/leanprover-community/lean-sensitivity and is now
-archived at https://github.com/leanprover-community/mathlib/blob/master/archive/sensitivity.lean
+The project was developed at {url}`https://github.com/leanprover-community/lean-sensitivity` and is now
+archived at {url}`https://github.com/leanprover-community/mathlib/blob/master/archive/sensitivity.lean`
 -/
 
 namespace Sensitivity
@@ -46,13 +46,13 @@ local notation "√" => Real.sqrt
 open Bool Finset Fintype Function LinearMap Module Module.DualBases
 
 /-!
-### The hypercube
+## The hypercube
 
 Notations:
 
-- `ℕ` denotes natural numbers (including zero).
-- `Fin n` = {0, ⋯ , n - 1}.
-- `Bool` = {`true`, `false`}.
+* `ℕ` denotes natural numbers (including zero).
+* `Fin n` = `{0, ⋯, n - 1}`.
+* `Bool` = `{true, false}`.
 -/
 
 /-- The hypercube in dimension `n`. -/
@@ -92,20 +92,20 @@ theorem succ_n_eq (p q : Q n.succ) : p = q ↔ p 0 = q 0 ∧ π p = π q := by
     by_cases hx : x = 0
     · rwa [hx]
     · rw [← Fin.succ_pred x hx]
-      convert! congr($h (Fin.pred x hx))
+      exact congr($h (Fin.pred x hx))
 
 /-- The adjacency relation defining the graph structure on `Q n`:
 `p.adjacent q` if there is an edge from `p` to `q` in `Q n`. -/
 def adjacent {n : ℕ} (p : Q n) : Set (Q n) := { q | ∃! i, p i ≠ q i }
 
 /-- In `Q 0`, no two vertices are adjacent. -/
-theorem not_adjacent_zero (p q : Q 0) : q ∉ p.adjacent := by rintro ⟨v, _⟩; apply finZeroElim v
+theorem not_adjacent_zero (p q : Q 0) : q ∉ p.adjacent := by rintro ⟨v, -⟩; apply finZeroElim v
 
 /-- If `p` and `q` in `Q n.succ` have different values at zero then they are adjacent
 iff their projections to `Q n` are equal. -/
 theorem adj_iff_proj_eq {p q : Q n.succ} (h₀ : p 0 ≠ q 0) : q ∈ p.adjacent ↔ π p = π q := by
   constructor
-  · rintro ⟨i, _, h_uni⟩
+  · rintro ⟨i, -, h_uni⟩
     ext x; by_contra hx
     apply Fin.succ_ne_zero x
     rw [h_uni _ hx, h_uni _ h₀]
@@ -142,11 +142,11 @@ theorem adj_iff_proj_adj {p q : Q n.succ} (h₀ : p 0 = q 0) :
 
 @[symm]
 theorem adjacent.symm {p q : Q n} : q ∈ p.adjacent ↔ p ∈ q.adjacent := by
-  simp only [adjacent, ne_comm, Set.mem_ofPred_eq]
+  simp [adjacent, ne_comm]
 
 end Q
 
-/-! ### The vector space -/
+/-! ## The vector space -/
 
 /-- The free vector space on vertices of a hypercube, defined inductively. -/
 def V : ℕ → Type
@@ -253,9 +253,9 @@ theorem finrank_V : finrank ℝ (V n) = 2 ^ n := by
   have := @dim_V n
   rw [← finrank_eq_rank] at this; assumption_mod_cast
 
-/-! ### The linear map -/
+/-! ## The linear map -/
 
-/-- The linear operator $f_n$ corresponding to Huang's matrix $A_n$,
+/-- The linear operator $`f_n` corresponding to Huang's matrix $`A_n`,
 defined inductively as a ℝ-linear map from `V n` to `V n`. -/
 noncomputable def f : ∀ n, V n →ₗ[ℝ] V n
   | 0 => 0
@@ -307,7 +307,7 @@ theorem f_matrix (p q : Q n) : |ε q (f n (e p))| = if p ∈ q.adjacent then 1 e
       simp [hp, hq, IH, duality, abs_of_nonneg ite_nonneg, Q.adj_iff_proj_eq,
         Q.adj_iff_proj_adj]
 
-/-- The linear operator $g_m$ corresponding to Knuth's matrix $B_m$. -/
+/-- The linear operator $`g_m` corresponding to Knuth's matrix $`B_m`. -/
 noncomputable def g (m : ℕ) : V m →ₗ[ℝ] V m.succ :=
   LinearMap.prod (f m + √(m + 1) • LinearMap.id) LinearMap.id
 
@@ -337,7 +337,7 @@ theorem f_image_g (w : V m.succ) (hv : ∃ v, g m v = w) : f m.succ w = √(m + 
   abel
 
 /-!
-### The main proof
+## The main proof
 
 In this section, in order to enforce that `n` is positive, we write it as
 `m + 1` for some natural number `m`. -/
@@ -399,7 +399,7 @@ theorem exists_eigenvalue (H : Set (Q m.succ)) (hH : Card H ≥ 2 ^ m + 1) :
   linarith
 
 open scoped Classical in
-/-- **Huang sensitivity theorem** also known as the **Huang degree theorem** -/
+/-- *Huang sensitivity theorem* also known as the *Huang degree theorem* -/
 theorem huang_degree_theorem (H : Set (Q m.succ)) (hH : Card H ≥ 2 ^ m + 1) :
     ∃ q, q ∈ H ∧ √(m + 1) ≤ Card H ∩ q.adjacent := by
   rcases exists_eigenvalue H hH with ⟨y, ⟨⟨y_mem_H, y_mem_g⟩, y_ne⟩⟩

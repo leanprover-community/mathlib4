@@ -19,29 +19,29 @@ import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
 ## Main definitions
 
-- `CategoryTheory.FinitaryExtensive`: A category is (finitary) extensive if it has finite
+* `CategoryTheory.FinitaryExtensive`: A category is (finitary) extensive if it has finite
   coproducts, and binary coproducts are van Kampen.
 
 ## Main Results
 
-- `CategoryTheory.hasStrictInitialObjects_of_finitaryExtensive`: The initial object
+* `CategoryTheory.hasStrictInitialObjects_of_finitaryExtensive`: The initial object
   in extensive categories is strict.
-- `CategoryTheory.FinitaryExtensive.mono_inr_of_isColimit`: Coproduct injections are monic in
+* `CategoryTheory.FinitaryExtensive.mono_inr_of_isColimit`: Coproduct injections are monic in
   extensive categories.
-- `CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen`: In extensive categories,
+* `CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen`: In extensive categories,
   sums are disjoint, i.e. the pullback of `X ⟶ X ⨿ Y` and `Y ⟶ X ⨿ Y` is the initial object.
-- `CategoryTheory.types.finitaryExtensive`: The category of types is extensive.
-- `CategoryTheory.FinitaryExtensive_TopCat`:
+* `CategoryTheory.types.finitaryExtensive`: The category of types is extensive.
+* `CategoryTheory.FinitaryExtensive_TopCat`:
   The category `Top` is extensive.
-- `CategoryTheory.FinitaryExtensive_functor`: The category `C ⥤ D` is extensive if `D`
+* `CategoryTheory.FinitaryExtensive_functor`: The category `C ⥤ D` is extensive if `D`
   has all pullbacks and is extensive.
-- `CategoryTheory.FinitaryExtensive.isVanKampen_finiteCoproducts`: Finite coproducts in a
+* `CategoryTheory.FinitaryExtensive.isVanKampen_finiteCoproducts`: Finite coproducts in a
   finitary extensive category are van Kampen.
 
 ## References
 
-- https://ncatlab.org/nlab/show/extensive+category
-- [Carboni et al, Introduction to extensive and distributive categories][CARBONI1993145]
+* {url}`https://ncatlab.org/nlab/show/extensive+category`
+* {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
 -/
 
 @[expose] public section
@@ -291,13 +291,13 @@ noncomputable def finitaryExtensiveTopCatAux (Z : TopCat.{u})
   have h₁ : Set.range (TopCat.pullbackFst f (TopCat.binaryCofan ↧PUnit ↧PUnit).inl) =
       f ⁻¹' Set.range Sum.inl := by
     apply le_antisymm
-    · rintro _ ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
-    · rintro x ⟨⟨⟩, hx⟩; refine ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
+    · rintro - ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
+    · rintro x ⟨⟨⟩, hx⟩; exact ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
   have h₂ : Set.range (TopCat.pullbackFst f (TopCat.binaryCofan ↧PUnit ↧PUnit).inr) =
       f ⁻¹' Set.range Sum.inr := by
     apply le_antisymm
-    · rintro _ ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
-    · rintro x ⟨⟨⟩, hx⟩; refine ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
+    · rintro - ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
+    · rintro x ⟨⟨⟩, hx⟩; exact ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
   refine ((TopCat.binaryCofan_isColimit_iff _).mpr ⟨?_, ?_, ?_⟩).some
   · refine ⟨(Homeomorph.prodPUnit Z).isEmbedding.comp .subtypeVal, ?_⟩
     convert! (map_continuous f.hom).isOpen_preimage _ isOpen_range_inl
@@ -375,7 +375,7 @@ theorem finitaryExtensive_of_reflective
       · rintro ⟨⟨⟩⟩ <;> rfl
       · rintro ⟨⟨⟩⟩ ⟨j⟩ ⟨⟨rfl : _ = j⟩⟩ <;> simp
     rw [this]
-    rintro Z ⟨_ | _⟩ f <;> dsimp <;> infer_instance
+    rintro Z ⟨- | -⟩ f <;> dsimp <;> infer_instance
   refine ((FinitaryExtensive.vanKampen _ (colimit.isColimit <| pair X Y ⋙ _)).map_reflective
     adj).of_iso (IsColimit.uniqueUpToIso ?_ ?_)
   · exact isColimitOfPreserves Gl (colimit.isColimit _)
@@ -408,8 +408,8 @@ theorem finitaryExtensive_of_preserves_and_reflects (F : C ⥤ D) [FinitaryExten
   refine IsVanKampenColimit.of_iso ?_ (hc.uniqueUpToIso (coprodIsCoprod X Y)).symm
   have (i : Discrete WalkingPair) (Z : C) (f : Z ⟶ X ⨿ Y) :
     PreservesLimit (cospan f ((BinaryCofan.mk coprod.inl coprod.inr).ι.app i)) F := by
-    rcases i with ⟨_ | _⟩ <;> dsimp <;> infer_instance
-  refine (FinitaryExtensive.vanKampen _
+    rcases i with ⟨- | -⟩ <;> dsimp <;> infer_instance
+  exact (FinitaryExtensive.vanKampen _
     (isColimitOfPreserves F (coprodIsCoprod X Y))).of_mapCocone F
 
 theorem finitaryExtensive_of_preserves_and_reflects_isomorphism (F : C ⥤ D) [FinitaryExtensive D]

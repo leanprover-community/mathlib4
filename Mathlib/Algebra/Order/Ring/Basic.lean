@@ -40,7 +40,7 @@ variable [Semiring R] [PartialOrder R] [IsOrderedRing R] {a b x y : R} {n : ℕ}
 theorem pow_add_pow_le (hx : 0 ≤ x) (hy : 0 ≤ y) (hn : n ≠ 0) : x ^ n + y ^ n ≤ (x + y) ^ n := by
   rcases Nat.exists_eq_add_one_of_ne_zero hn with ⟨k, rfl⟩
   induction k with
-  | zero => simp only [zero_add, pow_one, le_refl]
+  | zero => simp
   | succ k ih =>
     let n := k.succ
     have h1 := add_nonneg (mul_nonneg hx (pow_nonneg hy n)) (mul_nonneg hy (pow_nonneg hx n))
@@ -108,7 +108,7 @@ variable [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {a b : R} {m n : �
 def IsNonarchimedean {α : Type*} [Add α] (f : α → R) : Prop := ∀ a b : α, f (a + b) ≤ f a ⊔ f b
 
 /-!
-### Lemmas for canonically linear ordered semirings or linear ordered rings
+## Lemmas for canonically linear ordered semirings or linear ordered rings
 
 The slightly unusual typeclass assumptions `[IsStrictOrderedRing R] [ExistsAddOfLE R]` cover two
 more familiar settings:
