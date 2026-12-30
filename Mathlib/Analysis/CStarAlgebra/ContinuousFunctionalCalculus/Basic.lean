@@ -391,10 +391,6 @@ lemma CStarAlgebra.spectralOrderedRing : @StarOrderedRing A _ (CStarAlgebra.spec
 
 end SpectralOrder
 
-section NonnegSpectrumClass
-
-end NonnegSpectrumClass
-
 section cfc_inr
 
 open scoped CStarAlgebra

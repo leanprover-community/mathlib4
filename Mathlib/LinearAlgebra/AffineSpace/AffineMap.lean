@@ -785,7 +785,7 @@ def pi (f : (i : ι) → (P1 →ᵃ[k] φp i)) : P1 →ᵃ[k] ((i : ι) → φp 
   map_vadd' _ _ := funext fun _ ↦ map_vadd _ _ _
 
 --fp for when the image is a dependent AffineSpace φp i, fv for when the
---image is a Module φv i, f' for when the image isn't dependent.
+--image is a Module φv i.
 variable (fp : (i : ι) → (P1 →ᵃ[k] φp i)) (fv : (i : ι) → (P1 →ᵃ[k] φv i))
 
 @[simp]
