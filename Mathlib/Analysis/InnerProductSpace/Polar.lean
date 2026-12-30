@@ -85,7 +85,7 @@ theorem isPartialIsometry_polar (T : E →L[ℂ] F) : T.polar.IsPartialIsometry 
 
 @[simp]
 theorem ker_polar (T : E →L[ℂ] F) : T.polar.ker = T.ker := by
-  rw [polar_def, LinearIsometry.ker_extendByZero, ← orthogonal_ker_eq_topologicalClosure_range_abs,
+  rw [polar_def, LinearIsometry.ker_extendByZero, topologicalClosure_range_abs,
     Submodule.orthogonal_orthogonal_eq_closure, T.isClosed_ker.submodule_topologicalClosure_eq]
 
 theorem polar_apply_eq_zero_iff (T : E →L[ℂ] F) (x : E) : T.polar x = 0 ↔ T x = 0 :=
@@ -133,7 +133,7 @@ theorem polar_unique {T : E →L[ℂ] F} {W : E →L[ℂ] F} (h : W ∘L T.abs =
     rw [(T.polar_apply_eq_zero_iff z).mpr hz]
     simpa using hker hz
   have h_orth : Set.EqOn W T.polar T.kerᗮ := by
-    rw [orthogonal_ker_eq_topologicalClosure_range_abs, Submodule.topologicalClosure_coe]
+    rw [← topologicalClosure_range_abs, Submodule.topologicalClosure_coe]
     refine Set.EqOn.closure ?_ W.continuous T.polar.continuous
     rintro _ ⟨y, rfl⟩
     simp [← comp_apply, h, polar_comp_abs]
