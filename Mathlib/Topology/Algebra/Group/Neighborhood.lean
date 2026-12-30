@@ -17,7 +17,8 @@ neighborhood homomorphism.
 
 @[expose] public section
 
-open Set Filter Function Topology Pointwise
+open Set Filter Function Topology
+open scoped Pointwise
 
 variable {G : Type*}
 

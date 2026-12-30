@@ -45,7 +45,7 @@ metric, pseudometric space, dist
 assert_not_exists Finset.sum
 
 open Set Filter Bornology
-open scoped NNReal Uniformity
+open scoped Uniformity
 
 universe u v w
 

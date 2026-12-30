@@ -46,7 +46,8 @@ in favour of `PointedCone` in advance of a rename, and no new ones should be add
 
 assert_not_exists TopologicalSpace Real Cardinal
 
-open Set LinearMap Pointwise
+open Set
+open scoped Pointwise
 
 variable {𝕜 R G M N O : Type*}
 

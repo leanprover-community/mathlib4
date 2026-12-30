@@ -93,11 +93,8 @@ to avoid duplicating or conflicting work.
 
 public meta section
 
-open scoped Bundle Manifold ContDiff
-
-open Lean Meta Elab Tactic
-open Mathlib.Tactic
-open Qq
+open Lean Meta Elab
+open scoped Qq
 
 namespace Manifold.Elab
 

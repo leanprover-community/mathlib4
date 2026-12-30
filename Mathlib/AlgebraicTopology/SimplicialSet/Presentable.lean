@@ -23,7 +23,7 @@ public section
 
 universe u
 
-open CategoryTheory Limits Opposite
+open CategoryTheory Limits
 
 open scoped Simplicial
 

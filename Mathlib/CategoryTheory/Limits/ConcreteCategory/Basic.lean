@@ -19,8 +19,6 @@ public section
 
 universe s t w v u r
 
-open CategoryTheory
-
 namespace CategoryTheory.Types
 
 open Limits

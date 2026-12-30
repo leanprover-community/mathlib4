@@ -73,7 +73,8 @@ are not central series if `G` is not nilpotent is a standard abuse of notation.
 
 @[expose] public section
 
-open commutatorElement Subgroup
+open Subgroup
+open scoped commutatorElement
 
 section WithGroup
 
@@ -1071,7 +1072,7 @@ end WithGroup
 
 section WithFiniteGroup
 
-open Group Fintype
+open Group
 
 variable {G : Type*} [hG : Group G]
 

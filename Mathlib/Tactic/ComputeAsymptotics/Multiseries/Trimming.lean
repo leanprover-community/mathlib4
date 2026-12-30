@@ -32,7 +32,7 @@ namespace Tactic.ComputeAsymptotics
 
 namespace MultiseriesExpansion
 
-open Filter Topology Stream'
+open Filter
 
 /-- A multiseries is zero if it is the real constant `0` or has an empty sequence. -/
 inductive IsZero : {basis : Basis} → MultiseriesExpansion basis → Prop

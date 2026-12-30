@@ -20,8 +20,6 @@ This file defines the functor structure of `Set`.
 
 universe u
 
-open Function Set.Notation
-
 namespace Set
 
 variable {α β : Type u} {s : Set α} {f : α → Set β}

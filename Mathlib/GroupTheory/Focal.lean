@@ -40,7 +40,7 @@ This file defines the focal subgroup and proves the Focal Subgroup Theorem.
 
 open scoped commutatorElement
 
-open Function Sylow
+open Function
 
 namespace Subgroup
 
@@ -124,7 +124,7 @@ lemma focalSubgroupOf.mk'_conj_eq {h : G} (hh : h ∈ H) (g : G)
 @[to_additive]
 theorem focalSubgroupOf_eq_closure :
     focalSubgroupOf H = closure { g : H | ∃ x ∈ H, ∃ u : G, g = ⁅x, u⁆ } := by
-  rw [← map_subtype_inj, map_focalSubgroupOf, MonoidHom.map_closure, focalSubgroup_def]
+  rw [← map_subtype_inj, map_focalSubgroupOf, map_closure, focalSubgroup_def]
   congr
   simp
   grind

@@ -24,14 +24,12 @@ This file provides results about maps between tensor products of `R`-algebras.
 
 ## References
 
-* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_], §II.4
 -/
 
 @[expose] public section
 
 assert_not_exists Equiv.Perm.cycleType
-
-open scoped TensorProduct
 
 open TensorProduct
 
@@ -414,7 +412,7 @@ section
 omit [Algebra S A] [IsScalarTower R S A]
 
 #adaptation_note
-/-- After https://github.com/leanprover-community/mathlib4/pull/45954 (generalization of `AlgEquiv`
+/-- After {url}`https://github.com/leanprover-community/mathlib4/pull/45954` (generalization of `AlgEquiv`
 to nonunital),
 `attribute [-instance] leftHasSMul` is necessary because the `rightAlgebra` instance
 is not compatible with `leftHasSMul`.  -/
@@ -432,7 +430,7 @@ lemma commRight_tmul (s : S) (a : A) : commRight R S A (s ⊗ₜ a) = a ⊗ₜ s
 
 variable {S A} in
 #adaptation_note
-/-- After https://github.com/leanprover-community/mathlib4/pull/45954 (generalization of `AlgEquiv`
+/-- After {url}`https://github.com/leanprover-community/mathlib4/pull/45954` (generalization of `AlgEquiv`
 to nonunital),
 `attribute [-instance] leftHasSMul` is necessary because the `rightAlgebra` instance
 is not compatible with `leftHasSMul`.  -/
@@ -869,7 +867,6 @@ variable (R A M N : Type*) [CommSemiring R] [CommSemiring A] [Algebra R A]
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
 open Module
-open scoped TensorProduct
 
 /-- The natural linear map $`A ⊗ \text{Hom}_R(M, N) → \text{Hom}_A (M_A, N_A)`,
 where $`M_A` and $`N_A` are the respective modules over `A` obtained by extension of scalars.

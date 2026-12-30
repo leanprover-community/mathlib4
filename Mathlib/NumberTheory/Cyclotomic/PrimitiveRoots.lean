@@ -67,7 +67,7 @@ and only at the "final step", when we need to provide an "explicit" primitive ro
 
 @[expose] public section
 
-open Polynomial Algebra Finset Module IsCyclotomicExtension Nat PNat Set
+open Polynomial Algebra Finset Module IsCyclotomicExtension Nat
 open scoped IntermediateField
 
 universe u v w z
@@ -379,8 +379,6 @@ theorem minpoly_sub_one_eq_cyclotomic_comp [Algebra K A] [IsDomain A] {ζ : A}
     minpoly.add_algebraMap ζ,
     hζ.minpoly_eq_cyclotomic_of_irreducible h]
   simp
-
-open scoped Cyclotomic
 
 /-- If `Irreducible (cyclotomic (p ^ (k + 1)) K)` (in particular for `K = ℚ`) and `p` is a prime,
 then the norm of `ζ ^ (p ^ s) - 1` is `p ^ (p ^ s)` if `p ^ (k - s + 1) ≠ 2`. See the next lemmas

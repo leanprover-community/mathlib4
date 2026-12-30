@@ -34,7 +34,8 @@ open scoped Simplicial
 namespace SSet
 namespace Truncated
 
-open Opposite SimplexCategory.Truncated Truncated.Hom SimplicialObject.Truncated
+open Opposite Truncated.Hom
+open scoped SimplexCategory.Truncated SimplicialObject.Truncated
 
 variable {n : ℕ} (X : SSet.Truncated.{u} (n + 1))
 

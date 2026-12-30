@@ -19,7 +19,7 @@ public section
 
 universe u v w
 
-open Polynomial
+open scoped Polynomial
 
 namespace MvPolynomial
 

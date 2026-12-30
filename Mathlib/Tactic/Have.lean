@@ -23,7 +23,7 @@ preferred the old style.
 public meta section
 
 namespace Mathlib.Tactic
-open Lean Elab.Tactic Meta Parser Term Syntax.MonadTraverser
+open Lean Elab.Tactic Meta Parser Term
 
 /-- A parser for optional binder identifiers -/
 def optBinderIdent : Parser := leading_parser

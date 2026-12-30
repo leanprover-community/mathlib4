@@ -55,20 +55,20 @@ theorem tendsto_gelfandRadius' (a : A) :
   have h : Submultiplicative fun k ↦ ‖a ^ k‖ :=
     fun m n ↦ by simpa [pow_add] using norm_mul_le (a ^ m) (a ^ n)
   exact tendsto_nhds_limUnder ⟨h.lim,
-    (h.tendsto_lim fun n ↦ norm_nonneg (a ^ n)).comp tendsto_PNat_val_atTop_atTop⟩
+    (h.tendsto_lim fun n ↦ norm_nonneg (a ^ n)).comp Pos.tendsto_val_atTop_atTop⟩
 
 /-- `gelfandRadius a` is the limit of `‖a ^ k‖ ^ (1 / k)` over `k : ℕ`.
 See `tendsto_gelfandRadius'` for the limit over `k : ℕ+`. -/
 theorem tendsto_gelfandRadius (a : A) :
     atTop.Tendsto (fun k : ℕ ↦ ‖a ^ k‖ ^ (k : ℝ)⁻¹) (𝓝 (gelfandRadius a)) :=
-  PNat.tendsto_comp_val_iff.mp (tendsto_gelfandRadius' a)
+  Pos.tendsto_comp_val_iff.mp (tendsto_gelfandRadius' a)
 
 theorem gelfandRadius_nonneg (a : A) : 0 ≤ gelfandRadius a :=
   ge_of_tendsto' (tendsto_gelfandRadius a) fun _ ↦ by positivity
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 /-- The `positivity` extension which identifies expressions of the form `gelfandRadius a`. -/
 @[positivity gelfandRadius _]
 meta def evalGelfandRadius : PositivityExt where eval {u α} _ pα? e :=

@@ -21,8 +21,6 @@ universe u
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-open TensorProduct
-
 namespace RingHom
 
 /-- A ring homomorphism `f : R →+* S` is formally smooth

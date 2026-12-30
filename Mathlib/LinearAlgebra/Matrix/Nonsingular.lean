@@ -155,7 +155,7 @@ instance (priority := 100) CommSemiring.strongRankCondition_of_nontrivial [Nontr
     let g : (Fin m → R) →ₗ[R] (Fin n → R) := .pi fun i ↦ if h : i < m then .proj ⟨i, h⟩ else 0
     by_contra! hnm
     have hg : Function.Injective g := fun x y eq ↦ funext fun i ↦ by
-      simpa [g] using congr($eq ⟨i, i.prop.trans hnm⟩)
+      simpa [g] using congr($eq ⟨i, i.isLt.trans hnm⟩)
     let A := (g ∘ₗ f).toMatrix'
     have hA : A.Nonsingular := .of_linearIndependent_col <| mulVec_injective_iff.mp <| by
       convert hg.comp hf; ext; simp [A, g]

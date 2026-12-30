@@ -20,8 +20,6 @@ are (co)limit (co)cones. We also show that such (co)cones exist, and that `Discr
 
 universe v' v
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 variable {J : Type v} [Category.{v'} J] {F : J ⥤ Discrete PUnit}

@@ -48,7 +48,8 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory CopyDiscardCategory ComonObj Limits
+open CopyDiscardCategory Limits
+open scoped MonoidalCategory ComonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C]
 

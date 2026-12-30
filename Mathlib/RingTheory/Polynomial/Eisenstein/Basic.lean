@@ -41,8 +41,6 @@ variable {R : Type u}
 
 open Ideal Algebra Finset
 
-open Polynomial
-
 namespace Polynomial
 
 /-- Given an ideal `𝓟` of a commutative semiring `R`, we say that a polynomial `f : R[X]`

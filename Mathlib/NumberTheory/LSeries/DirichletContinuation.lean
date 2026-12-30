@@ -45,7 +45,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
 
 open Complex Finset ZMod Filter
 
-open scoped Real Topology
+open scoped Topology
 
 namespace DirichletCharacter
 
@@ -334,8 +334,6 @@ the zeros of `L χ` when `χ` is nontrivial.
 -/
 
 namespace DirichletCharacter
-
-open Complex
 
 section trivial
 

@@ -24,7 +24,7 @@ public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
 
-open Lean Meta ProofWidgets Server
+open Lean Meta ProofWidgets
 
 section
 
@@ -405,8 +405,6 @@ def newCursorPos (current : Lsp.Position) (range : Lsp.Range) (newText : String)
 end Syntax
 
 section Widget
-
-open Widget
 
 /-- Generate a suggestion for inserting `tac`, with message `html`.
 `button` will be used as the text on the clickable button.

@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Homogeneous polynomials
@@ -42,6 +43,7 @@ open Finsupp
 
 /-- A multivariate polynomial `φ` is homogeneous of degree `n`
 if all monomials occurring in `φ` have degree `n`. -/
+@[wikidata Q1474074]
 def IsHomogeneous [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :=
   IsWeightedHomogeneous 1 φ n
 
@@ -58,17 +60,14 @@ theorem weightedTotalDegree_singleton [DecidableEq σ] (p : MvPolynomial σ R) :
   where all of the weights are `1`. -/
 theorem weightedTotalDegree_one (φ : MvPolynomial σ R) :
     weightedTotalDegree (1 : σ → ℕ) φ = φ.totalDegree := by
-  simp only [totalDegree, weightedTotalDegree, weight, LinearMap.toAddMonoidHom_coe,
-    linearCombination, Pi.one_apply, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
-    id, smul_eq_mul, mul_one]
+  simp [totalDegree, weightedTotalDegree, weight, linearCombination_apply]
 
 /-- The `degreeOf` a variable `i` for a polynomial `p` is a special case of the
   `weightedTotalDegree` of `p` where `i` has the only nonzero weight and that weight is `1`. -/
 @[simp]
 theorem weightedTotalDegree_piSingle [DecidableEq σ] (i : σ) (p : MvPolynomial σ R) :
     weightedTotalDegree (Pi.single i 1) p = degreeOf i p := by
-  simp only [weightedTotalDegree, weight, linearCombination, Pi.single_apply, degreeOf, degrees,
-    Multiset.count_finset_sup]
+  simp only [weightedTotalDegree, weight, degreeOf, degrees, Multiset.count_finset_sup]
   congr; ext d
   simp +contextual
 
@@ -434,7 +433,8 @@ section IsDomain
 -- In this section we shadow the semiring `R` with a domain `R`.
 variable {R σ : Type*} [CommRing R] [IsDomain R] {F G : MvPolynomial σ R} {n : ℕ}
 
-open Cardinal Polynomial
+open Polynomial
+open scoped Cardinal
 
 private
 lemma exists_eval_ne_zero_of_totalDegree_le_card_aux {N : ℕ} {F : MvPolynomial (Fin N) R} {n : ℕ}
@@ -528,8 +528,6 @@ end IsHomogeneous
 
 noncomputable section
 
-open Finset
-
 /-- `homogeneousComponent n φ` is the part of `φ` that is homogeneous of degree `n`.
 See `sum_homogeneousComponent` for the statement that `φ` is equal to the sum
 of all its homogeneous components. -/
@@ -538,7 +536,7 @@ def homogeneousComponent (n : ℕ) : MvPolynomial σ R →ₗ[R] MvPolynomial σ
 
 section HomogeneousComponent
 
-open Finset Finsupp
+open Finset
 
 variable (n : ℕ) (φ : MvPolynomial σ R)
 

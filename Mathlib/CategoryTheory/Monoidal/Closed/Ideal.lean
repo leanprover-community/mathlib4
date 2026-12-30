@@ -32,8 +32,6 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Category
-
 open scoped CartesianClosed
 
 section Ideal

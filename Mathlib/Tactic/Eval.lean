@@ -17,7 +17,8 @@ in the interpreter, and interpolates it into the expression.
 
 public meta section
 
-open Qq Lean Elab Term
+open Lean
+open scoped Qq
 
 namespace Mathlib.Meta
 

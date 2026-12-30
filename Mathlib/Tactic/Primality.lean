@@ -17,7 +17,8 @@ certificate constructed from witnesses it finds itself or takes from the user. I
 
 public meta section
 
-open Lean Meta Elab Tactic Qq Mathlib.Meta.NormNum
+open Lean Meta Elab Tactic Mathlib.Meta.NormNum
+open scoped Qq
 
 namespace Mathlib.Tactic.Primality
 

@@ -30,8 +30,6 @@ open TopologicalSpace
 
 open Opposite
 
-open TopCat
-
 open TopCat.Presheaf
 
 namespace AlgebraicGeometry

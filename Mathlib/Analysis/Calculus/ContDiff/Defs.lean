@@ -101,8 +101,8 @@ derivative, differentiability, higher derivative, `C^n`, multilinear, Taylor ser
 
 noncomputable section
 
-open Set Fin Filter Function
-open scoped NNReal Topology ContDiff
+open Set Fin Filter
+open scoped Topology ContDiff
 
 universe u uE uF uG uX
 

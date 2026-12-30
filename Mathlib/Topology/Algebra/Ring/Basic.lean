@@ -35,7 +35,8 @@ of topological (semi)rings.
 
 assert_not_exists Cardinal
 
-open Set Filter TopologicalSpace Function Topology Filter
+open Set Function Filter
+open scoped Topology
 
 section IsTopologicalSemiring
 

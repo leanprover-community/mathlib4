@@ -19,15 +19,11 @@ A prime natural number is prime in `ℤ[i]` if and only if it is `3` mod `4`
 
 public section
 
-open Zsqrtd Complex
-
-open scoped ComplexConjugate
+open Zsqrtd
 
 local notation "ℤ[i]" => GaussianInt
 
 namespace GaussianInt
-
-open PrincipalIdealRing
 
 theorem mod_four_eq_three_of_nat_prime_of_prime (p : ℕ) [hp : Fact p.Prime]
     (hpi : Prime (p : ℤ[i])) : p % 4 = 3 :=

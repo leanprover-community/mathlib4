@@ -21,9 +21,9 @@ derivative, differentiability, higher derivative, `C^n`, multilinear, Taylor ser
 
 public section
 
-open Set Fin Filter Function
+open Set Fin Function
 
-open scoped Topology ContDiff
+open scoped ContDiff
 
 attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
 

@@ -26,8 +26,9 @@ normed group
 
 variable {𝓕 α ι E F G X : Type*}
 
-open Filter Function Metric Bornology
-open ENNReal Filter NNReal Pointwise
+open Function Metric
+open Filter NNReal
+open scoped ENNReal Pointwise
 
 open scoped Uniformity Topology
 
@@ -357,8 +358,6 @@ theorem NormedGroup.uniformity_basis_dist :
     (𝓤 E).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : E × E | ‖p.fst⁻¹ * p.snd‖ < ε } := by
   convert Metric.uniformity_basis_dist (X := E)
   simp [dist_eq_norm_inv_mul]
-
-open Finset
 
 variable [FunLike 𝓕 E F]
 
@@ -1279,7 +1278,7 @@ end NormedAddGroup
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open Qq
 
 /-- Extension for the `positivity` tactic: multiplicative norms are always nonnegative, and positive
 on non-one inputs. -/

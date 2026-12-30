@@ -31,15 +31,15 @@ when `A` is an abelian category.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/0194
-* https://ncatlab.org/nlab/show/Moore+complex
+* {url}`https://stacks.math.columbia.edu/tag/0194`
+* {url}`https://ncatlab.org/nlab/show/Moore+complex`
 -/
 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
 
-open CategoryTheory.Preadditive CategoryTheory.Category CategoryTheory.Idempotents
+open CategoryTheory.Preadditive CategoryTheory.Idempotents
 
 open Opposite
 

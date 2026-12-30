@@ -32,7 +32,7 @@ Definition of the integers mod n, and the field structure on the integers mod p.
 
 assert_not_exists Field Submodule TwoSidedIdeal
 
-open Function ZMod
+open Function
 
 namespace ZMod
 
