@@ -136,8 +136,8 @@ lemma measurableSpace_le_predictable_of_measurableSet [Preorder ι] [OrderBot ι
 predictable σ-algebra is measurable -/
 lemma measurable_inclusion_predictable [LinearOrder ι] [OrderBot ι] [MeasurableSpace ι]
     [TopologicalSpace ι] [OpensMeasurableSpace ι] [OrderClosedTopology ι] {𝓕 : Filtration ι m} {i} :
-    @Measurable (Set.Iic i × Ω) (ι × Ω) (Subtype.instMeasurableSpace.prod (𝓕 i)) 𝓕.predictable
-    fun x ↦ ⟨x.1.val, x.2⟩ := by
+    Measurable[Subtype.instMeasurableSpace.prod (𝓕 i), 𝓕.predictable]
+      fun x : Set.Iic i × Ω ↦ ⟨x.1.val, x.2⟩ := by
   rw [measurable_iff_comap_le]
   refine MeasurableSpace.comap_le_iff_le_map.2 <|
     measurableSpace_le_predictable_of_measurableSet ?_ ?_

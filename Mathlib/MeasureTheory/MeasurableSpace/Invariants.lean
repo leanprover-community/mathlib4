@@ -69,7 +69,7 @@ theorem measurable_invariants_dom {f : α → α} {g : α → β} :
   simp only [Measurable, ← forall_and]; rfl
 
 theorem measurable_invariants_of_semiconj {fa : α → α} {fb : β → β} {g : α → β} (hg : Measurable g)
-    (hfg : Semiconj g fa fb) : @Measurable _ _ (invariants fa) (invariants fb) g := fun s hs ↦
+    (hfg : Semiconj g fa fb) : Measurable[invariants fa, invariants fb] g := fun s hs ↦
   ⟨hg hs.1, by rw [← preimage_comp, hfg.comp_eq, preimage_comp, hs.2]⟩
 
 theorem comp_eq_of_measurable_invariants {f : α → α} {g : α → β} [MeasurableSingletonClass β]
