@@ -784,12 +784,15 @@ end LocallyFiniteOrderBot
 section LocallyFiniteOrderTop
 variable [LocallyFiniteOrderTop α] {s : Set α}
 
+@[to_dual existing _root_.Set.Infinite.exists_gt]
 theorem _root_.Set.Infinite.exists_lt (hs : s.Infinite) : ∀ a, ∃ b ∈ s, b < a :=
   not_bddBelow_iff.1 hs.not_bddBelow
 
+@[to_dual existing _root_.Set.infinite_iff_exists_gt]
 theorem _root_.Set.infinite_iff_exists_lt [Nonempty α] : s.Infinite ↔ ∀ a, ∃ b ∈ s, b < a :=
   ⟨Set.Infinite.exists_lt, Set.infinite_of_forall_exists_lt⟩
 
+@[to_dual existing _root_.Set.infinite_iff_exists_gt_mem]
 theorem _root_.Set.infinite_iff_exists_lt_mem (hs : s.Nonempty) :
     s.Infinite ↔ ∀ a ∈ s, ∃ b ∈ s, b < a :=
   Set.infinite_iff_exists_gt_mem (α := αᵒᵈ) hs
