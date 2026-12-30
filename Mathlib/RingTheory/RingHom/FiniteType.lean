@@ -29,8 +29,6 @@ public section
 
 namespace RingHom
 
-open scoped Pointwise TensorProduct
-
 universe u
 
 variable {R S : Type*} [CommRing R] [CommRing S] (M : Submonoid R) (f : R →+* S)

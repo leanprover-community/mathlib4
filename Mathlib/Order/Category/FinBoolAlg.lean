@@ -30,7 +30,7 @@ FintypeCat_to_FinBoolAlg_op.left_op
 
 universe u
 
-open CategoryTheory OrderDual Opposite
+open CategoryTheory Opposite
 
 /-- The category of finite Boolean algebras with bounded lattice morphisms. -/
 structure FinBoolAlg extends BoolAlg where

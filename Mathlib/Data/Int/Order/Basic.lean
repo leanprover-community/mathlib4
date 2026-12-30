@@ -17,8 +17,6 @@ import Mathlib.Basic.Logic.Basic
 
 public section
 
-open Nat
-
 namespace Int
 
 variable {a b : ℤ}

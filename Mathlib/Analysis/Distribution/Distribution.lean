@@ -152,7 +152,7 @@ longer true for general filters.
 
 @[expose] public section
 
-open Set TopologicalSpace
+open TopologicalSpace
 open scoped Distributions CompactConvergenceCLM
 
 variable

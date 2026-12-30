@@ -15,14 +15,14 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import Mathlib.RingTheory.Polynomial.Subring
 
 /-!
-# # Integral closure as a characteristic predicate
+# Integral closure as a characteristic predicate
 
 We prove basic properties of `IsIntegralClosure`.
 -/
 
 @[expose] public section
 
-open Module Polynomial Submodule
+open Module Polynomial
 
 section inv
 

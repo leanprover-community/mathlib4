@@ -41,7 +41,7 @@ on roots.
 
 @[expose] public section
 
-open Set Function
+open Set
 
 variable {ι R M N : Type*}
 

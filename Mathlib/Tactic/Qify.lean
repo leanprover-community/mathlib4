@@ -33,10 +33,7 @@ public meta section
 
 namespace Mathlib.Tactic.Qify
 
-open Lean
-open Lean.Meta
 open Lean.Parser.Tactic
-open Lean.Elab.Tactic
 
 /--
 `qify` rewrites the main goal by shifting propositions from `ℕ` or `ℤ` to `ℚ`.

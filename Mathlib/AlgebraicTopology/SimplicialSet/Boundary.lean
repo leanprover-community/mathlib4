@@ -28,7 +28,8 @@ a morphism `Δ[n] ⟶ ∂Δ[n]`.
 
 universe u
 
-open CategoryTheory MonoidalCategory Opposite
+open CategoryTheory Opposite
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

@@ -19,7 +19,7 @@ intermediate values. The proof is based on the
 
 public section
 
-open Filter Set
+open Set
 
 open scoped Topology
 

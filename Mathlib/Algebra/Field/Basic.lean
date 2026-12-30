@@ -19,7 +19,7 @@ import Mathlib.Tactic.Tauto
 
 public section
 
-open Function OrderDual
+open OrderDual
 
 universe u
 

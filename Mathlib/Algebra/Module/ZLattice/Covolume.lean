@@ -55,7 +55,7 @@ noncomputable section
 
 namespace ZLattice
 
-open Submodule MeasureTheory Module MeasureTheory Module ZSpan
+open Submodule MeasureTheory Module ZSpan
 
 section General
 
@@ -210,7 +210,8 @@ namespace covolume
 
 section General
 
-open Filter Fintype Pointwise BoxIntegral Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -294,7 +295,8 @@ end General
 
 section Pi
 
-open Filter Fintype Pointwise Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -339,7 +341,8 @@ end Pi
 
 section InnerProductSpace
 
-open Filter Pointwise Bornology
+open Filter Bornology
+open scoped Pointwise
 
 open scoped Topology
 

@@ -55,8 +55,8 @@ Hall's Marriage Theorem, indexed families
 
 @[expose] public section
 
-open Finset Function CategoryTheory
-open scoped SetRel
+open Finset Function
+open scoped SetRel CategoryTheory
 
 universe u v
 

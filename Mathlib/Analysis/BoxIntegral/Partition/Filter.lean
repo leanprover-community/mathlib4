@@ -161,8 +161,8 @@ integral, rectangular box, partition, filter
 
 @[expose] public section
 
-open Set Function Filter Metric Finset Bool
-open scoped Topology Filter NNReal
+open Set Filter Bool
+open scoped NNReal
 
 noncomputable section
 

@@ -27,7 +27,8 @@ real, ereal, complete lattice
 
 @[expose] public section
 
-open Function ENNReal NNReal Set
+open Function Set
+open scoped ENNReal NNReal
 
 noncomputable section
 
@@ -901,7 +902,7 @@ end EReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: cast from `ℝ` to `EReal`. -/
 @[positivity Real.toEReal _]

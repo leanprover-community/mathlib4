@@ -682,7 +682,7 @@ theorem eq_of_eqOn_stop {F : Type*} [FunLike F R S] {f g : F}
 variable [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T]
   {s : NonUnitalSubsemiring R}
 
-open NonUnitalSubsemiringClass NonUnitalSubsemiring
+open NonUnitalSubsemiring
 
 /--
 Restriction of a non-unital ring homomorphism to its range interpreted as a

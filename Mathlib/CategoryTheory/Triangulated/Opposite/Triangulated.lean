@@ -16,14 +16,14 @@ that `Cᵒᵖ` is triangulated if `C` is triangulated.
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 public section
 
 namespace CategoryTheory
 
-open Preadditive Limits
+open Limits
 
 namespace Pretriangulated
 

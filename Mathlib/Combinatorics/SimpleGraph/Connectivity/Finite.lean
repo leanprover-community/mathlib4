@@ -28,7 +28,7 @@ public section
 
 assert_not_exists Field
 
-open Finset Function
+open Finset
 
 universe u v w
 

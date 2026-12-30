@@ -103,7 +103,7 @@ scoped[ContRepresentation] notation:30 π₁ " →ⁱL " π₂ =>
 
 namespace ContIntertwiningMap
 
-open ContRepresentation
+open scoped ContRepresentation
 
 variable {π₁ : ContRepresentation R G V} {π₂ : ContRepresentation R G W}
   {π₃ : ContRepresentation R G U}

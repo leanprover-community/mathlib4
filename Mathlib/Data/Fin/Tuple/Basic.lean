@@ -1048,8 +1048,6 @@ theorem le_insertNth_iff {i : Fin (n + 1)} {x : α i} {p : ∀ j, α (i.succAbov
 
 end Preorder
 
-open Set
-
 @[simp] lemma removeNth_update (p : Fin (n + 1)) (x) (f : ∀ j, α j) :
     removeNth p (update f p x) = removeNth p f := by ext i; simp [removeNth]
 

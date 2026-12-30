@@ -45,8 +45,6 @@ composition, base change, etc., so is `Locally P`.
 
 universe u v
 
-open TensorProduct
-
 namespace RingHom
 
 variable (P : ∀ {R S : Type u} [CommRing R] [CommRing S] (_ : R →+* S), Prop)

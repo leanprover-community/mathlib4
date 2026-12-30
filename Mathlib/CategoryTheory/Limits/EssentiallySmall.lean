@@ -19,8 +19,6 @@ public section
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 variable (J : Type u₂) [Category.{v₂} J] (C : Type u₁) [Category.{v₁} C]

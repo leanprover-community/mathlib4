@@ -30,8 +30,6 @@ open CategoryTheory
 
 open LinearMap MonObj
 
-open scoped TensorProduct
-
 attribute [local ext] TensorProduct.ext
 
 namespace ModuleCat

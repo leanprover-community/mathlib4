@@ -43,9 +43,9 @@ We also generate additive versions of all theorems in this file using the `to_ad
 
 @[expose] public section
 
-open scoped ENNReal Pointwise Topology NNReal ENNReal MeasureTheory
+open scoped Pointwise ENNReal
 
-open MeasureTheory MeasureTheory.Measure Set Function TopologicalSpace Filter
+open MeasureTheory.Measure Set Function TopologicalSpace Filter
 
 namespace MeasureTheory
 

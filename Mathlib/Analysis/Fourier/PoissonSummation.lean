@@ -33,13 +33,11 @@ open Function hiding comp_apply
 
 open Set hiding restrict_apply
 
-open Complex
-
 open Real
 
 open TopologicalSpace Filter MeasureTheory Asymptotics
 
-open scoped Real Filter FourierTransform
+open scoped FourierTransform
 
 open ContinuousMap
 

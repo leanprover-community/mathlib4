@@ -35,9 +35,7 @@ public section
 
 namespace ProbabilityTheory
 
-open scoped NNReal
-
-open Filter ENNReal
+open Filter
 
 open scoped Topology
 

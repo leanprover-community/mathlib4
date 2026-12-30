@@ -19,11 +19,11 @@ $$`
 \begin{align}
   [H_i, H_j] &= 0\\
   [E_i, F_i] &= H_i\\
-  [E_i, F_j] &= 0 \quad\text{if $i \ne j$}\\
+  [E_i, F_j] &= 0 \quad\text{if } i \ne j\\
   [H_i, E_j] &= A_{ij}E_j\\
   [H_i, F_j] &= -A_{ij}F_j\\
-  ad(E_i)^{1 - A_{ij}}(E_j) &= 0 \quad\text{if $i \ne j$}\\
-  ad(F_i)^{1 - A_{ij}}(F_j) &= 0 \quad\text{if $i \ne j$}\\
+  ad(E_i)^{1 - A_{ij}}(E_j) &= 0 \quad\text{if } i \ne j\\
+  ad(F_i)^{1 - A_{ij}}(F_j) &= 0 \quad\text{if } i \ne j\\
 \end{align}
 `
 
@@ -47,8 +47,8 @@ However the difference is illusory since the construction stays inside the Lie s
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_]
-* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_],
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_],
   chapter VIII, §4.3
 * {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_], chapter VI, appendix
 

@@ -23,7 +23,7 @@ topological ring `R`.
 
 public section
 
-open Matrix Topology
+open Topology
 
 variable {n R S : Type*} [Fintype n] [DecidableEq n]
   [CommRing R] [TopologicalSpace R] [CommRing S] [TopologicalSpace S] {f : R →+* S}

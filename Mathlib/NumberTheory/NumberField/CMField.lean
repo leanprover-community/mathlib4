@@ -65,8 +65,6 @@ class IsCMField (K : Type*) [Field K] [CharZero K] : Prop where
 
 namespace IsCMField
 
-open ComplexEmbedding
-
 variable (K : Type*) [Field K] [CharZero K] [IsCMField K]
 
 local notation3 "K⁺" => maximalRealSubfield K

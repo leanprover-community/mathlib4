@@ -73,8 +73,6 @@ theorem Finsupp.toFreeAddCommGroup_toFinsupp {X} (x : FreeAddCommGroup X) :
 
 namespace FreeAddCommGroup
 
-open Finsupp
-
 @[simp]
 theorem toFinsupp_toFreeAddCommGroup (f : X →₀ ℤ) :
     FreeAddCommGroup.toFinsupp (Finsupp.toFreeAddCommGroup f) = f := by

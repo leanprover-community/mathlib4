@@ -29,7 +29,7 @@ variable {R}
 
 namespace QuadraticModuleCat
 
-open QuadraticForm QuadraticMap
+open QuadraticMap
 
 instance : CoeSort (QuadraticModuleCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩

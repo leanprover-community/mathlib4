@@ -31,7 +31,7 @@ universe w v u
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalSpace.Opens
+open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace TopCat
 

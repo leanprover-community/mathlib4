@@ -53,9 +53,9 @@ divergence theorem, Bochner integral
 
 public section
 
-open Set Finset TopologicalSpace Function BoxIntegral MeasureTheory Filter
+open Set Finset Function BoxIntegral Filter
 
-open scoped Topology Interval
+open scoped Topology
 
 universe u
 

@@ -24,7 +24,7 @@ lattice or set operations behave when indexed by a finset.
 
 @[expose] public section
 
-open Function Multiset OrderDual
+open Multiset OrderDual
 
 variable {F α β γ ι : Type*}
 

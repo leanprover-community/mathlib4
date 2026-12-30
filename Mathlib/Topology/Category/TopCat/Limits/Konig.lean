@@ -39,8 +39,6 @@ discrete topology) in lemmas `nonempty_sections_of_finite_cofiltered_system` and
 
 open CategoryTheory
 
-open CategoryTheory.Limits
-
 universe v u w
 
 noncomputable section

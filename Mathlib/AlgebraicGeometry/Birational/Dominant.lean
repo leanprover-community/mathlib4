@@ -23,8 +23,6 @@ public section
 
 universe u
 
-open CategoryTheory
-
 namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}

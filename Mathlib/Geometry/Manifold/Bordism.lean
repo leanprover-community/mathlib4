@@ -96,9 +96,6 @@ singular manifold, bordism, bordism group
 
 public section
 
-open scoped Manifold
-open Module
-
 suppress_compilation
 
 /-- A *singular manifold* on a topological space `X` is a pair `(M, f)` of a closed

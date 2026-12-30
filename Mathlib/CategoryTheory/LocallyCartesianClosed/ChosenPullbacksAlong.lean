@@ -40,7 +40,8 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits CartesianMonoidalCategory MonoidalCategory Over
+open Category Limits CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u₁} [Category.{v₁} C]
 

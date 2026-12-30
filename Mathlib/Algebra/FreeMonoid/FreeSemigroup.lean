@@ -77,7 +77,7 @@ lemma range_toFreeMonoid : Set.range (@toFreeMonoid α) = {1}ᶜ := by
 
 end FreeSemigroup
 
-open FreeSemigroup FreeMonoid WithOne
+open FreeSemigroup
 
 /--
 The free monoid on `α` is isomorphic to the free semigroup on `α` with a `1` added.

@@ -238,8 +238,6 @@ namespace MulHom
 
 variable [Mul N]
 
-open Subsemigroup
-
 /-- The subsemigroup of elements `x : M` such that `f x = g x` -/
 @[to_additive /-- The additive subsemigroup of elements `x : M` such that `f x = g x` -/]
 def eqLocus (f g : M →ₙ* N) : Subsemigroup M where
