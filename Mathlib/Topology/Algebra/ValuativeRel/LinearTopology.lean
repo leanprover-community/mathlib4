@@ -19,8 +19,8 @@ any ring `O` acting on `R` without increasing the valuation.
 
 * `IsLinearTopology.of_isIntegerSMul` : if `[IsIntegerSMul O R]`, then the topology on `R` is
   `O`-linear.
-* `Valuation.IsIntegers.isLinearTopology` : if `O` is a ring of integers of `valuation R` in the
-  sense of `Valuation.IsIntegers`, then the topology on `R` is `O`-linear.
+* `Valuation.IsIntegers.isLinearTopology` : if `O` is a ring of integers of a compatible valuation
+  on `R` in the sense of `Valuation.IsIntegers`, then the topology on `R` is `O`-linear.
 -/
 
 public section
@@ -54,7 +54,7 @@ variable {A : Type*} [CommRing A] [ValuativeRel A] {O : Type*} [CommRing O] [Alg
 theorem _root_.Valuation.IsIntegers.isLinearTopology {Γ₀ : Type*}
     [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation A Γ₀} [v.Compatible]
     (hO : v.IsIntegers O) : IsLinearTopology O A :=
-  have := hO.of_compatible.isIntegerSMul
+  have := hO.isIntegerSMul
   .of_isIntegerSMul
 
 end IsIntegers

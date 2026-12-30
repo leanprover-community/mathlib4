@@ -11,8 +11,8 @@ public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 /-!
 # Rings of integers of a valuative relation
 
-We show that a ring of integers of `ValuativeRel.valuation R`, in the sense of
-`Valuation.IsIntegers`, acts on `R` by integers (`ValuativeRel.IsIntegerSMul`).
+We show that a ring of integers of a valuation compatible with the valuative relation on `R`, in the
+sense of `Valuation.IsIntegers`, acts on `R` by integers (`ValuativeRel.IsIntegerSMul`).
 -/
 
 public section
@@ -21,26 +21,27 @@ open ValuativeRel
 
 namespace Valuation
 
-instance {R : Type*} [Ring R] [ValuativeRel R] : IsIntegerSMul (valuation R).integer R where
-  smul_vle o x := (valuation R).vle_iff_le.mpr ((valuation R).integer_smul_le o x)
+variable {R O Γ₀ Γ₀' : Type*}
 
-variable {R O Γ₀ : Type*} [CommRing R] [ValuativeRel R] [CommRing O] [Algebra O R]
-  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation R Γ₀}
+instance [Ring R] [ValuativeRel R] [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation R Γ₀) [v.Compatible] : IsIntegerSMul v.integer R where
+  smul_vle o x := v.vle_iff_le.mpr (v.integer_smul_le o x)
 
-theorem isIntegers_valuation_iff [v.Compatible] :
-    (valuation R).IsIntegers O ↔ v.IsIntegers O := by
-  have h (x : R) : valuation R x ≤ 1 ↔ v x ≤ 1 :=
-    (valuation R).vle_one_iff.symm.trans v.vle_one_iff
-  constructor <;> rintro ⟨hinj, hle, hex⟩
-  · exact ⟨hinj, fun x ↦ (h _).mp (hle x), fun x hx ↦ hex ((h x).mpr hx)⟩
-  · exact ⟨hinj, fun x ↦ (h _).mpr (hle x), fun x hx ↦ hex ((h x).mp hx)⟩
+variable [CommRing R] [CommRing O] [Algebra O R] [LinearOrderedCommGroupWithZero Γ₀]
+  [LinearOrderedCommGroupWithZero Γ₀'] {v : Valuation R Γ₀} {w : Valuation R Γ₀'}
 
-theorem IsIntegers.of_compatible [v.Compatible] (hO : v.IsIntegers O) :
-    (valuation R).IsIntegers O :=
-  isIntegers_valuation_iff.mpr hO
+theorem IsIntegers.of_isEquiv (hv : v.IsIntegers O) (h : v.IsEquiv w) :
+    w.IsIntegers O where
+  hom_inj := hv.hom_inj
+  map_le_one x := h.le_one_iff_le_one.mp (hv.map_le_one x)
+  exists_of_le_one _ hr := hv.exists_of_le_one (h.le_one_iff_le_one.mpr hr)
 
-theorem IsIntegers.isIntegerSMul (hO : (valuation R).IsIntegers O) :
+theorem isIntegers_valuation_iff [ValuativeRel R] [v.Compatible] :
+    (valuation R).IsIntegers O ↔ v.IsIntegers O :=
+  ⟨(·.of_isEquiv (isEquiv _ _)), (·.of_isEquiv (isEquiv _ _))⟩
+
+theorem IsIntegers.isIntegerSMul [ValuativeRel R] [v.Compatible] (hO : v.IsIntegers O) :
     IsIntegerSMul O R where
-  smul_vle _ _ := (valuation R).vle_iff_le.mpr hO.smul_le
+  smul_vle _ _ := v.vle_iff_le.mpr hO.smul_le
 
 end Valuation
