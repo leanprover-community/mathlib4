@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence of variation definitions for signed measures
 

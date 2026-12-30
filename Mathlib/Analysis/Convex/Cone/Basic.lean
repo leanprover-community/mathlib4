@@ -11,14 +11,11 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 public import Mathlib.Topology.Algebra.Order.Module
 public import Mathlib.Topology.Order.DenselyOrdered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Proper cones
 
 We define a _proper cone_ as a closed, pointed cone. Proper cones are used in defining conic
-programs which generalize linear programs. A linear program is a conic program for the positive
+programs which generalize linear programs. A linear program is a conic program for the nonnegative
 cone. We then prove Farkas' lemma for conic programs following the proof in the reference below.
 Farkas' lemma is equivalent to strong duality. So, once we have the definitions of conic and
 linear programs, the results from this file can be used to prove duality theorems.
@@ -42,7 +39,7 @@ The next steps are:
 
 ## References
 
-- {cite "gartnerMatousek"}[B. Gartner and J. Matousek, Cone Programming]
+* {cite "gartnerMatousek"}[B. Gartner and J. Matousek, Cone Programming]
 -/
 
 @[expose] public section
@@ -154,21 +151,35 @@ lemma mem_map {f : E →L[R] F} {C : ProperCone R E} {y : F} :
 
 end Module
 
-section PositiveCone
+section Nonneg
 variable [PartialOrder E] [IsOrderedAddMonoid E] [PosSMulMono R E] [OrderClosedTopology E] {x : E}
 
 variable (R E) in
-/-- The positive cone is the proper cone formed by the set of nonnegative elements in an ordered
-module. -/
+/-- The proper cone of nonnegative elements in an ordered module. This is also known as *positive
+cone* in the literature, but we use `nonneg` for consistency with `PointedCone.nonneg` and other
+cone types. -/
 @[simps!]
-def positive : ProperCone R E where
-  toSubmodule := PointedCone.positive R E
+def nonneg : ProperCone R E where
+  toSubmodule := PointedCone.nonneg R E
   isClosed' := isClosed_Ici
 
-@[simp] lemma mem_positive : x ∈ positive R E ↔ 0 ≤ x := .rfl
-@[simp] lemma toPointedCone_positive : (positive R E).toPointedCone = .positive R E := rfl
+@[deprecated (since := "2026-12-08")]
+alias positive := nonneg
 
-end PositiveCone
+@[deprecated (since := "2026-12-08")]
+alias coe_positive := coe_nonneg
+
+@[simp] lemma mem_nonneg : x ∈ nonneg R E ↔ 0 ≤ x := .rfl
+
+@[deprecated (since := "2026-12-08")]
+alias mem_positive := mem_nonneg
+
+@[simp] lemma toPointedCone_nonneg : (nonneg R E).toPointedCone = .nonneg R E := rfl
+
+@[deprecated (since := "2026-12-08")]
+alias toPointedCone_positive := toPointedCone_nonneg
+
+end Nonneg
 end ProperCone
 
 /-!
@@ -189,7 +200,7 @@ lemma Pointed.of_nonempty_of_isClosed (hC : (C : Set E).Nonempty) (hSclos : IsCl
   let f : 𝕜 → E := (· • x)
   -- The closure of `f (0, ∞)` is a subset of `C`
   have hfS : closure (f '' Set.Ioi 0) ⊆ C :=
-    hSclos.closure_subset_iff.2 <| by rintro _ ⟨_, h, rfl⟩; exact C.smul_mem h hx
+    hSclos.closure_subset_iff.2 <| by rintro - ⟨_, h, rfl⟩; exact C.smul_mem h hx
   -- `f` is continuous at `0` from the right
   have fc : ContinuousWithinAt f (Set.Ioi (0 : 𝕜)) 0 := by fun_prop
   -- `0 ∈ closure f (0, ∞) ⊆ C, 0 ∈ C`

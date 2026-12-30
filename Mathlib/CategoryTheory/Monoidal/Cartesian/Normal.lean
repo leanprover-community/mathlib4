@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normal subgroup objects
 

@@ -41,8 +41,9 @@ but rather extend the relation properties as needed.
 
 ## References
 
-* [D. Windisch, _Equivalent characterizations of non-Archimedean uniform spaces_][windisch2021]
-* [A. C. M. van Rooij, _Non-Archimedean uniformities_][rooij1970]
+* {cite "windisch2021"}[D. Windisch, _Equivalent characterizations of non-Archimedean uniform
+  spaces_]
+* {cite "rooij1970"}[A. C. M. van Rooij, _Non-Archimedean uniformities_]
 -/
 
 public section
@@ -101,8 +102,8 @@ lemma IsUltraUniformity.mem_nhds_iff_symm_trans [IsUltraUniformity X] {x : X} {s
   · rintro ⟨V, V_in, V_sub⟩
     rw [IsUltraUniformity.hasBasis.mem_iff'] at V_in
     obtain ⟨U, ⟨U_in, U_sym, U_trans⟩, U_sub⟩ := V_in
-    refine ⟨U, U_in, U_sym, U_trans, (SetRel.ball_mono U_sub x).trans V_sub⟩
-  · rintro ⟨V, V_in, _, _, V_sub⟩
+    exact ⟨U, U_in, U_sym, U_trans, (SetRel.ball_mono U_sub x).trans V_sub⟩
+  · rintro ⟨V, V_in, -, -, V_sub⟩
     exact ⟨V, V_in, V_sub⟩
 
 namespace UniformSpace

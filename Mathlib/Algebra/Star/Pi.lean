@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Algebra.Star.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic Results about Star on Pi Types
 
@@ -83,6 +80,6 @@ theorem update_star [∀ i, Star (f i)] [DecidableEq I] (h : ∀ i : I, f i) (i 
 
 theorem star_sumElim {I J α : Type*} (x : I → α) (y : J → α) [Star α] :
     star (Sum.elim x y) = Sum.elim (star x) (star y) := by
-  ext x; cases x <;> simp only [Pi.star_apply, Sum.elim_inl, Sum.elim_inr]
+  ext x; cases x <;> simp
 
 end Function

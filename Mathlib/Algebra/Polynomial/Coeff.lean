@@ -12,9 +12,6 @@ public import Mathlib.Data.Nat.Choose.Sum
 
 import Mathlib.Algebra.MonoidAlgebra.Support
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of univariate polynomials
 
@@ -311,7 +308,7 @@ theorem C_dvd_iff_dvd_coeff (r : R) (φ : R[X]) : C r ∣ φ ↔ ∀ i, r ∣ φ
       use ψ
       ext i
       simp only [c', ψ, coeff_C_mul, mem_support_iff, coeff_monomial, finsetSum_coeff,
-        Finsupp.single_apply, Finset.sum_ite_eq']
+        Finsupp.single_apply, Finset.sum_ite_eq]
       split_ifs with hi
       · rw [hc]
       · rw [Classical.not_not] at hi

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Shift.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functors which commute with shifts
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.List.Forall2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # List sections
 
@@ -32,9 +29,9 @@ theorem mem_sections {L : List (List α)} {f} : f ∈ sections L ↔ Forall₂ (
       exact Forall₂.nil
     simp only [sections, mem_flatMap, mem_map] at h
     rcases h with ⟨_, _, _, _, rfl⟩
-    simp only [*, forall₂_cons, true_and]
+    simp [*]
   · induction h with
-    | nil => simp only [sections, mem_singleton]
+    | nil => simp
     | @cons a l f L al fL fs =>
       simp only [sections, mem_flatMap, mem_map]
       exact ⟨f, fs, a, al, rfl⟩

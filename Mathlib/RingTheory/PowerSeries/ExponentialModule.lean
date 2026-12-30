@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Exponential module of a commutative ring
 
 Let `R` be a commutative ring. The exponential module of `R` is the set of all power series
@@ -87,7 +84,7 @@ protected theorem one : IsExponential (1 : R⟦X⟧) where
     rw [← Polynomial.coe_one, subst_coe (HasSubst.X 1), subst_coe (HasSubst.X 0),
       subst_coe ((HasSubst.X 0).add (HasSubst.X 1))]
     simp
-  constantCoeff := by simp only [map_one]
+  constantCoeff := by simp
 
 /-- If `f` and `g` are exponential, then so is `f * g`. -/
 protected theorem mul {f g : R⟦X⟧} (hf : IsExponential f) (hg : IsExponential g) :
@@ -330,7 +327,7 @@ modules induced by an `A`-algebra map on the coefficients. -/
 noncomputable def linearMap (φ : R →ₐ[A] S) :
     ExponentialModule R →ₗ[A] ExponentialModule S where
   toFun f := ⟨ofMul (PowerSeries.map φ (f : R⟦X⟧)),
-    (mem_exponentialModule_iff _).mpr ((isExponential_coe f).map (φ  : R →+* S))⟩
+    (mem_exponentialModule_iff _).mpr ((isExponential_coe f).map φ.toRingHom)⟩
   map_add' f g  := coe_injective (by simp)
   map_smul' a f := coe_injective (by simp [rescale_algebraMap_map])
 

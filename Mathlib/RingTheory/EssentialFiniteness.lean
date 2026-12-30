@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Essentially of finite type algebras
 
@@ -225,7 +222,6 @@ variable {R S T} in
 lemma EssFiniteType.of_surjective (f : S →ₐ[R] T) (hf : Function.Surjective f)
     [EssFiniteType R S] : EssFiniteType R T := by
   let := f.toAlgebra
-  have : IsScalarTower R S T := .of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.Finite S T := .of_surjective (Algebra.linearMap S T) hf
   exact .comp R S T
 

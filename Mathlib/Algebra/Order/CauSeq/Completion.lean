@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.CauSeq.Basic
 public import Mathlib.Algebra.Ring.Action.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cauchy completion
 
@@ -237,7 +234,7 @@ theorem ofRat_inv (x : β) : ofRat x⁻¹ = ((ofRat x)⁻¹ : (Cauchy abv)) :=
 noncomputable instance instDivInvMonoid : DivInvMonoid (Cauchy abv) where
 
 lemma ofRat_div (x y : β) : ofRat (x / y) = (ofRat x / ofRat y : Cauchy abv) := by
-  simp only [div_eq_mul_inv, ofRat_inv, ofRat_mul]
+  simp [div_eq_mul_inv, ofRat_inv, ofRat_mul]
 
 /-- The Cauchy completion forms a division ring. -/
 noncomputable instance Cauchy.divisionRing : DivisionRing (Cauchy abv) where

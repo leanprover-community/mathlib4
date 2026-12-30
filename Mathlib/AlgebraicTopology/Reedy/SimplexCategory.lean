@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.Reedy.Basic
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.Order.SuccPred.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Reedy structure on the simplex category
 

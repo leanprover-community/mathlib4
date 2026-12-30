@@ -9,14 +9,17 @@ public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic characters of finite fields
 
 This file defines the quadratic character on a finite field `F` and proves
 some basic statements about it.
+
+## Main definitions
+
+* `quadraticCharFun`: the quadratic character as an auxiliary function on a monoid with zero `α`.
+* `quadraticChar`: the quadratic character on a finite field `F` as a multiplicative character
+  of type `MulChar F ℤ`.
 
 ## Tags
 

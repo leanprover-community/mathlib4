@@ -39,9 +39,9 @@ a parameterized adjunction `F.leibnizAdjunction G adj₂ : F.leibnizPushout ⊣�
 
 ## References
 
-* [Emily Riehl, Dominic Verity, _Elements of ∞-Category Theory_, Definition C.2.8][RiehlVerity2022]
-* https://ncatlab.org/nlab/show/pushout-product
-* https://ncatlab.org/nlab/show/pullback-power
+* {cite "RiehlVerity2022"}[E. Riehl, D. Verity, _Elements of ∞-Category Theory_], Definition C.2.8
+* {url}`https://ncatlab.org/nlab/show/pushout-product`
+* {url}`https://ncatlab.org/nlab/show/pullback-power`
 
 ## Tags
 
@@ -204,7 +204,7 @@ def mapArrowLeft (sq : f₁ ⟶ f₁') :
     ((F.map sq.right).app f₂.left ≫ sq₁₂'.inl)
     ((F.map sq.left).app f₂.right ≫ sq₁₂'.inr)
     (by
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal without the `simp only`. It is not yet clear whether this is due to defeq abuse in
       Mathlib or a problem in the new canonicalizer; a minimization would help. The original
@@ -229,10 +229,19 @@ lemma mapArrowLeft_comp {f₁'' : Arrow C₁} (sq₁₂'' : F.PushoutObjObj f₁
   `f₂ : Arrow C₂`, and an isomorphism `f₁ ≅ f₁'`, this defines an isomorphism of the induced
   pushout maps. -/
 @[simps]
-def ι_iso_of_iso_left (iso : f₁ ≅ f₁') :
+def ιIsoOfIsoLeft (iso : f₁ ≅ f₁') :
     Arrow.mk sq₁₂.ι ≅ Arrow.mk sq₁₂'.ι where
   hom := mapArrowLeft sq₁₂ sq₁₂' iso.hom
   inv := mapArrowLeft sq₁₂' sq₁₂ iso.inv
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_left := ιIsoOfIsoLeft
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_left_hom := ιIsoOfIsoLeft_hom
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_left_inv := ιIsoOfIsoLeft_inv
 
 variable {f₁ : Arrow C₁} {f₂ f₂' : Arrow C₂}
     (sq₁₂ : F.PushoutObjObj f₁.hom f₂.hom)
@@ -248,7 +257,7 @@ def mapArrowRight (sq : f₂ ⟶ f₂') :
     (((F.obj f₁.right).map sq.left) ≫ sq₁₂'.inl)
     (((F.obj f₁.left).map sq.right) ≫ sq₁₂'.inr)
     (by
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal without the `simp only`. It is not yet clear whether this is due to defeq abuse in
       Mathlib or a problem in the new canonicalizer; a minimization would help. The original
@@ -274,10 +283,19 @@ lemma mapArrowRight_comp {f₂'' : Arrow C₂} (sq₁₂'' : F.PushoutObjObj f�
   `f₂' : Arrow C₂`, and an isomorphism `f₂ ≅ f₂'`, this defines an isomorphism of the induced
   pushout maps. -/
 @[simps]
-def ι_iso_of_iso_right (iso : f₂ ≅ f₂') :
+def ιIsoOfIsoRight (iso : f₂ ≅ f₂') :
     Arrow.mk sq₁₂.ι ≅ Arrow.mk sq₁₂'.ι where
   hom := mapArrowRight sq₁₂ sq₁₂' iso.hom
   inv := mapArrowRight sq₁₂' sq₁₂ iso.inv
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_right := ιIsoOfIsoRight
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_right_hom := ιIsoOfIsoRight_hom
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_right_inv := ιIsoOfIsoRight_inv
 
 end Arrow
 
@@ -426,7 +444,7 @@ def mapArrowLeft (sq : f₁' ⟶ f₁) :
     (sq₁₃.fst ≫ (G.map sq.left.op).app f₃.left)
     (sq₁₃.snd ≫ (G.map sq.right.op).app f₃.right)
     (by
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal without the `simp`. It is not yet clear whether this is due to defeq abuse in
       Mathlib or a problem in the new canonicalizer; a minimization would help. The original
@@ -451,10 +469,19 @@ lemma mapArrowLeft_comp {f₁'' : Arrow C₁} (sq₁₃'' : G.PullbackObjObj f�
   `f₃ : Arrow C₃`, and an isomorphism `f₁ ≅ f₁'`, this defines an isomorphism of the induced
   pullback maps. -/
 @[simps]
-def π_iso_of_iso_left (iso : f₁ ≅ f₁') :
+def πIsoOfIsoLeft (iso : f₁ ≅ f₁') :
     Arrow.mk sq₁₃.π ≅ Arrow.mk sq₁₃'.π where
   hom := mapArrowLeft sq₁₃ sq₁₃' iso.inv
   inv := mapArrowLeft sq₁₃' sq₁₃ iso.hom
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_left := πIsoOfIsoLeft
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_left_hom := πIsoOfIsoLeft_hom
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_left_inv := πIsoOfIsoLeft_inv
 
 variable {f₁ : Arrow C₁} {f₃ f₃' : Arrow C₃}
   (sq₁₃ : G.PullbackObjObj f₁.hom f₃.hom)
@@ -471,7 +498,7 @@ def mapArrowRight (sq : f₃ ⟶ f₃') :
     (sq₁₃.fst ≫ (G.obj (.op f₁.left)).map sq.left)
     (sq₁₃.snd ≫ (G.obj (.op f₁.right)).map sq.right)
     (by
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal without the `simp`. It is not yet clear whether this is due to defeq abuse in
       Mathlib or a problem in the new canonicalizer; a minimization would help. The original
@@ -495,10 +522,19 @@ lemma mapArrowRight_comp {f₃'' : Arrow C₃} (sq₁₃'' : G.PullbackObjObj f�
   `f₃' : Arrow C₃`, and an isomorphism `f₃ ≅ f₃'`, this defines an isomorphism of the induced
   pullback maps. -/
 @[simps]
-def π_iso_of_iso_right (iso : f₃ ≅ f₃') :
+def πIsoOfIsoRight (iso : f₃ ≅ f₃') :
     Arrow.mk sq₁₃.π ≅ Arrow.mk sq₁₃'.π where
   hom := mapArrowRight sq₁₃ sq₁₃' iso.hom
   inv := mapArrowRight sq₁₃' sq₁₃ iso.inv
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_right := πIsoOfIsoRight
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_right_hom := πIsoOfIsoRight_hom
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_right_inv := πIsoOfIsoRight_inv
 
 end Arrow
 

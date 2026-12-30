@@ -9,11 +9,7 @@ public import Mathlib.Algebra.Central.Basic
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.LinearAlgebra.Dual.Lemmas
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Spaces with separating dual
@@ -23,6 +19,9 @@ module `V` over `R` can be separated by continuous linear forms.
 
 This property is satisfied for normed spaces over `ℝ` or `ℂ` (by the analytic Hahn-Banach theorem)
 and for locally convex topological spaces over `ℝ` (by the geometric Hahn-Banach theorem).
+It also holds for projective modules with the module topology, where every linear form is
+continuous, and hence for finite-dimensional Hausdorff topological vector spaces over a complete
+nontrivially normed field.
 
 We show in `SeparatingDual.exists_ne_zero` that given any non-zero vector in an `R`-module `V`
 satisfying `SeparatingDual R V`, there exists a continuous linear functional whose value on `v` is
@@ -62,6 +61,26 @@ instance {E 𝕜 : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
     have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
     have : LocallyConvexSpace ℝ E := NormedSpace.toLocallyConvexSpace' 𝕜
     RCLike.geometric_hahn_banach_point_point hx |>.imp fun f hf hf' ↦ by simp [hf'] at hf⟩
+
+-- see Note [lower instance priority]
+/-- A projective module with the module topology has separating dual: its algebraic dual separates
+points, and every linear form is continuous for the module topology. -/
+instance (priority := 100) SeparatingDual.of_isModuleTopology {R E : Type*} [Ring R]
+    [TopologicalSpace R] [IsTopologicalSemiring R] [AddCommGroup E] [TopologicalSpace E]
+    [Module R E] [IsModuleTopology R E] [Module.Projective R E] : SeparatingDual R E where
+  exists_ne_zero' _ hx :=
+    have ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero R hx
+    ⟨{ __ := f, cont := IsModuleTopology.continuous_of_linearMap f }, hf⟩
+
+-- see Note [lower instance priority]
+/-- In a finite-dimensional Hausdorff topological vector space over a complete nontrivially normed
+field every linear form is continuous, so continuous linear forms separate points. -/
+instance (priority := 100) SeparatingDual.of_finiteDimensional {𝕜 E : Type*}
+    [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E]
+    [IsTopologicalAddGroup E] [Module 𝕜 E] [ContinuousSMul 𝕜 E] [T2Space E]
+    [FiniteDimensional 𝕜 E] : SeparatingDual 𝕜 E :=
+  have := isModuleTopologyOfFiniteDimensional (𝕜 := 𝕜) (E := E)
+  .of_isModuleTopology
 
 namespace SeparatingDual
 

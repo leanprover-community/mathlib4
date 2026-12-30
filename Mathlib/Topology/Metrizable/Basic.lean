@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.UniformSpace.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Metrizable Spaces
 
@@ -31,7 +28,7 @@ open scoped Uniformity
 
 namespace TopologicalSpace
 
-variable {ι X Y : Type*} {A : ι → Type*} [TopologicalSpace X] [TopologicalSpace Y] [Finite ι]
+variable {ι X Y : Type*} {A : ι → Type*} [TopologicalSpace X] [TopologicalSpace Y] [Countable ι]
   [∀ i, TopologicalSpace (A i)]
 
 /-- A topological space is _pseudometrizable_ if there exists a pseudometric space structure
@@ -42,6 +39,7 @@ To endow such a space with a compatible uniformity, use
 `letI : UniformSpace X := TopologicalSpace.pseudoMetrizableSpaceUniformity X`.
 To endow such a space with a compatible distance, use
 `letI : PseudoMetricSpace X := TopologicalSpace.pseudoMetrizableSpacePseudoMetric X`. -/
+@[pibase topology P000121]
 class PseudoMetrizableSpace (X : Type*) [t : TopologicalSpace X] : Prop where
   exists_countably_generated :
     ∃ u : UniformSpace X, u.toTopologicalSpace = t ∧ (uniformity X).IsCountablyGenerated
@@ -125,6 +123,7 @@ To endow such a space with a compatible uniformity, use
 `letI : UniformSpace X := TopologicalSpace.pseudoMetrizableSpaceUniformity X`.
 To endow such a space with a compatible distance, use
 `letI : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X`. -/
+@[pibase topology P000053]
 class MetrizableSpace (X : Type*) [t : TopologicalSpace X] : Prop extends
     PseudoMetrizableSpace X, T0Space X
 
@@ -163,7 +162,6 @@ theorem IsSeparable.secondCountableTopology [PseudoMetrizableSpace X] {s : Set X
       Subtype.dense_iff.2 <| by rw [← Set.range_comp, Set.val_comp_inclusion, Subtype.range_coe]⟩
   let := pseudoMetrizableSpaceUniformity (closure u)
   have := pseudoMetrizableSpaceUniformity_countably_generated (closure u)
-  have := secondCountable_of_separable (closure u)
   (Topology.IsEmbedding.inclusion hs).secondCountableTopology
 
 instance (X : Type*) [TopologicalSpace X] [LindelofSpace X] [PseudoMetrizableSpace X] :
@@ -196,8 +194,8 @@ theorem IsSeparable.exists_countable_dense_subset [PseudoMetrizableSpace X]
   exact mem_biUnion hyt (SetRel.symmetrize_subset_inv hyx)
 
 /-- A compact set is separable. -/
-theorem _root_.IsCompact.isSeparable {α : Type*} [TopologicalSpace α] [PseudoMetrizableSpace α]
-    {s : Set α} (hs : IsCompact s) : IsSeparable s :=
+theorem _root_.IsCompact.isSeparable {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
+    {s : Set X} (hs : IsCompact s) : IsSeparable s :=
   haveI : CompactSpace s := isCompact_iff_compactSpace.mp hs
   .of_subtype s
 

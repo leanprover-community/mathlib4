@@ -10,9 +10,6 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
 import Mathlib.Data.EReal.Operations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Structure groupoids
 

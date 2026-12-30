@@ -21,6 +21,10 @@ public import Mathlib.Topology.Covering.Quotient
 * `IsCoveringMap.existsUnique_continuousMap_lifts`: any continuous map from a simply-connected,
   locally path-connected space lifts uniquely through a covering map (given a lift of an
   arbitrary point).
+
+## References
+
+* {cite "hatcher02"}[A. Hatcher, _Algebraic topology_]
 -/
 
 noncomputable section
@@ -39,7 +43,7 @@ include homeo
 /-- If `p : E → X` is a local homeomorphism, and if `g : I × A → E` is a lift of `f : C(I × A, X)`
   continuous on `{0} × A ∪ I × {a}` for some `a : A`, then there exists a neighborhood `N ∈ 𝓝 a`
   and `g' : I × A → E` continuous on `I × N` that agrees with `g` on `{0} × A ∪ I × {a}`.
-  The proof follows [hatcher02], Proof of Theorem 1.7, p.30.
+  The proof follows {cite "hatcher02"}[Hatcher 2002], Proof of Theorem 1.7, p.30.
 
   Possible TODO: replace `I` by an arbitrary space assuming `A` is locally connected
   and `p` is a separated map, which guarantees uniqueness and therefore well-definedness
@@ -191,7 +195,7 @@ theorem existsUnique_continuousMap_lifts [PathConnectedSpace A] [LocallyPathConn
       ⟨Γ _ (somePath a₀ a).source, Γ_0 .., by simp [← this, hep, F]⟩
     specialize uniq ((somePath a₀ a).trans γ).toContinuousMap _
       (Γ'.trans <| γ.map' <| p.continuousOn_symm.comp
-      (by fun_prop) <| by rintro _ ⟨t, rfl⟩; exact hUp (hγ _)).toContinuousMap _ (by simp)
+      (by fun_prop) <| by rintro - ⟨t, rfl⟩; exact hUp (hγ _)).toContinuousMap _ (by simp)
       (somePath a₀ x).source (by simp) (Γ_0 _ (somePath a₀ x).source) _ (Γ_lifts ..) (by simp)
     · ext
       simp only [comp, comp_apply, Path.coe_toContinuousMap, Path.trans_apply, one_div,
@@ -312,7 +316,7 @@ variable (H : C(I × A, X)) (f : C(A, E)) (H_0 : ∀ a, H (0, a) = p (f a))
 /-- The existence of `liftHomotopy` satisfying `liftHomotopy_lifts` and `liftHomotopy_zero` is
   the homotopy lifting property for covering maps.
   In other words, a covering map is a Hurewicz fibration.
-  Proposition 1.30 of [hatcher02]. -/
+  Proposition 1.30 of {cite "hatcher02"}[Hatcher 2002]. -/
 @[simps] def liftHomotopy : C(I × A, E) where
   toFun ta := cov.liftPath (H.comp <| (ContinuousMap.id I).prodMk <| .const I ta.2)
     (f ta.2) (H_0 ta.2) ta.1
@@ -472,7 +476,7 @@ def monodromyPerm (x : X) : FundamentalGroup X x →* Equiv.Perm (p ⁻¹' {x}) 
 open CategoryTheory
 
 /-- Monodromy of a covering map as a functor. Definition 2.1 in
-https://ncatlab.org/nlab/show/monodromy. -/
+{url}`https://ncatlab.org/nlab/show/monodromy`. -/
 @[simps] def monodromyFunctor : FundamentalGroupoid X ⥤ Type _ where
   obj x := p ⁻¹' {x.as}
   map f := ↾(cov.monodromy f)
@@ -484,7 +488,8 @@ theorem monodromy_bijective {x y : X} (γ : Path.Homotopic.Quotient x y) :
   (isIso_iff_bijective _).mp (cov.monodromyFunctor.map_isIso _)
 
 /-- A covering map induces an injection on all Hom-sets of the fundamental groupoid,
-  in particular on the fundamental group. The first part of Proposition 1.31 of [hatcher02]. -/
+  in particular on the fundamental group. The first part of Proposition 1.31 of
+  {cite "hatcher02"}[Hatcher 2002]. -/
 lemma injective_path_homotopic_map (e₀ e₁ : E) :
     Injective fun γ : Path.Homotopic.Quotient e₀ e₁ ↦ γ.map ⟨p, cov.continuous⟩ := by
   refine Quotient.ind₂ fun γ₀ γ₁ ↦ ?_
@@ -517,7 +522,7 @@ theorem existsUnique_continuousMap_lifts [SimplyConnectedSpace A] [LocallyPathCo
 open FundamentalGroup Path.Homotopic.Quotient in
 /-- A continuous map `f` from a path connected, locally path-connected space `A` to another
   space `X` lifts uniquely through a covering map `p : E → X` (such that `f a₀` is lifted to `e₀`)
-  if `f⁎ π₁(A, a₀) ⊆ p⁎ π₁(E, e₀)`. Proposition 1.33 of [hatcher02], known as
+  if `f⁎ π₁(A, a₀) ⊆ p⁎ π₁(E, e₀)`. Proposition 1.33 of {cite "hatcher02"}[Hatcher 2002], known as
   the lifting criterion. -/
 theorem existsUnique_continuousMap_lifts_of_range_le
     [PathConnectedSpace A] [LocallyPathConnectedSpace A]
@@ -666,7 +671,6 @@ theorem fundamentalGroupToMulOpposite_apply_eq_iff {g : Gᵐᵒᵖ} :
       hp.isCoveringMap.monodromy γ.asHom e := by
   rw [fundamentalGroupToMulOpposite, ← MulOpposite.unop_injective.eq_iff, iff_comm, eq_comm,
     ← hp.fiberEquivGroup_smul_self e]
-  have := hp.isCancelSMul.right_cancel'
   aesop
 
 @[deprecated (since := "2026-09-30")]

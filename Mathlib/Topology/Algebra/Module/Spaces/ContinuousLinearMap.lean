@@ -9,9 +9,6 @@ public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology of bounded convergence on the space of continuous linear map
 
@@ -246,7 +243,7 @@ lemma toUniformConvergenceCLM_continuous [IsTopologicalAddGroup F]
     Continuous (ContinuousLinearMap.toUniformConvergenceCLM σ F 𝔖) :=
   continuous_id_of_le <| UniformConvergenceCLM.topologicalSpace_mono _ _ h
 
-/-- A bilinear map `B : E × F → G` which is (jointly) continuous is **hypocontinuous**:
+/-- A bilinear map `B : E × F → G` which is (jointly) continuous is *hypocontinuous*:
 in curried form, it defines a continuous linear map `E →L[𝕜] F →L[𝕜] G`.
 
 In the normed setting, the converse is true, see `ContinuousLinearMap.continuous₂`.

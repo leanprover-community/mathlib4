@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Emily Riehl
+Authors: Julia Himmel, Emily Riehl
 -/
 module
 
@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Limits.Creates
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 public import Mathlib.CategoryTheory.Limits.Types.Limits
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Limits in the category of elements
@@ -72,8 +69,6 @@ lemma map_lift_mapCone (c : Cone F) :
 @[simp]
 lemma map_π_liftedConeElement (i : I) :
     dsimp% A.map (limit.π (F ⋙ π A) i) (liftedConeElement F) = (F.obj i).val := by
-  have := ConcreteCategory.congr_hom
-    (preservesLimitIso_inv_π A (F ⋙ π A) i) (liftedConeElement' F)
   simp [liftedConeElement, ← comp_apply]
 
 /-- (implementation) The constructed limit cone. -/

@@ -47,10 +47,10 @@ A 2-truncated quasicategory is a 2-truncated simplicial set with the properties:
   with (0, 1)-edge `e₀₁` and (0, 2)-edge `e₁₂`.
 * (3, 1)-filling: given three `CompStruct`s `f₃`, `f₀` and `f₂` which form a (3, 1)-horn,
   there exists a fourth `CompStruct` such that the four faces form the boundary
-  ∂Δ[3] of a 3-simplex.
+  `∂Δ[3]` of a 3-simplex.
 * (3, 2)-filling: given three `CompStruct`s `f₃`, `f₀` and `f₁` which form a (3, 2)-horn,
   there exists a fourth `CompStruct` such that the four faces form the boundary
-  ∂Δ[3] of a 3-simplex.
+  `∂Δ[3]` of a 3-simplex.
 -/
 class Quasicategory₂ (X : Truncated 2) where
   fill21 {x₀ x₁ x₂ : X _⦋0⦌₂}

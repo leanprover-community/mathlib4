@@ -11,9 +11,6 @@ public import Mathlib.Topology.Order.LeftRightLim
 
 import Mathlib.Topology.MetricSpace.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Càdlàg functions
 
 This file defines _càdlàg functions_, i.e. right-continuous functions with left limits. These
@@ -273,10 +270,23 @@ lemma IsCadlag.mul [Mul Y] [ContinuousMul Y] (hf : IsCadlag f) (hg : IsCadlag g)
     IsCadlag (f * g) :=
   hf.continuous_comp₂ hg continuous_mul
 
-@[to_additive (attr := to_fun (attr := to_dual)) sub]
-lemma IsCadlag.div' [Div Y] [ContinuousDiv Y] (hf : IsCadlag f) (hg : IsCadlag g) :
+@[to_additive (attr := to_fun (attr := to_dual))]
+lemma IsCadlag.div [Div Y] [ContinuousDiv Y] (hf : IsCadlag f) (hg : IsCadlag g) :
     IsCadlag (f / g) :=
   hf.continuous_comp₂ hg continuous_div'
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.IsCaglad.sub]
+alias IsCaglad.div' := IsCaglad.div
+
+@[to_dual existing, deprecated (since := "2026-11-23"), to_additive existing _root_.IsCadlag.sub]
+alias IsCadlag.div' := IsCadlag.div
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.IsCaglad.fun_sub]
+alias IsCaglad.fun_div' := IsCaglad.fun_div
+
+@[to_dual existing, deprecated (since := "2026-11-23"),
+  to_additive existing _root_.IsCadlag.fun_sub]
+alias IsCadlag.fun_div' := IsCadlag.fun_div
 
 @[to_fun (attr := to_dual (attr := to_additive))]
 lemma IsCadlag.const_smul {R : Type*} [SMul R Y] [ContinuousConstSMul R Y] (c : R)
@@ -321,7 +331,7 @@ lemma IsRightContinuousOn.separableSpace_image [OrderTopology X] [SecondCountabl
   refine ⟨Subtype.val ⁻¹' (f '' d), (hdc.image _).preimage Subtype.val_injective, ?_⟩
   rw [Subtype.dense_iff, Subtype.image_preimage_coe,
     Set.inter_eq_self_of_subset_right (Set.image_mono hds)]
-  rintro _ ⟨x, hxs, rfl⟩
+  rintro - ⟨x, hxs, rfl⟩
   refine closure_mono (s := f '' (d ∩ Set.Ici x)) (Set.image_mono Set.inter_subset_left) ?_
   exact ((isRightContinuousOn_iff_continuousWithinAt_inter_Ici.1 hf x hxs).mono
     (Set.inter_subset_inter_left _ hds)).mem_closure_image (hd x hxs)
@@ -348,7 +358,7 @@ lemma IsCadlag.isLocallyBounded (hf : IsCadlag f) (x : X) : ∃ t ∈ 𝓝 x, Is
     Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
   refine ⟨A ∩ B, inter_mem hA hB, ?_⟩
   apply ((hAW.union hBR).union (isBounded_singleton (x := f x))).subset
-  rintro _ ⟨y, ⟨hyL, hyR⟩ , rfl⟩
+  rintro - ⟨y, ⟨hyL, hyR⟩ , rfl⟩
   rcases lt_trichotomy y x with (hlt | heq | hgt)
   · grind [hW hlt]
   · grind

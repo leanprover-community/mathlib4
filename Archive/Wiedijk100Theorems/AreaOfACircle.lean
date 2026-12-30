@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Freek № 9: The Area of a Circle
 
@@ -73,7 +70,7 @@ theorem disc_eq_regionBetween :
   ext p
   simp only [disc, regionBetween, mem_ofPred_eq, mem_Ioo, mem_Ioc]
   constructor <;> intro h
-  · cases abs_lt_of_sq_lt_sq' (lt_of_add_lt_of_nonneg_left h (sq_nonneg p.2)) r.property with
+  · cases abs_lt_of_sq_lt_sq' (lt_of_add_lt_of_nonneg_left h (sq_nonneg p.2)) r.val_nonneg with
     | intro left right =>
       rw [add_comm, ← lt_sub_iff_add_lt] at h
       exact ⟨⟨left, right.le⟩, sq_lt.mp h⟩
@@ -84,7 +81,7 @@ theorem disc_eq_regionBetween :
 theorem measurableSet_disc : MeasurableSet (disc r) := by
   apply measurableSet_lt <;> fun_prop
 
-/-- **Area of a Circle**: The area of a disc with radius `r` is `π * r ^ 2`. -/
+/-- *Area of a Circle*: The area of a disc with radius `r` is `π * r ^ 2`. -/
 theorem area_disc : volume (disc r) = NNReal.pi * r ^ 2 := by
   let f x := sqrt (r ^ 2 - x ^ 2)
   let F x := (r : ℝ) ^ 2 * arcsin (r⁻¹ * x) + x * sqrt (r ^ 2 - x ^ 2)
@@ -129,7 +126,7 @@ theorem area_disc : volume (disc r) = NNReal.pi * r ^ 2 := by
     · nlinarith
   calc
     ∫ x in -r..r, 2 * f x = F r - F (-r) :=
-      integral_eq_sub_of_hasDerivAt_of_le (neg_le_self r.property) (by fun_prop) hderiv
+      integral_eq_sub_of_hasDerivAt_of_le (neg_le_self r.val_nonneg) (by fun_prop) hderiv
         (ContinuousOn.intervalIntegrable (by fun_prop))
     _ = NNReal.pi * (r : ℝ) ^ 2 := by
       norm_num [F, inv_mul_cancel₀ hlt.ne', ← mul_div_assoc, mul_comm π]

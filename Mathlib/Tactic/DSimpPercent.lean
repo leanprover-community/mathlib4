@@ -9,9 +9,6 @@ public import Mathlib.Init
 
 meta import Lean.Elab.Tactic.Simp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `dsimp%` term elaborator
 

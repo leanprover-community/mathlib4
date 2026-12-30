@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.NumberField.FiniteAdeleRing
 public import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The adele ring of a number field
 

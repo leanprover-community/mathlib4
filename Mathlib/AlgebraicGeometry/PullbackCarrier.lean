@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 
 import Mathlib.Algebra.Category.Ring.LinearAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Underlying topological space of fibre product of schemes
 
@@ -231,7 +228,7 @@ lemma SpecTensorTo_SpecOfPoint (t : ↑(pullback f g)) :
 lemma tensorCongr_SpecTensorTo {T T' : Triplet f g} (h : T = T') :
     Spec.map (Triplet.tensorCongr h).hom ≫ T.SpecTensorTo = T'.SpecTensorTo := by
   subst h
-  simp only [Triplet.tensorCongr_refl, Iso.refl_hom, Spec.map_id, Category.id_comp]
+  simp
 
 lemma Triplet.Spec_ofPointTensor_SpecTensorTo (T : Triplet f g) (p : Spec T.tensor) :
     Spec.map (Hom.residueFieldMap T.SpecTensorTo p) ≫
@@ -252,8 +249,8 @@ lemma carrierEquiv_eq_iff {T₁ T₂ : Σ T : Triplet f g, Spec T.tensor} :
   constructor
   · rintro rfl
     simp
-  · obtain ⟨T, _⟩ := T₁
-    obtain ⟨T', _⟩ := T₂
+  · obtain ⟨T, -⟩ := T₁
+    obtain ⟨T', -⟩ := T₂
     rintro ⟨rfl : T = T', e⟩
     simpa [e]
 
@@ -311,7 +308,7 @@ lemma _root_.AlgebraicGeometry.Scheme.isEmpty_pullback_iff {f : X ⟶ S} {g : Y 
   refine ⟨?_, Scheme.isEmpty_pullback f g⟩
   rw [Set.disjoint_iff_forall_ne]
   contrapose!
-  rintro ⟨_, ⟨x, rfl⟩, _, ⟨y, rfl⟩, e⟩
+  rintro ⟨-, ⟨x, rfl⟩, -, ⟨y, rfl⟩, e⟩
   obtain ⟨z, -⟩ := exists_preimage_pullback x y e
   exact ⟨z⟩
 
@@ -372,7 +369,7 @@ lemma range_map {X' Y' S' : Scheme.{u}} (f' : X' ⟶ S') (g' : Y' ⟶ S') (i₁ 
     obtain ⟨w₂, hw₂⟩ := T₂.exists_preimage
     let T : Triplet (pullback.fst (pullback.fst f' g') i₁) (pullback.fst (pullback.snd f' g') i₂) :=
       Triplet.mk' w₁ w₂ <| by simp [hw₁.left, hw₂.left, T₁, T₂]
-    obtain ⟨t, _, ht₂⟩ := T.exists_preimage
+    obtain ⟨t, -, ht₂⟩ := T.exists_preimage
     use (pullbackFstFstIso f g f' g' i₁ i₂ i₃ e₁ e₂).hom t
     rw [pullback_map_eq_pullbackFstFstIso_inv, ← Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
     simp [ht₂, T, hw₂.left, T₂]
@@ -433,20 +430,18 @@ end Scheme
 
 namespace Surjective
 
-instance : MorphismProperty.IsStableUnderBaseChange @Surjective := by
+instance : MorphismProperty.IsStableUnderBaseChange surjective := by
   refine .mk' ?_
   introv hg
   simp only [surjective_iff, ← Set.range_eq_univ, Scheme.Pullback.range_fst] at hg ⊢
   rw [hg, Set.preimage_univ]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [Surjective g] :
     Surjective (pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ inferInstance
+  surjective.pullback_fst _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [Surjective f] :
     Surjective (pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  surjective.pullback_snd _ _ inferInstance
 
 end AlgebraicGeometry.Surjective

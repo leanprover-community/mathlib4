@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Euclidean.Sphere.Power
 
 import Mathlib.Geometry.Euclidean.Triangle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ptolemy's theorem
 
@@ -56,7 +53,7 @@ namespace EuclideanGeometry
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {P : Type*} [MetricSpace P] [NormedAddTorsor V P]
 
-/-- **Ptolemy’s Theorem**. -/
+/-- *Ptolemy’s Theorem*. -/
 theorem mul_dist_add_mul_dist_eq_mul_dist_of_cospherical {a b c d p : P}
     (h : Cospherical ({a, b, c, d} : Set P)) (hapc : ∠ a p c = π) (hbpd : ∠ b p d = π) :
     dist a b * dist c d + dist b c * dist d a = dist a c * dist b d := by

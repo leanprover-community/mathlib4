@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.RingHom.OpenImmersion
 
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local isomorphisms
 
@@ -138,8 +135,6 @@ lemma trans [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     have (i : ι) : IsStandardOpenImmersion R (T'' i.1 i.2) :=
       have : IsScalarTower R (Localization.Away i.1.val) (T' i.1.val) :=
         IsScalarTower.to₁₃₄ _ S _ _
-      have : IsStandardOpenImmersion (Localization.Away i.1.val) (T'' i.1.val i.2.val) :=
-        i.2.property
       have : IsStandardOpenImmersion R (Localization.Away i.1.val) := i.1.property
       .trans _ (Localization.Away i.1.val) _
     exact .of_span_range_eq_top _ h fun i : ι ↦ T'' i.1 i.2
@@ -178,7 +173,7 @@ lemma iff_of_algEquiv [Algebra R T] (e : S ≃ₐ[R] T) : IsLocalIso R S ↔ IsL
 
 instance [Algebra R T] [IsLocalIso R S] : IsLocalIso T (T ⊗[R] S) := by
   rw [iff_span_isStandardOpenImmersion_eq_top, _root_.eq_top_iff,
-    ← Ideal.map_top (RingHomClass.toRingHom Algebra.TensorProduct.includeRight),
+    ← Ideal.map_top Algebra.TensorProduct.includeRight.toRingHom,
     ← span_isStandardOpenImmersion_eq_top R S,
     Ideal.map_le_iff_le_comap, Ideal.span_le]
   intro g hg

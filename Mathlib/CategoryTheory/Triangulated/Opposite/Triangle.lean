@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Triangulated.Basic
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangles in the opposite category of a (pre)triangulated category
 
@@ -98,7 +95,7 @@ noncomputable def counitIso : inverse C ⋙ functor C ≅ 𝟭 _ :=
         ← opShiftFunctorEquivalence_counitIso_inv_naturality_assoc,
         opShiftFunctorEquivalence_counitIso_inv_app_shift, ← Functor.map_comp,
         Iso.hom_inv_id_app, Functor.map_id]
-      simp only [Functor.id_obj, comp_id])
+      simp)
     (by cat_disch)
 
 end TriangleOpEquivalence

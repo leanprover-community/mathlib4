@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.PushoutProduct
 
 import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lifting properties and pushout-products / pullback-homs
 

@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Horns as colimits
 
@@ -193,7 +190,7 @@ namespace IsCompatible
 
 lemma of_hom {i : Fin (n + 2)} (g : (Λ[n + 1, i] : SSet) ⟶ X) :
     horn.IsCompatible (fun j hj ↦ horn.ι i j hj ≫ g) := by
-  obtain _ | n := n
+  obtain - | n := n
   · simp
   · simp only [isCompatible_iff, ← Category.assoc]
     intro j k hj hk hjk

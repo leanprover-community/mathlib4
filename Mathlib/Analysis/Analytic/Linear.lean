@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Analytic.CPolynomialDef
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear functions are analytic
 
@@ -60,6 +57,7 @@ protected theorem hasFPowerSeriesAt (f : E →L[𝕜] F) (x : E) :
 protected theorem cpolynomialAt (f : E →L[𝕜] F) (x : E) : CPolynomialAt 𝕜 f x :=
   (f.hasFiniteFPowerSeriesOnBall x).cpolynomialAt
 
+@[fun_prop]
 protected theorem analyticAt (f : E →L[𝕜] F) (x : E) : AnalyticAt 𝕜 f x :=
   (f.hasFPowerSeriesAt x).analyticAt
 

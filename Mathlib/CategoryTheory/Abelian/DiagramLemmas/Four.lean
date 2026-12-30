@@ -1,16 +1,13 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Joël Riou
+Authors: Julia Himmel, Joël Riou
 -/
 module
 
 public import Mathlib.Algebra.Homology.ExactSequence
 
 import Mathlib.CategoryTheory.Abelian.Refinements
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The four and five lemmas
