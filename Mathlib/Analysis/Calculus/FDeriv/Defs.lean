@@ -5,7 +5,9 @@ Authors: Jeremy Avigad, Sébastien Gouëzel, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Asymptotics.TVS
+public import Mathlib.Analysis.LocallyConvex.Asymptotics
+
+import Mathlib.Analysis.Asymptotics.Basic
 
 /-!
 # The Fréchet derivative: definition
@@ -209,6 +211,33 @@ theorem fderivWithin_univ : fderivWithin 𝕜 f univ = fderiv 𝕜 f := by
 
 end TVS
 
+namespace WithSeminorms
+
+variable {ι E F : Type*}
+  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  {f : E → F} {f' : E →L[𝕜] F} {s : Set E} {x : E} {p : SeminormFamily 𝕜 F ι}
+
+theorem hasFDerivAtFilter_iff_isLittleO {L : Filter (E × E)} (hp : WithSeminorms p) :
+    HasFDerivAtFilter f f' L ↔
+      ∀ i, (fun x => p i (f x.1 - f x.2 - f' (x.1 - x.2))) =o[L] fun x => x.1 - x.2 := by
+  simp [hasFDerivAtFilter_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
+
+theorem hasFDerivAt_iff_isLittleO (hp : WithSeminorms p) : HasFDerivAt f f' x ↔
+    ∀ i, (fun x' ↦ p i (f x' - f x - f' (x' - x))) =o[𝓝 x] fun x' ↦ x' - x := by
+  simp [hasFDerivAt_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
+
+theorem hasFDerivWithinAt_iff_isLittleO (hp : WithSeminorms p) :
+    HasFDerivWithinAt f f' s x ↔
+      ∀ i, (fun x' ↦ p i (f x' - f x - f' (x' - x))) =o[𝓝[s] x] fun x' ↦ x' - x := by
+  simp [hasFDerivWithinAt_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
+
+theorem hasStrictFDerivAt_iff_isLittleO (hp : WithSeminorms p) : HasStrictFDerivAt f f' x ↔
+    ∀ i, (fun y ↦ p i (f y.1 - f y.2 - f' (y.1 - y.2))) =o[𝓝 (x, x)] fun y ↦ y.1 - y.2 := by
+  simp [hasStrictFDerivAt_iff_isLittleOTVS, hp.isLittleOTVS_iff_norm_right, Function.comp_def]
+
+end WithSeminorms
+
 section Normed
 /-!
 ## Reformulations for seminormed spaces
@@ -219,21 +248,21 @@ variable {F : Type*} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {f : E → F} {f' : E →L[𝕜] F} {s : Set E} {x : E}
 
 theorem hasFDerivAtFilter_iff_isLittleO {L : Filter (E × E)} :
-    HasFDerivAtFilter f f' L ↔ (fun p => f p.1 - f p.2 - f' (p.1 - p.2)) =o[L] fun p => p.1 - p.2 :=
+    HasFDerivAtFilter f f' L ↔ (fun p => f p.1 - f p.2 - f' (p.1 - p.2)) =o[L] fun p ↦ p.1 - p.2 :=
   (hasFDerivAtFilter_iff_isLittleOTVS ..).trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasFDerivAtFilter.isLittleO, HasFDerivAtFilter.of_isLittleO⟩ :=
   hasFDerivAtFilter_iff_isLittleO
 
 theorem hasFDerivAt_iff_isLittleO :
-    HasFDerivAt f f' x ↔ (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝 x] (fun x' ↦ x' - x) :=
+    HasFDerivAt f f' x ↔ (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝 x] fun x' ↦ x' - x :=
   hasFDerivAt_iff_isLittleOTVS.trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasFDerivAt.isLittleO, HasFDerivAt.of_isLittleO⟩ := hasFDerivAt_iff_isLittleO
 
 theorem hasFDerivWithinAt_iff_isLittleO :
     HasFDerivWithinAt f f' s x ↔
-      (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝[s] x] (fun x' ↦ x' - x) :=
+      (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝓝[s] x] fun x' ↦ x' - x :=
   hasFDerivWithinAt_iff_isLittleOTVS.trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasFDerivWithinAt.isLittleO, HasFDerivWithinAt.of_isLittleO⟩ :=
@@ -241,7 +270,7 @@ alias ⟨HasFDerivWithinAt.isLittleO, HasFDerivWithinAt.of_isLittleO⟩ :=
 
 theorem hasStrictFDerivAt_iff_isLittleO :
     HasStrictFDerivAt f f' x ↔
-      (fun p : E × E => f p.1 - f p.2 - f' (p.1 - p.2)) =o[𝓝 (x, x)] fun p : E × E => p.1 - p.2 :=
+      (fun p : E × E => f p.1 - f p.2 - f' (p.1 - p.2)) =o[𝓝 (x, x)] fun p ↦ p.1 - p.2 :=
   (hasStrictFDerivAt_iff_isLittleOTVS ..).trans isLittleOTVS_iff_isLittleO
 
 alias ⟨HasStrictFDerivAt.isLittleO, HasStrictFDerivAt.of_isLittleO⟩ :=
