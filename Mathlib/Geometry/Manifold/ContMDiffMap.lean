@@ -45,8 +45,6 @@ scoped[Manifold] notation "C^" n "⟮" I ", " M "; " I' ", " M' "⟯" => ContMDi
 scoped[Manifold]
   notation "C^" n "⟮" I ", " M "; " k "⟯" => ContMDiffMap I (modelWithCornersSelf k k) M k n
 
-open scoped Manifold ContDiff
-
 namespace ContMDiffMap
 
 variable {M} {M'} {n}

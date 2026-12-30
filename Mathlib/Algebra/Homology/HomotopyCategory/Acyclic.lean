@@ -25,7 +25,7 @@ consists of morphisms whose cone belongs to the triangulated subcategory
 
 universe v u
 
-open CategoryTheory Limits Pretriangulated
+open CategoryTheory Limits
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 

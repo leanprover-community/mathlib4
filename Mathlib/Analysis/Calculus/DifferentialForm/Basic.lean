@@ -47,7 +47,7 @@ where $`\widehat{v_i}` means that we omit this element of the tuple, see `extDer
 
 @[expose] public section
 
-open Filter ContinuousAlternatingMap Set
+open ContinuousAlternatingMap Set
 open scoped Topology
 
 variable {𝕜 E F G : Type*}

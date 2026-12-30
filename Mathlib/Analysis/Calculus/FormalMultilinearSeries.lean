@@ -28,7 +28,7 @@ multilinear, formal series
 
 noncomputable section
 
-open Set Fin
+open Set
 
 universe u u' v w x y
 variable {𝕜 : Type u} {𝕜' : Type u'} {E : Type v} {F : Type w} {G : Type x} {H : Type y}
@@ -323,7 +323,7 @@ theorem mkPiRing_coeff_eq (p : FormalMultilinearSeries 𝕜 𝕜 E) (n : ℕ) :
 @[simp]
 theorem apply_eq_prod_smul_coeff : p n y = (∏ i, y i) • p.coeff n := by
   convert! (p n).toMultilinearMap.map_smul_univ y 1
-  simp only [Pi.one_apply, smul_eq_mul, mul_one]
+  simp
 
 theorem coeff_eq_zero : p.coeff n = 0 ↔ p n = 0 := by
   rw [← mkPiRing_coeff_eq p, ContinuousMultilinearMap.mkPiRing_eq_zero_iff]

@@ -30,7 +30,7 @@ public section
 
 open Filter Set TopologicalSpace Topology
 
-/-- A topological space is **Alexandrov-discrete** or **finitely generated** if the intersection of
+/-- A topological space is *Alexandrov-discrete* or *finitely generated* if the intersection of
 a family of open sets is open. -/
 @[mk_iff, pibase topology P000090]
 class AlexandrovDiscrete (X : Type*) [TopologicalSpace X] : Prop where
@@ -206,7 +206,7 @@ instance AlexandrovDiscrete.toFirstCountable : FirstCountableTopology X where
 
 instance AlexandrovDiscrete.toLocallyCompactSpace : LocallyCompactSpace X where
   local_compact_nhds a _U hU := ⟨nhdsKer {a},
-    isOpen_nhdsKer.mem_nhds <| subset_nhdsKer <| mem_singleton _,
+    isOpen_nhdsKer.mem_nhds <| subset_nhdsKer <| mem_singleton_self _,
       nhdsKer_singleton_subset_iff_mem_nhds.2 hU, isCompact_singleton.nhdsKer⟩
 
 instance Subtype.instAlexandrovDiscrete {p : X → Prop} : AlexandrovDiscrete {a // p a} :=

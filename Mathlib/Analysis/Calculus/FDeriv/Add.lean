@@ -25,7 +25,7 @@ This file contains the usual formulas (and existence assertions) for the derivat
 
 public section
 
-open Filter Asymptotics ContinuousLinearMap
+open Filter Asymptotics
 
 section
 

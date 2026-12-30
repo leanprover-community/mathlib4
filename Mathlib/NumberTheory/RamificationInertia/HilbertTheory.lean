@@ -63,7 +63,8 @@ namespace Ideal
 variable {B : Type*} [CommRing B] (G : Type*) [Group G] [MulSemiringAction G B]
   (P : Ideal B) (R : Type*) [CommRing R] [Algebra R B]
 
-open MulAction Pointwise
+open MulAction
+open scoped Pointwise
 
 section basic
 
@@ -256,7 +257,6 @@ include G P p in
 /-- The inertia degree of `𝓟` over `A` equals `1`. -/
 theorem inertiaDeg_eq_one : 𝓟.inertiaDeg A = 1 := by
   have := IsGaloisGroup.finite G A B
-  have : Module.Finite R B := Module.Finite.right A R B
   have := 𝓟.inertiaDeg_tower (R := A) P
   rwa [inertiaDeg_eq G P R p, p.inertiaDegIn_eq_inertiaDeg P G,
     right_eq_mul₀ (P.inertiaDeg_pos A).ne'] at this
@@ -272,7 +272,8 @@ section deprecated
 variable (A K L : Type*) {B : Type*} [Field K] [Field L] [Algebra K L] [CommRing A] [CommRing B]
   [Algebra A B] (p : Ideal A) (P : Ideal B) [P.LiesOver p]
 
-open MulAction Pointwise Ideal
+open MulAction Ideal
+open scoped Pointwise
 
 section basic
 
@@ -349,7 +350,7 @@ theorem IsDecompositionField.of_isGaloisGroup [h : IsGaloisGroup (stabilizer G P
   · refine (stabilizerEquiv _ (IsGaloisGroup.mulEquivAlgEquiv G K L) fun _ _ ↦ ?_).symm
     apply FaithfulSMul.algebraMap_injective B L
     simp [algebraMap.smul']
-  · obtain ⟨y, z, _, rfl⟩ := IsFractionRing.div_surjective B x
+  · obtain ⟨y, z, -, rfl⟩ := IsFractionRing.div_surjective B x
     simp_rw [smul_div₀', subgroup_smul_def, ← algebraMap.smul', ← subgroup_smul_def,
       stabilizerEquiv_symm_apply_smul]
 
@@ -364,7 +365,7 @@ theorem IsInertiaField.of_isGaloisGroup [h : IsGaloisGroup (inertia G P) E L] :
   · refine (inertiaEquiv _ (IsGaloisGroup.mulEquivAlgEquiv G K L) fun _ _ ↦ ?_).symm
     apply FaithfulSMul.algebraMap_injective B L
     simp [algebraMap.smul']
-  · obtain ⟨y, z, _, rfl⟩ := IsFractionRing.div_surjective B x
+  · obtain ⟨y, z, -, rfl⟩ := IsFractionRing.div_surjective B x
     simp_rw [smul_div₀', subgroup_smul_def, ← algebraMap.smul', ← subgroup_smul_def,
       inertiaEquiv_symm_apply_smul]
 

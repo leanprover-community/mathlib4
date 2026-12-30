@@ -20,8 +20,7 @@ and most of the lemmas follow from the corresponding lemmas about `ContinuousMul
 
 @[expose] public section
 
-open Bornology Function Set Topology
-open scoped UniformConvergence Filter
+open Bornology Set Topology
 
 namespace ContinuousAlternatingMap
 

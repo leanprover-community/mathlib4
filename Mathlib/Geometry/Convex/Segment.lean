@@ -25,8 +25,6 @@ contrast to `Set.Ico` and `Set.Ioc`. See also `Ioo_insert_left` and `Ioo_insert_
 
 namespace Convexity
 
-open Convexity Function
-
 @[expose] public section
 
 section Semiring

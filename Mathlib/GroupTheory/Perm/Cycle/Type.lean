@@ -39,8 +39,7 @@ open scoped Finset
 
 namespace Equiv.Perm
 
-open List (Vector)
-open Equiv List Multiset
+open List Multiset
 
 variable {α : Type*} [Fintype α]
 
@@ -168,7 +167,7 @@ theorem sign_of_cycleType (f : Perm α) :
     sign f = (-1 : ℤˣ) ^ (f.cycleType.sum + Multiset.card f.cycleType) := by
   rw [sign_of_cycleType']
   induction f.cycleType using Multiset.induction_on with
-  | empty => rfl
+  | zero => rfl
   | cons a s ihs =>
     rw [Multiset.map_cons, Multiset.prod_cons, Multiset.sum_cons, Multiset.card_cons, ihs]
     simp only [pow_add, pow_one, neg_mul, mul_neg, mul_assoc, mul_one]

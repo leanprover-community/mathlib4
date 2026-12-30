@@ -31,14 +31,14 @@ derivative, differentiability, higher derivative, `C^n`, multilinear, Taylor ser
 
 @[expose] public section
 
-open scoped NNReal Nat ContDiff Pointwise
+open scoped ContDiff Pointwise
 
 universe u uE uF uG
 
 attribute [local instance 1001]
   NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
 
-open Set Fin Filter Function
+open Set Filter Function
 
 open scoped Topology
 
@@ -111,7 +111,7 @@ theorem contDiffAt_pi : ContDiffAt 𝕜 n Φ x ↔ ∀ i, ContDiffAt 𝕜 n (fun
   contDiffWithinAt_pi
 
 theorem contDiff_pi : ContDiff 𝕜 n Φ ↔ ∀ i, ContDiff 𝕜 n fun x => Φ x i := by
-  simp only [← contDiffOn_univ, contDiffOn_pi]
+  simp [← contDiffOn_univ, contDiffOn_pi]
 
 @[fun_prop]
 theorem contDiff_pi' (hΦ : ∀ i, ContDiff 𝕜 n fun x => Φ x i) : ContDiff 𝕜 n Φ :=
@@ -870,8 +870,6 @@ section AlgebraInverse
 
 variable (𝕜)
 variable {R : Type*} [NormedRing R] [NormedAlgebra 𝕜 R]
-
-open NormedRing Ring
 
 /-- In a complete normed algebra, the operation of inversion is `C^n`, for all `n`, at each
 invertible element, as it is analytic. -/

@@ -26,7 +26,7 @@ and the certificate construction `certifyDecomposition` in `Mathlib.Tactic.Echel
 
 public meta section
 
-open Lean Meta Qq
+open Lean Qq
 
 namespace Mathlib.Tactic.Echelon
 

@@ -107,7 +107,7 @@ Versions of FTC-2 under the simpler assumption that the function is `C^1` are gi
 file `Mathlib/MeasureTheory/Integral/IntervalIntegral/ContDiff.lean`.
 
 Applications to integration by parts are in the file
-`Mathlib.MeasureTheory.Integral.IntegrationByParts`.
+`Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts`.
 
 ### `intervalIntegral.FTCFilter` class
 
@@ -548,7 +548,7 @@ theorem integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae_left
   simpa only [integral_const, smul_eq_mul, mul_one] using!
     measure_integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae_left hab hmeas hf hu hv
 
-open ContinuousLinearMap (fst snd smulRight smulRight_apply coe_fst' coe_snd' map_sub)
+open ContinuousLinearMap (fst snd)
 
 /-!
 ### Strict differentiability

@@ -34,7 +34,8 @@ infinite series, absolute convergence, normed group
 
 public section
 
-open ENNReal NNReal
+open ENNReal
+open scoped NNReal
 
 open scoped Topology
 
@@ -75,7 +76,7 @@ theorem cauchySeq_finset_of_norm_bounded {f : ι → E} {g : ι → ℝ} (hg : S
     (h : ∀ i, ‖f i‖ ≤ g i) : CauchySeq fun s : Finset ι => ∑ i ∈ s, f i :=
   cauchySeq_finset_of_norm_bounded_eventually hg <| Eventually.of_forall h
 
-/-- A version of the **direct comparison test** for conditionally convergent series.
+/-- A version of the *direct comparison test* for conditionally convergent series.
 See `cauchySeq_finset_of_norm_bounded` for the same statement about absolutely convergent ones. -/
 theorem cauchySeq_range_of_norm_bounded {f : ℕ → E} {g : ℕ → ℝ}
     (hg : CauchySeq fun n => ∑ i ∈ range n, g i) (hf : ∀ i, ‖f i‖ ≤ g i) :

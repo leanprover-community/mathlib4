@@ -14,7 +14,7 @@ public import Mathlib.Topology.Separation.Regular
 
 public section
 
-open Set Topology.IsUpperSet
+open Set
 
 instance (priority := low) {X : Type*}
     [TopologicalSpace X] [LinearOrder X] [Topology.IsUpperSet X] : CompletelyNormalSpace X where

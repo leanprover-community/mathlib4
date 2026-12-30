@@ -85,7 +85,7 @@ distributions
 @[expose] public section
 
 open TopologicalSpace Set Function UniformSpace WithSeminorms
-open scoped BoundedContinuousFunction Topology NNReal ContDiff
+open scoped BoundedContinuousFunction ContDiff
 
 variable (𝕜 E F F' : Type*) [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -601,7 +601,7 @@ lemma isUniformEmbedding_pi_structureMapCLM :
       Pi.uniformSpace_eq, comap_iInf, ← comap_comap]
     rfl
 
-/-- The **universal property** of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
+/-- The *universal property* of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
 is continuous if and only if its composition with each structure map
 `structureMapCLM ℝ n i : 𝓓^{n}_{K}(E, F) → (E →ᵇ (E [×i]→L[ℝ] F))` is continuous.
 
@@ -613,7 +613,7 @@ theorem continuous_iff_comp {X} [TopologicalSpace X] (φ : X → 𝓓^{n}_{K}(E,
     Continuous φ ↔ ∀ i, Continuous (structureMapCLM ℝ n i ∘ φ) := by
   simp [continuous_iInf_rng, continuous_induced_rng, structureMapCLM]
 
-/-- The **universal property** of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
+/-- The *universal property* of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
 is continuous if and only if its composition with the structure map
 `structureMapCLM ℝ n i : 𝓓^{n}_{K}(E, F) → (E →ᵇ (E [×i]→L[ℝ] F))` is continuous for each
 `i ≤ n`. -/
@@ -1054,14 +1054,12 @@ section Multiplication
 
 section bilin
 
-open ContDiffMapSupportedIn
-
 variable {𝕜} {F₁ F₂ F₃ G : Type*} [NormedAlgebra ℝ 𝕜]
   [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedSpace ℝ F₁]
   [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] [NormedSpace ℝ F₂]
   [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] [NormedSpace ℝ F₃]
 
-open ContinuousLinearMap Finset
+open Finset
 
 /-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_{K}(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function.
@@ -1075,7 +1073,7 @@ where finally
   case hadd | hsmul => intros; simp
   case hsmooth =>
     exact (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
-  case hsupp => simp only [φ.zero_on_compl hx, Pi.zero_apply, map_zero, zero_apply]
+  case hsupp => simp [φ.zero_on_compl hx]
   case hbound =>
     have hcont : Continuous fun x ↦ (Finset.range (k + 1)).sup' Finset.nonempty_range_add_one
         (fun i ↦ ‖iteratedFDeriv ℝ i g x‖) :=

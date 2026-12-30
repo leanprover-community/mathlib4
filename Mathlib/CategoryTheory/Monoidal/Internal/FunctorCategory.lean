@@ -34,7 +34,7 @@ if the appropriate framework was available.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory MonObj ComonObj
+open CategoryTheory MonObj ComonObj
 
 namespace CategoryTheory.Monoidal
 

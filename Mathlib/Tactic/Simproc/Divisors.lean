@@ -25,7 +25,7 @@ This file implements (d)simprocs to compute various objects related to divisors:
 
 public meta section
 
-open Lean Meta Simp Qq
+open Lean Qq
 
 /-- The dsimproc `Nat.divisors_ofNat` computes the finset `Nat.divisors n` when `n` is a
 numeral. For instance, this simplifies `Nat.divisors 6` to `{1, 2, 3, 6}`. -/

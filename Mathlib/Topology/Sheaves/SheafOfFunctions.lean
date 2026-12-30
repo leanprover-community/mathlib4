@@ -34,13 +34,11 @@ Obviously there's more to do:
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opens
+open TopologicalSpace
 
 noncomputable section
 
 variable (X : TopCat)
-
-open TopCat
 
 namespace TopCat.Presheaf
 

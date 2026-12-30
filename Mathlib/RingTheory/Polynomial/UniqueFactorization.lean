@@ -26,8 +26,6 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 noncomputable section
 
-open Polynomial
-
 universe u v
 
 namespace Polynomial

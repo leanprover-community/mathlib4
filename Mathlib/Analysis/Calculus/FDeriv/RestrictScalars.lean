@@ -19,8 +19,6 @@ the scalar restriction of a linear map.
 
 public section
 
-open Filter ContinuousLinearMap Set
-
 section RestrictScalars
 
 /-!

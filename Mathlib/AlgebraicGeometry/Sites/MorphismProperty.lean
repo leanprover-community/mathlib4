@@ -21,7 +21,7 @@ by jointly surjective families of morphisms satisfying `P`.
 
 universe v u
 
-open CategoryTheory MorphismProperty Limits
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 

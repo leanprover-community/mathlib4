@@ -17,8 +17,6 @@ fully faithful functor `F : C ⥤ D`.
 @[expose] public section
 namespace CategoryTheory
 
-open Limits
-
 universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} [Category.{v₁} C]
