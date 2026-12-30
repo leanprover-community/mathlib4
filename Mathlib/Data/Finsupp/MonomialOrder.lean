@@ -174,6 +174,7 @@ end MonomialOrder
 
 section Lex
 
+open Lex
 open scoped MonomialOrder
 
 -- The linear order on `Finsupp`s obtained by the lexicographic ordering. -/

@@ -67,6 +67,8 @@ variable {α β : Type*}
 
 namespace Finset
 
+open Colex
+
 namespace Colex
 section PartialOrder
 variable [PartialOrder α] [PartialOrder β] {f : α → β} {𝒜 𝒜₁ 𝒜₂ : Finset (Finset α)}
