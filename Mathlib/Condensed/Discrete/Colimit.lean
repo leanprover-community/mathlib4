@@ -53,8 +53,7 @@ noncomputable def isColimitLocallyConstantPresheaf (hc : IsLimit c) [∀ i, Epi 
     refine ⟨⟨k⟩, ki.op, kj.op, ?_⟩
     apply LocallyConstant.comap_injective (c.π.app k).hom.hom
       ((Profinite.epi_iff_surjective _).mp inferInstance)
-    rw [← c.w ki, ← c.w kj] at h
-    exact h
+    simpa [LocallyConstant.comap_comap, ← c.w ki, ← c.w kj] using h
 
 @[simp]
 lemma isColimitLocallyConstantPresheaf_desc_apply (hc : IsLimit c) [∀ i, Epi (c.π.app i)]
@@ -332,8 +331,7 @@ noncomputable def isColimitLocallyConstantPresheaf (hc : IsLimit c) [∀ i, Epi 
     refine ⟨⟨k⟩, ki.op, kj.op, ?_⟩
     apply LocallyConstant.comap_injective (c.π.app k).hom.hom
       ((LightProfinite.epi_iff_surjective _).mp inferInstance)
-    rw [← c.w ki, ← c.w kj] at h
-    exact h
+    simpa [LocallyConstant.comap_comap, ← c.w ki, ← c.w kj] using h
 
 @[simp]
 lemma isColimitLocallyConstantPresheaf_desc_apply (hc : IsLimit c) [∀ i, Epi (c.π.app i)]
