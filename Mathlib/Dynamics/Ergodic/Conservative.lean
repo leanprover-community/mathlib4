@@ -10,7 +10,7 @@ public import Mathlib.Dynamics.Ergodic.RecurrentSet
 import Mathlib.Combinatorics.Pigeonhole
 
 /-!
-# Measure-theoretic recurrence and conservative systems
+# Conservative systems
 In this file we define `f : α → α` to be a _conservative_ system w.r.t. a measure `μ` if `f` is
 non-singular (`MeasureTheory.QuasiMeasurePreserving`) and every measureable subset `s` is recurrent
 for `μ`, i.e. `μ`-a.e. point `x ∈ s` returns back to `s` after some number of iterations of `f`.
@@ -184,7 +184,9 @@ protected theorem iterate (hf : Conservative f μ) (n : ℕ) : Conservative f^[n
   · rwa [← f.iterate_mul, this, ← f.iterate_add_apply, tsub_add_cancel_of_le]
     exact hkl.le
 
-open TopologicalSpace Topology
+open TopologicalSpace
+
+open scoped Topology
 
 /-- Poincaré recurrence theorem. Let `f : α → α` be a conservative dynamical system on a topological
 space with second countable topology and measurable open sets. Then almost every point `x : α`
