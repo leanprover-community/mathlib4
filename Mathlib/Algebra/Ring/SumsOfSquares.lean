@@ -238,8 +238,7 @@ theorem IsSumSq.nonneg {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrdered
 theorem isSumSq_iff_eq_sum_mul_self [AddCommMonoid R] [Mul R] {ι : Type*} [Infinite ι] {a : R} :
     IsSumSq a ↔ ∃ I : Finset ι, ∃ b : ι → R, a = ∑ i ∈ I, b i * b i := by
   classical
-  refine ⟨?_, fun ⟨I, b, hb⟩ ↦ by simp [hb]⟩
-  intro hx
+  refine ⟨fun hx ↦ ?_, fun ⟨I, b, hb⟩ ↦ by simp [hb]⟩
   induction hx with
   | zero => exact ⟨∅, by simp⟩
   | sq_add c hs hd =>
