@@ -243,6 +243,9 @@ lemma sqrt_of_not_nonneg {a : A} (ha : ¬0 ≤ a) : sqrt a = 0 :=
 @[simp]
 lemma sqrt_zero : sqrt (0 : A) = 0 := by simp [sqrt]
 
+@[simp] lemma sqrt_star (a : A) : CFC.sqrt (star a) = CFC.sqrt a := by
+  if ha : 0 ≤ a then rw [ha.star_eq] else rw [sqrt_of_not_nonneg ha, sqrt_of_not_nonneg (by simpa)]
+
 variable [IsSemitopologicalRing A] [T2Space A]
 
 @[simp]

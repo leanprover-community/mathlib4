@@ -143,13 +143,13 @@ lemma IsCompactElement.exists_le_finsetSup_of_le_isLUB {α : Type*} [Semilattice
     ∃ t : Finset α, ↑t ⊆ s ∧ k ≤ t.sup id := by
   classical
   have hdir : DirectedOn (· ≤ ·) {x | ∃ t : Finset α, ↑t ⊆ s ∧ x = t.sup id} := by
-    rintro _ ⟨t, ht, rfl⟩ _ ⟨t', ht', rfl⟩
+    rintro - ⟨t, ht, rfl⟩ - ⟨t', ht', rfl⟩
     use (t ∪ t').sup id
     grind
   specialize hk {x | ∃ t : Finset α, ↑t ⊆ s ∧ x = t.sup id} u ⟨⊥, ∅, by simp⟩ hdir
   simp only [Set.mem_ofPred_eq, ↓existsAndEq, and_true] at hk
   refine hk ⟨?_, ?_⟩ hle
-  · rintro _ ⟨t, ht, rfl⟩
+  · rintro - ⟨t, ht, rfl⟩
     exact Finset.sup_le fun x hx => hu.1 (ht hx)
   · intro u' hu'
     refine hu.2 (upperBounds_mono_set ?_ hu')
@@ -510,7 +510,7 @@ theorem sSupIndep_iff_finite {s : Set α} :
     classical
       have h' := (h (insert a t) ?_ (t.mem_insert_self a)).eq_bot
       · rwa [Finset.coe_insert, Set.insert_sdiff_self_of_notMem] at h'
-        exact fun con => ((Set.mem_sdiff a).1 (ht con)).2 (Set.mem_singleton a)
+        exact fun con => ((Set.mem_sdiff a).1 (ht con)).2 (mem_singleton_self a)
       · rw [Finset.coe_insert, Set.insert_subset_iff]
         exact ⟨ha, Set.Subset.trans ht sdiff_subset⟩⟩
 
@@ -553,7 +553,7 @@ theorem sSupIndep_iUnion_of_directed {η : Type*} {s : η → Set α}
     obtain ⟨i, hi⟩ := hs.finset_le fi.toFinset
     exact (h i).mono
         (Set.Subset.trans hI <| Set.iUnion₂_subset fun j hj => hi j (fi.mem_toFinset.2 hj))
-  · rintro a ⟨_, ⟨i, _⟩, _⟩
+  · rintro a ⟨-, ⟨i, -⟩, -⟩
     exfalso
     exact hη ⟨i⟩
 
@@ -667,7 +667,7 @@ theorem iSupIndep.iInf {ι : Type*} {κ : ι → Type*} (f : (i : ι) → κ i �
       refine Finset.SupIndep.biUnion ?_ (by grind)
       apply ((h_indep i).supIndep' _).mono
       simp_rw [Finset.sup_le_iff, Finset.mem_filter, and_imp]
-      rintro _ _ _ _ rfl
+      rintro - - - - rfl
       exact iInf_le _ _
 
 instance (priority := 100) isAtomic_of_complementedLattice [ComplementedLattice α] : IsAtomic α :=
@@ -728,7 +728,7 @@ theorem exists_sSupIndep_disjoint_sSup_atoms (b c : α) (hbc : b ≤ c)
         fun _ => Set.subset_sUnion_of_mem⟩
   swap
   · rw [sSup_sUnion, ← sSup_image, DirectedOn.disjoint_sSup_right]
-    · rintro _ ⟨s, hs, rfl⟩
+    · rintro - ⟨s, hs, rfl⟩
       exact (hc1 hs).2.1
     · rw [directedOn_image]
       exact hc2.directedOn.mono @fun s t => sSup_le_sSup
@@ -745,12 +745,12 @@ theorem exists_sSupIndep_disjoint_sSup_atoms (b c : α) (hbc : b ≤ c)
   rw [← disjoint_iff] at con
   have a_dis_Sup_s : Disjoint a (sSup s) := con.mono_right le_sup_right
   rw [s_max ⟨fun x hx => ?_, ?_, fun x hx => ?_⟩ Set.subset_union_left]
-  · exact Set.mem_union_right _ (Set.mem_singleton _)
+  · exact Set.mem_union_right _ (mem_singleton_self _)
   · rw [sSup_union, sSup_singleton]
     exact b_inf_Sup_s.disjoint_sup_right_of_disjoint_sup_left con.symm
   · rw [Set.mem_union, Set.mem_singleton_iff] at hx
     obtain rfl | xa := eq_or_ne x a
-    · simp only [Set.mem_singleton, Set.insert_sdiff_of_mem, Set.union_singleton]
+    · simp only [mem_singleton_self, Set.insert_sdiff_of_mem, Set.union_singleton]
       exact con.mono_right ((sSup_le_sSup Set.sdiff_subset).trans le_sup_right)
     · have h : (s ∪ {a}) \ {x} = s \ {x} ∪ {a} := by
         simp only [Set.union_singleton]

@@ -157,7 +157,7 @@ variable {i f}
 theorem chain_linearPMap_of_chain_extensionOf {c : Set (ExtensionOf i f)}
     (hchain : IsLEChain c) :
     IsLEChain <| (fun x : ExtensionOf i f => x.toLinearPMap) '' c := by
-  rintro _ ⟨a, a_mem, rfl⟩ _ ⟨b, b_mem, rfl⟩ ne
+  rintro - ⟨a, a_mem, rfl⟩ - ⟨b, b_mem, rfl⟩ ne
   exact hchain a_mem b_mem (ne_of_apply_ne _ ne)
 
 /-- The maximal element of every nonempty chain of `extension_of i f`. -/
@@ -165,8 +165,7 @@ def ExtensionOf.max {c : Set (ExtensionOf i f)} (hchain : IsLEChain c)
     (hnonempty : c.Nonempty) : ExtensionOf i f :=
   { LinearPMap.sSup _
       (IsChain.directedOn <| chain_linearPMap_of_chain_extensionOf hchain) with
-    le := by
-      refine le_trans hnonempty.some.le
+    le := le_trans hnonempty.some.le
         (LinearPMap.le_sSup _ <|
             (Set.mem_image _ _ _).mpr ⟨hnonempty.some, hnonempty.choose_spec, rfl⟩).1
     is_extension := fun m => by
@@ -399,7 +398,7 @@ theorem extension_property_addMonoidHom (h : Module.Baer ℤ Q)
   have ⟨g', hg'⟩ := h.extension_property f.toIntLinearMap hf g.toIntLinearMap
   ⟨g', congr($(hg').toAddMonoidHom)⟩
 
-/-- **Baer's criterion** for injective module : a Baer module is an injective module, i.e. if every
+/-- *Baer's criterion* for injective module : a Baer module is an injective module, i.e. if every
 linear map from an ideal can be extended, then the module is injective. -/
 protected theorem injective (h : Module.Baer R Q) : Module.Injective R Q where
   out X Y _ _ _ _ i hi f := by

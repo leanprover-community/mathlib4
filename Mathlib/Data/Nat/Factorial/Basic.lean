@@ -111,7 +111,7 @@ theorem factorial_eq_one : n ! = 1 ↔ n ≤ 1 := by
   · intro h
     rw [← not_lt, ← one_lt_factorial, h]
     apply lt_irrefl
-  · rintro (_ | _ | _) <;> rfl
+  · rintro (- | - | -) <;> rfl
 
 theorem factorial_inj (hn : 1 < n) : n ! = m ! ↔ n = m := by
   refine ⟨fun h => ?_, congr_arg _⟩
@@ -173,7 +173,7 @@ theorem add_factorial_le_factorial_add (i : ℕ) {n : ℕ} (n1 : 1 ≤ n) : i + 
   · exact self_le_factorial _
   exact add_factorial_succ_le_factorial_add_succ i h
 
-theorem factorial_mul_pow_sub_le_factorial {n m : ℕ} (hnm : n ≤ m) : n ! * n ^ (m - n) ≤ m ! := by
+theorem factorial_mul_pow_sub_le_factorial {n m : ℕ} (hnm : n ≤ m) : n ! * n ^ (m - n) ≤ m ! :=
   calc
     _ ≤ n ! * (n + 1) ^ (m - n) := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left n.le_succ _)
     _ ≤ _ := by simpa [hnm] using @Nat.factorial_mul_pow_le_factorial n (m - n)
@@ -480,7 +480,7 @@ lemma factorial_two_mul_le (n : ℕ) : (2 * n)! ≤ (2 * n) ^ n * n ! := by
   exact Nat.mul_le_mul_right _ (ascFactorial_le_pow_add _ _)
 
 lemma two_pow_mul_factorial_le_factorial_two_mul (n : ℕ) : 2 ^ n * n ! ≤ (2 * n)! := by
-  obtain _ | n := n
+  obtain - | n := n
   · simp
   rw [Nat.mul_comm, Nat.two_mul]
   calc

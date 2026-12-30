@@ -78,7 +78,7 @@ theorem span_eq : span (I : Set α) = I := by simp
 
 @[simp]
 theorem span_singleton_one : span ({1} : Set α) = ⊤ :=
-  (eq_top_iff_one _).2 <| subset_span <| mem_singleton _
+  (eq_top_iff_one _).2 <| subset_span <| mem_singleton_self _
 
 theorem isCompactElement_top : IsCompactElement (⊤ : Ideal α) := by
   simpa only [← span_singleton_one] using Submodule.singleton_span_isCompactElement 1

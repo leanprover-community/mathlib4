@@ -601,7 +601,7 @@ lemma isUniformEmbedding_pi_structureMapCLM :
       Pi.uniformSpace_eq, comap_iInf, ← comap_comap]
     rfl
 
-/-- The **universal property** of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
+/-- The *universal property* of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
 is continuous if and only if its composition with each structure map
 `structureMapCLM ℝ n i : 𝓓^{n}_{K}(E, F) → (E →ᵇ (E [×i]→L[ℝ] F))` is continuous.
 
@@ -613,7 +613,7 @@ theorem continuous_iff_comp {X} [TopologicalSpace X] (φ : X → 𝓓^{n}_{K}(E,
     Continuous φ ↔ ∀ i, Continuous (structureMapCLM ℝ n i ∘ φ) := by
   simp [continuous_iInf_rng, continuous_induced_rng, structureMapCLM]
 
-/-- The **universal property** of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
+/-- The *universal property* of the topology on `𝓓^{n}_{K}(E, F)`: a map to `𝓓^{n}_{K}(E, F)`
 is continuous if and only if its composition with the structure map
 `structureMapCLM ℝ n i : 𝓓^{n}_{K}(E, F) → (E →ᵇ (E [×i]→L[ℝ] F))` is continuous for each
 `i ≤ n`. -/

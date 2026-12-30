@@ -11,8 +11,9 @@ public import Mathlib.Topology.Order.LeftRightLim
 public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Data.Finset.Sort
-import Mathlib.Order.Interval.Set.ProjIcc
 
 /-!
 # Functions of bounded variation
@@ -155,6 +156,7 @@ theorem eVariationOn_eq_strictMonoOn (f : α → E) (s : Set α) :
     rintro ⟨n, u, u_mono, u_mem⟩
     apply sum_le_of_monotoneOn_Iic (by grind [MonotoneOn, StrictMonoOn]) (by grind)
 
+@[gcongr]
 theorem mono (f : α → E) {s t : Set α} (hst : t ⊆ s) : eVariationOn f t ≤ eVariationOn f s := by
   apply iSup_le _
   rintro ⟨n, ⟨u, hu, ut⟩⟩
@@ -409,6 +411,33 @@ theorem Icc_add_Icc (f : α → E) {s : Set α} {a b c : α} (hab : a ≤ b) (hb
     ⟨⟨hb, le_rfl, hbc⟩, inter_subset_right.trans Icc_subset_Ici_self⟩
   rw [← eVariationOn.union f A B, ← inter_union_distrib_left, Icc_union_Icc_eq_Icc hab hbc]
 
+theorem Iic_add_Icc (f : α → E) {s : Set α} {a b : α} (hab : a ≤ b) (ha : a ∈ s) :
+    eVariationOn f (s ∩ Iic a) + eVariationOn f (s ∩ Icc a b) = eVariationOn f (s ∩ Iic b) := by
+  rw [← eVariationOn.union f (s := s ∩ Iic a) (t := s ∩ Icc a b) ⟨⟨ha, le_rfl⟩, fun _ h ↦ h.2⟩
+    ⟨⟨ha, le_rfl, hab⟩, fun _ h ↦ h.2.1⟩, ← inter_union_distrib_left, Iic_union_Icc_eq_Iic hab]
+
+theorem Icc_add_Ici (f : α → E) {s : Set α} {a b : α} (hab : a ≤ b) (hb : b ∈ s) :
+    eVariationOn f (s ∩ Icc a b) + eVariationOn f (s ∩ Ici b) = eVariationOn f (s ∩ Ici a) := by
+  rw [← eVariationOn.union f (s := s ∩ Icc a b) (t := s ∩ Ici b)
+    ⟨⟨hb, hab, le_rfl⟩, fun _ h ↦ h.2.2⟩ ⟨⟨hb, le_rfl⟩, fun _ h ↦ h.2⟩,
+    ← inter_union_distrib_left, Icc_union_Ici_eq_Ici hab]
+
+theorem Iic_add_Ici (f : α → E) {s : Set α} {a : α} (ha : a ∈ s) :
+    eVariationOn f (s ∩ Iic a) + eVariationOn f (s ∩ Ici a) = eVariationOn f s := by
+  rw [← eVariationOn.union f (s := s ∩ Iic a) (t := s ∩ Ici a) ⟨⟨ha, le_rfl⟩, fun _ h ↦ h.2⟩
+    ⟨⟨ha, le_rfl⟩, fun _ h ↦ h.2⟩, ← inter_union_distrib_left, Iic_union_Ici, inter_univ]
+
+theorem inter_uIcc_eq {f : α → E} {s : Set α} (htop : BoundedVariationOn f s) {x y : α}
+    (hx : x ∈ s) (hy : y ∈ s) :
+    eVariationOn f (s ∩ uIcc x y) =
+      edist (eVariationOn f (s ∩ Iic x)).toReal (eVariationOn f (s ∩ Iic y)).toReal := by
+  wlog! hle : x ≤ y generalizing x y
+  · simpa [uIcc_comm, edist_comm] using this hy hx hle.le
+  rw [← Iic_add_Icc f hle hx, uIcc_of_le hle,
+    ENNReal.toReal_add (htop.mono inter_subset_left) (htop.mono inter_subset_left),
+    edist_dist, dist_self_add_right, Real.norm_eq_abs, abs_of_nonneg (by positivity),
+    ENNReal.ofReal_toReal (htop.mono <| by order)]
+
 section SuccOrder
 
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [SuccOrder ι]
@@ -562,7 +591,7 @@ theorem comp_inter_Icc_eq_of_monotoneOn (f : α → E) {t : Set β} (φ : β →
   rcases le_total x y with (h | h)
   · convert comp_eq_of_monotoneOn f φ (hφ.mono Set.inter_subset_left)
     apply le_antisymm
-    · rintro _ ⟨⟨u, us, rfl⟩, vφx, vφy⟩
+    · rintro - ⟨⟨u, us, rfl⟩, vφx, vφy⟩
       rcases le_total x u with (xu | ux)
       · rcases le_total u y with (uy | yu)
         · exact ⟨u, ⟨us, ⟨xu, uy⟩⟩, rfl⟩
@@ -570,7 +599,7 @@ theorem comp_inter_Icc_eq_of_monotoneOn (f : α → E) {t : Set β} (φ : β →
           exact ⟨y, ⟨hy, ⟨h, le_rfl⟩⟩, rfl⟩
       · rw [← le_antisymm vφx (hφ us hx ux)]
         exact ⟨x, ⟨hx, ⟨le_rfl, h⟩⟩, rfl⟩
-    · rintro _ ⟨u, ⟨⟨hu, xu, uy⟩, rfl⟩⟩
+    · rintro - ⟨u, ⟨⟨hu, xu, uy⟩, rfl⟩⟩
       exact ⟨⟨u, hu, rfl⟩, ⟨hφ hx hu xu, hφ hu hy uy⟩⟩
   · rw [eVariationOn.subsingleton, eVariationOn.subsingleton]
     exacts [(Set.subsingleton_Icc_of_ge (hφ hy hx h)).anti Set.inter_subset_right,

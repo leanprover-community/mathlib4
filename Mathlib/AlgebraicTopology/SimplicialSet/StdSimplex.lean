@@ -128,6 +128,14 @@ lemma σ_objEquiv_symm_apply
     dsimp% (stdSimplex.{u}.obj _).σ i (objEquiv.symm f) =
       (objEquiv (n := m) (m := op ⦋n + 1⦌)).symm (SimplexCategory.σ i ≫ f) := rfl
 
+lemma δ_app_apply
+    {n m : ℕ} (i : Fin (n + 2)) (x : Δ[n] _⦋m⦌) (j : Fin (m + 1)) :
+    (stdSimplex.{u}.δ i).app (op ⦋m⦌) x j = Fin.succAbove i (x j) := rfl
+
+lemma σ_app_apply
+    {n m : ℕ} (i : Fin (n + 1)) (x : Δ[n + 1] _⦋m⦌) (j : Fin (m + 1)) :
+    (stdSimplex.{u}.σ i).app (op ⦋m⦌) x j = Fin.predAbove i (x j) := rfl
+
 /-- Constructor for simplices of the standard simplex which takes a `OrderHom` as an input. -/
 abbrev objMk {n : SimplexCategory} {m : SimplexCategoryᵒᵖ}
     (f : Fin (len m.unop + 1) →o Fin (n.len + 1)) :
@@ -218,6 +226,12 @@ lemma opObjEquiv_yonedaEquiv_const {X : SSet.{u}} {n : SimplexCategory} (x : X.o
 lemma opObjEquiv_symm_yonedaEquiv_const {X : SSet.{u}} {n : SimplexCategory} (x : X _⦋0⦌) :
     (opObjEquiv (n := op n)).symm (yonedaEquiv (const x)) =
       yonedaEquiv (const (opObjEquiv.symm x)) := rfl
+
+lemma yonedaEquiv_δ_apply {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
+    yonedaEquiv (stdSimplex.{u}.δ i) j = i.succAbove j := rfl
+
+lemma yonedaEquiv_σ_apply {n : ℕ} (i : Fin (n + 1)) (j : Fin (n + 2)) :
+    yonedaEquiv (stdSimplex.{u}.σ i) j = i.predAbove j := rfl
 
 namespace stdSimplex
 
@@ -744,7 +758,7 @@ lemma hasDimensionLT_face {n : ℕ} (S : Finset (Fin (n + 1)))
     (d : ℕ) (hd : S.card ≤ d) :
     HasDimensionLT (face.{u} S) d := by
   generalize hm : S.card = m
-  obtain _ | m := m
+  obtain - | m := m
   · obtain rfl : S = ∅ := by rwa [← Finset.card_eq_zero]
     rw [face_empty]
     infer_instance

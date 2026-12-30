@@ -124,7 +124,6 @@ theorem _root_.ZMod.card_units_eq_totient (n : ℕ) [NeZero n] [Fintype (ZMod n)
 
 theorem totient_even {n : ℕ} (hn : 2 < n) : Even n.totient := by
   have : Fact (1 < n) := ⟨one_lt_two.trans hn⟩
-  have : NeZero n := NeZero.of_gt hn
   suffices 2 = orderOf (-1 : (ZMod n)ˣ) by
     rw [← ZMod.card_units_eq_totient, even_iff_two_dvd, this]
     exact orderOf_dvd_card
@@ -135,7 +134,6 @@ theorem totient_mul {m n : ℕ} (h : m.Coprime n) : φ (m * n) = φ m * φ n :=
     rcases Nat.mul_eq_zero.1 hmn0 with h | h <;>
       simp [h]
   else by
-    have : NeZero (m * n) := ⟨hmn0⟩
     have : NeZero m := ⟨left_ne_zero_of_mul hmn0⟩
     have : NeZero n := ⟨right_ne_zero_of_mul hmn0⟩
     simp only [← ZMod.card_units_eq_totient]
@@ -191,7 +189,7 @@ theorem totient_prime_pow_succ {p : ℕ} (hp : p.Prime) (n : ℕ) : φ (p ^ (n +
         hp.coprime_iff_not_dvd]
       intro a ha
       constructor
-      · intro hap b h; rcases h with ⟨_, rfl⟩
+      · intro hap b h; rcases h with ⟨-, rfl⟩
         exact hap (dvd_mul_left ..)
       · rintro h ⟨b, rfl⟩
         rw [pow_succ'] at ha
@@ -250,7 +248,7 @@ theorem totient_two : φ 2 = 1 :=
 /-- Euler's totient function is only odd at `1` or `2`. -/
 theorem odd_totient_iff {n : ℕ} :
     Odd (φ n) ↔ n = 1 ∨ n = 2 := by
-  rcases n with _ | _ | _ | _ <;> simp [Nat.totient_even]
+  rcases n with - | - | - | - <;> simp [Nat.totient_even]
 
 theorem totient_eq_one_iff : ∀ {n : ℕ}, n.totient = 1 ↔ n = 1 ∨ n = 2
   | 0 => by simp

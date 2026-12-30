@@ -192,7 +192,7 @@ theorem coeff_le_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (i : ℕ) (h1 
       Nat.choose_symm hi, mul_comm, nsmul_eq_mul]
   intro r hr
   simp_rw [Multiset.mem_map] at hr
-  obtain ⟨_, ⟨s, hs, rfl⟩, rfl⟩ := hr
+  obtain ⟨-, ⟨s, hs, rfl⟩, rfl⟩ := hr
   rw [mem_powersetCard] at hs
   lift B to ℝ≥0 using hB
   grw [← coe_nnNorm, ← NNReal.coe_pow, NNReal.coe_le_coe, Multiset.nnNorm_prod_le]
@@ -219,6 +219,31 @@ theorem coeff_bdd_of_roots_le {B : ℝ} {d : ℕ} (f : F →+* K) {p : F[X]} (h1
     refine le_trans ?_ (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (le_max_right B 1)) ?_)
     · split_ifs <;> simp
     · exact mod_cast Nat.succ_le_iff.mpr (Nat.choose_pos (d.div_le_self 2))
+
+section AbsoluteValue
+
+variable {R S : Type*} [CommRing R] [IsDomain R] [CommRing S]
+  [LinearOrder S] [IsStrictOrderedRing S]
+
+theorem le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S} {p : R[X]}
+    (hsplit : p.Splits) (hroots : ∀ x ∈ p.roots, abv x ≤ ρ) (h : ρ ≤ abv m) :
+    abv p.leadingCoeff * (abv m - ρ) ^ p.natDegree ≤ abv (p.eval m) := by
+  rw [hsplit.eval_eq_prod_roots, map_mul, map_multiset_prod, Multiset.map_map,
+    hsplit.natDegree_eq_card_roots, ← Multiset.prod_replicate, ← Multiset.map_const]
+  gcongr
+  refine Multiset.prod_map_le_prod_map₀ _ _ (by grind) ?_
+  intro x hx
+  grind [AbsoluteValue.le_sub abv m x]
+
+theorem pow_le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S}
+    {p : R[X]} {d : ℕ} (hsplit : p.Splits) (hroots : ∀ x ∈ p.roots, abv x ≤ ρ)
+    (hm : ρ + 1 ≤ abv m) (hlc : 1 ≤ abv p.leadingCoeff) (hd : d ≤ p.natDegree) :
+    (abv m - ρ) ^ d ≤ abv (p.eval m) := by
+  have hρ : 1 ≤ abv m - ρ := by grind
+  grw [← le_abv_eval_of_roots_le abv m hsplit hroots (by grind), ← hlc, one_mul,
+    pow_le_pow_right₀ hρ hd]
+
+end AbsoluteValue
 
 end Roots
 

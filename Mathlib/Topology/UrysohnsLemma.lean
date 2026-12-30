@@ -366,7 +366,7 @@ theorem exists_continuous_zero_one_of_isCompact [RegularSpace X] [LocallyCompact
       rcases exists_compact_closed_between c_comp u_open cu with ⟨k, k_comp, k_closed, ck, ku⟩
       have A : closure (interior k) ⊆ k :=
         (IsClosed.closure_subset_iff k_closed).2 interior_subset
-      refine ⟨interior k, isOpen_interior, ck, A.trans ku, c_comp,
+      exact ⟨interior k, isOpen_interior, ck, A.trans ku, c_comp,
         k_comp.of_isClosed_subset isClosed_closure A⟩ }
   exact ⟨⟨c.lim, c.continuous_lim⟩, fun x hx ↦ c.lim_of_mem_C _ (sk.trans interior_subset hx),
     fun x hx => c.lim_of_notMem_U _ fun h => h hx, c.lim_mem_Icc⟩
@@ -528,7 +528,7 @@ lemma exists_tsupport_one_of_isOpen_isClosed [R1Space X] {s t : Set X}
     apply Urysohns.CU.lim_of_notMem_U
     exact notMem_compl_iff.mpr hx
 
-/-- A variation of **Urysohn's lemma**. In a Hausdorff locally compact space, for a compact set `K`
+/-- A variation of *Urysohn's lemma*. In a Hausdorff locally compact space, for a compact set `K`
 contained in an open set `V`, there exists a compactly supported continuous function `f` such that
 `0 ≤ f ≤ 1`, `f = 1` on K and the support of `f` is contained in `V`. -/
 lemma exists_continuousMap_one_of_isCompact_subset_isOpen [R1Space X] [LocallyCompactSpace X]

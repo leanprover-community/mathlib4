@@ -93,7 +93,6 @@ set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [IsFinite f] : IsFinite (f ∣_ V) :=
   IsZariskiLocalAtTarget.restrict ‹_› V
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma iff_isIntegralHom_and_locallyOfFiniteType :
     IsFinite f ↔ IsIntegralHom f ∧ LocallyOfFiniteType f := by
   wlog hY : IsAffine Y
@@ -107,7 +106,7 @@ lemma iff_isIntegralHom_and_locallyOfFiniteType :
   rw [← isFinite_apply, HasAffineProperty.iff_of_isAffine (P := isFinite), affineAnd_apply,
     ← isIntegralHom_apply, HasAffineProperty.iff_of_isAffine (P := isIntegralHom), affineAnd_apply,
     RingHom.finite_iff_isIntegral_and_finiteType, ← and_assoc]
-  refine and_congr_right fun ⟨_, _⟩ ↦
+  exact and_congr_right fun ⟨_, _⟩ ↦
     (HasRingHomProperty.iff_of_isAffine (P := locallyOfFiniteType)).symm
 
 lemma eq_inf :
@@ -164,7 +163,7 @@ instance {U V X : Scheme.{u}} (f : U ⟶ X) (g : V ⟶ X) [IsFinite f] [IsFinite
     ?_ _ _ ‹_› ‹_›
   intros R S T _ _ _ f g _ _
   algebraize [f, g]
-  refine RingHom.finite_algebraMap.mpr inferInstance
+  exact RingHom.finite_algebraMap.mpr inferInstance
 
 end IsFinite
 
@@ -195,7 +194,7 @@ lemma isFinite_iff_locallyOfFiniteType_of_jacobsonSpace
       ← locallyOfFiniteType_apply,
       ← MorphismProperty.cancel_left_of_respectsIso (P := locallyOfFiniteType) X.isoSpec.inv]
     have inst := X.isoSpec.inv.isOpenEmbedding.injective.subsingleton
-    refine this ⟨_, rfl⟩
+    exact this ⟨_, rfl⟩
   cases isEmpty_or_nonempty X
   · exact ⟨inferInstance, inferInstance⟩
   have : IrreducibleSpace X := ⟨‹_›⟩

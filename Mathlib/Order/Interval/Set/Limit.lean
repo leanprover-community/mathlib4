@@ -32,12 +32,12 @@ lemma isSuccLimit_coe {J : Type u} [LinearOrder J] {j : J}
     · have := hm.isSuccPrelimit ⟨b, hb'⟩
       rw [not_covBy_iff (by exact hb)] at this
       obtain ⟨⟨x, h₁⟩, h₂, h₃⟩ := this
-      refine ⟨x, h₂, h₃⟩
+      exact ⟨x, h₂, h₃⟩
     · simp only [not_le] at hb'
       refine ⟨j, hb', ?_⟩
       by_contra!
       apply hm.not_isMin
-      rintro ⟨k, hk⟩ _
+      rintro ⟨k, hk⟩ -
       exact this.trans (by simpa using hk)⟩
 
 end Set.Ici

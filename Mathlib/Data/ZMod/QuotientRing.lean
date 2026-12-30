@@ -73,7 +73,7 @@ noncomputable section ChineseRemainder
 open Ideal
 
 open scoped Function in -- required for scoped `on` notation
-/-- The **Chinese remainder theorem**, elementary version for `ZMod`. See also
+/-- The *Chinese remainder theorem*, elementary version for `ZMod`. See also
 `Mathlib/Data/ZMod/Basic.lean` for versions involving only two numbers. -/
 def ZMod.prodEquivPi {ι : Type*} [Fintype ι] (a : ι → ℕ)
     (coprime : Pairwise (Nat.Coprime on a)) : ZMod (∏ i, a i) ≃+* Π i, ZMod (a i) :=
@@ -92,7 +92,7 @@ theorem ZMod.prodEquivPi_apply {ι : Type*} [Fintype ι] (a : ι → ℕ)
   congr($(Subsingleton.elim ((Pi.evalRingHom (fun _ ↦ ZMod _) i).comp
     (prodEquivPi a coprime).toRingHom) _) b)
 
-/-- The **Chinese remainder theorem**, version for `ZMod n`. -/
+/-- The *Chinese remainder theorem*, version for `ZMod n`. -/
 def ZMod.equivPi (hn : n ≠ 0) :
     ZMod n ≃+* Π (p : n.primeFactors), ZMod (p ^ (n.factorization p)) :=
   (ringEquivCongr <| Nat.prod_primeFactors_coe_pow_factorization hn).trans
