@@ -63,10 +63,8 @@ theorem exists_norm_eq_iInf_of_complete_convex {K : Set F} (ne : K.Nonempty) (h�
     -- splits into three goals
     let b := fun n : ℕ => 8 * δ * (1 / (n + 1)) + 4 * (1 / (n + 1)) * (1 / (n + 1))
     use fun n => √(b n)
-    constructor
     -- first goal :  `∀ (n : ℕ), 0 ≤ √(b n)`
-    · intro n
-      exact sqrt_nonneg _
+    refine ⟨fun _ ↦ by positivity, ?_⟩
     constructor
     -- second goal : `∀ (n m N : ℕ), N ≤ n → N ≤ m → dist ↑(w n) ↑(w m) ≤ √(b N)`
     · intro p q N hp hq
@@ -112,8 +110,7 @@ theorem exists_norm_eq_iInf_of_complete_convex {K : Set F} (ne : K.Nonempty) (h�
       have eq₂ : ‖a‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hq]
       have eq₂' : ‖b‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hp]
       rw [dist_eq_norm]
-      apply nonneg_le_nonneg_of_sq_le_sq
-      · exact sqrt_nonneg _
+      apply nonneg_le_nonneg_of_sq_le_sq (by positivity)
       rw [mul_self_sqrt]
       · calc
         ‖wp - wq‖ * ‖wp - wq‖ =
