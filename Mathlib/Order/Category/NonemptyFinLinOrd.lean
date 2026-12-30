@@ -167,7 +167,14 @@ theorem epi_iff_surjective {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :
       congr
       rw [← cancel_epi f]
       ext a : 3
-      simp [p₁, p₂, lt_iff_le_and_ne, hm]
+      simp only [p₁, p₂, hom_hom_comp, OrderHom.comp_coe, Function.comp_apply]
+      change ite _ _ _ = ite _ _ _
+      split_ifs with h₁ h₂ h₂
+      any_goals rfl
+      · exfalso
+        exact h₂ (le_of_lt h₁)
+      · exfalso
+        exact hm a (eq_of_le_of_not_lt h₂ h₁)
     simp [Y, p₁, p₂, ConcreteCategory.hom_ofHom] at h
   · intro h
     exact ConcreteCategory.epi_of_surjective f h

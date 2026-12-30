@@ -142,10 +142,8 @@ theorem exists_locallyConstant_finite_aux {α : Type*} [Finite α] (hC : IsLimit
   congr 1
   ext1 a
   change ff a = _
-  rw [h]
-  dsimp
-  ext1 x
-  simp [ggg, gg, LocallyConstant.flip, LocallyConstant.unflip, C.w_apply]
+  rw [h, ← C.w (fs a)]
+  rfl
 
 theorem exists_locallyConstant_finite_nonempty {α : Type*} [Finite α] [Nonempty α]
     (hC : IsLimit C) (f : LocallyConstant C.pt α) :

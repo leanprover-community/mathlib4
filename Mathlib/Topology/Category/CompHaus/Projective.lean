@@ -48,10 +48,15 @@ instance projective_ultrafilter (X : Type*) : Projective (of <| Ultrafilter X) w
     have hh : Continuous h := continuous_ultrafilter_extend _
     use CompHausLike.ofHom _ ⟨h, hh⟩
     apply ConcreteCategory.coe_ext
-    convert! denseRange_pure.equalizer (g.hom.hom.continuous.comp hh) f.hom.hom.continuous _
-    ext x
-    have hx : h (pure x) = t x := congr_fun (ultrafilter_extend_extends t) x
-    simp [hx, t, hg' _]
+    have : g.hom ∘ g' = id := hg'.comp_eq_id
+    convert!
+      denseRange_pure.equalizer (g.hom.hom.continuous.comp hh) f.hom.hom.continuous
+        _
+          -- This used to be `rw`, but we need `rw; rfl` after https://github.com/leanprover/lean4/pull/2644
+
+    -- This used to be `rw`, but we need `rw; rfl` after https://github.com/leanprover/lean4/pull/2644
+    rw [comp_assoc, ultrafilter_extend_extends, ← comp_assoc, this, id_comp]
+    rfl
 
 /-- For any compact Hausdorff space `X`,
   the natural map `Ultrafilter X → X` is a projective presentation. -/
