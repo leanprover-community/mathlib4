@@ -256,8 +256,8 @@ instance : InvolutiveStar (E →L[𝕜] E) :=
 instance : StarMul (E →L[𝕜] E) :=
   ⟨adjoint_comp⟩
 
-instance : StarRing (E →L[𝕜] E) :=
-  ⟨map_add adjoint⟩
+instance : StarRing (E →L[𝕜] E) where
+  star_add := map_add adjoint
 
 instance : StarModule 𝕜 (E →L[𝕜] E) :=
   ⟨map_smulₛₗ adjoint⟩
@@ -693,8 +693,8 @@ instance : InvolutiveStar (E →ₗ[𝕜] E) :=
 instance : StarMul (E →ₗ[𝕜] E) :=
   ⟨adjoint_comp⟩
 
-instance : StarRing (E →ₗ[𝕜] E) :=
-  ⟨map_add adjoint⟩
+instance : StarRing (E →ₗ[𝕜] E) where
+  star_add := map_add adjoint
 
 instance : StarModule 𝕜 (E →ₗ[𝕜] E) :=
   ⟨map_smulₛₗ adjoint⟩

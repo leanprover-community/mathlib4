@@ -78,7 +78,9 @@ lemma continuous_iff {X : Type*} [TopologicalSpace X] {f : X → E →WOT[𝕜] 
 @[fun_prop] alias ⟨continuousAt_inner_apply, continuousAt⟩ := continuousAt_iff
 @[fun_prop] alias ⟨continuous_inner_apply, continuous⟩ := continuous_iff
 
-noncomputable instance : StarRing (F →WOT[𝕜] F) := equiv.starRing
+noncomputable instance : Star (F →WOT[𝕜] F) := equiv.star
+
+instance : StarRing (F →WOT[𝕜] F) := equiv.starRing
 
 lemma star_apply (A : F →WOT[𝕜] F) (x : F) : star A x = star (toCLM A) x := rfl
 

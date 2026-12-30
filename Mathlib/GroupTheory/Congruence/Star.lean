@@ -17,8 +17,9 @@ TODO: consider defining `Star` versions of `Con` and `AddCon`.
 public section
 
 section Mul
-variable {M : Type*} [Mul M] [StarMul M] {r : M → M → Prop}
+variable {M : Type*} [Mul M] [Star M] [InvolutiveStar M] [StarMul M] {r : M → M → Prop}
 
+omit [InvolutiveStar M] in
 theorem ConGen.Rel.star (hr : ∀ a b, r a b → r (star a) (star b))
     ⦃a b : M⦄ : Rel r a b → Rel r (star a) (star b)
   | refl _ => .refl _
@@ -29,13 +30,14 @@ theorem ConGen.Rel.star (hr : ∀ a b, r a b → r (star a) (star b))
     rw [star_mul, star_mul]
     exact (h2.star hr).mul (h1.star hr)
 
+omit [InvolutiveStar M] in
 theorem conGen_star (hr : ∀ a b, r a b → r (star a) (star b)) ⦃a b : M⦄ :
     conGen r a b → conGen r (star a) (star b) := (ConGen.Rel.star hr ·)
 
 end Mul
 
 section Add
-variable {A : Type*} [AddMonoid A] [StarAddMonoid A] {r : A → A → Prop}
+variable {A : Type*} [AddMonoid A] [Star A] [StarAddMonoid A] {r : A → A → Prop}
 
 theorem AddConGen.Rel.star (hr : ∀ a b, r a b → r (star a) (star b))
     ⦃a b : A⦄ : Rel r a b → Rel r (star a) (star b)

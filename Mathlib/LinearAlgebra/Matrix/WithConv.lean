@@ -75,16 +75,18 @@ lemma intrinsicStar_def [Star α] (x : WithConv (Matrix m n α)) :
 
 attribute [local simp] intrinsicStar_def
 
-instance [InvolutiveStar α] : InvolutiveStar (WithConv (Matrix m n α)) where
+instance [Star α] [InvolutiveStar α] : InvolutiveStar (WithConv (Matrix m n α)) where
   star_involutive _ := by ext; simp
 
-instance [AddMonoid α] [StarAddMonoid α] : StarAddMonoid (WithConv (Matrix m n α)) where
+instance [AddMonoid α] [Star α] [StarAddMonoid α] : StarAddMonoid (WithConv (Matrix m n α)) where
   star_add _ _ := by simp [Matrix.map_add]
 
-instance [Mul α] [StarMul α] : StarMul (WithConv (Matrix m n α)) where
+instance [Mul α] [Star α] [StarMul α] :
+    StarMul (WithConv (Matrix m n α)) where
   star_mul _ _ := by ext; simp
 
-instance [NonUnitalNonAssocSemiring α] [StarRing α] : StarRing (WithConv (Matrix m n α)) where
+instance [NonUnitalNonAssocSemiring α] [Star α] [StarRing α] :
+    StarRing (WithConv (Matrix m n α)) where
   star_add := by simp
 
 instance [Monoid β] [MulAction β α] [Mul α] [SMulCommClass β α α] :
@@ -98,7 +100,8 @@ instance [CommSemiring β] [Semiring α] [Algebra β α] : Algebra β (WithConv 
 
 /-- All matrices are intrinsically self-adjoint if they are convolutively idempotent. -/
 theorem Matrix.WithConv.IsIdempotentElem.isSelfAdjoint [Semiring α] [IsLeftCancelMulZero α]
-    [StarRing α] {f : WithConv (Matrix m n α)} (hf : IsIdempotentElem f) : IsSelfAdjoint f := by
+    [Star α] [StarRing α] {f : WithConv (Matrix m n α)} (hf : IsIdempotentElem f) :
+    IsSelfAdjoint f := by
   simp_rw [IsIdempotentElem, WithConv.ext_iff, ← Matrix.ext_iff, convMul_def, hadamard_apply,
     ← isIdempotentElem_iff, IsIdempotentElem.iff_eq_zero_or_one] at hf
   rw [IsSelfAdjoint, WithConv.ext_iff]
@@ -106,7 +109,7 @@ theorem Matrix.WithConv.IsIdempotentElem.isSelfAdjoint [Semiring α] [IsLeftCanc
   obtain (h | h) := hf i j <;> simp_all
 
 section toLin'
-variable [CommSemiring α] [StarRing α] [Fintype n] [DecidableEq n]
+variable [CommSemiring α] [Star α] [StarRing α] [Fintype n] [DecidableEq n]
 
 namespace WithConv
 
@@ -131,11 +134,11 @@ def matrixToLin'StarAlgEquiv :
 
 end WithConv
 
-omit [StarRing α] in
+omit [Star α] [StarRing α] in
 lemma Matrix.mulVecLin_hadamard (x y : Matrix m n α) :
     (x ⊙ y).mulVecLin = (toConv x.mulVecLin * toConv y.mulVecLin).ofConv := by ext; simp
 
-omit [StarRing α] in
+omit [Star α] [StarRing α] in
 @[deprecated Matrix.mulVecLin_hadamard +typeChanged (since := "2026-11-25")]
 lemma Matrix.toLin'_hadamard (x y : Matrix m n α) :
     (x ⊙ y).toLin' = (toConv x.toLin' * toConv y.toLin').ofConv :=

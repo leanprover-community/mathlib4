@@ -53,7 +53,7 @@ namespace ContinuousMap
 variable {X : Type*} [TopologicalSpace X]
 
 set_option backward.isDefEq.respectTransparency false in
-instance {R : Type*} [PartialOrder R] [NonUnitalSemiring R] [StarRing R]
+instance {R : Type*} [PartialOrder R] [NonUnitalSemiring R] [Star R] [StarRing R]
     [StarOrderedRing R] [TopologicalSpace R] [ContinuousStar R] [IsTopologicalSemiring R]
     [ContinuousSqrt R] : StarOrderedRing C(X, R) := by
   refine StarOrderedRing.of_le_iff ?_
@@ -76,7 +76,7 @@ namespace ContinuousMapZero
 variable {α : Type*} [TopologicalSpace α] [Zero α]
 
 instance instStarOrderedRing {R : Type*}
-    [TopologicalSpace R] [CommSemiring R] [PartialOrder R] [NoZeroDivisors R] [StarRing R]
+    [TopologicalSpace R] [CommSemiring R] [PartialOrder R] [NoZeroDivisors R] [Star R] [StarRing R]
     [StarOrderedRing R] [IsTopologicalSemiring R] [ContinuousStar R] [StarOrderedRing C(α, R)] :
     StarOrderedRing C(α, R)₀ where
   le_iff f g := by

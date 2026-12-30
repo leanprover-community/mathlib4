@@ -51,8 +51,8 @@ open Function Matrix
 namespace Matrix
 
 variable {m n R R' : Type*}
-variable [Ring R] [PartialOrder R] [StarRing R]
-variable [CommRing R'] [PartialOrder R'] [StarRing R']
+variable [Ring R] [PartialOrder R] [Star R] [StarRing R]
+variable [CommRing R'] [PartialOrder R'] [Star R'] [StarRing R']
 
 /-!
 ## Positive semidefinite matrices
@@ -78,6 +78,7 @@ protected theorem PosSemidef.diagonal [StarOrderedRing R] [DecidableEq n] {d : n
 
 namespace PosSemidef
 
+omit [StarRing R] in
 theorem isHermitian {M : Matrix n n R} (hM : M.PosSemidef) : M.IsHermitian :=
   hM.1
 
@@ -96,6 +97,7 @@ theorem transpose {M : Matrix n n R'} (hM : M.PosSemidef) : Mᵀ.PosSemidef := b
 theorem _root_.Matrix.posSemidef_transpose_iff {M : Matrix n n R'} : Mᵀ.PosSemidef ↔ M.PosSemidef :=
   ⟨.transpose, .transpose⟩
 
+omit [StarRing R] in
 theorem conjTranspose {M : Matrix n n R} (hM : M.PosSemidef) : Mᴴ.PosSemidef := hM.1.symm ▸ hM
 
 @[simp]
@@ -108,7 +110,8 @@ protected lemma add [AddLeftMono R] {A : Matrix m m R} {B : Matrix m m R}
   ⟨hA.isHermitian.add hB.isHermitian, fun x => by
     simpa [mul_add, add_mul] using add_nonneg (hA.2 x) (hB.2 x)⟩
 
-protected theorem smul {α : Type*} [CommSemiring α] [PartialOrder α] [StarRing α]
+omit [StarRing R] in
+protected theorem smul {α : Type*} [CommSemiring α] [PartialOrder α] [Star α] [StarRing α]
     [StarOrderedRing α] [Algebra α R] [StarModule α R] [PosSMulMono α R] {x : Matrix n n R}
     (hx : x.PosSemidef) {a : α} (ha : 0 ≤ a) : (a • x).PosSemidef := by
   refine ⟨IsSelfAdjoint.smul (.of_nonneg ha) hx.1, fun y => ?_⟩
@@ -179,9 +182,11 @@ def PosDef (M : Matrix n n R) :=
 
 namespace PosDef
 
+omit [StarRing R] in
 theorem isHermitian {M : Matrix n n R} (hM : M.PosDef) : M.IsHermitian :=
   hM.1
 
+omit [StarRing R] in
 theorem posSemidef {M : Matrix n n R} (hM : M.PosDef) : M.PosSemidef :=
   ⟨hM.1, fun x ↦ by obtain rfl | hx := eq_or_ne x 0 <;> simp [le_of_lt, hM.2, *]⟩
 
@@ -220,6 +225,7 @@ theorem _root_.Matrix.posDef_diagonal_iff
     PosDef (diagonal d) ↔ ∀ i, 0 < d i :=
   ⟨fun h i => by simpa using h.2 (x := .single i 1), .diagonal⟩
 
+omit [StarRing R] in
 @[simp, nontriviality]
 theorem of_subsingleton (h : Subsingleton R) (M : Matrix n n R) : M.PosDef :=
   ⟨.of_subsingleton, fun _ hx ↦ (hx <| Subsingleton.elim ..).elim⟩
@@ -284,12 +290,14 @@ theorem _root_.Matrix.posDef_sum {ι : Type*} [AddLeftMono R] {A : ι → Matrix
       · exact PosDef.add (hA _ <| Finset.mem_insert_self i hi) <|
           H (not_not.mp h) fun _ _hi => hA _ (Finset.mem_insert_of_mem _hi)
 
-protected theorem smul {α : Type*} [CommSemiring α] [PartialOrder α] [StarRing α]
+omit [StarRing R] in
+protected theorem smul {α : Type*} [CommSemiring α] [PartialOrder α] [Star α] [StarRing α]
     [StarOrderedRing α] [Algebra α R] [StarModule α R] [PosSMulStrictMono α R]
     {x : Matrix n n R} (hx : x.PosDef) {a : α} (ha : 0 < a) : (a • x).PosDef := by
   refine ⟨IsSelfAdjoint.smul (IsSelfAdjoint.of_nonneg ha.le) hx.1, fun y hy => ?_⟩
   simpa [← Finsupp.smul_sum] using smul_pos ha (hx.2 hy)
 
+omit [StarRing R] in
 theorem conjTranspose {M : Matrix n n R} (hM : M.PosDef) : Mᴴ.PosDef := hM.1.symm ▸ hM
 
 @[simp]
@@ -436,7 +444,7 @@ section trace
 -- TODO: move these results to an earlier file
 
 variable {R : Type*} [PartialOrder R] [NonUnitalRing R]
-  [StarRing R] [StarOrderedRing R] [IsProperStar R]
+  [Star R] [StarRing R] [StarOrderedRing R] [IsProperStar R]
 
 theorem trace_conjTranspose_mul_self_eq_zero_iff {A : Matrix m n R} :
     (Aᴴ * A).trace = 0 ↔ A = 0 := by
@@ -580,23 +588,23 @@ lemma _root_.Matrix.PosSemidef.posDef_iff_mulVec_injective [StarOrderedRing R']
     PosDef A ↔ Function.Injective A.mulVec := by
   simp [posDef_iff_posSemidef_and_mulVec_injective, hA]
 
-theorem of_toQuadraticForm' {R : Type*} [CommRing R] [PartialOrder R] [StarRing R] [TrivialStar R]
-    [DecidableEq n] {M : Matrix n n R} (hM : M.IsSymm)
+theorem of_toQuadraticForm' {R : Type*} [CommRing R] [PartialOrder R] [Star R] [StarRing R]
+    [TrivialStar R] [DecidableEq n] {M : Matrix n n R} (hM : M.IsSymm)
     (hMq : M.toQuadraticForm'.PosDef) : M.PosDef := by
   refine of_dotProduct_mulVec_pos (by simpa) fun x hx ↦ ?_
   simpa [toQuadraticForm', toLinearMap₂'_apply'] using hMq x hx
 
-theorem toQuadraticForm' {R : Type*} [CommRing R] [PartialOrder R] [StarRing R] [TrivialStar R]
-    [DecidableEq n] {M : Matrix n n R} (hM : M.PosDef) :
+theorem toQuadraticForm' {R : Type*} [CommRing R] [PartialOrder R] [Star R] [StarRing R]
+    [TrivialStar R] [DecidableEq n] {M : Matrix n n R} (hM : M.PosDef) :
     M.toQuadraticForm'.PosDef := by
   intro x hx
   simpa [Matrix.toQuadraticForm', toLinearMap₂'_apply'] using hM.dotProduct_mulVec_pos hx
 
 /-- See also `LinearMap.isPosSemidef_iff_posSemidef_toMatrix` for the semi-definite case. -/
 theorem _root_.LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
-    {R M : Type*} [CommRing R] [PartialOrder R] [StarRing R] [TrivialStar R]
-    [AddCommGroup M] [Module R M] [DecidableEq n]
-    (b : Module.Basis n R M) (B : LinearMap.BilinForm R M) (hB_symm : B.IsSymm) :
+    {R M : Type*} [CommRing R] [PartialOrder R] [Star R] [TrivialStar R] [AddCommGroup M]
+    [Module R M] [DecidableEq n] (b : Module.Basis n R M) (B : LinearMap.BilinForm R M)
+    (hB_symm : B.IsSymm) :
     B.toQuadraticMap.PosDef ↔ (B.toMatrix b).PosDef := by
   have aux (i j : n) (s t : R) : t * B (b i) (b j) * s = t * (s * B (b j) (b i)) := by
     grind [hB_symm.eq (b i) (b j)]
@@ -636,7 +644,7 @@ theorem det_pos [DecidableEq n] [Nontrivial R'] [IsOrderedRing R'] [PosMulReflec
     simpa [hNv, dotProduct, hvM, hM_det] using hN.dotProduct_mulVec_pos hv₀
 
 section Field
-variable {K : Type*} [Field K] [PartialOrder K] [StarRing K]
+variable {K : Type*} [Field K] [PartialOrder K] [Star K] [StarRing K]
 
 theorem isUnit [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : IsUnit M :=
   mulVec_injective_iff_isUnit.mp hM.mulVec_injective
@@ -737,7 +745,7 @@ end SchurComplement
 
 /-- The *Cauchy-Schwarz inequality* for a positive definite matrix. -/
 lemma star_dotProduct_mulVec_mul_le {R : Type*}
-    [CommRing R] [PartialOrder R] [StarRing R] [IsOrderedRing R] [PosMulReflectLE R]
+    [CommRing R] [PartialOrder R] [Star R] [StarRing R] [IsOrderedRing R] [PosMulReflectLE R]
     {A : Matrix n n R} (hA : A.PosDef) (x y : n → R) :
     letI xAy := star x ⬝ᵥ A *ᵥ y
     letI xAa := star x ⬝ᵥ A *ᵥ x

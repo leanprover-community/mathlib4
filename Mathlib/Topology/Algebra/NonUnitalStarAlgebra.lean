@@ -106,16 +106,16 @@ lemma topologicalClosure_map (hφ : IsClosedMap φ) (hφ' : Continuous φ) :
 open NonUnitalStarAlgebra in
 -- we have to shadow the variables because some things currently require `StarRing`
 lemma topologicalClosure_adjoin_le_centralizer_centralizer (R : Type*) {A : Type*}
-    [CommSemiring R] [StarRing R] [TopologicalSpace A] [NonUnitalSemiring A] [StarRing A]
+    [CommSemiring R] [Star R] [TopologicalSpace A] [NonUnitalSemiring A] [Star A] [StarRing A]
     [Module R A] [IsSemitopologicalSemiring A] [ContinuousStar A] [ContinuousConstSMul R A]
-    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] [T2Space A] (s : Set A) :
-    (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
+    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+    [T2Space A] (s : Set A) : (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
   topologicalClosure_minimal _ (adjoin_le_centralizer_centralizer R s) (Set.isClosed_centralizer _)
 
 /-- A non-unital star subalgebra of a non-unital topological star algebra is dense if and only if
 its topological closure is the entire algebra. -/
-theorem dense_iff_topologicalClosure_eq_top {R A : Type*} [CommSemiring R] [StarRing R]
-    [TopologicalSpace A] [NonUnitalSemiring A] [StarRing A] [Module R A]
+theorem dense_iff_topologicalClosure_eq_top {R A : Type*} [CommSemiring R] [Star R]
+    [TopologicalSpace A] [NonUnitalSemiring A] [Star A] [StarRing A] [Module R A]
     [IsSemitopologicalSemiring A] [ContinuousStar A] [ContinuousConstSMul R A]
     [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
     {s : NonUnitalStarSubalgebra R A} :
@@ -160,7 +160,8 @@ namespace NonUnitalStarAlgebra
 
 open NonUnitalStarSubalgebra
 
-variable (R : Type*) {A : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [StarRing A]
+variable (R : Type*) {A : Type*} [CommSemiring R] [Star R] [StarRing R] [NonUnitalSemiring A]
+  [Star A] [StarRing A]
 variable [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 variable [TopologicalSpace A] [IsSemitopologicalSemiring A] [ContinuousConstSMul R A]
 variable [ContinuousStar A]
@@ -171,24 +172,29 @@ def elemental (x : A) : NonUnitalStarSubalgebra R A :=
 
 namespace elemental
 
+omit [StarRing R] in
 @[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem self_mem (x : A) : x ∈ elemental R x :=
   le_topologicalClosure _ <| self_mem_adjoin_singleton R x
 
+omit [StarRing R] in
 @[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem star_self_mem (x : A) : star x ∈ elemental R x :=
   le_topologicalClosure _ <| star_self_mem_adjoin_singleton R x
 
 variable {R} in
+omit [StarRing R] in
 theorem le_of_mem {x : A} {s : NonUnitalStarSubalgebra R A} (hs : IsClosed (s : Set A))
     (hx : x ∈ s) : elemental R x ≤ s :=
   topologicalClosure_minimal _ (adjoin_le <| by simpa using hx) hs
 
 variable {R} in
+omit [StarRing R] in
 theorem le_iff_mem {x : A} {s : NonUnitalStarSubalgebra R A} (hs : IsClosed (s : Set A)) :
     elemental R x ≤ s ↔ x ∈ s :=
   ⟨fun h ↦ h (self_mem R x), fun h ↦ le_of_mem hs h⟩
 
+omit [StarRing R] in
 theorem isClosed (x : A) : IsClosed (elemental R x : Set A) :=
   isClosed_topologicalClosure _
 
@@ -196,18 +202,20 @@ instance isMulCommutative [T2Space A] (x : A) [IsStarNormal x] :
     IsMulCommutative (elemental R x) :=
   isMulCommutative_topologicalClosure _
 
-instance {A : Type*} [UniformSpace A] [CompleteSpace A] [NonUnitalSemiring A] [StarRing A]
+instance {A : Type*} [UniformSpace A] [CompleteSpace A] [NonUnitalSemiring A] [Star A] [StarRing A]
     [IsSemitopologicalSemiring A] [ContinuousStar A] [Module R A] [IsScalarTower R A A]
     [SMulCommClass R A A] [StarModule R A] [ContinuousConstSMul R A] (x : A) :
     CompleteSpace (elemental R x) :=
   isClosed_closure.completeSpace_coe
 
+omit [StarRing R] in
 /-- The coercion from an elemental algebra to the full algebra is a `IsClosedEmbedding`. -/
 theorem isClosedEmbedding_coe (x : A) : Topology.IsClosedEmbedding ((↑) : elemental R x → A) where
   eq_induced := rfl
   injective := Subtype.coe_injective
   isClosed_range := by simpa using isClosed R x
 
+omit [StarRing R] in
 lemma le_centralizer_centralizer [T2Space A] (x : A) :
     elemental R x ≤ centralizer R (centralizer R {x}) :=
   topologicalClosure_adjoin_le_centralizer_centralizer ..

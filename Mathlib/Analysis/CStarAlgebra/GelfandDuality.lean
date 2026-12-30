@@ -380,9 +380,9 @@ namespace WeakDual
 namespace CharacterSpace
 
 variable {A B C 𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable [NormedRing A] [NormedAlgebra 𝕜 A] [CompleteSpace A] [StarRing A]
-variable [NormedRing B] [NormedAlgebra 𝕜 B] [CompleteSpace B] [StarRing B]
-variable [NormedRing C] [NormedAlgebra 𝕜 C] [CompleteSpace C] [StarRing C]
+variable [NormedRing A] [NormedAlgebra 𝕜 A] [CompleteSpace A] [Star A] [StarRing A]
+variable [NormedRing B] [NormedAlgebra 𝕜 B] [CompleteSpace B] [Star B] [StarRing B]
+variable [NormedRing C] [NormedAlgebra 𝕜 C] [CompleteSpace C] [Star C] [StarRing C]
 
 /-- The functorial map taking `ψ : A →⋆ₐ[ℂ] B` to a continuous function
 `characterSpace ℂ B → characterSpace ℂ A` obtained by pre-composition with `ψ`. -/
@@ -395,12 +395,14 @@ noncomputable def compContinuousMap (ψ : A →⋆ₐ[𝕜] B) :
       (continuous_of_continuous_eval fun a => map_continuous <| gelfandTransform 𝕜 B (ψ a)) _
 
 variable (A) in
+omit [StarRing A] in
 /-- `WeakDual.CharacterSpace.compContinuousMap` sends the identity to the identity. -/
 @[simp]
 theorem compContinuousMap_id :
     compContinuousMap (StarAlgHom.id 𝕜 A) = ContinuousMap.id (characterSpace 𝕜 A) :=
   ContinuousMap.ext fun _a => ext fun _x => rfl
 
+omit [StarRing A] [StarRing B] [StarRing C] in
 /-- `WeakDual.CharacterSpace.compContinuousMap` is functorial. -/
 @[simp]
 theorem compContinuousMap_comp (ψ₂ : B →⋆ₐ[𝕜] C) (ψ₁ : A →⋆ₐ[𝕜] B) :

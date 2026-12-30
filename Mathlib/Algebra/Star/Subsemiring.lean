@@ -42,7 +42,7 @@ instance {R : Type v} [NonAssocSemiring R] [Star R] : PartialOrder (StarSubsemir
 
 initialize_simps_projections StarSubsemiring (carrier → coe, as_prefix coe)
 
-variable {R : Type v} [NonAssocSemiring R] [StarRing R]
+variable {R : Type v} [NonAssocSemiring R] [Star R] [StarRing R]
 
 /-- The actual `StarSubsemiring` obtained from an element of a `StarSubsemiringClass`. -/
 @[simps]
@@ -78,39 +78,46 @@ instance subsemiringClass : SubsemiringClass (StarSubsemiring R) R where
 
 -- this uses the `Star` instance `s` inherits from `StarMemClass (StarSubsemiring R A) A`
 instance starRing (s : StarSubsemiring R) : StarRing s :=
-  { StarMemClass.instStar s with
-    star_involutive := fun r => Subtype.ext (star_star (r : R))
+  { star_involutive := fun r => Subtype.ext (star_star (r : R))
     star_mul := fun r₁ r₂ => Subtype.ext (star_mul (r₁ : R) (r₂ : R))
     star_add := fun r₁ r₂ => Subtype.ext (star_add (r₁ : R) (r₂ : R)) }
 
 instance semiring (s : StarSubsemiring R) : NonAssocSemiring s :=
   s.toSubsemiring.toNonAssocSemiring
 
+omit [StarRing R] in
 theorem mem_carrier {s : StarSubsemiring R} {x : R} : x ∈ s.carrier ↔ x ∈ s :=
   Iff.rfl
 
+omit [StarRing R] in
 @[ext]
 theorem ext {S T : StarSubsemiring R} (h : ∀ x : R, x ∈ S ↔ x ∈ T) : S = T :=
   SetLike.ext h
 
+omit [StarRing R] in
 @[simp]
 lemma coe_mk (S : Subsemiring R) (h) : ((⟨S, h⟩ : StarSubsemiring R) : Set R) = S := rfl
 
+omit [StarRing R] in
 @[simp]
 theorem mem_toSubsemiring {S : StarSubsemiring R} {x} : x ∈ S.toSubsemiring ↔ x ∈ S :=
   Iff.rfl
 
+omit [StarRing R] in
 @[simp]
 theorem coe_toSubsemiring (S : StarSubsemiring R) : (S.toSubsemiring : Set R) = S :=
   rfl
 
+omit [StarRing R] in
 theorem toSubsemiring_injective :
     Function.Injective (toSubsemiring : StarSubsemiring R → Subsemiring R) := fun S T h =>
   ext fun x => by rw [← mem_toSubsemiring, ← mem_toSubsemiring, h]
 
+omit [StarRing R] in
 theorem toSubsemiring_inj {S U : StarSubsemiring R} : S.toSubsemiring = U.toSubsemiring ↔ S = U :=
   toSubsemiring_injective.eq_iff
 
+omit [StarRing R] in
 theorem toSubsemiring_le_iff {S₁ S₂ : StarSubsemiring R} :
     S₁.toSubsemiring ≤ S₂.toSubsemiring ↔ S₁ ≤ S₂ :=
   Iff.rfl
@@ -121,10 +128,12 @@ protected def copy (S : StarSubsemiring R) (s : Set R) (hs : s = ↑S) : StarSub
   toSubsemiring := Subsemiring.copy S.toSubsemiring s hs
   star_mem' := @fun a ha => hs ▸ (S.star_mem' (by simpa [hs] using ha) : star a ∈ (S : Set R))
 
+omit [StarRing R] in
 @[simp, norm_cast]
 theorem coe_copy (S : StarSubsemiring R) (s : Set R) (hs : s = ↑S) : (S.copy s hs : Set R) = s :=
   rfl
 
+omit [StarRing R] in
 theorem copy_eq (S : StarSubsemiring R) (s : Set R) (hs : s = ↑S) : S.copy s hs = S :=
   SetLike.coe_injective hs
 
@@ -134,7 +143,7 @@ variable (R)
 
 /-- The center of a semiring `R` is the set of elements that commute and associate with everything
 in `R` -/
-def center (R) [NonAssocSemiring R] [StarRing R] : StarSubsemiring R where
+def center (R) [NonAssocSemiring R] [Star R] [StarRing R] : StarSubsemiring R where
   toSubsemiring := Subsemiring.center R
   star_mem' := Set.star_mem_center
 
@@ -145,7 +154,7 @@ end StarSubsemiring
 end StarSubsemiring
 section SubStarSemigroup
 
-variable (A) [Mul A] [StarMul A]
+variable (A) [Mul A] [Star A] [InvolutiveStar A] [StarMul A]
 
 namespace SubStarSemigroup
 

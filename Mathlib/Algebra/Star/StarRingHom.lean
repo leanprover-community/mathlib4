@@ -208,8 +208,8 @@ section Zero
 
 -- the `zero` requires extra type class assumptions because we need `star_zero`
 variable {A B : Type*}
-variable [NonUnitalNonAssocSemiring A] [StarAddMonoid A]
-variable [NonUnitalNonAssocSemiring B] [StarAddMonoid B]
+variable [NonUnitalNonAssocSemiring A] [Star A] [StarAddMonoid A]
+variable [NonUnitalNonAssocSemiring B] [Star B] [StarAddMonoid B]
 
 instance : Zero (A →⋆ₙ+* B) :=
   ⟨{ (0 : NonUnitalRingHom A B) with map_star' := by simp }⟩
@@ -221,10 +221,12 @@ instance : MonoidWithZero (A →⋆ₙ+* A) where
   zero_mul := fun _ => ext fun _ => rfl
   mul_zero := fun f => ext fun _ => map_zero f
 
+omit [StarAddMonoid A] in
 @[simp]
 theorem coe_zero : ((0 : A →⋆ₙ+* B) : A → B) = 0 :=
   rfl
 
+omit [StarAddMonoid A] in
 theorem zero_apply (a : A) : (0 : A →⋆ₙ+* B) a = 0 :=
   rfl
 
@@ -310,7 +312,8 @@ instance : FunLike (A ≃⋆+* B) A B where
 
 section
 
-variable {A B : Type*} [NonUnitalSemiring A] [StarRing A] [NonUnitalSemiring B] [StarRing B]
+variable {A B : Type*} [NonUnitalSemiring A] [Star A] [StarRing A] [NonUnitalSemiring B] [Star B]
+  [StarRing B]
 
 /-- A ⋆-ring equivalence is a non-unital ⋆-ring homomorphism. -/
 def toNonUnitalStarRingHom (f : A ≃⋆+* B) : A →⋆ₙ+* B where
@@ -319,12 +322,13 @@ def toNonUnitalStarRingHom (f : A ≃⋆+* B) : A →⋆ₙ+* B where
 
 instance : CoeOut (A ≃⋆+* B) (A →⋆ₙ+* B) where coe := StarRingEquiv.toNonUnitalStarRingHom
 
+omit [StarRing A] [StarRing B] in
 lemma toNonUnitalRingHom_toNonUnitalStarRingHom (f : A ≃⋆+* B) :
     f.toNonUnitalStarRingHom.toNonUnitalRingHom = f.toRingEquiv.toNonUnitalRingHom := rfl
 
 @[simp]
 lemma coe_toNonUnitalStarRingHom {A B : Type*}
-    [NonUnitalSemiring A] [StarRing A] [NonUnitalSemiring B] [StarRing B] (f : A ≃⋆+* B) :
+    [NonUnitalSemiring A] [Star A] [NonUnitalSemiring B] [Star B] (f : A ≃⋆+* B) :
     (f.toNonUnitalStarRingHom : A → B) = f := rfl
 
 end

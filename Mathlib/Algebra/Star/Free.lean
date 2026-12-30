@@ -25,10 +25,14 @@ namespace FreeMonoid
 
 variable {α : Type*}
 
-instance : StarMul (FreeMonoid α) where
+instance : Star (FreeMonoid α) where
   star := ofList ∘ .reverse ∘ toList
-  star_involutive _ := by simp
-  star_mul _ _ := by simp
+
+instance : InvolutiveStar (FreeMonoid α) where
+  star_involutive _ := by simp [star]
+
+instance : StarMul (FreeMonoid α) where
+  star_mul _ _ := by simp [star]
 
 @[simp]
 theorem star_of (x : α) : star (of x) = of x :=
@@ -45,11 +49,13 @@ namespace FreeAlgebra
 
 variable {R : Type*} [CommSemiring R] {X : Type*}
 
-/-- The star ring formed by reversing the elements of products -/
-instance : StarRing (FreeAlgebra R X) where
+/-- The star operation formed by reversing the elements of products -/
+instance : Star (FreeAlgebra R X) where
   star := MulOpposite.unop ∘ lift R (MulOpposite.op ∘ ι R)
+
+instance : StarRing (FreeAlgebra R X) where
   star_involutive x := by
-    simp only [Function.comp_apply]
+    simp only [star, Function.comp_apply]
     let y := lift R (X := X) (MulOpposite.op ∘ ι R)
     refine induction (motive := fun x ↦ (y (y x).unop).unop = x) _ _ ?_ ?_ ?_ ?_ x
     · intros
@@ -60,15 +66,15 @@ instance : StarRing (FreeAlgebra R X) where
       simp [*]
     · intros
       simp [*]
-  star_mul a b := by simp
-  star_add a b := by simp
+  star_mul a b := by simp [star]
+  star_add a b := by simp [star]
 
 @[simp]
-theorem star_ι (x : X) : star (ι R x) = ι R x := by simp [star, Star.star]
+theorem star_ι (x : X) : star (ι R x) = ι R x := by simp [star]
 
 @[simp]
 theorem star_algebraMap (r : R) : star (algebraMap R (FreeAlgebra R X) r) = algebraMap R _ r := by
-  simp [star, Star.star]
+  simp [star]
 
 /-- `star` as an `AlgEquiv` -/
 def starHom : FreeAlgebra R X ≃ₐ[R] (FreeAlgebra R X)ᵐᵒᵖ :=

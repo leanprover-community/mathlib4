@@ -39,7 +39,8 @@ variable {A : Type*}
 
 section StarOrderedRing
 
-variable [NonUnitalSemiring A] [StarRing A] [PartialOrder A] [StarOrderedRing A] [IsProperStar A]
+variable [NonUnitalSemiring A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+  [IsProperStar A]
 
 lemma isStarOrtho_iff_of_nonneg {a b : A} (ha : 0 ≤ a) :
     a ⋆⟂ b ↔ star b * a * b = 0 ∧ b * a * star b = 0 := by
@@ -116,7 +117,8 @@ end StarOrderedRing
 
 section NonUnitalRing
 
-variable [NonUnitalRing A] [StarRing A] [PartialOrder A] [StarOrderedRing A] [IsProperStar A]
+variable [NonUnitalRing A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+  [IsProperStar A]
 
 /-- If `p` and `p + q` are star projections and `0 ≤ q`, then `p ⋆⟂ q`. -/
 lemma IsStarProjection.isStarOrtho_of_add {p q : A} (hp : IsStarProjection p)

@@ -376,7 +376,7 @@ theorem blockDiagonal_transpose (M : o → Matrix m n α) :
   · rfl
 
 @[simp]
-theorem blockDiagonal_conjTranspose {α : Type*} [AddMonoid α] [StarAddMonoid α]
+theorem blockDiagonal_conjTranspose {α : Type*} [AddMonoid α] [Star α] [StarAddMonoid α]
     (M : o → Matrix m n α) : (blockDiagonal M)ᴴ = blockDiagonal fun k => (M k)ᴴ := by
   simp only [conjTranspose, blockDiagonal_transpose]
   rw [blockDiagonal_map _ star (star_zero α)]
@@ -632,7 +632,7 @@ theorem blockDiagonal'_transpose (M : ∀ i, Matrix (m' i) (n' i) α) :
   split_ifs <;> grind
 
 @[simp]
-theorem blockDiagonal'_conjTranspose {α} [AddMonoid α] [StarAddMonoid α]
+theorem blockDiagonal'_conjTranspose {α} [AddMonoid α] [Star α] [StarAddMonoid α]
     (M : ∀ i, Matrix (m' i) (n' i) α) : (blockDiagonal' M)ᴴ = blockDiagonal' fun k => (M k)ᴴ := by
   simp only [conjTranspose, blockDiagonal'_transpose]
   exact blockDiagonal'_map _ star (star_zero α)

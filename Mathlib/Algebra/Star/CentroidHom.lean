@@ -29,7 +29,7 @@ namespace CentroidHom
 
 section NonUnitalNonAssocStarSemiring
 
-variable [NonUnitalNonAssocSemiring α] [StarRing α]
+variable [NonUnitalNonAssocSemiring α] [Star α] [StarRing α]
 
 instance : Star (CentroidHom α) where
   star f :=
@@ -104,8 +104,7 @@ lemma starCenterToCentroid_apply (z : NonUnitalStarSubsemiring.center α) (a : �
 /--
 Let `α` be a star ring with commutative centroid. Then the centroid is a star ring.
 -/
-@[reducible]
-def starRingOfCommCentroidHom (mul_comm : IsMulCommutative (CentroidHom α)) :
+lemma starRingOfCommCentroidHom (mul_comm : IsMulCommutative (CentroidHom α)) :
     StarRing (CentroidHom α) where
   __ := instStarAddMonoid
   star_mul _ _ := ext fun _ ↦ by simp [mul_comm']
@@ -114,7 +113,7 @@ end NonUnitalNonAssocStarSemiring
 
 section NonAssocStarSemiring
 
-variable [NonAssocSemiring α] [StarRing α]
+variable [NonAssocSemiring α] [Star α] [StarRing α]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The canonical isomorphism from the center of a (non-associative) semiring onto its centroid. -/

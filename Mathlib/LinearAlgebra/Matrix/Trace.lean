@@ -68,7 +68,8 @@ theorem trace_transpose (A : Matrix n n R) : trace Aᵀ = trace A :=
   rfl
 
 @[simp]
-theorem trace_conjTranspose [StarAddMonoid R] (A : Matrix n n R) : trace Aᴴ = star (trace A) :=
+theorem trace_conjTranspose [Star R] [StarAddMonoid R] (A : Matrix n n R) :
+    trace Aᴴ = star (trace A) :=
   (star_sum _ _).symm
 
 variable (n α R)

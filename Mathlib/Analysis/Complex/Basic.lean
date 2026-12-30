@@ -743,7 +743,7 @@ instance (priority := 900) ContinuousSMul.complexToReal {E : Type*} [Topological
 
 open scoped ComplexStarModule
 
-variable {M : Type*} [AddCommGroup M] [StarAddMonoid M] [Module ℂ M] [StarModule ℂ M]
+variable {M : Type*} [AddCommGroup M] [Star M] [StarAddMonoid M] [Module ℂ M] [StarModule ℂ M]
   [TopologicalSpace M] [ContinuousConstSMul ℂ M] [ContinuousStar M]
 
 @[fun_prop]
@@ -759,8 +759,8 @@ end ContinuousRealPart
 
 section realPart_imaginaryPart
 
-variable {A : Type*} [SeminormedAddCommGroup A] [StarAddMonoid A] [NormedSpace ℂ A] [StarModule ℂ A]
-  [NormedStarGroup A]
+variable {A : Type*} [SeminormedAddCommGroup A] [Star A] [StarAddMonoid A] [NormedSpace ℂ A]
+  [StarModule ℂ A] [NormedStarGroup A]
 
 lemma realPart.norm_le (x : A) : ‖realPart x‖ ≤ ‖x‖ := by
   rw [← inv_mul_cancel_left₀ two_ne_zero ‖x‖, ← AddSubgroup.norm_coe, realPart_apply_coe,

@@ -94,8 +94,8 @@ lemma toOnePoint_smul [Zero R] [SMulZeroClass S R] [ContinuousConstSMul S R]
   ext x; induction x using OnePoint.rec <;> simp
 
 @[simp]
-lemma toOnePoint_star [AddMonoid R] [StarAddMonoid R] [ContinuousStar R]
-    (f : C₀(X, R)) : (star f).toOnePoint = star f.toOnePoint := by
+lemma toOnePoint_star [AddMonoid R] [Star R] [StarAddMonoid R] [ContinuousStar R] (f : C₀(X, R)) :
+    (star f).toOnePoint = star f.toOnePoint := by
   ext x; induction x using OnePoint.rec <;> simp
 
 variable (X R S)
@@ -145,16 +145,16 @@ def toOnePointNonUnitalAlgHom [NonUnitalNonAssocSemiring R] [IsTopologicalSemiri
 /-- `ZeroAtInftyContinuousMap.toOnePoint` as a `NonUnitalStarAlgHom`. -/
 @[simps apply]
 def toOnePointNonUnitalStarAlgHom [NonUnitalNonAssocSemiring R]
-    [IsTopologicalSemiring R] [Semiring S] [Module S R] [ContinuousConstSMul S R] [StarRing R]
-    [ContinuousStar R] : C₀(X, R) →⋆ₙₐ[S] C(OnePoint X, R) where
+    [IsTopologicalSemiring R] [Semiring S] [Module S R] [ContinuousConstSMul S R] [Star R]
+    [StarRing R] [ContinuousStar R] : C₀(X, R) →⋆ₙₐ[S] C(OnePoint X, R) where
   __ := toOnePointNonUnitalAlgHom X R S
   toFun := toOnePoint
   map_star' := toOnePoint_star
 
 @[simp]
 lemma toNonUnitalAlgHom_toOnePointNonUnitalStarAlgHom [NonUnitalNonAssocSemiring R]
-    [IsTopologicalSemiring R] [Semiring S] [Module S R] [ContinuousConstSMul S R] [StarRing R]
-    [ContinuousStar R] :
+    [IsTopologicalSemiring R] [Semiring S] [Module S R] [ContinuousConstSMul S R] [Star R]
+    [StarRing R] [ContinuousStar R] :
     (toOnePointNonUnitalStarAlgHom X R S).toNonUnitalAlgHom = toOnePointNonUnitalAlgHom X R S :=
   rfl
 
@@ -202,7 +202,7 @@ lemma toZeroAtInfty_smul [Semiring S] [Module S R] [ContinuousConstSMul S R]
   ext; simp [smul_sub]
 
 @[simp]
-lemma toZeroAtInfty_star [StarAddMonoid R] [ContinuousStar R] (g : C(OnePoint X, R)) :
+lemma toZeroAtInfty_star [Star R] [StarAddMonoid R] [ContinuousStar R] (g : C(OnePoint X, R)) :
     (star g).toZeroAtInfty = star g.toZeroAtInfty := by
   ext; simp
 
@@ -299,7 +299,8 @@ lemma unitizationEquiv_sub (f g : Unitization R C₀(X, R)) :
   simp [sub_eq_add_neg]
 
 @[simp]
-lemma unitizationEquiv_star [StarAddMonoid R] [ContinuousStar R] (f : Unitization R C₀(X, R)) :
+lemma unitizationEquiv_star [Star R] [StarAddMonoid R] [ContinuousStar R]
+    (f : Unitization R C₀(X, R)) :
     unitizationEquiv X R (star f) = star (unitizationEquiv X R f) := by
   ext x; induction x using OnePoint.rec <;> simp
 
@@ -408,7 +409,7 @@ lemma toLinearEquiv_unitizationAlgEquiv :
     (unitizationAlgEquiv X R S).toLinearEquiv = unitizationLinearEquiv X R S :=
   rfl
 
-variable [StarRing R] [ContinuousStar R]
+variable [Star R] [StarRing R] [ContinuousStar R]
 
 variable (X R S) in
 /-- `ZeroAtInftyContinuousMap.unitizationEquiv` as a `StarAlgEquiv`. -/

@@ -55,16 +55,18 @@ attribute [simp] isQuasiregular_star_mul_self
 
 section NonUnitalSemiring
 
-variable {R : Type*} [NonUnitalSemiring R] [StarRing R] [IsSymmetricStarRing R]
+variable {R : Type*} [NonUnitalSemiring R] [Star R] [StarRing R] [IsSymmetricStarRing R]
 
 @[simp]
 theorem isQuasiregular_mul_star_self (x : R) : IsQuasiregular (x * star x) :=
   congr(IsQuasiregular ($(star_star x) * star x)).mp (isQuasiregular_star_mul_self (star x))
 
+omit [StarRing R] in
 theorem IsSelfAdjoint.isQuasiregular_mul_self {x : R} (hx : IsSelfAdjoint x) :
     IsQuasiregular (x * x) :=
   congr(IsQuasiregular ($hx.star_eq * x)).mp (isQuasiregular_star_mul_self x)
 
+omit [StarRing R] in
 theorem isQuasiregular_star_mul_self_smul_star_mul_self {S : Type*} [Monoid S] [Star S]
     [MulAction S R] [StarModule S R] [IsScalarTower S R R] [SMulCommClass S R R] (s : S) (x : R) :
     IsQuasiregular ((star s * s) • (star x * x)) := by
@@ -75,7 +77,7 @@ end NonUnitalSemiring
 
 section NonUnitalRing
 
-variable {R : Type*} [NonUnitalRing R] [StarRing R] [IsSymmetricStarRing R]
+variable {R : Type*} [NonUnitalRing R] [Star R] [StarRing R] [IsSymmetricStarRing R]
 
 theorem skewAdjoint.isQuasiregular_of_mem {x : R} (hx : x ∈ skewAdjoint R) :
     IsQuasiregular x := by
@@ -88,8 +90,9 @@ end NonUnitalRing
 
 section Semiring
 
-variable {R : Type*} [Semiring R] [StarRing R] [IsSymmetricStarRing R]
+variable {R : Type*} [Semiring R] [Star R] [StarRing R] [IsSymmetricStarRing R]
 
+omit [StarRing R] in
 @[simp]
 theorem isUnit_one_add_star_mul_self (x : R) : IsUnit (1 + star x * x) :=
   (isQuasiregular_star_mul_self x).isUnit_one_add
@@ -98,6 +101,7 @@ theorem isUnit_one_add_star_mul_self (x : R) : IsUnit (1 + star x * x) :=
 theorem isUnit_one_add_mul_star_self (x : R) : IsUnit (1 + x * star x) :=
   (isQuasiregular_mul_star_self x).isUnit_one_add
 
+omit [StarRing R] in
 theorem IsSelfAdjoint.isUnit_one_add_mul_self {x : R} (hx : IsSelfAdjoint x) :
     IsUnit (1 + x * x) :=
   hx.isQuasiregular_mul_self.isUnit_one_add
@@ -118,7 +122,7 @@ theorem isSymmetricStarRing_iff_forall_isUnit [Star R] :
   ⟨fun _ x ↦ (isQuasiregular_star_mul_self x).isUnit_one_add,
     fun h ↦ ⟨fun x ↦ isQuasiregular_iff_isUnit.mpr (h x)⟩⟩
 
-variable [StarRing R] [IsSymmetricStarRing R]
+variable [Star R] [StarRing R] [IsSymmetricStarRing R]
 
 theorem skewAdjoint.isUnit_one_add_of_mem {x : R} (hx : x ∈ skewAdjoint R) : IsUnit (1 + x) :=
   (isQuasiregular_of_mem hx).isUnit_one_add
@@ -149,7 +153,7 @@ instance {ι : Type*} {R : ι → Type*} [∀ i, NonUnitalSemiring (R i)] [∀ i
   isQuasiregular_star_mul_self x :=
     (isQuasiregular_pi_iff _).mpr fun i ↦ isQuasiregular_star_mul_self (x i)
 
-instance [StarRing R] [IsSymmetricStarRing R] : IsSymmetricStarRing Rᵐᵒᵖ where
+instance [Star R] [StarRing R] [IsSymmetricStarRing R] : IsSymmetricStarRing Rᵐᵒᵖ where
   isQuasiregular_star_mul_self x :=
     MulOpposite.isQuasiregular_op_iff.mpr (isQuasiregular_mul_star_self x.unop)
 

@@ -49,7 +49,7 @@ public lemma sum_le_apply_of_mem {s : Finset ι} {k l : ι} (hk : k ∉ s) (hl :
     fun j hj _ ↦ hA k j (ne_of_mem_of_not_mem hj hk).symm
 
 open Finset in
-public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [StarRing R] [TrivialStar R]
+public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [Star R] [StarRing R] [TrivialStar R]
     {d u : ι → R} (hd : ∀ i, 0 < d i) (hsymm : (diagonal d * A).IsSymm) (hu : ∀ i, 0 < u i)
     (hAu : ∀ i, 0 < (A *ᵥ u) i) :
     (diagonal d * A).PosDef := by
@@ -82,7 +82,7 @@ public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [StarRing R] [Tr
       ⟨i, mem_univ i, mul_pos (hr' i) <| by positivity⟩
   linarith
 
-public lemma exists_posDef_diagonal_mul_of_isPosSymmetrizable [DecidableEq ι] [StarRing R]
+public lemma exists_posDef_diagonal_mul_of_isPosSymmetrizable [DecidableEq ι] [Star R] [StarRing R]
     [TrivialStar R] {u : ι → R} (h : A.IsPosSymmetrizable) (hu : ∀ i, 0 < u i)
     (hAu : ∀ i, 0 < (A *ᵥ u) i) :
     ∃ d, (∀ i, 0 < d i) ∧ (diagonal d * A).PosDef := by
@@ -93,11 +93,12 @@ end
 
 open Module.End
 
-variable [DecidableEq ι] [StarRing R] [TrivialStar R]
-  (d : ι → R) (hA : (diagonal d * A).PosDef) (hD : ∀ i, 0 < d i)
+variable [DecidableEq ι] [Star R] [StarRing R] [TrivialStar R] (d : ι → R)
+  (hA : (diagonal d * A).PosDef) (hD : ∀ i, 0 < d i)
 
 include hA hD
 
+omit [StarRing R] in
 public lemma diag_pos_of_mul_diagonal_posDef (i : ι) :
     0 < A i i := by
   rw [← mul_pos_iff_of_pos_left (hD i)]

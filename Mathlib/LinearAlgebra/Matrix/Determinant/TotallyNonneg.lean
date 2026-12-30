@@ -65,11 +65,11 @@ protected lemma IsTotallyNonneg.transpose (hM : M.IsTotallyNonneg) :
 @[simp] theorem isTotallyNonneg_transpose_iff :
     Mᵀ.IsTotallyNonneg ↔ M.IsTotallyNonneg := ⟨(·.transpose), (·.transpose)⟩
 
-protected lemma IsTotallyNonneg.conjTranspose [StarRing R] [StarOrderedRing R]
+protected lemma IsTotallyNonneg.conjTranspose [Star R] [StarRing R] [StarOrderedRing R]
     (hM : M.IsTotallyNonneg) : Mᴴ.IsTotallyNonneg := fun _ _ _ hrows hcols ↦ by
   simp [← conjTranspose_submatrix, hM hcols hrows]
 
-@[simp] theorem isTotallyNonneg_conjTranspose_iff [StarRing R] [StarOrderedRing R] :
+@[simp] theorem isTotallyNonneg_conjTranspose_iff [Star R] [StarRing R] [StarOrderedRing R] :
     Mᴴ.IsTotallyNonneg ↔ M.IsTotallyNonneg := ⟨(by simpa using ·.conjTranspose), (·.conjTranspose)⟩
 
 variable [IsOrderedRing R]

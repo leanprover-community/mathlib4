@@ -14,6 +14,8 @@ public import Mathlib.Basic.Real.Basic
 
 public section
 
+instance : Star ℝ := starOfComm
+
 /-- The real numbers are a \*-ring, with the trivial \*-structure. -/
 instance : StarRing ℝ :=
   starRingOfComm
