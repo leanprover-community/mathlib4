@@ -84,6 +84,9 @@ and `R` is the coefficient ring. -/
 def MvPowerSeries (σ : Type*) (R : Type*) :=
   (σ →₀ ℕ) → R
 
+/-- Constructor for multivariate formal power series. -/
+def MvPowerSeries.mk {σ R : Type*} (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
+
 namespace MvPowerSeries
 
 open Finsupp
@@ -137,9 +140,6 @@ def coeff (n : σ →₀ ℕ) : MvPowerSeries σ R →ₗ[R] R :=
 
 theorem coeff_apply (f : MvPowerSeries σ R) (d : σ →₀ ℕ) : coeff d f = f d :=
   rfl
-
-/-- Constructor for multivariate formal power series. -/
-def mk (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
 
 @[simp]
 theorem coeff_mk (f : (σ →₀ ℕ) → R) (n : σ →₀ ℕ) : coeff n (mk f) = f n :=
