@@ -25,8 +25,6 @@ namespace Algebra.FormallySmooth
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   {S : Type*} [CommRing S] [Algebra R S] (I : Ideal S) (f : A →ₐ[R] S ⧸ I)
 
-open RingHom
-
 variable [FormallySmooth R A]
 
 /--

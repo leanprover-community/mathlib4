@@ -43,8 +43,6 @@ matrix, diagonal, det, block triangular
 
 open Finset Function OrderDual
 
-open Matrix
-
 universe v
 
 variable {α m n : Type*} {m' : α → Type*}

@@ -33,7 +33,8 @@ import Mathlib.Data.Set.Function
 
 public section
 
-open Function Set Pointwise
+open Function Set
+open scoped Pointwise
 
 section MulActionSemiHomClass
 

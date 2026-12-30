@@ -47,7 +47,7 @@ See `TopRep.d`.
 variable {k G : Type*} [Ring k] [Group G] [TopologicalSpace k]
   [TopologicalSpace G] [IsTopologicalGroup G]
 
-open CategoryTheory ContRepresentation
+open CategoryTheory
 
 namespace TopRep
 

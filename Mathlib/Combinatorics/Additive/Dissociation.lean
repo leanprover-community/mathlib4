@@ -27,8 +27,6 @@ independence and linear span of sets in a vector space but where the scalars are
 * `Finset.mulSpan`/`Finset.addSpan`: Span of a finset.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
 variable {α β : Type*} [CommGroup α] [CommGroup β]

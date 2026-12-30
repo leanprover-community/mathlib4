@@ -201,7 +201,7 @@ example (x : WithBot Unit) (h : x ≠ ⊥) : True := by
 
 example (n : ℕ) (hn : 0 < n) : True := by
   lift n to ℕ+
-  · guard_target =ₛ 0 < n
+  · guard_target = 0 < n
     exact hn
 
   guard_hyp n : ℕ+

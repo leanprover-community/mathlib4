@@ -30,7 +30,8 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory CartesianMonoidalCategory
+open CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 

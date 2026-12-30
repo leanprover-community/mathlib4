@@ -26,7 +26,8 @@ finitely many variables, over a regular local ring is again a regular local ring
 
 variable {R : Type*} [CommRing R]
 
-open PowerSeries IsLocalRing
+open IsLocalRing
+open scoped PowerSeries
 
 instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R] :
     IsRegularLocalRing R⟦X⟧ := by

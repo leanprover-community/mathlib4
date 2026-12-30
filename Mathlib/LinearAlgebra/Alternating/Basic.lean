@@ -799,8 +799,6 @@ theorem map_linearDependent {K M N : Type*} [Ring K] [IsDomain K] [AddCommGroup 
 
 section Fin
 
-open Fin
-
 /-- A version of `MultilinearMap.cons_add` for `AlternatingMap`. -/
 theorem map_vecCons_add {n : ℕ} (f : M [⋀^Fin n.succ]→ₗ[R] N) (m : Fin n → M) (x y : M) :
     f (Matrix.vecCons (x + y) m) = f (Matrix.vecCons x m) + f (Matrix.vecCons y m) :=

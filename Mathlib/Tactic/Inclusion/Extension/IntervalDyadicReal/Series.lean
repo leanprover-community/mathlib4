@@ -40,11 +40,10 @@ compared to `O(n)` for linear computation) rather than performance.
 ## References
 
 * {cite "HaiblePapanikolaou1998"}[B. Haible, T. Papanikolaou, _Fast multiprecision evaluation of
-  series of rational numbers_], {url}`https://www.ginac.de/CLN/binsplit.pdf`
+  series of rational numbers_]
 * {cite "GrahamKnuthPatashnik1994"}[R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete
   Mathematics_], 2nd ed., §5.5
-* {cite "Johansson-arb-hypgeom"}[F. Johansson, _hypgeom.h – support for hypergeometric series_], Arb
-  documentation, {url}`https://arblib.org/hypgeom.html`
+* {cite "Johansson-arb-hypgeom"}[F. Johansson, _hypgeom.h – support for hypergeometric series_]
 -/
 
 public section

@@ -27,7 +27,7 @@ to add a `(h : ¬IsField A)` assumption whenever this is explicitly needed.
 ## References
 
 * {cite "marcus1977number"}[D. Marcus, _Number Fields_]
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 * {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
@@ -38,7 +38,7 @@ dedekind domain, dedekind ring
 public section
 
 open Algebra Module
-open scoped nonZeroDivisors Polynomial
+open scoped nonZeroDivisors
 
 variable (A K : Type*) [CommRing A] [Field K]
 

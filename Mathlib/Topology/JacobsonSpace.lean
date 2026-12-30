@@ -21,12 +21,12 @@ public import Mathlib.Topology.LocalAtTarget
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/005T
+* {url}`https://stacks.math.columbia.edu/tag/005T`
 -/
 
 @[expose] public section
 
-open Topology TopologicalSpace
+open Topology
 
 variable (X) {Y} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 

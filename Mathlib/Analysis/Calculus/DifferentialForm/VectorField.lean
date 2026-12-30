@@ -38,7 +38,6 @@ For this reason, we have `-` before the sum in our formal statement.
 public section
 
 open ContinuousAlternatingMap Finset VectorField
-open scoped Topology
 
 variable {𝕜 E F : Type*}
   [NontriviallyNormedField 𝕜]

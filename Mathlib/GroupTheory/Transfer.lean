@@ -37,8 +37,6 @@ namespace leftTransversals
 
 open Finset MulAction
 
-open scoped Pointwise
-
 variable (R S T : H.LeftTransversal) [FiniteIndex H]
 
 /-- The difference of two left transversals -/

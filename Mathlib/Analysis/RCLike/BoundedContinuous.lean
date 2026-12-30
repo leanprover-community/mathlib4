@@ -15,9 +15,7 @@ import Mathlib.Analysis.Normed.Operator.NNNorm
 
 public section
 
-open Real RCLike BoundedContinuousFunction
-
-open scoped Topology
+open BoundedContinuousFunction
 
 variable (𝕜 E : Type*) [RCLike 𝕜] [PseudoEMetricSpace E]
 

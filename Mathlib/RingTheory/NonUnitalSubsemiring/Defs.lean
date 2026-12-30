@@ -63,8 +63,6 @@ namespace NonUnitalSubsemiringClass
 
 variable [SetLike S R] [NonUnitalSubsemiringClass S R] (s : S)
 
-open AddSubmonoidClass
-
 /- Prefer subclasses of `NonUnitalNonAssocSemiring` over subclasses of
 `NonUnitalSubsemiringClass`. -/
 /-- A non-unital subsemiring of a `NonUnitalNonAssocSemiring` inherits a
@@ -329,8 +327,6 @@ variable [NonUnitalNonAssocSemiring S]
   [NonUnitalRingHomClass F R S]
   {S' : Type*} [SetLike S' S] [NonUnitalSubsemiringClass S' S]
   {s : NonUnitalSubsemiring R}
-
-open NonUnitalSubsemiringClass NonUnitalSubsemiring
 
 /-- Restriction of a non-unital ring homomorphism to a non-unital subsemiring of the codomain. -/
 def codRestrict (f : F) (s : S') (h : ∀ x, f x ∈ s) : R →ₙ+* s where

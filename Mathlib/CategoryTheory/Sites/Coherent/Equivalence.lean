@@ -21,8 +21,6 @@ namespace CategoryTheory
 
 variable {C : Type*} [Category* C]
 
-open GrothendieckTopology
-
 namespace Equivalence
 
 variable {D : Type*} [Category* D]

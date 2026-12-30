@@ -18,7 +18,8 @@ ring at the point in question to be a discrete valuation ring. The results that 
 
 public section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing Order TopologicalSpace WithZero
+open AlgebraicGeometry IsLocalRing Order
+open scoped WithZero
 
 universe u
 

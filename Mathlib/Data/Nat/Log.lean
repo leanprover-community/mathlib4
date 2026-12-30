@@ -29,7 +29,7 @@ In order to compute, e.g., `Nat.log b n`, we compute `e = Nat.log (b * b) n` fir
 then figure out whether the answer is `2 * e` or `2 * e + 1`.
 The actual implementations use fuel recursion so that `(by decide : Nat.log 2 20 = 4)` works.
 
-Adapted from https://downloads.haskell.org/~ghc/9.0.1/docs/html/libraries/ghc-bignum-1.0/GHC-Num-BigNat.html#v:bigNatLogBase-35-
+Adapted from {url}`https://downloads.haskell.org/~ghc/9.0.1/docs/html/libraries/ghc-bignum-1.0/GHC-Num-BigNat.html#v:bigNatLogBase-35-`
 
 Note a tail-recursive version of `Nat.log` is also possible:
 ```

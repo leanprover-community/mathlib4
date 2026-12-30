@@ -19,9 +19,6 @@ if and only if `a` has infinite order (in other words, if `a / p` is irrational)
 
 public section
 
-open MeasureTheory AddSubgroup
-open scoped Pointwise
-
 namespace AddCircle
 
 variable {p : ℝ} [Fact (0 < p)]

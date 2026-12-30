@@ -32,8 +32,6 @@ We define the following notation in scope `SetFamily`:
 
 @[expose] public section
 
-open Function
-
 variable {F α β : Type*}
 
 /-- Notation typeclass for pointwise supremum `⊻`. -/
@@ -67,7 +65,7 @@ protected def hasSups : HasSups (Set α) :=
 
 scoped[SetFamily] attribute [instance] Set.hasSups
 
-open SetFamily
+open scoped SetFamily
 
 variable {s s₁ s₂ t t₁ t₂ u} {a b c : α}
 
@@ -197,7 +195,7 @@ protected def hasInfs : HasInfs (Set α) :=
 
 scoped[SetFamily] attribute [instance] Set.hasInfs
 
-open SetFamily
+open scoped SetFamily
 
 variable {s s₁ s₂ t t₁ t₂ u} {a b c : α}
 
@@ -322,7 +320,7 @@ theorem infs_eq_inter {s t : Set α} (hs : IsLowerSet s) (ht : IsLowerSet t) : s
 
 end Infs
 
-open SetFamily
+open scoped SetFamily
 
 section DistribLattice
 
@@ -347,7 +345,7 @@ theorem isLowerSet_powerset (s : Set α) : IsLowerSet (𝒫 s) := fun _t _u htu 
 
 end Set
 
-open SetFamily
+open scoped SetFamily
 
 @[simp]
 theorem upperClosure_sups [SemilatticeSup α] (s t : Set α) :

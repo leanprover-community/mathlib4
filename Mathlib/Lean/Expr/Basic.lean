@@ -232,8 +232,6 @@ def letDepth : Expr → Nat
   | .letE _ _ _ b _ => b.letDepth + 1
   | _ => 0
 
-open Meta
-
 /-- Check that an expression contains no metavariables (after instantiation). -/
 -- There is a `TacticM` level version of this, but it's useful to have in `MetaM`.
 def ensureHasNoMVars (e : Expr) : MetaM Unit := do

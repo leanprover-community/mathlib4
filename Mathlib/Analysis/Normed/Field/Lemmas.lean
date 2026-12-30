@@ -31,7 +31,7 @@ assert_not_exists RestrictScalars
 variable {α β ι : Type*}
 
 open Filter Bornology Metric
-open scoped Topology NNReal Pointwise Uniformity
+open scoped Topology NNReal Pointwise
 
 section NormedDivisionRing
 

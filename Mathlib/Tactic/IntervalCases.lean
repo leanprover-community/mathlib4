@@ -28,7 +28,7 @@ public meta section
 
 namespace Mathlib.Tactic
 
-open Lean Meta Elab Term Qq Int
+open Lean Meta Elab Qq
 
 namespace IntervalCases
 

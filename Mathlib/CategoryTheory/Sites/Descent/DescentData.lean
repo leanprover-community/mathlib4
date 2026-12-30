@@ -32,8 +32,6 @@ satisfies `F.IsPrestackFor R.arrows` for all covering sieves `R`.
   when `F` also has a covariant functoriality, etc.).
 -/
 
-set_option backward.defeqAttrib.useBackward true
-
 @[expose] public section
 
 universe t t' t'' v' v u' u
@@ -128,7 +126,7 @@ lemma comp_hom {D₁ D₂ D₃ : F.DescentData f} (φ : D₁ ⟶ D₂) (φ' : D�
 /-- Given a family of morphisms `f : X i ⟶ S`, and `M : F.obj (.mk (op S))`,
 this is the object in `F.DescentData f` that is obtained by pulling back `M`
 over the `X i`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofObj (M : F.obj (.mk (op S))) : F.DescentData f where
   obj i := (F.map (f i).op.toLoc).toFunctor.obj M
   hom Y q i₁ i₂ f₁ f₂ hf₁ hf₂ :=
@@ -160,9 +158,8 @@ def isoMk {D₁ D₂ : F.DescentData f} (e : ∀ (i : ι), D₁.obj i ≅ D₂.o
 
 end DescentData
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The functor `F.obj (.mk (op S)) ⥤ F.DescentData f`. -/
-@[simps]
+@[simps, implicit_reducible]
 def toDescentData : F.obj (.mk (op S)) ⥤ F.DescentData f where
   obj M := .ofObj M
   map {M M'} φ := { hom i := (F.map (f i).op.toLoc).toFunctor.map φ }
@@ -185,7 +182,6 @@ def pullFunctorObjHom (D : F.DescentData f)
       (by simp [w, reassoc_of% hf₂]) ≫
     (F.mapComp (p' j₂).op.toLoc f₂.op.toLoc).hom.toNatTrans.app _
 
-set_option backward.isDefEq.respectTransparency false in -- Needed below.
 @[reassoc]
 lemma pullFunctorObjHom_eq (D : F.DescentData f)
     ⦃Y : C⦄ (q : Y ⟶ S') ⦃j₁ j₂ : ι'⦄ (f₁ : Y ⟶ X' j₁) (f₂ : Y ⟶ X' j₂)
@@ -202,9 +198,8 @@ lemma pullFunctorObjHom_eq (D : F.DescentData f)
   subst hq' hf₁' hf₂'
   simp [mapComp'_eq_mapComp, pullFunctorObjHom]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition for `pullFunctor`. -/
-@[simps]
+@[simps, implicit_reducible]
 def pullFunctorObj (D : F.DescentData f) :
     F.DescentData f' where
   obj j := (F.map (p' _).op.toLoc).toFunctor.obj (D.obj (α j))
@@ -232,12 +227,11 @@ def pullFunctorObj (D : F.DescentData f) :
 
 variable (F)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a family of morphisms `f : X i ⟶ S` and `f' : X' j ⟶ S'`, and suitable
 commutative diagrams `p' j ≫ f (α j) = f' j ≫ p`, this is the
 induced functor `F.DescentData f ⥤ F.DescentData f'`. (Up to a (unique) isomorphism,
 this functor only depends on `f` and `f'`, see `pullFunctorIso`.) -/
-@[simps]
+@[simps, implicit_reducible]
 def pullFunctor : F.DescentData f ⥤ F.DescentData f' where
   obj D := pullFunctorObj w D
   map {D₁ D₂} φ :=
@@ -270,8 +264,9 @@ def toDescentDataCompPullFunctorIso :
       (fun Y q i₁ i₂ f₁ f₂ hf₁ hf₂ ↦ by
         dsimp
         rw [F.isoMapOfCommSq_eq _ _ rfl, F.isoMapOfCommSq_eq _ _ rfl]
-        dsimp
-        simp only [Functor.map_comp, Category.assoc]
+        simp only [Cat.Hom.toNatIso_inv, Iso.trans_inv, Iso.symm_inv, Cat.Hom.toNatTrans_comp,
+          Cat.Hom.comp_toFunctor, NatTrans.comp_app, Functor.comp_obj, Functor.map_comp,
+          Category.assoc]
         rw [← F.mapComp'₀₂₃_inv_comp_mapComp'₀₁₃_hom_app_assoc p.op.toLoc
             (f' i₁).op.toLoc f₁.op.toLoc _ q.op.toLoc (p.op.toLoc ≫ q.op.toLoc) rfl
             (by grind) (by grind) M,
@@ -304,6 +299,7 @@ def pullFunctorIso {β : ι' → ι} {p'' : ∀ j, X' j ⟶ X (β j)}
   NatIso.ofComponents (fun D ↦ isoMk (fun j ↦ D.iso _ _ _) (by
     intro Y q j₁ j₂ f₁ f₂ hf₁ hf₂
     dsimp
+    simp only [iso_hom]
     rw [pullFunctorObjHom_eq _ _ _ _ _ (q ≫ p) _ _ rfl (by cat_disch) (by cat_disch),
       pullFunctorObjHom_eq _ _ _ _ _ (q ≫ p) _ _ rfl (by cat_disch) (by cat_disch),
       map_eq_pullHom_assoc _ _ (f₁ ≫ p' j₁) (f₁ ≫ p'' j₁) (by cat_disch) (by cat_disch),
@@ -317,7 +313,6 @@ def pullFunctorIso {β : ι' → ι} {p'' : ∀ j, X' j ⟶ X (β j)}
       ext j
       exact φ.comm _ _ _ rfl (by cat_disch))
 
-set_option backward.isDefEq.respectTransparency false in
 variable (S) in
 /-- The functor `F.DescentData f ⥤ F.DescentData f` corresponding to `pullFunctor`
 applied to identity morphisms is isomorphic to the identity functor. -/
@@ -330,7 +325,6 @@ def pullFunctorIdIso :
     rw [pullFunctorObjHom_eq_assoc _ _ _ _ _ q f₁ f₂ rfl]
     simp [mapComp'_id_comp_inv_app_assoc, mapComp'_id_comp_hom_app, ← Functor.map_comp]))
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The composition of two functors `pullFunctor` is isomorphic to `pullFunctor` applied
 to the compositions. -/
 @[simps!]
@@ -347,6 +341,7 @@ def pullFunctorCompIso
     (fun D ↦ isoMk (fun _ ↦ (Cat.Hom.toNatIso (F.mapComp' _ _ _ (by grind))).symm.app _) (by
       intro Y s k₁ k₂ f₁ f₂ hf₁ hf₂
       dsimp
+      simp only [Cat.Hom.toNatIso_inv]
       rw [pullFunctorObjHom_eq _ _ _ _ _ (s ≫ r) _ _ rfl,
         pullFunctorObjHom_eq _ _ _ _ _ (s ≫ q) (f₁ ≫ q' k₁) (f₂ ≫ q' k₂)]
       dsimp
@@ -360,12 +355,11 @@ def pullFunctorCompIso
 
 end
 
-set_option backward.isDefEq.respectTransparency false in
 variable {f} in
 /-- Up to an equivalence, the category `DescentData` for a pseudofunctor `F` and
 a family of morphisms `f : X i ⟶ S` is unchanged when we replace `S` by an isomorphic object,
 or when we replace `f` by another family which generate the same sieve. -/
-@[simps]
+@[simps, implicit_reducible]
 def pullFunctorEquivalence {S' : C} {ι' : Type t'} {X' : ι' → C} {f' : ∀ j, X' j ⟶ S'}
     (e : S' ≅ S) {α : ι' → ι} {p' : ∀ j, X' j ⟶ X (α j)}
     (w : ∀ j, p' j ≫ f (α j) = f' j ≫ e.hom)
@@ -382,7 +376,10 @@ def pullFunctorEquivalence {S' : C} {ι' : Type t'} {X' : ι' → C} {f' : ∀ j
   functor_unitIso_comp D := by
     ext j
     dsimp
-    simp only [Category.id_comp, Functor.map_comp, Category.assoc]
+    simp only [pullFunctorIdIso_inv_app_hom, pullFunctorIso_hom_app_hom, Category.id_comp,
+      Function.comp_apply, pullFunctorCompIso_inv_app_hom, op_comp, Quiver.Hom.comp_toLoc,
+      Functor.map_comp, pullFunctorCompIso_hom_app_hom, pullFunctorObj_obj, Category.assoc,
+      pullFunctorObj_hom, pullFunctorIdIso_hom_app_hom]
     rw [pullFunctorObjHom_eq_assoc _ _ _ _ _ (p' _ ≫ f _) (p' _ ≫ q' _ ≫ p' _) (p' _) (by simp)
         (by simp [w', reassoc_of% w]),
       map_eq_pullHom_assoc _ (p' j) (p' j) (p' _ ≫ q' _ ≫ p' _) (by simp) (by simp),
@@ -453,7 +450,6 @@ def subtypeCompatibleHomEquiv {M N : F.obj (.mk (op S))} :
           map_eq_pullHom (g.hom i₂) f₂.left Z.hom Z.hom (Over.w f₂) (Over.w f₂),
           cancel_epi, cancel_mono] using g.comm Z.hom f₁.left f₂.left (Over.w f₁) (Over.w f₂) }
 
-set_option backward.isDefEq.respectTransparency false in
 lemma subtypeCompatibleHomEquiv_toCompatible_presheafHomObjHomEquiv
     {M N : F.obj (.mk (op S))} (φ : M ⟶ N) :
     subtypeCompatibleHomEquiv F f (Presieve.Arrows.toCompatible _ _
@@ -586,7 +582,8 @@ lemma isPrestackFor_iff_isSheafFor' {S : C} (R : Sieve S) :
   · rintro X b ⟨Y, c, d, h, fac⟩
     replace fac := (Over.forget _).congr_map fac
     dsimp at fac
-    rw [Category.comp_id] at fac
+    simp only [Over.isoMk_inv_left, Over.map_obj_left, Over.mk_left, Iso.refl_inv,
+      Category.comp_id] at fac
     change R.arrows b.left
     simpa [fac] using R.downward_closed h d.left
 

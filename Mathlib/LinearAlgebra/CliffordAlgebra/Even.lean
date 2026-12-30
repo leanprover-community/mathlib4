@@ -44,8 +44,6 @@ variable {Q : QuadraticForm R M}
 -- that order is more natural
 variable {A B : Type*} [Ring A] [Ring B] [Algebra R A] [Algebra R B]
 
-open scoped DirectSum
-
 variable (Q)
 
 /-- The even submodule `CliffordAlgebra.evenOdd Q 0` is also a subalgebra. -/

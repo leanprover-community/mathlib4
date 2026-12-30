@@ -218,8 +218,6 @@ theorem prod_symm_apply (x : B) (w₁ : F₁) (w₂ : F₂) :
 
 end Bundle.Trivialization
 
-open Bundle
-
 variable [∀ x, Zero (E₁ x)] [∀ x, Zero (E₂ x)] [∀ x : B, TopologicalSpace (E₁ x)]
   [∀ x : B, TopologicalSpace (E₂ x)] [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
 
@@ -246,8 +244,6 @@ instance {e₁ : Trivialization F₁ (π F₁ E₁)} {e₂ : Trivialization F₂
 end Prod
 
 /-! ### Pullbacks of fiber bundles -/
-
-open Bundle
 
 section
 

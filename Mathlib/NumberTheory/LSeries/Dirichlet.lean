@@ -55,7 +55,7 @@ namespace ArithmeticFunction
 -- access notation `μ`
 open scoped Moebius
 
-open LSeries Nat Complex
+open LSeries Complex
 
 lemma not_LSeriesSummable_moebius_at_one : ¬ LSeriesSummable ↗μ 1 := by
   refine fun h ↦ not_summable_one_div_on_primes <| summable_ofReal.mp <| .of_neg ?_
@@ -84,8 +84,6 @@ end Moebius
 /-!
 ### L-series of Dirichlet characters
 -/
-
-open Nat
 
 open scoped ArithmeticFunction.zeta in
 lemma ArithmeticFunction.const_one_eq_zeta {R : Type*} [AddMonoidWithOne R] {n : ℕ} (hn : n ≠ 0) :
@@ -119,7 +117,7 @@ lemma apply_eq_toArithmeticFunction_apply {N : ℕ} {R : Type*} [CommMonoidWithZ
     χ n = toArithmeticFunction (χ ·) n := by
   simp [toArithmeticFunction, hn]
 
-open LSeries Nat Complex
+open LSeries Nat
 
 /-- Twisting by a Dirichlet character `χ` distributes over convolution. -/
 lemma mul_convolution_distrib {R : Type*} [CommSemiring R] {n : ℕ} (χ : DirichletCharacter R n)
@@ -243,7 +241,7 @@ see `ArithmeticFunction.LSeries_zeta_eq`), which agrees with the Riemann zeta fu
 on `re s > 1`. We state most results in two versions, one for `1` and one for `↗ζ`.
 -/
 
-open LSeries Nat Complex DirichletCharacter
+open LSeries Complex DirichletCharacter
 
 /-- The abscissa of (absolute) convergence of the constant sequence `1` is `1`. -/
 lemma LSeries.abscissaOfAbsConv_one : abscissaOfAbsConv 1 = 1 :=
@@ -357,7 +355,7 @@ section vonMangoldt
 ### The L-series of the von Mangoldt function
 -/
 
-open LSeries Nat Complex ArithmeticFunction
+open LSeries Complex ArithmeticFunction
 
 namespace ArithmeticFunction
 

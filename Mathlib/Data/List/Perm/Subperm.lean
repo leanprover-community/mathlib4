@@ -20,8 +20,6 @@ The notation `<+~` is used for sub-permutations.
 
 public section
 
-open Nat
-
 namespace List
 variable {α : Type*} {l l₁ l₂ : List α} {a : α}
 

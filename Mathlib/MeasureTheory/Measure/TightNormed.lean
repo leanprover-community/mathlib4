@@ -35,7 +35,7 @@ public section
 
 open Filter
 
-open scoped Topology ENNReal NNReal InnerProductSpace
+open scoped Topology NNReal InnerProductSpace
 
 namespace MeasureTheory
 

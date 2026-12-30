@@ -39,8 +39,6 @@ Once ported to mathlib4, this file will be a great golfing ground for Heather's 
 
 open Finset Fintype SimpleGraph SzemerediRegularity
 
-open scoped SzemerediRegularity.Positivity
-
 variable {α : Type*} [Fintype α] [DecidableEq α] {P : Finpartition (univ : Finset α)}
   (hP : P.IsEquipartition) (G : SimpleGraph α) [DecidableRel G.Adj] (ε : ℝ)
 
@@ -57,7 +55,7 @@ not-too-big uniform equipartition. -/
 noncomputable def increment : Finpartition (univ : Finset α) :=
   P.bind fun _ => chunk hP G ε
 
-open Finpartition Finpartition.IsEquipartition
+open Finpartition
 
 variable {hP G ε}
 

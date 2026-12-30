@@ -51,8 +51,6 @@ reconstruct any natural preadditive structure the category may have.
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory

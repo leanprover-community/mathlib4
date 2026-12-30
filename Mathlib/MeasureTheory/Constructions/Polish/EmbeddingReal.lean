@@ -15,7 +15,7 @@ import Mathlib.Analysis.Real.Cardinality
 
 @[expose] public section
 
-open Set Function PolishSpace TopologicalSpace Topology MeasureTheory
+open Set
 
 namespace MeasureTheory
 variable (α : Type*) [MeasurableSpace α] [StandardBorelSpace α]

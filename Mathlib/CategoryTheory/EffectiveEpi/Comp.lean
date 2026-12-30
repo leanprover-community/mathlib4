@@ -17,7 +17,7 @@ This file provides `EffectiveEpi` instances for certain compositions.
 
 namespace CategoryTheory
 
-open Limits Category
+open Category
 
 variable {C : Type*} [Category* C]
 
