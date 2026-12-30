@@ -228,6 +228,11 @@ theorem of_comp (hgf : IsLocalHomeomorph (g ∘ f)) (hg : IsLocalHomeomorph g)
   isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.mpr <|
     hgf.isLocalHomeomorphOn.of_comp_left hg.isLocalHomeomorphOn fun _ _ ↦ cont.continuousAt
 
+theorem of_comp_right (hgf : IsLocalHomeomorph (g ∘ f)) (hf : IsLocalHomeomorph f)
+    (surj : Function.Surjective f) : IsLocalHomeomorph g := by
+  rw [isLocalHomeomorph_iff_isLocalHomeomorphOn_univ, ← Set.image_univ_of_surjective surj]
+  exact hgf.isLocalHomeomorphOn.of_comp_right hf.isLocalHomeomorphOn
+
 theorem map_nhds_eq (hf : IsLocalHomeomorph f) (x : X) : (𝓝 x).map f = 𝓝 (f x) :=
   hf.isLocalHomeomorphOn.map_nhds_eq (Set.mem_univ x)
 
