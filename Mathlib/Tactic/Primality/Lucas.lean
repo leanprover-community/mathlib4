@@ -85,7 +85,8 @@ end
 
 public meta section
 
-open Lean Qq
+open Lean
+open scoped Qq
 
 namespace Mathlib.Tactic.Primality
 

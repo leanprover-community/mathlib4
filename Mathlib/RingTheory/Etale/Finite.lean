@@ -32,7 +32,8 @@ geometric point `Ω` of `R`, we define a fiber functor sending a finite étale `
 
 public section
 
-open CategoryTheory TensorProduct
+open CategoryTheory
+open scoped TensorProduct
 
 universe v w u
 

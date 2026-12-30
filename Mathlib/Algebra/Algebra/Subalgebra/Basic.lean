@@ -673,7 +673,7 @@ variable [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 variable (S T U : Subalgebra R A)
 
 instance subsingleton_of_subsingleton [Subsingleton A] : Subsingleton (Subalgebra R A) :=
-  ⟨fun B C => ext fun x => by simp only [Subsingleton.elim x 0, zero_mem B, zero_mem C]⟩
+  ⟨fun B C => ext fun x => by simp [Subsingleton.elim x 0, zero_mem B, zero_mem C]⟩
 
 theorem range_val : S.val.range = S :=
   ext <| Set.ext_iff.1 <| S.val.coe_range.trans Subtype.range_val
@@ -910,7 +910,7 @@ end Actions
 section Center
 
 theorem _root_.Set.algebraMap_mem_center (r : R) : algebraMap R A r ∈ Set.center A := by
-  simp only [Semigroup.mem_center_iff, commutes, forall_const]
+  simp [Semigroup.mem_center_iff, commutes]
 
 variable (R A)
 
@@ -1009,7 +1009,7 @@ lemma le_centralizer_centralizer {s : Subalgebra R A} :
 lemma centralizer_centralizer_centralizer {s : Set A} :
     centralizer R s.centralizer.centralizer = centralizer R s := by
   apply SetLike.coe_injective
-  simp only [coe_centralizer, Set.centralizer_centralizer_centralizer]
+  simp
 
 end Centralizer
 
@@ -1064,14 +1064,14 @@ variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B
 @[simps coe toSubsemiring]
 def equalizer (ϕ ψ : A →ₐ[R] B) : Subalgebra R A where
   carrier := { a | ϕ a = ψ a }
-  zero_mem' := by simp only [Set.mem_ofPred_eq, map_zero]
-  one_mem' := by simp only [Set.mem_ofPred_eq, map_one]
+  zero_mem' := by simp
+  one_mem' := by simp
   add_mem' {x y} (hx : ϕ x = ψ x) (hy : ϕ y = ψ y) := by
     rw [Set.mem_ofPred_eq, map_add, map_add, hx, hy]
   mul_mem' {x y} (hx : ϕ x = ψ x) (hy : ϕ y = ψ y) := by
     rw [Set.mem_ofPred_eq, map_mul, map_mul, hx, hy]
   algebraMap_mem' x := by
-    simp only [Set.mem_ofPred_eq, AlgHomClass.commutes]
+    simp [AlgHomClass.commutes]
 
 @[simp]
 theorem mem_equalizer (φ ψ : A →ₐ[R] B) (x : A) : x ∈ equalizer φ ψ ↔ φ x = ψ x :=

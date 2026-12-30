@@ -43,7 +43,8 @@ namespace Mathlib.Tactic.Abel
 
 meta section
 
-open Lean Elab Meta Tactic Qq
+open Lean Elab Meta Tactic
+open scoped Qq
 
 initialize registerTraceClass `abel
 initialize registerTraceClass `abel.detail

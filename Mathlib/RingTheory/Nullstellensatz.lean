@@ -62,9 +62,9 @@ variable (k) in
 def vanishingIdeal (V : Set (σ → K)) : Ideal (MvPolynomial σ k) where
   carrier := {p | ∀ x ∈ V, aeval x p = 0}
   zero_mem' _ _ := map_zero _
-  add_mem' {p q} hp hq x hx := by simp only [hq x hx, hp x hx, add_zero, map_add]
+  add_mem' {p q} hp hq x hx := by simp [hq x hx, hp x hx]
   smul_mem' p q hq x hx := by
-    simp only [hq x hx, smul_eq_mul, mul_zero, map_mul]
+    simp [hq x hx]
 
 @[simp]
 theorem mem_vanishingIdeal_iff {V : Set (σ → K)} {p : MvPolynomial σ k} :
@@ -116,7 +116,7 @@ theorem radical_le_vanishingIdeal_zeroLocus (I : Ideal (MvPolynomial σ k)) :
   intro p hp x hx
   rw [← mem_vanishingIdeal_singleton_iff]
   rw [radical_eq_sInf] at hp
-  refine
+  exact
     (mem_sInf.mp hp)
       ⟨le_trans (le_vanishingIdeal_zeroLocus I)
           (vanishingIdeal_anti_mono fun y hy => hy.symm ▸ hx),

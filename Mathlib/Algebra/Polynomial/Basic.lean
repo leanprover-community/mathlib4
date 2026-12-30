@@ -94,8 +94,7 @@ meta def unexpander : Unexpander
 
 end Polynomial
 
-open AddMonoidAlgebra Finset Module
-open Finsupp hiding single
+open AddMonoidAlgebra Finset
 open Function hiding Commute
 
 namespace Polynomial
@@ -395,11 +394,11 @@ theorem C_eq_natCast (n : ℕ) : C (n : R) = (n : R[X]) :=
 
 @[simp, grind =]
 theorem C_mul_monomial : C a * monomial n b = monomial n (a * b) := by
-  simp only [← monomial_zero_left, monomial_mul_monomial, zero_add]
+  simp [← monomial_zero_left, monomial_mul_monomial]
 
 @[simp, grind =]
 theorem monomial_mul_C : monomial n a * C b = monomial n (a * b) := by
-  simp only [← monomial_zero_left, monomial_mul_monomial, add_zero]
+  simp [← monomial_zero_left, monomial_mul_monomial]
 
 /-- `X` is the polynomial variable (aka indeterminate). -/
 def X : R[X] :=
@@ -687,8 +686,6 @@ theorem support_C_mul_X_pow_subset (n : ℕ) (c : R) :
   simpa only [C_mul_X_pow_eq_monomial] using support_monomial_subset n c
 
 @[deprecated (since := "2026-06-09")] alias support_C_mul_X_pow' := support_C_mul_X_pow_subset
-
-open Finset
 
 theorem support_binomial_subset (k m : ℕ) (x y : R) :
     Polynomial.support (C x * X ^ k + C y * X ^ m) ⊆ {k, m} :=

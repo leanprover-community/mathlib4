@@ -148,7 +148,7 @@ theorem ascPochhammer_succ_succ (r : R) (k : ℕ) :
   simp only [smeval_one, npow_one, npow_zero, one_smul]
   rw [← C_eq_natCast, smeval_C, npow_zero, add_assoc, add_mul, add_comm 1, @nsmul_one, add_mul]
   rw [← @nsmul_eq_mul, @add_rotate', @succ_nsmul, add_assoc]
-  simp only [Nat.cast_id, nsmul_eq_mul, one_mul]
+  simp
 
 theorem multichoose_succ_succ (r : R) (k : ℕ) :
     multichoose (r + 1) (k + 1) = multichoose r (k + 1) + multichoose (r + 1) k := by
@@ -248,8 +248,6 @@ end Pochhammer
 
 section Basic_Instances
 
-open Polynomial
-
 instance Nat.instBinomialRing : BinomialRing ℕ where
   multichoose := Nat.multichoose
   factorial_nsmul_multichoose r n := by
@@ -291,8 +289,6 @@ end Basic_Instances
 section Neg
 
 namespace Ring
-
-open Polynomial
 
 variable {R : Type*} [NonAssocRing R] [Pow R ℕ] [BinomialRing R]
 
@@ -377,8 +373,6 @@ end Neg
 section Choose
 
 namespace Ring
-
-open Polynomial
 
 variable {R : Type*}
 

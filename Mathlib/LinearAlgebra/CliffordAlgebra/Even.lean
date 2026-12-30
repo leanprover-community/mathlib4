@@ -44,8 +44,6 @@ variable {Q : QuadraticForm R M}
 -- that order is more natural
 variable {A B : Type*} [Ring A] [Ring B] [Algebra R A] [Algebra R B]
 
-open scoped DirectSum
-
 variable (Q)
 
 /-- The even submodule `CliffordAlgebra.evenOdd Q 0` is also a subalgebra. -/
@@ -178,7 +176,7 @@ private theorem fFold_fFold (m : M) (x : A × S f) : fFold f m (fFold f m x) = Q
   · ext m₁
     change f.bilin _ _ * g m = Q m • g m₁
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hg
-    · rintro _ ⟨b, m₃, rfl⟩
+    · rintro - ⟨b, m₃, rfl⟩
       change f.bilin _ _ * (f.bilin _ _ * b) = Q m • (f.bilin _ _ * b)
       rw [← smul_mul_assoc, ← mul_assoc, f.contract_mid]
     · simp

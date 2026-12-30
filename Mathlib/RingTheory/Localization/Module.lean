@@ -28,7 +28,7 @@ This file contains some results about vector spaces over the field of fractions 
 
 @[expose] public section
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 section Localization
 variable {R : Type*} (Rₛ : Type*)
@@ -74,7 +74,7 @@ theorem LinearIndependent.of_isLocalizedModule_of_isRegular {ι : Type*} {v : ι
     (hv : LinearIndependent R v) (h : ∀ s : S, IsRegular (s : R)) : LinearIndependent R (f ∘ v) :=
   hv.map_injOn _ <| by
     rw [← Finsupp.range_linearCombination]
-    rintro _ ⟨_, r, rfl⟩ _ ⟨_, r', rfl⟩ eq
+    rintro - ⟨_, r, rfl⟩ - ⟨_, r', rfl⟩ eq
     congr; ext i
     have ⟨s, eq⟩ := IsLocalizedModule.exists_of_eq (S := S) eq
     simp_rw [Submonoid.smul_def, ← map_smul] at eq
@@ -127,7 +127,7 @@ theorem ofIsLocalizedModule_repr_apply (m : M) (i : ι) :
     Finsupp.mapRange_single, Algebra.linearMap_apply, map_one]
 
 theorem ofIsLocalizedModule_span :
-    span R (Set.range (b.ofIsLocalizedModule Rₛ S f)) = LinearMap.range f := by
+    span R (Set.range (b.ofIsLocalizedModule Rₛ S f)) = LinearMap.range f :=
   calc span R (Set.range (b.ofIsLocalizedModule Rₛ S f))
     _ = span R (f '' (Set.range b)) := by congr; ext; simp
     _ = map f (span R (Set.range b)) := by rw [Submodule.map_span]
@@ -205,8 +205,6 @@ variable (A : Type*) [CommSemiring A] [Algebra R A] [IsLocalization S A]
 variable {M N : Type*}
   [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
   [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N]
-
-open IsLocalization
 
 /-- An `R`-linear map between two `S⁻¹R`-modules is actually `S⁻¹R`-linear. -/
 def LinearMap.extendScalarsOfIsLocalization (f : M →ₗ[R] N) : M →ₗ[A] N where

@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Order.Disjointed
 
+import Mathlib.Data.ENat.Basic
+
 /-!
 # Constructions for measurable spaces and functions
 
@@ -24,7 +26,7 @@ This file provides several ways to construct new measurable spaces and functions
 
 assert_not_exists Filter
 
-open Set Function MeasureTheory
+open Set Function
 
 universe uι
 
@@ -37,21 +39,20 @@ theorem measurable_to_countable [MeasurableSpace α] [Countable α] [MeasurableS
   by_cases hyf : y ∈ range f
   · rcases hyf with ⟨y, rfl⟩
     apply h
-  · simp only [preimage_singleton_eq_empty.2 hyf, MeasurableSet.empty]
+  · simp [preimage_singleton_eq_empty.2 hyf]
 
 theorem measurable_to_countable' [MeasurableSpace α] [Countable α] [MeasurableSpace β] {f : β → α}
     (h : ∀ x, MeasurableSet (f ⁻¹' {x})) : Measurable f :=
   measurable_to_countable fun y => h (f y)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem ENat.measurable_iff {α : Type*} [MeasurableSpace α] {f : α → ℕ∞} :
     Measurable f ↔ ∀ n : ℕ, MeasurableSet (f ⁻¹' {↑n}) := by
   refine ⟨fun hf n ↦ hf <| measurableSet_singleton _, fun h ↦ measurable_to_countable' fun n ↦ ?_⟩
   cases n with
   | top =>
-    rw [← WithTop.none_eq_top, ← compl_range_some, preimage_compl, ← iUnion_singleton_eq_range,
-      preimage_iUnion]
-    exact .compl <| .iUnion h
+    convert MeasurableSet.compl <| .iUnion h
+    ext a
+    cases ha : f a <;> simp [ha]
   | coe n => exact h n
 
 theorem measurable_unit [MeasurableSpace α] (f : Unit → α) : Measurable f :=
@@ -211,6 +212,14 @@ instance Nonneg.instMeasurableSpace {M : Type*} [Zero M] [LE M] [MeasurableSpace
 lemma Nonneg.measurable_val {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :
     Measurable (Nonneg.val : Nonneg M → M) := comap_measurable _
 
+instance Pos.instMeasurableSpace {M : Type*} [Zero M] [LT M] [MeasurableSpace M] :
+    MeasurableSpace (Pos M) :=
+  .comap Pos.val ‹_›
+
+@[fun_prop]
+lemma Pos.measurable_val {M : Type*} [Zero M] [LT M] [MeasurableSpace M] :
+    Measurable (Pos.val : Pos M → M) := comap_measurable _
+
 section
 
 variable [MeasurableSpace α]
@@ -253,12 +262,17 @@ alias Measurable.subtype_val := Measurable.subtypeVal
 @[fun_prop]
 theorem Measurable.subtype_mk {p : β → Prop} {f : α → β} (hf : Measurable f) {h : ∀ x, p (f x)} :
     Measurable fun x => (⟨f x, h x⟩ : Subtype p) := fun t ⟨s, hs⟩ =>
-  hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+  hs.2 ▸ by simp [← preimage_comp, Function.comp_def, hf hs.1]
 
 @[fun_prop]
 lemma Measurable.nonnegMk {M : Type*} [Zero M] [LE M] {mM : MeasurableSpace M} {f : α → M}
     (hf : Measurable f) (h : ∀ x, 0 ≤ f x) : Measurable fun x => (⟨f x, h x⟩ : Nonneg M) :=
-  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp [← preimage_comp, Function.comp_def, hf hs.1]
+
+@[fun_prop]
+lemma Measurable.posMk {M : Type*} [Zero M] [LT M] {mM : MeasurableSpace M} {f : α → M}
+    (hf : Measurable f) (h : ∀ x, 0 < f x) : Measurable fun x ↦ (⟨f x, h x⟩ : Pos M) :=
+  fun t ⟨s, hs⟩ ↦ hs.right ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.left]
 
 @[fun_prop]
 theorem Measurable.codRestrict {s : Set β} {f : α → β} (hf : Measurable f)

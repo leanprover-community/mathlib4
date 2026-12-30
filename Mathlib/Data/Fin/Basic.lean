@@ -30,7 +30,7 @@ This file expands on the development in the core library.
 
 assert_not_exists Monoid Finset Preorder
 
-open Fin Nat Function
+open Nat Function
 
 attribute [simp] Fin.succ_ne_zero Fin.castSucc_lt_last
 
@@ -73,8 +73,7 @@ lemma size_positive : Fin n → 0 < n := Fin.pos
 lemma size_positive' [Nonempty (Fin n)] : 0 < n :=
   ‹Nonempty (Fin n)›.elim Fin.pos
 
-protected theorem prop (a : Fin n) : a.val < n :=
-  a.isLt
+@[deprecated (since := "2026-12-25")] protected alias prop := isLt
 
 lemma lt_last_iff_ne_last {a : Fin (n + 1)} : a < last n ↔ a ≠ last n := by
   simp [Fin.lt_iff_le_and_ne, le_last]
@@ -353,7 +352,7 @@ lemma one_le_of_ne_zero {n : ℕ} {k : Fin n} :
   intro hk
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   cases n with
-  | zero => simp only [Fin.isValue, Fin.zero_le]
+  | zero => simp
   | succ n => rwa [Fin.le_iff_val_le_val, Fin.val_one, Nat.one_le_iff_ne_zero, val_ne_zero_iff]
 
 lemma val_sub_one_of_ne_zero {i : Fin n} :
@@ -368,7 +367,7 @@ lemma val_sub_one_of_ne_zero {i : Fin n} :
 section OfNatCoe
 
 -- We allow the coercion from `Nat` to `Fin` in this section.
-open Fin.NatCast
+open scoped Fin.NatCast
 
 @[simp]
 theorem ofNat_eq_cast (n : ℕ) [NeZero n] (a : ℕ) : Fin.ofNat n a = (a : Fin n) :=

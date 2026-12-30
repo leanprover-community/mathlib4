@@ -19,8 +19,6 @@ public import Mathlib.Algebra.Group.End
 
 public section
 
-open Equiv Function
-
 namespace Equiv.Perm
 
 variable {α : Type*}
@@ -81,7 +79,7 @@ theorem Disjoint.inv_right (h : Disjoint f g) : Disjoint f g⁻¹ :=
 @[simp]
 theorem disjoint_inv_left_iff : Disjoint f⁻¹ g ↔ Disjoint f g := by
   refine ⟨fun h => ?_, Disjoint.inv_left⟩
-  convert! h.inv_left
+  exact h.inv_left
 
 @[simp]
 theorem disjoint_inv_right_iff : Disjoint f g⁻¹ ↔ Disjoint f g := by

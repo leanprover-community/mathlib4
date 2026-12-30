@@ -18,7 +18,6 @@ with a topology such that `fun (f, x) : F × X ↦ f x` is a continuous function
 public section
 
 open scoped Topology
-open Filter
 
 /-- A typeclass saying that `F` is a bundled morphism class (in the sense of `FunLike`)
 with a topology such that `fun (f, x) : F × X ↦ f x` is a continuous function. -/
@@ -61,14 +60,17 @@ protected theorem Filter.Tendsto.eval {α : Type*} {l : Filter α} {f : α → F
     Tendsto (fun a ↦ f a (g a)) l (𝓝 (f₀ x₀)) :=
   (ContinuousEval.continuous_eval.tendsto _).comp (hf.prodMk_nhds hg)
 
+@[fun_prop]
 protected nonrec theorem ContinuousAt.eval (hf : ContinuousAt f z) (hg : ContinuousAt g z) :
     ContinuousAt (fun z ↦ f z (g z)) z :=
   hf.eval hg
 
+@[fun_prop]
 protected nonrec theorem ContinuousWithinAt.eval (hf : ContinuousWithinAt f s z)
     (hg : ContinuousWithinAt g s z) : ContinuousWithinAt (fun z ↦ f z (g z)) s z :=
   hf.eval hg
 
+@[fun_prop]
 protected theorem ContinuousOn.eval (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
     ContinuousOn (fun z ↦ f z (g z)) s :=
   fun z hz ↦ (hf z hz).eval (hg z hz)

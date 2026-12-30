@@ -24,7 +24,8 @@ in a pretriangulated category `C`.
 
 namespace CategoryTheory
 
-open Category Pretriangulated.Opposite Pretriangulated
+open Category Pretriangulated
+open scoped Pretriangulated.Opposite
 
 variable {C : Type*} [Category* C] [HasShift C ℤ] {X Y Z : C}
 

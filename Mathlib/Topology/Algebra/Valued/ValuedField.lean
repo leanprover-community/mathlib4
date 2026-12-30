@@ -35,7 +35,7 @@ Then we extend the valuation given on `K` to a valuation on `hat K`.
 
 open Filter Set
 
-open Topology
+open scoped Topology
 
 section DivisionRing
 
@@ -62,7 +62,7 @@ instance (priority := 100) Valued.isTopologicalDivisionRing [Valued K Γ₀] :
       intro y y_in
       apply hs
       simp only [mem_ofPred_eq, Units.min_val, Units.val_mul] at y_in
-      exact Valuation.inversion_estimate _ x_ne y_in }
+      exact Valuation.inversion_estimate _ y_in }
 
 /-- A valued division ring is separated. -/
 instance (priority := 100) ValuedRing.separated [Valued K Γ₀] : T0Space K := by
@@ -79,9 +79,7 @@ instance (priority := 100) ValuedRing.separated [Valued K Γ₀] : T0Space K := 
 
 section
 
-open WithZeroTopology
-
-open Valued
+open scoped WithZeroTopology
 
 theorem Valued.continuous_valuation [hv : Valued K Γ₀] :
     Continuous (v.restrict : K → hv.v.ValueGroup₀) := by
@@ -163,13 +161,8 @@ instance (priority := 100) completable : CompletableTopField K :=
         replace x_in₀ := H₀ x x_in₀
         clear H₀
         apply Valuation.inversion_estimate
-        · have : (v.restrict x) ≠ 0 := by
-            intro h
-            rw [h] at x_in₀
-            simp at x_in₀
-          exact (Valuation.ne_zero_iff _).mp this
-        · refine lt_of_lt_of_le H₁ ?_
-          grw [Units.min_val, mul_assoc, Units.val_mul, Units.val_mul, x_in₀] }
+        refine lt_of_lt_of_le H₁ ?_
+        grw [Units.min_val, mul_assoc, Units.val_mul, Units.val_mul, x_in₀] }
 
 open MonoidWithZeroHom WithZeroTopology
 
@@ -224,10 +217,10 @@ theorem continuous_extension : Continuous (Valued.extension : hat K → _) := by
     have nhds_right : (fun x => x * x₀) '' V' ∈ 𝓝 x₀ := by
       have l : Function.LeftInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, mul_inv_cancel₀ h, mul_one]
+        simp [mul_assoc, mul_inv_cancel₀ h]
       have r : Function.RightInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, inv_mul_cancel₀ h, mul_one]
+        simp [mul_assoc, inv_mul_cancel₀ h]
       have c : Continuous fun x : hat K => x * x₀⁻¹ := by fun_prop
       rw [image_eq_preimage_of_inverse l r]
       rw [← mul_inv_cancel₀ h] at V'_in
@@ -324,7 +317,7 @@ lemma exists_coe_eq_v (x : hat K) : ∃ r : K, extensionValuation x = v r := by
   have h (a b : hv.v.ValueGroup₀) : ValueGroup₀.embedding a = ValueGroup₀.embedding b ↔ a = b := by
     rw [embedding_strictMono.injective.eq_iff]
   simp_rw [← hr, ← Valuation.restrict_def, h]
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
   goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
   the new canonicalizer; a minimization would help. The original proof was:

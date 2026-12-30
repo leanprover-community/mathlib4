@@ -32,8 +32,6 @@ matrix, reindex
 
 namespace Matrix
 
-open Equiv Matrix
-
 variable {m n o : Type*} {m' n' o' : Type*} {m'' n'' : Type*}
 variable (R A : Type*)
 

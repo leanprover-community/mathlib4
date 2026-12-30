@@ -49,7 +49,7 @@ number field, places, finite places
 
 open Ideal IsDedekindDomain HeightOneSpectrum WithZeroMulInt WithZero
 
-open scoped WithZero NNReal
+open scoped NNReal
 
 section DVR
 
