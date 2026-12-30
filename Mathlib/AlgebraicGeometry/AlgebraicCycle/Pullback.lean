@@ -21,7 +21,7 @@ of Dedekind domains, where torsion-freeness gives flatness. Pushforward is defin
 finite extensions only. Nothing here covers `CHⁱ` for `i > 1`.
 -/
 
-@[expose] public section
+public section
 
 namespace PMP3
 

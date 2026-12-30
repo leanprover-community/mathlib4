@@ -14,7 +14,7 @@ public import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindDivisor
   finite extensions only. Nothing here covers `CHⁱ` for `i > 1`.
 -/
 
-@[expose] public section
+public section
 
 namespace PMP3
 
@@ -25,7 +25,7 @@ open AlgebraicGeometry IsDedekindDomain
     of codimension one, i.e., support away from the generic point `⊥`).
     Note: `AlgebraicCycle.IsWeilDivisor` uses `Order.coheight x = 1`, which on a
     1-dimensional `Spec R` selects `⊥` (the generic point) rather than height-1 primes. -/
-@[nolint unusedArguments]
+@[expose, nolint unusedArguments]
 noncomputable def CodimOneCycle (R : Type*) [CommRing R] [IsDedekindDomain R] :
     AddSubgroup (AlgebraicCycle (Spec (.of R)) ℤ) where
   carrier := { D | ∀ ⦃x : Spec (.of R)⦄, D x ≠ 0 → x.asIdeal ≠ ⊥ }
@@ -46,7 +46,7 @@ noncomputable def CodimOneCycle (R : Type*) [CommRing R] [IsDedekindDomain R] :
     rw [h0, neg_zero]
 
 /-- Subgroup of `CodimOneCycle R` of cycles rationally equivalent to zero. -/
-noncomputable def weilRationallyEquivalentToZero (R : Type*) [CommRing R] [IsDedekindDomain R] :
+@[expose] noncomputable def weilRationallyEquivalentToZero (R : Type*) [CommRing R] [IsDedekindDomain R] :
     AddSubgroup (CodimOneCycle R) :=
   (dedekindRationallyEquivalentToZero R).comap (CodimOneCycle R).subtype
 
@@ -60,19 +60,19 @@ noncomputable instance (R : Type*) [CommRing R] [IsDedekindDomain R] :
   QuotientAddGroup.Quotient.addCommGroup (weilRationallyEquivalentToZero R)
 
 /-- The class of a height-1 prime `v : HeightOneSpectrum R` in `ClassGroup R`. -/
-noncomputable def heightOneClass {R : Type*} [CommRing R] [IsDedekindDomain R]
+@[expose] noncomputable def heightOneClass {R : Type*} [CommRing R] [IsDedekindDomain R]
     (v : HeightOneSpectrum R) : ClassGroup R :=
   ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_iff_ne_zero.mpr v.ne_bot⟩
 
 /-- Map a codimension-1 cycle on `Spec (.of R)` to `Additive (ClassGroup R)` via
     `∑ᶠ v : HeightOneSpectrum R, D(v) • Additive.ofMul (heightOneClass v)`. -/
-noncomputable def codimOneToClassGroupFun {R : Type*} [CommRing R] [IsDedekindDomain R]
+@[expose] noncomputable def codimOneToClassGroupFun {R : Type*} [CommRing R] [IsDedekindDomain R]
     (D : CodimOneCycle R) : Additive (ClassGroup R) :=
   ∑ᶠ v : HeightOneSpectrum R,
     (D.1 ⟨v.asIdeal, v.isPrime⟩) • Additive.ofMul (heightOneClass v)
 
 /-- `codimOneToClassGroupFun` is an `AddMonoidHom`. -/
-noncomputable def codimOneToClassGroup (R : Type*) [CommRing R] [IsDedekindDomain R] :
+@[expose] noncomputable def codimOneToClassGroup (R : Type*) [CommRing R] [IsDedekindDomain R] :
     CodimOneCycle R →+ Additive (ClassGroup R) where
   toFun := codimOneToClassGroupFun
   map_zero' := by
@@ -498,7 +498,7 @@ theorem weilRationallyEquivalentToZero_eq_ker (R : Type*) [CommRing R] [IsDedeki
     For any Dedekind domain `R`, `WeilChowGroup R ≃+ Additive (ClassGroup R)`.
     This is the 1-dimensional (Dedekind) case, using only codimension-1 cycles
     (`CodimOneCycle R`) rather than general higher-dimensional Chow groups. -/
-noncomputable def weilChowGroupEquivClassGroup (R : Type*) [CommRing R] [IsDedekindDomain R] :
+@[expose] noncomputable def weilChowGroupEquivClassGroup (R : Type*) [CommRing R] [IsDedekindDomain R] :
     WeilChowGroup R ≃+ Additive (ClassGroup R) :=
   (QuotientAddGroup.quotientAddEquivOfEq (weilRationallyEquivalentToZero_eq_ker R)).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective (codimOneToClassGroup R)

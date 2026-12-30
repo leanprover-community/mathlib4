@@ -22,7 +22,7 @@ public import Mathlib.AlgebraicGeometry.AlgebraicCycle.DedekindChowCorollaries
      and `p1Degree (p1PrincipalDivisor f) = 0`.
 -/
 
-@[expose] public section
+public section
 
 namespace PMP3
 
