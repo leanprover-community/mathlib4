@@ -5,9 +5,7 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.Solvable
-public import Mathlib.LinearAlgebra.Dual.Defs
 
 /-!
 # Characters of Lie algebras
@@ -18,8 +16,8 @@ algebra (e.g., a Cartan subalgebra of a semisimple Lie algebra) a character is j
 
 ## Main definitions
 
-  * `LieAlgebra.LieCharacter`
-  * `LieAlgebra.lieCharacterEquivLinearDual`
+* `LieAlgebra.LieCharacter`
+* `LieAlgebra.lieCharacterEquivLinearDual`
 
 ## Tags
 
@@ -27,7 +25,6 @@ lie algebra, lie character
 -/
 
 @[expose] public section
-
 
 universe u v w w₁
 

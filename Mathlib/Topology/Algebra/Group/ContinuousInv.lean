@@ -21,7 +21,7 @@ open Set Filter Topology Pointwise
 variable {G H α : Type*}
 
 /-!
-### `ContinuousInv` and `ContinuousNeg`
+## `ContinuousInv` and `ContinuousNeg`
 -/
 
 section ContinuousInv
@@ -174,8 +174,26 @@ theorem IsCompact.inv (hs : IsCompact s) : IsCompact s⁻¹ := by
   rw [← image_inv_eq_inv]
   exact hs.image continuous_inv
 
+@[to_additive]
+lemma IsSigmaCompact.inv (hs : IsSigmaCompact s) : IsSigmaCompact s⁻¹ := by
+  rw [← image_inv_eq_inv]
+  exact hs.image continuous_inv
+
+@[to_additive]
+lemma IsCompact.zpow {G : Type*} [DivisionMonoid G] [TopologicalSpace G] [ContinuousMul G]
+    [ContinuousInv G] {s : Set G} (hs : IsCompact s) : ∀ {n : ℤ}, IsCompact (s ^ n)
+  | .ofNat n => by simpa using hs.pow
+  | .negSucc n => by simpa using (hs.pow (n := n + 1)).inv
+
+@[to_additive]
+lemma IsSigmaCompact.zpow {G : Type*} [DivisionMonoid G] [TopologicalSpace G] [ContinuousMul G]
+    [ContinuousInv G] {s : Set G} (hs : IsSigmaCompact s) : ∀ {n : ℤ}, IsSigmaCompact (s ^ n)
+  | .ofNat n => by simpa using hs.pow
+  | .negSucc n => by simpa using (hs.pow (n := n + 1)).inv
+
 variable (G)
 
+set_option backward.defeqAttrib.useBackward true in
 /-- Inversion in a topological group as a homeomorphism. -/
 @[to_additive /-- Negation in a topological group as a homeomorphism. -/]
 protected def Homeomorph.inv (G : Type*) [TopologicalSpace G] [InvolutiveInv G]
@@ -218,16 +236,21 @@ theorem inv_closure : ∀ s : Set G, (closure s)⁻¹ = closure s⁻¹ :=
 
 variable [TopologicalSpace α] {f : α → G} {s : Set α} {x : α}
 
-@[to_additive (attr := simp)]
+@[to_fun continuous_fun_inv_iff]
 lemma continuous_inv_iff : Continuous f⁻¹ ↔ Continuous f := (Homeomorph.inv G).comp_continuous_iff
 
-@[to_additive (attr := simp)]
+@[to_fun continuousAt_fun_inv_iff]
 lemma continuousAt_inv_iff : ContinuousAt f⁻¹ x ↔ ContinuousAt f x :=
   (Homeomorph.inv G).comp_continuousAt_iff _ _
 
-@[to_additive (attr := simp)]
+@[to_fun continuousOn_fun_inv_iff]
 lemma continuousOn_inv_iff : ContinuousOn f⁻¹ s ↔ ContinuousOn f s :=
   (Homeomorph.inv G).comp_continuousOn_iff _ _
+
+attribute [to_additive (attr := simp)]
+  continuous_inv_iff continuous_fun_inv_iff
+  continuousAt_inv_iff continuousAt_fun_inv_iff
+  continuousOn_inv_iff continuousOn_fun_inv_iff
 
 @[to_additive] alias ⟨Continuous.of_inv, _⟩ := continuous_inv_iff
 @[to_additive] alias ⟨ContinuousAt.of_inv, _⟩ := continuousAt_inv_iff

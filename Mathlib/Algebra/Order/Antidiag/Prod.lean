@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
-public import Mathlib.Algebra.Order.Sub.Defs
-public import Mathlib.Data.Finset.Basic
 public import Mathlib.Order.Interval.Finset.Defs
 
+-- TODO: the `Multiset ℕ` example in the following module docstring fails even with all of Mathlib
+-- imported: there is no `HasAntidiagonal (Multiset ℕ)` instance. This should be looked at.
 /-! # Antidiagonal with values in general types
 
 We define a type class `Finset.HasAntidiagonal A` which contains a function
@@ -43,7 +43,7 @@ but `Finset.antidiagonal` and `Multiset.antidiagonal` will return different obje
 For example, for `s : Multiset ℕ := {0,0,0}`, `Multiset.antidiagonal s` has 8 elements
 but `Finset.antidiagonal s` has only 4.
 
-```lean
+```code lean
 def s : Multiset ℕ := {0, 0, 0}
 #eval (Finset.antidiagonal s).card -- 4
 #eval Multiset.card (Multiset.antidiagonal s) -- 8
@@ -109,6 +109,10 @@ set_option linter.overlappingInstances false in
 @[to_additive]
 lemma congr (A : Type*) [Mul A] [H1 : HasMulAntidiagonal A] [H2 : HasMulAntidiagonal A] :
     H1.mulAntidiagonal = H2.mulAntidiagonal := by congr!; subsingleton
+
+@[to_additive]
+lemma coe_mulAntidiagonal_eq_preimage_singleton [Mul A] [HasMulAntidiagonal A] (a : A) :
+    (mulAntidiagonal a : Set (A × A)) = ((fun p ↦ p.1 * p.2) ⁻¹' {a}) := by ext; simp
 
 @[to_additive]
 theorem swap_mem_mulAntidiagonal [CommMagma A] [HasMulAntidiagonal A] {n : A} {xy : A × A} :
@@ -282,6 +286,29 @@ lemma mem_mulAntidiagonal_ofAdd_iff_toAdd_mem_antidiagonal {a : A}
   rw [Multiplicative.ext_iff, toAdd_mul, toAdd_ofAdd]
 
 end Multiplicative
+
+section Prod
+
+variable {A B : Type*} [Monoid A] [Monoid B] [HasMulAntidiagonal A] [HasMulAntidiagonal B]
+
+@[to_additive]
+instance : HasMulAntidiagonal (A × B) where
+  mulAntidiagonal a :=
+    (mulAntidiagonal a.1 ×ˢ mulAntidiagonal a.2).map
+      (Equiv.prodProdProdComm A A B B).toEmbedding
+  mem_mulAntidiagonal := by simp
+
+@[to_additive]
+lemma mulAntidiagonal_prod (a : A × B) :
+    mulAntidiagonal a = (mulAntidiagonal a.1 ×ˢ mulAntidiagonal a.2).map
+      (Equiv.prodProdProdComm A A B B).toEmbedding := rfl
+
+@[to_additive (attr := simp)]
+lemma card_mulAntidiagonal_prod (a : A × B) :
+    #(mulAntidiagonal a) = #(mulAntidiagonal a.1) * #(mulAntidiagonal a.2) := by
+  simp [mulAntidiagonal_prod]
+
+end Prod
 
 end HasMulAntidiagonal
 

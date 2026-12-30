@@ -5,8 +5,9 @@ Authors: Anatole Dedecker
 -/
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # L'Hôpital's rule for 0/0 indeterminate forms
@@ -33,7 +34,6 @@ L'Hôpital's rule, L'Hopital's rule
 
 public section
 
-
 open Filter Set
 
 open scoped Filter Topology Pointwise
@@ -46,7 +46,6 @@ variable {a b : ℝ} {l : Filter ℝ} {f f' g g' : ℝ → ℝ}
 We start by proving statements where all conditions (derivability, `g' ≠ 0`) have
 to be satisfied on an explicitly-provided interval.
 -/
-
 
 namespace HasDerivAt
 
@@ -246,7 +245,6 @@ The following statements no longer any explicit interval, as they only require
 conditions holding eventually.
 -/
 
-
 namespace HasDerivAt
 
 /-- L'Hôpital's rule for approaching a real from the right, `HasDerivAt` version -/
@@ -315,7 +313,7 @@ theorem _root_.HasDerivWithinAt.lhopital_zero_nhdsWithin_convex {s : Set ℝ} (h
   · simp_rw [hs.nhdsWithin_sdiff_eq_nhdsNE has hs_Iio hs_Ioi] at *
     exact lhopital_zero_nhdsNE hff' hgg' hg' hfa hga hdiv
 
-/-- **L'Hôpital's rule** for approaching a real, `HasDerivAt` version -/
+/-- *L'Hôpital's rule* for approaching a real, `HasDerivAt` version -/
 theorem lhopital_zero_nhds (hff' : ∀ᶠ x in 𝓝 a, HasDerivAt f (f' x) x)
     (hgg' : ∀ᶠ x in 𝓝 a, HasDerivAt g (g' x) x) (hg' : ∀ᶠ x in 𝓝 a, g' x ≠ 0)
     (hfa : Tendsto f (𝓝 a) (𝓝 0)) (hga : Tendsto g (𝓝 a) (𝓝 0))
@@ -360,7 +358,7 @@ end HasDerivAt
 
 namespace derivWithin
 
-/-- **L'Hôpital's rule** for approaching a real from within a convex set, `derivWithin` version -/
+/-- *L'Hôpital's rule* for approaching a real from within a convex set, `derivWithin` version -/
 theorem lhopital_zero_nhdsWithin_convex {s : Set ℝ} (hs : Convex ℝ s)
     (hdf : ∀ᶠ x in 𝓝[s \ {a}] a, DifferentiableWithinAt ℝ f (s \ {a}) x)
     (hg' : ∀ᶠ x in 𝓝[s \ {a}] a, derivWithin g (s \ {a}) x ≠ 0)
@@ -381,7 +379,7 @@ end derivWithin
 
 namespace deriv
 
-/-- **L'Hôpital's rule** for approaching a real from within a convex set, `deriv` version -/
+/-- *L'Hôpital's rule* for approaching a real from within a convex set, `deriv` version -/
 theorem lhopital_zero_nhdsWithin_convex {s : Set ℝ} (hs : Convex ℝ s)
     (hdf : ∀ᶠ x in 𝓝[s \ {a}] a, DifferentiableAt ℝ f x) (hg' : ∀ᶠ x in 𝓝[s \ {a}] a, deriv g x ≠ 0)
     (hfa : Tendsto f (𝓝[s \ {a}] a) (𝓝 0)) (hga : Tendsto g (𝓝[s \ {a}] a) (𝓝 0))
@@ -397,7 +395,7 @@ theorem lhopital_zero_nhdsWithin_convex {s : Set ℝ} (hs : Convex ℝ s)
   · simp only
     iterate 2 rw [derivWithin_of_mem_nhds ‹_›]
 
-/-- **L'Hôpital's rule** for approaching a real from the right, `deriv` version -/
+/-- *L'Hôpital's rule* for approaching a real from the right, `deriv` version -/
 theorem lhopital_zero_nhdsGT (hdf : ∀ᶠ x in 𝓝[>] a, DifferentiableAt ℝ f x)
     (hg' : ∀ᶠ x in 𝓝[>] a, deriv g x ≠ 0) (hfa : Tendsto f (𝓝[>] a) (𝓝 0))
     (hga : Tendsto g (𝓝[>] a) (𝓝 0))
@@ -406,7 +404,7 @@ theorem lhopital_zero_nhdsGT (hdf : ∀ᶠ x in 𝓝[>] a, DifferentiableAt ℝ 
   rw [← Ici_sdiff_left] at *
   exact lhopital_zero_nhdsWithin_convex (convex_Ici a) hdf hg' hfa hga hdiv
 
-/-- **L'Hôpital's rule** for approaching a real from the left, `deriv` version -/
+/-- *L'Hôpital's rule* for approaching a real from the left, `deriv` version -/
 theorem lhopital_zero_nhdsLT (hdf : ∀ᶠ x in 𝓝[<] a, DifferentiableAt ℝ f x)
     (hg' : ∀ᶠ x in 𝓝[<] a, deriv g x ≠ 0) (hfa : Tendsto f (𝓝[<] a) (𝓝 0))
     (hga : Tendsto g (𝓝[<] a) (𝓝 0))
@@ -415,7 +413,7 @@ theorem lhopital_zero_nhdsLT (hdf : ∀ᶠ x in 𝓝[<] a, DifferentiableAt ℝ 
   rw [← Iic_sdiff_right] at *
   exact lhopital_zero_nhdsWithin_convex (convex_Iic a) hdf hg' hfa hga hdiv
 
-/-- **L'Hôpital's rule** for approaching a real, `deriv` version. This
+/-- *L'Hôpital's rule* for approaching a real, `deriv` version. This
   does not require anything about the situation at `a` -/
 theorem lhopital_zero_nhdsNE (hdf : ∀ᶠ x in 𝓝[≠] a, DifferentiableAt ℝ f x)
     (hg' : ∀ᶠ x in 𝓝[≠] a, deriv g x ≠ 0) (hfa : Tendsto f (𝓝[≠] a) (𝓝 0))
@@ -425,7 +423,7 @@ theorem lhopital_zero_nhdsNE (hdf : ∀ᶠ x in 𝓝[≠] a, DifferentiableAt �
   rw [compl_eq_univ_sdiff] at *
   exact lhopital_zero_nhdsWithin_convex convex_univ hdf hg' hfa hga hdiv
 
-/-- **L'Hôpital's rule** for approaching a real, `deriv` version -/
+/-- *L'Hôpital's rule* for approaching a real, `deriv` version -/
 theorem lhopital_zero_nhds (hdf : ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ f x)
     (hg' : ∀ᶠ x in 𝓝 a, deriv g x ≠ 0) (hfa : Tendsto f (𝓝 a) (𝓝 0)) (hga : Tendsto g (𝓝 a) (𝓝 0))
     (hdiv : Tendsto (fun x => (deriv f) x / (deriv g) x) (𝓝 a) l) :
@@ -434,7 +432,7 @@ theorem lhopital_zero_nhds (hdf : ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ f x)
     (first | apply eventually_nhdsWithin_of_eventually_nhds |
       apply tendsto_nhdsWithin_of_tendsto_nhds) <;> assumption
 
-/-- **L'Hôpital's rule** for approaching +∞, `deriv` version -/
+/-- *L'Hôpital's rule* for approaching +∞, `deriv` version -/
 theorem lhopital_zero_atTop (hdf : ∀ᶠ x : ℝ in atTop, DifferentiableAt ℝ f x)
     (hg' : ∀ᶠ x : ℝ in atTop, deriv g x ≠ 0) (hftop : Tendsto f atTop (𝓝 0))
     (hgtop : Tendsto g atTop (𝓝 0)) (hdiv : Tendsto (fun x => (deriv f) x / (deriv g) x) atTop l) :
@@ -448,7 +446,7 @@ theorem lhopital_zero_atTop (hdf : ∀ᶠ x : ℝ in atTop, DifferentiableAt ℝ
     hdg.mono fun _ => DifferentiableAt.hasDerivAt
   exact HasDerivAt.lhopital_zero_atTop hdf' hdg' hg' hftop hgtop hdiv
 
-/-- **L'Hôpital's rule** for approaching -∞, `deriv` version -/
+/-- *L'Hôpital's rule* for approaching -∞, `deriv` version -/
 theorem lhopital_zero_atBot (hdf : ∀ᶠ x : ℝ in atBot, DifferentiableAt ℝ f x)
     (hg' : ∀ᶠ x : ℝ in atBot, deriv g x ≠ 0) (hfbot : Tendsto f atBot (𝓝 0))
     (hgbot : Tendsto g atBot (𝓝 0)) (hdiv : Tendsto (fun x => (deriv f) x / (deriv g) x) atBot l) :

@@ -5,8 +5,8 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.Hom
 public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Group.Hom
 
 /-!
 # Completion of normed group homs
@@ -50,7 +50,6 @@ The vertical maps in the above diagrams are also normed group homs constructed i
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set NormedAddGroupHom UniformSpace
@@ -63,7 +62,7 @@ variable {G : Type*} [SeminormedAddCommGroup G] {H : Type*} [SeminormedAddCommGr
 /-- The normed group hom induced between completions. -/
 def NormedAddGroupHom.completion (f : NormedAddGroupHom G H) :
     NormedAddGroupHom (Completion G) (Completion H) :=
-  .ofLipschitz (f.toAddMonoidHom.completion f.continuous) f.lipschitz.completion_map
+  .ofLipschitz (f.toAddMonoidHom.completion f.continuous) f.lipschitzWith.completion_map
 
 theorem NormedAddGroupHom.completion_def (f : NormedAddGroupHom G H) (x : Completion G) :
     f.completion x = Completion.map f x :=
@@ -148,7 +147,7 @@ theorem NormedAddGroupHom.norm_completion (f : NormedAddGroupHom G H) : ‖f.com
 
 theorem NormedAddGroupHom.ker_le_ker_completion (f : NormedAddGroupHom G H) :
     (toCompl.comp <| incl f.ker).range ≤ f.completion.ker := by
-  rintro _ ⟨⟨g, h₀ : f g = 0⟩, rfl⟩
+  rintro - ⟨⟨g, h₀ : f g = 0⟩, rfl⟩
   simp [h₀, mem_ker, Completion.coe_zero]
 
 theorem NormedAddGroupHom.ker_completion {f : NormedAddGroupHom G H} {C : ℝ}
@@ -160,7 +159,7 @@ theorem NormedAddGroupHom.ker_completion {f : NormedAddGroupHom G H} {C : ℝ}
   intro ε ε_pos
   rcases h.exists_pos with ⟨C', C'_pos, hC'⟩
   rcases exists_pos_mul_lt ε_pos (1 + C' * ‖f‖) with ⟨δ, δ_pos, hδ⟩
-  obtain ⟨_, ⟨g : G, rfl⟩, hg : ‖hatg - g‖ < δ⟩ :=
+  obtain ⟨-, ⟨g : G, rfl⟩, hg : ‖hatg - g‖ < δ⟩ :=
     SeminormedAddCommGroup.mem_closure_iff.mp (Completion.isDenseInducing_coe.dense hatg) δ δ_pos
   obtain ⟨g' : G, hgg' : f g' = f g, hfg : ‖g'‖ ≤ C' * ‖f g‖⟩ := hC' (f g) (mem_range_self _ g)
   have mem_ker : g - g' ∈ f.ker := by rw [f.mem_ker, map_sub, sub_eq_zero.mpr hgg'.symm]
@@ -188,7 +187,7 @@ variable {H : Type*} [SeminormedAddCommGroup H] [T0Space H] [CompleteSpace H]
 def NormedAddGroupHom.extension (f : NormedAddGroupHom G H) : NormedAddGroupHom (Completion G) H :=
   .ofLipschitz (f.toAddMonoidHom.extension f.continuous) <|
     let _ := MetricSpace.ofT0PseudoMetricSpace H
-    f.lipschitz.completion_extension
+    f.lipschitzWith.completion_extension
 
 theorem NormedAddGroupHom.extension_def (f : NormedAddGroupHom G H) (v : G) :
     f.extension v = Completion.extension f v :=

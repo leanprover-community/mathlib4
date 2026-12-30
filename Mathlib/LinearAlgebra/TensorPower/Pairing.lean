@@ -5,7 +5,6 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.TensorPower.Basic
 
 /-!
@@ -13,7 +12,6 @@ public import Mathlib.LinearAlgebra.TensorPower.Basic
 
 We construct the pairing
 `TensorPower.pairingDual : ⨂[R]^n (Module.Dual R M) →ₗ[R] (Module.Dual R (⨂[R]^n M))`.
-
 -/
 
 @[expose] public section
@@ -25,20 +23,18 @@ namespace TensorPower
 variable (R : Type*) (M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
   (n : ℕ)
 
-
 /-- The canonical multilinear map from `n` copies of the dual of the module `M`
 to the dual of `⨂[R]^n M`. -/
 noncomputable def multilinearMapToDual :
-    MultilinearMap R (fun (_ : Fin n) ↦ Module.Dual R M)
-      (Module.Dual R (⨂[R]^n M)) :=
+    (Fin n → Module.Dual R M) →ₘₗ[R] Module.Dual R (⨂[R]^n M) :=
   have : ∀ (_ : DecidableEq (Fin n)) (f : Fin n → Module.Dual R M)
       (φ : Module.Dual R M) (i j : Fin n) (v : Fin n → M),
       (Function.update f i φ) j (v j) =
       Function.update (fun j ↦ f j (v j)) i (φ (v i)) j := fun _ f φ i j v ↦ by
     by_cases h : j = i
     · subst h
-      simp only [Function.update_self]
-    · simp only [Function.update_of_ne h]
+      simp
+    · simp [Function.update_of_ne h]
   { toFun := fun f ↦ PiTensorProduct.lift
       (MultilinearMap.compLinearMap (MultilinearMap.mkPiRing R (Fin n) 1) f)
     map_update_add' := fun f i φ₁ φ₂ ↦ by

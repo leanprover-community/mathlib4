@@ -5,10 +5,11 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Algebra.UniformRing
 public import Mathlib.Topology.MetricSpace.Algebra
 public import Mathlib.Topology.MetricSpace.Isometry
+
+import Mathlib.Topology.Algebra.Ring.Real
 
 /-!
 # The completion of a metric space
@@ -196,7 +197,7 @@ theorem Isometry.completion_extension [PseudoMetricSpace β] [CompleteSpace β] 
     {f : α → β} (h : Isometry f) : Isometry (Completion.extension f) :=
   Isometry.of_dist_eq fun x y => induction_on₂ x y
     (isClosed_eq (by fun_prop) (by fun_prop)) fun _ _ ↦ by
-      simp only [extension_coe h.uniformContinuous, Completion.dist_eq, h.dist_eq]
+      simp [extension_coe h.uniformContinuous, h.dist_eq]
 
 theorem Isometry.completion_map [PseudoMetricSpace β] {f : α → β}
     (h : Isometry f) : Isometry (Completion.map f) :=

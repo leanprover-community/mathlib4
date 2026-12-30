@@ -18,9 +18,9 @@ we construct the corresponding subobject of `M` in the category
 
 ## Main definitions
 
-- `PresheafOfModules.Submodule M`: a family of submodules of `M`, stable
+* `PresheafOfModules.Submodule M`: a family of submodules of `M`, stable
   under restriction.
-- `PresheafOfModules.Submodule.toPresheafOfModules`: the associated
+* `PresheafOfModules.Submodule.toPresheafOfModules`: the associated
   presheaf of modules.
 
 The families of submodules of `M` form a `CompleteLattice`, with all the lattice
@@ -135,7 +135,7 @@ instance : CompleteLattice M.Submodule where
       map f := by
         simp_rw [Submodule.comap_iInf, le_iInf₂_iff]
         intro N hN
-        refine iInf₂_le_of_le _ hN (N.map _) }
+        exact iInf₂_le_of_le _ hN (N.map _) }
   isGLB_sInf _ :=
     ⟨fun N hN _ ↦ iInf₂_le N hN, fun _ hb X ↦ le_iInf₂ fun _ hN ↦ hb hN X⟩
   bot.obj := ⊥

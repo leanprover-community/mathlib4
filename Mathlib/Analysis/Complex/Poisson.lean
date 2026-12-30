@@ -6,12 +6,11 @@ Authors: Mihai Iancu, Stefan Kebekus, Sebastian Schleissinger
 module
 
 public import Mathlib.Analysis.Complex.MeanValue
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
 /-!
 # Poisson Integral Formula
 
-We present two versions of the **Poisson Integral Formula** for ℂ-differentiable functions on
+We present two versions of the *Poisson Integral Formula* for ℂ-differentiable functions on
 arbitrary disks in the complex plane, formulated with the real part of the Herglotz–Riesz kernel of
 integration and with the Poisson kernel, respectively.
 -/
@@ -57,6 +56,10 @@ noncomputable def poissonKernel (c w z : ℂ) : ℝ :=
 
 lemma poissonKernel_def (c w z : ℂ) :
     poissonKernel c w z = (‖z - c‖ ^ 2 - ‖w - c‖ ^ 2) / ‖(z - c) - (w - c)‖ ^ 2 := by rfl
+
+lemma poissonKernel_add_const (c w z : ℂ) :
+    poissonKernel c w (z + c) = poissonKernel 0 (w - c) z := by
+  simp [poissonKernel_def]
 
 private lemma poissonKernel_eq_re_herglotzRieszKernel_aux {a b : ℂ} :
     ((a + b) / (a - b)).re = (‖a‖ ^ 2 - ‖b‖ ^ 2) / ‖a - b‖ ^ 2 := by
@@ -154,6 +157,24 @@ whenever `w` does not lie on the circle.
   exact hw hz
 
 /--
+The Poisson kernel `poissonKernel c w` is continuous on the circle `sphere c |R|` whenever `w` does
+not lie on the circle.
+-/
+@[fun_prop]
+theorem continuousOn_poissonKernel_sphere (hw : w ∉ sphere c |R|) :
+    ContinuousOn (poissonKernel c w) (sphere c |R|) := by
+  rw [poissonKernel_eq_re_herglotzRieszKernel]
+  fun_prop (disch := assumption)
+
+/-- The Herglotz–Riesz kernel `herglotzRieszKernel c w` is analytic away from its pole at `w`. -/
+theorem analyticOnNhd_herglotzRieszKernel_compl :
+    AnalyticOnNhd ℂ (herglotzRieszKernel c w) {w}ᶜ := by
+  intro x hx
+  unfold herglotzRieszKernel
+  have : x - w ≠ 0 := by grind
+  fun_prop (disch := aesop)
+
+/--
 Taking real parts commutes with the Herglotz–Riesz kernel integral of a real-valued
 circle-integrable function.
 -/
@@ -237,7 +258,7 @@ private lemma DiffContOnCl.circleAverage_re_smul_on_ball_zero [CompleteSpace E]
       simp_rw [sub_smul]
       have h₁ : ∀ z ∈ sphere 0 R, z - w ≠ 0 := by aesop (add simp sub_eq_zero)
       have h₃ : ContinuousOn f (sphere 0 R) :=
-        hf.2.mono <| sphere_subset_closedBall.trans_eq (closure_ball 0 hR.ne').symm
+        hf.continuousOn.mono <| sphere_subset_closedBall.trans_eq (closure_ball 0 hR.ne').symm
       rw [circleAverage_fun_sub]
       all_goals
         apply ContinuousOn.circleIntegrable hR.le
@@ -247,7 +268,7 @@ private lemma DiffContOnCl.circleAverage_re_smul_on_ball_zero [CompleteSpace E]
       simp [← hf.circleAverage_smul_div hw, circleAverage_eq_circleIntegral (ne_of_lt hR).symm, h0]
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the real part of the Herglotz–Riesz kernel of integration.
 -/
 theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul [CompleteSpace E] {c : ℂ}
@@ -262,7 +283,7 @@ theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul [CompleteSpace E]
     using circleAverage_re_smul_on_ball_zero h₁g h₂g
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the real part of the Herglotz–Riesz kernel of integration expanded.
 -/
 theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul' [CompleteSpace E] {c : ℂ}
@@ -271,7 +292,7 @@ theorem DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul' [CompleteSpace E
   hf.circleAverage_re_herglotzRieszKernel_smul hw
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the Poisson kernel of integration.
 -/
 theorem DiffContOnCl.circleAverage_poissonKernel_smul [CompleteSpace E] {c : ℂ}
@@ -281,7 +302,7 @@ theorem DiffContOnCl.circleAverage_poissonKernel_smul [CompleteSpace E] {c : ℂ
   apply hf.circleAverage_re_herglotzRieszKernel_smul hw
 
 /--
-**Poisson integral formula** for ℂ-differentiable functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for ℂ-differentiable functions on arbitrary disks in the complex plane,
 formulated with the Poisson kernel of integration expanded.
 -/
 theorem DiffContOnCl.circleAverage_poissonKernel_smul' [CompleteSpace E] {c : ℂ}
@@ -295,7 +316,7 @@ theorem DiffContOnCl.circleAverage_poissonKernel_smul' [CompleteSpace E] {c : �
 -/
 
 /--
-**Derivative of the Herglotz–Riesz kernel integral**: if `f` is circle integrable and `w` does
+*Derivative of the Herglotz–Riesz kernel integral*: if `f` is circle integrable and `w` does
 not lie on the circle, then `w ↦ circleAverage (fun ζ ↦ herglotzRieszKernel 0 w ζ • f ζ) 0 R`
 has derivative `circleAverage (fun ζ ↦ (2 * ζ / (ζ - w) ^ 2) • f ζ) 0 R` at `w`.
 -/
@@ -329,7 +350,7 @@ theorem hasDerivAt_circleAverage_herglotzRieszKernel_smul (hg : CircleIntegrable
   -- Uniform bound for the differentiated integrand near `w`
   case bound =>
     filter_upwards with θ _ x hx
-    have h₁ : ‖(2 : ℂ)‖ = 2 := by norm_num
+    have h₁ : ‖(2 : ℂ)‖ = 2 := by simp
     rw [norm_smul, norm_div, norm_mul, norm_circleMap_zero, norm_pow, div_eq_mul_inv, h₁]
     gcongr
     exact hdist x hx θ

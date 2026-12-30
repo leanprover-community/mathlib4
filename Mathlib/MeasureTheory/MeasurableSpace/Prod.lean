@@ -18,8 +18,6 @@ public section
 
 assert_not_exists MeasureTheory.Measure
 
-noncomputable section
-
 open Set MeasurableSpace
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
@@ -32,7 +30,7 @@ theorem generateFrom_prod_eq {α β} {C : Set (Set α)} {D : Set (Set β)} (hC :
       generateFrom (image2 (· ×ˢ ·) C D) := by
   apply le_antisymm
   · refine sup_le ?_ ?_ <;> rw [comap_generateFrom] <;> apply generateFrom_le <;>
-      rintro _ ⟨s, hs, rfl⟩
+      rintro - ⟨s, hs, rfl⟩
     · rcases hD with ⟨t, h1t, h2t⟩
       rw [← prod_univ, ← h2t, prod_iUnion]
       apply MeasurableSet.iUnion
@@ -46,7 +44,7 @@ theorem generateFrom_prod_eq {α β} {C : Set (Set α)} {D : Set (Set β)} (hC :
       apply measurableSet_generateFrom
       exact mem_image2_of_mem (h1t n) hs
   · apply generateFrom_le
-    rintro _ ⟨s, hs, t, ht, rfl⟩
+    rintro - ⟨s, hs, t, ht, rfl⟩
     dsimp only
     rw [prod_eq]
     apply (measurable_fst _).inter (measurable_snd _)
@@ -110,7 +108,7 @@ lemma MeasurableEmbedding.prodMk_left {β γ : Type*} [MeasurableSingletonClass 
   measurable := Measurable.prodMk measurable_const hf.measurable
   measurableSet_image' := by
     intro s hs
-    convert! (MeasurableSet.singleton x).prod (hf.measurableSet_image.mpr hs)
+    convert (MeasurableSet.singleton x).prod (hf.measurableSet_image.mpr hs)
     ext x
     simp [Prod.ext_iff, eq_comm, ← exists_and_left, and_left_comm]
 

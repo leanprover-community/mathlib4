@@ -5,7 +5,6 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Control.EquivFunctor
 public import Mathlib.Data.Fintype.OfMap
 
 /-!
@@ -15,7 +14,6 @@ We derive some `EquivFunctor` instances, to enable `equiv_rw` to rewrite under t
 -/
 
 public section
-
 
 open Equiv
 

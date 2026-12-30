@@ -8,32 +8,30 @@ module
 public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
 
 /-!
-
 # Liouville constants
 
-This file contains a construction of a family of Liouville numbers, indexed by a natural number $m$.
+This file contains a construction of a family of Liouville numbers, indexed by a natural number `m`.
 The most important property is that they are examples of transcendental real numbers.
 This fact is recorded in `transcendental_liouvilleNumber`.
 
-More precisely, for a real number $m$, Liouville's constant is
-$$
+More precisely, for a real number `m`, Liouville's constant is
+$$`
 \sum_{i=0}^\infty\frac{1}{m^{i!}}.
-$$
-The series converges only for $1 < m$. However, there is no restriction on $m$, since,
+`
+The series converges only for `1 < m`. However, there is no restriction on `m`, since,
 if the series does not converge, then the sum of the series is defined to be zero.
 
-We prove that, for $m \in \mathbb{N}$ satisfying $2 \le m$, Liouville's constant associated to $m$
-is a transcendental number. Classically, the Liouville number for $m = 2$ is the one called
+We prove that, for $`m \in \mathbb{N}` satisfying $`2 \le m`, Liouville's constant associated to `m`
+is a transcendental number. Classically, the Liouville number for `m = 2` is the one called
 "Liouville's constant".
 
 ## Implementation notes
 
-The indexing $m$ is eventually a natural number satisfying $2 ≤ m$. However, we prove the first few
-lemmas for $m \in \mathbb{R}$.
+The indexing `m` is eventually a natural number satisfying `2 ≤ m`. However, we prove the first few
+lemmas for $`m \in \mathbb{R}`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -42,9 +40,9 @@ open scoped Nat
 open Real Finset
 
 /-- For a real number `m`, Liouville's constant is
-$$
+$$`
 \sum_{i=0}^\infty\frac{1}{m^{i!}}.
-$$
+`
 The series converges only for `1 < m`. However, there is no restriction on `m`, since,
 if the series does not converge, then the sum of the series is defined to be zero.
 -/
@@ -55,18 +53,18 @@ namespace LiouvilleNumber
 
 /-- `LiouvilleNumber.partialSum` is the sum of the first `k + 1` terms of Liouville's constant,
 i.e.
-$$
+$$`
 \sum_{i=0}^k\frac{1}{m^{i!}}.
-$$
+`
 -/
 def partialSum (m : ℝ) (k : ℕ) : ℝ :=
   ∑ i ∈ range (k + 1), 1 / m ^ i !
 
 /-- `LiouvilleNumber.remainder` is the sum of the series of the terms in `liouvilleNumber m`
 starting from `k+1`, i.e
-$$
+$$`
 \sum_{i=k+1}^\infty\frac{1}{m^{i!}}.
-$$
+`
 -/
 def remainder (m : ℝ) (k : ℕ) : ℝ :=
   ∑' i, 1 / m ^ (i + (k + 1))!
@@ -75,13 +73,12 @@ def remainder (m : ℝ) (k : ℕ) : ℝ :=
 We start with simple observations.
 -/
 
-
 protected theorem summable {m : ℝ} (hm : 1 < m) : Summable fun i : ℕ => 1 / m ^ i ! :=
   summable_one_div_pow_of_le hm Nat.self_le_factorial
 
 theorem remainder_summable {m : ℝ} (hm : 1 < m) (k : ℕ) :
     Summable fun i : ℕ => 1 / m ^ (i + (k + 1))! := by
-  convert! (summable_nat_add_iff (k + 1)).2 (LiouvilleNumber.summable hm)
+  convert (summable_nat_add_iff (k + 1)).2 (LiouvilleNumber.summable hm)
 
 theorem remainder_pos {m : ℝ} (hm : 1 < m) (k : ℕ) : 0 < remainder m k :=
   (remainder_summable hm k).tsum_pos (fun _ => by positivity) 0 (by positivity)
@@ -96,7 +93,6 @@ theorem partialSum_add_remainder {m : ℝ} (hm : 1 < m) (k : ℕ) :
   (LiouvilleNumber.summable hm).sum_add_tsum_nat_add _
 
 /-! We now prove two useful inequalities, before collecting everything together. -/
-
 
 /-- An upper estimate on the remainder. This estimate works with `m ∈ ℝ` satisfying `1 < m` and is
 stronger than the estimate `LiouvilleNumber.remainder_lt` below. However, the latter estimate is
@@ -135,7 +131,7 @@ theorem aux_calc (n : ℕ) {m : ℝ} (hm : 2 ≤ m) :
       -- the first factors satisfy the inequality `sub_one_div_inv_le_two`
       gcongr; exact sub_one_div_inv_le_two hm
     _ = 2 / m ^ (n + 1)! := mul_one_div 2 _
-    _ = 2 / m ^ (n ! * (n + 1)) := (congr_arg (2 / ·) (congr_arg (Pow.pow m) (mul_comm _ _)))
+    _ = 2 / m ^ (n ! * (n + 1)) := congr(2 / m ^ $(mul_comm ..))
     _ ≤ 1 / (m ^ n !) ^ n := by
       -- Clear denominators and massage*
       rw [← pow_mul, div_le_div_iff₀, one_mul, mul_add_one, pow_add, mul_comm 2]
@@ -151,7 +147,6 @@ theorem remainder_lt (n : ℕ) {m : ℝ} (m2 : 2 ≤ m) : remainder m n < 1 / (m
   (remainder_lt' n <| one_lt_two.trans_le m2).trans_le (aux_calc _ m2)
 
 /-! Starting from here, we specialize to the case in which `m` is a natural number. -/
-
 
 /-- The sum of the `k` initial terms of the Liouville number to base `m` is a ratio of natural
 numbers where the denominator is `m ^ k!`. -/

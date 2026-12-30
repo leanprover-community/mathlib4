@@ -6,13 +6,14 @@ Authors: Michael Stoll
 module
 
 public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
-public import Mathlib.NumberTheory.LSeries.Linearity
 public import Mathlib.NumberTheory.LSeries.Nonvanishing
+
+import Mathlib.NumberTheory.LSeries.Linearity
 
 /-!
 # Dirichlet's Theorem on primes in arithmetic progression
 
-The goal of this file is to prove **Dirichlet's Theorem**: If `q` is a positive natural number
+The goal of this file is to prove *Dirichlet's Theorem*: If `q` is a positive natural number
 and `a : ZMod q` is invertible, then there are infinitely many prime numbers `p` such that
 `(p : ZMod q) = a`.
 
@@ -36,16 +37,16 @@ The main steps of the proof are as follows.
    `ArithmeticFunction.vonMangoldt.residueClass` up to the term `(q.totient)⁻¹/(s-1)`.
 5. Show that the auxiliary function is continuous on `re s ≥ 1`;
    see `ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux`.
-   This relies heavily on the non-vanishing of Dirichlet L-functions on the *closed*
+   This relies heavily on the non-vanishing of Dirichlet L-functions on the _closed_
    half-plane `re s ≥ 1` (`DirichletCharacter.LFunction_ne_zero_of_one_le_re`), which
    in turn can only be stated since we know that the L-series of a Dirichlet character
    extends to an entire function (unless the character is trivial; then there is a
    simple pole at `s = 1`); see `DirichletCharacter.LFunction_eq_LSeries`
    (contributed by David Loeffler).
-6. Show that the sum of `Λ n / n` over any residue class, but *excluding* the primes, converges.
+6. Show that the sum of `Λ n / n` over any residue class, but _excluding_ the primes, converges.
    See `ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div`.
 7. Combining these ingredients, we can deduce that the sum of `Λ n / n` over
-   the *primes* in a residue class must diverge.
+   the _primes_ in a residue class must diverge.
    See `ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div`.
 8. This finally easily implies that there must be infinitely many primes in the residue class.
 
@@ -56,7 +57,8 @@ The main steps of the proof are as follows.
 
 ## Main Result
 
-We give two versions of **Dirichlet's Theorem**:
+We give two versions of *Dirichlet's Theorem*:
+
 * `Nat.infinite_setOfPred_prime_and_eq_mod` states that the set of primes `p`
   such that `(p : ZMod q) = a` is infinite (when `a` is invertible in `ZMod q`).
 * `Nat.forall_exists_prime_gt_and_eq_mod` states that for any natural number `n`
@@ -103,7 +105,7 @@ lemma abscissaOfAbsConv_residueClass_le_one :
   refine abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable fun y hy ↦ ?_
   unfold LSeriesSummable
   have := LSeriesSummable_vonMangoldt <| show 1 < (y : ℂ).re by simp only [ofReal_re, hy]
-  convert! this.indicator {n : ℕ | (n : ZMod q) = a}
+  convert this.indicator {n : ℕ | (n : ZMod q) = a}
   ext1 n
   by_cases hn : (n : ZMod q) = a
   · simp +contextual only [term, Set.indicator, Set.mem_ofPred_eq, hn, ↓reduceIte, apply_ite,
@@ -154,7 +156,7 @@ open Nat.Primes
 private lemma summable_F'' : Summable F'' := by
   have hp₀ (p : Nat.Primes) : 0 < (p : ℝ)⁻¹ := inv_pos_of_pos (Nat.cast_pos.mpr p.prop.pos)
   have hp₁ (p : Nat.Primes) : (p : ℝ)⁻¹ < 1 :=
-    (inv_lt_one₀ <| mod_cast p.prop.pos).mpr <| Nat.one_lt_cast.mpr <| p.prop.one_lt
+    (inv_lt_one₀ <| mod_cast p.prop.pos).mpr <| Nat.one_lt_cast.mpr p.prop.one_lt
   suffices Summable fun (pk : Nat.Primes × ℕ) ↦ (pk.1 : ℝ)⁻¹ ^ (pk.2 + 3 / 2 : ℝ) by
     refine (Summable.mul_left 2 this).of_nonneg_of_le (fun pk ↦ ?_) (fun pk ↦ F''_le pk.1 pk.2)
     simp only [F'', Function.comp_apply, F', F₀, Prod.map_fst, id_eq, Prod.map_snd, Nat.cast_pow]
@@ -424,7 +426,7 @@ open ArithmeticFunction vonMangoldt
 
 variable {q : ℕ} [NeZero q] {a : ZMod q}
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ZMod q` is a unit, then there are infinitely many prime numbers `p`
 such that `(p : ZMod q) = a`. -/
 theorem infinite_setOfPred_prime_and_eq_mod (ha : IsUnit a) :
@@ -436,7 +438,7 @@ theorem infinite_setOfPred_prime_and_eq_mod (ha : IsUnit a) :
 @[deprecated (since := "2026-07-09")]
 alias infinite_setOf_prime_and_eq_mod := infinite_setOfPred_prime_and_eq_mod
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ZMod q` is a unit, then there are infinitely many prime numbers `p`
 such that `(p : ZMod q) = a`. -/
 theorem forall_exists_prime_gt_and_eq_mod (ha : IsUnit a) (n : ℕ) :
@@ -444,19 +446,19 @@ theorem forall_exists_prime_gt_and_eq_mod (ha : IsUnit a) (n : ℕ) :
   obtain ⟨p, hp₁, hp₂⟩ := Set.infinite_iff_exists_gt.mp (infinite_setOfPred_prime_and_eq_mod ha) n
   exact ⟨p, hp₂.gt, Set.mem_ofPred.mp hp₁⟩
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ℤ` is coprime to `q`, then there are infinitely many prime numbers `p`
 such that `p ≡ a mod q`. -/
 theorem forall_exists_prime_gt_and_zmodEq (n : ℕ) {q : ℕ} {a : ℤ} (hq : q ≠ 0) (h : IsCoprime a q) :
     ∃ p > n, p.Prime ∧ p ≡ a [ZMOD q] := by
   have : NeZero q := ⟨hq⟩
   have : IsUnit (a : ZMod q) := by
-    rwa [ZMod.coe_int_isUnit_iff_isCoprime, isCoprime_comm]
+    rwa [ZMod.isUnit_intCast_iff_isCoprime, isCoprime_comm]
   obtain ⟨p, hpn, hpp, heq⟩ := forall_exists_prime_gt_and_eq_mod this n
   refine ⟨p, hpn, hpp, ?_⟩
   simpa [← ZMod.intCast_eq_intCast_iff] using heq
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ℕ` is coprime to `q`, then there are infinitely many prime numbers `p`
 such that `p ≡ a mod q`. -/
 theorem forall_exists_prime_gt_and_modEq (n : ℕ) {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :

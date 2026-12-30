@@ -5,8 +5,8 @@ Authors: Reid Barton, Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.CommSq
+public import Mathlib.CategoryTheory.Groupoid
 
 /-!
 # Facts about epimorphisms and monomorphisms.
@@ -16,7 +16,6 @@ since they are used by some lemmas for `Iso`, which is used everywhere.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -42,7 +41,8 @@ lemma unop_epi_iff {X Y : Cᵒᵖ} (f : X ⟶ Y) :
     Epi f.unop ↔ Mono f :=
   ⟨fun _ ↦ op_mono_of_epi f.unop, fun _ ↦ inferInstance⟩
 
-/-- A split monomorphism is a morphism `f : X ⟶ Y` with a given retraction `retraction f : Y ⟶ X`
+/--
+A split monomorphism is a morphism `f : X ⟶ Y` with a given retraction `retraction f : Y ⟶ X`
 such that `f ≫ retraction f = 𝟙 X`.
 
 Every split monomorphism is a monomorphism.
@@ -58,7 +58,8 @@ class IsSplitMono {X Y : C} (f : X ⟶ Y) : Prop where
   /-- There is a splitting -/
   exists_splitMono : Nonempty (SplitMono f)
 
-/-- A split epimorphism is a morphism `f : X ⟶ Y` with a given section `section_ f : Y ⟶ X`
+/--
+A split epimorphism is a morphism `f : X ⟶ Y` with a given section `section_ f : Y ⟶ X`
 such that `section_ f ≫ f = 𝟙 Y`.
 (Note that `section` is a reserved keyword, so we append an underscore.)
 
@@ -141,9 +142,9 @@ instance {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} [hf : IsSplitEpi f] [hg : IsSpl
 
 /-- Every split epi whose section is epi is an iso. -/
 @[to_dual /-- Every split mono whose retraction is mono is an iso. -/]
-theorem IsIso.of_epi_section' {X Y : C} {f : X ⟶ Y} (hf : SplitEpi f) [Epi <| hf.section_] :
+theorem IsIso.of_epi_section' {X Y : C} {f : X ⟶ Y} (hf : SplitEpi f) [Epi hf.section_] :
     IsIso f :=
-  ⟨⟨hf.section_, ⟨(cancel_epi_id <| hf.section_).mp (by simp), by simp⟩⟩⟩
+  ⟨⟨hf.section_, ⟨(cancel_epi_id hf.section_).mp (by simp), by simp⟩⟩⟩
 
 /-- Every split epi whose section is epi is an iso. -/
 @[to_dual /-- Every split mono whose retraction is mono is an iso. -/]
@@ -238,7 +239,6 @@ instance [IsSplitMono f] : IsSplitEpi f.op :=
 
 end Opposite
 
-
 section cubeLemma
 
 variable {M000 M001 M010 M011 M100 M101 M110 M111 : C}
@@ -277,5 +277,15 @@ theorem CommSq.cube_lemma_of_mono (h0xx : CommSq f0x0 f00x f01x f0x1)
       f0x0 f0x1 f1x0 f1x1 fx00 fx01 fx10 fx11 h0xx.w h1xx.w hx0x.w hx1x.w hxx1.w⟩
 
 end cubeLemma
+
+variable (C) in
+/-- The class of morphisms consisting of split monomorphisms. -/
+abbrev MorphismProperty.splitMonomorphisms : MorphismProperty C :=
+  fun _ _ f ↦ IsSplitMono f
+
+variable (C) in
+/-- The class of morphisms consisting of split epimorphisms. -/
+abbrev MorphismProperty.splitEpimorphisms : MorphismProperty C :=
+  fun _ _ f ↦ IsSplitEpi f
 
 end CategoryTheory

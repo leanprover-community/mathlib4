@@ -17,10 +17,10 @@ define solvability / nilpotency of a Lie algebra via the derived / lower-central
 
 ## Main definitions
 
-  * `LieSubmodule.hasBracket`
-  * `LieSubmodule.lieIdeal_oper_eq_linear_span`
-  * `LieIdeal.map_bracket_le`
-  * `LieIdeal.comap_bracket_le`
+* `LieSubmodule.hasBracket`
+* `LieSubmodule.lieIdeal_oper_eq_linear_span`
+* `LieIdeal.map_bracket_le`
+* `LieIdeal.comap_bracket_le`
 
 ## Notation
 
@@ -34,7 +34,6 @@ lie algebra, ideal operation
 -/
 
 public section
-
 
 universe u v w w₁ w₂
 
@@ -87,15 +86,20 @@ theorem lieIdeal_oper_eq_linear_span [LieModule R L M] :
   · let s := { ⁅(x : L), (n : M)⁆ | (x : I) (n : N) }
     have aux : ∀ (y : L), ∀ m' ∈ Submodule.span R s, ⁅y, m'⁆ ∈ Submodule.span R s := by
       intro y m' hm'
-      refine Submodule.span_induction (R := R) (M := M) (s := s)
-        (p := fun m' _ ↦ ⁅y, m'⁆ ∈ Submodule.span R s) ?_ ?_ ?_ ?_ hm'
-      · rintro m'' ⟨x, n, hm''⟩; rw [← hm'', leibniz_lie]
-        refine Submodule.add_mem _ ?_ ?_ <;> apply Submodule.subset_span
-        · use ⟨⁅y, ↑x⁆, I.lie_mem x.property⟩, n
-        · use x, ⟨⁅y, ↑n⁆, N.lie_mem n.property⟩
-      · simp
-      · intro m₁ m₂ _ _ hm₁ hm₂; rw [lie_add]; exact Submodule.add_mem _ hm₁ hm₂
-      · intro t m'' _ hm''; rw [lie_smul]; exact Submodule.smul_mem _ t hm''
+      induction hm' using Submodule.span_induction with
+      | zero => simp
+      | add a b ha hb iha ihb =>
+        rw [lie_add]
+        exact add_mem iha ihb
+      | smul r x hx ih =>
+        rw [lie_smul]
+        exact SMulMemClass.smul_mem r ih
+      | mem x hx =>
+        obtain ⟨x, n, rfl⟩ := hx
+        rw [leibniz_lie]
+        apply add_mem
+        · exact Submodule.subset_span ⟨⁅y, x⁆, n, by simp⟩
+        · exact Submodule.subset_span ⟨x, ⁅y, n⁆, by simp⟩
     change _ ≤ ({ Submodule.span R s with lie_mem := fun hm' => aux _ _ hm' } : LieSubmodule R L M)
     rw [lieIdeal_oper_eq_span, lieSpan_le]
     exact Submodule.subset_span
@@ -115,7 +119,7 @@ theorem lieIdeal_oper_eq_linear_span' [LieModule R L M] :
 theorem lie_le_iff : ⁅I, N⁆ ≤ N' ↔ ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ ∈ N' := by
   rw [lieIdeal_oper_eq_span, LieSubmodule.lieSpan_le]
   refine ⟨fun h x hx m hm => h ⟨⟨x, hx⟩, ⟨m, hm⟩, rfl⟩, ?_⟩
-  rintro h _ ⟨⟨x, hx⟩, ⟨m, hm⟩, rfl⟩
+  rintro h - ⟨⟨x, hx⟩, ⟨m, hm⟩, rfl⟩
   exact h x hx m hm
 
 variable {N I} in
@@ -291,8 +295,7 @@ theorem map_comap_bracket_eq {J₁ J₂ : LieIdeal R L'} (h : f.IsIdealMorphism)
 theorem comap_bracket_incl {I₁ I₂ : LieIdeal R L} :
     ⁅comap I.incl I₁, comap I.incl I₂⁆ = comap I.incl ⁅I ⊓ I₁, I ⊓ I₂⁆ := by
   conv_rhs =>
-    congr
-    next => skip
+    enter [2]
     rw [← I.incl_idealRange]
   rw [comap_bracket_eq]
   · simp

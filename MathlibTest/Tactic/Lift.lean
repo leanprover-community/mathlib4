@@ -1,13 +1,18 @@
-import Mathlib.Tactic.Lift
-import Batteries.Tactic.PermuteGoals
-import Mathlib.Tactic.Coe
-import Mathlib.Data.Set.Defs
-import Mathlib.Order.WithBot
-import Mathlib.Algebra.Group.WithOne.Defs
-import Mathlib.Data.Set.Image
-import Mathlib.Data.Set.List
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.PNat.Defs
+module
+
+public import Batteries.Tactic.PermuteGoals
+public import Mathlib.Algebra.Group.WithOne.Defs
+public import Mathlib.Data.PNat.Defs
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.Set.Image
+public import Mathlib.Data.Set.List
+public import Mathlib.Order.WithBot
+public import Mathlib.Tactic.Coe
+public import Mathlib.Tactic.Lift
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! Some tests of the `lift` tactic. -/
 
@@ -196,7 +201,7 @@ example (x : WithBot Unit) (h : x ≠ ⊥) : True := by
 
 example (n : ℕ) (hn : 0 < n) : True := by
   lift n to ℕ+
-  · guard_target =ₛ 0 < n
+  · guard_target = 0 < n
     exact hn
 
   guard_hyp n : ℕ+

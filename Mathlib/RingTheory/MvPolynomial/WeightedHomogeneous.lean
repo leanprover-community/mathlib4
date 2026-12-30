@@ -5,15 +5,10 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Algebra.DirectSum.Decomposition
-public import Mathlib.Algebra.GradedMonoid
-public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
+public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.RingTheory.MvPolynomial.Basic
-public import Mathlib.Tactic.Order
 
 /-!
 # Weighted homogeneous polynomials
@@ -30,25 +25,19 @@ occurring in `φ` have the same weighted degree `m`.
 
 * `weightedTotalDegree' w φ` : the weighted total degree of a multivariate polynomial with respect
   to the weights `w`, taking values in `WithBot M`.
-
 * `weightedTotalDegree w φ` : When `M` has a `⊥` element, we can define the weighted total degree
   of a multivariate polynomial as a function taking values in `M`.
-
 * `IsWeightedHomogeneous w φ m`: a predicate that asserts that `φ` is weighted homogeneous
   of weighted degree `m` with respect to the weights `w`.
-
 * `weightedHomogeneousSubmodule R w m`: the submodule of homogeneous polynomials
   of weighted degree `m`.
-
 * `weightedHomogeneousComponent w m`: the additive morphism that projects polynomials
   onto their summand that is weighted homogeneous of degree `n` with respect to `w`.
-
 * `sum_weightedHomogeneousComponent`: every polynomial is the sum of its weighted homogeneous
   components.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -65,7 +54,6 @@ section AddCommMonoid
 variable [AddCommMonoid M]
 
 /-! ### `weight` -/
-
 
 section SemilatticeSup
 
@@ -86,6 +74,22 @@ theorem weightedTotalDegree'_eq_bot_iff (w : σ → M) (p : MvPolynomial σ R) :
 theorem weightedTotalDegree'_zero (w : σ → M) :
     weightedTotalDegree' w (0 : MvPolynomial σ R) = ⊥ := by
   simp only [weightedTotalDegree', support_zero, Finset.sup_empty]
+
+theorem weightedTotalDegree'_toMvPolynomial [IsOrderedAddMonoid M] (p : Polynomial R) {i : σ}
+    {w : σ → M} (hw : 0 ≤ w i) :
+    (p.toMvPolynomial i).weightedTotalDegree' w = p.degree.map (· • w i) := by
+  classical
+  have hmono : Monotone (WithBot.map (· • w i : ℕ → M)) := (nsmul_left_monotone hw).withBot_map
+  rw [Polynomial.degree, Finset.max_eq_sup_withBot,
+    Finset.apply_sup_eq_sup_comp_of_linearOrder _ hmono (WithBot.map_bot _)]
+  simp [weightedTotalDegree', Polynomial.support_toMvPolynomial, Function.comp_def,
+    Finsupp.weight_single]
+
+@[simp]
+theorem weightedTotalDegree'_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree' w = p.degree.map (· • w i) :=
+  weightedTotalDegree'_toMvPolynomial p zero_le
 
 section OrderBot
 
@@ -110,10 +114,27 @@ theorem weightedTotalDegree_coe (w : σ → M) (p : MvPolynomial σ R) (hp : p �
     rw [← hm]
     simpa [weightedTotalDegree'] using hm'
 
+theorem weightedTotalDegree_toMvPolynomial [IsOrderedAddMonoid M] {p : Polynomial R} (hp : p ≠ 0)
+    {i : σ} {w : σ → M} (hw : 0 ≤ w i) :
+    (p.toMvPolynomial i).weightedTotalDegree w = p.natDegree • w i := by
+  have hp' : p.toMvPolynomial i ≠ 0 :=
+    (map_ne_zero_iff _ (Polynomial.toMvPolynomial_injective i)).mpr hp
+  rw [← WithBot.coe_inj, ← weightedTotalDegree_coe w _ hp',
+    weightedTotalDegree'_toMvPolynomial p hw, Polynomial.degree_eq_natDegree hp]
+  simp
+
 /-- The `weightedTotalDegree` of the zero polynomial is `⊥`. -/
 theorem weightedTotalDegree_zero (w : σ → M) :
     weightedTotalDegree w (0 : MvPolynomial σ R) = ⊥ := by
   simp only [weightedTotalDegree, support_zero, Finset.sup_empty]
+
+@[simp]
+theorem weightedTotalDegree_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree w = p.natDegree • w i := by
+  by_cases hp : p = 0
+  · simp [hp, weightedTotalDegree_zero, bot_eq_zero]
+  exact weightedTotalDegree_toMvPolynomial hp zero_le
 
 theorem le_weightedTotalDegree (w : σ → M) {φ : MvPolynomial σ R} {d : σ →₀ ℕ}
     (hd : d ∈ φ.support) : weight w d ≤ φ.weightedTotalDegree w :=
@@ -138,7 +159,7 @@ def weightedHomogeneousSubmodule (w : σ → M) (m : M) : Submodule R (MvPolynom
     exact ha (right_ne_zero_of_mul hc)
   zero_mem' _ hd := False.elim (hd <| by simp)
   add_mem' {a} {b} ha hb c hc := by
-    rw [coeff_add, Finsupp.add_apply] at hc
+    rw [coeff_add, add_apply] at hc
     obtain h | h : a.coeff c ≠ 0 ∨ b.coeff c ≠ 0 := by
       contrapose! hc
       simp only [hc, add_zero]
@@ -551,7 +572,7 @@ theorem weightedHomogeneousComponent_directSum [DecidableEq M]
       ((DirectSum.coeLinearMap fun i : M => weightedHomogeneousSubmodule R w i) x) = x m := by
   classical
   rw [DirectSum.coeLinearMap_eq_dfinsuppSum, DFinsupp.sum, map_sum]
-  convert! @Finset.sum_eq_single M (MvPolynomial σ R) _ (DFinsupp.support x) _ m _ _
+  convert @Finset.sum_eq_single M (MvPolynomial σ R) _ (DFinsupp.support x) _ m _ _
   · rw [IsWeightedHomogeneous.weightedHomogeneousComponent_same (x m).prop]
   · intro n _ hmn
     exact IsWeightedHomogeneous.weightedHomogeneousComponent_ne m (x n).prop hmn.symm
@@ -570,18 +591,18 @@ variable [AddCommMonoid M] [PartialOrder M]
 /-- If `M` is canonically ordered, then the `weightedHomogeneousComponent` of weighted degree `0`
 of a polynomial is its constant coefficient. -/
 @[simp]
-theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [IsAddTorsionFree M]
+theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [HasUniqueDiv M]
     (hw : ∀ i : σ, w i ≠ 0) :
     weightedHomogeneousComponent w 0 φ = C (φ.coeff 0) := by
   classical
   ext1 d
   rcases Classical.em (d = 0) with (rfl | hd)
   · simp only [coeff_weightedHomogeneousComponent, ite_eq_left, map_zero, coeff_zero_C]
-  · rw [coeff_weightedHomogeneousComponent, ite_eq_right, coeff_C, ite_eq_right (Ne.symm hd)]
+  · rw [coeff_weightedHomogeneousComponent, ite_eq_right, coeff_C, ite_eq_right hd]
     simp only [weight, LinearMap.toAddMonoidHom_coe, Finsupp.linearCombination_apply, Finsupp.sum,
       sum_eq_zero_iff, Finsupp.mem_support_iff, Ne, smul_eq_zero, not_forall, not_or,
       and_self_left, exists_prop]
-    simp only [DFunLike.ext_iff, Finsupp.coe_zero, Pi.zero_apply, not_forall] at hd
+    simp only [DFunLike.ext_iff, zero_apply, not_forall] at hd
     obtain ⟨i, hi⟩ := hd
     exact ⟨i, hi, hw i⟩
 
@@ -590,7 +611,7 @@ def NonTorsionWeight (w : σ → M) :=
   ∀ n x, n • w x = (0 : M) → n = 0
 
 omit [PartialOrder M] in
-theorem nonTorsionWeight_of [IsAddTorsionFree M] (hw : ∀ i : σ, w i ≠ 0) :
+theorem nonTorsionWeight_of [HasUniqueDiv M] (hw : ∀ i : σ, w i ≠ 0) :
     NonTorsionWeight w :=
   fun _ x hnx => (smul_eq_zero_iff_left (hw x)).mp hnx
 
@@ -599,8 +620,7 @@ theorem nonTorsionWeight_of [IsAddTorsionFree M] (hw : ∀ i : σ, w i ≠ 0) :
 theorem weightedDegree_eq_zero_iff [CanonicallyOrderedAdd M]
     (hw : NonTorsionWeight w) {m : σ →₀ ℕ} :
     weight w m = 0 ↔ ∀ x : σ, m x = 0 := by
-  simp only [weight, Finsupp.linearCombination, LinearMap.toAddMonoidHom_coe, coe_lsum,
-    LinearMap.coe_smulRight, LinearMap.id_coe, id_eq]
+  simp_rw [weight, LinearMap.toAddMonoidHom_coe, linearCombination_apply]
   rw [Finsupp.sum, Finset.sum_eq_zero_iff]
   apply forall_congr'
   intro x
@@ -695,7 +715,6 @@ def weightedDecomposition [DecidableEq M] :
     rw [← Subtype.coe_inj, decompose'_apply]
     exact weightedHomogeneousComponent_directSum R w x m
 
-
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- Given a weight, `MvPolynomial` as a graded algebra -/
 @[instance_reducible]
@@ -728,6 +747,15 @@ lemma weightedHomogeneousComponent_mem_of_mem [DecidableEq M] {I : Ideal (MvPoly
     (h : I.IsHomogeneous (weightedHomogeneousSubmodule R w)) {p : MvPolynomial σ R} (hp : p ∈ I)
     (m : M) : (weightedHomogeneousComponent w m p) ∈ I :=
   (mem_iff_weightedHomogeneousComponent_mem R w h p).mp hp m
+
+variable {R w} in
+lemma weightedHomogeneousComponent_mul_of_isWeightedHomogeneous_right [PartialOrder M]
+    [CanonicallyOrderedAdd M] [Sub M] [OrderedSub M] [AddLeftReflectLE M] {i n : M}
+    {f q : MvPolynomial σ R} (hq : q.IsWeightedHomogeneous w i) (hin : i ≤ n) :
+    weightedHomogeneousComponent w n (f * q) = weightedHomogeneousComponent w (n - i) f * q := by
+  classical
+  simp_rw [← weightedDecomposition.decompose'_apply]
+  exact DirectSum.coe_decompose_mul_of_right_mem_of_le _ hq hin
 
 end GradedAlgebra
 

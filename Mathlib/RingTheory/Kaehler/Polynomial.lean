@@ -5,9 +5,9 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Algebra.Polynomial.Derivation
+public import Mathlib.RingTheory.Kaehler.Basic
 
 /-!
 # The Kähler differential module of polynomial algebras
@@ -36,7 +36,7 @@ def KaehlerDifferential.mvPolynomialEquiv (σ : Type*) :
     intro x
     induction x using Finsupp.induction_linear with
     | zero => simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]; rw [map_zero, map_zero]
-    | add => simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, map_add] at *; simp only [*]
+    | add => simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, map_add] at *; simp [*]
     | single a b => simp [-map_smul]
   left_inv := by
     intro x
@@ -45,14 +45,14 @@ def KaehlerDifferential.mvPolynomialEquiv (σ : Type*) :
     | zero =>
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
       rw [map_zero, map_zero, map_zero]
-    | add => simp only [map_add, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom] at *; simp only [*]
+    | add => simp only [map_add, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom] at *; simp [*]
     | single a b =>
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, Finsupp.linearCombination_single,
         map_smul, Derivation.liftKaehlerDifferential_comp_D]
       congr 1
       induction a using MvPolynomial.induction_on
-      · simp only [MvPolynomial.derivation_C, map_zero]
-      · simp only [map_add, *]
+      · simp
+      · simp [*]
       · simp [*]
 
 /-- `{ dx | x ∈ σ }` forms a basis of the relative differential module
@@ -69,7 +69,7 @@ lemma KaehlerDifferential.mvPolynomialBasis_repr_comp_D (σ) :
 lemma KaehlerDifferential.mvPolynomialBasis_repr_D (σ) (x) :
     (mvPolynomialBasis R σ).repr (D _ _ x) =
       MvPolynomial.mkDerivation R (Finsupp.single · (1 : MvPolynomial σ R)) x :=
-  Derivation.congr_fun (mvPolynomialBasis_repr_comp_D R σ) x
+  congr($(mvPolynomialBasis_repr_comp_D R σ) x)
 
 @[simp]
 lemma KaehlerDifferential.mvPolynomialBasis_repr_D_X (σ) (i) :
@@ -80,11 +80,11 @@ lemma KaehlerDifferential.mvPolynomialBasis_repr_D_X (σ) (i) :
 lemma KaehlerDifferential.mvPolynomialBasis_repr_apply (σ) (x) (i) :
     (mvPolynomialBasis R σ).repr (D _ _ x) i = MvPolynomial.pderiv i x := by
   classical
-  suffices ((Finsupp.lapply i).comp
+  suffices ((FunLike.evalLinearMap (MvPolynomial σ R) (σ →₀ MvPolynomial σ R) i).comp
     (mvPolynomialBasis R σ).repr.toLinearMap).compDer (D _ _) = MvPolynomial.pderiv i by
     rw [← this]; rfl
   apply MvPolynomial.derivation_ext
-  simp [Finsupp.single_apply, Pi.single_apply]
+  simp [Finsupp.single_apply, Pi.single_apply, eq_comm]
 
 lemma KaehlerDifferential.mvPolynomialBasis_repr_symm_single (σ) (i) (x) :
     (mvPolynomialBasis R σ).repr.symm (Finsupp.single i x) = x • D R (MvPolynomial σ R) (.X i) := by
@@ -131,7 +131,7 @@ lemma KaehlerDifferential.polynomialEquiv_comp_D :
 @[simp]
 lemma KaehlerDifferential.polynomialEquiv_D (P) :
     polynomialEquiv R (D R R[X] P) = derivative P :=
-  Derivation.congr_fun (polynomialEquiv_comp_D R) P
+  congr($(polynomialEquiv_comp_D R) P)
 
 @[simp]
 lemma KaehlerDifferential.polynomialEquiv_symm (P) :

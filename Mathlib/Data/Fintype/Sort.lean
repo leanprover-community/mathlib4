@@ -6,19 +6,18 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Fintype.Basic
 
 /-!
 # Sorting a finite type
 
 This file provides two equivalences for linearly ordered fintypes:
+
 * `monoEquivOfFin`: Order isomorphism between `α` and `Fin (card α)`.
 * `finSumEquivOfFinset`: Equivalence between `α` and `Fin m ⊕ Fin n` where `m` and `n` are
   respectively the cardinalities of some `Finset α` and its complement.
 -/
 
 @[expose] public section
-
 
 open Finset
 

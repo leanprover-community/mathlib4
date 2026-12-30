@@ -5,9 +5,9 @@ Authors: Kevin Buzzard, Kim Morrison, Jakob von Raumer
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
-public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
 /-!
 # The monoidal closed structure on `Module R`.
@@ -28,7 +28,7 @@ variable {R : Type u} [CommRing R]
 -/
 def monoidalClosedHomEquiv (M N P : ModuleCat.{u} R) :
     ((MonoidalCategory.tensorLeft M).obj N ⟶ P) ≃
-      (N ⟶ ((linearCoyoneda R (ModuleCat R)).obj (op M)).obj P) where
+      (N ⟶ ((linearCoyoneda R (ModuleCat.{u} R)).obj (op M)).obj P) where
   toFun f := ofHom₂ <| LinearMap.compr₂ (TensorProduct.mk R N M) ((β_ N M).hom ≫ f).hom
   invFun f := (β_ M N).hom ≫ ofHom (TensorProduct.lift f.hom₂)
   left_inv f := by
