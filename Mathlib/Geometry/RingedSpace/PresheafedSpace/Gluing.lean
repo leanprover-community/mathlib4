@@ -112,7 +112,6 @@ set_option quotPrecheck false
 local notation "π₁⁻¹ " i ", " j ", " k =>
   (PresheafedSpace.IsOpenImmersion.pullbackFstOfRight (D.f i j) (D.f i k)).invApp
 
-set_option quotPrecheck false
 local notation "π₂⁻¹ " i ", " j ", " k =>
   (PresheafedSpace.IsOpenImmersion.pullbackSndOfLeft (D.f i j) (D.f i k)).invApp
 
