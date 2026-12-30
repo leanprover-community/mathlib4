@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal closed structure on `Module R`.
 -/
@@ -31,7 +28,7 @@ variable {R : Type u} [CommRing R]
 -/
 def monoidalClosedHomEquiv (M N P : ModuleCat.{u} R) :
     ((MonoidalCategory.tensorLeft M).obj N ⟶ P) ≃
-      (N ⟶ ((linearCoyoneda R (ModuleCat R)).obj (op M)).obj P) where
+      (N ⟶ ((linearCoyoneda R (ModuleCat.{u} R)).obj (op M)).obj P) where
   toFun f := ofHom₂ <| LinearMap.compr₂ (TensorProduct.mk R N M) ((β_ N M).hom ≫ f).hom
   invFun f := (β_ M N).hom ≫ ofHom (TensorProduct.lift f.hom₂)
   left_inv f := by
@@ -56,7 +53,7 @@ theorem ihom_map_apply {M N P : ModuleCat.{u} R} (f : N ⟶ P) (g : ModuleCat.of
     (ihom M).map f g = g ≫ f :=
   rfl
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 theorem monoidalClosed_curry {M N P : ModuleCat.{u} R} (f : M ⊗ N ⟶ P) (x : M) (y : N) :
     ((MonoidalClosed.curry f).hom y).hom x = f (x ⊗ₜ[R] y) :=

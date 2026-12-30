@@ -36,7 +36,6 @@ attribute [local trans] Subset.trans Superset.trans
 
 /-! ### Lattice structure -/
 
-
 section Lattice
 
 variable [DecidableEq α] {s s₁ s₂ t : Finset α} {a b : α}
@@ -50,11 +49,9 @@ theorem union_empty (s : Finset α) : s ∪ ∅ = s := by simp
 
 theorem empty_union (s : Finset α) : ∅ ∪ s = s := by simp
 
-@[aesop unsafe apply (rule_sets := [finsetNonempty])]
 theorem Nonempty.inl {s t : Finset α} (h : s.Nonempty) : (s ∪ t).Nonempty :=
   h.mono subset_union_left
 
-@[aesop unsafe apply (rule_sets := [finsetNonempty])]
 theorem Nonempty.inr {s t : Finset α} (h : t.Nonempty) : (s ∪ t).Nonempty :=
   h.mono subset_union_right
 
@@ -85,10 +82,10 @@ theorem insert_union_distrib (a : α) (s t : Finset α) :
   simp only [insert_union, union_insert, insert_idem]
 
 /-- To prove a relation on pairs of `Finset X`, it suffices to show that it is
-  * symmetric,
-  * it holds when one of the `Finset`s is empty,
-  * it holds for pairs of singletons,
-  * if it holds for `[a, c]` and for `[b, c]`, then it holds for `[a ∪ b, c]`.
+* symmetric,
+* it holds when one of the `Finset`s is empty,
+* it holds for pairs of singletons,
+* if it holds for `[a, c]` and for `[b, c]`, then it holds for `[a ∪ b, c]`.
 -/
 theorem induction_on_union (P : Finset α → Finset α → Prop) (symm : ∀ {a b}, P a b → P b a)
     (empty_right : ∀ {a}, P a ∅) (singletons : ∀ {a b}, P {a} {b})

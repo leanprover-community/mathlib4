@@ -34,11 +34,10 @@ the composition of `N₁ : SimplicialObject C ⥤ Karoubi (ChainComplex C ℕ)`
 
 @[expose] public section
 
-
 suppress_compilation
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Idempotents
+open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [Preadditive C]
 

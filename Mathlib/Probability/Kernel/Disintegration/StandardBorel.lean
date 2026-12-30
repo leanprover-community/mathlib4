@@ -24,6 +24,7 @@ In order to obtain a disintegration for any standard Borel space `Ω`, we use th
 measurably into `ℝ`: it then suffices to define a suitable kernel for `Ω = ℝ`.
 
 For `κ : Kernel α (β × ℝ)`, the construction of the conditional kernel proceeds as follows:
+
 * Build a measurable function `f : (α × β) → ℚ → ℝ` such that for all measurable sets
   `s` and all `q : ℚ`, `∫ x in s, f (a, x) q ∂(Kernel.fst κ a) = (κ a).real (s ×ˢ Iic (q : ℝ))`.
   We restrict to `ℚ` here to be able to prove the measurability.
@@ -34,6 +35,7 @@ For `κ : Kernel α (β × ℝ)`, the construction of the conditional kernel pro
 
 The first step (building the measurable function on `ℚ`) is done differently depending on whether
 `α` is countable or not.
+
 * If `α` is countable, we can provide for each `a : α` a function `f : β → ℚ → ℝ` and proceed as
   above to obtain a `Kernel β ℝ`. Since `α` is countable, measurability is not an issue and we can
   put those together into a `Kernel (α × β) ℝ`. The construction of that `f` is done in
@@ -65,8 +67,6 @@ The conditional kernel is unique (almost everywhere w.r.t. `fst κ`): this is pr
 @[expose] public section
 
 open MeasureTheory Set Filter MeasurableSpace
-
-open scoped ENNReal MeasureTheory Topology ProbabilityTheory
 
 namespace ProbabilityTheory.Kernel
 
@@ -306,8 +306,6 @@ lemma compProd_fst_borelMarkovFromReal (κ : Kernel α (β × Ω)) [IsSFiniteKer
 end BorelSnd
 
 section CountablyGenerated
-
-open ProbabilityTheory.Kernel
 
 /-- Auxiliary definition for `ProbabilityTheory.Kernel.condKernel`.
 A conditional kernel for `κ : Kernel α (γ × Ω)` where `γ` is countably generated and `Ω` is

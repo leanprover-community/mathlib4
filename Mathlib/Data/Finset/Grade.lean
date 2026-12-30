@@ -21,8 +21,6 @@ proves that they form a `ℕ`-graded order.
 * `Finset.instGradeMinOrder_nat`: Finsets are `ℕ`-graded
 -/
 
-open scoped Finset
-
 public section
 
 open Order
@@ -64,11 +62,11 @@ variable {s t : Finset α} {a : α}
 
 /-- Finsets form an order-connected suborder of multisets. -/
 lemma ordConnected_range_val : Set.OrdConnected (Set.range val : Set <| Multiset α) :=
-  ⟨by rintro _ _ _ ⟨s, rfl⟩ t ht; exact ⟨⟨t, Multiset.nodup_of_le ht.2 s.nodup⟩, rfl⟩⟩
+  ⟨by rintro _ - - ⟨s, rfl⟩ t ht; exact ⟨⟨t, Multiset.nodup_of_le ht.2 s.nodup⟩, rfl⟩⟩
 
 /-- Finsets form an order-connected suborder of sets. -/
 lemma ordConnected_range_coe : Set.OrdConnected (Set.range ((↑) : Finset α → Set α)) :=
-  ⟨by rintro _ _ _ ⟨s, rfl⟩ t ht; exact ⟨_, (s.finite_toSet.subset ht.2).coe_toFinset⟩⟩
+  ⟨by rintro _ - - ⟨s, rfl⟩ t ht; exact ⟨_, (s.finite_toSet.subset ht.2).coe_toFinset⟩⟩
 
 @[simp] lemma val_wcovBy_val : s.val ⩿ t.val ↔ s ⩿ t :=
   ordConnected_range_val.apply_wcovBy_apply_iff ⟨⟨_, val_injective⟩, val_le_iff⟩
@@ -138,7 +136,7 @@ lemma covBy_iff_exists_erase : s ⋖ t ↔ ∃ a ∈ t, t.erase a = s := by
 end DecidableEq
 
 @[simp] lemma isAtom_singleton (a : α) : IsAtom ({a} : Finset α) :=
-  ⟨singleton_ne_empty a, fun _ ↦ eq_empty_of_ssubset_singleton⟩
+  ⟨(singleton_nonempty a).ne_empty, fun _ ↦ eq_empty_of_ssubset_singleton⟩
 
 protected lemma isAtom_iff : IsAtom s ↔ ∃ a, s = {a} := by
   simp [← bot_covBy_iff, covBy_iff_exists_cons, eq_comm]

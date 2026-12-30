@@ -13,9 +13,10 @@ public import Mathlib.Topology.JacobsonSpace
 # The prime spectrum of a Jacobson ring
 
 ## Main results
-- `PrimeSpectrum.exists_isClosed_singleton_of_isJacobson`:
+
+* `PrimeSpectrum.exists_isClosed_singleton_of_isJacobson`:
   The spectrum of a Jacobson ring is a Jacobson space.
-- `PrimeSpectrum.isOpen_singleton_tfae_of_isNoetherian_of_isJacobson`:
+* `PrimeSpectrum.isOpen_singleton_tfae_of_isNoetherian_of_isJacobson`:
   If `R` is both Noetherian and Jacobson, then the following are equivalent for `x : Spec R`:
   1. `{x}` is open (i.e. `x` is an isolated point)
   2. `{x}` is clopen
@@ -51,7 +52,7 @@ instance [IsJacobsonRing R] : JacobsonSpace (PrimeSpectrum R) := by
   rintro S hS ⟨U, Z, hU, hZ, rfl⟩
   simp only [← isClosed_compl_iff, isClosed_iff_zeroLocus_ideal, @compl_eq_comm _ U] at hU hZ
   obtain ⟨⟨I, rfl⟩, ⟨J, rfl⟩⟩ := And.intro hU hZ
-  simp only [Set.nonempty_iff_ne_empty, ne_eq, Set.inter_assoc,
+  simp only [← Set.ne_empty_iff_nonempty, ne_eq, Set.inter_assoc,
     ← Set.disjoint_iff_inter_eq_empty, Set.disjoint_compl_left_iff_subset,
     zeroLocus_subset_zeroLocus_iff, Ideal.radical_eq_jacobson, Ideal.jacobson, le_sInf_iff] at hS ⊢
   contrapose hS
@@ -84,7 +85,7 @@ lemma isOpen_singleton_tfae_of_isNoetherian_of_isJacobsonRing
   tfae_have 1 → 2
   | h => by
     obtain ⟨y, rfl : y = x, h'⟩ := exists_isClosed_singleton_of_isJacobsonRing _ h
-      ⟨x, Set.mem_singleton x⟩
+      ⟨x, Set.mem_singleton_self x⟩
     exact ⟨h', h⟩
   tfae_have 2 → 3
   | h => ⟨h.isClosed, h.isOpen.stableUnderGeneralization⟩
@@ -100,7 +101,7 @@ lemma isOpen_singleton_tfae_of_isNoetherian_of_isJacobsonRing
       Set.mem_compl_iff, and_imp, ← specializes_iff_mem_closure, ← le_iff_specializes,
       not_imp_not]
     constructor
-    · rintro rfl _ _
+    · rintro rfl - -
       rw [stableUnderGeneralization_singleton, ← isMin_iff] at h₂
       exact h₂.eq_of_le
     · intro hp

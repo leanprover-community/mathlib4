@@ -123,8 +123,8 @@ lemma hasCardinalLT_subtype_max
   have : HasCardinalLT (Subtype P₁ ⊕ Subtype P₂) κ := by
     rw [hasCardinalLT_sum_iff _ _ _ hκ]
     exact ⟨h₁, h₂⟩
-  refine this.of_surjective (Sum.elim (fun x ↦ ⟨x.1, Or.inl x.2⟩)
-    (fun x ↦ ⟨x.1, Or.inr x.2⟩)) ?_
+  refine this.of_surjective (Sum.elim (fun x ↦ ⟨x.val, Or.inl x.property⟩)
+    (fun x ↦ ⟨x.val, Or.inr x.property⟩)) ?_
   rintro ⟨x, hx | hx⟩
   · exact ⟨Sum.inl ⟨x, hx⟩, rfl⟩
   · exact ⟨Sum.inr ⟨x, hx⟩, rfl⟩
@@ -165,7 +165,7 @@ lemma hasCardinalLT_subtype_iSup
     HasCardinalLT (Subtype (⨆ i, P i)) κ :=
   (hasCardinalLT_sigma (fun i ↦ Subtype (P i)) κ hι hP).of_surjective
     (fun ⟨i, x, hx⟩ ↦ ⟨x, by simp only [iSup_apply, iSup_Prop_eq]; exact ⟨i, hx⟩⟩) (by
-    rintro ⟨_, h⟩
+    rintro ⟨-, h⟩
     simp only [iSup_apply, iSup_Prop_eq] at h
     obtain ⟨i, hi⟩ := h
     exact ⟨⟨i, _, hi⟩, rfl⟩)

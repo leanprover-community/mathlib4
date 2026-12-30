@@ -21,7 +21,7 @@ that it is a Serre class.
 
 universe u
 
-open CategoryTheory Limits ZeroObject
+open CategoryTheory
 
 namespace AddCommGrpCat
 

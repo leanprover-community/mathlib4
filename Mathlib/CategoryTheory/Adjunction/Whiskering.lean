@@ -17,10 +17,9 @@ and the functor categories `E ⥤ C` and `D ⥤ C`.
 
 @[expose] public section
 
-
 namespace CategoryTheory.Adjunction
 
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory.Functor
 
 variable (C : Type*) {D E : Type*} [Category* C] [Category* D] [Category* E] {F : D ⥤ E} {G : E ⥤ D}
 

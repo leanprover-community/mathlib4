@@ -22,7 +22,6 @@ case of finite-dimensional `C^∞` real manifolds, but not in the general case.
 
 @[expose] public section
 
-
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (M : Type*)
   [TopologicalSpace M] [ChartedSpace H M] (n : WithTop ℕ∞)
@@ -90,8 +89,6 @@ abbrev PointDerivation (x : M) :=
   Derivation 𝕜 C^∞⟮I, M; 𝕜⟯⟨x⟩ 𝕜
 
 section
-
-open scoped Derivation
 
 variable (X : Derivation 𝕜 C^∞⟮I, M; 𝕜⟯ C^∞⟮I, M; 𝕜⟯) (f : C^∞⟮I, M; 𝕜⟯)
 

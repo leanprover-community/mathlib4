@@ -20,6 +20,7 @@ l|      |r
  X₃ --> X₄
     b
 ```
+
 * If this is a pullback square, then the induced map `kernel t ⟶ kernel b`
   is an isomorphism.
 * If this is a pushout square, then the induced map `cokernel t ⟶ cokernel b`

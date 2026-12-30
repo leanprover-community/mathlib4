@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Ring.Int.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cast of integers into fields
 
@@ -23,10 +20,7 @@ This file concerns the canonical homomorphism `ℤ → F`, where `F` is a field.
 
 public section
 
-
 namespace Int
-
-open Nat
 
 variable {α : Type*}
 

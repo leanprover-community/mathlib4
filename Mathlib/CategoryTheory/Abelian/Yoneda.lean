@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -22,7 +22,7 @@ is a projective separator such that every object in the relevant subcategory is 
 
 public section
 
-open CategoryTheory Opposite Limits
+open CategoryTheory Limits
 
 universe v v' u u'
 

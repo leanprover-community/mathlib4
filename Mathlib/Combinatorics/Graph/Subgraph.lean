@@ -17,12 +17,12 @@ and the bottom element `⊥`.
 
 ## Main definitions
 
-- `H ≤ G`: the subgraph relation as a partial order on graphs. This is the preferred spelling over
+* `H ≤ G`: the subgraph relation as a partial order on graphs. This is the preferred spelling over
   `H.IsSubgraph G` which it is definitionally equal to.
-- `H ≤s G` (`Graph.IsSpanningSubgraph`): `H` has the same vertex set as `G`.
-- `H ≤i G` (`Graph.IsInducedSubgraph`): `H` contains every ambient link between its vertices.
-- `H ≤c G` (`Graph.IsClosedSubgraph`): `H` is a union of components of `G`.
-- `⊥`: empty graph with no vertices or edges as its bottom element.
+* `H ≤s G` (`Graph.IsSpanningSubgraph`): `H` has the same vertex set as `G`.
+* `H ≤i G` (`Graph.IsInducedSubgraph`): `H` contains every ambient link between its vertices.
+* `H ≤c G` (`Graph.IsClosedSubgraph`): `H` is a union of components of `G`.
+* `⊥`: empty graph with no vertices or edges as its bottom element.
 
 ## Implementation notes
 
@@ -49,8 +49,6 @@ variable {α β : Type*} {x y u v : α} {e : β} {G G₁ G₂ H H₁ H₂ K : Gr
   {X : Set α}
 
 open Set
-
-open scoped Sym2
 
 namespace Graph
 
@@ -391,7 +389,7 @@ instance : Inhabited (Graph α β) where
 
 lemma eq_bot_or_vertexSet_nonempty (G : Graph α β) : G = ⊥ ∨ V(G).Nonempty := by
   refine (em (V(G) = ∅)).elim (fun he ↦ .inl (Graph.ext he fun e x y ↦ ?_)) (Or.inr ∘
-    nonempty_iff_ne_empty.mpr)
+    ne_empty_iff_nonempty.mp)
   simp only [edgeSet_bot, mem_empty_iff_false, not_false_eq_true, not_isLink_of_notMem_edgeSet,
     iff_false]
   exact fun h ↦ by simpa [he] using h.left_mem

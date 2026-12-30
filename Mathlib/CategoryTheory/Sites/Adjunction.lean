@@ -18,10 +18,9 @@ categories of sheaves. We also show that `G` preserves sheafification.
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
-open GrothendieckTopology Limits Opposite CategoryTheory.Functor
+open GrothendieckTopology CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 

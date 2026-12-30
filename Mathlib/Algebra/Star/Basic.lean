@@ -75,6 +75,16 @@ class InvolutiveStar (R : Type u) extends Star R where
 export InvolutiveStar (star_involutive)
 
 @[simp]
+theorem star_dite [Star R] (P : Prop) [Decidable P] (a : P → R) (b : ¬P → R) :
+    star (if h : P then a h else b h) = if h : P then star (a h) else star (b h) :=
+  apply_dite star P a b
+
+@[simp]
+theorem star_ite [Star R] (P : Prop) [Decidable P] (a b : R) :
+    star (if P then a else b) = if P then star a else star b :=
+  apply_ite star P a b
+
+@[simp]
 theorem star_star [InvolutiveStar R] (r : R) : star (star r) = r :=
   star_involutive _
 
@@ -173,7 +183,7 @@ theorem star_mul' [CommMagma R] [StarMul R] (x y : R) : star (x * y) = star x * 
 def starMulEquiv [Mul R] [StarMul R] : R ≃* Rᵐᵒᵖ :=
   { (InvolutiveStar.star_involutive.toPerm star).trans opEquiv with
     toFun := fun x => MulOpposite.op (star x)
-    map_mul' := fun x y => by simp only [star_mul, op_mul] }
+    map_mul' := fun x y => by simp }
 
 /-- `star` as a `MulAut` for commutative `R`. -/
 @[simps apply]
@@ -213,7 +223,7 @@ theorem star_div [CommGroup R] [StarMul R] (x y : R) : star (x / y) = star x / s
 
 /-- Any commutative monoid admits the trivial \*-structure.
 
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev starMulOfComm {R : Type*} [CommMonoid R] : StarMul R where
   star x := x
@@ -271,7 +281,7 @@ theorem star_eq_zero [AddMonoid R] [StarAddMonoid R] {x : R} : star x = 0 ↔ x 
   starAddEquiv.map_eq_zero_iff (M := R)
 
 theorem star_ne_zero [AddMonoid R] [StarAddMonoid R] {x : R} : star x ≠ 0 ↔ x ≠ 0 := by
-  simp only [ne_eq, star_eq_zero]
+  simp
 
 @[simp]
 theorem star_neg [AddGroup R] [StarAddMonoid R] (r : R) : star (-r) = -star r :=
@@ -333,13 +343,15 @@ def starRingAut : RingAut R :=
   { starAddEquiv, starMulAut (R := R) with toFun := star, invFun := star }
 
 variable (R) in
-/-- `star` as a ring endomorphism, for commutative `R`. This is used to denote complex
+/--
+`star` as a ring endomorphism, for commutative `R`. This is used to denote complex
 conjugation, and is available under the notation `conj` in the scope `ComplexConjugate`.
 
 Note that this is the preferred form (over `starRingAut`, available under the same hypotheses)
 because the notation `E →ₗ⋆[R] F` for an `R`-conjugate-linear map (short for
 `E →ₛₗ[starRingEnd R] F`) does not pretty-print if there is a coercion involved, as would be the
-case for `(↑starRingAut : R →* R)`. -/
+case for `(↑starRingAut : R →* R)`.
+-/
 @[implicit_reducible]
 def starRingEnd : R →+* R where
   toFun := star
@@ -361,7 +373,7 @@ instance RingHom.involutiveStar {S : Type*} [NonAssocSemiring S] : InvolutiveSta
   star_involutive := by
     intro
     ext
-    simp only [RingHom.coe_comp, Function.comp_apply, starRingEnd_self_apply]
+    simp [starRingEnd_self_apply]
 
 theorem RingHom.star_def {S : Type*} [NonAssocSemiring S] (f : S →+* R) :
     Star.star f = RingHom.comp (starRingEnd R) f := rfl
@@ -396,7 +408,7 @@ theorem star_div₀ [CommGroupWithZero R] [StarMul R] (x y : R) : star (x / y) =
 
 /-- Any commutative semiring admits the trivial \*-structure.
 
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev starRingOfComm {R : Type*} [CommSemiring R] : StarRing R :=
   { starMulOfComm with
@@ -407,7 +419,8 @@ instance Int.instStarRing : StarRing ℤ := starRingOfComm
 instance Nat.instTrivialStar : TrivialStar ℕ := ⟨fun _ ↦ rfl⟩
 instance Int.instTrivialStar : TrivialStar ℤ := ⟨fun _ ↦ rfl⟩
 
-/-- A star module `A` over a star ring `R` is a module which is a star additive monoid,
+/--
+A star module `A` over a star ring `R` is a module which is a star additive monoid,
 and the two star structures are compatible in the sense
 `star (r • a) = star r • star a`.
 
@@ -456,8 +469,7 @@ export StarHomClass (map_star)
 
 end
 
-/-! ### Instances -/
-
+/-! ## Instances -/
 
 namespace Units
 
@@ -548,13 +560,14 @@ namespace Function.Injective
 variable {S : Type v} (f : R → S)
 
 /-- Given a type endowed with `star`, that `star` is involutive if it admits an injective map that
-preserves `star` to a type with whose `star` is involutive. See note [reducible non-instances]. -/
+preserves `star` to a type with whose `star` is involutive.
+See {library_note}`reducible non-instances`. -/
 protected abbrev involutiveStar [Star R] [InvolutiveStar S] (hf : Injective f)
     (star : ∀ x, f (star x) = star (f x)) : InvolutiveStar R where
   star_involutive r := hf <| by rw [star, star, star_star]
 
 /-- A type endowed with `star` and `*` is a star magma if it admits an injective map that
-preserves `star` and `*` to star magma.  See note [reducible non-instances]. -/
+preserves `star` and `*` to star magma.  See {library_note}`reducible non-instances`. -/
 protected abbrev starMul [Star R] [Mul R] [Mul S] [StarMul S] (hf : Injective f)
     (star : ∀ x, f (star x) = star (f x)) (mul : ∀ x y, f (x * y) = f x * f y) :
     StarMul R where
@@ -562,7 +575,8 @@ protected abbrev starMul [Star R] [Mul R] [Mul S] [StarMul S] (hf : Injective f)
   star_mul x y := hf <| by rw [star, mul, star_mul, mul, star, star]
 
 /-- A additive monoid endowed with `star` is an additive star monoid if it admits an injective map
-that preserves `star` and `+` to an additive star monoid.  See note [reducible non-instances]. -/
+that preserves `star` and `+` to an additive star monoid.
+See {library_note}`reducible non-instances`. -/
 protected abbrev starAddMonoid [Star R] [AddMonoid R] [AddMonoid S] [StarAddMonoid S]
     (hf : Injective f) (star : ∀ x, f (star x) = star (f x)) (add : ∀ x y, f (x + y) = f x + f y) :
     StarAddMonoid R where
@@ -570,7 +584,8 @@ protected abbrev starAddMonoid [Star R] [AddMonoid R] [AddMonoid S] [StarAddMono
   star_add x y := hf <| by rw [star, add, star_add, add, star, star]
 
 /-- A non-unital non-associative ring endowed with `star` is a star ring if it admits an injective
-map that preserves `star`, `*` and `+` to a star ring. See note [reducible non-instances]. -/
+map that preserves `star`, `*` and `+` to a star ring.
+See {library_note}`reducible non-instances`. -/
 protected abbrev starRing [Star R] [NonUnitalNonAssocSemiring R] [NonUnitalNonAssocSemiring S]
     [StarRing S] (hf : Injective f) (star : ∀ x, f (star x) = star (f x))
     (add : ∀ x y, f (x + y) = f x + f y) (mul : ∀ x y, f (x * y) = f x * f y) :
@@ -578,7 +593,8 @@ protected abbrev starRing [Star R] [NonUnitalNonAssocSemiring R] [NonUnitalNonAs
   { hf.starMul f star mul, hf.starAddMonoid f star add with }
 
 /-- A type endowed with `star` is a star module over some other type with `star` if it admits an
-injective map that preserves `star` and `•` to a star module. See note [reducible non-instances]. -/
+injective map that preserves `star` and `•` to a star module.
+See {library_note}`reducible non-instances`. -/
 protected lemma starModule (𝕜 : Type*) [Star 𝕜] [SMul 𝕜 R]
     [Star R] [SMul 𝕜 S] [Star S] [StarModule 𝕜 S] (hf : Injective f)
     (star : ∀ x, f (star x) = star (f x)) (smul : ∀ (r : 𝕜) x, f (r • x) = r • f x) :
@@ -603,13 +619,16 @@ theorem op_star [Star R] (r : R) : op (star r) = star (op r) :=
 instance [InvolutiveStar R] : InvolutiveStar Rᵐᵒᵖ where
   star_involutive r := unop_injective (star_star r.unop)
 
+instance [Star R] [TrivialStar R] : TrivialStar Rᵐᵒᵖ where
+  star_trivial r := unop_injective (star_trivial r.unop)
+
 instance [Mul R] [StarMul R] : StarMul Rᵐᵒᵖ where
   star_mul x y := unop_injective (star_mul y.unop x.unop)
 
 instance [AddMonoid R] [StarAddMonoid R] : StarAddMonoid Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
-instance [NonUnitalSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
+instance [NonUnitalNonAssocSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
 instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
@@ -618,14 +637,14 @@ instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
 
 end MulOpposite
 
-/-- A commutative star monoid is a star module over its opposite via
-`Monoid.toOppositeMulAction`. -/
-instance StarSemigroup.toOpposite_starModule [CommMonoid R] [StarMul R] :
+/-- A commutative star magma is a star module over its opposite via
+`Mul.toOppositeSMul`. -/
+instance StarMul.toOppositeStarModule [CommMagma R] [StarMul R] :
     StarModule Rᵐᵒᵖ R :=
   ⟨fun r s => star_mul' s r.unop⟩
 
 variable (R) in
-/-- A *proper star* is when `star x * x = 0` implies `x = 0`. -/
+/-- A _proper star_ is when `star x * x = 0` implies `x = 0`. -/
 class IsProperStar [Mul R] [Zero R] [Star R] : Prop where
   eq_zero_of_star_mul_self_eq_zero {x : R} : star x * x = 0 → x = 0
 
@@ -659,7 +678,7 @@ instance [NonUnitalNonAssocSemiring R] [StarAddMonoid R] [IsProperStar R] : IsPr
 
 section IsStarOrtho
 
-/-- Two elements `p` and `q` in a ⋆-ring are *star-orthogonal* if `p * star q = 0`
+/-- Two elements `p` and `q` in a ⋆-ring are _star-orthogonal_ if `p * star q = 0`
 and `star q * p = 0`. If `p` and `q` are both self-adjoint, this reduces to `p * q = 0`
 (see `IsSelfAdjoint.isStarOrtho_iff_mul_eq_zero`).
 

@@ -27,14 +27,16 @@ category of simplicial sets in such a way that morphisms in
   by morphisms `Δ[1] ⊗ X ⟶ Y`.
 
 ## References
-* [Daniel G. Quillen, *Homotopical algebra*, II §1][Quillen1967]
+
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_], §II.1
 -/
 
 @[expose] public section
 
 universe v u
 
-open CategoryTheory Category MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

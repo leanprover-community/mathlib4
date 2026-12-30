@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
 The main result of this file is `LinearMap.BilinForm.not_injOn_toQuadraticForm_isSymm`.
 
-The counterexample we use is $B (x, y) (x', y') ↦ xy' + x'y$ where `x y x' y' : ZMod 2`.
+The counterexample we use is `B (x, y) (x', y') ↦ xy' + x'y` where `x y x' y' : ZMod 2`.
 -/
 
 @[expose] public section
@@ -20,7 +20,6 @@ The counterexample we use is $B (x, y) (x', y') ↦ xy' + x'y$ where `x y x' y' 
 variable (F : Type*) [CommRing F]
 
 open LinearMap
-open LinearMap.BilinForm
 open LinearMap (BilinForm)
 open LinearMap.BilinMap
 

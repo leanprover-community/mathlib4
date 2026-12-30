@@ -12,6 +12,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Integration by parts and by substitution
 
 We derive additional integration techniques from FTC-2:
+
 * `intervalIntegral.integral_mul_deriv_eq_deriv_mul` - integration by parts
 * `intervalIntegral.integral_comp_mul_deriv''` - integration by substitution
 
@@ -90,7 +91,7 @@ theorem integral_deriv_mul_eq_sub
   integral_deriv_mul_eq_sub_of_hasDerivWithinAt
     (fun x hx ↦ hu x hx |>.hasDerivWithinAt) (fun x hx ↦ hv x hx |>.hasDerivWithinAt) hu' hv'
 
-/-- **Integration by parts**. For improper integrals, see
+/-- *Integration by parts*. For improper integrals, see
 `MeasureTheory.integral_mul_deriv_eq_deriv_mul`,
 `MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul`,
 and `MeasureTheory.integral_Iic_mul_deriv_eq_deriv_mul`. -/
@@ -105,7 +106,7 @@ theorem integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right
   · exact (hu'.mul_continuousOn hv).add (hv'.continuousOn_mul hu)
   · exact hu'.mul_continuousOn hv
 
-/-- **Integration by parts**. Special case of `integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
+/-- *Integration by parts*. Special case of `integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
 where the functions have a two-sided derivative in the interior of the interval. -/
 theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
     (hu : ContinuousOn u [[a, b]]) (hv : ContinuousOn v [[a, b]])
@@ -116,7 +117,7 @@ theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
   integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right hu hv
         (fun x hx ↦ (huu' x hx).hasDerivWithinAt) (fun x hx ↦ (hvv' x hx).hasDerivWithinAt) hu' hv'
 
-/-- **Integration by parts**. Special case of
+/-- *Integration by parts*. Special case of
 `intervalIntegrable.integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
 where the functions have a one-sided derivative at the endpoints. -/
 theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt
@@ -131,7 +132,7 @@ theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt
     (fun x hx ↦ hv x (mem_Icc_of_Ioo hx) |>.hasDerivAt (Icc_mem_nhds hx.1 hx.2))
     hu' hv'
 
-/-- **Integration by parts**. Special case of
+/-- *Integration by parts*. Special case of
 `intervalIntegrable.integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
 where the functions have a derivative also at the endpoints.
 For improper integrals, see
@@ -167,7 +168,7 @@ theorem integral_deriv_smul_eq_sub_of_hasDeriv_right (hu : ContinuousOn u [[a, b
   apply integral_eq_sub_of_hasDeriv_right (hu.smul hv) fun x hx ↦ (huu' x hx).smul (hvv' x hx)
   exact (hv'.continuousOn_smul hu).add (hu'.smul_continuousOn hv)
 
-/-- **Integration by parts** (vector-valued). -/
+/-- *Integration by parts* (vector-valued). -/
 theorem integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right
     (hu : ContinuousOn u [[a, b]]) (hv : ContinuousOn v [[a, b]])
     (huu' : ∀ x ∈ Ioo (min a b) (max a b), HasDerivWithinAt u (u' x) (Ioi x) x)
@@ -179,7 +180,7 @@ theorem integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right
   · exact (hu'.smul_continuousOn hv).add (hv'.continuousOn_smul hu)
   · exact hu'.smul_continuousOn hv
 
-/-- **Integration by parts** (vector-valued).
+/-- *Integration by parts* (vector-valued).
 Special case of `integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right`
 where the functions have a two-sided derivative in the interior of the interval. -/
 theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivAt
@@ -191,7 +192,7 @@ theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivAt
   integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right hu hv
         (fun x hx ↦ (huu' x hx).hasDerivWithinAt) (fun x hx ↦ (hvv' x hx).hasDerivWithinAt) hu' hv'
 
-/-- **Integration by parts** (vector-valued). Special case of
+/-- *Integration by parts* (vector-valued). Special case of
 `intervalIntegrable.integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right`
 where the functions have a one-sided derivative at the endpoints. -/
 theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivWithinAt
@@ -206,7 +207,7 @@ theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivWithinAt
     (fun x hx ↦ hv x (mem_Icc_of_Ioo hx) |>.hasDerivAt (Icc_mem_nhds hx.1 hx.2))
     hu' hv'
 
-/-- **Integration by parts** (vector-valued). Special case of
+/-- *Integration by parts* (vector-valued). Special case of
 `intervalIntegrable.integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right`
 where the functions have a derivative also at the endpoints. -/
 theorem integral_smul_deriv_eq_deriv_smul
@@ -277,12 +278,14 @@ theorem integral_deriv_smul_comp''' (hf : ContinuousOn f [[a, b]])
   rw [← intervalIntegrable_iff'] at hg2
   simp_rw [integral_eq_sub_of_hasDeriv_right h_cont h_der hg2, integral_same, sub_zero]
 
-/-- Change of variables for continuous integrands. If `f` is continuous on `[a, b]` and has
+/--
+Change of variables for continuous integrands. If `f` is continuous on `[a, b]` and has
 continuous right-derivative `f'` in `(a, b)`, and `g` is continuous on `f '' [a, b]` then we can
 substitute `u = f x` to get `∫ x in a..b, f' x • (g ∘ f) x = ∫ u in f a..f b, g u`.
 
 If the function `f` is monotone or antitone, see also `integral_deriv_smul_comp_of_deriv_nonneg`
-and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`. -/
+and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`.
+-/
 theorem integral_deriv_smul_comp'' (hf : ContinuousOn f [[a, b]])
     (hff' : ∀ x ∈ Ioo (min a b) (max a b), HasDerivWithinAt f (f' x) (Ioi x) x)
     (hf' : ContinuousOn f' [[a, b]]) (hg : ContinuousOn g (f '' [[a, b]])) :
@@ -292,26 +295,30 @@ theorem integral_deriv_smul_comp'' (hf : ContinuousOn f [[a, b]])
   rw [hf.image_uIcc] at hg ⊢
   exact hg.integrableOn_Icc
 
-/-- Change of variables. If `f` has continuous derivative `f'` on `[a, b]`,
+/--
+Change of variables. If `f` has continuous derivative `f'` on `[a, b]`,
 and `g` is continuous on `f '' [a, b]`, then we can substitute `u = f x` to get
 `∫ x in a..b, f' x • (g ∘ f) x = ∫ u in f a..f b, g u`.
 Compared to `intervalIntegral.integral_deriv_smul_comp` we only require that `g` is continuous on
 `f '' [a, b]`.
 
 If the function `f` is monotone or antitone, see also `integral_deriv_smul_comp_of_deriv_nonneg`
-and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`. -/
+and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`.
+-/
 theorem integral_deriv_smul_comp' (h : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
     (h' : ContinuousOn f' (uIcc a b)) (hg : ContinuousOn g (f '' [[a, b]])) :
     (∫ x in a..b, f' x • (g ∘ f) x) = ∫ x in f a..f b, g x :=
   integral_deriv_smul_comp'' (fun x hx ↦ (h x hx).continuousAt.continuousWithinAt)
     (fun x hx ↦ (h x <| Ioo_subset_Icc_self hx).hasDerivWithinAt) h' hg
 
-/-- Change of variables, most common version. If `f` has continuous derivative `f'` on `[a, b]`,
+/--
+Change of variables, most common version. If `f` has continuous derivative `f'` on `[a, b]`,
 and `g` is continuous, then we can substitute `u = f x` to get
 `∫ x in a..b, f' x • (g ∘ f) x = ∫ u in f a..f b, g u`.
 
 If the function `f` is monotone or antitone, see also `integral_deriv_smul_comp_of_deriv_nonneg`
-and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`. -/
+and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`.
+-/
 theorem integral_deriv_smul_comp (h : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
     (h' : ContinuousOn f' (uIcc a b)) (hg : Continuous g) :
     (∫ x in a..b, f' x • (g ∘ f) x) = ∫ x in f a..f b, g x :=
