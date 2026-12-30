@@ -881,7 +881,8 @@ variable {σ : Type*} {R : Type*} [CommSemiring R] (φ ψ : MvPolynomial σ R)
 
 /-- The natural inclusion from multivariate polynomials into multivariate formal power series. -/
 @[coe]
-def toMvPowerSeries : MvPolynomial σ R → MvPowerSeries σ R := fun φ ↦ MvPowerSeries.mk (φ.coeff ·)
+def toMvPowerSeries : MvPolynomial σ R → MvPowerSeries σ R :=
+  fun φ ↦ MvPowerSeries.mk (φ.coeff ·)
 
 /-- The natural inclusion from multivariate polynomials into multivariate formal power series. -/
 instance coeToMvPowerSeries : Coe (MvPolynomial σ R) (MvPowerSeries σ R) :=
