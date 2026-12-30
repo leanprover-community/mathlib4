@@ -11,9 +11,9 @@ public import Mathlib.Algebra.Group.Action.Pi
 /-!
 # Divisibility sequences
 
-A sequence `f : ℕ → ℕ` is a *divisibility sequence* if it satisfies `f a ∣ f b` whenever `a ∣ b`.
+A sequence `f : ℕ → ℕ` is a _divisibility sequence_ if it satisfies `f a ∣ f b` whenever `a ∣ b`.
 
-A sequence `f : ℕ → ℕ` is a *strong divisibility sequence* if `gcd (f a) (f b) = f (gcd a b)`.
+A sequence `f : ℕ → ℕ` is a _strong divisibility sequence_ if `gcd (f a) (f b) = f (gcd a b)`.
 
 This file defines divisibility sequences and strong divisibility sequences, and provides some basic
 API for these definitions.
@@ -65,6 +65,10 @@ protected theorem smul [Dvd α] [Monoid β] [Monoid γ] {f : α → γ} [SMul β
     [IsScalarTower β β γ] [SMulCommClass β γ γ] (b : β) (hg : IsDvdSequence f) :
     IsDvdSequence (b • f) :=
   .smul' (.const α b) hg
+
+protected theorem comp [Dvd α] [Dvd β] [Dvd γ] {f : α → β} {g : β → γ} (hf : IsDvdSequence f)
+    (hg : IsDvdSequence g) : IsDvdSequence (g ∘ f) :=
+  fun _ _ ↦ hg _ _ ∘ hf _ _
 
 end IsDvdSequence
 

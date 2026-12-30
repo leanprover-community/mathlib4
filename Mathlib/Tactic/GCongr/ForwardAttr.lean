@@ -13,7 +13,7 @@ public import Mathlib.Init
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Elab
 
 namespace Mathlib.Tactic.GCongr
 

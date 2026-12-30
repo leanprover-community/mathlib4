@@ -8,16 +8,16 @@ module
 public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Ring.Basic
 public import Mathlib.Algebra.Order.Ring.Int
-public import Mathlib.Algebra.Ring.Divisibility.Basic
 public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Data.Nat.Cast.Order.Ring
+
+import Mathlib.Algebra.Ring.Divisibility.Basic
 
 /-!
 # Absolute values in linear ordered rings.
 -/
 
 @[expose] public section
-
 
 variable {α : Type*}
 
@@ -92,7 +92,7 @@ section LinearStrictOrderedRing
 variable [Ring α] [LinearOrder α] [IsStrictOrderedRing α] {n : ℕ} {a b : α}
 
 lemma abs_pow_eq_one (a : α) (h : n ≠ 0) : |a ^ n| = 1 ↔ |a| = 1 := by
-  convert! pow_left_inj₀ (abs_nonneg a) zero_le_one h
+  convert pow_left_inj₀ (abs_nonneg a) zero_le_one h
   exacts [(pow_abs _ _).symm, (one_pow _).symm]
 
 lemma abs_eq_iff_mul_self_eq : |a| = |b| ↔ a * a = b * b := by
@@ -188,7 +188,7 @@ private theorem pow_sub_pow_eq_sub_mul_geomSum :
 
 theorem abs_pow_sub_pow_le [IsOrderedRing α] :
     |a ^ n - b ^ n| ≤ |a - b| * n * max |a| |b| ^ (n - 1) := by
-  obtain _ | n := n; · simp
+  obtain - | n := n; · simp
   rw [Nat.add_sub_cancel, pow_sub_pow_eq_sub_mul_geomSum, abs_mul, mul_assoc, Nat.cast_succ]
   gcongr
   · exact abs_nonneg _

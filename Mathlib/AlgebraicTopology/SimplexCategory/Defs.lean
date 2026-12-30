@@ -6,7 +6,6 @@ Authors: Johan Commelin, Kim Morrison, Adam Topaz
 module
 
 public import Mathlib.CategoryTheory.Category.Preorder
-public import Mathlib.CategoryTheory.Opposites
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Util.Superscript
 
@@ -59,7 +58,7 @@ namespace SimplexCategory
 /-- the `n`-dimensional simplex can be denoted `⦋n⦌` -/
 scoped[Simplicial] notation "⦋" n "⦌" => SimplexCategory.mk n
 
-open Simplicial
+open scoped Simplicial
 
 theorem len_mk (n : ℕ) : ⦋n⦌.len = n := rfl
 

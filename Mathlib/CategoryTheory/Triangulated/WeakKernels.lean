@@ -5,8 +5,8 @@ Authors: Sophie Morel
 -/
 module
 
-public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakKernels
+public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 
 /-!
 # Weak kernels in pretriangulated categories
@@ -24,7 +24,7 @@ noncomputable section
 
 namespace CategoryTheory.Pretriangulated
 
-open Limits Category Preadditive Pretriangulated
+open Limits
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, Functor.Additive (shiftFunctor C n)] [Pretriangulated C]

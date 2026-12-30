@@ -51,7 +51,7 @@ mirrored in `Mathlib/AlgebraicGeometry/EllipticCurve/Projective/Formula.lean`.
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -261,8 +261,6 @@ lemma dblX_of_Y_eq [NoZeroDivisors R] {P Q : Fin 3 → R} (hQz : Q z ≠ 0)
   rw [dblX, Y_eq_negY_of_Y_eq hQz hx hy hy']
   ring1
 
--- Non-terminal simp, used to be field_simp
-set_option linter.flexible false in
 private lemma toAffine_addX_of_eq {P : Fin 3 → F} (hPz : P z ≠ 0) {n d : F} (hd : d ≠ 0) :
     W.toAffine.addX (P x / P z ^ 2) (P x / P z ^ 2) (-n / (P z * d)) =
       (n ^ 2 - W.a₁ * n * P z * d - W.a₂ * P z ^ 2 * d ^ 2 - 2 * P x * d ^ 2) / (P z * d) ^ 2 := by
@@ -400,8 +398,8 @@ More specifically, the unit `u` such that `W.add P Q = u • ![1, 1, 0]` where
 def addU (P Q : Fin 3 → F) : F :=
   -((P y * Q z ^ 3 - Q y * P z ^ 3) / (P z * Q z))
 
-lemma addU_smul {P Q : Fin 3 → F} (hPz : P z ≠ 0) (hQz : Q z ≠ 0) {u v : F} (hu : u ≠ 0)
-    (hv : v ≠ 0) : addU (u • P) (v • Q) = (u * v) ^ 2 * addU P Q := by
+lemma addU_smul {P Q : Fin 3 → F} {u v : F} :
+    addU (u • P) (v • Q) = (u * v) ^ 2 * addU P Q := by
   simp [field, addU, smul_fin3_ext]
 
 lemma addU_of_Z_eq_zero_left {P Q : Fin 3 → F} (hPz : P z = 0) : addU P Q = 0 := by
@@ -418,10 +416,12 @@ lemma isUnit_addU_of_Y_ne {P Q : Fin 3 → F} (hPz : P z ≠ 0) (hQz : Q z ≠ 0
     (hy : P y * Q z ^ 3 ≠ Q y * P z ^ 3) : IsUnit (addU P Q) :=
   (addU_ne_zero_of_Y_ne hPz hQz hy).isUnit
 
-/-- The `Z`-coordinate of a representative of `P + Q` for two distinct Jacobian point
+/--
+The `Z`-coordinate of a representative of `P + Q` for two distinct Jacobian point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addZ (P Q : Fin 3 → R) : R :=
   P x * Q z ^ 2 - Q x * P z ^ 2
 
@@ -460,10 +460,12 @@ private lemma toAffine_slope_of_ne [DecidableEq F] {P Q : Fin 3 → F} (hPz : P 
   simp [field]
 
 variable (W') in
-/-- The `X`-coordinate of a representative of `P + Q` for two distinct Jacobian point
+/--
+The `X`-coordinate of a representative of `P + Q` for two distinct Jacobian point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addX (P Q : Fin 3 → R) : R :=
   P x * Q x ^ 2 * P z ^ 2 - 2 * P y * Q y * P z * Q z + P x ^ 2 * Q x * Q z ^ 2
     - W'.a₁ * P x * Q y * P z ^ 2 * Q z - W'.a₁ * P y * Q x * P z * Q z ^ 2
@@ -532,10 +534,12 @@ lemma addX_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F}
     toAffine_addX_of_ne hPz hQz <| addZ_ne_zero_of_X_ne hx]
 
 variable (W') in
-/-- The `Y`-coordinate of a representative of `-(P + Q)` for two distinct Jacobian point
+/--
+The `Y`-coordinate of a representative of `-(P + Q)` for two distinct Jacobian point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def negAddY (P Q : Fin 3 → R) : R :=
   -P y * Q x ^ 3 * P z ^ 3 + 2 * P y * Q y ^ 2 * P z ^ 3 - 3 * P x ^ 2 * Q x * Q y * P z ^ 2 * Q z
     + 3 * P x * P y * Q x ^ 2 * P z * Q z ^ 2 + P x ^ 3 * Q y * Q z ^ 3
@@ -607,10 +611,12 @@ lemma negAddY_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation 
     toAffine_negAddY_of_ne hPz hQz <| addZ_ne_zero_of_X_ne hx]
 
 variable (W') in
-/-- The `Y`-coordinate of a representative of `P + Q` for two distinct Jacobian point
+/--
+The `Y`-coordinate of a representative of `P + Q` for two distinct Jacobian point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addY (P Q : Fin 3 → R) : R :=
   W'.negY ![W'.addX P Q, W'.negAddY P Q, addZ P Q]
 
@@ -654,10 +660,12 @@ lemma addY_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation P) 
     negAddY_of_Z_ne_zero hP hQ hPz hQz hx, Affine.addY]
 
 variable (W') in
-/-- The coordinates of a representative of `P + Q` for two distinct Jacobian point
+/--
+The coordinates of a representative of `P + Q` for two distinct Jacobian point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `![0, 0, 0]`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `![0, 0, 0]`.
+-/
 noncomputable def addXYZ (P Q : Fin 3 → R) : Fin 3 → R :=
   ![W'.addX P Q, W'.addY P Q, addZ P Q]
 
@@ -740,7 +748,7 @@ lemma map_dblY : (W'.map f).dblY (f ∘ P) = f (W'.dblY P) := by
 
 @[simp]
 lemma map_dblXYZ : (W'.map f).dblXYZ (f ∘ P) = f ∘ dblXYZ W' P := by
-  simp only [dblXYZ, map_dblX, map_dblY, map_dblZ, comp_fin3]
+  simp [dblXYZ, comp_fin3]
 
 @[simp]
 lemma map_addU (f : F →+* K) (P Q : Fin 3 → F) : addU (f ∘ P) (f ∘ Q) = f (addU P Q) := by
@@ -769,43 +777,43 @@ lemma map_addY : (W'.map f).addY (f ∘ P) (f ∘ Q) = f (W'.addY P Q) := by
 
 @[simp]
 lemma map_addXYZ : (W'.map f).addXYZ (f ∘ P) (f ∘ Q) = f ∘ addXYZ W' P Q := by
-  simp only [addXYZ, map_addX, map_addY, map_addZ, comp_fin3]
+  simp [addXYZ, comp_fin3]
 
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebra R B] [Algebra S B]
   [IsScalarTower R S B] (f : A →ₐ[S] B) (P Q : Fin 3 → A)
 
 lemma baseChange_negY : (W'⁄B).negY (f ∘ P) = f ((W'⁄A).negY P) := by
-  rw [← RingHom.coe_coe, ← map_negY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negY, map_baseChange]
 
 lemma baseChange_dblU : (W'⁄B).dblU (f ∘ P) = f ((W'⁄A).dblU P) := by
-  rw [← RingHom.coe_coe, ← map_dblU, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblU, map_baseChange]
 
 lemma baseChange_dblZ : (W'⁄B).dblZ (f ∘ P) = f ((W'⁄A).dblZ P) := by
-  rw [← RingHom.coe_coe, ← map_dblZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblZ, map_baseChange]
 
 lemma baseChange_dblX : (W'⁄B).dblX (f ∘ P) = f ((W'⁄A).dblX P) := by
-  rw [← RingHom.coe_coe, ← map_dblX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblX, map_baseChange]
 
 lemma baseChange_negDblY : (W'⁄B).negDblY (f ∘ P) = f ((W'⁄A).negDblY P) := by
-  rw [← RingHom.coe_coe, ← map_negDblY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negDblY, map_baseChange]
 
 lemma baseChange_dblY : (W'⁄B).dblY (f ∘ P) = f ((W'⁄A).dblY P) := by
-  rw [← RingHom.coe_coe, ← map_dblY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblY, map_baseChange]
 
 lemma baseChange_dblXYZ : (W'⁄B).dblXYZ (f ∘ P) = f ∘ (W'⁄A).dblXYZ P := by
-  rw [← RingHom.coe_coe, ← map_dblXYZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblXYZ, map_baseChange]
 
 lemma baseChange_addX : (W'⁄B).addX (f ∘ P) (f ∘ Q) = f ((W'⁄A).addX P Q) := by
-  rw [← RingHom.coe_coe, ← map_addX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addX, map_baseChange]
 
 lemma baseChange_negAddY : (W'⁄B).negAddY (f ∘ P) (f ∘ Q) = f ((W'⁄A).negAddY P Q) := by
-  rw [← RingHom.coe_coe, ← map_negAddY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negAddY, map_baseChange]
 
 lemma baseChange_addY : (W'⁄B).addY (f ∘ P) (f ∘ Q) = f ((W'⁄A).addY P Q) := by
-  rw [← RingHom.coe_coe, ← map_addY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addY, map_baseChange]
 
 lemma baseChange_addXYZ : (W'⁄B).addXYZ (f ∘ P) (f ∘ Q) = f ∘ (W'⁄A).addXYZ P Q := by
-  rw [← RingHom.coe_coe, ← map_addXYZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addXYZ, map_baseChange]
 
 end Jacobian
 

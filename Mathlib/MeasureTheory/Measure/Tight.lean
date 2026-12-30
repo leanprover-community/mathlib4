@@ -29,8 +29,6 @@ measures in the set, the complement of `K` has measure at most `ε`.
 
 * `isTightMeasureSet_singleton_of_innerRegularWRT`: every finite, inner-regular measure is tight.
 * `isTightMeasureSet_of_isCompact_closure`: every relatively compact set of measures is tight.
-
-
 -/
 
 @[expose] public section
@@ -42,7 +40,7 @@ open scoped Topology
 namespace MeasureTheory
 
 variable {𝓧 𝓨 : Type*} {m𝓧 : MeasurableSpace 𝓧}
-  {μ ν : Measure 𝓧} {S T : Set (Measure 𝓧)}
+  {μ : Measure 𝓧} {S T : Set (Measure 𝓧)}
 
 section Basic
 
@@ -68,10 +66,6 @@ lemma isTightMeasureSet_iff_exists_isCompact_measure_compl_le :
   · obtain ⟨K, h1, h2⟩ := h ε hε
     exact ⟨Kᶜ, ⟨K, h1, subset_rfl⟩, fun A hA μ hμS ↦ (μ.mono hA).trans (h2 μ hμS)⟩
 
-@[deprecated (since := "2025-12-13")] alias
-IsTightMeasureSet_iff_exists_isCompact_measure_compl_le :=
-isTightMeasureSet_iff_exists_isCompact_measure_compl_le
-
 /-- Finite measures that are inner regular with respect to closed compact sets are tight. -/
 theorem isTightMeasureSet_singleton_of_innerRegularWRT [OpensMeasurableSpace 𝓧] [IsFiniteMeasure μ]
     (h : μ.InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s) MeasurableSet) :
@@ -82,7 +76,7 @@ theorem isTightMeasureSet_singleton_of_innerRegularWRT [OpensMeasurableSpace �
   cases lt_or_ge ε r with
   | inl hεr =>
     have hεr' : r - ε < r := ENNReal.sub_lt_self (measure_ne_top μ _) hεr.ne_bot hε.ne'
-    obtain ⟨K, _, ⟨hK_compact, hK_closed⟩, hKμ⟩ := h .univ (r - ε) hεr'
+    obtain ⟨K, -, ⟨hK_compact, hK_closed⟩, hKμ⟩ := h .univ (r - ε) hεr'
     refine ⟨K, hK_compact, ?_⟩
     simp only [mem_singleton_iff, forall_eq]
     rw [measure_compl hK_closed.measurableSet (measure_ne_top μ _), tsub_le_iff_right]
@@ -100,9 +94,9 @@ lemma isTightMeasureSet_singleton_of_innerRegular [T2Space 𝓧] [OpensMeasurabl
   exact ⟨K, hKs, ⟨hK_compact, hK_compact.isClosed⟩, hμK⟩
 
 /-- In a complete second-countable pseudo-metric space, finite measures are tight. -/
-theorem isTightMeasureSet_singleton {α : Type*} [MeasurableSpace α] [TopologicalSpace α]
-    [IsCompletelyPseudoMetrizableSpace α] [SecondCountableTopology α] [BorelSpace α]
-    {μ : Measure α} [IsFiniteMeasure μ] :
+theorem isTightMeasureSet_singleton {X : Type*} [MeasurableSpace X] [TopologicalSpace X]
+    [IsCompletelyPseudoMetrizableSpace X] [SecondCountableTopology X] [BorelSpace X]
+    {μ : Measure X} [IsFiniteMeasure μ] :
     IsTightMeasureSet {μ} :=
   isTightMeasureSet_singleton_of_innerRegularWRT
     (innerRegular_isCompact_isClosed_measurableSet_of_finite _)
@@ -123,24 +117,22 @@ protected lemma subset (hT : IsTightMeasureSet T) (hST : S ⊆ T) :
 protected lemma union (hS : IsTightMeasureSet S) (hT : IsTightMeasureSet T) :
     IsTightMeasureSet (S ∪ T) := by
   rw [IsTightMeasureSet, iSup_union]
-  convert! Tendsto.sup_nhds hS hT
+  convert Tendsto.sup_nhds hS hT
   simp
 
 protected lemma inter (hS : IsTightMeasureSet S) (T : Set (Measure 𝓧)) :
     IsTightMeasureSet (S ∩ T) :=
   hS.subset inter_subset_left
 
-lemma map [TopologicalSpace 𝓨] [MeasurableSpace 𝓨] [OpensMeasurableSpace 𝓨] [T2Space 𝓨]
-    (hS : IsTightMeasureSet S) {f : 𝓧 → 𝓨} (hf : Continuous f) :
+lemma map [OpensMeasurableSpace 𝓧] [TopologicalSpace 𝓨] [MeasurableSpace 𝓨]
+    [BorelSpace 𝓨] [T2Space 𝓨] (hS : IsTightMeasureSet S) {f : 𝓧 → 𝓨} (hf : Continuous f) :
     IsTightMeasureSet (Measure.map f '' S) := by
   rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le] at hS ⊢
   simp only [mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
   intro ε hε
   obtain ⟨K, hK_compact, hKS⟩ := hS ε hε
   refine ⟨f '' K, hK_compact.image hf, fun μ hμS ↦ ?_⟩
-  by_cases hf_meas : AEMeasurable f μ
-  swap; · simp [Measure.map_of_not_aemeasurable hf_meas]
-  rw [Measure.map_apply_of_aemeasurable hf_meas (hK_compact.image hf).measurableSet.compl]
+  rw [Measure.map_apply_of_aemeasurable hf.aemeasurable (hK_compact.image hf).measurableSet.compl]
   refine (measure_mono ?_).trans (hKS μ hμS)
   simp only [preimage_compl, compl_subset_compl]
   exact subset_preimage_image f K
@@ -155,7 +147,7 @@ lemma prodMk {m𝓨 : MeasurableSpace 𝓨} [TopologicalSpace 𝓨] {μ : Set (M
   obtain ⟨K₂, hK₂_compact, hK₂_le⟩ := hμ₂ (ε / 2) (by aesop)
   refine ⟨K₁ ×ˢ K₂, hK₁_compact.prod hK₂_compact, fun κ hκ_mem ↦ ?_⟩
   grw [compl_prod_eq_union, measure_union_le, ← ENNReal.add_halves (a := ε)]
-  apply add_le_add
+  gcongr
   · specialize hK₁_le _ <| mem_image_of_mem _ hκ_mem
     grw [Measure.fst, ← Measure.le_map_apply (by fun_prop)] at hK₁_le
     simpa [prod_univ] using hK₁_le

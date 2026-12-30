@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.LinearAlgebra.DFinsupp
-public import Mathlib.Topology.Algebra.Module.Equiv
 
 /-! # Constructions of continuous linear maps between (semi-)normed spaces
 
@@ -32,11 +31,7 @@ before adding imports!
 
 @[expose] public section
 
-open Metric ContinuousLinearMap
-
-open Set Real
-
-open NNReal
+open scoped NNReal
 
 variable {𝕜 𝕜₂ E F G : Type*}
 
@@ -152,7 +147,7 @@ end SeminormedBounded
 section Normed
 variable [Ring 𝕜] [Ring 𝕜₂]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F] [Module 𝕜 E] [Module 𝕜₂ F]
-variable {σ : 𝕜 →+* 𝕜₂} (f g : E →SL[σ] F) (x y z : E)
+variable {σ : 𝕜 →+* 𝕜₂} (f : E →SL[σ] F) (x : E)
 
 theorem ContinuousLinearMap.isUniformEmbedding_of_bound {K : ℝ≥0} (hf : ∀ x, ‖x‖ ≤ K * ‖f x‖) :
     IsUniformEmbedding f :=

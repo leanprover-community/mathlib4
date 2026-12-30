@@ -6,7 +6,6 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Seq.Basic
-public import Mathlib.Util.CompileInductive
 
 /-!
 # Partially defined possibly infinite lists
@@ -18,8 +17,6 @@ This file provides a `WSeq α` type representing partially defined possibly infi
 @[expose] public section
 
 namespace Stream'
-
-open Function
 
 universe u v w
 
@@ -185,10 +182,12 @@ open Computation
 theorem destruct_nil : destruct (nil : WSeq α) = Computation.pure none :=
   Computation.destruct_eq_pure rfl
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem destruct_cons (a : α) (s) : destruct (cons a s) = Computation.pure (some (a, s)) :=
   Computation.destruct_eq_pure <| by simp [destruct, cons, Computation.rmap]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem destruct_think (s : WSeq α) : destruct (think s) = (destruct s).think :=
   Computation.destruct_eq_think <| by simp [destruct, think, Computation.rmap]
@@ -214,6 +213,7 @@ theorem head_cons (a : α) (s) : head (cons a s) = Computation.pure (some a) := 
 @[simp]
 theorem head_think (s : WSeq α) : head (think s) = (head s).think := by simp [head]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem flatten_pure (s : WSeq α) : flatten (Computation.pure s) = s := by
   refine Seq.eq_of_bisim (fun s1 s2 => flatten (Computation.pure s2) = s1) ?_ rfl
@@ -226,6 +226,7 @@ theorem flatten_pure (s : WSeq α) : flatten (Computation.pure s) = s := by
     obtain ⟨o, s'⟩ := val
     simp
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem flatten_think (c : Computation (WSeq α)) : flatten c.think = think (flatten c) :=
   Seq.destruct_eq_cons <| by simp [flatten]
@@ -273,7 +274,7 @@ theorem dropn_think (s : WSeq α) (n) : drop (think s) n = (drop s n).think := b
 
 theorem dropn_add (s : WSeq α) (m) : ∀ n, drop s (m + n) = drop (drop s m) n
   | 0 => rfl
-  | n + 1 => congr_arg tail (dropn_add s m n)
+  | n + 1 => congr(tail $(dropn_add s m n))
 
 theorem dropn_tail (s : WSeq α) (n) : drop (tail s) n = drop s (n + 1) := by
   rw [Nat.add_comm]
@@ -281,21 +282,23 @@ theorem dropn_tail (s : WSeq α) (n) : drop (tail s) n = drop s (n + 1) := by
   apply dropn_add
 
 theorem get?_add (s : WSeq α) (m n) : get? s (m + n) = get? (drop s m) n :=
-  congr_arg head (dropn_add _ _ _)
+  congr(head $(dropn_add ..))
 
 theorem get?_tail (s : WSeq α) (n) : get? (tail s) n = get? s (n + 1) :=
-  congr_arg head (dropn_tail _ _)
+  congr(head $(dropn_tail ..))
 
 @[simp]
 theorem join_nil : join nil = (nil : WSeq α) :=
   Seq.join_nil
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem join_think (S : WSeq (WSeq α)) : join (think S) = think (join S) := by
   simp only [join, think]
   dsimp only [(· <$> ·)]
   simp [Seq1.ret]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem join_cons (s : WSeq α) (S) : join (cons s S) = think (append s (join S)) := by
   simp only [join, think]
@@ -355,7 +358,7 @@ theorem head_terminates_of_head_tail_terminates (s : WSeq α) [T : Terminates (h
   (head_terminates_iff _).2 <| by
     rcases (head_terminates_iff _).1 T with ⟨⟨a, h⟩⟩
     simp? [tail] at h says simp only [tail, destruct_flatten, bind_map_left] at h
-    rcases exists_of_mem_bind h with ⟨s', h1, _⟩
+    rcases exists_of_mem_bind h with ⟨s', h1, -⟩
     exact terminates_of_mem h1
 
 theorem destruct_some_of_destruct_tail_some {s : WSeq α} {a} (h : some a ∈ destruct (tail s)) :
@@ -428,7 +431,7 @@ theorem eq_or_mem_iff_mem {s : WSeq α} {a a' s'} :
   revert s
   apply Computation.memRecOn h <;> [skip; intro c IH] <;> intro s m <;>
     induction s using WSeq.recOn <;>
-    have := congr_arg Computation.destruct m
+    have := congr(Computation.destruct $m)
   case h1.nil | h1.think | h2.nil | h2.cons => simp at this
   case h2.think => simp at this; simp [IH this]
   case h1.cons =>
@@ -553,6 +556,7 @@ theorem toList'_nil (l : List α) :
       | some (some a, s') => Sum.inr (a::l, s')) (l, nil) = Computation.pure l.reverse :=
   destruct_eq_pure rfl
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toList'_cons (l : List α) (s : WSeq α) (a : α) :
     Computation.corec (fun ⟨l, s⟩ =>
@@ -567,6 +571,7 @@ theorem toList'_cons (l : List α) (s : WSeq α) (a : α) :
         | some (some a, s') => Sum.inr (a::l, s')) (a::l, s)).think :=
   destruct_eq_think <| by simp [cons]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toList'_think (l : List α) (s : WSeq α) :
     Computation.corec (fun ⟨l, s⟩ =>
@@ -626,6 +631,7 @@ theorem toList_ofList (l : List α) : l ∈ toList (ofList l) := by
   | nil => simp
   | cons a l IH => simpa [ret_mem] using! think_mem (Computation.mem_map _ IH)
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem destruct_ofSeq (s : Seq α) :
     destruct (ofSeq s) = Computation.pure (s.head.map fun a => (a, ofSeq s.tail)) :=
@@ -643,12 +649,13 @@ theorem head_ofSeq (s : Seq α) : head (ofSeq s) = Computation.pure s.head := by
   simp only [head, Option.map_eq_map, destruct_ofSeq, Computation.map_pure, Option.map_map]
   cases Seq.head s <;> rfl
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem tail_ofSeq (s : Seq α) : tail (ofSeq s) = ofSeq s.tail := by
   simp only [tail, destruct_ofSeq, map_pure', flatten_pure]
   induction s using Seq.recOn <;> simp only [ofSeq, Seq.tail_nil, Seq.head_nil,
     Option.map_none, Seq.tail_cons, Seq.head_cons, Option.map_some]
-  · rfl
+  rfl
 
 @[simp]
 theorem dropn_ofSeq (s : Seq α) : ∀ n, drop (ofSeq s) n = ofSeq (s.drop n)
@@ -672,6 +679,7 @@ theorem map_cons (f : α → β) (a s) : map f (cons a s) = cons (f a) (map f s)
 theorem map_think (f : α → β) (s) : map f (think s) = think (map f s) :=
   Seq.map_cons _ _ _
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem map_id (s : WSeq α) : map id s = s := by simp [map]
 
@@ -682,6 +690,7 @@ theorem map_ret (f : α → β) (a) : map f (ret a) = ret (f a) := by simp [ret]
 theorem map_append (f : α → β) (s t) : map f (append s t) = append (map f s) (map f t) :=
   Seq.map_append _ _ _
 
+set_option backward.isDefEq.respectTransparency false in
 theorem map_comp (f : α → β) (g : β → γ) (s : WSeq α) : map (g ∘ f) s = map g (map f s) := by
   dsimp [map]; rw [← Seq.map_comp]
   apply congr_fun; apply congr_arg
@@ -702,7 +711,7 @@ theorem exists_of_mem_join {a : α} : ∀ {S : WSeq (WSeq α)}, a ∈ join S →
   · intro b ss o s S ej m
     induction s using WSeq.recOn <;>
       [induction S using WSeq.recOn; skip; skip] <;>
-      have := congr_arg Seq.destruct ej
+      have := congr(Seq.destruct $ej)
     case nil.nil | nil.cons | nil.think | think => simp at this
     case cons =>
       simp only [cons_append, seq_destruct_cons, Option.some.injEq, Prod.mk.injEq] at this
@@ -718,7 +727,7 @@ theorem exists_of_mem_join {a : α} : ∀ {S : WSeq (WSeq α)}, a ∈ join S →
   · intro ss IH s S ej m
     induction s using WSeq.recOn <;>
       [induction S using WSeq.recOn; skip; skip] <;>
-      have := congr_arg Seq.destruct ej
+      have := congr(Seq.destruct $ej)
     case nil.cons | nil.think | think => simp at this; simp_all
     case nil.nil | cons => simp at this
 
@@ -781,12 +790,13 @@ theorem destruct_join (S : WSeq (WSeq α)) :
   intro c1 c2 h
   exact
     match c1, c2, h with
-    | c, _, Or.inl <| rfl => by cases c.destruct <;> simp
+    | c, _, Or.inl rfl => by cases c.destruct <;> simp
     | _, _, Or.inr ⟨S, rfl, rfl⟩ => by
       induction S using WSeq.recOn
       case nil | cons => simp
       case think S => exact Or.inr ⟨S, by simp⟩
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem map_join (f : α → β) (S) : map f (join S) = join (map (map f) S) := by
   apply

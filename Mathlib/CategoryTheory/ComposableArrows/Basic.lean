@@ -32,15 +32,13 @@ In the namespace `CategoryTheory.ComposableArrows`, we provide constructors
 like `mk₁ f`, `mk₂ f g`, `mk₃ f g h` for `ComposableArrows C n` for small `n`.
 
 TODO (@joelriou):
+
 * construct some elements in `ComposableArrows m (Fin (n + 1))` for small `n`
   the precomposition with which shall induce functors
   `ComposableArrows C n ⥤ ComposableArrows C m` which correspond to simplicial operations
   (specifically faces) with good definitional properties (this might be necessary for
   up to `n = 7` in order to formalize spectral sequences following Verdier)
-
 -/
-
-set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
 
@@ -51,10 +49,10 @@ New `simprocs` that run even in `dsimp` have caused breakages in this file.
 
 For now, we just turn off the offending simprocs in this file.
 
-*However*, hopefully it is possible to refactor the material here so that no disabling of
+_However_, hopefully it is possible to refactor the material here so that no disabling of
 simprocs is needed.
 
-See issue https://github.com/leanprover-community/mathlib4/issues/27382.
+See issue {url}`https://github.com/leanprover-community/mathlib4/issues/27382`.
 -/
 attribute [-simp] Fin.reduceFinMk
 
@@ -119,7 +117,7 @@ lemma naturality' (φ : F ⟶ G) (i j : ℕ) (hij : i ≤ j := by valid)
   φ.naturality _
 
 /-- Constructor for `ComposableArrows C 0`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def mk₀ (X : C) : ComposableArrows C 0 := (Functor.const (Fin 1)).obj X
 
 namespace Mk₁
@@ -127,7 +125,7 @@ namespace Mk₁
 variable (X₀ X₁ : C)
 
 /-- The map which sends `0 : Fin 2` to `X₀` and `1` to `X₁`. -/
-@[simp]
+@[implicit_reducible, simp]
 def obj : Fin 2 → C
   | ⟨0, _⟩ => X₀
   | ⟨1, _⟩  => X₁
@@ -136,7 +134,7 @@ variable {X₀ X₁}
 variable (f : X₀ ⟶ X₁)
 
 /-- The obvious map `obj X₀ X₁ i ⟶ obj X₀ X₁ j` whenever `i j : Fin 2` satisfy `i ≤ j`. -/
-@[simp]
+@[implicit_reducible, simp]
 def map : ∀ (i j : Fin 2) (_ : i ≤ j), obj X₀ X₁ i ⟶ obj X₀ X₁ j
   | ⟨0, _⟩, ⟨0, _⟩, _ => 𝟙 _
   | ⟨0, _⟩, ⟨1, _⟩, _ => f
@@ -156,7 +154,7 @@ lemma map_comp {i j k : Fin 2} (hij : i ≤ j) (hjk : j ≤ k) :
 end Mk₁
 
 /-- Constructor for `ComposableArrows C 1`. -/
-@[simps]
+@[implicit_reducible, simps]
 def mk₁ {X₀ X₁ : C} (f : X₀ ⟶ X₁) : ComposableArrows C 1 where
   obj := Mk₁.obj X₀ X₁
   map g := Mk₁.map f _ _ (leOfHom g)
@@ -166,7 +164,7 @@ def mk₁ {X₀ X₁ : C} (f : X₀ ⟶ X₁) : ComposableArrows C 1 where
 /-- Constructor for morphisms `F ⟶ G` in `ComposableArrows C n` which takes as inputs
 a family of morphisms `F.obj i ⟶ G.obj i` and the naturality condition only for the
 maps in `Fin (n + 1)` given by inequalities of the form `i ≤ i + 1`. -/
-@[simps]
+@[implicit_reducible, simps]
 def homMk {F G : ComposableArrows C n} (app : ∀ i, F.obj i ⟶ G.obj i)
     (w : ∀ (i : ℕ) (hi : i < n), F.map' i (i + 1) ≫ app _ = app _ ≫ G.map' i (i + 1)) :
     F ⟶ G where
@@ -194,7 +192,7 @@ def homMk {F G : ComposableArrows C n} (app : ∀ i, F.obj i ⟶ G.obj i)
 /-- Constructor for isomorphisms `F ≅ G` in `ComposableArrows C n` which takes as inputs
 a family of isomorphisms `F.obj i ≅ G.obj i` and the naturality condition only for the
 maps in `Fin (n + 1)` given by inequalities of the form `i ≤ i + 1`. -/
-@[simps]
+@[implicit_reducible, simps]
 def isoMk {F G : ComposableArrows C n} (app : ∀ i, F.obj i ≅ G.obj i)
     (w : ∀ (i : ℕ) (hi : i < n),
       F.map' i (i + 1) ≫ (app _).hom = (app _).hom ≫ G.map' i (i + 1)) :
@@ -211,7 +209,7 @@ lemma ext {F G : ComposableArrows C n} (h : ∀ i, F.obj i = G.obj i)
     (isoMk (fun i => eqToIso (h i)) (fun i hi => by simp [w i hi])) h
 
 /-- Constructor for morphisms in `ComposableArrows C 0`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def homMk₀ {F G : ComposableArrows C 0} (f : F.obj' 0 ⟶ G.obj' 0) : F ⟶ G :=
   homMk (fun i => match i with
     | ⟨0, _⟩ => f) (fun i hi => by simp at hi)
@@ -225,7 +223,7 @@ lemma hom_ext₀ {F G : ComposableArrows C 0} {φ φ' : F ⟶ G}
   exact h
 
 /-- Constructor for isomorphisms in `ComposableArrows C 0`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def isoMk₀ {F G : ComposableArrows C 0} (e : F.obj' 0 ≅ G.obj' 0) : F ≅ G where
   hom := homMk₀ e.hom
   inv := homMk₀ e.inv
@@ -243,7 +241,7 @@ lemma mk₀_surjective (F : ComposableArrows C 0) : ∃ (X : C), F = mk₀ X :=
   ⟨F.obj' 0, ext₀ rfl⟩
 
 /-- Constructor for morphisms in `ComposableArrows C 1`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def homMk₁ {F G : ComposableArrows C 1}
     (left : F.obj' 0 ⟶ G.obj' 0) (right : F.obj' 1 ⟶ G.obj' 1)
     (w : F.map' 0 1 ≫ right = left ≫ G.map' 0 1 := by cat_disch) :
@@ -265,7 +263,7 @@ lemma hom_ext₁ {F G : ComposableArrows C 1} {φ φ' : F ⟶ G}
     | 1 => exact h₁
 
 /-- Constructor for isomorphisms in `ComposableArrows C 1`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def isoMk₁ {F G : ComposableArrows C 1}
     (left : F.obj' 0 ≅ G.obj' 0) (right : F.obj' 1 ≅ G.obj' 1)
     (w : F.map' 0 1 ≫ right.hom = left.hom ≫ G.map' 0 1 := by cat_disch) :
@@ -282,7 +280,6 @@ lemma isIso_iff₁ {F G : ComposableArrows C 1} (f : F ⟶ G) :
   rw [NatTrans.isIso_iff_isIso_app]
   exact ⟨fun h ↦ ⟨h 0, h 1⟩, fun _ i ↦ by fin_cases i <;> tauto⟩
 
-set_option backward.isDefEq.respectTransparency false in
 lemma ext₁ {F G : ComposableArrows C 1}
     (left : F.left = G.left) (right : F.right = G.right)
     (w : F.hom = eqToHom left ≫ G.hom ≫ eqToHom right.symm) : F = G :=
@@ -290,7 +287,6 @@ lemma ext₁ {F G : ComposableArrows C 1}
     (fun i => by fin_cases i <;> assumption)
     (fun i => by fin_cases i <;> rfl)
 
-set_option backward.isDefEq.respectTransparency false in
 lemma mk₁_surjective (X : ComposableArrows C 1) : ∃ (X₀ X₁ : C) (f : X₀ ⟶ X₁), X = mk₁ f :=
   ⟨_, _, X.map' 0 1, ext₁ rfl rfl (by simp)⟩
 
@@ -302,14 +298,12 @@ lemma mk₁_comp_eqToHom {X₀ X₁ X₁' : C} (f : X₀ ⟶ X₁) (h : X₁ = X
     ComposableArrows.mk₁ (f ≫ eqToHom h) = ComposableArrows.mk₁ f := by
   cat_disch
 
-set_option backward.defeqAttrib.useBackward true in
 lemma mk₁_hom (X : ComposableArrows C 1) :
     mk₁ X.hom = X :=
   ext₁ rfl rfl (by simp)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The bijection between `ComposableArrows C 1` and `Arrow C`. -/
-@[simps]
+@[implicit_reducible, simps]
 def arrowEquiv : ComposableArrows C 1 ≃ Arrow C where
   toFun F := Arrow.mk F.hom
   invFun f := mk₁ f.hom
@@ -324,6 +318,7 @@ variable (X : C)
 
 /-- The map `Fin (n + 1 + 1) → C` which "shifts" `F.obj'` to the right and inserts `X` in
 the zeroth position. -/
+@[implicit_reducible]
 def obj : Fin (n + 1 + 1) → C
   | ⟨0, _⟩ => X
   | ⟨i + 1, hi⟩ => F.obj' i
@@ -341,6 +336,7 @@ variable {X} (f : X ⟶ F.left)
 
 /-- Auxiliary definition for the action on maps of the functor `F.precomp f`.
 It sends `0 ≤ 1` to `f` and `i + 1 ≤ j + 1` to `F.map' i j`. -/
+@[implicit_reducible]
 def map : ∀ (i j : Fin (n + 1 + 1)) (_ : i ≤ j), obj F X i ⟶ obj F X j
   | ⟨0, _⟩, ⟨0, _⟩, _ => 𝟙 X
   | ⟨0, _⟩, ⟨1, _⟩, _ => f
@@ -373,7 +369,7 @@ lemma map_one_succ (j : ℕ) (hj : j + 1 < n + 1 + 1) :
     map F f 1 ⟨j + 1, hj⟩ (by simp [Fin.le_def]) = F.map' 0 j := rfl
 
 lemma map_id (i : Fin (n + 1 + 1)) : map F f i i (by simp) = 𝟙 _ := by
-  obtain ⟨_ | _, hi⟩ := i <;> simp
+  obtain ⟨- | -, hi⟩ := i <;> simp
 
 set_option backward.isDefEq.respectTransparency false in
 lemma map_comp {i j k : Fin (n + 1 + 1)} (hij : i ≤ j) (hjk : j ≤ k) :
@@ -382,29 +378,80 @@ lemma map_comp {i j k : Fin (n + 1 + 1)} (hij : i ≤ j) (hjk : j ≤ k) :
   obtain ⟨j, hj⟩ := j
   obtain ⟨k, hk⟩ := k
   cases i
-  · obtain _ | _ | j := j
-    · dsimp
-      rw [id_comp]
-    · obtain _ | _ | k := k
+  · obtain - | - | j := j
+    · simp
+    · obtain - | - | k := k
       · simp at hjk
       · simp
       · rfl
-    · obtain _ | _ | k := k
+    · obtain - | - | k := k
       · simp [Fin.ext_iff] at hjk
       · simp [Fin.le_def] at hjk
       · dsimp
         rw [assoc, ← F.map_comp, homOfLE_comp]
-  · obtain _ | j := j
+  · obtain - | j := j
     · simp [Fin.ext_iff] at hij
-    · obtain _ | k := k
+    · obtain - | k := k
       · simp [Fin.ext_iff] at hjk
       · dsimp
         rw [← F.map_comp, homOfLE_comp]
 
+/- The following simp lemmas are needed because of the change to `simprocs`. They make it
+so that `dsimp` can work with the explicit constructors `mkₙ`. -/
+@[simp] lemma obj₁₂ (F : ComposableArrows C 1) (X : C) : Precomp.obj F X 2 = F.obj 1 := rfl
+
+@[simp] lemma obj₂₂ (F : ComposableArrows C 2) (X : C) : Precomp.obj F X 2 = F.obj 1 := rfl
+
+@[simp] lemma obj₂₃ (F : ComposableArrows C 2) (X : C) : Precomp.obj F X 3 = F.obj 2 := rfl
+
+@[simp] lemma obj₃₂ (F : ComposableArrows C 3) (X : C) : Precomp.obj F X 2 = F.obj 1 := rfl
+
+@[simp] lemma obj₃₃ (F : ComposableArrows C 3) (X : C) : Precomp.obj F X 3 = F.obj 2 := rfl
+
+@[simp] lemma obj₃₄ (F : ComposableArrows C 3) (X : C) : Precomp.obj F X 4 = F.obj 3 := rfl
+
+@[simp] lemma obj₄₂ (F : ComposableArrows C 4) (X : C) : Precomp.obj F X 2 = F.obj 1 := rfl
+
+@[simp] lemma obj₄₃ (F : ComposableArrows C 4) (X : C) : Precomp.obj F X 3 = F.obj 2 := rfl
+
+@[simp] lemma obj₄₄ (F : ComposableArrows C 4) (X : C) : Precomp.obj F X 4 = F.obj 3 := rfl
+
+@[simp] lemma obj₄₅ (F : ComposableArrows C 4) (X : C) : Precomp.obj F X 5 = F.obj 4 := rfl
+
+@[simp] lemma map₁₁₂ (F : ComposableArrows C 1) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 1 2 (Nat.le_add_right 1 1) = F.map' 0 1 := rfl
+
+@[simp] lemma map₂₁₂ (F : ComposableArrows C 2) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 1 2 (Nat.le_add_right 1 1) = F.map' 0 1 := rfl
+
+@[simp] lemma map₂₂₃ (F : ComposableArrows C 2) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 2 3 (Nat.le_add_right 2 1) = F.map' 1 2 := rfl
+
+@[simp] lemma map₃₁₂ (F : ComposableArrows C 3) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 1 2 (Nat.le_add_right 1 1) = F.map' 0 1 := rfl
+
+@[simp] lemma map₃₂₃ (F : ComposableArrows C 3) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 2 3 (Nat.le_add_right 2 1) = F.map' 1 2 := rfl
+
+@[simp] lemma map₃₃₄ (F : ComposableArrows C 3) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 3 4 (Nat.le_add_right 3 1) = F.map' 2 3 := rfl
+
+@[simp] lemma map₄₁₂ (F : ComposableArrows C 4) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 1 2 (Nat.le_add_right 1 1) = F.map' 0 1 := rfl
+
+@[simp] lemma map₄₂₃ (F : ComposableArrows C 4) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 2 3 (Nat.le_add_right 2 1) = F.map' 1 2 := rfl
+
+@[simp] lemma map₄₃₄ (F : ComposableArrows C 4) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 3 4 (Nat.le_add_right 3 1) = F.map' 2 3 := rfl
+
+@[simp] lemma map₄₄₅ (F : ComposableArrows C 4) {X : C} (f : X ⟶ F.left) :
+    Precomp.map F f 4 5 (Nat.le_add_right 4 1) = F.map' 3 4 := rfl
+
 end Precomp
 
 /-- "Precomposition" of `F : ComposableArrows C n` by a morphism `f : X ⟶ F.left`. -/
-@[simps]
+@[implicit_reducible, simps]
 def precomp {X : C} (f : X ⟶ F.left) : ComposableArrows C (n + 1) where
   obj := Precomp.obj F X
   map g := Precomp.map F f _ _ (leOfHom g)
@@ -437,7 +484,6 @@ variable {X₀ X₁ X₂ X₃ X₄ : C} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) 
 /-! These examples are meant to test the good definitional properties of `precomp`,
 and that `dsimp` can see through. -/
 
-set_option backward.defeqAttrib.useBackward true in
 example : map' (mk₂ f g) 0 1 = f := by dsimp
 example : map' (mk₂ f g) 1 2 = g := by dsimp
 example : map' (mk₂ f g) 0 2 = f ≫ g := by dsimp
@@ -458,33 +504,33 @@ end
 
 /-- The map `ComposableArrows C m → ComposableArrows C n` obtained by precomposition with
 a functor `Fin (n + 1) ⥤ Fin (m + 1)`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def whiskerLeft (F : ComposableArrows C m) (Φ : Fin (n + 1) ⥤ Fin (m + 1)) :
     ComposableArrows C n := Φ ⋙ F
 
 /-- The functor `ComposableArrows C m ⥤ ComposableArrows C n` obtained by precomposition with
 a functor `Fin (n + 1) ⥤ Fin (m + 1)`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def whiskerLeftFunctor (Φ : Fin (n + 1) ⥤ Fin (m + 1)) :
     ComposableArrows C m ⥤ ComposableArrows C n where
   obj F := F.whiskerLeft Φ
   map f := Functor.whiskerLeft Φ f
 
 /-- The functor `Fin n ⥤ Fin (n + 1)` which sends `i` to `i.succ`. -/
-@[simps]
+@[simps, implicit_reducible]
 def _root_.Fin.succFunctor (n : ℕ) : Fin n ⥤ Fin (n + 1) where
   obj i := i.succ
   map {_ _} hij := homOfLE (Fin.succ_le_succ_iff.2 (leOfHom hij))
 
 /-- The functor `Fin (l + 1) ⥤ Fin (n + 1)` which sends `i` to `k + i` -/
-@[simps!]
+@[simps!, implicit_reducible]
 def _root_.Fin.natAddLEFunctor {n k l : ℕ} (h : k + l ≤ n) : Fin (l + 1) ⥤ Fin (n + 1) where
   obj := fun ⟨i, _⟩ => ⟨k + i , by lia⟩
   map {_ _} hij := homOfLE (by rw [Fin.le_iff_val_le_val]; simpa using (leOfHom hij))
 
 /-- The functor `ComposableArrows C n ⥤ ComposableArrows C l` obtained by precomposition with
 the functor `Fin.natAddLEFunctor`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def natAddLEFunctor {n k l : ℕ} (h : k + l ≤ n) :
     ComposableArrows C n ⥤ ComposableArrows C l :=
   whiskerLeftFunctor (Fin.natAddLEFunctor h)
@@ -499,7 +545,7 @@ lemma natAddLEFunctor_app' {n k l i : ℕ} (h : k + l ≤ n) {R₁ R₂ : Compos
 
 /-- The functor `ComposableArrows C (n + 1) ⥤ ComposableArrows C n` which forgets
 the first arrow. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def δ₀Functor : ComposableArrows C (n + 1) ⥤ ComposableArrows C n :=
   whiskerLeftFunctor (Fin.succFunctor (n + 1))
 
@@ -510,14 +556,14 @@ abbrev δ₀ (F : ComposableArrows C (n + 1)) := δ₀Functor.obj F
 lemma precomp_δ₀ {X : C} (f : X ⟶ F.left) : (F.precomp f).δ₀ = F := rfl
 
 /-- The functor `Fin n ⥤ Fin (n + 1)` which sends `i` to `i.castSucc`. -/
-@[simps]
+@[simps, implicit_reducible]
 def _root_.Fin.castSuccFunctor (n : ℕ) : Fin n ⥤ Fin (n + 1) where
   obj i := i.castSucc
   map hij := hij
 
 /-- The functor `ComposableArrows C (n + 1) ⥤ ComposableArrows C n` which forgets
 the last arrow. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def δlastFunctor : ComposableArrows C (n + 1) ⥤ ComposableArrows C n :=
   whiskerLeftFunctor (Fin.castSuccFunctor (n + 1))
 
@@ -528,10 +574,10 @@ section
 
 variable {F G : ComposableArrows C (n + 1)}
 
-
 /-- Inductive construction of morphisms in `ComposableArrows C (n + 1)`: in order to construct
 a morphism `F ⟶ G`, it suffices to provide `α : F.obj' 0 ⟶ G.obj' 0` and `β : F.δ₀ ⟶ G.δ₀`
 such that `F.map' 0 1 ≫ app' β 0 = α ≫ G.map' 0 1`. -/
+@[implicit_reducible]
 def homMkSucc (α : F.obj' 0 ⟶ G.obj' 0) (β : F.δ₀ ⟶ G.δ₀)
     (w : F.map' 0 1 ≫ app' β 0 = α ≫ G.map' 0 1) : F ⟶ G :=
   homMk
@@ -543,6 +589,10 @@ def homMkSucc (α : F.obj' 0 ⟶ G.obj' 0) (β : F.δ₀ ⟶ G.δ₀)
       · exact w
       · exact naturality' β i (i + 1))
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (α : F.obj' 0 ⟶ G.obj' 0) (β : F.δ₀ ⟶ G.δ₀)
   (w : F.map' 0 1 ≫ app' β 0 = α ≫ G.map' 0 1 := by cat_disch)
 
@@ -560,7 +610,7 @@ end
 lemma hom_ext_succ {F G : ComposableArrows C (n + 1)} {f g : F ⟶ G}
     (h₀ : app' f 0 = app' g 0) (h₁ : δ₀Functor.map f = δ₀Functor.map g) : f = g := by
   ext ⟨i, hi⟩
-  obtain _ | i := i
+  obtain - | i := i
   · exact h₀
   · exact congr_app h₁ ⟨i, by valid⟩
 
@@ -573,9 +623,7 @@ def isoMkSucc {F G : ComposableArrows C (n + 1)} (α : F.obj' 0 ≅ G.obj' 0)
     (β : F.δ₀ ≅ G.δ₀) (w : F.map' 0 1 ≫ app' β.hom 0 = α.hom ≫ G.map' 0 1) : F ≅ G where
   hom := homMkSucc α.hom β.hom w
   inv := homMkSucc α.inv β.inv (by
-    rw [← cancel_epi α.hom, ← reassoc_of% w, α.hom_inv_id_assoc, β.hom_inv_id_app]
-    dsimp
-    rw [comp_id])
+    simp [← cancel_epi α.hom, ← reassoc_of% w, α.hom_inv_id_assoc, β.hom_inv_id_app])
   hom_inv_id := by
     apply hom_ext_succ
     · simp
@@ -600,14 +648,19 @@ lemma ext_succ {F G : ComposableArrows C (n + 1)} (h₀ : F.obj' 0 = G.obj' 0)
       rw [w]
       dsimp [app']
       rw [eqToHom_app, assoc, assoc, eqToHom_trans, eqToHom_refl, comp_id])) this
-    (by rintro ⟨_ | _, hi⟩ <;> simp)
+    (by rintro ⟨- | -, hi⟩ <;> simp)
 
+set_option backward.isDefEq.respectTransparency.types false in
 lemma precomp_surjective (F : ComposableArrows C (n + 1)) :
     ∃ (F₀ : ComposableArrows C n) (X₀ : C) (f₀ : X₀ ⟶ F₀.left), F = F₀.precomp f₀ :=
   ⟨F.δ₀, _, F.map' 0 1, ext_succ rfl (by simp) (by simp)⟩
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 2}
     (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -616,6 +669,7 @@ variable
 
 set_option backward.privateInPublic true in
 /-- Constructor for morphisms in `ComposableArrows C 2`. -/
+@[implicit_reducible]
 def homMk₂ : f ⟶ g := homMkSucc app₀ (homMk₁ app₁ app₂ w₁) w₀
 
 set_option backward.privateInPublic true in
@@ -675,15 +729,19 @@ lemma ext₂_of_arrow {f g : ComposableArrows C 2}
     (h₁₂ : Arrow.mk (f.map' 1 2) = Arrow.mk (g.map' 1 2)) : f = g := by
   obtain ⟨x₀, x₁, x₂, f, f', rfl⟩ := mk₂_surjective f
   obtain ⟨y₀, y₁, y₂, g, g', rfl⟩ := mk₂_surjective g
-  obtain rfl : x₀ = y₀ := congr_arg Arrow.leftFunc.obj h₀₁
-  obtain rfl : x₁ = y₁ := congr_arg Arrow.rightFunc.obj h₀₁
-  obtain rfl : x₂ = y₂ := congr_arg Arrow.rightFunc.obj h₁₂
+  obtain rfl : x₀ = y₀ := congr(Arrow.leftFunc.obj $h₀₁)
+  obtain rfl : x₁ = y₁ := congr(Arrow.rightFunc.obj $h₀₁)
+  obtain rfl : x₂ = y₂ := congr(Arrow.rightFunc.obj $h₁₂)
   obtain rfl : f = g := by rwa [← Arrow.mk_inj]
   obtain rfl : f' = g' := by rwa [← Arrow.mk_inj]
   rfl
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 3}
   (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -694,6 +752,7 @@ variable
 
 set_option backward.privateInPublic true in
 /-- Constructor for morphisms in `ComposableArrows C 3`. -/
+@[implicit_reducible]
 def homMk₃ : f ⟶ g := homMkSucc app₀ (homMk₂ app₁ app₂ app₃ w₁ w₂) w₀
 
 set_option backward.privateInPublic true in
@@ -755,6 +814,10 @@ lemma mk₃_surjective (X : ComposableArrows C 3) :
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 4}
   (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -766,6 +829,7 @@ variable
 
 set_option backward.privateInPublic true in
 /-- Constructor for morphisms in `ComposableArrows C 4`. -/
+@[implicit_reducible]
 def homMk₄ : f ⟶ g := homMkSucc app₀ (homMk₃ app₁ app₂ app₃ app₄ w₁ w₂ w₃) w₀
 
 set_option backward.privateInPublic true in
@@ -841,6 +905,10 @@ lemma mk₄_surjective (X : ComposableArrows C 4) :
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 5}
   (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -853,6 +921,7 @@ variable
 
 set_option backward.privateInPublic true in
 /-- Constructor for morphisms in `ComposableArrows C 5`. -/
+@[implicit_reducible]
 def homMk₅ : f ⟶ g := homMkSucc app₀ (homMk₄ app₁ app₂ app₃ app₄ app₅ w₁ w₂ w₃ w₄) w₀
 
 set_option backward.privateInPublic true in
@@ -882,6 +951,26 @@ set_option backward.privateInPublic true in
 @[simp]
 lemma homMk₅_app_five :
     (homMk₅ app₀ app₁ app₂ app₃ app₄ app₅ w₀ w₁ w₂ w₃ w₄).app ⟨5, by valid⟩ = app₅ := rfl
+
+set_option backward.privateInPublic true in
+@[simp]
+lemma homMk₅_app_two' :
+    (homMk₅ app₀ app₁ app₂ app₃ app₄ app₅ w₀ w₁ w₂ w₃ w₄).app 2 = app₂ := rfl
+
+set_option backward.privateInPublic true in
+@[simp]
+lemma homMk₅_app_three' :
+    (homMk₅ app₀ app₁ app₂ app₃ app₄ app₅ w₀ w₁ w₂ w₃ w₄).app 3 = app₃ := rfl
+
+set_option backward.privateInPublic true in
+@[simp]
+lemma homMk₅_app_four' :
+    (homMk₅ app₀ app₁ app₂ app₃ app₄ app₅ w₀ w₁ w₂ w₃ w₄).app 4 = app₄ := rfl
+
+set_option backward.privateInPublic true in
+@[simp]
+lemma homMk₅_app_five' :
+    (homMk₅ app₀ app₁ app₂ app₃ app₄ app₅ w₀ w₁ w₂ w₃ w₄).app 5 = app₅ := rfl
 
 end
 
@@ -929,6 +1018,7 @@ lemma mk₅_surjective (X : ComposableArrows C 5) :
     ext₅ rfl rfl rfl rfl rfl rfl (by simp) (by simp) (by simp) (by simp) (by simp)⟩
 
 /-- The `i`th arrow of `F : ComposableArrows C n`. -/
+@[implicit_reducible]
 def arrow (i : ℕ) (hi : i < n := by valid) :
     ComposableArrows C 1 := mk₁ (F.map' i (i + 1))
 
@@ -947,7 +1037,7 @@ lemma mkOfObjOfMapSucc_exists : ∃ (F : ComposableArrows C n) (e : ∀ i, F.obj
     refine ⟨F.precomp (mapSucc 0 ≫ (e 0).inv), fun i => match i with
       | 0 => Iso.refl _
       | ⟨i + 1, hi⟩ => e _, fun i hi => ?_⟩
-    obtain _ | i := i
+    obtain - | i := i
     · simp
     · exact h i (by valid)
 
@@ -973,6 +1063,9 @@ lemma mkOfObjOfMapSucc_arrow (i : ℕ) (hi : i < n := by valid) :
 
 end mkOfObjOfMapSucc
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 suppress_compilation in
 variable (C n) in
 /-- The equivalence `(ComposableArrows C n)ᵒᵖ ≌ ComposableArrows Cᵒᵖ n` obtained
@@ -993,21 +1086,21 @@ variable {C} {D : Type*} [Category* D] (G : C ⥤ D) (n : ℕ)
 
 /-- The functor `ComposableArrows C n ⥤ ComposableArrows D n` obtained by postcomposition
 with a functor `C ⥤ D`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def Functor.mapComposableArrows :
     ComposableArrows C n ⥤ ComposableArrows D n :=
   (whiskeringRight _ _ _).obj G
 
 /-- The isomorphism between `(G.mapComposableArrows 1).obj (.mk₁ f)` and
 `.mk₁ (G.map f)`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def Functor.mapComposableArrowsObjMk₁Iso {X Y : C} (f : X ⟶ Y) :
     (G.mapComposableArrows 1).obj (.mk₁ f) ≅ .mk₁ (G.map f) :=
   isoMk₁ (Iso.refl _) (Iso.refl _)
 
 /-- The isomorphism between `(G.mapComposableArrows 2).obj (.mk₂ f g)` and
 `.mk₂ (G.map f) (G.map g)`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 def Functor.mapComposableArrowsObjMk₂Iso {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (G.mapComposableArrows 2).obj (.mk₂ f g) ≅ .mk₂ (G.map f) (G.map g) :=
   isoMk₂ (Iso.refl _) (Iso.refl _) (Iso.refl _)

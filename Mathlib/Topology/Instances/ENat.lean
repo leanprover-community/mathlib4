@@ -5,12 +5,9 @@ Authors: Peter Nelson
 -/
 module
 
-public import Mathlib.Data.ENat.Basic
-public import Mathlib.Topology.Instances.Discrete
-public import Mathlib.Order.Interval.Set.WithBotTop
-public import Mathlib.Order.Filter.Pointwise
-public import Mathlib.Topology.Algebra.Monoid.Defs
+public import Mathlib.Data.ENat.Monoid
 public import Mathlib.Topology.Algebra.Ring.Basic
+public import Mathlib.Topology.Instances.Discrete
 
 /-!
 # Topology on extended natural numbers
@@ -56,7 +53,7 @@ theorem mem_nhds_iff {x : ℕ∞} {s : Set ℕ∞} (hx : x ≠ ⊤) : s ∈ 𝓝
   simp [hx]
 
 theorem mem_nhds_natCast_iff (n : ℕ) {s : Set ℕ∞} : s ∈ 𝓝 (n : ℕ∞) ↔ (n : ℕ∞) ∈ s :=
-  mem_nhds_iff (coe_ne_top _)
+  mem_nhds_iff (natCast_ne_top _)
 
 theorem tendsto_nhds_top_iff_natCast_lt {α : Type*} {l : Filter α} {f : α → ℕ∞} :
     Tendsto f l (𝓝 ⊤) ↔ ∀ n : ℕ, ∀ᶠ a in l, n < f a := by
@@ -83,7 +80,7 @@ instance : ContinuousMul ℕ∞ where
       · simp only [ContinuousAt, Function.uncurry, mul_top ha.ne']
         refine tendsto_nhds_top_mono continuousAt_snd ?_
         filter_upwards [continuousAt_fst (lt_mem_nhds ha)] with (x, y) (hx : 0 < x)
-        exact le_mul_of_one_le_left' (Order.one_le_iff_pos.2 hx)
+        exact ENat.self_le_mul_left _ hx.ne'
     continuous_iff_continuousAt.2 <| Prod.forall.2 fun
       | (a : ℕ∞), ⊤ => key a
       | ⊤, (b : ℕ∞) =>
@@ -128,12 +125,12 @@ nonrec theorem ContinuousAt.enatSub
     ContinuousAt (fun x ↦ f x - g x) x :=
   hf.enatSub hg h
 
-nonrec theorem ContinuousOn.enatSub
+theorem ContinuousOn.enatSub
     (hf : ContinuousOn f s) (hg : ContinuousOn g s) (h : ∀ x ∈ s, f x ≠ ⊤ ∨ g x ≠ ⊤) :
     ContinuousOn (fun x ↦ f x - g x) s := fun x hx ↦
   (hf x hx).enatSub (hg x hx) (h x hx)
 
-nonrec theorem Continuous.enatSub
+theorem Continuous.enatSub
     (hf : Continuous f) (hg : Continuous g) (h : ∀ x, f x ≠ ⊤ ∨ g x ≠ ⊤) :
     Continuous (fun x ↦ f x - g x) :=
   continuous_iff_continuousAt.2 fun x ↦ hf.continuousAt.enatSub hg.continuousAt (h x)

@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.MeasureTheory.Covering.OneDim
-public import Mathlib.Order.Monotone.Extension
+
+import Mathlib.Order.Monotone.Extension
 
 /-!
 # Differentiability of monotone functions
@@ -33,8 +34,7 @@ behavior of `μ [x, y]`.
 
 public section
 
-
-open Set Filter Function Metric MeasureTheory MeasureTheory.Measure IsUnifLocDoublingMeasure
+open Set Filter Function MeasureTheory MeasureTheory.Measure IsUnifLocDoublingMeasure
 
 open scoped Topology
 

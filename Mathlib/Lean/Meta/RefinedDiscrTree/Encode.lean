@@ -5,10 +5,8 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
-public import Lean.Meta.DiscrTree
 public import Lean.Meta.LazyDiscrTree
-import all Lean.Meta.DiscrTree
+public import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 
 /-!
 # Encoding an `Expr` as a sequence of `Key`s
@@ -25,10 +23,12 @@ The first step, which is used when initializing the tree,
 is computed by `initializeLazyEntryWithEta`.
 
 To compute all the keys at once, we have
+
 * `encodeExprWithEta`, which computes all possible key sequences.
+* `computeEntriesWithEta`, which returns the same key sequences in the form used for initializing
+  the tree. This is for entries that are stored in an `.olean` file.
 * `encodeExpr`, which computes the canonical key sequence.
   This will be used for expressions that are looked up in a `RefinedDiscrTree` using `getMatch`.
-
 -/
 
 public section
@@ -175,7 +175,6 @@ private def encodingStep (e : Expr) (root : Bool) : LazyM Key := do
     MetaM (List (Key × LazyEntry)) := do
   (encodingStepWithEta e true (← mkInitLazyEntry labelledStars)).run { bvars := [] }
 
-
 /-- Encode `e` as a sequence of keys, computing only the first `Key`. -/
 def initializeLazyEntryWithEta (e : Expr) (labelledStars : Bool := true) :
     MetaM (List (Key × LazyEntry)) := do
@@ -184,7 +183,6 @@ def initializeLazyEntryWithEta (e : Expr) (labelledStars : Bool := true) :
 /-- Encode `e` as a sequence of keys, computing only the first `Key`. -/
 private def initializeLazyEntry (e : Expr) (labelledStars : Bool) : MetaM (Key × LazyEntry) := do
   ((encodingStep e true).run { bvars := [] }).run (← mkInitLazyEntry labelledStars)
-
 
 /-- Auxiliary function for `evalLazyEntry` -/
 private partial def evalLazyEntryAux (entry : LazyEntry) (eta : Bool) :
@@ -277,7 +275,7 @@ def evalLazyEntry (entry : LazyEntry) (eta : Bool) :
     let entry ← processPrevious entry
     evalLazyEntryAux entry eta
 
-/-- Return all encodings of `e` as a `Array Key`. This is used for testing. -/
+/-- Return all encodings of `e` as a `Array Key`. -/
 partial def encodeExprWithEta (e : Expr) (labelledStars : Bool) : MetaM (Array (Array Key)) :=
   withReducible do
     let entries ← (encodingStepWithEta e true (← mkInitLazyEntry labelledStars)).run { bvars := [] }
@@ -305,6 +303,20 @@ where
         go (fold xs todo) result
       | none =>
         go todo (result.push keys)
+
+/-- Encode `e` as a sequence of keys, computing all of the `Key`s.
+
+This gives the same encodings as `initializeLazyEntryWithEta`, but the resulting `LazyEntry`s don't
+contain a metavariable context or a local context. Use this for entries that are stored in an
+`.olean` file: the mvarids in these contexts depend on what was elaborated
+earlier in the file, so storing them makes the `.olean` file change more often than necessary. -/
+def computeEntriesWithEta (e : Expr) (labelledStars : Bool := true) :
+    MetaM (List (Key × LazyEntry)) := do
+  let encodings ← encodeExprWithEta e labelledStars
+  return encodings.toList.filterMap fun keys =>
+    match keys.toList with
+    | [] => none
+    | key :: computedKeys => some (key, { mctx := {}, labelledStars? := none, computedKeys })
 
 /-- Completely evaluate a `LazyEntry`. -/
 partial def LazyEntry.toList (entry : LazyEntry) (result : List Key := []) : MetaM (List Key) := do

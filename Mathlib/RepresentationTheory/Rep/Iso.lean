@@ -28,9 +28,9 @@ suppress_compilation
 
 section Group
 
-variable (k G H : Type u) [Group G] [Monoid H] [MulAction G H] [CommRing k] (n : ℕ)
+variable (k G : Type u) [Group G] [CommRing k] (n : ℕ)
 
-open MonoidalCategory Finsupp Representation.IntertwiningMap
+open MonoidalCategory
 
 /-- An isomorphism of `k`-linear representations of `G` from `k[Gⁿ⁺¹]` to `k[G] ⊗ₖ k[Gⁿ]` (on
 which `G` acts by `ρ(g₁)(g₂ ⊗ x) = (g₁ * g₂) ⊗ x`) sending `(g₀, ..., gₙ)` to
@@ -61,13 +61,10 @@ abbrev diagonalHomEquiv :
 end Group
 
 /-!
-### The categorical equivalence `Rep k G ≌ Module.{u} k[G]`.
+## The categorical equivalence `Rep k G ≌ Module.{u} k[G]`.
 -/
 
-
 variable {k : Type u} {G : Type v} [CommRing k] [Monoid G]
-
-open MonoidAlgebra
 
 /-- Auxiliary lemma for `toModuleMonoidAlgebra`. -/
 theorem to_Module_monoidAlgebra_map_aux {k G : Type*} [CommRing k] [Monoid G] (V W : Type*)
@@ -79,7 +76,7 @@ theorem to_Module_monoidAlgebra_map_aux {k G : Type*} [CommRing k] [Monoid G] (V
   apply MonoidAlgebra.induction_on r
   · intro g
     simp only [one_smul, MonoidAlgebra.lift_single, MonoidAlgebra.of_apply]
-    exact LinearMap.congr_fun (w g) x
+    congrm $(w g) x
   · intro g h gw hw; simp only [map_add, LinearMap.add_apply, hw, gw]
   · intro r g w
     simp only [map_smul, w, LinearMap.smul_apply]
@@ -90,16 +87,16 @@ def toModuleMonoidAlgebraMap {V W : Rep.{w} k G} (f : V ⟶ W) :
   ModuleCat.ofHom
     { f.hom.toLinearMap with
       map_smul' := fun r x => to_Module_monoidAlgebra_map_aux V.V W.V V.ρ W.ρ
-        f.hom.toLinearMap f.hom.2 r x }
+        f.hom.toLinearMap f.hom.isIntertwining' r x }
 
 /-- Functorially convert a representation of `G` into a module over `k[G]`. -/
-def toModuleMonoidAlgebra : Rep.{w} k G ⥤ ModuleCat k[G] where
-  obj V := ModuleCat.of _ V.ρ.asModule
+def toModuleMonoidAlgebra : Rep.{w} k G ⥤ ModuleCat.{w} k[G] where
+  obj V := ↧V.ρ.asModule
   map f := toModuleMonoidAlgebraMap f
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Functorially convert a module over `k[G]` into a representation of `G`. -/
-def ofModuleMonoidAlgebra : ModuleCat k[G] ⥤ Rep.{w} k G where
+def ofModuleMonoidAlgebra : ModuleCat.{w} k[G] ⥤ Rep.{w} k G where
   obj M := Rep.of (Representation.ofModule M)
   map f := ofHom {
     __ := f.hom
@@ -122,7 +119,6 @@ def counitIsoAddEquiv {M : ModuleCat.{w} k[G]} :
   exact (Representation.ofModule M).asModuleEquiv.toAddEquiv.trans
     (RestrictScalars.addEquiv k k[G] _)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `equivalenceModuleMonoidAlgebra`. -/
 def unitIsoAddEquiv {V : Rep.{w} k G} : V ≃+ (toModuleMonoidAlgebra ⋙
     ofModuleMonoidAlgebra).obj V := by
@@ -138,7 +134,6 @@ def counitIso (M : ModuleCat.{w} k[G]) :
       map_smul' := fun r x => by
         simp [counitIsoAddEquiv] }
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem unit_iso_comm (V : Rep.{w} k G) (g : G) (x : V) :
     unitIsoAddEquiv ((V.ρ g).toFun x) = ((ofModuleMonoidAlgebra.obj
@@ -156,7 +151,7 @@ def unitIso (V : Rep.{w} k G) : V ≅ (toModuleMonoidAlgebra ⋙ ofModuleMonoidA
       rfl } fun g ↦ by ext; exact unit_iso_comm ..
 
 /-- The categorical equivalence `Rep k G ≌ ModuleCat k[G]`. -/
-def equivalenceModuleMonoidAlgebra : Rep.{w} k G ≌ ModuleCat k[G] where
+def equivalenceModuleMonoidAlgebra : Rep.{w} k G ≌ ModuleCat.{w} k[G] where
   functor := toModuleMonoidAlgebra
   inverse := ofModuleMonoidAlgebra
   unitIso := NatIso.ofComponents (fun V => unitIso V) (by cat_disch)
@@ -167,8 +162,6 @@ instance : (toModuleMonoidAlgebra.{w} (k := k) (G := G)).IsEquivalence :=
 
 instance : (ofModuleMonoidAlgebra (k := k) (G := G)).IsEquivalence :=
   (equivalenceModuleMonoidAlgebra (k := k) (G := G)).isEquivalence_inverse
-
-instance : Abelian (Rep.{w} k G) := abelianOfEquivalence toModuleMonoidAlgebra
 
 -- TODO Verify that the equivalence with `ModuleCat k[G]` is a monoidal functor.
 
@@ -188,9 +181,8 @@ section
 variable {G : Type u} [Group G] {n : ℕ}
 
 instance diagonal_succ_projective :
-    Projective (diagonal k G (n + 1)) := by
-  classical
-  exact Projective.of_iso (diagonalSuccIsoFree k G n).symm inferInstance
+    Projective (diagonal k G (n + 1)) :=
+  Projective.of_iso (diagonalSuccIsoFree k G n).symm inferInstance
 
 instance leftRegular_projective :
     Projective (leftRegular k G) :=

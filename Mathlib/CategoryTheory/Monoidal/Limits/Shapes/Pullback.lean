@@ -17,6 +17,7 @@ For numerous simp lemmas of the form `f ≫ g = h`, we add accompanying simp lem
 structure in `Mathlib.CategoryTheory.Monoidal.Arrow`.
 
 ## TODO
+
 An attribute should be developed to automatically generate lemmas of this form.
 -/
 
@@ -26,7 +27,7 @@ universe v u
 
 namespace CategoryTheory.MonoidalCategory
 
-open Limits MonoidalCategory
+open Limits
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
@@ -112,7 +113,7 @@ section Pushout
 
 variable [HasPushouts C]
   {W X Y Z : C} {f : X ⟶ Y} {g : X ⟶ Z}
-  (h : Y ⟶ W) (k : Z ⟶ W) (w : f ≫ h = g ≫ k) {Q : C}
+  (h : Y ⟶ W) {Q : C}
 
 @[reassoc]
 lemma Limits.pushout.whiskerLeft_condition :

@@ -5,8 +5,8 @@ Authors: Patrick Massot, Johannes Hölzl, Anatole Dedecker
 -/
 module
 
+public import Mathlib.Topology.Algebra.Group.Neighborhood
 public import Mathlib.Topology.UniformSpace.Basic
-public import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
 # Uniform structure on topological groups
@@ -15,7 +15,7 @@ Given a topological group `G`, one can naturally build two uniform structures
 (the "left" and "right" ones) on `G` inducing its topology.
 This file defines typeclasses for groups equipped with either of these uniform structures, as well
 as a separate typeclass for the (very common) case where the given uniform structure
-coincides with **both** the left and right uniform structures.
+coincides with *both* the left and right uniform structures.
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ coincides with **both** the left and right uniform structures.
 
 See `Mathlib/Topology/Algebra/IsUniformGroup/Basic.lean` for further results.
 
-## Implementation Notes
+## Implementation notes
 
 Since the most frequent use case is `G` being a commutative additive groups, `Mathlib` originally
 did essentially all the theory under the assumption `IsUniformGroup G`.
@@ -50,15 +50,17 @@ assert_not_exists Cauchy
 
 noncomputable section
 
-open Uniformity Topology Filter Pointwise
+open Topology
+
+open scoped Uniformity
 
 section LeftRight
 
-open Filter Set
+open Filter
 
-variable {G Gₗ Gᵣ Hₗ Hᵣ X : Type*}
+variable {G Gₗ Gᵣ : Type*}
 
-/-- A **right-uniform additive group** is a topological additive group endowed with the associated
+/-- A *right-uniform additive group* is a topological additive group endowed with the associated
 right uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 0` by the map
 `(x, y) ↦ y + (-x)`.
 
@@ -69,7 +71,7 @@ class IsRightUniformAddGroup (G : Type*) [UniformSpace G] [AddGroup G] : Prop
   uniformity_eq :
     𝓤 G = comap (fun x : G × G ↦ x.2 + (-x.1)) (𝓝 0)
 
-/-- A **right-uniform group** is a topological group endowed with the associated
+/-- A *right-uniform group* is a topological group endowed with the associated
 right uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 1` by the map
 `(x, y) ↦ y * x⁻¹`.
 
@@ -81,7 +83,7 @@ class IsRightUniformGroup (G : Type*) [UniformSpace G] [Group G] : Prop
   uniformity_eq :
     𝓤 G = comap (fun x : G × G ↦ x.2 * x.1⁻¹) (𝓝 1)
 
-/-- A **left-uniform additive group** is a topological additive group endowed with the associated
+/-- A *left-uniform additive group* is a topological additive group endowed with the associated
 left uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 0` by the map
 `(x, y) ↦ (-x) + y`.
 
@@ -92,7 +94,7 @@ class IsLeftUniformAddGroup (G : Type*) [UniformSpace G] [AddGroup G] : Prop
   uniformity_eq :
     𝓤 G = comap (fun x : G × G ↦ (-x.1) + x.2) (𝓝 0)
 
-/-- A **left-uniform group** is a topological group endowed with the associated
+/-- A *left-uniform group* is a topological group endowed with the associated
 left uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 1` by the map
 `(x, y) ↦ x⁻¹ * y`.
 
@@ -110,10 +112,7 @@ attribute [instance 10] IsLeftUniformAddGroup.toIsTopologicalAddGroup
 attribute [instance 10] IsLeftUniformGroup.toIsTopologicalGroup
 
 variable [UniformSpace Gₗ] [UniformSpace Gᵣ] [Group Gₗ] [Group Gᵣ]
-variable [UniformSpace Hₗ] [UniformSpace Hᵣ] [Group Hₗ] [Group Hᵣ]
 variable [IsLeftUniformGroup Gₗ] [IsRightUniformGroup Gᵣ]
-variable [IsLeftUniformGroup Hₗ] [IsRightUniformGroup Hᵣ]
-variable [UniformSpace X]
 
 variable (Gₗ Gᵣ)
 
@@ -150,22 +149,40 @@ theorem uniformity_eq_comap_nhds_one_swapped :
   rw [← comap_swap_uniformity, uniformity_eq_comap_nhds_one, comap_comap, Function.comp_def]
   simp
 
+namespace MulOpposite
+
+@[to_additive]
+instance : IsLeftUniformGroup Gᵣᵐᵒᵖ where
+  uniformity_eq := by
+    rw [uniformity_mulOpposite, MulOpposite.opHomeomorph.symm.nhds_eq_comap,
+      IsRightUniformGroup.uniformity_eq, comap_comap, comap_comap]
+    simp [Function.comp_def]
+
+@[to_additive]
+instance : IsRightUniformGroup Gₗᵐᵒᵖ where
+  uniformity_eq := by
+    rw [uniformity_mulOpposite, MulOpposite.opHomeomorph.symm.nhds_eq_comap,
+      IsLeftUniformGroup.uniformity_eq, comap_comap, comap_comap]
+    simp [Function.comp_def]
+
+end MulOpposite
+
 end LeftRight
 
 section IsUniformGroup
 
-open Filter Set
+open Filter
 
 variable {α : Type*} {β : Type*}
 
 /-- A uniform group is a group in which multiplication and inversion are uniformly continuous.
 
 `IsUniformGroup G` is equivalent to the fact that `G` is a topological group, and the uniformity
-coincides with **both** the associated left and right uniformities
+coincides with *both* the associated left and right uniformities
 (see `IsUniformGroup.isRightUniformGroup`, `IsUniformGroup.isLeftUniformGroup` and
 `IsUniformGroup.of_left_right`).
 
-Since there are topological groups where these two uniformities do **not** coincide,
+Since there are topological groups where these two uniformities do *not* coincide,
 not all topological groups admit a uniform group structure in this sense. This is however the
 case for commutative groups, which are the main motivation for the existence of this
 typeclass. -/
@@ -176,11 +193,11 @@ class IsUniformGroup (α : Type*) [UniformSpace α] [Group α] : Prop where
 uniformly continuous.
 
 `IsUniformAddGroup G` is equivalent to the fact that `G` is a topological additive group, and the
-uniformity coincides with **both** the associated left and right uniformities
+uniformity coincides with *both* the associated left and right uniformities
 (see `IsUniformAddGroup.isRightUniformAddGroup`, `IsUniformAddGroup.isLeftUniformAddGroup` and
 `IsUniformAddGroup.of_left_right`).
 
-Since there are topological groups where these two uniformities do **not** coincide,
+Since there are topological groups where these two uniformities do *not* coincide,
 not all topological groups admit a uniform group structure in this sense. This is however the
 case for commutative groups, which are the main motivation for the existence of this
 typeclass. -/
@@ -224,8 +241,8 @@ theorem UniformContinuous.mul [UniformSpace β] {f : β → α} {g : β → α} 
   simp_all
 
 @[to_additive]
-theorem Finset.uniformContinuous_prod {α β ι : Type*} [UniformSpace α] [CommGroup α]
-    [IsUniformGroup α] [UniformSpace β] {f : ι → β → α} (s : Finset ι)
+theorem Finset.uniformContinuous_prod {α X ι : Type*} [UniformSpace α] [CommGroup α]
+    [IsUniformGroup α] [UniformSpace X] {f : ι → X → α} (s : Finset ι)
     (h : ∀ i ∈ s, UniformContinuous (f i)) :
     UniformContinuous (∏ i ∈ s, f i ·) := by
   induction s using Finset.cons_induction with
@@ -343,9 +360,12 @@ theorem uniformContinuous_zpow_const (n : ℤ) : UniformContinuous fun x : α =>
   uniformContinuous_id.zpow_const n
 
 @[to_additive]
-instance (priority := 10) IsUniformGroup.to_topologicalGroup : IsTopologicalGroup α where
+instance (priority := 10) IsUniformGroup.isTopologicalGroup : IsTopologicalGroup α where
   continuous_mul := uniformContinuous_mul.continuous
   continuous_inv := uniformContinuous_inv.continuous
+
+@[to_additive (attr := deprecated (since := "2026-08-21"))]
+alias IsUniformGroup.to_topologicalGroup := IsUniformGroup.isTopologicalGroup
 
 @[to_additive]
 theorem uniformity_translate_mul (a : α) : ((𝓤 α).map fun x : α × α => (x.1 * a, x.2 * a)) = 𝓤 α :=
@@ -596,7 +616,7 @@ Warning: in general the right and left uniformities do not coincide and so one d
 `IsUniformGroup` structure. Two important special cases where they _do_ coincide are for
 commutative groups (see `isUniformGroup_of_commGroup`) and for compact groups (see
 `IsUniformGroup.of_compactSpace`). -/
-@[to_additive (attr := implicit_reducible)
+@[to_additive (attr := instance_reducible)
 /-- The right uniformity on a topological additive group (as opposed to the left
 uniformity).
 
@@ -621,11 +641,34 @@ def IsTopologicalGroup.rightUniformSpace : UniformSpace G where
 attribute [local instance] IsTopologicalGroup.rightUniformSpace
 
 @[to_additive]
-theorem uniformity_eq_comap_nhds_one' : 𝓤 G = comap (fun p : G × G => p.2 * p.1⁻¹) (𝓝 (1 : G)) :=
-  rfl
+theorem uniformity_eq_comap_nhds_one_right :
+    𝓤 G = comap (fun p : G × G => p.2 * p.1⁻¹) (𝓝 (1 : G)) := rfl
+
+@[to_additive (attr := deprecated (since := "2026-10-02"))]
+alias uniformity_eq_comap_nhds_one' := uniformity_eq_comap_nhds_one_right
+
+@[to_additive]
+theorem IsRightUniformGroup.rightUniformSpace : IsRightUniformGroup G where
+  uniformity_eq := rfl
 
 end IsTopologicalGroup
 
+@[to_additive]
+theorem IsRightUniformGroup.rightUniformSpace_eq
+    (G : Type*) [Group G] [u : UniformSpace G] [IsRightUniformGroup G] :
+    IsTopologicalGroup.rightUniformSpace G = u :=
+  UniformSpace.ext (uniformity_eq_comap_mul_inv_nhds_one G).symm
+
+@[to_additive]
+theorem isRightUniformGroup_iff_rightUniformSpace_eq
+    {G : Type*} [Group G] [u : UniformSpace G] [IsTopologicalGroup G] :
+    IsRightUniformGroup G ↔ IsTopologicalGroup.rightUniformSpace G = u :=
+  ⟨fun _ => IsRightUniformGroup.rightUniformSpace_eq G,
+    fun h => h ▸ IsRightUniformGroup.rightUniformSpace G⟩
+
+@[to_additive]
+alias ⟨_, IsRightUniformGroup.of_rightUniformSpace_eq⟩ :=
+  isRightUniformGroup_iff_rightUniformSpace_eq
 
 section IsTopologicalGroup
 
@@ -639,7 +682,7 @@ Warning: in general the right and left uniformities do not coincide and so one d
 `IsUniformGroup` structure. Two important special cases where they _do_ coincide are for
 commutative groups (see `isUniformGroup_of_commGroup`) and for compact groups (see
 `IsUniformGroup.of_compactSpace`). -/
-@[to_additive (attr := implicit_reducible)
+@[to_additive (attr := instance_reducible)
 /-- The left uniformity on a topological additive group (as opposed to the right
 uniformity).
 
@@ -668,7 +711,28 @@ theorem uniformity_eq_comap_nhds_one_left :
     𝓤 G = comap (fun p : G × G => p.1⁻¹ * p.2) (𝓝 (1 : G)) :=
   rfl
 
+@[to_additive]
+theorem IsLeftUniformGroup.leftUniformSpace : IsLeftUniformGroup G where
+  uniformity_eq := rfl
+
 end IsTopologicalGroup
+
+@[to_additive]
+theorem IsLeftUniformGroup.leftUniformSpace_eq
+    (G : Type*) [Group G] [u : UniformSpace G] [IsLeftUniformGroup G] :
+    IsTopologicalGroup.leftUniformSpace G = u :=
+  UniformSpace.ext (uniformity_eq_comap_inv_mul_nhds_one G).symm
+
+@[to_additive]
+theorem isLeftUniformGroup_iff_leftUniformSpace_eq
+    {G : Type*} [Group G] [u : UniformSpace G] [IsTopologicalGroup G] :
+    IsLeftUniformGroup G ↔ IsTopologicalGroup.leftUniformSpace G = u :=
+  ⟨fun _ => IsLeftUniformGroup.leftUniformSpace_eq G,
+    fun h => h ▸ IsLeftUniformGroup.leftUniformSpace G⟩
+
+@[to_additive]
+alias ⟨_, IsLeftUniformGroup.of_leftUniformSpace_eq⟩ :=
+  isLeftUniformGroup_iff_leftUniformSpace_eq
 
 section TopologicalCommGroup
 
@@ -695,21 +759,23 @@ theorem isUniformGroup_of_commGroup : IsUniformGroup G := by
     rw [mul_assoc, mul_comm x.2.2⁻¹, mul_comm x.2.1]
     simp [mul_assoc]
   simp only [UniformContinuous, div_eq_mul_inv, uniformity_prod_eq_prod,
-    uniformity_eq_comap_nhds_one', prod_comap_comap_eq, ← nhds_prod_eq, tendsto_comap_iff,
+    uniformity_eq_comap_nhds_one_right, prod_comap_comap_eq, ← nhds_prod_eq, tendsto_comap_iff,
     Function.comp_def, mul_inv_rev, inv_inv, tendsto_map'_iff]
   rw [this]
   apply Tendsto.comp ?_ tendsto_comap
   nth_rewrite 3 [show (1 : G) = 1 * 1⁻¹ by simp]
   apply Continuous.tendsto (by fun_prop)
 
+@[deprecated (since := "2026-08-21")]
 alias comm_topologicalGroup_is_uniform := isUniformGroup_of_commGroup
 
 end
 
-@[to_additive]
+@[to_additive (attr :=
+  deprecated IsRightUniformGroup.rightUniformSpace_eq +typeChanged (since := "2026-10-02"))]
 theorem IsUniformGroup.rightUniformSpace_eq {G : Type*} [u : UniformSpace G] [Group G]
     [IsUniformGroup G] : IsTopologicalGroup.rightUniformSpace G = u := by
   ext : 1
-  rw [uniformity_eq_comap_nhds_one' G, uniformity_eq_comap_mul_inv_nhds_one]
+  rw [uniformity_eq_comap_nhds_one_right G, uniformity_eq_comap_mul_inv_nhds_one]
 
 end TopologicalCommGroup

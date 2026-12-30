@@ -6,12 +6,12 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Algebra.Hom
-public import Mathlib.Algebra.GroupWithZero.Action.Prod
 
 /-!
 # Morphisms of non-unital algebras
 
 This file defines morphisms between two types, each of which carries:
+
 * an addition,
 * an additive zero,
 * a multiplication,
@@ -32,12 +32,10 @@ functions on a non-compact topological space. A proper map between a pair of suc
 (contravariantly) induces a morphism between their algebras of compactly-supported functions which
 will be a `NonUnitalAlgHom`.
 
-TODO: add `NonUnitalAlgEquiv` when needed.
-
 ## Main definitions
 
-  * `NonUnitalAlgHom`
-  * `AlgHom.toNonUnitalAlgHom`
+* `NonUnitalAlgHom`
+* `AlgHom.toNonUnitalAlgHom`
 
 ## Tags
 
@@ -113,9 +111,9 @@ instance (priority := 100) {F : Type*} [FunLike F A B] [Module R B] [NonUnitalAl
   { ‹NonUnitalAlgHomClass F R A B› with map_smulₛₗ := map_smulₛₗ }
 
 /-- Turn an element of a type `F` satisfying `NonUnitalAlgSemiHomClass F φ A B` into an actual
-`NonUnitalAlgHom`. This is declared as the default coercion from `F` to `A →ₛₙₐ[φ] B`. -/
-@[coe]
-def toNonUnitalAlgSemiHom {F R S : Type*} [Monoid R] [Monoid S] {φ : R →* S} {A B : Type*}
+`NonUnitalAlgHom`. -/
+protected def _root_.NonUnitalAlgHom.ofClass
+    {F R S : Type*} [Monoid R] [Monoid S] {φ : R →* S} {A B : Type*}
     [NonUnitalNonAssocSemiring A] [DistribMulAction R A]
     [NonUnitalNonAssocSemiring B] [DistribMulAction S B] [FunLike F A B]
     [NonUnitalAlgSemiHomClass F φ A B] (f : F) : A →ₛₙₐ[φ] B :=
@@ -123,16 +121,11 @@ def toNonUnitalAlgSemiHom {F R S : Type*} [Monoid R] [Monoid S] {φ : R →* S} 
     toFun := f
     map_smul' := map_smulₛₗ f }
 
-instance {F R S A B : Type*} [Monoid R] [Monoid S] {φ : R →* S}
-    [NonUnitalNonAssocSemiring A] [DistribMulAction R A]
-    [NonUnitalNonAssocSemiring B] [DistribMulAction S B] [FunLike F A B]
-    [NonUnitalAlgSemiHomClass F φ A B] :
-      CoeTC F (A →ₛₙₐ[φ] B) :=
-  ⟨toNonUnitalAlgSemiHom⟩
+@[deprecated (since := "2026-12-22")] alias toNonUnitalAlgSemiHom := NonUnitalAlgHom.ofClass
 
 /-- Turn an element of a type `F` satisfying `NonUnitalAlgHomClass F R A B` into an actual
-@[coe]
-`NonUnitalAlgHom`. This is declared as the default coercion from `F` to `A →ₛₙₐ[R] B`. -/
+`NonUnitalAlgHom`. -/
+@[deprecated NonUnitalAlgHom.ofClass +typeChanged (since := "2026-12-22")]
 def toNonUnitalAlgHom {F R : Type*} [Monoid R] {A B : Type*}
     [NonUnitalNonAssocSemiring A] [DistribMulAction R A]
     [NonUnitalNonAssocSemiring B] [DistribMulAction R B]
@@ -140,13 +133,6 @@ def toNonUnitalAlgHom {F R : Type*} [Monoid R] {A B : Type*}
   { (f : A →ₙ+* B) with
     toFun := f
     map_smul' := map_smulₛₗ f }
-
-instance {F R : Type*} [Monoid R] {A B : Type*}
-    [NonUnitalNonAssocSemiring A] [DistribMulAction R A]
-    [NonUnitalNonAssocSemiring B] [DistribMulAction R B]
-    [FunLike F A B] [NonUnitalAlgHomClass F R A B] :
-    CoeTC F (A →ₙₐ[R] B) :=
-  ⟨toNonUnitalAlgHom⟩
 
 end NonUnitalAlgHomClass
 
@@ -158,32 +144,35 @@ variable [NonUnitalNonAssocSemiring A] [DistribMulAction R A]
 variable [NonUnitalNonAssocSemiring B] [DistribMulAction S B]
 variable [NonUnitalNonAssocSemiring C] [DistribMulAction T C]
 
+@[macro_inline]
 instance : FunLike (A →ₛₙₐ[φ] B) A B where
   coe f := f.toFun
   coe_injective := by rintro ⟨⟨⟨f, _⟩, _⟩, _⟩ ⟨⟨⟨g, _⟩, _⟩, _⟩ h; congr
 
-@[simp]
 theorem toFun_eq_coe (f : A →ₛₙₐ[φ] B) : f.toFun = ⇑f :=
   rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (f : A →ₛₙₐ[φ] B) : A → B := f
 
 initialize_simps_projections NonUnitalAlgHom
   (toDistribMulActionHom_toMulActionHom_toFun → apply, -toDistribMulActionHom)
 
 variable {φ A B C}
+
 @[simp]
+protected theorem coe_ofClass {F : Type*} [FunLike F A B]
+    [NonUnitalAlgSemiHomClass F φ A B] (f : F) :
+    ⇑(NonUnitalAlgHom.ofClass f) = f := rfl
+
+@[deprecated NonUnitalAlgHom.coe_ofClass +typeChanged (since := "2026-12-22")]
 protected theorem coe_coe {F : Type*} [FunLike F A B]
     [NonUnitalAlgSemiHomClass F φ A B] (f : F) :
-    ⇑(f : A →ₛₙₐ[φ] B) = f :=
+    ⇑(NonUnitalAlgHomClass.toNonUnitalAlgSemiHom f) = f :=
   rfl
 
 theorem coe_injective : @Function.Injective (A →ₛₙₐ[φ] B) (A → B) (↑) := by
   rintro ⟨⟨⟨f, _⟩, _⟩, _⟩ ⟨⟨⟨g, _⟩, _⟩, _⟩ h; congr
-instance : FunLike (A →ₛₙₐ[φ] B) A B where
-  coe f := f.toFun
-  coe_injective := coe_injective
 
 instance : NonUnitalAlgSemiHomClass (A →ₛₙₐ[φ] B) φ A B where
   map_add f := f.map_add'
@@ -220,18 +209,17 @@ theorem toMulHom_eq_coe (f : A →ₛₙₐ[φ] B) : f.toMulHom = ↑f :=
 theorem coe_to_distribMulActionHom (f : A →ₛₙₐ[φ] B) : ⇑(f : A →ₑ+[φ] B) = f :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_to_mulHom (f : A →ₛₙₐ[φ] B) : ⇑(f : A →ₙ* B) = f :=
   rfl
 
 theorem to_distribMulActionHom_injective {f g : A →ₛₙₐ[φ] B}
     (h : (f : A →ₑ+[φ] B) = (g : A →ₑ+[φ] B)) : f = g := by
   ext a
-  exact DistribMulActionHom.congr_fun h a
+  congrm $h a
 
 theorem to_mulHom_injective {f g : A →ₛₙₐ[φ] B} (h : (f : A →ₙ* B) = (g : A →ₙ* B)) : f = g := by
   ext a
-  exact DFunLike.congr_fun h a
+  congrm $h a
 
 @[norm_cast]
 theorem coe_distribMulActionHom_mk (f : A →ₛₙₐ[φ] B) (h₁ h₂ h₃ h₄) :
@@ -255,6 +243,18 @@ protected theorem map_mul (f : A →ₛₙₐ[φ] B) (x y : A) : f (x * y) = f x
 
 protected theorem map_zero (f : A →ₛₙₐ[φ] B) : f 0 = 0 :=
   map_zero _
+
+section toLinearMap
+
+variable {R A B : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
+  [NonUnitalNonAssocSemiring B] [Module R B]
+
+/-- Interpret a `NonUnitalAlgHom` as a `LinearMap`. -/
+protected def toLinearMap (f : A →ₙₐ[R] B) : A →ₗ[R] B where __ := f
+
+@[simp] lemma coe_toLinearMap (f : A →ₙₐ[R] B) : ⇑f.toLinearMap = f := rfl
+
+end toLinearMap
 
 /-- The identity map as a `NonUnitalAlgHom`. -/
 protected def id (R A : Type*) [Monoid R] [NonUnitalNonAssocSemiring A]
@@ -341,7 +341,6 @@ theorem coe_inverse' (f : A →ₛₙₐ[φ] B) (g : B → A)
 
 Note that much of this is copied from [`LinearAlgebra/Prod`](../../LinearAlgebra/Prod). -/
 
-
 section Prod
 
 variable (R A B)
@@ -372,10 +371,10 @@ variable [DistribMulAction R C]
 @[simps toFun]
 def prod (f : A →ₙₐ[R] B) (g : A →ₙₐ[R] C) : A →ₙₐ[R] B × C where
   toFun := Function.prod f g
-  map_zero' := by simp only [Function.prod_apply, Prod.mk_zero_zero, map_zero]
-  map_add' x y := by simp only [Function.prod_apply, Prod.mk_add_mk, map_add]
-  map_mul' x y := by simp only [Function.prod_apply, Prod.mk_mul_mk, map_mul]
-  map_smul' c x := by simp only [Function.prod_apply, map_smul, MonoidHom.id_apply, Prod.smul_mk]
+  map_zero' := by simp [Prod.mk_zero_zero]
+  map_add' x y := by simp
+  map_mul' x y := by simp
+  map_smul' c x := by simp
 
 theorem coe_prod (f : A →ₙₐ[R] B) (g : A →ₙₐ[R] C) : ⇑(f.prod g) = Function.prod f g :=
   rfl
@@ -427,6 +426,11 @@ theorem inr_apply (x : B) : inr R A B x = (0, x) :=
 
 end Prod
 
+/-- Interpret a non-unital algebra morphism as a non-unital ring morphism. -/
+def toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : A →ₙ+* B := NonUnitalRingHomClass.toNonUnitalRingHom f
+
+@[simp] lemma coe_toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : ⇑f.toNonUnitalRingHom = f := rfl
+
 end NonUnitalAlgHom
 
 /-! ### Interaction with `AlgHom` -/
@@ -449,8 +453,12 @@ def toNonUnitalAlgHom (f : A →ₐ[R] B) : A →ₙₐ[R] B :=
 instance NonUnitalAlgHom.hasCoe : CoeOut (A →ₐ[R] B) (A →ₙₐ[R] B) :=
   ⟨toNonUnitalAlgHom⟩
 
-@[simp]
+@[deprecated "Syntactic tautology" (since := "2026-12-22"), nolint synTaut]
 theorem toNonUnitalAlgHom_eq_coe (f : A →ₐ[R] B) : f.toNonUnitalAlgHom = f :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_toNonUnitalAlgHom (f : A →ₐ[R] B) : ⇑(f : A →ₙₐ[R] B) = f :=
   rfl
 
 end AlgHom

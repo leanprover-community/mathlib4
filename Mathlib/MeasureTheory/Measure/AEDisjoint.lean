@@ -17,7 +17,6 @@ measure theory.
 
 @[expose] public section
 
-
 open Set Function
 
 namespace MeasureTheory
@@ -80,11 +79,11 @@ theorem mono_ae (h : AEDisjoint μ s t) (hu : u ≤ᵐ[μ] s) (hv : v ≤ᵐ[μ]
   measure_mono_null_ae (hu.inter hv) h
 
 protected theorem mono (h : AEDisjoint μ s t) (hu : u ⊆ s) (hv : v ⊆ t) : AEDisjoint μ u v :=
-  mono_ae h (LE.le.eventuallyLE hu) (LE.le.eventuallyLE hv)
+  mono_ae h hu.eventuallySubset hv.eventuallySubset
 
 protected theorem congr (h : AEDisjoint μ s t) (hu : u =ᵐ[μ] s) (hv : v =ᵐ[μ] t) :
     AEDisjoint μ u v :=
-  mono_ae h (Filter.EventuallyEq.le hu) (Filter.EventuallyEq.le hv)
+  mono_ae h hu.subset hv.subset
 
 @[simp]
 theorem iUnion_left_iff {ι : Sort*} [Countable ι] {s : ι → Set α} :

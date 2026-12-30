@@ -8,12 +8,13 @@ module
 
 import Mathlib.Init
 import Mathlib.Tactic.Linter.TextBased.UnicodeLinter
+import Std.Internal.Parsec.String
 
 /-!
 # Checker for well-formed title and labels
 
 This script checks if a PR title matches
-[mathlib's commit conventions](https://leanprover-community.github.io/contribute/commit.html).
+[mathlib's commit conventions](https://mathlib.org/contribute/commit.html).
 Not all checks from the commit conventions are implemented: for instance, no effort is made to
 verify whether the title or body are written in present imperative tense.
 -/
@@ -79,7 +80,7 @@ def isAbbreviation (word : String.Slice) : Bool :=
 open Mathlib.Linter.TextBased in
 /--
 Check if `title` matches the mathlib conventions for PR titles
-(documented at <https://leanprover-community.github.io/contribute/commit.html>).
+(documented at {url}`https://mathlib.org/contribute/commit.html`).
 
 Not all checks are implemented: for instance, no effort is made to verify if the title or body
 are written in present imperative tense.
@@ -114,8 +115,13 @@ public def validateTitle (title : String) : Array String := Id.run do
       if scope.endsWith ".lean" then
         errors := errors.push s!"error: a PR's scope must not end with '.lean'"
       else if scope.contains '.' then
-        errors := errors.push s!"error: a PR's scope should be a directory or file name, \
-          not a module name\nhint: the scope contains a dot, use forward slashes instead"
+        -- Exception: many file endings (like `.md`, `.yml`, `.yaml`) are fine.
+        let allowedExtensions := #["bib", "json", "md", "py", "sh", "toml", "txt", "yaml", "yml"]
+        if ! (scope.split ","
+            |>.filterMap (System.FilePath.extension ·.toString)
+            |>.filter (· ∉ allowedExtensions)).isEmpty then
+          errors := errors.push s!"error: a PR's scope should be a directory or file name, \
+            not a module name\nhint: the scope contains a dot, use forward slashes instead"
       -- Future: we could check if `scope` describes a directory that actually exist.
       -- Should we allow special syntax such as `Data/*/Basic` or `{Set,Group}Theory`?
 

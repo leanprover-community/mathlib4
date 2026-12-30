@@ -5,7 +5,6 @@ Authors: Jakob Scholbach, Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Retract
 
 /-!
@@ -15,14 +14,16 @@ This file defines the lifting property of two morphisms in a category and
 shows basic properties of this notion.
 
 ## Main results
-- `HasLiftingProperty`: the definition of the lifting property
+
+* `HasLiftingProperty`: the definition of the lifting property
 
 ## Tags
+
 lifting property
 
 ## TODO
-1) direct/inverse images, adjunctions
 
+1) direct/inverse images, adjunctions
 -/
 
 @[expose] public section
@@ -47,7 +48,6 @@ class HasLiftingProperty : Prop where
   /-- Unique field expressing that any commutative square built from `f` and `g` has a lift -/
   sq_hasLift : ∀ {f : A ⟶ X} {g : B ⟶ Y} (sq : CommSq f i p g), sq.HasLift
 
-attribute [to_dual self] HasLiftingProperty.sq_hasLift
 attribute [to_dual self (reorder := A Y, B X, i p, sq_hasLift (f g))] HasLiftingProperty.mk
 
 @[to_dual self]
@@ -88,8 +88,8 @@ instance (priority := 100) of_left_iso [IsIso i] : HasLiftingProperty i p :=
   ⟨fun {f} {g} sq =>
     CommSq.HasLift.mk'
       { l := inv i ≫ f
-        fac_left := by simp only [IsIso.hom_inv_id_assoc]
-        fac_right := by simp only [sq.w, assoc, IsIso.inv_hom_id_assoc] }⟩
+        fac_left := by simp
+        fac_right := by simp [sq.w] }⟩
 
 @[to_dual]
 instance of_comp_left [HasLiftingProperty i p] [HasLiftingProperty i' p] :
@@ -100,10 +100,9 @@ instance of_comp_left [HasLiftingProperty i p] [HasLiftingProperty i' p] :
     exact
       CommSq.HasLift.mk'
         { l := (CommSq.mk (CommSq.mk fac).fac_right).lift
-          fac_left := by simp only [assoc, CommSq.fac_left]
-          fac_right := by simp only [CommSq.fac_right] }⟩
+          fac_left := by simp
+          fac_right := by simp }⟩
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_dual (reorder := i i' e p)]
 theorem of_arrow_iso_left {A B A' B' X Y : C} {i : A ⟶ B} {i' : A' ⟶ B'}
     (e : Arrow.mk i ≅ Arrow.mk i') (p : X ⟶ Y) [hip : HasLiftingProperty i p] :
@@ -120,7 +119,6 @@ theorem iff_of_arrow_iso_left {A B A' B' X Y : C} {i : A ⟶ B} {i' : A' ⟶ B'}
 
 end HasLiftingProperty
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_dual]
 lemma RetractArrow.rightLiftingProperty
     {X Y Z W X' Y' : C} {f : X ⟶ Y} {f' : X' ⟶ Y'}
@@ -138,7 +136,6 @@ the square corresponding to `φ`. -/
 @[to_dual self]
 abbrev LiftStruct {f g : Arrow C} (φ : f ⟶ g) := (CommSq.mk φ.w).LiftStruct
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_dual self]
 lemma hasLiftingProperty_iff {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y) :
     HasLiftingProperty i p ↔

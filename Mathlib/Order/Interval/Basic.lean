@@ -5,9 +5,8 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.Lattice.Image
-public import Mathlib.Data.SetLike.Basic
 
 /-!
 # Order intervals
@@ -23,15 +22,16 @@ interval arithmetic.
 
 @[expose] public section
 
-
 open Function OrderDual Set
 
 variable {α β γ : Type*} {ι : Sort*} {κ : ι → Sort*}
 
-/-- The nonempty closed intervals in an order.
+/--
+The nonempty closed intervals in an order.
 
 We define intervals by the pair of endpoints `fst`, `snd`. To convert intervals to the set of
-elements between these endpoints, use the coercion `NonemptyInterval α → Set α`. -/
+elements between these endpoints, use the coercion `NonemptyInterval α → Set α`.
+-/
 @[ext (flat := false)]
 structure NonemptyInterval (α : Type*) [LE α] extends Prod α α where
   /-- The starting point of an interval is smaller than the endpoint. -/
@@ -278,11 +278,13 @@ end Lattice
 
 end NonemptyInterval
 
-/-- The closed intervals in an order.
+/--
+The closed intervals in an order.
 
 We represent intervals either as `⊥` or a nonempty interval given by its endpoints `fst`, `snd`.
 To convert intervals to the set of elements between these endpoints, use the coercion
-`Interval α → Set α`. -/
+`Interval α → Set α`.
+-/
 def Interval (α : Type*) [LE α] :=
   WithBot (NonemptyInterval α)
 deriving Inhabited, LE, OrderBot
@@ -515,7 +517,7 @@ instance lattice : Lattice (Interval α) :=
         lift c to NonemptyInterval α using ne_bot_of_le_ne_bot WithBot.coe_ne_bot hc
         change _ ≤ dite _ _ _
         simp only [Interval.coe_le_coe] at hb hc ⊢
-        rw [dif_pos, Interval.coe_le_coe]
+        rw [dite_eq_left, Interval.coe_le_coe]
         · exact ⟨sup_le hb.1 hc.1, le_inf hb.2 hc.2⟩
         -- Porting note: had to add the next 6 lines including the changes because
         -- it seems that lean cannot automatically turn `NonemptyInterval.toDualProd s`
@@ -567,7 +569,7 @@ namespace NonemptyInterval
 
 section Preorder
 
-variable [Preorder α] {s t : NonemptyInterval α} {a : α}
+variable [Preorder α] {s : NonemptyInterval α} {a : α}
 
 @[simp, norm_cast]
 theorem coe_pure_interval (a : α) : (pure a : Interval α) = Interval.pure a :=

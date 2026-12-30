@@ -5,13 +5,14 @@ Authors: Sophie Morel
 -/
 module
 
-public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.Algebra.Module.Projective
+public import Mathlib.RingTheory.SimpleModule.Basic
 
 /-!
-If `R` is a semisimple ring, then any `R`-module is both injective and projective.
+# Modules over semisimple rings are injective and projective
 
+If `R` is a semisimple ring, then any `R`-module is both injective and projective.
 -/
 
 public section
