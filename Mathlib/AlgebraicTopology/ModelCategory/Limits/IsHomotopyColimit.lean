@@ -33,7 +33,7 @@ model structure on `J ⥤ C` exists.
 
 public section
 
-open CategoryTheory MorphismProperty Limits
+open CategoryTheory Limits
 
 namespace HomotopicalAlgebra
 
@@ -203,7 +203,7 @@ section
 
 variable (L₁ : C ⥤ D) [L₁.IsHomotopyCategory] (L₂ : (J ⥤ C) ⥤ E) [L₂.IsHomotopyCategory]
 
-open Localization in
+open Localization MorphismProperty in
 lemma iff :
     IsHomotopyColimit c ↔
       IsIso ((homotopyColimitFunctorCounit L₁ L₂).app F ≫ L₁.map (colimit.desc F c)) := by
@@ -239,7 +239,7 @@ lemma iff_of_weakEquivalence
     {c' : Cocone F} (f : c ⟶ c') (hf : WeakEquivalence f.hom := by infer_instance) :
     IsHomotopyColimit c ↔ IsHomotopyColimit c' := by
   simp only [IsHomotopyColimit.iff']
-  refine (isomorphisms _).arrow_mk_iso_iff (Arrow.isoMk (Iso.refl _)
+  refine (MorphismProperty.isomorphisms _).arrow_mk_iso_iff (Arrow.isoMk (Iso.refl _)
     (asIso (toHomotopyCategory.map f.hom)) ?_)
   dsimp
   simp only [Category.id_comp, Category.assoc, ← Functor.map_comp]
@@ -264,7 +264,7 @@ lemma iff_of_weakEquivalences
     (hf : WeakEquivalence f := by infer_instance) :
     IsHomotopyColimit c ↔ IsHomotopyColimit c' := by
   simp only [IsHomotopyColimit.iff']
-  refine (isomorphisms _).arrow_mk_iso_iff
+  refine (MorphismProperty.isomorphisms _).arrow_mk_iso_iff
     (Arrow.isoMk ((homotopyColimitFunctor' J C).mapIso
       (asIso (toHomotopyCategory.map τ))) (asIso (toHomotopyCategory.map f)) ?_)
   simp only [Functor.mapIso_hom, asIso_hom, Arrow.mk_hom, ← Functor.map_comp, Category.assoc,
