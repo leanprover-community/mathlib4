@@ -124,7 +124,7 @@ theorem discr_eq_im_sq_mul_discr (hf : Function.Injective f) :
 
 /-- If `2` is a unit, `QuadraticAlgebra R a b` is isomorphic to the standard form
 `QuadraticAlgebra R (discr a b) 0`. -/
-def algEquivDiscrZero [Invertible (2 : R)] (a b : R) {d : R} (h : discr a b = d := by rfl) :
+def algEquivDiscrZero [Invertible (2 : R)] (a b d : R) (h : discr a b = d := by rfl) :
     QuadraticAlgebra R a b ≃ₐ[R] QuadraticAlgebra R d 0 :=
   (changeGeneratorEquiv a b (unitOfInvertible (2 : R)) (-b)
     (by grind [discr_def, val_unitOfInvertible]) (by grind [val_unitOfInvertible])).symm
@@ -132,48 +132,48 @@ def algEquivDiscrZero [Invertible (2 : R)] (a b : R) {d : R} (h : discr a b = d 
 @[simp]
 theorem algEquivDiscrZero_apply [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R a b) :
-    algEquivDiscrZero a b h z = (z.re + ⅟2 * b * z.im) • 1 + (⅟2 * z.im) • ω := by
+    algEquivDiscrZero a b d h z = (z.re + ⅟2 * b * z.im) • 1 + (⅟2 * z.im) • ω := by
   ext <;> simp [algEquivDiscrZero, mul_comm]
 
 @[simp]
 theorem algEquivDiscrZero_symm_apply [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R d 0) :
-    (algEquivDiscrZero a b h).symm z = (z.re - b * z.im) • 1 + (2 * z.im) • ω := by
+    (algEquivDiscrZero a b d h).symm z = (z.re - b * z.im) • 1 + (2 * z.im) • ω := by
   ext <;> simp [algEquivDiscrZero, mul_comm, sub_eq_add_neg]
 
 @[deprecated algEquivDiscrZero_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_re [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R a b) :
-    (algEquivDiscrZero a b h z).re = z.re + ⅟2 * b * z.im := by
+    (algEquivDiscrZero a b d h z).re = z.re + ⅟2 * b * z.im := by
   simp
 
 @[deprecated algEquivDiscrZero_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_im [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R a b) :
-    (algEquivDiscrZero a b h z).im = ⅟2 * z.im := by
+    (algEquivDiscrZero a b d h z).im = ⅟2 * z.im := by
   simp
 
 @[deprecated algEquivDiscrZero_symm_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_symm_re [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R d 0) :
-    ((algEquivDiscrZero a b h).symm z).re = z.re - b * z.im := by
+    ((algEquivDiscrZero a b d h).symm z).re = z.re - b * z.im := by
   simp
 
 @[deprecated algEquivDiscrZero_symm_apply +typeChanged (since := "2026-12-23")]
 theorem algEquivDiscrZero_symm_im [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (z : QuadraticAlgebra R d 0) :
-    ((algEquivDiscrZero a b h).symm z).im = 2 * z.im := by
+    ((algEquivDiscrZero a b d h).symm z).im = 2 * z.im := by
   simp
 
 @[deprecated algEquivDiscrZero_apply +typeChanged (since := "2026-12-26")]
 theorem algEquivDiscrZero_add_smul [Invertible (2 : R)] {d : R} (h : discr a b = d) (x y : R) :
-    algEquivDiscrZero a b h (x • 1 + y • ω) = (x + ⅟2 * b * y) • 1 + (⅟2 * y) • ω := by
+    algEquivDiscrZero a b d h (x • 1 + y • ω) = (x + ⅟2 * b * y) • 1 + (⅟2 * y) • ω := by
   simp
 
 @[deprecated algEquivDiscrZero_symm_apply +typeChanged (since := "2026-12-26")]
 theorem algEquivDiscrZero_symm_add_smul [Invertible (2 : R)] {d : R} (h : discr a b = d)
     (x y : R) :
-    (algEquivDiscrZero a b h).symm (x • 1 + y • ω) = (x - b * y) • 1 + (2 * y) • ω := by
+    (algEquivDiscrZero a b d h).symm (x • 1 + y • ω) = (x - b * y) • 1 + (2 * y) • ω := by
   simp
 
 /-- If `2` is regular, `QuadraticAlgebra R a b` and `QuadraticAlgebra R a' b'` are isomorphic
@@ -300,7 +300,7 @@ variable {K : Type*} [Field K] [NeZero (2 : K)] {a b s : K}
 def algEquivDualNumberOfDiscrZero (h : discr a b = 0) :
     QuadraticAlgebra K a b ≃ₐ[K] DualNumber K :=
   letI := invertibleOfNonzero (two_ne_zero (α := K))
-  (algEquivDiscrZero a b h).trans (algEquivDualNumber K)
+  (algEquivDiscrZero a b _ h).trans (algEquivDualNumber K)
 
 @[simp]
 theorem algEquivDualNumberOfDiscrZero_symm_apply (h : discr a b = 0) (d : DualNumber K) :
@@ -312,7 +312,7 @@ via the two distinct roots `(b ± s) / 2` of `X ^ 2 - b * X - a`. -/
 def algEquivProdOfDiscrSq (hd : discr a b = s ^ 2) (hs : s ≠ 0) :
     QuadraticAlgebra K a b ≃ₐ[K] K × K :=
   letI := invertibleOfNonzero (two_ne_zero (α := K))
-  (algEquivDiscrZero a b hd).trans
+  (algEquivDiscrZero a b _ hd).trans
     { (lift ⟨(s, -s), by ext <;> simp <;> ring⟩ : QuadraticAlgebra K (s ^ 2) 0 →ₐ[K] K × K) with
       invFun p := ⟨2⁻¹ * (p.1 + p.2), 2⁻¹ * (p.1 - p.2) / s⟩
       left_inv _ := by ext <;> simp [lift_apply_apply] <;> field_simp <;> ring

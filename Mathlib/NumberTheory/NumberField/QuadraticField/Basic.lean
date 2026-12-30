@@ -94,7 +94,7 @@ theorem nonempty_algEquiv_quadraticAlgebra_discr :
     Algebra.IsQuadraticExtension.exists_algEquiv_quadraticAlgebra (R := ℤ) (A := 𝓞 K)
   rw [discr_eq_quadraticAlgebra_discr f.toRingEquiv, ← QuadraticAlgebra.discr_intCast]
   exact ⟨(IsFractionRing.ringEquivOfRingEquiv f.toRingEquiv).toRatAlgEquiv.trans
-    (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b)⟩
+    (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b _)⟩
 
 /-- The square root of `discr K` lies in `K`. -/
 theorem isSquare_intCast_discr : IsSquare (discr K : K) := by
@@ -200,7 +200,7 @@ theorem discr_quadraticAlgebra_of_isFundamentalDiscr {d : ℤ} (hd : Int.IsFunda
     rw [discr_intCast, discr_ediv_emod hd.emod_four_eq_zero_or_one]
   have : Fact (¬ IsSquare (QuadraticAlgebra.discr ((d / 4 : ℤ) : ℚ) ((d % 4 : ℤ) : ℚ))) :=
     ⟨by grind [→ IsSquare.exists_sq, hF.out]⟩
-  rw [← discr_eq_discr_of_algEquiv _ (algEquivDiscrZero _ _ h),
+  rw [← discr_eq_discr_of_algEquiv _ (algEquivDiscrZero _ _ _ h),
     discr_quadraticAlgebra_eq_discr (by rwa [discr_ediv_emod hd.emod_four_eq_zero_or_one])
       (by rwa [discr_ediv_emod hd.emod_four_eq_zero_or_one]),
     discr_ediv_emod hd.emod_four_eq_zero_or_one]
@@ -212,10 +212,10 @@ theorem discr_quadraticAlgebra_of_emod_four_eq_two_or_three {d : ℤ} (hd₁ : S
     discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
   generalize_proofs
   have hd : Int.IsFundamentalDiscr (4 * d) := Int.isFundamentalDiscr_four_mul.mpr ⟨hd₁, hd₂⟩
-  have h : QuadraticAlgebra.discr (d : ℚ) 0 = (4 * d : ℤ) := by simp [discr_def]
   have : Fact (¬ IsSquare ((4 * d : ℤ) : ℚ)) :=
     ⟨Rat.isSquare_intCast_iff.not.mpr (hd.not_isSquare (by lia))⟩
-  rw [discr_eq_discr_of_algEquiv _ (algEquivDiscrZero _ _ h),
+  rw [discr_eq_discr_of_algEquiv _
+      (algEquivDiscrZero (d : ℚ) 0 (4 * d : ℤ) (by simp [discr_def])),
     discr_quadraticAlgebra_of_isFundamentalDiscr hd (by lia)]
 
 /-- If `d` is squarefree, `d ≡ 1 mod 4` and `d ≠ 1`, then the discriminant of `ℚ(√d)` is `d`. -/

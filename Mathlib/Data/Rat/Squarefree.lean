@@ -31,7 +31,6 @@ theorem Rat.sq_mul_squarefree_unique {d₁ d₂ : ℤ} (h₁ : Squarefree d₁) 
   rw [← Rat.isSquare_intCast_iff, Int.cast_mul, ← h, mul_assoc, ← sq, ← mul_pow]
   exact IsSquare.sq _
 
-/-- A squarefree integer `d` other than `1` is not a square in `ℚ`. -/
 theorem Squarefree.not_isSquare_intCast {d : ℤ} (hd : Squarefree d) (hd₁ : d ≠ 1) :
     ¬ IsSquare (d : ℚ) := by
   rw [Rat.isSquare_intCast_iff]

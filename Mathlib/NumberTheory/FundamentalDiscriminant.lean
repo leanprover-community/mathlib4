@@ -98,7 +98,6 @@ theorem IsFundamentalDiscr.eq_one_of_eq_sq_mul (h : IsFundamentalDiscr D) {m : �
   · rw [Int.mul_emod, Int.sq_emod_four]
     grind
 
-/-- A fundamental discriminant other than `1` is not a square. -/
 theorem IsFundamentalDiscr.not_isSquare (h : IsFundamentalDiscr D) (h₁ : D ≠ 1) :
     ¬ IsSquare D := by
   rintro ⟨k, rfl⟩
