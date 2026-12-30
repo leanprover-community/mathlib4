@@ -1141,7 +1141,7 @@ open Bornology
 
 variable {K E : Type*}
 
-section NormedAddCommGroup
+section SeminormedAddCommGroup
 variable [SeminormedRing K] [SeminormedAddCommGroup E]
 variable [Module K E] [NormSMulClass K E]
 
@@ -1173,7 +1173,23 @@ lemma tendsto_smul_congr_of_tendsto_left_cobounded_of_isBoundedUnder
   · rw [← tendsto_zero_iff_norm_tendsto_zero]
     exact tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded hmul.norm.isBoundedUnder_le hf₁
 
-end NormedAddCommGroup
+end SeminormedAddCommGroup
+
+lemma Filter.Tendsto.cobounded_smul_nhds
+    [SeminormedRing K] [NormedAddCommGroup E] [Module K E] [NormSMulClass K E]
+    {f : α → K} {g : α → E} {l : Filter α} {x : E}
+    (hf : Tendsto f l (cobounded K)) (hg : Tendsto g l (𝓝 x)) (hx : x ≠ 0) :
+    Tendsto (f • g) l (cobounded E) := by
+  simp only [← tendsto_norm_atTop_iff_cobounded, Pi.smul_apply', norm_smul] at *
+  exact hf.atTop_mul_pos (by simpa) hg.norm
+
+lemma Filter.Tendsto.nhds_smul_cobounded
+    [NormedRing K] [SeminormedAddCommGroup E] [Module K E] [NormSMulClass K E]
+    {f : α → K} {g : α → E} {l : Filter α} {x : K}
+    (hf : Tendsto f l (𝓝 x)) (hg : Tendsto g l (cobounded E)) (hx : x ≠ 0) :
+    Tendsto (f • g) l (cobounded E) := by
+  simp only [← tendsto_norm_atTop_iff_cobounded, Pi.smul_apply', norm_smul] at *
+  exact hf.norm.pos_mul_atTop (by simpa) hg
 
 section Floor
 
