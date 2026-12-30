@@ -9,6 +9,8 @@ module
 public import Mathlib.Analysis.Complex.MeanValue
 public import Mathlib.Analysis.Complex.TaylorSeries
 
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+
 /-!
 # Borel-Carathéodory theorem
 
