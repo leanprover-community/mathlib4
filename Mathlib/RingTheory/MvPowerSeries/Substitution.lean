@@ -672,7 +672,7 @@ noncomputable def rescale (a : σ → R) : MvPowerSeries σ R →+* MvPowerSerie
   map_add' := by
     intros
     ext
-    simp [mul_add]
+    exact mul_add _ _ _
   map_mul' f g := by
     ext n
     classical
@@ -694,10 +694,12 @@ noncomputable def rescale (a : σ → R) : MvPowerSeries σ R →+* MvPowerSerie
       simp [pow_add]
     all_goals {simp}
 
+lemma rescale_apply (a : σ → R) (f : MvPowerSeries σ R) :
+    rescale a f = mk fun n ↦ (n.prod fun s m ↦ a s ^ m) * f.coeff n := rfl
+
 @[simp]
 theorem coeff_rescale (f : MvPowerSeries σ R) (a : σ → R) (n : σ →₀ ℕ) :
-    coeff n (rescale a f) = (n.prod fun s m ↦ a s ^ m) * f.coeff n := by
-  simp [rescale]
+    coeff n (rescale a f) = (n.prod fun s m ↦ a s ^ m) * f.coeff n := rfl
 
 @[simp]
 theorem rescale_zero :

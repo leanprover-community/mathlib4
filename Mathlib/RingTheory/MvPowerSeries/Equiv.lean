@@ -62,9 +62,12 @@ variable (R σ) in
 private def optionFunLeft (p : MvPowerSeries (Option σ) R) : PowerSeries (MvPowerSeries σ R) :=
   .mk fun n ↦ .mk fun x ↦ p.coeff (x.optionElim n)
 
+private lemma optionFunLeft_apply (p : MvPowerSeries (Option σ) R) :
+    optionFunLeft _ _ p = .mk fun n ↦ .mk fun x ↦ p.coeff (x.optionElim n) := rfl
+
 private lemma coeff_coeff_optionFunLeft (p : MvPowerSeries (Option σ) R) (n : ℕ) (x : σ →₀ ℕ) :
     coeff x (PowerSeries.coeff n (optionFunLeft σ R p)) = coeff (x.optionElim n) p := by
-  rw [optionFunLeft, PowerSeries.coeff_mk, coeff_mk]
+  rw [optionFunLeft_apply, PowerSeries.coeff_mk, coeff_mk]
 
 private theorem optionFunLeft_monomial (x : Option σ →₀ ℕ) (r : R) :
     optionFunLeft σ R (monomial x r) = PowerSeries.monomial (x none) (monomial x.some r) := by
