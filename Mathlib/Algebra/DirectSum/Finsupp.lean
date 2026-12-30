@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on direct sums and finitely supported functions.
 
@@ -18,7 +15,6 @@ set_option doc.verso.suggestions false
 -/
 
 @[expose] public section
-
 
 universe u v w
 

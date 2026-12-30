@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.PInfty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction of functors N for the Dold-Kan correspondence
 
@@ -34,7 +31,6 @@ normalized Moore complex functor shall be obtained in `Normalized.lean`.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Idempotents
 

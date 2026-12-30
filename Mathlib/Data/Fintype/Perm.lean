@@ -16,6 +16,7 @@ import Mathlib.Algebra.Group.Nat.Defs
 # `Fintype` instances for `Equiv` and `Perm`
 
 Main declarations:
+
 * `permsOfFinset s`: The finset of permutations of the finset `s`.
 -/
 

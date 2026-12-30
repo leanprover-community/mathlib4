@@ -50,7 +50,6 @@ theorem iInter_mem {β : Sort v} {s : β → Set α} [Finite β] : (⋂ i, s i) 
 
 end Filter
 
-
 namespace Filter
 
 variable {α : Type u} {β : Type v} {ι : Sort x}
@@ -148,7 +147,7 @@ theorem mem_biInf_principal {ι : Type*} {p : ι → Prop} {s : ι → Set α} {
     refine mem_iInf_of_iInter hIf (fun i ↦ ?_) hst
     simp [hpI i i.property]
 
-/-! ### Lattice equations -/
+/-! ## Lattice equations -/
 
 theorem _root_.Pairwise.exists_mem_filter_of_disjoint {ι : Type*} [Finite ι] {l : ι → Filter α}
     (hd : Pairwise (Disjoint on l)) :
@@ -169,7 +168,6 @@ theorem _root_.Set.PairwiseDisjoint.exists_mem_filter {ι : Type*} {l : ι → F
   lift s to (i : t) → {s // s ∈ l i} using hsl
   rcases @Subtype.exists_pi_extension ι (fun i => { s // s ∈ l i }) _ _ s with ⟨s, rfl⟩
   exact ⟨fun i => s i, fun i => (s i).property, hsd.set_of_subtype _ _⟩
-
 
 theorem iInf_sets_eq_finite {ι : Type*} (f : ι → Filter α) :
     (⨅ i, f i).sets = ⋃ t : Finset ι, (⨅ i ∈ t, f i).sets := by
@@ -202,7 +200,7 @@ theorem mem_iInf_finset {s : Finset α} {f : α → Filter β} {t : Set β} :
   · rintro ⟨p, hpf, rfl⟩
     exact iInter_mem.2 fun a => mem_iInf_of_mem a (hpf a a.property)
 
-/-! #### `principal` equations -/
+/-! ### `principal` equations -/
 
 @[simp]
 theorem iInf_principal_finset {ι : Type w} (s : Finset ι) (f : ι → Set α) :
@@ -241,7 +239,7 @@ theorem principal_surjective [Finite α] : Surjective (𝓟 : Set α → Filter 
 
 end Lattice
 
-/-! ### Eventually and Frequently -/
+/-! ## Eventually and Frequently -/
 
 @[simp]
 theorem eventually_all {ι : Sort*} [Finite ι] {l} {p : ι → α → Prop} :
@@ -286,7 +284,7 @@ lemma eventually_subset_of_finite {ι : Type*} {f : Filter ι} {s : ι → Set �
   simpa [Set.subset_def, eventually_all_finite ht] using hs
 
 /-!
-### Relation “eventually equal”
+## Relation “eventually equal”
 -/
 
 section EventuallyEq

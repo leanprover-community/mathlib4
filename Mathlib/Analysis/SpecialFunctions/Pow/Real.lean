@@ -16,7 +16,6 @@ We construct the power functions `x ^ y`, where `x` and `y` are real numbers.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Real Finset Set
@@ -162,7 +161,7 @@ theorem zero_rpow_nonneg (x : ℝ) : 0 ≤ (0 : ℝ) ^ x := by
 @[bound]
 theorem rpow_nonneg {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : 0 ≤ x ^ y := by
   rw [rpow_def_of_nonneg hx]; split_ifs <;>
-    simp only [zero_le_one, le_refl, le_of_lt (exp_pos _)]
+    simp [le_of_lt (exp_pos _)]
 
 theorem abs_rpow_of_nonneg {x y : ℝ} (hx_nonneg : 0 ≤ x) : |x ^ y| = |x| ^ y := by
   have h_rpow_nonneg : 0 ≤ x ^ y := Real.rpow_nonneg hx_nonneg _
@@ -205,7 +204,7 @@ theorem norm_rpow_of_nonneg {x y : ℝ} (hx_nonneg : 0 ≤ x) : ‖x ^ y‖ = �
 variable {w x y z : ℝ}
 
 theorem rpow_add (hx : 0 < x) (y z : ℝ) : x ^ (y + z) = x ^ y * x ^ z := by
-  simp only [rpow_def_of_pos hx, mul_add, exp_add]
+  simp [rpow_def_of_pos hx, mul_add, exp_add]
 
 theorem rpow_add' (hx : 0 ≤ x) (h : y + z ≠ 0) : x ^ (y + z) = x ^ y * x ^ z := by
   rcases hx.eq_or_lt with (rfl | pos)
@@ -260,13 +259,13 @@ theorem rpow_neg {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : x ^ (-y) = (x ^ y)⁻¹ :=
   simp only [rpow_def_of_nonneg hx]; split_ifs <;> simp_all [exp_neg]
 
 theorem rpow_sub {x : ℝ} (hx : 0 < x) (y z : ℝ) : x ^ (y - z) = x ^ y / x ^ z := by
-  simp only [sub_eq_add_neg, rpow_add hx, rpow_neg (le_of_lt hx), div_eq_mul_inv]
+  simp [sub_eq_add_neg, rpow_add hx, rpow_neg (le_of_lt hx), div_eq_mul_inv]
 
 theorem rpow_sub' {x : ℝ} (hx : 0 ≤ x) {y z : ℝ} (h : y - z ≠ 0) : x ^ (y - z) = x ^ y / x ^ z := by
   simp only [sub_eq_add_neg] at h ⊢
-  simp only [rpow_add' hx h, rpow_neg hx, div_eq_mul_inv]
+  simp [rpow_add' hx h, rpow_neg hx, div_eq_mul_inv]
 
-protected theorem _root_.HasCompactSupport.rpow_const {α : Type*} [TopologicalSpace α] {f : α → ℝ}
+protected theorem _root_.HasCompactSupport.rpow_const {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : HasCompactSupport f) {r : ℝ} (hr : r ≠ 0) : HasCompactSupport (fun x ↦ f x ^ r) :=
   hf.comp_left (g := (· ^ r)) (Real.zero_rpow hr)
 
@@ -275,7 +274,6 @@ end Real
 /-!
 ## Comparing real and complex powers
 -/
-
 
 namespace Complex
 
@@ -406,7 +404,6 @@ end Mathlib.Meta.Positivity
 ## Further algebraic properties of `rpow`
 -/
 
-
 namespace Real
 
 variable {x y z : ℝ} {n : ℕ}
@@ -486,7 +483,7 @@ theorem inv_rpow (hx : 0 ≤ x) (y : ℝ) : x⁻¹ ^ y = (x ^ y)⁻¹ := by
   rw [← rpow_neg_eq_inv_rpow, rpow_neg hx]
 
 theorem div_rpow (hx : 0 ≤ x) (hy : 0 ≤ y) (z : ℝ) : (x / y) ^ z = x ^ z / y ^ z := by
-  simp only [div_eq_mul_inv, mul_rpow hx (inv_nonneg.2 hy), inv_rpow hy]
+  simp [div_eq_mul_inv, mul_rpow hx (inv_nonneg.2 hy), inv_rpow hy]
 
 @[push low] /- Lower priority than `log_pow` and `log_zpow`.
 This is because otherwise the `pull` tactic will use `log_rpow` in places where it should
@@ -533,14 +530,13 @@ in `Mathlib/Analysis/SpecialFunctions/Pow/NNReal.lean` instead. -/
 ## Order and monotonicity
 -/
 
-
 @[gcongr, bound]
 theorem rpow_lt_rpow (hx : 0 ≤ x) (hxy : x < y) (hz : 0 < z) : x ^ z < y ^ z := by
   rw [le_iff_eq_or_lt] at hx; rcases hx with hx | hx
   · rw [← hx, zero_rpow (ne_of_gt hz)]
     exact rpow_pos_of_pos (by rwa [← hx] at hxy) _
   · rw [rpow_def_of_pos hx, rpow_def_of_pos (lt_trans hx hxy), exp_lt_exp]
-    exact mul_lt_mul_of_pos_right (log_lt_log hx hxy) hz
+    gcongr
 
 theorem strictMonoOn_rpow_Ici_of_exponent_pos {r : ℝ} (hr : 0 < r) :
     StrictMonoOn (fun (x : ℝ) => x ^ r) (Set.Ici 0) :=
@@ -831,14 +827,17 @@ lemma le_log_of_pow_le (hx : 0 < x) (h : x ^ n ≤ y) : n * log x ≤ log y :=
 lemma le_log_of_zpow_le {n : ℤ} (hx : 0 < x) (h : x ^ n ≤ y) : n * log x ≤ log y :=
   le_log_of_rpow_le hx (rpow_intCast _ _ ▸ h)
 
+@[deprecated le_rpow_of_log_le (since := "2026-11-16")]
 lemma rpow_le_of_le_log (hy : 0 < y) (h : log x ≤ z * log y) : x ≤ y ^ z := by
   obtain hx | hx := le_or_gt x 0
   · exact hx.trans (rpow_pos_of_pos hy _).le
   · exact (le_rpow_iff_log_le hx hy).2 h
 
+@[deprecated le_pow_of_log_le (since := "2026-11-16")]
 lemma pow_le_of_le_log (hy : 0 < y) (h : log x ≤ n * log y) : x ≤ y ^ n :=
   rpow_natCast _ _ ▸ rpow_le_of_le_log hy h
 
+@[deprecated le_zpow_of_log_le (since := "2026-11-16")]
 lemma zpow_le_of_le_log {n : ℤ} (hy : 0 < y) (h : log x ≤ n * log y) : x ≤ y ^ n :=
   rpow_intCast _ _ ▸ rpow_le_of_le_log hy h
 
@@ -860,14 +859,17 @@ lemma lt_log_of_pow_lt (hx : 0 < x) (h : x ^ n < y) : n * log x < log y :=
 lemma lt_log_of_zpow_lt {n : ℤ} (hx : 0 < x) (h : x ^ n < y) : n * log x < log y :=
   lt_log_of_rpow_lt hx (rpow_intCast _ _ ▸ h)
 
+@[deprecated lt_rpow_of_log_lt (since := "2026-11-16")]
 lemma rpow_lt_of_lt_log (hy : 0 < y) (h : log x < z * log y) : x < y ^ z := by
   obtain hx | hx := le_or_gt x 0
   · exact hx.trans_lt (rpow_pos_of_pos hy _)
   · exact (lt_rpow_iff_log_lt hx hy).2 h
 
+@[deprecated lt_pow_of_log_lt (since := "2026-11-16")]
 lemma pow_lt_of_lt_log (hy : 0 < y) (h : log x < n * log y) : x < y ^ n :=
   rpow_natCast _ _ ▸ rpow_lt_of_lt_log hy h
 
+@[deprecated lt_zpow_of_log_lt (since := "2026-11-16")]
 lemma zpow_lt_of_lt_log {n : ℤ} (hy : 0 < y) (h : log x < n * log y) : x < y ^ n :=
   rpow_intCast _ _ ▸ rpow_lt_of_lt_log hy h
 
@@ -975,11 +977,9 @@ lemma norm_log_natCast_le_rpow_div (n : ℕ) {ε : ℝ} (hε : 0 < ε) : ‖log 
 
 end Complex
 
-
 /-!
 ## Square roots of reals
 -/
-
 
 namespace Real
 
@@ -1058,9 +1058,9 @@ theorem IsInt.rpow_eq_inv_pow {b : ℝ} {n : ℕ} (h : IsInt b (.negOfNat n)) (a
   rw [h.out, Real.rpow_intCast, Int.negOfNat_eq, zpow_neg, Int.ofNat_eq_natCast, zpow_natCast]
 
 /-- Given proofs
-- that `a` is a natural number `m`
-- that `b` is a nonnegative rational number `n / d`
-- that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
+* that `a` is a natural number `m`
+* that `b` is a nonnegative rational number `n / d`
+* that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
 
 prove that `a ^ b = r`.
 -/
@@ -1088,13 +1088,14 @@ theorem rpow_isRat_eq_inv_rpow (a b : ℝ) (n d : ℕ) (hb : IsRat b (Int.negOfN
 
 open Lean in
 /-- Given proofs
-- that `a` is a natural number `na`;
-- that `b` is a nonnegative rational number `nb / db`;
+* that `a` is a natural number `na`;
+* that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
-- a natural number `r` (result);
-- the same number, as an expression;
-- a proof that `a ^ b = r`.
+
+* a natural number `r` (result);
+* the same number, as an expression;
+* a proof that `a ^ b = r`.
 
 Fails if `na` is not a `db`th power of a natural number.
 -/
@@ -1111,12 +1112,14 @@ meta def proveIsNatRPowIsNNRat
   have hcd : Q($c = $d) := (q(Eq.refl $c) : Expr)
   return (r, ⟨er, q(IsNat.rpow_isNNRat $pa $pb $c $pc $d $pd $hcd)⟩)
 
-/-- Evaluates expressions of the form `a ^ b` when `a` and `b` are both reals.
+/--
+Evaluates expressions of the form `a ^ b` when `a` and `b` are both reals.
 Works if `a`, `b`, and `a ^ b` are in fact rational numbers,
 except for the case `a < 0`, `b` isn't integer.
 
 TODO: simplify terms like  `(-a : ℝ) ^ (b / 3 : ℝ)` and `(-a : ℝ) ^ (b / 2 : ℝ)` too,
-possibly after first considering changing the junk value. -/
+possibly after first considering changing the junk value.
+-/
 @[norm_num (_ : ℝ) ^ (_ : ℝ)]
 meta def evalRPow : NormNumExt where eval {u αR} e := do
   match u, αR, e with

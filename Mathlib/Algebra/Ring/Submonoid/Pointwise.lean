@@ -22,6 +22,7 @@ and when `R = A` it is definitionally equal to the multiplication on `AddSubmono
 These are all available in the `Pointwise` locale.
 
 Additionally, it provides various degrees of monoid structure:
+
 * `AddSubmonoid.one`
 * `AddSubmonoid.mul`
 * `AddSubmonoid.mulOneClass`
@@ -158,7 +159,7 @@ lemma closure_mul_closure (S T : Set R) : closure S * closure T = closure (S * T
     change a' * b' ∈ closure (S * T)
     exact subset_closure (Set.mul_mem_mul ha' hb')
   · rw [closure_le]
-    rintro _ ⟨a, ha, b, hb, rfl⟩
+    rintro - ⟨a, ha, b, hb, rfl⟩
     exact mul_mem_mul (subset_closure ha) (subset_closure hb)
 
 lemma mul_eq_closure_mul_set (M N : AddSubmonoid R) : M * N = closure (M * N : Set R) := by
@@ -210,9 +211,11 @@ end NonUnitalNonAssocSemiring
 section NonUnitalNonAssocRing
 variable [NonUnitalNonAssocRing R]
 
-/-- `AddSubmonoid.neg` distributes over multiplication.
+/--
+`AddSubmonoid.neg` distributes over multiplication.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def hasDistribNeg : HasDistribNeg (AddSubmonoid R) where
   neg_mul x y := by

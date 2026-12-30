@@ -11,7 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs
 
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Data.Fintype.Order
-import Mathlib.Order.Preorder.Finite
 
 /-!
 # Correctness of Bird's determinant algorithm
@@ -20,7 +19,7 @@ This file contains a proof that Bird's division-free algorithm computes
 `Matrix.det`, in both its matrix form `BirdDet.Spec.birdDet`
 (`birdDetSpec_eq_det`) and its flat-array form `BirdDet.birdDet`
 (`det_eq_birdDet`), formalizing the combinatorial argument of
-[Richard S. Bird, *A simple division-free algorithm for computing determinants*][bird2011].
+{cite "bird2011"}[Richard S. Bird, _A simple division-free algorithm for computing determinants_].
 
 ## Correspondence with the paper
 
@@ -38,8 +37,8 @@ The theorem names `paper_eq1`, ..., `paper_eq5` follow Bird's numbering.
 
 ## Main results
 
-- `BirdDet.birdDetSpec_eq_det`: `Matrix.det` computes the same determinant as `BirdDet.Spec.birdDet`
-- `BirdDet.det_eq_birdDet`: `Matrix.det` computes the same determinant as `BirdDet.birdDet`
+* `BirdDet.birdDetSpec_eq_det`: `Matrix.det` computes the same determinant as `BirdDet.Spec.birdDet`
+* `BirdDet.det_eq_birdDet`: `Matrix.det` computes the same determinant as `BirdDet.birdDet`
 -/
 
 namespace BirdDet
@@ -195,7 +194,7 @@ abbrev Eq1 : Prop :=
 /-- Bird's equation (2), assuming equation (1) at `p` as the induction hypothesis. -/
 theorem paper_eq2 (i : Fin n) (hEq1 : Eq1 A p) :
     (-∑ k ∈ Finset.Ioi i, (Spec.stepEntry A)^[p] A k k) =
-      (-1) ^ (p + 1) * ∑ α ∈ S (p + 1) i, pminor A α := by
+      (-1) ^ (p + 1) * ∑ α ∈ S (p + 1) i, pminor A α :=
   calc
     (-∑ k ∈ Finset.Ioi i, (Spec.stepEntry A)^[p] A k k) =
         (-1) ^ (p + 1) * ∑ k ∈ Finset.Ioi i, ∑ α ∈ S p k, bminor A k k α := by

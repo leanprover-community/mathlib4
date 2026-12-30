@@ -7,7 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 
-
 /-!
 # Pullback and pushout squares
 
@@ -23,6 +22,7 @@ We provide another API for pullbacks and pushouts.
   Y ---g---> Z
 
 ```
+
 is a pullback square.
 
 (And similarly for `IsPushout`.)
@@ -56,6 +56,7 @@ variable {C : Type u₁} [Category.{v₁} C]
   Y ---g---> Z
 
 ```
+
 is a pullback square. (Also known as a fibered product or Cartesian square.)
 -/
 structure IsPullback {P X Y Z : C} (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) : Prop
@@ -73,6 +74,7 @@ structure IsPullback {P X Y Z : C} (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z)
   Y --inr--> P
 
 ```
+
 is a pushout square. (Also known as a fiber coproduct or co-Cartesian square.)
 -/
 structure IsPushout {Z X Y P : C} (f : Z ⟶ X) (g : Z ⟶ Y) (inl : X ⟶ P) (inr : Y ⟶ P) : Prop
@@ -86,6 +88,7 @@ variable {P X Y Z : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ 
 /-- The (limiting) `PullbackCone f g` implicit in the statement
 that we have an `IsPullback fst snd f g`.
 -/
+@[implicit_reducible]
 def cone (h : IsPullback fst snd f g) : PullbackCone f g :=
   h.toCommSq.cone
 
@@ -152,7 +155,6 @@ theorem of_hasPullback (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
     IsPullback (pullback.fst f g) (pullback.snd f g) f g :=
   of_isLimit (limit.isLimit (cospan f g))
 
-
 section
 
 variable (X Y)
@@ -178,12 +180,12 @@ theorem isoIsPullback_hom_snd (h : IsPullback fst snd f g) (h' : IsPullback fst'
 @[reassoc (attr := simp)]
 theorem isoIsPullback_inv_fst (h : IsPullback fst snd f g) (h' : IsPullback fst' snd' f g) :
     (h.isoIsPullback _ _ h').inv ≫ fst = fst' := by
-  simp only [Iso.inv_comp_eq, isoIsPullback_hom_fst]
+  simp [Iso.inv_comp_eq]
 
 @[reassoc (attr := simp)]
 theorem isoIsPullback_inv_snd (h : IsPullback fst snd f g) (h' : IsPullback fst' snd' f g) :
     (h.isoIsPullback _ _ h').inv ≫ snd = snd' := by
-  simp only [Iso.inv_comp_eq, isoIsPullback_hom_snd]
+  simp [Iso.inv_comp_eq]
 
 end
 
@@ -191,7 +193,6 @@ end
 isomorphic to the pullback provided by the `HasLimit` API. -/
 noncomputable def isoPullback (h : IsPullback fst snd f g) [HasPullback f g] : P ≅ pullback f g :=
   (limit.isoLimitCone ⟨_, h.isLimit⟩).symm
-
 
 @[reassoc (attr := simp)]
 theorem isoPullback_hom_fst (h : IsPullback fst snd f g) [HasPullback f g] :
@@ -222,6 +223,7 @@ variable {Z X Y P : C} {f : Z ⟶ X} {g : Z ⟶ Y} {inl : X ⟶ P} {inr : Y ⟶ 
 /-- The (colimiting) `PushoutCocone f g` implicit in the statement
 that we have an `IsPushout f g inl inr`.
 -/
+@[implicit_reducible]
 def cocone (h : IsPushout f g inl inr) : PushoutCocone f g :=
   h.toCommSq.cocone
 
@@ -313,12 +315,12 @@ theorem inr_isoIsPushout_hom (h : IsPushout f g inl inr) (h' : IsPushout f g inl
 @[reassoc (attr := simp)]
 theorem inl_isoIsPushout_inv (h : IsPushout f g inl inr) (h' : IsPushout f g inl' inr') :
     inl' ≫ (h.isoIsPushout _ _ h').inv = inl := by
-  simp only [Iso.comp_inv_eq, inl_isoIsPushout_hom]
+  simp [Iso.comp_inv_eq]
 
 @[reassoc (attr := simp)]
 theorem inr_isoIsPushout_inv (h : IsPushout f g inl inr) (h' : IsPushout f g inl' inr') :
     inr' ≫ (h.isoIsPushout _ _ h').inv = inr := by
-  simp only [Iso.comp_inv_eq, inr_isoIsPushout_hom]
+  simp [Iso.comp_inv_eq]
 
 end
 
@@ -357,7 +359,6 @@ theorem flip (h : IsPullback fst snd f g) : IsPullback snd fst g f :=
 
 theorem flip_iff : IsPullback fst snd f g ↔ IsPullback snd fst g f :=
   ⟨flip, flip⟩
-
 
 theorem op (h : IsPullback fst snd f g) : IsPushout g.op f.op snd.op fst.op :=
   IsPushout.of_isColimit

@@ -13,12 +13,12 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 /-!
 # Graded tensor products over graded algebras
 
-The graded tensor product $A \hat\otimes_R B$ is imbued with a multiplication defined on homogeneous
-tensors by:
+The graded tensor product $`A \hat\otimes_R B` is imbued with a multiplication defined on
+homogeneous tensors by:
 
-$$(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')$$
+$$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
-where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
+where `A` and `B` are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
 
 The results for internally-graded algebras (via `GradedAlgebra`) are elsewhere, as is the type
@@ -34,13 +34,13 @@ The results for internally-graded algebras (via `GradedAlgebra`) are elsewhere, 
 ## Implementation notes
 
 Rather than implementing the multiplication directly as above, we first implement the canonical
-non-trivial braiding sending $a \otimes b$ to $(-1)^{\deg a' \deg b} (b \otimes a)$, as the
+non-trivial braiding sending $`a \otimes b` to $`(-1)^{\deg a' \deg b} (b \otimes a)`, as the
 multiplication follows trivially from this after some point-free nonsense.
 
 ## References
 
-* https://math.stackexchange.com/q/202718/1896
-* [*Algebra I*, Bourbaki : Chapter III, §4.7, example (2)][bourbaki1989]
+* {url}`https://math.stackexchange.com/q/202718/1896`
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_], Chapter III, §4.7, example (2)
 -/
 
 @[expose] public section
@@ -70,9 +70,11 @@ section gradedComm
 local notation "𝒜ℬ" => (fun i : ι × ι => 𝒜 (Prod.fst i) ⊗[R] ℬ (Prod.snd i))
 local notation "ℬ𝒜" => (fun i : ι × ι => ℬ (Prod.fst i) ⊗[R] 𝒜 (Prod.snd i))
 
-/-- Auxiliary construction used to build `TensorProduct.gradedComm`.
+/--
+Auxiliary construction used to build `TensorProduct.gradedComm`.
 
-This operates on direct sums of tensors instead of tensors of direct sums. -/
+This operates on direct sums of tensors instead of tensors of direct sums.
+-/
 def gradedCommAux : DirectSum _ 𝒜ℬ →ₗ[R] DirectSum _ ℬ𝒜 :=
   DirectSum.toModule R _ _ fun i =>
     have o := DirectSum.lof R _ ℬ𝒜 (i.2, i.1)
@@ -97,7 +99,7 @@ theorem gradedCommAux_comp_gradedCommAux :
 
 /-- The braiding operation for tensor products of externally `ι`-graded algebras.
 
-This sends $a ⊗ b$ to $(-1)^{\deg a' \deg b} (b ⊗ a)$. -/
+This sends `a ⊗ b` to $`(-1)^{\deg a' \deg b} (b ⊗ a)`. -/
 def gradedComm :
     (⨁ i, 𝒜 i) ⊗[R] (⨁ i, ℬ i) ≃ₗ[R] (⨁ i, ℬ i) ⊗[R] (⨁ i, 𝒜 i) := by
   refine TensorProduct.directSum R R 𝒜 ℬ ≪≫ₗ ?_ ≪≫ₗ (TensorProduct.directSum R R ℬ 𝒜).symm
@@ -142,11 +144,11 @@ theorem gradedComm_of_zero_tmul (a : 𝒜 0) (b : ⨁ i, ℬ i) :
 
 theorem gradedComm_tmul_one [GradedMonoid.GOne ℬ] (a : ⨁ i, 𝒜 i) :
     gradedComm R 𝒜 ℬ (a ⊗ₜ 1) = 1 ⊗ₜ a :=
-  gradedComm_tmul_of_zero _ _ _ _ _
+  gradedComm_tmul_of_zero ..
 
 theorem gradedComm_one_tmul [GradedMonoid.GOne 𝒜] (b : ⨁ i, ℬ i) :
     gradedComm R 𝒜 ℬ (1 ⊗ₜ b) = b ⊗ₜ 1 :=
-  gradedComm_of_zero_tmul _ _ _ _ _
+  gradedComm_of_zero_tmul ..
 
 @[simp]
 theorem gradedComm_one [DirectSum.GSemiring 𝒜] [DirectSum.GSemiring ℬ] : gradedComm R 𝒜 ℬ 1 = 1 :=
@@ -155,12 +157,12 @@ theorem gradedComm_one [DirectSum.GSemiring 𝒜] [DirectSum.GSemiring ℬ] : gr
 theorem gradedComm_tmul_algebraMap [DirectSum.GSemiring ℬ] [DirectSum.GAlgebra R ℬ]
     (a : ⨁ i, 𝒜 i) (r : R) :
     gradedComm R 𝒜 ℬ (a ⊗ₜ algebraMap R _ r) = algebraMap R _ r ⊗ₜ a :=
-  gradedComm_tmul_of_zero _ _ _ _ _
+  gradedComm_tmul_of_zero ..
 
 theorem gradedComm_algebraMap_tmul [DirectSum.GSemiring 𝒜] [DirectSum.GAlgebra R 𝒜]
     (r : R) (b : ⨁ i, ℬ i) :
     gradedComm R 𝒜 ℬ (algebraMap R _ r ⊗ₜ b) = b ⊗ₜ algebraMap R _ r :=
-  gradedComm_of_zero_tmul _ _ _ _ _
+  gradedComm_of_zero_tmul ..
 
 theorem gradedComm_algebraMap [DirectSum.GSemiring 𝒜] [DirectSum.GSemiring ℬ]
     [DirectSum.GAlgebra R 𝒜] [DirectSum.GAlgebra R ℬ] (r : R) :

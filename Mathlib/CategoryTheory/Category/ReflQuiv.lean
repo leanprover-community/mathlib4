@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Category.Quiv
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of refl quivers
 
@@ -240,7 +237,7 @@ lemma morphismProperty_eq_top {W : MorphismProperty (FreeRefl V)}
   le_antisymm (by simp) (by
     rw [← multiplicativeClosure_morphismPropertyHomMk,
       MorphismProperty.multiplicativeClosure_le_iff]
-    rintro _ _ _ ⟨h⟩
+    rintro - - - ⟨h⟩
     apply hW)
 
 section

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 import Mathlib.Topology.Order.AtTopBotIxx
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `arctan` function.
 
@@ -26,7 +23,6 @@ The result of `arctan x + arctan y` is given by `arctan_add`, `arctan_add_eq_add
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -207,14 +203,14 @@ theorem arctan_one : arctan 1 = π / 4 :=
 theorem arctan_sqrt_three : arctan (√3) = π / 3 := by
   rw [← tan_pi_div_three, arctan_tan]
   all_goals
-  · field_simp
+    field_simp
     norm_num
 
 @[simp]
 theorem arctan_inv_sqrt_three : arctan (√3)⁻¹ = π / 6 := by
   rw [inv_eq_one_div, ← tan_pi_div_six, arctan_tan]
   all_goals
-  · field_simp
+    field_simp
     norm_num
 
 @[simp]
@@ -335,7 +331,7 @@ theorem two_mul_arctan_inv_2_sub_arctan_inv_7 : 2 * arctan 2⁻¹ - arctan 7⁻�
 theorem two_mul_arctan_inv_3_add_arctan_inv_7 : 2 * arctan 3⁻¹ + arctan 7⁻¹ = π / 4 := by
   rw [two_mul_arctan, arctan_add] <;> norm_num
 
-/-- **John Machin's 1706 formula**, which he used to compute π to 100 decimal places. -/
+/-- *John Machin's 1706 formula*, which he used to compute π to 100 decimal places. -/
 theorem four_mul_arctan_inv_5_sub_arctan_inv_239 : 4 * arctan 5⁻¹ - arctan 239⁻¹ = π / 4 := by
   rw [show 4 * arctan _ = 2 * (2 * _) by ring, two_mul_arctan, two_mul_arctan, ← arctan_one,
     sub_eq_iff_eq_add, arctan_add] <;> norm_num

@@ -24,13 +24,11 @@ of the inverse limit of `ZMod (p^n)`.
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -66,7 +64,8 @@ theorem charP_zmod : CharP (TruncatedWittVector p n (ZMod p)) (p ^ n) :=
 
 attribute [local instance] charP_zmod
 
-/-- The unique isomorphism between `ZMod p^n` and `TruncatedWittVector p n (ZMod p)`.
+/--
+The unique isomorphism between `ZMod p^n` and `TruncatedWittVector p n (ZMod p)`.
 
 This isomorphism exists, because `TruncatedWittVector p n (ZMod p)` is a finite ring
 with characteristic and cardinality `p^n`.
@@ -80,7 +79,7 @@ theorem zmodEquivTrunc_apply {x : ZMod (p ^ n)} :
   rfl
 
 /-- The following diagram commutes:
-```text
+```code text
           ZMod (p^n) ----------------------------> ZMod (p^m)
             |                                        |
             |                                        |
@@ -108,7 +107,7 @@ theorem commutes_symm' {m : ℕ} (hm : n ≤ m) (x : TruncatedWittVector p m (ZM
   simp
 
 /-- The following diagram commutes:
-```text
+```code text
 TruncatedWittVector p n (ZMod p) ----> TruncatedWittVector p m (ZMod p)
             |                                        |
             |                                        |

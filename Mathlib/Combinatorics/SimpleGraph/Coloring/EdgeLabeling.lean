@@ -14,9 +14,9 @@ This module defines labelings of the edges of a graph.
 
 ## Main definitions
 
-- `SimpleGraph.EdgeLabeling`: An assignment of a label from a given type to each edge of the graph.
+* `SimpleGraph.EdgeLabeling`: An assignment of a label from a given type to each edge of the graph.
 
-- `SimpleGraph.EdgeLabeling.labelGraph`: the graph consisting of all edges with a given label.
+* `SimpleGraph.EdgeLabeling.labelGraph`: the graph consisting of all edges with a given label.
 -/
 
 @[expose] public section

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.CoalgCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal category structure on `R`-coalgebras
 
@@ -51,7 +48,7 @@ noncomputable instance instMonoidalCategoryStruct :
 `CoalgCat.instMonoidalCategoryStruct` and the forgetful functor to modules. -/
 @[simps]
 noncomputable def MonoidalCategory.inducingFunctorData :
-    Monoidal.InducingFunctorData (forget₂ (CoalgCat R) (ModuleCat R)) where
+    Monoidal.InducingFunctorData (forget₂ (CoalgCat R) (ModuleCat.{u} R)) where
   μIso _ _ := Iso.refl _
   whiskerLeft_eq X Y Z f := by ext; rfl
   whiskerRight_eq X f := by ext; rfl

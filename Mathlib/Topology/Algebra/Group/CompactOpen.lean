@@ -11,9 +11,6 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.Algebra.Equicontinuity
 import Mathlib.Topology.Algebra.Group.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The compact-open topology on continuous monoid morphisms.
 -/
@@ -94,7 +91,7 @@ theorem continuous_of_continuous_uncurry {A : Type*} [TopologicalSpace A]
 theorem continuous_comp [LocallyCompactSpace B] :
     Continuous fun f : ContinuousMonoidHom A B × ContinuousMonoidHom B C => f.2.comp f.1 :=
   (isInducing_toContinuousMap A C).continuous_iff.2 <|
-    ContinuousMap.continuous_comp'.comp
+    ContinuousMap.continuous_comp.comp
       ((isInducing_toContinuousMap A B).prodMap (isInducing_toContinuousMap B C)).continuous
 
 @[to_additive]
@@ -157,7 +154,7 @@ theorem locallyCompactSpace_of_equicontinuousAt (U : Set X) (V : Set Y)
   obtain ⟨W, hWo, hWV, hWc⟩ := local_compact_nhds hV
   let S1 : Set (X →* Y) := {f | Set.MapsTo f U W}
   let S2 : Set (ContinuousMonoidHom X Y) := {f | Set.MapsTo f U W}
-  let S3 : Set C(X, Y) := (↑) '' S2
+  let S3 : Set C(X, Y) := toContinuousMap '' S2
   let S4 : Set (X → Y) := (↑) '' S3
   replace h : Equicontinuous ((↑) : S1 → X → Y) :=
     h.comp (Subtype.map _root_.id fun f hf ↦ hf.mono_right hWV)

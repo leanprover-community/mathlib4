@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.LinearAlgebra.Prod
 
 /-!
@@ -24,9 +25,10 @@ We define a `SemilatticeInf` with `OrderBot` instance on this, and define three 
   partial linear map on the `sSup` of their domains that extends all these maps.
 
 Moreover, we define
+
 * `LinearPMap.graph` is the graph of the partial linear map viewed as a submodule of `E × F`.
-TODO: This should be also generalized to semilinear maps, but one has to define a new type where `R`
-acts on `E` normally while `R` acts on `F` through `σ`.
+  TODO: This should be also generalized to semilinear maps, but one has to define a new type where
+  `R` acts on `E` normally while `R` acts on `F` through `σ`.
 
 Partially defined maps are currently used in `Mathlib` to prove the Hahn-Banach theorem
 and its variations. Namely, `LinearPMap.sSup` implies that every chain of `LinearPMap`s
@@ -140,6 +142,7 @@ variable {f : E →ₛₗ.[σ] F}
 theorem ker_eq_bot' : f.ker = ⊥ ↔ ∀ x, f x = 0 → x = 0 := by
   simp [ker, ← LinearMap.le_ker_iff_map, LinearMap.ker_eq_bot']
 
+@[grind _=_]
 theorem ker_eq_bot : f.ker = ⊥ ↔ Function.Injective f := by
   simp [ker, ← LinearMap.le_ker_iff_map, LinearMap.ker_eq_bot]
 
@@ -384,8 +387,7 @@ theorem sup_h_of_disjoint (f g : E →ₛₗ.[σ] F) (h : Disjoint f.domain g.do
   have hx : x = 0 := Subtype.ext (hxy.trans <| congr_arg _ hy)
   simp [*]
 
-/-! ### Algebraic operations -/
-
+/-! ## Algebraic operations -/
 
 section Zero
 
@@ -395,7 +397,7 @@ instance instZero : Zero (E →ₛₗ.[σ] F) := ⟨⊤, 0⟩
 theorem zero_domain : (0 : E →ₛₗ.[σ] F).domain = ⊤ := rfl
 
 @[simp, grind .]
-theorem zero_apply (x : (⊤ : Submodule R E)) : (0 : E →ₛₗ.[σ] F) x = 0 := rfl
+protected theorem zero_apply (x : (⊤ : Submodule R E)) : (0 : E →ₛₗ.[σ] F) x = 0 := rfl
 
 @[simp, grind .]
 theorem ker_zero : (0 : E →ₛₗ.[σ] F).ker = ⊤ := by
@@ -428,7 +430,7 @@ instance instSMul : SMul M (E →ₛₗ.[σ] F) :=
 theorem smul_domain (a : M) (f : E →ₛₗ.[σ] F) : (a • f).domain = f.domain :=
   rfl
 
-theorem smul_apply (a : M) (f : E →ₛₗ.[σ] F) (x : (a • f).domain) : (a • f) x = a • f x :=
+protected theorem smul_apply (a : M) (f : E →ₛₗ.[σ] F) (x : (a • f).domain) : (a • f) x = a • f x :=
   rfl
 
 @[simp]
@@ -454,7 +456,7 @@ instance instNeg : Neg (E →ₛₗ.[σ] F) :=
 theorem neg_domain (f : E →ₛₗ.[σ] F) : (-f).domain = f.domain := rfl
 
 @[simp]
-theorem neg_apply (f : E →ₛₗ.[σ] F) (x) : (-f) x = -f x :=
+protected theorem neg_apply (f : E →ₛₗ.[σ] F) (x) : (-f) x = -f x :=
   rfl
 
 @[simp]
@@ -466,7 +468,7 @@ instance instInvolutiveNeg : InvolutiveNeg (E →ₛₗ.[σ] F) :=
   ⟨fun f => by
     ext x y hxy
     · rfl
-    · simp only [neg_apply, neg_neg]⟩
+    · simp⟩
 
 section Add
 
@@ -478,24 +480,24 @@ instance instAdd : Add (E →ₛₗ.[σ] F) :=
 
 theorem add_domain (f g : E →ₛₗ.[σ] F) : (f + g).domain = f.domain ⊓ g.domain := rfl
 
-theorem add_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
+protected theorem add_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
     (f + g) x = f ⟨x, x.prop.1⟩ + g ⟨x, x.prop.2⟩ := rfl
 
 instance instAddSemigroup : AddSemigroup (E →ₛₗ.[σ] F) :=
   ⟨fun f g h => by
     ext x y hxy
     · simp only [add_domain, inf_assoc]
-    · simp only [add_apply, add_assoc]⟩
+    · simp [LinearPMap.add_apply, add_assoc]⟩
 
 instance instAddZeroClass : AddZeroClass (E →ₛₗ.[σ] F) where
   zero_add := fun f => by
     ext x y hxy
     · simp [add_domain]
-    · simp [add_apply]
+    · simp [LinearPMap.add_apply]
   add_zero := fun f => by
     ext x y hxy
     · simp [add_domain]
-    · simp [add_apply]
+    · simp [LinearPMap.add_apply]
 
 instance instAddMonoid : AddMonoid (E →ₛₗ.[σ] F) where
   zero_add f := by
@@ -508,7 +510,7 @@ instance instAddCommMonoid : AddCommMonoid (E →ₛₗ.[σ] F) :=
   ⟨fun f g => by
     ext x y hxy
     · simp only [add_domain, inf_comm]
-    · simp only [add_apply, add_comm]⟩
+    · simp [LinearPMap.add_apply, add_comm]⟩
 
 end Add
 
@@ -523,7 +525,7 @@ instance instVAdd : VAdd (E →ₛₗ[σ] F) (E →ₛₗ.[σ] F) :=
 theorem vadd_domain (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) : (f +ᵥ g).domain = g.domain :=
   rfl
 
-theorem vadd_apply (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) (x : (f +ᵥ g).domain) :
+protected theorem vadd_apply (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) (x : (f +ᵥ g).domain) :
     (f +ᵥ g) x = f x + g x :=
   rfl
 
@@ -548,7 +550,7 @@ instance instSub : Sub (E →ₛₗ.[σ] F) :=
 
 theorem sub_domain (f g : E →ₛₗ.[σ] F) : (f - g).domain = f.domain ⊓ g.domain := rfl
 
-theorem sub_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
+protected theorem sub_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
     (f - g) x = f ⟨x, x.prop.1⟩ - g ⟨x, x.prop.2⟩ := rfl
 
 instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) where
@@ -556,22 +558,22 @@ instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) 
   sub_eq_add_neg f g := by
     ext x _ h
     · rfl
-    simp [sub_apply, add_apply, neg_apply, ← sub_eq_add_neg]
+    simp [LinearPMap.sub_apply, LinearPMap.add_apply, LinearPMap.neg_apply, ← sub_eq_add_neg]
   neg_neg := neg_neg
   neg_add_rev f g := by
     ext x _ h
     · simp [add_domain, neg_domain, And.comm]
-    simp [add_apply, neg_apply, ← sub_eq_add_neg]
+    simp [LinearPMap.add_apply, LinearPMap.neg_apply, ← sub_eq_add_neg]
   neg_eq_of_add f g h' := by
     ext x hf hg
     · have : (0 : E →ₛₗ.[σ] F).domain = ⊤ := zero_domain
       simp only [← h', add_domain, inf_eq_top_iff] at this
       rw [neg_domain, this.1, this.2]
-    simp only [neg_domain, neg_apply, neg_eq_iff_add_eq_zero]
+    simp only [neg_domain, LinearPMap.neg_apply, neg_eq_iff_add_eq_zero]
     rw [ext_iff] at h'
     rcases h' with ⟨hdom, h'⟩
     rw [zero_domain] at hdom
-    simp only [hdom, zero_domain, mem_top, zero_apply, forall_true_left] at h'
+    simp only [hdom, zero_domain, mem_top, forall_true_left] at h'
     apply h'
   zsmul := zsmulRec
 
@@ -700,11 +702,22 @@ protected theorem sSup_apply {c : Set (E →ₛₗ.[σ] F)} (hc : DirectedOn (·
   apply (Classical.choose_spec (sSup_aux c hc) hl).2
   rfl
 
+variable {f : E →ₛₗ.[σ] F}
+
+variable (f) in
+/-- If `f : E →ₛₗ.[σ] F` satisfies `f.domain = ⊤` then it defines a linear map. -/
+def toLinearMap (hf : f.domain = ⊤ := by grind) : E →ₛₗ[σ] F :=
+  f.toFun.comp (LinearEquiv.ofTop f.domain hf).symm.toLinearMap
+
+theorem toLinearMap_apply_eq (hf : f.domain = ⊤ := by grind) {x : E} :
+    f.toLinearMap hf x = f ⟨x, by grind [mem_top]⟩ := by rfl
+
 end LinearPMap
 
 namespace LinearMap
 
 /-- Restrict a linear map to a submodule, reinterpreting the result as a `LinearPMap`. -/
+@[implicit_reducible]
 def toPMap (f : E →ₛₗ[σ] F) (p : Submodule R E) : E →ₛₗ.[σ] F :=
   ⟨p, f.comp p.subtype⟩
 
@@ -736,6 +749,23 @@ theorem compPMap_apply (g : F →ₛₗ[τ] G) (f : E →ₛₗ.[σ] F) (x) :
 end LinearMap
 
 namespace LinearPMap
+
+open Classical in
+/-- Composition of a `LinearPMap` with a `LinearMap`.
+
+The composition is well-defined if the range of the `LinearMap` is
+contained in the domain of the `LinearPMap`.
+Otherwise it takes the junk value `0`. -/
+noncomputable def compLinearMap [Module R F] [Module R G] (f : F →ₗ.[R] G) (g : E →ₗ[R] F) :
+    E →ₗ[R] G :=
+  if hgf : LinearMap.range g ≤ f.domain then f.toFun.comp (g.codRestrict f.domain
+    (fun x ↦ hgf (LinearMap.mem_range_self g x))) else 0
+
+theorem compLinearMap_apply [Module R F] [Module R G] {f : F →ₗ.[R] G} {g : E →ₗ[R] F}
+    (hgf : LinearMap.range g ≤ f.domain) (x : E) :
+    f.compLinearMap g x = f ⟨g x, hgf (LinearMap.mem_range_self g x)⟩ := by
+  simp [compLinearMap, hgf]
+  congr
 
 /-- Restrict codomain of a `LinearPMap` -/
 def codRestrict (f : E →ₛₗ.[σ] F) (p : Submodule S F) (H : ∀ x, f x ∈ p) : E →ₛₗ.[σ] p where
@@ -783,8 +813,7 @@ theorem domRestrict_apply {f : E →ₛₗ.[σ] F} {S : Submodule R E} ⦃x : �
 theorem domRestrict_le {f : E →ₛₗ.[σ] F} {S : Submodule R E} : f.domRestrict S ≤ f :=
   ⟨by simp, fun _ _ hxy => domRestrict_apply hxy⟩
 
-/-! ### Graph -/
-
+/-! ## Graph -/
 
 section Graph
 
@@ -810,7 +839,7 @@ theorem graph_map_fst_eq_domain [Module R F] (f : E →ₗ.[R] F) :
   simp only [Submodule.mem_map, mem_graph_iff, Subtype.exists, exists_and_left, exists_eq_left,
     LinearMap.fst_apply, Prod.exists, exists_and_right, exists_eq_right]
   constructor <;> intro h
-  · rcases h with ⟨x, hx, _⟩
+  · rcases h with ⟨x, hx, -⟩
     exact hx
   · use f ⟨x, h⟩
     simp only [h, exists_const]
@@ -969,9 +998,11 @@ theorem valFromGraph_mem {g : Submodule R (E × F)}
     (ha : a ∈ g.map (LinearMap.fst R E F)) : (a, valFromGraph hg ha) ∈ g :=
   (ExistsUnique.exists (existsUnique_from_graph @hg ha)).choose_spec
 
-/-- Define a `LinearMap` from its graph.
+/--
+Define a `LinearMap` from its graph.
 
-Helper definition for `LinearPMap`. -/
+Helper definition for `LinearPMap`.
+-/
 noncomputable def toLinearPMapAux (g : Submodule R (E × F))
     (hg : ∀ (x : E × F) (_hx : x ∈ g) (_hx' : x.fst = 0), x.snd = 0) :
     g.map (LinearMap.fst R E F) →ₗ[R] F where
@@ -990,10 +1021,12 @@ noncomputable def toLinearPMapAux (g : Submodule R (E × F))
     exact (existsUnique_from_graph @hg hsmul).unique hav hav'
 
 open scoped Classical in
-/-- Define a `LinearPMap` from its graph.
+/--
+Define a `LinearPMap` from its graph.
 
 In the case that the submodule is not a graph of a `LinearPMap` then the underlying linear map
-is just the zero map. -/
+is just the zero map.
+-/
 noncomputable def toLinearPMap (g : Submodule R (E × F)) : E →ₗ.[R] F where
   domain := g.map (LinearMap.fst R E F)
   toFun := if hg : ∀ (x : E × F) (_hx : x ∈ g) (_hx' : x.fst = 0), x.snd = 0 then
@@ -1058,13 +1091,17 @@ noncomputable def inverse (f : E →ₗ.[R] F) : F →ₗ.[R] E :=
 
 variable {f : E →ₗ.[R] F}
 
+section injective
+
 theorem inverse_domain : f.inverse.domain = f.toFun.range := by
   rw [inverse, Submodule.toLinearPMap_domain, ← graph_map_snd_eq_range,
     ← LinearEquiv.fst_comp_prodComm, Submodule.map_comp]
 
-/-- The graph of the inverse generates a `LinearPMap`.
+/--
+The graph of the inverse generates a `LinearPMap`.
 
-This should not be used directly, all properties about the inverse follow from `inverse_graph`. -/
+This should not be used directly, all properties about the inverse follow from `inverse_graph`.
+-/
 private theorem mem_inverse_graph_snd_eq_zero (hf : f.ker = ⊥) (x : F × E)
     (hv : x ∈ f.graph.map (LinearEquiv.prodComm R E F : (E × F) →ₗ[R] (F × E)))
     (hv' : x.fst = 0) : x.snd = 0 := by
@@ -1080,16 +1117,102 @@ theorem inverse_graph (hf : f.ker = ⊥) :
     f.inverse.graph = f.graph.map (LinearEquiv.prodComm R E F : (E × F) →ₗ[R] (F × E)) := by
   rw [inverse, Submodule.toLinearPMap_graph_eq _ (mem_inverse_graph_snd_eq_zero hf)]
 
+theorem graph_eq_map_graph_inverse (hf : f.ker = ⊥) :
+    f.graph = f.inverse.graph.map (LinearEquiv.prodComm R F E : (F × E) →ₗ[R] (E × F)) := by
+  simp [inverse_graph hf, ← Submodule.map_comp]
+
 theorem inverse_range (hf : f.ker = ⊥) : f.inverse.toFun.range = f.domain := by
   rw [← LinearPMap.graph_map_snd_eq_range, inverse_graph hf, ← Submodule.map_comp]
   exact f.graph_map_fst_eq_domain
 
-theorem mem_inverse_graph (hf : f.ker = ⊥) (x : f.domain) : (f x, (x : E)) ∈ f.inverse.graph := by
-  simp [inverse_graph hf]
+@[grind! .]
+theorem prodMk_mem_inverse_graph (hf : f.ker = ⊥) {x : E} (hx : x ∈ f.domain) :
+    (f ⟨x, hx⟩, x) ∈ f.inverse.graph := by
+  simp [inverse_graph hf, hx]
 
-theorem inverse_apply_eq (hf : f.ker = ⊥) {y : f.inverse.domain} {x : f.domain} (hxy : f x = y) :
-    f.inverse y = x := by
-  grind [mem_inverse_graph]
+@[deprecated (since := "2026-10-01")] alias mem_inverse_graph := prodMk_mem_inverse_graph
+
+@[grind! .]
+theorem prodMk_inverse_mem_graph (hf : f.ker = ⊥) {y : F} (hy : y ∈ f.inverse.domain) :
+    (f.inverse ⟨y, hy⟩, y) ∈ f.graph := by
+  simp [graph_eq_map_graph_inverse hf, hy]
+
+theorem inverse_apply_eq (hf : f.ker = ⊥) {x : E} {y : F} (hy : y ∈ f.inverse.domain)
+    (hx : x ∈ f.domain) (hxy : f ⟨x, hx⟩ = y) :
+    f.inverse ⟨y, hy⟩ = x := by
+  grind
+
+end injective
+
+section bijective
+
+theorem domain_inverse_eq_top_of_surjective (hf : Function.Surjective f) :
+    f.inverse.domain = ⊤ := by
+  rw [inverse_domain, LinearMap.range_eq_top]
+  exact hf
+
+theorem mem_inverse_domain_of_surjective (hf : Function.Surjective f) (y : F) :
+    y ∈ f.inverse.domain := by
+  rw [domain_inverse_eq_top_of_surjective hf]
+  exact Submodule.mem_top
+
+open Classical in
+/-- If `f` is surjective, then the inverse is defined as a linear map. -/
+noncomputable def inverseLM (hf : Function.Surjective f) : F →ₗ[R] E :=
+  f.inverse.toLinearMap (domain_inverse_eq_top_of_surjective hf)
+
+@[grind .]
+theorem inverseLM_apply_eq_inverse_apply (hf : Function.Surjective f) {y : F} :
+    f.inverseLM hf y = f.inverse ⟨y, mem_inverse_domain_of_surjective hf y⟩ := by
+  simp [inverseLM, toLinearMap_apply_eq]
+
+theorem inverseLM_apply_eq (hf : Function.Bijective f) {y : F} {x : E} (hx : x ∈ f.domain)
+    (hxy : f ⟨x, hx⟩ = y) :
+    f.inverseLM hf.2 y = x := by
+  grind [inverse_apply_eq, ker_eq_bot, hf.1]
+
+@[grind _=_]
+theorem range_inverseLM (hf : Function.Bijective f) :
+    (f.inverseLM hf.2).range = f.domain := by
+  simp [inverseLM, toLinearMap, inverse_range (LinearPMap.ker_eq_bot.mpr hf.1)]
+
+theorem inverseLM_apply_mem_domain (hf : Function.Bijective f) (x : F) :
+    f.inverseLM hf.2 x ∈ f.domain := by
+  grind [LinearMap.mem_range_self]
+
+@[grind .]
+theorem prodMk_inverseLM_mem_graph (hf : Function.Bijective f) (y : F) :
+    (f.inverseLM hf.2 y, y) ∈ f.graph := by
+  grind [hf.1]
+
+@[grind! .]
+theorem inverseLM_apply_apply_cancel (hf : Function.Bijective f) (x : F) :
+    f ⟨f.inverseLM hf.2 x, inverseLM_apply_mem_domain hf x⟩ = x := by
+  apply ((image_iff (inverseLM_apply_mem_domain hf x)).mpr ?_).symm
+  grind
+
+@[grind! .]
+theorem apply_inverseLM_apply_cancel (hf : Function.Bijective f) {x' : E} (hx' : x' ∈ f.domain) :
+    f.inverseLM hf.2 (f ⟨x', hx'⟩) = x' := by
+  have : (f ⟨x', hx'⟩, (x' : E)) ∈ f.inverse.graph := by grind [hf.1]
+  rw [← image_iff (mem_inverse_domain_of_surjective hf.2 _)] at this
+  grind
+
+/-- Calculate the difference of inverses of `LinearPMap`s `f` and `g` assuming both are bijective
+and the domain of `g` is contained in the domain of `f`.
+
+Informally, this is expressed as `f⁻¹ - g⁻¹ = f⁻¹ (f - g) g⁻¹`. -/
+theorem inverseLM_sub_inverseLM_eq {g : E →ₗ.[R] F} (hf : Function.Bijective f)
+    (hg : Function.Bijective g) (hfg : g.domain ≤ f.domain) :
+    f.inverseLM hf.2 - g.inverseLM hg.2 =
+      f.inverseLM hf.2 ∘ₗ ((g - f).compLinearMap (g.inverseLM hg.2)) := by
+  ext x
+  simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply]
+  rw [compLinearMap_apply (by simpa [sub_domain, range_inverseLM hg] using hfg),
+    LinearPMap.sub_apply]
+  grind
+
+end bijective
 
 end inverse
 

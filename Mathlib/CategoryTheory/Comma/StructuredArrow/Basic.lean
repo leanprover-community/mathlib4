@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import Mathlib.CategoryTheory.PUnit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of "structured arrows"
 
@@ -24,7 +21,6 @@ We prove that `𝟙 (T.obj Y)` is the initial object in `T`-structured objects w
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -150,7 +146,7 @@ theorem id_right (X : StructuredArrow S T) : (𝟙 X : X ⟶ X).right = 𝟙 X.r
 theorem eqToHom_right {X Y : StructuredArrow S T} (h : X = Y) :
     (eqToHom h).right = eqToHom (by rw [h]) := by
   subst h
-  simp only [eqToHom_refl, id_right]
+  simp
 
 @[to_dual (attr := simp)]
 theorem left_eq_id {X Y : StructuredArrow S T} (f : X ⟶ Y) : f.left = 𝟙 X.left := rfl
@@ -277,6 +273,13 @@ def eta (f : StructuredArrow S T) : f ≅ mk f.hom :=
 lemma mk_surjective (f : StructuredArrow S T) :
     ∃ (Y : C) (g : S ⟶ T.obj Y), f = mk g :=
   ⟨_, _, eq_mk f⟩
+
+@[simp, grind =]
+lemma _root_.CategoryTheory.ObjectProperty.StructuredArrow.hom_comp_right_hom
+    {K : Type*} [Category* K] {P : ObjectProperty K} {X : K}
+    {x y : StructuredArrow X P.ι} (f : x ⟶ y) :
+    x.hom ≫ f.right.hom = y.hom := by
+  simpa using f.w
 
 /-- A morphism between source objects `S ⟶ S'`
 contravariantly induces a functor between structured arrows,
@@ -564,7 +567,7 @@ variable {T T' T'' : D} {Y Y' Y'' : C} {S S' : C ⥤ D}
 theorem eqToHom_left {X Y : CostructuredArrow S T} (h : X = Y) :
     (eqToHom h).left = eqToHom (by rw [h]) := by
   subst h
-  simp only [eqToHom_refl, id_left]
+  simp
 
 /-- To construct an isomorphism of costructured arrows,
 we need an isomorphism of the objects underlying the source,
@@ -586,6 +589,13 @@ theorem obj_ext (x y : CostructuredArrow S T) (hl : x.left = y.left)
 @[simps! hom_left inv_left]
 def eta (f : CostructuredArrow S T) : f ≅ mk f.hom :=
   isoMk (Iso.refl _)
+
+@[simp, grind =]
+lemma _root_.CategoryTheory.ObjectProperty.CostructuredArrow.left_hom_comp_hom
+    {K : Type*} [Category* K] {P : ObjectProperty K} {X : K}
+    {x y : CostructuredArrow P.ι X} (f : x ⟶ y) :
+    f.left.hom ≫ y.hom = x.hom := by
+  simpa using f.w
 
 open CategoryTheory.Limits
 
@@ -689,7 +699,7 @@ the obvious triangles involving all `F.map (G.map g)` commute.
 
 This is of course the same as providing a cone over `F ⋙ G` with cone point `X`, see
 `Functor.toStructuredArrowIsoToStructuredArrow`. -/
-@[to_dual (attr := simps) (reorder := X F)
+@[to_dual (attr := simps, implicit_reducible) (reorder := X F)
 /-- Given `F : C ⥤ D` and `X : D`, to upgrade a functor `G : E ⥤ C` to a functor
 `E ⥤ CostructuredArrow F X`, it suffices to provide maps `F.obj (G.obj Y) ⟶ X` for all `Y`
 making the obvious triangles involving all `F.map (G.map g)` commute.

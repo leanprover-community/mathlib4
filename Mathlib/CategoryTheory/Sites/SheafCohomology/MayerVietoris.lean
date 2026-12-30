@@ -31,7 +31,7 @@ open Category Opposite Limits Abelian
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type v)] [HasSheafify J AddCommGrpCat.{v}]
-  [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
+  [HasExt.{w, max u v, max u (v + 1)} (Sheaf J AddCommGrpCat.{v})]
 
 namespace GrothendieckTopology.MayerVietorisSquare
 
@@ -136,7 +136,7 @@ noncomputable def sequenceIso : S.sequence F n₀ n₁ h ≅
     (by ext; symm; apply mk₀_f_comp_biprodAddEquiv_symm_biprodIsoProd_hom)
 
 lemma sequence_exact : (S.sequence F n₀ n₁ h).Exact :=
-  exact_of_iso (S.sequenceIso F n₀ n₁ h).symm (Ext.contravariantSequence_exact _ _ _ _ _)
+  exact_of_iso (S.sequenceIso F n₀ n₁ h).symm (Ext.contravariantSequence_exact ..)
 
 @[reassoc (attr := simp)]
 lemma δ_toBiprod : S.δ F n₀ n₁ h ≫ S.toBiprod F n₁ = 0 :=

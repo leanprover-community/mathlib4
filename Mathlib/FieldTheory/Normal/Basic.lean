@@ -10,9 +10,6 @@ public import Mathlib.FieldTheory.Minpoly.Finite
 public import Mathlib.FieldTheory.SplittingField.Construction
 public import Mathlib.GroupTheory.Solvable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normal field extensions
 
@@ -27,7 +24,6 @@ is the same as being a splitting field (`Normal.of_isSplittingField` and
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -77,9 +73,9 @@ theorem Normal.of_isSplittingField (p : F[X]) [hFEp : IsSplittingField F E p] : 
   · obtain ⟨hL1, hL2⟩ := hL
     let j : E →ₐ[F] L := IsSplittingField.lift E p hL1
     rw [← j.comp_algebraMap, ← Polynomial.map_map] at hL2
-    refine ⟨hx, Splits.of_splits_map (j : E →+* L) hL2 fun a ha ↦ ?_⟩
+    refine ⟨hx, Splits.of_splits_map j.toRingHom hL2 fun a ha ↦ ?_⟩
     rw [Polynomial.map_map, j.comp_algebraMap] at ha
-    let : Algebra F⟮x⟯ L := ((algHomAdjoinIntegralEquiv F hx).symm ⟨a, ha⟩).toRingHom.toAlgebra
+    let : Algebra F⟮x⟯ L := ((algHomAdjoinIntegralEquiv F hx).symm ⟨a, ha⟩).toAlgebra
     let j' : E →ₐ[F⟮x⟯] L := IsSplittingField.lift E (p.map (algebraMap F F⟮x⟯)) ?_
     · change a ∈ j.range
       rw [← IsSplittingField.adjoin_rootSet_eq_range E p j,
@@ -99,7 +95,7 @@ namespace IntermediateField
 instance normal_iSup {ι : Type*} (t : ι → IntermediateField F K) [h : ∀ i, Normal F (t i)] :
     Normal F (⨆ i, t i : IntermediateField F K) := by
   refine { toIsAlgebraic := isAlgebraic_iSup fun i => (h i).toIsAlgebraic, splits' := fun x => ?_ }
-  obtain ⟨s, hx⟩ := exists_finset_of_mem_supr'' (fun i => (h i).toIsAlgebraic) x.property
+  obtain ⟨s, hx⟩ := exists_finset_of_mem_iSup'' (fun i => (h i).toIsAlgebraic) x.property
   let E : IntermediateField F K := ⨆ i ∈ s, adjoin F ((minpoly F (i.2 :)).rootSet K)
   have hF : Normal F E := by
     have : IsSplittingField F E (∏ i ∈ s, minpoly F i.snd) := by
@@ -191,10 +187,10 @@ variable (E : Type*) [Field E] [Algebra F E] [Algebra K₁ E] [Algebra K₂ E] [
 @[stacks 0BME "Part 2"]
 noncomputable def AlgHom.liftNormal [h : Normal F E] : E →ₐ[F] E :=
   @AlgHom.restrictScalars F K₁ E E _ _ _ _ _ _
-      ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toRingHom.toAlgebra _ _ _ _ <|
+      ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toAlgebra _ _ _ _ <|
     Nonempty.some <|
       @IntermediateField.nonempty_algHom_of_adjoin_splits _ _ _ _ _ _ _
-        ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toRingHom.toAlgebra _
+        ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toAlgebra _
         (fun x _ ↦ ⟨(h.out x).1.tower_top,
           @IsIntegral.minpoly_splits_tower_top F K₁ E E _ _ _ _ _ _ _ _ x
             (RingHom.toAlgebra _) _ _ (h.out x).1 (h.out x).2⟩)
@@ -204,7 +200,7 @@ noncomputable def AlgHom.liftNormal [h : Normal F E] : E →ₐ[F] E :=
 theorem AlgHom.liftNormal_commutes [Normal F E] (x : K₁) :
     ϕ.liftNormal E (algebraMap K₁ E x) = algebraMap K₂ E (ϕ x) :=
   -- We have to specify one `Algebra` instance by unification, not synthesis.
-  @AlgHom.commutes K₁ E E _ _ _ _ (_) _ _
+  @AlgHom.commutes K₁ E E ..
 
 @[simp]
 theorem AlgHom.restrict_liftNormal (ϕ : K₁ →ₐ[F] K₁) [Normal F K₁] [Normal F E] :
@@ -268,8 +264,9 @@ open AlgEquiv IntermediateField
 
 /-- If `x : L` is a root of `minpoly K y`, then we can find `(σ : Gal(L/K))` with `σ x = y`.
   That is, `x` and `y` are Galois conjugates. -/
-theorem exists_algEquiv_of_root [Normal K L] {x y : L} (hy : IsAlgebraic K y)
+theorem exists_algEquiv_of_root [Normal K L] {x y : L}
     (h_ev : (Polynomial.aeval x) (minpoly K y) = 0) : ∃ σ : Gal(L/K), σ x = y := by
+  have hy : IsAlgebraic K y :=  Algebra.IsAlgebraic.isAlgebraic y
   have hx : IsAlgebraic K x := ⟨minpoly K y, ne_zero hy.isIntegral, h_ev⟩
   set f : K⟮x⟯ ≃ₐ[K] K⟮y⟯ := algEquiv hx (eq_of_root hy h_ev)
   have hxy : (liftNormal f L) ((algebraMap (↥K⟮x⟯) L) (AdjoinSimple.gen K x)) = y := by
@@ -278,9 +275,9 @@ theorem exists_algEquiv_of_root [Normal K L] {x y : L} (hy : IsAlgebraic K y)
 
 /-- If `x : L` is a root of `minpoly K y`, then we can find `(σ : Gal(L/K))` with `σ y = x`.
   That is, `x` and `y` are Galois conjugates. -/
-theorem exists_algEquiv_of_root' [Normal K L] {x y : L} (hy : IsAlgebraic K y)
+theorem exists_algEquiv_of_root' [Normal K L] {x y : L}
     (h_ev : (Polynomial.aeval x) (minpoly K y) = 0) : ∃ σ : Gal(L/K), σ y = x := by
-  obtain ⟨σ, hσ⟩ := exists_algEquiv_of_root hy h_ev
+  obtain ⟨σ, hσ⟩ := exists_algEquiv_of_root h_ev
   use σ.symm
   rw [← hσ, symm_apply_apply]
 

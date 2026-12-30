@@ -15,20 +15,19 @@ In this file we construct the transfer homomorphism.
 
 ## Main definitions
 
-- `diff ϕ S T` : The difference of two left transversals `S` and `T` under the homomorphism `ϕ`.
-- `transfer ϕ` : The transfer homomorphism induced by `ϕ`.
-- `transferCenterPow`: The transfer homomorphism `G →* center G`.
+* `diff ϕ S T` : The difference of two left transversals `S` and `T` under the homomorphism `ϕ`.
+* `transfer ϕ` : The transfer homomorphism induced by `ϕ`.
+* `transferCenterPow`: The transfer homomorphism `G →* center G`.
 
 ## Main results
 
-- `transferCenterPow_apply`:
+* `transferCenterPow_apply`:
   The transfer homomorphism `G →* center G` is given by `g ↦ g ^ (center G).index`.
-- `ker_transferSylow_isComplement'`: Burnside's transfer (or normal `p`-complement) theorem:
+* `ker_transferSylow_isComplement'`: Burnside's transfer (or normal `p`-complement) theorem:
   If `hP : N(P) ≤ C(P)`, then `(transfer P hP).ker` is a normal `p`-complement.
 -/
 
 @[expose] public noncomputable section
-
 
 variable {G : Type*} [Group G] {H : Subgroup G} {A : Type*} [CommGroup A] (ϕ : H →* A)
 
@@ -277,7 +276,7 @@ theorem transferSylow_domRestrict_eq_pow : ⇑((transferSylow P hP).domRestrict 
 @[deprecated (since := "2026-07-19")]
 alias transferSylow_restrict_eq_pow := transferSylow_domRestrict_eq_pow
 
-/-- **Burnside's normal p-complement theorem**: If `N(P) ≤ C(P)`, then `P` has a normal
+/-- *Burnside's normal p-complement theorem*: If `N(P) ≤ C(P)`, then `P` has a normal
 complement. -/
 theorem ker_transferSylow_isComplement' : IsComplement' (transferSylow P hP).ker P := by
   have hf : Function.Bijective ((transferSylow P hP).domRestrict (P : Subgroup G)) :=

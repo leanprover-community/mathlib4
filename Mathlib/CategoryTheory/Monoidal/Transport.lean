@@ -25,7 +25,6 @@ with respect to the new monoidal structure on `D`.
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 open CategoryTheory
@@ -85,7 +84,7 @@ def induced [MonoidalCategoryStruct D] (F : D ⥤ C) [F.Faithful]
     MonoidalCategory.{v₂} D where
   tensorHom_def {X₁ Y₁ X₂ Y₂} f g := F.map_injective <| by
     rw [fData.tensorHom_eq, Functor.map_comp, fData.whiskerRight_eq, fData.whiskerLeft_eq]
-    simp only [tensorHom_def, assoc, Iso.hom_inv_id_assoc]
+    simp [tensorHom_def]
   id_tensorHom_id X₁ X₂ := F.map_injective <| by cases fData; cat_disch
   tensorHom_comp_tensorHom f₁ f₂ g₁ g₂ := F.map_injective <| by cases fData; cat_disch
   whiskerLeft_id X Y := F.map_injective <| by simp [fData.whiskerLeft_eq]
@@ -151,8 +150,8 @@ def transportStruct (e : C ≌ D) : MonoidalCategoryStruct.{v₂} D where
     e.functor.mapIso ((whiskerLeftIso _ (e.unitIso.app _).symm) ≪≫ ρ_ (e.inverse.obj X)) ≪≫
       e.counitIso.app _
 
-#adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12244
-the fields `whiskerLeft_eq` and following were all filled by the `cat_disch` auto_param. -/
+#adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12244`
+the fields `whiskerLeft_eq` and following were all filled by the `cat_disch` `auto_param`. -/
 attribute [local simp] transportStruct in
 /-- Transport a monoidal structure along an equivalence of (plain) categories.
 -/

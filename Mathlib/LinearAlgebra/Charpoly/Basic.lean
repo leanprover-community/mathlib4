@@ -22,7 +22,6 @@ in any basis is in `LinearAlgebra/Charpoly/ToMatrix`.
 
 @[expose] public section
 
-
 universe u v w
 
 open Matrix Polynomial
@@ -79,7 +78,7 @@ end Coeff
 
 section CayleyHamilton
 
-/-- The **Cayley-Hamilton Theorem**, that the characteristic polynomial of a linear map, applied
+/-- The *Cayley-Hamilton Theorem*, that the characteristic polynomial of a linear map, applied
 to the linear map itself, is zero.
 
 See `Matrix.aeval_self_charpoly` for the equivalent statement about matrices. -/

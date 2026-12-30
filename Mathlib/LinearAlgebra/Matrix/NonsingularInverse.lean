@@ -45,7 +45,7 @@ The rest of the results in the file are then about `A⁻¹`
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix
+* {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
 
 ## Tags
 
@@ -53,7 +53,6 @@ matrix inverse, cramer, cramer's rule, adjugate
 -/
 
 @[expose] public section
-
 
 namespace Matrix
 
@@ -65,7 +64,6 @@ open Matrix Equiv Equiv.Perm Finset
 open scoped Ring
 
 /-! ### Matrices are `Invertible` iff their determinants are -/
-
 
 section Invertible
 
@@ -131,7 +129,6 @@ theorem isUnits_det_units (A : (Matrix n n α)ˣ) : IsUnit (A : Matrix n n α).d
 
 /-! #### Variants of the statements above with `IsUnit` -/
 
-
 theorem isUnit_det_of_invertible [Invertible A] : IsUnit A.det :=
   @isUnit_of_invertible _ _ _ (detInvertibleOfInvertible A)
 
@@ -162,7 +159,6 @@ theorem isUnit_det_transpose (h : IsUnit A.det) : IsUnit Aᵀ.det := by
 
 /-! ### A noncomputable `Inv` instance  -/
 
-
 /-- The inverse of a square matrix, when it is invertible (and zero otherwise). -/
 noncomputable instance inv : Inv (Matrix n n α) :=
   ⟨fun A => A.det⁻¹ʳ • A.adjugate⟩
@@ -186,7 +182,6 @@ theorem invOf_eq_nonsing_inv [Invertible A] : ⅟A = A⁻¹ := by
 nonsingular inverse. -/
 @[simp, norm_cast]
 theorem coe_units_inv (A : (Matrix n n α)ˣ) : ↑A⁻¹ = (A⁻¹ : Matrix n n α) := by
-  let := A.invertible
   rw [← invOf_eq_nonsing_inv, invOf_units]
 
 /-- The nonsingular inverse is the same as the general `Ring.inverse`. -/
@@ -298,7 +293,7 @@ lemma IsSymm.inv {A : Matrix n n α} (hA : A.IsSymm) : A⁻¹.IsSymm :=
 end Inv
 
 section InjectiveMul
-variable [Fintype n] [Fintype m] [DecidableEq m] [CommRing α]
+variable [Fintype n] [Fintype m] [DecidableEq m] [Semiring α]
 
 lemma mul_left_injective_of_inv (A : Matrix m n α) (B : Matrix n m α) (h : A * B = 1) :
     Function.Injective (fun x : Matrix l m α => x * A) := fun _ _ g => by
@@ -587,7 +582,8 @@ theorem inv_diagonal (v : n → α) : (diagonal v)⁻¹ = diagonal v⁻¹ʳ := b
 
 end Diagonal
 
-/-- The inverse of a 1×1 or 0×0 matrix is always diagonal.
+/--
+The inverse of a 1×1 or 0×0 matrix is always diagonal.
 
 While we could write this as `of fun _ _ => (A default default)⁻¹ʳ` on the RHS, this is
 less useful because:
@@ -610,7 +606,7 @@ section Woodbury
 variable [Fintype m] [DecidableEq m]
 variable (A : Matrix n n α) (U : Matrix n m α) (C : Matrix m m α) (V : Matrix m n α)
 
-/-- The **Woodbury Identity** (`⁻¹` version).
+/-- The *Woodbury Identity* (`⁻¹` version).
 
 See `add_mul_mul_inv_eq_sub'` for the binomial inverse theorem. -/
 theorem add_mul_mul_inv_eq_sub (hA : IsUnit A) (hC : IsUnit C) (hAC : IsUnit (C⁻¹ + V * A⁻¹ * U)) :
@@ -623,7 +619,7 @@ theorem add_mul_mul_inv_eq_sub (hA : IsUnit A) (hC : IsUnit C) (hAC : IsUnit (C�
   simp only [← invOf_eq_nonsing_inv]
   apply invOf_add_mul_mul
 
-/-- The **binomial inverse theorem** (variant of the Woodbury identity). -/
+/-- The *binomial inverse theorem* (variant of the Woodbury identity). -/
 theorem add_mul_mul_inv_eq_sub' (hA : IsUnit A) (h : IsUnit (C + C * V * A⁻¹ * U * C)) :
     (A + U * C * V)⁻¹ = A⁻¹ - A⁻¹ * U * C * (C + C * V * A⁻¹ * U * C)⁻¹ * C * V * A⁻¹ := by
   obtain ⟨_⟩ := hA.nonempty_invertible
@@ -663,14 +659,14 @@ theorem list_prod_inv_reverse : ∀ l : List (Matrix n n α), l.prod⁻¹ = (l.r
     rw [List.reverse_cons', List.map_concat, List.prod_concat, List.prod_cons,
       mul_inv_rev, list_prod_inv_reverse Xs]
 
-/-- One form of **Cramer's rule**. See `Matrix.mulVec_cramer` for a stronger form. -/
+/-- One form of *Cramer's rule*. See `Matrix.mulVec_cramer` for a stronger form. -/
 @[simp]
 theorem det_smul_inv_mulVec_eq_cramer (A : Matrix n n α) (b : n → α) (h : IsUnit A.det) :
     A.det • A⁻¹ *ᵥ b = cramer A b := by
   rw [cramer_eq_adjugate_mulVec, A.nonsing_inv_apply h, ← smul_mulVec, smul_smul,
     h.mul_val_inv, one_smul]
 
-/-- One form of **Cramer's rule**. See `Matrix.mulVec_cramer` for a stronger form. -/
+/-- One form of *Cramer's rule*. See `Matrix.mulVec_cramer` for a stronger form. -/
 @[simp]
 theorem det_smul_inv_vecMul_eq_cramer_transpose (A : Matrix n n α) (b : n → α) (h : IsUnit A.det) :
     A.det • b ᵥ* A⁻¹ = cramer Aᵀ b := by
@@ -682,7 +678,6 @@ theorem det_smul_inv_vecMul_eq_cramer_transpose (A : Matrix n n α) (b : n → �
 Note that the simp-normal form of `Matrix.reindex` is `Matrix.submatrix`, so we prove most of these
 results about only the latter.
 -/
-
 
 section Submatrix
 
@@ -771,9 +766,7 @@ theorem inv_kronecker [Fintype m] [DecidableEq m]
   · apply inv_eq_right_inv
     rw [← mul_kronecker_mul, ← one_kronecker_one, mul_nonsing_inv _ hA, mul_nonsing_inv _ hB]
 
-
 /-! ### More results about determinants -/
-
 
 section Det
 
@@ -790,7 +783,6 @@ theorem det_conj' {M : Matrix m m α} (h : IsUnit M) (N : Matrix m m α) :
 end Det
 
 /-! ### More results about traces -/
-
 
 section trace
 

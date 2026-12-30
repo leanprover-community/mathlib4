@@ -31,7 +31,6 @@ quotient monoid, isomorphism theorems
 
 @[expose] public section
 
-
 variable (M : Type*) {N : Type*} {P : Type*}
 
 open Function Setoid
@@ -184,7 +183,7 @@ theorem kerLift_range_eq : MonoidHom.mrange (kerLift f) = MonoidHom.mrange f :=
 
 variable (c)
 
-/-- The **first isomorphism theorem for monoids**. -/
+/-- The *first isomorphism theorem for monoids*. -/
 @[to_additive /-- The first isomorphism theorem for `AddMonoid`s. -/]
 noncomputable def quotientKerEquivRange (f : M →* P) : (ker f).Quotient ≃* MonoidHom.mrange f :=
   { Equiv.ofBijective
@@ -222,9 +221,9 @@ noncomputable def quotientKerEquivOfSurjective (f : M →* P) (hf : Surjective f
     (ker f).Quotient ≃* P :=
   quotientKerEquivOfRightInverse _ _ hf.hasRightInverse.choose_spec
 
-/-- If e : M →* N is surjective then (c.comap e).Quotient ≃* c.Quotient with c : Con N -/
-@[to_additive /-- If e : M →* N is surjective then (c.comap e).Quotient ≃* c.Quotient with c :
-AddCon N -/]
+/-- If `f : N →* M` is surjective, then `(c.comap f).Quotient ≃* c.Quotient` for `c : Con M`. -/
+@[to_additive /-- If `f : N →+ M` is surjective, then `(c.comap f).Quotient ≃+ c.Quotient` for
+`c : AddCon M`. -/]
 noncomputable def comapQuotientEquivOfSurj (c : Con M) (f : N →* M) (hf : Function.Surjective f) :
     (Con.comap f f.map_mul c).Quotient ≃* c.Quotient :=
   (Con.congr (.refl _) Con.comap_eq).trans <| Con.quotientKerEquivOfSurjective (c.mk'.comp f) <|
@@ -247,13 +246,13 @@ lemma comapQuotientEquivOfSurj_symm_mk' (c : Con M) (f : N ≃* M) (x : N) :
       (comapQuotientEquivOfSurj c (f : N →* M) f.surjective)) ⟦f x⟧) = ↑x :=
   (MulEquiv.symm_apply_eq (@comapQuotientEquivOfSurj M N _ _ c f _)).mpr rfl
 
-/-- The **second isomorphism theorem for monoids**. -/
+/-- The *second isomorphism theorem for monoids*. -/
 @[to_additive /-- The second isomorphism theorem for `AddMonoid`s. -/]
 noncomputable def comapQuotientEquiv (f : N →* M) :
     (comap f f.map_mul c).Quotient ≃* MonoidHom.mrange (c.mk'.comp f) :=
   (Con.congr (.refl _) comap_eq).trans <| quotientKerEquivRange <| c.mk'.comp f
 
-/-- The **third isomorphism theorem for monoids**. -/
+/-- The *third isomorphism theorem for monoids*. -/
 @[to_additive /-- The third isomorphism theorem for `AddMonoid`s. -/]
 def quotientQuotientEquivQuotient (c d : Con M) (h : c ≤ d) :
     (ker (c.map d h)).Quotient ≃* d.Quotient :=

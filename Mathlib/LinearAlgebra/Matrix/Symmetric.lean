@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Matrix.Block
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric matrices
 
@@ -25,7 +22,6 @@ symm, symmetric, matrix
 -/
 
 @[expose] public section
-
 
 variable {α β n m R : Type*}
 

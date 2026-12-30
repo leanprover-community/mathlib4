@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of monic polynomials
 
@@ -17,7 +14,6 @@ We define `integralNormalization`, which relate arbitrary polynomials to monic o
 -/
 
 @[expose] public section
-
 
 open AddMonoidAlgebra Polynomial
 
@@ -194,8 +190,7 @@ variable [Semiring R] [IsCancelMulZero R]
 @[simp]
 theorem support_integralNormalization {f : R[X]} :
     (integralNormalization f).support = f.support := by
-  nontriviality R using Subsingleton.eq_zero (α := R[X])
-  have : IsDomain R := {}
+  nontriviality R using Subsingleton.eq_zero
   by_cases hf : f = 0; · simp [hf]
   ext i
   refine ⟨fun h => support_integralNormalization_subset h, ?_⟩

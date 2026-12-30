@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral closure of a subring.
 
@@ -25,7 +22,6 @@ Let `R` be a `CommRing` and let `A` be an R-algebra.
 -/
 
 @[expose] public section
-
 
 open Submodule
 

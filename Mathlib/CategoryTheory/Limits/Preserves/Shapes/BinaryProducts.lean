@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preserving binary products
 
@@ -22,7 +19,6 @@ the product of `X` and `Y`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

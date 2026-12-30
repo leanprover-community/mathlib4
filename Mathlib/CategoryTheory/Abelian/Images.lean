@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -24,7 +24,6 @@ is always an isomorphism is an abelian category.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -73,11 +72,13 @@ section Comparison
 
 variable [HasCokernel f] [HasKernel f] [HasKernel (cokernel.π f)] [HasCokernel (kernel.ι f)]
 
-/-- The canonical map from the abelian coimage to the abelian image.
+/--
+The canonical map from the abelian coimage to the abelian image.
 In any abelian category this is an isomorphism.
 
 Conversely, any additive category with kernels and cokernels and
-in which this is always an isomorphism, is abelian. -/
+in which this is always an isomorphism, is abelian.
+-/
 @[stacks 0107, to_dual coimageImageComparison'
 /-- An alternative formulation of the canonical map from the abelian coimage to the abelian image.
 -/]

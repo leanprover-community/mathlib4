@@ -38,7 +38,6 @@ Defined in terms of these we have `C.dFrom i : C.X i ⟶ C.xNext i` and
 
 @[expose] public section
 
-
 universe v u
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
@@ -46,7 +45,8 @@ open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 variable {ι : Type*}
 variable (V : Type u) [Category.{v} V] [HasZeroMorphisms V]
 
-/-- A `HomologicalComplex V c` with a "shape" controlled by `c : ComplexShape ι`
+/--
+A `HomologicalComplex V c` with a "shape" controlled by `c : ComplexShape ι`
 has chain groups `X i` (objects in `V`) indexed by `i : ι`,
 and a differential `d i j` whenever `c.Rel i j`.
 
@@ -112,28 +112,28 @@ lemma XIsoOfEq_hom_comp_XIsoOfEq_hom (K : HomologicalComplex V c) {p₁ p₂ p�
     (h₁₂ : p₁ = p₂) (h₂₃ : p₂ = p₃) :
     (K.XIsoOfEq h₁₂).hom ≫ (K.XIsoOfEq h₂₃).hom = (K.XIsoOfEq (h₁₂.trans h₂₃)).hom := by
   dsimp [XIsoOfEq]
-  simp only [eqToHom_trans]
+  simp
 
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_hom_comp_XIsoOfEq_inv (K : HomologicalComplex V c) {p₁ p₂ p₃ : ι}
     (h₁₂ : p₁ = p₂) (h₃₂ : p₃ = p₂) :
     (K.XIsoOfEq h₁₂).hom ≫ (K.XIsoOfEq h₃₂).inv = (K.XIsoOfEq (h₁₂.trans h₃₂.symm)).hom := by
   dsimp [XIsoOfEq]
-  simp only [eqToHom_trans]
+  simp
 
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_inv_comp_XIsoOfEq_hom (K : HomologicalComplex V c) {p₁ p₂ p₃ : ι}
     (h₂₁ : p₂ = p₁) (h₂₃ : p₂ = p₃) :
     (K.XIsoOfEq h₂₁).inv ≫ (K.XIsoOfEq h₂₃).hom = (K.XIsoOfEq (h₂₁.symm.trans h₂₃)).hom := by
   dsimp [XIsoOfEq]
-  simp only [eqToHom_trans]
+  simp
 
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_inv_comp_XIsoOfEq_inv (K : HomologicalComplex V c) {p₁ p₂ p₃ : ι}
     (h₂₁ : p₂ = p₁) (h₃₂ : p₃ = p₂) :
     (K.XIsoOfEq h₂₁).inv ≫ (K.XIsoOfEq h₃₂).inv = (K.XIsoOfEq (h₃₂.trans h₂₁).symm).hom := by
   dsimp [XIsoOfEq]
-  simp only [eqToHom_trans]
+  simp
 
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_hom_comp_d (K : HomologicalComplex V c) {p₁ p₂ : ι} (h : p₁ = p₂) (p₃ : ι) :
@@ -364,7 +364,7 @@ and so the differentials only differ by an `eqToHom`.
 theorem d_comp_eqToHom {i j j' : ι} (rij : c.Rel i j) (rij' : c.Rel i j') :
     C.d i j' ≫ eqToHom congr(C.X $(c.next_eq rij' rij)) = C.d i j := by
   obtain rfl := c.next_eq rij rij'
-  simp only [eqToHom_refl, comp_id]
+  simp
 
 /-- If `C.d i j` and `C.d i' j` are both allowed, then we must have `i = i'`,
 and so the differentials only differ by an `eqToHom`.
@@ -373,7 +373,7 @@ and so the differentials only differ by an `eqToHom`.
 theorem eqToHom_comp_d {i i' j : ι} (rij : c.Rel i j) (rij' : c.Rel i' j) :
     eqToHom congr(C.X $(c.prev_eq rij rij')) ≫ C.d i' j = C.d i j := by
   obtain rfl := c.prev_eq rij rij'
-  simp only [eqToHom_refl, id_comp]
+  simp
 
 theorem kernel_eq_kernel [HasKernels V] {i j j' : ι} (r : c.Rel i j) (r' : c.Rel i j') :
     kernelSubobject (C.d i j) = kernelSubobject (C.d i j') := by
@@ -497,7 +497,7 @@ abbrev next (f : Hom C₁ C₂) (i : ι) : C₁.xNext i ⟶ C₂.xNext i :=
 theorem next_eq (f : Hom C₁ C₂) {i j : ι} (w : c.Rel i j) :
     f.next i = (C₁.xNextIso w).hom ≫ f.f j ≫ (C₂.xNextIso w).inv := by
   obtain rfl := c.next_eq' w
-  simp only [xNextIso, eqToIso_refl, Iso.refl_hom, Iso.refl_inv, comp_id, id_comp]
+  simp [xNextIso]
 
 @[to_dual (attr := reassoc, elementwise)]
 theorem comm_from (f : Hom C₁ C₂) (i : ι) : f.f i ≫ C₂.dFrom i = C₁.dFrom i ≫ f.next i :=
@@ -564,7 +564,7 @@ abbrev of (X : α → V) (d : ∀ n, X (n + 1) ⟶ X n) (sq : ∀ n, d (n + 1) �
     d_comp_d' := fun i j k hij hjk => by
       dsimp [of.d] at hij hjk ⊢
       subst hij hjk
-      simp only [eqToHom_refl, id_comp, dite_eq_ite, ite_true, sq] }
+      simp [sq] }
 
 variable (X : α → V) (d : ∀ n, X (n + 1) ⟶ X n) (sq : ∀ n, d (n + 1) ≫ d n = 0)
 
@@ -609,7 +609,6 @@ end OfHom
 section Mk
 
 variable {V}
-
 
 variable (X₀ X₁ X₂ : V) (d₀ : X₁ ⟶ X₀) (d₁ : X₂ ⟶ X₁) (s : d₁ ≫ d₀ = 0)
   (succ : ∀ (S : ShortComplex V), Σ' (X₃ : V) (d₂ : X₃ ⟶ S.X₁), d₂ ≫ S.f = 0)
@@ -714,7 +713,8 @@ lemma mk_d (n : ℕ) :
   rw [dite_eq_left (by rfl), eqToHom_refl, id_comp]
   rfl
 
-/-- A simpler inductive constructor for `ℕ`-indexed chain complexes.
+/--
+A simpler inductive constructor for `ℕ`-indexed chain complexes.
 
 You provide explicitly the first differential,
 then a function which takes a differential,
@@ -741,7 +741,6 @@ theorem mk'_X_0 : (mk' X₀ X₁ d₀ succ').X 0 = X₀ :=
 @[to_dual (attr := simp)]
 theorem mk'_X_1 : (mk' X₀ X₁ d₀ succ').X 1 = X₁ :=
   rfl
-
 
 @[to_dual (attr := simp) mk'_d_0_1]
 theorem mk'_d_1_0 : (mk' X₀ X₁ d₀ succ').d 1 0 = d₀ := by
@@ -771,7 +770,7 @@ lemma mk'_congr_succ'_d {X Y : V} (f g : X ⟶ Y) (h : f = g) :
 lemma mk'_d (n : ℕ) :
     (mk' X₀ X₁ d₀ succ').d (n + 2) (n + 1) = (mk'XIso X₀ X₁ d₀ succ' n).hom ≫
       (succ' ((mk' X₀ X₁ d₀ succ').d (n + 1) n)).2.1 := by
-  obtain _ | n := n
+  obtain - | n := n
   · dsimp [mk'XIso, mk']
     rw [mk_d_2_1]
     apply mk'_congr_succ'_d
@@ -792,7 +791,8 @@ variable (P Q : ChainComplex V ℕ) (zero : P.X 0 ⟶ Q.X 0) (one : P.X 1 ⟶ Q.
           f' ≫ Q.d (n + 1) n = P.d (n + 1) n ≫ f),
       Σ' f'' : P.X (n + 2) ⟶ Q.X (n + 2), f'' ≫ Q.d (n + 2) (n + 1) = P.d (n + 2) (n + 1) ≫ p.2.1)
 
-/-- An auxiliary construction for `mkHom`.
+/--
+An auxiliary construction for `mkHom`.
 
 Here we build by induction a family of commutative squares,
 but don't require at the type level that these successive commutative squares actually agree.

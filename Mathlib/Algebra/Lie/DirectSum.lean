@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Ideal
 public import Mathlib.Algebra.Lie.OfAssociative
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Direct sums of Lie algebras and Lie modules
 
@@ -22,7 +19,6 @@ lie algebra, lie module, direct sum
 -/
 
 @[expose] public section
-
 
 universe u v w w₁
 
@@ -39,7 +35,6 @@ section Modules
 /-! The direct sum of Lie modules over a fixed Lie algebra carries a natural Lie module
 structure. -/
 
-
 variable {L : Type w₁} {M : ι → Type w}
 variable [LieRing L] [LieAlgebra R L]
 variable [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
@@ -49,13 +44,13 @@ instance : LieRingModule L (⨁ i, M i) where
   bracket x m := m.mapRange (fun _ m' => ⁅x, m'⁆) fun _ => lie_zero x
   add_lie x y m := by
     ext
-    simp only [mapRange_apply, add_apply, add_lie]
+    simp
   lie_add x m n := by
     ext
-    simp only [mapRange_apply, add_apply, lie_add]
+    simp
   leibniz_lie x y m := by
     ext
-    simp only [mapRange_apply, lie_lie, add_apply, sub_add_cancel]
+    simp
 
 @[simp]
 theorem lie_module_bracket_apply (x : L) (m : ⨁ i, M i) (i : ι) : ⁅x, m⁆ i = ⁅x, m i⁆ :=
@@ -64,10 +59,10 @@ theorem lie_module_bracket_apply (x : L) (m : ⨁ i, M i) (i : ι) : ⁅x, m⁆ 
 instance : LieModule R L (⨁ i, M i) where
   smul_lie t x m := by
     ext
-    simp only [smul_lie, lie_module_bracket_apply, smul_apply]
+    simp [DirectSum.smul_apply]
   lie_smul t x m := by
     ext
-    simp only [lie_smul, lie_module_bracket_apply, smul_apply]
+    simp [DirectSum.smul_apply]
 
 variable (R ι L M)
 
@@ -97,7 +92,6 @@ section Algebras
 
 /-! The direct sum of Lie algebras carries a natural Lie algebra structure. -/
 
-
 variable (L : ι → Type w)
 variable [∀ i, LieRing (L i)] [∀ i, LieAlgebra R (L i)]
 
@@ -106,17 +100,16 @@ instance lieRing : LieRing (⨁ i, L i) :=
     bracket := zipWith (fun _ => fun x y => ⁅x, y⁆) fun _ => lie_zero 0
     add_lie := fun x y z => by
       ext
-      simp only [zipWith_apply, add_apply, add_lie]
+      simp
     lie_add := fun x y z => by
       ext
-      simp only [zipWith_apply, add_apply, lie_add]
+      simp
     lie_self := fun x => by
       ext
-      simp only [zipWith_apply, lie_self, zero_apply]
+      simp
     leibniz_lie := fun x y z => by
       ext
-      simp only [zipWith_apply, add_apply]
-      apply leibniz_lie }
+      simp }
 
 @[simp]
 theorem bracket_apply (x y : ⨁ i, L i) (i : ι) : ⁅x, y⁆ i = ⁅x i, y i⁆ :=
@@ -131,8 +124,8 @@ theorem lie_of_of_ne [DecidableEq ι] {i j : ι} (hij : i ≠ j) (x : L i) (y : 
   ext k
   rw [bracket_apply]
   obtain rfl | hik := Decidable.eq_or_ne k i
-  · rw [of_eq_of_ne _ _ _ hij, lie_zero, zero_apply]
-  · rw [of_eq_of_ne _ _ _ hik, zero_lie, zero_apply]
+  · rw [of_eq_of_ne _ _ _ hij, lie_zero, DirectSum.zero_apply]
+  · rw [of_eq_of_ne _ _ _ hik, zero_lie, DirectSum.zero_apply]
 
 @[simp]
 theorem lie_of [DecidableEq ι] {i j : ι} (x : L i) (y : L j) :
@@ -145,7 +138,7 @@ instance lieAlgebra : LieAlgebra R (⨁ i, L i) :=
   { (inferInstance : Module R _) with
     lie_smul := fun c x y => by
       ext
-      simp only [smul_apply, bracket_apply, lie_smul] }
+      simp [DirectSum.smul_apply] }
 
 variable (R ι)
 

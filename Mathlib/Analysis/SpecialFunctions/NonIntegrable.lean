@@ -22,14 +22,11 @@ latter lemma to prove that the function `fun x => x⁻¹` is integrable on `a..b
 * `not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_punctured`: if `f` tends to infinity
   along `𝓝[≠] c` and `f' = O(g)` along the same filter, then `g` is not interval integrable on any
   nontrivial integral `a..b`, `c ∈ [a, b]`.
-
 * `not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_filter`: a version of
   `not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_punctured` that works for one-sided
   neighborhoods;
-
 * `not_intervalIntegrable_of_sub_inv_isBigO_punctured`: if `1 / (x - c) = O(f)` as `x → c`, `x ≠ c`,
   then `f` is not interval integrable on any nontrivial interval `a..b`, `c ∈ [a, b]`;
-
 * `intervalIntegrable_sub_inv_iff`, `intervalIntegrable_inv_iff`: integrability conditions for
   `(x - c)⁻¹` and `x⁻¹`.
 
@@ -39,7 +36,6 @@ integrable function
 -/
 
 public section
-
 
 open scoped MeasureTheory Topology Interval NNReal ENNReal
 
@@ -92,7 +88,7 @@ theorem not_integrableOn_of_tendsto_norm_atTop_of_deriv_isBigO_filter_aux
     _ = ‖∫ x in Ι c d, deriv f x‖ := norm_integral_eq_norm_integral_uIoc _
     _ ≤ ∫ x in Ι c d, ‖deriv f x‖ := norm_integral_le_integral_norm _
     _ ≤ ∫ x in Ι c d, C * ‖g x‖ :=
-      setIntegral_mono_on hfi.norm.def' (hgi.mono_set hsub') measurableSet_uIoc hg
+      setIntegral_mono_on hfi.norm.def (hgi.mono_set hsub') measurableSet_uIoc hg
     _ ≤ ∫ x in k, C * ‖g x‖ := by
       apply setIntegral_mono_set hgi
         (ae_of_all _ fun x => mul_nonneg hC₀ (norm_nonneg _)) hsub'.eventuallySubset
@@ -160,7 +156,7 @@ theorem not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_within_sdif
 formally, along the filter `𝓝[≠] c`), and `f' = O(g)` along `𝓝[≠] c`, where `f'` is the derivative
 of `f`, then `g` is not interval integrable on any nontrivial interval `a..b` such that
 `c ∈ [a, b]`. -/
-theorem not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_punctured {f : ℝ → E}
+theorem not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_nhdsNE {f : ℝ → E}
     {g : ℝ → F} {a b c : ℝ} (h_deriv : ∀ᶠ x in 𝓝[≠] c, DifferentiableAt ℝ f x)
     (h_infty : Tendsto (fun x => ‖f x‖) (𝓝[≠] c) atTop) (hg : deriv f =O[𝓝[≠] c] g) (hne : a ≠ b)
     (hc : c ∈ [[a, b]]) : ¬IntervalIntegrable g volume a b :=
@@ -168,9 +164,13 @@ theorem not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_punctured {
   not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_within_sdiff_singleton hne hc
     (h_deriv.filter_mono this) (h_infty.mono_left this) (hg.mono this)
 
+@[deprecated (since := "2026-12-19")]
+alias not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_punctured :=
+  not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_nhdsNE
+
 /-- If `f` grows in the punctured neighborhood of `c : ℝ` at least as fast as `1 / (x - c)`,
 then it is not interval integrable on any nontrivial interval `a..b`, `c ∈ [a, b]`. -/
-theorem not_intervalIntegrable_of_sub_inv_isBigO_punctured {f : ℝ → F} {a b c : ℝ}
+theorem not_intervalIntegrable_of_sub_inv_isBigO_nhdsNE {f : ℝ → F} {a b c : ℝ}
     (hf : (fun x => (x - c)⁻¹) =O[𝓝[≠] c] f) (hne : a ≠ b) (hc : c ∈ [[a, b]]) :
     ¬IntervalIntegrable f volume a b := by
   have A : ∀ᶠ x in 𝓝[≠] c, HasDerivAt (fun x => Real.log (x - c)) (x - c)⁻¹ x := by
@@ -180,9 +180,13 @@ theorem not_intervalIntegrable_of_sub_inv_isBigO_punctured {f : ℝ → F} {a b 
     refine tendsto_abs_atBot_atTop.comp (Real.tendsto_log_nhdsNE_zero.comp ?_)
     rw [← sub_self c]
     exact ((hasDerivAt_id c).sub_const c).tendsto_nhdsNE one_ne_zero
-  exact not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_punctured
+  exact not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_nhdsNE
     (A.mono fun x hx => hx.differentiableAt) B
     (hf.congr' (A.mono fun x hx => hx.deriv.symm) EventuallyEq.rfl) hne hc
+
+@[deprecated (since := "2026-12-19")]
+alias not_intervalIntegrable_of_sub_inv_isBigO_punctured :=
+  not_intervalIntegrable_of_sub_inv_isBigO_nhdsNE
 
 /-- The function `fun x => (x - c)⁻¹` is integrable on `a..b` if and only if
 `a = b` or `c ∉ [a, b]`. -/
@@ -191,7 +195,7 @@ theorem intervalIntegrable_sub_inv_iff {a b c : ℝ} :
     IntervalIntegrable (fun x => (x - c)⁻¹) volume a b ↔ a = b ∨ c ∉ [[a, b]] := by
   constructor
   · refine fun h => or_iff_not_imp_left.2 fun hne hc => ?_
-    exact not_intervalIntegrable_of_sub_inv_isBigO_punctured (isBigO_refl _ _) hne hc h
+    exact not_intervalIntegrable_of_sub_inv_isBigO_nhdsNE (isBigO_refl _ _) hne hc h
   · rintro (rfl | h₀)
     · exact IntervalIntegrable.refl
     refine ((continuous_sub_right c).continuousOn.inv₀ ?_).intervalIntegrable
@@ -202,7 +206,7 @@ theorem intervalIntegrable_sub_inv_iff {a b c : ℝ} :
 @[simp]
 theorem intervalIntegrable_inv_iff {a b : ℝ} :
     IntervalIntegrable (fun x => x⁻¹) volume a b ↔ a = b ∨ (0 : ℝ) ∉ [[a, b]] := by
-  simp only [← intervalIntegrable_sub_inv_iff, sub_zero]
+  simp [← intervalIntegrable_sub_inv_iff]
 
 /-- The function `fun x ↦ x⁻¹` is not integrable on any interval `[a, +∞)`. -/
 theorem not_integrableOn_Ici_inv {a : ℝ} :

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The quotient category is linear
 
@@ -49,7 +46,6 @@ lemma smul_eq (hr : ∀ (a : R) ⦃X Y : C⦄ (f₁ f₂ : X ⟶ Y) (_ : r f₁ 
     (a : R) {X Y : C} (f : X ⟶ Y) :
     letI := smul r hr
     a • (functor r).map f = (functor r).map (a • f) := rfl
-
 
 /-- Auxiliary definition for `Quotient.Linear.module`. -/
 @[instance_reducible]

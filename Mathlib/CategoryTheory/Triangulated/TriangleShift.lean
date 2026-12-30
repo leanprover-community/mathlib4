@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.CategoryTheory.Triangulated.Rotate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The shift on the category of triangles
 
@@ -157,10 +154,11 @@ noncomputable instance : HasShift (Triangle C) ℤ :=
       assoc_hom_app := fun a b c T => by
         ext
         all_goals
-        · dsimp
-          simp only [shiftFunctorAdd'_hom_app_hom₁, mk_obj₁,
-            shiftFunctorAdd'_hom_app_hom₂, mk_obj₂,
-            shiftFunctorAdd'_hom_app_hom₃, mk_obj₃]
+          dsimp
+          simp only [shiftFunctorAdd'_hom_app_hom₁,
+            shiftFunctorAdd'_hom_app_hom₂,
+            shiftFunctorAdd'_hom_app_hom₃]
+          dsimp
           rw [← shiftFunctorAdd'_assoc_hom_app a b c _ _ _ rfl rfl (add_assoc a b c)]
           simp [CategoryTheory.shiftFunctorAdd'] }
 

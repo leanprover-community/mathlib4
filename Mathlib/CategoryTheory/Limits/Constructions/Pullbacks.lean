@@ -1,14 +1,11 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Constructing pullbacks from binary products and equalizers
@@ -18,7 +15,6 @@ Also, if a category has binary coproducts and coequalizers, then it has pushouts
 -/
 
 public section
-
 
 universe v u
 

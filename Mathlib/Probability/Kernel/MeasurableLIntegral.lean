@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Kernel.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measurability of the integral against a kernel
 
@@ -23,7 +20,6 @@ The Lebesgue integral of a measurable function against a kernel is measurable.
 -/
 
 public section
-
 
 open MeasureTheory ProbabilityTheory Function Set
 
@@ -43,7 +39,7 @@ theorem measurable_kernel_prodMk_left_of_finite {t : Set (α × β)} (ht : Measu
   -- by boxes to prove the result by induction.
   induction t, ht
     using MeasurableSpace.induction_on_inter generateFrom_prod.symm isPiSystem_prod with
-  | empty => simp only [preimage_empty, measure_empty, measurable_const]
+  | empty => simp
   | basic t ht =>
     simp only [Set.mem_image2, Set.mem_ofPred_eq] at ht
     obtain ⟨t₁, ht₁, t₂, ht₂, rfl⟩ := ht
@@ -59,7 +55,7 @@ theorem measurable_kernel_prodMk_left_of_finite {t : Set (α × β)} (ht : Measu
     have h_eq_sdiff : ∀ a, Prod.mk a ⁻¹' tᶜ = Set.univ \ Prod.mk a ⁻¹' t := by
       intro a
       ext1 b
-      simp only [mem_compl_iff, mem_preimage, Set.mem_sdiff, mem_univ, true_and]
+      simp
     simp_rw [h_eq_sdiff]
     have : (fun a => κ a (Set.univ \ Prod.mk a ⁻¹' t)) =
         fun a => κ a Set.univ - κ a (Prod.mk a ⁻¹' t) := by
@@ -85,6 +81,12 @@ theorem measurable_kernel_prodMk_left [IsSFiniteKernel κ] {t : Set (α × β)}
   simp_rw [this]
   refine Measurable.tsum fun n => ?_
   exact measurable_kernel_prodMk_left_of_finite ht inferInstance
+
+@[fun_prop]
+theorem measurable_map_prodMk_left [IsSFiniteKernel κ] :
+    Measurable fun a ↦ (κ a).map (Prod.mk a) :=
+  Measure.measurable_of_measurable_coe _ fun _ hs ↦ by
+    simpa [Measure.map_apply measurable_prodMk_left hs] using measurable_kernel_prodMk_left hs
 
 theorem measurable_kernel_prodMk_left' [IsSFiniteKernel η] {s : Set (β × γ)} (hs : MeasurableSet s)
     (a : α) : Measurable fun b => η (a, b) (Prod.mk b ⁻¹' s) := by

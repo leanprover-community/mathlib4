@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
 
 import Mathlib.LinearAlgebra.Matrix.Integer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Congruence subgroups
 
@@ -144,7 +141,7 @@ theorem Gamma1_mem (N : ℕ) (A : SL(2, ℤ)) : A ∈ Gamma1 N ↔
     rw [Gamma1_to_Gamma0_mem] at hx
     simp only [Subgroup.mem_top, true_and] at hxx
     rw [← hxx]
-    convert! hx
+    exact hx
   · intro ha
     simp_rw [Gamma1, Subgroup.mem_map]
     have hA : A ∈ Gamma0 N := by simp [ha.right.right, Gamma0_mem]
@@ -161,7 +158,7 @@ theorem Gamma1_le_Gamma0 (N : ℕ) : Gamma1 N ≤ Gamma0 N :=
 
 theorem Gamma_le_Gamma1 (N : ℕ) : Gamma N ≤ Gamma1 N := by
   intro A hA
-  rcases Gamma_mem.mp hA with ⟨ha, _, hc, hd⟩
+  rcases Gamma_mem.mp hA with ⟨ha, -, hc, hd⟩
   exact (Gamma1_mem N A).mpr ⟨ha, hd, hc⟩
 
 theorem Gamma_le_Gamma0 (N : ℕ) : Gamma N ≤ Gamma0 N :=

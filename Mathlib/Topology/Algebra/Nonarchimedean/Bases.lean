@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.FilterBasis
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Neighborhood bases for non-archimedean rings and modules
 
@@ -340,7 +337,6 @@ The non-Archimedean subgroup basis lemmas cannot be instances because some insta
 cause the search for `@IsTopologicalAddGroup β ?m1 ?m2`, i.e. a search for a topological group where
 the topology/group structure are unknown. -/
 
-
 end SubmodulesBasis
 
 section
@@ -380,7 +376,6 @@ theorem RingFilterBasis.submodulesBasisIsBasis (BR : RingFilterBasis R) {B : ι 
   let _ := BR.topology
   { inter := hB.inter
     smul := by
-      let := BR.topology
       intro m i
       rcases hB.smul m i with ⟨V, V_in, hV⟩
       exact mem_of_superset (BR.toAddGroupFilterBasis.mem_nhds_zero V_in) hV }

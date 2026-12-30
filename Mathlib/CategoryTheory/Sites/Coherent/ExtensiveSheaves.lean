@@ -33,7 +33,7 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 
 variable [FinitaryPreExtensive C]
 
-/-- A presieve is *extensive* if it is finite and its arrows induce an isomorphism from the
+/-- A presieve is _extensive_ if it is finite and its arrows induce an isomorphism from the
 coproduct to the target. -/
 class Presieve.Extensive {X : C} (R : Presieve X) : Prop where
   /-- `R` consists of a finite collection of arrows that together induce an isomorphism from the
@@ -101,7 +101,7 @@ theorem Presieve.isSheaf_iff_preservesFiniteProducts (F : Cᵒᵖ ⥤ Type w) :
       refine ⟨Empty, inferInstance, Empty.elim, IsEmpty.elim inferInstance, rfl, ⟨default,?_, ?_⟩⟩
       · ext b
         cases b
-      · simp only [eq_iff_true_of_subsingleton]
+      · simp [eq_iff_true_of_subsingleton]
     · exact ⟨Fin n, inferInstance, Z, (fun i ↦ Sigma.ι Z i), rfl, instIsIsoDescι⟩
   · rw [extensiveTopology, Presieve.isSheaf_coverage]
     intro X R ⟨Y, α, Z, π, hR, hi⟩

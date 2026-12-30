@@ -21,6 +21,7 @@ A type alias `ConjAct G` is introduced for a group `G`. The group `ConjAct G` ac
 by conjugation. The group `ConjAct G` also acts on any normal subgroup of `G` by conjugation.
 
 As a generalization, this also allows:
+
 * `ConjAct Mˣ` to act on `M`, when `M` is a `Monoid`
 * `ConjAct G₀` to act on `G₀`, when `G₀` is a `GroupWithZero`
 
@@ -150,7 +151,6 @@ instance unitsMulDistribMulAction : MulDistribMulAction (ConjAct Mˣ) M where
   mul_smul := by simp [units_smul_def, mul_assoc]
   smul_mul := by simp [units_smul_def, mul_assoc]
   smul_one := by simp [units_smul_def]
-
 
 instance unitsSMulCommClass [SMul α M] [SMulCommClass α M M] [IsScalarTower α M M] :
     SMulCommClass α (ConjAct Mˣ) M where
@@ -296,7 +296,7 @@ def unitsCentralizerEquiv (x : Mˣ) :
       ⟨ConjAct.toConjAct (Units.map (Submonoid.centralizer ({↑x} : Set M)).subtype u), by
       change _ • _ = _
       simp only [ConjAct.smul_def, ConjAct.ofConjAct_toConjAct, mul_inv_eq_iff_eq_mul]
-      exact Units.ext (u.val.property x <| Set.mem_singleton _).symm⟩
+      exact Units.ext (u.val.property x <| Set.mem_singleton_self _).symm⟩
     map_mul' := map_mul _ }
 
 end Units

@@ -8,9 +8,6 @@ module
 public import Mathlib.Control.Functor.Multivariate
 public import Mathlib.Data.PFunctor.Univariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multivariate polynomial functors.
 
@@ -21,7 +18,6 @@ they guarantee that occurrences of `α` are positive.
 -/
 
 @[expose] public section
-
 
 universe u v
 

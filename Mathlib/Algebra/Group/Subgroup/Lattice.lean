@@ -23,16 +23,14 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G` is a `Group`
+* `G` is a `Group`
 
-- `k` is a set of elements of type `G`
+* `k` is a set of elements of type `G`
 
 Definitions in the file:
 
 * `CompleteLattice (Subgroup G)` : the subgroups of `G` form a complete lattice
-
 * `Subgroup.closure k` : the minimal subgroup that includes the set `k`
-
 * `Subgroup.gi` : `closure` forms a Galois insertion with the coercion to set
 
 ## Implementation notes
@@ -163,6 +161,14 @@ theorem top_toSubmonoid : (⊤ : Subgroup G).toSubmonoid = ⊤ :=
 @[to_additive (attr := simp)]
 theorem bot_toSubmonoid : (⊥ : Subgroup G).toSubmonoid = ⊥ :=
   rfl
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_eq_top {H : Subgroup G} : H.toSubmonoid = ⊤ ↔ H = ⊤ := by
+  rw [← top_toSubmonoid, toSubmonoid_inj]
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_eq_bot {H : Subgroup G} : H.toSubmonoid = ⊥ ↔ H = ⊥ := by
+  rw [← bot_toSubmonoid, toSubmonoid_inj]
 
 @[to_additive]
 theorem eq_bot_iff_forall : H = ⊥ ↔ ∀ x ∈ H, x = (1 : G) :=
@@ -360,25 +366,27 @@ theorem closure_le : closure k ≤ K ↔ k ⊆ K :=
 theorem closure_eq_of_le (h₁ : k ⊆ K) (h₂ : K ≤ closure k) : closure k = K :=
   le_antisymm ((closure_le K).2 h₁) h₂
 
-/-- An induction principle for closure membership. If `p` holds for `1` and all elements of `k`, and
-is preserved under multiplication and inverse, then `p` holds for all elements of the closure
-of `k`.
+/-- An induction principle for closure membership.
+If `motive` holds for `1` and all elements of `k`,
+and is preserved under multiplication and inverse,
+then `motive` holds for all elements of the closure of `k`.
 
 See also `Subgroup.closure_induction_left` and `Subgroup.closure_induction_right` for versions that
-only require showing `p` is preserved by multiplication by elements in `k`. -/
+only require showing `motive` is preserved by multiplication by elements in `k`. -/
 @[to_additive (attr := elab_as_elim)
-      /-- An induction principle for additive closure membership. If `p`
-      holds for `0` and all elements of `k`, and is preserved under addition and inverses, then `p`
-      holds for all elements of the additive closure of `k`.
+      /-- An induction principle for additive closure membership.
+      If `motive` holds for `0` and all elements of `k`,
+      and is preserved under addition and inverses,
+      then `motive` holds for all elements of the additive closure of `k`.
 
       See also `AddSubgroup.closure_induction_left` and `AddSubgroup.closure_induction_left` for
-      versions that only require showing `p` is preserved by addition by elements in `k`. -/]
-theorem closure_induction {p : (g : G) → g ∈ closure k → Prop}
-    (mem : ∀ x (hx : x ∈ k), p x (subset_closure hx)) (one : p 1 (one_mem _))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    (inv : ∀ x hx, p x hx → p x⁻¹ (inv_mem hx)) {x} (hx : x ∈ closure k) : p x hx :=
+      versions that only require showing `motive` is preserved by addition by elements in `k`. -/]
+theorem closure_induction {motive : (g : G) → g ∈ closure k → Prop}
+    (mem : ∀ x hx, motive x (subset_closure hx)) (one : motive 1 (one_mem _))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    (inv : ∀ x hx, motive x hx → motive x⁻¹ (inv_mem hx)) {x} (hx : x ∈ closure k) : motive x hx :=
   let K : Subgroup G :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := fun ⟨_, ha⟩ ⟨_, hb⟩ ↦ ⟨_, mul _ _ _ _ ha hb⟩
       one_mem' := ⟨_, one⟩
       inv_mem' := fun ⟨_, hb⟩ ↦ ⟨_, inv _ _ hb⟩ }
@@ -388,14 +396,16 @@ theorem closure_induction {p : (g : G) → g ∈ closure k → Prop}
 @[to_additive (attr := elab_as_elim)
       /-- An induction principle for additive closure membership, for
       predicates with two arguments. -/]
-theorem closure_induction₂ {p : (x y : G) → x ∈ closure k → y ∈ closure k → Prop}
-    (mem : ∀ (x) (y) (hx : x ∈ k) (hy : y ∈ k), p x y (subset_closure hx) (subset_closure hy))
-    (one_left : ∀ x hx, p 1 x (one_mem _) hx) (one_right : ∀ x hx, p x 1 hx (one_mem _))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ y z x hy hz hx, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
-    (inv_left : ∀ x y hx hy, p x y hx hy → p x⁻¹ y (inv_mem hx) hy)
-    (inv_right : ∀ x y hx hy, p x y hx hy → p x y⁻¹ hx (inv_mem hy))
-    {x y : G} (hx : x ∈ closure k) (hy : y ∈ closure k) : p x y hx hy := by
+theorem closure_induction₂ {motive : (x y : G) → x ∈ closure k → y ∈ closure k → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
+    (one_left : ∀ x hx, motive 1 x (one_mem _) hx) (one_right : ∀ x hx, motive x 1 hx (one_mem _))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ y z x hy hz hx,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
+    (inv_left : ∀ x y hx hy, motive x y hx hy → motive x⁻¹ y (inv_mem hx) hy)
+    (inv_right : ∀ x y hx hy, motive x y hx hy → motive x y⁻¹ hx (inv_mem hy))
+    {x y : G} (hx : x ∈ closure k) (hy : y ∈ closure k) : motive x y hx hy := by
   induction hy using closure_induction with
   | mem z hz => induction hx using closure_induction with
     | mem _ h => exact mem _ _ h hz
@@ -469,14 +479,14 @@ the element. -/
 theorem mem_closure_singleton {x y : G} : y ∈ closure ({x} : Set G) ↔ ∃ n : ℤ, x ^ n = y := by
   refine
     ⟨fun hy => closure_induction ?_ ?_ ?_ ?_ hy, fun ⟨n, hn⟩ =>
-      hn ▸ zpow_mem (subset_closure <| mem_singleton x) n⟩
+      hn ▸ zpow_mem (subset_closure <| mem_singleton_self x) n⟩
   · intro y hy
     rw [eq_of_mem_singleton hy]
     exact ⟨1, zpow_one x⟩
   · exact ⟨0, zpow_zero x⟩
-  · rintro _ _ _ _ ⟨n, rfl⟩ ⟨m, rfl⟩
+  · rintro - - - - ⟨n, rfl⟩ ⟨m, rfl⟩
     exact ⟨n + m, zpow_add x n m⟩
-  rintro _ _ ⟨n, rfl⟩
+  rintro - - ⟨n, rfl⟩
   exact ⟨-n, zpow_neg x n⟩
 
 @[to_additive]
@@ -542,10 +552,10 @@ theorem mem_biSup_of_directedOn {ι} {p : ι → Prop} {K : ι → Subgroup G} {
     refine fun hx ↦ closure_induction (fun _ ↦ ?_) ?_ ?_ ?_ hx
     · simp
     · exact ⟨i, hp, (K i).one_mem⟩
-    · rintro x y _ _ ⟨i, hip, hi⟩ ⟨j, hjp, hj⟩
+    · rintro x y - - ⟨i, hip, hi⟩ ⟨j, hjp, hj⟩
       rcases hK i hip j hjp with ⟨k, hk, hki, hkj⟩
       exact ⟨k, hk, mul_mem (hki hi) (hkj hj)⟩
-    · rintro _ _ ⟨i, hi', hi⟩
+    · rintro _ - ⟨i, hi', hi⟩
       exact ⟨i, hi', inv_mem hi⟩
   · apply le_iSup (fun i ↦ ⨆ (_ : p i), K i) i
     simp [hi, hi']
@@ -611,9 +621,9 @@ theorem mem_sup : x ∈ s ⊔ t ↔ ∃ y ∈ s, ∃ z ∈ t, y * z = x :=
       · exact ⟨y, h, 1, t.one_mem, by simp⟩
       · exact ⟨1, s.one_mem, y, h, by simp⟩
     · exact ⟨1, s.one_mem, 1, ⟨t.one_mem, mul_one 1⟩⟩
-    · rintro _ _ _ _ ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
+    · rintro - - - - ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
       exact ⟨_, mul_mem hy₁ hy₂, _, mul_mem hz₁ hz₂, by simp [mul_assoc, mul_left_comm]⟩
-    · rintro _ _ ⟨y, hy, z, hz, rfl⟩
+    · rintro - - ⟨y, hy, z, hz, rfl⟩
       exact ⟨_, inv_mem hy, _, inv_mem hz, mul_comm z y ▸ (mul_inv_rev z y).symm⟩, by
     rintro ⟨y, hy, z, hz, rfl⟩; exact mul_mem_sup hy hz⟩
 
@@ -643,10 +653,10 @@ theorem mem_sup_of_normal_right {s t : Subgroup G} [ht : t.Normal] {x : G} :
       · exact ⟨x, hx, 1, t.one_mem, by simp⟩
       · exact ⟨1, s.one_mem, x, hx, by simp⟩
     · exact ⟨1, s.one_mem, 1, t.one_mem, by simp⟩
-    · rintro _ _ _ _ ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
+    · rintro - - - - ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
       exact ⟨y₁ * y₂, s.mul_mem hy₁ hy₂,
             (y₂⁻¹ * z₁ * y₂) * z₂, t.mul_mem (ht.conj_mem' z₁ hz₁ y₂) hz₂, by simp [mul_assoc]⟩
-    · rintro _ _ ⟨y, hy, z, hz, rfl⟩
+    · rintro - - ⟨y, hy, z, hz, rfl⟩
       exact ⟨y⁻¹, s.inv_mem hy,
             y * z⁻¹ * y⁻¹, ht.conj_mem z⁻¹ (t.inv_mem hz) y, by simp [mul_assoc]⟩
   · rintro ⟨y, hy, z, hz, rfl⟩; exact mul_mem_sup hy hz

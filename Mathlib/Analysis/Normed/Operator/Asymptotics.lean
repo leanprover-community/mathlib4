@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Asymptotics.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotic statements about the operator norm
 
@@ -20,7 +17,6 @@ This file contains lemmas about how operator norm on continuous linear maps inte
 public section
 
 open Asymptotics
-
 
 variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*}
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]

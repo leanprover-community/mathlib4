@@ -1,6 +1,9 @@
 import Mathlib.Tactic.DeriveTraversable
 import Mathlib.Control.Traversable.Instances
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 namespace Testing
 
 universe u

@@ -23,7 +23,6 @@ and thus works for polynomials over semirings as well as rings.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Polynomial
@@ -80,8 +79,8 @@ theorem self_sub_C_mul_X_pow {R : Type*} [Ring R] (f : R[X]) :
 
 theorem eraseLead_ne_zero (f0 : 2 ≤ #f.support) : eraseLead f ≠ 0 := by
   rw [Ne, ← card_support_eq_zero, eraseLead_support]
-  exact
-    (zero_lt_one.trans_le <| (tsub_le_tsub_right f0 1).trans Finset.pred_card_le_card_erase).ne.symm
+  exact (zero_lt_one.trans_le <| (tsub_le_tsub_right f0 1).trans
+    Finset.card_sub_one_le_card_erase).ne.symm
 
 theorem lt_natDegree_of_mem_eraseLead_support {a : ℕ} (h : a ∈ (eraseLead f).support) :
     a < f.natDegree := by
@@ -258,7 +257,7 @@ theorem nextCoeff_eq_zero_of_eraseLead_eq_zero (h : f.eraseLead = 0) : f.nextCoe
   by_contra h₂
   exact leadingCoeff_ne_zero.mp (leadingCoeff_eraseLead_eq_nextCoeff h₂ ▸ h₂) h
 
-/-- If we erase the leading coefficient of a `Polynomial.coeffList` like [+,0,...], and then
+/-- If we erase the leading coefficient of a `Polynomial.coeffList` like `[+,0,...]`, and then
 multiply by a linear term, it's equivalent to erasing the first two coefficients of the product. -/
 lemma eraseLead_mul_eq_mul_eraseLead_of_nextCoeff_zero {R : Type*} [Ring R] [NoZeroDivisors R]
     [Nontrivial R] {x : R} {P : R[X]} (hx : x ≠ 0) (h : P.nextCoeff = 0) :
@@ -297,7 +296,7 @@ lemma eraseLead_mul_eq_mul_eraseLead_of_nextCoeff_zero {R : Type*} [Ring R] [NoZ
     have hd₁ : n < ((X - C x) * P).eraseLead.natDegree := by
       linarith [natDegree_eraseLead_add_one h₂]
     rw [← self_sub_monomial_natDegree_leadingCoeff, coeff_sub, coeff_monomial_apply,
-      ite_eq_right hd₁.ne', ← self_sub_monomial_natDegree_leadingCoeff, coeff_sub,
+      ite_eq_right hd₁.ne, ← self_sub_monomial_natDegree_leadingCoeff, coeff_sub,
       coeff_monomial_apply, ite_eq_right (by lia)]
     rw [← self_sub_monomial_natDegree_leadingCoeff, mul_sub, coeff_sub,
       sub_zero, sub_zero, eq_sub_iff_add_eq, add_eq_left]
@@ -395,9 +394,9 @@ theorem card_support_eq' {n : ℕ} (k : Fin n → ℕ) (x : Fin n → R) (hk : F
   simp_rw [Finset.ext_iff, mem_support_iff, finsetSum_coeff, coeff_C_mul_X_pow, mem_image,
     mem_univ, true_and]
   refine fun i => ⟨fun h => ?_, ?_⟩
-  · obtain ⟨j, _, h⟩ := exists_ne_zero_of_sum_ne_zero h
+  · obtain ⟨j, -, h⟩ := exists_ne_zero_of_sum_ne_zero h
     exact ⟨j, (ite_ne_right_iff.mp h).1.symm⟩
-  · rintro ⟨j, _, rfl⟩
+  · rintro ⟨j, -, rfl⟩
     rw [sum_eq_single_of_mem j (mem_univ j), ite_eq_left rfl]
     · exact hx j
     · exact fun m _ hmj => ite_eq_right fun h => hmj.symm (hk h)
@@ -451,7 +450,7 @@ theorem card_support_eq {n : ℕ} :
 theorem card_support_eq_one : #f.support = 1 ↔
     ∃ (k : ℕ) (x : R) (_ : x ≠ 0), f = C x * X ^ k := by
   refine ⟨fun h => ?_, ?_⟩
-  · obtain ⟨k, x, _, hx, rfl⟩ := card_support_eq.mp h
+  · obtain ⟨k, x, -, hx, rfl⟩ := card_support_eq.mp h
     exact ⟨k 0, x 0, hx 0, Fin.sum_univ_one _⟩
   · rintro ⟨k, x, hx, rfl⟩
     rw [support_C_mul_X_pow k hx, card_singleton]

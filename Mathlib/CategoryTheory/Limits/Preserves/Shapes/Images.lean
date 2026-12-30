@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preserving images
 
@@ -17,7 +14,6 @@ In this file, we show that if a functor preserves spans and cospans, then it pre
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

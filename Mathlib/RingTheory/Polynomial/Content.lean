@@ -17,13 +17,14 @@ and primitive polynomials.
 ## Main Definitions
 
 Let `p : R[X]`.
-- `p.content` is the `gcd` of the coefficients of `p`.
-- `p.IsPrimitive` indicates that `p.content = 1`.
+
+* `p.content` is the `gcd` of the coefficients of `p`.
+* `p.IsPrimitive` indicates that `p.content = 1`.
 
 ## Main Results
 
-- `Polynomial.content_mul`: if `p q : R[X]`, then `(p * q).content = p.content * q.content`.
-- `Polynomial.NormalizedGcdMonoid`: the polynomial ring of a GCD domain is itself a GCD domain.
+* `Polynomial.content_mul`: if `p q : R[X]`, then `(p * q).content = p.content * q.content`.
+* `Polynomial.NormalizedGcdMonoid`: the polynomial ring of a GCD domain is itself a GCD domain.
 
 ## Note
 
@@ -31,7 +32,6 @@ This has nothing to do with minimal polynomials of primitive elements in finite 
 -/
 
 @[expose] public section
-
 
 namespace Polynomial
 
@@ -72,6 +72,22 @@ theorem _root_.Irreducible.isPrimitive [NoZeroDivisors R]
   have hr : r ≠ 0 := by rintro rfl; simp_all
   obtain ⟨s, hs, rfl⟩ := Polynomial.isUnit_iff.mp H
   simp [hq, Polynomial.natDegree_C_mul hr] at hp'
+
+/-- A primitive polynomial is irreducible if it is irreducible after mapping by a ring
+homomorphism that preserves its degree. This generalizes `Monic.irreducible_of_irreducible_map`. -/
+theorem IsPrimitive.irreducible_of_irreducible_map_of_leadingCoeff_ne_zero [NoZeroDivisors R]
+    {S : Type*} [Semiring S] [NoZeroDivisors S] {φ : R →+* S} {p : R[X]} (hp : p.IsPrimitive)
+    (hφ : φ p.leadingCoeff ≠ 0) (h_irr : Irreducible (p.map φ)) : Irreducible p := by
+  have key (a b : R[X]) (h : p = a * b) (hu : IsUnit (a.map φ)) : IsUnit a := by
+    have hdeg : a.natDegree = 0 := by
+      have ha : φ a.leadingCoeff ≠ 0 := fun h0 ↦
+        hφ (by rw [h, leadingCoeff_mul, map_mul, h0, zero_mul])
+      rw [← natDegree_map_of_leadingCoeff_ne_zero φ ha, natDegree_eq_zero_of_isUnit hu]
+    rw [eq_C_of_natDegree_eq_zero hdeg] at h ⊢
+    exact isUnit_C.mpr (hp _ (Dvd.intro _ h.symm))
+  refine ⟨fun h ↦ h_irr.not_isUnit (h.map (mapRingHom φ)), fun a b h ↦ ?_⟩
+  refine (h_irr.isUnit_or_isUnit (by rw [h, Polynomial.map_mul])).imp (key a b h) (key b a ?_)
+  rw [h, mul_comm]
 
 /-- In a field, the notion of primitive polynomials is degenerate. -/
 @[simp]
@@ -285,7 +301,6 @@ theorem aeval_primPart_eq_zero {S : Type*} [Ring S] [IsDomain S] [Algebra R S]
   nontriviality S
   rw [eq_C_content_mul_primPart p, map_mul, aeval_C] at hp
   refine eq_zero_of_ne_zero_of_mul_left_eq_zero ?_ hp
-  have : IsDomain R := { Module.nontrivial R S with }
   rwa [(FaithfulSMul.algebraMap_injective R S).ne_iff' (map_zero _), Ne, content_eq_zero_iff]
 
 theorem eval₂_primPart_eq_zero {S : Type*} [CommSemiring S] [IsDomain S] {f : R →+* S}

@@ -20,7 +20,7 @@ The definition of subcomplexes is in the file `Mathlib/Topology/CWComplex/Classi
 
 ## References
 
-* [K. Jänich, *Topology*][Janich1984]
+* {cite "Janich1984"}[K. Jänich, _Topology_]
 -/
 
 public section
@@ -74,7 +74,7 @@ lemma CWComplex.Subcomplex.union_closedCell [T2Space X] [CWComplex C] (E : Subco
 lemma RelCWComplex.Subcomplex.disjoint_openCell_subcomplex_of_notMem [RelCWComplex C D]
     (E : Subcomplex C) {n : ℕ} {i : cell C n} (h : i ∉ E.I n) : Disjoint (openCell n i) E := by
   simp_rw [← union, disjoint_union_right, disjoint_iUnion_right]
-  exact ⟨disjointBase n i , fun _ _ ↦ disjoint_openCell_of_ne (by lia)⟩
+  exact ⟨disjointBase n i , fun _ _ ↦ disjoint_openCell_of_ne (by lia -filterFacts)⟩
 
 @[deprecated (since := "2026-09-28")]
 alias RelCWComplex.Subcomplex.disjoint_openCell_subcomplex_of_not_mem :=
@@ -126,12 +126,10 @@ instance CWComplex.Subcomplex.instCWComplex [T2Space X] [CWComplex C] (E : Subco
     CWComplex (E : Set X) :=
   RelCWComplex.toCWComplex (E : Set X)
 
-@[simp]
 lemma CWComplex.Subcomplex.cell_def [T2Space X] [CWComplex C] (E : Subcomplex C)
     (n : ℕ) : cell (E : Set X) n = E.I (C := C) n :=
   rfl
 
-@[simp]
 lemma CWComplex.Subcomplex.map_def [T2Space X] [CWComplex C] (E : Subcomplex C) (n : ℕ)
     (i : E.I n) : map (C := E) n i = map (C := C) n i :=
   rfl

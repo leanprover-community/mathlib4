@@ -21,7 +21,6 @@ Let `Semiring R`, `Algebra R S` and `Module R N`.
   `MvPolynomial σ R ⊗[R] N ≃ₗ[R] (σ →₀ ℕ) →₀ N`
   such that `MvPolynomial.scalarRTensor (p ⊗ₜ[R] n) d = coeff d p • n`
   for `p : MvPolynomial σ R`, `n : N` and `d : σ →₀ ℕ`, by
-
 * `MvPolynomial.rTensorAlgHom`, the algebra morphism from the tensor product
   of a polynomial algebra by an algebra to a polynomial algebra
 * `MvPolynomial.rTensorAlgEquiv`, `MvPolynomial.scalarRTensorAlgEquiv`,
@@ -37,7 +36,6 @@ Let `Semiring R`, `Algebra R S` and `Module R N`.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -73,7 +71,7 @@ lemma coeff_rTensorAlgEquiv_tmul (s : S) (p : MvPolynomial σ N) (d : σ →₀ 
 
 lemma coeff_rTensorAlgEquiv_monomial_tmul [DecidableEq σ] (e : σ →₀ ℕ) (s : S) (n : N)
     (d : σ →₀ ℕ) :
-    (rTensorAlgEquiv (s ⊗ₜ[R] monomial e n)).coeff d = if e = d then s ⊗ₜ[R] n else 0 := by
+    (rTensorAlgEquiv (s ⊗ₜ[R] monomial e n)).coeff d = if d = e then s ⊗ₜ[R] n else 0 := by
   simp [tmul_ite]
 
 @[deprecated "Now a syntactic tautology" (since := "2026-06-18")]

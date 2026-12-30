@@ -19,7 +19,7 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, *Number Fields*][marcus1977number].
+The proof is loosely based on the strategy given in {cite "marcus1977number"}[Marcus 1977].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,
@@ -93,32 +93,29 @@ identify `realSpace K` with its image in `mixedSpace K`).
 
 * `mixedSpace`: the set `({w // IsReal w} → ℝ) × (w // IsComplex w → ℂ)` where `w` denote the
   infinite places of `K`.
-
 * `realSpace`: the set `w → ℝ` where `w` denote the infinite places of `K`
-
 * `logSpace`: the set `{w // w ≠ w₀} → ℝ` where `w₀` is a distinguished place of `K`. It is the set
   used in the proof of Dirichlet Unit Theorem.
-
 * `mixedEmbedding : K → mixedSpace K`: the map that sends `x : K` to `φ_w(x)` where, for all
   infinite place `w`, `φ_w : K → ℝ` or `ℂ`, resp. if `w` is real or if `w` is complex, denote a
   complex embedding associated to `w`.
-
 * `logEmbedding : (𝓞 K)ˣ → logSpace K`: the map that sends the unit `u : (𝓞 K)ˣ` to
   `(mult w * log (w u))_w` for `w ≠ w₀`. Its image is `unitLattice K`, a `ℤ`-lattice of
   `logSpace K`, that admits `basisUnitLattice K` as a basis.
-
 * `logMap : mixedSpace K → logSpace K`: this map is defined such that it factors `logEmbedding`,
   that is, for `u : (𝓞 K)ˣ`, `logMap (mixedEmbedding x) = logEmbedding x`, and that
   `logMap (c • x) = logMap x` for `c ≠ 0` and `norm x ≠ 0`. The inverse image of the fundamental
   domain of `basisUnitLattice K` by `logMap` (minus the elements of norm zero) is
   `fundamentalCone K`.
-
 * `expMap : realSpace K → realSpace K`: the right inverse of `logMap` in the sense that
   `logMap (expMap x) = (x_w)_{w ≠ w₀}`.
-
 * `expMapBasis : realSpace K → realSpace K`: the map that sends `x : realSpace K` to
   `Real.exp (x w₀) * ∏_{i ≠ w₀} |ηᵢ| ^ x i` where `|ηᵢ|` denote the vector of `realSpace K` given
   by `w (ηᵢ)` and `ηᵢ` denote the units in `fundSystem K`.
+
+## References
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 -/
 
 @[expose] public section
@@ -211,7 +208,7 @@ variable {K}
 The component of `expMap` at the place `w`.
 -/
 @[simps]
-def expMap_single (w : InfinitePlace K) : OpenPartialHomeomorph ℝ ℝ where
+def expMapSingle (w : InfinitePlace K) : OpenPartialHomeomorph ℝ ℝ where
   toFun := fun x ↦ Real.exp ((w.mult : ℝ)⁻¹ * x)
   invFun := fun x ↦ w.mult * Real.log x
   source := Set.univ
@@ -220,43 +217,63 @@ def expMap_single (w : InfinitePlace K) : OpenPartialHomeomorph ℝ ℝ where
   open_target := isOpen_Ioi
   map_source' _ _ := Real.exp_pos _
   map_target' _ _ := trivial
-  left_inv' _ _ := by simp only [Real.log_exp, mul_inv_cancel_left₀ mult_coe_ne_zero]
-  right_inv' _ h := by simp only [inv_mul_cancel_left₀ mult_coe_ne_zero, Real.exp_log h]
+  left_inv' _ _ := by simp
+  right_inv' _ h := by simp [Real.exp_log h]
   continuousOn_toFun := (continuousOn_const.mul continuousOn_id).rexp
   continuousOn_invFun := continuousOn_const.mul (Real.continuousOn_log.mono (by simp))
 
-/--
-The derivative of `expMap_single`, see `hasDerivAt_expMap_single`.
--/
-abbrev deriv_expMap_single (w : InfinitePlace K) (x : ℝ) : ℝ :=
-  (expMap_single w x) * (w.mult : ℝ)⁻¹
+@[deprecated (since := "2026-12-21")]
+alias expMap_single := expMapSingle
 
-theorem hasDerivAt_expMap_single (w : InfinitePlace K) (x : ℝ) :
-    HasDerivAt (expMap_single w) (deriv_expMap_single w x) x := by
-  simpa [expMap_single, mul_comm] using!
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_apply := expMapSingle_apply
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_source := expMapSingle_source
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_symm_apply := expMapSingle_symm_apply
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_target := expMapSingle_target
+
+/--
+The derivative of `expMapSingle`, see `hasDerivAt_expMapSingle`.
+-/
+abbrev derivExpMapSingle (w : InfinitePlace K) (x : ℝ) : ℝ :=
+  (expMapSingle w x) * (w.mult : ℝ)⁻¹
+
+@[deprecated (since := "2026-12-21")]
+alias deriv_expMap_single := derivExpMapSingle
+
+theorem hasDerivAt_expMapSingle (w : InfinitePlace K) (x : ℝ) :
+    HasDerivAt (expMapSingle w) (derivExpMapSingle w x) x := by
+  simpa [expMapSingle, mul_comm] using!
     (HasDerivAt.comp x (Real.hasDerivAt_exp _) (hasDerivAt_mul_const (w.mult : ℝ)⁻¹))
 
+@[deprecated (since := "2026-12-21")]
+alias hasDerivAt_expMap_single := hasDerivAt_expMapSingle
 
 variable [NumberField K]
 
 /--
-The map from `realSpace K → realSpace K` whose components is given by `expMap_single`. It is, in
+The map from `realSpace K → realSpace K` whose components is given by `expMapSingle`. It is, in
 some respect, a right inverse of `logMap`, see `logMap_expMap`.
 -/
 def expMap : OpenPartialHomeomorph (realSpace K) (realSpace K) :=
-  OpenPartialHomeomorph.pi fun w ↦ expMap_single w
+  OpenPartialHomeomorph.pi fun w ↦ expMapSingle w
 
 variable (K)
 
 theorem expMap_source :
     expMap.source = (Set.univ : Set (realSpace K)) := by
   simp_rw [expMap, OpenPartialHomeomorph.pi_toPartialHomeomorph,
-    PartialEquiv.pi_source, expMap_single, Set.pi_univ Set.univ]
+    PartialEquiv.pi_source, expMapSingle, Set.pi_univ Set.univ]
 
 theorem expMap_target :
     expMap.target = Set.univ.pi fun (_ : InfinitePlace K) ↦ Set.Ioi 0 := by
   simp_rw [expMap, OpenPartialHomeomorph.pi_toPartialHomeomorph,
-    PartialEquiv.pi_target, expMap_single]
+    PartialEquiv.pi_target, expMapSingle]
 
 theorem injective_expMap :
     Function.Injective (expMap : realSpace K → realSpace K) :=
@@ -311,13 +328,13 @@ theorem sum_expMap_symm_apply {x : K} (hx : x ≠ 0) :
 The derivative of `expMap`, see `hasFDerivAt_expMap`.
 -/
 abbrev fderiv_expMap (x : realSpace K) : realSpace K →L[ℝ] realSpace K :=
-  .pi fun w ↦ (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (deriv_expMap_single w (x w))).comp
+  .pi fun w ↦ (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (derivExpMapSingle w (x w))).comp
     (.proj w)
 
 theorem hasFDerivAt_expMap (x : realSpace K) : HasFDerivAt expMap (fderiv_expMap x) x := by
   simpa [expMap, fderiv_expMap, hasFDerivAt_pi', OpenPartialHomeomorph.pi_apply,
     ContinuousLinearMap.proj_pi] using!
-    fun w ↦ (hasDerivAt_expMap_single w _).hasFDerivAt.comp x (hasFDerivAt_apply w x)
+    fun w ↦ (hasDerivAt_expMapSingle w _).hasFDerivAt.comp x (hasFDerivAt_apply w x)
 
 end expMap
 
@@ -547,29 +564,32 @@ theorem logMap_expMapBasis (x : realSpace K) :
     rw [ite_eq_right i.prop]
   simp_rw [Finset.sum_apply, ← sum_fn, map_sum, Pi.smul_apply, ← Pi.smul_def, map_smul,
     completeBasis_apply_of_ne, expMap_symm_apply, normAtAllPlaces_mixedEmbedding,
-    ← logEmbedding_component, logEmbedding_fundSystem, Finsupp.coe_finsetSum, Finsupp.coe_smul,
+    ← logEmbedding_component, logEmbedding_fundSystem, FunLike.coe_sum, FunLike.coe_smul,
     Finset.sum_apply, Pi.smul_apply, Basis.ofZLatticeBasis_repr_apply, Basis.repr_self,
     Finsupp.single_apply, EmbeddingLike.apply_eq_iff_eq, Int.cast_ite, Int.cast_one, Int.cast_zero,
-    smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq']
+    smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq]
 
 theorem normAtAllPlaces_image_preimage_expMapBasis (s : Set (realSpace K)) :
     normAtAllPlaces '' normAtAllPlaces ⁻¹' expMapBasis '' s = expMapBasis '' s := by
   apply normAtAllPlaces_image_preimage_of_nonneg
-  rintro _ ⟨x, _, rfl⟩ w
+  rintro - ⟨x, -, rfl⟩ w
   exact (expMapBasis_pos _ _).le
 
 open scoped Classical in
-theorem prod_deriv_expMap_single (x : realSpace K) :
-    ∏ w, deriv_expMap_single w ((completeBasis K).equivFun.symm x w) =
+theorem prod_derivExpMapSingle (x : realSpace K) :
+    ∏ w, derivExpMapSingle w ((completeBasis K).equivFun.symm x w) =
       Real.exp (x w₀) ^ Module.finrank ℚ K * (∏ w : {w // IsComplex w}, expMapBasis x w.val)⁻¹ *
         (2⁻¹) ^ nrComplexPlaces K := by
-  simp only [deriv_expMap_single, expMap_single_apply]
+  simp only [derivExpMapSingle, expMapSingle_apply]
   rw [Finset.prod_mul_distrib]
   congr 1
   · simp_rw [← prod_expMapBasis_pow, prod_eq_prod_mul_prod, expMapBasis_apply, expMap_apply,
       mult_isReal, mult_isComplex, pow_one, Finset.prod_pow, pow_two, mul_assoc, mul_inv_cancel₀
       (Finset.prod_ne_zero_iff.mpr <| fun _ _ ↦ Real.exp_ne_zero _), mul_one]
   · simp [prod_eq_prod_mul_prod, mult_isReal, mult_isComplex]
+
+@[deprecated (since := "2026-12-21")]
+alias prod_deriv_expMap_single := prod_derivExpMapSingle
 
 variable (K)
 
@@ -594,7 +614,7 @@ theorem abs_det_fderiv_expMapBasis (x : realSpace K) :
   simp_rw [fderiv_expMapBasis, det, toLinearMap_comp, LinearMap.det_comp, fderiv_expMap, coe_pi,
     toLinearMap_comp, coe_proj, LinearMap.det_pi, LinearMap.det_ring, ContinuousLinearMap.coe_coe,
     smulRight_apply, one_apply_eq_self, one_smul, abs_mul, abs_det_completeBasis_equivFunL_symm,
-    prod_deriv_expMap_single]
+    prod_derivExpMapSingle]
   simp_rw [abs_mul, Real.exp_mul, abs_pow, Real.rpow_natCast, abs_of_nonneg (Real.exp_nonneg _),
     abs_inv, abs_prod, abs_of_nonneg (expMapBasis_nonneg _ _), Nat.abs_ofNat]
   ring
@@ -672,9 +692,9 @@ theorem normAtAllPlaces_normLeOne_eq_image :
     · exact hw ▸ h₂
     · exact h₁ w hw
   · refine ⟨?_, ?_⟩
-    · rintro ⟨a, ⟨ha, _⟩, rfl⟩
+    · rintro ⟨a, ⟨ha, -⟩, rfl⟩
       exact (hx fun w ↦ fundamentalCone.normAtPlace_pos_of_mem ha w).elim
-    · rintro ⟨a, _, rfl⟩
+    · rintro ⟨a, -, rfl⟩
       exact (hx fun w ↦ expMapBasis_pos a w).elim
 
 theorem normLeOne_eq_preimage :
@@ -745,7 +765,7 @@ theorem zero_mem_compactSet :
 
 theorem nonneg_of_mem_compactSet {x : realSpace K} (hx : x ∈ compactSet K) (w : InfinitePlace K) :
     0 ≤ x w := by
-  obtain ⟨c, hc, ⟨_, ⟨⟨a, ha, rfl⟩, _, rfl⟩⟩⟩ := hx
+  obtain ⟨c, hc, ⟨-, ⟨⟨a, ha, rfl⟩, -, rfl⟩⟩⟩ := hx
   exact mul_nonneg hc.1 (expMapBasis_pos _ _).le
 
 variable {K} in
@@ -753,7 +773,7 @@ theorem compactSet_eq_union_aux₁ {x : realSpace K} (hx₀ : x ≠ 0)
     (hx₁ : x ∈ compactSet K) :
     x ∈ expMapBasis '' closure (paramSet K) := by
   classical
-  obtain ⟨c, hc, ⟨_, ⟨y, hy, rfl⟩, rfl⟩⟩ := hx₁
+  obtain ⟨c, hc, ⟨-, ⟨y, hy, rfl⟩, rfl⟩⟩ := hx₁
   refine ⟨fun w ↦ if w = w₀ then Real.log c else y w, ?_, ?_⟩
   · rw [closure_paramSet, Set.mem_univ_pi]
     intro w

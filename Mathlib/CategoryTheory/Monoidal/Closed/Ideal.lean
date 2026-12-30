@@ -19,12 +19,12 @@ preserve the principle of equivalence.
 
 We additionally show that if `C` is Cartesian closed and `i : D ⥤ C` is a reflective functor, the
 following are equivalent.
+
 * The left adjoint to `i` preserves binary (equivalently, finite) products.
 * `i` is an exponential ideal.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -41,7 +41,7 @@ section Ideal
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₁} D] {i : D ⥤ C}
 variable (i) [CartesianMonoidalCategory C] [MonoidalClosed C]
 
-/-- The subcategory `D` of `C` expressed as an inclusion functor is an *exponential ideal* if
+/-- The subcategory `D` of `C` expressed as an inclusion functor is an _exponential ideal_ if
 `B ∈ D` implies `A ⟹ B ∈ D` for all `A`.
 -/
 class ExponentialIdeal : Prop where
@@ -143,7 +143,7 @@ abbrev CartesianMonoidalCategory.ofReflective [CartesianMonoidalCategory C] [Ref
             use Limits.prod X Y
             constructor
             apply Limits.PreservesLimitPair.iso i _ _ |>.trans
-            refine Limits.IsLimit.conePointUniqueUpToIso (limit.isLimit (pair (i.obj X) (i.obj Y)))
+            exact Limits.IsLimit.conePointUniqueUpToIso (limit.isLimit (pair (i.obj X) (i.obj Y)))
               (tensorProductIsBinaryProduct _ _)
           exact asIso ((reflectorAdjunction i).unit.app (i.obj X ⊗ i.obj Y)) |>.symm
         · simp only [BinaryFan.fst, Cone.postcompose, pairComp]
@@ -182,14 +182,16 @@ instance (priority := 10) exponentialIdeal_of_preservesBinaryProducts
 
 variable [ExponentialIdeal i]
 
-/-- If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
+/--
+If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
 itself Cartesian closed.
 
 To allow for better control of definitional equality, this construction
 takes in an explicit choice of lift of the essential image of `i` to `D`, in the form of a functor
 `l : i.EssImageSubcategory ⥤ D` and natural isomorphism `φ : l ⋙ i ≅ i.essImage.ι`. When
 `l ⋙ i` is defeq to `i.essImage.ι`, images of exponential objects in `D` under `i` will be defeq
-to the respective exponential objects in `C`. -/
+to the respective exponential objects in `C`.
+-/
 @[instance_reducible]
 def cartesianClosedOfReflective' (l : i.EssImageSubcategory ⥤ D) (φ : l ⋙ i ≅ i.essImage.ι) :
     MonoidalClosed D where
@@ -209,13 +211,15 @@ def cartesianClosedOfReflective' (l : i.EssImageSubcategory ⥤ D) (φ : l ⋙ i
         · exact (i.essImage.liftCompιIso _ _).symm.trans <|
             (Functor.isoWhiskerLeft _ φ.symm).trans (Functor.associator _ _ _).symm }
 
-/-- If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
+/--
+If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
 itself Cartesian closed.
 
 Unlike `cartesianClosedOfReflective'` this construction lifts exponential objects in `C` to
 exponential objects in `D` by applying the reflector to them, even though they already lie in the
 essential image of `i`; if you need better control over definitional equality, use
-`cartesianClosedOfReflective'` instead. -/
+`cartesianClosedOfReflective'` instead.
+-/
 @[instance_reducible]
 def cartesianClosedOfReflective : MonoidalClosed D :=
   cartesianClosedOfReflective' i (i.essImage.ι ⋙ reflector i)
@@ -227,12 +231,13 @@ variable [BraidedCategory C]
 
 /-- We construct a bijection between morphisms `L(A ⊗ B) ⟶ X` and morphisms `LA ⊗ LB ⟶ X`.
 This bijection has two key properties:
+
 * It is natural in `X`: See `bijection_natural`.
 * When `X = LA ⨯ LB`, then the backwards direction sends the identity morphism to the product
   comparison morphism: See `bijection_symm_apply_id`.
 
 Together these help show that `L` preserves binary products. This should be considered
-*internal implementation* towards `preservesBinaryProductsOfExponentialIdeal`.
+_internal implementation_ towards `preservesBinaryProductsOfExponentialIdeal`.
 -/
 noncomputable def bijection (A B : C) (X : D) :
     ((reflector i).obj (A ⊗ B) ⟶ X) ≃ ((reflector i).obj A ⊗ (reflector i).obj B ⟶ X) :=
@@ -263,9 +268,8 @@ theorem bijection_symm_apply_id (A B : C) :
     Equiv.symm_symm, Functor.FullyFaithful.homEquiv_apply, Functor.map_id, Iso.homCongr_symm,
     Iso.symm_symm_eq, Iso.refl_symm, Iso.homCongr_apply, Iso.refl_hom, Category.comp_id,
     unitCompPartialBijective_symm_apply, Functor.id_obj, Functor.comp_obj, Iso.symm_inv]
-  -- Porting note: added
-  erw [homEquiv_symm_apply_eq, homEquiv_symm_apply_eq, homEquiv_apply_eq, homEquiv_apply_eq]
-  rw [uncurry_natural_left, uncurry_curry, uncurry_natural_left, uncurry_curry,
+  rw [homEquiv_symm_apply_eq, homEquiv_symm_apply_eq, homEquiv_apply_eq, homEquiv_apply_eq,
+    uncurry_natural_left, uncurry_curry, uncurry_natural_left, uncurry_curry,
     ← BraidedCategory.braiding_naturality_left_assoc, SymmetricCategory.symmetry_assoc,
     ← MonoidalCategory.whisker_exchange_assoc, ← tensorHom_def'_assoc,
     Adjunction.homEquiv_symm_apply, ← Adjunction.eq_unit_comp_map_iff, Iso.comp_inv_eq,
@@ -282,8 +286,7 @@ set_option backward.defeqAttrib.useBackward true in
 theorem bijection_natural (A B : C) (X X' : D) (f : (reflector i).obj (A ⊗ B) ⟶ X) (g : X ⟶ X') :
     bijection i _ _ _ (f ≫ g) = bijection i _ _ _ f ≫ g := by
   dsimp [bijection]
-  -- Porting note: added
-  erw [homEquiv_symm_apply_eq, homEquiv_symm_apply_eq, homEquiv_apply_eq, homEquiv_apply_eq,
+  rw [homEquiv_symm_apply_eq, homEquiv_symm_apply_eq, homEquiv_apply_eq, homEquiv_apply_eq,
     homEquiv_symm_apply_eq, homEquiv_symm_apply_eq, homEquiv_apply_eq, homEquiv_apply_eq]
   apply i.map_injective
   rw [Functor.FullyFaithful.map_preimage, i.map_comp,

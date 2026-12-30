@@ -276,10 +276,12 @@ end Coyoneda
 
 namespace Functor
 
-/-- The data which expresses that a functor `F : Cᵒᵖ ⥤ Type v` is representable by `Y : C`.
+/--
+The data which expresses that a functor `F : Cᵒᵖ ⥤ Type v` is representable by `Y : C`.
 
 In the situation where `F` factors through a concrete category, it may be more convenient to use
-the API in the file `Mathlib/CategoryTheory/ConcreteCategory/Representable.lean`. -/
+the API in the file `Mathlib/CategoryTheory/ConcreteCategory/Representable.lean`.
+-/
 structure RepresentableBy (F : Cᵒᵖ ⥤ Type v) (Y : C) where
   /-- the natural bijection `(X ⟶ Y) ≃ F.obj (op X)`. -/
   homEquiv {X : C} : (X ⟶ Y) ≃ F.obj (op X)
@@ -1122,7 +1124,7 @@ lemma isIso_of_coyoneda_map_bijective {X Y : C} (f : X ⟶ Y)
     IsIso f := by
   obtain ⟨g, hg : f ≫ g = 𝟙 X⟩ := (hf X).2 (𝟙 X)
   refine ⟨g, hg, (hf _).1 ?_⟩
-  simp only [Category.comp_id, ← Category.assoc, hg, Category.id_comp]
+  simp [← Category.assoc, hg]
 
 lemma isIso_iff_coyoneda_map_bijective {X Y : C} (f : X ⟶ Y) :
     IsIso f ↔ (∀ (T : C), Function.Bijective (fun (x : Y ⟶ T) => f ≫ x)) := by

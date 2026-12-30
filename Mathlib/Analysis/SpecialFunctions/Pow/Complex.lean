@@ -146,19 +146,23 @@ lemma cpow_ofNat_inv_pow (x : ℂ) (n : ℕ) [n.AtLeastTwo] :
     (x ^ ((ofNat(n) : ℂ)⁻¹)) ^ (ofNat(n) : ℕ) = x :=
   cpow_nat_inv_pow _ (NeZero.ne n)
 
-/-- A version of `Complex.cpow_int_mul` with RHS that matches `Complex.cpow_mul`.
+/--
+A version of `Complex.cpow_int_mul` with RHS that matches `Complex.cpow_mul`.
 
 The assumptions on the arguments are needed
-because the equality fails, e.g., for `x = -I`, `n = 2`, `y = 1/2`. -/
+because the equality fails, e.g., for `x = -I`, `n = 2`, `y = 1/2`.
+-/
 lemma cpow_int_mul' {x : ℂ} {n : ℤ} (hlt : -π < n * x.arg) (hle : n * x.arg ≤ π) (y : ℂ) :
     x ^ (n * y) = (x ^ n) ^ y := by
   rw [mul_comm] at hlt hle
   rw [cpow_mul, cpow_intCast] <;> simpa [log_im]
 
-/-- A version of `Complex.cpow_nat_mul` with RHS that matches `Complex.cpow_mul`.
+/--
+A version of `Complex.cpow_nat_mul` with RHS that matches `Complex.cpow_mul`.
 
 The assumptions on the arguments are needed
-because the equality fails, e.g., for `x = -I`, `n = 2`, `y = 1/2`. -/
+because the equality fails, e.g., for `x = -I`, `n = 2`, `y = 1/2`.
+-/
 lemma cpow_nat_mul' {x : ℂ} {n : ℕ} (hlt : -π < n * x.arg) (hle : n * x.arg ≤ π) (y : ℂ) :
     x ^ (n * y) = (x ^ n) ^ y :=
   cpow_int_mul' hlt hle y
@@ -244,8 +248,8 @@ lemma natCast_mul_natCast_cpow (m n : ℕ) (s : ℂ) : (m * n : ℂ) ^ s = m ^ s
 
 lemma natCast_cpow_natCast_mul (n m : ℕ) (z : ℂ) : (n : ℂ) ^ (m * z) = ((n : ℂ) ^ m) ^ z := by
   refine cpow_nat_mul' (x := n) (n := m) ?_ ?_ z
-  · simp only [natCast_arg, mul_zero, Left.neg_neg_iff, pi_pos]
-  · simp only [natCast_arg, mul_zero, pi_pos.le]
+  · simp [pi_pos]
+  · simp [pi_pos.le]
 
 theorem inv_cpow_eq_ite (x : ℂ) (n : ℂ) :
     x⁻¹ ^ n = if x.arg = π then conj (x ^ conj n)⁻¹ else (x ^ n)⁻¹ := by
@@ -296,7 +300,6 @@ end Complex
 -- /-!
 -- ## Tactic extensions for complex powers
 -- -/
-
 
 -- namespace NormNum
 

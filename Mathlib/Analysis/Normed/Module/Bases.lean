@@ -23,7 +23,7 @@ sequential notion with modern generalized bases.
 
 ## Overview
 
-A **basis** in a normed space allows every vector to be expanded as a (potentially infinite) linear
+A *basis* in a normed space allows every vector to be expanded as a (potentially infinite) linear
 combination of basis vectors. Historically, this was defined strictly for sequences with convergence
 of partial sums (the "classical Schauder basis").
 
@@ -32,9 +32,10 @@ However, modern functional analysis requires bases indexed by arbitrary sets
 is defined via nets over finite subsets (unconditional convergence).
 
 This file provides a unified structure `GeneralSchauderBasis` that captures both:
-* **Classical Schauder Bases:** Indexed by `ℕ`, using `SummationFilter.conditional`
+
+* *Classical Schauder Bases:* Indexed by `ℕ`, using `SummationFilter.conditional`
   to enforce sequential convergence of partial sums.
-* **Unconditional/Extended Bases:** Indexed by an arbitrary type `β`, using
+* *Unconditional/Extended Bases:* Indexed by an arbitrary type `β`, using
   `SummationFilter.unconditional` to enforce convergence of the net of all finite subsets.
 
 ## Main Definitions
@@ -71,9 +72,9 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 ## References
 
-* [Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space Theory][Albiac_Kalton_2016].
-* [Singer, Ivan, Bases in Banach spaces][Singer_1970].
-* [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969].
+* {cite "Albiac_Kalton_2016"}[F. Albiac, N. J. Kalton, _Topics in Banach Space Theory_].
+* {cite "Singer_1970"}[I. Singer, _Bases in Banach spaces_].
+* {cite "MartiJurg1969"}[J. T. Marti, _Introduction to the theory of bases_].
 -/
 
 @[expose] public section
@@ -92,6 +93,7 @@ open scoped Classical in
 A generalized Schauder basis indexed by `β` with summation along filter `L`.
 
 The key fields are:
+
 * `basis`: The basis vectors `e i` for `i : β`
 * `coord`: The coordinate functionals `f i` for `i : β` in the dual space
 * `ortho`: Biorthogonality condition `f i (e j) = if i = j then 1 else 0`
@@ -125,10 +127,11 @@ abbrev SchauderBasis (𝕜 : Type*) (X : Type*) [NontriviallyNormedField 𝕜]
 An unconditional Schauder basis indexed by `β`.
 
 In the literature, this is known as:
-* An **Extended Basis** [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969]:
-Defined via convergence of the net of finite partial sums.
-* An **Unconditional Basis** [Singer, Ivan., Bases in Banach spaces][Singer_1970]: On an arbitrary
-set, convergence is necessarily unconditional.
+
+* An *Extended Basis* {cite "MartiJurg1969"}[Marti 1969]:
+  Defined via convergence of the net of finite partial sums.
+* An *Unconditional Basis* {cite "Singer_1970"}[Singer 1970]:
+  On an arbitrary set, convergence is necessarily unconditional.
 
 This structure generalizes the classical Schauder basis by replacing sequential
 convergence with summability over the directed set of finite subsets.
@@ -178,12 +181,12 @@ theorem tendsto_proj (x : X) : Tendsto (fun A ↦ b.proj A x) L.filter (𝓝 x) 
 theorem range_proj_eq_span (A : Finset β) :
     (b.proj A).toLinearMap.range = Submodule.span 𝕜 (b '' A) := by
   apply le_antisymm
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     rw [ContinuousLinearMap.coe_coe, proj_apply]
     exact Submodule.sum_mem _ fun i hi ↦
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, hi, rfl⟩)
   · rw [Submodule.span_le]
-    rintro _ ⟨i, hi, rfl⟩
+    rintro - ⟨i, hi, rfl⟩
     use b i
     rw [ContinuousLinearMap.coe_coe, proj_apply_basis_mem, ite_eq_left (Finset.mem_coe.mp hi)]
 
@@ -256,7 +259,7 @@ theorem bddAbove_range_nnNorm_proj [CompleteSpace X] :
   obtain ⟨C, hC⟩ := b.exists_norm_proj_le
   have hCpos : 0 ≤ C := by simpa [GeneralSchauderBasis.proj_empty] using hC ∅
   refine ⟨C.toNNReal, ?_⟩
-  rintro _ ⟨A, rfl⟩
+  rintro - ⟨A, rfl⟩
   rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnNorm]
   exact hC A
 
@@ -358,7 +361,7 @@ theorem bddAbove_range_nnNorm_proj [CompleteSpace X] :
   obtain ⟨C, hC⟩ := b.exists_norm_proj_le
   have hCpos : 0 ≤ C := by simpa [proj_zero] using hC 0
   refine ⟨C.toNNReal, ?_⟩
-  rintro _ ⟨n, rfl⟩
+  rintro - ⟨n, rfl⟩
   rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnNorm]
   exact hC n
 
@@ -426,10 +429,10 @@ lemma finrank_range_succSub_eq_one {P : ℕ → X →L[𝕜] X}
   let V := (P n).toLinearMap.range
   let W := (P (n + 1)).toLinearMap.range
   have hV : V ≤ W := by
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     exact ⟨P n y, by simp [ContinuousLinearMap.coe_coe, hcomp]⟩
   have hUW : U ≤ W := by
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     exact Submodule.sub_mem W ⟨y, rfl⟩ (hV ⟨y, rfl⟩)
   have hW : W = U ⊔ V := by
     apply le_antisymm
@@ -452,6 +455,7 @@ variable (𝕜 X) in
 /-- Data for constructing a Schauder basis from a sequence of finite-rank projections.
 
 Given a sequence of continuous linear maps `P n : X →L[𝕜] X` satisfying:
+
 * `P 0 = 0` and `finrank(range(P n)) = n`,
 * `P n ∘ P m = P (min n m)` (the projections are nested and commute),
 * `P n x → x` for every `x` (pointwise convergence to the identity),
@@ -460,7 +464,8 @@ the differences `succSub P n = P (n+1) - P n` are rank-one operators
 (see `finrank_range_succSub_eq_one`). Choosing a nonzero vector `e n` in the range of each
 `succSub P n` yields a Schauder basis for `X`.
 
-Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data. -/
+Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data.
+-/
 structure RankOneDecomposition where
   /-- The sequence of finite-rank projections. -/
   P : ℕ → X →L[𝕜] X
@@ -515,7 +520,7 @@ def basis : SchauderBasis 𝕜 X :=
     coord := fun n ↦ LinearMap.mkContinuous
       { toFun := coeff n
         map_add' := fun x y ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
-          simp only [add_smul, ← hcoeff, map_add]
+          simp [add_smul, ← hcoeff]
         map_smul' := fun c x ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
           dsimp only [RingHom.id_apply]
           rw [smul_eq_mul, ← smul_smul, ← hcoeff, ← hcoeff, map_smul] }

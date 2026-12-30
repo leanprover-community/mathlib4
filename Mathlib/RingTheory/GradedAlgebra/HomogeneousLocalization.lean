@@ -17,11 +17,11 @@ import Mathlib.Algebra.Group.Submonoid.Finsupp
 
 ## Notation
 
-- `ι` is a commutative monoid;
-- `A` is a commutative ring;
-- `σ` is a class of additive subgroups of `A`;
-- `𝒜 : ι → σ` is the grading of `A`;
-- `x : Submonoid A` is a submonoid
+* `ι` is a commutative monoid;
+* `A` is a commutative ring;
+* `σ` is a class of additive subgroups of `A`;
+* `𝒜 : ι → σ` is the grading of `A`;
+* `x : Submonoid A` is a submonoid
 
 ## Main definitions and results
 
@@ -56,10 +56,8 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
   `f.den_mem_deg` is a proof that `f.den ∈ 𝒜 f.deg`.
 * `HomogeneousLocalization.eq_num_div_den`: if `f : HomogeneousLocalization 𝒜 x`, then
   `f.val : Aₓ` is equal to `f.num / f.den`.
-
 * `HomogeneousLocalization.isLocalRing`: `HomogeneousLocalization 𝒜 x` is a local ring when `x` is
   the complement of some prime ideals.
-
 * `HomogeneousLocalization.map`: Let `A` and `B` be two graded rings and `g : A → B` a
   grading-preserving ring map. If `P ≤ A` and `Q ≤ B` are submonoids such that `P ≤ g⁻¹(Q)`, then
   `g` induces a ring map between the homogeneous localization of `A` at `P` and the homogeneous
@@ -67,11 +65,10 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]
+* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -763,7 +760,6 @@ set_option backward.isDefEq.respectTransparency.types false in
   obtain ⟨⟨i, x, s, hs⟩, rfl⟩ := x.mk_surjective
   simp [localRingHom, map_mk]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsLocalHom (localRingHom f I J hIJ) where
   map_nonunit x hx := by
     rw [← isUnit_iff_isUnit_val] at hx ⊢
@@ -808,7 +804,7 @@ set_option backward.privateInPublic.warn false in
 include hg in
 lemma range_awayMapAux_subset :
     Set.range (awayMapAux 𝒜 (f := f) ⟨_, hx⟩) ⊆ Set.range (val (𝒜 := 𝒜)) := by
-  rintro _ ⟨z, rfl⟩
+  rintro - ⟨z, rfl⟩
   obtain ⟨⟨n, ⟨a, ha⟩, ⟨b, hb'⟩, j, rfl : _ = b⟩, rfl⟩ := mk_surjective z
   use mk ⟨n+j•e,⟨a*g^j, ?_⟩, ⟨x^j, ?_⟩, j, rfl⟩
   · simp [awayMapAux_mk 𝒜 (hx := hx)]
@@ -848,7 +844,7 @@ lemma awayMap_fromZeroRingHom (a) :
     awayMap 𝒜 hg hx (fromZeroRingHom 𝒜 _ a) = fromZeroRingHom 𝒜 _ a := by
   ext
   simp only [fromZeroRingHom, val_awayMap]
-  convert! IsLocalization.lift_eq _ _
+  exact IsLocalization.lift_eq _ _
 
 lemma val_awayMap_mk (n a i hi) : (awayMap 𝒜 hg hx (mk ⟨n, a, ⟨f ^ i, hi⟩, ⟨i, rfl⟩⟩)).val =
     Localization.mk (a * g ^ i) ⟨x ^ i, (Submonoid.mem_powers_iff _ _).mpr ⟨i, rfl⟩⟩ := by
@@ -922,7 +918,7 @@ theorem Away.isLocalization_mul (hd : d ≠ 0) :
     replace e := congr(val $e)
     simp only [RingHom.algebraMap_toAlgebra, awayMap_mk, val_mk,
       Localization.mk_eq_mk_iff, Localization.r_iff_exists] at e
-    obtain ⟨⟨_, k, rfl⟩, hc⟩ := e
+    obtain ⟨⟨-, k, rfl⟩, hc⟩ := e
     refine ⟨⟨_, k + m + n, rfl⟩, ?_⟩
     ext
     simp only [val_mul, val_pow, val_mk, Localization.mk_pow,
@@ -1010,7 +1006,7 @@ theorem Away.adjoin_mk_prod_pow_eq_top_of_pos {f : A} {d : ℕ} (hf : f ∈ 𝒜
   rw [← top_le_iff]
   change ⊤ ≤ (Algebra.adjoin (𝒜 0) _).toSubmodule
   rw [← HomogeneousLocalization.Away.span_mk_prod_pow_eq_top hf v hx dv hxd, Submodule.span_le]
-  rintro _ ⟨a, ai, hai, rfl⟩
+  rintro - ⟨a, ai, hai, rfl⟩
   have H₀ : (a - ∑ i : ι', dv i * (ai i / d)) • d = ∑ k : ι', (ai k % d) • dv k := by
     rw [smul_eq_mul, tsub_mul, ← smul_eq_mul, ← hai]
     conv => enter [1, 1, 2, i]; rw [← Nat.mod_add_div (ai i) d]
@@ -1085,7 +1081,7 @@ theorem Away.adjoin_mk_prod_pow_eq_top {f : A} {d : ℕ} (hf : f ∈ 𝒜 d)
     exact Algebra.subset_adjoin ⟨⟨i, by simpa [s] using hi⟩, rfl⟩
   rw [← top_le_iff, ← this]
   apply Algebra.adjoin_mono
-  rintro _ ⟨a, ai, hai : ∑ x ∈ s.attach, _ = _, h, rfl⟩
+  rintro - ⟨a, ai, hai : ∑ x ∈ s.attach, _ = _, h, rfl⟩
   refine ⟨a, fun i ↦ if hi : i ∈ s then ai ⟨i, hi⟩ else 0, ?_, ?_, ?_⟩
   · simpa [Finset.sum_attach_eq_sum_dite] using hai
   · simp [apply_dite, dite_apply, h]
@@ -1105,7 +1101,7 @@ lemma Away.finiteType (f : A) (d : ℕ) (hf : f ∈ 𝒜 d) :
   · let f' := Away.mk 𝒜 hf 1 1 (by simp [hd, GradedOne.one_mem])
     refine ⟨{f'}, Set.finite_singleton f', ?_⟩
     rw [Algebra.adjoin_le_iff]
-    rintro _ ⟨a, ai, hai, hai', rfl⟩
+    rintro - ⟨a, ai, hai, hai', rfl⟩
     obtain rfl : ai = 0 := funext <| by simpa [hd, hdx] using hai
     simp only [Finset.univ_eq_attach, Pi.zero_apply, pow_zero, Finset.prod_const_one, mem_coe]
     convert pow_mem (Algebra.self_mem_adjoin_singleton (𝒜 0) f') a using 1
@@ -1117,7 +1113,7 @@ lemma Away.finiteType (f : A) (d : ℕ) (hf : f ∈ 𝒜 d) :
   let F : s' → Away 𝒜 f := fun ai ↦ Away.mk 𝒜 hf ai.val.1.val (∏ i, i ^ (ai.val.2 i).val)
     (by convert SetLike.prod_pow_mem_graded _ _ _ _ fun i _ ↦ hxd i; exact ai.property.symm)
   apply (Set.finite_range F).subset
-  rintro _ ⟨a, ai, hai, hai', rfl⟩
+  rintro - ⟨a, ai, hai, hai', rfl⟩
   refine ⟨⟨⟨⟨a, ?_⟩, fun i ↦ ⟨ai i, (hai' i).trans_lt d.lt_succ_self⟩⟩, hai⟩, rfl⟩
   rw [Nat.lt_succ_iff, ← mul_le_mul_iff_of_pos_right hd, ← smul_eq_mul, ← hai, Finset.sum_mul]
   simp_rw [smul_eq_mul, mul_comm _ d]

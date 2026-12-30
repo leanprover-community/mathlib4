@@ -26,15 +26,12 @@ this side condition for convenience.
 
 * `AdicCompletion.isLocalRing_of_fg` : for a local ring `R` with finitely generated maximal ideal,
   its completion with respect to `IsLocalRing.maximalIdeal R` is local ring.
-
 * `AdicCompletion.maximalIdeal_eq_map_of_fg` : for a local ring `R` with finitely generated
   maximal ideal, the maximal ideal of its completion with respect to `IsLocalRing.maximalIdeal R`
   is equal to `IsLocalRing.maximalIdeal R` mapped by algebra map.
-
 * `AdicCompletion.isAdicComplete_of_fg` : for a local ring `R` with finitely generated
   maximal ideal, `AdicCompletion (IsLocalRing.maximalIdeal R) R` itself is complete with respect to
   its maximal ideal.
-
 * `AdicCompletion.spanFinrank_maximalIdeal_eq` : for Noetherian local ring `R`, minimal number of
   generators of maximal ideal of `R` and `AdicCompletion (IsLocalRing.maximalIdeal R) R` are equal.
 -/
@@ -64,7 +61,7 @@ lemma isAdicComplete_self (fg : I.FG) :
 lemma isMaximal_map_of_le (m : Ideal R) [m.IsMaximal] (le : I ≤ m) (fg : I.FG) :
     (m.map (algebraMap R (AdicCompletion I R))).IsMaximal := by
   have mapeq : m.map (algebraMap R (AdicCompletion I R)) = (m.map (Ideal.Quotient.mk I)).comap
-    (AdicCompletion.evalOneₐ I).toRingHom := by
+    (AdicCompletion.evalOneₐ I) := by
     rw [← AdicCompletion.evalOneₐ_comp_algebraMap_eq_mk, ← Ideal.map_map,
       Ideal.comap_map_of_surjective' (evalOneₐ I).toRingHom (evalOneₐ_surjective I),
       eq_comm, sup_eq_left, AdicCompletion.ker_evalOneₐ_eq_map I fg]

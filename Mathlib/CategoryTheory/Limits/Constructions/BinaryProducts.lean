@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructing binary product from pullbacks and terminal object.
 
@@ -20,7 +17,6 @@ We also provide the dual.
 -/
 
 @[expose] public section
-
 
 universe v v' u u'
 

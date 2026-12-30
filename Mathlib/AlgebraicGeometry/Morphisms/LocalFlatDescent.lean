@@ -16,11 +16,11 @@ import Mathlib.RingTheory.Etale.Descent
 In this file we provide instances that show that the following local properties satisfy fpqc
 descent:
 
-- locally of finite type
-- locally of finite presentation
-- smooth
-- formally unramified
-- étale
+* locally of finite type
+* locally of finite presentation
+* smooth
+* formally unramified
+* étale
 -/
 
 public section
@@ -31,19 +31,19 @@ universe u
 
 namespace AlgebraicGeometry
 
-instance : DescendsAlong @LocallyOfFiniteType (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance : DescendsAlong locallyOfFiniteType (surjective ⊓ flat ⊓ quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.FiniteType.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @LocallyOfFinitePresentation (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance : DescendsAlong locallyOfFinitePresentation (surjective ⊓ flat ⊓ quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.FinitePresentation.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @Smooth (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance : DescendsAlong smooth (surjective ⊓ flat ⊓ quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.Smooth.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @FormallyUnramified (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance : DescendsAlong formallyUnramified (surjective ⊓ flat ⊓ quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.FormallyUnramified.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @Etale (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance : DescendsAlong etale (surjective ⊓ flat ⊓ quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.Etale.codescendsAlong_faithfullyFlat
 
 end AlgebraicGeometry

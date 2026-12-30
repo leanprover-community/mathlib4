@@ -25,6 +25,11 @@ such that `M^~(U)` is the set of dependent functions that are locally fractions.
 
 * `AlgebraicGeometry.tilde` : `M^~` as a sheaf of `𝒪_{Spec R}`-modules.
 * `AlgebraicGeometry.tilde.adjunction` : `~` is left adjoint to taking global sections.
+
+## References
+
+* {cite "grothendieck-1971"}[A. Grothendieck, J. Dieudonné,
+  _Éléments de géométrie algébrique I. Le langage des schémas_]
 -/
 
 @[expose] public noncomputable section
@@ -41,14 +46,14 @@ open _root_.PrimeSpectrum
 
 /-- The forgetful functor from `𝒪_{Spec R}` modules to sheaves of `R`-modules. -/
 def modulesSpecToSheaf :
-    (Spec R).Modules ⥤ TopCat.Sheaf (ModuleCat R) (Spec R) :=
+    (Spec R).Modules ⥤ TopCat.Sheaf (ModuleCat.{u} R) (Spec R) :=
   SheafOfModules.forgetToSheafModuleCat (Spec R).ringCatSheaf (.op ⊤)
     (Limits.initialOpOfTerminal Limits.isTerminalTop) ⋙
   sheafCompose _ (ModuleCat.restrictScalars (Scheme.ΓSpecIso R).inv.hom)
 
 /-- The global section functor for `𝒪_{Spec R}` modules -/
 noncomputable
-def moduleSpecΓFunctor : (Spec R).Modules ⥤ ModuleCat R :=
+def moduleSpecΓFunctor : (Spec R).Modules ⥤ ModuleCat.{u} R :=
   modulesSpecToSheaf ⋙ TopCat.Sheaf.forget _ _ ⋙ (evaluation _ _).obj (.op ⊤)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -199,18 +204,18 @@ instance (x : PrimeSpectrum.Top R) :
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The tilde construction is functorial. -/
-protected noncomputable def map {M N : ModuleCat R} (f : M ⟶ N) : tilde M ⟶ tilde N :=
+protected noncomputable def map {M N : ModuleCat.{u} R} (f : M ⟶ N) : tilde M ⟶ tilde N :=
   SpecModulesToSheafFullyFaithful.preimage ⟨(modulesSpecToSheafIso M).hom ≫
     { app U := ModuleCat.ofHom (StructureSheaf.comapₗ f.hom _ _ .rfl) } ≫
     (modulesSpecToSheafIso N).inv⟩
 
 @[simp, reassoc]
-protected lemma map_id {M : ModuleCat R} : tilde.map (𝟙 M) = 𝟙 _ := by
+protected lemma map_id {M : ModuleCat.{u} R} : tilde.map (𝟙 M) = 𝟙 _ := by
   ext p x
   exact Subtype.ext (funext fun y ↦ congr($(LocalizedModule.map_id _) _))
 
 @[simp, reassoc]
-protected lemma map_comp {M N P : ModuleCat R} (f : M ⟶ N) (g : N ⟶ P) :
+protected lemma map_comp {M N P : ModuleCat.{u} R} (f : M ⟶ N) (g : N ⟶ P) :
     tilde.map (f ≫ g) = tilde.map f ≫ tilde.map g := by
   ext p x
   exact Subtype.ext (funext fun y ↦ congr($(IsLocalizedModule.map_comp' y.val.asIdeal.primeCompl
@@ -219,7 +224,7 @@ protected lemma map_comp {M N P : ModuleCat R} (f : M ⟶ N) (g : N ⟶ P) :
       (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl P) _ _) _))
 
 @[reassoc (attr := simp)]
-lemma toOpen_map_app {M N : ModuleCat R} (f : M ⟶ N)
+lemma toOpen_map_app {M N : ModuleCat.{u} R} (f : M ⟶ N)
     (U : TopologicalSpace.Opens (PrimeSpectrum R)) :
     toOpen M U ≫ (modulesSpecToSheaf.map (tilde.map f)).hom.app _ =
     f ≫ toOpen N U := by
@@ -229,23 +234,20 @@ lemma toOpen_map_app {M N : ModuleCat R} (f : M ⟶ N)
 
 variable (R) in
 /-- Tilde as a functor -/
-@[simps] protected noncomputable def functor : ModuleCat R ⥤ (Spec R).Modules where
+@[simps] protected noncomputable def functor : ModuleCat.{u} R ⥤ (Spec R).Modules where
   obj := tilde
   map := tilde.map
 
 set_option backward.isDefEq.respectTransparency.types false in
-instance isIso_toOpen_top {M : ModuleCat R} : IsIso (toOpen M ⊤) := by
+instance isIso_toOpen_top {M : ModuleCat.{u} R} : IsIso (toOpen M ⊤) := by
   rw [toOpen, isIso_comp_right_iff, ConcreteCategory.isIso_iff_bijective]
   exact StructureSheaf.toOpenₗ_top_bijective
 
 /-- The isomorphism between the global sections of `M^~` and `M`. -/
 @[simps! hom]
-noncomputable def isoTop (M : ModuleCat R) :
+noncomputable def isoTop (M : ModuleCat.{u} R) :
     M ≅ (modulesSpecToSheaf.obj (tilde M)).presheaf.obj (.op ⊤) :=
   asIso (toOpen M ⊤)
-
-@[deprecated (since := "2026-05-30")]
-alias isUnit_algebraMap_end_basicOpen := Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen
 
 end tilde
 
@@ -295,10 +297,10 @@ lemma Scheme.Modules.toOpen_fromTildeΓ_app (M : (Spec R).Modules) (U) :
       NatTrans.naturality, ← Category.assoc, this, ← Functor.map_comp, ← op_comp, homOfLE_comp]
     simp
   subst hU
-  simp only [fromTildeΓ, inducedFunctor_obj, homOfLE_leOfHom, Functor.FullyFaithful.map_preimage,
+  simp only [fromTildeΓ, inducedFunctor_obj, Functor.FullyFaithful.map_preimage,
     TopCat.Sheaf.extend_hom_app]
   ext x
-  refine (IsLocalizedModule.lift_apply (.powers (M := R) 1)
+  exact (IsLocalizedModule.lift_apply (.powers (M := R) 1)
     (tilde.toOpen _ (PrimeSpectrum.basicOpen (R := R) 1)).hom
     ((modulesSpecToSheaf.obj M).obj.map (homOfLE le_top).op).hom (by simp) x)
 
@@ -448,7 +450,7 @@ def presentationTilde (s : Set M) (hs : Submodule.span R s = ⊤)
     congrm ModuleCat.ofHom $H₁.linearMap_comp_eq_zero) ?_
   letI h₁ := ModuleCat.isColimitCokernelCofork _ _ H₁
     (by simp [← LinearMap.range_eq_top, Finsupp.range_linearCombination, hs])
-  refine IsCokernel.ofIso _ (CokernelCofork.mapIsColimit _ h₁ (tilde.functor R)) _ (tildeFinsupp t)
+  exact IsCokernel.ofIso _ (CokernelCofork.mapIsColimit _ h₁ (tilde.functor R)) _ (tildeFinsupp t)
     (tildeFinsupp s) (.refl _) (by simp) (by simp)
 
 instance : (tilde M).IsQuasicoherent :=
@@ -503,7 +505,7 @@ theorem isLocalizing_of_isIso_app_top {M N : TopCat.Sheaf (ModuleCat.{u} R) (Spe
   rw [φ.hom.naturality]
   exact IsLocalizedModule.of_linearEquiv_right _ _ (asIso (φ.hom.app (op ⊤))).toLinearEquiv
 
-theorem isLocalizing_tilde (M : ModuleCat R) :
+theorem isLocalizing_tilde (M : ModuleCat.{u} R) :
     IsLocalizing (modulesSpecToSheaf.obj (tilde M)) := by
   intro f
   -- We can't rewrite with `tilde.toOpen_res` below, because of def-eq abuse between
@@ -531,7 +533,7 @@ theorem isIso_fromTildeΓ_iff_isLocalizing (M : (Spec R).Modules) :
 /-- `Scheme.Modules.pushforward` and `modulesSpecToSheaf` commute -/
 def pushforwardCompModulesSpecToSheafIso :
     Scheme.Modules.pushforward (Spec.map φ) ⋙ modulesSpecToSheaf ≅
-      modulesSpecToSheaf ⋙ TopCat.Sheaf.pushforward (ModuleCat S) (Spec.map φ).base ⋙
+      modulesSpecToSheaf ⋙ TopCat.Sheaf.pushforward (ModuleCat.{u} S) (Spec.map φ).base ⋙
       sheafCompose _ (ModuleCat.restrictScalars φ.hom) :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (SheafOfModules.pushforwardCompForgetToSheafModuleCat _ _ _
@@ -546,8 +548,6 @@ theorem isLocalizing_pushforward_of_isLocalizing {M : (Spec S).Modules}
     IsLocalizing (modulesSpecToSheaf.obj ((Scheme.Modules.pushforward (Spec.map φ)).obj M)) := by
   rw [← Functor.comp_obj,
   isLocalizing_iff_of_iso ((pushforwardCompModulesSpecToSheafIso φ).app M)]
-  have : CommRing ((Spec S).ringCatSheaf.obj.obj ((Opens.map (Spec.map φ).base).op.obj (op ⊤))) :=
-    inferInstanceAs (CommRing Γ(Spec S, ⊤))
   algebraize [φ.hom]
   exact fun f => IsLocalizedModule.restrictScalars_powers f _ (h := h (φ f))
 
@@ -624,7 +624,8 @@ variable (M : (Spec R).Modules)
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Auxiliary structure used in the proof of `Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent`.
-These are conditions d1) and d2) from [Theoreme 1.4.1, grothendieck-1971]. -/
+These are conditions d1) and d2) from
+{cite "grothendieck-1971"}[Grothendieck–Dieudonné 1971], Théorème 1.4.1. -/
 -- TODO: Generalise this to a general scheme, replacing `f : R` by sections over a suitable set.
 private structure Aux (V : (Spec R).Opens) where
   existence (f : R) (hf : basicOpen f ≤ V) (s : Γ(M, basicOpen f)) :
@@ -652,7 +653,7 @@ private lemma Aux.of_le {M : (Spec R).Modules} {V : (Spec R).Opens} (g : R) (hg 
 set_option backward.isDefEq.respectTransparency false in
 /-- This is the key computation for the proof of
 `Scheme.Modules.isQuasicoherent_iff_isIso_fromTildeΓ`.
- [Lemme 1.4.1.1][grothendieck-1971] -/
+See {cite "grothendieck-1971"}[Grothendieck–Dieudonné 1971], Lemme 1.4.1.1. -/
 private lemma Aux.of_eq_iSup_basicOpen {M : (Spec R).Modules} (V : (Spec R).Opens)
     {ι : Type*} [Finite ι] (g : ι → R) (hg : V = ⨆ i, basicOpen (g i))
     (h₁ : ∀ (i : ι), Aux M (basicOpen (g i))) :
@@ -779,7 +780,7 @@ private lemma isLocalizing_iff_aux (M : (Spec R).Modules) :
     refine ⟨fun f hle s ↦ ?_, fun f hle s hs ↦ ?_⟩
     · obtain ⟨n, y, hy⟩ := (hf f).surj _ _ s
       use n, y, hy.symm
-    · obtain ⟨⟨_, n, rfl⟩, hn⟩ := (IsLocalizedModule.eq_zero_iff (.powers f) (φ f)).mp hs
+    · obtain ⟨⟨-, n, rfl⟩, hn⟩ := (IsLocalizedModule.eq_zero_iff (.powers f) (φ f)).mp hs
       use n, hn
   · exact Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen f le_rfl
   · intro x
@@ -813,9 +814,9 @@ private lemma aux_basicOpen_of_aux_restrict (M : (Spec R).Modules) (g : R)
     have := congr((e _ hf).hom $ht)
     dsimp [M'] at this
     rw [← ConcreteCategory.comp_apply] at this
-    simp only [homOfLE_leOfHom, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom,
-      eqToHom_op, Iso.trans_inv, Functor.mapIso_inv, Iso.op_inv, eqToIso.inv, e, iso] at this ⊢
-    simp only [homOfLE_leOfHom, Scheme.Modules.map_restrictAppIso_hom_assoc, AddCommGrpCat.hom_comp,
+    simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, eqToHom_op,
+      Iso.trans_inv, Functor.mapIso_inv, Iso.op_inv, eqToIso.inv, e, iso] at this ⊢
+    simp only [Scheme.Modules.map_restrictAppIso_hom_assoc, AddCommGrpCat.hom_comp,
       AddMonoidHom.coe_comp, Function.comp_apply, ← map_pow, ψ] at this
     rw [Scheme.Modules.restrictAppIso_smul_Spec] at this
     simpa [← Functor.map_comp_apply, eqToHom_comp_homOfLE_op, homOfLE_op_comp_eqToHom] using this
@@ -882,7 +883,7 @@ set_option backward.isDefEq.respectTransparency false in
 of quasi-coherent `𝒪_{Spec R}`-modules. -/
 @[simps! functor inverse unitIso counitIso_hom_app_hom]
 def tildeEquiv :
-    ModuleCat R ≌ (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).FullSubcategory where
+    ModuleCat.{u} R ≌ (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).FullSubcategory where
   functor := ObjectProperty.lift _ (tilde.functor R) fun _ ↦ by
     dsimp [SheafOfModules.isQuasicoherent]
     infer_instance

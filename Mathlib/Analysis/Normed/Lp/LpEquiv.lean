@@ -5,14 +5,15 @@ Authors: Jireh Loreaux
 -/
 module
 
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Infty
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Single
 public import Mathlib.Analysis.Normed.Lp.PiLp
-public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
 /-!
-# Equivalences among $L^p$ spaces
+# Equivalences among $`L^p` spaces
 
-In this file we collect a variety of equivalences among various $L^p$ spaces.  In particular,
+In this file we collect a variety of equivalences among various $`L^p` spaces.  In particular,
 when `α` is a `Fintype`, given `E : α → Type u` and `p : ℝ≥0∞`, if all `E i` for `i : α` are
 normed, additive commutative groups, there is a natural linear isometric
 equivalence `lpPiLpₗᵢ : lp E p ≃ₗᵢ PiLp p E`. In addition, when `α` is a discrete topological
@@ -20,16 +21,16 @@ space, the bounded continuous functions `α →ᵇ β` correspond exactly to `lp
 Here there can be more structure, including ring and algebra structures,
 and we implement these equivalences accordingly as well.
 
-We keep this as a separate file so that the various $L^p$ space files don't import the others.
+We keep this as a separate file so that the various $`L^p` space files don't import the others.
 
 Recall that `PiLp` is just a type synonym for `Π i, E i` but given a different metric and norm
 structure, although the topological, uniform and bornological structures coincide definitionally.
 These structures are only defined on `PiLp` for `Fintype α`, so there are no issues of convergence
 to consider.
 
-While `PreLp` is also a type synonym for `Π i, E i`, it allows for infinite index types. On this
-type there is a predicate `Memℓp` which says that the relevant `p`-norm is finite and `lp E p` is
-the subtype of `PreLp` satisfying `Memℓp`.
+On the other hand, `lp E p` allows for infinite index types. On `Π i, E i` there is a predicate
+`Memℓp` which says that the relevant `p`-norm is finite, and `lp E p` is a structure bundling a
+function `Π i, E i` with a proof that it satisfies `Memℓp`.
 
 ## TODO
 
@@ -45,7 +46,6 @@ open scoped ENNReal
 
 section LpPiLp
 
-
 variable {α : Type*} {E : α → Type*} [∀ i, NormedAddCommGroup (E i)] {p : ℝ≥0∞}
 
 section Finite
@@ -60,7 +60,7 @@ def Equiv.lpPiLp : lp E p ≃ PiLp p E where
 theorem coe_equiv_lpPiLp (f : lp E p) : Equiv.lpPiLp f = ⇑f :=
   rfl
 
-theorem coe_equiv_lpPiLp_symm (f : PiLp p E) : (Equiv.lpPiLp.symm f : ∀ i, E i) = f :=
+theorem coe_equiv_lpPiLp_symm (f : PiLp p E) : (Equiv.lpPiLp.symm f : Π i, E i) = f :=
   rfl
 
 /-- The canonical `AddEquiv` between `lp E p` and `PiLp p E` when `E : α → Type u` with
@@ -72,7 +72,7 @@ theorem coe_addEquiv_lpPiLp (f : lp E p) : AddEquiv.lpPiLp f = ⇑f :=
   rfl
 
 theorem coe_addEquiv_lpPiLp_symm (f : PiLp p E) :
-    (AddEquiv.lpPiLp.symm f : ∀ i, E i) = f :=
+    (AddEquiv.lpPiLp.symm f : Π i, E i) = f :=
   rfl
 
 end Finite
@@ -97,11 +97,11 @@ noncomputable def lpPiLpₗᵢ [Fact (1 ≤ p)] : lp E p ≃ₗᵢ[𝕜] PiLp p 
 
 variable {𝕜 E}
 
-theorem coe_lpPiLpₗᵢ [Fact (1 ≤ p)] (f : lp E p) : (lpPiLpₗᵢ E 𝕜 f : ∀ i, E i) = f :=
+theorem coe_lpPiLpₗᵢ [Fact (1 ≤ p)] (f : lp E p) : (lpPiLpₗᵢ E 𝕜 f : Π i, E i) = f :=
   rfl
 
 theorem coe_lpPiLpₗᵢ_symm [Fact (1 ≤ p)] (f : PiLp p E) :
-    ((lpPiLpₗᵢ E 𝕜).symm f : ∀ i, E i) = f :=
+    ((lpPiLpₗᵢ E 𝕜).symm f : Π i, E i) = f :=
   rfl
 
 @[simp]
@@ -119,74 +119,69 @@ open scoped BoundedContinuousFunction
 
 open BoundedContinuousFunction
 
-variable {α E R A : Type*} (𝕜 : Type*) [TopologicalSpace α] [DiscreteTopology α]
-variable [NormedRing A] [NormOneClass A] [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A]
+variable {X E R A : Type*} (𝕜 : Type*) [TopologicalSpace X] [DiscreteTopology X]
+variable [NormedRing A] [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A]
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NonUnitalNormedRing R]
 
 section NormedAddCommGroup
 
-/-- The canonical map between `lp (fun _ : α ↦ E) ∞` and `α →ᵇ E` as an `AddEquiv`. -/
-noncomputable def AddEquiv.lpBCF : lp (fun _ : α ↦ E) ∞ ≃+ (α →ᵇ E) where
-  toFun f := ofNormedAddCommGroupDiscrete f ‖f‖ <| le_ciSup (memℓp_infty_iff.mp f.prop)
+/-- The canonical map between `lp (fun _ : X ↦ E) ∞` and `X →ᵇ E` as an `AddEquiv`. -/
+noncomputable def AddEquiv.lpBCF : lp (fun _ : X ↦ E) ∞ ≃+ (X →ᵇ E) where
+  toFun f := ofNormedAddCommGroupDiscrete f ‖f‖ <| le_ciSup (memℓp_infty_iff.mp f.memℓp)
   invFun f := ⟨⇑f, f.bddAbove_range_norm_comp⟩
   map_add' _f _g := rfl
 
-
-theorem coe_addEquiv_lpBCF (f : lp (fun _ : α ↦ E) ∞) : (AddEquiv.lpBCF f : α → E) = f :=
+theorem coe_addEquiv_lpBCF (f : lp (fun _ : X ↦ E) ∞) : (AddEquiv.lpBCF f : X → E) = f :=
   rfl
 
-theorem coe_addEquiv_lpBCF_symm (f : α →ᵇ E) : (AddEquiv.lpBCF.symm f : α → E) = f :=
+theorem coe_addEquiv_lpBCF_symm (f : X →ᵇ E) : (AddEquiv.lpBCF.symm f : X → E) = f :=
   rfl
 
 variable (E)
 
-/-- The canonical map between `lp (fun _ : α ↦ E) ∞` and `α →ᵇ E` as a `LinearIsometryEquiv`. -/
-noncomputable def lpBCFₗᵢ : lp (fun _ : α ↦ E) ∞ ≃ₗᵢ[𝕜] α →ᵇ E :=
+/-- The canonical map between `lp (fun _ : X ↦ E) ∞` and `X →ᵇ E` as a `LinearIsometryEquiv`. -/
+noncomputable def lpBCFₗᵢ : lp (fun _ : X ↦ E) ∞ ≃ₗᵢ[𝕜] X →ᵇ E :=
   { AddEquiv.lpBCF with
     map_smul' := fun _ _ ↦ rfl
     norm_map' := fun f ↦ by simp only [norm_eq_iSup_norm, lp.norm_eq_ciSup]; rfl }
 
-
 variable {𝕜 E}
 
-theorem coe_lpBCFₗᵢ (f : lp (fun _ : α ↦ E) ∞) : (lpBCFₗᵢ E 𝕜 f : α → E) = f :=
+theorem coe_lpBCFₗᵢ (f : lp (fun _ : X ↦ E) ∞) : (lpBCFₗᵢ E 𝕜 f : X → E) = f :=
   rfl
 
-theorem coe_lpBCFₗᵢ_symm (f : α →ᵇ E) : ((lpBCFₗᵢ E 𝕜).symm f : α → E) = f :=
+theorem coe_lpBCFₗᵢ_symm (f : X →ᵇ E) : ((lpBCFₗᵢ E 𝕜).symm f : X → E) = f :=
   rfl
 
 end NormedAddCommGroup
 
 section RingAlgebra
 
-/-- The canonical map between `lp (fun _ : α ↦ R) ∞` and `α →ᵇ R` as a `RingEquiv`. -/
-noncomputable def RingEquiv.lpBCF : lp (fun _ : α ↦ R) ∞ ≃+* (α →ᵇ R) :=
+/-- The canonical map between `lp (fun _ : X ↦ R) ∞` and `X →ᵇ R` as a `RingEquiv`. -/
+noncomputable def RingEquiv.lpBCF : lp (fun _ : X ↦ R) ∞ ≃+* (X →ᵇ R) :=
   { @AddEquiv.lpBCF _ R _ _ _ with
     map_mul' := fun _f _g => rfl }
 
-theorem coe_ringEquiv_lpBCF (f : lp (fun _ : α ↦ R) ∞) : (RingEquiv.lpBCF f : α → R) = f :=
+theorem coe_ringEquiv_lpBCF (f : lp (fun _ : X ↦ R) ∞) : (RingEquiv.lpBCF f : X → R) = f :=
   rfl
 
-theorem coe_ringEquiv_lpBCF_symm (f : α →ᵇ R) : (RingEquiv.lpBCF.symm f : α → R) = f :=
+theorem coe_ringEquiv_lpBCF_symm (f : X →ᵇ R) : (RingEquiv.lpBCF.symm f : X → R) = f :=
   rfl
 
-variable (α)
+variable (X)
 
--- even `α` needs to be explicit here for elaboration
--- the `NormOneClass A` shouldn't really be necessary, but currently it is for
--- `one_memℓp_infty` to get the `Ring` instance on `lp`.
-/-- The canonical map between `lp (fun _ : α ↦ A) ∞` and `α →ᵇ A` as an `AlgEquiv`. -/
-noncomputable def AlgEquiv.lpBCF : lp (fun _ : α ↦ A) ∞ ≃ₐ[𝕜] α →ᵇ A :=
+-- even `X` needs to be explicit here for elaboration
+/-- The canonical map between `lp (fun _ : X ↦ A) ∞` and `X →ᵇ A` as an `AlgEquiv`. -/
+noncomputable def AlgEquiv.lpBCF : lp (fun _ : X ↦ A) ∞ ≃ₐ[𝕜] X →ᵇ A :=
   { RingEquiv.lpBCF with map_smul' _ _ := rfl }
 
+variable {X 𝕜}
 
-variable {α 𝕜}
-
-theorem coe_algEquiv_lpBCF (f : lp (fun _ : α ↦ A) ∞) :
-    (AlgEquiv.lpBCF (A := A) α 𝕜 f : α → A) = f :=
+theorem coe_algEquiv_lpBCF (f : lp (fun _ : X ↦ A) ∞) :
+    (AlgEquiv.lpBCF (A := A) X 𝕜 f : X → A) = f :=
   rfl
 
-theorem coe_algEquiv_lpBCF_symm (f : α →ᵇ A) : ((AlgEquiv.lpBCF (A := A) α 𝕜).symm f : α → A) = f :=
+theorem coe_algEquiv_lpBCF_symm (f : X →ᵇ A) : ((AlgEquiv.lpBCF (A := A) X 𝕜).symm f : X → A) = f :=
   rfl
 
 end RingAlgebra

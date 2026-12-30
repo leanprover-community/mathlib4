@@ -23,7 +23,7 @@ a functor `PresheafOfModules.colimitFunctor : PresheafOfModules R ⥤ ModuleCat 
 
 * Define fiber functors on categories of (pre)sheaves of modules
 * Refactor `Mathlib/Algebra/Category/ModuleCat/Stalk.lean` so that it uses
-this slightly more general construction.
+  this slightly more general construction.
 -/
 
 @[expose] public section
@@ -46,7 +46,7 @@ variable (cR) in
 functor `ModuleCat cR.pt ⥤ PresheafOfModules R` which sends a module `M`
 over `cR.pt` to a presheaf of modules whose underlying presheaf of
 abelian groups is the constant functor `Cᵒᵖ ⥤ AddCommGrpCat` with value `M`. -/
-noncomputable def constFunctor : ModuleCat cR.pt ⥤ PresheafOfModules.{w} R where
+noncomputable def constFunctor : ModuleCat.{w} cR.pt ⥤ PresheafOfModules.{w} R where
   obj M :=
     { obj X := (ModuleCat.restrictScalars (cR.ι.app X).hom).obj M
       map {X Y} f :=
@@ -361,12 +361,12 @@ noncomputable def colimitAdjunction :
     colimitFunctor.{w} hcR ⊣ constFunctor.{w} cR :=
   Adjunction.mkOfHomEquiv
     { homEquiv _ _ := (ModuleColimit.homEquiv _ _).toEquiv
-      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm _ _ _ _ _
+      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm ..
       homEquiv_naturality_right _ _ := ModuleColimit.homEquiv_naturality_right _ _ _ _ }
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma colimitAdjunction_homEquiv
-    (F : PresheafOfModules R) (G : ModuleCat cR.pt) :
+    (F : PresheafOfModules R) (G : ModuleCat.{w} cR.pt) :
     dsimp% (colimitAdjunction.{w} hcR).homEquiv F G =
       (ModuleColimit.homEquiv hcR
         (colimit.isColimit F.presheaf)).toEquiv := by
@@ -374,7 +374,7 @@ lemma colimitAdjunction_homEquiv
 
 open ModuleColimit in
 lemma colimitAdjunction_homEquiv_symm_apply
-    {F : PresheafOfModules R} {G : ModuleCat cR.pt}
+    {F : PresheafOfModules R} {G : ModuleCat.{w} cR.pt}
     (β : F ⟶ (constFunctor cR).obj G) {X : Cᵒᵖ} (m : F.obj X) :
     ((colimitAdjunction.{w} hcR).homEquiv F G).symm β
       (ModuleColimit.ιM (hcR := hcR) (hcM := colimit.isColimit F.presheaf) m) =

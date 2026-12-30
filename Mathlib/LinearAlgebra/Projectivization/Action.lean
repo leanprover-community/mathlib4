@@ -11,10 +11,6 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.LinearAlgebra.SpecialLinearGroup
 
 import Mathlib.LinearAlgebra.Center
-import Mathlib.LinearAlgebra.Transvection.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Group actions on projectivization
@@ -57,7 +53,7 @@ lemma generalLinearGroup_smul_def (g : LinearMap.GeneralLinearGroup K V) (x : �
 
 lemma matrixSpecialLinearGroup_smul_def {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F]
     (g : Matrix.SpecialLinearGroup ι F) (x : ℙ F (ι → F)) :
-    g • x = g.toLin'_equiv • x := by
+    g • x = g.toLin'Equiv • x := by
   rfl
 
 @[simp]
@@ -179,7 +175,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 instance : IsMultiplyPretransitive (Matrix.SpecialLinearGroup ι K) (ℙ K (ι → K)) 2 :=
   let φ : SpecialLinearGroup K (ι → K) →* Matrix.SpecialLinearGroup ι K :=
-    Matrix.SpecialLinearGroup.toLin'_equiv.symm.toMonoidHom
+    Matrix.SpecialLinearGroup.toLin'Equiv.symm.toMonoidHom
   let f : ℙ K (ι → K) →ₑ[φ] ℙ K (ι → K) :=
     { toFun := id
       map_smul' g D := by simp [φ, matrixSpecialLinearGroup_smul_def]}
@@ -202,7 +198,7 @@ lemma SL_mulAction_ker :
       · simpa [LinearIndependent.pair_iff' hv, mk_eq_mk_iff'] using! hm (.mk K v hv)
     have hscalar : m.val = Matrix.scalar ι a := calc
       m.val = LinearMap.toMatrix' f := by
-        rw [hf, Matrix.SpecialLinearGroup.toLin'_to_linearMap, LinearMap.toMatrix'_toLin']
+        rw [hf, Matrix.SpecialLinearGroup.toLin'_to_linearMap, Matrix.toMatrix'_mulVecLin]
       _ = (algebraMap K (Module.End K (ι → K)) a).toMatrix' := congrArg LinearMap.toMatrix' ha
       _ = Matrix.scalar ι a := LinearMap.toMatrix'_algebraMap a
     exact ⟨a, by simpa [hscalar] using m.property, hscalar.symm⟩

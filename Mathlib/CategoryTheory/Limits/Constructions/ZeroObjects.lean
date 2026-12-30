@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits involving zero objects
 
@@ -18,7 +15,6 @@ and pullbacks/pushouts over a zero object are products/coproducts.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

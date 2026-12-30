@@ -8,9 +8,6 @@ module
 public import Mathlib.Probability.Density
 public import Mathlib.Probability.Moments.Variance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Law of a random variable
 
@@ -134,7 +131,7 @@ lemma _root_.MeasureTheory.MeasurePreserving.fun_comp_hasLaw {𝓨 : Type*} {m�
     HasLaw (fun ω ↦ Y (X ω)) ν P :=
   hY.comp_hasLaw hX
 
-@[to_additive]
+@[to_fun (attr := to_additive) hasLaw_fun_mul]
 lemma IndepFun.hasLaw_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [MeasurableMul₂ M]
     {μ ν : Measure M} [SigmaFinite μ] [SigmaFinite ν] {X Y : Ω → M}
     (hX : HasLaw X μ P) (hY : HasLaw Y ν P) (hXY : X ⟂ᵢ[P] Y) :
@@ -143,12 +140,6 @@ lemma IndepFun.hasLaw_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [Measu
     rw [hXY.map_mul_eq_map_mconv_map₀' hX.aemeasurable hY.aemeasurable, hX.map_eq, hY.map_eq]
     · rwa [hX.map_eq]
     · rwa [hY.map_eq]
-
-@[to_additive]
-lemma IndepFun.hasLaw_fun_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [MeasurableMul₂ M]
-    {μ ν : Measure M} [SigmaFinite μ] [SigmaFinite ν] {X Y : Ω → M}
-    (hX : HasLaw X μ P) (hY : HasLaw Y ν P) (hXY : X ⟂ᵢ[P] Y) :
-    HasLaw (fun ω ↦ X ω * Y ω) (μ ∗ₘ ν) P := hXY.hasLaw_mul hX hY
 
 @[to_fun memLp_fun_comp]
 lemma HasLaw.memLp_comp {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε] (hX : HasLaw X μ P)
@@ -188,6 +179,7 @@ lemma HasLaw.integral_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [← Function.id_comp X, hX.integral_comp aestronglyMeasurable_id]
   simp
 
+@[to_fun covariance_fun_comp]
 lemma HasLaw.covariance_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     cov[f ∘ X, g ∘ X; P] = cov[f, g; μ] := by
@@ -198,11 +190,6 @@ lemma HasLaw.covariance_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
     exact hg.aestronglyMeasurable
   · exact hX.aemeasurable
 
-lemma HasLaw.covariance_fun_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
-    (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
-    cov[fun ω ↦ f (X ω), fun ω ↦ g (X ω); P] = cov[f, g; μ] :=
-  hX.covariance_comp hf hg
-
 lemma HasLaw.variance_eq {μ : Measure ℝ} {X : Ω → ℝ} (hX : HasLaw X μ P) :
     Var[X; P] = Var[id; μ] := by
   rw [← hX.map_eq, variance_map aemeasurable_id hX.aemeasurable, Function.id_comp]
@@ -210,6 +197,18 @@ lemma HasLaw.variance_eq {μ : Measure ℝ} {X : Ω → ℝ} (hX : HasLaw X μ P
 lemma HasPDF.hasLaw [h : HasPDF X P μ] : HasLaw X (μ.withDensity (pdf X P μ)) P where
   aemeasurable := h.aemeasurable
   map_eq := map_eq_withDensity_pdf X P μ
+
+/-- A random variable whose law has density `f` has a probability density function. -/
+lemma HasLaw.hasPDF {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : HasPDF X P μ :=
+  hasPDF_of_map_eq_withDensity hX.aemeasurable f hf hX.map_eq
+
+/-- If a random variable has law `μ.withDensity f`, its probability density function with
+respect to the σ-finite measure `μ` is almost everywhere equal to `f`. -/
+lemma HasLaw.pdf_eq [SigmaFinite μ] {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : pdf X P μ =ᵐ[μ] f := by
+  have : HasPDF X P μ := hX.hasPDF hf
+  exact (pdf.eq_of_map_eq_withDensity' f hf).mp hX.map_eq
 
 lemma HasLaw.ae_eq_of_smul_dirac {c : ℝ≥0∞} [MeasurableSingletonClass 𝓧] {x : 𝓧}
     (hX : HasLaw X (c • .dirac x) P) :

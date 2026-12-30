@@ -9,9 +9,6 @@ public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.Category.BoolAlg
 public import Mathlib.Order.Category.FinBddDistLat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of finite Boolean algebras
 
@@ -30,7 +27,6 @@ FintypeCat_to_FinBoolAlg_op.left_op
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -84,7 +80,7 @@ instance forgetToBoolAlgFaithful : (forget₂ FinBoolAlg BoolAlg).Faithful :=
 @[simps]
 instance hasForgetToFinPartOrd : HasForget₂ FinBoolAlg FinPartOrd where
   forget₂.obj X := ↧X
-  forget₂.map {X Y} f := InducedCategory.homMk (PartOrd.ofHom f.hom.hom)
+  forget₂.map {X Y} f := InducedCategory.homMk (PartOrd.ofHom f.hom.hom.toOrderHom)
 
 instance forgetToFinPartOrdFaithful : (forget₂ FinBoolAlg FinPartOrd).Faithful where
   map_injective h := by
@@ -95,8 +91,8 @@ instance forgetToFinPartOrdFaithful : (forget₂ FinBoolAlg FinPartOrd).Faithful
 them. -/
 @[simps]
 def Iso.mk {α β : FinBoolAlg.{u}} (e : α ≃o β) : α ≅ β where
-  hom := InducedCategory.homMk (BoolAlg.ofHom e)
-  inv := InducedCategory.homMk (BoolAlg.ofHom e.symm)
+  hom := InducedCategory.homMk (BoolAlg.ofHom e.toBoundedLatticeHom)
+  inv := InducedCategory.homMk (BoolAlg.ofHom e.symm.toBoundedLatticeHom)
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
@@ -128,4 +124,4 @@ noncomputable def fintypeToFinBoolAlgOp : FintypeCat ⥤ FinBoolAlgᵒᵖ where
   obj X := op ↧(Set X)
   map {X Y} f :=
     Quiver.Hom.op <| InducedCategory.homMk <|
-      BoolAlg.ofHom <| CompleteLatticeHom.setPreimage f
+      BoolAlg.ofHom <| (CompleteLatticeHom.setPreimage f).toBoundedLatticeHom
