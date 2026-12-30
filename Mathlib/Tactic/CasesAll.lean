@@ -28,7 +28,7 @@ namespace Mathlib.Tactic.CasesAll
 /-- Whether `e` is a free variable whose type is (an application of) a structure. -/
 private def _root_.Lean.Expr.isStructureFVar? (e : Expr) : MetaM Bool := do
   let .fvar fvarId := e | return false
-  let ty ← whnfD (← fvarId.getType)
+  let ty ← whnfR (← fvarId.getType)
   let .const n _ := ty.getAppFn | return false
   return isStructure (← getEnv) n
 
