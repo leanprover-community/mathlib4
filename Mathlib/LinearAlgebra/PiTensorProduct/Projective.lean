@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 import Mathlib.LinearAlgebra.PiTensorProduct.Generators
+import Mathlib.LinearAlgebra.TensorProduct.Projective
 
 /-!
 
@@ -74,7 +75,6 @@ instance instProjective : Projective R (⨂[R] i, P i) := by
       rw [← Fintype.card_eq_nat_card, Fintype.card_compl_set, Fintype.card_eq_nat_card, hι,
         Fintype.card_unique, add_tsub_cancel_right]
     have : Projective R (⨂[R] i : ({i₀}ᶜ : Set ι), P i) := hn hi₀
-    have : Projective R (P i₀) := by infer_instance
     exact .of_equiv' (equivPiTensorComplSingletonTensor R P i₀).symm
 
 /-- A helper for `piTensorHomEquiv` which constructs the underlying equivalence recursively
