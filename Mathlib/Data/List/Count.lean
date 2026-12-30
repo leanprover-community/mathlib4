@@ -5,10 +5,11 @@ Authors: Parikshit Khanna, Jeremy Avigad, Leonardo de Moura, Floris van Doorn, M
 -/
 module
 
-public import Batteries.Data.List.Perm
-public import Mathlib.Tactic.Common
 public import Batteries.Data.List.Lemmas
-public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.Common
+
+import Batteries.Data.List.Perm
+import Mathlib.Tactic.Attr.Core
 
 /-!
 # Counting in lists
@@ -20,8 +21,6 @@ elements of a list satisfying a predicate and equal to a given element respectiv
 public section
 
 assert_not_exists Monoid Set.range
-
-open Nat
 
 variable {α β : Type*}
 

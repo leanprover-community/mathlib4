@@ -14,14 +14,13 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 In this file, we introduce a definition `Functor.PushoutObjObj.flipTensor`
 which switches the two morphisms involved in pushout-tensor-products
 in a braided category.
-
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory MonoidalCategory Limits Opposite
+open CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.Functor.PushoutObjObj
 

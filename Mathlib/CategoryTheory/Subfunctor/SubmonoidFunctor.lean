@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.MonCat.Basic
 public import Mathlib.Algebra.Group.Submonoid.Operations
-public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.CategoryTheory.Subfunctor.Basic
+
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
 /-!
 # Functors of submonoids
@@ -20,15 +21,13 @@ We provide the complete lattice structure and the basic functoriality properties
 
 ## TODO
 
-- Show the Galois connection between `SubmonoidFunctor.image` and `SubmonoidFunctor.comap`
+* Show the Galois connection between `SubmonoidFunctor.image` and `SubmonoidFunctor.comap`
   and provide the related API.
 -/
 
 @[expose] public section
 
 universe w v u
-
-open CategoryTheory
 
 namespace CategoryTheory
 

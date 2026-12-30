@@ -6,11 +6,12 @@ Authors: Weiyi Wang
 module
 
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
-public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Order.Module.Archimedean
 public import Mathlib.Algebra.Order.Monoid.PNat
 public import Mathlib.Basic.Sign.Defs
 public import Mathlib.RingTheory.Localization.FractionRing
+
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # Divisible Hull of an abelian group
@@ -26,7 +27,7 @@ Furthermore, we show that
 * when `M` is a linearly ordered group, `DivisibleHull M` is an ordered `ℚ`-module, and
   `ArchimedeanClass` is preserved.
 
-Despite the name, this file doesn't implement a `DivisibleBy` instance on `DivisibleHull`. This
+Despite the name, this file doesn't implement an `IsDivisibleBy` instance on `DivisibleHull`. This
 should be implemented on `LocalizedModule` in a more general setting (TODO: implement this).
 This file mainly focuses on the specialization to `ℕ` and the linear order property introduced by
 it.
@@ -36,7 +37,6 @@ it.
 * `DivisibleHull M` is the divisible hull of an abelian group.
 * `DivisibleHull.archimedeanClassOrderIso M` is the equivalence between `ArchimedeanClass M` and
   `ArchimedeanClass (DivisibleHull M)`.
-
 -/
 
 @[expose] public section
@@ -148,7 +148,7 @@ theorem nnqsmul_mk (a : ℚ≥0) (m : M) (s : ℕ+) :
   simp [IsLocalization.eq_mk'_iff_mul_eq]
 
 section TorsionFree
-variable [IsAddTorsionFree M]
+variable [HasUniqueDiv M]
 
 theorem mk_eq_mk_iff_smul_eq_smul {m m' : M} {s s' : ℕ+} :
     mk m s = mk m' s' ↔ s'.val • m = s.val • m' := by
@@ -185,19 +185,16 @@ theorem qsmul_def (a : ℚ) (x : DivisibleHull M) :
 theorem zero_qsmul (x : DivisibleHull M) : (0 : ℚ) • x = 0 := by
   simp [qsmul_def]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_of_nonneg {a : ℚ} (h : 0 ≤ a) (x : DivisibleHull M) :
     a • x = (show ℚ≥0 from ⟨a, h⟩) • x := by
   have := h.eq_or_lt
   aesop (add simp [qsmul_def, abs_of_pos])
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_of_nonpos {a : ℚ} (h : a ≤ 0) (x : DivisibleHull M) :
     a • x = -((show ℚ≥0 from ⟨-a, Left.nonneg_neg_iff.mpr h⟩) • x) := by
   have := h.eq_or_lt
   aesop (add simp [qsmul_def, abs_of_neg])
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_mk (a : ℚ) (m : M) (s : ℕ+) :
     a • mk m s = mk (a.num • m) (⟨a.den, a.den_pos⟩ * s) := by
   obtain h | h := le_total 0 a
@@ -211,7 +208,6 @@ theorem qsmul_mk (a : ℚ) (m : M) (s : ℕ+) :
       simpa using h
     simp [nnqsmul_mk, this, ← neg_mk]
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable
 instance : Module ℚ (DivisibleHull M) where
   one_smul x := by
@@ -226,7 +222,7 @@ instance : Module ℚ (DivisibleHull M) where
     use 1
     suffices ((a + b).num * a.den * b.den * (s * s)) • m =
         ((a.num * b.den + b.num * a.den) * (a + b).den * (s * s)) • m by
-      convert! this using 1
+      convert this using 1
       all_goals
       simp [← natCast_zsmul, smul_smul, ← add_smul]
       ring_nf
@@ -236,7 +232,7 @@ instance : Module ℚ (DivisibleHull M) where
     simp_rw [qsmul_mk, mk_eq_mk]
     use 1
     suffices ((a * b).num * a.den * b.den * s) • m = (a.num * b.num * (a * b).den * s) • m by
-      convert! this using 1
+      convert this using 1
       all_goals
       simp [← natCast_zsmul, smul_smul]
       ring_nf
@@ -256,7 +252,7 @@ private theorem lift_aux (m n m' n' : M) (s t s' t' : ℕ+)
     (t.val • m ≤ s.val • n) = (t'.val • m' ≤ s'.val • n') := by
   rw [mk_eq_mk_iff_smul_eq_smul] at h h'
   rw [propext_iff, ← nsmul_le_nsmul_iff_right (mul_ne_zero s'.ne_zero t'.ne_zero)]
-  convert! (nsmul_le_nsmul_iff_right (M := M) (mul_ne_zero s.ne_zero t.ne_zero)) using 2
+  convert (nsmul_le_nsmul_iff_right (M := M) (mul_ne_zero s.ne_zero t.ne_zero)) using 2
   · simp_rw [smul_smul, mul_rotate s'.val, ← smul_smul, h, smul_smul]
     ring_nf
   · simp_rw [smul_smul, ← mul_rotate s'.val, ← smul_smul, ← h', smul_smul]
@@ -311,25 +307,24 @@ instance : IsOrderedCancelAddMonoid (DivisibleHull M) :=
     induction c with | mk mc sc
     simp_rw [mk_add_mk]
     rw [mk_lt_mk] at ⊢ h
-    simp_rw [PNat.mul_coe, mul_smul, smul_add, smul_smul]
+    simp_rw [PNat.val_mul, mul_smul, smul_add, smul_smul]
     have := add_lt_add_right (nsmul_lt_nsmul_right (sa * sa).ne_zero h) ((sa * sb * sc.val) • ma)
-    simp_rw [PNat.mul_coe, smul_smul] at this
-    convert! this using 3 <;> ring)
+    simp_rw [PNat.val_mul, smul_smul] at this
+    convert this using 3 <;> ring)
 
-set_option backward.isDefEq.respectTransparency false in
 instance : IsStrictOrderedModule ℚ≥0 (DivisibleHull M) where
   smul_lt_smul_of_pos_left a ha b c h := by
     induction b with | mk mb sb
     induction c with | mk mc sc
     simp_rw [mk_lt_mk] at h
-    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe]
+    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.val_mul]
     simp_rw [mul_right_comm _ _ a.num, mul_smul _ _ mc, mul_smul _ _ mb]
     exact (nsmul_right_strictMono (by simpa using ha.ne.symm)).lt_iff_lt.mpr h
   smul_lt_smul_of_pos_right a ha b c h := by
     induction a with | mk m s
-    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe, PNat.mk_coe]
+    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.val_mul]
     refine smul_lt_smul_of_pos_right ?_ ?_
-    · convert! mul_lt_mul_of_pos_right (NNRat.lt_def.mp h) (show 0 < s.val by simp) using 1 <;> ring
+    · convert mul_lt_mul_of_pos_right (NNRat.lt_def.mp h) (show 0 < s.val by simp) using 1 <;> ring
     · rw [← mk_zero 1, mk_lt_mk] at ha
       simpa using ha
 
@@ -338,7 +333,6 @@ end LinearOrder
 section OrderedGroup
 variable {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
 
-set_option backward.isDefEq.respectTransparency false in
 instance : IsStrictOrderedModule ℚ (DivisibleHull M) where
   smul_lt_smul_of_pos_left a ha b c h := by
     simp_rw [qsmul_of_nonneg ha.le]

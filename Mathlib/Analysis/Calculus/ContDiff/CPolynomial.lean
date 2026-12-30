@@ -5,7 +5,6 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
 /-!
@@ -17,9 +16,7 @@ of continuous multilinear maps.
 
 public section
 
-open Filter
-
-open scoped ENNReal ContDiff
+open scoped ContDiff
 
 universe u v
 

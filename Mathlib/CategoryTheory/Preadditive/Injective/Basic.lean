@@ -15,7 +15,6 @@ An object `J` is injective iff every morphism into `J` can be obtained by extend
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory Limits Opposite
@@ -85,7 +84,7 @@ theorem comp_factorThru {J X Y : C} [Injective J] (g : X ⟶ J) (f : X ⟶ Y) [M
 
 section
 
-open ZeroObject
+open scoped ZeroObject
 
 instance zero_injective [HasZeroObject C] : Injective (0 : C) :=
   (isZero_zero C).injective
@@ -190,7 +189,6 @@ open CategoryTheory.Functor
 variable {D : Type u₂} [Category.{v₂} D]
 variable {L : C ⥤ D} {R : D ⥤ C} [PreservesMonomorphisms L]
 
-set_option backward.defeqAttrib.useBackward true in
 theorem injective_of_adjoint (adj : L ⊣ R) (J : D) [Injective J] : Injective <| R.obj J :=
   ⟨fun {A} {_} g f im =>
     ⟨adj.homEquiv _ _ (factorThru ((adj.homEquiv A J).symm g) (L.map f)),
@@ -366,6 +364,7 @@ lemma Retract.injective {X Y : C} (h : Retract X Y) [i : Injective Y] : Injectiv
   refine Injective.mk (fun {A B} f e _ ↦ ?_)
   rcases i.factors (f ≫ h.i) e with ⟨g, hg⟩
   use g ≫ h.r
-  simp [Category.assoc', hg]
+  rw [← Category.assoc, hg]
+  simp
 
 end CategoryTheory

@@ -5,8 +5,9 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.MeasureTheory.Integral.Asymptotics
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+import Mathlib.MeasureTheory.Integral.Asymptotics
 
 /-!
 # Integrals with exponential decay at ∞
@@ -23,10 +24,7 @@ for integrability:
 
 public section
 
-
-noncomputable section
-
-open Real intervalIntegral MeasureTheory Set Filter Asymptotics
+open Real MeasureTheory Set Filter Asymptotics
 
 open scoped Topology
 

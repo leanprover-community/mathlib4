@@ -5,8 +5,6 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Expect
-public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.Analysis.RCLike.Inner
 
 /-!
@@ -18,10 +16,9 @@ there are at most as many characters as there are elements of the group.
 
 public section
 
-open Finset hiding card
 open Fintype (card)
 open RCLike
-open scoped BigOperators ComplexConjugate DirectSum
+open scoped BigOperators
 
 variable {G R : Type*}
 

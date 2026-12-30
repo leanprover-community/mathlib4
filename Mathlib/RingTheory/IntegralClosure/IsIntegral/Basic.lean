@@ -5,11 +5,14 @@ Authors: Kenny Lau
 -/
 module
 
-public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.Algebra.Algebra.IsSimpleRing
+public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Algebra.Polynomial.Expand
-public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Finiteness.Subalgebra
-public import Mathlib.RingTheory.Polynomial.Tower
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+
+import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+import Mathlib.RingTheory.Polynomial.Tower
 
 /-!
 # Properties of integral elements.
@@ -70,7 +73,7 @@ theorem IsIntegral.map {B C F : Type*} [Ring B] [Ring C] [Algebra R B] [Algebra 
     [FunLike F B C] [AlgHomClass F A B C] (f : F)
     (hb : IsIntegral R b) : IsIntegral R (f b) := by
   rw [IsIntegral, ← ((AlgHom.ofClass f).restrictScalars R).comp_algebraMap]
-  exact .map hb (RingHomClass.toRingHom f)
+  exact .map hb (.ofClass f)
 
 section
 
@@ -78,7 +81,7 @@ variable {A B : Type*} [Ring A] [Ring B] [Algebra R A] [Algebra R B]
 
 theorem isIntegral_algHom_iff (f : A →ₐ[R] B) (hf : Function.Injective f) {x : A} :
     IsIntegral R (f x) ↔ IsIntegral R x := by
-  simp [IsIntegral, ← RingHom.IsIntegralElem.map_iff (g := (f : A →+* B)) hf]
+  simp [IsIntegral, ← RingHom.IsIntegralElem.map_iff (g := f.toRingHom) hf]
 
 end
 
@@ -105,7 +108,7 @@ theorem IsIntegral.fg_adjoin_singleton [Algebra R B] {x : B} (hx : IsIntegral R 
     (Algebra.adjoin R {x}).toSubmodule.FG := by
   classical
   rcases hx with ⟨f, hfm, hfx⟩
-  use (Finset.range <| f.natDegree).image (x ^ ·)
+  use (Finset.range f.natDegree).image (x ^ ·)
   exact span_range_natDegree_eq_adjoin hfm (by rwa [aeval_def])
 
 variable (f : R →+* B)
@@ -173,8 +176,7 @@ theorem RingEquiv.isIntegral_iff {R S T : Type*} [CommRing R] [Ring S] [CommRing
       ⟨fun r t s ↦ by simp only [Algebra.smul_def, map_mul, ← h, mul_assoc]; rfl⟩
     exact IsIntegral.tower_top ha
   · have h' : (algebraMap T S) = (algebraMap R S).comp φ.symm.toRingHom := by
-      have : RingHomInvPair (φ : R →+* T) φ.symm := RingHomInvPair.of_ringEquiv _
-      simp only [← h, RingHom.comp_assoc, RingEquiv.toRingHom_eq_coe, RingHomCompTriple.comp_eq]
+      simp [← h, RingHom.comp_assoc, RingHomCompTriple.comp_eq]
     let : Algebra T R := φ.symm.toRingHom.toAlgebra
     let : IsScalarTower T R S :=
       ⟨fun r t s ↦ by simp only [Algebra.smul_def, map_mul, h', mul_assoc]; rfl⟩
@@ -183,7 +185,7 @@ theorem RingEquiv.isIntegral_iff {R S T : Type*} [CommRing R] [Ring S] [CommRing
 theorem map_isIntegral_int {B C F : Type*} [Ring B] [Ring C] {b : B}
     [FunLike F B C] [RingHomClass F B C] (f : F)
     (hb : IsIntegral ℤ b) : IsIntegral ℤ (f b) :=
-  hb.map (f : B →+* C).toIntAlgHom
+  hb.map (RingHom.ofClass f).toIntAlgHom
 
 theorem IsIntegral.of_subring {x : B} (T : Subring R) (hx : IsIntegral T x) : IsIntegral R x :=
   hx.tower_top
@@ -198,13 +200,19 @@ theorem isIntegral_algebraMap_iff [Algebra A B] [IsScalarTower R A B] {x : A} [F
     IsIntegral R (algebraMap A B x) ↔ IsIntegral R x :=
   isIntegral_algHom_iff (IsScalarTower.toAlgHom R A B) (FaithfulSMul.algebraMap_injective A B)
 
+theorem isIntegral_ratCast_iff {K : Type*} [DivisionRing K] [CharZero K] [Algebra R ℚ] [Algebra R K]
+    [IsScalarTower R ℚ K] {q : ℚ} : IsIntegral R (q : K) ↔ IsIntegral R q :=
+  isIntegral_algebraMap_iff (A := ℚ)
+
+@[deprecated (since := "2026-07-14")] alias IsIntegral.ratCast_iff := isIntegral_ratCast_iff
+
 theorem isIntegral_iff_isIntegral_closure_finite {r : B} :
     IsIntegral R r ↔ ∃ s : Set R, s.Finite ∧ IsIntegral (Subring.closure s) r := by
   constructor <;> intro hr
   · rcases hr with ⟨p, hmp, hpr⟩
     refine ⟨_, Finset.finite_toSet _, p.restriction, monic_restriction.2 hmp, ?_⟩
     rw [← aeval_def, ← aeval_map_algebraMap R r p.restriction, map_restriction, aeval_def, hpr]
-  rcases hr with ⟨s, _, hsr⟩
+  rcases hr with ⟨s, -, hsr⟩
   exact hsr.of_subring _
 
 @[stacks 09GH]
@@ -218,7 +226,7 @@ theorem fg_adjoin_of_finite {s : Set A} (hfs : s.Finite) (his : ∀ x ∈ s, IsI
     rw [← Set.union_singleton, Algebra.adjoin_union_coe_submodule]
     exact FG.mul
       (ih fun i hi => his i <| Set.mem_insert_of_mem a hi)
-      (his a <| Set.mem_insert a s).fg_adjoin_singleton
+      (his a <| Set.mem_insert_self a s).fg_adjoin_singleton
 
 theorem Algebra.finite_adjoin_of_finite_of_isIntegral {s : Set A} (hf : s.Finite)
     (hi : ∀ x ∈ s, IsIntegral R x) : Module.Finite R (adjoin R s) :=

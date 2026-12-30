@@ -20,14 +20,13 @@ are the inverse images of the corresponding properties of
 morphisms by the functor `e.functor : C ⥤ D`. Under these
 assumptions, we show that the model category axioms for `C`
 hold if they hold for `D`.
-
 -/
 
 @[expose] public section
 
 namespace HomotopicalAlgebra
 
-open CategoryTheory Limits
+open CategoryTheory
 
 /-- Transport of a model category structure on a category `D` via an equivalence of
 categories `e : C ≌ D`. We assume that the category `C` is already endowed

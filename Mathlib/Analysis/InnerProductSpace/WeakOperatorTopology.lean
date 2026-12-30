@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Star.TransferInstance
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
 
 /-!
@@ -19,10 +18,10 @@ applications of elements of the dual and inner products with vectors in the spac
 
 ## Main results
 
-+ `ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto`: a function `f : α → E →WOT[𝕜] F`
+* `ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto`: a function `f : α → E →WOT[𝕜] F`
   tends to `𝓝 A` if and only if `fun a ↦ ⟪y, (f a) x⟫_𝕜` tends to `𝓝 ⟪y, A x⟫_𝕜` for all
   `x : E`, `y : F`. Also included are the corresponding characterizations of continuity.
-+ The adjoint operation is continuous in the weak operator topology, declared as an instance of
+* The adjoint operation is continuous in the weak operator topology, declared as an instance of
   `ContinuousStar (F →WOT[𝕜] F)`.
 -/
 
@@ -56,20 +55,20 @@ lemma le_nhds_iff_forall_inner_apply_le_nhds {l : Filter (E →WOT[𝕜] F)}
     {A : E →WOT[𝕜] F} : l ≤ 𝓝 A ↔ ∀ x y, l.map (fun T => ⟪y, T x⟫_𝕜) ≤ 𝓝 (⟪y, A x⟫_𝕜) :=
   tendsto_iff_forall_inner_apply_tendsto (f := id)
 
-lemma continuousWithinAt_iff {α : Type*} [TopologicalSpace α]
-    {f : α → E →WOT[𝕜] F} {s : Set α} {a : α} :
+lemma continuousWithinAt_iff {X : Type*} [TopologicalSpace X]
+    {f : X → E →WOT[𝕜] F} {s : Set X} {a : X} :
     ContinuousWithinAt f s a ↔ ∀ x y, ContinuousWithinAt (⟪y, f · x⟫_𝕜) s a :=
   tendsto_iff_forall_inner_apply_tendsto
 
-lemma continuousAt_iff {α : Type*} [TopologicalSpace α] {f : α → E →WOT[𝕜] F} {a : α} :
+lemma continuousAt_iff {X : Type*} [TopologicalSpace X] {f : X → E →WOT[𝕜] F} {a : X} :
     ContinuousAt f a ↔ ∀ x y, ContinuousAt (⟪y, f · x⟫_𝕜) a :=
   tendsto_iff_forall_inner_apply_tendsto
 
-lemma continuousOn_iff {α : Type*} [TopologicalSpace α] {f : α → E →WOT[𝕜] F} {s : Set α} :
+lemma continuousOn_iff {X : Type*} [TopologicalSpace X] {f : X → E →WOT[𝕜] F} {s : Set X} :
     ContinuousOn f s ↔ ∀ x y, ContinuousOn (⟪y, f · x⟫_𝕜) s := by
   simp_rw [ContinuousOn, forall_comm (α := E), forall_comm (α := F), continuousWithinAt_iff]
 
-lemma continuous_iff {α : Type*} [TopologicalSpace α] {f : α → E →WOT[𝕜] F} :
+lemma continuous_iff {X : Type*} [TopologicalSpace X] {f : X → E →WOT[𝕜] F} :
     Continuous f ↔ ∀ x y, Continuous (⟪y, f · x⟫_𝕜) := by
   simp_rw [continuous_iff_continuousAt, forall_comm (α := E), forall_comm (α := F),
     continuousAt_iff]

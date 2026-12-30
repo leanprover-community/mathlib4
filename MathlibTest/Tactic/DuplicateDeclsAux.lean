@@ -1,6 +1,13 @@
-import Mathlib.Tactic.DuplicateDecls
+module
+
+public import Mathlib.Tactic.DuplicateDecls
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! Theorems-/
+
+@[expose] public section
 
 theorem one_add_one : 1 + 1 = 2 := rfl
 theorem one_add_one' : 1 + 1 = 2 := rfl

@@ -6,8 +6,6 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.CategoryTheory.Category.Cat
-public import Mathlib.CategoryTheory.Groupoid
-public import Mathlib.CategoryTheory.Types.Basic
 
 /-!
 # Objects of a category up to an isomorphism
@@ -17,7 +15,6 @@ The quotient with respect to this relation defines a functor from our category t
 -/
 
 @[expose] public section
-
 
 universe v u
 

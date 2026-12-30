@@ -5,8 +5,9 @@ Authors: Fabrizio Barroero
 -/
 module
 
-public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.RingTheory.PowerSeries.GaussNorm
+
+import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 
 /-!
 # Gauss norm for polynomials
@@ -24,7 +25,8 @@ In the file `Mathlib/RingTheory/PowerSeries/GaussNorm.lean`, the Gauss norm is d
 series. This is a generalization of the Gauss norm defined in this file in case `v` is a
 nonnegative function with `v 0 = 0` and `c ≥ 0`.
 
-## Main Definitions and Results
+## Main definitions and results
+
 * `Polynomial.gaussNorm` is the supremum of the set of all values of `v (p.coeff i) * c ^ i`
   for all `i` in the support of `p`, where `p` is a polynomial in `R[X]`, `v : R → ℝ` is a function
   and `c` is a real number.
@@ -170,10 +172,6 @@ Gauss norm is nonarchimedean. -/
 theorem isNonarchimedean_gaussNorm (hna : IsNonarchimedean v) {c : ℝ} (hc : 0 ≤ c) :
     IsNonarchimedean (gaussNorm v c) := by
   intro p q
-  rcases eq_or_ne p 0 with hp | _
-  · simp [hp]
-  rcases eq_or_ne q 0 with hq | _
-  · simp [hq]
   rcases eq_or_ne (p + q) 0 with hpq | hpq
   · simp [hpq, hc, gaussNorm_nonneg]
   simp only [gaussNorm, support_nonempty, ne_eq, hpq, not_false_eq_true, ↓reduceDIte,

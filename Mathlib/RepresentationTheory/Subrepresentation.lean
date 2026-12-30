@@ -6,13 +6,11 @@ Authors: FLT Project
 module
 
 public import Mathlib.RepresentationTheory.Basic
-public import Mathlib.LinearAlgebra.Span.Defs
 
 /-!
 # Subrepresentations
 
 This file defines subrepresentations of a monoid representation.
-
 -/
 
 @[expose] public section
@@ -42,8 +40,13 @@ variable [Semiring A] [Monoid G] [AddCommMonoid W] [Module A W] {ρ : Representa
 
 lemma toSubmodule_injective :
     Function.Injective (toSubmodule : Subrepresentation ρ → Submodule A W) := by
-  rintro ⟨_, _⟩
+  rintro ⟨-, -⟩
   congr!
+
+@[simp]
+lemma toSubmodule_inj {ρ₁ ρ₂ : Subrepresentation ρ} :
+    ρ₁.toSubmodule = ρ₂.toSubmodule ↔ ρ₁ = ρ₂ :=
+  toSubmodule_injective.eq_iff
 
 instance : SetLike (Subrepresentation ρ) W where
   coe ρ' := ρ'.toSubmodule
@@ -64,7 +67,7 @@ lemma toRepresentation_apply_mk {ρ' : Subrepresentation ρ} {g : G} {v w : W} {
   rw [Subtype.ext_iff]; rfl
 
 lemma toRepresentation_apply_coe {ρ' : Subrepresentation ρ} {g : G} {v w : ρ'.toSubmodule} :
-    ρ'.toRepresentation g v = w ↔ ρ g v.1 = w.1 := by
+    ρ'.toRepresentation g v = w ↔ ρ g v.val = w.val := by
   rw [Subtype.ext_iff]; rfl
 
 instance : Max (Subrepresentation ρ) where
@@ -79,7 +82,6 @@ instance : Min (Subrepresentation ρ) where
       simp only [Submodule.mem_inf, and_imp]
       rintro g x hx₁ hx₂
       exact ⟨ρ₁.apply_mem_toSubmodule g hx₁, ρ₂.apply_mem_toSubmodule g hx₂⟩
-
 
 @[simp, norm_cast]
 lemma coe_sup (ρ₁ ρ₂ : Subrepresentation ρ) : ↑(ρ₁ ⊔ ρ₂) = (ρ₁ : Set W) + (ρ₂ : Set W) :=

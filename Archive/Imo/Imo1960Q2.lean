@@ -10,9 +10,9 @@ public import Mathlib.Analysis.Real.Sqrt
 /-!
 # IMO 1960 Q2
 
-For what values of the variable $x$ does the following inequality hold:
+For what values of the variable `x` does the following inequality hold:
 
-\[\dfrac{4x^2}{(1 - \sqrt {2x + 1})^2} < 2x + 9 \ ?\]
+$$`\dfrac{4x^2}{(1 - \sqrt {2x + 1})^2} < 2x + 9 \ ?`
 
 We follow solution at
 [Art of Problem Solving](https://artofproblemsolving.com/wiki/index.php/1960_IMO_Problems/Problem_2)
@@ -27,7 +27,7 @@ namespace Imo1960Q2
 
 /-- The predicate says that `x` satisfies the inequality
 
-\[\dfrac{4x^2}{(1 - \sqrt {2x + 1})^2} < 2x + 9\]
+$$`\dfrac{4x^2}{(1 - \sqrt {2x + 1})^2} < 2x + 9`
 
 and belongs to the domain of the function on the left-hand side.
 -/
@@ -35,13 +35,13 @@ and belongs to the domain of the function on the left-hand side.
 structure IsGood (x : ℝ) : Prop where
   /-- The number satisfies the inequality. -/
   ineq : 4 * x ^ 2 / (1 - sqrt (2 * x + 1)) ^ 2 < 2 * x + 9
-  /-- The number belongs to the domain of \(\sqrt {2x + 1}\). -/
+  /-- The number belongs to the domain of $`\sqrt {2x + 1}`. -/
   sqrt_dom : 0 ≤ 2 * x + 1
   /-- The number belongs to the domain of the denominator. -/
   denom_dom : (1 - sqrt (2 * x + 1)) ^ 2 ≠ 0
 
 /-- Solution of IMO 1960 Q2: solutions of the inequality
-are the numbers of the half-closed interval \([-1/2, 45/8)\) except for the number zero. -/
+are the numbers of the half-closed interval `[-1/2, 45/8)` except for the number zero. -/
 theorem isGood_iff {x} : IsGood x ↔ x ∈ Ico (-1 / 2) (45 / 8) \ {0} := by
   -- First, note that the denominator is equal to zero at `x = 0`, hence it's not a solution.
   rcases eq_or_ne x 0 with rfl | hx

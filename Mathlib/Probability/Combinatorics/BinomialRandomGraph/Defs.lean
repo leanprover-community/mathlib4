@@ -5,9 +5,10 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Data.Sym.Card
 public import Mathlib.MeasureTheory.Constructions.SimpleGraph
 public import Mathlib.Probability.Distributions.SetBernoulli
+
+import Mathlib.Data.Sym.Card
 
 /-!
 # Binomial random graphs
@@ -35,7 +36,6 @@ Erdos-Renyi graph
 public section
 
 open MeasureTheory Measure ProbabilityTheory unitInterval
-open scoped Finset
 
 namespace SimpleGraph
 variable {V : Type*} {p : I}

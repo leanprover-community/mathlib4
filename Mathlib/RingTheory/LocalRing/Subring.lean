@@ -5,8 +5,8 @@ Authors: Michal Staromiejski
 -/
 module
 
-public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.RingTheory.LocalRing.Defs
 
 /-!
@@ -21,7 +21,7 @@ namespace IsLocalRing
 
 variable {R S} [Semiring R] [Semiring S]
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 /-- If a (semi)ring `R` in which every element is either invertible or a zero divisor
 embeds in a local (semi)ring `S`, then `R` is local. -/

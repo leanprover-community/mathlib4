@@ -5,9 +5,10 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+
+import Mathlib.Analysis.Normed.Group.Continuity
 
 /-!
 # Infinite sums and products in topological fields
@@ -17,7 +18,6 @@ the most familiar examples.
 -/
 
 public section
-
 
 section NormMulClass
 

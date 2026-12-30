@@ -22,14 +22,14 @@ and use that this functor commutes with products, we obtain a morphism
 the morphism `SSet.stdSimplex.toSSetObjI : Δ[1] ⟶ toSSet.obj I`,
 which corresponds to the isomorphism `SSet.stdSimplex.toTopObjIsoI|Δ[1]| ≅ TopCat.I`
 by adjunction.
-
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal
+open CategoryTheory Functor.LaxMonoidal
+open scoped MonoidalCategory
 
 /-- If two morphisms `f : X ⟶ Y` and `g : X ⟶ Y` in `TopCat` are homotopic, then so
 are their images by the functor `TopCat.toSSet : TopCat ⥤ SSet`. -/

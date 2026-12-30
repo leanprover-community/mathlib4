@@ -6,7 +6,6 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.Probability.Decision.Risk.Defs
-
 public import Mathlib.Probability.Kernel.Composition.CompNotation
 
 /-!
@@ -14,13 +13,12 @@ public import Mathlib.Probability.Kernel.Composition.CompNotation
 
 In countable spaces, we can write integrals as sums, hence we can write the average or Bayes risk
 with sums instead of integrals.
-
 -/
 
 public section
 
 open MeasureTheory
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

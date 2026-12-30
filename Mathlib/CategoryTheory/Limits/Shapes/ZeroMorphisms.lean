@@ -5,11 +5,11 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Notation.Pi.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.Images
-public import Mathlib.CategoryTheory.IsomorphismClasses
+public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
+
+import Mathlib.Algebra.Notation.Pi.Basic
 
 /-!
 # Zero morphisms and zero objects
@@ -23,18 +23,15 @@ zero object provides zero morphisms, as the unique morphisms factoring through t
 
 ## References
 
-* https://en.wikipedia.org/wiki/Zero_morphism
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {url}`https://en.wikipedia.org/wiki/Zero_morphism`
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section
 
-
 noncomputable section
 
 universe w v v' u u'
-
-open CategoryTheory
 
 open CategoryTheory.Category
 
@@ -86,7 +83,8 @@ private theorem ext_aux (I J : HasZeroMorphisms C)
   · apply proof_irrel_heq
   · apply proof_irrel_heq
 
-/-- If you're tempted to use this lemma "in the wild", you should probably
+/--
+If you're tempted to use this lemma "in the wild", you should probably
 carefully consider whether you've made a mistake in allowing two
 instances of `HasZeroMorphisms` to exist at all.
 
@@ -106,11 +104,11 @@ instance : Subsingleton (HasZeroMorphisms C) :=
 
 end HasZeroMorphisms
 
-open Opposite HasZeroMorphisms
+open Opposite
 
 instance hasZeroMorphismsOpposite [HasZeroMorphisms C] : HasZeroMorphisms Cᵒᵖ where
   zero X Y := ⟨(0 : unop Y ⟶ unop X).op⟩
-  comp_zero f Z := congr_arg Quiver.Hom.op (HasZeroMorphisms.zero_comp (unop Z) f.unop)
+  comp_zero f Z := congr($(HasZeroMorphisms.zero_comp (unop Z) f.unop).op)
   zero_comp X {Y Z} (f : Y ⟶ Z) :=
     congrArg Quiver.Hom.op (HasZeroMorphisms.comp_zero f.unop (unop X))
 
@@ -135,8 +133,10 @@ lemma comp_eq_zero_iff_of_epi {X Y Z : C} (f : X ⟶ Y) {g : Y ⟶ Z} [Epi f] :
 theorem eq_zero_of_image_eq_zero {X Y : C} {f : X ⟶ Y} [HasImage f] (w : image.ι f = 0) :
     f = 0 := by rw [← image.fac f, w, comp_zero]
 
-theorem nonzero_image_of_nonzero {X Y : C} {f : X ⟶ Y} [HasImage f] (w : f ≠ 0) : image.ι f ≠ 0 :=
+theorem image_ne_zero_of_ne_zero {X Y : C} {f : X ⟶ Y} [HasImage f] (w : f ≠ 0) : image.ι f ≠ 0 :=
   fun h => w (eq_zero_of_image_eq_zero h)
+
+@[deprecated (since := "2026-10-13")] alias nonzero_image_of_nonzero := image_ne_zero_of_ne_zero
 
 end
 
@@ -167,9 +167,9 @@ theorem eq_zero_of_src {X Y : C} (o : IsZero X) (f : X ⟶ Y) : f = 0 :=
 theorem iff_id_eq_zero (X : C) : IsZero X ↔ 𝟙 X = 0 :=
   ⟨fun h => h.eq_of_src _ _, fun h =>
     ⟨fun Y => ⟨⟨⟨0⟩, fun f => by
-        rw [← id_comp f, ← id_comp (0 : X ⟶ Y), h, zero_comp, zero_comp]; simp only⟩⟩,
+        rw [← id_comp f, ← id_comp (0 : X ⟶ Y), h, zero_comp, zero_comp]; simp⟩⟩,
     fun Y => ⟨⟨⟨0⟩, fun f => by
-        rw [← comp_id f, ← comp_id (0 : Y ⟶ X), h, comp_zero, comp_zero]; simp only ⟩⟩⟩⟩
+        rw [← comp_id f, ← comp_id (0 : Y ⟶ X), h, comp_zero, comp_zero]; simp ⟩⟩⟩⟩
 
 @[to_dual (reorder := X Y)]
 theorem of_epi_zero (X Y : C) [Epi (0 : X ⟶ Y)] : IsZero Y :=
@@ -197,14 +197,16 @@ theorem of_epi {X Y : C} (f : X ⟶ Y) [Epi f] (i : IsZero X) : IsZero Y := by
 
 end IsZero
 
-/-- A category with a zero object has zero morphisms.
+/--
+A category with a zero object has zero morphisms.
 
 It is rarely a good idea to use this. Many categories that have a zero object have zero
 morphisms for some other reason, for example from additivity. Library code that uses
 `zeroMorphismsOfZeroObject` will then be incompatible with these categories because
 the `HasZeroMorphisms` instances will not be definitionally equal. For this reason library
 code should generally ask for an instance of `HasZeroMorphisms` separately, even if it already
-asks for an instance of `HasZeroObject`. -/
+asks for an instance of `HasZeroObject`.
+-/
 @[instance_reducible]
 def IsZero.hasZeroMorphisms {O : C} (hO : IsZero O) : HasZeroMorphisms C where
   zero X Y := { zero := hO.from_ X ≫ hO.to_ Y }
@@ -223,16 +225,18 @@ namespace HasZeroObject
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
-/-- A category with a zero object has zero morphisms.
+/--
+A category with a zero object has zero morphisms.
 
 It is rarely a good idea to use this. Many categories that have a zero object have zero
 morphisms for some other reason, for example from additivity. Library code that uses
 `zeroMorphismsOfZeroObject` will then be incompatible with these categories because
 the `HasZeroMorphisms` instances will not be definitionally equal. For this reason library
 code should generally ask for an instance of `HasZeroMorphisms` separately, even if it already
-asks for an instance of `HasZeroObject`. -/
+asks for an instance of `HasZeroObject`.
+-/
 @[instance_reducible]
 def zeroMorphismsOfZeroObject : HasZeroMorphisms C where
   zero X _ := { zero := (default : X ⟶ 0) ≫ default }
@@ -240,12 +244,12 @@ def zeroMorphismsOfZeroObject : HasZeroMorphisms C where
     change ((default : X ⟶ 0) ≫ default) ≫ f = (default : X ⟶ 0) ≫ default
     rw [Category.assoc]
     congr
-    simp only [eq_iff_true_of_subsingleton]
+    simp [eq_iff_true_of_subsingleton]
   comp_zero {X Y} f Z := by
     change f ≫ (default : Y ⟶ 0) ≫ default = (default : X ⟶ 0) ≫ default
     rw [← Category.assoc]
     congr
-    simp only [eq_iff_true_of_subsingleton]
+    simp [eq_iff_true_of_subsingleton]
 
 section HasZeroMorphisms
 
@@ -258,21 +262,19 @@ theorem zeroIsoIsInitial_hom {X : C} (t : IsInitial X) : (zeroIsoIsInitial t).ho
 theorem zeroIsoIsInitial_inv {X : C} (t : IsInitial X) : (zeroIsoIsInitial t).inv = 0 := by ext
 
 @[to_dual (attr := simp) zeroIsoTerminal_inv]
-theorem zeroIsoInitial_hom [HasInitial C] : zeroIsoInitial.hom = (0 : 0 ⟶ ⊥_ C) := by ext
+theorem zeroIsoInitial_hom : zeroIsoInitial.hom = (0 : 0 ⟶ ⊥_ C) := by ext
 
 @[to_dual (attr := simp) zeroIsoTerminal_hom]
-theorem zeroIsoInitial_inv [HasInitial C] : zeroIsoInitial.inv = (0 : ⊥_ C ⟶ 0) := by ext
+theorem zeroIsoInitial_inv : zeroIsoInitial.inv = (0 : ⊥_ C ⟶ 0) := by ext
 
 end HasZeroMorphisms
-
-open ZeroObject
 
 instance {B : Type*} [Category* B] : HasZeroObject (B ⥤ C) :=
   (((CategoryTheory.Functor.const B).obj (0 : C)).isZero fun _ => isZero_zero _).hasZeroObject
 
 end HasZeroObject
 
-open ZeroObject
+open scoped ZeroObject
 
 @[simp, to_dual self]
 theorem IsZero.map [HasZeroObject D] [HasZeroMorphisms D] {F : C ⥤ D} (hF : IsZero F) {X Y : C}
@@ -292,8 +294,6 @@ theorem _root_.CategoryTheory.zero_map [HasZeroObject D] [HasZeroMorphisms D] {X
 section
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
-
-open ZeroObject
 
 @[simp]
 theorem id_zero : 𝟙 (0 : C) = (0 : (0 : C) ⟶ 0) := by apply HasZeroObject.from_zero_ext
@@ -316,7 +316,8 @@ theorem zero_of_source_iso_zero' {X Y : C} (f : X ⟶ Y) (i : IsIsomorphic X 0) 
 theorem epi_of_target_iso_zero {X Y : C} (f : X ⟶ Y) (i : Y ≅ 0) : Epi f :=
   ⟨fun {Z} g h _ => by rw [zero_of_source_iso_zero g i, zero_of_source_iso_zero h i]⟩
 
-/-- An object `X` has `𝟙 X = 0` if and only if it is isomorphic to the zero object.
+/--
+An object `X` has `𝟙 X = 0` if and only if it is isomorphic to the zero object.
 
 Because `X ≅ 0` contains data (even if a subsingleton), we express this `↔` as an `≃`.
 -/
@@ -382,8 +383,6 @@ the identity on `X` is zero.
 def isIsoZeroSelfEquiv (X : C) : IsIso (0 : X ⟶ X) ≃ 𝟙 X = 0 := by simpa using isIsoZeroEquiv X X
 
 variable [HasZeroObject C]
-
-open ZeroObject
 
 /-- A zero morphism `0 : X ⟶ Y` is an isomorphism if and only if
 `X` and `Y` are isomorphic to the zero object.
@@ -452,8 +451,6 @@ theorem comp_factorThruImage_eq_zero {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} [Ha
 
 variable [HasZeroObject C]
 
-open ZeroObject
-
 /-- The zero morphism has a `MonoFactorisation` through the zero object.
 -/
 @[implicit_reducible, simps]
@@ -480,7 +477,7 @@ def imageZero' {X Y : C} {f : X ⟶ Y} (h : f = 0) [HasImage f] : image f ≅ 0 
   image.eqToIso h ≪≫ imageZero
 
 @[simp]
-theorem image.ι_zero {X Y : C} [HasImage (0 : X ⟶ Y)] : image.ι (0 : X ⟶ Y) = 0 := by
+theorem image.ι_zero {X Y : C} : image.ι (0 : X ⟶ Y) = 0 := by
   rw [← image.lift_fac (monoFactorisationZero X Y)]
   simp
 
@@ -522,7 +519,6 @@ instance isSplitEpi_prod_fst [HasZeroMorphisms C] {X Y : C} [HasLimit (pair X Y)
 instance isSplitEpi_prod_snd [HasZeroMorphisms C] {X Y : C} [HasLimit (pair X Y)] :
     IsSplitEpi (prod.snd : X ⨯ Y ⟶ Y) :=
   IsSplitEpi.mk' { section_ := prod.lift 0 (𝟙 Y) }
-
 
 section
 
@@ -623,75 +619,45 @@ variable [HasZeroMorphisms C] (X Y : C) [HasBinaryProduct X Y]
 
 /-- If a category `C` has 0-morphisms, there is a canonical inclusion from the first component `X`
 into any product of objects `X ⨯ Y`. -/
+@[to_dual fst
+/-- If a category `C` has 0-morphisms, there is a canonical projection from a coproduct `X ⨿ Y` to
+its first component `X`. -/]
 def prod.inl : X ⟶ X ⨯ Y :=
   prod.lift (𝟙 _) 0
 
 /-- If a category `C` has 0-morphisms, there is a canonical inclusion from the second component `Y`
 into any product of objects `X ⨯ Y`. -/
+@[to_dual snd
+/-- If a category `C` has 0-morphisms, there is a canonical projection from a coproduct `X ⨿ Y` to
+its second component `Y`. -/]
 def prod.inr : Y ⟶ X ⨯ Y :=
   prod.lift 0 (𝟙 _)
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp))]
 lemma prod.inl_fst : prod.inl X Y ≫ prod.fst = 𝟙 X := by
   simp [prod.inl]
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp)) inr_fst]
 lemma prod.inl_snd : prod.inl X Y ≫ prod.snd = 0 := by
   simp [prod.inl]
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp)) inl_snd]
 lemma prod.inr_fst : prod.inr X Y ≫ prod.fst = 0 := by
   simp [prod.inr]
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp))]
 lemma prod.inr_snd : prod.inr X Y ≫ prod.snd = 𝟙 Y := by
   simp [prod.inr]
 
+@[to_dual instEpiFst]
 instance : Mono (prod.inl X Y) where
   right_cancellation _ _ e := by simpa using congrArg (· ≫ prod.fst) e
 
+@[to_dual instEpiSnd]
 instance : Mono (prod.inr X Y) where
   right_cancellation _ _ e := by simpa using congrArg (· ≫ prod.snd) e
 
 end ProdInlInr
-
-section CoprodFstSnd
-
-variable [HasZeroMorphisms C] (X Y : C) [HasBinaryCoproduct X Y]
-
-/-- If a category `C` has 0-morphisms, there is a canonical projection from a coproduct `X ⨿ Y` to
-its first component `X`. -/
-def coprod.fst : X ⨿ Y ⟶ X :=
-  coprod.desc (𝟙 _) 0
-
-/-- If a category `C` has 0-morphisms, there is a canonical projection from a coproduct `X ⨿ Y` to
-its second component `Y`. -/
-def coprod.snd : X ⨿ Y ⟶ Y :=
-  coprod.desc 0 (𝟙 _)
-
-@[reassoc (attr := simp)]
-lemma coprod.inl_fst : coprod.inl ≫ coprod.fst X Y = 𝟙 X := by
-  simp [coprod.fst]
-
-@[reassoc (attr := simp)]
-lemma coprod.inr_fst : coprod.inr ≫ coprod.fst X Y = 0 := by
-  simp [coprod.fst]
-
-@[reassoc (attr := simp)]
-lemma coprod.inl_snd : coprod.inl ≫ coprod.snd X Y = 0 := by
-  simp [coprod.snd]
-
-@[reassoc (attr := simp)]
-lemma coprod.inr_snd : coprod.inr ≫ coprod.snd X Y = 𝟙 Y := by
-  simp [coprod.snd]
-
-instance : Epi (coprod.fst X Y) where
-  left_cancellation _ _ e := by simpa using congrArg (coprod.inl ≫ ·) e
-
-instance : Epi (coprod.snd X Y) where
-  left_cancellation _ _ e := by simpa using congrArg (coprod.inr ≫ ·) e
-
-end CoprodFstSnd
 
 end Limits
 

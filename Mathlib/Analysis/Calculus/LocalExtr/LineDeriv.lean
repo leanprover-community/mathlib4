@@ -5,8 +5,9 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
 # Local extremum and line derivatives
@@ -17,7 +18,7 @@ In this file we prove several versions of this fact for line derivatives.
 
 public section
 
-open Function Set Filter
+open Filter
 open scoped Topology
 
 section Module

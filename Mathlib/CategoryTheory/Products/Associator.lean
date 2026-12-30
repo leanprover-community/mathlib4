@@ -17,8 +17,6 @@ The associator functor `((C × D) × E) ⥤ (C × (D × E))` and its inverse for
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-open CategoryTheory
-
 namespace CategoryTheory.prod
 
 open scoped CategoryTheory.Prod
@@ -87,6 +85,6 @@ def prodμ : (A × C) × (D × E) ≌ (A × D) × (C × E) :=
   (associativity ..).trans <|
     (Equivalence.refl.prod (associativity ..).symm).trans <|
       (Equivalence.refl.prod <| (Prod.braiding C D).prod (Equivalence.refl)).trans <|
-        (Equivalence.refl.prod (associativity ..)).trans <| (associativity ..).symm
+        (Equivalence.refl.prod (associativity ..)).trans (associativity ..).symm
 
 end CategoryTheory.prod

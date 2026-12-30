@@ -16,15 +16,15 @@ with t-structures `t₁` and `t₂`, we introduce typeclasses
 correspond to the notion of left t-exact, right t-exact and t-exact functors.
 
 ## References
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*, 1.2][bbd-1982]
 
+* {cite "bbd-1982"}[A. A. Beilinson, J. Bernstein, P. Deligne, O. Gabber, _Faisceaux pervers_], 1.2
 -/
 
 @[expose] public section
 
 namespace CategoryTheory.Functor
 
-open Limits Triangulated Pretriangulated
+open Limits Triangulated
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   [HasZeroObject C] [HasZeroObject D] [HasShift C ℤ] [HasShift D ℤ]

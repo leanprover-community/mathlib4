@@ -9,9 +9,9 @@ public import Mathlib.Data.Set.Order
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Interval.Set.Image
 public import Mathlib.Order.Interval.Set.LinearOrder
-public import Mathlib.Tactic.Common
 public import Mathlib.Order.MinMax
 public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.Common
 
 /-!
 # Intervals without endpoints ordering
@@ -36,11 +36,9 @@ subcube containing both `a` and `b`.
 
 We use the localized notation `[[a, b]]` for `uIcc a b`. One can open the scope `Interval` to
 make the notation available.
-
 -/
 
 @[expose] public section
-
 
 open Function
 
@@ -235,7 +233,7 @@ lemma monotone_or_antitone_iff_uIcc :
 
 lemma monotoneOn_or_antitoneOn_iff_uIcc :
     MonotoneOn f s ∨ AntitoneOn f s ↔
-      ∀ᵉ (a ∈ s) (b ∈ s) (c ∈ s), c ∈ [[a, b]] → f c ∈ [[f a, f b]] := by
+      ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, c ∈ [[a, b]] → f c ∈ [[f a, f b]] := by
   simp [monotoneOn_iff_monotone, antitoneOn_iff_antitone, monotone_or_antitone_iff_uIcc,
     mem_uIcc]
 
@@ -246,8 +244,6 @@ def uIoc : α → α → Set α := fun a b => Ioc (min a b) (max a b)
 /-- `Ι a b` denotes the open-closed interval with unordered bounds. Here, `Ι` is a capital iota,
 distinguished from a capital `i`. -/
 scoped[Interval] notation "Ι" => Set.uIoc
-
-open scoped Interval
 
 @[simp, grind =] lemma uIoc_of_le (h : a ≤ b) : Ι a b = Ioc a b := by simp [uIoc, h]
 @[simp, grind =] lemma uIoc_of_ge (h : b ≤ a) : Ι a b = Ioc b a := by simp [uIoc, h]
