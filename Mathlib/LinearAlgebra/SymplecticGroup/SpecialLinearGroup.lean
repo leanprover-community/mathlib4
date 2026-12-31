@@ -58,7 +58,7 @@ def subsingletonEquivSpecialLinearGroup :
 
 @[simp] lemma subsingletonEquivSpecialLinearGroup_apply
     (A : symplecticGroup ι R) :
-    (subsingletonEquivSpecialLinearGroup R ι) A =
+    subsingletonEquivSpecialLinearGroup R ι A =
       .mk A (mem_iff_det_eq_one.mp (Subtype.mem A)) :=
   rfl
 
