@@ -637,44 +637,53 @@ section IsInternal
 variable {R : Type*} [Semiring R] {ι : Type*} [DecidableEq ι] {M N : Type*} [AddCommMonoid M]
   [Module R M] [AddCommMonoid N] [Module R N] {A : ι → Submodule R M}
 
-variable (R) in
-/-- A direct sum is the internal direct sum of the images of its summands. -/
-theorem isInternal_range_lof {P : ι → Type*} [∀ i, AddCommMonoid (P i)] [∀ i, Module R (P i)] :
-    IsInternal fun i ↦ LinearMap.range (lof R ι P i) := by
-  have key : coeLinearMap (fun i ↦ LinearMap.range (lof R ι P i)) ∘ₗ
-      (congrLinearEquiv fun i ↦ LinearEquiv.ofInjective (lof R ι P i) (of_injective i)).toLinearMap
-      = .id := by
-    ext i x; simp [coe_congrLinearEquiv]; rfl
-  have h : Function.Bijective (LinearMap.id : (⨁ i, P i) →ₗ[R] _) := Function.bijective_id
+variable {P : ι → Type*} [∀ i, AddCommMonoid (P i)] [∀ i, Module R (P i)]
+
+/-- If the direct sum of the modules `P i` maps bijectively onto `M`, then `M` is the internal
+direct sum of the images of the `P i`. -/
+theorem isInternal_range_of_bijective (φ : ∀ i, P i →ₗ[R] M)
+    (h : Function.Bijective (toModule R ι M φ)) : IsInternal fun i ↦ LinearMap.range (φ i) := by
+  have hφ (i) : Function.Injective (φ i) := fun x y hxy ↦
+    of_injective (β := P) i <| h.injective <| by simpa [← lof_eq_of R] using hxy
+  have key : coeLinearMap (fun i ↦ LinearMap.range (φ i)) ∘ₗ
+      (congrLinearEquiv fun i ↦ LinearEquiv.ofInjective (φ i) (hφ i)).toLinearMap =
+      toModule R ι M φ := by
+    ext i x; simp [coe_congrLinearEquiv]
   rw [← key, LinearMap.coe_comp] at h
   exact (Function.Bijective.of_comp_iff _ (LinearEquiv.bijective _)).1 h
+
+variable (R P) in
+/-- A direct sum is the internal direct sum of the images of its summands. -/
+theorem isInternal_range_lof : IsInternal fun i ↦ LinearMap.range (lof R ι P i) := by
+  refine isInternal_range_of_bijective _ ?_
+  have : toModule R ι _ (lof R ι P) = .id := by ext; simp
+  rw [this]
+  exact Function.bijective_id
 
 /-- An internal direct sum is carried to an internal direct sum by a linear equivalence. -/
 theorem IsInternal.submodule_map (h : IsInternal A) (e : M ≃ₗ[R] N) :
     IsInternal fun i ↦ (A i).map (e : M →ₗ[R] N) := by
-  have key : coeLinearMap (fun i ↦ (A i).map (e : M →ₗ[R] N)) ∘ₗ
-      (congrLinearEquiv fun i ↦ e.submoduleMap (A i)).toLinearMap =
+  have key : toModule R ι N (fun i ↦ e.toLinearMap ∘ₗ (A i).subtype) =
       e.toLinearMap ∘ₗ coeLinearMap A := by
-    ext i x; simp [coe_congrLinearEquiv]
-  have h' : Function.Bijective (e.toLinearMap ∘ₗ coeLinearMap A) := e.bijective.comp h
-  rw [← key, LinearMap.coe_comp] at h'
-  exact (Function.Bijective.of_comp_iff _ (LinearEquiv.bijective _)).1 h'
+    ext; simp
+  convert isInternal_range_of_bijective (fun i ↦ e.toLinearMap ∘ₗ (A i).subtype) ?_ using 2
+  · simp [LinearMap.range_comp]
+  · rw [key]
+    exact e.bijective.comp h
 
 /-- An internal direct sum regrouped along the fibres of `f` is still an internal direct sum. -/
 theorem IsInternal.submodule_iSup_fiberwise {κ : Type*} [DecidableEq κ] (h : IsInternal A)
     (f : ι → κ) : IsInternal fun j ↦ ⨆ (i) (_ : f i = j), A i := by
-  convert (isInternal_range_lof R (P := fun j ↦ ⨁ (i : {i // f i = j}), A i)).submodule_map
-    ((sigmaFiberLEquiv R f (M := fun i ↦ A i)).symm.trans
-      (LinearEquiv.ofBijective (coeLinearMap A) h)) using 1
-  funext j
-  rw [← LinearMap.range_comp, LinearEquiv.coe_trans, LinearMap.comp_assoc,
-    sigmaFiberLEquiv_symm_comp_lof, LinearMap.range_comp, range_toModule, Submodule.map_iSup,
-    iSup_subtype]
-  refine iSup_congr fun i ↦ iSup_congr fun _ ↦ ?_
-  dsimp only
-  rw [← LinearMap.range_comp]
-  exact (Submodule.range_subtype (A i)).symm.trans
-    (congrArg LinearMap.range (LinearMap.ext fun x ↦ (coeLinearMap_of A i x).symm))
+  have key : toModule R κ M (fun j ↦ toModule R {i // f i = j} M fun i ↦ (A i).subtype) =
+      coeLinearMap A ∘ₗ (sigmaFiberLEquiv R f (M := fun i ↦ A i)).symm.toLinearMap := by
+    refine linearMap_ext _ fun j ↦ ?_
+    rw [LinearMap.comp_assoc, sigmaFiberLEquiv_symm_comp_lof]
+    ext i x; simp
+  convert isInternal_range_of_bijective
+    (fun j ↦ toModule R {i // f i = j} M fun i ↦ (A i).subtype) ?_ using 2
+  · simp [range_toModule, iSup_subtype]
+  · rw [key]
+    exact h.comp (LinearEquiv.bijective _)
 
 end IsInternal
 
