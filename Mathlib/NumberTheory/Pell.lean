@@ -41,8 +41,8 @@ if and only if it is fundamental, see `Pell.pos_generator_iff_fundamental`.
 
 ## References
 
-* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen,
-  _A classical introduction to modern number theory_] (Section 17.5)
+* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen, _A classical introduction to modern number
+  theory_], Section 17.5
 
 ## Tags
 
@@ -287,7 +287,7 @@ theorem x_zpow_pos {a : Solution₁ d} (hax : 0 < a.x) (n : ℤ) : 0 < (a ^ n).x
 has the same sign as the exponent. -/
 theorem sign_y_zpow_eq_sign_of_x_pos_of_y_pos {a : Solution₁ d} (hax : 0 < a.x) (hay : 0 < a.y)
     (n : ℤ) : (a ^ n).y.sign = n.sign := by
-  rcases n with ((_ | n) | n)
+  rcases n with ((- | n) | n)
   · rfl
   · rw [Int.ofNat_eq_natCast, zpow_natCast]
     exact Int.sign_eq_one_of_pos (y_pow_succ_pos hax hay n)
@@ -620,7 +620,7 @@ theorem eq_zpow_or_neg_zpow {a₁ : Solution₁ d} (h : IsFundamental a₁) (a :
 
 end IsFundamental
 
-open Solution₁ IsFundamental
+open Solution₁
 
 /-- When `d` is positive and not a square, then the group of solutions to the Pell equation
 `x^2 - d*y^2 = 1` has a unique positive generator (up to sign). -/

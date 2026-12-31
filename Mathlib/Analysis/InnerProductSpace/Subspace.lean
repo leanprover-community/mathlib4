@@ -18,13 +18,11 @@ some theorems about orthogonal families of subspaces.
 
 noncomputable section
 
-open RCLike Real Module
-
-open LinearMap (BilinForm)
+open Real Module
 
 open scoped InnerProductSpace
 
-variable {𝕜 E F : Type*} [RCLike 𝕜]
+variable {𝕜 E : Type*} [RCLike 𝕜]
 
 section Submodule
 
@@ -77,7 +75,7 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 variable {ι : Type*} (𝕜)
 
-open DirectSum
+open scoped DirectSum
 
 /--
 An indexed family of mutually-orthogonal subspaces of an inner product space `E`.

@@ -38,10 +38,10 @@ namespace Set.powersetCard
 
 open scoped Pointwise
 
-open MulAction Finset Set Equiv Equiv.Perm
+open MulAction Finset Equiv Equiv.Perm
 
 variable (G : Type*) [Group G] {α : Type*} [MulAction G α]
-  {n : ℕ} {s : powersetCard α n}
+  {n : ℕ}
 
 section
 
@@ -250,7 +250,6 @@ theorem isPreprimitive_perm {n : ℕ} (hn₀ : n ≠ 0) (hn : n < Nat.card α)
     IsPreprimitive (Perm α) (powersetCard α n) := by
   -- The finiteness of `α` follows from the assumptions of the theorem.
   have : Finite α := Nat.finite_of_card_ne_zero (Nat.ne_zero_of_lt hn)
-  have : Fintype α := Fintype.ofFinite α
   -- The action is pretransitive.
   have : IsPretransitive (Perm α) (powersetCard α n) := powersetCard.isPretransitive
   -- The type on which the group acts is nontrivial.
@@ -287,7 +286,7 @@ theorem isPretransitive_alternatingGroup [Fintype α] (hα : 3 ≤ Nat.card α) 
     by_cases hn' : n ≤ Nat.card α
     · apply IsPretransitive.of_surjective_map
         (mulActionHomCompl_bijective (alternatingGroup α) α _).surjective this
-      aesop
+      simp [hn', ← Nat.card_eq_fintype_card]
     · suffices Subsingleton (powersetCard α n) by infer_instance
       rw [not_le] at hn'
       rw [← Finite.card_le_one_iff_subsingleton, powersetCard.card,

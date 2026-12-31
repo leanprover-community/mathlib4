@@ -43,7 +43,7 @@ junk.
 
 ## References
 
-* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.]
+* {cite "lee2012"}[J. M. Lee, _Introduction to Smooth Manifolds_]
 
 ## Tags
 
@@ -112,7 +112,7 @@ lemma isMIntegralCurveAt_iff' :
   · intro ⟨s, hs, h⟩
     rw [Metric.mem_nhds_iff] at hs
     obtain ⟨ε, hε, hε'⟩ := hs
-    refine ⟨ε, hε, fun t ht ↦ (h t (hε' ht)).mono hε'⟩
+    exact ⟨ε, hε, fun t ht ↦ (h t (hε' ht)).mono hε'⟩
   · intro ⟨ε, hε, h⟩
     exact ⟨Metric.ball t₀ ε, Metric.ball_mem_nhds _ hε, h⟩
 

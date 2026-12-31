@@ -17,8 +17,6 @@ public import Mathlib.Data.LawfulXor.Basic
 
 namespace Equiv
 
-open LawfulXor
-
 variable {α : Type*} [XorOp α] [Zero α] [LawfulXor α] {a b : α}
 
 /-- `XorOp.xor` as a permutation. -/

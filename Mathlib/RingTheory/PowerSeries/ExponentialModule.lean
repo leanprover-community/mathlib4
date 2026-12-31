@@ -41,7 +41,7 @@ to that setting.
 
 public section
 
-open Finset Finsupp MvPowerSeries Nat
+open Finset
 
 namespace PowerSeries
 
@@ -52,7 +52,7 @@ name_power_vars X₀, X₁ over R
 section CommSemiring
 
 -- TODO: generalize to `CommSemiring R`.
-variable [CommSemiring A] [CommRing R] [Algebra A R] [CommSemiring S] [Algebra A S]
+variable [CommSemiring A] [CommRing R] [Algebra A R]
 
 /-- A power series `f : R⟦X⟧` is exponential if `f(X + Y) = f(X)*f(Y)` and `f(0) = 1`. -/
 structure IsExponential (f : R⟦X⟧) : Prop where
@@ -84,7 +84,7 @@ protected theorem one : IsExponential (1 : R⟦X⟧) where
     rw [← Polynomial.coe_one, subst_coe (HasSubst.X 1), subst_coe (HasSubst.X 0),
       subst_coe ((HasSubst.X 0).add (HasSubst.X 1))]
     simp
-  constantCoeff := by simp only [map_one]
+  constantCoeff := by simp
 
 /-- If `f` and `g` are exponential, then so is `f * g`. -/
 protected theorem mul {f g : R⟦X⟧} (hf : IsExponential f) (hg : IsExponential g) :
@@ -172,8 +172,6 @@ lemma mem_exponentialModule_iff' (f : Additive R⟦X⟧) :
   simp [ExponentialModule]
 
 namespace ExponentialModule
-
-open PowerSeries Additive
 
 variable (R) in
 /-- Coercion from `ExponentialModule R` to `R⟦X⟧`. -/
@@ -284,7 +282,7 @@ end IsExponential
 
 namespace ExponentialModule
 
-open PowerSeries Additive
+open Additive
 
 variable [CommRing R]
 

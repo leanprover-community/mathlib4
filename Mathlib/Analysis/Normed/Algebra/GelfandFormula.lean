@@ -18,17 +18,19 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 # Gelfand's formula and other results on the spectrum in complex Banach algebras
 
 This file contains results on the spectrum of elements in a complex Banach algebra, including
-**Gelfand's formula** and the **Gelfand-Mazur theorem** and the fact that every element in a
+*Gelfand's formula* and the *Gelfand-Mazur theorem* and the fact that every element in a
 complex Banach algebra has nonempty spectrum.
 
 ## Main results
 
+* `spectralRadius_le_gelfandRadius`: the spectral radius is at most the Gelfand radius, over any
+  normed field. Over `ℂ` this is an equality, see `spectralRadius_eq_gelfandRadius`.
 * `hasDerivAt_resolvent_const_left`: the resolvent function is differentiable on the
   resolvent set.
 * `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
   spectral radius in Banach algebras over `ℂ`.
 * `Complex.nonempty_spectrum`: the spectrum of any element in a complex Banach algebra is nonempty.
-* `NormedRing.algEquivComplexOfComplete`: **Gelfand-Mazur theorem** For a complex
+* `NormedRing.algEquivComplexOfComplete`: *Gelfand-Mazur theorem* For a complex
   Banach division algebra, the natural `algebraMap ℂ A` is an algebra isomorphism whose inverse
   is given by selecting the (unique) element of `spectrum ℂ a`
 
@@ -45,6 +47,42 @@ variable {𝕜 A : Type*}
 
 open scoped NNReal Topology Ring
 open Filter ENNReal
+
+section
+
+variable [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A]
+
+variable (𝕜) in
+/-- The spectral radius is at most the Gelfand radius. When `𝕜 := ℂ`, this holds with equality,
+see `spectralRadius_eq_gelfandRadius`. -/
+theorem spectralRadius_le_gelfandRadius (a : A) :
+    spectralRadius 𝕜 a ≤ ENNReal.ofReal (gelfandRadius a) := by
+  refine (spectralRadius_le_liminf_pow_eNorm_rPow_one_div 𝕜 a).trans_eq (Tendsto.liminf_eq ?_)
+  simpa [← ofReal_rpow_of_nonneg] using tendsto_ofReal (tendsto_gelfandRadius a)
+
+variable (𝕜) in
+/-- The spectral radius as a real number is at most the Gelfand radius. When `𝕜 := ℂ`, this holds
+with equality, see `toReal_spectralRadius_eq_gelfandRadius`. -/
+theorem toReal_spectralRadius_le_gelfandRadius (a : A) :
+    (spectralRadius 𝕜 a).toReal ≤ gelfandRadius a :=
+  toReal_le_of_le_ofReal (gelfandRadius_nonneg a) (spectralRadius_le_gelfandRadius 𝕜 a)
+
+theorem mem_resolventSet_of_gelfandRadius_lt {k : 𝕜} {a : A} (h : gelfandRadius a < ‖k‖) :
+    k ∈ resolventSet 𝕜 a := by
+  refine spectrum.mem_resolventSet_of_spectralRadius_lt ?_
+  grw [spectralRadius_le_gelfandRadius, ← ofReal_norm]
+  exact (ofReal_lt_ofReal_iff_of_nonneg (gelfandRadius_nonneg a)).mpr h
+
+theorem spectrum.norm_le_gelfandRadius_of_mem {k : 𝕜} {a : A} (hk : k ∈ spectrum 𝕜 a) :
+    ‖k‖ ≤ gelfandRadius a :=
+  le_of_not_gt fun h ↦ hk (mem_resolventSet_of_gelfandRadius_lt h)
+
+variable (𝕜) in
+theorem spectrum.subset_closedBall_gelfandRadius (a : A) :
+    spectrum 𝕜 a ⊆ Metric.closedBall 0 (gelfandRadius a) :=
+  fun _ hk ↦ mem_closedBall_zero_iff.mpr (norm_le_gelfandRadius_of_mem hk)
+
+end
 
 section NonTriviallyNormedField
 
@@ -134,7 +172,7 @@ theorem spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius (a : A) :
 alias spectrum.limsup_pow_nnnorm_pow_one_div_le_spectralRadius :=
   spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius
 
-/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ₑ ^ (1 / n)`. -/
 theorem pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ a)) :=
@@ -156,7 +194,7 @@ alias gelfand_formula := pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius
 protected alias spectrum.gelfand_formula :=
   spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius
 
-/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`.
 
 This is the same as `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius` but for `norm`
@@ -172,12 +210,18 @@ theorem pow_norm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
 protected alias spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius :=
   pow_norm_pow_one_div_tendsto_nhds_spectralRadius
 
-/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`. -/
 theorem spectralRadius_eq_gelfandRadius (a : A) :
     spectralRadius ℂ a = ENNReal.ofReal (gelfandRadius a) :=
   tendsto_nhds_unique (by simpa using pow_norm_pow_one_div_tendsto_nhds_spectralRadius a)
     (tendsto_ofReal (tendsto_gelfandRadius a))
+
+/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+`spectralRadius` of `a` as a real number is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`. -/
+theorem toReal_spectralRadius_eq_gelfandRadius (a : A) :
+    (spectralRadius ℂ a).toReal = gelfandRadius a := by
+  rw [spectralRadius_eq_gelfandRadius, toReal_ofReal (gelfandRadius_nonneg a)]
 
 @[deprecated (since := "2026-12-17")]
 protected alias spectrum.spectralRadius_eq_gelfandRadius := spectralRadius_eq_gelfandRadius
@@ -229,7 +273,7 @@ protected alias spectrum.spectralRadius_lt_of_forall_lt :=
 
 open Polynomial in
 omit [Nontrivial A] in
-/-- The **spectral mapping theorem** for polynomials in a Banach algebra over `ℂ`. -/
+/-- The *spectral mapping theorem* for polynomials in a Banach algebra over `ℂ`. -/
 theorem spectrum.map_polynomial_aeval (a : A) (p : ℂ[X]) :
     spectrum ℂ (aeval a p) = (fun k => eval k p) '' spectrum ℂ a := by
   nontriviality A
@@ -253,7 +297,7 @@ theorem algebraMap_eq_of_mem_spectrum (hA : ∀ {a : A}, IsUnit a ↔ a ≠ 0) {
 @[deprecated (since := "2026-12-17")]
 alias spectrum.algebraMap_eq_of_mem := algebraMap_eq_of_mem_spectrum
 
-/-- **Gelfand-Mazur theorem**: For a complex Banach division algebra, the natural `algebraMap ℂ A`
+/-- *Gelfand-Mazur theorem*: For a complex Banach division algebra, the natural `algebraMap ℂ A`
 is an algebra isomorphism whose inverse is given by selecting the (unique) element of
 `spectrum ℂ a`. In addition, `algebraMap_isometry` guarantees this map is an isometry.
 

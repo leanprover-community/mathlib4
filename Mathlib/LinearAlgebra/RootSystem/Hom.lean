@@ -226,9 +226,9 @@ lemma weightHom_injective (P : RootPairing ι R M N) : Injective (weightHom P) :
 def coweightHom (P : RootPairing ι R M N) : End P →* (N →ₗ[R] N)ᵐᵒᵖ where
   toFun g := MulOpposite.op (Hom.coweightMap (P := P) (Q := P) g)
   map_mul' g h := by
-    simp only [← MulOpposite.op_mul, coweightMap_mul, Module.End.mul_eq_comp]
+    simp [← MulOpposite.op_mul, Module.End.mul_eq_comp]
   map_one' := by
-    simp only [MulOpposite.op_eq_one_iff, coweightMap_one, Module.End.one_eq_id]
+    simp [Module.End.one_eq_id]
 
 lemma coweightHom_injective (P : RootPairing ι R M N) : Injective (coweightHom P) := by
   intro f g hfg
@@ -239,7 +239,7 @@ lemma coweightHom_injective (P : RootPairing ι R M N) : Injective (coweightHom 
     rw [← f.weight_coweight_transpose, ← g.weight_coweight_transpose] at h
     have : f.weightMap = g.weightMap := by
       have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap
-      refine (Module.dualMap_dualMap_eq_iff R M).mp (congrArg LinearMap.dualMap
+      exact (Module.dualMap_dualMap_eq_iff R M).mp (congrArg LinearMap.dualMap
         ((LinearEquiv.eq_comp_toLinearMap_iff f.weightMap.dualMap g.weightMap.dualMap).mp h))
     exact congrFun (congrArg DFunLike.coe this) x
   · dsimp [coweightHom] at hfg
@@ -521,7 +521,7 @@ def mk' [IsDomain R] [CharZero R] [Finite ι₂]
   bijective_weightMap := LinearEquiv.bijective _
   bijective_coweightMap := LinearEquiv.bijective _
 
-variable (e : P.Equiv Q) (i : ι) (x : M) (y : N) (i₂ : ι₂) (x₂ : M₂) (y₂ : N₂)
+variable (e : P.Equiv Q) (i : ι) (x : M) (y : N) (i₂ : ι₂) (y₂ : N₂)
 
 lemma toLinearMap_weightEquiv :
     Q.toLinearMap (e.weightEquiv x) y₂ = P.toLinearMap x (e.coweightEquiv y₂) := by

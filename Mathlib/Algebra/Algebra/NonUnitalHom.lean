@@ -94,9 +94,9 @@ instance (priority := 100) toNonUnitalRingHomClass
     [NonUnitalAlgSemiHomClass F φ A B] : NonUnitalRingHomClass F A B :=
   { ‹NonUnitalAlgSemiHomClass F φ A B› with }
 
-variable [Semiring R] [Semiring S] {φ : R →+* S}
+variable [Semiring R]
   {A B : Type*} [NonUnitalNonAssocSemiring A] [Module R A]
-  [NonUnitalNonAssocSemiring B] [Module S B]
+  [NonUnitalNonAssocSemiring B]
 
 -- see Note [lower instance priority]
 instance (priority := 100) {F R S A B : Type*}
@@ -371,10 +371,10 @@ variable [DistribMulAction R C]
 @[simps toFun]
 def prod (f : A →ₙₐ[R] B) (g : A →ₙₐ[R] C) : A →ₙₐ[R] B × C where
   toFun := Function.prod f g
-  map_zero' := by simp only [Function.prod_apply, Prod.mk_zero_zero, map_zero]
-  map_add' x y := by simp only [Function.prod_apply, Prod.mk_add_mk, map_add]
-  map_mul' x y := by simp only [Function.prod_apply, Prod.mk_mul_mk, map_mul]
-  map_smul' c x := by simp only [Function.prod_apply, map_smul, MonoidHom.id_apply, Prod.smul_mk]
+  map_zero' := by simp [Prod.mk_zero_zero]
+  map_add' x y := by simp
+  map_mul' x y := by simp
+  map_smul' c x := by simp
 
 theorem coe_prod (f : A →ₙₐ[R] B) (g : A →ₙₐ[R] C) : ⇑(f.prod g) = Function.prod f g :=
   rfl

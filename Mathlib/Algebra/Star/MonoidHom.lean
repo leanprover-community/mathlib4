@@ -183,8 +183,8 @@ namespace StarMulEquiv
 
 section Basic
 
-variable [Mul A] [Mul B] [Mul C] [Mul D]
-variable [Star A] [Star B] [Star C] [Star D]
+variable [Mul A] [Mul B] [Mul C]
+variable [Star A] [Star B] [Star C]
 
 @[macro_inline]
 instance : EquivLike (A ≃⋆* B) A B where

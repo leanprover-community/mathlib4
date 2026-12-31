@@ -23,7 +23,8 @@ when `C` is a preadditive category with finite coproducts, and get an isomorphis
 
 namespace CategoryTheory.SimplicialObject
 
-open AlgebraicTopology Limits Category Preadditive Idempotents Opposite DoldKan Simplicial
+open AlgebraicTopology Limits Category Preadditive Idempotents Opposite DoldKan
+open scoped Simplicial
 
 namespace Splitting
 
@@ -97,7 +98,7 @@ theorem comp_PInfty_eq_zero_iff {Z : C} {n : ℕ} (f : Z ⟶ X _⦋n⦌) :
     f ≫ PInfty.f n = 0 ↔ f ≫ s.πSummand (IndexSet.id (op ⦋n⦌)) = 0 := by
   constructor
   · intro h
-    rcases n with _ | n
+    rcases n with - | n
     · dsimp at h
       rw [comp_id] at h
       rw [h, zero_comp]
@@ -299,7 +300,7 @@ end Splitting
 
 namespace Split
 
-variable {C : Type*} [Category* C] [Preadditive C] [HasFiniteCoproducts C]
+variable {C : Type*} [Category* C] [Preadditive C]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

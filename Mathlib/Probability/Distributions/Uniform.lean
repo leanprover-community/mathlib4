@@ -36,9 +36,9 @@ uniformly drawing from the corresponding object.
 
 @[expose] public section
 
-open scoped Finset MeasureTheory NNReal ENNReal
+open scoped Finset ENNReal
 
-open TopologicalSpace MeasureTheory.Measure PMF ProbabilityTheory
+open MeasureTheory.Measure ProbabilityTheory
 
 noncomputable section
 
@@ -191,8 +191,6 @@ namespace Measure
 
 variable {α : Type*} [MeasurableSpace α]
 
-open scoped NNReal ENNReal
-
 section UniformOfFinset
 
 /-- Uniform distribution taking the same non-zero probability on the nonempty finset `s` -/
@@ -249,7 +247,7 @@ theorem uniformOfFinset_apply :
       refine Finset.sum_congr rfl fun x hx ↦ ?_
       split_ifs with hx' <;> simp_all
     _ = #{x ∈ s | x ∈ t} / #s := by
-        simp only [div_eq_mul_inv, Finset.sum_const, nsmul_eq_mul]
+        simp [div_eq_mul_inv]
 
 @[deprecated (since := "2026-10-04")] alias _root_.PMF.toOuterMeasure_uniformOfFinset_apply :=
   uniformOfFinset_apply

@@ -71,8 +71,6 @@ end Nonempty
 
 variable [DecidableEq ι]
 
-open Function (update)
-
 theorem pi_univ_Ioc_update_left {x y : ∀ i, α i} {i₀ : ι} {m : α i₀} (hm : x i₀ ≤ m) :
     (pi univ fun i ↦ Ioc (update x i₀ m i) (y i)) =
       { z | m < z i₀ } ∩ pi univ fun i ↦ Ioc (x i) (y i) := by
@@ -266,8 +264,6 @@ theorem image_mulSingle_uIcc_right (i : ι) (b : α i) :
 end PiLattice
 
 variable [DecidableEq ι] [∀ i, LinearOrder (α i)]
-
-open Function (update)
 
 theorem pi_univ_Ioc_update_union (x y : ∀ i, α i) (i₀ : ι) (m : α i₀) (hm : m ∈ Icc (x i₀) (y i₀)) :
     ((pi univ fun i ↦ Ioc (x i) (update y i₀ m i)) ∪

@@ -39,7 +39,7 @@ to add a `(h : ¬ IsField A)` assumption whenever this is explicitly needed.
 ## References
 
 * {cite "marcus1977number"}[D. Marcus, _Number Fields_]
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 * {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
@@ -66,7 +66,7 @@ theorem FractionalIdeal.adjoinIntegral_eq_one_of_isUnit (x : K)
     simp only [coeToSubmodule_mul, coeToSubmodule_adjoinIntegral, I]
     rw [(Algebra.adjoin A {x}).isIdempotentElem_toSubmodule]
   convert! congr($mul_self * I⁻¹) <;>
-    simp only [(mul_inv_cancel_iff_isUnit K).mpr hI, mul_assoc, mul_one]
+    simp [(mul_inv_cancel_iff_isUnit K).mpr hI, mul_assoc]
 
 theorem FractionalIdeal.one_mem_inv_coeIdeal [IsDomain A] {I : Ideal A} (hI : I ≠ ⊥) :
     (1 : K) ∈ (I : FractionalIdeal A⁰ K)⁻¹ := by
@@ -249,7 +249,7 @@ theorem isDedekindDomainInv_iff [IsDomain A] :
 
 namespace IsDedekindDomainInv
 
-variable (K) [IsDomain A] (h : IsDedekindDomainInv A) {I J : FractionalIdeal A⁰ K}
+variable (K) [IsDomain A] (h : IsDedekindDomainInv A)
 include h
 
 /-- `IsDedekindDomainInv A` implies that fractional ideals over it form a commutative group with
@@ -349,7 +349,7 @@ public section IsDedekindDomain
 variable {R A}
 variable [IsDedekindDomain A] [Algebra A K] [IsFractionRing A K]
 
-open FractionalIdeal Ideal
+open FractionalIdeal
 
 namespace FractionalIdeal
 

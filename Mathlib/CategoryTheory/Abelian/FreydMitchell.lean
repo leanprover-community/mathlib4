@@ -71,7 +71,7 @@ small category, then this does not change anything.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/05PL
+* {url}`https://stacks.math.columbia.edu/tag/05PL`
 * {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Section 9.6
 -/
 

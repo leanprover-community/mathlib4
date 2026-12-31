@@ -25,7 +25,7 @@ The skeleton of a monoidal category is a monoid.
 
 namespace CategoryTheory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 universe v u
 

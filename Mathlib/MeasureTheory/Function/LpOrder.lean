@@ -22,7 +22,7 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 public section
 
-open TopologicalSpace MeasureTheory
+open MeasureTheory
 open scoped ENNReal
 
 variable {α E : Type*} {m : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}

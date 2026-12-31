@@ -31,7 +31,6 @@ This file contains basic results for root systems and root data.
 open Set Function
 open Module hiding reflection
 open Submodule (span)
-open AddSubgroup (zmultiples)
 
 noncomputable section
 
@@ -120,10 +119,10 @@ protected lemma ext [CharZero R] [IsDomain R]
     refine P₁.root.injective ?_
     conv_rhs => rw [hr]
     simp only [root_reflectionPerm, reflection_apply, coroot']
-    simp only [hr, he, hc']
+    simp [hr, he, hc']
   suffices P₁.coroot = P₂.coroot by
     obtain ⟨p₁⟩ := P₁; obtain ⟨p₂⟩ := P₂
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was: `grind` -/
@@ -201,8 +200,6 @@ def mk' [CharZero R] [IsDomain R]
     have : IsReflexive R M := .of_isPerfPair p
     refine (coroot_eq_coreflection_of_root_eq' p root coroot hp hr hc ?_).symm
     rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
-
-variable [P.IsRootSystem]
 
 /-- In characteristic zero over an integral domain, a finite root system is determined entirely by
 its roots. -/

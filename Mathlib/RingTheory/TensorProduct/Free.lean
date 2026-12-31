@@ -94,7 +94,7 @@ lemma _root_.Module.Basis.baseChange_linearMap (b : Basis ι R M) (b' : Basis ι
   intro k
   conv_lhs => simp only [basis_apply, baseChange_tmul]
   simp_rw [Basis.linearMap_apply_apply, basis_apply]
-  split <;> simp only [TensorProduct.tmul_zero]
+  split <;> simp
 
 variable [DecidableEq ι]
 

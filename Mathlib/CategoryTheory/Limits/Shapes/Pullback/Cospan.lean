@@ -25,8 +25,6 @@ and `span f g` construct functors from the walking (co)span, hitting the given m
 
 noncomputable section
 
-open CategoryTheory
-
 universe w v₁ v₂ v u u₂
 
 namespace CategoryTheory.Limits
@@ -88,7 +86,7 @@ instance (X Y : WalkingCospan) : Subsingleton (X ⟶ Y) := by
 
 end WalkingCospan
 
-open WalkingSpan.Hom WalkingCospan.Hom WidePullbackShape.Hom WidePushoutShape.Hom
+open WalkingSpan.Hom WalkingCospan.Hom
 
 variable {C : Type u} [Category.{v} C]
 

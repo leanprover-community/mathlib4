@@ -59,8 +59,8 @@ This file is adapted from the `PrimeNumberTheoremAnd` project.
 noncomputable section
 
 open Complex hiding log
-open Real MeasureTheory Filter Set FourierTransform LSeries Asymptotics SchwartzMap Function
-open scoped Topology ContDiff ComplexConjugate LSeries.notation
+open Real MeasureTheory Filter Set FourierTransform LSeries SchwartzMap Function
+open scoped Topology ContDiff LSeries.notation
 
 /-- The hypotheses of the Wiener-Ikehara theorem: `f : ℕ → ℝ` is non-negative and obeys the
 Chebyshev-type bound `∑ i < n, f i ≤ C * n`, and `G` is a continuous extension of
@@ -649,7 +649,6 @@ public theorem tendsto_sum_div : Tendsto (fun x ↦ (∑ n ∈ .Icc 0 ⌊x⌋₊
     · convert (tendsto_nat_floor_div_atTop (R := ℝ)).add tendsto_inv_atTop_zero <;> grind
   apply this.congr'
   filter_upwards [eventually_gt_atTop 0] with x
-  have : (⌊x⌋₊ : ℝ) + 1 ≠ 0 := by positivity
   rw [Nat.range_eq_Icc_zero_sub_one _ (by lia)]
   simp [field]
 

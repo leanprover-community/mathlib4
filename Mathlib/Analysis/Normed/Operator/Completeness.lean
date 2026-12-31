@@ -20,9 +20,9 @@ version of the Banach-Alaoglu theorem (`ContinuousLinearMap.isCompact_image_coe_
 
 suppress_compilation
 
-open Bornology Metric Set Real
+open Bornology Metric Set
 open Filter hiding map_smul
-open scoped NNReal Topology Uniformity
+open scoped Topology
 
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
 variable {𝕜 𝕜₂ E F : Type*}
@@ -30,7 +30,7 @@ variable [NormedAddCommGroup E] [NormedAddCommGroup F]
 
 variable [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
   [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F]
-  {σ₁₂ : 𝕜 →+* 𝕜₂} (f g : E →SL[σ₁₂] F)
+  {σ₁₂ : 𝕜 →+* 𝕜₂}
 
 namespace ContinuousLinearMap
 
@@ -145,12 +145,12 @@ theorem is_weak_closed_closedBall (f₀ : E' →SL[σ₁₂] F) (r : ℝ) ⦃f :
 
 /-- The set of functions `f : E → F` that represent continuous linear maps `f : E →SL[σ₁₂] F`
 at distance `≤ r` from `f₀ : E →SL[σ₁₂] F` is closed in the topology of pointwise convergence.
-This is one of the key steps in the proof of the **Banach-Alaoglu** theorem. -/
+This is one of the key steps in the proof of the *Banach-Alaoglu* theorem. -/
 theorem isClosed_image_coe_closedBall (f₀ : E →SL[σ₁₂] F) (r : ℝ) :
     IsClosed (((↑) : (E →SL[σ₁₂] F) → E → F) '' closedBall f₀ r) :=
   isClosed_image_coe_of_bounded_of_weak_closed isBounded_closedBall (is_weak_closed_closedBall f₀ r)
 
-/-- **Banach-Alaoglu** theorem. The set of functions `f : E → F` that represent continuous linear
+/-- *Banach-Alaoglu* theorem. The set of functions `f : E → F` that represent continuous linear
 maps `f : E →SL[σ₁₂] F` at distance `≤ r` from `f₀ : E →SL[σ₁₂] F` is compact in the topology of
 pointwise convergence. Other versions of this theorem can be found in
 `Analysis.Normed.Module.WeakDual`. -/

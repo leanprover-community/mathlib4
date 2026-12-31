@@ -53,7 +53,7 @@ def TopologicalSpace.ofClosed {X : Type u} (T : Set (Set X)) (empty_mem : ∅ �
 
 section TopologicalSpace
 
-variable {X : Type u} {ι : Sort v} {α : Type*} {x : X} {s s₁ s₂ t : Set X} {p p₁ p₂ : X → Prop}
+variable {X : Type u} {ι : Sort v} {α : Type*} {s s₁ s₂ t : Set X} {p p₁ p₂ : X → Prop}
 
 lemma isOpen_mk {p h₁ h₂ h₃} : IsOpen[⟨p, h₁, h₂, h₃⟩] s ↔ p s := Iff.rfl
 
@@ -127,7 +127,7 @@ theorem IsOpen.and : IsOpen { x | p₁ x } → IsOpen { x | p₂ x } → IsOpen 
 theorem TopologicalSpace.ext_iff_isClosed {X} {t₁ t₂ : TopologicalSpace X} :
     t₁ = t₂ ↔ ∀ s, IsClosed[t₁] s ↔ IsClosed[t₂] s := by
   rw [TopologicalSpace.ext_iff, compl_surjective.forall]
-  simp only [@isOpen_compl_iff _ _ t₁, @isOpen_compl_iff _ _ t₂]
+  simp [@isOpen_compl_iff _ _ t₁, @isOpen_compl_iff _ _ t₂]
 
 alias ⟨_, TopologicalSpace.ext_isClosed⟩ := TopologicalSpace.ext_iff_isClosed
 

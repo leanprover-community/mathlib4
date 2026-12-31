@@ -107,7 +107,7 @@ namespace IsBaseChange
 
 section DirectSum
 
-open TensorProduct LinearMap DirectSum
+open TensorProduct DirectSum
 
 variable {ι : Type*}
     {N : ι → Type*} [(i : ι) → AddCommMonoid (N i)] [(i : ι) → Module R (N i)]

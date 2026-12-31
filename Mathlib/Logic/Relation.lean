@@ -792,10 +792,10 @@ theorem reflTransGen_swap : ReflTransGen (swap r) a b ↔ ReflTransGen r b a :=
     · exact h.mono (fun _ _ ↦ .single) x y
 
 @[simp, grind =] lemma reflTransGen_reflGen : ReflTransGen (ReflGen r) = ReflTransGen r := by
-  simp only [← transGen_reflGen, reflGen_eq_self]
+  simp [← transGen_reflGen, reflGen_eq_self]
 
 @[simp, grind =] lemma reflTransGen_transGen : ReflTransGen (TransGen r) = ReflTransGen r := by
-  simp only [← reflGen_transGen, transGen_eq_self]
+  simp [← reflGen_transGen, transGen_eq_self]
 
 @[grind =]
 lemma reflTransGen_eq_transGen [Std.Refl r] : ReflTransGen r = TransGen r := by
@@ -941,7 +941,7 @@ def Join (r : α → α → Prop) : α → α → Prop := fun a b ↦ ∃ c, r a
 
 section Join
 
-open ReflTransGen ReflGen
+open ReflTransGen
 
 /-- A sufficient condition for the Church-Rosser property. -/
 theorem church_rosser (h : ∀ a b c, r a b → r a c → ∃ d, ReflGen r b d ∧ ReflTransGen r c d)

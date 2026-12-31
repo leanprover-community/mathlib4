@@ -53,10 +53,10 @@ distributions, test function
 
 @[expose] public section
 
-open Function Set TopologicalSpace UniformSpace
-open scoped BoundedContinuousFunction NNReal Topology ContDiff
+open Set TopologicalSpace
+open scoped BoundedContinuousFunction ContDiff
 
-variable {𝕜 𝕂 : Type*} [NontriviallyNormedField 𝕜]
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω Ω₁ Ω₂ : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F]
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedSpace 𝕜 F']
@@ -183,7 +183,7 @@ theorem coe_mk {f : E → F} {contDiff : ContDiff ℝ n f} {hasCompactSupport : 
 section AddCommGroup
 
 instance : Zero 𝓓^{n}(Ω, F) where
-  zero := ⟨0, contDiff_zero_fun, .zero, by simp only [tsupport_zero, empty_subset]⟩
+  zero := ⟨0, contDiff_zero_fun, .zero, by simp⟩
 
 instance : IsZeroApply 𝓓^{n}(Ω, F) where
 
@@ -243,8 +243,6 @@ instance {R S} [Semiring R] [Semiring S] [Module R F] [Module S F] [SMulCommClas
 
 end Module
 
-open ContDiffMapSupportedIn
-
 /-- The natural inclusion `𝓓^{n}_{K}(E, F) → 𝓓^{n}(Ω, F)` when `K ⊆ Ω`. -/
 @[simps -fullyApplied]
 def ofSupportedIn {K : Compacts E} (K_sub_Ω : (K : Set E) ⊆ Ω) (f : 𝓓^{n}_{K}(E, F)) :
@@ -259,7 +257,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [t : TopologicalSpace V]
 variable (Ω F n) in
 /-- The "original topology" on `𝓓^{n}(Ω, F)`, defined as the supremum over all compacts `K ⊆ Ω` of
 the topology on `𝓓^{n}_{K}(E, F)`. In other words, this topology makes `𝓓^{n}(Ω, F)` the inductive
-limit of the `𝓓^{n}_{K}(E, F)`s **in the category of topological spaces**.
+limit of the `𝓓^{n}_{K}(E, F)`s *in the category of topological spaces*.
 
 Note that this has no reason to be a locally convex (or even vector space) topology. For this
 reason, we actually endow `𝓓^{n}(Ω, F)` with another topology, namely the finest locally convex
@@ -271,7 +269,7 @@ noncomputable def originalTop : TopologicalSpace 𝓓^{n}(Ω, F) :=
 
 variable (Ω F n) in
 /-- The canonical LF topology on `𝓓^{n}(Ω, F)`. This makes `𝓓^{n}(Ω, F)` the inductive
-limit of the `𝓓^{n}_{K}(E, F)`s **in the category of locally convex topological vector spaces**
+limit of the `𝓓^{n}_{K}(E, F)`s *in the category of locally convex topological vector spaces*
 (over ℝ). See `TestFunction.continuous_iff_continuous_comp` for the corresponding universal
 property.
 
@@ -335,7 +333,7 @@ noncomputable def ofSupportedInCLM [SMulCommClass ℝ 𝕜 F] {K : Compacts E}
     (ofSupportedInCLM 𝕜 K_sub_Ω : 𝓓^{n}_{K}(E, F) → 𝓓^{n}(Ω, F)) = ofSupportedIn K_sub_Ω :=
   rfl
 
-/-- The **universal property** of the topology on `𝓓^{n}(Ω, F)`: a **linear** map from
+/-- The *universal property* of the topology on `𝓓^{n}(Ω, F)`: a *linear* map from
 `𝓓^{n}(Ω, F)` to a locally convex topological vector space is continuous if and only if its
 precomposition with the inclusion `ofSupportedIn K_sub_Ω : 𝓓^{n}_{K}(E, F) → 𝓓^{n}(Ω, F)` is
 continuous for every compact `K ⊆ Ω`. -/
@@ -767,8 +765,6 @@ variable {F₁ F₂ F₃ : Type*} [NormedAlgebra ℝ 𝕜]
   [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] [NormedSpace ℝ F₃]
 
 section bilin
-
-open ContinuousLinearMap Finset
 
 /-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function. -/

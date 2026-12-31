@@ -70,7 +70,7 @@ boilerplate lemmas to `ValuationClass`.
 
 @[expose] public section
 
-open Function Ideal
+open Function
 
 noncomputable section
 
@@ -236,7 +236,7 @@ theorem unit_map_eq (u : Rˣ) : (Units.map (v : R →* Γ₀) u : Γ₀) = v u :
   rfl
 
 theorem ne_zero_of_unit [Nontrivial Γ₀] (v : Valuation K Γ₀) (x : Kˣ) : v x ≠ (0 : Γ₀) := by
-  simp only [ne_eq, Valuation.zero_iff, Units.ne_zero x, not_false_iff]
+  simp [Units.ne_zero x]
 
 theorem ne_zero_of_isUnit [Nontrivial Γ₀] (v : Valuation K Γ₀) (x : K) (hx : IsUnit x) :
     v x ≠ (0 : Γ₀) := by
@@ -440,7 +440,7 @@ end Monoid
 
 section Group
 
-variable [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) {x y : R}
+variable [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀)
 
 theorem map_inv {R : Type*} [DivisionRing R] (v : Valuation R Γ₀) : ∀ x, v x⁻¹ = (v x)⁻¹ :=
   map_inv₀ _
@@ -474,7 +474,7 @@ in `x` and `x⁻¹`.
 -/
 theorem val_le_one_or_val_inv_le_one (v : Valuation K Γ₀) (x : K) : v x ≤ 1 ∨ v x⁻¹ ≤ 1 := by
   by_cases h : x = 0
-  · simp only [h, map_zero, zero_le, inv_zero, or_self]
+  · simp [h]
   · simp only [← one_le_val_iff v h, le_total]
 
 /-- The subgroup of elements whose valuation is less than or equal to a certain value. -/
@@ -906,7 +906,7 @@ theorem orderMonoidIso₀_symm (h : v.IsEquiv w) (h' : w.IsEquiv v) :
 theorem orderMonoidIso₀_eq_refl (h : v.IsEquiv v) :
     h.orderMonoidIso₀ = .refl _ := by
   ext x
-  obtain (rfl | ⟨x, y, _, _, rfl⟩) := x.zero_or_exists_mk
+  obtain (rfl | ⟨x, y, -, -, rfl⟩) := x.zero_or_exists_mk
   · simp
   · simp [orderMonoidIso₀, orderMonoidIso_spec h]
 
@@ -914,7 +914,7 @@ theorem orderMonoidIso₀_eq_refl (h : v.IsEquiv v) :
 theorem orderMonoidIso₀_trans (h : v.IsEquiv w) (h' : w.IsEquiv u) :
     h.orderMonoidIso₀.trans h'.orderMonoidIso₀ = (h.trans h').orderMonoidIso₀ := by
   ext x
-  obtain (rfl | ⟨x, y, _, _, rfl⟩) := x.zero_or_exists_mk
+  obtain (rfl | ⟨x, y, -, -, rfl⟩) := x.zero_or_exists_mk
   · simp
   · simp [orderMonoidIso₀, orderMonoidIso_spec h, orderMonoidIso_spec h',
       orderMonoidIso_spec (trans h h')]
@@ -983,7 +983,7 @@ theorem isEquiv_iff_val_lt_one : v.IsEquiv v' ↔ ∀ {x}, v x < 1 ↔ v' x < 1 
   · rw [isEquiv_iff_val_eq_one]
     intro h x
     by_cases hx : x = 0
-    · simp only [(zero_iff _).2 hx, zero_ne_one]
+    · simp [(zero_iff _).2 hx]
     constructor
     · intro hh
       by_contra h_1
@@ -1287,7 +1287,7 @@ end Monoid
 
 section Group
 
-variable [LinearOrderedAddCommGroupWithTop Γ₀] [Ring R] (v : AddValuation R Γ₀) {x y : R}
+variable [LinearOrderedAddCommGroupWithTop Γ₀]
 
 @[simp]
 theorem map_inv (v : AddValuation K Γ₀) {x : K} : v x⁻¹ = -(v x) :=

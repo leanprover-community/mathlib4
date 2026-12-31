@@ -48,7 +48,7 @@ def comap (I : Ideal S) : Ideal R where
   add_mem' {x y} hx hy := by
     simp only [Set.mem_preimage, SetLike.mem_coe, map_add f] at hx hy ⊢
     exact add_mem hx hy
-  zero_mem' := by simp only [Set.mem_preimage, map_zero, SetLike.mem_coe, Submodule.zero_mem]
+  zero_mem' := by simp
   smul_mem' c x hx := by
     simp only [smul_eq_mul, Set.mem_preimage, map_mul, SetLike.mem_coe] at *
     exact mul_mem_left I _ hx
@@ -99,8 +99,6 @@ lemma exists_ideal_comap_le_prime {S} [CommSemiring S]
     Set.disjoint_left.mpr fun _ ↦ by rintro hI ⟨r, hp, rfl⟩; exact hp (le hI)
   ⟨Q, hIQ, hQ, fun r hp' ↦ of_not_not fun hp ↦ Set.disjoint_left.mp disj hp' ⟨_, hp, rfl⟩⟩
 
-variable {G : Type*} [FunLike G S R]
-
 theorem map_le_comap_of_inv_on (g : S →+* R) (I : Ideal R)
     (hf : Set.LeftInvOn g f I) :
     I.map f ≤ I.comap g := by
@@ -138,7 +136,7 @@ theorem comap_le_map_of_inverse (g : S →+* R) (I : Ideal S) (h : Function.Left
 instance IsPrime.comap [hK : K.IsPrime] : (comap f K).IsPrime :=
   ⟨comap_ne_top _ hK.ne_top', fun {x y} => by simp only [mem_comap, map_mul]; apply hK.mem_or_mem'⟩
 
-variable (I J K L)
+variable (I J L)
 
 theorem map_top : map f ⊤ = ⊤ :=
   (eq_top_iff_one _).2 <| subset_span ⟨1, trivial, map_one f⟩
@@ -184,11 +182,11 @@ lemma map_mapₐ {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [
 
 theorem map_span (s : Set R) : map f (span s) = span (f '' s) := by
   refine (Submodule.span_eq_of_le _ ?_ ?_).symm
-  · rintro _ ⟨x, hx, rfl⟩; exact mem_map_of_mem f (subset_span hx)
+  · rintro - ⟨x, hx, rfl⟩; exact mem_map_of_mem f (subset_span hx)
   · rw [map_le_iff_le_comap, span_le, coe_comap, ← Set.image_subset_iff]
     exact subset_span
 
-variable {f I J K L}
+variable {f I}
 
 theorem map_le_of_le_comap : I ≤ K.comap f → I.map f ≤ K :=
   (gc_map_comap f).l_le
@@ -222,7 +220,7 @@ theorem map_bot : (⊥ : Ideal R).map f = ⊥ :=
 theorem ne_bot_of_map_ne_bot (hI : map f I ≠ ⊥) : I ≠ ⊥ :=
   fun h => hI (Eq.mpr (congrArg (fun I ↦ map f I = ⊥) h) map_bot)
 
-variable (f I J K L)
+variable (f I K)
 
 @[simp]
 theorem map_comap_map : ((I.map f).comap f).map f = I.map f :=
@@ -588,7 +586,7 @@ end Semiring
 section Ring
 
 variable [Ring R] [Ring S]
-variable (f : R →+* S) {I : Ideal R}
+variable (f : R →+* S)
 
 section Surjective
 
@@ -649,7 +647,7 @@ section CommRing
 
 variable [CommSemiring R] [CommSemiring S]
 variable (f : R →+* S)
-variable (I J : Ideal R) (K L : Ideal S)
+variable (I : Ideal R) (K L : Ideal S)
 
 protected theorem map_mul {R} [Semiring R]
     (f : R →+* S) (I J : Ideal R) :
@@ -660,7 +658,7 @@ protected theorem map_mul {R} [Semiring R]
         show (f (r * s)) ∈ map f I * map f J by
           rw [map_mul]; exact mul_mem_mul (mem_map_of_mem f hri) (mem_map_of_mem f hsj))
     (span_mul_span (↑f '' ↑I) (↑f '' ↑J) ▸ (span_le.2 <| by
-      rintro _ ⟨_, ⟨r, hri, rfl⟩, _, ⟨s, hsj, rfl⟩, rfl⟩
+      rintro - ⟨-, ⟨r, hri, rfl⟩, -, ⟨s, hsj, rfl⟩, rfl⟩
       simp_rw [← map_mul]; exact mem_map_of_mem f (mul_mem_mul hri hsj)))
 
 /-- The pushforward `Ideal.map` as a (semi)ring homomorphism. -/
@@ -668,7 +666,7 @@ protected theorem map_mul {R} [Semiring R]
 def mapHom : Ideal R →+* Ideal S where
   toFun := map f
   map_mul' := Ideal.map_mul f
-  map_one' := by simp only [one_eq_top, Ideal.map_top f]
+  map_one' := by simp [Ideal.map_top f]
   map_add' I J := by simp [Ideal.map_sup]
   map_zero' := Ideal.map_bot
 
@@ -685,7 +683,7 @@ theorem IsRadical.comap (hK : K.IsRadical) : (comap f K).IsRadical := by
   rw [← hK.radical, comap_radical]
   apply radical_isRadical
 
-variable {I J L}
+variable {I L}
 
 theorem map_radical_le : map f (radical I) ≤ radical (map f I) :=
   map_le_iff_le_comap.2 fun r ⟨n, hrni⟩ => ⟨n, map_pow f r n ▸ mem_map_of_mem f hrni⟩
@@ -743,7 +741,7 @@ variable {R : Type u} {S : Type v} {T : Type w}
 section Semiring
 
 variable [Semiring R] [Semiring S] [Semiring T]
-variable (f : R →+* S) (g : T →+* S)
+variable (f : R →+* S)
 
 /-- Kernel of a ring homomorphism as an ideal of the domain. -/
 def ker : Ideal R :=
@@ -906,7 +904,7 @@ lemma Module.annihilator_eq_bot {R M} [Ring R] [AddCommGroup M] [Module R M] :
   refine ⟨fun H ↦ ⟨fun {r s} H' ↦ ?_⟩, fun ⟨H⟩ {a} ha ↦ ?_⟩
   · rw [← sub_eq_zero]
     exact H (Module.mem_annihilator (r := r - s).mpr
-      (by simp only [sub_smul, H', sub_self, implies_true]))
+      (by simp [sub_smul, H']))
   · exact @H a 0 (by simp [Module.mem_annihilator.mp ha])
 
 theorem Module.annihilator_eq_top_iff : annihilator R M = ⊤ ↔ Subsingleton M :=
@@ -957,7 +955,7 @@ abbrev annihilator (N : Submodule R M) : Ideal R :=
 theorem annihilator_top : (⊤ : Submodule R M).annihilator = Module.annihilator R M :=
   topEquiv.annihilator_eq
 
-variable {I J : Ideal R} {N P : Submodule R M}
+variable {N P : Submodule R M}
 
 theorem mem_annihilator {r} : r ∈ N.annihilator ↔ ∀ n ∈ N, r • n = (0 : M) := by
   simp_rw [annihilator, Module.mem_annihilator, Subtype.forall, Subtype.ext_iff]; rfl
@@ -1156,7 +1154,6 @@ theorem map_radical_of_surjective {f : R →+* S} (hf : Function.Surjective f) {
   ext j
   constructor
   · rintro ⟨hj, hj'⟩
-    have : j.IsPrime := hj'
     exact
       ⟨comap f j, ⟨⟨map_le_iff_le_comap.1 hj, comap_isPrime j f⟩, map_comap_of_surjective f hf j⟩⟩
   · rintro ⟨J, ⟨hJ, hJ'⟩⟩
@@ -1188,7 +1185,7 @@ def liftOfRightInverseAux (hf : Function.RightInverse f_inv f) (g : A →+* C)
       rw [← map_mul g, ← sub_eq_zero, ← map_sub g, ← mem_ker]
       apply hg
       rw [mem_ker, map_sub f, sub_eq_zero, map_mul f]
-      simp only [hf _] }
+      simp [hf _] }
 
 @[simp]
 theorem liftOfRightInverseAux_comp_apply (hf : Function.RightInverse f_inv f) (g : A →+* C)
@@ -1221,7 +1218,7 @@ def liftOfRightInverse (hf : Function.RightInverse f_inv f) :
   invFun φ := ⟨φ.comp f, fun x hx => mem_ker.mpr <| by simp [mem_ker.mp hx]⟩
   left_inv g := by
     ext
-    simp only [comp_apply, liftOfRightInverseAux_comp_apply]
+    simp [comp_apply]
   right_inv φ := by
     ext b
     simp [liftOfRightInverseAux, hf b]

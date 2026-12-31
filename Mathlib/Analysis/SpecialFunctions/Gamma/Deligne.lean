@@ -31,8 +31,7 @@ formula which is an important input in functional equations of (un-completed) Di
 
 @[expose] public section
 
-open Filter Asymptotics Real Set MeasureTheory
-open Complex
+open Filter Real
 open scoped ComplexConjugate
 
 open scoped Topology

@@ -29,7 +29,7 @@ structure BooleanSubalgebra [BooleanAlgebra α] extends Sublattice α where
 namespace BooleanSubalgebra
 section BooleanAlgebra
 variable [BooleanAlgebra α] [BooleanAlgebra β] [BooleanAlgebra γ] {L M : BooleanSubalgebra α}
-  {f : BoundedLatticeHom α β} {s t : Set α} {a b : α}
+  {f : BoundedLatticeHom α β} {t : Set α} {a b : α}
 
 initialize_simps_projections BooleanSubalgebra (carrier → coe, as_prefix coe)
 
@@ -408,7 +408,7 @@ theorem mem_closure_iff_sup_sdiff {a : α} :
   · rintro ⟨t, rfl⟩
     exact t.sup_mem _ (subset_closure bot_mem) (fun _ h _ ↦ sup_mem h) _
       fun x hx ↦ sdiff_mem (subset_closure x.1.property) (subset_closure x.2.property)
-  · rintro _ - _ - ⟨t₁, rfl⟩ ⟨t₂, rfl⟩
+  · rintro - - - - ⟨t₁, rfl⟩ ⟨t₂, rfl⟩
     exact ⟨t₁ ∪ t₂, by rw [Finset.sup_union]⟩
   rintro x - ⟨t, rfl⟩
   refine t.induction ⟨{(⟨⊤, top_mem⟩, ⟨⊥, bot_mem⟩)}, by simp⟩ fun ⟨x, y⟩ t _ ⟨tc, eq⟩ ↦ ?_
