@@ -6,6 +6,7 @@ Authors: Damiano Testa
 module
 
 public import Mathlib.Algebra.Group.Submonoid.Defs
+public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Algebra.Order.Monoid.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
@@ -72,4 +73,12 @@ variable {M}
 @[to_additive (attr := simp)] lemma mem_oneLE : a ∈ oneLE M ↔ 1 ≤ a := Iff.rfl
 
 end Preorder
+
+instance [AddMonoid M] [PartialOrder M] [AddLeftMono M] :
+    Subsingleton (AddUnits (AddSubmonoid.nonneg M)) := by
+  refine Subsingleton.addUnits_of_isAddUnit fun ⟨x, hx⟩ hx' ↦ ?_
+  obtain ⟨⟨y, hy⟩, hxy, -⟩ := isAddUnit_iff_exists.mp hx'
+  rw [AddSubmonoid.mk_add_mk, AddSubmonoid.mk_eq_zero] at *
+  exact ((add_eq_zero_iff_of_nonneg_left hx hy).mp hxy).left
+
 end Submonoid

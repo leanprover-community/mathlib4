@@ -347,12 +347,6 @@ lemma leadingCoeff_add_mem_submonoid {M : AddSubmonoid R} [Subsingleton (AddUnit
     (IsAddUnit.of_add_eq_zero ⟨_, hg⟩ (by simp [hf']))
   simpa using this
 
-instance [PartialOrder R] [AddLeftMono R] : Subsingleton (AddUnits (AddSubmonoid.nonneg R)) := by
-  refine Subsingleton.addUnits_of_isAddUnit fun ⟨x, hx⟩ hx' ↦ ?_
-  obtain ⟨⟨y, hy⟩, hxy, -⟩ := isAddUnit_iff_exists.mp hx'
-  rw [AddSubmonoid.mk_add_mk, AddSubmonoid.mk_eq_zero] at *
-  exact ((add_eq_zero_iff_of_nonneg_left hx hy).mp hxy).left
-
 lemma leadingCoeff_add_nonneg [PartialOrder R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
     0 ≤ (f + g).leadingCoeff := by
