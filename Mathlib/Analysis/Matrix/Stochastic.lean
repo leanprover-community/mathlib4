@@ -20,13 +20,13 @@ operator-norm, spectral-radius and Gelfand-radius bounds. Norms are the `L∞` o
 
 ## Main statements
 
-* `Matrix.linfty_opNorm_eq_one_of_mem_rowStochastic`: a nonempty row-stochastic matrix has `L∞`
-  operator norm `1`.
+* `Matrix.linfty_opNorm_eq_one_of_mem_rowStochastic`: a row-stochastic matrix with nonempty
+  index has `L∞` operator norm `1`.
 * `Matrix.spectralRadius_le_one_of_mem_rowStochastic`: a row-stochastic matrix has spectral radius
   at most `1`.
-* `Matrix.gelfandRadius_eq_one_of_mem_rowStochastic`: a nonempty row-stochastic matrix has Gelfand
-  radius `1`. For a real matrix, this bounds the moduli of all its complex eigenvalues, whereas
-  `spectralRadius ℝ` only sees the real ones.
+* `Matrix.gelfandRadius_eq_one_of_mem_rowStochastic`: a row-stochastic matrix with nonempty
+  index has Gelfand radius `1`. For a real matrix, this bounds the moduli of all its complex
+  eigenvalues, whereas `spectralRadius ℝ` only sees the real ones.
 -/
 
 public section
@@ -52,6 +52,11 @@ theorem linfty_opNorm_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜
 theorem norm_mulVec_le_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) (v : n → 𝕜) :
     ‖A *ᵥ v‖ ≤ ‖v‖ := by
   grw [linfty_opNorm_mulVec, linfty_opNorm_le_one_of_mem_rowStochastic hA, one_mul]
+
+theorem norm_vecMul_le_of_mem_colStochastic (hA : A ∈ colStochastic 𝕜 n) (v : n → 𝕜) :
+    ‖v ᵥ* A‖ ≤ ‖v‖ := by
+  simpa [mulVec_transpose] using norm_mulVec_le_of_mem_rowStochastic
+    (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA) v
 
 theorem spectralRadius_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) :
     spectralRadius 𝕜 A ≤ 1 :=
