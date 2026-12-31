@@ -25,7 +25,6 @@ public section
 noncomputable section
 
 open Real
-open LinearMap (BilinForm)
 
 variable {F : Type*}
   [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]

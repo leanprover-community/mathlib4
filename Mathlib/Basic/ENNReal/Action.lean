@@ -18,7 +18,7 @@ This file defines basic scalar actions on extended nonnegative reals, showing th
 
 public section
 
-open NNReal ENNReal
+open scoped NNReal
 
 namespace ENNReal
 

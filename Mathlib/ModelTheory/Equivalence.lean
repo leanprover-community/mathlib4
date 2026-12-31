@@ -25,8 +25,6 @@ public import Mathlib.ModelTheory.Satisfiability
 
 universe u v w w'
 
-open FirstOrder
-
 namespace FirstOrder
 
 namespace Language

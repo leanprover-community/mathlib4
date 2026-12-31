@@ -21,7 +21,7 @@ assert_not_exists Cardinal
 
 universe u v
 
-open Function Module Set
+open Module Set
 
 variable {R S : Type*} {x y : R}
 

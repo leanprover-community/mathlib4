@@ -2298,6 +2298,7 @@ Q2733672:
 
 Q2734084:
   title: Bohr–Mollerup theorem
+  decl: Real.eq_Gamma_of_log_convex
 
 Q2793600:
   title: Stark–Heegner theorem
@@ -3254,6 +3255,7 @@ Q5505098:
 
 Q5505114:
   title: Froda's theorem
+  decl: Monotone.countable_not_continuousAt
 
 Q5506929:
   title: Fuchs's theorem

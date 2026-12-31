@@ -330,7 +330,7 @@ example : ¬ (7-2)/(2*3) ≥ (1:ℝ) + 2/(3^2) := by norm_num1
 elab (name := normNum1) "norm_num1" loc:(location ?) : tactic =>
   elabNormNum mkNullNode mkNullNode loc (simpOnly := true) (useSimp := false)
 
-open Lean Elab Tactic
+open Tactic
 
 @[inherit_doc normNum1] syntax (name := normNum1Conv) "norm_num1" : conv
 

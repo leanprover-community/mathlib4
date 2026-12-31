@@ -43,17 +43,17 @@ all modules refer to `R`-module.
 
 ## References
 
-* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
-* {cite "brunsHerzog1998"}[W. Bruns, J. Herzog, Cohen–Macaulay rings]
+* {cite "matsumuraCommAlg"}[H. Matsumura, _Commutative Algebra_], Theorem 28
+* {cite "brunsHerzog1998"}[W. Bruns, J. Herzog, _Cohen–Macaulay rings_]
 -/
 
 @[expose] public section
 
-open IsLocalRing LinearMap Module
+open IsLocalRing
 
 universe v u
 
-open RingTheory.Sequence Ideal CategoryTheory Abelian Limits Pointwise ModuleCat IsSMulRegular
+open RingTheory.Sequence Ideal CategoryTheory Abelian Limits
 
 variable {R : Type u} [CommRing R] [Small.{v} R]
 

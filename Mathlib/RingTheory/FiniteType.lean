@@ -26,7 +26,7 @@ In this file we define a notion of finiteness that is common in commutative alge
 
 open Function (Surjective)
 
-open Polynomial
+open scoped Polynomial
 
 section ModuleAndAlgebra
 
@@ -149,7 +149,6 @@ theorem iff_quotient_freeAlgebra' : FiniteType R A ↔
     rintro ⟨s, f, hsur⟩
     use { x : A // x ∈ s }, inferInstance, f
   · rintro ⟨ι, hfintype, f, hsur⟩
-    let : Fintype ι := hfintype
     exact .of_surjective f hsur
 
 /-- A commutative algebra is finitely generated if and only if it is a quotient
@@ -161,7 +160,6 @@ theorem iff_quotient_mvPolynomial' : FiniteType R S ↔
     rintro ⟨s, f, hsur⟩
     use { x : S // x ∈ s }, inferInstance, f
   · rintro ⟨ι, hfintype, f, hsur⟩
-    let : Fintype ι := hfintype
     exact .of_surjective f hsur
 
 /-- A commutative algebra is finitely generated if and only if it is a quotient of a polynomial ring
@@ -315,7 +313,7 @@ variable {R : Type*} {M : Type*}
 
 namespace AddMonoidAlgebra
 
-open Algebra AddSubmonoid Submodule
+open Algebra AddSubmonoid
 
 section Span
 
@@ -460,7 +458,7 @@ end AddMonoidAlgebra
 
 namespace MonoidAlgebra
 
-open Algebra Submonoid Submodule
+open Algebra Submonoid
 
 section Span
 

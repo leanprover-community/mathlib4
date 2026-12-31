@@ -35,7 +35,7 @@ namespace Set
 
 section Einfsep
 
-open ENNReal
+open scoped ENNReal
 
 open Function
 
@@ -268,9 +268,9 @@ end Einfsep
 
 section Infsep
 
-open ENNReal
+open scoped ENNReal
 
-open Set Function
+open Function
 
 /-- The "infimum separation" of a set with an edist function. -/
 noncomputable def infsep [EDist X] (s : Set X) : ℝ :=

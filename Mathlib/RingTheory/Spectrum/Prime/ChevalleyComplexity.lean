@@ -56,7 +56,7 @@ two maps `C : R[Y₁, ..., Yₙ] → R[X₁, ..., Xₘ, Y₁, ..., Yₙ]` and
 
 ## Main reference
 
-The structure of the proof follows https://stacks.math.columbia.edu/tag/00FE, although they do
+The structure of the proof follows {url}`https://stacks.math.columbia.edu/tag/00FE`, although they do
 not give an explicit bound on the complexity.
 -/
 
@@ -65,7 +65,7 @@ not give an explicit bound on the complexity.
 variable {R₀ R S M A : Type*} [CommRing R₀] [CommRing R] [Algebra R₀ R] [CommRing S] [Algebra R₀ S]
 variable [AddCommGroup M] [Module R M] [CommRing A] [Algebra R A] {n : ℕ}
 
-open Function Localization MvPolynomial Polynomial TensorProduct PrimeSpectrum
+open Function Localization MvPolynomial Polynomial PrimeSpectrum
 open scoped Pointwise
 
 namespace ChevalleyThm

@@ -30,7 +30,7 @@ universe u v w u₁
 
 namespace DirectSum
 
-open DirectSum Finsupp Module
+open Module
 
 section General
 

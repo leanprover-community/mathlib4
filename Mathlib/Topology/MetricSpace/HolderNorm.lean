@@ -35,8 +35,6 @@ Hölder norm, Hoelder norm, Holder norm
 
 variable {X Y : Type*}
 
-open Set
-
 open NNReal ENNReal
 
 section PseudoEMetricSpace

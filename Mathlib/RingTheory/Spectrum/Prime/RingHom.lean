@@ -35,8 +35,6 @@ def PrimeSpectrum.comap {R S : Type*} [CommSemiring R] [CommSemiring S] (f : R �
 
 namespace PrimeSpectrum
 
-open RingHom
-
 variable {R S} {S' : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring S']
 
 variable (f : R →+* S)
@@ -126,7 +124,7 @@ variable [Infinite ι] [∀ i, Nontrivial (R i)]
 /-- An infinite product of nontrivial commutative semirings has a maximal ideal outside of the
 range of `sigmaToPi`, i.e. is not of the form `πᵢ⁻¹(𝔭)` for some prime `𝔭 ⊂ R i`, where
 `πᵢ : (Π i, R i) →+* R i` is the projection. For a complete description of all prime ideals,
-see https://math.stackexchange.com/a/1563190. -/
+see {url}`https://math.stackexchange.com/a/1563190`. -/
 theorem exists_maximal_notMem_range_sigmaToPi_of_infinite :
     ∃ (I : Ideal (Π i, R i)) (_ : I.IsMaximal), ⟨I, inferInstance⟩ ∉ Set.range (sigmaToPi R) := by
   classical
@@ -269,7 +267,7 @@ lemma PrimeSpectrum.mem_range_comap_iff {p : PrimeSpectrum R} :
   rintro ⟨q, _, hq⟩
   exact ⟨⟨q, inferInstance⟩, PrimeSpectrum.ext hq⟩
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- A prime `p` is in the range of `Spec S → Spec R` if the fiber over `p` is nontrivial. -/
 lemma PrimeSpectrum.nontrivial_iff_mem_rangeComap {S : Type*} [CommRing S]

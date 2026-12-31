@@ -32,7 +32,6 @@ namespace EuclideanGeometry
 
 namespace Sphere
 
-open AffineSubspace Function
 open scoped RealInnerProductSpace
 
 variable {V P : Type*}

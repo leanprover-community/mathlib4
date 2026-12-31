@@ -23,8 +23,6 @@ noncomputable section
 
 universe u
 
-open Function Set Submodule Finsupp
-
 variable {ι R R₂ M : Type*}
 
 namespace Module.Basis

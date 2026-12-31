@@ -35,7 +35,7 @@ universe w w' v v' u u'
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 

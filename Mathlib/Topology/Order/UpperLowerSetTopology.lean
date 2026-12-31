@@ -52,7 +52,8 @@ upper set topology, lower set topology, preorder, Alexandrov
 
 @[expose] public section
 
-open Set TopologicalSpace Filter
+open Set
+open scoped Filter
 
 variable {X Y γ : Type*}
 
@@ -297,8 +298,6 @@ section maps
 
 variable [Preorder X] [Preorder Y]
 
-open Topology
-
 protected lemma monotone_iff_continuous [TopologicalSpace X] [TopologicalSpace Y]
     [Topology.IsUpperSet X] [Topology.IsUpperSet Y] {f : X → Y} : Monotone f ↔ Continuous f := by
   constructor
@@ -390,7 +389,6 @@ section maps
 
 variable [Preorder X] [Preorder Y]
 
-open Topology
 open OrderDual
 
 protected lemma monotone_iff_continuous [TopologicalSpace X] [TopologicalSpace Y]

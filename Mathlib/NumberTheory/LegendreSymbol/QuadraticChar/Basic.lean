@@ -272,7 +272,7 @@ We express `quadraticChar F (-1)` in terms of `χ₄`.
 
 section SpecialValues
 
-open ZMod MulChar
+open ZMod
 
 variable {F : Type*} [Field F] [Fintype F]
 

@@ -39,7 +39,7 @@ universe v
 
 @[expose] public section
 
-open CategoryTheory Limits
+open CategoryTheory
 
 variable {C : Type*} [Category.{v} C] [Abelian C]
 

@@ -68,7 +68,7 @@ If the space is also compact:
 
 @[expose] public section
 
-open Function Set Filter Topology TopologicalSpace
+open Function Set Filter Topology
 
 universe u v
 

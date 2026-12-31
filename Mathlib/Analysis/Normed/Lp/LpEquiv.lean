@@ -115,8 +115,6 @@ end LpPiLp
 
 section LpBCF
 
-open scoped BoundedContinuousFunction
-
 open BoundedContinuousFunction
 
 variable {X E R A : Type*} (𝕜 : Type*) [TopologicalSpace X] [DiscreteTopology X]

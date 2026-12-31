@@ -164,7 +164,6 @@ noncomputable def liftOfSurjective [FormallySmooth R A] (f : A →ₐ[R] C)
     A →ₐ[R] B :=
   FormallySmooth.lift _ hg' ((Ideal.quotientKerAlgEquivOfSurjective hg).symm.toAlgHom.comp f)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem liftOfSurjective_apply [FormallySmooth R A] (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     (hg : Function.Surjective g) (hg' : IsNilpotent <| g.ker) (x : A) :
@@ -339,7 +338,6 @@ theorem of_split (f : P →ₐ[R] A) (g : A →ₐ[R] P ⧸ f.ker ^ 2)
   obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (g x)
   exact ⟨y, congr(f.kerSquareLift $hy).trans congr($h x)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem of_comp_surjective
     (H : ∀ ⦃B : Type max u v⦄ [CommRing B] [Algebra R B] (I : Ideal B) (_ : I ^ 2 = ⊥),
         Function.Surjective ((Ideal.Quotient.mkₐ R I).comp : (A →ₐ[R] B) → A →ₐ[R] B ⧸ I)) :

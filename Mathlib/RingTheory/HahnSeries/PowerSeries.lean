@@ -42,7 +42,8 @@ we get the more familiar semiring of formal power series with coefficients in `R
 
 @[expose] public section
 
-open Finset Function Polynomial
+open Finset
+open scoped Polynomial
 
 noncomputable section
 

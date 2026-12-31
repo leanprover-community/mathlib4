@@ -16,7 +16,7 @@ This file contains lemmas about tensoring with free modules.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {R : Type*} (A : Type*) {V : Type*}
     [CommSemiring A] [CommSemiring R] [Algebra R A]

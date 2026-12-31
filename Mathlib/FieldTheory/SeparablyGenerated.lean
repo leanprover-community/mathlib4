@@ -38,7 +38,6 @@ section
 attribute [local instance 2000] Algebra.toSMul IsScalarTower.right
 
 open MvPolynomial
-open scoped IntermediateField
 
 variable {k K ι : Type*} [Field k] [Field K] [Algebra k K] (p : ℕ) (hp : p.Prime)
 variable (H : ∀ s : Finset K,

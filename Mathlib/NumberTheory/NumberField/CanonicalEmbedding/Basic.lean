@@ -180,7 +180,7 @@ end NumberField.canonicalEmbedding
 
 namespace NumberField.mixedEmbedding
 
-open NumberField.InfinitePlace Module Finset
+open NumberField.InfinitePlace Finset
 
 /-- The mixed space `ℝ^r₁ × ℂ^r₂` with `(r₁, r₂)` the signature of `K`. -/
 abbrev mixedSpace :=
@@ -812,7 +812,7 @@ noncomputable section
 
 namespace euclidean
 
-open MeasureTheory NumberField Submodule
+open MeasureTheory
 
 /-- The mixed space `ℝ^r₁ × ℂ^r₂`, with `(r₁, r₂)` the signature of `K`, as a Euclidean space. -/
 protected abbrev mixedSpace :=

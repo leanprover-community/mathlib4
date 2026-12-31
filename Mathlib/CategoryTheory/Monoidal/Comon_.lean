@@ -139,7 +139,8 @@ end ComonObj
 
 namespace Comon
 
-open MonObj ComonObj
+open ComonObj
+open scoped MonObj
 
 /-- A morphism of comonoid objects. -/
 @[ext]
@@ -321,7 +322,7 @@ def Comon_EquivMon_OpOp : Comon C ≌ (Mon Cᵒᵖ)ᵒᵖ where
   unitIso := NatIso.ofComponents fun _ => .refl _
   counitIso := NatIso.ofComponents fun _ => .refl _
 
-#adaptation_note /-- After https://github.com/leanprover/lean4/pull/12179
+#adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/12179`
 the simpNF linter complains about `monoidal_tensorObj_comon_counit` being `@[simp]`.
 So we spell out all the other ones.
 -/
@@ -458,8 +459,6 @@ variable [BraidedCategory.{v₁} C]
 /-- Predicate for a comonoid object to be commutative. -/
 class IsCommComonObj (X : C) [ComonObj X] where
   comul_comm (X) : Δ ≫ (β_ X X).hom = Δ := by cat_disch
-
-open scoped ComonObj
 
 attribute [reassoc (attr := simp)] IsCommComonObj.comul_comm
 

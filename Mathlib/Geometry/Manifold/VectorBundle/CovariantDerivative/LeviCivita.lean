@@ -57,7 +57,7 @@ connection is a `C^n` connection.
 Levi-Civita connection, metric, torsion-free, Koszul formula, musical isomorphism
 -/
 
-open Bundle FiberBundle Function NormedSpace VectorField
+open Bundle FiberBundle VectorField
 
 open scoped Manifold ContDiff
 

@@ -21,7 +21,7 @@ in `A` are comparable.
 
 universe v u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 namespace PartialOrder
 

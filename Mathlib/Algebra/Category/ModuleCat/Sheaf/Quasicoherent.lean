@@ -21,7 +21,7 @@ When these coproducts are finite, we say that the sheaf is of finite presentatio
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/01BD
+* {url}`https://stacks.math.columbia.edu/tag/01BD`
 -/
 
 @[expose] public section
@@ -352,8 +352,6 @@ end map
 end
 
 noncomputable section
-
-open CategoryTheory Limits
 
 variable {C : Type u₁} [Category.{v₁} C] [HasBinaryProducts C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}} [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat]
