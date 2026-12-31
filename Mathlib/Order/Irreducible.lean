@@ -6,6 +6,7 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Order.Atoms
 
 /-!
 # Irreducible and prime elements in an order
@@ -186,6 +187,15 @@ theorem supPrime_iff_supIrred : SupPrime a ↔ SupIrred a :=
     And.imp_right fun h b c => by simp_rw [← inf_eq_left, inf_sup_left]; exact @h _ _⟩
 
 @[to_dual] protected alias ⟨_, SupIrred.supPrime⟩ := supPrime_iff_supIrred
+
+section OrderBot
+variable [OrderBot α]
+
+@[to_dual]
+theorem IsAtom.supPrime (ha : IsAtom a) : SupPrime a :=
+  ⟨isMin_iff_eq_bot.not.2 ha.1, fun _ _ ↦ ha.le_sup.1⟩
+
+end OrderBot
 
 end DistribLattice
 
