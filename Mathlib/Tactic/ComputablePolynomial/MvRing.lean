@@ -101,15 +101,7 @@ theorem toPolyCore_monomial_mul_flatMap (l : List (MvDegrees nvars × R))
       (i : MvDegrees nvars) (a : R) :
     toPolyCore (l.flatMap fun x => [(i + x.1, a * x.2)]) =
     (MvPolynomial.monomial (MvDegrees.toFinsupp i) a) * toPolyCore l := by
-  induction l with
-  | nil => simp [toPolyCore, List.flatMap]
-  | cons hd tl ih =>
-    change (MvPolynomial.monomial (MvDegrees.toFinsupp (i + hd.1))) (a * hd.2) +
-           toPolyCore (tl.flatMap fun x => [(i + x.1, a * x.2)]) = _
-    rw [ih]
-    erw [mul_add]
-    congr 1
-    rw [MvPolynomial.monomial_mul_monomial, toFinsupp_add, mul_comm a hd.2, add_comm]
+  rw [← List.map_eq_flatMap, toPolyCore_monomial_mul]
 
 omit [DecidableEq R] in
 /-- The product of two term lists, expanded via `flatMap`, computes the polynomial product. -/
