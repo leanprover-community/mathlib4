@@ -128,7 +128,7 @@ theorem card_sym2 (s : Finset α) : s.sym2.card = Nat.choose (s.card + 1) 2 := b
 
 end
 
-variable {s t : Finset α} {a b : α}
+variable {s t : Finset α} {a : α}
 
 theorem sym2_eq_image [DecidableEq α] : s.sym2 = (s ×ˢ s).image Sym2.mk.uncurry := by
   ext ⟨a, b⟩; simp; grind
@@ -209,7 +209,7 @@ lemma sym_map [DecidableEq β] {n : ℕ} (g : α ↪ β) (s : Finset α) :
     obtain ⟨a, ha, rfl⟩ := hd
     exact ⟨a, hb a ha, rfl⟩
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/8419: the simpNF complained -/
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/8419`: the simpNF complained -/
 -- @[simp]
 theorem sym_empty (n : ℕ) : (∅ : Finset α).sym (n + 1) = ∅ := rfl
 

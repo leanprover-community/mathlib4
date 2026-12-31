@@ -20,7 +20,7 @@ Features:
 
 universe u v w
 
-open MvFunctor
+open scoped MvFunctor
 
 /-- Multivariate functors, i.e. functor between the category of type vectors
 and the category of Type -/
@@ -35,7 +35,7 @@ variable {n : ℕ}
 
 namespace MvFunctor
 
-variable {α : TypeVec.{u} n} {F : TypeVec.{u} n → Type v} [MvFunctor F]
+variable {F : TypeVec.{u} n → Type v} [MvFunctor F]
 
 /-- predicate lifting over multivariate functors -/
 def LiftP {α : TypeVec n} (P : ∀ i, α i → Prop) (x : F α) : Prop :=
@@ -65,13 +65,11 @@ class LawfulMvFunctor {n : ℕ} (F : TypeVec n → Type*) [MvFunctor F] : Prop w
   comp_map :
     ∀ {α β γ : TypeVec n} (g : α ⟹ β) (h : β ⟹ γ) (x : F α), (h ⊚ g) <$$> x = h <$$> g <$$> x
 
-open Nat TypeVec
+open TypeVec
 
 namespace MvFunctor
 
 export LawfulMvFunctor (comp_map)
-
-open LawfulMvFunctor
 
 variable {α β γ : TypeVec.{u} n}
 variable {F : TypeVec.{u} n → Type v} [MvFunctor F]

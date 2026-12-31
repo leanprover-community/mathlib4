@@ -23,7 +23,7 @@ see `ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`.
 
 public section
 
-open Filter Finset Function Bornology
+open Filter Function Bornology
 open scoped Topology
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]

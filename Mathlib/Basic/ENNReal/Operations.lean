@@ -26,11 +26,12 @@ public section
 
 assert_not_exists Finset
 
-open Set NNReal ENNReal
+open Set
+open scoped NNReal
 
 namespace ENNReal
 
-variable {a b c d : ℝ≥0∞} {r p q : ℝ≥0}
+variable {a b c d : ℝ≥0∞} {r p : ℝ≥0}
 
 section Mul
 
@@ -147,7 +148,7 @@ end OperationsAndOrder
 
 section OperationsAndInfty
 
-variable {α : Type*} {n : ℕ}
+variable {n : ℕ}
 
 @[simp] theorem add_eq_top : a + b = ∞ ↔ a = ∞ ∨ b = ∞ := WithTop.add_eq_top
 

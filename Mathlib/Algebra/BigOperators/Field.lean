@@ -14,8 +14,6 @@ public import Mathlib.Data.Finset.Density
 
 public section
 
-open Fintype
-
 variable {ι K : Type*} [DivisionSemiring K]
 
 lemma Multiset.sum_map_div (s : Multiset ι) (f : ι → K) (a : K) :

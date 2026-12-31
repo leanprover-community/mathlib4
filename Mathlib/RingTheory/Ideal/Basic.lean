@@ -29,11 +29,9 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 
 @[expose] public section
 
-variable {ι α β : Type*}
+variable {ι α : Type*}
 
 open Set Function
-
-open scoped Pointwise
 
 section Semiring
 
@@ -163,8 +161,7 @@ theorem span_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : ℕ) :
     · exact subset_span ⟨_, hx, pow_zero _⟩
   rw [eq_top_iff_one, span, Finsupp.mem_span_iff_linearCombination] at hs
   rcases hs with ⟨f, hf⟩
-  simp only [Finsupp.linearCombination, Finsupp.coe_lsum, Finsupp.sum, LinearMap.coe_smulRight,
-    LinearMap.id_coe, id_eq, smul_eq_mul] at hf
+  simp_rw [Finsupp.linearCombination_apply, Finsupp.sum, smul_eq_mul] at hf
   have := sum_pow_mem_span_pow f.support (fun a => f a * a) n
   rw [hf, one_pow] at this
   refine span_le.mpr ?_ this
@@ -212,7 +209,7 @@ end CommSemiring
 
 section DivisionSemiring
 
-variable {K : Type*} [DivisionSemiring K] (I : Ideal K)
+variable {K : Type*} [DivisionSemiring K]
 
 namespace Ideal
 

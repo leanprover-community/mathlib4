@@ -155,7 +155,7 @@ section LinearOrderedField
 open Filter
 open scoped Topology
 
-variable {R S : Type*} [Field R] [Field S] [LinearOrder S] {v w : AbsoluteValue R S}
+variable {R S : Type*} [Field R] [Field S] [LinearOrder S]
   [TopologicalSpace S] [IsStrictOrderedRing S] [Archimedean S] [OrderTopology S]
   {ι : Type*} [Finite ι] {v : ι → AbsoluteValue R S} {w : AbsoluteValue R S}
   {a b : R} {i : ι}
@@ -290,7 +290,8 @@ end LinearOrderedField
 
 section Real
 
-open Real Topology
+open Real
+open scoped Topology
 
 variable {F : Type*} [Field F] {v w : AbsoluteValue F ℝ}
 
@@ -371,7 +372,7 @@ theorem IsEquiv.isEmbedding_equivWithAbs (h : v.IsEquiv w) :
     ⟨fun hU ↦ ?_, fun hU ↦ ?_⟩
   · exact ⟨WithAbs.congr v w (.refl F)'' U, h.equivWithAbs_image_mem_nhds_zero hU,
       by
-        #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+        #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
         (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
         goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
         the new canonicalizer; a minimization would help. The original proof was:

@@ -20,7 +20,7 @@ assert_not_exists NormedSpace
 
 namespace MeasureTheory
 
-open Measure TopologicalSpace
+open Measure
 
 open scoped ENNReal
 

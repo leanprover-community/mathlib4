@@ -18,12 +18,12 @@ There does not exist a partition of a cube into finitely many smaller cubes (at 
 of different sizes.
 
 We follow the proof described here:
-http://www.alaricstephen.com/main-featured/2017/9/28/cubing-a-cube-proof
+{url}`http://www.alaricstephen.com/main-featured/2017/9/28/cubing-a-cube-proof`
 -/
 
 @[expose] public section
 
-open Real Set Function Fin
+open Set Function Fin
 
 namespace Theorems100
 
@@ -125,7 +125,7 @@ end Cube
 
 open Cube
 
-variable {ι : Type} {cs : ι → Cube (n + 1)} {i i' : ι}
+variable {ι : Type} {cs : ι → Cube (n + 1)} {i : ι}
 
 /-- A finite family of (at least 2) cubes partitioning the unit cube with different sizes -/
 structure Correct (cs : ι → Cube n) : Prop where

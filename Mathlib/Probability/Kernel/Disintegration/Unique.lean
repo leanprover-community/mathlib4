@@ -25,9 +25,7 @@ We prove that the conditional kernels `ProbabilityTheory.Kernel.condKernel` and
 
 public section
 
-open MeasureTheory Set Filter MeasurableSpace
-
-open scoped ENNReal MeasureTheory Topology ProbabilityTheory
+open MeasureTheory Set MeasurableSpace
 
 namespace ProbabilityTheory
 

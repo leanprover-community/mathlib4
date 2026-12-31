@@ -44,15 +44,11 @@ In this file, we define local properties in general.
 
 @[expose] public section
 
-open scoped Pointwise
-
 universe u
 
 section Properties
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
-variable (R' S' : Type u) [CommRing R'] [CommRing S']
-variable [Algebra R R'] [Algebra S S']
 
 section CommRing
 
@@ -217,7 +213,7 @@ theorem RingHom.ofLocalizationSpanTarget_iff_finite :
     obtain ⟨s', h₁, h₂⟩ := (Ideal.span_eq_top_iff_finite s).mp hs
     exact h s' h₂ fun x => hs' ⟨_, h₁ x.prop⟩
 
-open TensorProduct
+open scoped TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 lemma RingHom.OfLocalizationSpan.mk (hP : RingHom.RespectsIso P)
@@ -298,7 +294,7 @@ theorem RingHom.HoldsForLocalizationAway.of_bijective
     (AlgEquiv.ofBijective (Algebra.ofId R S) hf)
   exact H _ 1
 
-variable {P f R' S'}
+variable {P}
 
 lemma RingHom.StableUnderComposition.stableUnderCompositionWithLocalizationAway
     (hPc : RingHom.StableUnderComposition P) (hPl : HoldsForLocalizationAway P) :
@@ -426,6 +422,43 @@ lemma RingHom.OfLocalizationSpan.ofIsLocalization'
   obtain ⟨Rᵣ, Sᵣ, _, _, _, _, _, _, hf⟩ := hT r
   exact ⟨Rᵣ, Sᵣ, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, IsLocalization.Away.map Rᵣ Sᵣ f r, IsLocalization.map_comp _, hf⟩
+
+lemma RingHom.OfLocalizationSpan.of_exists_of_isPrime (hP : RingHom.OfLocalizationSpan P)
+    {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p, P (Localization.awayMap f r)) :
+    P f := by
+  choose u hu hPu using H
+  refine hP f (Set.range fun p : PrimeSpectrum R ↦ u p.asIdeal) ?_ fun ⟨_, p, rfl⟩ ↦ hPu _
+  by_contra h
+  obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ h
+  exact hu m (hle (Ideal.subset_span ⟨⟨m, hm.isPrime⟩, rfl⟩))
+
+lemma RingHom.OfLocalizationSpan.ofIsLocalization_of_isPrime
+    (hP : RingHom.OfLocalizationSpan P) (hPi : RingHom.RespectsIso P)
+    {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p, ∃ (Rᵣ Sᵣ : Type u) (_ : CommRing Rᵣ)
+      (_ : CommRing Sᵣ) (_ : Algebra R Rᵣ) (_ : Algebra S Sᵣ) (_ : IsLocalization.Away r Rᵣ)
+      (_ : IsLocalization.Away (f r) Sᵣ) (fᵣ : Rᵣ →+* Sᵣ)
+      (_ : fᵣ.comp (algebraMap R Rᵣ) = (algebraMap S Sᵣ).comp f), P fᵣ) :
+    P f := by
+  refine hP.of_exists_of_isPrime f fun p _ ↦ ?_
+  obtain ⟨r, hr, Rᵣ, Sᵣ, _, _, _, _, _, _, fᵣ, hfᵣ, hf⟩ := H p
+  refine ⟨r, hr, (hPi.isLocalization_away_iff Rᵣ Sᵣ f r).mpr ?_⟩
+  have : IsLocalization.Away.map Rᵣ Sᵣ f r = fᵣ :=
+    IsLocalization.ringHom_ext (.powers r) ((IsLocalization.map_comp _).trans hfᵣ.symm)
+  rwa [this]
+
+attribute [local instance] Algebra.TensorProduct.rightAlgebra in
+lemma RingHom.OfLocalizationSpan.of_tensorProduct_of_isPrime
+    (hP : RingHom.OfLocalizationSpan P) (hPi : RingHom.RespectsIso P)
+    {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
+      P (algebraMap (Localization.Away r) (Localization.Away r ⊗[R] S))) :
+    P (algebraMap R S) := by
+  refine hP.ofIsLocalization_of_isPrime hPi _ fun p _ ↦ ?_
+  obtain ⟨r, hr, h⟩ := H p
+  exact ⟨r, hr, _, _, _, _, _, inferInstance, inferInstance, .tensorRight r _, _,
+    by ext; simp [RingHom.algebraMap_toAlgebra], h⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma RingHom.OfLocalizationSpanTarget.ofIsLocalization

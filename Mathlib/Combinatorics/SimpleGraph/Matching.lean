@@ -39,8 +39,8 @@ one edge, and the edges of the subgraph represent the paired vertices.
 
 ## TODO
 
-* Define an `other` function and prove useful results about it (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863)
-* Provide a bicoloring for matchings (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120)
+* Define an `other` function and prove useful results about it ({url}`https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863`)
+* Provide a bicoloring for matchings ({url}`https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120`)
 * Tutte's Theorem
 -/
 
@@ -321,7 +321,7 @@ section Finite
 lemma even_card_of_isPerfectMatching [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
     (c : ConnectedComponent G) (hM : M.IsPerfectMatching) :
     Even (Fintype.card c.supp) := by
-  #adaptation_note /-- https://github.com/leanprover/lean4/pull/5020
+  #adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/5020`
   some instances that use the chain of coercions
   `[SetLike X], X → Set α → Sort _` are
   blocked by the discrimination tree. This can be fixed by redeclaring the instance for `X`
@@ -520,7 +520,7 @@ decreasing_by
   have := Fintype.ofFinite V
   simp_wf
   have := Walk.IsPath.length_lt hp
-  lia
+  lia [Nat.card_eq_fintype_card]
 
 lemma IsCycles.reachable_sdiff_toSubgraph_spanningCoe [Finite V] {v w : V} (hcyc : G.IsCycles)
     (p : G.Walk v w) (hp : p.IsPath) : (G \ p.toSubgraph.spanningCoe).Reachable w v :=

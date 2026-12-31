@@ -20,7 +20,7 @@ We also prove basic properties of this action.
 
 public section
 
-open MeasureTheory Filter
+open MeasureTheory
 open scoped ENNReal
 
 namespace DomMulAct

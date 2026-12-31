@@ -521,7 +521,7 @@ def mk' [IsDomain R] [CharZero R] [Finite ι₂]
   bijective_weightMap := LinearEquiv.bijective _
   bijective_coweightMap := LinearEquiv.bijective _
 
-variable (e : P.Equiv Q) (i : ι) (x : M) (y : N) (i₂ : ι₂) (x₂ : M₂) (y₂ : N₂)
+variable (e : P.Equiv Q) (i : ι) (x : M) (y : N) (i₂ : ι₂) (y₂ : N₂)
 
 lemma toLinearMap_weightEquiv :
     Q.toLinearMap (e.weightEquiv x) y₂ = P.toLinearMap x (e.coweightEquiv y₂) := by

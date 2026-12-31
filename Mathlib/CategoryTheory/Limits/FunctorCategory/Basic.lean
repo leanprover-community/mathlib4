@@ -24,7 +24,7 @@ We also show that `F : D ⥤ K ⥤ C` preserves (co)limits if it does so for eac
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Functor
+open CategoryTheory.Category CategoryTheory.Functor
 
 -- morphism levels before object levels. See note [category theory universes].
 universe w' w v₁ v₂ u₁ u₂ v v' u u'
@@ -359,7 +359,6 @@ lemma preservesLimit_of_evaluation (F : D ⥤ K ⥤ C) (G : J ⥤ D)
   ⟨fun {c} hc => ⟨by
     apply evaluationJointlyReflectsLimits
     intro X
-    haveI := H X
     change IsLimit ((F ⋙ (evaluation K C).obj X).mapCone c)
     exact isLimitOfPreserves _ hc⟩⟩
 
@@ -391,7 +390,6 @@ lemma preservesColimit_of_evaluation (F : D ⥤ K ⥤ C) (G : J ⥤ D)
   ⟨fun {c} hc => ⟨by
     apply evaluationJointlyReflectsColimits
     intro X
-    haveI := H X
     change IsColimit ((F ⋙ (evaluation K C).obj X).mapCocone c)
     exact isColimitOfPreserves _ hc⟩⟩
 
@@ -413,8 +411,6 @@ lemma preservesColimits_of_evaluation (F : D ⥤ K ⥤ C)
 instance preservesColimits_const : PreservesColimitsOfSize.{w', w} (const D : C ⥤ _) :=
   preservesColimits_of_evaluation _ fun _ =>
     preservesColimits_of_natIso <| Iso.symm <| constCompEvaluationObj _ _
-
-open CategoryTheory.prod
 
 /-- The limit of a diagram `F : J ⥤ K ⥤ C` is isomorphic to the functor given by
 the individual limits on objects. -/

@@ -24,13 +24,12 @@ assert_not_exists Field
 
 noncomputable section
 
-open Finset Function
+open Finset
 
-variable {α ι γ A B C : Type*} [AddCommMonoid A] [AddCommMonoid B] [AddCommMonoid C]
-variable {t : ι → A → C}
+variable {α ι γ A B : Type*} [AddCommMonoid A] [AddCommMonoid B]
 variable {s : Finset α} {f : α → ι →₀ A} (i : ι)
 variable (g : ι →₀ A) (k : ι → A → γ → B) (x : γ)
-variable {β M M' N P G H R S : Type*}
+variable {β M M' N P G S : Type*}
 
 namespace Finsupp
 
@@ -158,18 +157,18 @@ theorem mul_prod_erase (f : α →₀ M) (y : α) (g : α → M → N) (hyf : y 
     intro h hx
     rw [Finsupp.erase_ne (ne_of_mem_erase hx)]
 
-/-- Generalization of `Finsupp.mul_prod_erase`: if `g` maps a second argument of 0 to 1,
-then its product over `f : α →₀ M` is the same as multiplying the value on any element
+/-- Generalization of `Finsupp.mul_prod_erase`: if `g y` maps 0 to 1,
+then the product of `g` over `f : α →₀ M` is the same as multiplying the value on the element
 `y : α` by the product over `erase y f`. -/
 @[to_additive
-      /-- Generalization of `Finsupp.add_sum_erase`: if `g` maps a second argument of 0
-      to 0, then its sum over `f : α →₀ M` is the same as adding the value on any element
-      `y : α` to the sum over `erase y f`. -/]
-theorem mul_prod_erase' (f : α →₀ M) (y : α) (g : α → M → N) (hg : ∀ i : α, g i 0 = 1) :
+/-- Generalization of `Finsupp.add_sum_erase`: if `g y` maps 0 to 0,
+then the sum of `g` over `f : α →₀ M` is the same as adding the value on the element
+`y : α` to the sum over `erase y f`. -/]
+theorem mul_prod_erase' (f : α →₀ M) (y : α) (g : α → M → N) (hg : g y 0 = 1) :
     g y (f y) * (erase y f).prod g = f.prod g := by
   by_cases hyf : y ∈ f.support
   · exact Finsupp.mul_prod_erase f y g hyf
-  · rw [notMem_support_iff.mp hyf, hg y, erase_of_notMem_support hyf, one_mul]
+  · rw [notMem_support_iff.mp hyf, hg, erase_of_notMem_support hyf, one_mul]
 
 @[to_additive]
 theorem _root_.SubmonoidClass.finsuppProd_mem {S : Type*} [SetLike S N] [SubmonoidClass S N]
@@ -215,7 +214,7 @@ end SumProd
 
 section CommMonoidWithZero
 variable [Zero α] [CommMonoidWithZero β] [Nontrivial β] [NoZeroDivisors β]
-  {f : ι →₀ α} (a : α) {g : ι → α → β}
+  {f : ι →₀ α} {g : ι → α → β}
 
 @[simp]
 lemma prod_eq_zero_iff : f.prod g = 0 ↔ ∃ i ∈ f.support, g i (f i) = 0 := Finset.prod_eq_zero_iff
@@ -317,7 +316,7 @@ theorem sum_eq_one_iff (d : α →₀ ℕ) : sum d (fun _ n ↦ n) = 1 ↔ ∃ a
   · have hd0 : d ≠ 0 := (by simp [·] at h1)
     obtain ⟨a, ha⟩ := ne_iff.mp hd0
     obtain ⟨hda, hda'⟩ : d a = 1 ∧ ∀ i ≠ a, d i = 0 := by
-      rw [← add_sum_erase' _ a _ (fun _ ↦ rfl), Nat.add_eq_one_iff, or_iff_not_imp_left] at h1
+      rw [← add_sum_erase' _ a _ rfl, Nat.add_eq_one_iff, or_iff_not_imp_left] at h1
       simp_all +contextual [sum, support_erase, sum_eq_zero_iff, mem_erase, erase_ne]
     use a
     ext b

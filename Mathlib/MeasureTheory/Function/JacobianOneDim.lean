@@ -26,13 +26,11 @@ the interval integral and with stronger requirements on the integrand.
 
 public section
 
-open MeasureTheory MeasureTheory.Measure Filter Set Module
-  TopologicalSpace ContinuousLinearMap
+open Filter Set ContinuousLinearMap
 
-open scoped NNReal ENNReal Topology Pointwise
+open scoped ENNReal Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set ℝ} {f f' : ℝ → ℝ}
-  {g : ℝ → F}
 
 namespace MeasureTheory
 

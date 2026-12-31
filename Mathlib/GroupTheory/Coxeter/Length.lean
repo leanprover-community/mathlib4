@@ -44,7 +44,7 @@ and prove analogous results.
 
 ## References
 
-* {cite "bjorner2005"}[A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_]
+* {cite "bjorner2005"}[A. Björner, F. Brenti, _Combinatorics of Coxeter Groups_]
 -/
 
 @[expose] public section
@@ -53,7 +53,7 @@ assert_not_exists TwoSidedIdeal
 
 namespace CoxeterSystem
 
-open List Function
+open List
 
 variable {B W : Type*} [Group W]
 variable {M : CoxeterMatrix B} (cs : CoxeterSystem M W)

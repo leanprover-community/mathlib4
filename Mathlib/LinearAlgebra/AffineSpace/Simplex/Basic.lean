@@ -23,15 +23,14 @@ This file defines n-dimensional simplices in affine space.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Simplex
+* {url}`https://en.wikipedia.org/wiki/Simplex`
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open Finset Function Module
-open scoped Affine
+open Finset Function
 
 namespace Affine
 

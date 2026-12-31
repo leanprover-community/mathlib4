@@ -25,7 +25,7 @@ The main results are the following:
 
 public section
 
-open Set Function Filter NormedSpace
+open Set Function Filter
 open scoped Topology Manifold ContDiff
 
 noncomputable section
@@ -45,7 +45,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H' : Type*} [TopologicalSpace H'] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   {I' : ModelWithCorners 𝕜 E' H'}
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
-  {f : M → M'} {s t : Set M} {x x₀ : M}
+  {s t : Set M} {x x₀ : M}
 
 namespace VectorField
 
@@ -98,7 +98,7 @@ lemma mlieBracketWithin_eq_lieBracketWithin {V W : Π (x : E), TangentSpace 𝓘
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -168,7 +168,7 @@ lemma mlieBracket_swap : mlieBracket I V W = - mlieBracket I W V :=
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. This is the same failure as for `mlieBracketWithin_eq_zero_of_eq_zero` above, reached
@@ -386,7 +386,7 @@ private lemma mfderiv_extChart_inverse_comp_aux :
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

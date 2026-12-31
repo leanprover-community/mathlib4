@@ -46,7 +46,7 @@ Positive operator
 
 open InnerProductSpace RCLike LinearMap ContinuousLinearMap
 
-open scoped InnerProduct ComplexConjugate ComplexOrder
+open scoped InnerProduct ComplexOrder
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]

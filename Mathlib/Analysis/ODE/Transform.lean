@@ -23,7 +23,8 @@ integral curve, vector field
 
 public section
 
-open Function Set Pointwise
+open Function Set
+open scoped Pointwise
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

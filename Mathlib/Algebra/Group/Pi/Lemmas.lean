@@ -23,7 +23,7 @@ universe u v w
 
 variable {ι α : Type*}
 variable {I : Type u}
-variable {f : I → Type v} {M N : ι → Type*}
+variable {f : I → Type v}
 
 variable (i : I)
 

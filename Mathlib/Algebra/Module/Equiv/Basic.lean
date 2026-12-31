@@ -22,13 +22,13 @@ public import Mathlib.Algebra.Module.Prod
 open Function
 
 variable {R : Type*} {R₂ : Type*}
-variable {K : Type*} {S : Type*} {M : Type*} {M₁ : Type*} {M₂ : Type*} {M₃ : Type*}
+variable {K : Type*} {S : Type*} {M : Type*} {M₂ : Type*} {M₃ : Type*}
 
 section AddCommMonoid
 
 namespace LinearEquiv
 
-variable [Semiring R] [Semiring S] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂]
+variable [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid M₂]
 
 section RestrictScalars
 
@@ -645,8 +645,6 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
 variable [Module R M] [Module R M₂] [Module R M₃]
-
-open LinearMap
 
 /-- Multiplying by a unit `a` of the ring `R` is a linear equivalence. -/
 def smulOfUnit (a : Rˣ) : M ≃ₗ[R] M :=

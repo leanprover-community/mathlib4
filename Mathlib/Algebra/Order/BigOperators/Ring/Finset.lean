@@ -44,7 +44,7 @@ lemma sum_sq_le_sq_sum_of_nonneg (hf : ∀ i ∈ s, 0 ≤ f i) :
 end OrderedSemiring
 
 section OrderedCommSemiring
-variable [CommSemiring R] [PartialOrder R] [IsOrderedRing R] {f g : ι → R} {s t : Finset ι}
+variable [CommSemiring R] [PartialOrder R] [IsOrderedRing R] {s : Finset ι}
 
 /-- If `g, h ≤ f` and `g i + h i ≤ f i`, then the product of `f` over `s` is at least the
   sum of the products of `g` and `h`. This is the version for `OrderedCommSemiring`. -/
@@ -103,9 +103,11 @@ lemma abs_prod [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (s : Finset 
   map_prod absHom _ _
 
 @[simp, norm_cast]
-theorem PNat.coe_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
+theorem PNat.val_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
     ↑(∏ i ∈ s, f i) = (∏ i ∈ s, f i : ℕ) :=
-  map_prod PNat.coeMonoidHom _ _
+  map_prod PNat.valMonoidHom _ _
+
+@[deprecated (since := "2026-12-27")] alias PNat.coe_prod := PNat.val_prod
 
 section CanonicallyOrderedAdd
 variable [CommSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]

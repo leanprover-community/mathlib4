@@ -40,7 +40,7 @@ integral curve, vector field, existence, uniqueness, Picard-Lindelöf, Gronwall
 @[expose] public section
 
 open Function Metric Set
-open scoped Nat NNReal Topology
+open scoped NNReal Topology
 
 /-! ## Existence of solutions to ODEs -/
 

@@ -31,7 +31,7 @@ runs `X` and verifies that it still prints "Try this: Y".
 
 public meta section
 
-open Lean Elab Tactic
+open Lean Elab
 open Lean.Meta.Tactic.TryThis
 
 namespace Mathlib.Tactic.Says
