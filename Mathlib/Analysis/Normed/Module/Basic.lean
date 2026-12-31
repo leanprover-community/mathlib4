@@ -22,7 +22,7 @@ about these definitions.
 variable {𝕜 𝕜' E F α : Type*}
 
 open Filter Metric Function Set Topology Bornology
-open scoped NNReal ENNReal uniformity
+open scoped NNReal
 
 section SeminormedAddCommGroup
 
@@ -137,8 +137,6 @@ lemma Metric.diam_ball_eq (x : E) {r : ℝ} (hr : 0 ≤ r) : diam (ball x r) = 2
       using diam_mono (sphere_subset_ball hr'') isBounded_ball
 
 end Real
-
-open NormedField
 
 instance ULift.normedSpace : NormedSpace 𝕜 (ULift E) :=
   { __ := ULift.seminormedAddCommGroup (E := E),
@@ -587,7 +585,7 @@ has a preexisting uniformity or bornology: in such cases, it is necessary to kee
 instances, while ensuring that the norm induces the same uniformity/bornology.
 -/
 
-open scoped Uniformity Bornology
+open scoped Uniformity
 
 /-- A structure encapsulating minimal axioms needed to defined a seminormed vector space, as found
 in textbooks. This is meant to be used to easily define `SeminormedSpace E` instances from

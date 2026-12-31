@@ -65,8 +65,8 @@ which can be convenient.
 ## References
 
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_],
-  Chapter III, Section 4.
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
+  Chapter III, Section 4
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1
 * {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
 * {url}`https://stacks.math.columbia.edu/tag/00ZB` (sheaves on a topology)
 -/
@@ -77,7 +77,7 @@ universe w w' v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite Category Limits Sieve
 
 namespace Presieve
 

@@ -24,7 +24,8 @@ the existing monoidal structure on `BialgCat`.
 universe u
 
 namespace HopfAlgCat
-open CategoryTheory TensorProduct
+open CategoryTheory
+open scoped TensorProduct
 
 variable (R : Type u) [CommRing R]
 

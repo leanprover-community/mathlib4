@@ -24,8 +24,6 @@ section Ring
 variable (M R : Type*) [Monoid M] [Ring R] [MulSemiringAction M R]
 variable (S : Subring R)
 
-open MulAction
-
 variable {R}
 
 /-- A typeclass for subrings invariant under a `MulSemiringAction`. -/

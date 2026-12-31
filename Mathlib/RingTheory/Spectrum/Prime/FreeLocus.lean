@@ -250,7 +250,7 @@ lemma rankAtStalk_eq_finrank_of_free [Module.Free R M] :
 lemma rankAtStalk_self [Nontrivial R] : rankAtStalk (R := R) R = 1 := by
   simp
 
-open LocalizedModule Localization
+open LocalizedModule
 
 /-- The rank of `Π i, M i` at a prime `p` is the sum of the ranks of `M i` at `p`. -/
 lemma rankAtStalk_pi {ι : Type*} [Finite ι] (M : ι → Type*)

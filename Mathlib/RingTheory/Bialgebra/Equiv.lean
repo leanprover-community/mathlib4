@@ -29,7 +29,7 @@ universe u v w u₁
 
 variable {R : Type u} {A : Type v} {B : Type w} {C : Type u₁}
 
-open TensorProduct Coalgebra Bialgebra Function
+open Function
 
 /-- An equivalence of bialgebras is an invertible bialgebra homomorphism.
 

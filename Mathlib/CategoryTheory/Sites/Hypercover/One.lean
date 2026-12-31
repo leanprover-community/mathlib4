@@ -177,8 +177,6 @@ lemma forkOfIsColimit_ι_map_inj {c : Cofan E.X} (hc : IsColimit c) {d : Cofan E
     (E.forkOfIsColimit hc hd F).ι ≫ F.map (c.inj i).op = F.map (E.f i).op := by
   simp [forkOfIsColimit, ← Functor.map_comp, ← op_comp]
 
-open Opposite
-
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The multifork associated to a pre-`1`-hypercover is limiting if and only if
@@ -846,7 +844,7 @@ end Category
 
 section
 
-variable (F : PreOneHypercover.{w'} S) {G : PreOneHypercover.{w''} S}
+variable (F : PreOneHypercover.{w'} S)
   [∀ (i : E.I₀) (j : F.I₀), HasPullback (E.f i) (F.f j)]
   [∀ (i j : E.I₀) (k : E.I₁ i j) (a b : F.I₀) (l : F.I₁ a b),
     HasPullback (E.p₁ k ≫ E.f i) (F.p₁ l ≫ F.f a)]
@@ -1015,7 +1013,7 @@ end
 
 section Category
 
-variable {S : C} {E : OneHypercover.{w} J S} {F : OneHypercover.{w'} J S}
+variable {S : C}
 
 /-- A morphism of `1`-hypercovers is a morphism of the underlying pre-`1`-hypercovers. -/
 abbrev Hom (E : OneHypercover.{w} J S) (F : OneHypercover.{w'} J S) :=

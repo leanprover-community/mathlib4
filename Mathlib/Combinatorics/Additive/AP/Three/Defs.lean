@@ -51,7 +51,7 @@ the size of the biggest 3AP-free subset of `{0, ..., n - 1}`.
 
 assert_not_exists Field Ideal TwoSidedIdeal
 
-open Finset Function
+open Function
 open scoped Pointwise
 
 variable {F α β : Type*}

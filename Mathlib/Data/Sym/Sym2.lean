@@ -51,8 +51,8 @@ symmetric square, unordered pairs, symmetric powers
 
 assert_not_exists MonoidWithZero
 
-open List (Vector)
-open Finset Function Sym
+open Function Sym
+open scoped Finset
 
 universe u
 

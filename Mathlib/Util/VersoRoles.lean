@@ -26,8 +26,7 @@ The roles are declared in the root namespace so that they are available in every
 opening a namespace.
 -/
 
-open Lean Lean.Doc Lean.Doc.Parser
-open scoped Lean.Doc
+open Lean Lean.Doc
 
 public meta section
 
@@ -79,7 +78,7 @@ end Mathlib.VersoRoles
 A link to a URL.
 
 The code literal contains the target, which is also used as the link text, as
-in {lit}`` {url}`https://leanprover.org` ``.
+in {lit}`` {url}`https://example.com` ``.
 -/
 @[doc_role]
 def url (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inline ElabInline) := do

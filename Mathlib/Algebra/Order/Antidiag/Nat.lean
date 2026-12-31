@@ -28,7 +28,6 @@ This file defines the finite set of `d`-tuples of natural numbers with a fixed p
 @[expose] public section
 
 open Finset
-open scoped ArithmeticFunction
 namespace PNat
 
 set_option backward.isDefEq.respectTransparency false in

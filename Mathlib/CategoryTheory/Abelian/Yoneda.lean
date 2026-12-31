@@ -22,7 +22,7 @@ is a projective separator such that every object in the relevant subcategory is 
 
 public section
 
-open CategoryTheory Opposite Limits
+open CategoryTheory Limits
 
 universe v v' u u'
 

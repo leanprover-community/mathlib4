@@ -28,8 +28,6 @@ As opposed to `List.inter`, `List.bagInter` copes well with multiplicity. For ex
 
 public section
 
-open Nat
-
 namespace List
 
 variable {α : Type*} {l₁ l₂ : List α} {p : α → Prop} {a : α}

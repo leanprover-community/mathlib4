@@ -22,8 +22,7 @@ Versions are also given when `t = univ`, and with `= a` instead of `≤ a`.
 
 public section
 
-open Set Order Filter
-open scoped Cardinal
+open Set Filter
 
 namespace Cardinal
 

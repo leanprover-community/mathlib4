@@ -16,8 +16,6 @@ map from `A ⊗[R] M` to `N`.
 
 @[expose] public section
 
-open scoped TensorProduct
-
 open TensorProduct
 
 namespace LinearMap

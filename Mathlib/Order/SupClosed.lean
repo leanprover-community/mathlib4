@@ -121,7 +121,7 @@ lemma SupClosed.insert_lowerBounds {s : Set α} {a : α} (h : SupClosed s) (ha :
 end Set
 
 section Finset
-variable {ι : Type*} {f : ι → α} {s : Set α} {t : Finset ι} {a : α}
+variable {ι : Type*} {f : ι → α} {s : Set α} {t : Finset ι}
 open Finset
 
 @[to_dual]
@@ -141,8 +141,6 @@ open Finset OrderDual
 
 section Lattice
 variable {ι : Sort*} [Lattice α] [Lattice β] {S : Set (Set α)} {f : ι → Set α} {s t : Set α} {a : α}
-
-open Set
 
 /-- A set `s` is a _sublattice_ if `a ⊔ b ∈ s` and `a ⊓ b ∈ s` for all `a ∈ s`, `b ∈ s`.
 Note: This is not the preferred way to declare a sublattice. One should instead use `Sublattice`.

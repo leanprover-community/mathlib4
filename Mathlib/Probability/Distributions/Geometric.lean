@@ -40,9 +40,7 @@ geometric distribution
 
 @[expose] public section
 
-open scoped ENNReal NNReal
-
-open MeasureTheory Real Set
+open MeasureTheory
 
 namespace ProbabilityTheory
 

@@ -41,8 +41,6 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-open scoped MonoidalCategory
-
 /--
 A typeclass carrying a choice of monoidal structural isomorphism between two objects.
 Used by the `⊗≫` monoidal composition operator, and the `coherence` tactic.

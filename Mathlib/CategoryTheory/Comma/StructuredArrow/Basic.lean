@@ -561,7 +561,7 @@ end StructuredArrow
 
 namespace CostructuredArrow
 
-variable {T T' T'' : D} {Y Y' Y'' : C} {S S' : C ⥤ D}
+variable {T : D} {S : C ⥤ D}
 
 @[simp]
 theorem eqToHom_left {X Y : CostructuredArrow S T} (h : X = Y) :
@@ -596,8 +596,6 @@ lemma _root_.CategoryTheory.ObjectProperty.CostructuredArrow.left_hom_comp_hom
     {x y : CostructuredArrow P.ι X} (f : x ⟶ y) :
     f.left.hom ≫ y.hom = x.hom := by
   simpa using f.w
-
-open CategoryTheory.Limits
 
 variable {A : Type u₃} [Category.{v₃} A] {B : Type u₄} [Category.{v₄} B]
 

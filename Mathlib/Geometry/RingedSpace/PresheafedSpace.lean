@@ -372,7 +372,7 @@ end PresheafedSpace
 
 end AlgebraicGeometry
 
-open AlgebraicGeometry AlgebraicGeometry.PresheafedSpace
+open AlgebraicGeometry
 
 variable {C}
 

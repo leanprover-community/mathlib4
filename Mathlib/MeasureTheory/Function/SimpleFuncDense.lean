@@ -35,8 +35,8 @@ by a sequence of simple functions.
 
 @[expose] public section
 
-open Set Function Filter TopologicalSpace Metric MeasureTheory
-open scoped Topology ENNReal
+open Set Filter TopologicalSpace Metric MeasureTheory
+open scoped Topology
 
 variable {α β : Type*}
 
@@ -114,7 +114,7 @@ theorem tendsto_nearestPt {e : ℕ → α} {x : α} (hx : x ∈ closure (range e
   rw [edist_comm] at hN
   exact ⟨N, trivial, fun n hn => (edist_nearestPt_le e x hn).trans_lt hN⟩
 
-variable [MeasurableSpace β] {f : β → α}
+variable [MeasurableSpace β]
 
 /-- Approximate a measurable function by a sequence of simple functions `F n` such that
 `F n x ∈ s`. -/

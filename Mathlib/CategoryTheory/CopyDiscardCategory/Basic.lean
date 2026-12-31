@@ -46,9 +46,8 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory ComonObj
-
-variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C]
+open MonoidalCategory
+open scoped ComonObj
 
 /-- Category where objects have compatible copy and discard operations. -/
 class CopyDiscardCategory (C : Type u) [Category.{v} C] [MonoidalCategory.{v} C]

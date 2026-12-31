@@ -54,7 +54,7 @@ assert_not_exists Finset SeminormedGroup SeminormedAddGroup
 
 open Set
 
-open NNReal
+open scoped NNReal
 
 variable {R R' E F G : Type*}
 

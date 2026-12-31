@@ -25,10 +25,6 @@ public section
 
 namespace RingHom
 
-open scoped TensorProduct
-
-open TensorProduct Algebra.TensorProduct
-
 universe u
 
 local notation "surjective" => fun {X Y : Type _} [CommRing X] [CommRing Y] => fun f : X →+* Y =>

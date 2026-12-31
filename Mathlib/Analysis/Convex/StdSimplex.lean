@@ -27,7 +27,8 @@ When `f : X → Y` is a map between finite types, we define the map
 
 @[expose] public section
 
-open Set Convex Bornology Convexity
+open Set Bornology Convexity
+open scoped Convex
 
 section OrderedSemiring
 
@@ -166,7 +167,7 @@ theorem convexHull_rangle_single_eq_stdSimplex [DecidableEq ι] :
   convert! convexHull_basis_eq_stdSimplex R ι
   aesop
 
-variable {ι R}
+variable {R}
 
 lemma Convexity.ConvexSpace.AffineMap.convex_range {X : Type*}
     [ConvexSpace R X] {E : Type*} [AddCommGroup E] [Module R E]

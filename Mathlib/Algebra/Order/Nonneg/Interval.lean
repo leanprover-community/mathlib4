@@ -23,7 +23,7 @@ variable {M : Type*} [Zero M]
 namespace Nonneg
 
 section Preorder
-variable [Preorder M] {a b : Nonneg M}
+variable [Preorder M]
 
 @[simp] lemma image_val_Ici (a : Nonneg M) : val '' Ici a = Ici a.val :=
   Set.ext fun _ ↦ ⟨fun ⟨_, hb, hx⟩ ↦ hx ▸ hb, fun hx ↦ ⟨⟨_, a.val_nonneg.trans hx⟩, hx, rfl⟩⟩

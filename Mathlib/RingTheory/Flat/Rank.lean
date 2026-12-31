@@ -30,7 +30,7 @@ public section
 
 universe u
 
-open TensorProduct
+open scoped TensorProduct
 
 attribute [local instance] Module.free_of_flat_of_isLocalRing
 

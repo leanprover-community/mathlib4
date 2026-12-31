@@ -28,8 +28,8 @@ Gaussian random variable
 
 public section
 
-open MeasureTheory ENNReal WithLp Complex
-open scoped RealInnerProductSpace
+open MeasureTheory WithLp Complex
+open scoped RealInnerProductSpace ENNReal
 
 namespace ProbabilityTheory
 
@@ -38,7 +38,7 @@ variable {Ω E F ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 section Basic
 
 variable [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] [mE : MeasurableSpace E]
-  {X Y : Ω → E}
+  {X : Ω → E}
 
 lemma HasGaussianLaw.congr {Y : Ω → E} (hX : HasGaussianLaw X P) (h : X =ᵐ[P] Y) :
     HasGaussianLaw Y P where

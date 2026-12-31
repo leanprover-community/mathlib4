@@ -52,8 +52,6 @@ noncomputable section
 
 namespace ContinuousMap
 
-open ContinuousMap
-
 section Pi
 
 variable {I A : Type*} {X : I → Type*} [∀ i, TopologicalSpace (X i)] [TopologicalSpace A]
@@ -170,7 +168,7 @@ def prod (q₁ : Path.Homotopic.Quotient a₁ a₂) (q₂ : Path.Homotopic.Quoti
     Path.Homotopic.Quotient (a₁, b₁) (a₂, b₂) :=
   Quotient.map₂ Path.prod (fun _ _ h₁ _ _ h₂ => Nonempty.map2 prodHomotopy h₁ h₂) q₁ q₂
 
-variable (p₁ p₁' p₂ p₂')
+variable (p₁ p₂)
 
 theorem prod_lift : prod (Quotient.mk p₁) (Quotient.mk p₂) = Quotient.mk (p₁.prod p₂) :=
   rfl

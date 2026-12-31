@@ -20,7 +20,7 @@ This file contains functions that are used by multiple linters.
 
 public meta section
 
-open Lean Parser Elab Command Meta
+open Lean
 namespace Mathlib.Linter
 
 /--

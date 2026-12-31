@@ -595,7 +595,6 @@ abbrev Hom := (· ~[R] ·) →r (· ~[S] ·)
 
 end SetRel
 
-open Set
 open scoped SetRel
 
 namespace Function

@@ -45,7 +45,7 @@ noncomputable section
 
 open scoped NNReal ENNReal
 
-variable {α ε E : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {f : α → E}
+variable {α ε E : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ}
   [NormedAddCommGroup E] [ENorm ε]
 
 namespace MeasureTheory

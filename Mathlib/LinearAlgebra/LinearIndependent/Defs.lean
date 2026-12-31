@@ -865,8 +865,6 @@ lemma linearIndepOn_iff'' : LinearIndepOn R v s ↔ ∀ (t : Finset ι) (g : ι 
 
 end LinearIndepOn
 
-open LinearMap
-
 theorem linearIndependent_iff_eq_zero_of_smul_mem_span :
     LinearIndependent R v ↔ ∀ (i : ι) (a : R), a • v i ∈ span R (v '' (univ \ {i})) → a = 0 :=
   ⟨fun hv ↦ hv.eq_zero_of_smul_mem_span, fun H =>
@@ -914,8 +912,6 @@ section Module
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable {v : ι → V} {s : Set ι}
-
-open Submodule
 
 theorem linearIndependent_iff_notMem_span :
     LinearIndependent K v ↔ ∀ i, v i ∉ span K (v '' (univ \ {i})) := by
