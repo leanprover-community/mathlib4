@@ -13,7 +13,7 @@ public import Mathlib.Topology.UniformSpace.UniformEmbedding
 
 public section
 
-open scoped Uniformity Topology
+open scoped Uniformity
 open Filter UniformSpace Function Set
 
 universe u

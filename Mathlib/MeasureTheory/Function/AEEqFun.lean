@@ -71,7 +71,7 @@ function space, almost everywhere equal, `L⁰`, `ae_eq_fun`
 -- Guard against import creep
 assert_not_exists InnerProductSpace
 
-open Set Filter TopologicalSpace ENNReal MeasureTheory Function
+open Filter TopologicalSpace MeasureTheory Function
 
 open scoped Topology
 
@@ -906,7 +906,7 @@ instance instModule [Semiring 𝕜] [AddCommMonoid γ] [ContinuousAdd γ] [Modul
 
 end Module
 
-open ENNReal
+open scoped ENNReal
 
 /-- For `f : α → ℝ≥0∞`, define `∫ [f]` to be `∫ f` -/
 noncomputable def lintegral (f : α →ₘ[μ] ℝ≥0∞) : ℝ≥0∞ :=
@@ -995,8 +995,6 @@ end AEEqFun
 end MeasureTheory
 
 namespace ContinuousMap
-
-open MeasureTheory
 
 variable [TopologicalSpace α] [BorelSpace α] (μ)
 variable [TopologicalSpace β] [SecondCountableTopologyEither α β] [PseudoMetrizableSpace β]

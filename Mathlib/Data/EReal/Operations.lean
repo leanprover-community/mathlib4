@@ -34,7 +34,8 @@ see `EReal.left_distrib_of_nonneg_of_ne_top`, or `0 ≤ y, z`. See `EReal.left_d
 
 @[expose] public section
 
-open ENNReal NNReal
+open ENNReal
+open scoped NNReal
 
 namespace EReal
 
@@ -906,7 +907,7 @@ end EReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: sum of two `EReal`s. -/
 @[positivity (_ + _ : EReal)]

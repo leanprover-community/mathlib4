@@ -24,7 +24,7 @@ This file defines oriented angles in Euclidean affine spaces.
 
 open Module
 
-open scoped Affine EuclideanGeometry Real RealInnerProductSpace ComplexConjugate
+open scoped Affine Real RealInnerProductSpace
 
 namespace EuclideanGeometry
 

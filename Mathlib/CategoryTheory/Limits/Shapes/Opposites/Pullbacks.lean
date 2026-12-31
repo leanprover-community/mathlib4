@@ -19,11 +19,7 @@ universe v₁ v₂ u₁ u₂
 
 section
 
-open CategoryTheory
-
 open CategoryTheory.Functor
-
-open Opposite
 
 namespace CategoryTheory.Limits
 

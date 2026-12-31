@@ -25,9 +25,9 @@ and related notions.
 
 @[expose] public section
 
-open Set Function Filter ChartedSpace IsManifold Bundle
+open Set Function Filter Bundle
 
-open scoped Topology Manifold Bundle
+open scoped Topology Manifold
 
 /-! ### Definition of `C^n` functions between manifolds -/
 
@@ -352,8 +352,6 @@ end tangentMap
 
 section
 
-open scoped ContDiff
-
 variable {f : M → F} {s : Set M} {x : M} {X : Π x : M, TangentSpace% x} [IsManifold I 1 M]
 
 protected lemma ContMDiffWithinAt.mvfderivWithin
@@ -388,8 +386,6 @@ protected lemma ContMDiff.mvfderiv (hf : CMDiff n f) (hX : CMDiff m (T% X)) (hmn
 end
 
 namespace TangentBundle
-
-open Bundle
 
 set_option backward.isDefEq.respectTransparency false in
 /--
@@ -447,7 +443,7 @@ namespace ContMDiffMap
 -- `Mathlib/Geometry/Manifold/ContMDiffMap.lean` to avoid needing to import this file there.
 -- (However as a consequence we import `Mathlib/Geometry/Manifold/ContMDiffMap.lean` here now.)
 -- They could be moved to another file (perhaps a new file) if desired.
-open scoped Manifold ContDiff
+open scoped ContDiff
 
 protected theorem mdifferentiable' (f : C^n⟮I, M; I', M'⟯) (hn : n ≠ 0) : MDiff f :=
   f.contMDiff.mdifferentiable hn

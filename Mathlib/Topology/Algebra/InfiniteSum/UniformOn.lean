@@ -23,7 +23,7 @@ import Mathlib.Order.Filter.AtTopBot.Finset
 
 @[expose] public section
 
-open Filter Function
+open Filter
 
 open scoped Topology
 

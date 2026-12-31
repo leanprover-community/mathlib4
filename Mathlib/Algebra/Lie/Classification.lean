@@ -43,7 +43,7 @@ variable (L : Type*) [LieRing L] [LieAlgebra k L]
 abbrev HasDynkinType : Prop :=
   ∃ t : DynkinType, Nonempty (L ≃ₗ⁅k⁆ t.lieAlgebra k)
 
-/-- **Classification of simple Lie algebras.** A Lie algebra over an algebraically closed field of
+/-- *Classification of simple Lie algebras.* A Lie algebra over an algebraically closed field of
 characteristic zero is finite-dimensional and simple if and only if it is isomorphic to one of
 `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
 theorem hasDynkinType_iff [IsAlgClosed k] :

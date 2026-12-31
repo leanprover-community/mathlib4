@@ -14,7 +14,7 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 
 @[expose] public section
 
-open Function Metric Module Set Submodule
+open Metric Module Submodule
 
 /-- A homeomorphism from the one-point compactification of a hyperplane in Euclidean space to the
 sphere. -/

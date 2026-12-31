@@ -31,7 +31,7 @@ constructed via tensor products.
 
 universe u v w
 
-open CategoryTheory Functor CartesianMonoidalCategory Limits AlgebraicGeometry
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme
 
@@ -724,7 +724,8 @@ section Spec
 
 variable (R S T : Type u) [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
 
-open TensorProduct Algebra.TensorProduct CommRingCat RingHomClass
+open Algebra.TensorProduct CommRingCat
+open scoped TensorProduct
 
 /-- The isomorphism between the fibred product of two schemes `Spec S` and `Spec T`
 over a scheme `Spec R` and the `Spec` of the tensor product `S ⊗[R] T`. -/

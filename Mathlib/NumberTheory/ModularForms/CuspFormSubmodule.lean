@@ -39,8 +39,7 @@ q-expansion coefficient (for `𝒮ℒ`).
 
 @[expose] public section
 
-open UpperHalfPlane ModularForm Complex SlashInvariantForm SlashInvariantFormClass
- ModularFormClass OnePoint Filter
+open UpperHalfPlane SlashInvariantFormClass OnePoint Filter
 
 open scoped MatrixGroups
 

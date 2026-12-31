@@ -336,8 +336,6 @@ instance : lightDiagramToLightProfinite.IsEquivalence :=
 
 section EssentiallySmall
 
-open LightDiagram
-
 /--
 This is an auxiliary definition used to show that `LightDiagram` is essentially small.
 

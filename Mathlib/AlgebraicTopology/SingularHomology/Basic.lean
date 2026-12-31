@@ -52,7 +52,7 @@ noncomputable def singularHomologyFunctor [CategoryWithHomology C] : C ⥤ TopCa
 
 section Adjunction
 
-open Limits _root_.SSet
+open _root_.SSet
 open scoped Simplicial
 open HomologicalComplex (eval)
 

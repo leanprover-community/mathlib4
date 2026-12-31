@@ -37,7 +37,7 @@ universe u v
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 variable {x₀ x₁ x₂ x₃ : X}
 
-open unitInterval
+open scoped unitInterval
 
 namespace Path
 

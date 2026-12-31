@@ -60,7 +60,7 @@ for the empty set by convention.
 assert_not_exists Module Field
 
 open Function Cardinal Set Equiv Order
-open scoped Cardinal InitialSeg
+open scoped InitialSeg
 
 universe u v w
 

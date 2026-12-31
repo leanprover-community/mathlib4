@@ -45,8 +45,8 @@ various versions of the Jacobi theta function.
 @[expose] public section
 
 open Complex
-open CharZero Filter Topology Asymptotics Real Set MeasureTheory
-open scoped ComplexConjugate
+open Filter Asymptotics Real Set MeasureTheory
+open scoped ComplexConjugate CharZero
 
 namespace HurwitzZeta
 

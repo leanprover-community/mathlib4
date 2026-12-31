@@ -41,8 +41,6 @@ satisfied for all units).
 
 open Polynomial
 
-open Finset
-
 variable {M N G R S F : Type*}
 variable [CommMonoid M] [CommMonoid N] [DivisionCommMonoid G]
 

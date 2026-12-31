@@ -37,8 +37,6 @@ separable degree, degree, polynomial
 
 namespace Polynomial
 
-open Polynomial
-
 section CommSemiring
 
 variable {F : Type*} [CommSemiring F] (q : ℕ)

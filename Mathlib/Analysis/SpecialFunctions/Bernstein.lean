@@ -55,7 +55,7 @@ although we defer an abstract statement of this until later.
 @[expose] public section
 
 open Filter
-open scoped unitInterval Topology Uniformity
+open scoped unitInterval Topology
 
 /-- The Bernstein polynomials, as continuous functions on `[0,1]`.
 -/
@@ -76,7 +76,7 @@ theorem bernstein_nonneg {n ν : ℕ} {x : I} : 0 ≤ bernstein n ν x := by
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open Lean Meta
 
 /-- Extension of the `positivity` tactic for Bernstein polynomials: they are always non-negative. -/
 @[positivity DFunLike.coe (bernstein _ _) _]
@@ -166,8 +166,6 @@ theorem apply_one {n : ℕ} (hn : n ≠ 0) (f : C(I, E)) : bernsteinApproximatio
   simp [apply, Fin.sum_univ_castSucc, bernstein_apply, hn, Nat.sub_eq_zero_iff_le]
 
 end bernsteinApproximation
-
-open bernsteinApproximation
 
 /-- The Bernstein approximations
 ```

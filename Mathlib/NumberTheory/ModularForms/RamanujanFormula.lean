@@ -29,8 +29,8 @@ Proof uses dimension formula of modular forms of level 1, and the (Serre derivat
 are obtained by showing that the limit of both sides at `i∞` agree.
 -/
 
-open UpperHalfPlane Real Complex Filter EisensteinSeries ModularForm
-open scoped Manifold MatrixGroups Topology
+open UpperHalfPlane Complex Filter EisensteinSeries ModularForm
+open scoped Manifold MatrixGroups Topology Real
 
 namespace Derivative
 

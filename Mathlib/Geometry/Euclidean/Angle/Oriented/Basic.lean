@@ -26,7 +26,7 @@ modulo `2 * π` as equalities of `(2 : ℤ) • θ`.
 
 ## References
 
-* {cite "chen2016"}[E. Chen, *Euclidean geometry in mathematical Olympiads*]
+* {cite "chen2016"}[E. Chen, _Euclidean geometry in mathematical Olympiads_]
 -/
 
 @[expose] public section

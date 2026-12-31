@@ -24,7 +24,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory
+open Limits MonoidalCategory
 
 variable {C : Type u} [Category.{v} C]
 variable [CartesianMonoidalCategory C] [MonoidalClosed C]

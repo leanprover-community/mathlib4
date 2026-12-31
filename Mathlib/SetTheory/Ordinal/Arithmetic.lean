@@ -47,7 +47,7 @@ Various other basic arithmetic results are given in `Principal.lean` instead.
 
 assert_not_exists Field Module
 
-open Function Cardinal Set Equiv Order
+open Cardinal Set Equiv Order
 
 universe u v w
 
@@ -1057,8 +1057,6 @@ theorem natCast_add_of_omega0_le {o} (h : ω ≤ o) (n : ℕ) : n + o = o := by
 @[simp]
 theorem one_add_of_omega0_le {o} (h : ω ≤ o) : 1 + o = o :=
   mod_cast natCast_add_of_omega0_le h 1
-
-open Ordinal
 
 theorem isSuccPrelimit_iff_omega0_dvd {a : Ordinal} : IsSuccPrelimit a ↔ ω ∣ a := by
   refine ⟨fun l => ⟨a / ω, le_antisymm ?_ (mul_div_le _ _)⟩, fun h => ?_⟩

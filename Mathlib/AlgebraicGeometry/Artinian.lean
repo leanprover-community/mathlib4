@@ -34,8 +34,6 @@ We define and prove basic properties about Artinian and locally Artinian Schemes
 
 public section
 
-open CategoryTheory
-
 universe u
 
 namespace AlgebraicGeometry

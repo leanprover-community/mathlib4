@@ -48,7 +48,7 @@ namespace MvPolynomial
 
 section
 
-open LinearMap Submodule
+open Submodule
 
 variable {K : Type*} {σ : Type*}
 

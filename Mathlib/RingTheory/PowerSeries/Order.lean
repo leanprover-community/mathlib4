@@ -32,8 +32,6 @@ open Finset (antidiagonal mem_antidiagonal)
 
 namespace PowerSeries
 
-open Finsupp (single)
-
 variable {R : Type*}
 
 section OrderBasic

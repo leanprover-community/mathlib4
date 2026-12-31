@@ -21,7 +21,7 @@ are generalizations of that for algebras. We also have a special case for `Diffe
 
 @[expose] public section
 
-open Polynomial Module
+open Polynomial
 
 namespace Derivation
 

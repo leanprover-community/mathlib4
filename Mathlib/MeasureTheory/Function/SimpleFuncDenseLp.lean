@@ -44,9 +44,9 @@ For `E` finite-dimensional, simple functions `α →ₛ E` are dense in L^∞ --
 
 @[expose] public section
 
-open Set Function Filter TopologicalSpace ENNReal EMetric Finset
+open Set Function Filter TopologicalSpace ENNReal Finset
 
-open scoped Topology ENNReal MeasureTheory
+open scoped Topology
 
 variable {α β ι E F 𝕜 : Type*}
 
@@ -400,8 +400,6 @@ open SimpleFunc
 /-! Construction of the space of `Lp` simple functions, and its dense embedding into `Lp`. -/
 
 namespace Lp
-
-open AEEqFun
 
 variable [MeasurableSpace α] [NormedAddCommGroup E] [NormedAddCommGroup F] (p : ℝ≥0∞)
   (μ : Measure α)

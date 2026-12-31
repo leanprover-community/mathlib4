@@ -24,7 +24,7 @@ interior.
   is equal to the volume measure of the closed interior.
 -/
 
-open MeasureTheory Measure Module Submodule AffineSubspace
+open MeasureTheory Measure Module
 open scoped ENNReal NNReal
 
 public section

@@ -99,7 +99,7 @@ end Module
 
 section
 
-open Module Module.Dual LinearMap Cardinal Function
+open LinearMap Cardinal
 
 universe uR uM uK uV uι
 variable {R : Type uR} {M : Type uM} {K : Type uK} {V : Type uV} {ι : Type uι}
@@ -158,7 +158,7 @@ universe uK uV
 variable {K : Type uK} {V : Type uV}
 variable [CommSemiring K] [AddCommMonoid V] [Module K V] [Projective K V]
 
-open Module Module.Dual Submodule LinearMap Cardinal Module
+open Module.Dual LinearMap Cardinal
 
 section
 
@@ -337,8 +337,6 @@ end LinearMap
 
 namespace Submodule
 
-open Module
-
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {p : Submodule R M}
 
 @[simp]
@@ -422,7 +420,7 @@ end Submodule
 
 namespace Subspace
 
-open Submodule LinearMap
+open LinearMap
 
 -- We work in vector spaces because `exists_isCompl` only hold for vector spaces
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -531,7 +529,7 @@ theorem dualEquivDual_apply (φ : Module.Dual K W) :
 
 section
 
-open FiniteDimensional Module
+open FiniteDimensional
 
 instance instModuleDualFiniteDimensional [FiniteDimensional K V] :
     FiniteDimensional K (Module.Dual K V) := by
@@ -565,8 +563,6 @@ noncomputable def quotEquivAnnihilator (W : Subspace K V) : (V ⧸ W) ≃ₗ[K] 
   let ψ := LinearEquiv.quotEquivOfEquiv φ (Basis.ofVectorSpace K V).toDualEquiv
   ψ ≪≫ₗ W.quotDualEquivAnnihilator
 
-open Module
-
 theorem finrank_add_finrank_dualAnnihilator_eq (W : Subspace K V) :
     finrank K W + finrank K W.dualAnnihilator = finrank K V := by
   rw [← W.quotEquivAnnihilator.finrank_eq, add_comm, Submodule.finrank_quotient_add_finrank]
@@ -584,8 +580,6 @@ theorem finrank_add_finrank_dualCoannihilator_eq (W : Subspace K (Module.Dual K 
 end
 
 end Subspace
-
-open Module
 
 section CommRing
 
@@ -722,8 +716,6 @@ end Submodule
 
 namespace LinearMap
 
-open Submodule
-
 theorem range_dualMap_eq_dualAnnihilator_ker_of_surjective (f : M →ₗ[R] M')
     (hf : Function.Surjective f) : LinearMap.range f.dualMap = (LinearMap.ker f).dualAnnihilator :=
   ((f.quotKerEquivOfSurjective hf).dualMap.range_comp _).trans
@@ -845,8 +837,6 @@ variable [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂]
 
 namespace Subspace
 
-open Submodule
-
 theorem dualPairing_eq (W : Subspace K V₁) :
     W.dualPairing = W.quotAnnihilatorEquiv.toLinearMap := by
   ext
@@ -926,7 +916,7 @@ end Subspace
 
 section FiniteDimensional
 
-open Module LinearMap
+open LinearMap
 
 namespace LinearMap
 
@@ -995,14 +985,12 @@ theorem quotDualCoannihilatorToDual_bijective (W : Subspace K (Dual K V)) [Finit
 
 theorem flip_quotDualCoannihilatorToDual_bijective (W : Subspace K (Dual K V))
     [FiniteDimensional K W] : Function.Bijective W.quotDualCoannihilatorToDual.flip :=
-  letI : AddCommGroup W := inferInstance
   flip_bijective_iff₂.mpr W.quotDualCoannihilatorToDual_bijective
 
 theorem dualCoannihilator_dualAnnihilator_eq {W : Subspace K (Dual K V)} [FiniteDimensional K W] :
     W.dualCoannihilator.dualAnnihilator = W :=
   let e := (LinearEquiv.ofBijective _ W.flip_quotDualCoannihilatorToDual_bijective).trans
     (Submodule.dualQuotEquivDualAnnihilator _)
-  letI : AddCommGroup W := inferInstance
   haveI : FiniteDimensional K W.dualCoannihilator.dualAnnihilator := LinearEquiv.finiteDimensional e
   (eq_of_le_of_finrank_eq W.le_dualCoannihilator_dualAnnihilator e.finrank_eq).symm
 
@@ -1100,11 +1088,7 @@ namespace TensorProduct
 
 variable (R A : Type*) (M : Type*) (N : Type*)
 
-open TensorProduct
-
 attribute [local ext] TensorProduct.ext
-
-open TensorProduct
 
 open LinearMap
 

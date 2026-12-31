@@ -21,7 +21,7 @@ In this file we construct the relative algebraic closure of a field extension.
 
 @[expose] public section
 
-open Polynomial IntermediateField Field
+open Polynomial IntermediateField
 
 variable (F E : Type*) [Field F] [Field E] [Algebra F E]
 variable {K : Type*} [Field K] [Algebra F K]

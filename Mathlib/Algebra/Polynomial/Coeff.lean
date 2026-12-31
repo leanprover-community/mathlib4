@@ -21,9 +21,7 @@ The theorems include formulas for computing coefficients, such as
 
 @[expose] public section
 
-open Finsupp Finset AddMonoidAlgebra
-
-open Polynomial
+open Finset AddMonoidAlgebra
 
 namespace Polynomial
 
@@ -169,8 +167,6 @@ theorem coeff_X_pow (k n : ℕ) : coeff (X ^ k : R[X]) n = if n = k then 1 else 
 theorem coeff_X_pow_self (n : ℕ) : coeff (X ^ n : R[X]) n = 1 := by simp
 
 section Fewnomials
-
-open Finset
 
 theorem support_binomial {k m : ℕ} (hkm : k ≠ m) {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) :
     support (C x * X ^ k + C y * X ^ m) = {k, m} := by

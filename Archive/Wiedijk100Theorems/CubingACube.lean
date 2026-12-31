@@ -23,7 +23,7 @@ We follow the proof described here:
 
 @[expose] public section
 
-open Real Set Function Fin
+open Set Function Fin
 
 namespace Theorems100
 

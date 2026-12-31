@@ -16,7 +16,8 @@ and lattice operations on topologies.
 
 @[expose] public section
 
-open Set Filter Topology Pointwise
+open Set Filter
+open scoped Topology Pointwise
 
 variable {G H α : Type*}
 

@@ -27,8 +27,6 @@ with respect to the new monoidal structure on `D`.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
 open CategoryTheory.Category
 
 open CategoryTheory.MonoidalCategory

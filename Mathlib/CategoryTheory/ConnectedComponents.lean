@@ -26,8 +26,6 @@ components of `J`, and it is shown that this is equivalent to `J`.
 
 universe v₁ v₂ v₃ u₁ u₂
 
-open CategoryTheory.Category
-
 namespace CategoryTheory
 
 attribute [instance 100] IsConnected.is_nonempty

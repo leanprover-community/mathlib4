@@ -20,7 +20,7 @@ Along the way, we add a shortcut instance for the natural topology on `ℝ≥0`
 
 assert_not_exists IsTopologicalRing UniformContinuousConstSMul UniformOnFun
 
-open Filter Metric Set
+open Filter Metric
 
 instance Real.instCompleteSpace : CompleteSpace ℝ := by
   apply complete_of_cauchySeq_tendsto

@@ -18,8 +18,6 @@ These are weak limits for diagrams of shape `WalkingParallelPair`.
 
 universe u v w
 
-open CategoryTheory
-
 variable {C : Type*} [Category* C]
 
 namespace CategoryTheory.Limits

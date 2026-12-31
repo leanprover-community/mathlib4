@@ -23,9 +23,7 @@ and thus works for polynomials over semirings as well as rings.
 
 @[expose] public section
 
-open Polynomial
-
-open Polynomial Finset
+open Finset
 
 namespace Polynomial
 

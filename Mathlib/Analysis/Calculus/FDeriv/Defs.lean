@@ -82,7 +82,7 @@ derivative, differentiable, Fréchet, calculus
 
 @[expose] public section
 
-open Filter Asymptotics ContinuousLinearMap Set
+open Asymptotics Set
 
 open scoped Topology
 

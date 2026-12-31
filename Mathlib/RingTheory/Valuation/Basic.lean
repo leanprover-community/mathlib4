@@ -70,7 +70,7 @@ boilerplate lemmas to `ValuationClass`.
 
 @[expose] public section
 
-open Function Ideal
+open Function
 
 variable {K F R : Type*} [DivisionRing K]
 

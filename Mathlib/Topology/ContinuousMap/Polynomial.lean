@@ -160,7 +160,7 @@ theorem polynomialFunctions_separatesPoints (X : Set R) : (polynomialFunctions X
   dsimp; simp only [Polynomial.eval_X]
   exact fun h' => h (Subtype.ext h')
 
-open unitInterval
+open scoped unitInterval
 
 open ContinuousMap
 

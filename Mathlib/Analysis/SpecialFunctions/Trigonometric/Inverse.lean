@@ -20,7 +20,7 @@ Basic inequalities on trigonometric functions.
 
 @[expose] public section
 
-open Filter Set Filter Real
+open Set
 
 open scoped Topology
 

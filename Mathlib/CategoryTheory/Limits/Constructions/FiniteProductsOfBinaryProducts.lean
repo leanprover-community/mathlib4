@@ -25,7 +25,7 @@ Show the analogous results for functors which reflect or create (co)limits.
 
 universe v v' u u'
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category CategoryTheory.Limits
 
 namespace CategoryTheory
 

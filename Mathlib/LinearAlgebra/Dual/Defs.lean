@@ -46,8 +46,6 @@ The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to
 
 @[expose] public section
 
-open Module Submodule
-
 namespace Module
 
 variable (R M : Type*)
@@ -184,7 +182,7 @@ end DualMap
 
 namespace Module
 
-open Module Module.Dual Submodule LinearMap Module
+open Module.Dual LinearMap
 
 section IsReflexive
 
@@ -486,8 +484,6 @@ variable {R M M' : Type*}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
 
 namespace LinearMap
-
-open Submodule
 
 theorem ker_dualMap_eq_dualCoannihilator_range (f : M →ₗ[R] M') :
     LinearMap.ker f.dualMap = (range (Dual.eval R M' ∘ₗ f)).dualCoannihilator := by

@@ -38,10 +38,6 @@ terms).
 
 public section
 
-open Equiv (Perm)
-
-open MvPolynomial
-
 namespace MvPolynomial
 
 open Finset Nat

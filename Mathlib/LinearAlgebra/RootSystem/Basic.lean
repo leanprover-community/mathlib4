@@ -31,7 +31,6 @@ This file contains basic results for root systems and root data.
 open Set Function
 open Module hiding reflection
 open Submodule (span)
-open AddSubgroup (zmultiples)
 
 variable {ι R M N : Type*}
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]

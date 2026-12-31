@@ -23,7 +23,6 @@ inner product space, Hilbert space, norm
 public section
 
 open Real
-open LinearMap (BilinForm)
 
 variable {F : Type*}
   [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]

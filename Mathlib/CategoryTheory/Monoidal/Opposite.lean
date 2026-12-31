@@ -23,8 +23,6 @@ variable {C : Type u₁}
 
 namespace CategoryTheory
 
-open CategoryTheory.MonoidalCategory
-
 /-- The type of objects of the opposite (or "reverse") monoidal category.
 Use the notation `Cᴹᵒᵖ`. -/
 structure MonoidalOpposite (C : Type u₁) where

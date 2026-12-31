@@ -49,8 +49,6 @@ reconstruct any natural preadditive structure the category may have.
 
 @[expose] public section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory

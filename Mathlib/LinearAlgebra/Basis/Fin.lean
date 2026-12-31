@@ -18,13 +18,9 @@ assert_not_exists Ordinal
 
 universe u
 
-open Function Set Submodule Finsupp
-
 variable {ι : Type*} {ι' : Type*} {R : Type*} {R₂ : Type*} {M : Type*} {M' : Type*}
 
 namespace Module
-
-open LinearMap
 
 variable {v : ι → M}
 variable [Ring R] [CommRing R₂] [AddCommGroup M]

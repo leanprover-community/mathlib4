@@ -23,7 +23,7 @@ This file provides the basic API for open covers of schemes.
 
 @[expose] public section
 
-open TopologicalSpace CategoryTheory Opposite CategoryTheory.Limits
+open TopologicalSpace CategoryTheory CategoryTheory.Limits
 
 universe v v₁ v₂ u
 

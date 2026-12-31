@@ -31,9 +31,9 @@ public section
 
 namespace RootPairing.GeckConstruction
 
-open Function Submodule
+open Submodule
+open scoped Function
 open Set hiding diagonal
-open scoped Matrix
 
 attribute [local simp] Ring.lie_def Matrix.mul_apply Matrix.one_apply Matrix.diagonal_apply
 

@@ -44,7 +44,7 @@ is not representable as a Stieltjes measure.
 
 @[expose] public section
 
-open Set Filter Function ENNReal NNReal MeasureTheory
+open Set Filter Function ENNReal NNReal
 
 open scoped Topology
 

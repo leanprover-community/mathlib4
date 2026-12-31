@@ -32,8 +32,6 @@ public section
 
 open scoped TensorProduct
 
-open MulOpposite
-
 namespace IsAzumaya
 
 variable (R A B : Type*) [CommSemiring R] [Ring A] [Ring B] [Algebra R A] [Algebra R B]

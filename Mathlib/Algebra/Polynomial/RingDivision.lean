@@ -21,8 +21,6 @@ We prove basic results about univariate polynomials.
 
 assert_not_exists Ideal.map
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w z

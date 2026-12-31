@@ -26,7 +26,7 @@ Solving this equation gives `x = 40°`, yielding `∠ABC = 80°` and `∠ACB = 4
 
 @[expose] public section
 
-open Affine EuclideanGeometry
+open EuclideanGeometry
 open scoped Real
 
 variable {V X : Type*}

@@ -18,8 +18,6 @@ We give several tools for proving that polynomials are monic, e.g.
 
 open Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v y

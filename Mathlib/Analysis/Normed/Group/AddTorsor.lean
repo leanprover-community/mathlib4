@@ -21,9 +21,7 @@ spaces.
 
 @[expose] public section
 
-open NNReal
-
-open Filter
+open scoped NNReal
 
 /-- A `NormedAddTorsor V P` is a torsor of an additive seminormed group
 action by a `SeminormedAddCommGroup V` on points `P`. We bundle the pseudometric space

@@ -102,8 +102,6 @@ theorem _root_.BoundedContinuousFunction.dist_toContinuousMap (f g : X →ᵇ β
     dist f.toContinuousMap g.toContinuousMap = dist f g :=
   rfl
 
-open BoundedContinuousFunction
-
 section
 
 variable {f g : C(X, β)} {C : ℝ}
@@ -165,8 +163,6 @@ theorem _root_.BoundedContinuousFunction.norm_mkOfCompact (f : C(X, E)) : ‖mkO
 theorem _root_.BoundedContinuousFunction.norm_toContinuousMap_eq (f : X →ᵇ E) :
     ‖f.toContinuousMap‖ = ‖f‖ :=
   rfl
-
-open BoundedContinuousFunction
 
 noncomputable instance : SeminormedAddCommGroup C(X, E) where
   __ := ContinuousMap.instPseudoMetricSpace _ _
@@ -368,8 +364,6 @@ end
 section NormSum
 
 variable {R : Type*} [NonUnitalSeminormedRing R] [IsCancelMulZero R]
-
-open BoundedContinuousFunction
 
 /-- If the product of continuous functions on a compact space is zero, then the norm of their sum
 is the maximum of their norms. -/

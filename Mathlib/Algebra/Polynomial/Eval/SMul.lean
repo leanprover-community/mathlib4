@@ -22,8 +22,6 @@ import Mathlib.Algebra.Polynomial.Degree.Support
 
 open Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y

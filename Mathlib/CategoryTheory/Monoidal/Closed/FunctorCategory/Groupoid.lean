@@ -19,7 +19,7 @@ public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 
 universe v u
 
-open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
+open CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 
 namespace CategoryTheory.Functor
 

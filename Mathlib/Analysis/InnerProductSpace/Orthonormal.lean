@@ -28,11 +28,9 @@ For the existence of orthonormal bases, Hilbert bases, etc., see the file
 
 @[expose] public section
 
-open RCLike Real Module Finsupp
+open RCLike Module Finsupp
 
 open scoped ComplexConjugate
-
-open LinearMap (BilinForm)
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 
@@ -273,8 +271,6 @@ theorem exists_maximal_orthonormal {s : Set E} (hs : Orthonormal 𝕜 (Subtype.v
     · exact orthonormal_sUnion_of_directed cc.directedOn fun x xc => hc xc
     · exact fun _ => Set.subset_sUnion_of_mem
 
-open Module
-
 /-- A family of orthonormal vectors with the correct cardinality forms a basis. -/
 noncomputable def basisOfOrthonormalOfCardEqFinrank [Fintype ι] [Nonempty ι] {v : ι → E}
     (hv : Orthonormal 𝕜 v)
@@ -295,8 +291,6 @@ theorem Orthonormal.ne_zero {v : ι → E} (hv : Orthonormal 𝕜 v) (i : ι) : 
 end OrthonormalSets_Seminormed
 
 section Norm_Seminormed
-
-open scoped InnerProductSpace
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]

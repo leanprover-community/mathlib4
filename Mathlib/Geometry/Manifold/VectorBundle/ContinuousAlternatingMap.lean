@@ -28,7 +28,7 @@ public section
 
 open Bundle Set OpenPartialHomeomorph ContinuousAlternatingMap Pretrivialization FiberBundle
 
-open scoped Manifold Bundle Topology
+open scoped Manifold Topology
 
 section
 

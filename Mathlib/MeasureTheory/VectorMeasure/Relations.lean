@@ -21,7 +21,7 @@ basic compatibility properties with algebraic operations and pushforwards.
 
 @[expose] public section
 
-open ENNReal
+open scoped ENNReal
 
 namespace MeasureTheory
 
@@ -44,8 +44,6 @@ def AbsolutelyContinuous (v : VectorMeasure α M) (w : VectorMeasure α N) :=
 
 @[inherit_doc VectorMeasure.AbsolutelyContinuous]
 scoped[MeasureTheory] infixl:50 " ≪ᵥ " => MeasureTheory.VectorMeasure.AbsolutelyContinuous
-
-open MeasureTheory
 
 namespace AbsolutelyContinuous
 

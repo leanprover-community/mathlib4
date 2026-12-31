@@ -57,7 +57,7 @@ commute with the maps in the diagram (the green arrows), which is just a lengthy
 
 open TopologicalSpace CategoryTheory Opposite Topology
 
-open CategoryTheory.Limits AlgebraicGeometry.PresheafedSpace
+open CategoryTheory.Limits
 
 open AlgebraicGeometry.PresheafedSpace.IsOpenImmersion
 

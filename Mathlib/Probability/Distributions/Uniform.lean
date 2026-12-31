@@ -36,9 +36,9 @@ uniformly drawing from the corresponding object.
 
 @[expose] public section
 
-open scoped Finset MeasureTheory NNReal ENNReal
+open scoped Finset ENNReal
 
-open TopologicalSpace MeasureTheory.Measure PMF ProbabilityTheory
+open MeasureTheory.Measure ProbabilityTheory
 
 namespace MeasureTheory
 
@@ -188,8 +188,6 @@ end pdf
 namespace Measure
 
 variable {α : Type*} [MeasurableSpace α]
-
-open scoped NNReal ENNReal
 
 section UniformOfFinset
 

@@ -362,7 +362,7 @@ section iff
 
 namespace Field
 
-open Module IntermediateField Polynomial Algebra Set
+open Set
 
 variable (F : Type*) {E : Type*} [Field F] [Field E] [Algebra F E] [FiniteDimensional F E]
 

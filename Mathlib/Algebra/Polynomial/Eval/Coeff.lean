@@ -19,8 +19,6 @@ This file contains results on the interaction of `Polynomial.eval` and `Polynomi
 
 open Finset AddMonoidAlgebra
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y

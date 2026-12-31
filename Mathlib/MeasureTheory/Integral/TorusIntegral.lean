@@ -60,7 +60,7 @@ integral, torus
 variable {n : ℕ}
 variable {E : Type*} [NormedAddCommGroup E]
 
-open Complex Set MeasureTheory Function Filter TopologicalSpace
+open Complex Set MeasureTheory Function
 open Mathlib.Tactic (superscriptTerm)
 
 open scoped Real

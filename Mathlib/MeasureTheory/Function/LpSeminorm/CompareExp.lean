@@ -18,8 +18,7 @@ exponents.
 
 public section
 
-open Filter ENNReal
-open scoped Topology
+open ENNReal
 
 namespace MeasureTheory
 
@@ -202,7 +201,7 @@ variable {α E F G ε ε' ε'' : Type*} {m : MeasurableSpace α}
   [TopologicalSpace ε''] [ENormedAddMonoid ε'']
   {μ : Measure α} {f : α → E} {g : α → F}
 
-open NNReal
+open scoped NNReal
 
 theorem eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable
     (p q r : ℝ≥0∞) (b : ε → ε' → ε'') (c : ℝ≥0∞) {f : α → ε} {g : α → ε'}

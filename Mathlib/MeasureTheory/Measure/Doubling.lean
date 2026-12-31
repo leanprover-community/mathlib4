@@ -28,7 +28,8 @@ This file records basic facts about uniformly locally doubling measures.
 
 assert_not_exists Real.instPow
 
-open Set Filter Metric MeasureTheory ENNReal NNReal
+open Set Metric MeasureTheory
+open scoped NNReal
 
 open scoped Topology
 

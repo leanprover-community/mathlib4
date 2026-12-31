@@ -16,7 +16,7 @@ This file contains lemmas dealing with different flavours of induction on polyno
 
 @[expose] public section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 

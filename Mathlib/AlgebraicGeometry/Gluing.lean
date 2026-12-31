@@ -55,9 +55,9 @@ glue presheafed spaces, sheafed spaces, and locally ringed spaces.
 
 universe v u
 
-open TopologicalSpace CategoryTheory Opposite Topology
+open CategoryTheory Topology
 
-open CategoryTheory.Limits AlgebraicGeometry.PresheafedSpace
+open CategoryTheory.Limits
 
 open CategoryTheory.GlueData
 

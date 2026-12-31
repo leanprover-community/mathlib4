@@ -30,10 +30,6 @@ universe v u
 
 open CategoryTheory
 
-open TopologicalSpace
-
-open Opposite
-
 namespace TopCat.Presheaf
 
 section LocallySurjective

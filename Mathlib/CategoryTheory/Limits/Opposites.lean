@@ -17,10 +17,6 @@ We construct limits and colimits in the opposite categories.
 
 universe w v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
-open CategoryTheory.Functor
-
 open Opposite
 
 namespace CategoryTheory.Limits

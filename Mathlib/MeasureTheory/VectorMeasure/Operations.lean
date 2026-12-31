@@ -26,7 +26,7 @@ pushforwards, maps on the range, restrictions, and restriction to a sub-σ-algeb
 
 @[expose] public section
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 namespace MeasureTheory
 

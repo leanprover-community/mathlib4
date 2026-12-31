@@ -22,8 +22,6 @@ function with finite support, module, linear algebra
 
 @[expose] public section
 
-open LinearMap
-
 namespace Finsupp
 
 variable {α : Type*} {M : Type*} {R : Type*}

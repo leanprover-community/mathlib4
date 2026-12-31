@@ -28,7 +28,7 @@ function space, l1
 
 @[expose] public section
 
-open ENNReal Filter MeasureTheory Set
+open MeasureTheory
 
 variable {α β ε ε' : Type*} {m : MeasurableSpace α} {μ : Measure α}
 variable [NormedAddCommGroup β] [TopologicalSpace ε] [ContinuousENorm ε]

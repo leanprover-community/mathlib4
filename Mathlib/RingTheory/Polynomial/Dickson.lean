@@ -39,7 +39,7 @@ When `a=0` they are just the family of monomials `X ^ n`.
 
 ## References
 
-* {cite "MR1237403"}[R. Lidl, G. L. Mullen and G. Turnwald, _Dickson polynomials_]
+* {cite "MR1237403"}[R. Lidl, G. L. Mullen, G. Turnwald, _Dickson polynomials_]
 
 ## TODO
 

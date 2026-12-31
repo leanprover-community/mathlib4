@@ -15,7 +15,7 @@ The structure of a metric space on `ℕ` is introduced in this file, induced fro
 
 public section
 
-open Filter Metric Set Topology
+open Metric Set Topology
 
 namespace Nat
 

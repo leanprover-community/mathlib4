@@ -16,8 +16,6 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 public section
 
-open CategoryTheory
-
 open CategoryTheory.MonoidalCategory
 
 namespace CategoryTheory.Monoidal

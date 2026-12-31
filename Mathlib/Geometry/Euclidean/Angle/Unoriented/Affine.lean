@@ -22,7 +22,7 @@ This file defines unoriented angles in Euclidean affine spaces.
 
 @[expose] public section
 
-open Real
+open scoped Real
 
 namespace EuclideanGeometry
 

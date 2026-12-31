@@ -103,7 +103,7 @@ derivative, manifold
 
 @[expose] public section
 
-open scoped Topology ContDiff
+open scoped Topology
 open Set ChartedSpace
 
 section DerivativesDefinitions

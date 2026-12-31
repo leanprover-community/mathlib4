@@ -27,7 +27,7 @@ sets, countable set
 
 assert_not_exists Monoid Multiset.sort
 
-open Function Set Encodable
+open Function Encodable
 
 universe u v w x
 

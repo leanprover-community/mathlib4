@@ -23,7 +23,7 @@ public section
 
 open Bundle Set OpenPartialHomeomorph ContinuousLinearMap Pretrivialization
 
-open scoped Manifold Bundle Topology
+open scoped Manifold Topology
 
 section
 

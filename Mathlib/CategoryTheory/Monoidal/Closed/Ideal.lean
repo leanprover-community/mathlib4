@@ -30,8 +30,6 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category
-
 open scoped CartesianClosed
 
 section Ideal

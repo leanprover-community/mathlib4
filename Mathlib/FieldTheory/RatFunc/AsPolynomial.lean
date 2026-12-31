@@ -36,8 +36,6 @@ section Eval
 
 open scoped nonZeroDivisors Polynomial
 
-open RatFunc
-
 /-! ### Polynomial structure: `C`, `X`, `eval` -/
 
 section Domain
@@ -276,7 +274,7 @@ variable (K : Type*) [Field K]
 
 namespace Polynomial
 
-open RatFunc
+open scoped RatFunc
 
 section HeightOneSpectrum
 

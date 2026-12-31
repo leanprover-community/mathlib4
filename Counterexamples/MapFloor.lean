@@ -42,7 +42,7 @@ But it does not preserve floors (nor ceils) as `⌊-ε⌋ = -1` while `⌊f (-ε
 
 namespace Counterexample
 
-open Function Int Polynomial
+open Int Polynomial
 
 /-- The integers with infinitesimals adjoined. Higher powers of `ε` are smaller than lower
 powers. -/

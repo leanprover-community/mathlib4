@@ -25,8 +25,6 @@ import Mathlib.Algebra.Polynomial.Degree.Domain
 
 open AddMonoidAlgebra Finset
 
-open Polynomial
-
 open scoped Nat
 
 namespace Polynomial

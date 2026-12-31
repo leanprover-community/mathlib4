@@ -34,8 +34,6 @@ for the usual `pullback f g` provided by the `HasLimit` API.
 
 @[expose] public section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂

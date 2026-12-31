@@ -52,7 +52,7 @@ unfolding.
 
 namespace MonoidWithZeroHom
 
-open Set Subgroup Submonoid
+open Set Subgroup
 
 section mrange
 

@@ -47,8 +47,6 @@ variable {D : Type u₂} [Category.{v₂} D]
 
 namespace Over
 
-open Limits
-
 attribute [local instance] hasPullback_of_right_iso
 
 /-- In a category with pullbacks, a morphism `f : X ⟶ Y` induces a functor `Over Y ⥤ Over X`,
@@ -130,8 +128,6 @@ noncomputable def postAdjunctionLeft [HasPullbacks C] {X : C} {F : C ⥤ D} {G :
 instance isLeftAdjoint_post [HasPullbacks C] {F : C ⥤ D} [F.IsLeftAdjoint] :
     (post (X := X) F).IsLeftAdjoint :=
   let ⟨G, ⟨a⟩⟩ := ‹F.IsLeftAdjoint›; ⟨_, ⟨postAdjunctionLeft a⟩⟩
-
-open Limits
 
 /-- The category over any object `X` factors through the category over the terminal object `T`. -/
 @[simps!]

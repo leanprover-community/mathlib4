@@ -23,7 +23,7 @@ namespace CategoryTheory
 
 section
 
-open Category Limits MonoidalCategory
+open Limits MonoidalCategory
 
 universe v₁ v₂ u₁ u₂
 

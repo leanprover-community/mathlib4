@@ -20,7 +20,8 @@ algebras, use `AlgCat R` instead.
 
 universe u
 
-open TensorProduct CategoryTheory Limits
+open CategoryTheory Limits
+open scoped TensorProduct
 
 variable {R S : CommRingCat.{u}}
 

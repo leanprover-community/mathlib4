@@ -41,7 +41,7 @@ a function from `M` to its tangent bundle through a coercion, as in:
 
 @[expose] public section
 
-open Set Function Filter
+open Set
 open scoped Topology Manifold ContDiff
 
 /- We work in the `VectorField` namespace because pullbacks, Lie brackets, and so on, are notions

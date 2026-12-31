@@ -21,7 +21,8 @@ of `HomotopyCategory C (.up ℤ)` consisting of bounded below cochain complexes.
 
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject Pretriangulated HomotopicalAlgebra
+open CategoryTheory Limits Pretriangulated HomotopicalAlgebra
+open scoped ZeroObject
 
 variable (C D : Type*) [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   (A : Type*) [Category* A] [Abelian A]

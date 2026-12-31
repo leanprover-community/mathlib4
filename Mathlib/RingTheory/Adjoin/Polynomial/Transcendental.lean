@@ -84,7 +84,7 @@ end Polynomial
 
 namespace Algebra
 
-open Ideal Polynomial
+open Polynomial
 
 variable {T : Type*} [CommRing T] [Algebra R T] {p : R[X]}
 

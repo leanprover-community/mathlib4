@@ -29,7 +29,7 @@ dedekind domain, dedekind ring, adic valuation, completion
 
 @[expose] public section
 
-open WithZero Multiplicative IsDedekindDomain
+open WithZero IsDedekindDomain
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K S : Type*} [Field K] [CommSemiring S]
   [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
@@ -68,7 +68,7 @@ end Notation
 
 namespace adicCompletion
 
-open UniformSpace MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀ Filter Topology Valuation
+open MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀ Valuation
 
 /-- `adicCompletion.toCompletion` and `adicCompletion.ofCompletion` as an equivalence. -/
 @[simps]

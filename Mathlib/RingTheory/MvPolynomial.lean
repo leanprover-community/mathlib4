@@ -19,8 +19,6 @@ finitely supported functions from the indexing set to `ℕ`.
 
 public section
 
-open Submodule
-
 universe u v
 
 namespace MvPolynomial

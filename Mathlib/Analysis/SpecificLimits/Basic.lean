@@ -25,7 +25,8 @@ instances of these such as `ℝ`, `ℝ≥0` and `ℝ≥0∞`.
 
 assert_not_exists Module.Basis NormedSpace
 
-open Set Function Filter Finset Metric Nat uniformity NNReal ENNReal
+open Set Filter Finset Nat
+open scoped NNReal ENNReal
 
 open scoped Topology
 

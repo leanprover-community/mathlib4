@@ -20,8 +20,6 @@ universe u v w
 
 open DirectSum
 
-open LinearMap
-
 variable {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
 
 section finsuppLequivDirectSum

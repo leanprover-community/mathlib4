@@ -24,8 +24,6 @@ classes `PreservesBiproduct` and `PreservesBinaryBiproduct`. We then
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory
@@ -190,8 +188,6 @@ lemma preservesBinaryBiproducts_of_preservesBiproducts (F : C ⥤ D) [PreservesZ
 attribute [instance 100] PreservesBinaryBiproducts.preserves
 
 end Limits
-
-open CategoryTheory.Limits
 
 namespace Functor
 

@@ -33,7 +33,7 @@ Complex measure
 
 @[expose] public section
 
-open scoped MeasureTheory ENNReal NNReal
+open scoped ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α}
 

@@ -20,8 +20,7 @@ intersection with compact sets is finite.
 
 public section
 
-open Filter Int Metric Set TopologicalSpace
-open scoped Topology Uniformity Interval
+open Filter
 
 universe u v w
 

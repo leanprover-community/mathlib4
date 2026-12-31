@@ -20,7 +20,7 @@ When each `B i` is a normed ring, `lp B ∞` is one too.
 
 @[expose] public section
 
-open scoped NNReal ENNReal Function
+open scoped ENNReal
 
 variable {𝕜 : Type*}
 

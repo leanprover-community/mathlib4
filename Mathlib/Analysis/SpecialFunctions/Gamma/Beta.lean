@@ -42,9 +42,9 @@ refined properties of the Gamma function using these relations.
 
 @[expose] public section
 
-open Filter intervalIntegral Set Real MeasureTheory
+open Filter Set Real MeasureTheory
 
-open scoped Nat Topology Real
+open scoped Nat Topology
 
 section BetaIntegral
 
@@ -509,8 +509,6 @@ end Real
 end GammaReflection
 
 section InvGamma
-
-open scoped Real
 
 namespace Complex
 

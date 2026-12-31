@@ -62,8 +62,6 @@ perfect ring, perfect closure, purely inseparable
 
 @[expose] public section
 
-open Field
-
 /-- Given a natural number `p`, the `p`-nilradical of a ring is defined to be the
 nilradical if `p > 1` (`pNilradical_eq_nilradical`), and defined to be the zero ideal if `p ≤ 1`
 (`pNilradical_eq_bot'`). Equivalently, it is the ideal consisting of elements `x` such that

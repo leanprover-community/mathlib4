@@ -15,9 +15,9 @@ This file contains preliminaries for the definition of a `C^n` vector bundle: an
 
 @[expose] public section
 
-open Set TopologicalSpace
+open Set
 
-open scoped Manifold Topology ContDiff
+open scoped Manifold ContDiff
 
 /-! ## The groupoid of `C^n`, fiberwise-linear maps -/
 

@@ -31,8 +31,8 @@ Carathéodory-measurable, Carathéodory's criterion
 
 @[expose] public section
 
-open Set Function
-open scoped NNReal Topology ENNReal
+open Set
+open scoped ENNReal Function
 
 namespace MeasureTheory
 namespace OuterMeasure

@@ -62,8 +62,7 @@ require that it is compatible with reflections and coreflections.
 
 open Set Function
 open Module hiding reflection
-open Submodule (span span_image)
-open AddSubgroup (zmultiples)
+open Submodule (span)
 
 variable (ι R M N : Type*)
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]

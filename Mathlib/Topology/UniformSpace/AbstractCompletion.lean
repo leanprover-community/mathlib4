@@ -46,7 +46,7 @@ uniform spaces, completion, universal property
 
 @[expose] public section
 
-open Filter Set Function
+open Set Function
 
 /-- A completion of `X` is the data of a complete separated uniform space
 and a map from `X` with dense range and inducing the original uniform structure on `X`. -/
@@ -352,8 +352,6 @@ local notation "hatβ" => pkg'.space
 local notation "ι'" => pkg'.coe
 
 variable {Z : Type uγ} [UniformSpace Z]
-
-open Function
 
 /-- Extend two variable map to completions. -/
 protected noncomputable def extend₂ (f : X → Y → Z) : hatα → hatβ → Z :=

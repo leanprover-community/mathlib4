@@ -23,12 +23,12 @@ public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
 
 ## References
 
-* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_]
+* {cite "diamondshurman2005"}[F. Diamond, J. Shurman, _A First Course in Modular Forms_]
 -/
 
 @[expose] public section
 
-open ModularForm UpperHalfPlane Complex CongruenceSubgroup Set
+open ModularForm UpperHalfPlane CongruenceSubgroup
 open Matrix hiding zpow_neg
 
 open scoped MatrixGroups

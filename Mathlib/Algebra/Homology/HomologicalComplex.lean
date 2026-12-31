@@ -280,7 +280,7 @@ theorem zero_f (C D : HomologicalComplex V c) (i : ι) : (0 : C ⟶ D).f i = 0 :
 
 instance : HasZeroMorphisms (HomologicalComplex V c) where
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- The zero complex -/
 noncomputable def zero [HasZeroObject V] : HomologicalComplex V c where

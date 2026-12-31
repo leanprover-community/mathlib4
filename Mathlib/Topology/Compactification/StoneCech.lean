@@ -37,7 +37,7 @@ not the Hausdorff condition. We then define `StoneCech α` as `T2Quotient (PreSt
 
 open Filter Set
 
-open Topology
+open scoped Topology
 
 universe u v
 
@@ -125,8 +125,6 @@ theorem ultrafilter_comap_pure_nhds (b : Ultrafilter α) : comap pure (𝓝 b) �
   exact principal_mono.2 fun _ ↦ id
 
 section Embedding
-
-open TopologicalSpace
 
 /-- The range of `pure : α → Ultrafilter α` is dense in `Ultrafilter α`. -/
 theorem denseRange_pure : DenseRange (pure : α → Ultrafilter α) :=

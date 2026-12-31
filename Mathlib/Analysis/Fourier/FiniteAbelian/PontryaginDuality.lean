@@ -30,7 +30,7 @@ more glue.
 
 @[expose] public section
 
-open Circle Finset Function Module Multiplicative
+open Circle Function Module
 open Fintype (card)
 open Real hiding exp
 open scoped BigOperators DirectSum

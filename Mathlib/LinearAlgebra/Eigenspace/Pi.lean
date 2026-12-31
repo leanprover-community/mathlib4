@@ -28,7 +28,7 @@ for commuting endomorphisms but there are important more general situations wher
 
 public section
 
-open Function Set
+open Set
 
 namespace Module.End
 

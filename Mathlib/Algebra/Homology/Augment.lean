@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Homology.Single
 
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex
+open CategoryTheory Limits
 
 universe v u
 

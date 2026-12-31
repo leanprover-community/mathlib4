@@ -24,7 +24,7 @@ We show that this property is local, and are stable under compositions and base 
 
 public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v u
 

@@ -52,7 +52,7 @@ Unbounded operators, closed operators
 
 @[expose] public section
 
-open RCLike LinearPMap WithLp
+open LinearPMap WithLp
 
 open scoped ComplexConjugate
 

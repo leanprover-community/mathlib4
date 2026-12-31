@@ -96,7 +96,7 @@ uniform space, separated space, Hausdorff space, separation quotient
 
 @[expose] public section
 
-open Filter Set Function SetRel
+open Filter Set Function
 
 open scoped Topology Uniformity
 

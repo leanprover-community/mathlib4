@@ -354,8 +354,6 @@ end StalkSkyscraperPresheafAdjunctionAuxs
 
 section
 
-open StalkSkyscraperPresheafAdjunctionAuxs
-
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- `skyscraperPresheafFunctor` is the right adjoint of `Presheaf.stalkFunctor`

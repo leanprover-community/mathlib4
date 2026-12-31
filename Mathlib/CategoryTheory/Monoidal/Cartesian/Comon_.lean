@@ -17,7 +17,7 @@ to the category itself, via the forgetful functor.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory Limits ComonObj
+open CategoryTheory CartesianMonoidalCategory ComonObj
 
 universe v u
 

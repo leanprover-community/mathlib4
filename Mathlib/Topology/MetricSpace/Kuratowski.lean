@@ -21,7 +21,8 @@ Any partially defined Lipschitz map into `ℓ^∞` can be extended to the whole 
 
 @[expose] public section
 
-open Set Metric TopologicalSpace NNReal ENNReal lp Function
+open Set TopologicalSpace ENNReal Function
+open scoped NNReal lp
 
 universe u
 

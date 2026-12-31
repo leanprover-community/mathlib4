@@ -32,8 +32,6 @@ We include results on applying the definitions to `C`, `X` and ring operations.
 
 open Finset AddMonoidAlgebra
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y

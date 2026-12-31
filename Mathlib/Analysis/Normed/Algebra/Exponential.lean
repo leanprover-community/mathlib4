@@ -96,9 +96,9 @@ and move it back to the root namespace.
 
 namespace NormedSpace
 
-open Filter RCLike ContinuousMultilinearMap NormedField Asymptotics FormalMultilinearSeries
+open Filter FormalMultilinearSeries
 
-open scoped Nat Topology ENNReal Ring
+open scoped Nat ENNReal Ring
 
 section TopologicalAlgebra
 

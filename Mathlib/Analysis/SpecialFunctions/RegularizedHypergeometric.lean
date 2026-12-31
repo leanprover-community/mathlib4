@@ -60,7 +60,7 @@ namespace Complex
 
 open Filter
 
-open scoped Nat Real Topology
+open scoped Nat Topology
 
 variable {p q : ℕ}
 

@@ -25,7 +25,7 @@ universe w' w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]

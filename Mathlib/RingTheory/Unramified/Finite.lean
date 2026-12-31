@@ -45,7 +45,7 @@ Let `S/R` be formally unramified and essentially of finite type.
 
 @[expose] public section
 
-open Algebra Module
+open Module
 open scoped TensorProduct
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]

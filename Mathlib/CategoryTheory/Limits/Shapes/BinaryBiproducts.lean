@@ -33,7 +33,7 @@ section
 
 universe w w' v u
 
-open CategoryTheory Opposite
+open Opposite
 
 namespace CategoryTheory.Limits
 

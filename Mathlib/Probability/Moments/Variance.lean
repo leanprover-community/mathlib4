@@ -43,7 +43,7 @@ We define the variance of a real-valued random variable as `Var[X] = 𝔼[(X - �
 
 open MeasureTheory Filter Finset
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal
+open scoped ENNReal NNReal
 
 namespace ProbabilityTheory
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {X Y : Ω → ℝ} {μ : Measure Ω}
@@ -436,7 +436,7 @@ nonrec theorem IndepFun.variance_add {X Y : Ω → ℝ} (hX : MemLp X 2 μ)
 
 /-- The variance of a finite sum of pairwise independent random variables is the sum of the
 variances. -/
-nonrec theorem IndepFun.variance_sum {ι : Type*} {X : ι → Ω → ℝ} {s : Finset ι}
+theorem IndepFun.variance_sum {ι : Type*} {X : ι → Ω → ℝ} {s : Finset ι}
     (hs : ∀ i ∈ s, MemLp (X i) 2 μ)
     (h : Set.Pairwise ↑s fun i j => X i ⟂ᵢ[μ] X j) :
     variance (∑ i ∈ s, X i) μ = ∑ i ∈ s, variance (X i) μ := by

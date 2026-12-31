@@ -18,8 +18,6 @@ of a morphism `f : X ⟶ Y`.
 
 @[expose] public section
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {X Y Z : C}

@@ -761,8 +761,6 @@ end Lp
 
 end MeasureTheory
 
-open MeasureTheory
-
 /-!
 ### Composition on `L^p`
 

@@ -26,7 +26,8 @@ rectangular box, box partition
 
 @[expose] public section
 
-open Finset Function NNReal Set
+open Set
+open scoped Finset NNReal
 
 namespace BoxIntegral
 

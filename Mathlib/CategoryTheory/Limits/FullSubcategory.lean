@@ -19,8 +19,6 @@ More precisely, the inclusion creates such limits.
 
 universe w' w v v₁ v₂ u u₁ u₂
 
-open CategoryTheory
-
 namespace CategoryTheory
 
 namespace Limits

@@ -19,8 +19,6 @@ namespace CategoryTheory
 
 namespace PreservesImage
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 universe u₁ u₂ v₁ v₂

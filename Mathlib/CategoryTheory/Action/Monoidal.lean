@@ -27,7 +27,7 @@ We show:
 
 universe u
 
-open CategoryTheory Limits MonoidalCategory
+open CategoryTheory
 
 variable {V : Type*} [Category* V] {G : Type*} [Monoid G]
 
@@ -35,7 +35,7 @@ namespace Action
 
 section Monoidal
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable [MonoidalCategory V]
 
@@ -290,7 +290,7 @@ open Action
 variable {W : Type*} [Category* W] [MonoidalCategory V] [MonoidalCategory W]
   (F : V ⥤ W)
 
-open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
+open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 /-- A lax monoidal functor induces a lax monoidal functor between
 the categories of `G`-actions within those categories. -/

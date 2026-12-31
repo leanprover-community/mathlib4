@@ -58,7 +58,8 @@ measure, almost everywhere, measure space
 
 assert_not_exists Module.Basis
 
-open Set Function MeasurableSpace Filter ENNReal
+open Set Function
+open scoped ENNReal
 
 open Filter hiding map
 

@@ -55,8 +55,7 @@ Bochner integral, simple function, function space, Lebesgue dominated convergenc
 
 assert_not_exists Differentiable
 
-open Filter ENNReal Set
-open scoped NNReal ENNReal MeasureTheory
+open ENNReal Set
 
 namespace MeasureTheory
 
@@ -447,8 +446,6 @@ noncomputable def integralCLM : (α →₁ₛ[μ] E) →L[ℝ] E :=
 variable {α E μ 𝕜}
 
 local notation "Integral" => integralCLM α E μ
-
-open ContinuousLinearMap
 
 theorem norm_Integral_le_one : ‖Integral‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one fun f ↦ by

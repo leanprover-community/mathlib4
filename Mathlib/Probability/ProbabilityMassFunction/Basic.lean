@@ -35,7 +35,8 @@ probability mass function, discrete probability measure
 
 variable {α : Type*}
 
-open NNReal ENNReal MeasureTheory CompleteLattice
+open MeasureTheory CompleteLattice
+open scoped ENNReal
 
 /-- A probability mass function, or discrete probability measures is a function `α → ℝ≥0∞` such
   that the values have (infinite) sum `1`. -/
@@ -290,8 +291,6 @@ end Measure
 end PMF
 
 namespace MeasureTheory
-
-open PMF
 
 namespace Measure
 

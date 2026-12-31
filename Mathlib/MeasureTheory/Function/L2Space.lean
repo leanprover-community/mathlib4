@@ -27,9 +27,9 @@ is also an inner product space, with inner product defined as `inner f g := ∫ 
 
 public section
 
-open TopologicalSpace MeasureTheory MeasureTheory.Lp Filter
+open MeasureTheory.Lp Filter
 
-open scoped NNReal ENNReal MeasureTheory InnerProductSpace
+open scoped ENNReal InnerProductSpace
 
 namespace MeasureTheory
 

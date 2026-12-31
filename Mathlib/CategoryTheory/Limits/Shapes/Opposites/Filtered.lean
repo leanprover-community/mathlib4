@@ -19,12 +19,6 @@ public section
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
-open CategoryTheory.Functor
-
-open Opposite
-
 namespace CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C]

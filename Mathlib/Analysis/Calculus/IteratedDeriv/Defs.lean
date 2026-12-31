@@ -43,8 +43,8 @@ iterated Fréchet derivative.
 
 @[expose] public section
 
-open scoped Topology ContDiff
-open Filter Set
+open scoped ContDiff Filter
+open Set
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]

@@ -37,8 +37,6 @@ general limits can be used.
 
 universe w w' w₂ w₃ v v₂ u u₂
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 variable {β : Type w} {α : Type w₂} {γ : Type w₃}

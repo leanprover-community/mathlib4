@@ -27,7 +27,7 @@ equalizer diagrams.
 ## References
 
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_],
-  Chapter III, Section 4.
+  Chapter III, Section 4
 * {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
 -/
 
@@ -37,7 +37,7 @@ universe t w v u
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite CategoryTheory Category Limits
 
 namespace Equalizer
 

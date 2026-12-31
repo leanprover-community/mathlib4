@@ -32,7 +32,7 @@ universe w w' v v₁ v₂ v₃ u u₁ u₂ u₃
 
 namespace CategoryTheory
 
-open Category Limits CategoryTheory.Functor
+open Limits CategoryTheory.Functor
 
 section
 

@@ -45,9 +45,7 @@ arcosh, arccosh, argcosh, acosh
 
 @[expose] public section
 
-open Function Set
-
-open scoped Topology
+open Set
 
 namespace Real
 

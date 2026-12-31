@@ -20,8 +20,6 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 
 @[expose] public section
 
-open Finset Function
-
 variable {α β M N G R : Type*}
 
 namespace Finsupp

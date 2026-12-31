@@ -37,7 +37,7 @@ Generalise to noncommutative (semi)rings
 
 @[expose] public section
 
-open Set LinearMap Module Submodule
+open Set Module
 
 universe u v
 

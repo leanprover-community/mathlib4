@@ -31,7 +31,7 @@ See also `CategoryTheory.Limits.HasLimits` which further builds:
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Functor Opposite
+open CategoryTheory.Category CategoryTheory.Functor Opposite
 
 namespace CategoryTheory.Limits
 

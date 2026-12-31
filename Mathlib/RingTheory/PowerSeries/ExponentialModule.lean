@@ -41,7 +41,7 @@ to that setting.
 
 public section
 
-open Finset Finsupp MvPowerSeries Nat
+open Finset
 
 namespace PowerSeries
 
@@ -173,8 +173,6 @@ lemma mem_exponentialModule_iff' (f : Additive R⟦X⟧) :
 
 namespace ExponentialModule
 
-open PowerSeries Additive
-
 variable (R) in
 /-- Coercion from `ExponentialModule R` to `R⟦X⟧`. -/
 instance instCoe : Coe (ExponentialModule R) R⟦X⟧ := ⟨fun f ↦ toMul f⟩
@@ -284,7 +282,7 @@ end IsExponential
 
 namespace ExponentialModule
 
-open PowerSeries Additive
+open Additive
 
 variable [CommRing R]
 

@@ -43,8 +43,6 @@ open Multiset
 
 section Range
 
-open Nat
-
 variable {n m : ℕ}
 
 /-- `range n` is the set of natural numbers less than `n`. -/

@@ -34,7 +34,7 @@ universe u
 
 namespace CategoryTheory
 
-open CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category
 
 namespace Limits
 

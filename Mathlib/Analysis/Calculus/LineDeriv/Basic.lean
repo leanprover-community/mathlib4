@@ -51,9 +51,9 @@ on the direction would make them barely usable:
 
 @[expose] public section
 
-open scoped Topology Filter ENNReal NNReal
+open scoped Topology NNReal
 
-open Filter Asymptotics Set
+open Filter Set
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]

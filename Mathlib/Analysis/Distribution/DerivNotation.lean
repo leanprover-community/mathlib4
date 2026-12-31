@@ -89,7 +89,7 @@ theorem iteratedLineDerivOp_const_eq_iter_lineDerivOp (n : ℕ) (y : V) (f : E) 
 
 end LineDeriv
 
-open LineDeriv
+open scoped LineDeriv
 
 /--
 The line derivative is additive, `∂_{v} (x + y) = ∂_{v} x + ∂_{v} y` for all `x y : E`
@@ -321,7 +321,7 @@ variable [Module ℝ V₂] [Module ℝ V₃]
   [LineDerivAdd E V₁ V₂] [LineDerivAdd E V₂ V₃]
   [LineDerivSMul ℝ E V₂ V₃] [LineDerivLeftSMul ℝ E V₁ V₂] [LineDerivLeftSMul ℝ E V₂ V₃]
 
-open TensorProduct InnerProductSpace
+open InnerProductSpace
 
 theorem tensorLineDerivTwo_canonicalCovariantTensor_eq_sum [Fintype ι] (v : OrthonormalBasis ι ℝ E)
     (f : V₁) : tensorLineDerivTwo ℝ f (canonicalCovariantTensor E) = ∑ i, ∂_{v i} (∂_{v i} f) := by

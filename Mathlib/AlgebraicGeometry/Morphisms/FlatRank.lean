@@ -43,7 +43,7 @@ schemes `f : X ⟶ Y`. It is locally constant and is characterized by the condit
 
 public section
 
-open CategoryTheory Limits TopologicalSpace TensorProduct
+open CategoryTheory Limits
 
 universe u
 

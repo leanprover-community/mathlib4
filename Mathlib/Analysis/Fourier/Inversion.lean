@@ -44,7 +44,7 @@ public section
 
 open Filter MeasureTheory Complex Module Real Bornology
 
-open scoped Topology FourierTransform RealInnerProductSpace Complex
+open scoped Topology FourierTransform RealInnerProductSpace
 
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]

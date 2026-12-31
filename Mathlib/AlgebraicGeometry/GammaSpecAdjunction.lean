@@ -55,8 +55,6 @@ open AlgebraicGeometry.LocallyRingedSpace
 
 open TopCat.Presheaf
 
-open TopCat.Presheaf.SheafCondition
-
 namespace LocallyRingedSpace
 
 variable (X : LocallyRingedSpace.{u})

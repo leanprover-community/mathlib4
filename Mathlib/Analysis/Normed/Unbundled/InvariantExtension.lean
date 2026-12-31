@@ -43,8 +43,6 @@ algNormOfAlgEquiv, invariantExtension, norm, nonarchimedean
 
 @[expose] public section
 
-open scoped NNReal
-
 variable {K : Type*} [NormedField K] {L : Type*} [Field L] [Algebra K L]
   [h_fin : FiniteDimensional K L] [hu : IsUltrametricDist K]
 

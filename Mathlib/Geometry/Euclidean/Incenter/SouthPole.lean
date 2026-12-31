@@ -33,7 +33,6 @@ the incenter or an excenter.
 @[expose] public section
 
 open EuclideanGeometry
-open scoped Finset RealInnerProductSpace
 
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
 variable [NormedAddTorsor V P]

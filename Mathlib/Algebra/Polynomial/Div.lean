@@ -22,7 +22,7 @@ We also define `rootMultiplicity`.
 
 @[expose] public section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 open Finset
 

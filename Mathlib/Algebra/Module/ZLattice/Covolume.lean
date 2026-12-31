@@ -53,7 +53,7 @@ general case, we had two primes, e.g. `covolume.tendsto_card_div_pow''`.
 
 namespace ZLattice
 
-open Submodule MeasureTheory Module MeasureTheory Module ZSpan
+open Submodule MeasureTheory Module ZSpan
 
 section General
 
@@ -71,6 +71,10 @@ section Basic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [MeasurableSpace E] [BorelSpace E]
 variable (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (μ : Measure E := by volume_tac) [Measure.IsAddHaarMeasure μ]
 
 set_option backward.privateInPublic true in
@@ -208,7 +212,8 @@ namespace covolume
 
 section General
 
-open Filter Fintype Pointwise BoxIntegral Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -292,7 +297,8 @@ end General
 
 section Pi
 
-open Filter Fintype Pointwise Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -337,7 +343,8 @@ end Pi
 
 section InnerProductSpace
 
-open Filter Pointwise Bornology
+open Filter Bornology
+open scoped Pointwise
 
 open scoped Topology
 

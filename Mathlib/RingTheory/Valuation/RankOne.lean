@@ -34,7 +34,7 @@ valuation, rank one
 
 @[expose] public section
 
-open Function Multiplicative MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀
+open MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀
 
 open scoped NNReal
 
@@ -243,8 +243,6 @@ lemma ValuativeRel.isRankLeOne_of_rankOne [h : (valuation R).RankOne] :
 lemma ValuativeRel.isNontrivial_of_rankOne [h : (valuation R).RankOne] :
     ValuativeRel.IsNontrivial R :=
   (isNontrivial_iff_isNontrivial _).mpr h.toIsNontrivial
-
-open WithZero
 
 lemma ValuativeRel.isRankLeOne_iff_mulArchimedean :
     IsRankLeOne R ↔ MulArchimedean (ValueGroupWithZero R) := by

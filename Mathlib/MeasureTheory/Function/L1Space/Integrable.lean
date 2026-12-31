@@ -36,7 +36,8 @@ integrable
 
 @[expose] public section
 
-open ENNReal Filter MeasureTheory NNReal Set TopologicalSpace
+open ENNReal Filter MeasureTheory Set TopologicalSpace
+open scoped NNReal
 
 open scoped Topology
 
@@ -1204,8 +1205,6 @@ end restrict
 end MeasureTheory
 
 section ContinuousLinearMap
-
-open MeasureTheory
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedAddCommGroup H]
   {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']

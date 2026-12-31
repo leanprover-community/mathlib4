@@ -39,7 +39,7 @@ Once this is done,
 @[expose] public section
 
 open Set WithLp
-open scoped Manifold Topology
+open scoped Manifold
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

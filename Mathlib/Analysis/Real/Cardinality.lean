@@ -47,8 +47,6 @@ continuum, cardinality, reals, cardinality of the reals
 
 open Nat Set
 
-open Cardinal
-
 namespace Cardinal
 
 variable {c : ℝ} {f g : ℕ → Bool} {n : ℕ}

@@ -47,7 +47,8 @@ the literature while the compact coherentification is often called the k-ificati
 
 public section
 
-open Set Set.Notation Topology
+open Set Topology
+open scoped Set.Notation
 
 /-! ### Compactly coherent spaces-/
 

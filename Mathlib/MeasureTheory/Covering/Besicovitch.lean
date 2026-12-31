@@ -96,9 +96,9 @@ balls is the desired almost everywhere covering.
 
 universe u
 
-open Metric Set Filter Fin MeasureTheory TopologicalSpace
+open Metric Set Filter Fin MeasureTheory
 
-open scoped Topology ENNReal MeasureTheory NNReal
+open scoped Topology ENNReal
 
 /-!
 ## Satellite configurations
@@ -131,7 +131,7 @@ structure Besicovitch.SatelliteConfig (X : Type*) [MetricSpace X] (N : ℕ) (τ 
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Besicovitch.SatelliteConfig.r`. -/
 @[positivity Besicovitch.SatelliteConfig.r _ _]
@@ -513,8 +513,6 @@ theorem exist_disjoint_covering_families {N : ℕ} {τ : ℝ} (hτ : 1 < τ)
 /-!
 ## The measurable Besicovitch covering theorem
 -/
-
-open scoped NNReal
 
 variable [SecondCountableTopology X] [MeasurableSpace X] [OpensMeasurableSpace X]
 

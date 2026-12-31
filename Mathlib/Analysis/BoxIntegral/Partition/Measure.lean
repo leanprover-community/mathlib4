@@ -29,7 +29,7 @@ rectangular box, measure
 
 open Set
 
-open scoped ENNReal BoxIntegral
+open scoped ENNReal
 
 variable {ι : Type*}
 
@@ -85,7 +85,7 @@ theorem Prepartition.measure_iUnion_toReal [Finite ι] {I : Box ι} (π : Prepar
 
 end BoxIntegral
 
-open BoxIntegral BoxIntegral.Box
+open scoped BoxIntegral
 
 namespace MeasureTheory
 

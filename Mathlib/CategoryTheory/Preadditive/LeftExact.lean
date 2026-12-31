@@ -28,8 +28,6 @@ preserves kernels. The dual result holds for right exact functors and cokernels.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 open CategoryTheory.Preadditive

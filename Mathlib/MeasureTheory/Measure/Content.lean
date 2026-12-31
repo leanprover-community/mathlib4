@@ -60,7 +60,8 @@ universe u v w
 
 open Set TopologicalSpace
 
-open NNReal ENNReal MeasureTheory
+open ENNReal
+open scoped NNReal
 
 namespace MeasureTheory
 

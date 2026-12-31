@@ -94,10 +94,10 @@ derivatives is the same as the one for differentiability statements, as explaine
 
 universe u v w
 
-open scoped Topology ENNReal NNReal
-open Filter Asymptotics Set
+open scoped Topology NNReal Asymptotics
+open Filter Set
 
-open ContinuousLinearMap (smulRight toSpanSingleton_inj toSpanSingleton)
+open ContinuousLinearMap (toSpanSingleton_inj toSpanSingleton)
 
 section TVS
 

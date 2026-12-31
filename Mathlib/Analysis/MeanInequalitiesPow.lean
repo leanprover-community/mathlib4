@@ -51,7 +51,8 @@ public section
 
 universe u v
 
-open Finset NNReal ENNReal
+open Finset
+open scoped NNReal
 
 variable {ι : Type u} (s : Finset ι)
 

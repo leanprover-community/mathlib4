@@ -28,7 +28,7 @@ field, its finite adèle ring is just defined to be the trivial ring.
 
 ## References
 
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -74,7 +74,7 @@ lemma HeightOneSpectrum.Support.finite (k : K) : (Support R k).Finite := by
 
 end IsDedekindDomain
 
-open Function Set IsDedekindDomain.HeightOneSpectrum
+open IsDedekindDomain.HeightOneSpectrum
 
 namespace IsDedekindDomain
 

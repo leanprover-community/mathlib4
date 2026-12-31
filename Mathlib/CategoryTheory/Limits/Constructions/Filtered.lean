@@ -26,7 +26,7 @@ We also deduce the dual statement by invoking the original statement in `Cᵒᵖ
 
 universe w v u
 
-open CategoryTheory Opposite
+open CategoryTheory
 
 variable {C : Type u} [Category.{v} C] {α : Type w}
 

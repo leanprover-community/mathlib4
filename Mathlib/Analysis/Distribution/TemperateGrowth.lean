@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 @[expose] public section
 
-open scoped Nat NNReal ContDiff
+open scoped Nat ContDiff
 
 open Asymptotics
 

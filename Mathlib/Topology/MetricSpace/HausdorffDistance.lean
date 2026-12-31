@@ -53,7 +53,8 @@ metric space, Hausdorff distance
 
 @[expose] public section
 
-open NNReal ENNReal Set Filter Pointwise Bornology
+open ENNReal Set Filter Bornology
+open scoped NNReal Pointwise
 
 open scoped Topology
 

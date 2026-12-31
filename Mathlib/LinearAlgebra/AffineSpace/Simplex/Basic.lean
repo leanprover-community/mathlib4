@@ -28,8 +28,7 @@ This file defines n-dimensional simplices in affine space.
 
 @[expose] public section
 
-open Finset Function Module
-open scoped Affine
+open Finset Function
 
 namespace Affine
 

@@ -29,11 +29,11 @@ finite integral
 
 @[expose] public section
 
-open ENNReal MeasureTheory NNReal
+open NNReal
 
 open scoped Topology
 
-open Set Filter TopologicalSpace ENNReal MeasureTheory
+open Set Filter ENNReal MeasureTheory
 
 variable {α β E ε ε' ε'' : Type*} {m : MeasurableSpace α} {μ ν : Measure α}
 variable [NormedAddCommGroup β] [NormedAddCommGroup E] [ENorm ε] [ENorm ε']

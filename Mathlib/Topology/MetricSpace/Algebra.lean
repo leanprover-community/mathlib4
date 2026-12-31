@@ -28,8 +28,8 @@ be an intermediate typeclass for uniform spaces, but the algebraic hierarchy the
 
 @[expose] public section
 
-open NNReal Filter Set
-open scoped Topology Uniformity
+open Filter Set
+open scoped Topology NNReal
 
 variable (α β : Type*) [PseudoMetricSpace α] [PseudoMetricSpace β]
 

@@ -45,7 +45,7 @@ The following notations are scoped to the `Cardinal` namespace.
 
 assert_not_exists Field Finsupp Module Cardinal.mul_eq_self
 
-open Function Set Cardinal Equiv Order Ordinal
+open Set Cardinal Order Ordinal
 
 universe u v w
 

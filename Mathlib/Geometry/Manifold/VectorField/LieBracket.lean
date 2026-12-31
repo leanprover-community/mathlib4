@@ -25,7 +25,7 @@ The main results are the following:
 
 public section
 
-open Set Function Filter NormedSpace
+open Set Function Filter
 open scoped Topology Manifold ContDiff
 
 /- We work in the `VectorField` namespace because pullbacks, Lie brackets, and so on, are notions

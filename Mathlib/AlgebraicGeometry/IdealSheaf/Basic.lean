@@ -506,7 +506,7 @@ end IsAffine
 
 section ofIsClosed
 
-open _root_.PrimeSpectrum TopologicalSpace
+open _root_.PrimeSpectrum
 
 /-- The radical of an ideal sheaf. -/
 @[simps! ideal]

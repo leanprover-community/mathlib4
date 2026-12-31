@@ -31,7 +31,7 @@ the weak topology.
 
 ## References
 
-* {cite "conway1990"}[Conway, John B., A course in functional analysis]
+* {cite "conway1990"}[J. B. Conway, _A course in functional analysis_]
 
 ## Tags
 
@@ -40,7 +40,7 @@ double dual, inclusion, isometry, embedding, weak-star topology
 
 @[expose] public section
 
-open Topology Bornology WeakDual
+open Topology Bornology
 
 universe u v
 

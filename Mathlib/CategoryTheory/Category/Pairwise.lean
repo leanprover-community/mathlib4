@@ -31,8 +31,6 @@ and show that `iSup U` provides a colimit cocone over this functor.
 
 universe v u
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory

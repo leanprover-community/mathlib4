@@ -34,7 +34,7 @@ assert_not_exists Finset
 
 open scoped NNReal
 
-open Multiplicative WithZero
+open WithZero
 
 namespace WithZeroMulInt
 

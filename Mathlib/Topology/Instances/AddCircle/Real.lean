@@ -17,7 +17,7 @@ Results specific to the additive circle over `ℝ`.
 
 @[expose] public section
 
-open AddCommGroup Set Function AddSubgroup
+open AddSubgroup
 
 namespace AddCircle
 

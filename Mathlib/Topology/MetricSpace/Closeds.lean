@@ -25,7 +25,8 @@ always finite in this context.
 
 public section
 
-open Set Function TopologicalSpace Filter ENNReal Metric
+open Set TopologicalSpace Filter Metric
+open scoped ENNReal
 
 open scoped Topology
 

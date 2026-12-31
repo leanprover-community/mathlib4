@@ -17,8 +17,6 @@ We construct equalizers and coequalizers in the opposite categories.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
 open CategoryTheory.Functor
 
 open Opposite

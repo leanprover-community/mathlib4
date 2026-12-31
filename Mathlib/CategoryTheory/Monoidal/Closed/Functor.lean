@@ -36,7 +36,7 @@ Frobenius reciprocity, Cartesian closed functor
 
 namespace CategoryTheory
 
-open Category MonoidalClosed MonoidalCategory CartesianMonoidalCategory TwoSquare
+open MonoidalClosed MonoidalCategory CartesianMonoidalCategory
 
 universe v u u'
 

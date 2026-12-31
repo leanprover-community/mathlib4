@@ -30,7 +30,7 @@ preserved by the functor `(X × -)`.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -65,7 +65,7 @@ noncomputable def isLimitConstCone : IsLimit (constCone J X) where
   fac s j := by
     dsimp
     rw [comp_id]
-    exact constant_of_preserves_morphisms _
+    exact isConst_of_preserves_morphisms _
       (fun _ _ f ↦ by simpa using s.w f) _ _
   uniq s m hm := by simpa using hm (Classical.arbitrary _)
 
@@ -76,7 +76,7 @@ noncomputable def isColimitConstCocone : IsColimit (constCocone J X) where
   fac s j := by
     dsimp
     rw [id_comp]
-    exact constant_of_preserves_morphisms _
+    exact isConst_of_preserves_morphisms _
       (fun _ _ f ↦ by simpa using (s.w f).symm) _ _
   uniq s m hm := by simpa using hm (Classical.arbitrary _)
 

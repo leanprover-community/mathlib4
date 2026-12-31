@@ -86,7 +86,7 @@ function on the real line whose first `n` derivatives are integrable: `𝓕 f u`
 
 @[expose] public section
 
-open Real Complex MeasureTheory Filter TopologicalSpace
+open Real Complex MeasureTheory Filter
 
 open scoped FourierTransform Topology ContDiff
 

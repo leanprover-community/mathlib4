@@ -46,8 +46,6 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice Monoid
 
-open Multiset Subtype Function
-
 universe u
 
 variable {α : Type*} {β : Type*}
@@ -436,8 +434,6 @@ end Filter
 /-! ### range -/
 
 section Range
-
-open Nat
 
 variable {n m : ℕ}
 

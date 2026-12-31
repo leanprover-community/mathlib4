@@ -45,7 +45,7 @@ in `Mathlib/Algebra/Polynomial/Taylor.lean`.
 
 namespace Polynomial
 
-open Nat Polynomial
+open Nat
 
 open Function
 
@@ -201,7 +201,7 @@ theorem natDegree_hasseDeriv [HasUniqueDiv R] (p : R[X]) (n : ℕ) :
 
 section
 
-open AddMonoidHom Finset.Nat
+open AddMonoidHom
 
 open Finset (antidiagonal mem_antidiagonal)
 

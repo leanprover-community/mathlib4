@@ -38,7 +38,7 @@ assert_not_exists Cardinal
 
 universe u
 
-open CategoryTheory Limits
+open CategoryTheory
 
 namespace AddCommGrpCat
 

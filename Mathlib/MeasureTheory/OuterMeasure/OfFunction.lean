@@ -40,7 +40,7 @@ outer measure, Carathéodory-measurable, Carathéodory's criterion
 assert_not_exists Module.Basis
 
 open Set Function CompleteLattice
-open scoped NNReal Topology ENNReal
+open scoped ENNReal
 
 namespace MeasureTheory
 namespace OuterMeasure

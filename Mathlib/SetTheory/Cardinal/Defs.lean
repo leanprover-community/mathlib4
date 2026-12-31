@@ -56,8 +56,6 @@ Cantor's theorem, König's theorem, Konig's theorem
 
 assert_not_exists Monoid
 
-open List
-
 universe u v w v' w'
 
 variable {α β : Type u}

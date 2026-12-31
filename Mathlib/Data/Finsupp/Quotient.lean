@@ -14,7 +14,7 @@ public import Mathlib.Data.Set.Finite.Lattice
 
 @[expose] public section
 
-open Finset Function
+open Finset
 
 variable {α β : Type*}
 

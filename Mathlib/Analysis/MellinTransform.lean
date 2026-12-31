@@ -26,7 +26,7 @@ differentiable in a suitable vertical strip.
 
 @[expose] public section
 
-open MeasureTheory Set Filter Asymptotics TopologicalSpace
+open MeasureTheory Set Filter Asymptotics
 
 open Real
 
@@ -365,8 +365,7 @@ theorem mellin_hasDerivAt_of_isBigO_rpow [NormedSpace ℂ E] {a b : ℝ}
     simp_rw [bound, add_mul, mul_assoc]
     suffices ∀ {j : ℝ}, b < j → j < a →
         IntegrableOn (fun t : ℝ => t ^ (j - 1) * (|log t| * ‖f t‖)) (Ioi 0) volume by
-      refine Integrable.add (this ?_ ?_) (this ?_ ?_)
-      all_goals linarith
+      fun_prop (disch := linarith)
     intro j hj hj'
     obtain ⟨w, hw1, hw2⟩ := exists_between hj
     obtain ⟨w', hw1', hw2'⟩ := exists_between hj'

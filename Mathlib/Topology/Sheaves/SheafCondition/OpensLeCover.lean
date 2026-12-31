@@ -37,7 +37,7 @@ like `pairwise_intersections` and `equalizer_products`.
 
 universe w
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopologicalSpace.Opens Opposite
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 namespace TopCat
 

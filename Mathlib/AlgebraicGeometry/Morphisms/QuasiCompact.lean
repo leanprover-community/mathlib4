@@ -19,11 +19,9 @@ It suffices to check that preimages of affine open sets are compact
 
 public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
-
-open scoped AlgebraicGeometry
 
 namespace AlgebraicGeometry
 

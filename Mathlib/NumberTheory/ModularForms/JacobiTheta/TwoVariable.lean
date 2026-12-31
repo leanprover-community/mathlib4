@@ -31,7 +31,7 @@ of even Dirichlet characters, and that of `θ'` will do the same for odd Dirichl
 
 @[expose] public section
 
-open Complex Real Asymptotics Filter Topology
+open Complex Real Asymptotics Filter
 
 open scoped ComplexConjugate
 

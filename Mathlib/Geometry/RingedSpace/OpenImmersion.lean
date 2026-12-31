@@ -516,8 +516,6 @@ noncomputable def isoOfRangeEq [IsOpenImmersion g] (e : Set.range f.base = Set.r
 
 end Pullback
 
-open CategoryTheory.Limits.WalkingCospan
-
 section ToSheafedSpace
 
 variable {X : PresheafedSpace C} (Y : SheafedSpace C)

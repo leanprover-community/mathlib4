@@ -22,7 +22,7 @@ of sheafification, which follows easily from the content in this file.
 
 namespace CategoryTheory.GrothendieckTopology
 
-open CategoryTheory Limits Opposite CategoryTheory.Functor
+open Limits Opposite CategoryTheory.Functor
 
 universe v u
 

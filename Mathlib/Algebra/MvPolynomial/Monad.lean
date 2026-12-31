@@ -20,8 +20,6 @@ TODO: move these results to other places, and deprecate this file.
 
 namespace MvPolynomial
 
-open Finsupp
-
 variable {σ : Type*} {τ : Type*}
 variable {R S T : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring T]
 

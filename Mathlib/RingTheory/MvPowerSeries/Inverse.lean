@@ -42,8 +42,6 @@ open Finset (antidiagonal mem_antidiagonal)
 
 namespace MvPowerSeries
 
-open Finsupp
-
 variable {σ R : Type*}
 
 section Ring
@@ -185,8 +183,6 @@ theorem map.isLocalHom : IsLocalHom (map (σ := σ) f) :=
 end IsLocalRing
 
 section Field
-
-open MvPowerSeries
 
 variable {k : Type*} [Field k]
 

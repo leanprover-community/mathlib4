@@ -34,7 +34,7 @@ namespace CategoryTheory
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
-open Localization Limits ZeroObject DerivedCategory Pretriangulated
+open Localization DerivedCategory
 
 namespace HasExt
 

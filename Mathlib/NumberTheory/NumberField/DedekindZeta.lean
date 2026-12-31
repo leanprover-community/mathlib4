@@ -34,7 +34,7 @@ Generalize the construction of the Dedekind zeta function.
 
 variable (K : Type*) [Field K] [NumberField K]
 
-open Filter Ideal NumberField.InfinitePlace NumberField.Units nonZeroDivisors
+open Filter Ideal NumberField.InfinitePlace NumberField.Units
 
 open scoped Topology
 

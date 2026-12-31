@@ -19,7 +19,7 @@ asserts the existence of some `P.factorThru f : X ⟶ (P : C)` making the obviou
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {X Y Z : C}
 

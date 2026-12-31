@@ -33,7 +33,7 @@ public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 
 section
 
-open DirectSum TensorProduct
+open TensorProduct
 
 open LinearMap
 

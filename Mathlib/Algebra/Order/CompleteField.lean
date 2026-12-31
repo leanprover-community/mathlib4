@@ -45,7 +45,7 @@ reals, conditionally complete, ordered field, uniqueness
 
 variable {α β γ : Type*}
 
-open Function Rat Set
+open Rat Set
 
 open scoped Pointwise
 
@@ -296,8 +296,6 @@ theorem inducedOrderRingIso_symm : (inducedOrderRingIso β γ).symm = inducedOrd
 @[simp]
 theorem inducedOrderRingIso_self : inducedOrderRingIso β β = OrderRingIso.refl β :=
   OrderRingIso.ext inducedMap_self
-
-open OrderRingIso
 
 /-- There is a unique ordered ring homomorphism from an archimedean linear ordered field to a
 conditionally complete linear ordered field. -/

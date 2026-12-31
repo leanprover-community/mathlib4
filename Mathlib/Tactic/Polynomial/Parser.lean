@@ -21,7 +21,7 @@ public import Mathlib.Tactic.Polynomial.Core
 
 public meta section
 
-open Lean Meta Qq
+open Lean Qq
 
 namespace Mathlib.Tactic.Polynomial
 

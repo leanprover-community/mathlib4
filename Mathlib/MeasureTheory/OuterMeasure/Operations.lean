@@ -30,7 +30,7 @@ outer measure
 @[expose] public section
 
 open Set Function
-open scoped NNReal Topology ENNReal
+open scoped ENNReal
 
 namespace MeasureTheory
 namespace OuterMeasure

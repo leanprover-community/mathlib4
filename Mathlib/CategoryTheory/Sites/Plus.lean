@@ -20,8 +20,6 @@ See {url}`https://stacks.math.columbia.edu/tag/00W1` for details.
 
 namespace CategoryTheory.GrothendieckTopology
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 open Opposite

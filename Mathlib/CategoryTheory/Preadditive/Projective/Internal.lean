@@ -25,7 +25,7 @@ the solid theory (see the lecture series on analytic stacks:
 
 universe u
 
-open CategoryTheory MonoidalCategory MonoidalClosed Limits Functor
+open CategoryTheory MonoidalClosed Functor
 
 namespace CategoryTheory
 

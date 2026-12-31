@@ -78,7 +78,7 @@ of Faa di Bruno formula to identify the sums that show up.
 
 @[expose] public section
 
-open Set Fin Filter Function
+open Set Fin Function
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

@@ -57,12 +57,6 @@ open scoped Topology
 
 open Filter
 
-open ContinuousLinearMap (fst snd smulRight ker_prod)
-
-open ContinuousLinearEquiv (ofBijective)
-
-open LinearMap (ker range)
-
 /-!
 ### General version
 

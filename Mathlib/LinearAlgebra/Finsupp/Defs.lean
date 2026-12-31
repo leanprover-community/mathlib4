@@ -27,7 +27,8 @@ In this file we define `LinearMap` versions of various maps:
 
 ## References
 
-* {cite "Lorenz2008"}[F. Lorenz, _Algebra_]
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+  Topics_]
 
 ## Tags
 
@@ -38,7 +39,7 @@ function with finite support, module, linear algebra
 
 assert_not_exists Submodule
 
-open Set LinearMap
+open LinearMap
 
 namespace Finsupp
 
@@ -314,8 +315,6 @@ end Finsupp
 
 variable {R : Type*} {M : Type*} {N : Type*}
 variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
-
-open Finsupp
 
 section
 

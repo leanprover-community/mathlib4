@@ -23,7 +23,7 @@ universe w v' v u' u
 
 namespace CategoryTheory
 
-open Limits Opposite
+open Limits
 
 variable {C : Type u} [Category.{v} C] {κ : Cardinal.{w}} [Fact κ.IsRegular]
 

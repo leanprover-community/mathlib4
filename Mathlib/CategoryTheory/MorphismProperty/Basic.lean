@@ -25,8 +25,6 @@ The following meta-property is defined
 
 universe w v v' u u'
 
-open CategoryTheory Opposite
-
 namespace CategoryTheory
 
 /-- A `MorphismProperty C` is a class of morphisms between objects in `C`. -/

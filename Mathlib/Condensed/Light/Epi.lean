@@ -25,7 +25,7 @@ public section
 
 universe v u w u' v'
 
-open CategoryTheory Sheaf Limits GrothendieckTopology
+open CategoryTheory Sheaf Limits
 
 namespace LightCondensed
 

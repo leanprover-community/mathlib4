@@ -35,7 +35,8 @@ a few of which rely on the fact that subtraction is continuous.
 
 @[expose] public section
 
-open Filter Set TopologicalSpace Topology
+open Filter Set
+open scoped Topology
 
 variable {ι : Sort*} {n : ℕ}
 
@@ -48,7 +49,7 @@ section coe
 lemma isOpen_Ico_zero {x : NNReal} : IsOpen (Set.Ico 0 x) :=
   Ico_bot (a := x) ▸ isOpen_Iio
 
-open Filter Finset
+open Finset
 
 @[fun_prop]
 theorem _root_.continuous_real_toNNReal : Continuous Real.toNNReal :=

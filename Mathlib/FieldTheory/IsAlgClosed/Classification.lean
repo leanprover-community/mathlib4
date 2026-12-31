@@ -30,8 +30,6 @@ This file contains results related to classifying algebraically closed fields.
 
 universe u v w
 
-open scoped Cardinal Polynomial
-
 open Cardinal
 
 namespace IsAlgClosed

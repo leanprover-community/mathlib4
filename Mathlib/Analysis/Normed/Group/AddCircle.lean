@@ -26,7 +26,7 @@ We define the normed group structure on `AddCircle p`, for `p : ℝ`. For exampl
 
 public section
 
-open Metric QuotientAddGroup Set
+open QuotientAddGroup Set
 
 open Int hiding mem_zmultiples_iff
 

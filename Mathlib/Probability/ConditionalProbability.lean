@@ -58,7 +58,8 @@ conditional, conditioned, bayes
 
 @[expose] public section
 
-open ENNReal MeasureTheory MeasureTheory.Measure MeasurableSpace Set
+open MeasureTheory MeasureTheory.Measure Set
+open scoped ENNReal
 
 variable {Ω Ω' α : Type*} {m : MeasurableSpace Ω} {m' : MeasurableSpace Ω'} {μ : Measure Ω}
   {s t : Set Ω}

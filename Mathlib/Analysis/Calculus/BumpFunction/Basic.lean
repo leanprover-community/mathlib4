@@ -52,7 +52,7 @@ smooth function, smooth bump function
 @[expose] public section
 
 open Function Set Filter
-open scoped Topology Filter ContDiff
+open scoped Topology ContDiff
 
 variable {E X : Type*}
 

@@ -48,7 +48,8 @@ Gδ set, residual set, nowhere dense set, meagre set
 
 assert_not_exists UniformSpace
 
-open Topology TopologicalSpace Filter Set
+open Filter Set
+open scoped Topology
 
 variable {X Y ι : Type*} {ι' : Sort*}
 
@@ -184,7 +185,6 @@ theorem mem_residual_iff {s : Set X} :
 end residual
 
 section IsMeagre
-open Function TopologicalSpace Set
 variable [TopologicalSpace X]
 
 /-- A set is called *nowhere dense* iff its closure has empty interior. -/

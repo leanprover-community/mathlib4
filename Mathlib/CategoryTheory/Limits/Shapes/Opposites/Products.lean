@@ -19,10 +19,6 @@ We construct products and coproducts in the opposite categories.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
-open CategoryTheory.Functor
-
 open Opposite
 
 namespace CategoryTheory.Limits

@@ -21,7 +21,7 @@ the limit of the parallel pair `f,0`, as well as the dual result.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C] [HasZeroMorphisms C]
 variable {D : Type u₂} [Category.{v₂} D] [HasZeroMorphisms D]

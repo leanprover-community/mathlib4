@@ -29,7 +29,7 @@ morphism of finite presentation is étale.
 
 public section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open CategoryTheory Limits
 
 universe u
 

@@ -15,7 +15,7 @@ public import Mathlib.Topology.Instances.TrivSqZeroExt
 This file contains results about `NormedSpace.exp` for `TrivSqZeroExt`.
 
 It also contains a definition of the $`ℓ^1` norm,
-which defines $`\|r + m\| \coloneqq \|r\| + \|m\|`.
+which defines $`\|r + m\| := \|r\| + \|m\|`.
 This is not a particularly canonical choice of definition,
 but it is sufficient to provide a `NormedAlgebra` instance,
 and thus enables `NormedSpace.exp_add_of_commute` to be used on `TrivSqZeroExt`.

@@ -20,8 +20,6 @@ If a category has binary products and weak equalizers, then it has weak pullback
 
 universe u v w
 
-open CategoryTheory
-
 variable {C : Type*} [Category* C]
 
 namespace CategoryTheory.Limits

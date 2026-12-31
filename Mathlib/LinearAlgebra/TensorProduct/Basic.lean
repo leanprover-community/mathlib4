@@ -376,10 +376,6 @@ variable [Module R M] [Module R N] [Module R P]
 
 namespace TensorProduct
 
-open TensorProduct
-
-open LinearMap
-
 variable (R) in
 /-- Auxiliary function to defining negation multiplication on tensor product. -/
 def Neg.aux : M ⊗[R] N →ₗ[R] M ⊗[R] N :=

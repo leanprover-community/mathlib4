@@ -27,7 +27,7 @@ This contribution was created as part of the AIM workshop
 
 universe u
 
-open CategoryTheory Comonad ModuleCat Limits MonoidalCategory
+open CategoryTheory ModuleCat Limits MonoidalCategory
 
 variable {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B}
 

@@ -28,7 +28,7 @@ The dual is also given.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Functor
+open CategoryTheory.Functor
 
 namespace CategoryTheory.Limits
 

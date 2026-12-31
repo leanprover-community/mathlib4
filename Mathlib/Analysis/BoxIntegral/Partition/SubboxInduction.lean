@@ -137,7 +137,7 @@ end Box
 
 namespace Prepartition
 
-open TaggedPrepartition Finset Function
+open TaggedPrepartition Finset
 
 /--
 Given a box `I` in `ℝⁿ`, a function `r : ℝⁿ → (0, ∞)`, and a prepartition `π` of `I`, there

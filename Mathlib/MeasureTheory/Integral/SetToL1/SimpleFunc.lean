@@ -18,7 +18,8 @@ the continuous linear map `L1.SimpleFunc.setToL1SCLM`.
 
 @[expose] public section
 
-open Set ENNReal
+open Set
+open scoped ENNReal
 
 namespace MeasureTheory
 

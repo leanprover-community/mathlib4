@@ -97,11 +97,11 @@ vector bundle, local frame, smoothness
 -/
 
 @[expose] public section
-open Bundle Filter Function Module
+open Bundle Filter Module
 
 open scoped Topology
 
-open scoped Bundle Manifold ContDiff
+open scoped Manifold ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

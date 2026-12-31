@@ -39,7 +39,7 @@ open scoped Finset
 
 @[expose] public section
 
-open Filter Real Set
+open Filter Real
 
 namespace ValueDistribution
 

@@ -87,8 +87,6 @@ noncomputable def ε :
 lemma ε_one : ε k G 1 = .single PUnit.unit 1 := by
   simp [← toLinearMap_apply, types_tensorUnit_def]
 
-open scoped MonoidalCategory
-
 variable (k G) in
 /-- The unit of the linearize functor. -/
 @[simps toLinearMap]
@@ -106,8 +104,6 @@ variable (k G) in
 lemma η_ε : (η k G).comp (ε k G) = .id _ := by ext; simp
 
 section comm
-
-open scoped MonoidalCategory
 
 variable {k : Type u} [CommSemiring k] [Module k V] [Module k W] {σ : Representation k G V}
   {ρ : Representation k G W}
@@ -242,7 +238,6 @@ noncomputable def linearizeTrivialIso (X : Type w) :
     (linearize k G (.trivial _ X)).Equiv (trivial k G k[X]) :=
   .mk (.refl ..) fun g ↦ by erw [linearizeTrivial_def, LinearMap.comp_id]
 
-open CategoryTheory
 lemma linearizeTrivialIso_apply {X : Type w} (f : k[(Action.trivial _ X).V]) :
     linearizeTrivialIso k G X f = f := rfl
 

@@ -58,7 +58,8 @@ variable {𝕜 E F G : Type*}
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-open NNReal Filter ENNReal Set Asymptotics
+open Filter Set Asymptotics
+open scoped NNReal ENNReal
 
 open scoped Topology Pointwise
 

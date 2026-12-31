@@ -42,7 +42,7 @@ formula).
 
 open Filter Set MeasureTheory
 
-open scoped Nat ENNReal Topology Real
+open scoped Nat ENNReal Topology
 
 namespace Real
 

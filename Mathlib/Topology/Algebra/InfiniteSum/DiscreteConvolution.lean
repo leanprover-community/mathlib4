@@ -68,8 +68,6 @@ Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` 
 
 @[expose] public section
 
-open scoped BigOperators
-
 section
 
 namespace DiscreteConvolution

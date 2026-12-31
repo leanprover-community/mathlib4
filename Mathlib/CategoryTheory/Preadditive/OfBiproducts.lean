@@ -19,8 +19,6 @@ of commutative monoids.
 
 universe v u
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory.SemiadditiveOfBinaryBiproducts

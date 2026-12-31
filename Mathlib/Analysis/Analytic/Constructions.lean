@@ -25,7 +25,7 @@ We show that the following are analytic:
 @[expose] public section
 
 open scoped Topology Ring
-open Filter Asymptotics ENNReal NNReal
+open Filter Asymptotics ENNReal
 
 variable {α : Type*}
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

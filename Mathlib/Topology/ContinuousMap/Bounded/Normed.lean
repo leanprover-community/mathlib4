@@ -22,7 +22,7 @@ pointwise operations and checking that they are compatible with the uniform dist
 
 assert_not_exists CStarRing
 
-open NNReal Set Function
+open NNReal Function
 
 universe u v w
 

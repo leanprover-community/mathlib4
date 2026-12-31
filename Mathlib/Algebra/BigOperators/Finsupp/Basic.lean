@@ -22,7 +22,7 @@ This file contains theorems relevant to big operators in finitely supported func
 
 assert_not_exists Field
 
-open Finset Function
+open Finset
 
 variable {α ι γ A B C : Type*} [AddCommMonoid A] [AddCommMonoid B] [AddCommMonoid C]
 variable {t : ι → A → C}

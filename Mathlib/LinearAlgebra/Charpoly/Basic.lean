@@ -24,8 +24,6 @@ in any basis is in `LinearAlgebra/Charpoly/ToMatrix`.
 
 universe u v w
 
-open Matrix Polynomial
-
 open Module.Free Polynomial Matrix
 
 namespace LinearMap

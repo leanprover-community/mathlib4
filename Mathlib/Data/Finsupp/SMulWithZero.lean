@@ -34,8 +34,6 @@ public section
 
 assert_not_exists Module
 
-open Finset Function
-
 variable {α M N R S : Type*}
 
 namespace Finsupp

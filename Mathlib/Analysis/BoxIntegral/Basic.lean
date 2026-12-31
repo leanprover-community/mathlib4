@@ -54,9 +54,9 @@ integral
 
 @[expose] public section
 
-open scoped Topology NNReal Filter Uniformity BoxIntegral
+open scoped Topology NNReal Uniformity
 
-open Set Finset Function Filter Metric BoxIntegral.IntegrationParams
+open Set Finset Filter Metric BoxIntegral.IntegrationParams
 
 namespace BoxIntegral
 
@@ -628,13 +628,11 @@ noncomputable def toBoxAdditive (h : Integrable I l f vol) : ι →ᵇᵃ[I] F w
 
 end Integrable
 
-open MeasureTheory
-
 /-!
 ### Integrability conditions
 -/
 
-open Prepartition EMetric ENNReal BoxAdditiveMap Finset Metric TaggedPrepartition
+open Prepartition ENNReal BoxAdditiveMap
 
 variable (l)
 

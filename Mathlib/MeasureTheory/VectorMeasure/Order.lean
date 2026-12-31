@@ -28,14 +28,12 @@ and the conversion of nonnegative or nonpositive parts of signed measures to ord
 
 public section
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 open scoped Function -- required for scoped `on` notation
 namespace MeasureTheory
 
 variable {α β : Type*} {m : MeasurableSpace α}
-
-open Set
 
 namespace VectorMeasure
 
@@ -241,8 +239,6 @@ end VectorMeasure
 namespace SignedMeasure
 
 open VectorMeasure
-
-open MeasureTheory
 
 /-- The underlying function for `SignedMeasure.toMeasureOfZeroLE`. -/
 noncomputable def toMeasureOfZeroLE' (s : SignedMeasure α) (i : Set α) (hi : 0 ≤[i] s) (j : Set α)

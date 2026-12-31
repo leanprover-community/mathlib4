@@ -50,7 +50,7 @@ The vertical maps in the above diagrams are also normed group homs constructed i
 
 @[expose] public section
 
-open Set NormedAddGroupHom UniformSpace
+open NormedAddGroupHom UniformSpace
 
 section Completion
 

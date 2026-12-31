@@ -28,7 +28,7 @@ coefficients.
 
 @[expose] public section
 
-open Finset Function
+open Finset
 
 variable {Γ Γ' R S U V α : Type*}
 

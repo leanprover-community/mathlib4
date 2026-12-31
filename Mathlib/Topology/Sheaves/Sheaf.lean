@@ -29,7 +29,7 @@ presheaves, and the fully faithful functor `Sheaf.forget : TopCat.Sheaf C X ⥤ 
 
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalSpace.Opens
+open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace TopCat
 

@@ -32,8 +32,6 @@ universe v v₁ u u₁ u₂
 
 namespace CategoryTheory.Limits
 
-open WalkingPair
-
 variable {C : Type u} [Category.{v} C] {X Y : C}
 
 to_dual_name_hint Prod Coprod, Mono Epi

@@ -35,7 +35,8 @@ We also register continuous linear equiv versions of these correspondences, in
 
 suppress_compilation
 
-open Finset ContinuousMultilinearMap Fin Function
+open ContinuousMultilinearMap Fin Function
+open scoped Finset
 
 /-!
 ### Type variables

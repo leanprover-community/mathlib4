@@ -15,10 +15,6 @@ public import Mathlib.Topology.ContinuousMap.Star
 
 @[expose] public section
 
-open BoundedContinuousFunction
-
-open Set
-
 universe u v w
 
 variable {X : Type u} {β : Type v}

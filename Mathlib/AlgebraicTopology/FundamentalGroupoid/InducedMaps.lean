@@ -26,7 +26,7 @@ public import Mathlib.Topology.Homotopy.Equiv
 universe u v
 
 open FundamentalGroupoid CategoryTheory FundamentalGroupoidFunctor
-open scoped FundamentalGroupoid unitInterval
+open scoped unitInterval
 
 /--
 Let `F` be a homotopy between two continuous maps `f g : C(X, Y)`.
@@ -53,9 +53,6 @@ theorem Path.Homotopic.map_trans_evalAt {X Y : Type*} [TopologicalSpace X] [Topo
   all_goals aesop (add simp Path.trans_apply)
 
 namespace FundamentalGroupoidFunctor
-
-open CategoryTheory
-open scoped FundamentalGroupoid ContinuousMap
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {f g : C(X, Y)}

@@ -41,9 +41,9 @@ import Mathlib.Probability.Independence.Integration
 
 @[expose] public section
 
-open MeasureTheory Filter Finset Real
+open MeasureTheory Finset Real
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal
+open scoped ProbabilityTheory ENNReal
 
 namespace ProbabilityTheory
 

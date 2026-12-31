@@ -50,8 +50,6 @@ of products.
 
 namespace ContinuousMap
 
-open ContinuousMap
-
 section Pi
 
 variable {I A : Type*} {X : I → Type*} [∀ i, TopologicalSpace (X i)] [TopologicalSpace A]

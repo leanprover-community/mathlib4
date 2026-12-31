@@ -28,8 +28,6 @@ We provide the following results:
 
 universe v u v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
@@ -128,7 +126,7 @@ section ZeroObject
 
 variable [HasZeroObject C] [HasZeroObject D]
 
-open ZeroObject
+open scoped ZeroObject
 
 variable [HasZeroMorphisms C] [HasZeroMorphisms D] (F : C ⥤ D)
 

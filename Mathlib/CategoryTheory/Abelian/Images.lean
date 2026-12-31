@@ -27,8 +27,6 @@ is always an isomorphism is an abelian category.
 
 universe v u
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory.Abelian

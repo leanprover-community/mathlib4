@@ -20,7 +20,7 @@ is holomorphic.
 
 @[expose] public section
 
-open Set MeasureTheory Metric Function
+open Set Metric Function
 
 open scoped Interval Real
 

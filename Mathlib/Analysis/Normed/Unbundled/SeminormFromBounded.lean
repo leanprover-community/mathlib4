@@ -45,8 +45,6 @@ seminormFromBounded, RingSeminorm, Nonarchimedean
 
 @[expose] public section
 
-open scoped Topology NNReal
-
 variable {R : Type _} [CommRing R] (f : R → ℝ) {c : ℝ}
 
 section seminormFromBounded

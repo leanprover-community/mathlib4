@@ -27,7 +27,7 @@ Currently, we prove only a few basic lemmas needed to prove Ptolemy's inequality
 
 @[expose] public section
 
-open Metric Function AffineMap Set
+open Metric Function AffineMap
 open scoped Topology
 
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
