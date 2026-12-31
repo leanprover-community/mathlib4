@@ -251,4 +251,4 @@ theorem isSumSq_iff_eq_sum_mul_self [AddCommMonoid R] [Mul R] {a : R} :
 
 theorem isSumSq_iff_eq_sum_sq [AddCommMonoid R] [Monoid R] {a : R} :
     IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x ^ 2).sum := by
-  simpa  [sq] using isSumSq_iff_eq_sum_mul_self
+  simpa [sq] using isSumSq_iff_eq_sum_mul_self
