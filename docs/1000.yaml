@@ -3464,6 +3464,9 @@ Q6471668:
 
 Q6481192:
   title: Lambek–Moser theorem
+  url: https://github.com/sysmemz/lambek-moser-lean/blob/0c56ea0996bcfe6a3e11a3ea4fe32265c1bcf18f/LambekMoser/Basic.lean#L61
+  authors: sysmemz
+  date: 2026-12-31
 
 Q6484331:
   title: Landau prime ideal theorem
