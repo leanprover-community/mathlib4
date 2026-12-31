@@ -18,7 +18,7 @@ In this file we define `Filter.cocardinal hc`: the filter of sets with cardinali
 
 @[expose] public section
 
-open Set Filter Cardinal
+open Set Cardinal
 
 universe u
 variable {α : Type u} {c : Cardinal.{u}} {hreg : c.IsRegular}

@@ -33,8 +33,6 @@ topologies.
 
 universe u v
 
-open Order Topology
-
 namespace Ordinal
 
 variable {s : Set Ordinal.{u}} {a : Ordinal.{u}}

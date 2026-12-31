@@ -15,8 +15,6 @@ public section
 
 variable {α β : Type*}
 
-open Equiv Equiv.Perm Function
-
 namespace Set
 
 /-! ## Congruence lemmas for monotonicity and antitonicity -/
@@ -101,8 +99,6 @@ lemma antitoneOn_insert_iff {a : α} :
 end Mono
 
 end Set
-
-open Function
 
 /-! ## Monotone -/
 

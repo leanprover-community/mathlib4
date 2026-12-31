@@ -87,8 +87,6 @@ end ConformalIntoComplexNormed
 
 section ConformalIntoComplexPlane
 
-open ContinuousLinearMap
-
 variable {g : ℂ →L[ℝ] ℂ}
 
 theorem IsConformalMap.is_complex_or_conj_linear (h : IsConformalMap g) :
@@ -169,8 +167,6 @@ end Conformality
 -/
 
 section CauchyRiemann
-
-open Complex
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]

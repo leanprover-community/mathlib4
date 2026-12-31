@@ -23,7 +23,7 @@ universe u
 
 namespace Function
 
-open Matrix (vecCons vecHead vecTail vecEmpty)
+open Matrix (vecCons vecHead vecTail)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The type of `n`-ary functions `p 0 → p 1 → ... → p (n - 1) → τ`. -/

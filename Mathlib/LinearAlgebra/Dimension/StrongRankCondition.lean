@@ -52,7 +52,7 @@ universe u v w w'
 variable {R : Type u} {S : Type*} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
 variable {ι : Type w} {ι' : Type w'}
 
-open Cardinal Basis Submodule Function Set Module
+open Cardinal Submodule Function Set Module
 
 section InvariantBasisNumber
 
@@ -167,7 +167,7 @@ section StrongRankCondition
 
 variable [StrongRankCondition R]
 
-open Submodule Finsupp
+open Finsupp
 
 -- An auxiliary lemma for `linearIndependent_le_span'`,
 -- with the additional assumption that the linearly independent family is finite.

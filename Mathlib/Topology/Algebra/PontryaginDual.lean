@@ -24,7 +24,6 @@ isomorphic to its double dual.
 
 @[expose] public section
 
-open scoped Pointwise
 open Real
 
 variable (A B C G H : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup G] [Group H]
@@ -126,7 +125,7 @@ theorem map_comp (g : B →ₜ* C) (f : A →ₜ* B) :
 nonrec theorem map_mul (f g : A →ₜ* G) : map (f * g) = map f * map g :=
   ContinuousMonoidHom.ext fun x => PontryaginDual.ext fun y => map_mul x (f y) (g y)
 
-variable (A B C G)
+variable (A G)
 
 /-- `ContinuousMonoidHom.dual` as a `ContinuousMonoidHom`. -/
 def mapHom [LocallyCompactSpace G] :

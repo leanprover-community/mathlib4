@@ -58,12 +58,12 @@ multiple of a single monomial. If `p` maps to zero, then `r (1, 1) = 0` because 
 
 ## References
 
-* {cite "serre1973"}[J.-P. Serre, _A Course in Arithmetic_], VII.3.2.
+* {cite "serre1973"}[J.-P. Serre, _A Course in Arithmetic_], VII.3.2
 -/
 
 public noncomputable section
 
-open UpperHalfPlane ModularForm ModularFormClass EisensteinSeries
+open UpperHalfPlane EisensteinSeries
 
 open scoped MatrixGroups
 

@@ -27,7 +27,7 @@ public section
 
 open Asymptotics ContinuousLinearMap
 
-open scoped Ring Topology
+open scoped Topology
 
 section
 
@@ -601,7 +601,8 @@ section AlgebraInverse
 
 variable {R : Type*} [NormedRing R] [HasSummableGeomSeries R] [NormedAlgebra 𝕜 R]
 
-open NormedRing ContinuousLinearMap Ring
+open NormedRing
+open scoped Ring
 
 /--
 At an invertible element `x` of a normed algebra `R`, the Fréchet derivative of the inversion
@@ -671,8 +672,6 @@ counterparts in commutative fields involve simpler expressions, and are given in
 section DivisionRingInverse
 
 variable {R : Type*} [NormedDivisionRing R] [NormedAlgebra 𝕜 R]
-
-open NormedRing ContinuousLinearMap Ring
 
 /-- At an invertible element `x` of a normed division algebra `R`, the inversion is strictly
 differentiable, with derivative the linear map `fun t ↦ - x⁻¹ * t * x⁻¹`. For a nicer formula in

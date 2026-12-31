@@ -26,7 +26,7 @@ We construct etale neighborhoods that split fibers of finite algebras.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 section BijectiveResidueField
 
@@ -392,7 +392,6 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq
   let φ : R' ⊗[R] S →ₐ[R'] Localization.Away f ⊗[R] S :=
     Algebra.TensorProduct.map (Algebra.ofId _ _) (.id _ _)
   let := φ.toAlgebra
-  let := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   have : IsLocalization.Away (R := R' ⊗[R] S) (f ⊗ₜ 1) (Localization.Away f ⊗[R] S) := by
     have : .powers (f ⊗ₜ[R] 1) = Algebra.algebraMapSubmonoid (R' ⊗[R] S) (.powers f) := by simp
     rw [IsLocalization.Away, this]
@@ -430,11 +429,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq
      (a₂ := ⟨P'f, ‹_›⟩) (PrimeSpectrum.ext ?_)).asIdeal
     exact (H (P''.under _) inferInstance inferInstance hP'').trans (P'f.over_def P')
 
-open TensorProduct
-
 attribute [local instance] RingHom.ker_isPrime
-
-open scoped nonZeroDivisors
 
 attribute [local instance] Localization.AtPrime.algebraOfLiesOver
 

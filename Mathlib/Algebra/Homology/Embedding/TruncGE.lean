@@ -41,7 +41,7 @@ We also construct the canonical epimorphism `K.πTruncGE e : K ⟶ K.truncGE e`.
 
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject Category
+open CategoryTheory Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type*} [Category* C] [HasZeroMorphisms C]

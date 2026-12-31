@@ -150,7 +150,7 @@ instance Algebra.IsAlgebraic.isPurelyInseparable_of_isSepClosed
     IsSepClosed.degree_eq_one_of_irreducible F (minpoly.irreducible
       (Algebra.IsIntegral.isIntegral _)) h⟩
 
-variable (F E K)
+variable (F E)
 
 /-- If `E / F` is both purely inseparable and separable, then `algebraMap F E` is surjective. -/
 theorem IsPurelyInseparable.surjective_algebraMap_of_isSeparable
@@ -510,7 +510,6 @@ theorem separableClosure_le_iff [Algebra.IsAlgebraic F E] (L : IntermediateField
     separableClosure F E ≤ L ↔ IsPurelyInseparable L E := by
   refine ⟨fun h ↦ ?_, fun _ ↦ separableClosure_le F E L⟩
   let := (inclusion h).toAlgebra
-  let : SMul (separableClosure F E) L := Algebra.toSMul
   have : IsScalarTower (separableClosure F E) L E := IsScalarTower.of_algebraMap_eq (congrFun rfl)
   exact IsPurelyInseparable.tower_top (separableClosure F E) L E
 
@@ -631,7 +630,7 @@ end separableClosure
 
 section
 
-open TensorProduct
+open scoped TensorProduct
 
 section Subalgebra
 

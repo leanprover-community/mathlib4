@@ -35,7 +35,7 @@ a reason, and lints against using them.
     infotree traversal
 -/
 
-open Lean Elab Command
+open Lean Elab
 
 namespace Mathlib.Tactic.Linter
 

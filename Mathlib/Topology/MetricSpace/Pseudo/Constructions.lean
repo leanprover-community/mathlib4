@@ -18,8 +18,8 @@ instances for type synonyms.
 
 @[expose] public section
 
-open Bornology Filter Metric Set Topology
-open scoped NNReal
+open Bornology Filter Metric Set
+open scoped NNReal Topology
 
 variable {X Y : Type*} [PseudoMetricSpace X]
 

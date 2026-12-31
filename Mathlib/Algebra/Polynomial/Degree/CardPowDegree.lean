@@ -34,8 +34,6 @@ variable {Fq : Type*} [Field Fq] [Fintype Fq]
 
 open AbsoluteValue
 
-open Polynomial
-
 /--
 `cardPowDegree` is the absolute value on `𝔽_q[t]` sending `f` to `q ^ degree f`.
 

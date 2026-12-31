@@ -62,8 +62,6 @@ traversable iterator functor applicative
 
 @[expose] public section
 
-open Function hiding comp
-
 universe u v w
 
 section ApplicativeTransformation
@@ -185,8 +183,6 @@ theorem id_comp (η : ApplicativeTransformation F G) : idTransformation.comp η 
   ext fun _ _ => rfl
 
 end ApplicativeTransformation
-
-open ApplicativeTransformation
 
 /-- A traversable functor is a functor along with a way to commute
 with all applicative functors (see `sequence`).  For example, if `t`

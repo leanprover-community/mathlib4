@@ -31,13 +31,11 @@ variable {R : Type*} [CommRing R]
 
 namespace Ideal
 
-open Submodule
-
 open scoped Pointwise
 
 section CommRing
 
-variable {S : Type*} [CommRing S] {f : R →+* S}
+variable {S : Type*} [CommRing S]
 
 variable {p : Ideal R} {P : Ideal S}
 
@@ -310,7 +308,7 @@ theorem nontrivial_of_liesOver_of_isPrime [hp : p.IsPrime] : Nontrivial (B ⧸ P
 
 section algEquiv
 
-variable {P} {E : Type*} (σ : B ≃ₐ[A] C)
+variable {P} (σ : B ≃ₐ[A] C)
 
 /-- An `A ⧸ p`-algebra isomorphism between `B ⧸ P` and `C ⧸ Q` induced by an `A`-algebra
   isomorphism between `B` and `C`, where `Q = σ P`. -/

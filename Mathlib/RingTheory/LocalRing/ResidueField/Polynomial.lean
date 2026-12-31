@@ -21,7 +21,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 
 namespace Polynomial
 
-open scoped nonZeroDivisors TensorProduct
+open scoped nonZeroDivisors
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable (I : Ideal R) [I.IsPrime] (J : Ideal R[X]) [J.IsPrime] [J.LiesOver I]
