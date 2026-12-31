@@ -476,6 +476,7 @@ lemma Ideal.depth_quotSMulTop_add_one_eq_depth (I : Ideal R) (M : ModuleCat.{v} 
   apply ModuleCat.depth_quotSMulTop_add_one_eq_depth _ M reg
   simpa [LinearEquiv.annihilator_eq (Shrink.linearEquiv R (R ⧸ I)), Ideal.annihilator_quotient]
 
+@[stacks 090R "The first part."]
 lemma IsLocalRing.depth_quotSMulTop_add_one_eq_depth [IsLocalRing R] (M : ModuleCat.{v} R)
     (x : R) (reg : IsSMulRegular M x) (mem : x ∈ maximalIdeal R) :
     IsLocalRing.depth (ModuleCat.of R (QuotSMulTop x M)) + 1 = IsLocalRing.depth M :=
