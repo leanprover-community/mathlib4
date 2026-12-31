@@ -403,9 +403,7 @@ end Subsemiring
 
 namespace RingHom
 
-variable {s : Subsemiring R} {σR : Type*} [SetLike σR R] [SubsemiringClass σR R]
-
-open Subsemiring
+variable {σR : Type*} [SetLike σR R] [SubsemiringClass σR R]
 
 /-- Restriction of a ring homomorphism to a subsemiring of the domain. -/
 def domRestrict (f : R →+* S) (s : σR) : s →+* S :=

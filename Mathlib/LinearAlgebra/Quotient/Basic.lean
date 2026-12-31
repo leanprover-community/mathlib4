@@ -34,10 +34,10 @@ section Ring
 
 namespace Submodule
 
-variable {R M : Type*} {x y : M} [Ring R] [AddCommGroup M] [Module R M]
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 variable (p p' p'' : Submodule R M)
 
-open LinearMap QuotientAddGroup
+open LinearMap
 
 namespace Quotient
 
@@ -161,7 +161,7 @@ theorem comap_map_mkQ : comap p.mkQ (map p.mkQ p') = p ⊔ p' := by simp [comap_
 
 @[simp]
 theorem map_mkQ_eq_top : map p.mkQ p' = ⊤ ↔ p ⊔ p' = ⊤ := by
-  simp only [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm, ker_mkQ]
+  simp [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm]
 
 variable (q : Submodule R₂ M₂)
 
@@ -217,8 +217,8 @@ theorem comap_liftQ (f : M →ₛₗ[τ₁₂] M₂) (h) : q.comap (p.liftQ f h)
 
 theorem map_liftQ [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) (h) (q : Submodule R (M ⧸ p)) :
     q.map (p.liftQ f h) = (q.comap p.mkQ).map f :=
-  le_antisymm (by rintro _ ⟨⟨x⟩, hxq, rfl⟩; exact ⟨x, hxq, rfl⟩)
-    (by rintro _ ⟨x, hxq, rfl⟩; exact ⟨Quotient.mk x, hxq, rfl⟩)
+  le_antisymm (by rintro - ⟨⟨x⟩, hxq, rfl⟩; exact ⟨x, hxq, rfl⟩)
+    (by rintro - ⟨x, hxq, rfl⟩; exact ⟨Quotient.mk x, hxq, rfl⟩)
 
 theorem ker_liftQ (f : M →ₛₗ[τ₁₂] M₂) (h) : ker (p.liftQ f h) = (ker f).map (mkQ p) :=
   comap_liftQ _ _ _ _
@@ -359,8 +359,6 @@ theorem Quotient.equiv_trans {R₃ : Type*} {O : Type*} [Ring R₃] [AddCommGrou
 
 end Submodule
 
-open Submodule
-
 namespace LinearMap
 
 section Ring
@@ -394,7 +392,7 @@ open LinearMap
 
 namespace Submodule
 
-variable {R M : Type*} {x : M} [Ring R] [AddCommGroup M] [Module R M]
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 variable (p : Submodule R M)
 
 /-- If `p = ⊥`, then `M / p ≃ₗ[R] M`. -/
@@ -429,7 +427,7 @@ end Ring
 
 section CommRing
 
-variable {R M M₂ : Type*} {x y : M} [CommRing R] [AddCommGroup M] [Module R M]
+variable {R M M₂ : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup M₂] [Module R M₂] (p : Submodule R M) (q : Submodule R M₂)
 
 namespace Submodule

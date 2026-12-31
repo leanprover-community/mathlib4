@@ -22,8 +22,6 @@ universe u
 
 open CategoryTheory
 
-open TopCat
-
 namespace TopCat
 
 /-- Equipping a type with the discrete topology is left adjoint to the forgetful functor

@@ -38,7 +38,7 @@ additive group. This contrasts to their pointwise operations which make them a m
 We simply define both the additive and multiplicative group structures and prove them equal.
 
 For more information on this design decision, see the following zulip thread:
-https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Additive.20characters
+{url}`https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Additive.20characters`
 
 ## Tags
 
@@ -51,8 +51,7 @@ additive character
 ### Definitions related to and results on additive characters
 -/
 
-open Function Multiplicative
-open Finset hiding card
+open Function
 open Fintype (card)
 
 section AddCharDef

@@ -117,7 +117,7 @@ composition of partial equivs with `≫`.
 
 noncomputable section
 
-open TopologicalSpace Topology
+open Topology
 
 universe u
 
@@ -236,7 +236,7 @@ variable (M)
 theorem ChartedSpace.secondCountable_of_sigmaCompact [SecondCountableTopology H]
     [SigmaCompactSpace M] : SecondCountableTopology M := by
   obtain ⟨s, hsc, hsU⟩ : ∃ s, Set.Countable s ∧ ⋃ (x) (_ : x ∈ s), (chartAt H x).source = univ :=
-    countable_cover_nhds_of_sigmaCompact fun x : M ↦ chart_source_mem_nhds H x
+    LindelofSpace.elim_nhds_subcover _ fun x : M ↦ chart_source_mem_nhds H x
   exact ChartedSpace.secondCountable_of_countable_cover H hsU hsc
 
 /-- If a topological space admits an atlas with locally compact charts, then the space itself
@@ -249,7 +249,7 @@ theorem ChartedSpace.locallyCompactSpace [LocallyCompactSpace H] : LocallyCompac
     exact ((compact_basis_nhds (chartAt H x x)).hasBasis_self_subset
       (chart_target_mem_nhds H x)).map _
   refine .of_hasBasis this ?_
-  rintro x s ⟨_, h₂, h₃⟩
+  rintro x s ⟨-, h₂, h₃⟩
   exact h₂.image_of_continuousOn ((chartAt H x).continuousOn_symm.mono h₃)
 
 /-- If a topological space admits an atlas with locally connected charts, then the space itself is
@@ -344,7 +344,7 @@ instance chartedSpaceSelf (H : Type*) [TopologicalSpace H] : ChartedSpace H H wh
   atlas := {OpenPartialHomeomorph.refl H}
   chartAt _ := OpenPartialHomeomorph.refl H
   mem_chart_source x := mem_univ x
-  chart_mem_atlas _ := mem_singleton _
+  chart_mem_atlas _ := mem_singleton_self _
 
 /-- In the trivial `ChartedSpace` structure of a space modelled over itself through the identity,
 the atlas members are just the identity. -/
@@ -663,8 +663,8 @@ protected def openPartialHomeomorph (e : PartialEquiv M H) (he : e ∈ c.atlas) 
     @OpenPartialHomeomorph M H c.toTopologicalSpace _ :=
   { __ := c.toTopologicalSpace
     __ := e
-    open_source := by convert c.open_source' he
-    open_target := by convert c.open_target he
+    open_source := c.open_source' he
+    open_target := c.open_target he
     continuousOn_toFun := by
       let : TopologicalSpace M := c.toTopologicalSpace
       rw [continuousOn_open_iff (c.open_source' he)]

@@ -29,7 +29,8 @@ we then use our bounds for Eisenstein series in these vertical strips to get the
 
 public section
 
-open ModularForm UpperHalfPlane Matrix SlashInvariantForm CongruenceSubgroup
+open UpperHalfPlane SlashInvariantForm
+open scoped ModularForm Matrix
 
 open scoped MatrixGroups
 

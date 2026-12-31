@@ -19,7 +19,7 @@ as a subalgebra of the field `K` over `A`.
 
 namespace Localization
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {A : Type*} (K : Type*) [CommRing A] (S : Submonoid A) (hS : S ≤ A⁰)
 

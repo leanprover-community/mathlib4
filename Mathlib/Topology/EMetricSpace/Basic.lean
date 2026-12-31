@@ -13,7 +13,6 @@ public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.UniformSpace.UniformEmbedding
 
 /-!
 # Extended metric spaces
@@ -29,7 +28,7 @@ universe u v w
 
 variable {X Z : Type u} {Y : Type v} {W : Type*}
 
-open scoped Uniformity Topology NNReal ENNReal Pointwise
+open scoped Topology NNReal ENNReal
 
 variable [TopologicalSpace X] [WeakPseudoEMetricSpace X] [PseudoEMetricSpace Z]
 
@@ -145,8 +144,6 @@ end EMetric
 open Metric
 
 namespace EMetric
-
-variable {x y : X} {ε : ℝ≥0∞} {s t : Set X}
 
 theorem inseparable_iff {x y : Z} : Inseparable x y ↔ edist x y = 0 := by
   simp [inseparable_iff_mem_closure, mem_closure_iff, edist_comm, forall_gt_iff_le]

@@ -48,7 +48,7 @@ uniform spaces, completion, universal property
 
 noncomputable section
 
-open Filter Set Function
+open Set Function
 
 /-- A completion of `X` is the data of a complete separated uniform space
 and a map from `X` with dense range and inducing the original uniform structure on `X`. -/
@@ -296,7 +296,7 @@ if for every point `a : pkg` the filter `f.map (coe⁻¹ (𝓝 a))` obtained by 
 the preimage in `X` of `𝓝 a` tends to `𝓝 (f.extend a : Y)`, then the comparison map
 between `pkg` and `pkg'` composed with the extension of `f` to `pkg`` coincides with the
 extension of `f` to `pkg'`. The situation is described in the following diagram, where the
-two diagonal arrows are the extensions of `f` to the two different completions `pkg` and `pkg'`;
+two diagonal arrows are the extensions of `f` to the two different completions `pkg` and `pkg'`
 the statement of `compare_comp_eq_compare` is the commutativity of the right triangle.
 
 ```
@@ -317,7 +317,7 @@ theorem compare_comp_eq_compare (Y : Type uγ) [TopologicalSpace Y]
       pkg.isDenseInducing.extend f ∘ pkg'.compare pkg = pkg'.isDenseInducing.extend f := by
   intro h
   have (x : X) : (pkg.isDenseInducing.extend f ∘ pkg'.compare pkg) (pkg'.coe x) = f x := by
-    simp only [Function.comp_apply, compare_coe, IsDenseInducing.extend_eq _ cont_f]
+    simp [compare_coe, IsDenseInducing.extend_eq _ cont_f]
   apply (IsDenseInducing.extend_unique (AbstractCompletion.isDenseInducing _) this
     (Continuous.comp _ (uniformContinuous_compare pkg' pkg).continuous)).symm
   apply IsDenseInducing.continuous_extend
@@ -354,8 +354,6 @@ local notation "hatβ" => pkg'.space
 local notation "ι'" => pkg'.coe
 
 variable {Z : Type uγ} [UniformSpace Z]
-
-open Function
 
 /-- Extend two variable map to completions. -/
 protected def extend₂ (f : X → Y → Z) : hatα → hatβ → Z :=

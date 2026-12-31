@@ -29,7 +29,7 @@ universe u
 
 noncomputable section
 
-open CategoryTheory Comonad ModuleCat Limits MonoidalCategory
+open CategoryTheory ModuleCat Limits MonoidalCategory
 
 variable {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B}
 

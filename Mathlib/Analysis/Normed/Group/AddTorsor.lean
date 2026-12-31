@@ -23,9 +23,7 @@ spaces.
 
 noncomputable section
 
-open NNReal
-
-open Filter
+open scoped NNReal
 
 /-- A `NormedAddTorsor V P` is a torsor of an additive seminormed group
 action by a `SeminormedAddCommGroup V` on points `P`. We bundle the pseudometric space
@@ -67,7 +65,7 @@ instance : NormedAddTorsor (V × W) (P × Q) where
 
 section
 
-variable (V W)
+variable (V)
 
 /-- The distance equals the norm of subtracting two points. In this
 lemma, it is necessary to have `V` as an explicit argument; otherwise

@@ -27,7 +27,7 @@ given by substituting `E →L[𝕜] 𝕜` with `E` using `toDual`.
 
 ## References
 
-* {cite "EinsiedlerWard2017"}[M. Einsiedler and T. Ward, _Functional Analysis, Spectral Theory, and
+* {cite "EinsiedlerWard2017"}[M. Einsiedler, T. Ward, _Functional Analysis, Spectral Theory, and
   Applications_]
 
 ## Tags
@@ -45,7 +45,7 @@ open scoped ComplexConjugate
 
 namespace InnerProductSpace
 
-open RCLike ContinuousLinearMap
+open ContinuousLinearMap
 
 variable (𝕜 E : Type*)
 
@@ -82,8 +82,6 @@ theorem _root_.innerSL_inj {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
   (toDualMap 𝕜 E).injective.eq_iff
 
 section NullSubmodule
-
-open LinearMap
 
 /-- For each `x : E`, the kernel of `⟪x, ⬝⟫` includes the null space. -/
 lemma nullSubmodule_le_ker_toDualMap_right (x : E) : nullSubmodule 𝕜 E ≤ (toDualMap 𝕜 E x).ker :=
@@ -129,7 +127,7 @@ theorem ext_inner_right_basis {ι : Type*} {x y : E} (b : Basis ι 𝕜 E)
 variable (𝕜) (E)
 variable [CompleteSpace E]
 
-/-- **Fréchet-Riesz representation**: any `ℓ` in the dual of a Hilbert space `E` is of the form
+/-- *Fréchet-Riesz representation*: any `ℓ` in the dual of a Hilbert space `E` is of the form
 `fun u => ⟪y, u⟫` for some `y : E`, i.e. `toDualMap` is surjective.
 -/
 def toDual : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E :=
@@ -176,7 +174,7 @@ theorem toDual_apply_apply {x y : E} : toDual 𝕜 E x y = ⟪x, y⟫ := rfl
 @[simp]
 theorem toDual_symm_apply {x : E} {y : StrongDual 𝕜 E} : ⟪(toDual 𝕜 E).symm y, x⟫ = y x := by
   rw [← toDual_apply_apply]
-  simp only [LinearIsometryEquiv.apply_symm_apply]
+  simp
 
 @[simp]
 lemma toLinearIsometry_toDual :

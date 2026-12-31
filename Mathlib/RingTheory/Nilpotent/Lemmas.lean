@@ -21,9 +21,9 @@ assert_not_exists Cardinal
 
 universe u v
 
-open Function Module Set
+open Module Set
 
-variable {R S : Type*} {x y : R}
+variable {R : Type*} {x y : R}
 
 theorem RingHom.ker_isRadical_iff_reduced_of_surjective {S} [CommSemiring R] [Semiring S]
     {f : R →+* S} (hf : Function.Surjective f) :
@@ -130,7 +130,6 @@ section
 
 variable {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
     {hp : MapsTo f p p} {hq : MapsTo f q q} (h : p ≤ q) (hf : IsNilpotent (f.restrict hq)) :
     IsNilpotent (f.restrict hp) := by
@@ -143,7 +142,6 @@ lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
   ext
   congrm $(hn).val
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent.restrict
     {f : M →ₗ[R] M} {p : Submodule R M} (hf : MapsTo f p p) (hnil : IsNilpotent f) :
     IsNilpotent (f.restrict hf) := by

@@ -18,12 +18,12 @@ function with finite support, module, linear algebra
 
 public section
 
-open Set LinearMap Submodule
+open LinearMap Submodule
 
 namespace Finsupp
 
-variable {α : Type*} {M : Type*} {R : Type*} {S : Type*}
-variable [Semiring R] [Semiring S] [AddCommMonoid M] [Module R M]
+variable {α : Type*} {M : Type*} {R : Type*}
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 @[simp]
 theorem ker_lsingle (a : α) : ker (lsingle a : M →ₗ[R] α →₀ M) = ⊥ :=

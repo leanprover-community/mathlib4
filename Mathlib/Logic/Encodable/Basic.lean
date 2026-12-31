@@ -341,8 +341,6 @@ end Prod
 
 section Subtype
 
-open Subtype
-
 variable {P : α → Prop} [encA : Encodable α] [decP : DecidablePred P]
 
 /-- Explicit encoding function for a decidable subtype of an encodable type -/
@@ -400,7 +398,7 @@ end Encodable
 theorem nonempty_encodable (α : Type*) [Countable α] : Nonempty (Encodable α) :=
   ⟨Encodable.ofCountable _⟩
 
-instance : Countable ℕ+ := by delta PNat; infer_instance
+instance : Countable ℕ+ := Pos.val_injective.countable
 
 -- short-circuit instance search
 section ULower
@@ -483,8 +481,6 @@ private def good : Option α → Prop
 private local instance decidable_good : DecidablePred (good p)
   | some a => inferInstanceAs <| Decidable (p a)
   | none => inferInstanceAs <| Decidable False
-
-open Encodable
 
 variable {p}
 
@@ -590,7 +586,7 @@ end Directed
 
 section Quotient
 
-open Encodable Quotient
+open Encodable
 
 variable {α : Type*} {s : Setoid α} [DecidableRel (α := α) (· ≈ ·)] [Encodable α]
 

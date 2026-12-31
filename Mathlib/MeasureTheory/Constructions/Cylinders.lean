@@ -129,7 +129,7 @@ theorem comap_eval_le_generateFrom_squareCylinders_singleton
       convert! ht
       simp only [cast_heq]
     · simp only [hji, not_false_iff, dite_eq_right, MeasurableSet.univ]
-  · #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  · #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was: `grind` -/
@@ -391,7 +391,7 @@ theorem measurableCylinders_nat {X : ℕ → Type*} [∀ n, MeasurableSpace (X n
     Finset.measurable_restrict₂ _ mS, ?_⟩
   unfold cylinder
   rw [← preimage_comp, Finset.restrict₂_comp_restrict]
-  exact mem_singleton _
+  exact mem_singleton_self _
 
 end cylinders
 

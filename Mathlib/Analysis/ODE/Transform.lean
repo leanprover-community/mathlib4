@@ -9,8 +9,6 @@ public import Mathlib.Analysis.ODE.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
 /-!
 # Translation and scaling of integral curves
@@ -25,7 +23,8 @@ integral curve, vector field
 
 public section
 
-open Function Set Pointwise
+open Function Set
+open scoped Pointwise
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

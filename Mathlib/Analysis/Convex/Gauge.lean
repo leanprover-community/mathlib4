@@ -41,7 +41,7 @@ Minkowski functional, gauge
 
 @[expose] public section
 
-open NormedField Set
+open Set
 open scoped Pointwise Topology NNReal
 
 noncomputable section
@@ -450,8 +450,6 @@ theorem comap_gauge_nhds_zero (hb : Bornology.IsVonNBounded ℝ s) (h₀ : s ∈
 end ContinuousSMul
 
 section TopologicalVectorSpace
-
-open Filter
 
 variable [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
 

@@ -128,7 +128,7 @@ end CategoryTheory
 
 section
 
-open CategoryTheory LocallyDiscrete
+open CategoryTheory
 
 universe v u
 
@@ -137,7 +137,7 @@ namespace Quiver.Hom
 variable {C : Type u} [CategoryStruct.{v} C]
 
 /-- The 1-morphism in `LocallyDiscrete C` associated to a given morphism `f : a ⟶ b` in `C` -/
-@[simps]
+@[simps, implicit_reducible]
 def toLoc {a b : C} (f : a ⟶ b) : LocallyDiscrete.mk a ⟶ LocallyDiscrete.mk b :=
   ⟨f⟩
 
@@ -160,6 +160,6 @@ lemma CategoryTheory.CommSq.toLoc {C : Type*} [Category C] {X₁ X₂ X₃ X₄ 
     {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
     (h : CommSq t l r b) :
     CommSq t.toLoc l.toLoc r.toLoc b.toLoc :=
-  ⟨by simp only [← Quiver.Hom.comp_toLoc, h.w]⟩
+  ⟨by simp [← Quiver.Hom.comp_toLoc, h.w]⟩
 
 end

@@ -33,9 +33,7 @@ predictable, previsible
 
 @[expose] public section
 
-open Filter Order TopologicalSpace
-
-open scoped MeasureTheory NNReal ENNReal Topology
+open Filter Order
 
 namespace MeasureTheory
 

@@ -23,7 +23,7 @@ inclusion `FintypeCat.incl`.
 
 @[expose] public section
 
-open CategoryTheory Limits Functor
+open CategoryTheory Functor
 
 universe u
 

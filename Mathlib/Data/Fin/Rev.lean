@@ -23,7 +23,7 @@ This file contains lemmas about `Fin.rev : Fin n → Fin n` which maps `i` to `n
 
 assert_not_exists Monoid Fintype
 
-open Fin Nat Function
+open Nat Function
 
 namespace Fin
 

@@ -8,9 +8,7 @@ module
 public import Mathlib.Analysis.Normed.Lp.WithLp
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.MeanInequalities
-import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.Tactic.Positivity.Finset
 
 /-!
@@ -26,7 +24,7 @@ Allow the L^∞ metric too. Currently, there is no easy way to perform the proof
 `EMetricSpace` instance chokes on the `PseudoEMetricSpace` one.
 -/
 
-open scoped ENNReal NNReal
+open scoped NNReal
 
 public section
 

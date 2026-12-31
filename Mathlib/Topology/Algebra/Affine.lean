@@ -39,15 +39,15 @@ private theorem linear_decomp {f : P →ᵃ[R] Q} :
 
 /-- If `f` is an affine map, then its linear part is continuous iff `f` is continuous. -/
 theorem continuous_linear_iff {f : P →ᵃ[R] Q} : Continuous f.linear ↔ Continuous f := by
-  simp only [linear_decomp, Homeomorph.comp_continuous_iff, Homeomorph.comp_continuous_iff']
+  simp [linear_decomp]
 
 /-- If `f` is an affine map, then its linear part is an open map iff `f` is an open map. -/
 theorem isOpenMap_linear_iff {f : P →ᵃ[R] Q} : IsOpenMap f.linear ↔ IsOpenMap f := by
-  simp only [linear_decomp, Homeomorph.comp_isOpenMap_iff, Homeomorph.comp_isOpenMap_iff']
+  simp [linear_decomp]
 
 /-- If `f` is an affine map, then its linear part is an embedding iff `f` is an embedding. -/
 theorem isEmbedding_linear_iff {f : P →ᵃ[R] Q} : IsEmbedding f.linear ↔ IsEmbedding f := by
-  simp only [linear_decomp, Homeomorph.comp_isEmbedding_iff, Homeomorph.isEmbedding_comp_iff]
+  simp [linear_decomp]
 
 /-- If `f` is an affine map, then its linear part is an open embedding iff `f` is an open embedding.
 -/
@@ -130,8 +130,6 @@ theorem homothety_continuous (x : P) (t : R) : Continuous <| homothety x t := by
   fun_prop
 
 variable (R) [TopologicalSpace R] [Module R W] [ContinuousSMul R W] (x : Q) {s : Set Q}
-
-open scoped Topology
 
 theorem _root_.eventually_homothety_mem_of_mem_interior {y : Q} (hy : y ∈ interior s) :
     ∀ᶠ δ in 𝓝 (1 : R), homothety x δ y ∈ s := by

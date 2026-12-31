@@ -122,13 +122,13 @@ protected alias ⟨_, Nonempty.sym2⟩ := sym2_nonempty
 @[simp]
 theorem sym2_singleton (a : α) : ({a} : Finset α).sym2 = {Sym2.diag a} := rfl
 
-/-- Finset **stars and bars** for the case `n = 2`. -/
+/-- Finset *stars and bars* for the case `n = 2`. -/
 theorem card_sym2 (s : Finset α) : s.sym2.card = Nat.choose (s.card + 1) 2 := by
   rw [card_def, sym2_val, Multiset.card_sym2, ← card_def]
 
 end
 
-variable {s t : Finset α} {a b : α}
+variable {s t : Finset α} {a : α}
 
 theorem sym2_eq_image [DecidableEq α] : s.sym2 = (s ×ˢ s).image Sym2.mk.uncurry := by
   ext ⟨a, b⟩; simp; grind
@@ -209,7 +209,7 @@ lemma sym_map [DecidableEq β] {n : ℕ} (g : α ↪ β) (s : Finset α) :
     obtain ⟨a, ha, rfl⟩ := hd
     exact ⟨a, hb a ha, rfl⟩
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/8419: the simpNF complained -/
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/8419`: the simpNF complained -/
 -- @[simp]
 theorem sym_empty (n : ℕ) : (∅ : Finset α).sym (n + 1) = ∅ := rfl
 
@@ -234,7 +234,7 @@ theorem sym_eq_empty : s.sym n = ∅ ↔ n ≠ 0 ∧ s = ∅ := by
   cases n
   · simp
   · refine ⟨fun h ↦ ⟨Nat.succ_ne_zero _, eq_empty_of_sym_eq_empty h⟩, ?_⟩
-    rintro ⟨_, rfl⟩
+    rintro ⟨-, rfl⟩
     exact sym_empty _
 
 @[simp]

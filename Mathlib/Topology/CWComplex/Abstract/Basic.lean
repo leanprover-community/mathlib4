@@ -36,7 +36,7 @@ The two approaches are equivalent but serve different purposes:
 
 ## References
 
-* {cite "fritsch-piccinini1990"}[R. Fritsch and R. Piccinini, _Cellular Structures in Topology_]
+* {cite "fritsch-piccinini1990"}[R. Fritsch, R. Piccinini, _Cellular Structures in Topology_]
 
 ## TODO
 
@@ -46,8 +46,6 @@ The two approaches are equivalent but serve different purposes:
 -/
 
 public section
-
-open TopCat
 
 universe u
 
