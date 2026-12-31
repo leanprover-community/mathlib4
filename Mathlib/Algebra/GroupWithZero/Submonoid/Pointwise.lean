@@ -86,7 +86,7 @@ lemma smul_sup (m : M) (S T : AddSubmonoid A) : m • (S ⊔ T) = m • S ⊔ m 
 
 @[simp]
 lemma smul_closure (m : M) (s : Set A) : m • closure s = closure (m • s) :=
-  AddMonoidHom.map_mclosure _ _
+  map_closure _ _
 
 lemma pointwise_isCentralScalar [DistribMulAction Mᵐᵒᵖ A] [IsCentralScalar M A] :
     IsCentralScalar M (AddSubmonoid A) :=

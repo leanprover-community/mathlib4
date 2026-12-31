@@ -97,11 +97,11 @@ vector bundle, local frame, smoothness
 -/
 
 @[expose] public section
-open Bundle Filter Function Module
+open Bundle Filter Module
 
 open scoped Topology
 
-open scoped Bundle Manifold ContDiff
+open scoped Manifold ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -440,8 +440,6 @@ lemma localFrameCoeff_congr {i : ι} (hss' : s x = s' x) :
   simpa using! (isLocalFrameOn_localFrame_baseSet I 1 e b).coeff_congr hss' i
 
 @[deprecated (since := "2026-07-26")] alias localFrame_coeff_congr := localFrameCoeff_congr
-
-variable {n}
 
 variable (e) in
 /-- Suppose `e` is a compatible trivialisation around `x ∈ M`, and `s` a bundle section.

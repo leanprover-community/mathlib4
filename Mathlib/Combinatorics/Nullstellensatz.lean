@@ -49,15 +49,13 @@ the vanishing of `f` at any `x : σ → R` such that `x s ∈ S s` for all `s`.
 
 public section
 
-open Finsupp
-
 open scoped Finset
 
 variable {R : Type*} [CommRing R]
 
 namespace MvPolynomial
 
-open Finsupp Function
+open Finsupp
 
 /-- A multivariate polynomial that vanishes on a large product finset is the zero polynomial. -/
 theorem eq_zero_of_eval_zero_at_prod_finset {σ : Type*} [Finite σ] [IsDomain R]

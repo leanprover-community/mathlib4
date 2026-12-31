@@ -28,11 +28,12 @@ noncomputable section
 
 open Set hiding restrict restrict_apply
 
-open Filter ENNReal
+open Filter
 
 open Function (support)
 
-open NNReal ENNReal MeasureTheory
+open ENNReal MeasureTheory
+open scoped NNReal
 
 open scoped Topology
 
@@ -1353,7 +1354,7 @@ end SimpleFunc
 
 end MeasureTheory
 
-open MeasureTheory MeasureTheory.SimpleFunc
+open MeasureTheory.SimpleFunc
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 

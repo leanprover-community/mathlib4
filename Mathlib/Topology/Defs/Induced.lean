@@ -49,7 +49,6 @@ as well as topology inducing maps, topological embeddings, and quotient maps.
 @[expose] public section
 
 open Set
-open scoped Topology
 
 namespace TopologicalSpace
 

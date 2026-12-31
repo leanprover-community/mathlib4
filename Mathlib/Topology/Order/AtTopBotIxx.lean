@@ -28,7 +28,7 @@ see `Order.IsSuccPrelimit.of_dense`.
 
 public section
 
-open Set Filter Order OrderDual
+open Set Filter Order
 open scoped Topology
 
 variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]

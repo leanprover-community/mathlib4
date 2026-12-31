@@ -30,9 +30,7 @@ We construct the universal ring of the following functors on `R-Alg`:
 
 @[expose] public section
 
-open scoped Polynomial TensorProduct
-
-open RingHomClass
+open scoped TensorProduct
 
 variable (R S T : Type*) [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
 variable (n m k : ℕ) (hn : n = m + k)
@@ -70,8 +68,6 @@ omit [Algebra R S] in
 lemma map_map_freeMonic (f : R →+* S) :
     (freeMonic R n).map (MvPolynomial.map f) = freeMonic S n := by
   simp [freeMonic, Polynomial.map_sum]
-
-open Polynomial (MonicDegreeEq)
 
 /-- The free monic polynomial of degree `n`, as a `MonicDegreeEq` in `R[X₁,...,Xₙ][X]`. -/
 @[simps]
@@ -328,7 +324,6 @@ lemma finite_universalFactorizationMap :
     (universalFactorizationMap R n m k hn).Finite := by
   refine RingHom.IsIntegral.to_finite ?_
     (.of_finitePresentation (finitePresentation_universalFactorizationMap R n m k hn))
-  let := (universalFactorizationMap R n m k hn).toAlgebra
   let := (universalFactorizationMap ℤ n m k hn).toAlgebra
   let F : MvPolynomial (Fin m) ℤ ⊗[ℤ] MvPolynomial (Fin k) ℤ →ₐ[ℤ]
       MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R :=

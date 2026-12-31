@@ -47,7 +47,7 @@ namespace CategoryTheory
 
 universe w v u
 
-open Category Iso
+open Iso
 
 -- intended to be used with explicit universe parameters
 set_option linter.checkUnivs false in

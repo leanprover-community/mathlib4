@@ -63,11 +63,11 @@ which would carry over to the current version of this file.
 
 @[expose] public section
 
-open Set ENat
+open Set
 
 namespace Matroid
 
-variable {α : Type*} {M : Matroid α} {I B X Y : Set α} {n : ℕ∞} {e f : α}
+variable {α : Type*} {M : Matroid α} {I B X Y : Set α} {n : ℕ∞} {e : α}
 
 section Basic
 

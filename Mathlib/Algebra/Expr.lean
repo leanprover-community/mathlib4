@@ -15,7 +15,7 @@ This file provides instances on `x y : Q($α)` such that `x + y = q($x + $y)`.
 -/
 
 @[expose] public section
-open Qq
+open scoped Qq
 
 /-- Produce a `One` instance for `Q($α)` such that `1 : Q($α)` is `q(1 : $α)`. -/
 @[instance_reducible]

@@ -14,10 +14,6 @@ public import Mathlib.Data.Nat.Prime.Basic
 
 public section
 
-open Bool Subtype
-
-open Nat
-
 namespace Nat
 
 theorem Prime.dvd_factorial : ∀ {n p : ℕ} (_ : Prime p), p ∣ n ! ↔ p ≤ n

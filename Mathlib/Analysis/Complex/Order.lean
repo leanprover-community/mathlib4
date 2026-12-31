@@ -52,7 +52,7 @@ scoped[ComplexOrder] attribute [instance] Complex.partialOrder
 
 end _root_.ComplexOrder
 
-open ComplexOrder
+open scoped ComplexOrder
 
 theorem le_def {z w : ℂ} : z ≤ w ↔ z.re ≤ w.re ∧ z.im = w.im :=
   Iff.rfl
@@ -132,8 +132,8 @@ lemma monotone_ofReal : Monotone ofReal := by
 end Complex
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Complex
-open scoped ComplexOrder
+open Complex
+open scoped ComplexOrder Qq
 
 alias ⟨_, ofReal_pos⟩ := zero_lt_real
 alias ⟨_, ofReal_nonneg⟩ := zero_le_real

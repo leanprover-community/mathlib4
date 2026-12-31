@@ -27,7 +27,7 @@ poles of the iterated derivatives `deriv^[k] f`.
 
 @[expose] public section
 
-open Filter Function MeromorphicOn Metric Real Set
+open Filter Function MeromorphicOn Real Set
 
 namespace Function.locallyFinsuppWithin
 

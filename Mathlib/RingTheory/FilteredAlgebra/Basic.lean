@@ -34,7 +34,7 @@ public section
 
 section GeneralFiltration
 
-variable {ι A σ : Type*} [Preorder ι] [Preorder σ] [SetLike σ A]
+variable {ι σ : Type*} [Preorder ι] [Preorder σ]
 
 /--
 For a family of subsets `σ` of `A`, an increasing series of `F` in `σ` is a filtration if

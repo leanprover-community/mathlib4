@@ -28,7 +28,6 @@ These are used in the proof of Lindemann-Weierstrass.
 
 @[expose] public section
 
-open Finset
 open scoped Polynomial
 
 variable {σ τ R S A : Type*}

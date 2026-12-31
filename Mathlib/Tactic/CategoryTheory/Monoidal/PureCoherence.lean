@@ -20,7 +20,8 @@ are equal.
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean
+open scoped Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike MonoidalCategory
 
 namespace Mathlib.Tactic.Monoidal

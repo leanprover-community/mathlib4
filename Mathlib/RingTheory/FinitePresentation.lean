@@ -30,7 +30,7 @@ In this file we define several notions of finiteness that are common in commutat
 
 open Function (Surjective)
 
-open Polynomial
+open scoped Polynomial
 
 section ModuleAndAlgebra
 
@@ -49,7 +49,7 @@ variable [CommRing R] [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
 
 namespace FiniteType
 
-variable {R A B}
+variable {R A}
 
 /-- A finitely presented algebra is of finite type. -/
 instance of_finitePresentation [FinitePresentation R A] : FiniteType R A := by

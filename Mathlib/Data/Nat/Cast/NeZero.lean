@@ -13,8 +13,6 @@ public import Mathlib.Data.Nat.Cast.Defs
 
 public section
 
-open Nat
-
 namespace NeZero
 
 theorem one_le {n : ℕ} [NeZero n] : 1 ≤ n := by have := NeZero.ne n; lia

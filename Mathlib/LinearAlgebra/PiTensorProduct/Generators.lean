@@ -26,7 +26,7 @@ are finitely generated, then so is `⨂[R] i, M i`.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace PiTensorProduct
 
@@ -44,8 +44,6 @@ noncomputable def equivPiTensorComplSingletonTensor (i₀ : ι) :
   (reindex R (s := M) (Equiv.subtypeNeSumPUnit.{0} i₀).symm).trans
     ((tmulEquivDep R (fun i ↦ M (Equiv.subtypeNeSumPUnit i₀ i))).symm.trans
       (LinearEquiv.lTensor _ (subsingletonEquiv Unit.unit)))
-
-variable (i₀ : ι)
 
 #adaptation_note
 /--

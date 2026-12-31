@@ -41,8 +41,6 @@ namespace Polynomial.Chebyshev
 
 open Real intervalIntegral MeasureTheory
 
-open scoped NNReal
-
 /-- Lebesgue measure scaled by √(1 - x ^ 2)⁻¹. -/
 noncomputable def measureT : Measure ℝ :=
   (volume.withDensity

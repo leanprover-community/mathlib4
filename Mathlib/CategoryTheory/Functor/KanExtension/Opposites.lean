@@ -30,28 +30,28 @@ variable {C : Type u₁} {D : Type u₂} {H : Type u₃} [Category.{v₁} C] [Ca
 `L.op`. -/
 @[implicit_reducible, simps! left hom_app]
 protected def LeftExtension.op (E : L.LeftExtension F) : L.op.RightExtension F.op :=
-  .mk E.right.op (NatTrans.op E.hom)
+  .mk E.right.op ((opComp _ _).inv ≫ NatTrans.op E.hom)
 
 /-- The opposite of a right extension of `F` along `L` as a left extension of `F.op` along
 `L.op`. -/
 @[implicit_reducible, simps! right hom_app]
 protected def RightExtension.op (E : L.RightExtension F) : L.op.LeftExtension F.op :=
-  .mk E.left.op (NatTrans.op E.hom)
+  .mk E.left.op (NatTrans.op E.hom ≫ (opComp _ _).hom)
 
 /-- The left extension of `F` along `L` associated to a right extension of `F.op` along `L.op`. -/
 @[implicit_reducible, simps! right hom_app]
 protected def RightExtension.unop (E : L.op.RightExtension F.op) : L.LeftExtension F :=
-  .mk E.left.unop (NatTrans.unop E.hom)
+  .mk E.left.unop (NatTrans.unop E.hom ≫ (unopComp _ _).hom)
 
 /-- The right extension of `F` along `L` associated to a left extension of `F.op` along `L.op`. -/
 @[implicit_reducible, simps! left hom_app]
 protected def LeftExtension.unop (E : L.op.LeftExtension F.op) : L.RightExtension F :=
-  .mk E.right.unop (NatTrans.unop E.hom)
+  .mk E.right.unop ((unopComp L.op E.right).inv ≫ NatTrans.unop E.hom)
 
 variable (L F) in
 /-- Left extensions of `F` along `L` are contravariantly equivalent to right extensions of `F.op`
 along `L.op`. -/
-@[simps]
+@[implicit_reducible, simps]
 def LeftExtension.opEquivalence : (L.LeftExtension F)ᵒᵖ ≌ L.op.RightExtension F.op where
   functor.obj E := E.unop.op
   functor.map f := CostructuredArrow.homMk (NatTrans.op f.unop.right) (by
@@ -60,14 +60,14 @@ def LeftExtension.opEquivalence : (L.LeftExtension F)ᵒᵖ ≌ L.op.RightExtens
   inverse.map f := .op <| StructuredArrow.homMk (NatTrans.unop f.left) (by
     ext; simp [← dsimp% congr_app (CostructuredArrow.w f) _])
   unitIso := NatIso.ofComponents fun E ↦
-    (StructuredArrow.isoMk E.unop.right.opUnopIso).op
+    Iso.op (StructuredArrow.isoMk E.unop.right.opUnopIso)
   counitIso := NatIso.ofComponents fun E ↦
     CostructuredArrow.isoMk E.left.unopOpIso
 
 variable (L F) in
 /-- Right extensions of `F` along `L` are contravariantly equivalent to left extensions of `F.op`
 along `L.op`. -/
-@[simps]
+@[implicit_reducible, simps]
 def RightExtension.opEquivalence : (L.RightExtension F)ᵒᵖ ≌ L.op.LeftExtension F.op where
   functor.obj E := E.unop.op
   functor.map f := StructuredArrow.homMk (NatTrans.op f.unop.left) (by
@@ -76,17 +76,19 @@ def RightExtension.opEquivalence : (L.RightExtension F)ᵒᵖ ≌ L.op.LeftExten
   inverse.map f := .op <| CostructuredArrow.homMk (NatTrans.unop f.right) (by
     ext; simp [← dsimp% congr_app (StructuredArrow.w f) _])
   unitIso := NatIso.ofComponents fun E ↦
-    (CostructuredArrow.isoMk E.unop.left.opUnopIso).op
+    Iso.op (CostructuredArrow.isoMk E.unop.left.opUnopIso)
   counitIso := NatIso.ofComponents fun E ↦
     StructuredArrow.isoMk E.right.unopOpIso
 
 /-- The cone of `E.op` at `op Y` is the opposite of the cocone of `E` at `Y`. -/
+@[simps!]
 def LeftExtension.coneAtOpIso (E : L.LeftExtension F) (Y : D) :
     (E.op.coneAt (.op Y)).whisker (costructuredArrowOpEquivalence L Y).functor ≅
       (E.coconeAt Y).op :=
   Cone.ext (Iso.refl _)
 
 /-- The cocone of `E.op` at `op Y` is the opposite of the cone of `E` at `Y`. -/
+@[simps!]
 def RightExtension.coconeAtOpIso (E : L.RightExtension F) (Y : D) :
     (E.op.coconeAt (.op Y)).whisker (structuredArrowOpEquivalence L Y).functor ≅
       (E.coneAt Y).op :=
@@ -137,17 +139,13 @@ def RightExtension.isPointwiseRightKanExtensionOpEquiv (E : L.RightExtension F) 
   equivToOpposite.piCongr E.isPointwiseRightKanExtensionAtOpEquiv
 
 lemma isLeftKanExtension_iff_op {F' : D ⥤ H} (α : F ⟶ L ⋙ F') :
-    F'.IsLeftKanExtension α ↔ F'.op.IsRightKanExtension ((opComp L F').inv ≫ NatTrans.op α) := by
-  have h : (opComp L F').inv ≫ NatTrans.op α = (LeftExtension.mk F' α).op.hom := by cat_disch
-  rw [h]
-  exact ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(LeftExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
+    F'.IsLeftKanExtension α ↔ F'.op.IsRightKanExtension ((opComp L F').inv ≫ NatTrans.op α) :=
+  ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(LeftExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
     fun ⟨⟨h⟩⟩ ↦ ⟨⟨(LeftExtension.mk F' α).isUniversalOpEquiv.symm h⟩⟩⟩
 
 lemma isRightKanExtension_iff_op {F' : D ⥤ H} (α : L ⋙ F' ⟶ F) :
-    F'.IsRightKanExtension α ↔ F'.op.IsLeftKanExtension (NatTrans.op α ≫ (opComp L F').hom) := by
-  have h : NatTrans.op α ≫ (opComp L F').hom = (RightExtension.mk F' α).op.hom := by cat_disch
-  rw [h]
-  exact ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(RightExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
+    F'.IsRightKanExtension α ↔ F'.op.IsLeftKanExtension (NatTrans.op α ≫ (opComp L F').hom) :=
+  ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(RightExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
     fun ⟨⟨h⟩⟩ ↦ ⟨⟨(RightExtension.mk F' α).isUniversalOpEquiv.symm h⟩⟩⟩
 
 instance {F' : D ⥤ H} (α : F ⟶ L ⋙ F') [F'.IsLeftKanExtension α] :

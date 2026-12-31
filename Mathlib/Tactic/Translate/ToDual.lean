@@ -31,7 +31,7 @@ Known limitations:
 public meta section
 
 namespace Mathlib.Tactic.ToDual
-open Lean Meta Elab Command Std Translate UnfoldBoundary
+open Lean Elab Translate UnfoldBoundary
 
 /-- This attribute has been deprecated. -/
 syntax (name := to_dual_ignore_args) "to_dual_ignore_args" (ppSpace num)* : attr
@@ -209,6 +209,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("coframe", ["Frame"]),
   ("epigraph", ["Hypograph"]),
   ("hypograph", ["Epigraph"]),
+  ("submartingale", ["Supermartingale"]),
+  ("supermartingale", ["Submartingale"]),
 
   ("epi", ["Mono"]),
   /- `mono` can also refer to monotone, so we don't translate it. -/

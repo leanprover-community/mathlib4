@@ -21,14 +21,15 @@ public section
 
 variable {X ι κ E F G : Type*}
 
-open Filter Function Metric
-open ENNReal Filter NNReal Topology
+open Metric
+open ENNReal Filter
+open scoped Topology
 
 open scoped Uniformity
 
 section SeminormedGroup
 
-variable [SeminormedGroup E] [SeminormedGroup F] [SeminormedGroup G]
+variable [SeminormedGroup E]
 
 section ContinuousENorm
 
@@ -39,7 +40,7 @@ lemma continuous_eNorm : Continuous fun a : E ↦ ‖a‖ₑ := ContinuousENorm.
 
 @[deprecated (since := "2026-11-06")] alias continuous_enorm := continuous_eNorm
 
-variable {X : Type*} [TopologicalSpace X] {f : X → E} {s : Set X} {a : X}
+variable {X : Type*} [TopologicalSpace X] {f : X → E} {s : Set X}
 
 @[fun_prop]
 lemma Continuous.eNorm : Continuous f → Continuous (‖f ·‖ₑ) :=
@@ -176,7 +177,7 @@ end Instances
 
 section SeminormedGroup
 
-variable [SeminormedGroup E] [SeminormedGroup F] [SeminormedGroup G] {a : E}
+variable [SeminormedGroup E] {a : E}
 
 set_option linter.docPrime false in
 @[to_additive Inseparable.norm_eq_norm]
@@ -253,7 +254,7 @@ end ContinuousENorm
 
 section SeminormedGroup
 
-variable [SeminormedGroup E] [SeminormedGroup F] [SeminormedGroup G] {s : Set E} {a : E}
+variable [SeminormedGroup E] [SeminormedGroup G] {s : Set E} {a : E}
 
 section
 
@@ -343,7 +344,7 @@ end SeminormedGroup
 
 section SeminormedCommGroup
 
-variable [SeminormedCommGroup E] [SeminormedCommGroup F] {a b : E}
+variable [SeminormedCommGroup E] [SeminormedCommGroup F] {a : E}
 
 @[to_additive]
 theorem tendsto_iff_norm_div_tendsto_zero {f : X → E} {a : Filter X} {b : E} :
@@ -431,7 +432,7 @@ end SeminormedCommGroup
 
 section NormedGroup
 
-variable [NormedGroup E] {a b : E}
+variable [NormedGroup E]
 
 /-- See `tendsto_norm_one` for a version with full neighborhoods. -/
 @[to_additive /-- See `tendsto_norm_zero` for a version with full neighborhoods. -/]

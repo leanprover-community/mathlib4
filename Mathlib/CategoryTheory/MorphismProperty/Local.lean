@@ -41,8 +41,6 @@ variable {C : Type u} [Category.{v} C]
 
 namespace MorphismProperty
 
-variable (K : Precoverage C)
-
 /--
 A property of morphisms `P` in `C` is local at the target with respect to the precoverage `K` if
 it respects isomorphisms, and:

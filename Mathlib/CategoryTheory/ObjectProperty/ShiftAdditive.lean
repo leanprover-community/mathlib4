@@ -22,8 +22,6 @@ This instance is put in a separate file in order to reduce imports.
 
 public section
 
-open CategoryTheory Category
-
 namespace CategoryTheory.ObjectProperty
 
 instance {C : Type*} [Category* C] (P : ObjectProperty C)

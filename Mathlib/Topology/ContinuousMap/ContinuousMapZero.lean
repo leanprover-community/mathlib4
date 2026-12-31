@@ -633,7 +633,7 @@ end ContinuousMapZero
 
 namespace ContinuousMap
 
-open ContinuousMapZero
+open scoped ContinuousMapZero
 
 variable {X R : Type*} [TopologicalSpace X] [Zero X] [TopologicalSpace R]
 variable [AddCommGroup R] [IsTopologicalAddGroup R]

@@ -44,7 +44,6 @@ below proof is free, then the proof works nearly verbatim.
 * {cite "dolan1976"}[S. W. Dolan, _A Proof of Jacobson's Theorem_]
 -/
 
-open scoped Polynomial
 open Fintype
 
 /-! Everything in this namespace is internal to the proof of Wedderburn's little theorem. -/
@@ -76,7 +75,6 @@ theorem center_eq_top [Finite D] (hD : InductionHyp D) : Subring.center D = ⊤ 
   set Z := Subring.center D
   -- We proceed by contradiction; that is, we assume the center is strictly smaller than `D`.
   by_contra! hZ
-  let : Field Z := hD.field hZ.lt_top
   set q := card Z with card_Z
   have hq : 1 < q := by rw [card_Z]; exact one_lt_card
   let n := finrank Z D

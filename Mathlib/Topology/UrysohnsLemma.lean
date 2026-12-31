@@ -86,9 +86,9 @@ Urysohn's lemma, normal topological space, locally compact topological space
 
 variable {X : Type*} [TopologicalSpace X]
 
-open Set Filter TopologicalSpace Filter
+open Set Filter
 
-open scoped Topology Pointwise
+open scoped Topology
 
 namespace Urysohns
 

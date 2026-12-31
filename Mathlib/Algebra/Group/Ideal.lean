@@ -23,7 +23,8 @@ submonoid of the ring.
 
 @[expose] public section
 
-open Set Pointwise
+open Set
+open scoped Pointwise
 
 /-- A (left) semigroup ideal in a semigroup `M` is a set `s` such that `a * b ∈ s` whenever
 `b ∈ s`. -/

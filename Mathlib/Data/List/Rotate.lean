@@ -32,7 +32,7 @@ universe u
 
 variable {α : Type u}
 
-open Nat Function
+open Nat
 
 namespace List
 

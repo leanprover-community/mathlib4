@@ -21,11 +21,7 @@ assert_not_exists Field
 
 namespace ENat
 
-variable {a : ℕ∞} {p : ℕ}
-
 section OperationsAndInfty
-
-variable {α : Type*}
 
 @[simp]
 theorem toNat_prod {ι : Type*} {s : Finset ι} {f : ι → ℕ∞} :
