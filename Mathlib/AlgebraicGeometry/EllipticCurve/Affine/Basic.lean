@@ -229,7 +229,7 @@ lemma nonsingular_zero : W.Nonsingular 0 0 ↔ W.a₆ = 0 ∧ IsCoprime W.a₃ W
 lemma nonsingular_iff_variableChange (x y : R) :
     W.Nonsingular x y ↔ (VariableChange.mk 1 x 0 y • W).toAffine.Nonsingular 0 0 := by
   rw [nonsingular_iff, equation_iff_variableChange, nonsingular_iff]
-  congr! 2 <;> simp [variableChange_def] <;> ring1
+  simpa [variableChange_def] using by grind
 
 private lemma equation_zero_iff_nonsingular_zero_of_isUnit_Δ (hΔ : IsUnit W.Δ) :
     W.Equation 0 0 ↔ W.Nonsingular 0 0 := by
