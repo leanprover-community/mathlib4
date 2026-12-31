@@ -6,7 +6,7 @@ Authors: Mario Carneiro, Violeta Hernández Palacios
 module
 
 public import Mathlib.Algebra.Group.Finsupp
-public import Mathlib.Order.Preorder.Finsupp
+public import Mathlib.Data.Finsupp.Order
 public import Mathlib.SetTheory.Ordinal.Exponential
 
 import Mathlib.Data.Finset.Sort
@@ -521,6 +521,7 @@ theorem cantorEval_monotone (b : Ordinal) : Monotone (cantorEval b) := by
     rw [cantorEval_single_add' b hf]
     induction g using induction_on_max with
     | zero =>
+      rw [nonpos_iff_eq_zero] at h
       simp_rw [le_def, zero_apply, nonpos_iff_eq_zero, add_apply, add_eq_zero,
         single_apply_eq_zero] at h
       grind
