@@ -451,10 +451,6 @@ theorem dist_lt_of_dist_lt_modulus (f : C(X, Y)) (ε : ℝ) (h : 0 < ε) {a b : 
 
 end UniformContinuity
 
-end ContinuousMap
-
-namespace ContinuousMap
-
 section LocalNormalConvergence
 
 /-! ## Local normal convergence

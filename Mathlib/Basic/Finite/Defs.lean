@@ -187,11 +187,6 @@ namespace Set
 i.e., if there exists a natural `n : ℕ` and an equivalence `s ≃ Fin n`. -/
 protected def Finite (s : Set α) : Prop := Finite s
 
--- The `protected` attribute does not take effect within the same namespace block.
-end Set
-
-namespace Set
-
 theorem finite_coe_iff {s : Set α} : Finite s ↔ s.Finite := .rfl
 
 /-- Constructor for `Set.Finite` using a `Finite` instance. -/

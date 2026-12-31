@@ -73,10 +73,6 @@ theorem tendsto_atTop_mono [Preorder β] {l : Filter α} {f g : α → β} (h : 
     Tendsto f l atTop → Tendsto g l atTop :=
   tendsto_atTop_mono' l <| Eventually.of_forall h
 
-end Filter
-
-namespace Filter
-
 /-!
 ## Sequences
 -/

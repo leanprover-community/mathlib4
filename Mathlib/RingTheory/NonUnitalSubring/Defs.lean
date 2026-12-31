@@ -282,10 +282,6 @@ theorem mk'_toAddSubgroup {s : Set R} {sm : Subsemigroup R} (hm : ↑sm = s) {sa
     (ha : ↑sa = s) : (NonUnitalSubring.mk' s sm sa hm ha).toAddSubgroup = sa :=
   SetLike.coe_injective ha.symm
 
-end NonUnitalSubring
-
-namespace NonUnitalSubring
-
 variable (s : NonUnitalSubring R)
 
 /-- A non-unital subring contains the ring's 0. -/

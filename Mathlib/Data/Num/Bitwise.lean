@@ -409,10 +409,6 @@ def czAdd : Bool → Bool → SNum → SNum
   | true, false, p => succ p
   | true, true, p => p
 
-end SNum
-
-namespace SNum
-
 /-- `a.bits n` is the vector of the `n` first bits of `a` (starting from the LSB). -/
 def bits : SNum → ∀ n, List.Vector Bool n
   | _, 0 => Vector.nil

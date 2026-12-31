@@ -116,10 +116,6 @@ theorem intCast (n : ℤ) : mapFun f (n : 𝕎 R) = n :=
 
 end mapFun
 
-end WittVector
-
-namespace WittVector
-
 set_option backward.privateInPublic true in
 /-- Evaluates the `n`th Witt polynomial on the first `n` coefficients of `x`,
 producing a value in `R`.

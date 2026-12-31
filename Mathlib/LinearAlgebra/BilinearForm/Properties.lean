@@ -265,10 +265,6 @@ theorem isAlt_zero : (0 : BilinForm R M).IsAlt := fun _ => rfl
 theorem isAlt_neg {B : BilinForm R₁ M₁} : (-B).IsAlt ↔ B.IsAlt :=
   ⟨fun h => neg_neg B ▸ h.neg, IsAlt.neg⟩
 
-end BilinForm
-
-namespace BilinForm
-
 -- Note: This originally involved only left-separating, and was changed (January 2026, PR #34110)
 -- to be symmetric to match `LinearMap.Nondegenerate`. See discussion at this Zulip thread:
 -- https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Nondegenerate.20bilinear.20.2F.20quadratic.20forms/with/568863325

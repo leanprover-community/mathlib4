@@ -335,10 +335,6 @@ theorem diag_map {f : α → β} {A : Matrix n n α} : diag (A.map f) = f ∘ di
 
 end Diag
 
-end Matrix
-
-namespace Matrix
-
 section Transpose
 
 @[simp]

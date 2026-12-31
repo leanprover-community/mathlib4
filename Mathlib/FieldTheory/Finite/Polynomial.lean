@@ -138,10 +138,6 @@ end
 
 end
 
-end MvPolynomial
-
-namespace MvPolynomial
-
 open scoped Cardinal
 open LinearMap Submodule
 

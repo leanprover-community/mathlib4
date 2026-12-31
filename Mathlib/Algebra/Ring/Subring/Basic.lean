@@ -87,10 +87,6 @@ theorem toSubmonoid_strictMono : StrictMono (fun s : Subring R => s.toSubmonoid)
 theorem toSubmonoid_mono : Monotone (fun s : Subring R => s.toSubmonoid) :=
   toSubmonoid_strictMono.monotone
 
-end Subring
-
-namespace Subring
-
 variable (s : Subring R)
 
 /-- Product of a list of elements in a subring is in the subring. -/
