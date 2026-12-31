@@ -304,9 +304,11 @@ instance [HasColimitsOfShape J C]
     [FunctorCategory.HasProjectiveModelStructure J C] :
     HasHomotopyColimitsOfShape J C where
 
-variable [HasHomotopyColimitsOfShape J C]
-
 namespace IsHomotopyColimit
+
+section
+
+variable [HasHomotopyColimitsOfShape J C]
 
 attribute [local instance] HasHomotopyCategory.standard in
 lemma weakEquivalence {F : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
@@ -327,6 +329,15 @@ lemma weakEquivalence'
     (hτ : WeakEquivalence τ := by infer_instance) :
     WeakEquivalence f :=
   weakEquivalence hc (hc'.precompose τ) { hom := f }
+
+end
+
+attribute [local instance] FunctorCategory.projectiveModelStructure.modelCategory
+  HasHomotopyCategory.standard in
+lemma of_isColimit [HasColimitsOfShape J C] [FunctorCategory.HasProjectiveModelStructure J C]
+    {F : J ⥤ C} [IsCofibrant F] {c : Cocone F} (hf : IsColimit c) :
+    IsHomotopyColimit c :=
+  .mk' (by have := (colimit.isIso_desc_iff c).2 ⟨hf⟩; infer_instance )
 
 end IsHomotopyColimit
 

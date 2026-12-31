@@ -6,6 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Projective
+public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 
 /-!
 # ...
@@ -170,5 +171,46 @@ lemma trivialCofibrations_widePushoutShape_eq :
     trivialCofibrations (WidePushoutShape T ⥤ C) =
       leftMorphismPropertyWidePushoutShape T (trivialCofibrations C) :=
   trivialCofibrations_eq_of_wfs _
+
+lemma isCofibrant_widePushoutShape_iff (F : WidePushoutShape T ⥤ C) :
+    IsCofibrant F ↔ IsCofibrant (F.obj none) ∧ ∀ (t : T), Cofibration (F.map (.init t)) := by
+  let F₀ := (Functor.const (WidePushoutShape T)).obj (⊥_ C)
+  let f : F₀ ⟶ F := { app _ := initial.to _ }
+  rw [isCofibrant_iff_of_isInitial f (isColimitOfHasInitialOfPreservesColimit _),
+    isCofibrant_iff, HomotopicalAlgebra.cofibration_iff, cofibrations_widePushoutShape_eq]
+  refine and_congr (by rw [HomotopicalAlgebra.cofibration_iff]) (forall_congr' (fun t ↦ ?_))
+  rw [HomotopicalAlgebra.cofibration_iff]
+  exact arrow_mk_iso_iff _ (Iso.symm (Arrow.isoMk
+    { hom := pushout.inr _ _
+      inv := pushout.desc (initial.to _) (𝟙 _) } (Iso.refl _)))
+
+instance (F : WidePushoutShape T ⥤ C) [IsCofibrant F] (t : T) :
+    Cofibration (F.map (.init t)) :=
+  ((isCofibrant_widePushoutShape_iff F).1 inferInstance).2 t
+
+instance (F : WidePushoutShape T ⥤ C) [IsCofibrant F] (t : WidePushoutShape T) :
+    IsCofibrant (F.obj t) := by
+  have := ((isCofibrant_widePushoutShape_iff F).1 inferInstance).1
+  obtain (_ | t) := t
+  · infer_instance
+  · have := ((isCofibrant_widePushoutShape_iff F).1 inferInstance).2 t
+    exact isCofibrant_of_cofibration (F.map (.init t))
+
+open WalkingSpan in
+lemma isCofibrant_walkingSpan_iff
+    (F : WalkingSpan ⥤ C) :
+    IsCofibrant F ↔ IsCofibrant (F.obj .zero) ∧ Cofibration (F.map Hom.fst) ∧
+      Cofibration (F.map Hom.snd) := by
+  rw [isCofibrant_widePushoutShape_iff]
+  exact and_congr .rfl ⟨fun h ↦ ⟨h _, h _⟩, fun ⟨_, _⟩ ↦ by rintro (_ | _) <;> assumption⟩
+
+lemma isCofibrant_span_iff {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) :
+    IsCofibrant (span f g) ↔ IsCofibrant X ∧ Cofibration f ∧ Cofibration g :=
+  isCofibrant_walkingSpan_iff _
+
+instance {X Y Z : C} [IsCofibrant X] (f : X ⟶ Y) (g : X ⟶ Z) [Cofibration f] [Cofibration g] :
+    IsCofibrant (span f g) := by
+  rw [isCofibrant_span_iff]
+  refine ⟨?_, ?_, ?_⟩ <;> assumption
 
 end HomotopicalAlgebra.FunctorCategory.projectiveModelStructure

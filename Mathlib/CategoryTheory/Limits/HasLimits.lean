@@ -310,6 +310,12 @@ instance isIso_limMap {F G : J ⥤ C} [HasLimit F] [HasLimit G] (α : F ⟶ G) [
     IsIso (limMap α) :=
   ⟨limMap (inv α), by cat_disch , by cat_disch⟩
 
+@[to_dual]
+lemma limit.isIso_lift_iff {F : J ⥤ C} [HasLimit F] (c : Cone F) :
+    IsIso (limit.lift F c) ↔ Nonempty (IsLimit c) :=
+  ⟨fun _ ↦ ⟨IsLimit.ofIsoLimit (limit.isLimit F) (Cone.ext (asIso (lift F c)).symm)⟩,
+    fun ⟨h⟩ ↦ (h.conePointUniqueUpToIso (limit.isLimit F)).isIso_hom⟩
+
 @[to_dual (attr := reassoc (attr := simp)) map_desc]
 theorem limit.lift_map {F G : J ⥤ C} [HasLimit F] [HasLimit G] (c : Cone F) (α : F ⟶ G) :
     limit.lift F c ≫ limMap α = limit.lift G ((Cone.postcompose α).obj c) := by

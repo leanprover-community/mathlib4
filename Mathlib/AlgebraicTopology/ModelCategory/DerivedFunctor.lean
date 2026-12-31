@@ -26,9 +26,9 @@ open CategoryTheory HomotopicalAlgebra
 
 namespace HomotopicalAlgebra
 
-variable {C₁ C₂ D₂ : Type*} [Category* C₁] [Category* C₂] [Category* D₂]
+variable {C₁ C₂ D₁ D₂ : Type*} [Category* C₁] [Category* C₂] [Category* D₁] [Category* D₂]
   [ModelCategory C₁] [CategoryWithWeakEquivalences C₂]
-  (F : C₁ ⥤ C₂) (L₂ : C₂ ⥤ D₂) [L₂.IsHomotopyCategory]
+  (F : C₁ ⥤ C₂) (L₁ : C₁ ⥤ D₁) [L₁.IsHomotopyCategory] (L₂ : C₂ ⥤ D₂) [L₂.IsHomotopyCategory]
 
 namespace CofibrantObject.localizerMorphism
 
@@ -43,8 +43,9 @@ lemma derives : (CofibrantObject.localizerMorphism C₁).Derives (F ⋙ L₂) :=
 instance : (F ⋙ L₂).HasPointwiseLeftDerivedFunctor (weakEquivalences C₁) :=
   (CofibrantObject.localizerMorphism.derives F L₂).hasPointwiseLeftDerivedFunctor
 
-lemma test : (F ⋙ L₂).HasLeftDerivedFunctor (weakEquivalences C₁) :=
-  inferInstance
+instance {F' : D₁ ⥤ D₂} (α : L₁ ⋙ F' ⟶ F ⋙ L₂) [F'.IsLeftDerivedFunctor α (weakEquivalences C₁)]
+    (X₁ : C₁) [IsCofibrant X₁] : IsIso (α.app X₁) :=
+  (CofibrantObject.localizerMorphism.derives F L₂).isIso' α (.mk X₁)
 
 end CofibrantObject.localizerMorphism
 
@@ -60,6 +61,10 @@ lemma derives : (FibrantObject.localizerMorphism C₁).Derives (F ⋙ L₂) :=
 
 instance : (F ⋙ L₂).HasPointwiseRightDerivedFunctor (weakEquivalences C₁) :=
   (FibrantObject.localizerMorphism.derives F L₂).hasPointwiseRightDerivedFunctor
+
+instance {F' : D₁ ⥤ D₂} (α : F ⋙ L₂ ⟶ L₁ ⋙ F') [F'.IsRightDerivedFunctor α (weakEquivalences C₁)]
+    (X₁ : C₁) [IsFibrant X₁] : IsIso (α.app X₁) :=
+  (FibrantObject.localizerMorphism.derives F L₂).isIso_of_isRightDerivedFunctor α (.mk X₁)
 
 end FibrantObject.localizerMorphism
 
