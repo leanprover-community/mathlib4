@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.Expand
 public import Mathlib.RingTheory.PowerSeries.Substitution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Expand power series
 
@@ -86,7 +83,7 @@ theorem expand_subst {f : MvPowerSeries τ S} (hf : HasSubst f) (φ : PowerSerie
 here, but we don't have rename for multivariate power series. And for `eval₂Hom`, `eval₂`
 and `aeval`, the expression does not look good. -/
 
-variable (φ : PowerSeries R) (q : ℕ) (hq : 0 < q)
+variable (φ : PowerSeries R)
 
 @[simp]
 theorem coeff_expand_mul (m : ℕ) :

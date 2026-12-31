@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.Orthogonal
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Diagonal matrices
 
@@ -33,8 +30,6 @@ namespace Matrix
 variable {α β R n m : Type*}
 
 open Function
-
-open Matrix
 
 open scoped Kronecker
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Shifting an affine subspace towards a point
 
@@ -32,7 +29,7 @@ when `r` is a unit.
 
 public section
 
-open Module Submodule Finset AffineMap AffineSubspace
+open Submodule Finset AffineMap
 
 variable {k V P : Type*}
 

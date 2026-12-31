@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.FiberBundle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Standard constructions on fiber bundles
 
@@ -79,7 +76,7 @@ set_option backward.isDefEq.respectTransparency false in
   trivializationAtlas' := {trivialization B F}
   trivializationAt' _ := trivialization B F
   mem_baseSet_trivializationAt' := mem_univ
-  trivialization_mem_atlas' _ := mem_singleton _
+  trivialization_mem_atlas' _ := mem_singleton_self _
   totalSpaceMk_isInducing' _ := (homeomorphProd B F).symm.isInducing.comp
     (isInducing_const_prod.2 .id)
 
@@ -149,7 +146,7 @@ theorem Prod.continuous_to_fun : ContinuousOn (Prod.toFun' e₁ e₂)
   refine ((hf₃.comp_continuousOn hf₂).comp hf₁.continuousOn ?_).congr ?_
   · rw [e₁.source_eq, e₂.source_eq]
     exact mapsTo_preimage _ _
-  rintro ⟨b, v₁, v₂⟩ ⟨hb₁, _⟩
+  rintro ⟨b, v₁, v₂⟩ ⟨hb₁, -⟩
   simp only [f₁, f₂, f₃, Prod.toFun', Prod.mk_inj, Function.comp_apply, and_true]
   rw [e₁.coe_fst]
   rw [e₁.source_eq, mem_preimage]
@@ -221,8 +218,6 @@ theorem prod_symm_apply (x : B) (w₁ : F₁) (w₂ : F₂) :
 
 end Bundle.Trivialization
 
-open Bundle
-
 variable [∀ x, Zero (E₁ x)] [∀ x, Zero (E₂ x)] [∀ x : B, TopologicalSpace (E₁ x)]
   [∀ x : B, TopologicalSpace (E₂ x)] [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
 
@@ -249,8 +244,6 @@ instance {e₁ : Trivialization F₁ (π F₁ E₁)} {e₂ : Trivialization F₂
 end Prod
 
 /-! ### Pullbacks of fiber bundles -/
-
-open Bundle
 
 section
 

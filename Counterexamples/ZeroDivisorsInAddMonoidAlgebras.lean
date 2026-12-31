@@ -28,7 +28,7 @@ nontrivial ring `R` and the additive group `G` with a torsion element can be any
 `A` with a non-zero periodic element.
 
 Besides this example, we also address a comment in `Data.Finsupp.Lex` to the effect that the proof
-that addition is monotone on `α →₀ N` uses that it is *strictly* monotone on `N`.
+that addition is monotone on `α →₀ N` uses that it is _strictly_ monotone on `N`.
 
 The specific statement is about `Finsupp.Lex.addLeftStrictMono` and its analogue
 `Finsupp.Lex.addRightStrictMono`.  We do not need two separate counterexamples, since the
@@ -38,7 +38,7 @@ The example is very simple.  Let `F = {0, 1}` with order determined by `0 < 1` a
 addition (which is the same as `max` in this case).  We denote a function `f : F → F` (which is
 automatically finitely supported!) by `[f 0, f 1]`, listing its values.  Recall that the order on
 finitely supported function is lexicographic, matching the list notation.  The inequality
-`[0, 1] ≤ [1, 0]` holds.  However, adding `[1, 0]` to both sides yields the *reversed* inequality
+`[0, 1] ≤ [1, 0]` holds.  However, adding `[1, 0]` to both sides yields the _reversed_ inequality
 `[1, 1] > [1, 0]`.
 -/
 
@@ -55,7 +55,7 @@ then `R[A]` contains non-zero zero-divisors.  The elements are easy to write dow
 `[a]` and `[a] ^ (n - 1) - 1` are non-zero elements of `R[A]` whose product
 is zero.
 
-Observe that such an element `a` *cannot* be invertible.  In particular, this lemma never applies
+Observe that such an element `a` _cannot_ be invertible.  In particular, this lemma never applies
 if `A` is a group. -/
 theorem zero_divisors_of_periodic {R A} [Nontrivial R] [Ring R] [AddMonoid A] {n : ℕ} (a : A)
     (na : n • a = a) (na1 : (n - 1) • a ≠ 0) :
@@ -98,7 +98,7 @@ theorem zero_divisors_of_torsion {R A} [Nontrivial R] [Ring R] [AddMonoid A] (a 
   · convert Commute.geom_sum₂_mul (R := AddMonoidAlgebra R A) _ (addOrderOf a)
     · rw [single_zero_one, one_pow, mul_one]
     · rw [single_pow, one_pow, addOrderOf_nsmul_eq_zero, single_zero_one, one_pow, sub_self]
-    · simp only [single_zero_one, Commute.one_right]
+    · simp [single_zero_one]
 
 example {R} [Ring R] [Nontrivial R] (n : ℕ) (n0 : 2 ≤ n) :
     ∃ f g : AddMonoidAlgebra R (ZMod n), f ≠ 0 ∧ g ≠ 0 ∧ f * g = 0 :=
@@ -113,7 +113,7 @@ inductive F
 
 /-- The same as `List.getRest`, except that we take the "rest" from the first match, rather than
 from the beginning, returning `[]` if there is no match.  For instance,
-```lean
+```code lean
 #eval dropUntil [1,2] [3,1,2,4,1,2]  -- [4, 1, 2]
 ```
 -/
@@ -123,7 +123,7 @@ def List.dropUntil {α} [DecidableEq α] : List α → List α → List α
 
 open Lean Elab Command in
 /-- `guard_decl na mod` makes sure that the declaration with name `na` is in the module `mod`.
-```lean
+```code lean
 guard_decl Nat.nontrivial Mathlib.Algebra.Ring.Nat -- does nothing
 
 guard_decl Nat.nontrivial Not.In.Here

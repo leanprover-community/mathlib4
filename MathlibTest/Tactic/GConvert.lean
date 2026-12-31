@@ -3,7 +3,10 @@ module
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Order.Filter.Basic
 
-/-! ## General usage -/
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # General usage -/
 
 example (p q : Nat → Prop) (h₁ : ∀ x, p x) (h₂ : ∀ x, p x → q x) : ∀ y, q y := by
   gconvert h₁ using 1
@@ -100,7 +103,7 @@ example (x y : ℝ) : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, x + n = y + ε) ↔
     intro
     linarith
 
-/-! ## Usage after other tactics and with multiple goals -/
+/-! # Usage after other tactics and with multiple goals -/
 
 example : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℚ) < ε) ↔
     ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℚ) ≤ ε := by
@@ -117,7 +120,7 @@ example : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℚ) < ε) ↔
   · gconvert h using 5; exact this.le
   · intro ε hε
     gconvert h (ε / 2) (half_pos hε) using 3; exact this.trans_lt (half_lt_self hε)
-/-! ## Use with `↔` goals -/
+/-! # Use with `↔` goals -/
 
 example (x y : ℚ) (h : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, x + n = y + ε) :
     ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, x - ε = y - n := by
@@ -139,7 +142,7 @@ example : (∃ k > 0, ∃ n ≥ k, n = k) ↔ ∃ k > 0, ∃ n ≥ k, k = n := b
   congr! 6
   exact eq_comm
 
-/-! ## Eventually and frequently -/
+/-! # Eventually and frequently -/
 
 open Filter Topology
 
@@ -158,7 +161,7 @@ example (α : Type*) (f : Filter α) (p q : α → Prop) (h : ∀ᶠ x in f, p x
   gconvert h with x h_peel
   exact h₁ x h_peel
 
-/-! ## Type classes -/
+/-! # Type classes -/
 
 example {R : Type*} [CommRing R] (h : ∀ x : R, ∃ y : R, x + y = 2) :
     ∀ x : R, ∃ y : R, (x + y) ^ 2 = 4 := by
@@ -173,7 +176,7 @@ example {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   observe : a = b⁻¹⁻¹
   simp [this]
 
-/-! ## We need to unfold definitions -/
+/-! # We need to unfold definitions -/
 
 example {α β γ : Type*} {f : α → β} {g : β → γ} (h : Function.Injective (g ∘ f)) :
     Function.Injective f := by
@@ -205,7 +208,7 @@ example (f : ℕ → ℕ) (h : toInf f) : toInf (fun n => 2 * f n) := by
   dsimp
   linarith
 
-/-! ## Error messages -/
+/-! # Error messages -/
 
 #guard_msgs in example (x y : ℝ) (h : x = y) : x = y := by
   gconvert h

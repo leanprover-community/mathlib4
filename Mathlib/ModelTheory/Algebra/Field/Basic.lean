@@ -10,9 +10,6 @@ public import Mathlib.ModelTheory.Algebra.Ring.Basic
 
 import Mathlib.Data.Nat.Cast.Order.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The First-Order Theory of Fields
 
@@ -36,7 +33,7 @@ namespace FirstOrder
 
 namespace Field
 
-open Language FirstOrder.Ring Structure BoundedFormula
+open Language FirstOrder.Ring
 
 /-- An indexing type to name each of the field axioms. The theory
 of fields is defined as the range of a function `FieldAxiom ->

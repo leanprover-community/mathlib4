@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import Mathlib.CategoryTheory.Functor.CurryingThree
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Cat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homotopy category functor is monoidal
 
@@ -25,8 +22,8 @@ We use this in order to construct an equivalence of categories
 
 universe u
 
-open CategoryTheory MonoidalCategory Simplicial SimplicialObject.Truncated
-  CartesianMonoidalCategory Limits
+open CategoryTheory CartesianMonoidalCategory Limits
+open scoped MonoidalCategory SimplicialObject.Truncated
 
 namespace SSet
 

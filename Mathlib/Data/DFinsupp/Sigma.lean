@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.Data.Fintype.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `DFinsupp` on `Sigma` types
 
@@ -33,8 +30,6 @@ variable {ι : Type u} {γ : Type w}
 namespace DFinsupp
 
 section Equiv
-
-open Finset
 
 section SigmaCurry
 

@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 meta import Lean.Elab.Command
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A linter for long commands
 
@@ -53,7 +50,7 @@ public register_option linter.longDeclaration.maxLines : Nat := {
 
 namespace Mathlib.Linter.LongDeclaration
 
-open Lean Elab Command
+open Lean
 
 /-- Add every source line touched by the half-open range `range` to `lines`. -/
 def addRangeLines (fileMap : FileMap) (range : Syntax.Range)

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomial bounds for trigonometric functions
 
@@ -79,7 +76,7 @@ theorem mul_lt_sin {x : ℝ} (hx : 0 < x) (hx' : x < π / 2) : 2 / π * x < sin 
   simpa [-inv_div, mul_inv_cancel_left₀ pi_div_two_pos.ne'] using @lt_sin_mul ((π / 2)⁻¹ * x)
     (mul_pos (inv_pos.2 pi_div_two_pos) hx) (by rwa [← div_eq_inv_mul, div_lt_one pi_div_two_pos])
 
-/-- One half of **Jordan's inequality**.
+/-- One half of *Jordan's inequality*.
 
 In the range `[0, π / 2]`, we have a linear lower bound on `sin`. The other half is given by
 `Real.sin_le`.
@@ -90,11 +87,11 @@ theorem mul_le_sin {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ π / 2) : 2 / π * x �
     (mul_nonneg (inv_nonneg.2 pi_div_two_pos.le) hx)
     (by rwa [← div_eq_inv_mul, div_le_one pi_div_two_pos])
 
-/-- Half of **Jordan's inequality** for negative values. -/
+/-- Half of *Jordan's inequality* for negative values. -/
 lemma sin_le_mul (hx : -(π / 2) ≤ x) (hx₀ : x ≤ 0) : sin x ≤ 2 / π * x := by
   simpa using mul_le_sin (neg_nonneg.2 hx₀) (neg_le.2 hx)
 
-/-- Half of **Jordan's inequality** for absolute values. -/
+/-- Half of *Jordan's inequality* for absolute values. -/
 lemma mul_abs_le_abs_sin (hx : |x| ≤ π / 2) : 2 / π * |x| ≤ |sin x| := by
   wlog hx₀ : 0 ≤ x
   case isFalse => simpa using this (by rwa [abs_neg]) <| neg_nonneg.2 <| le_of_not_ge hx₀
@@ -120,22 +117,29 @@ lemma sin_sq_le_sq : sin x ^ 2 ≤ x ^ 2 := by
 lemma abs_sin_lt_abs (hx : x ≠ 0) : |sin x| < |x| := sq_lt_sq.1 (sin_sq_lt_sq hx)
 lemma abs_sin_le_abs : |sin x| ≤ |x| := sq_le_sq.1 sin_sq_le_sq
 
+/-- For `x ≠ 0` we have `1 - x ^ 2 / 2 < cos x`.
+
+See `Real.cos_lt_one_sub_sq_div_two_add_pow_four` for the matching upper bound and
+`Real.sum_lt_cos` for the general bound. -/
 lemma one_sub_sq_div_two_lt_cos (hx : x ≠ 0) : 1 - x ^ 2 / 2 < cos x := by
   have := (sin_sq_lt_sq (by positivity)).trans_eq' (sin_sq_eq_half_sub (x / 2))
   ring_nf at this
   linarith
 
+/-- For every `x` we have `1 - x ^ 2 / 2 ≤ cos x`.
+
+See `Real.cos_le_one_sub_sq_div_two_add_pow_four` for the matching upper bound. -/
 lemma one_sub_sq_div_two_le_cos : 1 - x ^ 2 / 2 ≤ cos x := by
   rcases eq_or_ne x 0 with rfl | hx
   case inl => simp
   case inr => exact (one_sub_sq_div_two_lt_cos hx).le
 
-/-- Half of **Jordan's inequality** for `cos`. -/
+/-- Half of *Jordan's inequality* for `cos`. -/
 lemma one_sub_mul_le_cos (hx₀ : 0 ≤ x) (hx : x ≤ π / 2) : 1 - 2 / π * x ≤ cos x := by
   simpa [sin_pi_div_two_sub, mul_sub, div_mul_div_comm, mul_comm π, pi_pos.ne']
     using mul_le_sin (x := π / 2 - x) (by simpa) (by simpa)
 
-/-- Half of **Jordan's inequality** for `cos` and negative values. -/
+/-- Half of *Jordan's inequality* for `cos` and negative values. -/
 lemma one_add_mul_le_cos (hx₀ : -(π / 2) ≤ x) (hx : x ≤ 0) : 1 + 2 / π * x ≤ cos x := by
   simpa using one_sub_mul_le_cos (x := -x) (by linarith) (by linarith)
 
@@ -152,6 +156,9 @@ lemma cos_le_one_sub_mul_cos_sq (hx : |x| ≤ π) : cos x ≤ 1 - 2 / π ^ 2 * x
 For 0 < x we have x - x ^ 3 / 6 < sin x.
 
 This inequality is tight, in that the constant 6 is best possible.
+
+See `Real.sin_lt_sub_cube_add_pow_five` for the matching upper bound and
+`Real.sum_lt_sin_of_pos` for the general bound.
 -/
 theorem sin_gt_sub_cube {x : ℝ} (hx : 0 < x) : x - x ^ 3 / 6 < Real.sin x := by
   let f (t : ℝ) : ℝ := Real.sin t - (t - t ^ 3 / 6)
@@ -168,6 +175,8 @@ theorem sin_gt_sub_cube {x : ℝ} (hx : 0 < x) : x - x ^ 3 / 6 < Real.sin x := b
 For 0 ≤ x we have x - x ^ 3 / 6 ≤ sin x.
 
 This inequality is tight, in that the constant 6 is best possible.
+
+See `Real.sin_le_sub_cube_add_pow_five` for the matching upper bound.
 -/
 theorem sin_ge_sub_cube {x : ℝ} (hx : 0 ≤ x) : x - x ^ 3 / 6 ≤ Real.sin x := by
   obtain rfl | hx := hx.eq_or_lt

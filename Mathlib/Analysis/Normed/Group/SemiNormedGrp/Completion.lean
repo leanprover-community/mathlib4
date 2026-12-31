@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.HomCompletion
 public import Mathlib.Analysis.Normed.Group.SemiNormedGrp
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completions of normed groups
 
@@ -70,8 +67,6 @@ theorem completion.map_normNoninc {V W : SemiNormedGrp} {f : V ⟶ W} (hf : f.ho
   NormedAddGroupHom.NormNoninc.normNoninc_iff_norm_le_one.2 <|
     (NormedAddGroupHom.norm_completion f.hom).le.trans <|
       NormedAddGroupHom.NormNoninc.normNoninc_iff_norm_le_one.1 hf
-
-variable (V W : SemiNormedGrp)
 
 /-- Given a normed group hom `V ⟶ W`, this defines the associated morphism
 from the completion of `V` to the completion of `W`.

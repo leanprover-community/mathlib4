@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Geometric distributions
 
 We define the geometric distributions over natural numbers. For `0 < p ≤ 1`, `geometricMeasure p`
@@ -43,9 +40,7 @@ geometric distribution
 
 @[expose] public section
 
-open scoped ENNReal NNReal
-
-open MeasureTheory Real Set
+open MeasureTheory
 
 namespace ProbabilityTheory
 

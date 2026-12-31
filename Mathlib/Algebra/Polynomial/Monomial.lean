@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Univariate monomials
 -/
@@ -22,8 +19,8 @@ namespace Polynomial
 
 universe u
 
-variable {R : Type u} {a : R} {m n : ℕ}
-variable [Semiring R] {r : R[X]}
+variable {R : Type u} {m n : ℕ}
+variable [Semiring R]
 
 lemma monomial_one_eq_iff [Nontrivial R] : (monomial m 1 : R[X]) = monomial n 1 ↔ m = n :=
   monomial_left_inj one_ne_zero

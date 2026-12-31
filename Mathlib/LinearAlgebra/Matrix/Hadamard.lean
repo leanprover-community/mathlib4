@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hadamard product of matrices
 
@@ -189,7 +186,7 @@ end single
 section trace
 
 variable [Fintype m] [Fintype n]
-variable (R) [NonUnitalSemiring α]
+variable [NonUnitalSemiring α]
 
 theorem sum_hadamard_eq : (∑ i : m, ∑ j : n, (A ⊙ B) i j) = trace (A * Bᵀ) :=
   rfl

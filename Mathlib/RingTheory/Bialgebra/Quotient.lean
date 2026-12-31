@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Coalgebra.Quotient
 public import Mathlib.RingTheory.Congruence.Hom
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bialgebra structure on quotients
 
@@ -118,7 +115,7 @@ end RingCon
 
 section Ideal
 
-open Bialgebra Coalgebra LinearMap TensorProduct
+open Coalgebra TensorProduct
 
 variable {R A : Type*} [CommRing R] [Ring A] [Bialgebra R A]
 variable (I : Ideal A) [I.IsTwoSided] [(I.restrictScalars R).IsCoideal]

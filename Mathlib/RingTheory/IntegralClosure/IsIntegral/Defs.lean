@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Polynomial.Degree.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Tactic.Algebraize
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral closure of a subring.
 
@@ -33,8 +30,8 @@ open Polynomial
 
 section Ring
 
-variable {R S A : Type*}
-variable [CommRing R] [Ring A] [Ring S] (f : R →+* S)
+variable {R A : Type*}
+variable [CommRing R] [Ring A]
 
 /-- An element `x` of `A` is said to be integral over `R` with respect to `f`
 if it is a root of a monic polynomial `p : R[X]` evaluated under `f` -/

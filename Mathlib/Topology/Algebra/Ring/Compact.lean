@@ -7,16 +7,12 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.Module.Compact
 import Mathlib.Topology.Algebra.Ring.Ideal
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Compact Hausdorff Rings
@@ -35,7 +31,7 @@ set_option doc.verso.suggestions false
 ## TODO
 
 Show that compact Hausdorff rings are totally disconnected and linearly topologized.
-See https://ncatlab.org/nlab/show/compact+Hausdorff+rings+are+profinite
+See {url}`https://ncatlab.org/nlab/show/compact+Hausdorff+rings+are+profinite`
 -/
 
 public section

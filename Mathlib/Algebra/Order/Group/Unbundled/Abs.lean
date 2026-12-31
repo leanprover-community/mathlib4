@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Order.Group.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute values in ordered groups
 
@@ -21,8 +18,8 @@ negation. This generalizes the usual absolute value on real numbers (`|x| = max 
 
 ## Notation
 
-- `|a|`: The _absolute value_ of an element `a` of an additive lattice ordered group
-- `|a|ₘ`: The _absolute value_ of an element `a` of a multiplicative lattice ordered group
+* `|a|`: The _absolute value_ of an element `a` of an additive lattice ordered group
+* `|a|ₘ`: The _absolute value_ of an element `a` of a multiplicative lattice ordered group
 -/
 
 @[expose] public section

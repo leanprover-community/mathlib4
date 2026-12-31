@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.ModularForms.Discriminant
 
 import Mathlib.Algebra.Order.Floor.Semifield
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dimension formula and Sturm bound for level 1 modular forms
 
@@ -33,12 +30,9 @@ for `𝒮ℒ` (= `SL(2, ℤ)`) of even weight.
 
 @[expose] public noncomputable section
 
-open UpperHalfPlane ModularForm SlashInvariantForm SlashInvariantFormClass
-  CuspFormClass OnePoint Filter EisensteinSeries Asymptotics
+open UpperHalfPlane ModularForm SlashInvariantForm OnePoint Filter EisensteinSeries Asymptotics
 
 open scoped MatrixGroups
-
-open scoped Topology
 
 section DeltaIsomorphism
 
@@ -290,11 +284,11 @@ instance (k : ℤ) : FiniteDimensional ℂ (ModularForm 𝒮ℒ k) := by
   · rw [levelOne_odd_weight_rank_zero hk_odd]
     exact Cardinal.aleph0_pos
 
-/-- **Sturm bound for level-1 modular forms (natural weight).** If a modular form `f` of weight
+/-- *Sturm bound for level-1 modular forms (natural weight).* If a modular form `f` of weight
 `k : ℕ` has q-expansion of order strictly greater than `k / 12`, then `f` is identically zero. -/
 theorem sturm_bound_levelOne_nat {k : ℕ} {f : ModularForm 𝒮ℒ (k : ℤ)}
     (h : (↑(k / 12) : ℕ∞) < (qExpansion 1 f).order) : f = 0 := by
-  induction k using Nat.strong_induction_on with | _ k ih =>
+  induction k using Nat.strong_induction_on with | ind k ih
   have h0 : (qExpansion 1 f).coeff 0 = 0 :=
     PowerSeries.coeff_of_lt_order _ ((Nat.cast_nonneg _).trans_lt h)
   suffices CuspForm.discriminantEquiv (toCuspForm f h0) = 0 by
@@ -308,7 +302,7 @@ theorem sturm_bound_levelOne_nat {k : ℕ} {f : ModularForm 𝒮ℒ (k : ℤ)}
       discriminant_qExpansion_order, add_comm, hsucc, Nat.cast_add, Nat.cast_one] at h
     exact (ENat.add_lt_add_iff_right (ENat.natCast_ne_top 1)).mp h
 
-/-- **Sturm bound for level-1 modular forms.** If a modular form `f` of weight `k` for `SL(2, ℤ)`
+/-- *Sturm bound for level-1 modular forms.* If a modular form `f` of weight `k` for `SL(2, ℤ)`
 has q-expansion of order strictly greater than `k / 12`, then `f` is identically zero.
 Corollary of the natural-weight version `sturm_bound_levelOne_nat`. -/
 theorem sturm_bound_levelOne {k : ℤ} {f : ModularForm 𝒮ℒ k}

@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # q-expansions of functions on the upper half plane
 
@@ -59,9 +56,9 @@ assert_not_exists AddCircle.fourierCoeffOn -- guard against import creep
 
 @[expose] public noncomputable section
 
-open ModularForm Complex Filter Function Matrix.SpecialLinearGroup Metric Set UpperHalfPlane
+open Complex Filter Function UpperHalfPlane
 
-open scoped Real MatrixGroups CongruenceSubgroup Topology Manifold
+open scoped Real Topology Manifold
 
 variable {k : ℤ} {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup (GL (Fin 2) ℝ)} {h : ℝ} (f : F)
 
@@ -246,7 +243,6 @@ private lemma hasFPowerSeriesOnBall_update {f : ℍ → ℂ} (hh : 0 < h) {c : �
     rcases eq_or_ne r 0 with rfl | hr'
     · simp
     · lift r to NNReal using hr.ne_top
-      let : FiniteDimensional ℝ ℂ := basisOneI.finiteDimensional_of_finite
       apply FormalMultilinearSeries.le_radius_of_summable
       simpa [smul_eq_mul, norm_mul, mul_comm, mul_left_comm, mul_assoc] using
         (hasSum_cuspFunction_of_hasSum_punctured hh hf (q := r) (by simpa using hr)
@@ -361,8 +357,6 @@ theorem exp_decay_sub_atImInfty {f : ℍ → ℂ} (hh : 0 < h)
     (cuspFunction_apply_zero hh (analyticAt_cuspFunction_zero hh hfper hfhol hfbdd) hfper).symm
 
 namespace IsZeroAtImInfty
-
-variable {f}
 
 lemma zero_at_infty_comp_ofComplex {f : ℍ → ℂ} (hf : IsZeroAtImInfty f) :
     ZeroAtFilter I∞ (f ∘ ofComplex) :=
@@ -718,9 +712,14 @@ lemma qExpansionAlgHom_apply [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictP
 
 open scoped DirectSum in
 @[simp]
+lemma toRingHom_qExpansionAlgHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
+    (qExpansionAlgHom h hh hΓ).toRingHom = qExpansionRingHom h hh hΓ :=
+  rfl
+
+open scoped DirectSum in
+@[deprecated toRingHom_qExpansionAlgHom +typeChanged (since := "2026-12-10")]
 lemma qExpansionAlgHom_toRingHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
-    (qExpansionAlgHom h hh hΓ : (⨁ k, ModularForm Γ k) →+* PowerSeries ℂ) =
-      qExpansionRingHom h hh hΓ :=
+    RingHom.ofClass (qExpansionAlgHom h hh hΓ) = qExpansionRingHom h hh hΓ :=
   rfl
 
 lemma qExpansion_of_mul [Γ.HasDetPlusMinusOne] (hh : 0 < h)

@@ -23,12 +23,10 @@ Finally, we use this to show unique factorization domains are integrally closed.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Rational_root_theorem
+* {url}`https://en.wikipedia.org/wiki/Rational_root_theorem`
 -/
 
 public section
-
-open scoped Polynomial
 
 section ScaleRoots
 
@@ -61,13 +59,12 @@ variable [Algebra A K] [IsFractionRing A K]
 
 open IsFractionRing IsLocalization Polynomial UniqueFactorizationMonoid
 
-/-- **Rational root theorem** part 1:
+/-- *Rational root theorem* part 1:
 if `r : f.codomain` is a root of a polynomial over the ufd `A`,
 then the numerator of `r` divides the constant coefficient -/
 theorem num_dvd_of_is_root {p : A[X]} {r : K} (hr : aeval r p = 0) : num A r ∣ p.coeff 0 := by
   suffices num A r ∣ (scaleRoots p (den A r)).coeff 0 by
     simp only [coeff_scaleRoots] at this
-    have inst := Classical.propDecidable
     by_cases hr : num A r = 0
     · simp_all [nonZeroDivisors.coe_ne_zero]
     · refine dvd_of_dvd_mul_left_of_no_prime_factors hr ?_ this
@@ -106,7 +103,7 @@ theorem den_dvd_of_is_root {p : A[X]} {r : K} (hr : aeval r p = 0) :
     zero_mul]
   exact dvd_zero _
 
-/-- **Integral root theorem**:
+/-- *Integral root theorem*:
 if `r : f.codomain` is a root of a monic polynomial over the ufd `A`,
 then `r` is an integer -/
 theorem isInteger_of_is_root_of_monic {p : A[X]} (hp : Monic p) {r : K} (hr : aeval r p = 0) :
@@ -146,3 +143,10 @@ theorem IsIntegral.mem_range_ratCast_iff {α : Type*} [DivisionRing α] [CharZer
 
 @[deprecated (since := "2026-07-17")]
 alias IsIntegral.exists_int_iff_exists_rat := IsIntegral.mem_range_ratCast_iff
+
+/-- Let `S` be an integral extension of `ℤ` of characteristic zero. Then `a` divides `b` in `ℤ` if
+and only if it does in `S`. -/
+@[simp, norm_cast]
+theorem Int.cast_dvd_cast_iff {S : Type*} [CommRing S] [CharZero S] [Algebra.IsIntegral ℤ S]
+    {a b : ℤ} : (a : S) ∣ (b : S) ↔ a ∣ b := by
+  simpa using IsIntegrallyClosed.algebraMap_dvd_iff (S := S) (a := a) (b := b)

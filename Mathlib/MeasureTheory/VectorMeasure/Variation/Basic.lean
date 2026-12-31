@@ -11,9 +11,6 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Defs
 
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of variation
 
@@ -32,7 +29,7 @@ such vector-valued measures.
 
 ## References
 
-* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 public section

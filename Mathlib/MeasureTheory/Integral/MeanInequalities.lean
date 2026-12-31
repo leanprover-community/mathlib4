@@ -12,9 +12,6 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mean value inequalities for integrals
 
@@ -61,7 +58,8 @@ only to prove the more general results:
 
 noncomputable section
 
-open NNReal ENNReal MeasureTheory Finset
+open MeasureTheory Finset
+open scoped NNReal ENNReal
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
@@ -303,20 +301,20 @@ theorem lintegral_mul_prod_norm_pow_le {α ι : Type*} [MeasurableSpace α] {μ 
     ≤ ∏ j ∈ insertNone s, (∫⁻ t, Option.elim j (g t) (fun j ↦ f j t) ∂μ) ^ Option.elim j q p by
     simpa using this
   refine ENNReal.lintegral_prod_norm_pow_le _ ?_ ?_ ?_
-  · rintro (_ | i) hi
+  · rintro (- | i) hi
     · exact hg
     · refine hf i ?_
       simpa using hi
   · simp_rw [sum_insertNone, Option.elim]
     exact hpq
-  · rintro (_ | i) hi
+  · rintro (- | i) hi
     · exact hq
     · refine hp i ?_
       simpa using hi
 
 theorem lintegral_rpow_add_lt_top_of_lintegral_rpow_lt_top {p : ℝ} {f g : α → ℝ≥0∞}
     (hf : AEMeasurable f μ) (hf_top : (∫⁻ a, f a ^ p ∂μ) < ⊤) (hg_top : (∫⁻ a, g a ^ p ∂μ) < ⊤)
-    (hp1 : 1 ≤ p) : (∫⁻ a, (f + g) a ^ p ∂μ) < ⊤ := by
+    (hp1 : 1 ≤ p) : (∫⁻ a, (f + g) a ^ p ∂μ) < ⊤ :=
   calc
     (∫⁻ a : α, (f a + g a) ^ p ∂μ) ≤
         ∫⁻ a, (2 : ℝ≥0∞) ^ (p - 1) * f a ^ p + (2 : ℝ≥0∞) ^ (p - 1) * g a ^ p ∂μ := by
@@ -373,7 +371,7 @@ theorem lintegral_rpow_add_le_add_eLpNorm_mul_lintegral_rpow_add {p q : ℝ}
     (hpq : p.HolderConjugate q) {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     ∫⁻ a, (f + g) a ^ p ∂μ ≤
       ((∫⁻ a, f a ^ p ∂μ) ^ (1 / p) + (∫⁻ a, g a ^ p ∂μ) ^ (1 / p)) *
-        (∫⁻ a, (f a + g a) ^ p ∂μ) ^ (1 / q) := by
+        (∫⁻ a, (f a + g a) ^ p ∂μ) ^ (1 / q) :=
   calc
     (∫⁻ a, (f + g) a ^ p ∂μ) ≤ ∫⁻ a, (f + g) a * (f + g) a ^ (p - 1) ∂μ := by
       gcongr with a
@@ -431,7 +429,7 @@ private theorem lintegral_Lp_add_le_aux {p q : ℝ} (hpq : p.HolderConjugate q) 
   conv_lhs at h => rw [← one_mul (∫⁻ a : α, (f + g) a ^ p ∂μ)]
   rwa [← mul_assoc, ENNReal.mul_le_mul_iff_left h_add_zero h_add_top, mul_comm] at h
 
-/-- **Minkowski's inequality for functions** `α → ℝ≥0∞`: the `ℒp` seminorm of the sum of two
+/-- *Minkowski's inequality for functions* `α → ℝ≥0∞`: the `ℒp` seminorm of the sum of two
 functions is bounded by the sum of their `ℒp` seminorms. -/
 theorem lintegral_Lp_add_le {p : ℝ} {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     (hp1 : 1 ≤ p) :

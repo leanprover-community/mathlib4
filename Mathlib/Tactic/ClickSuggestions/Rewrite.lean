@@ -9,9 +9,6 @@ public meta import Mathlib.Control.Basic
 public meta import Mathlib.Tactic.ClickSuggestions.Util
 public import Mathlib.Tactic.ClickSuggestions.SectionState
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Support for `rw` suggestions in `#click_suggestions`
 -/
@@ -20,7 +17,7 @@ public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
 
-open Lean Meta ProofWidgets
+open Lean Meta
 
 /-- The structure for rewrite lemmas stored in the `RefinedDiscrTree`. -/
 structure RwLemma where

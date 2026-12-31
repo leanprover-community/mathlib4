@@ -11,6 +11,9 @@ public import Mathlib.Order.WithBot
 public import Mathlib.Tactic.Coe
 public import Mathlib.Tactic.Lift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Some tests of the `lift` tactic. -/
 
 example (n : ℤ) (hn : 0 ≤ n) : 0 ≤ n + 1 := by
@@ -198,7 +201,7 @@ example (x : WithBot Unit) (h : x ≠ ⊥) : True := by
 
 example (n : ℕ) (hn : 0 < n) : True := by
   lift n to ℕ+
-  · guard_target =ₛ 0 < n
+  · guard_target = 0 < n
     exact hn
 
   guard_hyp n : ℕ+

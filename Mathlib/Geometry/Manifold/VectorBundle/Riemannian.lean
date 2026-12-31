@@ -10,9 +10,6 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Riemannian vector bundles
 
 Given a vector bundle over a manifold whose fibers are all endowed with a scalar product, we
@@ -49,7 +46,7 @@ variable
 
 open Bundle ContinuousLinearMap ENat Bornology
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff
 
 section
 
@@ -231,7 +228,7 @@ section Construction
 
 variable
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
-  {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} {n n' : ℕ∞ω}
+  {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} {n : ℕ∞ω}
   {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {E : B → Type*} [TopologicalSpace (TotalSpace F E)]

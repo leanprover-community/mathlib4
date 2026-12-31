@@ -13,9 +13,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Order.Filter.AtTopBot.Interval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sums over symmetric integer intervals
 
@@ -28,7 +25,7 @@ We also prove that these filters are all `NeBot` and `LeAtTop`.
 
 @[expose] public section
 
-open Finset Function Filter SummationFilter
+open Finset Function Filter
 
 open scoped Topology
 

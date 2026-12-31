@@ -10,9 +10,6 @@ public import Mathlib.Analysis.LocallyConvex.Basic
 
 import Mathlib.Algebra.Order.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Seminorms
 
@@ -158,8 +155,6 @@ instance : IsZeroApply (Seminorm 𝕜 E) where
 instance : Inhabited (Seminorm 𝕜 E) :=
   ⟨0⟩
 
-variable (p : Seminorm 𝕜 E) (x : E) (r : ℝ)
-
 /-- Any action on `ℝ` which factors through `ℝ≥0` applies to a seminorm. -/
 instance instSMul [SMul R ℝ] [SMul R ℝ≥0] [IsScalarTower R ℝ≥0 ℝ] : SMul R (Seminorm 𝕜 E) where
   smul r p :=
@@ -204,16 +199,12 @@ instance instIsOrderedCancelAddMonoid : IsOrderedCancelAddMonoid (Seminorm 𝕜 
 instance instMulAction [Monoid R] [MulAction R ℝ] [SMul R ℝ≥0] [IsScalarTower R ℝ≥0 ℝ] :
     MulAction R (Seminorm 𝕜 E) := fast_instance% FunLike.mulAction
 
-variable (𝕜 E)
-
 @[deprecated (since := "2026-06-22")] alias coeFnAddMonoidHom := FunLike.coeAddMonoidHom
 
 @[deprecated (since := "2026-06-22")] alias coeFnAddMonoidHom_apply := FunLike.coeAddMonoidHom_apply
 
 @[deprecated (since := "2026-06-22")] alias coeFnAddMonoidHom_injective :=
   FunLike.coeAddMonoidHom_injective
-
-variable {𝕜 E}
 
 instance instDistribMulAction [Monoid R] [DistribMulAction R ℝ] [SMul R ℝ≥0]
     [IsScalarTower R ℝ≥0 ℝ] : DistribMulAction R (Seminorm 𝕜 E) := fast_instance%
@@ -434,7 +425,7 @@ variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] {p q : Seminorm �
 /-- Auxiliary lemma to show that the infimum of seminorms is well-defined. -/
 theorem bddBelow_range_add : BddBelow (range fun u => p u + q (x - u)) :=
   ⟨0, by
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     dsimp; positivity⟩
 
 noncomputable instance instInf : Min (Seminorm 𝕜 E) where
@@ -445,7 +436,7 @@ noncomputable instance instInf : Min (Seminorm 𝕜 E) where
         intro a x
         obtain rfl | ha := eq_or_ne a 0
         · rw [norm_zero, zero_mul, zero_smul]
-          refine
+          exact
             ciInf_eq_of_forall_ge_of_forall_gt_exists_lt
               (fun i => by positivity)
               fun x hx => ⟨0, by rwa [map_zero, sub_zero, map_zero, add_zero]⟩
@@ -751,12 +742,10 @@ lemma closedBall_eq_metric :
 
 /-- The image of a ball under addition with a singleton is another ball. -/
 theorem vadd_ball (p : Seminorm 𝕜 E) : x +ᵥ p.ball y r = p.ball (x +ᵥ y) r := by
-  let := AddGroupSeminorm.toSeminormedAddCommGroup p.toAddGroupSeminorm
   simp [ball_eq_metric]
 
 /-- The image of a closed ball under addition with a singleton is another closed ball. -/
 theorem vadd_closedBall (p : Seminorm 𝕜 E) : x +ᵥ p.closedBall y r = p.closedBall (x +ᵥ y) r := by
-  let := AddGroupSeminorm.toSeminormedAddCommGroup p.toAddGroupSeminorm
   simp [closedBall_eq_metric]
 
 end SMul
@@ -994,7 +983,7 @@ end NormedDivisionRing
 
 section NormedField
 
-variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] (p : Seminorm 𝕜 E) {r : ℝ} {x : E}
+variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
 
 theorem closedBall_iSup {ι : Sort*} {p : ι → Seminorm 𝕜 E} (hp : BddAbove (range p)) (e : E)
     {r : ℝ} (hr : 0 < r) : closedBall (⨆ i, p i) e r = ⋂ i, closedBall (p i) e r := by
@@ -1193,7 +1182,7 @@ theorem continuous_of_le [TopologicalSpace E] [IsTopologicalAddGroup E]
 theorem continuous_finsetSum [TopologicalSpace E]
     {p : ι → Seminorm 𝕝 E} {s : Finset ι} (hp : ∀ i ∈ s, Continuous (p i)) :
     Continuous ((∑ i ∈ s, p i : Seminorm 𝕝 E) : E → ℝ) := by
-  change Continuous (fun x ↦ FunLike.coeAddMonoidHom _ _ _ (∑ i ∈ s, p i) x)
+  change Continuous (fun x ↦ FunLike.coeAddMonoidHom _ (∑ i ∈ s, p i) x)
   simp_rw [map_sum, Finset.sum_apply]
   exact _root_.continuous_finsetSum s hp
 

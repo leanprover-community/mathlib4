@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fibers of functors
 
@@ -57,7 +54,7 @@ analogously to the standard fibers.
 
 universe v₃ u₃ v₂ u₂ v₁ u₁
 
-open CategoryTheory Functor Category IsCartesian IsHomLift Fiber
+open CategoryTheory Functor Category IsHomLift Fiber
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
@@ -118,7 +115,7 @@ variable {p : 𝒳 ⥤ 𝒮} [HasFibers p]
 
 @[simp]
 lemma proj_eq {S : 𝒮} (a : Fib p S) : p.obj ((ι S).obj a) = S := by
-  simp only [← comp_obj, comp_const, const_obj_obj]
+  simp [← comp_obj, comp_const]
 
 /-- The morphism `R ⟶ S` in `𝒮` obtained by projecting a morphism
 `φ : (ι R).obj a ⟶ (ι S).obj b`. -/
@@ -210,13 +207,13 @@ noncomputable def inducedMap : b ⟶ b' :=
 
 @[reassoc]
 lemma inducedMap_comp : (ι R).map (inducedMap f ψ φ) ≫ ψ = φ := by
-  simp only [inducedMap, Fib.map_homMk, IsCartesian.fac]
+  simp [inducedMap]
 
 end
 
 section
 
-variable [IsFibered p] {R S : 𝒮} {a : 𝒳} {b : Fib p R}
+variable [IsFibered p] {R S : 𝒮} {a : 𝒳}
 
 /-- Given `a : 𝒳`, `b : Fib p R`, and a diagram
 ```

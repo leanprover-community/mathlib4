@@ -9,22 +9,15 @@ public import Mathlib.RingTheory.Finiteness.Defs
 
 import Mathlib.LinearAlgebra.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely generated product (sub)modules
 -/
 
 public section
 
-open Function (Surjective)
-
 namespace Submodule
 
 variable {R : Type*} {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
-
-open Set
 
 variable {P : Type*} [AddCommMonoid P] [Module R P]
 

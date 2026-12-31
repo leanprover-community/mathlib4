@@ -14,9 +14,6 @@ public import Mathlib.Data.Matrix.Diagonal
 
 import Mathlib.Algebra.Regular.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrix multiplication
 
@@ -300,8 +297,6 @@ lemma not_injective_dotProduct_right (a : m → α) :
 end CommRing
 
 end DotProduct
-
-open Matrix
 
 namespace Matrix
 
@@ -637,8 +632,6 @@ instance (priority := low) [SetLike F R] [SubsemiringClass F R] (S : F) [IsStabl
   .of_injective _ (Subsemiring.subtype_injective <| .ofClass S)
 
 end IsStablyFiniteRing
-
-open Matrix
 
 namespace Matrix
 
@@ -1229,8 +1222,6 @@ theorem vecMul_intCast (x : ℤ) (v : m → α) : v ᵥ* x = MulOpposite.op (x :
 end NonAssocRing
 
 section Transpose
-
-open Matrix
 
 @[simp]
 theorem transpose_mul [AddCommMonoid α] [CommMagma α] [Fintype n] (M : Matrix m n α)

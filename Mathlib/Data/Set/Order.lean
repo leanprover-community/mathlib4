@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Set.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order structures and monotonicity lemmas for `Set`
 -/
@@ -20,7 +17,7 @@ universe u v
 
 namespace Set
 
-variable {α : Type u} {β : Type v} {a b : α} {s : Set α}
+variable {α : Type u} {β : Type v} {s : Set α}
 
 section Preorder
 

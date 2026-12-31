@@ -53,8 +53,8 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's _General Topology_][zbMATH02107988]
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 
 @[expose] public section
@@ -70,7 +70,7 @@ section Separation
 /-- A T₀ space, also known as a Kolmogorov space, is a topological space such that for every pair
 `x ≠ y`, there is an open set containing one but not the other. We formulate the definition in terms
 of the `Inseparable` relation. -/
-@[stacks 004X "(2)"]
+@[stacks 004X "(2)", pibase topology P000001]
 class T0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- Two inseparable points in a T₀ space are equal. -/
   t0 : ∀ ⦃x y : X⦄, Inseparable x y → x = y
@@ -171,7 +171,7 @@ theorem IsClosed.exists_closed_singleton [T0Space X] [CompactSpace X] {S : Set X
     (hS : IsClosed S) (hne : S.Nonempty) : ∃ x : X, x ∈ S ∧ IsClosed ({x} : Set X) := by
   obtain ⟨V, Vsub, Vne, Vcls, hV⟩ := hS.exists_minimal_nonempty_closed_subset hne
   rcases minimal_nonempty_closed_eq_singleton Vcls Vne hV with ⟨x, rfl⟩
-  exact ⟨x, Vsub (mem_singleton x), Vcls⟩
+  exact ⟨x, Vsub (mem_singleton_self x), Vcls⟩
 
 theorem minimal_nonempty_open_subsingleton [T0Space X] {s : Set X} (hs : IsOpen s)
     (hmin : ∀ t, t ⊆ s → t.Nonempty → IsOpen t → t = s) : s.Subsingleton := by
@@ -277,7 +277,7 @@ A topological space is called an R₀ space, if `Specializes` relation is symmet
 In other words, given two points `x y : X`,
 if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`.
 -/
-@[mk_iff]
+@[mk_iff, pibase topology P000135]
 class R0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- In an R₀ space, the `Specializes` relation is symmetric. -/
   specializes_symm : Std.Symm (Specializes : X → X → Prop)
@@ -362,6 +362,7 @@ end R0Space
 /-- A T₁ space, also known as a Fréchet space, is a topological space
   where every singleton set is closed. Equivalently, for every pair
   `x ≠ y`, there is an open set containing `x` and not `y`. -/
+@[pibase topology P000002]
 class T1Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- A singleton in a T₁ space is a closed set. -/
   t1 : ∀ x, IsClosed ({x} : Set X)
@@ -397,23 +398,34 @@ theorem Ne.nhdsWithin_sdiff_singleton [T1Space X] {x y : X} (h : x ≠ y) (s : S
 @[deprecated (since := "2026-06-03")]
 alias Ne.nhdsWithin_diff_singleton := Ne.nhdsWithin_sdiff_singleton
 
-lemma nhdsWithin_compl_singleton_le [T1Space X] (x y : X) : 𝓝[{x}ᶜ] x ≤ 𝓝[{y}ᶜ] x := by
+lemma nhdsNE_le_nhdsWithin_compl_singleton [T1Space X] (x y : X) : 𝓝[≠] x ≤ 𝓝[{y}ᶜ] x := by
   rcases eq_or_ne x y with rfl | hy
   · exact Eq.le rfl
   · rw [Ne.nhdsWithin_compl_singleton hy]
     exact nhdsWithin_le_nhds
 
-theorem isOpen_setOfPred_eventually_nhdsWithin [T1Space X] {p : X → Prop} :
-    IsOpen { x | ∀ᶠ y in 𝓝[≠] x, p y } := by
-  refine isOpen_iff_mem_nhds.mpr fun a ha => ?_
-  filter_upwards [eventually_nhds_nhdsWithin.mpr ha] with b hb
-  rcases eq_or_ne a b with rfl | h
-  · exact hb
-  · rw [h.symm.nhdsWithin_compl_singleton] at hb
-    exact hb.filter_mono nhdsWithin_le_nhds
+@[deprecated (since := "2026-12-19")]
+alias nhdsWithin_compl_singleton_le := nhdsNE_le_nhdsWithin_compl_singleton
+
+lemma eventually_nhds_nhdsNE [T1Space X] {p : X → Prop} {x : X} :
+    (∀ᶠ y in 𝓝 x, ∀ᶠ z in 𝓝[≠] y, p z) ↔ ∀ᶠ y in 𝓝[≠] x, p y :=
+  ⟨(·.self_of_nhds), fun h ↦ eventually_nhds_nhdsWithin.mpr h |>.mono fun y hy ↦
+    hy.filter_mono <| nhdsNE_le_nhdsWithin_compl_singleton y x⟩
+
+theorem isOpen_setOfPred_eventually_nhdsNE_apply [TopologicalSpace Y] [T1Space Y]
+    {f : X → Y} {p : Y → Prop} (hfc : Continuous f) :
+    IsOpen {x | ∀ᶠ y in 𝓝[≠] (f x), p y} :=
+  isOpen_setOfPred_eventually_nhdsWithin_apply hfc nhdsNE_le_nhdsWithin_compl_singleton
+
+theorem isOpen_setOfPred_eventually_nhdsNE [T1Space X] {p : X → Prop} :
+    IsOpen {x | ∀ᶠ y in 𝓝[≠] x, p y} :=
+  isOpen_setOfPred_eventually_nhdsNE_apply continuous_id
+
+@[deprecated (since := "2026-12-19")]
+alias isOpen_setOfPred_eventually_nhdsWithin := isOpen_setOfPred_eventually_nhdsNE
 
 @[deprecated (since := "2026-07-09")]
-alias isOpen_setOf_eventually_nhdsWithin := isOpen_setOfPred_eventually_nhdsWithin
+alias isOpen_setOf_eventually_nhdsWithin := isOpen_setOfPred_eventually_nhdsNE
 
 @[simp] protected lemma Set.Finite.isClosed [T1Space X] {s : Set X} (hs : s.Finite) :
     IsClosed s := by
@@ -633,7 +645,7 @@ theorem nhdsWithin_insert_of_ne [T1Space X] {x y : X} {s : Set X} (hxy : x ≠ y
   refine le_antisymm (Filter.le_def.2 fun t ht => ?_) (nhdsWithin_mono x <| subset_insert y s)
   obtain ⟨o, ho, hxo, host⟩ := mem_nhdsWithin.mp ht
   refine mem_nhdsWithin.mpr ⟨o \ {y}, ho.sdiff isClosed_singleton, ⟨hxo, hxy⟩, ?_⟩
-  rw [inter_insert_of_notMem <| notMem_sdiff_of_mem (mem_singleton y)]
+  rw [inter_insert_of_notMem <| notMem_sdiff_of_mem (mem_singleton_self y)]
   exact (inter_subset_inter sdiff_subset Subset.rfl).trans host
 
 /-- If `t` is a subset of `s`, except for one point,
@@ -647,12 +659,8 @@ theorem insert_mem_nhdsWithin_of_subset_insert [T1Space X] {x y : X} {s t : Set 
   exact mem_of_superset self_mem_nhdsWithin (subset_insert x s)
 
 lemma eventuallyEqSet_insert [T1Space X] {s t : Set X} {x y : X} (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    insert x s =ᶠ[𝓝 x] insert x t := by
-  simp_rw [eventuallyEqSet_iff] at h ⊢
-  simp_rw [← union_singleton, ← nhdsWithin_univ, ← compl_union_self {x},
-    nhdsWithin_union, eventually_sup, nhdsWithin_singleton,
-    eventually_pure, union_singleton, mem_insert_iff, true_or, and_true]
-  filter_upwards [nhdsWithin_compl_singleton_le x y h] with y using or_congr (Iff.rfl)
+    insert x s =ᶠ[𝓝 x] insert x t :=
+  eventuallyEqSet_insert_iff.mpr <| nhdsNE_le_nhdsWithin_compl_singleton x y h
 
 @[deprecated (since := "2026-08-14")] alias eventuallyEq_insert := eventuallyEqSet_insert
 
@@ -799,9 +807,8 @@ alias continuousWithinAt_diff_singleton := continuousWithinAt_sdiff_singleton
 continuous at `x` within one set or the other. -/
 theorem continuousWithinAt_congr_set' [TopologicalSpace Y] [T1Space X]
     {x : X} {s t : Set X} {f : X → Y} (y : X) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    ContinuousWithinAt f s x ↔ ContinuousWithinAt f t x := by
-  rw [← continuousWithinAt_insert_self (s := s), ← continuousWithinAt_insert_self (s := t)]
-  exact continuousWithinAt_congr_set (eventuallyEqSet_insert h)
+    ContinuousWithinAt f s x ↔ ContinuousWithinAt f t x :=
+  continuousWithinAt_congr_set_nhdsNE <| nhdsNE_le_nhdsWithin_compl_singleton x y h
 
 theorem ContinuousWithinAt.eq_const_of_mem_closure [TopologicalSpace Y] [T1Space Y]
     {f : X → Y} {s : Set X} {x : X} {c : Y} (h : ContinuousWithinAt f s x) (hx : x ∈ closure s)
@@ -839,7 +846,7 @@ infinite. -/
 theorem infinite_of_mem_nhds {X} [TopologicalSpace X] [T1Space X] (x : X) [hx : NeBot (𝓝[≠] x)]
     {s : Set X} (hs : s ∈ 𝓝 x) : Set.Infinite s := by
   refine fun hsf => hx.ne' ?_
-  rw [← isOpen_singleton_iff_punctured_nhds]
+  rw [← isOpen_singleton_iff_nhdsNE]
   exact isOpen_singleton_of_finite_mem_nhds x hs hsf
 
 instance (priority := low) [DiscreteTopology X] : T1Space X where t1 _ := isClosed_discrete _
@@ -935,14 +942,14 @@ theorem isClosedEmbedding_update {ι : Type*} {β : ι → Type*}
   apply isClosed_set_pi
   simp [forall_update_iff, hs]
 
-lemma nhdsNE_le_cofinite {α : Type*} [TopologicalSpace α] [T1Space α] (a : α) :
+lemma nhdsNE_le_cofinite {X : Type*} [TopologicalSpace X] [T1Space X] (a : X) :
     𝓝[≠] a ≤ cofinite := by
   refine le_cofinite_iff_compl_singleton_mem.mpr fun x ↦ ?_
   rcases eq_or_ne a x with rfl | hx
   exacts [self_mem_nhdsWithin, eventually_ne_nhdsWithin hx]
 
 lemma Function.update_eventuallyEq_nhdsNE
-    {α β : Type*} [TopologicalSpace α] [T1Space α] [DecidableEq α] (f : α → β) (a a' : α) (b : β) :
+    {X β : Type*} [TopologicalSpace X] [T1Space X] [DecidableEq X] (f : X → β) (a a' : X) (b : β) :
     Function.update f a b =ᶠ[𝓝[≠] a'] f :=
   (Function.update_eventuallyEq_cofinite f a b).filter_mono (nhdsNE_le_cofinite a')
 
@@ -952,7 +959,7 @@ section R1Space
 
 /-- A topological space is called a _preregular_ (a.k.a. R₁) space,
 if any two topologically distinguishable points have disjoint neighbourhoods. -/
-@[mk_iff r1Space_iff_specializes_or_disjoint_nhds]
+@[mk_iff r1Space_iff_specializes_or_disjoint_nhds, pibase topology P000134]
 class R1Space (X : Type*) [TopologicalSpace X] : Prop where
   specializes_or_disjoint_nhds (x y : X) : Specializes x y ∨ Disjoint (𝓝 x) (𝓝 y)
 

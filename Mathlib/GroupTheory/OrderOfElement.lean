@@ -15,12 +15,7 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.Order.Interval.Set.Infinite
 
-import Mathlib.Algebra.Group.Commute.Basic
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.Order.Group.Action
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Order.Interval.Set.Nat
 
 /-!
 # Order of an element
@@ -46,13 +41,13 @@ order of an element
 
 assert_not_exists Field
 
-open Function Fintype Nat Pointwise Subgroup Submonoid
-open scoped Finset
+open Function Fintype Nat Subgroup Submonoid
+open scoped Finset Pointwise
 
-variable {G H A α β : Type*}
+variable {G H α β : Type*}
 
 section Monoid
-variable [Monoid G] {a b x y : G} {n m : ℕ}
+variable [Monoid G] {a x y : G} {n m : ℕ}
 
 section IsOfFinOrder
 
@@ -434,8 +429,8 @@ lemma Nat.Coprime.orderOf_pow (h : (orderOf y).Coprime m) : orderOf (y ^ m) = or
 lemma IsOfFinOrder.natCard_powers_le_orderOf (ha : IsOfFinOrder a) :
     Nat.card (powers a : Set G) ≤ orderOf a := by
   classical
-  simpa [ha.powers_eq_image_range_orderOf, Finset.card_range, Nat.Iio_eq_range]
-    using Finset.card_image_le (s := Finset.range (orderOf a))
+  simpa [ha.powers_eq_image_range_orderOf]
+    using Set.ncard_image_le (s := Set.Iio (orderOf a))
 
 @[to_additive]
 lemma IsOfFinOrder.finite_powers (ha : IsOfFinOrder a) : (powers a : Set G).Finite := by
@@ -536,7 +531,7 @@ theorem orderOf_eq_prime_pow (hnot : ¬x ^ p ^ n = 1) (hfin : x ^ p ^ (n + 1) = 
 theorem exists_orderOf_eq_prime_pow_iff :
     (∃ k : ℕ, orderOf x = p ^ k) ↔ ∃ m : ℕ, x ^ (p : ℕ) ^ m = 1 :=
   ⟨fun ⟨k, hk⟩ => ⟨k, by rw [← hk, pow_orderOf_eq_one]⟩, fun ⟨_, hm⟩ => by
-    obtain ⟨k, _, hk⟩ := (Nat.dvd_prime_pow hp.elim).mp (orderOf_dvd_of_pow_eq_one hm)
+    obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow hp.elim).mp (orderOf_dvd_of_pow_eq_one hm)
     exact ⟨k, hk⟩⟩
 
 @[simp]
@@ -599,7 +594,7 @@ lemma IsOfFinOrder.pow_inj_mod {n m : ℕ} : x ^ n = x ^ m ↔ n % orderOf x = m
 end Monoid
 
 section CancelMonoid
-variable [LeftCancelMonoid G] {x y : G} {a : G} {m n : ℕ}
+variable [LeftCancelMonoid G] {x : G} {a : G} {m n : ℕ}
 
 @[to_additive]
 theorem pow_eq_pow_iff_modEq : x ^ n = x ^ m ↔ n ≡ m [MOD orderOf x] := by
@@ -661,7 +656,7 @@ lemma Nat.card_submonoidPowers : Nat.card (powers a) = orderOf a := by
 end CancelMonoid
 
 section RightCancelMonoid
-variable [RightCancelMonoid G] {x y : G} {a : G} {m n : ℕ}
+variable [RightCancelMonoid G] {x : G} {a : G} {m n : ℕ}
 
 namespace RightCancelMonoid
 
@@ -962,7 +957,7 @@ theorem orderOf_le_card_univ [Fintype G] : orderOf x ≤ Fintype.card G :=
 @[to_additive]
 theorem orderOf_le_card [Finite G] : orderOf x ≤ Nat.card G := by
   obtain ⟨⟩ := nonempty_fintype G
-  simpa using orderOf_le_card_univ
+  simpa [Nat.card_eq_fintype_card] using orderOf_le_card_univ
 
 end FiniteMonoid
 
@@ -1188,8 +1183,8 @@ theorem orderOf_dvd_card : orderOf x ∣ Fintype.card G := by
 @[to_additive]
 theorem orderOf_dvd_natCard {G : Type*} [Group G] (x : G) : orderOf x ∣ Nat.card G := by
   obtain h | h := fintypeOrInfinite G
-  · simp only [Nat.card_eq_fintype_card, orderOf_dvd_card]
-  · simp only [card_eq_zero_of_infinite, dvd_zero]
+  · simp [orderOf_dvd_card, Nat.card_eq_fintype_card]
+  · simp
 
 @[to_additive]
 nonrec lemma Subgroup.orderOf_dvd_natCard {G : Type*} [Group G] (s : Subgroup G) {x} (hx : x ∈ s) :

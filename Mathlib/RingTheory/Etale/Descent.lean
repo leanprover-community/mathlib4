@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.RingHom.Etale
 
 import Mathlib.RingTheory.Extension.Cotangent.BaseChange
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Etale descends along faithfully flat ring maps
 
@@ -40,7 +37,7 @@ We also provide the corresponding `RingHom.CodescendsAlong` lemmas.
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace Algebra
 

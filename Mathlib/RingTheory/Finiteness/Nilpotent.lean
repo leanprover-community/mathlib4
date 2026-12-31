@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 
 import Mathlib.Data.Fintype.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nilpotent maps on finite modules
 -/
@@ -36,8 +33,6 @@ theorem Module.End.isNilpotent_iff_of_finite [Module.Finite R M] {f : End R M} :
   | smul => simp_all
 
 namespace Matrix
-
-open scoped Matrix
 
 variable {ι : Type*} [DecidableEq ι] [Fintype ι] {A : Matrix ι ι R}
 

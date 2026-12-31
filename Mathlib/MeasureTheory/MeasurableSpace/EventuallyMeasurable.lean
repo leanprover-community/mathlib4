@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import Mathlib.Order.Filter.CountableInter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measurability modulo a filter
 
@@ -36,7 +33,7 @@ TODO: Implement the latter.
 
 @[expose] public section
 
-open Filter Set MeasurableSpace
+open Filter Set
 
 variable {α : Type*} (m : MeasurableSpace α) {s t : Set α}
 
@@ -86,8 +83,6 @@ instance eventuallyMeasurableSingleton [MeasurableSingletonClass α] :
 end instances
 
 section EventuallyMeasurable
-
-open Function
 
 variable (m l) {β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
 

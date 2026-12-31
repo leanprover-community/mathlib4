@@ -10,9 +10,6 @@ public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.FieldTheory.Tower
 public import Mathlib.RingTheory.Algebraic.Integral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on finite dimensionality and algebraicity of intermediate fields.
 -/
@@ -66,7 +63,6 @@ variable {F} {E}
 then `F = E`. -/
 theorem eq_of_le_of_finrank_le [hfin : FiniteDimensional K E] (h_le : F ≤ E)
     (h_finrank : finrank K E ≤ finrank K F) : F = E :=
-  haveI : Module.Finite K E.toSubalgebra := hfin
   toSubalgebra_injective <| Subalgebra.eq_of_le_of_finrank_le h_le h_finrank
 
 /-- If `F ≤ E` are two intermediate fields of `L / K` such that `[F : K] = [E : K]` are finite,
@@ -122,12 +118,12 @@ lemma finrank_lt_of_gt [FiniteDimensional F L] (H : F < E) :
   · exact .symm (mt (eq_of_le_of_finrank_eq' H.le) H.ne)
 
 theorem finrank_dvd_of_le_left (h : F ≤ E) : finrank E L ∣ finrank F L := by
-  let _ := (inclusion h).toRingHom.toAlgebra
+  let _ := (inclusion h).toAlgebra
   have : IsScalarTower F E L := IsScalarTower.of_algebraMap_eq fun x ↦ rfl
   exact Module.finrank_dvd_finrank_left F E L
 
 theorem finrank_dvd_of_le_right (h : F ≤ E) : finrank K F ∣ finrank K E := by
-  let _ := (inclusion h).toRingHom.toAlgebra
+  let _ := (inclusion h).toAlgebra
   exact Module.finrank_dvd_finrank_right K F E
 
 theorem finrank_le_of_le_left [FiniteDimensional F L] (h : F ≤ E) : finrank E L ≤ finrank F L :=

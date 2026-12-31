@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Multilinear.TensorProduct
 
 import Mathlib.Tactic.AdaptationNote
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor product of an indexed family of modules over commutative semirings
 
@@ -201,7 +198,7 @@ protected theorem induction_on' {motive : (⨂[R] i, s i) → Prop} (z : ⨂[R] 
   refine AddCon.induction_on z fun x ↦ FreeAddMonoid.addRecOn x C0 ?_
   simp_rw [AddCon.coe_add]
   refine fun f y ih ↦ add _ _ ?_ ih
-  convert! tprodCoeff f.1 f.2
+  exact tprodCoeff f.1 f.2
 
 section DistribMulAction
 
@@ -922,9 +919,7 @@ section Ring
 
 namespace PiTensorProduct
 
-open PiTensorProduct
-
-open TensorProduct
+open scoped TensorProduct
 
 variable {ι : Type*} {R : Type*} [CommRing R]
 variable {s : ι → Type*} [∀ i, AddCommGroup (s i)] [∀ i, Module R (s i)]

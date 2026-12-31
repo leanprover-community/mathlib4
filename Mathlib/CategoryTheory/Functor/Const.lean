@@ -23,8 +23,6 @@ We have `(const J).obj X ⋙ F ≅ (const J).obj (F.obj X)` for any `F : C ⥤ D
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory
-
 namespace CategoryTheory.Functor
 
 variable (J : Type u₁) [Category.{v₁} J]
@@ -85,7 +83,7 @@ variable {D : Type u₃} [Category.{v₃} D]
 
 /-- These are actually equal, of course, but not definitionally equal
   (the equality requires `F.map (𝟙 _) = 𝟙 _`). A natural isomorphism is
-  more convenient than an equality between functors (compare id_to_iso). -/
+  more convenient than an equality between functors (compare `id_to_iso`). -/
 @[simps]
 def constComp (X : C) (F : C ⥤ D) : (const J).obj X ⋙ F ≅ (const J).obj (F.obj X) where
   hom := { app := fun _ => 𝟙 _ }

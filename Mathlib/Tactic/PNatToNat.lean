@@ -8,12 +8,6 @@ module
 public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Data.PNat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `pnat_to_nat`
 
@@ -41,39 +35,46 @@ elab "pnat_positivity" : tactic => withMainContext do
     let pf := q(PNat.pos $declExpr)
     let ctx ← getLCtx
     let alreadyDeclared := Option.isSome <| ← ctx.findDeclM? fun ldecl => do
-      if ← isDefEq ldecl.type q(0 < PNat.val $declExpr) then
+      if ← isDefEq ldecl.type q(0 < ($declExpr : ℕ)) then
         pure <| some ()
       else
         pure none
     if alreadyDeclared then
       return g
-    let (_, mvarIdNew) ← (← g.assert .anonymous q(0 < PNat.val $declExpr) pf).intro1P
+    let (_, mvarIdNew) ← (← g.assert .anonymous q(0 < ($declExpr : ℕ)) pf).intro1P
     return mvarIdNew
   setGoals [result]
 
 @[pnat_to_nat_coe]
-lemma coe_inj (m n : PNat) : m = n ↔ (m : ℕ) = (n : ℕ) := by simp
+lemma val_inj (m n : PNat) : m = n ↔ (m : ℕ) = (n : ℕ) := by simp
+
+@[deprecated (since := "2026-12-27")] alias coe_inj := val_inj
 
 @[pnat_to_nat_coe]
-lemma coe_le_coe (m n : PNat) : m ≤ n ↔ (m : ℕ) ≤ (n : ℕ) := by simp
+lemma val_le_val (m n : PNat) : m ≤ n ↔ (m : ℕ) ≤ (n : ℕ) := by simp
+
+@[deprecated (since := "2026-12-27")] alias coe_le_coe := val_le_val
 
 @[pnat_to_nat_coe]
-lemma coe_lt_coe (m n : PNat) : m < n ↔ (m : ℕ) < (n : ℕ) := by simp
+lemma val_lt_val (m n : PNat) : m < n ↔ (m : ℕ) < (n : ℕ) := by simp
 
-attribute [pnat_to_nat_coe] PNat.add_coe PNat.mul_coe PNat.val_ofNat
+@[deprecated (since := "2026-12-27")] alias coe_lt_coe := val_lt_val
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [pnat_to_nat_coe] PNat.val_add PNat.val_mul PNat.val_ofNat
+
 @[pnat_to_nat_coe]
-lemma sub_coe (a b : PNat) : ((a - b : PNat) : Nat) = a.val - 1 - b.val + 1 := by
+lemma val_sub (a b : PNat) : ((a - b : PNat) : Nat) = a.val - 1 - b.val + 1 := by
   cases a
   cases b
-  simp only [PNat.mk_coe, _root_.PNat.sub_coe, ← _root_.PNat.coe_lt_coe]
+  simp only [_root_.PNat.val_sub, ← _root_.PNat.val_lt_val]
   split_ifs <;> lia
+
+@[deprecated (since := "2026-12-27")] alias sub_coe := val_sub
 
 /-- `pnat_to_nat` shifts all `PNat`s in the context to `Nat`, rewriting propositions about them.
 A typical use case is `pnat_to_nat; lia`. -/
 macro "pnat_to_nat" : tactic => `(tactic| focus (
-  pnat_positivity;
+  pnat_positivity
   simp only [pnat_to_nat_coe] at *)
 )
 

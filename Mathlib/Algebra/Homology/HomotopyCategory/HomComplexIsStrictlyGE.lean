@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Conditions under which the complex of morphisms is bounded below
 
 If `K` and `L` are cochain complexes indexed by `ℤ` in a `R`-linear category,
@@ -21,7 +18,7 @@ In particular, if `K ≤ 0` and `L ≥ 0`, then `linearHomComplex R K L` if `≥
 
 @[expose] public section
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] {R : Type*} [Ring R] [Linear R C]
 

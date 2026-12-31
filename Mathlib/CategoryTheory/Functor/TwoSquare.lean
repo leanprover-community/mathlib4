@@ -7,11 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Products.Basic
 
-import Mathlib.CategoryTheory.Opposites
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # 2-squares of functors
 

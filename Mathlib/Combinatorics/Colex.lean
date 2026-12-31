@@ -12,9 +12,6 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Order.SupClosed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Colexicographic order
 
@@ -57,7 +54,7 @@ Related files are:
 
 ## References
 
-* https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf
+* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
 
 ## Tags
 
@@ -66,17 +63,13 @@ colex, colexicographic, binary
 
 @[expose] public section
 
-open Function
-
 variable {α β : Type*}
 
 namespace Finset
 
-open Colex
-
 namespace Colex
 section PartialOrder
-variable [PartialOrder α] [PartialOrder β] {f : α → β} {𝒜 𝒜₁ 𝒜₂ : Finset (Finset α)}
+variable [PartialOrder α]
   {s t u : Finset α} {a b : α}
 
 instance instLE : LE (Colex (Finset α)) where
@@ -266,7 +259,7 @@ lemma erase_lt_erase (ha : a ∈ s) (hb : b ∈ s) :
 end PartialOrder
 
 variable [LinearOrder α] [LinearOrder β] {f : α → β} {𝒜 𝒜₁ 𝒜₂ : Finset (Finset α)}
-  {s t u : Finset α} {a b : α} {r : ℕ}
+  {s t : Finset α} {a : α} {r : ℕ}
 
 instance instLinearOrder : LinearOrder (Colex (Finset α)) where
   le_total s t := by

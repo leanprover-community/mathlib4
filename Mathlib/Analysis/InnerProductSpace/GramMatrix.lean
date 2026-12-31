@@ -8,10 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Analysis.Matrix.Order
-import Mathlib.LinearAlgebra.Matrix.PosDef
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Gram Matrices
 
@@ -32,11 +28,11 @@ Results require `RCLike 𝕜`.
 
 @[expose] public section
 
-open RCLike Real Matrix
+open RCLike
 
 open scoped InnerProductSpace ComplexOrder ComplexConjugate
 
-variable {E n α 𝕜 : Type*}
+variable {E n 𝕜 : Type*}
 namespace Matrix
 
 /-- The entries of a Gram matrix are inner products of vectors in an inner product space. -/

@@ -8,11 +8,7 @@ module
 public meta import Aesop
 public meta import Mathlib.Tactic.Bound.Attribute
 public meta import Mathlib.Tactic.NormNum.Core
-public import Mathlib.Tactic.Bound.Attribute
 public import Mathlib.Tactic.Linarith.Frontend
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The `bound` tactic
@@ -41,7 +37,7 @@ often useful to iterate between `bound` and `rw / simp` using `calc`.  Here is a
 ```
 -- Calc example: A weak lower bound for `z ↦ z^2 + c`
 lemma le_sqr_add {c z : ℂ} (cz : abs c ≤ abs z) (z3 : 3 ≤ abs z) :
-    2 * abs z ≤ abs (z^2 + c) := by
+    2 * abs z ≤ abs (z^2 + c) :=
   calc abs (z^2 + c)
     _ ≥ abs (z^2) - abs c := by bound
     _ ≥ abs (z^2) - abs z := by bound
@@ -93,7 +89,7 @@ We close numerical goals with `norm_num` and `linarith`.
 public meta section
 
 open Lean Mathlib.Tactic
-open Lean.Elab.Tactic (liftMetaTactic liftMetaTactic' TacticM getMainGoal)
+open Lean.Elab.Tactic (liftMetaTactic)
 
 namespace Mathlib.Tactic.Bound
 
@@ -102,7 +98,7 @@ namespace Mathlib.Tactic.Bound
 
 Once Aesop can do general terms directly, we can remove these:
 
-  https://github.com/leanprover-community/aesop/issues/107
+  {url}`https://github.com/leanprover-community/aesop/issues/107`
 -/
 
 lemma Nat.cast_pos_of_pos {R : Type} [Semiring R] [PartialOrder R] [IsOrderedRing R] [Nontrivial R]
@@ -221,7 +217,7 @@ An example use case is
 ```
 -- Calc example: A weak lower bound for `z ↦ z^2 + c`
 lemma le_sqr_add (c z : ℝ) (cz : ‖c‖ ≤ ‖z‖) (z3 : 3 ≤ ‖z‖) :
-    2 * ‖z‖ ≤ ‖z^2 + c‖ := by
+    2 * ‖z‖ ≤ ‖z^2 + c‖ :=
   calc ‖z^2 + c‖
     _ ≥ ‖z^2‖ - ‖c‖ := by bound
     _ ≥ ‖z^2‖ - ‖z‖ := by  bound

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.QPF.Multivariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dependent product and sum of QPFs are QPFs
 -/
@@ -20,7 +17,7 @@ universe u
 
 namespace MvQPF
 
-open MvFunctor
+open scoped MvFunctor
 
 variable {n : ℕ} {A : Type u}
 variable (F : A → TypeVec.{u} n → Type u)

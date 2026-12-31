@@ -16,9 +16,6 @@ import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 import Mathlib.CategoryTheory.Abelian.FunctorCategory
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # AB axioms for the category of abelian groups
 
@@ -67,7 +64,7 @@ noncomputable instance : AB5 (AddCommGrpCat.{u}) where
 
 section UnivLE
 
-variable [UnivLE.{u, v}] [UnivLE.{u, w}] [UnivLE.{v, w}]
+variable [UnivLE.{u, w}] [UnivLE.{v, w}]
 
 instance Ab.hasFilteredColimitsOfSize : HasFilteredColimitsOfSize.{u, v} Ab.{w} :=
   hasFilteredColimitsOfSize_of_univLE.{u, v, w}

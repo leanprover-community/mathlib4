@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The pointwise monoidal structure on the product of families of monoidal categories
 
@@ -26,7 +23,7 @@ namespace CategoryTheory
 
 namespace Pi
 
-open Category MonoidalCategory
+open MonoidalCategory
 
 variable {I : Type w₁} {C : I → Type u₁} [∀ i, Category.{v₁} (C i)]
   [∀ i, MonoidalCategory (C i)]
@@ -128,8 +125,6 @@ instance symmetricCategory : SymmetricCategory (∀ i, C i) where
 end SymmetricCategory
 
 section Closed
-
-open ihom
 
 variable {I : Type w₁} {C : I → Type u₁} [∀ i, Category.{v₁} (C i)]
   [∀ i, MonoidalCategory (C i)] [∀ i, MonoidalClosed (C i)]
