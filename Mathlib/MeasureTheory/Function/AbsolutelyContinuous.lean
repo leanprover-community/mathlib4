@@ -443,15 +443,17 @@ theorem boundedVariationOn (hf : AbsolutelyContinuousOnInterval f a b) :
     · norm_cast
     · simp only [Nat.cast_add, Nat.cast_one, δ']; field
 
-/-- If `f` is absolute continuous on `uIcc a b`, then `f'` exists a.e. on `uIcc a b`. -/
-theorem ae_differentiableAt {f : ℝ → ℝ} {a b : ℝ}
-    (hf : AbsolutelyContinuousOnInterval f a b) :
+/-- If `f` is an absolutely continuous function on `uIcc a b`
+taking values in a finite dimensional space, then `f'` exists a.e. on `uIcc a b`. -/
+theorem ae_differentiableAt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] {f : ℝ → V} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
     ∀ᵐ (x : ℝ), x ∈ uIcc a b → DifferentiableAt ℝ f x :=
   hf.boundedVariationOn.ae_differentiableAt_of_mem_uIcc
 
 /-- If `f` is interval integrable on `a..b` and `c ∈ uIcc a b`, then `fun x ↦ ∫ v in c..x, f v` is
 absolutely continuous on `uIcc a b`. -/
-theorem _root_.IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral {f : ℝ → ℝ}
+theorem _root_.IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E}
     {a b c : ℝ} (h : IntervalIntegrable f volume a b) (hc : c ∈ uIcc a b) :
     AbsolutelyContinuousOnInterval (fun x ↦ ∫ v in c..x, f v) a b := by
   -- Step 1: Use `MeasureTheory.tendsto_setLIntegral_zero` to conclude that the function sending
@@ -480,15 +482,15 @@ theorem _root_.IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegra
   rw [← integral_norm_eq_lintegral_eNorm (h.aestronglyMeasurable_restrict_uIoc.restrict),
       integral_biUnion_finset _ (by simp +contextual [uIoc]) hnI2]
   · refine Finset.sum_le_sum (fun i hi ↦ ?_)
-    rw [Real.dist_eq,
+    rw [dist_eq_norm,
         intervalIntegral.integral_interval_sub_left
           (by apply IntervalIntegrable.mono_set' h; grind [uIoc, uIcc])
           (by apply IntervalIntegrable.mono_set' h; grind [uIoc, uIcc]),
         Measure.restrict_restrict_of_subset
           (uIoc_subset_of_mem_disjWithin hnI (Finset.mem_range.mp hi)),
-        intervalIntegral.integral_symm, abs_neg,
-        intervalIntegral.abs_intervalIntegral_eq]
-    exact abs_integral_le_integral_abs
+        intervalIntegral.integral_symm, norm_neg,
+        intervalIntegral.norm_intervalIntegral_eq]
+    exact norm_integral_le_integral_norm _
   · intro i hi
     unfold IntegrableOn
     have h_subset := uIoc_subset_of_mem_disjWithin hnI (Finset.mem_range.mp hi)

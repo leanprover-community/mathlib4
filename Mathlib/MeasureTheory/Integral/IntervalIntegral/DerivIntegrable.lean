@@ -8,6 +8,7 @@ module
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 
 import Mathlib.Algebra.Order.Interval.Set.Group
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Slope
 
 /-!
@@ -19,6 +20,8 @@ This file proves that:
   integrable on `a..b`.
 * `MonotoneOn.intervalIntegral_deriv_mem_uIcc`: If `f` is monotone on `a..b`, then the integral of
   `f'` on `a..b` is in `uIcc 0 (f b - f a)`.
+* `BoundedVariationOn.ae_norm_deriv_le_deriv_variationOnFromTo`: If `f` has bounded variation on
+  `a..b`, then a.e. on `a..b` the norm of `f'` is at most the derivative of the variation of `f`.
 * `BoundedVariationOn.intervalIntegrable_deriv`: If `f` has bounded variation on `a..b`,
   then `f'` is interval integrable on `a..b`.
 * `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv`: If `f` is absolutely continuous on
@@ -34,6 +37,8 @@ public section
 open MeasureTheory Set Filter
 
 open scoped Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- If `f` is monotone on `[a, b]`, then `f'` is the limit of `G n` a.e. on `[a, b]`, where each
 `G n` is `AEStronglyMeasurable` and the liminf of the lower Lebesgue integral of `‖G n ·‖ₑ` is at
@@ -146,25 +151,47 @@ theorem MonotoneOn.intervalIntegral_deriv_mem_uIcc {f : ℝ → ℝ} {a b : ℝ}
     intro x hx
     exact Eq.symm <| abs_eq_self.mpr <| f_deriv_nonneg hx
 
+/-- If `f` has bounded variation on `uIcc a b`, then for a.e. `x ∈ uIcc a b`,
+the norm of `f'` at `x` is at most the derivative of the variation of `f` at `x`. -/
+theorem BoundedVariationOn.ae_norm_deriv_le_deriv_variationOnFromTo {f : ℝ → E} {a b : ℝ}
+    (hf : BoundedVariationOn f (uIcc a b)) :
+    ∀ᵐ x, x ∈ uIcc a b → ‖deriv f x‖ ≤ deriv (variationOnFromTo f (uIcc a b) a) x := by
+  have hmono := variationOnFromTo.monotoneOn hf.locallyBoundedVariationOn left_mem_uIcc
+  have h₁ : ∀ᵐ x, x ≠ min a b := by simp [ae_iff, measure_singleton]
+  have h₂ : ∀ᵐ x, x ≠ max a b := by simp [ae_iff, measure_singleton]
+  filter_upwards [hmono.ae_differentiableWithinAt_of_mem, h₁, h₂] with x hx hxa hxb hxab
+  have hmem : uIcc a b ∈ 𝓝 x :=
+    Icc_mem_nhds (lt_of_le_of_ne hxab.1 hxa.symm) (lt_of_le_of_ne hxab.2 hxb)
+  have hv := ((hx hxab).differentiableAt hmem).hasDerivAt.tendsto_slope.mono_left
+    (nhdsGT_le_nhdsNE x)
+  have key : ∀ᶠ y in 𝓝[>] x, ‖slope f x y‖ ≤ slope (variationOnFromTo f (uIcc a b) a) x y := by
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds hmem] with y hxy hy
+    have hxy' : 0 < y - x := sub_pos.2 hxy
+    rw [slope_def_module, slope_def_module, norm_smul, smul_eq_mul, norm_inv,
+      Real.norm_of_nonneg hxy'.le, variationOnFromTo.sub_right hf.locallyBoundedVariationOn
+        left_mem_uIcc hy hxab, variationOnFromTo.eq_of_le _ _ (le_of_lt hxy), ← dist_eq_norm,
+      dist_edist]
+    gcongr
+    · exact hf.locallyBoundedVariationOn x y hxab hy
+    · exact eVariationOn.edist_le f ⟨hy, le_of_lt hxy, le_rfl⟩ ⟨hxab, le_rfl, le_of_lt hxy⟩
+  by_cases hfx : DifferentiableAt ℝ f x
+  · exact le_of_tendsto_of_tendsto
+      (hfx.hasDerivAt.tendsto_slope.mono_left (nhdsGT_le_nhdsNE x)).norm hv key
+  · rw [deriv_zero_of_not_differentiableAt hfx, norm_zero]
+    exact ge_of_tendsto hv (key.mono fun y hy ↦ (norm_nonneg _).trans hy)
+
 /-- If `f` has bounded variation on `uIcc a b`, then `f'` is interval integrable on `a..b`. -/
-theorem BoundedVariationOn.intervalIntegrable_deriv {f : ℝ → ℝ} {a b : ℝ}
+theorem BoundedVariationOn.intervalIntegrable_deriv [CompleteSpace E] {f : ℝ → E} {a b : ℝ}
     (hf : BoundedVariationOn f (uIcc a b)) :
     IntervalIntegrable (deriv f) volume a b := by
-  obtain ⟨p, q, hp, hq, rfl⟩ := hf.locallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn
-  have h₂ : ∀ᵐ x, x ≠ max a b := by simp [ae_iff, measure_singleton]
-  apply (hp.intervalIntegrable_deriv.sub hq.intervalIntegrable_deriv).congr_ae
-  rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' (by simp [uIoc])]
-  filter_upwards [hp.ae_differentiableWithinAt_of_mem, hq.ae_differentiableWithinAt_of_mem, h₂]
-    with x hx₁ hx₂ hx₃ hx₄
-  have hx₅ : x ∈ uIcc a b := Ioc_subset_Icc_self hx₄
-  rw [uIoc, mem_Ioc] at hx₄
-  have hx₆ : uIcc a b ∈ 𝓝 x := Icc_mem_nhds hx₄.left (lt_of_le_of_ne hx₄.right hx₃)
-  replace hx₁ := (hx₁ hx₅).differentiableAt hx₆ |>.hasDerivAt
-  replace hx₂ := (hx₂ hx₅).differentiableAt hx₆ |>.hasDerivAt
-  exact (hx₁.sub hx₂).deriv.symm
+  have hmono := variationOnFromTo.monotoneOn hf.locallyBoundedVariationOn left_mem_uIcc
+  refine hmono.intervalIntegrable_deriv.mono_fun' (aestronglyMeasurable_deriv _ _) ?_
+  rw [EventuallyLE, ae_restrict_iff' measurableSet_uIoc]
+  filter_upwards [hf.ae_norm_deriv_le_deriv_variationOnFromTo] with x hx hxab
+  exact hx (uIoc_subset_uIcc hxab)
 
 /-- If `f` is absolutely continuous on `uIcc a b`, then `f'` is interval integrable on `a..b`. -/
-theorem AbsolutelyContinuousOnInterval.intervalIntegrable_deriv {f : ℝ → ℝ} {a b : ℝ}
-    (hf : AbsolutelyContinuousOnInterval f a b) :
+theorem AbsolutelyContinuousOnInterval.intervalIntegrable_deriv [CompleteSpace E]
+    {f : ℝ → E} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
     IntervalIntegrable (deriv f) volume a b :=
   hf.boundedVariationOn.intervalIntegrable_deriv

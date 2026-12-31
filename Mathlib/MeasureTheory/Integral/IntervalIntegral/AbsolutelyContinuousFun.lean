@@ -15,6 +15,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationTh
 
 This file proves that:
 
+* `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_ae_differentiableAt`:
+  If `f` is absolutely continuous on `uIcc a b`, is a.e. differentiable there,
+  and takes values in a Banach space, then `∫ (x : ℝ) in a..b, deriv f x = f b - f a`.
 * `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`: If `f` is absolutely continuous on
   `uIcc a b`, then _Fundamental Theorem of Calculus_ holds for `f'` on `a..b`, i.e.
   `∫ (x : ℝ) in a..b, deriv f x = f b - f a`.
@@ -224,10 +227,15 @@ theorem AbsolutelyContinuousOnInterval.const_of_ae_hasDerivAt_zero {f : ℝ → 
     (fun s hs ↦ hu₁ s hs |>.left) hu₂ hu₃ hu₄
   linarith
 
-/-- _Fundamental Theorem of Calculus_ for absolutely continuous functions: if `f` is absolutely
-continuous on `uIcc a b`, then `∫ (x : ℝ) in a..b, deriv f x = f b - f a`. -/
-theorem AbsolutelyContinuousOnInterval.integral_deriv_eq_sub {f : ℝ → ℝ} {a b : ℝ}
-    (hf : AbsolutelyContinuousOnInterval f a b) :
+/-- _Fundamental Theorem of Calculus_ for absolutely continuous functions
+taking values in a Banach space: if `f` is absolutely continuous on `uIcc a b`
+and is differentiable a.e. on this interval, then `∫ (x : ℝ) in a..b, deriv f x = f b - f a`.
+
+If the codomain is finite dimensional, then the differentiability assumption holds automatically,
+see `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`. -/
+theorem AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_ae_differentiableAt
+    [CompleteSpace F] {f : ℝ → F} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b)
+    (hfd : ∀ᵐ x, x ∈ uIcc a b → DifferentiableAt ℝ f x) :
     ∫ (x : ℝ) in a..b, deriv f x = f b - f a := by
   have f_deriv_integral_ac :=
     hf.intervalIntegrable_deriv.absolutelyContinuousOnInterval_intervalIntegral
@@ -235,15 +243,23 @@ theorem AbsolutelyContinuousOnInterval.integral_deriv_eq_sub {f : ℝ → ℝ} {
   let g (x : ℝ) := f x - ∫ (t : ℝ) in a..x, deriv f t
   have g_ac : AbsolutelyContinuousOnInterval g a b := hf.sub (f_deriv_integral_ac)
   have g_ae_deriv_zero : ∀ᵐ x, x ∈ uIcc a b → HasDerivAt g 0 x := by
-    filter_upwards [hf.ae_differentiableAt, hf.intervalIntegrable_deriv.ae_hasDerivAt_integral]
+    filter_upwards [hfd, hf.intervalIntegrable_deriv.ae_hasDerivAt_integral]
       with x hx₁ hx₂ hx₃
     convert (hx₁ hx₃).hasDerivAt.sub (hx₂ hx₃ a (by simp))
     abel
   obtain ⟨C, hC⟩ := g_ac.const_of_ae_hasDerivAt_zero g_ae_deriv_zero
-  have : f a = g a := by simp [g]
-  have := hC a (by simp)
-  have := hC b (by simp)
-  grind
+  have hab : g a = g b := (hC a (by simp)).trans (hC b (by simp)).symm
+  simp only [g, intervalIntegral.integral_same, sub_zero] at hab
+  rw [hab, sub_sub_cancel]
+
+/-- _Fundamental Theorem of Calculus_ for absolutely continuous functions: if `f` is an absolutely
+continuous function on `uIcc a b` taking values in a finite dimensional space,
+then `∫ (x : ℝ) in a..b, deriv f x = f b - f a`. -/
+theorem AbsolutelyContinuousOnInterval.integral_deriv_eq_sub [FiniteDimensional ℝ F]
+    {f : ℝ → F} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
+    ∫ (x : ℝ) in a..b, deriv f x = f b - f a :=
+  have := FiniteDimensional.completeSpace ℝ F
+  hf.integral_deriv_eq_sub_of_ae_differentiableAt hf.ae_differentiableAt
 
 /-- The integral of the derivative of a product of two absolutely continuous functions. -/
 theorem AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub
