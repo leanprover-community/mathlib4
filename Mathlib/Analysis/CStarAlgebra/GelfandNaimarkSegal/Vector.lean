@@ -158,16 +158,11 @@ theorem PositiveLinearMap.GNSvec_exists :
       _ = ε ^ 2 / 16 := by field
   -- Establish the bound
   intro b _
-  have h2 : -(ε ^ 2 / 64) = -ε ^ 2 / 64 := by field_simp
-  have h1 : -(-f (b * α - α)).re = (f (b * α - α)).re := by simp
-  rw [← h2, ← h1]
+  have h2 : -ε ^ 2 / 64 = -(ε ^ 2 / 64) := by field_simp
+  rw [h2, ← neg_neg (f (b * α - α)), neg_re]
   apply neg_le_neg
+  grw [re_le_norm _, norm_neg, f.le_opNorm _]
   calc
-    _ ≤ ‖- f (b * α - α)‖ := re_le_norm _
-    _ = ‖-1 * f (b * α - α)‖ := by simp
-    _ = ‖-1‖ * ‖f (b * α - α)‖ := by rw [Complex.norm_mul]; simp
-    _ = ‖f (b * α - α)‖ := by simp
-    _ ≤ ‖f‖ * ‖b * α - α‖ := f.le_opNorm _
     _ ≤ ‖f‖ * (ε ^ 2 / (64 * (‖f‖ + 1))) := by gcongr; grind [dist_eq_norm]
     _ = (‖f‖ / (‖f‖ + 1)) * (ε ^ 2 / 64) := by field_simp
     _ ≤ 1 * (ε ^ 2 / 64) := by field_simp; simp
