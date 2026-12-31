@@ -75,7 +75,7 @@ end CStarAlgebra
 variable [StarOrderedRing A]
 
 private
-lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f x - ‖f‖‖ = ‖f‖ - f x := by
+lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f‖ - f x = ‖f x - ‖f‖‖ := by
     have := (PositiveLinearMap.id ℂ ℂ).ofSelfAdjointNonneg_eq_norm
       ((‖f‖ - ‖f x‖) : ℂ) (IsSelfAdjoint.sub (by simp [IsSelfAdjoint]) (by simp [IsSelfAdjoint]))
       (by simp [f.unitBallBoundedByOpNorm x (unitInterval.inUnitBall x)])
@@ -134,15 +134,15 @@ theorem PositiveLinearMap.GNSvec_exists :
     grw [re_le_norm _, norm_neg, f.le_opNorm _, withinNorm2SetProp b (by grind)]
     field_simp
     simp
-  have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [← aux f α]; norm_cast; grind [dist_eq_norm]
-  have : ‖f‖ - ε ^ 2 / 64 < f α := by grind
-  have : ‖f‖ - ε ^ 2 / 64 < (f α).re := by exact_mod_cast (Complex.lt_def.mp (this)).left
-  have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
+  have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
+  have : ‖f‖ - ε ^ 2 / 64 < (f α).re := by
+    exact_mod_cast (Complex.lt_def.mp (sub_lt_comm.mp this)).left
+  intro b hb
+  have : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
     _ = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
     _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
     _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux b hb]
     _ ≤ (f (b * α)).re := by simp
-  intro b hb
   simp only [dist_eq_norm, ← coe_sub, norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS,
     star_sub, unitInterval.star_eq b, unitInterval.star_eq α]
   calc
@@ -154,8 +154,7 @@ theorem PositiveLinearMap.GNSvec_exists :
       grw [add_le_add_iff_left, mul_self_le_of_nonneg_of_norm_le_one (e := α)] <;> grind
     _ = (f b).re - (f (b * α)).re - (f (b * α)).re + (f α).re := by
       congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
-    _ < (f b).re - (‖f‖ - (ε ^ 2 / 32)) - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by
-      grw [this b hb, this b hb]
+    _ < (f b).re - (‖f‖ - (ε ^ 2 / 32)) - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by grw [this, this]
     _ = (f b).re - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by field
     _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + ‖f‖ := by
       grw [f.unitBallBoundedByOpNorm_re b, f.unitBallBoundedByOpNorm_re α]
