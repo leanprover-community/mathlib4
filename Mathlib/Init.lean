@@ -16,6 +16,8 @@ public meta import Mathlib.Tactic.Linter.DocPrime
 public meta import Mathlib.Tactic.Linter.DocString
 public meta import Mathlib.Tactic.Linter.EmptyLine
 public meta import Mathlib.Tactic.Linter.FlexibleLinter
+-- This import also makes the `@[going_private]` attribute available globally.
+public meta import Mathlib.Tactic.Linter.GoingPrivate
 public meta import Mathlib.Tactic.Linter.HashCommandLinter
 public meta import Mathlib.Tactic.Linter.HaveILetI
 public meta import Mathlib.Tactic.Linter.Header
