@@ -98,7 +98,7 @@ def kPow (a : TL R nvars) : ℕ → TL R nvars
   | 0 => (1 : MvSparsePoly R nvars).terms
   | k + 1 => kMul a (kPow a k)
 
-/-! ### Correctness with respect to `toPolyCore` -/
+/-! ## Correctness with respect to `toPolyCore` -/
 
 omit [DecidableEq R] in
 @[simp] lemma toPolyCore_cons (t : MvDegrees nvars × R) (l : TL R nvars) :
@@ -188,24 +188,25 @@ theorem eq_of_core {p q : MvPolynomial (Fin nvars) R} (l₁ l₂ : TL R nvars)
     (h : l₁.filter (·.2 ≠ 0) = l₂.filter (·.2 ≠ 0)) : p = q := by
   rw [← h₁, ← h₂, ← toPolyCore_filter_nonzero l₁, ← toPolyCore_filter_nonzero l₂, h]
 
-/-! ### Axiom-free `≠` (a differing coefficient witnesses inequality — no canonical-form needed) -/
+/-! ## Axiom-free `≠` (a differing coefficient witnesses inequality — no canonical-form needed) -/
 
 /-- Coefficient of monomial `D` read directly off a term list (sum over matching terms). -/
 def listCoeff (D : MvDegrees nvars) (l : TL R nvars) : R :=
   (l.filter (fun t => t.1 = D)).foldr (fun t s => t.2 + s) 0
 
 omit [DecidableEq R] in
-/-- The list-level coefficient agrees with `MvPolynomial.coeff` — for *any* list (no sortedness). -/
+/-- The list-level coefficient agrees with `AddMonoidAlgebra.coeff` — for *any* list
+(no sortedness). -/
 lemma coeff_toPolyCore_listCoeff (D : MvDegrees nvars) (l : TL R nvars) :
-    MvPolynomial.coeff (MvDegrees.toFinsupp D) (toPolyCore l) = listCoeff D l := by
+    (toPolyCore l).coeff (MvDegrees.toFinsupp D) = listCoeff D l := by
   induction l with
   | nil => simp [toPolyCore, listCoeff]
   | cons hd tl ih =>
     obtain ⟨i, a⟩ := hd
-    rw [toPolyCore_cons, MvPolynomial.coeff_add, MvPolynomial.coeff_monomial, ih]
+    rw [toPolyCore_cons, AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_monomial, ih]
     by_cases h : i = D
     · subst h; simp [listCoeff]
-    · rw [if_neg (fun he => h (toFinsupp_inj.mp he))]
+    · rw [ite_eq_right (fun he => h (toFinsupp_inj.mp he.symm))]
       simp [listCoeff, h]
 
 /-- Boolean test: some monomial appearing in either list has different coefficients. -/
