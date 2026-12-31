@@ -291,10 +291,10 @@ variable [DiscreteUniformity S] [Module (MvPowerSeries τ S) M]
   [IsScalarTower R (MvPowerSeries τ S) M] [ContinuousSMul (MvPowerSeries τ S) M]
   [IsLinearTopology (MvPowerSeries τ S) M] {D : Derivation R (MvPowerSeries τ S) M}
 
-attribute [local instance] DiscreteTopology.instContinuousSMul in
 theorem hasSum_derivation_subst (ha : HasSubst a) (f : MvPowerSeries σ R) (hD : Continuous D) :
     HasSum (fun j ↦ (pderiv j f).subst a • D (a j)) (D (f.subst a)) := by
   let : UniformSpace R := ⊥
+  let : ContinuousSMul R S := DiscreteTopology.instContinuousSMul _ _
   rw [← coe_substAlgHom ha, substAlgHom_eq_aeval]
   exact hasSum_derivation_aeval ha.hasEval f hD
 
