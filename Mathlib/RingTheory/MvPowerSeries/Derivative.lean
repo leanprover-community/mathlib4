@@ -291,17 +291,16 @@ variable [DiscreteUniformity S] [Module (MvPowerSeries τ S) M]
   [IsScalarTower R (MvPowerSeries τ S) M] [ContinuousSMul (MvPowerSeries τ S) M]
   [IsLinearTopology (MvPowerSeries τ S) M] {D : Derivation R (MvPowerSeries τ S) M}
 
-attribute [local instance] DiscreteTopology.instContinuousSMul
-
-theorem hasSum_derivation_subst (hD : Continuous D) (ha : HasSubst a) (f : MvPowerSeries σ R) :
+attribute [local instance] DiscreteTopology.instContinuousSMul in
+theorem hasSum_derivation_subst (ha : HasSubst a) (f : MvPowerSeries σ R) (hD : Continuous D) :
     HasSum (fun j ↦ (pderiv j f).subst a • D (a j)) (D (f.subst a)) := by
   let : UniformSpace R := ⊥
   rw [← coe_substAlgHom ha, substAlgHom_eq_aeval]
   exact hasSum_derivation_aeval ha.hasEval f hD
 
-theorem derivation_subst_tsum [T2Space M] (hD : Continuous D) (ha : HasSubst a)
-    (f : MvPowerSeries σ R) : D (f.subst a) = ∑' j, (pderiv j f).subst a • D (a j) :=
-  (hasSum_derivation_subst hD ha f).tsum_eq.symm
+theorem derivation_subst_tsum [T2Space M] (ha : HasSubst a) (f : MvPowerSeries σ R)
+    (hD : Continuous D) : D (f.subst a) = ∑' j, (pderiv j f).subst a • D (a j) :=
+  (hasSum_derivation_subst ha f hD).tsum_eq.symm
 
 /-- **Chain rule** for substitution of multivariate power series,
 `(∂/∂Xᵢ) f(a) = ∑ⱼ (∂f/∂Xⱼ)(a) * (∂aⱼ/∂Xᵢ)`.
@@ -310,7 +309,7 @@ This form makes no finiteness assumption on the type `σ` of variables; see
 `MvPowerSeries.pderiv_subst` for the version with a `Finset.sum`. -/
 theorem pderiv_subst_tsum (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
     pderiv i (f.subst a) = ∑' j, (pderiv j f).subst a * pderiv i (a j) :=
-  derivation_subst_tsum (D := (pderiv i).restrictScalars R) (continuous_pderiv i) ha f
+  derivation_subst_tsum (D := (pderiv i).restrictScalars R) ha f (continuous_pderiv i)
 
 end Subst
 

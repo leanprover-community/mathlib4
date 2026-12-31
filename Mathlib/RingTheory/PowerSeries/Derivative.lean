@@ -40,7 +40,7 @@ namespace PowerSeries
 
 open Polynomial Nat
 
-variable {R : Type*}
+variable {R S : Type*}
 
 section CommutativeSemiring
 
@@ -190,27 +190,10 @@ there is currently no instance of `Inv R⟦X⟧` for more general base rings `R`
 @[simp] theorem derivative_inv' [Field R] (f : R⟦X⟧) : d⁄dX f⁻¹ = -f⁻¹ ^ 2 * d⁄dX f :=
   MvPowerSeries.pderiv_inv' f
 
-/-- Chain rule for polynomials viewed as power series.  Use `derivative_subst` instead. -/
-private theorem derivative_subst_coe [CommRing R] (p : Polynomial R) {g : R⟦X⟧} (hg : HasSubst g) :
-    d⁄dX ((p : R⟦X⟧).subst g) = (d⁄dX (p : R⟦X⟧)).subst g * d⁄dX g := by
-  simp [subst_coe hg, derivative_coe, Derivation.map_aeval derivative p g,
-    smul_eq_mul]
-
-theorem derivative_subst [CommRing R] {f g : R⟦X⟧} (hg : HasSubst g) :
-    d⁄dX (f.subst g) = (d⁄dX f).subst g * d⁄dX g := by
-  ext n
-  obtain ⟨m, hm⟩ := (hg.eventually_coeff_pow_eq_zero (n + 1)).exists_forall_of_atTop
-  have : coeff (n + 1) (f.subst g) = coeff (n + 1) ((↑(trunc (m + 1) f) : R⟦X⟧).subst g) := by
-    rw [coeff_subst' hg, coeff_subst' hg]
-    refine finsum_congr fun d ↦ ?_
-    obtain hd | hd := lt_or_ge d m
-    · rw [coeff_coe_trunc_of_lt (by lia)]
-    · simp [coeff_trunc, hd, hm]
-  rw [coeff_derivative, this, ← coeff_derivative, derivative_subst_coe _ hg, coeff_mul, coeff_mul]
-  refine Finset.sum_congr rfl fun ⟨i, j⟩ hij ↦ ?_
-  congr 1
-  simp only [coeff_subst' hg, coeff_derivative, coeff_coe, coeff_trunc]
-  exact finsum_congr fun d ↦ by split_ifs <;> simp (disch := grind [Finset.mem_antidiagonal]) [hm]
+theorem derivative_subst [CommRing R] [CommRing S] [Algebra R S] {f : R⟦X⟧}
+    {g : S⟦X⟧} (hg : HasSubst g) : d⁄dX (f.subst g) = (d⁄dX f).subst g * d⁄dX g := by
+  simp only [subst, derivative]
+  rw [MvPowerSeries.pderiv_subst hg.const, Fintype.sum_unique]
 
 section deprecated
 
