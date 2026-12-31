@@ -60,7 +60,7 @@ instance linearOrder : LinearOrder ℤ[ε] :=
 
 instance isOrderedAddMonoid : IsOrderedAddMonoid ℤ[ε] :=
   Function.Injective.isOrderedAddMonoid
-    (fun x ↦ toLex ⇑x.coeff) (fun _ _ => funext fun _ => coeff_add _ _ _) .rfl
+    (fun x ↦ toLex ⇑x.coeff) (by simp) .rfl
 
 theorem pos_iff {p : ℤ[ε]} : 0 < p ↔ 0 < p.trailingCoeff := by
   rw [trailingCoeff]
@@ -100,7 +100,7 @@ def forgetEpsilons : ℤ[ε] →+*o ℤ where
   toFun p := p.coeff 0
   map_zero' := coeff_zero _
   map_one' := AddMonoidAlgebra.coeff_one_zero
-  map_add' _ _ := coeff_add _ _ _
+  map_add' _ _ := AddMonoidAlgebra.coeff_add_apply _ _ _
   map_mul' := mul_coeff_zero
   monotone' := monotone_iff_forall_lt.2 (by
     rintro p q ⟨n, hn⟩

@@ -78,6 +78,10 @@ instance : CommSemiring N₃ :=
     mul_zero := by rintro ⟨⟩ <;> rfl
     nsmul := nsmulRec }
 
+@[simp]
+theorem two_ne_three : (2 : N₃) ≠ 3 := by
+  rintro ⟨⟩
+
 theorem X_add_two_mul_X_add_two : (X + C 2 : N₃[X]) * (X + C 2) = (X + C 2) * (X + C 3) := by
   simp only [mul_add, add_mul, X_mul, add_assoc]
   apply congr_arg
@@ -98,8 +102,7 @@ theorem not_isLeftRegular_X_add_two : ¬ IsLeftRegular (X + C 2 : N₃[X]) := by
   intro h
   have H := h X_add_two_mul_X_add_two
   apply_fun (·.coeff 0) at H
-  simp only [coeff_add, coeff_X_zero, zero_add, coeff_C, ite_true] at H
-  cases H
+  simp at H
 
 /-- The statement of the counterexample: not all monic polynomials over semirings are regular. -/
 theorem not_monic_implies_isLeftRegular :
