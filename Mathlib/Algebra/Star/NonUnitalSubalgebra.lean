@@ -1197,9 +1197,8 @@ variable [CommSemiring R₀] [NonUnitalSemiring A₀] [StarRing A₀] [Module R�
 variable [IsScalarTower R₀ A₀ A₀] [SMulCommClass R₀ A₀ A₀]
 
 /-- The center of a non-unital associative star algebra is commutative. -/
-instance instNonUnitalCommSemiring : NonUnitalCommSemiring (center R₀ A₀) where
-  __ := NonUnitalSubsemiringClass.toNonUnitalSemiring (center R₀ A₀)
-  mul_comm := Subsemigroup.center.commSemigroup.mul_comm
+instance instNonUnitalCommSemiring : NonUnitalCommSemiring (center R₀ A₀) :=
+  inferInstanceAs <| NonUnitalCommSemiring (NonUnitalSubalgebra.center R₀ A₀)
 
 -- no instance diamond, unlike the primed version
 example : (instNonUnitalCommSemiring (R₀ := R₀) (A₀ := A₀)).toNonUnitalSemiring =
@@ -1223,10 +1222,8 @@ variable {R₀ A₀ : Type*}
 variable [CommSemiring R₀] [NonUnitalRing A₀] [StarRing A₀] [Module R₀ A₀]
 variable [IsScalarTower R₀ A₀ A₀] [SMulCommClass R₀ A₀ A₀]
 
-instance instNonUnitalCommRing : NonUnitalCommRing (center R₀ A₀) where
-  __ := NonUnitalSubsemiringClass.toNonUnitalSemiring (center R₀ A₀)
-  __ := NonUnitalSubalgebra.center.instNonUnitalCommRing.toNonUnitalRing
-  mul_comm := Subsemigroup.center.commSemigroup.mul_comm
+instance instNonUnitalCommRing : NonUnitalCommRing (center R₀ A₀) :=
+  inferInstanceAs <| NonUnitalCommRing (NonUnitalSubalgebra.center R₀ A₀)
 
 -- no instance diamond
 example :

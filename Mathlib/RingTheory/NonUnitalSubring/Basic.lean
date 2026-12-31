@@ -381,8 +381,9 @@ variable [NonUnitalRing R] [NonUnitalRing S]
 
 /-- The center is commutative. -/
 instance center.instNonUnitalCommRing : NonUnitalCommRing (center R) where
-  __ := NonUnitalSubringClass.toNonUnitalRing (center R)
-  mul_comm := Subsemigroup.center.commSemigroup.mul_comm
+  __ : NonUnitalCommSemiring (center R) :=
+    inferInstanceAs <| NonUnitalCommSemiring (NonUnitalSubsemiring.center R)
+  __ := (inferInstance : NonUnitalNonAssocRing (center R))
 
 -- no instance diamond, unlike the primed version
 example : center.instNonUnitalCommRing.toNonUnitalRing =

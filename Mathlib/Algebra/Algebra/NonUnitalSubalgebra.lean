@@ -1162,9 +1162,8 @@ variable {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A] [IsSc
   [SMulCommClass R A A]
 
 /-- The center of a non-unital associative algebra is commutative. -/
-instance center.instNonUnitalCommSemiring : NonUnitalCommSemiring (center R A) where
-  __ := NonUnitalSubsemiringClass.toNonUnitalSemiring (center R A)
-  mul_comm := Subsemigroup.center.commSemigroup.mul_comm
+instance center.instNonUnitalCommSemiring : NonUnitalCommSemiring (center R A) :=
+  inferInstanceAs <| NonUnitalCommSemiring (NonUnitalSubsemiring.center A)
 
 /-- The center of a non-unital associative algebra is commutative. -/
 instance center.instNonUnitalCommRing {A : Type*} [NonUnitalRing A] [Module R A]
