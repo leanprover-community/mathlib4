@@ -249,7 +249,7 @@ lemma isCardinalPresentable_iff_isCardinalAccessible_shrinkCoyoneda_obj [Locally
   refine ⟨fun _ ↦ inferInstance, fun _ ↦ ⟨fun J _ _ ↦ ?_⟩⟩
   have := (shrinkCoyoneda.{w}.obj (op X)).preservesColimitsOfShape_of_isCardinalAccessible κ J
   have := preservesColimitsOfShape_of_natIso (J := J)
-     (shrinkCoyonedaObjCompUliftFunctorIso (op X))
+    (shrinkCoyonedaObjCompUliftFunctorIso (op X))
   exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
 
 lemma isCardinalPresentable_of_full_of_faithful
