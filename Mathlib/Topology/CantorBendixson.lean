@@ -123,8 +123,10 @@ theorem preperfect_iff_iteratedDerivedSet_eq_const :
 theorem _root_.Preperfect.iteratedDerivedSet_eq (hs : Preperfect s) (i : Ordinal) : sᵈ[i] = s := by
   rw [preperfect_iff_iteratedDerivedSet_eq_const.1 hs, const_apply]
 
-@[deprecated (since := "2026-12-30")]
-alias iteratedDerivedSet_constant_iff_preperfect := preperfect_iff_iteratedDerivedSet_eq_const
+@[deprecated preperfect_iff_iteratedDerivedSet_eq_const +typeChanged (since := "2026-12-30")]
+theorem iteratedDerivedSet_constant_iff_preperfect : Preperfect s ↔ ∀ a, sᵈ[a] = s := by
+  rw [preperfect_iff_iteratedDerivedSet_eq_const, funext_iff]
+  rfl
 
 @[deprecated (since := "2026-11-11")]
 alias CantorBendixson.iteratedDerivedSet_constant_iff_preperfect :=
