@@ -125,52 +125,55 @@ theorem PositiveLinearMap.GNSvec_exists :
     norm_cast at h
     simp only [norm_coe, ← dist_eq_norm] at h
     nlinarith [norm_nonneg (↑(f.toPreGNS b) - ↑(f.toPreGNS α))]
-  -- The next few 'have's establish facts to use in the final calculational step (or prior lemmas)
-  have lower_bound_aux (b : A) (hb : b ∈ mainSet) : - ε ^ 2 / 64 ≤ (f (b * α - α)).re := by
-    have h2 : -(ε ^ 2 / 64) = -ε ^ 2 / 64 := by field_simp
-    have h1 : -(-f (b * α - α)).re = (f (b * α - α)).re := by simp
-    rw [← h2, ← h1]
-    apply neg_le_neg
+  -- Establish that this bound implies the goal
+  suffices lower_bound_aux : ∀ b ∈ mainSet, - ε ^ 2 / 64 ≤ (f (b * α - α)).re by
+    have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [← aux f α]; norm_cast; grind
+    have : ‖f‖ - ε ^ 2 / 64 < f α := by grind
+    have := (Complex.lt_def.mp (this)).left
+    norm_cast at this
+    have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
+      ‖f‖ - (ε ^ 2 / 32) = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
+      _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
+      _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux b hb]
+      _ ≤ (f (b * α)).re := by simp
+    intro b hb
+    norm_cast
+    simp only [norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS, star_sub,
+      unitInterval.star_eq b, unitInterval.star_eq α]
     calc
-      _ ≤ ‖- f (b * α - α)‖ := by exact re_le_norm _
-      _ = ‖-1 * f (b * α - α)‖ := by simp
-      _ = ‖-1‖ * ‖f (b * α - α)‖ := by rw [Complex.norm_mul]; simp
-      _ = ‖f (b * α - α)‖ := by simp
-      _ ≤ ‖f‖ * ‖b * α - α‖ := f.le_opNorm _
-      _ ≤ ‖f‖ * (ε ^ 2 / (64 * (‖f‖ + 1))) := by gcongr; grind [dist_eq_norm]
-      _ = (‖f‖ / (‖f‖ + 1)) * (ε ^ 2 / 64) := by field_simp
-      _ ≤ 1 * (ε ^ 2 / 64) := by field_simp; simp
-      _ = ε ^ 2 / 64 := by simp
-  have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [← aux f α]; norm_cast; grind
-  have : ‖f‖ - ε ^ 2 / 64 < f α := by grind
-  have := (Complex.lt_def.mp (this)).left
-  norm_cast at this
-  have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
-    ‖f‖ - (ε ^ 2 / 32) = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
-    _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
-    _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux b hb]
-    _ ≤ (f (b * α)).re := by simp
-  intro b hb
-  norm_cast
-  simp only [norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS, star_sub,
-    unitInterval.star_eq b, unitInterval.star_eq α]
+      _ = (f (b * b)).re - (f (α * b)).re - ((f (b * α)).re - (f (α * α)).re) := by
+        noncomm_ring; simp
+      _ ≤ (f b).re - (f (α * b)).re - ((f (b * α)).re - (f (α * α)).re) := by
+        grw [tsub_le_iff_right, sub_add_cancel,
+          mul_self_le_of_nonneg_of_norm_le_one (e := b) (by grind) (by grind)]
+      _ = (f b).re - (f (α * b)).re - (f (b * α)).re + (f (α * α)).re := by module
+      _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
+        grw [add_le_add_iff_left,
+          mul_self_le_of_nonneg_of_norm_le_one (e := α) (by grind) (by grind)]
+      _ < (f b).re - (f (α * b)).re - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by simp [this b hb]
+      _ = (f b).re - (f (b * α)).re - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by
+        congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
+      _ < (f b).re - (‖f‖ - (ε ^ 2 / 32)) - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by simp [this b hb]
+      _ = (f b).re - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by field
+      _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by grw [f.unitBallBoundedByOpNorm_re b]
+      _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + ‖f‖ := by grw [f.unitBallBoundedByOpNorm_re α]
+      _ = ε ^ 2 / 16 := by field
+  -- Establish the bound
+  intro b _
+  have h2 : -(ε ^ 2 / 64) = -ε ^ 2 / 64 := by field_simp
+  have h1 : -(-f (b * α - α)).re = (f (b * α - α)).re := by simp
+  rw [← h2, ← h1]
+  apply neg_le_neg
   calc
-    _ = (f (b * b)).re - (f (α * b)).re - ((f (b * α)).re - (f (α * α)).re) := by noncomm_ring; simp
-    _ ≤ (f b).re - (f (α * b)).re - ((f (b * α)).re - (f (α * α)).re) := by
-      grw [tsub_le_iff_right, sub_add_cancel,
-        mul_self_le_of_nonneg_of_norm_le_one (e := b) (by grind) (by grind)]
-    _ = (f b).re - (f (α * b)).re - (f (b * α)).re + (f (α * α)).re := by module
-    _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
-      grw [add_le_add_iff_left,
-        mul_self_le_of_nonneg_of_norm_le_one (e := α) (by grind) (by grind)]
-    _ < (f b).re - (f (α * b)).re - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by simp [this b hb]
-    _ = (f b).re - (f (b * α)).re - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by
-      congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
-    _ < (f b).re - (‖f‖ - (ε ^ 2 / 32)) - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by simp [this b hb]
-    _ = (f b).re - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by field
-    _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by grw [f.unitBallBoundedByOpNorm_re b]
-    _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + ‖f‖ := by grw [f.unitBallBoundedByOpNorm_re α]
-    _ = ε ^ 2 / 16 := by field
+    _ ≤ ‖- f (b * α - α)‖ := by exact re_le_norm _
+    _ = ‖-1 * f (b * α - α)‖ := by simp
+    _ = ‖-1‖ * ‖f (b * α - α)‖ := by rw [Complex.norm_mul]; simp
+    _ = ‖f (b * α - α)‖ := by simp
+    _ ≤ ‖f‖ * ‖b * α - α‖ := f.le_opNorm _
+    _ ≤ ‖f‖ * (ε ^ 2 / (64 * (‖f‖ + 1))) := by gcongr; grind [dist_eq_norm]
+    _ = (‖f‖ / (‖f‖ + 1)) * (ε ^ 2 / 64) := by field_simp
+    _ ≤ 1 * (ε ^ 2 / 64) := by field_simp; simp
+    _ = ε ^ 2 / 64 := by simp
 
 /--
 The vector associated to the GNS representation. Defined as the limit of the approximate unit in
