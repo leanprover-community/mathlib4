@@ -55,6 +55,11 @@ lemma IsGorensteinLocalRing.of_ringEquiv {R' : Type v} [CommRing R'] (e : R ≃+
   rw [isGorensteinLocalRing_iff, ← ModuleCat.injectiveDimension_eq_of_semiLinearEquiv e eR]
   exact IsGorensteinLocalRing.injectiveDimension_ne_top
 
+variable {R} in
+lemma IsGorensteinLocalRing.iff_of_ringEquiv {R' : Type v} [CommRing R'] (e : R ≃+* R') :
+    IsGorensteinLocalRing R ↔ IsGorensteinLocalRing R' :=
+  ⟨fun _ ↦ IsGorensteinLocalRing.of_ringEquiv e, fun _ ↦ IsGorensteinLocalRing.of_ringEquiv e.symm⟩
+
 /-- A Noetherian ring is Gorenstein if its localization at every prime is
 `IsGorensteinLocalRing`. -/
 class IsGorensteinRing : Prop extends IsNoetherianRing R where
@@ -79,6 +84,11 @@ lemma IsGorensteinRing.of_ringEquiv {R' : Type v} [CommRing R']
   exact IsGorensteinLocalRing.of_ringEquiv (IsLocalization.ringEquivOfRingEquiv
     (Localization.AtPrime (p'.comap (RingHomClass.toRingHom e)))
       (Localization.AtPrime p') e (e.map_primeCompl_comap_eq p'))
+
+variable {R} in
+lemma IsGorensteinRing.iff_of_ringEquiv {R' : Type v} [CommRing R']
+    (e : R ≃+* R') : IsGorensteinRing R ↔ IsGorensteinRing R' :=
+  ⟨fun _ ↦ IsGorensteinRing.of_ringEquiv e, fun _ ↦ IsGorensteinRing.of_ringEquiv e.symm⟩
 
 lemma IsGorensteinLocalRing.of_isGorensteinRing_of_isLocalRing [IsLocalRing R]
     [IsGorensteinRing R] : IsGorensteinLocalRing R := by
