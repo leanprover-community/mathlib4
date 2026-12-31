@@ -14,7 +14,7 @@ public import Mathlib.Order.Filter.Ultrafilter.Defs
 # Ultraproducts
 
 If `φ` is an ultrafilter, then the space of germs of functions `f : α → β` at `φ` is called
-the *ultraproduct*. In this file we prove properties of ultraproducts that rely on `φ` being an
+the _ultraproduct_. In this file we prove properties of ultraproducts that rely on `φ` being an
 ultrafilter. Definitions and properties that work for any filter should go to `Order.Filter.Germ`.
 
 ## Tags
@@ -22,8 +22,7 @@ ultrafilter. Definitions and properties that work for any filter should go to `O
 ultrafilter, ultraproduct
 -/
 
-@[expose] public section
-
+public section
 
 universe u v
 
@@ -44,7 +43,7 @@ instance instGroupWithZero [GroupWithZero β] : GroupWithZero β* where
   __ := instMonoidWithZero
   mul_inv_cancel f := inductionOn f fun f hf ↦ coe_eq.2 <| (φ.em fun y ↦ f y = 0).elim
     (fun H ↦ (hf <| coe_eq.2 H).elim) fun H ↦ H.mono fun _ ↦ mul_inv_cancel₀
-  inv_zero := coe_eq.2 <| by simp only [Function.comp_def, inv_zero, EventuallyEq.rfl]
+  inv_zero := coe_eq.2 <| by simp [Function.comp_def]
 
 instance instDivisionSemiring [DivisionSemiring β] : DivisionSemiring β* where
   toSemiring := instSemiring
@@ -87,7 +86,7 @@ instance total [LE β] [@Std.Total β (· ≤ ·)] : @Std.Total β* (· ≤ ·) 
   ⟨fun f g =>
     inductionOn₂ f g fun _f _g => eventually_or.1 <| Eventually.of_forall fun _x => total_of _ _ _⟩
 
-open Classical in
+open scoped Classical in
 /-- If `φ` is an ultrafilter then the ultraproduct is a linear order. -/
 noncomputable instance instLinearOrder [LinearOrder β] : LinearOrder β* :=
   Lattice.toLinearOrder _
@@ -119,13 +118,13 @@ theorem abs_def [AddCommGroup β] [LinearOrder β] (x : β*) :
     |x| = map abs x :=
   inductionOn x fun _a => rfl
 
-@[simp]
+@[deprecated const_sup +typeChanged (since := "2026-10-06")]
 theorem const_max [LinearOrder β] (x y : β) : (↑(max x y : β) : β*) = max ↑x ↑y := by
-  rw [max_def, map₂_const]
+  simp
 
-@[simp]
+@[deprecated const_inf +typeChanged (since := "2026-10-06")]
 theorem const_min [LinearOrder β] (x y : β) : (↑(min x y : β) : β*) = min ↑x ↑y := by
-  rw [min_def, map₂_const]
+  simp
 
 @[simp]
 theorem const_abs [AddCommGroup β] [LinearOrder β] (x : β) :

@@ -5,9 +5,10 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public import Mathlib.Util.AddRelatedDecl
+public meta import Mathlib.Lean.Name
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Translate.Attributes
+public import Mathlib.Util.AddRelatedDecl
 
 /-!
 # The `to_fun` attribute
@@ -19,7 +20,7 @@ of a continuity lemma from the unapplied form.
 
 meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 namespace Mathlib.Tactic
 
 /--

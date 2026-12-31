@@ -5,11 +5,12 @@ Authors: Joseph Myers, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Torsor.Defs
-public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import Mathlib.Algebra.Torsor.Defs
+
+import Mathlib.Algebra.Group.Action.Basic
 
 /-!
 # Torsors of group actions
@@ -22,7 +23,6 @@ increasing imports there.
 
 open scoped Pointwise
 
-
 section General
 
 variable {G : Type*} {P : Type*} [Group G] [T : Torsor G P]
@@ -32,6 +32,15 @@ namespace Set
 @[to_additive]
 theorem singleton_sdiv_self (p : P) : ({p} : Set P) /ₛ {p} = {(1 : G)} := by
   rw [Set.singleton_sdiv_singleton, sdiv_self]
+
+@[to_additive (attr := simp)]
+theorem one_mem_sdiv_iff {s t : Set P} : (1 : G) ∈ s /ₛ t ↔ ¬Disjoint s t := by
+  simp [not_disjoint_iff_nonempty_inter, mem_sdiv, Set.Nonempty]
+
+@[to_additive]
+theorem Nonempty.one_mem_sdiv_self {s : Set P} (h : s.Nonempty) : (1 : G) ∈ s /ₛ s :=
+  let ⟨p, hp⟩ := h
+  ⟨p, hp, p, hp, sdiv_self _⟩
 
 end Set
 /-- If dividing two points by the same point produces equal results, those points are equal. -/
@@ -160,6 +169,17 @@ theorem mk_sdiv_mk (p₁ p₂ : P) (p₁' p₂' : P') :
 
 end Prod
 
+namespace Set
+
+variable {G G' P P' : Type*} [Group G] [Group G'] [Torsor G P] [Torsor G' P']
+
+@[to_additive prod_vsub_prod_comm]
+theorem prod_sdiv_prod_comm (s₁ s₂ : Set P) (t₁ t₂ : Set P') :
+    (s₁ ×ˢ t₁) /ₛ (s₂ ×ˢ t₂) = (s₁ /ₛ s₂) ×ˢ (t₁ /ₛ t₂) := by
+  aesop (add norm simp [mem_sdiv, mem_prod])
+
+end Set
+
 namespace Pi
 
 universe u v w
@@ -254,7 +274,7 @@ abbrev Function.Injective.torsor {G P Q : Type*}
     (smul : ∀ (c : G) (x : Q), f (c • x) = c • f x)
     (sdiv : ∀ (x y : Q), x /ₛ y = f x /ₛ f y) : Torsor G Q where
   __ := hf.mulAction f smul
-  sdiv_smul' x y := hf <| by simp only [sdiv, smul, sdiv_smul]
+  sdiv_smul' x y := hf <| by simp [sdiv, smul]
   smul_sdiv' c x := by simp [sdiv, smul]
 
 /-- Pushforward of a torsor along a surjective map. -/

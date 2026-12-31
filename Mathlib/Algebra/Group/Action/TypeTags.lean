@@ -20,9 +20,7 @@ public section
 
 assert_not_exists MonoidWithZero MonoidHom
 
-open Function (Injective Surjective)
-
-variable {M α β γ : Type*}
+variable {α β γ : Type*}
 
 section
 

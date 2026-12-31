@@ -5,9 +5,8 @@ Authors: Bryan Wang
 -/
 module
 
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Matrix.Diagonal
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
+public import Mathlib.Data.Matrix.Basic
 
 /-!
 # Matrix subalgebras
@@ -22,7 +21,6 @@ In this file we define the subalgebra of square matrices with entries in some su
 @[expose] public section
 
 open Matrix
-open Algebra
 
 namespace Subalgebra
 

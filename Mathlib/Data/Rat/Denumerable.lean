@@ -5,10 +5,10 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Algebra.Ring.Rat
-public import Mathlib.Data.Rat.Encodable
 public import Mathlib.Algebra.CharZero.Infinite
-public import Mathlib.Logic.Denumerable
+public import Mathlib.Algebra.Ring.Rat
+public import Mathlib.Basic.Denumerable
+public import Mathlib.Data.Rat.Encodable
 
 /-!
 # Denumerability of ℚ
@@ -26,7 +26,7 @@ namespace Rat
 
 open Denumerable
 
-/-- **Denumerability of the Rational Numbers** -/
+/-- *Denumerability of the Rational Numbers* -/
 instance instDenumerable : Denumerable ℚ := ofEncodableOfInfinite ℚ
 
 end Rat

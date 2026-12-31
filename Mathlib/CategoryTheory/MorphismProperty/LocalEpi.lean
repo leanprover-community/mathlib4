@@ -5,8 +5,8 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Localization.Bousfield
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
 /-!
 # Local epimorphisms with respect to an object property
@@ -21,14 +21,15 @@ an epimorphism after sheafification.
 
 ## Main declarations
 
-- `CategoryTheory.ObjectProperty.localEpi`: The morphism property of local epimorphisms.
-- `CategoryTheory.ObjectProperty.localEpi_mem_range_iff_epi`: If `F ⊣ G` and `G`
+* `CategoryTheory.ObjectProperty.localEpi`: The morphism property of local epimorphisms.
+* `CategoryTheory.ObjectProperty.localEpi_mem_range_iff_epi`: If `F ⊣ G` and `G`
   is fully faithful, then `f : X ⟶ Y` is a local epimorphism if and only if `F.map f` is an
   epimorphism.
 
 ## References
 
-The terminology is from [M. Kashiwara, P. Schapira, *Categories and Sheaves*, 16.1][Kashiwara2006].
+The terminology is from {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_],
+16.1.
 -/
 
 @[expose] public section
@@ -101,7 +102,6 @@ variable {D : Type*} [Category* D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
   [G.Faithful] [G.Full]
 include adj
 
-set_option backward.isDefEq.respectTransparency false in
 lemma localEpi_mem_range_iff_epi {X Y : C} (f : X ⟶ Y) :
     localEpi (· ∈ Set.range G.obj) f ↔ Epi (F.map f) := by
   rw [← dsimp% (localEpi (· ∈ Set.range G.obj)).postcomp_iff _ _ (isLocal_adj_unit_app adj Y),
@@ -111,7 +111,7 @@ lemma localEpi_mem_range_iff_epi {X Y : C} (f : X ⟶ Y) :
   · refine G.map_injective ?_
     apply h ⟨Z, rfl⟩
     simp [← Functor.map_comp, huv]
-  · rintro h _ ⟨Z, rfl⟩ u v huv
+  · rintro h - ⟨Z, rfl⟩ u v huv
     obtain ⟨u, rfl⟩ := G.map_surjective u
     obtain ⟨v, rfl⟩ := G.map_surjective v
     simp only [← G.map_comp, G.map_injective_iff, cancel_epi] at huv

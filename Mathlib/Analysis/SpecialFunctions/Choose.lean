@@ -5,10 +5,11 @@ Authors: Mitchell Horner
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-public import Mathlib.Data.Nat.Cast.Field
+
 import Mathlib.Analysis.Asymptotics.Theta
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.Nat.Cast.Field
 
 /-!
 # Binomial coefficients and factorial variants
@@ -24,8 +25,7 @@ This file proves asymptotic theorems for binomial coefficients and factorial var
 
 public section
 
-
-open Asymptotics Filter Nat Topology
+open Asymptotics Filter Nat
 
 /-- `n.descFactorial k` is asymptotically equivalent to `n^k`. -/
 lemma isEquivalent_descFactorial (k : ℕ) :

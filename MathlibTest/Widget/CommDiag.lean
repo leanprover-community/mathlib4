@@ -1,8 +1,13 @@
-import Mathlib.Tactic.Widget.CommDiag
-import ProofWidgets.Component.Panel.SelectionPanel
-import ProofWidgets.Component.Panel.GoalTypePanel
+module
 
-/-! ## Example use of commutative diagram widgets -/
+public import Mathlib.Tactic.Widget.CommDiag
+public import ProofWidgets.Component.Panel.GoalTypePanel
+public import ProofWidgets.Component.Panel.SelectionPanel
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # Example use of commutative diagram widgets -/
 
 universe u
 namespace CategoryTheory

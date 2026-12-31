@@ -21,13 +21,11 @@ string diagrams.
 The core function for the `bicategory` tactic is provided in
 `Mathlib/Tactic/CategoryTheory/Coherence/Basic.lean`. See this file for more details about the
 implementation.
-
 -/
 
 public meta section
 
-open Lean Meta Elab Tactic
-open CategoryTheory Mathlib.Tactic.BicategoryLike
+open Lean Elab Tactic
 
 namespace Mathlib.Tactic.Bicategory
 
