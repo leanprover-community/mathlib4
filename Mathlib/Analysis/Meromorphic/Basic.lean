@@ -41,21 +41,51 @@ lemma AnalyticAt.meromorphicAt {f : 𝕜 → E} {x : 𝕜} (hf : AnalyticAt 𝕜
     MeromorphicAt f x :=
   ⟨0, by simpa only [pow_zero, one_smul]⟩
 
+/-- Characterization of `MeromorphicAt` that uses the germ of the function
+at the punctured neighborhood only.
+
+The number `n` in this lemma is equal to `meromorphicOrderAt`,
+which is defined later. -/
+lemma meromorphicAt_iff_eventuallyEq_zero_or_exists_order {f : 𝕜 → E} {x : 𝕜} :
+    MeromorphicAt f x ↔
+      (f =ᶠ[𝓝[≠] x] 0 ∨ ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ g x ≠ 0 ∧
+        f =ᶠ[𝓝[≠] x] (· - x) ^ n • g) := by
+  constructor
+  · rintro ⟨n, hn⟩
+    simp only [EventuallyEq, eventually_nhdsWithin_iff]
+    refine or_iff_not_imp_left.mpr hn.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr
+      |>.imp (·.mono ?zero) ?order
+    case zero =>
+      simp +contextual [or_imp, sub_eq_zero]
+    case order =>
+      rintro ⟨m, g, hga, hg₀, hfg⟩
+      use m - n, g, hga, hg₀, hfg.mono fun y hy hyx ↦ ?_
+      rw [mem_compl_singleton_iff, ← sub_ne_zero] at hyx
+      simp [zpow_sub₀, div_eq_inv_mul, mul_smul, ← hy, hyx]
+  · rintro (h | ⟨n, g, hga, -, hfg⟩)
+    · rw [EventuallyEq, eventually_nhdsWithin_iff] at h
+      refine ⟨1, analyticAt_zero.congr <| .symm <| h.mono fun y hy ↦ ?_⟩
+      by_cases! hyx : y = x <;> simp_all
+    · refine ⟨n.natAbs + 1, ?_⟩
+      rw [EventuallyEq, eventually_nhdsWithin_iff] at hfg
+      refine analyticAt_id.sub (analyticAt_const (v := x)) |>.pow (|n| + 1 + n).toNat
+        |>.smul hga |>.congr <| hfg.mono fun y hy ↦ ?_
+      have : 0 < |n| + 1 + n := by grind
+      by_cases! hyx : y = x <;>
+        simp_all [sub_eq_zero, smul_smul, ← zpow_add₀, ← zpow_natCast, this.le, zero_zpow_eq,
+          this.ne', show |n| + 1 ≠ 0 by grind]
+
 /-- Analogue of the principle of isolated zeros for an analytic function: if a function is
 meromorphic at `z₀`, then either it is identically zero in a punctured neighborhood of `z₀`, or it
 does not vanish there at all. -/
 theorem MeromorphicAt.eventually_eq_zero_or_eventually_ne_zero {f : 𝕜 → E} {z₀ : 𝕜}
     (hf : MeromorphicAt f z₀) :
     (∀ᶠ z in 𝓝[≠] z₀, f z = 0) ∨ (∀ᶠ z in 𝓝[≠] z₀, f z ≠ 0) := by
-  obtain ⟨n, h⟩ := hf
-  rcases h.eventually_eq_zero_or_eventually_ne_zero with h₁ | h₂
-  · left
-    filter_upwards [nhdsWithin_le_nhds h₁, self_mem_nhdsWithin] with y h₁y h₂y
-    rw [Set.mem_compl_iff, Set.mem_singleton_iff, ← sub_eq_zero] at h₂y
-    exact smul_eq_zero_iff_right (pow_ne_zero n h₂y) |>.mp h₁y
-  · right
-    filter_upwards [h₂, self_mem_nhdsWithin] with y h₁y h₂y
-    exact (smul_ne_zero_iff.1 h₁y).2
+  refine meromorphicAt_iff_eventuallyEq_zero_or_exists_order.mp hf |>.imp_right ?_
+  rintro ⟨n, g, hga, hg₀, hfg⟩
+  filter_upwards [hfg, hga.continuousAt.continuousWithinAt.eventually_ne hg₀,
+    eventually_mem_nhdsWithin] with y hfy hgy hne
+  simp_all [sub_eq_zero]
 
 namespace MeromorphicAt
 
@@ -106,62 +136,28 @@ lemma mul {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) (hg : MeromorphicAt g 
   simpa using hf.smul hg
 
 /-- Finite products of meromorphic functions are meromorphic. -/
-@[fun_prop] -- TODO: to_fun generates an unreadable statement, see #32866
+@[to_fun (attr := fun_prop)]
 theorem prod (hf : ∀ σ ∈ s, MeromorphicAt (F σ) x) :
-    MeromorphicAt (∏ i ∈ s, F i) x := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-    rw [Finset.prod_empty]
-    apply MeromorphicAt.const
-  | insert a s ha hs =>
-    rw [Finset.prod_insert ha]
-    apply (hf a (Finset.mem_insert_self a s)).mul
-      (hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)))
-
-/-- Finite products of meromorphic functions are meromorphic. -/
-@[fun_prop]
-theorem fun_prod (h : ∀ σ ∈ s, MeromorphicAt (F σ) x) :
-    MeromorphicAt (fun z ↦ ∏ n ∈ s, F n z) x := by
-  convert! prod h (s := s)
-  simp
+    MeromorphicAt (∏ i ∈ s, F i) x :=
+  Finset.prod_induction F (MeromorphicAt · x) (fun _ _ ↦ .mul) (.const _ _) hf
 
 /-- Finprods of meromorphic functions are meromorphic. -/
 @[fun_prop]
 theorem finprod {x : 𝕜} (hf : ∀ i, MeromorphicAt (F i) x) :
-    MeromorphicAt (∏ᶠ i, F i) x := by
-  by_cases h₂f : Function.HasFiniteMulSupport F
-  · simpa [finprod_eq_prod F h₂f] using prod (by aesop)
-  · exact finprod_of_not_hasFiniteMulSupport h₂f ▸ const (1 : 𝕜') x
+    MeromorphicAt (∏ᶠ i, F i) x :=
+  finprod_induction (MeromorphicAt · x) (.const _ _) (fun _ _ ↦ .mul) hf
 
 /-- Finite sums of meromorphic functions are meromorphic. -/
-@[fun_prop] -- TODO: to_fun generates an unreadable statement, see #32866
+@[to_fun (attr := fun_prop)]
 theorem sum (h : ∀ σ ∈ s, MeromorphicAt (G σ) x) :
-    MeromorphicAt (∑ n ∈ s, G n) x := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact analyticAt_const.meromorphicAt
-  | insert σ s hσ hind =>
-    rw [Finset.sum_insert hσ]
-    apply (h σ (Finset.mem_insert_self σ s)).add
-      (hind (fun τ hτ ↦ h τ (Finset.mem_insert_of_mem hτ)))
-
-/-- Finite sums of meromorphic functions are meromorphic. -/
-@[fun_prop]
-theorem fun_sum (h : ∀ σ ∈ s, MeromorphicAt (G σ) x) :
-    MeromorphicAt (fun z ↦ ∑ n ∈ s, G n z) x := by
-  convert! sum h (s := s)
-  simp
+    MeromorphicAt (∑ n ∈ s, G n) x :=
+  Finset.sum_induction G (MeromorphicAt · x) (fun _ _ ↦ .add) (.const _ _) h
 
 /-- Finsums of meromorphic functions are meromorphic. -/
 @[fun_prop]
 theorem finsum (hF : ∀ i, MeromorphicAt (F i) x) :
-    MeromorphicAt (∑ᶠ i, F i) x := by
-  by_cases h₂f : Function.HasFiniteSupport F
-  · simpa [finsum_eq_sum F h₂f] using sum (by aesop)
-  · exact finsum_of_not_hasFiniteSupport h₂f ▸ const (0 : 𝕜') x
+    MeromorphicAt (∑ᶠ i, F i) x :=
+  finsum_induction (MeromorphicAt · x) (.const _ _) (fun _ _ ↦ .add) hF
 
 @[to_fun (attr := fun_prop)]
 lemma neg {f : 𝕜 → E} (hf : MeromorphicAt f x) : MeromorphicAt (-f) x := by
@@ -185,87 +181,51 @@ lemma sub {f g : 𝕜 → E} (hf : MeromorphicAt f x) (hg : MeromorphicAt g x) :
 If `f` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `g` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_add_iff_meromorphicAt₁]
 lemma meromorphicAt_add_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
     MeromorphicAt (f + g) x ↔ MeromorphicAt g x :=
   ⟨fun h ↦ by simpa using h.sub hf, fun _ ↦ by fun_prop⟩
 
 /--
-If `f` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `g` is meromorphic
-at `x`.
--/
-lemma meromorphicAt_fun_add_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
-    MeromorphicAt (fun z ↦ f z + g z) x ↔ MeromorphicAt g x :=
-  meromorphicAt_add_iff_meromorphicAt₁ hf
-
-/--
 If `g` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `f` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_add_iff_meromorphicAt₂]
 lemma meromorphicAt_add_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
     MeromorphicAt (f + g) x ↔ MeromorphicAt f x := by
   rw [add_comm]
   exact meromorphicAt_add_iff_meromorphicAt₁ hg
 
 /--
-If `g` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `f` is meromorphic
-at `x`.
--/
-lemma meromorphicAt_fun_add_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
-    MeromorphicAt (fun z ↦ f z + g z) x ↔ MeromorphicAt f x :=
-  meromorphicAt_add_iff_meromorphicAt₂ hg
-
-/--
 If `f` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `g` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_sub_iff_meromorphicAt₁]
 lemma meromorphicAt_sub_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
     MeromorphicAt (f - g) x ↔ MeromorphicAt g x :=
   ⟨fun h ↦ by simpa using h.sub hf, fun _ ↦ by fun_prop⟩
 
 /--
-If `f` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `g` is meromorphic
-at `x`.
--/
-lemma meromorphicAt_fun_sub_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
-    MeromorphicAt (fun z ↦ f z - g z) x ↔ MeromorphicAt g x :=
-  meromorphicAt_sub_iff_meromorphicAt₁ hf
-
-/--
 If `g` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `f` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_sub_iff_meromorphicAt₂]
 lemma meromorphicAt_sub_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
     MeromorphicAt (f - g) x ↔ MeromorphicAt f x :=
   ⟨fun h ↦ by simpa using h.add hg, fun _ ↦ by fun_prop⟩
 
 /--
-If `g` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `f` is meromorphic
-at `x`.
+If two functions agree on a punctured neighborhood, then one is meromorphic iff the other is so.
 -/
-lemma meromorphicAt_fun_sub_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
-    MeromorphicAt (fun z ↦ f z - g z) x ↔ MeromorphicAt f x :=
-  meromorphicAt_sub_iff_meromorphicAt₂ hg
+lemma meromorphicAt_congr {f g : 𝕜 → E} (h : f =ᶠ[𝓝[≠] x] g) :
+    MeromorphicAt f x ↔ MeromorphicAt g x := by
+  simp [meromorphicAt_iff_eventuallyEq_zero_or_exists_order, h.congr_left]
 
 /-- With our definitions, `MeromorphicAt f x` depends only on the values of `f` on a punctured
 neighbourhood of `x` (not on `f x`) -/
 lemma congr {f g : 𝕜 → E} (hf : MeromorphicAt f x) (hfg : f =ᶠ[𝓝[≠] x] g) :
-    MeromorphicAt g x := by
-  rcases hf with ⟨m, hf⟩
-  refine ⟨m + 1, ?_⟩
-  have : AnalyticAt 𝕜 (fun z ↦ z - x) x := by fun_prop
-  refine (this.fun_smul hf).congr ?_
-  rw [eventuallyEq_nhdsWithin_iff] at hfg
-  filter_upwards [hfg] with z hz
-  rcases eq_or_ne z x with rfl | hn
-  · simp
-  · rw [hz (Set.mem_compl_singleton_iff.mp hn), pow_succ', mul_smul]
-
-/--
-If two functions agree on a punctured neighborhood, then one is meromorphic iff the other is so.
--/
-lemma meromorphicAt_congr {f g : 𝕜 → E} (h : f =ᶠ[𝓝[≠] x] g) :
-    MeromorphicAt f x ↔ MeromorphicAt g x :=
-  ⟨fun hf ↦ hf.congr h, fun hg ↦ hg.congr h.symm⟩
+    MeromorphicAt g x :=
+  meromorphicAt_congr hfg |>.mp hf
 
 @[simp]
 lemma update_iff [DecidableEq 𝕜] {f : 𝕜 → E} {z w : 𝕜} {e : E} :
@@ -279,28 +239,11 @@ lemma update [DecidableEq 𝕜] {f : 𝕜 → E} {z} (hf : MeromorphicAt f z) (w
 
 @[to_fun (attr := fun_prop)]
 lemma inv {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) : MeromorphicAt f⁻¹ x := by
-  rcases hf with ⟨m, hf⟩
-  by_cases h_eq : (fun z ↦ (z - x) ^ m • f z) =ᶠ[𝓝 x] 0
-  · -- silly case: f locally 0 near x
-    refine (MeromorphicAt.const 0 x).congr ?_
-    rw [eventuallyEq_nhdsWithin_iff]
-    filter_upwards [h_eq] with z hfz hz
-    rw [Pi.inv_apply, (smul_eq_zero_iff_right <| pow_ne_zero _ (sub_ne_zero.mpr hz)).mp hfz,
-      inv_zero]
-  · -- interesting case: use local formula for `f`
-    obtain ⟨n, g, hg_an, hg_ne, hg_eq⟩ := hf.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr h_eq
-    have : AnalyticAt 𝕜 (fun z ↦ (z - x) ^ (m + 1)) x :=
-      (analyticAt_id.sub analyticAt_const).pow _
-    -- use `m + 1` rather than `m` to damp out any silly issues with the value at `z = x`
-    refine ⟨n + 1, (this.fun_smul <| hg_an.inv hg_ne).congr ?_⟩
-    filter_upwards [hg_eq, hg_an.continuousAt.eventually_ne hg_ne] with z hfg hg_ne'
-    rcases eq_or_ne z x with rfl | hz_ne
-    · simp
-    · replace hfg := congr($hfg⁻¹)
-      simp only [smul_inv₀] at hfg
-      rw [inv_smul_eq_iff₀ (pow_ne_zero m (sub_ne_zero.mpr hz_ne)), smul_comm,
-        eq_inv_smul_iff₀ (pow_ne_zero n (sub_ne_zero.mpr hz_ne))] at hfg
-      simp [pow_succ', mul_smul, hfg]
+  rw [meromorphicAt_iff_eventuallyEq_zero_or_exists_order] at *
+  gconvert hf using 1 with h ⟨n, g, hga, hg₀, hfg⟩
+  · simp [h.fun_inv.congr_left, Pi.inv_def, Pi.zero_def]
+  · refine ⟨-n, g⁻¹, hga.inv hg₀, by simpa, hfg.fun_inv.trans ?_⟩
+    simp [EventuallyEq, smul_inv₀]
 
 @[simp]
 lemma inv_iff {f : 𝕜 → 𝕜'} :
@@ -357,6 +300,34 @@ theorem eventually_analyticAt [CompleteSpace E] {f : 𝕜 → E}
     intro z hz
     simp [smul_smul, hz, sub_eq_zero]
 
+/-- If a function is both meromorphic and continuous at a point, then it is analytic there. -/
+protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x) (h' : ContinuousAt f x) :
+    AnalyticAt 𝕜 f x := by
+  rcases meromorphicAt_iff_eventuallyEq_zero_or_exists_order.mp h with (hf₀ | ⟨n, g, hga, hg₀, hfg⟩)
+  · /- If the order is infinite, then `f` vanishes on a pointed neighborhood of `x`.
+    By continuity, it also vanishes at `x`.-/
+    rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hf₀
+    simp [analyticAt_congr hf₀, Pi.zero_def, analyticAt_const]
+  · /- If the order is finite, then the order has to be nonnegative, as otherwise the norm of `f`
+    would tend to infinity at `x`. Then the local expression of `f` coming from its meromorphicity
+    shows that it coincides with an analytic function close to `x`, except maybe at `x`. By
+    continuity of `f`, the two functions also coincide at `x`. -/
+    by_cases! hn : 0 ≤ n
+    · lift n to ℕ using hn
+      norm_cast at hfg
+      rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hfg
+      exact .congr (by fun_prop) hfg.symm
+    · have H₁ : Tendsto ((· - x) ^ n • g) (𝓝[≠] x) (𝓝 (f x)) :=
+        h'.continuousWithinAt.congr' hfg
+      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] 0) := by simp [Tendsto]
+      refine H₁.not_tendsto (disjoint_nhds_cobounded (f x)) ?_ |>.elim
+      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp H₂
+        |>.cobounded_smul_nhds hga.continuousAt.continuousWithinAt hg₀
+
+theorem analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
+    AnalyticAt 𝕜 f x ↔ ContinuousAt f x :=
+  ⟨(·.continuousAt), hf.analyticAt⟩
+
 lemma iff_eventuallyEq_zpow_smul_analyticAt {f : 𝕜 → E} : MeromorphicAt f x ↔
     ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ ∀ᶠ z in 𝓝[≠] x, f z = (z - x) ^ n • g z := by
   refine ⟨fun ⟨n, hn⟩ ↦ ⟨-n, _, ⟨hn, eventually_nhdsWithin_iff.mpr ?_⟩⟩, ?_⟩
@@ -378,7 +349,7 @@ protected theorem deriv [CompleteSpace E] {f : 𝕜 → E} {x : 𝕜} (h : Merom
       =ᶠ[𝓝[≠] x] fun z ↦ (n * (z - x) ^ (n - 1)) • g z + (z - x) ^ n • _root_.deriv g z := by
     filter_upwards [eventually_nhdsWithin_of_eventually_nhds h₁g.eventually_analyticAt,
       eventually_nhdsWithin_of_forall fun _ a ↦ a] with z₀ h₁ h₂
-    rw [deriv_fun_smul (DifferentiableAt.zpow (by fun_prop) (by simp_all [sub_ne_zero_of_ne h₂]))
+    rw [deriv_fun_smul (DifferentiableAt.zpow (by fun_prop) (by simp [sub_ne_zero_of_ne h₂]))
       (by fun_prop), add_comm, deriv_comp_sub_const (f := (· ^ n))]
     aesop
   rw [MeromorphicAt.meromorphicAt_congr (Filter.EventuallyEq.nhdsNE_deriv h₂g),
@@ -390,13 +361,11 @@ Iterated derivatives of meromorphic functions are meromorphic.
 -/
 @[fun_prop] theorem iterated_deriv [CompleteSpace E] {n : ℕ} {f : 𝕜 → E} {x : 𝕜}
     (h : MeromorphicAt f x) :
-    MeromorphicAt (_root_.deriv^[n] f) x := by
-  induction n with
-  | zero => exact h
-  | succ n IH => simpa only [Function.iterate_succ', Function.comp_apply] using IH.deriv
+    MeromorphicAt (deriv^[n] f) x :=
+  Function.Iterate.rec _ h (fun _ ↦ .deriv) _
 
 /-- If `f` is meromorphic at a point, then so is its logarithmic derivative. -/
-@[fun_prop] theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
+@[fun_prop] protected theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
     MeromorphicAt (logDeriv f) x := hf.deriv.div hf
 
 end MeromorphicAt
@@ -430,7 +399,7 @@ end smul_iff
 
 section composition
 /-!
-### Composition with an analytic function
+## Composition with an analytic function
 -/
 
 variable
@@ -555,6 +524,7 @@ lemma const (e : E) {U : Set 𝕜} : MeromorphicOn (fun _ ↦ e) U :=
 section arithmetic
 
 include hf in
+@[gcongr]
 lemma mono_set {V : Set 𝕜} (hv : V ⊆ U) : MeromorphicOn f V := fun x hx ↦ hf x (hv hx)
 
 include hf hg in
@@ -732,25 +702,33 @@ lemma congr (h_eq : Set.EqOn f g U) (hu : IsOpen U) : MeromorphicOn g U := by
   refine fun x hx ↦ (hf x hx).congr (EventuallyEq.filter_mono ?_ nhdsWithin_le_nhds)
   exact eventually_of_mem (hu.mem_nhds hx) h_eq
 
-theorem eventually_codiscreteWithin_analyticAt
-    [CompleteSpace E] (f : 𝕜 → E) (h : MeromorphicOn f U) :
+/-- If a function is meromorphic on a set `U`, then for each point in `U`, it is analytic at nearby
+points in `U`. When the target space is complete, this can be strengthened to analyticity at all
+nearby points, see `MeromorphicAt.eventually_analyticAt`. -/
+theorem eventually_analyticAt {x : 𝕜} (h : MeromorphicOn f U) (hx : x ∈ U) :
+    ∀ᶠ y in 𝓝[U \ {x}] x, AnalyticAt 𝕜 f y := by
+  /- At neighboring points in `U`, the function `f` is both meromorphic (by meromorphicity on `U`)
+  and continuous (thanks to the formula for a meromorphic function around the point `x`), so it is
+  analytic. -/
+  have : ∀ᶠ y in 𝓝[U \ {x}] x, ContinuousAt f y := by
+    have : U \ {x} ⊆ {x}ᶜ := by simp
+    exact nhdsWithin_mono _ this (h x hx).eventually_continuousAt
+  filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
+  exact (h y h'y.1).analyticAt hy
+
+theorem eventually_codiscreteWithin_analyticAt (h : MeromorphicOn f U) :
     ∀ᶠ (y : 𝕜) in codiscreteWithin U, AnalyticAt 𝕜 f y := by
-  rw [eventually_iff, mem_codiscreteWithin]
-  intro x hx
-  rw [disjoint_principal_right]
-  apply Filter.mem_of_superset ((h x hx).eventually_analyticAt)
-  intro x hx
-  simp [hx]
+  rw [eventually_iff, mem_codiscreteWithin_iff_forall_mem_nhdsWithin]
+  exact fun _ ↦ h.eventually_analyticAt
 
 /--
 The singular set of a meromorphic function is countable.
 -/
-theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] [CompleteSpace E]
-    (h : MeromorphicOn f U) :
+theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] (h : MeromorphicOn f U) :
     ({z | AnalyticAt 𝕜 f z}ᶜ ∩ U).Countable := by
   apply (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete
     (isDiscrete_of_codiscreteWithin _)
-  simpa using! eventually_codiscreteWithin_analyticAt f h
+  simpa using! eventually_codiscreteWithin_analyticAt h
 
 end MeromorphicOn
 
@@ -886,16 +864,16 @@ theorem _root_.meromorphic_congr_codiscrete (h₁ : f =ᶠ[codiscrete 𝕜] g) :
 /--
 The singular set of a meromorphic function is countable.
 -/
-theorem countable_compl_analyticAt [SecondCountableTopology 𝕜] [CompleteSpace E]
-    (h : Meromorphic f) :
+theorem countable_compl_analyticAt [SecondCountableTopology 𝕜] (h : Meromorphic f) :
     {z | AnalyticAt 𝕜 f z}ᶜ.Countable := by
   simpa using (h.meromorphicOn (s := univ)).countable_compl_analyticAt_inter
 
 /--
 Meromorphic functions are measurable.
 -/
-@[fun_prop] theorem measurable [MeasurableSpace 𝕜] [SecondCountableTopology 𝕜] [BorelSpace 𝕜]
-    [MeasurableSpace E] [CompleteSpace E] [BorelSpace E] (h : Meromorphic f) :
+@[fun_prop] theorem measurable [MeasurableSpace 𝕜] [SecondCountableTopology 𝕜]
+    [OpensMeasurableSpace 𝕜] [MeasurableSpace E] [CompleteSpace E] [BorelSpace E]
+    (h : Meromorphic f) :
     Measurable f := by
   set s := {z : 𝕜 | AnalyticAt 𝕜 f z}
   have h₁ : sᶜ.Countable := by simpa using h.countable_compl_analyticAt
@@ -906,25 +884,17 @@ Meromorphic functions are measurable.
     (by simp [-mem_compl_iff]) h₃.domRestrict.measurable (measurable_of_countable _)
 
 /-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_comp_add_const_iff_meromorphic {c : 𝕜} :
+@[to_fun (attr := simp) meromorphic_fun_comp_add_const_iff_meromorphic]
+theorem meromorphic_comp_add_const_iff_meromorphic {c : 𝕜} :
     Meromorphic (f ∘ (· + c)) ↔ Meromorphic f := by
   rw [Meromorphic, Meromorphic, (Equiv.subRight c).surjective.forall]
   simp [meromorphicAt_comp_add_const_iff_meromorphicAt]
 
 /-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_fun_comp_add_const_iff_meromorphic {c : 𝕜} :
-    Meromorphic (fun z ↦ f (z + c)) ↔ Meromorphic f :=
-  meromorphic_comp_add_const_iff_meromorphic
-
-/-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_comp_sub_const_iff_meromorphic {c : 𝕜} :
+@[to_fun (attr := simp) meromorphic_fun_comp_sub_const_iff_meromorphic]
+theorem meromorphic_comp_sub_const_iff_meromorphic {c : 𝕜} :
     Meromorphic (f ∘ (· - c)) ↔ Meromorphic f := by
   nth_rw 2 [← meromorphic_comp_add_const_iff_meromorphic (c := -c)]
   simp_rw [sub_eq_add_neg]
-
-/-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_fun_comp_sub_const_iff_meromorphic {c : 𝕜} :
-    Meromorphic (fun z ↦ f (z - c)) ↔ Meromorphic f :=
-  meromorphic_comp_sub_const_iff_meromorphic
 
 end Meromorphic

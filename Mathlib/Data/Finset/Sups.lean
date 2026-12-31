@@ -26,6 +26,7 @@ This file defines a few binary operations on `Finset α` for use in set family c
 ## Notation
 
 We define the following notation in scope `FinsetFamily`:
+
 * `s ⊻ t` for `Finset.sups`
 * `s ⊼ t` for `Finset.infs`
 * `s ○ t` for `Finset.disjSups s t`
@@ -34,14 +35,14 @@ We define the following notation in scope `FinsetFamily`:
 
 ## References
 
-[B. Bollobás, *Combinatorics*][bollobas1986]
+{cite "bollobas1986"}[B. Bollobás, _Combinatorics_]
 -/
 
 @[expose] public section
 
 open Function
 
-open SetFamily
+open scoped SetFamily
 
 variable {F α β : Type*}
 
@@ -59,7 +60,7 @@ protected def hasSups : HasSups (Finset α) :=
 
 scoped[FinsetFamily] attribute [instance] Finset.hasSups
 
-open FinsetFamily
+open scoped FinsetFamily
 
 variable {s t} {a b c : α}
 
@@ -106,7 +107,6 @@ theorem sups_subset_iff : s ⊻ t ⊆ u ↔ ∀ a ∈ s, ∀ b ∈ t, a ⊔ b �
 theorem sups_nonempty : (s ⊻ t).Nonempty ↔ s.Nonempty ∧ t.Nonempty :=
   image₂_nonempty_iff
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected theorem Nonempty.sups : s.Nonempty → t.Nonempty → (s ⊻ t).Nonempty :=
   Nonempty.image₂
 
@@ -204,7 +204,7 @@ protected def hasInfs : HasInfs (Finset α) :=
 
 scoped[FinsetFamily] attribute [instance] Finset.hasInfs
 
-open FinsetFamily
+open scoped FinsetFamily
 
 variable {s t} {a b c : α}
 
@@ -251,7 +251,6 @@ theorem infs_subset_iff : s ⊼ t ⊆ u ↔ ∀ a ∈ s, ∀ b ∈ t, a ⊓ b �
 theorem infs_nonempty : (s ⊼ t).Nonempty ↔ s.Nonempty ∧ t.Nonempty :=
   image₂_nonempty_iff
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected theorem Nonempty.infs : s.Nonempty → t.Nonempty → (s ⊼ t).Nonempty :=
   Nonempty.image₂
 
@@ -450,7 +449,7 @@ theorem forall_disjSups_iff {p : α → Prop} :
     (∀ c ∈ s ○ t, p c) ↔ ∀ a ∈ s, ∀ b ∈ t, Disjoint a b → p (a ⊔ b) := by
   simp_rw [mem_disjSups]
   refine ⟨fun h a ha b hb hab => h _ ⟨_, ha, _, hb, hab, rfl⟩, ?_⟩
-  rintro h _ ⟨a, ha, b, hb, hab, rfl⟩
+  rintro h - ⟨a, ha, b, hb, hab, rfl⟩
   exact h _ ha _ hb hab
 
 @[simp]
@@ -503,7 +502,7 @@ variable [DistribLattice α] [OrderBot α] [DecidableRel (α := α) Disjoint] (s
 theorem disjSups_assoc : ∀ s t u : Finset α, s ○ t ○ u = s ○ (t ○ u) := by
   refine (associative_of_commutative_of_le inferInstance ?_).assoc
   simp only [disjSups_subset_iff, mem_disjSups]
-  rintro s t u _ ⟨a, ha, b, hb, hab, rfl⟩ c hc habc
+  rintro s t u - ⟨a, ha, b, hb, hab, rfl⟩ c hc habc
   rw [disjoint_sup_left] at habc
   exact ⟨a, ha, _, ⟨b, hb, c, hc, habc.2, rfl⟩, hab.sup_right habc.1, (sup_assoc ..).symm⟩
 
@@ -564,7 +563,6 @@ lemma forall_mem_diffs {p : α → Prop} : (∀ c ∈ s \\ t, p c) ↔ ∀ a ∈
 @[simp]
 lemma diffs_nonempty : (s \\ t).Nonempty ↔ s.Nonempty ∧ t.Nonempty := image₂_nonempty_iff
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected lemma Nonempty.diffs : s.Nonempty → t.Nonempty → (s \\ t).Nonempty := Nonempty.image₂
 
 lemma Nonempty.of_diffs_left : (s \\ t).Nonempty → s.Nonempty := Nonempty.of_image₂_left
@@ -617,7 +615,7 @@ variable {s t} {a : α}
 @[simp] lemma mem_compls : a ∈ sᶜˢ ↔ aᶜ ∈ s := by
   rw [Iff.comm, ← mem_map' ⟨compl, compl_injective⟩, Embedding.coeFn_mk, compl_compl, compls]
 
-variable (s t)
+variable (s)
 
 @[simp] lemma image_compl [DecidableEq α] : s.image compl = sᶜˢ := by simp [compls, map_eq_image]
 
@@ -625,7 +623,7 @@ variable (s t)
 
 @[simp] lemma card_compls : #sᶜˢ = #s := card_map _
 
-variable {s s₁ s₂ t}
+variable {s s₁ s₂}
 
 lemma compl_mem_compls : a ∈ s → aᶜ ∈ sᶜˢ := mem_map_of_mem _
 @[simp] lemma compls_subset_compls : s₁ᶜˢ ⊆ s₂ᶜˢ ↔ s₁ ⊆ s₂ := map_subset_map
@@ -640,7 +638,6 @@ lemma compls_subset_iff : sᶜˢ ⊆ t ↔ s ⊆ tᶜˢ := by rw [← compls_sub
 lemma compls_nonempty : sᶜˢ.Nonempty ↔ s.Nonempty := map_nonempty
 
 protected alias ⟨Nonempty.of_compls, Nonempty.compls⟩ := compls_nonempty
-attribute [aesop safe apply (rule_sets := [finsetNonempty])] Nonempty.compls
 
 @[simp] lemma compls_empty : (∅ : Finset α)ᶜˢ = ∅ := map_empty _
 @[simp] lemma compls_eq_empty : sᶜˢ = ∅ ↔ s = ∅ := map_eq_empty

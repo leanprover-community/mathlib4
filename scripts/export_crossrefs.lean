@@ -6,6 +6,9 @@ Authors: Johan Commelin
 
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Export cross-reference data as JSON
 
@@ -16,7 +19,9 @@ resolved reference url(s).
 The cross-references are read from the ambient environment (like the `#stacks_tags` command), so
 the file must be run with the full `Mathlib` import elaborated:
 
-  lake env lean scripts/export_crossrefs.lean
+```code bash
+lake env lean scripts/export_crossrefs.lean
+```
 
 The output path is taken from the `CROSSREFS_OUT` environment variable (default `crossrefs.json`)
 and the recorded source commit from `CROSSREFS_COMMIT` (default `unknown`).

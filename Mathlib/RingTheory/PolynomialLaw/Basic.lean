@@ -41,7 +41,6 @@ or establish appropriate generalizations.
 ## Main definitions/lemmas
 
 * Instance : `Module R (M →ₚₗ[R] N)` shows that polynomial laws form an `R`-module.
-
 * `PolynomialLaw.ground f` is the map `M → N` corresponding to `PolynomialLaw.toFun' f R` under
   the isomorphisms `R ⊗[R] M ≃ₗ[R] M`, and similarly for `N`.
 
@@ -55,8 +54,7 @@ only assumes `R` is a commutative semiring.
 
 ## References
 
-* [Roby, Norbert. 1963. «Lois polynomes et lois formelles en théorie des modules».
-  Annales scientifiques de l’École Normale Supérieure 80 (3): 213‑348][Roby-1963]
+* {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des modules_]
 -/
 
 open scoped Finset
@@ -67,14 +65,14 @@ universe u v w
 
 noncomputable section PolynomialLaw
 
-open scoped TensorProduct
-
 open LinearMap TensorProduct AlgHom RingCon
 
-/-- A polynomial law `M →ₚₗ[R] N` between `R`-modules is a functorial family of maps
+/--
+A polynomial law `M →ₚₗ[R] N` between `R`-modules is a functorial family of maps
 `S ⊗[R] M → S ⊗[R] N`, for all `R`-algebras `S`.
 
-For universe reasons, `S` has to be restricted to the same universe as `R`. -/
+For universe reasons, `S` has to be restricted to the same universe as `R`.
+-/
 @[ext]
 structure PolynomialLaw (R : Type u) [CommSemiring R]
     (M : Type*) [AddCommMonoid M] [Module R M] (N : Type*) [AddCommMonoid N] [Module R N] where
@@ -238,12 +236,15 @@ theorem ground_apply (m : M) : f.ground m = TensorProduct.lid R N (f.toFun' R (1
 instance : CoeFun (M →ₚₗ[R] N) (fun _ ↦ M → N) where
   coe := ground
 
-theorem one_tmul_ground_apply' {S : Type u} [CommSemiring S] [Algebra R S] (x : M) :
+theorem one_tmul_ground_apply {S : Type u} [CommSemiring S] [Algebra R S] (x : M) :
     1 ⊗ₜ (f.ground x) = (f.toFun' S) (1 ⊗ₜ x) := by
   rw [ground_apply]
   convert f.isCompat_apply' (Algebra.algHom R R S) (1 ⊗ₜ[R] x)
   · simp only [includeRight_lid]
   · rw [rTensor_tmul, toLinearMap_apply, map_one]
+
+@[deprecated (since := "2026-11-23")]
+alias one_tmul_ground_apply' := PolynomialLaw.one_tmul_ground_apply
 
 /-- The map ground assigning a function `M → N` to a polynomial map `f : M →ₚₗ[R] N` as a
   linear map. -/
@@ -287,8 +288,6 @@ end Composition
 
 section Universe
 
-open scoped TensorProduct
-
 open MvPolynomial
 
 variable (R : Type u) [CommSemiring R]
@@ -298,8 +297,6 @@ variable (R : Type u) [CommSemiring R]
   (f : M →ₚₗ[R] N)
 
 section Lift
-
-open LinearMap
 
 -- The universe of `PolynomialLaw.lifts` is computed by the compiler
 /-- The type of lifts of  `S ⊗[R] M` to a polynomial ring. -/
@@ -344,7 +341,6 @@ variable
     {A : Type u} [CommSemiring A] [Algebra R A] {φ : A →ₐ[R] S} (p : A ⊗[R] M)
     {T : Type w} [CommSemiring T] [Algebra R T]
     {B : Type u} [CommSemiring B] [Algebra R B] {ψ : B →ₐ[R] T} (q : B ⊗[R] M)
-    (g : A →ₐ[R] B) (h : S →ₐ[R] T)
 
 /-- Compare the values of `PolynomialLaw.toFun'` in a square diagram -/
 theorem toFun'_eq_of_diagram
@@ -532,7 +528,7 @@ variable
   {R : Type u} [CommSemiring R]
   {M : Type*} [AddCommMonoid M] [Module R M]
   {N : Type*} [AddCommMonoid N] [Module R N]
-  (r a b : R) (f g : M →ₚₗ[R] N)
+  (r : R) (f g : M →ₚₗ[R] N)
   {S : Type*} [CommSemiring S] [Algebra R S]
 
 /-- Extension of `PolynomialLaw.zero_def` -/
@@ -601,8 +597,7 @@ variable {R : Type u} [CommSemiring R]
   {M : Type*} [AddCommMonoid M] [Module R M]
   {N : Type*} [AddCommMonoid N] [Module R N]
   {P : Type*} [AddCommMonoid P] [Module R P]
-  {Q : Type*} [AddCommMonoid Q] [Module R Q]
-  (f : M →ₚₗ[R] N) (g : N →ₚₗ[R] P) (h : P →ₚₗ[R] Q)
+  (f : M →ₚₗ[R] N) (g : N →ₚₗ[R] P)
 
 /-- Extension of `MvPolynomial.comp_toFun'` -/
 @[simp]

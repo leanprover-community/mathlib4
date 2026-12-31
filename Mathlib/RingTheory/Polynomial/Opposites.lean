@@ -17,7 +17,7 @@ over a semiring and the polynomial ring over the opposite semiring. -/
 
 @[expose] public section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 open MulOpposite
 

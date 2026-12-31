@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Finsupp.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise order on finitely supported functions
 
@@ -51,7 +48,7 @@ def orderIsoFunOnFinite [Finite ι] : (ι →₀ M) ≃o (ι → M) where
 end LE
 
 section Preorder
-variable [Preorder M] {f g : ι →₀ M} {i : ι} {a b : M}
+variable [Preorder M] {f g : ι →₀ M}
 
 instance preorder : Preorder (ι →₀ M) where
   le_refl _ _ := le_rfl

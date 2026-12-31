@@ -7,9 +7,6 @@ module
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functor Laws, applicative laws, and monad Laws
 -/
@@ -38,7 +35,7 @@ end StateT
 
 namespace ExceptT
 
-variable {α ε : Type u} {m : Type u → Type v} (x : ExceptT ε m α)
+variable {α ε : Type u} {m : Type u → Type v}
 
 attribute [simp] run_bind
 

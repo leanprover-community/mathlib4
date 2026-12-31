@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Prod
 public import Mathlib.Data.Finsupp.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Finsupp`s and sum/product types
 
@@ -27,11 +24,9 @@ function with finite support, module, linear algebra
 
 noncomputable section
 
-open LinearMap
-
 namespace Finsupp
 
-variable {α : Type*} {M : Type*} {R : Type*}
+variable {M : Type*} {R : Type*}
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section Sum
@@ -46,10 +41,7 @@ def sumFinsuppLEquivProdFinsupp {α β : Type*} : (α ⊕ β →₀ M) ≃ₗ[R]
   { sumFinsuppAddEquivProdFinsupp with
     map_smul' := by
       intros
-      ext <;>
-        simp only [AddEquiv.toFun_eq_coe, Prod.smul_fst, Prod.smul_snd, smul_apply,
-          snd_sumFinsuppAddEquivProdFinsupp, fst_sumFinsuppAddEquivProdFinsupp,
-          RingHom.id_apply] }
+      ext <;> simp }
 
 theorem fst_sumFinsuppLEquivProdFinsupp {α β : Type*} (f : α ⊕ β →₀ M) (x : α) :
     (sumFinsuppLEquivProdFinsupp R f).1 x = f (Sum.inl x) :=
@@ -71,7 +63,7 @@ end Sum
 
 section Sigma
 
-variable {η : Type*} [Fintype η] {ιs : η → Type*} [Zero α]
+variable {η : Type*} [Fintype η]
 variable (R)
 
 /-- On a `Fintype η`, `Finsupp.split` is a linear equivalence between

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Open immersions
 
@@ -24,7 +21,7 @@ public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Topology
+open CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 

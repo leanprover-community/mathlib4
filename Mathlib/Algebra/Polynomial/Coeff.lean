@@ -12,9 +12,6 @@ public import Mathlib.Data.Nat.Choose.Sum
 
 import Mathlib.Algebra.MonoidAlgebra.Support
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of univariate polynomials
 
@@ -26,16 +23,14 @@ The theorems include formulas for computing coefficients, such as
 
 noncomputable section
 
-open Finsupp Finset AddMonoidAlgebra
-
-open Polynomial
+open Finset AddMonoidAlgebra
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b : R} {n m : ℕ}
-variable [Semiring R] {p q r : R[X]}
+variable {R : Type u} {S : Type v} {a : R} {n : ℕ}
+variable [Semiring R] {p q : R[X]}
 
 section Coeff
 
@@ -175,8 +170,6 @@ theorem coeff_X_pow_self (n : ℕ) : coeff (X ^ n : R[X]) n = 1 := by simp
 
 section Fewnomials
 
-open Finset
-
 theorem support_binomial {k m : ℕ} (hkm : k ≠ m) {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) :
     support (C x * X ^ k + C y * X ^ m) = {k, m} := by
   apply subset_antisymm (support_binomial_subset k m x y)
@@ -260,7 +253,7 @@ theorem coeff_monomial_zero_mul (p : R[X]) (d : ℕ) (r : R) :
   coeff_monomial_mul p 0 d r
 
 theorem mul_X_pow_eq_zero {p : R[X]} {n : ℕ} (H : p * X ^ n = 0) : p = 0 := by
-  simp_all only [← coeff_eq_zero, Finsupp.ext_iff, Finsupp.coe_zero, Pi.zero_apply]
+  simp_all only [← coeff_eq_zero, Finsupp.ext_iff, zero_apply]
   exact fun k ↦ by simpa using H (k + n)
 
 theorem isRegular_X_pow (n : ℕ) : IsRegular (X ^ n : R[X]) := by
@@ -311,7 +304,7 @@ theorem C_dvd_iff_dvd_coeff (r : R) (φ : R[X]) : C r ∣ φ ↔ ∀ i, r ∣ φ
       use ψ
       ext i
       simp only [c', ψ, coeff_C_mul, mem_support_iff, coeff_monomial, finsetSum_coeff,
-        Finsupp.single_apply, Finset.sum_ite_eq']
+        Finsupp.single_apply, Finset.sum_ite_eq]
       split_ifs with hi
       · rw [hc]
       · rw [Classical.not_not] at hi

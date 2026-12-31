@@ -10,9 +10,6 @@ public import Mathlib.Topology.MetricSpace.Thickening
 
 import Mathlib.Analysis.Normed.Group.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of pointwise addition of sets in normed groups
 
@@ -22,7 +19,8 @@ Notably, we show that the sum of bounded sets remain bounded.
 
 public section
 
-open Metric Set Pointwise Topology
+open Metric Set
+open scoped Pointwise
 
 variable {E : Type*}
 
@@ -97,8 +95,6 @@ section SeminormedCommGroup
 variable [SeminormedCommGroup E] {δ : ℝ} {s : Set E} {x y : E}
 
 section EMetric
-
-open EMetric
 
 @[to_additive (attr := simp)]
 theorem infEDist_inv_inv (x : E) (s : Set E) : infEDist x⁻¹ s⁻¹ = infEDist x s := by
@@ -276,7 +272,7 @@ theorem ball_mul : ball x δ * s = x • thickening δ s := by rw [mul_comm, mul
 @[to_additive (attr := simp)]
 theorem ball_div : ball x δ / s = x • thickening δ s⁻¹ := by simp [div_eq_mul_inv]
 
-variable {δ s x y}
+variable {δ s}
 
 @[to_additive]
 theorem IsCompact.mul_closedBall_one (hs : IsCompact s) (hδ : 0 ≤ δ) :

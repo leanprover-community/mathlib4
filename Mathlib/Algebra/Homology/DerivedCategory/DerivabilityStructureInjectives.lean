@@ -39,7 +39,7 @@ such a derived functor is an isomorphism on objects coming from
 
 @[expose] public section
 
-open HomotopicalAlgebra CategoryTheory Limits
+open HomotopicalAlgebra CategoryTheory
 
 variable {C H : Type*} [Category* C] [Abelian C] [Category* H]
 
@@ -117,7 +117,7 @@ instance (K : Plus (InjectiveObject C)) (n : ℤ) :
 
 variable [EnoughInjectives C]
 
-open modelCategoryQuillen
+open scoped modelCategoryQuillen
 
 instance (K : FibrantObject (Plus C)) (n : ℤ) :
     Injective (K.obj.obj.X n) := by
@@ -237,6 +237,7 @@ CochainComplex.Plus (InjectiveObject C) ----------> CochainComplex.Plus C
 HomotopyCategory.Plus (InjectiveObject C) --------> HomotopyCategory.Plus C
                            HomotopyCategory.Plus.localizerMorphism C
 ```
+
 That the square is Guitart exact will follow from the lemma
 `TwoSquare.GuitartExact.quotient_of_nonempty_rightHomotopy`
 from the file `Mathlib/CategoryTheory/GuitartExact/Quotient.lean`.

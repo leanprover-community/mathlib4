@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Category.BddLat
 public import Mathlib.Order.Category.DistLat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of bounded distributive lattices
 
@@ -182,8 +179,8 @@ theorem forget_bddLat_lat_eq_forget_distLat_lat :
 between them. -/
 @[simps]
 def Iso.mk {α β : BddDistLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := BddDistLat.ofHom e
-  inv := BddDistLat.ofHom e.symm
+  hom := BddDistLat.ofHom e.toBoundedLatticeHom
+  inv := BddDistLat.ofHom e.symm.toBoundedLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

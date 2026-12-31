@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.SingleHomology
 public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projective resolutions
 
@@ -30,8 +27,6 @@ namespace CategoryTheory
 open Category Limits ChainComplex HomologicalComplex
 
 variable {C : Type u} [Category.{v} C]
-
-open Projective
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
 
@@ -162,8 +157,6 @@ end Hom
 end ProjectiveResolution
 
 namespace Functor
-
-open Limits
 
 variable {C : Type u} [Category* C] [HasZeroObject C] [Preadditive C]
   {D : Type u'} [Category.{v'} D] [HasZeroObject D] [Preadditive D] [CategoryWithHomology D]

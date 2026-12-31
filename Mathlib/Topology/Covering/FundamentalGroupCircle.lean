@@ -10,9 +10,6 @@ public import Mathlib.Topology.Covering.AddCircle
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Instances.ZMultiples
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The fundamental group of the circle
 
@@ -25,7 +22,7 @@ number `n` (`AddCircle.windingNumber_zsmulLoop`).
 
 @[expose] public section
 
-open unitInterval
+open scoped unitInterval
 
 namespace AddCircle
 
@@ -46,7 +43,7 @@ theorem zsmulLoop_apply (x : ℝ) (n : ℤ) (t : I) :
 
 variable {p} [hp : Fact (0 < p)]
 
-/-- **The fundamental group of the circle is `ℤ`**: the isomorphism sends the class of a loop to
+/-- *The fundamental group of the circle is `ℤ`*: the isomorphism sends the class of a loop to
 its winding number (`windingNumber_eq_div`). It does not depend on the choice of a lift of the
 basepoint (`IsAddQuotientCoveringMap.fundamentalGroupEquiv_eq`). -/
 noncomputable def windingNumberIso (x : AddCircle p) :

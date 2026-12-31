@@ -35,14 +35,14 @@ a monoidal structure.
 
 ## References
 
-- [nLab page: Day convolution](https://ncatlab.org/nlab/show/Day+convolution)
+* [nLab page: Day convolution](https://ncatlab.org/nlab/show/Day+convolution)
 
 ## TODO (@robin-carlier)
 
-- Type alias for `C ⥤ V` with a `LawfulDayConvolutionMonoidalCategoryStruct`.
-- Characterization of lax monoidal functors out of a Day convolution monoidal category.
-- Case `V = Type u` and its universal property.
-- Fix the abuse of functor associativity that causes `erw [id_apply]` in a few places in this file.
+* Type alias for `C ⥤ V` with a `LawfulDayConvolutionMonoidalCategoryStruct`.
+* Characterization of lax monoidal functors out of a Day convolution monoidal category.
+* Case `V = Type u` and its universal property.
+* Fix the abuse of functor associativity that causes `erw [id_apply]` in a few places in this file.
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -489,7 +489,7 @@ def leftUnitorCorepresentingIso :
     (whiskeringLeft _ _ _).obj (tensor C) ⋙
       (whiskeringLeft _ _ _).obj ((Functor.fromPUnit.{0} (𝟙_ C)).prod (𝟭 C)) ⋙
       coyoneda.obj (.op <| Functor.fromPUnit.{0} (𝟙_ V) ⊠ F) ≅
-    coyoneda.obj (.op F) := by
+    coyoneda.obj (.op F) :=
   calc
     _ ≅ (whiskeringLeft _ _ _).obj (tensor C) ⋙
           (whiskeringLeft _ _ _).obj ((Functor.fromPUnit.{0} (𝟙_ C)).prod (𝟭 C)) ⋙
@@ -520,7 +520,7 @@ def rightUnitorCorepresentingIso :
     (whiskeringLeft _ _ _).obj (tensor C) ⋙
       (whiskeringLeft _ _ _).obj ((𝟭 C).prod (Functor.fromPUnit.{0} (𝟙_ C))) ⋙
       coyoneda.obj (.op <| F ⊠ Functor.fromPUnit.{0} (𝟙_ V)) ≅
-    coyoneda.obj (.op F) := by
+    coyoneda.obj (.op F) :=
   calc
     _ ≅ (whiskeringLeft _ _ _).obj (tensor C) ⋙
           (whiskeringLeft _ _ _).obj ((𝟭 C).prod (Functor.fromPUnit.{0} (𝟙_ C))) ⋙
@@ -658,7 +658,7 @@ end DayConvolutionUnit
 
 section triangle
 
-open DayConvolution
+open scoped DayConvolution
 open DayConvolutionUnit
 open ExternalProduct
 
@@ -853,7 +853,7 @@ lemma ι_map_associator_hom_eq_associator_hom (d d' d'')
     externalProductBifunctor_map_app, Functor.leftUnitor_inv_app, whiskerLeft_id,
     Category.comp_id, corepresentableBy_homEquiv_apply_app,
     DayConvolution.associator_hom_unit_unit]
-  exact associator_hom_unit_unit V _ _ _ _ _ _
+  exact associator_hom_unit_unit V ..
 
 /-- In a `LawfulDayConvolutionMonoidalCategoryStruct`, `ι.obj (𝟙_ D)`
 is a Day convolution unit. -/

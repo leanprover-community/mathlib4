@@ -10,6 +10,9 @@ public import Lake.Load.Toml
 
 import Batteries.Tactic.OpenPrivate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 public section
 
 variable {α : Type}
@@ -26,6 +29,10 @@ def LIBDIR : FilePath :=
 /-- Target directory for IR files -/
 def IRDIR : FilePath :=
   ".lake" / "build" / "ir"
+
+/-- Determine if `mod` is part of Lean core, whose modules import only other core modules. -/
+def isInLeanCore (mod : Name) : Bool :=
+  #[`Init, `Lean, `Std, `Lake].contains mod.getRoot
 
 /-- Determine if the package `mod` is part of the mathlib cache.
 
@@ -104,7 +111,7 @@ Suffix for a download still in flight, before it is renamed to `<hash>.ltar`. On
 def PARTSUFFIX :=
   s!".{PROCTAG}.part"
 
-/-- curl version at https://github.com/leanprover-community/static-curl -/
+/-- curl version at [static-curl](https://github.com/leanprover-community/static-curl) -/
 def CURLVERSION :=
   "8.23.0"
 
@@ -150,9 +157,9 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
 It is not a global counter, and can be reset to 0 as long as the lean githash or lake manifest has
 changed since the last time this counter was touched.
 
-NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
+NOTE: making changes to the generated `.ltar` files invalidates them while it _does not_ change
 the file hash! This means any such change needs to be accompanied by a change
-to the root hash affecting *all* files
+to the root hash affecting _all_ files
 (e.g. any modification to lakefile, lean-toolchain or manifest). -/
 def rootHashGeneration : UInt64 := 5
 
@@ -184,7 +191,7 @@ section
 
 /-- Find path to `Mathlib` source directory -/
 private def CacheM.mathlibDepPath (sp : SearchPath) : IO FilePath := do
-  let mathlibSourceFile ← Lean.findLean sp `Mathlib
+  let mathlibSourceFile ← sp.findLeanSource `Mathlib
   let some mathlibSource ← pure mathlibSourceFile.parent
     | throw <| IO.userError s!"Mathlib not found in dependencies"
   return mathlibSource
@@ -277,7 +284,7 @@ structure CurlMode where
 /-- For uploads, require a system curl of 8.20 or later. For downloads, choose the
 `CurlMode`: the cached static binary or a system curl of 7.84 or later runs in
 parallel, without retries on 8.18 and 8.19. For an older curl, the tool downloads
-a static binary on Linux x86_64 and aarch64, and runs serially elsewhere. -/
+a static binary on Linux `x86_64` and `aarch64`, and runs serially elsewhere. -/
 def validateCurl (upload := false) : IO CurlMode := do
   if !upload && (← CURLBIN.pathExists) then return { parallel := true }
   let version ← curlVersion "curl"
@@ -401,7 +408,7 @@ def packCache (hashMap : ModuleHashMap) (overwrite verbose unpackedOnly : Bool)
   let sp := (← read).srcSearchPath
   let mut acc : Array PackTask := #[]
   for (mod, hash) in hashMap.toList do
-    let sourceFile ← Lean.findLean sp mod
+    let sourceFile ← sp.findLeanSource mod
     let zip := hash.asLTar
     let zipPath := CACHEDIR / zip
     let buildPaths ← mkBuildPaths mod
@@ -626,10 +633,10 @@ def leanModulesFromSpec (sp : SearchPath) (argₛ : String) :
     | some glob =>
       let modules ← match glob with
       | .one mod =>
-        let sourceFile ← Lean.findLean sp mod
+        let sourceFile ← sp.findLeanSource mod
         pure #[(mod, sourceFile)]
       | .submodules mod =>
-        let sourceFile ← Lean.findLean sp mod
+        let sourceFile ← sp.findLeanSource mod
         let folder := sourceFile.withExtension ""
         if ← folder.pathExists then
           IO.println s!"Searching directory {folder} for .lean files"
@@ -638,7 +645,7 @@ def leanModulesFromSpec (sp : SearchPath) (argₛ : String) :
         else
           pure #[]
       | .andSubmodules mod =>
-        let sourceFile ← Lean.findLean sp mod
+        let sourceFile ← sp.findLeanSource mod
         let folder := sourceFile.withExtension ""
         if ← folder.pathExists then
           IO.println s!"Searching directory {folder} for .lean files"

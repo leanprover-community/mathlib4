@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits in `C` give colimits in `Cᵒᵖ`.
 
@@ -21,10 +18,6 @@ We construct limits and colimits in the opposite categories.
 universe w v₁ v₂ u₁ u₂
 
 noncomputable section
-
-open CategoryTheory
-
-open CategoryTheory.Functor
 
 open Opposite
 

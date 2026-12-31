@@ -8,22 +8,17 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Operations
 public import Mathlib.Data.Nat.WithBot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on polynomials of specific small degrees
 -/
 
 public section
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {a b c d : R} {n m : ℕ}
+variable {R : Type u} {a b c d : R} {n : ℕ}
 
 section Semiring
 

@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Ring.Nat
 import Mathlib.Data.Int.Cast.Basic
 
 /-!
-## The `Result` type for `norm_num`
+# The `Result` type for `norm_num`
 
 We set up predicates `IsNat`, `IsInt`, and `IsRat`,
 stating that an element of a ring is equal to the "normal form" of a natural number, integer,
@@ -30,7 +30,7 @@ universe u
 variable {α : Type u}
 
 open Lean
-open Lean.Meta Qq Lean.Elab
+open Lean.Meta Qq
 
 namespace Mathlib
 namespace Meta.NormNum

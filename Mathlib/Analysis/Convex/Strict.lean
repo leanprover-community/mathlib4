@@ -19,15 +19,11 @@ A set is strictly convex if the open segment between any two distinct points lie
 
 @[expose] public section
 
-open Set
-
-open Convex Pointwise
+open scoped Pointwise
 
 variable {𝕜 𝕝 E F β : Type*}
 
 open Function Set
-
-open Convex
 
 section OrderedSemiring
 
@@ -45,7 +41,7 @@ variable [AddCommMonoid E] [AddCommMonoid F]
 
 section SMul
 
-variable [SMul 𝕜 E] [SMul 𝕜 F] (s : Set E)
+variable [SMul 𝕜 E] (s : Set E)
 
 variable {s}
 variable {x y : E} {a b : 𝕜}
@@ -117,7 +113,7 @@ theorem Set.Subsingleton.strictConvex (hs : s.Subsingleton) : StrictConvex 𝕜 
 theorem StrictConvex.linear_image [Semiring 𝕝] [Module 𝕝 E] [Module 𝕝 F]
     [LinearMap.CompatibleSMul E F 𝕜 𝕝] (hs : StrictConvex 𝕜 s) (f : E →ₗ[𝕝] F) (hf : IsOpenMap f) :
     StrictConvex 𝕜 (f '' s) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy a b ha hb hab
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩ hxy a b ha hb hab
   refine hf.image_interior_subset _ ⟨a • x + b • y, hs hx hy (ne_of_apply_ne _ hxy) ha hb hab, ?_⟩
   rw [map_add, f.map_smul_of_tower a, f.map_smul_of_tower b]
 
@@ -207,7 +203,7 @@ end AddCancelCommMonoid
 
 section AddCommGroup
 
-variable [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F]
+variable [AddCommGroup E] [Module 𝕜 E]
 
 section continuous_add
 
@@ -215,7 +211,7 @@ variable [ContinuousAdd E] {s t : Set E}
 
 theorem StrictConvex.add (hs : StrictConvex 𝕜 s) (ht : StrictConvex 𝕜 t) :
     StrictConvex 𝕜 (s + t) := by
-  rintro _ ⟨v, hv, w, hw, rfl⟩ _ ⟨x, hx, y, hy, rfl⟩ h a b ha hb hab
+  rintro - ⟨v, hv, w, hw, rfl⟩ - ⟨x, hx, y, hy, rfl⟩ h a b ha hb hab
   rw [smul_add, smul_add, add_add_add_comm]
   obtain rfl | hvx := eq_or_ne v x
   · refine interior_mono (add_subset_add (singleton_subset_iff.2 hv) Subset.rfl) ?_
@@ -328,7 +324,7 @@ theorem StrictConvex.affine_preimage {s : Set F} (hs : StrictConvex 𝕜 s) {f :
 /-- The image of a strictly convex set under an affine map is strictly convex. -/
 theorem StrictConvex.affine_image (hs : StrictConvex 𝕜 s) {f : E →ᵃ[𝕜] F} (hf : IsOpenMap f) :
     StrictConvex 𝕜 (f '' s) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy a b ha hb hab
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩ hxy a b ha hb hab
   exact
     hf.image_interior_subset _
       ⟨a • x + b • y, ⟨hs hx hy (ne_of_apply_ne _ hxy) ha hb hab, Convex.combo_affine_apply hab⟩⟩
@@ -351,7 +347,7 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Topological
 
 section AddCommGroup
 
-variable [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E} {x : E}
+variable [AddCommGroup E] [Module 𝕜 E] {s : Set E} {x : E}
 
 /-- Alternative definition of set strict convexity, using division. -/
 theorem strictConvex_iff_div :
@@ -372,7 +368,7 @@ end AddCommGroup
 end LinearOrderedField
 
 /-!
-#### Convex sets in an ordered space
+## Convex sets in an ordered space
 
 Relates `Convex` and `Set.OrdConnected`.
 -/

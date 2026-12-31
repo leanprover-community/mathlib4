@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Category.Lat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of distributive lattices
 
@@ -156,8 +153,8 @@ instance hasForgetToLat : HasForget₂ DistLat Lat where
 -/
 @[simps]
 def Iso.mk {α β : DistLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toLatticeHom
+  inv := ofHom e.symm.toLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

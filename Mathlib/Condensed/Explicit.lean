@@ -14,10 +14,8 @@ public import Mathlib.Condensed.Module
 We give the following three explicit descriptions of condensed objects:
 
 * `Condensed.ofSheafStonean`: A finite-product-preserving presheaf on `Stonean`.
-
 * `Condensed.ofSheafProfinite`: A finite-product-preserving presheaf on `Profinite`, satisfying
   `EqualizerCondition`.
-
 * `Condensed.ofSheafCompHaus`: A finite-product-preserving presheaf on `CompHaus`, satisfying
   `EqualizerCondition`.
 
@@ -35,7 +33,7 @@ postcomposing with the forgetful functor.
 
 universe u
 
-open CategoryTheory Limits Opposite Functor Presheaf regularTopology
+open CategoryTheory Limits Presheaf regularTopology
 
 namespace Condensed
 

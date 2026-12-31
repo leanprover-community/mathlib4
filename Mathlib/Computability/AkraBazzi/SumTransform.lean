@@ -10,7 +10,6 @@ public import Mathlib.Computability.AkraBazzi.GrowsPolynomially
 
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Tactic.Positivity
 
 /-!
 # Akra-Bazzi theorem: the sum transform
@@ -22,10 +21,11 @@ We develop further preliminaries required for the theorem, up to the sum transfo
 * `AkraBazziRecurrence T g a b r`: the predicate stating that `T : ℕ → ℝ` satisfies an Akra-Bazzi
   recurrence with parameters `g`, `a`, `b` and `r` as above, together with basic bounds on `r i n`
   and positivity of `T`.
-* `AkraBazziRecurrence.smoothingFn`: the smoothing function $\varepsilon(x) = 1 / \log x$ used in
+* `AkraBazziRecurrence.smoothingFn`: the smoothing function $`\varepsilon(x) = 1 / \log x` used in
   the inductive estimates, along with monotonicity, differentiability, and asymptotic properties.
-* `AkraBazziRecurrence.p`: the unique Akra–Bazzi exponent characterized by $\sum_i a_i\,(b_i)^p = 1$
-  and supporting analytical lemmas such as continuity and injectivity of the defining sum.
+* `AkraBazziRecurrence.p`: the unique Akra–Bazzi exponent characterized by
+  $`\sum_i a_i\,(b_i)^p = 1` and supporting analytical lemmas such as continuity and injectivity of
+  the defining sum.
 * `AkraBazziRecurrence.sumTransform`: the transformation that turns a function `g` into
   `n^p * ∑ u ∈ Finset.Ico n₀ n, g u / u^(p+1)` and its eventual comparison with multiples of `g n`.
 * `AkraBazziRecurrence.asympBound`: the asymptotic bound satisfied by an Akra-Bazzi recurrence,
@@ -34,9 +34,10 @@ We develop further preliminaries required for the theorem, up to the sum transfo
 
 ## References
 
-* [M. Akra, L. Bazzi, *On the solution of linear recurrence equations*][akrabazzi1998]
-* [T. Leighton, *Notes on better master theorems for divide-and-conquer recurrences*][leighton1996]
-* [M. Eberl, *Asymptotic reasoning in a proof assistant*][eberl2021]
+* {cite "akrabazzi1998"}[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_]
+* {cite "leighton1996"}[T. Leighton,
+  _Notes on better master theorems for divide-and-conquer recurrences_]
+* {cite "eberl2021"}[M. Eberl, _Asymptotic reasoning in a proof assistant_]
 -/
 
 @[expose] public section
@@ -45,7 +46,7 @@ open Finset Real Filter Asymptotics
 open scoped Topology
 
 /-!
-### Definition of Akra-Bazzi recurrences
+## Definition of Akra-Bazzi recurrences
 
 This section defines the predicate `AkraBazziRecurrence T g a b r` which states that `T`
 satisfies the recurrence relation
@@ -105,7 +106,7 @@ lemma max_bi_le {b : α → ℝ} (i : α) : b i ≤ b (max_bi b) :=
 end min_max
 
 lemma isLittleO_self_div_log_id :
-    (fun (n : ℕ) => n / log n ^ 2) =o[atTop] (fun (n : ℕ) => (n : ℝ)) := by
+    (fun (n : ℕ) => n / log n ^ 2) =o[atTop] (fun (n : ℕ) => (n : ℝ)) :=
   calc (fun (n : ℕ) => (n : ℝ) / log n ^ 2)
     _ = fun (n : ℕ) => (n : ℝ) * ((log n) ^ 2)⁻¹ := by simp_rw [div_eq_mul_inv]
     _ =o[atTop] fun (n : ℕ) => (n : ℝ) * 1⁻¹ := by
@@ -254,7 +255,7 @@ lemma T_nonneg (n : ℕ) : 0 ≤ T n := le_of_lt <| R.T_pos n
 end
 
 /-!
-### Smoothing function
+## Smoothing function
 
 We define `ε` as the "smoothing function" `fun n => 1 / log n`, which will be used in the form of a
 factor of `1 ± ε n` needed to make the induction step go through.
@@ -277,7 +278,7 @@ local notation "ε" => smoothingFn
 lemma one_add_smoothingFn_le_two {x : ℝ} (hx : exp 1 ≤ x) : 1 + ε x ≤ 2 := by
   simp only [smoothingFn, ← one_add_one_eq_two]
   gcongr
-  have : 1 < x := by
+  have : 1 < x :=
     calc 1 = exp 0 := by simp
          _ < exp 1 := by simp
          _ ≤ x := hx
@@ -442,7 +443,7 @@ section
 include R
 
 lemma isEquivalent_smoothingFn_sub_self (i : α) :
-    (fun (n : ℕ) => ε (b i * n) - ε n) ~[atTop] fun n => -log (b i) / (log n) ^ 2 := by
+    (fun (n : ℕ) => ε (b i * n) - ε n) ~[atTop] fun n => -log (b i) / (log n) ^ 2 :=
   calc (fun (n : ℕ) => 1 / log (b i * n) - 1 / log n)
     _ =ᶠ[atTop] fun (n : ℕ) => (log n - log (b i * n)) / (log (b i * n) * log n) := by
       filter_upwards [eventually_gt_atTop 1, R.eventually_log_b_mul_pos] with n hn hn'
@@ -465,7 +466,7 @@ lemma isEquivalent_smoothingFn_sub_self (i : α) :
     _ = (fun (n : ℕ) => -log (b i) / (log n) ^ 2) := by ext; congr 1; rw [← pow_two]
 
 lemma isTheta_smoothingFn_sub_self (i : α) :
-    (fun (n : ℕ) => ε (b i * n) - ε n) =Θ[atTop] fun n => 1 / (log n) ^ 2 := by
+    (fun (n : ℕ) => ε (b i * n) - ε n) =Θ[atTop] fun n => 1 / (log n) ^ 2 :=
   calc (fun (n : ℕ) => ε (b i * n) - ε n)
     _ =Θ[atTop] fun n => (-log (b i)) / (log n) ^ 2 :=
       (R.isEquivalent_smoothingFn_sub_self i).isTheta
@@ -478,7 +479,7 @@ lemma isTheta_smoothingFn_sub_self (i : α) :
       rw [← isTheta_const_mul_right this]
 
 /-!
-### Akra-Bazzi exponent `p`
+## Akra-Bazzi exponent `p`
 
 Every Akra-Bazzi recurrence has an associated exponent, denoted by `p : ℝ`, such that
 `∑ a_i b_i^p = 1`. This section shows the existence and uniqueness of this exponent `p` for any
@@ -520,7 +521,7 @@ lemma one_mem_range_sumCoeffsExp : 1 ∈ Set.range (fun (p : ℝ) => ∑ i, a i 
   case ge_one =>
     exact R.tendsto_atTop_sumCoeffsExp.eventually_ge_atTop _ |>.exists
 
-/-- The function x ↦ ∑ a_i b_i^x is injective. This implies the uniqueness of `p`. -/
+/-- The function `x ↦ ∑ a_i b_i^x` is injective. This implies the uniqueness of `p`. -/
 lemma injective_sumCoeffsExp : Function.Injective (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) :=
     R.strictAnti_sumCoeffsExp.injective
 
@@ -537,7 +538,7 @@ lemma sumCoeffsExp_p_eq_one : ∑ i, a i * (b i) ^ p a b = 1 := by
   exact Function.invFun_eq (by rw [← Set.mem_range]; exact R.one_mem_range_sumCoeffsExp)
 
 /-!
-### The sum transform
+## The sum transform
 
 This section defines the "sum transform" of a function `g` as
 `∑ u ∈ Finset.Ico n₀ n, g u / u ^ (p + 1)`, and uses it to define `asympBound` as the bound
@@ -572,7 +573,7 @@ lemma asympBound_def' {α} [Fintype α] (a b : α → ℝ) {n : ℕ} :
 section
 include R
 
-lemma asympBound_pos (n : ℕ) (hn : 0 < n) : 0 < asympBound g a b n := by
+lemma asympBound_pos (n : ℕ) (hn : 0 < n) : 0 < asympBound g a b n :=
   calc 0 < (n : ℝ) ^ p a b * (1 + 0) := by aesop (add safe Real.rpow_pos_of_pos)
        _ ≤ asympBound g a b n := by
         simp only [asympBound_def']

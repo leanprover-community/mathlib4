@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Logic.Small.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # UnivLE
 
@@ -17,7 +14,7 @@ A proposition expressing a universe inequality. `UnivLE.{u, v}` expresses that `
 in the form `∀ α : Type u, Small.{v} α`.
 
 This API indirectly provides an instance for `Small.{u, max u v}`, which could not be declared
-directly due to https://github.com/leanprover/lean4/issues/2297.
+directly due to {url}`https://github.com/leanprover/lean4/issues/2297`.
 
 See the doc-string for the comparison with an alternative stronger definition.
 -/

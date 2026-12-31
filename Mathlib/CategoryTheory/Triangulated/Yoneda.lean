@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import Mathlib.CategoryTheory.Shift.ShiftedHomOpposite
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Yoneda functors are homological
 
@@ -25,13 +22,14 @@ public section
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Limits
+open CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasShift C ℤ]
 
 namespace CategoryTheory
 
-open Limits Opposite Pretriangulated.Opposite
+open Limits Opposite
+open scoped Pretriangulated.Opposite
 
 namespace Pretriangulated
 

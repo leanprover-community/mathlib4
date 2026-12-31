@@ -13,13 +13,11 @@ public import Mathlib.Algebra.Group.End
 This file contains results about the set of points moved by a permutation that do not need any
 finiteness assumptions.
 
-See `Mathlib/GroupTheory/Perm/Support/Finset/Basic.lean` for `Equiv.Perm.support`, the `Finset`
-of points moved by a permutation of a `Fintype`.
+See `Mathlib/GroupTheory/Perm/Support/Finset/Basic.lean` for `Equiv.Perm.supportFinset`, the
+`Finset` of points moved by a permutation of a `Fintype`.
 -/
 
 public section
-
-open Equiv Function
 
 namespace Equiv.Perm
 

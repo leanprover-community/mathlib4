@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.HasNoLoop
 public import Mathlib.Algebra.Homology.Single
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A homological complex lying in two degrees
 
@@ -22,7 +19,8 @@ with the differential `X₀ ⟶ X₁` given by `f`, and zero everywhere else.
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject Opposite
+open CategoryTheory Category Limits Opposite
+open scoped ZeroObject
 
 namespace HomologicalComplex
 

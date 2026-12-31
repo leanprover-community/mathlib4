@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.Probability.Independence.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of functions implies that the measure is a probability measure
 
@@ -20,7 +17,8 @@ of another function, then the space is a probability space.
 
 public section
 
-open Filter ProbabilityTheory
+open Filter
+open scoped ProbabilityTheory
 
 open scoped ENNReal NNReal Topology
 
