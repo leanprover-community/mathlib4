@@ -119,9 +119,39 @@ variable [Preorder α]
 alias setCongr_symm_apply := _root_.Set.orderIsoOfEq_symm_apply
 
 /-- Order isomorphism between `univ : Set α` and `α`. -/
-def Set.univ : (Set.univ : Set α) ≃o α where
+protected def Set.univ : (Set.univ : Set α) ≃o α where
   toEquiv := Equiv.Set.univ α
   map_rel_iff' := Iff.rfl
+
+instance : LinearOrder (∅ : Set α) :=
+  .ofSubsingleton
+
+/-- Order isomorphism between `∅ : Set α` and `Empty`. -/
+protected def Set.empty (α) : (∅ : Set α) ≃o Empty where
+  toEquiv := Equiv.Set.empty α
+  map_rel_iff' := by simp
+
+/-- Order isomorphism between `∅ : Set α` and `PEmpty`. -/
+protected def Set.pempty (α) : (∅ : Set α) ≃o PEmpty where
+  toEquiv := Equiv.Set.pempty α
+  map_rel_iff' := by simp
+
+/-- Order isomorphism between `{a} : Set α` and `PUnit`. -/
+protected def Set.singleton (a : α) : ({a} : Set α) ≃o PUnit where
+  toEquiv := Equiv.Set.singleton a
+  map_rel_iff' := by simp
+
+/-- Order isomorphism between `{ x ∈ s | t x } : Set α` and `{ x : s | t x }`. -/
+protected def Set.sep (s : Set α) (t : α → Prop) :
+    ({ x ∈ s | t x } : Set α) ≃o { x : s | t x } where
+  toEquiv := Equiv.Set.sep s t
+  map_rel_iff' := by simp; aesop
+
+/-- Order isomorphism between `𝒫 S := {x | x ⊆ S}` and `Set S`. -/
+protected def Set.powerset (S : Set α) :
+    𝒫 S ≃o Set S where
+  toEquiv := Equiv.Set.powerset S
+  map_rel_iff' := by simp [subset_def]; aesop
 
 end OrderIso
 
