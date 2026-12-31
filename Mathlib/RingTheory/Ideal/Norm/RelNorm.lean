@@ -446,6 +446,52 @@ theorem relNorm_eq_pow_of_isMaximal [Algebra.IsSeparable (FractionRing R) (Fract
   rwa [← relNorm_relNorm R S, relNorm_eq_pow_of_isPrime_isGalois Q P, map_pow,
     inertiaDeg_tower (R := R) P Q, pow_mul, pow_left_inj (inertiaDeg_pos Q S).ne'] at h
 
+open scoped Pointwise in
+/-- In a Galois extension, the extension of the relative norm of a prime ideal `P` is the product
+of the conjugates of `P`. See `Ideal.map_relNorm_eq_prod_smul` for arbitrary ideals. -/
+theorem map_relNorm_eq_prod_smul_of_isPrime [P.IsPrime] (G : Type*) [Group G] [Fintype G]
+    [MulSemiringAction G S] [IsGaloisGroup G R S] :
+    map (algebraMap R S) (relNorm R P) = ∏ σ : G, σ • P := by
+  obtain rfl | hp := eq_or_ne P ⊥
+  · simp
+  have : P.IsMaximal := isMaximal_of_isPrime_of_ne_bot P hp
+  let := IsFractionRing.mulSemiringAction G S (FractionRing S)
+  have := IsGaloisGroup.isGalois G (FractionRing R) (FractionRing S)
+  rw [relNorm_eq_pow_of_isPrime_isGalois P (under R P), Ideal.map_pow,
+    map_algebraMap_eq_finsetProd_pow (IsIntegral.under_ne_bot R hp), ← Finset.prod_pow,
+    Finset.prod_comp (fun Q ↦ Q) (· • P), eq_comm]
+  refine Finset.prod_congr (Finset.ext fun Q ↦ ?_) fun Q hQ ↦ ?_
+  · rw [mem_image_univ_iff_mem_range, Set.mem_toFinset, Set.mem_range]
+    refine ⟨?_, fun ⟨_, _⟩ ↦ exists_smul_eq_of_isGaloisGroup (under R P) P Q G⟩
+    rintro ⟨σ, rfl⟩
+    exact ⟨IsPrime.smul σ, LiesOver.smul σ⟩
+  · rw [Set.mem_toFinset] at hQ
+    have : Q.IsPrime := hQ.1
+    have : Q.LiesOver (under R P) := hQ.2
+    rw [← pow_mul, ← ramificationIdxIn_eq_ramificationIdx (under R P) Q G,
+      ← inertiaDegIn_eq_inertiaDeg (under R P) P G, ← card_stabilizer_eq G _ P,
+      ← Nat.card_eq_finsetCard]
+    congr 1
+    obtain ⟨σ, rfl⟩ := exists_smul_eq_of_isGaloisGroup (under R P) P Q G
+    exact Nat.card_congr <| (Equiv.mulLeft σ⁻¹).subtypeEquiv fun _ ↦ by
+      simp [MulAction.mem_stabilizer_iff, mul_smul, inv_smul_eq_iff]
+
+open scoped Pointwise in
+open UniqueFactorizationMonoid in
+/-- In a Galois extension, the extension of the relative norm of an ideal `I` is the product of
+the conjugates of `I`. -/
+theorem map_relNorm_eq_prod_smul (I : Ideal S) (G : Type*) [Group G] [Fintype G]
+    [MulSemiringAction G S] [IsGaloisGroup G R S] :
+    map (algebraMap R S) (relNorm R I) = ∏ σ : G, σ • I := by
+  obtain rfl | hI := eq_or_ne I ⊥
+  · simp
+  rw [← prod_normalizedFactors_eq_self hI]
+  refine Multiset.prod_induction (fun I ↦ map (algebraMap R S) (relNorm R I) = ∏ σ : G, σ • I)
+    _ (fun I₁ I₂ h₁ h₂ ↦ ?_) (by simp [top_pow, map_top]) fun P hP ↦ ?_
+  · simp [map_mul, Ideal.map_mul, h₁, h₂, ← Finset.prod_mul_distrib]
+  · have : P.IsPrime := ((mem_normalizedFactors_iff hI).mp hP).1
+    exact map_relNorm_eq_prod_smul_of_isPrime P G
+
 end relNorm_prime
 
 section absNorm
