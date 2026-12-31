@@ -5,7 +5,7 @@ Authors: Johan Commelin, Aaron Anderson
 -/
 module
 
-public import Mathlib.Data.Finsupp.Single
+public import Mathlib.Data.Finsupp.Defs
 
 /-!
 # Pointwise order on finitely supported functions
@@ -25,7 +25,7 @@ namespace Finsupp
 variable {ι M : Type*} [Zero M]
 
 section LE
-variable [LE M] {f g : ι →₀ M} {i : ι} {a : M}
+variable [LE M] {f g : ι →₀ M}
 
 instance instLE : LE (ι →₀ M) where le f g := ∀ i, f i ≤ g i
 
