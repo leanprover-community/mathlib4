@@ -94,7 +94,7 @@ theorem lift_residue_apply {R S : Type*} [CommRing R] [IsLocalRing R] [Field S] 
 over the residue field of `R`. -/
 instance {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [Algebra R S] :
     Algebra (ResidueField R) (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
-  Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
+  Ideal.Quotient.algebraQuotientMapQuotient
 
 instance {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [Algebra R S] :
     IsScalarTower R (ResidueField R) (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
