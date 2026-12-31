@@ -66,6 +66,12 @@ lemma log_inv_eq_integral {z : ℂ} (hz : 1 - z ∈ slitPlane) :
 noncomputable
 def logTaylor (n : ℕ) : ℂ → ℂ := fun z ↦ ∑ j ∈ Finset.range n, (-1) ^ (j + 1) * z ^ j / j
 
+@[fun_prop]
+theorem analyticAt_logTaylor (n : ℕ) (z : ℂ) :
+    AnalyticAt ℂ (logTaylor n) z := by
+  unfold logTaylor
+  fun_prop
+
 lemma logTaylor_zero : logTaylor 0 = fun _ ↦ 0 := by
   funext
   simp only [logTaylor, Finset.range_zero,
