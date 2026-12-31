@@ -47,7 +47,7 @@ Gaussian process, independence
 public section
 
 open MeasureTheory InnerProductSpace Finset
-open scoped ENNReal NNReal RealInnerProductSpace
+open scoped RealInnerProductSpace
 
 namespace ProbabilityTheory.IsGaussianProcess
 

@@ -18,7 +18,7 @@ This is used for `apply`, `apply at`, `rw` and `grw` suggestions.
 public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
-open Lean Widget ProofWidgets
+open Lean ProofWidgets
 
 /-- `Result` stores the information from a lemma that was successfully applied. -/
 structure Result (α : Type) where

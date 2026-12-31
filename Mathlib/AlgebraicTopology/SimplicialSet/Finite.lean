@@ -88,7 +88,7 @@ instance [X.Finite] (A : X.Subcomplex) : SSet.Finite A := by
   obtain ⟨d, _⟩ := X.hasDimensionLT_of_finite
   refine finite_of_hasDimensionLT _ d (fun i hi ↦ ?_)
   apply Finite.of_injective (f := fun a ↦ a.val.val)
-  rintro ⟨⟨x, _⟩, _⟩ ⟨⟨y, _⟩, _⟩ rfl
+  rintro ⟨⟨x, -⟩, -⟩ ⟨⟨y, -⟩, -⟩ rfl
   rfl
 
 variable {X}

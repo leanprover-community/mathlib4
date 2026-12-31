@@ -16,7 +16,7 @@ Cardinalities of intervals can be computed using finsets in locally finite order
 
 public section
 
-open Finset
+open scoped Finset
 
 variable {α : Type*}
 

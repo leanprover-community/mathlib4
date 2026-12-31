@@ -39,11 +39,8 @@ section Semiring
 
 variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
 variable [Algebra R S] [Algebra R A] [Algebra S A] [Algebra R B] [IsScalarTower R S A]
-variable {s t : Set A}
 
-variable (R A)
-
-variable {A} (s)
+variable (R)
 
 theorem adjoin_prod_le (s : Set A) (t : Set B) :
     adjoin R (s ×ˢ t) ≤ (adjoin R s).prod (adjoin R t) :=
@@ -94,7 +91,7 @@ theorem Subalgebra.restrictScalars_adjoin {s : Set A} :
     (fun x ↦ le_sup_left (α := Subalgebra R A) ⟨x, rfl⟩)
     (fun _ _ _ _ ↦ add_mem) (fun _ _ _ _ ↦ mul_mem) <|
     (Subalgebra.mem_restrictScalars _).mp hx) (sup_le ?_ <| adjoin_le subset_adjoin)
-  rintro _ ⟨x, rfl⟩; exact algebraMap_mem (adjoin S s) x
+  rintro - ⟨x, rfl⟩; exact algebraMap_mem (adjoin S s) x
 
 @[simp]
 theorem adjoin_top {A} [Semiring A] [Algebra S A] (t : Set A) :
@@ -130,7 +127,7 @@ theorem adjoin_eq_adjoin_union [CommSemiring B] [Algebra R B] [Algebra A B]
     [IsScalarTower R A B] (s : Set A) (t : Set B) (hS : adjoin R s = ⊤) :
     (adjoin A t).restrictScalars R = adjoin R ((algebraMap A B '' s) ∪ t) := by
   have := congr(Subalgebra.map (IsScalarTower.toAlgHom R A B) $hS)
-  rw [Algebra.map_top, AlgHom.map_adjoin, IsScalarTower.coe_toAlgHom'] at this
+  rw [Algebra.map_top, map_adjoin, IsScalarTower.coe_toAlgHom'] at this
   rw [adjoin_union_eq_adjoin_adjoin, this, ← IsScalarTower.adjoin_range_toAlgHom]
 
 variable {R}
@@ -171,7 +168,7 @@ end CommSemiring
 
 end Algebra
 
-open Algebra Subalgebra
+open Algebra
 
 section
 

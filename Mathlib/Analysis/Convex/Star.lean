@@ -47,7 +47,7 @@ Replace with `Convexity.IsStarConvexSet`.
 
 open Set
 
-open Convex Pointwise
+open scoped Convex Pointwise
 
 variable {𝕜 E F : Type*}
 
@@ -61,7 +61,7 @@ variable [AddCommMonoid E] [AddCommMonoid F]
 
 section SMul
 
-variable (𝕜) [SMul 𝕜 E] [SMul 𝕜 F] (x : E) (s : Set E)
+variable [SMul 𝕜 E] [SMul 𝕜 F] (x : E) (s : Set E)
 
 /-- Star-convexity of sets. `s` is star-convex at `x` if every segment from `x` to a point in `s` is
 contained in `s`. -/
@@ -69,7 +69,7 @@ def StarConvex (𝕜 : Type*) {E : Type*} [Semiring 𝕜] [PartialOrder 𝕜]
     [AddCommMonoid E] [SMul 𝕜 E] (x : E) (s : Set E) : Prop :=
   ∀ ⦃y : E⦄, y ∈ s → ∀ ⦃a b : 𝕜⦄, 0 ≤ a → 0 ≤ b → a + b = 1 → a • x + b • y ∈ s
 
-variable {𝕜 x s} {t : Set E}
+variable {x s} {t : Set E}
 
 theorem starConvex_iff_segment_subset : StarConvex 𝕜 x s ↔ ∀ ⦃y⦄, y ∈ s → [x -[𝕜] y] ⊆ s := by
   constructor
@@ -90,7 +90,7 @@ theorem starConvex_iff_pointwise_add_subset :
     StarConvex 𝕜 x s ↔ ∀ ⦃a b : 𝕜⦄, 0 ≤ a → 0 ≤ b → a + b = 1 → a • {x} + b • s ⊆ s := by
   refine
     ⟨?_, fun h y hy a b ha hb hab =>
-      h ha hb hab (add_mem_add (smul_mem_smul_set <| mem_singleton _) ⟨_, hy, rfl⟩)⟩
+      h ha hb hab (add_mem_add (smul_mem_smul_set <| mem_singleton_self _) ⟨_, hy, rfl⟩)⟩
   rintro hA a b ha hb hab w ⟨au, ⟨u, rfl : u = x, rfl⟩, bv, ⟨v, hv, rfl⟩, rfl⟩
   exact hA hv ha hb hab
 
@@ -186,12 +186,12 @@ theorem starConvex_iff_openSegment_subset [ZeroLEOneClass 𝕜] (hx : x ∈ s) :
     forall₂_congr fun _ hy => (openSegment_subset_iff_segment_subset hx hy).symm
 
 theorem starConvex_singleton (x : E) : StarConvex 𝕜 x {x} := by
-  rintro y (rfl : y = x) a b _ _ hab
+  rintro y (rfl : y = x) a b - - hab
   exact Convex.combo_self hab _
 
 theorem StarConvex.linear_image (hs : StarConvex 𝕜 x s) (f : E →ₗ[𝕜] F) :
     StarConvex 𝕜 (f x) (f '' s) := by
-  rintro _ ⟨y, hy, rfl⟩ a b ha hb hab
+  rintro - ⟨y, hy, rfl⟩ a b ha hb hab
   exact ⟨a • x + b • y, hs hy ha hb hab, by rw [f.map_add, f.map_smul, f.map_smul]⟩
 
 theorem StarConvex.is_linear_image (hs : StarConvex 𝕜 x s) {f : E → F} (hf : IsLinearMap 𝕜 f) :
@@ -262,7 +262,7 @@ variable [CommSemiring 𝕜] [PartialOrder 𝕜]
 
 section AddCommMonoid
 
-variable [AddCommMonoid E] [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] {x : E} {s : Set E}
+variable [AddCommMonoid E] [Module 𝕜 E] {x : E} {s : Set E}
 
 theorem StarConvex.smul (hs : StarConvex 𝕜 x s) (c : 𝕜) : StarConvex 𝕜 (c • x) (c • s) :=
   hs.linear_image <| LinearMap.lsmul _ _ c
@@ -306,8 +306,8 @@ section AddCommGroup
 
 section AddRightMono
 
-variable [AddRightMono 𝕜] [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F]
-  {x y : E} {s t : Set E}
+variable [AddRightMono 𝕜] [AddCommGroup E] [Module 𝕜 E]
+  {x y : E} {s : Set E}
 
 theorem StarConvex.add_smul_mem (hs : StarConvex 𝕜 x s) (hy : x + y ∈ s) {t : 𝕜} (ht₀ : 0 ≤ t)
     (ht₁ : t ≤ 1) : x + t • y ∈ s := by

@@ -155,7 +155,7 @@ instance {S : AlgCat.{v} R} : Algebra R ((forget (AlgCat R)).obj S) :=
 instance hasForgetToRing : HasForget₂ (AlgCat.{v} R) RingCat.{v} where
   forget₂ :=
     { obj := fun A => ↧A
-      map := fun f => RingCat.ofHom f.hom.toRingHom }
+      map := fun f => RingCat.ofHom f.hom }
 
 @[simp]
 lemma forget₂_ringCat_obj (X : AlgCat.{v} R) :
@@ -164,7 +164,7 @@ lemma forget₂_ringCat_obj (X : AlgCat.{v} R) :
 
 @[simp]
 lemma forget₂_ringCat_map {X Y : AlgCat.{v} R} (f : X ⟶ Y) :
-    (forget₂ (AlgCat.{v} R) RingCat.{v}).map f = RingCat.ofHom f.hom.toRingHom :=
+    (forget₂ (AlgCat.{v} R) RingCat.{v}).map f = RingCat.ofHom f.hom :=
   rfl
 
 instance (A : AlgCat.{v} R) : Algebra R ((forget₂ (AlgCat.{v} R) RingCat).obj A) :=

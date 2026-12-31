@@ -109,7 +109,6 @@ where finally
 
 variable (f : M →ₗ[R] A)
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma lift_ι_apply (a : M) : lift f (ι R M a) = f a := by
   simp [lift, ι, algHom, RingCon.liftₐEquiv]
@@ -161,7 +160,7 @@ instance [Nontrivial R] : Nontrivial (SymmetricAlgebra R M) :=
 
 end SymmetricAlgebra
 
-variable {A : Type*} [CommSemiring A] [Algebra R A] (f : M →ₗ[R] A)
+variable {A : Type*} [CommSemiring A] [Algebra R A]
 variable {R} {M}
 
 /-- Given a morphism `f : M →ₗ[R] A`, `IsSymmetricAlgebra f` is a proposition saying that the

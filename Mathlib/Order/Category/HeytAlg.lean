@@ -18,7 +18,7 @@ This file defines `HeytAlg`, the category of Heyting algebras.
 
 universe u
 
-open CategoryTheory Order
+open CategoryTheory
 
 /-- The category of Heyting algebras. -/
 structure HeytAlg where

@@ -17,12 +17,12 @@ This is a relatively niche notion, but is useful for proving Zariski's main theo
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/00PZ
+* {url}`https://stacks.math.columbia.edu/tag/00PZ`
 -/
 
 @[expose] public section
 
-open scoped TensorProduct nonZeroDivisors
+open scoped nonZeroDivisors
 
 open Polynomial
 

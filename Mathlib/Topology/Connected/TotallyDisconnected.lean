@@ -29,7 +29,7 @@ open Function Set Topology
 universe u v
 
 variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
-  {s t u v : Set X}
+  {s : Set X}
 
 section TotallyDisconnected
 
@@ -129,10 +129,17 @@ theorem isTotallyDisconnected_of_totallyDisconnectedSpace [TotallyDisconnectedSp
     IsTotallyDisconnected s := fun t _ ht =>
   TotallyDisconnectedSpace.isTotallyDisconnected_univ _ t.subset_univ ht
 
+/-- A continuous map from a preconnected space to a totally disconnected space is constant. -/
+theorem Continuous.isConst_of_preconnectedSpace [TopologicalSpace Y]
+    [PreconnectedSpace X] [TotallyDisconnectedSpace Y] {f : X → Y} (hf : Continuous f) :
+    IsConst f := fun i j ↦
+  (isPreconnected_univ.image f hf.continuousOn).subsingleton ⟨i, trivial, rfl⟩ ⟨j, trivial, rfl⟩
+
+@[deprecated Continuous.isConst_of_preconnectedSpace +typeChanged (since := "2026-12-29")]
 lemma TotallyDisconnectedSpace.eq_of_continuous [TopologicalSpace Y]
     [PreconnectedSpace X] [TotallyDisconnectedSpace Y] (f : X → Y) (hf : Continuous f)
     (i j : X) : f i = f j :=
-  (isPreconnected_univ.image f hf.continuousOn).subsingleton ⟨i, trivial, rfl⟩ ⟨j, trivial, rfl⟩
+  hf.isConst_of_preconnectedSpace i j
 
 /-- The bijection `C(π, Y) ≃ Y` when `Y` is totally disconnected and `π` is connected. -/
 @[simps! symm_apply_apply]
@@ -142,7 +149,7 @@ noncomputable def TotallyDisconnectedSpace.continuousMapEquivOfConnectedSpace
     C(π, Y) ≃ Y where
   toFun f := f (Classical.arbitrary _)
   invFun y := ⟨fun _ ↦ y, by fun_prop⟩
-  left_inv f := ContinuousMap.ext (TotallyDisconnectedSpace.eq_of_continuous _ (map_continuous f) _)
+  left_inv f := ContinuousMap.ext ((map_continuous f).isConst_of_preconnectedSpace _)
   right_inv _ := rfl
 
 theorem isTotallyDisconnected_of_image [TopologicalSpace Y] {f : X → Y} (hf : ContinuousOn f s)
@@ -260,7 +267,7 @@ def Continuous.connectedComponentsLift (h : Continuous f) : ConnectedComponents 
 @[continuity]
 theorem Continuous.connectedComponentsLift_continuous (h : Continuous f) :
     Continuous h.connectedComponentsLift :=
-  h.quotient_liftOn' <| by convert h.image_eq_of_connectedComponent_eq
+  h.quotient_liftOn' <| h.image_eq_of_connectedComponent_eq
 
 @[simp]
 theorem Continuous.connectedComponentsLift_apply_coe (h : Continuous f) (x : X) :
@@ -272,13 +279,16 @@ theorem Continuous.connectedComponentsLift_comp_coe (h : Continuous f) :
     h.connectedComponentsLift ∘ (↑) = f :=
   rfl
 
-theorem connectedComponents_lift_unique' {β : Sort*} {g₁ g₂ : ConnectedComponents X → β}
+theorem connectedComponents_lift_unique {β : Sort*} {g₁ g₂ : ConnectedComponents X → β}
     (hg : g₁ ∘ ((↑) : X → ConnectedComponents X) = g₂ ∘ (↑)) : g₁ = g₂ :=
   ConnectedComponents.surjective_coe.injective_comp_right hg
 
+@[deprecated (since := "2026-11-23")]
+alias connectedComponents_lift_unique' := connectedComponents_lift_unique
+
 theorem Continuous.connectedComponentsLift_unique (h : Continuous f) (g : ConnectedComponents X → Y)
     (hg : g ∘ (↑) = f) : g = h.connectedComponentsLift :=
-  connectedComponents_lift_unique' <| hg.trans h.connectedComponentsLift_comp_coe.symm
+  connectedComponents_lift_unique <| hg.trans h.connectedComponentsLift_comp_coe.symm
 
 instance ConnectedComponents.totallyDisconnectedSpace :
     TotallyDisconnectedSpace (ConnectedComponents X) := by
@@ -331,11 +341,6 @@ theorem IsPreconnected.constant {Y : Type*} [TopologicalSpace Y] [DiscreteTopolo
     (hs : IsPreconnected s) {f : X → Y} (hf : ContinuousOn f s) {x y : X} (hx : x ∈ s)
     (hy : y ∈ s) : f x = f y :=
   (hs.image f hf).subsingleton (mem_image_of_mem f hx) (mem_image_of_mem f hy)
-
-/-- A `PreconnectedSpace` version of `isPreconnected.constant` -/
-theorem Continuous.isConst_of_preconnectedSpace {Y : Type*} [TopologicalSpace Y]
-    [DiscreteTopology Y] [PreconnectedSpace X] {f : X → Y} (hf : Continuous f) : f.IsConst :=
-  fun _ _ ↦ isPreconnected_univ.constant hf.continuousOn trivial trivial
 
 @[deprecated Continuous.isConst_of_preconnectedSpace +typeChanged (since := "2026-11-09")]
 theorem PreconnectedSpace.constant {Y : Type*} [TopologicalSpace Y] [DiscreteTopology Y]

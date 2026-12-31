@@ -24,7 +24,7 @@ Define the Pareto measure over the reals.
 
 @[expose] public section
 
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 open MeasureTheory Real Set Filter
 
@@ -111,8 +111,6 @@ lemma lintegral_paretoPDF_eq_one (ht : 0 < t) (hr : 0 < r) :
     simp_rw [paretoPDFReal, eq_true_intro hx, ite_true]
 
 end ParetoPDF
-
-open MeasureTheory
 
 /-- Measure defined by the Pareto distribution. -/
 noncomputable def paretoMeasure (t r : ℝ) : Measure ℝ :=

@@ -697,8 +697,6 @@ def Functor.CorepresentableBy.id : (𝟭 (Type v)).CorepresentableBy PUnit :=
 instance : Functor.IsCorepresentable (𝟭 (Type v)) :=
   Functor.CorepresentableBy.id.isCorepresentable
 
-open Opposite
-
 variable (C)
 
 -- We need to help typeclass inference with some awkward universe levels here.
@@ -1124,7 +1122,7 @@ lemma isIso_of_coyoneda_map_bijective {X Y : C} (f : X ⟶ Y)
     IsIso f := by
   obtain ⟨g, hg : f ≫ g = 𝟙 X⟩ := (hf X).2 (𝟙 X)
   refine ⟨g, hg, (hf _).1 ?_⟩
-  simp only [Category.comp_id, ← Category.assoc, hg, Category.id_comp]
+  simp [← Category.assoc, hg]
 
 lemma isIso_iff_coyoneda_map_bijective {X Y : C} (f : X ⟶ Y) :
     IsIso f ↔ (∀ (T : C), Function.Bijective (fun (x : Y ⟶ T) => f ≫ x)) := by

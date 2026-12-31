@@ -77,7 +77,7 @@ lemma Nat.Prime.of_mersenne {p : ℕ} (h : (mersenne p).Prime) : Nat.Prime p := 
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 
 alias ⟨_, mersenne_ne_zero_of_ne_zero⟩ := mersenne_ne_zero
 
@@ -217,7 +217,7 @@ theorem residue_eq_zero_iff_sMod_eq_zero (p : ℕ) (w : 1 < p) :
     rw [h]
     simp
 
-/-- **Lucas-Lehmer Test**: a Mersenne number `2^p-1` is prime if and only if
+/-- *Lucas-Lehmer Test*: a Mersenne number `2^p-1` is prime if and only if
 the Lucas-Lehmer residue `s p (p-2) % (2^p - 1)` is zero.
 -/
 def LucasLehmerTest (p : ℕ) : Prop :=
@@ -581,7 +581,7 @@ export LucasLehmer (LucasLehmerTest lucasLehmerResidue)
 
 open LucasLehmer
 
-/-- **Lucas–Lehmer primality test**: sufficiency direction. -/
+/-- *Lucas–Lehmer primality test*: sufficiency direction. -/
 @[wikidata Q1138992]
 theorem lucas_lehmer_sufficiency (p : ℕ) (w : 1 < p) : LucasLehmerTest p → (mersenne p).Prime := by
   set p' := p - 2 with hp'
@@ -628,7 +628,8 @@ up through `mersenne 4423`.
 -/
 
 namespace norm_num_ext
-open Qq Lean Elab.Tactic Mathlib.Meta.NormNum
+open Lean Mathlib.Meta.NormNum
+open scoped Qq
 
 /-- Version of `sMod` that is `ℕ`-valued. One should have `q = 2 ^ p - 1`.
 This can be reduced by the kernel. -/

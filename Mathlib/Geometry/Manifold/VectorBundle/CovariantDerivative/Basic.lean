@@ -64,7 +64,7 @@ This file proves that `(∇_X σ) x` depends only on the germ of `σ` at `x`, bu
 statement that it depends only the 1-jet of `σ` at `x`. This will be proved in a later file.
 -/
 
-open Bundle NormedSpace
+open Bundle
 open scoped Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -173,7 +173,6 @@ lemma congr_of_eqOn
     apply Filter.eventuallyEq_of_mem hxs
     intro t ht
     simp [ψ, ht]
-  have := hcov.leibniz hσ hψ'.mdifferentiableAt
   -- Then, it's a chain of (dependent) equalities.
   calc cov σ x
     _ = cov ((ψ : M → 𝕜) • σ) x := by
@@ -269,7 +268,7 @@ lemma finite_affine_combination {ι : Type*} {s : Finset ι}
     congr
     ext i
     rw [← smul_add, (h i).add hσ hσ' hx]
-  leibniz {σ g x} hσ hg hx := by
+  leibniz {σ g x} hσ hg hx :=
     calc ∑ i ∈ s, f i x • cov i (g • σ) x
       _ = ∑ i ∈ s, (g x • f i x • cov i σ x + f i x • (d% g x).smulRight (σ x)) := by
           congr! 1 with i hi
@@ -496,7 +495,7 @@ section difference
 
 -- We need more assumptions to use the tensoriality criterion in order to build the difference
 -- operation.
-variable [CompleteSpace 𝕜] [IsManifold I 1 M] [FiniteDimensional 𝕜 F]
+variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
   [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
 
 /-- The difference of two covariant derivatives, as a one-form taking values in the

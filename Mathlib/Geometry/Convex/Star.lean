@@ -38,7 +38,7 @@ variable {R X Y : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 section Semiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X] [ConvexSpace R Y]
-  {f : X → Y} {w : StdSimplex R X} {x : X} {s t : Set X} {y : X}
+  {f : X → Y} {x : X} {s t : Set X}
 
 variable (R x s) in
 /--
@@ -105,7 +105,7 @@ protected lemma IsStarConvexSet.preimage {s : Set Y} (hf : IsAffineMap R f)
 @[grind <=]
 protected lemma IsStarConvexSet.image (hf : IsAffineMap R f) (hs : IsStarConvexSet R x s) :
     IsStarConvexSet R (f x) (f '' s) := by
-  rintro _ ⟨y, hy, rfl⟩ a b ha hb hab; exact ⟨_, hs hy _ .., hf.map_convexCombPair ..⟩
+  rintro - ⟨y, hy, rfl⟩ a b ha hb hab; exact ⟨_, hs hy _ .., hf.map_convexCombPair ..⟩
 
 @[grind ←]
 protected lemma IsStarConvexSet.prod {t : Set Y} {y : Y} (hs : IsStarConvexSet R x s)

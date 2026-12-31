@@ -21,7 +21,7 @@ public section
 
 universe u
 
-open CategoryTheory Limits CompHausLike
+open CategoryTheory CompHausLike
 
 namespace LightProfinite
 

@@ -68,13 +68,11 @@ Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` 
 
 @[expose] public section
 
-open scoped BigOperators
-
 noncomputable section
 
 namespace DiscreteConvolution
 
-variable {M S E E' F F' R : Type*}
+variable {M S E E' F R : Type*}
 
 /-! ### Multiplication Fiber -/
 
@@ -235,7 +233,7 @@ variable [Monoid M] [Finset.HasMulAntidiagonal M]
 private lemma mulFiber_eq_mulAntidiagonal (x : M) :
     mulFiber x = ↑(Finset.mulAntidiagonal x) := by
   ext ab
-  simp only [Finset.mem_coe, Finset.mem_mulAntidiagonal, mem_mulFiber]
+  simp [mem_mulFiber]
 
 /-- Multiplication fibers are finite when the index monoid has `Finset.HasMulAntidiagonal`. -/
 @[to_additive

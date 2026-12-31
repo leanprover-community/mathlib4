@@ -19,7 +19,7 @@ We construct the pairing
 
 namespace exteriorPower
 
-open TensorProduct PiTensorProduct
+open scoped TensorProduct
 
 variable (R : Type*) (M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
 

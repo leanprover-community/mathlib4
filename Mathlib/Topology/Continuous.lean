@@ -28,8 +28,6 @@ open scoped Topology
 
 variable {X Y Z : Type*}
 
-open TopologicalSpace
-
 -- The curly braces are intentional, so this definition works well with simp
 -- when topologies are not those provided by instances.
 theorem continuous_def {_ : TopologicalSpace X} {_ : TopologicalSpace Y} {f : X → Y} :
@@ -288,7 +286,7 @@ theorem tendsto_lift'_closure_nhds (hf : Continuous f) (x : X) :
 
 section DenseRange
 
-variable {α : Type*} (f : α → X) (g : X → Y)
+variable {α : Type*} (f : α → X)
 variable {f : α → X} {s : Set X}
 
 /-- A surjective map has dense range. -/
@@ -439,13 +437,13 @@ are unary functions from `I`) become binary functions in the continuity lemma.
 # Summary
 * Make sure that your continuity lemmas are stated in the most general way, and in a convenient
   form. That means that:
-  - The conclusion has a variable `X` as domain (not something like `Y × Z`);
-  - Wherever possible, all point arguments `c : Y` are replaced by functions `c : X → Y`;
-  - All `n`-ary function arguments are replaced by `n+1`-ary functions
+  * The conclusion has a variable `X` as domain (not something like `Y × Z`);
+  * Wherever possible, all point arguments `c : Y` are replaced by functions `c : X → Y`;
+  * All `n`-ary function arguments are replaced by `n+1`-ary functions
     (`f : Y → Z` becomes `f : X → Y → Z`);
-  - All (relevant) arguments have continuity assumptions, and perhaps there are additional
+  * All (relevant) arguments have continuity assumptions, and perhaps there are additional
     assumptions needed to make the operation continuous;
-  - The function in the conclusion is fully applied.
+  * The function in the conclusion is fully applied.
 * These remarks are mostly about the format of the _conclusion_ of a continuity lemma.
   In assumptions it's fine to state that a function with more than 1 argument is continuous using
   `↿` or `Function.uncurry`.

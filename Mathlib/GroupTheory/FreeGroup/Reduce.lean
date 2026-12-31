@@ -26,7 +26,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 namespace FreeGroup
 
 variable {α : Type*}
-variable {L L₁ L₂ L₃ L₄ : List (α × Bool)}
+variable {L L₁ L₂ L₃ : List (α × Bool)}
 
 section Reduce
 
@@ -106,7 +106,7 @@ theorem reduce.not {p : Prop} :
       split_ifs with h <;> intro H
       · rw [H] at r
         exact @reduce.not _ L1 ((y, c) :: L2) L3 x' b' r
-      rcases L2 with (_ | ⟨a, L2⟩)
+      rcases L2 with (- | ⟨a, L2⟩)
       · injections; subst_vars
         simp at h
       · refine @reduce.not _ L1 L2 L3 x' b' ?_
@@ -273,7 +273,7 @@ theorem reduce_cons_reduce (a : α × Bool) : reduce (a :: reduce L) = reduce (a
 theorem reduce_invRev_left_cancel : reduce (invRev L ++ L) = [] := by
   simp [← toWord_mk, ← mul_mk, ← inv_mk]
 
-open List -- for <+ notation
+open scoped List -- for <+ notation
 
 @[to_additive]
 lemma toWord_mul_sublist (x y : FreeGroup α) : (x * y).toWord <+ x.toWord ++ y.toWord := by
@@ -283,9 +283,9 @@ lemma toWord_mul_sublist (x y : FreeGroup α) : (x * y).toWord <+ x.toWord ++ y.
   rw [this]
   exact FreeGroup.reduce.red
 
-/-- **Constructive Church-Rosser theorem** (compare `FreeGroup.Red.church_rosser`). -/
+/-- *Constructive Church-Rosser theorem* (compare `FreeGroup.Red.church_rosser`). -/
 @[to_additive
-/-- **Constructive Church-Rosser theorem** (compare `FreeAddGroup.Red.church_rosser`). -/]
+/-- *Constructive Church-Rosser theorem* (compare `FreeAddGroup.Red.church_rosser`). -/]
 def reduce.churchRosser (H12 : Red L₁ L₂) (H13 : Red L₁ L₃) : { L₄ // Red L₂ L₄ ∧ Red L₃ L₄ } :=
   ⟨reduce L₁, reduce.rev H12, reduce.rev H13⟩
 
@@ -443,11 +443,11 @@ def norm (x : FreeGroup α) : ℕ :=
 
 @[to_additive (attr := simp)]
 theorem norm_inv_eq {x : FreeGroup α} : norm x⁻¹ = norm x := by
-  simp only [norm, toWord_inv, invRev_length]
+  simp [norm]
 
 @[to_additive (attr := simp)]
 theorem norm_eq_zero {x : FreeGroup α} : norm x = 0 ↔ x = 1 := by
-  simp only [norm, List.length_eq_zero_iff, toWord_eq_nil_iff]
+  simp [norm]
 
 @[to_additive (attr := simp)]
 theorem norm_one : norm (1 : FreeGroup α) = 0 :=

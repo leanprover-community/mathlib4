@@ -26,7 +26,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory CartesianMonoidalCategory MonoidalClosed
+open Limits MonoidalCategory CartesianMonoidalCategory MonoidalClosed
 
 section Sections
 
@@ -71,8 +71,6 @@ def sections : Over I ⥤ C where
     (by simp [← Functor.map_comp]) (by cat_disch)
 
 variable {I}
-
-open ChosenPullbacksAlong
 
 variable [BraidedCategory C]
 

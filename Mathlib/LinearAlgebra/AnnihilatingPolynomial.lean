@@ -36,8 +36,6 @@ there are some common specializations which may be more familiar.
 
 @[expose] public section
 
-open Polynomial
-
 namespace Polynomial
 
 section Semiring

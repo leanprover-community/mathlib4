@@ -8,7 +8,7 @@ details. Please leave a blank newline before the `---`, otherwise GitHub
 will format the text above it as a title.
 
 For details on the "pull request lifecycle" in mathlib, please see:
-https://leanprover-community.github.io/contribute/index.html
+https://mathlib.org/contribute/index.html
 
 In particular, note that most reviewers will only notice your PR
 if it passes the continuous integration checks.

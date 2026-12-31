@@ -31,7 +31,7 @@ universe u
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- `S` is a finite, totally split `R`-algebra if `S` is isomorphic to `Fin n → R` for some `n`.
 Geometrically, this is a trivial cover of degree `n`. -/
@@ -87,7 +87,7 @@ variable (k) in
 lemma bijective_algebraMap_quotient [IsFiniteSplit k R] (p : Ideal R) [p.IsPrime] :
     Function.Bijective (algebraMap k (R ⧸ p)) := by
   obtain ⟨n, ⟨e⟩⟩ := nonempty_algEquiv_fun k R
-  let p' : Ideal (Fin n → k) := p.comap e.symm.toRingHom
+  let p' : Ideal (Fin n → k) := p.comap e.symm
   obtain ⟨i, q, hq⟩ := PrimeSpectrum.exists_comap_evalRingHom_eq ⟨p', inferInstance⟩
   obtain rfl : q = ⊥ := Subsingleton.elim _ _
   let g : (R ⧸ p) ≃ₐ[k] k :=
@@ -104,15 +104,15 @@ are in one-to-one correspondence with its prime spectrum. -/
 @[expose]
 noncomputable
 def algHomEquivPrimeSpectrum [IsFiniteSplit k R] : (R →ₐ[k] k) ≃ PrimeSpectrum R where
-  toFun f := ⟨f.toRingHom.ker, RingHom.ker_isPrime f.toRingHom⟩
+  toFun f := ⟨f.ker, f.ker_isPrime⟩
   invFun p := AlgHom.comp
     (AlgEquiv.ofBijective (Algebra.ofId _ _) (bijective_algebraMap_quotient _ _)).symm.toAlgHom
     (Ideal.Quotient.mkₐ _ p.asIdeal)
   left_inv f := by
     ext
     dsimp
-    have : f.toRingHom.ker.IsPrime := RingHom.ker_isPrime f.toRingHom
-    apply (AlgEquiv.ofBijective (ofId k (R ⧸ f.toRingHom.ker))
+    have : f.ker.IsPrime := f.ker_isPrime
+    apply (AlgEquiv.ofBijective (ofId k (R ⧸ f.ker))
       (bijective_algebraMap_quotient _ _)).injective
     rw [AlgEquiv.apply_symm_apply, AlgEquiv.coe_ofBijective, ofId_apply,
       IsScalarTower.algebraMap_apply k R]
@@ -125,7 +125,7 @@ def algHomEquivPrimeSpectrum [IsFiniteSplit k R] : (R →ₐ[k] k) ≃ PrimeSpec
 
 @[simp]
 lemma coe_algHomEquivPrimeSpectrum [IsFiniteSplit k R] (f : R →ₐ[k] k) :
-    algHomEquivPrimeSpectrum k R f = f.toRingHom.ker :=
+    algHomEquivPrimeSpectrum k R f = f.ker :=
   rfl
 
 instance [IsSepClosed k] [EssFiniteType k R] [FormallyEtale k R] : IsFiniteSplit k R := by
@@ -133,7 +133,7 @@ instance [IsSepClosed k] [EssFiniteType k R] [FormallyEtale k R] : IsFiniteSplit
   have : IsArtinianRing R := isArtinian_of_tower k inferInstance
   exact .of_algEquiv (Algebra.FormallyEtale.equivPiOfIsSepClosed k R).symm
 
-variable {n : ℕ} {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
 /--
 If `S` is finite étale over `R` of (constant) rank `n`, there exists

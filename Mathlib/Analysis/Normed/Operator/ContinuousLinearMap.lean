@@ -31,11 +31,7 @@ before adding imports!
 
 @[expose] public section
 
-open ContinuousLinearMap
-
-open Real
-
-open NNReal
+open scoped NNReal
 
 variable {𝕜 𝕜₂ E F G : Type*}
 
@@ -125,7 +121,7 @@ end
 end SeminormedAddCommGroup
 
 section SeminormedBounded
-variable [SeminormedRing 𝕜] [Ring 𝕜₂] [SeminormedAddCommGroup E]
+variable [SeminormedRing 𝕜] [SeminormedAddCommGroup E]
 variable [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
 /-- Reinterpret a linear map `𝕜 →ₗ[𝕜] E` as a continuous linear map. This construction
@@ -151,7 +147,7 @@ end SeminormedBounded
 section Normed
 variable [Ring 𝕜] [Ring 𝕜₂]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F] [Module 𝕜 E] [Module 𝕜₂ F]
-variable {σ : 𝕜 →+* 𝕜₂} (f : E →SL[σ] F) (x : E)
+variable {σ : 𝕜 →+* 𝕜₂} (f : E →SL[σ] F)
 
 theorem ContinuousLinearMap.isUniformEmbedding_of_bound {K : ℝ≥0} (hf : ∀ x, ‖x‖ ≤ K * ‖f x‖) :
     IsUniformEmbedding f :=
@@ -165,7 +161,7 @@ section Seminormed
 variable [Ring 𝕜] [Ring 𝕜₂]
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
 variable [Module 𝕜 E] [Module 𝕜₂ F]
-variable {σ : 𝕜 →+* 𝕜₂} (f : E →ₛₗ[σ] F)
+variable {σ : 𝕜 →+* 𝕜₂}
 
 /-- A (semi-)linear map which is a homothety is a continuous linear map.
 Since the field `𝕜` need not have `ℝ` as a subfield, this theorem is not directly deducible from

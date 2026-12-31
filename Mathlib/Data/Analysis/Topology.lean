@@ -46,7 +46,7 @@ variable {X : Type*} {β : Type*} {σ : Type*} {τ : Type*}
 instance : Inhabited (Ctop X (Set X)) :=
   ⟨{  f := id
       top := singleton
-      top_mem := mem_singleton
+      top_mem := mem_singleton_self
       inter := fun s t _ _ ↦ s ∩ t
       inter_mem := fun _s _t _a ↦ id
       inter_sub := fun _s _t _a _ha ↦ Subset.rfl }⟩
@@ -54,8 +54,6 @@ instance : Inhabited (Ctop X (Set X)) :=
 namespace Ctop
 
 section
-
-variable (F : Ctop X σ)
 
 instance : CoeFun (Ctop X σ) fun _ ↦ σ → Set X :=
   ⟨Ctop.f⟩
@@ -104,8 +102,6 @@ structure Ctop.Realizer (X) [T : TopologicalSpace X] where
   σ : Type*
   F : Ctop X σ
   eq : F.toTopsp = T
-
-open Ctop
 
 /-- A `Ctop` realizes the topological space it generates. -/
 protected def Ctop.toRealizer (F : Ctop X σ) : @Ctop.Realizer _ F.toTopsp :=

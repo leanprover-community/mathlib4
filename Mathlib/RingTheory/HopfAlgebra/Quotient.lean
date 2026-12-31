@@ -25,7 +25,7 @@ by a Hopf ideal inherits a Hopf algebra structure.
 
 public section
 
-open Bialgebra.Quotient Coalgebra HopfAlgebra Ideal.Quotient LinearMap
+open Bialgebra.Quotient HopfAlgebra Ideal.Quotient
 
 variable {R A : Type*} [CommRing R] [Ring A]
 

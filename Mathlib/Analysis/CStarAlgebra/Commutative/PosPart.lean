@@ -14,7 +14,7 @@ import Mathlib.Analysis.CStarAlgebra.Hom
 
 /-! # monotonicity of `a ↦ a⁺` on commuting elements in a C⋆-algebra -/
 
-open scoped CStarAlgebra ComplexOrder
+open scoped ComplexOrder
 
 public section
 

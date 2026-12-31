@@ -30,8 +30,6 @@ compatibility condition `(r • s) • a = r • (s • a)`.
 
 @[expose] public section
 
-open scoped Pointwise
-
 universe u v w u₁ v₁
 
 variable (R : Type u) (S : Type v) (A : Type w) (B : Type u₁)
@@ -67,8 +65,6 @@ end Semiring
 end IsScalarTower
 
 namespace Subalgebra
-
-open IsScalarTower
 
 section Semiring
 
@@ -148,8 +144,6 @@ end CommSemiring
 end Subalgebra
 
 namespace IsScalarTower
-
-open Subalgebra
 
 variable [CommSemiring R] [CommSemiring S] [CommSemiring A]
 variable [Algebra R S] [Algebra S A] [Algebra R A] [IsScalarTower R S A]

@@ -20,14 +20,11 @@ A universal partial recursive function, Rice's theorem, and the halting problem.
 
 public section
 
-open Denumerable
-open Computable Part
+open Computable
 open Nat.Partrec (Code)
 open Nat.Partrec.Code
 
 namespace ComputablePred
-
-variable {α : Type*} [Primcodable α]
 
 /-- *Rice's Theorem* -/
 theorem rice (C : Set (ℕ →. ℕ)) (h : ComputablePred fun c => eval c ∈ C) {f g} (hf : Nat.Partrec f)

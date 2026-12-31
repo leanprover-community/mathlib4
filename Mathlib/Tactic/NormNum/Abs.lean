@@ -18,7 +18,7 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Lean.Meta Qq
+open Qq
 
 theorem isNat_abs_nonneg {α : Type*} [Ring α] [Lattice α] [IsOrderedRing α]
     {a : α} {na : ℕ} (pa : IsNat a na) : IsNat |a| na := by
