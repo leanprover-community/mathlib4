@@ -34,7 +34,7 @@ square root
 @[expose] public section
 
 open Set Filter
-open scoped Filter NNReal Topology
+open scoped NNReal Topology
 
 namespace NNReal
 
@@ -320,7 +320,7 @@ end Real
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: a square root of a strictly positive nonnegative real is
 positive. -/

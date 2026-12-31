@@ -28,8 +28,8 @@ a triple bond (`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] plates I -- IX
-* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_], plates I–IX
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_],
   Chapter 11
 
 ## Tags

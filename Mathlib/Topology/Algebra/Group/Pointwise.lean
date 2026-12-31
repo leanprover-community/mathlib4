@@ -16,11 +16,12 @@ import Mathlib.Topology.Algebra.Group.Subgroup
 
 public section
 
-open Set Filter TopologicalSpace Function Topology Pointwise MulOpposite
+open Set Filter Function MulOpposite
+open scoped Topology Pointwise
 
 universe u v w x
 
-variable {G : Type w} {H : Type x} {α : Type u} {β : Type v}
+variable {G : Type w} {α : Type u} {β : Type v}
 
 /-!
 ## Topological operations on pointwise sums and products

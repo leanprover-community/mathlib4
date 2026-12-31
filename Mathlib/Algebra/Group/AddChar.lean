@@ -51,8 +51,7 @@ additive character
 ### Definitions related to and results on additive characters
 -/
 
-open Function Multiplicative
-open Finset hiding card
+open Function
 open Fintype (card)
 
 section AddCharDef

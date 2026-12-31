@@ -34,8 +34,6 @@ variable {l m n α : Type*}
 
 namespace Matrix
 
-open scoped Matrix
-
 section CommRing
 
 variable [Fintype l] [Fintype m] [Fintype n]

@@ -23,17 +23,15 @@ assert_not_exists Ideal.map
 
 noncomputable section
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w z
 
-variable {R : Type u} {S : Type v} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v}
 
 section CommRing
 
-variable [CommRing R] {p q : R[X]}
+variable [CommRing R] {q : R[X]}
 
 section
 

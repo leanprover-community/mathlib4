@@ -20,8 +20,8 @@ We define the Eisenstein series `E2` of weight `2` and level `1` as a limit of p
 over non-symmetric intervals.
 -/
 
-open UpperHalfPlane ModularForm EisensteinSeries Matrix.SpecialLinearGroup Filter Complex
-  MatrixGroups SummationFilter Real
+open UpperHalfPlane ModularForm Matrix.SpecialLinearGroup Complex SummationFilter Real
+open scoped MatrixGroups
 
 @[expose] public noncomputable section
 

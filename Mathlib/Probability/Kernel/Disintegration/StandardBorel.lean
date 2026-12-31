@@ -68,8 +68,6 @@ The conditional kernel is unique (almost everywhere w.r.t. `fst κ`): this is pr
 
 open MeasureTheory Set Filter MeasurableSpace
 
-open scoped ENNReal MeasureTheory Topology ProbabilityTheory
-
 namespace ProbabilityTheory.Kernel
 
 variable {α β γ Ω : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
@@ -308,8 +306,6 @@ lemma compProd_fst_borelMarkovFromReal (κ : Kernel α (β × Ω)) [IsSFiniteKer
 end BorelSnd
 
 section CountablyGenerated
-
-open ProbabilityTheory.Kernel
 
 /-- Auxiliary definition for `ProbabilityTheory.Kernel.condKernel`.
 A conditional kernel for `κ : Kernel α (γ × Ω)` where `γ` is countably generated and `Ω` is

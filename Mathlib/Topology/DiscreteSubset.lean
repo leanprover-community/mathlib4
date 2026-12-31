@@ -40,7 +40,7 @@ This is the filter of all open codiscrete sets within S. We also define `Filter.
 
 @[expose] public section
 
-open Set Filter Function Topology
+open Set Filter Topology
 
 variable {X Y Z : Type*} [TopologicalSpace X] {s : Set X} [TopologicalSpace Y] {f : X → Y}
   {g₁ g₂ : X → Z}

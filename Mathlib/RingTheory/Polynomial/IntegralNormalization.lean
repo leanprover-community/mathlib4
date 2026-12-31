@@ -15,13 +15,13 @@ We define `integralNormalization`, which relate arbitrary polynomials to monic o
 
 @[expose] public section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 
 universe u v y
 
-variable {R : Type u} {S : Type v} {a : R} {m n : ℕ}
+variable {R : Type u} {S : Type v}
 
 section IntegralNormalization
 

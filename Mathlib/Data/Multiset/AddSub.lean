@@ -270,7 +270,7 @@ end Erase
 /-! ### Subtraction -/
 
 section sub
-variable [DecidableEq α] {s t u : Multiset α} {a : α}
+variable [DecidableEq α] {s t u : Multiset α}
 
 /-- `s - t` is the multiset such that `count a (s - t) = count a s - count a t` for all `a`.
 (note that it is truncated subtraction, so `count a (s - t) = 0` if `count a s ≤ count a t`). -/

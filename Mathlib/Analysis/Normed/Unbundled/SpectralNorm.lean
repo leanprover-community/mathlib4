@@ -81,8 +81,6 @@ spectral, spectral norm, spectral value, seminorm, norm, nonarchimedean
 
 open Polynomial
 
-open scoped Polynomial
-
 noncomputable section
 
 variable {R : Type*}
@@ -402,8 +400,6 @@ theorem spectralNorm.eq_of_normalClosure {E : IntermediateField K L} {x : L} (g 
       spectralNorm K L x :=
   h_map ▸ spectralNorm.eq_of_normalClosure' E g
 
-variable (y : L)
-
 open Real
 
 /-- `spectralNorm K L (0 : L) = 0`. -/
@@ -562,8 +558,6 @@ end FiniteNormal
 
 -- Now we let `L/K` be any algebraic extension.
 
-open scoped IntermediateField
-
 instance : SeminormClass (AlgebraNorm K ↥(normalClosure K (↥E) (AlgebraicClosure ↥E))) K
     ↥(normalClosure K (↥E) (AlgebraicClosure ↥E)) := AlgebraNormClass.toSeminormClass
 
@@ -681,8 +675,6 @@ end IsAlgebraic
 end NormedField
 
 section NontriviallyNormedField
-
-open IntermediateField
 
 universe u v
 

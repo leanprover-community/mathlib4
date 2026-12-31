@@ -41,7 +41,7 @@ to a proof of the classic Hahn embedding theorem. (See `hahnEmbedding_isOrderedA
 
 ## References
 
-* {cite "hausnerwendel1952"}[M. Hausner, J.G. Wendel, _Ordered vector spaces_]
+* {cite "hausnerwendel1952"}[M. Hausner, J. G. Wendel, _Ordered vector spaces_]
 -/
 
 @[expose] public section
@@ -58,7 +58,8 @@ If `ArchimedeanClass M` is finite, the direct sum is the entire `M` and we are d
 following steps.
 -/
 
-open FiniteArchimedeanClass DirectSum HahnSeries
+open FiniteArchimedeanClass DirectSum
+open scoped HahnSeries
 
 variable {K : Type*} [DivisionRing K] [LinearOrder K] [IsOrderedRing K] [Archimedean K]
 variable {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]

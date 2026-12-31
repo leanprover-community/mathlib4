@@ -19,13 +19,11 @@ import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
 @[expose] public section
 
-open Function OrderDual
-
-variable {α β : Type*}
+variable {α : Type*}
 
 section PartialOrderedSemifield
 
-variable [Semifield α] [PartialOrder α] [PosMulReflectLT α] {a b c d e : α} {m n : ℤ}
+variable [Semifield α] [PartialOrder α] [PosMulReflectLT α] {a b c d e : α}
 
 attribute [local instance] PosMulReflectLT.toMulPosReflectLT
 
@@ -282,7 +280,7 @@ end PartialOrderedSemifield
 
 section LinearOrderedSemifield
 
-variable {α : Type*} [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] {a b c : α}
+variable {α : Type*} [Semifield α] [LinearOrder α] [IsStrictOrderedRing α]
 
 theorem exists_pos_mul_lt {a : α} (h : 0 < a) (b : α) : ∃ c : α, 0 < c ∧ b * c < a := by
   have : 0 < a / max (b + 1) 1 := div_pos h (lt_max_iff.2 (Or.inr zero_lt_one))
@@ -291,7 +289,7 @@ theorem exists_pos_mul_lt {a : α} (h : 0 < a) (b : α) : ∃ c : α, 0 < c ∧ 
   exact lt_max_iff.2 (Or.inl <| lt_add_one _)
 
 theorem exists_pos_lt_mul {a : α} (h : 0 < a) (b : α) : ∃ c : α, 0 < c ∧ b < c * a :=
-  let ⟨c, hc₀, hc⟩ := exists_pos_mul_lt h b;
+  let ⟨c, hc₀, hc⟩ := exists_pos_mul_lt h b
   ⟨c⁻¹, inv_pos.2 hc₀, by rwa [← div_eq_inv_mul, lt_div_iff₀ hc₀]⟩
 
 theorem min_div_div_right {c : α} (hc : 0 ≤ c) (a b : α) : min (a / c) (b / c) = min a b / c :=
@@ -563,7 +561,7 @@ end PartialOrderedField
 
 section LinearOrderedField
 
-variable [Field α] [LinearOrder α] [IsStrictOrderedRing α] {a b c d : α} {n : ℤ}
+variable [Field α] [LinearOrder α] [IsStrictOrderedRing α] {a b c : α}
 
 theorem div_pos_iff : 0 < a / b ↔ 0 < a ∧ 0 < b ∨ a < 0 ∧ b < 0 := by
   simp only [division_def, mul_pos_iff, inv_pos, inv_lt_zero]

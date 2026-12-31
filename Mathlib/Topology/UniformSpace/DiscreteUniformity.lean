@@ -19,7 +19,8 @@ It is complete.
 
 public section
 
-open Filter UniformSpace
+open UniformSpace
+open scoped Filter
 
 /-- The discrete uniformity -/
 @[mk_iff discreteUniformity_iff_eq_bot]

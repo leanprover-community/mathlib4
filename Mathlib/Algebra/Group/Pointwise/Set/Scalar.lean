@@ -58,7 +58,7 @@ pointwise subtraction
 
 assert_not_exists Set.iUnion MulAction MonoidWithZero IsOrderedMonoid
 
-open Function MulOpposite
+open MulOpposite
 
 variable {α β γ : Type*}
 
@@ -153,7 +153,7 @@ lemma smul_set_subset_smul {s : Set α} : a ∈ s → a • t ⊆ s • t := ima
 end SMul
 
 section SMulSet
-variable [SMul α β] {s t t₁ t₂ : Set β} {a : α} {b : β} {x y : β}
+variable [SMul α β] {s t t₁ t₂ : Set β} {a : α} {b : β} {x : β}
 
 @[to_additive (attr := simp)]
 theorem forall_mem_smul_set {p : β → Prop} : (∀ x ∈ a • t, p x) ↔ ∀ x ∈ t, p (a • x) :=
@@ -216,8 +216,6 @@ theorem smul_set_univ_pi (c : M) (s : ∀ i, Set (π i)) : c • univ.pi s = uni
   piMap_image_univ_pi _ s
 
 end Pi
-
-variable {a : α} {b : β}
 
 @[to_additive]
 lemma range_smul_range {ι κ : Type*} [SMul α β] (b : ι → α) (c : κ → β) :

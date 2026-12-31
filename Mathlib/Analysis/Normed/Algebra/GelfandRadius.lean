@@ -68,7 +68,7 @@ theorem gelfandRadius_nonneg (a : A) : 0 ≤ gelfandRadius a :=
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 /-- The `positivity` extension which identifies expressions of the form `gelfandRadius a`. -/
 @[positivity gelfandRadius _]
 meta def evalGelfandRadius : PositivityExt where eval {u α} _ pα? e :=

@@ -27,10 +27,6 @@ public section
 
 universe u v w
 
-open scoped Topology Filter ENNReal
-
-open Filter Set
-
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -496,8 +492,6 @@ end Div
 section CLMCompApply
 
 /-! ### Derivative of the pointwise composition/application of continuous linear maps -/
-
-open ContinuousLinearMap
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {c : 𝕜 → F →L[𝕜] G} {c' : F →L[𝕜] G}
   {d : 𝕜 → E →L[𝕜] F} {d' : E →L[𝕜] F} {u : 𝕜 → F} {u' : F}

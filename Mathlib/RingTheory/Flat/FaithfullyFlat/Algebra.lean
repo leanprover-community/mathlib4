@@ -43,7 +43,8 @@ universe u v
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
-open TensorProduct LinearMap
+open LinearMap
+open scoped TensorProduct
 
 /-- If `A →+* B` is flat and surjective on prime spectra, `B` is a faithfully flat `A`-algebra. -/
 lemma Module.FaithfullyFlat.of_comap_surjective [Flat A B]

@@ -52,7 +52,7 @@ public meta section
 
 namespace Mathlib.Tactic.AddGroup
 
-open Lean Meta Parser Tactic
+open Lean Parser Tactic
 
 -- The next six lemmas are not general purpose lemmas; they are intended for use only by
 -- the `add_group` tactic, and so are prefixed with `_` to keep them out of autocomplete.

@@ -24,7 +24,7 @@ This shall be used in order to construct functorial flat resolutions.
 
 namespace CategoryTheory.Abelian
 
-open Category Limits Preadditive ZeroObject
+open Category Limits
 
 variable {A C : Type*} [Category* C] [Category* A] (ι : C ⥤ A)
 

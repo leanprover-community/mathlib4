@@ -20,7 +20,7 @@ public import Mathlib.Data.Set.Image
 
 variable {α β γ : Type*} {ι : Sort*} {π : α → Type*}
 
-open Equiv.Perm Function
+open Function
 
 namespace Set
 
@@ -229,7 +229,7 @@ alias restrict_eq_restrict_iff := domRestrict_eq_domRestrict_iff
 
 end domRestrict
 
-variable {s : Set α} {t : Set β} {p : Set γ} {f : α → β} {g : β → γ} {a : α} {b : β}
+variable {s : Set α} {t : Set β} {f : α → β} {a : α}
 
 section MapsTo
 

@@ -213,7 +213,7 @@ instance Quotient.finite {α : Sort*} [Finite α] (s : Setoid α) : Finite (Quot
 
 namespace Fintype
 
-variable [Fintype α] [Fintype β]
+variable [Fintype α]
 
 theorem card_eq_one_iff : card α = 1 ↔ ∃ x : α, ∀ y, y = x := by
   rw [← card_unit, card_eq]
@@ -575,7 +575,7 @@ theorem exists_superset_card_eq [Infinite α] (s : Finset α) (n : ℕ) (hn : #s
     refine ⟨Finset.cons x t hx, hs.trans (Finset.subset_cons _), ?_⟩
     simp [ht]
 
-/-- An infinite type is **Dedekind-infinite**: it admits an injective self-map that is not
+/-- An infinite type is *Dedekind-infinite*: it admits an injective self-map that is not
 surjective.
 
 On a finite type every injective self-map is instead surjective, by
