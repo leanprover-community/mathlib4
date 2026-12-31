@@ -213,7 +213,7 @@ lemma toSubcomplex_le_toSubcomplex_iff
 
 @[simp]
 lemma map_ι_toSubcomplex (x : X.S) {A : X.Subcomplex} (hx : x.simplex ∈ A.obj _) :
-  S.map A.ι (x.toSubcomplex hx) = x := rfl
+    S.map A.ι (x.toSubcomplex hx) = x := rfl
 
 /-- The bijection `X.op.S ≃ X.S`. -/
 @[simps -isSimp apply symm_apply]
