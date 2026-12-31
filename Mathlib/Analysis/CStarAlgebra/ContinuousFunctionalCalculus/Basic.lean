@@ -204,65 +204,9 @@ end Normal
 
 section SpectrumRestricts
 
-open scoped NNReal
-
 variable [CStarAlgebra A]
 
-lemma SpectrumRestricts.nnReal_iff_nnNorm {a : A} {t : ℝ≥0} (ha : IsSelfAdjoint a) (ht : ‖a‖₊ ≤ t) :
-    SpectrumRestricts a ContinuousMap.realToNNReal ↔ ‖algebraMap ℝ A t - a‖₊ ≤ t := by
-  have : IsSelfAdjoint (algebraMap ℝ A t - a) := IsSelfAdjoint.algebraMap A (.all (t : ℝ)) |>.sub ha
-  rw [← ENNReal.coe_le_coe, ← IsSelfAdjoint.spectralRadius_eq_nnNorm,
-    ← SpectrumRestricts.spectralRadius_eq (f := Complex.reCLM)] at ht ⊢
-  · exact SpectrumRestricts.nnReal_iff_spectralRadius_le ht
-  all_goals
-    try apply IsSelfAdjoint.spectrumRestricts
-    assumption
-
-@[deprecated (since := "2026-10-31")]
-alias SpectrumRestricts.nnreal_iff_nnnorm := SpectrumRestricts.nnReal_iff_nnNorm
-
-lemma SpectrumRestricts.nnreal_add {a b : A} (ha₁ : IsSelfAdjoint a)
-    (hb₁ : IsSelfAdjoint b) (ha₂ : SpectrumRestricts a ContinuousMap.realToNNReal)
-    (hb₂ : SpectrumRestricts b ContinuousMap.realToNNReal) :
-    SpectrumRestricts (a + b) ContinuousMap.realToNNReal := by
-  rw [SpectrumRestricts.nnReal_iff_nnNorm (ha₁.add hb₁) (nnNorm_add_le a b), NNReal.coe_add,
-    map_add, add_sub_add_comm]
-  refine nnNorm_add_le _ _ |>.trans ?_
-  gcongr
-  all_goals rw [← SpectrumRestricts.nnReal_iff_nnNorm] <;> first | rfl | assumption
-
-lemma IsSelfAdjoint.sq_spectrumRestricts {a : A} (ha : IsSelfAdjoint a) :
-    SpectrumRestricts (a ^ 2) ContinuousMap.realToNNReal := by
-  rw [SpectrumRestricts.nnreal_iff, ← cfc_id (R := ℝ) a, ← cfc_pow .., cfc_map_spectrum ..]
-  rintro - ⟨x, -, rfl⟩
-  exact sq_nonneg x
-
 open scoped ComplexStarModule
-
-lemma SpectrumRestricts.eq_zero_of_neg {a : A} (ha : IsSelfAdjoint a)
-    (ha₁ : SpectrumRestricts a ContinuousMap.realToNNReal)
-    (ha₂ : SpectrumRestricts (-a) ContinuousMap.realToNNReal) :
-    a = 0 := by
-  rw [SpectrumRestricts.nnreal_iff] at ha₁ ha₂
-  apply CFC.eq_zero_of_spectrum_subset_zero (R := ℝ) a
-  rw [Set.subset_singleton_iff]
-  simp only [← spectrum.neg_eq, Set.mem_neg] at ha₂
-  gconvert ha₁ with x hx
-  linarith [ha₂ (-x) ((neg_neg x).symm ▸ hx)]
-
-lemma SpectrumRestricts.smul_of_nonneg {A : Type*} [Ring A] [Algebra ℝ A] {a : A}
-    (ha : SpectrumRestricts a ContinuousMap.realToNNReal) {r : ℝ} (hr : 0 ≤ r) :
-    SpectrumRestricts (r • a) ContinuousMap.realToNNReal := by
-  rw [SpectrumRestricts.nnreal_iff] at ha ⊢
-  nontriviality A
-  intro x hx
-  by_cases hr' : r = 0
-  · simp only [hr', zero_smul, spectrum.zero_eq, Set.mem_singleton_iff] at hx ⊢
-    exact hx.symm.le
-  · lift r to ℝˣ using IsUnit.mk0 r hr'
-    rw [← Units.smul_def, spectrum.unit_smul_eq_smul, Set.mem_smul_set_iff_inv_smul_mem] at hx
-    refine le_of_smul_le_smul_left ?_ (inv_pos.mpr <| lt_of_le_of_ne hr <| ne_comm.mpr hr')
-    simpa [Units.smul_def] using ha _ hx
 
 /-- The `ℝ`-spectrum of an element of the form `star b * b` in a C⋆-algebra is nonnegative. -/
 lemma spectrum_star_mul_self_nonneg {b : A} : ∀ x ∈ spectrum ℝ (star b * b), 0 ≤ x := by
