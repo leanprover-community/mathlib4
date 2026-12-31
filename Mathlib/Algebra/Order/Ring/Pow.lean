@@ -99,7 +99,7 @@ lemma one_add_le_pow_of_two_add_nonneg [Semiring R] [LinearOrder R] [IsOrderedRi
   one_add_mul_le_pow_of_sq_nonneg (sq_nonneg _) (sq_nonneg _) H _
 
 section LinearOrderedRing
-variable [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {a : R} {n : ℕ}
+variable [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {a : R}
 
 /-- *Bernoulli's inequality* for `n : ℕ`, `-2 ≤ a`. -/
 lemma one_add_mul_le_pow (H : -2 ≤ a) (n : ℕ) : 1 + n * a ≤ (1 + a) ^ n :=

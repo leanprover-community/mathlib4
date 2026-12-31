@@ -36,7 +36,7 @@ Sesquilinear form, Sesquilinear map, matrix, basis
 
 open Finset LinearMap Matrix Module
 
-variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' ι : Type*}
+variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' : Type*}
 
 section AuxToLinearMap
 
@@ -817,7 +817,6 @@ case of a domain
 variable [IsDomain R] {M : Matrix n n R}
 
 section DecidableEq
-variable [DecidableEq m]
 
 theorem nondegenerate_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by

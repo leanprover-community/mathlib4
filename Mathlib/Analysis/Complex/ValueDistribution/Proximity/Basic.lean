@@ -39,7 +39,7 @@ namespace ValueDistribution
 
 variable
   {E : Type*} [NormedAddCommGroup E]
-  {f g : ℂ → E} {a : WithTop E} {a₀ : E}
+  {f : ℂ → E} {a : WithTop E} {a₀ : E}
 
 open Real
 

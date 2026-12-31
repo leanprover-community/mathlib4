@@ -28,7 +28,7 @@ public section
 
 universe u v w
 
-variable {α : Type u} {F : Type w}
+variable {α : Type u}
 
 open Set
 
@@ -36,7 +36,7 @@ section Semiring
 
 namespace Ideal
 
-variable [Semiring α] (I : Ideal α) {a : α}
+variable [Semiring α]
 
 /-- An ideal is maximal if it is maximal in the collection of proper ideals. -/
 @[wikidata Q1203540]
@@ -134,8 +134,6 @@ end Ideal
 end Semiring
 
 section CommSemiring
-
-variable {a b : α}
 
 -- A separate namespace definition is needed because the variables were historically in a different
 -- order.
@@ -280,7 +278,7 @@ end CommSemiring
 
 section DivisionSemiring
 
-variable {K : Type u} [DivisionSemiring K] (I : Ideal K)
+variable {K : Type u} [DivisionSemiring K]
 
 namespace Ideal
 

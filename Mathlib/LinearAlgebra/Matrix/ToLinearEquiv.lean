@@ -176,7 +176,7 @@ private theorem exists_mulVec_eq_zero_iff' {A : Type*} (K : Type*) [DecidableEq 
       · rw [mulVec_smul, mul_eq, Pi.smul_apply, Pi.zero_apply, smul_zero]
 
 section IsDomain
-variable {A : Type*} [CommRing A] [IsDomain A] {M N : Matrix n n A}
+variable {A : Type*} [CommRing A] [IsDomain A] {M : Matrix n n A}
 
 theorem exists_mulVec_eq_zero_iff [DecidableEq n] : (∃ v ≠ 0, M *ᵥ v = 0) ↔ M.det = 0 :=
   exists_mulVec_eq_zero_iff' (FractionRing A)

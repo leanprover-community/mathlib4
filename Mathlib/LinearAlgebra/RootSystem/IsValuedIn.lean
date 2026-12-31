@@ -39,7 +39,7 @@ noncomputable section
 
 namespace RootPairing
 
-variable {ι R S M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
+variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N) (i j : ι)
 
 /--

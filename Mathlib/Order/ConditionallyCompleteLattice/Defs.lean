@@ -31,8 +31,6 @@ with an additional assumption that `s` is bounded below.
 
 open Set
 
-variable {α : Type*}
-
 /-- A conditionally complete lattice is a lattice in which
 every nonempty subset which is bounded above has a supremum, and
 every nonempty subset which is bounded below has an infimum.

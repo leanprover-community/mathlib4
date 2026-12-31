@@ -211,7 +211,7 @@ structure SubmodulesRingBasis (B : ι → Submodule R A) : Prop where
 
 namespace SubmodulesRingBasis
 
-variable {B : ι → Submodule R A} (hB : SubmodulesRingBasis B)
+variable {B : ι → Submodule R A}
 
 theorem toRing_subgroups_basis (hB : SubmodulesRingBasis B) :
     RingSubgroupsBasis fun i => (B i).toAddSubgroup := by

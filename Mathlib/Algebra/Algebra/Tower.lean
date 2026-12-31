@@ -416,8 +416,8 @@ end Module
 
 section Algebra
 
-variable [CommSemiring R] [Semiring S] [AddCommMonoid A]
-variable [Algebra R S] [Module S A] [Module R A] [IsScalarTower R S A]
+variable [CommSemiring R] [Semiring S]
+variable [Algebra R S]
 
 /-- A variant of `Submodule.span_image` for `algebraMap`. -/
 theorem span_algebraMap_image (a : Set R) :

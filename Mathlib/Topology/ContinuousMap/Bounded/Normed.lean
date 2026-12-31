@@ -269,7 +269,6 @@ section NormedSpace
 
 variable {𝕜 : Type*}
 variable [TopologicalSpace X] [SeminormedAddCommGroup β]
-variable {f g : X →ᵇ β} {x : X} {C : ℝ}
 
 instance instNormedSpace [NormedField 𝕜] [NormedSpace 𝕜 β] : NormedSpace 𝕜 (X →ᵇ β) :=
   ⟨fun c f => by

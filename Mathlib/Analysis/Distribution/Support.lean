@@ -33,7 +33,7 @@ compactly supported) and all basic properties are proved in an abstract setting 
 
 @[expose] public noncomputable section
 
-variable {ι X β E F V : Type*}
+variable {X β E F V : Type*}
 
 open scoped Topology
 
@@ -43,7 +43,7 @@ section IsVanishingOn
 
 variable [FunLike F X β] [TopologicalSpace X] [Zero β]
 
-variable {f : F → V} {s s₁ s₂ : Set X}
+variable {f : F → V} {s : Set X}
 
 /-! ### Vanishing of distributions -/
 

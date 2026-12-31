@@ -243,7 +243,7 @@ instance instModule (R : Type*) [Semiring R] [Module R F] [SMulCommClass 𝕜₂
 
 section Tower
 
-variable {S T : Type*} [TopologicalSpace F] [IsTopologicalAddGroup F]
+variable {S T : Type*} [TopologicalSpace F]
 variable [Monoid S] [DistribMulAction S F] [SMulCommClass 𝕜₂ S F] [ContinuousConstSMul S F]
 variable [Monoid T] [DistribMulAction T F] [SMulCommClass 𝕜₂ T F] [ContinuousConstSMul T F]
 

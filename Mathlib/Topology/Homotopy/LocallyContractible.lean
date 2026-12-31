@@ -77,7 +77,7 @@ noncomputable section
 open Filter Set ContinuousMap
 open scoped Topology
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {ι : Type*}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {ι : Type*}
 
 section LocallyContractible
 

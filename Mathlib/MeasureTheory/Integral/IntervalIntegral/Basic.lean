@@ -905,7 +905,7 @@ end ContinuousLinearMap
 
 section LinearIsometry
 
-variable {a b : ℝ} {μ : Measure ℝ} {f : ℝ → E} [RCLike 𝕜]
+variable {a b : ℝ} {μ : Measure ℝ} [RCLike 𝕜]
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F]
 
 variable [NormedSpace ℝ F] [CompleteSpace E] [CompleteSpace F]
@@ -940,7 +940,7 @@ Includes addition, scalar multiplication and affine transformations.
 -/
 section Comp
 
-variable {a b c d : ℝ} (f : ℝ → E)
+variable {a b c : ℝ} (f : ℝ → E)
 
 @[simp]
 theorem integral_comp_mul_right (hc : c ≠ 0) :

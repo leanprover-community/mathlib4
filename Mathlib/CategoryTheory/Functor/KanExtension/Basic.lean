@@ -666,7 +666,7 @@ attribute [nolint simpNF] _root_.CategoryTheory.Functor.LeftExtension.precomp₂
 
 variable
     {L : C ⥤ D} {L' : D ⥤ D'}
-    {F₀ : C ⥤ H} {F₁ : D ⥤ H} {F₂ : D' ⥤ H}
+    {F₀ : C ⥤ H} {F₁ : D ⥤ H}
     (α : F₀ ⟶ L ⋙ F₁)
 
 set_option backward.isDefEq.respectTransparency false in

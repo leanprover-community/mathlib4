@@ -34,7 +34,7 @@ universe w vC vD uC uD
 namespace CategoryTheory
 
 variable {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D] (G : C ⥤ D)
-variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+variable (K : GrothendieckTopology D)
 
 /--
 For a functor `G : C ⥤ D`, and a morphism `f : G.obj U ⟶ G.obj V`,
