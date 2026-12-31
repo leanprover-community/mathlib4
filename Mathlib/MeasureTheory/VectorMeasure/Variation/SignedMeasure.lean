@@ -12,6 +12,7 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 # Equivalence of variation definitions for signed measures
 
 For a `SignedMeasure`, two definitions of variation are available:
+
 * the supremum-based `VectorMeasure.variation`,
 * the Hahn–Jordan-based `SignedMeasure.totalVariation`.
 
@@ -23,8 +24,6 @@ In this file the two notions are shown to coincide.
 -/
 
 public section
-
-open scoped ENNReal NNReal
 
 namespace MeasureTheory.SignedMeasure
 

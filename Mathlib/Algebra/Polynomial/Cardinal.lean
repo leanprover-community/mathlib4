@@ -22,7 +22,6 @@ public section
 open Cardinal
 
 universe u v
-variable {R : Type u} [Semiring R]
 
 namespace Polynomial
 

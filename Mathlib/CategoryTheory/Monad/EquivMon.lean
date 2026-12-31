@@ -24,10 +24,9 @@ A monad "is just" a monoid in the category of endofunctors.
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
-open Category MonObj
+open MonObj
 
 universe v u -- morphism levels before object levels. See note [category_theory universes].
 

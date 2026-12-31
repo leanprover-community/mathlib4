@@ -14,8 +14,8 @@ import Mathlib.Algebra.Ring.Opposite
 /-!
 # Partial sums of geometric series in a ring
 
-This file determines the values of the geometric series $\sum_{i=0}^{n-1} x^i$ and
-$\sum_{i=0}^{n-1} x^i y^{n-1-i}$ and variants thereof.
+This file determines the values of the geometric series $`\sum_{i=0}^{n-1} x^i` and
+$`\sum_{i=0}^{n-1} x^i y^{n-1-i}` and variants thereof.
 
 Several variants are recorded, generalising in particular to the case of a noncommutative ring in
 which `x` and `y` commute. Even versions not using division or subtraction, valid in each semiring,
@@ -35,7 +35,7 @@ variable [Semiring R] [Semiring S] {x y : R}
 
 lemma geom_sum_succ {x : R} {n : ℕ} :
     ∑ i ∈ range (n + 1), x ^ i = (x * ∑ i ∈ range n, x ^ i) + 1 := by
-  simp only [mul_sum, ← pow_succ', sum_range_succ', pow_zero]
+  simp [mul_sum, ← pow_succ', sum_range_succ']
 
 lemma geom_sum_succ' {x : R} {n : ℕ} :
     ∑ i ∈ range (n + 1), x ^ i = x ^ n + ∑ i ∈ range n, x ^ i :=
@@ -73,7 +73,7 @@ lemma geom_sum₂_with_one (x : R) (n : ℕ) :
     ∑ i ∈ range n, x ^ i * 1 ^ (n - 1 - i) = ∑ i ∈ range n, x ^ i :=
   sum_congr rfl fun i _ => by rw [one_pow, mul_one]
 
-/-- $x^n-y^n = (x-y) \sum x^ky^{n-1-k}$ reformulated without `-` signs. -/
+/-- $`x^n-y^n = (x-y) \sum x^ky^{n-1-k}` reformulated without `-` signs. -/
 protected lemma Commute.geom_sum₂_mul_add {x y : R} (h : Commute x y) (n : ℕ) :
     (∑ i ∈ range n, (x + y) ^ i * y ^ (n - 1 - i)) * x + y ^ n = (x + y) ^ n := by
   let f : ℕ → ℕ → R := fun m i : ℕ => (x + y) ^ i * y ^ (m - 1 - i)
@@ -133,7 +133,7 @@ end Semiring
 section CommSemiring
 variable [CommSemiring R]
 
-/-- $x^n-y^n = (x-y) \sum x^ky^{n-1-k}$ reformulated without `-` signs. -/
+/-- $`x^n-y^n = (x-y) \sum x^ky^{n-1-k}` reformulated without `-` signs. -/
 lemma geom_sum₂_mul_add (x y : R) (n : ℕ) :
     (∑ i ∈ range n, (x + y) ^ i * y ^ (n - 1 - i)) * x + y ^ n = (x + y) ^ n :=
   (Commute.all x y).geom_sum₂_mul_add n
@@ -285,7 +285,7 @@ protected lemma Commute.geom_sum₂_Ico_mul (h : Commute x y) {m n : ℕ}
     have hp := Commute.pow_pow (Commute.op h.symm) (n - 1 - k) k
     simpa [Commute, SemiconjBy] using hp
   simp only [this]
-  convert (Commute.op h).mul_geom_sum₂_Ico hmn
+  exact (Commute.op h).mul_geom_sum₂_Ico hmn
 
 lemma geom_sum_Ico_mul (x : R) {m n : ℕ} (hmn : m ≤ n) :
     (∑ i ∈ Finset.Ico m n, x ^ i) * (x - 1) = x ^ n - x ^ m := by
@@ -311,6 +311,11 @@ lemma geom_sum₂_mul (x y : R) (n : ℕ) :
 lemma sub_dvd_pow_sub_pow (x y : R) (n : ℕ) : x - y ∣ x ^ n - y ^ n :=
   (Commute.all x y).sub_dvd_pow_sub_pow n
 
+/-- `x ^ n - y ^ n` can be expressed as `z * (x - y)` for some `z` in the ring. -/
+@[deprecated "Use `geom_sum₂_mul` instead." (since := "2026-11-30")]
+def powSubPowFactor (x y : R) (n : ℕ) : { z : R // x ^ n - y ^ n = z * (x - y) } :=
+  ⟨∑ i ∈ range n, x ^ i * y ^ (n - 1 - i), (geom_sum₂_mul x y n).symm⟩
+
 lemma Odd.add_dvd_pow_add_pow (x y : R) {n : ℕ} (h : Odd n) : x + y ∣ x ^ n + y ^ n := by
   have h₁ := geom_sum₂_mul x (-y) n
   rw [Odd.neg_pow h y, sub_neg_eq_add, sub_neg_eq_add] at h₁
@@ -334,6 +339,30 @@ theorem sum_range_mul_geometric_add (x : R) (m : ℕ) :
   induction m with
   | zero => simp
   | succ m ih => grind [sum_range_succ, sum_Icc_succ_top]
+
+theorem dvd_geom_sum₂_iff_of_dvd_sub {x y p : R} {n : ℕ} (h : p ∣ x - y) :
+    p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) ↔ p ∣ n * y ^ (n - 1) := by
+  apply dvd_iff_dvd_of_dvd_sub
+  rw [← geom_sum₂_self, ← sum_sub_distrib]
+  refine dvd_sum fun i mi ↦ ?_
+  grw [← sub_mul, ← dvd_mul_right, ← sub_dvd_pow_sub_pow, h]
+
+theorem dvd_geom_sum₂_iff_of_dvd_sub' {x y p : R} {n : ℕ} (h : p ∣ x - y) :
+    p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) ↔ p ∣ n * x ^ (n - 1) := by
+  rw [geom_sum₂_comm, dvd_geom_sum₂_iff_of_dvd_sub]; simpa using h.neg_right
+
+theorem dvd_geom_sum₂_self {x y : R} {n : ℕ} (h : ↑n ∣ x - y) :
+    ↑n ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) :=
+  (dvd_geom_sum₂_iff_of_dvd_sub h).mpr (dvd_mul_right ..)
+
+/-- If `p` divides `a - b`, then `p ^ (k + 1)` divides `a ^ p ^ k - b ^ p ^ k`. -/
+theorem dvd_sub_pow_of_dvd_sub {p : ℕ} {a b : R} (h : (p : R) ∣ a - b) (k : ℕ) :
+    (p ^ (k + 1) : R) ∣ a ^ p ^ k - b ^ p ^ k := by
+  induction k with
+  | zero => simp [h]
+  | succ k ih =>
+    grw [pow_succ p, pow_mul, pow_mul, ← geom_sum₂_mul, ← dvd_geom_sum₂_self, pow_succ', ih]
+    grw [dvd_pow_self (p : R) k.add_one_ne_zero, ih]
 
 end CommRing
 

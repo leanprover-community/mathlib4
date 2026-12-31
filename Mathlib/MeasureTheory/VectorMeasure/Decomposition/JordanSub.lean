@@ -32,8 +32,6 @@ where `μ ≤ ν` and `ν ≤ μ`, and the measure difference behaves like a sig
 
 @[expose] public section
 
-open scoped ENNReal NNReal
-
 namespace MeasureTheory.Measure
 
 noncomputable section

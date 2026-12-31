@@ -19,7 +19,8 @@ In particular if we take `R` to be `ℤ`, then this collapses into the tensor pr
 
 @[expose] public section
 
-open TensorProduct Function
+open Function
+open scoped TensorProduct
 
 variable {ι R' R : Type*} {A : ι → Type*}
 
@@ -188,7 +189,7 @@ def singleAlgHom [DecidableEq ι] (i : ι) : A i →ₐ[R] ⨂[R] i, A i where
   map_one' := by simp only [map_one]; rfl
   map_mul' a a' := by simp [map_mul]
   map_zero' := MultilinearMap.map_update_zero _ _ _
-  map_add' _ _ := MultilinearMap.map_update_add _ _ _ _ _
+  map_add' _ _ := MultilinearMap.map_update_add ..
   commutes' r := show tprodCoeff R _ _ = r • tprodCoeff R _ _ by
     rw [Algebra.algebraMap_eq_smul_one, ← Pi.one_apply, MonoidHom.mulSingle_apply, Pi.mulSingle,
       smul_tprodCoeff]
@@ -209,7 +210,7 @@ def liftAlgHom {S : Type*} [Semiring S] [Algebra R S] (f : (Π i, A i) →ₘₗ
   Finset.map_noncommProd s x _ (tprodMonoidHom R)
 
 /-- To show two algebra morphisms from finite tensor products are equal, it suffices to show that
-they agree on elements of the form $1 ⊗ ⋯ ⊗ a ⊗ 1 ⊗ ⋯$. -/
+they agree on elements of the form `1 ⊗ ⋯ ⊗ a ⊗ 1 ⊗ ⋯`. -/
 @[ext high]
 theorem algHom_ext {S : Type*} [Finite ι] [DecidableEq ι] [Semiring S] [Algebra R S]
     ⦃f g : (⨂[R] i, A i) →ₐ[R] S⦄ (h : ∀ i, f.comp (singleAlgHom i) = g.comp (singleAlgHom i)) :

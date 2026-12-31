@@ -7,9 +7,6 @@ module
 
 public meta import Mathlib.Tactic.Inclusion.ExtensionAPI.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Attributes for `inclusion` extensions
 
@@ -18,7 +15,7 @@ This file defines the attributes used to register inclusion and hypothesis exten
 
 public meta section
 
-open Lean Meta Elab Term DiscrTreeExt
+open Lean Meta Elab DiscrTreeExt
 
 namespace Inclusion
 

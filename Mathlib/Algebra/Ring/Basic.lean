@@ -5,17 +5,12 @@ Authors: Jeremy Avigad, Leonardo de Moura, Floris van Doorn, Yury Kudryashov, Ne
 -/
 module
 
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Hom.Instances
-public import Mathlib.Algebra.Group.SelfInv
 public import Mathlib.Algebra.Opposites
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Tactic.TFAE
 
 import Mathlib.Algebra.GroupWithZero.NeZero
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Semirings and rings
@@ -133,8 +128,6 @@ section HasDistribNeg
 section Mul
 
 variable {α : Type*} [Mul α] [HasDistribNeg α]
-
-open MulOpposite
 
 instance MulOpposite.instHasDistribNeg : HasDistribNeg αᵐᵒᵖ where
   neg_mul _ _ := unop_injective <| mul_neg _ _

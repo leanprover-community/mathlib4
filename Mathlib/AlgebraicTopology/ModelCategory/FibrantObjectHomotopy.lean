@@ -21,7 +21,8 @@ This file was obtained by dualizing the definitions in
 `Mathlib/AlgebraicTopology/ModelCategory/CofibrantObjectHomotopy.lean`.
 
 ## References
-* [Daniel G. Quillen, Homotopical algebra][Quillen1967]
+
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
 -/
 
 @[expose] public section

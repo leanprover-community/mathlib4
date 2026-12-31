@@ -12,9 +12,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 Solve the equation
 
-$\cos^n x - \sin^n x = 1$,
+$`\cos^n x - \sin^n x = 1`,
 
-where $n$ is a given positive integer.
+where `n` is a given positive integer.
 
 The solution is based on the one at the
 [Art of Problem Solving](https://artofproblemsolving.com/wiki/index.php/1961_IMO_Problems/Problem_3)
@@ -34,7 +34,7 @@ public theorem Imo1961Q3 {n : ℕ} {x : ℝ} (h₀ : n ≠ 0) :
         cos_eq_neg_one_iff] at h
       rcases h with ⟨k, rfl⟩ | ⟨⟨k, rfl⟩, hn⟩
       · cases n.even_or_odd with
-        | inl hn => refine .inl ⟨⟨k * 2, ?_⟩, hn⟩; simp [mul_assoc]
+        | inl hn => exact .inl ⟨⟨k * 2, by simp [mul_assoc]⟩, hn⟩
         | inr hn => exact .inr <| .inl ⟨⟨_, rfl⟩, hn⟩
       · exact .inl ⟨⟨2 * k + 1, by push_cast; ring⟩, hn⟩
     · rcases eq_or_ne (cos x) 0 with hcosx | hcosx

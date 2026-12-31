@@ -111,7 +111,7 @@ protected theorem Nodup.sym2 {xs : List α} (h : xs.Nodup) : xs.sym2.Nodup := by
     case disj =>
       intro z hz hz'
       simp only [mem_cons, mem_map] at hz
-      obtain ⟨_, (rfl | _), rfl⟩ := hz
+      obtain ⟨_, (rfl | -), rfl⟩ := hz
         <;> simp [left_mem_of_mk_mem_sym2 hz'] at h
     case notmem =>
       intro h'
@@ -208,7 +208,7 @@ protected def sym : (n : ℕ) → List α → List (Sym α n)
   | _, [] => []
   | n + 1, x :: xs => ((x :: xs).sym n |>.map fun p => x ::ₛ p) ++ xs.sym (n + 1)
 
-variable {xs ys : List α} {n : ℕ}
+variable {xs : List α} {n : ℕ}
 
 theorem sym_one_eq : xs.sym 1 = xs.map (· ::ₛ .nil) := by
   induction xs with
