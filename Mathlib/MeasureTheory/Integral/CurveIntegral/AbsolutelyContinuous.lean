@@ -13,6 +13,7 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!
 # Curve integrals along absolutely continuous paths
@@ -30,6 +31,9 @@ This class includes piecewise $`C^1` paths and Lipschitz continuous paths.
 - `AbsolutelyContinuousOnInterval.extend_symm`, `AbsolutelyContinuousOnInterval.extend_trans`:
   the reverse of an absolutely continuous path and the concatenation of two such paths
   are absolutely continuous.
+
+- `Path.ae_differentiableAt_extend_symm`, `Path.ae_differentiableAt_extend_trans`:
+  similar statements about paths that are differentiable a.e. on `[0, 1]`.
 
 - `ContinuousOn.curveIntegrable_of_absolutelyContinuousOnInterval`:
   a continuous 1-form is curve integrable along an absolutely continuous path.
@@ -109,6 +113,42 @@ theorem absolutelyContinuousOnInterval_extend_symm {X : Type*} [PseudoMetricSpac
     AbsolutelyContinuousOnInterval γ.symm.extend 0 1 ↔
       AbsolutelyContinuousOnInterval γ.extend 0 1 :=
   ⟨fun h ↦ by simpa only [Path.symm_symm] using h.extend_symm, .extend_symm⟩
+
+section AEDifferentiable
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : E}
+
+/-- If a path is differentiable a.e. on `[0, 1]`, then so is the reversed path. -/
+theorem Path.ae_differentiableAt_extend_symm {γ : Path a b}
+    (h : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.extend t) :
+    ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.symm.extend t := by
+  rw [Path.extend_symm]
+  filter_upwards [(Measure.measurePreserving_sub_left volume (1 : ℝ)).quasiMeasurePreserving.ae h]
+    with t ht htI
+  exact (ht ⟨by linarith [htI.2], by linarith [htI.1]⟩).comp t (by fun_prop)
+
+/-- If two paths are differentiable a.e. on `[0, 1]`, then so is their concatenation. -/
+theorem Path.ae_differentiableAt_extend_trans {γ₁ : Path a b} {γ₂ : Path b c}
+    (h₁ : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ₁.extend t)
+    (h₂ : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ₂.extend t) :
+    ∀ᵐ t, t ∈ I → DifferentiableAt ℝ (γ₁.trans γ₂).extend t := by
+  have hmul : QuasiMeasurePreserving (fun t : ℝ ↦ 2 * t) :=
+    ⟨by fun_prop, by
+      rw [Real.map_volume_mul_left two_ne_zero]
+      exact Measure.smul_absolutelyContinuous⟩
+  have hsub := (measurePreserving_sub_right volume (1 : ℝ)).quasiMeasurePreserving.comp hmul
+  filter_upwards [hmul.ae h₁, hsub.ae h₂, Measure.ae_ne volume (1 / 2 : ℝ)] with t ht₁ ht₂ ht htI
+  rcases ht.lt_or_gt with hlt | hgt
+  · have heq : (γ₁.trans γ₂).extend =ᶠ[𝓝 t] γ₁.extend ∘ (2 * ·) :=
+      (eventually_le_nhds hlt).mono fun _ ↦ Path.extend_trans_of_le_half _ _
+    rw [heq.differentiableAt_iff]
+    exact (ht₁ ⟨by linarith [htI.1], by linarith⟩).comp t (by fun_prop)
+  · have heq : (γ₁.trans γ₂).extend =ᶠ[𝓝 t] γ₂.extend ∘ (2 * · - 1) :=
+      (eventually_ge_nhds hgt).mono fun _ ↦ Path.extend_trans_of_half_le _ _
+    rw [heq.differentiableAt_iff]
+    exact (ht₂ ⟨by simp; linarith, by simp; linarith [htI.2]⟩).comp t (by fun_prop)
+
+end AEDifferentiable
 
 /-!
 ### Curve integrals
