@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Riemann–Stieltjes and Riemann integrals
 
 In this file we give some API for intervals (using the type `BoxIntegral.Box (Fin 1)`), and
@@ -24,9 +21,9 @@ The notation here is deliberately chosen to mimic the notation `∫ x in a..b, f
 The bilinear pairing `B` covers the three main variants of
 Stieltjes integration that appear in practice:
 
-* **`f` scalar, `g` vector-valued** (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
-* **`f` vector-valued, `g` scalar** (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
-* **`f` and `g` both real or both complex** (`B = .mul ℝ E`): no dedicated shorthand; use the
+* *`f` scalar, `g` vector-valued* (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
+* *`f` vector-valued, `g` scalar* (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
+* *`f` and `g` both real or both complex* (`B = .mul ℝ E`): no dedicated shorthand; use the
   general `∫ˢ x in a..b, f x ∂[B; g]`.
 
 The `.` here can be removed if `ContinuousLinearMap` is open.
@@ -63,7 +60,7 @@ was conducted.
 ## Usage
 
 Some very basic API is provided in this file.  More extensive API may be found at
-https://github.com/leanprover-community/mathlib-at-ICERM26/tree/stieltjes .  However, unless
+{url}`https://github.com/leanprover-community/mathlib-at-ICERM26/tree/stieltjes` .  However, unless
 one is specifically interested in the Riemann aspect of integration theory, it is recommended that
 one instead use the more general integration API already in
 Mathlib, specifically `MeasureTheory.Integral.Bochner` (for
@@ -125,7 +122,7 @@ section increment
 
 namespace BoxAdditiveMap
 
-open Function Set Box Prepartition Finset
+open Box
 
 /-! ## The increment of a function on `ℝ` as a box-additive map -/
 
@@ -212,17 +209,17 @@ noncomputable def stieltjesIntegral : G :=
 /-- Notation `∫ˢ x in a..b, f x ∂[B; g]` for the Riemann–Stieltjes integral of `f` against the
 integrator `g`, paired by the bilinear map `B`.  Mirrors the vector-measure integral notation
 `∫ᵛ x, f x ∂[B; μ]`, and parallels `∫ x in a..b, f x ∂μ` for `intervalIntegral`. -/
-scoped notation3 "∫ˢ "(...)" in "a".."b", "r:60:(scoped f => f)" ∂["B:70"; "g:70"]" =>
+scoped notation3 "∫ˢ "(...)" in "a".." b ", "r:60:(scoped f => f)" ∂["B:70"; "g:70"]" =>
   stieltjesIntegral a b B r g
 
 /-- The special case of `∫ˢ x in a..b, f x ∂[B; g]` with `f` real-valued, `g` vector-valued, and
 `B = ContinuousLinearMap.lsmul ℝ ℝ`. -/
-scoped notation3 "∫ˢ "(...)" in "a".."b", "r:60:(scoped f => f)" ∂•"g:70 =>
+scoped notation3 "∫ˢ "(...)" in "a".." b ", "r:60:(scoped f => f)" ∂•"g:70 =>
   stieltjesIntegral a b (lsmul ℝ ℝ) r g
 
 /-- The special case of `∫ˢ x in a..b, f x ∂[B; g]` with `f` vector-valued, `g` real-valued, and
 `B = (ContinuousLinearMap.lsmul ℝ ℝ).flip`. -/
-scoped notation3 "∫ˢ "(...)" in "a".."b", "r:60:(scoped f => f)" ∂<•"g:70 =>
+scoped notation3 "∫ˢ "(...)" in "a".." b ", "r:60:(scoped f => f)" ∂<•"g:70 =>
   stieltjesIntegral a b (lsmul ℝ ℝ).flip r g
 
 -- The case where `f` and `g` are both real- or both complex-valued (`B = .mul ℝ E`) has no
@@ -246,12 +243,12 @@ def RiemannIntegrable := StieltjesIntegrable a b (lsmul ℝ ℝ).flip f id
 /-- `riemannIntegral a b f`, with notation `∫ʳ x in a..b, f x`, is defined to equal
 `∫ˢ x in a..b, f x ∂<•id`.  Use `unfold riemannIntegral` or similar to access the Stieltjes integral
 API.  One could relate `riemannIntegral` to `intervalIntegral` under suitable hypotheses on `f`; see
-https://github.com/leanprover-community/mathlib-at-ICERM26/blob/stieltjes/Mathlib/Analysis/BoxIntegral/Stieltjes/Measure.lean
+{url}`https://github.com/leanprover-community/mathlib-at-ICERM26/blob/stieltjes/Mathlib/Analysis/BoxIntegral/Stieltjes/Measure.lean`
 -/
 noncomputable def riemannIntegral : E := ∫ˢ x in a..b, f x ∂<•id
 
 @[inherit_doc riemannIntegral]
-scoped notation3 "∫ʳ "(...)" in "a".."b", "r:60:(scoped f => f) => riemannIntegral a b r
+scoped notation3 "∫ʳ "(...)" in "a".." b ", "r:60:(scoped f => f) => riemannIntegral a b r
 
 end Defs
 
@@ -390,7 +387,7 @@ theorem hasStieltjesIntegral_congr (hBB' : B = B')
 theorem stieltjesIntegrable_congr (hBB' : B = B')
     (hf : Set.EqOn f₁ f₂ (.uIcc a b)) (hg : Set.EqOn g₁ g₂ (.uIcc a b)) :
     StieltjesIntegrable a b B f₁ g₁ ↔ StieltjesIntegrable a b B' f₂ g₂ := by
-  simp only [StieltjesIntegrable, hasStieltjesIntegral_congr hBB' hf hg]
+  simp [StieltjesIntegrable, hasStieltjesIntegral_congr hBB' hf hg]
 
 theorem stieltjesIntegral_congr (hBB' : B = B')
     (hf : Set.EqOn f₁ f₂ (.uIcc a b)) (hg : Set.EqOn g₁ g₂ (.uIcc a b)) :

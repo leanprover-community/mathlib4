@@ -1,16 +1,13 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Joël Riou
+Authors: Julia Himmel, Joël Riou
 -/
 module
 
 public import Mathlib.Algebra.Homology.ExactSequence
 
 import Mathlib.CategoryTheory.Abelian.Refinements
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The four and five lemmas
@@ -281,7 +278,7 @@ theorem epi_of_epi_of_epi_of_epi (hR₂ : R₂.Exact) (hR₁' : Epi (R₁.map' 1
   rw [ShortComplex.exact_iff_epi _ (by simp)]
   exact hR₁'
 
-open ZeroObject
+open scoped ZeroObject
 
 lemma isIso_of_epi_of_isIso (hR₁ : R₁.Exact) (hR₂ : R₂.Exact) (hR₁' : Epi (R₁.map' 1 2))
     (hR₂' : Epi (R₂.map' 1 2)) (h₀ : Epi (app' φ 0)) (h₁ : IsIso (app' φ 1)) :

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # THe category of homological complexes is abelian
 
 If `C` is an abelian category, then `HomologicalComplex C c` is an abelian
@@ -23,7 +20,7 @@ is exact (resp. short exact) iff degreewise it is so.
 
 public section
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 namespace HomologicalComplex
 
@@ -104,8 +101,6 @@ end
 end HomologicalComplex
 
 namespace CategoryTheory
-
-open Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 variable {D : Type*} [Category* D] [HasZeroMorphisms D]

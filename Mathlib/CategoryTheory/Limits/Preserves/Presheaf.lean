@@ -1,16 +1,13 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 
 import Mathlib.CategoryTheory.Limits.Elements
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Finite-limit-preserving presheaves
@@ -48,7 +45,7 @@ is small, we leave this as a TODO.
 
 @[expose] public section
 
-open CategoryTheory Limits Functor
+open CategoryTheory Functor
 
 universe v u
 

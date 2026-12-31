@@ -11,9 +11,6 @@ import Mathlib.Analysis.Asymptotics.Theta
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Cast.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binomial coefficients and factorial variants
 
@@ -28,7 +25,7 @@ This file proves asymptotic theorems for binomial coefficients and factorial var
 
 public section
 
-open Asymptotics Filter Nat Topology
+open Asymptotics Filter Nat
 
 /-- `n.descFactorial k` is asymptotically equivalent to `n^k`. -/
 lemma isEquivalent_descFactorial (k : ℕ) :

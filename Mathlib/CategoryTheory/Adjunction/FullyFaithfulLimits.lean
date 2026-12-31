@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of colimits and reflective adjunctions
 
@@ -34,7 +31,6 @@ open Limits
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
   {E : Type u₃} [Category.{v₃} E] (H : D ⥤ E)
-  (J : Type u) [Category.{v} J]
 
 include adj
 

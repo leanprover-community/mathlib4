@@ -8,9 +8,6 @@ module
 public import Mathlib.Condensed.Equivalence
 public import Mathlib.Condensed.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The explicit sheaf condition for condensed sets
 
@@ -36,7 +33,7 @@ postcomposing with the forgetful functor.
 
 universe u
 
-open CategoryTheory Limits Opposite Functor Presheaf regularTopology
+open CategoryTheory Limits Presheaf regularTopology
 
 namespace Condensed
 

@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.WittVector.WittPolynomial
 
 import Mathlib.FieldTheory.Finite.Polynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Witt structure polynomials
 
@@ -87,8 +84,8 @@ dvd_sub_pow_of_dvd_sub {R : Type*} [CommRing R] {p : ℕ} {a b : R} :
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
@@ -97,8 +94,6 @@ open MvPolynomial
 
 open Finset (range)
 
-open Finsupp (single)
-
 -- This lemma reduces a bundled morphism to a "mere" function,
 -- and consequently the simplifier cannot use a lot of powerful simp-lemmas.
 -- We disable this locally, and probably it should be disabled globally in mathlib.
@@ -106,22 +101,16 @@ attribute [-simp] coe_eval₂Hom
 
 variable {p : ℕ} {R : Type*} {idx : Type*} [CommRing R]
 
-open scoped Witt
-
 section PPrime
 
 variable (p)
 variable [hp : Fact p.Prime]
 
 -- Notation with ring of coefficients explicit
-set_option quotPrecheck false in
-@[inherit_doc]
-scoped[Witt] notation "W_" => wittPolynomial p
+local notation "W_" => wittPolynomial p
 
 -- Notation with ring of coefficients implicit
-set_option quotPrecheck false in
-@[inherit_doc]
-scoped[Witt] notation "W" => wittPolynomial p _
+local notation "W" => wittPolynomial p _
 
 /-- `wittStructureRat Φ` is a family of polynomials `ℕ → MvPolynomial (idx × ℕ) ℚ`
 that are uniquely characterised by the property that
@@ -226,7 +215,7 @@ theorem aeval_rename_expand_wittPolynomial (Φ : MvPolynomial idx ℤ) (n : ℕ)
   rw [key]; clear key
   apply eval₂Hom_congr' rfl _ rfl
   rintro i hi -
-  rw [wittPolynomial_vars, Finset.mem_range] at hi
+  rw [vars_wittPolynomial, Finset.mem_range] at hi
   simp only [IH i hi]
 
 @[deprecated aeval_rename_expand_wittPolynomial +typeChanged (since := "2026-09-02")]
@@ -393,8 +382,6 @@ theorem constantCoeff_wittStructureInt (Φ : MvPolynomial idx ℤ) (h : constant
   rw [← constantCoeff_map, map_wittStructureInt, constantCoeff_wittStructureRat, map_zero]
   rw [constantCoeff_map, h, map_zero]
 
-variable (R)
-
 -- we could relax the fintype on `idx`, but then we need to cast from finset to set.
 -- for our applications `idx` is always finite.
 theorem wittStructureRat_vars [Fintype idx] (Φ : MvPolynomial idx ℚ) (n : ℕ) :
@@ -405,7 +392,7 @@ theorem wittStructureRat_vars [Fintype idx] (Φ : MvPolynomial idx ℚ) (n : ℕ
   obtain ⟨k, hk, hx'⟩ := mem_vars_aeval _ _ hx
   obtain ⟨i, -, hx''⟩ := mem_vars_aeval _ _ hx'
   obtain ⟨j, hj, rfl⟩ := mem_vars_rename _ _ hx''
-  rw [wittPolynomial_vars, Finset.mem_range] at hj
+  rw [vars_wittPolynomial, Finset.mem_range] at hj
   replace hk := xInTermsOfW_vars_subset p _ hk
   grind
 

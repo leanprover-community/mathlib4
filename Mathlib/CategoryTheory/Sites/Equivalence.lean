@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Sites.LocallyBijective
 
 import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalences of sheaf categories
 
@@ -239,8 +236,6 @@ variable [G.IsCoverDense J] [G.Full]
 section
 variable [Functor.IsContinuous G K J] [(G.sheafPushforwardContinuous A K J).EssSurj]
 
-open Localization
-
 lemma W_inverseImage_whiskeringLeft :
     K.W.inverseImage ((whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj G.op) = J.W := by
   ext P Q f
@@ -252,10 +247,10 @@ lemma W_inverseImage_whiskeringLeft :
     apply congr_arg
     ext P
     constructor
-    · rintro ⟨_, ⟨R, rfl⟩, ⟨e⟩⟩
+    · rintro ⟨-, ⟨R, rfl⟩, ⟨e⟩⟩
       exact ⟨_, ⟨_, rfl⟩, ⟨e.trans ((sheafToPresheaf _ _).mapIso
         ((G.sheafPushforwardContinuous A K J).objObjPreimageIso R).symm)⟩⟩
-    · rintro ⟨_, ⟨R, rfl⟩, ⟨e⟩⟩
+    · rintro ⟨-, ⟨R, rfl⟩, ⟨e⟩⟩
       exact ⟨G.op ⋙ R.obj, ⟨(G.sheafPushforwardContinuous A K J).obj R, rfl⟩, ⟨e⟩⟩
   have h₂ : ∀ (R : Sheaf J A),
     Function.Bijective (fun (g : G.op ⋙ Q ⟶ G.op ⋙ R.obj) ↦ whiskerLeft G.op f ≫ g) ↔
@@ -267,9 +262,9 @@ lemma W_inverseImage_whiskeringLeft :
         (fun g ↦ f ≫ g)
   rw [h₁, J.W_eq_isLocal_range_sheafToPresheaf_obj, MorphismProperty.inverseImage_iff]
   constructor
-  · rintro h _ ⟨R, rfl⟩
+  · rintro h - ⟨R, rfl⟩
     exact (h₂ R).1 (h _ ⟨R, rfl⟩)
-  · rintro h _ ⟨R, rfl⟩
+  · rintro h - ⟨R, rfl⟩
     exact (h₂ R).2 (h _ ⟨R, rfl⟩)
 
 lemma W_whiskerLeft_iff {P Q : Cᵒᵖ ⥤ A} (f : P ⟶ Q) :

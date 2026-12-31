@@ -13,9 +13,6 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Rat.Encodable
 import Mathlib.Order.CountableDenseLinearOrder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordered First-Ordered Structures
 
@@ -63,7 +60,7 @@ namespace FirstOrder
 
 namespace Language
 
-open FirstOrder Structure
+open Structure
 
 variable {L : Language.{u, v}} {α : Type w} {M : Type w'} {n : ℕ}
 

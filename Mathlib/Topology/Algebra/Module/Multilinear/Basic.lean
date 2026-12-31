@@ -67,7 +67,7 @@ variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, AddCommMonoid (M₁ i
   [∀ i, Module R (M i)] [∀ i, Module R (M₁ i)] [∀ i, Module R (M₁' i)] [Module R M₂] [Module R M₃]
   [Module R M₄] [∀ i, TopologicalSpace (M i)] [∀ i, TopologicalSpace (M₁ i)]
   [∀ i, TopologicalSpace (M₁' i)] [TopologicalSpace M₂] [TopologicalSpace M₃] [TopologicalSpace M₄]
-  (f f' : ContinuousMultilinearMap R M₁ M₂)
+  (f : ContinuousMultilinearMap R M₁ M₂)
 
 theorem toMultilinearMap_injective :
     Function.Injective
@@ -84,13 +84,25 @@ instance continuousMapClass :
     ContinuousMapClass (ContinuousMultilinearMap R M₁ M₂) (∀ i, M₁ i) M₂ where
   map_continuous := ContinuousMultilinearMap.cont
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (L₁ : ContinuousMultilinearMap R M₁ M₂) (v : ∀ i, M₁ i) : M₂ :=
   L₁ v
 
 initialize_simps_projections ContinuousMultilinearMap (-toMultilinearMap,
   toMultilinearMap_toFun → apply)
+
+instance [Subsingleton M₂] : Subsingleton (ContinuousMultilinearMap R M₁ M₂) :=
+  DFunLike.subsingleton_cod
+
+theorem subsingleton_of_dom (i : ι) (hi : Subsingleton (M₁ i)) :
+    Subsingleton (ContinuousMultilinearMap R M₁ M₂) :=
+  have := MultilinearMap.subsingleton_of_dom (M := M₁) (σ := .id R) (N := M₂) i hi
+  toMultilinearMap_injective.subsingleton
+
+instance [∀ i, Subsingleton (M₁ i)] [Nonempty ι] :
+    Subsingleton (ContinuousMultilinearMap R M₁ M₂) :=
+  toMultilinearMap_injective.subsingleton
 
 @[continuity]
 theorem coe_continuous : Continuous (f : (∀ i, M₁ i) → M₂) :=
@@ -449,7 +461,7 @@ theorem map_add_univ [DecidableEq ι] [Fintype ι] (m m' : ∀ i, M₁ i) :
 
 section ApplySum
 
-open Fintype Finset
+open Fintype
 
 variable {α : ι → Type*} [Fintype ι] (g : ∀ i, α i → M₁ i) (A : ∀ i, Finset (α i))
 

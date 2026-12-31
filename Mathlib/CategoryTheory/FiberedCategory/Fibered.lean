@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Cartesian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fibered categories
 
@@ -113,7 +110,7 @@ instance isStronglyCartesian_of_isCartesian (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {R
     let τ := IsCartesian.map p (g ≫ f) (ψ ≫ φ) φ'
     use τ ≫ ψ
     -- It is easily verified that `τ ≫ ψ` lifts `g` and `τ ≫ ψ ≫ φ = φ'`
-    refine ⟨⟨inferInstance, by simp only [assoc, IsCartesian.fac, τ]⟩, ?_⟩
+    refine ⟨⟨inferInstance, by simp [τ]⟩, ?_⟩
     -- It remains to check that `τ ≫ ψ` is unique.
     -- So fix another lift `π` of `g` satisfying `π ≫ φ = φ'`.
     intro π ⟨hπ, hπ_comp⟩
@@ -167,7 +164,7 @@ lemma of_exists_isStronglyCartesian {p : 𝒳 ⥤ 𝒮}
   exists_isCartesian' := by
     intro a R f
     obtain ⟨b, φ, hφ⟩ := h a R f
-    refine ⟨b, φ, inferInstance⟩
+    exact ⟨b, φ, inferInstance⟩
   comp := fun R S T f g {a b c} φ ψ _ _ =>
     have : p.IsStronglyCartesian f φ := isStronglyCartesian_of_exists_isCartesian p h _ _
     have : p.IsStronglyCartesian g ψ := isStronglyCartesian_of_exists_isCartesian p h _ _

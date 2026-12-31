@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Integral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideals over/under ideals in integral extensions
 
@@ -28,8 +25,6 @@ can be proven using more general going-up/going-down theory.
 public section
 
 open Polynomial Submodule
-
-open scoped Pointwise
 
 namespace Ideal
 

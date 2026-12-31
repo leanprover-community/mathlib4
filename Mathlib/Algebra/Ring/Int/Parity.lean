@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Algebra.Ring.Parity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic parity lemmas for the ring `ℤ`
 

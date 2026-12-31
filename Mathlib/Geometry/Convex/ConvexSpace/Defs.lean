@@ -31,6 +31,10 @@ This file defines convex spaces as an algebraic structure supporting finite conv
 * `Convexity.convexCombPair`: Binary convex combinations of two points.
 * `Convexity.IsConvexCombComm R S X`: A typeclass for the `R`-convex and `S`-convex space
   structures on `X` to commute.
+* `Convexity.IsCancelConvexSpace`: Typeclass for a convex space in which points can be
+  cancelled from convex combinations. The Stone-Kneser representation theorem says that a convex
+  space over a field is cancellative if and only if it is isomorphic to a convex subset
+  of a vector space over that field.
 
 ## Design
 
@@ -66,14 +70,14 @@ structure StdSimplex (R : Type u) [LE R] [AddCommMonoid R] [One R] (X : Type v) 
   /-- The weights sum to 1. -/
   total : weights.sum (fun _ r => r) = 1
 
-/-- The weights of an element of the standard simplex` as a `Finsupp`. -/
+/-- The weights of an element of the standard simplex as a `Finsupp`. -/
 add_decl_doc StdSimplex.weights
 
 attribute [simp] StdSimplex.total StdSimplex.nonneg
 grind_pattern StdSimplex.nonneg => self.weights
 grind_pattern StdSimplex.total => self.weights
 
-initialize_simps_projections StdSimplex (as_prefix weights)
+initialize_simps_projections StdSimplex (as_prefix weights, +weights, -support, -toFun)
 
 namespace StdSimplex
 section Semiring
@@ -82,7 +86,7 @@ variable {R : Type u} [PartialOrder R] [Semiring R] {w : StdSimplex R X} {x : X}
 @[simp] lemma weights_nonneg {w : StdSimplex R X} (i : X) : 0 ≤ w.weights i := w.nonneg i
 
 @[simp] lemma weights_ne_zero [Nontrivial R] : ∀ w : StdSimplex R X, w.weights ≠ 0 := by
-  rintro ⟨_, -, total⟩ rfl; simp at total
+  rintro ⟨-, -, total⟩ rfl; simp at total
 
 @[simp] lemma weights_pos [Nontrivial R] (w : StdSimplex R X) : 0 < w.weights :=
   w.nonneg.lt_of_ne w.weights_ne_zero.symm
@@ -267,6 +271,9 @@ lemma mem_range_map_iff
       simp only [hm, ← Finsupp.notMem_support_iff] at hy
       exact hy z.prop
 
+lemma map_surjective {f : X → Y} (hf : f.Surjective) : Function.Surjective (map (R := R) f) :=
+  fun w ↦ (mem_range_map_iff f w).mpr (by simp [hf.range_eq])
+
 section
 
 variable {R' : Type*} [Ring R'] [PartialOrder R'] [IsStrictOrderedRing R']
@@ -398,7 +405,7 @@ class ConvexSpace (R : Type u) (X : Type v)
   assoc (f : StdSimplex R (StdSimplex R X)) :
     sConvexComb (f.map sConvexComb) = sConvexComb f.join
 
-open ConvexSpace StdSimplex
+open StdSimplex
 
 variable [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
   [ConvexSpace R X] [ConvexSpace R Y] [ConvexSpace R Z]
@@ -525,7 +532,7 @@ lemma iConvexComb_id (w : StdSimplex R X) : w.iConvexComb id = w.sConvexComb := 
 
 @[simp] lemma iConvexComb_map (s : StdSimplex R I) (f : I → J) (g : J → X) :
     (s.map f).iConvexComb g = s.iConvexComb (fun i ↦ g (f i)) := by
-  simp only [iConvexComb, map_map]
+  simp [iConvexComb, map_map]
 
 @[congr] lemma iConvexComb_congr {w w' : StdSimplex R I} {f g : I → X}
     (hw : w = w') (hfg : ∀ i, w.weights i ≠ 0 → f i = g i) :
@@ -684,7 +691,7 @@ theorem convexCombPair_same {x : X} :
     convexCombPair s t hs ht h x x = x := by
   unfold convexCombPair
   convert sConvexComb_single x
-  simp only [StdSimplex.duple, StdSimplex.single, ← single_add, h]
+  simp [StdSimplex.duple, StdSimplex.single, ← single_add, h]
 
 theorem convexCombPair_symm {x y : X} :
     convexCombPair s t hs ht h x y = convexCombPair t s ht hs ((add_comm _ _).trans h) y x := by
@@ -801,10 +808,89 @@ lemma isAffineMap_convexCombPair (m : X) :
 
 end CommSemiring
 
+variable {R X Y : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R] [ConvexSpace R X]
+  [ConvexSpace R Y]
+
+variable (R X) in
+/-- A convex space is *cancellative* if a point of positive weight can be cancelled from a convex
+combination, namely if two convex combinations which agree except that one puts positive weight on
+`x` where the other puts it on `y` are equal, then `x = y`.
+
+Torsion-free modules over linearly ordered scalars are cancellative,
+and so are affine spaces over such modules.
+See `Convexity.IsCancelConvexSpace.of_module`, `Convexity.IsCancelConvexSpace.of_addTorsor`. -/
+class IsCancelConvexSpace : Prop where
+  /-- A point of positive weight can be cancelled from a convex combination. -/
+  eq_of_sConvexComb {a : R} (ha : 0 < a) {w : X →₀ R} {w₁ w₂ : StdSimplex R X} {x y : X}
+    (hw₁ : w₁.weights = .single x a + w) (hw₂ : w₂.weights = .single y a + w)
+    (hw : w₁.sConvexComb = w₂.sConvexComb) : x = y
+
+export IsCancelConvexSpace (eq_of_sConvexComb)
+
+variable [IsCancelConvexSpace R X] {a b : R} {x y z : X}
+
+/-- A point of positive weight can be cancelled from a convex combination after mapping it to a
+cancellative convex space along an affine map. -/
+protected lemma IsAffineMap.eq_of_sConvexComb {f : Y → X} (hf : IsAffineMap R f) {a : R}
+    (ha : 0 < a) {w : Y →₀ R} {w₁ w₂ : StdSimplex R Y} {x y : Y}
+    (hw₁ : w₁.weights = .single x a + w) (hw₂ : w₂.weights = .single y a + w)
+    (h : w₁.sConvexComb = w₂.sConvexComb) : f x = f y :=
+  eq_of_sConvexComb (w := w.mapDomain f) (w₁ := w₁.map f) (w₂ := w₂.map f) ha
+    (by simp [hw₁, mapDomain_add]) (by simp [hw₂, mapDomain_add])
+    (by rw [← hf.map_sConvexComb, ← hf.map_sConvexComb, h])
+
+lemma IsCancelConvexSpace.of_injective {f : Y → X} (hf : IsAffineMap R f) (hfinj : f.Injective) :
+    IsCancelConvexSpace R Y where
+  eq_of_sConvexComb ha _ _ _ _ _ hw₁ hw₂ h := hfinj <| hf.eq_of_sConvexComb ha hw₁ hw₂ h
+
+/-- A point of positive weight can be cancelled from an indexed convex combination. -/
+lemma eq_of_iConvexComb {I : Type*} (w : StdSimplex R I) {i : I} (hi : 0 < w.weights i)
+    {f g : I → X} (hfg : ∀ j ≠ i, f j = g j) (h : w.iConvexComb f = w.iConvexComb g) :
+    f i = g i := by
+  classical
+  refine eq_of_sConvexComb hi (mapDomain_eq_single_add_mapDomain_erase f i) ?_ h
+  rw [StdSimplex.weights_map, mapDomain_eq_single_add_mapDomain_erase g i,
+    mapDomain_congr rfl fun j hj ↦ hfg j (Finset.ne_of_mem_erase hj)]
+
+lemma convexCombPair_left_injective (ha : 0 < a) (hb : 0 ≤ b) (hab : a + b = 1) (y : X) :
+    Function.Injective fun x ↦ convexCombPair a b ha.le hb hab x y := fun x₁ x₂ h ↦
+  eq_of_sConvexComb (w₁ := .duple x₁ y ha.le hb hab) (w₂ := .duple x₂ y ha.le hb hab) ha rfl rfl h
+
+lemma convexCombPair_right_injective (ha : 0 ≤ a) (hb : 0 < b) (hab : a + b = 1) (x : X) :
+    Function.Injective fun y ↦ convexCombPair a b ha hb.le hab x y := fun y z hyz ↦
+  eq_of_sConvexComb (w₁ := .duple x y ha hb.le hab) (w₂ := .duple x z ha hb.le hab) hb
+    (add_comm ..) (add_comm ..) hyz
+
+@[simp]
+lemma convexCombPair_left_inj (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    convexCombPair a b ha hb hab x z = convexCombPair a b ha hb hab y z ↔ x = y ∨ a = 0 := by
+  obtain rfl | ha' := ha.eq_or_lt
+  · obtain rfl : b = 1 := by simpa using hab
+    simp
+  · exact (convexCombPair_left_injective ha' hb hab z).eq_iff.trans (or_iff_left ha'.ne').symm
+
+@[simp]
+lemma convexCombPair_right_inj (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    convexCombPair a b ha hb hab x y = convexCombPair a b ha hb hab x z ↔ y = z ∨ b = 0 := by
+  obtain rfl | hb' := hb.eq_or_lt
+  · obtain rfl : a = 1 := by simpa using hab
+    simp
+  · exact (convexCombPair_right_injective ha hb' hab x).eq_iff.trans (or_iff_left hb'.ne').symm
+
+@[simp]
+lemma convexCombPair_eq_left (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    convexCombPair a b ha hb hab x y = x ↔ y = x ∨ b = 0 := by
+  simpa using convexCombPair_right_inj ha hb hab (x := x) (y := y) (z := x)
+
+@[simp]
+lemma convexCombPair_eq_right (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    convexCombPair a b ha hb hab x y = y ↔ x = y ∨ a = 0 := by
+  simpa using convexCombPair_left_inj ha hb hab (x := x) (y := y) (z := y)
+
 end Convexity
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Convexity
+open Qq Convexity
 
 /--
 Extension for the `positivity` tactic: the weights of a `StdSimplex` are always nonnegative

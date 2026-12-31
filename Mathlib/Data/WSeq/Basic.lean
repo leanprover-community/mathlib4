@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Seq.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partially defined possibly infinite lists
 
@@ -20,8 +17,6 @@ This file provides a `WSeq α` type representing partially defined possibly infi
 @[expose] public section
 
 namespace Stream'
-
-open Function
 
 universe u v w
 
@@ -95,7 +90,7 @@ def destruct : WSeq α → Computation (Option (α × WSeq α)) :=
 @[elab_as_elim]
 def recOn {motive : WSeq α → Sort v} (s : WSeq α) (nil : motive nil)
     (cons : ∀ x s, motive (cons x s)) (think : ∀ s, motive (think s)) : motive s :=
-  Seq.recOn s nil fun o => Option.recOn o think cons
+  Seq.recOn s nil fun o => Option.casesOn o think cons
 
 /-- membership for weak sequences -/
 protected def Mem (s : WSeq α) (a : α) :=
@@ -124,7 +119,7 @@ def flatten : Computation (WSeq α) → WSeq α :=
   wrapper, unlike `head`, because `flatten` allows us to hide this
   in the construction of the weak sequence itself. -/
 def tail (s : WSeq α) : WSeq α :=
-  flatten <| (fun o => Option.recOn o nil Prod.snd) <$> destruct s
+  flatten <| (fun o => Option.casesOn o nil Prod.snd) <$> destruct s
 
 /-- drop the first `n` elements from `s`. -/
 def drop (s : WSeq α) : ℕ → WSeq α
@@ -363,7 +358,7 @@ theorem head_terminates_of_head_tail_terminates (s : WSeq α) [T : Terminates (h
   (head_terminates_iff _).2 <| by
     rcases (head_terminates_iff _).1 T with ⟨⟨a, h⟩⟩
     simp? [tail] at h says simp only [tail, destruct_flatten, bind_map_left] at h
-    rcases exists_of_mem_bind h with ⟨s', h1, _⟩
+    rcases exists_of_mem_bind h with ⟨s', h1, -⟩
     exact terminates_of_mem h1
 
 theorem destruct_some_of_destruct_tail_some {s : WSeq α} {a} (h : some a ∈ destruct (tail s)) :

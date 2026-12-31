@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characterization of injective objects in terms of lifting properties
 
@@ -25,7 +22,8 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C]
 

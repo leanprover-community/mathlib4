@@ -13,18 +13,13 @@ import Mathlib.Algebra.Module.Rat
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.Module.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order properties of the average over a finset
 -/
 
 public section
 
-open Function
-open Fintype (card)
-open scoped BigOperators Pointwise NNRat
+open scoped BigOperators
 
 variable {ι α R : Type*}
 
@@ -182,7 +177,7 @@ section LinearOrderedCommSemiring
 variable [CommSemiring R] [LinearOrder R] [IsStrictOrderedRing R] [ExistsAddOfLE R] [Module ℚ≥0 R]
   [PosSMulMono ℚ≥0 R]
 
-/-- **Cauchy-Schwarz inequality** in terms of `Finset.expect`. -/
+/-- *Cauchy-Schwarz inequality* in terms of `Finset.expect`. -/
 lemma expect_mul_sq_le_sq_mul_sq (s : Finset ι) (f g : ι → R) :
     (𝔼 i ∈ s, f i * g i) ^ 2 ≤ (𝔼 i ∈ s, f i ^ 2) * 𝔼 i ∈ s, g i ^ 2 := by
   simp only [expect, smul_pow, inv_pow, smul_mul_smul_comm, ← sq]
@@ -191,8 +186,6 @@ lemma expect_mul_sq_le_sq_mul_sq (s : Finset ι) (f g : ι → R) :
 
 end LinearOrderedCommSemiring
 end Finset
-
-open Finset
 
 namespace Fintype
 variable [Fintype ι]
@@ -211,11 +204,8 @@ lemma expect_eq_zero_iff_of_nonpos (hf : f ≤ 0) : 𝔼 i, f i = 0 ↔ f = 0 :=
 end OrderedAddCommMonoid
 end Fintype
 
-open Finset
-
 namespace Mathlib.Meta.Positivity
 open Qq Lean Meta Finset
-open scoped BigOperators
 
 attribute [local instance] monadLiftOptionMetaM in
 /-- Positivity extension for `Finset.expect`. -/

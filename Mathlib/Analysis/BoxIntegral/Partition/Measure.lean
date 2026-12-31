@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.BoxIntegral.Partition.Additive
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Box-additive functions defined by measures
 
@@ -34,7 +31,7 @@ open Set
 
 noncomputable section
 
-open scoped ENNReal BoxIntegral
+open scoped ENNReal
 
 variable {ι : Type*}
 
@@ -90,7 +87,7 @@ theorem Prepartition.measure_iUnion_toReal [Finite ι] {I : Box ι} (π : Prepar
 
 end BoxIntegral
 
-open BoxIntegral BoxIntegral.Box
+open scoped BoxIntegral
 
 namespace MeasureTheory
 

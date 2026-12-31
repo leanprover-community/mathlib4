@@ -5,15 +5,12 @@ Authors: Kim Morrison
 -/
 module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # If normalization
 
 Rustan Leino, Stephan Merz, and Natarajan Shankar have recently been discussing challenge problems
 to compare proof assistants.
-(See https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Rustan's.20challenge)
+(See [Zulip](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Rustan's.20challenge))
 
 Their first suggestion was "if-normalization".
 

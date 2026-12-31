@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The Fourier transform of the convolution
 
 In this file we calculate the Fourier transform of a convolution.
@@ -34,7 +31,7 @@ In this file we calculate the Fourier transform of a convolution.
 
 @[expose] public section
 
-variable {𝕜 R E F F₁ F₂ F₃ : Type*}
+variable {𝕜 R E F₁ F₂ F₃ : Type*}
 
 namespace Real
 
@@ -53,7 +50,7 @@ theorem integrable_prod_sub (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) {f₁ : E
     Integrable (fun (p : E × E) ↦ ‖B‖ * (‖f₁ (p.1 - p.2)‖ * ‖f₂ p.2‖)) (volume.prod volume) := by
   simpa [mul_comm] using (hf₂.norm.convolution_integrand (.mul ℝ ℝ) hf₁.norm).const_mul ‖B‖
 
-open FourierTransform
+open scoped FourierTransform
 
 variable [NormedSpace ℂ F₃]
 
@@ -190,7 +187,7 @@ theorem convolution_apply (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (f : 𝓢(E, 
     convolution B f g x = (f ⋆[B] g) x := calc
   _ = 𝓕⁻ (𝓕 (convolution B f g)) x := by simp
   _ = 𝓕⁻ (fun y ↦ 𝓕 (f ⋆[B] g) y) x := by
-    rw [fourierInv_coe]
+    rw [← fourierInv_coe]
     apply MeasureTheory.integral_congr_ae
     filter_upwards with x
     rw [fourier_convolution_apply]

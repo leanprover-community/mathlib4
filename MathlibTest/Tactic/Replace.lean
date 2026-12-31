@@ -6,6 +6,9 @@ Authors: Arthur Paulino
 module
 import Mathlib.Tactic.Replace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.unusedVariables false
 
 private axiom test_sorry : ∀ {α}, α

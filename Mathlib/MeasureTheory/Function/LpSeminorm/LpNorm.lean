@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.Tactic.Positivity.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Real-valued Lᵖ norm
 
@@ -20,7 +17,6 @@ This file proves theorems about `MeasureTheory.lpNorm`,
 a real-valued version of `MeasureTheory.eLpNorm`.
 -/
 
-open Filter
 open scoped BigOperators ComplexConjugate ENNReal NNReal
 
 public section

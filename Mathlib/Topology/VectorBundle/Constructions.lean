@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Topology.FiberBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Standard constructions on vector bundles
 
@@ -35,7 +32,7 @@ public section
 
 noncomputable section
 
-open Bundle Set FiberBundle
+open Bundle Set
 
 /-! ### The trivial vector bundle -/
 

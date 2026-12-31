@@ -10,9 +10,6 @@ public import Mathlib.Topology.Sheaves.Stalks
 
 import Mathlib.Topology.Sheaves.PUnit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Skyscraper (pre)sheaves
 
@@ -356,8 +353,6 @@ protected def counit :
 end StalkSkyscraperPresheafAdjunctionAuxs
 
 section
-
-open StalkSkyscraperPresheafAdjunctionAuxs
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

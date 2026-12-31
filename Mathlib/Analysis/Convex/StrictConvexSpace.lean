@@ -10,14 +10,11 @@ public import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Analysis.Normed.Module.Ray
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strictly convex spaces
 
 This file defines strictly convex spaces. A normed space is strictly convex if all closed balls are
-strictly convex. This does **not** mean that the norm is strictly convex (in fact, it never is).
+strictly convex. This does *not* mean that the norm is strictly convex (in fact, it never is).
 
 ## Main definitions
 
@@ -60,7 +57,7 @@ convex, strictly convex
 
 public section
 
-open Convex Set Metric
+open Set Metric
 
 /-- A _strictly convex space_ is a normed space where the closed balls are strictly convex. We only
 require balls of positive radius with center at the origin to be strictly convex in the definition,

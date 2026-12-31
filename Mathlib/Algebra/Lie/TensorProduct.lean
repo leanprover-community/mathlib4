@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor products of Lie modules
 
@@ -30,8 +27,6 @@ variable {R : Type u} [CommRing R]
 open LieModule
 
 namespace TensorProduct
-
-open scoped TensorProduct
 
 namespace LieModule
 
@@ -83,7 +78,7 @@ theorem lie_tmul_right (x : L) (m : M) (n : N) : ⁅x, m ⊗ₜ[R] n⁆ = ⁅x, 
     simp only [hasBracketAux, LinearMap.rTensor_tmul, toEnd_apply_apply,
       LinearMap.add_apply, LinearMap.lTensor_tmul]
 
-variable (R L M N P Q)
+variable (R L M N P)
 
 /-- The universal property for tensor product of modules of a Lie algebra: the `R`-linear
 tensor-hom adjunction is equivariant with respect to the `L` action. -/
@@ -117,7 +112,7 @@ theorem liftLie_apply (f : M →ₗ⁅R,L⁆ N →ₗ[R] P) (m : M) (n : N) :
     liftLie R L M N P f (m ⊗ₜ n) = f m n := by
   simp only [coe_liftLie_eq_lift_coe, LieModuleHom.coe_toLinearMap, lift_apply]
 
-variable {R L M N P Q}
+variable {R L M N P}
 
 /-- A pair of Lie module morphisms `f : M → P` and `g : N → Q`, induce a Lie module morphism:
 `M ⊗ N → P ⊗ Q`. -/
@@ -180,8 +175,6 @@ namespace LieSubmodule
 open scoped TensorProduct
 
 open TensorProduct.LieModule
-
-open LieModule
 
 variable {L : Type v} {M : Type w}
 variable [LieRing L] [LieAlgebra R L]

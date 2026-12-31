@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Algebra.Module.Torsion.Free
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submodules of a module
 
@@ -26,8 +23,6 @@ submodule, subspace, linear map
 -/
 
 public section
-
-open Function
 
 universe u'' u' u v w
 
@@ -70,7 +65,6 @@ variable [Semiring R] [AddCommMonoid M]
 -- rather than via typeclass resolution.
 variable {module_M : Module R M}
 variable {p : Submodule R M}
-variable {r : R}
 variable (p)
 
 protected theorem sum_mem {t : Finset ι} {f : ι → M} : (∀ c ∈ t, f c ∈ p) → (∑ i ∈ t, f i) ∈ p :=

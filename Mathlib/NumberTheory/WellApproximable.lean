@@ -19,21 +19,22 @@ respect to the Lebesgue measure.
 Gallagher's theorem concerns the approximation of real numbers by rational numbers. The input is a
 sequence of distances `δ₁, δ₂, ...`, and the theorem concerns the set of real numbers `x` for which
 there are infinitely many solutions to:
-$$
+$$`
   |x - m/n| < δₙ,
-$$
+`
 where the rational number `m/n` is in lowest terms. The result is that for any `δ`, this set is
 either almost all `x` or almost no `x`.
 
 This result was proved by Gallagher in 1959
-[P. Gallagher, _Approximation by reduced fractions_][Gallagher1961]. It is formalised here as
+{cite "Gallagher1961"}[P. Gallagher, _Approximation by reduced fractions_]. It is formalised here as
 `AddCircle.addWellApproximable_ae_empty_or_univ` except with `x` belonging to the circle `ℝ ⧸ ℤ`
 since this turns out to be more natural.
 
 Given a particular `δ`, the Duffin-Schaeffer conjecture (now a theorem) gives a criterion for
 deciding which of the two cases in the conclusion of Gallagher's theorem actually occurs. It was
 proved by Koukoulopoulos and Maynard in 2019
-[D. Koukoulopoulos, J. Maynard, _On the Duffin-Schaeffer conjecture_][KoukoulopoulosMaynard2020].
+{cite "KoukoulopoulosMaynard2020"}[D. Koukoulopoulos, J. Maynard,
+_On the Duffin-Schaeffer conjecture_].
 We do _not_ include a formalisation of the Koukoulopoulos-Maynard result here.
 
 ## Main definitions and results:
@@ -46,14 +47,12 @@ We do _not_ include a formalisation of the Koukoulopoulos-Maynard result here.
 * `AddCircle.addWellApproximable_ae_empty_or_univ`: _Gallagher's ergodic theorem_ says that for
   the (additive) circle `𝕊`, for any sequence of distances `δ`, the set
   `addWellApproximable 𝕊 δ` is almost empty or almost full.
+* `AddCircle.addWellApproximable_eq_univ`: if `δ` is infinitely often bounded from below by a
+  positive constant, then `addWellApproximable 𝕊 δ` is the whole circle.
 * `NormedAddCommGroup.exists_norm_nsmul_le`: a general version of Dirichlet's approximation theorem
 * `AddCircle.exists_norm_nsmul_le`: Dirichlet's approximation theorem
 
 ## TODO
-
-The hypothesis `hδ` in `AddCircle.addWellApproximable_ae_empty_or_univ` can be dropped.
-An elementary (non-measure-theoretic) argument shows that if `¬ hδ` holds then
-`addWellApproximable 𝕊 δ = univ` (provided `δ` is non-negative).
 
 Use `AddCircle.exists_norm_nsmul_le` to prove:
 `addWellApproximable 𝕊 (fun n ↦ 1 / n^2) = { ξ | ¬ IsOfFinAddOrder ξ }`
@@ -64,7 +63,7 @@ Use `AddCircle.exists_norm_nsmul_le` to prove:
 
 open Set Filter Function Metric MeasureTheory
 
-open scoped MeasureTheory Topology Pointwise
+open scoped Nat Topology Pointwise
 
 /-- In a seminormed group `A`, given `n : ℕ` and `δ : ℝ`, `approxOrderOf A n δ` is the set of
 elements within a distance `δ` of a point of order `n`. -/
@@ -86,12 +85,12 @@ distances `δ₁, δ₂, ...`, `addWellApproximable A δ` is the limsup as `n �
 `approxAddOrderOf A n δₙ`. Thus, it is the set of points that lie in infinitely many of the sets
 `approxAddOrderOf A n δₙ`. -/]
 def wellApproximable (A : Type*) [SeminormedGroup A] (δ : ℕ → ℝ) : Set A :=
-  blimsup (fun n => approxOrderOf A n (δ n)) atTop fun n => 0 < n
+  limsup (fun n => approxOrderOf A n (δ n)) atTop
 
 @[to_additive mem_add_wellApproximable_iff]
 theorem mem_wellApproximable_iff {A : Type*} [SeminormedGroup A] {δ : ℕ → ℝ} {a : A} :
     a ∈ wellApproximable A δ ↔
-      a ∈ blimsup (fun n => approxOrderOf A n (δ n)) atTop fun n => 0 < n :=
+      a ∈ limsup (fun n => approxOrderOf A n (δ n)) atTop :=
   Iff.rfl
 
 namespace approxOrderOf
@@ -106,8 +105,7 @@ theorem image_pow_subset_of_coprime (hm : 0 < m) (hmn : n.Coprime m) :
   replace hb : b ^ m ∈ {u : A | orderOf u = n} := by
     rw [← hb] at hmn ⊢; exact hmn.orderOf_pow
   apply ball_subset_thickening hb ((m : ℝ) • δ)
-  convert pow_mem_ball hm hab using 1
-  simp only [nsmul_eq_mul, smul_eq_mul]
+  simpa using pow_mem_ball hm hab
 
 @[to_additive]
 theorem image_pow_subset (n : ℕ) (hm : 0 < m) :
@@ -117,8 +115,7 @@ theorem image_pow_subset (n : ℕ) (hm : 0 < m) :
   replace hb : b ^ m ∈ {y : A | orderOf y = n} := by
     rw [mem_ofPred_eq, orderOf_pow' b hm.ne', hb, Nat.gcd_mul_left_left, n.mul_div_cancel hm]
   apply ball_subset_thickening hb (m * δ)
-  convert pow_mem_ball hm hab using 1
-  simp only [nsmul_eq_mul]
+  simpa using pow_mem_ball hm hab
 
 @[to_additive]
 theorem smul_subset_of_coprime (han : (orderOf a).Coprime n) :
@@ -168,12 +165,9 @@ theorem mem_approxAddOrderOf_iff {δ : ℝ} {x : UnitAddCircle} {n : ℕ} (hn : 
 theorem mem_addWellApproximable_iff (δ : ℕ → ℝ) (x : UnitAddCircle) :
     x ∈ addWellApproximable UnitAddCircle δ ↔
       {n : ℕ | ∃ m < n, gcd m n = 1 ∧ ‖x - ↑((m : ℝ) / n)‖ < δ n}.Infinite := by
-  simp only [mem_add_wellApproximable_iff, ← Nat.cofinite_eq_atTop, cofinite.blimsup_set_eq,
-    mem_ofPred_eq]
-  refine iff_of_eq congr(Set.Infinite $(ext fun n => ⟨fun hn => ?_, fun hn => ?_⟩))
-  · exact (mem_approxAddOrderOf_iff hn.1).mp hn.2
-  · have h : 0 < n := by obtain ⟨m, hm₁, _, _⟩ := hn; exact pos_of_gt hm₁
-    exact ⟨h, (mem_approxAddOrderOf_iff h).mpr hn⟩
+  rw [mem_add_wellApproximable_iff, mem_limsup_iff_frequently_mem,
+    ← Nat.frequently_atTop_iff_infinite]
+  exact frequently_congr <| (eventually_gt_atTop 0).mono fun n hn ↦ mem_approxAddOrderOf_iff hn
 
 end UnitAddCircle
 
@@ -187,17 +181,82 @@ local notation a "∣∣" b => a ∣ b ∧ (a * a)∤b
 
 local notation "𝕊" => AddCircle T
 
-set_option backward.isDefEq.respectTransparency.types false in
-/-- **Gallagher's ergodic theorem** on Diophantine approximation. -/
-theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto δ atTop (𝓝 0)) :
-    (∀ᵐ x, x ∉ addWellApproximable 𝕊 δ) ∨ ∀ᵐ x, x ∈ addWellApproximable 𝕊 δ := by
+/-- If `q` is a prime power, then every point of the circle of length `T`
+is within distance `T / q` of a point of order `q`. -/
+theorem exists_addOrderOf_eq_prime_pow_dist_le {p k : ℕ} (hp : p.Prime) (x : 𝕊) :
+    ∃ y : 𝕊, addOrderOf y = p ^ k ∧ dist x y ≤ T / (p ^ k : ℕ) := by
+  obtain ⟨r, rfl⟩ := QuotientAddGroup.mk_surjective x
+  have hT₀ : 0 < T := hT.out
+  have hp₀ : 0 < p := hp.pos
+  -- One of the two multiples of `T / p ^ k` next to `r` has a coefficient not divisible by `p`.
+  obtain ⟨m, hm, hle⟩ : ∃ m : ℤ, ¬(p : ℤ) ∣ m ∧ |r - m • (T / (p ^ k : ℕ))| ≤ T / (p ^ k : ℕ) := by
+    obtain ⟨m, h₁, h₂⟩ : ∃ m : ℤ, 0 ≤ r - m • (T / ↑(p ^ k)) ∧
+        r - m • (T / ↑(p ^ k)) < T / ↑(p ^ k) :=
+      existsUnique_zsmul_near_of_pos' (by positivity) r |>.exists
+    by_cases h : (p : ℤ) ∣ m
+    · refine ⟨m + 1, fun h' ↦ hp.not_dvd_one (by exact_mod_cast (dvd_add_right h).mp h'), ?_⟩
+      rw [add_one_zsmul, abs_le]
+      constructor <;> linarith
+    · exact ⟨m, h, abs_le.mpr ⟨by linarith, by linarith⟩⟩
+  refine ⟨↑(m • (T / (p ^ k : ℕ))), ?_, ?_⟩
+  · rw [zsmul_eq_mul, mul_div_left_comm, mul_comm T]
+    refine addOrderOf_div_of_gcd_eq_one' (by positivity) ?_
+    exact ((hp.coprime_iff_not_dvd.mpr (by rwa [← Int.natCast_dvd])).pow_left k).symm
+  · rw [dist_eq_norm, ← coe_sub]
+    exact QuotientAddGroup.norm_mk_le_norm.trans hle
+
+/-- For any `ε > 0`, for all sufficiently large `n`,
+every point of the circle is within distance `ε` of a point of order `n`. -/
+theorem eventually_approxAddOrderOf_eq_univ {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in atTop, approxAddOrderOf 𝕊 n ε = univ := by
+  obtain ⟨M, hM⟩ := exists_nat_gt (T / ε)
+  -- If `n > M !`, then `n` is divisible by a prime power `p ^ k > M`.
+  filter_upwards [eventually_gt_atTop M !] with n hn
+  have hn₀ : n ≠ 0 := by lia
+  obtain ⟨p, k, hp, hpn, hpM⟩ : ∃ p k : ℕ, p.Prime ∧ p ^ k ∣ n ∧ ¬p ^ k ∣ M ! := by
+    have h := mt (Nat.le_of_dvd M.factorial_pos) hn.not_ge
+    rw [Nat.dvd_iff_prime_pow_dvd_dvd] at h
+    push Not at h
+    exact h
+  have hp₀ : 0 < p := hp.pos
+  have hMq : M < p ^ n.factorization p :=
+    (not_le.mp (mt (Nat.dvd_factorial (by positivity)) hpM)).trans_le <|
+      Nat.pow_le_pow_right hp₀ <| (hp.pow_dvd_iff_le_factorization hn₀).mp hpn
+  have hTq : T / (p ^ n.factorization p : ℕ) < ε := by
+    rw [div_lt_comm₀ (by positivity) hε]
+    exact hM.trans (mod_cast hMq)
+  have hq : approxAddOrderOf 𝕊 (p ^ n.factorization p) ε = univ := by
+    refine eq_univ_of_forall fun x ↦ mem_approx_add_orderOf_iff.mpr ?_
+    obtain ⟨y, hy, hxy⟩ := exists_addOrderOf_eq_prime_pow_dist_le (k := n.factorization p) hp x
+    exact ⟨y, hy, hxy.trans_lt hTq⟩
+  -- Translate by a point of order `n / p ^ k`, which is coprime to `p ^ k`.
+  have hm : 0 < n / p ^ n.factorization p := Nat.ordCompl_pos p hn₀
+  obtain ⟨a, ha⟩ : ∃ a : 𝕊, addOrderOf a = n / p ^ n.factorization p :=
+    ⟨↑(T / (n / p ^ n.factorization p : ℕ)), addOrderOf_period_div hm⟩
+  have := approxAddOrderOf.vadd_subset_of_coprime (a := a) (n := p ^ n.factorization p) ε <| by
+    rw [ha]
+    exact ((Nat.coprime_ordCompl hp hn₀).pow_left _).symm
+  rwa [hq, vadd_set_univ, ha, mul_comm, Nat.ordProj_mul_ordCompl_eq_self, univ_subset_iff] at this
+
+/-- If `δ n` is infinitely often bounded from below by a positive constant,
+then every point of the circle is well-approximable. -/
+theorem addWellApproximable_eq_univ {δ : ℕ → ℝ} {ε : ℝ} (hε : 0 < ε)
+    (hδ : ∃ᶠ n in atTop, ε ≤ δ n) : addWellApproximable 𝕊 δ = univ := by
+  refine eq_univ_of_forall fun x ↦ mem_limsup_iff_frequently_mem.mpr ?_
+  refine (hδ.and_eventually (eventually_approxAddOrderOf_eq_univ (T := T) hε)).mono ?_
+  rintro n ⟨hn, hn'⟩
+  exact thickening_mono hn _ (hn'.ge (mem_univ x))
+
+/-- *Gallagher's ergodic theorem* on Diophantine approximation. -/
+theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) :
+    EventuallyEmptyOrUniv (addWellApproximable 𝕊 δ) (ae volume) := by
   /- Sketch of proof:
 
     Let `E := addWellApproximable 𝕊 δ`. For each prime `p : ℕ`, we can partition `E` into three
     pieces `E = (A p) ∪ (B p) ∪ (C p)` where:
-      `A p = blimsup (approxAddOrderOf 𝕊 n (δ n)) atTop (fun n => 0 < n ∧ (p ∤ n))`
-      `B p = blimsup (approxAddOrderOf 𝕊 n (δ n)) atTop (fun n => 0 < n ∧ (p ∣∣ n))`
-      `C p = blimsup (approxAddOrderOf 𝕊 n (δ n)) atTop (fun n => 0 < n ∧ (p*p ∣ n))`.
+      `A p = blimsup (approxAddOrderOf 𝕊 n (δ n)) atTop (fun n => p ∤ n)`
+      `B p = blimsup (approxAddOrderOf 𝕊 n (δ n)) atTop (fun n => p ∣∣ n)`
+      `C p = blimsup (approxAddOrderOf 𝕊 n (δ n)) atTop (fun n => p*p ∣ n)`.
     In other words, `A p` is the set of points `x` for which there exist infinitely many `n` such
     that `x` is within a distance `δ n` of a point of order `n` and `p ∤ n`. Similarly for `B`, `C`.
 
@@ -213,69 +272,81 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto �
     `E`. We may therefore assume that `A p` and `B p` are almost empty for all `p`. We thus have
     `E` is almost equal to `C p` for every prime. Combining this with 3 we find that `E` is almost
     invariant under the map `y ↦ y + 1/p` for every prime `p`. The required result then follows from
-    `AddCircle.ae_empty_or_univ_of_forall_vadd_ae_eq_self`. -/
-  let : SemilatticeSup Nat.Primes := Nat.Subtype.semilatticeSup _
+    `AddCircle.ae_empty_or_univ_of_frequently_vadd_ae_eq_self`. -/
+  -- Replacing `δ` by `max δ 0` does not change the set. If `max δ 0` does not tend to zero, then
+  -- the set is the whole circle, so we may assume that `δ` tends to zero.
+  wlog hδ : Tendsto δ atTop (𝓝 0) generalizing δ
+  · by_cases hδ' : Tendsto (fun n ↦ max (δ n) 0) atTop (𝓝 0)
+    · convert this _ hδ' using 1
+      ext x
+      rw [mem_add_wellApproximable_iff, mem_add_wellApproximable_iff]
+      congr! 3 with n
+      rcases le_total (δ n) 0 with h | h
+      · simp [approxAddOrderOf, h, thickening_of_nonpos]
+      · simp only [max_eq_left h]
+    · obtain ⟨ε, hε, h⟩ : ∃ ε > 0, ∃ᶠ n in atTop, ε ≤ δ n := by
+        contrapose! hδ'
+        refine Metric.tendsto_nhds.mpr fun ε hε ↦ ?_
+        filter_upwards [hδ' ε hε] with n hn
+        simpa [abs_of_nonneg, hε] using hn
+      rw [addWellApproximable_eq_univ hε h]
+      exact eventuallyEmptyOrUniv_iff'.mpr (.inr .rfl)
   set μ : Measure 𝕊 := volume
-  set u : Nat.Primes → 𝕊 := fun p => ↑((↑(1 : ℕ) : ℝ) / ((p : ℕ) : ℝ) * T)
-  have hu₀ : ∀ p : Nat.Primes, addOrderOf (u p) = (p : ℕ) := by
-    rintro ⟨p, hp⟩; exact addOrderOf_div_of_gcd_eq_one hp.pos (gcd_one_left p)
-  have hu : Tendsto (addOrderOf ∘ u) atTop atTop := by
-    rw [(funext hu₀ : addOrderOf ∘ u = (↑))]
-    have h_mono : Monotone ((↑) : Nat.Primes → ℕ) := fun p q hpq => hpq
-    refine h_mono.tendsto_atTop_atTop fun n => ?_
-    obtain ⟨p, hp, hp'⟩ := n.exists_infinite_primes
-    exact ⟨⟨p, hp'⟩, hp⟩
+  set u : ℕ → 𝕊 := fun p => ↑(T / p)
+  have hu₀ : ∀ p : ℕ, 0 < p → addOrderOf (u p) = p := fun p => addOrderOf_period_div
+  have hu : Tendsto (addOrderOf ∘ u) atTop atTop :=
+    tendsto_id.congr' <| (eventually_gt_atTop 0).mono fun p hp => (hu₀ p hp).symm
   set E := addWellApproximable 𝕊 δ
   set X : ℕ → Set 𝕊 := fun n => approxAddOrderOf 𝕊 n (δ n)
-  set A : ℕ → Set 𝕊 := fun p => blimsup X atTop fun n => 0 < n ∧ p∤n
-  set B : ℕ → Set 𝕊 := fun p => blimsup X atTop fun n => 0 < n ∧ p∣∣n
-  set C : ℕ → Set 𝕊 := fun p => blimsup X atTop fun n => 0 < n ∧ p ^ 2 ∣ n
+  set A : ℕ → Set 𝕊 := fun p => blimsup X atTop fun n => p∤n
+  set B : ℕ → Set 𝕊 := fun p => blimsup X atTop fun n => p∣∣n
+  set C : ℕ → Set 𝕊 := fun p => blimsup X atTop fun n => p ^ 2 ∣ n
   have hA₀ : ∀ p, MeasurableSet (A p) := fun p =>
     MeasurableSet.measurableSet_blimsup fun n _ => isOpen_thickening.measurableSet
   have hB₀ : ∀ p, MeasurableSet (B p) := fun p =>
     MeasurableSet.measurableSet_blimsup fun n _ => isOpen_thickening.measurableSet
-  have hE₀ : NullMeasurableSet E μ := by
-    refine (MeasurableSet.measurableSet_blimsup fun n hn =>
-      IsOpen.measurableSet ?_).nullMeasurableSet
-    exact isOpen_thickening
+  have hE₀ : NullMeasurableSet E μ :=
+    (MeasurableSet.measurableSet_limsup fun n =>
+      isOpen_thickening.measurableSet).nullMeasurableSet
   have hE₁ : ∀ p, E = A p ∪ B p ∪ C p := by
     intro p
-    simp only [E, A, B, C, addWellApproximable, ← blimsup_or_eq_sup, ← and_or_left, sq]
+    simp only [E, A, B, C, addWellApproximable, ← blimsup_or_eq_sup, ← blimsup_true, sq]
     congr
     ext n
     tauto
-  have hE₂ : ∀ p : Nat.Primes, A p =ᵐ[μ] ∅ ∧ B p =ᵐ[μ] ∅ → E =ᵐ[μ] C p := by
-    rintro p ⟨hA, hB⟩
+  have hE₂ : ∀ p : ℕ, p.Prime → A p =ᵐ[μ] ∅ ∧ B p =ᵐ[μ] ∅ → E =ᵐ[μ] C p := by
+    rintro p - ⟨hA, hB⟩
     rw [hE₁ p]
     exact union_ae_eq_right_of_ae_eq_empty ((union_ae_eq_right_of_ae_eq_empty hA).trans hB)
-  have hA : ∀ p : Nat.Primes, A p =ᵐ[μ] ∅ ∨ A p =ᵐ[μ] univ := by
-    rintro ⟨p, hp⟩
-    let f : 𝕊 → 𝕊 := fun y => (p : ℕ) • y
+  have hA : ∀ p : ℕ, p.Prime → A p =ᵐ[μ] ∅ ∨ A p =ᵐ[μ] univ := by
+    intro p hp
+    let f : 𝕊 → 𝕊 := fun y => p • y
     suffices
-      f '' A p ⊆ blimsup (fun n => approxAddOrderOf 𝕊 n (p * δ n)) atTop fun n => 0 < n ∧ p∤n by
+      f '' A p ⊆ blimsup (fun n => approxAddOrderOf 𝕊 n (p * δ n)) atTop fun n => p∤n by
       apply (ergodic_nsmul hp.one_lt).ae_empty_or_univ_of_image_ae_le (hA₀ p).nullMeasurableSet
       apply this.eventuallySubset.congr .rfl
-      exact blimsup_thickening_mul_ae_eq μ (fun n => 0 < n ∧ p∤n) (fun n => {y | addOrderOf y = n})
+      exact blimsup_thickening_mul_ae_eq μ (fun n => p∤n) (fun n => {y | addOrderOf y = n})
         (Nat.cast_pos.mpr hp.pos) _ hδ
     refine (sSupHom.setImage f).apply_blimsup_le.trans (mono_blimsup fun n hn => ?_)
-    replace hn := Nat.coprime_comm.mp (hp.coprime_iff_not_dvd.2 hn.2)
+    replace hn := Nat.coprime_comm.mp (hp.coprime_iff_not_dvd.2 hn)
     exact approxAddOrderOf.image_nsmul_subset_of_coprime (δ n) hp.pos hn
-  have hB : ∀ p : Nat.Primes, B p =ᵐ[μ] ∅ ∨ B p =ᵐ[μ] univ := by
-    rintro ⟨p, hp⟩
-    let x := u ⟨p, hp⟩
+  have hB : ∀ p : ℕ, p.Prime → B p =ᵐ[μ] ∅ ∨ B p =ᵐ[μ] univ := by
+    intro p hp
+    let x := u p
     let f : 𝕊 → 𝕊 := fun y => p • y + x
     suffices
-      f '' B p ⊆ blimsup (fun n => approxAddOrderOf 𝕊 n (p * δ n)) atTop fun n => 0 < n ∧ p∣∣n by
+      f '' B p ⊆ blimsup (fun n => approxAddOrderOf 𝕊 n (p * δ n)) atTop fun n => p∣∣n by
       apply (ergodic_nsmul_add x hp.one_lt).ae_empty_or_univ_of_image_ae_le
         (hB₀ p).nullMeasurableSet
       apply this.eventuallySubset.congr .rfl
-      exact blimsup_thickening_mul_ae_eq μ (fun n => 0 < n ∧ p∣∣n) (fun n => {y | addOrderOf y = n})
+      exact blimsup_thickening_mul_ae_eq μ (fun n => p∣∣n) (fun n => {y | addOrderOf y = n})
         (Nat.cast_pos.mpr hp.pos) _ hδ
     refine (sSupHom.setImage f).apply_blimsup_le.trans (mono_blimsup ?_)
-    rintro n ⟨hn, h_div, h_ndiv⟩
+    rintro n ⟨h_div, h_ndiv⟩
     have h_cop : (addOrderOf x).Coprime (n / p) := by
       obtain ⟨q, rfl⟩ := h_div
-      rw [hu₀, Subtype.coe_mk, hp.coprime_iff_not_dvd, q.mul_div_cancel_left hp.pos]
+      simp only [x]
+      rw [hu₀ p hp.pos, hp.coprime_iff_not_dvd, q.mul_div_cancel_left hp.pos]
       exact fun contra => h_ndiv (mul_dvd_mul_left p contra)
     replace h_div : n / p * p = n := Nat.div_mul_cancel h_div
     have hf : f = (fun y => x + y) ∘ fun y => p • y := by
@@ -287,36 +358,36 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto �
     simp only [h_div] at this ⊢
     refine this.trans ?_
     convert approxAddOrderOf.vadd_subset_of_coprime (p * δ n) h_cop
-    rw [hu₀, Subtype.coe_mk, mul_comm p, h_div]
-  change (∀ᵐ x, x ∉ E) ∨ E ∈ ae volume
-  rw [← eventuallyEqSet_empty, ← eventuallyEqSet_univ]
-  have hC : ∀ p : Nat.Primes, u p +ᵥ C p = C p := by
-    intro p
+    rw [hu₀ p hp.pos, mul_comm p, h_div]
+  rw [eventuallyEmptyOrUniv_iff']
+  have hC : ∀ p : ℕ, p.Prime → u p +ᵥ C p = C p := by
+    intro p hp
     let e := (AddAction.toPerm (u p) : Equiv.Perm 𝕊).toOrderIsoSet
     change e (C p) = C p
-    rw [OrderIso.apply_blimsup e, ← hu₀ p]
-    exact blimsup_congr (Eventually.of_forall fun n hn =>
-      approxAddOrderOf.vadd_eq_of_mul_dvd (δ n) hn.1 hn.2)
-  by_cases! +distrib h : ∀ p : Nat.Primes, A p =ᵐ[μ] ∅ ∧ B p =ᵐ[μ] ∅
-  · replace h : ∀ p : Nat.Primes, u p +ᵥ E =ᵐ[μ] E := by
-      intro p
-      replace hE₂ : E =ᵐ[μ] C p := hE₂ p (h p)
+    rw [OrderIso.apply_blimsup e, ← hu₀ p hp.pos]
+    exact blimsup_congr ((eventually_gt_atTop 0).mono fun n hn₀ hn =>
+      approxAddOrderOf.vadd_eq_of_mul_dvd (δ n) hn₀ hn)
+  by_cases! +distrib h : ∀ p : ℕ, p.Prime → A p =ᵐ[μ] ∅ ∧ B p =ᵐ[μ] ∅
+  · replace h : ∀ p : ℕ, p.Prime → u p +ᵥ E =ᵐ[μ] E := by
+      intro p hp
+      replace hE₂ : E =ᵐ[μ] C p := hE₂ p hp (h p hp)
       have h_qmp : QuasiMeasurePreserving (-u p +ᵥ ·) μ μ :=
         (measurePreserving_vadd _ μ).quasiMeasurePreserving
       refine (h_qmp.vadd_ae_eq_of_ae_eq (u p) hE₂).trans (.trans ?_ hE₂.symm)
-      rw [hC]
-    exact ae_empty_or_univ_of_forall_vadd_ae_eq_self hE₀ h hu
+      rw [hC p hp]
+    exact ae_empty_or_univ_of_frequently_vadd_ae_eq_self hE₀
+      ((Nat.frequently_atTop_iff_infinite.mpr Nat.infinite_setOfPred_prime).mono h) hu
   · right
-    obtain ⟨p, hp⟩ := h
+    obtain ⟨p, hp, hAB⟩ := h
     rw [hE₁ p]
-    cases hp
-    · rcases hA p with _ | h; · contradiction
+    cases hAB
+    · rcases hA p hp with _ | h; · contradiction
       simp only [μ, h, union_ae_eq_univ_of_ae_eq_univ_left]
-    · rcases hB p with _ | h; · contradiction
+    · rcases hB p hp with _ | h; · contradiction
       simp only [μ, h, union_ae_eq_univ_of_ae_eq_univ_left,
         union_ae_eq_univ_of_ae_eq_univ_right]
 
-/-- A general version of **Dirichlet's approximation theorem**.
+/-- A general version of *Dirichlet's approximation theorem*.
 
 See also `AddCircle.exists_norm_nsmul_le`. -/
 lemma _root_.NormedAddCommGroup.exists_norm_nsmul_le {A : Type*}
@@ -351,7 +422,7 @@ lemma _root_.NormedAddCommGroup.exists_norm_nsmul_le {A : Type*}
   have h'' : ∀ j, (B j).Nonempty := by intro j; rwa [nonempty_closedBall]
   simpa using subsingleton_of_disjoint_isClosed_iUnion_eq_univ h'' h hB h'
 
-/-- **Dirichlet's approximation theorem**
+/-- *Dirichlet's approximation theorem*
 
 See also `Real.exists_rat_abs_sub_le_and_den_le`. -/
 lemma exists_norm_nsmul_le (ξ : 𝕊) {n : ℕ} (hn : 0 < n) :

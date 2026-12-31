@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Subobject.Lattice
 
 import Mathlib.Order.OrderIsoNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Noetherian objects
 
@@ -35,7 +32,8 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C]
 

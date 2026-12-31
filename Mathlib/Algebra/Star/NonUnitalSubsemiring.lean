@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Star.Center
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Non-unital Star Subsemirings
 
@@ -24,8 +21,6 @@ This file is heavily inspired by `Mathlib/Algebra/Star/NonUnitalSubalgebra.lean`
 @[expose] public section
 
 universe v w w'
-
-variable {A : Type v}
 
 /-- A sub star semigroup is a subset of a magma which is closed under the `star`. -/
 structure SubStarSemigroup (M : Type v) [Mul M] [Star M] : Type v
@@ -113,8 +108,6 @@ theorem copy_eq (S : NonUnitalStarSubsemiring R) (s : Set R) (hs : s = ↑S) : S
   SetLike.coe_injective hs
 
 section Center
-
-variable (R)
 
 /-- The center of a non-unital non-associative semiring `R` is the set of elements that
 commute and associate with everything in `R`, here realized as a non-unital star

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.Interval.Finset.Fin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A division-free determinant algorithm
 
@@ -144,8 +141,6 @@ theorem birdDet_eq (n k : ℕ) (A : Array R) (hn : n = k + 1) :
   exact birdDet_succ k A
 
 namespace Spec
-
-open scoped BigOperators
 
 /-- One entry of one Matrix/Fin Bird recurrence step. -/
 def stepEntry {n : ℕ} (A F : Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=

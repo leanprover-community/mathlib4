@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation and reflection of (co)limits.
 
@@ -38,8 +35,6 @@ with the above definition of "preserves limits".
 -/
 
 @[expose] public section
-
-open CategoryTheory
 
 noncomputable section
 

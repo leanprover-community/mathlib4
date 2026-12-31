@@ -11,11 +11,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import Mathlib.Topology.Algebra.Module.TransferInstance
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 
-import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The tensoriality criterion
@@ -42,7 +38,7 @@ open Bundle FiberBundle Module
 
 open scoped Topology
 
-open scoped Manifold ContDiff
+open scoped Manifold
 
 @[expose] public section
 
@@ -107,7 +103,7 @@ variable [VectorBundle 𝕜 F V] [VectorBundle 𝕜 F' V']
 
 /-- A tensorial operation on sections of a vector bundle respects zero (since it respects scalar
 multiplication). -/
-theorem zero (hΦ : TensorialAt I F Φ x) : Φ 0 = 0 := by
+theorem zero (hΦ : TensorialAt I F Φ x) : Φ 0 = 0 :=
   calc
     Φ 0 = Φ ((0 : M → 𝕜) • (0 : Π x, V x)) := by simp
     _   = 0 • Φ 0 := hΦ.smul mdifferentiableAt_const (mdifferentiable_zeroSection ..)

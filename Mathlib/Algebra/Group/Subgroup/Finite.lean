@@ -12,9 +12,6 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 
 import Mathlib.Algebra.Group.Submonoid.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subgroups
 
@@ -235,8 +232,6 @@ end Subgroup
 namespace MonoidHom
 
 variable {N : Type*} [Group N]
-
-open Subgroup
 
 @[to_additive]
 instance decidableMemRange (f : G →* N) [Fintype G] [DecidableEq N] : DecidablePred (· ∈ f.range) :=

@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Algebraize
 
 import Mathlib.Data.Set.Finite.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness conditions in commutative algebra
 
@@ -36,8 +33,6 @@ finite generation in the group theory folder.
 @[expose] public section
 
 assert_not_exists Module.Basis Ideal.radical Matrix Subalgebra
-
-open Function (Surjective)
 
 namespace Submodule
 
@@ -124,7 +119,7 @@ end Ideal
 
 section ModuleAndAlgebra
 
-variable (R A M : Type*)
+variable (R M : Type*)
 
 /-- A module over a semiring is `Module.Finite` if it is finitely generated as a module. -/
 protected class Module.Finite [Semiring R] [AddCommMonoid M] [Module R M] : Prop where
@@ -154,7 +149,7 @@ theorem iff_addGroup_fg {G : Type*} [AddCommGroup G] : Module.Finite ℤ G ↔ I
   .trans ⟨fun h ↦ h.fg_top, fun h ↦ of_fg_top h⟩
     ((fg_iff_addSubgroup_fg ⊤).trans AddSubgroup.isAddFG_top_iff)
 
-variable {R M N}
+variable {R M}
 
 /-- See also `Module.Finite.exists_fin'`. -/
 lemma exists_fin [Module.Finite R M] : ∃ (n : ℕ) (s : Fin n → M), span R (range s) = ⊤ :=

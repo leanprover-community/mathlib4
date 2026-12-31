@@ -10,9 +10,6 @@ public import Mathlib.Topology.Instances.Sign
 
 import Mathlib.Basic.Sign.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sign of a polynomial immediately to the right of a point
 
@@ -43,7 +40,8 @@ sign of a Sturm sequence changes across a root.
   derivative of `p`.
 -/
 
-open Polynomial Set Filter SignType Topology
+open Filter SignType
+open scoped Topology
 
 public noncomputable section
 

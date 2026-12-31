@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Prelax
 public import Mathlib.Tactic.CategoryTheory.ToApp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Oplax functors
 
@@ -34,7 +31,7 @@ An oplax functor `F` between bicategories `B` and `C` consists of
 
 namespace CategoryTheory
 
-open Category Bicategory
+open Category
 
 open Bicategory
 

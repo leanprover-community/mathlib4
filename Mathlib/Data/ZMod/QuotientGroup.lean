@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
 public import Mathlib.Data.ZMod.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `ZMod n` and quotient groups / rings
 
@@ -32,10 +29,10 @@ zmod, quotient group
 
 assert_not_exists Ideal TwoSidedIdeal
 
-open QuotientAddGroup Set ZMod
+open QuotientAddGroup ZMod
 open scoped IsMulCommutative
 
-variable (n : ℕ) {A : Type*} [AddGroup A]
+variable (n : ℕ)
 
 namespace Int
 

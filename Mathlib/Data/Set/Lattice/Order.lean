@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Set unions, intersections, and order
 
@@ -19,8 +16,6 @@ and the interaction of set unions with complete-lattice suprema and infima.
 -/
 
 public section
-
-open Function
 
 variable {α β : Type*} {ι : Sort*} {κ : ι → Sort*}
 

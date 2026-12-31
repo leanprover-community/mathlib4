@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.List.Perm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # List Sub-permutations
 
@@ -22,8 +19,6 @@ The notation `<+~` is used for sub-permutations.
 -/
 
 public section
-
-open Nat
 
 namespace List
 variable {α : Type*} {l l₁ l₂ : List α} {a : α}

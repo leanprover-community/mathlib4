@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.GuitartExact.Opposite
 public import Mathlib.CategoryTheory.Localization.Resolution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivability structures
 
@@ -54,7 +51,7 @@ not depend on the choice of the localization functors.
 
 ## References
 
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 public section

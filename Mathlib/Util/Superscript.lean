@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A parser for superscripts and subscripts
 
@@ -35,7 +32,7 @@ universe u
 
 namespace Mathlib.Tactic
 
-open Lean Parser PrettyPrinter Delaborator Std
+open Lean Parser PrettyPrinter Delaborator
 
 namespace Superscript
 
@@ -266,7 +263,7 @@ def superscript.formatter :=
 This is needed because the initializer below does not always run, and if it has not run then
 downstream parsers using the combinators will crash.
 
-See https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/Non-builtin.20parser.20aliases/near/365125476
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/Non-builtin.20parser.20aliases/near/365125476`
 for some context. -/
 @[term_parser]
 def superscriptTerm := leading_parser (withAnonymousAntiquot := false) superscript termParser
@@ -305,7 +302,7 @@ def subscript.formatter := Superscript.scriptParser.formatter "subscript" .subsc
 This is needed because the initializer below does not always run, and if it has not run then
 downstream parsers using the combinators will crash.
 
-See https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/Non-builtin.20parser.20aliases/near/365125476
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/Non-builtin.20parser.20aliases/near/365125476`
 for some context. -/
 @[term_parser]
 def subscriptTerm := leading_parser (withAnonymousAntiquot := false) subscript termParser

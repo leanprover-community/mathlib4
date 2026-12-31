@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The factorization axiom
 
@@ -60,8 +57,6 @@ structure MapFactorizationData {X Y : C} (f : X ⟶ Y) where
 namespace MapFactorizationData
 
 attribute [reassoc (attr := simp)] fac
-
-variable {X Y : C} (f : X ⟶ Y)
 
 /-- The opposite of a factorization. -/
 @[simps]
@@ -118,7 +113,7 @@ lemma comp_eq_top_iff : W₁.comp W₂ = ⊤ ↔ HasFactorization W₁ W₂ := b
   constructor
   · intro h
     refine ⟨fun f => ?_⟩
-    have : W₁.comp W₂ f := by simp only [h, top_apply]
+    have : W₁.comp W₂ f := by simp [h]
     exact ⟨this.some⟩
   · intro
     ext X Y f

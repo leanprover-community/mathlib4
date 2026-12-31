@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.Bialgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bialgebra structure on `SymmetricAlgebra R M`
 
@@ -24,8 +21,6 @@ public noncomputable section
 namespace SymmetricAlgebra
 
 variable (R : Type*) [CommSemiring R] (M : Type*) [AddCommMonoid M] [Module R M]
-
-open scoped TensorProduct
 
 instance instBialgebra : Bialgebra R (SymmetricAlgebra R M) :=
   .ofAlgHom

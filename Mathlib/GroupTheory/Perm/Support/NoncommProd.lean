@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.NoncommProd
 public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Support of a non-commutative product of permutations
 
@@ -20,7 +17,8 @@ permutation disjoint from every factor is disjoint from the product.
 
 public section
 
-open Equiv Finset Function
+open Finset
+open scoped Function
 
 namespace Equiv.Perm
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hitting times of paths
 
@@ -298,7 +295,7 @@ lemma hittingBtwn_end_monotone [ConditionallyCompleteLinearOrder ι]
     (f : ι → E) (A : Set E) (t₀ : ι) : Monotone (fun t₁ ↦ hittingBtwn f A t₀ t₁) := by
   intro t₁ t₂ h
   refine le_hittingBtwn ((hittingBtwn_le f A t₀ t₁).trans h) ?_
-  rintro s ⟨hs, _⟩ hA
+  rintro s ⟨hs, -⟩ hA
   exact hittingBtwn_le_of_mem hs hA
 
 lemma hittingBtwn_eq_hittingBtwn_of_exists [ConditionallyCompleteLinearOrder ι] {t₂ : ι}

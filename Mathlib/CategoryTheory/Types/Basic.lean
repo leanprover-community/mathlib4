@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Elementwise
 public import Mathlib.CategoryTheory.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category `Type`.
 
@@ -245,14 +242,11 @@ end Functor
 
 namespace FunctorToTypes
 
-variable {C : Type u} [Category.{v} C] (F G H : C ⥤ Type w) {X Y Z : C}
-variable (σ : F ⟶ G) (τ : G ⟶ H)
+variable {C : Type u} [Category.{v} C]
 
 attribute [elementwise nosimp] Functor.map_comp Functor.map_id NatTrans.comp_app
 
 attribute [elementwise (attr := simp)] eqToHom_map_comp
-
-variable {D : Type u'} [𝒟 : Category.{u'} D] (I J : D ⥤ C) (ρ : I ⟶ J) {W : D}
 
 attribute [elementwise nosimp] IsIso.hom_inv_id_map IsIso.inv_hom_id_map
   Functor.map_hom_inv' Functor.map_inv_hom'
@@ -395,8 +389,6 @@ end Equiv
 
 namespace CategoryTheory.Iso
 
-open CategoryTheory
-
 variable {X Y : Type u}
 
 /-- Any isomorphism between types gives an equivalence. -/
@@ -447,7 +439,7 @@ instance : SplitEpiCategory (Type u) where
 theorem isSplitEpi_iff_surjective {X Y : Type u} (f : X ⟶ Y) :
     IsSplitEpi f ↔ Function.Surjective f :=
   Iff.intro (fun _ => surjective_of_epi _)
-    fun hf => (by simp only [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
+    fun hf => (by simp [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
 
 theorem isSplitMono_iff_injective {X Y : Type u} [Nonempty X] (f : X ⟶ Y) :
     IsSplitMono f ↔ Function.Injective f := by

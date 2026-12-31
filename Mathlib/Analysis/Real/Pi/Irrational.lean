@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.Real.Irrational
 
 import Mathlib.Topology.Algebra.Order.Floor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Real.pi` is irrational
 
@@ -43,7 +40,7 @@ public section
 
 noncomputable section
 
-open intervalIntegral MeasureTheory.MeasureSpace Set Polynomial Real
+open intervalIntegral Set Polynomial Real
 open scoped Nat
 
 /-- The sequence of integrals used for Cartwright's proof of irrationality of `π`. -/
@@ -117,7 +114,6 @@ private lemma recursion' (n : ℕ) :
     | zero => simp [u₂']
     | succ n => ring!
   simp_rw [this, sub_mul, mul_assoc _ _ (v₂ _)]
-  have : Continuous v₂ := by fun_prop
   rw [mul_mul_mul_comm, integral_sub, mul_sub, add_sub_assoc]
   · congr 1
     simp_rw [integral_const_mul]

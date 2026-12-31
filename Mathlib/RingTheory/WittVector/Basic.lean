@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.Counit
 public import Mathlib.Algebra.MvPolynomial.Invertible
 public import Mathlib.RingTheory.WittVector.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Witt vectors
 
@@ -43,8 +40,8 @@ in this file.
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
@@ -57,9 +54,6 @@ variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
 local notation "𝕎" => WittVector p
 local notation "W_" => wittPolynomial p
-
--- type as `\bbW`
-open scoped Witt
 
 namespace WittVector
 
@@ -74,7 +68,7 @@ theorem injective (f : R → S) (hf : Injective f) : Injective (mapFun f : 𝕎 
 
 theorem surjective (f : R → S) (hf : Surjective f) : Surjective (mapFun f : 𝕎 R → 𝕎 S) := fun x =>
   ⟨mk _ fun n => Classical.choose <| hf <| x.coeff n,
-    by ext n; simp only [mapFun, coeff_mk, comp_apply, Classical.choose_spec (hf (x.coeff n))]⟩
+    by ext n; simp [mapFun, Classical.choose_spec (hf (x.coeff n))]⟩
 
 /-- Auxiliary tactic for showing that `mapFun` respects the ring operations. -/
 local macro "map_fun_tac" : tactic => `(tactic| (
@@ -158,7 +152,7 @@ section GhostFun
 @[local simp]
 theorem matrix_vecEmpty_coeff {R} [CommRing R] (i j) :
     @coeff p _ R _ (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
-  rcases i with ⟨_ | _ | _ | _ | i_val, ⟨⟩⟩
+  rcases i with ⟨- | - | - | - | i_val, ⟨⟩⟩
 
 variable (x y : WittVector p R)
 
@@ -324,7 +318,11 @@ def ghostEquiv : 𝕎 R ≃+* (ℕ → R) :=
   { (ghostMap : 𝕎 R →+* ℕ → R), ghostEquiv' p R with }
 
 @[simp]
-theorem ghostEquiv_coe : (ghostEquiv p R : 𝕎 R →+* ℕ → R) = ghostMap :=
+theorem toRingHom_ghostEquiv : (ghostEquiv p R).toRingHom = ghostMap :=
+  rfl
+
+@[deprecated toRingHom_ghostEquiv +typeChanged (since := "2026-12-10")]
+theorem ghostEquiv_coe : RingHom.ofClass (ghostEquiv p R) = ghostMap :=
   rfl
 
 theorem ghostMap.bijective_of_invertible : Function.Bijective (ghostMap : 𝕎 R → ℕ → R) :=

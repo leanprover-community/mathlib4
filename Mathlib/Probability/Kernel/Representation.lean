@@ -11,9 +11,6 @@ public import Mathlib.Probability.Kernel.Defs
 import Mathlib.Analysis.SpecialFunctions.Sigmoid
 import Mathlib.Probability.CDF
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representation of kernels
 
@@ -35,7 +32,7 @@ of the uniform measure on `[0,1]` by a deterministic map. It corresponds to Lemm
 
 public section
 
-open MeasureTheory ProbabilityTheory Set ENNReal unitInterval Filter Function
+open MeasureTheory ProbabilityTheory Set unitInterval Filter Function
 
 open scoped Topology
 

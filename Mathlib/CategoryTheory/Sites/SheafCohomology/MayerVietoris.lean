@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.Grp.Biproducts
 public import Mathlib.CategoryTheory.Sites.MayerVietorisSquare
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Mayer-Vietoris exact sequence in sheaf cohomology
 
@@ -30,7 +27,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Opposite Limits Abelian
+open Category Limits Abelian
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type v)] [HasSheafify J AddCommGrpCat.{v}]

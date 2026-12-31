@@ -8,9 +8,6 @@ module
 public import Mathlib.ModelTheory.Definability
 public import Mathlib.ModelTheory.ElementaryMaps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Elementary Substructures
 
@@ -28,13 +25,9 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-open FirstOrder
-
 namespace FirstOrder
 
 namespace Language
-
-open Structure
 
 variable {L : Language} {M : Type*} [L.Structure M]
 
@@ -201,8 +194,6 @@ def toElementarySubstructure (hA : L.MeetsDefinable A) :
 end MeetsDefinable
 
 namespace ElementarySubstructure
-
-open Set Formula
 
 /-- An elementary substructure, regarded as a subset of the ambient structure, meets definable
 sets. -/

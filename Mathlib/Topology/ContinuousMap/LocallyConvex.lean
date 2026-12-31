@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.ContinuousMap.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The space of continuous maps is a locally convex space
 
@@ -19,8 +16,6 @@ to a locally convex topological vector space is a locally convex topological vec
 -/
 
 public section
-
-open scoped Topology
 
 instance ContinuousMap.instLocallyConvexSpace {X 𝕜 E : Type*}
     [TopologicalSpace X]

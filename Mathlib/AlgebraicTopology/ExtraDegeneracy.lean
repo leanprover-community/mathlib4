@@ -12,9 +12,6 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.DeltaZeroIter
 public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Augmented simplicial objects with an extra degeneracy
 
@@ -47,16 +44,16 @@ simplicial objects in any category.
 
 ## References
 
-* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_]
-* {cite "barr-kennison-robert-2019"}[M. Barr, J. Kennison, J. and R. Robert,
-  _Contractible simplicial objects_]
+* {cite "goerss-jardine-2009"}[P. G. Goerss, J. F. Jardine, _Simplicial Homotopy Theory_]
+* {cite "barr-kennison-robert-2019"}[M. Barr, J. F. Kennison, R. Raphael, _Contractible simplicial
+  objects_]
 -/
 
 set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
 
-open CategoryTheory Category SimplicialObject.Augmented Opposite
+open CategoryTheory Category Opposite
 
 open scoped Simplicial
 
@@ -261,7 +258,7 @@ def shift {n : ℕ} {Δ : SimplexCategory} (f : ⦋n⦌ ⟶ Δ) : ⦋n + 1⦌ �
       monotone' := fun i₁ i₂ hi => by
         by_cases h₁ : i₁ = 0
         · subst h₁
-          simp only [shiftFun_zero, Fin.zero_le]
+          simp
         · have h₂ : i₂ ≠ 0 := by
             rintro rfl
             exact h₁ (le_antisymm hi (Fin.zero_le _))
@@ -398,7 +395,7 @@ namespace Augmented
 
 namespace ExtraDegeneracy
 
-open AlgebraicTopology CategoryTheory Limits
+open AlgebraicTopology
 variable {C : Type*} [Category* C]
 
 /-- The constant augmented simplicial object has an extra degeneracy. -/

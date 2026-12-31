@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.Star.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `Set.center`, `Set.centralizer` and the `star` operation -/
 
 public section
@@ -42,8 +39,6 @@ theorem Set.union_star_self_comm (hcomm : ∀ x ∈ s, ∀ y ∈ s, y * x = x * 
 
 theorem Set.star_mem_centralizer' (h : ∀ a : R, a ∈ s → star a ∈ s) (ha : a ∈ Set.centralizer s) :
     star a ∈ Set.centralizer s := fun y hy => by simpa using congr(star $((ha _ (h _ hy)).symm))
-
-open scoped Pointwise
 
 theorem Set.star_mem_centralizer (ha : a ∈ Set.centralizer (s ∪ star s)) :
     star a ∈ Set.centralizer (s ∪ star s) :=

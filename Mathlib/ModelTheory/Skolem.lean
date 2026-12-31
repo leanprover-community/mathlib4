@@ -7,9 +7,6 @@ module
 
 public import Mathlib.ModelTheory.ElementarySubstructures
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Skolem Functions and Downward Löwenheim–Skolem
 
@@ -121,7 +118,7 @@ theorem exists_small_elementarySubstructure : ∃ S : L.ElementarySubstructure M
 
 variable {M}
 
-/-- The **Downward Löwenheim–Skolem theorem** :
+/-- The *Downward Löwenheim–Skolem theorem* :
   If `s` is a set in an `L`-structure `M` and `κ` an infinite cardinal such that
   `max (#s, L.card) ≤ κ` and `κ ≤ # M`, then `M` has an elementary substructure containing `s` of
   cardinality `κ`. -/

@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.CategoryTheory.Sites.JointlySurjective
 public import Mathlib.CategoryTheory.Sites.MorphismProperty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Site defined by a morphism property
 
@@ -24,7 +21,7 @@ by jointly surjective families of morphisms satisfying `P`.
 
 universe v u
 
-open CategoryTheory MorphismProperty Limits
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 
