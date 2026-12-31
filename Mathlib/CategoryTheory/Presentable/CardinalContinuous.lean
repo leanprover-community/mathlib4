@@ -20,7 +20,7 @@ If `F : C ⥤ D` is a functor and `κ : Cardinal.{w}`, we say that
 `F` is `κ`-continuous (`F.IsCardinalContinuous κ`) if it preserves
 limits indexed by categories `J` such that `HasCardinalLT (Arrow J) κ`.
 This defines a property of objects `isCardinalContinuous C D κ` in the
-category of functors `C ⥤ D`. The corresponding fullsubcategory
+category of functors `C ⥤ D`. The corresponding full subcategory
 is denoted `CardinalContinuousFunctor C D κ`.
 We show that a functor is `ℵ₀`-continuous iff it preserves finite limits.
 
@@ -36,7 +36,7 @@ If `C` is an essentially `w`-small category, we show that the category
 `CardinalContinuousFunctor Cᵒᵖ (Type w) κ` contains representable
 presheaves and is stable under `κ`-filtered colimits. If `κ`-small
 colimits exists in `C`, we show that `κ`-continuous presheaves `Cᵒᵖ ⥤ Type w`
-and exactly the `κ`-ind objects in `C`,
+are exactly the `κ`-ind objects in `C`,
 see `Presheaf.isCardinalIndObject_eq_isCardinalContinuous`.
 
 ## References
@@ -47,7 +47,7 @@ see `Presheaf.isCardinalIndObject_eq_isCardinalContinuous`.
 
 public section
 
-universe w v v' v'' u u' u''
+universe w
 
 namespace CategoryTheory
 
@@ -57,7 +57,7 @@ namespace Functor
 
 section
 
-variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
+variable {C C' D D' : Type*} [Category* C] [Category* C'] [Category* D] [Category* D']
 
 /-- A functor `F : C ⥤ D` is `κ`-continuous if it preserves limits of shape `J`
 where `J` is any small category such that `HasCardinalLT (Arrow J) κ` holds. -/
@@ -102,7 +102,7 @@ lemma IsCardinalContinuous.of_iso {F G : C ⥤ D} (e : F ≅ G) (κ : Cardinal.{
   (isCardinalContinuous C D κ).prop_of_iso e inferInstance
 
 @[simp]
-lemma isCardinalContinuous_precomp_iff {C' : Type u''} [Category.{v''} C']
+lemma isCardinalContinuous_precomp_iff
     (G : C' ⥤ C) [G.IsEquivalence] (F : C ⥤ D) (κ : Cardinal.{w}) :
     (G ⋙ F).IsCardinalContinuous κ ↔ F.IsCardinalContinuous κ :=
   ⟨fun _ ↦ IsCardinalContinuous.of_iso
@@ -111,7 +111,7 @@ lemma isCardinalContinuous_precomp_iff {C' : Type u''} [Category.{v''} C']
     fun _ ↦ inferInstance⟩
 
 @[simp]
-lemma isCardinalContinuous_postcomp_iff {D' : Type u''} [Category.{v''} D']
+lemma isCardinalContinuous_postcomp_iff
     (F : C ⥤ D) (κ : Cardinal.{w}) (G : D ⥤ D') [G.IsEquivalence] :
     (F ⋙ G).IsCardinalContinuous κ ↔ F.IsCardinalContinuous κ :=
   ⟨fun _ ↦ IsCardinalContinuous.of_iso
@@ -120,8 +120,7 @@ lemma isCardinalContinuous_postcomp_iff {D' : Type u''} [Category.{v''} D']
     fun _ ↦ inferInstance⟩
 
 lemma isCardinalContinuous_eq_inverseImage_of_isEquivalence
-    {C' : Type u''} [Category.{v''} C'] (G : C' ⥤ C) [G.IsEquivalence]
-    (D : Type u') [Category.{v'} D] (κ : Cardinal.{w}) :
+    (G : C' ⥤ C) [G.IsEquivalence] (D : Type*) [Category* D] (κ : Cardinal.{w}) :
     isCardinalContinuous C D κ =
       (isCardinalContinuous C' D κ).inverseImage ((Functor.whiskeringLeft ..).obj G) := by
   aesop
@@ -275,7 +274,7 @@ end Small
 
 section EssentiallySmall
 
-variable {C : Type u} [Category.{v} C] [EssentiallySmall.{w} C]
+variable {C : Type*} [Category* C] [EssentiallySmall.{w} C]
   {κ : Cardinal.{w}} [Fact κ.IsRegular]
 
 instance : (isCardinalContinuous C (Type w) κ).IsClosedUnderCardinalFilteredColimits κ := by
@@ -296,7 +295,7 @@ instance : IsLocallyPresentable.{w} (CardinalContinuousFunctor C (Type w) κ) wh
   exists_cardinal := ⟨κ, inferInstance, inferInstance⟩
 
 instance : (CardinalContinuousFunctor.ι C (Type w) κ).IsRightAdjoint := by
-  let e := ((equivSmallModel.{w} Cᵒᵖ).op.symm.trans (opOpEquivalence C))
+  let e := (equivSmallModel.{w} Cᵒᵖ).op.symm.trans (opOpEquivalence C)
   let e' := e.congrLeftCardinalContinuousFunctor (Type w) κ
   let iso : e'.inverse ⋙
       CardinalContinuousFunctor.ι (SmallModel.{w} Cᵒᵖ)ᵒᵖ (Type w) κ ⋙ e.congrLeft.functor ≅
