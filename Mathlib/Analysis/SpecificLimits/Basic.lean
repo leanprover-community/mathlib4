@@ -32,7 +32,7 @@ open scoped NNReal ENNReal
 
 open scoped Topology
 
-variable {α : Type*} {β : Type*} {ι : Type*}
+variable {α : Type*}
 
 theorem NNRat.tendsto_inv_atTop_nhds_zero_nat : Tendsto (fun n : ℕ ↦ (n : ℚ≥0)⁻¹) atTop (𝓝 0) :=
   tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop

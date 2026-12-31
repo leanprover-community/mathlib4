@@ -26,7 +26,7 @@ variable {C : Type*} [Category* C]
 
 namespace CategoryTheory.Limits
 
-variable {W X Y Z : C}
+variable {X Y Z : C}
 
 /-- Two morphisms `f : X ⟶ Z` and `g : Y ⟶ Z` have a weak pullback if the diagram
 `cospan f g` has a weak limit. -/

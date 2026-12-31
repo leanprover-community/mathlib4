@@ -34,7 +34,7 @@ universe u v w z
 open Function
 
 -- Unless required to be `Type*`, all variables in this file are `Sort*`
-variable {α α₁ α₂ β β₁ β₂ γ : Sort*}
+variable {α β γ : Sort*}
 
 namespace Equiv
 
@@ -183,8 +183,6 @@ def piCurry {α} {β : α → Type*} (γ : ∀ a, β a → Type*) :
 end
 
 section prodCongr
-
-variable (e : α₁ → β₁ ≃ β₂)
 
 -- See also `Equiv.ofPreimageEquiv`.
 /-- A family of equivalences between fibers gives an equivalence between domains. -/

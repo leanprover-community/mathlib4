@@ -99,7 +99,7 @@ attribute [reassoc (attr := simp)] Bimod.one_actLeft Bimod.actRight_one Bimod.le
 
 namespace Bimod
 
-variable {A B : Mon C} (M : Bimod A B)
+variable {A B : Mon C}
 
 /-- A morphism of bimodule objects. -/
 @[ext]

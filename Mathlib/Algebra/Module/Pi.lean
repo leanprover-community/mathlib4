@@ -73,7 +73,7 @@ end Pi
 
 namespace LinearMap
 
-variable {R M M₂ M₃ ι ι' : Type*}
+variable {R M₂ M₃ ι : Type*}
 variable [Semiring R] [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid M₃] [Module R M₃]
   {φ : ι → Type*} [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)]
 

@@ -144,7 +144,7 @@ end ConditionallyCompletePartialOrderSup
 
 section ConditionallyCompletePartialOrder
 
-variable [ConditionallyCompletePartialOrder α] {s : Set α} {a : α}
+variable [ConditionallyCompletePartialOrder α] {s : Set α}
 
 protected theorem DirectedOn.subset_Icc_csInf_csSup (hdb : DirectedOn (· ≥ ·) s)
     (hda : DirectedOn (· ≤ ·) s) (hb : BddBelow s) (ha : BddAbove s) :

@@ -65,7 +65,7 @@ instance : NormedAddTorsor (V × W) (P × Q) where
 
 section
 
-variable (V W)
+variable (V)
 
 /-- The distance equals the norm of subtracting two points. In this
 lemma, it is necessary to have `V` as an explicit argument; otherwise

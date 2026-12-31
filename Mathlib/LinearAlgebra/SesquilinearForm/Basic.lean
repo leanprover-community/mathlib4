@@ -39,7 +39,7 @@ Sesquilinear form, Sesquilinear map
 
 open Module
 
-variable {R R₁ R₂ R₃ M M₁ M₂ M₃ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K K₁ K₂ V V₁ V₂ n : Type*}
+variable {R R₁ R₂ M M₁ M₂ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K K₁ V V₁ n : Type*}
 
 namespace LinearMap
 
@@ -48,9 +48,9 @@ namespace LinearMap
 section CommRing
 
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
-variable [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁] [CommSemiring R₂]
-  [AddCommMonoid M₂] [Module R₂ M₂] [AddCommMonoid M] [Module R M]
-  {I₁ : R₁ →+* R} {I₂ : R₂ →+* R} {I₁' : R₁ →+* R}
+variable [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁]
+  [AddCommMonoid M] [Module R M]
+  {I₁ : R₁ →+* R} {I₁' : R₁ →+* R}
 
 open scoped Function in -- required for scoped `on` notation
 /-- A set of vectors `v` is orthogonal with respect to some bilinear map `B` if and only
@@ -72,8 +72,7 @@ end CommRing
 section Field
 
 variable [Field K] [AddCommGroup V] [Module K V] [Field K₁] [AddCommGroup V₁] [Module K₁ V₁]
-  [Field K₂] [AddCommGroup V₂] [Module K₂ V₂]
-  {I₁ : K₁ →+* K} {I₂ : K₂ →+* K} {I₁' : K₁ →+* K}
+  {I₁ : K₁ →+* K} {I₁' : K₁ →+* K}
 
 /-- A set of orthogonal vectors `v` with respect to some sesquilinear map `B` is linearly
   independent if for all `i`, `B (v i) (v i) ≠ 0`. -/
@@ -280,7 +279,7 @@ end CommSemiring
 
 section Semiring
 
-variable [CommRing R] [AddCommGroup M] [Module R M] [CommSemiring R₁] [AddCommMonoid M₁]
+variable [CommRing R] [CommSemiring R₁] [AddCommMonoid M₁]
   [Module R₁ M₁] {I : R₁ →+* R}
 
 theorem isAlt_iff_eq_neg_flip [NoZeroDivisors R] [CharZero R] {B : M₁ →ₛₗ[I] M₁ →ₛₗ[I] R} :
@@ -418,7 +417,7 @@ bi-invariant with respect to `f`. -/
 def IsOrthogonal : Prop :=
   ∀ x y, B (f x) (f y) = B x y
 
-variable {B f}
+variable {B}
 
 @[simp]
 lemma _root_.LinearEquiv.isAdjointPair_symm_iff {f : M ≃ M} :

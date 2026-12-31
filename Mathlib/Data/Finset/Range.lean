@@ -33,8 +33,6 @@ assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice IsOrderedMo
 
 universe u
 
-variable {α : Type*}
-
 namespace Finset
 
 open Multiset

@@ -28,7 +28,7 @@ namespace AlgebraicGeometry
 
 universe u
 
-variable {K : Type u} [Field K] {X : Scheme.{u}}
+variable {K : Type u} [Field K]
 
 open CartesianMonoidalCategory MonObj
 open scoped MonoidalCategory
