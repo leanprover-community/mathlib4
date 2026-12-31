@@ -8,11 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monoid.Associated
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 
-import Mathlib.Algebra.GroupWithZero.Associated
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order on associates of a monoid with zero
 
@@ -27,7 +22,7 @@ assert_not_exists Multiset Ring
 variable {M : Type*}
 
 namespace Associates
-variable [CommMonoidWithZero M] {p a b c d : Associates M}
+variable [CommMonoidWithZero M] {p a b : Associates M}
 
 instance instOrderTop : OrderTop (Associates M) where
   top := 0

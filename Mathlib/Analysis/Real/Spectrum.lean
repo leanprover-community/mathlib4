@@ -10,9 +10,6 @@ public import Mathlib.Topology.Instances.NNReal.Lemmas
 
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some lemmas on the spectrum and quasispectrum of elements and positivity
 -/
@@ -60,7 +57,7 @@ end SpectrumRestricts
 
 namespace QuasispectrumRestricts
 
-open NNReal
+open scoped NNReal
 local notation "σₙ" => quasispectrum
 
 variable {A : Type*} [NonUnitalRing A]

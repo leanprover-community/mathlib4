@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolutely monotone functions
 
@@ -49,10 +46,9 @@ iterated derivative within `s` nonnegative.
 
 public section
 
-open Set
 open scoped ContDiff
 
-/-- A function `f : ℝ → ℝ` is **absolutely monotone on a set `s`** if, heuristically, all
+/-- A function `f : ℝ → ℝ` is *absolutely monotone on a set `s`* if, heuristically, all
 iterated derivatives of `f` on `s` are nonnegative. For technical reasons related to unique
 differentiability, the precise definition is phrased as the existence of a Taylor series for
 `f` on `s` whose `n`th term, evaluated at the all-ones tuple, is nonnegative for every `n` and
@@ -69,7 +65,7 @@ variable {f g : ℝ → ℝ} {s : Set ℝ}
 
 /-- An absolutely monotone function on `s` is `C^∞` on `s`. -/
 theorem contDiffOn (hf : AbsolutelyMonotoneOn f s) : ContDiffOn ℝ ∞ f s := by
-  obtain ⟨_, hp, _⟩ := hf
+  obtain ⟨_, hp, -⟩ := hf
   exact hp.contDiffOn
 
 /-- A globally `C^∞` function whose iterated derivatives are nonnegative on `s` is absolutely
@@ -108,7 +104,7 @@ theorem add (hf : AbsolutelyMonotoneOn f s) (hg : AbsolutelyMonotoneOn g s) :
   obtain ⟨q, hq, hq_nn⟩ := hg
   refine ⟨p + q, hp.add hq, fun n x hx => ?_⟩
   simp only [Pi.add_apply, FormalMultilinearSeries.add_apply, add_apply]
-  exact add_nonneg (hp_nn n hx) (hq_nn n hx)
+  positivity [hp_nn n hx, hq_nn n hx]
 
 /-- A nonnegative scalar multiple of an absolutely monotone function is absolutely monotone. -/
 theorem smul {c : ℝ} (hf : AbsolutelyMonotoneOn f s) (hc : 0 ≤ c) :
@@ -120,6 +116,6 @@ theorem smul {c : ℝ} (hf : AbsolutelyMonotoneOn f s) (hc : 0 ≤ c) :
   refine ⟨_, hcomp ▸ hp.continuousLinearMap_comp T, fun n x hx => ?_⟩
   simp only [ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply, hT,
     smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
-  exact mul_nonneg hc (hp_nn n hx)
+  positivity [hp_nn n hx]
 
 end AbsolutelyMonotoneOn

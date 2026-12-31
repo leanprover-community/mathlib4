@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits in the category of indexed families of objects.
 
@@ -21,8 +18,6 @@ Given a functor `F : J ⥤ Π i, C i` into a category of indexed families,
 -/
 
 @[expose] public section
-
-open CategoryTheory
 
 open CategoryTheory.Limits
 

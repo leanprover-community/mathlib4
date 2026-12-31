@@ -24,7 +24,7 @@ and contains basic properties about them.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/hadamard_product_(matrices)>
+* {url}`https://en.wikipedia.org/wiki/hadamard_product_(matrices)`
 
 ## Tags
 
@@ -186,7 +186,7 @@ end single
 section trace
 
 variable [Fintype m] [Fintype n]
-variable (R) [NonUnitalSemiring α]
+variable [NonUnitalSemiring α]
 
 theorem sum_hadamard_eq : (∑ i : m, ∑ j : n, (A ⊙ B) i j) = trace (A * Bᵀ) :=
   rfl

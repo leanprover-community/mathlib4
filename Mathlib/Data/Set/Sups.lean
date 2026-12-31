@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.SupClosed
 public import Mathlib.Order.UpperLower.Closure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Set family operations
 
@@ -34,8 +31,6 @@ We define the following notation in scope `SetFamily`:
 -/
 
 @[expose] public section
-
-open Function
 
 variable {F α β : Type*}
 
@@ -70,7 +65,7 @@ protected def hasSups : HasSups (Set α) :=
 
 scoped[SetFamily] attribute [instance] Set.hasSups
 
-open SetFamily
+open scoped SetFamily
 
 variable {s s₁ s₂ t t₁ t₂ u} {a b c : α}
 
@@ -200,7 +195,7 @@ protected def hasInfs : HasInfs (Set α) :=
 
 scoped[SetFamily] attribute [instance] Set.hasInfs
 
-open SetFamily
+open scoped SetFamily
 
 variable {s s₁ s₂ t t₁ t₂ u} {a b c : α}
 
@@ -325,7 +320,7 @@ theorem infs_eq_inter {s t : Set α} (hs : IsLowerSet s) (ht : IsLowerSet t) : s
 
 end Infs
 
-open SetFamily
+open scoped SetFamily
 
 section DistribLattice
 
@@ -350,7 +345,7 @@ theorem isLowerSet_powerset (s : Set α) : IsLowerSet (𝒫 s) := fun _t _u htu 
 
 end Set
 
-open SetFamily
+open scoped SetFamily
 
 @[simp]
 theorem upperClosure_sups [SemilatticeSup α] (s t : Set α) :
@@ -359,7 +354,7 @@ theorem upperClosure_sups [SemilatticeSup α] (s t : Set α) :
   simp only [SetLike.mem_coe, mem_upperClosure, Set.mem_sups,
     UpperSet.coe_sup, Set.mem_inter_iff]
   constructor
-  · rintro ⟨_, ⟨b, hb, c, hc, rfl⟩, ha⟩
+  · rintro ⟨-, ⟨b, hb, c, hc, rfl⟩, ha⟩
     exact ⟨⟨b, hb, le_sup_left.trans ha⟩, c, hc, le_sup_right.trans ha⟩
   · rintro ⟨⟨b, hb, hab⟩, c, hc, hac⟩
     exact ⟨_, ⟨b, hb, c, hc, rfl⟩, sup_le hab hac⟩
@@ -370,7 +365,7 @@ theorem lowerClosure_infs [SemilatticeInf α] (s t : Set α) :
   ext a
   simp only [SetLike.mem_coe, mem_lowerClosure, Set.mem_infs]
   constructor
-  · rintro ⟨_, ⟨b, hb, c, hc, rfl⟩, ha⟩
+  · rintro ⟨-, ⟨b, hb, c, hc, rfl⟩, ha⟩
     exact ⟨⟨b, hb, ha.trans inf_le_left⟩, c, hc, ha.trans inf_le_right⟩
   · rintro ⟨⟨b, hb, hab⟩, c, hc, hac⟩
     exact ⟨_, ⟨b, hb, c, hc, rfl⟩, le_inf hab hac⟩

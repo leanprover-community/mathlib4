@@ -9,9 +9,6 @@ public import Mathlib.Data.Rat.Cast.Lemmas
 
 import Mathlib.Data.Rat.Cast.CharZero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scientific notation for characteristic-zero fields
 
@@ -24,7 +21,6 @@ to make this more general, but it's not needed at present.
 
 public section
 
-set_option backward.isDefEq.respectTransparency false in
 open Lean.Grind in
 instance {K : Type*} [_root_.Field K] [CharZero K] : LawfulOfScientific K where
   ofScientific_def {m s e} := by

@@ -9,9 +9,6 @@ public import Mathlib.Topology.Separation.Basic
 
 import Mathlib.Order.Interval.Set.Monotone
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology on the set of filters on a type
 
@@ -35,9 +32,9 @@ filter, topological space
 
 public section
 
-open Set Filter TopologicalSpace
+open Set TopologicalSpace
 
-open Filter Topology
+open Topology
 
 variable {ι : Sort*} {α β X Y : Type*}
 
@@ -60,7 +57,7 @@ theorem isOpen_setOfPred_mem {s : Set α} : IsOpen { l : Filter α | s ∈ l } :
 theorem isTopologicalBasis_Iic_principal :
     IsTopologicalBasis (range (Iic ∘ 𝓟 : Set α → Set (Filter α))) :=
   { exists_subset_inter := by
-      rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ l hl
+      rintro - ⟨s, rfl⟩ - ⟨t, rfl⟩ l hl
       exact ⟨Iic (𝓟 s) ∩ Iic (𝓟 t), ⟨s ∩ t, by simp⟩, hl, Subset.rfl⟩
     sUnion_eq := sUnion_eq_univ_iff.2 fun _ => ⟨Iic ⊤, ⟨univ, congr(Iic $principal_univ)⟩,
       mem_Iic.2 le_top⟩
@@ -209,8 +206,8 @@ protected nonrec theorem ContinuousWithinAt.nhds (h : ContinuousWithinAt f s x) 
 protected nonrec theorem ContinuousAt.nhds (h : ContinuousAt f x) : ContinuousAt (𝓝 ∘ f) x :=
   h.nhds
 
-protected nonrec theorem ContinuousOn.nhds (h : ContinuousOn f s) : ContinuousOn (𝓝 ∘ f) s :=
+protected theorem ContinuousOn.nhds (h : ContinuousOn f s) : ContinuousOn (𝓝 ∘ f) s :=
   fun x hx => (h x hx).nhds
 
-protected nonrec theorem Continuous.nhds (h : Continuous f) : Continuous (𝓝 ∘ f) :=
+protected theorem Continuous.nhds (h : Continuous f) : Continuous (𝓝 ∘ f) :=
   Filter.continuous_nhds.comp h

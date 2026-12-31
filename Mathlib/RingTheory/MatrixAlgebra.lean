@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra isomorphisms between tensor products and matrices
 
@@ -228,7 +225,6 @@ theorem matrixEquivTensor_apply_symm (a : A) (M : Matrix n n R) :
   rfl
 
 namespace Matrix
-open scoped Kronecker
 
 variable (m) (S B)
 variable [CommSemiring S] [Algebra R S] [Algebra S A] [IsScalarTower R S A]

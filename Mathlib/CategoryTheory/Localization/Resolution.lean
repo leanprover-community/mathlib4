@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 
 import Mathlib.CategoryTheory.Comma.CatCommSq
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Resolutions for a morphism of localizers
 
@@ -37,7 +34,7 @@ Similar definitions are done for left resolutions.
 
 ## References
 
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

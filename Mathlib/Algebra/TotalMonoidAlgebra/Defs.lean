@@ -15,7 +15,7 @@ public import Mathlib.Algebra.Order.Antidiag.Prod
 This file mirrors the construction in `MonoidAlgebra/Defs.lean`, but drops the
 finiteness condition on the support of the elements. In the literature,
 this construction is called the "large algebra of a monoid" or "total algebra"
-(see https://en.wikipedia.org/wiki/Total_algebra). When the underlying monoid is
+(see {url}`https://en.wikipedia.org/wiki/Total_algebra`). When the underlying monoid is
 finitely supported functions valued in `ℕ`, this construction corresponds to
 the multivariate formal power series in the large sense, where arbitrary infinite sums of
 monomials are permitted.
@@ -103,7 +103,7 @@ end Notation
 
 section Semiring
 
-variable [Semiring R] {x y : R⟦M⟧} {r r₁ r₂ : R} {m m' m₁ m₂ m₁' m₂' : M}
+variable [Semiring R] {x y : R⟦M⟧} {r r₁ r₂ : R} {m m' m₁ m₂ : M}
 
 @[to_additive] lemma coeff_ofCoeff (x : M → R) : (ofCoeff x).coeff = x := rfl
 @[to_additive] lemma ofCoeff_coeff (x : R⟦M⟧) : ofCoeff x.coeff = x := rfl
@@ -679,8 +679,6 @@ end Curry
 end Semiring
 
 section CommSemiring
-
-open Finset
 
 variable [CommSemiring R]
 

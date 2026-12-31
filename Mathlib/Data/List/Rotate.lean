@@ -11,9 +11,6 @@ public import Mathlib.Data.Quot
 
 import Mathlib.Data.List.Nodup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # List rotation
 
@@ -35,7 +32,7 @@ universe u
 
 variable {α : Type u}
 
-open Nat Function
+open Nat
 
 namespace List
 
@@ -653,7 +650,7 @@ protected theorem IsRotated.cyclicPermutations {l l' : List α} (h : l ~r l') :
 @[simp]
 theorem isRotated_cyclicPermutations_iff {l l' : List α} :
     l.cyclicPermutations ~r l'.cyclicPermutations ↔ l ~r l' := by
-  simp only [IsRotated, ← cyclicPermutations_rotate, cyclicPermutations_inj]
+  simp [IsRotated, ← cyclicPermutations_rotate]
 
 section Decidable
 

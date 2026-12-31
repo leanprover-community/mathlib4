@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of finite (co)limits.
 
@@ -28,8 +25,6 @@ involved are abelian, or more generally, finitely (co)complete.
 
 public section
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
@@ -38,7 +33,6 @@ universe u w w₂ v₁ v₂ v₃ u₁ u₂ u₃
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable {E : Type u₃} [Category.{v₃} E]
-variable {J : Type w} [SmallCategory J]
 
 /-- A functor is said to preserve finite limits, if it preserves all limits of shape `J`,
 where `J : Type` is a finite category.

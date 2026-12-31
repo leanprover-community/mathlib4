@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Base change of a free module
 
 * `IsBaseChange.basis` : the natural basis of the base change of a module with a basis
@@ -74,8 +71,6 @@ end IsBaseChange
 section underring
 
 namespace IsBaseChange
-
-open TensorProduct
 
 variable {R : Type*} [CommSemiring R]
   {V : Type*} [AddCommMonoid V] [Module R V]

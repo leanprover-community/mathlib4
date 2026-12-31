@@ -19,7 +19,7 @@ define the Λ² sieve and prove that Λ² sieves are upper bound sieves. We then
 term of the Λ² sieve.
 
 We mostly follow the treatment outlined by Heath-Brown in the notes to an old graduate course. One
-minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(n)}{n}$.
+minor notational difference is that we write $`\nu(n)` in place of $`\frac{\omega(n)}{n}`.
 
 ## Main statements
 
@@ -30,8 +30,8 @@ minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(
 
 ## References
 
-* [Heath-Brown, _Lectures on sieves_][heathbrown2002lecturessieves]
-* [Koukoulopoulos, _The Distribution of Prime Numbers_][MR3971232]
+* {cite "heathbrown2002lecturessieves"}[D. R. Heath-Brown, _Lectures on sieves_]
+* {cite "MR3971232"}[D. Koukoulopoulos, _The Distribution of Prime Numbers_]
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ noncomputable section
 
 open scoped ArithmeticFunction.Moebius
 
-open Finset Real Nat ArithmeticFunction
+open Finset Nat
 
 /--
 We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
@@ -88,7 +88,7 @@ attribute [arith_mult] BoundingSieve.nu_mult
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `BoundingSieve.weights`. -/
 @[positivity BoundingSieve.weights _ _]
@@ -103,7 +103,6 @@ meta def evalBoundingSieveWeights : PositivityExt where eval {u α} _zα pα? e 
 end Mathlib.Meta.Positivity
 
 namespace BoundingSieve
-open SelbergSieve
 
 theorem one_le_y {s : SelbergSieve} : 1 ≤ s.level := s.one_le_level
 
@@ -122,14 +121,14 @@ theorem squarefree_of_mem_divisors_prodPrimes {d : ℕ} (hd : d ∈ divisors s.p
   simp only [Nat.mem_divisors] at hd
   exact Squarefree.squarefree_of_dvd hd.left s.prodPrimes_squarefree
 
-/-! Lemmas about $\nu$. -/
+/-! Lemmas about $`\nu`. -/
 
 theorem prod_primeFactors_nu {d : ℕ} (hd : d ∣ s.prodPrimes) :
     ∏ p ∈ d.primeFactors, s.nu p = s.nu d := by
   rw [← s.nu_mult.map_prod_of_subset_primeFactors _ _ subset_rfl,
     Nat.prod_primeFactors_of_squarefree <| Squarefree.squarefree_of_dvd hd s.prodPrimes_squarefree]
 
-theorem nu_pos_of_dvd_prodPrimes {d : ℕ} (hd : d ∣ s.prodPrimes) : 0 < s.nu d := by
+theorem nu_pos_of_dvd_prodPrimes {d : ℕ} (hd : d ∣ s.prodPrimes) : 0 < s.nu d :=
   calc
     0 < ∏ p ∈ d.primeFactors, s.nu p := by
       apply prod_pos
@@ -156,7 +155,7 @@ theorem nu_lt_one_of_dvd_prodPrimes {d : ℕ} (hdP : d ∣ s.prodPrimes) (hd_ne_
         apply s.nu_pos_of_prime p hp.1 (hp.2.1.trans hdP)
       · intro p hpd; rw [mem_primeFactors_of_ne_zero hd_sq.ne_zero] at hpd
         apply s.nu_lt_one_of_prime p hpd.left (hpd.2.trans hdP)
-      · simp only [nonempty_primeFactors, show 1 < d by lia]
+      · simp [show 1 < d by lia]
     _ = 1 := by
       simp
 
@@ -164,7 +163,7 @@ theorem nu_lt_one_of_dvd_prodPrimes {d : ℕ} (hdP : d ∣ s.prodPrimes) (hd_ne_
 @[simp]
 def multSum (d : ℕ) : ℝ := ∑ n ∈ s.support, if d ∣ n then s.weights n else 0
 
-/-- The remainder term in the approximation A_d = ν (d) X + R_d. This is the degree to which `nu`
+/-- The remainder term in the approximation `A_d = ν (d) X + R_d`. This is the degree to which `nu`
   fails to approximate the proportion of the weight that is a multiple of `d`. -/
 @[simp]
 def rem (d : ℕ) : ℝ := s.multSum d - s.nu d * s.totalMass
@@ -188,8 +187,8 @@ theorem siftedSum_eq_sum_support_mul_ite :
   simp_rw [mul_ite, mul_one, mul_zero]
 
 omit s in
-/-- A sequence of coefficients $\mu^{+}$ is upper Moebius if $\mu * \zeta ≤ \mu^{+} * \zeta$. These
-  coefficients then yield an upper bound on the sifted sum. -/
+/-- A sequence of coefficients $`\mu^{+}` is upper Moebius if $`\mu * \zeta ≤ \mu^{+} * \zeta`.
+  These coefficients then yield an upper bound on the sifted sum. -/
 def IsUpperMoebius (muPlus : ℕ → ℝ) : Prop :=
   ∀ n : ℕ, (if n = 1 then 1 else 0) ≤ ∑ d ∈ n.divisors, muPlus d
 
@@ -274,7 +273,7 @@ variable {s : BoundingSieve}
 
 /-- These are the terms that appear in the sum `S` in the main term of the fundamental theorem.
 
-$$S = \sum_{l \mid P, l \le \sqrt{y}} g(l)$$ -/
+$$`S = \sum_{l \mid P, l \le \sqrt{y}} g(l)` -/
 def selbergTerms : ArithmeticFunction ℝ :=
   s.nu.pmul (.prodPrimeFactors fun p ↦  (1 - s.nu p)⁻¹)
 

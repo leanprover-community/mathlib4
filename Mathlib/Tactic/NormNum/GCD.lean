@@ -9,9 +9,6 @@ public meta import Mathlib.Data.Int.GCD
 public import Mathlib.Algebra.Ring.Divisibility.Basic
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `norm_num` extensions for GCD-adjacent functions
 
 This module defines some `norm_num` extensions for functions such as
@@ -77,7 +74,8 @@ theorem int_lcm_helper {x y : ℤ} {x' y' d : ℕ}
     (hx : x.natAbs = x') (hy : y.natAbs = y') (h : Nat.lcm x' y' = d) :
     Int.lcm x y = d := by subst_vars; rw [Int.lcm_def]
 
-open Qq Lean Elab.Tactic Mathlib.Meta.NormNum
+open Lean
+open scoped Qq
 
 theorem isNat_gcd : {x y nx ny z : ℕ} →
     IsNat x nx → IsNat y ny → Nat.gcd nx ny = z → IsNat (Nat.gcd x y) z

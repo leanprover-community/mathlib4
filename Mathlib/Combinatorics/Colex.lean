@@ -22,7 +22,7 @@ The colex ordering likes to avoid large values: If the biggest element of `t` is
 elements of `s`, then `s < t`.
 
 In the special case of `ℕ`, it can be thought of as the "binary" ordering. That is, order `s` based
-on $∑_{i ∈ s} 2^i$. It's defined here on `Finset α` for any linear order `α`.
+on $`∑_{i ∈ s} 2^i`. It's defined here on `Finset α` for any linear order `α`.
 
 In the context of the Kruskal-Katona theorem, we are interested in how colex behaves for sets of a
 fixed size. For example, for size 3, the colex order on ℕ starts
@@ -54,7 +54,7 @@ Related files are:
 
 ## References
 
-* https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf
+* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
 
 ## Tags
 
@@ -63,17 +63,13 @@ colex, colexicographic, binary
 
 @[expose] public section
 
-open Function
-
 variable {α β : Type*}
 
 namespace Finset
 
-open Colex
-
 namespace Colex
 section PartialOrder
-variable [PartialOrder α] [PartialOrder β] {f : α → β} {𝒜 𝒜₁ 𝒜₂ : Finset (Finset α)}
+variable [PartialOrder α]
   {s t u : Finset α} {a b : α}
 
 instance instLE : LE (Colex (Finset α)) where
@@ -263,7 +259,7 @@ lemma erase_lt_erase (ha : a ∈ s) (hb : b ∈ s) :
 end PartialOrder
 
 variable [LinearOrder α] [LinearOrder β] {f : α → β} {𝒜 𝒜₁ 𝒜₂ : Finset (Finset α)}
-  {s t u : Finset α} {a b : α} {r : ℕ}
+  {s t : Finset α} {a : α} {r : ℕ}
 
 instance instLinearOrder : LinearOrder (Colex (Finset α)) where
   le_total s t := by

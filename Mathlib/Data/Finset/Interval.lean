@@ -10,9 +10,6 @@ public import Mathlib.Order.Interval.Finset.Basic
 
 import Mathlib.Data.Finset.Grade
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intervals of finsets as finsets
 
@@ -115,7 +112,7 @@ theorem card_Iio_finset : (Iio s).card = 2 ^ s.card - 1 := by
 
 end Decidable
 
-variable [Preorder β] {s t : Finset α} {f : Finset α → β}
+variable [Preorder β] {f : Finset α → β}
 
 section Cons
 

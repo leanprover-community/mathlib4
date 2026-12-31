@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Filter.Map
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kernel of a filter
 
@@ -26,7 +23,7 @@ open Function Set
 
 namespace Filter
 
-variable {ι : Sort*} {α β : Type*} {f g : Filter α} {s : Set α} {a : α}
+variable {ι : Sort*} {α β : Type*} {f : Filter α} {s : Set α} {a : α}
 
 lemma ker_def (f : Filter α) : f.ker = ⋂ s ∈ f, s := sInter_eq_biInter
 

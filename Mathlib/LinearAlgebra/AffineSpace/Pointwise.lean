@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Pointwise instances on `AffineSubspace`s
 
 This file provides the additive action `AffineSubspace.pointwiseAddAction` in the
@@ -18,7 +15,7 @@ This file provides the additive action `AffineSubspace.pointwiseAddAction` in th
 
 @[expose] public section
 
-open Pointwise
+open scoped Pointwise
 
 open scoped Affine
 
@@ -88,7 +85,7 @@ theorem map_pointwise_vadd (f : P₁ →ᵃ[k] P₂) (v : V₁) (s : AffineSubsp
   exact f.map_vadd _ _
 
 section SMul
-variable [DistribSMul M V] [SMulCommClass M k V] {a : M} {s : AffineSubspace k V}
+variable [DistribSMul M V] [SMulCommClass M k V] {s : AffineSubspace k V}
   {p : V}
 
 /--

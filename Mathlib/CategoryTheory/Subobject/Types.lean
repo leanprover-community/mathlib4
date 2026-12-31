@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.WellPowered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Type u` is well-powered
 
@@ -29,8 +26,6 @@ but it remains to be seen whether this just pushes lumps around in the carpet.
 universe u
 
 open CategoryTheory ConcreteCategory
-
-open CategoryTheory.Subobject
 
 theorem subtypeVal_mono {α : Type u} (s : Set α) : Mono (↾(Subtype.val : s → α)) :=
   (mono_iff_injective _).mpr Subtype.val_injective

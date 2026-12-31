@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free groupoid on a quiver
 
@@ -34,8 +31,6 @@ and finally quotienting by the reducibility relation.
 -/
 
 @[expose] public section
-
-open Set Function
 
 namespace Quiver
 
@@ -66,14 +61,12 @@ protected def FreeGroupoid (V) [Q : Quiver V] :=
 
 namespace FreeGroupoid
 
-open Quiver
-
 instance {V} [Quiver V] [Nonempty V] : Nonempty (Quiver.FreeGroupoid V) := by
   inhabit V; exact ⟨⟨@default V _⟩⟩
 
 theorem congr_reverse {X Y : Paths <| Quiver.Symmetrify V} (p q : X ⟶ Y) :
     HomRel.CompClosure redStep p q → HomRel.CompClosure redStep p.reverse q.reverse := by
-  rintro ⟨_, _, XW, _, _, WY, _, _, f⟩
+  rintro ⟨-, -, XW, -, -, WY, -, -, f⟩
   have : HomRel.CompClosure redStep (WY.reverse ≫ 𝟙 _ ≫ XW.reverse)
       (WY.reverse ≫ (f.toPath ≫ (Quiver.reverse f).toPath) ≫ XW.reverse) := by
     constructor

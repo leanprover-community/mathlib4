@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 
 import Mathlib.RingTheory.Flat.Localization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of faithfully flat algebras
 
@@ -46,7 +43,8 @@ universe u v
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
-open TensorProduct LinearMap
+open LinearMap
+open scoped TensorProduct
 
 /-- If `A →+* B` is flat and surjective on prime spectra, `B` is a faithfully flat `A`-algebra. -/
 lemma Module.FaithfullyFlat.of_comap_surjective [Flat A B]

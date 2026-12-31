@@ -16,7 +16,7 @@ import Batteries.Data.List.Count
 # Prime factorizations
 
 `n.factorization` is the finitely supported function `ℕ →₀ ℕ`
-mapping each prime factor of `n` to its multiplicity in `n`.  For example, since 2000 = 2^4 * 5^3,
+mapping each prime factor of `n` to its multiplicity in `n`.  For example, since `2000 = 2^4 * 5^3`,
 
 * `factorization 2000 2` is 4
 * `factorization 2000 5` is 3
@@ -25,9 +25,9 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
 ## TODO
 
 * As discussed in this Zulip thread:
-  https://leanprover.zulipchat.com/#narrow/stream/217875/topic/Multiplicity.20in.20the.20naturals
+  {url}`https://leanprover.zulipchat.com/#narrow/stream/217875/topic/Multiplicity.20in.20the.20naturals`
   We have lots of disparate ways of talking about the multiplicity of a prime
-  in a natural number, including `factors.count`, `padicValNat`, `multiplicity`,
+  in a natural number, including `factors.count`, `multiplicity`,
   and the material in `Data/PNat/Factors`.  Move some of this material to this file,
   prove results about the relationships between these definitions,
   and (where appropriate) choose a uniform canonical way of expressing these ideas.
@@ -42,7 +42,6 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
 open Nat Finset List Finsupp
 
 namespace Nat
-variable {a b n p : ℕ}
 
 /-- `n.factorization` is the finitely supported function `ℕ →₀ ℕ`
 mapping each prime factor of `n` to its multiplicity in `n`. -/
@@ -92,7 +91,7 @@ theorem multiplicity_eq_factorization {n p : ℕ} (pp : p.Prime) :
     multiplicity p n = n.factorization p := by
   rw [factorization_def n pp]
 
-/-! ### Basic facts about factorization -/
+/-! ## Basic facts about factorization -/
 
 @[simp]
 theorem prod_factorization_pow_eq_self {n : ℕ} (hn : n ≠ 0) : n.factorization.prod (· ^ ·) = n := by
@@ -224,7 +223,7 @@ end Int
 /-! ## Lemmas about factorizations of primes and prime powers -/
 
 namespace Nat
-variable {a b m n p : ℕ}
+variable {a b n : ℕ}
 
 /-- The only prime factor of prime `p` is `p` itself, with multiplicity `1` -/
 @[simp]
@@ -298,8 +297,11 @@ def factorizationEquiv : ℕ+ ≃ { f : ℕ →₀ ℕ // ∀ p ∈ f.support, P
   toFun := fun ⟨n, _⟩ => ⟨n.factorization, fun _ => prime_of_mem_primeFactors⟩
   invFun := fun ⟨f, hf⟩ =>
     ⟨f.prod _, prod_pow_pos_of_zero_notMem_support fun H => not_prime_zero (hf 0 H)⟩
-  left_inv := fun ⟨_, hx⟩ => Subtype.ext <| prod_factorization_pow_eq_self hx.ne.symm
+  left_inv := fun ⟨_, hx⟩ => Pos.ext <| prod_factorization_pow_eq_self hx.ne.symm
   right_inv := fun ⟨_, hf⟩ => Subtype.ext <| factorization_prod_pow_eq_self hf
+
+@[deprecated (since := "2026-12-26")] alias factorizationEquiv_symm_apply_coe :=
+  factorizationEquiv_symm_apply_val
 
 /-! ### Factorization and coprimes -/
 
@@ -319,8 +321,8 @@ theorem factorization_mul_of_coprime {a b : ℕ} (hab : Coprime a b) :
 
 /-- We introduce the notations `ordProj[p] n` for the largest power of the prime `p` that
 divides `n` and `ordCompl[p] n` for the complementary part. The `ord` naming comes from
-the $p$-adic order/valuation of a number, and `proj` and `compl` are for the projection and
-complementary projection. The term `n.factorization p` is the $p$-adic order itself.
+the `p`-adic order/valuation of a number, and `proj` and `compl` are for the projection and
+complementary projection. The term `n.factorization p` is the `p`-adic order itself.
 For example, `ordProj[2] n` is the even part of `n` and `ordCompl[2] n` is the odd part. -/
 notation "ordProj[" p "] " n:arg => p ^ Nat.factorization n p
 
@@ -339,7 +341,7 @@ lemma ordProj_dvd_ordProj_iff_dvd (ha : a ≠ 0) (hb : b ≠ 0) :
     (∀ p : ℕ, ordProj[p] a ∣ ordProj[p] b) ↔ a ∣ b := by
   rw [← factorization_le_iff_dvd ha hb, Finsupp.le_def]
   congr! 1 with p
-  obtain _ | _ | p := p <;> simp [Nat.pow_dvd_pow_iff_le_right]
+  obtain - | - | p := p <;> simp [Nat.pow_dvd_pow_iff_le_right]
 
 /-! ### Factorization LCM definitions -/
 

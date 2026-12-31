@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounded order homomorphisms
 
@@ -33,7 +30,7 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-open Function OrderDual
+open Function
 
 variable {F α β γ δ : Type*}
 

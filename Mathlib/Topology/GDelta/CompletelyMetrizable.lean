@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Separation.GDelta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completely metrizable subspaces of a T6 space are 'Gδ'.
 
@@ -24,14 +21,14 @@ a Polish space are Gδ.
 
 public section
 
-open Set Metric Topology TopologicalSpace Filter
+open Set Metric Topology Filter
 open scoped ENNReal
 
 namespace TopologicalSpace.IsCompletelyMetrizableSpace
 
 variable {X : Type*} [TopologicalSpace X] [T6Space X]
 
-/-- **Alexandrov's theorem**: a subspace of a T6 space which is completely
+/-- *Alexandrov's theorem*: a subspace of a T6 space which is completely
 metrizable for the subspace topology is a `Gδ` set. -/
 theorem isGδ {s : Set X} (hs : IsCompletelyMetrizableSpace s) : IsGδ s := by
   let := upgradeIsCompletelyMetrizable s

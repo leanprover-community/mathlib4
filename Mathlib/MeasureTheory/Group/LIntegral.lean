@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Group.Measure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lebesgue Integration on Groups
 
@@ -23,7 +20,7 @@ assert_not_exists NormedSpace
 
 namespace MeasureTheory
 
-open Measure TopologicalSpace
+open Measure
 
 open scoped ENNReal
 

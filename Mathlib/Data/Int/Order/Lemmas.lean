@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Abs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further lemmas about the integers
 
@@ -19,8 +16,6 @@ mathlib4. Please feel free to reorganize these two files.
 -/
 
 public section
-
-open Function Nat
 
 namespace Int
 

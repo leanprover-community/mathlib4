@@ -11,9 +11,6 @@ public import Mathlib.Topology.UniformSpace.Matrix
 
 import Mathlib.Analysis.Matrix.Normed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrices with entries in a C⋆-algebra
 
@@ -23,10 +20,10 @@ it the operator norm, and this norm makes `CStarMatrix n n A` a C⋆-algebra.
 
 ## Main declarations
 
-+ `CStarMatrix m n A`: the type copy
-+ `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
+* `CStarMatrix m n A`: the type copy
+* `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
     form a non-unital C⋆-algebra
-+ `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
+* `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
     unital C⋆-algebra
 
 ## Implementation notes
@@ -40,8 +37,7 @@ below for more details.
 
 @[expose] public section
 
-open scoped ComplexOrder Topology Uniformity Bornology Matrix NNReal InnerProductSpace
-  WithCStarModule
+open scoped Uniformity Matrix NNReal InnerProductSpace WithCStarModule
 
 /-- Type copy `Matrix m n A` meant for matrices with entries in a C⋆-algebra. This is
 a C⋆-algebra when `m = n`. -/
@@ -218,6 +214,10 @@ theorem zero_apply [Zero A] (i : m) (j : n) : (0 : CStarMatrix m n A) i j = 0 :=
 theorem conjTranspose_zero [AddMonoid A] [StarAddMonoid A] :
     conjTranspose (0 : CStarMatrix m n A) = 0 := by ext; simp
 
+@[simp]
+protected theorem map_zero_right [Zero B] (M : CStarMatrix m n A) : M.map (0 : A → B) = 0 := by
+  ext; simp
+
 /-! simp-normal form pulls `of` to the outside, to match the `Matrix` API. -/
 
 @[simp] theorem of_zero [Zero A] : ofMatrix (0 : Matrix m n A) = 0 := rfl
@@ -260,6 +260,18 @@ def mapₗ [Semiring R] [Semiring S] {σ : R →+* S} [AddCommMonoid A] [AddComm
   toFun := fun M => M.map f
   map_add' M N := by ext; simp
   map_smul' r M := by ext; simp
+
+@[simp]
+protected theorem map_add [Add B] {M : CStarMatrix m n A} {f g : A → B} :
+    M.map (f + g) = M.map f + M.map g := by ext; simp
+
+@[simp]
+protected theorem map_sub [Sub B] {M : CStarMatrix m n A} {f g : A → B} :
+    M.map (f - g) = M.map f - M.map g := by ext; simp
+
+@[simp]
+protected theorem map_smul [SMul R B] {M : CStarMatrix m n A} {r : R} {f : A → B} :
+    M.map (r • f) = r • M.map f := by ext; simp
 
 section decidable
 
@@ -846,6 +858,30 @@ lemma ofMatrix_eq_ofMatrixL :
     (ofMatrix : Matrix m n A → CStarMatrix m n A)
       = (ofMatrixL : Matrix m n A → CStarMatrix m n A) := rfl
 
+instance instProperSpace [Fintype m] [Fintype n] [PartialOrder A] [StarOrderedRing A]
+    [ProperSpace A] : ProperSpace (CStarMatrix m n A) :=
+  open scoped Matrix.Norms.Elementwise in
+  let e : CStarMatrix m n A ≃L[ℂ] Matrix m n A := ofMatrixL.symm
+  e.toContinuousLinearMap.lipschitzWith.properSpace e.toHomeomorph.isProperMap
+
 end
 
 end CStarMatrix
+
+namespace Matrix
+
+variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A] [ProperSpace A]
+
+/-- The unitary group of `n × n` matrices over a proper C⋆-algebra is compact.
+See `Matrix.isCompact_unitary` for the version for `RCLike` (which also covers `ℝ`). -/
+protected lemma isCompact_unitary_of_cstarAlgebra :
+    IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
+  let := CStarAlgebra.spectralOrder A
+  let := CStarAlgebra.spectralOrderedRing A
+  CStarMatrix.ofMatrixL.toHomeomorph.isCompact_preimage.mpr <|
+    isCompact_unitary (E := CStarMatrix n n A)
+
+instance instCompactSpaceUnitaryOfCStarAlgebra : CompactSpace (unitary (Matrix n n A)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary_of_cstarAlgebra
+
+end Matrix

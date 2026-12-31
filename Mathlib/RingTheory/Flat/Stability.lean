@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Flatness is stable under composition and base change
 
@@ -30,10 +27,6 @@ We show that flatness is stable under composition and base change.
 public section
 
 universe u v w t t'
-
-open Function (Injective Surjective)
-
-open LinearMap (lsmul rTensor lTensor)
 
 open TensorProduct
 

@@ -9,9 +9,6 @@ public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Data.Set.Lattice.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite Exhaustions
 
@@ -21,8 +18,6 @@ countable set by an increasing sequence of finite sets. Given a countable set `s
 -/
 
 @[expose] public section
-
-open Set
 
 /-- A `FiniteExhaustion` of a set `s` is a monotonically increasing sequence
 of finite sets such that their union is `s`. -/

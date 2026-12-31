@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Catalan Power Series
 
@@ -34,8 +31,6 @@ We introduce the Catalan generating function as a formal power series over `ℕ`
 
 @[expose] public section
 
-open Finset
-
 namespace PowerSeries
 
 /-- The Catalan generating function as a power series. -/
@@ -48,7 +43,7 @@ lemma catalanSeries_coeff (n : ℕ) : (coeff n) catalanSeries = catalan n := by
 @[simp]
 lemma catalanSeries_constantCoeff : constantCoeff catalanSeries = 1 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
-  simp only [catalanSeries_coeff, catalan_zero]
+  simp
 
 theorem catalanSeries_sq_mul_X_add_one : catalanSeries ^ 2 * X + 1 = catalanSeries := by
   ext n

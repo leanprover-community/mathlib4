@@ -232,7 +232,7 @@ protected theorem coe_two : ((2 : ℝ≥0) : ℝ) = 2 := rfl
 protected theorem coe_sub {r₁ r₂ : ℝ≥0} (h : r₂ ≤ r₁) : ((r₁ - r₂ : ℝ≥0) : ℝ) = ↑r₁ - ↑r₂ :=
   max_eq_left <| le_sub_comm.2 <| by simp [show (r₂ : ℝ) ≤ r₁ from h]
 
-variable {r r₁ r₂ : ℝ≥0} {x y : ℝ}
+variable {r r₁ r₂ : ℝ≥0}
 
 @[simp, norm_cast] lemma coe_eq_zero : (r : ℝ) = 0 ↔ r = 0 := by rw [← coe_zero, coe_inj]
 
@@ -313,8 +313,6 @@ theorem coe_pow (r : ℝ≥0) (n : ℕ) : ((r ^ n : ℝ≥0) : ℝ) = (r : ℝ) 
 @[simp, norm_cast]
 theorem coe_zpow (r : ℝ≥0) (n : ℤ) : ((r ^ n : ℝ≥0) : ℝ) = (r : ℝ) ^ n := rfl
 
-variable {ι : Type*}
-
 @[simp, norm_cast] lemma coe_nsmul (r : ℝ≥0) (n : ℕ) : ↑(n • r) = n • (r : ℝ) := rfl
 @[simp, norm_cast] lemma coe_nnqsmul (q : ℚ≥0) (x : ℝ≥0) : ↑(q • x) = (q • x : ℝ) := rfl
 
@@ -361,8 +359,8 @@ variable {a b : ℝ} {ha : 0 ≤ a} {hb : 0 ≤ b}
 @[gcongr, simp] theorem mk_lt_mk : NNReal.mk a ha < NNReal.mk b hb ↔ a < b := Iff.rfl
 
 @[simp] theorem mk_eq_zero : NNReal.mk a ha = 0 ↔ a = 0 := coe_inj.symm
-/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful`. -/
-/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful`. -/
+/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful. -/
+/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful. -/
 
 @[simp] theorem zero_eq_mk : 0 = NNReal.mk a ha ↔ 0 = a := coe_inj.symm
 /-! No `NNReal.mk_nonneg`, that's just a special case of `zero_le`. -/
@@ -541,7 +539,8 @@ theorem lt_iff_exists_rat_btwn (a b : ℝ≥0) :
         simp [Real.coe_toNNReal _ this, NNReal.coe_lt_coe.symm, haq, hqb]⟩)
     fun ⟨_, _, haq, hqb⟩ => lt_trans haq hqb
 
-theorem bot_eq_zero : (⊥ : ℝ≥0) = 0 := rfl
+@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-11-20")]
+protected theorem bot_eq_zero : (⊥ : ℝ≥0) = 0 := rfl
 
 theorem mul_sup (a b c : ℝ≥0) : a * (b ⊔ c) = a * b ⊔ a * c :=
   mul_max_of_nonneg _ _ zero_le
@@ -780,7 +779,7 @@ end Pow
 section Sub
 
 /-!
-### Lemmas about subtraction
+## Lemmas about subtraction
 
 In this section we provide a few lemmas about subtraction that do not fit well into any other
 typeclass. For lemmas about subtraction and addition see lemmas about `OrderedSub` in the file
@@ -1045,7 +1044,7 @@ unsafe instance : Repr ℝ≥0 where
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 alias ⟨_, nnreal_coe_pos⟩ := coe_pos
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A closed monoidal category is enriched in itself
 
@@ -22,7 +19,7 @@ a `C`-category structure coming from another source (e.g. the type of simplicial
 `SSet.{v}` has an instance of `EnrichedCategory SSet.{v}` as a category of simplicial objects;
 see `Mathlib/AlgebraicTopology/SimplicialCategory/SimplicialObject.lean`).
 
-All structure field values are defined in `Mathlib/CategoryTheory/Closed/Monoidal.lean`.
+All structure field values are defined in `Mathlib/CategoryTheory/Monoidal/Closed/Basic.lean`.
 -/
 
 public section
@@ -31,7 +28,7 @@ universe u v
 
 namespace CategoryTheory
 
-open Category MonoidalCategory
+open scoped MonoidalCategory
 
 namespace MonoidalClosed
 

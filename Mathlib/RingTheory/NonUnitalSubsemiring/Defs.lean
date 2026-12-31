@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled non-unital subsemirings
 
@@ -47,7 +44,7 @@ example {x y z : R} (hx : x ∈ s) (hy : -y ∈ s) (hz : z ∈ s) :
 
 end neg_mul
 
-variable {R : Type u} {S : Type v} {T : Type w} [NonUnitalNonAssocSemiring R]
+variable {R : Type u} {S : Type v} [NonUnitalNonAssocSemiring R]
 
 /-- `NonUnitalSubsemiringClass S R` states that `S` is a type of subsets `s ⊆ R` that
 are both an additive submonoid and also a multiplicative subsemigroup. -/
@@ -65,8 +62,6 @@ instance (priority := 100) NonUnitalSubsemiringClass.mulMemClass (S : Type*) (R 
 namespace NonUnitalSubsemiringClass
 
 variable [SetLike S R] [NonUnitalSubsemiringClass S R] (s : S)
-
-open AddSubmonoidClass
 
 /- Prefer subclasses of `NonUnitalNonAssocSemiring` over subclasses of
 `NonUnitalSubsemiringClass`. -/
@@ -237,7 +232,6 @@ end NonUnitalSubsemiring
 
 namespace NonUnitalSubsemiring
 
-variable [NonUnitalNonAssocSemiring S]
 variable (s : NonUnitalSubsemiring R)
 
 theorem coe_zero : ((0 : s) : R) = (0 : R) :=
@@ -295,7 +289,7 @@ namespace NonUnitalSubsemiring
 instance : Bot (NonUnitalSubsemiring R) :=
   ⟨{  carrier := {0}
       add_mem' := fun _ _ => by simp_all
-      zero_mem' := Set.mem_singleton 0
+      zero_mem' := Set.mem_singleton_self 0
       mul_mem' := fun _ _ => by simp_all }⟩
 
 instance : Inhabited (NonUnitalSubsemiring R) :=
@@ -331,9 +325,6 @@ variable {F : Type*} [FunLike F R S]
 variable [NonUnitalNonAssocSemiring S]
   [NonUnitalRingHomClass F R S]
   {S' : Type*} [SetLike S' S] [NonUnitalSubsemiringClass S' S]
-  {s : NonUnitalSubsemiring R}
-
-open NonUnitalSubsemiringClass NonUnitalSubsemiring
 
 /-- Restriction of a non-unital ring homomorphism to a non-unital subsemiring of the codomain. -/
 def codRestrict (f : F) (s : S') (h : ∀ x, f x ∈ s) : R →ₙ+* s where

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 
 import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplicial categories
 
@@ -31,14 +28,15 @@ category of simplicial sets in such a way that morphisms in
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, _Homotopical algebra_, II §1]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_], §II.1
 -/
 
 @[expose] public section
 
 universe v u
 
-open CategoryTheory Category MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

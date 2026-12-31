@@ -12,16 +12,13 @@ public meta import Lean.Linter.Basic
 -- this file has a valid copyright header and module docstring.
 import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional utilities and boilerplate for the `Linter` API
 -/
 
 public meta section
 
-open Lean Elab Command Linter
+open Lean Elab Command
 
 namespace Lean.Linter
 

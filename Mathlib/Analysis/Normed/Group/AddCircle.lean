@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 public import Mathlib.Topology.Instances.AddCircle.Real  -- shake: keep (used in type annotation)
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The additive circle as a normed group
 
@@ -31,7 +28,7 @@ public section
 
 noncomputable section
 
-open Metric QuotientAddGroup Set
+open QuotientAddGroup Set
 
 open Int hiding mem_zmultiples_iff
 

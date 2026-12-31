@@ -10,9 +10,6 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 import Mathlib.Order.GaloisConnection.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence relations
 
@@ -241,9 +238,12 @@ def map_of_le {s t : Setoid α} (h : s ≤ t) : Quotient s → Quotient t :=
 
 /-- The map from the quotient of the infimum of a set of setoids into the quotient
 by an element of this set. -/
-def map_sInf {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) :
+def mapSInf {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) :
     Quotient (sInf S) → Quotient s :=
   Setoid.map_of_le fun _ _ a ↦ a s h
+
+@[deprecated (since := "2026-12-21")]
+alias map_sInf := mapSInf
 
 /-- The quotient by the trivial equivalence relation is equivalent to the original space. -/
 def quotientTrivialEquiv (s : Setoid α) (h : ∀ ⦃x y⦄, s x y → x = y) : Quotient s ≃ α where
@@ -519,7 +519,7 @@ def map (r : Setoid α) (f : α → β) : Setoid β :=
 
 theorem coe_map_of_ker_le (r : Setoid α) (f : α → β) (hf : ker f ≤ r) :
     ⇑(map r f) = Relation.Map r f f ⊔ (· = ·) := by
-  refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro _ _ rfl; exact .refl _))
+  refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro - - rfl; exact .refl _))
   rintro _ _ hxy
   induction hxy with
   | rel _ _ hab => exact .inl hab
@@ -663,7 +663,7 @@ noncomputable def comapQuotientEquiv (f : α → β) (r : Setoid β) :
   (Quotient.congrRight <| Setoid.ext_iff.1 comap_eq).trans <| quotientKerEquivRange <|
     Quotient.mk'' ∘ f
 
-variable (r f)
+variable (r)
 
 /-- The third isomorphism theorem for sets. -/
 def quotientQuotientEquivQuotient (s : Setoid α) (h : r ≤ s) :
@@ -678,10 +678,6 @@ def quotientQuotientEquivQuotient (s : Setoid α) (h : r ≤ s) :
   left_inv x :=
     Quotient.inductionOn x fun y => Quotient.inductionOn y fun w => by change ⟦_⟧ = _; rfl
   right_inv x := Quotient.inductionOn x fun y => by change ⟦_⟧ = _; rfl
-
-variable {r f}
-
-open Quotient
 
 /-- Given an equivalence relation `r` on `α`, the order-preserving bijection between the set of
 equivalence relations containing `r` and the equivalence relations on the quotient of `α` by `r`. -/

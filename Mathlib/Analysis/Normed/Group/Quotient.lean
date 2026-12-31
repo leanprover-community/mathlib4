@@ -76,7 +76,8 @@ admits as basis of neighborhoods in the quotient topology the sets `{x | ‖x‖
 
 Once this mathematical point is settled, we have two topologies that are propositionally equal. This
 is not good enough for the type class system. As usual we ensure _definitional_ equality
-using forgetful inheritance, see Note [forgetful inheritance]. A (semi)-normed group structure
+using forgetful inheritance, see {library_note}`forgetful inheritance`.
+A (semi)-normed group structure
 includes a uniform space structure which includes a topological space structure, together
 with propositional fields asserting compatibility conditions.
 The usual way to define a `SeminormedAddCommGroup` is to let Lean build a uniform space structure
@@ -92,7 +93,7 @@ the previous paragraph kicks in.
 
 noncomputable section
 
-open Metric Set NNReal
+open Metric Set
 
 open scoped Topology
 
@@ -225,6 +226,13 @@ example :
 example [IsClosed (S : Set M)] :
     (instSeminormedCommGroup S) = NormedCommGroup.toSeminormedCommGroup := rfl
 
+@[to_additive]
+lemma image_mk_ball (m : M) (r : ℝ) : ((↑) '' ball m r : Set (M ⧸ S)) = ball (m : M ⧸ S) r := by
+  refine Set.ext <| mk_surjective.forall.2 fun x ↦ ?_
+  simp only [mem_image, mem_ball, dist_eq_norm_div, ← mk_div, norm_lt_iff]
+  apply (Equiv.divRight m).exists_congr
+  simp [mk_div, and_comm]
+
 /-- An isometric version of `Subgroup.quotientEquivOfEq`. -/
 @[to_additive /-- An isometric version of `AddSubgroup.quotientEquivOfEq`. -/]
 def _root_.Subgroup.quotientIsometryEquivOfEq (h : S = T) : M ⧸ S ≃ᵢ M ⧸ T where
@@ -255,7 +263,8 @@ def quotientQuotientIsometryEquivQuotient (h : S ≤ T) : (M ⧸ S) ⧸ T.map (m
 
 end QuotientGroup
 
-open QuotientAddGroup Metric Set NNReal
+open QuotientAddGroup
+open scoped NNReal
 
 variable {M N : Type*} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N]
 
@@ -379,7 +388,7 @@ theorem IsQuotient.norm_le {f : NormedAddGroupHom M N} (hquot : IsQuotient f) (m
   rw [hquot.norm]
   apply csInf_le
   · use 0
-    rintro _ ⟨m', -, rfl⟩
+    rintro - ⟨m', -, rfl⟩
     apply norm_nonneg
   · exact ⟨0, f.ker.zero_mem, by simp⟩
 
@@ -432,12 +441,16 @@ instance Submodule.Quotient.completeSpace [CompleteSpace M] : CompleteSpace (M �
 
 /-- For any `x : M ⧸ S` and any `0 < ε`, there is `m : M` such that `Submodule.Quotient.mk m = x`
 and `‖m‖ < ‖x‖ + ε`. -/
-nonrec theorem Submodule.Quotient.norm_mk_lt {S : Submodule R M} (x : M ⧸ S) {ε : ℝ} (hε : 0 < ε) :
+theorem Submodule.Quotient.norm_mk_lt {S : Submodule R M} (x : M ⧸ S) {ε : ℝ} (hε : 0 < ε) :
     ∃ m : M, Submodule.Quotient.mk m = x ∧ ‖m‖ < ‖x‖ + ε :=
   exists_norm_mk_lt x hε
 
 theorem Submodule.Quotient.norm_mk_le (m : M) : ‖(Submodule.Quotient.mk m : M ⧸ S)‖ ≤ ‖m‖ :=
   norm_mk_le_norm
+
+theorem Submodule.Quotient.image_mk_ball (m : M) (r : ℝ) :
+    (Submodule.Quotient.mk '' ball m r : Set (M ⧸ S)) = ball (Submodule.Quotient.mk m) r :=
+  QuotientAddGroup.image_mk_ball (S := S.toAddSubgroup) m r
 
 instance Submodule.Quotient.instIsBoundedSMul (𝕜 : Type*)
     [SeminormedCommRing 𝕜] [Module 𝕜 M] [IsBoundedSMul 𝕜 M] [SMul 𝕜 R] [IsScalarTower 𝕜 R M] :
@@ -483,7 +496,7 @@ section Ideal
 
 variable {R : Type*} [SeminormedCommRing R] (I : Ideal R)
 
-nonrec theorem Ideal.Quotient.norm_mk_lt {I : Ideal R} (x : R ⧸ I) {ε : ℝ} (hε : 0 < ε) :
+theorem Ideal.Quotient.norm_mk_lt {I : Ideal R} (x : R ⧸ I) {ε : ℝ} (hε : 0 < ε) :
     ∃ r : R, Ideal.Quotient.mk I r = x ∧ ‖r‖ < ‖x‖ + ε :=
   exists_norm_mk_lt x hε
 

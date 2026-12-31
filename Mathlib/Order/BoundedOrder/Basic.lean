@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Finiteness.Attr
 
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ⊤ and ⊥, bounded lattices and variants
 
@@ -144,7 +141,7 @@ attribute [aesop (rule_sets := [finiteness]) unsafe 20%] ne_top_of_lt
 
 end Preorder
 
-variable [PartialOrder α] [OrderTop α] [Preorder β] {a b : α}
+variable [PartialOrder α] [OrderTop α] {a b : α}
 
 @[to_dual (attr := simp)]
 theorem isMax_iff_eq_top : IsMax a ↔ a = ⊤ :=
@@ -471,8 +468,6 @@ theorem bot_lt_top : (⊥ : α) < ⊤ :=
 end Nontrivial
 
 section Bool
-
-open Bool
 
 instance Bool.instBoundedOrder : BoundedOrder Bool where
   top := true

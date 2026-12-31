@@ -7,9 +7,6 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of continuum
 
@@ -26,8 +23,6 @@ We also prove some `simp` lemmas about cardinal arithmetic involving `𝔠`.
 namespace Cardinal
 
 universe u v
-
-open Cardinal
 
 /-- Cardinality of the continuum. -/
 def continuum : Cardinal.{u} :=

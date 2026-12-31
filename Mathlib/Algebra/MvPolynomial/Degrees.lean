@@ -13,9 +13,9 @@ public import Mathlib.Algebra.MvPolynomial.Rename
 
 This file establishes many results about the degree of a multivariate polynomial.
 
-The _degree set_ of a polynomial $P \in R[X]$ is a `Multiset` containing, for each $x$ in the
-variable set, $n$ copies of $x$, where $n$ is the maximum number of copies of $x$ appearing in a
-monomial of $P$.
+The _degree set_ of a polynomial $`P \in R[X]` is a `Multiset` containing, for each `x` in the
+variable set, `n` copies of `x`, where `n` is the maximum number of copies of `x` appearing in a
+monomial of `P`.
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ As in other polynomial files, we typically use the notation:
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
+open Function Finsupp AddMonoidAlgebra
 
 universe u v w
 
@@ -59,7 +59,7 @@ variable {R : Type u} {S : Type v}
 
 namespace MvPolynomial
 
-variable {σ τ : Type*} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ τ : Type*}
 
 section CommSemiring
 
@@ -208,7 +208,7 @@ section DegreeOf
 
 /-! ### `degreeOf` -/
 
-/-- `degreeOf n p` gives the highest power of $X_n$ that appears in `p` -/
+/-- `degreeOf n p` gives the highest power of $`X_n` that appears in `p` -/
 def degreeOf (n : σ) (p : MvPolynomial σ R) : ℕ :=
   letI := Classical.decEq σ
   p.degrees.count n

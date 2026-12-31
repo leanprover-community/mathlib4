@@ -9,9 +9,6 @@ public import Mathlib.Data.Bool.Set
 public import Mathlib.Data.Nat.Set
 public import Mathlib.Order.CompleteLattice.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of complete lattices
 
@@ -40,15 +37,13 @@ In lemma names,
 
 public section
 
-open Function OrderDual Set
+open Set
 
 variable {α β : Type*} {ι : Sort*}
 
-open OrderDual
-
 section
 
-variable [CompleteLattice α] {f : ι → α} {a b : α}
+variable [CompleteLattice α]
 
 /-!
 ### `iSup` and `iInf` under `Bool`

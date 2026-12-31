@@ -11,9 +11,6 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Legendre Symbol for Local Rings with Finite Reside Field
 
@@ -51,7 +48,7 @@ noncomputable def legendreSym : MulChar R ℤ := open scoped Classical in
 
 namespace legendreSym
 
-variable {a b : R}
+variable {a : R}
 
 /-- If `a` is a unit, then `legendreSym a` is `1` or `-1`. -/
 theorem eq_one_or_neg_one (ha : IsUnit a) : legendreSym a = 1 ∨ legendreSym a = -1 :=

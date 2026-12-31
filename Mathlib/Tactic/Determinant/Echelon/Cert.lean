@@ -12,12 +12,7 @@ public meta import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Decomposition  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Determinant.Echelon.Reflection  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Echelon.Bareiss
-public import Mathlib.Tactic.Echelon.Cert
 public import Mathlib.Tactic.Matrix.Swaps  -- shake: keep (Qq dependency)
-public import Mathlib.Tactic.NormNum.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Determinants of matrix literals by echelon decomposition
@@ -43,7 +38,7 @@ exact, as under the rational model's row scaling, the value is the fraction of t
 
 public meta section
 
-open Lean Meta Qq Mathlib.Tactic.Echelon Mathlib.Tactic.Matrix
+open Lean Qq Mathlib.Tactic.Echelon Mathlib.Tactic.Matrix
 
 namespace Mathlib.Tactic.Determinant
 

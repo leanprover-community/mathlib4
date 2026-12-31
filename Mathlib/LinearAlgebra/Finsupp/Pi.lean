@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import Mathlib.LinearAlgebra.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the module `α →₀ M`
 
@@ -29,8 +26,6 @@ function with finite support, module, linear algebra
 @[expose] public section
 
 noncomputable section
-
-open Set LinearMap Submodule
 
 namespace Finsupp
 
@@ -145,7 +140,7 @@ end prodOfFinsuppNat
 
 variable {α : Type*}
 
-open Finsupp Function
+open Function
 
 -- See also `LinearMap.splittingOfFinsuppSurjective`
 /-- A surjective linear map to functions on a finite type has a splitting. -/
@@ -227,7 +222,7 @@ theorem range_mapRange_linearMap (f : M →ₗ[R] N) (hf : LinearMap.ker f = ⊥
     refine ⟨⟨x.support, y, fun i => ?_⟩, by ext; simp_all⟩
     constructor
     <;> contrapose
-    <;> simp_all +contextual [← hy, map_zero, LinearMap.ker_eq_bot'.1 hf]
+    <;> simp +contextual [← hy, map_zero, LinearMap.ker_eq_bot'.1 hf]
 
 end Finsupp
 

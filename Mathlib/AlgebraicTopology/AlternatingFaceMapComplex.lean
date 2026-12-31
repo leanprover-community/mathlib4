@@ -13,9 +13,6 @@ public import Mathlib.CategoryTheory.Preadditive.Opposite
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The alternating face map complex of a simplicial object in a preadditive category
 
@@ -34,15 +31,15 @@ when `A` is an abelian category.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/0194
-* https://ncatlab.org/nlab/show/Moore+complex
+* {url}`https://stacks.math.columbia.edu/tag/0194`
+* {url}`https://ncatlab.org/nlab/show/Moore+complex`
 -/
 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
 
-open CategoryTheory.Preadditive CategoryTheory.Category CategoryTheory.Idempotents
+open CategoryTheory.Preadditive CategoryTheory.Idempotents
 
 open Opposite
 
@@ -102,9 +99,9 @@ theorem d_squared (n : ℕ) : objD X (n + 1) ≫ objD X n = 0 := by
     simp_rw [S, Finset.compl_filter, Finset.mem_filter_univ, not_le] at hij'
     refine ⟨(j'.pred <| ?_, Fin.castSucc i'), ?_, ?_⟩
     · rintro rfl
-      simp only [Fin.val_zero, not_lt_zero] at hij'
+      simp at hij'
     · simpa [S] using! Nat.le_sub_one_of_lt hij'
-    · simp only [φ, Fin.castLT_castSucc, Fin.succ_pred]
+    · simp [φ]
   · -- identification of corresponding terms in both sums
     rintro ⟨i, j⟩ hij
     dsimp

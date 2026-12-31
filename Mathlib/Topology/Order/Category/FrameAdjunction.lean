@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Category.Locale
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunction between Locales and Topological Spaces
 
@@ -43,7 +40,8 @@ topological space, frame, locale, Stone duality, adjunction, points
 
 @[expose] public section
 
-open CategoryTheory Order Set TopologicalSpace
+open Set TopologicalSpace
+open scoped CategoryTheory
 
 namespace Locale
 

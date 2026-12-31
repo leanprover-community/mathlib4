@@ -12,9 +12,6 @@ import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.FieldSimp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exponential map on algebras
 
@@ -33,7 +30,7 @@ over a characteristic zero field.
 
 ## Main definitions
 
-  * `IsNilpotent.exp`
+* `IsNilpotent.exp`
 
 ## Tags
 
@@ -115,7 +112,7 @@ theorem exp_add_of_commute {a b : A} (h₁ : Commute a b) (h₂ : IsNilpotent a)
         lia
       · simp only [mem_sigma, mem_range, Prod.mk.injEq, and_imp]
         rintro ⟨x₁, y₁⟩ - h₁ ⟨x₂, y₂⟩ - h₂ h₃ h₄
-        simp_all
+        simp
         lia
       · simp only [mem_filter, mem_product, mem_range, mem_sigma, exists_prop, Sigma.exists,
           and_imp, Prod.forall, Prod.mk.injEq]
@@ -213,7 +210,8 @@ namespace Module.End
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [Module ℚ M] [Module ℚ N]
 
-open IsNilpotent TensorProduct
+open IsNilpotent
+open scoped TensorProduct
 
 theorem commute_exp_left_of_commute
     {fM : Module.End R M} {fN : Module.End R N} {g : M →ₗ[R] N}

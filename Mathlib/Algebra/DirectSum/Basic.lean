@@ -20,7 +20,7 @@ This notation is in the `DirectSum` locale, accessible after `open DirectSum`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Direct_sum
+* {url}`https://en.wikipedia.org/wiki/Direct_sum`
 -/
 
 @[expose] public section
@@ -91,7 +91,7 @@ instance : AddCommGroup (DirectSum ι β) :=
   inferInstanceAs (AddCommGroup (Π₀ i, β i))
 
 @[simp]
-theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
+protected theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
   rfl
 
 end AddCommGroup
@@ -102,15 +102,15 @@ variable [∀ i, AddCommMonoid (β i)]
   DFunLike.ext _ _ w
 
 @[simp]
-theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
+protected theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
   rfl
 
 @[simp]
-theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
+protected theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
   rfl
 
 @[simp]
-theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
+protected theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
     (∑ a ∈ s, g a) i = ∑ a ∈ s, g a i :=
   DFinsupp.finsetSum_apply s g i
 
@@ -202,7 +202,7 @@ theorem addHom_ext {γ : Type*} [AddZeroClass γ] ⦃f g : (⨁ i, β i) →+ γ
 /-- If two additive homomorphisms from `⨁ i, β i` are equal on each `of β i y`,
 then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem addHom_ext' {γ : Type*} [AddZeroClass γ] ⦃f g : (⨁ i, β i) →+ γ⦄
     (H : ∀ i : ι, f.comp (of _ i) = g.comp (of _ i)) : f = g :=

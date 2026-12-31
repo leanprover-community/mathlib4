@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Internal
 public import Mathlib.Condensed.Light.Epi
 public import Mathlib.Condensed.Light.Monoidal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characterization of internal projectivity in light condensed modules
 
@@ -44,7 +41,8 @@ light profinite set (`free_lightProfinite_internallyProjective_iff_tensor_condit
 
 universe u
 
-open CategoryTheory Category MonoidalCategory Functor Monoidal LaxMonoidal OplaxMonoidal
+open CategoryTheory Category Functor Monoidal LaxMonoidal OplaxMonoidal
+open scoped MonoidalCategory
 
 variable (R : Type u) [CommRing R]
 

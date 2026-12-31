@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Notation.Defs
 public import Mathlib.Order.Lex
 public import Mathlib.Order.OrderDual
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group structure on the order type synonyms
 

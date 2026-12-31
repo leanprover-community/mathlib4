@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.ModelTheory.Satisfiability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # First-Order Structures in Graph Theory
 
@@ -33,8 +30,6 @@ universe u
 namespace FirstOrder
 
 namespace Language
-
-open FirstOrder
 
 open Structure
 

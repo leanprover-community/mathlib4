@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice operations on finsets of products
 
@@ -62,7 +59,7 @@ section DistribLattice
 
 variable [DistribLattice α]
 
-variable [OrderBot α] {s : Finset ι} {t : Finset κ} {f : ι → α} {g : κ → α}
+variable [OrderBot α]
 
 @[to_dual]
 theorem sup_inf_sup (s : Finset ι) (t : Finset κ) (f : ι → α) (g : κ → α) :
@@ -75,7 +72,7 @@ section Sup'
 
 variable [SemilatticeSup α]
 
-variable {s : Finset β} (H : s.Nonempty) (f : β → α)
+variable {s : Finset β}
 
 @[to_dual inf'_product_left]
 theorem sup'_product_left {t : Finset γ} (h : (s ×ˢ t).Nonempty) (f : β × γ → α) :
@@ -114,7 +111,6 @@ end Sup'
 
 section DistribLattice
 variable [DistribLattice α] {s : Finset ι} {t : Finset κ} (hs : s.Nonempty) (ht : t.Nonempty)
-  {f : ι → α} {g : κ → α}
 
 @[to_dual]
 theorem sup'_inf_sup' (f : ι → α) (g : κ → α) :

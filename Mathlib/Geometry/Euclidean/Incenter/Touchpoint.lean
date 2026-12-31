@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Euclidean.Sphere.Tangent
 
 import Mathlib.Topology.Instances.Sign
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Touchpoints and tangency for inspheres and exspheres.
 
@@ -31,7 +28,6 @@ public section
 
 
 open EuclideanGeometry
-open scoped Finset RealInnerProductSpace
 
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
 variable [NormedAddTorsor V P]
@@ -397,7 +393,7 @@ variable {s} in
     s.touchpointWeights signs i i = 0 := by
   refine s.independent.eq_zero_of_affineCombination_mem_affineSpan
     (s.sum_touchpointWeights signs i) ?_ (Finset.mem_univ _)
-    (Set.notMem_compl_iff.2 (Set.mem_singleton _))
+    (Set.notMem_compl_iff.2 (Set.mem_singleton_self _))
   rw [s.affineCombination_touchpointWeights]
   convert s.touchpoint_mem_affineSpan _ _
   simp

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Basic
 public import Mathlib.Algebra.Homology.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Support of homological complexes
 
 Given an embedding `e : c.Embedding c'` of complex shapes, we say
@@ -28,7 +25,8 @@ complementary embedding `e'`.)
 
 public section
 
-open CategoryTheory Limits ZeroObject
+open CategoryTheory Limits
+open scoped ZeroObject
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

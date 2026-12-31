@@ -12,9 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 import Mathlib.Order.Monotone.Odd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentiability of hyperbolic trigonometric functions
 
@@ -32,7 +29,7 @@ public section
 
 noncomputable section
 
-open scoped Asymptotics Topology Filter
+open scoped Asymptotics Topology
 open Set
 
 namespace Complex
@@ -441,11 +438,11 @@ theorem cosh_lt_cosh : cosh x < cosh y ↔ |x| < |y| :=
 
 @[simp]
 theorem one_le_cosh (x : ℝ) : 1 ≤ cosh x :=
-  cosh_zero ▸ cosh_le_cosh.2 (by simp only [_root_.abs_zero, _root_.abs_nonneg])
+  cosh_zero ▸ cosh_le_cosh.2 (by simp)
 
 @[simp]
 theorem one_lt_cosh : 1 < cosh x ↔ x ≠ 0 :=
-  cosh_zero ▸ cosh_lt_cosh.trans (by simp only [_root_.abs_zero, abs_pos])
+  cosh_zero ▸ cosh_lt_cosh.trans (by simp)
 
 theorem sinh_sub_id_strictMono : StrictMono fun x => sinh x - x := by
   refine strictMono_of_odd_strictMonoOn_nonneg (fun x => by simp; abel) ?_
@@ -810,7 +807,7 @@ end LogDeriv
 end
 
 namespace Mathlib.Meta.Positivity
-open Lean Qq
+open scoped Qq
 
 alias ⟨_, sinh_pos_of_pos⟩ := Real.sinh_pos_iff
 alias ⟨_, sinh_nonneg_of_nonneg⟩ := Real.sinh_nonneg_iff

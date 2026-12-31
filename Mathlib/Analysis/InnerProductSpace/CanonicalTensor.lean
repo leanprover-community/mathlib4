@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Canonical tensors in real inner product spaces
 
@@ -28,7 +25,8 @@ The theorem `canonicalCovariantTensor_eq_sum` shows that
 
 @[expose] public section
 
-open InnerProductSpace TensorProduct
+open TensorProduct
+open scoped InnerProductSpace
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 

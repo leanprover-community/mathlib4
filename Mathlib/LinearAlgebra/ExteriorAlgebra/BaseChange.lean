@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base change of exterior algebra
 
@@ -28,7 +25,7 @@ variable (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M]
 
 variable (S : Type*) [CommRing S] [Algebra R S]
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace ExteriorAlgebra
 

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Multifunctor
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.Tactic.CategoryTheory.Coherence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Universal property of localized monoidal categories
 
@@ -27,7 +24,7 @@ universe u
 
 namespace CategoryTheory
 
-open CategoryTheory MonoidalCategory CategoryTheory.Functor MonoidalCategory.Functor Monoidal
+open MonoidalCategory CategoryTheory.Functor MonoidalCategory.Functor Monoidal
 open LaxMonoidal OplaxMonoidal
 
 namespace Localization.Monoidal

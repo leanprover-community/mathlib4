@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute value defined via the continuous functional calculus
 
@@ -30,7 +27,6 @@ and provides basic API.
 variable {𝕜 A : Type*}
 
 open scoped NNReal
-open CFC
 
 namespace CFC
 
@@ -59,6 +55,19 @@ lemma abs_star (a : A) (ha : IsStarNormal a := by cfc_tac) : abs (star a) = abs 
 @[simp, grind =]
 lemma abs_zero : abs (0 : A) = 0 := by
   simp [abs]
+
+section map
+
+variable {F B : Type*} [IsSemitopologicalRing A] [T2Space A] [PartialOrder B] [NonUnitalRing B]
+  [TopologicalSpace B] [StarRing B] [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B]
+  [StarOrderedRing B] [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
+  [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
+  [NonUnitalRingHomClass F A B] [StarHomClass F A B]
+
+lemma map_abs (f : F) (a : A) : f (abs a) = abs (f a) := by
+  rw [abs, map_sqrt .., map_mul, map_star, abs]
+
+end map
 
 /-- The function `a ↦ 2⁻¹ • (abs a + a)`. On self-adjoint elements it coincides with `a⁺`
 (see `CFC.halfAbsAddSelf_eq_posPart`), but unlike `a ↦ a⁺` it is continuous on all of `A`
@@ -199,7 +208,7 @@ variable {p : A → Prop} [RCLike 𝕜]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
   [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
 
-open ComplexOrder
+open scoped ComplexOrder
 
 lemma _root_.cfcₙ_norm_sq_nonneg (f : 𝕜 → 𝕜) (a : A) : 0 ≤ cfcₙ (fun z ↦ star (f z) * (f z)) a :=
   cfcₙ_nonneg fun _ _ ↦ star_mul_self_nonneg _
@@ -343,8 +352,6 @@ variable [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
   [NormedSpace ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [PartialOrder A] [StarOrderedRing A]
-
-open CFC
 
 @[simp, grind =]
 lemma abs_eq_zero_iff {a : A} : abs a = 0 ↔ a = 0 := by

@@ -8,16 +8,13 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.VectorBundle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Finite-rank vector bundles -/
 
 public section
 
 namespace VectorBundle
 
-open Bundle FiberBundle
+open Bundle
 
 variable (R : Type*) {B : Type*} (F : Type*) (E : B → Type*)
   [NontriviallyNormedField R] [TopologicalSpace B]

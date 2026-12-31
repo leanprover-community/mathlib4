@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.NAry
 public import Mathlib.Data.Finset.Slice
 public import Mathlib.Data.Set.Sups
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Set family operations
 
@@ -45,7 +42,7 @@ We define the following notation in scope `FinsetFamily`:
 
 open Function
 
-open SetFamily
+open scoped SetFamily
 
 variable {F α β : Type*}
 
@@ -63,7 +60,7 @@ protected def hasSups : HasSups (Finset α) :=
 
 scoped[FinsetFamily] attribute [instance] Finset.hasSups
 
-open FinsetFamily
+open scoped FinsetFamily
 
 variable {s t} {a b c : α}
 
@@ -207,7 +204,7 @@ protected def hasInfs : HasInfs (Finset α) :=
 
 scoped[FinsetFamily] attribute [instance] Finset.hasInfs
 
-open FinsetFamily
+open scoped FinsetFamily
 
 variable {s t} {a b c : α}
 
@@ -452,7 +449,7 @@ theorem forall_disjSups_iff {p : α → Prop} :
     (∀ c ∈ s ○ t, p c) ↔ ∀ a ∈ s, ∀ b ∈ t, Disjoint a b → p (a ⊔ b) := by
   simp_rw [mem_disjSups]
   refine ⟨fun h a ha b hb hab => h _ ⟨_, ha, _, hb, hab, rfl⟩, ?_⟩
-  rintro h _ ⟨a, ha, b, hb, hab, rfl⟩
+  rintro h - ⟨a, ha, b, hb, hab, rfl⟩
   exact h _ ha _ hb hab
 
 @[simp]
@@ -505,7 +502,7 @@ variable [DistribLattice α] [OrderBot α] [DecidableRel (α := α) Disjoint] (s
 theorem disjSups_assoc : ∀ s t u : Finset α, s ○ t ○ u = s ○ (t ○ u) := by
   refine (associative_of_commutative_of_le inferInstance ?_).assoc
   simp only [disjSups_subset_iff, mem_disjSups]
-  rintro s t u _ ⟨a, ha, b, hb, hab, rfl⟩ c hc habc
+  rintro s t u - ⟨a, ha, b, hb, hab, rfl⟩ c hc habc
   rw [disjoint_sup_left] at habc
   exact ⟨a, ha, _, ⟨b, hb, c, hc, habc.2, rfl⟩, hab.sup_right habc.1, (sup_assoc ..).symm⟩
 
@@ -618,7 +615,7 @@ variable {s t} {a : α}
 @[simp] lemma mem_compls : a ∈ sᶜˢ ↔ aᶜ ∈ s := by
   rw [Iff.comm, ← mem_map' ⟨compl, compl_injective⟩, Embedding.coeFn_mk, compl_compl, compls]
 
-variable (s t)
+variable (s)
 
 @[simp] lemma image_compl [DecidableEq α] : s.image compl = sᶜˢ := by simp [compls, map_eq_image]
 
@@ -626,7 +623,7 @@ variable (s t)
 
 @[simp] lemma card_compls : #sᶜˢ = #s := card_map _
 
-variable {s s₁ s₂ t}
+variable {s s₁ s₂}
 
 lemma compl_mem_compls : a ∈ s → aᶜ ∈ sᶜˢ := mem_map_of_mem _
 @[simp] lemma compls_subset_compls : s₁ᶜˢ ⊆ s₂ᶜˢ ↔ s₁ ⊆ s₂ := map_subset_map

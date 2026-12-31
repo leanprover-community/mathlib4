@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 import Mathlib.LinearAlgebra.Matrix.BaseChange
 import Mathlib.LinearAlgebra.Matrix.Basis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Restriction to submodules and restriction of scalars for perfect pairings.
 
@@ -29,7 +26,7 @@ We provide API for restricting perfect pairings to submodules and for restrictin
 
 public section
 
-open Function Module Set
+open Function Module
 open Submodule (span subset_span)
 
 namespace LinearMap
