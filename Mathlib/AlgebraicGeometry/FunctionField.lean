@@ -86,7 +86,7 @@ theorem genericPoint_eq_of_isOpenImmersion {X Y : Scheme} (f : X ⟶ Y) [IsOpenI
 
 noncomputable instance stalkFunctionFieldAlgebra [IrreducibleSpace X] (x : X) :
     Algebra (X.presheaf.stalk x) X.functionField :=
-  RingHom.toAlgebra <| (X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial)).hom
+  (X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial)).hom.toAlgebra
 
 instance functionField_isScalarTower [IrreducibleSpace X] (U : X.Opens) (x : U)
     [Nonempty U] : IsScalarTower Γ(X, U) (X.presheaf.stalk x) X.functionField := by
@@ -104,18 +104,17 @@ lemma Scheme.algebraMap_germ_eq_germToFunctionField [IrreducibleSpace X]
 
 noncomputable instance (R : CommRingCat.{u}) [IsDomain R] :
     Algebra R (Spec R).functionField :=
-  RingHom.toAlgebra <| CommRingCat.Hom.hom (StructureSheaf.toStalk R _)
+  (StructureSheaf.toStalk R _).hom.toAlgebra
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem genericPoint_eq_bot_of_affine (R : CommRingCat) [IsDomain R] :
     genericPoint (Spec R) = (⊥ : PrimeSpectrum R) := by
   apply (genericPoint_spec (Spec R)).eq
-  simp_rw [Spec_carrier, isGenericPoint_def]
-  trans @closure (PrimeSpectrum ↑R) PrimeSpectrum.zariskiTopology {⊥}
-  · rfl
-  rw [← PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure (t := {⊥}),
-    PrimeSpectrum.vanishingIdeal_singleton, PrimeSpectrum.asIdeal_bot,
-    ← PrimeSpectrum.zeroLocus_singleton_zero (R := R), Submodule.bot_coe]
+  rw [isGenericPoint_def]
+  rw [← PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, PrimeSpectrum.vanishingIdeal_singleton]
+  rw [← PrimeSpectrum.zeroLocus_singleton_zero]
+  rfl
 
 instance functionField_isFractionRing_of_affine (R : CommRingCat.{u}) [IsDomain R] :
     IsFractionRing R (Spec R).functionField := by
