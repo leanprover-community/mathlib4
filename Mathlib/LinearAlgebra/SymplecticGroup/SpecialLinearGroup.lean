@@ -52,21 +52,33 @@ variable (R) (ι)
 on `ι ⊕ ι`. The underlying matrix is unchanged. -/
 @[expose]
 def subsingletonEquivSpecialLinearGroup :
-    ↥(symplecticGroup ι R) ≃* SpecialLinearGroup (ι ⊕ ι) R where
+    symplecticGroup ι R ≃* SpecialLinearGroup (ι ⊕ ι) R where
   __ := Equiv.subtypeEquivRight fun A ↦ mem_iff_det_eq_one (M := A)
   map_mul' _ _ := rfl
+
+@[simp] lemma subsingletonEquivSpecialLinearGroup_apply
+    (A : symplecticGroup ι R) :
+    (subsingletonEquivSpecialLinearGroup R ι) A =
+      .mk A (mem_iff_det_eq_one.mp (Subtype.mem A)) :=
+  rfl
+
+@[simp] lemma symm_subsingletonEquivSpecialLinearGroup_apply
+    (A : SpecialLinearGroup (ι ⊕ ι) R) :
+    (subsingletonEquivSpecialLinearGroup R ι).symm A =
+      .mk A (mem_iff_det_eq_one.mpr A.det_coe) :=
+  rfl
 
 /-- The symplectic group on 2 × 2 matrices is equivalent to $`\operatorname{SL}_2(R)`.
 The source matrices are indexed by `Fin 1 ⊕ Fin 1`, and the target matrices by `Fin 2`. -/
 @[expose]
 def finOneEquivSL2 :
-    ↥(symplecticGroup (Fin 1) R) ≃* SpecialLinearGroup (Fin 2) R :=
+    symplecticGroup (Fin 1) R ≃* SpecialLinearGroup (Fin 2) R :=
   (subsingletonEquivSpecialLinearGroup R (Fin 1)).trans
     (SpecialLinearGroup.reindex R finSumFinEquiv)
 
 @[simp]
 theorem finOneEquivSL2_apply_coe
-    (A : ↥(symplecticGroup (Fin 1) R)) :
+    (A : symplecticGroup (Fin 1) R) :
     ((finOneEquivSL2 R) A : Matrix (Fin 2) (Fin 2) R) =
       Matrix.reindex finSumFinEquiv finSumFinEquiv
         (A : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) := rfl
