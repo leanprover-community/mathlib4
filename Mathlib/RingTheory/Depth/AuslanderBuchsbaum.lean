@@ -264,7 +264,7 @@ theorem AuslanderBuchsbaum [IsNoetherianRing R] [IsLocalRing R] (M : ModuleCat.{
   classical
   obtain ⟨n, hn⟩: ∃ n : ℕ, projectiveDimension M = n := by
     generalize hd : projectiveDimension M = d
-    induction d using ENat.WithBot.recBotTopCoe with
+    induction d using ENat.WithBot.recBotTopNatCast with
     | top => simp [hd] at netop
     | bot =>
       absurd (ModuleCat.isZero_iff_subsingleton.mp ((projectiveDimension_eq_bot_iff M).mp hd))
