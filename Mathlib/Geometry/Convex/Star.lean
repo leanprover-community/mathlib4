@@ -38,7 +38,7 @@ variable {R X Y : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 section Semiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X] [ConvexSpace R Y]
-  {f : X → Y} {w : StdSimplex R X} {x : X} {s t : Set X} {y : X}
+  {f : X → Y} {x : X} {s t : Set X}
 
 variable (R x s) in
 /--

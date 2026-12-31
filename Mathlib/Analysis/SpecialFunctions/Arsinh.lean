@@ -41,7 +41,7 @@ arsinh, arcsinh, argsinh, asinh, sinh injective, sinh bijective, sinh surjective
 
 noncomputable section
 
-open Function Filter Set
+open Function Set
 
 open scoped Topology
 

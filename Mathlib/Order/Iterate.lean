@@ -87,8 +87,6 @@ Then we specialize these two lemmas to the case `β = α`, `h = id`.
 
 variable {β : Type*} {g : β → β} {h : β → α}
 
-open Function
-
 @[to_dual iterate_comp_le_of_le]
 theorem le_iterate_comp_of_le (hf : Monotone f) (H : h ∘ g ≤ f ∘ h) (n : ℕ) :
     h ∘ g^[n] ≤ f^[n] ∘ h := fun x => by

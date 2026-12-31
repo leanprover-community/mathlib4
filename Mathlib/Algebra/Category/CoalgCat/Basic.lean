@@ -35,8 +35,6 @@ variable {R}
 
 namespace CoalgCat
 
-open Coalgebra
-
 instance : CoeSort (CoalgCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩
 
@@ -154,8 +152,6 @@ def toCoalgIso (e : X ≃ₗc[R] Y) : CoalgCat.of R X ≅ CoalgCat.of R Y where
 end CoalgEquiv
 
 namespace CategoryTheory.Iso
-
-open Coalgebra
 
 variable {X Y Z : CoalgCat.{v} R}
 

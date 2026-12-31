@@ -42,11 +42,11 @@ open scoped Pointwise
 section AddCommMonoid
 
 variable [Semiring R] [AddCommMonoid M] [Module R M]
-variable {x : M} (p p' : Submodule R M)
+variable (p p' : Submodule R M)
 variable [Semiring R₂] {σ₁₂ : R →+* R₂}
 variable [AddCommMonoid M₂] [Module R₂ M₂]
 
-variable {s t : Set M}
+variable {s : Set M}
 
 lemma _root_.AddSubmonoid.toNatSubmodule_closure (s : Set M) :
     (AddSubmonoid.closure s).toNatSubmodule = .span ℕ s :=

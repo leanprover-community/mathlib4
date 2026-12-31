@@ -517,8 +517,6 @@ theorem LocallyIntegrable.integrable_smul_right_of_hasCompactSupport
     fun_prop
   · exact hg.memLp_top_of_hasCompactSupport h'g μ
 
-open Filter
-
 variable [PseudoMetrizableSpace ε]
 
 theorem integrable_iff_integrableAtFilter_cocompact :
@@ -583,8 +581,6 @@ theorem integrableOn_Ioi_iff_integrableAtFilter_atTop_nhdsWithin
   integrableOn_Iio_iff_integrableAtFilter_atBot_nhdsWithin (X := Xᵒᵈ)
 
 end MeasureTheory
-
-open MeasureTheory
 
 section borel
 
@@ -667,8 +663,6 @@ theorem Continuous.integrable_of_hasCompactSupport (hf : Continuous f) (hcf : Ha
     hf.continuousOn.integrableOn_compact' hcf (isClosed_tsupport _).measurableSet
 
 end borel
-
-open scoped ENNReal
 
 section Monotone
 

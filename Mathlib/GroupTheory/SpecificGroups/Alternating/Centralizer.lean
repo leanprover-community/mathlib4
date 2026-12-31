@@ -35,7 +35,7 @@ and conjugacy classes in `alternatingGroup α`.
 
 public section
 
-open Equiv Finset Function MulAction
+open Equiv Finset Function
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {g : Perm α}
 
@@ -61,7 +61,7 @@ end Equiv.Perm.OnCycleFactors
 
 namespace AlternatingGroup
 
-open Nat Equiv.Perm.OnCycleFactors Equiv.Perm
+open Nat Equiv.Perm
 
 theorem map_subtype_of_cycleType (m : Multiset ℕ) :
     ({g | (g : Perm α).cycleType = m} : Finset (alternatingGroup α)).map (Embedding.subtype _) =

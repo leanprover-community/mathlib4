@@ -57,7 +57,7 @@ section Mul
 variable [Mul α]
 
 section LE
-variable [LE α] [CanonicallyOrderedMul α] {a b c : α}
+variable [LE α] [CanonicallyOrderedMul α] {a b : α}
 
 @[to_additive]
 theorem le_mul_self : a ≤ b * a :=
@@ -110,7 +110,7 @@ end Preorder
 end Mul
 
 section CommMagma
-variable [CommMagma α] [Preorder α] [CanonicallyOrderedMul α] {a b c : α}
+variable [CommMagma α] [Preorder α] [CanonicallyOrderedMul α] {a b : α}
 
 @[to_additive]
 theorem le_iff_exists_mul' : a ≤ b ↔ ∃ c, b = c * a := by
@@ -131,7 +131,7 @@ instance : IsBotOneClass α where
 end LE
 
 section PartialOrder
-variable [PartialOrder α] [CanonicallyOrderedMul α] {a b c : α}
+variable [PartialOrder α] [CanonicallyOrderedMul α] {a b : α}
 
 @[to_additive]
 theorem exists_one_lt_mul_of_lt (h : a < b) : ∃ (c : _) (_ : 1 < c), a * c = b := by
@@ -178,9 +178,8 @@ end LE
 
 end Semigroup
 
--- TODO: make it an instance
 @[to_additive]
-lemma CanonicallyOrderedMul.toIsOrderedMonoid
+instance (priority := low) CanonicallyOrderedMul.toIsOrderedMonoid
     [CommMonoid α] [Preorder α] [CanonicallyOrderedMul α] : IsOrderedMonoid α where
   mul_le_mul_left _ _ := mul_le_mul_left
 
@@ -188,7 +187,7 @@ section Monoid
 variable [Monoid α]
 
 section PartialOrder
-variable [PartialOrder α] [CanonicallyOrderedMul α] {a : α}
+variable [PartialOrder α] [CanonicallyOrderedMul α]
 
 @[to_additive] instance CanonicallyOrderedMul.toUniqueUnits : Unique αˣ where
   uniq a := Units.ext <| le_one_iff_eq_one.mp (le_of_mul_le_left a.mul_inv.le)

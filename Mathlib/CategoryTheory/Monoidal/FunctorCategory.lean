@@ -20,8 +20,6 @@ The initial intended application is tensor product of presheaves.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory
-
 open CategoryTheory.MonoidalCategory
 
 namespace CategoryTheory

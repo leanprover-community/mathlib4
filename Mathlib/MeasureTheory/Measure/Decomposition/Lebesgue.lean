@@ -50,7 +50,7 @@ Lebesgue decomposition theorem
 
 assert_not_exists MeasureTheory.VectorMeasure
 
-open scoped MeasureTheory NNReal ENNReal
+open scoped NNReal ENNReal
 open Set
 
 namespace MeasureTheory

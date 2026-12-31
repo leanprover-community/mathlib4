@@ -16,7 +16,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 public section
 
-open ContinuousLinearMap PiLp WithLp
+open WithLp
 
 section PiLp
 

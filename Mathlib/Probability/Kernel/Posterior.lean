@@ -50,8 +50,6 @@ denote `κ†`, but we have to also specify the measure `μ`.
 
 @[expose] public section
 
-open scoped ENNReal
-
 open MeasureTheory
 
 namespace ProbabilityTheory

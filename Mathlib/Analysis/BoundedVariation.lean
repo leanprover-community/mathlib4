@@ -34,8 +34,8 @@ We also give several variations around these results.
 
 public section
 
-open scoped NNReal Topology ENNReal
-open Set MeasureTheory Filter
+open scoped NNReal ENNReal
+open Set MeasureTheory
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
@@ -47,7 +47,7 @@ variable {α : Type*} [LinearOrder α] {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {s : Set α} {f : α → E} {g : α → F} {C D : ℝ≥0∞} {B : E →L[ℝ] F →L[ℝ] G}
+  {s : Set α} {f : α → E} {g : α → F} {C D : ℝ≥0∞}
 
 lemma eVariationOn_bilinear_comp_le (hf : ∀ x ∈ s, ‖f x‖ₑ ≤ C) (hg : ∀ x ∈ s, ‖g x‖ₑ ≤ D)
     (B : E →L[ℝ] F →L[ℝ] G) :

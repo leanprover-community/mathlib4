@@ -73,11 +73,9 @@ The Coq code is available at the following address:
 
 noncomputable section
 
-open RCLike Real Filter Bornology
+open RCLike Real Bornology
 
 open scoped Topology ComplexConjugate
-
-open LinearMap (BilinForm)
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 

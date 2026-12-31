@@ -41,7 +41,7 @@ namespace Matrix
 
 section PartialOrder
 
-variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
+variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [IsOrderedAddMonoid R]
 
 /-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`.
 
@@ -59,7 +59,7 @@ abbrev instPreOrder : Preorder (Matrix n n R) where
 
 scoped[MatrixOrder] attribute [instance] Matrix.instPreOrder
 
-open MatrixOrder
+open scoped MatrixOrder
 
 lemma le_iff {A B : Matrix n n R} : A ≤ B ↔ (B - A).PosSemidef := Iff.rfl
 

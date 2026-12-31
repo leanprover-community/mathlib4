@@ -21,8 +21,6 @@ without any parallelism.
 
 variable {α : Type}
 
-open Lean
-
 namespace Lean.Meta
 
 /-- An `IO.Ref` that keeps track of any errors that could have been thrown by `act`

@@ -40,11 +40,10 @@ they are actually satisfied. If they are actually satisfied, then we show that
   for `j < k + 1`.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
-open Fin Fin.NatCast Set
+open Fin Set
+open scoped Fin.NatCast
 
 section IntervalGapsWithin
 

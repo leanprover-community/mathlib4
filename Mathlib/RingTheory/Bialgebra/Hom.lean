@@ -27,7 +27,7 @@ This file defines bundled homomorphisms of `R`-bialgebras. We simply mimic
 
 @[expose] public section
 
-open TensorProduct Bialgebra Coalgebra Function
+open Bialgebra
 
 universe u v w
 

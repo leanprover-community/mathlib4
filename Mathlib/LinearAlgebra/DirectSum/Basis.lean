@@ -21,7 +21,7 @@ Currently, to get a basis on `⨁ i, M i` from a basis on each `M i`, use `DFins
 
 public section
 
-open DirectSum
+open scoped DirectSum
 
 section Semiring
 

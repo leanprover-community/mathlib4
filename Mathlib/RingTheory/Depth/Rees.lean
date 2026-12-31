@@ -33,14 +33,14 @@ certain `Ext` groups and the length of a maximal regular sequence in a certain i
 
 ## References
 
-* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
+* {cite "matsumuraCommAlg"}[H. Matsumura, _Commutative Algebra_], Theorem 28
 -/
 
 public section
 
 universe v u
 
-open LinearMap RingTheory.Sequence Ideal CategoryTheory Abelian Limits Pointwise IsSMulRegular
+open RingTheory.Sequence Ideal CategoryTheory Abelian Limits IsSMulRegular
 
 variable {R : Type u} [CommRing R]
 

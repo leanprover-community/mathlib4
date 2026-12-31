@@ -54,7 +54,7 @@ section
 
 variable (F : J × K ⥤ C)
 
-open CategoryTheory.prod CategoryTheory.Prod
+open scoped CategoryTheory.Prod
 
 theorem map_id_left_eq_curry_map {j : J} {k k' : K} {f : k ⟶ k'} :
     F.map (𝟙 j ×ₘ f) = ((curry.obj F).obj j).map f :=

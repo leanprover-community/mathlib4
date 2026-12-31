@@ -15,7 +15,7 @@ This file defines basic operations for the `interval_int` inclusion family.
 
 @[expose] public section
 
-open Lean Qq
+open scoped Qq
 
 namespace Inclusion.IntervalInt
 

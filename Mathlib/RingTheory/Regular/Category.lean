@@ -17,7 +17,8 @@ universe u v w
 
 variable {R : Type u} [CommRing R] (M : ModuleCat.{v} R)
 
-open CategoryTheory Abelian Pointwise
+open CategoryTheory
+open scoped Pointwise
 
 lemma LinearMap.exact_lsmul_mkQ_smul_top (M : Type v) [AddCommGroup M] [Module R M] (r : R) :
     Function.Exact (LinearMap.lsmul _ M r) (r • (⊤ : Submodule R M)).mkQ := by

@@ -80,7 +80,7 @@ considerations:
 
 ## References
 
-* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
+* {cite "billingsley1999"}[P. Billingsley, _Convergence of probability measures_]
 
 ## Tags
 
@@ -91,7 +91,7 @@ weak convergence of measures, finite measure
 
 noncomputable section
 
-open BoundedContinuousFunction Filter MeasureTheory Set Topology
+open BoundedContinuousFunction Filter Set Topology
 open scoped ENNReal NNReal Function
 
 namespace MeasureTheory

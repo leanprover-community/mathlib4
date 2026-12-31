@@ -437,8 +437,6 @@ section
 
 variable [HasLimitsOfShape K C] [HasLimitsOfShape J C]
 
-open CategoryTheory.prod
-
 /-- A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
 showing that $`\lim_k \lim_j G(j,k) ≅ \lim_j \lim_k G(j,k)`.
 -/
@@ -478,8 +476,6 @@ end
 section
 
 variable [HasColimitsOfShape K C] [HasColimitsOfShape J C]
-
-open CategoryTheory.prod
 
 @[simp]
 theorem colimitCurrySwapCompColimIsoColimitCurryCompColim_ι_ι_hom {j} {k} :

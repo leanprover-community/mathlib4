@@ -56,8 +56,6 @@ universe v u v' u'
 
 open CategoryTheory
 
-open TopCat
-
 open CategoryTheory.Limits CategoryTheory.Functor
 
 open TopologicalSpace Topology

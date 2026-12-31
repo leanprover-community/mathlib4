@@ -147,9 +147,9 @@ lemma Continuous.invFun {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 end PartialEquiv
 
-open Set Filter Function PartialEquiv
+open Set Filter Function
 
-open scoped Manifold Topology ContDiff
+open scoped Manifold ContDiff
 
 /-! ### Models with corners. -/
 
@@ -447,8 +447,6 @@ protected theorem locallyCompactSpace [LocallyCompactSpace E] (I : ModelWithCorn
   refine .of_hasBasis this ?_
   rintro x s ⟨-, hsc⟩
   exact (hsc.inter_right I.isClosed_range).image I.continuous_symm
-
-open TopologicalSpace
 
 protected theorem secondCountableTopology [SecondCountableTopology E] (I : ModelWithCorners 𝕜 E H) :
     SecondCountableTopology H :=
@@ -1001,8 +999,6 @@ theorem Topology.IsOpenEmbedding.isManifold_singleton {𝕜 E H : Type*}
   (h.toOpenPartialHomeomorph f).isManifold_singleton (by simp)
 
 namespace TopologicalSpace.Opens
-
-open TopologicalSpace
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω}

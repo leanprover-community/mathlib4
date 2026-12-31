@@ -33,8 +33,8 @@ projection `Φ.π : 𝟭 C ⟶ Φ.quotient` along
 
 ## References
 
-* {cite "stenstrom1971"}[Bo Stenström, Rings and Modules of Quotients]
-* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
+* {cite "stenstrom1971"}[B. Stenström, _Rings and Modules of Quotients_]
+* {cite "stenstrom1975"}[B. Stenström, _Rings of Quotients_]
 
 ## Tags
 

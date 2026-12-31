@@ -103,11 +103,7 @@ noncomputable section
 
 namespace AlgebraicGeometry
 
-open scoped DirectSum Pointwise
-
-open DirectSum SetLike.GradedMonoid Localization
-
-open Finset hiding mk_zero
+open DirectSum Localization
 
 variable {A σ : Type*}
 variable [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
@@ -117,8 +113,6 @@ variable [GradedRing 𝒜]
 open TopCat TopologicalSpace
 
 open CategoryTheory Opposite
-
-open ProjectiveSpectrum.StructureSheaf
 
 -- Porting note: currently require lack of hygiene to use in variable declarations
 -- maybe all make into notation3?
@@ -250,12 +244,8 @@ open GradedRing SetLike
 
 open Finset hiding mk_zero
 
-open HomogeneousLocalization
-
 variable {𝒜}
 variable {f : A} {m : ℕ} (f_deg : f ∈ 𝒜 m)
-
-open Lean
 
 /-- `mem_tac` tries to prove goals of the form `x ∈ 𝒜 i` when `x` has the form of:
 * `y ^ n` where `i = n • j` and `y ∈ 𝒜 j`.

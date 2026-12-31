@@ -23,7 +23,7 @@ We also construct the module of differentials
 
 universe v u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 attribute [local instance] IsScalarTower.of_compHom SMulCommClass.of_commMonoid
 

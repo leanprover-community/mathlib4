@@ -30,10 +30,6 @@ If `τ` is a bounded stopping time and `σ` is another stopping time, then the v
 
 public section
 
-open scoped MeasureTheory ENNReal
-
-open TopologicalSpace
-
 namespace MeasureTheory
 
 namespace Martingale

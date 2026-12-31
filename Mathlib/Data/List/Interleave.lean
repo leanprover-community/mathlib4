@@ -24,7 +24,7 @@ Interleaving of lists as an operation is defined in `Batteries/Data/List/Interle
 public section
 
 namespace List
-variable {α : Type*} {r s : α → α → Prop} {l l₁ l₂ l₃ l₄ : List α} {a b c : α}
+variable {α : Type*} {r s : α → α → Prop} {l l₁ l₂ : List α} {a b : α}
 
 variable (r) in
 /-- Relation for interleaving lists. `l₁.Interleaves l₂ r` means that `l₁` `r`-interleaves `l₂`,

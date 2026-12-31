@@ -24,10 +24,11 @@ This is used to conclude the Cayley-Hamilton theorem for f.g. modules over arbit
 @[expose] public section
 
 variable {ι : Type*} [Fintype ι]
-variable {M : Type*} [AddCommGroup M] (R : Type*) [CommRing R] [Module R M] (I : Ideal R)
+variable {M : Type*} [AddCommGroup M] (R : Type*) [CommRing R] [Module R M]
 variable (b : ι → M)
 
-open Polynomial Matrix
+open Matrix
+open scoped Polynomial
 
 /-- The composition of a matrix (as an endomorphism of `ι → R`) with the projection
 `(ι → R) →ₗ[R] M`. -/

@@ -23,7 +23,7 @@ to a set of kernels relate to the RKHSs of the constituant kernels.
 
 public noncomputable section
 
-open InnerProductSpace Submodule RKHS
+open Submodule
 
 namespace RKHS
 

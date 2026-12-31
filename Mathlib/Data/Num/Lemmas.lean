@@ -599,8 +599,6 @@ namespace Num
 
 variable {α : Type*}
 
-open PosNum
-
 theorem bit_to_nat (b n) : (bit b n : ℕ) = Nat.bit b n := by
   cases b <;> cases n <;> simp [bit, two_mul] <;> rfl
 
@@ -667,8 +665,6 @@ theorem add_toZNum (m n : Num) : Num.toZNum (m + n) = m.toZNum + n.toZNum := by
 end Num
 
 namespace PosNum
-
-open Num
 
 theorem pred_to_nat {n : PosNum} (h : 1 < n) : (pred n : ℕ) = Nat.pred n := by
   unfold pred

@@ -38,7 +38,7 @@ Simplicial objects equipped with a splitting form a category
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits Opposite SimplexCategory
+open CategoryTheory.Category CategoryTheory.Limits Opposite SimplexCategory
 
 open scoped Simplicial
 

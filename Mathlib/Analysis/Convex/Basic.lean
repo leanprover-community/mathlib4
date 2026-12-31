@@ -30,7 +30,7 @@ Generalize all this file to affine spaces.
 
 variable {𝕜 E F β : Type*}
 
-open LinearMap Set
+open Set
 
 open scoped Convex Pointwise
 
@@ -378,7 +378,7 @@ variable [CommSemiring 𝕜] [PartialOrder 𝕜]
 
 section AddCommMonoid
 
-variable [AddCommMonoid E] [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E}
+variable [AddCommMonoid E] [Module 𝕜 E] {s : Set E}
 
 theorem Convex.smul (hs : Convex 𝕜 s) (c : 𝕜) : Convex 𝕜 (c • s) :=
   hs.linear_image (LinearMap.lsmul _ _ c)
@@ -516,7 +516,7 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 section AddCommGroup
 
-variable [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E}
+variable [AddCommGroup E] [Module 𝕜 E] {s : Set E}
 
 /-- Alternative definition of set convexity, using division. -/
 theorem convex_iff_div :

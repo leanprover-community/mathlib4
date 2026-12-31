@@ -22,7 +22,7 @@ This linter is strictly tied to the `#clear_deprecations` command in
 
 meta section
 
-open Lean Elab Linter
+open Lean Linter
 
 namespace Mathlib.Linter
 

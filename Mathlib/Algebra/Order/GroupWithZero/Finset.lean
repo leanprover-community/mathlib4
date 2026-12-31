@@ -45,7 +45,7 @@ lemma inf'_mul_le_mul_inf'_of_nonneg [SemilatticeInf M₀] [PosMulMono M₀] [Mu
 end MonoidWithZero
 
 section GroupWithZero
-variable [GroupWithZero G₀] [SemilatticeSup G₀] {s : Finset ι} {a : G₀}
+variable [GroupWithZero G₀] [SemilatticeSup G₀] {a : G₀}
 
 lemma sup'_mul₀ [MulPosReflectLT G₀] (ha : 0 ≤ a) (f : ι → G₀) (s : Finset ι) (hs) :
     s.sup' hs f * a = s.sup' hs fun i ↦ f i * a := by

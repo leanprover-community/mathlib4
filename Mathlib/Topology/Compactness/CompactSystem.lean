@@ -41,7 +41,7 @@ This file defines compact systems of sets.
 
 open Set Nat
 
-variable {α : Type*} {S : Set (Set α)} {C : ℕ → Set α}
+variable {α : Type*} {S : Set (Set α)}
 
 section definition
 

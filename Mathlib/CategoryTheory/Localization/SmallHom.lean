@@ -50,7 +50,7 @@ class HasSmallLocalizedHom : Prop where
 
 attribute [instance] HasSmallLocalizedHom.small
 
-variable {X Y Z}
+variable {X Y}
 
 lemma hasSmallLocalizedHom_iff :
     HasSmallLocalizedHom.{w} W X Y ↔ Small.{w} (L.obj X ⟶ L.obj Y) := by

@@ -23,7 +23,6 @@ nonnegative rational number is a sum of squares.
 public section
 
 open AddSubmonoid Set
-open scoped NNRat
 
 namespace NNRat
 

@@ -21,7 +21,7 @@ limits for `K`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open CategoryTheory.Limits CategoryTheory.Functor
 
 noncomputable section
 

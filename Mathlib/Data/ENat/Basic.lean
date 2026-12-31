@@ -36,8 +36,6 @@ similarly for multiplication.
 
 @[expose] public section
 
-open Function
-
 assert_not_exists MonoidWithZero IsOrderedRing
 
 deriving instance Nontrivial,

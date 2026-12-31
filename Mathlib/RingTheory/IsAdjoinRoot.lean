@@ -707,7 +707,7 @@ end IsAdjoinRootMonic
 
 section Algebra
 
-open AdjoinRoot IsAdjoinRoot minpoly PowerBasis IsAdjoinRootMonic Algebra
+open AdjoinRoot minpoly PowerBasis IsAdjoinRootMonic
 
 theorem Algebra.adjoin.powerBasis'_minpoly_gen [IsDomain R] [IsDomain S] [IsTorsionFree R S]
     [IsIntegrallyClosed R] {x : S} (hx' : IsIntegral R x) :

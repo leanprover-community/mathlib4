@@ -67,7 +67,8 @@ separable measure, measure-dense, Lp space, second-countable
 
 public section
 
-open MeasurableSpace Set ENNReal TopologicalSpace symmDiff Real
+open MeasurableSpace Set ENNReal TopologicalSpace Real
+open scoped symmDiff
 
 namespace MeasureTheory
 

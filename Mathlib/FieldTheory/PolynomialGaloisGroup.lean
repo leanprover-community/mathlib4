@@ -41,8 +41,6 @@ assert_not_exists Real
 
 noncomputable section
 
-open scoped Polynomial
-
 open Module
 
 namespace Polynomial
@@ -354,7 +352,7 @@ theorem restrictComp_surjective (hq : q.natDegree ≠ 0) :
     ⟨splits_in_splittingField_of_comp p q hq⟩
   simpa only [restrictComp] using! restrict_surjective _ _
 
-variable {p q}
+variable {p}
 
 open scoped IntermediateField
 

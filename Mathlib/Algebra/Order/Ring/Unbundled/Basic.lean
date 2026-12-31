@@ -34,8 +34,6 @@ public section
 
 assert_not_exists IsOrderedMonoid MonoidHom
 
-open Function
-
 universe u
 
 variable {R : Type u} {α : Type*}

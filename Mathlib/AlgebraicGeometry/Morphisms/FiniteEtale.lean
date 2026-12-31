@@ -28,7 +28,7 @@ Statements about a single morphism `f` should assume `[IsFinite f] [Etale f]`.
 
 universe u
 
-open CategoryTheory Limits MorphismProperty
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 

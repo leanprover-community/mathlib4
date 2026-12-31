@@ -37,9 +37,10 @@ Given a group `G` and a ring `R`:
 
 @[expose] public section
 
-open Filter Set TopologicalSpace Function
+open Set
 
-open Filter Pointwise
+open Filter
+open scoped Pointwise
 
 open scoped Topology
 

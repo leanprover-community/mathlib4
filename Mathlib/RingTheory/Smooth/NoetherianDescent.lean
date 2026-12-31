@@ -21,7 +21,8 @@ The analogous result for etale algebras is also provided.
 
 universe u
 
-open TensorProduct MvPolynomial
+open MvPolynomial
+open scoped TensorProduct
 
 namespace Algebra.Smooth
 

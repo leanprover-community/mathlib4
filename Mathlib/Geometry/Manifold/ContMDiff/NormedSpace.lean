@@ -25,7 +25,7 @@ in the form of `LieAddGroup` and `ContMDiffSMul` instances.
 public section
 
 open Set ChartedSpace
-open scoped Topology Manifold
+open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   -- declare a charted space `M` over the pair `(E, H)`.

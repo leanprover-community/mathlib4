@@ -21,7 +21,8 @@ universe w v' v u' u
 
 namespace CategoryTheory
 
-open Limits Opposite Cardinal
+open Limits Opposite
+open scoped Cardinal
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 

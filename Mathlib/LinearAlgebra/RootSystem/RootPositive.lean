@@ -37,7 +37,7 @@ positive semi-definite on weight space and positive-definite on the span of root
 
 noncomputable section
 
-open FaithfulSMul Function Set Submodule
+open FaithfulSMul Set Submodule
 
 variable {ι R S M N : Type*} [CommRing S] [LinearOrder S]
   [CommRing R] [Algebra S R]

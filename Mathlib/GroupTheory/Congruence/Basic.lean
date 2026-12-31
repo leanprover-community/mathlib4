@@ -33,7 +33,7 @@ quotient monoid, isomorphism theorems
 
 variable (M : Type*) {N : Type*} {P : Type*}
 
-open Function Setoid
+open Function
 
 variable {M}
 
@@ -41,9 +41,7 @@ namespace Con
 
 section
 
-variable [Mul M] [Mul N] [Mul P] (c : Con M)
-
-variable {c}
+variable [Mul M] [Mul N]
 
 /-- Given types with multiplications `M, N`, the product of two congruence relations `c` on `M` and
 `d` on `N`: `(x₁, x₂), (y₁, y₂) ∈ M × N` are related by `c.prod d` iff `x₁` is related to `y₁`
@@ -155,8 +153,6 @@ theorem to_submonoid_inj (c d : Con M) (H : (c : Submonoid (M × M)) = d) : c = 
 @[to_additive]
 theorem le_iff {c d : Con M} : c ≤ d ↔ (c : Submonoid (M × M)) ≤ d :=
   ⟨fun h _ H => h H, fun h x y hc => h <| show (x, y) ∈ c from hc⟩
-
-variable (x y : M)
 
 @[to_additive (attr := simp)]
 -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11036): removed dot notation

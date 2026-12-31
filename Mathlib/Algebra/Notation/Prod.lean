@@ -21,7 +21,7 @@ public section
 
 assert_not_exists Monoid DenselyOrdered
 
-variable {G H M N R S : Type*}
+variable {G M N R S : Type*}
 
 namespace Prod
 

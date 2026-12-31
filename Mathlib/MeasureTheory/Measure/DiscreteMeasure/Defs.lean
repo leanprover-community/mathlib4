@@ -42,8 +42,7 @@ discrete measure, weight function, mass function, sum of Dirac measures
 
 @[expose] public section
 
-open Function Set
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 namespace MeasureTheory
 

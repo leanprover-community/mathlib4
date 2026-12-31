@@ -16,10 +16,6 @@ public section
 
 namespace RingHom
 
-open scoped TensorProduct
-
-open TensorProduct Algebra.TensorProduct
-
 theorem isIntegral_stableUnderComposition : StableUnderComposition fun f => f.IsIntegral := by
   introv R hf hg; exact hf.trans _ _ hg
 

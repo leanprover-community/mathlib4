@@ -34,7 +34,7 @@ of a ball of radius `ε > 0` on the unit sphere.
 @[expose] public section
 
 open Set Function Metric MeasurableSpace intervalIntegral
-open scoped Pointwise ENNReal NNReal
+open scoped Pointwise NNReal
 
 local notation "dim" => Module.finrank ℝ
 

@@ -54,7 +54,7 @@ universe u v
 section Ring
 
 variable {R : Type u} {M : Type v} [Ring R] [AddCommGroup M] [Module R M]
-variable {ι : Type*} (b : Basis ι R M)
+variable {ι : Type*}
 
 open Submodule.IsPrincipal Submodule
 
@@ -92,10 +92,10 @@ theorem dvd_generator_iff {R : Type*} [CommSemiring R] {I : Ideal R} [I.IsPrinci
 
 section PrincipalIdealDomain
 
-open Submodule.IsPrincipal Set Submodule
+open Set Submodule
 
 variable {ι : Type*} {R : Type*} [CommRing R]
-variable {M : Type*} [AddCommGroup M] [Module R M] {b : ι → M}
+variable {M : Type*} [AddCommGroup M] [Module R M]
 
 section StrongRankCondition
 

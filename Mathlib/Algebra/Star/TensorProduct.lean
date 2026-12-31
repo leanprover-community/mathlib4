@@ -23,8 +23,6 @@ variable {R A B : Type*}
   [AddCommMonoid A] [StarAddMonoid A] [Module R A] [StarModule R A]
   [AddCommMonoid B] [StarAddMonoid B] [Module R B] [StarModule R B]
 
-open scoped TensorProduct
-
 instance : Star (A ⊗[R] B) where
   star x := congr (starLinearEquiv R) (starLinearEquiv R) x
 

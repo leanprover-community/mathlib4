@@ -23,7 +23,8 @@ See `Mathlib/CategoryTheory/Monoidal/Closed/FunctorToTypes.lean`.
 
 universe w v' v u u'
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 

@@ -26,7 +26,7 @@ This file provides several ways to construct new measurable spaces and functions
 
 assert_not_exists Filter
 
-open Set Function MeasureTheory
+open Set Function
 
 universe uι
 

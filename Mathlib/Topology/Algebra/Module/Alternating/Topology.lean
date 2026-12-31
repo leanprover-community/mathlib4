@@ -20,8 +20,7 @@ and most of the lemmas follow from the corresponding lemmas about `ContinuousMul
 
 @[expose] public section
 
-open Bornology Function Set Topology
-open scoped UniformConvergence Filter
+open Bornology Set Topology
 
 namespace ContinuousAlternatingMap
 
@@ -318,7 +317,7 @@ end ContinuousAlternatingMap
 
 namespace ContinuousLinearMap
 variable (𝕜 E F G ι : Type*) [NormedField 𝕜]
-  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [ContinuousSMul 𝕜 E]
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
   [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousConstSMul 𝕜 F]
   [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [IsTopologicalAddGroup G]

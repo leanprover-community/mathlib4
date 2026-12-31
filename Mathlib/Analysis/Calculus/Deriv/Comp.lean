@@ -38,7 +38,7 @@ public section
 
 universe u v w
 
-open scoped Topology Filter ENNReal
+open scoped Topology
 
 open Filter Set
 
@@ -333,8 +333,6 @@ end Composition
 section CompositionVector
 
 /-! ### Derivative of the composition of a function between vector spaces and a function on `𝕜` -/
-
-open ContinuousLinearMap
 
 variable {l : F → E} {l' : F →L[𝕜] E} {y : F}
 variable (x)

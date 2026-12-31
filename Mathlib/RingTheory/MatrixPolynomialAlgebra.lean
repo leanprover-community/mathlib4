@@ -27,14 +27,13 @@ We will use this algebra isomorphism to prove the Cayley-Hamilton theorem.
 
 universe u v w
 
-open Polynomial TensorProduct
-open Algebra.TensorProduct (algHomOfLinearMapTensorProduct includeLeft)
+open Polynomial
 
 noncomputable section
 
 variable (R A : Type*)
 variable [CommSemiring R]
-variable [Semiring A] [Algebra R A]
+variable [Semiring A]
 
 open Matrix
 
@@ -65,8 +64,6 @@ noncomputable def matPolyEquiv : Matrix n n R[X] ≃ₐ[R] (Matrix n n R)[X] :=
 @[simp] theorem matPolyEquiv_diagonal_X :
     matPolyEquiv (diagonal fun _ : n => (X : R[X])) = X := by
   rw [← matPolyEquiv_symm_X, AlgEquiv.apply_symm_apply]
-
-open Finset
 
 unseal Algebra.TensorProduct.mul in
 theorem matPolyEquiv_coeff_apply_aux_1 (i j : n) (k : ℕ) (x : R) :

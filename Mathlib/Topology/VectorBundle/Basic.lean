@@ -78,7 +78,7 @@ protected class Bundle.Pretrivialization.IsLinear [AddCommMonoid F] [Module R F]
 
 namespace Bundle.Pretrivialization
 
-variable (e : Pretrivialization F (π F E)) {x : TotalSpace F E} {b : B} {y : E b}
+variable (e : Pretrivialization F (π F E))
 
 theorem linear [AddCommMonoid F] [Module R F] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
     [e.IsLinear R] {b : B} (hb : b ∈ e.baseSet) :
@@ -169,7 +169,7 @@ protected class Trivialization.IsLinear [AddCommMonoid F] [Module R F] [∀ x, A
 
 namespace Trivialization
 
-variable (e : Trivialization F (π F E)) {x : TotalSpace F E} {b : B} {y : E b}
+variable (e : Trivialization F (π F E))
 
 protected theorem linear [AddCommMonoid F] [Module R F] [∀ x, AddCommMonoid (E x)]
     [∀ x, Module R (E x)] [e.IsLinear R] {b : B} (hb : b ∈ e.baseSet) :
@@ -363,8 +363,6 @@ theorem zeroSection_snd [∀ x, Zero (E x)] (x : B) : (zeroSection F E x).snd = 
 
 end Bundle
 
-open Bundle
-
 variable [NontriviallyNormedField R] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
   [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)]
   [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
@@ -557,10 +555,6 @@ section
 
 variable [NontriviallyNormedField R] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
   [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B] [∀ x, TopologicalSpace (E x)]
-
-open TopologicalSpace
-
-open VectorBundle
 
 /--
 This structure permits to define a vector bundle when trivializations are given as local
@@ -913,7 +907,7 @@ theorem continuous_proj : Continuous Z.proj :=
 theorem isOpenMap_proj : IsOpenMap Z.proj :=
   Z.toFiberBundleCore.isOpenMap_proj
 
-variable {i j}
+variable {i}
 
 @[simp, mfld_simps]
 theorem localTriv_continuousLinearMapAt {b : B} (hb : b ∈ (Z.localTriv i).baseSet) :
