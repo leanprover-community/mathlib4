@@ -76,27 +76,27 @@ def CommandStart.endPos (stx : Syntax) : Option String.Pos.Raw :=
   else none
 
 /--
-`dropUnlinted stx` replaces the parts of the declarations in `stx` that come after the last position
-inspected by the linter (the type and the value) by a hole. Pretty-printing the result
-is much cheaper than pretty-printing `stx`, but yields the same text up to `CommandStart.endPos`.
+`dropUnlinted upTo stx` replaces the types and values of declarations in `stx` that start at
+position `upTo` or later by a hole. This makes pretty-printing much cheaper, and does not change the
+formatting of anything before `upTo`.
 -/
-partial def dropUnlinted (stx : Syntax) : Syntax :=
+partial def dropUnlinted (upTo : String.Pos.Raw) (stx : Syntax) : Syntax :=
   match stx with
   | .node info kind args =>
-    if kind == ``Parser.Term.typeSpec then
+    if kind == ``Parser.Term.typeSpec && isUnlinted stx[1] then
       .node info kind (args.set! 1 hole)
-    else if kind == ``Parser.Command.declValSimple then
-      .node info kind #[args[0]!, hole, suffix, mkNullNode]
-    else if kind == ``Parser.Command.declValEqns || kind == ``Parser.Command.whereStructInst then
-      .node .none ``Parser.Command.declValSimple #[mkAtom ":=", hole, suffix, mkNullNode]
+    else if (kind == ``Parser.Command.declValSimple || kind == ``Parser.Command.declValEqns ||
+        kind == ``Parser.Command.whereStructInst) && isUnlinted stx then
+      mkNode ``Parser.Command.declValSimple #[mkAtom ":=", hole,
+        mkNode ``Parser.Termination.suffix #[mkNullNode, mkNullNode], mkNullNode]
     else
-      .node info kind (args.map dropUnlinted)
+      .node info kind (args.map (dropUnlinted upTo))
   | _ => stx
 where
+  /-- Does `stx` start at position `upTo` or later? -/
+  isUnlinted (stx : Syntax) : Bool := stx.getPos?.any (upTo ≤ ·)
   /-- The syntax `_`. -/
   hole : Syntax := mkNode ``Parser.Term.hole #[mkAtom "_"]
-  /-- An empty termination hint. -/
-  suffix : Syntax := mkNode ``Parser.Termination.suffix #[mkNullNode, mkNullNode]
 
 /--
 A `FormatError` is the main structure tracking how some surface syntax differs from its
@@ -170,19 +170,12 @@ While scanning the two strings, accumulate any discrepancies --- with some heuri
 flagging some line-breaking changes.
 (The pretty-printer does not always produce desirably formatted code.)
 
-The scan stops once at most `rest` bytes of `L` are left.
+The scan stops as soon as fewer than `rest` bytes of `L` are left.
 -/
 partial
 def parallelScanAux (as : Array FormatError) (L M : String.Slice) (rest : Nat := 0) :
     Array FormatError := Id.run do
-  if L.utf8ByteSize ≤ rest && rest != 0 then return as
-  let m := M.front
-  if M.isEmpty || (m.isWhitespace && M.trimAscii.isEmpty) then return as
-  let l := L.front
-  -- Fast path: two equal characters that cannot start or end a comment.
-  if l == m && l != '/' && l != '-' && !l.isWhitespace then
-    parallelScanAux as (L.drop 1) (M.drop 1) rest
-  else
+  if L.utf8ByteSize < rest || M.trimAscii.isEmpty then as else
   -- We try as hard as possible to scan the strings one character at a time.
   -- However, single line comments introduced with `--` pretty-print differently than `/--`.
   -- So, we first look ahead for `/--`: the linter will later ignore doc-strings, so it does not
@@ -218,7 +211,8 @@ def parallelScanAux (as : Array FormatError) (L M : String.Slice) (rest : Nat :=
   else
     let ls := L.drop 1
     let ms := M.drop 1
-    match l with
+    let m := M.front
+    match L.front with
     | ' ' =>
       if m.isWhitespace then
         parallelScanAux as ls ms.trimAsciiStart rest
@@ -355,31 +349,35 @@ def whitespaceLinter : Linter where run := withSetOptionIn fun stx ↦ do
     return
   if (← get).messages.hasErrors then
     return
+  if stx.find? (·.isOfKind ``runCmd) |>.isSome then
+    return
   -- If a command does not start on the first column, emit a warning.
   if let some pos := stx.getPos? then
     let colStart := ((← getFileMap).toPosition pos).column
-    if colStart ≠ 0 && (stx.find? (·.isOfKind ``runCmd)).isNone then
+    if colStart ≠ 0 then
       Linter.logLint linter.style.whitespace stx
         m!"'{stx}' starts on column {colStart}, \
           but all commands should start at the beginning of the line."
-  let some upTo := CommandStart.endPos stx | return
   -- We skip `macro_rules`, since they cause parsing issues.
-  if stx.find? (fun s ↦ s.isOfKind `Lean.Parser.Command.macro_rules || s.isOfKind ``runCmd)
-      |>.isSome then
+  if stx.find? (·.isOfKind `Lean.Parser.Command.macro_rules) |>.isSome then
     return
+  let some upTo := CommandStart.endPos stx | return
 
   let origSubstring := stx.getSubstring?.getD default
   let orig := origSubstring.toString
-  -- Nothing after `upTo` is reported, so there is no need to scan it.
-  let rest := upTo.byteDistance origSubstring.stopPos
-  -- Fast path: almost always, there is nothing to report. We check this without pretty-printing the
-  -- type and the value. Otherwise, we start again with all of `stx`, to get accurate messages.
-  let clean ←
-    try
-      let fmt ← liftCoreM <| PrettyPrinter.ppCategory `command (dropUnlinted stx)
-      pure (parallelScan orig fmt.pretty rest).isEmpty
-    catch _ => pure false
-  if clean then return
+  let verbose := Linter.getLinterValue linter.style.whitespace.verbose (← getLinterOptions)
+  -- We only report issues before `upTo`, so there is no need to scan the source much further.
+  -- The verbose mode also reports internal errors after `upTo`, so it does not use any shortcuts.
+  let rest := if verbose then 0 else upTo.byteDistance origSubstring.stopPos
+  -- Usually, there is nothing to report. Check this first, without pretty-printing types and values.
+  -- If there may be something to report, start again with all of `stx`, to get accurate messages.
+  unless verbose do
+    let clean ←
+      try
+        let fmt ← liftCoreM <| PrettyPrinter.ppCategory `command (dropUnlinted upTo stx)
+        pure (parallelScan orig fmt.pretty rest).isEmpty
+      catch _ => pure false
+    if clean then return
 
   let fmt : Option Format ←
       try
@@ -392,7 +390,6 @@ def whitespaceLinter : Linter where run := withSetOptionIn fun stx ↦ do
   if let some fmt := fmt then
     let st := fmt.pretty
     let scan := parallelScan orig st rest
-    if scan.isEmpty then return
 
     let docStringEnd := stx.find? (·.isOfKind ``Parser.Command.docComment) |>.getD default
     let docStringEnd := docStringEnd.getTailPos? |>.getD default

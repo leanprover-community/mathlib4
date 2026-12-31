@@ -21,6 +21,61 @@ Note: This linter can be disabled with `set_option linter.style.whitespace false
 #guard_msgs in
 example: True := trivial
 
+-- The linter first inspects a version of the command without types and values. The following tests
+-- check that this does not change its behaviour.
+section dropUnlinted
+
+-- The type of an `inductive` is linted, even if it starts with an underscore.
+/--
+warning: extra space in the source
+
+This part of the code
+  '_root_.Nat  → Type'
+should be written as
+  '_root_.Nat →
+  '
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+-/
+#guard_msgs in
+inductive UnderscoreType : _root_.Nat  → Type
+
+-- Without a type, the part of the value before the first type ascription is linted.
+/--
+warning: extra space in the source
+
+This part of the code
+  '_root_.id  (fun'
+should be written as
+  ' (fun'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+-/
+#guard_msgs in
+abbrev underscoreValue := _root_.id  (fun x : Nat => x)
+
+-- A missing space right before the end of the linted region is only reported on its own.
+#guard_msgs in
+example (a : Nat):Nat := a
+
+/--
+warning: missing space in the source
+
+This part of the code
+  'Nat): Nat'
+should be written as
+  'Nat) : Nat'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+-/
+#guard_msgs in
+example (a : Nat): Nat := a
+
+end dropUnlinted
+
 -- Constructs that are ignored by the linter, and (former) false positives.
 section noFalsePositives
 
