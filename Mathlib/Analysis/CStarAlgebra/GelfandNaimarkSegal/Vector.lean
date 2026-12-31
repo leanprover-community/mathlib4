@@ -90,12 +90,9 @@ theorem PositiveLinearMap.GNSvec_exists :
   apply cauchy_map_iff_exists_tendsto.mp ∘ Metric.cauchy_iff.mpr
   simp only [map_neBot, gt_iff_lt, mem_map, true_and]
   intro ε _
-  -- We establish that f x gets within ε ^ 2 / 64 of ‖f‖
-  obtain ⟨withinNormSet, _, _⟩ :=
-    exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε^2 / 64) (by positivity))
-  /- We choose/construct a set from 'far enough' along our filter that all elements are
-    non-negative, in the unit ball, and their image under f is within ε ^ 2 / 64 of ‖f‖ -/
-  let almostSet := unitInterval A ∩ withinNormSet
+  -- We create a set whose elements' image under f is within ε ^ 2 / 64 of ‖f‖
+  obtain ⟨set1⟩ := exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε ^ 2 / 64) (by positivity))
+  let almostSet := unitInterval A ∩ set1
   -- We choose an element from that set to use in the triangle inequality later on
   obtain ⟨α, _⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
     (instNeBotApproximateUnit A) almostSet (by simp_all [almostSet]))
@@ -103,11 +100,11 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : 0 ≤ ‖f‖ := f.opNorm_nonneg
   /- We use the approximate unit property to choose a set even further along our filter so that
   dist (y * α) α < ε ^ 2 / (64 * (‖f‖ + 1)) for any y in our new set -/
-  obtain ⟨withinNorm2Set, _, withinNorm2SetProp⟩ := exists_mem (Metric.tendsto_nhds.mp
+  obtain ⟨set2, _, set2Prop⟩ := exists_mem (Metric.tendsto_nhds.mp
     ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (64 * (‖f‖ + 1))) (by positivity))
   /- We define the set in our filter whose elements have all the desirable properties. So, our
-  goal is now essentially to prove that the set's diameter is less than ε -/
-  let mainSet := almostSet ∩ withinNorm2Set
+  goal is now essentially to prove that this set's diameter is less than ε -/
+  let mainSet := almostSet ∩ set2
   have mainSetInFilter : mainSet ∈ approximateUnit A := by simp_all [mainSet, almostSet]
   use mainSet.image (fun x ↦ (f.toPreGNS x : f.GNS))
   simp only [Set.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
@@ -119,14 +116,14 @@ theorem PositiveLinearMap.GNSvec_exists :
     nth_rw 3 [dist_comm] at h
     linarith [this x (by grind), this y (by grind)]
   intro b hb
-  -- change the goal to use normSq instead of norm
+  -- Change the goal to use normSq instead of norm
   suffices (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 16 by nlinarith [this]
-  -- establish a useful lemma for the final calculation
+  -- Establish a useful lemma for the final calculation
   have lower_bound_aux : - ε ^ 2 / 64 ≤ (f (b * α - α)).re := by
     have h2 : -ε ^ 2 / 64 = -(ε ^ 2 / 64) := by field_simp
-    simp_rw [dist_eq_norm] at withinNorm2SetProp
+    simp_rw [dist_eq_norm] at set2Prop
     grw [h2, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
-      withinNorm2SetProp b (by grind)]
+      set2Prop b (by grind)]
     field_simp; simp
   have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
   have : ‖f‖ - ε ^ 2 / 64 < (f α).re := by exact_mod_cast (lt_def.mp (sub_lt_comm.mp this)).left
