@@ -17,7 +17,7 @@ universe w v' v u u'
 
 namespace CategoryTheory.Enriched
 
-open Limits HasConicalLimit
+open Limits
 
 /-- A category has a conical terminal object
 if it has a conical limit over the empty diagram. -/

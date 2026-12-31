@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
 /-!
 # The functions `x ↦ x * log x` and `x ↦ - x * log x`
 
@@ -43,20 +45,7 @@ lemma self_sub_one_le_mul_log {x : ℝ} (h0 : 0 ≤ x) : x - 1 ≤ x * x.log := 
 
 @[fun_prop]
 lemma continuous_mul_log : Continuous fun x ↦ x * log x := by
-  rw [continuous_iff_continuousAt]
-  intro x
-  obtain hx | rfl := ne_or_eq x 0
-  · exact (continuous_id'.continuousAt).mul (continuousAt_log hx)
-  rw [ContinuousAt, zero_mul]
-  simp_rw [mul_comm _ (log _)]
-  nth_rewrite 1 [← nhdsWithin_univ]
-  have : (Set.univ : Set ℝ) = Set.Iio 0 ∪ Set.Ioi 0 ∪ {0} := by ext; simp
-  rw [this, nhdsWithin_union, nhdsWithin_union]
-  simp only [nhdsWithin_singleton, Filter.tendsto_sup]
-  refine ⟨⟨tendsto_log_mul_self_nhdsLT_zero, ?_⟩, ?_⟩
-  · simpa only [rpow_one] using tendsto_log_mul_rpow_nhdsGT_zero zero_lt_one
-  · convert tendsto_pure_nhds (fun x ↦ log x * x) 0
-    simp
+  simpa [mul_comm] using continuous_log_mul_rPow one_pos
 
 @[fun_prop]
 lemma Continuous.mul_log {X : Type*} [TopologicalSpace X] {f : X → ℝ} (hf : Continuous f) :

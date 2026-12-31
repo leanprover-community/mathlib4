@@ -29,7 +29,7 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice IsOrderedMonoid
 
-open Multiset Subtype
+open Multiset
 
 universe u
 
@@ -203,7 +203,8 @@ end Empty
 end Finset
 
 namespace Mathlib.Meta
-open Qq Lean Meta
+open Lean Meta
+open scoped Qq
 
 /-- Attempt to prove that a finset is nonempty using `simp`. -/
 meta def proveFinsetNonempty {u : Level} {α : Q(Type u)} (s : Q(Finset $α)) :

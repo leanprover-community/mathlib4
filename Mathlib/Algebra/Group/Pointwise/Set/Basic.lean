@@ -249,6 +249,9 @@ theorem inv_singleton (a : α) : ({a} : Set α)⁻¹ = {a⁻¹} := by
 theorem inv_insert (a : α) (s : Set α) : (insert a s)⁻¹ = insert a⁻¹ s⁻¹ := by
   rw [insert_eq, union_inv, inv_singleton, insert_eq]
 
+@[to_additive (attr := simp)]
+theorem inv_preimage' {ι : Type*} (f : ι → α) : (f⁻¹) ⁻¹' s = f ⁻¹' (s⁻¹) := rfl
+
 @[to_additive]
 theorem inv_range {ι : Sort*} {f : ι → α} : (range f)⁻¹ = range fun i => (f i)⁻¹ := by
   rw [← image_inv_eq_inv]
@@ -276,8 +279,6 @@ theorem forall_inv_mem {p : α → Prop} : (∀ x, x⁻¹ ∈ s → p x) ↔ ∀
 theorem exists_inv_mem {p : α → Prop} : (∃ x, x⁻¹ ∈ s ∧ p x) ↔ ∃ x ∈ s, p x⁻¹ := by
   rw [← (Equiv.inv _).exists_congr_right]
   simp
-
-open MulOpposite
 
 @[to_additive]
 theorem image_op_inv : op '' s⁻¹ = (op '' s)⁻¹ := by
@@ -417,8 +418,6 @@ theorem coe_singletonMulHom : (singletonMulHom : α → Set α) = singleton :=
 @[to_additive (attr := simp)]
 theorem singletonMulHom_apply (a : α) : singletonMulHom a = {a} :=
   rfl
-
-open MulOpposite
 
 @[to_additive (attr := simp)]
 theorem image_op_mul : op '' (s * t) = op '' t * op '' s :=
@@ -755,7 +754,7 @@ lemma Nontrivial.mul_right : s.Nontrivial → t.Nonempty → (s * t).Nontrivial 
 end IsRightCancelMul
 
 section CancelMonoid
-variable [CancelMonoid α] {s : Set α} {a : α} {n : ℕ}
+variable [CancelMonoid α] {s : Set α}
 
 @[to_additive]
 lemma Nontrivial.pow (hs : s.Nontrivial) : ∀ {n}, n ≠ 0 → (s ^ n).Nontrivial
@@ -771,8 +770,6 @@ protected def commMonoid [CommMonoid α] : CommMonoid (Set α) :=
   { Set.monoid, Set.commSemigroup with }
 
 scoped[Pointwise] attribute [instance] Set.commMonoid Set.addCommMonoid
-
-open scoped Pointwise
 
 section DivisionMonoid
 
@@ -1062,8 +1059,6 @@ lemma inv_pi (s : Set ι) (t : ∀ i, Set (α i)) : (s.pi t)⁻¹ = s.pi fun i �
 end Pi
 
 section Pointwise
-
-open scoped Pointwise
 
 @[to_additive]
 lemma MapsTo.mul [Mul β] {A : Set α} {B₁ B₂ : Set β} {f₁ f₂ : α → β}

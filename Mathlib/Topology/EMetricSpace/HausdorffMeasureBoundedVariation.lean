@@ -29,7 +29,8 @@ one-dimensional Hausdorff measure of the image `f '' s`.
 
 public section
 
-open ENNReal Set Filter Topology Metric
+open Set
+open scoped ENNReal
 
 namespace MeasureTheory.Measure
 variable {α E : Type*} [EMetricSpace E] [MeasurableSpace E] [BorelSpace E]

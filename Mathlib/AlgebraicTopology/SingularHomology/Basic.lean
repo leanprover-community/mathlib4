@@ -54,7 +54,7 @@ def singularHomologyFunctor [CategoryWithHomology C] : C ⥤ TopCat.{w} ⥤ C :=
 
 section Adjunction
 
-open Limits _root_.SSet
+open _root_.SSet
 open scoped Simplicial
 open HomologicalComplex (eval)
 

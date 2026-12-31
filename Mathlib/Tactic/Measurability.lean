@@ -17,7 +17,6 @@ public meta section
 
 open Lean
 open Lean.Meta (MetaM)
-open Lean.Parser.Tactic (optConfig)
 open Mathlib.Meta.FunProp (isFunPropGoal)
 
 /--

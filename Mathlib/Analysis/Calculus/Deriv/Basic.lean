@@ -96,10 +96,10 @@ universe u v w
 
 noncomputable section
 
-open scoped Topology ENNReal NNReal
-open Filter Asymptotics Set
+open scoped Topology NNReal Asymptotics
+open Filter Set
 
-open ContinuousLinearMap (smulRight toSpanSingleton_inj toSpanSingleton)
+open ContinuousLinearMap (toSpanSingleton_inj toSpanSingleton)
 
 section TVS
 
@@ -484,7 +484,7 @@ variable {f f₀ f₁ : 𝕜 → F}
 variable {f' f₀' f₁' g' : F}
 variable {x : 𝕜}
 variable {s t : Set 𝕜}
-variable {L L₁ L₂ : Filter (𝕜 × 𝕜)}
+variable {L : Filter (𝕜 × 𝕜)}
 
 theorem hasDerivAtFilter_iff_isLittleO :
     HasDerivAtFilter f f' L ↔

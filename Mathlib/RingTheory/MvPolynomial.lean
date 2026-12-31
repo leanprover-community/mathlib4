@@ -21,8 +21,6 @@ public section
 
 noncomputable section
 
-open Submodule
-
 universe u v
 
 namespace MvPolynomial

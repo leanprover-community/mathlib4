@@ -82,9 +82,9 @@ maximum modulus principle, complex analysis
 
 public section
 
-open TopologicalSpace Metric Set Filter Function AffineMap Bornology
+open Metric Set Filter Function AffineMap Bornology
 
-open scoped Topology Filter NNReal Real
+open scoped Topology Real
 
 universe u v w
 

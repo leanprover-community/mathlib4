@@ -17,14 +17,13 @@ This file proves that finitely many conditions eventually hold if each of them e
 
 public section
 
-open Function Set Order
-open scoped symmDiff
+open Function Set
 
 universe u v w x y
 
 namespace Filter
 
-variable {α : Type u} {f : Filter α} {s : Set α}
+variable {α : Type u} {f : Filter α}
 
 @[simp]
 theorem biInter_mem {β : Type v} {s : β → Set α} {is : Set β} (hf : is.Finite) :
@@ -56,7 +55,7 @@ variable {α : Type u} {β : Type v} {ι : Sort x}
 
 section Lattice
 
-variable {f g : Filter α} {s t : Set α}
+variable {f : Filter α}
 
 theorem mem_generate_iff {s : Set <| Set α} {U : Set α} :
     U ∈ generate s ↔ ∃ t ⊆ s, Set.Finite t ∧ ⋂₀ t ⊆ U := by
@@ -288,7 +287,7 @@ lemma eventually_subset_of_finite {ι : Type*} {f : Filter ι} {s : ι → Set �
 -/
 
 section EventuallyEq
-variable {l : Filter α} {f g : α → β}
+variable {l : Filter α}
 
 variable {l : Filter α}
 

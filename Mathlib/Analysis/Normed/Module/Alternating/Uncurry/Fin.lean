@@ -45,7 +45,7 @@ to prove that the second exterior derivative of a differential form is zero.
 
 @[expose] public section
 
-open Fin Function
+open Fin
 
 namespace ContinuousAlternatingMap
 

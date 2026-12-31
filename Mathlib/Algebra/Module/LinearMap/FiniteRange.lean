@@ -38,7 +38,7 @@ In this file, we define:
 
 @[expose] public section
 
-open LinearMap Submodule Module
+open Submodule Module
 
 namespace LinearMap
 
@@ -178,7 +178,6 @@ section CommRing
 variable [CommRing K]
   [AddCommGroup V] [Module K V]
   [AddCommGroup V₂] [Module K V₂]
-  [AddCommGroup V₃] [Module K V₃]
 
 @[simp] lemma HasNoetherianRange.smul {f : V →ₗ[K] V₂}
     (hf : f.HasNoetherianRange) (c : K) : (c • f).HasNoetherianRange :=

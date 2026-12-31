@@ -44,7 +44,7 @@ namespace MvPowerSeries
 
 open scoped Topology
 
-open Filter MvPolynomial RingHom Set TopologicalSpace UniformSpace
+open Filter MvPolynomial RingHom Set UniformSpace
 
 /- ## Necessary conditions -/
 

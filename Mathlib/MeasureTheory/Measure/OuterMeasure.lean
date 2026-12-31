@@ -25,7 +25,7 @@ measure, outer measure
 
 namespace MeasureTheory
 
-variable {α : Type*} [ms : MeasurableSpace α] {s t : Set α}
+variable {α : Type*} [ms : MeasurableSpace α]
 
 /-- Obtain a measure by giving an outer measure where all sets in the σ-algebra are
   Carathéodory measurable. -/

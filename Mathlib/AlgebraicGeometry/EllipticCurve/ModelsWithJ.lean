@@ -38,7 +38,7 @@ elliptic curve, weierstrass equation, j invariant
 
 namespace WeierstrassCurve
 
-variable (R : Type*) [CommRing R] (W : WeierstrassCurve R)
+variable (R : Type*) [CommRing R]
 
 /-- The Weierstrass curve `Y² + Y = X³`. It is of j-invariant 0 if it is an elliptic curve. -/
 def ofJ0 : WeierstrassCurve R :=
@@ -80,7 +80,7 @@ lemma ofJNe0Or1728_Δ : (ofJNe0Or1728 j).Δ = j ^ 2 * (j - 1728) ^ 9 := by
   simp only [ofJNe0Or1728, Δ, b₂, b₄, b₆, b₈]
   ring1
 
-variable (R) [W.IsElliptic]
+variable (R)
 
 -- TODO: change to `[IsUnit ...]` once https://github.com/leanprover-community/mathlib4/issues/17458 is merged
 /-- When 3 is a unit, `Y² + Y = X³` is an elliptic curve.

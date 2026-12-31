@@ -43,8 +43,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-open scoped NNReal
-
 open Module.End Metric RCLike InnerProductSpace
 
 namespace ContinuousLinearMap

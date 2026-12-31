@@ -30,14 +30,15 @@ namespace NumberField
 
 variable (K 𝒪 : Type*) [Field K] [NumberField K] [CommRing 𝒪] [Algebra 𝒪 K]
 
-open IntermediateField IsDedekindDomain
+open IsDedekindDomain
 
 section
 
 variable [IsFractionRing 𝒪 K] [IsDedekindDomain 𝒪] [CharZero 𝒪]
 variable [Module.Finite ℤ 𝒪]
 
-open nonZeroDivisors IntermediateField Module
+open IntermediateField Module
+open scoped nonZeroDivisors
 
 lemma absNorm_differentIdeal : (differentIdeal ℤ 𝒪).absNorm = (discr K).natAbs := by
   rw [Ideal.absNorm_apply]

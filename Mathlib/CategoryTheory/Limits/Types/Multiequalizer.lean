@@ -21,8 +21,6 @@ that `c` is a limit iff the canonical map
 
 universe v u
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 variable {J : MulticospanShape} (I : MulticospanIndex J (Type u))

@@ -17,7 +17,7 @@ The tactic `nth_rewrite` and `nth_rw` are variants of `rewrite` and `rw` that on
 public meta section
 namespace Mathlib.Tactic
 
-open Lean Elab Tactic Meta Parser.Tactic
+open Lean Parser.Tactic
 
 /-- `nth_rewrite` is a variant of `rewrite` that only changes the `n₁, ..., nₖ`ᵗʰ _occurrence_ of
 the expression to be rewritten. `nth_rewrite n₁ ... nₖ [eq₁, eq₂,..., eqₘ]` will rewrite the

@@ -18,7 +18,7 @@ a `congrm` call with holes specified by selecting subexpressions in the goal.
 
 public meta section
 
-open Lean Meta Server ProofWidgets
+open Lean ProofWidgets
 
 /-! ## CongrM widget -/
 

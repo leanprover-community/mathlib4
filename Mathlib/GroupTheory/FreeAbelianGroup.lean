@@ -133,8 +133,6 @@ section lift
 
 variable {β : Type v} [CommGroup β] (f : α → β)
 
-open FreeCommGroup
-
 @[to_additive (attr := simp)]
 theorem lift_apply_of (x : α) : lift f (of x) = f x :=
   (Group.Abelianization.lift_apply_of _ _).trans FreeGroup.lift_apply_of

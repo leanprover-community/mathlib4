@@ -16,7 +16,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq Lean Lean.Meta Elab.Tactic Mathlib.Meta.NormNum NNReal
+open Lean
+open scoped Qq NNReal
 
 lemma isNat_realSqrt {x : ℝ} {nx ny : ℕ} (h : IsNat x nx) (hy : ny * ny = nx) :
     IsNat √x ny := ⟨by simp [h.out, ← hy]⟩

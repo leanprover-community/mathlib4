@@ -213,7 +213,7 @@ section DivisionRing
 
 variable [DivisionRing R] [LinearOrder R] [IsOrderedRing R]
 variable [AddCommGroup M] [Module R M]
-variable {C F F₁ F₂ : PointedCone R M}
+variable {C F : PointedCone R M}
 
 namespace IsFaceOf
 

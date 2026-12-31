@@ -24,8 +24,6 @@ public import Mathlib.RingTheory.Polynomial.Basic
 
 universe u v w
 
-open Polynomial
-
 open Finset
 
 namespace Polynomial

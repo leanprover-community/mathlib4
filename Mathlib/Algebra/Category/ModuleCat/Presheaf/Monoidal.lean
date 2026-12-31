@@ -24,7 +24,7 @@ This contribution was created as part of the AIM workshop
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory BraidedCategory Category Limits
+open CategoryTheory MonoidalCategory Limits
 
 universe v u v₁ u₁
 

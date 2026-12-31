@@ -23,8 +23,6 @@ universe w' w v' u' v u
 
 noncomputable section
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 variable (C : Type u) [Category.{v} C]

@@ -18,7 +18,7 @@ and `PreservesMonomorphisms` are balanced.
 
 public section
 
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory.Functor
 
 namespace CategoryTheory
 
