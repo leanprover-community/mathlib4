@@ -39,7 +39,7 @@ To keep this simp set confluent and predictable, please do not tag commutative d
 -/
 register_simp_attr cat_nf
 
-open Lean Meta Elab Command Std Tactic
+open Lean Meta Elab Tactic
 
 /-- `cat_nf% foo` simplifies the term `foo` using the `cat_nf` simp set.
 

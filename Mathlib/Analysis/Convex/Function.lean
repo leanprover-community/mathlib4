@@ -30,7 +30,8 @@ a convex set.
 
 @[expose] public section
 
-open LinearMap Set Convex
+open Set
+open scoped Convex
 
 variable {𝕜 E F α β : Type*}
 
@@ -64,7 +65,7 @@ def StrictConvexOn : Prop :=
 
 variable {𝕜 s f}
 
-open OrderDual (toDual ofDual)
+open OrderDual (toDual)
 
 @[to_dual (dont_translate := 𝕜)]
 theorem ConvexOn.dual (hf : ConvexOn 𝕜 s f) : ConcaveOn 𝕜 s (toDual ∘ f) := hf

@@ -64,7 +64,7 @@ We also define variants of these two notions for `On`/`At`/`WithinAt`.
 
 open scoped Topology
 
-open Set Function Filter
+open Set Filter
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
 
@@ -260,7 +260,7 @@ section Preorder
 
 /-! ## Lower and Upper Semicontinuity -/
 
-variable [Preorder Y] {f g : X → Y} {x : X} {s t : Set X} {y z : Y}
+variable [Preorder Y] {f g : X → Y} {x : X} {s t : Set X} {z : Y}
 
 section Definitions
 
@@ -454,7 +454,7 @@ end Preorder
 
 section LinearOrder
 
-variable [LinearOrder Y] {f g : X → Y} {x : X} {s : Set X}
+variable [LinearOrder Y] {f : X → Y} {x : X} {s : Set X}
 
 @[to_dual]
 lemma lowerSemicontinuousWithinAt_iff_frequently :
@@ -524,8 +524,6 @@ intersecting `f x`, then `t` also intersects `f x'` for all `x'` sufficiently cl
 abbrev LowerHemicontinuous (f : X → Set Y) :=
   Semicontinuous (fun x t ↦ IsOpen t ∧ ((f x) ∩ t).Nonempty)
 
-open scoped Topology
-
 /-- A function `f : X → Set Y` is upper hemicontinuous at `x` within a set `s` if, whenever `t` is
 a neighborhood of `f x`, then `t` is a neighborhood of `f x'` for all `x'` sufficiently close to
 `x` within `s`. -/
@@ -591,7 +589,7 @@ end Definitions
 
 /-! #### Basic dot notation interface for lower hemicontinuity -/
 
-variable {f g : X → Set Y} {x : X} {s t : Set X} {y z : Set Y}
+variable {f g : X → Set Y} {x : X} {s t : Set X} {z : Set Y}
 
 theorem LowerHemicontinuousWithinAt.mono (h : LowerHemicontinuousWithinAt f s x) (hst : t ⊆ s) :
     LowerHemicontinuousWithinAt f t x :=
@@ -865,7 +863,7 @@ is open. Equivalently, whenever `b ∈ f x`, then `b ∈ f x'` for all `x'` suff
 abbrev HasOpenLowerSections (f : X → Set Y) :=
   Semicontinuous (fun x b ↦ b ∈ f x)
 
-variable {f g : X → Set Y} {x : X} {s t : Set X} {z : Set Y}
+variable {f : X → Set Y} {s t : Set X} {z : Set Y}
 
 theorem hasOpenLowerSections_iff_isOpen : HasOpenLowerSections f ↔ ∀ b, IsOpen {x | b ∈ f x} := by
   simp [semicontinuous_iff_isOpen]
@@ -914,7 +912,7 @@ theorem HasOpenLowerSections.union {f g : X → Set Y} (hf : HasOpenLowerSection
 
 section
 
-variable {g : Z → X} {c : Z} {t : Set Z}
+variable {g : Z → X} {t : Set Z}
 
 theorem HasOpenLowerSectionsOn.comp
     (hf : HasOpenLowerSectionsOn f s) (hg : ContinuousOn g t) (hg' : MapsTo g t s) :
@@ -955,8 +953,7 @@ theorem HasOpenCGraph.inter {f g : X → Set Y} (hf : HasOpenCGraph f)
 
 section
 
-variable {g' : Z → X} {c : Z × Y}
-    {u : Set (Z × Y)} {v : Set (X × Y)}
+variable {g' : Z → X}
 
 theorem HasOpenCGraph.comp {f : X → Set Y} (hf : HasOpenCGraph f) (hg : Continuous g') :
     HasOpenCGraph (f ∘ g') :=

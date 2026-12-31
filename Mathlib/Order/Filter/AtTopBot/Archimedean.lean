@@ -25,7 +25,7 @@ public section
 
 variable {α R : Type*}
 
-open Filter Set Function
+open Filter Set
 
 @[simp]
 theorem Nat.comap_cast_atTop [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R] :

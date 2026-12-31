@@ -22,7 +22,7 @@ public section
 
 assert_not_exists Field
 
-open Finset Int
+open Finset
 
 namespace Int
 

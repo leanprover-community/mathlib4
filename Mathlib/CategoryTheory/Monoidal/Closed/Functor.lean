@@ -38,7 +38,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Category MonoidalClosed MonoidalCategory CartesianMonoidalCategory TwoSquare
+open MonoidalClosed MonoidalCategory CartesianMonoidalCategory
 
 universe v u u'
 

@@ -22,9 +22,9 @@ Urysohn's lemma, normal topological space
 
 public section
 
-open BoundedContinuousFunction
+open scoped BoundedContinuousFunction
 
-open Set Function
+open Set
 
 /-- *Urysohn's lemma*: if `s` and `t` are two disjoint closed sets in a normal topological
 space `X`, then there exists a continuous function `f : X → ℝ` such that

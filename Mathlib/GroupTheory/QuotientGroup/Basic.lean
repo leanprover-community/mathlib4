@@ -39,13 +39,11 @@ isomorphism theorems, quotient groups
 @[expose] public section
 
 open Function
-open scoped Pointwise
 
 universe u v w x
 namespace QuotientGroup
 
 variable {G : Type u} [Group G] (N : Subgroup G) [nN : N.Normal] {H : Type v} [Group H]
-  {M : Type x} [Monoid M]
 
 open scoped Pointwise in
 @[to_additive]

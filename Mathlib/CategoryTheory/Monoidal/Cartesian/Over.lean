@@ -43,7 +43,7 @@ abbrev braidedCategory (X : C) : BraidedCategory (Over X) :=
 
 attribute [local instance] braidedCategory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable {X : C}
 

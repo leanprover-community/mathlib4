@@ -39,7 +39,7 @@ characterized as an intersection, this is `balancedCore_eq_iInter`.
 
 ## References
 
-* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -48,11 +48,12 @@ balanced
 
 @[expose] public section
 
-open Set Pointwise Filter
+open Set Filter
+open scoped Pointwise
 
 open scoped Topology
 
-variable {𝕜 E ι : Type*}
+variable {𝕜 E : Type*}
 
 section balancedHull
 

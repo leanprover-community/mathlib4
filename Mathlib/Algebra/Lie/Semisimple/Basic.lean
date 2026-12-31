@@ -125,7 +125,7 @@ lemma not_isSimple_of_subsingleton [Subsingleton L] :
 
 namespace IsSemisimple
 
-open CompleteLattice IsCompactlyGenerated
+open IsCompactlyGenerated
 
 variable {R L}
 variable [IsSemisimple R L]

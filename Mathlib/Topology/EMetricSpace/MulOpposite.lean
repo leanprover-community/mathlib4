@@ -17,8 +17,6 @@ We do this in this file instead of `Mathlib/Topology/EMetricSpace/Defs.lean` to 
 
 public section
 
-open Filter Set Topology Set.Notation
-
 namespace MulOpposite
 
 variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X]

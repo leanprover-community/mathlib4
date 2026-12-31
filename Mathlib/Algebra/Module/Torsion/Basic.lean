@@ -162,7 +162,7 @@ end
 
 end Ideal
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 section Defs
 
@@ -372,8 +372,6 @@ theorem isTorsionBy_iff_mem_ker_lsmul :
 end Module
 
 namespace Submodule
-
-open Module
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] (s : Set R) (a : R)
 
@@ -736,8 +734,6 @@ namespace Submodule
 
 section Torsion'
 
-open Module
-
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable (S : Type*) [CommMonoid S] [DistribMulAction S M] [SMulCommClass S R M]
 
@@ -860,8 +856,6 @@ instance instIsTorsionFree [IsDomain R] : Module.IsTorsionFree R (M ⧸ torsion 
 end QuotientTorsion
 
 section PTorsion
-
-open Module
 
 section
 

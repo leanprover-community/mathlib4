@@ -609,7 +609,6 @@ theorem replaceFun_seq {basis_hd basis_tl}
 section leadingExp
 
 variable {basis_hd : ℝ → ℝ} {basis_tl : Basis}
-  {ms : MultiseriesExpansion (basis_hd :: basis_tl)}
 
 namespace Multiseries
 

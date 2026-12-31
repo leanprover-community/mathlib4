@@ -38,13 +38,14 @@ A few order isomorphisms are worthy of mention:
 
 assert_not_exists Finset
 
-open Set NNReal
+open Set
+open scoped NNReal
 
 namespace ENNReal
 
 noncomputable section Inv
 
-variable {a b c d : ℝ≥0∞} {r p q : ℝ≥0}
+variable {a b c d : ℝ≥0∞} {r p : ℝ≥0}
 
 protected theorem div_eq_inv_mul : a / b = b⁻¹ * a := by rw [div_eq_mul_inv, mul_comm]
 
@@ -823,7 +824,7 @@ def mulRightOrderIso (a : ℝ≥0∞) (ha : IsUnit a) : ℝ≥0∞ ≃o ℝ≥0�
   toEquiv := ha.unit.mulRight
   map_rel_iff' := by simp [ENNReal.mul_le_mul_iff_left, ha.ne_zero, (isUnit_iff.1 ha).2]
 
-variable {ι κ : Sort*} {f g : ι → ℝ≥0∞} {s : Set ℝ≥0∞} {a : ℝ≥0∞}
+variable {ι κ : Sort*} {f : ι → ℝ≥0∞} {s : Set ℝ≥0∞} {a : ℝ≥0∞}
 
 lemma mul_iSup (a : ℝ≥0∞) (f : ι → ℝ≥0∞) : a * ⨆ i, f i = ⨆ i, a * f i := by
   by_cases hf : ∀ i, f i = 0

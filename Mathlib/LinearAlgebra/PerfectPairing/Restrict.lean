@@ -26,7 +26,7 @@ We provide API for restricting perfect pairings to submodules and for restrictin
 
 public section
 
-open Function Module Set
+open Function Module
 open Submodule (span subset_span)
 
 namespace LinearMap

@@ -46,7 +46,6 @@ variable [IsLieTower L A V] [IsLieTower A L V]
 variable (χ : A → R)
 
 open Module (finrank)
-open LieModule
 
 local notation "π" => LieModule.toEnd R _ V
 

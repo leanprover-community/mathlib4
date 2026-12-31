@@ -37,7 +37,7 @@ of a finite group is semisimple (i.e. a direct sum of irreducibles).
 
 noncomputable section
 
-open Module MonoidAlgebra
+open MonoidAlgebra
 open scoped Ring
 
 /-!

@@ -166,7 +166,7 @@ lemma pow_sub_one_mul (hn : n ≠ 0) (a : M) : a ^ (n - 1) * a = a ^ n := by
 
 /-- If `x ^ n = 1`, then `x ^ m` is the same as `x ^ (m % n)` -/
 @[to_additive nsmul_eq_mod_nsmul /-- If `n • x = 0`, then `m • x` is the same as `(m % n) • x` -/]
-lemma pow_eq_pow_mod (m : ℕ) (ha : a ^ n = 1) : a ^ m = a ^ (m % n) := by
+lemma pow_eq_pow_mod (m : ℕ) (ha : a ^ n = 1) : a ^ m = a ^ (m % n) :=
   calc
     a ^ m = a ^ (m % n + n * (m / n)) := by rw [Nat.mod_add_div]
     _ = a ^ (m % n) := by simp [pow_add, pow_mul, ha]
@@ -457,7 +457,7 @@ lemma one_div_zpow (a : α) (n : ℤ) : (1 / a) ^ n = 1 / a ^ n := by simp only 
 theorem zpow_eq_inv_pow_natAbs (a : α) {n : ℤ} (hn : n ≤ 0) : a ^ n = a⁻¹ ^ n.natAbs := by
   rw [← zpow_natCast, inv_zpow', Int.ofNat_natAbs_of_nonpos hn, Int.neg_neg]
 
-variable {a b c}
+variable {a b}
 
 @[to_additive (attr := simp)]
 theorem inv_eq_one : a⁻¹ = 1 ↔ a = 1 :=
@@ -499,7 +499,7 @@ lemma zpow_mul' (a : α) (m n : ℤ) : a ^ (m * n) = (a ^ n) ^ m := by rw [Int.m
 @[to_additive]
 theorem zpow_comm (a : α) (m n : ℤ) : (a ^ m) ^ n = (a ^ n) ^ m := by rw [← zpow_mul, zpow_mul']
 
-variable (a b c)
+variable (a b)
 
 @[to_additive]
 theorem div_div_eq_mul_div : a / (b / c) = a * c / b := by simp

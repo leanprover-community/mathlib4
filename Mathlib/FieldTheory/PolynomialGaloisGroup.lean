@@ -41,8 +41,6 @@ assert_not_exists Real
 
 noncomputable section
 
-open scoped Polynomial
-
 open Module
 
 namespace Polynomial
@@ -354,7 +352,7 @@ theorem restrictComp_surjective (hq : q.natDegree ≠ 0) :
     ⟨splits_in_splittingField_of_comp p q hq⟩
   simpa only [restrictComp] using! restrict_surjective _ _
 
-variable {p q}
+variable {p}
 
 open scoped IntermediateField
 
@@ -374,7 +372,6 @@ theorem prime_degree_dvd_card [CharZero F] (p_irr : Irreducible p) (p_deg : p.na
   have hα : IsIntegral F α := .of_finite F α
   use Module.finrank F⟮α⟯ p.SplittingField
   suffices (minpoly F α).natDegree = p.natDegree by
-    let _ : AddCommGroup F⟮α⟯ := Ring.toAddCommGroup
     rw [← Module.finrank_mul_finrank F F⟮α⟯ p.SplittingField,
       IntermediateField.adjoin.finrank hα, this]
   suffices minpoly F α ∣ p by

@@ -20,7 +20,7 @@ are also shown to be linear.
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {R C : Type*} [Semiring R] [Category* C] [Preadditive C] [Linear R C]
 
@@ -183,7 +183,7 @@ lemma homologyMap'_smul :
     homologyMap' (a • φ) h₁ h₂ = a • homologyMap' φ h₁ h₂ :=
   leftHomologyMap'_smul _ _ _ _
 
-variable (φ φ')
+variable (φ)
 
 @[simp]
 lemma homologyMap_smul [S₁.HasHomology] [S₂.HasHomology] :

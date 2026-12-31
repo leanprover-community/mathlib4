@@ -32,8 +32,6 @@ number field, embeddings
 
 @[expose] public section
 
-open scoped Finset
-
 namespace NumberField.Embeddings
 
 section Fintype
@@ -69,7 +67,7 @@ end Fintype
 
 section Roots
 
-open Set Polynomial
+open Set
 
 variable (K A : Type*) [Field K] [NumberField K] [Field A] [Algebra ℚ A] [IsAlgClosed A] (x : K)
 
@@ -161,7 +159,7 @@ end Place
 
 namespace NumberField.ComplexEmbedding
 
-open Complex NumberField
+open Complex
 
 open scoped ComplexConjugate
 
@@ -337,7 +335,7 @@ theorem not_isReal_of_not_isReal (h : ¬IsReal ψ) : ¬IsReal φ.val :=
 
 end Extension
 
-variable (K) {L ψ}
+variable (K) {L}
 
 /--
 If `L/K` and `φ : L →+* ℂ`, then `IsMixed K φ` if the image of `φ` is complex while the image
@@ -365,7 +363,7 @@ theorem IsUnmixed.isReal_iff_isReal {φ : L →+* ℂ} (h : IsUnmixed K φ) :
     IsReal (φ.comp (algebraMap K L)) ↔ IsReal φ := by
   aesop (add simp [IsReal.comp])
 
-variable {K} (L) (ψ)
+variable {K} (L)
 
 /-- The set of all complex embeddings of `L` that lie over `ψ` and are mixed. -/
 def mixedEmbeddingsOver : Set (L →+* ℂ) := { φ | ComplexEmbedding.LiesOver φ ψ ∧ IsMixed K φ }

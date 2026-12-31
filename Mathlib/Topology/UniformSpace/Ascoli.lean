@@ -58,7 +58,7 @@ a family of compact subsets of `X`, and `Y` is a uniform space.
 
 ## References
 
-* {cite "bourbaki1966"}[N. Bourbaki, _General Topology, Chapter X_]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter X
 
 ## Tags
 

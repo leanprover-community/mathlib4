@@ -18,7 +18,7 @@ as the greatest fixpoint of a polynomial functor.
 
 universe u uA uB v w
 
-open Nat Function
+open Nat
 
 open List
 

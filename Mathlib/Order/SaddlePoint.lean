@@ -25,8 +25,6 @@ import Mathlib.Tactic.SetLike
 
 @[expose] public section
 
-open Set
-
 section SaddlePoint
 
 variable {E F : Type*} {β : Type*}

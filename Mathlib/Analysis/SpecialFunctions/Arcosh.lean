@@ -47,13 +47,9 @@ arcosh, arccosh, argcosh, acosh
 
 noncomputable section
 
-open Function Set
-
-open scoped Topology
+open Set
 
 namespace Real
-
-variable {x y : ℝ}
 
 /-- `arcosh` is defined using a logarithm, `arcosh x = log (x + √(x ^ 2 - 1))`. -/
 @[pp_nodot]

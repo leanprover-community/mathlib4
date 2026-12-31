@@ -83,8 +83,6 @@ class MonObj (X : C) where
 
 namespace AddMonObj
 
-variable {M : C} [MonObj M]
-
 @[inherit_doc] scoped notation "σ" => AddMonObj.add
 @[inherit_doc] scoped notation "σ[" M "]" => AddMonObj.add (X := M)
 @[inherit_doc] scoped notation "ζ" => AddMonObj.zero
@@ -93,7 +91,7 @@ variable {M : C} [MonObj M]
 end AddMonObj
 
 namespace MonObj
-variable {M X Y : C} [MonObj M]
+variable {M X : C} [MonObj M]
 
 @[inherit_doc] scoped notation "μ" => MonObj.mul
 @[inherit_doc] scoped notation "μ[" M "]" => MonObj.mul (X := M)
@@ -144,7 +142,7 @@ open scoped MonObj
 
 namespace Mathlib.Tactic.MonTauto
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
-  {M W X X₁ X₂ Y Y₁ Y₂ Z Z₁ Z₂ : C} [MonObj M]
+  {M W X X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C} [MonObj M]
 
 attribute [mon_tauto] Category.id_comp Category.comp_id Category.assoc
   id_tensorHom_id tensorμ tensorδ
@@ -845,8 +843,6 @@ instance map.instIsMonHom : IsMonHom (F.map f) where
   one_hom := by simp [← map_comp]
   mul_hom := by simp [← map_comp]
 
-open MonObj
-
 -- TODO: mapMod F A : Mod A ⥤ Mod (F.mapMon A)
 variable (F) in
 /--
@@ -1221,8 +1217,6 @@ class IsCommAddMonObj (X : C) [AddMonObj X] where
 class IsCommMonObj (X : C) [MonObj X] where
   mul_comm (X) : (β_ X X).hom ≫ μ = μ := by cat_disch
 
-open scoped MonObj
-
 namespace IsCommMonObj
 
 attribute [reassoc (attr := simp, mon_tauto)] mul_comm
@@ -1250,7 +1244,7 @@ lemma MonObj.mul_mul_mul_comm' [IsCommMonObj M] :
 end
 
 section SymmetricCategory
-variable [SymmetricCategory C] {M N W X Y Z : C} [MonObj M] [MonObj N]
+variable [SymmetricCategory C] {M N X : C} [MonObj M] [MonObj N]
 
 @[to_additive]
 instance [IsCommMonObj M] [IsCommMonObj N] : IsCommMonObj (M ⊗ N) where

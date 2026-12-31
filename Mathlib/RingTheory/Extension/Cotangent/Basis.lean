@@ -22,12 +22,12 @@ free on the images of the relations of `P'`.
 * {url}`https://stacks.math.columbia.edu/tag/07CF`
 -/
 
-open scoped Pointwise
-open MvPolynomial TensorProduct
+open scoped Pointwise TensorProduct
+open MvPolynomial
 
 namespace Algebra.Generators
 
-variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] {σ : Type*}
+variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 noncomputable section
 

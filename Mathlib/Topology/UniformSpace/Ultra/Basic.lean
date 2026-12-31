@@ -50,7 +50,7 @@ public section
 
 open Set Filter
 
-open scoped Topology SetRel Uniformity
+open scoped Topology Uniformity
 
 variable {X : Type*}
 
@@ -67,8 +67,6 @@ lemma IsTransitiveRel.mem_filter_prod_trans {s : SetRel X X} {f g h : Filter X} 
     s ∈ f ×ˢ h :=
   Eventually.trans_prod (p := (fun x y ↦ (x, y) ∈ s)) (q := (fun x y ↦ (x, y) ∈ s))
     (r := (fun x y ↦ (x, y) ∈ s)) hfg hgh fun _ _ _ ↦ s.trans
-
-open UniformSpace
 
 lemma ball_subset_of_mem {V : SetRel X X} [V.IsTrans] {x y : X} (hy : y ∈ V.ball x) :
     V.ball y ⊆ V.ball x :=
