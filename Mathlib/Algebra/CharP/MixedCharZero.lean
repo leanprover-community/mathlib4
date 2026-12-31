@@ -11,6 +11,7 @@ public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.RingTheory.Ideal.Maximal
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.LocalRing.Defs
+
 import Mathlib.Algebra.CharP.LocalRing
 
 /-!
@@ -33,21 +34,21 @@ the following three cases:
 
 ## Main definitions
 
-- `MixedCharZero` : A ring has mixed characteristic `(0, p)` if it has characteristic zero
+* `MixedCharZero` : A ring has mixed characteristic `(0, p)` if it has characteristic zero
   and there exists an ideal such that the quotient `R ⧸ I` has characteristic `p`.
 
 ## Main results
 
-- `split_equalCharZero_mixedCharZero` : Split a statement into equal/mixed characteristic zero.
+* `split_equalCharZero_mixedCharZero` : Split a statement into equal/mixed characteristic zero.
 
 This main theorem has the following three corollaries which include the positive
 characteristic case for convenience:
 
-- `split_by_characteristic` : Generally consider positive char `p ≠ 0`.
-- `split_by_characteristic_domain` : In a domain we can assume that `p` is prime.
-- `split_by_characteristic_localRing` : In a local ring we can assume that `p` is a prime power.
+* `split_by_characteristic` : Generally consider positive char `p ≠ 0`.
+* `split_by_characteristic_domain` : In a domain we can assume that `p` is prime.
+* `split_by_characteristic_localRing` : In a local ring we can assume that `p` is a prime power.
 
-## Implementation Notes
+## Implementation notes
 
 We use the terms `EqualCharZero` and `AlgebraRat` despite there not being any such definitions
 in mathlib.
@@ -57,7 +58,7 @@ equivalent conditions.
 
 ## TODO
 
-- Relate mixed characteristic in a local ring to p-adic numbers [NumberTheory.PAdics].
+* Relate mixed characteristic in a local ring to p-adic numbers `NumberTheory.PAdics`.
 -/
 
 public section
@@ -72,7 +73,7 @@ variable (R : Type*) [CommRing R]
 A ring of characteristic zero is of "mixed characteristic `(0, p)`" if there exists an ideal
 such that the quotient `R ⧸ I` has characteristic `p`.
 
-**Remark:** For `p = 0`, `MixedChar R 0` is a meaningless definition (i.e. satisfied by any ring)
+*Remark:* For `p = 0`, `MixedChar R 0` is a meaningless definition (i.e. satisfied by any ring)
 as `R ⧸ ⊥ ≅ R` has by definition always characteristic zero.
 One could require `(I ≠ ⊥)` in the definition, but then `MixedChar R 0` would mean something
 like `ℤ`-algebra of extension degree `≥ 1` and would be completely independent from
@@ -99,8 +100,7 @@ lemma reduce_to_p_prime {P : Prop} :
     rcases Ideal.exists_le_maximal I hI_ne_top with ⟨M, hM_max, h_IM⟩
     let r := ringChar (R ⧸ M)
     have r_pos : r ≠ 0 := by
-      have q_zero :=
-        congr_arg (Ideal.Quotient.factor h_IM) (CharP.cast_eq_zero (R ⧸ I) q)
+      have q_zero := congr(Ideal.Quotient.factor h_IM $(CharP.cast_eq_zero (R ⧸ I) q))
       simp only [map_natCast, map_zero] at q_zero
       apply ne_zero_of_dvd_ne_zero (ne_of_gt q_pos)
       exact (CharP.cast_eq_zero_iff (R ⧸ M) r q).mp q_zero
@@ -126,10 +126,10 @@ lemma reduce_to_maximal_ideal {p : ℕ} (hp : Nat.Prime p) :
     · exact hM_max
     · cases CharP.exists (R ⧸ M) with
       | intro r hr =>
-        convert! hr
+        convert hr
         have r_dvd_p : r ∣ p := by
           rw [← CharP.cast_eq_zero_iff (R ⧸ M) r p]
-          convert! congr_arg (Ideal.Quotient.factor hM_ge) (CharP.cast_eq_zero (R ⧸ I) p)
+          exact congr(Ideal.Quotient.factor hM_ge $(CharP.cast_eq_zero (R ⧸ I) p))
         symm
         apply (Nat.Prime.eq_one_or_self_of_dvd hp r r_dvd_p).resolve_left
         exact CharP.char_ne_one (R ⧸ M) r
@@ -188,7 +188,7 @@ private lemma PNat.isUnit_natCast [h : Fact (∀ I : Ideal R, I ≠ ⊤ → Char
   apply h_char_zero.cast_injective.ne n.ne_zero
   -- But `n` generates the ideal, so its image is clearly zero.
   rw [← map_natCast (Ideal.Quotient.mk _), Nat.cast_zero, Ideal.Quotient.eq_zero_iff_mem]
-  exact Ideal.subset_span (Set.mem_singleton _)
+  exact Ideal.subset_span (Set.mem_singleton_self _)
 
 @[coe]
 private noncomputable def pnatCast [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I))] : ℕ+ → Rˣ :=
@@ -205,16 +205,16 @@ private lemma pnatCast_one [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸
   rw [Units.val_one]
   change ((PNat.isUnit_natCast (R := R) 1).unit : R) = 1
   rw [IsUnit.unit_spec (PNat.isUnit_natCast 1)]
-  rw [PNat.one_coe, Nat.cast_one]
+  rw [PNat.val_one, Nat.cast_one]
 
 @[simp]
 private lemma pnatCast_eq_natCast [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I))] (n : ℕ+) :
     ((n : Rˣ) : R) = ↑n := by
   change ((PNat.isUnit_natCast (R := R) n).unit : R) = ↑n
-  simp only [IsUnit.unit_spec]
+  simp
 
 /-- Equal characteristic implies `ℚ`-algebra. -/
-@[implicit_reducible]
+@[instance_reducible]
 private noncomputable def algebraRat (h : ∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I)) :
     Algebra ℚ R :=
   haveI : Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I)) := ⟨h⟩
@@ -225,7 +225,7 @@ private noncomputable def algebraRat (h : ∀ I : Ideal R, I ≠ ⊤ → CharZer
     map_mul' := by
       intro a b
       simp only [← divp_assoc, divp_mul_eq_mul_divp, divp_divp_eq_divp_mul, divp_eq_iff_mul_eq,
-        pnatCast_eq_natCast, Rat.coe_pnatDen, Units.val_mul]
+        pnatCast_eq_natCast, Rat.val_pnatDen, Units.val_mul]
       trans (↑((a * b).num * a.den * b.den) : R)
       · simp_rw [Int.cast_mul, Int.cast_natCast]
         ring
@@ -233,7 +233,7 @@ private noncomputable def algebraRat (h : ∀ I : Ideal R, I ≠ ⊤ → CharZer
       simp
     map_add' := by
       intro a b
-      simp only [Units.add_divp, pnatCast_eq_natCast, Rat.coe_pnatDen, divp_mul_eq_mul_divp,
+      simp only [Units.add_divp, pnatCast_eq_natCast, Rat.val_pnatDen, divp_mul_eq_mul_divp,
         Units.divp_add, divp_divp_eq_divp_mul, divp_eq_iff_mul_eq, Units.val_mul]
       trans (↑((a + b).num * a.den * b.den) : R)
       · simp_rw [Int.cast_mul, Int.cast_natCast]
@@ -278,7 +278,7 @@ theorem nonempty_algebraRat_iff :
     Nonempty (Algebra ℚ R) ↔ ∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I) := by
   constructor
   · intro h_alg
-    haveI h_alg' : Algebra ℚ R := h_alg.some
+    have h_alg' : Algebra ℚ R := h_alg.some
     apply of_algebraRat
   · intro h
     apply Nonempty.intro
@@ -322,9 +322,10 @@ theorem split_equalCharZero_mixedCharZero [CharZero R] (h_equal : Algebra ℚ R 
 
 /--
 Split any `Prop` over `R` into the three cases:
-- positive characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* positive characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → P)
     (h_equal : Algebra ℚ R → P)
@@ -333,15 +334,16 @@ theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → 
   | intro p p_charP =>
     by_cases h : p = 0
     · rw [h] at p_charP
-      haveI h0 : CharZero R := CharP.charP_to_charZero R
+      have h0 : CharZero R := CharP.charP_to_charZero R
       exact split_equalCharZero_mixedCharZero R h_equal h_mixed
     · exact h_pos p h p_charP
 
 /--
 In an `IsDomain R`, split any `Prop` over `R` into the three cases:
-- *prime* characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* _prime_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_domain [IsDomain R]
     (h_pos : ∀ p : ℕ, Nat.Prime p → CharP R p → P)
@@ -353,9 +355,10 @@ theorem split_by_characteristic_domain [IsDomain R]
 
 /--
 In a local ring `R`, split any predicate over `R` into the three cases:
-- *prime power* characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* _prime power_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_localRing [IsLocalRing R]
     (h_pos : ∀ p : ℕ, IsPrimePow p → CharP R p → P) (h_equal : Algebra ℚ R → P)

@@ -7,16 +7,17 @@ module
 
 public import Mathlib.Analysis.Calculus.TangentCone.Basic
 public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Field.Basic
+
+import Mathlib.Analysis.Normed.Field.Basic
 
 /-!
 # Unique differentiability property in real normed spaces
 
 In this file we prove that
 
-- `uniqueDiffOn_convex`: a convex set with nonempty interior in a real normed space
+* `uniqueDiffOn_convex`: a convex set with nonempty interior in a real normed space
   has the unique differentiability property;
-- `uniqueDiffOn_Ioc` etc: intervals on the real line have the unique differentiability property.
+* `uniqueDiffOn_Ioc` etc: intervals on the real line have the unique differentiability property.
 -/
 
 public section
@@ -59,12 +60,12 @@ theorem Convex.span_tangentConeAt (conv : Convex ℝ s) (hs : (interior s).Nonem
     Submodule.span ℝ (tangentConeAt ℝ s x) = ⊤ := by
   rcases hs with ⟨y, hy⟩
   suffices y - x ∈ interior (tangentConeAt ℝ s x) by
-    apply (Submodule.span ℝ (tangentConeAt ℝ s x)).eq_top_of_nonempty_interior'
+    apply (Submodule.span ℝ (tangentConeAt ℝ s x)).eq_top_of_nonempty_interior
     exact ⟨y - x, interior_mono Submodule.subset_span this⟩
   rw [mem_interior_iff_mem_nhds]
   replace hy : interior s ∈ 𝓝 y := IsOpen.mem_nhds isOpen_interior hy
   apply mem_of_superset ((isOpenMap_sub_right x).image_mem_nhds hy)
-  rintro _ ⟨z, zs, rfl⟩
+  rintro - ⟨z, zs, rfl⟩
   refine mem_tangentConeAt_of_openSegment_subset (Subset.trans ?_ interior_subset)
   exact conv.openSegment_closure_interior_subset_interior hx zs
 
@@ -98,6 +99,9 @@ theorem uniqueDiffOn_Iio (a : ℝ) : UniqueDiffOn ℝ (Iio a) :=
 
 theorem uniqueDiffOn_Icc {a b : ℝ} (hab : a < b) : UniqueDiffOn ℝ (Icc a b) :=
   uniqueDiffOn_convex (convex_Icc a b) <| by simp only [interior_Icc, nonempty_Ioo, hab]
+
+theorem uniqueDiffOn_uIcc {a b : ℝ} (hab : a ≠ b) : UniqueDiffOn ℝ (uIcc a b) :=
+  uniqueDiffOn_Icc <| min_lt_max.mpr hab
 
 theorem uniqueDiffOn_Ico (a b : ℝ) : UniqueDiffOn ℝ (Ico a b) :=
   if hab : a < b then

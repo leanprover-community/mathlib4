@@ -11,7 +11,6 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 /-!
 # ObjectProperty is a complete lattice
-
 -/
 
 public section
@@ -97,6 +96,13 @@ instance [∀ a, (P a).IsClosedUnderIsomorphisms] :
   simp only [isClosedUnderIsomorphisms_iff_isoClosure_eq_self,
     isoClosure_iSup, isoClosure_eq_self]
 
+instance [∀ a, (P a).IsClosedUnderIsomorphisms] :
+    ((⨅ (a : α), P a)).IsClosedUnderIsomorphisms where
+  of_iso e h := by
+    simp only [iInf_apply, iInf_Prop_eq] at h ⊢
+    intro a
+    exact (P a).prop_of_iso e (h a)
+
 end
 
 @[push]
@@ -115,7 +121,7 @@ lemma ι_map_top (P : ObjectProperty C) :
     (⊤ : ObjectProperty _).map P.ι = P.isoClosure := by
   ext X
   constructor
-  · rintro ⟨⟨Y, hY⟩, _, ⟨e⟩⟩
+  · rintro ⟨⟨Y, hY⟩, -, ⟨e⟩⟩
     exact ⟨Y, hY, ⟨e.symm⟩⟩
   · rintro ⟨Y, hY, ⟨e⟩⟩
     exact ⟨⟨Y, hY⟩, by simp, ⟨e.symm⟩⟩

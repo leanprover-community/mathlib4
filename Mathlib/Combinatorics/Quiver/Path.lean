@@ -1,19 +1,24 @@
 /-
 Copyright (c) 2021 David Wärn,. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David Wärn, Kim Morrison, Matteo Cipollina
+Authors: David Wärn, Kim Morrison, Matteo Cipollina, Runtian Zhou
 -/
 module
 
-public import Mathlib.Combinatorics.Quiver.Prefunctor
-public import Mathlib.Logic.Lemmas
 public import Batteries.Data.List.Basic
+public import Mathlib.Basic.Logic.Lemmas
+public import Mathlib.Combinatorics.Quiver.Prefunctor
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Logic.Function.Iterate
+public import Mathlib.Util.CompileInductive
 
 /-!
 # Paths in quivers
 
 Given a quiver `V`, we define the type of paths from `a : V` to `b : V` as an inductive
 family. We define composition of paths and the action of prefunctors on paths.
+
+We also define `Quiver.Reachable a b`, the existence of a directed path from `a` to `b`.
 -/
 
 @[expose] public section
@@ -119,11 +124,11 @@ theorem comp_inj {p₁ p₂ : Path a b} {q₁ q₂ : Path b c} (hq : q₁.length
   refine ⟨fun h => ?_, by rintro ⟨rfl, rfl⟩; rfl⟩
   induction q₁ with
   | nil =>
-    rcases q₂ with _ | ⟨q₂, f₂⟩
+    rcases q₂ with - | ⟨q₂, f₂⟩
     · exact ⟨h, rfl⟩
     · cases hq
   | cons q₁ f₁ ih =>
-    rcases q₂ with _ | ⟨q₂, f₂⟩
+    rcases q₂ with - | ⟨q₂, f₂⟩
     · cases hq
     · simp only [comp_cons, cons.injEq] at h
       obtain rfl := h.1
@@ -167,9 +172,31 @@ lemma eq_toPath_comp_of_length_eq_succ (p : Path a b) {n : ℕ}
       obtain ⟨x, q'', p'', hl, rfl⟩ := h hp
       exact ⟨x, q'', p''.cons q, by simpa, rfl⟩
 
+/-- Compose a loop with itself `n` times: `replicate n p` is `p.comp (p.comp (... p))`.
+For `n = 0` this is the nil path. -/
+def replicate (n : ℕ) (p : Path a a) : Path a a := p.comp^[n] .nil
+
+@[simp] lemma replicate_zero (p : Path a a) : replicate 0 p = .nil := rfl
+
+lemma replicate_succ' (n : ℕ) (p : Path a a) :
+    replicate (n + 1) p = p.comp (replicate n p) :=
+  iterate_succ_apply' ..
+
+lemma replicate_succ (n : ℕ) (p : Path a a) :
+    replicate (n + 1) p = (replicate n p).comp p := by
+  induction n with
+  | zero => simp [replicate_succ']
+  | succ k ih => rw [replicate_succ', ih, ← comp_assoc, ← replicate_succ', ih]
+
+@[simp]
+lemma length_replicate (n : ℕ) (p : Path a a) : (replicate n p).length = n * p.length := by
+  induction n with
+  | zero => simp
+  | succ k ih => simp [replicate_succ, ih, Nat.succ_mul]
+
 section Decomposition
 
-variable {V R : Type*} [Quiver V] {a b : V} (p : Path a b)
+variable {V : Type*} [Quiver V] {a b : V} (p : Path a b)
 
 lemma length_ne_zero_iff_eq_comp (p : Path a b) :
     p.length ≠ 0 ↔ ∃ (c : V) (e : a ⟶ c) (p' : Path c b),
@@ -236,7 +263,6 @@ theorem toList_injective (a : V) : ∀ b, Injective (toList : Path a b → List 
 theorem toList_inj {p q : Path a b} : p.toList = q.toList ↔ p = q :=
   (toList_injective _ _).eq_iff
 
-
 section BoundedPath
 
 variable {V : Type*} [Quiver V]
@@ -282,7 +308,7 @@ def decidableEqBddPathsOfDecidableEq (n : ℕ) (h₁ : DecidableEq V)
               rw [h, show p' = q' from Subtype.mk.inj h'']
           else
             isFalse fun h =>
-              h'' <| Subtype.ext <| eq_of_heq <| (Quiver.Path.cons.inj <| Subtype.mk.inj h).2.1
+              h'' <| Subtype.ext <| eq_of_heq (Quiver.Path.cons.inj <| Subtype.mk.inj h).2.1
         else
           isFalse fun h' =>
             h <| eq_of_heq (Quiver.Path.cons.inj <| Subtype.mk.inj h').2.2
@@ -308,6 +334,43 @@ instance instDecidableEq [DecidableEq V] [∀ (v w : V), DecidableEq (v ⟶ w)] 
 end BoundedPath
 
 end Path
+
+section Reachable
+
+variable {V : Type u} [Quiver V]
+
+/-- `Reachable a b` holds when there is a directed path from `a` to `b`.
+
+This is a preorder rather than an equivalence, since quiver paths are directed (compare the
+symmetric `SimpleGraph.Reachable`). -/
+def Reachable (a b : V) : Prop := Nonempty (Path a b)
+
+variable {a b c : V}
+
+protected theorem Reachable.elim {p : Prop} (h : Reachable a b) (hp : Path a b → p) : p :=
+  Nonempty.elim h hp
+
+@[refl]
+protected theorem Reachable.refl (a : V) : Reachable a a := ⟨.nil⟩
+
+@[simp]
+protected theorem Reachable.rfl : Reachable a a := .refl _
+
+@[trans]
+protected theorem Reachable.trans (hab : Reachable a b) (hbc : Reachable b c) : Reachable a c :=
+  hab.elim fun p => hbc.elim fun q => ⟨p.comp q⟩
+
+instance : IsPreorder V Reachable where
+  refl := .refl
+  trans _ _ _ := .trans
+
+/-- A path witnesses that its target is reachable from its source. -/
+protected theorem Path.reachable (p : Path a b) : Reachable a b := ⟨p⟩
+
+/-- An arrow witnesses that its target is reachable from its source. -/
+protected theorem Hom.reachable (e : a ⟶ b) : Reachable a b := ⟨e.toPath⟩
+
+end Reachable
 
 end Quiver
 

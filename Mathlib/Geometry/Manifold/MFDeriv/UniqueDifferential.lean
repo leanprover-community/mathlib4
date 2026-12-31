@@ -6,13 +6,12 @@ Authors: Sébastien Gouëzel, Floris van Doorn
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.Notation
-public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 /-!
 # Unique derivative sets in manifolds
 
 In this file, we prove various properties of unique derivative sets in manifolds.
+
 * `image_denseRange`: suppose `f` is differentiable on `s` and its derivative at every point of `s`
   has dense range. If `s` has the unique differential property, then so does `f '' s`.
 * `uniqueMDiffOn_preimage`: the unique differential property is preserved by local diffeomorphisms
@@ -24,12 +23,10 @@ In this file, we prove various properties of unique derivative sets in manifolds
 
 public section
 
-noncomputable section
-
 open scoped Manifold
 open Set
 
-/-! ### Unique derivative sets in manifolds -/
+/-! ## Unique derivative sets in manifolds -/
 
 section UniqueMDiff
 
@@ -51,10 +48,10 @@ theorem UniqueMDiffWithinAt.image_denseRange (hs : UniqueMDiffAt[s] x)
   /- Rewrite in coordinates, apply `HasFDerivWithinAt.uniqueDiffWithinAt`. -/
   have := hs.inter' <| hf.1 (extChartAt_source_mem_nhds (I := I') (f x))
   refine (((hf.2.mono ?sub1).uniqueDiffWithinAt this hd).mono ?sub2).congr_pt ?pt
-  case pt => simp only [mfld_simps]
+  case pt => simp [mfld_simps]
   case sub1 => mfld_set_tac
   case sub2 =>
-    rintro _ ⟨y, ⟨⟨hys, hfy⟩, -⟩, rfl⟩
+    rintro - ⟨y, ⟨⟨hys, hfy⟩, -⟩, rfl⟩
     exact ⟨⟨_, hys, ((extChartAt I' (f x)).left_inv hfy).symm⟩, mem_range_self _⟩
 
 /-- If `s` has the unique differential property, `f` is differentiable on `s` and its derivative
@@ -136,14 +133,13 @@ open Bundle
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {Z : M → Type*}
   [TopologicalSpace (TotalSpace F Z)] [∀ b, TopologicalSpace (Z b)] [FiberBundle F Z]
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma UniqueMDiffWithinAt.bundle_preimage_aux {p : TotalSpace F Z}
     (hs : UniqueMDiffAt[s] p.proj) (h's : s ⊆ (trivializationAt F Z p.proj).baseSet) :
-    UniqueMDiffWithinAt (I.prod 𝓘(𝕜, F)) (π F Z ⁻¹' s) p := by
+    UniqueMDiffAt[π F Z ⁻¹' s] p := by
   suffices ((extChartAt I p.proj).symm ⁻¹' s ∩ range I) ×ˢ univ ⊆
       (extChartAt (I.prod 𝓘(𝕜, F)) p).symm ⁻¹' (TotalSpace.proj ⁻¹' s) ∩ range (I.prod 𝓘(𝕜, F)) by
     let w := (extChartAt (I.prod 𝓘(𝕜, F)) p p).2
-    have A : extChartAt (I.prod 𝓘(𝕜, F)) p p = (extChartAt I p.1 p.1, w) := by
+    have A : extChartAt (I.prod 𝓘(𝕜, F)) p p = (extChartAt I p.proj p.proj, w) := by
       ext
       · simp [FiberBundle.chartedSpace_chartAt]
       · rfl
@@ -161,7 +157,7 @@ private lemma UniqueMDiffWithinAt.bundle_preimage_aux {p : TotalSpace F Z}
       ModelWithCorners.toPartialEquiv_coe_symm, PartialEquiv.refl_coe,
       OpenPartialHomeomorph.prod_symm, OpenPartialHomeomorph.refl_symm,
       OpenPartialHomeomorph.prod_apply, OpenPartialHomeomorph.refl_apply]
-    convert! hz.1
+    convert hz.1
     apply Trivialization.proj_symm_apply'
     exact h's hz.1
   · rcases hz.2 with ⟨u, rfl⟩
@@ -169,27 +165,25 @@ private lemma UniqueMDiffWithinAt.bundle_preimage_aux {p : TotalSpace F Z}
 
 /-- In a fiber bundle, the preimage under the projection of a set with unique differentials
 in the base has unique differentials in the bundle. -/
-theorem UniqueMDiffWithinAt.bundle_preimage {p : TotalSpace F Z}
-    (hs : UniqueMDiffAt[s] p.proj) :
-    UniqueMDiffWithinAt (I.prod 𝓘(𝕜, F)) (π F Z ⁻¹' s) p := by
-  suffices UniqueMDiffWithinAt (I.prod 𝓘(𝕜, F))
-    (π F Z ⁻¹' (s ∩ (trivializationAt F Z p.proj).baseSet)) p from this.mono (by simp)
+theorem UniqueMDiffWithinAt.bundle_preimage {p : TotalSpace F Z} (hs : UniqueMDiffAt[s] p.proj) :
+    UniqueMDiffAt[π F Z ⁻¹' s] p := by
+  suffices UniqueMDiffAt[π F Z ⁻¹' (s ∩ (trivializationAt F Z p.proj).baseSet)] p from
+    this.mono (by simp)
   apply UniqueMDiffWithinAt.bundle_preimage_aux (hs.inter _) inter_subset_right
-  exact IsOpen.mem_nhds (trivializationAt F Z p.proj).open_baseSet
+  exact (trivializationAt F Z p.proj).open_baseSet.mem_nhds
     (FiberBundle.mem_baseSet_trivializationAt' p.proj)
 
 variable (Z)
 
 /-- In a fiber bundle, the preimage under the projection of a set with unique differentials
 in the base has unique differentials in the bundle. Version with a point `⟨b, x⟩`. -/
-theorem UniqueMDiffWithinAt.bundle_preimage' {b : M} (hs : UniqueMDiffAt[s] b)
-    (x : Z b) : UniqueMDiffWithinAt (I.prod 𝓘(𝕜, F)) (π F Z ⁻¹' s) ⟨b, x⟩ :=
+theorem UniqueMDiffWithinAt.bundle_preimage' {b : M} (hs : UniqueMDiffAt[s] b) (x : Z b) :
+    UniqueMDiffAt[π F Z ⁻¹' s] ⟨b, x⟩ :=
   hs.bundle_preimage (p := ⟨b, x⟩)
 
 /-- In a fiber bundle, the preimage under the projection of a set with unique differentials
 in the base has unique differentials in the bundle. -/
-theorem UniqueMDiffOn.bundle_preimage (hs : UniqueMDiff[s]) :
-    UniqueMDiffOn (I.prod 𝓘(𝕜, F)) (π F Z ⁻¹' s) := fun _p hp ↦
-  (hs _ hp).bundle_preimage
+theorem UniqueMDiffOn.bundle_preimage (hs : UniqueMDiff[s]) : UniqueMDiff[π F Z ⁻¹' s] :=
+  fun _p hp ↦ (hs _ hp).bundle_preimage
 
 end UniqueMDiff

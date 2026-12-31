@@ -9,56 +9,54 @@ public import Mathlib.FieldTheory.SeparableDegree
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
 /-!
-
 # Separable closure
 
 This file contains basics about the (relative) separable closure of a field extension.
 
 ## Main definitions
 
-- `separableClosure`: the relative separable closure of `F` in `E`, or called maximal separable
+* `separableClosure`: the relative separable closure of `F` in `E`, or called maximal separable
   subextension of `E / F`, is defined to be the intermediate field of `E / F` consisting of all
   separable elements.
 
-- `SeparableClosure`: the absolute separable closure, defined to be the relative separable
+* `SeparableClosure`: the absolute separable closure, defined to be the relative separable
   closure inside the algebraic closure.
 
-- `Field.sepDegree F E`: the (infinite) separable degree $[E:F]_s$ of an algebraic extension
+* `Field.sepDegree F E`: the (infinite) separable degree $`[E:F]_s` of an algebraic extension
   `E / F` of fields, defined to be the degree of `separableClosure F E / F`. Later we will show
   that (`Field.finSepDegree_eq`, not in this file), if `Field.Emb F E` is finite, then this
   coincides with `Field.finSepDegree F E`.
 
-- `Field.insepDegree F E`: the (infinite) inseparable degree $[E:F]_i$ of an algebraic extension
+* `Field.insepDegree F E`: the (infinite) inseparable degree $`[E:F]_i` of an algebraic extension
   `E / F` of fields, defined to be the degree of `E / separableClosure F E`.
 
-- `Field.finInsepDegree F E`: the finite inseparable degree $[E:F]_i$ of an algebraic extension
+* `Field.finInsepDegree F E`: the finite inseparable degree $`[E:F]_i` of an algebraic extension
   `E / F` of fields, defined to be the degree of `E / separableClosure F E` as a natural number.
   It is zero if such field extension is not finite.
 
 ## Main results
 
-- `le_separableClosure_iff`: an intermediate field of `E / F` is contained in the
+* `le_separableClosure_iff`: an intermediate field of `E / F` is contained in the
   separable closure of `F` in `E` if and only if it is separable over `F`.
 
-- `separableClosure.normalClosure_eq_self`: the normal closure of the separable
+* `separableClosure.normalClosure_eq_self`: the normal closure of the separable
   closure of `F` in `E` is equal to itself.
 
-- `separableClosure.isGalois`: the separable closure in a normal extension is Galois
+* `separableClosure.isGalois`: the separable closure in a normal extension is Galois
   (namely, normal and separable).
 
-- `separableClosure.isSepClosure`: the separable closure in a separably closed extension
+* `separableClosure.isSepClosure`: the separable closure in a separably closed extension
   is a separable closure of the base field.
 
-- `IntermediateField.isSeparable_adjoin_iff_isSeparable`: `F(S) / F` is a separable extension if and
+* `IntermediateField.isSeparable_adjoin_iff_isSeparable`: `F(S) / F` is a separable extension if and
   only if all elements of `S` are separable elements.
 
-- `separableClosure.eq_top_iff`: the separable closure of `F` in `E` is equal to `E`
+* `separableClosure.eq_top_iff`: the separable closure of `F` in `E` is equal to `E`
   if and only if `E / F` is separable.
 
 ## Tags
 
 separable degree, degree, separable closure
-
 -/
 
 @[expose] public section
@@ -144,12 +142,12 @@ variable (F E K)
 
 /-- The separable closure of `F` in `E` is algebraic over `F`. -/
 instance separableClosure.isAlgebraic : Algebra.IsAlgebraic F (separableClosure F E) :=
-  ⟨fun x ↦ isAlgebraic_iff.2 (IsSeparable.isIntegral x.2).isAlgebraic⟩
+  ⟨fun x ↦ isAlgebraic_iff.2 (IsSeparable.isIntegral x.property).isAlgebraic⟩
 
 /-- The separable closure of `F` in `E` is separable over `F`. -/
-@[stacks 030K "$E_{sep}/F$ is separable"]
+@[stacks 030K "$`E_{sep}/F` is separable"]
 instance separableClosure.isSeparable : Algebra.IsSeparable F (separableClosure F E) :=
-  ⟨fun x ↦ by simpa only [IsSeparable, minpoly_eq] using! x.2⟩
+  ⟨fun x ↦ by simpa only [IsSeparable, minpoly_eq] using! x.property⟩
 
 /-- An intermediate field of `E / F` is contained in the separable closure of `F` in `E`
 if all of its elements are separable over `F`. -/
@@ -180,6 +178,13 @@ theorem separableClosure.normalClosure_eq_self :
     have : Algebra.IsSeparable F i.fieldRange :=
       (AlgEquiv.Algebra.isSeparable (AlgEquiv.ofInjectiveField i))
     le_separableClosure F E _) (le_normalClosure _)
+
+/-- If `K / F` is separable, then the normal closure of `K` over `F` in `E`
+is separable over `F`. -/
+instance IntermediateField.normalClosure.isSeparable [Algebra.IsSeparable F K] :
+    Algebra.IsSeparable F (normalClosure F K E) := by
+  simp_rw [← le_separableClosure_iff, normalClosure_le_iff, le_separableClosure_iff]
+  exact fun f ↦ AlgEquiv.Algebra.isSeparable f.equivFieldRange
 
 /-- `F(S) / F` is a separable extension if and only if all elements of `S` are
 separable elements. -/
@@ -247,19 +252,19 @@ abbrev separableClosureOperator : ClosureOperator (IntermediateField F E) := by
     have : IsScalarTower K L E := .of_algebraMap_eq' rfl
     exact hx.tower_top _
   · obtain ⟨x, rfl⟩ := (separableClosure.separableClosure_eq_bot K E).le hx
-    exact x.2
+    exact x.property
 
 lemma isClosed_restrictScalars_separableClosure [Algebra K E] [IsScalarTower F K E] :
     (separableClosureOperator F E).IsClosed ((separableClosure K E).restrictScalars F) :=
   ClosureOperator.isClosed_iff_closure_le.mpr fun x hx ↦ by
     obtain ⟨x, rfl⟩ := (separableClosure.separableClosure_eq_bot K E).le hx
-    exact x.2
+    exact x.property
 
 lemma separableClosure_le_separableClosure_iff
     [Algebra K E] [IsScalarTower F K E] {L : IntermediateField F E} :
     (separableClosure L E).restrictScalars F ≤ (separableClosure K E).restrictScalars F ↔
       L ≤ (separableClosure K E).restrictScalars F :=
-   (isClosed_restrictScalars_separableClosure F E K).closure_le_iff
+  (isClosed_restrictScalars_separableClosure F E K).closure_le_iff
 
 end separableClosure
 
@@ -280,7 +285,9 @@ to be the degree of `E / separableClosure F E` as a natural number. It is define
 if such field extension is infinite. -/
 def finInsepDegree : ℕ := finrank (separableClosure F E) E
 
-theorem finInsepDegree_def' : finInsepDegree F E = Cardinal.toNat (insepDegree F E) := rfl
+theorem finInsepDegree_def : finInsepDegree F E = Cardinal.toNat (insepDegree F E) := rfl
+
+@[deprecated (since := "2026-11-23")] alias finInsepDegree_def' := Field.finInsepDegree_def
 
 instance instNeZeroSepDegree : NeZero (sepDegree F E) := ⟨rank_pos.ne'⟩
 
@@ -339,7 +346,7 @@ theorem insepDegree_self : insepDegree F F = 1 := by
 
 @[simp]
 theorem finInsepDegree_self : finInsepDegree F F = 1 := by
-  rw [finInsepDegree_def', insepDegree_self, Cardinal.one_toNat]
+  rw [finInsepDegree_def, insepDegree_self, Cardinal.one_toNat]
 
 end Field
 
@@ -356,7 +363,7 @@ lemma exists_finset_maximalFor_isTranscendenceBasis_separableClosure
     have ⟨s, hs⟩ := IntermediateField.fg_top F E
     have : Algebra.IsAlgebraic (Algebra.adjoin F (s : Set E)) E := by
       rw [← isAlgebraic_adjoin_iff_top, hs, Algebra.isAlgebraic_iff_isIntegral]
-      refine Algebra.isIntegral_of_surjective topEquiv.surjective
+      exact Algebra.isIntegral_of_surjective topEquiv.surjective
     have ⟨t, hts, ht⟩ := exists_isTranscendenceBasis_subset (R := F) (s : Set E)
     lift t to Finset E using s.finite_toSet.subset hts
     exact ⟨t, ht⟩
@@ -372,11 +379,8 @@ lemma exists_finset_maximalFor_isTranscendenceBasis_separableClosure
     · convert! hs.isAlgebraic_field <;> simp [s]
   have : Module.Finite ((separableClosure (adjoin F (s : Set E)) E).restrictScalars F) E :=
     inferInstanceAs <| Module.Finite (separableClosure (adjoin F (s : Set E)) E) E
-  exact d.not_lt_argminOn _ ht (by apply finrank_lt_of_gt H)
-
-@[deprecated (since := "2025-12-08")]
-alias FG.exists_finset_maximalFor_isTranscendenceBasis_separableClosure :=
-  IntermediateField.exists_finset_maximalFor_isTranscendenceBasis_separableClosure
+  apply d.not_lt_argminOn {s | IsTranscendenceBasis (ι := s) F Subtype.val} ht
+  apply finrank_lt_of_gt H
 
 @[simp]
 theorem sepDegree_bot : sepDegree F (⊥ : IntermediateField F E) = 1 := by
@@ -409,7 +413,7 @@ variable {F}
 @[simp]
 theorem finInsepDegree_bot' :
     finInsepDegree F (⊥ : IntermediateField E K) = finInsepDegree F E := by
-  simpa only [Cardinal.toNat_lift] using! congr_arg Cardinal.toNat (lift_insepDegree_bot' F E K)
+  simpa only [Cardinal.toNat_lift] using! congr($(lift_insepDegree_bot' F E K).toNat)
 
 @[simp]
 theorem sepDegree_top : sepDegree F (⊤ : IntermediateField E K) = sepDegree F K :=
@@ -421,7 +425,7 @@ theorem insepDegree_top : insepDegree F (⊤ : IntermediateField E K) = insepDeg
 
 @[simp]
 theorem finInsepDegree_top : finInsepDegree F (⊤ : IntermediateField E K) = finInsepDegree F K := by
-  rw [finInsepDegree_def', insepDegree_top, ← finInsepDegree_def']
+  rw [finInsepDegree_def, insepDegree_top, ← finInsepDegree_def]
 
 variable (K : Type v) [Field K] [Algebra F K] [Algebra E K] [IsScalarTower F E K]
 
@@ -436,7 +440,7 @@ theorem insepDegree_bot' : insepDegree F (⊥ : IntermediateField E K) = insepDe
 variable (F) in
 lemma _root_.Field.insepDegree_top_le_insepDegree_of_isScalarTower :
     insepDegree E K ≤ insepDegree F K := by
-  letI := (IntermediateField.inclusion (separableClosure.le_restrictScalars F E K)).toAlgebra
+  let := (IntermediateField.inclusion (separableClosure.le_restrictScalars F E K)).toAlgebra
   have : IsScalarTower (separableClosure F K) ((separableClosure E K).restrictScalars F) K :=
     .of_algebraMap_eq' rfl
   exact Module.rank_top_le_rank_of_isScalarTower
@@ -445,14 +449,14 @@ lemma _root_.Field.insepDegree_top_le_insepDegree_of_isScalarTower :
 variable {K} in
 lemma _root_.Field.insepDegree_le_of_left_le {E₁ E₂ : IntermediateField F K} (H : E₁ ≤ E₂) :
     insepDegree E₂ K ≤ insepDegree E₁ K := by
-  letI := (IntermediateField.inclusion H).toAlgebra
+  let := (IntermediateField.inclusion H).toAlgebra
   have : IsScalarTower E₁ E₂ K := .of_algebraMap_eq' rfl
   exact insepDegree_top_le_insepDegree_of_isScalarTower _ _ _
 
 variable (F) in
 lemma _root_.Field.finInsepDegree_top_le_finInsepDegree_of_isScalarTower [Module.Finite F K] :
     finInsepDegree E K ≤ finInsepDegree F K := by
-  letI := (IntermediateField.inclusion (separableClosure.le_restrictScalars F E K)).toAlgebra
+  let := (IntermediateField.inclusion (separableClosure.le_restrictScalars F E K)).toAlgebra
   have : IsScalarTower (separableClosure F K) ((separableClosure E K).restrictScalars F) K :=
     .of_algebraMap_eq' rfl
   exact Module.finrank_top_le_finrank_of_isScalarTower
@@ -461,7 +465,7 @@ lemma _root_.Field.finInsepDegree_top_le_finInsepDegree_of_isScalarTower [Module
 variable {K} in
 lemma finInsepDegree_le_of_left_le {E₁ E₂ : IntermediateField F K} (H : E₁ ≤ E₂)
     [Module.Finite E₁ K] : finInsepDegree E₂ K ≤ finInsepDegree E₁ K := by
-  letI := (IntermediateField.inclusion H).toAlgebra
+  let := (IntermediateField.inclusion H).toAlgebra
   have : IsScalarTower E₁ E₂ K := .of_algebraMap_eq' rfl
   exact finInsepDegree_top_le_finInsepDegree_of_isScalarTower _ _ _
 
@@ -480,4 +484,4 @@ theorem Algebra.IsSeparable.insepDegree_eq [Algebra.IsSeparable F E] : insepDegr
 
 /-- A separable extension has finite inseparable degree one. -/
 theorem Algebra.IsSeparable.finInsepDegree_eq [Algebra.IsSeparable F E] : finInsepDegree F E = 1 :=
-  Cardinal.one_toNat ▸ congr(Cardinal.toNat $(insepDegree_eq F E))
+  Cardinal.one_toNat ▸ congr($(insepDegree_eq F E).toNat)

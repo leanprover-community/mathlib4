@@ -9,22 +9,23 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Descent
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
+
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 
 /-!
 # Properties of morphisms satisfying fpqc descent
 
 In this file we show some global properties satisfy fpqc descent.
 
-- universally closed
+* universally closed
   (`AlgebraicGeometry.descendsAlong_universallyClosed_surjective_inf_flat_inf_quasicompact`)
-- universally open
+* universally open
   (`AlgebraicGeometry.descendsAlong_universallyOpen_surjective_inf_flat_inf_quasicompact`)
-- universally injective
+* universally injective
   (`AlgebraicGeometry.descendsAlong_universallyInjective_surjective_inf_flat_inf_quasicompact`)
-- being an isomorphism
+* being an isomorphism
   (`AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`)
-- being an open immersion
+* being an open immersion
   (`AlgebraicGeometry.descendsAlong_isOpenImmersion_surjective_inf_flat_inf_quasicompact`)
 -/
 
@@ -38,17 +39,17 @@ namespace AlgebraicGeometry
 
 /-- Surjective satisfies fpqc descent. -/
 instance Flat.surjective_descendsAlong_surjective_inf_flat_inf_quasicompact :
-    DescendsAlong @Surjective (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
-  .of_le (Q := @Surjective) (le_of_inf_eq' (by grind))
+    DescendsAlong surjective (surjective ⊓ flat ⊓ quasiCompact) :=
+  .of_le (Q := surjective) (le_of_inf_eq' (by grind))
 
 /-- Universally closed satisfies fpqc descent. -/
 @[stacks 02KS]
 instance descendsAlong_universallyClosed_surjective_inf_flat_inf_quasicompact :
-    DescendsAlong @UniversallyClosed (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    DescendsAlong universallyClosed (surjective ⊓ flat ⊓ quasiCompact) := by
   refine IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact _ _ ?_ ?_
   · rw [inf_comm]
     exact inf_le_inf le_rfl (IsLocalIso.le_of_isZariskiLocalAtSource _)
-  refine fun {R} S Y φ g ⟨_, _⟩ hfst ↦ ⟨universally_mk' _ _ fun {T} f _ s hs ↦ ?_⟩
+  refine fun {R} S Y φ g ⟨_, _⟩ hfst ↦ ⟨universally_mk _ _ fun {T} f _ s hs ↦ ?_⟩
   let p := pullback.fst (pullback.fst (Spec.map φ) f) (pullback.fst (Spec.map φ) g)
   let r : pullback (pullback.fst (Spec.map φ) f) (pullback.fst (Spec.map φ) g) ⟶ pullback f g :=
     pullback.map _ _ _ _ (pullback.snd _ _) (pullback.snd _ _) (Spec.map φ) (pullback.condition ..)
@@ -61,12 +62,12 @@ instance descendsAlong_universallyClosed_surjective_inf_flat_inf_quasicompact :
 /-- Universally open satisfies fpqc descent. -/
 @[stacks 02KT]
 instance descendsAlong_universallyOpen_surjective_inf_flat_inf_quasicompact :
-    DescendsAlong @UniversallyOpen
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    DescendsAlong universallyOpen
+      (surjective ⊓ flat ⊓ quasiCompact) := by
   refine IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact _ _ ?_ ?_
   · rw [inf_comm]
     exact inf_le_inf le_rfl (IsLocalIso.le_of_isZariskiLocalAtSource _)
-  refine fun {R} S Y φ g ⟨_, _⟩ hfst ↦ ⟨universally_mk' _ _ fun {T} f _ s hs ↦ ?_⟩
+  refine fun {R} S Y φ g ⟨_, _⟩ hfst ↦ ⟨universally_mk _ _ fun {T} f _ s hs ↦ ?_⟩
   let p := pullback.fst (pullback.fst (Spec.map φ) f) (pullback.fst (Spec.map φ) g)
   let r : pullback (pullback.fst (Spec.map φ) f) (pullback.fst (Spec.map φ) g) ⟶ pullback f g :=
     pullback.map _ _ _ _ (pullback.snd _ _) (pullback.snd _ _) (Spec.map φ) (pullback.condition ..)
@@ -79,28 +80,28 @@ instance descendsAlong_universallyOpen_surjective_inf_flat_inf_quasicompact :
 /-- Universally injective satisfies fpqc descent. -/
 @[stacks 02KW]
 instance descendsAlong_universallyInjective_surjective_inf_flat_inf_quasicompact :
-    DescendsAlong @UniversallyInjective (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    DescendsAlong universallyInjective (surjective ⊓ flat ⊓ quasiCompact) := by
   rw [universallyInjective_eq_diagonal]
   infer_instance
 
 /-- Being an isomorphism satisfies fpqc descent. -/
 @[stacks 02L4]
 instance descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact :
-    (isomorphisms Scheme.{u}).DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    (isomorphisms Scheme.{u}).DescendsAlong (surjective ⊓ flat ⊓ quasiCompact) := by
   apply IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact
   · rw [inf_comm]
     exact inf_le_inf le_rfl (IsLocalIso.le_of_isZariskiLocalAtSource _)
   intro R S Y φ g h (hfst : IsIso _)
   have : IsAffine Y :=
     have : UniversallyInjective g :=
-      of_pullback_fst_of_descendsAlong (P := @UniversallyInjective) (f := Spec.map φ)
-        (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) ⟨h, inferInstance⟩ inferInstance
+      of_pullback_fst_of_descendsAlong (P := universallyInjective) (f := Spec.map φ)
+        (Q := surjective ⊓ flat ⊓ quasiCompact) ⟨h, inferInstance⟩ inferInstance
     have : Surjective g :=
-      of_pullback_fst_of_descendsAlong (P := @Surjective) (f := Spec.map φ)
-        (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) ⟨h, inferInstance⟩ inferInstance
+      of_pullback_fst_of_descendsAlong (P := surjective) (f := Spec.map φ)
+        (Q := surjective ⊓ flat ⊓ quasiCompact) ⟨h, inferInstance⟩ inferInstance
     have hopen' : UniversallyOpen g :=
-      of_pullback_fst_of_descendsAlong (P := @UniversallyOpen) (f := Spec.map φ)
-        (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) ⟨h, inferInstance⟩ inferInstance
+      of_pullback_fst_of_descendsAlong (P := universallyOpen) (f := Spec.map φ)
+        (Q := surjective ⊓ flat ⊓ quasiCompact) ⟨h, inferInstance⟩ inferInstance
     have : IsHomeomorph g.base := ⟨g.continuous, g.isOpenMap, g.injective, g.surjective⟩
     have : IsAffineHom g :=
       isAffineHom_of_isInducing g this.isInducing this.isClosedEmbedding.isClosed_range
@@ -116,7 +117,7 @@ instance descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact :
   obtain ⟨T, rfl⟩ := hY
   obtain ⟨ψ, rfl⟩ := Spec.map_surjective g
   refine of_pullback_fst_Spec_of_codescendsAlong (P := isomorphisms Scheme.{u})
-      (Q' := RingHom.FaithfullyFlat) (Q := fun f ↦ Function.Bijective f) (P' := @Surjective ⊓ @Flat)
+      (Q' := RingHom.FaithfullyFlat) (Q := fun f ↦ Function.Bijective f) (P' := surjective ⊓ flat)
       RingHom.FaithfullyFlat.codescendsAlong_bijective ?_ ?_ h hfst
   · intro _ _ f hf
     rwa [← flat_and_surjective_SpecMap_iff, and_comm]
@@ -125,12 +126,12 @@ instance descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact :
 /-- Being an open immersion satisfies fpqc descent. -/
 @[stacks 02L3]
 instance descendsAlong_isOpenImmersion_surjective_inf_flat_inf_quasicompact' :
-    IsOpenImmersion.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    IsOpenImmersion.DescendsAlong (surjective ⊓ flat ⊓ quasiCompact) := by
   apply DescendsAlong.mk'
   intro X Y Z f g _ hf hg
   have : UniversallyOpen g :=
     MorphismProperty.of_pullback_fst_of_descendsAlong
-      (P := @UniversallyOpen) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) (f := f)
+      (P := universallyOpen) (Q := surjective ⊓ flat ⊓ quasiCompact) (f := f)
       hf inferInstance
   let U : Z.Opens := ⟨Set.range g.base, g.isOpenMap.isOpen_range⟩
   let f' := pullback.snd f U.ι
@@ -148,7 +149,7 @@ instance descendsAlong_isOpenImmersion_surjective_inf_flat_inf_quasicompact' :
     exact .of_comp _ (pullback.fst _ _)
   have : IsIso g' := by
     apply MorphismProperty.of_pullback_fst_of_descendsAlong
-      (P := isomorphisms Scheme) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) (f := f') ?_ this
+      (P := isomorphisms Scheme) (Q := surjective ⊓ flat ⊓ quasiCompact) (f := f') ?_ this
     exact MorphismProperty.pullback_snd _ _ hf
   rw [← IsOpenImmersion.lift_fac U.ι g (by simp [U])]
   infer_instance
@@ -156,25 +157,25 @@ instance descendsAlong_isOpenImmersion_surjective_inf_flat_inf_quasicompact' :
 lemma HasRingHomProperty.descendsAlong_flat {P : MorphismProperty Scheme.{u}}
     [P.IsStableUnderBaseChange] {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
     [HasRingHomProperty P Q] (h : RingHom.CodescendsAlong Q RingHom.FaithfullyFlat) :
-    P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    P.DescendsAlong (surjective ⊓ flat ⊓ quasiCompact) := by
   refine HasRingHomProperty.descendsAlong _ _ _ _ ?_ ?_ h
   · rw [inf_comm]
     gcongr
-    exact IsLocalIso.le_of_isZariskiLocalAtSource @Flat
+    exact IsLocalIso.le_of_isZariskiLocalAtSource flat
   · intro R S f ⟨hf₁, hf₂⟩
     rw [RingHom.FaithfullyFlat.iff_flat_and_comap_surjective]
     refine ⟨?_, (Spec.map f).surjective⟩
-    rwa [HasRingHomProperty.Spec_iff (P := @Flat)] at hf₂
+    rwa [HasRingHomProperty.Spec_iff (P := flat)] at hf₂
 
 /-- fpqc descent implies fppf descent -/
-instance (P : MorphismProperty Scheme) [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact)]
+instance (P : MorphismProperty Scheme) [P.DescendsAlong (surjective ⊓ flat ⊓ quasiCompact)]
     [IsZariskiLocalAtTarget P] :
-    P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := by
+    P.DescendsAlong (surjective ⊓ flat ⊓ locallyOfFinitePresentation) := by
   apply IsZariskiLocalAtTarget.descendsAlong
   rintro R X Y f g ⟨⟨h₁, h₂⟩, h₃⟩ H
   obtain ⟨V : X.Opens, hV, e⟩ := f.isOpenMap.exists_opens_image_eq_of_prespectralSpace
     f.continuous (by simp) isOpen_univ isCompact_univ
-  refine MorphismProperty.of_isPullback_of_descendsAlong (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
+  refine MorphismProperty.of_isPullback_of_descendsAlong (Q := surjective ⊓ flat ⊓ quasiCompact)
     (.paste_vert (.of_hasPullback V.ι _) (.of_hasPullback f g)) ⟨⟨?_, inferInstance⟩,
       (quasiCompact_iff_compactSpace _).mpr (isCompact_iff_compactSpace.mp hV)⟩ ?_
   · exact ⟨fun x ↦ have ⟨y, hyV, e⟩ := e.ge (Set.mem_univ x); ⟨⟨y, hyV⟩, e⟩⟩
@@ -182,14 +183,14 @@ instance (P : MorphismProperty Scheme) [P.DescendsAlong (@Surjective ⊓ @Flat �
 
 instance {X Y : Scheme} (f : X ⟶ Y) [Surjective f] [Flat f] [QuasiCompact f] :
     (Over.pullback f).Faithful :=
-  MorphismProperty.faithful_overPullback_of_isomorphisms_descendAlong
-    (P := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
+  MorphismProperty.faithful_overPullback_of_isomorphisms_descendsAlong
+    (P := surjective ⊓ flat ⊓ quasiCompact)
     ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
 
 instance {X Y : Scheme} (f : X ⟶ Y) [Surjective f] [Flat f] [LocallyOfFinitePresentation f] :
     (Over.pullback f).Faithful :=
-  MorphismProperty.faithful_overPullback_of_isomorphisms_descendAlong
-    (P := @Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)
+  MorphismProperty.faithful_overPullback_of_isomorphisms_descendsAlong
+    (P := surjective ⊓ flat ⊓ locallyOfFinitePresentation)
     ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
 
 end AlgebraicGeometry

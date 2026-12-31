@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+
 /-!
 # Constructions of new partial homeomorphisms from old
 
@@ -19,14 +20,14 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 * `OpenPartialHomeomorph.pi`: the product of a finite family of open partial homeomorphisms
 * `OpenPartialHomeomorph.disjointUnion`: combine two open partial homeomorphisms with disjoint
   sources and disjoint targets
-* `OpenPartialHomeomorph.lift_openEmbedding`: extend an open partial homeomorphism `X → Y`
+* `OpenPartialHomeomorph.liftOpenEmbedding`: extend an open partial homeomorphism `X → Y`
   under an open embedding `X → X'`, to an open partial homeomorphism `X' → Z`.
   (This is used to define the disjoint union of charted spaces.)
 -/
 
 @[expose] public section
 
-open Function Set Filter Topology
+open Function Set Topology
 
 variable {X X' : Type*} {Y Y' : Type*} {Z Z' : Type*}
   [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
@@ -86,6 +87,11 @@ def prod (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') :
   continuousOn_invFun := eX.continuousOn_symm.prodMap eY.continuousOn_symm
   toPartialEquiv := eX.toPartialEquiv.prod eY.toPartialEquiv
 
+@[deprecated "deprecated in favour of `OpenPartialHomeomorph.prod_toPartialHomeomorph`"
+  (since := "2026-06-24")]
+lemma prod_toPartialEquiv (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') :
+    (eX.prod eY).toPartialHomeomorph.toPartialEquiv = eX.toPartialEquiv.prod eY.toPartialEquiv :=
+  rfl
 @[simp, mfld_simps]
 theorem prod_symm (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') :
     (eX.prod eY).symm = eX.symm.prod eY.symm :=
@@ -100,16 +106,16 @@ theorem refl_prod_refl : (OpenPartialHomeomorph.refl X).prod (OpenPartialHomeomo
 theorem prod_trans (e : OpenPartialHomeomorph X Y) (f : OpenPartialHomeomorph Y Z)
     (e' : OpenPartialHomeomorph X' Y') (f' : OpenPartialHomeomorph Y' Z') :
     (e.prod e').trans (f.prod f') = (e.trans f).prod (e'.trans f') :=
-  toPartialEquiv_injective <| e.1.prod_trans ..
+  toPartialEquiv_injective <| e.toPartialHomeomorph.prod_trans ..
 
 theorem prod_eq_prod_of_nonempty {eX eX' : OpenPartialHomeomorph X X'}
     {eY eY' : OpenPartialHomeomorph Y Y'} (h : (eX.prod eY).source.Nonempty) :
     eX.prod eY = eX'.prod eY' ↔ eX = eX' ∧ eY = eY' := by
   obtain ⟨⟨x, y⟩, -⟩ := id h
-  haveI : Nonempty X := ⟨x⟩
-  haveI : Nonempty X' := ⟨eX x⟩
-  haveI : Nonempty Y := ⟨y⟩
-  haveI : Nonempty Y' := ⟨eY y⟩
+  have : Nonempty X := ⟨x⟩
+  have : Nonempty X' := ⟨eX x⟩
+  have : Nonempty Y := ⟨y⟩
+  have : Nonempty Y' := ⟨eY y⟩
   simp_rw [OpenPartialHomeomorph.ext_iff, prod_apply, prod_symm_apply, prod_source, Prod.ext_iff,
     Set.prod_eq_prod_iff_of_nonempty h, forall_and, Prod.forall, forall_const,
     and_assoc, and_left_comm]
@@ -264,7 +270,7 @@ theorem subtypeRestr_def : e.subtypeRestr hs = (s.openPartialHomeomorphSubtypeCo
 
 @[simp, mfld_simps]
 theorem subtypeRestr_coe :
-    ((e.subtypeRestr hs : OpenPartialHomeomorph s Y) : s → Y) = Set.restrict ↑s (e : X → Y) :=
+    ((e.subtypeRestr hs : OpenPartialHomeomorph s Y) : s → Y) = Set.domRestrict ↑s (e : X → Y) :=
   rfl
 
 @[simp, mfld_simps]
@@ -290,13 +296,13 @@ theorem subtypeRestr_symm_trans_subtypeRestr (f f' : OpenPartialHomeomorph X Y) 
     (f.subtypeRestr hs).symm.trans (f'.subtypeRestr hs) ≈
       (f.symm.trans f').restr (f.target ∩ f.symm ⁻¹' s) := by
   simp only [subtypeRestr_def, trans_symm_eq_symm_trans_symm]
-  have openness₁ : IsOpen (f.target ∩ f.symm ⁻¹' s) := f.isOpen_inter_preimage_symm s.2
+  have openness₁ : IsOpen (f.target ∩ f.symm ⁻¹' s) := f.isOpen_inter_preimage_symm s.is_open'
   rw [← ofSet_trans _ openness₁, ← trans_assoc, ← trans_assoc]
   refine EqOnSource.trans' ?_ (eqOnSource_refl _)
   -- f' has been eliminated !!!
   have set_identity : f.symm.source ∩ (f.target ∩ f.symm ⁻¹' s) = f.symm.source ∩ f.symm ⁻¹' s := by
     mfld_set_tac
-  have openness₂ : IsOpen (s : Set X) := s.2
+  have openness₂ : IsOpen (s : Set X) := s.is_open'
   rw [ofSet_trans', set_identity, ← trans_of_set' _ openness₂, trans_assoc]
   refine EqOnSource.trans' (eqOnSource_refl _) ?_
   -- f has been eliminated !!!
@@ -307,7 +313,7 @@ theorem subtypeRestr_symm_apply {U : Opens X} (hU : Nonempty U)
     {y : Y} (hy : y ∈ (e.subtypeRestr hU).target) :
     (Subtype.val ∘ (e.subtypeRestr hU).symm) y = e.symm y := by
   rw [e.eq_symm_apply _ hy.1]
-  · change restrict _ e _ = _
+  · change domRestrict _ e _ = _
     rw [← e.subtypeRestr_coe hU, (e.subtypeRestr hU).right_inv hy]
   · have := OpenPartialHomeomorph.map_target _ hy
     rwa [e.subtypeRestr_source] at this
@@ -336,7 +342,7 @@ end subtypeRestr
 /-!
 ## Extending along an open embedding
 -/
-section lift_openEmbedding
+section liftOpenEmbedding
 
 variable {X X' Z : Type*} [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Z]
   [Nonempty Z] {f : X → X'}
@@ -344,7 +350,7 @@ variable {X X' Z : Type*} [TopologicalSpace X] [TopologicalSpace X'] [Topologica
 /-- Extend an open partial homeomorphism `e : X → Z` to `X' → Z`, using an open embedding
 `ι : X → X'`. On `ι(X)`, the extension is specified by `e`; its value elsewhere is arbitrary
 (and uninteresting). -/
-noncomputable def lift_openEmbedding (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+noncomputable def liftOpenEmbedding (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
     OpenPartialHomeomorph X' Z where
   toFun := extend f e (fun _ ↦ (Classical.arbitrary Z))
   invFun := f ∘ e.invFun
@@ -381,53 +387,81 @@ noncomputable def lift_openEmbedding (e : OpenPartialHomeomorph X Z) (hf : IsOpe
     exact ContinuousOn.congr this heq
   continuousOn_invFun := hf.continuous.comp_continuousOn e.continuousOn_invFun
 
-@[simp, mfld_simps]
-lemma lift_openEmbedding_toFun (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
-    (e.lift_openEmbedding hf) = extend f e (fun _ ↦ (Classical.arbitrary Z)) := rfl
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding := liftOpenEmbedding
 
-lemma lift_openEmbedding_apply (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) {x : X} :
-    (lift_openEmbedding e hf) (f x) = e x := by
-  simp_rw [e.lift_openEmbedding_toFun]
+@[simp, mfld_simps]
+lemma liftOpenEmbedding_toFun (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+    (e.liftOpenEmbedding hf) = extend f e (fun _ ↦ (Classical.arbitrary Z)) := rfl
+
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_toFun := liftOpenEmbedding_toFun
+
+lemma liftOpenEmbedding_apply (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) {x : X} :
+    (liftOpenEmbedding e hf) (f x) = e x := by
+  simp_rw [e.liftOpenEmbedding_toFun]
   apply hf.injective.extend_apply
 
-@[simp, mfld_simps]
-lemma lift_openEmbedding_source (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
-    (e.lift_openEmbedding hf).source = f '' e.source := rfl
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_apply := liftOpenEmbedding_apply
 
 @[simp, mfld_simps]
-lemma lift_openEmbedding_target (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
-    (e.lift_openEmbedding hf).target = e.target := rfl
+lemma liftOpenEmbedding_source (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+    (e.liftOpenEmbedding hf).source = f '' e.source := rfl
+
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_source := liftOpenEmbedding_source
 
 @[simp, mfld_simps]
-lemma lift_openEmbedding_symm (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
-    (e.lift_openEmbedding hf).symm = f ∘ e.symm := rfl
+lemma liftOpenEmbedding_target (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+    (e.liftOpenEmbedding hf).target = e.target := rfl
+
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_target := liftOpenEmbedding_target
 
 @[simp, mfld_simps]
-lemma lift_openEmbedding_symm_source (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
-    (e.lift_openEmbedding hf).symm.source = e.target := rfl
+lemma liftOpenEmbedding_symm (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+    (e.liftOpenEmbedding hf).symm = f ∘ e.symm := rfl
 
-@[simp, mfld_simps]
-lemma lift_openEmbedding_symm_target (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
-    (e.lift_openEmbedding hf).symm.target = f '' e.source := by
-  rw [OpenPartialHomeomorph.symm_target, e.lift_openEmbedding_source]
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_symm := liftOpenEmbedding_symm
 
-lemma lift_openEmbedding_trans_apply
+lemma liftOpenEmbedding_symm_source (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+    (e.liftOpenEmbedding hf).symm.source = e.target := rfl
+
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_symm_source := liftOpenEmbedding_symm_source
+
+lemma liftOpenEmbedding_symm_target (e : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+    (e.liftOpenEmbedding hf).symm.target = f '' e.source := by
+  rw [OpenPartialHomeomorph.symm_target, e.liftOpenEmbedding_source]
+
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_symm_target := liftOpenEmbedding_symm_target
+
+lemma liftOpenEmbedding_symm_trans_apply
     (e e' : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) (z : Z) :
-    (e.lift_openEmbedding hf).symm.trans (e'.lift_openEmbedding hf) z = (e.symm.trans e') z := by
+    (e.liftOpenEmbedding hf).symm.trans (e'.liftOpenEmbedding hf) z = (e.symm.trans e') z := by
   simp [hf.injective.extend_apply e']
 
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_trans_apply := liftOpenEmbedding_symm_trans_apply
+
 @[simp, mfld_simps]
-lemma lift_openEmbedding_trans (e e' : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
-    (e.lift_openEmbedding hf).symm.trans (e'.lift_openEmbedding hf) = e.symm.trans e' := by
+lemma liftOpenEmbedding_symm_trans (e e' : OpenPartialHomeomorph X Z) (hf : IsOpenEmbedding f) :
+    (e.liftOpenEmbedding hf).symm.trans (e'.liftOpenEmbedding hf) = e.symm.trans e' := by
   ext z
-  · exact e.lift_openEmbedding_trans_apply e' hf z
+  · exact e.liftOpenEmbedding_symm_trans_apply e' hf z
   · simp [hf.injective.extend_apply e]
-  · simp_rw [OpenPartialHomeomorph.trans_source, e.lift_openEmbedding_symm_source, e.symm_source,
-      e.lift_openEmbedding_symm, e'.lift_openEmbedding_source]
+  · simp_rw [OpenPartialHomeomorph.trans_source, e.liftOpenEmbedding_symm_source, e.symm_source,
+      e.liftOpenEmbedding_symm, e'.liftOpenEmbedding_source]
     refine ⟨fun ⟨hx, ⟨y, hy, hxy⟩⟩ ↦ ⟨hx, ?_⟩, fun ⟨hx, hx'⟩ ↦ ⟨hx, mem_image_of_mem f hx'⟩⟩
     rw [mem_preimage]; rw [comp_apply] at hxy
     exact (hf.injective hxy) ▸ hy
 
-end lift_openEmbedding
+@[deprecated (since := "2026-12-14")]
+alias lift_openEmbedding_trans := liftOpenEmbedding_symm_trans
+
+end liftOpenEmbedding
 
 end OpenPartialHomeomorph

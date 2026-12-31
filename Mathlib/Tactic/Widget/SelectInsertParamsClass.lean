@@ -5,10 +5,9 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Widget.InteractiveGoal
 public meta import Lean.Elab.Deriving.Basic
-public import Lean.Widget.InteractiveGoal
+public meta import Lean.Widget.InteractiveGoal
+public import Mathlib.Init
 
 /-! # SelectInsertParamsClass
 
@@ -19,7 +18,7 @@ This needs to be in a separate file in order to initialize the deriving handler.
 
 public meta section
 
-open Lean Meta Server
+open Lean
 
 /-- Structures providing parameters for a Select and insert widget. -/
 class SelectInsertParamsClass (α : Type) where
@@ -33,7 +32,7 @@ class SelectInsertParamsClass (α : Type) where
   replaceRange : α → Lsp.Range
 
 namespace Lean.Elab
-open Command Parser
+open Command
 
 private def mkSelectInsertParamsInstance (declName : Name) : TermElabM Syntax.Command :=
   `(command|instance : SelectInsertParamsClass (@$(mkCIdent declName)) :=

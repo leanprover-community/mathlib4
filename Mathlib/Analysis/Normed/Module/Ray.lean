@@ -5,8 +5,8 @@ Authors: Yury Kudryashov, Yaël Dillies
 -/
 module
 
-public import Mathlib.LinearAlgebra.Ray
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.LinearAlgebra.Ray
 
 /-!
 # Rays in a real normed vector space
@@ -17,7 +17,6 @@ norms and `‖y‖ • x = ‖x‖ • y`.
 -/
 
 public section
-
 
 open Real
 

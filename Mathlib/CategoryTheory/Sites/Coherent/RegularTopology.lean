@@ -6,8 +6,8 @@ Authors: Dagur Asgeirsson
 module
 
 public import Mathlib.CategoryTheory.Sites.Coherent.RegularSheaves
-/-!
 
+/-!
 # Description of the covering sieves of the regular topology
 
 This file characterises the covering sieves of the regular topology.
@@ -21,8 +21,6 @@ This file characterises the covering sieves of the regular topology.
 public section
 
 namespace CategoryTheory.regularTopology
-
-open Limits
 
 variable {C : Type*} [Category* C] [Preregular C] {X : C}
 
@@ -73,9 +71,9 @@ theorem mem_sieves_iff_hasEffectiveEpi (S : Sieve X) :
     | of Y T hS =>
       rcases hS with ⟨Y', π, h'⟩
       refine ⟨Y', π, h'.2, ?_⟩
-      rcases h' with ⟨rfl, _⟩
+      rcases h' with ⟨rfl, -⟩
       exact ⟨Y', 𝟙 Y', π, Presieve.ofArrows.mk (), (by simp)⟩
-    | top Y => exact ⟨Y, (𝟙 Y), inferInstance, by simp only [Sieve.top_apply]⟩
+    | top Y => exact ⟨Y, (𝟙 Y), inferInstance, by simp [Sieve.top_apply]⟩
     | transitive Y R S _ _ a b =>
       rcases a with ⟨Y₁, π, ⟨h₁, h₂⟩⟩
       choose Y' π' _ H using b h₂

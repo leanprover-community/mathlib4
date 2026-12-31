@@ -24,7 +24,6 @@ isomorphic to its double dual.
 
 @[expose] public section
 
-open scoped Pointwise
 open Real
 
 variable (A B C G H : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup G] [Group H]
@@ -38,6 +37,7 @@ def PontryaginDual :=
   A →ₜ* Circle
 deriving TopologicalSpace
 
+/-- A discrete monoid has compact Pontryagin dual. -/
 instance [LocallyCompactSpace H] : LocallyCompactSpace (PontryaginDual H) := by
   let Vn : ℕ → Set Circle := fun n ↦ Circle.centeredArc (π / 2 ^ (n + 1))
   have hVn : ∀ n x, x ∈ Vn n ↔ |Complex.arg x| < π / 2 ^ (n + 1) :=
@@ -61,10 +61,6 @@ namespace PontryaginDual
 
 open ContinuousMonoidHom
 
-#adaptation_note /-- nightly-2026-03-31
-This `set_option` is necessary because of a compiler bug.
--/
-set_option backward.inferInstanceAs.wrap.data false in
 instance : CommGroup (PontryaginDual A) := inferInstanceAs (CommGroup (A →ₜ* Circle))
 
 deriving instance
@@ -81,15 +77,12 @@ theorem ext {ψ φ : PontryaginDual A} (h : ∀ a, ψ a = φ a) : ψ = φ :=
 theorem one_apply (a : A) : (1 : PontryaginDual A) a = 1 :=
   rfl
 
-/-- A discrete monoid has compact Pontryagin dual. -/
-add_decl_doc instLocallyCompactSpacePontryaginDual
-
 /-- A compact monoid has discrete Pontryagin dual. -/
 instance [CompactSpace A] : DiscreteTopology (PontryaginDual A) := by
   let V : Set (PontryaginDual A) := {ψ | Set.MapsTo ψ Set.univ (Circle.centeredArc (π / 2))}
   have hVopen : IsOpen V := by
     dsimp only [V]
-    exact isOpen_induced (ContinuousMap.isOpen_setOf_mapsTo isCompact_univ
+    exact isOpen_induced (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_univ
       (Circle.isOpen_centeredArc (π / 2)))
   have hVeq : V = ({1} : Set (PontryaginDual A)) := by
     ext ψ
@@ -132,7 +125,7 @@ theorem map_comp (g : B →ₜ* C) (f : A →ₜ* B) :
 nonrec theorem map_mul (f g : A →ₜ* G) : map (f * g) = map f * map g :=
   ContinuousMonoidHom.ext fun x => PontryaginDual.ext fun y => map_mul x (f y) (g y)
 
-variable (A B C G)
+variable (A G)
 
 /-- `ContinuousMonoidHom.dual` as a `ContinuousMonoidHom`. -/
 def mapHom [LocallyCompactSpace G] :

@@ -6,13 +6,14 @@ Authors: Peter Nelson
 module
 
 public import Mathlib.Combinatorics.Matroid.Minor.Delete
-public import Mathlib.Tactic.TautoSet
+
+import Mathlib.Tactic.TautoSet
 
 /-!
 # Matroid Contraction
 
 Instead of deleting the elements of `X : Set α` from `M : Matroid α`, we can contract them.
-The *contraction* of `X` from `M`, denoted `M ／ X`, is the matroid on ground set `M.E \ X`
+The _contraction_ of `X` from `M`, denoted `M ／ X`, is the matroid on ground set `M.E \ X`
 in which a set `I` is independent if and only if `I ∪ J` is independent in `M`,
 where `J` is an arbitrarily chosen basis for `X`. Contraction corresponds to contracting
 edges in graphic matroids (hence the name) and corresponds to projecting to a quotient
@@ -46,7 +47,7 @@ to refer to the contraction `M ／ {e}` of a single element `e : α` from `M : M
 
 open Set
 
-variable {α : Type*} {M M' N : Matroid α} {e f : α} {I J R D B X Y Z K : Set α}
+variable {α : Type*} {M : Matroid α} {e : α} {I J R D B X Y K : Set α}
 
 namespace Matroid
 
@@ -198,7 +199,7 @@ lemma IsBasis'.contract_isBasis'_sdiff_sdiff_of_subset (hIX : M.IsBasis' I X) (h
     simpa +contextual [IsBasis', (hIX.indep.subset hJI).contract_indep_iff,
       subset_sdiff, maximal_subset_iff, disjoint_sdiff_left,
       union_eq_self_of_subset_right hJI, hIX.indep, sdiff_subset.trans hIX.subset,
-      sdiff_subset_iff, subset_antisymm_iff, union_comm J]
+      subset_antisymm_iff (a := I \ J), union_comm J]
   exact fun K hJK hKJi hKX hIJK ↦ by
     simp [hIX.eq_of_subset_indep hKJi hIJK (union_subset hKX (hJI.trans hIX.subset))]
 
@@ -229,7 +230,7 @@ lemma IsBasis.contract_sdiff_isBasis_sdiff (hIX : M.IsBasis I X) (hJY : M.IsBasi
       hIX.eq_of_subset_indep (hJY.indep.inter_right X) (subset_inter hIJ hIX.subset)
       inter_subset_right, sdiff_self_inter]
     exact disjoint_sdiff_left
-  refine sdiff_subset_sdiff_right hIX.subset
+  exact sdiff_subset_sdiff_right hIX.subset
 
 @[deprecated (since := "2026-06-03")]
 alias IsBasis.contract_diff_isBasis_diff := IsBasis.contract_sdiff_isBasis_sdiff
@@ -427,7 +428,7 @@ lemma contract_closure_eq (M : Matroid α) (C X : Set α) :
     union_comm X, ← contract_contract, contract_loops_eq, subset_antisymm_iff, union_subset_iff,
     and_iff_right sdiff_subset, ← sdiff_subset_iff]
   simp only [sdiff_sdiff_right_self, subset_inter_iff, inter_subset_right, and_true]
-  refine ⟨fun e ⟨he, he'⟩ ↦ ⟨mem_closure_of_mem' _ (.inr he') (mem_ground_of_mem_closure he).1,
+  exact ⟨fun e ⟨he, he'⟩ ↦ ⟨mem_closure_of_mem' _ (.inr he') (mem_ground_of_mem_closure he).1,
     (closure_subset_ground _ _ he).2⟩, fun e ⟨⟨he, heC⟩, he'⟩ ↦
     mem_closure_of_mem' _ he' ⟨M.closure_subset_ground _ he, heC⟩⟩
 
@@ -506,7 +507,7 @@ lemma IsCircuit.exists_subset_isCircuit_of_contract (hC : (M ／ K).IsCircuit C)
   refine ⟨C', hC', ?_, hC'ss⟩
   have hdep2 : (M ／ K).Dep (C' \ K) := by
     rw [hKi.contract_dep_iff, and_iff_right disjoint_sdiff_left]
-    refine hC'.dep.superset (by simp)
+    exact hC'.dep.superset (by simp)
   rw [← (hC.eq_of_dep_subset hdep2 (sdiff_subset_iff.2 (union_comm _ _ ▸ hC'ss)))]
   exact sdiff_subset
 
@@ -570,7 +571,7 @@ lemma delete_contract_eq_sdiff (M : Matroid α) (D C : Set α) : M ＼ D ／ C =
 
 @[deprecated (since := "2026-06-03")] alias delete_contract_eq_diff := delete_contract_eq_sdiff
 
-/-- A version of `delete_contract_comm'` without the disjointness hypothesis,
+/-- A version of `contract_delete_comm` without the disjointness hypothesis,
 and hence a less simple RHS. -/
 lemma delete_contract_comm' (M : Matroid α) (D C : Set α) : M ＼ D ／ C = M ／ (C \ D) ＼ D := by
   rw [delete_contract_eq_sdiff, ← contract_delete_comm _ disjoint_sdiff_left]

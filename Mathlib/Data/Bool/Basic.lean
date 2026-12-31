@@ -5,7 +5,7 @@ Authors: Leonardo de Moura, Jeremy Avigad
 -/
 module
 
-public import Mathlib.Logic.Basic
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Order.Defs.LinearOrder
 
 /-!
@@ -15,8 +15,8 @@ This file proves various trivial lemmas about Booleans and their
 relation to decidable propositions.
 
 ## Tags
-bool, boolean, Bool, De Morgan
 
+bool, boolean, Bool, De Morgan
 -/
 
 @[expose] public section
@@ -201,7 +201,7 @@ theorem ofNat_toNat (b : Bool) : ofNat (toNat b) = b := by grind [cases Bool]
 theorem injective_iff {α : Sort*} {f : Bool → α} : Function.Injective f ↔ f false ≠ f true :=
   ⟨fun Hinj Heq ↦ false_ne_true (Hinj Heq), fun H x y ↦ by grind [cases Bool]⟩
 
-/-- **Kaminski's Equation** -/
+/-- *Kaminski's Equation* -/
 theorem apply_apply_apply (f : Bool → Bool) (x : Bool) : f (f (f x)) = f x := by
   cases h₁ : f true <;> cases h₂ : f false <;> grind [cases Bool]
 

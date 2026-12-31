@@ -5,10 +5,8 @@ Authors: Amelia Livingston
 -/
 module
 
-public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
-public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 public import Mathlib.RepresentationTheory.Coinduced
-public import Mathlib.RepresentationTheory.Induced
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 
 /-!
 # Shapiro's lemma for group cohomology
@@ -36,9 +34,9 @@ universe u
 
 namespace groupCohomology
 
-open CategoryTheory Finsupp TensorProduct Rep
+open CategoryTheory Rep
 
-variable {k G : Type u} [CommRing k] [Group G] {S : Subgroup G} (A : Rep k S)
+variable {k G : Type u} [CommRing k] [Group G] {S : Subgroup G}
 
 set_option backward.defeqAttrib.useBackward true in
 -- Note: this proof breaks if `resCoindHomEquiv.{u}` is replaced with `resCoindHomEquiv`.

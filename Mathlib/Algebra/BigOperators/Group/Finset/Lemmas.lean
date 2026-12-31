@@ -19,33 +19,29 @@ The lemmas in this file have been moved out of
 
 public section
 
-variable {ι κ M N β : Type*}
+variable {ι κ M N : Type*}
 
-@[to_additive]
+@[deprecated "Use FunLike.coe_sum" (since := "2026-12-02")]
+theorem AddMonoidHom.coe_finsetSum [AddZeroClass M] [AddCommMonoid N] (f : ι → M →+ N)
+    (s : Finset ι) :
+    ⇑(∑ x ∈ s, f x) = ∑ x ∈ s, ⇑(f x) :=
+  map_sum (AddMonoidHom.coeFn M N) _ _
+
+@[to_additive existing, deprecated "Use FunLike.coe_prod" (since := "2026-12-02")]
 theorem MonoidHom.coe_finsetProd [MulOneClass M] [CommMonoid N] (f : ι → M →* N) (s : Finset ι) :
     ⇑(∏ x ∈ s, f x) = ∏ x ∈ s, ⇑(f x) :=
   map_prod (MonoidHom.coeFn M N) _ _
 
-@[deprecated (since := "2026-04-08")]
-alias AddMonoidHom.coe_finset_sum := AddMonoidHom.coe_finsetSum
+@[deprecated "Use sum_apply" (since := "2026-12-02")]
+theorem AddMonoidHom.finsetSum_apply [AddZeroClass M] [AddCommMonoid N] (f : ι → M →+ N)
+    (s : Finset ι)
+    (b : M) : (∑ x ∈ s, f x) b = ∑ x ∈ s, f x b :=
+  map_sum (AddMonoidHom.eval b) _ _
 
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias MonoidHom.coe_finset_prod := MonoidHom.coe_finsetProd
-
-/-- See also `Finset.prod_apply`, with the same conclusion but with the weaker hypothesis
-`f : α → M → N` -/
-@[to_additive (attr := simp)
-  /-- See also `Finset.sum_apply`, with the same conclusion but with the weaker hypothesis
-  `f : α → M → N` -/]
+@[to_additive existing, deprecated "Use prod_apply" (since := "2026-12-02")]
 theorem MonoidHom.finsetProd_apply [MulOneClass M] [CommMonoid N] (f : ι → M →* N) (s : Finset ι)
     (b : M) : (∏ x ∈ s, f x) b = ∏ x ∈ s, f x b :=
   map_prod (MonoidHom.eval b) _ _
-
-@[deprecated (since := "2026-04-08")]
-alias AddMonoidHom.finset_sum_apply := AddMonoidHom.finsetSum_apply
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias MonoidHom.finset_prod_apply := MonoidHom.finsetProd_apply
 
 namespace Finset
 
@@ -58,15 +54,16 @@ lemma mulSupport_prod (s : Finset ι) (f : ι → κ → M) :
   simp only [mulSupport_subset_iff', Set.mem_iUnion, not_exists, notMem_mulSupport]
   exact fun x ↦ prod_eq_one
 
+-- TODO : add multiset sum version
 @[to_additive]
 lemma isSquare_prod {s : Finset ι} (f : ι → M) (h : ∀ c ∈ s, IsSquare (f c)) :
     IsSquare (∏ i ∈ s, f i) := by
   rw [isSquare_iff_exists_sq]
-  use (∏ (x : s), ((isSquare_iff_exists_sq _).mp (h _ x.2)).choose)
+  use (∏ (x : s), ((isSquare_iff_exists_sq _).mp (h _ x.property)).choose)
   rw [@sq, ← Finset.prod_mul_distrib, ← Finset.prod_coe_sort]
   congr
   ext i
   rw [← @sq]
-  exact ((isSquare_iff_exists_sq _).mp (h _ i.2)).choose_spec
+  exact ((isSquare_iff_exists_sq _).mp (h _ i.property)).choose_spec
 
 end Finset

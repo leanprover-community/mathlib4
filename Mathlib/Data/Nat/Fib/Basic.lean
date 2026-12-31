@@ -5,14 +5,12 @@ Authors: Kevin Kappelmann, Kyle Miller, Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.NatAntidiagonal
+public import Mathlib.Data.Nat.DvdSequence
 public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Data.Nat.BinaryRec
-public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Zify
-public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Fibonacci numbers
@@ -22,15 +20,15 @@ proves results about the sequence and introduces methods to compute it quickly.
 
 ## Main definitions
 
-- `Nat.fib` returns the stream of Fibonacci numbers.
+* `Nat.fib` returns the stream of Fibonacci numbers.
 
 ## Main statements
 
-- `Nat.fib_add_two`: shows that `fib` indeed satisfies the Fibonacci recurrence `Fₙ₊₂ = Fₙ + Fₙ₊₁`.
-- `Nat.fib_gcd`: `fib n` is a strong divisibility sequence.
-- `Nat.fib_succ_eq_sum_choose`: `fib` is given by the sum of `Nat.choose` along an antidiagonal.
-- `Nat.fib_succ_eq_succ_sum`: shows that `F₀ + F₁ + ⋯ + Fₙ = Fₙ₊₂ - 1`.
-- `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one` are the basis for an efficient algorithm to
+* `Nat.fib_add_two`: shows that `fib` indeed satisfies the Fibonacci recurrence `Fₙ₊₂ = Fₙ + Fₙ₊₁`.
+* `Nat.fib_gcd`: `fib n` is a strong divisibility sequence.
+* `Nat.fib_succ_eq_sum_choose`: `fib` is given by the sum of `Nat.choose` along an antidiagonal.
+* `Nat.fib_succ_eq_succ_sum`: shows that `F₀ + F₁ + ⋯ + Fₙ = Fₙ₊₂ - 1`.
+* `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one` are the basis for an efficient algorithm to
   compute `fib` (see `Nat.fastFib`).
 
 ## Implementation notes
@@ -46,15 +44,13 @@ Fibonacci numbers, Fibonacci sequence
 
 namespace Nat
 
-
-
 /-- Implementation of the Fibonacci sequence satisfying
 `fib 0 = 0, fib 1 = 1, fib (n + 2) = fib n + fib (n + 1)`.
 
-*Note:* We use a stream iterator for better performance when compared to the naive recursive
+_Note:_ We use a stream iterator for better performance when compared to the naive recursive
 implementation.
 -/
-@[pp_nodot]
+@[pp_nodot, oeis A000045]
 def fib (n : ℕ) : ℕ :=
   ((fun p : ℕ × ℕ => (p.snd, p.fst + p.snd))^[n] (0, 1)).fst
 
@@ -130,13 +126,13 @@ lemma le_fib_add_one : ∀ n, n ≤ fib n + 1
   | _n + 5 => (le_fib_self le_add_self).trans <| le_succ _
 
 /-- Subsequent Fibonacci numbers are coprime,
-  see https://proofwiki.org/wiki/Consecutive_Fibonacci_Numbers_are_Coprime -/
+  see {url}`https://proofwiki.org/wiki/Consecutive_Fibonacci_Numbers_are_Coprime` -/
 theorem fib_coprime_fib_succ (n : ℕ) : Nat.Coprime (fib n) (fib (n + 1)) := by
   induction n with
   | zero => simp
-  | succ n ih => simp only [fib_add_two, coprime_add_self_right, Coprime, ih.symm]
+  | succ n ih => simp [fib_add_two, Coprime, ih.symm]
 
-/-- See https://proofwiki.org/wiki/Fibonacci_Number_in_terms_of_Smaller_Fibonacci_Numbers -/
+/-- See {url}`https://proofwiki.org/wiki/Fibonacci_Number_in_terms_of_Smaller_Fibonacci_Numbers` -/
 theorem fib_add (m n : ℕ) : fib (m + n + 1) = fib m * fib n + fib (m + 1) * fib (n + 1) := by
   induction n generalizing m with
   | zero => simp
@@ -185,8 +181,6 @@ theorem fastFibAux_bit_false (n : ℕ) :
   · rfl
   · simp
 
-@[deprecated (since := "2026-02-04")] alias fast_fib_aux_bit_ff := fastFibAux_bit_false
-
 theorem fastFibAux_bit_true (n : ℕ) :
     fastFibAux (bit true n) =
       let p := fastFibAux n
@@ -195,21 +189,15 @@ theorem fastFibAux_bit_true (n : ℕ) :
   · rfl
   · simp
 
-@[deprecated (since := "2026-02-04")] alias fast_fib_aux_bit_tt := fastFibAux_bit_true
-
 theorem fastFibAux_eq (n : ℕ) : fastFibAux n = (fib n, fib (n + 1)) := by
   refine Nat.binaryRec ?_ ?_ n
   · simp [fastFibAux]
-  · rintro (_ | _) n' ih <;>
-      simp only [fastFibAux_bit_false, fastFibAux_bit_true, congr_arg Prod.fst ih,
-        congr_arg Prod.snd ih, Prod.mk_inj] <;>
+  · rintro (- | -) n' ih <;>
+      simp only [fastFibAux_bit_false, fastFibAux_bit_true, congr($(ih).fst),
+        congr($(ih).snd), Prod.mk_inj] <;>
       simp [bit, fib_two_mul, fib_two_mul_add_one, fib_two_mul_add_two]
 
-@[deprecated (since := "2026-02-04")] alias fast_fib_aux_eq := fastFibAux_eq
-
 theorem fastFib_eq (n : ℕ) : fastFib n = fib n := by rw [fastFib, fastFibAux_eq]
-
-@[deprecated (since := "2026-02-04")] alias fast_fib_eq := fastFib_eq
 
 @[csimp]
 theorem fib_eq_fastFib : fib = fastFib := by ext; rw [fastFib_eq]
@@ -234,7 +222,7 @@ theorem gcd_fib_add_mul_self (m n : ℕ) : ∀ k, gcd (fib m) (fib (n + k * m)) 
     rw [← gcd_fib_add_mul_self m n k, add_mul, ← add_assoc, one_mul, gcd_fib_add_self _ _]
 
 /-- `fib n` is a strong divisibility sequence,
-  see https://proofwiki.org/wiki/GCD_of_Fibonacci_Numbers -/
+  see {url}`https://proofwiki.org/wiki/GCD_of_Fibonacci_Numbers` -/
 theorem fib_gcd (m n : ℕ) : fib (gcd m n) = gcd (fib m) (fib n) := by
   induction m, n using Nat.gcd.induction with
   | H0 => simp
@@ -243,13 +231,18 @@ theorem fib_gcd (m n : ℕ) : fib (gcd m n) = gcd (fib m) (fib n) := by
     conv_rhs => rw [← mod_add_div' n m]
     rwa [gcd_fib_add_mul_self m (n % m) (n / m), gcd_comm (fib m) _]
 
-theorem fib_dvd (m n : ℕ) (h : m ∣ n) : fib m ∣ fib n := by
-  rwa [← gcd_eq_left_iff_dvd, ← fib_gcd, gcd_eq_left_iff_dvd.mpr]
+theorem isStrongDvdSequence_fib : IsStrongDvdSequence fib :=
+  fun m n ↦ (fib_gcd m n).symm
+
+theorem isDvdSequence_fib : IsDvdSequence fib :=
+  isStrongDvdSequence_fib.isDvdSequence
+
+alias fib_dvd := isDvdSequence_fib
 
 theorem fib_succ_eq_sum_choose :
     ∀ n : ℕ, fib (n + 1) = ∑ p ∈ Finset.antidiagonal n, choose p.1 p.2 :=
   twoStepInduction rfl rfl fun n h1 h2 => by
-    rw [fib_add_two, h1, h2, Finset.Nat.antidiagonal_succ_succ', Finset.Nat.antidiagonal_succ']
+    rw [fib_add_two, h1, h2, Finset.Nat.antidiagonal_succ_succ, Finset.Nat.antidiagonal_succ']
     simp [choose_succ_succ, Finset.sum_add_distrib, add_left_comm]
 
 theorem fib_succ_eq_succ_sum (n : ℕ) : fib (n + 1) = (∑ k ∈ Finset.range n, fib k) + 1 := by
