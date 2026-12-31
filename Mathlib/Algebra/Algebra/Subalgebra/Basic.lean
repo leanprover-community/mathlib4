@@ -991,7 +991,7 @@ instance : Algebra R (Center Aᵐᵒᵖ) where
 @[simps!]
 def _root_.Center.toMulOppositeAlgEquiv : Center A ≃ₐ[R] Center Aᵐᵒᵖ where
   toRingEquiv := Center.toMulOppositeRingEquiv
-  map_smul' _ := rfl
+  map_smul' _ _ := rfl
 
 end Center
 
