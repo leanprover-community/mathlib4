@@ -81,7 +81,7 @@ when `g` is a compactly supported continuous function on a topological additive 
 is finite on compact sets. -/]
 lemma continuous_integral_apply_inv_mul
     {G : Type*} [TopologicalSpace G] [LocallyCompactSpace G] [Group G] [IsTopologicalGroup G]
-    [MeasurableSpace G] [BorelSpace G]
+    [MeasurableSpace G] [OpensMeasurableSpace G]
     {μ : Measure G} [IsFiniteMeasureOnCompacts μ] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {g : G → E}
     (hg : Continuous g) (h'g : HasCompactSupport g) :
@@ -521,7 +521,7 @@ lemma measure_preimage_isMulLeftInvariant_eq_smul_of_hasCompactSupport
     apply h'f.comp_left
     simp only [v, thickenedIndicator_apply, NNReal.coe_eq_zero]
     rw [thickenedIndicatorAux_zero (u_mem n).1]
-    · simp only [ENNReal.toNNReal_zero]
+    · simp
     · simpa using (u_mem n).2.le
   have I1 := I μ' (by infer_instance)
   simp_rw [M] at I1

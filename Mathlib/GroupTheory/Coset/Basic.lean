@@ -308,7 +308,7 @@ lemma orbit_mk_eq_smul (x : α) : MulAction.orbitRel.Quotient.orbit (x : α ⧸ 
 @[to_additive]
 lemma orbit_eq_out_smul (x : α ⧸ s) : MulAction.orbitRel.Quotient.orbit x = x.out • s := by
   induction x using QuotientGroup.induction_on
-  simp only [orbit_mk_eq_smul, ← eq_class_eq_leftCoset, Quotient.out_eq']
+  simp [orbit_mk_eq_smul, ← eq_class_eq_leftCoset]
 
 end QuotientGroup
 
@@ -540,7 +540,7 @@ noncomputable def preimageMkEquivSubgroupProdSet (s : Subgroup α) (t : Set (α 
   invFun a :=
     ⟨Quotient.out a.2.val * a.1.val,
       show QuotientGroup.mk _ ∈ t by
-        rw [mk_mul_of_mem _ a.1.property, out_eq']
+        rw [mk_mul_of_mem _ a.1.property, out_eq]
         exact a.2.property⟩
   left_inv := fun ⟨a, _⟩ => Subtype.ext <| show _ * _ = a by simp
   right_inv := fun ⟨⟨a, ha⟩, ⟨x, hx⟩⟩ => by ext <;> simp [ha]

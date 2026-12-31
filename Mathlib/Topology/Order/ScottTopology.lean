@@ -442,8 +442,12 @@ instance : TopologicalSpace (WithScott X) :=
 
 instance : IsScott (WithScott X) univ := ⟨rfl⟩
 
-lemma isOpen_iff_isUpperSet_and_scottHausdorff_open' {u : Set X} :
+lemma isOpen_iff_isUpperSet_and_scottHausdorff_open {u : Set X} :
     IsOpen (WithScott.ofScott ⁻¹' u) ↔ IsUpperSet u ∧ (scottHausdorff X univ).IsOpen u := Iff.rfl
+
+@[deprecated (since := "2026-11-23")]
+alias isOpen_iff_isUpperSet_and_scottHausdorff_open' :=
+  Topology.WithScott.isOpen_iff_isUpperSet_and_scottHausdorff_open
 
 end WithScott
 end Scott

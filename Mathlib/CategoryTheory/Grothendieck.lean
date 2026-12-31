@@ -528,7 +528,7 @@ def ι (c : C) : F.obj c ⥤ Grothendieck F where
   map_id d := by
     dsimp
     congr
-    simp only [Category.comp_id]
+    simp
   map_comp f g := by
     apply Grothendieck.ext _ _ (by simp)
     simp only [comp_base, ← Category.assoc, eqToHom_trans, comp_fiber, Functor.map_comp,

@@ -755,9 +755,6 @@ lemma pow_sub_one_dvd_differentIdeal_aux
 lemma pow_sub_one_dvd_differentIdeal [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     {p : Ideal A} [p.IsMaximal] (P : Ideal B) (e : ℕ) (hp : p ≠ ⊥)
     (hP : P ^ e ∣ p.map (algebraMap A B)) : P ^ (e - 1) ∣ differentIdeal A B := by
-  have : IsLocalization (algebraMapSubmonoid B A⁰) (FractionRing B) :=
-    IsIntegralClosure.isLocalization _ (FractionRing A) _ _
-  have : FiniteDimensional (FractionRing A) (FractionRing B) := .of_isLocalization A B A⁰
   exact pow_sub_one_dvd_differentIdeal_aux A (FractionRing A) (FractionRing B) _ hp hP
 
 theorem not_dvd_differentIdeal_of_intTrace_notMem
@@ -778,8 +775,6 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
       exact Ideal.mul_le_right)
   let K := FractionRing A
   let L := FractionRing B
-  have : IsLocalization (Algebra.algebraMapSubmonoid B A⁰) L :=
-    IsIntegralClosure.isLocalization _ K _ _
   have : FiniteDimensional K L := .of_isLocalization A B A⁰
   rw [Ideal.dvd_iff_le]
   intro H
@@ -947,7 +942,6 @@ theorem not_dvd_differentIdeal_iff
     (FaithfulSMul.algebraMap_injective A B)).not.mpr hp
   have := Ideal.IsPrime.isMaximal inferInstance hPbot
   let := Localization.AtPrime.algebraOfLiesOver (P.under A) P
-  have := AtPrime.isDiscreteValuationRing_of_dedekind_domain B hPbot (Localization.AtPrime P)
   constructor
   · intro H
     have : Algebra.IsSeparable (A ⧸ P.under A) (B ⧸ P) := by

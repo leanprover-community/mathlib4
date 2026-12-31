@@ -220,6 +220,31 @@ theorem coeff_bdd_of_roots_le {B : ℝ} {d : ℕ} (f : F →+* K) {p : F[X]} (h1
     · split_ifs <;> simp
     · exact mod_cast Nat.succ_le_iff.mpr (Nat.choose_pos (d.div_le_self 2))
 
+section AbsoluteValue
+
+variable {R S : Type*} [CommRing R] [IsDomain R] [CommRing S]
+  [LinearOrder S] [IsStrictOrderedRing S]
+
+theorem le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S} {p : R[X]}
+    (hsplit : p.Splits) (hroots : ∀ x ∈ p.roots, abv x ≤ ρ) (h : ρ ≤ abv m) :
+    abv p.leadingCoeff * (abv m - ρ) ^ p.natDegree ≤ abv (p.eval m) := by
+  rw [hsplit.eval_eq_prod_roots, map_mul, map_multiset_prod, Multiset.map_map,
+    hsplit.natDegree_eq_card_roots, ← Multiset.prod_replicate, ← Multiset.map_const]
+  gcongr
+  refine Multiset.prod_map_le_prod_map₀ _ _ (by grind) ?_
+  intro x hx
+  grind [AbsoluteValue.le_sub abv m x]
+
+theorem pow_le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S}
+    {p : R[X]} {d : ℕ} (hsplit : p.Splits) (hroots : ∀ x ∈ p.roots, abv x ≤ ρ)
+    (hm : ρ + 1 ≤ abv m) (hlc : 1 ≤ abv p.leadingCoeff) (hd : d ≤ p.natDegree) :
+    (abv m - ρ) ^ d ≤ abv (p.eval m) := by
+  have hρ : 1 ≤ abv m - ρ := by grind
+  grw [← le_abv_eval_of_roots_le abv m hsplit hroots (by grind), ← hlc, one_mul,
+    pow_le_pow_right₀ hρ hd]
+
+end AbsoluteValue
+
 end Roots
 
 end Polynomial

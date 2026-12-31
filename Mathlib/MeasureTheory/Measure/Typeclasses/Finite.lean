@@ -275,7 +275,7 @@ theorem FiniteAtFilter.exists_mem_basis {f : Filter α} (hμ : FiniteAtFilter μ
   (hf.exists_iff fun {_s _t} hst ht => (measure_mono hst).trans_lt ht).1 hμ
 
 theorem finiteAtBot {m0 : MeasurableSpace α} (μ : Measure α) : μ.FiniteAtFilter ⊥ :=
-  ⟨∅, mem_bot, by simp only [measure_empty, zero_lt_top]⟩
+  ⟨∅, mem_bot, by simp⟩
 
 /-- `μ` has finite spanning sets in `C` if there is a countable sequence of sets in `C` that have
   finite measures. This structure is a type, which is useful if we want to record extra properties
@@ -627,7 +627,7 @@ alias MeasureTheory.Measure.finiteSpanningSetsInOpen' :=
 section MeasureIxx
 
 variable [Preorder α] [TopologicalSpace α] [CompactIccSpace α] {m : MeasurableSpace α}
-  {μ : Measure α} [IsLocallyFiniteMeasure μ] {a b : α}
+  {μ : Measure α} [IsFiniteMeasureOnCompacts μ] {a b : α}
 
 @[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Icc_lt_top : μ (Icc a b) < ∞ :=

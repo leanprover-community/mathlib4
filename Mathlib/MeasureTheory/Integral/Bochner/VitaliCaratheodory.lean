@@ -73,8 +73,8 @@ open scoped ENNReal NNReal
 
 open MeasureTheory MeasureTheory.Measure
 
-variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] (μ : Measure X)
-  [WeaklyRegular μ]
+variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+  (μ : Measure X) [WeaklyRegular μ]
 
 namespace MeasureTheory
 

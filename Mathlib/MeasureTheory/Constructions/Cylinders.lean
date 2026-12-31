@@ -391,7 +391,7 @@ theorem measurableCylinders_nat {X : ℕ → Type*} [∀ n, MeasurableSpace (X n
     Finset.measurable_restrict₂ _ mS, ?_⟩
   unfold cylinder
   rw [← preimage_comp, Finset.restrict₂_comp_restrict]
-  exact mem_singleton _
+  exact mem_singleton_self _
 
 end cylinders
 

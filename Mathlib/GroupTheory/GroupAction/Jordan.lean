@@ -245,7 +245,7 @@ theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
       obtain ⟨a, t, _, hst⟩ := this
       have ha' : a ∉ Subtype.val '' t := by
         intro h; rw [Set.mem_image] at h; obtain ⟨x, hx⟩ := h
-        apply x.prop; rw [hx.right]; exact Set.mem_singleton a
+        apply x.prop; rw [hx.right]; exact Set.mem_singleton_self a
       have ht_prim : IsPreprimitive (stabilizer G a) (SubMulAction.ofStabilizer G a) := by
         rw [← is_one_preprimitive_iff]
         rw [← isMultiplyPreprimitive_succ_iff_ofStabilizer]
@@ -380,7 +380,6 @@ theorem subgroup_eq_top_of_isPreprimitive_of_isSwap_mem
     rw [← Nat.card_eq_fintype_card, Nat.card_perm]
     refine le_trans (Nat.factorial_le hα3) ?_
     rw [Nat.factorial_two]
-    have : Nonempty G := One.instNonempty
     apply Nat.le_of_dvd Fintype.card_pos
     rw [← h2g.orderOf, orderOf_submonoid ⟨g, hg⟩]
     exact orderOf_dvd_card

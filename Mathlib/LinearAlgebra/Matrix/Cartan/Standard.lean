@@ -446,13 +446,13 @@ theorem E_det {n : ℕ} (hn : 3 ≤ n) : (E n).det = 9 - n := by
 /-! The determinants of E₆, E₇, E₈ are 3, 2, 1 respectively. -/
 
 theorem E₆_det : (E 6).det = 3 := by
-  simp only [E_six_eq, norm_det]
+  simp [E_six_eq, norm_det]
 
 theorem E₇_det : (E 7).det = 2 := by
-  simp only [E_seven_eq, norm_det]
+  simp [E_seven_eq, norm_det]
 
 theorem E₈_det : (E 8).det = 1 := by
-  simp only [E_eight_eq, norm_det]
+  simp [E_eight_eq, norm_det]
 
 theorem isSimplyLaced_A (n : ℕ) : IsSimplyLaced (A n) := by
   intro i j h
@@ -503,19 +503,19 @@ theorem isIndecomposable_D (h : n ≠ 2) : (D n).IsIndecomposable :=
     ⟨⟨if i.val < 2 then 2 else i - 1, by lia⟩, by simp only [D, of_apply]; lia⟩
 
 theorem isIndecomposable_E_six : (E 6).IsIndecomposable := by
-  simp only [E_six_eq, reduceIsIndecomposable]
+  simp [E_six_eq, reduceIsIndecomposable]
 
 theorem isIndecomposable_E_seven : (E 7).IsIndecomposable := by
-  simp only [E_seven_eq, reduceIsIndecomposable]
+  simp [E_seven_eq, reduceIsIndecomposable]
 
 theorem isIndecomposable_E_eight : (E 8).IsIndecomposable := by
-  simp only [E_eight_eq, reduceIsIndecomposable]
+  simp [E_eight_eq, reduceIsIndecomposable]
 
 theorem isIndecomposable_F₄ : F₄.IsIndecomposable := by
-  simp only [F₄, reduceIsIndecomposable]
+  simp [F₄, reduceIsIndecomposable]
 
 theorem isIndecomposable_G₂ : G₂.IsIndecomposable := by
-  simp only [G₂, reduceIsIndecomposable]
+  simp [G₂, reduceIsIndecomposable]
 
 section PosDef
 

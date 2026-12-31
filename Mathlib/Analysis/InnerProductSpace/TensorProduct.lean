@@ -352,7 +352,7 @@ noncomputable def mapInclIsometry (E' : Submodule 𝕜 E) (F' : Submodule 𝕜 F
   x.inductionOn (fun _ _ =>
     y.inductionOn (by simp [mul_comm])
     fun _ _ h1 h2 => by simp only [inner_add_right, map_add, h1, h2])
-  fun _ _ h1 h2 => by simp only [inner_add_left, map_add, h1, h2]
+  fun _ _ h1 h2 => by simp [inner_add_left, h1, h2]
 
 variable (𝕜 E F) in
 /-- The linear isometry equivalence version of `TensorProduct.comm`. -/
@@ -382,7 +382,7 @@ noncomputable def commIsometry : E ⊗[𝕜] F ≃ₗᵢ[𝕜] F ⊗[𝕜] E :=
   x.inductionOn (fun _ _ =>
     y.inductionOn (by simp [inner_smul_left, inner_smul_right, mul_assoc])
     fun _ _ h1 h2 => by simp only [inner_add_right, map_add, h1, h2])
-  fun _ _ h1 h2 => by simp only [inner_add_left, map_add, h1, h2]
+  fun _ _ h1 h2 => by simp [inner_add_left, h1, h2]
 
 variable (𝕜 E) in
 /-- The linear isometry equivalence version of `TensorProduct.lid`. -/
@@ -451,9 +451,9 @@ lemma lidIsometry_eq_ridIsometry : lidIsometry 𝕜 𝕜 = ridIsometry 𝕜 𝕜
       a.inductionOn (fun _ _ =>
         c.inductionOn (by simp [mul_assoc])
         fun _ _ h1 h2 => by simp only [add_tmul, inner_add_right, map_add, h1, h2])
-      fun _ _ h1 h2 => by simp only [add_tmul, inner_add_left, map_add, h1, h2])
-    fun _ _ h1 h2 => by simp only [inner_add_right, map_add, h1, h2])
-  fun _ _ h1 h2 => by simp only [inner_add_left, map_add, h1, h2]
+      fun _ _ h1 h2 => by simp [add_tmul, inner_add_left, h1, h2])
+    fun _ _ h1 h2 => by simp [inner_add_right, h1, h2])
+  fun _ _ h1 h2 => by simp [inner_add_left, h1, h2]
 
 variable (𝕜 E F G) in
 /-- The linear isometry equivalence version of `TensorProduct.assoc`. -/

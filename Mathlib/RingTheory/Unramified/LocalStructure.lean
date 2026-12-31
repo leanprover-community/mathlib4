@@ -112,7 +112,6 @@ private theorem exists_hasStandardEtaleSurjectionOn_of_exists_adjoin_singleton_e
     (PrimeSpectrum.primesOverOrderIsoFiber R S P ⟨Q, ‹_›, ‹_›⟩).asIdeal
   have : Q'.LiesOver Q := ⟨congr($((PrimeSpectrum.primesOverOrderIsoFiber R S P).symm_apply_apply
     ⟨Q, ‹_›, ‹_›⟩).val).symm⟩
-  have : Q'.LiesOver P := .trans _ Q _
   let := Localization.AtPrime.algebraOfLiesOver Q Q'
   let := Localization.AtPrime.algebraOfLiesOver P Q'
   have : IsUnramifiedAt P.ResidueField Q' := .residueField P Q _ (Q'.over_def Q)
@@ -411,7 +410,7 @@ theorem IsSmoothAt.exists_isStandardEtale_mvPolynomial
       .mul' (Localization.Away f) _ _ _
     refine IsLocalization.Away.of_associated (r := g₀)
       ⟨(IsLocalization.Away.algebraMap_pow_isUnit f m).unit, ?_⟩
-    simp only [← hg₀, IsUnit.unit_spec, ← map_pow, mul_comm, IsLocalization.mk'_spec'_mk]
+    simp [← hg₀, ← map_pow, mul_comm]
   let e : Localization.Away g₀ ≃ₐ[S] Localization.Away (f * g) :=
     IsLocalization.algEquiv (.powers (f * g)) _ _
   let : Algebra (MvPolynomial (Fin n) R) (Localization.Away (f * g)) :=

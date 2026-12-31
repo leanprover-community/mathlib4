@@ -296,7 +296,7 @@ theorem AnalyticSet.iUnion [Countable ι] {s : ι → Set X} (hs : ∀ n, Analyt
   let F : γ → X := fun ⟨n, x⟩ ↦ f n x
   have F_cont : Continuous F := continuous_sigma f_cont
   have F_range : range F = ⋃ n, s n := by
-    simp only [γ, F, range_sigma_eq_iUnion_range, f_range]
+    simp [γ, F, range_sigma_eq_iUnion_range, f_range]
   rw [← F_range]
   exact analyticSet_range_of_polishSpace F_cont
 
@@ -327,7 +327,7 @@ theorem _root_.MeasurableSet.analyticSet {X : Type*} [t : TopologicalSpace X] [P
     hs.isClopenable
   have A := @IsClosed.analyticSet X t' t'_polish s s_closed
   convert @AnalyticSet.image_of_continuous X t' X t s A id (continuous_id_of_le t't)
-  simp only [id, image_id']
+  simp [id]
 
 /-- Given a Borel-measurable function from a Polish space to a second-countable space, there exists
 a finer Polish topology on the source space for which the function is continuous. -/
@@ -441,7 +441,7 @@ theorem measurablySeparable_range_of_disjoint [T2Space X] [MeasurableSpace X]
   have pn_fst : ∀ n, (p n).val.1 = n := fun n ↦ by
     induction n with
     | zero => rfl
-    | succ n IH => simp only [prec, hFn, IH]
+    | succ n IH => simp [prec, hFn, IH]
   -- check that the cylinders we construct are indeed decreasing, by checking that the coordinates
   -- are stationary.
   have Ix : ∀ m n, m + 1 ≤ n → (p n).val.2.1 m = (p (m + 1)).val.2.1 m := by
@@ -899,7 +899,7 @@ theorem MeasureTheory.borel_eq_borel_of_le {t t' : TopologicalSpace X}
     _ _ (@borel _ t') t' _ _ (@BorelSpace.mk _ _ (borel X) rfl)
     t _ (@borel _ t) (@BorelSpace.mk _ t (@borel _ t) rfl) (continuous_id_of_le hle) injective_id
   convert e.measurableSet_image.2 hs
-  simp only [id_eq, image_id']
+  simp
 
 /-- In a Polish space, a set is clopenable if and only if it is Borel-measurable. -/
 theorem MeasureTheory.isClopenable_iff_measurableSet
@@ -922,9 +922,9 @@ section LinearOrder
 variable {X Y : Type*} {t : Set X} {g : X → Y}
   [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [LinearOrder X] [OrderTopology X]
   [PolishSpace X]
-  [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [LinearOrder Y] [OrderTopology Y]
+  [TopologicalSpace Y] [MeasurableSpace Y] [LinearOrder Y] [OrderTopology Y]
 
-theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
+theorem MeasurableSet.image_of_monotoneOn_of_continuousOn [OpensMeasurableSpace Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) (h'g : ContinuousOn g t) :
     MeasurableSet (g '' t) := by
   /- We use that the image of a measurable set by a continuous injective map is measurable.
@@ -954,7 +954,7 @@ theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
   · exact hu.mono (by simp [t']) |>.measurableSet
 
 /-- The image of a measurable set under a monotone map is measurable. -/
-theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
+theorem MeasurableSet.image_of_monotoneOn [OpensMeasurableSpace Y] [SecondCountableTopology Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) : MeasurableSet (g '' t) := by
   /- Since there are only countably many discontinuity points, the result follows by reduction to
   the continuous case, which we have already proved. -/
@@ -973,6 +973,8 @@ theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
   intro x hx
   simp only [sdiff_sep_self, not_not, mem_ofPred_eq, t'] at hx
   exact hx.2.mono sdiff_subset
+
+variable [BorelSpace Y]
 
 /-- The image of a measurable set under an antitone map is measurable. -/
 theorem MeasurableSet.image_of_antitoneOn [SecondCountableTopology Y]

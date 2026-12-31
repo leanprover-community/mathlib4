@@ -336,7 +336,7 @@ theorem injective_sumTo : Function.Injective (sumTo C ho) := by
     (fun ⟨a,ha⟩ ⟨b,hb⟩ ↦ (fun (hab : a = b) ↦ ?_))
   rw [← hab] at hb
   have ha' := Products.prop_of_isGood C _ ha (term I ho) hb.2
-  simp only [ord_term_aux, lt_self_iff_false] at ha'
+  simp at ha'
 
 @[deprecated (since := "2026-12-21")]
 alias injective_sum_to := injective_sumTo

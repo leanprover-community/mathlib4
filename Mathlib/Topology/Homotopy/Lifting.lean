@@ -671,7 +671,6 @@ theorem fundamentalGroupToMulOpposite_apply_eq_iff {g : Gᵐᵒᵖ} :
       hp.isCoveringMap.monodromy γ.asHom e := by
   rw [fundamentalGroupToMulOpposite, ← MulOpposite.unop_injective.eq_iff, iff_comm, eq_comm,
     ← hp.fiberEquivGroup_smul_self e]
-  have := hp.isCancelSMul.right_cancel'
   aesop
 
 @[deprecated (since := "2026-09-30")]

@@ -83,8 +83,8 @@ protected lemma Directed.iSup_le (hf : Directed (· ≤ ·) f) (ha : ∀ i, f i 
 
 instance : ChainCompletePartialOrder α where
   cSup c := sSup c
-  le_cSup c _ := c.isChain'.directedOn.le_sSup
-  cSup_le c _ := c.isChain'.directedOn.sSup_le
+  le_cSup c _ := c.isLEChain'.directedOn.le_sSup
+  cSup_le c _ := c.isLEChain'.directedOn.sSup_le
 
 /-- Scott-continuity takes on a simpler form in complete partial orders. -/
 lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :

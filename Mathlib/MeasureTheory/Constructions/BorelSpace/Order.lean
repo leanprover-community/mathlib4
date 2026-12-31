@@ -398,7 +398,7 @@ theorem Dense.borel_eq_generateFrom_Icc_mem_aux {X : Type*} [TopologicalSpace X]
         exact hyu.trans_lt hua
     · refine MeasurableSet.biUnion hc fun a ha => MeasurableSet.biUnion hc fun b hb => ?_
       refine MeasurableSet.iUnion fun hab => MeasurableSet.iUnion fun _ => ?_
-      exact .basic _ ⟨a, hts ha, b, hts hb, hab.le, mem_singleton _⟩
+      exact .basic _ ⟨a, hts ha, b, hts hb, hab.le, mem_singleton_self _⟩
   · rcases ha with ⟨b, ba, hb⟩
     have hbs : b ∈ s := hIoo b a ba hb
     convert_to MeasurableSet (⋃ (l ∈ t) (_ : l ≤ b), Icc l b)
@@ -411,7 +411,7 @@ theorem Dense.borel_eq_generateFrom_Icc_mem_aux {X : Type*} [TopologicalSpace X]
       rcases htd.exists_le' (fun b hb => htb _ hb (hbot b hb)) x with ⟨z, hzt, hzx⟩
       exact ⟨z, hzx, by order, hzt, by order⟩
     · refine .biUnion hc fun x hx => MeasurableSet.iUnion fun hlt => ?_
-      exact .basic _ ⟨x, hts hx, b, hbs, hlt, mem_singleton _⟩
+      exact .basic _ ⟨x, hts hx, b, hbs, hlt, mem_singleton_self _⟩
 
 theorem Dense.borel_eq_generateFrom_Icc_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
     [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMinOrder X] {s : Set X}
@@ -459,7 +459,7 @@ theorem Dense.borel_eq_generateFrom_Ico_mem_aux {X : Type*} [TopologicalSpace X]
         exact hyu.trans_le hua
     · refine MeasurableSet.biUnion hc fun a ha => MeasurableSet.biUnion hc fun b hb => ?_
       refine MeasurableSet.iUnion fun hab => MeasurableSet.iUnion fun _ => ?_
-      exact .basic _ ⟨a, hts ha, b, hts hb, hab, mem_singleton _⟩
+      exact .basic _ ⟨a, hts ha, b, hts hb, hab, mem_singleton_self _⟩
   · replace ha : a ∈ s := hIoo ha.choose a ha.choose_spec.1 ha.choose_spec.2
     convert_to MeasurableSet (⋃ (l ∈ t) (_ : l < a), Ico l a)
     · symm
@@ -469,7 +469,7 @@ theorem Dense.borel_eq_generateFrom_Ico_mem_aux {X : Type*} [TopologicalSpace X]
       rcases htd.exists_le' (fun b hb => htb _ hb (hbot b hb)) x with ⟨z, hzt, hzx⟩
       exact ⟨z, hzt, hzx.trans_lt hx, hzx⟩
     · refine .biUnion hc fun x hx => MeasurableSet.iUnion fun hlt => ?_
-      exact .basic _ ⟨x, hts hx, a, ha, hlt, mem_singleton _⟩
+      exact .basic _ ⟨x, hts hx, a, ha, hlt, mem_singleton_self _⟩
 
 theorem Dense.borel_eq_generateFrom_Ico_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
     [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMinOrder X] {s : Set X}
@@ -689,6 +689,32 @@ instance (priority := 100) ContinuousInf.measurableInf₂ [SecondCountableTopolo
 
 end Lattice
 
+lemma measurableSet_bddAbove_range [LinearOrder X] [OrderTopology X] [SecondCountableTopology X]
+    {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
+    MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} := by
+  rcases isEmpty_or_nonempty X with hα | hα
+  · have : ∀ b, range (fun i ↦ f i b) = ∅ := fun b ↦ eq_empty_of_isEmpty _
+    simp [this]
+  have A : ∀ (i : ι) (c : X), MeasurableSet {x | f i x ≤ c} := by
+    intro i c
+    exact measurableSet_le (hf i) measurable_const
+  have B : ∀ (c : X), MeasurableSet {x | ∀ i, f i x ≤ c} := by
+    intro c
+    rw [ofPred_forall]
+    exact MeasurableSet.iInter (fun i ↦ A i c)
+  obtain ⟨u, hu⟩ : ∃ (u : ℕ → X), Tendsto u atTop atTop := exists_seq_tendsto (atTop : Filter X)
+  have : {b | BddAbove (range (fun i ↦ f i b))} = {x | ∃ n, ∀ i, f i x ≤ u n} := by
+    apply Subset.antisymm
+    · rintro x ⟨c, hc⟩
+      obtain ⟨n, hn⟩ : ∃ n, c ≤ u n := (tendsto_atTop.1 hu c).exists
+      exact ⟨n, fun i ↦ (hc ((mem_range_self i))).trans hn⟩
+    · rintro x ⟨n, hn⟩
+      refine ⟨u n, ?_⟩
+      rintro - ⟨i, rfl⟩
+      exact hn i
+  rw [this, ofPred_exists]
+  exact MeasurableSet.iUnion (fun n ↦ B (u n))
+
 end Orders
 
 section BorelSpace
@@ -891,31 +917,6 @@ theorem aemeasurable_restrict_of_antitoneOn {μ : Measure Y}
   aemeasurable_restrict_of_monotoneOn (X := Xᵒᵈ) hs hf
 
 end Monotone
-
-lemma measurableSet_bddAbove_range {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
-    MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} := by
-  rcases isEmpty_or_nonempty X with hα | hα
-  · have : ∀ b, range (fun i ↦ f i b) = ∅ := fun b ↦ eq_empty_of_isEmpty _
-    simp [this]
-  have A : ∀ (i : ι) (c : X), MeasurableSet {x | f i x ≤ c} := by
-    intro i c
-    exact measurableSet_le (hf i) measurable_const
-  have B : ∀ (c : X), MeasurableSet {x | ∀ i, f i x ≤ c} := by
-    intro c
-    rw [ofPred_forall]
-    exact MeasurableSet.iInter (fun i ↦ A i c)
-  obtain ⟨u, hu⟩ : ∃ (u : ℕ → X), Tendsto u atTop atTop := exists_seq_tendsto (atTop : Filter X)
-  have : {b | BddAbove (range (fun i ↦ f i b))} = {x | ∃ n, ∀ i, f i x ≤ u n} := by
-    apply Subset.antisymm
-    · rintro x ⟨c, hc⟩
-      obtain ⟨n, hn⟩ : ∃ n, c ≤ u n := (tendsto_atTop.1 hu c).exists
-      exact ⟨n, fun i ↦ (hc ((mem_range_self i))).trans hn⟩
-    · rintro x ⟨n, hn⟩
-      refine ⟨u n, ?_⟩
-      rintro - ⟨i, rfl⟩
-      exact hn i
-  rw [this, ofPred_exists]
-  exact MeasurableSet.iUnion (fun n ↦ B (u n))
 
 lemma measurableSet_bddBelow_range {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
     MeasurableSet {b | BddBelow (range (fun i ↦ f i b))} :=
