@@ -24,8 +24,6 @@ namespace Cardinal
 
 universe u v
 
-open Cardinal
-
 /-- Cardinality of the continuum. -/
 def continuum : Cardinal.{u} :=
   2 ^ ℵ₀

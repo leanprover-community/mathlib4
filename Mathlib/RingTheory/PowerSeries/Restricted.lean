@@ -19,7 +19,7 @@ real number `c` if `‖coeff t f‖ * c ^ t → 0` under the cofinite filter.
 namespace PowerSeries
 
 open Filter
-open scoped Topology Pointwise
+open scoped Topology
 
 variable {R : Type*} [NormedRing R] (c : ℝ) (f : PowerSeries R)
 

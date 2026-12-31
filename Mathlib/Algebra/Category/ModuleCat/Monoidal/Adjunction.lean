@@ -20,8 +20,8 @@ public section
 
 universe u
 
-open CategoryTheory ModuleCat MonoidalCategory Limits
-  Functor.LaxMonoidal Functor.OplaxMonoidal TensorProduct
+open CategoryTheory ModuleCat MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+  TensorProduct
 
 namespace ModuleCat
 

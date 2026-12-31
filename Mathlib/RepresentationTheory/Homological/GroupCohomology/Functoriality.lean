@@ -32,7 +32,7 @@ We also provide extra API for these maps in degrees 0, 1, 2.
 universe v u
 
 namespace groupCohomology
-open Rep CategoryTheory Representation
+open Rep CategoryTheory
 
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
   {A : Rep k H} {B : Rep k G} (f : G →* H) (φ : res f A ⟶ B) (n : ℕ)

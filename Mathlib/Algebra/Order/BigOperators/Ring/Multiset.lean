@@ -17,8 +17,6 @@ rings.
 
 public section
 
-open Multiset
-
 @[simp]
 lemma CanonicallyOrderedAdd.multiset_prod_pos {R : Type*}
     [CommSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R] [NoZeroDivisors R] [Nontrivial R]

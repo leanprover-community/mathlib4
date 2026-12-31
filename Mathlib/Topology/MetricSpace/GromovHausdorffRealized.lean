@@ -38,7 +38,8 @@ noncomputable section
 
 universe u v w
 
-open NNReal Set Function TopologicalSpace Filter Metric Quotient BoundedContinuousFunction
+open Set Filter Metric BoundedContinuousFunction
+open scoped NNReal
 open Sum (inl inr)
 
 open scoped Topology

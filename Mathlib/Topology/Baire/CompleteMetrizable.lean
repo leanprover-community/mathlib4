@@ -17,8 +17,8 @@ In this file we prove that a completely pseudometrizable topological space is a 
 
 public section
 
-open Filter Metric Set TopologicalSpace
-open scoped Uniformity ENNReal
+open Metric Set TopologicalSpace
+open scoped ENNReal
 
 variable {X : Type*} [TopologicalSpace X] [IsCompletelyPseudoMetrizableSpace X]
 

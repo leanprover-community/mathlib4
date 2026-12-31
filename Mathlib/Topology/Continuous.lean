@@ -28,8 +28,6 @@ open scoped Topology
 
 variable {X Y Z : Type*}
 
-open TopologicalSpace
-
 -- The curly braces are intentional, so this definition works well with simp
 -- when topologies are not those provided by instances.
 theorem continuous_def {_ : TopologicalSpace X} {_ : TopologicalSpace Y} {f : X → Y} :
@@ -288,7 +286,7 @@ theorem tendsto_lift'_closure_nhds (hf : Continuous f) (x : X) :
 
 section DenseRange
 
-variable {α : Type*} (f : α → X) (g : X → Y)
+variable {α : Type*} (f : α → X)
 variable {f : α → X} {s : Set X}
 
 /-- A surjective map has dense range. -/

@@ -58,7 +58,8 @@ only to prove the more general results:
 
 noncomputable section
 
-open NNReal ENNReal MeasureTheory Finset
+open MeasureTheory Finset
+open scoped NNReal ENNReal
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 

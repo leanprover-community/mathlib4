@@ -57,7 +57,7 @@ connection is a `C^n` connection.
 Levi-Civita connection, metric, torsion-free, Koszul formula, musical isomorphism
 -/
 
-open Bundle FiberBundle Function NormedSpace VectorField
+open Bundle FiberBundle VectorField
 
 open scoped Manifold ContDiff
 
@@ -152,7 +152,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
 -- From now on, `M` is endowed with a Riemannian metric.
 variable
   [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
-  {X X' X'' Y Y' Y'' Z Z' : Π x : M, TangentSpace I x}
+  {X Y Z : Π x : M, TangentSpace I x}
 
 open scoped RealInnerProductSpace
 

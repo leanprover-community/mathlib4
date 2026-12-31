@@ -366,11 +366,7 @@ instance instAddCommGroup : AddCommGroup 𝓢(E, F) := fast_instance% FunLike.ad
 
 @[deprecated (since := "2026-06-10")] protected alias sum_apply := sum_apply
 
-variable (E F)
-
 @[deprecated (since := "2026-06-10")] alias coeHom := FunLike.coeAddMonoidHom
-
-variable {E F}
 
 @[deprecated (since := "2026-06-10")] alias coe_coeHom := FunLike.coe_coeAddMonoidHom
 
@@ -1099,7 +1095,7 @@ section Integration
 
 /-! ### Integration -/
 
-open Real Filter MeasureTheory MeasureTheory.Measure Module
+open Real Filter MeasureTheory MeasureTheory.Measure
 
 variable [RCLike 𝕜]
 variable [NormedAddCommGroup D] [NormedSpace ℝ D]
@@ -1275,9 +1271,9 @@ section Lp
 /-! ### Inclusion into L^p space -/
 
 open MeasureTheory
-open scoped NNReal ENNReal
+open scoped ENNReal
 
-variable [NormedAddCommGroup D] [MeasurableSpace D] [MeasurableSpace E] [OpensMeasurableSpace E]
+variable [MeasurableSpace E] [OpensMeasurableSpace E]
   [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 
 variable (𝕜 F) in

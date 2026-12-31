@@ -33,7 +33,8 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits Pretriangulated ZeroObject
+open Limits Pretriangulated
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]

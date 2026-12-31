@@ -33,7 +33,7 @@ public section
 
 open Set Function MeasureTheory MeasureTheory.Measure Filter Metric
 
-open scoped MeasureTheory NNReal ENNReal Topology Pointwise symmDiff
+open scoped ENNReal Topology Pointwise symmDiff
 
 namespace AddCircle
 

@@ -16,8 +16,6 @@ public import Mathlib.Data.Finset.Image
 public section
 assert_not_exists MonoidWithZero MulAction IsOrderedMonoid
 
-variable {α β : Type*}
-
 namespace Finset
 
 theorem disjoint_range_addLeftEmbedding (a : ℕ) (s : Finset ℕ) :

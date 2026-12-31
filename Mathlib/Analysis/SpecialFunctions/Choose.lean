@@ -25,7 +25,7 @@ This file proves asymptotic theorems for binomial coefficients and factorial var
 
 public section
 
-open Asymptotics Filter Nat Topology
+open Asymptotics Filter Nat
 
 /-- `n.descFactorial k` is asymptotically equivalent to `n^k`. -/
 lemma isEquivalent_descFactorial (k : ℕ) :

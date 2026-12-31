@@ -56,7 +56,7 @@ often statements are only written in terms of `HasLimit`.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Functor Opposite
+open CategoryTheory.Category CategoryTheory.Functor Opposite
 
 namespace CategoryTheory.Limits
 

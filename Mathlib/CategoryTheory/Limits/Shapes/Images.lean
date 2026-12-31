@@ -59,10 +59,6 @@ noncomputable section
 
 universe w v u
 
-open CategoryTheory
-
-open CategoryTheory.Limits.WalkingParallelPair
-
 namespace CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C]

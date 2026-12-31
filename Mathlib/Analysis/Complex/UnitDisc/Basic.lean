@@ -38,7 +38,7 @@ def UnitClosedDisc : Type :=
 @[inherit_doc] scoped[Complex.UnitDisc] notation "𝔻" => Complex.UnitDisc
 @[inherit_doc] scoped[Complex.UnitDisc] notation "𝕔𝔻" => Complex.UnitClosedDisc
 
-open UnitDisc
+open scoped UnitDisc
 
 namespace UnitDisc
 

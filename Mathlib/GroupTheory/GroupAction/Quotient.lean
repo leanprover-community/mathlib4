@@ -445,8 +445,6 @@ theorem _root_.AddSubgroup.normalCore_eq_ker {G : Type*} [AddGroup G] (H : AddSu
   apply Equiv.neg G |>.forall_congr
   simp [QuotientAddGroup.eq, eq_comm, add_assoc]
 
-open QuotientGroup
-
 /-- Cosets of the centralizer of an element embed into the set of commutators. -/
 noncomputable def quotientCentralizerEmbedding (g : G) :
     G ⧸ centralizer {g} ↪ commutatorSet G :=

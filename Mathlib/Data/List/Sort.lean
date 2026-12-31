@@ -899,8 +899,6 @@ end StrictMono
 
 namespace StrictAnti
 
-open List
-
 variable {α β : Type*} [LinearOrder α] [Preorder β] {f : α → β} {l : List α}
 
 theorem sortedLE_listMap (hf : StrictAnti f) :

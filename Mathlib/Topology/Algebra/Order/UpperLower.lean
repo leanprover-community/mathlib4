@@ -23,8 +23,6 @@ provide `HasUpperLowerClosure`, an ad hoc axiomatisation of the properties we ne
 
 public section
 
-open Set
-
 open scoped Pointwise
 
 /-- Ad hoc class stating that the closure of an upper set is an upper set. This is used to state

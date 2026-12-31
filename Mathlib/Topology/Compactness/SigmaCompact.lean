@@ -21,7 +21,7 @@ public import Mathlib.Topology.Compactness.LocallyFinite
 
 @[expose] public section
 
-open Set Filter Topology TopologicalSpace
+open Set Topology
 
 universe u v
 

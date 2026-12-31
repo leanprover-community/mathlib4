@@ -27,13 +27,11 @@ exp
 
 noncomputable section
 
-open Asymptotics Bornology Finset Filter Function Metric Set Topology
+open Asymptotics Bornology Filter Function Set Topology
 
 open scoped Nat
 
 namespace Complex
-
-variable {z y x : ℝ}
 
 theorem exp_bound_sq (x z : ℂ) (hz : ‖z‖ ≤ 1) :
     ‖exp (x + z) - exp x - z • exp x‖ ≤ ‖exp x‖ * ‖z‖ ^ 2 :=
@@ -200,7 +198,7 @@ end RealContinuousExpComp
 
 namespace Real
 
-variable {α : Type*} {x y : ℝ} {l : Filter α}
+variable {α : Type*} {l : Filter α}
 
 theorem exp_half (x : ℝ) : exp (x / 2) = √(exp x) := by
   rw [eq_comm, sqrt_eq_iff_eq_sq, sq, ← exp_add, add_halves] <;> exact (exp_pos _).le

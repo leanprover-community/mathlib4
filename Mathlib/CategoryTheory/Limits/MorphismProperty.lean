@@ -145,7 +145,7 @@ lemma CostructuredArrow.closedUnderLimitsOfShape_walkingCospan [HasPullbacks A]
 namespace MorphismProperty.CostructuredArrow
 
 variable (X : T) [P.IsStableUnderComposition] [P.IsStableUnderBaseChange]
-  [P.HasOfPostcompProperty P] [HasPullbacks A] [HasPullbacks T]
+  [P.HasOfPostcompProperty P] [HasPullbacks A]
   [PreservesLimitsOfShape WalkingCospan L]
 
 noncomputable instance createsLimitsOfShape_walkingCospan :

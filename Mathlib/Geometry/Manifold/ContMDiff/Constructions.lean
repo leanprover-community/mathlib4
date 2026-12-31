@@ -23,9 +23,9 @@ assert_not_exists mfderiv
 
 public section
 
-open Set Function Filter ChartedSpace
+open Set Function ChartedSpace
 
-open scoped Topology Manifold
+open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   -- declare a charted space `M` over the pair `(E, H)`.
@@ -441,7 +441,7 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] {n : WithTop ℕ
   {J : Type*} {J : ModelWithCorners 𝕜 E' H'}
   {N N' : Type*} [TopologicalSpace N] [TopologicalSpace N'] [ChartedSpace H' N] [ChartedSpace H' N']
 
-open Topology
+open scoped Topology
 
 lemma ContMDiff.inl : ContMDiff I I n (@Sum.inl M M') := by
   intro x

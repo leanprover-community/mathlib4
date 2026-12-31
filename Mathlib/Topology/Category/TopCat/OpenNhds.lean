@@ -28,7 +28,7 @@ Besides `OpenNhds`, the main constructions here are:
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite Topology
+open CategoryTheory Opposite Topology
 
 universe u
 

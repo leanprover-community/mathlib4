@@ -28,7 +28,7 @@ to develop relative versions `ContinuousOn` and `ContinuousWithinAt` of `Continu
 
 public section
 
-open Set Filter Function Topology
+open Set Filter Topology
 
 variable {X β : Type*} [TopologicalSpace X]
 

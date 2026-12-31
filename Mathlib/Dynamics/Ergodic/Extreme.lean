@@ -20,8 +20,8 @@ We also specialize this result to probability measures.
 
 public section
 
-open Filter Set Function MeasureTheory Measure ProbabilityTheory
-open scoped NNReal ENNReal Topology
+open Filter Set MeasureTheory Measure ProbabilityTheory
+open scoped ENNReal
 
 variable {X : Type*} {m : MeasurableSpace X} {μ ν : Measure X} {f : X → X}
 

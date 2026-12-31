@@ -22,19 +22,20 @@ faithful.
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_,
-  Proposition 2.3.5, Chapitre II]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_], Chapitre
+  II, Proposition 2.3.5
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open Category Limits Pretriangulated Opposite
+open Limits Pretriangulated
+open scoped Opposite
 
 namespace ObjectProperty
 
-variable {C D D₁ D₂ : Type*} [Category* C] [Category* D] [Category* D₁] [Category* D₂]
+variable {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
 
 /-- If `A` and `B` are triangulated subcategories of a (pre)triangulated
 category `C` (with `B` closed under isomorphisms), we say that `A` is

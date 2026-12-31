@@ -29,14 +29,14 @@ and families of seminorms.
 open scoped NNReal
 open Filter
 
-variable {ι κ α 𝕜 E F G : Type*}
+variable {ι κ α 𝕜 E F : Type*}
 
 section TVS
 
 variable [NontriviallyNormedField 𝕜]
   [AddCommGroup E] [Module 𝕜 E]
   [AddCommGroup F] [Module 𝕜 F]
-variable {f f₁ f₂ : α → E} {g g₁ g₂ : α → F} {l : Filter α}
+variable {f : α → E} {g : α → F} {l : Filter α}
 
 namespace Seminorm
 
@@ -183,7 +183,7 @@ section NormedSpace
 variable [NontriviallyNormedField 𝕜]
   [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-variable {f f₁ f₂ : α → E} {g g₁ g₂ : α → F} {l : Filter α}
+variable {f : α → E} {g : α → F} {l : Filter α}
 
 namespace WithSeminorms
 

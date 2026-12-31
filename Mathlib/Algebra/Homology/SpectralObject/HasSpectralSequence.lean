@@ -44,7 +44,7 @@ and the typeclass `IsFirstQuadrant`).
 
 namespace CategoryTheory
 
-open Category Limits ComposableArrows
+open Limits ComposableArrows
 
 namespace Abelian
 

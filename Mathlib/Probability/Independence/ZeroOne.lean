@@ -25,7 +25,7 @@ public section
 
 open MeasureTheory MeasurableSpace
 
-open scoped MeasureTheory ENNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

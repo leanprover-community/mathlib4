@@ -60,7 +60,7 @@ section
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
 
-open ZeroObject
+open scoped ZeroObject
 
 instance : Inhabited (Triangle C) where
   default := Triangle.mk (obj₁ := 0) (obj₂ := 0) (obj₃ := 0) 0 0 0

@@ -15,7 +15,7 @@ public import Mathlib.Condensed.Light.Module
 
 universe u v w
 
-open CategoryTheory Sheaf Functor
+open CategoryTheory Functor
 
 namespace LightCondensed
 

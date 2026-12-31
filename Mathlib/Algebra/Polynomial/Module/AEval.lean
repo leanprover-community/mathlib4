@@ -25,7 +25,7 @@ abbreviated `Module.AEval' φ`. In this module we have `X • m = ↑φ m`.
 
 @[expose] public section
 
-open Set Function Polynomial
+open Polynomial
 
 namespace Module
 /--

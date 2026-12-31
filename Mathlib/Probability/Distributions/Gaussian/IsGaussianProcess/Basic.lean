@@ -35,7 +35,7 @@ open MeasureTheory Finset
 
 namespace ProbabilityTheory.IsGaussianProcess
 
-variable {S T Ω E F : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : T → Ω → E}
+variable {S T Ω E : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : T → Ω → E}
 
 section Basic
 

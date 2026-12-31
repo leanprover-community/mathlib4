@@ -27,7 +27,7 @@ noncomputable section
 
 universe u
 
-open CategoryTheory MonoidalCategory MonoidalClosed Limits Functor
+open CategoryTheory MonoidalClosed Functor
 
 namespace CategoryTheory
 

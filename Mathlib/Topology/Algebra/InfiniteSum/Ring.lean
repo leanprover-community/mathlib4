@@ -25,7 +25,7 @@ This file provides lemmas about the interaction between infinite sums and multip
 
 public section
 
-open Filter Finset Function
+open Filter Finset
 
 variable {ι κ α : Type*} {L : SummationFilter ι}
 

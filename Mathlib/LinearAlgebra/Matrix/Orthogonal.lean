@@ -34,8 +34,6 @@ variable {α n m : Type*}
 variable [Mul α] [AddCommMonoid α]
 variable (A : Matrix m n α)
 
-open Matrix
-
 /-- `A.HasOrthogonalRows` means matrix `A` has orthogonal rows (with respect to
 `dotProduct`). -/
 def HasOrthogonalRows [Fintype n] : Prop :=

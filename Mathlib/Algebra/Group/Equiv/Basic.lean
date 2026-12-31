@@ -24,9 +24,7 @@ Equiv, MulEquiv, AddEquiv
 
 assert_not_exists Fintype
 
-open Function
-
-variable {F α β M M₁ M₂ M₃ N N₁ N₂ N₃ P Q G : Type*}
+variable {F α β M M₁ M₂ M₃ N N₁ N₂ N₃ G : Type*}
 
 variable [EquivLike F α β]
 
@@ -46,7 +44,7 @@ theorem MulEquivClass.toMulEquiv_injective [Mul α] [Mul β] [MulEquivClass F α
 
 namespace MulEquiv
 section Mul
-variable [Mul M] [Mul N] [Mul P]
+variable [Mul M]
 
 /-- The `MulEquiv` between two monoids with a unique element. -/
 @[to_additive /-- The `AddEquiv` between two `AddMonoid`s with a unique element. -/]

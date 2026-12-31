@@ -36,12 +36,12 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 
 noncomputable section
 
-open Filter MeasureTheory Set Topology
-open scoped NNReal ENNReal MeasureTheory
+open MeasureTheory Set Topology
+open scoped NNReal ENNReal
 
 universe u v w x y
 
-variable {α X γ γ₂ δ : Type*} {ι : Sort y} {s t u : Set α}
+variable {α X γ γ₂ δ : Type*} {s : Set α}
 
 open MeasurableSpace TopologicalSpace
 
@@ -117,7 +117,7 @@ class BorelSpace (X : Type*) [TopologicalSpace X] [MeasurableSpace X] : Prop whe
 
 namespace Mathlib.Tactic.Borelize
 
-open Lean Elab Term Tactic Meta
+open Lean Elab Tactic Meta
 
 /-- The behaviour of `borelize α` depends on the existing assumptions on `α`.
 
@@ -631,8 +631,7 @@ end
 section BorelSpace
 
 variable [TopologicalSpace α] [mα : MeasurableSpace α] [BorelSpace α] [mβ : TopologicalSpace X]
-  [MeasurableSpace X] [BorelSpace X] [TopologicalSpace γ] [MeasurableSpace γ] [BorelSpace γ]
-  [MeasurableSpace δ]
+  [MeasurableSpace X] [BorelSpace X]
 
 theorem pi_le_borel_pi {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     [∀ i, MeasurableSpace (X i)] [∀ i, BorelSpace (X i)] :

@@ -24,7 +24,7 @@ of monoids and groups.
 
 open scoped Finset
 
-variable {ι κ M N R α : Type*}
+variable {ι κ M N R : Type*}
 
 namespace Pi
 

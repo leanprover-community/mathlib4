@@ -307,7 +307,7 @@ protected def BinaryFan.IsLimit.unop {c : BinaryFan (op X) (op Y)} (hc : IsLimit
 end opposite
 
 section swap
-variable {s : BinaryFan X Y} {t : BinaryFan Y X}
+variable {s : BinaryFan X Y}
 
 /-- Swap the two sides of a `BinaryFan`. -/
 @[implicit_reducible]

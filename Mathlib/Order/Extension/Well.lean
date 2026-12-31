@@ -39,7 +39,7 @@ well-founded relation, well order, extension
 
 universe u
 
-variable {α : Type u} {r : α → α → Prop}
+variable {α : Type u}
 
 namespace WellFounded
 

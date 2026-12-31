@@ -23,14 +23,15 @@ measure.
 
 ## References
 
-* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 @[expose] public section
 
 variable {X : Type*} [MeasurableSpace X]
 
-open NNReal ENNReal Function CompleteLattice
+open ENNReal CompleteLattice
+open scoped NNReal Function
 
 namespace MeasureTheory
 

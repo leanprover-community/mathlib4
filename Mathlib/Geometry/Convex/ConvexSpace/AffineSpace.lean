@@ -34,8 +34,6 @@ variable [AddCommGroup V] [Module R V] [AddTorsor V P]
 
 namespace AddTorsor
 
-open Convexity
-
 /-- The convex combination of points in an affine space, given a probability distribution. -/
 @[expose]
 def convexCombination (s : StdSimplex R P) : P :=

@@ -50,7 +50,7 @@ assert_not_exists Cauchy
 
 noncomputable section
 
-open Topology Filter
+open Topology
 
 open scoped Uniformity
 
@@ -58,7 +58,7 @@ section LeftRight
 
 open Filter
 
-variable {G Gₗ Gᵣ : Type*}
+variable {Gₗ Gᵣ : Type*}
 
 /-- A *right-uniform additive group* is a topological additive group endowed with the associated
 right uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 0` by the map
@@ -171,7 +171,7 @@ end LeftRight
 
 section IsUniformGroup
 
-open Filter Set
+open Filter
 
 variable {α : Type*} {β : Type*}
 

@@ -47,7 +47,7 @@ public section
 
 universe u
 
-open CategoryTheory MonoidalCategory MonoidalClosed HomotopicalAlgebra Limits
+open CategoryTheory MonoidalCategory MonoidalClosed Limits
 
 open scoped Simplicial
 

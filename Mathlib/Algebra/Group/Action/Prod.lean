@@ -45,7 +45,7 @@ variable {M N P α β : Type*}
 namespace Prod
 
 section
-variable [SMul M α] [SMul M β] [SMul N α] [SMul N β] (a : M) (x : α × β)
+variable [SMul M α] [SMul M β] [SMul N α] [SMul N β]
 
 @[to_additive]
 instance isScalarTower [SMul M N] [IsScalarTower M N α] [IsScalarTower M N β] :

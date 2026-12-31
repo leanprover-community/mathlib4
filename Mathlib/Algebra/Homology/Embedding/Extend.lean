@@ -19,7 +19,8 @@ This construction first appeared in the Liquid Tensor Experiment.
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Category Limits
+open scoped ZeroObject
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 
@@ -218,7 +219,7 @@ lemma extendMap_comp :
     simp [extendMap_f _ e hi]
   · simp [extendMap_f_eq_zero _ e i' (fun i hi => hi' ⟨i, hi⟩)]
 
-variable (K L M)
+variable (K L)
 
 lemma extendMap_id_f (i' : ι') : (extendMap (𝟙 K) e).f i' = 𝟙 _ := by
   by_cases hi' : ∃ i, e.f i = i'

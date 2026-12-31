@@ -32,7 +32,7 @@ Implementation Note: Like `circleMap`, `circleAverage`s are defined for negative
 
 @[expose] public section
 
-open Complex Filter Metric Real Set
+open Complex Filter Metric Set
 
 open scoped Topology
 

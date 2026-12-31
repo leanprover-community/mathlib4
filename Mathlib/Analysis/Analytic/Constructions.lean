@@ -27,7 +27,7 @@ We show that the following are analytic:
 noncomputable section
 
 open scoped Topology Ring
-open Filter Asymptotics ENNReal NNReal
+open Filter Asymptotics ENNReal
 
 variable {α : Type*}
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

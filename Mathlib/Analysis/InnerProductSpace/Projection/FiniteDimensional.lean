@@ -38,8 +38,8 @@ variable [InnerProductSpace 𝕜 E] [InnerProductSpace ℝ F]
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 local notation "absR" => @abs ℝ _ _
 
-open Finsupp Submodule RCLike Real InnerProductSpace
-open LinearMap (ker range)
+open Finsupp
+open scoped InnerProductSpace
 
 variable (K : Submodule 𝕜 E)
 
@@ -74,8 +74,6 @@ theorem linearEquiv_det_reflection : K.reflection.det = (-1) ^ finrank 𝕜 Kᗮ
   exact K.det_reflection
 
 end FiniteDimensional
-
-variable {K}
 
 open Module
 
@@ -155,8 +153,7 @@ theorem LinearIsometryEquiv.reflections_generate_dim_aux [FiniteDimensional ℝ 
     symm
     ext x
     have := congr($(LinearMap.ker_eq_top.mp this) x)
-    simpa only [sub_eq_zero, ContinuousLinearMap.toLinearMap_sub, LinearMap.sub_apply,
-      LinearMap.zero_apply] using! this
+    simpa [sub_eq_zero] using! this
   | succ n IH =>
     -- Inductive step.  Let `W` be the fixed subspace of `φ`.  We suppose its complement to have
     -- dimension at most n + 1.
@@ -238,8 +235,6 @@ theorem LinearIsometryEquiv.reflections_generate [FiniteDimensional ℝ F] :
 
 section OrthogonalFamily
 
-open Submodule
-
 variable {ι : Type*}
 
 /-- An orthogonal family of subspaces of `E` satisfies `DirectSum.IsInternal` (that is,
@@ -261,7 +256,7 @@ theorem OrthogonalFamily.isInternal_iff [DecidableEq ι] [FiniteDimensional 𝕜
   haveI := FiniteDimensional.proper_rclike 𝕜 (↥(iSup V))
   hV.isInternal_iff_of_isComplete (completeSpace_coe_iff_isComplete.mp inferInstance)
 
-open DirectSum
+open scoped DirectSum
 
 /-- If `x` lies within an orthogonal family `v`, it can be expressed as a sum of projections. -/
 theorem OrthogonalFamily.sum_projection_of_mem_iSup [Fintype ι] {V : ι → Submodule 𝕜 E}
@@ -330,7 +325,7 @@ section OrthonormalBasis
 
 variable {v : Set E}
 
-open Module Submodule Set
+open Set
 
 /-- An orthonormal set in an `InnerProductSpace` is maximal, if and only if the orthogonal
 complement of its span is empty. -/

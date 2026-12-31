@@ -21,7 +21,8 @@ which is a special case of `mem_closure_of_tendsto` from `Topology/Basic`.
 
 public section
 
-open Set Filter
+open Set
+open scoped Filter
 
 variable {α β γ : Type*} {ι : Sort*}
 

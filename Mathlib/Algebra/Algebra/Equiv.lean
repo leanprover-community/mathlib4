@@ -837,7 +837,7 @@ theorem autCongr_trans (ϕ : A₁ ≃ₐ[R] A₂) (ψ : A₂ ≃ₐ[R] A₃) :
   rfl
 
 section mulSemiringAction
-variable {A₁ A₂ : Type*} [Semiring R] [Semiring A₁] [Semiring A₂] [Module R A₁] [Module R A₂]
+variable {A₁ A₂ : Type*} [Semiring R] [Semiring A₁] [Module R A₁]
 
 /--
 The tautological action by `A₁ ≃ₐ[R] A₁` on `A₁`.

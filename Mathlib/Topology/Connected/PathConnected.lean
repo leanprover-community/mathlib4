@@ -51,7 +51,8 @@ path-connected.)
 
 noncomputable section
 
-open Topology Filter unitInterval Set Function Pointwise Fin
+open Topology Set Function Fin
+open scoped unitInterval Pointwise
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y z : X} {ι : Type*}
 

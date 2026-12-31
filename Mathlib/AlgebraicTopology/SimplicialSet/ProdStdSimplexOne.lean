@@ -26,7 +26,8 @@ nondegenerate simplices.
 
 universe u
 
-open CategoryTheory MonoidalCategory Opposite CartesianMonoidalCategory
+open CategoryTheory Opposite CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

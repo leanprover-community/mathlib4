@@ -27,8 +27,8 @@ complexes. Here, we follow the original definitions in {cite "verdier1996"}[Verd
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
-* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 * {url}`https://stacks.math.columbia.edu/tag/014P`
 -/
 

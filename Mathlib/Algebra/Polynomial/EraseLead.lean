@@ -25,9 +25,7 @@ and thus works for polynomials over semirings as well as rings.
 
 noncomputable section
 
-open Polynomial
-
-open Polynomial Finset
+open Finset
 
 namespace Polynomial
 

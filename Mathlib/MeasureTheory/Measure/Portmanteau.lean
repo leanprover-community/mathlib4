@@ -78,7 +78,7 @@ Some specific considerations on the assumptions in the different implications:
 
 ## References
 
-* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
+* {cite "billingsley1999"}[P. Billingsley, _Convergence of probability measures_]
 
 ## Tags
 
@@ -88,8 +88,8 @@ probability measure
 
 public section
 
-open MeasureTheory Set Filter BoundedContinuousFunction
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open Set Filter BoundedContinuousFunction
+open scoped Topology ENNReal NNReal
 
 namespace MeasureTheory
 
@@ -387,8 +387,6 @@ Combining with earlier proven implications, we get that (B) implies also
   (O) For any open set G, the liminf of the measures of G under μs is at least
       the measure of G under μ, i.e., μ(G) ≤ liminfᵢ μsᵢ(G).
 -/
-
-open ENNReal
 
 section PseudoMetricSpace
 
