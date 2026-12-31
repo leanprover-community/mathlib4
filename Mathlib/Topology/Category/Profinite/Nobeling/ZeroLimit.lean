@@ -19,7 +19,7 @@ For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/
 
 ## References
 
-* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4
 -/
 
 @[expose] public section
@@ -230,7 +230,7 @@ theorem GoodProducts.union : range C = ⋃ (e : {o' // o' < o}), (smaller C e.va
     obtain ⟨o', ho'⟩ := hl
     refine ⟨o', ho'.1, eval (π C (ord I · < o')) ⟨l, ho'.2⟩, ⟨l, ho'.2, rfl⟩, ?_⟩
     exact Products.eval_πs C (Products.prop_of_isGood C _ ho'.2)
-  · obtain ⟨o', h, _, ⟨l, hl, rfl⟩, rfl⟩ := hp
+  · obtain ⟨o', h, -, ⟨l, hl, rfl⟩, rfl⟩ := hp
     refine ⟨l, ?_, (Products.eval_πs C (Products.prop_of_isGood  C _ hl)).symm⟩
     rw [contained_eq_proj C o hsC]
     exact Products.isGood_mono C (le_of_lt h) hl

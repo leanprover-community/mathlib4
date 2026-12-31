@@ -63,7 +63,7 @@ which would carry over to the current version of this file.
 
 @[expose] public section
 
-open Set ENat
+open Set
 
 namespace Matroid
 

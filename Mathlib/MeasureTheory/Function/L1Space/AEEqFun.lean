@@ -30,7 +30,7 @@ function space, l1
 
 noncomputable section
 
-open ENNReal Filter MeasureTheory Set
+open MeasureTheory
 
 variable {α β ε ε' : Type*} {m : MeasurableSpace α} {μ : Measure α}
 variable [NormedAddCommGroup β] [TopologicalSpace ε] [ContinuousENorm ε]

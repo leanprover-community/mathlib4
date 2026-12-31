@@ -22,7 +22,8 @@ namespace Mathlib.Meta
 
 namespace NormNum
 
-open Qq Lean Elab.Tactic Mathlib.Meta.NormNum
+open Lean
+open scoped Qq
 
 theorem int_not_isCoprime_helper (x y : ℤ) (d : ℕ) (hd : Int.gcd x y = d)
     (h : Nat.beq d 1 = false) : ¬ IsCoprime x y := by

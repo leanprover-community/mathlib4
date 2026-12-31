@@ -25,8 +25,6 @@ upstreamed to Batteries easily.
 
 @[expose] public section
 
-open Nat
-
 namespace Int
 
 variable {a b c d m n : ℤ}

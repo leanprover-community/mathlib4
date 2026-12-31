@@ -33,7 +33,7 @@ public section
 
 universe u v
 
-open TensorProduct CategoryTheory Limits
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 
@@ -120,8 +120,6 @@ lemma IsStableUnderBaseChange.of_pullback_fst_of_isAffine [P'.RespectsIso]
         P.cancel_left_of_respectsIso]
     exact P.pullback_fst _ _ hf
 
-open Opposite
-
 variable [P'.IsStableUnderBaseChange] [P'.IsStableUnderComposition] [P.IsStableUnderBaseChange]
 variable
   (H₁ : (isLocalIso ⊓ surjective) ≤ P')
@@ -158,7 +156,7 @@ Then `P` descends along quasi-compact morphisms satisfying `P'`.
 
 Note: The second condition is in particular satisfied for faithfully flat morphisms.
 -/
-nonrec lemma HasRingHomProperty.descendsAlong [HasRingHomProperty P Q]
+lemma HasRingHomProperty.descendsAlong [HasRingHomProperty P Q]
     (hQQ' : RingHom.CodescendsAlong Q Q') :
     P.DescendsAlong (P' ⊓ quasiCompact) := by
   apply IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact _ _ H₁
@@ -187,7 +185,7 @@ Then `P` descends along quasi-compact morphisms satisfying `P'`.
 
 Note: The second condition is in particular satisfied for faithfully flat morphisms.
 -/
-nonrec lemma HasAffineProperty.descendsAlong_of_affineAnd
+lemma HasAffineProperty.descendsAlong_of_affineAnd
     (hP : HasAffineProperty P (affineAnd Q)) [MorphismProperty.DescendsAlong isAffineHom P']
     (hQ : RingHom.RespectsIso Q) (hQQ' : RingHom.CodescendsAlong Q Q') :
     P.DescendsAlong (P' ⊓ quasiCompact) := by

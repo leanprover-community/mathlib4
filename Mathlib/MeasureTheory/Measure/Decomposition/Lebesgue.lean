@@ -50,7 +50,7 @@ Lebesgue decomposition theorem
 
 assert_not_exists MeasureTheory.VectorMeasure
 
-open scoped MeasureTheory NNReal ENNReal
+open scoped NNReal ENNReal
 open Set
 
 namespace MeasureTheory
@@ -225,7 +225,7 @@ lemma absolutelyContinuous_withDensity_rnDeriv [HaveLebesgueDecomposition ν μ]
     μ ≪ μ.withDensity (ν.rnDeriv μ) := by
   rw [haveLebesgueDecomposition_add ν μ] at hμν
   refine AbsolutelyContinuous.mk (fun s _ hνs ↦ ?_)
-  obtain ⟨t, _, ht1, ht2⟩ := mutuallySingular_singularPart ν μ
+  obtain ⟨t, -, ht1, ht2⟩ := mutuallySingular_singularPart ν μ
   rw [← inter_union_compl s, ← nonpos_iff_eq_zero]
   refine (measure_union_le (s ∩ t) (s ∩ tᶜ)).trans ?_
   simp only [nonpos_iff_eq_zero, add_eq_zero]
@@ -954,11 +954,11 @@ attribute [local instance] haveLebesgueDecomposition_of_finiteMeasure
 
 -- see Note [lower instance priority]
 variable (μ ν) in
-/-- **The Lebesgue decomposition theorem**:
+/-- *The Lebesgue decomposition theorem*:
 Any s-finite measure `μ` has Lebesgue decomposition with respect to any σ-finite measure `ν`.
 That is to say, there exist a measure `ξ` and a measurable function `f`,
 such that `ξ` is mutually singular with respect to `ν` and `μ = ξ + ν.withDensity f` -/
-nonrec instance (priority := 100) haveLebesgueDecomposition_of_sigmaFinite
+instance (priority := 100) haveLebesgueDecomposition_of_sigmaFinite
     [SFinite μ] [SigmaFinite ν] : HaveLebesgueDecomposition μ ν := by
   wlog hμ : IsFiniteMeasure μ generalizing μ
   · exact .sfinite_of_isFiniteMeasure fun μ _ ↦ this μ ‹_›

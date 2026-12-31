@@ -25,8 +25,7 @@ implementation.
 
 public meta section
 
-open Lean Meta Elab Tactic
-open CategoryTheory Mathlib.Tactic.BicategoryLike
+open Lean Elab Tactic
 
 namespace Mathlib.Tactic.Monoidal
 

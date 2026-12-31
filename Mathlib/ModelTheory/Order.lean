@@ -60,7 +60,7 @@ namespace FirstOrder
 
 namespace Language
 
-open FirstOrder Structure
+open Structure
 
 variable {L : Language.{u, v}} {α : Type w} {M : Type w'} {n : ℕ}
 

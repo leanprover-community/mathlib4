@@ -185,7 +185,7 @@ theorem centroid_eq_centroid_image_of_inj_on {p : ι → P}
     ext x
     rw [mem_map]
     constructor
-    · rintro ⟨i, _, rfl⟩
+    · rintro ⟨i, -, rfl⟩
       exact (hf' i).1
     · intro hx
       use ⟨p x, hps.symm ▸ Set.mem_image_of_mem _ hx⟩, mem_univ _
@@ -222,7 +222,8 @@ section DivisionRing
 variable {k : Type*} {V : Type*} {P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V]
 variable [AffineSpace V P] {ι : Type*}
 
-open Set Finset
+open Set
+open scoped Finset
 
 /-- The centroid lies in the affine span if the number of points,
 converted to `k`, is not zero. -/

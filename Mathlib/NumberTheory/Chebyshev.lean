@@ -271,7 +271,7 @@ theorem psi_eq_sum_mul_log_prime (n : ℕ) : ψ n = ∑ p ∈ primesLE n, p.log 
   _ = ∑ m ∈ ((Icc 1 n).filter Prime).biUnion fun p ↦ image (p ^ ·) (Icc 1 (p.log n)), Λ m := by
     refine (sum_subset (fun q hq ↦ ?_) fun x hx ↦ ?_).symm
     · simp only [mem_biUnion, mem_filter, mem_Icc, mem_image] at hq ⊢
-      obtain ⟨p, _, k, ⟨_, hk⟩, rfl⟩ := hq
+      obtain ⟨p, _, k, ⟨-, hk⟩, rfl⟩ := hq
       exact ⟨by grind, pow_le_of_le_log (by linarith) hk⟩
     · simp only [mem_biUnion, mem_filter, mem_Icc, mem_image, not_exists, not_and, and_imp,
         vonMangoldt_eq_zero_iff, isPrimePow_nat_iff]
@@ -376,7 +376,7 @@ theorem sum_PrimePow_eq_sum_sum' {R : Type*} [AddCommMonoid R] (f : ℕ → R) {
       exact (hp₁.pow_inj' hp₂ hk₁ hk₂ H).symm
     · simp +contextual only [mem_filter, mem_Ioc, hx, le_floor_iff, and_assoc, rpow_nonneg,
         mem_product, mem_Icc, succ_le_iff, exists_prop, Prod.exists, exists_and_left, and_imp]
-      rintro b _ hbx ⟨p, k, hp, hk₀, rfl⟩
+      rintro b - hbx ⟨p, k, hp, hk₀, rfl⟩
       rw [cast_pow] at hbx
       refine ⟨k, hk₀, (le_floor ?_).trans hN, p, hp.nat_prime.pos, ?_, hp.nat_prime, ?_, rfl⟩
       · rw [le_div_iff₀ (log_pos (by simp)), ← Real.log_pow]
@@ -470,7 +470,7 @@ theorem abs_psi_sub_theta_le_sqrt_mul_log {x : ℝ} (hx : 1 ≤ x) :
 
 /-- Explicit upper bound on `ψ`. -/
 theorem psi_le {x : ℝ} (hx : 1 ≤ x) :
-    ψ x ≤ log 4 * x + 2 * x.sqrt * x.log := by
+    ψ x ≤ log 4 * x + 2 * x.sqrt * x.log :=
   calc
   _ = ψ x - θ x + θ x := by ring
   _ ≤ 2 * x.sqrt * x.log + log 4 * x := by
@@ -764,7 +764,7 @@ theorem intervalIntegrable_one_div_log_sq {a b : ℝ} (one_lt_a : 1 < a) (one_lt
 /-- Simple bound on the integral from monotonicity.
 We will bound the integral on 2..x by splitting into two intervals and using this result on both. -/
 private theorem integral_1_div_log_sq_le {a b : ℝ} (hab : a ≤ b) (one_lt : 1 < a) :
-    ∫ x in a..b, 1 / log x ^ 2 ≤ (b - a) / log a ^ 2 := by
+    ∫ x in a..b, 1 / log x ^ 2 ≤ (b - a) / log a ^ 2 :=
   calc
   _ ≤ ∫ x in a..b, 1 / log a ^ 2 := by
       refine intervalIntegral.integral_mono_on hab ?_ (by simp) fun x ⟨_, _⟩ ↦ by gcongr <;> bound
@@ -953,7 +953,7 @@ end Chebyshev
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: the first Chebyshev function is nonnegative. -/
 @[positivity Chebyshev.theta _]

@@ -33,8 +33,6 @@ variable {ι α β : Type*}
 
 open Set Function
 
-open scoped Pointwise
-
 section Semiring
 
 namespace Ideal
@@ -163,14 +161,13 @@ theorem span_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : ℕ) :
     · exact subset_span ⟨_, hx, pow_zero _⟩
   rw [eq_top_iff_one, span, Finsupp.mem_span_iff_linearCombination] at hs
   rcases hs with ⟨f, hf⟩
-  simp only [Finsupp.linearCombination, Finsupp.coe_lsum, Finsupp.sum, LinearMap.coe_smulRight,
-    LinearMap.id_coe, id_eq, smul_eq_mul] at hf
+  simp_rw [Finsupp.linearCombination_apply, Finsupp.sum, smul_eq_mul] at hf
   have := sum_pow_mem_span_pow f.support (fun a => f a * a) n
   rw [hf, one_pow] at this
   refine span_le.mpr ?_ this
   rintro _ hx
   simp_rw [Set.mem_image] at hx
-  rcases hx with ⟨x, _, rfl⟩
+  rcases hx with ⟨x, -, rfl⟩
   have : span ({(x : α) ^ (n + 1)} : Set α) ≤ span ((fun x : α => x ^ (n + 1)) '' s) := by
     rw [span_le, Set.singleton_subset_iff]
     exact subset_span ⟨x, x.prop, rfl⟩
@@ -183,7 +180,7 @@ theorem span_range_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : s → ℕ) :
   have ⟨t, hts, mem⟩ := Submodule.mem_span_finite_of_mem_span ((eq_top_iff_one _).mp hs)
   refine top_unique ((span_pow_eq_top _ ((eq_top_iff_one _).mpr mem) <|
     t.attach.sup fun x ↦ n ⟨x, hts x.property⟩).ge.trans <| span_le.mpr ?_)
-  rintro _ ⟨x, hxt, rfl⟩
+  rintro - ⟨x, hxt, rfl⟩
   rw [← Nat.sub_add_cancel (Finset.le_sup <| t.mem_attach ⟨x, hxt⟩)]
   simp_rw [pow_add]
   exact mul_mem_left _ _ (subset_span ⟨_, rfl⟩)

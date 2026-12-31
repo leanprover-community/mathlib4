@@ -24,7 +24,7 @@ We also define `rootMultiplicity`.
 
 noncomputable section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 open Finset
 

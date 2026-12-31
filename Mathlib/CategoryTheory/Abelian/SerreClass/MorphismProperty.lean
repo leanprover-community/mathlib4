@@ -35,7 +35,8 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject MorphismProperty
+open Limits MorphismProperty
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   {D : Type u'} [Category.{v'} D] [Abelian D]

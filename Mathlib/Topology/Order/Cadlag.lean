@@ -22,7 +22,7 @@ Using the `to_dual` machinery we also define _càglàd functions_ (left-continuo
 @[expose] public section
 
 open Filter TopologicalSpace Bornology Set
-open scoped Topology ENNReal
+open scoped Topology
 
 -- Allow `to_fun` to eta-expand `g ∘ f`. Ideally, `Function.comp_def` would be a global pull lemma
 -- instead, which is not supported yet: see https://github.com/leanprover-community/mathlib4/issues/40183.
@@ -331,7 +331,7 @@ lemma IsRightContinuousOn.separableSpace_image [OrderTopology X] [SecondCountabl
   refine ⟨Subtype.val ⁻¹' (f '' d), (hdc.image _).preimage Subtype.val_injective, ?_⟩
   rw [Subtype.dense_iff, Subtype.image_preimage_coe,
     Set.inter_eq_self_of_subset_right (Set.image_mono hds)]
-  rintro _ ⟨x, hxs, rfl⟩
+  rintro - ⟨x, hxs, rfl⟩
   refine closure_mono (s := f '' (d ∩ Set.Ici x)) (Set.image_mono Set.inter_subset_left) ?_
   exact ((isRightContinuousOn_iff_continuousWithinAt_inter_Ici.1 hf x hxs).mono
     (Set.inter_subset_inter_left _ hds)).mem_closure_image (hd x hxs)
@@ -358,7 +358,7 @@ lemma IsCadlag.isLocallyBounded (hf : IsCadlag f) (x : X) : ∃ t ∈ 𝓝 x, Is
     Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
   refine ⟨A ∩ B, inter_mem hA hB, ?_⟩
   apply ((hAW.union hBR).union (isBounded_singleton (x := f x))).subset
-  rintro _ ⟨y, ⟨hyL, hyR⟩ , rfl⟩
+  rintro - ⟨y, ⟨hyL, hyR⟩ , rfl⟩
   rcases lt_trichotomy y x with (hlt | heq | hgt)
   · grind [hW hlt]
   · grind

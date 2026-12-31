@@ -101,7 +101,6 @@ instance perfectClosure.isAlgebraic : Algebra.IsAlgebraic F (perfectClosure F E)
 the converse is not necessarily true (see {url}`https://math.stackexchange.com/a/3009197`)
 even when `E / F` is algebraic. -/
 theorem perfectClosure.eq_bot_of_isSeparable [Algebra.IsSeparable F E] : perfectClosure F E = ⊥ :=
-  haveI := Algebra.isSeparable_tower_bot_of_isSeparable F (perfectClosure F E) E
   eq_bot_of_isPurelyInseparable_of_isSeparable _
 
 /-- An intermediate field of `E / F` is contained in the relative perfect closure of `F` in `E`
@@ -243,14 +242,13 @@ theorem adjoin_eq_adjoin_pow_expChar_pow_of_isSeparable (S : Set E)
     rw [M⟮x⟯.eq_bot_of_isPurelyInseparable_of_isSeparable, mem_bot] at hx'
     obtain ⟨y, rfl⟩ := hx'
     exact y.property
-  · rintro _ ⟨y, hy, rfl⟩
+  · rintro - ⟨y, hy, rfl⟩
     exact pow_mem (subset_adjoin F S hy) _
 
 /-- If `E / F` is a separable field extension of exponential characteristic `q`, then
 `F(S) = F(S ^ (q ^ n))` for any subset `S` of `E` and any natural number `n`. -/
 theorem adjoin_eq_adjoin_pow_expChar_pow_of_isSeparable' [Algebra.IsSeparable F E] (S : Set E)
     (q : ℕ) [ExpChar F q] (n : ℕ) : adjoin F S = adjoin F ((· ^ q ^ n) '' S) :=
-  haveI := Algebra.isSeparable_tower_bot_of_isSeparable F (adjoin F S) E
   adjoin_eq_adjoin_pow_expChar_pow_of_isSeparable F E S q n
 
 -- TODO: prove the converse when `F(S) / F` is finite
@@ -362,7 +360,7 @@ theorem LinearIndependent.map_pow_expChar_pow_of_isSeparable'
     (h : LinearIndependent F v) : LinearIndependent F (v · ^ q ^ n) := by
   let E' := adjoin F (Set.range v)
   have : Algebra.IsSeparable F E' := (isSeparable_adjoin_iff_isSeparable F _).2 <| by
-    rintro _ ⟨y, rfl⟩; exact hsep y
+    rintro - ⟨y, rfl⟩; exact hsep y
   let v' (i : ι) : E' := ⟨v i, subset_adjoin F _ ⟨i, rfl⟩⟩
   have h' : LinearIndependent F v' := h.of_comp E'.val.toLinearMap
   exact (h'.map_pow_expChar_pow_of_isSeparable q n).map'

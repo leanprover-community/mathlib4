@@ -31,9 +31,8 @@ Reference:
 namespace Counterexample
 
 theorem mem_zmod_2 (a : ZMod 2) : a = 0 ∨ a = 1 := by
-  rcases a with ⟨_ | _, _ | _ | _ | _⟩
-  · exact Or.inl rfl
-  · exact Or.inr rfl
+  revert a
+  decide
 
 theorem add_self_zmod_2 (a : ZMod 2) : a + a = 0 := by rcases mem_zmod_2 a with (rfl | rfl) <;> rfl
 
@@ -100,8 +99,6 @@ instance isStrictOrderedRing_N2 : IsStrictOrderedRing (ℕ × ZMod 2) where
 end Nxzmod2
 
 namespace ExL
-
-open Nxzmod2 Subtype
 
 /-- Initially, `L` was defined as the subsemiring closure of `(1,0)`. -/
 def L : Type :=

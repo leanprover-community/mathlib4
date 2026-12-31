@@ -56,7 +56,7 @@ two maps `C : R[Y₁, ..., Yₙ] → R[X₁, ..., Xₘ, Y₁, ..., Yₙ]` and
 
 ## Main reference
 
-The structure of the proof follows https://stacks.math.columbia.edu/tag/00FE, although they do
+The structure of the proof follows {url}`https://stacks.math.columbia.edu/tag/00FE`, although they do
 not give an explicit bound on the complexity.
 -/
 
@@ -65,7 +65,7 @@ not give an explicit bound on the complexity.
 variable {R₀ R S M A : Type*} [CommRing R₀] [CommRing R] [Algebra R₀ R] [CommRing S] [Algebra R₀ S]
 variable [AddCommGroup M] [Module R M] [CommRing A] [Algebra R A] {n : ℕ}
 
-open Function Localization MvPolynomial Polynomial TensorProduct PrimeSpectrum
+open Function Localization MvPolynomial Polynomial PrimeSpectrum
 open scoped Pointwise
 
 namespace ChevalleyThm
@@ -438,14 +438,14 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
       · simp only [basicOpen_eq_zeroLocus_compl, Set.compl_eq_univ_sdiff]
         congr 1
         rw [← Set.univ_subset_iff]
-        rintro x _ _ ⟨_, rfl⟩
+        rintro x - - ⟨-, rfl⟩
         exact zero_mem x.asIdeal
       · suffices Set.range f.coeff = ⋃ i < f.natDegree + 2, {f.coeff i} by
           simp [BasicConstructibleSetData.toSet, ConstructibleSetData.toSet,
             ← Set.compl_eq_univ_sdiff, eq_compl_comm (y := zeroLocus _), ← zeroLocus_iUnion₂, this]
         trans f.coeff '' (Set.Iio (f.natDegree + 2))
         · refine ((Set.image_subset_range _ _).antisymm ?_).symm
-          rintro _ ⟨i, rfl⟩
+          rintro - ⟨i, rfl⟩
           by_cases! hi : i ≤ f.natDegree
           · exact ⟨i, hi.trans_lt (by simp), rfl⟩
           · exact ⟨f.natDegree + 1, by simp, by simp [f.coeff_eq_zero_of_natDegree_lt hi]⟩
@@ -497,7 +497,7 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
             · refine Set.iUnion_subset fun k ↦ ?_
               simp only [update_apply, hi', modByMonic_one, c']
               split_ifs
-              · rintro _ ⟨_, rfl⟩
+              · rintro - ⟨-, rfl⟩
                 exact zero_mem _
               · exact (Set.subset_iUnion (fun i ↦ coeff(c.val i)) k).trans
                   (Set.subset_union_right.trans Submodule.subset_span)
@@ -554,7 +554,7 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
 end PolynomialC
 
 open PolynomialC InductionObj in
-/-- The `C : R → R[X]` case of **Chevalley's theorem** with complexity bound. -/
+/-- The `C : R → R[X]` case of *Chevalley's theorem* with complexity bound. -/
 lemma chevalley_polynomialC {R : Type*} [CommRing R] (M : Submodule ℤ R) (hM : 1 ∈ M)
     (S : ConstructibleSetData R[X]) (hS : ∀ C ∈ S, ∀ j k, (C.g j).coeff k ∈ M) :
     ∃ T : ConstructibleSetData R,
@@ -666,7 +666,7 @@ lemma degBound_pos (k : ℕ) (D : ℕ → ℕ) : ∀ n, 0 < degBound k D n
 end MvPolynomialC
 
 open MvPolynomialC in
-/-- The `C : R → R[X₁, ..., Xₘ]` case of **Chevalley's theorem** with complexity bound. -/
+/-- The `C : R → R[X₁, ..., Xₘ]` case of *Chevalley's theorem* with complexity bound. -/
 lemma chevalley_mvPolynomialC
     {M : Submodule ℤ R} (hM : 1 ∈ M) (k : ℕ) (d : Multiset (Fin n))
     (S : ConstructibleSetData (MvPolynomial (Fin n) R))
@@ -790,7 +790,7 @@ end ChevalleyThm
 
 open ChevalleyThm
 
-/-- **Chevalley's theorem** with complexity bound.
+/-- *Chevalley's theorem* with complexity bound.
 
 A constructible set of complexity at most `M` in `Spec R[X₁, ..., Xₘ]` gets mapped under
 `f : R[Y₁, ..., Yₙ] → R[X₁, ..., Xₘ]` to a constructible set of complexity `O_{M, m, n}(1)` in

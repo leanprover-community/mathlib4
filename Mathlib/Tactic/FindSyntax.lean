@@ -22,7 +22,7 @@ public meta section
 
 namespace Mathlib.FindSyntax
 
-open Lean Elab Command
+open Lean
 
 /--
 `extractSymbols descr acc` takes as input a `ParserDescr`iptor `descr` and an accumulator array

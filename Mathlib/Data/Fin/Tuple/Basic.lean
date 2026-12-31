@@ -54,7 +54,7 @@ ways to move between tuples of length `n` and of length `n + 1` by adding/removi
 
 ### Adding in the middle
 
-For a **pivot** `p : Fin (n + 1)`,
+For a *pivot* `p : Fin (n + 1)`,
 
 * `Fin.succAbove`: Send `i : Fin n` to
   * `i : Fin (n + 1)` if `i < p`,
@@ -1048,8 +1048,6 @@ theorem le_insertNth_iff {i : Fin (n + 1)} {x : α i} {p : ∀ j, α (i.succAbov
 
 end Preorder
 
-open Set
-
 @[simp] lemma removeNth_update (p : Fin (n + 1)) (x) (f : ∀ j, α j) :
     removeNth p (update f p x) = removeNth p f := by ext i; simp [removeNth]
 
@@ -1120,7 +1118,7 @@ theorem removeNth_removeNth_heq_swap {α : Fin (n + 2) → Sort*} (m : ∀ i, α
       (i.predAbove j).removeNth ((j.succAbove i).removeNth m) := by
   apply Function.hfunext rfl
   simp only [heq_iff_eq]
-  rintro k _ rfl
+  rintro k - rfl
   unfold removeNth
   apply congr_arg_heq
   rw [succAbove_succAbove_succAbove_predAbove]

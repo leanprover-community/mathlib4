@@ -16,7 +16,8 @@ public import Mathlib.Topology.Metrizable.Real
 
 public section
 
-open Filter MeasureTheory TopologicalSpace NNReal ENNReal MeasureTheory
+open Filter TopologicalSpace MeasureTheory
+open scoped ENNReal
 
 open scoped Topology
 

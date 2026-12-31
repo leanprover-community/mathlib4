@@ -18,8 +18,8 @@ We introduce the following typeclasses for measures:
 
 @[expose] public section
 
-open scoped NNReal Topology
-open Set MeasureTheory Measure Filter Function MeasurableSpace ENNReal
+open scoped NNReal Topology Function
+open Set MeasureTheory Measure Filter MeasurableSpace ENNReal
 
 variable {α β X ι : Type*}
 
@@ -199,7 +199,7 @@ lemma tendsto_measure_biUnion_Ici_zero_of_pairwise_disjoint
     apply subset_antisymm _ (empty_subset _)
     intro x hx
     simp only [mem_iInter, mem_iUnion, exists_prop] at hx
-    obtain ⟨j, _, x_in_Es_j⟩ := hx 0
+    obtain ⟨j, -, x_in_Es_j⟩ := hx 0
     obtain ⟨k, k_gt_j, x_in_Es_k⟩ := hx (j + 1)
     have oops := (Es_disj (Nat.ne_of_lt k_gt_j)).ne_of_mem x_in_Es_j x_in_Es_k
     contradiction
@@ -584,8 +584,6 @@ noncomputable def MeasureTheory.Measure.finiteSpanningSetsInCompact
   set_mem := isCompact_compactCovering α
   finite n := (isCompact_compactCovering α n).measure_lt_top
   spanning := iUnion_compactCovering α
-
-open TopologicalSpace
 
 private theorem exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ [TopologicalSpace α]
     [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :

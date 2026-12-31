@@ -45,9 +45,7 @@ Lebesgue decomposition theorem
 
 noncomputable section
 
-open scoped MeasureTheory NNReal ENNReal
-
-open Set
+open scoped NNReal
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
 
@@ -182,7 +180,7 @@ theorem integrable_rnDeriv (s : SignedMeasure α) (μ : Measure α) : Integrable
 
 variable (s μ)
 
-/-- **The Lebesgue Decomposition theorem between a signed measure and a measure**:
+/-- *The Lebesgue Decomposition theorem between a signed measure and a measure*:
 Given a signed measure `s` and a σ-finite measure `μ`, there exist a signed measure `t` and a
 measurable and integrable function `f`, such that `t` is mutually singular with respect to `μ`
 and `s = t + μ.withDensityᵥ f`. In this case `t = s.singularPart μ` and

@@ -328,7 +328,7 @@ end EuclideanSpace
 namespace InnerProductSpace
 
 open scoped Nat
-open MeasureTheory MeasureTheory.Measure ENNReal Real Module Metric
+open MeasureTheory MeasureTheory.Measure Real Module Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
@@ -385,7 +385,8 @@ end InnerProductSpace
 
 namespace EuclideanSpace
 
-open Real MeasureTheory MeasureTheory.Measure ENNReal Metric
+open MeasureTheory MeasureTheory.Measure Metric
+open scoped Real
 
 @[simp]
 lemma volume_ball_fin_two (x : EuclideanSpace ℝ (Fin 2)) (r : ℝ) :

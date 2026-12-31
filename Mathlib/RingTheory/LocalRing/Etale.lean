@@ -40,8 +40,8 @@ These are parts 1 and 2 of Lemma 3.2 of [arXiv:2503.07846](https://arxiv.org/abs
 The following results from [arXiv:2503.07846](https://arxiv.org/abs/2503.07846) (formalized at [uw-math-ai/monogenic-extensions](https://github.com/uw-math-ai/monogenic-extensions)) are planned for
 future PRs:
 
-* **Converse**: If `S ≅ R[X]/(f)` with `f` monic and `f'(root)` a unit, then `R → S` is étale.
-* **Lemma 3.1** (partial étale case): If `R` and `S` are local integral domains with `R`
+* *Converse*: If `S ≅ R[X]/(f)` with `f` monic and `f'(root)` a unit, then `R → S` is étale.
+* *Lemma 3.1* (partial étale case): If `R` and `S` are local integral domains with `R`
   integrally closed, `S` a UFD, `R → S` finite and injective, and there exists a height-one
   prime `q ⊆ S` such that `R/(q ∩ R) → S/q` is étale, then `S ≅ R[X]/(f)` for some monic `f`.
 
@@ -57,7 +57,7 @@ namespace IsLocalRing
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [IsLocalRing S] [IsLocalRing R] [Module.Finite R S] [FaithfulSMul R S]
 
-open Polynomial IsLocalRing Algebra
+open Polynomial Algebra
 
 /-- When `β` generates `S` over `R`, the residue `β₀ = β mod m_S`
 generates `S/m_S` over `R/m_R`. -/

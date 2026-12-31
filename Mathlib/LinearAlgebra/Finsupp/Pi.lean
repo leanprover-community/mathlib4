@@ -27,8 +27,6 @@ function with finite support, module, linear algebra
 
 noncomputable section
 
-open Set LinearMap Submodule
-
 namespace Finsupp
 
 section uniqueLinearEquiv
@@ -142,7 +140,7 @@ end prodOfFinsuppNat
 
 variable {α : Type*}
 
-open Finsupp Function
+open Function
 
 -- See also `LinearMap.splittingOfFinsuppSurjective`
 /-- A surjective linear map to functions on a finite type has a splitting. -/

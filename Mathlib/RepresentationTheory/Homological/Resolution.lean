@@ -68,7 +68,7 @@ TODO: There's bad DefEq abuses in `Action` and the way we do `Rep.standardComple
 
 suppress_compilation
 
-open CategoryTheory Finsupp
+open CategoryTheory
 open scoped MonoidAlgebra
 
 universe u v w
@@ -120,7 +120,7 @@ def cechNerveTerminalFromIsoCompForget :
 
 variable (k)
 
-open AlgebraicTopology SimplicialObject.Augmented SimplicialObject CategoryTheory.Arrow
+open SimplicialObject.Augmented CategoryTheory.Arrow
 
 /-- The universal cover of the classifying space of `G` as a simplicial set, augmented by the map
 from `Fin 1 → G` to the terminal object in `Type u`. -/
@@ -247,7 +247,8 @@ def compForgetAugmentedIso :
 homotopy equivalent to the complex which is `k` at 0 and 0 elsewhere. -/
 def forget₂ToModuleCatHomotopyEquiv :
     HomotopyEquiv (standardComplex.forget₂ToModuleCat k G)
-      ((ChainComplex.single₀ (ModuleCat k)).obj ((forget₂ (Rep k G) _).obj <| Rep.trivial k G k)) :=
+      ((ChainComplex.single₀ (ModuleCat.{u} k)).obj
+        ((forget₂ (Rep k G) _).obj <| Rep.trivial k G k)) :=
   (HomotopyEquiv.ofIso (compForgetAugmentedIso k G).symm).trans <|
     (SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv
           (extraDegeneracyCompForgetAugmentedToModule k G)).trans
@@ -314,7 +315,7 @@ instance : QuasiIso (εToSingle₀ k G) := by
 end Exactness
 end standardComplex
 
-open HomologicalComplex.Hom standardComplex
+open standardComplex
 
 variable [Group G]
 
@@ -336,7 +337,7 @@ def standardResolution.extIso (V : Rep k G) (n : ℕ) :
 
 namespace barComplex
 
-open Rep Finsupp
+open Finsupp
 
 variable (n)
 

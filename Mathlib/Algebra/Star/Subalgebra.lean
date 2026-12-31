@@ -779,10 +779,13 @@ theorem ext_of_adjoin_eq_top [FunLike F A B] [AlgHomClass F R A B] [StarHomClass
 
 variable [StarModule R B]
 
-theorem map_adjoin (f : A →⋆ₐ[R] B) (s : Set A) :
+theorem _root_.StarAlgebra.map_adjoin (f : A →⋆ₐ[R] B) (s : Set A) :
     map f (adjoin R s) = adjoin R (f '' s) :=
   GaloisConnection.l_comm_of_u_comm Set.image_preimage (gc_map_comap f) StarAlgebra.gc
     StarAlgebra.gc fun _ => rfl
+
+@[deprecated (since := "2026-12-27")]
+alias map_adjoin := StarAlgebra.map_adjoin
 
 /-- Range of a `StarAlgHom` as a star subalgebra. -/
 protected def range

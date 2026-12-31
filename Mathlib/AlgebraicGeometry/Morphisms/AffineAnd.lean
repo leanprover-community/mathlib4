@@ -27,7 +27,7 @@ Typical examples of this are affine morphisms (where `Q` is trivial), finite mor
 
 universe v u
 
-open CategoryTheory TopologicalSpace Opposite MorphismProperty
+open CategoryTheory TopologicalSpace MorphismProperty
 
 namespace AlgebraicGeometry
 
@@ -92,7 +92,7 @@ lemma affineAnd_isLocal (hPi : RingHom.RespectsIso Q) (hQl : RingHom.Localizatio
     refine ⟨Γ(Y, Y.basicOpen a.val), Γ(X, X.basicOpen (f.appTop a.val)), inferInstance,
       inferInstance, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
     · exact (isAffineOpen_top X).isLocalization_basicOpen (f.appTop a.val)
-    · obtain ⟨_, hf⟩ := hf a
+    · obtain ⟨-, hf⟩ := hf a
       rw [morphismRestrict_appTop, CommRingCat.hom_comp, hPi.cancel_right_isIso] at hf
       -- Not sure why the `show` fixes the following `rw` complaining about "motive is incorrect"
       have hf : Q (Scheme.Hom.app f ((Y.basicOpen a.val).ι ''ᵁ ⊤)).hom := hf
@@ -278,6 +278,33 @@ lemma HasAffineProperty.affineAnd_le_affineAnd {P P' : MorphismProperty Scheme.{
   rw [HasAffineProperty.eq_targetAffineLocally (P := P),
     HasAffineProperty.eq_targetAffineLocally (P := P')]
   exact targetAffineLocally_affineAnd_le hQQ'
+
+/-- If `P` and `P'` are affine locally defined by `affineAnd Q` and `affineAnd Q'`, then `P ⊓ P'`
+is affine locally defined by `affineAnd` of the conjunction of `Q` and `Q'`. -/
+lemma HasAffineProperty.affineAnd_inf_affineAnd {P P' : MorphismProperty Scheme.{u}}
+    (hP : HasAffineProperty P (affineAnd Q)) (hP' : HasAffineProperty P' (affineAnd Q')) :
+    HasAffineProperty (P ⊓ P') (affineAnd fun f ↦ Q f ∧ Q' f) := by
+  rw [HasAffineProperty.iff]
+  refine ⟨inferInstance, ?_⟩
+  ext X Y f _
+  change _ ↔ P f ∧ P' f
+  rw [affineAnd_apply, HasAffineProperty.iff_of_isAffine (P := P), affineAnd_apply,
+    HasAffineProperty.iff_of_isAffine (P := P'), affineAnd_apply]
+  tauto
+
+/-- If `P` is affine locally defined by `affineAnd Q` and `P'` is induced by the property `Q'` of
+ring homomorphisms, then `P ⊓ P'` is affine locally defined by `affineAnd` of the conjunction of
+`Q` and `Q'`. -/
+lemma HasAffineProperty.affineAnd_inf {P P' : MorphismProperty Scheme.{u}}
+    (hP : HasAffineProperty P (affineAnd Q)) [HasRingHomProperty P' Q'] :
+    HasAffineProperty (P ⊓ P') (affineAnd fun f ↦ Q f ∧ Q' f) := by
+  rw [HasAffineProperty.iff]
+  refine ⟨inferInstance, ?_⟩
+  ext X Y f _
+  change _ ↔ P f ∧ P' f
+  rw [affineAnd_apply, HasAffineProperty.iff_of_isAffine (P := P), affineAnd_apply, and_assoc]
+  refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
+  rw [HasRingHomProperty.iff_of_isAffine (P := P')]
 
 lemma HasAffineProperty.coprodDesc_affineAnd {P : MorphismProperty Scheme.{u}}
     (hP : HasAffineProperty P (affineAnd Q)) (hQi : RingHom.RespectsIso Q)

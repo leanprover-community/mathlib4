@@ -36,8 +36,8 @@ equivalence to prove that immersions compose (in nice situations).
   `x` and `N` is finite-dimensional, then `f` is an immersion at `x`
 -/
 
-open Function Topology
-open scoped Manifold
+open Function
+open scoped Manifold Topology
 
 public section
 

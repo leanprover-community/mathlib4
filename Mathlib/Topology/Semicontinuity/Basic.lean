@@ -60,11 +60,11 @@ In terms of the semicontinuity `SemicontinuousAt r` of a relation `r : X → β 
 
 public section
 
-open ENNReal
+open scoped ENNReal
 
 open scoped Topology
 
-open Set Function Filter
+open Set Filter
 
 variable {X β Y Z : Type*} [TopologicalSpace X] {f : X → β} {s t : Set X} {x : X} {y z : β}
 
@@ -114,7 +114,7 @@ theorem LowerSemicontinuousOn.bddBelow_of_isCompact [Nonempty β] {s : Set X} (h
       simp only [h, Set.image_empty]
       exact bddBelow_empty
   | inr h =>
-      obtain ⟨a, _, has⟩ := LowerSemicontinuousOn.exists_isMinOn h hs hf
+      obtain ⟨a, -, has⟩ := LowerSemicontinuousOn.exists_isMinOn h hs hf
       exact has.bddBelow
 
 end

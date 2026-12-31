@@ -19,7 +19,7 @@ This file constructs the infinity distance on finite products of pseudometric sp
 public section
 
 open Bornology Filter Metric Set
-open scoped NNReal Topology
+open scoped NNReal
 
 variable {Y β : Type*} [PseudoMetricSpace Y]
 

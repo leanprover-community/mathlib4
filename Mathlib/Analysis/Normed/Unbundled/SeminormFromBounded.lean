@@ -47,8 +47,6 @@ seminormFromBounded, RingSeminorm, Nonarchimedean
 
 noncomputable section
 
-open scoped Topology NNReal
-
 variable {R : Type _} [CommRing R] (f : R → ℝ) {c : ℝ}
 
 section seminormFromBounded

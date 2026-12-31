@@ -49,8 +49,8 @@ variable (K : Type*) [Field K]
 
 namespace NumberField.mixedEmbedding
 
-open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding ENNReal MeasureTheory
-  MeasureTheory.Measure Real
+open NumberField.InfinitePlace MeasureTheory MeasureTheory.Measure Real
+open scoped ENNReal
 
 noncomputable section realMixedSpace
 

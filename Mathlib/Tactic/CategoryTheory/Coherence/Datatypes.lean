@@ -39,7 +39,7 @@ composition `η ≫ θ` of 2-morphisms `η` and `θ` in the monad `m`.
 
 public meta section
 
-open Lean Meta
+open Lean
 
 namespace Mathlib.Tactic
 

@@ -470,7 +470,7 @@ theorem ZLattice.FG [hs : IsZLattice K L] : L.FG := by
       exact Metric.finite_isBounded_inter_isClosed
         DiscreteTopology.isDiscrete (fundamentalDomain_isBounded b) inferInstance
     refine Set.Finite.subset this ?_
-    rintro _ ⟨_, ⟨⟨x, ⟨h_mem, rfl⟩⟩, rfl⟩⟩
+    rintro - ⟨-, ⟨⟨x, ⟨h_mem, rfl⟩⟩, rfl⟩⟩
     rw [Function.comp_apply, mkQ_apply, quotientEquiv_apply_mk, fractRestrict_apply]
     refine ⟨?_, ?_⟩
     · exact fract_mem_fundamentalDomain b x
@@ -631,7 +631,7 @@ theorem ofZLatticeBasis_repr_apply (x : L) (i : ι) :
     LinearEquiv.coe_toLinearMap, coe_subtype, ← b.ofZLatticeBasis_apply K, repr_self,
     Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single, Algebra.linearMap_apply, map_one]
 
-theorem ofZLatticeBasis_span : span ℤ (Set.range (b.ofZLatticeBasis K)) = L := by
+theorem ofZLatticeBasis_span : span ℤ (Set.range (b.ofZLatticeBasis K)) = L :=
   calc span ℤ (Set.range (b.ofZLatticeBasis K))
     _ = span ℤ (L.subtype '' Set.range b) := by congr; ext; simp
     _ = map L.subtype (span ℤ (Set.range b)) := by rw [Submodule.map_span]
@@ -800,7 +800,7 @@ lemma IsZLattice.isCompact_range_of_periodic
   let b := Module.Free.chooseBasis ℤ L
   convert (b.ofZLatticeBasis ℝ).parallelepiped.isCompact.image hf
   refine le_antisymm ?_ (Set.image_subset_range _ _)
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   let x' : L := b.repr.symm (Finsupp.equivFunOnFinite.symm
     fun i ↦ ⌊(b.ofZLatticeBasis ℝ).repr x i⌋)
   refine ⟨x + (- x'), ?_, hf' _ _ (- x').property⟩

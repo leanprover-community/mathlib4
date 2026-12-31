@@ -19,7 +19,7 @@ weakest property containing `P` that is `K`-local on the source.
 
 universe w v u
 
-open CategoryTheory Limits MorphismProperty
+open CategoryTheory Limits
 
 variable {C : Type u} [Category.{v} C]
 

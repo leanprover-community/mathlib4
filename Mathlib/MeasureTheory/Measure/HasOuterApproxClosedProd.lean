@@ -56,7 +56,7 @@ bounded continuous function, product measure
 public section
 
 open BoundedContinuousFunction MeasureTheory Filter Set ENNReal NNReal MeasurableSpace
-open scoped Topology ENNReal NNReal
+open scoped Topology
 
 namespace Measure
 

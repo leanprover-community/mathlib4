@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Measure.MutuallySingular
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
+public import Mathlib.Order.Filter.EventuallyConst
 
 /-!
 # Basic properties of the Dirac measure
@@ -46,6 +47,13 @@ theorem ae_dirac_iff₀ {a : α} {p : α → Prop}
 @[simp] theorem ae_dirac_iff {a : α} {p : α → Prop} (hp : MeasurableSet { x | p x }) :
     (∀ᵐ x ∂dirac a, p x) ↔ p a :=
   mem_ae_dirac_iff hp
+
+/-- A null measurable set is either a.e. empty or a.e. equal to the whole space
+with respect to a Dirac measure. -/
+theorem eventuallyEmptyOrUniv_ae_dirac {a : α} (hs : NullMeasurableSet s (dirac a)) :
+    Filter.EventuallyEmptyOrUniv s (ae (dirac a)) :=
+  Filter.eventuallyEmptyOrUniv_iff.2 <|
+    (em (a ∈ s)).imp (mem_ae_dirac_iff₀ hs).2 (mem_ae_dirac_iff₀ hs.compl).2
 
 theorem ae_dirac_eq' (ha : MeasurableSet {a}) : ae (dirac a) = pure a := by
   rw [Filter.NeBot.eq_pure_iff (by simp)]
@@ -148,7 +156,7 @@ lemma exists_sum_smul_dirac [Countable α] (μ : Measure α) :
     ∃ s : Set α, μ = Measure.sum (fun x : s ↦ μ (measurableAtom x) • dirac (x : α)) := by
   let measurableAtoms := measurableAtom '' (Set.univ : Set α)
   have h_nonempty (s : measurableAtoms) : Set.Nonempty s.val := by
-    obtain ⟨y, _, hy⟩ := s.property
+    obtain ⟨y, -, hy⟩ := s.property
     rw [← hy]
     exact ⟨y, mem_measurableAtom_self y⟩
   let points : measurableAtoms → α := fun s ↦ (h_nonempty s).some

@@ -25,7 +25,7 @@ public section
 
 variable {α β E F : Type*} [MeasurableSpace E] [NormedAddCommGroup F]
 
-open scoped Nat NNReal ContDiff
+open scoped ContDiff
 open MeasureTheory ENNReal
 
 namespace HasCompactSupport

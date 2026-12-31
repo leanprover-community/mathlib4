@@ -22,8 +22,6 @@ kernel `μ.bind κ` is the same measure.
 
 open MeasureTheory
 
-open scoped MeasureTheory ENNReal ProbabilityTheory
-
 namespace ProbabilityTheory
 
 variable {α : Type*} {mα : MeasurableSpace α}

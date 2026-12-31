@@ -82,18 +82,18 @@ The implementation strategy is identical to the one for immersions. See the impl
 
 ## References
 
-* {cite "schmeding2023"}[Alexander Schmeding, _An introduction to infinite-dimensional differential
+* {cite "schmeding2023"}[A. Schmeding, _An introduction to infinite-dimensional differential
   geometry_]
 * Note that Margelef-Roig and Dominguez have a slightly different definition of submersions.
 
-**Please talk** to Michael Rothgang before working on this file, to avoid duplicate work.
+*Please talk* to Michael Rothgang before working on this file, to avoid duplicate work.
 The above TODOs are the topic of Samantha Naranjo's master's thesis; it's nicer to coordinate.
 -/
 
 public noncomputable section
 
-open scoped Topology ContDiff Manifold
-open OpenPartialHomeomorph Function Set
+open scoped Topology
+open OpenPartialHomeomorph Set
 
 namespace Manifold
 

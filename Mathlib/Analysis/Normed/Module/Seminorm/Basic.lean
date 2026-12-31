@@ -431,7 +431,7 @@ variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] {p q : Seminorm �
 /-- Auxiliary lemma to show that the infimum of seminorms is well-defined. -/
 theorem bddBelow_range_add : BddBelow (range fun u => p u + q (x - u)) :=
   ⟨0, by
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     dsimp; positivity⟩
 
 noncomputable instance instInf : Min (Seminorm 𝕜 E) where
@@ -748,12 +748,10 @@ lemma closedBall_eq_metric :
 
 /-- The image of a ball under addition with a singleton is another ball. -/
 theorem vadd_ball (p : Seminorm 𝕜 E) : x +ᵥ p.ball y r = p.ball (x +ᵥ y) r := by
-  let := AddGroupSeminorm.toSeminormedAddCommGroup p.toAddGroupSeminorm
   simp [ball_eq_metric]
 
 /-- The image of a closed ball under addition with a singleton is another closed ball. -/
 theorem vadd_closedBall (p : Seminorm 𝕜 E) : x +ᵥ p.closedBall y r = p.closedBall (x +ᵥ y) r := by
-  let := AddGroupSeminorm.toSeminormedAddCommGroup p.toAddGroupSeminorm
   simp [closedBall_eq_metric]
 
 end SMul

@@ -42,7 +42,7 @@ section
 
 variable [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
 
-open Function (Injective Surjective Exact)
+open Function (Surjective Exact)
 open IsLocalRing TensorProduct
 
 local notation "k" => ResidueField R
@@ -244,7 +244,7 @@ injective, then `M` is free.
 theorem free_of_maximalIdeal_rTensor_injective [Module.FinitePresentation R M]
     (H : Function.Injective ((𝔪).subtype.rTensor M)) :
     Module.Free R M := by
-  obtain ⟨_, _, b, _⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
+  obtain ⟨_, -, b, -⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
   exact Free.of_basis b
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -382,7 +382,7 @@ end
 
 namespace Module
 
-open Ideal TensorProduct Submodule
+open Ideal TensorProduct
 
 variable (R M) [Finite (MaximalSpectrum R)] [AddCommGroup M] [Module R M]
 

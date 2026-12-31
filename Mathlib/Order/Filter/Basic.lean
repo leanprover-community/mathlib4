@@ -1399,7 +1399,7 @@ end EventuallyEq
 
 end Filter
 
-open Filter
+open scoped Filter
 
 theorem Set.EqOn.eventuallyEq {α β} {s : Set α} {f g : α → β} (h : EqOn f g s) : f =ᶠ[𝓟 s] g :=
   h

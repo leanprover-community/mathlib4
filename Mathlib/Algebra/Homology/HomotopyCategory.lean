@@ -78,7 +78,7 @@ instance [Linear R V] : Linear R (HomotopyCategory V c) :=
 instance [Linear R V] : Functor.Linear R (quotient V c) :=
   Quotient.linear_functor _ (homotopic V c) _
 
-open ZeroObject
+open scoped ZeroObject
 
 instance [HasZeroObject V] : Inhabited (HomotopyCategory V c) :=
   ⟨(quotient V c).obj 0⟩
@@ -164,7 +164,7 @@ def homotopyEquivOfIso {C D : HomologicalComplex V c}
 variable (V c) in
 lemma quotient_inverts_homotopyEquivalences :
     (HomologicalComplex.homotopyEquivalences V c).IsInvertedBy (quotient V c) := by
-  rintro K L _ ⟨e, rfl⟩
+  rintro K L - ⟨e, rfl⟩
   change IsIso (isoOfHomotopyEquiv e).hom
   infer_instance
 
