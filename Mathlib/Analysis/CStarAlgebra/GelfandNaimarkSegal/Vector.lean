@@ -87,8 +87,7 @@ lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f‖ - f x = ‖
 theorem PositiveLinearMap.GNSvec_exists :
     ∃ x, Tendsto (fun x ↦ ((f.toPreGNS x) : f.GNS)) (approximateUnit A) (𝓝 x) := by
   -- We prove the filter is Cauchy with respect to the metric on f.GNS
-  apply cauchy_map_iff_exists_tendsto.mp
-  apply Metric.cauchy_iff.mpr
+  apply cauchy_map_iff_exists_tendsto.mp ∘ Metric.cauchy_iff.mpr
   simp only [map_neBot, gt_iff_lt, mem_map, true_and]
   intro ε _
   -- We establish that f x gets within ε ^ 2 / 64 of ‖f‖
@@ -101,7 +100,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   -- We choose an element from that set to use in the triangle inequality later on
   obtain ⟨α, _⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
     (instNeBotApproximateUnit A) almostSet (by simp_all [almostSet]))
-  -- We put this fact in the environment so that positivity, simp, and grind can use it later
+  -- We put this fact in the environment so that positivity and simp can use it later
   have : 0 ≤ ‖f‖ := f.opNorm_nonneg
   /- We use the approximate unit property to choose a set even further along our filter so that
   dist (y * α) α < ε ^ 2 / (64 * (‖f‖ + 1)) for any y in our new set -/
@@ -117,15 +116,13 @@ theorem PositiveLinearMap.GNSvec_exists :
   intro x hx y hy
   -- Simplify goal via triangle inequality
   suffices ∀ b ∈ mainSet, dist (f.toPreGNS b : f.GNS) (f.toPreGNS α) < ε / 4 by
-    have h := dist_triangle (x := (f.toPreGNS x : f.GNS)) (z := (f.toPreGNS y)) (y := f.toPreGNS α)
+    have h := dist_triangle (f.toPreGNS x : f.GNS) (f.toPreGNS α) (f.toPreGNS y)
     nth_rw 3 [dist_comm] at h
     linarith [this x (by grind), this y (by grind)]
-  -- change the goal to use normSq instead of norm
-  suffices ∀ b ∈ mainSet, (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 16 by
-    intro b hb
-    nlinarith [this b hb]
-  -- establish a useful lemma for the final calculation
   intro b hb
+  -- change the goal to use normSq instead of norm
+  suffices (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 16 by nlinarith [this]
+  -- establish a useful lemma for the final calculation
   have lower_bound_aux : - ε ^ 2 / 64 ≤ (f (b * α - α)).re := by
     have h2 : -ε ^ 2 / 64 = -(ε ^ 2 / 64) := by field_simp
     rw [h2, ← neg_neg (f (b * α - α)), neg_re]
