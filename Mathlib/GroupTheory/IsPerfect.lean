@@ -143,15 +143,15 @@ lemma ofSurjective [IsPerfect G] (hf : Function.Surjective f) : IsPerfect G' := 
   rw [← top_iff, ← MonoidHom.range_eq_top_of_surjective f hf]
   exact IsPerfect.range f
 
+@[to_additive]
+instance instQuotientSubgroup [H.Normal] [IsPerfect G] : IsPerfect (G ⧸ H) :=
+  ofSurjective (QuotientGroup.mk'_surjective H)
+
 variable {f} in
 @[to_additive]
 theorem map_inf_eq_top [IsPerfect G'] {A B : Subgroup G} [A.Normal] [B.Normal]
     (hA : A.map f = ⊤) (hB : B.map f = ⊤) : (A ⊓ B).map f = ⊤ := by
   grw [eq_top_iff, ← commutator_le_inf, map_commutator, hA, hB, ← commutator_def, commutator_eq_top]
-
-@[to_additive]
-instance instQuotientSubgroup [H.Normal] [IsPerfect G] : IsPerfect (G ⧸ H) :=
-  ofSurjective (QuotientGroup.mk'_surjective H)
 
 variable (G) in
 @[to_additive (attr := simp)]
