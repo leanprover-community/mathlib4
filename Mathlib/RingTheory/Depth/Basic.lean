@@ -471,12 +471,9 @@ lemma ModuleCat.depth_quotient_ofList_smul_top_add_length_eq_depth (N M : Module
     N.depth ↧(M ⧸ (Ideal.ofList rs) • (⊤ : Submodule R M)) + rs.length =
     N.depth M := by
   induction rs generalizing M with
-  | nil =>
-    rw [Ideal.ofList_nil, Submodule.bot_smul]
-    simpa using depth_eq_of_iso_right N (Submodule.quotEquivOfEqBot ⊥ rfl).toModuleIso
+  | nil => simpa using depth_eq_of_iso_right N (Submodule.quotEquivOfEqBot _ (by simp)).toModuleIso
   | cons x rs ih =>
-    rw [isWeaklyRegular_cons_iff] at reg
-    rw [List.forall_mem_cons] at h
+    simp only [isWeaklyRegular_cons_iff, List.forall_mem_cons] at reg h
     rw [depth_eq_of_iso_right N
         (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M x rs).toModuleIso,
       ← depth_quotSMulTop_add_one_eq_depth N M reg.1 h.1,
