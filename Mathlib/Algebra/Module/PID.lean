@@ -66,7 +66,7 @@ theorem Submodule.isSemisimple_torsionBy_of_irreducible {a : R} (h : Irreducible
     IsSemisimpleModule R (torsionBy R M a) :=
   haveI := PrincipalIdealRing.isMaximal_of_irreducible h
   letI := Ideal.Quotient.field (R ∙ a)
-  (isSemisimpleModule_iff ..).mpr (submodule_torsionBy_orderIso a).complementedLattice
+  (isSemisimpleModule_iff ..).mpr (submoduleTorsionByOrderIso a).complementedLattice
 
 variable [IsDomain R]
 
@@ -249,7 +249,7 @@ theorem equiv_directSum_of_isTorsion [h' : Module.Finite R M] (hM : Module.IsTor
 
 variable (R M)
 
-/-- **Structure theorem of finitely generated modules over a PID** : A finitely generated
+/-- *Structure theorem of finitely generated modules over a PID* : A finitely generated
   module over a PID is isomorphic to the product of a free module and a direct sum of some
   `R ⧸ R ∙ (p i ^ e i)` where the `p i ^ e i` are prime powers. -/
 theorem equiv_free_prod_directSum [h' : Module.Finite R M] :
@@ -273,7 +273,7 @@ theorem exists_ker_toSpanSingleton_eq_annihilator [Module.Finite R M] :
     fun _ ↦ mkQ _ 1), le_antisymm (fun x h ↦ ?_) fun x h ↦ mem_annihilator.mp h _⟩
   rw [mem_ker, toSpanSingleton_apply, ← map_smul,
     e.symm.map_eq_zero_iff, Prod.ext_iff, Finsupp.ext_iff, DFinsupp.ext_iff] at h
-  obtain _ | m := m
+  obtain - | m := m
   · rw [← mul_one x, ← smul_eq_mul, e.annihilator_eq, annihilator_prod]
     simp_rw [annihilator_eq_top_iff.mpr inferInstance, DirectSum, annihilator_dfinsupp,
       top_inf_eq, mem_iInf, Ideal.annihilator_quotient, ← Quotient.mk_eq_zero]

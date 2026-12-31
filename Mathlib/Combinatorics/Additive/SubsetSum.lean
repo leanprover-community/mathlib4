@@ -21,7 +21,7 @@ This file defines the subset sum of a finite subset of a commutative monoid.
 
 ## References
 
-* {cite "Nathanson1995"}[Melvyn B. Nathanson, _Inverse theorems for subset sums_]
+* {cite "Nathanson1995"}[M. B. Nathanson, _Inverse theorems for subset sums_]
 -/
 
 public section
@@ -58,7 +58,7 @@ lemma subsetSum_mono {B : Finset M} (hAB : A ⊆ B) : A.subsetSum ⊆ B.subsetSu
 lemma vadd_finset_subsetSum_subset_subsetSum_insert (a_notin_A : a ∉ A) :
     a +ᵥ A.subsetSum ⊆ (insert a A).subsetSum := by
   simp_rw [subset_iff, mem_vadd_finset, mem_subsetSum_iff]
-  rintro _ ⟨_, ⟨B, hB, rfl⟩, rfl⟩
+  rintro - ⟨-, ⟨B, hB, rfl⟩, rfl⟩
   exact ⟨insert a B, by aesop, by rw [sum_insert (fun h => a_notin_A (hB h))]; simp⟩
 
 variable [LinearOrder M] [IsOrderedCancelAddMonoid M]
@@ -103,7 +103,7 @@ theorem card_succ_choose_two_lt_card_subsetSum_of_pos (A_pos : ∀ x ∈ A, 0 < 
       mem_insert_self a A
 
 theorem card_choose_two_lt_card_subsetSum_of_nonneg (A_pos : ∀ x ∈ A, 0 ≤ x) :
-    (#A).choose 2 < #A.subsetSum := by
+    (#A).choose 2 < #A.subsetSum :=
   calc (#A).choose 2
     _ ≤ (#(A.erase 0) + 1).choose 2 := by grw [tsub_le_iff_right.1 card_sub_one_le_card_erase]
     _ < #(A.erase 0).subsetSum :=

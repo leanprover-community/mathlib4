@@ -17,9 +17,9 @@ primary value stems from their utility when constructing the classical Lie algeb
 
 ## Main definitions
 
-  * `lieEquivMatrix'`
-  * `Matrix.lieConj`
-  * `Matrix.reindexLieEquiv`
+* `lieEquivMatrix'`
+* `Matrix.lieConj`
+* `Matrix.reindexLieEquiv`
 
 ## Tags
 
@@ -31,8 +31,6 @@ lie algebra, matrix
 universe u v w w₁ w₂
 
 section Matrices
-
-open scoped Matrix
 
 variable {R : Type u} [CommRing R]
 variable {n : Type w} [DecidableEq n] [Fintype n]
@@ -100,7 +98,7 @@ instance : LieRingModule (Matrix n n R) (n → R) where
   bracket := mulVec
   add_lie := add_mulVec
   lie_add := mulVec_add
-  leibniz_lie x y v := by simp only [Ring.lie_def, mulVec_mulVec, sub_mulVec, sub_add_cancel]
+  leibniz_lie x y v := by simp [Ring.lie_def, sub_mulVec]
 
 instance : LieModule R (Matrix n n R) (n → R) where
   smul_lie := smul_mulVec

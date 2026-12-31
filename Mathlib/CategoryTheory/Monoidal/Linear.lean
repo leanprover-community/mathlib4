@@ -19,8 +19,6 @@ public section
 
 namespace CategoryTheory
 
-open CategoryTheory.Limits
-
 open CategoryTheory.MonoidalCategory
 
 variable (R : Type*) [Semiring R]

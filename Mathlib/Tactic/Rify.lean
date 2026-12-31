@@ -42,7 +42,6 @@ namespace Mathlib.Tactic.Rify
 open Lean
 open Lean.Meta
 open Lean.Parser.Tactic
-open Lean.Elab.Tactic
 
 /--
 `rify` rewrites the main goal by shifting propositions from `ℕ`, `ℤ`, `ℚ` or `ℝ≥0` to `ℝ`.

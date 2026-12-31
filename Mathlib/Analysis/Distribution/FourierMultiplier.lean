@@ -37,8 +37,6 @@ namespace SchwartzMap
 
 /-! ## Schwartz functions -/
 
-open scoped SchwartzMap
-
 variable [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [NormedSpace ℂ F] [NormedSpace 𝕜 F] [SMulCommClass ℂ 𝕜 F]
@@ -123,14 +121,14 @@ theorem fourierMultiplierCLM_comm {g₁ g₂ : E → 𝕜} (hg₁ : g₁.HasTemp
   rw [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂,
     fourierMultiplierCLM_fourierMultiplierCLM_apply hg₂ hg₁, mul_comm]
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 theorem lineDeriv_eq_fourierMultiplierCLM (m : E) (f : 𝓢(E, F)) :
     ∂_{m} f = (2 * π * Complex.I) • fourierMultiplierCLM F (inner ℝ · m) f := by
   rw [fourierMultiplierCLM_apply, ← FourierTransform.fourierInv_smul, ← fourier_lineDerivOp_eq,
     FourierTransform.fourierInv_fourier_eq]
 
-open Laplacian
+open scoped Laplacian
 
 theorem laplacian_eq_fourierMultiplierCLM (f : 𝓢(E, F)) :
     Δ f = -(2 * π) ^ 2 • fourierMultiplierCLM F (‖·‖ ^ 2) f := by
@@ -251,14 +249,14 @@ theorem fourierMultiplierCLM_toTemperedDistributionCLM_eq {g : E → ℂ}
 
 end embedding
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 theorem lineDeriv_eq_fourierMultiplierCLM (m : E) (f : 𝓢'(E, F)) :
     ∂_{m} f = (2 * π * Complex.I) • fourierMultiplierCLM F (inner ℝ · m) f := by
   rw [fourierMultiplierCLM_apply, ← FourierTransform.fourierInv_smul, ← fourier_lineDerivOp_eq,
     FourierTransform.fourierInv_fourier_eq]
 
-open Laplacian
+open scoped Laplacian
 
 theorem laplacian_eq_fourierMultiplierCLM (f : 𝓢'(E, F)) :
     Δ f = -(2 * π) ^ 2 • fourierMultiplierCLM F (fun x ↦ Complex.ofReal (‖x‖ ^ 2)) f := by

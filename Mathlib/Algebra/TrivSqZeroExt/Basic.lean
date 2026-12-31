@@ -755,7 +755,7 @@ def invertibleEquivInvertibleFst (x : tsze R M) : Invertible x ≃ Invertible x.
 
 /-- When lowered to a prop, `Matrix.invertibleEquivInvertibleFst` forms an `iff`. -/
 theorem isUnit_iff_isUnit_fst {x : tsze R M} : IsUnit x ↔ IsUnit x.fst := by
-  simp only [← nonempty_invertible_iff_isUnit, (invertibleEquivInvertibleFst x).nonempty_congr]
+  simp [← nonempty_invertible_iff_isUnit, (invertibleEquivInvertibleFst x).nonempty_congr]
 
 @[simp]
 theorem isUnit_inl_iff {r : R} : IsUnit (inl r : tsze R M) ↔ IsUnit r := by
@@ -892,7 +892,7 @@ def fstHom : tsze R M →ₐ[S] R where
 /-- `R'` as an algebra over `TrivSqZeroExt R' M`. Not an instance since it creates a different
 `Algebra (TrivSqZeroExt R' M) (TrivSqZeroExt R' M)` instance from `TrivSqZeroExt.algebra'`. -/
 abbrev algebraBase : Algebra (tsze R' M) R' where
-  algebraMap := (fstHom R' R' M).toRingHom
+  algebraMap := fstHom R' R' M
   smul x r := x.fst * r
   commutes' _ _ := mul_comm ..
   smul_def' _ _ := rfl
@@ -1023,7 +1023,7 @@ theorem range_liftAux (f : R →ₐ[S] A) (g : M →ₗ[S] A)
     (hgf : ∀ r x, g (x <• r) = g x * f r) :
     (lift f g hg hfg hgf).range = f.range ⊔ Algebra.adjoin S (Set.range g) := by
   simp_rw [← Algebra.map_top, ← range_inlAlgHom_sup_adjoin_range_inr, Algebra.map_sup,
-    AlgHom.map_adjoin, ← AlgHom.range_comp, lift_comp_inlHom, ← Set.range_comp, Function.comp_def,
+    Algebra.map_adjoin, ← AlgHom.range_comp, lift_comp_inlHom, ← Set.range_comp, Function.comp_def,
     lift_apply_inr, Algebra.map_top]
 
 /--
@@ -1115,12 +1115,12 @@ theorem sndHom_comp_map (f : M →ₗ[R'] N) :
 @[simp]
 theorem map_id : map (LinearMap.id : M →ₗ[R'] M) = AlgHom.id R' _ := by
   apply algHom_ext
-  simp only [map_inr, LinearMap.id_coe, id_eq, AlgHom.coe_id, forall_const]
+  simp
 
 theorem map_comp_map (f : M →ₗ[R'] N) (g : N →ₗ[R'] P) :
     map (g.comp f) = (map g).comp (map f) := by
   apply algHom_ext
-  simp only [map_inr, LinearMap.coe_comp, Function.comp_apply, AlgHom.coe_comp, forall_const]
+  simp
 
 end map
 

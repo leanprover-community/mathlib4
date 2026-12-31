@@ -29,7 +29,7 @@ universe u v w u₁
 
 variable {R : Type u} {A : Type v} {B : Type w} {C : Type u₁}
 
-open TensorProduct Coalgebra Bialgebra Function
+open Function
 
 /-- An equivalence of bialgebras is an invertible bialgebra homomorphism.
 
@@ -351,5 +351,15 @@ lemma coe_ofBijective (f : A →ₐc[R] B) (hf : Bijective f) : (ofBijective f h
 @[simp]
 lemma toEquiv_ofBijective (f : A →ₐc[R] B) (hf) : (ofBijective f hf).toEquiv = .ofBijective f hf :=
   rfl
+
+variable (R A B) in
+/-- Over the trivial ring, any two bialgebras are isomorphic. -/
+noncomputable def ofSubsingletonRing [Subsingleton R] : A ≃ₐc[R] B :=
+  haveI : Subsingleton A := (algebraMap R A).codomain_trivial
+  haveI : Subsingleton B := (algebraMap R B).codomain_trivial
+  (ofBijective (Bialgebra.counitBialgHom R A)
+    ⟨injective_of_subsingleton _, surjective_to_subsingleton _⟩).trans
+      (ofBijective (Bialgebra.counitBialgHom R B)
+        ⟨injective_of_subsingleton _, surjective_to_subsingleton _⟩).symm
 
 end BialgEquiv

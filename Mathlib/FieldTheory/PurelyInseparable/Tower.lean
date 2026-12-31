@@ -224,7 +224,6 @@ theorem IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInsepara
     exact adjoin.mono _ _ _ Set.subset_union_right
   let i : M →+* L := Subsemiring.inclusion hi
   let : Algebra M L := i.toAlgebra
-  let : SMul M L := Algebra.toSMul
   have : IsScalarTower F M L := IsScalarTower.of_algebraMap_eq (congrFun rfl)
   have : IsPurelyInseparable M L := by
     change IsPurelyInseparable M (extendScalars hi)
@@ -268,7 +267,6 @@ theorem minpoly.map_eq_of_isSeparable_of_isPurelyInseparable (x : K)
   have hsep' := IsSeparable.tower_top E hsep
   have := (isSeparable_adjoin_simple_iff_isSeparable _ _).2 hsep
   have := (isSeparable_adjoin_simple_iff_isSeparable _ _).2 hsep'
-  have := Algebra.IsSeparable.isAlgebraic F F⟮x⟯
   rw [Polynomial.natDegree_map, ← adjoin.finrank hi, ← adjoin.finrank hi',
     ← finSepDegree_eq_finrank_of_isSeparable F _, ← finSepDegree_eq_finrank_of_isSeparable E _,
     finSepDegree_eq, finSepDegree_eq,

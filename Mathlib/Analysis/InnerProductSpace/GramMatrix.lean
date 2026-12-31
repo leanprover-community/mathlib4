@@ -28,7 +28,7 @@ Results require `RCLike 𝕜`.
 
 @[expose] public section
 
-open RCLike Real Matrix
+open RCLike
 
 open scoped InnerProductSpace ComplexOrder ComplexConjugate
 

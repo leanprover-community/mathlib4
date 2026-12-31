@@ -26,8 +26,6 @@ and the unitality conditions are equalities of natural transformations between f
 
 namespace CategoryTheory.MonoidalCategory
 
-open CategoryTheory.Functor
-
 namespace ofBifunctor
 
 variable {C : Type*} [Category* C] (tensor : C ⥤ C ⥤ C)

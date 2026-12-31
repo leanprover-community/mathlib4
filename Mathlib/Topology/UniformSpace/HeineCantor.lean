@@ -15,7 +15,7 @@ import Mathlib.Topology.UniformSpace.Compact
 
 ## Main statement
 
-* **Heine-Cantor** theorem: continuous functions on compact uniform spaces with values in uniform
+* *Heine-Cantor* theorem: continuous functions on compact uniform spaces with values in uniform
   spaces are automatically uniformly continuous. There are several variations, the main one is
   `CompactSpace.uniformContinuous_of_continuous`.
 
@@ -26,7 +26,7 @@ uniform space, uniform continuity, compact space
 
 public section
 
-open Filter UniformSpace Set
+open Filter Set
 
 open scoped Uniformity Topology
 

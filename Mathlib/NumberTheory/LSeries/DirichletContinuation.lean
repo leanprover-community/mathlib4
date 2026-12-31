@@ -36,7 +36,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
   character modulo 1.
 * `differentiable_completedLFunction`: if `χ` is nontrivial then `completedLFunction χ s` is
   differentiable everywhere.
-* `IsPrimitive.completedLFunction_one_sub`: the **functional equation** for Dirichlet L-functions,
+* `IsPrimitive.completedLFunction_one_sub`: the *functional equation* for Dirichlet L-functions,
   showing that if `χ` is primitive modulo `N`, then
   `completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
 -/
@@ -45,7 +45,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
 
 open Complex Finset ZMod Filter
 
-open scoped Real Topology
+open scoped Topology
 
 namespace DirichletCharacter
 
@@ -289,7 +289,7 @@ lemma rootNumber_modOne (χ : DirichletCharacter ℂ 1) : rootNumber χ = 1 := b
 
 namespace IsPrimitive
 
-/-- **Functional equation** for primitive Dirichlet L-functions. -/
+/-- *Functional equation* for primitive Dirichlet L-functions. -/
 theorem completedLFunction_one_sub {χ : DirichletCharacter ℂ N} (hχ : IsPrimitive χ) (s : ℂ) :
     completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s := by
   classical
@@ -334,8 +334,6 @@ the zeros of `L χ` when `χ` is nontrivial.
 -/
 
 namespace DirichletCharacter
-
-open Complex
 
 section trivial
 

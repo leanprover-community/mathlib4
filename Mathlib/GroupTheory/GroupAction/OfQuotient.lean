@@ -73,8 +73,6 @@ instance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H A) where
   smul_mul g a b := g.induction_on fun g ↦ Subtype.ext (smul_mul g a.val b.val)
   smul_one g := g.induction_on fun g ↦ Subtype.ext (smul_one g)
 
-open scoped FixedPoints
-
 variable {α : Type*} [Group α] [MulDistribMulAction G α]
 
 instance : MulDistribMulAction (G ⧸ H) (FixedPoints.subgroup H α) :=

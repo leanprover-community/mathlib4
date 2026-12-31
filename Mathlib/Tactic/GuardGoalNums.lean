@@ -17,7 +17,7 @@ A tactic stub file for the `guard_goal_nums` tactic.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Elab Tactic
 
 /-- `guard_goal_nums n` succeeds if there are exactly `n` goals and fails otherwise. -/
 elab (name := guardGoalNums) "guard_goal_nums " n:num : tactic => do
