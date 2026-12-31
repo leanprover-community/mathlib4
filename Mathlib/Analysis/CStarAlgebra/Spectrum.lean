@@ -75,28 +75,28 @@ variable {A : Type*} [CStarAlgebra A]
   `SpectrumRestricts.real_iff`" (since := "2026-12-30")]
 theorem IsSelfAdjoint.mem_spectrum_eq_re {a : A} (ha : IsSelfAdjoint a) {z : ℂ}
     (hz : z ∈ spectrum ℂ a) : z = z.re :=
-  SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cstarRing z hz
+  SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cStarRing z hz
 
 /-- Any element of the spectrum of a selfadjoint is real. -/
 @[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
   `SpectrumRestricts.real_iff`" (since := "2026-12-30")]
 theorem selfAdjoint.mem_spectrum_eq_re (a : selfAdjoint A) {z : ℂ}
     (hz : z ∈ spectrum ℂ (a : A)) : z = z.re :=
-  SpectrumRestricts.real_iff.mp a.prop.spectrumRestricts_of_cstarRing z hz
+  SpectrumRestricts.real_iff.mp a.prop.spectrumRestricts_of_cStarRing z hz
 
 /-- Any element of the spectrum of a selfadjoint is real. -/
 @[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
   `SpectrumRestricts.real_iff`" (since := "2026-12-30")]
 theorem IsSelfAdjoint.im_eq_zero_of_mem_spectrum {a : A} (ha : IsSelfAdjoint a)
     {z : ℂ} (hz : z ∈ spectrum ℂ a) : z.im = 0 := by
-  rw [SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cstarRing z hz, ofReal_im]
+  rw [SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cStarRing z hz, ofReal_im]
 
 /-- The spectrum of a selfadjoint is real -/
 @[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
   `SpectrumRestricts.algebraMap_image`" (since := "2026-12-30")]
 theorem IsSelfAdjoint.val_re_map_spectrum {a : A} (ha : IsSelfAdjoint a) :
     spectrum ℂ a = ((↑) ∘ re '' spectrum ℂ a : Set ℂ) := by
-  have h := ha.spectrumRestricts_of_cstarRing
+  have h := ha.spectrumRestricts_of_cStarRing
   rw [Set.image_comp]
   exact (congr(_ '' $h.image).trans h.algebraMap_image).symm
 
@@ -207,7 +207,7 @@ noncomputable instance (priority := 100) Complex.instStarHomClass : StarHomClass
       rw [← realPart_add_I_smul_imaginaryPart a]
       simp only [map_add, map_smul, star_add, star_smul, hsa, selfAdjoint.star_val_eq]
     intro s
-    rw [SpectrumRestricts.real_iff.mp s.property.spectrumRestricts_of_cstarRing _
+    rw [SpectrumRestricts.real_iff.mp s.property.spectrumRestricts_of_cStarRing _
       (AlgHom.apply_mem_spectrum φ (s : A))]
     simp
 

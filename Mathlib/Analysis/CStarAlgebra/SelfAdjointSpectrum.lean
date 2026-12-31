@@ -26,7 +26,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
   its norm.
 * `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
   the square of the norm of `a`.
-* `IsSelfAdjoint.spectrumRestricts_of_cstarRing`: The spectrum of a selfadjoint element is real.
+* `IsSelfAdjoint.spectrumRestricts_of_cStarRing`: The spectrum of a selfadjoint element is real.
 -/
 
 public section
@@ -136,7 +136,7 @@ variable [StarModule ℂ A]
 
 This version assumes the algebra is a Banach ⋆-algebra with the C⋆-property, as opposed to
 `IsSelfAdjoint.spectrumRestricts` which assumes it possesses a continuous functional calculus. -/
-theorem IsSelfAdjoint.spectrumRestricts_of_cstarRing {a : A} (ha : IsSelfAdjoint a) :
+theorem IsSelfAdjoint.spectrumRestricts_of_cStarRing {a : A} (ha : IsSelfAdjoint a) :
     SpectrumRestricts a reCLM := by
   refine SpectrumRestricts.real_iff.mpr fun z hz ↦ ?_
   let +nondep : NormedAlgebra ℚ A := .restrictScalars ℚ ℂ A
@@ -164,7 +164,7 @@ lemma IsSelfAdjoint.isConnected_spectrum_compl {a : A} (ha : IsSelfAdjoint a) :
   case' lower => apply Complex.isConnected_of_lowerHalfPlane ?_ Set.inter_subset_right
   all_goals
     refine Set.subset_inter (fun z hz hz' ↦ ?_) (fun _ ↦ by simpa using le_of_lt)
-    rw [Set.mem_ofPred_eq, SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cstarRing z hz',
+    rw [Set.mem_ofPred_eq, SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cStarRing z hz',
       ofReal_im] at hz
     simp_all
 
@@ -175,7 +175,7 @@ lemma SpectrumRestricts.nnReal_iff_nnNorm {a : A} {t : ℝ≥0} (ha : IsSelfAdjo
     ← SpectrumRestricts.spectralRadius_eq (f := Complex.reCLM)] at ht ⊢
   · exact SpectrumRestricts.nnReal_iff_spectralRadius_le ht
   all_goals
-    first | assumption | exact IsSelfAdjoint.spectrumRestricts_of_cstarRing ‹_›
+    first | assumption | exact IsSelfAdjoint.spectrumRestricts_of_cStarRing ‹_›
 
 @[deprecated (since := "2026-10-31")]
 alias SpectrumRestricts.nnreal_iff_nnnorm := SpectrumRestricts.nnReal_iff_nnNorm
@@ -196,7 +196,7 @@ lemma SpectrumRestricts.eq_zero_of_neg {a : A} (ha : IsSelfAdjoint a)
     a = 0 := by
   rw [SpectrumRestricts.nnreal_iff] at ha₁ ha₂
   suffices spectralRadius ℝ a = 0 by
-    simpa [ha.spectrumRestricts_of_cstarRing.spectralRadius_eq, ha.spectralRadius_eq_nnNorm]
+    simpa [ha.spectrumRestricts_of_cStarRing.spectralRadius_eq, ha.spectralRadius_eq_nnNorm]
       using this
   simp only [spectralRadius, ENNReal.iSup_eq_zero]
   intro x hx
@@ -210,7 +210,7 @@ lemma IsSelfAdjoint.sq_spectrumRestricts {a : A} (ha : IsSelfAdjoint a) :
   rw [SpectrumRestricts.nnreal_iff]
   intro x hx
   obtain ⟨z, hz, h⟩ := spectrum.map_pow_of_pos (𝕜 := ℂ) a two_pos ▸ spectrum.algebraMap_mem ℂ hx
-  rw [SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cstarRing z hz] at h
+  rw [SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cStarRing z hz] at h
   exact (sq_nonneg z.re).trans_eq (ofReal_injective (by simpa using h))
 
 lemma SpectrumRestricts.smul_of_nonneg {A : Type*} [Ring A] [Algebra ℝ A] {a : A}
