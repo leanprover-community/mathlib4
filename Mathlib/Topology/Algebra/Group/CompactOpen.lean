@@ -67,7 +67,7 @@ theorem isClosedEmbedding_toContinuousMap [ContinuousMul B] [T2Space B] :
     exact isClosed_eq (continuous_eval_const (x * y)) <|
       .mul (continuous_eval_const x) (continuous_eval_const y)
 
-variable {A B C D E}
+variable {A B C E}
 
 @[to_additive]
 instance [T2Space B] : T2Space (ContinuousMonoidHom A B) :=

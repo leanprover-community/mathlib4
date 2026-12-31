@@ -26,7 +26,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 namespace FreeGroup
 
 variable {α : Type*}
-variable {L L₁ L₂ L₃ L₄ : List (α × Bool)}
+variable {L L₁ L₂ L₃ : List (α × Bool)}
 
 section Reduce
 

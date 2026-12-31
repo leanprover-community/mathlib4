@@ -501,7 +501,6 @@ end SubalgebraClass
 namespace Submodule
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-variable (p : Submodule R A)
 
 /-- A submodule containing `1` and closed under multiplication is a subalgebra. -/
 @[simps coe toSubsemiring]
@@ -1045,8 +1044,6 @@ def subalgebraOfSubring (S : Subring R) : Subalgebra ℤ R :=
         show ((-i - 1 : ℤ) : R) ∈ S by
           rw [Int.cast_sub, Int.cast_one]
           exact S.sub_mem ih S.one_mem }
-
-variable {S : Type*} [Semiring S]
 
 @[simp]
 theorem mem_subalgebraOfSubring {x : R} {S : Subring R} : x ∈ subalgebraOfSubring S ↔ x ∈ S :=

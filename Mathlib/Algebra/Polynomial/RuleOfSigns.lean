@@ -104,7 +104,7 @@ end Semiring
 
 section OrderedRing
 
-variable {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R] (P : Polynomial R) {x : R}
+variable {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R] (P : Polynomial R)
 
 /-- The number of sign changes does not change if we negate. -/
 @[simp]

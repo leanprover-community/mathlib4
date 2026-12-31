@@ -112,7 +112,7 @@ theorem card_Iio_finset : (Iio s).card = 2 ^ s.card - 1 := by
 
 end Decidable
 
-variable [Preorder β] {s t : Finset α} {f : Finset α → β}
+variable [Preorder β] {f : Finset α → β}
 
 section Cons
 

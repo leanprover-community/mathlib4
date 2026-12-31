@@ -28,8 +28,6 @@ variable {I : Type u}
 -- The indexing type
 variable {f : I → Type v}
 
-variable (i : I)
-
 instance leftDistribClass [∀ i, Mul (f i)] [∀ i, Add (f i)] [∀ i, LeftDistribClass (f i)] :
     LeftDistribClass (∀ i : I, f i) where
   left_distrib _ _ _ := funext fun _ ↦ left_distrib _ _ _

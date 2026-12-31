@@ -23,7 +23,7 @@ variable {k G H : Type*}
 
 section lift
 
-variable [CommSemiring k] [Monoid G] [Monoid H]
+variable [CommSemiring k] [Monoid G]
 variable {A B : Type*} [Semiring A] [Algebra k A] [Semiring B] [Algebra k B]
 
 /-- `liftNCRingHom` as an `AlgHom`, for when `f` is an `AlgHom` -/

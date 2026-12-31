@@ -292,7 +292,7 @@ section SMul
 
 variable [SMul R M]
 variable (p : SubMulAction R M)
-variable {r : R} {x : M}
+variable {x : M}
 
 @[to_additive]
 theorem smul_mem (r : R) (h : x ∈ p) : r • x ∈ p :=

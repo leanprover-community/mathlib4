@@ -1141,7 +1141,7 @@ end InsertNth
 
 section Find
 
-variable {p q : Fin n → Prop} [DecidablePred p] [DecidablePred q] {i j : Fin n}
+variable {p q : Fin n → Prop} [DecidablePred p] [DecidablePred q] {i : Fin n}
 
 private def findX {n : ℕ} (p : Fin n → Prop) [DecidablePred p] (h : ∃ k, p k) :
     { i : Fin n // p i ∧ ∀ j < i, ¬ p j } := go n (by grind) where

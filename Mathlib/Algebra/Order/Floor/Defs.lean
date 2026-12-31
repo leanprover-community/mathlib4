@@ -48,7 +48,7 @@ rounding, floor, ceil
 
 assert_not_exists Finset
 
-variable {α β : Type*}
+variable {α : Type*}
 
 /-! ### Floor semiring -/
 

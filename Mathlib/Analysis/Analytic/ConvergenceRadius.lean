@@ -44,7 +44,7 @@ build the general theory. We do not define it here.
 
 noncomputable section
 
-variable {𝕜 𝕜' E F G : Type*}
+variable {𝕜 E F G : Type*}
 
 open Filter ENNReal Set Asymptotics
 open scoped NNReal

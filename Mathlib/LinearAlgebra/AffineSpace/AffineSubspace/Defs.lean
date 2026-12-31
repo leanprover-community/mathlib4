@@ -661,7 +661,7 @@ theorem _root_.affineSpan_le {s : Set P} {Q : AffineSubspace k P} :
     affineSpan k s ≤ Q ↔ s ⊆ (Q : Set P) :=
   (AffineSubspace.gi k V P).gc _ _
 
-variable (k V) {p₁ p₂ : P}
+variable (k V)
 
 /-- The span of a union of sets is the sup of their spans. -/
 theorem span_union (s t : Set P) : affineSpan k (s ∪ t) = affineSpan k s ⊔ affineSpan k t :=

@@ -657,7 +657,7 @@ namespace Submodule
 
 open Module
 
-variable {R M A}
+variable {R A}
 
 section Semiring
 

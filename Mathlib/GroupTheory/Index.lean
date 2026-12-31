@@ -884,7 +884,7 @@ lemma index_strictAnti (h : H < K) [H.FiniteIndex] : K.index < H.index := by
   rw [← relIndex_mul_index h.le, Ne, eq_comm, mul_eq_right₀ h0, relIndex_eq_one]
   exact h.not_ge
 
-variable (H K)
+variable (H)
 
 @[to_additive]
 instance finiteIndex_ker {G' : Type*} [Group G'] (f : G →* G') [Finite f.range] :

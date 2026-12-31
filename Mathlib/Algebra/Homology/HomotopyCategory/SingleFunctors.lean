@@ -94,7 +94,7 @@ end CochainComplex
 section
 
 variable {C} {D : Type u'} [Category.{v'} D] [Abelian D]
-variable (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
+variable (F : C ⥤ D) [F.Additive]
 
 /-- `CochainComplex.singleFunctor` commutes with `F` and `F.mapHomologicalComplex`. -/
 noncomputable def CategoryTheory.Functor.mapCochainComplexSingleFunctor (n : ℤ) :

@@ -131,8 +131,6 @@ end Succ
 
 section SuccAbove
 
-variable {p : Fin (n + 1)}
-
 /-- `Fin.succAbove p` as an `Embedding`. -/
 @[simps!]
 def succAboveEmb (p : Fin (n + 1)) : Fin n ↪ Fin (n + 1) := ⟨p.succAbove, succAbove_right_injective⟩

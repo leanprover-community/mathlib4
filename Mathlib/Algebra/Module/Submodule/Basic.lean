@@ -65,7 +65,6 @@ variable [Semiring R] [AddCommMonoid M]
 -- rather than via typeclass resolution.
 variable {module_M : Module R M}
 variable {p : Submodule R M}
-variable {r : R}
 variable (p)
 
 protected theorem sum_mem {t : Finset ι} {f : ι → M} : (∀ c ∈ t, f c ∈ p) → (∑ i ∈ t, f i) ∈ p :=

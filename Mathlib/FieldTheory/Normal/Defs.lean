@@ -114,7 +114,7 @@ theorem restrictScalars_normal {E : IntermediateField K L} :
 
 end IntermediateField
 
-variable {F} {K}
+variable {F}
 variable {K₁ K₂ K₃ : Type*} [Field K₁] [Field K₂] [Field K₃] [Algebra F K₁]
   [Algebra F K₂] [Algebra F K₃] (ϕ : K₁ →ₐ[F] K₂) (χ : K₁ ≃ₐ[F] K₂) (ψ : K₂ →ₐ[F] K₃)
   (ω : K₂ ≃ₐ[F] K₃)

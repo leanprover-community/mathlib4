@@ -28,7 +28,7 @@ import Mathlib.Combinatorics.SimpleGraph.Metric
 
 namespace SimpleGraph
 
-variable {V : Type*} {G G' : SimpleGraph V} {u x w : V}
+variable {V : Type*} {G G' : SimpleGraph V}
 
 /-- A set certifying non-existence of a perfect matching -/
 def IsTutteViolator (G : SimpleGraph V) (u : Set V) : Prop :=

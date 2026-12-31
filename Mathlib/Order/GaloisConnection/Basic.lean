@@ -43,7 +43,7 @@ open Function OrderDual Set
 
 universe u v w x
 
-variable {α β γ δ : Type*} {ι : Sort*} {κ : ι → Sort*} {a₁ a₂ : α} {b₁ b₂ : β}
+variable {α β γ δ : Type*} {ι : Sort*} {κ : ι → Sort*} {a₁ a₂ : α}
 
 namespace GaloisConnection
 
@@ -138,7 +138,7 @@ section image2
 section LUB_GLB
 
 variable [Preorder α] [Preorder β] [Preorder γ] {s : Set α}
-  {t : Set β} {l u : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
+  {t : Set β} {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
   {a₀ : α} {b₀ : β}
 
 @[to_dual]
@@ -176,7 +176,7 @@ end LUB_GLB
 section CompleteLattice
 
 variable [CompleteLattice α] [CompleteLattice β] [CompleteLattice γ] {s : Set α}
-  {t : Set β} {l u : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
+  {t : Set β} {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
 
 @[to_dual]
 theorem sSup_image2_eq_sSup_sSup (h₁ : ∀ b, GaloisConnection (swap l b) (u₁ b))

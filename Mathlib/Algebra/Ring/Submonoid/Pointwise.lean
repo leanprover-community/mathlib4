@@ -43,7 +43,7 @@ due to the lack of a suitable typeclass (unless one goes all the way to `Module`
 open Set
 open scoped Pointwise
 
-variable {M R A : Type*}
+variable {R A : Type*}
 
 namespace AddSubmonoid
 section AddMonoidWithOne

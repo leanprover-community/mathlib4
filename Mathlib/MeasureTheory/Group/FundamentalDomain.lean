@@ -132,7 +132,7 @@ theorem iUnion_smul_ae_eq (h : IsFundamentalDomain G s μ) : ⋃ g : G, g • s 
     mem_iUnion.2 ⟨g⁻¹, _, hg, inv_smul_smul _ _⟩
 
 @[to_additive]
-theorem measure_ne_zero [Countable G] [SMulInvariantMeasure G α μ]
+theorem measure_ne_zero [Countable G] [MeasurableConstSMul G α] [SMulInvariantMeasure G α μ]
     (hμ : μ ≠ 0) (h : IsFundamentalDomain G s μ) : μ s ≠ 0 := by
   have hc := measure_univ_pos.mpr hμ
   contrapose! hc
@@ -604,14 +604,12 @@ end IsFundamentalDomain
 
 section FundamentalDomainMeasure
 
-variable (G) [Group G] [MulAction G α] [MeasurableSpace α]
+variable [Group G] [MulAction G α] [MeasurableSpace α]
   (μ : Measure α)
 
 local notation "α_mod_G" => MulAction.orbitRel G α
 
 local notation "π" => @Quotient.mk _ α_mod_G
-
-variable {G}
 
 @[to_additive addMeasure_map_restrict_apply]
 lemma measure_map_restrict_apply (s : Set α) {U : Set (Quotient α_mod_G)}

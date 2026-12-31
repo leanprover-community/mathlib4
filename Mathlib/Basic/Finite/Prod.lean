@@ -205,8 +205,6 @@ theorem finite_image_fst_and_snd_iff {s : Set (α × β)} :
 
 /-! ## Infinite sets -/
 
-variable {s t : Set α}
-
 section Image2
 
 variable {f : α → β → γ} {s : Set α} {t : Set β} {a : α} {b : β}

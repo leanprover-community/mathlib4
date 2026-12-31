@@ -113,8 +113,6 @@ theorem bind₂_X_right (f : R →+* MvPolynomial σ S) (i : σ) : bind₂ f (X 
 @[deprecated aeval_X_left +typeChanged (since := "2026-09-02")]
 theorem bind₁_X_left : bind₁ (X : σ → MvPolynomial σ R) = AlgHom.id R _ := aeval_X_left
 
-variable (f : σ → MvPolynomial τ R)
-
 @[deprecated aeval_C +typeChanged (since := "2026-09-02")]
 theorem bind₁_C_right (f : σ → MvPolynomial τ R) (x) : bind₁ f (C x) = C x := algHom_C _ _
 

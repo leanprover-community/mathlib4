@@ -482,7 +482,7 @@ end CompleteLinearOrder
 
 section DedekindMacNeille
 
-variable {E F Z γ : Type*} [LinearOrder Z]
+variable {E F Z : Type*} [LinearOrder Z]
 
 variable {X : Set E} {Y : Set F} {f : E → F → Z}
 variable [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
