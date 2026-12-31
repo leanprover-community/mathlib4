@@ -33,6 +33,9 @@ bounds. Norms are the `L∞` operator norm, from `Matrix.Norms.Operator`.
   `Matrix.gelfandRadius_le_one_of_mem_colStochastic`: a row- or column-stochastic matrix has
   Gelfand radius at most `1`. For a real matrix, this bounds the moduli of all its complex
   eigenvalues, whereas `spectralRadius ℝ` only sees the real ones.
+* `Matrix.gelfandRadius_eq_one_of_mem_rowStochastic`,
+  `Matrix.gelfandRadius_eq_one_of_mem_colStochastic`: a nonempty row- or column-stochastic matrix
+  has Gelfand radius `1`.
 -/
 
 @[expose] public section
@@ -78,6 +81,16 @@ theorem gelfandRadius_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜
 theorem gelfandRadius_le_one_of_mem_colStochastic (hA : A ∈ colStochastic 𝕜 n) :
     gelfandRadius A ≤ 1 := by
   simpa using gelfandRadius_le_one_of_mem_rowStochastic
+    (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA)
+
+theorem gelfandRadius_eq_one_of_mem_rowStochastic [Nonempty n] (hA : A ∈ rowStochastic 𝕜 n) :
+    gelfandRadius A = 1 :=
+  (gelfandRadius_eq_of_norm_pow_eq (b := (1 : Matrix n n 𝕜)) fun k ↦ by
+    simp [linfty_opNorm_eq_one_of_mem_rowStochastic (pow_mem hA k)]).trans gelfandRadius_one
+
+theorem gelfandRadius_eq_one_of_mem_colStochastic [Nonempty n] (hA : A ∈ colStochastic 𝕜 n) :
+    gelfandRadius A = 1 := by
+  simpa using gelfandRadius_eq_one_of_mem_rowStochastic
     (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA)
 
 end Matrix
