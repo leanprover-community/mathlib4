@@ -397,7 +397,7 @@ lemma fromPreimage_ι (A : X.Subcomplex) (p : Y ⟶ X) :
 /-- If `A : X.Subcomplex` and `B : Y.Subcomplex` correspond
 via an isomorphism `e : X ≅ Y` (i.e. `B.preimage e.hom = A`),
 then `e` induces an isomorphism of arrows `Arrow.mk A.ι ≅ Arrow.mk B.ι`. -/
-@[simps! hom_left hom_right hom_right inv_right]
+@[simps! hom_left hom_right inv_left inv_right]
 def congrArrowι (e : X ≅ Y) {A : X.Subcomplex} {B : Y.Subcomplex}
     (h : B.preimage e.hom = A) :
     Arrow.mk A.ι ≅ Arrow.mk B.ι :=
