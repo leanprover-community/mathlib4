@@ -2926,8 +2926,10 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAt
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtCoyoneda
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseIff
+public import Mathlib.CategoryTheory.Functor.KanExtension.Opposites
 public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Functor.KanExtension.PreservesColimits
 public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 public import Mathlib.CategoryTheory.Functor.KanExtension.StrongGenerator
 public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
@@ -3083,6 +3085,7 @@ public import Mathlib.CategoryTheory.Limits.Indization.IndObject
 public import Mathlib.CategoryTheory.Limits.Indization.LocallySmall
 public import Mathlib.CategoryTheory.Limits.Indization.ParallelPair
 public import Mathlib.CategoryTheory.Limits.Indization.Products
+public import Mathlib.CategoryTheory.Limits.Indization.UniversalProperty
 public import Mathlib.CategoryTheory.Limits.IsConnected
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import Mathlib.CategoryTheory.Limits.Lattice

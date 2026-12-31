@@ -123,6 +123,14 @@ noncomputable def Ind.yonedaCompInclusion : Ind.yoneda ⋙ Ind.inclusion C ≅ C
   isoWhiskerLeft (ObjectProperty.lift _ _ _)
     (isoWhiskerRight (Ind.equivalence C).counitIso (ObjectProperty.ι _))
 
+/-- The equivalence between the categories of costructured arrows `Ind.yoneda.obj Y ⟶ X` in `Ind C`
+and `yoneda.obj Y ⟶ (Ind.inclusion C).obj X` in `Cᵒᵖ ⥤ Type v`. -/
+@[simps! functor]
+noncomputable def Ind.costructuredArrowEquivalence (X : Ind C) :
+    CostructuredArrow Ind.yoneda X ≌ CostructuredArrow yoneda ((Ind.inclusion C).obj X) :=
+  (CostructuredArrow.post Ind.yoneda (Ind.inclusion C) X).asEquivalence.trans
+    (CostructuredArrow.mapNatIso yonedaCompInclusion)
+
 noncomputable instance {J : Type v} [SmallCategory J] [IsFiltered J] :
     ObjectProperty.IsClosedUnderColimitsOfShape (IsIndObject (C := C)) J :=
   .mk' (by
@@ -203,13 +211,25 @@ noncomputable def Ind.colimitPresentationCompYoneda (X : Ind C) :
 instance : RepresentablyCoflat (Ind.yoneda (C := C)) := by
   refine ⟨fun X => ?_⟩
   suffices IsFiltered (CostructuredArrow yoneda ((Ind.inclusion C).obj X)) from
-    IsFiltered.of_equivalence
-      ((CostructuredArrow.post Ind.yoneda (Ind.inclusion C) X).asEquivalence.trans
-      (CostructuredArrow.mapNatIso Ind.yonedaCompInclusion)).symm
+    IsFiltered.of_equivalence (Ind.costructuredArrowEquivalence X).symm
   exact ((isIndObject_iff _).1 (Ind.isIndObject_inclusion_obj X)).1
 
 noncomputable instance : PreservesFiniteColimits (Ind.yoneda (C := C)) :=
   preservesFiniteColimits_of_coflat _
+
+/-- For `X : C`, the functor `Hom(Ind.yoneda.obj X, -)` on `Ind C` is evaluation at `X`. -/
+noncomputable def Ind.coyonedaObjYonedaObjIso (X : C) :
+    coyoneda.obj (.op (Ind.yoneda.obj X)) ≅ Ind.inclusion C ⋙ (evaluation _ _).obj (.op X) :=
+  NatIso.ofComponents
+    (fun Y ↦ (Ind.inclusion.fullyFaithful.homEquiv.trans
+      (((Ind.yonedaCompInclusion.app X).homCongr (.refl _)).trans yonedaEquiv)).toIso)
+    fun f ↦ by
+      ext g
+      simp [yonedaEquiv, FullyFaithful.homEquiv]
+
+instance (X : C) :
+    PreservesFilteredColimitsOfSize.{v, v} (coyoneda.obj (.op (Ind.yoneda.obj X))) :=
+  ⟨fun _ _ _ ↦ preservesColimitsOfShape_of_natIso (Ind.coyonedaObjYonedaObjIso X).symm⟩
 
 /-- This is the functor `(I ⥤ C) ⥤ Ind C` that sends a functor `F` to `colim (Y ∘ F)`, where `Y`
 is the Yoneda embedding. It is known as "ind-lim" and denoted `“colim”` in
@@ -317,5 +337,21 @@ noncomputable def Ind.leftExactFunctorEquivalence : Ind C ≌ LeftExactFunctor C
     (by ext; apply isIndObject_iff_preservesFiniteLimits)
 
 end Small
+
+section
+
+variable {A D : Type*} [Category* A] [Category* D]
+
+instance [HasFilteredColimitsOfSize.{v, v} D] (X : Ind C) :
+    HasColimitsOfShape (CostructuredArrow Ind.yoneda X) D :=
+  Functor.Final.hasColimitsOfShape_of_final (E := D)
+    (X.presentation.toCostructuredArrow ⋙ (Ind.costructuredArrowEquivalence X).inverse)
+
+instance (F : A ⥤ D) [PreservesFilteredColimitsOfSize.{v, v} F] (X : Ind C) :
+    PreservesColimitsOfShape (CostructuredArrow Ind.yoneda X) F :=
+  Functor.Final.preservesColimitsOfShape_of_final
+    (X.presentation.toCostructuredArrow ⋙ (Ind.costructuredArrowEquivalence X).inverse) _
+
+end
 
 end CategoryTheory
