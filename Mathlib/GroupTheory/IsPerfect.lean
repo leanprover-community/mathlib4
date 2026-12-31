@@ -147,11 +147,7 @@ variable {f} in
 @[to_additive]
 theorem map_inf_eq_top [IsPerfect G'] {A B : Subgroup G} [A.Normal] [B.Normal]
     (hA : A.map f = ⊤) (hB : B.map f = ⊤) : (A ⊓ B).map f = ⊤ := by
-  rw [eq_top_iff]
-  calc
-    ⊤ = ⁅A.map f, B.map f⁆ := by rw [hA, hB]; exact commutator_eq_top.symm
-    _ = ⁅A, B⁆.map f := (map_commutator A B f).symm
-    _ ≤ (A ⊓ B).map f := map_mono (commutator_le_inf A B)
+  grw [eq_top_iff, ← commutator_le_inf, map_commutator, hA, hB, ← commutator_def, commutator_eq_top]
 
 @[to_additive]
 instance instQuotientSubgroup [H.Normal] [IsPerfect G] : IsPerfect (G ⧸ H) :=
