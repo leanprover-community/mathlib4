@@ -235,6 +235,9 @@ theorem le_iff (f g : ι →₀ α) : f ≤ g ↔ ∀ i ∈ f.support, f i ≤ g
 theorem single_le_iff {i : ι} {x : α} {f : ι →₀ α} : single i x ≤ f ↔ x ≤ f i :=
   (le_iff' _ _ support_single_subset).trans <| by simp
 
+theorem single_apply_le (f : ι →₀ α) (i : ι) : single i (f i) ≤ f := by
+  simp
+
 end Preorder
 
 section PartialOrder

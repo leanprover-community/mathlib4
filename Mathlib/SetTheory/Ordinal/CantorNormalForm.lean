@@ -521,10 +521,9 @@ theorem cantorEval_monotone (b : Ordinal) : Monotone (cantorEval b) := by
     rw [cantorEval_single_add' b hf]
     induction g using induction_on_max with
     | zero =>
-      rw [nonpos_iff_eq_zero] at h
-      simp_rw [le_def, zero_apply, nonpos_iff_eq_zero, add_apply, add_eq_zero,
-        single_apply_eq_zero] at h
-      grind
+      rw [nonpos_iff_eq_zero, Finsupp.add_eq_zero_iff, single_eq_zero] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp
     | single_add e' y g hg hy IH' =>
       rw [cantorEval_single_add' b hg]
       simp_rw [mem_support_iff] at hf hg
