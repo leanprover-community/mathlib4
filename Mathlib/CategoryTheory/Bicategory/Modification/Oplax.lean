@@ -80,7 +80,7 @@ namespace Modification
 
 section
 
-variable (Γ : Modification η θ) {a b c : B} {a' : C}
+variable (Γ : Modification η θ) {a b : B} {a' : C}
 
 @[reassoc (attr := simp)]
 theorem whiskerLeft_naturality (f : a' ⟶ F.obj a) (g : a ⟶ b) :

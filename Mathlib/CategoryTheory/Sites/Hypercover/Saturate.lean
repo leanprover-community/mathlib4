@@ -93,7 +93,7 @@ def fromSaturateOfHasPullbacks {S : C} (E : PreZeroHypercover S)
   s₁ {i j} k := ⟨⟩
   h₁ {i j} k := pullback.lift k.fst k.snd k.w
 
-variable {S : C} (E : PreZeroHypercover S) [E.HasPullbacks]
+variable {S : C}
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

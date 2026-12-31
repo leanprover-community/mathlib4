@@ -952,7 +952,7 @@ instance instProdIsBoundedSMul : IsBoundedSMul 𝕜 (WithLp p (α × β)) :=
         ← NNReal.mul_rpow, ← NNReal.mul_rpow]
       gcongr <;> exact nnNorm_smul_le _ _
 
-variable {𝕜 p α β}
+variable {𝕜 α β}
 
 /-- The canonical map `WithLp.equiv` between `WithLp ∞ (α × β)` and `α × β` as a linear isometric
 equivalence. -/

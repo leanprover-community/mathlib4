@@ -92,7 +92,7 @@ theorem of_surjective (f : V →ₗ[K] V₂) (w : Function.Surjective f) [Finite
     FiniteDimensional K V₂ :=
   Module.Finite.of_surjective f w
 
-variable (K V)
+variable (K)
 
 instance finiteDimensional_pi {ι : Type*} [Finite ι] : FiniteDimensional K (ι → K) :=
   Finite.pi
@@ -101,7 +101,7 @@ instance finiteDimensional_pi' {ι : Type*} [Finite ι] (M : ι → Type*) [∀ 
     [∀ i, Module K (M i)] [∀ i, FiniteDimensional K (M i)] : FiniteDimensional K (∀ i, M i) :=
   Finite.pi
 
-variable {K V}
+variable {K}
 
 /-- If a vector space has a finite basis, then it is finite-dimensional. -/
 theorem _root_.Module.Basis.finiteDimensional_of_finite {ι : Type w} [Finite ι] (h : Basis ι K V) :

@@ -55,7 +55,7 @@ lemma LowerHemicontinuous.hasOpenCGraph_of_add_hasOpenCGraph [TopologicalSpace �
 
 end tvs
 
-variable {g : X → β} [NormalSpace X] [ParacompactSpace X] [AddCommGroup β] [Module ℝ β]
+variable [NormalSpace X] [ParacompactSpace X] [AddCommGroup β] [Module ℝ β]
 
 section approximate
 

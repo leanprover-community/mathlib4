@@ -44,7 +44,7 @@ example {x y z : R} (hx : x ∈ s) (hy : -y ∈ s) (hz : z ∈ s) :
 
 end neg_mul
 
-variable {R : Type u} {S : Type v} {T : Type w} [NonUnitalNonAssocSemiring R]
+variable {R : Type u} {S : Type v} [NonUnitalNonAssocSemiring R]
 
 /-- `NonUnitalSubsemiringClass S R` states that `S` is a type of subsets `s ⊆ R` that
 are both an additive submonoid and also a multiplicative subsemigroup. -/
@@ -232,7 +232,6 @@ end NonUnitalSubsemiring
 
 namespace NonUnitalSubsemiring
 
-variable [NonUnitalNonAssocSemiring S]
 variable (s : NonUnitalSubsemiring R)
 
 theorem coe_zero : ((0 : s) : R) = (0 : R) :=
@@ -326,7 +325,6 @@ variable {F : Type*} [FunLike F R S]
 variable [NonUnitalNonAssocSemiring S]
   [NonUnitalRingHomClass F R S]
   {S' : Type*} [SetLike S' S] [NonUnitalSubsemiringClass S' S]
-  {s : NonUnitalSubsemiring R}
 
 /-- Restriction of a non-unital ring homomorphism to a non-unital subsemiring of the codomain. -/
 def codRestrict (f : F) (s : S') (h : ∀ x, f x ∈ s) : R →ₙ+* s where

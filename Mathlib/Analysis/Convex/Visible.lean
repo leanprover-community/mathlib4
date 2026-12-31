@@ -36,7 +36,7 @@ variable {𝕜 V P : Type*}
 section AddTorsor
 variable [Field 𝕜] [LinearOrder 𝕜] [IsOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [AddTorsor V P]
-  {s t : Set P} {x y z : P}
+  {s t : Set P} {x y : P}
 
 omit [IsOrderedRing 𝕜] in
 variable (𝕜) in
@@ -67,7 +67,7 @@ end AddTorsor
 
 section Module
 variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
-  [AddCommGroup V] [Module 𝕜 V] {s : Set V} {x y z : V}
+  [AddCommGroup V] [Module 𝕜 V] {s : Set V} {x y : V}
 
 /-- If a point `x` sees a convex combination of points of a set `s` through `convexHull ℝ s ∌ x`,
 then it sees all terms of that combination.
@@ -138,7 +138,7 @@ lemma IsOpen.eq_of_isVisible_of_left_mem (hs : IsOpen s) (hsxy : IsVisible 𝕜 
 end Module
 
 section Real
-variable [AddCommGroup V] [Module ℝ V] {s : Set V} {x y z : V}
+variable [AddCommGroup V] [Module ℝ V] {s : Set V} {x y : V}
 
 /-- All points of the convex hull of a set `s` visible from a point `x ∉ convexHull ℝ s` lie in the
 convex hull of such points that actually lie in `s`.

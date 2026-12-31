@@ -404,8 +404,6 @@ end Map
 
 section Image
 
-variable (f : X ⟶ Y) [HasImage f]
-
 /-- The `MonoOver Y` for the image inclusion for a morphism `f : X ⟶ Y`.
 -/
 def imageMonoOver (f : X ⟶ Y) [HasImage f] : MonoOver Y :=

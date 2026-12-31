@@ -42,7 +42,7 @@ open Set Function Topology Relation
 universe u v
 
 variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
-  {s t u v : Set X}
+  {s u v : Set X}
 
 section Preconnected
 

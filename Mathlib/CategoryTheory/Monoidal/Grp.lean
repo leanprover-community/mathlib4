@@ -462,7 +462,7 @@ noncomputable instance : HasZeroMorphisms (Grp C) where
 
 /-! ## `Grp C` is cartesian-monoidal -/
 
-variable [BraidedCategory C] {G H H₁ H₂ : Grp C}
+variable [BraidedCategory C] {G H₁ H₂ : Grp C}
 
 @[to_additive (attr := simps! tensorObj_X tensorHom_hom)]
 instance instMonoidalCategoryStruct : MonoidalCategoryStruct (Grp C) where

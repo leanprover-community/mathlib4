@@ -52,7 +52,7 @@ open IsLocalRing
 
 namespace AdicCompletion
 
-variable (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M]
+variable (I : Ideal R)
 
 lemma isAdicComplete_self (fg : I.FG) :
     IsAdicComplete (I.map (algebraMap R (AdicCompletion I R))) (AdicCompletion I R) :=

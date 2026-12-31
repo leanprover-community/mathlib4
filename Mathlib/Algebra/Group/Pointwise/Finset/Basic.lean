@@ -1134,7 +1134,7 @@ end Monoid
 
 section IsLeftCancelMul
 
-variable [Mul α] [IsLeftCancelMul α] [DecidableEq α] {s t : Finset α} {a : α}
+variable [Mul α] [IsLeftCancelMul α] [DecidableEq α] {s t : Finset α}
 
 @[to_additive]
 lemma Nontrivial.mul_left : t.Nontrivial → s.Nonempty → (s * t).Nontrivial := by
@@ -1171,7 +1171,7 @@ end IsLeftCancelMul
 
 section IsRightCancelMul
 
-variable [Mul α] [IsRightCancelMul α] [DecidableEq α] {s t : Finset α} {a : α}
+variable [Mul α] [IsRightCancelMul α] [DecidableEq α] {s t : Finset α}
 
 @[to_additive]
 lemma Nontrivial.mul_right : s.Nontrivial → t.Nonempty → (s * t).Nontrivial := by

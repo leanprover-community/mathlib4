@@ -31,7 +31,6 @@ open Filter Set ContinuousLinearMap
 open scoped ENNReal Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set ℝ} {f f' : ℝ → ℝ}
-  {g : ℝ → F}
 
 namespace MeasureTheory
 

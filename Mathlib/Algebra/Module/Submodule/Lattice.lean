@@ -30,12 +30,11 @@ to unify the APIs where possible.
 
 universe v
 
-variable {R S M : Type*}
+variable {R M : Type*}
 
 section AddCommMonoid
 
-variable [Semiring R] [Semiring S] [AddCommMonoid M] [Module R M] [Module S M]
-variable [SMul S R] [IsScalarTower S R M]
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 variable {p q : Submodule R M}
 
 namespace Submodule

@@ -66,7 +66,7 @@ variable [DivisionRing K] [DivisionRing L] [DivisionRing M]
 
 namespace Subfield
 
-variable (s t : Subfield K)
+variable (s : Subfield K)
 
 section DerivedFromSubfieldClass
 
@@ -516,8 +516,6 @@ protected class Field.FG : Prop where
 
 namespace RingHom
 
-variable {s : Subfield K}
-
 open Subfield
 
 /-- Restriction of a ring homomorphism to its range interpreted as a subfield. -/
@@ -617,8 +615,6 @@ def subfieldCongr (h : s = t) : s ≃+* t :=
 end RingEquiv
 
 namespace Subfield
-
-variable {s : Set K}
 
 section Commutative
 

@@ -31,7 +31,7 @@ In this file we calculate the Fourier transform of a convolution.
 
 @[expose] public section
 
-variable {𝕜 R E F F₁ F₂ F₃ : Type*}
+variable {𝕜 R E F₁ F₂ F₃ : Type*}
 
 namespace Real
 
