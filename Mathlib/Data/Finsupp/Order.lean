@@ -313,6 +313,7 @@ lemma embDomain_tsub (f : ι ↪ κ) (f1 f2 : ι →₀ α) :
 /--
 The support of a sum is the union of the supports, when the coefficients satisfy
 `CanonicallyOrderedAdd`.
+
 In the case where the supports are disjoint, there is also `Finsupp.support_add_eq`,
 which holds in any `AddZeroClass`.
 -/
