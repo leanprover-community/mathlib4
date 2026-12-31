@@ -43,8 +43,11 @@ theorem mem_iff_det_eq_one {M : Matrix (ι ⊕ ι) (ι ⊕ ι) R} :
   rw [← fromBlocks_toBlocks M, fromBlocks_mem_iff]
   simp_rw [← Matrix.ext_iff, ← forall_and, Subsingleton.forall₂_iff]
   intro i
+  have : Fintype.card (ι ⊕ ι) = 2 := by
+    simp [Fintype.card_eq_one_of_forall_eq (fun _ ↦ Subsingleton.elim i _ |>.symm)]
   simpa [Matrix.mul_apply, toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, toBlocks₂₂,
-    Fintype.sum_subsingleton _ i, det_subsingleton_sum_subsingleton M i i, mul_comm] using hdet
+    Fintype.sum_subsingleton _ i, det_of_card_eq_two M (i := Sum.inr i) (j := Sum.inl i) this,
+    mul_comm] using hdet
 
 variable (R) (ι)
 
@@ -56,16 +59,12 @@ def subsingletonEquivSpecialLinearGroup :
   __ := Equiv.subtypeEquivRight fun A ↦ mem_iff_det_eq_one (M := A)
   map_mul' _ _ := rfl
 
-@[simp] lemma subsingletonEquivSpecialLinearGroup_apply
-    (A : symplecticGroup ι R) :
-    subsingletonEquivSpecialLinearGroup R ι A =
-      .mk A (mem_iff_det_eq_one.mp (Subtype.mem A)) :=
+@[simp] lemma subsingletonEquivSpecialLinearGroup_apply (A : symplecticGroup ι R) :
+    subsingletonEquivSpecialLinearGroup R ι A = .mk A (mem_iff_det_eq_one.mp (Subtype.mem A)) :=
   rfl
 
-@[simp] lemma symm_subsingletonEquivSpecialLinearGroup_apply
-    (A : SpecialLinearGroup (ι ⊕ ι) R) :
-    (subsingletonEquivSpecialLinearGroup R ι).symm A =
-      .mk A (mem_iff_det_eq_one.mpr A.det_coe) :=
+@[simp] lemma symm_subsingletonEquivSpecialLinearGroup_apply (A : SpecialLinearGroup (ι ⊕ ι) R) :
+    (subsingletonEquivSpecialLinearGroup R ι).symm A = .mk A (mem_iff_det_eq_one.mpr A.det_coe) :=
   rfl
 
 /-- The symplectic group on 2 × 2 matrices is equivalent to $`\operatorname{SL}_2(R)`.
@@ -77,18 +76,15 @@ def finOneEquivSL2 :
     (SpecialLinearGroup.reindex R finSumFinEquiv)
 
 @[simp]
-theorem finOneEquivSL2_apply_coe
-    (A : symplecticGroup (Fin 1) R) :
+theorem finOneEquivSL2_apply_coe (A : symplecticGroup (Fin 1) R) :
     (finOneEquivSL2 R A : Matrix (Fin 2) (Fin 2) R) =
-      Matrix.reindex finSumFinEquiv finSumFinEquiv
-        (A : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) := rfl
+      Matrix.reindex finSumFinEquiv finSumFinEquiv (A : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) :=
+  rfl
 
 @[simp]
-theorem finOneEquivSL2_symm_apply_coe
-    (A : SpecialLinearGroup (Fin 2) R) :
-    ((finOneEquivSL2 R).symm A :
-        Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) =
-      Matrix.reindex finSumFinEquiv.symm finSumFinEquiv.symm
-        (A : Matrix (Fin 2) (Fin 2) R) := rfl
+theorem finOneEquivSL2_symm_apply_coe (A : SpecialLinearGroup (Fin 2) R) :
+    ((finOneEquivSL2 R).symm A : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) =
+      Matrix.reindex finSumFinEquiv.symm finSumFinEquiv.symm (A : Matrix (Fin 2) (Fin 2) R) :=
+  rfl
 
 end SymplecticGroup
