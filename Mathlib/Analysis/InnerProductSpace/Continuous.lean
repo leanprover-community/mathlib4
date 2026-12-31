@@ -20,8 +20,7 @@ inner product space, Hilbert space, norm
 
 public section
 
-open RCLike Real Filter
-open LinearMap renaming BilinForm → BilinForm
+open RCLike
 
 open scoped Topology
 

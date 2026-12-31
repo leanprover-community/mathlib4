@@ -22,7 +22,7 @@ import Mathlib.Data.Int.NatAbs
 
 public section
 
-open Module Submodule
+open Module
 
 section Submodule
 

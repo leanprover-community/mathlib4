@@ -1048,8 +1048,6 @@ theorem le_insertNth_iff {i : Fin (n + 1)} {x : α i} {p : ∀ j, α (i.succAbov
 
 end Preorder
 
-open Set
-
 @[simp] lemma removeNth_update (p : Fin (n + 1)) (x) (f : ∀ j, α j) :
     removeNth p (update f p x) = removeNth p f := by ext i; simp [removeNth]
 
@@ -1143,7 +1141,7 @@ end InsertNth
 
 section Find
 
-variable {p q : Fin n → Prop} [DecidablePred p] [DecidablePred q] {i j : Fin n}
+variable {p q : Fin n → Prop} [DecidablePred p] [DecidablePred q] {i : Fin n}
 
 private def findX {n : ℕ} (p : Fin n → Prop) [DecidablePred p] (h : ∃ k, p k) :
     { i : Fin n // p i ∧ ∀ j < i, ¬ p j } := go n (by grind) where

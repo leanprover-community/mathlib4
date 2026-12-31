@@ -18,7 +18,8 @@ the algebra is unital, `f` is monotone if and only if `‖f‖ = f 1`. -/
 
 public section
 
-open ComplexOrder Topology Filter Complex CStarRing
+open Filter Complex CStarRing
+open scoped ComplexOrder Topology
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 

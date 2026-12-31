@@ -28,7 +28,7 @@ universe w v u
 
 noncomputable section
 
-open CategoryTheory Opposite
+open CategoryTheory
 
 variable {C : Type u} [Category.{v} C] {α : Type w}
 

@@ -81,7 +81,6 @@ theorem integrable_eval_mul (p : MvPolynomial ι ℝ)
 end ContDiffSupportedOn
 
 end normed
-open ContDiffSupportedOn
 
 variable (ι)
 /-- Interpreting a multivariate polynomial as an element of the dual of smooth functions supported

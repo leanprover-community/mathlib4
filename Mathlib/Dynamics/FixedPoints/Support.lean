@@ -19,7 +19,7 @@ This file contains basic definitions and API for the fixed support.
 
 namespace Function
 
-variable {X : Type*} [TopologicalSpace X] {x : X} {f g : X → X}
+variable {X : Type*} [TopologicalSpace X] {f g : X → X}
 
 /-- The fixed support of a self-map `f : X → X` is the closure of the set of non-fixed points, often
 called the support of `f`, but we use the term "fixed support" to disamiguate from other notions. -/

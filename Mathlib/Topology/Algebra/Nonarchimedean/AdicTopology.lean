@@ -48,9 +48,9 @@ to make sure it is definitionally equal to the `I`-topology on `R` seen as an `R
 
 variable {R : Type*} [CommRing R]
 
-open Set IsTopologicalAddGroup Submodule Filter
+open Submodule Filter
 
-open Pointwise
+open scoped Pointwise
 
 open scoped Topology
 
@@ -175,7 +175,6 @@ theorem isAdic_iff [top : TopologicalSpace R] [IsTopologicalRing R] {J : Ideal R
     · apply IsTopologicalRing.isTopologicalAddGroup
     · apply (RingSubgroupsBasis.toRingFilterBasis _).toAddGroupFilterBasis.isTopologicalAddGroup
     · ext s
-      let := Ideal.adic_basis J
       rw [J.hasBasis_nhds_zero_adic.mem_iff]
       constructor <;> intro H
       · rcases H₂ s H with ⟨n, h⟩

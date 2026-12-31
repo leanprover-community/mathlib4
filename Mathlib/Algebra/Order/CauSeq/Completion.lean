@@ -19,8 +19,6 @@ with absolute value.
 
 namespace CauSeq.Completion
 
-open CauSeq
-
 section
 
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]

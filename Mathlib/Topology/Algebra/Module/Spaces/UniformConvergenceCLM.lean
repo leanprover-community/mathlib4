@@ -63,8 +63,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Bornology Filter Function Set Topology
-open scoped UniformConvergence Uniformity
+open Bornology Filter Set Topology
+open scoped UniformConvergence
 
 /-! ### 𝔖-Topologies -/
 
@@ -128,7 +128,7 @@ theorem topologicalSpace_eq [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (
       (UniformOnFun.topologicalSpace E F 𝔖) := by
   rw [instTopologicalSpace]
   congr
-  exact IsUniformAddGroup.rightUniformSpace_eq
+  exact IsRightUniformAddGroup.rightUniformSpace_eq F
 
 /-- The uniform structure associated with `ContinuousLinearMap.strongTopology`. We make sure
 that this has nice definitional properties. -/
@@ -137,7 +137,8 @@ instance instUniformSpace [UniformSpace F] [IsUniformAddGroup F]
   UniformSpace.replaceTopology
     ((UniformOnFun.uniformSpace E F 𝔖).comap (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe))
     (by
-      rw [UniformConvergenceCLM.instTopologicalSpace, IsUniformAddGroup.rightUniformSpace_eq]; rfl)
+      rw [UniformConvergenceCLM.instTopologicalSpace, IsRightUniformAddGroup.rightUniformSpace_eq]
+      rfl)
 
 theorem uniformSpace_eq [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
     instUniformSpace σ F 𝔖 =
@@ -242,7 +243,7 @@ instance instModule (R : Type*) [Semiring R] [Module R F] [SMulCommClass 𝕜₂
 
 section Tower
 
-variable {S T : Type*} [TopologicalSpace F] [IsTopologicalAddGroup F]
+variable {S T : Type*} [TopologicalSpace F]
 variable [Monoid S] [DistribMulAction S F] [SMulCommClass 𝕜₂ S F] [ContinuousConstSMul S F]
 variable [Monoid T] [DistribMulAction T F] [SMulCommClass 𝕜₂ T F] [ContinuousConstSMul T F]
 

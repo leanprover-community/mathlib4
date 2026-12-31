@@ -18,8 +18,6 @@ public section
 
 assert_not_exists Cardinal Subsemiring Algebra Submodule StarModule
 
-open Finset
-
 /-- Any `FreeMonoid` has the `TwoUniqueProds` property. -/
 instance FreeMonoid.instTwoUniqueProds {κ : Type*} : TwoUniqueProds (FreeMonoid κ) :=
   .of_mulHom ⟨Multiplicative.ofAdd ∘ (·.toList.length), by simp⟩ (fun _ _ _ _ h h' ↦ by

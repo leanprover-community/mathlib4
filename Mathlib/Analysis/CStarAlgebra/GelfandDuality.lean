@@ -67,7 +67,7 @@ Gelfand transform, character space, C⋆-algebra
 
 open WeakDual
 
-open scoped NNReal CStarAlgebra StarRing
+open scoped CStarAlgebra StarRing
 
 section ComplexBanachAlgebra
 

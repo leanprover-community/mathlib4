@@ -20,8 +20,7 @@ has the same property, see `UniqueDiffOn.prod`.
 
 public section
 
-open Filter Set
-open scoped Topology
+open Set
 
 variable {𝕜 E F : Type*} [Semiring 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousConstSMul 𝕜 E]

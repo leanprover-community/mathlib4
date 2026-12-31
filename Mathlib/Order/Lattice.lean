@@ -270,8 +270,6 @@ end Lattice
 
 section DistribLattice
 
-variable [DistribLattice α] {x y z : α}
-
 instance OrderDual.instDistribLattice (α : Type*) [DistribLattice α] : DistribLattice αᵒᵈ where
   le_sup_inf _ _ _ := inf_sup_le
 

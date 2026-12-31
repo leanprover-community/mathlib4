@@ -25,13 +25,9 @@ public import Mathlib.ModelTheory.ElementaryMaps
 
 @[expose] public section
 
-open FirstOrder
-
 namespace FirstOrder
 
 namespace Language
-
-open Structure
 
 variable {L : Language} {M : Type*} [L.Structure M]
 
@@ -198,8 +194,6 @@ def toElementarySubstructure (hA : L.MeetsDefinable A) :
 end MeetsDefinable
 
 namespace ElementarySubstructure
-
-open Set Formula
 
 /-- An elementary substructure, regarded as a subset of the ambient structure, meets definable
 sets. -/

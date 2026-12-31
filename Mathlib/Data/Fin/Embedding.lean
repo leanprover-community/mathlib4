@@ -30,7 +30,7 @@ This file defines embeddings between `Fin n` and other types.
 
 assert_not_exists Monoid Finset
 
-open Fin Nat Function
+open Nat Function
 
 namespace Fin
 
@@ -130,8 +130,6 @@ def natAddEmb (n) {m} : Fin m ↪ Fin (n + m) where
 end Succ
 
 section SuccAbove
-
-variable {p : Fin (n + 1)}
 
 /-- `Fin.succAbove p` as an `Embedding`. -/
 @[simps!]

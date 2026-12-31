@@ -67,8 +67,9 @@ then use it to deduce `buffon_short` in the case `l ≤ d`.
 
 @[expose] public section
 
-open MeasureTheory (MeasureSpace IsProbabilityMeasure Measure pdf.IsUniform)
-open ProbabilityTheory Real
+open MeasureTheory (MeasureSpace Measure pdf.IsUniform)
+open Real
+open scoped ProbabilityTheory
 
 namespace BuffonsNeedle
 

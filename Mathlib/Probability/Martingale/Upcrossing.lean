@@ -58,9 +58,9 @@ We mostly follow the proof from
 
 @[expose] public section
 
-open TopologicalSpace Filter Function
+open Filter Function
 
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory Topology
+open scoped NNReal ENNReal ProbabilityTheory
 
 namespace MeasureTheory
 
@@ -598,7 +598,7 @@ theorem mul_upcrossingsBefore_le (hf : a ≤ f N ω) (hab : a < b) :
   have h₂ : ∑ _k ∈ Finset.range (upcrossingsBefore a b f N ω), (b - a) ≤
       ∑ k ∈ Finset.range N, (𝓕.stoppedValue f
         (fun ω ↦ (upperCrossingTime a b f N (k + 1) ω : ℕ)) μ ω -
-        𝓕.stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N k ω : ℕ)) μ ω) := by
+        𝓕.stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N k ω : ℕ)) μ ω) :=
     calc
       ∑ _k ∈ Finset.range (upcrossingsBefore a b f N ω), (b - a) ≤
           ∑ k ∈ Finset.range (upcrossingsBefore a b f N ω),

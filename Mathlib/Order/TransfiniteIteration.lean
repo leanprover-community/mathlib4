@@ -32,8 +32,6 @@ not injective (which shall hold when we know `Cardinal.mk I < Cardinal.mk J`).
 
 public section
 
-open Order
-
 variable {I J : Type*} [LinearOrder J] [WellFoundedLT J] (φ : I → I) (i₀ : I)
 
 section SupSet

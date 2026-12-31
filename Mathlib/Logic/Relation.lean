@@ -941,7 +941,7 @@ def Join (r : α → α → Prop) : α → α → Prop := fun a b ↦ ∃ c, r a
 
 section Join
 
-open ReflTransGen ReflGen
+open ReflTransGen
 
 /-- A sufficient condition for the Church-Rosser property. -/
 theorem church_rosser (h : ∀ a b c, r a b → r a c → ∃ d, ReflGen r b d ∧ ReflTransGen r c d)

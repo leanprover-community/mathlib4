@@ -59,7 +59,7 @@ open Function Module Set Submodule
 
 universe u' u
 
-variable {ι : Type u'} {ι' : Type*} {R : Type*} {K : Type*} {s : Set ι}
+variable {ι : Type u'} {ι' : Type*} {R : Type*} {K : Type*}
 variable {M : Type*} {M' : Type*} {V : Type u}
 
 section Semiring
@@ -67,9 +67,6 @@ section Semiring
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
-variable (R) (v)
-
-variable {R v}
 
 /-- A finite family of vectors `v i` is linear independent iff the linear map that sends
 `c : ι → R` to `∑ i, c i • v i` is injective. -/
@@ -145,8 +142,6 @@ theorem LinearMap.iSupIndep_map (f : M →ₗ[R] M') (inj : Injective f) {m : ι
   simp_rw [← Submodule.map_iSup] at hx
   have ⟨y, hy, eq⟩ := hx
   simpa [← inj eq]
-
-variable (hv : LinearIndependent R v)
 
 /-- See also `iSupIndep_iff_linearIndependent_of_ne_zero`. -/
 theorem LinearIndependent.iSupIndep_span_singleton (hv : LinearIndependent R v) :
@@ -225,8 +220,8 @@ end Semiring
 section Module
 
 variable {v : ι → M}
-variable [Ring R] [AddCommGroup M] [AddCommGroup M']
-variable [Module R M] [Module R M']
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 /-- A finite family of vectors `v i` is linear independent iff the linear map that sends
 `c : ι → R` to `∑ i, c i • v i` has the trivial kernel. -/
@@ -384,8 +379,8 @@ end Module
 section Module
 
 variable {v : ι → M}
-variable [Ring R] [AddCommGroup M] [AddCommGroup M']
-variable [Module R M] [Module R M']
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 theorem linearIndepOn_id_iUnion_finite {f : ι → Set M} (hl : ∀ i, LinearIndepOn R id (f i))
     (hd : ∀ i, ∀ t : Set ι, t.Finite → i ∉ t → Disjoint (span R (f i)) (⨆ i ∈ t, span R (f i))) :
@@ -427,8 +422,6 @@ theorem linearIndependent_iUnion_finite {η : Type*} {ιs : η → Type*} {f : �
       exact False.elim ((hindep x₁).ne_zero _ h0)
   rw [range_sigma_eq_iUnion_range]
   apply linearIndepOn_id_iUnion_finite (fun j => (hindep j).linearIndepOn_id) hd
-
-open LinearMap
 
 @[stacks 0CKM]
 lemma linearIndependent_algHom_toLinearMap
@@ -573,8 +566,6 @@ section Module
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable {v : ι → V} {s t : Set V} {x y : V}
-
-open Submodule
 
 /- TODO: some of the following proofs can generalized with a zero_ne_one predicate type class
 (instead of a data containing type class) -/

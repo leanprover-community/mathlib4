@@ -30,7 +30,7 @@ assert_not_exists Monoid
 
 universe v
 
-open List Subtype Nat Function
+open List Subtype Function
 
 variable {α : Type*} {β : Type v} {γ : Type*}
 
@@ -347,7 +347,7 @@ theorem attach_cons (a : α) (m : Multiset α) :
 
 section
 
-variable [DecidableEq α] {s : Multiset α}
+variable [DecidableEq α]
 
 lemma erase_attach_map_val (s : Multiset α) (x : {x // x ∈ s}) :
     (s.attach.erase x).map (↑) = s.erase x := by
@@ -363,7 +363,7 @@ end
 /-! ### Subtraction -/
 
 section sub
-variable [DecidableEq α] {s t : Multiset α}
+variable [DecidableEq α]
 
 lemma sub_eq_fold_erase (s t : Multiset α) : s - t = foldl erase s t :=
   Quotient.inductionOn₂ s t fun l₁ l₂ => by

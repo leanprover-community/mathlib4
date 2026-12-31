@@ -12,8 +12,6 @@ public import Mathlib.Data.Fintype.Pi
 # Fin-indexed tuples of finsets
 -/
 
-open scoped Finset
-
 public section
 
 open Fin Fintype

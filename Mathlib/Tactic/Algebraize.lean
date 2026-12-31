@@ -79,7 +79,7 @@ To avoid searching through the local context and adding corresponding `Algebra` 
 
 public meta section
 
-open Lean Elab Tactic Term Meta
+open Lean Elab Tactic Meta
 
 namespace Lean.Attr
 
