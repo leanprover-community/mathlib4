@@ -33,7 +33,8 @@ See `MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq`.
 
 open Set hiding restrict restrict_apply
 
-open Filter ENNReal NNReal MeasureTheory.Measure
+open Filter ENNReal MeasureTheory.Measure
+open scoped NNReal
 
 namespace MeasureTheory
 
@@ -424,8 +425,6 @@ theorem measurable_withDensity {β : Type*} [MeasurableSpace β] {f : β → α 
   intro s hs
   simp only [withDensity_apply _ hs]
   fun_prop
-
-open MeasureTheory.SimpleFunc
 
 /-- This is Exercise 1.2.1 from {cite "tao2010"}[Tao 2010]. It
 allows you to express integration of a measurable function with respect to `(μ.withDensity f)` as an

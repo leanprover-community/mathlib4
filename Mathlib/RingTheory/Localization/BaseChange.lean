@@ -93,8 +93,6 @@ instance {T : Type*} [CommSemiring T] [Algebra R T] :
 
 namespace IsLocalization
 
-open TensorProduct Algebra.TensorProduct
-
 instance tensorProduct_isLocalizedModule : IsLocalizedModule S (TensorProduct.mk R A M 1) :=
   (isLocalizedModule_iff_isBaseChange _ A _).mpr (TensorProduct.isBaseChange _ _ _)
 
@@ -248,8 +246,6 @@ section
 variable (S : Submonoid A) {N : Type*} [AddCommMonoid N] [Module R N]
 variable [Module A M] [IsScalarTower R A M]
 
-open TensorProduct
-
 /-- `S⁻¹M ⊗[R] N = S⁻¹(M ⊗[R] N)`. -/
 instance IsLocalizedModule.rTensor (g : M →ₗ[A] M') [h : IsLocalizedModule S g] :
     IsLocalizedModule S (AlgebraTensorModule.rTensor R N g) := by
@@ -311,7 +307,7 @@ lemma IsLocalization.mk'_tmul (M : Submonoid R) [IsLocalization M A] (s : S) (x 
 
 namespace Localization
 
-variable {R : Type*} [CommRing R] (M : Submonoid R) (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ]
+variable {R : Type*} [CommRing R] (M : Submonoid R)
   (S : Type*) [CommRing S] [Algebra R S]
 
 /-- The isomorphism `S ⊗[R] Rₘ ≃ₐ[S] Sₘ`. This is a specialization of `IsLocalization.algEquiv`,

@@ -39,7 +39,8 @@ We define the minimal and maximal tensor products of pointed cones:
 
 ## References
 
-* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
+* {cite "aubrunEntangleabilityCones2021"}[G. Aubrun, L. Lami, C. Palazuelos, M. Plávala,
+  _Entangleability of cones_]
 -/
 
 @[expose] public section
@@ -102,7 +103,7 @@ theorem minTensorProduct_le_maxTensorProduct (C₁ : PointedCone R G) (C₂ : Po
     minTensorProduct C₁ C₂ ≤ maxTensorProduct C₁ C₂ :=
   Submodule.span_le.mpr (tmul_subset_maxTensorProduct C₁ C₂)
 
-variable {C₁ C₁' : PointedCone R G} {C₂ C₂' : PointedCone R H} {z : G ⊗[R] H}
+variable {C₁ C₁' : PointedCone R G} {C₂ C₂' : PointedCone R H}
 
 /-- The minimal tensor product is commutative. -/
 @[simp]

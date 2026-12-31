@@ -28,8 +28,8 @@ be an intermediate typeclass for uniform spaces, but the algebraic hierarchy the
 
 @[expose] public section
 
-open NNReal Filter Set
-open scoped Topology Uniformity
+open Filter Set
+open scoped Topology NNReal
 
 noncomputable section
 

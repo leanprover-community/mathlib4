@@ -87,7 +87,7 @@ end Iso
 
 namespace NatIso
 
-open CategoryTheory.Category CategoryTheory.Functor
+open CategoryTheory.Category
 
 @[simp]
 theorem trans_app {F G H : C ⥤ D} (α : F ≅ G) (β : G ≅ H) (X : C) :

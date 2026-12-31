@@ -227,8 +227,6 @@ end Units
 
 namespace MonCat
 
-open CategoryTheory
-
 /-- The fully faithful functor from `MonCat` to `Cat`. -/
 @[implicit_reducible]
 def toCat : MonCat ⥤ Cat where

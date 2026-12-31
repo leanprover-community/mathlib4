@@ -78,7 +78,7 @@ variable [Group α] [LE α]
 
 section Right
 
-variable [MulRightMono α] {a : α}
+variable [MulRightMono α]
 
 /-- `Equiv.mulRight` as an `OrderIso`. See also `OrderEmbedding.mulRight`. -/
 @[to_additive (attr := simps! +simpRhs toEquiv apply)

@@ -79,7 +79,7 @@ end Diag
 
 section DotProduct
 
-variable [Fintype m] [Fintype n]
+variable [Fintype m]
 
 section StarRing
 
@@ -127,8 +127,6 @@ theorem conjTranspose_vecMulVec [Mul α] [StarMul α] (w : m → α) (v : n → 
   rw [← conjTranspose_vecMulVec]; rfl
 
 section ConjTranspose
-
-open Matrix
 
 /-- Tell `simp` what the entries are in a conjugate transposed matrix.
 

@@ -78,7 +78,7 @@ Some specific considerations on the assumptions in the different implications:
 
 ## References
 
-* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
+* {cite "billingsley1999"}[P. Billingsley, _Convergence of probability measures_]
 
 ## Tags
 
@@ -88,8 +88,8 @@ probability measure
 
 public section
 
-open MeasureTheory Set Filter BoundedContinuousFunction
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open Set Filter BoundedContinuousFunction
+open scoped Topology ENNReal NNReal
 
 namespace MeasureTheory
 
@@ -387,8 +387,6 @@ Combining with earlier proven implications, we get that (B) implies also
   (O) For any open set G, the liminf of the measures of G under μs is at least
       the measure of G under μ, i.e., μ(G) ≤ liminfᵢ μsᵢ(G).
 -/
-
-open ENNReal
 
 section PseudoMetricSpace
 
@@ -803,7 +801,7 @@ lemma ProbabilityMeasure.exists_lt_measure_biUnion_of_isOpen
   obtain ⟨T, TS, T_count, hT⟩ : ∃ T : Set (Set Ω), T ⊆ S ∧ T.Countable ∧ ⋃ t ∈ T, t = G := by
     have : ∀ (x : G), ∃ s ∈ S, s ∈ 𝓝 (x : Ω) ∧ s ⊆ G := fun x ↦ h G hG x x.property
     choose! s hsS hs_nhds hsG using this
-    rcases TopologicalSpace.isOpen_iUnion_countable (fun i ↦ interior (s i))
+    rcases exists_countable_biUnion_eq_iUnion_of_isOpen (U := fun i ↦ interior (s i))
       (fun i ↦ isOpen_interior) with ⟨T₀, T₀_count, hT₀⟩
     refine ⟨s '' T₀, by grind, T₀_count.image s, ?_⟩
     refine Subset.antisymm (by simp; grind) ?_

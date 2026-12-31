@@ -71,7 +71,7 @@ public section
 
 open TopologicalSpace MeasureTheory Filter Metric Set
 
-open scoped Topology Filter ContDiff
+open scoped Topology ContDiff
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {𝕜 : Type*} [RCLike 𝕜]

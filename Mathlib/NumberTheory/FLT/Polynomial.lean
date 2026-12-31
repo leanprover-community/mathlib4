@@ -32,8 +32,7 @@ public section
 
 open Polynomial UniqueFactorizationMonoid
 
-variable {k R : Type*} [Field k] [CommRing R] [IsDomain R] [NormalizationMonoid R]
-  [UniqueFactorizationMonoid R]
+variable {k : Type*} [Field k]
 
 private lemma Ne.isUnit_C {u : k} (hu : u ≠ 0) : IsUnit (C u) :=
   Polynomial.isUnit_C.mpr hu.isUnit

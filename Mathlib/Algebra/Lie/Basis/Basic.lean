@@ -264,7 +264,7 @@ def baseSupp (i : ι) : Dual R H :=
 @[simp] lemma baseSupp_apply_h' (i j : ι) :
     b.baseSupp i (b.h' j) = b.A i j := by
   classical
-  simp only [baseSupp, LinearMap.coe_sum, Finset.sum_apply]
+  simp only [baseSupp, sum_apply]
   let e := LinearEquiv.ofEq _ _ b.coe_cartan_eq_span
   let f (k : ι) : R := b.A i k • (Basis.span b.linInd).repr (e <| b.h' j) k
   change ∑ k, f k = _
@@ -322,7 +322,7 @@ lemma linearIndependent_baseSupp [IsDomain R] [CharZero R] :
 
 @[simp] lemma baseSupp_apply_smul_f (i : ι) (x : H) :
     b.baseSupp i x • b.f i = -⁅x, b.f i⁆ := by
-  rw [← neg_eq_iff_eq_neg, ← neg_smul, ← LinearMap.neg_apply]
+  rw [← neg_eq_iff_eq_neg, ← neg_smul, ← neg_apply]
   have := b.symm.baseSupp_apply_smul_e i x
   simp only [symm_baseSupp, Pi.neg_apply, symm_e] at this
   exact this
@@ -407,10 +407,10 @@ lemma iSupIndep_rootSpace :
   have hs0' : rootSpace H 0 = ⨆ i ∈ s0, LieModule.genWeightSpace L i := by simp [hs0]
   have hsU' : U = ⨆ i ∈ sU, LieModule.genWeightSpace L i := by
     simp only [hU, hsU, mem_ofPred_eq, iSup_exists, iSup_and, iSup_comm (ι := H → R),
-      iSup_iSup_eq_left, LinearMap.coe_sum, LinearMap.coe_smul]
+      iSup_iSup_eq_left, FunLike.coe_sum, FunLike.coe_smul]
   have hsV' : V = ⨆ i ∈ sV, LieModule.genWeightSpace L i := by
     simp only [hV, hsV, mem_ofPred_eq, iSup_exists, iSup_and, iSup_comm (ι := H → R),
-      iSup_iSup_eq_left, LinearMap.coe_sum, LinearMap.coe_smul]
+      iSup_iSup_eq_left, FunLike.coe_sum, FunLike.coe_smul]
   have hU0 : Disjoint s0 sU := by
     suffices ∀ g ∈ sU, g ≠ 0 by
       refine Set.disjoint_iff_forall_ne.mpr fun f hf g hg ↦ ?_
@@ -419,7 +419,7 @@ lemma iSupIndep_rootSpace :
     intro g hg contra
     obtain ⟨n, hn, rfl⟩ : ∃ n : ι → ℕ, n ≠ 0 ∧ g = -∑ i, n i • b.baseSupp i := by
       simpa [hsU] using hg
-    rw [neg_eq_zero, LinearMap.coe_zero_iff] at contra
+    rw [neg_eq_zero, FunLike.coe_zero_iff] at contra
     have := Fintype.linearIndependent_iff.mp b.linearIndependent_baseSupp ((↑) ∘ n)
       (by simpa [Nat.cast_smul_eq_nsmul])
     exact hn <| funext fun i ↦ by simpa using this i
@@ -431,7 +431,7 @@ lemma iSupIndep_rootSpace :
     intro g hg contra
     obtain ⟨n, hn, rfl⟩ : ∃ n : ι → ℕ, n ≠ 0 ∧ g = ∑ i, n i • b.baseSupp i := by
       simpa [hsV] using hg
-    rw [LinearMap.coe_zero_iff] at contra
+    rw [FunLike.coe_zero_iff] at contra
     have := Fintype.linearIndependent_iff.mp b.linearIndependent_baseSupp ((↑) ∘ n)
       (by simpa [Nat.cast_smul_eq_nsmul])
     exact hn <| funext fun i ↦ by simpa using this i
@@ -445,7 +445,7 @@ lemma iSupIndep_rootSpace :
     replace hn' : ∑ i, (((↑) : ℕ → R) ∘ (m + n)) i • b.baseSupp i = 0 := by
       rw [eq_neg_iff_add_eq_zero] at hn'
       change ⇑(∑ i, m i • b.baseSupp i + ∑ i, n i • b.baseSupp i) = 0 at hn'
-      simp_rw [LinearMap.coe_zero_iff, ← Finset.sum_add_distrib, ← add_smul, ← Pi.add_apply,
+      simp_rw [FunLike.coe_zero_iff, ← Finset.sum_add_distrib, ← add_smul, ← Pi.add_apply,
         ← Nat.cast_smul_eq_nsmul R] at hn'
       exact hn'
     have := Fintype.linearIndependent_iff.mp b.linearIndependent_baseSupp ((↑) ∘ (m + n)) hn'

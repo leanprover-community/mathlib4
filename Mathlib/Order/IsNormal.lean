@@ -29,7 +29,7 @@ public section
 
 open Set
 
-variable {α β γ : Type*} {a b : α} {f : α → β} {g : β → γ}
+variable {α β γ : Type*} {a : α} {f : α → β} {g : β → γ}
 
 namespace Order
 

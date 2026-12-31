@@ -18,7 +18,7 @@ The `tacticDocs` environment linter checks that all tactics defined in a module 
 a (nonempty) docstring.
 -/
 
-open Lean Parser Elab Command
+open Lean Parser Elab
 
 open Tactic.Doc
 

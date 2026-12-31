@@ -51,7 +51,7 @@ Fontaine's theta map, perfectoid theory, p-adic Hodge theory
 
 universe u
 
-open Ideal Quotient PreTilt WittVector
+open Ideal Quotient WittVector
 
 noncomputable section
 

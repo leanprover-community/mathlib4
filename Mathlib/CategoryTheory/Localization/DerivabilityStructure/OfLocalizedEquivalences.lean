@@ -140,7 +140,6 @@ end
 
 variable [W₁'.RespectsIso] [W₂'.RespectsIso] [L.IsInduced] [L.functor.IsEquivalence]
   [R.IsInduced] [R.functor.IsEquivalence]
-  (iso : T.functor ⋙ R.functor ≅ L.functor ⋙ B.functor)
 
 lemma isLeftDerivabilityStructure_of_equivalences
     [T.IsLeftDerivabilityStructure]

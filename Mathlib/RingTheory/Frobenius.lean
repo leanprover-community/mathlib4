@@ -145,7 +145,8 @@ lemma localize_algebraMap [Q.IsPrime] (x : S) :
     H.localize (algebraMap _ _ x) = algebraMap _ _ (φ x) :=
   Localization.localRingHom_to_map _ _ _ H.comap_eq.symm _
 
-open IsLocalRing nonZeroDivisors
+open IsLocalRing
+open scoped nonZeroDivisors
 
 lemma isArithFrobAt_localize [Q.IsPrime] : H.localize.IsArithFrobAt (maximalIdeal _) := by
   have h : Nat.card (R ⧸ (maximalIdeal _).comap (algebraMap R (Localization.AtPrime Q))) =

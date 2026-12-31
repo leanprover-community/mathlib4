@@ -51,9 +51,9 @@ so on.
 
 public section
 
-open MeasureTheory Filter
+open MeasureTheory
 
-open scoped Topology MeasureTheory ENNReal NNReal
+open scoped ENNReal NNReal
 
 variable {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
   [MeasurableSpace δ]

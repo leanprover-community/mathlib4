@@ -53,8 +53,6 @@ namespace Module
 
 namespace Finite
 
-open Submodule Set
-
 /-- A finite module admits a surjective linear map from a finite free module. -/
 lemma exists_fin' [Module.Finite R M] : ∃ (n : ℕ) (f : (Fin n → R) →ₗ[R] M), Surjective f :=
   have ⟨n, f, hf⟩ := (Submodule.fg_iff_exists_fin_linearMap R M).mp fg_top

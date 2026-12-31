@@ -33,7 +33,7 @@ This file defines natural or von Neumann bounded sets and proves elementary prop
 
 ## References
 
-* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 -/
 
 @[expose] public section

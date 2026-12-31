@@ -68,8 +68,8 @@ the measures but discarding the assumption that they are finite on compact sets.
 
 @[expose] public section
 
-open Filter Set TopologicalSpace Function MeasureTheory
-open scoped Uniformity Topology ENNReal Pointwise NNReal
+open Filter Set TopologicalSpace Function
+open scoped Topology ENNReal Pointwise NNReal
 
 namespace MeasureTheory
 
@@ -1045,7 +1045,7 @@ end CommGroup
 section DistribMulAction
 variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A] [MeasurableSpace A]
   [TopologicalSpace A] [BorelSpace A] [IsTopologicalAddGroup A] [LocallyCompactSpace A]
-  [ContinuousConstSMul G A] {μ ν : Measure A} [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] {g : G}
+  [ContinuousConstSMul G A] {μ ν : Measure A} [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
 
 variable (μ ν) in
 lemma addHaarScalarFactor_domSMul (g : Gᵈᵐᵃ) :

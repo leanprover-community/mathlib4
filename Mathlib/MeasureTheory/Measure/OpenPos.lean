@@ -20,9 +20,10 @@ about these measures.
 
 public section
 
-open Topology ENNReal MeasureTheory
+open Topology
+open scoped ENNReal
 
-open Set Function Filter
+open Set Filter
 
 namespace MeasureTheory
 

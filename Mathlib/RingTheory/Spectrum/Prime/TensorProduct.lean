@@ -23,7 +23,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 variable (R S T : Type*) [CommRing R] [CommRing S] [Algebra R S]
 variable [CommRing T] [Algebra R T]
 
-open TensorProduct Topology
+open Topology
+open scoped TensorProduct
 
 /-- The canonical map from `Spec(S ⊗[R] T)` to the Cartesian product `Spec S × Spec T`. -/
 noncomputable

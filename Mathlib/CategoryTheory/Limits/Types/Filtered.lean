@@ -18,7 +18,7 @@ lemma `CategoryTheory.Limits.Types.FilteredColimit.colimit_eq_iff`:
 
 @[expose] public section
 
-open CategoryTheory Limits ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 universe v u w
 

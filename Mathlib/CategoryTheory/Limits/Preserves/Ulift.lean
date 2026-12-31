@@ -55,9 +55,6 @@ The functor `uliftFunctor : Type u ⥤ Type (max u v)` creates `u`-small limits.
 noncomputable instance : CreatesLimitsOfSize.{w, u} uliftFunctor.{v, u} where
   CreatesLimitsOfShape := { CreatesLimit := fun {_} ↦ createsLimitOfFullyFaithfulOfPreserves }
 
-variable {J : Type*} [Category* J] {K : J ⥤ Type u} {c : Cocone K} (hc : IsColimit c)
-variable {lc : Cocone (K ⋙ uliftFunctor.{v, u})}
-
 /--
 The functor `uliftFunctor : Type u ⥤ Type (max u v)` preserves colimits of arbitrary size.
 -/

@@ -22,7 +22,7 @@ public section
 variable {𝓕 E F : Type*}
 
 open Filter
-open scoped ENNReal NNReal Uniformity Pointwise Topology
+open scoped NNReal
 
 section SeminormedGroup
 variable [SeminormedGroup E] [SeminormedGroup F] {s : Set E} {a b : E} {r : ℝ}

@@ -20,7 +20,7 @@ public section
 
 assert_not_exists MonoidWithZero
 
-open Finset Function
+open Finset
 
 namespace Fin
 

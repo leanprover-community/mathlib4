@@ -38,8 +38,6 @@ lemma isLocalIso_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
 
 namespace IsLocalIso
 
-variable (f : X ⟶ Y)
-
 lemma eq_sourceLocalClosure_isOpenImmersion :
     isLocalIso = sourceLocalClosure IsOpenImmersion IsOpenImmersion := by
   ext

@@ -88,7 +88,7 @@ end Representation
 
 namespace Rep
 
-open CategoryTheory Finsupp
+open CategoryTheory
 
 variable {k : Type u} {G : Type v} {H : Type v'} [CommRing k] [Group G] [Group H] (φ : G →* H)
   (A : Rep.{w} k G)
@@ -121,8 +121,6 @@ end Ind
 section Adjunction
 
 open Representation
-
-variable (B : Rep k H)
 
 /-- Given a group homomorphism `φ : G →* H`, an `H`-representation `B`, and a `G`-representation
 `A`, there is a `k`-linear equivalence between the `H`-representation morphisms `ind φ A ⟶ B` and

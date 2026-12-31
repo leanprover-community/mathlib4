@@ -33,7 +33,7 @@ assert_not_exists RelIso Field Invertible Multiset Pi.single_smul₀ Set.indicat
 
 universe u v
 
-variable {R S M M₂ : Type*}
+variable {R M M₂ : Type*}
 
 instance [AddMonoid M] : MulAction ℕ M where
   one_smul := one_nsmul

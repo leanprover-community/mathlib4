@@ -18,7 +18,7 @@ additive equivalent. See the docstrings of `to_additive` for more information.
 public meta section
 
 namespace Mathlib.Tactic.ToAdditive
-open Lean Elab Translate
+open Lean Translate
 
 /-- This attribute has been deprecated. -/
 syntax (name := to_additive_ignore_args) "to_additive_ignore_args" (ppSpace num)* : attr

@@ -31,7 +31,7 @@ projection, idempotent
 
 assert_not_exists GroupWithZero
 
-variable {M N S : Type*}
+variable {M S : Type*}
 
 /-- An element `a` is said to be idempotent if `a * a = a`. -/
 def IsIdempotentElem [Mul M] (a : M) : Prop := a * a = a
@@ -66,7 +66,7 @@ lemma mul (ha : IsIdempotentElem a) (hb : IsIdempotentElem b) : IsIdempotentElem
 end CommSemigroup
 
 section MulOneClass
-variable [MulOneClass M] {a : M}
+variable [MulOneClass M]
 
 lemma one : IsIdempotentElem (1 : M) := mul_one _
 

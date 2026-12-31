@@ -23,10 +23,10 @@ public section
 
 namespace DFinsupp
 
-open Lean Parser Term
+open Lean
 
 namespace Internal
-open Finsupp.Internal
+open scoped Finsupp.Internal
 
 /-- `DFinsupp` elaborator for `single₀`. -/
 @[term_elab Finsupp.Internal.stxSingle₀]

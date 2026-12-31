@@ -212,7 +212,7 @@ instance : Category (SpectralObject C ι) where
 
 section
 
-variable {X} {Y Z : SpectralObject C ι}
+variable {X} {Y : SpectralObject C ι}
 
 @[ext]
 lemma hom_ext {α β : X ⟶ Y} (h : α.hom = β.hom) : α = β := Hom.ext h
