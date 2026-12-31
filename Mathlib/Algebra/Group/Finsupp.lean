@@ -195,6 +195,18 @@ theorem addCommute_of_disjoint {f g : ι →₀ M} (h : Disjoint f.support g.sup
     AddCommute f g := by
   classical simp_all [addCommute_iff_inter, Finset.disjoint_iff_inter_eq_empty]
 
+theorem mapRange_single_add_of_notMem_support
+    {f : M → N} {g : ι →₀ M} {hf : f 0 = 0} {a : ι} {b : M} (hg : a ∉ g.support) :
+    mapRange f hf (single a b + g) = single a (f b) + mapRange f hf g := by
+  ext e
+  by_cases e = a <;> simp_all
+
+theorem mapRange_add_single_of_notMem_support
+    {f : M → N} {g : ι →₀ M} {hf : f 0 = 0} {a : ι} {b : M} (hg : a ∉ g.support) :
+    mapRange f hf (g + single a b) = mapRange f hf g + single a (f b) := by
+  ext e
+  by_cases e = a <;> simp_all
+
 /-- `Finsupp.single` as an `AddMonoidHom`.
 
 See `Finsupp.lsingle` in `Mathlib/LinearAlgebra/Finsupp/Defs.lean` for the stronger version as a
