@@ -99,13 +99,11 @@ theorem star_iff [Star R] [InvolutiveStar R] {x : R} :
   simpa only [IsSelfAdjoint, star_star] using eq_comm
 
 @[simp]
-theorem star_mul_self [Mul R] [Star R] [InvolutiveStar R] [StarMul R] (x : R) :
-    IsSelfAdjoint (star x * x) := by
+theorem star_mul_self [Mul R] [Star R] [StarMul R] (x : R) : IsSelfAdjoint (star x * x) := by
   simp only [IsSelfAdjoint, star_mul, star_star]
 
 @[simp]
-theorem mul_star_self [Mul R] [Star R] [InvolutiveStar R] [StarMul R] (x : R) :
-    IsSelfAdjoint (x * star x) := by
+theorem mul_star_self [Mul R] [Star R] [StarMul R] (x : R) : IsSelfAdjoint (x * star x) := by
   simpa only [star_star] using star_mul_self (star x)
 
 /-- Self-adjoint elements commute if and only if their product is self-adjoint. -/
@@ -191,7 +189,7 @@ end AddCommMonoid
 
 section Semigroup
 
-variable [Semigroup R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [Semigroup R] [Star R] [StarMul R]
 
 @[aesop safe apply]
 theorem conjugate {x : R} (hx : IsSelfAdjoint x) (z : R) : IsSelfAdjoint (z * x * star z) := by
@@ -209,7 +207,7 @@ end Semigroup
 
 section MulOneClass
 
-variable [MulOneClass R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [MulOneClass R] [Star R] [StarMul R]
 variable (R)
 
 @[simp, grind .] protected theorem one : IsSelfAdjoint (1 : R) :=
@@ -219,7 +217,7 @@ end MulOneClass
 
 section Monoid
 
-variable [Monoid R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [Monoid R] [Star R] [StarMul R]
 
 @[aesop safe apply]
 theorem pow {x : R} (hx : IsSelfAdjoint x) (n : ℕ) : IsSelfAdjoint (x ^ n) := by
@@ -298,7 +296,7 @@ end Ring
 
 section Group
 
-variable [Group R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [Group R] [Star R] [StarMul R]
 
 @[aesop safe apply]
 theorem inv {x : R} (hx : IsSelfAdjoint x) : IsSelfAdjoint x⁻¹ := by
@@ -316,7 +314,7 @@ end Group
 
 section GroupWithZero
 
-variable [GroupWithZero R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [GroupWithZero R] [Star R] [StarMul R]
 
 @[aesop safe apply]
 theorem inv₀ {x : R} (hx : IsSelfAdjoint x) : IsSelfAdjoint x⁻¹ := by
@@ -364,7 +362,7 @@ theorem smul [Star R] [Star A] [SMul R A] [StarModule R A]
     IsSelfAdjoint (r • x) := by
   simp only [isSelfAdjoint_iff, star_smul, hr.star_eq, hx.star_eq]
 
-theorem smul_iff [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] [Star A] [MulAction R A]
+theorem smul_iff [Monoid R] [Star R] [StarMul R] [Star A] [MulAction R A]
     [StarModule R A] {r : R} (hr : IsSelfAdjoint r) (hu : IsUnit r) {x : A} :
     IsSelfAdjoint (r • x) ↔ IsSelfAdjoint x := by
   refine ⟨fun hrx ↦ ?_, .smul hr⟩
@@ -662,8 +660,7 @@ protected instance zero [NonUnitalNonAssocSemiring R]
     [Star R] [StarAddMonoid R] : IsStarNormal (0 : R) :=
   ⟨by simp only [Commute.refl, star_zero]⟩
 
-protected instance one [MulOneClass R] [Star R] [InvolutiveStar R] [StarMul R] :
-    IsStarNormal (1 : R) :=
+protected instance one [MulOneClass R] [Star R] [StarMul R] : IsStarNormal (1 : R) :=
   ⟨by simp only [Commute.refl, star_one]⟩
 
 protected instance star [Mul R] [Star R] [InvolutiveStar R] {x : R} [IsStarNormal x] :
@@ -674,15 +671,15 @@ protected instance neg [NonUnitalNonAssocRing R]
     [Star R] [StarAddMonoid R] {x : R} [IsStarNormal x] : IsStarNormal (-x) :=
   ⟨show star (-x) * -x = -x * star (-x) by simp_rw [star_neg, neg_mul_neg, star_comm_self']⟩
 
-protected instance val_inv [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] {x : Rˣ}
+protected instance val_inv [Monoid R] [Star R] [StarMul R] {x : Rˣ}
     [IsStarNormal (x : R)] : IsStarNormal (↑x⁻¹ : R) where
   star_comm_self := by simpa [← Units.coe_star_inv, -Commute.units_val_iff] using star_comm_self
 
-protected instance pow [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] {x : R} [IsStarNormal x]
+protected instance pow [Monoid R] [Star R] [StarMul R] {x : R} [IsStarNormal x]
     (n : ℕ) : IsStarNormal (x ^ n) where
   star_comm_self := star_pow x n ▸ (star_comm_self.pow_pow n n)
 
-protected instance zpow [Group R] [Star R] [InvolutiveStar R] [StarMul R] {x : R} [IsStarNormal x]
+protected instance zpow [Group R] [Star R] [StarMul R] {x : R} [IsStarNormal x]
     (n : ℤ) : IsStarNormal (x ^ n) where
   star_comm_self := star_zpow x n ▸ (star_comm_self.zpow_zpow n n)
 

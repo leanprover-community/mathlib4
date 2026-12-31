@@ -401,7 +401,7 @@ theorem coe_id : ⇑(StarAlgHom.id R A) = id :=
 
 /-- `algebraMap R A` as a `StarAlgHom` when `A` is a star algebra over `R`. -/
 @[simps]
-def ofId (R A : Type*) [CommSemiring R] [Star R] [Semiring A] [Star A] [InvolutiveStar A]
+def ofId (R A : Type*) [CommSemiring R] [Star R] [Semiring A] [Star A]
     [StarMul A] [Algebra R A] [StarModule R A] : R →⋆ₐ[R] A :=
   { Algebra.ofId R A with
     toFun := algebraMap R A

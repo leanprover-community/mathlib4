@@ -1259,7 +1259,7 @@ end NonUnitalStarSubalgebra
 open scoped Pointwise in
 /-- `s ∪ star s` commutes pairwise if and only if all elements of `s` are normal, elements of `s`
 commute pairwise, and distinct elements of `s` commute with the `star` of the other. -/
-lemma Set.Pairwise.commute_union_star_self_iff {R : Type*} [Mul R] [Star R] [InvolutiveStar R]
+lemma Set.Pairwise.commute_union_star_self_iff {R : Type*} [Mul R] [Star R]
     [StarMul R] {s : Set R} :
     (s ∪ star s).Pairwise Commute ↔
       s.Pairwise Commute ∧ s.Pairwise (Commute · <| star ·) ∧ ∀ x ∈ s, IsStarNormal x := by

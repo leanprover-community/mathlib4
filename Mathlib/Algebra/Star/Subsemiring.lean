@@ -142,7 +142,7 @@ end StarSubsemiring
 end StarSubsemiring
 section SubStarSemigroup
 
-variable (A) [Mul A] [Star A] [InvolutiveStar A] [StarMul A]
+variable (A) [Mul A] [Star A] [StarMul A]
 
 namespace SubStarSemigroup
 

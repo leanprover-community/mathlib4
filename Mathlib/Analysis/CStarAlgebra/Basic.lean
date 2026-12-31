@@ -330,7 +330,7 @@ section NonUnital
 
 /-- This should be deprecated in favor of a version using `PNat` powers when we have those
 in semigroups. -/
-lemma IsSelfAdjoint.iterate_mul_self {R : Type*} [Mul R] [Star R] [InvolutiveStar R] [StarMul R]
+lemma IsSelfAdjoint.iterate_mul_self {R : Type*} [Mul R] [Star R] [StarMul R]
     {x : R} (hx : IsSelfAdjoint x) (n : ℕ) : IsSelfAdjoint ((fun y ↦ y * y)^[n] x) := by
   induction n with
   | zero => simpa

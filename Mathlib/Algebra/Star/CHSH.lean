@@ -86,8 +86,7 @@ the `Aᵢ` commute with the `Bⱼ`.
 The physical interpretation is that `A₀` and `A₁` are a pair of Boolean observables which
 are spacelike separated from another pair `B₀` and `B₁` of Boolean observables.
 -/
-structure IsCHSHTuple {R} [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] (A₀ A₁ B₀ B₁ : R) :
-    Prop where
+structure IsCHSHTuple {R} [Monoid R] [Star R] [StarMul R] (A₀ A₁ B₀ B₁ : R) : Prop where
   A₀_inv : A₀ ^ 2 = 1
   A₁_inv : A₁ ^ 2 = 1
   B₀_inv : B₀ ^ 2 = 1

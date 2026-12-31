@@ -41,20 +41,20 @@ lemma _root_.isStarProjection_iff' [Mul R] [Star R] :
     IsStarProjection p ↔ p * p = p ∧ star p = p :=
   isStarProjection_iff _
 
-@[simp] lemma _root_.isStarProjection_star_iff [Mul R] [Star R] [InvolutiveStar R] [StarMul R]
+@[simp] lemma _root_.isStarProjection_star_iff [Mul R] [Star R] [StarMul R]
     {x : R} : IsStarProjection (star x) ↔ IsStarProjection x := by
   simp [isStarProjection_iff, isIdempotentElem_iff, ← star_mul]
 
 protected alias ⟨_, star⟩ := isStarProjection_star_iff
 
-lemma _root_.isStarProjection_iff_star_mul_self_eq_self [Mul R] [Star R] [InvolutiveStar R]
+lemma _root_.isStarProjection_iff_star_mul_self_eq_self [Mul R] [Star R]
     [StarMul R] : IsStarProjection p ↔ star p * p = p := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · simp [h.isSelfAdjoint.star_eq, h.isIdempotentElem.eq]
   · have : star p = p := by rw [← h]; simp
     grind [isStarProjection_iff']
 
-lemma _root_.isStarProjection_iff_mul_star_self_eq_self [Mul R] [Star R] [InvolutiveStar R]
+lemma _root_.isStarProjection_iff_mul_star_self_eq_self [Mul R] [Star R]
     [StarMul R] : IsStarProjection p ↔ p * star p = p := by
   simpa [← star_inj (y := p)] using isStarProjection_iff_star_mul_self_eq_self (p := star p)
 
@@ -76,8 +76,7 @@ protected theorem zero [NonUnitalNonAssocSemiring R] [Star R] [StarAddMonoid R] 
 
 variable (R) in
 @[simp]
-protected theorem one [MulOneClass R] [Star R] [InvolutiveStar R] [StarMul R] :
-    IsStarProjection (1 : R) :=
+protected theorem one [MulOneClass R] [Star R] [StarMul R] : IsStarProjection (1 : R) :=
   ⟨.one, .one _⟩
 
 theorem pow_eq [Monoid R] [Star R] (hp : IsStarProjection p) {n : ℕ} (hn : n ≠ 0) : p ^ n = p :=

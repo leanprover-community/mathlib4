@@ -19,8 +19,7 @@ public section
 variable {R : Type*}
 
 @[simp]
-theorem star_prod [CommMonoid R] [Star R] [InvolutiveStar R] [StarMul R] {α : Type*}
-    (s : Finset α) (f : α → R) :
+theorem star_prod [CommMonoid R] [Star R] [StarMul R] {α : Type*} (s : Finset α) (f : α → R) :
     star (∏ x ∈ s, f x) = ∏ x ∈ s, star (f x) := map_prod (starMulAut : R ≃* R) _ _
 
 @[simp]
@@ -40,7 +39,7 @@ theorem star_finsuppSum {ι : Type*} {M : Type*} [Zero M] [AddCommMonoid R] [Sta
   simp [Finsupp.sum]
 
 @[simp]
-theorem star_finsuppProd {ι : Type*} {M : Type*} [Zero M] [CommMonoid R] [Star R] [InvolutiveStar R]
+theorem star_finsuppProd {ι : Type*} {M : Type*} [Zero M] [CommMonoid R] [Star R]
     [StarMul R] (s : ι →₀ M) (f : ι → M → R) :
     star (s.prod f) = s.prod (fun i m ↦ star f i m) := by
   simp [Finsupp.prod]

@@ -104,8 +104,7 @@ theorem star_singleton {β : Type*} [Star β] [InvolutiveStar β] (x : β) : ({x
   ext1 y
   rw [mem_star, mem_singleton_iff, mem_singleton_iff, star_eq_iff_star_eq, eq_comm]
 
-protected theorem star_mul [Mul α] [Star α] [InvolutiveStar α] [StarMul α] (s t : Set α) :
-    (s * t)⋆ = t⋆ * s⋆ := by
+protected theorem star_mul [Mul α] [Star α] [StarMul α] (s t : Set α) : (s * t)⋆ = t⋆ * s⋆ := by
   simp_rw [← image_star, ← image2_mul, image_image2, image2_image_left, image2_image_right,
     star_mul, image2_swap _ s t]
 
@@ -121,13 +120,11 @@ instance [Star α] [TrivialStar α] : TrivialStar (Set α) where
     ext1
     simp [star_trivial]
 
-protected theorem star_inv [Group α] [Star α] [InvolutiveStar α] [StarMul α] (s : Set α) :
-    s⁻¹⋆ = s⋆⁻¹ := by
+protected theorem star_inv [Group α] [Star α] [StarMul α] (s : Set α) : s⁻¹⋆ = s⋆⁻¹ := by
   ext
   simp only [mem_star, mem_inv, star_inv]
 
-protected theorem star_inv' [GroupWithZero α] [Star α] [InvolutiveStar α] [StarMul α]
-    (s : Set α) : s⁻¹⋆ = s⋆⁻¹ := by
+protected theorem star_inv' [GroupWithZero α] [Star α] [StarMul α] (s : Set α) : s⁻¹⋆ = s⋆⁻¹ := by
   ext
   simp only [mem_star, mem_inv, star_inv₀]
 
@@ -145,7 +142,7 @@ namespace Set.Pairwise
 open scoped Pointwise
 
 @[simp]
-lemma commute_star_iff {α : Type*} [Mul α] [Star α] [InvolutiveStar α] [StarMul α] {s : Set α} :
+lemma commute_star_iff {α : Type*} [Mul α] [Star α] [StarMul α] {s : Set α} :
     (star s).Pairwise Commute ↔ s.Pairwise Commute := by
   simp only [Set.Pairwise]
   conv_rhs => simp +singlePass only [star_involutive.surjective.forall]

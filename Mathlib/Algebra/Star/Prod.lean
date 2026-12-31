@@ -62,6 +62,6 @@ protected lemma prod {a b : R} {x y : S} (hab : a ⋆⟂ b) (hxy : x ⋆⟂ y) :
 
 end IsStarOrtho
 
-theorem Units.embed_product_star [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] (u : Rˣ) :
+theorem Units.embed_product_star [Monoid R] [Star R] [StarMul R] (u : Rˣ) :
     Units.embedProduct R (star u) = star (Units.embedProduct R u) :=
   rfl

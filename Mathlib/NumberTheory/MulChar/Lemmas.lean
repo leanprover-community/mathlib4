@@ -51,12 +51,10 @@ def starComp [Star R'] [StarRing R'] (χ : MulChar R R') : MulChar R R' :=
 instance instStar [Star R'] [StarRing R'] : Star (MulChar R R') where
   star := starComp
 
-instance instInvolutiveStar [Star R'] [StarRing R'] : InvolutiveStar (MulChar R R') where
+instance instStarMul [Star R'] [StarRing R'] : StarMul (MulChar R R') where
   star_involutive χ := by
     ext1
     simp [star, starComp_apply]
-
-instance instStarMul [Star R'] [StarRing R'] : StarMul (MulChar R R') where
   star_mul χ χ' := by
     ext1
     simp [star, starComp_apply, mul_comm]

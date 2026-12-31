@@ -134,10 +134,10 @@ export TrivialStar (star_trivial)
 
 attribute [simp] star_trivial
 
-/-- `StarMul R` states that `star (r * s) = star s * star r` for all `r s : R`.
-A \*-magma is a magma `R` satisfying `StarMul R` and `InvolutiveStar R`.
+/-- A \*-magma is a magma `R` with an involutive operation `star`
+such that `star (r * s) = star s * star r`.
 -/
-class StarMul (R : Type u) [Mul R] [Star R] : Prop where
+class StarMul (R : Type u) [Mul R] [Star R] : Prop extends InvolutiveStar R where
   /-- `star` skew-distributes over multiplication. -/
   star_mul : ∀ r s : R, star (r * s) = star s * star r
 
@@ -147,7 +147,7 @@ attribute [simp 900] star_mul
 
 section StarMul
 
-variable [Mul R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [Mul R] [Star R] [StarMul R]
 
 theorem star_star_mul (x y : R) : star (star x * y) = star y * x := by rw [star_mul, star_star]
 
@@ -181,50 +181,46 @@ theorem star_mul' [CommMagma R] [Star R] [StarMul R] (x y : R) :
 
 /-- `star` as a `MulEquiv` from `R` to `Rᵐᵒᵖ` -/
 @[simps apply]
-def starMulEquiv [Mul R] [Star R] [InvolutiveStar R] [StarMul R] : R ≃* Rᵐᵒᵖ :=
+def starMulEquiv [Mul R] [Star R] [StarMul R] : R ≃* Rᵐᵒᵖ :=
   { (star_involutive.toPerm star).trans opEquiv with
     toFun := fun x => MulOpposite.op (star x)
     map_mul' := fun x y => by simp }
 
 /-- `star` as a `MulAut` for commutative `R`. -/
 @[simps apply]
-def starMulAut [CommSemigroup R] [Star R] [InvolutiveStar R] [StarMul R] : MulAut R :=
+def starMulAut [CommSemigroup R] [Star R] [StarMul R] : MulAut R :=
   { star_involutive.toPerm star with
     toFun := star
     map_mul' := star_mul' }
 
 variable (R) in
 @[simp, grind =]
-theorem star_one [MulOneClass R] [Star R] [InvolutiveStar R] [StarMul R] : star (1 : R) = 1 :=
+theorem star_one [MulOneClass R] [Star R] [StarMul R] : star (1 : R) = 1 :=
   op_injective <| (starMulEquiv : R ≃* Rᵐᵒᵖ).map_one.trans op_one.symm
 
 @[simp]
 lemma Pi.star_mulSingle {ι : Type*} {R : ι → Type*} [DecidableEq ι] [∀ i, MulOneClass (R i)]
-    [∀ i, Star (R i)] [∀ i, InvolutiveStar (R i)] [∀ i, StarMul (R i)] (i : ι) (r : R i) :
+    [∀ i, Star (R i)] [∀ i, StarMul (R i)] (i : ι) (r : R i) :
     star (mulSingle i r) = mulSingle i (star r) := by
   ext; exact apply_mulSingle (fun _ ↦ star) (fun _ ↦ star_one _) ..
 
 @[simp]
-theorem star_pow [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] (x : R) (n : ℕ) :
-    star (x ^ n) = star x ^ n :=
+theorem star_pow [Monoid R] [Star R] [StarMul R] (x : R) (n : ℕ) : star (x ^ n) = star x ^ n :=
   op_injective <|
     ((starMulEquiv : R ≃* Rᵐᵒᵖ).toMonoidHom.map_pow x n).trans (op_pow (star x) n).symm
 
 @[simp]
-theorem star_inv [Group R] [Star R] [InvolutiveStar R] [StarMul R] (x : R) :
-    star x⁻¹ = (star x)⁻¹ :=
+theorem star_inv [Group R] [Star R] [StarMul R] (x : R) : star x⁻¹ = (star x)⁻¹ :=
   op_injective <| ((starMulEquiv : R ≃* Rᵐᵒᵖ).toMonoidHom.map_inv x).trans (op_inv (star x)).symm
 
 @[simp]
-theorem star_zpow [Group R] [Star R] [InvolutiveStar R] [StarMul R] (x : R) (z : ℤ) :
-    star (x ^ z) = star x ^ z :=
+theorem star_zpow [Group R] [Star R] [StarMul R] (x : R) (z : ℤ) : star (x ^ z) = star x ^ z :=
   op_injective <|
     ((starMulEquiv : R ≃* Rᵐᵒᵖ).toMonoidHom.map_zpow x z).trans (op_zpow (star x) z).symm
 
 /-- When multiplication is commutative, `star` preserves division. -/
 @[simp]
-theorem star_div [CommGroup R] [Star R] [InvolutiveStar R] [StarMul R] (x y : R) :
-    star (x / y) = star x / star y :=
+theorem star_div [CommGroup R] [Star R] [StarMul R] (x y : R) : star (x / y) = star x / star y :=
   map_div (starMulAut : R ≃* R) _ _
 
 /-- Any type admits the trivial star operation. -/
@@ -235,7 +231,8 @@ abbrev trivialStar {R : Type*} : Star R where
 lemma starMul_trivialStar_of_comm {R : Type*} [CommMagma R] :
     letI : Star R := trivialStar; StarMul R :=
   letI : Star R := trivialStar
-  ⟨mul_comm⟩
+  { star_involutive := fun _ ↦ rfl
+    star_mul := mul_comm }
 
 @[deprecated (since := "2026-12-31")] alias starMulOfComm := starMul_trivialStar_of_comm
 
@@ -404,18 +401,17 @@ open scoped ComplexConjugate
 end CommSemiring
 
 @[simp]
-theorem star_inv₀ [GroupWithZero R] [Star R] [InvolutiveStar R] [StarMul R] (x : R) :
-    star x⁻¹ = (star x)⁻¹ :=
+theorem star_inv₀ [GroupWithZero R] [Star R] [StarMul R] (x : R) : star x⁻¹ = (star x)⁻¹ :=
   op_injective <| (map_inv₀ (starMulEquiv : R ≃* Rᵐᵒᵖ) x).trans (op_inv (star x)).symm
 
 @[simp]
-theorem star_zpow₀ [GroupWithZero R] [Star R] [InvolutiveStar R] [StarMul R] (x : R) (z : ℤ) :
+theorem star_zpow₀ [GroupWithZero R] [Star R] [StarMul R] (x : R) (z : ℤ) :
     star (x ^ z) = star x ^ z :=
   op_injective <| (map_zpow₀ (starMulEquiv : R ≃* Rᵐᵒᵖ) x z).trans (op_zpow (star x) z).symm
 
 /-- When multiplication is commutative, `star` preserves division. -/
 @[simp]
-theorem star_div₀ [CommGroupWithZero R] [Star R] [InvolutiveStar R] [StarMul R] (x y : R) :
+theorem star_div₀ [CommGroupWithZero R] [Star R] [StarMul R] (x y : R) :
     star (x / y) = star x / star y := by
   apply op_injective
   rw [division_def, op_div, mul_comm, star_mul, star_inv₀, op_mul, op_inv]
@@ -494,7 +490,7 @@ end
 
 namespace Units
 
-variable [Monoid R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [Monoid R] [Star R] [StarMul R]
 
 instance : Star Rˣ where
   star u :=
@@ -503,10 +499,8 @@ instance : Star Rˣ where
       val_inv := (star_mul _ _).symm.trans <| congr(star $u.inv_val).trans <| star_one _
       inv_val := (star_mul _ _).symm.trans <| congr(star $u.val_inv).trans <| star_one _ }
 
-instance : InvolutiveStar Rˣ where
-  star_involutive _ := Units.ext (star_involutive _)
-
 instance : StarMul Rˣ where
+  star_involutive _ := Units.ext (star_involutive _)
   star_mul _ _ := Units.ext (star_mul _ _)
 
 @[simp]
@@ -523,13 +517,11 @@ instance {A : Type*} [Star A] [SMul R A] [StarModule R A] : StarModule Rˣ A :=
 end Units
 
 @[aesop safe apply]
-protected theorem IsUnit.star [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] {a : R} :
-    IsUnit a → IsUnit (star a)
+protected theorem IsUnit.star [Monoid R] [Star R] [StarMul R] {a : R} : IsUnit a → IsUnit (star a)
   | ⟨u, hu⟩ => ⟨Star.star u, hu ▸ rfl⟩
 
 @[simp, grind =]
-theorem isUnit_star [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] {a : R} :
-    IsUnit (star a) ↔ IsUnit a :=
+theorem isUnit_star [Monoid R] [Star R] [StarMul R] {a : R} : IsUnit (star a) ↔ IsUnit a :=
   ⟨fun h => star_star a ▸ h.star, IsUnit.star⟩
 
 @[grind _=_]
@@ -540,43 +532,43 @@ theorem Ring.inverse_star [Semiring R] [Star R] [StarRing R] (a : R) :
     rw [Ring.inverse_unit, ← Units.coe_star, Ring.inverse_unit, ← Units.coe_star_inv]
   rw [Ring.inverse_non_unit _ ha, Ring.inverse_non_unit _ (mt isUnit_star.mp ha), star_zero]
 
-protected instance Invertible.star {R : Type*} [MulOneClass R] [Star R] [InvolutiveStar R]
+protected instance Invertible.star {R : Type*} [MulOneClass R] [Star R]
     [StarMul R] (r : R) [Invertible r] : Invertible (star r) where
   invOf := Star.star (⅟r)
   invOf_mul_self := by rw [← star_mul, mul_invOf_self, star_one]
   mul_invOf_self := by rw [← star_mul, invOf_mul_self, star_one]
 
-theorem star_invOf {R : Type*} [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] (r : R)
+theorem star_invOf {R : Type*} [Monoid R] [Star R] [StarMul R] (r : R)
     [Invertible r] [Invertible (star r)] : star (⅟r) = ⅟(star r) := by
   rw [← mul_one (star (⅟r)), ← mul_invOf_self (star r), ← mul_assoc, ← star_mul]
   simp
 
 section Regular
 
-protected theorem IsLeftRegular.star [Mul R] [Star R] [InvolutiveStar R] [StarMul R] {x : R}
+protected theorem IsLeftRegular.star [Mul R] [Star R] [StarMul R] {x : R}
     (hx : IsLeftRegular x) : IsRightRegular (star x) :=
   fun a b h => star_injective <| hx <| by simpa using congr(star $h)
 
-protected theorem IsRightRegular.star [Mul R] [Star R] [InvolutiveStar R] [StarMul R] {x : R}
+protected theorem IsRightRegular.star [Mul R] [Star R] [StarMul R] {x : R}
     (hx : IsRightRegular x) : IsLeftRegular (star x) :=
   fun a b h => star_injective <| hx <| by simpa using congr(star $h)
 
-protected theorem IsRegular.star [Mul R] [Star R] [InvolutiveStar R] [StarMul R] {x : R}
+protected theorem IsRegular.star [Mul R] [Star R] [StarMul R] {x : R}
     (hx : IsRegular x) : IsRegular (star x) :=
   ⟨hx.right.star, hx.left.star⟩
 
 @[simp]
-theorem isRightRegular_star_iff [Mul R] [Star R] [InvolutiveStar R] [StarMul R] {x : R} :
+theorem isRightRegular_star_iff [Mul R] [Star R] [StarMul R] {x : R} :
     IsRightRegular (star x) ↔ IsLeftRegular x :=
   ⟨fun h => star_star x ▸ h.star, (·.star)⟩
 
 @[simp]
-theorem isLeftRegular_star_iff [Mul R] [Star R] [InvolutiveStar R] [StarMul R] {x : R} :
+theorem isLeftRegular_star_iff [Mul R] [Star R] [StarMul R] {x : R} :
     IsLeftRegular (star x) ↔ IsRightRegular x :=
   ⟨fun h => star_star x ▸ h.star, (·.star)⟩
 
 @[simp]
-theorem isRegular_star_iff [Mul R] [Star R] [InvolutiveStar R] [StarMul R] {x : R} :
+theorem isRegular_star_iff [Mul R] [Star R] [StarMul R] {x : R} :
     IsRegular (star x) ↔ IsRegular x := by
   rw [isRegular_iff, isRegular_iff, isRightRegular_star_iff, isLeftRegular_star_iff, and_comm]
 
@@ -597,6 +589,7 @@ preserves `star` and `*` to star magma. -/
 protected lemma starMul [Star R] [Mul R] [Mul S] [Star S] [StarMul S] (hf : Injective f)
     (star : ∀ x, f (star x) = star (f x)) (mul : ∀ x y, f (x * y) = f x * f y) :
     StarMul R where
+  toInvolutiveStar := hf.involutiveStar f star
   star_mul x y := hf <| by rw [star, mul, star_mul, mul, star, star]
 
 /-- A additive monoid endowed with `star` is an additive star monoid if it admits an injective map

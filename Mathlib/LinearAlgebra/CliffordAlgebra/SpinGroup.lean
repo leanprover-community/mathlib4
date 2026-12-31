@@ -255,10 +255,8 @@ instance : Group (pinGroup Q) where
   inv := star
   inv_mul_cancel := star_mul_self
 
-instance : InvolutiveStar (pinGroup Q) where
-  star_involutive _ := Subtype.ext <| star_involutive _
-
 instance : StarMul (pinGroup Q) where
+  star_involutive _ := Subtype.ext <| star_involutive _
   star_mul _ _ := Subtype.ext <| star_mul _ _
 
 instance : Inhabited (pinGroup Q) :=
@@ -388,10 +386,8 @@ instance : Group (spinGroup Q) where
   inv := star
   inv_mul_cancel := star_mul_self
 
-instance : InvolutiveStar (spinGroup Q) where
-  star_involutive _ := Subtype.ext <| star_involutive _
-
 instance : StarMul (spinGroup Q) where
+  star_involutive _ := Subtype.ext <| star_involutive _
   star_mul _ _ := Subtype.ext <| star_mul _ _
 
 instance : Inhabited (spinGroup Q) :=

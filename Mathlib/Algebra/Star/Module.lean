@@ -254,7 +254,7 @@ end SelfSkewAdjoint
 section algebraMap
 
 variable {R A : Type*} [CommSemiring R] [Star R] [Semiring A]
-variable [Star A] [InvolutiveStar A] [StarMul A] [Algebra R A] [StarModule R A]
+variable [Star A] [StarMul A] [Algebra R A] [StarModule R A]
 
 @[simp]
 theorem algebraMap_star_comm (r : R) : algebraMap R A (star r) = star (algebraMap R A r) := by
@@ -271,7 +271,7 @@ lemma isSelfAdjoint_algebraMap_iff {r : R} (h : Function.Injective (algebraMap R
 
 end algebraMap
 
-@[simp] theorem isIdempotentElem_star_iff {R : Type*} [Mul R] [Star R] [InvolutiveStar R]
+@[simp] theorem isIdempotentElem_star_iff {R : Type*} [Mul R] [Star R]
     [StarMul R] {a : R} : IsIdempotentElem (star a) ↔ IsIdempotentElem a := by
   simp [IsIdempotentElem, ← star_mul]
 

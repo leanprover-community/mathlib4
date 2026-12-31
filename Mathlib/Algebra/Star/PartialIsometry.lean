@@ -48,8 +48,7 @@ variable (R) in
   simp [isStarPartialIsometry_iff]
 
 variable (R) in
-@[simp] protected lemma one [MulOneClass R] [Star R] [InvolutiveStar R] [StarMul R] :
-    IsStarPartialIsometry (1 : R) :=
+@[simp] protected lemma one [MulOneClass R] [Star R] [StarMul R] : IsStarPartialIsometry (1 : R) :=
   (IsStarProjection.one R).isStarPartialIsometry
 
 section map
@@ -75,7 +74,7 @@ end map
 protected alias ⟨_, neg⟩ := isStarPartialIsometry_neg_iff
 
 section Semigroup
-variable [Semigroup R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [Semigroup R] [Star R] [StarMul R]
 
 protected lemma star (hx : IsStarPartialIsometry x) :
     IsStarPartialIsometry (star x) := by
@@ -115,11 +114,11 @@ lemma of_mul_star_self_eq_one [Star R] (hx : x * star x = 1) :
     IsStarPartialIsometry x := by
   simp [isStarPartialIsometry_iff, hx]
 
-lemma of_mem_unitary [Star R] [InvolutiveStar R] [StarMul R] (hx : x ∈ unitary R) :
+lemma of_mem_unitary [Star R] [StarMul R] (hx : x ∈ unitary R) :
     IsStarPartialIsometry x :=
   of_star_mul_self_eq_one (Unitary.mem_iff.mp hx).1
 
-lemma _root_.mem_unitary_iff_isStarPartialIsometry_and_isUnit [Star R] [InvolutiveStar R]
+lemma _root_.mem_unitary_iff_isStarPartialIsometry_and_isUnit [Star R]
     [StarMul R] : x ∈ unitary R ↔ IsStarPartialIsometry x ∧ IsUnit x := by
   refine ⟨fun h ↦ ⟨.of_mem_unitary h, isUnit_of_mem_unitary h⟩, fun ⟨hx, hu⟩ ↦ ?_⟩
   rw [hu.mem_unitary_iff_star_mul_self, ← hu.mul_eq_left, ← mul_assoc, hx.mul_star_mul_self]

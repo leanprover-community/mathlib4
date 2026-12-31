@@ -31,7 +31,7 @@ unitary
 /-- In a \*-monoid, `unitary R` is the submonoid consisting of all the elements `U` of
 `R` such that `star U * U = 1` and `U * star U = 1`.
 -/
-def unitary (R : Type*) [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] : Submonoid R where
+def unitary (R : Type*) [Monoid R] [Star R] [StarMul R] : Submonoid R where
   carrier := { U | star U * U = 1 ∧ U * star U = 1 }
   one_mem' := by simp only [mul_one, and_self_iff, Set.mem_ofPred_eq, star_one]
   mul_mem' := @fun U B ⟨hA₁, hA₂⟩ ⟨hB₁, hB₂⟩ => by
@@ -51,7 +51,7 @@ namespace Unitary
 
 section Monoid
 
-variable [Monoid R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [Monoid R] [Star R] [StarMul R]
 
 theorem mem_iff {U : R} : U ∈ unitary R ↔ star U * U = 1 ∧ U * star U = 1 :=
   Iff.rfl
@@ -164,12 +164,12 @@ protected theorem mul_right_inj {x y : R} (U : unitary R) :
     U * x = U * y ↔ x = y :=
   val_toUnits_apply U ▸ Units.mul_right_inj _
 
-lemma mul_inv_mem_iff {G : Type*} [Group G] [Star G] [InvolutiveStar G] [StarMul G] (a b : G) :
+lemma mul_inv_mem_iff {G : Type*} [Group G] [Star G] [StarMul G] (a b : G) :
     a * b⁻¹ ∈ unitary G ↔ star a * a = star b * b := by
   rw [(Group.isUnit _).mem_unitary_iff_star_mul_self, star_mul, star_inv, mul_assoc,
     inv_mul_eq_iff_eq_mul, mul_one, ← mul_assoc, mul_inv_eq_iff_eq_mul]
 
-lemma inv_mul_mem_iff {G : Type*} [Group G] [Star G] [InvolutiveStar G] [StarMul G] (a b : G) :
+lemma inv_mul_mem_iff {G : Type*} [Group G] [Star G] [StarMul G] (a b : G) :
     a⁻¹ * b ∈ unitary G ↔ a * star a = b * star b := by
   simpa [← mul_inv_rev] using mul_inv_mem_iff a⁻¹ b⁻¹
 
@@ -219,8 +219,7 @@ end Monoid
 end Unitary
 
 namespace Prod
-variable {R S : Type*} [Monoid R] [Monoid S] [Star R] [InvolutiveStar R] [StarMul R] [Star S]
-  [InvolutiveStar S] [StarMul S]
+variable {R S : Type*} [Monoid R] [Monoid S] [Star R] [StarMul R] [Star S] [StarMul S]
 
 lemma mem_unitary_iff {p : R × S} : p ∈ unitary (R × S) ↔ p.1 ∈ unitary R ∧ p.2 ∈ unitary S := by
   simp [Unitary.mem_iff, Prod.ext_iff, and_and_and_comm]
@@ -232,8 +231,7 @@ lemma unitary_eq : unitary (R × S) = (unitary R).prod (unitary S) :=
 end Prod
 
 namespace Pi
-variable {ι} {R : ι → Type*} [Π i, Monoid (R i)] [Π i, Star (R i)] [Π i, InvolutiveStar (R i)]
-  [Π i, StarMul (R i)]
+variable {ι} {R : ι → Type*} [Π i, Monoid (R i)] [Π i, Star (R i)] [Π i, StarMul (R i)]
 
 lemma mem_unitary_iff {p : Π i, R i} : p ∈ unitary (Π i, R i) ↔ ∀ i, p i ∈ unitary (R i) := by
   simp [Unitary.mem_iff, funext_iff, forall_and]
@@ -244,14 +242,14 @@ lemma unitary_eq : unitary (Π i, R i) = .pi .univ fun i => unitary (R i) := by
   simp [mem_unitary_iff, Submonoid.mem_pi]
 
 @[simp]
-lemma const_mem_unitary_iff {R : Type*} [Nonempty ι] [Monoid R] [Star R] [InvolutiveStar R]
+lemma const_mem_unitary_iff {R : Type*} [Nonempty ι] [Monoid R] [Star R]
     [StarMul R] {r : R} : Function.const ι r ∈ unitary (ι → R) ↔ r ∈ unitary R := by
   simp [mem_unitary_iff]
 
 end Pi
 
 namespace MulOpposite
-variable {R : Type*} [Monoid R] [Star R] [InvolutiveStar R] [StarMul R]
+variable {R : Type*} [Monoid R] [Star R] [StarMul R]
 
 lemma mem_unitary_iff {p : Rᵐᵒᵖ} : p ∈ unitary Rᵐᵒᵖ ↔ p.unop ∈ unitary R := by
   simp [Unitary.mem_iff, ← MulOpposite.unop_inj, and_comm]
@@ -265,7 +263,7 @@ end MulOpposite
 
 section Group
 
-variable {G : Type*} [Group G] [Star G] [InvolutiveStar G] [StarMul G]
+variable {G : Type*} [Group G] [Star G] [StarMul G]
 
 theorem Unitary.inv_mem {g : G} (hg : g ∈ unitary G) : g⁻¹ ∈ unitary G := by
   simp_rw [mem_iff, star_inv, ← mul_inv_rev, inv_eq_one] at *
@@ -301,8 +299,7 @@ section
 
 variable {A : Type*}
   [Monoid R] [Monoid A] [MulAction R A] [SMulCommClass R A A]
-  [IsScalarTower R A A] [Star R] [InvolutiveStar R] [StarMul R] [Star A] [InvolutiveStar A]
-  [StarMul A] [StarModule R A]
+  [IsScalarTower R A A] [Star R] [StarMul R] [Star A] [StarMul A] [StarModule R A]
 
 lemma smul_mem_of_mem {r : R} {a : A} (hr : r ∈ unitary R) (ha : a ∈ unitary A) :
     r • a ∈ unitary A := by
@@ -330,8 +327,8 @@ end
 section
 
 variable {S A : Type*}
-  [Monoid R] [Monoid S] [Monoid A] [Star R] [InvolutiveStar R] [StarMul R] [Star S]
-  [InvolutiveStar S] [StarMul S] [Star A] [InvolutiveStar A] [StarMul A] [MulAction R S]
+  [Monoid R] [Monoid S] [Monoid A] [Star R] [StarMul R] [Star S]
+  [StarMul S] [Star A] [StarMul A] [MulAction R S]
   [MulAction R A] [MulAction S A] [StarModule R S] [StarModule R A] [StarModule S A]
   [IsScalarTower R A A] [IsScalarTower S A A]
   [SMulCommClass R A A] [SMulCommClass S A A]
@@ -349,8 +346,8 @@ end SMul
 
 section Map
 
-variable {R S T : Type*} [Monoid R] [Star R] [InvolutiveStar R] [StarMul R] [Monoid S] [Star S]
-  [InvolutiveStar S] [StarMul S] [Monoid T] [Star T] [InvolutiveStar T] [StarMul T]
+variable {R S T : Type*} [Monoid R] [Star R] [StarMul R] [Monoid S] [Star S]
+  [StarMul S] [Monoid T] [Star T] [StarMul T]
 
 lemma map_mem {F : Type*} [FunLike F R S] [StarHomClass F R S] [MonoidHomClass F R S]
     (f : F) {r : R} (hr : r ∈ unitary R) : f r ∈ unitary S := by
@@ -413,7 +410,7 @@ lemma toMonoidHom_mapEquiv (f : R ≃⋆* S) :
 
 /-- The unitary subgroup of the units is equivalent to the unitary elements of the monoid. -/
 @[simps!]
-def _root_.unitarySubgroupUnitsEquiv {M : Type*} [Monoid M] [Star M] [InvolutiveStar M]
+def _root_.unitarySubgroupUnitsEquiv {M : Type*} [Monoid M] [Star M]
     [StarMul M] : unitarySubgroup Mˣ ≃* unitary M where
   toFun x := ⟨x.val, congr($(x.prop.1).val), congr($(x.prop.2).val)⟩
   invFun x := ⟨⟨x, star x, x.prop.2, x.prop.1⟩, Units.ext x.prop.1, Units.ext x.prop.2⟩
@@ -425,7 +422,7 @@ end Map
 
 section CommMonoid
 
-variable [CommMonoid R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [CommMonoid R] [Star R] [StarMul R]
 
 instance : CommGroup (unitary R) :=
   { (inferInstance : Group (unitary R)), Submonoid.toCommMonoid _ with }
@@ -440,7 +437,7 @@ end CommMonoid
 
 section GroupWithZero
 
-variable [GroupWithZero R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [GroupWithZero R] [Star R] [StarMul R]
 
 @[norm_cast]
 theorem coe_inv (U : unitary R) : ↑U⁻¹ = (U⁻¹ : R) :=
@@ -479,8 +476,7 @@ section UnitaryConjugate
 
 universe u
 
-variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A] [Star A] [InvolutiveStar A]
-  [StarMul A]
+variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A] [Star A] [StarMul A]
 
 /-- Unitary conjugation preserves the spectrum, star on right. -/
 @[simp]

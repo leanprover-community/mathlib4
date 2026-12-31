@@ -28,10 +28,8 @@ variable {α : Type*}
 instance : Star (FreeMonoid α) where
   star := ofList ∘ .reverse ∘ toList
 
-instance : InvolutiveStar (FreeMonoid α) where
-  star_involutive _ := by simp [star]
-
 instance : StarMul (FreeMonoid α) where
+  star_involutive _ := by simp [star]
   star_mul _ _ := by simp [star]
 
 @[simp]

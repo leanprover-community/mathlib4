@@ -158,8 +158,7 @@ end AddMul
 
 section StarMul
 variable [∀ i, Mul (G i)] [∀ i j h, MulHomClass (T h) (G i) (G j)]
-variable [∀ i, Star (G i)] [∀ i, InvolutiveStar (G i)] [∀ i, StarMul (G i)]
-  [∀ i j h, StarHomClass (T h) (G i) (G j)]
+variable [∀ i, Star (G i)] [∀ i, StarMul (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
 
 instance : StarMul (DirectLimit G f) where
   star_mul := DirectLimit.induction₂ _ fun i _ _ ↦ by simp_rw [mul_def, star_def, star_mul, mul_def]

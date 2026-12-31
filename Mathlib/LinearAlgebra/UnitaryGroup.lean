@@ -304,8 +304,6 @@ instance : Star (specialUnitaryGroup n α) where
 
 instance : StarMul (specialUnitaryGroup n α) where
   star_mul A B := Subtype.ext <| star_mul A.val B.val
-
-instance : InvolutiveStar (specialUnitaryGroup n α) where
   star_involutive A := Subtype.ext <| star_involutive A.val
 
 @[simp, norm_cast]
