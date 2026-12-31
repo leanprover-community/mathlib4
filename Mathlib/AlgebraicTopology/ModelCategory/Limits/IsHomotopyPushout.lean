@@ -126,6 +126,27 @@ lemma of_iso' [(weakEquivalences C).RespectsIso]
     simp only [Category.assoc, ← cancel_mono e₄.hom, commb, reassoc_of% comml,
       commr, reassoc_of% commt, sq'.w]⟩ e₁.hom e₂.hom e₃.hom e₄.hom
 
+lemma flip [(weakEquivalences C).RespectsIso]
+    [(weakEquivalences C).ContainsIdentities]
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
+    (sq : IsHomotopyPushout t l r b) :
+    IsHomotopyPushout l t b r where
+  w := sq.w.symm
+  isHomotopyColimit := by
+    have := sq.w
+    refine (IsHomotopyColimit.iff_of_weakEquivalences
+      (by exact spanHomMk (𝟙 _) (𝟙 _) (𝟙 _)) ?_ ?_ ?_ ?_).1
+      (sq.isHomotopyColimit.whisker WalkingSpan.flipEquivalence.functor)
+    · exact 𝟙 _
+    · ext (_ | _ | _) <;> cat_disch
+    · rw [FunctorCategory.weakEquivalence_iff]
+      rintro (_ | _ | _)
+      all_goals
+        dsimp
+        simp only [spanHomMk_app]
+        infer_instance
+    · infer_instance
+
 end IsHomotopyPushout
 
 end
@@ -162,6 +183,21 @@ lemma iff_of_isHomotopyPushout
   · rw [FunctorCategory.weakEquivalence_iff]
     rintro (_ | _ | _) <;> assumption
 
+lemma weakEquivalence
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : IsHomotopyPushout t l r b)
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄}
+    (sq' : IsHomotopyPushout t' l' r' b')
+    (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) (f₄ : X₄ ⟶ Y₄)
+    (commt : t ≫ f₂ = f₁ ≫ t' := by cat_disch)
+    (comml : l ≫ f₃ = f₁ ≫ l' := by cat_disch)
+    (commr : r ≫ f₄ = f₂ ≫ r' := by cat_disch)
+    (commb : b ≫ f₄ = f₃ ≫ b' := by cat_disch)
+    (_ : WeakEquivalence f₁ := by infer_instance)
+    (_ : WeakEquivalence f₂ := by infer_instance)
+    (_ : WeakEquivalence f₃ := by infer_instance) :
+    WeakEquivalence f₄ := by
+  rwa [← iff_of_isHomotopyPushout sq' sq.toCommSq f₁ f₂ f₃ f₄]
+
 lemma iff_of_isHomotopyPushout'
     {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : IsHomotopyPushout t l r b)
     {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄} (sq' : CommSq t' l' r' b')
@@ -190,6 +226,59 @@ lemma _root_.CategoryTheory.IsPushout.isHomotopyPushout
     IsHomotopyPushout t l r b where
   w := sq.w
   isHomotopyColimit := .of_isColimit sq.isColimit
+
+lemma paste_horiz_iff {X₁ X₂ X₃ X₄ X₅ X₆ : C}
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₄} {m : X₂ ⟶ X₅} {b : X₄ ⟶ X₅}
+    (sq : IsHomotopyPushout t l m b)
+    {t' : X₂ ⟶ X₃} {r : X₃ ⟶ X₆} {b' : X₅ ⟶ X₆} (sq' : CommSq t' m r b') :
+    IsHomotopyPushout (t ≫ t') l r (b ≫ b') ↔ IsHomotopyPushout t' m r b' := by
+  obtain ⟨Y₁, Y₂, Y₃, Y₄, Y₅, Y₆, tY, tY', lY, mY, rY, bY, bY', sqY, sqY', sqY'',
+    f₁, f₂, f₃, f₄, f₅, f₆, _, _, _, _, commt, commt', comml, commm, commr, commb, commb'⟩ :
+      ∃ (Y₁ Y₂ Y₃ Y₄ Y₅ Y₆ : C) (tY : Y₁ ⟶ Y₂) (tY' : Y₂ ⟶ Y₃)
+        (lY : Y₁ ⟶ Y₄) (mY : Y₂ ⟶ Y₅) (rY : Y₃ ⟶ Y₆) (bY : Y₄ ⟶ Y₅) (bY' : Y₅ ⟶ Y₆)
+        (sqY : IsHomotopyPushout tY lY mY bY) (sqY' : IsHomotopyPushout tY' mY rY bY')
+        (sqY'' : IsHomotopyPushout (tY ≫ tY') lY rY (bY ≫ bY'))
+        (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂) (f₃ : Y₃ ⟶ X₃) (f₄ : Y₄ ⟶ X₄) (f₅ : Y₅ ⟶ X₅) (f₆ : Y₆ ⟶ X₆),
+        WeakEquivalence f₁ ∧ WeakEquivalence f₂ ∧ WeakEquivalence f₃ ∧ WeakEquivalence f₄ ∧
+        tY ≫ f₂ = f₁ ≫ t ∧ tY' ≫ f₃ = f₂ ≫ t' ∧
+        lY ≫ f₄ = f₁ ≫ l ∧ mY ≫ f₅ = f₂ ≫ m ∧ rY ≫ f₆ = f₃ ≫ r ∧
+        bY ≫ f₅ = f₄ ≫ b ∧ bY' ≫ f₆ = f₅ ≫ b' := by
+    obtain ⟨Y₁, _, f₁, _, _⟩ := CofibrantObject.HoCat.exists_resolution X₁
+    let α := (cofibrations C).factorizationData (trivialFibrations C) (f₁ ≫ l)
+    let β := (cofibrations C).factorizationData (trivialFibrations C) (f₁ ≫ t)
+    let γ := (cofibrations C).factorizationData (trivialFibrations C) (β.p ≫ t')
+    have := isCofibrant_of_cofibration β.i
+    refine ⟨Y₁, β.Z, γ.Z, α.Z, pushout β.i α.i, pushout γ.i (pushout.inl β.i α.i),
+      β.i, γ.i, α.i, pushout.inl _ _, pushout.inl _ _, pushout.inr _ _, pushout.inr _ _,
+      (IsPushout.of_hasPushout β.i α.i).isHomotopyPushout,
+      (IsPushout.of_hasPushout _ _).isHomotopyPushout,
+      ((IsPushout.of_hasPushout β.i α.i).paste_horiz
+        (IsPushout.of_hasPushout _ _)).isHomotopyPushout,
+      f₁, β.p, γ.p, α.p, pushout.desc (β.p ≫ m) (α.p ≫ b) (by simp [sq.w]),
+      pushout.desc (γ.p ≫ r) (pushout.desc (β.p ≫ m ≫ b') (α.p ≫ b ≫ b')
+        (by simp [sq.w_assoc])) (by simp [sq'.w]),
+      inferInstance, inferInstance, inferInstance, inferInstance, by cat_disch⟩
+  have := sqY.weakEquivalence sq f₁ f₂ f₄ f₅
+  rw [sqY'.iff_of_isHomotopyPushout' sq' f₂ f₃ f₅ f₆,
+    sqY''.iff_of_isHomotopyPushout' (sq.toCommSq.horiz_comp sq') f₁ f₃ f₄ f₆
+      (by simp [commt', reassoc_of% commt]) comml commr (by simp [commb', reassoc_of% commb])]
+
+lemma paste_horiz {X₁ X₂ X₃ X₄ X₅ X₆ : C}
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₄} {m : X₂ ⟶ X₅} {b : X₄ ⟶ X₅}
+    (sq : IsHomotopyPushout t l m b)
+    {t' : X₂ ⟶ X₃} {r : X₃ ⟶ X₆} {b' : X₅ ⟶ X₆}
+    (sq' : IsHomotopyPushout t' m r b') :
+    IsHomotopyPushout (t ≫ t') l r (b ≫ b') := by
+  rwa [paste_horiz_iff sq sq'.toCommSq]
+
+lemma of_left {X₁ X₂ X₃ X₄ X₅ X₆ : C}
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₄} {b : X₄ ⟶ X₅}
+    {t' : X₂ ⟶ X₃} {r : X₃ ⟶ X₆} {b' : X₅ ⟶ X₆}
+    (sq'' : IsHomotopyPushout (t ≫ t') l r (b ≫ b'))
+    {m : X₂ ⟶ X₅} (sq' : CommSq t' m r b')
+    (sq : IsHomotopyPushout t l m b) :
+    IsHomotopyPushout t' m r b' := by
+  rwa [← paste_horiz_iff sq sq']
 
 end IsHomotopyPushout
 

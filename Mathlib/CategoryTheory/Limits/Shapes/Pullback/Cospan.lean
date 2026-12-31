@@ -346,4 +346,18 @@ end
 
 end
 
+@[simps, implicit_reducible]
+def WalkingCospan.flipEquivalence : WalkingCospan ≌ WalkingCospan where
+  functor := cospan Hom.inr Hom.inl
+  inverse := cospan Hom.inr Hom.inl
+  unitIso := (cospanIsoMk (by exact Iso.refl _) (by exact Iso.refl _) (by exact Iso.refl _)).symm
+  counitIso := (cospanIsoMk (by exact Iso.refl _) (by exact Iso.refl _) (by exact Iso.refl _)).symm
+
+@[simps, implicit_reducible]
+def WalkingSpan.flipEquivalence : WalkingSpan ≌ WalkingSpan where
+  functor := span Hom.snd Hom.fst
+  inverse := span Hom.snd Hom.fst
+  unitIso := (spanIsoMk (by exact Iso.refl _) (by exact Iso.refl _) (by exact Iso.refl _)).symm
+  counitIso := (spanIsoMk (by exact Iso.refl _) (by exact Iso.refl _) (by exact Iso.refl _)).symm
+
 end CategoryTheory.Limits

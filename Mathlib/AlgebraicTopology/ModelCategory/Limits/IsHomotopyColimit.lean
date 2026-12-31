@@ -291,6 +291,15 @@ lemma of_precompose [(weakEquivalences C).ContainsIdentities]
     IsHomotopyColimit c := by
   simpa using hc
 
+section
+
+variable {J' : Type*} [Category* J'] [HasHomotopyColimitsOfShape J' C]
+
+lemma whisker (hc : IsHomotopyColimit c) (F : J' ⥤ J) [F.IsEquivalence] :
+    IsHomotopyColimit (c.whisker F) := sorry
+
+end
+
 end IsHomotopyColimit
 
 end
