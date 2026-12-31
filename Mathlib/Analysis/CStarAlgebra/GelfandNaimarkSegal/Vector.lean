@@ -30,6 +30,11 @@ open Function ComplexOrder Complex InnerProductSpace
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] (f : A →ₚ[ℂ] ℂ)
 
+/--
+This is the set of non-negative elements of a C⋆-algebra that are contained in the closed unit ball.
+This set is in contained in `approximateUnit A` and its elements have various nice properties of
+which simp and grind make susbstantial use.
+-/
 abbrev CStarAlgebra.unitInterval (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] :=
   {a : A | 0 ≤ a ∧ ‖a‖ ≤ 1}
 
@@ -132,7 +137,7 @@ theorem PositiveLinearMap.GNSvec_exists :
     have := (Complex.lt_def.mp (this)).left
     norm_cast at this
     have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
-      ‖f‖ - (ε ^ 2 / 32) = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
+      _ = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
       _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
       _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux b hb]
       _ ≤ (f (b * α)).re := by simp
@@ -176,8 +181,8 @@ theorem PositiveLinearMap.GNSvec_exists :
     _ = ε ^ 2 / 64 := by simp
 
 /--
-The vector associated to the GNS representation. Defined as the limit of the approximate unit in
-`f.GNS`.
+The vector associated to the GNS representation. Defined as the limit in `f.GNS` of the approximate
+unit of A.
 -/
 noncomputable
 def PositiveLinearMap.GNSvec : f.GNS :=
