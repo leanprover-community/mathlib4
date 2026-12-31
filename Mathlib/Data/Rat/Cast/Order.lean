@@ -16,8 +16,6 @@ public import Mathlib.Tactic.Positivity.Core
 
 @[expose] public section
 
-variable {α : Type*}
-
 namespace Rat
 variable {p q : ℚ}
 

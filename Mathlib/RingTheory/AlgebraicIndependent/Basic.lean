@@ -35,7 +35,7 @@ open Function Set MvPolynomial Algebra
 
 universe u v v'
 
-variable {ι : Type u} {ι' R : Type*} {A : Type v} {A' : Type v'} {x : ι → A}
+variable {ι : Type u} {R : Type*} {A : Type v} {A' : Type v'} {x : ι → A}
 variable [CommRing R] [CommRing A] [CommRing A'] [Algebra R A] [Algebra R A']
 
 variable (R A) in
@@ -184,7 +184,7 @@ theorem AlgebraicIndependent.restrictScalars {K : Type*} [CommRing K] [Algebra R
 
 section RingHom
 
-variable {S B FRS FAB : Type*} [CommRing S] [CommRing B] [Algebra S B]
+variable {S B : Type*} [CommRing S] [CommRing B] [Algebra S B]
 
 section
 

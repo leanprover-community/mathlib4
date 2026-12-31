@@ -22,7 +22,7 @@ open Real Module
 
 open scoped InnerProductSpace
 
-variable {𝕜 E F : Type*} [RCLike 𝕜]
+variable {𝕜 E : Type*} [RCLike 𝕜]
 
 section Submodule
 

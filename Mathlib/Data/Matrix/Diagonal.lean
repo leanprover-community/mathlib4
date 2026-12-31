@@ -27,7 +27,7 @@ assert_not_exists Algebra TrivialStar
 universe u u' v w
 
 variable {l m n : Type*}
-variable {R : Type*} {S : Type*} {α : Type v} {β : Type w}
+variable {R : Type*} {α : Type v} {β : Type w}
 
 namespace Matrix
 

@@ -213,7 +213,7 @@ instance Quotient.finite {α : Sort*} [Finite α] (s : Setoid α) : Finite (Quot
 
 namespace Fintype
 
-variable [Fintype α] [Fintype β]
+variable [Fintype α]
 
 theorem card_eq_one_iff : card α = 1 ↔ ∃ x : α, ∀ y, y = x := by
   rw [← card_unit, card_eq]

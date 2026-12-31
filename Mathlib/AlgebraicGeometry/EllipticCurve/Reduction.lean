@@ -63,8 +63,6 @@ noncomputable def integralModel (W : WeierstrassCurve K) [hW : IsIntegral R W] :
     WeierstrassCurve R :=
   hW.integral.choose
 
-variable (W : WeierstrassCurve K) [hW : IsIntegral R W]
-
 lemma baseChange_integralModel_eq (W : WeierstrassCurve K) [hW : IsIntegral R W] :
     (integralModel R W)⁄K = W :=
   hW.integral.choose_spec.symm

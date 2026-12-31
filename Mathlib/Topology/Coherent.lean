@@ -36,7 +36,7 @@ public section
 
 open Filter Set
 
-variable {X : Type*} [TopologicalSpace X] {S : Set (Set X)} {t : Set X} {x : X}
+variable {X : Type*} [TopologicalSpace X] {S : Set (Set X)} {t : Set X}
 
 namespace Topology.IsCoherentWith
 

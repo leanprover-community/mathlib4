@@ -34,7 +34,7 @@ open Finset Function
 
 noncomputable section
 
-variable {Γ R V α β : Type*}
+variable {Γ R V : Type*}
 
 namespace HahnSeries
 

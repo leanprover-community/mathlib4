@@ -26,8 +26,6 @@ open Filter
 
 universe u v w
 
-variable {α : Type u}
-
 namespace Int
 
 open Metric

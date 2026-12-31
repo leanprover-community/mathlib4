@@ -201,8 +201,6 @@ def mk' [CharZero R] [IsDomain R]
     refine (coroot_eq_coreflection_of_root_eq' p root coroot hp hr hc ?_).symm
     rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
 
-variable [P.IsRootSystem]
-
 /-- In characteristic zero over an integral domain, a finite root system is determined entirely by
 its roots. -/
 protected lemma IsRootSystem.ext [CharZero R] [IsDomain R]

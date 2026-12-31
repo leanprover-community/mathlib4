@@ -121,9 +121,9 @@ end MulZeroOneClass
 
 section MonoidWithZero
 
-variable [GroupWithZero G₀] [Nontrivial M₀] [MonoidWithZero M₀'] [FunLike F G₀ M₀]
-  [MonoidWithZeroHomClass F G₀ M₀] [FunLike F' G₀ M₀']
-  (f : F) {a : G₀}
+variable [GroupWithZero G₀] [MonoidWithZero M₀']
+  [FunLike F' G₀ M₀']
+  {a : G₀}
 
 theorem eq_on_inv₀ [MonoidWithZeroHomClass F' G₀ M₀'] (f g : F') (h : f a = g a) :
     f a⁻¹ = g a⁻¹ := by

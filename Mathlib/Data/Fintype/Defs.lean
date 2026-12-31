@@ -71,7 +71,7 @@ end Finset
 
 namespace List
 
-variable [DecidableEq α] {f : α → β} {s : Finset α} {t' : Finset β}
+variable {f : α → β} {s : Finset α} {t' : Finset β}
 
 instance [DecidableEq β] : Decidable (Set.InjOn f s) :=
   -- Use custom implementation for better performance.

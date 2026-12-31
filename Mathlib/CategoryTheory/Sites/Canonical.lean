@@ -44,7 +44,7 @@ open Sieve
 
 variable {C : Type u} [Category.{v} C]
 
-variable {P : Cᵒᵖ ⥤ Type w} {X : C} (J : GrothendieckTopology C)
+variable {P : Cᵒᵖ ⥤ Type w} (J : GrothendieckTopology C)
 
 namespace Sheaf
 

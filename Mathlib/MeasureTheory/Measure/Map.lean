@@ -37,7 +37,7 @@ open Filter hiding map
 namespace MeasureTheory
 
 variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
-  {μ ν : Measure α} {s : Set α}
+  {μ ν : Measure α}
 
 namespace Measure
 
@@ -264,7 +264,7 @@ namespace MeasurableEmbedding
 
 open MeasureTheory Measure
 
-variable {m0 : MeasurableSpace α} {m1 : MeasurableSpace β} {f : α → β} {μ ν : Measure α}
+variable {m0 : MeasurableSpace α} {m1 : MeasurableSpace β} {f : α → β}
 
 nonrec theorem map_apply (hf : MeasurableEmbedding f) (μ : Measure α) (s : Set β) :
     μ.map f s = μ (f ⁻¹' s) := by

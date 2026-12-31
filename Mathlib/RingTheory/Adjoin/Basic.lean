@@ -39,11 +39,8 @@ section Semiring
 
 variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
 variable [Algebra R S] [Algebra R A] [Algebra S A] [Algebra R B] [IsScalarTower R S A]
-variable {s t : Set A}
 
-variable (R A)
-
-variable {A} (s)
+variable (R)
 
 theorem adjoin_prod_le (s : Set A) (t : Set B) :
     adjoin R (s ×ˢ t) ≤ (adjoin R s).prod (adjoin R t) :=

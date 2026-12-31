@@ -44,7 +44,7 @@ namespace Finset
 variable {G : Type*} [DecidableEq G]
 
 section Group
-variable [Group G] {A B C : Finset G}
+variable [Group G] {A B : Finset G}
 
 /-! ### Noncommutative Ruzsa triangle inequality -/
 

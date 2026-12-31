@@ -21,7 +21,7 @@ universe v
 
 open List Nat Function
 
-variable {α : Type*} {β : Type v} {γ : Type*}
+variable {α : Type*}
 
 namespace Multiset
 
@@ -115,7 +115,7 @@ end
 
 section
 
-variable [DecidableEq α] {s t u : Multiset α}
+variable [DecidableEq α] {s : Multiset α}
 
 /-- `count a s` is the multiplicity of `a` in `s`. -/
 def count (a : α) : Multiset α → ℕ :=
@@ -199,8 +199,6 @@ end
 
 section Rel
 
-variable {δ : Type*} {r : α → β → Prop} {p : γ → δ → Prop}
-
 theorem Rel.countP_eq (r : α → α → Prop) [IsTrans α r] [Std.Symm r] {s t : Multiset α} (x : α)
     [DecidablePred (r x)] (h : Rel r s t) : countP (r x) s = countP (r x) t := by
   induction s using Multiset.induction_on generalizing t with
@@ -215,7 +213,7 @@ end Rel
 
 section Nodup
 
-variable {s : Multiset α} {a : α}
+variable {s : Multiset α}
 
 theorem nodup_iff_count_le_one [DecidableEq α] {s : Multiset α} : Nodup s ↔ ∀ a, count a s ≤ 1 :=
   Quot.induction_on s fun _l => by

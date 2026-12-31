@@ -26,7 +26,7 @@ universe u
 variable {ι R R₂ M : Type*}
 
 namespace Module.Basis
-variable [Semiring R] [AddCommMonoid M] [Module R M] (b : Basis ι R M)
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section SMul
 variable {G G'}
@@ -68,8 +68,6 @@ instance [SMul G G'] [IsScalarTower G G' M] : IsScalarTower G G' (Basis ι R M) 
 end SMul
 
 section CommSemiring
-
-variable {v : ι → M} {x y : M}
 
 theorem groupSMul_span_eq_top {G : Type*} [Group G] [SMul G R] [MulAction G M]
     [IsScalarTower G R M] {v : ι → M} (hv : Submodule.span R (Set.range v) = ⊤) {w : ι → G} :

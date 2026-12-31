@@ -583,7 +583,7 @@ section
 variable [ConditionallyCompleteLattice α] [ConditionallyCompleteLattice β]
   [PartialOrder γ] [OrderSupSet γ] {s : Set α} {t : Set β}
 
-variable {l u : α → β → γ} {l₁ u₁ : β → γ → α} {l₂ u₂ : α → γ → β}
+variable {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
 to_dual_name_hint L U, L₁ U₁, L₂ U₂
 
 @[to_dual]

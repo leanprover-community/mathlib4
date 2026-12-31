@@ -127,8 +127,6 @@ theorem append_left {t₁ t₂ : List α} (h : Shortlex r t₁ t₂) (s : List �
 
 section WellFounded
 
-variable {h : WellFounded r}
-
 private theorem _root_.Acc.shortlex {a : α} {b : List α} (aca : Acc r a)
     (acb : Acc (Shortlex r) b)
     (ih : ∀ s : List α, s.length < (a :: b).length → Acc (Shortlex r) s) :
