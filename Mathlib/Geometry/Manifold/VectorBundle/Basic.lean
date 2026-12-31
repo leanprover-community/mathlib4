@@ -725,7 +725,7 @@ variable [Z.IsContMDiff IB n]
 `VectorPrebundle`. -/
 instance isContMDiff_toVectorPrebundle : Z.toVectorPrebundle.IsContMDiff IB n where
   exists_contMDiffCoordChange := by
-    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+    rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
     exact ⟨Z.coordChange i j, Z.contMDiffOn_coordChange IB i j,
       fun b hb v ↦ (Z.localPretriv_coordChange i j hb v).symm⟩
 

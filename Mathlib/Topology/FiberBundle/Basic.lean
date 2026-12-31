@@ -493,7 +493,7 @@ theorem continuous_symm_of_mem_pretrivializationAtlas (he : e ∈ a.pretrivializ
   let := a.totalSpaceTopology
   rw [continuousOn_iff_continuous_domRestrict]
   refine continuous_generateFrom_iff.2 ?_
-  rintro _ ⟨e', he', s, hs, rfl⟩
+  rintro - ⟨e', he', s, hs, rfl⟩
   refine isOpen_induced_iff.2 ⟨_, (a.continuous_trivChange e' he' e he).isOpen_inter_preimage
     (e'.isOpen_target_inter_preimage_symm_source e) hs, ?_⟩
   ext ⟨x, hx⟩
@@ -803,7 +803,7 @@ def toFiberPrebundle : FiberPrebundle F Z.Fiber where
   mem_base_pretrivializationAt := Z.mem_baseSet_at
   pretrivialization_mem_atlas b := mem_range_self _
   continuous_trivChange := by
-    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+    rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
     have h := Z.localTrivAsPartialEquiv_trans j i
     change ContinuousOn ((Z.localTrivAsPartialEquiv j).symm.trans (Z.localTrivAsPartialEquiv i))
       ((Z.localTrivAsPartialEquiv j).symm.trans (Z.localTrivAsPartialEquiv i)).source
@@ -971,7 +971,7 @@ instance fiberBundle : FiberBundle F Z.Fiber :=
 theorem mem_trivializationAtlas_iff (e : Trivialization F (π F Z.Fiber)) :
     e ∈ trivializationAtlas F Z.Fiber ↔ ∃ i, Z.localTriv i = e := by
   constructor
-  · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
+  · rintro ⟨-, ⟨i, rfl⟩, rfl⟩
     exact ⟨i, rfl⟩
   · rintro ⟨i, rfl⟩
     exact ⟨_, mem_range_self i, rfl⟩
