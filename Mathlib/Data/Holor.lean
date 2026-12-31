@@ -86,7 +86,7 @@ variable {d : ℕ}
 
 /-- Prepend a new dimension to a `HolorIndex`. -/
 def cons (i : Fin d) (is : HolorIndex ds) : HolorIndex (d :: ds) :=
-  ⟨i :: is.1, List.Forall₂.cons i.isLt is.2⟩
+  ⟨i :: is.val, List.Forall₂.cons i.isLt is.property⟩
 
 /-- The finite set of all `HolorIndex`s for a given list of dimensions. -/
 private def univ' : (ds : List ℕ) → Finset (HolorIndex ds)
