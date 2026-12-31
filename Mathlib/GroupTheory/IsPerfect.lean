@@ -31,7 +31,7 @@ Among the basic results, we show that
 * `IsPerfect.ofSurjective`: The image of a perfect group under a surjective monoid
   homomorphism is perfect.
 * `IsSimpleGroup.isPerfect_iff`: A simple group is perfect if and only if it is not commutative.
-* `IsPerfect.map_inf_eq_top`: If a homomorphism takes two normal subgroups of a group onto a 
+* `IsPerfect.map_inf_eq_top`: If a homomorphism takes two normal subgroups of a group onto a
   perfect group, then it does the same to their intersection.
 -/
 
