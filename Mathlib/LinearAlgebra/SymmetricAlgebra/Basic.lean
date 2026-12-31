@@ -187,10 +187,11 @@ theorem ιInv_ι (x : M) : ιInv (ι R M x) = x := ι_leftInverse x
 
 variable (R) in
 @[simp]
-theorem ι_inj (x y : M) : ι R M x = ι R M y ↔ x = y := ι_leftInverse.injective.eq_iff
+theorem ι_inj {x y : M} : ι R M x = ι R M y ↔ x = y := ι_leftInverse.injective.eq_iff
 
 @[simp]
-theorem ι_eq_zero_iff (x : M) : ι R M x = 0 ↔ x = 0 := by rw [← ι_inj R x 0, map_zero]
+theorem ι_eq_zero_iff {x : M} : ι R M x = 0 ↔ x = 0 :=
+  map_eq_zero_iff _ ι_leftInverse.injective
 
 /-! ### Functoriality of the symmetric algebra -/
 
@@ -278,19 +279,19 @@ def congr (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra 
 @[simp]
 theorem congr_toAlgHom (e : M ≃ₗ[R] N) : (congr e).toAlgHom = map (e : M →ₗ[R] N) := rfl
 
+@[simp]
 theorem congr_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) : congr e x = map e x := rfl
 
-@[simp]
 theorem congr_ι (e : M ≃ₗ[R] N) (m : M) : congr e (ι R M m) = ι R N (e m) := map_ι _ m
 
 @[simp]
-theorem congr_symm (e : M ≃ₗ[R] N) : (congr e).symm = congr e.symm := rfl
+theorem symm_congr (e : M ≃ₗ[R] N) : (congr e).symm = congr e.symm := rfl
 
 @[simp]
 theorem congr_refl : congr (.refl R M) = .refl := AlgEquiv.coe_toAlgHom_injective map_id
 
 @[simp]
-theorem congr_trans (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
+theorem congr_trans_congr (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
     (congr e).trans (congr e') = congr (e.trans e') :=
   AlgEquiv.coe_toAlgHom_injective (map_comp_map _ _)
 
