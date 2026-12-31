@@ -180,6 +180,12 @@ lemma support_single_add_single_subset [DecidableEq ι] {f₁ f₂ : ι} {g₁ g
   refine subset_trans Finsupp.support_add <| union_subset_iff.mpr ⟨?_, ?_⟩ <;>
   exact subset_trans Finsupp.support_single_subset (by simp)
 
+theorem disjoint_support_single {f : ι →₀ M} {a : ι} {b : M} (hf : a ∉ f.support) :
+    Disjoint (single a b).support f.support := by
+  intro s ha
+  grw [support_single_subset] at ha
+  grind
+
 theorem addCommute_iff_inter [DecidableEq ι] {f g : ι →₀ M} :
     AddCommute f g ↔ ∀ x ∈ f.support ∩ g.support, AddCommute (f x) (g x) where
   mp h := fun x _ ↦ Finsupp.ext_iff.1 h x
@@ -195,17 +201,14 @@ theorem addCommute_of_disjoint {f g : ι →₀ M} (h : Disjoint f.support g.sup
     AddCommute f g := by
   classical simp_all [addCommute_iff_inter, Finset.disjoint_iff_inter_eq_empty]
 
-theorem mapRange_single_add_of_notMem_support
-    {f : M → N} {g : ι →₀ M} {hf : f 0 = 0} {a : ι} {b : M} (hg : a ∉ g.support) :
-    mapRange f hf (single a b + g) = single a (f b) + mapRange f hf g := by
+theorem mapRange_add_of_disjoint {f : M → N} {hf : f 0 = 0} {g₁ g₂ : ι →₀ M}
+    (hg : Disjoint g₁.support g₂.support) :
+    mapRange f hf (g₁ + g₂) = mapRange f hf g₁ + mapRange f hf g₂ := by
   ext e
-  by_cases e = a <;> simp_all
-
-theorem mapRange_add_single_of_notMem_support
-    {f : M → N} {g : ι →₀ M} {hf : f 0 = 0} {a : ι} {b : M} (hg : a ∉ g.support) :
-    mapRange f hf (g + single a b) = mapRange f hf g + single a (f b) := by
-  ext e
-  by_cases e = a <;> simp_all
+  by_cases he : e ∈ g₁.support
+  · have := hg.notMem_of_mem_left_finset he
+    simp_all
+  · simp_all
 
 /-- `Finsupp.single` as an `AddMonoidHom`.
 
