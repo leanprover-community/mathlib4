@@ -212,7 +212,7 @@ end SMulWithZero
 
 section Preorder
 
-variable [AddCommMonoid α] [Preorder α] [IsBotZeroClass α] {f g : ι →₀ α}
+variable [AddMonoid α] [Preorder α] [IsBotZeroClass α] {f g : ι →₀ α}
 
 instance orderBot : OrderBot (ι →₀ α) where
   bot := 0
@@ -235,14 +235,15 @@ theorem le_iff (f g : ι →₀ α) : f ≤ g ↔ ∀ i ∈ f.support, f i ≤ g
 theorem single_le_iff {i : ι} {x : α} {f : ι →₀ α} : single i x ≤ f ↔ x ≤ f i :=
   (le_iff' _ _ support_single_subset).trans <| by simp
 
-theorem single_apply_le (f : ι →₀ α) (i : ι) : single i (f i) ≤ f := by
-  simp
-
 end Preorder
 
 section PartialOrder
 
-variable [AddCommMonoid α] [PartialOrder α] {f g : ι →₀ α}
+variable [PartialOrder α]
+
+section AddMonoid
+
+variable [AddMonoid α] {f g : ι →₀ α}
 
 lemma support_monotone [IsBotZeroClass α] : Monotone (support (α := ι) (M := α)) :=
   fun f g h a ha ↦ by rw [mem_support_iff, ← pos_iff_ne_zero] at ha ⊢; exact ha.trans_le (h _)
@@ -258,7 +259,11 @@ instance decidableLT [IsBotZeroClass α] [DecidableLE α] : DecidableLT (ι →�
 theorem add_eq_zero_iff [CanonicallyOrderedAdd α] (f g : ι →₀ α) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
   simp [DFunLike.ext_iff, forall_and]
 
-variable [CanonicallyOrderedAdd α] [Sub α] [OrderedSub α] {f g : ι →₀ α} {i : ι} {a b : α}
+end AddMonoid
+
+section OrderedSub
+
+variable [AddCommMonoid α] [CanonicallyOrderedAdd α] [Sub α] [OrderedSub α] {i : ι} {a b : α}
 
 /-- This is called `tsub` for truncated subtraction, to distinguish it with subtraction in an
 additive group. -/
@@ -305,17 +310,7 @@ lemma embDomain_tsub (f : ι ↪ κ) (f1 f2 : ι →₀ α) :
     (f1 - f2).embDomain f = f1.embDomain f - f2.embDomain f := by
   simp_rw [embDomain_eq_mapDomain, mapDomain_tsub f.injective]
 
-/--
-The support of a sum is the union of the supports, when the coefficients satisfy
-`CanonicallyOrderedAdd`.
-
-In the case where the supports are disjoint, there is also `Finsupp.support_add_eq`,
-which holds in any `AddZeroClass`.
--/
-lemma support_add_eq_union {f1 f2 : ι →₀ α} [DecidableEq ι] :
-    (f1 + f2).support = f1.support ∪ f2.support :=
-  le_antisymm support_add <| Finset.union_subset
-    (support_mono le_self_add) (support_mono le_add_self)
+end OrderedSub
 
 end PartialOrder
 
