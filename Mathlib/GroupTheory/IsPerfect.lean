@@ -144,9 +144,7 @@ lemma ofSurjective [IsPerfect G] (hf : Function.Surjective f) : IsPerfect G' := 
   exact IsPerfect.range f
 
 variable {f} in
-/-- If two normal subgroups map onto a perfect group, then so does their intersection. -/
-@[to_additive /-- If two normal additive subgroups map onto a perfect additive group, then so does
-their intersection. -/]
+@[to_additive]
 theorem map_inf_eq_top [IsPerfect G'] {A B : Subgroup G} [A.Normal] [B.Normal]
     (hA : A.map f = ⊤) (hB : B.map f = ⊤) : (A ⊓ B).map f = ⊤ := by
   rw [eq_top_iff]
