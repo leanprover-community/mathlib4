@@ -105,7 +105,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : 0 ≤ ‖f‖ := f.opNorm_nonneg
   /- We use the approximate unit property to choose a set even further along our filter so that
   dist (y * α) α < ε ^ 2 / (64 * (‖f‖ + 1)) for any y in our new set -/
-  obtain ⟨withinNorm2Set, _, _⟩ := exists_mem (Metric.tendsto_nhds.mp
+  obtain ⟨withinNorm2Set, _, withinNorm2SetProp⟩ := exists_mem (Metric.tendsto_nhds.mp
     ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (64 * (‖f‖ + 1))) (by positivity))
   /- We define the set in our filter whose elements have all the desirable properties. So, our
   goal is now essentially to prove that the set's diameter is less than ε -/
@@ -160,12 +160,10 @@ theorem PositiveLinearMap.GNSvec_exists :
   have h2 : -ε ^ 2 / 64 = -(ε ^ 2 / 64) := by field_simp
   rw [h2, ← neg_neg (f (b * α - α)), neg_re]
   apply neg_le_neg
-  grw [re_le_norm _, norm_neg, f.le_opNorm _]
-  calc
-    _ ≤ ‖f‖ * (ε ^ 2 / (64 * (‖f‖ + 1))) := by gcongr; grind [dist_eq_norm]
-    _ = (‖f‖ / (‖f‖ + 1)) * (ε ^ 2 / 64) := by field_simp
-    _ ≤ 1 * (ε ^ 2 / 64) := by field_simp; simp
-    _ = ε ^ 2 / 64 := by simp
+  simp_rw [dist_eq_norm] at withinNorm2SetProp
+  grw [re_le_norm _, norm_neg, f.le_opNorm _, withinNorm2SetProp b (by grind)]
+  field_simp
+  simp
 
 /--
 The vector associated to the GNS representation. Defined as the limit in `f.GNS` of the approximate
