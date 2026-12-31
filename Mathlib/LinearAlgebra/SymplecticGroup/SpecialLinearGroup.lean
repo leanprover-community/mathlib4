@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.SymplecticGroup
 # The symplectic group on 2 × 2 matrices and the special linear group
 
 For `n = 1`, the symplectic group is isomorphic to the special linear group:
-$\operatorname{Sp}_2(R) \cong \operatorname{SL}_2(R)$.
+$`\operatorname{Sp}_2(R) \cong \operatorname{SL}_2(R)`.
 
 More precisely, for any commutative ring, a matrix indexed by `Fin 1 ⊕ Fin 1`
 is symplectic if and only if its determinant is one.
@@ -21,9 +21,9 @@ is symplectic if and only if its determinant is one.
 
 * `SymplecticGroup.mem_iff_det_eq_one`: a matrix indexed by `ι ⊕ ι`,
   where `ι` is a subsingleton type, is symplectic if and only if its determinant is one.
-* `SymplecticGroup.subsingletonEquivSpecialLinear`: for a subsingleton `m`, the symplectic
-  group is equivalent to the special linear group on `m ⊕ m`.
-* `SymplecticGroup.finOneEquivSL2`: a group equivalence with $\operatorname{SL}_2(R)$,
+* `SymplecticGroup.subsingletonEquivSpecialLinear`: for a subsingleton `ι`, the symplectic
+  group is equivalent to the special linear group on `ι ⊕ ι`.
+* `SymplecticGroup.finOneEquivSL2`: a group equivalence with $`\operatorname{SL}_2(R)`,
   indexed by `Fin 2`.
 -/
 
@@ -33,11 +33,11 @@ namespace SymplecticGroup
 
 open Matrix
 
+variable {R ι : Type*} [Subsingleton ι] [Fintype ι] [DecidableEq ι] [CommRing R]
+
 /-- A matrix indexed by `ι ⊕ ι`, where `ι` is a subsingleton type, is symplectic
 if and only if its determinant is one. -/
-theorem mem_iff_det_eq_one
-    (ι R : Type*) [Subsingleton ι] [Fintype ι] [DecidableEq ι] [CommRing R]
-    (M : Matrix (ι ⊕ ι) (ι ⊕ ι) R) :
+theorem mem_iff_det_eq_one {M : Matrix (ι ⊕ ι) (ι ⊕ ι) R} :
     M ∈ symplecticGroup ι R ↔ M.det = 1 := by
   refine ⟨det_eq_one, fun hdet ↦ ?_⟩
   rw [← fromBlocks_toBlocks M, fromBlocks_mem_iff]
@@ -46,18 +46,19 @@ theorem mem_iff_det_eq_one
   simpa [Matrix.mul_apply, toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, toBlocks₂₂,
     Fintype.sum_subsingleton _ i, det_subsingleton_sum_subsingleton M i i, mul_comm] using hdet
 
-/-- If `m` is a subsingleton, the symplectic group is equivalent to the special linear group
-on `m ⊕ m`. The underlying matrix is unchanged. -/
-def subsingletonEquivSpecialLinear (R m : Type*) [Fintype m] [Subsingleton m]
-    [DecidableEq m] [CommRing R] :
-    ↥(symplecticGroup m R) ≃*
-      SpecialLinearGroup (m ⊕ m) R where
-  __ := Equiv.subtypeEquivRight fun A ↦ mem_iff_det_eq_one m R A
+variable (R) (ι)
+
+/-- If `ι` is a subsingleton, the symplectic group is equivalent to the special linear group
+on `ι ⊕ ι`. The underlying matrix is unchanged. -/
+def subsingletonEquivSpecialLinear :
+    ↥(symplecticGroup ι R) ≃*
+      SpecialLinearGroup (ι ⊕ ι) R where
+  __ := Equiv.subtypeEquivRight fun A ↦ mem_iff_det_eq_one (M := A)
   map_mul' _ _ := rfl
 
-/-- The symplectic group on 2 × 2 matrices is equivalent to $\operatorname{SL}_2(R)$.
+/-- The symplectic group on 2 × 2 matrices is equivalent to $`\operatorname{SL}_2(R)`.
 The source matrices are indexed by `Fin 1 ⊕ Fin 1`, and the target matrices by `Fin 2`. -/
-def finOneEquivSL2 (R : Type*) [CommRing R] :
+def finOneEquivSL2 :
     ↥(symplecticGroup (Fin 1) R) ≃*
       SpecialLinearGroup (Fin 2) R :=
   (subsingletonEquivSpecialLinear R (Fin 1)).trans
@@ -65,7 +66,6 @@ def finOneEquivSL2 (R : Type*) [CommRing R] :
 
 @[simp]
 theorem finOneEquivSL2_apply_coe
-    (R : Type*) [CommRing R]
     (A : ↥(symplecticGroup (Fin 1) R)) :
     ((finOneEquivSL2 R) A : Matrix (Fin 2) (Fin 2) R) =
       Matrix.reindex finSumFinEquiv finSumFinEquiv
@@ -73,7 +73,6 @@ theorem finOneEquivSL2_apply_coe
 
 @[simp]
 theorem finOneEquivSL2_symm_apply_coe
-    (R : Type*) [CommRing R]
     (A : SpecialLinearGroup (Fin 2) R) :
     ((finOneEquivSL2 R).symm A :
         Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) =
