@@ -15,12 +15,13 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.Sheaves.LocalPredicate
 
 /-!
-# Gluing local solutions along a map from a simply connected space
+# Gluing local solutions on a simply connected set
 
 Consider a property `p f x` of functions `f : X → P` at points `x : X`,
 where `X` is a topological space and `P` is a torsor over a group `G`.
 We think about `p f x` as "`f` solves a certain equation at `x`".
-The motivating example is `p f x = HasFDerivAt f (ω x) x`, where `ω` is a closed 1-form.
+The motivating example is `p f x = HasFDerivAt f (ω x) x`, where `ω` is a closed 1-form,
+e.g., `ω = f(z) dz` for a holomorphic function `f` on an open simply connected domain in `ℂ`.
 In this example, the codomain of `f` is an additive group acting on itself by translations,
 but the file is written for multiplicative torsors in case someone needs this generality.
 Suppose that
@@ -29,19 +30,45 @@ Suppose that
 - if `f` is a solution at `x`, then so is `c • f` for all `c : G`;
 - a solution near `x` is uniquely determined, near `x`, by its value at `x`.
 
-Let `s` be an open set, let `t` be a set of singularities such that `s \ t` is open and
-each `x ∈ s` has arbitrarily small open neighborhoods `W` such that `W \ t` is connected.
-Suppose that for each `x ∈ s`, including `x ∈ t`,
-there exists a function that is a solution at all points of `tᶜ` near `x`.
+The main result of this file is `IsSimplyConnected.exists_forall_mem_of_smul`.
+It says that for an open simply connected set `s` in a locally path connected space,
+if there exists a solution near each point of `s`,
+then there exists a single function `h : X → P` that is a solution at all points of `s`.
 
-Let `g : Y → X` be a continuous map from a simply connected locally path connected space
-that takes values in `s`.
-In `exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul`,
-we show that there exists a function `h : Y → P`
-that locally has the form `f ∘ g` away from `g ⁻¹' t`, where `f` is a local solution.
-Note that `g ⁻¹' tᶜ` does not have to be simply connected.
+## Generalizations
 
-In `exists_forall_exists_eventuallyEq_comp_of_smul`, we specialize this theorem to `t = ∅`.
+In fact, we prove a more general result,
+see `exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul`.
+It generalizes the theorem above in two directions.
+
+- We allow a set `t` of singularities.
+  We assume that `s \ t` is open, each `x ∈ s` has arbitrarily small open neighborhoods `W`
+  such that `W \ t` is connected, and for each `x ∈ s`, including `x ∈ t`,
+  there exists a function that is a solution at all points of `tᶜ` near `x`.
+  Then we find a function that is a solution on `s \ t`.
+  Note that `s \ t` does not have to be simply connected.
+
+  For 1-forms, this means that `ω` may have singularities,
+  as long as it is locally exact on the set of nonsingular points,
+  including punctured neighborhoods of the singularities.
+
+- Instead of assuming that `s` is simply connected,
+  we consider a continuous map `g : Y → X` that takes values in `s`,
+  where `Y` is a simply connected locally path connected space.
+  Then we find a function `h : Y → P` that locally has the form `f ∘ g`,
+  where `f` is a local solution.
+
+  The main example is the projection `g` of the universal covering
+  of a domain `s` that is not simply connected.
+
+The theorem about an open simply connected set corresponds to `t = ∅` and `g = id`
+(formally, `g` is the inclusion of `s` into `X`).
+We also provide versions that use only one of these two generalizations:
+
+- `IsSimplyConnected.exists_forall_mem_diff_of_smul` deals with an open simply connected set `s`
+  and a set `t` of singularities;
+- `exists_forall_exists_eventuallyEq_comp_of_smul` deals with a map `g : Y → X`
+  and no singularities.
 
 ## Implementation details
 
@@ -406,3 +433,120 @@ public theorem exists_forall_exists_eventuallyEq_comp_of_smul [LocallyConnectedS
     (fun x _ V hV ↦ by
       simpa [and_comm] using (LocallyConnectedSpace.open_connected_basis x).mem_iff.mp hV)
     (fun x hx ↦ by simpa using hx) hg fun a ↦ hexists _ (hgs a)
+
+/-- Consider a property `p f x` of functions `f : X → P` at points `x : X`,
+where `X` is a locally path connected space and `P` is a torsor over a group `G`.
+We say that `f` is a solution at `x` if `p f x` holds. Suppose that
+
+- `hcongr`: `p f x` depends only on the germ of `f` at `x`;
+- `hsmul`: if `f` is a solution at `x`, then so is `c • f` for all `c : G`;
+- `hunique`: if two functions are solutions near `x` and are equal at `x`,
+  then they are equal near `x`.
+
+Let `s` be an open simply connected set, let `t` be a set (of singularities) such that
+
+- `hst`: `s \ t` is an open set;
+- `hconn`: each point `x ∈ s` has arbitrarily small open neighborhoods `W`
+  such that `W \ t` is connected;
+- `hexists`: for each `x ∈ s`, including `x ∈ t`, there exists a function
+  that is a solution at all points of `tᶜ` near `x`.
+
+Then there exists a function that is a solution at all points of `s \ t`.
+
+For `t = ∅`, see `IsSimplyConnected.exists_forall_mem_of_smul`. -/
+@[to_additive
+/-- Consider a property `p f x` of functions `f : X → P` at points `x : X`,
+where `X` is a locally path connected space
+and `P` is an additive torsor over an additive group `G`.
+We say that `f` is a solution at `x` if `p f x` holds. Suppose that
+
+- `hcongr`: `p f x` depends only on the germ of `f` at `x`;
+- `hvadd`: if `f` is a solution at `x`, then so is `c +ᵥ f` for all `c : G`;
+- `hunique`: if two functions are solutions near `x` and are equal at `x`,
+  then they are equal near `x`.
+
+Let `s` be an open simply connected set, let `t` be a set (of singularities) such that
+
+- `hst`: `s \ t` is an open set;
+- `hconn`: each point `x ∈ s` has arbitrarily small open neighborhoods `W`
+  such that `W \ t` is connected;
+- `hexists`: for each `x ∈ s`, including `x ∈ t`, there exists a function
+  that is a solution at all points of `tᶜ` near `x`.
+
+Then there exists a function that is a solution at all points of `s \ t`.
+
+For `t = ∅`, see `IsSimplyConnected.exists_forall_mem_of_vadd`. -/]
+public theorem IsSimplyConnected.exists_forall_mem_diff_of_smul [LocallyPathConnectedSpace X]
+    {G : Type*} [Group G] [Torsor G P] {s t : Set X} (hsc : IsSimplyConnected s)
+    (hcongr : ∀ ⦃f g : X → P⦄ ⦃x⦄, f =ᶠ[𝓝 x] g → p f x → p g x)
+    (hsmul : ∀ ⦃f : X → P⦄ ⦃x⦄ (c : G), p f x → p (c • f ·) x)
+    (hunique : ∀ ⦃f g : X → P⦄ ⦃x⦄, (∀ᶠ y in 𝓝 x, p f y) → (∀ᶠ y in 𝓝 x, p g y) →
+      f x = g x → f =ᶠ[𝓝 x] g)
+    (hs : IsOpen s) (hst : IsOpen (s \ t))
+    (hconn : ∀ x ∈ s, ∀ V ∈ 𝓝 x, ∃ W ⊆ V, IsOpen W ∧ x ∈ W ∧ IsConnected (W \ t))
+    (hexists : ∀ x ∈ s, ∃ f, ∀ᶠ y in 𝓝[tᶜ] x, p f y) :
+    ∃ f : X → P, ∀ x ∈ s \ t, p f x := by
+  have := hsc.simplyConnectedSpace
+  have := hs.locallyPathConnectedSpace
+  rcases exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul hcongr hsmul hunique hs hst
+    hconn hexists continuous_subtypeVal (Subtype.property : ∀ a : s, a.val ∈ s) with ⟨h, hh⟩
+  have : Nonempty P := (hh ⟨_, hsc.nonempty.some_mem⟩).nonempty.map (· hsc.nonempty.some)
+  refine ⟨extend Subtype.val h fun _ ↦ Classical.arbitrary P, fun x hx ↦ ?_⟩
+  rcases hh ⟨x, hx.1⟩ with ⟨f, hf, hhf⟩
+  have ht : tᶜ ∈ 𝓝 x := mem_of_superset (hst.mem_nhds hx) fun _ ↦ And.right
+  rw [nhdsWithin_eq_nhds.mpr ht] at hf
+  rw [nhdsWithin_eq_nhds.mpr (continuous_subtypeVal.continuousAt ht)] at hhf
+  refine hcongr ?_ hf.self_of_nhds
+  rw [EventuallyEq, ← hs.isOpenEmbedding_subtypeVal.map_nhds_eq ⟨x, hx.1⟩, eventually_map]
+  filter_upwards [hhf] with y hy
+  rw [Subtype.val_injective.extend_apply, hy, comp_apply]
+
+/-- Consider a property `p f x` of functions `f : X → P` at points `x : X`,
+where `X` is a locally path connected space and `P` is a torsor over a group `G`.
+We say that `f` is a solution at `x` if `p f x` holds. Suppose that
+
+- `hcongr`: `p f x` depends only on the germ of `f` at `x`;
+- `hsmul`: if `f` is a solution at `x`, then so is `c • f` for all `c : G`;
+- `hunique`: if two functions are solutions near `x` and are equal at `x`,
+  then they are equal near `x`.
+
+Let `s` be an open simply connected set.
+If for each `x ∈ s`, there exists a solution near `x`,
+then there exists a function that is a solution at all points of `s`.
+
+See also `IsSimplyConnected.exists_forall_mem_diff_of_smul` for a version that allows singularities,
+`exists_forall_exists_eventuallyEq_comp_of_smul`
+for a version about a map from a simply connected space,
+and `exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_smul` for a common generalization. -/
+@[to_additive
+/-- Consider a property `p f x` of functions `f : X → P` at points `x : X`,
+where `X` is a locally path connected space
+and `P` is an additive torsor over an additive group `G`.
+We say that `f` is a solution at `x` if `p f x` holds. Suppose that
+
+- `hcongr`: `p f x` depends only on the germ of `f` at `x`;
+- `hvadd`: if `f` is a solution at `x`, then so is `c +ᵥ f` for all `c : G`;
+- `hunique`: if two functions are solutions near `x` and are equal at `x`,
+  then they are equal near `x`.
+
+Let `s` be an open simply connected set.
+If for each `x ∈ s`, there exists a solution near `x`,
+then there exists a function that is a solution at all points of `s`.
+
+See also `IsSimplyConnected.exists_forall_mem_diff_of_vadd` for a version that allows singularities,
+`exists_forall_exists_eventuallyEq_comp_of_vadd`
+for a version about a map from a simply connected space,
+and `exists_forall_exists_eventuallyEq_nhdsWithin_comp_of_vadd` for a common generalization. -/]
+public theorem IsSimplyConnected.exists_forall_mem_of_smul [LocallyPathConnectedSpace X]
+    {G : Type*} [Group G] [Torsor G P] {s : Set X} (hsc : IsSimplyConnected s)
+    (hcongr : ∀ ⦃f g : X → P⦄ ⦃x⦄, f =ᶠ[𝓝 x] g → p f x → p g x)
+    (hsmul : ∀ ⦃f : X → P⦄ ⦃x⦄ (c : G), p f x → p (c • f ·) x)
+    (hunique : ∀ ⦃f g : X → P⦄ ⦃x⦄, (∀ᶠ y in 𝓝 x, p f y) → (∀ᶠ y in 𝓝 x, p g y) →
+      f x = g x → f =ᶠ[𝓝 x] g)
+    (hs : IsOpen s) (hexists : ∀ x ∈ s, ∃ f, ∀ᶠ y in 𝓝 x, p f y) :
+    ∃ f : X → P, ∀ x ∈ s, p f x := by
+  simpa using hsc.exists_forall_mem_diff_of_smul (t := ∅) hcongr hsmul hunique hs
+    (by simpa using hs)
+    (fun x _ V hV ↦ by
+      simpa [and_comm] using (LocallyConnectedSpace.open_connected_basis x).mem_iff.mp hV)
+    (by simpa using hexists)

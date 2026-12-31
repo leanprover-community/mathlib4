@@ -23,8 +23,8 @@ Namely, we show that a closed 1-form on a convex subset of a normed space is exa
 
 We also prove that the integrals of a closed 1-form
 along 2 curves that are joined by a `C²`-smooth homotopy are equal.
-In the future, this will allow us to prove Poincaré lemma for simply connected open sets
-and, more generally, for simply connected locally convex sets.
+For Poincaré lemma on open simply connected sets,
+see `Mathlib/Analysis/PoincareLemma.lean`.
 
 ## Implementation notes
 
