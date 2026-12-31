@@ -372,41 +372,35 @@ lemma _root_.OrderIso.supBotHomCongrRight_apply {α β₁ β₂ : Type*} [Max α
 @[to_dual (attr := simp)]
 lemma _root_.OrderIso.supBotHomCongrLeft_refl {α β : Type*} [SemilatticeSup α] [OrderBot α]
     [SemilatticeSup β] [OrderBot β] :
-    (OrderIso.refl α).supBotHomCongrLeft = OrderIso.refl (SupBotHom α β) := by
-  ext; rfl
+    (OrderIso.refl α).supBotHomCongrLeft = OrderIso.refl (SupBotHom α β) := rfl
 
 @[to_dual (attr := simp)]
 lemma _root_.OrderIso.supBotHomCongrRight_refl {α β : Type*} [Max α] [Bot α] [SemilatticeSup β]
-    [OrderBot β] : (OrderIso.refl β).supBotHomCongrRight = OrderIso.refl (SupBotHom α β) := by
-  ext; rfl
+    [OrderBot β] : (OrderIso.refl β).supBotHomCongrRight = OrderIso.refl (SupBotHom α β) := rfl
 
 @[to_dual (attr := simp)]
 lemma _root_.OrderIso.symm_supBotHomCongrLeft {α₁ α₂ β : Type*} [SemilatticeSup α₁]
     [SemilatticeSup α₂] [OrderBot α₁] [OrderBot α₂] [SemilatticeSup β] [OrderBot β] (e : α₁ ≃o α₂) :
-    e.supBotHomCongrLeft.symm = e.symm.supBotHomCongrLeft (β := β) := by
-  ext; rfl
+    e.supBotHomCongrLeft.symm = e.symm.supBotHomCongrLeft (β := β) := rfl
 
 @[to_dual (attr := simp)]
 lemma _root_.OrderIso.symm_supBotHomCongrRight {α β₁ β₂ : Type*} [Max α] [Bot α] [SemilatticeSup β₁]
     [SemilatticeSup β₂] [OrderBot β₁] [OrderBot β₂] (e : β₁ ≃o β₂) :
-    e.supBotHomCongrRight.symm = e.symm.supBotHomCongrRight (α := α) := by
-  ext; rfl
+    e.supBotHomCongrRight.symm = e.symm.supBotHomCongrRight (α := α) := rfl
 
 @[to_dual (attr := simp)]
 lemma _root_.OrderIso.supBotHomCongrLeft_trans {α₁ α₂ α₃ β : Type*} [SemilatticeSup α₁]
     [SemilatticeSup α₂] [SemilatticeSup α₃] [OrderBot α₁] [OrderBot α₂] [OrderBot α₃]
     [SemilatticeSup β] [OrderBot β] (e₁ : α₁ ≃o α₂) (e₂ : α₂ ≃o α₃) :
     (e₁.trans e₂).supBotHomCongrLeft (β := β) =
-      e₁.supBotHomCongrLeft.trans e₂.supBotHomCongrLeft := by
-  ext; rfl
+      e₁.supBotHomCongrLeft.trans e₂.supBotHomCongrLeft := rfl
 
 @[to_dual (attr := simp)]
 lemma _root_.OrderIso.supBotHomCongrRight_trans {α β₁ β₂ β₃ : Type*} [Max α] [Bot α]
     [SemilatticeSup β₁] [SemilatticeSup β₂] [SemilatticeSup β₃] [OrderBot β₁] [OrderBot β₂]
     [OrderBot β₃] (e₁ : β₁ ≃o β₂) (e₂ : β₂ ≃o β₃) :
     (e₁.trans e₂).supBotHomCongrRight (α := α) =
-      e₁.supBotHomCongrRight.trans e₂.supBotHomCongrRight := by
-  ext; rfl
+      e₁.supBotHomCongrRight.trans e₂.supBotHomCongrRight := rfl
 
 /-- `Subtype.val` as a `SupBotHom`. -/
 @[to_dual (rename := Pbot → Ptop, Psup → Pinf) /-- `Subtype.val` as an `InfTopHom`. -/]
@@ -596,35 +590,29 @@ def _root_.OrderIso.boundedLatticeHomCongrRight (e : β ≃o γ) :
 
 @[simp]
 lemma _root_.OrderIso.boundedLatticeHomCongrLeft_refl :
-    (OrderIso.refl α).boundedLatticeHomCongrLeft = Equiv.refl (BoundedLatticeHom α β) := by
-  ext; rfl
+    (OrderIso.refl α).boundedLatticeHomCongrLeft = Equiv.refl (BoundedLatticeHom α β) := rfl
 
 @[simp]
 lemma _root_.OrderIso.boundedLatticeHomCongrRight_refl :
-    (OrderIso.refl β).boundedLatticeHomCongrRight = Equiv.refl (BoundedLatticeHom α β) := by
-  ext; rfl
+    (OrderIso.refl β).boundedLatticeHomCongrRight = Equiv.refl (BoundedLatticeHom α β) := rfl
 
 @[simp]
 lemma _root_.OrderIso.symm_boundedLatticeHomCongrLeft (e : α ≃o β) :
-    e.boundedLatticeHomCongrLeft.symm = e.symm.boundedLatticeHomCongrLeft (γ := γ) := by
-  ext; rfl
+    e.boundedLatticeHomCongrLeft.symm = e.symm.boundedLatticeHomCongrLeft (γ := γ) := rfl
 
 @[simp]
 lemma _root_.OrderIso.symm_boundedLatticeHomCongrRight (e : β ≃o γ) :
-    e.boundedLatticeHomCongrRight.symm = e.symm.boundedLatticeHomCongrRight (α := α) := by
-  ext; rfl
+    e.boundedLatticeHomCongrRight.symm = e.symm.boundedLatticeHomCongrRight (α := α) := rfl
 
 @[simp]
 lemma _root_.OrderIso.boundedLatticeHomCongrLeft_trans (e₁ : α ≃o β) (e₂ : β ≃o γ) :
     (e₁.trans e₂).boundedLatticeHomCongrLeft (γ := δ) =
-      e₁.boundedLatticeHomCongrLeft.trans e₂.boundedLatticeHomCongrLeft := by
-  ext; rfl
+      e₁.boundedLatticeHomCongrLeft.trans e₂.boundedLatticeHomCongrLeft := rfl
 
 @[simp]
 lemma _root_.OrderIso.boundedLatticeHomCongrRight_trans (e₁ : β ≃o γ) (e₂ : γ ≃o δ) :
     (e₁.trans e₂).boundedLatticeHomCongrRight (α := α) =
-      e₁.boundedLatticeHomCongrRight.trans e₂.boundedLatticeHomCongrRight := by
-  ext; rfl
+      e₁.boundedLatticeHomCongrRight.trans e₂.boundedLatticeHomCongrRight := rfl
 
 /-- `Subtype.val` as a `BoundedLatticeHom`. -/
 @[to_dual self (reorder := Pbot Ptop, Psup Pinf)]
