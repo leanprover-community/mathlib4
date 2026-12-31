@@ -104,10 +104,13 @@ lemma starCenterToCentroid_apply (z : NonUnitalStarSubsemiring.center α) (a : �
 /--
 Let `α` be a star ring with commutative centroid. Then the centroid is a star ring.
 -/
-lemma starRingOfCommCentroidHom (mul_comm : IsMulCommutative (CentroidHom α)) :
+lemma starRing_of_isMulCommutative (mul_comm : IsMulCommutative (CentroidHom α)) :
     StarRing (CentroidHom α) where
   __ := instStarAddMonoid
   star_mul _ _ := ext fun _ ↦ by simp [mul_comm']
+
+@[deprecated (since := "2026-12-31")]
+alias starRingOfCommCentroidHom := starRing_of_isMulCommutative
 
 end NonUnitalNonAssocStarSemiring
 
