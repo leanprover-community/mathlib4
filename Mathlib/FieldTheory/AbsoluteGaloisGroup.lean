@@ -102,6 +102,4 @@ instance absoluteGaloisGroup.commutator_closure_isNormal :
   `absoluteGaloisGroup` by the topological closure of its commutator subgroup. -/
 abbrev absoluteGaloisGroupAbelianization := TopologicalAbelianization (G_K K)
 
-local notation "G_K_ab" => absoluteGaloisGroupAbelianization
-
 end Field
