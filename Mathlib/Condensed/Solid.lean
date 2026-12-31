@@ -33,7 +33,7 @@ universe u
 
 variable (R : Type (u + 1)) [Ring R]
 
-open CategoryTheory Profinite Condensed
+open CategoryTheory Condensed
 
 noncomputable section
 

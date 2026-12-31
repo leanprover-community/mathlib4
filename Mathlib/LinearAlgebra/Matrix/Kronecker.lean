@@ -268,8 +268,6 @@ end KroneckerMap
 
 section Kronecker
 
-open Matrix
-
 /-- The Kronecker product. This is just a shorthand for `kroneckerMap (*)`. Prefer the notation
 `⊗ₖ` rather than this definition. -/
 @[simp]
@@ -420,8 +418,6 @@ end Kronecker
 section KroneckerTmul
 
 variable (R)
-
-open TensorProduct
 
 open Matrix TensorProduct
 

@@ -30,7 +30,7 @@ can be shown that this construction gives a quasi-inverse to the whiskering oper
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits
+open CategoryTheory Limits
 
 universe v v' u u'
 
@@ -69,8 +69,6 @@ instance (F : C ⥤ₗ Type v) : PreservesFiniteLimits (inverseAux.obj F) where
 noncomputable def inverse : (C ⥤ₗ Type v) ⥤ (C ⥤ₗ AddCommGrpCat.{v}) :=
   ObjectProperty.lift _ inverseAux
     (by simp only [ObjectProperty.preservesFiniteLimits_iff]; infer_instance)
-
-open scoped MonObj
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

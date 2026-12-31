@@ -32,7 +32,7 @@ relating the measure of some sets to integrals of characteristic functions.
 
 public section
 
-open Real Complex NormedSpace
+open Real Complex
 
 open scoped RealInnerProductSpace
 

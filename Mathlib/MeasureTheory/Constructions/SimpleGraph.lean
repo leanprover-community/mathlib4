@@ -17,8 +17,6 @@ In this file, we pull back the sigma-algebra on `V → V → Prop` to a sigma-al
 
 public section
 
-open scoped Finset
-
 namespace SimpleGraph
 variable {V : Type*}
 

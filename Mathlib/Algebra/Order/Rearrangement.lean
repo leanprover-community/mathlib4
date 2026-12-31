@@ -52,7 +52,7 @@ If `Monovary f g`, `Injective g` and `σ` is a permutation, then `Monovary f (g 
 
 public section
 
-open Equiv Equiv.Perm Finset Function OrderDual
+open Equiv Equiv.Perm Finset Function
 
 variable {ι α β : Type*} [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]
   [AddCommMonoid β] [LinearOrder β] [IsOrderedCancelAddMonoid β] [Module α β]

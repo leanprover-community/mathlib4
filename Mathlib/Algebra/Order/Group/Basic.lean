@@ -19,8 +19,6 @@ public section
 -- We should need only a minimal development of sets in order to get here.
 assert_not_exists Set.Subsingleton
 
-open Function Int
-
 variable {α : Type*}
 
 section OrderedCommGroup

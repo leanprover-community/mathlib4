@@ -73,11 +73,9 @@ The Coq code is available at the following address:
 
 noncomputable section
 
-open RCLike Real Filter Bornology
+open RCLike Real Bornology
 
 open scoped Topology ComplexConjugate
-
-open LinearMap (BilinForm)
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 
@@ -322,7 +320,7 @@ theorem re_inner_smul_ofReal_smul_self (x : F) {t : ℝ} :
 standard argument involving the discriminant of quadratic form. -/
 private
 lemma cauchy_schwarz_aux'' (x y : F) (t : ℝ) : 0 ≤ normSqF x * t * t + 2 * re ⟪x, y⟫ * t
-    + normSqF y := by
+    + normSqF y :=
   calc 0 ≤ re ⟪(ofReal t : 𝕜) • x + y, (ofReal t : 𝕜) • x + y⟫ := inner_self_nonneg
   _ = re (⟪(ofReal t : 𝕜) • x, (ofReal t : 𝕜) • x⟫ + ⟪(ofReal t : 𝕜) • x, y⟫
       + ⟪y, (ofReal t : 𝕜) • x⟫ + ⟪y, y⟫) := by rw [inner_add_add_self ((ofReal t : 𝕜) • x) y]
@@ -423,7 +421,7 @@ def toSeminormedAddCommGroup : SeminormedAddCommGroup F :=
         have : ‖x + y‖ * ‖x + y‖ ≤ (‖x‖ + ‖y‖) * (‖x‖ + ‖y‖) := by
           simp only [← inner_self_eq_norm_mul_norm, inner_add_add_self, mul_add, mul_comm, map_add]
           linarith
-        exact nonneg_le_nonneg_of_sq_le_sq (add_nonneg (sqrt_nonneg _) (sqrt_nonneg _)) this }
+        exact nonneg_le_nonneg_of_sq_le_sq (by positivity) this }
 
 attribute [local instance] toSeminormedAddCommGroup
 

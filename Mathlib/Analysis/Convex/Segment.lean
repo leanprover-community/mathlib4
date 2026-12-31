@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Segments in vector spaces
@@ -48,6 +49,7 @@ section SMul
 variable (𝕜) [SMul 𝕜 E] {s : Set E} {x y : E}
 
 /-- Segments in a vector space. Denoted as `[x -[𝕜] y]` within the `Convex` namespace. -/
+@[wikidata Q166154]
 def segment (x y : E) : Set E :=
   { z : E | ∃ a b : 𝕜, 0 ≤ a ∧ 0 ≤ b ∧ a + b = 1 ∧ a • x + b • y = z }
 
@@ -164,8 +166,6 @@ end lift
 end Module
 
 end OrderedSemiring
-
-open scoped Convex
 
 section OrderedRing
 
@@ -601,7 +601,7 @@ end LinearOrderedField
 
 namespace Nonneg
 
-variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {x y : 𝕜}
+variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 protected lemma Icc_subset_segment {x y : Nonneg 𝕜} :
     Icc x y ⊆ segment (Nonneg 𝕜) x y := by

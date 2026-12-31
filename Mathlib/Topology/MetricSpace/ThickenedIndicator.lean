@@ -35,7 +35,8 @@ members of the approximating sequence are nonnegative bounded continuous functio
 
 @[expose] public section
 
-open NNReal ENNReal BoundedContinuousFunction Set Metric Filter
+open ENNReal Set Metric Filter
+open scoped NNReal BoundedContinuousFunction
 
 open scoped Topology
 

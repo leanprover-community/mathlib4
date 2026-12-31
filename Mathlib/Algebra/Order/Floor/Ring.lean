@@ -36,7 +36,7 @@ open Set
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Qq
 
 variable {α : Type*}
 
@@ -812,7 +812,7 @@ end ceil
 section LinearOrderedField
 variable {k : Type*} [Field k] [LinearOrder k] [IsOrderedRing k] [FloorRing k] {a b : k}
 
-lemma mul_lt_floor (hb₀ : 0 < b) (hb : b < 1) (hba : ⌈b / (1 - b)⌉ ≤ a) : b * a < ⌊a⌋ := by
+lemma mul_lt_floor (hb₀ : 0 < b) (hb : b < 1) (hba : ⌈b / (1 - b)⌉ ≤ a) : b * a < ⌊a⌋ :=
   calc
     b * a < b * (⌊a⌋ + 1) := by gcongr; apply lt_floor_add_one
     _ ≤ ⌊a⌋ := by
@@ -975,7 +975,8 @@ theorem subsingleton_floorRing {R} [Ring R] [LinearOrder R] : Subsingleton (Floo
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Lean.Meta
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Int.fract` is always nonnegative. -/
 @[positivity Int.fract _]

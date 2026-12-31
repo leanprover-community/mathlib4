@@ -26,7 +26,7 @@ In this file we define a notion of finiteness that is common in commutative alge
 
 open Function (Surjective)
 
-open Polynomial
+open scoped Polynomial
 
 section ModuleAndAlgebra
 
@@ -40,11 +40,7 @@ class Algebra.FiniteType [CommSemiring R] [Semiring A] [Algebra R A] : Prop wher
 
 namespace Module
 
-variable [Semiring R]
-
 namespace Finite
-
-variable {R S M N}
 
 section Algebra
 
@@ -313,7 +309,7 @@ variable {R : Type*} {M : Type*}
 
 namespace AddMonoidAlgebra
 
-open Algebra AddSubmonoid Submodule
+open Algebra AddSubmonoid
 
 section Span
 
@@ -458,7 +454,7 @@ end AddMonoidAlgebra
 
 namespace MonoidAlgebra
 
-open Algebra Submonoid Submodule
+open Algebra Submonoid
 
 section Span
 

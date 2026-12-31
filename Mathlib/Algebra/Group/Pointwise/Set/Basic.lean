@@ -280,8 +280,6 @@ theorem exists_inv_mem {p : α → Prop} : (∃ x, x⁻¹ ∈ s ∧ p x) ↔ ∃
   rw [← (Equiv.inv _).exists_congr_right]
   simp
 
-open MulOpposite
-
 @[to_additive]
 theorem image_op_inv : op '' s⁻¹ = (op '' s)⁻¹ := by
   simp_rw [← image_inv_eq_inv, Function.Semiconj.set_image op_inv s]
@@ -420,8 +418,6 @@ theorem coe_singletonMulHom : (singletonMulHom : α → Set α) = singleton :=
 @[to_additive (attr := simp)]
 theorem singletonMulHom_apply (a : α) : singletonMulHom a = {a} :=
   rfl
-
-open MulOpposite
 
 @[to_additive (attr := simp)]
 theorem image_op_mul : op '' (s * t) = op '' t * op '' s :=
@@ -758,7 +754,7 @@ lemma Nontrivial.mul_right : s.Nontrivial → t.Nonempty → (s * t).Nontrivial 
 end IsRightCancelMul
 
 section CancelMonoid
-variable [CancelMonoid α] {s : Set α} {a : α} {n : ℕ}
+variable [CancelMonoid α] {s : Set α}
 
 @[to_additive]
 lemma Nontrivial.pow (hs : s.Nontrivial) : ∀ {n}, n ≠ 0 → (s ^ n).Nontrivial
@@ -774,8 +770,6 @@ protected def commMonoid [CommMonoid α] : CommMonoid (Set α) :=
   { Set.monoid, Set.commSemigroup with }
 
 scoped[Pointwise] attribute [instance] Set.commMonoid Set.addCommMonoid
-
-open scoped Pointwise
 
 section DivisionMonoid
 
@@ -1065,8 +1059,6 @@ lemma inv_pi (s : Set ι) (t : ∀ i, Set (α i)) : (s.pi t)⁻¹ = s.pi fun i �
 end Pi
 
 section Pointwise
-
-open scoped Pointwise
 
 @[to_additive]
 lemma MapsTo.mul [Mul β] {A : Set α} {B₁ B₂ : Set β} {f₁ f₂ : α → β}

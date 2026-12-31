@@ -40,7 +40,7 @@ order type, order isomorphism, linear order
 
 public noncomputable section
 
-open Function Equiv
+open Function
 
 universe u v
 variable {α β : Type u} [LinearOrder α] [LinearOrder β] {δ : Sort v}

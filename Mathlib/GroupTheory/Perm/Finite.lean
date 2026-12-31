@@ -22,7 +22,7 @@ public section
 
 universe u v
 
-open Equiv Function Fintype Finset
+open Function Finset
 
 variable {α : Type u} {β : Type v}
 

@@ -26,7 +26,7 @@ probability.
 
 public section
 
-open Set MeasureTheory TopologicalSpace
+open Set TopologicalSpace
 
 open scoped ENNReal Uniformity
 

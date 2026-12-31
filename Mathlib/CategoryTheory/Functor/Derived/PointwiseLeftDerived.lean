@@ -28,7 +28,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
 
-open Category Limits
+open Category
 
 namespace Functor
 

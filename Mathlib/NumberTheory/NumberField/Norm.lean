@@ -27,9 +27,8 @@ rings of integers.
 
 @[expose] public section
 
+open Finset Algebra Module IntermediateField
 open scoped NumberField
-
-open Finset NumberField Algebra Module IntermediateField
 
 section Rat
 

@@ -20,7 +20,7 @@ typeclass searches. See {library_note}`IsApply classes`.
 
 public section
 
-variable {F α R : Type*} {β : α → Type*}
+variable {F α : Type*} {β : α → Type*}
 
 namespace FunLike
 

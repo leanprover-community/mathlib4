@@ -88,7 +88,7 @@ open LinearMap (BilinMap BilinForm)
 
 section Polar
 
-variable [CommRing R] [AddCommGroup M] [AddCommGroup N]
+variable [AddCommGroup M] [AddCommGroup N]
 
 namespace QuadraticMap
 
@@ -671,7 +671,6 @@ namespace LinearMap
 namespace BilinMap
 
 open QuadraticMap
-open LinearMap (BilinMap)
 
 section Semiring
 
@@ -820,8 +819,6 @@ end BilinMap
 end LinearMap
 
 namespace QuadraticMap
-
-open LinearMap (BilinMap)
 
 section
 
@@ -1100,7 +1097,6 @@ section PosDef
 
 variable {R₂ : Type u} [CommSemiring R₂] [AddCommMonoid M] [Module R₂ M]
 variable [PartialOrder N] [AddCommMonoid N] [Module R₂ N]
-variable {Q₂ : QuadraticMap R₂ M N}
 
 /-- A positive definite quadratic form is positive on nonzero vectors. -/
 def PosDef (Q₂ : QuadraticMap R₂ M N) : Prop :=
@@ -1110,8 +1106,6 @@ theorem PosDef.smul {R} [CommSemiring R] [PartialOrder R]
     [Module R M] [Module R N] [PosSMulStrictMono R N]
     {Q : QuadraticMap R M N} (h : PosDef Q) {a : R} (a_pos : 0 < a) : PosDef (a • Q) :=
   fun x hx => smul_pos a_pos (h x hx)
-
-variable {n : Type*}
 
 theorem PosDef.nonneg {Q : QuadraticMap R₂ M N} (hQ : PosDef Q) (x : M) : 0 ≤ Q x :=
   (eq_or_ne x 0).elim (fun h => h.symm ▸ (map_zero Q).symm.le) fun h => (hQ _ h).le
@@ -1163,7 +1157,7 @@ The determinant of the matrix is the discriminant of the quadratic form.
 -/
 
 variable {n : Type w} [Fintype n] [DecidableEq n]
-variable [CommRing R] [AddCommMonoid M] [Module R M]
+variable [CommRing R]
 
 /-- `M.toQuadraticForm'` is the map `fun x ↦ row x * M * col x` as a quadratic form on `n → R`. -/
 def Matrix.toQuadraticForm' (M : Matrix n n R) : QuadraticForm R (n → R) :=
@@ -1192,7 +1186,7 @@ theorem isSymm_toMatrix' (Q : QuadraticForm R (n → R)) : Q.toMatrix'.IsSymm :=
 
 variable {m : Type w} [DecidableEq m] [Fintype m]
 
-open Matrix
+open scoped Matrix
 
 @[simp]
 theorem toMatrix'_comp (Q : QuadraticForm R (m → R)) (f : (n → R) →ₗ[R] m → R) :
@@ -1229,7 +1223,7 @@ theorem isSymm_toMatrix (Q : QuadraticForm R N) : (Q.toMatrix b).IsSymm := by
 
 variable {m : Type w} [DecidableEq m] [Fintype m] [AddCommGroup P] [Module R P]
 
-open Matrix
+open scoped Matrix
 
 theorem toMatrix_comp (b' : Basis m R P) (Q : QuadraticForm R P) (f : N →ₗ[R] P) :
     QuadraticForm.toMatrix b (Q.comp f) =
@@ -1294,8 +1288,6 @@ end
 namespace LinearMap
 
 namespace BilinForm
-
-open LinearMap (BilinMap)
 
 section Semiring
 

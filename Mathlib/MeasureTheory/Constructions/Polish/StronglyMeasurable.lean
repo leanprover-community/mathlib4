@@ -23,7 +23,7 @@ The purpose of this file is to collect those results.
 
 public section
 
-open Filter MeasureTheory Set TopologicalSpace
+open Filter Set TopologicalSpace
 
 open scoped Topology
 

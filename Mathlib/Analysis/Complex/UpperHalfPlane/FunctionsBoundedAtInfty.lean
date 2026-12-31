@@ -20,8 +20,6 @@ infinity. Both of which are relevant for defining modular forms.
 
 open Complex Filter
 
-open scoped Topology UpperHalfPlane
-
 noncomputable section
 
 namespace UpperHalfPlane

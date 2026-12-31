@@ -47,7 +47,7 @@ topology are defined elsewhere; see `Analysis.Normed.Affine.AddTorsor` and
 @[expose] public section
 noncomputable section
 
-open Affine
+open scoped Affine
 
 open Set
 open scoped Pointwise
@@ -661,7 +661,7 @@ theorem _root_.affineSpan_le {s : Set P} {Q : AffineSubspace k P} :
     affineSpan k s ≤ Q ↔ s ⊆ (Q : Set P) :=
   (AffineSubspace.gi k V P).gc _ _
 
-variable (k V) {p₁ p₂ : P}
+variable (k V)
 
 /-- The span of a union of sets is the sup of their spans. -/
 theorem span_union (s t : Set P) : affineSpan k (s ∪ t) = affineSpan k s ⊔ affineSpan k t :=
@@ -1021,6 +1021,12 @@ theorem bot_lt_affineSpan : ⊥ < affineSpan k s ↔ s.Nonempty := by
 lemma affineSpan_eq_top_iff_nonempty_of_subsingleton [Subsingleton P] :
     affineSpan k s = ⊤ ↔ s.Nonempty := by
   rw [← bot_lt_affineSpan k, IsSimpleOrder.bot_lt_iff_eq_top]
+
+@[nontriviality]
+lemma affineSpan_eq_top_iff_nonempty_of_subsingleton_scalars [Subsingleton k] :
+    affineSpan k s = ⊤ ↔ s.Nonempty := by
+  have : Subsingleton P := (AddTorsor.subsingleton_iff V P).mp <| Module.subsingleton k V
+  exact affineSpan_eq_top_iff_nonempty_of_subsingleton k
 
 end
 

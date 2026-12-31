@@ -22,9 +22,8 @@ coefficients of `f` and `g` do not multiply to zero.
 
 namespace Polynomial
 
-open AddMonoidAlgebra Finsupp Finset
-
-open scoped Polynomial
+open AddMonoidAlgebra
+open scoped Finset
 
 section Semiring
 

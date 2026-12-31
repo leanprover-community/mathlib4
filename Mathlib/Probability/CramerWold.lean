@@ -21,7 +21,8 @@ We prove the Cramér-Wold theorem.
   `P'` is equivalent to convergence in distribution of all their scalar projections.
 -/
 
-open MeasureTheory Filter RealInnerProductSpace
+open Filter
+open scoped RealInnerProductSpace
 
 public section
 

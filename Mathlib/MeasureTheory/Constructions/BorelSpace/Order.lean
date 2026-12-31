@@ -42,11 +42,11 @@ public section
 
 open Set Filter MeasureTheory MeasurableSpace TopologicalSpace
 
-open scoped Topology NNReal ENNReal MeasureTheory
+open scoped Topology ENNReal
 
 universe u v w x y
 
-variable {X Y Z δ : Type*} {ι : Sort y} {s t u : Set X}
+variable {X Y Z δ : Type*} {s : Set X}
 
 section OrderTopology
 
@@ -63,7 +63,8 @@ theorem borel_eq_generateFrom_Iio : borel X = .generateFrom (range Iio) := by
     · rcases em (∃ b, a ⋖ b) with ⟨b, hb⟩ | hcovBy
       · rw [hb.Ioi_eq, ← compl_Iio]
         exact (H _).compl
-      · rcases isOpen_biUnion_countable (Ioi a) Ioi fun _ _ ↦ isOpen_Ioi with ⟨t, hat, htc, htU⟩
+      · rcases exists_countable_biUnion_eq_biUnion_of_isOpen (s := Ioi a) (U := Ioi)
+          fun _ _ ↦ isOpen_Ioi with ⟨t, hat, htc, htU⟩
         have : Ioi a = ⋃ b ∈ t, Ici b := by
           refine Subset.antisymm ?_ <| iUnion₂_subset fun b hb ↦ Ici_subset_Ioi.2 (hat hb)
           refine Subset.trans ?_ <| iUnion₂_mono fun _ _ ↦ Ioi_subset_Ici_self
@@ -160,7 +161,7 @@ end Preorder
 
 section PartialOrder
 
-variable [PartialOrder X] [OrderClosedTopology X] [SecondCountableTopology X] {a : X}
+variable [PartialOrder X] [OrderClosedTopology X] [SecondCountableTopology X]
 
 theorem measurableSet_le' : MeasurableSet { p : X × X | p.1 ≤ p.2 } :=
   OrderClosedTopology.isClosed_le'.measurableSet

@@ -39,9 +39,7 @@ public section
 
 namespace spectrum
 
-open Set Polynomial
-
-open scoped Pointwise Polynomial
+open Polynomial
 
 universe u v
 
@@ -72,8 +70,6 @@ variable [Field 𝕜] [Ring A] [Algebra 𝕜 A]
 
 local notation "σ" => spectrum 𝕜
 local notation "↑ₐ" => algebraMap 𝕜 A
-
-open Polynomial
 
 /-- Half of the spectral mapping theorem for polynomials. We prove it separately
 because it holds over any field, whereas `spectrum.map_polynomial_aeval_of_degree_pos` and

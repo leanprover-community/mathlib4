@@ -607,10 +607,9 @@ theorem compLinearEquiv_eq_zero_iff (f : M [⋀^ι]→ₗ[R] N) (g : M₂ ≃ₗ
     f.compLinearMap (g : M₂ →ₗ[R] M) = 0 ↔ f = 0 :=
   (domLCongr R N ι ℕ g.symm).map_eq_zero_iff
 
-variable (f f' : M [⋀^ι]→ₗ[R] N)
-variable (g g₂ : M [⋀^ι]→ₗ[R] N')
-variable (g' : M' [⋀^ι]→ₗ[R] N')
-variable (v : ι → M) (v' : ι → M')
+variable (f : M [⋀^ι]→ₗ[R] N)
+variable (g : M [⋀^ι]→ₗ[R] N')
+variable (v : ι → M)
 
 open Function
 
@@ -799,8 +798,6 @@ theorem map_linearDependent {K M N : Type*} [Ring K] [IsDomain K] [AddCommGroup 
 
 section Fin
 
-open Fin
-
 /-- A version of `MultilinearMap.cons_add` for `AlternatingMap`. -/
 theorem map_vecCons_add {n : ℕ} (f : M [⋀^Fin n.succ]→ₗ[R] N) (m : Fin n → M) (x y : M) :
     f (Matrix.vecCons (x + y) m) = f (Matrix.vecCons x m) + f (Matrix.vecCons y m) :=
@@ -914,8 +911,8 @@ theorem Module.Basis.ext_alternating {f g : N₁ [⋀^ι]→ₗ[R'] N₂} (e : B
 
 end Basis
 
-variable {R' : Type*} {M'' M₂'' N'' N₂'' : Type*} [CommSemiring R'] [AddCommMonoid M'']
-  [AddCommMonoid M₂''] [AddCommMonoid N''] [AddCommMonoid N₂''] [Module R' M''] [Module R' M₂'']
+variable {R' : Type*} {M'' N'' N₂'' : Type*} [CommSemiring R'] [AddCommMonoid M'']
+  [AddCommMonoid N''] [AddCommMonoid N₂''] [Module R' M'']
   [Module R' N''] [Module R' N₂'']
 
 /--

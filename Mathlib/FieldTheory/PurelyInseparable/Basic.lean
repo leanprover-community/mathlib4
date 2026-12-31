@@ -150,7 +150,7 @@ instance Algebra.IsAlgebraic.isPurelyInseparable_of_isSepClosed
     IsSepClosed.degree_eq_one_of_irreducible F (minpoly.irreducible
       (Algebra.IsIntegral.isIntegral _)) h⟩
 
-variable (F E K)
+variable (F E)
 
 /-- If `E / F` is both purely inseparable and separable, then `algebraMap F E` is surjective. -/
 theorem IsPurelyInseparable.surjective_algebraMap_of_isSeparable
@@ -630,7 +630,7 @@ end separableClosure
 
 section
 
-open TensorProduct
+open scoped TensorProduct
 
 section Subalgebra
 
