@@ -9,27 +9,19 @@ public import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal.Hom
 public import Mathlib.Analysis.CStarAlgebra.PositiveLinearFunctional
 
 /-!
-# The GNS (Gelfand-Naimark-Segal) construction
+# The GNS (Gelfand-Naimark-Segal) Construction of the Vector
 
-This file contains the constructions and definitions that produce a ⋆-homomorphism from an arbitrary
-C⋆-algebra into the algebra of bounded linear operators on an appropriately constructed Hilbert
-space.
+This file (to-do: fill in this description)
 
 ## Main results
 
-* `f.PreGNS` : a type synonym of `A` that bundles in a fixed positive linear functional `f` so that
-  we can construct an inner product and inner product-induced norm.
-* `f.GNS` : the Hilbert space completion of `f.preGNS`.
-* `f.gnsNonUnitalStarAlgHom` : The non-unital ⋆-homomorphism from a non-unital `A` into the bounded
-  linear operators on `f.GNS`.
-* `f.gnsStarAlgHom` : The unital ⋆-homomorphism from a unital `A` into the bounded linear operators
-  on `f.GNS`.
+* `f.GNSvec` : a vector associated to the GNS representation that has certain desirable properties
 
 ## TODO
 
-* Explicitly construct a unit norm cyclic vector ζ such that
-  a ↦ ⟨(f.gns(NonUnital)StarAlgHom a) \* ζ, ζ⟩ is a state on `A` for both unital and non-unital
-  cases.
+* Explicitly define the unital case.
+* Prove that a ↦ ⟨(f.gns(NonUnital)StarAlgHom a) \* ζ, ζ⟩ is a state on `A` for both unital and
+  non-unital cases.
 -/
 
 @[expose] public section

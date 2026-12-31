@@ -8,27 +8,18 @@ module
 public import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal.Space
 
 /-!
-# The GNS (Gelfand-Naimark-Segal) construction
+# The GNS (Gelfand-Naimark-Segal) Construction of a ⋆-Homomorphism
 
-This file contains the constructions and definitions that produce a ⋆-homomorphism from an arbitrary
-C⋆-algebra into the algebra of bounded linear operators on an appropriately constructed Hilbert
-space.
+This file constructs ⋆-homomorphism from an arbitrary C⋆-algebra into the algebra of bounded linear
+operators on an appropriately constructed Hilbert space.
 
 ## Main results
 
-* `f.PreGNS` : a type synonym of `A` that bundles in a fixed positive linear functional `f` so that
-  we can construct an inner product and inner product-induced norm.
-* `f.GNS` : the Hilbert space completion of `f.preGNS`.
 * `f.gnsNonUnitalStarAlgHom` : The non-unital ⋆-homomorphism from a non-unital `A` into the bounded
   linear operators on `f.GNS`.
 * `f.gnsStarAlgHom` : The unital ⋆-homomorphism from a unital `A` into the bounded linear operators
   on `f.GNS`.
 
-## TODO
-
-* Explicitly construct a unit norm cyclic vector ζ such that
-  a ↦ ⟨(f.gns(NonUnital)StarAlgHom a) \* ζ, ζ⟩ is a state on `A` for both unital and non-unital
-  cases.
 -/
 
 @[expose] public section
