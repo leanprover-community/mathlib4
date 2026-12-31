@@ -10,6 +10,8 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Tactic.Positivity.Basic
 
 import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Algebra.Field.Rat
+public import Mathlib.Algebra.Order.Nonneg.Field
 
 /-!
 # Density of a finite set

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Ring.Commute
+public import Mathlib.Algebra.Group.Torsion
 
 /-!
 # Torsion-free rings

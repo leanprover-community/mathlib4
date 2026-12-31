@@ -5,10 +5,10 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Analysis.Analytic.ChangeOrigin
 
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.Analytic.Basic
 
 /-!
 # Uniqueness principle for analytic functions

@@ -5,7 +5,6 @@ Authors: Rao Xiaojia
 -/
 module
 
-public meta import Mathlib.Tactic.PolynomialIrred.Rabin
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.Polynomial.Parser
 public import Mathlib.Tactic.PolynomialIrred.Rabin

@@ -9,9 +9,8 @@ public meta import Mathlib.Algebra.Ring.Rat
 public meta import Mathlib.Tactic.Polynomial.CoeffList
 public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.Polynomial.Basic
-public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Tactic.NormNum.Core
-public import Mathlib.Tactic.Polynomial.Core
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Reading the coefficients of an explicit polynomial

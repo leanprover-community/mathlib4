@@ -9,6 +9,7 @@ module
 public import Lean.Meta.Basic
 
 import Mathlib.Init
+public import Mathlib.Init
 
 /-!
 # Tools for extracting `Expr`s from `MessageData` nodes

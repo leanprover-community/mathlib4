@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.Algebra.CharP.Invertible
 import Mathlib.RingTheory.QuadraticAlgebra
+public import Mathlib.RingTheory.Norm.Basic
 
 /-!
 # Quadratic fields

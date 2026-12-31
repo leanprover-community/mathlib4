@@ -8,6 +8,9 @@ module
 public meta import Batteries.Data.Char
 public meta import Lean.Elab.Command
 public import Mathlib.Init
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Simp
+public import Lean.DocString.Add
 
 /-!
 # Cross-reference attributes

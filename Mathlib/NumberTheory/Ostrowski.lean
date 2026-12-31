@@ -13,6 +13,7 @@ public import Mathlib.NumberTheory.Padics.PadicNorm
 
 import Mathlib.Analysis.Normed.Field.Ultra
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Ostrowski’s Theorem

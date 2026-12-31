@@ -5,11 +5,10 @@ Authors: Wojciech Nawrocki
 -/
 module
 
-public meta import Mathlib.Tactic.ToDual
 public meta import Mathlib.Tactic.Widget.Penrose.Commutative
-public meta import ProofWidgets.Component.PenroseDiagram
-public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.CategoryTheory.Category.Basic
+public import ProofWidgets.Component.PenroseDiagram
+public import ProofWidgets.Presentation.Expr
 
 /-!
 # Commutative diagram widgets

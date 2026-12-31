@@ -16,7 +16,6 @@ public import Mathlib.Analysis.Normed.Ring.Finite
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.LinearCombination
 
-import Batteries.Classes.Cast
 
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ

@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 import Mathlib.Algebra.CharP.Quotient
 import Mathlib.LinearAlgebra.FreeModule.Determinant
 import Mathlib.RingTheory.Ideal.Basis
-import Mathlib.RingTheory.Norm.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
 
 /-!

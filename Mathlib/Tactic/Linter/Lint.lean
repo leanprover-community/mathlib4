@@ -11,6 +11,8 @@ module
 public meta import Batteries.Linter -- shake: keep
 public meta import Lean.Linter.Deprecated
 public import Mathlib.Tactic.DeclarationNames
+public import Batteries.Linter.Basic
+public import Lean.Linter.Deprecated
 
 /-!
 # Linters for Mathlib

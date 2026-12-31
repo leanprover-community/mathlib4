@@ -5,7 +5,6 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Hom.Instances
 public import Mathlib.Algebra.Ring.FunLike
 
 /-!

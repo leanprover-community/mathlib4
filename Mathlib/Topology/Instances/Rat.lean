@@ -12,9 +12,6 @@ public import Mathlib.Topology.Algebra.Order.Nonneg
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Instances.Nat
 
-import Mathlib.Algebra.Order.Nonneg.Ring
-import Mathlib.Algebra.Order.Ring.Rat
-import Mathlib.Data.NNRat.Defs
 
 /-!
 # Topology on the rational numbers

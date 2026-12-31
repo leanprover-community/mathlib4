@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 
-import Mathlib.Algebra.HierarchyDesign
 
 /-!
 # Minimal Axioms for a Group

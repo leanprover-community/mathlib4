@@ -5,9 +5,8 @@ Authors: Yaël Dillies
 -/
 module
 
-public meta import Aesop.Frontend
 
-meta import Aesop.Frontend.Basic
 import Mathlib.Init
+public import Mathlib.Init
 
 deprecated_module "use `simp [*]` instead of `finsetNonempty`" (since := "2026-11-05")

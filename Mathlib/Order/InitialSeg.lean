@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Order.Hom.Lex
 public import Mathlib.Order.UpperLower.Basic
+public import Batteries.Tactic.SeqFocus
 
 /-!
 # Initial and principal segments

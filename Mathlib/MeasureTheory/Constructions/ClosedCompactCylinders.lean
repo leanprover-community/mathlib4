@@ -7,6 +7,7 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Compactness.CompactSystem
+public import Mathlib.MeasureTheory.Constructions.Cylinders
 
 /-! # Cylinders with closed compact bases
 

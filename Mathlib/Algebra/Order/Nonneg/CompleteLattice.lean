@@ -5,8 +5,10 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Algebra.Order.Nonneg.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Algebra.Order.Nonneg.Lattice
+public import Mathlib.Tactic.Bound.Init
+public import Mathlib.Tactic.Common
 
 /-!
 # Conditionally complete lattice structure on the type of nonnegative elements

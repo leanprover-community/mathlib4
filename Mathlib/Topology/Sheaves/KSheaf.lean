@@ -6,6 +6,8 @@ Authors: Yannis Monbru Carcelero
 module
 
 public import Mathlib.Topology.Sheaves.KPresheaf
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
 
 /-!
 # K-sheaves

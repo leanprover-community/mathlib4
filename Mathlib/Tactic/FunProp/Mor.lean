@@ -7,6 +7,8 @@ module
 
 public meta import Lean.Meta.CoeAttr
 public import Mathlib.Init
+public import Lean.Meta.CoeAttr
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # `funProp` metaprogramming for bundled morphisms

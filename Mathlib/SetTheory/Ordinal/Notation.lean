@@ -11,6 +11,7 @@ public import Mathlib.SetTheory.Ordinal.Principal
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Ordering.Lemmas
 import Mathlib.Tactic.NormNum
+public import Mathlib.Order.SuccPred.Nat
 
 deprecated_module (since := "2026-12-19")
 

@@ -9,9 +9,7 @@ public meta import Mathlib.Data.Rat.Floor
 public import Mathlib.Algebra.Order.Nonneg.Floor
 public import Mathlib.Data.Rat.Floor
 
-import Mathlib.Algebra.Order.Nonneg.Ring
-import Mathlib.Algebra.Order.Ring.Rat
-import Mathlib.Data.NNRat.Defs
+public import Mathlib.Algebra.Order.Nonneg.Field
 
 /-!
 # Floor Function for Non-negative Rational Numbers

@@ -13,10 +13,8 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import Mathlib.Tactic.Field
 public import Mathlib.Tactic.Module
 
-import Mathlib.Algebra.Order.Nonneg.Ring
-import Mathlib.Algebra.Order.Ring.Rat
-import Mathlib.Data.NNRat.Defs
 import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.Algebra.Order.Nonneg.Field
 
 /-!
 # Binomial rings

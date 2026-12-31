@@ -14,7 +14,7 @@ public meta import Lean.Util.CollectAxioms
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-meta import Mathlib.Util.VersoRoles
+public import Lean.Elab.DeclModifiers
 
 /-! # `#min_imports in` a command to find minimal imports
 

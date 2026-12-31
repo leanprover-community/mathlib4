@@ -6,14 +6,21 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Tactic.Bound
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Order.LeftRightLim
 public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
-import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Data.Finset.Sort
+public import Mathlib.Algebra.Order.Module.Field
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Order.Real
+import Mathlib.Analysis.Normed.Ring.Basic
 
 /-!
 # Functions of bounded variation

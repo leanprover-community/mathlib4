@@ -6,6 +6,7 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 module
 
 public import Mathlib.SetTheory.Ordinal.Arithmetic
+public import Mathlib.Order.SuccPred.CompleteLinearOrder
 
 /-!
 # Arithmetic on families of ordinals

@@ -6,8 +6,8 @@ Authors: Yaël Dillies, Andrew Yang
 module
 
 public import Mathlib.Algebra.Category.MonCat.Basic
-public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.CategoryTheory.Yoneda
+public import Mathlib.Algebra.Group.Hom.Instances
 
 /-!
 # Yoneda embeddings

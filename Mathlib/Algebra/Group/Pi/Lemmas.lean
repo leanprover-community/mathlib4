@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Data.Set.Piecewise
+public import Mathlib.Algebra.Group.SelfInv
 
 /-!
 # Extra lemmas about products of monoids and groups

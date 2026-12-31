@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Group.Hom.Defs
 
-import Mathlib.Algebra.Group.Commute.Defs
 
 /-!
 # Multiplicative homomorphisms respect semiconjugation and commutation.

@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 import Mathlib.RingTheory.ChainOfDivisors
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 /-!
 # Dedekind domains and ideals

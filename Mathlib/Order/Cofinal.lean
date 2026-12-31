@@ -5,8 +5,10 @@ Authors: Violeta Hernández Palacios
 -/
 module
 
-import Mathlib.Order.Bounds.Lattice
-import Mathlib.Order.Bounds.OrderIso
+public import Mathlib.Init
+import Mathlib.Tactic.Basic
+import Mathlib.Tactic.Finiteness.Attr
+import Mathlib.Util.CompileInductive
 
 /-!
 # Cofinal sets

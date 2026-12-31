@@ -11,6 +11,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Data.Finsupp.Ext
 public import Mathlib.Data.Finsupp.Indicator
+public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 
 /-!
 # Big operators for finsupps

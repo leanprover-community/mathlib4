@@ -9,12 +9,13 @@ public import Mathlib.Analysis.Meromorphic.Complex
 public import Mathlib.NumberTheory.Harmonic.GammaDeriv
 public import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
 
-import Mathlib.Analysis.Complex.SummableUniformlyOn
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.PSeries
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!
 # The digamma function

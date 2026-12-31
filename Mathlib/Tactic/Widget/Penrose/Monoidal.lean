@@ -6,6 +6,7 @@ Authors: Yuma Mizuno
 module
 
 import Mathlib.Init
+public import Mathlib.Init
 
 /-!
 # Penrose programs for string diagrams

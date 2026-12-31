@@ -8,6 +8,7 @@ module
 public import Mathlib.Lean.Meta.Basic
 
 import Lean.PrettyPrinter.Delaborator.Basic
+public import Lean.PrettyPrinter
 
 /-!
 # Additions to the delaborator

@@ -5,9 +5,9 @@ Authors: Simon Hudon, Patrick Massot
 -/
 module
 
-public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Util.Delaborators
+public import Mathlib.Algebra.Group.Hom.Defs
 
 /-!
 # Extra definitions about products of monoids and groups

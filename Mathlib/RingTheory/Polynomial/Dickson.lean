@@ -13,6 +13,7 @@ import Mathlib.Algebra.CharP.Invertible
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.EuclideanDomain.Field
 import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Dickson polynomials

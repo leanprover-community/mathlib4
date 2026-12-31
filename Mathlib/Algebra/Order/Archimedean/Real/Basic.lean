@@ -12,6 +12,7 @@ public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 import Mathlib.Order.Int.LeastGreatest
 import Mathlib.Order.Interval.Set.Disjoint
+public import Mathlib.Order.ConditionallyCompleteLattice.Defs
 
 /-!
 # The real numbers are an Archimedean floor ring, and a conditionally complete linear order.
