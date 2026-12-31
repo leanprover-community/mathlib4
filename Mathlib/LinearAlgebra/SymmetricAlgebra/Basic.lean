@@ -160,7 +160,7 @@ instance [Nontrivial R] : Nontrivial (SymmetricAlgebra R M) :=
 
 end SymmetricAlgebra
 
-variable {A : Type*} [CommSemiring A] [Algebra R A] (f : M →ₗ[R] A)
+variable {A : Type*} [CommSemiring A] [Algebra R A]
 variable {R} {M}
 
 /-- Given a morphism `f : M →ₗ[R] A`, `IsSymmetricAlgebra f` is a proposition saying that the

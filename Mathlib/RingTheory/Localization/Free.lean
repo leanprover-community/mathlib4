@@ -27,11 +27,11 @@ locus of a finitely presented module is open and its rank is locally constant.
 
 public section
 
-variable {R M N N'} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-variable (S : Submonoid R) [AddCommGroup N'] [Module R N']
+variable {R M} [CommRing R] [AddCommGroup M] [Module R M]
+variable (S : Submonoid R)
 
 variable {M' : Type*} [AddCommGroup M'] [Module R M'] (f : M →ₗ[R] M') [IsLocalizedModule S f]
-variable {N' : Type*} [AddCommGroup N'] [Module R N'] (g : N →ₗ[R] N') [IsLocalizedModule S g]
+variable {N' : Type*}
 
 include f in
 /--

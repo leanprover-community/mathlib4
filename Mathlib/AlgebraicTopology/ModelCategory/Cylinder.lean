@@ -220,7 +220,7 @@ end
 
 end
 
-variable [ModelCategory C] {A : C} (P : Cylinder A)
+variable [ModelCategory C] {A : C}
 
 section
 

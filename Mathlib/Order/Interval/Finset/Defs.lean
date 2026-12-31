@@ -402,7 +402,7 @@ end LocallyFiniteOrderTop
 
 section OrderTop
 
-variable [LocallyFiniteOrder α] [OrderTop α] {a x : α}
+variable [LocallyFiniteOrder α] [OrderTop α]
 
 -- See note [lower priority instance]
 @[to_dual]

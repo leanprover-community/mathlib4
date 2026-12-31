@@ -287,9 +287,8 @@ end SplittingField
 
 namespace IsSplittingField
 
-variable (K L)
+variable (L)
 variable [Algebra K L]
-variable {K}
 
 instance (f : K[X]) : FiniteDimensional K f.SplittingField :=
   finiteDimensional f.SplittingField f

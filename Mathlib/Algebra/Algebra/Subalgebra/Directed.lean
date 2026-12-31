@@ -22,7 +22,6 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 namespace Subalgebra
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
-variable (S : Subalgebra R A)
 
 variable {ι : Type*} [Nonempty ι] {K : ι → Subalgebra R A}
 

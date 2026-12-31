@@ -575,7 +575,7 @@ end MulOneClass
 
 section Monoid
 
-variable [Monoid α] {f g : Filter α} {s : Set α} {a : α} {n : ℕ}
+variable [Monoid α] {f : Filter α} {s : Set α} {a : α}
 
 /-- `Filter α` is a `Monoid` under pointwise operations if `α` is. -/
 @[to_additive (attr := instance_reducible)

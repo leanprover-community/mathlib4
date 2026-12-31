@@ -905,7 +905,7 @@ end ContinuousLinearMap
 
 section LinearIsometry
 
-variable {a b : ℝ} {μ : Measure ℝ} {f : ℝ → E} [RCLike 𝕜]
+variable {a b : ℝ} {μ : Measure ℝ} [RCLike 𝕜]
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F]
 
 variable [NormedSpace ℝ F] [CompleteSpace E] [CompleteSpace F]
@@ -940,7 +940,7 @@ Includes addition, scalar multiplication and affine transformations.
 -/
 section Comp
 
-variable {a b c d : ℝ} (f : ℝ → E)
+variable {a b c : ℝ} (f : ℝ → E)
 
 @[simp]
 theorem integral_comp_mul_right (hc : c ≠ 0) :
@@ -951,9 +951,8 @@ theorem integral_comp_mul_right (hc : c ≠ 0) :
   simp_rw [integral_smul_measure, intervalIntegral, A.setIntegral_map,
     ENNReal.toReal_ofReal (abs_nonneg c)]
   rcases hc.lt_or_gt with h | h
-  · simp [h, mul_div_cancel_right₀, hc, abs_of_neg,
-      Measure.restrict_congr_set (α := ℝ) (μ := volume) Ico_ae_eq_Ioc]
-  · simp [h, mul_div_cancel_right₀, hc, abs_of_pos]
+  · simp [h, hc, abs_of_neg, Measure.restrict_congr_set (α := ℝ) (μ := volume) Ico_ae_eq_Ioc]
+  · simp [h, hc, abs_of_pos]
 
 @[simp]
 theorem smul_integral_comp_mul_right (c) :

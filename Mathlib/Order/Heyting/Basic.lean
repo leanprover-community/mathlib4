@@ -384,7 +384,7 @@ end GeneralizedHeytingAlgebra
 
 section GeneralizedCoheytingAlgebra
 
-variable [GeneralizedCoheytingAlgebra α] {a b c d : α}
+variable [GeneralizedCoheytingAlgebra α] {a b c : α}
 
 @[to_dual none]
 theorem Disjoint.disjoint_sdiff_left (h : Disjoint a b) : Disjoint (a \ c) b :=
@@ -763,7 +763,7 @@ end HeytingAlgebra
 
 section CoheytingAlgebra
 
-variable [CoheytingAlgebra α] {a : α}
+variable [CoheytingAlgebra α]
 
 @[to_dual existing]
 instance Prod.instCoheytingAlgebra [CoheytingAlgebra β] : CoheytingAlgebra (α × β) where

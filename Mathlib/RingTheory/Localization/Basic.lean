@@ -147,8 +147,6 @@ instance [Module (Localization M) N₁] [Module (Localization M) N₂]
 
 end CompatibleSMul
 
-variable {g : R →+* P} (hg : ∀ y : M, IsUnit (g y))
-
 variable (M) in
 include M in
 -- This is not an instance since the submonoid `M` would become a metavariable in typeclass search.

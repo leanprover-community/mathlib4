@@ -63,7 +63,7 @@ assert_not_exists RelIso Even IsOrderedMonoid
 
 universe u v w
 
-variable {R : Type u} {S : Type v} {T : Type w} [NonAssocRing R]
+variable {R : Type u} {S : Type v} [NonAssocRing R]
 
 section SubringClass
 

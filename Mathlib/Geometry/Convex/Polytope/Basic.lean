@@ -63,7 +63,7 @@ public section
 
 namespace Convexity
 
-variable {R X Y V A : Type*}
+variable {R X Y : Type*}
 
 section Semiring
 
