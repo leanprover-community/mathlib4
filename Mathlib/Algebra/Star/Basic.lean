@@ -234,7 +234,9 @@ lemma starMul_trivialStar_of_comm {R : Type*} [CommMagma R] :
   { star_involutive := fun _ ↦ rfl
     star_mul := mul_comm }
 
-@[deprecated (since := "2026-12-31")] alias starMulOfComm := starMul_trivialStar_of_comm
+@[deprecated "Use `trivialStar` for the data and `starMul_trivialStar_of_comm` for the proof."
+  (since := "2026-12-31")]
+alias starMulOfComm := starMul_trivialStar_of_comm
 
 section
 
@@ -424,7 +426,9 @@ lemma starRing_trivialStar_of_comm {R : Type*} [CommSemiring R] :
     star_involutive := fun _ ↦ rfl
     star_add := fun _ _ => rfl }
 
-@[deprecated (since := "2026-12-31")] alias starRingOfComm := starRing_trivialStar_of_comm
+@[deprecated "Use `trivialStar` for the data and `starRing_trivialStar_of_comm` for the proof."
+  (since := "2026-12-31")]
+alias starRingOfComm := starRing_trivialStar_of_comm
 
 instance Nat.instStar : Star ℕ := trivialStar
 instance Int.instStar : Star ℤ := trivialStar
@@ -609,8 +613,7 @@ protected lemma starRing [Star R] [NonUnitalNonAssocSemiring R] [NonUnitalNonAss
   { hf.starMul f star mul, hf.starAddMonoid f star add with }
 
 /-- A type endowed with `star` is a star module over some other type with `star` if it admits an
-injective map that preserves `star` and `•` to a star module.
-See {library_note}`reducible non-instances`. -/
+injective map that preserves `star` and `•` to a star module. -/
 protected lemma starModule (𝕜 : Type*) [Star 𝕜] [SMul 𝕜 R]
     [Star R] [SMul 𝕜 S] [Star S] [StarModule 𝕜 S] (hf : Injective f)
     (star : ∀ x, f (star x) = star (f x)) (smul : ∀ (r : 𝕜) x, f (r • x) = r • f x) :
