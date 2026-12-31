@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Order.Preorder.Finsupp
 public import Mathlib.SetTheory.Ordinal.Exponential
 
-import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.AList
 
