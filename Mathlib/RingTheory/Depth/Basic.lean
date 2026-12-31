@@ -529,36 +529,16 @@ lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetheria
   have : Module.Finite S M := Module.Finite.of_restrictScalars_finite R S M
   have loc_hom : IsLocalHom (algebraMap R S) := surj.isLocalHom _
   simp only [depth_eq_sSup_length_isRegular]
-  congr!
-  rename_i n
+  congr! 3 with n
   refine ⟨fun ⟨rs, reg, mem, len⟩ ↦ ?_, fun ⟨rs, reg, mem, len⟩ ↦ ?_⟩
-  · have mem' : ∀ r ∈ rs.map (algebraMap R S), r ∈ maximalIdeal S := by
-      intro r hr
-      simp only [List.mem_map] at hr
-      rcases hr with ⟨r', hr', eq⟩
-      simpa [← eq] using mem r' hr'
-    have reg' : IsRegular M (rs.map (algebraMap R S)) := by
-      refine ⟨(isWeaklyRegular_map_algebraMap_iff S M rs).mpr reg.toIsWeaklyRegular, ?_⟩
-      apply (ne_top_of_le_ne_top (Ne.symm _) (Submodule.smul_mono_left (span_le.mpr (mem' ·)))).symm
-      apply Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
-      exact IsLocalRing.maximalIdeal_le_jacobson _
-    use rs.map (algebraMap R S), reg', mem'
-    simpa
-  · rcases List.map_surjective_iff.mpr surj rs with ⟨rs', hrs'⟩
-    have mem' : ∀ r ∈ rs', r ∈ maximalIdeal R := by
-      intro r hr
-      have : algebraMap R S r ∈ maximalIdeal S := by
-        apply mem
-        simpa only [← hrs'] using List.mem_map_of_mem hr
-      simpa using this
-    have reg' : IsRegular M rs' := by
-      refine ⟨(isWeaklyRegular_map_algebraMap_iff S M rs').mp
-        (by simpa [hrs'] using reg.toIsWeaklyRegular), ?_⟩
-      apply (ne_top_of_le_ne_top (Ne.symm _) (Submodule.smul_mono_left (span_le.mpr (mem' ·)))).symm
-      apply Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
-      exact IsLocalRing.maximalIdeal_le_jacobson _
-    use rs', reg', mem'
-    simpa [← hrs'] using len
+  · have mem' : ∀ r ∈ rs.map (algebraMap R S), r ∈ maximalIdeal S := by simpa using mem
+    exact ⟨_, .of_isWeaklyRegular_of_mem_maximalIdeal M mem'
+      ((isWeaklyRegular_map_algebraMap_iff S M rs).mpr reg.toIsWeaklyRegular), mem', by simpa⟩
+  · obtain ⟨rs, rfl⟩ := List.map_surjective_iff.mpr surj rs
+    have mem' : ∀ r ∈ rs, r ∈ maximalIdeal R := by simpa using mem
+    exact ⟨rs, .of_isWeaklyRegular_of_mem_maximalIdeal M mem'
+      ((isWeaklyRegular_map_algebraMap_iff S M rs).mp reg.toIsWeaklyRegular), mem',
+        by simpa using len⟩
 
 omit [Small.{v, u} R] in
 lemma IsLocalRing.depth_quotient_span_singleton_add_one_eq_depth [IsLocalRing R]
