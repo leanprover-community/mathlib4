@@ -34,10 +34,8 @@ variable [Semiring R] {p q r : R[X]}
 
 section Coeff
 
-theorem coeff_add_apply (p q : R[X]) (n : ℕ) : coeff (p + q) n = coeff p n + coeff q n := rfl
-
-/-- See `coeff_add_apply` for the eta-expanded lemma. -/
-theorem coeff_add (p q : R[X]) : coeff (p + q) = coeff p + coeff q := rfl
+@[deprecated AddMonoidAlgebra.coeff_add_apply +typeChanged (since := "2026-12-31")]
+theorem coeff_add (p q : R[X]) (n : ℕ) : coeff (p + q) n = coeff p n + coeff q n := rfl
 
 @[deprecated AddMonoidAlgebra.coeff_smul_apply +typeChanged (since := "2026-09-03")]
 protected theorem coeff_smul [SMulZeroClass S R] (r : S) (p : R[X]) (n : ℕ) :

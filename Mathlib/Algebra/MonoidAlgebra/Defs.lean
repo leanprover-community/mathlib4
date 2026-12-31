@@ -201,6 +201,9 @@ def coeffAddEquiv : R[M] ≃+ (M →₀ R) := coeffEquiv.addEquiv
 @[to_additive (attr := simp)]
 lemma coeff_add (x y : R[M]) : coeff (x + y) = coeff x + coeff y := rfl
 
+@[to_additive]
+lemma coeff_add_apply (x y : R[M]) (n : M) : coeff (x + y) n = coeff x n + coeff y n := rfl
+
 @[to_additive (attr := simp)]
 lemma ofCoeff_add (x y : M →₀ R) : ofCoeff (x + y) = ofCoeff x + ofCoeff y := rfl
 
