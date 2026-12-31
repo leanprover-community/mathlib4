@@ -122,8 +122,7 @@ theorem subsingleton_of_isMulCommutative
   by_contra! h_not_subsingleton
   exact not_isMulCommutative G h_comm
 
-/-- A simple group is perfect if and only if it is not commutative. -/
-@[to_additive /-- A simple additive group is perfect if and only if it is not commutative. -/]
+@[to_additive]
 theorem _root_.IsSimpleGroup.isPerfect_iff [IsSimpleGroup G] :
     IsPerfect G ↔ ¬ IsMulCommutative G :=
   ⟨fun _ ↦ not_isMulCommutative G, fun hG ↦ ⟨(Subgroup.Normal.eq_bot_or_eq_top _).resolve_left
