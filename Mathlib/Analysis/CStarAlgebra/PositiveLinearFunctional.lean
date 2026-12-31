@@ -6,6 +6,7 @@ Authors: Monica Omar
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
+public import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
@@ -18,7 +19,7 @@ the algebra is unital, `f` is monotone if and only if `‖f‖ = f 1`. -/
 
 public section
 
-open Filter Complex CStarRing
+open Filter Complex CStarRing CStarAlgebra
 open scoped ComplexOrder Topology
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
@@ -83,6 +84,39 @@ theorem ofReal_opNorm_eq_map_one {A : Type*} [CStarAlgebra A] [PartialOrder A] [
   tendsto_nhds_unique (f.tendsto_nhds_opNorm (.pure_one A)) (tendsto_pure_nhds _ _)
 
 end PositiveContinuousLinearMap
+
+namespace PositiveLinearMap
+
+variable (f : A →ₚ[ℂ] ℂ)
+
+theorem tendsto_nhds_opNorm : Tendsto (f ·) (approximateUnit A) (𝓝 ‖f‖) :=
+  f.toPositiveContinuousLinearMap.tendsto_nhds_opNorm
+    (hl := increasingApproximateUnit A)
+
+lemma le_opNorm (x : A) : ‖f x‖ ≤ ‖f‖ * ‖x‖ := by
+  have := ContinuousLinearMap.le_opNorm (f.toContinuousLinearMap) x
+  simp_all
+
+lemma ofSelfAdjoint_is_re (a : A) (hyp : IsSelfAdjoint a) : f a = re (f a) := by
+  apply (RCLike.re_eq_ofReal_of_isSelfAdjoint (IsSelfAdjoint.map f hyp) (y := re (f a))).mp
+  simp only [RCLike.re_to_complex]
+
+lemma ofSelfAdjoint_zero_im (a : A) (hyp : IsSelfAdjoint a) : im (f a) = 0 :=
+  RCLike.im_eq_zero_iff_isSelfAdjoint.mpr (IsSelfAdjoint.map f hyp)
+
+lemma ofSelfAdjointNonneg_eq_norm (a : A) (h : IsSelfAdjoint a) (nonneg : 0 ≤ a) :
+    f a = ‖f a‖ := by
+  rw [f.ofSelfAdjoint_is_re a h]
+  simp [abs_re_eq_norm.mpr (f.ofSelfAdjoint_zero_im a h), f.map_nonneg nonneg]
+
+lemma unitBallBoundedByOpNorm (a : A) (ha : ‖a‖ ≤ 1) : ‖f a‖ ≤ ‖f‖  := by
+  nlinarith [f.opNorm_nonneg, f.le_opNorm a]
+
+lemma unitBallBoundedByOpNorm_re (a : A) (ha : ‖a‖ ≤ 1 := by grind) :
+    (f a).re ≤ ‖f‖ := by
+  nlinarith [f.unitBallBoundedByOpNorm a ha, re_le_norm (f a)]
+
+end PositiveLinearMap
 
 namespace ContinuousLinearMap
 variable {f : A →L[ℂ] ℂ}
