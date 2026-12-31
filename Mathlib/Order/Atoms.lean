@@ -168,11 +168,9 @@ variable [DistribLattice α] [OrderBot α] {a b c : α}
 protected lemma IsAtom.le_sup (ha : IsAtom a) : a ≤ b ⊔ c ↔ a ≤ b ∨ a ≤ c := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.elim le_sup_of_le_left le_sup_of_le_right⟩
   by_contra!
-  have hab : Disjoint a b :=
-    fun x hxa hx ↦ (ha.le_iff.1 hxa).elim Eq.le (fun h' ↦ (this.1 <| h' ▸ hx).elim)
-  have hac : Disjoint a c :=
-    fun x hxa hx ↦ (ha.le_iff.1 hxa).elim Eq.le (fun h' ↦ (this.2 <| h' ▸ hx).elim)
-  exact ha.1 <| le_bot_iff.1 ((disjoint_sup_right.2 ⟨hab, hac⟩) le_rfl h)
+  refine ha.1 <| le_bot_iff.1 <| disjoint_sup_right.2 ⟨?_, ?_⟩ le_rfl h
+  · exact fun x hxa hxb ↦ ((ha.le_iff.1 hxa).resolve_right (this.1 <| · ▸ hxb)).le
+  · exact fun x hxa hxb ↦ ((ha.le_iff.1 hxa).resolve_right (this.2 <| · ▸ hxb)).le
 
 end DistribLattice
 
