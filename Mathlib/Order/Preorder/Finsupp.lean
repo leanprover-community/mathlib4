@@ -5,7 +5,7 @@ Authors: Johan Commelin, Aaron Anderson
 -/
 module
 
-public import Mathlib.Data.Finsupp.Defs
+public import Mathlib.Data.Finsupp.Single
 
 /-!
 # Pointwise order on finitely supported functions
@@ -25,13 +25,25 @@ namespace Finsupp
 variable {ι M : Type*} [Zero M]
 
 section LE
-variable [LE M] {f g : ι →₀ M}
+variable [LE M] {f g : ι →₀ M} {i : ι} {a : M}
 
 instance instLE : LE (ι →₀ M) where le f g := ∀ i, f i ≤ g i
 
 lemma le_def : f ≤ g ↔ ∀ i, f i ≤ g i := .rfl
 
 @[simp, norm_cast] lemma coe_le_coe : ⇑f ≤ g ↔ f ≤ g := .rfl
+
+instance [IsBotZeroClass M] : IsBotZeroClass (ι →₀ M) where
+  isBot_zero := fun _ _ ↦ zero_le
+
+@[simp]
+theorem single_le_iff [IsBotZeroClass M] : single i a ≤ f ↔ a ≤ f i where
+  mp h := by simpa using h i
+  mpr h := by
+    intro j
+    obtain rfl | hj := eq_or_ne i j
+    · simpa
+    · simp [hj]
 
 /-- The order on `Finsupp`s over a partial order embeds into the order on functions -/
 @[simps]
@@ -60,6 +72,9 @@ lemma lt_def : f < g ↔ f ≤ g ∧ ∃ i, f i < g i := Pi.lt_def
 lemma coe_mono : Monotone (Finsupp.toFun : (ι →₀ M) → ι → M) := fun _ _ ↦ id
 
 lemma coe_strictMono : StrictMono (Finsupp.toFun : (ι →₀ M) → ι → M) := fun _ _ ↦ id
+
+theorem single_apply_le [IsBotZeroClass M] (f : ι →₀ M) (i : ι) : single i (f i) ≤ f := by
+  simp
 
 end Preorder
 
