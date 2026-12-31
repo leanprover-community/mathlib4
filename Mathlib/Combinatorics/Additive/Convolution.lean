@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convolution
 
@@ -21,11 +18,11 @@ well as under the left and right actions on `A`, `B`, and the function argument.
 
 @[expose] public section
 
-open MulOpposite MulAction
+open MulOpposite
 open scoped Pointwise RightActions
 
 namespace Finset
-variable {G : Type*} [Group G] [DecidableEq G] {A B : Finset G} {s x y : G}
+variable {G : Type*} [Group G] [DecidableEq G] {A B : Finset G} {x : G}
 
 /-- Given finite subsets `A` and `B` of a group `G`, convolution of `A` and `B` is a map `G → ℕ`
 that maps `x ∈ G` to the number of distinct representations of `x` in the form `x = ab`, where
@@ -41,9 +38,9 @@ lemma card_smul_inter_smul (A B : Finset G) (x y : G) :
   card_nbij' (fun z ↦ (x⁻¹ * z, z⁻¹ * y)) (fun ab' ↦ x • ab'.1)
     (by simp +contextual [Set.MapsTo, Set.mem_smul_set_iff_inv_smul_mem, mul_assoc])
     (by simp +contextual [Set.MapsTo, Set.mem_smul_set_iff_inv_smul_mem]
-        simp +contextual [← eq_mul_inv_iff_mul_eq, mul_assoc])
+        simp [← eq_mul_inv_iff_mul_eq, mul_assoc])
     (by simp [Set.LeftInvOn])
-    (by simp +contextual [Set.LeftInvOn, ← eq_mul_inv_iff_mul_eq, mul_assoc])
+    (by simp [Set.LeftInvOn, ← eq_mul_inv_iff_mul_eq, mul_assoc])
 
 @[to_additive]
 lemma card_inter_smul (A B : Finset G) (x : G) : #(A ∩ (x • B)) = A.convolution B⁻¹ x := by

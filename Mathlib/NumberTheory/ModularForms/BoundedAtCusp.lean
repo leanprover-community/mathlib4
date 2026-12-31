@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
 public import Mathlib.NumberTheory.ModularForms.Cusps
 public import Mathlib.NumberTheory.ModularForms.SlashActions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Boundedness and vanishing at cusps
 
@@ -21,9 +18,9 @@ an element of `OnePoint ℝ`.
 
 @[expose] public section
 
-open Matrix SpecialLinearGroup UpperHalfPlane Filter Polynomial OnePoint
+open Matrix SpecialLinearGroup UpperHalfPlane Filter
 
-open scoped MatrixGroups LinearAlgebra.Projectivization ModularForm
+open scoped MatrixGroups ModularForm
 
 namespace UpperHalfPlane
 

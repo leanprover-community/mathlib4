@@ -7,22 +7,20 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Range of affine maps
 
 The range of an affine map `f : P₁ →ᵃ[R] P₂` is an affine subspace of `P₂`.
 
-# Implementation note
+## Implementation notes
 
 Follows `LinearMap.range`.
 -/
 
 @[expose] public section
 
-open Affine AffineMap AffineSubspace Function
+open AffineSubspace Function
+open scoped Affine
 
 section
 
@@ -52,8 +50,11 @@ instance instNonemptyRange : Nonempty (range f) :=
 @[simp, norm_cast]
 theorem coe_range : f.range = Set.range f := rfl
 
-@[simp]
 theorem mem_range (x : P₂) : x ∈ f.range ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' (x : P₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]

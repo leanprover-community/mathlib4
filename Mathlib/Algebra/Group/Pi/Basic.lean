@@ -23,7 +23,7 @@ instances are defined in `Algebra.Group.Pi.Lemmas` files elsewhere.
 This file relied on the `pi_instance` tactic, which was not available at the time of porting. The
 comment `--pi_instance` is inserted before all fields which were previously derived by
 `pi_instance`. See this Zulip discussion:
-[https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/not.20porting.20pi_instance]
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/not.20porting.20pi_instance`
 -/
 
 @[expose] public section
@@ -85,7 +85,7 @@ instance monoid [∀ i, Monoid (f i)] : Monoid (∀ i, f i) where
 @[to_additive]
 instance commMonoid [∀ i, CommMonoid (f i)] : CommMonoid (∀ i, f i) where
 
-@[to_additive Pi.subNegMonoid]
+@[to_additive]
 instance divInvMonoid [∀ i, DivInvMonoid (f i)] : DivInvMonoid (∀ i, f i) where
   zpow := fun z x i => x i ^ z
   div_eq_mul_inv := by intros; ext; exact div_eq_mul_inv _ _
@@ -232,12 +232,12 @@ theorem elim_one_one [One γ] : Sum.elim (1 : α → γ) (1 : β → γ) = 1 :=
 @[to_additive (attr := simp)]
 theorem elim_mulSingle_one [DecidableEq α] [DecidableEq β] [One γ] (i : α) (c : γ) :
     Sum.elim (Pi.mulSingle i c) (1 : β → γ) = Pi.mulSingle (Sum.inl i) c := by
-  simp only [Pi.mulSingle, Sum.elim_update_left, elim_one_one]
+  simp [Pi.mulSingle]
 
 @[to_additive (attr := simp)]
 theorem elim_one_mulSingle [DecidableEq α] [DecidableEq β] [One γ] (i : β) (c : γ) :
     Sum.elim (1 : α → γ) (Pi.mulSingle i c) = Pi.mulSingle (Sum.inr i) c := by
-  simp only [Pi.mulSingle, Sum.elim_update_right, elim_one_one]
+  simp [Pi.mulSingle]
 
 @[to_additive]
 theorem elim_inv_inv [Inv γ] : Sum.elim a⁻¹ b⁻¹ = (Sum.elim a b)⁻¹ :=

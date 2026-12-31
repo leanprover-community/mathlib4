@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The arithmetic function `ζ`
 
@@ -140,8 +137,6 @@ end NonAssocSemiring
 
 variable [Semiring R]
 
-open scoped zeta
-
 /-- This is the pointwise power of `ArithmeticFunction`s. -/
 def ppow (f : ArithmeticFunction R) (k : ℕ) : ArithmeticFunction R :=
   if h0 : k = 0 then ζ else ⟨fun x ↦ f x ^ k, by simp_rw [map_zero, zero_pow h0]⟩
@@ -225,7 +220,7 @@ end IsMultiplicative
 end ArithmeticFunction
 
 namespace Mathlib.Meta.Positivity
-open Lean Qq
+open scoped Qq
 
 /-- Extension for `ArithmeticFunction.zeta`. -/
 @[positivity ArithmeticFunction.zeta _]

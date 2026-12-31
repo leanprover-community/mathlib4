@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Triangulated.Opposite.Functor
 
 import Mathlib.CategoryTheory.Adjunction.Additive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The adjoint functor is triangulated
 
@@ -39,7 +36,7 @@ assert_not_exists TwoSidedIdeal
 
 namespace CategoryTheory
 
-open Category Limits Preadditive Pretriangulated Adjunction
+open Category Limits Preadditive Pretriangulated
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroObject C] [HasZeroObject D]
   [Preadditive C] [Preadditive D] [HasShift C ℤ] [HasShift D ℤ]
@@ -194,7 +191,6 @@ instance [E.IsTriangulated] : E.inverse.IsTriangulated := inferInstance
 
 instance [h : E.functor.IsTriangulated] : E.symm.inverse.IsTriangulated := h
 instance [h : E.inverse.IsTriangulated] : E.symm.functor.IsTriangulated := h
-
 
 /-- Constructor for `Equivalence.IsTriangulated`. -/
 lemma mk' (h : E.functor.IsTriangulated) : E.IsTriangulated where

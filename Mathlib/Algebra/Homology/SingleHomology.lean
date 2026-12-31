@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homology of single complexes
 
@@ -21,7 +18,7 @@ which is a natural isomorphism `single C c j ⋙ homologyFunctor C c j ≅ 𝟭 
 
 universe v u
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Category Limits
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
   {ι : Type*} [DecidableEq ι] (c : ComplexShape ι) (j : ι)

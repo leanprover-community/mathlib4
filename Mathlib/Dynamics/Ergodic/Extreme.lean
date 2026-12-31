@@ -9,10 +9,6 @@ public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Dynamics.Ergodic.Function
 
 import Mathlib.Dynamics.Ergodic.RadonNikodym
-import Mathlib.Probability.ConditionalProbability
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ergodic measures as extreme points
@@ -24,8 +20,8 @@ We also specialize this result to probability measures.
 
 public section
 
-open Filter Set Function MeasureTheory Measure ProbabilityTheory
-open scoped NNReal ENNReal Topology
+open Filter Set MeasureTheory Measure ProbabilityTheory
+open scoped ENNReal
 
 variable {X : Type*} {m : MeasurableSpace X} {μ ν : Measure X} {f : X → X}
 

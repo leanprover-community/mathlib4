@@ -17,11 +17,10 @@ public import Mathlib.Order.PiLex
 
 assert_not_exists Monoid
 
-open Function Set
+open Set
 
 namespace Fin
-variable {n : ℕ} {α : Fin (n + 1) → Type*} (x : α 0) (q : ∀ i, α i) (p : ∀ i : Fin n, α i.succ)
-  (i : Fin n) (y : α i.succ)
+variable {n : ℕ} {α : Fin (n + 1) → Type*}
 
 lemma pi_lex_lt_cons_cons {x₀ y₀ : α 0} {x y : ∀ i : Fin n, α i.succ}
     (s : ∀ {i : Fin n.succ}, α i → α i → Prop) :
@@ -150,7 +149,6 @@ lemma Antitone.vecCons (hf : Antitone f) (ha : f 0 ≤ a) : Antitone (vecCons a 
 
 example : Monotone ![1, 2, 2, 3] := by decide
 
-
 variable {n : ℕ}
 
 /-- `Π i : Fin 2, α i` is order equivalent to `α 0 × α 1`. See also `OrderIso.finTwoArrowEquiv`
@@ -166,30 +164,36 @@ def OrderIso.finTwoArrowIso (α : Type*) [Preorder α] : (Fin 2 → α) ≃o α 
 
 namespace Fin
 
-/-- Order isomorphism between tuples of length `n + 1` and pairs of an element and a tuple of length
+/--
+Order isomorphism between tuples of length `n + 1` and pairs of an element and a tuple of length
 `n` given by separating out the first element of the tuple.
 
-This is `Fin.cons` as an `OrderIso`. -/
+This is `Fin.cons` as an `OrderIso`.
+-/
 @[simps!, simps toEquiv]
 def consOrderIso (α : Fin (n + 1) → Type*) [∀ i, LE (α i)] :
     α 0 × (∀ i, α (succ i)) ≃o ∀ i, α i where
   toEquiv := consEquiv α
   map_rel_iff' := forall_iff_succ
 
-/-- Order isomorphism between tuples of length `n + 1` and pairs of an element and a tuple of length
+/--
+Order isomorphism between tuples of length `n + 1` and pairs of an element and a tuple of length
 `n` given by separating out the last element of the tuple.
 
-This is `Fin.snoc` as an `OrderIso`. -/
+This is `Fin.snoc` as an `OrderIso`.
+-/
 @[simps!, simps toEquiv]
 def snocOrderIso (α : Fin (n + 1) → Type*) [∀ i, LE (α i)] :
     α (last n) × (∀ i, α (castSucc i)) ≃o ∀ i, α i where
   toEquiv := snocEquiv α
   map_rel_iff' := by simp [Pi.le_def, Prod.le_def, forall_iff_castSucc]
 
-/-- Order isomorphism between tuples of length `n + 1` and pairs of an element and a tuple of length
+/--
+Order isomorphism between tuples of length `n + 1` and pairs of an element and a tuple of length
 `n` given by separating out the `p`-th element of the tuple.
 
-This is `Fin.insertNth` as an `OrderIso`. -/
+This is `Fin.insertNth` as an `OrderIso`.
+-/
 @[simps!, simps toEquiv]
 def insertNthOrderIso (α : Fin (n + 1) → Type*) [∀ i, LE (α i)] (p : Fin (n + 1)) :
     α p × (∀ i, α (p.succAbove i)) ≃o ∀ i, α i where

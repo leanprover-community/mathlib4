@@ -20,7 +20,8 @@ are equal.
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean
+open scoped Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike Bicategory
 
 namespace Mathlib.Tactic.Bicategory
@@ -268,7 +269,7 @@ open Elab.Tactic
 
 /-- Close the goal of the form `η.hom = θ.hom`, where `η` and `θ` are 2-isomorphisms made up only of
 associators, unitors, and identities.
-```lean
+```code lean
 example {B : Type} [Bicategory B] {a : B} :
   (λ_ (𝟙 a)).hom = (ρ_ (𝟙 a)).hom := by
   bicategory_coherence

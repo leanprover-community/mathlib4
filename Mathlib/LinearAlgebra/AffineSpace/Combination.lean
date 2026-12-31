@@ -20,11 +20,9 @@ This file defines affine combinations of points.
 
 * `weightedVSubOfPoint` is a general weighted combination of
   subtractions with an explicit base point, yielding a vector.
-
 * `weightedVSub` uses an arbitrary choice of base point and is intended
   to be used when the sum of weights is 0, in which case the result is
   independent of the choice of base point.
-
 * `affineCombination` adds the weighted combination to the arbitrary
   base point, yielding a point rather than a vector, and is intended
   to be used when the sum of weights is 1, in which case the result is
@@ -36,11 +34,10 @@ These definitions are for sums over a `Finset`; versions for a
 
 ## References
 
-* https://en.wikipedia.org/wiki/Affine_space
+* {url}`https://en.wikipedia.org/wiki/Affine_space`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -771,7 +768,7 @@ theorem mem_vectorSpan_iff_eq_weightedVSub {v : V} {p : ι → P} :
       swap
       · rw [vectorSpan_range_eq_span_range_vsub_right k p i0, ← Set.image_univ,
           Finsupp.mem_span_image_iff_linearCombination]
-        rintro ⟨l, _, hv⟩
+        rintro ⟨l, -, hv⟩
         use insert i0 l.support
         set w :=
           (l : ι → k) - Function.update (Function.const ι 0 : ι → k) i0 (∑ i ∈ l.support, l i) with
@@ -894,9 +891,13 @@ theorem mem_affineSpan_iff_eq_affineCombination [Nontrivial k] {p1 : P} {p : ι 
 /-- Given a family of points together with a chosen base point in that family, membership of the
 affine span of this family corresponds to an identity in terms of `weightedVSubOfPoint`, with
 weights that are not required to sum to 1. -/
-theorem mem_affineSpan_iff_eq_weightedVSubOfPoint_vadd [Nontrivial k] (p : ι → P) (j : ι) (q : P) :
+theorem mem_affineSpan_iff_eq_weightedVSubOfPoint_vadd (p : ι → P) (j : ι) (q : P) :
     q ∈ affineSpan k (Set.range p) ↔
       ∃ (s : Finset ι) (w : ι → k), q = s.weightedVSubOfPoint p (p j) w +ᵥ p j := by
+  have : Nonempty ι := ⟨j⟩
+  cases subsingleton_or_nontrivial k
+  · have : Subsingleton P := (AddTorsor.subsingleton_iff V P).mp <| Module.subsingleton k V
+    simp [nontriviality]
   constructor
   · intro hq
     obtain ⟨s, w, hw, rfl⟩ := eq_affineCombination_of_mem_affineSpan hq
@@ -922,7 +923,7 @@ variable {k V}
 /-- Given a set of points, together with a chosen base point in this set, if we affinely transport
 all other members of the set along the line joining them to this base point, the affine span is
 unchanged. -/
-theorem affineSpan_eq_affineSpan_lineMap_units [Nontrivial k] {s : Set P} {p : P} (hp : p ∈ s)
+theorem affineSpan_eq_affineSpan_lineMap_units {s : Set P} {p : P} (hp : p ∈ s)
     (w : s → Units k) :
     affineSpan k (Set.range fun q : s => AffineMap.lineMap p ↑q (w q : k)) = affineSpan k s := by
   have : s = Set.range ((↑) : s → P) := by simp

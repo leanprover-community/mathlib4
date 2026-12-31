@@ -12,9 +12,6 @@ import Mathlib.Algebra.Module.Card
 import Mathlib.SetTheory.Cardinal.CountableCover
 import Mathlib.Topology.MetricSpace.Perfect
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of open subsets of vector spaces
 
@@ -30,8 +27,8 @@ continuum, proved in `continuum_le_cardinal_of_nontriviallyNormedField`.
 public section
 universe u v
 
-open Filter Pointwise Set Function Cardinal
-open scoped Cardinal Topology
+open Filter Set Function Cardinal
+open scoped Topology Pointwise
 
 /-- A complete nontrivially normed field has cardinality at least continuum. -/
 theorem continuum_le_cardinal_of_nontriviallyNormedField

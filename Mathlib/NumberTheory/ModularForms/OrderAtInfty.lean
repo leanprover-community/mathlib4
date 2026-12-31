@@ -8,10 +8,6 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 
-import Mathlib.Analysis.Asymptotics.Theta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.EReal.Inv
-
 /-!
 # Order at infinity
 
@@ -21,14 +17,14 @@ independent of any holomorphy or periodicity hypotheses; but if `f` is periodic 
 holomorphic on `ℍ ∪ ∞`, we show that the order of vanishing is determined by the order of
 vanishing of its `q`-expansion (divided by the period).
 
-### Main statements (general functions)
+## Main statements (general functions)
 
 * `UpperHalfPlane.le_orderAtInfty_iff`: the order is at least `t` iff there is an exponential
   bound at every rate `s < t`.
 * `orderAtInfty_eq_of_isTheta`: matching exponential upper and lower bounds determine the order at
   infinity.
 
-### Main statements (periodic holomorphic functions)
+## Main statements (periodic holomorphic functions)
 
 Here the functions are holomorphic on `ℍ`, bounded at infinity, and periodic with positive
 period `h`. (The obvious examples are modular forms, but we keep the hypotheses un-bundled, since
@@ -200,7 +196,7 @@ lemma orderAtInfty_slash_of_upperTriangular (f : ℍ → ℂ) (k : ℤ) (g : GL 
     ext
     simp [slash_def, denom, hg, mul_assoc, mul_comm ‖f _‖]
   rw [← orderAtInfty_norm (f ∣[k] g), hnorm,
-    orderAtInfty_const_mul (by simp [hd, g.det_ne_zero, zpow_ne_zero])]
+    orderAtInfty_const_mul (by simp [hd, g.det_ne_zero])]
   simpa only [Function.comp_def, MulAction.toPerm_apply, orderAtInfty_norm] using
     orderAtInfty_comp_equiv (fun τ ↦ ‖f τ‖) (MulAction.toPerm g) ha him
 

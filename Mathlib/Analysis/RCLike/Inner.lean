@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # L2 inner product of finite sequences
 
@@ -37,7 +34,7 @@ namespace RCLike
 variable [RCLike 𝕜]
 
 section Pi
-variable [∀ i, SeminormedAddCommGroup (E i)] [∀ i, InnerProductSpace 𝕜 (E i)] {w : ι → ℝ}
+variable [∀ i, SeminormedAddCommGroup (E i)] [∀ i, InnerProductSpace 𝕜 (E i)]
 
 /-- Weighted inner product giving rise to the L2 norm, denoted as `⟪g, f⟫_[𝕜, w]`. -/
 def wInner (w : ι → ℝ) (f g : ∀ i, E i) : 𝕜 := ∑ i, w i • ⟪f i, g i⟫_𝕜

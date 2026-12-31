@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Cardinal.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinal of sigma-algebras
 
@@ -32,7 +29,6 @@ indeed generates this sigma-algebra.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -64,7 +60,7 @@ theorem self_subset_generateMeasurableRec (s : Set (Set α)) (i : Ordinal) :
 theorem empty_mem_generateMeasurableRec (s : Set (Set α)) (i : Ordinal) :
     ∅ ∈ generateMeasurableRec s i := by
   unfold generateMeasurableRec
-  exact mem_union_left _ (mem_union_left _ (mem_union_right _ (mem_singleton ∅)))
+  exact mem_union_left _ (mem_union_left _ (mem_union_right _ (mem_singleton_self ∅)))
 
 theorem compl_mem_generateMeasurableRec {s : Set (Set α)} {i j : Ordinal} (h : j < i) {t : Set α}
     (ht : t ∈ generateMeasurableRec s j) : tᶜ ∈ generateMeasurableRec s i := by

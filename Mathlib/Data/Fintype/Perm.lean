@@ -16,6 +16,7 @@ import Mathlib.Algebra.Group.Nat.Defs
 # `Fintype` instances for `Equiv` and `Perm`
 
 Main declarations:
+
 * `permsOfFinset s`: The finset of permutations of the finset `s`.
 -/
 
@@ -31,7 +32,8 @@ universe u v
 
 variable {α β : Type*}
 
-open Finset List Equiv Equiv.Perm
+open List Equiv Equiv.Perm
+open scoped Finset
 
 variable [DecidableEq α] [DecidableEq β]
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.Grp.Shrink
 public import Mathlib.Algebra.Category.MonCat.Shrink
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Yoneda embedding for monoid objects for locally small categories
 
@@ -24,8 +21,6 @@ embedding `shrinkYonedaMon : Mon C ⥤ Cᵒᵖ ⥤ MonCat.{w} w` and its `Grp` a
 universe w w' v u
 
 namespace CategoryTheory
-
-open Opposite
 
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] [CartesianMonoidalCategory C]
 
@@ -48,7 +43,7 @@ noncomputable def shrinkYonedaMon :
   obj X := MonCat.shrinkFunctor (yonedaMon.obj X)
   map f := MonCat.shrinkFunctorMap (yonedaMon.map f)
 
-open MonObj
+open scoped MonObj
 
 /-- The type `(shrinkYonedaMon.obj M).obj Y` is equivalent to `Y.unop ⟶ M.X`. -/
 noncomputable def shrinkYonedaMonObjObjEquiv {M : Mon C} {Y : Cᵒᵖ} :

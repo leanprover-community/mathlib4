@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homology is an additive functor
 
@@ -20,10 +17,9 @@ and `homologyFunctor` is additive.
 
 @[expose] public section
 
-
 universe v u
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits HomologicalComplex
+open CategoryTheory CategoryTheory.Limits HomologicalComplex
 
 variable {ι : Type*}
 variable {V : Type u} [Category.{v} V] [Preadditive V]
@@ -31,7 +27,6 @@ variable {W : Type*} [Category* W] [Preadditive W]
 variable {W₁ W₂ W₃ : Type*} [Category* W₁] [Category* W₂] [Category* W₃]
   [HasZeroMorphisms W₁] [HasZeroMorphisms W₂] [HasZeroMorphisms W₃]
 variable {c : ComplexShape ι} {C D : HomologicalComplex V c}
-variable (f : C ⟶ D) (i : ι)
 
 namespace HomologicalComplex
 
@@ -57,7 +52,6 @@ instance hasIntScalar : SMul ℤ (C ⟶ D) :=
     { f := fun i => n • f.f i
       comm' := fun i j _ => by simp [Preadditive.zsmul_comp, Preadditive.comp_zsmul] }⟩
 
-@[simp]
 theorem zero_f_apply (i : ι) : (0 : C ⟶ D).f i = 0 :=
   rfl
 
@@ -73,11 +67,9 @@ theorem neg_f_apply (f : C ⟶ D) (i : ι) : (-f).f i = -f.f i :=
 theorem sub_f_apply (f g : C ⟶ D) (i : ι) : (f - g).f i = f.f i - g.f i :=
   rfl
 
-@[simp]
 theorem nsmul_f_apply (n : ℕ) (f : C ⟶ D) (i : ι) : (n • f).f i = n • f.f i :=
   rfl
 
-@[simp]
 theorem zsmul_f_apply (n : ℤ) (f : C ⟶ D) (i : ι) : (n • f).f i = n • f.f i :=
   rfl
 

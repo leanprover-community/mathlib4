@@ -7,13 +7,10 @@ module
 
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Order.Field.Canonical
+public import Mathlib.Algebra.Order.Nonneg.GroupWithZero
 public import Mathlib.Algebra.Order.Nonneg.Ring
-public import Mathlib.Algebra.Order.Positive.Ring
 
 import Mathlib.Data.Nat.Cast.Order.Ring
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Semifield structure on the type of nonnegative elements
@@ -47,58 +44,27 @@ namespace Nonneg
 @[simps]
 def unitsEquivPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
     [IsStrictOrderedRing R] [PosMulReflectLT R] :
-    (Nonneg R)ˣ ≃* { r : R // 0 < r } where
-  toFun r := ⟨r, lt_of_le_of_ne r.val.property (Subtype.val_injective.ne r.ne_zero.symm)⟩
-  invFun r := ⟨⟨r.val, r.property.le⟩, ⟨r.val⁻¹, inv_nonneg.mpr r.property.le⟩,
-    by ext; simp [r.property.ne'], by ext; simp [r.property.ne']⟩
+    (Nonneg R)ˣ ≃* Pos R where
+  toFun r := ⟨r, lt_of_le_of_ne r.val.val_nonneg (Nonneg.val_injective.ne r.ne_zero.symm)⟩
+  invFun r := ⟨⟨r.val, r.val_nonneg⟩, ⟨r.val⁻¹, inv_nonneg.mpr r.val_nonneg⟩,
+    by ext; simp [r.val_ne_zero], by ext; simp [r.val_ne_zero]⟩
   left_inv r := by ext; rfl
   right_inv r := by ext; rfl
   map_mul' _ _ := rfl
 
+@[deprecated (since := "2026-12-11")] alias unitsEquivPos_apply_coe := unitsEquivPos_apply_val
+@[deprecated (since := "2026-12-12")]
+alias val_unitsEquivPos_symm_apply_coe := val_unitsEquivPos_symm_apply_val
+@[deprecated (since := "2026-12-12")]
+alias val_inv_unitsEquivPos_symm_apply_coe := val_inv_unitsEquivPos_symm_apply_val
+
 section LinearOrderedDivisionSemiring
 
-variable [DivisionSemiring α] [LinearOrder α] [IsStrictOrderedRing α] {x y : α}
-
-instance inv : Inv (Nonneg α) :=
-  ⟨fun x => ⟨x⁻¹, inv_nonneg.2 x.property⟩⟩
-
-@[simp, norm_cast]
-protected theorem coe_inv (a : Nonneg α) : ((a⁻¹ : Nonneg α) : α) = (a : α)⁻¹ :=
-  rfl
-
-@[simp]
-theorem inv_mk (hx : 0 ≤ x) :
-    (⟨x, hx⟩ : Nonneg α)⁻¹ = ⟨x⁻¹, inv_nonneg.2 hx⟩ :=
-  rfl
-
-instance div : Div (Nonneg α) :=
-  ⟨fun x y => ⟨x / y, div_nonneg x.property y.property⟩⟩
-
-@[simp, norm_cast]
-protected theorem coe_div (a b : Nonneg α) : ((a / b : Nonneg α) : α) = a / b :=
-  rfl
-
-@[simp]
-theorem mk_div_mk (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    (⟨x, hx⟩ : Nonneg α) / ⟨y, hy⟩ = ⟨x / y, div_nonneg hx hy⟩ :=
-  rfl
-
-instance zpow : Pow (Nonneg α) ℤ :=
-  ⟨fun a n => ⟨(a : α) ^ n, zpow_nonneg a.property _⟩⟩
-
-@[simp, norm_cast]
-protected theorem coe_zpow (a : Nonneg α) (n : ℤ) :
-    ((a ^ n : Nonneg α) : α) = (a : α) ^ n :=
-  rfl
-
-@[simp]
-theorem mk_zpow (hx : 0 ≤ x) (n : ℤ) :
-    (⟨x, hx⟩ : Nonneg α) ^ n = ⟨x ^ n, zpow_nonneg hx n⟩ :=
-  rfl
+variable [DivisionSemiring α] [LinearOrder α] [IsStrictOrderedRing α]
 
 instance instNNRatCast : NNRatCast (Nonneg α) := ⟨fun q ↦ ⟨q, q.cast_nonneg⟩⟩
 instance instNNRatSMul : SMul ℚ≥0 (Nonneg α) where
-  smul q a := ⟨q • a, by rw [NNRat.smul_def]; exact mul_nonneg q.cast_nonneg a.property⟩
+  smul q a := ⟨q • a, by rw [NNRat.smul_def]; exact mul_nonneg q.cast_nonneg a.val_nonneg⟩
 
 @[simp, norm_cast] lemma coe_nnratCast (q : ℚ≥0) : (q : Nonneg α) = (q : α) := rfl
 @[simp] lemma mk_nnratCast (q : ℚ≥0) : (⟨q, q.cast_nonneg⟩ : Nonneg α) = q := rfl
@@ -110,7 +76,7 @@ instance instNNRatSMul : SMul ℚ≥0 (Nonneg α) where
       q • a := rfl
 
 instance divisionSemiring : DivisionSemiring (Nonneg α) :=
-  Subtype.coe_injective.divisionSemiring _ Nonneg.coe_zero Nonneg.coe_one Nonneg.coe_add
+  Nonneg.val_injective.divisionSemiring _ Nonneg.coe_zero Nonneg.coe_one Nonneg.coe_add
     Nonneg.coe_mul Nonneg.coe_inv Nonneg.coe_div (fun _ _ => rfl) coe_nnqsmul Nonneg.coe_pow
     Nonneg.coe_zpow Nonneg.coe_natCast coe_nnratCast
 
@@ -118,9 +84,9 @@ end LinearOrderedDivisionSemiring
 
 section LinearOrderedSemifield
 
-variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] {x y : α}
+variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α]
 
-instance semifield : Semifield { x : α // 0 ≤ x } := fast_instance% {
+instance semifield : Semifield (Nonneg α) := fast_instance% {
   __ := divisionSemiring
   mul_comm := mul_comm
 }

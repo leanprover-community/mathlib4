@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Defining a group given by generators and relations
 
@@ -33,7 +30,6 @@ generators, relations, group presentations
 -/
 
 @[expose] public section
-
 
 variable {α β : Type*}
 
@@ -117,14 +113,14 @@ of the set of generators equals `⊤`. -/
 theorem closure_range_of (rels : Set (FreeGroup α)) :
     Subgroup.closure (Set.range (PresentedGroup.of : α → PresentedGroup rels)) = ⊤ := by
   have : (PresentedGroup.of : α → PresentedGroup rels) = QuotientGroup.mk' _ ∘ FreeGroup.of := rfl
-  rw [this, Set.range_comp, ← MonoidHom.map_closure (QuotientGroup.mk' _),
+  rw [this, Set.range_comp, ← Subgroup.map_closure (QuotientGroup.mk' _),
     FreeGroup.closure_range_of, Subgroup.map_top]
   exact MonoidHom.range_eq_top.2 (QuotientGroup.mk'_surjective _)
 
 @[induction_eliminator, to_additive (attr := induction_eliminator)]
 theorem induction_on {rels : Set (FreeGroup α)} {C : PresentedGroup rels → Prop}
     (x : PresentedGroup rels) (H : ∀ z, C (mk rels z)) : C x :=
-  Quotient.inductionOn' x H
+  Quotient.inductionOn x H
 
 @[to_additive]
 theorem generated_by (rels : Set (FreeGroup α)) (H : Subgroup (PresentedGroup rels))

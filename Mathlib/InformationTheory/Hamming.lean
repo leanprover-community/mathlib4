@@ -30,7 +30,6 @@ code.
 
 @[expose] public section
 
-
 section HammingDistNorm
 
 open Finset Function
@@ -265,7 +264,6 @@ instance (α) [Semiring α] (β : ι → Type*) [∀ i, AddCommMonoid (β i)] [�
 
 /-! API to/from the type synonym. -/
 
-
 /-- `Hamming.toHamming` is the identity function to the `Hamming` of a type. -/
 @[match_pattern]
 def toHamming : (∀ i, β i) ≃ Hamming β :=
@@ -384,9 +382,11 @@ instance : PseudoMetricSpace (Hamming β) where
     exact mod_cast hammingDist_le_card_fintype
 
 @[simp, push_cast]
-theorem nndist_eq_hammingDist (x y : Hamming β) :
-    nndist x y = hammingDist (ofHamming x) (ofHamming y) :=
+theorem nnDist_eq_hammingDist (x y : Hamming β) :
+    nnDist x y = hammingDist (ofHamming x) (ofHamming y) :=
   rfl
+
+@[deprecated (since := "2026-11-07")] alias nndist_eq_hammingDist := nnDist_eq_hammingDist
 
 instance : DiscreteTopology (Hamming β) := ⟨rfl⟩
 

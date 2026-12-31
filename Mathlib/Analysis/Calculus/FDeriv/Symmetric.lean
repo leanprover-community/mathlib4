@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetry of the second derivative
 
@@ -43,7 +40,7 @@ is `ℝ` or `ℂ`, and analytic otherwise. Formally, we assume that the function
 with `minSmoothness 𝕜 2 ≤ n`, where `minSmoothness 𝕜 i` is `i` if `𝕜` is `ℝ` or `ℂ`,
 and `ω` otherwise.
 
-## Implementation note
+## Implementation notes
 
 For the proof, we obtain an asymptotic expansion to order two of `f (x + v + w) - f (x + v)`, by
 using the mean value inequality applied to a suitable function along the
@@ -66,7 +63,6 @@ rectangle are contained in `s` by convexity. The general case follows by lineari
 -/
 
 @[expose] public section
-
 
 open Asymptotics Set Filter
 
@@ -472,7 +468,7 @@ theorem second_derivative_symmetric_of_eventually [IsRCLikeNormedField 𝕜]
   let _ : NormedSpace ℝ E := NormedSpace.restrictScalars ℝ 𝕜 E
   let _ : NormedSpace ℝ F := NormedSpace.restrictScalars ℝ 𝕜 F
   let f'R : E → E →L[ℝ] F := fun x ↦ (f' x).restrictScalars ℝ
-  let f''R : E →L[ℝ] E →L[ℝ] F := f''.bilinearRestrictScalars ℝ
+  let f''R : E →L[ℝ] E →L[ℝ] F := f''.bilinearRestrictScalars ℝ ℝ
   have hfR : ∀ᶠ y in 𝓝 x, HasFDerivAt f (f'R y) y := by
     filter_upwards [hf] with y hy using HasFDerivAt.restrictScalars ℝ hy
   have : HasFDerivAt f'R f''R x := by
@@ -531,7 +527,7 @@ lemma exist_minSmoothness_le_ne_infty {n : ℕ∞ω} {m : ℕ} (hm : minSmoothne
   · simp only [h, ↓reduceIte] at hm
     exact ⟨m, le_rfl, hm, by simp⟩
   · simp only [h, ↓reduceIte] at hm
-    refine ⟨ω, le_rfl, by simp [hm], by simp⟩
+    exact ⟨ω, le_rfl, by simp [hm], by simp⟩
 
 /-- If a function is `C^2` at a point, then its second derivative there is symmetric. Over a field
 different from `ℝ` or `ℂ`, we should require that the function is analytic. -/

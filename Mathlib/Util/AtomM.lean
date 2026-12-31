@@ -51,7 +51,8 @@ def AtomM.run {α : Type} (red : TransparencyMode) (m : AtomM α)
     MetaM α :=
   (m { red, evalAtom }).run' {}
 
-/-- A safe version of `isDefEq` that doesn't throw errors. We use it to avoid
+/--
+A safe version of `isDefEq` that doesn't throw errors. We use it to avoid
 "unknown free variable `_fvar.102937`" errors when there may be out-of-scope free variables.
 
 TODO: don't catch any other errors
@@ -61,7 +62,7 @@ def isDefEqSafe (a b : Expr) : MetaM Bool :=
 
 /-- If an atomic expression has already been encountered, return `true`, the index and the stored
 form of the atom (which will be defeq at the specified transparency, but not necessarily
-syntactically equal). If the atomic expression has *not* already been encountered, store it in the
+syntactically equal). If the atomic expression has _not_ already been encountered, store it in the
 list of atoms, and return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `containsThenAdd` should be considered
@@ -77,7 +78,7 @@ def AtomM.containsThenAdd (e : Expr) : AtomM (Bool × Nat × Expr) := do
 open Qq in
 /-- If an atomic expression has already been encountered, return `true`, the index and the stored
 form of the atom (which will be defeq at the specified transparency, but not necessarily
-syntactically equal). If the atomic expression has *not* already been encountered, store it in the
+syntactically equal). If the atomic expression has _not_ already been encountered, store it in the
 list of atoms, and return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `AtomM.containsThenAddQ` should be considered
@@ -92,7 +93,7 @@ def AtomM.containsThenAddQ {u : Level} {α : Q(Type u)} (e : Q($α)) :
 
 /-- If an atomic expression has already been encountered, get the index and the stored form of the
 atom (which will be defeq at the specified transparency, but not necessarily syntactically equal).
-If the atomic expression has *not* already been encountered, store it in the list of atoms, and
+If the atomic expression has _not_ already been encountered, store it in the list of atoms, and
 return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `addAtom` should be considered the normal form.
@@ -103,7 +104,7 @@ def AtomM.addAtom (e : Expr) : AtomM (Nat × Expr) :=
 open Qq in
 /-- If an atomic expression has already been encountered, get the index and the stored form of the
 atom (which will be defeq at the specified transparency, but not necessarily syntactically equal).
-If the atomic expression has *not* already been encountered, store it in the list of atoms, and
+If the atomic expression has _not_ already been encountered, store it in the list of atoms, and
 return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `addAtomQ` should be considered the normal form.

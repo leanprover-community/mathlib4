@@ -28,12 +28,11 @@ braided/symmetric structure.
 
 public section
 
-
 universe u v
 
 namespace CategoryTheory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
@@ -105,7 +104,7 @@ instance monoidalι : P.ι.Monoidal :=
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 @[simp] lemma ι_ε : ε P.ι = 𝟙 _ := rfl
-@[simp] lemma ι_η : ε P.ι = 𝟙 _ := rfl
+@[simp] lemma ι_η : η P.ι = 𝟙 _ := rfl
 @[simp] lemma ι_μ (X Y : FullSubcategory P) : μ P.ι X Y = 𝟙 _ := rfl
 @[simp] lemma ι_δ (X Y : FullSubcategory P) : δ P.ι X Y = 𝟙 _ := rfl
 

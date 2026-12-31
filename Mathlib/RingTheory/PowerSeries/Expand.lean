@@ -27,9 +27,11 @@ namespace PowerSeries
 
 variable {τ R S : Type*} [CommRing R] [CommRing S] (p : ℕ) (hp : p ≠ 0)
 
-/-- Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
+/--
+Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
 
-See also `PowerSeries.expand`. -/
+See also `PowerSeries.expand`.
+-/
 noncomputable def expand : PowerSeries R →ₐ[R] PowerSeries R :=
   MvPowerSeries.expand p hp
 
@@ -81,7 +83,7 @@ theorem expand_subst {f : MvPowerSeries τ S} (hf : HasSubst f) (φ : PowerSerie
 here, but we don't have rename for multivariate power series. And for `eval₂Hom`, `eval₂`
 and `aeval`, the expression does not look good. -/
 
-variable (φ : PowerSeries R) (q : ℕ) (hq : 0 < q)
+variable (φ : PowerSeries R)
 
 @[simp]
 theorem coeff_expand_mul (m : ℕ) :

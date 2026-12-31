@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.GroupTheory.Congruence.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Congruence relations and homomorphisms
 
@@ -31,17 +28,16 @@ quotient monoid
 
 @[expose] public section
 
-
 variable (M : Type*) {N : Type*} {P : Type*}
 
-open Function Setoid
+open Function
 
 variable {M}
 
 namespace Con
 
 section Mul
-variable {F} [Mul M] [Mul N] [Mul P] [FunLike F M N] [MulHomClass F M N]
+variable {F} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
 
 /-- The natural homomorphism from a magma to its quotient by a congruence relation. -/
 @[to_additive (attr := simps) /-- The natural homomorphism from an additive magma to its quotient by
@@ -150,8 +146,6 @@ congruence relation. -/]
 def mk' : M →* c.Quotient where
   __ := mkMulHom c
   map_one' := rfl
-
-variable (x y : M)
 
 /-- The kernel of the natural homomorphism from a monoid to its quotient by a congruence
 relation `c` equals `c`. -/
@@ -267,8 +261,6 @@ to `P` is injective. -/]
 theorem ker_eq_lift_of_injective (H : c ≤ ker f) (h : Injective (c.lift f H)) : ker f = c :=
   toSetoid_injective <| Setoid.ker_eq_lift_of_injective f H h
 
-variable {c}
-
 /-- The homomorphism induced on the quotient of a monoid by the kernel of a monoid homomorphism. -/
 @[to_additive /-- The homomorphism induced on the quotient of an `AddMonoid` by the kernel
 of an `AddMonoid` homomorphism. -/]
@@ -289,7 +281,7 @@ theorem kerLift_mk (x : M) : kerLift f x = f x :=
 @[to_additive /-- An `AddMonoid` homomorphism `f` induces an injective homomorphism on the quotient
 by `f`'s kernel. -/]
 theorem kerLift_injective (f : M →* P) : Injective (kerLift f) := fun x y =>
-  Quotient.inductionOn₂' x y fun _ _ => (ker f).eq.2
+  Quotient.inductionOn₂ x y fun _ _ => (ker f).eq.2
 
 /-- Given congruence relations `c, d` on a monoid such that `d` contains `c`, `d`'s quotient
 map induces a homomorphism from the quotient by `c` to the quotient by `d`. -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of pointed types
 
@@ -23,7 +20,6 @@ This defines `Pointed`, the category of pointed types.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 

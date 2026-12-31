@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formal power series in one variable - Truncation
 
@@ -26,11 +23,9 @@ noncomputable section
 
 open Polynomial
 
-open Finset (antidiagonal mem_antidiagonal)
+open Finset (antidiagonal)
 
 namespace PowerSeries
-
-open Finsupp (single)
 
 variable {R : Type*}
 
@@ -83,7 +78,9 @@ theorem trunc_succ (f : R⟦X⟧) (n : ℕ) :
 theorem natDegree_trunc_lt (f : R⟦X⟧) (n) : (trunc (n + 1) f).natDegree < n + 1 := by
   simp +contextual [natDegree_le_iff_coeff_eq_zero, coeff_trunc]
 
-@[simp] lemma trunc_zero' {f : R⟦X⟧} : trunc 0 f = 0 := rfl
+@[simp] lemma trunc_zero {f : R⟦X⟧} : trunc 0 f = 0 := rfl
+
+@[deprecated (since := "2026-11-23")] alias trunc_zero' := PowerSeries.trunc_zero
 
 theorem degree_trunc_lt (f : R⟦X⟧) (n) : (trunc n f).degree < n := by
   simp +contextual [degree_lt_iff_coeff_zero, coeff_trunc]
@@ -92,7 +89,7 @@ theorem eval₂_trunc_eq_sum_range {S : Type*} [Semiring S] (s : S) (G : R →+*
     (trunc n f).eval₂ G s = ∑ i ∈ range n, G (coeff i f) * s ^ i := by
   cases n with
   | zero =>
-    rw [trunc_zero', range_zero, sum_empty, eval₂_zero]
+    rw [trunc_zero, range_zero, sum_empty, eval₂_zero]
   | succ n =>
     have := natDegree_trunc_lt f n
     rw [eval₂_eq_sum_range' (hn := this)]
@@ -161,8 +158,7 @@ Lemmas in this section involve the coercion `R[X] → R⟦X⟧`, so they may onl
 -/
 variable {R : Type*} [CommSemiring R]
 
-open Nat hiding pow_succ pow_zero
-open Finset Finset.Nat
+open Finset
 
 theorem trunc_trunc_of_le {n m} (f : R⟦X⟧) (hnm : n ≤ m := by rfl) :
     trunc n ↑(trunc m f) = trunc n f := by

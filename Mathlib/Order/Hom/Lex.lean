@@ -49,8 +49,8 @@ def sumLexComplLeft : Sum.Lex (Subrel r (r · x)) (Subrel r (¬ r · x)) ≃r r 
 theorem sumLexComplLeft_apply (a) : sumLexComplLeft r x a = Equiv.sumCompl (r · x) a :=
   rfl
 
-@[simp]
-theorem sumLexComplLeft_symm_apply (a) : sumLexComplLeft r x a = Equiv.sumCompl (r · x) a :=
+theorem sumLexComplLeft_symm_apply (a) :
+    (sumLexComplLeft r x).symm a = (Equiv.sumCompl (r · x)).symm a :=
   rfl
 
 variable (r x) in
@@ -69,8 +69,8 @@ def sumLexComplRight : Sum.Lex (Subrel r (¬ r x ·)) (Subrel r (r x)) ≃r r wh
 theorem sumLexComplRight_apply (a) : sumLexComplRight r x a = Equiv.sumCompl (r x) a.swap :=
   rfl
 
-@[simp]
-theorem sumLexComplRight_symm_apply (a) : sumLexComplRight r x a = Equiv.sumCompl (r x) a.swap :=
+theorem sumLexComplRight_symm_apply (a) :
+    (sumLexComplRight r x).symm a = ((Equiv.sumCompl (r x)).symm a).swap :=
   rfl
 
 end RelIso
@@ -190,10 +190,12 @@ def prodLexAssoc (α β γ : Type*)
       Equiv.prodAssoc_apply]
     grind [EmbeddingLike.apply_eq_iff_eq, ofLex_toLex]
 
-/-- `Equiv.sumProdDistrib` promoted to an order isomorphism of lexicographic products.
+/--
+`Equiv.sumProdDistrib` promoted to an order isomorphism of lexicographic products.
 
 Right distributivity doesn't hold. A counterexample is `ℕ ×ₗ (Unit ⊕ₗ Unit) ≃o ℕ`
-which is not isomorphic to `ℕ ×ₗ Unit ⊕ₗ ℕ ×ₗ Unit ≃o ℕ ⊕ₗ ℕ`. -/
+which is not isomorphic to `ℕ ×ₗ Unit ⊕ₗ ℕ ×ₗ Unit ≃o ℕ ⊕ₗ ℕ`.
+-/
 @[simps!]
 def sumLexProdLexDistrib (α β γ : Type*)
     [Preorder α] [Preorder β] [Preorder γ] : (α ⊕ₗ β) ×ₗ γ ≃o α ×ₗ γ ⊕ₗ β ×ₗ γ where

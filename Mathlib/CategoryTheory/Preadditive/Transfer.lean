@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pulling back a preadditive structure along a fully faithful functor
 
@@ -20,8 +17,6 @@ fully faithful functor `F : C ⥤ D`.
 @[expose] public section
 namespace CategoryTheory
 
-open Limits
-
 universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} [Category.{v₁} C]
@@ -29,7 +24,6 @@ variable {D : Type u₂} [Category.{v₂} D] [Preadditive D]
 variable {F : C ⥤ D} (hF : F.FullyFaithful)
 
 namespace Preadditive
-
 
 /-- If `D` is a preadditive category, any fully faithful functor `F : C ⥤ D` induces a preadditive
 structure on `C`. -/

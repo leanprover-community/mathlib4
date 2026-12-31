@@ -23,12 +23,12 @@ open Function
 variable {α β : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 /-!
-### Disjoint sets
+## Disjoint sets
 -/
 
 section Disjoint
 
-variable {s t : Set α}
+variable {t : Set α}
 
 namespace Set
 

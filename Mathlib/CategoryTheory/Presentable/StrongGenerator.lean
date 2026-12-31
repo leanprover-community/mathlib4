@@ -20,7 +20,8 @@ locally `κ'`-presentable for any regular cardinal `κ'` such that `κ ≤ κ'`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 public section
@@ -115,7 +116,7 @@ lemma ObjectProperty.IsStrongGenerator.isDense_colimitsCardinalClosure_ι
       let obj : (P.colimitsCardinalClosure κ).FullSubcategory :=
         ⟨coequalizer φ₁ φ₂, by
           apply ObjectProperty.prop_colimit
-          rintro (_ | _)
+          rintro (- | -)
           · exact P.le_colimitsCardinalClosure _ _ hG
           · exact j.left.property⟩
       let a : (P.colimitsCardinalClosure κ).ι.obj obj ⟶ X :=

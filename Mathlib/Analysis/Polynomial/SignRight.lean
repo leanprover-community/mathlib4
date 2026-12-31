@@ -38,10 +38,10 @@ sign of a Sturm sequence changes across a root.
   `p.eval x`.
 * `Polynomial.signRight_of_eval_eq_zero`: at a root of `p`, `signRight x p` is `signRight x` of the
   derivative of `p`.
-
 -/
 
-open Polynomial Set Filter SignType Topology
+open Filter SignType
+open scoped Topology
 
 public noncomputable section
 

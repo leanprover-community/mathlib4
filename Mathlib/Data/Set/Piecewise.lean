@@ -7,8 +7,7 @@ module
 
 public import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Batteries.Tactic.SeqFocus
 
 /-!
 # Piecewise functions
@@ -18,9 +17,9 @@ This file contains basic results on piecewise defined functions.
 
 public section
 
-variable {α β γ δ : Type*} {ι : Sort*}
+variable {α β γ : Type*}
 
-open Equiv.Perm Function
+open Function
 
 namespace Set
 

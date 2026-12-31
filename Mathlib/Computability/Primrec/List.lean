@@ -17,14 +17,14 @@ relate to operation on lists.
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 @[expose] public section
 
 open List (Vector)
 open Denumerable Encodable Function
-
 
 section
 
@@ -45,7 +45,7 @@ private theorem list_casesOn' {f : α → List β} {g : α → σ} {h : α → �
   have :
     @Primrec _ (Option σ) _ _ fun a =>
       (@decode (Option (β × List β)) _ (encode (f a))).map fun o => Option.casesOn o (g a) (h a) :=
-    ((@map_decode_iff _ (Option (β × List β)) _ _ _ _ _).2 <|
+    ((@map_decode_iff _ (Option (β × List β)) ..).2 <|
       to₂ <|
         option_casesOn snd (hg.comp fst) (hh.comp₂ (fst.comp₂ Primrec₂.left) Primrec₂.right)).comp
       .id (encode_iff.2 hf)
@@ -450,7 +450,7 @@ namespace PrimrecPred
 
 open List Primrec
 
-variable {α : Type*} {p : α → Prop} {L : List α}
+variable {α : Type*} {p : α → Prop}
 
 variable [Primcodable α]
 
@@ -486,9 +486,9 @@ end PrimrecPred
 
 namespace PrimrecRel
 
-open Primrec List PrimrecPred
+open Primrec
 
-variable {α β : Type*} {R : α → β → Prop} {L : List α} {b : β}
+variable {α β : Type*} {R : α → β → Prop}
 
 variable [Primcodable α] [Primcodable β]
 
@@ -606,8 +606,6 @@ theorem fin_curry {n} {f : α → Fin n → σ} : Primrec f ↔ Primrec₂ f :=
 end Primrec
 
 namespace Nat
-
-open List.Vector
 
 /-- An alternative inductive definition of `Primrec` which
   does not use the pairing function on ℕ, and so has to

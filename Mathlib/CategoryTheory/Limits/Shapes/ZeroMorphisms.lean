@@ -23,18 +23,15 @@ zero object provides zero morphisms, as the unique morphisms factoring through t
 
 ## References
 
-* https://en.wikipedia.org/wiki/Zero_morphism
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {url}`https://en.wikipedia.org/wiki/Zero_morphism`
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section
 
-
 noncomputable section
 
 universe w v v' u u'
-
-open CategoryTheory
 
 open CategoryTheory.Category
 
@@ -86,7 +83,8 @@ private theorem ext_aux (I J : HasZeroMorphisms C)
   · apply proof_irrel_heq
   · apply proof_irrel_heq
 
-/-- If you're tempted to use this lemma "in the wild", you should probably
+/--
+If you're tempted to use this lemma "in the wild", you should probably
 carefully consider whether you've made a mistake in allowing two
 instances of `HasZeroMorphisms` to exist at all.
 
@@ -106,7 +104,7 @@ instance : Subsingleton (HasZeroMorphisms C) :=
 
 end HasZeroMorphisms
 
-open Opposite HasZeroMorphisms
+open Opposite
 
 instance hasZeroMorphismsOpposite [HasZeroMorphisms C] : HasZeroMorphisms Cᵒᵖ where
   zero X Y := ⟨(0 : unop Y ⟶ unop X).op⟩
@@ -169,9 +167,9 @@ theorem eq_zero_of_src {X Y : C} (o : IsZero X) (f : X ⟶ Y) : f = 0 :=
 theorem iff_id_eq_zero (X : C) : IsZero X ↔ 𝟙 X = 0 :=
   ⟨fun h => h.eq_of_src _ _, fun h =>
     ⟨fun Y => ⟨⟨⟨0⟩, fun f => by
-        rw [← id_comp f, ← id_comp (0 : X ⟶ Y), h, zero_comp, zero_comp]; simp only⟩⟩,
+        rw [← id_comp f, ← id_comp (0 : X ⟶ Y), h, zero_comp, zero_comp]; simp⟩⟩,
     fun Y => ⟨⟨⟨0⟩, fun f => by
-        rw [← comp_id f, ← comp_id (0 : Y ⟶ X), h, comp_zero, comp_zero]; simp only ⟩⟩⟩⟩
+        rw [← comp_id f, ← comp_id (0 : Y ⟶ X), h, comp_zero, comp_zero]; simp ⟩⟩⟩⟩
 
 @[to_dual (reorder := X Y)]
 theorem of_epi_zero (X Y : C) [Epi (0 : X ⟶ Y)] : IsZero Y :=
@@ -199,14 +197,16 @@ theorem of_epi {X Y : C} (f : X ⟶ Y) [Epi f] (i : IsZero X) : IsZero Y := by
 
 end IsZero
 
-/-- A category with a zero object has zero morphisms.
+/--
+A category with a zero object has zero morphisms.
 
 It is rarely a good idea to use this. Many categories that have a zero object have zero
 morphisms for some other reason, for example from additivity. Library code that uses
 `zeroMorphismsOfZeroObject` will then be incompatible with these categories because
 the `HasZeroMorphisms` instances will not be definitionally equal. For this reason library
 code should generally ask for an instance of `HasZeroMorphisms` separately, even if it already
-asks for an instance of `HasZeroObject`. -/
+asks for an instance of `HasZeroObject`.
+-/
 @[instance_reducible]
 def IsZero.hasZeroMorphisms {O : C} (hO : IsZero O) : HasZeroMorphisms C where
   zero X Y := { zero := hO.from_ X ≫ hO.to_ Y }
@@ -225,16 +225,18 @@ namespace HasZeroObject
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
-/-- A category with a zero object has zero morphisms.
+/--
+A category with a zero object has zero morphisms.
 
 It is rarely a good idea to use this. Many categories that have a zero object have zero
 morphisms for some other reason, for example from additivity. Library code that uses
 `zeroMorphismsOfZeroObject` will then be incompatible with these categories because
 the `HasZeroMorphisms` instances will not be definitionally equal. For this reason library
 code should generally ask for an instance of `HasZeroMorphisms` separately, even if it already
-asks for an instance of `HasZeroObject`. -/
+asks for an instance of `HasZeroObject`.
+-/
 @[instance_reducible]
 def zeroMorphismsOfZeroObject : HasZeroMorphisms C where
   zero X _ := { zero := (default : X ⟶ 0) ≫ default }
@@ -242,12 +244,12 @@ def zeroMorphismsOfZeroObject : HasZeroMorphisms C where
     change ((default : X ⟶ 0) ≫ default) ≫ f = (default : X ⟶ 0) ≫ default
     rw [Category.assoc]
     congr
-    simp only [eq_iff_true_of_subsingleton]
+    simp [eq_iff_true_of_subsingleton]
   comp_zero {X Y} f Z := by
     change f ≫ (default : Y ⟶ 0) ≫ default = (default : X ⟶ 0) ≫ default
     rw [← Category.assoc]
     congr
-    simp only [eq_iff_true_of_subsingleton]
+    simp [eq_iff_true_of_subsingleton]
 
 section HasZeroMorphisms
 
@@ -267,14 +269,12 @@ theorem zeroIsoInitial_inv : zeroIsoInitial.inv = (0 : ⊥_ C ⟶ 0) := by ext
 
 end HasZeroMorphisms
 
-open ZeroObject
-
 instance {B : Type*} [Category* B] : HasZeroObject (B ⥤ C) :=
   (((CategoryTheory.Functor.const B).obj (0 : C)).isZero fun _ => isZero_zero _).hasZeroObject
 
 end HasZeroObject
 
-open ZeroObject
+open scoped ZeroObject
 
 @[simp, to_dual self]
 theorem IsZero.map [HasZeroObject D] [HasZeroMorphisms D] {F : C ⥤ D} (hF : IsZero F) {X Y : C}
@@ -294,8 +294,6 @@ theorem _root_.CategoryTheory.zero_map [HasZeroObject D] [HasZeroMorphisms D] {X
 section
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
-
-open ZeroObject
 
 @[simp]
 theorem id_zero : 𝟙 (0 : C) = (0 : (0 : C) ⟶ 0) := by apply HasZeroObject.from_zero_ext
@@ -318,7 +316,8 @@ theorem zero_of_source_iso_zero' {X Y : C} (f : X ⟶ Y) (i : IsIsomorphic X 0) 
 theorem epi_of_target_iso_zero {X Y : C} (f : X ⟶ Y) (i : Y ≅ 0) : Epi f :=
   ⟨fun {Z} g h _ => by rw [zero_of_source_iso_zero g i, zero_of_source_iso_zero h i]⟩
 
-/-- An object `X` has `𝟙 X = 0` if and only if it is isomorphic to the zero object.
+/--
+An object `X` has `𝟙 X = 0` if and only if it is isomorphic to the zero object.
 
 Because `X ≅ 0` contains data (even if a subsingleton), we express this `↔` as an `≃`.
 -/
@@ -384,8 +383,6 @@ the identity on `X` is zero.
 def isIsoZeroSelfEquiv (X : C) : IsIso (0 : X ⟶ X) ≃ 𝟙 X = 0 := by simpa using isIsoZeroEquiv X X
 
 variable [HasZeroObject C]
-
-open ZeroObject
 
 /-- A zero morphism `0 : X ⟶ Y` is an isomorphism if and only if
 `X` and `Y` are isomorphic to the zero object.
@@ -453,8 +450,6 @@ theorem comp_factorThruImage_eq_zero {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} [Ha
   zero_of_comp_mono (image.ι g) <| by simp [h]
 
 variable [HasZeroObject C]
-
-open ZeroObject
 
 /-- The zero morphism has a `MonoFactorisation` through the zero object.
 -/
@@ -524,7 +519,6 @@ instance isSplitEpi_prod_fst [HasZeroMorphisms C] {X Y : C} [HasLimit (pair X Y)
 instance isSplitEpi_prod_snd [HasZeroMorphisms C] {X Y : C} [HasLimit (pair X Y)] :
     IsSplitEpi (prod.snd : X ⨯ Y ⟶ Y) :=
   IsSplitEpi.mk' { section_ := prod.lift 0 (𝟙 Y) }
-
 
 section
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norms on `ℝ` and `ℝ≥0`
 
@@ -22,11 +19,10 @@ normed group
 
 public section
 
-
 variable {E : Type*}
 
 open Filter
-open ENNReal Filter NNReal
+open scoped ENNReal
 
 namespace NNReal
 
@@ -162,8 +158,7 @@ end Real
 
 section SeminormedCommGroup
 
-variable [SeminormedCommGroup E] {a : E}
-variable {ε : Type*} [TopologicalSpace ε] [ESeminormedCommMonoid ε]
+variable [SeminormedCommGroup E]
 
 @[to_additive (attr := simp high) norm_norm] -- Higher priority as a shortcut lemma.
 lemma norm_norm' (x : E) : ‖‖x‖‖ = ‖x‖ := Real.norm_of_nonneg (norm_nonneg' _)

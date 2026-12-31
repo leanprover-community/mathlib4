@@ -22,7 +22,7 @@ but at present we are a long way off.
 
 * `chudnovskySum`: The infinite sum in Chudnovsky's formula
 
-## Future work
+## TODO
 
 * Use this formula to give approximations for `π`.
 * Prove the sum equals `π⁻¹`, as stated using `proof_wanted` in
@@ -34,14 +34,13 @@ but at present we are a long way off.
 
 ## References
 
-* [Milla, *A detailed proof of the Chudnovsky formula*][Milla_2018]
-* [Chen and Glebov, *On Chudnovsky--Ramanujan type formulae*][Chen_Glebov_2018]
+* {cite "Milla_2018"}[L. Milla, _A detailed proof of the Chudnovsky formula_]
+* {cite "Chen_Glebov_2018"}[I. Chen, G. Glebov, _On Chudnovsky–Ramanujan type formulae_]
 -/
 
 @[expose] public section
 
-open scoped Real
-open Nat
+open scoped Nat
 
 /-- The numerator of the nth term in Chudnovsky's series -/
 def chudnovskyNum (n : ℕ) : ℤ :=
