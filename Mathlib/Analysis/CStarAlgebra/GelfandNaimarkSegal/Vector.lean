@@ -133,8 +133,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
     _ = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
     _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
-    _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux]
-    _ ≤ (f (b * α)).re := by simp
+    _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
   simp only [dist_eq_norm, ← coe_sub, norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS,
     star_sub, unitInterval.star_eq b, unitInterval.star_eq α]
   calc
