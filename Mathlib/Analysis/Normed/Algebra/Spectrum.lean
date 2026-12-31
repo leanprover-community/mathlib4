@@ -418,33 +418,40 @@ open Polynomial
 
 variable (𝕜)
 
-theorem spectralRadius_le_pow_eNorm_rPow_one_div (a : A) (n : ℕ) :
+theorem spectralRadius_le_norm_rPow (a : A) (n : ℕ) :
     spectralRadius 𝕜 a ≤ ‖a ^ (n + 1)‖ₑ ^ (1 / (n + 1) : ℝ) := by
   simpa only [mul_left_iterate_apply_self] using
     spectralRadius_le_norm_mul_left_iterate_rPow 𝕜 a n
 
+@[deprecated (since := "2026-12-31")]
+alias spectralRadius_le_pow_eNorm_rPow_one_div := spectralRadius_le_norm_rPow
 @[deprecated (since := "2026-10-31")]
-alias spectrum.spectralRadius_le_pow_nnnorm_pow_one_div := spectralRadius_le_pow_eNorm_rPow_one_div
+alias spectrum.spectralRadius_le_pow_nnnorm_pow_one_div := spectralRadius_le_norm_rPow
 @[deprecated (since := "2026-11-10")]
-alias spectrum.spectralRadius_le_pow_nnNorm_pow_one_div := spectralRadius_le_pow_eNorm_rPow_one_div
+alias spectrum.spectralRadius_le_pow_nnNorm_pow_one_div := spectralRadius_le_norm_rPow
 
-theorem spectralRadius_le_iInf_pow_eNorm_rPow_one_div (a : A) :
+theorem spectralRadius_le_iInf_norm_rPow (a : A) :
     spectralRadius 𝕜 a ≤ ⨅ n : ℕ, ‖a ^ (n + 1)‖ₑ ^ (1 / (n + 1) : ℝ) :=
-  le_iInf <| spectralRadius_le_pow_eNorm_rPow_one_div 𝕜 a
+  le_iInf <| spectralRadius_le_norm_rPow 𝕜 a
 
-theorem spectralRadius_le_liminf_pow_eNorm_rPow_one_div (a : A) :
+@[deprecated (since := "2026-12-31")]
+alias spectralRadius_le_iInf_pow_eNorm_rPow_one_div := spectralRadius_le_iInf_norm_rPow
+
+theorem spectralRadius_le_liminf_norm_rPow (a : A) :
     spectralRadius 𝕜 a ≤ atTop.liminf fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ) := by
   apply Filter.le_liminf_of_le (by isBoundedDefault)
   filter_upwards [Ici_mem_atTop 1] with n (hn : 1 ≤ n)
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  exact mod_cast spectralRadius_le_pow_eNorm_rPow_one_div 𝕜 a n
+  exact mod_cast spectralRadius_le_norm_rPow 𝕜 a n
 
+@[deprecated (since := "2026-12-31")]
+alias spectralRadius_le_liminf_pow_eNorm_rPow_one_div := spectralRadius_le_liminf_norm_rPow
 @[deprecated (since := "2026-10-31")]
 alias spectrum.spectralRadius_le_liminf_pow_nnnorm_pow_one_div :=
-  spectralRadius_le_liminf_pow_eNorm_rPow_one_div
+  spectralRadius_le_liminf_norm_rPow
 @[deprecated (since := "2026-11-10")]
 alias spectrum.spectralRadius_le_liminf_pow_nnNorm_pow_one_div :=
-  spectralRadius_le_liminf_pow_eNorm_rPow_one_div
+  spectralRadius_le_liminf_norm_rPow
 
 end LiminfPow
 
