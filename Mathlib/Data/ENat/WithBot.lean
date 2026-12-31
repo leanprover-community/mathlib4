@@ -26,14 +26,14 @@ variable {C : WithBot ℕ∞ → Sort*} (bot : C ⊥) (top : C ⊤) (coe : ∀ n
 
 /-- A recursor for `WithBot ℕ∞` in terms of the `NatCast`. -/
 @[expose, elab_as_elim]
-def recBotTopCoe : ∀ x, C x
+def recBotTopNatCast : ∀ x, C x
   | ⊥ => bot
   | (m : ℕ∞) => ENat.recTopCoe top coe m
 
-@[simp] lemma recBotTopCoe_bot : recBotTopCoe (C := C) bot top coe ⊥ = bot := rfl
-@[simp] lemma recBotTopCoe_coe (a : ℕ) : recBotTopCoe (C := C) bot top coe a = coe a := rfl
-@[simp] lemma recBotTopCoe_zero : recBotTopCoe (C := C) bot top coe 0 = coe 0 := rfl
-@[simp] lemma recBotTopCoe_one : recBotTopCoe (C := C) bot top coe 1 = coe 1 := rfl
-@[simp] lemma recBotTopCoe_top : recBotTopCoe (C := C) bot top coe ⊤ = top := rfl
+@[simp] lemma recBotTopNatCast_bot : recBotTopNatCast (C := C) bot top coe ⊥ = bot := rfl
+@[simp] lemma recBotTopNatCast_coe (a : ℕ) : recBotTopNatCast (C := C) bot top coe a = coe a := rfl
+@[simp] lemma recBotTopNatCast_zero : recBotTopNatCast (C := C) bot top coe 0 = coe 0 := rfl
+@[simp] lemma recBotTopNatCast_one : recBotTopNatCast (C := C) bot top coe 1 = coe 1 := rfl
+@[simp] lemma recBotTopNatCast_top : recBotTopNatCast (C := C) bot top coe ⊤ = top := rfl
 
 end ENat.WithBot
