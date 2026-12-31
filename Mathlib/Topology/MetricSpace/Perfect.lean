@@ -31,6 +31,8 @@ including a version of the Cantor-Bendixson Theorem.
   least continuum many points.
 * `exists_isBernsteinSet_isClosed_of_continuum_le_mk`: Existence of a Bernstein set in a second
   countable space whose closed uncountable sets all have at least continuum many points.
+* `exists_isBernsteinSet_isClosed_of_continuum_eq_aleph_one`: Existence of a Bernstein set in a
+  second countable space, assuming the continuum hypothesis.
 * `exists_isBernsteinSet_isClosed`: Existence of a Bernstein set in a Polish space.
 
 ## References
@@ -245,6 +247,21 @@ theorem exists_isBernsteinSet_isClosed_of_continuum_le_mk [SecondCountableTopolo
   refine (mk_le_of_injective this).trans ?_
   rw [mk_set, ← two_power_aleph0]
   exact power_le_power_left two_ne_zero mk_le_aleph0
+
+open Cardinal in
+variable (X) in
+/-- *Existence of a Bernstein set under the continuum hypothesis*: assuming CH, every second
+countable space has a Bernstein set.
+
+Second countability cannot be dropped: an uncountable discrete space has no Bernstein set.
+
+See `exists_isBernsteinSet_isClosed` for the version in Polish spaces, which doesn't need CH. -/
+theorem exists_isBernsteinSet_isClosed_of_continuum_eq_aleph_one [SecondCountableTopology X]
+    (ch : (𝔠 : Cardinal.{0}) = ℵ₁) : ∃ T : Set X, IsBernsteinSet IsClosed T :=
+  exists_isBernsteinSet_isClosed_of_continuum_le_mk fun P _ hP ↦ by
+    have ch' := congr(lift $ch)
+    rw [lift_continuum, lift_aleph, Ordinal.lift_one] at ch'
+    rwa [ch', ← succ_aleph0, Order.succ_le_iff, ← not_le, le_aleph0_iff_set_countable]
 
 variable (X) in
 /-- *Existence of a Bernstein set*: every Polish space has a Bernstein set. -/
