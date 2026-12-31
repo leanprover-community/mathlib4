@@ -5,9 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+import Mathlib.Analysis.Normed.Group.Real
 
 /-!
 # Sums over residue classes
@@ -20,7 +21,6 @@ mod `m ≠ 0` converges if and only if the sum over all of `ℕ` converges.
 -/
 
 public section
-
 
 lemma Finset.sum_indicator_mod {R : Type*} [AddCommMonoid R] (m : ℕ) [NeZero m] (f : ℕ → R) :
     f = ∑ a : ZMod m, {n : ℕ | (n : ZMod m) = a}.indicator f := by
@@ -96,8 +96,6 @@ lemma summable_indicator_mod_iff {m : ℕ} [NeZero m] {f : ℕ → ℝ} (hf : An
     summable_sum (s := Finset.univ) fun a _ ↦
       summable_indicator_mod_iff_summable_indicator_mod hf a H
   simp only [Finset.sum_apply]
-
-open ZMod
 
 /-- If `f` is a summable function on `ℕ`, and `0 < N`, then we may compute `∑' n : ℕ, f n` by
 summing each residue class mod `N` separately. -/

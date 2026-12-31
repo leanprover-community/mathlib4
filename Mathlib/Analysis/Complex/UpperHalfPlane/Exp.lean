@@ -5,7 +5,6 @@ Authors: Chris Birkbeck
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Complex.Periodic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
@@ -18,7 +17,8 @@ q-expansions of modular forms.
 
 public section
 
-open Real Complex UpperHalfPlane Function
+open Complex Function
+open scoped Real UpperHalfPlane
 
 local notation "𝕢" => Periodic.qParam
 

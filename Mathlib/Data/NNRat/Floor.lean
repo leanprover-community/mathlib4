@@ -6,17 +6,20 @@ Authors: Eric Wieser
 module
 
 public meta import Mathlib.Data.Rat.Floor
-
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Algebra.Order.Ring.NNRat
+public import Mathlib.Algebra.Order.Nonneg.Floor
 public import Mathlib.Data.Rat.Floor
+
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 
 /-!
 # Floor Function for Non-negative Rational Numbers
 
 ## Summary
 
-We define the `FloorSemiring` instance on `ℚ≥0`, and relate its operators to `NNRat.cast`.
+We relate the operators of the `FloorSemiring` instance on `ℚ≥0` (inherited from `Nonneg`) to
+`NNRat.cast`.
 
 Note that we cannot talk about `Int.fract`, which currently only works for rings.
 
@@ -30,13 +33,6 @@ nnrat, rationals, ℚ≥0, floor
 assert_not_exists Finset
 
 namespace NNRat
-
-instance : FloorSemiring ℚ≥0 where
-  floor q := ⌊q.val⌋₊
-  ceil q := ⌈q.val⌉₊
-  floor_of_neg h := by simpa using h.trans zero_lt_one
-  gc_floor {a n} h := by rw [← NNRat.coe_le_coe, Nat.le_floor_iff] <;> norm_cast
-  gc_ceil {a b} := by rw [← NNRat.coe_le_coe, Nat.ceil_le]; norm_cast
 
 @[simp, norm_cast]
 theorem floor_coe (q : ℚ≥0) : ⌊(q : ℚ)⌋₊ = ⌊q⌋₊ := rfl
@@ -84,7 +80,7 @@ theorem intFloor_cast (x : ℚ≥0) : ⌊(x : K)⌋ = ⌊(x : ℚ)⌋ := by
 theorem intCeil_cast (x : ℚ≥0) : ⌈(x : K)⌉ = ⌈(x : ℚ)⌉ := by
   rw [Int.ceil_eq_iff, ← coe_ceil, sub_lt_iff_lt_add]
   constructor
-  · exact_mod_cast NNRat.cast_strictMono <| Nat.ceil_lt_add_one zero_le
+  · exact mod_cast NNRat.cast_strictMono <| Nat.ceil_lt_add_one zero_le
   · rw [Int.cast_natCast, NNRat.cast_le_natCast]
     exact Nat.le_ceil _
 
@@ -104,7 +100,7 @@ open Qq
 ### `norm_num` extension for `Nat.ceil`
 -/
 
-theorem IsNat.natCeil {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem IsNat.natCeil {R : Type*} [Semiring R] [LinearOrder R]
     [FloorSemiring R] (r : R) (m : ℕ) : IsNat r m → IsNat (⌈r⌉₊) m := by
   rintro ⟨⟨⟩⟩
   exact ⟨by simp⟩
@@ -136,7 +132,6 @@ meta def evalNatCeil : NormNumExt where eval {u αZ} e := do
     | .isBool .. => failure
     | .isNat sα nb pb => do
       let instLinearOrder ← synthInstanceQ q(LinearOrder $α)
-      let instIsStrictOrderedRing ← synthInstanceQ q(IsStrictOrderedRing $α)
       assertInstancesCommute
       return .isNat q(inferInstance) nb q(IsNat.natCeil $x _ $pb)
     | .isNegNat sα nb pb => do

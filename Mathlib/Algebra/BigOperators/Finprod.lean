@@ -6,7 +6,6 @@ Authors: Kexing Ying, Kevin Buzzard, Yury Kudryashov
 module
 
 public import Mathlib.Algebra.BigOperators.Pi
-public import Mathlib.Algebra.FiniteSupport.Defs
 public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.Algebra.Notation.FiniteSupport
 public import Mathlib.Algebra.Order.Ring.Defs
@@ -36,14 +35,12 @@ Definitions in this file:
 
 * `finsum f : M` : the sum of `f x` as `x` ranges over the support of `f`, if it's finite.
   Zero otherwise.
-
 * `finprod f : M` : the product of `f x` as `x` ranges over the multiplicative support of `f`, if
   it's finite. One otherwise.
 
 ## Notation
 
 * `∑ᶠ i, f i` and `∑ᶠ i : α, f i` for `finsum f`
-
 * `∏ᶠ i, f i` and `∏ᶠ i : α, f i` for `finprod f`
 
 This notation works for functions `f : p → M`, where `p : Prop`, so the following works:
@@ -78,7 +75,6 @@ finsum, finprod, finite sum, finite product
 
 @[expose] public section
 
-
 open Function Set
 
 /-!
@@ -95,23 +91,17 @@ section
 with `Classical.dec` in their statement. -/
 
 open scoped Classical in
-/-- Sum of `f x` as `x` ranges over the elements of the support of `f`, if it's finite. Zero
-otherwise. -/
-noncomputable irreducible_def finsum (lemma := finsum_def') [AddCommMonoid M] (f : α → M) : M :=
-  if h : HasFiniteSupport (f ∘ PLift.down) then ∑ i ∈ h.toFinset, f i.down else 0
-
-open scoped Classical in
 /-- Product of `f x` as `x` ranges over the elements of the multiplicative support of `f`, if it's
 finite. One otherwise. -/
-@[to_additive existing]
-noncomputable irreducible_def finprod (lemma := finprod_def') (f : α → M) : M :=
-  if h : HasFiniteMulSupport (f ∘ PLift.down) then ∏ i ∈ h.toFinset, f i.down else 1
+@[no_expose, to_additive
+/-- Sum of `f x` as `x` ranges over the elements of the support of `f`, if it's finite.
+Zero otherwise. -/]
+noncomputable def finprod (f : α → M) : M :=
+  if h : HasFiniteMulSupport (f ∘ PLift.down) then h.toFinset.prod fun i ↦ f i.down else 1
 
-attribute [to_additive existing] finprod_def'
+@[to_additive] alias finprod_def' := finprod.eq_def
 
 end
-
-open Batteries.ExtendedBinder
 
 /-- `∑ᶠ x, f x` is notation for `finsum f`. It is the sum of `f x`, where `x` ranges over the
 support of `f`, if it's finite, zero otherwise. Taking the sum over multiple arguments or
@@ -324,6 +314,57 @@ theorem smul_finsum {R M : Type*} [Semiring R] [IsDomain R] [AddCommGroup M] [Mo
 theorem finprod_inv_distrib [DivisionCommMonoid G] (f : α → G) : (∏ᶠ x, (f x)⁻¹) = (∏ᶠ x, f x)⁻¹ :=
   ((MulEquiv.inv G).map_finprod f).symm
 
+@[simp, norm_cast]
+lemma Nat.cast_finprod [Finite ι] {R : Type*} [CommSemiring R] (f : ι → ℕ) :
+    ↑(∏ᶠ x, f x : ℕ) = ∏ᶠ x, (f x : R) :=
+  (Nat.castRingHom R).map_finprod_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Nat.cast_finprod`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Nat.cast_finprod_of_charZero {R : Type*} [CommSemiring R] [CharZero R] (f : ι → ℕ) :
+    (∏ᶠ (x : ι), f x : ℕ) = ∏ᶠ (x : ι), (f x : R) :=
+  (Nat.castRingHom R).map_finprod_of_injective Nat.cast_injective _
+
+@[deprecated (since := "2026-12-22")]
+alias Nat.cast_finprod' := Nat.cast_finprod_of_charZero
+
+@[simp, norm_cast]
+lemma Int.cast_finprod [Finite ι] {R : Type*} [CommRing R] (f : ι → ℤ) :
+    ↑(∏ᶠ x, f x : ℤ) = ∏ᶠ x, (f x : R) :=
+  (Int.castRingHom R).map_finprod_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Int.cast_finprod`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Int.cast_finprod_of_charZero {R : Type*} [CommRing R] [CharZero R] (f : ι → ℤ) :
+    (∏ᶠ (x : ι), f x : ℤ) = ∏ᶠ (x : ι), (f x : R) :=
+  (Int.castRingHom R).map_finprod_of_injective Int.cast_injective _
+
+@[simp, norm_cast]
+lemma Nat.cast_finsum [Finite ι] {M : Type*} [AddCommMonoidWithOne M]
+    (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
+  (Nat.castAddMonoidHom M).map_finsum_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Nat.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Nat.cast_finsum_of_charZero {M : Type*} [AddCommMonoidWithOne M] [CharZero M]
+    (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
+  (Nat.castAddMonoidHom M).map_finsum_of_injective Nat.cast_injective f
+
+@[simp, norm_cast]
+lemma Int.cast_finsum [Finite ι] {M : Type*} [AddCommGroupWithOne M]
+    (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
+  (Int.castAddHom M).map_finsum_plift f (Set.toFinite _)
+
+/-- This version does not assume that `ι` is finite (compare `Int.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
+@[simp, norm_cast]
+lemma Int.cast_finsum_of_charZero {M : Type*} [AddCommGroupWithOne M] [CharZero M]
+    (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
+  (Int.castAddHom M).map_finsum_of_injective Int.cast_injective f
+
 end sort
 
 section type
@@ -377,12 +418,6 @@ theorem finprod_eq_finsetProd_of_mulSupport_subset (f : α → M) {s : Finset α
     simpa [← Finset.coe_subset, Set.coe_toFinset]
   finprod_eq_prod_of_mulSupport_toFinset_subset _ _ h'
 
-@[deprecated (since := "2026-04-08")]
-alias finsum_eq_finset_sum_of_support_subset := finsum_eq_finsetSum_of_support_subset
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias finprod_eq_finset_prod_of_mulSupport_subset := finprod_eq_finsetProd_of_mulSupport_subset
-
 @[to_additive]
 theorem finprod_def (f : α → M) [Decidable (HasFiniteMulSupport f)] :
     ∏ᶠ i : α, f i = if h : HasFiniteMulSupport f then ∏ i ∈ h.toFinset, f i else 1 := by
@@ -411,12 +446,6 @@ theorem hasFiniteMulSupport_of_finprod_ne_one {f : α → M} (h : ∏ᶠ i, f i 
     HasFiniteMulSupport f :=
   not_infinite.mp <| (finprod_of_infinite_mulSupport ·).mt h
 
-@[deprecated (since := "2026-03-03")] alias
-  finite_mulSupport_of_finprod_ne_one := hasFiniteMulSupport_of_finprod_ne_one
-
-@[deprecated (since := "2026-03-03")] alias
-  finite_support_of_finsum_ne_zero := hasFiniteSupport_of_finsum_ne_zero
-
 theorem hasFiniteSupport_of_finsum_eq_one {R : Type*} [NonAssocSemiring R] {f : α → R}
     (h : ∑ᶠ i, f i = 1) : HasFiniteSupport f := by
   cases subsingleton_or_nontrivial R
@@ -424,9 +453,6 @@ theorem hasFiniteSupport_of_finsum_eq_one {R : Type*} [NonAssocSemiring R] {f : 
   · apply hasFiniteSupport_of_finsum_ne_zero
     rw [h]
     exact one_ne_zero
-
-@[deprecated (since := "2026-03-03")] alias
-  finite_support_of_finsum_eq_one := hasFiniteSupport_of_finsum_eq_one
 
 @[to_additive]
 theorem finprod_eq_prod (f : α → M) (hf : HasFiniteMulSupport f) :
@@ -455,11 +481,6 @@ theorem finprod_apply_ne_zero {ι : Type*} {N₀ M₀ : Type*} [CommMonoidWithZe
 theorem map_finsetProd {α F : Type*} [Fintype α] [EquivLike F M N] [MulEquivClass F M N] (f : F)
     (g : α → M) : f (∏ i : α, g i) = ∏ i : α, f (g i) := by
   simp [← finprod_eq_prod_of_fintype, MulEquivClass.map_finprod]
-
-@[deprecated (since := "2026-04-08")] alias map_finset_sum := map_finsetSum
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias map_finset_prod := map_finsetProd
 
 @[to_additive]
 theorem finprod_cond_eq_prod_of_cond_iff (f : α → M) {p : α → Prop} {t : Finset α}
@@ -506,7 +527,7 @@ theorem finprod_mem_eq_prod_of_subset (f : α → M) {s : Set α} {t : Finset α
 @[to_additive]
 theorem finprod_mem_eq_prod (f : α → M) {s : Set α} (hf : (s ∩ mulSupport f).Finite) :
     ∏ᶠ i ∈ s, f i = ∏ i ∈ hf.toFinset, f i :=
-  finprod_mem_eq_prod_of_inter_mulSupport_eq _ <| by simp [inter_assoc]
+  finprod_mem_eq_prod_of_inter_mulSupport_eq _ <| by simp
 
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
@@ -599,7 +620,7 @@ theorem one_lt_finprod {M : Type*} [CommMonoid M] [PartialOrder M] [IsOrderedCan
 /-- Monotonicity of `finprod`. See `finprod_le_finprod₀` for a variant where
 `M` is a `CommMonoidWithZero`. -/
 @[to_additive /-- Monotonicity of `finsum.` -/]
-lemma finprod_le_finprod [PartialOrder M] [MulLeftMono M] (hf : HasFiniteMulSupport f)
+lemma finprod_le_finprod [PartialOrder M] [IsOrderedMonoid M] (hf : HasFiniteMulSupport f)
     (hg : HasFiniteMulSupport g) (h : f ≤ g) :
     ∏ᶠ a, f a ≤ ∏ᶠ a, g a := by
   have : Fintype ↑(f.mulSupport ∪ g.mulSupport) := (hf.union hg).fintype
@@ -637,7 +658,6 @@ lemma finprod_zero_le_one {M α : Type*} [CommMonoidWithZero M] [PartialOrder M]
 ### Distributivity w.r.t. addition, subtraction, and (scalar) multiplication
 -/
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- If the multiplicative supports of `f` and `g` are finite, then the product of `f i * g i` equals
 the product of `f i` multiplied by the product of `g i`. -/
@@ -665,7 +685,7 @@ equals the product of `f i` divided by the product of `g i`. -/
       equals the sum of `f i` minus the sum of `g i`. -/]
 theorem finprod_div_distrib [DivisionCommMonoid G] {f g : α → G} (hf : HasFiniteMulSupport f)
     (hg : HasFiniteMulSupport g) : ∏ᶠ i, f i / g i = (∏ᶠ i, f i) / ∏ᶠ i, g i := by
-  simp only [div_eq_mul_inv, finprod_mul_distrib hf <| hg.fun_inv, finprod_inv_distrib]
+  simp only [div_eq_mul_inv, finprod_mul_distrib hf hg.fun_inv, finprod_inv_distrib]
 
 /-- A more general version of `finprod_mem_mul_distrib` that only requires `s ∩ mulSupport f` and
 `s ∩ mulSupport g` rather than `s` to be finite. -/
@@ -777,7 +797,6 @@ theorem finprod_mem_div_distrib [DivisionCommMonoid G] (f g : α → G) (hs : s.
 ### `∏ᶠ x ∈ s, f x` and set operations
 -/
 
-
 /-- The product of any function over an empty set is `1`. -/
 @[to_additive /-- The sum of any function over an empty set is `0`. -/]
 theorem finprod_mem_empty : (∏ᶠ i ∈ (∅ : Set α), f i) = 1 := by simp
@@ -786,7 +805,7 @@ theorem finprod_mem_empty : (∏ᶠ i ∈ (∅ : Set α), f i) = 1 := by simp
 @[to_additive
 /-- A set `s` is nonempty if the sum of some function over `s` is not equal to `0`. -/]
 theorem nonempty_of_finprod_mem_ne_one (h : ∏ᶠ i ∈ s, f i ≠ 1) : s.Nonempty :=
-  nonempty_iff_ne_empty.2 fun h' => h <| h'.symm ▸ finprod_mem_empty
+  ne_empty_iff_nonempty.1 fun h' => h <| h'.symm ▸ finprod_mem_empty
 
 /-- Given finite sets `s` and `t`, the product of `f i` over `i ∈ s ∪ t` times the product of
 `f i` over `i ∈ s ∩ t` equals the product of `f i` over `i ∈ s` times the product of `f i`
@@ -1063,7 +1082,8 @@ theorem finprod_mem_biUnion {I : Set ι} {t : ι → Set α} (h : I.PairwiseDisj
     (ht : ∀ i ∈ I, (t i).Finite) : ∏ᶠ a ∈ ⋃ x ∈ I, t x, f a = ∏ᶠ i ∈ I, ∏ᶠ j ∈ t i, f j := by
   have := hI.fintype
   rw [biUnion_eq_iUnion, finprod_mem_iUnion, ← finprod_set_coe_eq_finprod_mem]
-  exacts [fun x y hxy => h x.2 y.2 (Subtype.coe_injective.ne hxy), fun b => ht b b.2]
+  exacts [fun x y hxy => h x.property y.property (Subtype.coe_injective.ne hxy),
+    fun b => ht b b.property]
 
 /-- If `t` is a finite set of pairwise disjoint finite sets, then the product of `f a`
 over `a ∈ ⋃₀ t` is the product over `s ∈ t` of the products of `f a` over `a ∈ s`. -/
@@ -1098,7 +1118,7 @@ lemma finprod_mem_powerset_sdiff_elem {f : Set α → M} {s : Set α} {a : α} (
     * ∏ᶠ t ∈ 𝒫 (s \ {a}), f (insert a t) := by
   nth_rw 1 2 [← Set.insert_sdiff_self_of_mem has] -- second appearance hidden by notation
   exact finprod_mem_powerset_insert (hs.subset Set.sdiff_subset)
-    (notMem_sdiff_of_mem (Set.mem_singleton a))
+    (notMem_sdiff_of_mem (mem_singleton_self a))
 
 @[deprecated (since := "2026-06-03")]
 alias finprod_mem_powerset_diff_elem := finprod_mem_powerset_sdiff_elem
@@ -1161,6 +1181,17 @@ theorem finprod_eq_zero {M₀ : Type*} [CommMonoidWithZero M₀] (f : α → M�
   rw [finprod_eq_prod f hf]
   refine Finset.prod_eq_zero (hf.mem_toFinset.2 ?_) hx
   simp [hx]
+
+/-- A finite product is zero if and only if one of the factors is zero.
+See `finprod_eq_zero` for the implication from right to left
+with weaker typeclass assumptions on `M₀`. -/
+theorem finprod_eq_zero_iff {M₀ : Type*} [CommMonoidWithZero M₀] [NoZeroDivisors M₀] [Nontrivial M₀]
+    {f : α → M₀} (hf : HasFiniteMulSupport f) :
+    ∏ᶠ x, f x = 0 ↔ ∃ x, f x = 0 := by
+  rw [finprod_eq_prod f hf, Finset.prod_eq_zero_iff]
+  refine exists_congr fun x ↦ ?_
+  unfold HasFiniteMulSupport at hf
+  simp +contextual
 
 @[to_additive]
 theorem finprod_prod_comm (s : Finset β) (f : α → β → M)
@@ -1377,30 +1408,9 @@ theorem finprod_emb_domain (f : α ↪ β) [DecidablePred (· ∈ Set.range f)] 
   finprod_emb_domain' f.injective g
 
 @[simp, norm_cast]
-lemma Nat.cast_finprod [Finite ι] {R : Type*} [CommSemiring R] (f : ι → ℕ) :
-    ↑(∏ᶠ x, f x : ℕ) = ∏ᶠ x, (f x : R) :=
-  (Nat.castRingHom R).map_finprod f.mulSupport.toFinite
-
-/-- This version does not assume that `ι` is finite (compare `Nat.cast_finprod`), but instead needs
-to assume characteristic zero to deal with the infinite case. -/
-@[simp, norm_cast]
-lemma Nat.cast_finprod' {R : Type*} [CommSemiring R] [CharZero R] (f : ι → ℕ) :
-    (∏ᶠ (x : ι), f x : ℕ) = ∏ᶠ (x : ι), (f x : R) := by
-  by_cases hf : f.HasFiniteMulSupport
-  · exact map_finprod (Nat.castRingHom R) hf
-  · have H : ¬ (fun i ↦ (f i : R)).HasFiniteMulSupport :=
-      fun h ↦ hf <| h.of_comp cast_one cast_injective
-    rw [finprod_of_not_hasFiniteMulSupport hf, finprod_of_not_hasFiniteMulSupport H, cast_one]
-
-@[simp, norm_cast]
 lemma Nat.cast_finprod_mem {s : Set ι} (hs : s.Finite) {R : Type*} [CommSemiring R] (f : ι → ℕ) :
     ↑(∏ᶠ x ∈ s, f x : ℕ) = ∏ᶠ x ∈ s, (f x : R) :=
   (Nat.castRingHom R).map_finprod_mem _ hs
-
-@[simp, norm_cast]
-lemma Nat.cast_finsum [Finite ι] {M : Type*} [AddCommMonoidWithOne M]
-    (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
-  (Nat.castAddMonoidHom M).map_finsum f.support.toFinite
 
 @[simp, norm_cast]
 lemma Nat.cast_finsum_mem {s : Set ι} (hs : s.Finite) {M : Type*}

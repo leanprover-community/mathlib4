@@ -7,8 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Coherent.SheafComparison
 public import Mathlib.Condensed.Light.Module
-/-!
 
+/-!
 # The explicit sheaf condition for light condensed sets
 
 We give an explicit description of light condensed sets:
@@ -30,7 +30,7 @@ postcomposing with the forgetful functor.
 
 universe v u w
 
-open CategoryTheory Limits Opposite Functor Presheaf regularTopology
+open CategoryTheory Limits Presheaf regularTopology
 
 variable {A : Type*} [Category* A]
 
@@ -97,7 +97,7 @@ end LightCondMod
 namespace LightCondAb
 
 /-- A `LightCondAb` version of `LightCondensed.ofSheafLightProfinite`. -/
-noncomputable abbrev ofSheafLightProfinite (F : LightProfiniteᵒᵖ ⥤ ModuleCat ℤ)
+noncomputable abbrev ofSheafLightProfinite (F : LightProfiniteᵒᵖ ⥤ ModuleCat.{0} ℤ)
     [PreservesFiniteProducts F] (hF : EqualizerCondition F) : LightCondAb :=
   LightCondMod.ofSheafLightProfinite ℤ F hF
 

@@ -5,15 +5,15 @@ Authors: Weiyi Wang
 -/
 module
 
-public import Mathlib.Data.Int.SuccPred
+public import Mathlib.Order.SuccPred.Int
 
 /-!
 # Pentagonal numbers
 
-This file introduces (generalized) pentagonal numbers $k(3k-1)/2$ for integer $k$.
+This file introduces (generalized) pentagonal numbers `k(3k-1)/2` for integer `k`.
 
 Some sources, such as A001318 in the OEIS, order generalized pentagonal numbers by indices
-$k = 0, 1, -1, 2, -2, \cdots$ to form a strictly monotone sequence. This file doesn't follow this
+$`k = 0, 1, -1, 2, -2, \cdots` to form a strictly monotone sequence. This file doesn't follow this
 convention, but implicitly shows the monotonicity in `pentagonal_lt_pentagonal_neg` and
 `pentagonal_neg_lt_pentagonal_add_one`.
 
@@ -23,12 +23,13 @@ convention, but implicitly shows the monotonicity in `pentagonal_lt_pentagonal_n
 
 ## References
 
-* https://en.wikipedia.org/wiki/Pentagonal_number
+* {url}`https://en.wikipedia.org/wiki/Pentagonal_number`
 -/
 
 public section
 
-/-- Pentagonal numbers $k(3k-1)/2$ for integer $k$. -/
+/-- Pentagonal numbers `k(3k-1)/2` for integer `k`. -/
+@[oeis A001318, oeis A000326]
 def pentagonal (k : ℤ) : ℕ := (k * (3 * k - 1) / 2).toNat
 
 theorem pentagonal_def (k : ℤ) : pentagonal k = (k * (3 * k - 1) / 2).toNat := by rfl
@@ -37,7 +38,7 @@ theorem pentagonal_neg (k : ℤ) : pentagonal (-k) = (k * (3 * k + 1) / 2).toNat
   grind [pentagonal_def]
 
 theorem natCast_pentagonal (k : ℤ) : (pentagonal k : ℤ) = k * (3 * k - 1) / 2 := by
-  rcases k with (_ | _) | _ <;> grind [pentagonal_def]
+  rcases k with (- | -) | - <;> grind [pentagonal_def]
 
 theorem two_mul_natCast_pentagonal (k : ℤ) : 2 * (pentagonal k : ℤ) = k * (3 * k - 1) := by
   rw [natCast_pentagonal]

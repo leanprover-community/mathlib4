@@ -5,7 +5,6 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 
 /-!
@@ -17,10 +16,7 @@ and pullbacks/pushouts over a zero object are products/coproducts.
 
 @[expose] public section
 
-
 noncomputable section
-
-open CategoryTheory
 
 variable {C : Type*} [Category* C]
 
@@ -28,7 +24,7 @@ namespace CategoryTheory.Limits
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- The limit cone for the product with a zero object. -/
 def binaryFanZeroLeft (X : C) : BinaryFan (0 : C) X :=
@@ -141,14 +137,12 @@ def pullbackZeroZeroIso (X Y : C) [HasBinaryProduct X Y] :
   limit.isoLimitCone
     ⟨_, isPullbackOfIsTerminalIsProduct _ _ _ _ HasZeroObject.zeroIsTerminal (prodIsProd X Y)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem pullbackZeroZeroIso_inv_fst (X Y : C) [HasBinaryProduct X Y] :
     (pullbackZeroZeroIso X Y).inv ≫ pullback.fst 0 0 = prod.fst := by
   dsimp [pullbackZeroZeroIso]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem pullbackZeroZeroIso_inv_snd (X Y : C) [HasBinaryProduct X Y] :
     (pullbackZeroZeroIso X Y).inv ≫ pullback.snd 0 0 = prod.snd := by
@@ -174,14 +168,12 @@ def pushoutZeroZeroIso (X Y : C) [HasBinaryCoproduct X Y] :
   colimit.isoColimitCocone
     ⟨_, isPushoutOfIsInitialIsCoproduct _ _ _ _ HasZeroObject.zeroIsInitial (coprodIsCoprod X Y)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem inl_pushoutZeroZeroIso_hom (X Y : C) [HasBinaryCoproduct X Y] :
     pushout.inl _ _ ≫ (pushoutZeroZeroIso X Y).hom = coprod.inl := by
   dsimp [pushoutZeroZeroIso]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem inr_pushoutZeroZeroIso_hom (X Y : C) [HasBinaryCoproduct X Y] :
     pushout.inr _ _ ≫ (pushoutZeroZeroIso X Y).hom = coprod.inr := by

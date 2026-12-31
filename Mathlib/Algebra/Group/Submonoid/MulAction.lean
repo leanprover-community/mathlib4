@@ -5,8 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Algebra.Group.Submonoid.Defs
 
 /-!
 # Actions by `Submonoid`s
@@ -36,15 +36,13 @@ instance (priority := low) [SMul M' α] : SMul s α where
 
 @[to_additive]
 instance (priority := low) [SMul M' α] [IsLeftCancelSMul M' α] : IsLeftCancelSMul s α where
-  left_cancel' x _ _ := IsLeftCancelSMul.left_cancel x.1 _ _
+  left_cancel' x _ _ := IsLeftCancelSMul.left_cancel x.val _ _
 
 @[to_additive]
 instance (priority := low) [SMul M' α] [IsCancelSMul M' α] : IsCancelSMul s α where
   right_cancel' _ _ _ eq := Subtype.ext <| IsCancelSMul.right_cancel _ _ _ eq
 
 section MulOneClass
-
-variable [MulOneClass M']
 
 @[to_additive]
 instance (priority := low) [SMul M' β] [SMul α β] [SMulCommClass M' α β] : SMulCommClass s α β :=

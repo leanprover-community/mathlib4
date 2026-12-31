@@ -5,8 +5,9 @@ Authors: Heather Macbeth
 -/
 module
 
-public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Interval.Set.LinearOrder
+
+import Mathlib.Data.Set.Function
 
 /-!
 # Monotone surjective functions are surjective on intervals
@@ -18,10 +19,9 @@ permutations of interval endpoints.
 
 public section
 
-
 variable {α : Type*} {β : Type*} [LinearOrder α] [PartialOrder β] {f : α → β}
 
-open Set Function
+open Set
 
 open OrderDual (toDual)
 

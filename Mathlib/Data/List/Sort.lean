@@ -5,10 +5,10 @@ Authors: Jeremy Avigad, Wrenna Robson
 -/
 module
 
-public import Batteries.Data.List.Perm
-public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.List.Nodup
-public import Mathlib.Order.Fin.Basic
+public import Mathlib.Data.List.OfFn
+
+import Batteries.Data.List.Perm
 
 /-!
 # Sorting algorithms on lists
@@ -34,7 +34,7 @@ variable [DecidableRel r] [DecidableRel s]
 local infixl:50 " ≼ " => r
 local infixl:50 " ≼ " => s
 
-/-! ### Insertion sort -/
+/-! ## Insertion sort -/
 
 section InsertionSort
 
@@ -92,7 +92,7 @@ theorem mem_orderedInsert {a b : α} {l : List α} :
   induction l <;> grind
 
 theorem map_orderedInsert (f : α → β) (l : List α) (x : α)
-    (hl₁ : ∀ a ∈ l, a ≼ x ↔ f a ≼ f x) (hl₂ : ∀ a ∈ l, x ≼ a ↔ f x ≼ f a) :
+    (hl : ∀ a ∈ l, x ≼ a ↔ f x ≼ f a) :
     (l.orderedInsert r x).map f = (l.map f).orderedInsert s (f x) := by
   induction l <;> grind
 
@@ -140,8 +140,7 @@ theorem map_insertionSort (f : α → β) (l : List α) (hl : ∀ a ∈ l, ∀ b
     simp_rw [List.forall_mem_cons, forall_and] at hl
     simp_rw [List.map, insertionSort_cons]
     rw [List.map_orderedInsert _ s, ih hl.2.2]
-    · simpa only [mem_insertionSort] using hl.2.1
-    · simpa only [mem_insertionSort] using hl.1.2
+    simpa only [mem_insertionSort] using hl.1.2
 
 variable {r}
 
@@ -196,28 +195,33 @@ theorem Sublist.orderedInsert_sublist [IsTrans α r] {as bs} (x) (hs : as <+ bs)
       · simp_all
       · exact .cons_cons _ <| orderedInsert_sublist x ‹as <+ bs› hb.of_cons
 
+omit [DecidableRel r] in
+/-- If a list `l` satisfies a pairwise relation `r`, then `l.orderedInsert s a` will preserve that
+relation if `s` satisfies `∀ x y : α, (s y x → s x y) → r x y`. -/
+theorem pairwise_orderedInsert_iff
+    {s : α → α → Prop}
+    [DecidableRel s] [IsTrans α r]
+    {l : List α} {a : α}
+    (h : ∀ x y : α, (s y x → s x y) → r x y) :
+    Pairwise r (l.orderedInsert s a) ↔ Pairwise r l := by
+  induction l <;> grind [mem_orderedInsert s, pairwise_cons]
+
+alias ⟨_, Pairwise.orderedInsert'⟩ := pairwise_orderedInsert_iff
+
 section TotalAndTransitive
 
 variable [Std.Total r] [IsTrans α r]
 
-theorem Pairwise.orderedInsert (a : α) : ∀ l, Pairwise r l → Pairwise r (orderedInsert r a l)
-  | [], _ => pairwise_singleton _ a
-  | b :: l, h => by
-    by_cases h' : a ≼ b
-    · grind
-    · suffices ∀ b' : α, b' ∈ List.orderedInsert r a l → r b b' by
-        simpa [orderedInsert_cons, h', h.of_cons.orderedInsert a l]
-      intro b' bm
-      rcases (mem_orderedInsert r).mp bm with rfl | bm
-      · exact (total_of r _ _).resolve_left h'
-      · exact rel_of_pairwise_cons h bm
+protected theorem Pairwise.orderedInsert (a : α) :
+    ∀ {l}, Pairwise r l → Pairwise r (orderedInsert r a l) := by
+  grind [orderedInsert', total_of r]
 
 variable (r)
 
 /-- The list `List.insertionSort r l` is `List.Pairwise` with respect to `r`. -/
 theorem pairwise_insertionSort : ∀ l, Pairwise r (insertionSort r l)
   | [] => Pairwise.nil
-  | a :: l => (pairwise_insertionSort l).orderedInsert a _
+  | a :: l => (pairwise_insertionSort l).orderedInsert a
 
 end TotalAndTransitive
 
@@ -280,7 +284,7 @@ end Correctness
 
 end InsertionSort
 
-/-! ### Merge sort
+/-! ## Merge sort
 
 We provide some wrapper functions around the theorems for `mergeSort` provided in Lean,
 which rather than using explicit hypotheses for transitivity and totality,
@@ -363,7 +367,7 @@ section Sorted
 variable {α : Type*} {l : List α}
 
 /-!
-### The predicates `List.SortedLE`, `List.SortedGE`, `List.SortedLT` and `List.SortedGT`
+## The predicates `List.SortedLE`, `List.SortedGE`, `List.SortedLT` and `List.SortedGT`
 -/
 
 section Preorder
@@ -622,6 +626,23 @@ end ToDual
 
 end Dual
 
+section OrderedInsert
+
+variable [DecidableLT α] [@Std.Total α LE.le]
+
+theorem sortedLE_orderedInsert_lt {a : α} :
+    SortedLE (l.orderedInsert (· < ·) a) ↔ SortedLE l := by
+  grind [pairwise_orderedInsert_iff, lt_iff_le_not_ge, Std.Total]
+
+theorem sortedGE_orderedInsert_gt {a : α} :
+    SortedGE (l.orderedInsert (· > ·) a) ↔ SortedGE l := by
+  grind [pairwise_orderedInsert_iff, lt_iff_le_not_ge, Std.Total]
+
+alias ⟨_, SortedLE.orderedInsert_lt⟩ := sortedLE_orderedInsert_lt
+alias ⟨_, SortedGE.orderedInsert_gt⟩ := sortedGE_orderedInsert_gt
+
+end OrderedInsert
+
 end Preorder
 
 section PartialOrder
@@ -703,22 +724,22 @@ theorem sortedGE_insertionSort : (l.insertionSort (· ≥ ·)).SortedGE :=
 
 @[grind =]
 theorem sortedLE_append {l₁ l₂ : List α} :
-    SortedLE (l₁ ++ l₂) ↔ SortedLE l₁ ∧ SortedLE l₂ ∧ ∀ᵉ (a ∈ l₁) (b ∈ l₂), a ≤ b := by
+    SortedLE (l₁ ++ l₂) ↔ SortedLE l₁ ∧ SortedLE l₂ ∧ ∀ a ∈ l₁, ∀ b ∈ l₂, a ≤ b := by
   rw [sortedLE_iff_pairwise, sortedLE_iff_pairwise, sortedLE_iff_pairwise, pairwise_append]
 
 @[grind =]
 theorem sortedGE_append {l₁ l₂ : List α} :
-    SortedGE (l₁ ++ l₂) ↔ SortedGE l₁ ∧ SortedGE l₂ ∧ ∀ᵉ (a ∈ l₁) (b ∈ l₂), b ≤ a := by
+    SortedGE (l₁ ++ l₂) ↔ SortedGE l₁ ∧ SortedGE l₂ ∧ ∀ a ∈ l₁, ∀ b ∈ l₂, b ≤ a := by
   rw [sortedGE_iff_pairwise, sortedGE_iff_pairwise, sortedGE_iff_pairwise, pairwise_append]
 
 @[grind =]
 theorem sortedLT_append {l₁ l₂ : List α} :
-    SortedLT (l₁ ++ l₂) ↔ SortedLT l₁ ∧ SortedLT l₂ ∧ ∀ᵉ (a ∈ l₁) (b ∈ l₂), a < b := by
+    SortedLT (l₁ ++ l₂) ↔ SortedLT l₁ ∧ SortedLT l₂ ∧ ∀ a ∈ l₁, ∀ b ∈ l₂, a < b := by
   rw [sortedLT_iff_pairwise, sortedLT_iff_pairwise, sortedLT_iff_pairwise, pairwise_append]
 
 @[grind =]
 theorem sortedGT_append {l₁ l₂ : List α} :
-    SortedGT (l₁ ++ l₂) ↔ SortedGT l₁ ∧ SortedGT l₂ ∧ ∀ᵉ (a ∈ l₁) (b ∈ l₂), b < a := by
+    SortedGT (l₁ ++ l₂) ↔ SortedGT l₁ ∧ SortedGT l₂ ∧ ∀ a ∈ l₁, ∀ b ∈ l₂, b < a := by
   rw [sortedGT_iff_pairwise, sortedGT_iff_pairwise, sortedGT_iff_pairwise, pairwise_append]
 
 section
@@ -877,8 +898,6 @@ theorem sortedGT_listMap (hf : StrictMono f) :
 end StrictMono
 
 namespace StrictAnti
-
-open List
 
 variable {α β : Type*} [LinearOrder α] [Preorder β] {f : α → β} {l : List α}
 

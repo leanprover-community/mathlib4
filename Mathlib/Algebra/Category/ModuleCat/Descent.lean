@@ -29,7 +29,7 @@ universe u
 
 noncomputable section
 
-open CategoryTheory Comonad ModuleCat Limits MonoidalCategory
+open CategoryTheory ModuleCat Limits MonoidalCategory
 
 variable {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B}
 
@@ -60,7 +60,7 @@ def comonadicExtendScalars (hf : f.FaithfullyFlat) :
     ComonadicLeftAdjoint (extendScalars f) := by
   have := preservesFiniteLimits_extendScalars_of_flat hf.flat
   have := reflectsIsomorphisms_extendScalars_of_faithfullyFlat hf
-  convert!
+  convert
     Comonad.comonadicOfHasPreservesFSplitEqualizersOfReflectsIsomorphisms
       (extendRestrictScalarsAdj f)
   · exact ⟨inferInstance⟩

@@ -5,8 +5,8 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.Analysis.Calculus.TangentCone.Defs
+public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 
 /-!
 # Tangent cone in a proper space
@@ -17,7 +17,7 @@ at an accumulation point of this set is nontrivial.
 
 public section
 
-open Filter Set Metric NormedField
+open Filter Metric NormedField
 open scoped Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

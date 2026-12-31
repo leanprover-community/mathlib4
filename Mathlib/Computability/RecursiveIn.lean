@@ -36,9 +36,8 @@ and is closed under pairing, composition, primitive recursion, and μ-recursion.
 
 ## References
 
-* [Piergiorgio Odifreddi,
-  *Classical Recursion Theory: The Theory of Functions and Sets of Natural
-  Numbers*][odifreddi1989]
+* {cite "odifreddi1989"}[P. Odifreddi, _Classical Recursion Theory: The Theory of Functions and Sets
+  of Natural Numbers_]
 
 ## Tags
 
@@ -47,7 +46,7 @@ Computability, Oracle, Turing Degrees, Reducibility, Equivalence Relation
 
 @[expose] public section
 
-open Encodable Primrec Nat.Partrec Part
+open Encodable Part
 
 variable {α β σ : Type*}
 
@@ -119,7 +118,7 @@ theorem of_eq_tot {g : ℕ → ℕ} {O} (hf : Nat.RecursiveIn O f)
 theorem subst {O O'} {f : ℕ →. ℕ} (hf : Nat.RecursiveIn O f)
     (hO : ∀ g, g ∈ O → Nat.RecursiveIn O' g) : Nat.RecursiveIn O' f := by
   induction hf with
-  | zero | succ | left | right => constructor
+  | zero | succ | left | right => constructor!
   | oracle g hg => exact hO g hg
   | pair _ _ ihf ihg => exact .pair ihf ihg
   | comp _ _ ihf ihg => exact .comp ihf ihg
@@ -144,7 +143,7 @@ end Nat.RecursiveIn
 lemma Nat.Partrec.recursiveIn {f : ℕ →. ℕ} {O} (pF : Nat.Partrec f) :
     Nat.RecursiveIn O f := by
   induction pF with
-  | zero | succ | left | right => constructor
+  | zero | succ | left | right => constructor!
   | pair _ _ ih₁ ih₂ => exact .pair ih₁ ih₂
   | comp _ _ ih₁ ih₂ => exact .comp ih₁ ih₂
   | prec _ _ ih₁ ih₂ => exact .prec ih₁ ih₂
@@ -167,7 +166,7 @@ theorem Primrec.computableIn [Primcodable α] [Primcodable σ]
     {f : α → σ} {O} (hf : Primrec f) : ComputableIn O f :=
   (Primrec.to_comp hf).computableIn
 
-nonrec theorem Primrec₂.computableIn₂ [Primcodable α] [Primcodable β] [Primcodable σ]
+theorem Primrec₂.computableIn₂ [Primcodable α] [Primcodable β] [Primcodable σ]
     {f : α → β → σ} {O} (hf : Primrec₂ f) : ComputableIn₂ O f :=
   hf.computableIn
 

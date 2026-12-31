@@ -5,7 +5,6 @@ Authors: Jakob von Raumer
 -/
 module
 
-public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
 /-!
@@ -18,8 +17,6 @@ fully faithful functor `F : C ⥤ D`.
 @[expose] public section
 namespace CategoryTheory
 
-open Limits
-
 universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} [Category.{v₁} C]
@@ -27,7 +24,6 @@ variable {D : Type u₂} [Category.{v₂} D] [Preadditive D]
 variable {F : C ⥤ D} (hF : F.FullyFaithful)
 
 namespace Preadditive
-
 
 /-- If `D` is a preadditive category, any fully faithful functor `F : C ⥤ D` induces a preadditive
 structure on `C`. -/

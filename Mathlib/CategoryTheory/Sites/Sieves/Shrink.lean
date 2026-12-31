@@ -27,12 +27,9 @@ sieve, presheaf, universe
 
 @[expose] public section
 
-
 universe w w' v₁ u₁
 
 namespace CategoryTheory
-
-open Category
 
 variable {C : Type u₁} [Category.{v₁} C] {X : C}
 

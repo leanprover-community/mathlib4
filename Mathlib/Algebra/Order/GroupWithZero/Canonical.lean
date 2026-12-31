@@ -46,7 +46,7 @@ class LinearOrderedCommGroupWithZero (α : Type*) extends LinearOrderedCommMonoi
   CommGroupWithZero α
 
 section LinearOrderedCommMonoidWithZero
-variable [LinearOrderedCommMonoidWithZero α] {a b : α} {n : ℕ}
+variable [LinearOrderedCommMonoidWithZero α] {a : α} {n : ℕ}
 
 /-!
 The following facts are true more generally in a (linearly) ordered commutative monoid.
@@ -72,7 +72,7 @@ instance (priority := 100) : IsCancelMulZero α where
   mul_right_cancel_of_ne_zero ha := (strictMono_mul_right_of_pos ha.pos).injective
 
 /-- Pullback a `LinearOrderedCommMonoidWithZero` under an injective map.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Function.Injective.linearOrderedCommMonoidWithZero {β : Type*} [Zero β] [Bot β] [One β]
     [Mul β] [Pow β ℕ] [LE β] [LT β] [Max β] [Min β] [Ord β]
     [DecidableEq β] [DecidableLE β] [DecidableLT β]
@@ -89,8 +89,7 @@ abbrev Function.Injective.linearOrderedCommMonoidWithZero {β : Type*} [Zero β]
   isBot_zero _ := le.1 <| zero ▸ zero_le
   bot_le _ := le.1 <| bot ▸ bot_le
 
-instance (priority := 100) LinearOrderedCommMonoidWithZero.toIsMulTorsionFree :
-    IsMulTorsionFree α where
+instance (priority := 100) LinearOrderedCommMonoidWithZero.toHasUniqueRoots : HasUniqueRoots α where
   pow_left_injective n hn := by simpa using (pow_left_strictMonoOn₀ (M₀ := α) hn).injOn
 
 instance instLinearOrderedAddCommMonoidWithTopAdditiveOrderDual :
@@ -109,7 +108,7 @@ lemma pow_pos_iff (hn : n ≠ 0) : 0 < a ^ n ↔ 0 < a := by
 end LinearOrderedCommMonoidWithZero
 
 section LinearOrderedCommGroupWithZero
-variable [LinearOrderedCommGroupWithZero α] {a b c d : α} {n : ℕ}
+variable [LinearOrderedCommGroupWithZero α] {a b c d : α}
 
 @[simp]
 theorem Units.zero_lt (u : αˣ) : (0 : α) < u :=
@@ -123,7 +122,9 @@ theorem inv_mul_lt_of_lt_mul₀ (h : a < b * c) : b⁻¹ * a < c := by
   rw [mul_comm] at *
   exact mul_inv_lt_of_lt_mul₀ h
 
-theorem lt_of_mul_lt_mul_of_le₀ (h : a * b < c * d) (hc : 0 < c) (hh : c ≤ a) : b < d := by
+theorem lt_of_mul_lt_mul_of_le₀ (h : a * b < c * d) (hh : c ≤ a) : b < d := by
+  rcases (zero_le : 0 ≤ c).eq_or_lt with rfl | hc
+  · simp at h
   have ha : a ≠ 0 := ne_of_gt (lt_of_lt_of_le hc hh)
   rw [← inv_le_inv₀ ha.pos hc] at hh
   simpa [inv_mul_cancel_left₀ ha, inv_mul_cancel_left₀ hc.ne']
@@ -157,7 +158,7 @@ lemma denselyOrdered_iff_denselyOrdered_units_and_nontrivial_units :
   · refine ⟨fun x y h ↦ ?_⟩
     lift y to αˣ using (ne_zero_of_lt h).isUnit
     obtain rfl | hx := eq_zero_or_pos x
-    · obtain ⟨z, hz⟩ := exists_one_lt' (α := αˣ)
+    · obtain ⟨z, hz⟩ := exists_one_lt (α := αˣ)
       exact ⟨(y * z⁻¹ : αˣ), by simp, Units.val_lt_val.mpr <| by simp [hz]⟩
     · lift x to αˣ using hx.ne'.isUnit
       obtain ⟨z, hz, hz'⟩ := H₂.dense x y (Units.val_lt_val.mpr h)
@@ -231,9 +232,6 @@ instance instBoundedOrder [OrderTop α] : BoundedOrder (WithZero α) :=
 instance : IsBotZeroClass (WithZero α) where
   isBot_zero _ := bot_le
 
-@[deprecated _root_.zero_le (since := "2026-05-06")]
-protected lemma zero_le (a : WithZero α) : 0 ≤ a := by simp
-
 /-- There is a general version `le_zero_iff`, but this lemma does not require a `PartialOrder`. -/
 @[simp]
 protected lemma nonpos_iff_eq_zero : x ≤ 0 ↔ x = 0 := WithBot.le_bot_iff
@@ -288,7 +286,7 @@ end LT
 
 section Preorder
 
-variable [Preorder α] [Preorder β] {x y : WithZero α} {a b : α}
+variable [Preorder α] [Preorder β] {x : WithZero α}
 
 instance instPreorder : Preorder (WithZero α) := inferInstanceAs <| Preorder (WithBot α)
 
@@ -398,7 +396,6 @@ instance instMulLeftReflectLT [Mul α] [MulLeftReflectLT α] :
   exacts [zero_lt_coe _, coe_lt_coe.mpr (lt_of_mul_lt_mul_left' <| coe_lt_coe.mp h)]
 
 end PartialOrder
-
 
 section Lattice
 
@@ -513,7 +510,7 @@ instance instLinearOrderedCommGroupWithZero [CommGroup α] [LinearOrder α] [IsO
 -- Add a shortcut instance for the common case, to speed up unification.
 instance : LinearOrderedCommGroupWithZero ℤᵐ⁰ := inferInstance
 
-/-! ### Exponential and logarithm -/
+/-! ## Exponential and logarithm -/
 
 variable {G : Type*} [Preorder G] {a b : G}
 

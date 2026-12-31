@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.MeasureTheory.Integral.IntervalAverage
 
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+
 /-!
 # Circle Averages
 
@@ -30,7 +32,7 @@ Implementation Note: Like `circleMap`, `circleAverage`s are defined for negative
 
 @[expose] public section
 
-open Complex Filter Metric Real Set
+open Complex Filter Metric Set
 
 open scoped Topology
 
@@ -43,7 +45,7 @@ variable
 namespace Real
 
 /-!
-### Definition
+## Definition
 -/
 
 variable (f c R) in
@@ -59,7 +61,7 @@ lemma circleAverage_def :
     circleAverage f c R = (2 * π)⁻¹ • ∫ θ in 0..2 * π, f (circleMap c R θ) := rfl
 
 /--
-If 'f' is *not* circle integrable, then the circle average is zero by definition.
+If 'f' is _not_ circle integrable, then the circle average is zero by definition.
 -/
 theorem circleAverage.integral_undef (hf : ¬CircleIntegrable f c R) :
     circleAverage f c R = 0 := by
@@ -96,7 +98,7 @@ Expression of the `circleAverage` in terms of a `circleIntegral`.
 -/
 theorem circleAverage_eq_circleIntegral {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {f : ℂ → F} (h : R ≠ 0) :
-    circleAverage f c R = (2 * π * I)⁻¹ • (∮ z in C(c, R), (z - c)⁻¹ • f z) := by
+    circleAverage f c R = (2 * π * I)⁻¹ • (∮ z in C(c, R), (z - c)⁻¹ • f z) :=
   calc circleAverage f c R
   _ = (↑(2 * π) : ℂ)⁻¹ • ∫ θ in 0..2 * π, f (circleMap c R θ) := by
     simp [circleAverage, ← coe_smul]
@@ -147,7 +149,7 @@ theorem circleAverage_congr_codiscreteWithin
   congr 1
   apply intervalIntegral.integral_congr_ae_restrict
   apply ae_restrict_le_codiscreteWithin measurableSet_uIoc
-  apply codiscreteWithin_mono (by tauto) (circleMap_preimage_codiscrete hR hf)
+  apply codiscreteWithin_mono (by tauto) (tendsto_circleMap_codiscrete_codiscreteWithin hR hf)
 
 /-- If two functions agree on the circle, then their circle averages agree. -/
 theorem circleAverage_congr_sphere {f₁ f₂ : ℂ → E} (hf : Set.EqOn f₁ f₂ (sphere c |R|)) :
@@ -288,15 +290,20 @@ theorem circleAverage_mono_on_of_le_circle {f : ℂ → ℝ} {a : ℝ} (hf : Cir
   exact intervalIntegral.integral_mono_on_of_le_Ioo (le_of_lt two_pi_pos) hf
     intervalIntegrable_const (fun θ _ ↦ h₂f (circleMap c R θ) (circleMap_mem_sphere' c R θ))
 
+theorem norm_circleAverage_le_circleAverage_norm :
+    ‖circleAverage f c R‖ ≤ circleAverage (fun z ↦ ‖f z‖) c R := by
+  simp only [circleAverage_def, norm_smul, smul_eq_mul]
+  gcongr
+  · simp [abs_of_nonneg pi_nonneg]
+  · exact intervalIntegral.norm_integral_le_integral_norm (by positivity)
+
 /--
 Analogue of `intervalIntegral.abs_integral_le_integral_abs`: The absolute value of a circle average
 is less than or equal to the circle average of the absolute value of the function.
 -/
 theorem abs_circleAverage_le_circleAverage_abs {f : ℂ → ℝ} :
     |circleAverage f c R| ≤ circleAverage |f| c R := by
-  rw [circleAverage, circleAverage, smul_eq_mul, smul_eq_mul, abs_mul,
-    abs_of_pos (inv_pos.2 two_pi_pos), mul_le_mul_iff_of_pos_left (inv_pos.2 two_pi_pos)]
-  exact intervalIntegral.abs_integral_le_integral_abs (le_of_lt two_pi_pos)
+  simpa [← norm_eq_abs, Pi.abs_def] using norm_circleAverage_le_circleAverage_norm
 
 /--
 The circle average of a nonnegative function is nonnegative.

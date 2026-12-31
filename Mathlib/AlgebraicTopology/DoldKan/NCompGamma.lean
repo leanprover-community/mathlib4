@@ -20,11 +20,9 @@ that it becomes an isomorphism after the application of the functor
 which reflects isomorphisms.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -46,7 +44,7 @@ theorem PInfty_comp_map_mono_eq_zero (X : SimplicialObject C) {n : ℕ} {Δ' : S
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt (len_lt_of_mono i fun h => by
         rw [← h] at h₁
         exact h₁ rfl)
-  rcases k with _ | k
+  rcases k with - | k
   · change n = m + 1 at hk
     subst hk
     obtain ⟨j, rfl⟩ := eq_δ_of_mono i
@@ -115,7 +113,7 @@ theorem Γ₀_obj_termwise_mapMono_comp_PInfty (X : SimplicialObject C) {Δ Δ' 
   · rw [Γ₀.Obj.Termwise.mapMono_eq_zero _ i _ hi, zero_comp]
     swap
     · by_contra h'
-      exact h (congr_arg SimplexCategory.len h'.symm)
+      exact h congr($(h'.symm).len)
     rw [PInfty_comp_map_mono_eq_zero]
     · exact h
     · assumption
@@ -215,7 +213,6 @@ theorem identity_N₂_objectwise (P : Karoubi (SimplicialObject C)) :
   simp only [Karoubi.comp_f, HomologicalComplex.comp_f, Karoubi.id_f, N₂_obj_p_f, assoc,
     eq₁, eq₂, PInfty_f_naturality_assoc, app_idem, PInfty_f_idem_assoc]
 
-set_option backward.defeqAttrib.useBackward true in
 theorem identity_N₂ :
     (𝟙 (N₂ : Karoubi (SimplicialObject C) ⥤ _) ◫ N₂Γ₂.inv) ≫
     (Functor.associator _ _ _).inv ≫ Γ₂N₂.natTrans ◫ 𝟙 (@N₂ C _ _) = 𝟙 N₂ := by

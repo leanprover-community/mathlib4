@@ -22,7 +22,6 @@ variable {α β γ ι κ : Type*}
 
 namespace Finset
 
-
 section Sup
 
 -- TODO: define with just `[Bot α]` where some lemmas hold without requiring `[OrderBot α]`
@@ -60,7 +59,7 @@ section DistribLattice
 
 variable [DistribLattice α]
 
-variable [OrderBot α] {s : Finset ι} {t : Finset κ} {f : ι → α} {g : κ → α}
+variable [OrderBot α]
 
 @[to_dual]
 theorem sup_inf_sup (s : Finset ι) (t : Finset κ) (f : ι → α) (g : κ → α) :
@@ -73,7 +72,7 @@ section Sup'
 
 variable [SemilatticeSup α]
 
-variable {s : Finset β} (H : s.Nonempty) (f : β → α)
+variable {s : Finset β}
 
 @[to_dual inf'_product_left]
 theorem sup'_product_left {t : Finset γ} (h : (s ×ˢ t).Nonempty) (f : β × γ → α) :
@@ -112,7 +111,6 @@ end Sup'
 
 section DistribLattice
 variable [DistribLattice α] {s : Finset ι} {t : Finset κ} (hs : s.Nonempty) (ht : t.Nonempty)
-  {f : ι → α} {g : κ → α}
 
 @[to_dual]
 theorem sup'_inf_sup' (f : ι → α) (g : κ → α) :

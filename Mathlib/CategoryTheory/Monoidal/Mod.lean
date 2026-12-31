@@ -5,8 +5,8 @@ Authors: Kim Morrison, Paul Lezeau, Robin Carlier
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
+public import Mathlib.CategoryTheory.Monoidal.Mon
 
 /-!
 # The category of module objects over a monoid object.
@@ -16,7 +16,8 @@ public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory MonObj
+open CategoryTheory MonoidalCategory
+open scoped MonObj
 
 namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
@@ -24,7 +25,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
 
 section ModObj
 
-open MonObj AddMonObj
+open scoped AddMonObj
 
 open scoped MonoidalLeftAction
 
@@ -64,9 +65,8 @@ class ModObj (X : D) where
   /-- The action map is compatible with multiplication. -/
   mul_smul (X) : μ ⊵ₗ X ≫ smul = (αₗ M M X).hom ≫ M ⊴ₗ smul ≫ smul := by cat_disch
 
-set_option linter.translateOverwrite false in
+set_option linter.translate.overwrite false in
 attribute [to_additive existing (attr := reassoc (attr := simp))] ModObj.mul_smul ModObj.one_smul
-
 
 namespace AddModObj
 
@@ -170,7 +170,7 @@ end ModObj
 
 end ModObj
 
-open scoped ModObj MonoidalLeftAction
+open scoped MonoidalLeftAction
 
 variable {M' N' : D}
 
@@ -187,13 +187,7 @@ the action maps -/
 class IsModHom {M N : D} [ModObj A M] [ModObj A N] (f : M ⟶ N) where
   smul_hom : γ[M] ≫ f = A ⊴ₗ f ≫ γ[N] := by cat_disch
 
-@[deprecated (since := "2026-04-21")]
-alias IsMod_Hom := IsModHom
-
-@[deprecated (since := "2026-04-21")]
-alias IsMod_Hom.smul_hom := IsModHom.smul_hom
-
-set_option linter.translateOverwrite false in
+set_option linter.translate.overwrite false in
 attribute [to_additive existing (attr := reassoc (attr := simp))] IsModHom.smul_hom
 
 variable {M N O : D} [ModObj A M] [ModObj A N] [ModObj A O]
@@ -228,12 +222,6 @@ structure Mod (A : C) [MonObj A] where
   /-- The underlying object in the ambient category -/
   X : D
   [mod : ModObj A X]
-
-@[deprecated (since := "2026-04-21")]
-alias Mod_ := Mod
-
-@[deprecated (since := "2026-04-21")]
-alias Mod_.mod := Mod.mod
 
 attribute [instance] Mod.mod
 
@@ -415,37 +403,5 @@ def comap {A B : C} [MonObj A] [MonObj B] (f : A ⟶ B) [IsMonHom f] :
 end comap
 
 end Mod
-
-namespace Mod_
-
-@[deprecated (since := "2026-04-21")] alias assoc_flip := Mod.assoc_flip
-
-@[deprecated (since := "2026-04-21")] alias Hom := Mod.Hom
-
-@[deprecated (since := "2026-04-21")] alias Hom.mk' := Mod.Hom.mk'
-
-@[deprecated (since := "2026-04-21")] alias Hom.mk'' := Mod.Hom.mk''
-
-@[deprecated (since := "2026-04-21")] alias id := Mod.id
-
-@[deprecated (since := "2026-04-21")] alias comp := Mod.comp
-
-@[deprecated (since := "2026-04-21")] alias hom_ext := Mod.hom_ext
-
-@[deprecated (since := "2026-04-21")] alias id_hom' := Mod.id_hom'
-
-@[deprecated (since := "2026-04-21")] alias comp_hom' := Mod.comp_hom'
-
-@[deprecated (since := "2026-04-21")] alias regular := Mod.regular
-
-@[deprecated (since := "2026-04-21")] alias forget := Mod.forget
-
-@[deprecated (since := "2026-04-21")] alias scalarRestriction := Mod.scalarRestriction
-
-@[deprecated (since := "2026-04-21")] alias scalarRestriction_hom := Mod.scalarRestriction_hom
-
-@[deprecated (since := "2026-04-21")] alias comap := Mod.comap
-
-end Mod_
 
 end CategoryTheory

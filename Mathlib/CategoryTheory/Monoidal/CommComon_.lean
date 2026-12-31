@@ -6,8 +6,6 @@ Authors: Jacob Reinhold
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Comon_
-public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
 /-!
 # The category of commutative comonoids in a braided monoidal category.
@@ -29,7 +27,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace CategoryTheory
 
-open MonoidalCategory ComonObj
+open MonoidalCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C] [BraidedCategory.{v₁} C]
 

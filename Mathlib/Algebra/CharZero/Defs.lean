@@ -5,11 +5,12 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Data.Int.Cast.Defs
 
-/-!
+import Mathlib.Basic.Logic.Basic
+import Mathlib.Tactic.Basify.Attr
 
+/-!
 # Characteristic zero
 
 A ring `R` is called of characteristic zero if every natural number `n` is non-zero when considered
@@ -32,7 +33,7 @@ public section
 /-- Typeclass for monoids with characteristic zero.
   (This is usually stated on fields but it makes sense for any additive monoid with 1.)
 
-*Warning*: for a semiring `R`, `CharZero R` and `CharP R 0` need not coincide.
+_Warning_: for a semiring `R`, `CharZero R` and `CharP R 0` need not coincide.
 * `CharZero R` requires an injection `ℕ ↪ R`;
 * `CharP R 0` asks that only `0 : ℕ` maps to `0 : R` under the map `ℕ → R`.
   For instance, endowing `{0, 1}` with addition given by `max` (i.e. `1` is absorbing), shows that
@@ -90,7 +91,7 @@ namespace OfNat
 
 variable [AddMonoidWithOne R] [CharZero R]
 
-@[simp] lemma ofNat_ne_zero (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : R) ≠ 0 :=
+@[simp, basify_simp] lemma ofNat_ne_zero (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : R) ≠ 0 :=
   Nat.cast_ne_zero.2 (NeZero.ne n)
 
 @[simp] lemma zero_ne_ofNat (n : ℕ) [n.AtLeastTwo] : 0 ≠ (ofNat(n) : R) :=

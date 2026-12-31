@@ -5,9 +5,7 @@ Authors: Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 -/
 module
 
-public import Batteries.Data.List.Perm
 public import Mathlib.Data.List.Basic
-public import Batteries.Tactic.Trans
 public import Mathlib.Data.List.Perm.Basic
 
 /-!
@@ -21,8 +19,6 @@ The notation `<+~` is used for sub-permutations.
 -/
 
 public section
-
-open Nat
 
 namespace List
 variable {α : Type*} {l l₁ l₂ : List α} {a : α}

@@ -5,17 +5,12 @@ Authors: Mario Carneiro, Emily Riehl, Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.Coskeletal
-public import Mathlib.AlgebraicTopology.SimplicialSet.CompStruct
-public import Mathlib.AlgebraicTopology.SimplexCategory.Truncated
-public import Mathlib.CategoryTheory.Category.ReflQuiv
-public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import Mathlib.CategoryTheory.Category.Cat.Terminal
+public import Mathlib.CategoryTheory.Category.ReflQuiv
 
 /-!
-
 # The homotopy category of a simplicial set
 
 The homotopy category of a simplicial set is defined as a quotient of the free category on its
@@ -41,8 +36,9 @@ composing a pair of adjunctions, which factor through the category of 2-truncate
 @[expose] public section
 
 namespace SSet
-open CategoryTheory Category Limits Functor Opposite Nerve
-open SimplexCategory.Truncated SimplicialObject.Truncated
+open CategoryTheory Category Limits Functor Nerve
+open SimplexCategory.Truncated
+open scoped SimplicialObject.Truncated
 
 open scoped Simplicial
 
@@ -110,8 +106,8 @@ def nerveHomEquiv {X Y : OneTruncation₂ ((SSet.truncation 2).obj (nerve C))} :
 
 lemma nerveHomEquiv_apply {X Y : OneTruncation₂ ((SSet.truncation 2).obj (nerve C))}
     (f : X ⟶ Y) :
-    nerveHomEquiv f = eqToHom (congr_arg ComposableArrows.left f.src_eq.symm) ≫
-      f.edge.hom ≫ eqToHom (congr_arg ComposableArrows.left f.tgt_eq) :=
+    nerveHomEquiv f = eqToHom congr(ComposableArrows.left $f.src_eq.symm) ≫
+      f.edge.hom ≫ eqToHom congr(ComposableArrows.left $f.tgt_eq) :=
   rfl
 
 @[simp]
@@ -131,7 +127,7 @@ lemma nerve_hom_ext {X : (SSet.Truncated 2)} {C : Type u} [Category.{u} C]
     (h : OneTruncation₂.map F = OneTruncation₂.map G) : F = G :=
   SSet.Truncated.IsStrictSegal.hom_ext (fun f ↦ by
     obtain ⟨x₀, x₁, f, rfl⟩ := Truncated.Edge.exists_of_simplex f
-    simpa using congr_arg Truncated.Edge.edge (ReflPrefunctor.congr_hom h f))
+    simpa using congr(Truncated.Edge.edge $(ReflPrefunctor.congr_hom h f)))
 
 end
 end OneTruncation₂
@@ -325,9 +321,9 @@ lemma morphismPropertyHomMk_eq_strictMap :
       (Cat.FreeRefl.morphismPropertyHomMk (OneTruncation₂ V)).strictMap (quotientFunctor V) := by
   ext _ _ f
   constructor
-  · rintro ⟨_⟩
+  · rintro ⟨-⟩
     exact MorphismProperty.map_mem_strictMap _ _ _ ⟨_⟩
-  · rintro ⟨⟨_, _, e⟩⟩
+  · rintro ⟨⟨-, -, e⟩⟩
     exact morphismPropertyHomMk_of_edge e
 
 open MorphismProperty in
@@ -347,7 +343,7 @@ lemma morphismProperty_eq_top {W : MorphismProperty V.HomotopyCategory}
   le_antisymm (by simp) (by
     rw [← multiplicativeClosure_morphismPropertyHomMk,
       MorphismProperty.multiplicativeClosure_le_iff]
-    rintro _ _ _ ⟨_, _, e⟩
+    rintro - - - ⟨-, -, e⟩
     exact hW e)
 
 /-- Induction principle for proving a property for all the morphisms
@@ -546,7 +542,7 @@ def mapHomotopyCategory {X Y : SSet.{u}} (f : X ⟶ Y) :
 
 namespace HomotopyCategory
 
-variable {X Y : SSet.{u}}
+variable {X : SSet.{u}}
 
 /-- Constructor for objects of the homotopy category of a simplicial set. -/
 @[implicit_reducible]

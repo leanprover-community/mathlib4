@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.Prod
 
-public import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
@@ -127,7 +127,7 @@ protected lemma IsConvexSet.image (hf : IsAffineMap R f) (hs : IsConvexSet R s) 
     obtain ⟨x, hx, rfl⟩ := hy
     convert mapDomain_apply' _ _ support_onFinset_subset hfu hx
     exact (ite_eq_left hx).symm
-  · rw [mapDomain_of_not_mem_image_support (by simp [← huw] at ⊢ hy; tauto)]
+  · rw [mapDomain_of_notMem_image_support (by simp [← huw] at ⊢ hy; tauto)]
     simp_all
 
 /-- A convex subset of a convex space is a convex space. -/
@@ -140,7 +140,7 @@ def ConvexSpace.subtype (s : Set X) (hs : IsConvexSet R s) : ConvexSpace R s := 
 lemma isAffineMap_subtypeVal (s : Set X) (hs : IsConvexSet R s) :
     letI : ConvexSpace R s := .subtype s hs
     IsAffineMap R ((↑) : s → X) :=
-  letI : ConvexSpace R s := .subtype s hs
+  let : ConvexSpace R s := .subtype s hs
   ⟨fun _ ↦ rfl⟩
 
 @[simp]
@@ -152,15 +152,22 @@ lemma subtypeVal_sConvexComb (s : Set X) (hs : IsConvexSet R s) (w : StdSimplex 
 lemma subtypeVal_iConvexComb (s : Set X) (hs : IsConvexSet R s) (w : StdSimplex R I) (f : I → s) :
     letI : ConvexSpace R s := .subtype s hs
     (↑(w.iConvexComb f) : X) = w.iConvexComb (fun i ↦ (f i).val) :=
-  letI : ConvexSpace R s := .subtype s hs
+  let : ConvexSpace R s := .subtype s hs
   (isAffineMap_subtypeVal ..).map_iConvexComb ..
 
 @[simp]
 lemma subtypeVal_convexCombPair (s : Set X) (hs : IsConvexSet R s) (a b : R) (ha hb hab) (x y : s) :
     letI : ConvexSpace R s := .subtype s hs
     (↑(convexCombPair a b ha hb hab x y) : X) = convexCombPair a b ha hb hab x.val y.val :=
-  letI : ConvexSpace R s := .subtype s hs
+  let : ConvexSpace R s := .subtype s hs
   (isAffineMap_subtypeVal ..).map_convexCombPair ..
+
+/-- A convex subset of a cancellative convex space is a cancellative convex space. -/
+lemma IsCancelConvexSpace.subtype [IsCancelConvexSpace R X] (s : Set X) (hs : IsConvexSet R s) :
+    letI : ConvexSpace R s := .subtype s hs
+    IsCancelConvexSpace R s :=
+  let : ConvexSpace R s := .subtype s hs
+  .of_injective (isAffineMap_subtypeVal s hs) Subtype.val_injective
 
 protected lemma IsConvexSet.prod {Y : Type*} [ConvexSpace R Y] {t : Set Y}
     (hs : IsConvexSet R s) (ht : IsConvexSet R t) : IsConvexSet R (s ×ˢ t) := by
@@ -178,12 +185,13 @@ protected lemma IsConvexSet.pi {X : ι → Type*} [∀ i, ConvexSpace R (X i)] {
 
 end Semiring
 
-section Field
-variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ConvexSpace K X] {w : StdSimplex K X}
-  {s t : Set X} {x y : X}
+section DivisionSemiring
+variable [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K] [ConvexSpace K X]
+  {s : Set X}
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- Convexity of a set can be checked via binary combinations if the scalars form a field. -/
+/-- Convexity of a set can be checked via binary combinations if the scalars form a division
+semiring. -/
 lemma IsConvexSet.of_convexCombPair_mem
     (hs : ∀ a b : K, ∀ ha hb hab, ∀ x ∈ s, ∀ y ∈ s, convexCombPair a b ha hb hab x y ∈ s) :
     IsConvexSet K s := by
@@ -205,5 +213,5 @@ lemma IsConvexSet.of_convexCombPair_mem
   exact hs _ _ _ _ _ _ (hw <| by simp) _ <| ih (by grw [← hw, ← Finset.subset_cons])
     (by simp [← hsw]; grind)
 
-end Field
+end DivisionSemiring
 end Convexity

@@ -6,8 +6,9 @@ Authors: Gabriel Ebner, Sébastien Gouëzel, Yury Kudryashov, Yuyang Zhao
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+
+import Mathlib.Analysis.Calculus.FDeriv.Comp
 
 /-!
 # One-dimensional derivatives of compositions of functions
@@ -28,17 +29,16 @@ often more flexible to use.
 For a more detailed overview of one-dimensional derivatives in mathlib, see the module docstring of
 `Mathlib/Analysis/Calculus/Deriv/Basic.lean`.
 
-## Keywords
+## Tags
 
 derivative, chain rule
 -/
 
 public section
 
-
 universe u v w
 
-open scoped Topology Filter ENNReal
+open scoped Topology
 
 open Filter Set
 
@@ -62,7 +62,6 @@ because the `comp` version with the shorter name will show up much more often in
 The formula for the derivative involves `smul` in `scomp` lemmas, which can be reduced to
 usual multiplication in `comp` lemmas.
 -/
-
 
 /- For composition lemmas, we put x explicit to help the elaborator, as otherwise Lean tends to
 get confused since there are too many possibilities for composition -/
@@ -218,7 +217,7 @@ theorem HasDerivAtFilter.comp (hh₂ : HasDerivAtFilter h₂ h₂' L')
   rw [mul_comm]
   exact hh₂.scomp hh hL
 
-@[deprecated HasDerivAtFilter.comp (since := "2026-07-17")]
+@[deprecated HasDerivAtFilter.comp +typeChanged (since := "2026-07-17")]
 theorem HasDerivAtFilter.comp_of_eq {L : Filter 𝕜} {L' : Filter 𝕜'}
     (hh₂ : HasDerivAtFilter h₂ h₂' (L' ×ˢ pure y))
     (hh : HasDerivAtFilter h h' (L ×ˢ pure x)) (hL : Tendsto h L L') (hy : y = h x) :
@@ -236,18 +235,22 @@ theorem HasDerivWithinAt.comp_of_eq (hh₂ : HasDerivWithinAt h₂ h₂' s' y)
     HasDerivWithinAt (h₂ ∘ h) (h₂' * h') s x := by
   rw [hy] at hh₂; exact hh₂.comp x hh hst
 
-/-- The chain rule.
+/--
+The chain rule.
 
 Note that the function `h₂` is a function on an algebra. If you are looking for the chain rule
-with `h₂` taking values in a vector space, use `HasDerivAt.scomp`. -/
+with `h₂` taking values in a vector space, use `HasDerivAt.scomp`.
+-/
 theorem HasDerivAt.comp (hh₂ : HasDerivAt h₂ h₂' (h x)) (hh : HasDerivAt h h' x) :
     HasDerivAt (h₂ ∘ h) (h₂' * h') x :=
   HasDerivAtFilter.comp hh₂ hh <| hh.continuousAt.tendsto.prodMap <| tendsto_pure_pure _ _
 
-/-- The chain rule.
+/--
+The chain rule.
 
 Note that the function `h₂` is a function on an algebra. If you are looking for the chain rule
-with `h₂` taking values in a vector space, use `HasDerivAt.scomp_of_eq`. -/
+with `h₂` taking values in a vector space, use `HasDerivAt.scomp_of_eq`.
+-/
 theorem HasDerivAt.comp_of_eq
     (hh₂ : HasDerivAt h₂ h₂' y) (hh : HasDerivAt h h' x) (hy : y = h x) :
     HasDerivAt (h₂ ∘ h) (h₂' * h') x := by
@@ -304,7 +307,7 @@ theorem deriv_comp_of_eq (hh₂ : DifferentiableAt 𝕜' h₂ y) (hh : Different
     deriv (h₂ ∘ h) x = deriv h₂ (h x) * deriv h x := by
   subst hy; exact deriv_comp x hh₂ hh
 
-protected nonrec theorem HasDerivAtFilter.iterate {f : 𝕜 → 𝕜} {f' : 𝕜}
+protected theorem HasDerivAtFilter.iterate {f : 𝕜 → 𝕜} {f' : 𝕜}
     (hf : HasDerivAtFilter f f' L) (hL : Tendsto (Prod.map f f) L L) (n : ℕ) :
     HasDerivAtFilter f^[n] (f' ^ n) L := by
   have := hf.hasFDerivAtFilter.iterate hL n
@@ -330,8 +333,6 @@ end Composition
 section CompositionVector
 
 /-! ### Derivative of the composition of a function between vector spaces and a function on `𝕜` -/
-
-open ContinuousLinearMap
 
 variable {l : F → E} {l' : F →L[𝕜] E} {y : F}
 variable (x)

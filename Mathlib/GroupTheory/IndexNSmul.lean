@@ -6,15 +6,11 @@ Authors: Michael Stoll
 module
 
 public import Mathlib.GroupTheory.Index
-public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Mathlib.LinearAlgebra.FreeModule.Basic
-public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.LinearAlgebra.Dimension.Free
 
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
 import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-public import Mathlib.LinearAlgebra.Dimension.Free
 
 /-!
 # Lemmas about index and multiplication-by-n
@@ -77,7 +73,7 @@ lemma finrank_eq_of_finiteIndex [Module.Finite ℤ M] [IsTorsionFree ℤ M] (A :
   refine le_antisymm A.toIntSubmodule.finrank_le ?_
   have : finrank ℤ (DistribSMul.toLinearMap ℤ M A.index).range = finrank ℤ M :=
     (DistribSMul.toLinearMap ..).finrank_range_of_inj <|
-      distribSMulToLinearMap_injective_of_isTorsionFree FiniteIndex.index_ne_zero
+      distribSMulToLinearMap_injective_of_isTorsionFree index_ne_zero
   rw [← this]
   refine Submodule.finrank_mono <| (OrderIso.symm_apply_le toIntSubmodule).mp fun m hm ↦ ?_
   obtain ⟨x, rfl⟩ : ∃ x, A.index • x = m := by simpa using hm
@@ -89,7 +85,6 @@ have the same rank. -/
 lemma finrank_eq_of_isFiniteRelIndex {A B : AddSubgroup M} [Module.Finite ℤ B] [IsTorsionFree ℤ B]
     (h : A ≤ B) [A.IsFiniteRelIndex B] :
     finrank ℤ A = finrank ℤ B := by
-  have : (A.addSubgroupOf B).FiniteIndex := IsFiniteRelIndex.to_finiteIndex_addSubgroupOf
   rw [← finrank_eq_of_finiteIndex (A.addSubgroupOf B)]
   exact (addSubgroupOfEquivOfLe h).symm.toIntLinearEquiv.finrank_eq
 

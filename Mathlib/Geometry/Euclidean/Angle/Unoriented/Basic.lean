@@ -21,7 +21,6 @@ This file defines unoriented angles in real inner product spaces.
 
 @[expose] public section
 
-
 assert_not_exists HasFDerivAt ConformalAt
 
 noncomputable section
@@ -120,14 +119,18 @@ theorem angle_self {x : V} (hx : x ≠ 0) : angle x x = 0 := by
 
 /-- The angle between a nonzero vector and its negation. -/
 @[simp]
-theorem angle_self_neg_of_nonzero {x : V} (hx : x ≠ 0) : angle x (-x) = π := by
+theorem angle_self_neg_of_ne_zero {x : V} (hx : x ≠ 0) : angle x (-x) = π := by
   rw [angle_neg_right, angle_self hx, sub_zero]
+
+@[deprecated (since := "2026-10-13")] alias angle_self_neg_of_nonzero := angle_self_neg_of_ne_zero
 
 /-- The angle between the negation of a nonzero vector and that
 vector. -/
 @[simp]
-theorem angle_neg_self_of_nonzero {x : V} (hx : x ≠ 0) : angle (-x) x = π := by
-  rw [angle_comm, angle_self_neg_of_nonzero hx]
+theorem angle_neg_self_of_ne_zero {x : V} (hx : x ≠ 0) : angle (-x) x = π := by
+  rw [angle_comm, angle_self_neg_of_ne_zero hx]
+
+@[deprecated (since := "2026-10-13")] alias angle_neg_self_of_nonzero := angle_neg_self_of_ne_zero
 
 /-- The angle between a vector and a positive multiple of a vector. -/
 @[simp]
@@ -203,7 +206,7 @@ theorem angle_eq_pi_iff {x y : V} : angle x y = π ↔ x ≠ 0 ∧ ∃ r : ℝ, 
 vectors and a third vector add to π. -/
 theorem angle_add_angle_eq_pi_of_angle_eq_pi {x y : V} (z : V) (h : angle x y = π) :
     angle x z + angle y z = π := by
-  rcases angle_eq_pi_iff.1 h with ⟨_, ⟨r, ⟨hr, rfl⟩⟩⟩
+  rcases angle_eq_pi_iff.1 h with ⟨-, ⟨r, ⟨hr, rfl⟩⟩⟩
   rw [angle_smul_left_of_neg x z hr, angle_neg_left, add_sub_cancel]
 
 /-- Two vectors have inner product 0 if and only if the angle between

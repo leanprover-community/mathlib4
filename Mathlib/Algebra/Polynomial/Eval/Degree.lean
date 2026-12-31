@@ -5,7 +5,6 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.Algebra.Polynomial.Degree.Units
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
@@ -14,26 +13,23 @@ public import Mathlib.Algebra.Polynomial.Eval.Coeff
 # Evaluation of polynomials and degrees
 
 This file contains results on the interaction of `Polynomial.eval` and `Polynomial.degree`.
-
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open Finset
-
-open Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 section Eval₂
 
@@ -58,8 +54,6 @@ end Eval₂
 
 section Eval
 
-variable {x : R}
-
 theorem eval_eq_sum_range {p : R[X]} (x : R) :
     p.eval x = ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i * x ^ i := by
   rw [eval_eq_sum, sum_over_range]; simp
@@ -69,7 +63,7 @@ theorem eval_eq_sum_range' {p : R[X]} {n : ℕ} (hn : p.natDegree < n) (x : R) :
   rw [eval_eq_sum, p.sum_over_range' _ _ hn]; simp
 
 /-- A reformulation of the expansion of (1 + y)^d:
-$$(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.$$
+$$`(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.`
 -/
 theorem eval_monomial_one_add_sub [CommRing S] (d : ℕ) (y : S) :
     eval (1 + y) (monomial d (d + 1 : S)) - eval y (monomial d (d + 1 : S)) =
@@ -90,7 +84,7 @@ section Comp
 theorem coeff_comp_degree_mul_degree (hqd0 : natDegree q ≠ 0) :
     coeff (p.comp q) (natDegree p * natDegree q) =
     leadingCoeff p * leadingCoeff q ^ natDegree p := by
-  rw [comp, eval₂_def, coeff_sum]
+  rw [comp, eval₂_eq_sum, coeff_sum]
   refine Eq.trans (Finset.sum_eq_single p.natDegree ?h₀ ?h₁) ?h₂
   case h₂ =>
     simp only [coeff_natDegree, coeff_C_mul, coeff_pow_mul_natDegree]
@@ -115,8 +109,8 @@ theorem coeff_comp_degree_mul_degree (hqd0 : natDegree q ≠ 0) :
 
 lemma comp_C_mul_X_eq_zero_iff {r : R} (hr : r ∈ nonZeroDivisors R) :
     p.comp (C r * X) = 0 ↔ p = 0 := by
-  simp_rw [ext_iff]
-  refine forall_congr' fun n ↦ ?_
+  simp_rw [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
+  congr! 1 with n
   rw [comp_C_mul_X_coeff, coeff_zero, mul_right_mem_nonZeroDivisors_eq_zero_iff (pow_mem hr _)]
 
 end Comp
@@ -129,8 +123,7 @@ variable (f) in
 /-- If `R` and `S` are isomorphic, then so are their polynomial rings. -/
 @[simps!]
 def mapEquiv (e : R ≃+* S) : R[X] ≃+* S[X] :=
-  RingEquiv.ofRingHom (mapRingHom (e : R →+* S)) (mapRingHom (e.symm : S →+* R)) (by ext; simp)
-    (by ext; simp)
+  RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom) (by simp) (by simp)
 
 theorem map_monic_eq_zero_iff (hp : p.Monic) : p.map f = 0 ↔ ∀ x, f x = 0 :=
   ⟨fun hfp x =>
@@ -138,7 +131,7 @@ theorem map_monic_eq_zero_iff (hp : p.Monic) : p.map f = 0 ↔ ∀ x, f x = 0 :=
       f x = f x * f p.leadingCoeff := by simp only [mul_one, hp.leadingCoeff, f.map_one]
       _ = f x * (p.map f).coeff p.natDegree := congr_arg _ (coeff_map _ _).symm
       _ = 0 := by simp only [hfp, mul_zero, coeff_zero],
-    fun h => ext fun n => by simp only [h, coeff_map, coeff_zero]⟩
+    fun h => by ext n; simp [h]⟩
 
 theorem map_monic_ne_zero (hp : p.Monic) [Nontrivial S] : p.map f ≠ 0 := fun h =>
   f.map_one_ne_zero ((map_monic_eq_zero_iff hp).mp h _)
@@ -148,7 +141,14 @@ lemma degree_map_le : degree (p.map f) ≤ degree p := by
   rw [degree_lt_iff_coeff_zero] at hm
   simp [hm m le_rfl]
 
+lemma degree_mapEquiv (e : R ≃+* S) (p : R[X]) : (p.mapEquiv e).degree = p.degree := by
+  apply le_antisymm degree_map_le
+  simpa [Polynomial.map_map] using degree_map_le (f := e.symm.toRingHom) (p := p.mapEquiv e)
+
 lemma natDegree_map_le : natDegree (p.map f) ≤ natDegree p := natDegree_le_natDegree degree_map_le
+
+lemma natDegree_mapEquiv (e : R ≃+* S) (p : R[X]) : (p.mapEquiv e).natDegree = p.natDegree :=
+  natDegree_eq_natDegree <| degree_mapEquiv e p
 
 lemma degree_map_lt (hp : f p.leadingCoeff = 0) (hp₀ : p ≠ 0) : (p.map f).degree < p.degree := by
   refine degree_map_le.lt_of_ne fun hpq ↦ hp₀ ?_
@@ -200,7 +200,7 @@ section Eval
 
 section
 
-variable [Semiring R] {p q : R[X]} {x : R} [CommSemiring S] (f : R →+* S)
+variable [Semiring R] {p q : R[X]} [CommSemiring S] (f : R →+* S)
 
 theorem eval₂_comp {x : S} : eval₂ f x (p.comp q) = eval₂ f (eval₂ f x q) p := by
   rw [comp, p.as_sum_range]; simp [eval₂_finsetSum, eval₂_pow]
@@ -216,7 +216,7 @@ end
 
 section
 
-variable [CommSemiring R] {p q : R[X]} {x : R} [CommSemiring S]
+variable [CommSemiring R] {p q : R[X]}
 
 @[simp]
 theorem iterate_comp_eval :
@@ -238,7 +238,7 @@ lemma isUnit_of_isUnit_leadingCoeff_of_isUnit_map (hf : IsUnit f.leadingCoeff)
   rw [degree_map_eq_of_leadingCoeff_ne_zero] at dz
   · rw [eq_C_of_degree_eq_zero dz]
     refine IsUnit.map C ?_
-    convert! hf
+    convert hf
     change coeff f 0 = coeff f (natDegree f)
     rw [(degree_eq_iff_natDegree_eq _).1 dz]
     · rfl

@@ -5,8 +5,8 @@ Authors: Vasilii Nesterov
 -/
 module
 
-public import Mathlib.Tactic.Order.CollectFacts
 public meta import Mathlib.Util.AtomM
+public import Mathlib.Tactic.Order.CollectFacts
 
 /-!
 # Facts preprocessing for the `order` tactic
@@ -21,7 +21,7 @@ namespace Mathlib.Tactic.Order
 
 universe u
 
-open Lean Expr Meta
+open Lean Meta
 
 section Lemmas
 

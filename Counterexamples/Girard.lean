@@ -20,7 +20,7 @@ Furthermore, we don't actually want false axioms in mathlib, so rather than intr
 using `axiom` or `constant` declarations, we take them as assumptions to the `girard` theorem.
 
 Based on Watkins' LF implementation of Hurkens' simplification of Girard's paradox:
-<http://www.cs.cmu.edu/~kw/research/hurkens95tlca.elf>.
+{url}`http://www.cs.cmu.edu/~kw/research/hurkens95tlca.elf`.
 
 ## Main statements
 
@@ -31,7 +31,7 @@ Based on Watkins' LF implementation of Hurkens' simplification of Girard's parad
 
 namespace Counterexample
 
-/-- **Girard's paradox**: there are no universes `u` such that `Type u : Type u`.
+/-- *Girard's paradox*: there are no universes `u` such that `Type u : Type u`.
 Since we can't actually change the type of Lean's `Π` operator, we assume the existence of
 `pi`, `lam`, `app` and the `beta` rule equivalent to the `Π` and `app` constructors of type theory.
 -/

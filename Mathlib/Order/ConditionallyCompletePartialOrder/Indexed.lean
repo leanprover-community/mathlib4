@@ -6,14 +6,14 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
-public import Mathlib.Order.GaloisConnection.Basic
+
+import Mathlib.Order.GaloisConnection.Basic
 
 /-!
 # Indexed sup / inf in conditionally complete lattices
 
 This file proves lemmas about `iSup` and `iInf` for functions valued in a conditionally complete
 partial order, as opposed to a conditionally complete lattice.
-
 -/
 
 public section
@@ -140,7 +140,7 @@ theorem Directed.ciSup_eq_of_forall_le_of_forall_lt_exists_gt [Nonempty ι] {f :
   hd.directedOn_range.csSup_eq_of_forall_le_of_forall_lt_exists_gt (range_nonempty f)
     (forall_mem_range.mpr h₁) fun w hw => exists_range_iff.mpr <| h₂ w hw
 
-/-- **Nested intervals lemma**: if `f` is a monotone sequence, `g` is an antitone sequence, and
+/-- *Nested intervals lemma*: if `f` is a monotone sequence, `g` is an antitone sequence, and
 `f n ≤ g n` for all `n`, then `⨆ n, f n` belongs to all the intervals `[f n, g n]`. -/
 theorem Monotone.ciSup_mem_iInter_Icc_of_antitone [Preorder β] [IsDirectedOrder β]
     {f g : β → α} (hf : Monotone f) (hg : Antitone g) (h : f ≤ g) :
@@ -149,7 +149,7 @@ theorem Monotone.ciSup_mem_iInter_Icc_of_antitone [Preorder β] [IsDirectedOrder
   have : Nonempty β := ⟨n⟩
   have h₁ : ∀ m, f m ≤ g n := fun m => hf.forall_le_of_antitone hg h m n
   have h₂ : Directed (· ≤ ·) f := hf.directed_le
-  exact ⟨h₂.le_ciSup ⟨g <| n, forall_mem_range.2 h₁⟩ _, h₂.ciSup_le h₁⟩
+  exact ⟨h₂.le_ciSup ⟨g n, forall_mem_range.2 h₁⟩ _, h₂.ciSup_le h₁⟩
 
 /-- Nested intervals lemma: if `[f n, g n]` is an antitone sequence of nonempty
 closed intervals, then `⨆ n, f n` belongs to all the intervals `[f n, g n]`. -/
@@ -169,7 +169,8 @@ lemma Directed.Ici_ciSup [Nonempty ι] {f : ι → α} (hd : Directed (· ≤ ·
 @[to_dual]
 theorem ciSup_Iic [Preorder β] {f : β → α} (a : β) (hf : Monotone f) :
     ⨆ x : Iic a, f x = f a := by
-  have hd : Directed (· ≤ ·) (fun x : Iic a ↦ f x) := fun x y ↦ ⟨⟨a, le_refl a⟩, ⟨hf x.2, hf y.2⟩⟩
+  have hd : Directed (· ≤ ·) (fun x : Iic a ↦ f x) := fun x y ↦
+    ⟨⟨a, le_refl a⟩, ⟨hf x.property, hf y.property⟩⟩
   have H : BddAbove (range fun x : Iic a ↦ f x) := ⟨f a, fun _ ↦ by aesop⟩
   apply (hd.le_ciSup H (⟨a, le_refl a⟩ : Iic a)).antisymm'
   rw [hd.ciSup_le_iff H]

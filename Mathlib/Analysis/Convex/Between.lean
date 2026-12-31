@@ -6,12 +6,10 @@ Authors: Joseph Myers
 module
 
 public import Mathlib.Algebra.CharP.Invertible
-public import Mathlib.Algebra.Order.Interval.Set.Group
 public import Mathlib.Analysis.Convex.Basic
-public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-public import Mathlib.Tactic.FieldSimp
 
+import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Tactic.Bound
 
 /-!
@@ -24,11 +22,9 @@ This file defines notions of a point in an affine space being between two given 
 * `affineSegment R x y`: The segment of points weakly between `x` and `y`.
 * `Wbtw R x y z`: The point `y` is weakly between `x` and `z`.
 * `Sbtw R x y z`: The point `y` is strictly between `x` and `z`.
-
 -/
 
 @[expose] public section
-
 
 variable (R : Type*) {V V' P P' : Type*}
 
@@ -111,11 +107,12 @@ theorem affineSegment_eq_segment (x y : V) : affineSegment R x y = segment R x y
 
 theorem affineSegment_comm (x y : P) : affineSegment R x y = affineSegment R y x := by
   refine Set.ext fun z => ?_
-  constructor <;>
-    · rintro ⟨t, ht, hxy⟩
-      refine ⟨1 - t, ?_, ?_⟩
-      · rwa [Set.sub_mem_Icc_iff_right, sub_self, sub_zero]
-      · rwa [lineMap_apply_one_sub]
+  constructor
+  all_goals
+    rintro ⟨t, ht, hxy⟩
+    refine ⟨1 - t, ?_, ?_⟩
+    · rwa [Set.sub_mem_Icc_iff_right, sub_self, sub_zero]
+    · rwa [lineMap_apply_one_sub]
 
 theorem left_mem_affineSegment (x y : P) : x ∈ affineSegment R x y :=
   ⟨0, Set.left_mem_Icc.2 zero_le_one, lineMap_apply_zero _ _⟩
@@ -252,7 +249,7 @@ alias ⟨_, Wbtw.const_sub⟩ := wbtw_const_sub_iff
 @[simp]
 theorem wbtw_neg_iff {x y z : V} :
     Wbtw R (-x) (-y) (-z) ↔ Wbtw R x y z := by
-  simp only [← zero_sub, wbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Wbtw.neg⟩ := wbtw_neg_iff
 
@@ -318,7 +315,7 @@ alias ⟨_, Sbtw.const_sub⟩ := sbtw_const_sub_iff
 @[simp]
 theorem sbtw_neg_iff {x y z : V} :
     Sbtw R (-x) (-y) (-z) ↔ Sbtw R x y z := by
-  simp only [← zero_sub, sbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Sbtw.neg⟩ := sbtw_neg_iff
 
@@ -738,11 +735,11 @@ theorem Wbtw.sameRay_vsub {x y z : P} (h : Wbtw R x y z) : SameRay R (y -ᵥ x) 
   simpa using sameRay_of_mem_segment ((mem_segment_iff_wbtw).2 (h.vsub_const x))
 
 theorem Wbtw.sameRay_vsub_left {x y z : P} (h : Wbtw R x y z) : SameRay R (y -ᵥ x) (z -ᵥ x) := by
-  rcases h with ⟨t, ⟨ht0, _⟩, rfl⟩
+  rcases h with ⟨t, ⟨ht0, -⟩, rfl⟩
   simp [SameRay.sameRay_nonneg_smul_left (z -ᵥ x) ht0]
 
 theorem Wbtw.sameRay_vsub_right {x y z : P} (h : Wbtw R x y z) : SameRay R (z -ᵥ x) (z -ᵥ y) := by
-  rcases h with ⟨t, ⟨_, ht1⟩, rfl⟩
+  rcases h with ⟨t, ⟨-, ht1⟩, rfl⟩
   simp [SameRay.sameRay_nonneg_smul_right (z -ᵥ x) (sub_nonneg.2 ht1)]
 
 end StrictOrderedCommRing
@@ -789,10 +786,10 @@ theorem sbtw_of_sbtw_of_sbtw_of_mem_affineSpan_pair [IsTorsionFree R V]
   rcases eq_affineCombination_of_mem_affineSpan_of_fintype hp with ⟨w, hw, rfl⟩
   have h₁s :=
     sign_eq_of_affineCombination_mem_affineSpan_single_lineMap t.independent hw (Finset.mem_univ _)
-      (Finset.mem_univ _) (Finset.mem_univ _) h₁₂ h₁₃ h₂₃ hr₁0 hr₁1 h₁'
+      (Finset.mem_univ _) (Finset.mem_univ _) h₁₂ h₁₃ hr₁0 hr₁1 h₁'
   have h₂s :=
     sign_eq_of_affineCombination_mem_affineSpan_single_lineMap t.independent hw (Finset.mem_univ _)
-      (Finset.mem_univ _) (Finset.mem_univ _) h₁₂.symm h₂₃ h₁₃ hr₂0 hr₂1 h₂'
+      (Finset.mem_univ _) (Finset.mem_univ _) h₁₂.symm h₂₃ hr₂0 hr₂1 h₂'
   rw [← Finset.univ.affineCombination_piSingle R t.points
       (Finset.mem_univ i₁),
     ← Finset.univ.affineCombination_affineCombinationLineMapWeights t.points (Finset.mem_univ _)
@@ -944,7 +941,7 @@ theorem wbtw_or_wbtw_smul_vadd_of_nonneg (x : P) (v : V) {r₁ r₂ : R} (hr₁ 
 
 theorem wbtw_smul_vadd_smul_vadd_of_nonpos_of_le (x : P) (v : V) {r₁ r₂ : R} (hr₁ : r₁ ≤ 0)
     (hr₂ : r₂ ≤ r₁) : Wbtw R x (r₁ • v +ᵥ x) (r₂ • v +ᵥ x) := by
-  convert!
+  convert
     wbtw_smul_vadd_smul_vadd_of_nonneg_of_le x (-v) (Left.nonneg_neg_iff.2 hr₁)
       (neg_le_neg_iff.2 hr₂) using
     1 <;>
@@ -958,7 +955,7 @@ theorem wbtw_or_wbtw_smul_vadd_of_nonpos (x : P) (v : V) {r₁ r₂ : R} (hr₁ 
 
 theorem wbtw_smul_vadd_smul_vadd_of_nonpos_of_nonneg (x : P) (v : V) {r₁ r₂ : R} (hr₁ : r₁ ≤ 0)
     (hr₂ : 0 ≤ r₂) : Wbtw R (r₁ • v +ᵥ x) x (r₂ • v +ᵥ x) := by
-  convert!
+  convert
     wbtw_smul_vadd_smul_vadd_of_nonneg_of_le (r₁ • v +ᵥ x) v (Left.nonneg_neg_iff.2 hr₁)
       (neg_le_sub_iff_le_add.2 ((le_add_iff_nonneg_left r₁).2 hr₂)) using
     1 <;>
@@ -1044,7 +1041,7 @@ theorem Wbtw.collinear {x y z : P} (h : Wbtw R x y z) : Collinear R ({x, y, z} :
 
 theorem Collinear.wbtw_or_wbtw_or_wbtw {x y z : P} (h : Collinear R ({x, y, z} : Set P)) :
     Wbtw R x y z ∨ Wbtw R y z x ∨ Wbtw R z x y := by
-  rw [collinear_iff_of_mem (Set.mem_insert _ _)] at h
+  rw [collinear_iff_of_mem (Set.mem_insert_self _ _)] at h
   rcases h with ⟨v, h⟩
   simp_rw [Set.mem_insert_iff, Set.mem_singleton_iff] at h
   have hy := h y (Or.inr (Or.inl rfl))
@@ -1107,12 +1104,12 @@ theorem sbtw_pointReflection_of_ne {x y : P} (h : x ≠ y) : Sbtw R y x (pointRe
   exact (pointReflection_involutive R x).injective.ne h
 
 theorem wbtw_midpoint (x y : P) : Wbtw R x (midpoint R x y) y := by
-  convert! wbtw_pointReflection R (midpoint R x y) x
+  convert wbtw_pointReflection R (midpoint R x y) x
   rw [pointReflection_midpoint_left]
 
 theorem sbtw_midpoint_of_ne {x y : P} (h : x ≠ y) : Sbtw R x (midpoint R x y) y := by
   have h : midpoint R x y ≠ x := by simp [h]
-  convert! sbtw_pointReflection_of_ne R h
+  convert sbtw_pointReflection_of_ne R h
   rw [pointReflection_midpoint_left]
 
 end LinearOrderedField

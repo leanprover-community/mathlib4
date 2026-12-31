@@ -26,7 +26,7 @@ namespace NumberField
 
 noncomputable section
 
-open Module.Free Module canonicalEmbedding Matrix Finset
+open Module.Free Module canonicalEmbedding Matrix
 
 /-- An equivalence between the set of embeddings of `K` into `ℂ` and the
   index set of the chosen basis of the ring of integers of `K`. -/
@@ -53,7 +53,7 @@ theorem conj_basisMatrix :
 
 theorem det_of_basisMatrix_non_zero [DecidableEq (K →+* ℂ)] : (basisMatrix K).det ≠ 0 := by
   rw [basisMatrix_eq_embeddingsMatrixReindex, ← pow_ne_zero_iff two_ne_zero]
-  convert!
+  convert
     (map_ne_zero_iff _ (algebraMap ℚ ℂ).injective).mpr
       (Algebra.discr_not_zero_of_basis ℚ (integralBasis K))
   rw [← Algebra.discr_reindex ℚ (integralBasis K) (equivReindex K).symm]

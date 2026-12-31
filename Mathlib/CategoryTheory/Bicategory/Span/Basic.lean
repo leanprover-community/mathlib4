@@ -22,10 +22,10 @@ l |      | r
   x₃ --> x₄
      b
 ```
+
 in `C` such that `t` satisfies `Wₗ` and `l` satisfies `Wᵣ`,
 we construct the bicategory of spans in `C` with left morphism in `Wₗ` and right morphism
 in `Wᵣ`.
-
 -/
 
 @[expose] public section
@@ -127,6 +127,7 @@ total span
  /  \   /  \
 c     c'    c''
 ```
+
 where the top diamond is a pullback square
 -/
 @[simps (attr := grind =), implicit_reducible]
@@ -218,7 +219,8 @@ abbrev mkIso₂ {X Y : SpanBicat C Wₗ Wᵣ} {S S' : X ⟶ Y}
 
 section compAPI
 
-/-! The goal of this section is to abstract as much as possible the fact that the
+/-!
+The goal of this section is to abstract as much as possible the fact that the
 composition uses an arbitrary pullback, and provides some "proxy" for working
 with the fact that apices of compositions of spans are pullbacks.
 
@@ -229,7 +231,8 @@ as long as they are careful to use the API provided here.
 The primitives of this API are the data of the two projections
 `πₗ : (S₁ ≫ S₂).apex ⟶ S₁.apex` and `πᵣ : (S₁ ≫ S₂).apex ⟶ S₂.apex`, the
 equalities `(S₁ ≫ S₂).l = πₗ ≫ S₁.l` and `(S₁ ≫ S₂).r = πᵣ ≫ S₂.r`,
-the commutative square `πₗ ≫ S₁.r = πᵣ ≫ S₂.l` and the fact that this defines a pullback square. -/
+the commutative square `πₗ ≫ S₁.r = πᵣ ≫ S₂.l` and the fact that this defines a pullback square.
+-/
 
 variable {X Y Z : SpanBicat C Wₗ Wᵣ} (S₁ : X ⟶ Y) (S₂ : Y ⟶ Z)
 
@@ -262,7 +265,6 @@ lemma compPullbackCone_fst :
 lemma compPullbackCone_snd :
   (compPullbackCone S₁ S₂).snd = πᵣ S₁ S₂ := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The pullback cone that defines the apex for the composition of spans is a limit
 cone. -/
 @[no_expose] noncomputable def isLimitCompPullbackCone :
@@ -290,14 +292,12 @@ noncomputable def compLiftApex {c : C} (fₗ : c ⟶ S₁.apex) (fᵣ : c ⟶ S�
     c ⟶ (S₁ ≫ S₂).apex :=
   Limits.PullbackCone.IsLimit.lift (isLimitCompPullbackCone S₁ S₂) fₗ fᵣ hₘ
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp), grind =]
 lemma compLiftApex_πₗ {c : C} (fₗ : c ⟶ S₁.apex) (fᵣ : c ⟶ S₂.apex)
     (hₘ : fₗ ≫ S₁.r = fᵣ ≫ S₂.l := by cat_disch) :
     compLiftApex fₗ fᵣ hₘ ≫ πₗ S₁ S₂ = fₗ := by
   simp [← compPullbackCone_fst, compLiftApex]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp), grind =]
 lemma compLiftApex_πᵣ {c : C} (fₗ : c ⟶ S₁.apex) (fᵣ : c ⟶ S₂.apex)
     (hₘ : fₗ ≫ S₁.r = fᵣ ≫ S₂.l := by cat_disch) :

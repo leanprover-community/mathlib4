@@ -5,8 +5,8 @@ Authors: Thomas Browning
 -/
 module
 
-public import Mathlib.GroupTheory.Subsemigroup.Centralizer
 public import Mathlib.GroupTheory.Submonoid.Center
+public import Mathlib.GroupTheory.Subsemigroup.Centralizer
 
 /-!
 # Centralizers of magmas and monoids
@@ -84,7 +84,7 @@ lemma le_centralizer_centralizer {s : Submonoid M} : s ≤ centralizer (centrali
 lemma centralizer_centralizer_centralizer {s : Set M} :
     centralizer s.centralizer.centralizer = centralizer s := by
   apply SetLike.coe_injective
-  simp only [coe_centralizer, Set.centralizer_centralizer_centralizer]
+  simp
 
 variable {M} in
 @[to_additive]
@@ -101,16 +101,6 @@ theorem isMulCommutative_closure {s : Set M} (hcomm : s.Pairwise Commute) :
   have := closure_le_centralizer_centralizer s
   .of_setLike_mul_comm fun _ h₁ _ h₂ ↦
     Set.centralizer_centralizer_comm_of_comm hcomm _ (this h₁) _ (this h₂)
-
-open scoped IsMulCommutative
-/-- If all the elements of a set `s` commute, then `closure s` is a commutative monoid. -/
-@[to_additive (attr := deprecated isMulCommutative_closure (since := "2026-03-09"))
-/-- If all the elements of a set `s` commute, then `closure s` forms an additive
-commutative monoid. -/]
-abbrev closureCommMonoidOfComm {s : Set M} (hcomm : s.Pairwise Commute) :
-    CommMonoid (closure s) :=
-  haveI := isMulCommutative_closure _ hcomm
-  inferInstance
 
 @[to_additive]
 instance instIsMulCommutative_closure {S : Type*} [SetLike S M] [MulMemClass S M] (s : S)

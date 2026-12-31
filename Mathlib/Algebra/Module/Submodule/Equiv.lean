@@ -6,6 +6,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Kevin Buzzard, Yury Kudryashov, Fréd�
 -/
 module
 
+public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Submodule.Range
 
 /-! # Linear equivalences involving submodules -/
@@ -70,10 +71,12 @@ theorem ofSubmodules_symm_apply {p : Submodule R M} {q : Submodule R₂ M₂}
     (x : q) : ↑((e.ofSubmodules p q h).symm x) = e.symm x :=
   rfl
 
-/-- A linear equivalence of two modules restricts to a linear equivalence from the preimage of any
+/--
+A linear equivalence of two modules restricts to a linear equivalence from the preimage of any
 submodule to that submodule.
 
-This is `LinearEquiv.ofSubmodule` but with `comap` on the left instead of `map` on the right. -/
+This is `LinearEquiv.ofSubmodule` but with `comap` on the left instead of `map` on the right.
+-/
 def ofSubmodule' [Module R M] [Module R₂ M₂] (f : M ≃ₛₗ[σ₁₂] M₂) (U : Submodule R₂ M₂) :
     U.comap (f : M →ₛₗ[σ₁₂] M₂) ≃ₛₗ[σ₁₂] U :=
   (f.symm.ofSubmodules _ _ (U.map_equiv_eq_comap_symm f.symm)).symm
@@ -121,7 +124,7 @@ protected theorem range : LinearMap.range (e : M →ₛₗ[σ₁₂] M₂) = ⊤
   LinearMap.range_eq_top.2 e.toEquiv.surjective
 
 theorem eq_bot_of_equiv [Module R₂ M₂] (e : p ≃ₛₗ[σ₁₂] (⊥ : Submodule R₂ M₂)) : p = ⊥ := by
-  refine bot_unique (SetLike.le_def.2 fun b hb => (Submodule.mem_bot R).2 ?_)
+  refine bot_unique (le_iff_mem_imp_mem.2 fun b hb => (Submodule.mem_bot R).2 ?_)
   rw [← p.mk_eq_zero hb, ← e.map_eq_zero_iff]
   apply Submodule.eq_zero_of_bot_submodule
 
@@ -130,13 +133,32 @@ theorem range_comp [RingHomSurjective σ₂₃] [RingHomSurjective σ₁₃] :
     LinearMap.range (h.comp (e : M →ₛₗ[σ₁₂] M₂) : M →ₛₗ[σ₁₃] M₃) = LinearMap.range h :=
   LinearMap.range_comp_of_range_eq_top _ e.range
 
+section conj
+
+variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
+  [Module R N] (e : M ≃ₗ[R] N) (f : Module.End R M)
+
+@[simp]
+theorem range_linearEquivConj :
+    LinearMap.range (e.conj f) = (LinearMap.range f).map (e : M →ₗ[R] N) := by
+  rw [conj_apply, LinearMap.range_comp_of_range_eq_top _ e.symm.range, LinearMap.range_comp]
+
+@[simp]
+theorem ker_linearEquivConj : LinearMap.ker (e.conj f) = (LinearMap.ker f).map (e : M →ₗ[R] N) := by
+  ext
+  simp [Submodule.mem_map_equiv]
+
+end conj
+
 variable {f g}
 
-/-- A linear map `f : M →ₗ[R] M₂` with a left-inverse `g : M₂ →ₗ[R] M` defines a linear
+/--
+A linear map `f : M →ₗ[R] M₂` with a left-inverse `g : M₂ →ₗ[R] M` defines a linear
 equivalence between `M` and `f.range`.
 
 This is a computable alternative to `LinearEquiv.ofInjective`, and a bidirectional version of
-`LinearMap.rangeRestrict`. -/
+`LinearMap.rangeRestrict`.
+-/
 def ofLeftInverse [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {g : M₂ → M}
     (h : Function.LeftInverse g f) : M ≃ₛₗ[σ₁₂] (LinearMap.range f) :=
   { LinearMap.rangeRestrict f with
@@ -189,6 +211,10 @@ noncomputable def ofBijective [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair
 theorem ofBijective_apply [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {hf} (x : M) :
     ofBijective f hf x = f x :=
   rfl
+
+@[simp]
+lemma toEquiv_ofBijective [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {hf} :
+    (ofBijective f hf).toEquiv = .ofBijective f hf := by ext; rfl
 
 @[simp]
 theorem ofBijective_symm_apply_apply [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {h} (x : M) :

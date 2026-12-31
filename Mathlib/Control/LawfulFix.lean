@@ -5,9 +5,10 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Data.Stream.Init
 public import Mathlib.Control.Fix
 public import Mathlib.Order.OmegaCompletePartialOrder
+
+import Mathlib.Data.Stream.Init
 
 /-!
 # Lawful fixed point operators
@@ -40,7 +41,7 @@ class LawfulFix (α : Type*) [OmegaCompletePartialOrder α] extends Fix α where
 
 namespace Part
 
-open Nat Nat.Upto
+open Nat
 
 namespace Fix
 

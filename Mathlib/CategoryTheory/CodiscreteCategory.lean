@@ -5,11 +5,8 @@ Authors: Alvaro Belmonte, Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.EqToHom
-public import Mathlib.CategoryTheory.Pi.Basic
-public import Mathlib.Data.ULift
-public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Adjunction.Basic
+public import Mathlib.CategoryTheory.Category.Cat
 
 /-!
 # Codiscrete categories
@@ -118,8 +115,6 @@ end
 /-- A function induces a functor between codiscrete categories. -/
 def functorOfFun {A B : Type*} (f : A → B) : Codiscrete A ⥤ Codiscrete B :=
   functor (f ∘ Codiscrete.as)
-
-open Opposite
 
 /-- A codiscrete category is equivalent to its opposite category. -/
 def oppositeEquivalence (A : Type*) : (Codiscrete A)ᵒᵖ ≌ Codiscrete A where
