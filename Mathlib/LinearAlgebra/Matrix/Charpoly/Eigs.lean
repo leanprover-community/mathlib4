@@ -59,9 +59,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 variable {R K : Type*} [CommRing R] [Field K]
 variable {A : Matrix n n K} {B : Matrix n n R}
 
-open Matrix Polynomial
-
-open scoped Matrix
+open Polynomial
 
 namespace Matrix
 

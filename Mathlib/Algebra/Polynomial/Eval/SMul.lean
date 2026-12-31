@@ -24,8 +24,6 @@ noncomputable section
 
 open Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y

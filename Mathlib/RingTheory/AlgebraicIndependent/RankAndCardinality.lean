@@ -28,11 +28,7 @@ transcendence basis, transcendence degree, transcendence
 
 public section
 
-open Function Set Subalgebra MvPolynomial Algebra
-
 universe u v w
-
-open AlgebraicIndependent
 
 open Cardinal
 

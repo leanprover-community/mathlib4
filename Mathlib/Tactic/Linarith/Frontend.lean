@@ -140,7 +140,6 @@ linarith, nlinarith, lra, nra, Fourier-Motzkin, linear arithmetic, linear progra
 public meta section
 
 open Lean Elab Parser Tactic Meta
-open Batteries
 
 namespace Mathlib.Tactic.Linarith
 

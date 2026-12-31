@@ -19,7 +19,7 @@ bounds for its q-expansion coefficients. The main results are
   is bounded by a constant multiple of `max 1 (1 / (im τ) ^ k)`.
 * `CuspFormClass.exists_bound`: a cusp form of weight `k` (for an arithmetic subgroup `Γ`)
   is bounded by a constant multiple of `1 / (im τ) ^ (k / 2)`.
-* `hasSum_norm_sq_qExpansion_coeff_mul_exp`: **Parseval's identity** for `q`-expansions, expressing
+* `hasSum_norm_sq_qExpansion_coeff_mul_exp`: *Parseval's identity* for `q`-expansions, expressing
   the mean square of `f` along a horizontal line as a weighted sum of the squared norms of the
   `q`-expansion coefficients.
 * `CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPeriods` and
@@ -29,7 +29,7 @@ bounds for its q-expansion coefficients. The main results are
   `CuspFormClass.sum_range_norm_sq_qExpansion_coeff_isBigO`).
 * `ModularFormClass.qExpansion_isBigO`: for a modular form of weight `k` (for an arithmetic
   subgroup `Γ`), the `n`-th q-expansion coefficient is `O(n ^ k)`.
-* `CuspFormClass.qExpansion_isBigO`: **Hecke's bound** for a cusp form of weight `k` (for
+* `CuspFormClass.qExpansion_isBigO`: *Hecke's bound* for a cusp form of weight `k` (for
   an arithmetic subgroup `Γ`): the `n`-th q-expansion coefficient is `O(n ^ (k / 2))`.
 -/
 
@@ -37,7 +37,7 @@ public section
 
 open Filter Asymptotics Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup UpperHalfPlane
 
-open scoped Matrix Modular MatrixGroups ComplexConjugate ModularForm Manifold Topology Real
+open scoped Modular MatrixGroups Manifold Topology Real
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
@@ -286,7 +286,7 @@ lemma UpperHalfPlane.fourierCoeffOn_neg_eq_zero {f : ℍ → ℂ} {h : ℝ} (hh 
   rw [AddCircle.fourierCoeffOn_eq_integral, sub_zero]
   simp only [key, intervalIntegral.integral_const_mul, hint, mul_zero, smul_zero]
 
-/-- **Parseval's identity** for the `q`-expansion: the sum of the squared norms of the
+/-- *Parseval's identity* for the `q`-expansion: the sum of the squared norms of the
 `q`-expansion coefficients, weighted by `exp (-4 * π * n * y / h)`, is the mean square of `f`
 along the horizontal line `im τ = y`. -/
 lemma UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp {f : ℍ → ℂ} {h : ℝ} (hh : 0 < h)
@@ -346,7 +346,7 @@ lemma UpperHalfPlane.sum_range_norm_sq_qExpansion_coeff_le {f : ℍ → ℂ} {h 
   gcongr with n hn
   exact Finset.mem_range_le hn
 
-/-- **Mean-square bound** for q-expansion coefficients of a cusp form, with respect to any strict
+/-- *Mean-square bound* for q-expansion coefficients of a cusp form, with respect to any strict
 period `h` of `Γ`: the sum of the squared norms of the first `M` coefficients is bounded by a
 constant multiple of `M ^ k`. -/
 lemma CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPeriods
@@ -379,7 +379,7 @@ lemma CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPe
     (ModularFormClass.bdd_at_infty f) hy M, hint₀]
   simp [field, hM.ne']
 
-/-- **Mean-square bound** for q-expansion coefficients of a cusp form: the sum of the squared
+/-- *Mean-square bound* for q-expansion coefficients of a cusp form: the sum of the squared
 norms of the first `M` coefficients is bounded by a constant multiple of `M ^ k`. -/
 lemma CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le
     {k : ℕ} {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic]
@@ -389,7 +389,7 @@ lemma CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le
   exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPeriods f Γ.strictWidthInfty_pos
     Γ.strictWidthInfty_mem_strictPeriods
 
-/-- **Mean-square bound** for q-expansion coefficients of a cusp form, `IsBigO` form: the sum of
+/-- *Mean-square bound* for q-expansion coefficients of a cusp form, `IsBigO` form: the sum of
 the squared norms of the first `M` coefficients is `O(M ^ k)`. -/
 lemma CuspFormClass.sum_range_norm_sq_qExpansion_coeff_isBigO
     {k : ℕ} {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic]
@@ -425,7 +425,7 @@ lemma ModularFormClass.exists_bound {k : ℤ} (hk : 0 ≤ k) {Γ : Subgroup (GL 
   rw [(pow_left_mono k).map_max, (pow_left_mono 2).map_max, ← max_div_div_right (by positivity)]
   congr <;> simp [field, ht.ne']
 
-open Complex ModularFormClass
+open Complex
 
 /-- General result on bounding q-expansion coefficients using a bound on the norm of the function.
 This will get used twice over, once for cusp forms (with `e = k / 2`) and once for modular forms
@@ -486,7 +486,7 @@ lemma ModularFormClass.qExpansion_isBigO {k : ℤ} (hk : 0 ≤ k) {Γ : Subgroup
   rw [max_eq_right, zpow_neg, Real.norm_of_nonneg (by positivity), one_div]
   exact one_le_one_div (by positivity) (zpow_le_one₀ τ.im_pos hτ hk)
 
-/-- **Hecke's bound** for the coefficients of a cusp form: if `f` is a weight `k` modular form for
+/-- *Hecke's bound* for the coefficients of a cusp form: if `f` is a weight `k` modular form for
 an arithmetic subgroup, then its `q`-expansion coefficients are `O (n ^ (k / 2))`.
 
 This is not optimal -- the optimal exponent is `(k - 1) / 2 + ε` for any `0 < ε`, at least for

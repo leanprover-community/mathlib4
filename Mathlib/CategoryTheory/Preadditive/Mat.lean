@@ -45,7 +45,7 @@ Ideally this would conveniently interact with both `Mat_` and `Matrix`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Preadditive
+open CategoryTheory.Preadditive
 
 noncomputable section
 
@@ -361,7 +361,6 @@ lemma additiveObjIsoBiproduct_hom_π (F : Mat_ C ⥤ D) [Functor.Additive F] (M 
   erw [biproduct.lift_π, ← F.map_comp]
   simp
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma ι_additiveObjIsoBiproduct_inv (F : Mat_ C ⥤ D) [Functor.Additive F] (M : Mat_ C) (i : M.ι) :
@@ -506,8 +505,6 @@ deriving Inhabited
 
 instance (R : Type u) : CoeSort (Mat R) (Type u) :=
   FintypeCat.instCoeSort
-
-open Matrix
 
 set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] FintypeCat.fintype in

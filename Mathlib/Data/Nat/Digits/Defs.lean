@@ -17,7 +17,7 @@ This provides a basic API for extracting the digits of a natural number in a giv
 and reconstructing numbers from their digits.
 
 We also prove some divisibility tests based on digits, in particular completing
-Theorem #85 from https://www.cs.ru.nl/~freek/100/.
+Theorem #85 from {url}`https://www.cs.ru.nl/~freek/100/`.
 
 Also included is a bound on the length of `Nat.toDigits` from core.
 

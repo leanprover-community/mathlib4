@@ -20,7 +20,7 @@ public noncomputable section
 -- Guard against import creep
 assert_not_exists Multiset
 
-open Function OrderDual Set
+open Set
 
 variable {α β γ : Type*} {ι : Sort*}
 

@@ -18,8 +18,6 @@ public import Mathlib.Algebra.Polynomial.Eval.Degree
 
 public section
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y

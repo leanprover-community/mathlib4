@@ -41,13 +41,12 @@ equality is proven using two inequalities by considering `Λ f` and `Λ (-f)` fo
 
 ## References
 
-* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 @[expose] public section
 
-open CompactlySupportedContinuousMap Filter Function Set
-  TopologicalSpace MeasureTheory
+open CompactlySupportedContinuousMap Filter Set TopologicalSpace MeasureTheory
 
 open scoped ENNReal BoundedContinuousFunction CompactlySupported Topology
 
@@ -337,7 +336,7 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
     simpa [show (N : ℝ) ≠ 0 by simp [hN.ne.symm], mul_comm _ ε', div_eq_mul_inv, mul_assoc]
       using (mul_le_mul_iff_of_pos_left hε'.1).mpr <| (inv_mul_le_iff₀ (Nat.cast_pos'.mpr hN)).mpr h
 
-/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+/-- The *Riesz-Markov-Kakutani representation theorem*: given a positive linear functional `Λ`,
 the integral of `f` with respect to the `rieszMeasure` associated to `Λ` is equal to `Λ f`. -/
 @[simp]
 theorem integral_rieszMeasure (f : C_c(X, ℝ)) : ∫ x, f x ∂(rieszMeasure Λ) = Λ f := by

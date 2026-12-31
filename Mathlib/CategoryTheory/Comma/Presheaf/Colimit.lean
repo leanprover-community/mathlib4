@@ -21,7 +21,7 @@ about families of presheaves over `A`, i.e., functors `F : J ⥤ Over A`.
 
 namespace CategoryTheory
 
-open Category Opposite Limits
+open Limits
 
 universe w v u
 

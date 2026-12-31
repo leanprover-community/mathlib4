@@ -37,8 +37,8 @@ isomorphism-reflecting functor leaves the sheaf condition invariant, as shown in
 
 noncomputable section
 
-open TopCat TopCat.Presheaf CategoryTheory CategoryTheory.Limits
-  TopologicalSpace TopologicalSpace.Opens Opposite
+open TopCat.Presheaf CategoryTheory CategoryTheory.Limits TopologicalSpace TopologicalSpace.Opens
+  Opposite
 
 universe x
 
@@ -165,8 +165,6 @@ end
 end Presheaf
 
 namespace Sheaf
-
-open CategoryTheory
 
 section
 

@@ -38,10 +38,6 @@ terms).
 
 public section
 
-open Equiv (Perm)
-
-open MvPolynomial
-
 noncomputable section
 
 namespace MvPolynomial
@@ -215,7 +211,7 @@ end NewtonIdentities
 
 variable (σ : Type*) [Fintype σ] (R : Type*) [CommRing R]
 
-/-- **Newton's identities** give a recurrence relation for the kth elementary symmetric polynomial
+/-- *Newton's identities* give a recurrence relation for the kth elementary symmetric polynomial
 in terms of lower degree elementary symmetric polynomials and power sums. -/
 theorem mul_esymm_eq_sum (k : ℕ) :
     k * esymm σ R k = (-1) ^ (k + 1) *

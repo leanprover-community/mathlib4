@@ -19,7 +19,8 @@ public section
 
 assert_not_exists Module.Basis Ideal
 
-open Filter Set NNReal Metric
+open Filter Set Metric
+open scoped NNReal
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {K : ℝ≥0}
 

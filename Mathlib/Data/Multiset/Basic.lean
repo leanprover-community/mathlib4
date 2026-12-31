@@ -18,7 +18,7 @@ assert_not_exists Monoid
 
 universe v
 
-open List Subtype Nat Function
+open List
 
 variable {α : Type*}
 

@@ -50,7 +50,8 @@ assert_not_exists UniformSpace
 
 noncomputable section
 
-open Topology TopologicalSpace Filter Set
+open Filter Set
+open scoped Topology
 
 variable {X Y ι : Type*} {ι' : Sort*}
 
@@ -186,10 +187,9 @@ theorem mem_residual_iff {s : Set X} :
 end residual
 
 section IsMeagre
-open Function TopologicalSpace Set
 variable [TopologicalSpace X]
 
-/-- A set is called **nowhere dense** iff its closure has empty interior. -/
+/-- A set is called *nowhere dense* iff its closure has empty interior. -/
 @[wikidata Q1991405]
 def IsNowhereDense (s : Set X) := interior (closure s) = ∅
 
@@ -278,7 +278,7 @@ lemma IsNowhereDense.image_val {Y : Set X} {s : Set Y}
     (hs : IsNowhereDense s) : IsNowhereDense (s : Set X) :=
   Topology.IsInducing.subtypeVal.isNowhereDense_image hs
 
-/-- A set is called **meagre** iff its complement is a residual (or comeagre) set. -/
+/-- A set is called *meagre* iff its complement is a residual (or comeagre) set. -/
 @[wikidata Q1747745]
 def IsMeagre (s : Set X) := sᶜ ∈ residual X
 

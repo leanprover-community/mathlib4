@@ -16,9 +16,9 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 
 public section
 
-open TopologicalSpace MeasureTheory Filter
+open MeasureTheory
 
-open scoped NNReal ENNReal Topology ComplexConjugate
+open scoped ENNReal
 
 variable {α ε ε' E F : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
   [NormedAddCommGroup E] [NormedAddCommGroup F] [ENorm ε] [ENorm ε']

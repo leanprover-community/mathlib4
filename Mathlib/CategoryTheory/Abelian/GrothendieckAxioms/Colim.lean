@@ -143,8 +143,6 @@ namespace MorphismProperty
 
 open Limits
 
-open MorphismProperty
-
 variable (J C) in
 instance isStableUnderColimitsOfShape_monomorphisms
     [HasColimitsOfShape J C] [(colim : (J ⥤ C) ⥤ C).PreservesMonomorphisms] :

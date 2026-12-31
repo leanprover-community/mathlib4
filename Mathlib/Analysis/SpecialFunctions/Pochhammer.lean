@@ -23,9 +23,9 @@ This file proves analysis theorems for Pochhammer polynomials.
 * `ConvexOn.descPochhammer_eval` is the proof that the descending Pochhammer polynomial
   `descPochhammer ℝ n` is convex on `[n-1, ∞)`.
 
-* `descPochhammer_eval_le_sum_descFactorial` is a special case of **Jensen's inequality**
+* `descPochhammer_eval_le_sum_descFactorial` is a special case of *Jensen's inequality*
   for `Nat.descFactorial`.
-* `descPochhammer_eval_div_factorial_le_sum_choose` is a special case of **Jensen's inequality**
+* `descPochhammer_eval_div_factorial_le_sum_choose` is a special case of *Jensen's inequality*
   for `Nat.choose`.
 -/
 
@@ -89,7 +89,7 @@ private lemma convexOn_piecewise_Ici_descPochhammer_eval_zero (hn : n ≠ 0) :
     (monotoneOn_descPochhammer_eval n) antitoneOn_const
   simpa [← Nat.cast_pred hn] using descPochhammer_eval_natCast_of_lt (Nat.sub_one_lt_of_lt hn)
 
-/-- Special case of **Jensen's inequality** for `Nat.descFactorial`. -/
+/-- Special case of *Jensen's inequality* for `Nat.descFactorial`. -/
 theorem descPochhammer_eval_le_sum_descFactorial
     {ι : Type*} {t : Finset ι} (p : ι → ℕ) (w : ι → ℝ)
     (h₀ : ∀ i ∈ t, 0 ≤ w i) (h₁ : ∑ i ∈ t, w i = 1) (h_avg : n - 1 ≤ ∑ i ∈ t, w i * p i) :
@@ -103,7 +103,7 @@ theorem descPochhammer_eval_le_sum_descFactorial
       piecewise_Ici_descPochhammer_eval_zero_eq_descFactorial] using h_jensen
   exact ConvexOn.map_sum_le (convexOn_piecewise_Ici_descPochhammer_eval_zero hn) h₀ h₁ (by simp)
 
-/-- Special case of **Jensen's inequality** for `Nat.choose`. -/
+/-- Special case of *Jensen's inequality* for `Nat.choose`. -/
 theorem descPochhammer_eval_div_factorial_le_sum_choose
     {ι : Type*} {t : Finset ι} (p : ι → ℕ) (w : ι → ℝ)
     (h₀ : ∀ i ∈ t, 0 ≤ w i) (h₁ : ∑ i ∈ t, w i = 1) (h_avg : n - 1 ≤ ∑ i ∈ t, w i * p i) :

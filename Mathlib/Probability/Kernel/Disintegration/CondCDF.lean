@@ -39,9 +39,9 @@ easily. Here we apply that construction to the case `Î² = Unit` and then drop `Î
 
 @[expose] public section
 
-open MeasureTheory Set Filter TopologicalSpace
+open Set Filter
 
-open scoped NNReal ENNReal MeasureTheory Topology
+open scoped ENNReal Topology
 
 namespace MeasureTheory.Measure
 

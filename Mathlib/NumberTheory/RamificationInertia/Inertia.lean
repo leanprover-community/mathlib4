@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.RamificationInertia.Inertia
 
 Given `P : Ideal S` lying over `p : Ideal R` for the ring extension `f : R →+* S`
 (assuming `P` and `p` are prime or maximal where needed),
-the **inertia degree** `Ideal.inertiaDeg' p P` is the degree of the field extension
+the *inertia degree* `Ideal.inertiaDeg' p P` is the degree of the field extension
 `(S / P) : (R / p)`.
 
 ## Implementation notes
@@ -231,8 +231,6 @@ theorem inertiaDeg'_algebra_tower (p : Ideal R) (P : Ideal S) (I : Ideal T) [p.I
   have h₂ := I.over_def P
   have h₃ := (LiesOver.trans I P p).over
   simp only [inertiaDeg', dite_eq_left h₁.symm, dite_eq_left h₂.symm, dite_eq_left h₃.symm]
-  let : Algebra (R ⧸ p) (S ⧸ P) := Ideal.Quotient.algebraQuotientOfLEComap h₁.le
-  let : Algebra (S ⧸ P) (T ⧸ I) := Ideal.Quotient.algebraQuotientOfLEComap h₂.le
   let : Algebra (R ⧸ p) (T ⧸ I) := Ideal.Quotient.algebraQuotientOfLEComap h₃.le
   let : IsScalarTower (R ⧸ p) (S ⧸ P) (T ⧸ I) := IsScalarTower.of_algebraMap_eq <| by
     rintro ⟨x⟩; exact congr_arg _ (IsScalarTower.algebraMap_apply R S T x)

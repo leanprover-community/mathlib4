@@ -50,7 +50,7 @@ public register_option linter.longDeclaration.maxLines : Nat := {
 
 namespace Mathlib.Linter.LongDeclaration
 
-open Lean Elab Command
+open Lean
 
 /-- Add every source line touched by the half-open range `range` to `lines`. -/
 def addRangeLines (fileMap : FileMap) (range : Syntax.Range)

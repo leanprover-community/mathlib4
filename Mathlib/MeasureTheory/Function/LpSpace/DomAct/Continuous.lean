@@ -37,7 +37,6 @@ measure theory, group action, domain action, continuous action, Lp space
 public section
 
 open scoped ENNReal
-open DomMulAct
 
 namespace MeasureTheory
 

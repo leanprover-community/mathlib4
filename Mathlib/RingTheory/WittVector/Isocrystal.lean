@@ -67,7 +67,7 @@ variable (k : Type*) [CommRing k]
 /-- The fraction ring of the space of `p`-Witt vectors on `k` -/
 scoped[Isocrystal] notation "K(" p ", " k ")" => FractionRing (WittVector p k)
 
-open Isocrystal
+open scoped Isocrystal
 
 section PerfectRing
 
@@ -146,8 +146,6 @@ notation:50 M " →ᶠⁱ[" p ", " k "] " M₂ => WittVector.IsocrystalHom p k M
 notation:50 M " ≃ᶠⁱ[" p ", " k "] " M₂ => WittVector.IsocrystalEquiv p k M M₂
 
 end PerfectRing
-
-open scoped Isocrystal
 
 /-! ### Classification of isocrystals in dimension 1 -/
 

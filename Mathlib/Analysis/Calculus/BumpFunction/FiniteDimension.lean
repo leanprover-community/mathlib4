@@ -32,8 +32,7 @@ lying between the indicator functions of two nested intervals.
 
 noncomputable section
 
-open Set Metric TopologicalSpace Function MeasureTheory Module
-  ContinuousLinearMap Filter MeasureTheory.Measure Bornology
+open Set Metric Function MeasureTheory Module ContinuousLinearMap MeasureTheory.Measure Bornology
 
 open scoped Pointwise Topology NNReal Convolution ContDiff
 
@@ -103,7 +102,7 @@ theorem IsOpen.exists_contDiff_support_eq {n : ℕ∞} {s : Set E} (hs : IsOpen 
         simp only [g, hf.2.2.2.2, mem_support, Ne, one_ne_zero, not_false_iff]
       exact mem_iUnion_of_mem _ this
     simp_rw [← this]
-    apply isOpen_iUnion_countable
+    apply exists_countable_biUnion_eq_iUnion_of_isOpen
     rintro ⟨f, hf⟩
     exact hf.2.2.1.continuous.isOpen_support
   obtain ⟨g0, hg⟩ : ∃ g0 : ℕ → ι, T = range g0 := by
@@ -118,7 +117,7 @@ theorem IsOpen.exists_contDiff_support_eq {n : ℕ∞} {s : Set E} (hs : IsOpen 
     rw [← hT] at hx
     obtain ⟨i, iT, hi⟩ : ∃ i ∈ T, x ∈ support (i : E → ℝ) := by
       simpa only [mem_iUnion, exists_prop] using! hx
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
     without the `obtain` on the next line. It is not yet clear whether this is due to defeq
     abuse in Mathlib or a problem in the new canonicalizer; a minimization would help. -/
@@ -292,10 +291,8 @@ theorem w_def (D : ℝ) :
 
 theorem w_nonneg (D : ℝ) (x : E) : 0 ≤ w D x := by
   apply mul_nonneg _ (u_nonneg _)
-  apply inv_nonneg.2
-  apply mul_nonneg (u_int_pos E).le
-  norm_cast
-  apply pow_nonneg (abs_nonneg D)
+  rw [inv_nonneg]
+  positivity [(u_int_pos E).le]
 
 theorem w_mul_φ_nonneg (D : ℝ) (x y : E) : 0 ≤ w D y * φ (x - y) :=
   mul_nonneg (w_nonneg D y) (indicator_nonneg (by simp only [zero_le_one, imp_true_iff]) _)

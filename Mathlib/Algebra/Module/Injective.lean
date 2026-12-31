@@ -398,7 +398,7 @@ theorem extension_property_addMonoidHom (h : Module.Baer ℤ Q)
   have ⟨g', hg'⟩ := h.extension_property f.toIntLinearMap hf g.toIntLinearMap
   ⟨g', congr($(hg').toAddMonoidHom)⟩
 
-/-- **Baer's criterion** for injective module : a Baer module is an injective module, i.e. if every
+/-- *Baer's criterion* for injective module : a Baer module is an injective module, i.e. if every
 linear map from an ideal can be extended, then the module is injective. -/
 protected theorem injective (h : Module.Baer R Q) : Module.Injective R Q where
   out X Y _ _ _ _ i hi f := by

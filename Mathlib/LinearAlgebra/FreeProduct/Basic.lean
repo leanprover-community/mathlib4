@@ -48,7 +48,6 @@ general `R`-algebras.
 universe u v w w'
 
 namespace DirectSum
-open scoped DirectSum
 
 /-- A variant of `DirectSum.induction_on` that uses `DirectSum.lof` instead of `.of` -/
 theorem induction_lon {R : Type*} [Semiring R] {ι : Type*} [DecidableEq ι]
@@ -64,7 +63,7 @@ theorem induction_lon {R : Type*} [Semiring R] {ι : Type*} [DecidableEq ι]
 
 end DirectSum
 
-open TensorAlgebra DirectSum TensorPower
+open TensorAlgebra DirectSum
 
 variable {I : Type u} [DecidableEq I] {i : I} -- The type of the indexing set
   (R : Type v) [CommSemiring R] -- The commutative semiring `R`
@@ -130,8 +129,6 @@ noncomputable def asPowersEquiv : asPowers R A ≃ₐ[R] FreeProduct R A :=
       ext i x
       simp [Function.onFun])
   |>.symm
-
-open Function
 
 local infixr:60 " ∘ₐ " => AlgHom.comp
 

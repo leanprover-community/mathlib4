@@ -52,11 +52,10 @@ universe u v w x
 
 noncomputable section
 
-open Asymptotics Filter Module Metric Module NNReal Set TopologicalSpace Topology
+open Filter Metric Module Set Topology
+open scoped Asymptotics NNReal
 
 namespace LinearIsometry
-
-open LinearMap
 
 variable {F E₁ : Type*} [SeminormedAddCommGroup F] [NormedAddCommGroup E₁]
 variable {R₁ : Type*} [Field R₁] [Module R₁ E₁] [Module R₁ F] [FiniteDimensional R₁ E₁]
@@ -441,14 +440,14 @@ theorem exists_seq_norm_le_one_le_norm_sub (h : ¬FiniteDimensional 𝕜 E) :
 
 variable (𝕜)
 
-/-- **Riesz's theorem**: if a closed ball with center zero of positive radius is compact in a vector
+/-- *Riesz's theorem*: if a closed ball with center zero of positive radius is compact in a vector
 space, then the space is finite-dimensional. -/
 theorem FiniteDimensional.of_isCompact_closedBall₀ {V : Type*} [NormedAddCommGroup V] [Module 𝕜 V]
     [ContinuousSMul 𝕜 V] {r : ℝ} (rpos : 0 < r) (h : IsCompact (Metric.closedBall (0 : V) r)) :
     FiniteDimensional 𝕜 V :=
   .of_totallyBounded_nhds_zero 𝕜 (Metric.closedBall_mem_nhds 0 rpos) h.totallyBounded
 
-/-- **Riesz's theorem**: if a closed ball of positive radius is compact in a vector space, then the
+/-- *Riesz's theorem*: if a closed ball of positive radius is compact in a vector space, then the
 space is finite-dimensional. -/
 theorem FiniteDimensional.of_isCompact_closedBall {V : Type*} [NormedAddCommGroup V] [Module 𝕜 V]
     [ContinuousSMul 𝕜 V] {r : ℝ} (rpos : 0 < r) {c : V} (h : IsCompact (Metric.closedBall c r)) :
@@ -478,8 +477,6 @@ lemma ProperSpace.of_locallyCompact_module (V : Type*) [AddCommGroup V] [Topolog
   .of_locallyCompactSpace 𝕜
 
 end Riesz
-
-open ContinuousLinearMap
 
 /-- A family of continuous linear maps is continuous within `s` at `x` iff all its applications
 are. -/

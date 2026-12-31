@@ -19,7 +19,8 @@ public section
 
 variable {X : Type*} [LinearOrder X] [TopologicalSpace X] {a b : X} {s : Set X}
 
-open Filter Order Set
+open Order Set
+open scoped Filter
 
 open scoped Topology
 
