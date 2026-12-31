@@ -96,7 +96,7 @@ lemma finiteRingKrullDim_iff_ne_bot_and_top :
 
 variable (R) in
 lemma FiniteRingKrullDim.ringKrullDim_eq_nat [FiniteRingKrullDim R] : ∃ n : ℕ, ringKrullDim R = n :=
-  ENat.WithBot.eq_natCast_of_ne_bot_of_ne_top ringKrullDim_ne_bot ringKrullDim_ne_top
+  ENat.WithBot.exists_eq_natCast_of_ne_bot_of_ne_top ringKrullDim_ne_bot ringKrullDim_ne_top
 
 lemma Nontrivial.of_finiteRingKrullDim [FiniteRingKrullDim R] : Nontrivial R := by
   rw [← PrimeSpectrum.nonempty_iff_nontrivial]
