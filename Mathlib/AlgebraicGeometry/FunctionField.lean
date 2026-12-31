@@ -136,8 +136,9 @@ theorem IsAffineOpen.primeIdealOf_genericPoint {X : Scheme} [IsIntegral X] {U : 
           ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using h)⟩ =
       genericPoint (Spec Γ(X, U)) := by
   delta IsAffineOpen.primeIdealOf
-  simp_rw [← genericPoint_eq_of_isOpenImmersion U.ι, Scheme.Opens.ι_apply, Subtype.coe_eta,
-    genericPoint_eq_of_isOpenImmersion]
+  rw [← genericPoint_eq_of_isOpenImmersion hU.isoSpec.hom]
+  congr 1
+  exact Subtype.ext (genericPoint_eq_of_isOpenImmersion U.ι).symm
 
 theorem functionField_isFractionRing_of_isAffineOpen [IsIntegral X] (U : X.Opens)
     (hU : IsAffineOpen U) [Nonempty U] :
