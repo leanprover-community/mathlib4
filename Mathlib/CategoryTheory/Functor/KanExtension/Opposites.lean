@@ -51,7 +51,7 @@ protected def LeftExtension.unop (E : L.op.LeftExtension F.op) : L.RightExtensio
 variable (L F) in
 /-- Left extensions of `F` along `L` are contravariantly equivalent to right extensions of `F.op`
 along `L.op`. -/
-@[simps]
+@[implicit_reducible, simps]
 def LeftExtension.opEquivalence : (L.LeftExtension F)ᵒᵖ ≌ L.op.RightExtension F.op where
   functor.obj E := E.unop.op
   functor.map f := CostructuredArrow.homMk (NatTrans.op f.unop.right) (by
