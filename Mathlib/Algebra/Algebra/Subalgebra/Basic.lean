@@ -964,7 +964,7 @@ centers. -/
 def _root_.AlgEquiv.toCenter (e : A ≃ₐ[R] B) :
     Center A ≃ₐ[R] Center B where
   toRingEquiv := e.toRingEquiv.toCenter
-  commutes' := by simp
+  map_smul' := by simp
 
 variable (R A) in
 /-- The inclusion of `Center R` into `R` as a `R`-algebra homomorphism. -/
@@ -991,7 +991,7 @@ instance : Algebra R (Center Aᵐᵒᵖ) where
 @[simps!]
 def _root_.Center.toMulOppositeAlgEquiv : Center A ≃ₐ[R] Center Aᵐᵒᵖ where
   toRingEquiv := Center.toMulOppositeRingEquiv
-  commutes' _ := rfl
+  map_smul' _ := rfl
 
 end Center
 
