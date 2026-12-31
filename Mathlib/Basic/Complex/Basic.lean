@@ -448,7 +448,7 @@ lemma im_zsmul (n : ℤ) (z : ℂ) : (n • z).im = n • z.im := smul_im ..
 
 /-! ## Complex conjugation -/
 
-/-- This defines the complex conjugate as the `star` operation. It
+/-- This defines the complex conjugate as the `star` operation of the `StarRing ℂ`. It
 is recommended to use the ring endomorphism version `starRingEnd`, available under the
 notation `conj` in the scope `ComplexConjugate`. -/
 instance : Star ℂ where

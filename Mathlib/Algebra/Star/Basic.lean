@@ -227,14 +227,11 @@ theorem star_div [CommGroup R] [Star R] [InvolutiveStar R] [StarMul R] (x y : R)
     star (x / y) = star x / star y :=
   map_div (starMulAut : R ≃* R) _ _
 
-/-- Any type admits the trivial star operation.
-
-See {library_note}`reducible non-instances`.
--/
+/-- Any type admits the trivial star operation. -/
 abbrev starOfComm {R : Type*} : Star R where
   star x := x
 
-/-- Any commutative magma is a \*-magma with the trivial \*-structure. -/
+/-- Any commutative monoid admits the trivial \*-structure. -/
 lemma starMulOfComm {R : Type*} [CommMagma R] : letI : Star R := starOfComm; StarMul R :=
   letI : Star R := starOfComm
   ⟨mul_comm⟩

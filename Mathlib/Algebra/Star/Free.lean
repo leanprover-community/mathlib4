@@ -49,10 +49,10 @@ namespace FreeAlgebra
 
 variable {R : Type*} [CommSemiring R] {X : Type*}
 
-/-- The star operation formed by reversing the elements of products -/
 instance : Star (FreeAlgebra R X) where
   star := MulOpposite.unop ∘ lift R (MulOpposite.op ∘ ι R)
 
+/-- The star ring formed by reversing the elements of products -/
 instance : StarRing (FreeAlgebra R X) where
   star_involutive x := by
     simp only [star, Function.comp_apply]
