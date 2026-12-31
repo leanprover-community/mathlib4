@@ -107,7 +107,7 @@ instance booleanAlgebra [DecidableEq α] : BooleanAlgebra (Finset α) :=
 section BooleanAlgebra
 variable [DecidableEq α] {a : α}
 
-open symmDiff
+open scoped symmDiff
 
 theorem sdiff_eq_inter_compl (s t : Finset α) : s \ t = s ∩ tᶜ :=
   sdiff_eq

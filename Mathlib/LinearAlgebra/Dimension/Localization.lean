@@ -28,7 +28,8 @@ import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 
 public section
 
-open Cardinal Module nonZeroDivisors
+open Cardinal Module
+open scoped nonZeroDivisors
 
 section CommRing
 
@@ -192,7 +193,7 @@ instance IsDomain.hasRankNullity [IsDomain R] : HasRankNullity.{w} R where
 
 namespace IsBaseChange
 
-open Cardinal TensorProduct
+open TensorProduct
 
 section
 
@@ -233,7 +234,7 @@ theorem rank_eq_of_le_nonZeroDivisors {P : Type uM} [AddCommGroup P] [Module R P
 
 end
 
-variable {p} {T : Type uT} [CommRing T] [NoZeroDivisors T] [Algebra R T] [FaithfulSMul R T]
+variable {T : Type uT} [CommRing T] [NoZeroDivisors T] [Algebra R T] [FaithfulSMul R T]
   {P : Type uP} [AddCommGroup P] [Module R P] [Module T P] [IsScalarTower R T P]
   {g : M →ₗ[R] P} (bc : IsBaseChange T g)
 
@@ -291,8 +292,8 @@ lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R�
   suffices ∀ (g : ℕ → R) (x), (∑ i ∈ Finset.range n, g i • (r * s ^ (i + x))) = 0 →
       ∀ i < n, g i = 0 by
     refine Fintype.linearIndependent_iff.mpr fun g hg i ↦ ?_
-    simpa only [dite_eq_left i.prop] using this (fun i ↦ if h : i < n then g ⟨i, h⟩ else 0) 0
-      (by simp [← Fin.sum_univ_eq_sum_range, ← hg]) i i.prop
+    simpa only [dite_eq_left i.isLt] using this (fun i ↦ if h : i < n then g ⟨i, h⟩ else 0) 0
+      (by simp [← Fin.sum_univ_eq_sum_range, ← hg]) i i.isLt
   intro g x hg i hin
   induction n generalizing g x i with
   | zero => contradiction

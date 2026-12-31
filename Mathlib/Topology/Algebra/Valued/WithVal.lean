@@ -638,7 +638,7 @@ end Valuation
 
 namespace NumberField.RingOfIntegers
 
-variable {K : Type*} [Field K] [NumberField K] (v : Valuation K Γ₀)
+variable {K : Type*} [Field K] (v : Valuation K Γ₀)
 
 instance : CoeHead (𝓞 (WithVal v)) (WithVal v) where
   coe x := RingOfIntegers.val x

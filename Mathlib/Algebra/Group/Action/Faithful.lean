@@ -31,7 +31,7 @@ public section
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
+open Function (Injective)
 
 variable {M G α : Type*}
 

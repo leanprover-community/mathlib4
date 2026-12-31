@@ -48,7 +48,7 @@ to take its limit, which shall be the intermediate object in the
 lemma `cm5a_cof`.
 -/
 
-open CategoryTheory Limits Opposite Abelian HomologicalComplex Pretriangulated
+open CategoryTheory Limits Opposite Abelian HomologicalComplex
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -218,8 +218,6 @@ a factorisation of `f` as `ι f n ≫ π f n = f` where
 in degrees `≤ n`, `π f n` is a degreewise epimorphism with an injective kernel
 which also induces isomorphisms in degrees `≤ n`.
 -/
-
-open HomComplex
 
 variable [EnoughInjectives C] (n : ℤ)
 
@@ -647,7 +645,7 @@ public lemma cm5a (n : ℤ) [K.IsStrictlyGE (n + 1)] [L.IsStrictlyGE n] :
   exact ⟨K', inferInstance, ι, π ≫ p, inferInstance, inferInstance,
     MorphismProperty.comp_mem _ _ _ hπ hp, by simp⟩
 
-open ZeroObject
+open scoped ZeroObject
 
 variable (K)
 

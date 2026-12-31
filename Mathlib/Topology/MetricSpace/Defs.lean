@@ -45,12 +45,11 @@ metric, pseudometric space, dist
 assert_not_exists Finset.sum
 
 open Set Filter Bornology
-open scoped NNReal Uniformity
+open scoped Uniformity
 
 universe u v w
 
-variable {X : Type u} {β : Type v} {Z : Type*}
-variable [PseudoMetricSpace X]
+variable {Z : Type*}
 
 /--
 A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying

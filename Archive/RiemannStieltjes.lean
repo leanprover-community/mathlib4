@@ -122,7 +122,7 @@ section increment
 
 namespace BoxAdditiveMap
 
-open Function Set Box Prepartition Finset
+open Box
 
 /-! ## The increment of a function on `ℝ` as a box-additive map -/
 

@@ -320,7 +320,6 @@ open Algebra
 
 variable {R : Type u} {A : Type v} {B : Type w}
 variable [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
-variable (S : Subalgebra R A)
 
 /-- The top subalgebra is isomorphic to the algebra.
 
@@ -354,7 +353,7 @@ instance : Unique (Subalgebra R R) :=
 
 section Center
 
-variable (R A)
+variable (R)
 
 @[simp]
 theorem center_eq_top (A : Type*) [CommSemiring A] [Algebra R A] : center R A = ⊤ :=
@@ -471,9 +470,9 @@ section Adjoin
 
 universe uR uS uA uB
 
-open Submodule Subsemiring
+open Submodule
 
-variable {R : Type uR} {S : Type uS} {A : Type uA} {B : Type uB}
+variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 namespace Algebra
 
@@ -511,12 +510,10 @@ where
       return x :: xs
     failure
 
-open Algebra
-
 section Semiring
 
-variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
-variable [Algebra R S] [Algebra R A] [Algebra S A] [Algebra R B] [IsScalarTower R S A]
+variable [CommSemiring R] [Semiring A] [Semiring B]
+variable [Algebra R A] [Algebra R B]
 variable {s t : Set A}
 
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
@@ -825,7 +822,7 @@ end CommSemiring
 section Ring
 
 variable [CommRing R] [Ring A]
-variable [Algebra R A] {s : Set A}
+variable [Algebra R A]
 
 @[simp]
 theorem adjoin_singleton_intCast (n : ℤ) : R[n : A] = ⊥ := by
@@ -855,13 +852,20 @@ namespace AlgHom
 
 variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-theorem map_adjoin (φ : A →ₐ[R] B) (s : Set A) : (adjoin R s).map φ = adjoin R (φ '' s) :=
+theorem _root_.Algebra.map_adjoin (φ : A →ₐ[R] B) (s : Set A) :
+    (adjoin R s).map φ = adjoin R (φ '' s) :=
   (adjoin_image _ _ _).symm
 
+@[deprecated (since := "2026-12-27")]
+alias map_adjoin := Algebra.map_adjoin
+
 @[simp]
-theorem map_adjoin_singleton (e : A →ₐ[R] B) (x : A) :
+theorem _root_.Algebra.map_adjoin_singleton (e : A →ₐ[R] B) (x : A) :
     (R[x]).map e = R[e x] := by
-  rw [map_adjoin, Set.image_singleton]
+  rw [Algebra.map_adjoin, Set.image_singleton]
+
+@[deprecated (since := "2026-12-27")]
+alias map_adjoin_singleton := Algebra.map_adjoin_singleton
 
 theorem adjoin_le_equalizer (φ₁ φ₂ : A →ₐ[R] B) {s : Set A} (h : s.EqOn φ₁ φ₂) :
     adjoin R s ≤ equalizer φ₁ φ₂ :=
@@ -945,7 +949,7 @@ theorem Subalgebra.adjoin_eq_span_of_eq_span {S : Set K} (h : toSubmodule L = sp
 end
 
 section CommSemiring
-variable (R) [CommSemiring R] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
+variable (R) [CommSemiring R] [Ring A] [Algebra R A]
 
 lemma NonUnitalAlgebra.adjoin_le_algebra_adjoin (s : Set A) :
     adjoin R s ≤ (Algebra.adjoin R s).toNonUnitalSubalgebra := adjoin_le Algebra.subset_adjoin
@@ -991,7 +995,7 @@ theorem comap_map_eq (f : A →ₐ[R] B) (S : Subalgebra R A) :
     rw [← Algebra.adjoin_eq S, ← Algebra.adjoin_union, ← add_sub_cancel y x]
     exact Subalgebra.add_mem _
       (Algebra.subset_adjoin <| Or.inl hy) (Algebra.subset_adjoin <| Or.inr hxy)
-  · rw [← map_le, Algebra.map_sup, f.map_adjoin]
+  · rw [← map_le, Algebra.map_sup, map_adjoin]
     apply le_of_eq
     rw [sup_eq_left, Algebra.adjoin_le_iff]
     exact (Set.image_preimage_subset f {0}).trans (Set.singleton_subset_iff.2 (S.map f).zero_mem)

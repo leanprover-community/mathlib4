@@ -51,7 +51,7 @@ This file defines the group law on nonsingular points in affine coordinates.
 
 ## References
 
-* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 * {url}`https://drops.dagstuhl.de/storage/00lipics/lipics-vol268-itp2023/LIPIcs.ITP.2023.6/LIPIcs.ITP.2023.6.pdf`
 
 ## Tags
@@ -76,8 +76,8 @@ universe r s u v w
 
 namespace WeierstrassCurve
 
-variable {R : Type r} {S : Type s} {A F : Type u} {B K : Type v} {L : Type w} [CommRing R]
-  [CommRing S] [CommRing A] [CommRing B] [Field F] [Field K] [Field L] {W' : Affine R}
+variable {R : Type r} {S : Type s} {F : Type u} {K : Type v} {L : Type w} [CommRing R]
+  [CommRing S] [Field F] [Field K] [Field L] {W' : Affine R}
   {W : Affine F}
 
 namespace Affine

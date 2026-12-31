@@ -42,8 +42,8 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 ## References
 
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_],
-  Chapter III, Section 4.
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
+  Chapter III, Section 4
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1
 * {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
 * {url}`https://stacks.math.columbia.edu/tag/00ZB` (sheaves on a topology)
 -/
@@ -54,14 +54,14 @@ universe w w' v u
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite Category Limits Sieve
 
 namespace Presieve
 
 variable {C : Type u} [Category.{v} C]
 variable {P : Cᵒᵖ ⥤ Type w}
 variable {X : C}
-variable (J J₂ : GrothendieckTopology C)
+variable (J : GrothendieckTopology C)
 
 /-- A presheaf is separated for a topology if it is separated for every sieve in the topology. -/
 def IsSeparated (P : Cᵒᵖ ⥤ Type w) : Prop :=

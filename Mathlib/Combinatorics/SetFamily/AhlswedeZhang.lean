@@ -48,7 +48,7 @@ inequality since for an antichain `𝒜` and every `A ∈ 𝒜` we have
 section
 variable (α : Type*) [Fintype α] [Nonempty α] {m n : ℕ}
 
-open Finset Fintype Nat
+open Finset Nat
 
 private lemma binomial_sum_eq (h : n < m) :
     ∑ i ∈ range (n + 1), (n.choose i * (m - n) / ((m - i) * m.choose i) : ℚ) = 1 := by

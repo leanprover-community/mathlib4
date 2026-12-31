@@ -19,8 +19,6 @@ The main result is `RingHom.finitePresentation_isLocal`.
 
 public section
 
-open scoped Pointwise TensorProduct
-
 namespace RingHom
 
 /-- Being finitely-presented is stable under composition. -/

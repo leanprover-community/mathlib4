@@ -31,7 +31,7 @@ All but finitely many of the cells are required to hold the blank symbol `defaul
 
 assert_not_exists MonoidWithZero
 
-open Function (iterate_succ iterate_succ_apply iterate_zero_apply)
+open Function (iterate_succ)
 
 namespace Turing
 

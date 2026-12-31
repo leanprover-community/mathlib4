@@ -208,7 +208,7 @@ instance : DistribMulAction rl.weylGroup (M × N) where
 
 lemma flip_weyl :
     rl.flip.weylGroup = rl.weylGroup.map (MulEquiv.prodComm.toMonoidHom) := by
-  simp [weylGroup, MonoidHom.map_closure, ← image_univ, ← image_comp, prod_def]
+  simp [weylGroup, Subgroup.map_closure, ← image_univ, ← image_comp, prod_def]
 
 @[simp] lemma mem_flip_weyl {w : (N ≃ₗ[R] N) × (M ≃ₗ[R] M)} :
     w ∈ rl.flip.weylGroup ↔ (w.2, w.1) ∈ rl.weylGroup := by
@@ -626,7 +626,7 @@ end CartanMatrix
 
 namespace Matrix.IsFiniteCartan
 
-variable {n R M N} {A : Matrix n n ℤ} (hA : A.IsFiniteCartan)
+variable {n R} {A : Matrix n n ℤ} (hA : A.IsFiniteCartan)
 
 /-- If a Cartan matrix is invertible in `R` then it has a canonical realisation. -/
 def toRealisation (hAI : Invertible <| A.map (Int.cast : ℤ → R)) :

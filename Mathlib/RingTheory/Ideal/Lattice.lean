@@ -24,15 +24,11 @@ universe u v w
 
 variable {α : Type u}
 
-open Set
-
-open scoped Pointwise
-
 section Semiring
 
 namespace Ideal
 
-variable [Semiring α] (I : Ideal α) {a : α}
+variable [Semiring α] (I : Ideal α)
 
 instance (priority := low) : IsTwoSided (⊥ : Ideal α) :=
   ⟨fun _ h ↦ by rw [h, zero_mul]; exact zero_mem _⟩

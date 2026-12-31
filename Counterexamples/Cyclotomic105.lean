@@ -18,7 +18,6 @@ theorem `not_forall_coeff_cyclotomic_neg_one_zero_one`. We prove this with the c
 
 @[expose] public section
 
-open Nat (properDivisors)
 open Finset
 
 namespace Counterexample

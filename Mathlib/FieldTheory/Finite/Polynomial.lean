@@ -48,7 +48,7 @@ namespace MvPolynomial
 
 noncomputable section
 
-open LinearMap Submodule
+open Submodule
 
 variable {K : Type*} {σ : Type*}
 

@@ -40,8 +40,6 @@ variable {R}
 
 namespace HopfAlgCat
 
-open HopfAlgebra
-
 instance : CoeSort (HopfAlgCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩
 
@@ -156,8 +154,6 @@ def toHopfAlgIso (e : X ≃ₐc[R] Y) : HopfAlgCat.of R X ≅ HopfAlgCat.of R Y 
 end BialgEquiv
 
 namespace CategoryTheory.Iso
-
-open HopfAlgebra
 
 variable {X Y Z : HopfAlgCat.{v} R}
 

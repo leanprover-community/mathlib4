@@ -441,7 +441,7 @@ instance addMonoidWithOne : AddMonoidWithOne (WithTop α) where
 @[to_dual (attr := simp) bot_lt_natCast]
 lemma natCast_lt_top [LT α] (n : ℕ) : (n : WithTop α) < ⊤ := coe_lt_top _
 
-@[to_dual (attr := simp)] lemma coe_ofNat (n : ℕ) [n.AtLeastTwo] :
+@[to_dual (attr := simp, norm_cast)] lemma coe_ofNat (n : ℕ) [n.AtLeastTwo] :
     ((ofNat(n) : α) : WithTop α) = ofNat(n) := rfl
 @[to_dual (attr := simp)] lemma coe_eq_ofNat (n : ℕ) [n.AtLeastTwo] (m : α) :
     (m : WithTop α) = ofNat(n) ↔ m = ofNat(n) :=

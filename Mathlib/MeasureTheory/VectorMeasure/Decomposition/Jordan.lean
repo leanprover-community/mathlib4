@@ -46,7 +46,7 @@ Jordan decomposition theorem
 
 noncomputable section
 
-open scoped MeasureTheory ENNReal NNReal
+open scoped ENNReal NNReal
 
 variable {α : Type*} [MeasurableSpace α]
 
@@ -188,7 +188,7 @@ end JordanDecomposition
 
 namespace SignedMeasure
 
-open JordanDecomposition Measure Set VectorMeasure
+open Measure Set VectorMeasure
 
 variable {s : SignedMeasure α}
 
@@ -330,7 +330,7 @@ end SignedMeasure
 
 namespace JordanDecomposition
 
-open Measure VectorMeasure SignedMeasure Function
+open Measure SignedMeasure Function
 
 private theorem eq_of_posPart_eq_posPart {j₁ j₂ : JordanDecomposition α}
     (hj : j₁.posPart = j₂.posPart) (hj' : j₁.toSignedMeasure = j₂.toSignedMeasure) : j₁ = j₂ := by

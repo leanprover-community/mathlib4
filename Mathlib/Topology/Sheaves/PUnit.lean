@@ -19,7 +19,7 @@ namespace TopCat.Presheaf
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits TopCat Opposite
+open CategoryTheory CategoryTheory.Limits Opposite
 
 variable {C : Type u} [Category.{v} C]
 

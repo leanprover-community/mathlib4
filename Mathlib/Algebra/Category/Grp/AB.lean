@@ -64,7 +64,7 @@ noncomputable instance : AB5 (AddCommGrpCat.{u}) where
 
 section UnivLE
 
-variable [UnivLE.{u, v}] [UnivLE.{u, w}] [UnivLE.{v, w}]
+variable [UnivLE.{u, w}] [UnivLE.{v, w}]
 
 instance Ab.hasFilteredColimitsOfSize : HasFilteredColimitsOfSize.{u, v} Ab.{w} :=
   hasFilteredColimitsOfSize_of_univLE.{u, v, w}

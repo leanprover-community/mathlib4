@@ -65,7 +65,8 @@ open scoped Finset
 
 open NormedField Set Seminorm TopologicalSpace Filter List Bornology
 
-open NNReal Pointwise Topology Uniformity
+open Topology
+open scoped NNReal Pointwise
 
 variable {R 𝕜 𝕜₂ 𝕝 𝕝₂ E F G ι ι' : Type*}
 
@@ -623,6 +624,11 @@ noncomputable abbrev IsNormableSpace.toNormedSpace :
   letI : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
   { norm_smul_le c x := (map_smul_eq_mul (IsNormableSpace.seminorm 𝕜 E) c x).le }
 
+/-- A T₀ normable space can be endowed with a norm defining the same topology. -/
+noncomputable abbrev IsNormableSpace.toNormedAddCommGroup [T0Space E] : NormedAddCommGroup E :=
+  letI : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
+  .ofSeparation fun _ hx ↦ (inseparable_zero_iff_norm.2 hx).eq
+
 instance [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsNormableSpace 𝕜 F] :
     IsNormableSpace 𝕜 (E × F) := by
   let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
@@ -923,7 +929,6 @@ section Congr
 namespace WithSeminorms
 
 variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
-variable [SeminormedRing 𝕜₂] [AddCommGroup F] [Module 𝕜₂ F]
 
 /--
 Two families of seminorms `p` and `q` on the same space generate the same topology
@@ -1063,7 +1068,6 @@ end Seminorm
 namespace WithSeminorms
 
 variable [NontriviallyNormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
-  [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   {p : SeminormFamily 𝕜 E ι}
 
 @[elab_as_elim]

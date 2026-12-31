@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Order.Disjointed
 
+import Mathlib.Data.ENat.Basic
+
 /-!
 # Constructions for measurable spaces and functions
 
@@ -24,7 +26,7 @@ This file provides several ways to construct new measurable spaces and functions
 
 assert_not_exists Filter
 
-open Set Function MeasureTheory
+open Set Function
 
 universe uι
 
@@ -43,7 +45,6 @@ theorem measurable_to_countable' [MeasurableSpace α] [Countable α] [Measurable
     (h : ∀ x, MeasurableSet (f ⁻¹' {x})) : Measurable f :=
   measurable_to_countable fun y => h (f y)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem ENat.measurable_iff {α : Type*} [MeasurableSpace α] {f : α → ℕ∞} :
     Measurable f ↔ ∀ n : ℕ, MeasurableSet (f ⁻¹' {↑n}) := by
   refine ⟨fun hf n ↦ hf <| measurableSet_singleton _, fun h ↦ measurable_to_countable' fun n ↦ ?_⟩

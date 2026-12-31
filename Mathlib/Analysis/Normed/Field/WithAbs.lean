@@ -24,7 +24,7 @@ In particular this allows us to define the completion of a field at a given abso
 
 public section
 
-open Topology
+open scoped Topology
 
 namespace WithAbs
 

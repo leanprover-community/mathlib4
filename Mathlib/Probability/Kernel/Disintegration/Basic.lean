@@ -38,8 +38,7 @@ disintegrating kernels.
 
 @[expose] public section
 
-open MeasureTheory Set Filter MeasurableSpace ProbabilityTheory
-open scoped ENNReal MeasureTheory Topology
+open MeasureTheory Set ProbabilityTheory
 
 variable {α β Ω : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mΩ : MeasurableSpace Ω}
 

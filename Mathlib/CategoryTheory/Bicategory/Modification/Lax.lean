@@ -40,15 +40,13 @@ Given two lax functors `F` and `G`, we define:
 
 namespace CategoryTheory.Lax
 
-open Category Bicategory
+open scoped Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory.{w₂, v₂} C]
   {F G : B ⥤ᴸ C}
 
 namespace LaxTrans
-
-open scoped Lax.LaxTrans
 
 variable (η θ : F ⟶ G)
 
@@ -135,8 +133,6 @@ def isoMk (app : ∀ a, η.app a ≅ θ.app a)
 end LaxTrans
 
 namespace OplaxTrans
-
-open scoped Lax.OplaxTrans
 
 variable (η θ : F ⟶ G)
 

@@ -62,7 +62,7 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset DirectedSystem CompleteLattice Monoid
 
-open Multiset Subtype Function
+open Multiset Function
 
 universe u
 
@@ -333,7 +333,7 @@ end Finset
 
 namespace List
 
-variable [DecidableEq α] {f : α → β} {s : Finset α} {t : Set β} {t' : Finset β}
+variable {f : α → β} {s : Finset α} {t : Set β} {t' : Finset β}
 
 instance [DecidablePred (· ∈ t)] : Decidable (Set.MapsTo f s t) :=
   inferInstanceAs (Decidable (∀ x ∈ s, f x ∈ t))

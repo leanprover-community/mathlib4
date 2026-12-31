@@ -32,8 +32,6 @@ public section
 
 open Module Topology RCLike
 
-open scoped ComplexConjugate
-
 variable {𝕜 E : Type*} [AddCommGroup E]
 
 theorem Module.Dual.exists_extension_of_le_seminorm_real [Module ℝ E]

@@ -135,7 +135,7 @@ lemma smul_set_stabilizer_subset (ha : a ∈ s) : a • (stabilizer G s : Set G)
 end CommGroup
 end Set
 
-variable [Group G] [Group H] [MulAction G α] {a : G}
+variable [Group G] [MulAction G α] {a : G}
 
 /-! ## Stabilizer of a subgroup -/
 
@@ -209,8 +209,6 @@ lemma mem_stabilizer_finset' {s : Finset α} : a ∈ stabilizer G s ↔ ∀ ⦃b
 end Finset
 
 /-! ## Stabilizer of a finite set -/
-
-variable {s : Set α}
 
 @[to_additive]
 lemma mem_stabilizer_set_iff_subset_smul_set {s : Set α} (hs : s.Finite) :

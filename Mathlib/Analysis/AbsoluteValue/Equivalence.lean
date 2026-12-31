@@ -155,7 +155,7 @@ section LinearOrderedField
 open Filter
 open scoped Topology
 
-variable {R S : Type*} [Field R] [Field S] [LinearOrder S] {v w : AbsoluteValue R S}
+variable {R S : Type*} [Field R] [Field S] [LinearOrder S]
   [TopologicalSpace S] [IsStrictOrderedRing S] [Archimedean S] [OrderTopology S]
   {ι : Type*} [Finite ι] {v : ι → AbsoluteValue R S} {w : AbsoluteValue R S}
   {a b : R} {i : ι}
@@ -290,7 +290,8 @@ end LinearOrderedField
 
 section Real
 
-open Real Topology
+open Real
+open scoped Topology
 
 variable {F : Type*} [Field F] {v w : AbsoluteValue F ℝ}
 

@@ -25,8 +25,8 @@ multiplying a Schwartz function by a rescaled smooth cutoff.
 
 public noncomputable section
 
-open scoped Topology ContDiff
-open Filter Metric Real Finset Function
+open scoped Topology
+open Filter
 
 namespace SchwartzMap
 

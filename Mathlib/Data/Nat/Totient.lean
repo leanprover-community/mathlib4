@@ -106,8 +106,6 @@ theorem Ico_filter_coprime_le {a : ℕ} (k n : ℕ) (a_ne_zero : a ≠ 0) :
       apply card_union_le
     _ ≤ a.totient * i + a.totient + a.totient := by grw [← mul_add_one, ih]
 
-open ZMod
-
 /-- Note this takes an explicit `Fintype ((ZMod n)ˣ)` argument to avoid trouble with instance
 diamonds. -/
 @[simp]
@@ -124,7 +122,6 @@ theorem _root_.ZMod.card_units_eq_totient (n : ℕ) [NeZero n] [Fintype (ZMod n)
 
 theorem totient_even {n : ℕ} (hn : 2 < n) : Even n.totient := by
   have : Fact (1 < n) := ⟨one_lt_two.trans hn⟩
-  have : NeZero n := NeZero.of_gt hn
   suffices 2 = orderOf (-1 : (ZMod n)ˣ) by
     rw [← ZMod.card_units_eq_totient, even_iff_two_dvd, this]
     exact orderOf_dvd_card
@@ -135,7 +132,6 @@ theorem totient_mul {m n : ℕ} (h : m.Coprime n) : φ (m * n) = φ m * φ n :=
     rcases Nat.mul_eq_zero.1 hmn0 with h | h <;>
       simp [h]
   else by
-    have : NeZero (m * n) := ⟨hmn0⟩
     have : NeZero m := ⟨left_ne_zero_of_mul hmn0⟩
     have : NeZero n := ⟨right_ne_zero_of_mul hmn0⟩
     simp only [← ZMod.card_units_eq_totient]
@@ -447,7 +443,7 @@ theorem prod_primeFactors_pow_totient_ediv_dvd (n : ℕ) :
 end Nat
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq
+open Qq
 
 /-- Extension for `Nat.totient`. -/
 @[positivity Nat.totient _]

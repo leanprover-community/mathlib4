@@ -17,7 +17,8 @@ the monotone convergence theorem that use this subtraction in their proofs.
 
 public section
 
-open Filter ENNReal
+open Filter
+open scoped ENNReal
 
 open scoped Topology
 

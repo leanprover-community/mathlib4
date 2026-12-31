@@ -50,7 +50,7 @@ open scoped Finset
 
 open Module Set
 
-open scoped Affine Pointwise
+open scoped Affine
 
 section Coordinates
 

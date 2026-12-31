@@ -31,8 +31,8 @@ a rank-one discrete valuation on `K`.
 
 namespace IsDiscreteValuationRing
 
-open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum IsDiscreteValuationRing
-  IsLocalRing MonoidWithZeroHom Multiplicative Subring Valuation
+open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum IsLocalRing MonoidWithZeroHom
+  Multiplicative Subring Valuation
 
 variable (A K : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Field K]
   [Algebra A K] [IsFractionRing A K]

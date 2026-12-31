@@ -81,8 +81,6 @@ public section
 
 assert_not_exists MulZeroClass
 
-open Function
-
 variable (α : Type*)
 
 /-- Local notation for the nonnegative elements of a type `α`. -/

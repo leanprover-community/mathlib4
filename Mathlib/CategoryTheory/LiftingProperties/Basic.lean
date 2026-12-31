@@ -34,8 +34,7 @@ namespace CategoryTheory
 
 open Category
 
-variable {C : Type*} [Category* C] {A B B' X Y Y' : C} (i : A ⟶ B) (i' : B ⟶ B') (p : X ⟶ Y)
-  (p' : Y ⟶ Y')
+variable {C : Type*} [Category* C] {A B B' X Y : C} (i : A ⟶ B) (i' : B ⟶ B') (p : X ⟶ Y)
 
 to_dual_name_hint Left Right, A Y, B X, I P
 

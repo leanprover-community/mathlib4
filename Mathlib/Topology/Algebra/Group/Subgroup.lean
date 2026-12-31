@@ -16,7 +16,7 @@ subgroups, and properly discontinuous actions by closed normal subgroups.
 
 @[expose] public section
 
-open Set Filter Function Topology Pointwise
+open Set Filter Function Topology
 
 variable {G H : Type*}
 

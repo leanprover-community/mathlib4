@@ -34,9 +34,9 @@ or partial orders.
 
 @[expose] public section
 
-open Set Filter Topology WithTop WithBot
+open Set Topology
 
-open scoped Uniformity Topology NNReal ENNReal Pointwise
+open scoped NNReal ENNReal
 
 universe u
 

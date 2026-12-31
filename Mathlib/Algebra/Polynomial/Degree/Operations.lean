@@ -22,19 +22,17 @@ public import Mathlib.Algebra.Polynomial.Degree.Defs
 
 noncomputable section
 
-open AddMonoidAlgebra Finsupp Finset
-
-open Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b c : R} {n m : ℕ}
+variable {R : Type u} {S : Type v} {a b : R} {n : ℕ}
 
 section Semiring
 
-variable [Semiring R] [Semiring S] {p q : R[X]}
+variable [Semiring R] [Semiring S] {p : R[X]}
 
 theorem supDegree_eq_degree (p : R[X]) : p.supDegree WithBot.some = p.degree :=
   max_eq_sup_coe

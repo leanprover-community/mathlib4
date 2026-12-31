@@ -34,14 +34,14 @@ This file concerns bases on dual vector spaces.
 
 @[expose] public section
 
-open Module Submodule LinearMap Function
+open Submodule LinearMap Function
 
 noncomputable section
 
 namespace Module.Basis
 
 universe u v w uR uM uK uV uι
-variable {R : Type uR} {M : Type uM} {V : Type uV} {ι : Type uι}
+variable {R : Type uR} {M : Type uM} {ι : Type uι}
 
 section CommSemiring
 
@@ -229,8 +229,6 @@ end DualBases
 
 namespace Module.DualBases
 
-open LinearMap
-
 variable {R M ι : Type*}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable {e : ι → M} {ε : ι → Dual R M}
@@ -252,8 +250,6 @@ def lc {ι} (e : ι → M) (l : ι →₀ R) : M :=
 
 theorem lc_def (e : ι → M) (l : ι →₀ R) : lc e l = Finsupp.linearCombination R e l :=
   rfl
-
-open Module
 
 variable (h : DualBases e ε)
 include h
