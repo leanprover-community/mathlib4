@@ -30,7 +30,7 @@ variable {C : Type u₁} {D : Type u₂} {H : Type u₃} [Category.{v₁} C] [Ca
 `L.op`. -/
 @[implicit_reducible, simps! left hom_app]
 protected def LeftExtension.op (E : L.LeftExtension F) : L.op.RightExtension F.op :=
-  .mk E.right.op (NatTrans.op E.hom)
+  .mk E.right.op ((opComp _ _).inv ≫ NatTrans.op E.hom)
 
 /-- The opposite of a right extension of `F` along `L` as a left extension of `F.op` along
 `L.op`. -/
