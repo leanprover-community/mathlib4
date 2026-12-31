@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Defs
 
 import Mathlib.SetTheory.Cardinal.Arithmetic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of Ultrafilters
 
@@ -21,7 +18,8 @@ We prove there are `2 ^ 2 ^ #α` ultrafilters on an infinite type `α`.
 -/
 
 variable {α : Type*}
-open Cardinal Filter Set
+open Filter Set
+open scoped Cardinal
 
 section Finite
 variable [Finite α]

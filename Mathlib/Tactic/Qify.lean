@@ -7,12 +7,8 @@ module
 
 public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Algebra.Order.Ring.Cast
-public import Mathlib.Algebra.Order.Ring.Unbundled.Rat
-public import Mathlib.Algebra.Ring.Rat
+public import Mathlib.Algebra.Order.Ring.Rat
 public import Mathlib.Data.Int.Cast.Lemmas
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # `qify` tactic
@@ -36,10 +32,7 @@ public meta section
 
 namespace Mathlib.Tactic.Qify
 
-open Lean
-open Lean.Meta
 open Lean.Parser.Tactic
-open Lean.Elab.Tactic
 
 /--
 `qify` rewrites the main goal by shifting propositions from `ℕ` or `ℤ` to `ℚ`.

@@ -11,9 +11,6 @@ public import Mathlib.Data.Set.Lattice.Image
 
 import Mathlib.Data.Fintype.Option
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of unions and intersections
 
@@ -259,14 +256,12 @@ theorem eq_finite_iUnion_of_finite_subset_iUnion {ι} {s : ι → Set α} {t : S
     rw [mem_iUnion]
     constructor
     · intro x_in
-      rcases mem_iUnion.mp (hI x_in) with ⟨i, _, ⟨hi, rfl⟩, H⟩
+      rcases mem_iUnion.mp (hI x_in) with ⟨i, -, ⟨hi, rfl⟩, H⟩
       exact ⟨⟨i, hi⟩, ⟨H, x_in⟩⟩
     · rintro ⟨i, -, H⟩
       exact H⟩
 
 /-! ### Infinite sets -/
-
-variable {s t : Set α}
 
 theorem infinite_iUnion {ι : Type*} [Infinite ι] {s : ι → Set α} (hs : Function.Injective s) :
     (⋃ i, s i).Infinite :=
@@ -438,7 +433,7 @@ protected theorem Finset.bddAbove [SemilatticeSup α] [Nonempty α] (s : Finset 
   s.finite_toSet.bddAbove
 
 section LinearOrder
-variable [LinearOrder α] {s : Set α}
+variable [LinearOrder α]
 
 lemma Set.finite_sdiff_iUnion_Ioo (s : Set α) : (s \ ⋃ (x ∈ s) (y ∈ s), Ioo x y).Finite :=
   Set.finite_of_forall_not_lt_lt fun _x hx _y hy _z hz hxy hyz => hy.2 <| mem_iUnion₂_of_mem hx.1 <|

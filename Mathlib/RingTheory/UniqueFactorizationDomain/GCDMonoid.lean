@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.GCDMonoid.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Building GCD out of unique factorization
 
@@ -20,8 +17,6 @@ set_option doc.verso.suggestions false
 -/
 
 @[expose] public section
-
-variable {α : Type*}
 
 local infixl:50 " ~ᵤ " => Associated
 

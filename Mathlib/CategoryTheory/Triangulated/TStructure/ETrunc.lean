@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
 public import Mathlib.Order.WithBotTop
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Truncations for a t-structure
 
@@ -24,7 +21,8 @@ as `t.eTruncLT : EInt ⥤ C ⥤ C` and `t.eTruncGE : EInt ⥤ C ⥤ C`.
 
 namespace CategoryTheory
 
-open Category Limits Pretriangulated ZeroObject Preadditive
+open Limits Pretriangulated
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -461,7 +459,7 @@ instance : IsIso (t.eTruncLTGELTSelfToLTGE a b) := by
       all_goals exact Functor.map_isZero _ (Functor.zero_obj _)
   | top => simpa using inferInstanceAs (IsIso (𝟙 _))
 
-variable (b : EInt) (X : C)
+variable (b : EInt)
 
 instance : IsIso (t.eTruncLTGELTSelfToGELT a b) := by
   rw [NatTrans.isIso_iff_isIso_app]

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotient category
 
@@ -87,7 +84,7 @@ variable [IsStableUnderPrecomp r] [IsStableUnderPostcomp r]
 lemma compClosure_iff_self {X Y : C} (f g : X ⟶ Y) :
     CompClosure r f g ↔ r f g := by
   refine ⟨?_, CompClosure.of⟩
-  rintro ⟨_, _, _, _, _, _, h⟩
+  rintro ⟨_, _, -, _, _, -, h⟩
   exact HomRel.comp_left _ (HomRel.comp_right _ h)
 
 @[simp]
@@ -95,7 +92,7 @@ theorem compClosure_eq_self :
     CompClosure r = r := by
   dsimp [HomRel]
   ext
-  simp only [compClosure_iff_self]
+  simp [compClosure_iff_self]
 
 end
 
@@ -260,7 +257,7 @@ theorem lift_unique (Φ : Quotient r ⥤ D) (hΦ : functor r ⋙ Φ = F) : Φ = 
   · rintro X
     dsimp [lift, Functor]
     congr
-  · rintro _ _ f
+  · rintro - - f
     dsimp [lift, Functor]
     refine Quot.inductionOn f fun _ ↦ ?_
     simp only [heq_eq_eq]

@@ -9,9 +9,6 @@ public meta import Mathlib.Algebra.GroupWithZero.Nat
 public meta import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Tactic.Linarith.Datatypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Parsing input expressions into linear form
 
@@ -39,7 +36,7 @@ public meta section
 open Std (TreeMap)
 
 section
-open Lean Elab Tactic Meta
+open Lean Meta
 
 /--
 `findDefeq red m e` looks for a key in `m` that is defeq to `e` (up to transparency `red`),
@@ -126,7 +123,7 @@ def var (n : ℕ) : Sum :=
 
 /-! ## Parsing algorithms -/
 
-open Lean Elab Tactic Meta
+open Lean Meta
 
 /--
 `ExprMap` is used to record atomic expressions which have been seen while processing inequality

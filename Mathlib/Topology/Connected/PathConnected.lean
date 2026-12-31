@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Path
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Path connectedness
 
@@ -54,7 +51,8 @@ path-connected.)
 
 noncomputable section
 
-open Topology Filter unitInterval Set Function Pointwise Fin
+open Topology Set Function Fin
+open scoped unitInterval Pointwise
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y z : X} {ι : Type*}
 
@@ -438,7 +436,7 @@ theorem IsPathConnected.image' (hF : IsPathConnected F)
     {f : X → Y} (hf : ContinuousOn f F) : IsPathConnected (f '' F) := by
   rcases hF with ⟨x, x_in, hx⟩
   use f x, mem_image_of_mem f x_in
-  rintro _ ⟨y, y_in, rfl⟩
+  rintro - ⟨y, y_in, rfl⟩
   refine ⟨(hx y_in).somePath.map' ?_, fun t ↦ ⟨_, (hx y_in).somePath_mem t, rfl⟩⟩
   exact hf.mono (range_subset_iff.2 (hx y_in).somePath_mem)
 
@@ -463,7 +461,7 @@ theorem IsPathConnected.inv {G : Type*} [InvolutiveInv G] [TopologicalSpace G] [
     fun x hx ↦ by simpa using ha (mem_inv.mp hx) |>.map continuous_inv.continuousOn⟩
 
 /-- If `f : X → Y` is an inducing map, `f(F)` is path-connected iff `F` is. -/
-nonrec theorem Topology.IsInducing.isPathConnected_iff {f : X → Y} (hf : IsInducing f) :
+theorem Topology.IsInducing.isPathConnected_iff {f : X → Y} (hf : IsInducing f) :
     IsPathConnected F ↔ IsPathConnected (f '' F) := by
   simp only [IsPathConnected, forall_mem_image, exists_mem_image]
   refine exists_congr fun x ↦ and_congr_right fun hx ↦ forall₂_congr fun y hy ↦ ?_
@@ -520,13 +518,23 @@ theorem isPathConnected_pathComponent : IsPathConnected (pathComponent x) := by
   rw [← pathComponentIn_univ]
   exact isPathConnected_pathComponentIn (mem_univ x)
 
+lemma isPathConnected_sUnion {S : Set (Set X)} (hS : S.Nonempty)
+    (hS1 : ∀ s ∈ S, IsPathConnected s) (hS2 : (⋂₀ S).Nonempty) :
+    IsPathConnected (⋃₀ S) := by
+  obtain ⟨x, hx⟩ := hS2
+  refine ⟨x, sInf_le_sSup hS hx, fun y hy ↦ ?_⟩
+  obtain ⟨i, hi, hyi⟩ := mem_sUnion.mp hy
+  exact (hS1 i hi).joinedIn x (mem_sInter.mp hx i hi) y hyi |>.mono (subset_sUnion_of_mem hi)
+
+lemma isPathConnected_iUnion {ι : Sort*} [Nonempty ι] {f : ι → Set X}
+    (hf1 : ∀ i, IsPathConnected (f i)) (hf2 : (⋂ i, f i).Nonempty) :
+    IsPathConnected (⋃ i, f i) :=
+  isPathConnected_sUnion (range_nonempty f) (by simpa) (by simpa using hf2)
+
 theorem IsPathConnected.union {U V : Set X} (hU : IsPathConnected U) (hV : IsPathConnected V)
     (hUV : (U ∩ V).Nonempty) : IsPathConnected (U ∪ V) := by
-  rcases hUV with ⟨x, xU, xV⟩
-  use x, Or.inl xU
-  rintro y (yU | yV)
-  · exact (hU.joinedIn x xU y yU).mono subset_union_left
-  · exact (hV.joinedIn x xV y yV).mono subset_union_right
+  rw [← sUnion_pair]
+  exact isPathConnected_sUnion (insert_nonempty ..) (by simp_all) (by simpa)
 
 /-- If a set `W` is path-connected, then it is also path-connected when seen as a set in a smaller
 ambient type `U` (when `U` contains `W`). -/

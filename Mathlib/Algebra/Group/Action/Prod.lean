@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prod instances for additive and multiplicative actions
 
@@ -34,7 +31,7 @@ scalar multiplication as a homomorphism from `α × β` to `β`.
 
 The `to_additive` attribute can be used to generate both the `smul` and `vadd` lemmas
 from the corresponding `pow` lemmas, as explained on zulip here:
-https://leanprover.zulipchat.com/#narrow/near/316087838
+{url}`https://leanprover.zulipchat.com/#narrow/near/316087838`
 
 This was not done as part of the port in order to stay as close as possible to the mathlib3 code.
 -/
@@ -48,7 +45,7 @@ variable {M N P α β : Type*}
 namespace Prod
 
 section
-variable [SMul M α] [SMul M β] [SMul N α] [SMul N β] (a : M) (x : α × β)
+variable [SMul M α] [SMul M β] [SMul N α] [SMul N β]
 
 @[to_additive]
 instance isScalarTower [SMul M N] [IsScalarTower M N α] [IsScalarTower M N β] :

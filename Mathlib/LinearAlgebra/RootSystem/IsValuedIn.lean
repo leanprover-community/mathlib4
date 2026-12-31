@@ -8,13 +8,9 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Defs
 
 import Mathlib.Algebra.Algebra.Rat
-import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.PerfectPairing.Restrict
 import Mathlib.LinearAlgebra.Span.TensorProduct
-import Mathlib.RingTheory.Flat.TorsionFree
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.RingTheory.Flat.Localization
 
 /-!
 # Root pairings taking values in a subring
@@ -35,7 +31,7 @@ of this theory is the theory of crystallographic root systems, where `S = ℤ`.
 
 @[expose] public section
 
-open Set Function
+open Set
 open Submodule (span)
 open Module
 
@@ -43,7 +39,7 @@ noncomputable section
 
 namespace RootPairing
 
-variable {ι R S M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
+variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N) (i j : ι)
 
 /--
@@ -371,6 +367,7 @@ lemma finrank_rootSpanIn_int [Finite ι] [CharZero L] [Q.IsCrystallographic] :
   let _i : Module ℚ M := .compHom M (algebraMap ℚ L)
   let _i : Module ℚ N := .compHom N (algebraMap ℚ L)
   have _i : HasUniqueDiv M := .of_isTorsionFree L M
+  have : Module.Flat ℤ ℚ := IsLocalization.flat ℚ (nonZeroDivisors ℤ)
   rw [← Submodule.finrank_span_eq_finrank_span ℤ ℚ, ← Q.finrank_rootSpanIn ℚ]
 
 @[simp]

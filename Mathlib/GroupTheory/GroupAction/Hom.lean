@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Algebra.Regular.SMul
 public import Mathlib.Algebra.Ring.Action.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivariant homomorphisms
 
@@ -229,14 +226,14 @@ lemma _root_.FaithfulSMul.of_injective
     FaithfulSMul M' Y where
   eq_of_smul_eq_smul {_ _} h := eq_of_smul_eq_smul fun m ↦ hf <| by simp_rw [map_smul, h]
 
-variable {ψ χ} (M N)
+variable (M)
 
 /-- The identity map as an equivariant map. -/
 @[to_additive (attr := instance_reducible) /-- The identity map as an equivariant map. -/]
 protected def id : X →[M] X :=
   ⟨fun x ↦ x, fun _ _ => rfl⟩
 
-variable {M N Z}
+variable {M}
 
 @[to_additive (attr := simp)]
 theorem id_apply (x : X) :
@@ -246,7 +243,6 @@ theorem id_apply (x : X) :
 end MulActionHom
 
 namespace MulActionHom
-open MulActionHom
 
 variable {φ ψ χ X Y Z}
 
@@ -298,7 +294,7 @@ def inverse (f : X →[M] Y₁) (g : Y₁ → X)
   map_smul' m x :=
     calc
       g (m • x) = g (m • f (g x)) := by rw [h₂]
-      _ = g (f (m • g x)) := by simp only [map_smul]
+      _ = g (f (m • g x)) := by simp
       _ = m • g x := by rw [h₁]
 
 /-- The inverse of a bijective equivariant map is equivariant. -/
@@ -688,7 +684,7 @@ instance : MulDistribMulActionSemiHomClass (A →ₑ*[φ] B) φ A B where
   map_one := MulDistribMulActionHom.map_one'
   map_mul := MulDistribMulActionHom.map_mul'
 
-variable {φ φ' A B B₁}
+variable {φ A B B₁}
 variable {F : Type*} [FunLike F A B]
 
 /-- Turn an element of a type `F` satisfying `MulDistribMulActionHomClass F M X Y` into an actual
@@ -859,8 +855,8 @@ end MulDistribMulActionHom
 
 section Semiring
 
-variable (R : Type*) [Semiring R] [MulSemiringAction M R]
-variable (S : Type*) [Semiring S] [MulSemiringAction N S]
+variable (R : Type*) [Semiring R]
+variable (S : Type*) [Semiring S]
 
 variable {R S N'}
 variable [AddMonoid N'] [DistribMulAction S N']
@@ -945,7 +941,7 @@ variable {F : Type*} [FunLike F R S]
 def _root_.MulSemiringActionHomClass.toMulSemiringActionHom
     [MulSemiringActionSemiHomClass F φ R S]
     (f : F) : R →ₑ+*[φ] S :=
-  { (f : R →+* S), (f : R →ₑ+[φ] S) with }
+  { RingHom.ofClass f, (f : R →ₑ+[φ] S) with }
 
 /-- Any type satisfying `MulSemiringActionHomClass` can be cast into `MulSemiringActionHom` via
   `MulSemiringActionHomClass.toMulSemiringActionHom`. -/
@@ -953,8 +949,14 @@ instance [MulSemiringActionSemiHomClass F φ R S] :
     CoeTC F (R →ₑ+*[φ] S) :=
   ⟨MulSemiringActionHomClass.toMulSemiringActionHom⟩
 
-@[norm_cast]
-theorem coe_fn_coe (f : R →ₑ+*[φ] S) : ⇑(f : R →+* S) = f :=
+@[simp]
+theorem coe_toDistribMulAction (f : R →ₑ+*[φ] S) : ⇑f.toDistribMulActionHom = f := rfl
+
+-- Already proven by `simp`
+theorem coe_toRingHom (f : R →ₑ+*[φ] S) : ⇑f.toRingHom = f := rfl
+
+@[deprecated RingHom.coe_ofClass +typeChanged (since := "2026-12-09")]
+theorem coe_fn_coe (f : R →ₑ+*[φ] S) : ⇑(RingHom.ofClass f) = f :=
   rfl
 
 @[norm_cast]
@@ -1008,7 +1010,6 @@ theorem id_apply (x : R) : MulSemiringActionHom.id M x = x :=
 end MulSemiringActionHom
 
 namespace MulSemiringActionHom
-open MulSemiringActionHom
 
 variable {R S T}
 
@@ -1018,7 +1019,7 @@ variable {φ φ' ψ χ}
 @[instance_reducible]
 def comp (g : S →ₑ+*[ψ] T) (f : R →ₑ+*[φ] S) [κ : MonoidHom.CompTriple φ ψ χ] : R →ₑ+*[χ] T :=
   { DistribMulActionHom.comp (g : S →ₑ+[ψ] T) (f : R →ₑ+[φ] S),
-    RingHom.comp (g : S →+* T) (f : R →+* S) with }
+    g.toRingHom.comp f.toRingHom with }
 
 @[simp]
 theorem comp_apply (g : S →ₑ+*[ψ] T) (f : R →ₑ+*[φ] S) [MonoidHom.CompTriple φ ψ χ] (x : R) :

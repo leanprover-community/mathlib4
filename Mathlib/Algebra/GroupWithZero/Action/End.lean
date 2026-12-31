@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.GroupWithZero.Action.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group actions and (endo)morphisms
 -/
@@ -20,9 +17,7 @@ set_option doc.verso.suggestions false
 
 assert_not_exists RelIso Equiv.Perm.equivUnitsEnd Prod.fst_mul Ring
 
-open Function
-
-variable {M N A α β : Type*}
+variable {M N A α : Type*}
 
 /--
 Push forward the action of `R` on `M` along a compatible surjective map `f : R →* S`.

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.MorphismProperty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Covers of schemes
 
@@ -51,8 +48,7 @@ abbrev Cover (K : Precoverage Scheme.{u}) := Precoverage.ZeroHypercover.{v} K
 
 variable {K}
 
-variable {X Y Z : Scheme.{u}} (𝒰 : X.Cover K) (f : X ⟶ Z) (g : Y ⟶ Z)
-variable [∀ x, HasPullback (𝒰.f x ≫ f) g]
+variable {X : Scheme.{u}}
 
 lemma Cover.exists_eq [JointlySurjective K] (𝒰 : X.Cover K) (x : X) :
     ∃ i y, 𝒰.f i y = x := by
@@ -166,7 +162,7 @@ def Cover.pushforwardIso [P.RespectsIso] [P.ContainsIdentities] [P.IsStableUnder
 
 /-- Adding map satisfying `P` into a cover gives another cover. -/
 @[simps toPreZeroHypercover]
-nonrec def Cover.add {X Y : Scheme.{u}} (𝒰 : X.Cover (precoverage P)) (f : Y ⟶ X)
+def Cover.add {X Y : Scheme.{u}} (𝒰 : X.Cover (precoverage P)) (f : Y ⟶ X)
     (hf : P f := by infer_instance) : X.Cover (precoverage P) where
   __ := 𝒰.toPreZeroHypercover.add f
   mem₀ := by

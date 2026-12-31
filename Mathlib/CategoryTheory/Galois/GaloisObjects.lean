@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Galois.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.SingleObj
 public import Mathlib.GroupTheory.GroupAction.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois objects in Galois categories
 
@@ -37,7 +34,7 @@ open GaloisCategory
 
 namespace PreGaloisCategory
 
-open Limits CategoryTheory.Functor
+open Limits
 
 noncomputable instance {G : Type v} [Group G] [Finite G] :
     PreservesColimitsOfShape (SingleObj G) FintypeCat.incl.{w} := by

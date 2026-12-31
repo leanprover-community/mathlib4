@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Retract
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lifting properties
 
@@ -37,8 +34,7 @@ namespace CategoryTheory
 
 open Category
 
-variable {C : Type*} [Category* C] {A B B' X Y Y' : C} (i : A ⟶ B) (i' : B ⟶ B') (p : X ⟶ Y)
-  (p' : Y ⟶ Y')
+variable {C : Type*} [Category* C] {A B B' X Y : C} (i : A ⟶ B) (i' : B ⟶ B') (p : X ⟶ Y)
 
 to_dual_name_hint Left Right, A Y, B X, I P
 
@@ -91,8 +87,8 @@ instance (priority := 100) of_left_iso [IsIso i] : HasLiftingProperty i p :=
   ⟨fun {f} {g} sq =>
     CommSq.HasLift.mk'
       { l := inv i ≫ f
-        fac_left := by simp only [IsIso.hom_inv_id_assoc]
-        fac_right := by simp only [sq.w, assoc, IsIso.inv_hom_id_assoc] }⟩
+        fac_left := by simp
+        fac_right := by simp [sq.w] }⟩
 
 @[to_dual]
 instance of_comp_left [HasLiftingProperty i p] [HasLiftingProperty i' p] :
@@ -103,8 +99,8 @@ instance of_comp_left [HasLiftingProperty i p] [HasLiftingProperty i' p] :
     exact
       CommSq.HasLift.mk'
         { l := (CommSq.mk (CommSq.mk fac).fac_right).lift
-          fac_left := by simp only [assoc, CommSq.fac_left]
-          fac_right := by simp only [CommSq.fac_right] }⟩
+          fac_left := by simp
+          fac_right := by simp }⟩
 
 @[to_dual (reorder := i i' e p)]
 theorem of_arrow_iso_left {A B A' B' X Y : C} {i : A ⟶ B} {i' : A' ⟶ B'}

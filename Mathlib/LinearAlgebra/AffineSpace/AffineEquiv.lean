@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine equivalences
 
@@ -288,7 +285,7 @@ def trans (e : P₁ ≃ᵃ[k] P₂) (e' : P₂ ≃ᵃ[k] P₃) : P₁ ≃ᵃ[k] 
   toEquiv := e.toEquiv.trans e'.toEquiv
   linear := e.linear.trans e'.linear
   map_vadd' p v := by
-    simp only [LinearEquiv.trans_apply, coe_toEquiv, (· ∘ ·), Equiv.coe_trans, map_vadd]
+    simp
 
 @[simp]
 theorem coe_trans (e : P₁ ≃ᵃ[k] P₂) (e' : P₂ ≃ᵃ[k] P₃) : ⇑(e.trans e') = e' ∘ e :=
@@ -528,8 +525,6 @@ theorem coe_homothetyUnitsMulHom_eq_homothetyHom_coe (p : P) :
 end Homothety
 
 variable {P₁}
-
-open Function
 
 /-- The affine equivalence given by reflection about the point `x`.
 This is `Equiv.pointReflection` as an `AffineEquiv`. -/

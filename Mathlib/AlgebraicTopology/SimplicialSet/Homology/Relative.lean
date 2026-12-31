@@ -15,9 +15,6 @@ import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels
 import Mathlib.CategoryTheory.Limits.MonoCoprod
 import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relative simplicial homology
 
@@ -33,7 +30,8 @@ of simplicial sets `P.left` and `P.right` via a long homology sequence
 
 @[expose] public section
 
-open Simplicial CategoryTheory Limits Opposite
+open CategoryTheory Limits Opposite
+open scoped Simplicial
 
 universe w
 

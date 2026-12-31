@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Flat.Equalizer
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.TensorProduct.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits in `Under R` for a commutative ring `R`
 
@@ -28,7 +25,8 @@ noncomputable section
 
 universe v u
 
-open TensorProduct CategoryTheory Limits
+open CategoryTheory Limits
+open scoped TensorProduct
 
 variable {R S : CommRingCat.{u}}
 

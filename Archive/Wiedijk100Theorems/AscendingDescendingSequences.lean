@@ -20,7 +20,7 @@ values, there is an increasing sequence of length longer than `r` or a decreasin
 longer than `s`.
 
 We use the proof outlined at
-https://en.wikipedia.org/wiki/Erdos-Szekeres_theorem#Pigeonhole_principle.
+{url}`https://en.wikipedia.org/wiki/Erdos-Szekeres_theorem#Pigeonhole_principle`.
 
 ## Tags
 
@@ -129,7 +129,7 @@ private lemma paired_injective (hf : Injective f) : Injective (paired f) := by
   case inl h => exact (maxIncSequencesTo_lt hij h).ne congr($q.1)
   case inr h => exact (maxDecSequencesTo_gt hij h).ne congr($q.2)
 
-/-- **Erdős–Szekeres Theorem**: Given a sequence of more than `r * s` distinct values, there is an
+/-- *Erdős–Szekeres Theorem*: Given a sequence of more than `r * s` distinct values, there is an
 increasing sequence of length longer than `r` or a decreasing sequence of length longer than `s`.
 
 Proof idea:

@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hamiltonian graphs from cyclic permutations
 
@@ -21,7 +18,7 @@ If `σ` is a cycle on a finset `s` and `G.Adj x (σ x)` for every `x`, then the 
 
 public section
 
-open Finset Function Equiv Equiv.Perm
+open Finset Equiv Equiv.Perm
 
 namespace SimpleGraph
 

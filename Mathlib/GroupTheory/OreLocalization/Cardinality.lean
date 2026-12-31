@@ -10,9 +10,6 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 import Mathlib.Data.Fintype.Pigeonhole
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of Ore localizations
 

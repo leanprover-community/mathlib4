@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplicial sets
 
@@ -25,7 +22,7 @@ homotopy type theory.)
 
 universe v u
 
-open CategoryTheory Limits Functor ConcreteCategory
+open CategoryTheory Functor ConcreteCategory
 
 open scoped Simplicial
 
@@ -115,8 +112,6 @@ abbrev truncation (n : ℕ) : SSet ⥤ SSet.Truncated n := SimplicialObject.trun
 def truncationCompTrunc {n m : ℕ} (h : m ≤ n) :
     truncation n ⋙ Truncated.trunc n m ≅ truncation m :=
   Iso.refl _
-
-open SimplexCategory
 
 noncomputable section
 

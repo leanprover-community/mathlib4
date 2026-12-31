@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edge labelings
 
@@ -24,7 +21,6 @@ This module defines labelings of the edges of a graph.
 
 @[expose] public section
 
-open Finset
 open Fintype (card)
 
 namespace SimpleGraph

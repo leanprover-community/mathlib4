@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.UniformSpace.Completion
 public import Mathlib.Topology.UniformSpace.Ultra.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completions of ultrametric (nonarchimedean) uniform spaces
 
@@ -23,8 +20,6 @@ set_option doc.verso.suggestions false
 public section
 
 variable {X Y : Type*} [UniformSpace X] [UniformSpace Y]
-
-open Filter Set
 
 lemma IsUniformInducing.isUltraUniformity [IsUltraUniformity Y] {f : X → Y}
     (hf : IsUniformInducing f) : IsUltraUniformity X :=

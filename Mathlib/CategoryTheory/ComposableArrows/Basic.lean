@@ -12,9 +12,6 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Composable arrows
 
@@ -55,7 +52,7 @@ For now, we just turn off the offending simprocs in this file.
 _However_, hopefully it is possible to refactor the material here so that no disabling of
 simprocs is needed.
 
-See issue https://github.com/leanprover-community/mathlib4/issues/27382.
+See issue {url}`https://github.com/leanprover-community/mathlib4/issues/27382`.
 -/
 attribute [-simp] Fin.reduceFinMk
 
@@ -372,7 +369,7 @@ lemma map_one_succ (j : ℕ) (hj : j + 1 < n + 1 + 1) :
     map F f 1 ⟨j + 1, hj⟩ (by simp [Fin.le_def]) = F.map' 0 j := rfl
 
 lemma map_id (i : Fin (n + 1 + 1)) : map F f i i (by simp) = 𝟙 _ := by
-  obtain ⟨_ | _, hi⟩ := i <;> simp
+  obtain ⟨- | -, hi⟩ := i <;> simp
 
 set_option backward.isDefEq.respectTransparency false in
 lemma map_comp {i j k : Fin (n + 1 + 1)} (hij : i ≤ j) (hjk : j ≤ k) :
@@ -381,20 +378,20 @@ lemma map_comp {i j k : Fin (n + 1 + 1)} (hij : i ≤ j) (hjk : j ≤ k) :
   obtain ⟨j, hj⟩ := j
   obtain ⟨k, hk⟩ := k
   cases i
-  · obtain _ | _ | j := j
+  · obtain - | - | j := j
     · simp
-    · obtain _ | _ | k := k
+    · obtain - | - | k := k
       · simp at hjk
       · simp
       · rfl
-    · obtain _ | _ | k := k
+    · obtain - | - | k := k
       · simp [Fin.ext_iff] at hjk
       · simp [Fin.le_def] at hjk
       · dsimp
         rw [assoc, ← F.map_comp, homOfLE_comp]
-  · obtain _ | j := j
+  · obtain - | j := j
     · simp [Fin.ext_iff] at hij
-    · obtain _ | k := k
+    · obtain - | k := k
       · simp [Fin.ext_iff] at hjk
       · dsimp
         rw [← F.map_comp, homOfLE_comp]
@@ -482,7 +479,7 @@ abbrev mk₅ {X₀ X₁ X₂ X₃ X₄ X₅ : C} (f : X₀ ⟶ X₁) (g : X₁ �
 
 section
 
-variable {X₀ X₁ X₂ X₃ X₄ : C} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (h : X₂ ⟶ X₃) (i : X₃ ⟶ X₄)
+variable {X₀ X₁ X₂ X₃ : C} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (h : X₂ ⟶ X₃)
 
 /-! These examples are meant to test the good definitional properties of `precomp`,
 and that `dsimp` can see through. -/
@@ -592,6 +589,10 @@ def homMkSucc (α : F.obj' 0 ⟶ G.obj' 0) (β : F.δ₀ ⟶ G.δ₀)
       · exact w
       · exact naturality' β i (i + 1))
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (α : F.obj' 0 ⟶ G.obj' 0) (β : F.δ₀ ⟶ G.δ₀)
   (w : F.map' 0 1 ≫ app' β 0 = α ≫ G.map' 0 1 := by cat_disch)
 
@@ -609,7 +610,7 @@ end
 lemma hom_ext_succ {F G : ComposableArrows C (n + 1)} {f g : F ⟶ G}
     (h₀ : app' f 0 = app' g 0) (h₁ : δ₀Functor.map f = δ₀Functor.map g) : f = g := by
   ext ⟨i, hi⟩
-  obtain _ | i := i
+  obtain - | i := i
   · exact h₀
   · exact congr_app h₁ ⟨i, by valid⟩
 
@@ -647,7 +648,7 @@ lemma ext_succ {F G : ComposableArrows C (n + 1)} (h₀ : F.obj' 0 = G.obj' 0)
       rw [w]
       dsimp [app']
       rw [eqToHom_app, assoc, assoc, eqToHom_trans, eqToHom_refl, comp_id])) this
-    (by rintro ⟨_ | _, hi⟩ <;> simp)
+    (by rintro ⟨- | -, hi⟩ <;> simp)
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma precomp_surjective (F : ComposableArrows C (n + 1)) :
@@ -656,6 +657,10 @@ lemma precomp_surjective (F : ComposableArrows C (n + 1)) :
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 2}
     (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -733,6 +738,10 @@ lemma ext₂_of_arrow {f g : ComposableArrows C 2}
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 3}
   (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -805,6 +814,10 @@ lemma mk₃_surjective (X : ComposableArrows C 3) :
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 4}
   (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -892,6 +905,10 @@ lemma mk₄_surjective (X : ComposableArrows C 4) :
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable
   {f g : ComposableArrows C 5}
   (app₀ : f.obj' 0 ⟶ g.obj' 0) (app₁ : f.obj' 1 ⟶ g.obj' 1) (app₂ : f.obj' 2 ⟶ g.obj' 2)
@@ -1020,7 +1037,7 @@ lemma mkOfObjOfMapSucc_exists : ∃ (F : ComposableArrows C n) (e : ∀ i, F.obj
     refine ⟨F.precomp (mapSucc 0 ≫ (e 0).inv), fun i => match i with
       | 0 => Iso.refl _
       | ⟨i + 1, hi⟩ => e _, fun i hi => ?_⟩
-    obtain _ | i := i
+    obtain - | i := i
     · simp
     · exact h i (by valid)
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictlyUnitary
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strict pseudofunctors
 
@@ -21,8 +18,7 @@ underlying categories, see `StrictPseudofunctor.toFunctor`.
 
 ## TODO
 
-Once the deprecated `Mathlib/CategoryTheory/Bicategory/Functor/Strict.lean` is removed we should
-rename this file to `Mathlib/CategoryTheory/Bicategory/Functor/Strict.lean`.
+Rename this file to `Mathlib/CategoryTheory/Bicategory/Functor/Strict.lean`.
 -/
 
 @[expose] public section
@@ -88,8 +84,8 @@ structure StrictPseudofunctorCore extends StrictPseudofunctorPreCore B C where
     cat_disch
   map₂_associator :
       ∀ {a b c d : B} (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d),
-        map₂ (α_ f g h).hom = eqToHom (by simp only [map_comp]) ≫
-          (α_ (map f) (map g) (map h)).hom ≫ eqToHom (by simp only [map_comp]) := by
+        map₂ (α_ f g h).hom = eqToHom (by simp [map_comp]) ≫
+          (α_ (map f) (map g) (map h)).hom ≫ eqToHom (by simp [map_comp]) := by
     cat_disch
 
 namespace StrictPseudofunctor
@@ -123,8 +119,6 @@ def mk' (S : StrictPseudofunctorCore B C) : StrictPseudofunctor B C where
     simpa using S.map₂_whisker_right η f
 
 section
-
-variable (F : StrictPseudofunctor B C)
 
 variable (B) in
 /-- The identity `StrictPseudofunctor`. -/

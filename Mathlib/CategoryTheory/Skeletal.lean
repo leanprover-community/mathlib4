@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.IsoCat
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Thin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Skeleton of a category
 
@@ -106,7 +103,7 @@ theorem Functor.eq_of_iso {F₁ F₂ : D ⥤ C} [Quiver.IsThin C] (hC : Skeletal
 theorem functor_skeletal [Quiver.IsThin C] (hC : Skeletal C) : Skeletal (D ⥤ C) := fun _ _ h =>
   h.elim (Functor.eq_of_iso hC)
 
-variable (C D)
+variable (C)
 
 noncomputable section
 
@@ -193,7 +190,7 @@ lemma skeleton_isSkeleton : IsSkeletonOf C (Skeleton C) (fromSkeleton C) where
   skel := skeleton_skeletal C
   eqv := fromSkeleton.isEquivalence C
 
-variable {C D}
+variable {C}
 
 lemma toSkeleton_fromSkeleton_obj (X : Skeleton C) : toSkeleton ((fromSkeleton C).obj X) = X :=
   Quotient.out_eq _
@@ -274,7 +271,7 @@ noncomputable def Equivalence.skeletonIsoCat (e : C ≌ D) : IsoCat (Skeleton C)
 noncomputable abbrev Equivalence.skeletonEquiv (e : C ≌ D) : Skeleton C ≃ Skeleton D :=
   e.skeletonIsoCat.objEquiv
 
-variable (C D)
+variable (C)
 
 /-- Construct the skeleton category by taking the quotient of objects. This construction gives a
 preorder with nice definitional properties, but is only really appropriate for thin categories.
@@ -325,7 +322,7 @@ instance thin : Quiver.IsThin (ThinSkeleton C) := fun _ _ =>
     rintro ⟨⟨f₁⟩⟩ ⟨⟨_⟩⟩
     rfl⟩
 
-variable {C} {D}
+variable {C}
 
 /-- A functor `C ⥤ D` computably lowers to a functor `ThinSkeleton C ⥤ ThinSkeleton D`. -/
 @[simps]
@@ -414,7 +411,7 @@ instance fromThinSkeleton_isEquivalence : (fromThinSkeleton C).IsEquivalence :=
 variable {C}
 
 theorem equiv_of_both_ways {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) : X ≈ Y :=
-  ⟨iso_of_both_ways f g⟩
+  ⟨isoOfBothWays f g⟩
 
 instance thinSkeletonPartialOrder : PartialOrder (ThinSkeleton C) :=
   { CategoryTheory.ThinSkeleton.preorder C with

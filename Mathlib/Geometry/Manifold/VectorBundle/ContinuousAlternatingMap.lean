@@ -8,11 +8,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 
-import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
 
@@ -24,7 +20,7 @@ a smooth result, in several versions.
 
 Note that, in positive characteristic, the result is true in finite dimension, but not in
 general for `n = ω`.
-See https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/bundles.20of.20alternating.20maps/near/630597041
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/bundles.20of.20alternating.20maps/near/630597041`
 For now, we only implement the characteristic zero case as it is the most important.
 -/
 
@@ -34,7 +30,7 @@ noncomputable section
 
 open Bundle Set OpenPartialHomeomorph ContinuousAlternatingMap Pretrivialization FiberBundle
 
-open scoped Manifold Bundle Topology
+open scoped Manifold Topology
 
 section
 
@@ -202,7 +198,7 @@ lemma ContMDiffWithinAt.continuousAlternatingMap_apply_of_inCoordinates
   simp_rw [contMDiffWithinAt_totalSpace_iff] at hv ⊢
   refine ⟨hb₂, ?_⟩
   apply (ContMDiffWithinAt.continuousAlternatingMap_apply hϕ
-    (fun i ↦ (hv i).2)).congr_of_eventuallyEq_of_mem ?_ (mem_insert m₀ s)
+    (fun i ↦ (hv i).2)).congr_of_eventuallyEq_of_mem ?_ (mem_insert_self m₀ s)
   have A : ∀ᶠ m in 𝓝[insert m₀ s] m₀, b₂ m ∈ (trivializationAt F₂ E₂ (b₂ m₀)).baseSet := by
     apply hb₂.continuousWithinAt
     apply (trivializationAt F₂ E₂ (b₂ m₀)).open_baseSet.mem_nhds
@@ -347,16 +343,13 @@ and three vector bundles `E₁`, `E₂` and `E₃` over `B` (with model fibers `
 
 Also a second manifold `M`, which will be the source of all our maps.
 -/
-variable {𝕜 B F₁ F₂ F₃ M ι : Type*} [Fintype ι] [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
+variable {𝕜 B F₁ F₂ M ι : Type*} [Fintype ι] [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
   {E₁ : B → Type*}
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
   [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
   {E₂ : B → Type*} [∀ x, AddCommGroup (E₂ x)]
   [∀ x, Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
   [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
-  {E₃ : B → Type*} [∀ x, AddCommGroup (E₃ x)]
-  [∀ x, Module 𝕜 (E₃ x)] [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
-  [TopologicalSpace (TotalSpace F₃ E₃)] [∀ x, TopologicalSpace (E₃ x)]
   {EB : Type*}
   [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B] [ChartedSpace HB B] {EM : Type*}
@@ -364,7 +357,6 @@ variable {𝕜 B F₁ F₂ F₃ M ι : Type*} [Fintype ι] [NontriviallyNormedFi
   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
-  [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
   {b : M → B} {v : ι → Π x, E₁ (b x)} {s : Set M} {x : M}
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   {ϕ : Π x, (E₁ (b x) [⋀^ι]→L[𝕜] E₂ (b x))}

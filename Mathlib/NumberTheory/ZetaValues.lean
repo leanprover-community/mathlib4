@@ -21,7 +21,7 @@ zeta functions, in terms of Bernoulli polynomials.
 ## Main results
 
 * `hasSum_zeta_nat`: the final formula for zeta values,
-  $$\zeta(2k) = \frac{(-1)^{(k + 1)} 2 ^ {2k - 1} \pi^{2k} B_{2 k}}{(2 k)!}.$$
+  $$`\zeta(2k) = \frac{(-1)^{(k + 1)} 2 ^ {2k - 1} \pi^{2k} B_{2 k}}{(2 k)!}.`
 * `hasSum_zeta_two` and `hasSum_zeta_four`: special cases given explicitly.
 * `hasSum_one_div_nat_pow_mul_cos`: a formula for the sum `∑ (n : ℕ), cos (2 π n x) / n ^ k` as
   an explicit multiple of `Bₖ(x)`, for any `x ∈ [0, 1]` and `k ≥ 2` even.
@@ -33,7 +33,7 @@ zeta functions, in terms of Bernoulli polynomials.
 
 noncomputable section
 
-open scoped Nat Real Interval
+open scoped Nat Real
 
 open Complex MeasureTheory Set intervalIntegral
 
@@ -136,7 +136,7 @@ theorem bernoulliFun_eval_one_sub {k : ℕ} {x : ℝ} :
   simpa [bernoulliFun, Polynomial.aeval_comp]
     using congr($(Polynomial.bernoulli_comp_one_sub_X k).aeval x)
 
-/-- The multiplication theorem. Proof follows https://math.stackexchange.com/a/1721099/38218. -/
+/-- The multiplication theorem. Proof follows {url}`https://math.stackexchange.com/a/1721099/38218`. -/
 theorem bernoulliFun_mul (k : ℕ) {m : ℕ} (m0 : m ≠ 0) (x : ℝ) :
     bernoulliFun k (m * x) =
       m ^ k / m * ∑ i ∈ Finset.range m, bernoulliFun k (x + i / m) := by

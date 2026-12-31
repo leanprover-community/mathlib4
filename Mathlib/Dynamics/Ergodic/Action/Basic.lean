@@ -8,8 +8,7 @@ module
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.Group.AEStabilizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
 /-!
 # Ergodic group actions
@@ -58,11 +57,17 @@ variable (G : Type*) {α : Type*} {m : MeasurableSpace α} {μ : Measure α}
 theorem aeconst_of_forall_preimage_smul_ae_eq [SMul G α] [ErgodicSMul G α μ] {s : Set α}
     (hm : NullMeasurableSet s μ) (h : ∀ g : G, (g • ·) ⁻¹' s =ᵐ[μ] s) :
     EventuallyEmptyOrUniv s (ae μ) := by
-  rcases hm with ⟨t, htm, hst⟩
-  refine .congr ?_ hst.symm
-  refine ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq htm fun g : G ↦ ?_
-  refine .trans (.trans ?_ (h g)) hst
-  exact tendsto_smul_ae _ _ hst.symm
+  by_cases! hG : ∀ g : G, AEMeasurable (g • · : α → α) μ
+  · rcases hm with ⟨t, htm, hst⟩
+    refine .congr ?_ hst.symm
+    refine ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq htm fun g : G ↦ ?_
+    refine .trans (.trans ?_ (h g)) hst
+    rw [← MeasureTheory.map_smul g μ] at hst
+    exact Measure.tendsto_ae_map (hG g) |>.eventually hst.symm
+  · -- If one of the maps is not a.e. measurable, then `μ` is a Dirac measure.
+    obtain ⟨g, hg⟩ := hG
+    obtain ⟨x, rfl⟩ := exists_eq_dirac_of_not_aemeasurable_smul hg
+    exact eventuallyEmptyOrUniv_ae_dirac hm
 
 section Group
 
@@ -75,13 +80,14 @@ theorem aeconst_of_forall_smul_ae_eq (hm : NullMeasurableSet s μ) (h : ∀ g : 
     simpa only [preimage_smul] using h g⁻¹
 
 @[to_additive]
-theorem _root_.MulAction.aeconst_of_aestabilizer_eq_top
+theorem _root_.MulAction.aeconst_of_aestabilizer_eq_top [MeasurableConstSMul G α]
     (hm : NullMeasurableSet s μ) (h : aestabilizer G μ s = ⊤) : EventuallyEmptyOrUniv s (ae μ) :=
   aeconst_of_forall_smul_ae_eq G hm <| (Subgroup.eq_top_iff' _).1 h
 
 end Group
 
-theorem _root_.ErgodicSMul.of_aestabilizer [Group G] [MulAction G α] [SMulInvariantMeasure G α μ]
+theorem _root_.ErgodicSMul.of_aestabilizer [Group G] [MulAction G α] [MeasurableConstSMul G α]
+    [SMulInvariantMeasure G α μ]
     (h : ∀ s, MeasurableSet s → aestabilizer G μ s = ⊤ → EventuallyEmptyOrUniv s (ae μ)) :
     ErgodicSMul G α μ :=
   ⟨fun hm hs ↦ h _ hm <| (Subgroup.eq_top_iff' _).2 fun g ↦ by

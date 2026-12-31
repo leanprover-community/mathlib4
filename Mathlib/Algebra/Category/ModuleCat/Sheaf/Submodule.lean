@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submodules of sheaves of modules
 
@@ -31,8 +28,6 @@ universe v v₁ u₁ u
 open CategoryTheory Opposite
 
 namespace SheafOfModules
-
-open PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}

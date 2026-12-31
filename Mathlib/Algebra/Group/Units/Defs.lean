@@ -24,7 +24,7 @@ See also `Prime`, `Associated`, and `Irreducible` in
 ## Notation
 
 We provide `Mˣ` as notation for `Units M`,
-resembling the notation $R^{\times}$ for the units of a ring, which is common in mathematics.
+resembling the notation $`R^{\times}` for the units of a ring, which is common in mathematics.
 
 ## TODO
 
@@ -34,8 +34,6 @@ The results here should be used to golf the basic `Group` lemmas.
 @[expose] public section
 
 assert_not_exists Multiplicative MonoidWithZero DenselyOrdered
-
-open Function
 
 universe u
 
@@ -98,9 +96,9 @@ instance instInv : Inv αˣ :=
   ⟨fun u => ⟨u.inv, u.val, u.inv_val, u.val_inv⟩⟩
 attribute [instance] AddUnits.instNeg
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 @[to_additive
-/-- See Note [custom simps projection] -/]
+/-- See {library_note}`custom simps projection` -/]
 def Simps.val_inv (u : αˣ) : α := ↑(u⁻¹)
 
 initialize_simps_projections Units (as_prefix val, val_inv → null, inv → val_inv, as_prefix val_inv)
@@ -406,12 +404,12 @@ variable [Monoid M] {a b : M}
 
 @[to_additive IsAddUnit.exists_neg]
 lemma IsUnit.exists_right_inv (h : IsUnit a) : ∃ b, a * b = 1 := by
-  rcases h with ⟨⟨a, b, hab, _⟩, rfl⟩
+  rcases h with ⟨⟨a, b, hab, -⟩, rfl⟩
   exact ⟨b, hab⟩
 
 @[to_additive IsAddUnit.exists_neg']
 lemma IsUnit.exists_left_inv {a : M} (h : IsUnit a) : ∃ b, b * a = 1 := by
-  rcases h with ⟨⟨a, b, _, hba⟩, rfl⟩
+  rcases h with ⟨⟨a, b, -, hba⟩, rfl⟩
   exact ⟨b, hba⟩
 
 @[to_additive] lemma IsUnit.mul : IsUnit a → IsUnit b → IsUnit (a * b) := by

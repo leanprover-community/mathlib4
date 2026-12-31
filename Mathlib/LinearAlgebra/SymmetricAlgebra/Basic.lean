@@ -28,7 +28,7 @@ This is the free commutative `R`-algebra generated (`R`-linearly) by the module 
 ## Note
 
 See `SymAlg R` instead if you are looking for the symmetrized algebra, which gives a commutative
-multiplication on `R` by $a \circ b = \frac{1}{2}(ab + ba)$.
+multiplication on `R` by $`a \circ b = \frac{1}{2}(ab + ba)`.
 -/
 
 @[expose] public section
@@ -99,7 +99,7 @@ R-algebra homomorphism from `SymmetricAlgebra R M` to `A`. -/
 def lift : (M →ₗ[R] A) ≃ (SymmetricAlgebra R M →ₐ[R] A) :=
   let equiv : (TensorAlgebra R M →ₐ[R] A) ≃
     {f : TensorAlgebra R M →ₐ[R] A //
-      TensorAlgebra.symRingCon R M ≤ RingCon.ker (f : TensorAlgebra R M →+* A)} :=
+      TensorAlgebra.symRingCon R M ≤ RingCon.ker f.toRingHom} :=
       (Equiv.subtypeUnivEquiv fun h _ _ h' ↦ ?_).symm
   (TensorAlgebra.lift R).trans <| equiv.trans <| RingCon.liftₐEquiv (symRingCon R M)
 where finally
@@ -109,7 +109,6 @@ where finally
 
 variable (f : M →ₗ[R] A)
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma lift_ι_apply (a : M) : lift f (ι R M a) = f a := by
   simp [lift, ι, algHom, RingCon.liftₐEquiv]
@@ -161,7 +160,7 @@ instance [Nontrivial R] : Nontrivial (SymmetricAlgebra R M) :=
 
 end SymmetricAlgebra
 
-variable {A : Type*} [CommSemiring A] [Algebra R A] (f : M →ₗ[R] A)
+variable {A : Type*} [CommSemiring A] [Algebra R A]
 variable {R} {M}
 
 /-- Given a morphism `f : M →ₗ[R] A`, `IsSymmetricAlgebra f` is a proposition saying that the

@@ -15,9 +15,6 @@ import Mathlib.Algebra.Group.Embedding
 import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally Finite Linearly Ordered Abelian Groups
 
@@ -67,8 +64,8 @@ lemma card_Ico_one_mul [ExistsMulOfLE M] (a b : M)
 
 end Multiplicative
 
-variable {M G : Type*} [AddCancelCommMonoid M] [LinearOrder M] [IsOrderedAddMonoid M]
-    [LocallyFiniteOrder M] [AddCommGroup G] [LinearOrder G]
+variable {G : Type*}
+    [AddCommGroup G] [LinearOrder G]
     [IsOrderedAddMonoid G] [LocallyFiniteOrder G]
 
 variable (G) in

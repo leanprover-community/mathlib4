@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Type classes for the Fourier transform
 
 In this file we define type classes for the Fourier transform and the inverse Fourier transform.
@@ -215,7 +212,7 @@ end Module
 
 section Pair
 
-open FourierTransform
+open scoped FourierTransform
 
 /-- A `FourierPair` is a pair of spaces `E` and `F` such that `𝓕⁻ ∘ 𝓕 = id` on `E`. -/
 class FourierPair (E F : Type*) [FourierTransform E F] [FourierTransformInv F E] where

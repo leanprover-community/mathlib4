@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rounding
 
@@ -230,7 +227,7 @@ namespace Int
 
 variable [Field α] [LinearOrder α] [IsStrictOrderedRing α]
   [Field β] [LinearOrder β] [IsStrictOrderedRing β] [FloorRing α] [FloorRing β]
-variable [FunLike F α β] [RingHomClass F α β] {a : α}
+variable [FunLike F α β] [RingHomClass F α β]
 
 theorem map_round (f : F) (hf : StrictMono f) (a : α) : round (f a) = round a := by
   simp_rw [round_eq, ← map_floor _ hf, map_add, one_div, map_inv₀, map_ofNat]

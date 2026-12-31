@@ -1,14 +1,11 @@
 /-
-Copyright (c) 2026 Artie Khovanov. All rights reserved.
+Copyright (c) 2026 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Supports of submonoids
@@ -134,13 +131,23 @@ variable {H : Type*} [Group H] (f : G →* H) (M N : Submonoid G) (M' : Submonoi
 theorem _root_.Subgroup.mulSupport_eq (H : Subgroup G) : H.mulSupport = H :=
   Subgroup.gciToSubmonoidMulSupport.u_l_eq H
 
+@[to_additive] -- next lemma proves this, so not `simp`
+theorem mulSupport_bot : (⊥ : Submonoid G).mulSupport = ⊥ :=
+  Subgroup.gciToSubmonoidMulSupport.u_bot
+
+variable (G) in
 @[to_additive (attr := simp)]
-theorem mulSupport_bot : (⊥ : Submonoid G).mulSupport = ⊥ := by
-  simpa using (⊥ : Subgroup G).mulSupport_eq
+protected theorem IsMulPointed.bot : (⊥ : Submonoid G).IsMulPointed := by
+  simp [isMulPointed_iff_mulSupport_eq_bot, mulSupport_bot]
 
 @[to_additive (attr := simp)]
 theorem mulSupport_top : (⊤ : Submonoid G).mulSupport = ⊤ :=
   Subgroup.gc_toSubmonoid_mulSupport.u_top
+
+variable (G) in
+@[to_additive (attr := simp)]
+theorem not_isMulPointed_top [Nontrivial G] : ¬ (⊤ : Submonoid G).IsMulPointed := by
+  simp [isMulPointed_iff_mulSupport_eq_bot]
 
 variable {M N} in
 @[to_additive]

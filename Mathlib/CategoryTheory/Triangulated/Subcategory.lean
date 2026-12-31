@@ -9,11 +9,6 @@ public import Mathlib.CategoryTheory.Localization.Triangulated
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.ObjectProperty.ShiftAdditive
 
-import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Triangulated subcategories
 
 In this file, given a pretriangulated category `C` and `P : ObjectProperty C`,
@@ -38,7 +33,7 @@ of an additive category is not closed under isomorphisms.
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
@@ -47,7 +42,8 @@ assert_not_exists TwoSidedIdeal
 
 namespace CategoryTheory
 
-open Category Limits Preadditive ZeroObject Pretriangulated Triangulated
+open Category Limits Preadditive Pretriangulated Triangulated
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -494,7 +490,7 @@ instance : P.trW.RespectsIso where
     refine ⟨Z, g, h ≫ inv e⟦1⟧', isomorphic_distinguished _ mem _ ?_, mem'⟩
     refine Triangle.isoMk _ _ (asIso e) (Iso.refl _) (Iso.refl _) (by simp) (by simp) ?_
     dsimp
-    simp only [Functor.map_inv, assoc, IsIso.inv_hom_id, comp_id, id_comp]
+    simp
   postcomp {X Y Y'} e (he : IsIso e) := by
     rintro f ⟨Z, g, h, mem, mem'⟩
     refine ⟨Z, inv e ≫ g, h, isomorphic_distinguished _ mem _ ?_, mem'⟩
@@ -542,7 +538,7 @@ lemma trW_iff_of_distinguished
     P.trW T.mor₁ ↔ P T.obj₃ := by
   constructor
   · rintro ⟨Z, g, h, hT', mem⟩
-    obtain ⟨e, _⟩ := exists_iso_of_arrow_iso _ _ hT' hT (Iso.refl _)
+    obtain ⟨e, -⟩ := exists_iso_of_arrow_iso _ _ hT' hT (Iso.refl _)
     exact P.prop_of_iso (Triangle.π₃.mapIso e) mem
   · intro h
     exact ⟨_, _, _, hT, h⟩
@@ -723,6 +719,38 @@ instance {D : Type*} [Category D] [HasZeroObject D] [Preadditive D]
     (P.map F).IsTriangulated := by
   rw [← F.essImage_ι_comp]
   infer_instance
+
+section
+
+variable (T : Triangle C) (h₁ : P T.obj₁) (h₂ : P T.obj₂) (h₃ : P T.obj₃)
+
+/-- If `T` is a triangle in a category `C` involving objects which belong
+to a triangulated subcategory `P`, this is the corresponding triangle
+in the category `P.FullSubcategory`. -/
+@[simps]
+noncomputable abbrev liftTriangle :
+    Triangle P.FullSubcategory where
+  obj₁ := .mk _ h₁
+  obj₂ := .mk _ h₂
+  obj₃ := .mk _ h₃
+  mor₁ := homMk T.mor₁
+  mor₂ := homMk T.mor₂
+  mor₃ := homMk (T.mor₃ ≫ (P.ι.commShiftIso (1 : ℤ)).inv.app (.mk _ h₁))
+
+/-- If `T` is a triangle in a category `C` involving objects which belong
+to a triangulated subcategory `P`, then the image by the functor `P.ι` of the
+corresponding triangle in `P.FullSubcategory` constructed using
+`ObjectProperty.liftTriangle` is isomorphic to the original triangle `P`. -/
+@[simps!]
+noncomputable def liftTriangleIso : P.ι.mapTriangle.obj (P.liftTriangle T h₁ h₂ h₃) ≅ T :=
+  Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)
+
+lemma liftTriangle_distinguished (hT : T ∈ distTriang C) :
+    P.liftTriangle T h₁ h₂ h₃ ∈ distTriang P.FullSubcategory := by
+  rw [← P.ι.map_distinguished_iff]
+  exact isomorphic_distinguished _ hT _ (P.liftTriangleIso T h₁ h₂ h₃)
+
+end
 
 end
 

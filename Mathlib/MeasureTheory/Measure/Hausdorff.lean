@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.MetricSeparated
 
 import Mathlib.Topology.Order.AtTopBotIxx
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hausdorff measure and metric (outer) measures
 
@@ -107,7 +104,7 @@ dimension.
 
 ## References
 
-* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.10]
+* {cite "Federer1996"}[H. Federer, _Geometric Measure Theory_], Chapter 2.10
 
 ## Tags
 
@@ -158,7 +155,7 @@ theorem finset_iUnion_of_pairwise_separated (hm : IsMetric μ) {I : Finset ι} {
       Metric.AreSeparated.finset_iUnion_right fun j hj =>
         hI i (Or.inl rfl) j (Or.inr hj) (ne_of_mem_of_not_mem hj hiI).symm]
 
-/-- **Carathéodory's theorem**. If `m` is a metric outer measure, then every Borel measurable set
+/-- *Carathéodory's theorem*. If `m` is a metric outer measure, then every Borel measurable set
 `t` is Carathéodory measurable: for any (not necessarily measurable) set `s` we have
 `μ (s ∩ t) + μ (s \ t) = μ s`. -/
 theorem borel_le_caratheodory (hm : IsMetric μ) : borel X ≤ μ.caratheodory := by
@@ -230,7 +227,7 @@ theorem borel_le_caratheodory (hm : IsMetric μ) : borel X ≤ μ.caratheodory :
 
 theorem le_caratheodory [MeasurableSpace X] [BorelSpace X] (hm : IsMetric μ) :
     ‹MeasurableSpace X› ≤ μ.caratheodory := by
-  rw [BorelSpace.measurable_eq (α := X)]
+  rw [BorelSpace.measurable_eq (X := X)]
   exact hm.borel_le_caratheodory
 
 end IsMetric
@@ -291,7 +288,7 @@ theorem tendsto_pre_nat (m : Set X → ℝ≥0∞) (s : Set X) :
 theorem eq_iSup_nat (m : Set X → ℝ≥0∞) : mkMetric' m = ⨆ n : ℕ, mkMetric'.pre m n⁻¹ := by
   ext1 s
   rw [iSup_apply]
-  refine tendsto_nhds_unique (mkMetric'.tendsto_pre_nat m s)
+  exact tendsto_nhds_unique (mkMetric'.tendsto_pre_nat m s)
     (tendsto_atTop_iSup fun k l hkl => mkMetric'.mono_pre_nat m hkl s)
 
 /-- `MeasureTheory.OuterMeasure.mkMetric'.pre m r` is a trimmed measure provided that
@@ -313,7 +310,7 @@ theorem mkMetric'_isMetric (m : Set X → ℝ≥0∞) : (mkMetric' m).IsMetric :
     (mkMetric'.tendsto_pre _ _) ((mkMetric'.tendsto_pre _ _).add (mkMetric'.tendsto_pre _ _)) ?_
   rw [← pos_iff_ne_zero] at r0
   filter_upwards [Ioo_mem_nhdsGT r0]
-  rintro ε ⟨_, εr⟩
+  rintro ε ⟨-, εr⟩
   refine boundedBy_union_of_top_of_nonempty_inter ?_
   rintro u ⟨x, hxs, hxu⟩ ⟨y, hyt, hyu⟩
   have : ε < ediam u := εr.trans_le ((hr x hxs y hyt).trans <| edist_le_ediam_of_mem hxu hyu)
@@ -384,7 +381,7 @@ theorem isometryEquiv_map_mkMetric (m : ℝ≥0∞ → ℝ≥0∞) (f : X ≃ᵢ
     map f (mkMetric m) = mkMetric m := by
   rw [← isometryEquiv_comap_mkMetric _ f, map_comap_of_surjective f.surjective]
 
-theorem trim_mkMetric [MeasurableSpace X] [BorelSpace X] (m : ℝ≥0∞ → ℝ≥0∞) :
+theorem trim_mkMetric [MeasurableSpace X] [OpensMeasurableSpace X] (m : ℝ≥0∞ → ℝ≥0∞) :
     (mkMetric m : OuterMeasure X).trim = mkMetric m := by
   simp only [mkMetric, mkMetric'.eq_iSup_nat, trim_iSup]
   congr 1 with n : 1
@@ -642,7 +639,7 @@ theorem hausdorffMeasure_zero_singleton (x : X) : μH[0] ({x} : Set X) = 1 := by
       rfl
     simp only [ENNReal.rpow_zero, le_iInf_iff]
     intro t hst _
-    rcases mem_iUnion.1 (hst (mem_singleton x)) with ⟨m, hm⟩
+    rcases mem_iUnion.1 (hst (mem_singleton_self x)) with ⟨m, hm⟩
     grw [← le_tsum _ m]
     have A : (t m).Nonempty := ⟨x, hm⟩
     simp [A]
@@ -670,8 +667,6 @@ end MeasureTheory
 /-!
 ### Hausdorff measure, Hausdorff dimension, and Hölder or Lipschitz continuous maps
 -/
-
-open scoped MeasureTheory
 
 open MeasureTheory MeasureTheory.Measure
 
@@ -865,7 +860,7 @@ theorem hausdorffMeasure_smul {α : Type*} [SMul α X] [IsIsometricSMul α X] {d
 @[to_additive]
 instance {α : Type*} [Group α] [MulAction α X] [IsIsometricSMul α X] {d : ℝ} :
     SMulInvariantMeasure α X μH[d] where
-  measure_preimage_smul c _ _ := (IsometryEquiv.constSMul c).hausdorffMeasure_preimage _ _
+  map_smul_eq_self c := (IsometryEquiv.constSMul c).map_hausdorffMeasure _
 
 @[to_additive]
 instance {d : ℝ} [Group X] [IsIsometricSMul X X] : IsMulLeftInvariant (μH[d] : Measure X) where

@@ -5,6 +5,9 @@ Authors: Patrick Massot, Kyle Miller
 -/
 module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Introduction to the conversion mode tactic
 
 Inside a tactic block, one can use the `conv` tactic to enter conversion
@@ -29,7 +32,7 @@ conversion mode.  The following code block shows the current target after
 each line. Note that the target is prefixed by `|` where normal tactic mode
 shows a goal prefixed by `⊢`. Both cases are still called "goals" though.
 
-```lean
+```
 example (a b c : ℕ) : a * (b * c) = a * (c * b) := by
   conv =>          -- `| a * (b * c) = a * (c * b)`
     lhs            -- `| a * (b * c)`
@@ -54,14 +57,14 @@ involving bound variables ("rewrite under binders").
 Suppose we want to prove `example : (fun x : ℕ => 0 + x) = (fun x => x)`.
 The naive first attempt is to enter tactic mode and try `rw [zero_add]`.
 However, this fails with a frustrating
-```text
+```
 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   0 + ?a
 ⊢ (fun x ↦ 0 + x) = fun x ↦ x
 ```
 
 The solution is:
-```lean
+```
 example : (fun x : ℕ => 0 + x) = (fun x => x) := by
   conv =>          -- | (fun x ↦ 0 + x) = fun x ↦ x
     lhs            -- | fun x ↦ 0 + x
@@ -70,7 +73,7 @@ example : (fun x : ℕ => 0 + x) = (fun x => x) := by
 ```
 where `ext` is the navigation command entering inside the `fun` binder (the `x` argument
 is optional). Note that this example is somewhat artificial, one could also do:
-```lean
+```
 example : (fun x : ℕ => 0 + x) = (fun x => x) := by
   ext
   rw [zero_add]
@@ -93,14 +96,14 @@ Here are a more ways to navigate expressions:
 Navigation using the above commands can be tedious. One can shortcut it
 using pattern matching as follows:
 
-```lean
+```
 example (a b c : ℕ) : a * (b * c) = a * (c * b) := by
   conv in b * c =>  -- | b * c
     rw [mul_comm]   -- | c * b
 ```
 
 This `in` clause is short for
-```lean
+```
 example (a b c : ℕ) : a * (b * c) = a * (c * b) := by
   conv =>           -- | a * (b * c) = a * (c * b)
     pattern b * c   -- | b * c
@@ -109,13 +112,13 @@ example (a b c : ℕ) : a * (b * c) = a * (c * b) := by
 
 As usual for `=>` block tactics, the body can be placed on a single line with tactics
 separated by semicolons. This yields a one-liner:
-```lean
+```
 example (a b c : ℕ) : a * (b * c) = a * (c * b) := by
   conv in b * c => rw [mul_comm]
 ```
 
 Of course placeholders are allowed:
-```lean
+```
 example (a b c : ℕ) : a * (b * c) = a * (c * b) := by
   conv in _ * c => rw [mul_comm]
 ```
@@ -125,7 +128,7 @@ One can also specify which occurrences to convert using an `occs` clause, which
 creates goals for every matched occurrence. These can then all be handled at once
 using the `all_goals` combinator.
 The following performs rewriting only for the second and third occurrences of `b * c`:
-```lean
+```
 example (b c : ℕ) :
     (b * c) * (b * c) * (b * c) = (b * c) * (c * b) * (c * b) := by
   conv in (occs := 2 3) b * c =>
@@ -145,7 +148,7 @@ example (b c : ℕ) :
 The `conv` tactic supports nested `conv` mode. This allows one to do a targeted rewrite
 using the power of `conv` mode and then return to the original position with the rewritten
 expression.
-```lean
+```
 example (a b : ℕ) :
     a * b * (a * b) = b * a * (a * b) := by
   conv =>

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definitions about invariant measures
 
@@ -26,20 +23,6 @@ In this file we define typeclasses for measures invariant under (scalar) multipl
 
 For basic facts about the first two typeclasses, see `Mathlib/MeasureTheory/Group/Action`.
 For facts about left/right-invariant measures, see `Mathlib/MeasureTheory/Group/Measure`.
-
-## Implementation notes
-
-The `smul`/`vadd` typeclasses and the left/right multiplication typeclasses
-were defined by different people with different tastes,
-so the former explicitly use measures of the preimages,
-while the latter use `MeasureTheory.Measure.map`.
-
-If the left/right multiplication is measurable
-(which is the case in most if not all interesting examples),
-these definitions are equivalent.
-
-The definitions that use `MeasureTheory.Measure.map`
-imply that the left (resp., right) multiplication is `AEMeasurable`.
 -/
 
 public section
@@ -48,22 +31,42 @@ assert_not_exists Module.Basis
 
 namespace MeasureTheory
 
-/-- A measure `μ : Measure α` is invariant under an additive action of `M` on `α` if for any
-measurable set `s : Set α` and `c : M`, the measure of its preimage under `fun x => c +ᵥ x` is equal
-to the measure of `s`. -/
+/-- A measure `μ : Measure α` is invariant under an additive action of `M` on `α`
+if for any `c : M`, the pushforward of `μ` under `fun x => c +ᵥ x` is equal to `μ`. -/
 class VAddInvariantMeasure (M α : Type*) [VAdd M α] {_ : MeasurableSpace α} (μ : Measure α) :
-  Prop where
-  measure_preimage_vadd : ∀ (c : M) ⦃s : Set α⦄, MeasurableSet s → μ ((fun x => c +ᵥ x) ⁻¹' s) = μ s
+    Prop where
+  map_vadd_eq_self : ∀ c : M, μ.map (c +ᵥ ·) = μ
 
-/-- A measure `μ : Measure α` is invariant under a multiplicative action of `M` on `α` if for any
-measurable set `s : Set α` and `c : M`, the measure of its preimage under `fun x => c • x` is equal
-to the measure of `s`. -/
+/-- A measure `μ : Measure α` is invariant under a multiplicative action of `M` on `α`
+if for any `c : M`, the pushforward of `μ` under `fun x => c • x` is equal to `μ`. -/
 @[to_additive, mk_iff smulInvariantMeasure_iff]
 class SMulInvariantMeasure (M α : Type*) [SMul M α] {_ : MeasurableSpace α} (μ : Measure α) :
-  Prop where
-  measure_preimage_smul : ∀ (c : M) ⦃s : Set α⦄, MeasurableSet s → μ ((fun x => c • x) ⁻¹' s) = μ s
+    Prop where
+  map_smul_eq_self : ∀ c : M, μ.map (c • ·) = μ
 
 attribute [to_additive] smulInvariantMeasure_iff
+
+section SMul
+
+variable {M α : Type*} [SMul M α] {_ : MeasurableSpace α} [MeasurableConstSMul M α]
+  {μ : Measure α}
+
+@[to_additive]
+theorem SMulInvariantMeasure.measure_preimage_smul [SMulInvariantMeasure M α μ] (c : M)
+    ⦃s : Set α⦄ (hs : MeasurableSet s) : μ ((c • ·) ⁻¹' s) = μ s :=
+  Measure.measure_preimage_of_map_eq_self (map_smul_eq_self c)
+    (measurable_const_smul c).aemeasurable hs.nullMeasurableSet
+
+/-- An alternative way to prove that `μ` is invariant under a multiplicative action. -/
+@[to_additive /-- An alternative way to prove that `μ` is invariant under an additive action. -/]
+theorem forall_measure_preimage_smul_iff :
+    (∀ (c : M) (s : Set α), MeasurableSet s → μ ((c • ·) ⁻¹' s) = μ s) ↔
+      SMulInvariantMeasure M α μ := by
+  refine ⟨fun h ↦ ⟨fun c ↦ ?_⟩, fun h ↦ h.measure_preimage_smul⟩
+  ext s hs
+  rw [Measure.map_apply (measurable_const_smul c) hs, h c s hs]
+
+end SMul
 
 namespace Measure
 
@@ -94,23 +97,29 @@ class IsMulRightInvariant [Mul G] (μ : Measure G) : Prop where
 variable {μ : Measure G}
 
 @[to_additive]
-instance IsMulLeftInvariant.smulInvariantMeasure [Mul G] [IsMulLeftInvariant μ]
-    [MeasurableConstSMul G G] :
+instance IsMulLeftInvariant.smulInvariantMeasure [Mul G] [IsMulLeftInvariant μ] :
     SMulInvariantMeasure G G μ :=
-  ⟨fun _x _s hs => measure_preimage_of_map_eq_self (map_mul_left_eq_self _)
-    (measurable_const_smul (_x)).aemeasurable hs.nullMeasurableSet⟩
+  ⟨IsMulLeftInvariant.map_mul_left_eq_self⟩
 
 @[to_additive]
-instance [Monoid G] [MeasurableConstSMul G G] (s : Submonoid G) [IsMulLeftInvariant μ] :
+instance _root_.MeasureTheory.SMulInvariantMeasure.isMulLeftInvariant [Mul G]
+    [SMulInvariantMeasure G G μ] : IsMulLeftInvariant μ :=
+  ⟨SMulInvariantMeasure.map_smul_eq_self⟩
+
+@[to_additive]
+instance [Monoid G] (s : Submonoid G) [IsMulLeftInvariant μ] :
     SMulInvariantMeasure {x // x ∈ s} G μ :=
-  ⟨fun ⟨x, _⟩ _ h ↦ IsMulLeftInvariant.smulInvariantMeasure.measure_preimage_smul x h⟩
+  ⟨fun x ↦ IsMulLeftInvariant.map_mul_left_eq_self (x : G)⟩
 
 @[to_additive]
-instance IsMulRightInvariant.toSMulInvariantMeasure_op [Mul G] [MeasurableConstSMul Gᵐᵒᵖ G]
-    [μ.IsMulRightInvariant] :
+instance IsMulRightInvariant.toSMulInvariantMeasure_op [Mul G] [μ.IsMulRightInvariant] :
     SMulInvariantMeasure Gᵐᵒᵖ G μ :=
-  ⟨fun _x _s hs => measure_preimage_of_map_eq_self (map_mul_right_eq_self _)
-    (measurable_const_smul _x).aemeasurable hs.nullMeasurableSet⟩
+  ⟨fun x ↦ map_mul_right_eq_self x.unop⟩
+
+@[to_additive]
+instance _root_.MeasureTheory.SMulInvariantMeasure.isMulRightInvariant [Mul G]
+    [SMulInvariantMeasure Gᵐᵒᵖ G μ] : IsMulRightInvariant μ :=
+  ⟨fun x ↦ SMulInvariantMeasure.map_smul_eq_self (MulOpposite.op x)⟩
 
 end Measure
 

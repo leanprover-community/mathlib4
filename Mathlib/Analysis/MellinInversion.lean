@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Fourier.Inversion
 public import Mathlib.Analysis.MellinTransform
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mellin inversion formula
 

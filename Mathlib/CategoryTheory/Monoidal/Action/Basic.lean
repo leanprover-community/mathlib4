@@ -22,7 +22,7 @@ on `d` is `d ⊙ᵣ c`, and the structure isomorphisms are of the form
 
 ## References
 
-* [Janelidze, G, and Kelly, G.M., _A note on actions of a monoidal category_][JanelidzeKelly2001]
+* {cite "JanelidzeKelly2001"}[G. Janelidze, G. M. Kelly, _A note on actions of a monoidal category_]
 
 ## TODO
 

@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Lean.Name
 public import Mathlib.Tactic.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The `@[alias_in]` attribute -/
 
 public meta section
@@ -39,7 +36,7 @@ alias Foo.Bar.d := A.B.C.d
 -/
 syntax (name := aliasIn) "alias_in " ident (ppSpace num)? : attr
 
-open Lean Meta Elab Command
+open Lean Elab Command
 @[inherit_doc aliasIn]
 initialize registerBuiltinAttribute {
     name := `aliasIn

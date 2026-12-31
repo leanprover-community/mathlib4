@@ -11,9 +11,6 @@ public import Mathlib.Topology.Sober
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Topology.WithTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructible topology
 
@@ -52,7 +49,6 @@ abbrev WithConstructibleTopology (X : Type*) [TopologicalSpace X] : Type _ :=
   WithTopology X (constructibleTopology X)
 
 open TopologicalSpace Topology
-open scoped Topology
 
 variable (X) in
 @[simp]

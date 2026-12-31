@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Radical.Basic
 
 import Mathlib.Data.Nat.Prime.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The radical in `ℕ` and `ℤ`
 
@@ -85,7 +82,7 @@ theorem radical_dvd_iff {n k : ℕ} (hk : k ≠ 0) :
 theorem dvd_radical_pow_self {n : ℕ} (hn : n ≠ 0) : n ∣ radical n ^ n := by
   grw [radical_eq_prod_primeFactors, ← dvd_prod_primeFactors_pow_self hn]
 
-open Qq Lean Mathlib.Meta Finset
+open Qq Mathlib.Meta
 
 namespace Mathlib.Meta.Positivity
 open Positivity

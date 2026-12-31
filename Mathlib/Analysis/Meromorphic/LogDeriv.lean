@@ -7,21 +7,18 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Meromorphic API for the Logarithmic Derivative
 -/
 
 @[expose] public section
 
-open Filter Function Set Topology
+open Filter Function
 
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
-  {f g : 𝕜 → 𝕜'} {x : 𝕜} {U : Set 𝕜}
+  {f g : 𝕜 → 𝕜'} {U : Set 𝕜}
 
 /-!
 ## Arithmetic on Codiscrete Sets
@@ -41,7 +38,8 @@ derivatives.
 theorem MeromorphicOn.logDeriv_mul_eventuallyEq (hf : MeromorphicOn f U) (hg : MeromorphicOn g U)
     (h'f : ∀ x ∈ U, meromorphicOrderAt f x ≠ ⊤) (h'g : ∀ x ∈ U, meromorphicOrderAt g x ≠ ⊤) :
     logDeriv (f * g) =ᶠ[codiscreteWithin U] logDeriv f + logDeriv g := by
-  filter_upwards [hf.analyticAt_mem_codiscreteWithin, hg.analyticAt_mem_codiscreteWithin,
+  filter_upwards [hf.eventually_codiscreteWithin_analyticAt,
+    hg.eventually_codiscreteWithin_analyticAt,
     hf.eventually_codiscreteWithin_apply_ne_zero h'f,
     hg.eventually_codiscreteWithin_apply_ne_zero h'g]
     with y h₁y h₂y h₃y h₄y
@@ -71,7 +69,7 @@ theorem MeromorphicOn.logDeriv_prod_eventuallyEq {ι : Type*} {s : Finset ι} {F
     (h' : ∀ i ∈ s, ∀ x ∈ U, meromorphicOrderAt (F i) x ≠ ⊤) :
     logDeriv (∏ i ∈ s, F i) =ᶠ[codiscreteWithin U] ∑ i ∈ s, logDeriv (F i) := by
   have hA : ∀ᶠ y in codiscreteWithin U, ∀ i ∈ s, AnalyticAt 𝕜 (F i) y :=
-    (eventually_all_finset s).2 fun i hi ↦ (h i hi).analyticAt_mem_codiscreteWithin
+    (eventually_all_finset s).2 fun i hi ↦ (h i hi).eventually_codiscreteWithin_analyticAt
   have hN : ∀ᶠ y in codiscreteWithin U, ∀ i ∈ s, F i y ≠ 0 :=
     (eventually_all_finset s).2 fun i hi ↦ (h i hi).eventually_codiscreteWithin_apply_ne_zero
       (h' i hi)
@@ -125,7 +123,7 @@ meromorphic function is `n` times the logarithmic derivative.
 @[to_fun MeromorphicOn.logDeriv_fun_zpow_eventuallyEq]
 theorem MeromorphicOn.logDeriv_zpow_eventuallyEq (hf : MeromorphicOn f U) (n : ℤ) :
     logDeriv (f ^ n) =ᶠ[codiscreteWithin U] n • logDeriv f := by
-  filter_upwards [hf.analyticAt_mem_codiscreteWithin] with y hy
+  filter_upwards [hf.eventually_codiscreteWithin_analyticAt] with y hy
   rw [Pi.smul_apply, zsmul_eq_mul, show f ^ n = (f · ^ n) from rfl]
   exact logDeriv_fun_zpow hy.differentiableAt n
 
@@ -150,7 +148,7 @@ theorem MeromorphicOn.logDeriv_finprod_zpow_eventuallyEq {ι : Type*} {F : ι �
     logDeriv (∏ᶠ i, F i ^ d i)
       =ᶠ[codiscreteWithin U] fun z ↦ ∑ᶠ i, d i • logDeriv (F i) z := by
   have hA : ∀ᶠ y in codiscreteWithin U, ∀ i ∈ hd.toFinset, AnalyticAt 𝕜 (F i) y :=
-    (eventually_all_finset hd.toFinset).2 fun i _ ↦ (h i).analyticAt_mem_codiscreteWithin
+    (eventually_all_finset hd.toFinset).2 fun i _ ↦ (h i).eventually_codiscreteWithin_analyticAt
   have hN : ∀ᶠ y in codiscreteWithin U, ∀ i ∈ hd.toFinset, F i y ≠ 0 :=
     (eventually_all_finset hd.toFinset).2 fun i _ ↦ (h i).eventually_codiscreteWithin_apply_ne_zero
       (h' i)

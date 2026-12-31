@@ -34,8 +34,8 @@ we do not require that target categories are groupoids.
 
 ## References
 
-* [Jean Giraud, _Cohomologie non abélienne_][giraud1971]
-* [Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_][laumon-morel-bailly-2000]
+* {cite "giraud1971"}[J. Giraud, _Cohomologie non abélienne_]
+* {cite "laumon-morel-bailly-2000"}[G. Laumon, L. Moret-Bailly, _Champs algébriques_]
 -/
 
 @[expose] public section
@@ -44,7 +44,8 @@ universe v' v u' u
 
 namespace CategoryTheory
 
-open Opposite Bicategory
+open Opposite
+open scoped Bicategory
 
 namespace Pseudofunctor
 
@@ -114,7 +115,7 @@ variable (F) {S : C} (M N : F.obj (.mk (op S)))
 /-- If `F` is a pseudofunctor from `Cᵒᵖ` to `Cat`, and `M` and `N` are objects in
 `F.obj (.mk (op S))`, this is the presheaf of morphisms from `M` to `N`: it sends
 an object `T : Over S` corresponding to a morphism `p : X ⟶ S` to the type
-of morphisms $p^* M ⟶ p^* N$. -/
+of morphisms $`p^* M ⟶ p^* N`. -/
 @[simps, implicit_reducible]
 def presheafHom : (Over S)ᵒᵖ ⥤ Type v' where
   obj T := (F.map (.toLoc T.unop.hom.op)).toFunctor.obj M ⟶
@@ -128,8 +129,6 @@ def presheafHomObjHomEquiv {M N : (F.obj (.mk (op S)))} :
   Iso.homCongr ((Cat.Hom.toNatIso (F.mapId (.mk (op S)))).symm.app M)
     ((Cat.Hom.toNatIso (F.mapId (.mk (op S)))).symm.app N)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Compatibility isomorphism of `Pseudofunctor.presheafHom` with "restrictions". -/
 def overMapCompPresheafHomIso {S' : C} (q : S' ⟶ S) :
     (Over.map q).op ⋙ F.presheafHom M N ≅
@@ -142,11 +141,12 @@ def overMapCompPresheafHomIso {S' : C} (q : S' ⟶ S) :
       rintro ⟨T₁⟩ ⟨T₂⟩ ⟨f⟩
       ext g
       dsimp [pullHom]
-      simp only [Category.assoc,
-        Functor.map_comp]
+      simp only [Equiv.toIso_hom_hom_apply, Equiv.trans_apply, Iso.homFromEquiv_apply, Iso.app_inv,
+        Cat.Hom.toNatIso_inv, Iso.homToEquiv_apply, Iso.app_hom, Cat.Hom.toNatIso_hom,
+        Category.assoc, Functor.map_comp]
       rw [F.mapComp'₀₁₃_inv_comp_mapComp'₀₂₃_hom_app_assoc _ _ _ _ _ _ rfl _ rfl,
         F.mapComp'₀₂₃_inv_comp_mapComp'₀₁₃_hom_app _ _ _ _ _ _ _ _ (by
-          simp only [← Quiver.Hom.comp_toLoc, ← op_comp, Over.w_assoc])])
+          simp [← Quiver.Hom.comp_toLoc, ← op_comp])])
 
 end
 
@@ -163,7 +163,7 @@ class IsPrestack (J : GrothendieckTopology C) : Prop where
 /-- If `F` is a prestack from `Cᵒᵖ` to `Cat` relatively to a Grothendieck topology `J`,
 and `M` and `N` are two objects in `F.obj (.mk (op S))`, this is the sheaf of
 morphisms from `M` to `N`: it sends an object `T : Over S` corresponding to
-a morphism `p : X ⟶ S` to the type of morphisms $p^* M ⟶ p^* N$. -/
+a morphism `p : X ⟶ S` to the type of morphisms $`p^* M ⟶ p^* N`. -/
 @[simps]
 def sheafHom (J : GrothendieckTopology C) [F.IsPrestack J]
     {S : C} (M N : F.obj (.mk (op S))) :

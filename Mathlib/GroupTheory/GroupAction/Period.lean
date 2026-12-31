@@ -10,7 +10,7 @@ public import Mathlib.GroupTheory.Exponent
 /-!
 # Period of a group action
 
-This module defines some helpful lemmas around [`MulAction.period`] and [`AddAction.period`].
+This module defines some helpful lemmas around `MulAction.period` and `AddAction.period`.
 The period of a point `a` by a group element `g` is the smallest `m` such that `g ^ m • a = a`
 (resp. `(m • g) +ᵥ a = a`) for a given `g : G` and `a : α`.
 

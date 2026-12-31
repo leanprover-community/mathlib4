@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chosen pullbacks along a morphism
 
@@ -43,7 +40,8 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits CartesianMonoidalCategory MonoidalCategory Over
+open Category Limits CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u₁} [Category.{v₁} C]
 
@@ -96,7 +94,6 @@ theorem unit_pullbackId_hom (X : C) [ChosenPullbacksAlong (𝟙 X)] :
 theorem pullbackId_hom_counit (X : C) [ChosenPullbacksAlong (𝟙 X)] :
     Functor.whiskerRight (pullbackId X).hom (Over.map (𝟙 X)) ≫ (id X).mapPullbackAdj.counit =
       (mapPullbackAdj (𝟙 X)).counit := by
-  have := Adjunction.rightAdjointUniq_hom_counit (mapPullbackAdj (𝟙 X)) (id X).mapPullbackAdj
   rw [pullbackId, Adjunction.rightAdjointUniq_hom_counit]
 
 /-- Every isomorphism has a functorial choice of pullbacks. -/
@@ -219,6 +216,10 @@ theorem hom_ext {W : C} {φ₁ φ₂ : W ⟶ pullbackObj f g} (h₁ : φ₁ ≫ 
 
 section Lift
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable {W : C} (a : W ⟶ Y) (b : W ⟶ Z) (h : a ≫ f = b ≫ g := by cat_disch)
 
 set_option backward.privateInPublic true in
@@ -233,7 +234,7 @@ theorem lift_fst : lift a b h ≫ fst f g = a := by
   let adj := mapPullbackAdj g
   let a' : (Over.map g).obj (Over.mk b) ⟶ Over.mk f := Over.homMk a h
   have : (Over.map g).map (adj.homEquiv (.mk b) (.mk f) (Over.homMk a)) ≫ fst' f g = a' := by
-    simp only [← Adjunction.homEquiv_counit, Equiv.symm_apply_apply, adj, a']
+    simp [← Adjunction.homEquiv_counit, adj, a']
   congrm $(this).left
 
 set_option backward.privateInPublic true in
@@ -276,13 +277,13 @@ variable {f g}
 theorem pullbackMap_fst {Y' Z' X' : C} {f' : Y' ⟶ X'} {g' : Z' ⟶ X'} [ChosenPullbacksAlong g']
     {γ₁ : Y' ⟶ Y} {γ₂ : Z' ⟶ Z} {γ₃ : X' ⟶ X} (comm₁ comm₂ := by cat_disch) :
     pullbackMap f g f' g' γ₁ γ₂ γ₃ comm₁ comm₂ ≫ fst f g = fst f' g' ≫ γ₁ := by
-  simp only [pullbackMap, lift_fst]
+  simp [pullbackMap]
 
 @[reassoc (attr := simp)]
 theorem pullbackMap_snd {Y' Z' X' : C} {f' : Y' ⟶ X'} {g' : Z' ⟶ X'} [ChosenPullbacksAlong g']
     {γ₁ : Y' ⟶ Y} {γ₂ : Z' ⟶ Z} {γ₃ : X' ⟶ X} (comm₁ comm₂ := by cat_disch) :
     pullbackMap f g f' g' γ₁ γ₂ γ₃ comm₁ comm₂ ≫ snd f g = snd f' g' ≫ γ₂ := by
-  simp only [pullbackMap, lift_snd]
+  simp [pullbackMap]
 
 @[simp]
 theorem pullbackMap_id : pullbackMap f g f g (𝟙 Y) (𝟙 Z) (𝟙 X) = 𝟙 _ := by

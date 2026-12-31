@@ -12,15 +12,15 @@ public import Mathlib.Topology.Algebra.UniformFilterBasis
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 
 /-!
 # Schwartz space
 
 This file defines the Schwartz space. Usually, the Schwartz space is defined as the set of smooth
-functions $f : ℝ^n → ℂ$ such that there exists $C_{αβ} > 0$ with $$|x^α ∂^β f(x)| < C_{αβ}$$ for
-all $x ∈ ℝ^n$ and for all multiindices $α, β$.
+functions $`f : ℝ^n → ℂ` such that there exists $`C_{αβ} > 0` with $$`|x^α ∂^β f(x)| < C_{αβ}` for
+all $`x ∈ ℝ^n` and for all multiindices `α, β`.
 In mathlib, we use a slightly different approach and define the Schwartz space as all
 smooth functions `f : E → F`, where `E` and `F` are real normed vector spaces such that for all
 natural numbers `k` and `n` we have uniform bounds `‖x‖ ^ k * ‖iteratedFDeriv ℝ n f x‖ < C`.
@@ -137,7 +137,7 @@ variable (f : 𝓢(E, F))
 /-- Auxiliary lemma, used in proving the more general result `isBigO_cocompact_rpow`. -/
 theorem isBigO_cocompact_zpow_neg_nat (k : ℕ) :
     f =O[cocompact E] (‖·‖ ^ (-k : ℤ)) := by
-  obtain ⟨d, _, hd'⟩ := f.decay k 0
+  obtain ⟨d, -, hd'⟩ := f.decay k 0
   simp only [norm_iteratedFDeriv_zero] at hd'
   simp_rw [isBigO_iff]
   refine ⟨d, Filter.Eventually.filter_mono Filter.cocompact_le_cofinite ?_⟩
@@ -366,11 +366,7 @@ instance instAddCommGroup : AddCommGroup 𝓢(E, F) := fast_instance% FunLike.ad
 
 @[deprecated (since := "2026-06-10")] protected alias sum_apply := sum_apply
 
-variable (E F)
-
 @[deprecated (since := "2026-06-10")] alias coeHom := FunLike.coeAddMonoidHom
-
-variable {E F}
 
 @[deprecated (since := "2026-06-10")] alias coe_coeHom := FunLike.coe_coeAddMonoidHom
 
@@ -438,6 +434,11 @@ theorem norm_iteratedFDeriv_le_seminorm (f : 𝓢(E, F)) (n : ℕ) (x₀ : E) :
   have := SchwartzMap.le_seminorm 𝕜 0 n f x₀
   rwa [pow_zero, one_mul] at this
 
+theorem norm_fderiv_le_seminorm (f : 𝓢(E, F)) (x₀ : E) :
+    ‖fderiv ℝ f x₀‖ ≤ (SchwartzMap.seminorm 𝕜 0 1) f := by
+  rw [← norm_iteratedFDeriv_one]
+  exact norm_iteratedFDeriv_le_seminorm 𝕜 f 1 x₀
+
 theorem norm_pow_mul_le_seminorm (f : 𝓢(E, F)) (k : ℕ) (x₀ : E) :
     ‖x₀‖ ^ k * ‖f x₀‖ ≤ (SchwartzMap.seminorm 𝕜 k 0) f := by
   have := SchwartzMap.le_seminorm 𝕜 k 0 f x₀
@@ -446,6 +447,16 @@ theorem norm_pow_mul_le_seminorm (f : 𝓢(E, F)) (k : ℕ) (x₀ : E) :
 theorem norm_le_seminorm (f : 𝓢(E, F)) (x₀ : E) : ‖f x₀‖ ≤ (SchwartzMap.seminorm 𝕜 0 0) f := by
   have := norm_pow_mul_le_seminorm 𝕜 f 0 x₀
   rwa [pow_zero, one_mul] at this
+
+/-- Mean value inequality for Schwartz functions. -/
+theorem norm_sub_le_seminorm_mul_norm (g : 𝓢(E, F)) {x y : E} :
+    ‖g y - g x‖ ≤ (SchwartzMap.seminorm 𝕜 0 1 g) * ‖y - x‖ := by
+  apply Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (s := Set.univ)
+  · fun_prop
+  · grind [norm_fderiv_le_seminorm]
+  · exact convex_univ
+  · simp
+  · simp
 
 variable (E F)
 
@@ -778,14 +789,11 @@ theorem smulLeftCLM_sub {g₁ g₂ : E → 𝕜} (hg₁ : g₁.HasTemperateGrowt
   ext f x
   simp [hg₁, hg₂, hg₁.sub hg₂, sub_smul]
 
+@[to_fun smulLeftCLM_fun_neg]
 theorem smulLeftCLM_neg {g : E → 𝕜} (hg : g.HasTemperateGrowth) :
     smulLeftCLM F (-g) = -smulLeftCLM F g := by
   ext f x
   simp [hg, hg.neg, neg_smul]
-
-theorem smulLeftCLM_fun_neg {g : E → 𝕜} (hg : g.HasTemperateGrowth) :
-    smulLeftCLM F (fun x ↦ -g x) = -smulLeftCLM F g :=
-  smulLeftCLM_neg hg
 
 theorem smulLeftCLM_sum {g : ι → E → 𝕜} {s : Finset ι} (hg : ∀ i ∈ s, (g i).HasTemperateGrowth) :
     smulLeftCLM F (fun x ↦ ∑ i ∈ s, g i x) = ∑ i ∈ s, smulLeftCLM F (g i) := by
@@ -1087,7 +1095,7 @@ section Integration
 
 /-! ### Integration -/
 
-open Real Filter MeasureTheory MeasureTheory.Measure Module
+open Real Filter MeasureTheory MeasureTheory.Measure
 
 variable [RCLike 𝕜]
 variable [NormedAddCommGroup D] [NormedSpace ℝ D]
@@ -1253,7 +1261,7 @@ where finally
     simpa [← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm,
       BoundedContinuousFunction.norm_le (apply_nonneg _ _)] using norm_le_seminorm 𝕜
 
-@[simp] theorem toZeroAtInftyCLM_apply (f : 𝓢(E, F)) (x : E) : toZeroAtInftyCLM 𝕜 E F f x = f x :=
+@[simp] theorem toZeroAtInftyCLM_apply (f : 𝓢(E, F)) : toZeroAtInftyCLM 𝕜 E F f = f.toZeroAtInfty :=
   rfl
 
 end ZeroAtInfty
@@ -1263,9 +1271,9 @@ section Lp
 /-! ### Inclusion into L^p space -/
 
 open MeasureTheory
-open scoped NNReal ENNReal
+open scoped ENNReal
 
-variable [NormedAddCommGroup D] [MeasurableSpace D] [MeasurableSpace E] [OpensMeasurableSpace E]
+variable [MeasurableSpace E] [OpensMeasurableSpace E]
   [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 
 variable (𝕜 F) in
@@ -1312,7 +1320,7 @@ variable [SecondCountableTopologyEither E F]
 
 /-- Schwartz functions are in `L^∞`; does not require `hμ.HasTemperateGrowth`. -/
 theorem memLp_top (f : 𝓢(E, F)) (μ : Measure E := by volume_tac) : MemLp f ⊤ μ := by
-  rcases f.decay 0 0 with ⟨C, _, hC⟩
+  rcases f.decay 0 0 with ⟨C, -, hC⟩
   refine memLp_top_of_bound f.continuous.aestronglyMeasurable C (ae_of_all μ fun x ↦ ?_)
   simpa using hC x
 

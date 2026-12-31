@@ -9,9 +9,6 @@ public import Mathlib.Topology.Homeomorph.Quotient
 
 import Mathlib.Topology.Homeomorph.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bourbaki Strict Maps
 
@@ -42,7 +39,7 @@ We provide several equivalent ways to characterize a strict map `f`:
 
 @[expose] public section
 
-open Function Set Topology Setoid
+open Function Set Setoid
 
 namespace Topology
 

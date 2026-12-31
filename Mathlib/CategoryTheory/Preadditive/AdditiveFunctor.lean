@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additive Functors
 
@@ -135,7 +132,8 @@ lemma hasZeroObject_of_additive [HasZeroObject C] :
     HasZeroObject D where
   zero := ⟨F.obj 0, by rw [IsZero.iff_id_eq_zero, ← F.map_id, id_zero, F.map_zero]⟩
 
-open Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 lemma Additive.of_isZero {F : C ⥤ D} (hF : IsZero F) :
     F.Additive where
@@ -192,8 +190,6 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [Preadditive D] (F : C ⥤ D)
 
 open CategoryTheory.Limits
-
-open CategoryTheory.Preadditive
 
 set_option backward.isDefEq.respectTransparency false in
 instance (priority := 100) preservesFiniteBiproductsOfAdditive [Additive F] :

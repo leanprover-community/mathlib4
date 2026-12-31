@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Idempotents.FunctorExtension
 
 import Mathlib.CategoryTheory.MorphismProperty.Retract
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Left resolutions which preserve the zero object
 
@@ -44,7 +41,7 @@ namespace CategoryTheory.Abelian
 variable {A C : Type*} [Category* C] [Category* A] {ι : C ⥤ A}
   (Λ : LeftResolution ι)
 
-open Idempotents Limits MorphismProperty
+open Idempotents MorphismProperty
 
 namespace LeftResolution
 

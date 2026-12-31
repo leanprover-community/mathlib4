@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Preimage
 public import Mathlib.Data.Rat.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Miscellaneous definitions, lemmas, and constructions using finsupp
 
@@ -42,7 +39,7 @@ noncomputable section
 
 open Finset Function
 
-variable {α β γ ι M N P G H R S : Type*}
+variable {α β γ ι M N G R : Type*}
 
 namespace Finsupp
 
@@ -168,7 +165,7 @@ theorem equivMapDomain_single (f : α ≃ β) (a : α) (b : M) :
     equivMapDomain f (single a b) = single (f a) b := by
   classical
     ext x
-    simp only [single_apply, Equiv.symm_apply_eq, equivMapDomain_apply]
+    simp [single_apply, Equiv.symm_apply_eq]
 
 @[simp]
 theorem equivMapDomain_zero {f : α ≃ β} : equivMapDomain f (0 : α →₀ M) = (0 : β →₀ M) := by
@@ -178,6 +175,11 @@ theorem equivMapDomain_zero {f : α ≃ β} : equivMapDomain f (0 : α →₀ M)
 theorem prod_equivMapDomain [CommMonoid N] (f : α ≃ β) (l : α →₀ M) (g : β → M → N) :
     prod (equivMapDomain f l) g = prod l (fun a m => g (f a) m) := by
   simp [prod, equivMapDomain]
+
+@[simp]
+theorem range_equivMapDomain (f : α ≃ β) (l : α →₀ M) :
+    Set.range (equivMapDomain f l) = Set.range l :=
+  f.symm.surjective.range_comp l
 
 /--
 Given `f : α ≃ β`, the finitely supported function spaces are also in bijection:
@@ -340,6 +342,10 @@ theorem mapDomain_equiv_apply {f : α ≃ β} (x : α →₀ M) (a : β) :
   · rintro ⟨a, ha, rfl⟩
     simpa [f.injective]
 
+lemma mapDomain_eq_single_add_mapDomain_erase (f : α → β) (a : α) :
+    v.mapDomain f = single (f a) (v a) + (v.erase a).mapDomain f := by
+  rw [← mapDomain_single, ← mapDomain_add, single_add_erase]
+
 /-- `Finsupp.mapDomain` is an `AddMonoidHom`. -/
 @[simps]
 def mapDomain.addMonoidHom (f : α → β) : (α →₀ M) →+ β →₀ M where
@@ -492,6 +498,10 @@ theorem mapDomain_injOn (S : Set α) {f : α → β} (hf : Set.InjOn f S) :
 theorem equivMapDomain_eq_mapDomain {M} [AddCommMonoid M] (f : α ≃ β) (l : α →₀ M) :
     equivMapDomain f l = mapDomain f l := by ext x; simp
 
+@[simp]
+theorem range_mapDomain_of_equiv (f : α ≃ β) : Set.range (mapDomain f v) = Set.range v := by
+  rw [← equivMapDomain_eq_mapDomain, range_equivMapDomain]
+
 end MapDomain
 
 /-! ### Declarations about `comapDomain` -/
@@ -626,7 +636,7 @@ theorem mapDomain_comapDomain_nat_add_one (l : ℕ →₀ M) :
     mapDomain (· + 1) (comapDomain.addMonoidHom (add_left_injective 1) l) = l.erase 0 := by
   refine .trans ?_ (mapDomain_comapDomain _ (add_left_injective 1) _ fun _ ↦ ?_)
   · congr; ext; simp
-  · simp_all [Nat.pos_iff_ne_zero]
+  · simp [Nat.pos_iff_ne_zero]
 
 theorem comapDomain_mapDomain (hf : Function.Injective f) (l : α →₀ M) :
     comapDomain f (mapDomain f l) hf.injOn = l := by
@@ -824,7 +834,7 @@ end Zero
 
 section AddZeroClass
 
-variable [AddZeroClass M] {p : α → Prop} {v v' : α →₀ M}
+variable [AddZeroClass M] {p : α → Prop}
 
 @[simp]
 theorem subtypeDomain_add {v v' : α →₀ M} :

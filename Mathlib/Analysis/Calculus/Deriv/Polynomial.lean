@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivatives of polynomials
 
@@ -37,8 +34,6 @@ derivative, polynomial
 public section
 
 universe u
-
-open scoped Polynomial
 
 open ContinuousLinearMap (smulRight)
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.LocallyFinsupp
 public import Mathlib.Topology.Spectral.Prespectral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pushforward of functions with locally finite support
 
@@ -33,7 +30,7 @@ specialized to the degree of the residue field extension
 
 @[expose] public section
 
-open Set TopologicalSpace
+open Set
 
 variable {X Y R : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {f : X → Y} (hf : IsSpectralMap f) (w : X → R)

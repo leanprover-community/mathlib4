@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Abelian.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Moore complex
 
@@ -31,8 +28,8 @@ See `Mathlib/AlgebraicTopology/DoldKan/Equivalence.lean`.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/0194
-* https://ncatlab.org/nlab/show/Moore+complex
+* {url}`https://stacks.math.columbia.edu/tag/0194`
+* {url}`https://ncatlab.org/nlab/show/Moore+complex`
 -/
 
 @[expose] public section
@@ -102,7 +99,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem d_squared (n : ℕ) : objD X (n + 1) ≫ objD X n = 0 := by
   -- It's a pity we need to do a case split here;
     -- after the first rw the proofs are almost identical
-  rcases n with _ | n <;> dsimp [objD]
+  rcases n with - | n <;> dsimp [objD]
   · rw [Subobject.factorThru_arrow_assoc, Category.assoc, ← Fin.castSucc_zero,
       ← X.δ_comp_δ_assoc (Fin.zero_le (0 : Fin 2)),
       ← factorThru_arrow _ _ (finset_inf_arrow_factors Finset.univ _ (0 : Fin 2) (by simp)),
@@ -121,7 +118,7 @@ def obj (X : SimplicialObject C) : ChainComplex C ℕ :=
     (-- the coercion here picks a representative of the subobject
       objD X) (d_squared X)
 
-variable {X} {Y : SimplicialObject C} (f : X ⟶ Y)
+variable {X} {Y : SimplicialObject C}
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

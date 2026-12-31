@@ -50,12 +50,13 @@ distribute over pointwise operations. For example,
 
 For `α` a semigroup/monoid, `Filter α` is a semigroup/monoid.
 As an unfortunate side effect, this means that `n • f`, where `n : ℕ`, is ambiguous between
-pointwise scaling and repeated pointwise addition. See note [pointwise nat action].
+pointwise scaling and repeated pointwise addition. See {library_note}`pointwise nat action`.
 
 ## Implementation notes
 
 We put all instances in the scope `Pointwise`, so that these instances are not available by
-default. Note that we do not mark them as reducible (as argued by note [reducible non-instances])
+default. Note that we do not mark them as reducible
+(as argued by {library_note}`reducible non-instances`)
 since we expect the scope to be open whenever the instances are actually used (and making the
 instances reducible changes the behavior of `simp`).
 
@@ -66,7 +67,8 @@ filter multiplication, filter addition, pointwise addition, pointwise multiplica
 
 @[expose] public section
 
-open Function Set Filter Pointwise
+open Function Set Filter
+open scoped Pointwise
 
 variable {F α β γ : Type*}
 
@@ -489,18 +491,18 @@ instance covariant_swap_div : CovariantClass (Filter α) (Filter α) (swap (· /
 end Div
 
 /-- Repeated pointwise multiplication (not the same as pointwise repeated multiplication!) of a
-`Filter`. See Note [pointwise nat action]. -/
+`Filter`. See {library_note}`pointwise nat action`. -/
 @[to_additive (attr := instance_reducible)
 /-- Repeated pointwise addition (not the same as pointwise repeated addition!) of a `Filter`. See
-Note [pointwise nat action]. -/]
+{library_note}`pointwise nat action`. -/]
 protected def instNPow [One α] [Mul α] : Pow (Filter α) ℕ :=
   ⟨fun s n => npowRec n s⟩
 
 /-- Repeated pointwise multiplication/division (not the same as pointwise repeated
-multiplication/division!) of a `Filter`. See Note [pointwise nat action]. -/
+multiplication/division!) of a `Filter`. See {library_note}`pointwise nat action`. -/
 @[to_additive (attr := instance_reducible)
 /-- Repeated pointwise addition/subtraction (not the same as pointwise repeated
-addition/subtraction!) of a `Filter`. See Note [pointwise nat action]. -/]
+addition/subtraction!) of a `Filter`. See {library_note}`pointwise nat action`. -/]
 protected def instZPow [One α] [Mul α] [Inv α] : Pow (Filter α) ℤ :=
   ⟨fun s n => zpowRec npowRec n s⟩
 
@@ -573,7 +575,7 @@ end MulOneClass
 
 section Monoid
 
-variable [Monoid α] {f g : Filter α} {s : Set α} {a : α} {n : ℕ}
+variable [Monoid α] {f : Filter α} {s : Set α} {a : α}
 
 /-- `Filter α` is a `Monoid` under pointwise operations if `α` is. -/
 @[to_additive (attr := instance_reducible)

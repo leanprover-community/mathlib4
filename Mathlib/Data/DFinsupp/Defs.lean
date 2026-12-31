@@ -312,7 +312,7 @@ theorem filter_add [∀ i, AddZeroClass (β i)] (p : ι → Prop) [DecidablePred
   ext
   simp [ite_add_zero]
 
-variable (γ β)
+variable (β)
 
 /-- `DFinsupp.filter` as an `AddMonoidHom`. -/
 @[simps]
@@ -322,7 +322,7 @@ def filterAddMonoidHom [∀ i, AddZeroClass (β i)] (p : ι → Prop) [Decidable
   map_zero' := filter_zero p
   map_add' := filter_add p
 
-variable {γ β}
+variable {β}
 
 @[simp]
 theorem filter_neg [∀ i, AddGroup (β i)] (p : ι → Prop) [DecidablePred p] (f : Π₀ i, β i) :
@@ -361,7 +361,7 @@ theorem subtypeDomain_add [∀ i, AddZeroClass (β i)] {p : ι → Prop} [Decida
     (v v' : Π₀ i, β i) : (v + v').subtypeDomain p = v.subtypeDomain p + v'.subtypeDomain p :=
   DFunLike.coe_injective rfl
 
-variable (γ β)
+variable (β)
 
 /-- `subtypeDomain` but as an `AddMonoidHom`. -/
 @[simps]
@@ -371,7 +371,7 @@ def subtypeDomainAddMonoidHom [∀ i, AddZeroClass (β i)] (p : ι → Prop) [De
   map_zero' := subtypeDomain_zero
   map_add' := subtypeDomain_add
 
-variable {γ β}
+variable {β}
 
 @[simp]
 theorem subtypeDomain_neg [∀ i, AddGroup (β i)] {p : ι → Prop} [DecidablePred p] {v : Π₀ i, β i} :
@@ -626,8 +626,6 @@ def update : Π₀ i, β i :=
           · exact Or.inl (Multiset.mem_cons_of_mem hj)
           · exact Or.inr ((Function.update_of_ne hi.symm b _).trans hj)⟩⟩
 
-variable (j : ι)
-
 @[simp, norm_cast] lemma coe_update : (f.update i b : ∀ i : ι, β i) = Function.update f i b := rfl
 
 @[simp]
@@ -739,27 +737,27 @@ protected theorem induction {p : (Π₀ i, β i) → Prop} (f : Π₀ i, β i) (
   induction s using Trunc.induction_on with | _ s
   obtain ⟨s, H⟩ := s
   induction s using Multiset.induction_on generalizing f with
-  | empty =>
+  | zero =>
     have : f = 0 := funext fun i => (H i).resolve_left (Multiset.notMem_zero _)
     subst this
     exact h0
-  | cons i s ih => ?_
-  have H2 : p (erase i ⟨f, Trunc.mk ⟨i ::ₘ s, H⟩⟩) := by
-    dsimp only [erase, Trunc.map, Trunc.bind, Trunc.liftOn, Trunc.lift_mk,
-      Function.comp, Subtype.coe_mk]
-    have H2 : ∀ j, j ∈ s ∨ ite (j = i) 0 (f j) = 0 := by grind
-    have H3 : ∀ aux, (⟨fun j : ι => ite (j = i) 0 (f j), Trunc.mk ⟨i ::ₘ s, aux⟩⟩ : Π₀ i, β i) =
-        ⟨fun j : ι => ite (j = i) 0 (f j), Trunc.mk ⟨s, H2⟩⟩ :=
-      fun _ ↦ ext fun _ => rfl
-    rw [H3]
-    apply ih
-  have H3 : single i _ + _ = (⟨f, Trunc.mk ⟨i ::ₘ s, H⟩⟩ : Π₀ i, β i) := single_add_erase _ _
-  rw [← H3]
-  change p (single i (f i) + _)
-  rcases Classical.em (f i = 0) with h | h
-  · rw [h, single_zero, zero_add]
-    exact H2
-  grind
+  | cons i s ih =>
+    have H2 : p (erase i ⟨f, Trunc.mk ⟨i ::ₘ s, H⟩⟩) := by
+      dsimp only [erase, Trunc.map, Trunc.bind, Trunc.liftOn, Trunc.lift_mk,
+        Function.comp, Subtype.coe_mk]
+      have H2 : ∀ j, j ∈ s ∨ ite (j = i) 0 (f j) = 0 := by grind
+      have H3 : ∀ aux, (⟨fun j : ι => ite (j = i) 0 (f j), Trunc.mk ⟨i ::ₘ s, aux⟩⟩ : Π₀ i, β i) =
+          ⟨fun j : ι => ite (j = i) 0 (f j), Trunc.mk ⟨s, H2⟩⟩ :=
+        fun _ ↦ ext fun _ => rfl
+      rw [H3]
+      apply ih
+    have H3 : single i _ + _ = (⟨f, Trunc.mk ⟨i ::ₘ s, H⟩⟩ : Π₀ i, β i) := single_add_erase _ _
+    rw [← H3]
+    change p (single i (f i) + _)
+    rcases Classical.em (f i = 0) with h | h
+    · rw [h, single_zero, zero_add]
+      exact H2
+    grind
 
 theorem induction₂ {p : (Π₀ i, β i) → Prop} (f : Π₀ i, β i) (h0 : p 0)
     (ha : ∀ (i b) (f : Π₀ i, β i), f i = 0 → b ≠ 0 → p f → p (f + single i b)) : p f :=
@@ -793,7 +791,7 @@ theorem mk_sub [∀ i, AddGroup (β i)] {s : Finset ι} {x y : ∀ i : (↑s : S
   ext fun i => by simp only [sub_apply, mk_apply]; split_ifs <;> [rfl; rw [sub_zero]]
 
 /-- If `s` is a subset of `ι` then `mk_addGroupHom s` is the canonical additive
-group homomorphism from $\prod_{i\in s}\beta_i$ to $\prod_{\mathtt{i : \iota}}\beta_i$. -/
+group homomorphism from $`\prod_{i\in s}\beta_i` to $`\prod_{\mathtt{i : \iota}}\beta_i`. -/
 def mkAddGroupHom [∀ i, AddGroup (β i)] (s : Finset ι) :
     (∀ i : (s : Set ι), β ↑i) →+ Π₀ i : ι, β i where
   toFun := mk s
@@ -853,7 +851,7 @@ def subtypeSupportEqEquiv (s : Finset ι) :
     ext i
     simpa using Eq.symm
   right_inv f := by
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was: `grind` -/
@@ -1033,8 +1031,6 @@ instance [∀ i, Zero (β i)] [∀ i, DecidableEq (β i)] : DecidableEq (Π₀ i
 end DecidableEq
 
 section Equiv
-
-open Finset
 
 variable {κ : Type*}
 

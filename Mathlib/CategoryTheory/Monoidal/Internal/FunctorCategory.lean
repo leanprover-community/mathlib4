@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Mon (C ⥤ D) ≌ C ⥤ Mon D`
 
@@ -37,7 +34,7 @@ if the appropriate framework was available.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory MonObj ComonObj
+open CategoryTheory MonObj ComonObj
 
 namespace CategoryTheory.Monoidal
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # functors between categories of sheaves
 
@@ -44,7 +41,6 @@ open scoped AlgebraicGeometry
 
 variable {C : Type u} [Category.{v} C]
 variable {X Y : TopCat.{w}} (f : X ⟶ Y)
-variable ⦃ι : Type w⦄ {U : ι → Opens Y}
 
 namespace TopCat
 

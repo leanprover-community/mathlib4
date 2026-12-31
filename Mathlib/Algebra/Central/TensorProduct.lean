@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Flat.Basic
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about tensor products of central algebras
 
@@ -37,7 +34,7 @@ public section
 
 universe u v
 
-open TensorProduct
+open scoped TensorProduct
 
 variable (K B C : Type*) [CommSemiring K] [Semiring B] [Semiring C] [Algebra K B] [Algebra K C]
 

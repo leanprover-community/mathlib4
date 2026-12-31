@@ -10,9 +10,6 @@ public import Mathlib.Probability.Distributions.SetBernoulli
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 import Mathlib.Order.Interval.Set.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binomial random variables
 
@@ -48,11 +45,11 @@ use `map_cast_binomial`.
 public section
 
 open MeasureTheory Set Measure
-open scoped NNReal ProbabilityTheory unitInterval ENNReal
+open scoped unitInterval
 
 namespace ProbabilityTheory
 variable {R Ω : Type*} [MeasurableSpace R] [AddMonoidWithOne R] {m : MeasurableSpace Ω}
-  {P : Measure Ω} {X : Ω → R} {n : ℕ} {p : I}
+  {P : Measure Ω} {n : ℕ} {p : I}
 
 /-- The binomial probability distribution with parameter `p`. -/
 @[expose]
@@ -182,7 +179,7 @@ end Integral
 
 variable {X : Ω → ℝ}
 
-/-- **Expectation of a binomial random variable**.
+/-- *Expectation of a binomial random variable*.
 
 The expectation of a binomial random variable with parameters `n` and `p` is `pn`. -/
 theorem integral_of_hasLaw_binomial (hX : HasLaw X Bin(ℝ, n, p) P) : P[X] = p.val * n := by

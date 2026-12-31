@@ -6,11 +6,6 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Facts about `CFC.posPart` and `CFC.negPart` involving norms
 

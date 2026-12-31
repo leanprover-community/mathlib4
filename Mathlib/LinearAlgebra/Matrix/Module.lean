@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Data.Matrix.Basis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mₙ(R)-module structure on `Mⁿ`
 
@@ -87,7 +84,7 @@ end Matrix.Module
 
 namespace LinearMap
 
-open Matrix.Module
+open scoped Matrix.Module
 
 variable (ι) in
 /-- The induced linear map from `Mⁿ` to `Nⁿ` by a linear map `f : M → N`, this is the matrix linear

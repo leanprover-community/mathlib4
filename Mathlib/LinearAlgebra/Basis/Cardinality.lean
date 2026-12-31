@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Pigeonhole
 
 import Mathlib.LinearAlgebra.Span.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results relating bases and cardinality.
 -/
@@ -22,7 +19,8 @@ public section
 
 section Finite
 
-open Module Cardinal Set Submodule Finsupp
+open Module Set Submodule Finsupp
+open scoped Cardinal
 
 universe u v w w'
 

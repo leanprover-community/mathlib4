@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.RingedSpace.PresheafedSpace
 public import Mathlib.Topology.Sheaves.Stalks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Stalks for presheafed spaces
 
@@ -26,7 +23,7 @@ noncomputable section
 universe v u v' u'
 
 open Opposite CategoryTheory CategoryTheory.Category CategoryTheory.Functor CategoryTheory.Limits
-  AlgebraicGeometry TopologicalSpace Topology
+  TopologicalSpace Topology
 
 variable {C : Type u} [Category.{v} C] [HasColimits C]
 

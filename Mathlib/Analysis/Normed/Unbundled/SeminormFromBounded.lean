@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # seminormFromBounded
 
@@ -49,8 +46,6 @@ seminormFromBounded, RingSeminorm, Nonarchimedean
 @[expose] public section
 
 noncomputable section
-
-open scoped Topology NNReal
 
 variable {R : Type _} [CommRing R] (f : R → ℝ) {c : ℝ}
 

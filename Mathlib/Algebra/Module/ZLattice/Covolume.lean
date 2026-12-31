@@ -10,9 +10,6 @@ public import Mathlib.Analysis.BoxIntegral.UnitPartition
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Covolume of ℤ-lattices
 
@@ -58,7 +55,7 @@ noncomputable section
 
 namespace ZLattice
 
-open Submodule MeasureTheory Module MeasureTheory Module ZSpan
+open Submodule MeasureTheory Module ZSpan
 
 section General
 
@@ -76,12 +73,15 @@ section Basic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [MeasurableSpace E] [BorelSpace E]
 variable (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (μ : Measure E := by volume_tac) [Measure.IsAddHaarMeasure μ]
 
 set_option backward.privateInPublic true in
 theorem covolume_eq_measure_fundamentalDomain {F : Set E} (h : IsAddFundamentalDomain L F μ) :
     covolume L μ = μ.real F := by
-  have : MeasurableVAdd L E := (inferInstance : MeasurableVAdd L.toAddSubgroup E)
   have : VAddInvariantMeasure L E μ := (inferInstance : VAddInvariantMeasure L.toAddSubgroup E μ)
   congrm $(h.covolume_eq_volume μ).toReal
 
@@ -214,7 +214,8 @@ namespace covolume
 
 section General
 
-open Filter Fintype Pointwise BoxIntegral Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -298,7 +299,8 @@ end General
 
 section Pi
 
-open Filter Fintype Pointwise Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -343,7 +345,8 @@ end Pi
 
 section InnerProductSpace
 
-open Filter Pointwise Bornology
+open Filter Bornology
+open scoped Pointwise
 
 open scoped Topology
 

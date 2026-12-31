@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Group.Action
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A.e. stabilizer of a set
 
@@ -37,7 +34,7 @@ open Filter Set MeasureTheory
 open scoped Pointwise
 
 variable (G : Type*) {α : Type*} [Group G] [MulAction G α]
-  {_ : MeasurableSpace α} (μ : Measure α) [SMulInvariantMeasure G α μ]
+  {_ : MeasurableSpace α} [MeasurableConstSMul G α] (μ : Measure α) [SMulInvariantMeasure G α μ]
 
 namespace MulAction
 

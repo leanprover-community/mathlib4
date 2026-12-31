@@ -13,9 +13,6 @@ public import Mathlib.Data.Fintype.Sigma
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Fintype.Vector
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators over a fintype
 
@@ -170,7 +167,7 @@ Note that this is just a composition of easier lemmas, but there's some glue mis
 smooth enough not to need this lemma. -/
 lemma card_filter_piFinset_eq_of_mem [∀ i, DecidableEq (α i)]
     (s : ∀ i, Finset (α i)) (i : ι) {a : α i} (ha : a ∈ s i) :
-    #{f ∈ piFinset s | f i = a} = ∏ j ∈ univ.erase i, #(s j) := by
+    #{f ∈ piFinset s | f i = a} = ∏ j ∈ univ.erase i, #(s j) :=
   calc
     _ = ∏ j, #(Function.update s i {a} j) := by
       rw [← piFinset_update_singleton_eq_filter_piFinset_eq _ _ ha, Fintype.card_piFinset]
@@ -237,8 +234,8 @@ theorem Fin.prod_univ_eq_prod_range [CommMonoid α] (f : ℕ → α) (n : ℕ) :
 theorem Finset.prod_fin_eq_prod_range [CommMonoid β] {n : ℕ} (c : Fin n → β) :
     ∏ i, c i = ∏ i ∈ Finset.range n, if h : i < n then c ⟨i, h⟩ else 1 := by
   rw [← Fin.prod_univ_eq_prod_range, Finset.prod_congr rfl]
-  rintro ⟨i, hi⟩ _
-  simp only [hi, dite_eq_left]
+  rintro ⟨i, hi⟩ -
+  simp [hi]
 
 @[to_additive]
 theorem Finset.prod_toFinset_eq_subtype {M : Type*} [CommMonoid M] [Fintype α] (p : α → Prop)
