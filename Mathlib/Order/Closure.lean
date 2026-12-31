@@ -146,6 +146,8 @@ variable {c} {x y : α}
 
 theorem IsClosed.closure_eq : c.IsClosed x → c x = x := c.isClosed_iff.1
 
+theorem IsClosed.isFixedPt_closure (h : c.IsClosed x) : Function.IsFixedPt c x := h.closure_eq
+
 /-- The set of closed elements for `c` is exactly its range. -/
 theorem setOfPred_isClosed_eq_range_closure : {x | c.IsClosed x} = Set.range c := by
   ext x; exact ⟨fun hx ↦ ⟨x, hx.closure_eq⟩, by rintro ⟨y, rfl⟩; exact c.isClosed_closure _⟩
