@@ -67,7 +67,7 @@ def LeftExtension.opEquivalence : (L.LeftExtension F)ᵒᵖ ≌ L.op.RightExtens
 variable (L F) in
 /-- Right extensions of `F` along `L` are contravariantly equivalent to left extensions of `F.op`
 along `L.op`. -/
-@[simps]
+@[implicit_reducible, simps]
 def RightExtension.opEquivalence : (L.RightExtension F)ᵒᵖ ≌ L.op.LeftExtension F.op where
   functor.obj E := E.unop.op
   functor.map f := StructuredArrow.homMk (NatTrans.op f.unop.left) (by
