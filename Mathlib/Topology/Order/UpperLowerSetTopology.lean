@@ -110,7 +110,7 @@ protected def rec {motive : WithUpperSet X → Sort*} (toUpperSet : ∀ a, motiv
 instance [Nonempty X] : Nonempty (WithUpperSet X) := ‹Nonempty X›
 instance [Inhabited X] : Inhabited (WithUpperSet X) := ‹Inhabited X›
 
-variable [Preorder X] [Preorder Y]
+variable [Preorder X]
 
 instance : Preorder (WithUpperSet X) := ‹Preorder X›
 

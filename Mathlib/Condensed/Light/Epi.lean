@@ -123,8 +123,6 @@ open CategoryTheory.Limits.SequentialProduct
 
 namespace LightCondensed
 
-variable (n : ℕ)
-
 attribute [local instance] functorMap_epi Abelian.hasFiniteBiproducts
 
 variable {R : Type u} [Ring R] {M N : ℕ → LightCondMod.{u} R} (f : ∀ n, M n ⟶ N n) [∀ n, Epi (f n)]

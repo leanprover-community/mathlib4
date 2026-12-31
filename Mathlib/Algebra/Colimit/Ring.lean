@@ -172,7 +172,7 @@ section OfZeroExact
 
 variable (f' : ∀ i j, i ≤ j → G i →+* G j)
 variable [DirectedSystem G fun i j h ↦ f' i j h] [IsDirectedOrder ι]
-variable (G f)
+variable (G)
 
 open _root_.DirectLimit in
 /-- The direct limit constructed as a quotient of the free commutative ring is isomorphic to

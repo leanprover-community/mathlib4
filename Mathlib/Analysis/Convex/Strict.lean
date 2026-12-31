@@ -41,7 +41,7 @@ variable [AddCommMonoid E] [AddCommMonoid F]
 
 section SMul
 
-variable [SMul 𝕜 E] [SMul 𝕜 F] (s : Set E)
+variable [SMul 𝕜 E] (s : Set E)
 
 variable {s}
 variable {x y : E} {a b : 𝕜}
@@ -203,7 +203,7 @@ end AddCancelCommMonoid
 
 section AddCommGroup
 
-variable [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F]
+variable [AddCommGroup E] [Module 𝕜 E]
 
 section continuous_add
 
@@ -347,7 +347,7 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Topological
 
 section AddCommGroup
 
-variable [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E} {x : E}
+variable [AddCommGroup E] [Module 𝕜 E] {s : Set E} {x : E}
 
 /-- Alternative definition of set strict convexity, using division. -/
 theorem strictConvex_iff_div :

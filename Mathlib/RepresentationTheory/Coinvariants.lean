@@ -409,14 +409,12 @@ sending `A, B` to `A ⊗[k[G]] B`, where we give `A` the `k[G]ᵐᵒᵖ`-module 
 noncomputable abbrev coinvariantsTensor : Rep k G ⥤ Rep k G ⥤ ModuleCat.{u} k :=
   (Functor.postcompose₂.obj (coinvariantsFunctor k G)).obj (MonoidalCategory.curriedTensor _)
 
-variable {k G} (A B)
+variable {k G}
 
 /-- The bilinear map sending `a : A, b : B` to `⟦a ⊗ₜ b⟧` in `(A ⊗[k] B)_G`. -/
 noncomputable abbrev coinvariantsTensorMk (A B : Rep.{u} k G) :
     A →ₗ[k] B →ₗ[k] ((coinvariantsTensor k G).obj A).obj B :=
   (TensorProduct.mk k A B).compr₂ (Coinvariants.mk (A.ρ.tprod B.ρ))
-
-variable {A B}
 
 lemma coinvariantsTensorMk_apply {A B : Rep.{u} k G} (a : A) (b : B) :
     coinvariantsTensorMk A B a b = Coinvariants.mk _ (a ⊗ₜ[k] b) := rfl

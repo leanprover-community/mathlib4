@@ -129,7 +129,7 @@ theorem lift_apply (f : M →ₗ[A] N →ₗ[R] P) (a : M ⊗[R] N) :
 theorem lift_tmul (f : M →ₗ[A] N →ₗ[R] P) (x : M) (y : N) : lift f (x ⊗ₜ y) = f x y :=
   rfl
 
-variable (R A B M N P Q)
+variable (R A B M N P)
 
 section
 variable [Module B P] [IsScalarTower R B P] [SMulCommClass A B P]
@@ -182,7 +182,7 @@ nonrec def mk (A M N : Type*) [Semiring A]
     [AddCommMonoid N] [Module R N] : M →ₗ[A] N →ₗ[R] M ⊗[R] N :=
   { mk R M N with map_smul' := fun _ _ => rfl }
 
-variable {R A B M N P Q}
+variable {R A B M N P}
 
 /-- The heterobasic version of `mk` coincides with the regular version. -/
 lemma mk_eq : mk R R M N = TensorProduct.mk R M N := rfl
@@ -451,7 +451,7 @@ def cancelBaseChange : M ⊗[A] (A ⊗[R] N) ≃ₗ[B] M ⊗[R] N :=
 def distribBaseChange : A ⊗[R] (N ⊗[R] Q) ≃ₗ[A] (A ⊗[R] N) ⊗[A] (A ⊗[R] Q) :=
   (cancelBaseChange .. ≪≫ₗ assoc ..).symm
 
-variable {M P N Q}
+variable {M N Q}
 
 @[simp]
 theorem cancelBaseChange_tmul (m : M) (n : N) (a : A) :
@@ -505,7 +505,7 @@ def leftComm : M ⊗[A] (P ⊗[R] Q) ≃ₗ[A] P ⊗[A] (M ⊗[R] Q) :=
   let e₃ := assoc R A A P M Q
   e₁ ≪≫ₗ e₂ ≪≫ₗ e₃
 
-variable {M N P Q}
+variable {M P Q}
 
 @[simp]
 theorem leftComm_tmul (m : M) (p : P) (q : Q) :
@@ -546,7 +546,7 @@ def rightComm : (M ⊗[S] P) ⊗[R] Q ≃ₗ[B] (M ⊗[R] Q) ⊗[S] P :=
       (AlgebraTensorModule.mk _ _ _ _).compr₂ (AlgebraTensorModule.mk _ _ _ _))))
     (by ext; simp) (by ext; simp)
 
-variable {M N P Q}
+variable {M P Q}
 
 @[simp]
 theorem rightComm_tmul (m : M) (p : P) (q : Q) :

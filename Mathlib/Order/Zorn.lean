@@ -190,7 +190,7 @@ theorem IsChain.exists_maxChain (hc : IsChain r c) : ∃ M, @IsMaxChain _ r M �
 
 namespace Flag
 
-variable [Preorder α] {c : Set α} {s : Flag α} {a b : α}
+variable [Preorder α] {c : Set α} {a b : α}
 
 lemma _root_.IsLEChain.exists_subset_flag (hc : IsLEChain c) : ∃ s : Flag α, c ⊆ s :=
   let ⟨s, hs, hcs⟩ := hc.exists_maxChain; ⟨ofIsMaxChain s hs, hcs⟩

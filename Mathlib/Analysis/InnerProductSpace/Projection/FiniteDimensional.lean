@@ -75,8 +75,6 @@ theorem linearEquiv_det_reflection : K.reflection.det = (-1) ^ finrank 𝕜 Kᗮ
 
 end FiniteDimensional
 
-variable {K}
-
 open Module
 
 /-- Given a finite-dimensional subspace `K₂`, and a subspace `K₁`

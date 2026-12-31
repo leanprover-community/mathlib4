@@ -111,7 +111,7 @@ lemma condition (c : Wedge F) {i j : J} (f : i ⟶ j) :
 
 namespace IsLimit
 
-variable {c : Wedge F} (hc : IsLimit c)
+variable {c : Wedge F}
 
 lemma hom_ext (hc : IsLimit c) {X : C} {f g : X ⟶ c.pt} (h : ∀ j, f ≫ c.ι j = g ≫ c.ι j) :
     f = g :=
@@ -173,7 +173,7 @@ lemma condition (c : Cowedge F) {i j : J} (f : i ⟶ j) :
 
 namespace IsColimit
 
-variable {c : Cowedge F} (hc : IsColimit c)
+variable {c : Cowedge F}
 
 lemma hom_ext (hc : IsColimit c) {X : C} {f g : c.pt ⟶ X} (h : ∀ j, c.π j ≫ f = c.π j ≫ g) :
     f = g :=

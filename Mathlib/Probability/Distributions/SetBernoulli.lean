@@ -33,7 +33,7 @@ open MeasureTheory Measure unitInterval
 open scoped ENNReal
 
 namespace ProbabilityTheory
-variable {ι Ω : Type*} {m : MeasurableSpace Ω} {X Y : Ω → Set ι} {s u : Set ι} {i : ι} {p : I}
+variable {ι Ω : Type*} {m : MeasurableSpace Ω} {X Y : Ω → Set ι} {s u : Set ι} {p : I}
   {P : Measure Ω}
 
 variable (u p) in

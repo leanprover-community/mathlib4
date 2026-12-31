@@ -20,13 +20,11 @@ the collection.
 
 open Set
 
-variable {α : Type*} {ι ι' : Sort*}
+variable {α : Type*}
 
 namespace Filter
 
 section SameType
-
-variable {l : Filter α} {p : ι → Prop} {s : ι → Set α} {t : Set α} {i : ι}
 
 theorem hasBasis_generate (s : Set (Set α)) :
     (generate s).HasBasis (fun t => Set.Finite t ∧ t ⊆ s) fun t => ⋂₀ t :=

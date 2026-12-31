@@ -230,7 +230,7 @@ end HasBiproduct
 
 section HasFiniteBiproducts
 
-variable {J K : Type} [Finite J] {f : J → C} [HasFiniteBiproducts C]
+variable {J K : Type} [Finite J] [HasFiniteBiproducts C]
 
 @[reassoc]
 theorem biproduct.matrix_desc [Fintype K] {f : J → C} {g : K → C}

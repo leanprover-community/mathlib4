@@ -47,8 +47,6 @@ def trivial : CommMon C := { X := 𝟙_ C }
 instance : Inhabited (CommMon C) :=
   ⟨trivial C⟩
 
-variable {M : CommMon C}
-
 instance : Category (CommMon C) :=
   inferInstanceAs (Category (InducedCategory _ CommMon.toMon))
 

@@ -56,7 +56,7 @@ lemma span_singleton_toAddSubgroup_eq_zmultiples {M : Type*} [AddCommGroup M] (a
     (Ideal.span {a}).toAddSubgroup = AddSubgroup.zmultiples a :=
   Submodule.span_singleton_toAddSubgroup_eq_zmultiples _
 
-variable {R : Type u} {M : Type v} {M' F G : Type*}
+variable {R : Type u} {M : Type v} {M' : Type*}
 
 section Semiring
 
@@ -211,8 +211,6 @@ variable {I : Ideal R} {N : Submodule R M}
 theorem smul_eq_map₂ : I • N = Submodule.map₂ (LinearMap.lsmul R M) I N :=
   le_antisymm (smul_le.mpr fun _m hm _n ↦ Submodule.apply_mem_map₂ _ hm)
     (map₂_le.mpr fun _m hm _n ↦ smul_mem_smul hm)
-
-variable (S : Set R) (T : Set M)
 
 theorem ideal_span_singleton_smul (r : R) (N : Submodule R M) :
     (Ideal.span {r} : Ideal R) • N = r • N := by
@@ -543,7 +541,7 @@ end Semiring
 section MulAndRadical
 
 variable {R : Type u} {ι : Type*} [CommSemiring R]
-variable {I J K L : Ideal R}
+variable {I J : Ideal R}
 
 theorem mul_mem_mul_rev {r s} (hr : r ∈ I) (hs : s ∈ J) : s * r ∈ I * J :=
   mul_comm r s ▸ mul_mem_mul hr hs
@@ -1196,7 +1194,7 @@ section Total
 
 variable (ι : Type*)
 variable (M : Type*) [AddCommGroup M] {R : Type*} [CommRing R] [Module R M] (I : Ideal R)
-variable (v : ι → M) (hv : Submodule.span R (Set.range v) = ⊤)
+variable (v : ι → M)
 
 /-- A variant of `Finsupp.linearCombination` that takes in vectors valued in `I`. -/
 noncomputable def finsuppTotal : (ι →₀ I) →ₗ[R] M :=

@@ -36,7 +36,7 @@ open Set Filter
 
 open scoped Topology
 
-variable {α X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : Filter X}
+variable {α X : Type*} [TopologicalSpace X] {f : Filter X}
   {s t s₁ s₂ t₁ t₂ : Set X} {x : X}
 
 theorem nhdsSet_diagonal (X) [TopologicalSpace (X × X)] :

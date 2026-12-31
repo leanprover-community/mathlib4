@@ -305,7 +305,7 @@ end CanonicallyOrderedMul
 section CompleteLattice
 
 variable [AddCommMonoid α] [CompleteLattice α] [CanonicallyOrderedAdd α] [TopologicalSpace α]
-  [SupConvergenceClass α] {ι' : Type*} {f g : ι → α} {s t : Set ι} {x : α} {i j : ι}
+  [SupConvergenceClass α] {ι' : Type*} {f g : ι → α} {s t : Set ι} {i : ι}
 
 theorem CompleteLattice.hasSum : HasSum f (⨆ s : Finset ι, ∑ a ∈ s, f a) :=
   tendsto_atTop_iSup fun _ _ ↦ Finset.sum_le_sum_of_subset

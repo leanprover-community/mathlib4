@@ -33,7 +33,7 @@ noncomputable section
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {γ : Type w}
+variable {α : Type u}
 
 instance : NoncompactSpace ℝ := Int.isClosedEmbedding_coe_real.noncompactSpace
 

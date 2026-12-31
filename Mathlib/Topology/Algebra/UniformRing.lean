@@ -229,8 +229,6 @@ end UniformSpace.Completion
 
 namespace UniformSpace
 
-variable {α : Type*}
-
 -- TODO: move (some of) these results to the file about topological rings
 theorem inseparableSetoid_ring (α) [Ring α] [TopologicalSpace α] [IsTopologicalRing α] :
     inseparableSetoid α = Submodule.quotientRel (Ideal.closure ⊥) :=

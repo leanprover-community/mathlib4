@@ -285,7 +285,7 @@ theorem condExpL2_comp_continuousLinearMap (hm : m ≤ m0) (T : E' →L[ℝ] E''
     refine AEStronglyMeasurable.congr ?_ h_coe.symm
     exact T.continuous.comp_aestronglyMeasurable (lpMeas.aestronglyMeasurable (condExpL2 E' 𝕜 hm f))
 
-variable {𝕜 𝕜'}
+variable {𝕜}
 
 section CondexpL2Indicator
 

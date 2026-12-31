@@ -26,16 +26,15 @@ bilinear, tensor, tensor product
 
 section Semiring
 
-variable {R R₂ R₃ R' : Type*}
-variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃] [Monoid R']
+variable {R R₂ R₃ : Type*}
+variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃]
 variable {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃}
-variable {A M N P Q S : Type*}
+variable {M N P Q : Type*}
 variable {P₂ P₃ : Type*}
-variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q] [AddCommMonoid S]
+variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q]
 variable [AddCommMonoid P₂]
 variable [AddCommMonoid P₃]
-variable [DistribMulAction R' M]
-variable [Module R M] [Module R N] [Module R S]
+variable [Module R M] [Module R N]
 variable [Module R₂ P₂]
 variable [Module R₃ P₃]
 
@@ -256,10 +255,9 @@ theorem ext_fourfold'' {φ ψ : M ⊗[R] (N ⊗[R] P) ⊗[R] Q →ₛₗ[σ₁�
 
 end UniversalProperty
 
-variable {M N}
 section
 
-variable (R M N)
+variable (R)
 
 /-- The tensor product of modules is commutative, up to linear equivalence. -/
 protected def comm : M ⊗[R] N ≃ₗ[R] N ⊗[R] M :=
@@ -370,7 +368,7 @@ end Semiring
 section Ring
 
 variable {R : Type*} [CommSemiring R]
-variable {M : Type*} {N : Type*} {P : Type*} {S : Type*}
+variable {M : Type*} {N : Type*} {P : Type*}
 variable [AddCommGroup M] [AddCommMonoid N] [AddCommGroup P]
 variable [Module R M] [Module R N] [Module R P]
 

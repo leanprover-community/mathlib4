@@ -67,7 +67,7 @@ theorem contourIntegral_eq_intervalIntegral_deriv_smul (f : ℂ → E) (γ : Pat
 
 section PathOperations
 
-variable {c d : ℂ} {f : ℂ → E} {γ γab : Path a b} {γbc : Path b c} {t : ℝ}
+variable {c d : ℂ} {f : ℂ → E} {γ γab : Path a b} {γbc : Path b c}
 
 @[simp]
 theorem contourIntegral_refl (f : ℂ → E) (a : ℂ) : ∫ᶜᵗ x in .refl a, f x = 0 := by
@@ -147,7 +147,7 @@ end PathOperations
 
 section Algebra
 
-variable {f f₁ f₂ : ℂ → E} {γ : Path a b} {t : ℝ}
+variable {f f₁ f₂ : ℂ → E} {γ : Path a b}
 
 @[to_fun]
 protected theorem ContourIntegrable.add (h₁ : ContourIntegrable f₁ γ)

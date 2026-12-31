@@ -146,7 +146,7 @@ variable {η}
 noncomputable def spanSubset (s : Set η) : Submodule R (η → R) :=
   .span R (Pi.basisFun R η '' s)
 
-variable {R} {s : Set η}
+variable {R}
 
 lemma mem_spanSubset_iff {s : Set η} {v : η → R} :
     v ∈ spanSubset R s ↔ ∀ i ∉ s, v i = 0 := by
