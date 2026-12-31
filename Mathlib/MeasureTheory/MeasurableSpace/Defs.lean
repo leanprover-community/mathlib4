@@ -26,9 +26,9 @@ contains all of them.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Measurable_space>
-* <https://en.wikipedia.org/wiki/Sigma-algebra>
-* <https://en.wikipedia.org/wiki/Dynkin_system>
+* {url}`https://en.wikipedia.org/wiki/Measurable_space`
+* {url}`https://en.wikipedia.org/wiki/Sigma-algebra`
+* {url}`https://en.wikipedia.org/wiki/Dynkin_system`
 
 ## Tags
 
@@ -41,7 +41,7 @@ assert_not_exists Covariant MonoidWithZero
 
 open Set Function
 
-variable {α β γ δ : Type*} {ι : Sort*} {s t u : Set α}
+variable {α β γ : Type*} {ι : Sort*} {s : Set α}
 
 /-- A measurable space is a space equipped with a σ-algebra. -/
 @[class, wikidata Q3058218] structure MeasurableSpace (α : Type*) where

@@ -16,7 +16,7 @@ This file contains the definition and basic results about diagonal matrices.
 
 ## Main results
 
-- `Matrix.IsDiag`: a proposition that states a given square matrix `A` is diagonal.
+* `Matrix.IsDiag`: a proposition that states a given square matrix `A` is diagonal.
 
 ## Tags
 
@@ -30,8 +30,6 @@ namespace Matrix
 variable {α β R n m : Type*}
 
 open Function
-
-open Matrix
 
 open scoped Kronecker
 

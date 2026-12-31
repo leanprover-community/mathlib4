@@ -39,7 +39,7 @@ modulo `p`. Also see `choose_modEq_choose_mod_mul_choose_div_nat` for the versio
 theorem choose_modEq_choose_mod_mul_choose_div :
     choose n k ≡ choose (n % p) (k % p) * choose (n / p) (k / p) [ZMOD p] := by
   have decompose : ((X : (ZMod p)[X]) + 1) ^ n = (X + 1) ^ (n % p) * (X ^ p + 1) ^ (n / p) := by
-    simpa using add_pow_eq_mul_pow_add_pow_div_char (X : (ZMod p)[X]) 1 p _
+    simpa using add_pow_eq_mul_pow_add_pow_div_char p n (X : (ZMod p)[X]) 1
   simp only [← ZMod.intCast_eq_intCast_iff,
     ← coeff_X_add_one_pow _ n k, ← eq_intCast (Int.castRingHom (ZMod p)), ← coeff_map,
     Polynomial.map_pow, Polynomial.map_add, Polynomial.map_one, map_X, decompose]
@@ -84,7 +84,7 @@ theorem choose_modEq_choose_mul_prod_range_choose (a : ℕ) :
     apply choose_modEq_choose_mod_mul_choose_div.trans
     simp_rw [pow_succ, Nat.div_div_eq_div_mul, mul_comm, Int.ModEq.refl]
 
-/-- **Lucas's Theorem**: For primes `p`, `choose n k` is congruent to the product of
+/-- *Lucas's Theorem*: For primes `p`, `choose n k` is congruent to the product of
 `choose (⌊n / p ^ i⌋ % p) (⌊k / p ^ i⌋ % p)` over `i` modulo `p`. -/
 theorem choose_modEq_prod_range_choose {a : ℕ} (ha₁ : n < p ^ a) (ha₂ : k < p ^ a) :
     choose n k ≡ ∏ i ∈ range a, choose (n / p ^ i % p) (k / p ^ i % p) [ZMOD p] := by
@@ -92,7 +92,7 @@ theorem choose_modEq_prod_range_choose {a : ℕ} (ha₁ : n < p ^ a) (ha₂ : k 
   simp_rw [Nat.div_eq_of_lt ha₁, Nat.div_eq_of_lt ha₂, choose, cast_one, one_mul, cast_prod,
     Int.ModEq.refl]
 
-/-- **Lucas's Theorem**: For primes `p`, `choose n k` is congruent to the product of
+/-- *Lucas's Theorem*: For primes `p`, `choose n k` is congruent to the product of
 `choose (⌊n / p ^ i⌋ % p) (⌊k / p ^ i⌋ % p)` over `i` modulo `p`. -/
 theorem choose_modEq_prod_range_choose_nat {a : ℕ} (ha₁ : n < p ^ a) (ha₂ : k < p ^ a) :
     choose n k ≡ ∏ i ∈ range a, choose (n / p ^ i % p) (k / p ^ i % p) [MOD p] := by
@@ -159,14 +159,14 @@ theorem eq_pow_multiplicity_of_choose_modEq_zero_nat (hn : 0 < n)
 `choose n 1, ⋯, choose n (n - 1)`. -/
 theorem minFac_dvd_gcd_choose_of_isPrimePow (h : IsPrimePow n) :
     n.minFac ∣ (Icc 1 (n - 1)).gcd n.choose := by
-  obtain ⟨k, _, _, hn₁⟩ := (isPrimePow_nat_iff_bounded_log_minFac _).mp h
+  obtain ⟨k, -, -, hn₁⟩ := (isPrimePow_nat_iff_bounded_log_minFac _).mp h
   exact dvd_gcd_iff.mpr fun i hi => by
     nth_rw 2 [hn₁]
     exact Prime.dvd_choose_pow (minFac_prime_iff.mpr h.ne_one) (by grind) (by grind)
 
 lemma minFac_sq_ndvd_gcd_choose_of_isPrimePow (h : IsPrimePow n) :
     ¬ n.minFac ^ 2 ∣ (Icc 1 (n - 1)).gcd n.choose := by
-  obtain ⟨k, _, k_pos, hn₁⟩ := (isPrimePow_nat_iff_bounded_log_minFac _).mp h
+  obtain ⟨k, -, k_pos, hn₁⟩ := (isPrimePow_nat_iff_bounded_log_minFac _).mp h
   have isPrime := minFac_prime_iff.mpr (IsPrimePow.ne_one h)
   refine mt Finset.dvd_gcd_iff.mp ?_
   simp only [mem_Icc, not_forall]

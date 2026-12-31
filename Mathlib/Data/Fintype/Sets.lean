@@ -25,10 +25,6 @@ In a `Fintype`, all `Set`s are automatically `Finset`s, and there are only finit
 
 assert_not_exists Monoid
 
-open Function
-
-open Nat
-
 universe u v
 
 variable {α β : Type*}
@@ -57,10 +53,12 @@ theorem toFinset_ofFinset {p : Set α} (s : Finset α) (H : ∀ x, x ∈ s ↔ x
     @Set.toFinset _ p (Fintype.ofFinset s H) = s :=
   Finset.ext fun x => by rw [@mem_toFinset _ _ (id _), H]
 
-/-- Membership of a set with a `Fintype` instance is decidable.
+/--
+Membership of a set with a `Fintype` instance is decidable.
 
 Using this as an instance leads to potential loops with `Subtype.fintype` under certain decidability
-assumptions, so it should only be declared a local instance. -/
+assumptions, so it should only be declared a local instance.
+-/
 def decidableMemOfFintype [DecidableEq α] (s : Set α) [Fintype s] (a) : Decidable (a ∈ s) :=
   decidable_of_iff _ mem_toFinset
 
@@ -298,7 +296,7 @@ end Fintype
 theorem mem_image_univ_iff_mem_range {α β : Type*} [Fintype α] [DecidableEq β] {f : α → β}
     {b : β} : b ∈ univ.image f ↔ b ∈ Set.range f := by simp
 
-open Batteries.ExtendedBinder Lean Meta
+open Lean Meta
 
 /-- `finset% t` elaborates `t` as a `Finset`.
 If `t` is a `Set`, then inserts `Set.toFinset`.

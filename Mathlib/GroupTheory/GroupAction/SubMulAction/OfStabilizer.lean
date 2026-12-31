@@ -27,7 +27,6 @@ We define equivariant maps that relate various of these `SubMulAction`s
 and permit to manipulate them in a relatively smooth way.
 
 * `SubMulAction.ofStabilizer a` : the action of `stabilizer G a` on `{a}ᶜ`
-
 * `SubMulAction.ENat_card_ofStabilizer_add_one_eq` and `SubMulAction.nat_card_ofStabilizer_eq`
   compute the cardinality of the `carrier` of that action.
 
@@ -202,8 +201,6 @@ lemma exists_smul_of_last_eq [IsPretransitive G α] {n : ℕ} (a : α) (x : Fin 
 end SubMulAction
 
 section Pointwise
-
-open MulAction Set
 
 variable (G : Type*) [Group G] (α : Type*) [MulAction G α]
 

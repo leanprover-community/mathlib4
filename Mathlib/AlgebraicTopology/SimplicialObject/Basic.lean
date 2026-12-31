@@ -19,14 +19,14 @@ A simplicial object in a category `C` is a `C`-valued presheaf on `SimplexCatego
 
 The following notations can be enabled via `open Simplicial`.
 
-- `X _⦋n⦌` denotes the `n`-th term of a simplicial object `X`, where `n : ℕ`.
-- `X ^⦋n⦌` denotes the `n`-th term of a cosimplicial object `X`, where `n : ℕ`.
+* `X _⦋n⦌` denotes the `n`-th term of a simplicial object `X`, where `n : ℕ`.
+* `X ^⦋n⦌` denotes the `n`-th term of a cosimplicial object `X`, where `n : ℕ`.
 
 The following notations can be enabled via
 `open CategoryTheory.SimplicialObject.Truncated`.
 
-- `X _⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated simplicial object `X`.
-- `X ^⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated cosimplicial object `X`.
+* `X _⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated simplicial object `X`.
+* `X ^⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated cosimplicial object `X`.
 -/
 
 @[expose] public section
@@ -56,7 +56,7 @@ scoped[Simplicial]
   notation3:1000 X " _⦋" n "⦌" =>
       (X : CategoryTheory.SimplicialObject _).obj (Opposite.op (SimplexCategory.mk n))
 
-open Simplicial
+open scoped Simplicial
 
 instance {J : Type v} [SmallCategory J] [HasLimitsOfShape J C] :
     HasLimitsOfShape J (SimplicialObject C) := by
@@ -192,8 +192,6 @@ theorem σ_comp_σ {n} {i j : Fin (n + 1)} (H : i ≤ j) :
     X.σ j ≫ X.σ (Fin.castSucc i) = X.σ i ≫ X.σ j.succ := by
   dsimp [δ, σ]
   simp only [← X.map_comp, ← op_comp, SimplexCategory.σ_comp_σ H]
-
-open Simplicial
 
 @[reassoc (attr := simp)]
 theorem δ_naturality {X' X : SimplicialObject C} (f : X ⟶ X') {n : ℕ} (i : Fin (n + 2)) :
@@ -551,7 +549,7 @@ lemma hom_ext {X Y : CosimplicialObject C} (f g : X ⟶ Y)
 
 variable (X : CosimplicialObject C)
 
-open Simplicial
+open scoped Simplicial
 
 /-- Coface maps for a cosimplicial object. -/
 def δ {n} (i : Fin (n + 2)) : X ^⦋n⦌ ⟶ X ^⦋n + 1⦌ :=
@@ -846,8 +844,6 @@ def const : C ⥤ Augmented C where
       right := (CosimplicialObject.const C).map f }
 
 end Augmented
-
-open Simplicial
 
 /-- Augment a cosimplicial object with an object. -/
 @[simps]

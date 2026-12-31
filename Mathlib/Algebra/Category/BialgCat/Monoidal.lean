@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.BialgCat.Basic
 public import Mathlib.Algebra.Category.CoalgCat.Monoidal
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal structure on the category of bialgebras
 
@@ -30,7 +27,8 @@ using `Monoidal.induced`.
 universe u
 
 namespace BialgCat
-open CategoryTheory TensorProduct
+open CategoryTheory
+open scoped TensorProduct
 
 variable (R : Type u) [CommRing R]
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.BooleanAlgebra.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Indicator function valued in bool
 
@@ -19,8 +16,6 @@ See also `Set.indicator` and `Set.piecewise`.
 @[expose] public section
 
 assert_not_exists RelIso
-
-open Bool
 
 namespace Set
 

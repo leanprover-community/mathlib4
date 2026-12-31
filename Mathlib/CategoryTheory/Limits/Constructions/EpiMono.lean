@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relating monomorphisms and epimorphisms to limits and colimits
 
@@ -24,7 +21,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 variable (F : C ⥤ D)

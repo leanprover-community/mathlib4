@@ -25,14 +25,14 @@ The skeleton of a monoidal category is a monoid.
 
 namespace CategoryTheory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 universe v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- If `C` is monoidal and skeletal, it is a monoid.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev monoidOfSkeletalMonoidal (hC : Skeletal C) : Monoid C where
   mul X Y := X ⊗ Y
   one := 𝟙_ C

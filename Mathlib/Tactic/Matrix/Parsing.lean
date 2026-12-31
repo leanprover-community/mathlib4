@@ -25,7 +25,7 @@ it if the array form can be read directly.
 
 ## Main definitions
 
-- `matchMatrixLit?`: match a matrix literal, closed by default.
+* `matchMatrixLit?`: match a matrix literal, closed by default.
 -/
 
 public meta section

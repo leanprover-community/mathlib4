@@ -17,13 +17,13 @@ and that `ℚ_[p]` is proper.
 
 ## Main results
 
-- `PadicInt.totallyBounded_univ` : The set of p-adic integers `ℤ_[p]` is totally bounded.
-- `PadicInt.compactSpace` : The set of p-adic integers `ℤ_[p]` is a compact topological space.
-- `Padic.instProperSpace` : The field of p-adic numbers `ℚ_[p]` is a proper metric space.
+* `PadicInt.totallyBounded_univ` : The set of p-adic integers `ℤ_[p]` is totally bounded.
+* `PadicInt.compactSpace` : The set of p-adic integers `ℤ_[p]` is a compact topological space.
+* `Padic.instProperSpace` : The field of p-adic numbers `ℚ_[p]` is a proper metric space.
 
 ## Notation
 
-- `p` : Is a natural prime.
+* `p` : Is a natural prime.
 
 ## References
 

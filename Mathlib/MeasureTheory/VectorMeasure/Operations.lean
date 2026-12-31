@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.MeasureTheory.VectorMeasure.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operations on vector measures
 
@@ -31,7 +28,7 @@ pushforwards, maps on the range, restrictions, and restriction to a sub-σ-algeb
 
 noncomputable section
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 namespace MeasureTheory
 

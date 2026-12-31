@@ -16,12 +16,12 @@ This file contains a definition of the Hodge star on exterior powers.
 
 ## Main definitions and statements
 
- * `exteriorPower.hodgeStar`: the Hodge star on exterior powers associated to a choice of bilinear
-   form and volume element.
- * `exteriorPower.hodgeStarOfOrientation`: the Hodge star associated to a bilinear form and a
-   positive orientation.
- * `exteriorPower.discr_mul_exteriorPower_hodgeStar_hodgeStar`: the Hodge star preserves the
-   bilinear form on exterior powers up to multiplication by `B.discr vol`.
+* `exteriorPower.hodgeStar`: the Hodge star on exterior powers associated to a choice of bilinear
+  form and volume element.
+* `exteriorPower.hodgeStarOfOrientation`: the Hodge star associated to a bilinear form and a
+  positive orientation.
+* `exteriorPower.discr_mul_exteriorPower_hodgeStar_hodgeStar`: the Hodge star preserves the
+  bilinear form on exterior powers up to multiplication by `B.discr vol`.
 
 ## TODO
 

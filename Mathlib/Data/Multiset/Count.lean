@@ -19,9 +19,9 @@ assert_not_exists Monoid
 
 universe v
 
-open List Subtype Nat Function
+open List Nat Function
 
-variable {α : Type*} {β : Type v} {γ : Type*}
+variable {α : Type*}
 
 namespace Multiset
 
@@ -29,7 +29,7 @@ section
 
 variable (p : α → Prop) [DecidablePred p]
 
-/-! ### countP -/
+/-! ## countP -/
 
 /-- `countP p s` counts the number of elements of `s` (with multiplicity) that
   satisfy `p`. -/
@@ -111,11 +111,11 @@ theorem countP_congr {s s' : Multiset α} (hs : s = s')
 
 end
 
-/-! ### Multiplicity of an element -/
+/-! ## Multiplicity of an element -/
 
 section
 
-variable [DecidableEq α] {s t u : Multiset α}
+variable [DecidableEq α] {s : Multiset α}
 
 /-- `count a s` is the multiplicity of `a` in `s`. -/
 def count (a : α) : Multiset α → ℕ :=
@@ -156,7 +156,7 @@ theorem count_singleton_self (a : α) : count a ({a} : Multiset α) = 1 :=
   count_eq_one_of_mem (nodup_singleton a) <| mem_singleton_self a
 
 theorem count_singleton (a b : α) : count a ({b} : Multiset α) = if a = b then 1 else 0 := by
-  simp only [count_cons, ← cons_zero, count_zero, Nat.zero_add]
+  simp [count_cons, ← cons_zero]
 
 @[simp]
 lemma count_attach (a : {x // x ∈ s}) : s.attach.count a = s.count ↑a :=
@@ -195,16 +195,14 @@ theorem le_iff_count {s t : Multiset α} : s ≤ t ↔ ∀ a, count a s ≤ coun
 
 end
 
-/-! ### Lift a relation to `Multiset`s -/
+/-! ## Lift a relation to `Multiset`s -/
 
 section Rel
-
-variable {δ : Type*} {r : α → β → Prop} {p : γ → δ → Prop}
 
 theorem Rel.countP_eq (r : α → α → Prop) [IsTrans α r] [Std.Symm r] {s t : Multiset α} (x : α)
     [DecidablePred (r x)] (h : Rel r s t) : countP (r x) s = countP (r x) t := by
   induction s using Multiset.induction_on generalizing t with
-  | empty => rw [rel_zero_left.mp h]
+  | zero => rw [rel_zero_left.mp h]
   | cons y s ih =>
     obtain ⟨b, bs, hb1, hb2, rfl⟩ := rel_cons_left.mp h
     rw [countP_cons, countP_cons, ih hb2]
@@ -215,7 +213,7 @@ end Rel
 
 section Nodup
 
-variable {s : Multiset α} {a : α}
+variable {s : Multiset α}
 
 theorem nodup_iff_count_le_one [DecidableEq α] {s : Multiset α} : Nodup s ↔ ∀ a, count a s ≤ 1 :=
   Quot.induction_on s fun _l => by

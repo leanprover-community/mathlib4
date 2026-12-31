@@ -46,8 +46,8 @@ duplicated.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Incircle_and_excircles
-* https://en.wikipedia.org/wiki/Incenter
+* {url}`https://en.wikipedia.org/wiki/Incircle_and_excircles`
+* {url}`https://en.wikipedia.org/wiki/Incenter`
 -/
 
 @[expose] public section
@@ -779,10 +779,12 @@ lemma ExcenterExists.signedInfDist_excenter {signs : Finset (Fin (n + 1))}
   congr
   rw [← mul_eq_one_iff_inv_eq₀ h, ← mul_assoc, self_mul_sign, ← abs_mul, mul_inv_cancel₀ h, abs_one]
 
-/-- The signed distance between the incenter and its projection in the plane of each face is the
+/--
+The signed distance between the incenter and its projection in the plane of each face is the
 inradius.
 
-In other words, the incenter is _internally_ tangent to the faces. -/
+In other words, the incenter is _internally_ tangent to the faces.
+-/
 lemma signedInfDist_incenter (i : Fin (n + 1)) : s.signedInfDist i s.incenter = s.inradius := by
   rw [incenter, exsphere_center, s.excenterExists_empty.signedInfDist_excenter]
   simp (discharger := positivity)

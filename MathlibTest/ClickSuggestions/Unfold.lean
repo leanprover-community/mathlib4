@@ -6,6 +6,9 @@ Authors: Jovan Gerbscheid
 module
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 The `unfold?` tactic is used interactively, so it is tricky to test directly.
 In order to test it, we use the `#unfold?` command.

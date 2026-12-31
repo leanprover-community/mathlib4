@@ -38,7 +38,7 @@ homomorphisms that satisfy the coalgebra axioms to define a bialgebra structure 
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bialgebra>
+* {url}`https://en.wikipedia.org/wiki/Bialgebra`
 
 ## Tags
 
@@ -155,8 +155,6 @@ end Bialgebra
 
 namespace CommSemiring
 variable (R : Type u) [CommSemiring R]
-
-open Bialgebra
 
 /-- Every commutative (semi)ring is a bialgebra over itself -/
 instance toBialgebra : Bialgebra R R where

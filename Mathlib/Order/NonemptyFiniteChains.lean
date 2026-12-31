@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Order.Category.PartOrd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nonempty finite chains in a partially ordered type
 
@@ -24,7 +21,7 @@ in `A` are comparable.
 
 universe v u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 namespace PartialOrder
 

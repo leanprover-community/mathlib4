@@ -21,21 +21,21 @@ In this file we provide various results regarding idempotent elements in rings.
 
 ## Main definitions
 
-- `OrthogonalIdempotents`:
+* `OrthogonalIdempotents`:
   A family `{ eᵢ }` of idempotent elements is orthogonal if `eᵢ * eⱼ = 0` for all `i ≠ j`.
-- `CompleteOrthogonalIdempotents`:
+* `CompleteOrthogonalIdempotents`:
   A family `{ eᵢ }` of orthogonal idempotent elements is complete if `∑ eᵢ = 1`.
 
 ## Main results
 
-- `CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker`:
+* `CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker`:
   If the kernel of `f : R →+* S` consists of nilpotent elements, and `{ eᵢ }` is a family of
   complete orthogonal idempotents in the range of `f`, then `{ eᵢ }` is the image of some
   complete orthogonal idempotents in `R`.
-- `existsUnique_isIdempotentElem_eq_of_ker_isNilpotent`:
+* `existsUnique_isIdempotentElem_eq_of_ker_isNilpotent`:
   If `R` is commutative and the kernel of `f : R →+* S` consists of nilpotent elements,
   then every idempotent in the range of `f` lifts to a unique idempotent in `R`.
-- `CompleteOrthogonalIdempotents.bijective_pi`:
+* `CompleteOrthogonalIdempotents.bijective_pi`:
   If `R` is commutative, then a family `{ eᵢ }` of complete orthogonal idempotent elements induces
   a ring isomorphism `R ≃ ∏ R ⧸ ⟨1 - eᵢ⟩`.
 -/
@@ -122,6 +122,7 @@ variable [Fintype I]
 
 /--
 A family `{ eᵢ }` of idempotent elements is complete orthogonal if
+
 1. (orthogonal) `eᵢ * eⱼ = 0` for all `i ≠ j`.
 2. (complete) `∑ eᵢ = 1`
 -/
@@ -256,7 +257,7 @@ lemma OrthogonalIdempotents.lift_of_isNilpotent_ker_aux
     {n} {e : Fin n → S} (he : OrthogonalIdempotents e) (he' : ∀ i, e i ∈ f.range) :
     ∃ e' : Fin n → R, OrthogonalIdempotents e' ∧ f ∘ e' = e := by
   induction n with
-  | zero => refine ⟨0, ⟨finZeroElim, finZeroElim⟩, funext finZeroElim⟩
+  | zero => exact ⟨0, ⟨finZeroElim, finZeroElim⟩, funext finZeroElim⟩
   | succ n IH =>
     obtain ⟨e', h₁, h₂⟩ := IH (he.embedding (Fin.succEmb n)) (fun i ↦ he' _)
     have h₂' (i) : f (e' i) = e i.succ := congr($h₂ i)
@@ -266,7 +267,7 @@ lemma OrthogonalIdempotents.lift_of_isNilpotent_ker_aux
       (by simp [Finset.mul_sum, h₂', he.mul_eq, eq_comm])
       (by simp [Finset.sum_mul, h₂', he.mul_eq])
     refine ⟨_, (h₁.option _ h₃ h₅ h₆).embedding (finSuccEquiv n).toEmbedding, funext fun i ↦ ?_⟩
-    obtain ⟨_ | i, rfl⟩ := (finSuccEquiv n).symm.surjective i <;> simp [*]
+    obtain ⟨- | i, rfl⟩ := (finSuccEquiv n).symm.surjective i <;> simp [*]
 
 variable {I : Type*} {e : I → R}
 
@@ -278,7 +279,7 @@ lemma OrthogonalIdempotents.lift_of_isNilpotent_ker [Finite I]
   cases nonempty_fintype I
   obtain ⟨e', h₁, h₂⟩ := lift_of_isNilpotent_ker_aux f h
     (he.embedding (Fintype.equivFin I).symm.toEmbedding) (fun _ ↦ he' _)
-  refine ⟨_, h₁.embedding (Fintype.equivFin I).toEmbedding,
+  exact ⟨_, h₁.embedding (Fintype.equivFin I).toEmbedding,
     by ext x; simpa using congr($h₂ (Fintype.equivFin I x))⟩
 
 lemma CompleteOrthogonalIdempotents.pair_iff {x y : R} :
@@ -329,7 +330,7 @@ lemma CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker
     ∃ e' : I → R, CompleteOrthogonalIdempotents e' ∧ f ∘ e' = e := by
   obtain ⟨e', h₁, h₂⟩ := lift_of_isNilpotent_ker_aux f h
     ((equiv (Fintype.equivFin I).symm).mpr he) (fun _ ↦ he' _)
-  refine ⟨_, ((equiv (Fintype.equivFin I)).mpr h₁),
+  exact ⟨_, ((equiv (Fintype.equivFin I)).mpr h₁),
     by ext x; simpa using congr($h₂ (Fintype.equivFin I x))⟩
 
 theorem eq_of_isNilpotent_sub_of_isIdempotentElem_of_commute {e₁ e₂ : R}
@@ -480,10 +481,12 @@ noncomputable def AlgEquiv.prodQuotientOfIsIdempotentElem
   AlgEquiv.ofBijective ((Ideal.Quotient.mkₐ _ _).prod (Ideal.Quotient.mkₐ _ _)) <|
     RingHom.prod_bijective_of_isIdempotentElem he hf hef₁ hef₂
 
-/-- One can lift a family of complete orthogonal idempotents of `R/e₀` to get one on `R`.
+/--
+One can lift a family of complete orthogonal idempotents of `R/e₀` to get one on `R`.
 
 Note that the lemma itself is stated in terms of surjections (where `T = S / I`)
-instead for syntactic generality. -/
+instead for syntactic generality.
+-/
 lemma CompleteOrthogonalIdempotents.exists_eq_comp_of_ker_eq_span
     (f : R →+* S) (e₀ : R) (he₀ : IsIdempotentElem e₀) (hfe₀ : RingHom.ker f = .span {e₀})
     (e : I → S) (he : CompleteOrthogonalIdempotents e) (hef : ∀ i, e i ∈ f.range) :
@@ -493,7 +496,7 @@ lemma CompleteOrthogonalIdempotents.exists_eq_comp_of_ker_eq_span
       (hfe₀.le (show f (e' i * e' i - e' i) = 0 by
         simp [he', (he.toOrthogonalIdempotents.idem i).eq]))
   refine ⟨(1 - e₀) • e', ⟨⟨Option.rec he₀ fun i ↦ ?_, ?_⟩, ?_⟩, ?_⟩
-  · rintro (_|i) (_|j) h
+  · rintro (-|i) (-|j) h
     · simp at h
     · dsimp; linear_combination - he₀.eq * e' j
     · dsimp; linear_combination - he₀.eq * e' i

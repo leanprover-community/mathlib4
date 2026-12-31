@@ -22,7 +22,8 @@ that:
   `QuadraticMap.polar_smul_left`, `QuadraticMap.polar_smul_right`:
   the map `QuadraticMap.polar Q := fun x y ↦ Q (x + y) - Q x - Q y` is bilinear.
 
-This notion generalizes to commutative semirings using the approach in [izhakian2016][] which
+This notion generalizes to commutative semirings using the approach in
+{cite "izhakian2016"}[Izhakian–Knebusch–Rowen 2016] which
 requires that there be a (possibly non-unique) companion bilinear map `B` such that
 `∀ x y, Q (x + y) = Q x + Q y + B x y`. Over a ring, this `B` is precisely `QuadraticMap.polar Q`.
 
@@ -59,16 +60,17 @@ The variable `S` is used when `R` itself has a `•` action.
 
 While the definition and many results make sense if we drop commutativity assumptions,
 the correct definition of a quadratic maps in the noncommutative setting would require
-substantial refactors from the current version, such that $Q(rm) = rQ(m)r^*$ for some
-suitable conjugation $r^*$.
+substantial refactors from the current version, such that $`Q(rm) = rQ(m)r^*` for some
+suitable conjugation $`r^*`.
 
 The [Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Quadratic.20Maps/near/395529867)
 has some further discussion.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Quadratic_form
-* https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms
+* {url}`https://en.wikipedia.org/wiki/Quadratic_form`
+* {url}`https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms`
+* {cite "izhakian2016"}[Z. Izhakian, M. Knebusch, L. Rowen, _Supertropical quadratic forms I_]
 
 ## Tags
 
@@ -86,13 +88,13 @@ open LinearMap (BilinMap BilinForm)
 
 section Polar
 
-variable [CommRing R] [AddCommGroup M] [AddCommGroup N]
+variable [AddCommGroup M] [AddCommGroup N]
 
 namespace QuadraticMap
 
 /-- Up to a factor 2, `Q.polar` is the associated bilinear map for a quadratic map `Q`.
 
-Source of this name: https://en.wikipedia.org/wiki/Quadratic_form#Generalization
+Source of this name: {url}`https://en.wikipedia.org/wiki/Quadratic_form#Generalization`
 -/
 def polar (f : M → N) (x y : M) :=
   f (x + y) - f x - f y
@@ -141,14 +143,18 @@ end QuadraticMap
 
 end Polar
 
-/-- A quadratic map on a module.
+/--
+A quadratic map on a module.
 
-For a more familiar constructor when `R` is a ring, see `QuadraticMap.ofPolar`. -/
+For a more familiar constructor when `R` is a ring, see `QuadraticMap.ofPolar`.
+-/
 structure QuadraticMap (R : Type u) (M : Type v) (N : Type w) [CommSemiring R] [AddCommMonoid M]
     [Module R M] [AddCommMonoid N] [Module R N] where
-  /-- The underlying function.
+  /--
+  The underlying function.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   toFun : M → N
   toFun_smul : ∀ (a : R) (x : M), toFun (a • x) = (a * a) • toFun x
   exists_companion' : ∃ B : BilinMap R M N, ∀ x y, toFun (x + y) = toFun x + toFun y + B x y
@@ -321,7 +327,7 @@ def polarBilin : BilinMap R M N :=
 
 lemma polarSym2_map_smul {ι} (Q : QuadraticMap R M N) (g : ι → M) (l : ι → R) (p : Sym2 ι) :
     polarSym2 Q (p.map (l • g)) = (p.map l).mul • polarSym2 Q (p.map g) := by
-  obtain ⟨_, _⟩ := p; simp [← smul_assoc, mul_comm]
+  obtain ⟨-, -⟩ := p; simp [← smul_assoc, mul_comm]
 
 variable [CommSemiring S] [Algebra S R] [Module S M] [IsScalarTower S R M] [Module S N]
     [IsScalarTower S R N]
@@ -393,9 +399,11 @@ section SMul
 variable [Monoid S] [Monoid T] [DistribMulAction S N] [DistribMulAction T N]
 variable [SMulCommClass S R N] [SMulCommClass T R N]
 
-/-- `QuadraticMap R M N` inherits the scalar action from any algebra over `R`.
+/--
+`QuadraticMap R M N` inherits the scalar action from any algebra over `R`.
 
-This provides an `R`-action via `Algebra.id`. -/
+This provides an `R`-action via `Algebra.id`.
+-/
 instance : SMul S (QuadraticMap R M N) :=
   ⟨fun a Q =>
     { toFun := a • ⇑Q
@@ -457,9 +465,13 @@ instance : AddCommMonoid (QuadraticMap R M N) := fast_instance% FunLike.addCommM
 @[deprecated (since := "2026-07-27")] alias coeFnAddMonoidHom_apply := FunLike.coeAddMonoidHom_apply
 
 /-- Evaluation on a particular element of the module `M` is an additive map on quadratic maps. -/
-@[simps! apply]
+@[deprecated FunLike.evalAddMonoidHom +typeChanged (since := "2026-12-02")]
 def evalAddMonoidHom (m : M) : QuadraticMap R M N →+ N :=
-  (Pi.evalAddMonoidHom _ m).comp (FunLike.coeAddMonoidHom _ _ fun _ ↦ N)
+  FunLike.evalAddMonoidHom (QuadraticMap R M N) m
+
+@[deprecated FunLike.evalAddMonoidHom_apply +typeChanged (since := "2026-12-02")]
+lemma evalAddMonoidHom_apply (m : M) (x : QuadraticMap R M N) :
+    (evalAddMonoidHom m) x = x m := rfl
 
 @[deprecated (since := "2026-07-27")] alias coeFn_sum := FunLike.coe_sum
 
@@ -558,10 +570,12 @@ def _root_.LinearMap.compQuadraticMap' [CommSemiring S] [Algebra S R] [Module S 
     (f : N →ₗ[S] P) (Q : QuadraticMap R M N) : QuadraticMap S M P :=
   _root_.LinearMap.compQuadraticMap f Q.restrictScalars
 
-/-- When `N` and `P` are equivalent, quadratic maps on `M` into `N` are equivalent to quadratic
+/--
+When `N` and `P` are equivalent, quadratic maps on `M` into `N` are equivalent to quadratic
 maps on `M` into `P`.
 
-See `LinearMap.BilinMap.congr₂` for the bilinear map version. -/
+See `LinearMap.BilinMap.congr₂` for the bilinear map version.
+-/
 @[simps apply]
 def _root_.LinearEquiv.congrQuadraticMap (e : N ≃ₗ[R] P) :
     QuadraticMap R M N ≃ₗ[R] QuadraticMap R M P where
@@ -657,7 +671,6 @@ namespace LinearMap
 namespace BilinMap
 
 open QuadraticMap
-open LinearMap (BilinMap)
 
 section Semiring
 
@@ -807,8 +820,6 @@ end LinearMap
 
 namespace QuadraticMap
 
-open LinearMap (BilinMap)
-
 section
 
 variable [Semiring R] [AddCommMonoid M] [Module R M]
@@ -842,13 +853,15 @@ variable (S) [CommSemiring S] [Algebra S R] [Module S N] [IsScalarTower S R N]
 -- the requirement that multiplication by `2` is invertible on the target module `N`
 variable [Invertible (2 : Module.End R N)]
 
-/-- `associatedHom` is the map that sends a quadratic map on a module `M` over `R` to its
+/--
+`associatedHom` is the map that sends a quadratic map on a module `M` over `R` to its
 associated symmetric bilinear map.  As provided here, this has the structure of an `S`-linear map
 where `S` is a commutative ring and `R` is an `S`-algebra.
 
 Over a commutative ring, use `QuadraticMap.associated`, which gives an `R`-linear map.  Over a
 general ring with no nontrivial distinguished commutative subring, use `QuadraticMap.associated'`,
-which gives an additive homomorphism (or more precisely a `ℤ`-linear map.) -/
+which gives an additive homomorphism (or more precisely a `ℤ`-linear map.)
+-/
 def associatedHom : QuadraticMap R M N →ₗ[S] (BilinMap R M N) where
   toFun Q := ⅟(2 : Module.End R N) • polarBilin Q
   map_add' _ _ := LinearMap.ext₂ fun _ _ ↦ by simp [polar_add]
@@ -1019,7 +1032,6 @@ alias ⟨IsOrtho.symm, _⟩ := isOrtho_comm
 theorem _root_.LinearMap.BilinForm.toQuadraticMap_isOrtho [IsCancelAdd R]
     [NoZeroDivisors R] [CharZero R] {B : BilinMap R M R} {x y : M} (h : B.IsSymm) :
     B.toQuadraticMap.IsOrtho x y ↔ B x y = 0 := by
-  let : AddCancelMonoid R := { ‹IsCancelAdd R›, (inferInstance : AddCommMonoid R) with }
   simp_rw [isOrtho_def, B.toQuadraticMap_apply, map_add,
     LinearMap.add_apply, add_comm _ (B y y), add_add_add_comm _ _ (B y y), add_comm (B y y)]
   rw [add_eq_left (a := B x x + B y y), ← h.eq, RingHom.id_apply, add_self_eq_zero]
@@ -1085,7 +1097,6 @@ section PosDef
 
 variable {R₂ : Type u} [CommSemiring R₂] [AddCommMonoid M] [Module R₂ M]
 variable [PartialOrder N] [AddCommMonoid N] [Module R₂ N]
-variable {Q₂ : QuadraticMap R₂ M N}
 
 /-- A positive definite quadratic form is positive on nonzero vectors. -/
 def PosDef (Q₂ : QuadraticMap R₂ M N) : Prop :=
@@ -1095,8 +1106,6 @@ theorem PosDef.smul {R} [CommSemiring R] [PartialOrder R]
     [Module R M] [Module R N] [PosSMulStrictMono R N]
     {Q : QuadraticMap R M N} (h : PosDef Q) {a : R} (a_pos : 0 < a) : PosDef (a • Q) :=
   fun x hx => smul_pos a_pos (h x hx)
-
-variable {n : Type*}
 
 theorem PosDef.nonneg {Q : QuadraticMap R₂ M N} (hQ : PosDef Q) (x : M) : 0 ≤ Q x :=
   (eq_or_ne x 0).elim (fun h => h.symm ▸ (map_zero Q).symm.le) fun h => (hQ _ h).le
@@ -1148,7 +1157,7 @@ The determinant of the matrix is the discriminant of the quadratic form.
 -/
 
 variable {n : Type w} [Fintype n] [DecidableEq n]
-variable [CommRing R] [AddCommMonoid M] [Module R M]
+variable [CommRing R]
 
 /-- `M.toQuadraticForm'` is the map `fun x ↦ row x * M * col x` as a quadratic form on `n → R`. -/
 def Matrix.toQuadraticForm' (M : Matrix n n R) : QuadraticForm R (n → R) :=
@@ -1177,7 +1186,7 @@ theorem isSymm_toMatrix' (Q : QuadraticForm R (n → R)) : Q.toMatrix'.IsSymm :=
 
 variable {m : Type w} [DecidableEq m] [Fintype m]
 
-open Matrix
+open scoped Matrix
 
 @[simp]
 theorem toMatrix'_comp (Q : QuadraticForm R (m → R)) (f : (n → R) →ₗ[R] m → R) :
@@ -1214,7 +1223,7 @@ theorem isSymm_toMatrix (Q : QuadraticForm R N) : (Q.toMatrix b).IsSymm := by
 
 variable {m : Type w} [DecidableEq m] [Fintype m] [AddCommGroup P] [Module R P]
 
-open Matrix
+open scoped Matrix
 
 theorem toMatrix_comp (b' : Basis m R P) (Q : QuadraticForm R P) (f : N →ₗ[R] P) :
     QuadraticForm.toMatrix b (Q.comp f) =
@@ -1279,8 +1288,6 @@ end
 namespace LinearMap
 
 namespace BilinForm
-
-open LinearMap (BilinMap)
 
 section Semiring
 
@@ -1385,10 +1392,12 @@ section
 
 variable (R)
 
-/-- The weighted sum of squares with respect to some weight as a quadratic form.
+/--
+The weighted sum of squares with respect to some weight as a quadratic form.
 
 The weights are applied using `•`; typically this definition is used either with `S = R` or
-`[Algebra S R]`, although this is stated more generally. -/
+`[Algebra S R]`, although this is stated more generally.
+-/
 def weightedSumSquares [Monoid S] [DistribMulAction S R] [SMulCommClass S R R] (w : ι → S) :
     QuadraticMap R (ι → R) R :=
   ∑ i : ι, w i • (proj (R := R) (n := ι) i i)

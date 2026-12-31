@@ -78,6 +78,7 @@ lemma hom_eq_add_up_to_refinements (h : IsPushout t l r b) {T : C} (x₄ : T ⟶
 
 /--
 Given a commutative diagram in an abelian category
+
 ```
 X₁ ⟶ X₂
 |    |  \
@@ -87,6 +88,7 @@ X₃ ⟶ X₄   \
   \     \> X₅
    \_____>
 ```
+
 where the top/left square is a pushout square,
 the outer square involving `X₁`, `X₂`, `X₃` and `X₅`
 is a pullback square, and `X₂ ⟶ X₅` is mono,

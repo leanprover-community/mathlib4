@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 public import Mathlib.RingTheory.Invariant.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Invariant Extensions of Rings and Galois Theory
 
@@ -21,8 +18,6 @@ This file relates this predicate `Algebra.IsInvariant` to Galois theory.
 -/
 
 @[expose] public section
-
-open scoped Pointwise
 
 section Galois
 

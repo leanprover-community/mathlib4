@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Category.TopCat.Monoidal
 public import Mathlib.Topology.Homotopy.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homotopies between morphisms in `TopCat`
 
@@ -22,7 +19,8 @@ between two morphisms in the category `TopCat`.
 
 universe u
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
+open CategoryTheory CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 namespace TopCat
 

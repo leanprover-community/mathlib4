@@ -34,7 +34,7 @@ variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 variable {F : Type*} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 
 /-!
-### Bundled continuous linear maps
+## Bundled continuous linear maps
 
 There are currently two variants of these in mathlib, the bundled version
 (named `ContinuousLinearMap`, and denoted `E →L[𝕜] F`, works for topological vector spaces),
@@ -47,7 +47,7 @@ variable (f : E →L[𝕜] F) {x : E} {s : Set E} {L : Filter (E × E)}
 
 protected theorem hasFDerivAtFilter : HasFDerivAtFilter f f L :=
   .of_isLittleOTVS <| (IsLittleOTVS.zero _ _).congr_left fun x => by
-    simp only [f.map_sub, sub_self, Pi.zero_apply]
+    simp [f.map_sub]
 
 @[fun_prop]
 protected theorem hasStrictFDerivAt : HasStrictFDerivAt f f x :=
@@ -93,7 +93,7 @@ end Basic
 end ContinuousLinearMap
 
 /-!
-### Chain rule for a composition with a continuous linear map
+## Chain rule for a composition with a continuous linear map
 
 The chain rule says that given two differentiable functions `g` and `f`,
 the function `g ∘ f` is differentiable too, with derivative `g' ∘L f'`.
@@ -224,7 +224,7 @@ theorem Differentiable.comp_continuousLinearMap (h : Differentiable 𝕜 g) :
 
 end CompRight
 
-/-! ### Unbundled continuous linear maps -/
+/-! ## Unbundled continuous linear maps -/
 
 namespace IsBoundedLinearMap
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

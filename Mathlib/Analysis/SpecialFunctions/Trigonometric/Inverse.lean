@@ -22,7 +22,7 @@ Basic inequalities on trigonometric functions.
 
 noncomputable section
 
-open Filter Set Filter Real
+open Set
 
 open scoped Topology
 
@@ -478,7 +478,7 @@ end Real
 open Real
 
 /-!
-### Convenience dot notation lemmas
+## Convenience dot notation lemmas
 -/
 
 namespace Filter.Tendsto

@@ -8,9 +8,6 @@ module
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Tactic.Convert
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functions functorial with respect to equivalences
 
@@ -23,8 +20,6 @@ In categorical language, it is an endofunctor of the "core" of the category `Typ
 @[expose] public section
 
 universe u₀ u₁ u₂ v₀ v₁ v₂
-
-open Function
 
 /-- An `EquivFunctor` is only functorial with respect to equivalences.
 

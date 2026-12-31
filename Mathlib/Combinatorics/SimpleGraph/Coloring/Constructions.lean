@@ -9,11 +9,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
 public import Mathlib.Data.Fin.Parity
 
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Concrete colorings of common graphs
 
@@ -42,13 +37,16 @@ theorem IsBipartite.pathGraph (n : ℕ) : (pathGraph n).IsBipartite := by
   simpa using pathGraph.bicoloring n |>.colorable
 
 /-- Embedding of `pathGraph 2` into the first two elements of `pathGraph n` for `2 ≤ n` -/
-def pathGraph_two_embedding (n : ℕ) (h : 2 ≤ n) : pathGraph 2 ↪g pathGraph n where
+def pathGraphTwoEmbedding (n : ℕ) (h : 2 ≤ n) : pathGraph 2 ↪g pathGraph n where
   toFun v := ⟨v, trans v.isLt h⟩
   inj' := by
     rintro v w
     rw [Fin.mk.injEq]
     exact Fin.ext
   map_rel_iff' := by simp [pathGraph]
+
+@[deprecated (since := "2026-12-21")]
+alias pathGraph_two_embedding := pathGraphTwoEmbedding
 
 theorem chromaticNumber_pathGraph (n : ℕ) (h : 2 ≤ n) :
     (pathGraph n).chromaticNumber = 2 := by
@@ -77,7 +75,7 @@ theorem Walk.three_le_chromaticNumber_of_odd_loop {α} {G : SimpleGraph α} {u :
   simp [c'.even_length_iff_congr]
 
 /-- Bicoloring of a cycle graph of even size -/
-def cycleGraph.bicoloring_of_even (n : ℕ) (h : Even n) : Coloring (cycleGraph n) Bool :=
+def cycleGraph.bicoloringOfEven (n : ℕ) (h : Even n) : Coloring (cycleGraph n) Bool :=
   Coloring.mk (fun u ↦ u.val % 2 = 0) <| by
     intro u v hadj
     match n with
@@ -93,12 +91,15 @@ def cycleGraph.bicoloring_of_even (n : ℕ) (h : Even n) : Coloring (cycleGraph 
         apply Classical.not_iff.mpr
         simp [Fin.not_odd_iff_even_of_even h, Fin.not_even_iff_odd_of_even h]
 
+@[deprecated (since := "2026-12-21")]
+alias cycleGraph.bicoloring_of_even := cycleGraph.bicoloringOfEven
+
 theorem IsBipartite.cycleGraph_of_even {n : ℕ} (h : Even n) : (cycleGraph n).IsBipartite := by
-  simpa using cycleGraph.bicoloring_of_even n h |>.colorable
+  simpa using cycleGraph.bicoloringOfEven n h |>.colorable
 
 theorem chromaticNumber_cycleGraph_of_even (n : ℕ) (h : 2 ≤ n) (hEven : Even n) :
     (cycleGraph n).chromaticNumber = 2 := by
-  have hc := (cycleGraph.bicoloring_of_even n hEven).colorable
+  have hc := (cycleGraph.bicoloringOfEven n hEven).colorable
   apply le_antisymm
   · apply hc.chromaticNumber_le
   · have hadj : (cycleGraph n).Adj ⟨0, Nat.zero_lt_of_lt h⟩ ⟨1, h⟩ := by
@@ -164,7 +165,7 @@ lemma isBipartite_iff_forall_walk_even_length {V : Type*} {G : SimpleGraph V} :
   · have ⟨v, hv⟩ := c.nonempty_supp
     let f (u : c) := (c.connected_toSimpleGraph ⟨v, hv⟩ u).some
     refine ⟨fun u ↦ .ofNat 2 (f u).length, fun {a b} hab he ↦ ?_⟩
-    apply h _ <| (((f a).concat hab).append (f b).reverse).map c.toSimpleGraph_hom
+    apply h _ <| (((f a).concat hab).append (f b).reverse).map c.toSimpleGraphHom
     rw [length_map, length_append, length_concat, length_reverse, Nat.odd_iff]
     have : (f a).length % 2 = (f b).length % 2 := by simpa using congr(($he : ℕ))
     lia

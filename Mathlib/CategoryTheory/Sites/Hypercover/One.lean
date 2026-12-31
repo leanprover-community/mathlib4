@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # 1-hypercovers
 
@@ -108,7 +105,7 @@ lemma sieve₁_eq_pullback_sieve₁' {W : C} (p₁ : W ⟶ E.X i₁) (p₂ : W �
   constructor
   · rintro ⟨j, h, fac₁, fac₂⟩
     exact ⟨_, h, _, ⟨j⟩, by cat_disch⟩
-  · rintro ⟨_, h, w, ⟨j⟩, fac⟩
+  · rintro ⟨-, h, w, ⟨j⟩, fac⟩
     exact ⟨j, h, by simpa using fac.symm =≫ pullback.fst _ _,
       by simpa using fac.symm =≫ pullback.snd _ _⟩
 
@@ -155,7 +152,7 @@ def multifork (F : Cᵒᵖ ⥤ A) :
   Multifork.ofι _ (F.obj (Opposite.op S)) (fun i₀ => F.map (E.f i₀).op) (by
     rintro ⟨⟨i₁, i₂⟩, (j : E.I₁ i₁ i₂)⟩
     dsimp
-    simp only [← F.map_comp, ← op_comp, E.w])
+    simp [← F.map_comp, ← op_comp, E.w])
 
 @[simp]
 lemma multifork_ι (F : Cᵒᵖ ⥤ A) (i : E.I₀) : (E.multifork F).ι i = F.map (E.f i).op := rfl
@@ -179,8 +176,6 @@ lemma forkOfIsColimit_ι_map_inj {c : Cofan E.X} (hc : IsColimit c) {d : Cofan E
     (hd : IsColimit d) (F : Cᵒᵖ ⥤ A) (i : E.I₀) :
     (E.forkOfIsColimit hc hd F).ι ≫ F.map (c.inj i).op = F.map (E.f i).op := by
   simp [forkOfIsColimit, ← Functor.map_comp, ← op_comp]
-
-open Opposite
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -730,13 +725,13 @@ lemma inv_hom_s₁_apply {i j : F.I₀} (k : F.I₁ i j) :
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma hom_inv_h₀ (i : E.I₀) : e.hom.h₀ i ≫ e.inv.h₀ (e.hom.s₀ i) = eqToHom (by simp) := by
-  obtain ⟨hs, hh, _⟩ := Hom.ext'_iff.mp e.hom_inv_id
+  obtain ⟨hs, hh, -⟩ := Hom.ext'_iff.mp e.hom_inv_id
   simpa using hh i
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma inv_hom_h₀ (i : F.I₀) : e.inv.h₀ i ≫ e.hom.h₀ (e.inv.s₀ i) = eqToHom (by simp) := by
-  obtain ⟨hs, hh, _⟩ := Hom.ext'_iff.mp e.inv_hom_id
+  obtain ⟨hs, hh, -⟩ := Hom.ext'_iff.mp e.inv_hom_id
   simpa using hh i
 
 set_option backward.defeqAttrib.useBackward true in
@@ -745,7 +740,7 @@ lemma hom_inv_h₁ {i j : E.I₀} (k : E.I₁ i j) :
     e.hom.h₁ k ≫ e.inv.h₁ (e.hom.s₁ k) =
       (E.congrIndexOneOfEqIso (hom_inv_s₀_apply e i).symm (hom_inv_s₀_apply e j).symm k).inv ≫
       eqToHom (by congr 1; simp) := by
-  obtain ⟨hs, _, _, hh⟩ := Hom.ext'_iff.mp e.hom_inv_id
+  obtain ⟨hs, -, _, hh⟩ := Hom.ext'_iff.mp e.hom_inv_id
   simpa using hh i j k
 
 set_option backward.defeqAttrib.useBackward true in
@@ -754,7 +749,7 @@ lemma inv_hom_h₁ {i j : F.I₀} (k : F.I₁ i j) :
     e.inv.h₁ k ≫ e.hom.h₁ (e.inv.s₁ k) =
       (F.congrIndexOneOfEqIso (inv_hom_s₀_apply e i).symm (inv_hom_s₀_apply e j).symm k).inv ≫
       eqToHom (by congr 1; simp) := by
-  obtain ⟨hs, _, _, hh⟩ := Hom.ext'_iff.mp e.inv_hom_id
+  obtain ⟨hs, -, _, hh⟩ := Hom.ext'_iff.mp e.inv_hom_id
   simpa using hh i j k
 
 instance (i : E.I₀) : IsIso (e.hom.h₀ i) := by
@@ -849,7 +844,7 @@ end Category
 
 section
 
-variable (F : PreOneHypercover.{w'} S) {G : PreOneHypercover.{w''} S}
+variable (F : PreOneHypercover.{w'} S)
   [∀ (i : E.I₀) (j : F.I₀), HasPullback (E.f i) (F.f j)]
   [∀ (i j : E.I₀) (k : E.I₁ i j) (a b : F.I₀) (l : F.I₁ a b),
     HasPullback (E.p₁ k ≫ E.f i) (F.p₁ l ≫ F.f a)]
@@ -1018,7 +1013,7 @@ end
 
 section Category
 
-variable {S : C} {E : OneHypercover.{w} J S} {F : OneHypercover.{w'} J S}
+variable {S : C}
 
 /-- A morphism of `1`-hypercovers is a morphism of the underlying pre-`1`-hypercovers. -/
 abbrev Hom (E : OneHypercover.{w} J S) (F : OneHypercover.{w'} J S) :=
@@ -1064,7 +1059,7 @@ def preOneHypercover : PreOneHypercover.{max u v} X where
 lemma preOneHypercover_sieve₀ : S.preOneHypercover.sieve₀ = S.val := by
   ext Y f
   constructor
-  · rintro ⟨_, _, _, ⟨g⟩, rfl⟩
+  · rintro ⟨-, -, -, ⟨g⟩, rfl⟩
     exact S.val.downward_closed g.hf _
   · intro hf
     exact Sieve.ofArrows_mk _ _ ({ hf := hf, .. } : S.Arrow)
