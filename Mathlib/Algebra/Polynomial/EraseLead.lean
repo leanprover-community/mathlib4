@@ -25,7 +25,7 @@ and thus works for polynomials over semirings as well as rings.
 
 noncomputable section
 
-open Finset
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 

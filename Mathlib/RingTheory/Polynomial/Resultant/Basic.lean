@@ -202,8 +202,8 @@ private lemma resultant_add_mul_monomial_right (hk : k + m ≤ n) (hf : f.natDeg
         add_lt_add_iff_left, Nat.lt_one_iff, Nat.add_eq_zero_iff, hm, and_false, smul_eq_mul,
         Matrix.updateCol_apply, Fin.ext_iff, M, M₂, neg_mul, ← sub_eq_add_neg]
       obtain rfl | h := eq_or_ne ↑j₂ i
-      · simp only [↓reduceIte, sylvester, Set.mem_Icc, coeff_add, Fin.eta, Matrix.of_apply,
-          lt_self_iff_false, M₁]
+      · simp only [↓reduceIte, sylvester, Set.mem_Icc, AddMonoidAlgebra.coeff_add_apply, Fin.eta,
+          Matrix.of_apply, lt_self_iff_false, M₁]
         induction j₂ using Fin.addCases with
         | left j₂ =>
           dsimp at hi

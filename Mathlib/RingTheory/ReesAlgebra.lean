@@ -48,9 +48,7 @@ def reesAlgebra : Subalgebra R R[X] where
     · subst h
       simp
     · simp
-  add_mem' hf hg i := by
-    rw [coeff_add]
-    exact Ideal.add_mem _ (hf i) (hg i)
+  add_mem' hf hg i := Ideal.add_mem _ (hf i) (hg i)
   zero_mem' _ := Ideal.zero_mem _
   algebraMap_mem' r i := by
     rw [algebraMap_apply, coeff_C]

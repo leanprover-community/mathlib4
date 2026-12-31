@@ -114,7 +114,7 @@ theorem natDegree_one_le : natDegree (1 : R[X]) ≤ 0 := natDegree_one.le
 
 theorem coeff_add_of_eq {n : ℕ} {a b : R} {f g : R[X]}
     (h_add_left : f.coeff n = a) (h_add_right : g.coeff n = b) :
-    (f + g).coeff n = a + b := by subst ‹_› ‹_›; apply Polynomial.coeff_add_apply
+    (f + g).coeff n = a + b := by subst ‹_› ‹_›; apply AddMonoidAlgebra.coeff_add_apply
 
 theorem coeff_mul_add_of_le_natDegree_of_eq_ite {d df dg : ℕ} {a b : R} {f g : R[X]}
     (h_mul_left : natDegree f ≤ df) (h_mul_right : natDegree g ≤ dg)

@@ -31,7 +31,7 @@ assert_not_exists TopologicalSpace
 
 namespace Polynomial
 
-open Finset
+open AddMonoidAlgebra Finset
 
 section Semiring
 

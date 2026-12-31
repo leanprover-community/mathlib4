@@ -88,8 +88,8 @@ section Coeff
 
 private theorem coeffs : (∀ n > 3, P.toPoly.coeff n = 0) ∧ P.toPoly.coeff 3 = P.a ∧
     P.toPoly.coeff 2 = P.b ∧ P.toPoly.coeff 1 = P.c ∧ P.toPoly.coeff 0 = P.d := by
-  simp only [Cubic.toPoly, Polynomial.coeff_add_apply, Polynomial.coeff_C, Polynomial.coeff_C_mul_X,
-    Polynomial.coeff_C_mul_X_pow]
+  simp only [Cubic.toPoly, AddMonoidAlgebra.coeff_add_apply, Polynomial.coeff_C,
+    Polynomial.coeff_C_mul_X, Polynomial.coeff_C_mul_X_pow]
   grind
 
 @[simp]
