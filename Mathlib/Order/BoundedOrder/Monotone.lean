@@ -16,8 +16,6 @@ public section
 
 assert_not_exists SemilatticeSup
 
-open Function OrderDual
-
 universe u v
 
 variable {α : Type u} {β : Type v}

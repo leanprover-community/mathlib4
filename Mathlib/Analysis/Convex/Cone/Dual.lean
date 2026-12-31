@@ -44,7 +44,8 @@ We prove the following theorems:
 
 assert_not_exists InnerProductSpace
 
-open Set LinearMap Pointwise
+open Set
+open scoped Pointwise
 
 namespace PointedCone
 variable {R M N : Type*} [CommRing R] [PartialOrder R] [TopologicalSpace R] [ClosedIciTopology R]

@@ -42,7 +42,8 @@ variable (F : Type*) [Field F]
 
 section InftyValuation
 
-open Multiplicative WithZero Polynomial
+open WithZero
+open scoped Polynomial
 
 variable [DecidableEq (RatFunc F)]
 

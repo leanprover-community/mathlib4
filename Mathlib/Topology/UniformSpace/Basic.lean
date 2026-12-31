@@ -134,8 +134,6 @@ theorem hasBasis_nhds_prod (x y : X) :
 
 end UniformSpace
 
-open UniformSpace
-
 theorem nhds_eq_uniformity_prod {a b : X} :
     𝓝 (a, b) =
       (𝓤 X).lift' fun s : SetRel X X => s.ball a ×ˢ s.inv.ball b := by
@@ -314,8 +312,6 @@ theorem comp_open_symm_mem_uniformity_sets {s : SetRel X X} (hs : s ∈ 𝓤 X) 
   exact ⟨u, hu₁, hu₂, hu₃, (SetRel.comp_subset_comp hu₄ hu₄).trans ht₂⟩
 
 end UniformSpace
-
-open uniformity
 
 section Constructions
 
@@ -870,8 +866,6 @@ end MulOpposite
 
 section Prod
 
-open UniformSpace
-
 /-! a similar product space is possible on the function space (uniformity of pointwise convergence),
   but we want to have the uniformity of uniform convergence on function spaces -/
 instance instUniformSpaceProd [u₁ : UniformSpace X] [u₂ : UniformSpace Y] : UniformSpace (X × Y) :=
@@ -1055,7 +1049,7 @@ end Prod
 
 section
 
-open UniformSpace Function
+open Function
 
 variable {W' : Type*} [UniformSpace X] [UniformSpace Y] [UniformSpace Z] [UniformSpace W]
   [UniformSpace W']

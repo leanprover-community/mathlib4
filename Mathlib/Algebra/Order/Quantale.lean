@@ -61,8 +61,6 @@ integral, and involutive quantales easier to add on later.
 
 @[expose] public section
 
-open Function
-
 /-- An additive quantale is an additive semigroup distributing over a complete lattice. -/
 class IsAddQuantale (α : Type*) [AddSemigroup α] [CompleteLattice α] where
   /-- Addition is distributive over join in a quantale -/

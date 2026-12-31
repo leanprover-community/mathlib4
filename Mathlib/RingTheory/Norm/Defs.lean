@@ -46,10 +46,6 @@ open Module
 
 open LinearMap
 
-open Matrix
-
-open scoped Matrix
-
 namespace Algebra
 
 variable (R)

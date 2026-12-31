@@ -28,7 +28,7 @@ import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 
 @[expose] public section
 
-open Set Function Complex UpperHalfPlane
+open Function Complex UpperHalfPlane
 open scoped Real
 
 local notation "𝕢" => Periodic.qParam

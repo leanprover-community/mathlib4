@@ -41,7 +41,7 @@ noncomputable section
 
 namespace NumberField
 
-open InfinitePlace AbsoluteValue.Completion InfinitePlace.Completion IsDedekindDomain
+open InfinitePlace InfinitePlace.Completion
 
 /-! ## The infinite adele ring
 

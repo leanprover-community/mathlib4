@@ -17,7 +17,7 @@ universe u
 
 namespace MvQPF
 
-open MvFunctor
+open scoped MvFunctor
 
 variable {n : ℕ} {A : Type u}
 variable (F : A → TypeVec.{u} n → Type u)

@@ -25,8 +25,6 @@ functor from the walking pair, hitting the given objects.
 
 universe v v₁ u u₁ u₂
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 /-- The type of objects for the diagram indexing a binary (co)product. -/

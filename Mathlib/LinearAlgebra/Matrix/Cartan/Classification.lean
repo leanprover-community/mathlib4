@@ -417,7 +417,7 @@ theorem IsFiniteCartan.hasDynkinType {ι : Type*} [Fintype ι] [DecidableEq ι] 
   rw [← HasDynkinType.submatrix_iff σ, hσ]
   exact h.hasDynkinType_addLeaf ((hM.zero_comm u v).not.mpr hvu')
 
-/-- **Classification of Cartan matrices of finite-type.** The indecomposable Cartan matrices of
+/-- *Classification of Cartan matrices of finite-type.* The indecomposable Cartan matrices of
 finite type are exactly `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂` up to relabelling. -/
 theorem hasDynkinType_iff {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] {M : Matrix ι ι ℤ} :
     M.HasDynkinType ↔ M.IsFiniteCartan ∧ M.IsIndecomposable := by

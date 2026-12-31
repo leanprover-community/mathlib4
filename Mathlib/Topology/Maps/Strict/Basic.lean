@@ -39,7 +39,7 @@ We provide several equivalent ways to characterize a strict map `f`:
 
 @[expose] public section
 
-open Function Set Topology Setoid
+open Function Set Setoid
 
 namespace Topology
 

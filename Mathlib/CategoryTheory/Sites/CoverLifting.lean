@@ -46,11 +46,7 @@ universe w' w v v₁ v₂ v₃ u u₁ u₂ u₃
 
 noncomputable section
 
-open CategoryTheory
-
 open Opposite
-
-open CategoryTheory.Presieve.FamilyOfElements
 
 open CategoryTheory.Presieve
 

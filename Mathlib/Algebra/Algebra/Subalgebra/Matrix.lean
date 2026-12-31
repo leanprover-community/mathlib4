@@ -21,7 +21,6 @@ In this file we define the subalgebra of square matrices with entries in some su
 @[expose] public section
 
 open Matrix
-open Algebra
 
 namespace Subalgebra
 

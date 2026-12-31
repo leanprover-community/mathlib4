@@ -43,10 +43,6 @@ universe v u
 
 namespace CategoryTheory
 
-open SimplicialCategory EnrichedCategory EnrichedOrdinaryCategory MonoidalCategory
-
-open scoped Simplicial
-
 section SimplicialNerve
 
 /-- A type synonym for a linear order `J`, will be equipped with a simplicial category structure. -/

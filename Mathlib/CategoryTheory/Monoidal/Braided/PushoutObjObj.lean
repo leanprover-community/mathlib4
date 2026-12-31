@@ -20,7 +20,7 @@ in a braided category.
 
 universe u
 
-open CategoryTheory MonoidalCategory Limits Opposite
+open CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.Functor.PushoutObjObj
 

@@ -34,8 +34,6 @@ theorem Module.End.isNilpotent_iff_of_finite [Module.Finite R M] {f : End R M} :
 
 namespace Matrix
 
-open scoped Matrix
-
 variable {ι : Type*} [DecidableEq ι] [Fintype ι] {A : Matrix ι ι R}
 
 @[simp]

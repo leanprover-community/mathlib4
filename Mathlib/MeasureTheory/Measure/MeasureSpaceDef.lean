@@ -60,7 +60,8 @@ assert_not_exists Module.Basis
 
 noncomputable section
 
-open Set Function MeasurableSpace Filter ENNReal
+open Set Function
+open scoped ENNReal
 
 open Filter hiding map
 

@@ -30,7 +30,7 @@ for all `n : ℕ`.
 
 universe u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 /-- The category of delta-generated topological spaces. -/
 abbrev DeltaGenerated := GeneratedByTopCat.{u} (fun n ↦ Fin n → ℝ)

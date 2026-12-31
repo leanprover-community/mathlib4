@@ -21,7 +21,7 @@ of continuity is equivalent to continuity in ωCPOs.
 
 @[expose] public section
 
-open Set OmegaCompletePartialOrder Topology
+open Set OmegaCompletePartialOrder
 
 universe u
 

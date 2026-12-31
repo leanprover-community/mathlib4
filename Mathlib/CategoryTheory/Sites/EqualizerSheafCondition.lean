@@ -37,7 +37,7 @@ universe t w v u
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite CategoryTheory Category Limits
 
 namespace Equalizer
 

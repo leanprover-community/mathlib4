@@ -359,7 +359,7 @@ variable {ι : Type*}
 
 namespace Orientation
 
-open FiniteDimensional Module
+open FiniteDimensional
 
 /-- If the index type has cardinality equal to the finite dimension, an orientation equals the
 negation of another orientation if and only if they are not equal. -/

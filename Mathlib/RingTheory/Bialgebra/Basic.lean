@@ -156,8 +156,6 @@ end Bialgebra
 namespace CommSemiring
 variable (R : Type u) [CommSemiring R]
 
-open Bialgebra
-
 /-- Every commutative (semi)ring is a bialgebra over itself -/
 instance toBialgebra : Bialgebra R R where
   mul_compr₂_counit := by ext; simp

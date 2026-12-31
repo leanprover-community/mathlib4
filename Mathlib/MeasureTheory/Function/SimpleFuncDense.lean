@@ -35,8 +35,8 @@ by a sequence of simple functions.
 
 @[expose] public section
 
-open Set Function Filter TopologicalSpace Metric MeasureTheory
-open scoped Topology ENNReal
+open Set Filter TopologicalSpace Metric MeasureTheory
+open scoped Topology
 
 variable {α β : Type*}
 

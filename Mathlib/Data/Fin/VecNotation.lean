@@ -171,7 +171,8 @@ lemma Fin.snoc_vecCons {α : Type*} (x y : α) (p : Fin n → α) :
   Fin.cons_snoc_eq_snoc_cons .. |>.symm
 
 section simprocs
-open Lean Qq
+open Lean
+open scoped Qq
 
 /--
 Parses a chain of `Matrix.vecCons` calls into elements, leaving everything else in the tail.

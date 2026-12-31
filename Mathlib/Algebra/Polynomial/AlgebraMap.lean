@@ -35,8 +35,6 @@ noncomputable section
 
 open AddMonoidAlgebra Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w z
@@ -774,7 +772,7 @@ theorem eq_zero_of_mul_eq_zero_of_smul (P : R[X]) (h : ∀ r : R, r • P = 0 �
   · rw [← coeff_C_mul, ← smul_eq_C_mul, IH _ hi, coeff_zero]
 termination_by Q.natDegree
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 /-- _McCoy theorem_: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
 such that `a ≠ 0` and `a • P = 0`. -/

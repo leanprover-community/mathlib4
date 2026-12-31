@@ -276,8 +276,6 @@ end
 
 end ObjectProperty
 
-open Localization
-
 lemma ObjectProperty.le_isLocal_isLocal (P : ObjectProperty C) :
     P ≤ P.isLocal.isLocal := by
   rw [← le_isLocal_iff]

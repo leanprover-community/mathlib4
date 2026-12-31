@@ -38,7 +38,6 @@ Cantor's theorem, König's theorem, Konig's theorem
 
 assert_not_exists Field
 
-open List (Vector)
 open Function Order Set
 
 noncomputable section

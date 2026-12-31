@@ -53,7 +53,7 @@ This is not to be confused with `ObjectProperty.IsStrongGenerator` defined in
 
 namespace CategoryTheory.ObjectProperty
 
-open Category Limits Preadditive ZeroObject Pretriangulated Triangulated
+open Limits
 
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] (P : ObjectProperty C)

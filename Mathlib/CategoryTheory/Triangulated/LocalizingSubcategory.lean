@@ -30,7 +30,8 @@ faithful.
 
 namespace CategoryTheory
 
-open Category Limits Pretriangulated Opposite
+open Limits Pretriangulated
+open scoped Opposite
 
 namespace ObjectProperty
 

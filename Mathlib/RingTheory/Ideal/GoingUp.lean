@@ -26,8 +26,6 @@ public section
 
 open Polynomial Submodule
 
-open scoped Pointwise
-
 namespace Ideal
 
 section

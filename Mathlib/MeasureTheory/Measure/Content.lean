@@ -62,7 +62,8 @@ noncomputable section
 
 open Set TopologicalSpace
 
-open NNReal ENNReal MeasureTheory
+open ENNReal
+open scoped NNReal
 
 namespace MeasureTheory
 

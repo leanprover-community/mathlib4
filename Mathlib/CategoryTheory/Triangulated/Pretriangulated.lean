@@ -36,7 +36,8 @@ universe v v₀ v₁ v₂ u u₀ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Pretriangulated ZeroObject
+open Category Pretriangulated
+open scoped ZeroObject
 
 /-
 We work in a preadditive category `C` equipped with an additive shift.

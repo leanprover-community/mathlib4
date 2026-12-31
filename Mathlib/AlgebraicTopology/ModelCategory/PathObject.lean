@@ -41,7 +41,7 @@ in the lemma `PathObject.exists_very_good`.
 
 universe v u
 
-open CategoryTheory Category Limits Opposite
+open CategoryTheory Limits Opposite
 
 namespace HomotopicalAlgebra
 

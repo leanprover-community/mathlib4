@@ -13,9 +13,6 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.Lattice
 public import Mathlib.Topology.Order.Nonneg
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological algebra on the nonnegative elements of an ordered type
 

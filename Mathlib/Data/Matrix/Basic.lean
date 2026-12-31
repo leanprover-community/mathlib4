@@ -173,8 +173,6 @@ theorem diag_sum {ι} [AddCommMonoid α] (s : Finset ι) (f : ι → Matrix n n 
 
 end Diag
 
-open Matrix
-
 section NonAssocSemiring
 
 variable [NonAssocSemiring α]
@@ -901,8 +899,6 @@ def matrix (S : Submodule R M) : Submodule R (Matrix m n M) where
 
 end Submodule
 
-open Matrix
-
 namespace Matrix
 
 section Prod
@@ -1039,8 +1035,6 @@ variable (R) [Fintype n]
 end Pi
 
 section Transpose
-
-open Matrix
 
 variable (m n α)
 

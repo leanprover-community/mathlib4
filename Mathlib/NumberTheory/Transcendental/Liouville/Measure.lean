@@ -30,7 +30,7 @@ Liouville number, Lebesgue measure, residual, generic property
 
 public section
 
-open scoped Filter ENNReal Topology NNReal
+open scoped NNReal
 
 open Filter Set Metric MeasureTheory Real
 

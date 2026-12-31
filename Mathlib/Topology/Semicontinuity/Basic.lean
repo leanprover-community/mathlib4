@@ -60,11 +60,11 @@ In terms of the semicontinuity `SemicontinuousAt r` of a relation `r : X → β 
 
 public section
 
-open ENNReal
+open scoped ENNReal
 
 open scoped Topology
 
-open Set Function Filter
+open Set Filter
 
 variable {X β Y Z : Type*} [TopologicalSpace X] {f : X → β} {s t : Set X} {x : X} {y z : β}
 

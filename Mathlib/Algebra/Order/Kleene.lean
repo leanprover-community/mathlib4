@@ -53,8 +53,6 @@ kleene algebra, idempotent semiring
 
 public section
 
-open Function
-
 variable {α β ι : Type*} {π : ι → Type*}
 
 /-- An idempotent semiring is a semiring with the additional property that addition is idempotent.

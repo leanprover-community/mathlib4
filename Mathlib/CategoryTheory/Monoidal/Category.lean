@@ -150,7 +150,7 @@ def Pentagon {C : Type u} [Category.{v} C] [MonoidalCategoryStruct C]
 
 end MonoidalCategory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 /--
 In a monoidal category, we can take the tensor product of objects, `X ⊗ Y` and of morphisms
@@ -943,7 +943,7 @@ section
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory.Prod
+open scoped CategoryTheory.Prod
 
 variable (C₁ : Type u₁) [Category.{v₁} C₁] [MonoidalCategory.{v₁} C₁]
 variable (C₂ : Type u₂) [Category.{v₂} C₂] [MonoidalCategory.{v₂} C₂]

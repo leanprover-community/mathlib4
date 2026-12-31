@@ -28,8 +28,6 @@ open scoped Topology
 
 variable {X Y Z : Type*}
 
-open TopologicalSpace
-
 -- The curly braces are intentional, so this definition works well with simp
 -- when topologies are not those provided by instances.
 theorem continuous_def {_ : TopologicalSpace X} {_ : TopologicalSpace Y} {f : X → Y} :

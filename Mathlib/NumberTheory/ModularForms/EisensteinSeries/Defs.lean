@@ -30,7 +30,7 @@ public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
 
 noncomputable section
 
-open ModularForm UpperHalfPlane Complex CongruenceSubgroup Set
+open ModularForm UpperHalfPlane CongruenceSubgroup
 open Matrix hiding zpow_neg
 
 open scoped MatrixGroups

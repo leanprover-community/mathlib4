@@ -35,7 +35,7 @@ proved along the way.
 
 public section
 
-open scoped EuclideanGeometry Real RealInnerProductSpace
+open scoped Real RealInnerProductSpace
 
 namespace InnerProductGeometry
 

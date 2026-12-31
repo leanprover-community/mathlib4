@@ -49,7 +49,8 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory Distributive CartesianMonoidalCategory
+open Limits CartesianMonoidalCategory
+open scoped MonoidalCategory Distributive
 
 variable (C : Type u) [Category.{v} C] [CartesianMonoidalCategory C] [HasBinaryCoproducts C]
 

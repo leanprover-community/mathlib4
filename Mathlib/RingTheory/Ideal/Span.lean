@@ -26,7 +26,8 @@ universe u
 
 variable {α : Type u}
 
-open Set Pointwise
+open Set
+open scoped Pointwise
 
 /-- A ring is a principal ideal ring if all (left) ideals are principal. -/
 @[mk_iff]
