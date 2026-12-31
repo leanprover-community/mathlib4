@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Sets.Opens
 
+import Mathlib.Topology.Metrizable.Urysohn
+
 /-!
 # Polish spaces
 
@@ -68,6 +70,11 @@ instance [TopologicalSpace X] [SeparableSpace X] [IsCompletelyMetrizableSpace X]
   let := upgradeIsCompletelyMetrizable X
   have := UniformSpace.secondCountable_of_separable X
   constructor
+
+instance [TopologicalSpace X] [CompactSpace X] [SecondCountableTopology X] [T2Space X] :
+    PolishSpace X := by
+  let : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X
+  infer_instance
 
 namespace PolishSpace
 
