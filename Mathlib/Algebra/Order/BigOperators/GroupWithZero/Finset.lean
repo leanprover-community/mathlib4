@@ -177,6 +177,26 @@ lemma prod_lt_prod_of_nonempty₀ (hf : ∀ i ∈ s, 0 < f i) (hfg : ∀ i ∈ s
   obtain ⟨i, hi⟩ := h_ne
   exact ⟨i, hi, hfg i hi⟩
 
+/-- If `0 ≤ f i ≤ g i` for all `i ∈ s` and the product of the `g i` is positive, then the products
+of `f` and `g` over `s` agree if and only if `f` and `g` agree on `s`. See also
+`Finset.prod_eq_prod_iff_of_le` for the case of an ordered cancellative commutative monoid. -/
+theorem prod_eq_prod_iff_of_le_of_nonneg (hf : ∀ i ∈ s, 0 ≤ f i) (hfg : ∀ i ∈ s, f i ≤ g i)
+    (hg : 0 < ∏ i ∈ s, g i) :
+    ∏ i ∈ s, f i = ∏ i ∈ s, g i ↔ ∀ i ∈ s, f i = g i := by
+  classical
+  refine ⟨fun heq i hi ↦ ?_, prod_congr rfl⟩
+  have hf_pos (j) (hj : j ∈ s) : 0 < f j :=
+    (hf j hj).lt_of_ne' fun h0 ↦ hg.ne (by rw [← heq, ← mul_prod_erase s f hj, h0, zero_mul])
+  by_contra hne
+  exact (prod_lt_prod₀ hf_pos hfg ⟨i, hi, (hfg i hi).lt_of_ne hne⟩).ne heq
+
+/-- A version of `Finset.prod_eq_prod_iff_of_le_of_nonneg` which assumes that every `f i` is
+positive, instead of the positivity of the product of the `g i`. -/
+theorem prod_eq_prod_iff_of_le_of_pos (hf : ∀ i ∈ s, 0 < f i) (hfg : ∀ i ∈ s, f i ≤ g i) :
+    ∏ i ∈ s, f i = ∏ i ∈ s, g i ↔ ∀ i ∈ s, f i = g i :=
+  prod_eq_prod_iff_of_le_of_nonneg (fun i hi ↦ (hf i hi).le) hfg <|
+    prod_pos fun i hi ↦ (hf i hi).trans_le (hfg i hi)
+
 end PosMulStrictMono
 end CommMonoidWithZero
 

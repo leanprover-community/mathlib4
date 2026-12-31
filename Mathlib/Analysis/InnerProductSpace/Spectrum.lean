@@ -268,7 +268,7 @@ private theorem hasEigenvector_eigenvectorBasis_helper (hT : T.IsSymmetric)
       exact
         hT.direct_sum_isInternal.subordinateOrthonormalBasis_subordinate hn i
           hT.orthogonalFamily_eigenspaces'
-    have H₂ : v ≠ 0 := by simpa using (hT.unsortedEigenvectorBasis hn).toBasis.ne_zero i
+    have H₂ : v ≠ 0 := (hT.unsortedEigenvectorBasis hn).ne_zero i
     exact ⟨H₁, H₂⟩
   have re_μ : ↑(RCLike.re μ) = μ := by
     rw [← RCLike.conj_eq_iff_re]
