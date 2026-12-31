@@ -31,7 +31,7 @@ universe u
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- `S` is a finite, totally split `R`-algebra if `S` is isomorphic to `Fin n → R` for some `n`.
 Geometrically, this is a trivial cover of degree `n`. -/

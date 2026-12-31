@@ -39,8 +39,6 @@ section AddCommMonoid
 variable [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂] [Module A M] [Module A M₁]
     [Module A M₂]
 
-open Set Function Submodule Module
-
 variable (M)
 /--
 The `I`-primaryComponent component of a module `M` where `I` is an ideal of `A`. -/

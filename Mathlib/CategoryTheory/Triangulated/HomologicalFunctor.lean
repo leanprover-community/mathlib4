@@ -41,14 +41,15 @@ for "contravariant" functors (i.e. functors `Cᵒᵖ ⥤ A`).
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open Category Limits Pretriangulated ZeroObject Preadditive
+open Category Limits Pretriangulated Preadditive
+open scoped ZeroObject
 
 variable {C D A : Type*} [Category* C] [HasShift C ℤ]
   [Category* D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]

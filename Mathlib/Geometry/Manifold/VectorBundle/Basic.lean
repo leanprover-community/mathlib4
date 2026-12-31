@@ -57,7 +57,6 @@ fields, etc.
 assert_not_exists mfderiv
 
 open Bundle Filter Set OpenPartialHomeomorph
-open Function (id_def)
 open scoped Manifold Topology ContDiff
 
 variable {n : ℕ∞ω} {𝕜 B F M : Type*} {E : B → Type*}

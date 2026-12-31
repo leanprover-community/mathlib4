@@ -19,7 +19,7 @@ the left and right homotopy relations coincide).
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra, I.1]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_], §I.1
 -/
 
 @[expose] public section

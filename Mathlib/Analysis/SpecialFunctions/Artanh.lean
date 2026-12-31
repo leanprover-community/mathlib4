@@ -40,8 +40,6 @@ noncomputable section
 
 open Function Set
 
-open scoped Topology
-
 namespace Real
 
 variable {x y : ℝ}

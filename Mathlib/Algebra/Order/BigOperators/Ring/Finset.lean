@@ -103,9 +103,11 @@ lemma abs_prod [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (s : Finset 
   map_prod absHom _ _
 
 @[simp, norm_cast]
-theorem PNat.coe_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
+theorem PNat.val_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
     ↑(∏ i ∈ s, f i) = (∏ i ∈ s, f i : ℕ) :=
-  map_prod PNat.coeMonoidHom _ _
+  map_prod PNat.valMonoidHom _ _
+
+@[deprecated (since := "2026-12-27")] alias PNat.coe_prod := PNat.val_prod
 
 section CanonicallyOrderedAdd
 variable [CommSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
@@ -130,7 +132,7 @@ end CanonicallyOrderedAdd
 
 /-! ## Named inequalities -/
 
-/-- **Cauchy-Schwarz inequality** for finsets.
+/-- *Cauchy-Schwarz inequality* for finsets.
 
 This is written in terms of sequences `f`, `g`, and `r`, where `r` is usually a stand-in for
 `√(f i * g i)`. See `sum_mul_sq_le_sq_mul_sq` for the more usual form in terms of squared
@@ -160,14 +162,14 @@ lemma sum_sq_le_sum_mul_sum_of_sq_le_mul [CommSemiring R] [LinearOrder R] [IsStr
           repeat rw [mul_assoc]
       _ = _ := by simp_rw [sum_add_distrib, ← sum_mul]; ring
 
-/-- **Cauchy-Schwarz inequality** for finsets, squared version. -/
+/-- *Cauchy-Schwarz inequality* for finsets, squared version. -/
 lemma sum_mul_sq_le_sq_mul_sq [CommSemiring R] [LinearOrder R] [IsStrictOrderedRing R]
     [ExistsAddOfLE R] (s : Finset ι)
     (f g : ι → R) : (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2 :=
   sum_sq_le_sum_mul_sum_of_sq_le_mul s
     (fun _ _ ↦ sq_nonneg _) (fun _ _ ↦ sq_nonneg _) (fun _ _ ↦ (mul_pow ..).le)
 
-/-- **Sedrakyan's lemma**, aka **Titu's lemma** or **Engel's form**.
+/-- *Sedrakyan's lemma*, aka *Titu's lemma* or *Engel's form*.
 
 This is a specialization of the Cauchy-Schwarz inequality with the sequences `f n / √(g n)` and
 `√(g n)`, though here it is proven without relying on square roots. -/

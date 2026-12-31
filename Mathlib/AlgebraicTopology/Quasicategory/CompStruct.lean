@@ -21,7 +21,7 @@ The results are deduced from similar results for `2`-truncated quasicategories.
 
 universe u
 
-open HomotopicalAlgebra CategoryTheory Simplicial
+open scoped Simplicial
 
 namespace SSet
 

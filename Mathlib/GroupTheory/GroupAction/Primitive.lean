@@ -63,14 +63,12 @@ import Mathlib.Order.Setoid.Partition.Card
   Given an equivariant map from a preprimitive action,
   if the image is at least twice the codomain, then the codomain is preprimitive.
 
-* `MulAction.IsPreprimitive.exists_mem_smul_and_notMem_smul` : **Theorem of Rudio**.
+* `MulAction.IsPreprimitive.exists_mem_smul_and_notMem_smul` : *Theorem of Rudio*.
   For a preprimitive action, a subset which is neither empty nor full has a translate
   which contains a given point and avoids another one.
 -/
 
 public section
-
-open scoped Pointwise
 
 namespace MulAction
 
@@ -227,8 +225,6 @@ end EquivariantMap
 section Stabilizer
 
 variable (G : Type*) [Group G] {X : Type*} [MulAction G X]
-
-open scoped Pointwise
 
 /-- A pretransitive action on a nontrivial type is preprimitive iff
 the set of blocks containing a given element is a simple order -/

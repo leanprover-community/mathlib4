@@ -19,7 +19,7 @@ public section
 
 universe v u
 
-open CategoryTheory Opposite
+open Opposite
 
 namespace CategoryTheory
 

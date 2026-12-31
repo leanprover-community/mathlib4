@@ -247,7 +247,7 @@ theorem card_parts [DecidableEq V] : #h.finpartition.parts = min (card V) r := b
   convert G.card_edgeFinset_sup_edge _ hn
   rwa [h.not_adj_iff_part_eq]
 
-/-- **Turán's theorem**, forward direction.
+/-- *Turán's theorem*, forward direction.
 
 Any `r + 1`-cliquefree Turán-maximal graph on `n` vertices is isomorphic to `turanGraph n r`. -/
 theorem nonempty_iso_turanGraph :
@@ -268,7 +268,7 @@ theorem nonempty_iso_turanGraph :
 
 end IsTuranMaximal
 
-/-- **Turán's theorem**, reverse direction.
+/-- *Turán's theorem*, reverse direction.
 
 Any graph isomorphic to `turanGraph n r` is itself Turán-maximal if `0 < r`. -/
 theorem isTuranMaximal_of_iso (f : G ≃g turanGraph n r) (hr : 0 < r) : G.IsTuranMaximal r := by
@@ -287,7 +287,7 @@ theorem IsTuranMaximal.iso {W : Type*} [Fintype W] {H : SimpleGraph W}
 theorem isTuranMaximal_turanGraph (hr : 0 < r) : (turanGraph n r).IsTuranMaximal r :=
   isTuranMaximal_of_iso Iso.refl hr
 
-/-- **Turán's theorem**. `turanGraph n r` is, up to isomorphism, the unique
+/-- *Turán's theorem*. `turanGraph n r` is, up to isomorphism, the unique
 `r + 1`-cliquefree Turán-maximal graph on `n` vertices. -/
 theorem isTuranMaximal_iff_nonempty_iso_turanGraph (hr : 0 < r) :
     G.IsTuranMaximal r ↔ Nonempty (G ≃g turanGraph (card V) r) :=
@@ -317,7 +317,7 @@ theorem extremalNumber_top :
 
 /-- The `turanGraph` is, up to isomorphism, the unique extremal graph forbidding `⊤`.
 
-This is **Turán's theorem** restated in terms of the extremal numbers of `⊤`.
+This is *Turán's theorem* restated in terms of the extremal numbers of `⊤`.
 See `SimpleGraph.isTuranMaximal_iff_nonempty_iso_turanGraph`. -/
 theorem card_edgeFinset_eq_extremalNumber_top_iff_nonempty_iso_turanGraph :
     (⊤ : SimpleGraph α).Free G ∧ #G.edgeFinset = extremalNumber (card V) (⊤ : SimpleGraph α)

@@ -30,8 +30,6 @@ open TopologicalSpace Topology
 
 open Opposite
 
-open CategoryTheory.Category CategoryTheory.Functor
-
 namespace AlgebraicGeometry
 
 /-- A `LocallyRingedSpace` is a topological space equipped with a sheaf of commutative rings

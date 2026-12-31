@@ -32,8 +32,8 @@ We use notation `𝕎 R`, entered `\bbW`, for the Witt vectors over `R`.
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section

@@ -34,7 +34,7 @@ Doubly stochastic, Birkhoff's theorem, Birkhoff-von Neumann theorem
 
 public section
 
-open Finset Function Matrix
+open Finset Matrix
 
 variable {R n : Type*} [Fintype n] [DecidableEq n]
 
@@ -156,7 +156,7 @@ lemma exists_eq_sum_perm_of_mem_doublyStochastic (hM : M ∈ doublyStochastic R 
   simpa [sum_comm (γ := n), Equiv.toPEquiv_apply] using this
 
 /--
-**Birkhoff's theorem**
+*Birkhoff's theorem*
 The set of doubly stochastic matrices is the convex hull of the permutation matrices.  Note
 `exists_eq_sum_perm_of_mem_doublyStochastic` gives a convex weighting of each permutation matrix
 directly.  To show `doublyStochastic n` is convex, use `convex_doublyStochastic`.

@@ -337,7 +337,7 @@ theorem prod_apply {α ι ι'} (l : Line α ι) (l' : Line α ι') (x : α) :
 theorem diagonal_apply {α ι} [Nonempty ι] (x : α) : diagonal α ι x = fun _ => x := by
   ext; simp [diagonal]
 
-/-- The **Hales-Jewett theorem**. This version has a restriction on universe levels which is
+/-- The *Hales-Jewett theorem*. This version has a restriction on universe levels which is
 necessary for the proof. See `exists_mono_in_high_dimension` for a fully universe-polymorphic
 version. -/
 private theorem exists_mono_in_high_dimension' :
@@ -446,7 +446,7 @@ private theorem exists_mono_in_high_dimension' :
     -- Finally, we really do have `r+1` lines!
     · rw [Multiset.card_cons, Multiset.card_map, sr])
 
-/-- The **Hales-Jewett theorem**: For any finite types `α` and `κ`, there exists a finite type `ι`
+/-- The *Hales-Jewett theorem*: For any finite types `α` and `κ`, there exists a finite type `ι`
 such that whenever the hypercube `ι → α` is `κ`-colored, there is a monochromatic combinatorial
 line. -/
 theorem exists_mono_in_high_dimension (α : Type u) [Finite α] (κ : Type v) [Finite κ] :
@@ -490,7 +490,7 @@ theorem exists_mono_homothetic_copy {M κ : Type*} [AddCommMonoid M] (S : Finset
 
 namespace Subspace
 
-/-- The **multidimensional Hales-Jewett theorem**, aka **extended Hales-Jewett theorem**: For any
+/-- The *multidimensional Hales-Jewett theorem*, aka *extended Hales-Jewett theorem*: For any
 finite types `η`, `α` and `κ`, there exists a finite type `ι` such that whenever the hypercube
 `ι → α` is `κ`-colored, there is a monochromatic combinatorial subspace of dimension `η`. -/
 theorem exists_mono_in_high_dimension (α κ η) [Finite α] [Finite κ] [Finite η] :
@@ -503,7 +503,7 @@ theorem exists_mono_in_high_dimension (α κ η) [Finite α] [Finite κ] [Finite
   convert! hl.toSubspace.reindex
   simp
 
-/-- A variant of the **extended Hales-Jewett theorem** `exists_mono_in_high_dimension` where the
+/-- A variant of the *extended Hales-Jewett theorem* `exists_mono_in_high_dimension` where the
 returned type is some `Fin n` instead of a general fintype. -/
 theorem exists_mono_in_high_dimension_fin (α κ η) [Finite α] [Finite κ] [Finite η] :
     ∃ n, ∀ C : (Fin n → α) → κ, ∃ l : Subspace η α (Fin n), l.IsMono C := by

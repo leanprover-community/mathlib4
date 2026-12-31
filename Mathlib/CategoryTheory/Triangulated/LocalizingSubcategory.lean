@@ -22,15 +22,16 @@ faithful.
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_,
-  Proposition 2.3.5, Chapitre II]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_], Chapitre
+  II, Proposition 2.3.5
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open Category Limits Pretriangulated Opposite
+open Limits Pretriangulated
+open scoped Opposite
 
 namespace ObjectProperty
 

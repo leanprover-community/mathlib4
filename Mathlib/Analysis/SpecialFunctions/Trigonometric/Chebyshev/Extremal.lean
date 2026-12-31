@@ -45,7 +45,7 @@ Moreover, equality holds iff `P` and `T_n` agree on the nodes, which implies tha
 @[expose] public section
 namespace Polynomial.Chebyshev
 
-open Polynomial Real
+open Real
 
 /-- For `n ≠ 0` and `i ≤ n`, `node n i` is one of the extremal points of the Chebyshev `T`
 polynomial over the interval `[-1, 1]`. -/

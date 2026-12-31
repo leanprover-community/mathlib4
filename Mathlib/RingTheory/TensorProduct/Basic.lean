@@ -24,14 +24,12 @@ multiplication is characterized by `(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = (a
 
 ## References
 
-* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_], §II.4
 -/
 
 @[expose] public section
 
 assert_not_exists Equiv.Perm.cycleType
-
-open scoped TensorProduct
 
 open TensorProduct
 
@@ -501,7 +499,7 @@ lemma adjoin_one_tmul_image_eq_top [CommSemiring R] [CommSemiring A]
     [Semiring B] [Algebra R A] [Algebra R B]
     (s : Set B) (hs : adjoin R s = ⊤) : adjoin A (((1 : A) ⊗ₜ[R] ·) '' s) = ⊤ := by
   suffices h : adjoin A ((⊤ : Subalgebra R B).map (includeRight (A := A)) : Set (A ⊗[R] B)) = ⊤ by
-    simp [← h, ← hs, AlgHom.map_adjoin, adjoin_adjoin_of_tower]
+    simp [← h, ← hs, map_adjoin, adjoin_adjoin_of_tower]
   rw [← Algebra.toSubmodule_eq_top, ← top_le_iff, Algebra.map_top, ← Submodule.baseChange_top,
     Submodule.baseChange_eq_span, Submodule.map_top]
   exact span_le_adjoin _ _

@@ -72,7 +72,7 @@ theorem boundary_hnot_hnot (a : α) : ∂ (￢￢a) = ∂ (￢a) := by
 @[simp]
 theorem hnot_boundary (a : α) : ￢∂ a = ⊤ := by rw [boundary, hnot_inf_distrib, sup_hnot_self]
 
-/-- **Leibniz rule** for the co-Heyting boundary. -/
+/-- *Leibniz rule* for the co-Heyting boundary. -/
 theorem boundary_inf (a b : α) : ∂ (a ⊓ b) = ∂ a ⊓ b ⊔ a ⊓ ∂ b := by
   unfold boundary
   rw [hnot_inf_distrib, inf_sup_left, inf_right_comm, ← inf_assoc]

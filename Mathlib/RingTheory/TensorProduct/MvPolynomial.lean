@@ -45,8 +45,6 @@ namespace MvPolynomial
 
 open TensorProduct
 
-open LinearMap
-
 variable {R : Type u} {N : Type v} [CommSemiring R]
 
 variable {σ ι : Type*}

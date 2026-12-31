@@ -27,7 +27,7 @@ finiteness of the class group for number fields and function fields.
 
 @[expose] public section
 
-open Module Ring
+open Module
 open scoped nonZeroDivisors
 
 namespace ClassGroup
@@ -322,7 +322,7 @@ theorem mkMMem_surjective [IsDedekindDomain S] [Algebra.IsAlgebraic R S] :
   exact ⟨⟨J, J_dvd⟩, mk0_eq_mk0.symm⟩
 
 open scoped Classical in
-/-- The **class number theorem**: the class group of an integral closure `S` of `R` in an
+/-- The *class number theorem*: the class group of an integral closure `S` of `R` in an
 algebraic extension `L` is finite if there is an admissible absolute value.
 
 See also `ClassGroup.fintypeOfAdmissibleOfFinite` where `L` is a finite

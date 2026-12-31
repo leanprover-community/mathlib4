@@ -54,8 +54,6 @@ for specific types.
 
 open Set Filter TopologicalSpace Topology Function
 
-open OrderDual (toDual ofDual)
-
 universe u v w
 
 variable {X : Type u} {β : Type v} {γ : Type w}
@@ -215,7 +213,7 @@ lemma isTopologicalBasis_biInter_Ioi_Iio_of_generateFrom (c : Set X)
     biInter_eq_iInter]
   simp [hal, har]
 
-/-- **Squeeze theorem** (also known as **sandwich theorem**). This version assumes that inequalities
+/-- *Squeeze theorem* (also known as *sandwich theorem*). This version assumes that inequalities
 hold eventually for the filter. -/
 @[to_dual self (reorder := g h, hg hh, hgf hfh)]
 theorem tendsto_of_tendsto_of_tendsto_of_le_of_le' [OrderTopology X] {f g h : β → X} {b : Filter β}
@@ -226,7 +224,7 @@ theorem tendsto_of_tendsto_of_tendsto_of_le_of_le' [OrderTopology X] {f g h : β
 @[to_dual self (reorder := g h, hg hh, hgf hfh)]
 alias Filter.Tendsto.squeeze' := tendsto_of_tendsto_of_tendsto_of_le_of_le'
 
-/-- **Squeeze theorem** (also known as **sandwich theorem**). This version assumes that inequalities
+/-- *Squeeze theorem* (also known as *sandwich theorem*). This version assumes that inequalities
 hold everywhere. -/
 @[to_dual self (reorder := g h, hg hh, hgf hfh)]
 theorem tendsto_of_tendsto_of_tendsto_of_le_of_le [OrderTopology X] {f g h : β → X} {b : Filter β}

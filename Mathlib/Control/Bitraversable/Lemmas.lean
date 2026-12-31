@@ -42,7 +42,7 @@ variable {β : Type u}
 
 namespace Bitraversable
 
-open Functor LawfulApplicative
+open Functor
 
 variable {F G : Type u → Type u} [Applicative F] [Applicative G]
 
@@ -91,7 +91,7 @@ theorem comp_tsnd {α β₀ β₁ β₂} (g : β₀ → F β₁) (g' : β₁ →
   simp only [Function.comp_def, map_pure]
   rfl
 
-open Bifunctor Function
+open Bifunctor
 
 @[higher_order]
 theorem tfst_eq_fst_id {α α' β} (f : α → α') (x : t α β) :

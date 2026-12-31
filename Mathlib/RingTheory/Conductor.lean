@@ -21,7 +21,7 @@ This file defines the conductor ideal of an element `x` of `R`-algebra `S`. This
 
 variable (R : Type*) {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-open Ideal Module Algebra RingHom
+open Algebra
 
 local notation:max R "<" x:max ">" => adjoin R ({x} : Set S)
 
@@ -77,7 +77,7 @@ lemma mem_coeSubmodule_conductor {L} [CommRing L] [Algebra S L] [Algebra R L]
       simp only [← map_mul, (FaithfulSMul.algebraMap_injective S L).eq_iff,
         exists_eq_right] at H
       exact ⟨_, H, rfl⟩
-  · rw [AlgHom.map_adjoin, Set.image_singleton]; rfl
+  · rw [map_adjoin, Set.image_singleton]; rfl
 
 variable {I : Ideal R}
 

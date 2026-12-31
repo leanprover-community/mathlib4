@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Generators
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace PiTensorProduct
 

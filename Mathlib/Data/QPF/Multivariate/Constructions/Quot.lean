@@ -19,7 +19,7 @@ functions found in the definition of `MvQPF`
 
 universe u
 
-open MvFunctor
+open scoped MvFunctor
 
 namespace MvQPF
 

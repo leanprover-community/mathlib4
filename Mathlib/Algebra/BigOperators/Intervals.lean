@@ -19,7 +19,8 @@ We prove results about big operators over intervals.
 
 public section
 
-open Nat Finset
+open Finset
+open scoped Nat
 
 variable {α G M : Type*}
 

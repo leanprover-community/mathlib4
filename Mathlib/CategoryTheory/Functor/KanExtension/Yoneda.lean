@@ -27,7 +27,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 namespace Presheaf
 
-open Limits Opposite
+open Opposite
 
 section shrinkYoneda
 

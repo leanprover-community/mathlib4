@@ -46,7 +46,7 @@ variable
 
 open Bundle ContinuousLinearMap ENat Bornology
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff
 
 section
 

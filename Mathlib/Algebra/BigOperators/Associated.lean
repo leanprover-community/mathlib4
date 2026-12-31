@@ -209,7 +209,7 @@ theorem prod_ne_zero_of_prime [CommMonoidWithZero M₀] [NoZeroDivisors M₀] [N
 
 end Multiset
 
-open Finset Finsupp
+open Finset
 
 section CommMonoidWithZero
 

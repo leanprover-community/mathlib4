@@ -28,11 +28,12 @@ universe u v w
 
 variable {F : Type*} {X : Type u} {β : Type v} {γ : Type w} [TopologicalSpace X]
 
-open BoundedContinuousFunction Bornology
+open Bornology
+open scoped BoundedContinuousFunction
 
 open scoped Topology
 
-open Filter Metric
+open Filter
 
 /--
 `C₀(X, β)` is the type of continuous functions `X → β` which vanish at infinity from a

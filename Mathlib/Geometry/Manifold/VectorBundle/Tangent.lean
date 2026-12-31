@@ -38,9 +38,9 @@ This defines a vector bundle `TangentBundle` with fibers `TangentSpace`.
 
 @[expose] public section
 
-open Bundle Set IsManifold OpenPartialHomeomorph ContinuousLinearMap
+open Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff
+open scoped Manifold ContDiff
 
 noncomputable section
 
@@ -67,8 +67,6 @@ theorem contDiffOn_fderiv_coord_change [IsManifold I (n + 1) M]
   refine (I.contDiffOn_extendCoordChange (subset_maximalAtlas i.property)
     (subset_maximalAtlas j.property) x hx).mono_of_mem_nhdsWithin ?_
   exact I.extendCoordChange_source_mem_nhdsWithin hx
-
-open IsManifold
 
 variable [IsManifold I 1 M] [IsManifold I' 1 M']
 

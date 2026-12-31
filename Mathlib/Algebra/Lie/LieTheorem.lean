@@ -46,7 +46,6 @@ variable [IsLieTower L A V] [IsLieTower A L V]
 variable (χ : A → R)
 
 open Module (finrank)
-open LieModule
 
 local notation "π" => LieModule.toEnd R _ V
 
@@ -231,7 +230,7 @@ decreasing_by
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **Lie's theorem**: Lie modules of solvable Lie algebras over fields of characteristic 0
+/-- *Lie's theorem*: Lie modules of solvable Lie algebras over fields of characteristic 0
 have a common eigenvector for the action of all elements of the Lie algebra.
 
 See `LieModule.exists_nontrivial_weightSpace_of_isNilpotent` for the variant that
