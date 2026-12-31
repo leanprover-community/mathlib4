@@ -200,18 +200,22 @@ instance instCompleteLattice [CompleteLattice α] : CompleteLattice (ULift.{v} �
 
 end ULift
 
-namespace PUnit
-
-instance instCompleteLinearOrder : CompleteLinearOrder PUnit where
-  __ := instBooleanAlgebra
-  __ := instLinearOrder
-  sSup := fun _ => unit
-  sInf := fun _ => unit
+/-- Construct the trivial `CompleteLinearOrder` on any type with a unique term. -/
+abbrev CompleteLinearOrder.ofUnique {α : Type*} [Unique α] : CompleteLinearOrder α where
+  __ := BiheytingAlgebra.ofUnique
+  __ := LinearOrder.ofSubsingleton
+  sSup := fun _ => default
+  sInf := fun _ => default
   isLUB_sSup _ := ⟨top_mem_upperBounds _, bot_mem_lowerBounds _⟩
   isGLB_sInf _ := ⟨bot_mem_lowerBounds _, top_mem_upperBounds _⟩
   le_himp_iff := by intros; trivial
   himp_bot := by intros; trivial
   sdiff_le_iff := by intros; trivial
   top_sdiff := by intros; trivial
+
+namespace PUnit
+
+instance instCompleteLinearOrder : CompleteLinearOrder PUnit :=
+  .ofUnique
 
 end PUnit

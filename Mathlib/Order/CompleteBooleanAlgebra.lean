@@ -879,14 +879,25 @@ end Equiv
 
 end lift
 
+/-- Construct the trivial `CompleteBooleanAlgebra` on any type with a unique term. -/
+abbrev CompleteBooleanAlgebra.ofUnique {α : Type*} [Unique α] : CompleteBooleanAlgebra α where
+  __ := BooleanAlgebra.ofUnique
+  __ := CompleteLinearOrder.ofUnique
+
+/-- Construct the trivial `CompleteAtomicBooleanAlgebra` on any type with a unique term. -/
+abbrev CompleteAtomicBooleanAlgebra.ofUnique {α : Type*} [Unique α] :
+    CompleteAtomicBooleanAlgebra α where
+  __ := CompleteBooleanAlgebra.ofUnique
+  iInf_iSup_eq _ := rfl
+
 namespace PUnit
 
 variable (s : Set PUnit.{u + 1})
 
 instance instCompleteBooleanAlgebra : CompleteBooleanAlgebra PUnit where
 
-instance instCompleteAtomicBooleanAlgebra : CompleteAtomicBooleanAlgebra PUnit where
-  iInf_iSup_eq _ := rfl
+instance instCompleteAtomicBooleanAlgebra : CompleteAtomicBooleanAlgebra PUnit :=
+  .ofUnique
 
 @[to_dual (attr := simp)]
 theorem sSup_eq : sSup s = unit :=

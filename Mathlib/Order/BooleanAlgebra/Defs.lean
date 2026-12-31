@@ -130,11 +130,17 @@ theorem Bool.inf_eq_band : (· ⊓ ·) = and := by dsimp
 theorem Bool.compl_eq_bnot : Compl.compl = not :=
   rfl
 
-instance PUnit.instBooleanAlgebra : BooleanAlgebra PUnit where
-  __ := PUnit.instBiheytingAlgebra
+/-- Construct the trivial `BooleanAlgebra` on any type with a unique term. -/
+abbrev BooleanAlgebra.ofUnique {α : Type*} [Unique α] : BooleanAlgebra α where
+  __ := BiheytingAlgebra.ofUnique
   le_sup_inf := by simp
   inf_compl_le_bot _ := trivial
   top_le_sup_compl _ := trivial
+  sdiff_eq _ _ := rfl
+  himp_eq _ _ := rfl
+
+instance PUnit.instBooleanAlgebra : BooleanAlgebra PUnit :=
+  .ofUnique
 
 namespace DistribLattice
 

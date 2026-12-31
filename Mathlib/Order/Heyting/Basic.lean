@@ -946,32 +946,36 @@ end Equiv
 
 end lift
 
+/-- Construct the trivial `BiheytingAlgebra` on any type with a unique term. -/
+abbrev BiheytingAlgebra.ofUnique {α : Type*} [Unique α] : BiheytingAlgebra α where
+  __ := LinearOrder.ofSubsingleton
+  top := default
+  bot := default
+  sup := fun _ _ => default
+  inf := fun _ _ => default
+  compl := fun _ => default
+  sdiff := fun _ _ => default
+  hnot := fun _ => default
+  himp := fun _ _ => default
+  le_top := fun _ => trivial
+  le_sup_left := fun _ _ => trivial
+  le_sup_right := fun _ _ => trivial
+  sup_le := fun _ _ _ _ _ => trivial
+  inf_le_left := fun _ _ => trivial
+  inf_le_right := fun _ _ => trivial
+  le_inf := fun _ _ _ _ _ => trivial
+  bot_le := fun _ => trivial
+  le_himp_iff := fun _ _ _ => Iff.rfl
+  himp_bot := fun _ => rfl
+  top_sdiff := fun _ => rfl
+  sdiff_le_iff := fun _ _ _ => Iff.rfl
+
 namespace PUnit
 
 variable (a b : PUnit.{u + 1})
 
 instance instBiheytingAlgebra : BiheytingAlgebra PUnit.{u + 1} :=
-  { PUnit.instLinearOrder.{u} with
-    top := unit,
-    bot := unit,
-    sup := fun _ _ => unit,
-    inf := fun _ _ => unit,
-    compl := fun _ => unit,
-    sdiff := fun _ _ => unit,
-    hnot := fun _ => unit,
-    himp := fun _ _ => unit,
-    le_top := fun _ => trivial,
-    le_sup_left := fun _ _ => trivial,
-    le_sup_right := fun _ _ => trivial,
-    sup_le := fun _ _ _ _ _ => trivial,
-    inf_le_left := fun _ _ => trivial,
-    inf_le_right := fun _ _ => trivial,
-    le_inf := fun _ _ _ _ _ => trivial,
-    bot_le := fun _ => trivial,
-    le_himp_iff := fun _ _ _ => Iff.rfl,
-    himp_bot := fun _ => rfl,
-    top_sdiff := fun _ => rfl,
-    sdiff_le_iff := fun _ _ _ => Iff.rfl }
+  .ofUnique
 
 @[to_dual (attr := simp)]
 theorem top_eq : (⊤ : PUnit) = unit :=
