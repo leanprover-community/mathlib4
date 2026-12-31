@@ -27,7 +27,7 @@ is symplectic if and only if its determinant is one.
   indexed by `Fin 2`.
 -/
 
-@[expose] public section
+public section
 
 namespace SymplecticGroup
 
@@ -50,6 +50,7 @@ variable (R) (ι)
 
 /-- If `ι` is a subsingleton, the symplectic group is equivalent to the special linear group
 on `ι ⊕ ι`. The underlying matrix is unchanged. -/
+@[expose]
 def subsingletonEquivSpecialLinear :
     ↥(symplecticGroup ι R) ≃*
       SpecialLinearGroup (ι ⊕ ι) R where
@@ -58,6 +59,7 @@ def subsingletonEquivSpecialLinear :
 
 /-- The symplectic group on 2 × 2 matrices is equivalent to $`\operatorname{SL}_2(R)`.
 The source matrices are indexed by `Fin 1 ⊕ Fin 1`, and the target matrices by `Fin 2`. -/
+@[expose]
 def finOneEquivSL2 :
     ↥(symplecticGroup (Fin 1) R) ≃*
       SpecialLinearGroup (Fin 2) R :=
