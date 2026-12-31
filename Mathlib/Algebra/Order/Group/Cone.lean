@@ -18,11 +18,12 @@ submonoids `M` of `G` such that `M ∩ -M = 0`.
 
 @[expose] public section
 
-variable (G : Type*) [CommGroup G]
+@[to_additive (attr := simp)]
+protected lemma Submonoid.IsMulPointed.oneLE (M : Type*) [CommMonoid M] [PartialOrder M]
+    [IsOrderedMonoid M] : (oneLE M).IsMulPointed :=
+  fun _ hx _ hy hxy ↦ eq_one_of_mul_le_one_left hx hy hxy.le
 
-@[to_additive]
-protected theorem Submonoid.IsMulPointed.oneLE [PartialOrder G] [IsOrderedMonoid G] :
-    (oneLE G).IsMulPointed := by simp_all [IsMulPointed, ge_antisymm_iff]
+variable (G : Type*) [CommGroup G]
 
 @[to_additive]
 protected theorem Submonoid.IsMulSpanning.oneLE [LinearOrder G] [IsOrderedMonoid G] :

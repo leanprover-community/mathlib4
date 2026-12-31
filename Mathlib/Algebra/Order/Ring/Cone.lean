@@ -17,10 +17,10 @@ subsemirings `S` of `R` such that `S ∩ -S = 0`.
 
 @[expose] public section
 
-variable (R : Type*) [Ring R]
+protected lemma Subsemiring.IsPointed.nonneg (R : Type*) [Semiring R] [PartialOrder R]
+    [IsOrderedRing R] : (Subsemiring.nonneg R).IsPointed := by simp
 
-protected theorem Subsemiring.IsPointed.nonneg [PartialOrder R] [IsOrderedRing R] :
-    (Subsemiring.nonneg R).IsPointed := AddSubmonoid.IsPointed.nonneg R
+variable (R : Type*) [Ring R]
 
 protected theorem Subsemiring.IsSpanning.nonneg [LinearOrder R] [IsOrderedRing R] :
     (Subsemiring.nonneg R).IsSpanning := AddSubmonoid.IsSpanning.nonneg R

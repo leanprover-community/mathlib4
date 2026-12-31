@@ -12,8 +12,10 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 
 Let `G` be an (additive) group, and let `M` be a submonoid of `G`.
 The _support_ of `M` is `M ∩ -M`, the largest subgroup of `G` contained in `M`.
-A submonoid `C` is _pointed_, or a _positive cone_, if it has zero support.
-A submonoid `C` is _spanning_ if `M ∪ -M = G`.
+A submonoid `M` is _pointed_, or a _positive cone_, if it has zero support.
+This makes sense more generally in an (additive) monoid, by asking that `x + y = 0` implies `x = 0`
+for all `x, y ∈ M`.
+A submonoid `M` is _spanning_ if `M ∪ -M = G`.
 
 The names for these concepts are taken from the theory of convex cones.
 
@@ -33,12 +35,41 @@ namespace Submonoid
 
 open scoped Pointwise
 
-variable {G : Type*} [Group G] (M : Submonoid G)
+section Monoid
 
-/--
-The support of a submonoid `M` of a group `G` is `M ∩ M⁻¹`,
-the largest subgroup of `G` contained in `M`.
--/
+variable {M : Type*} [Monoid M] {N N₁ N₂ : Submonoid M}
+
+variable (N) in
+/-- A submonoid is pointed if it contains no nontrivial `x` and `y` such that `x * y = 1`.
+
+For submonoids of a group, this is equivalent to having trivial support.
+See `isMulPointed_iff_mulSupport_eq_bot`. -/
+@[to_additive
+/-- An additive submonoid is pointed if it contains no nonzero `x` and `y` such that `x + y = 0`.
+
+For submonoids of an additive group, this is equivalent to having zero support.
+See `isPointed_iff_support_eq_bot`. -/]
+def IsMulPointed := ∀ ⦃x⦄, x ∈ N → ∀ ⦃y⦄, y ∈ N → x * y = 1 → x = 1
+
+@[to_additive]
+lemma IsMulPointed.mono (hN : N₁ ≤ N₂) (h₂ : N₂.IsMulPointed) : N₁.IsMulPointed :=
+  fun _ hx _ hy ↦ h₂ (hN hx) (hN hy)
+
+@[to_additive]
+lemma IsMulPointed.of_subsingleton_units [IsDedekindFiniteMonoid M] [Subsingleton Mˣ] :
+    N.IsMulPointed := fun _ _ _ _ ↦ eq_one_of_mul_right
+
+variable (M) in
+@[to_additive (attr := simp)]
+protected lemma IsMulPointed.bot : (⊥ : Submonoid M).IsMulPointed := by simp [IsMulPointed]
+
+end Monoid
+
+variable {G : Type*} [Group G] {M : Submonoid G}
+
+variable (M) in
+/-- The support of a submonoid `M` of a group `G` is `M ∩ M⁻¹`,
+the largest subgroup of `G` contained in `M`. -/
 @[to_additive (attr := simps!)
 /-- The support of a submonoid `M` of a group `G` is `M ∩ -M`,
 the largest subgroup of `G` contained in `M`. -/]
@@ -48,7 +79,6 @@ def mulSupport : Subgroup G where
 
 attribute [norm_cast] coe_mulSupport AddSubmonoid.coe_support
 
-variable {M} in
 @[to_additive (attr := simp)]
 theorem mem_mulSupport {x} : x ∈ M.mulSupport ↔ x ∈ M ∧ x⁻¹ ∈ M := .rfl
 
@@ -70,27 +100,27 @@ def _root_.Subgroup.gciToSubmonoidMulSupport :
   Subgroup.gc_toSubmonoid_mulSupport.toGaloisCoinsertion <| by
     simp [← Subgroup.toSubmonoid_le]
 
-/-- A submonoid is pointed if it has zero support. -/
-@[to_additive /-- A submonoid is pointed if it has zero support. -/]
-def IsMulPointed := ∀ x ∈ M, x⁻¹ ∈ M → x = 1
-
-namespace IsMulPointed
-
-variable {M}
-
-@[to_additive (attr := deprecated "Trivially true" (since := "2026-09-28"))]
-theorem mk (h : ∀ x ∈ M, x⁻¹ ∈ M → x = 1) : M.IsMulPointed := h
+@[to_additive]
+theorem IsMulPointed.eq_one_of_mem_of_inv_mem (hM : M.IsMulPointed)
+    {x : G} (hx₁ : x ∈ M) (hx₂ : x⁻¹ ∈ M) : x = 1 := hM hx₁ hx₂ (mul_inv_cancel x)
 
 @[to_additive]
-theorem eq_one_of_mem_of_inv_mem (hM : M.IsMulPointed)
-    {x : G} (hx₁ : x ∈ M) (hx₂ : x⁻¹ ∈ M) : x = 1 := hM _ hx₁ hx₂
+lemma isMulPointed_iff_eq_one_of_mem_of_inv_mem : M.IsMulPointed ↔ ∀ x ∈ M, x⁻¹ ∈ M → x = 1 where
+  mp hM _ := hM.eq_one_of_mem_of_inv_mem
+  mpr h x hx y hy hxy := h x hx <| by rwa [inv_eq_of_mul_eq_one_right hxy]
+
+@[to_additive] alias ⟨_, IsMulPointed.of_mem_inv_mem⟩ := isMulPointed_iff_eq_one_of_mem_of_inv_mem
+
+namespace IsMulPointed
 
 @[to_additive (attr := deprecated (since := "2026-09-28"))]
 alias eq_one_of_mem_of_inv_mem₂ := eq_one_of_mem_of_inv_mem
 
+@[to_additive (attr := deprecated (since := "2026-09-28"))] alias mk := of_mem_inv_mem
+
 @[to_additive]
 theorem _root_.isMulPointed_iff_mulSupport_eq_bot : M.IsMulPointed ↔ M.mulSupport = ⊥ := by
-  simp_rw [Subgroup.ext_iff, IsMulPointed, mem_mulSupport]
+  simp_rw [Subgroup.ext_iff, isMulPointed_iff_eq_one_of_mem_of_inv_mem, mem_mulSupport]
   grind [one_mem, inv_one, Subgroup.mem_bot]
 
 @[to_additive (attr := simp)] alias ⟨mulSupport_eq_bot, _⟩ := isMulPointed_iff_mulSupport_eq_bot
@@ -99,14 +129,13 @@ theorem _root_.isMulPointed_iff_mulSupport_eq_bot : M.IsMulPointed ↔ M.mulSupp
 
 end IsMulPointed
 
+variable (M) in
 /-- A submonoid `M` of a group `G` is spanning if `M` generates `G` as a subgroup. -/
 @[to_additive
 /-- A submonoid `M` of a group `G` is spanning if `M` generates `G` as a subgroup. -/]
 def IsMulSpanning := ∀ a : G, a ∈ M ∨ a⁻¹ ∈ M
 
 namespace IsMulSpanning
-
-variable {M}
 
 @[to_additive (attr := deprecated "Trivially true" (since := "2026-09-28"))]
 theorem mk (h : ∀ a : G, a ∈ M ∨ a⁻¹ ∈ M) : M.IsMulSpanning := h
@@ -121,7 +150,8 @@ theorem of_le {N : Submonoid G} (hM : M.IsMulSpanning) (h : M ≤ N) : N.IsMulSp
 @[to_additive]
 theorem maximal_isMulPointed (hMp : M.IsMulPointed) (hMs : M.IsMulSpanning) :
     Maximal IsMulPointed M := by
-  grind [Maximal, le_iff_mem_imp_mem, IsMulPointed, IsMulSpanning, one_mem, inv_one]
+  grind [Maximal, le_iff_mem_imp_mem, isMulPointed_iff_eq_one_of_mem_of_inv_mem, IsMulSpanning,
+    inv_one]
 
 end IsMulSpanning
 
@@ -134,11 +164,6 @@ theorem _root_.Subgroup.mulSupport_eq (H : Subgroup G) : H.mulSupport = H :=
 @[to_additive] -- next lemma proves this, so not `simp`
 theorem mulSupport_bot : (⊥ : Submonoid G).mulSupport = ⊥ :=
   Subgroup.gciToSubmonoidMulSupport.u_bot
-
-variable (G) in
-@[to_additive (attr := simp)]
-protected theorem IsMulPointed.bot : (⊥ : Submonoid G).IsMulPointed := by
-  simp [isMulPointed_iff_mulSupport_eq_bot, mulSupport_bot]
 
 @[to_additive (attr := simp)]
 theorem mulSupport_top : (⊤ : Submonoid G).mulSupport = ⊤ :=
