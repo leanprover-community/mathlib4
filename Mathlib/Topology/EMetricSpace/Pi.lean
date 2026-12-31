@@ -17,7 +17,7 @@ open Set Filter
 
 universe u v w
 
-variable {Y : Type u} {β : Type v} {X : Type*}
+variable {Y : Type u} {β : Type v}
 
 open scoped ENNReal
 

@@ -89,8 +89,6 @@ end Fintype
 
 namespace Set
 
-variable {s : Set α}
-
 -- We use an arbitrary `[Fintype s]` instance here,
 -- not necessarily coming from a `[Fintype α]`.
 @[simp]

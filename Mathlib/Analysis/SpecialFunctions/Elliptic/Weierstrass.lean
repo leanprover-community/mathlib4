@@ -64,7 +64,7 @@ structure PeriodPair : Type where
   ω₂ : ℂ
   indep : LinearIndependent ℝ ![ω₁, ω₂]
 
-variable {M : Type*} [AddCommMonoid M] [TopologicalSpace M] (L : PeriodPair)
+variable (L : PeriodPair)
 
 namespace PeriodPair
 

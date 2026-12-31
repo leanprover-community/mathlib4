@@ -348,8 +348,6 @@ variable {R : Type u₁} {S : Type u₂} [CommRing R] [CommRing S] (f : R →+* 
 
 section ModuleCat.Unbundled
 
-variable (M : Type v) [AddCommMonoid M] [Module R M]
-
 /--
 Tensor product of elements along a base change.
 

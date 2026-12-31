@@ -126,7 +126,7 @@ lemma existsUnique : ∃! p, CharP R p :=
 end AddMonoidWithOne
 
 section AddGroupWithOne
-variable [AddGroupWithOne R] (p : ℕ) [CharP R p] {a b : ℤ}
+variable [AddGroupWithOne R] (p : ℕ) [CharP R p]
 
 lemma intCast_eq_zero_iff (a : ℤ) : (a : R) = 0 ↔ (p : ℤ) ∣ a := by
   rcases lt_trichotomy a 0 with (h | rfl | h)

@@ -47,7 +47,7 @@ section Lattice
 variable [Lattice α]
 
 section DivInvMonoid
-variable [DivInvMonoid α] {a b : α}
+variable [DivInvMonoid α] {a : α}
 
 /-- The _positive part_ of an element `a` in a lattice ordered group is `a ⊔ 1`, denoted `a⁺ᵐ`. -/
 @[to_additive

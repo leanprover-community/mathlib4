@@ -22,8 +22,6 @@ open Function Set Order
 variable {α ι ι' : Type*} {κ : Sort*} {r : α → α → Prop}
 section Pairwise
 
-variable {f : ι → α} {s : Set α}
-
 namespace Set
 
 -- TODO: fix naming inconsistency with the iUnion₂ theorems below.
@@ -62,7 +60,7 @@ namespace Set
 
 section PartialOrderBot
 
-variable [PartialOrder α] [OrderBot α] {s : Set ι} {f : ι → α}
+variable [PartialOrder α] [OrderBot α] {f : ι → α}
 
 theorem pairwiseDisjoint_iUnion {g : ι' → Set ι} (h : Directed (· ⊆ ·) g) :
     (⋃ n, g n).PairwiseDisjoint f ↔ ∀ ⦃n⦄, (g n).PairwiseDisjoint f :=

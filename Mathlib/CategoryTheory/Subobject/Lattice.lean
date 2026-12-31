@@ -24,7 +24,7 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 
-variable {C : Type u₁} [Category.{v₁} C] {X Y Z : C}
+variable {C : Type u₁} [Category.{v₁} C] {X Y : C}
 
 namespace CategoryTheory
 

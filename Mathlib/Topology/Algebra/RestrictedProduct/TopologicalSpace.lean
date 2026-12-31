@@ -102,7 +102,7 @@ variable (R : ι → Type*) (A : (i : ι) → Set (R i))
 
 namespace RestrictedProduct
 
-variable {𝓕 𝓖 : Filter ι}
+variable {𝓕 : Filter ι}
 
 section Topology
 /-!
@@ -140,7 +140,7 @@ these instances to principal and cofinite filters if necessary.
 ### Definition of the topology
 -/
 
-variable {R A R' A'}
+variable {R A}
 variable {𝓕 : Filter ι}
 variable [∀ i, TopologicalSpace (R i)]
 

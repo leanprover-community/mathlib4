@@ -31,7 +31,7 @@ variable {α X ε ε' E : Type*} {mα : MeasurableSpace α}
 
 section
 
-variable [TopologicalSpace X] [ENorm ε] [TopologicalSpace ε]
+variable [TopologicalSpace X]
   {l l' : Filter α} {f : α → X} {μ : Measure α}
 
 /-- A function `f` is strongly measurable at a filter `l` w.r.t. a measure `μ` if it is

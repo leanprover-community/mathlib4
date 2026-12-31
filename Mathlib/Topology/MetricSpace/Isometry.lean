@@ -73,7 +73,7 @@ namespace Isometry
 section PseudoEMetricIsometry
 
 variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
-variable {f : X → Y} {x : X}
+variable {f : X → Y}
 
 /-- An isometry preserves edistances. -/
 theorem edist_eq (hf : Isometry f) (x y : X) : edist (f x) (f y) = edist x y :=

@@ -75,7 +75,7 @@ universe w v₁ v₂ v u u₂
 
 namespace CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] {W X Y Z : C}
+variable {C : Type u} [Category.{v} C] {X Y Z : C}
 
 to_dual_name_hint Fst Inl, Snd Inr, Lift Desc
 

@@ -45,7 +45,7 @@ variable {R : Type u} {S : Type v}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' : R} {n m : σ}
+variable {σ : Type*} {a a' : R}
 
 section CommRing
 

@@ -46,8 +46,8 @@ namespace Polynomial
 
 section ContinuityOfRoots
 
-variable [NormedField K] [NormedField L] [NormedAlgebra K L] {f g : Polynomial K}
-  {f g : Polynomial K} {ε : ℝ}
+variable [NormedField K] [NormedField L] [NormedAlgebra K L] {f : Polynomial K}
+  {g : Polynomial K} {ε : ℝ}
 
 /-- *Continuity of Roots.* Let `f` and `g` be two monic polynomials with `g` splits.
 If the coefficients of two polynomials `f` and `g` are sufficiently close, then every root of `f`

@@ -40,8 +40,7 @@ open scoped Topology
 
 variable {X : Type*} [LinearOrder X] [DenselyOrdered X] [TopologicalSpace X] [OrderTopology X]
   [SecondCountableTopology X] [CompactIccSpace X] [hα : MeasurableSpace X] [BorelSpace X]
-  {E F G : Type*} [NormedAddCommGroup E] [CompleteSpace E]
-  [NormedAddCommGroup F] [NormedAddCommGroup G]
+  {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
   {f : X → E} {a b : X}
 
 namespace BoundedVariationOn

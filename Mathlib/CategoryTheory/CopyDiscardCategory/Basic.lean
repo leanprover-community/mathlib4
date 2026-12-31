@@ -49,8 +49,6 @@ namespace CategoryTheory
 open MonoidalCategory
 open scoped ComonObj
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C]
-
 /-- Category where objects have compatible copy and discard operations. -/
 class CopyDiscardCategory (C : Type u) [Category.{v} C] [MonoidalCategory.{v} C]
     extends SymmetricCategory C where

@@ -172,7 +172,7 @@ lemma Nodup.le_nsmul_iff_le {s t : Multiset α} {n : ℕ} (h : s.Nodup) (hn : n 
 /-! ## Multiplicity of an element -/
 
 section
-variable [DecidableEq α] {s : Multiset α}
+variable [DecidableEq α]
 
 /-- `count a`, the multiplicity of `a` in a multiset, promoted to an `AddMonoidHom`. -/
 def countAddMonoidHom (a : α) : Multiset α →+ ℕ :=

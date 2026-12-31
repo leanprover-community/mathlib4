@@ -669,8 +669,6 @@ theorem coe_inclusion {E F : IntermediateField K L} (hEF : E ≤ F) (e : E) :
     (inclusion hEF e : L) = e :=
   rfl
 
-variable {S}
-
 theorem toSubalgebra_injective : Function.Injective (toSubalgebra : IntermediateField K L → _) := by
   intro _ _ h
   ext
@@ -693,8 +691,6 @@ theorem map_injective (f : L →ₐ[K] L') : Function.Injective (map f) := by
   rwa [← toSubalgebra_injective.eq_iff, toSubalgebra_map, toSubalgebra_map,
     (Subalgebra.map_injective f.injective).eq_iff, toSubalgebra_inj] at h
 
-variable (S)
-
 theorem set_range_subset : Set.range (algebraMap K L) ⊆ S :=
   S.toSubalgebra.range_subset
 
@@ -710,8 +706,6 @@ theorem toSubalgebra_le_toSubalgebra {S S' : IntermediateField K L} :
 theorem toSubalgebra_lt_toSubalgebra {S S' : IntermediateField K L} :
     S.toSubalgebra < S'.toSubalgebra ↔ S < S' :=
   Iff.rfl
-
-variable {S}
 
 section Tower
 
@@ -944,8 +938,6 @@ end IntermediateField
 end ExtendScalars
 
 namespace IntermediateField
-
-variable {S}
 
 section Tower
 

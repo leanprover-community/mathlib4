@@ -27,7 +27,7 @@ open Set Filter
 open scoped Topology
 
 variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-  [TopologicalSpace W] {f g : X → Y} {s s' s₁ t : Set X} {x : X}
+  [TopologicalSpace W] {f g : X → Y} {s s₁ t : Set X} {x : X}
 
 /-!
 ## `ContinuousWithinAt`

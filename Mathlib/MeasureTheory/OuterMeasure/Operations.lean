@@ -39,7 +39,7 @@ namespace OuterMeasure
 
 section Basic
 
-variable {α β : Type*} {m : OuterMeasure α}
+variable {α β : Type*}
 
 instance instZero : Zero (OuterMeasure α) :=
   ⟨{  measureOf _ := 0

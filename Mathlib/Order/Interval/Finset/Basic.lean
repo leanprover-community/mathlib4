@@ -43,7 +43,7 @@ open Function OrderDual
 
 open scoped FinsetInterval
 
-variable {ι α : Type*} {a a₁ a₂ b b₁ b₂ c x : α}
+variable {ι α : Type*} {a a₁ a₂ b b₁ b₂ c : α}
 
 namespace Finset
 

@@ -29,7 +29,7 @@ set, sets, subset, subsets, complement
 assert_not_exists RelIso
 
 namespace Set
-variable {α β : Type*} {s s₁ s₂ t t₁ t₂ u : Set α} {a b : α}
+variable {α β : Type*} {s t u : Set α} {a b : α}
 
 instance : HImp (Set α) where
   himp s t := {x | x ∈ s → x ∈ t}

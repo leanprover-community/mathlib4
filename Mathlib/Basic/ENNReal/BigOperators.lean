@@ -22,8 +22,6 @@ open scoped NNReal
 
 namespace ENNReal
 
-variable {a : ℝ≥0∞} {p q : ℝ≥0}
-
 section OperationsAndInfty
 
 variable {ι M : Type*} [Zero M]

@@ -53,7 +53,7 @@ universe u v w
 
 namespace Ordinal
 
-variable {α β γ : Type*} {r : α → α → Prop} {s : β → β → Prop} {t : γ → γ → Prop}
+variable {α : Type*}
 
 /-! ### Further properties of addition on ordinals -/
 

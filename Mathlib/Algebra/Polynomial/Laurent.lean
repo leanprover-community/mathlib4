@@ -637,8 +637,8 @@ end SMulWithZero
 
 section MulActionWithZero
 
-variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S] (f g : R[T;T⁻¹])
-  (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S]
+  (x : Sˣ)
 
 @[simp]
 theorem smeval_T_pow (n : ℤ) (x : Sˣ) : (T n : R[T;T⁻¹]).smeval x = (x ^ n).val := by
@@ -652,7 +652,7 @@ end MulActionWithZero
 
 section Module
 
-variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x : Sˣ)
 
 @[simp]
 theorem smeval_add : (f + g).smeval x = f.smeval x + g.smeval x := by

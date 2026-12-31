@@ -121,7 +121,7 @@ lemma SupClosed.insert_lowerBounds {s : Set α} {a : α} (h : SupClosed s) (ha :
 end Set
 
 section Finset
-variable {ι : Type*} {f : ι → α} {s : Set α} {t : Finset ι} {a : α}
+variable {ι : Type*} {f : ι → α} {s : Set α} {t : Finset ι}
 open Finset
 
 @[to_dual]

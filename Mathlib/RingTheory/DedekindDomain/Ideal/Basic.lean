@@ -249,7 +249,7 @@ theorem isDedekindDomainInv_iff [IsDomain A] :
 
 namespace IsDedekindDomainInv
 
-variable (K) [IsDomain A] (h : IsDedekindDomainInv A) {I J : FractionalIdeal A⁰ K}
+variable (K) [IsDomain A] (h : IsDedekindDomainInv A)
 include h
 
 /-- `IsDedekindDomainInv A` implies that fractional ideals over it form a commutative group with
