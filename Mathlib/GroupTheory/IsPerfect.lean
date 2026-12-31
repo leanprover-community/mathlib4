@@ -124,9 +124,9 @@ theorem subsingleton_of_isMulCommutative
 
 @[to_additive]
 theorem _root_.IsSimpleGroup.isPerfect_iff [IsSimpleGroup G] :
-    IsPerfect G ↔ ¬ IsMulCommutative G :=
-  ⟨fun _ ↦ not_isMulCommutative G, fun hG ↦ ⟨(Subgroup.Normal.eq_bot_or_eq_top _).resolve_left
-    fun h ↦ hG ((_root_.commutator_eq_bot_iff G).mp h)⟩⟩
+    IsPerfect G ↔ ¬ IsMulCommutative G := by
+  refine ⟨fun _ ↦ not_isMulCommutative G, fun hG ↦ ⟨?_⟩⟩
+  exact Normal.eq_bot_or_eq_top _ |>.resolve_left fun h ↦ hG ((commutator_eq_bot_iff G).mp h)
 
 @[to_additive]
 protected lemma map [IsPerfect H] : IsPerfect (H.map f) := by
