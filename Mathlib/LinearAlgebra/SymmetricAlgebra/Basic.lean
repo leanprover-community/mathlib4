@@ -282,8 +282,6 @@ theorem congr_toAlgHom (e : M ≃ₗ[R] N) : (congr e).toAlgHom = map (e : M →
 @[simp]
 theorem congr_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) : congr e x = map e x := rfl
 
-theorem congr_ι (e : M ≃ₗ[R] N) (m : M) : congr e (ι R M m) = ι R N (e m) := map_ι _ m
-
 @[simp]
 theorem symm_congr (e : M ≃ₗ[R] N) : (congr e).symm = congr e.symm := rfl
 
