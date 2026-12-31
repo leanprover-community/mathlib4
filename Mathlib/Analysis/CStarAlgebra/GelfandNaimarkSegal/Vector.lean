@@ -92,12 +92,11 @@ theorem PositiveLinearMap.GNSvec_exists :
   simp only [map_neBot, gt_iff_lt, mem_map, true_and]
   intro ε _
   -- We establish that f x gets within ε ^ 2 / 64 of ‖f‖
-  have eventually_withinNormf : ∀ᶠ (x : A) in approximateUnit A, ‖(f x) - ‖f‖‖ < ε ^ 2 / 64 := by
-    simpa [dist_eq_norm] using tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε^2 / 64) (by positivity)
+  obtain ⟨withinNormSet, _, _⟩ :=
+    exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε^2 / 64) (by positivity))
   /- We choose/construct a set from 'far enough' along our filter that all elements are
     self-adjoint, non-negative, and in the unit ball,
     and their image under f is within ε ^ 2 / 64 of ‖f‖ -/
-  obtain ⟨withinNormSet, _, _⟩ := exists_mem eventually_withinNormf
   let almostSet := unitInterval A ∩ withinNormSet
   -- We choose an element from that set to use in the triangle inequality later on
   obtain ⟨α, _⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
@@ -128,7 +127,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   simp only [dist_eq_norm, ← coe_sub, norm_coe]
   -- Establish that this bound implies the goal
   suffices lower_bound_aux : ∀ b ∈ mainSet, - ε ^ 2 / 64 ≤ (f (b * α - α)).re by
-    have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [← aux f α]; norm_cast; grind
+    have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [← aux f α]; norm_cast; grind [dist_eq_norm]
     have : ‖f‖ - ε ^ 2 / 64 < f α := by grind
     have : ‖f‖ - ε ^ 2 / 64 < (f α).re := by exact_mod_cast (Complex.lt_def.mp (this)).left
     have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
