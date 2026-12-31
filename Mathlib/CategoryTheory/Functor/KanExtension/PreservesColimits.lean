@@ -73,8 +73,7 @@ instance preservesColimit_leftKanExtension [L.HasPointwiseLeftKanExtension F] (K
 
 instance [L.HasPointwiseLeftKanExtension F]
     [∀ X, PreservesColimitsOfShape J (coyoneda.obj (op (L.obj X)))] :
-    PreservesColimitsOfShape J (L.leftKanExtension F) :=
-  ⟨inferInstance⟩
+    PreservesColimitsOfShape J (L.leftKanExtension F) where
 
 instance [∀ F : C ⥤ H, L.HasPointwiseLeftKanExtension F] (K : J ⥤ D)
     [∀ X, PreservesColimit K (coyoneda.obj (op (L.obj X)))] :
@@ -83,8 +82,7 @@ instance [∀ F : C ⥤ H, L.HasPointwiseLeftKanExtension F] (K : J ⥤ D)
 
 instance [∀ F : C ⥤ H, L.HasPointwiseLeftKanExtension F]
     [∀ X, PreservesColimitsOfShape J (coyoneda.obj (op (L.obj X)))] :
-    PreservesColimitsOfShape J (L.lan.obj F) :=
-  ⟨inferInstance⟩
+    PreservesColimitsOfShape J (L.lan.obj F) where
 
 /-- If `E` is a pointwise right Kan extension along `L` and `Hom(-, L.obj X)` sends the limit of `K`
 to a colimit for all `X`, then `E` preserves the limit of `K`. -/
@@ -106,8 +104,7 @@ instance preservesLimit_rightKanExtension [L.HasPointwiseRightKanExtension F] (K
 
 instance [L.HasPointwiseRightKanExtension F]
     [∀ X, PreservesColimitsOfShape Jᵒᵖ (yoneda.obj (L.obj X))] :
-    PreservesLimitsOfShape J (L.rightKanExtension F) :=
-  ⟨inferInstance⟩
+    PreservesLimitsOfShape J (L.rightKanExtension F) where
 
 instance [∀ F : C ⥤ H, L.HasPointwiseRightKanExtension F] (K : J ⥤ D)
     [∀ X, PreservesColimit K.op (yoneda.obj (L.obj X))] :
@@ -116,7 +113,6 @@ instance [∀ F : C ⥤ H, L.HasPointwiseRightKanExtension F] (K : J ⥤ D)
 
 instance [∀ F : C ⥤ H, L.HasPointwiseRightKanExtension F]
     [∀ X, PreservesColimitsOfShape Jᵒᵖ (yoneda.obj (L.obj X))] :
-    PreservesLimitsOfShape J (L.ran.obj F) :=
-  ⟨inferInstance⟩
+    PreservesLimitsOfShape J (L.ran.obj F) where
 
 end CategoryTheory.Functor
