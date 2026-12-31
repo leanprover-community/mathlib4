@@ -23,8 +23,9 @@ Finite-dimensionality of these spaces is proved in a later file
 
 public section
 
-open UpperHalfPlane ModularGroup SlashInvariantForm ModularForm Complex
-  CongruenceSubgroup Real Function SlashInvariantFormClass ModularFormClass Periodic
+open UpperHalfPlane ModularGroup SlashInvariantForm Complex CongruenceSubgroup Real Function
+  ModularFormClass Periodic
+open scoped ModularForm
 
 open scoped MatrixGroups
 
@@ -61,7 +62,7 @@ theorem slash_action_generators_SL2Z {f : ℍ → ℂ} {k : ℤ}
     (hS : f ∣[k] S = f) (hT : f ∣[k] T = f) : ∀ γ : SL(2, ℤ), f ∣[k] γ = f := by
   intro γ
   have h𝒮ℒ : 𝒮ℒ = Subgroup.closure ({↑S, ↑T} : Set (GL (Fin 2) ℝ)) := by
-    rw [MonoidHom.range_eq_map, ← SpecialLinearGroup.SL2Z_generators, MonoidHom.map_closure,
+    rw [MonoidHom.range_eq_map, ← SpecialLinearGroup.SL2Z_generators, Subgroup.map_closure,
       Set.image_pair]
     rfl
   exact (slash_action_generators h𝒮ℒ).mpr (fun g hg ↦ by rcases hg with rfl | rfl <;> assumption)

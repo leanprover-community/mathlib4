@@ -26,7 +26,7 @@ public import Mathlib.Topology.LocalAtTarget
 
 @[expose] public section
 
-open Topology TopologicalSpace
+open Topology
 
 variable (X) {Y} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 

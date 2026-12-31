@@ -49,7 +49,7 @@ defined by `(n, χ) ↦ χ n`.
 
 namespace IsCyclotomicExtension.Rat
 
-open NumberField IsCyclotomicExtension
+open scoped NumberField
 
 variable (n : ℕ) [NeZero n] (K : Type*) [Field K] [NumberField K]
   [hK : IsCyclotomicExtension {n} ℚ K]
@@ -79,9 +79,11 @@ variable {m : ℕ} [NeZero m] (F : Type*) [Field F] [NumberField F]
 
 /--
 Let `m ∣ n`. Then, the following diagram commutes:
+```
 Gal(ℚ(ζₙ)/ℚ) → (ℤ/nℤ)ˣ
   ↓              ↓
 Gal(ℚ(ζₘ)/ℚ) → (ℤ/mℤ)ˣ
+```
 where the horizontal maps are `galEquivZMod`, the left map is the restriction map and the right map
 is the natural map.
 -/

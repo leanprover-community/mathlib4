@@ -36,7 +36,7 @@ and this notation should be used instead of projections by `@[simps]`.
   arguments of classes that use the projection. -/
 syntax (name := notation_class) "notation_class" "*"? (ppSpace ident)? (ppSpace ident)? : attr
 
-open Lean Meta Elab Term
+open Lean Meta Elab
 
 namespace Simps
 

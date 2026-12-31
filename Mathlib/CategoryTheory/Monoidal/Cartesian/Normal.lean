@@ -36,7 +36,8 @@ namespace CategoryTheory
 
 variable {C : Type*} [Category* C] [CartesianMonoidalCategory C]
 
-open MonObj GrpObj MonoidalCategory CartesianMonoidalCategory
+open MonObj GrpObj CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 /-- A morphism `φ : H ⟶ G` of additive group objects is a normal monoid homomorphism if it is a
 monoid homomorphism that is mono and such that the conjugation map `(g, h) ↦ g + h - g`

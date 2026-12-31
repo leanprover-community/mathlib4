@@ -28,7 +28,7 @@ formula for `π`.
 
 public section
 
-open scoped Real Topology
+open scoped Topology
 
 open Real Set Filter intervalIntegral MeasureTheory.MeasureSpace
 

@@ -32,7 +32,7 @@ root pairings.
 
 public section
 
-open Function Set
+open Set
 open Submodule (span)
 open FaithfulSMul (algebraMap_injective)
 

@@ -68,7 +68,7 @@ open UpperHalfPlane ModularForm ModularGroup Filter Complex Set SummationFilter
 
 open scoped MatrixGroups
 
-open scoped Real Topology
+open scoped Real
 
 noncomputable section
 

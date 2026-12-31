@@ -98,8 +98,6 @@ namespace MvQPF
 
 variable {n : ℕ} {F : TypeVec.{u} n → Type*} [q : MvQPF F]
 
-open MvFunctor (LiftP LiftR)
-
 /-!
 ### Show that every MvQPF is a lawful MvFunctor.
 -/

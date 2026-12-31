@@ -83,7 +83,7 @@ Ionescu-Tulcea theorem
 
 @[expose] public section
 
-open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory
+open Filter Finset Function MeasurableEquiv MeasureTheory Preorder ProbabilityTheory
 
 open scoped ENNReal Topology
 

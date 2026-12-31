@@ -80,7 +80,7 @@ public section
 
 namespace MvPowerSeries
 
-open Function Filter
+open Filter
 
 open scoped Topology
 

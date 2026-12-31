@@ -62,8 +62,6 @@ results for general rings are instead stated about `Ring.inverse`:
 
 public section
 
-open scoped Matrix
-
 open NormedSpace -- For `exp`.
 
 variable {m n : Type*} {n' : m → Type*} {α 𝔸 : Type*}

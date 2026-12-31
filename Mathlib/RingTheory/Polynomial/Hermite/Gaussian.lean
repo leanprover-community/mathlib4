@@ -28,8 +28,6 @@ polynomial factor occurring in the `n`th derivative of a Gaussian.
 
 public section
 
-open Polynomial
-
 namespace Polynomial
 
 /-- `hermite n` is (up to sign) the factor appearing in `deriv^[n]` of a Gaussian. -/

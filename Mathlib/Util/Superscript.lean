@@ -32,7 +32,7 @@ universe u
 
 namespace Mathlib.Tactic
 
-open Lean Parser PrettyPrinter Delaborator Std
+open Lean Parser PrettyPrinter Delaborator
 
 namespace Superscript
 

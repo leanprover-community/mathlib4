@@ -39,14 +39,12 @@ subsets
 
 public section
 
-open Set
-
 variable {ι : Sort*} {α : Type*} {A B C : Set α} {D E : Set A}
 variable {S : Set (Set α)} {T : Set (Set A)} {s : ι → Set α} {t : ι → Set A}
 
 namespace Set
 
-open Notation
+open scoped Notation
 
 lemma preimage_val_eq_univ_of_subset (h : A ⊆ B) : A ↓∩ B = univ := by
   rw [eq_univ_iff_forall, Subtype.forall]

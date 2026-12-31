@@ -52,7 +52,6 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
 variable {G G' : Type*} [Group G] [Group G']
 variable {A : Type*} [AddGroup A]
@@ -76,8 +75,6 @@ variable (H K : Subgroup G)
 @[to_additive]
 protected theorem div_mem_comm_iff {a b : G} : a / b ∈ H ↔ b / a ∈ H :=
   div_mem_comm_iff
-
-open Set
 
 variable {N : Type*} [Group N]
 
@@ -471,7 +468,7 @@ theorem mem_normalizer_iff_map_conj_eq {H : Subgroup G} {g : G} :
 theorem normalizer_le_normalizer_closure (s : Set G) : normalizer s ≤ normalizer (closure s) := by
   intro g hg
   rw [mem_normalizer_iff_conj_image_eq] at hg
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure, MonoidHom.coe_ofClass, hg]
+  rw [mem_normalizer_iff_map_conj_eq, map_closure, MonoidHom.coe_ofClass, hg]
 
 variable {H}
 
@@ -510,9 +507,9 @@ theorem le_normalizer_iff : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h *
 theorem le_normalizer_closure_iff {s : Set G} :
     H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by
   refine ⟨fun hH h hh g hg ↦ hH hh g |>.mp <| mem_closure_of_mem hg, fun hH h hh ↦ ?_⟩
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure]
+  rw [mem_normalizer_iff_map_conj_eq, map_closure]
   apply le_antisymm <| by simpa using! hH h hh
-  rw [closure_le, ← MonoidHom.map_closure]
+  rw [closure_le, ← map_closure]
   exact fun g hg ↦ ⟨_, hH _ (inv_mem hh) g hg, by simp [mul_assoc]⟩
 
 variable {N : Type*} [Group N]
@@ -853,7 +850,10 @@ open Subgroup
 
 section Ker
 
-@[to_additive prodMap_comap_prod]
+/-- This theorem uses `Subgroup.prod`. For `Submonoid.prod` see the primed version
+`MonoidHom.prodMap_comap_prod'`. -/
+@[to_additive prodMap_comap_prod /-- This theorem uses `AddSubgroup.prod`. For `AddSubmonoid.prod`
+  see the primed version `AddMonoidHom.prodMap_comap_prod'`. -/]
 theorem prodMap_comap_prod {G' : Type*} {N' : Type*} [Group G'] [Group N'] (f : G →* N)
     (g : G' →* N') (S : Subgroup N) (S' : Subgroup N') :
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
@@ -893,8 +893,6 @@ theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function
 end Subgroup
 
 namespace Subgroup
-
-open MonoidHom
 
 variable {N : Type*} [Group N] (f : G →* N)
 

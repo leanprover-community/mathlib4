@@ -42,7 +42,7 @@ to yield slightly more general results.
 
 @[expose] public section
 
-open Function IsAddIndecomposable Module Set Submodule
+open IsAddIndecomposable Module Set Submodule
 
 namespace RootPairing
 

@@ -32,7 +32,7 @@ universe v u
 
 namespace CategoryTheory.Limits
 
-open CategoryTheory CategoryTheory.CostructuredArrow CategoryTheory.Functor
+open CategoryTheory.CostructuredArrow CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C]
 

@@ -28,7 +28,7 @@ nonstandard definition.
 
 namespace AlgebraicGeometry
 
-open CategoryTheory
+open scoped CategoryTheory
 
 universe u v
 variable {X Y : Scheme.{u}} {R : Type*}

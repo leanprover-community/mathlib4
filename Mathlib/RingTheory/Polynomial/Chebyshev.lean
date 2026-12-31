@@ -59,8 +59,6 @@ and do not have `map (Int.castRingHom R)` interfering all the time.
 
 namespace Polynomial.Chebyshev
 
-open Polynomial
-
 variable (R R' : Type*) [CommRing R] [CommRing R']
 
 /-- `T n` is the `n`-th Chebyshev polynomial of the first kind. -/

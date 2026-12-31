@@ -52,7 +52,7 @@ public section
 universe w v u
 
 open LinearMap hiding id
-open DirectSum hiding id_apply
+open scoped DirectSum
 open Finsupp
 
 /- The actual implementation we choose: `P` is projective if the natural surjection

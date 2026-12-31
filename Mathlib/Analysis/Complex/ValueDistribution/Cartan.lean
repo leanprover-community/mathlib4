@@ -34,7 +34,7 @@ This file also establishes circle integrability of the function
 
 public section
 
-open Filter Metric Real Set
+open Filter Metric Real
 
 variable {f : ℂ → ℂ} {R : ℝ}
 

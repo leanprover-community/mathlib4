@@ -57,7 +57,8 @@ open scoped Finset
 
 universe u
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

@@ -86,8 +86,6 @@ open LawfulBitraversable
 instance LawfulBitraversable.flip [LawfulBitraversable t] : LawfulBitraversable (flip t) := by
   constructor <;> intros <;> casesm LawfulBitraversable t <;> apply_assumption only [*]
 
-open Bitraversable
-
 instance (priority := 10) Bitraversable.traversable {α} : Traversable (t α) where
   traverse := @tsnd t _ _
 
@@ -100,7 +98,7 @@ instance (priority := 10) Bitraversable.isLawfulTraversable [LawfulBitraversable
 
 end
 
-open Bifunctor Traversable LawfulTraversable LawfulBitraversable
+open Traversable LawfulTraversable LawfulBitraversable
 
 open Function (bicompl bicompr)
 

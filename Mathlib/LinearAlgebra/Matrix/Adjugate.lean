@@ -51,7 +51,8 @@ universe u v w
 variable {m : Type u} {n : Type v} {α : Type w}
 variable [DecidableEq n] [Fintype n] [DecidableEq m] [Fintype m] [CommRing α]
 
-open Matrix Polynomial Equiv Equiv.Perm Finset
+open Equiv Finset
+open scoped Polynomial
 
 section Cramer
 

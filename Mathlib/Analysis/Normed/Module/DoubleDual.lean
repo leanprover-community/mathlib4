@@ -42,7 +42,7 @@ double dual, inclusion, isometry, embedding, weak-star topology
 
 noncomputable section
 
-open Topology Bornology WeakDual
+open Topology Bornology
 
 universe u v
 

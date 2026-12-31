@@ -69,7 +69,7 @@ open MeasureTheory Filter Finset Asymptotics
 
 open Set (indicator)
 
-open scoped Topology MeasureTheory ProbabilityTheory ENNReal NNReal
+open scoped Topology ENNReal
 
 open scoped Function -- required for scoped `on` notation
 

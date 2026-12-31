@@ -65,8 +65,6 @@ def leftFixedPoints := {J : Set α | R.rightDual (R.leftDual J) = J}
 -/
 def rightFixedPoints := {I : Set β | R.leftDual (R.rightDual I) = I}
 
-open GaloisConnection
-
 /-- `leftDual` maps every element `J` to `rightFixedPoints`. -/
 theorem leftDual_mem_rightFixedPoint (J : Set α) : R.leftDual J ∈ R.rightFixedPoints := by
   apply le_antisymm

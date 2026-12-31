@@ -18,7 +18,7 @@ in `MeasureTheory.integral_fintype_prod_eq_prod`.
 
 public section
 
-open Fintype MeasureTheory MeasureTheory.Measure
+open Fintype MeasureTheory.Measure
 
 namespace MeasureTheory
 

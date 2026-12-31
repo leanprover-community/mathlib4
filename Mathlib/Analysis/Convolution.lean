@@ -90,10 +90,10 @@ The following notations are localized in the scope `Convolution`:
 assert_not_exists ContDiffAt HasDerivAt
 
 @[expose] public section
-open Set Function Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
+open Set Function Filter MeasureTheory MeasureTheory.Measure
 
-open ContinuousLinearMap Metric Topology
-open scoped Pointwise NNReal Filter
+open ContinuousLinearMap Metric
+open scoped Pointwise Topology
 
 universe u𝕜 uG uE uE' uE'' uF uF' uF'' uP
 
@@ -629,7 +629,7 @@ theorem continuousOn_convolution_right_with_param {g : P → G → E'} {s : Set 
     simp +contextual [s', MapsTo]
   have B : ContinuousOn (fun a ↦ ∫ x, L (f x) (g' a x) ∂μ) s' := by
     apply continuousOn_integral_bilinear_of_locally_integrable_of_compact_support L k'_comp A _
-      (hf.integrableOn_isCompact k'_comp)
+      (by fun_prop)
     rintro ⟨p, x⟩ y ⟨hp, hx⟩ hy
     apply hgs p _ hp
     contrapose hy

@@ -36,7 +36,7 @@ called “Fundamental Inequality”.
 
 @[expose] public section
 
-open Set Filter Real
+open Set Real
 open scoped Topology NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

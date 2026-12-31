@@ -60,7 +60,7 @@ noncomputable section
 open Function Set Submodule
 open FaithfulSMul (algebraMap_injective)
 open Module
-open End (invtSubmodule mem_invtSubmodule)
+open End (invtSubmodule)
 
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
@@ -201,7 +201,7 @@ private lemma map_aux_pos [DecidableEq ι₂] (s : Finset ι) {f : ι → M} {f�
     f₂ i ∈ AddSubmonoid.closure (f₂ '' (s.image e₁)) := by
   have aux₁ : f (e₁.symm i) = e₂.symm (f₂ i) := by have := congr($he (e₁.symm i)); simp_all
   have aux₂ : AddSubmonoid.closure (f₂ '' e₁ '' s) = (AddSubmonoid.closure (f '' s)).map e₂ := by
-    rw [AddMonoidHom.map_mclosure, ← image_comp, ← image_comp, he]
+    rw [AddSubmonoid.map_closure, ← image_comp, ← image_comp, he]
   aesop
 
 private lemma map_aux_neg [DecidableEq ι₂] (s : Finset ι) {f : ι → M} {f₂ : ι₂ → M₂}
@@ -210,7 +210,7 @@ private lemma map_aux_neg [DecidableEq ι₂] (s : Finset ι) {f : ι → M} {f�
     -f₂ i ∈ AddSubmonoid.closure (f₂ '' (s.image e₁)) := by
   have aux₁ : f (e₁.symm i) = e₂.symm (f₂ i) := by have := congr($he (e₁.symm i)); simp_all
   have aux₂ : AddSubmonoid.closure (f₂ '' e₁ '' s) = (AddSubmonoid.closure (f '' s)).map e₂ := by
-    rw [AddMonoidHom.map_mclosure, ← image_comp, ← image_comp, he]
+    rw [AddSubmonoid.map_closure, ← image_comp, ← image_comp, he]
   aesop
 
 /-- The push forward of a base along an equivalence. -/

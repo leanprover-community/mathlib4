@@ -74,7 +74,7 @@ We also add wrappers around structures which already exist. Here are the main on
 
 universe u
 
-open CategoryTheory Filter Ultrafilter TopologicalSpace CategoryTheory.Limits FiniteInter
+open CategoryTheory Filter Ultrafilter CategoryTheory.Limits FiniteInter
 open scoped Topology
 
 local notation "β" => ofTypeMonad Ultrafilter

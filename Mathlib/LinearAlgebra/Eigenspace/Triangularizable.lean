@@ -41,7 +41,7 @@ eigenspace, eigenvector, eigenvalue, eigen
 
 public section
 
-open Set Function Module Module
+open Set Module
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]

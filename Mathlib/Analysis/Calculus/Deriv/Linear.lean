@@ -26,10 +26,6 @@ public section
 
 universe u v w
 
-open Filter
-
-open Filter Set
-
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 variable {x : 𝕜}
 variable {s : Set 𝕜}

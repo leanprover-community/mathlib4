@@ -50,7 +50,7 @@ that `A` is a possibly infinite tree.
 
 universe u v
 
-open MvFunctor
+open scoped MvFunctor
 
 namespace MvPFunctor
 

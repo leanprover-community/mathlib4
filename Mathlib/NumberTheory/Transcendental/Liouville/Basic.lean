@@ -71,9 +71,7 @@ protected theorem irrational {x : ℝ} (h : Liouville x) : Irrational x := by
   -- we are done.
   exact not_le.mpr a1 (Nat.mul_lt_mul_pow_succ ap q1).le
 
-open Polynomial Metric Set Real RingHom
-
-open scoped Polynomial
+open Polynomial Metric Set
 
 /--
 Let `Z, N` be types, let `R` be a metric space, let `α : R` be a point and let

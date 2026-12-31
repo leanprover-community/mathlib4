@@ -26,7 +26,7 @@ are finitely generated, then so is `⨂[R] i, M i`.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace PiTensorProduct
 

@@ -178,7 +178,7 @@ end integer
 
 section AlgebraInstances
 
-open IsLocalRing Valuation ValuationSubring
+open IsLocalRing
 
 variable {K L Γ₀ Γ₁ : outParam Type*} [Field K] [Field L] [Algebra K L]
   [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ₁] (vK : Valuation K Γ₀)

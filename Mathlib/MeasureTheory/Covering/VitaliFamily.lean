@@ -51,7 +51,7 @@ Let `v` be such a Vitali family.
 
 @[expose] public section
 
-open MeasureTheory Metric Set Filter TopologicalSpace MeasureTheory.Measure
+open MeasureTheory Metric Set Filter
 open scoped Topology
 
 variable {X : Type*} [PseudoMetricSpace X]

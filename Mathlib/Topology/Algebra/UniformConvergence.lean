@@ -42,7 +42,7 @@ public section
 
 open Filter
 
-open scoped Topology Pointwise UniformConvergence Uniformity
+open scoped Topology UniformConvergence
 
 section AlgebraicInstances
 

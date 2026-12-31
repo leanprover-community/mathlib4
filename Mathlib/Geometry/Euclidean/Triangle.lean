@@ -39,7 +39,7 @@ unnecessarily.
 
 public section
 
-open scoped CharZero Real RealInnerProductSpace
+open scoped Real RealInnerProductSpace
 
 namespace InnerProductGeometry
 
@@ -231,7 +231,6 @@ This section develops some geometrical definitions and results on
 -/
 
 open InnerProductGeometry
-open scoped EuclideanGeometry
 
 variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
@@ -534,7 +533,7 @@ lemma angle_lt_pi_div_three_of_le_of_le_of_ne {p₁ p₂ p₃ : P} (h₂₃₁ :
 end EuclideanGeometry
 
 namespace Affine.Triangle
-open Simplex EuclideanGeometry
+open EuclideanGeometry
 
 variable {V P : Type*}
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]

@@ -39,9 +39,7 @@ universe u
 
 variable (K L : Type*) (A : Type u) [Field K] [Field L] [CommRing A] [Algebra K L] [Algebra K A]
 
-open Algebra Polynomial
-
-open scoped TensorProduct
+open Polynomial
 
 namespace Algebra.FormallyEtale
 

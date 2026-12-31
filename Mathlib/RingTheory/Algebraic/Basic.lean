@@ -25,7 +25,8 @@ a tower of algebraic field extensions is algebraic.
 
 universe u v w
 
-open Module Polynomial nonZeroDivisors
+open Module Polynomial
+open scoped nonZeroDivisors
 
 section
 
@@ -180,8 +181,6 @@ theorem IsLocalization.isAlgebraic [Nontrivial R] (M : Submonoid R) [IsLocalizat
 
 instance [Nontrivial R] [IsFractionRing R S] : Algebra.IsAlgebraic R S :=
   IsLocalization.isAlgebraic S (nonZeroDivisors R)
-
-open IsScalarTower
 
 protected theorem IsAlgebraic.algebraMap {a : S} :
     IsAlgebraic R a → IsAlgebraic R (algebraMap S A a) := fun ⟨f, hf₁, hf₂⟩ =>

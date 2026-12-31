@@ -42,7 +42,7 @@ dedekind domain, dedekind ring
 
 variable (A : Type*) [CommRing A]
 
-open scoped nonZeroDivisors Polynomial
+open scoped nonZeroDivisors
 
 public section
 

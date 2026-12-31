@@ -75,7 +75,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Limits SmallObject
+open SmallObject
 
 namespace MorphismProperty
 

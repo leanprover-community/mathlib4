@@ -55,7 +55,8 @@ hypergeometric, gaussian, ordinary
 
 @[expose] public section
 
-open Nat FormalMultilinearSeries
+open FormalMultilinearSeries
+open scoped Nat
 
 section Field
 
@@ -142,7 +143,7 @@ end Field
 
 section RCLike
 
-open Filter Real Nat
+open Filter Nat
 
 open scoped Topology
 

@@ -31,7 +31,8 @@ is an abelian category if the following conditions are satisfied:
 
 namespace CategoryTheory
 
-open Category Limits Preadditive ZeroObject Pretriangulated ZeroObject
+open Category Limits Preadditive Pretriangulated
+open scoped ZeroObject
 
 namespace Triangulated
 

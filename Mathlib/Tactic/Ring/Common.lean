@@ -95,7 +95,7 @@ open Mathlib.Meta Qq NormNum Lean.Meta AtomM
 
 attribute [local instance] monadLiftOptionMetaM
 
-open Lean (MetaM Expr mkRawNatLit)
+open Lean (Expr mkRawNatLit)
 
 /--
 A typed expression of type `CommSemiring ℕ` used when we are working on

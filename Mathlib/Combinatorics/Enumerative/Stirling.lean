@@ -43,8 +43,6 @@ The Stirling numbers of the second kind, represent the number of ways to partiti
 
 @[expose] public section
 
-open Nat
-
 namespace Nat
 
 /--

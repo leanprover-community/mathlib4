@@ -28,7 +28,7 @@ zmod, quotient ring, ideal quotient
 
 @[expose] public section
 
-open Set ZMod
+open ZMod
 
 variable (n : ℕ) {R : Type*} [Ring R]
 

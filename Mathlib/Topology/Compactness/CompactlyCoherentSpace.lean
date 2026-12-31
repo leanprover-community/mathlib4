@@ -49,7 +49,8 @@ public section
 
 noncomputable section
 
-open Set Set.Notation Topology
+open Set Topology
+open scoped Set.Notation
 
 /-! ### Compactly coherent spaces-/
 

@@ -26,7 +26,7 @@ universe u
 
 namespace IsCyclotomicExtension.Rat
 
-open NumberField InfinitePlace Module Complex Nat Polynomial
+open NumberField InfinitePlace Nat Polynomial
 
 variable {n : ℕ} [NeZero n] (K : Type u) [Field K] [CharZero K]
 

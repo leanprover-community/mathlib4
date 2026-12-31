@@ -349,7 +349,7 @@ public section IsDedekindDomain
 variable {R A}
 variable [IsDedekindDomain A] [Algebra A K] [IsFractionRing A K]
 
-open FractionalIdeal Ideal
+open FractionalIdeal
 
 namespace FractionalIdeal
 

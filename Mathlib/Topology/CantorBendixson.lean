@@ -54,7 +54,7 @@ Cantor-Bendixson derivative sequence of a closed set.
 
 @[expose] public section
 
-open Set Cardinal OrdinalApprox Function
+open Set OrdinalApprox Function
 
 universe u
 

@@ -248,8 +248,6 @@ end Pochhammer
 
 section Basic_Instances
 
-open Polynomial
-
 instance Nat.instBinomialRing : BinomialRing ℕ where
   multichoose := Nat.multichoose
   factorial_nsmul_multichoose r n := by
@@ -291,8 +289,6 @@ end Basic_Instances
 section Neg
 
 namespace Ring
-
-open Polynomial
 
 variable {R : Type*} [NonAssocRing R] [Pow R ℕ] [BinomialRing R]
 
@@ -377,8 +373,6 @@ end Neg
 section Choose
 
 namespace Ring
-
-open Polynomial
 
 variable {R : Type*}
 

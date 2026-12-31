@@ -74,8 +74,6 @@ Uniqueness results: if `κ = η.withDensity f + ξ` for measurable `f` and `ξ` 
 
 open MeasureTheory Set Filter ENNReal
 
-open scoped NNReal MeasureTheory Topology ProbabilityTheory
-
 namespace ProbabilityTheory.Kernel
 
 variable {α γ : Type*} {mα : MeasurableSpace α} {mγ : MeasurableSpace γ} {κ η : Kernel α γ}

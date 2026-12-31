@@ -63,13 +63,9 @@ colex, colexicographic, binary
 
 @[expose] public section
 
-open Function
-
 variable {α β : Type*}
 
 namespace Finset
-
-open Colex
 
 namespace Colex
 section PartialOrder

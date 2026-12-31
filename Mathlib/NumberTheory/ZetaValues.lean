@@ -33,7 +33,7 @@ zeta functions, in terms of Bernoulli polynomials.
 
 noncomputable section
 
-open scoped Nat Real Interval
+open scoped Nat Real
 
 open Complex MeasureTheory Set intervalIntegral
 

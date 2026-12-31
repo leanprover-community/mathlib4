@@ -28,7 +28,7 @@ defined in this file but is introduced in
 
 public section
 
-open scoped ENNReal MeasureTheory
+open scoped ENNReal
 
 namespace MeasureTheory
 

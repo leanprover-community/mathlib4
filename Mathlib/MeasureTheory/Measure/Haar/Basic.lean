@@ -68,9 +68,9 @@ the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 noncomputable section
 
-open Set Inv Function TopologicalSpace MeasurableSpace
+open Set TopologicalSpace
 
-open scoped NNReal ENNReal Pointwise Topology Finset
+open scoped ENNReal Pointwise Topology Finset
 
 namespace MeasureTheory
 
@@ -585,8 +585,6 @@ has the discrete topology, then `E = ℝ × {0}` has infinite measure for the re
 but `E / E` does not contain a neighborhood of zero. On the other hand, it is always true for
 inner regular Haar measures (and in particular for any Haar measure on a second countable group).
 -/
-
-open scoped Pointwise
 
 @[to_additive]
 private lemma steinhaus_mul_aux (μ : Measure G) [IsHaarMeasure μ] [μ.InnerRegularCompactLTTop]

@@ -40,8 +40,6 @@ Generalize to real-closed fields.
 
 public section
 
-open Real Polynomial
-
 namespace Polynomial
 
 section PolynomialSign

@@ -93,7 +93,7 @@ public meta section
 
 universe u v
 
-open Lean Mathlib Meta Elab Tactic
+open Lean Meta Elab Tactic
 
 initialize registerTraceClass `congr!
 initialize registerTraceClass `congr!.synthesize

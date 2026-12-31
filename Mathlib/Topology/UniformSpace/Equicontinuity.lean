@@ -85,7 +85,8 @@ equicontinuity, uniform convergence, ascoli
 
 section
 
-open UniformSpace Filter Set Topology Function
+open UniformSpace Filter Set Function
+open scoped Topology
 
 open scoped Uniformity UniformConvergence
 

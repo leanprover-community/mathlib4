@@ -31,9 +31,9 @@ public section
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
-open Cardinal
+open scoped Cardinal
 
 universe u
 

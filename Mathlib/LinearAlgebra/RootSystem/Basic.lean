@@ -35,7 +35,6 @@ This file contains basic results for root systems and root data.
 open Set Function
 open Module hiding reflection
 open Submodule (span)
-open AddSubgroup (zmultiples)
 
 noncomputable section
 

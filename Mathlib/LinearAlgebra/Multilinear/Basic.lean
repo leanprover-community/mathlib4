@@ -79,7 +79,7 @@ and so the equality can just be substituted.
 
 /- TODO: Improve variables and section organization in this file. -/
 
-open Fin Function Finset Set
+open Fin Function Finset
 
 universe uR uS uι u v
 
@@ -178,7 +178,7 @@ theorem coe_mk (f : (∀ i, M i) → N) (h₁ h₂) : ⇑(⟨f, h₁, h₂⟩ : 
 theorem congr_fun {f g : (Π i, M i) →ₘₛₗ[σ] N} (h : f = g) (x : ∀ i, M i) : f x = g x :=
   congr($h x)
 
-nonrec theorem congr_arg (f : (Π i, M i) →ₘₛₗ[σ] N) {x y : ∀ i, M i} (h : x = y) : f x = f y :=
+theorem congr_arg (f : (Π i, M i) →ₘₛₗ[σ] N) {x y : ∀ i, M i} (h : x = y) : f x = f y :=
   congr(f $h)
 
 theorem coe_injective : Injective ((↑) : ((Π i, M i) →ₘₛₗ[σ] N) → (∀ i, M i) → N) :=
@@ -529,7 +529,7 @@ section ApplySum
 
 variable {α : ι → Type*} (g : ∀ i, α i → M i) (A : ∀ i, Finset (α i))
 
-open Fintype Finset
+open Fintype
 
 /-- If `f` is multilinear, then `f (Σ_{j₁ ∈ A₁} g₁ j₁, ..., Σ_{jₙ ∈ Aₙ} gₙ jₙ)` is the sum of
 `f (g₁ (r 1), ..., gₙ (r n))` where `r` ranges over all functions with `r 1 ∈ A₁`, ...,

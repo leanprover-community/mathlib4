@@ -37,7 +37,7 @@ class Fix (α : Type*) where
 
 namespace Part
 
-open Part Nat Nat.Upto
+open Nat
 
 section Basic
 

@@ -40,7 +40,8 @@ topological space, frame, locale, Stone duality, adjunction, points
 
 @[expose] public section
 
-open CategoryTheory Order Set TopologicalSpace
+open Set TopologicalSpace
+open scoped CategoryTheory
 
 namespace Locale
 

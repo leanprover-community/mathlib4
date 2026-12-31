@@ -311,8 +311,6 @@ namespace MonoidHom
 
 variable [MulOneClass N]
 
-open Submonoid
-
 /-- The submonoid of elements `x : M` such that `f x = g x` -/
 @[to_additive /-- The additive submonoid of elements `x : M` such that `f x = g x` -/]
 def eqLocusM (f g : M →* N) : Submonoid M where

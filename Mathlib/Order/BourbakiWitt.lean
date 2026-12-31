@@ -29,7 +29,7 @@ public section
 
 variable {α β : Type*} {ι : Sort*}
 
-open ChainCompletePartialOrder Set OmegaCompletePartialOrder.Chain
+open Set
 
 namespace ChainCompletePartialOrder
 

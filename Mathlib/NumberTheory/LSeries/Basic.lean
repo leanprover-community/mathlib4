@@ -278,8 +278,6 @@ open scoped LSeries.notation
 
 namespace LSeries
 
-open Nat Complex
-
 lemma term_delta (s : ℂ) (n : ℕ) : term δ s n = if n = 1 then 1 else 0 := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp

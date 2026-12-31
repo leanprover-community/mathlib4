@@ -81,7 +81,8 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 noncomputable section
 
-open Filter LinearMap Set ENNReal NNReal
+open Filter LinearMap
+open scoped ENNReal NNReal
 
 open scoped Topology
 

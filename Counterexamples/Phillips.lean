@@ -89,9 +89,7 @@ variable {α : Type u}
 
 open Set BoundedContinuousFunction MeasureTheory
 
-open Cardinal (aleph)
-
-open scoped Cardinal BoundedContinuousFunction
+open scoped Cardinal
 
 /-- A copy of a type, endowed with the discrete topology -/
 def DiscreteCopy (α : Type u) : Type u :=

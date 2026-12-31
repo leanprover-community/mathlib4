@@ -59,7 +59,7 @@ Instead, we define graded orders by their grade function, without talking about 
 
 @[expose] public section
 
-open Nat OrderDual
+open OrderDual
 
 variable {𝕆 ℙ α β : Type*}
 

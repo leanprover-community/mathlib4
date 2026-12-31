@@ -49,7 +49,7 @@ We refer to the documentation of `MvPowerSeries.eval₂` for more details.
 @[expose] public section
 namespace PowerSeries
 
-open WithPiTopology
+open scoped WithPiTopology
 
 variable {R : Type*} [CommRing R]
 variable {S : Type*} [CommRing S]

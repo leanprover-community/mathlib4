@@ -685,7 +685,7 @@ end CompactlySupportedContinuousMapClass
 
 section NonnegativePart
 
-open NNReal
+open scoped NNReal
 
 namespace CompactlySupportedContinuousMap
 

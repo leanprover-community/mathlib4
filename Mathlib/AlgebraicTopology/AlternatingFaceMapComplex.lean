@@ -39,7 +39,7 @@ when `A` is an abelian category.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
 
-open CategoryTheory.Preadditive CategoryTheory.Category CategoryTheory.Idempotents
+open CategoryTheory.Preadditive CategoryTheory.Idempotents
 
 open Opposite
 

@@ -285,8 +285,6 @@ variable [TopologicalSpace R]
 
 namespace WithPiTopology
 
-open MvPowerSeries.WithPiTopology
-
 theorem continuous_C [Semiring R] : Continuous (C (R := R)) :=
   MvPowerSeries.WithPiTopology.continuous_C
 
@@ -316,8 +314,6 @@ end
 section Summable
 
 variable [Semiring R] [TopologicalSpace R]
-
-open MvPowerSeries.WithPiTopology
 
 variable {R}
 
