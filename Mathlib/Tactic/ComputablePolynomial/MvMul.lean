@@ -34,9 +34,9 @@ them.
 
 Relation to Davenport's notes (Ch. 2, "What are polynomials?"): he notes the sorted approach is
 `O(mn log m)`, and that "naïve construction of all the terms followed by sorting would take `O(mn)`
-space ... we can do better with heapsort [Joh74]". This `balancedSum` achieves the *time* bound but
-NOT the space bound — it still materialises all `#x` rows (so peak `O(#x·#y)`). A true Johnson heap
-of size `#x` would stream the output in `O(#x)` working space. For multiplication the rows have
+space ... we can do better with heapsort \[Joh74\]". This `balancedSum` achieves the *time* bound
+but NOT the space bound — it still materialises all `#x` rows (so peak `O(#x·#y)`). A true Johnson
+heap of size `#x` would stream the output in `O(#x)` working space. For multiplication the rows have
 equal size `#y`, so the balanced merge is efficient (unlike the division case — see the note on
 `normalForm`); the only thing a real heap would buy here is peak memory, so we keep the simpler,
 verifiable merge. -/
@@ -47,7 +47,8 @@ def mulFast (x y : MvSparsePoly R nvars) : MvSparsePoly R nvars :=
 
 `mulFast` represents each monomial as an `Array ℕ`, so every one of the `#x·#y` partial products
 allocates a fresh boxed-`Nat` array and every merge comparison walks an array. When the product's
-exponents are small enough that each variable fits in a `b`-bit field with `nvars·b ≤ 64`, we
+exponents are small enough that each variable fits in a `b`-bit field with `nvars·b ≤ 64` and
+`b < 64` (at `b = 64` the shift `1 <<< b` in the field mask would wrap around on `UInt64`), we
 instead encode a whole monomial as a single `UInt64` (variable `0` in the most-significant field).
 Then:
 
@@ -56,10 +57,10 @@ Then:
   `≤ 2·maxDeg < 2^b`).
 
 So the whole `#x·#y` inner loop runs on unboxed machine words; we merge/dedup in packed space and
-only unpack the `≤ #product` survivors back to `MvDegrees`. When the exponents don't fit in 64 bits
-(or `nvars = 0`) we fall back to `mulFast`. This is the *time*-constant-factor win Davenport's notes
+only unpack the `≤ #product` survivors back to `MvDegrees`. When the exponents don't fit (or
+`nvars = 0`) we fall back to `mulFast`. This is the *time*-constant-factor win Davenport's notes
 point at (Ch. 2, exponent encoding); same result as `mulCore` (wired via `@[implemented_by]`), and
-cross-checked against `mulFast`/`mulCore` by `#guard`. -/
+cross-checked against `mulFast`/`mulCore` in `MathlibTest/ComputablePolynomial/MvMul.lean`. -/
 def mulPacked (x y : MvSparsePoly R nvars) : MvSparsePoly R nvars :=
   if nvars = 0 then mulFast x y else
   Id.run do
@@ -72,7 +73,7 @@ def mulPacked (x y : MvSparsePoly R nvars) : MvSparsePoly R nvars :=
         if e > maxDeg then maxDeg := e
     let fieldBound : ℕ := 2 * maxDeg + 1
     let b : ℕ := Nat.log2 fieldBound + 1
-    if nvars * b > 64 then
+    if 64 ≤ b ∨ 64 < nvars * b then
       return mulFast x y
     let bb : UInt64 := b.toUInt64
     let mask : UInt64 := (1 <<< bb) - 1
