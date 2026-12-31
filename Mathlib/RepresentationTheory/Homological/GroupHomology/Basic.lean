@@ -95,7 +95,7 @@ def Tor (n : ℕ) : Rep k G ⥤ Rep k G ⥤ ModuleCat.{u} k where
   obj X := Functor.leftDerived ((coinvariantsTensor k G).obj X) n
   map f := NatTrans.leftDerived ((coinvariantsTensor k G).map f) n
 
-variable {k G} (A : Rep.{w} k G)
+variable {k G}
 
 /-- `Tor` can be computed using a projective resolution. -/
 abbrev torIso (A : Rep k G) {B : Rep k G} (P : ProjectiveResolution B) (n : ℕ) :

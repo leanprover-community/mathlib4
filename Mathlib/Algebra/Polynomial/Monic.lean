@@ -24,11 +24,11 @@ namespace Polynomial
 
 universe u v y
 
-variable {R : Type u} {S : Type v} {a b : R} {m n : ℕ} {ι : Type y}
+variable {R : Type u} {S : Type v} {a : R} {n : ℕ} {ι : Type y}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 theorem monic_zero_iff_subsingleton : Monic (0 : R[X]) ↔ Subsingleton R :=
   subsingleton_iff_zero_eq_one
@@ -274,7 +274,7 @@ end Semiring
 
 section CommSemiring
 
-variable [CommSemiring R] {p : R[X]}
+variable [CommSemiring R]
 
 theorem monic_multiset_prod_of_monic (t : Multiset ι) (f : ι → R[X]) (ht : ∀ i ∈ t, Monic (f i)) :
     Monic (t.map f).prod := by
@@ -311,7 +311,7 @@ theorem Monic.nextCoeff_prod (s : Finset ι) (f : ι → R[X]) (h : ∀ i ∈ s,
     nextCoeff (∏ i ∈ s, f i) = ∑ i ∈ s, nextCoeff (f i) :=
   Monic.nextCoeff_multiset_prod s.val f h
 
-variable [NoZeroDivisors R] {p q : R[X]}
+variable [NoZeroDivisors R] {p : R[X]}
 
 lemma irreducible_of_monic (hp : p.Monic) (hp1 : p ≠ 1) :
     Irreducible p ↔ ∀ f g : R[X], f.Monic → g.Monic → f * g = p → f = 1 ∨ g = 1 := by
@@ -467,7 +467,7 @@ end Ring
 
 section NonzeroSemiring
 
-variable [Semiring R] [Nontrivial R] {p q : R[X]}
+variable [Semiring R] [Nontrivial R]
 
 @[simp]
 theorem not_monic_zero : ¬Monic (0 : R[X]) :=

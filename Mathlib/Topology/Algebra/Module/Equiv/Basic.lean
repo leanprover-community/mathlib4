@@ -806,8 +806,8 @@ end ContinuousLinearEquiv
 
 namespace MulOpposite
 
-variable (R : Type*) [Semiring R] [τR : TopologicalSpace R] [IsTopologicalSemiring R]
-  {M : Type*} [AddCommMonoid M] [Module R M] [TopologicalSpace M] [ContinuousSMul R M]
+variable (R : Type*) [Semiring R]
+  {M : Type*} [AddCommMonoid M] [Module R M] [TopologicalSpace M]
 
 /-- The function `op` is a continuous linear equivalence. -/
 @[simps!]

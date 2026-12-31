@@ -64,12 +64,12 @@ add_decl_doc NonUnitalSubalgebra.toSubmodule
 
 namespace NonUnitalSubalgebra
 
-variable {F : Type v'} {R' : Type u'} {R : Type u} {A : Type v} {B : Type w} {C : Type w'}
+variable {R' : Type u'} {R : Type u} {A : Type v} {B : Type w} {C : Type w'}
 
 section NonUnitalNonAssocSemiring
 variable [CommSemiring R]
-variable [NonUnitalNonAssocSemiring A] [NonUnitalNonAssocSemiring B] [NonUnitalNonAssocSemiring C]
-variable [Module R A] [Module R B] [Module R C]
+variable [NonUnitalNonAssocSemiring A]
+variable [Module R A]
 
 lemma toNonUnitalSubsemiring_injective :
     (toNonUnitalSubsemiring : NonUnitalSubalgebra R A → NonUnitalSubsemiring A).Injective :=
@@ -168,8 +168,8 @@ end NonUnitalNonAssocSemiring
 
 section NonUnitalNonAssocRing
 variable [CommRing R]
-variable [NonUnitalNonAssocRing A] [NonUnitalNonAssocRing B] [NonUnitalNonAssocRing C]
-variable [Module R A] [Module R B] [Module R C]
+variable [NonUnitalNonAssocRing A]
+variable [Module R A]
 
 instance instNonUnitalSubringClass : NonUnitalSubringClass (NonUnitalSubalgebra R A) A :=
   { NonUnitalSubalgebra.instNonUnitalSubsemiringClass with
@@ -533,7 +533,7 @@ end NonUnitalAlgHom
 
 namespace NonUnitalAlgebra
 
-variable {F : Type*} (R : Type u) {A : Type v} {B : Type w}
+variable (R : Type u) {A : Type v} {B : Type w}
 variable [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
 
 @[simp]

@@ -27,8 +27,6 @@ variable {α : Type u} {β : Type v}
 
 section InsertIdx
 
-variable {a : α}
-
 @[simp]
 theorem sublist_insertIdx (l : List α) (n : ℕ) (a : α) : l <+ (l.insertIdx n a) := by
   simpa only [eraseIdx_insertIdx_self] using eraseIdx_sublist (l.insertIdx n a) n

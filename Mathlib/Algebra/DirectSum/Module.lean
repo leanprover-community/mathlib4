@@ -126,8 +126,6 @@ the universal property to each of its components. -/
 theorem toModule.unique (f : ⨁ i, M i) : ψ f = toModule R ι N (fun i ↦ ψ.comp <| lof R ι M i) f :=
   toAddMonoid.unique ψ.toAddMonoidHom f
 
-variable {ψ} {ψ' : (⨁ i, M i) →ₗ[R] N}
-
 /-- Two `LinearMap`s out of a direct sum are equal if they agree on the generators.
 
 See {library_note}`partially-applied ext lemmas`. -/

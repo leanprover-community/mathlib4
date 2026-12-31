@@ -22,7 +22,6 @@ open Set
 open scoped ComplexConjugate
 
 namespace Complex
-variable {z : ℂ}
 
 @[no_expose]
 instance instNorm : Norm ℂ where

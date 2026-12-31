@@ -613,7 +613,7 @@ end
 
 section
 
-variable (𝕜 E E' G G')
+variable (𝕜 E G G')
 
 /-- `ContinuousMultilinearMap.prod` as a `LinearIsometryEquiv`. -/
 @[simps]

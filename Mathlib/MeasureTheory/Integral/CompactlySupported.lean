@@ -33,8 +33,6 @@ lemma integrable {E : Type*} [NormedAddCommGroup E] (f : C_c(X, E))
     Integrable f μ :=
   f.continuous.integrable_of_hasCompactSupport f.hasCompactSupport
 
-variable [T2Space X] [LocallyCompactSpace X] (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ)
-
 /-- Integral as a positive linear functional on `C_c(X, ℝ)`. -/
 @[simps!]
 noncomputable def integralPositiveLinearMap (μ : Measure X)

@@ -34,7 +34,7 @@ assert_not_exists Field
 
 namespace FinVec
 
-variable {m : ℕ} {α β : Type*}
+variable {α β : Type*}
 
 /-- Evaluate `FinVec.seq f v = ![(f 0) (v 0), (f 1) (v 1), ...]` -/
 def seq : ∀ {m}, (Fin m → α → β) → (Fin m → α) → Fin m → β

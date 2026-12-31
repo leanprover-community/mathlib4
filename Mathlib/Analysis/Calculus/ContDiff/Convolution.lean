@@ -37,7 +37,7 @@ variable {𝕜 : Type u𝕜} {G : Type uG} {E : Type uE} {E' : Type uE'} {F : Ty
   {P : Type uP}
 
 variable [NormedAddCommGroup E] [NormedAddCommGroup E']
-  [NormedAddCommGroup F] {f f' : G → E} {g g' : G → E'} {x : G} {y : E}
+  [NormedAddCommGroup F] {f : G → E} {g : G → E'}
 
 namespace MeasureTheory
 

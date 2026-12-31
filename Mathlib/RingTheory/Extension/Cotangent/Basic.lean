@@ -526,7 +526,7 @@ instance [Algebra.FinitePresentation R S] : Module.FinitePresentation S Ω[S⁄R
   rw [LinearMap.exact_iff.mp P.toExtension.exact_cotangentComplex_toKaehler, ← Submodule.map_top]
   exact (Extension.Cotangent.finite P.fg_ker).fg_top.map P.toExtension.cotangentComplex
 
-variable {ι : Type w} {ι' : Type*} {P : Generators R S ι}
+variable {ι : Type w} {ι' : Type*}
 
 open Extension.H1Cotangent in
 /-- `H¹(L_{S/R})` is independent of the presentation chosen. -/
@@ -572,7 +572,7 @@ def H1Cotangent.mapEquiv (e : S ≃ₐ[R] S') :
     map_add' := map_add (map R R S S')
     map_smul' := LinearMap.CompatibleSMul.map_smul (map R R S S') }
 
-variable {R S S' T}
+variable {R S}
 
 /-- `H¹(L_{S/R})` is independent of the presentation chosen. -/
 abbrev Generators.equivH1Cotangent (P : Generators R S ι) :

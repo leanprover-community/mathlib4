@@ -75,7 +75,7 @@ variable {r r' : α → α → Prop}
 
 section AnyRel
 
-variable {f : β → α} {s t : Set α} {x y : α}
+variable {f : β → α} {s t : Set α} {x : α}
 
 theorem wellFoundedOn_iff :
     s.WellFoundedOn r ↔ WellFounded fun a b : α => r a b ∧ a ∈ s ∧ b ∈ s :=

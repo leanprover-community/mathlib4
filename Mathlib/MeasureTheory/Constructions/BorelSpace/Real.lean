@@ -37,7 +37,7 @@ open scoped Topology NNReal ENNReal
 
 universe u v w x y
 
-variable {α β γ δ : Type*} {ι : Sort y} {s u : Set α}
+variable {α β γ : Type*}
 
 namespace Real
 

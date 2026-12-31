@@ -14,7 +14,7 @@ public import Mathlib.Algebra.Regular.SMul
 
 @[expose] public section
 
-variable {R S M : Type*} {a b : R} {s : S}
+variable {R M : Type*}
 
 namespace IsSMulRegular
 

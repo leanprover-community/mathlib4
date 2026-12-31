@@ -44,7 +44,7 @@ namespace CategoryTheory
 
 open Category Limits Comonad
 
-variable {C : Type u} [Category.{v} C] (X Y : C)
+variable {C : Type u} [Category.{v} C] (X : C)
 variable {D : Type u₂} [Category.{v₂} D]
 
 namespace Over

@@ -788,7 +788,7 @@ end Primrec
 
 namespace PrimrecRel
 
-variable {α β : Type*} {R : α → β → Prop} {b : β}
+variable {α β : Type*} {R : α → β → Prop}
 
 variable [Primcodable α] [Primcodable β]
 

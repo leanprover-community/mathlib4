@@ -488,7 +488,7 @@ def noEdge (vertexSet : Set α) (β : Type*) : Graph α β where
 theorem noEdge_isLink (vertexSet : Set α) (β : Type*) (e : β) (x y : α) :
     (noEdge vertexSet β).IsLink e x y ↔ False := Iff.rfl
 
-variable {vertexSet : Set α} {edgeSet : Set β}
+variable {edgeSet : Set β}
 
 lemma edgeSet_eq_empty : E(G) = ∅ ↔ G = noEdge V(G) β := by
   refine ⟨fun h ↦ Graph.ext rfl ?_, fun h ↦ by rw [h, edgeSet_noEdge]⟩

@@ -33,9 +33,8 @@ open scoped FintypeCatDiscrete
 
 namespace Action
 
-variable {V : Type*} {FV : V → V → Type*} {CV : V → Type*}
-  [∀ {X Y : V}, FunLike (FV X Y) (CV X) (CV Y)]
-  [Category* V] [ConcreteCategory V FV]
+variable {V : Type*}
+  [Category* V]
 
 section Monoid
 
@@ -88,7 +87,7 @@ end Monoid
 
 section Group
 
-variable {G : Type*} [Group G] [HasForget₂ V TopCat] [TopologicalSpace G]
+variable {G : Type*} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G]
 
 /-- If an action of a topological group on a finite set is trivial on an open subgroup,

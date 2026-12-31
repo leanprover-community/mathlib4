@@ -33,7 +33,7 @@ noncomputable section
 
 variable (R A : Type*)
 variable [CommSemiring R]
-variable [Semiring A] [Algebra R A]
+variable [Semiring A]
 
 open Matrix
 

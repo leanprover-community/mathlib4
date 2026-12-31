@@ -382,8 +382,6 @@ theorem constantCoeff_wittStructureInt (Φ : MvPolynomial idx ℤ) (h : constant
   rw [← constantCoeff_map, map_wittStructureInt, constantCoeff_wittStructureRat, map_zero]
   rw [constantCoeff_map, h, map_zero]
 
-variable (R)
-
 -- we could relax the fintype on `idx`, but then we need to cast from finset to set.
 -- for our applications `idx` is always finite.
 theorem wittStructureRat_vars [Fintype idx] (Φ : MvPolynomial idx ℚ) (n : ℕ) :

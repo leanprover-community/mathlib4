@@ -552,7 +552,7 @@ end
 
 section
 
-variable [AddSubgroupClass σ A] {𝒜 : ι → σ} {x : Submonoid A}
+variable [AddSubgroupClass σ A] {𝒜 : ι → σ}
 variable [AddCommMonoid ι] [DecidableEq ι] [GradedRing 𝒜]
 variable (𝒜) (𝔭 : Ideal A) [Ideal.IsPrime 𝔭]
 

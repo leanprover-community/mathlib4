@@ -516,7 +516,6 @@ namespace StarAlgEquiv
 variable [CommSemiring R]
   [NonUnitalSemiring A] [Module R A] [Star A]
   [NonUnitalSemiring B] [Module R B] [Star B]
-  [NonUnitalSemiring C] [Module R C] [Star C]
 
 /--
 Restrict a non-unital star algebra homomorphism with a left inverse to an algebra isomorphism
@@ -1041,8 +1040,6 @@ variable {ι : Type*}
 variable [StarRing R] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 
 section StarSubalgebraB
-
-variable [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
 
 theorem coe_iSup_of_directed [Nonempty ι] {S : ι → NonUnitalStarSubalgebra R A}
     (dir : Directed (· ≤ ·) S) : ↑(iSup S) = ⋃ i, (S i : Set A) :=

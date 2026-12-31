@@ -42,8 +42,6 @@ namespace ContinuousMap
 variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   [TopologicalSpace W]
 
-variable {f g : C(X, Y)}
-
 /-- Deprecated. Use `map_continuousAt` instead. -/
 protected theorem continuousAt (f : C(X, Y)) (x : X) : ContinuousAt f x :=
   map_continuousAt f x

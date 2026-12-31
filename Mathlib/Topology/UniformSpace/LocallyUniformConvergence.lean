@@ -44,7 +44,7 @@ open Filter Set
 open scoped Topology Uniformity
 
 variable {X Y Z ι : Type*} [TopologicalSpace X] [UniformSpace Y]
-variable {F : ι → X → Y} {f : X → Y} {s s' : Set X} {x : X} {p : Filter ι}
+variable {F : ι → X → Y} {f : X → Y} {s s' : Set X} {p : Filter ι}
 
 /-- A sequence of functions `Fₙ` converges locally uniformly on a set `s` to a limiting function
 `f` with respect to a filter `p` if, for any entourage of the diagonal `u`, for any `x ∈ s`, one

@@ -219,7 +219,7 @@ lemma extendMap_comp :
     simp [extendMap_f _ e hi]
   · simp [extendMap_f_eq_zero _ e i' (fun i hi => hi' ⟨i, hi⟩)]
 
-variable (K L M)
+variable (K L)
 
 lemma extendMap_id_f (i' : ι') : (extendMap (𝟙 K) e).f i' = 𝟙 _ := by
   by_cases hi' : ∃ i, e.f i = i'

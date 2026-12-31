@@ -29,7 +29,7 @@ public section
 namespace SimpleGraph
 namespace Walk
 
-variable {V V' : Type*} {G : SimpleGraph V} {G' : SimpleGraph V'} {u v w a b : V} {p : G.Walk u v}
+variable {V V' : Type*} {G : SimpleGraph V} {G' : SimpleGraph V'} {u v a b : V} {p : G.Walk u v}
 
 /-- A chord of a walk `p` is an edge of `G` between two vertices of `p` which is not one
 of the edges of `p`. -/

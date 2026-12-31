@@ -22,7 +22,7 @@ In this file we define the filters
 
 assert_not_exists Finset
 
-variable {ι α β : Type*}
+variable {ι α : Type*}
 
 open Set
 

@@ -27,7 +27,7 @@ open MvPolynomial
 
 namespace Algebra.Generators
 
-variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] {σ : Type*}
+variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 noncomputable section
 

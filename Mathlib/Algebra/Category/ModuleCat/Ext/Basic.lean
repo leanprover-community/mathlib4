@@ -20,8 +20,6 @@ universe v u
 
 variable {R : Type u} [CommRing R]
 
-variable {M N : Type v} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-
 namespace CategoryTheory.Abelian
 
 variable [Small.{v} R] {M N : ModuleCat.{v} R}

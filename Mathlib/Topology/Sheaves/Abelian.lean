@@ -36,7 +36,7 @@ variable {X : TopCat.{u}}
 
 section
 
-variable {C : Type v₁} [Category.{v₂} C] [HasSheafify (Opens.grothendieckTopology X) C] [Abelian C]
+variable {C : Type v₁} [Category.{v₂} C] [Abelian C]
 
 noncomputable instance : Abelian (Presheaf C X) := inferInstanceAs (Abelian (_ ⥤ _))
 
