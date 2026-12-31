@@ -34,7 +34,7 @@ variable (v : Valuation R Γ₀)
 def integer : Subring R where
   carrier := { x | v x ≤ 1 }
   one_mem' := le_of_eq v.map_one
-  mul_mem' {x y} hx hy := by simp only [Set.mem_ofPred_eq, map_mul, mul_le_one hx hy]
+  mul_mem' {x y} hx hy := by simp [mul_le_one hx hy]
   zero_mem' := by simp
   add_mem' {x y} hx hy := le_trans (v.map_add x y) (max_le hx hy)
   neg_mem' {x} hx := by simp only [Set.mem_ofPred_eq] at hx; simpa only [Set.mem_ofPred_eq, map_neg]
@@ -218,7 +218,7 @@ over a field. Let `v` be a valuation on some field `F` and `O` be its integers. 
 theorem isUnit_of_one' (hv : IsIntegers v O) {x : O} (hvx : v (algebraMap O F x) = 1) :
     IsUnit x := by
   refine isUnit_of_one hv (IsUnit.mk0 _ ?_) hvx
-  simp only [← v.ne_zero_iff, hvx, ne_eq, one_ne_zero, not_false_eq_true]
+  simp [← v.ne_zero_iff, hvx]
 
 @[deprecated IsIntegers.isUnit_of_one' +typeChanged (since := "2026-12-17")]
 theorem _root_.Valuation.Integers.isUnit_of_one' (hv : Integers v O) {x : O}
@@ -566,7 +566,7 @@ lemma leIdeal_map_algebraMap_eq_leSubmodule_min {K : Type*} [Field K] (v : Valua
   simp only [Submodule.mem_map, mem_leIdeal_iff, Algebra.linearMap_apply, mem_leSubmodule_iff]
   constructor
   · rintro ⟨y, hy, rfl⟩
-    rcases min_cases 1 γ with ⟨h, _⟩ | ⟨h, _⟩
+    rcases min_cases 1 γ with ⟨h, -⟩ | ⟨h, -⟩
     · rw [h]
       exact y.prop
     · rw [h]

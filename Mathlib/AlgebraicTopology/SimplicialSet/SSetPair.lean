@@ -17,7 +17,7 @@ sets, which consist of monomorphisms `i : X ⟶ Y` of simplicial sets.
 
 @[expose] public section
 
-open Simplicial CategoryTheory
+open CategoryTheory
 
 universe u
 

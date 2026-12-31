@@ -55,7 +55,7 @@ end Ring
 
 namespace Ideal
 
-open Polynomial
+open scoped Polynomial
 
 @[deprecated Ring.jacobson_polynomial_le_sInf_map_maximal +typeChanged (since := "2026-10-12")]
 theorem jacobson_bot_polynomial_le_sInf_map_maximal {R : Type*} [CommRing R] :

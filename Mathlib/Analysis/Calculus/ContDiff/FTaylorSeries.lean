@@ -104,7 +104,8 @@ In this file, we denote `WithTop ℕ∞` with `ℕ∞ω`, `(⊤ : ℕ∞) : ℕ�
 
 noncomputable section
 
-open ENat Topology Filter Set Fin Filter Function
+open ENat Set Fin Function
+open scoped Topology
 
 /-- The type of smoothness exponents, consisting of all natural numbers and two special terms `∞`
 and `ω`.
@@ -215,7 +216,7 @@ theorem hasFTaylorSeriesUpToOn_top_iff' (hN : ∞ ≤ N) :
       (∀ x ∈ s, (p x 0).curry0 = f x) ∧
         ∀ m : ℕ, ∀ x ∈ s, HasFDerivWithinAt (fun y => p y m) (p x m.succ).curryLeft s x := by
   -- Everything except for the continuity is trivial:
-  refine ⟨fun h =>
+  exact ⟨fun h =>
     ⟨h.zero_eq, fun m => h.fderivWithin m (natCast_lt_of_coe_top_le_withTop hN _)⟩, fun h =>
     ⟨h.1, fun m _ => h.2 m, fun m _ x hx =>
       -- The continuity follows from the existence of a derivative:

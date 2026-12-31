@@ -27,7 +27,8 @@ public section
 
 variable (R : Type*) [CommRing R]
 
-open IsLocalRing Polynomial Ideal
+open IsLocalRing Ideal
+open scoped Polynomial
 
 lemma Polynomial.isRegularLocalRing_localization_atPrime_of_comap_eq_maximalIdeal
     [IsRegularLocalRing R] (p : Ideal R[X]) [p.IsPrime] (max : p.comap C = maximalIdeal R) :
@@ -55,7 +56,7 @@ lemma Polynomial.isRegularLocalRing_localization_atPrime_of_comap_eq_maximalIdea
     exact (Submodule.spanFinrank_span_le_ncard_of_finite (fg.image _)).trans (Set.ncard_image_le fg)
   · have lt : q < p := lt_of_le_of_ne qle (Ne.symm eq)
     have : (comap C p).IsMaximal := by simpa [max] using maximalIdeal.isMaximal R
-    obtain ⟨y, _, hy⟩ := Polynomial.exists_monic_span_sup_map_eq R p this (by simpa [max])
+    obtain ⟨y, -, hy⟩ := Polynomial.exists_monic_span_sup_map_eq R p this (by simpa [max])
     have peq : p = Ideal.span (((algebraMap R R[X]) '' (maximalIdeal R).generators) ∪ {y}) := by
       simp only [Ideal.span_union, ← Ideal.map_span, algebraMap_eq]
       nth_rw 1 [hy, max, ← (maximalIdeal R).span_generators]

@@ -17,7 +17,8 @@ of another function, then the space is a probability space.
 
 public section
 
-open Filter ProbabilityTheory
+open Filter
+open scoped ProbabilityTheory
 
 open scoped ENNReal NNReal Topology
 

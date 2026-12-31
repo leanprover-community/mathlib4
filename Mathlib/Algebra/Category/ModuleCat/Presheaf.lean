@@ -30,7 +30,7 @@ of scalars of `M.obj Y` via `R.map f`.
 
 universe v v₁ u₁ u
 
-open CategoryTheory LinearMap Opposite
+open CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -58,7 +58,7 @@ namespace PresheafOfModules
 attribute [simp] map_id map_comp
 attribute [reassoc] map_comp
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/12564
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/12564`
 This is required for `Algebra.Category.ModuleCat.Differentials.Presheaf` -/
 instance {R : Cᵒᵖ ⥤ CommRingCat.{u}} (X : Cᵒᵖ) (M : PresheafOfModules.{v} (R ⋙ forget₂ _ _)) :
     Module (R.obj X) (M.obj X) := (M.obj X).isModule
@@ -262,12 +262,12 @@ instance : Sub (M₁ ⟶ M₂) where
 @[simp] lemma sub_app (f g : M₁ ⟶ M₂) (X : Cᵒᵖ) : (f - g).app X = f.app X - g.app X := rfl
 
 instance : AddCommGroup (M₁ ⟶ M₂) where
-  add_assoc := by intros; ext1; simp only [add_app, add_assoc]
-  zero_add := by intros; ext1; simp only [add_app, zero_app, zero_add]
-  neg_add_cancel := by intros; ext1; simp only [add_app, neg_app, neg_add_cancel, zero_app]
-  add_zero := by intros; ext1; simp only [add_app, zero_app, add_zero]
+  add_assoc := by intros; ext1; simp [add_assoc]
+  zero_add := by intros; ext1; simp
+  neg_add_cancel := by intros; ext1; simp
+  add_zero := by intros; ext1; simp
   add_comm := by intros; ext1; simp only [add_app]; apply add_comm
-  sub_eq_add_neg := by intros; ext1; simp only [add_app, sub_app, neg_app, sub_eq_add_neg]
+  sub_eq_add_neg := by intros; ext1; simp [sub_eq_add_neg]
   nsmul := nsmulRec
   zsmul := zsmulRec
 
@@ -286,7 +286,7 @@ variable (R)
 /-- Evaluation on an object `X` gives a functor
 `PresheafOfModules R ⥤ ModuleCat (R.obj X)`. -/
 @[simps]
-def evaluation (X : Cᵒᵖ) : PresheafOfModules.{v} R ⥤ ModuleCat (R.obj X) where
+def evaluation (X : Cᵒᵖ) : PresheafOfModules.{v} R ⥤ ModuleCat.{v} (R.obj X) where
   obj M := M.obj X
   map f := f.app X
 
@@ -393,7 +393,7 @@ section
 variable (M : PresheafOfModules.{v} R)
 
 /-- Auxiliary definition for `forgetToPresheafModuleCatObj`. -/
-noncomputable abbrev forgetToPresheafModuleCatObjObj (Y : Cᵒᵖ) : ModuleCat (R.obj X) :=
+noncomputable abbrev forgetToPresheafModuleCatObjObj (Y : Cᵒᵖ) : ModuleCat.{v} (R.obj X) :=
   (ModuleCat.restrictScalars (R.map (hX.to Y)).hom).obj (M.obj Y)
 
 -- This should not be a `simp` lemma because `M.obj Y` is missing the `Module (R.obj X)` instance,
@@ -432,7 +432,7 @@ morphism level `(f : M ⟶ N) ↦ (c ↦ f(c))`.
 @[simps]
 noncomputable def forgetToPresheafModuleCatObj
     (X : Cᵒᵖ) (hX : Limits.IsInitial X) (M : PresheafOfModules.{v} R) :
-    Cᵒᵖ ⥤ ModuleCat (R.obj X) where
+    Cᵒᵖ ⥤ ModuleCat.{v} (R.obj X) where
   obj Y := forgetToPresheafModuleCatObjObj X hX M Y
   map f := forgetToPresheafModuleCatObjMap X hX M f
 
@@ -470,7 +470,7 @@ morphism level `(f : M ⟶ N) ↦ (c ↦ f(c))`.
 -/
 @[simps]
 noncomputable def forgetToPresheafModuleCat (X : Cᵒᵖ) (hX : Limits.IsInitial X) :
-    PresheafOfModules.{v} R ⥤ Cᵒᵖ ⥤ ModuleCat (R.obj X) where
+    PresheafOfModules.{v} R ⥤ Cᵒᵖ ⥤ ModuleCat.{v} (R.obj X) where
   obj M := forgetToPresheafModuleCatObj X hX M
   map f := forgetToPresheafModuleCatMap X hX f
 

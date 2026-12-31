@@ -198,7 +198,7 @@ theorem comap_surjective (f : V ↪ W) : Function.Surjective (SimpleGraph.comap 
 
 variable {G G'} in
 theorem map_le_of_le_comap {f : V → W} (h : G ≤ G'.comap f) : G.map f ≤ G' := by
-  rintro _ _ ⟨_, u, v, ha, rfl, rfl⟩
+  rintro - - ⟨-, u, v, ha, rfl, rfl⟩
   exact h ha
 
 variable {G G'} in
@@ -253,6 +253,10 @@ lemma le_comap_of_subsingleton (f : V → W) [Subsingleton V] : G ≤ G'.comap f
 
 lemma map_le_of_subsingleton (f : V ↪ W) [Subsingleton V] : G.map f ≤ G' := by
   rw [map_le_iff_le_comap]; apply le_comap_of_subsingleton
+
+instance [Fintype V] : Fintype (SimpleGraph V) :=
+  Fintype.truncFinBijection V |>.recOnSubsingleton
+    fun ⟨_, hf⟩ ↦ fintypeOfDecidableEq.ofBijective _ <| map_bijective hf
 
 /-- Given a family of vertex types indexed by `ι`, pulling back from `⊤ : SimpleGraph ι`
 yields the complete multipartite graph on the family.
@@ -370,7 +374,7 @@ variable {G} in
 theorem le_spanningCoe_top_coe {s : Set V} :
     G ≤ (⊤ : SimpleGraph s).spanningCoe ↔ G.support ⊆ s := by
   refine ⟨fun h v hv ↦ ?_, fun h u v hadj ↦ ?_⟩
-  · obtain ⟨_, hne, u, v, hadj, rfl, rfl⟩ := support_mono h hv
+  · obtain ⟨-, hne, u, v, hadj, rfl, rfl⟩ := support_mono h hv
     exact u.prop
   · simp [hadj.ne, h hadj.mem_support_left, h hadj.mem_support_right]
 
@@ -378,7 +382,7 @@ variable {G} in
 @[simp]
 theorem spanningCoe_induce_eq_self {s : Set V} : (G.induce s).spanningCoe = G ↔ G.support ⊆ s := by
   refine ⟨fun h v hv ↦ ?_, fun h ↦ le_antisymm (G.spanningCoe_induce_le s) fun u v hadj ↦ ?_⟩
-  · obtain ⟨_, hne, u, v, hadj, rfl, rfl⟩ := support_mono h.ge hv
+  · obtain ⟨-, hne, u, v, hadj, rfl, rfl⟩ := support_mono h.ge hv
     exact u.prop
   · exact ⟨hadj.ne, ⟨u, h hadj.left_mem_support⟩, ⟨v, h hadj.right_mem_support⟩, hadj, rfl, rfl⟩
 

@@ -27,7 +27,7 @@ independence, stochastic processes
 
 public section
 
-open MeasureTheory MeasurableSpace Set
+open MeasureTheory MeasurableSpace
 
 namespace ProbabilityTheory
 

@@ -20,8 +20,6 @@ cycles.
 
 @[expose] public section
 
-open scoped NNRat
-
 namespace NNRat
 variable {α : Type*}
 

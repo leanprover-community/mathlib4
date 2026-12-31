@@ -31,7 +31,8 @@ coalgebra structure.
 
 public noncomputable section
 
-open TensorProduct Bialgebra Coalgebra Function WithConv
+open Bialgebra Coalgebra WithConv
+open scoped TensorProduct
 
 variable {R S A B G H I M N O : Type*}
 
@@ -452,7 +453,7 @@ end AddMonoidAlgebra
 
 namespace LaurentPolynomial
 
-open AddMonoidAlgebra
+open scoped AddMonoidAlgebra
 
 variable {R : Type*} [CommSemiring R] {A : Type*} [Semiring A] [Bialgebra R A]
 

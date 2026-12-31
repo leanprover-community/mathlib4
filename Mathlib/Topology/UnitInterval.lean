@@ -45,8 +45,8 @@ theorem one_mem : (1 : ℝ) ∈ I :=
 theorem mul_mem {x y : ℝ} (hx : x ∈ I) (hy : y ∈ I) : x * y ∈ I :=
   ⟨mul_nonneg hx.1 hy.1, (mul_le_of_le_one_left hy.1 hx.2).trans hy.2⟩
 
-theorem div_mem {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x ≤ y) : x / y ∈ I :=
-  ⟨div_nonneg hx hy, div_le_one_of_le₀ hxy hy⟩
+theorem div_mem {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : x / y ∈ I :=
+  ⟨div_nonneg hx (hx.trans hxy), div_le_one_of_le₀ hxy (hx.trans hxy)⟩
 
 theorem fract_mem (x : ℝ) : fract x ∈ I :=
   ⟨fract_nonneg _, (fract_lt_one _).le⟩
@@ -163,7 +163,7 @@ theorem symm_le_comm {i j : I} : σ i ≤ j ↔ σ j ≤ i := by
 
 @[simp]
 theorem symm_lt_symm {i j : I} : σ i < σ j ↔ j < i := by
-  simp only [symm, Subtype.mk_lt_mk, sub_lt_sub_iff_left, Subtype.coe_lt_coe]
+  simp [symm]
 
 theorem lt_symm_comm {i j : I} : i < σ j ↔ j < σ i := by
   rw [← symm_lt_symm, symm_symm]
@@ -584,7 +584,7 @@ end
 
 namespace unitInterval
 
-open NNReal
+open scoped NNReal
 
 /-- The coercion from `I` to `ℝ≥0`. -/
 def toNNReal : I → ℝ≥0 := fun i ↦ ⟨i.val, i.property.1⟩

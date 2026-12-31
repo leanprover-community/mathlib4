@@ -19,7 +19,7 @@ public meta section
 
 namespace Mathlib.Tactic.Order
 
-open Lean Expr Meta
+open Lean Meta
 
 /-- An edge in a graph. In the `order` tactic, the `proof` field stores the of
 `atoms[src] ≤ atoms[dst]`. -/

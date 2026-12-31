@@ -23,7 +23,7 @@ public section
 
 universe v u w u' v'
 
-open CategoryTheory Sheaf Opposite Limits Condensed ConcreteCategory
+open CategoryTheory Sheaf Opposite Limits ConcreteCategory
 
 namespace Condensed
 

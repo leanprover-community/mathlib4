@@ -38,7 +38,7 @@ covariance, Hilbert space, bilinear form
 
 @[expose] public section
 
-open MeasureTheory InnerProductSpace NormedSpace WithLp EuclideanSpace
+open MeasureTheory InnerProductSpace WithLp EuclideanSpace
 open scoped RealInnerProductSpace
 
 namespace ProbabilityTheory

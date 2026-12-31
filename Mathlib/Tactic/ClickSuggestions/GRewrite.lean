@@ -17,7 +17,7 @@ public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
 
-open Lean Meta Mathlib.Tactic ProofWidgets
+open Lean Meta
 
 /-- A relation for a `grw` lemma. -/
 structure GrwRel where

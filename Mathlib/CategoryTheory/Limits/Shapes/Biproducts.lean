@@ -32,7 +32,7 @@ a binary biproduct. We introduce `⨁ f` for the indexed biproduct.
 
 ## Implementation notes
 
-Prior to https://github.com/leanprover-community/mathlib3/pull/14046,
+Prior to {url}`https://github.com/leanprover-community/mathlib3/pull/14046`,
 `HasFiniteBiproducts` required a `DecidableEq` instance on the indexing type.
 As this had no pay-off (everything about limits is non-constructive in mathlib),
 and occasional cost
@@ -45,8 +45,6 @@ we made everything classical.
 noncomputable section
 
 universe w w' v u
-
-open CategoryTheory
 
 namespace CategoryTheory.Limits
 
@@ -922,7 +920,7 @@ def cokernelCoforkBiproductFromSubtype (p : K → Prop) :
         simp only [Category.assoc, Pi.compl_apply, biproduct.ι_fromSubtype_assoc,
           biproduct.ι_toSubtype_assoc, comp_zero, zero_comp]
         rw [dite_eq_right]
-        · simp only [zero_comp]
+        · simp
         · exact not_not.mpr k.property)
   isColimit :=
     CokernelCofork.IsColimit.ofπ _ _ (fun {_} g _ => biproduct.fromSubtype f pᶜ ≫ g)
