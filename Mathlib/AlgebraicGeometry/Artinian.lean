@@ -36,8 +36,6 @@ public section
 
 noncomputable section
 
-open CategoryTheory
-
 universe u
 
 namespace AlgebraicGeometry

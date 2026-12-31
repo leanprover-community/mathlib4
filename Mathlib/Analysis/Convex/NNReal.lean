@@ -20,7 +20,6 @@ Expand as needed.
 public section
 
 open Set
-open scoped NNReal
 
 namespace NNReal
 

@@ -35,8 +35,8 @@ Because several properties often rely on the fact that the limit exists, we also
 
 public section
 
-open MeasureTheory Filter
-open scoped Topology ENNReal NNReal
+open Filter
+open scoped Topology ENNReal
 
 namespace MeasureTheory.Filtration
 
@@ -130,11 +130,15 @@ lemma HasLimitProcess.mul [Mul E] [ContinuousMul E] (hX : HasLimitProcess X 𝓕
     HasLimitProcess (X * Y) 𝓕 P :=
   hX.comp₂ hY continuous_mul
 
-@[to_additive sub]
-lemma HasLimitProcess.div' [Div E] [ContinuousDiv E] (hX : HasLimitProcess X 𝓕 P)
+@[to_additive]
+lemma HasLimitProcess.div [Div E] [ContinuousDiv E] (hX : HasLimitProcess X 𝓕 P)
     (hY : HasLimitProcess Y 𝓕 P) :
     HasLimitProcess (X / Y) 𝓕 P :=
   hX.comp₂ hY continuous_div'
+
+@[deprecated (since := "2026-11-23"),
+  to_additive existing _root_.MeasureTheory.Filtration.HasLimitProcess.sub]
+alias HasLimitProcess.div' := MeasureTheory.Filtration.HasLimitProcess.div
 
 lemma HasLimitProcess.prodMk (hX : HasLimitProcess X 𝓕 P) (hZ : HasLimitProcess Z 𝓕 P) :
     HasLimitProcess (fun t ω ↦ (X t ω, Z t ω)) 𝓕 P :=
@@ -237,7 +241,7 @@ lemma HasLimitProcess.limitProcess_comp₂ [Zero E] [T2Space G] {f : E → F →
   filter_upwards [hX.ae_tendsto_limitProcess, hY.ae_tendsto_limitProcess] with
     ω h1 h2 using (hf.tendsto _).comp (h1.prodMk_nhds h2)
 
-variable [T2Space E] [T2Space F]
+variable [T2Space E]
 
 @[to_fun limitProcess_fun_vadd]
 lemma HasLimitProcess.limitProcess_vadd [Zero E] {G : Type*} [VAdd G E]
@@ -280,12 +284,16 @@ lemma limitProcess_mul [Zero E] [Mul E] [ContinuousMul E]
   hX.limitProcess_comp₂ continuous_mul hY
 
 @[to_fun limitProcess_fun_div']
-lemma limitProcess_div' [Zero E] [Div E] [ContinuousDiv E]
+lemma limitProcess_div [Zero E] [Div E] [ContinuousDiv E]
     (hX : HasLimitProcess X 𝓕 P) (hY : HasLimitProcess Y 𝓕 P) :
     𝓕.limitProcess (X / Y) P =ᵐ[P] 𝓕.limitProcess X P / 𝓕.limitProcess Y P :=
   hX.limitProcess_comp₂ continuous_div' hY
 
-attribute [to_additive limitProcess_sub] limitProcess_div'
+attribute [to_additive] limitProcess_div
+
+@[deprecated (since := "2026-11-23"),
+  to_additive existing _root_.MeasureTheory.Filtration.limitProcess_sub]
+alias limitProcess_div' := MeasureTheory.Filtration.limitProcess_div
 attribute [to_additive limitProcess_fun_sub] limitProcess_fun_div'
 
 lemma limitProcess_prodMk [Zero E] (hX : HasLimitProcess X 𝓕 P) (hY : HasLimitProcess Y 𝓕 P) :

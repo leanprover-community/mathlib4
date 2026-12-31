@@ -39,11 +39,12 @@ universe u u' v v' u₁' w w'
 variable {R : Type u} {S : Type u'} {M : Type v} {M' : Type v'} {M₁ : Type v}
 variable {ι : Type w} {η : Type u₁'} {φ : η → Type*}
 
-open Cardinal DirectSum Function Module Set Submodule
+open Cardinal Module Set Submodule
+open scoped DirectSum
 
 section Quotient
 
-variable [Ring R] [CommRing S] [AddCommGroup M] [AddCommGroup M'] [AddCommGroup M₁]
+variable [Ring R] [AddCommGroup M]
 variable [Module R M]
 
 theorem LinearIndependent.sumElim_of_quotient
@@ -129,7 +130,7 @@ theorem rank_add_rank_le_rank_prod [Nontrivial R] :
   conv_lhs => simp only [Module.rank_def]
   rw [Cardinal.ciSup_add_ciSup _ bddAbove_of_small _ bddAbove_of_small]
   exact ciSup_le fun ⟨s, hs⟩ ↦ ciSup_le fun ⟨t, ht⟩ ↦
-    (linearIndependent_inl_union_inr' hs ht).cardinal_le_rank
+    (linearIndependent_inl_union_inr hs ht).cardinal_le_rank
 
 theorem lift_rank_add_lift_rank_le_rank_prod [Nontrivial R] :
     lift.{v'} (Module.rank R M) + lift.{v} (Module.rank R M') ≤ Module.rank R (M × M') := by
@@ -164,8 +165,8 @@ end Prod
 
 section Finsupp
 
-variable (R M M')
-variable [StrongRankCondition R] [Module.Free R M] [Module R M'] [Module.Free R M']
+variable (R M)
+variable [StrongRankCondition R] [Module.Free R M]
 
 open Module.Free
 
@@ -338,14 +339,12 @@ end Pi
 
 section TensorProduct
 
-open TensorProduct
+open scoped TensorProduct
 
 variable [StrongRankCondition R] [StrongRankCondition S]
 variable [Module S M] [Module S M'] [Module.Free S M']
 variable [Module S M₁] [Module.Free S M₁]
 variable [Algebra S R] [IsScalarTower S R M] [Module.Free R M]
-
-open Module.Free
 
 /-- The `S`-rank of `M ⊗[R] M'` is `(Module.rank S M).lift * (Module.rank R M').lift`. -/
 @[simp]
@@ -376,8 +375,6 @@ end TensorProduct
 section SubmoduleRank
 
 section
-
-open Module
 
 namespace Submodule
 
@@ -428,8 +425,6 @@ theorem rank_span_finset_le (s : Finset M) : Module.rank R (span R (s : Set M)) 
 
 theorem rank_span_of_finset (s : Finset M) : Module.rank R (span R (s : Set M)) < ℵ₀ :=
   (rank_span_finset_le s).trans_lt natCast_lt_aleph0
-
-open Submodule Module
 
 variable (R) in
 /-- The rank of a set of vectors as a natural number. -/
@@ -518,8 +513,6 @@ end Span
 
 section SubalgebraRank
 
-open Module
-
 section Semiring
 
 variable {F E : Type*} [CommSemiring F] [Semiring E] [Algebra F E]
@@ -559,7 +552,6 @@ variable [StrongRankCondition F] [IsTorsionFree F E] [Nontrivial E]
 theorem Subalgebra.rank_bot : Module.rank F (⊥ : Subalgebra F E) = 1 :=
   (Subalgebra.toSubmoduleEquiv (⊥ : Subalgebra F E)).symm.rank_eq.trans <| by
     rw [Algebra.toSubmodule_bot, one_eq_span, rank_span_set, mk_singleton _]
-    have := Module.nontrivial F E
     exact .singleton one_ne_zero
 
 @[simp]

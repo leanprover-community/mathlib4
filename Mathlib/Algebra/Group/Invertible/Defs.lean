@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 
-set_option doc.verso.module false
-
 /-!
 # Invertible elements
 
@@ -41,7 +39,7 @@ same context.  This file plays it safe and uses `def` rather than `instance` for
 users can choose which instances to use at the point of use.
 
 For example, here's how you can use an `Invertible 1` instance:
-```lean
+```code lean
 variable {α : Type*} [Monoid α]
 
 def something_that_needs_inverses (x : α) [Invertible x] := sorry
@@ -69,7 +67,7 @@ their name.
 We modify this file according to the above pattern only as needed; therefore, most `@[simp]` lemmas
 here are not part of such a duplicate pair. This is not (yet) intended as a permanent solution.
 
-See Zulip: [https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Invertible.201.20simps/near/320558233]
+See Zulip: {url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Invertible.201.20simps/near/320558233`
 
 ## Tags
 

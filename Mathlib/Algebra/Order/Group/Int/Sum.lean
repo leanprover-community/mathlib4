@@ -6,6 +6,7 @@ Authors: Jeremy Tan
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Group.Int
 public import Mathlib.Data.Int.Interval
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise

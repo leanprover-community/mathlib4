@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 public section
 
-open Set Fin Filter
+open Set Filter
 
 open scoped NNReal Topology
 
@@ -98,7 +98,7 @@ theorem HasFTaylorSeriesUpToOn.exists_lipschitzOnWith_of_nnNorm_lt
     (hf.hasFDerivWithinAt one_ne_zero (subset_insert x s hy)).mono (subset_insert x s)
   have hcont : ContinuousWithinAt f' s x :=
     (continuousMultilinearCurryFin1 ℝ E F).continuousAt.comp_continuousWithinAt
-      ((hf.cont _ le_rfl _ (mem_insert _ _)).mono (subset_insert x s))
+      ((hf.cont _ le_rfl _ (mem_insert_self _ _)).mono (subset_insert x s))
   replace hK : ‖f' x‖₊ < K := by simpa only [f', LinearIsometryEquiv.nnNorm_map]
   exact
     hs.exists_nhdsWithin_lipschitzOnWith_of_hasFDerivWithinAt_of_nnNorm_lt

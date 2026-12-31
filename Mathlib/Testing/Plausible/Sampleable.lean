@@ -11,10 +11,6 @@ public meta import Plausible.Sampleable
 public import Mathlib.Data.Int.Order.Basic
 public import Plausible.Sampleable
 
-import Plausible.Arbitrary
-import Plausible.Gen
-import Plausible.Random
-
 /-!
 # `Plausible`: `Shrinkable` and `SampleableExt` instances
 
@@ -26,7 +22,7 @@ public section
 
 namespace Plausible
 
-open Random Gen
+open Gen
 
 section Shrinkers
 
@@ -40,8 +36,6 @@ meta instance PNat.shrinkable : Shrinkable PNat where
 end Shrinkers
 
 section Samplers
-
-open SampleableExt
 
 meta instance Rat.Arbitrary : Arbitrary Rat where
   arbitrary := do

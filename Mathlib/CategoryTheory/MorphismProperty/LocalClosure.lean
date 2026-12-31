@@ -19,7 +19,7 @@ weakest property containing `P` that is `K`-local on the source.
 
 universe w v u
 
-open CategoryTheory Limits MorphismProperty
+open CategoryTheory Limits
 
 variable {C : Type u} [Category.{v} C]
 
@@ -45,7 +45,7 @@ namespace sourceLocalClosure
 
 attribute [grind .] of
 
-variable {P Q : MorphismProperty C} {X Y : C}
+variable {P Q : MorphismProperty C}
 
 instance : (sourceLocalClosure K P).IsLocalAtSource K where
   precomp i hi f hf := .of_iso _ _ (Arrow.isoMk' _ _ (asIso i).symm (.refl _)) hf

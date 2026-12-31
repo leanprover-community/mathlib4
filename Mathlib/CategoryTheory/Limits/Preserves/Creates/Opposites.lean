@@ -21,8 +21,6 @@ universe w w' v₁ v₂ u₁ u₂
 
 noncomputable section
 
-open CategoryTheory
-
 namespace CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]

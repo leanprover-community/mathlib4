@@ -153,7 +153,7 @@ lemma π_comp_map : solution.π.comp relations.map = 0 := by aesop
 @[simp]
 lemma π_comp_map_apply (x : relations.R →₀ A) : solution.π (relations.map x) = 0 := by
   change solution.π.comp relations.map x = 0
-  rw [π_comp_map, LinearMap.zero_apply]
+  rw [π_comp_map, zero_apply]
 
 lemma range_π : LinearMap.range solution.π = Submodule.span A (Set.range solution.var) :=
   Finsupp.range_linearCombination _
@@ -161,7 +161,7 @@ lemma range_π : LinearMap.range solution.π = Submodule.span A (Set.range solut
 lemma span_relation_le_ker_π :
     Submodule.span A (Set.range relations.relation) ≤ LinearMap.ker solution.π := by
   rw [Submodule.span_le]
-  rintro _ ⟨r, rfl⟩
+  rintro - ⟨r, rfl⟩
   simp only [SetLike.mem_coe, LinearMap.mem_ker, π_relation]
 
 /-- Given `relations : Relations A` and `solution : relations.Solution M`, this is

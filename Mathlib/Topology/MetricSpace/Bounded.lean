@@ -24,7 +24,7 @@ This file contains one definition, and various results on boundedness in pseudo-
 * describing the cobounded filter, relating to the cocompact filter
 * `IsCompact.isBounded`: compact sets are bounded
 * `TotallyBounded.isBounded`: totally bounded sets are bounded
-* `isCompact_iff_isClosed_bounded`, the **Heine–Borel theorem**:
+* `isCompact_iff_isClosed_bounded`, the *Heine–Borel theorem*:
   in a proper space, a set is compact if and only if it is closed and bounded.
 * `cobounded_eq_cocompact`: in a proper space, cobounded and compact sets are the same
   diameter of a subset, and its relation to boundedness
@@ -43,7 +43,7 @@ open scoped ENNReal Uniformity Topology Pointwise
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {ι : Type*}
+variable {α : Type u} {β : Type v}
 
 section UniformSpace
 variable [UniformSpace α] [Preorder α] [CompactIccSpace α]
@@ -66,7 +66,7 @@ namespace Metric
 
 section Bounded
 
-variable {x : α} {s t : Set α} {r : ℝ}
+variable {x : α} {s : Set α} {r : ℝ}
 variable [PseudoMetricSpace α]
 
 /-- Closed balls are bounded -/
@@ -95,7 +95,7 @@ theorem isBounded_sphere : IsBounded (sphere x r) :=
 
 /-- Given a point, a bounded subset is included in some ball around this point -/
 theorem isBounded_iff_subset_closedBall (c : α) : IsBounded s ↔ ∃ r, s ⊆ closedBall c r :=
-  ⟨fun h ↦ (isBounded_iff.1 (h.insert c)).imp fun _r hr _x hx ↦ hr (.inr hx) (mem_insert _ _),
+  ⟨fun h ↦ (isBounded_iff.1 (h.insert c)).imp fun _r hr _x hx ↦ hr (.inr hx) (mem_insert_self _ _),
     fun ⟨_r, hr⟩ ↦ isBounded_closedBall.subset hr⟩
 
 theorem _root_.Bornology.IsBounded.subset_closedBall (h : IsBounded s) (c : α) :
@@ -321,7 +321,7 @@ theorem exists_isOpen_isBounded_image_of_isCompact_of_continuousOn [TopologicalS
   exists_isOpen_isBounded_image_of_isCompact_of_forall_continuousAt hk fun _x hx =>
     hf.continuousAt (hs.mem_nhds (hks hx))
 
-/-- The **Heine–Borel theorem**: In a proper space, a closed bounded set is compact. -/
+/-- The *Heine–Borel theorem*: In a proper space, a closed bounded set is compact. -/
 theorem isCompact_of_isClosed_isBounded [ProperSpace α] (hc : IsClosed s) (hb : IsBounded s) :
     IsCompact s := by
   rcases eq_empty_or_nonempty s with (rfl | ⟨x, -⟩)
@@ -329,12 +329,12 @@ theorem isCompact_of_isClosed_isBounded [ProperSpace α] (hc : IsClosed s) (hb :
   · rcases hb.subset_closedBall x with ⟨r, hr⟩
     exact (isCompact_closedBall x r).of_isClosed_subset hc hr
 
-/-- The **Heine–Borel theorem**: In a proper space, the closure of a bounded set is compact. -/
+/-- The *Heine–Borel theorem*: In a proper space, the closure of a bounded set is compact. -/
 theorem _root_.Bornology.IsBounded.isCompact_closure [ProperSpace α] (h : IsBounded s) :
     IsCompact (closure s) :=
   isCompact_of_isClosed_isBounded isClosed_closure h.closure
 
-/-- The **Heine–Borel theorem**:
+/-- The *Heine–Borel theorem*:
 In a proper metric space, a set is compact if and only if it is closed and bounded. -/
 @[wikidata Q253214]
 theorem isCompact_iff_isClosed_bounded {X : Type*} {s : Set X} [MetricSpace X] [ProperSpace X] :
@@ -416,23 +416,26 @@ noncomputable def diam (s : Set α) : ℝ :=
   ENNReal.toReal (ediam s)
 
 /-- The diameter of a set is always nonnegative -/
+@[grind! .]
 theorem diam_nonneg : 0 ≤ diam s :=
   ENNReal.toReal_nonneg
 
 theorem diam_subsingleton (hs : s.Subsingleton) : diam s = 0 := by
   simp [diam, ediam_subsingleton hs]
 
+grind_pattern diam_subsingleton => s.Subsingleton, diam s
+
 /-- The empty set has zero diameter -/
-@[simp]
+@[simp, grind =]
 theorem diam_empty : diam (∅ : Set α) = 0 :=
   diam_subsingleton subsingleton_empty
 
 /-- A singleton has zero diameter -/
-@[simp]
+@[simp, grind =]
 theorem diam_singleton : diam ({x} : Set α) = 0 :=
   diam_subsingleton subsingleton_singleton
 
-@[to_additive (attr := simp)]
+@[to_additive (attr := simp, grind =)]
 theorem diam_one [One α] : diam (1 : Set α) = 0 :=
   diam_singleton
 
@@ -600,7 +603,7 @@ end Metric
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: the diameter of a set is always nonnegative. -/
 @[positivity Metric.diam _]
@@ -653,7 +656,7 @@ namespace Continuous
 variable {X Y : Type*} [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X]
   [PseudoMetricSpace Y] [ProperSpace Y]
 
-/-- A version of the **Extreme Value Theorem**: if the set where a continuous function `f`
+/-- A version of the *Extreme Value Theorem*: if the set where a continuous function `f`
 into a linearly ordered space takes values `≤ f x₀` is bounded for some `x₀`,
 then `f` has a global minimum (under suitable topological assumptions).
 
@@ -669,7 +672,7 @@ theorem exists_forall_le_of_isBounded {f : Y → X} (hf : Continuous f) (x₀ : 
     exact Metric.isCompact_of_isClosed_isBounded (isClosed_le (by fun_prop) (by fun_prop)) h
   filter_upwards [hU] with x hx using hx.le
 
-/-- A version of the **Extreme Value Theorem**: if the set where a continuous function `f`
+/-- A version of the *Extreme Value Theorem*: if the set where a continuous function `f`
 into a linearly ordered space takes values `≥ f x₀` is bounded for some `x₀`,
 then `f` has a global maximum (under suitable topological assumptions).
 

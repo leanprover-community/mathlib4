@@ -15,10 +15,10 @@ This file contains basic results about locally compact spaces.
 
 public section
 
-open Set Filter Topology TopologicalSpace
+open Set Filter Topology
 
 variable {X : Type*} {Y : Type*} {ι : Type*}
-variable [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
+variable [TopologicalSpace X] [TopologicalSpace Y]
 
 instance [WeaklyLocallyCompactSpace X] [WeaklyLocallyCompactSpace Y] :
     WeaklyLocallyCompactSpace (X × Y) where

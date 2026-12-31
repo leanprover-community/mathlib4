@@ -29,7 +29,7 @@ public section
 namespace SimpleGraph
 namespace Walk
 
-variable {V V' : Type*} {G : SimpleGraph V} {G' : SimpleGraph V'} {u v w a b : V} {p : G.Walk u v}
+variable {V V' : Type*} {G : SimpleGraph V} {G' : SimpleGraph V'} {u v a b : V} {p : G.Walk u v}
 
 /-- A chord of a walk `p` is an edge of `G` between two vertices of `p` which is not one
 of the edges of `p`. -/
@@ -84,7 +84,7 @@ protected theorem IsChordless.map (f : G ↪g G') (hp : p.IsChordless) :
   refine Sym2.ind fun a b he ↦ ?_
   have ⟨_, _, ha, hb⟩ := he
   rw [support_map, List.mem_map] at ha hb
-  rcases ha, hb with ⟨⟨a, _, rfl⟩, ⟨b, _, rfl⟩⟩
+  rcases ha, hb with ⟨⟨a, -, rfl⟩, ⟨b, -, rfl⟩⟩
   exact hp <| isChord_map_iff.mp he
 
 protected theorem IsChordless.of_map {f : Copy G G'} (hp : (p.map f.toHom).IsChordless) :

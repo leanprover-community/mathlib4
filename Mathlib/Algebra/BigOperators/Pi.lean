@@ -11,7 +11,6 @@ public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Ring.Pi
 
-import Mathlib.Algebra.Group.IsApply
 import Mathlib.Data.Fintype.Basic
 
 /-!
@@ -25,7 +24,7 @@ of monoids and groups.
 
 open scoped Finset
 
-variable {ι κ M N R α : Type*}
+variable {ι κ M N R : Type*}
 
 namespace Pi
 

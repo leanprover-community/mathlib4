@@ -30,7 +30,7 @@ the set family made of its `r`-sets.
 
 @[expose] public section
 
-open Finset Nat
+open Finset
 
 variable {α : Type*} {ι : Sort*} {κ : ι → Sort*}
 

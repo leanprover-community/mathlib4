@@ -22,7 +22,7 @@ This file defines the double factorial,
 
 @[expose] public section
 
-open Nat
+open scoped Nat
 
 namespace Nat
 
@@ -81,7 +81,7 @@ theorem doubleFactorial_eq_prod_odd :
 end Nat
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq
+open scoped Qq
 
 /-- Extension for `Nat.doubleFactorial`. -/
 @[positivity Nat.doubleFactorial _]

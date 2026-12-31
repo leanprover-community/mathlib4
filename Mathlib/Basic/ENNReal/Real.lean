@@ -19,24 +19,24 @@ This file provides a `positivity` extension for `ENNReal.ofReal`.
 
 ## Main statements
 
-  * `trichotomy (p : ℝ≥0∞) : p = 0 ∨ p = ∞ ∨ 0 < p.toReal`: often used for `WithLp` and `lp`
-  * `dichotomy (p : ℝ≥0∞) [Fact (1 ≤ p)] : p = ∞ ∨ 1 ≤ p.toReal`: often used for `WithLp` and `lp`
-  * `toNNReal_iInf` through `toReal_sSup`: these declarations allow for easy conversions between
-    indexed or set infima and suprema in `ℝ`, `ℝ≥0` and `ℝ≥0∞`. This is especially useful because
-    `ℝ≥0∞` is a complete lattice.
+* `trichotomy (p : ℝ≥0∞) : p = 0 ∨ p = ∞ ∨ 0 < p.toReal`: often used for `WithLp` and `lp`
+* `dichotomy (p : ℝ≥0∞) [Fact (1 ≤ p)] : p = ∞ ∨ 1 ≤ p.toReal`: often used for `WithLp` and `lp`
+* `toNNReal_iInf` through `toReal_sSup`: these declarations allow for easy conversions between
+  indexed or set infima and suprema in `ℝ`, `ℝ≥0` and `ℝ≥0∞`. This is especially useful because
+  `ℝ≥0∞` is a complete lattice.
 -/
 
 @[expose] public section
 
 assert_not_exists Finset
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 namespace ENNReal
 
 section Real
 
-variable {a b c : ℝ≥0∞} {r p q : ℝ≥0}
+variable {a b : ℝ≥0∞} {p : ℝ≥0}
 
 theorem toReal_add (ha : a ≠ ∞) (hb : b ≠ ∞) : (a + b).toReal = a.toReal + b.toReal := by
   lift a to ℝ≥0 using ha
@@ -390,7 +390,7 @@ end ENNReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `ENNReal.ofReal`. -/
 @[positivity ENNReal.ofReal _]

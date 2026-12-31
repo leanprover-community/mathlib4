@@ -17,7 +17,7 @@ import Mathlib.Topology.Algebra.Group.Compact
 
 @[expose] public section
 
-open Function Topology
+open Topology
 open scoped Pointwise
 
 variable (A B C E : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup E]
@@ -67,7 +67,7 @@ theorem isClosedEmbedding_toContinuousMap [ContinuousMul B] [T2Space B] :
     exact isClosed_eq (continuous_eval_const (x * y)) <|
       .mul (continuous_eval_const x) (continuous_eval_const y)
 
-variable {A B C D E}
+variable {A B C E}
 
 @[to_additive]
 instance [T2Space B] : T2Space (ContinuousMonoidHom A B) :=
@@ -91,7 +91,7 @@ theorem continuous_of_continuous_uncurry {A : Type*} [TopologicalSpace A]
 theorem continuous_comp [LocallyCompactSpace B] :
     Continuous fun f : ContinuousMonoidHom A B × ContinuousMonoidHom B C => f.2.comp f.1 :=
   (isInducing_toContinuousMap A C).continuous_iff.2 <|
-    ContinuousMap.continuous_comp'.comp
+    ContinuousMap.continuous_comp.comp
       ((isInducing_toContinuousMap A B).prodMap (isInducing_toContinuousMap B C)).continuous
 
 @[to_additive]

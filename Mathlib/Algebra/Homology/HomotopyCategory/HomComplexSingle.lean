@@ -20,7 +20,7 @@ definitions for cochains and cocycles to a single complex.
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory Limits
 
 universe v u
 

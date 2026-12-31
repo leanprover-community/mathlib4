@@ -35,8 +35,6 @@ Hölder norm, Hoelder norm, Holder norm
 
 variable {X Y : Type*}
 
-open Set
-
 open NNReal ENNReal
 
 section PseudoEMetricSpace
@@ -198,7 +196,7 @@ section MetricSpace
 variable [MetricSpace X] [EMetricSpace Y]
 
 lemma eHolderNorm_eq_zero {r : ℝ≥0} {f : X → Y} :
-    eHolderNorm r f = 0 ↔ ∀ x₁ x₂, f x₁ = f x₂ := by
+    eHolderNorm r f = 0 ↔ Function.IsConst f := by
   constructor
   · intro h x₁ x₂
     rw [eHolderNorm, ← bot_eq_zero, iInf₂_eq_bot] at h
@@ -219,7 +217,7 @@ lemma MemHolder.holderWith {r : ℝ≥0} {f : X → Y} (hf : MemHolder r f) :
     HolderWith (nnHolderNorm r f) r f := by
   intro x₁ x₂
   by_cases hx : x₁ = x₂
-  · simp only [hx, edist_self, zero_le]
+  · simp [hx]
   rw [nnHolderNorm, eHolderNorm, coe_toNNReal]
   on_goal 2 => exact hf.eHolderNorm_lt_top.ne
   have h₁ : edist x₁ x₂ ^ (r : ℝ) ≠ 0 :=
@@ -251,7 +249,7 @@ lemma MemHolder.comp {r s : ℝ≥0} {Z : Type*} [MetricSpace Z] {f : Z → X} {
   (hg.holderWith.comp hf.holderWith).memHolder
 
 lemma MemHolder.nnHolderNorm_eq_zero {r : ℝ≥0} {f : X → Y} (hf : MemHolder r f) :
-    nnHolderNorm r f = 0 ↔ ∀ x₁ x₂, f x₁ = f x₂ := by
+    nnHolderNorm r f = 0 ↔ Function.IsConst f := by
   rw [← ENNReal.coe_eq_zero, hf.coe_nnHolderNorm_eq_eHolderNorm, eHolderNorm_eq_zero]
 
 end MetricSpace

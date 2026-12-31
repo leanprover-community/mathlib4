@@ -23,7 +23,7 @@ to check it on the underlying sheaf of types.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/0073
+* {url}`https://stacks.math.columbia.edu/tag/0073`
 -/
 
 public section

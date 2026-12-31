@@ -17,7 +17,8 @@ explicitly using the tensor product.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory Limits TensorProduct Opposite
+open CategoryTheory CartesianMonoidalCategory Limits
+open scoped MonoidalCategory TensorProduct
 open Algebra.TensorProduct
 open Algebra.TensorProduct (lid rid assoc comm)
 

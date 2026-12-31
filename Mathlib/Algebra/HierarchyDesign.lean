@@ -43,7 +43,7 @@ We also have `GroupWithZero`, as an exemplar of point 2.)
 Generally in mathlib we use the extension mechanism (so `CommRing` extends `Ring`)
 rather than mixins (e.g. with separate `Ring` and `CommMul` classes),
 in part because of the potential blow-up in term sizes described at
-https://www.ralfj.de/blog/2019/05/15/typeclasses-exponential-blowup.html
+{url}`https://www.ralfj.de/blog/2019/05/15/typeclasses-exponential-blowup.html`
 However there is tension here, as it results in considerable duplication in the API,
 particularly in the interaction with normed structures.
 
@@ -54,10 +54,9 @@ Instead it is intended as a developer's guide, for contributors wanting to exten
 
 (Ideally we would have both a tour guide to the existing hierarchy,
 and an account of the design choices.
-See https://arxiv.org/abs/1910.09336 for an overview of mathlib as a whole,
+See {url}`https://arxiv.org/abs/1910.09336` for an overview of mathlib as a whole,
 with some attention to the algebraic hierarchy and
-https://leanprover-community.github.io/mathlib-overview.html
-for a summary of what is in mathlib today.)
+{url}`https://mathlib.org/mathlib-overview.html` for a summary of what is in mathlib today.)
 
 ## Instances
 
@@ -286,7 +285,7 @@ etc.
 
 It is often the case that one may desire to work with a commutative subobject inside an
 ambient noncommutative type. In cases like `Subgroup.center` or `Subring.center`, the subobject is
-*always* commutative, and in these cases one should simply imbue those subobjects (coerced to
+_always_ commutative, and in these cases one should simply imbue those subobjects (coerced to
 `Type`) with the appropriate `Comm*` instance. However, in other cases, the commutativity of the
 subobject may be conditional on commutativity of some other object. For example,
 `Subgroup.closure s` is not always commutative, but it is when `s` is a commutative subset.

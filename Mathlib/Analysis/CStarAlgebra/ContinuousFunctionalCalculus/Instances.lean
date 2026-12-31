@@ -6,7 +6,6 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Restrict
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique
 public import Mathlib.Analysis.CStarAlgebra.Unitization
 public import Mathlib.Analysis.Complex.Spectrum
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
@@ -223,7 +222,7 @@ end Translate
 
 section RCLikeUnitization
 
-open ContinuousMapZero Unitization
+open ContinuousMapZero
 
 variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A]
 variable [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
@@ -608,7 +607,7 @@ end RealEqComplexNonUnital
 
 section NNRealEqReal
 
-open NNReal
+open scoped NNReal
 
 variable {A : Type*} [TopologicalSpace A] [Ring A] [PartialOrder A] [StarRing A]
   [StarOrderedRing A] [Algebra ℝ A] [IsSemitopologicalRing A] [T2Space A]
@@ -634,7 +633,7 @@ end NNRealEqReal
 
 section NNRealEqRealNonUnital
 
-open NNReal
+open scoped NNReal
 
 variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [PartialOrder A] [StarRing A]
   [StarOrderedRing A] [Module ℝ A] [IsSemitopologicalRing A] [IsScalarTower ℝ A A]

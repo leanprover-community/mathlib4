@@ -97,8 +97,6 @@ lemma summable_indicator_mod_iff {m : ℕ} [NeZero m] {f : ℕ → ℝ} (hf : An
       summable_indicator_mod_iff_summable_indicator_mod hf a H
   simp only [Finset.sum_apply]
 
-open ZMod
-
 /-- If `f` is a summable function on `ℕ`, and `0 < N`, then we may compute `∑' n : ℕ, f n` by
 summing each residue class mod `N` separately. -/
 lemma Nat.sumByResidueClasses {R : Type*} [AddCommGroup R] [UniformSpace R] [IsUniformAddGroup R]

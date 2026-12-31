@@ -22,7 +22,7 @@ In order to achieve this, we dualize the constructions from the file
 
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject Category
+open CategoryTheory Limits Category
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type*} [Category* C] [HasZeroMorphisms C]

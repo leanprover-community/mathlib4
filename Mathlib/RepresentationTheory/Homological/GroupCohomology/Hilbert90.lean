@@ -150,7 +150,7 @@ theorem exists_div_of_norm_eq_one (hg : ∀ x, x ∈ Subgroup.zpowers g) {x : L}
   have := Units.ext_iff.1 congr(toMul <| toAdditive $hy)
   simp only [sub_hom, hom_id,
     Representation.IntertwiningMap.sub_toLinearMap, Representation.IntertwiningMap.toLinearMap_id,
-    LinearMap.sub_apply, Representation.IntertwiningMap.coe_toLinearMap, applyAsHom_apply,
+    sub_apply, Representation.IntertwiningMap.coe_toLinearMap, applyAsHom_apply,
     LinearMap.id_coe, id_eq,
     toAdditive_symm_apply, toAdditive_apply, toMul_ofMul, IsUnit.unit_spec, xu] at this
   rw [← this, toMul_sub]
@@ -169,9 +169,6 @@ Then there exists `ε : B` such that `ε ≠ 0` and `η * g ε = ε`. -/
 lemma exists_mul_galRestrict_of_norm_eq_one (hg : ∀ x, x ∈ Subgroup.zpowers g) {η : B}
     (hη : Algebra.norm K (algebraMap B L η) = 1) :
     ∃ ε : B, ε ≠ 0 ∧ η * galRestrict A K L B g ε = ε := by
-  have : Module.IsTorsionFree A L := by
-    rw [Module.isTorsionFree_iff_algebraMap_injective, IsScalarTower.algebraMap_eq A K L]
-    exact (algebraMap K L).injective.comp (IsFractionRing.injective A K)
   have : IsLocalization (Algebra.algebraMapSubmonoid B A⁰) L :=
     IsIntegralClosure.isLocalization A K L B
   let η' : Lˣ := Units.mk0 (algebraMap B L η) (fun h ↦ by simp [h] at hη)

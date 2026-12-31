@@ -30,8 +30,6 @@ namespace FormalMultilinearSeries
 
 section Field
 
-open ContinuousMultilinearMap
-
 variable {𝕜 : Type*} (E : Type*) [Field 𝕜] [Ring E] [Algebra 𝕜 E] [TopologicalSpace E]
   [IsTopologicalRing E] {c : ℕ → 𝕜}
 
@@ -160,8 +158,6 @@ end Field
 
 section Seminormed
 
-open scoped Topology NNReal
-
 variable {𝕜 : Type*} (E : Type*) [NontriviallyNormedField 𝕜] [SeminormedRing E]
     [NormedAlgebra 𝕜 E] (c : ℕ → 𝕜) (n : ℕ)
 
@@ -186,7 +182,7 @@ open Filter ENNReal
 open scoped Topology NNReal
 
 variable {𝕜 : Type*} (E : Type*) [NontriviallyNormedField 𝕜] [NormedRing E]
-    [NormedAlgebra 𝕜 E] (c : ℕ → 𝕜) (n : ℕ)
+    [NormedAlgebra 𝕜 E] (c : ℕ → 𝕜)
 
 private theorem tendsto_succ_norm_div_norm {r r' : ℝ≥0} (hr' : r' ≠ 0)
     (hc : Tendsto (fun n ↦ ‖c n.succ‖ / ‖c n‖) atTop (𝓝 r)) :
