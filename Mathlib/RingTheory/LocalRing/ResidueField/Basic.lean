@@ -98,7 +98,7 @@ instance {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [Algebra R S] :
 
 instance {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [Algebra R S] :
     IsScalarTower R (ResidueField R) (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
-  .of_algebraMap_eq fun _ ↦ rfl
+  Ideal.Quotient.tower_quotient_map_quotient
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The map on residue fields induced by a local homomorphism between local rings -/
