@@ -14,9 +14,9 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 /-!
 # Analysis of stochastic matrices
 
-This file contains analytic consequences of `Matrix.rowStochastic` and `Matrix.colStochastic` from
-`Mathlib/LinearAlgebra/Matrix/Stochastic.lean`: operator-norm, spectral-radius and Gelfand-radius
-bounds. Norms are the `L∞` operator norm, from `Matrix.Norms.Operator`.
+This file contains analytic consequences of `Matrix.rowStochastic` and `Matrix.colStochastic`:
+operator-norm, spectral-radius and Gelfand-radius bounds. Norms are the `L∞` operator norm, from
+`Matrix.Norms.Operator`.
 
 ## Main statements
 
@@ -29,7 +29,7 @@ bounds. Norms are the `L∞` operator norm, from `Matrix.Norms.Operator`.
   `spectralRadius ℝ` only sees the real ones.
 -/
 
-@[expose] public section
+public section
 
 namespace Matrix
 
