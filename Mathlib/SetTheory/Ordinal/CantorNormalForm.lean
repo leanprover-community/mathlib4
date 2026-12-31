@@ -334,13 +334,13 @@ theorem cantorCoeff_one_left : cantorCoeff 1 = single 0 :=
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_one_left := cantorCoeff_one_left
 
-theorem coeff_of_lt {b o : Ordinal} (hb : o < b) : cantorCoeff b o = single 0 o := by
+theorem cantorCoeff_of_lt {b o : Ordinal} (hb : o < b) : cantorCoeff b o = single 0 o := by
   obtain rfl | ho := eq_or_ne o 0
   · simp
   · simp_rw [cantorCoeff, cantorNF_of_lt ho hb]
     exact singleton_lookupFinsupp ..
 
-theorem support_coeff_subset {b o e : Ordinal} (h : o < b ^ e) :
+theorem support_cantorCoeff_subset {b o e : Ordinal} (h : o < b ^ e) :
     ↑(cantorCoeff b o).support ⊆ Set.Iio e := by
   obtain rfl | hb := eq_zero_or_pos b
   · grw [zero_opow_le] at h
