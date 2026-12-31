@@ -34,7 +34,7 @@ section GNS
 
 section NonUnital
 
-variable[NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (f : A →ₚ[ℂ] ℂ)
+variable [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (f : A →ₚ[ℂ] ℂ)
 
 /--
 The continuous linear map from a C⋆-algebra `A` to the `PositiveLinearMap.preGNS` space induced by
