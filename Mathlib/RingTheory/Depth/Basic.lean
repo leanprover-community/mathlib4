@@ -495,41 +495,27 @@ lemma IsLocalRing.depth_quotient_ofList_smul_top_add_length_eq_depth [IsLocalRin
 
 section ring
 
-attribute [local instance] RingHomInvPair.of_ringEquiv in
-lemma IsLocalRing.depth_eq_of_ringEquiv {R R' : Type*} [CommRing R] [CommRing R']
-    [IsLocalRing R] [IsNoetherianRing R] [IsLocalRing R'] (e : R ≃+* R') :
-    IsLocalRing.depth (ModuleCat.of R R) = IsLocalRing.depth (ModuleCat.of R' R') := by
-  have := isNoetherianRing_of_ringEquiv R e
-  simp only [depth_eq_sSup_length_isRegular]
-  congr!
-  refine ⟨fun ⟨rs, reg, mem, len⟩ ↦ ?_, fun ⟨rs, reg, mem, len⟩ ↦ ?_⟩
-  · use rs.map e.toRingHom, (e.toSemilinearEquiv.isRegular_congr' rs).mp reg
-    simpa [len]
-  · use rs.map e.symm.toRingHom, (e.toSemilinearEquiv.symm.isRegular_congr' rs).mp reg
-    simpa [len]
-
 lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetherianRing R]
     {S : Type*} [CommRing S] [IsLocalRing S] [Algebra R S] [Small.{v} S]
     (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module S M]
     [IsScalarTower R S M] (surj : Function.Surjective (algebraMap R S)) :
     IsLocalRing.depth (ModuleCat.of R M) = IsLocalRing.depth (ModuleCat.of S M) := by
   rcases subsingleton_or_nontrivial M with _ | _
-  · exact (IsLocalRing.depth_eq_top_of_subsingleton _).trans
-      (IsLocalRing.depth_eq_top_of_subsingleton _).symm
+  · simp [depth_eq_top_of_subsingleton]
   have : IsNoetherianRing S := isNoetherianRing_of_surjective R S (algebraMap R S) surj
   have : Module.Finite S M := Module.Finite.of_restrictScalars_finite R S M
-  have loc_hom : IsLocalHom (algebraMap R S) := surj.isLocalHom _
-  simp only [depth_eq_sSup_length_isRegular]
-  congr! 3 with n
-  refine ⟨fun ⟨rs, reg, mem, len⟩ ↦ ?_, fun ⟨rs, reg, mem, len⟩ ↦ ?_⟩
-  · have mem' : ∀ r ∈ rs.map (algebraMap R S), r ∈ maximalIdeal S := by simpa using mem
-    exact ⟨_, .of_isWeaklyRegular_of_mem_maximalIdeal M mem'
-      ((isWeaklyRegular_map_algebraMap_iff S M rs).mpr reg.toIsWeaklyRegular), mem', by simpa⟩
-  · obtain ⟨rs, rfl⟩ := List.map_surjective_iff.mpr surj rs
-    have mem' : ∀ r ∈ rs, r ∈ maximalIdeal R := by simpa using mem
-    exact ⟨rs, .of_isWeaklyRegular_of_mem_maximalIdeal M mem'
-      ((isWeaklyRegular_map_algebraMap_iff S M rs).mp reg.toIsWeaklyRegular), mem',
-        by simpa using len⟩
+  have : IsLocalHom (algebraMap R S) := surj.isLocalHom _
+  simp [depth_eq_sSup_length_isRegular, (List.map_surjective_iff.mpr surj).exists,
+    isRegular_map_algebraMap_iff]
+
+lemma IsLocalRing.depth_eq_of_ringEquiv {R R' : Type*} [CommRing R] [CommRing R']
+    [IsLocalRing R] [IsNoetherianRing R] [IsLocalRing R'] (e : R ≃+* R') :
+    IsLocalRing.depth (ModuleCat.of R R) = IsLocalRing.depth (ModuleCat.of R' R') := by
+  algebraize [e.toRingHom]
+  have := Small.mk' e.toEquiv
+  have : Module.Finite R R' := .of_surjective (Algebra.linearMap R R') e.surjective
+  rw [← depth_eq_of_algebraMap_surjective (R := R) R' e.surjective]
+  exact depth_eq_of_linearEquiv (.ofBijective (Algebra.linearMap R R') e.bijective)
 
 omit [Small.{v, u} R] in
 lemma IsLocalRing.depth_quotient_span_singleton_add_one_eq_depth [IsLocalRing R]
