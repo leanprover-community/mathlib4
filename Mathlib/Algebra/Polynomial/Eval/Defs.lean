@@ -6,7 +6,6 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 module
 
 public import Mathlib.Algebra.Polynomial.Basic
-public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Evaluating a polynomial
@@ -350,7 +349,6 @@ theorem eval_finsetSum (s : Finset ι) (g : ι → R[X]) (x : R) :
   eval₂_finsetSum _ _ _ _
 
 /-- `IsRoot p x` implies `x` is a root of `p`. The evaluation of `p` at `x` is zero -/
-@[wikidata Q50698]
 def IsRoot (p : R[X]) (a : R) : Prop :=
   p.eval a = 0
 

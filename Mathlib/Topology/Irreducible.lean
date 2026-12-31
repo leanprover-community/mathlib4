@@ -5,7 +5,6 @@ Authors: Johannes Hölzl, Mario Carneiro, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.DiscreteSubset
 
 import Mathlib.Topology.WithTopology
@@ -100,7 +99,7 @@ theorem exists_preirreducible (s : Set X) (H : IsPreirreducible s) :
   ⟨m, hm.prop, hsm, fun _u hu hmu => (hm.eq_of_subset hu hmu).symm⟩
 
 /-- The set of irreducible components of a topological space. -/
-@[stacks 004V "(2)", wikidata Q6073574]
+@[stacks 004V "(2)"]
 def irreducibleComponents (X : Type*) [TopologicalSpace X] : Set (Set X) :=
   {s | Maximal IsIrreducible s}
 

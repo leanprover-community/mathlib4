@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Algebra.Star.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
-public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.Analysis.Matrix.Hermitian
 
@@ -59,7 +58,6 @@ namespace LinearMap
 
 /-- A linear operator `T` on a Hilbert space is *positive* if it is symmetric and
   `∀ x, 0 ≤ re ⟪T x, x⟫`. -/
-@[wikidata Q2627013]
 def IsPositive (T : E →ₗ[𝕜] E) : Prop :=
   IsSymmetric T ∧ ∀ x, 0 ≤ re ⟪T x, x⟫
 
