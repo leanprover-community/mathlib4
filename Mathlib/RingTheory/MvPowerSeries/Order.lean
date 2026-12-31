@@ -201,7 +201,7 @@ theorem le_weightedOrder {n : ℕ∞} (h : ∀ d : σ →₀ ℕ, weight w d < n
   cases n
   · rw [top_le_iff, weightedOrder_eq_top_iff]
     ext d; exact h d (ENat.natCast_lt_top _)
-  · apply nat_le_weightedOrder;
+  · apply nat_le_weightedOrder
     simpa only [ENat.some_eq_natCast, Nat.cast_lt] using h
 
 /-- The order of a formal power series is exactly `n` if and only if some coefficient of weight `n`
@@ -396,9 +396,9 @@ theorem weightedOrder_neg (f : MvPowerSeries σ R) : (-f).weightedOrder w = f.we
 theorem weightedOrder_toSubring (p : MvPowerSeries σ R) (T : Subring R) (hp : ∀ n, p.coeff n ∈ T) :
     (p.toSubring T hp).weightedOrder w = p.weightedOrder w := by
   refine eq_of_le_of_ge ?_ ?_
-  · refine le_weightedOrder w fun d hd => by
+  · exact le_weightedOrder w fun d hd => by
       simp [coeff_eq_zero_of_lt_weightedOrder w hd, ← p.coeff_toSubring T hp]
-  · refine le_weightedOrder w fun d hd => by
+  · exact le_weightedOrder w fun d hd => by
       exact_mod_cast (coeff_toSubring p T hp) ▸ (coeff_eq_zero_of_lt_weightedOrder w hd)
 
 end Ring

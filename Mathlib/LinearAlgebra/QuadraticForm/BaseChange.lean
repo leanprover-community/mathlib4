@@ -123,7 +123,7 @@ private theorem listQuad_append (l₁ l₂ : List (V × M)) :
   induction l₁ with
   | nil => simp
   | cons p l ih => simp only [List.cons_append, listQuad_cons, ih, listTensor_cons,
-      listTensor_append, map_add, LinearMap.add_apply]; abel
+      listTensor_append, map_add, add_apply]; abel
 
 /-- The congruence on `FreeAddMonoid (V × M)` identifying words with the same image in
 `V ⊗[R] M` and the same value of `listQuad`. -/
@@ -152,7 +152,7 @@ private theorem addConGen_le_quadCon (hb : ∀ x y, b x y = b y x) :
   | of_add_left v₁ v₂ m =>
     simp only [FreeAddMonoid.toList_add, FreeAddMonoid.toList_of, List.singleton_append,
       listQuad_cons, listQuad_nil, listTensor_cons, listTensor_nil, add_zero, map_zero, map_add,
-      LinearMap.add_apply, BilinMap.tensorDistrib_tmul, polarBilin_apply_apply, polar_self,
+      add_apply, BilinMap.tensorDistrib_tmul, polarBilin_apply_apply, polar_self,
       two_smul, tmul_add, add_tmul, hb v₂ v₁, and_true]
     abel
   | of_add_right v m₁ m₂ =>
@@ -162,7 +162,7 @@ private theorem addConGen_le_quadCon (hb : ∀ x y, b x y = b y x) :
     abel
   | of_smul r v m =>
     simp only [FreeAddMonoid.toList_of, listQuad_cons, listQuad_nil, listTensor_cons,
-      listTensor_nil, add_zero, map_zero, LinearMap.map_smul_of_tower, LinearMap.smul_apply,
+      listTensor_nil, add_zero, map_zero, LinearMap.map_smul_of_tower, smul_apply,
       QuadraticMap.map_smul, smul_tmul, mul_smul, and_true]
   | add_comm x y =>
     simp only [FreeAddMonoid.toList_add, listQuad_append, listTensor_append,

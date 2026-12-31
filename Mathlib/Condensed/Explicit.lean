@@ -33,7 +33,7 @@ postcomposing with the forgetful functor.
 
 universe u
 
-open CategoryTheory Limits Opposite Functor Presheaf regularTopology
+open CategoryTheory Limits Presheaf regularTopology
 
 namespace Condensed
 

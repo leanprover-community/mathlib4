@@ -23,7 +23,7 @@ In this file we continue building the theory of (semi)normed rings.
 variable {α : Type*} {ι : Type*}
 
 open Filter Bornology
-open scoped Topology NNReal Pointwise
+open scoped Topology
 
 section NonUnitalSeminormedRing
 
@@ -85,8 +85,6 @@ end SeminormedRing
 
 section NonUnitalNormedRing
 
-variable [NonUnitalNormedRing α]
-
 /-- Normed ring structure on the product of finitely many non-unital normed rings, using the sup
 norm. -/
 instance Pi.nonUnitalNormedRing {R : ι → Type*} [Fintype ι] [∀ i, NonUnitalNormedRing (R i)] :
@@ -97,8 +95,6 @@ end NonUnitalNormedRing
 
 section NormedRing
 
-variable [NormedRing α]
-
 /-- Normed ring structure on the product of finitely many normed rings, using the sup norm. -/
 instance Pi.normedRing {R : ι → Type*} [Fintype ι] [∀ i, NormedRing (R i)] :
     NormedRing (∀ i, R i) :=
@@ -107,8 +103,6 @@ instance Pi.normedRing {R : ι → Type*} [Fintype ι] [∀ i, NormedRing (R i)]
 end NormedRing
 
 section NonUnitalSeminormedCommRing
-
-variable [NonUnitalSeminormedCommRing α]
 
 /-- Non-unital seminormed commutative ring structure on the product of finitely many non-unital
 seminormed commutative rings, using the sup norm. -/
@@ -120,8 +114,6 @@ end NonUnitalSeminormedCommRing
 
 section NonUnitalNormedCommRing
 
-variable [NonUnitalNormedCommRing α]
-
 /-- Normed commutative ring structure on the product of finitely many non-unital normed
 commutative rings, using the sup norm. -/
 instance Pi.nonUnitalNormedCommRing {R : ι → Type*} [Fintype ι]
@@ -132,8 +124,6 @@ end NonUnitalNormedCommRing
 
 section SeminormedCommRing
 
-variable [SeminormedCommRing α]
-
 /-- Seminormed commutative ring structure on the product of finitely many seminormed commutative
 rings, using the sup norm. -/
 instance Pi.seminormedCommRing {R : ι → Type*} [Fintype ι] [∀ i, SeminormedCommRing (R i)] :
@@ -143,8 +133,6 @@ instance Pi.seminormedCommRing {R : ι → Type*} [Fintype ι] [∀ i, Seminorme
 end SeminormedCommRing
 
 section NormedCommRing
-
-variable [NormedCommRing α]
 
 /-- Normed commutative ring structure on the product of finitely many normed commutative rings,
 using the sup norm. -/
@@ -224,7 +212,7 @@ end NNReal
 instance Int.instNormedCommRing : NormedCommRing ℤ where
   __ := instCommRing
   __ := instNormedAddCommGroup
-  norm_mul_le m n := by simp only [norm, Int.cast_mul, abs_mul, le_rfl]
+  norm_mul_le m n := by simp [norm]
 
 instance Int.instNormOneClass : NormOneClass ℤ :=
   ⟨by simp [← Int.norm_cast_real]⟩
@@ -233,7 +221,7 @@ instance Int.instNormMulClass : NormMulClass ℤ :=
   ⟨fun a b ↦ by simp [← Int.norm_cast_real, abs_mul]⟩
 
 section NonUnitalNormedRing
-variable [NonUnitalNormedRing α] [NormMulClass α] {a : α}
+variable [NonUnitalNormedRing α] [NormMulClass α]
 
 lemma antilipschitzWith_mul_left {a : α} (ha : a ≠ 0) : AntilipschitzWith (‖a‖₊⁻¹) (a * ·) :=
   AntilipschitzWith.of_le_mul_dist fun _ _ ↦ by simp [dist_eq_norm, ← mul_sub, ha]

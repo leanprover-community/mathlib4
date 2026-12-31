@@ -30,7 +30,7 @@ The main result is the Fredholm alternative for compact operators.
   `T` are exactly the nonzero points in the spectrum of `T`.
 
 We follow the proof given in Section 2 of
-https://terrytao.wordpress.com/2011/04/10/a-proof-of-the-fredholm-alternative/
+{url}`https://terrytao.wordpress.com/2011/04/10/a-proof-of-the-fredholm-alternative/`
 but adapt it to work in a more general setting of spaces over nontrivially normed fields,
 rather than just over `ℝ` or `ℂ`. The main technical hurdle is that we don't have the ability to
 rescale vectors to have norm exactly `1`, so we have to work with vectors in a shell instead of on
@@ -158,7 +158,7 @@ private theorem exists_seq {S : End 𝕜 X} (hS_not_surj : ¬ (S : X → X).Surj
 variable [CompleteSpace X]
 
 /--
-The **Fredholm alternative** for compact operators: if `T` is a compact operator and `μ ≠ 0`,
+The *Fredholm alternative* for compact operators: if `T` is a compact operator and `μ ≠ 0`,
 then either `μ` is an eigenvalue of `T`, or `μ` is in the resolvent set of `T`.
 See also `hasEigenvalue_iff_mem_spectrum`, which says that the nonzero eigenvalues of a compact
 operator are exactly the nonzero points in the spectrum of the operator.

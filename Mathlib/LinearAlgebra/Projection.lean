@@ -48,7 +48,7 @@ open Submodule
 theorem ker_id_sub_eq_of_proj {f : E →ₗ[R] p} (hf : ∀ x : p, f x = x) :
     ker (id - p.subtype.comp f) = p := by
   ext x
-  simp only [comp_apply, mem_ker, subtype_apply, LinearMap.sub_apply, id_apply, sub_eq_zero]
+  simp only [comp_apply, mem_ker, subtype_apply, sub_apply, id_apply, sub_eq_zero]
   exact ⟨fun h => h.symm ▸ Submodule.coe_mem _, fun hx => by rw [hf ⟨x, hx⟩, Subtype.coe_mk]⟩
 
 theorem range_eq_of_proj {f : E →ₗ[R] p} (hf : ∀ x : p, f x = x) : range f = ⊤ :=
@@ -141,8 +141,6 @@ noncomputable def projection (hpq : IsCompl p q) :=
   p.subtype ∘ₗ p.projectionOnto q hpq
 
 variable {p q}
-
-open Submodule
 
 theorem projection_apply (hpq : IsCompl p q) (x : E) :
     p.projection q hpq x = p.projectionOnto q hpq x :=
@@ -390,7 +388,7 @@ theorem ofIsCompl_apply_right (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →
 theorem ofIsCompl_eq (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F} {χ : E →ₗ[R] F}
     (hφ : ∀ u, φ u = χ u) (hψ : ∀ u, ψ u = χ u) : ofIsCompl h φ ψ = χ := by
   ext x
-  obtain ⟨_, _, rfl, _⟩ := existsUnique_add_of_isCompl h x
+  obtain ⟨-, -, rfl, -⟩ := existsUnique_add_of_isCompl h x
   simp [ofIsCompl, hφ, hψ]
 
 theorem ofIsCompl_eq' (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F} {χ : E →ₗ[R] F}
@@ -400,7 +398,7 @@ theorem ofIsCompl_eq' (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F
 theorem ofIsCompl_eq_add (hpq : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F} :
     ofIsCompl hpq φ ψ = (φ ∘ₗ p.projectionOnto q hpq) + (ψ ∘ₗ q.projectionOnto p hpq.symm) := by
   ext x
-  obtain ⟨a, b, rfl, _⟩ := existsUnique_add_of_isCompl hpq x
+  obtain ⟨a, b, rfl, -⟩ := existsUnique_add_of_isCompl hpq x
   simp
 
 @[simp]
@@ -610,10 +608,8 @@ theorem eq_conj_prod_map' {f : E →ₗ[R] E} (h : IsProj p f) :
         prodMap id 0 ∘ₗ (p.prodEquivOfIsCompl (ker f) h.isCompl).symm.toLinearMap := by
   rw [← LinearMap.comp_assoc, LinearEquiv.eq_comp_toLinearMap_symm]
   ext x
-  · simp only [coe_prodEquivOfIsCompl, comp_apply, coe_inl, coprod_apply, coe_subtype,
-      map_zero, add_zero, h.map_id x x.property, prodMap_apply, id_apply]
-  · simp only [coe_prodEquivOfIsCompl, comp_apply, coe_inr, coprod_apply, map_zero,
-      coe_subtype, zero_add, map_coe_ker, prodMap_apply, LinearMap.zero_apply, add_zero]
+  · simp [coe_prodEquivOfIsCompl, h.map_id x x.property]
+  · simp [coe_prodEquivOfIsCompl]
 
 theorem submodule_unique {f : M →ₗ[S] M} {m₁ m₂ : Submodule S M}
     (hf₁ : IsProj m₁ f) (hf₂ : IsProj m₂ f) : m₁ = m₂ := by
@@ -625,7 +621,7 @@ protected theorem range {f : M →ₗ[S] M} (h : IsProj m f) : range f = m :=
 
 variable (S M) in
 protected theorem bot : IsProj (⊥ : Submodule S M) (0 : M →ₗ[S] M) :=
-  ⟨congrFun rfl, by simp only [mem_bot, LinearMap.zero_apply, forall_eq]⟩
+  ⟨congrFun rfl, by simp⟩
 
 variable (S M) in
 protected theorem top : IsProj (⊤ : Submodule S M) (id (R := S)) :=
@@ -692,7 +688,7 @@ lemma IsIdempotentElem.ext_iff {p q : E →ₗ[R] E}
     p = q ↔ range p = range q ∧ ker p = ker q := by
   refine ⟨fun h => ⟨congrArg range h, congrArg ker h⟩, fun ⟨hr, hk⟩ => ?_⟩
   ext x
-  obtain ⟨⟨v, hv⟩, ⟨w, hw⟩, rfl, _⟩ :=
+  obtain ⟨⟨v, hv⟩, ⟨w, hw⟩, rfl, -⟩ :=
     (ker p).existsUnique_add_of_isCompl hp.isCompl.symm x
   simp [mem_ker.mp, hv, (hk ▸ hv), (mem_range_iff hp).mp, hw, (mem_range_iff hq).mp, (hr ▸ hw)]
 
@@ -760,7 +756,7 @@ end CommRing
 
 namespace LinearMap.IsIdempotentElem
 
-open Submodule LinearMap
+open LinearMap
 
 variable {E R : Type*} [Ring R] [AddCommGroup E] [Module R E] {T f : E →ₗ[R] E}
 

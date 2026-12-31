@@ -201,7 +201,7 @@ theorem adjoin_rank_le_of_isAlgebraic_right (L : IntermediateField F K)
 
 end Tower
 
-open Set CompleteLattice
+open Set
 
 /-- Adjoining a single element is compact in the lattice of intermediate fields. -/
 theorem adjoin_simple_isCompactElement (x : E) : IsCompactElement F⟮x⟯ := by
@@ -263,7 +263,7 @@ theorem exists_finset_of_mem_adjoin {S : Set E} {x : E} (hx : x ∈ adjoin F S) 
   classical
   refine ⟨s.image Subtype.val, by simp, mem_of_le_of_mem ?_ hx'⟩
   simp_rw [Finset.coe_image, iSup_le_iff, adjoin_le_iff]
-  rintro _ h _ rfl
+  rintro _ h - rfl
   exact subset_adjoin F _ ⟨_, h, rfl⟩
 
 /-- Adjoining `x + algebraMap F E y`, where `y` lies in the base field, yields the same simple
@@ -294,8 +294,6 @@ section AdjoinIntermediateFieldLattice
 variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E] {α : E} {S : Set E}
 
 section AdjoinRank
-
-open Module Module
 
 variable {K : IntermediateField F E}
 
@@ -805,10 +803,10 @@ theorem finiteDimensional_adjoin_pair (hx : IsIntegral K x) (hy : IsIntegral K y
 
 variable (K x y)
 
-theorem mem_adjoin_pair_left : x ∈ K⟮x, y⟯ := subset_adjoin K {x, y} (Set.mem_insert x {y})
+theorem mem_adjoin_pair_left : x ∈ K⟮x, y⟯ := subset_adjoin K {x, y} (Set.mem_insert_self x {y})
 
 theorem mem_adjoin_pair_right : y ∈ K⟮x, y⟯ :=
-  subset_adjoin K {x, y} (Set.mem_insert_of_mem x (Set.mem_singleton y))
+  subset_adjoin K {x, y} (Set.mem_insert_of_mem x (Set.mem_singleton_self y))
 
 /-- The first generator of an intermediate field of the form `K⟮x, y⟯`. -/
 def AdjoinPair.gen₁ : K⟮x, y⟯ := ⟨x, mem_adjoin_pair_left K x y⟩

@@ -26,8 +26,6 @@ in `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean`.
 
 @[expose] public section
 
-open scoped Matrix
-
 variable {m n : Type*} {α : Type*}
 variable [Fintype n] [DecidableEq n]
 
@@ -147,7 +145,7 @@ variable [Fintype m] [DecidableEq m] [Ring α]
 -- No spaces around multiplication signs for better clarity
 set_option linter.style.whitespace false in
 lemma add_mul_mul_invOf_mul_eq_one :
-    (A + U*C*V)*(⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A) = 1 := by
+    (A + U*C*V)*(⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A) = 1 :=
   calc
     (A + U*C*V)*(⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)
     _ = A*⅟A - A*⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A + U*C*V*⅟A - U*C*V*⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A := by
@@ -168,7 +166,7 @@ lemma add_mul_mul_invOf_mul_eq_one :
 set_option linter.style.whitespace false in
 /-- Like `add_mul_mul_invOf_mul_eq_one`, but with multiplication reversed. -/
 lemma add_mul_mul_invOf_mul_eq_one' :
-    (⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)*(A + U*C*V) = 1 := by
+    (⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)*(A + U*C*V) = 1 :=
   calc
     (⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)*(A + U*C*V)
     _ = ⅟A*A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A*A + ⅟A*U*C*V - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A*U*C*V := by
@@ -193,7 +191,7 @@ def invertibleAddMulMul : Invertible (A + U * C * V) where
   invOf_mul_self := add_mul_mul_invOf_mul_eq_one' _ _ _ _
   mul_invOf_self := add_mul_mul_invOf_mul_eq_one _ _ _ _
 
-/-- The **Woodbury Identity** (`⅟` version).
+/-- The *Woodbury Identity* (`⅟` version).
 
 See `Matrix.invOf_add_mul_mul'` for the Binomial Inverse Theorem. -/
 theorem invOf_add_mul_mul [Invertible (A + U * C * V)] :
@@ -237,7 +235,7 @@ def invertibleAddMulMul' : Invertible (A + U * C * V) where
   invOf_mul_self := add_mul_mul_mul_invOf_eq_one' A U C V
   mul_invOf_self := add_mul_mul_mul_invOf_eq_one A U C V
 
-/-- The **Binomial Inverse Theorem** (`⅟` version).
+/-- The *Binomial Inverse Theorem* (`⅟` version).
 
 See `Matrix.invOf_add_mul_mul` for the Woodbury identity. -/
 theorem invOf_add_mul_mul' [Invertible (A + U * C * V)] :

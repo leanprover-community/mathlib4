@@ -9,7 +9,6 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Basic.SetLike.Basic
-public import Mathlib.Tactic.GrindAttrs
 
 /-!
 # Subsemigroups: definition
@@ -57,7 +56,7 @@ variable {M : Type*} {N : Type*}
 
 section NonAssoc
 
-variable [Mul M] {s : Set M}
+variable [Mul M]
 
 /-- `MulMemClass S M` says `S` is a type of sets `s : Set M` that are closed under `(*)` -/
 class MulMemClass (S : Type*) (M : outParam Type*) [Mul M] [SetLike S M] : Prop where
@@ -238,8 +237,6 @@ end Subsemigroup
 namespace MulHom
 
 variable [Mul N]
-
-open Subsemigroup
 
 /-- The subsemigroup of elements `x : M` such that `f x = g x` -/
 @[to_additive /-- The additive subsemigroup of elements `x : M` such that `f x = g x` -/]

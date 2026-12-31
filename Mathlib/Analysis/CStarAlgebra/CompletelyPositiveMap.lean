@@ -101,13 +101,30 @@ lemma _root_.OrderHomClass.of_map_cstarMatrix_nonneg
 instance [CompletelyPositiveMapClass F A₁ A₂] : OrderHomClass F A₁ A₂ :=
   .of_map_cstarMatrix_nonneg CompletelyPositiveMapClass.map_cstarMatrix_nonneg'
 
+open CStarMatrix in
+/-- The defining property of completely positive maps, for matrices indexed by any finite type. -/
+lemma _root_.CStarMatrix.map_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass F A₁ A₂]
+    (φ : F) (M : CStarMatrix n n A₁) (hM : 0 ≤ M) : 0 ≤ M.map φ := by
+  let k := Fintype.card n
+  let e := Fintype.equivFinOfCardEq (rfl : Fintype.card n = k)
+  have hmain : 0 ≤ (reindexₐ ℂ A₁ e M).mapₗ (φ : A₁ →ₗ[ℂ] A₂) := by
+    simp only [mapₗ, LinearMap.coe_ofClass, LinearMap.coe_mk, AddHom.coe_mk]
+    exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg' _ k _ (_root_.map_nonneg _ hM)
+  rw [← mapₗ_reindexₐ] at hmain
+  simpa [reindexₐ_symm] using _root_.map_nonneg (reindexₐ ℂ A₂ e).symm hmain
+
+@[deprecated (since := "2026-12-26")]
+alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg := CStarMatrix.map_nonneg
+
 end CompletelyPositiveMapClass
 
 namespace CompletelyPositiveMap
 
-variable {A₁ A₂ : Type*} [NonUnitalCStarAlgebra A₁]
-  [NonUnitalCStarAlgebra A₂] [PartialOrder A₁] [PartialOrder A₂] [StarOrderedRing A₁]
-  [StarOrderedRing A₂]
+variable {A₁ A₂ A₃ A₄ : Type*}
+  [NonUnitalCStarAlgebra A₁] [NonUnitalCStarAlgebra A₂] [NonUnitalCStarAlgebra A₃]
+  [NonUnitalCStarAlgebra A₄]
+  [PartialOrder A₁] [PartialOrder A₂] [PartialOrder A₃] [PartialOrder A₄]
+  [StarOrderedRing A₁] [StarOrderedRing A₂] [StarOrderedRing A₃] [StarOrderedRing A₄]
 
 @[macro_inline]
 instance : FunLike (A₁ →CP A₂) A₁ A₂ where
@@ -118,6 +135,11 @@ instance : FunLike (A₁ →CP A₂) A₁ A₂ where
     congr
     apply DFunLike.coe_injective
     exact h
+
+initialize_simps_projections CompletelyPositiveMap (toFun → apply, as_prefix toLinearMap)
+
+@[ext]
+protected lemma ext {f g : A₁ →CP A₂} (h : ∀ a, f a = g a) : f = g := DFunLike.ext f g h
 
 instance : LinearMapClass (A₁ →CP A₂) ℂ A₁ A₂ where
   map_add f := map_add f.toLinearMap
@@ -131,16 +153,71 @@ protected lemma coe_ofClass {F : Type*} [FunLike F A₁ A₂] [LinearMapClass F 
     [CompletelyPositiveMapClass F A₁ A₂] (f : F) :
     ⇑(CompletelyPositiveMap.ofClass f) = f := rfl
 
-open CStarMatrix in
-lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] (φ : A₁ →CP A₂) (M : CStarMatrix n n A₁)
-    (hM : 0 ≤ M) : 0 ≤ M.map φ := by
-  let k := Fintype.card n
-  let e := Fintype.equivFinOfCardEq (rfl : Fintype.card n = k)
-  have hmain : 0 ≤ (reindexₐ ℂ A₁ e M).mapₗ (φ : A₁ →ₗ[ℂ] A₂) := by
-    simp only [mapₗ, LinearMap.coe_ofClass, LinearMap.coe_mk, AddHom.coe_mk]
-    exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg' _ k _ (map_nonneg _ hM)
-  rw [← mapₗ_reindexₐ] at hmain
-  simpa [reindexₐ_symm] using map_nonneg (reindexₐ ℂ A₂ e).symm hmain
+@[simp]
+lemma coe_toLinearMap (f : A₁ →CP A₂) : (f.toLinearMap : A₁ → A₂) = f := rfl
+
+variable (A₁) in
+/-- The identity bundled as a CP map. -/
+protected def id : A₁ →CP A₁ :=
+  { LinearMap.id with
+    map_cstarMatrix_nonneg' k M hM := by simp [hM] }
+
+/-- The composition of two CP maps, as a CP map. -/
+@[simps!]
+protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃ :=
+  { LinearMap.comp f.toLinearMap g.toLinearMap with
+    map_cstarMatrix_nonneg' k M hM := by
+      simpa [← CStarMatrix.map_map] using CStarMatrix.map_nonneg _ _
+        (CStarMatrix.map_nonneg _ _ hM) }
+
+lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) :
+    (f.comp g).comp h = f.comp (g.comp h) := rfl
+
+@[simp]
+lemma id_comp (f : A₁ →CP A₂) : (CompletelyPositiveMap.id _).comp f = f := rfl
+
+@[simp]
+lemma comp_id (f : A₁ →CP A₂) : f.comp (CompletelyPositiveMap.id _) = f := rfl
+
+instance : Zero (A₁ →CP A₂) where
+  zero := .mk 0 fun k M hM => by
+      change 0 ≤ M.map 0
+      simp
+
+instance : IsZeroApply (A₁ →CP A₂) where
+
+instance : Add (A₁ →CP A₂) where
+  add f g := .mk (f.toLinearMap + g.toLinearMap) fun k M hM => by
+      simpa using add_nonneg (M.map_nonneg _ hM) (M.map_nonneg _ hM)
+
+instance : IsAddApply (A₁ →CP A₂) where
+  add_apply _ _ _ := rfl
+
+instance : SMul ℕ (A₁ →CP A₂) where
+  smul n f := .mk (n • f.toLinearMap) fun k M h => by
+    induction n with
+    | zero =>
+      simp only [zero_nsmul, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
+      change 0 ≤ M.map 0
+      simp
+    | succ n ih =>
+      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, FunLike.coe_smul, coe_toLinearMap,
+        CStarMatrix.map_smul, add_smul, one_smul, FunLike.coe_add, CStarMatrix.map_add] at ih ⊢
+      exact add_nonneg
+        (smul_nonneg (Nat.zero_le n) (M.map_nonneg f h)) (M.map_nonneg f h)
+
+instance : IsSMulApply ℕ (A₁ →CP A₂) where
+
+@[simp]
+lemma add_toLinearMap (f g : A₁ →CP A₂) :
+    (f + g).toLinearMap = f.toLinearMap + g.toLinearMap := rfl
+
+@[simp]
+lemma toLinearMap_nsmul (f : A₁ →CP A₂) (n : ℕ) :
+    (n • f).toLinearMap = n • f.toLinearMap := rfl
+
+instance : AddCommMonoid (A₁ →CP A₂) :=
+  DFunLike.coe_injective.addCommMonoid _ rfl (by simp) (fun _ _ => by ext; simp)
 
 end CompletelyPositiveMap
 

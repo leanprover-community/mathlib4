@@ -40,7 +40,7 @@ Weyl group.
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie groups and Lie algebras. Chapters 4--6_]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_]
 * {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 
 ## TODO
@@ -54,9 +54,7 @@ Weyl group.
 
 noncomputable section
 
-open Set Function
 open Module hiding reflection
-open Submodule (span)
 
 namespace RootPairing
 

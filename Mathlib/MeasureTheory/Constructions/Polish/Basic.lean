@@ -60,6 +60,19 @@ We use this to prove several versions of the Borel isomorphism theorem.
   are Borel isomorphic.
 * `PolishSpace.Equiv.measurableEquiv` : Any two standard Borel spaces of the same cardinality
   are Borel isomorphic.
+
+Finally, we study uncountable measurable sets and Bernstein sets.
+
+* `MeasurableSet.continuum_le_mk_of_not_countable`: A measurable uncountable subset of a standard
+  Borel space has at least continuum many points.
+* `MeasurableSet.exists_isClosed_subset_not_countable`: A measurable uncountable subset of a Polish
+  space contains an uncountable closed set.
+* `isBernsteinSet_measurableSet_iff_isClosed`: In a Polish space, being a Bernstein set for
+  measurable sets and for closed sets are equivalent.
+* `IsBernsteinSet.not_measurableSet`: In an uncountable measurable space, a Bernstein set for
+  measurable sets is not measurable.
+* `exists_isBernsteinSet_measurableSet`: Existence of a Bernstein set for measurable sets in a
+  standard Borel space.
 -/
 
 @[expose] public section
@@ -296,7 +309,7 @@ theorem AnalyticSet.iUnion [Countable ι] {s : ι → Set X} (hs : ∀ n, Analyt
   let F : γ → X := fun ⟨n, x⟩ ↦ f n x
   have F_cont : Continuous F := continuous_sigma f_cont
   have F_range : range F = ⋃ n, s n := by
-    simp only [γ, F, range_sigma_eq_iUnion_range, f_range]
+    simp [γ, F, range_sigma_eq_iUnion_range, f_range]
   rw [← F_range]
   exact analyticSet_range_of_polishSpace F_cont
 
@@ -322,12 +335,12 @@ theorem _root_.MeasurableSet.analyticSet {X : Type*} [t : TopologicalSpace X] [P
   /- For a short proof (avoiding measurable induction), one sees `s` as a closed set for a finer
     topology `t'`. It is analytic for this topology. As the identity from `t'` to `t` is continuous
     and the image of an analytic set is analytic, it follows that `s` is also analytic for `t`. -/
-  obtain ⟨t', t't, t'_polish, s_closed, _⟩ :
+  obtain ⟨t', t't, t'_polish, s_closed, -⟩ :
       ∃ t' : TopologicalSpace X, t' ≤ t ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
     hs.isClopenable
   have A := @IsClosed.analyticSet X t' t'_polish s s_closed
   convert @AnalyticSet.image_of_continuous X t' X t s A id (continuous_id_of_le t't)
-  simp only [id, image_id']
+  simp [id]
 
 /-- Given a Borel-measurable function from a Polish space to a second-countable space, there exists
 a finer Polish topology on the source space for which the function is continuous. -/
@@ -441,7 +454,7 @@ theorem measurablySeparable_range_of_disjoint [T2Space X] [MeasurableSpace X]
   have pn_fst : ∀ n, (p n).val.1 = n := fun n ↦ by
     induction n with
     | zero => rfl
-    | succ n IH => simp only [prec, hFn, IH]
+    | succ n IH => simp [prec, hFn, IH]
   -- check that the cylinders we construct are indeed decreasing, by checking that the coordinates
   -- are stationary.
   have Ix : ∀ m n, m + 1 ≤ n → (p n).val.2.1 m = (p (m + 1)).val.2.1 m := by
@@ -511,7 +524,7 @@ theorem measurablySeparable_range_of_disjoint [T2Space X] [MeasurableSpace X]
   -- this is a contradiction.
   exact M n B
 
-/-- The **Lusin separation theorem**: if two analytic sets are disjoint, then they are contained in
+/-- The *Lusin separation theorem*: if two analytic sets are disjoint, then they are contained in
 disjoint Borel sets. -/
 theorem AnalyticSet.measurablySeparable [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X]
     {s t : Set X} (hs : AnalyticSet s) (ht : AnalyticSet t) (h : Disjoint s t) :
@@ -523,7 +536,7 @@ theorem AnalyticSet.measurablySeparable [T2Space X] [MeasurableSpace X] [OpensMe
   · exact ⟨univ, subset_univ _, by simp, MeasurableSet.univ⟩
   exact measurablySeparable_range_of_disjoint f_cont g_cont h
 
-/-- **Suslin's Theorem**: in a Hausdorff topological space, an analytic set with an analytic
+/-- *Suslin's Theorem*: in a Hausdorff topological space, an analytic set with an analytic
 complement is measurable. -/
 theorem AnalyticSet.measurableSet_of_compl [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X]
     {s : Set X} (hs : AnalyticSet s) (hsc : AnalyticSet sᶜ) : MeasurableSet s := by
@@ -659,7 +672,7 @@ instance QuotientGroup.borelSpace {G : Type*} [TopologicalSpace G] [PolishSpace 
 
 variable {X : Type*}
 
-/-- The **Lusin-Souslin theorem**: the range of a continuous injective function defined on a Polish
+/-- The *Lusin-Souslin theorem*: the range of a continuous injective function defined on a Polish
 space is Borel-measurable. -/
 theorem MeasureTheory.measurableSet_range_of_continuous_injective {Y : Type*} [TopologicalSpace X]
     [PolishSpace X] [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
@@ -824,7 +837,7 @@ theorem MeasurableSet.image_of_continuousOn_injOn [OpensMeasurableSpace Y]
     [tγ : TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
     (hs : MeasurableSet s)
     (f_cont : ContinuousOn f s) (f_inj : InjOn f s) : MeasurableSet (f '' s) := by
-  obtain ⟨t', t't, t'_polish, s_closed, _⟩ :
+  obtain ⟨t', t't, t'_polish, s_closed, -⟩ :
       ∃ t' : TopologicalSpace X, t' ≤ tγ ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
     hs.isClopenable
   exact
@@ -899,7 +912,7 @@ theorem MeasureTheory.borel_eq_borel_of_le {t t' : TopologicalSpace X}
     _ _ (@borel _ t') t' _ _ (@BorelSpace.mk _ _ (borel X) rfl)
     t _ (@borel _ t) (@BorelSpace.mk _ t (@borel _ t) rfl) (continuous_id_of_le hle) injective_id
   convert e.measurableSet_image.2 hs
-  simp only [id_eq, image_id']
+  simp
 
 /-- In a Polish space, a set is clopenable if and only if it is Borel-measurable. -/
 theorem MeasureTheory.isClopenable_iff_measurableSet
@@ -909,7 +922,7 @@ theorem MeasureTheory.isClopenable_iff_measurableSet
   refine ⟨fun hs => ?_, fun hs => hs.isClopenable⟩
   borelize X
   -- consider a finer topology `t'` in which `s` is open and closed.
-  obtain ⟨t', t't, t'_polish, _, s_open⟩ :
+  obtain ⟨t', t't, t'_polish, -, s_open⟩ :
     ∃ t' : TopologicalSpace X, t' ≤ tγ ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s := hs
   rw [← borel_eq_borel_of_le t'_polish _ t't]
   · exact MeasurableSpace.measurableSet_generateFrom s_open
@@ -922,9 +935,9 @@ section LinearOrder
 variable {X Y : Type*} {t : Set X} {g : X → Y}
   [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [LinearOrder X] [OrderTopology X]
   [PolishSpace X]
-  [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [LinearOrder Y] [OrderTopology Y]
+  [TopologicalSpace Y] [MeasurableSpace Y] [LinearOrder Y] [OrderTopology Y]
 
-theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
+theorem MeasurableSet.image_of_monotoneOn_of_continuousOn [OpensMeasurableSpace Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) (h'g : ContinuousOn g t) :
     MeasurableSet (g '' t) := by
   /- We use that the image of a measurable set by a continuous injective map is measurable.
@@ -954,7 +967,7 @@ theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
   · exact hu.mono (by simp [t']) |>.measurableSet
 
 /-- The image of a measurable set under a monotone map is measurable. -/
-theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
+theorem MeasurableSet.image_of_monotoneOn [OpensMeasurableSpace Y] [SecondCountableTopology Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) : MeasurableSet (g '' t) := by
   /- Since there are only countably many discontinuity points, the result follows by reduction to
   the continuous case, which we have already proved. -/
@@ -973,6 +986,8 @@ theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
   intro x hx
   simp only [sdiff_sep_self, not_not, mem_ofPred_eq, t'] at hx
   exact hx.2.mono sdiff_subset
+
+variable [BorelSpace Y]
 
 /-- The image of a measurable set under an antitone map is measurable. -/
 theorem MeasurableSet.image_of_antitoneOn [SecondCountableTopology Y]
@@ -1111,7 +1126,7 @@ theorem MeasurableSet.isClopenable' {s : Set α} (hs : MeasurableSet s) :
 /-- A measurable subspace of a standard Borel space is standard Borel. -/
 theorem MeasurableSet.standardBorel {s : Set α} (hs : MeasurableSet s) :
     StandardBorelSpace s := by
-  obtain ⟨_, _, _, s_closed, _⟩ := hs.isClopenable'
+  obtain ⟨_, _, _, s_closed, -⟩ := hs.isClopenable'
   have := s_closed.polishSpace
   infer_instance
 
@@ -1202,12 +1217,12 @@ noncomputable def measurableEquivNatBoolOfNotCountable (h : ¬Countable α) : α
     MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated α
   exact ⟨borelSchroederBernstein gmeas ginj fcts.measurable finj⟩
 
-/-- The **Borel Isomorphism Theorem**: Any two uncountable standard Borel spaces are
+/-- The *Borel Isomorphism Theorem*: Any two uncountable standard Borel spaces are
 Borel isomorphic. -/
 noncomputable def measurableEquivOfNotCountable (hα : ¬Countable α) (hβ : ¬Countable β) : α ≃ᵐ β :=
   (measurableEquivNatBoolOfNotCountable hα).trans (measurableEquivNatBoolOfNotCountable hβ).symm
 
-/-- The **Borel Isomorphism Theorem**: If two standard Borel spaces have the same cardinality,
+/-- The *Borel Isomorphism Theorem*: If two standard Borel spaces have the same cardinality,
 they are Borel isomorphic. -/
 noncomputable def Equiv.measurableEquiv (e : α ≃ β) : α ≃ᵐ β := by
   by_cases h : Countable α
@@ -1217,3 +1232,54 @@ noncomputable def Equiv.measurableEquiv (e : α ≃ β) : α ≃ᵐ β := by
   rwa [e.countable_iff] at h
 
 end PolishSpace
+
+/-! ### Bernstein sets -/
+
+section Bernstein
+
+variable {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
+
+open Cardinal in
+/-- Any measurable uncountable subset of a standard Borel space has at least continuum many
+points. -/
+lemma MeasurableSet.continuum_le_mk_of_not_countable {s : Set X} (hs : MeasurableSet s)
+    (hs' : ¬ s.Countable) : 𝔠 ≤ #s := by
+  have := hs.standardBorel
+  simpa using (lift_mk_eq'.2 ⟨(measurableEquivNatBoolOfNotCountable hs').toEquiv⟩).ge
+
+lemma MeasurableSet.exists_isClosed_subset_not_countable {X : Type*} [TopologicalSpace X]
+    [PolishSpace X] [MeasurableSpace X] [BorelSpace X] {s : Set X} (hs : MeasurableSet s)
+    (hs' : ¬ s.Countable) : ∃ P ⊆ s, IsClosed P ∧ ¬ P.Countable := by
+  obtain ⟨f, hfs, hf, hfinj⟩ : ∃ f : (ℕ → Bool) → X, range f ⊆ s ∧ Continuous f ∧ Injective f := by
+    obtain ⟨t', ht', _, hs'', -⟩ := hs.isClopenable
+    obtain ⟨f, hfs, hf, hfinj⟩ := hs''.exists_nat_bool_injection_of_not_countable hs'
+    exact ⟨f, hfs, continuous_le_rng ht' hf, hfinj⟩
+  have : Uncountable (ℕ → Bool) := by
+    simpa [← Cardinal.aleph0_lt_mk_iff] using Cardinal.aleph0_lt_continuum
+  refine ⟨range f, hfs, (isCompact_range hf).isClosed, fun h ↦ ?_⟩
+  exact not_countable_univ (α := ℕ → Bool) <| by simpa using h.preimage_of_injOn hfinj.injOn
+
+lemma isBernsteinSet_measurableSet_iff_isClosed {X : Type*} [TopologicalSpace X] [PolishSpace X]
+    [MeasurableSpace X] [BorelSpace X] {T : Set X} :
+    IsBernsteinSet MeasurableSet T ↔ IsBernsteinSet IsClosed T where
+  mp := .anti fun _ ↦ IsClosed.measurableSet
+  mpr hT := hT.of_forall_exists_subset fun _ ↦ MeasurableSet.exists_isClosed_subset_not_countable
+
+lemma IsBernsteinSet.not_measurableSet {X : Type*} [MeasurableSpace X] [Uncountable X] {T : Set X}
+    (hT : IsBernsteinSet MeasurableSet T) : ¬ MeasurableSet T := by
+  intro hTm
+  refine not_countable_univ (α := X) ?_
+  rw [← union_compl_self T]
+  exact (hT.countable_of_subset hTm subset_rfl).union
+    (hT.compl.countable_of_subset hTm.compl subset_rfl)
+
+variable (α) in
+/-- *Existence of a Bernstein set*: every standard Borel space has a Bernstein set for measurable
+sets.
+
+See `exists_isBernsteinSet_isClosed` for the version about closed sets in Polish spaces. -/
+theorem exists_isBernsteinSet_measurableSet : ∃ T : Set X, IsBernsteinSet MeasurableSet T := by
+  let := upgradeStandardBorel X
+  simpa only [isBernsteinSet_measurableSet_iff_isClosed] using exists_isBernsteinSet_isClosed X
+
+end Bernstein

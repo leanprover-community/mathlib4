@@ -40,7 +40,6 @@ noncomputable section
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-  {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {V W V₁ W₁ : E → E} {s t : Set E} {x : E}
 
 /-!
@@ -350,7 +349,7 @@ theorem _root_.DifferentiableWithinAt.lieBracketWithin_congr_mono
 theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq
     (hV : V₁ =ᶠ[𝓝[s] x] V) (hxV : V₁ x = V x) (hW : W₁ =ᶠ[𝓝[s] x] W) (hxW : W₁ x = W x) :
     lieBracketWithin 𝕜 V₁ W₁ s x = lieBracketWithin 𝕜 V W s x := by
-  simp only [lieBracketWithin, hV.fderivWithin_eq hxV, hW.fderivWithin_eq hxW, hxV, hxW]
+  simp [lieBracketWithin, hV.fderivWithin_eq hxV, hW.fderivWithin_eq hxW, hxV, hxW]
 
 theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_of_mem
     (hV : V₁ =ᶠ[𝓝[s] x] V) (hW : W₁ =ᶠ[𝓝[s] x] W) (hx : x ∈ s) :
@@ -376,7 +375,7 @@ protected theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField
 protected theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_of_insert
     (hV : V₁ =ᶠ[𝓝[insert x s] x] V) (hW : W₁ =ᶠ[𝓝[insert x s] x] W) :
     lieBracketWithin 𝕜 V₁ W₁ s x = lieBracketWithin 𝕜 V W s x := by
-  apply mem_of_mem_nhdsWithin (mem_insert x s) (hV.lieBracketWithin_vectorField' hW
+  apply mem_of_mem_nhdsWithin (mem_insert_self x s) (hV.lieBracketWithin_vectorField' hW
     (subset_insert x s))
 
 theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_nhds
@@ -509,8 +508,6 @@ lemma pullbackWithin_eq_of_fderivWithin_eq
   ext x
   simp [pullbackWithin, pullback]
 
-open scoped Topology Filter
-
 lemma fderiv_pullback (f : E → F) (V : F → F) (x : E) (h'f : (fderiv 𝕜 f x).IsInvertible) :
     fderiv 𝕜 f x (pullback 𝕜 f V x) = V (f x) := by
   rcases h'f with ⟨M, hM⟩
@@ -521,8 +518,6 @@ lemma fderivWithin_pullbackWithin {f : E → F} {V : F → F} {x : E}
     fderivWithin 𝕜 f s x (pullbackWithin 𝕜 f V s x) = V (f x) := by
   rcases h'f with ⟨M, hM⟩
   simp [pullbackWithin_eq_of_fderivWithin_eq hM, ← hM]
-
-open Set
 
 variable [CompleteSpace E]
 
@@ -560,7 +555,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
     have : ContDiffWithinAt 𝕜 1 (ContinuousLinearMap.inverse ∘ (fun y ↦ (N y : E →L[𝕜] F))) s x :=
       (contDiffAt_map_inverse (N x)).comp_contDiffWithinAt x hN
     convert! this with y
-    simp only [Function.comp_apply, ContinuousLinearMap.inverse_equiv]
+    simp
   refine ⟨N, hN, hN', eN, fun v ↦ ?_⟩
   have A' y : ContinuousLinearMap.compL 𝕜 F E F (N y : E →L[𝕜] F) ((N y).symm : F →L[𝕜] E)
       = ContinuousLinearMap.id 𝕜 F := by ext; simp

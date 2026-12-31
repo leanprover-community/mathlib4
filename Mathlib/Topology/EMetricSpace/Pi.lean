@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.EMetricSpace.Basic
 
-import Mathlib.Topology.UniformSpace.Pi
-
 /-!
 # Indexed product of extended metric spaces
 -/
@@ -19,13 +17,11 @@ open Set Filter
 
 universe u v w
 
-variable {Y : Type u} {β : Type v} {X : Type*}
+variable {Y : Type u} {β : Type v}
 
-open scoped Uniformity Topology NNReal ENNReal Pointwise
+open scoped ENNReal
 
 variable [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
-
-open EMetric
 
 section Pi
 

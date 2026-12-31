@@ -34,7 +34,6 @@ using a norm on the fiber model if this helps.
 noncomputable section
 
 open Bundle Set ContinuousLinearMap Topology
-open scoped Bundle
 
 variable {𝕜₁ : Type*} [NontriviallyNormedField 𝕜₁] {𝕜₂ : Type*} [NontriviallyNormedField 𝕜₂]
   (σ : 𝕜₁ →+* 𝕜₂)
@@ -346,7 +345,8 @@ lemma ContinuousWithinAt.clm_apply_of_inCoordinates
   rw [← continuousWithinAt_insert_self] at hϕ hv hb₂ ⊢
   rw [FiberBundle.continuousWithinAt_totalSpace] at hv ⊢
   refine ⟨hb₂, ?_⟩
-  apply (ContinuousWithinAt.clm_apply hϕ hv.2).congr_of_eventuallyEq_of_mem ?_ (mem_insert m₀ s)
+  apply (ContinuousWithinAt.clm_apply hϕ hv.2).congr_of_eventuallyEq_of_mem ?_
+    (mem_insert_self m₀ s)
   have A : ∀ᶠ m in 𝓝[insert m₀ s] m₀, b₁ m ∈ (trivializationAt F₁ E₁ (b₁ m₀)).baseSet := by
     apply hv.1
     apply (trivializationAt F₁ E₁ (b₁ m₀)).open_baseSet.mem_nhds
@@ -391,7 +391,7 @@ section
 
 Also a second space `M`, which will be the source of all our maps.
 -/
-variable {𝕜 B F₁ F₂ F₃ M : Type*} [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
+variable {𝕜 B F₁ F₂ F₃ M : Type*} [NontriviallyNormedField 𝕜]
   {E₁ : B → Type*}
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
   [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]

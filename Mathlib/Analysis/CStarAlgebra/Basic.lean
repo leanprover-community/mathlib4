@@ -7,14 +7,12 @@ module
 
 public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Algebra.Star.Subalgebra
-public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Analysis.Normed.Group.Hom
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Basic.Real.Star
 public import Mathlib.Topology.Algebra.Module.Star
 
-import Mathlib.Algebra.Star.Pi
 import Mathlib.Topology.Algebra.Star.Unitary
 
 /-!
@@ -314,7 +312,7 @@ variable [NormedRing E] [StarRing E] [CStarRing E]
 theorem IsSelfAdjoint.nnNorm_pow_two_pow {x : E} (hx : IsSelfAdjoint x) (n : ℕ) :
     ‖x ^ 2 ^ n‖₊ = ‖x‖₊ ^ 2 ^ n := by
   induction n with
-  | zero => simp only [pow_zero, pow_one]
+  | zero => simp
   | succ k hk =>
     rw [pow_succ', pow_mul', sq, (hx.pow (2 ^ k)).nnNorm_mul_self, hk, pow_mul']
 

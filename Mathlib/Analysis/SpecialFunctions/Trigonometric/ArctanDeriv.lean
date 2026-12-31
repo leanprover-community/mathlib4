@@ -20,7 +20,7 @@ namespace Real
 
 open Set Filter
 
-open scoped Topology Real
+open scoped Topology
 
 theorem hasStrictDerivAt_tan {x : ℝ} (h : cos x ≠ 0) : HasStrictDerivAt tan (1 / cos x ^ 2) x :=
   mod_cast (Complex.hasStrictDerivAt_tan (by exact mod_cast h)).real_of_complex

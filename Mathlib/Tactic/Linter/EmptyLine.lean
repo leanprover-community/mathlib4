@@ -20,7 +20,7 @@ doc-string/module-doc.
 
 public meta section
 
-open Lean Elab Linter
+open Lean Linter
 
 namespace Lean
 

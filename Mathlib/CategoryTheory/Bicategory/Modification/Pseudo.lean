@@ -30,7 +30,7 @@ Given two pseudofunctors `F` and `G`, we define:
 
 namespace CategoryTheory.Pseudofunctor
 
-open Category Bicategory
+open scoped Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

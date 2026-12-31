@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Data.EReal.Inv
 
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-
 /-!
 # Big operators on extended real numbers
 
@@ -16,8 +14,6 @@ This file contains elementary lemmas about finite sums in `EReal`.
 -/
 
 @[expose] public section
-
-open scoped BigOperators
 
 open Finset
 

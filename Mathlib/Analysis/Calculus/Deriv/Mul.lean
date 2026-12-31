@@ -27,10 +27,6 @@ public section
 
 universe u v w
 
-open scoped Topology Filter ENNReal
-
-open Filter Set
-
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -209,7 +205,7 @@ multiplication is by division ring elements. -/
 @[to_fun deriv_fun_const_smul_field]
 lemma deriv_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
     deriv (c • f) x = c • deriv f x := by
-  simp only [← derivWithin_univ, derivWithin_const_smul_field]
+  simp [← derivWithin_univ, derivWithin_const_smul_field]
 
 end ConstSMul
 
@@ -293,7 +289,7 @@ theorem deriv_mul_const_field (v : 𝕜') : deriv (fun y => u y * v) x = deriv u
   · exact deriv_mul_const hu v
   · rw [deriv_zero_of_not_differentiableAt hu, zero_mul]
     rcases eq_or_ne v 0 with (rfl | hd)
-    · simp only [mul_zero, deriv_const]
+    · simp [deriv_const]
     · refine deriv_zero_of_not_differentiableAt (mt (fun H => ?_) hu)
       simpa only [mul_inv_cancel_right₀ hd] using H.mul_const v⁻¹
 
@@ -346,11 +342,11 @@ theorem deriv_const_mul_field' (u : 𝕜') : (deriv fun x => u * v x) = fun x =>
 
 -- TODO: this lemma should be renamed, to include `_fun` in its name
 theorem deriv_const_mul_id (c : 𝕜) : deriv (fun y => c * y) x = c := by
-  simp only [deriv_const_mul c differentiableAt_fun_id, deriv_id'', mul_one]
+  simp [deriv_const_mul c differentiableAt_fun_id]
 
 @[simp]
 theorem deriv_const_mul_id' (c : 𝕜) : deriv (fun x => c * x) = fun _ => c :=
-  funext fun _ => by simp only [deriv_const_mul_id]
+  funext fun _ => by simp [deriv_const_mul_id]
 
 end Mul
 
@@ -489,15 +485,13 @@ theorem derivWithin_div_const (c : 𝕜 → 𝕜') (d : 𝕜') :
 
 @[simp]
 theorem deriv_div_const (d : 𝕜') : deriv (fun x => c x / d) x = deriv c x / d := by
-  simp only [div_eq_mul_inv, deriv_mul_const_field]
+  simp [div_eq_mul_inv, deriv_mul_const_field]
 
 end Div
 
 section CLMCompApply
 
 /-! ### Derivative of the pointwise composition/application of continuous linear maps -/
-
-open ContinuousLinearMap
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {c : 𝕜 → F →L[𝕜] G} {c' : F →L[𝕜] G}
   {d : 𝕜 → E →L[𝕜] F} {d' : E →L[𝕜] F} {u : 𝕜 → F} {u' : F}

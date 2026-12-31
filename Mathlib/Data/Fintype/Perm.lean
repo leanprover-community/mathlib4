@@ -32,7 +32,8 @@ universe u v
 
 variable {α β : Type*}
 
-open Finset List Equiv Equiv.Perm
+open List Equiv Equiv.Perm
+open scoped Finset
 
 variable [DecidableEq α] [DecidableEq β]
 

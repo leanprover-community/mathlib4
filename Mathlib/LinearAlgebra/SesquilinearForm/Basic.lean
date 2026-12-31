@@ -39,7 +39,7 @@ Sesquilinear form, Sesquilinear map
 
 open Module
 
-variable {R R₁ R₂ R₃ M M₁ M₂ M₃ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K K₁ K₂ V V₁ V₂ n : Type*}
+variable {R R₁ R₂ M M₁ M₂ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K K₁ V V₁ n : Type*}
 
 namespace LinearMap
 
@@ -48,9 +48,9 @@ namespace LinearMap
 section CommRing
 
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
-variable [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁] [CommSemiring R₂]
-  [AddCommMonoid M₂] [Module R₂ M₂] [AddCommMonoid M] [Module R M]
-  {I₁ : R₁ →+* R} {I₂ : R₂ →+* R} {I₁' : R₁ →+* R}
+variable [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁]
+  [AddCommMonoid M] [Module R M]
+  {I₁ : R₁ →+* R} {I₁' : R₁ →+* R}
 
 open scoped Function in -- required for scoped `on` notation
 /-- A set of vectors `v` is orthogonal with respect to some bilinear map `B` if and only
@@ -72,8 +72,7 @@ end CommRing
 section Field
 
 variable [Field K] [AddCommGroup V] [Module K V] [Field K₁] [AddCommGroup V₁] [Module K₁ V₁]
-  [Field K₂] [AddCommGroup V₂] [Module K₂ V₂]
-  {I₁ : K₁ →+* K} {I₂ : K₂ →+* K} {I₁' : K₁ →+* K}
+  {I₁ : K₁ →+* K} {I₁' : K₁ →+* K}
 
 /-- A set of orthogonal vectors `v` with respect to some sesquilinear map `B` is linearly
   independent if for all `i`, `B (v i) (v i) ≠ 0`. -/
@@ -81,7 +80,7 @@ theorem linearIndependent_of_isOrthoᵢ {B : V₁ →ₛₗ[I₁] V₁ →ₛₗ
     (hv₁ : B.IsOrthoᵢ v) (hv₂ : ∀ i, B (v i) (v i) ≠ 0) : LinearIndependent K₁ v := by
   rw [linearIndependent_iff']
   intro s w hs i hi
-  have : B (s.sum fun i : n ↦ w i • v i) (v i) = 0 := by rw [hs, map_zero, LinearMap.zero_apply]
+  have : B (s.sum fun i : n ↦ w i • v i) (v i) = 0 := by rw [hs, map_zero, zero_apply]
   have hsum : (s.sum fun j : n ↦ I₁ (w j) • B (v j) (v i)) = I₁ (w i) • B (v i) (v i) := by
     apply Finset.sum_eq_single_of_mem i hi
     intro j _hj hij
@@ -188,7 +187,7 @@ section PositiveSemidefinite
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] {I₁ I₂ : R →+* R}
 
-/-- A sesquilinear form `B` is **nonnegative** if for any `x` we have `0 ≤ B x x`. -/
+/-- A sesquilinear form `B` is *nonnegative* if for any `x` we have `0 ≤ B x x`. -/
 structure IsNonneg [LE R] (B : M →ₛₗ[I₁] M →ₛₗ[I₂] R) where
   nonneg : ∀ x, 0 ≤ B x x
 
@@ -206,7 +205,7 @@ protected lemma IsNonneg.smul [Preorder R] [PosMulMono R] {B : M →ₛₗ[I₁]
     (hB : B.IsNonneg) (hc : 0 ≤ c) : (c • B).IsNonneg where
   nonneg x := mul_nonneg hc (hB.nonneg x)
 
-/-- A sesquilinear form `B` is **positive semidefinite** if it is symmetric and nonnegative. -/
+/-- A sesquilinear form `B` is *positive semidefinite* if it is symmetric and nonnegative. -/
 structure IsPosSemidef [LE R] (B : M →ₛₗ[I₁] M →ₗ[R] R) extends
   isSymm : B.IsSymm,
   isNonneg : B.IsNonneg
@@ -249,7 +248,7 @@ theorem IsAlt.self_eq_zero (x : M₁) : B x x = 0 :=
 theorem IsAlt.eq_of_add_add_eq_zero [IsCancelAdd M] {a b c : M₁} (hAdd : a + b + c = 0) :
     B a b = B b c := by
   have : B a a + B a b + B a c = B a c + B b c + B c c := by
-    simp_rw [← map_add, ← map_add₂, hAdd, map_zero, LinearMap.zero_apply]
+    simp_rw [← map_add, ← map_add₂, hAdd, map_zero, zero_apply]
   rw [H, H, zero_add, add_zero, add_comm] at this
   exact add_left_cancel this
 
@@ -280,18 +279,18 @@ end CommSemiring
 
 section Semiring
 
-variable [CommRing R] [AddCommGroup M] [Module R M] [CommSemiring R₁] [AddCommMonoid M₁]
+variable [CommRing R] [CommSemiring R₁] [AddCommMonoid M₁]
   [Module R₁ M₁] {I : R₁ →+* R}
 
 theorem isAlt_iff_eq_neg_flip [NoZeroDivisors R] [CharZero R] {B : M₁ →ₛₗ[I] M₁ →ₛₗ[I] R} :
     B.IsAlt ↔ B = -B.flip := by
   constructor <;> intro h
   · ext
-    simp_rw [LinearMap.neg_apply, flip_apply]
+    simp_rw [neg_apply, flip_apply]
     exact (h.neg _ _).symm
   intro x
   let h' := congr($h x x)
-  simp only [LinearMap.neg_apply, flip_apply, ← add_eq_zero_iff_eq_neg] at h'
+  simp only [neg_apply, flip_apply, ← add_eq_zero_iff_eq_neg] at h'
   exact add_self_eq_zero.mp h'
 
 end Semiring
@@ -308,74 +307,110 @@ section AdjointPair
 
 section AddCommMonoid
 
-variable [CommSemiring R]
-variable [AddCommMonoid M] [Module R M]
-variable [AddCommMonoid M₁] [Module R M₁]
-variable [AddCommMonoid M₂] [Module R M₂]
-variable [AddCommMonoid M₃] [Module R M₃]
-variable {I : R →+* R}
-variable {B : M →ₗ[R] M →ₛₗ[I] M₃} {B' : M₁ →ₗ[R] M₁ →ₛₗ[I] M₃} {B'' : M₂ →ₗ[R] M₂ →ₛₗ[I] M₃}
-variable {f f' : M →ₗ[R] M₁} {g g' : M₁ →ₗ[R] M}
-variable (B B' f g)
+variable {R₁ R₂ R₃ S₁ S₂ S₃ T₁ T₂ : Type*}
+variable [Semiring R₁] [Semiring R₂] [Semiring R₃]
+variable [Semiring S₁] [Semiring S₂] [Semiring S₃]
+variable [Semiring T₁] [Semiring T₂]
+variable {M N M' N' M'' N'' P : Type*}
+variable [AddCommMonoid M] [Module R₁ M] [AddCommMonoid N] [Module S₁ N]
+variable [AddCommMonoid M'] [Module R₂ M'] [AddCommMonoid N'] [Module S₂ N']
+variable [AddCommMonoid M''] [Module R₃ M''] [AddCommMonoid N''] [Module S₃ N'']
+variable [AddCommMonoid P] [Module T₁ P] [Module T₂ P] [SMulCommClass T₂ T₁ P]
+variable {σ₁ : R₁ →+* T₁} {σ₂ : S₁ →+* T₂}
+variable {ρ₁ : R₂ →+* T₁} {ρ₂ : S₂ →+* T₂}
+variable {π₁ : R₃ →+* T₁} {π₂ : S₃ →+* T₂}
 
-/-- Given a pair of modules equipped with bilinear maps, this is the condition for a pair of
-maps between them to be mutually adjoint. -/
-def IsAdjointPair (f : M → M₁) (g : M₁ → M) :=
+variable (B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P) (B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P)
+  {B'' : M'' →ₛₗ[π₁] N'' →ₛₗ[π₂] P}
+
+/-- `f : M → M'` and `g : N' → N` are mutually adjoint w.r.t. the pairings `B` and `B'`. -/
+def IsAdjointPair (f : M → M') (g : N' → N) :=
   ∀ x y, B' (f x) y = B x (g y)
 
-variable {B B' f g}
+variable {B B'}
 
-theorem isAdjointPair_iff_comp_eq_compl₂ : IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g := by
-  constructor <;> intro h
-  · ext x y
-    rw [comp_apply, compl₂_apply]
-    exact h x y
-  · intro _ _
-    rw [← compl₂_apply, ← comp_apply, h]
+theorem isAdjointPair_iff_comp_eq_compl₂
+    {α : R₁ →+* R₂} {β : S₂ →+* S₁}
+    [RingHomCompTriple α ρ₁ σ₁] [RingHomCompTriple β σ₂ ρ₂]
+    {f : M →ₛₗ[α] M'} {g : N' →ₛₗ[β] N} :
+    IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g :=
+  ⟨fun h ↦ ext fun x ↦ ext (h x), fun h x y ↦ congr($h x y)⟩
 
-theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by
-  simp only [Pi.zero_apply, map_zero, LinearMap.zero_apply]
+attribute [local instance] SMulCommClass.symm in
+@[simp]
+theorem isAdjointPair_flip_iff {f : M → M'} {g : N' → N} :
+    IsAdjointPair B'.flip B.flip g f ↔ IsAdjointPair B B' f g :=
+  ⟨fun h x y ↦ (h y x).symm, fun h y x ↦ (h x y).symm⟩
 
-theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : M → M) :=
+theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by simp
+
+theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : N → N) :=
   fun _ _ ↦ rfl
 
-theorem isAdjointPair_one : IsAdjointPair B B (1 : Module.End R M) (1 : Module.End R M) :=
+theorem isAdjointPair_one :
+    IsAdjointPair B B (1 : Module.End R₁ M) (1 : Module.End S₁ N) :=
   isAdjointPair_id
 
-theorem IsAdjointPair.add {f f' : M → M₁} {g g' : M₁ → M} (h : IsAdjointPair B B' f g)
-    (h' : IsAdjointPair B B' f' g') :
+theorem IsAdjointPair.add {f f' : M → M'} {g g' : N' → N}
+    (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B B' f' g') :
     IsAdjointPair B B' (f + f') (g + g') := fun x _ ↦ by
   rw [Pi.add_apply, Pi.add_apply, B'.map_add₂, (B x).map_add, h, h']
 
-theorem IsAdjointPair.comp {f : M → M₁} {g : M₁ → M} {f' : M₁ → M₂} {g' : M₂ → M₁}
+theorem IsAdjointPair.comp {f : M → M'} {g : N' → N} {f' : M' → M''} {g' : N'' → N'}
     (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B' B'' f' g') :
     IsAdjointPair B B'' (f' ∘ f) (g ∘ g') := fun _ _ ↦ by
   rw [Function.comp_def, Function.comp_def, h', h]
 
-theorem IsAdjointPair.mul {f g f' g' : Module.End R M} (h : IsAdjointPair B B f g)
-    (h' : IsAdjointPair B B f' g') : IsAdjointPair B B (f * f') (g' * g) :=
-  h'.comp h
-
-end AddCommMonoid
+theorem IsAdjointPair.mul {f f' : Module.End R₁ M} {g g' : Module.End S₁ N}
+    (h : IsAdjointPair B B f g) (h' : IsAdjointPair B B f' g') :
+    IsAdjointPair B B (f * f') (g' * g) := h'.comp h
 
 section AddCommGroup
 
-variable [CommRing R]
-variable [AddCommGroup M] [Module R M]
-variable [AddCommGroup M₁] [Module R M₁]
-variable [AddCommGroup M₂] [Module R M₂]
-variable {B : M →ₗ[R] M →ₗ[R] M₂} {B' : M₁ →ₗ[R] M₁ →ₗ[R] M₂}
-variable {f f' : M → M₁} {g g' : M₁ → M}
+variable {M' N P : Type*}
+variable [AddCommGroup N] [Module S₁ N]
+variable [AddCommGroup M'] [Module R₂ M']
+variable [AddCommGroup P] [Module T₁ P] [Module T₂ P] [SMulCommClass T₂ T₁ P]
+
+variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P}
+variable {f f' : M → M'} {g g' : N' → N}
 
 theorem IsAdjointPair.sub (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B B' f' g') :
     IsAdjointPair B B' (f - f') (g - g') := fun x _ ↦ by
   rw [Pi.sub_apply, Pi.sub_apply, B'.map_sub₂, (B x).map_sub, h, h']
 
-theorem IsAdjointPair.smul (c : R) (h : IsAdjointPair B B' f g) :
-    IsAdjointPair B B' (c • f) (c • g) := fun _ _ ↦ by
-  simp [h _]
-
 end AddCommGroup
+
+section Module
+
+variable {T : Type*} [Semiring T] [Module T P] [SMulCommClass T T P]
+
+section RingHom
+
+variable {σ₁ : R₁ →+* T} {σ₂ : S₁ →+* T} {ρ₁ : R₂ →+* T} {ρ₂ : S₂ →+* T}
+variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P}
+
+theorem IsAdjointPair.smulₛₗ (κ : R₂ →+* S₁) [RingHomCompTriple κ σ₂ ρ₁]
+    {f : M → M'} {g : N' → N} (c : R₂) (h : IsAdjointPair B B' f g) :
+    IsAdjointPair B B' (c • f) (κ c • g) := fun x y ↦ by
+  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', smul_apply, map_smulₛₗ (B x), h x y,
+    RingHomCompTriple.comp_apply]
+
+end RingHom
+
+variable {R : Type*} [Semiring R]
+variable [Module R M] [Module R M'] [Module R N] [Module R N']
+variable {ρ : R →+* T}
+variable {B : M →ₛₗ[ρ] N →ₛₗ[ρ] P} {B' : M' →ₛₗ[ρ] N' →ₛₗ[ρ] P}
+
+theorem IsAdjointPair.smul {f : M → M'} {g : N' → N} (c : R)
+    (h : IsAdjointPair B B' f g) :
+    IsAdjointPair B B' (c • f) (c • g) :=
+  h.smulₛₗ (.id R) c
+
+end Module
+
+end AddCommMonoid
 
 section OrthogonalMap
 
@@ -387,7 +422,7 @@ bi-invariant with respect to `f`. -/
 def IsOrthogonal : Prop :=
   ∀ x y, B (f x) (f y) = B x y
 
-variable {B f}
+variable {B}
 
 @[simp]
 lemma _root_.LinearEquiv.isAdjointPair_symm_iff {f : M ≃ M} :
@@ -400,7 +435,7 @@ lemma isOrthogonal_of_forall_apply_same {F : Type*} [FunLike F M M] [LinearMapCl
   intro x y
   suffices 2 * B (f x) (f y) = 2 * B x y from h this
   have := hf (x + y)
-  simp only [map_add, LinearMap.add_apply, hf x, hf y, show B y x = B x y from hB.eq y x] at this
+  simp only [map_add, add_apply, hf x, hf y, show B y x = B x y from hB.eq y x] at this
   rw [show B (f y) (f x) = B (f x) (f y) from hB.eq (f y) (f x)] at this
   simp only [add_assoc, add_right_inj] at this
   simp only [← add_assoc, add_left_inj] at this
@@ -612,10 +647,10 @@ theorem flip_nondegenerate : B.flip.Nondegenerate ↔ B.Nondegenerate :=
 
 theorem separatingLeft_iff_linear_nontrivial : B.SeparatingLeft ↔ ∀ x : M₁, B x = 0 → x = 0 := by
   constructor <;> intro h x hB
-  · simpa only [hB, LinearMap.zero_apply, eq_self_iff_true, forall_const] using h x
+  · simpa [hB] using h x
   have h' : B x = 0 := by
     ext
-    rw [LinearMap.zero_apply]
+    rw [zero_apply]
     exact hB _
   exact h x h'
 
@@ -808,7 +843,7 @@ lemma apply_smul_sub_smul_sub_eq [CommRing R] [AddCommGroup M] [Module R M]
 variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M] (B : LinearMap.BilinForm R M)
 
-/-- The **Cauchy-Schwarz inequality** for positive semidefinite forms. -/
+/-- The *Cauchy-Schwarz inequality* for positive semidefinite forms. -/
 @[wikidata Q190546]
 lemma apply_mul_apply_le_of_forall_zero_le (hs : ∀ x, 0 ≤ B x x) (x y : M) :
     (B x y) * (B y x) ≤ (B x x) * (B y y) := by
@@ -828,13 +863,13 @@ lemma apply_mul_apply_le_of_forall_zero_le (hs : ∀ x, 0 ≤ B x x) (x y : M) :
       · simpa [hx, hy, le_neg_iff_add_nonpos_left] using hs (x - y)
       · simpa [hx, hy] using hs (x + y)
 
-/-- The **Cauchy-Schwarz inequality** for positive semidefinite symmetric forms. -/
+/-- The *Cauchy-Schwarz inequality* for positive semidefinite symmetric forms. -/
 lemma apply_sq_le_of_symm (hs : ∀ x, 0 ≤ B x x) (hB : B.IsSymm) (x y : M) :
     (B x y) ^ 2 ≤ (B x x) * (B y y) := by
   rw [show (B x y) ^ 2 = (B x y) * (B y x) by rw [sq, ← hB.eq, RingHom.id_apply]]
   exact apply_mul_apply_le_of_forall_zero_le B hs x y
 
-/-- The equality case of **Cauchy-Schwarz**. -/
+/-- The equality case of *Cauchy-Schwarz*. -/
 lemma not_linearIndependent_of_apply_mul_apply_eq (hp : ∀ x, x ≠ 0 → 0 < B x x)
     (x y : M) (he : (B x y) * (B y x) = (B x x) * (B y y)) :
     ¬ LinearIndependent R ![x, y] := by
@@ -888,7 +923,7 @@ lemma nondegenerate_restrict_iff_disjoint_ker (hs : ∀ x, 0 ≤ B x x) (hB : B.
 
 variable [IsTorsionFree R M]
 
-/-- Strict **Cauchy-Schwarz** is equivalent to linear independence for positive definite forms. -/
+/-- Strict *Cauchy-Schwarz* is equivalent to linear independence for positive definite forms. -/
 lemma apply_mul_apply_lt_iff_linearIndependent (hp : ∀ x, x ≠ 0 → 0 < B x x) (x y : M) :
     B x y * B y x < B x x * B y y ↔ LinearIndependent R ![x, y] := by
   have hle z : 0 ≤ B z z := by obtain rfl | hz := eq_or_ne z 0 <;> simp [le_of_lt, *]
@@ -902,7 +937,7 @@ lemma apply_mul_apply_lt_iff_linearIndependent (hp : ∀ x, x ≠ 0 → 0 < B x 
     by_cases hs : s = 0; · simp_all
     suffices
         (B (r • x) (r • x)) * (B (s • y) (s • y)) = (B (r • x) (s • y)) * (B (s • y) (r • x)) by
-      simp only [map_smul, LinearMap.smul_apply, smul_eq_mul] at this
+      simp only [map_smul, smul_apply, smul_eq_mul] at this
       rw [show r * (r * (B x) x) * (s * (s * (B y) y)) = (r * r * s * s) * ((B x) x * (B y) y) by
         ring, show s * (r * (B x) y) * (r * (s * (B y) x)) = (r * r * s * s) * ((B x) y * (B y) x)
         by ring] at this
@@ -914,7 +949,7 @@ lemma apply_mul_apply_lt_iff_linearIndependent (hp : ∀ x, x ≠ 0 → 0 < B x 
     exact not_linearIndependent_of_apply_mul_apply_eq B hp x y (le_antisymm
       (apply_mul_apply_le_of_forall_zero_le B hle x y) h)
 
-/-- Strict **Cauchy-Schwarz** is equivalent to linear independence for positive definite symmetric
+/-- Strict *Cauchy-Schwarz* is equivalent to linear independence for positive definite symmetric
 forms. -/
 lemma apply_sq_lt_iff_linearIndependent_of_symm (hp : ∀ x, x ≠ 0 → 0 < B x x) (hB : B.IsSymm)
     (x y : M) : B x y ^ 2 < B x x * B y y ↔ LinearIndependent R ![x, y] := by

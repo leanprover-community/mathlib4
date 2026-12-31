@@ -246,7 +246,7 @@ theorem csSup_eq_of_is_forall_le_of_forall_le_imp_ge (hs : s.Nonempty) (h_is_ub 
 lemma WithTop.le_coe_csInf {a : WithTop α} (hs : s.Nonempty) (h : ∀ b ∈ s, a ≤ (b : WithTop α)) :
     a ≤ (sInf s : α) := by
   obtain ⟨b, hb⟩ := hs
-  obtain ⟨a, rfl, _⟩ := WithTop.le_coe_iff.mp (h b hb)
+  obtain ⟨a, rfl, -⟩ := WithTop.le_coe_iff.mp (h b hb)
   simp only [WithTop.coe_le_coe] at h ⊢
   exact le_csInf ⟨b, hb⟩ h
 
@@ -366,8 +366,6 @@ lemma sSup_iUnion_Iic (f : ι → α) : sSup (⋃ (i : ι), Iic (f i)) = ⨆ i, 
 theorem csSup_eq_top_of_top_mem [OrderTop α] {s : Set α} (hs : ⊤ ∈ s) : sSup s = ⊤ :=
   eq_top_iff.2 <| le_csSup (OrderTop.bddAbove s) hs
 
-open Function
-
 variable [WellFoundedLT α]
 
 @[to_dual]
@@ -425,7 +423,7 @@ variable [ConditionallyCompleteLinearOrderBot α] {s : Set α} {a : α}
 
 theorem isLUB_csSup' {s : Set α} (hs : BddAbove s) : IsLUB s (sSup s) := by
   rcases eq_empty_or_nonempty s with (rfl | hne)
-  · simp only [sSup_empty, isLUB_empty]
+  · simp
   · exact isLUB_csSup hne hs
 
 /-- In conditionally complete orders with a bottom element, the nonempty condition can be omitted
@@ -561,7 +559,7 @@ theorem MonotoneOn.sInf_image_Icc [Preorder α] [PartialOrder β] [OrderInfSet �
     (h' : MonotoneOn f (Icc a b)) : sInf (f '' Icc a b) = f a := by
   refine IsGLB.sInf_eq <| isGLB_iff_le_iff.mpr (fun b' ↦ ⟨?_, ?_⟩)
   · intro hb'
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     exact hb'.trans <| h' (left_mem_Icc.mpr hab) hx hx.1
   · exact fun hb' ↦ hb' ⟨a, by simp [hab]⟩
 
@@ -585,7 +583,7 @@ section
 variable [ConditionallyCompleteLattice α] [ConditionallyCompleteLattice β]
   [PartialOrder γ] [OrderSupSet γ] {s : Set α} {t : Set β}
 
-variable {l u : α → β → γ} {l₁ u₁ : β → γ → α} {l₂ u₂ : α → γ → β}
+variable {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
 to_dual_name_hint L U, L₁ U₁, L₂ U₂
 
 @[to_dual]

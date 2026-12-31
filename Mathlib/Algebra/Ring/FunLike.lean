@@ -9,8 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.FunLike
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Algebra.Ring.Pi
 
-import Mathlib.Tactic.Finiteness.Attr
-
 /-! # Ring instances for `FunLike` types
 In this file we define various instances related to ring for `FunLike` types.
 There are two different variants: either the multiplication is given by composition or it is
@@ -22,7 +20,7 @@ typeclass searches. See {library_note}`IsApply classes`.
 
 public section
 
-variable {F α R : Type*} {β : α → Type*}
+variable {F α : Type*} {β : α → Type*}
 
 namespace FunLike
 

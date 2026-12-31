@@ -18,7 +18,7 @@ a `gcongr` call with holes specified by selecting subexpressions in the goal.
 
 public meta section
 
-open Lean Meta Server ProofWidgets
+open Lean ProofWidgets
 
 /-- Return the link text and inserted text above and below of the gcongr widget. -/
 @[nolint unusedArguments]

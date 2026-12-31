@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Final
 
 import Mathlib.CategoryTheory.Filtered.OfColimitCommutesFiniteLimit
-import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 import Mathlib.CategoryTheory.Limits.Preserves.Grothendieck
