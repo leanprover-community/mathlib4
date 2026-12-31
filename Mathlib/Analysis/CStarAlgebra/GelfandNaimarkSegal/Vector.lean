@@ -128,25 +128,19 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
   have : ‖f‖ - ε ^ 2 / 64 < (f α).re := by exact_mod_cast (lt_def.mp (sub_lt_comm.mp this)).left
   have : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
-    _ = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
-    _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
+    _ < - ε ^ 2 / 64 + (f α).re := by field_simp; nlinarith
     _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
   simp only [dist_eq_norm, ← coe_sub, norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS,
     star_sub, unitInterval.star_eq b, unitInterval.star_eq α]
   calc
     _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
-      noncomm_ring
-      repeat grw [mul_self_le_of_nonneg_of_norm_le_one (e := _) (by grind) (by grind)]
+      noncomm_ring; repeat grw [mul_self_le_of_nonneg_of_norm_le_one (e := _) (by grind) (by grind)]
       simp
     _ = (f b).re - (f (b * α)).re - (f (b * α)).re + (f α).re := by
-      congr 3
-      rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]
-      grind
+      congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
     _ < (f b).re - (‖f‖ - (ε ^ 2 / 32)) - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by grw [this, this]
-    _ = (f b).re - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by ring
-    _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + ‖f‖ := by
-      grw [f.unitBallBoundedByOpNorm_re b, f.unitBallBoundedByOpNorm_re α]
-    _ = ε ^ 2 / 16 := by ring
+    _ ≤ ε ^ 2 / 16 := by
+      grw [f.unitBallBoundedByOpNorm_re b, f.unitBallBoundedByOpNorm_re α]; ring_nf; rfl
 
 /--
 The vector associated to the GNS representation. Defined as the limit in `f.GNS` of the approximate
