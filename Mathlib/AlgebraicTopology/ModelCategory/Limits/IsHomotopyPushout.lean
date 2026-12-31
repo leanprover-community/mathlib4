@@ -42,6 +42,7 @@ lemma _root_.CategoryTheory.CommSq.isHomotopyPushout_iff
   ⟨fun h ↦ h.isHomotopyColimit, fun h ↦ { toCommSq := sq, isHomotopyColimit := h }⟩
 
 namespace IsHomotopyPushout
+
 lemma iff_of_weakEquivalences
     {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : CommSq t l r b)
     {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄} (sq' : CommSq t' l' r' b')
@@ -131,7 +132,66 @@ end
 
 section ModelCategory
 
-example [ModelCategory C] : HasHomotopyColimitsOfShape WalkingSpan C := inferInstance
+variable [ModelCategory C]
+
+attribute [local instance] FunctorCategory.projectiveModelStructure.modelCategory
+
+example : HasHomotopyColimitsOfShape WalkingSpan C := inferInstance
+
+namespace IsHomotopyPushout
+
+lemma iff_of_isHomotopyPushout
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄}
+    (sq' : IsHomotopyPushout t' l' r' b')
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : CommSq t l r b)
+    (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) (f₄ : X₄ ⟶ Y₄)
+    (commt : t ≫ f₂ = f₁ ≫ t' := by cat_disch)
+    (comml : l ≫ f₃ = f₁ ≫ l' := by cat_disch)
+    (commr : r ≫ f₄ = f₂ ≫ r' := by cat_disch)
+    (commb : b ≫ f₄ = f₃ ≫ b' := by cat_disch)
+    (_ : WeakEquivalence f₁ := by infer_instance)
+    (_ : WeakEquivalence f₂ := by infer_instance)
+    (_ : WeakEquivalence f₃ := by infer_instance) :
+    IsHomotopyPushout t l r b ↔ WeakEquivalence f₄ := by
+  refine ⟨fun sq ↦ sq.isHomotopyColimit.weakEquivalence' sq'.isHomotopyColimit
+    (spanHomMk f₁ f₂ f₃) f₄ ?_ ?_, fun _ ↦ of_weakEquivalences' sq' sq f₁ f₂ f₃ f₄⟩
+  · ext (_ | _ | _)
+    · simp [commr, reassoc_of% commt]
+    · cat_disch
+    · cat_disch
+  · rw [FunctorCategory.weakEquivalence_iff]
+    rintro (_ | _ | _) <;> assumption
+
+lemma iff_of_isHomotopyPushout'
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : IsHomotopyPushout t l r b)
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄} (sq' : CommSq t' l' r' b')
+    (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) (f₄ : X₄ ⟶ Y₄)
+    (commt : t ≫ f₂ = f₁ ≫ t' := by cat_disch)
+    (comml : l ≫ f₃ = f₁ ≫ l' := by cat_disch)
+    (commr : r ≫ f₄ = f₂ ≫ r' := by cat_disch)
+    (commb : b ≫ f₄ = f₃ ≫ b' := by cat_disch)
+    (_ : WeakEquivalence f₁ := by infer_instance)
+    (_ : WeakEquivalence f₂ := by infer_instance)
+    (_ : WeakEquivalence f₃ := by infer_instance) :
+    IsHomotopyPushout t' l' r' b' ↔ WeakEquivalence f₄ := by
+  refine ⟨fun h ↦ sq.isHomotopyColimit.weakEquivalence' h.isHomotopyColimit
+    (spanHomMk f₁ f₂ f₃) f₄ ?_ ?_, fun _ ↦ of_weakEquivalences sq sq' f₁ f₂ f₃ f₄⟩
+  · ext (_ | _ | _)
+    · simp [commr, reassoc_of% commt]
+    · cat_disch
+    · cat_disch
+  · rw [FunctorCategory.weakEquivalence_iff]
+    rintro (_ | _ | _) <;> assumption
+
+lemma _root_.CategoryTheory.IsPushout.isHomotopyPushout
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
+    [IsCofibrant X₁] [Cofibration t] [Cofibration l]
+    (sq : IsPushout t l r b) :
+    IsHomotopyPushout t l r b where
+  w := sq.w
+  isHomotopyColimit := .of_isColimit sq.isColimit
+
+end IsHomotopyPushout
 
 end ModelCategory
 
