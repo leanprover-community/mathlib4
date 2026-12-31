@@ -14,11 +14,9 @@ public import Mathlib.RingTheory.Valuation.Basic
 The support of a valuation `v : Valuation R Γ₀` is `supp v`. If `J` is an ideal of `R`
 with `h : J ⊆ supp v` then the induced valuation
 on `R / J` = `Ideal.Quotient J` is `onQuot v h`.
-
 -/
 
 @[expose] public section
-
 
 namespace Valuation
 
@@ -39,8 +37,8 @@ def onQuot {J : Ideal R} (hJ : J ≤ supp v) : Valuation (R ⧸ J) Γ₀ where
   toFun := v.onQuotVal hJ
   map_zero' := v.map_zero
   map_one' := v.map_one
-  map_mul' xbar ybar := Quotient.ind₂' v.map_mul xbar ybar
-  map_add_le_max' xbar ybar := Quotient.ind₂' v.map_add xbar ybar
+  map_mul' xbar ybar := Quotient.ind₂ v.map_mul xbar ybar
+  map_add_le_max' xbar ybar := Quotient.ind₂ v.map_add xbar ybar
 
 @[simp]
 theorem onQuot_comap_eq {J : Ideal R} (hJ : J ≤ supp v) :

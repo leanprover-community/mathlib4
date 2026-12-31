@@ -5,7 +5,7 @@ Authors: Anthony Bordg
 -/
 module
 
-public import Mathlib.Data.Rel
+public import Mathlib.Basic.Rel
 
 /-!
 # The Galois Connection Induced by a Relation
@@ -64,8 +64,6 @@ def leftFixedPoints := {J : Set α | R.rightDual (R.leftDual J) = J}
 /-- `rightFixedPoints` is the set of elements `I : Set β` satisfying `leftDual (rightDual I) = I`.
 -/
 def rightFixedPoints := {I : Set β | R.leftDual (R.rightDual I) = I}
-
-open GaloisConnection
 
 /-- `leftDual` maps every element `J` to `rightFixedPoints`. -/
 theorem leftDual_mem_rightFixedPoint (J : Set α) : R.leftDual J ∈ R.rightFixedPoints := by

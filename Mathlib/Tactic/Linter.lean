@@ -4,6 +4,7 @@ Most syntax linters, in particular the ones enabled by default, are imported in 
 this file contains all linters not imported in that file.
 
 This file is ignored by `shake`:
+
 * it is in `ignoreAll`, meaning that all its imports are considered necessary;
 * it is in `ignoreImport`, meaning that where it is imported, it is considered necessary.
 -/
@@ -15,5 +16,3 @@ public import Mathlib.Tactic.Linter.PPRoundtrip
 public import Mathlib.Tactic.Linter.PrivateModule
 public import Mathlib.Tactic.Linter.UnusedInstancesInType
 public import Mathlib.Tactic.Linter.UpstreamableDecl
-
-set_option linter.style.header false

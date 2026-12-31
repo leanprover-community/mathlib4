@@ -5,8 +5,8 @@ Authors: Michal Staromiejski
 -/
 module
 
-public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.RingTheory.LocalRing.Defs
 
 /-!
@@ -21,13 +21,13 @@ namespace IsLocalRing
 
 variable {R S} [Semiring R] [Semiring S]
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 /-- If a (semi)ring `R` in which every element is either invertible or a zero divisor
 embeds in a local (semi)ring `S`, then `R` is local. -/
 theorem of_injective [IsLocalRing S] {f : R →+* S} (hf : Function.Injective f)
     (h : ∀ a, a ∈ R⁰ → IsUnit a) : IsLocalRing R := by
-  haveI : Nontrivial R := f.domain_nontrivial
+  have : Nontrivial R := f.domain_nontrivial
   refine .of_is_unit_or_is_unit_of_add_one fun {a b} hab ↦
     (IsLocalRing.isUnit_or_isUnit_of_add_one (map_add f .. ▸ map_one f ▸ congrArg f hab)).imp ?_ ?_
   <;> exact h _ ∘ mem_nonZeroDivisors_of_injective hf ∘ IsUnit.mem_nonZeroDivisors

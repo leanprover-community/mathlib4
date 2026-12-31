@@ -5,8 +5,8 @@ Authors: Arthur Paulino, Gabriel Ebner, Kyle Miller
 -/
 module
 
-public meta import Lean.Meta.Tactic.Util
 public meta import Lean.Elab.Tactic.Basic
+public meta import Lean.Meta.Tactic.Util
 public import Mathlib.Init
 
 /-!
@@ -141,6 +141,7 @@ def runUse (eager : Bool) (discharger : TacticM Unit) (args : List Term) : Tacti
 /-- `use_discharger` is used by `use` to discharge side goals.
 
 This is an extensible tactic using `macro_rules`. By default it can:
+
 * rewrite a goal `∃ _ : p, q` into `p ∧ q` if `p` is in Prop;
 * solve the goal `p ∧ q` by creating subgoals `p` and `q`;
 * apply `rfl`;
@@ -191,7 +192,7 @@ than just `try trivial`).
 
 Examples:
 
-```lean
+```code lean
 example : ∃ x : Nat, x = x := by use 42
 
 example : ∃ x : Nat, ∃ y : Nat, x = y := by use 42, 42

@@ -5,7 +5,7 @@ Authors: Mario Carneiro, Eric Wieser
 -/
 module
 
-import all Mathlib.Tactic.NormNum.Prime  -- for accessing `evalMinFac.core`
+public meta import Batteries.Lean.Expr
 public import Mathlib.Data.Nat.Factors
 public import Mathlib.Tactic.NormNum.Prime
 
@@ -67,7 +67,8 @@ theorem FactorsHelper.primeFactorsList_eq {n : ℕ} {l : List ℕ} (H : FactorsH
   ((Nat.primeFactorsList_unique h₃ h₂).eq_of_pairwise'
      this (Nat.primeFactorsList_sorted _).pairwise).symm
 
-open Lean Elab Tactic Qq
+open Lean
+open scoped Qq
 
 /-- Given `n` and `a` (in expressions `en` and `ea`) corresponding to literal numerals
 (in `enl` and `eal`), returns `(l, ⊢ factorsHelper n a l)`. -/
@@ -112,7 +113,7 @@ private partial def evalPrimeFactorsListAux
       have ehp₂ : Q(Nat.blt $ea $eb = true) :=
         have : a < b := lt_of_le_of_ne' hab h_ba_eq
         (q(Eq.refl (true)) : Expr)
-      let .isNat _ lit ehp₃ ← evalMinFac.core q($eb) q(inferInstance) q($eb) ehb b | failure
+      let .isNat _ lit ehp₃ ← evalMinFac.core q($eb) q($eb) ehb b | failure
       assertInstancesCommute
       have : $lit =Q $eb := ⟨⟩
       let ⟨l, p₄⟩ ← evalPrimeFactorsListAux ehm ehb
@@ -129,7 +130,7 @@ private partial def evalPrimeFactorsListAux
       let eh_a_lt_n : Q(Nat.blt $ea $en = true) :=
         have : a < n := by lia
         (q(Eq.refl true) : Expr)
-      let .isNat _ lit ehn_minFac ← evalMinFac.core q($en) q(inferInstance) q($enl) ehn n | failure
+      let .isNat _ lit ehn_minFac ← evalMinFac.core q($en) q($enl) ehn n | failure
       have : $lit =Q $en := ⟨⟩
       assertInstancesCommute
       pure ⟨q([$en]), q(FactorsHelper.singleton $en $eh_a_lt_n $ehn_minFac)⟩
@@ -154,7 +155,8 @@ def evalPrimeFactorsList
 
 end Mathlib.Meta.Simproc
 
-open Qq Mathlib.Meta.Simproc Mathlib.Meta.NormNum
+open Mathlib.Meta.Simproc Mathlib.Meta.NormNum
+open scoped Qq
 
 /-- A simproc for terms of the form `Nat.primeFactorsList (OfNat.ofNat n)`. -/
 simproc Nat.primeFactorsList_ofNat (Nat.primeFactorsList _) := .ofQ fun u α e => do

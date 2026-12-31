@@ -7,7 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.Bialgebra.Basic
-public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Bialgebra structure on `SymmetricAlgebra R M`
@@ -22,8 +21,6 @@ public noncomputable section
 namespace SymmetricAlgebra
 
 variable (R : Type*) [CommSemiring R] (M : Type*) [AddCommMonoid M] [Module R M]
-
-open scoped TensorProduct
 
 instance instBialgebra : Bialgebra R (SymmetricAlgebra R M) :=
   .ofAlgHom
@@ -54,7 +51,7 @@ instance instIsCocomm : Coalgebra.IsCocomm R (SymmetricAlgebra R M) where
       ext x
       simp
       abel
-    exact congr(($h).toLinearMap)
+    congrm ($h).toLinearMap
 
 @[simp]
 theorem counitAlgHom_eq :

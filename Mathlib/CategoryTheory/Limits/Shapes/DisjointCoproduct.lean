@@ -6,7 +6,6 @@ Authors: Bhavik Mehta, Christian Merten
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.StrictInitial
 
 /-!
@@ -38,11 +37,13 @@ variable {C : Type u} [Category.{v} C]
 /--
 We say the coproduct of the family `Xᵢ` is disjoint, if whenever we have a pullback diagram of the
 form
+
 ```
 Z  ⟶ X₁
 ↓    ↓
 X₂ ⟶ ∐ X
 ```
+
 `Z` is initial.
 -/
 class CoproductDisjoint {ι : Type*} (X : ι → C) : Prop where

@@ -5,10 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Order.Module.Defs
-public import Mathlib.Algebra.Field.Defs
-public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
+public import Mathlib.Algebra.Order.Module.Defs
+public import Mathlib.Tactic.Positivity.Core
 
 /-!
 # Ordered vector spaces
@@ -70,7 +69,7 @@ lemma smul_inv_lt_iff_of_neg (h : a < 0) : b₁ < a⁻¹ • b₂ ↔ b₂ < a �
 end Field
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Function
+open Lean Meta Qq
 
 variable {α β : Type*}
 
@@ -107,7 +106,7 @@ meta def evalSMul : PositivityExt where eval {_u α} zα pα? (e : Q($α)) :=
   match pα? with | none => pure .none | some pα => do
   let .app (.app (.app (.app (.app (.app
         (.const ``HSMul.hSMul [u1, _, _]) (β : Q(Type u1))) _) _) _)
-          (a : Q($β))) (b : Q($α)) ← whnfR e | throwError "failed to match hSMul"
+          (a : Q($β))) (b : Q($α)) ← whnf e | throwError "failed to match hSMul"
   let zM : Q(Zero $β) ← synthInstanceQ q(Zero $β)
   let pM : Q(PartialOrder $β) ← synthInstanceQ q(PartialOrder $β)
   -- Using `q()` here would be impractical, as we would have to manually `synthInstanceQ` all the

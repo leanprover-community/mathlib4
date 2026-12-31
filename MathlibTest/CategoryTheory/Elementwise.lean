@@ -1,5 +1,8 @@
-import Mathlib.Tactic.CategoryTheory.Elementwise
-import Mathlib.Algebra.Category.MonCat.Basic
+module
+
+public import Mathlib.Algebra.Category.MonCat.Basic
+public import Mathlib.CategoryTheory.ConcreteCategory.Elementwise
+public import Mathlib.Tactic.CategoryTheory.Elementwise
 
 set_option autoImplicit true
 
@@ -120,7 +123,6 @@ example {α β : Type} (f g : α ⟶ β) (w : f = g) (a : α) : f a = g a := by
   guard_hyp w : ∀ (x : α), f x = g x
   rw [w]
 
-
 example {α β : Type} (f g : α ⟶ β) (w : f ≫ 𝟙 β = g) (a : α) : f a = g a := by
   replace w := elementwise_of% w
   guard_hyp w : ∀ (x : α), f x = g x
@@ -224,12 +226,26 @@ example {α β : Type} (f g : α ⟶ β) (w : f = g) (a : α) : f a = g a := by
   guard_hyp w : ∀ (x : α), f x = g x
   rw [w]
 
-
 example {α β : Type} (f g : α ⟶ β) (w : f ≫ 𝟙 β = g) (a : α) : f a = g a := by
   replace w := elementwise_of% w
   guard_hyp w : ∀ (x : α), f x = g x
   rw [w]
 
 end ConcreteCategory
+
+section AlreadyDeclared
+
+open CategoryTheory.Limits
+
+-- Regression test: regenerating an `_apply` lemma that was already generated in an imported
+-- module (here `Mathlib.CategoryTheory.ConcreteCategory.Elementwise`) must error via
+-- `checkNotAlreadyDeclared` instead of panicking in `addDeclarationRangesFromSyntax`.
+/--
+error: `CategoryTheory.Limits.limit.w_apply` has already been declared
+-/
+#guard_msgs in
+attribute [elementwise] limit.w
+
+end AlreadyDeclared
 
 end ElementwiseTest
