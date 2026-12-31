@@ -48,7 +48,7 @@ def trunc (n : ℕ) : R⟦X⟧ →ₗ[R] R[X] where
   toFun := truncAux n
   map_add' φ ψ := by
     ext m
-    simp only [coeff_truncAux, Polynomial.coeff_add]
+    simp only [coeff_truncAux, Polynomial.coeff_add_apply]
     split_ifs with H
     · rfl
     · rw [zero_add]

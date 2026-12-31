@@ -206,7 +206,7 @@ theorem contract_one {f : R[X]} : contract 1 f = f := by
 
 theorem contract_add {p : ℕ} (hp : p ≠ 0) (f g : R[X]) :
     contract p (f + g) = contract p f + contract p g := by
-  ext; simp_rw [coeff_add, coeff_contract hp, coeff_add]
+  ext; simp [coeff_contract hp]
 
 theorem contract_mul_expand {p : ℕ} (hp : p ≠ 0) (f g : R[X]) :
     contract p (f * expand R p g) = contract p f * g := by

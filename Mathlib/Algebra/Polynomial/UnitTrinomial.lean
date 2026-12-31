@@ -48,18 +48,18 @@ variable {k m n u v w}
 
 theorem trinomial_leading_coeff' (hkm : k < m) (hmn : m < n) :
     (trinomial k m n u v w).coeff n = w := by
-  rw [trinomial_def, coeff_add, coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X_pow, coeff_C_mul_X_pow,
-    ite_eq_right (hkm.trans hmn).ne', ite_eq_right hmn.ne', ite_eq_left rfl, zero_add, zero_add]
+  simp_rw [trinomial_def, coeff_add_apply, coeff_C_mul_X_pow]
+  grind
 
 theorem trinomial_middle_coeff (hkm : k < m) (hmn : m < n) :
     (trinomial k m n u v w).coeff m = v := by
-  rw [trinomial_def, coeff_add, coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X_pow, coeff_C_mul_X_pow,
-    ite_eq_right hkm.ne', ite_eq_left rfl, ite_eq_right hmn.ne, zero_add, add_zero]
+  simp_rw [trinomial_def, coeff_add_apply, coeff_C_mul_X_pow]
+  grind
 
 theorem trinomial_trailing_coeff' (hkm : k < m) (hmn : m < n) :
     (trinomial k m n u v w).coeff k = u := by
-  rw [trinomial_def, coeff_add, coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X_pow, coeff_C_mul_X_pow,
-    ite_eq_left rfl, ite_eq_right hkm.ne, ite_eq_right (hkm.trans hmn).ne, add_zero, add_zero]
+  simp_rw [trinomial_def, coeff_add_apply, coeff_C_mul_X_pow]
+  grind
 
 theorem trinomial_natDegree (hkm : k < m) (hmn : m < n) (hw : w ≠ 0) :
     (trinomial k m n u v w).natDegree = n := by
@@ -166,7 +166,7 @@ theorem isUnitTrinomial_iff :
   replace hx := hp.2 k (mem_insert_self k {m, n})
   replace hy := hp.2 m (mem_insert_of_mem (mem_insert_self m {n}))
   replace hz := hp.2 n (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self n)))
-  simp_rw [coeff_add, coeff_C_mul, coeff_X_pow_self, mul_one, coeff_X_pow] at hx hy hz
+  simp_rw [coeff_add_apply, coeff_C_mul, coeff_X_pow_self, mul_one, coeff_X_pow] at hx hy hz
   rw [ite_eq_right hkm.ne, ite_eq_right (hkm.trans hmn).ne] at hx
   rw [ite_eq_right hkm.ne', ite_eq_right hmn.ne] at hy
   rw [ite_eq_right (hkm.trans hmn).ne', ite_eq_right hmn.ne'] at hz

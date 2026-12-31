@@ -77,7 +77,7 @@ theorem natDegree_add_le_iff_left {n : ℕ} (p q : R[X]) (qn : q.natDegree ≤ n
   refine ⟨fun h => ?_, fun h => natDegree_add_le_of_degree_le h qn⟩
   refine natDegree_le_iff_coeff_eq_zero.mpr fun m hm => ?_
   convert natDegree_le_iff_coeff_eq_zero.mp h m hm using 1
-  rw [coeff_add, natDegree_le_iff_coeff_eq_zero.mp qn _ hm, add_zero]
+  rw [coeff_add_apply, natDegree_le_iff_coeff_eq_zero.mp qn _ hm, add_zero]
 
 theorem natDegree_add_le_iff_right {n : ℕ} (p q : R[X]) (pn : p.natDegree ≤ n) :
     (p + q).natDegree ≤ n ↔ q.natDegree ≤ n := by
@@ -159,7 +159,7 @@ theorem coeff_pow_eq_ite_of_natDegree_le_of_le {o : ℕ}
       lt_of_le_of_lt (natDegree_pow_le_of_le m pn) (lt_of_le_of_ne mno h.symm)
 
 theorem coeff_add_eq_left_of_lt (qn : q.natDegree < n) : (p + q).coeff n = p.coeff n :=
-  (coeff_add _ _ _).trans <|
+  (coeff_add_apply ..).trans <|
     (congr_arg _ <| coeff_eq_zero_of_natDegree_lt qn).trans <| add_zero _
 
 theorem coeff_add_eq_right_of_lt (pn : p.natDegree < n) : (p + q).coeff n = q.coeff n := by
@@ -343,9 +343,7 @@ lemma natDegree_eq_one : p.natDegree = 1 ↔ ∃ a ≠ 0, ∃ b, C a * X + C b =
     obtain - | - | n := n
     · simp
     · simp
-    · simp only [coeff_add, coeff_mul_X, coeff_C_succ, add_zero]
-      rw [coeff_eq_zero_of_natDegree_lt]
-      simp [hp]
+    · simp [coeff_eq_zero_of_natDegree_lt, hp]
   · rintro ⟨a, ha, b, rfl⟩
     simp [ha]
 

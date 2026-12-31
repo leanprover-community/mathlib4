@@ -173,7 +173,7 @@ theorem degree_le_zero_iff : degree p ≤ 0 ↔ p = C (coeff p 0) :=
 theorem degree_add_eq_left_of_degree_lt (h : degree q < degree p) : degree (p + q) = degree p :=
   le_antisymm (max_eq_left_of_lt h ▸ degree_add_le _ _) <|
     degree_le_degree <| by
-      rw [coeff_add, coeff_natDegree_eq_zero_of_degree_lt h, add_zero]
+      rw [coeff_add_apply, coeff_natDegree_eq_zero_of_degree_lt h, add_zero]
       exact mt leadingCoeff_eq_zero.1 (ne_zero_of_degree_gt h)
 
 theorem degree_add_eq_right_of_degree_lt (h : degree p < degree q) : degree (p + q) = degree q := by
@@ -224,7 +224,7 @@ theorem degree_add_eq_of_leadingCoeff_add_ne_zero (h : leadingCoeff p + leadingC
         h <|
           show leadingCoeff p + leadingCoeff q = 0 by
             rw [HEq, max_self] at hlt
-            rw [leadingCoeff, leadingCoeff, natDegree_eq_of_degree_eq HEq, ← coeff_add]
+            rw [leadingCoeff, leadingCoeff, natDegree_eq_of_degree_eq HEq, ← coeff_add_apply]
             exact coeff_natDegree_eq_zero_of_degree_lt hlt
     | Or.inr (Or.inr hlt) => by
       rw [degree_add_eq_left_of_degree_lt hlt, max_eq_left_of_lt hlt]
@@ -261,9 +261,8 @@ theorem monic_of_degree_le (n : ℕ) (pn : p.degree ≤ n) (p1 : p.coeff n = 1) 
 
 theorem leadingCoeff_add_of_degree_lt (h : degree p < degree q) :
     leadingCoeff (p + q) = leadingCoeff q := by
-  have : coeff p (natDegree q) = 0 := coeff_natDegree_eq_zero_of_degree_lt h
-  simp only [leadingCoeff, natDegree_eq_of_degree_eq (degree_add_eq_right_of_degree_lt h), this,
-    coeff_add, zero_add]
+  rw [leadingCoeff, natDegree_eq_of_degree_eq (degree_add_eq_right_of_degree_lt h),
+    coeff_add_apply, coeff_natDegree_eq_zero_of_degree_lt h, zero_add, coeff_natDegree]
 
 theorem leadingCoeff_add_of_degree_lt' (h : degree q < degree p) :
     leadingCoeff (p + q) = leadingCoeff p := by
@@ -276,7 +275,7 @@ theorem leadingCoeff_add_of_degree_eq (h : degree p = degree q)
   have : natDegree (p + q) = natDegree p := by
     apply natDegree_eq_of_degree_eq
     rw [degree_add_eq_of_leadingCoeff_add_ne_zero hlc, h, max_self]
-  simp only [leadingCoeff, this, natDegree_eq_of_degree_eq h, coeff_add]
+  simp only [leadingCoeff, this, natDegree_eq_of_degree_eq h, coeff_add_apply]
 
 @[simp]
 theorem coeff_mul_degree_add_degree (p q : R[X]) :
@@ -652,7 +651,7 @@ variable [Semiring R]
 theorem leadingCoeff_X_pow_add_C {n : ℕ} (hn : 0 < n) {r : R} :
     (X ^ n + C r).leadingCoeff = 1 := by
   nontriviality R
-  rw [leadingCoeff, natDegree_X_pow_add_C, coeff_add, coeff_X_pow_self, coeff_C,
+  rw [leadingCoeff, natDegree_X_pow_add_C, coeff_add_apply, coeff_X_pow_self, coeff_C,
     ite_eq_right (pos_iff_ne_zero.mp hn), add_zero]
 
 @[simp]

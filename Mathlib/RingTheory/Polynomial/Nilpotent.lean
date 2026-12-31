@@ -85,7 +85,7 @@ protected lemma isNilpotent_iff :
       simpa [coeff_zero_eq_aeval_zero, hp] using congr(coeff $hk 0)
     rcases i with - | i
     · simpa [hp₀] using hr
-    simp only [coeff_add, coeff_C_succ, add_zero]
+    simp only [coeff_add_apply, coeff_C_succ, add_zero]
     apply hp
     simpa using Commute.isNilpotent_sub (Commute.all _ _) hpr hr
   · rcases i with - | i
@@ -169,10 +169,7 @@ theorem isUnit_iff_coeff_isUnit_isNilpotent :
 
 @[simp] lemma isUnit_C_add_X_mul_iff :
     IsUnit (C r + X * P) ↔ IsUnit r ∧ IsNilpotent P := by
-  have : ∀ i, coeff (C r + X * P) (i + 1) = coeff P i := by simp
-  simp_rw [isUnit_iff_coeff_isUnit_isNilpotent, Nat.forall_ne_zero_iff, this]
-  simp only [coeff_add, coeff_C_zero, mul_coeff_zero, coeff_X_zero, zero_mul, add_zero,
-    ← Polynomial.isNilpotent_iff]
+  simp [isUnit_iff_coeff_isUnit_isNilpotent, Nat.forall_ne_zero_iff, ← Polynomial.isNilpotent_iff]
 
 lemma isUnit_iff' :
     IsUnit P ↔ IsUnit (eval 0 P) ∧ IsNilpotent (P /ₘ X) := by

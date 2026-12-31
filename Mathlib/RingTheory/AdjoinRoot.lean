@@ -703,12 +703,8 @@ def powerBasisAux' (hg : g.Monic) : Basis (Fin g.natDegree) R (AdjoinRoot g) :=
   .ofEquivFun
     { toFun := fun f i => (modByMonicHom hg f).coeff i
       invFun := fun c => mk g <| ∑ i : Fin g.natDegree, monomial i (c i)
-      map_add' := fun f₁ f₂ =>
-        funext fun i => by simp only [(modByMonicHom hg).map_add, coeff_add, Pi.add_apply]
-      map_smul' := fun f₁ f₂ =>
-        funext fun i => by
-          simp only [(modByMonicHom hg).map_smul, AddMonoidAlgebra.coeff_smul_apply,
-            Pi.smul_apply, RingHom.id_apply]
+      map_add' _ _ := by ext; simp
+      map_smul' _ _ := by ext; simp
       left_inv f := AdjoinRoot.induction_on _ f fun f => Eq.symm <| mk_eq_mk.mpr <| by
         simp only [modByMonicHom_mk, sum_modByMonic_coeff hg degree_le_natDegree]
         rw [modByMonic_eq_sub_mul_div, sub_sub_cancel]

@@ -199,7 +199,7 @@ theorem smeval_at_natCast (q : ℕ[X]) : ∀ (n : ℕ), q.smeval (n : S) = q.sme
 
 theorem smeval_at_zero : p.smeval (0 : S) = (p.coeff 0) • (1 : S) := by
   induction p using Polynomial.induction_on' with
-  | add p q ph qh => simp_all only [smeval_add, coeff_add, add_smul]
+  | add p q ph qh => simp_all [add_smul]
   | monomial n a =>
     cases n with
     | zero => simp only [monomial_zero_left, smeval_C, npow_zero, coeff_C_zero]
