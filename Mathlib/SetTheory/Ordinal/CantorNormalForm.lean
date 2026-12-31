@@ -300,7 +300,7 @@ theorem cantorCoeff_zero_right (b : Ordinal) : cantorCoeff b 0 = 0 := by
 alias CNF.coeff_zero_right := cantorCoeff_zero_right
 
 @[simp]
-theorem coeff_one_right (b : Ordinal) : cantorCoeff b 1 = single 0 1 := by
+theorem cantorCoeff_one_right (b : Ordinal) : cantorCoeff b 1 = single 0 1 := by
   simp_rw [cantorCoeff, cantorNF_one_right]
   exact singleton_lookupFinsupp ..
 
