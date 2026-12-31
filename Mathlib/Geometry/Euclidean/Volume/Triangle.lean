@@ -157,7 +157,7 @@ theorem dist_excenter_circumcenter_sq {signs : Finset (Fin 3)} (hsigns : signs.c
     ← Finset.sum_mul, t.sum_excenterWeights_eq_one_iff.mpr (t.excenterExists _)]
   ring
 
-/-- **Euler's theorem in geometry** for excenters. -/
+/-- *Euler's theorem in geometry* for excenters. -/
 theorem dist_excenter_singleton_circumcenter_sq (i : Fin 3) :
     dist (t.excenter {i}) t.circumcenter ^ 2 =
       t.circumradius * (t.circumradius + 2 * t.exradius {i}) := by
