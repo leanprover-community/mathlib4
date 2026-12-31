@@ -18,52 +18,23 @@ public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 /-!
 # The `going_private` attribute
 
-Making a public declaration `private` removes it for everyone who uses it from another module.
-The `@[deprecated]` attribute does not fit this situation, since the declaration can still be used
-in the module that declares it.
-
-Instead, `@[going_private (since := "YYYY-MM-DD")]` announces that a declaration is going to be made
+`@[going_private (since := "YYYY-MM-DD")]` announces that a public declaration is going to be made
 `private`. Until then it stays public, and the `goingPrivate` linter warns about the uses that would
-break if it were already private.
+break if it were already private. Unlike for `@[deprecated]`, the declaring module can continue to
+use the declaration in its private scope.
 
 ## Implementation notes
 
-A private declaration is only accessible from the private scope of the module that declares it, and
-of the modules that import this module with `import all`. The linter reads off the scope of a use
-from the environment in the info tree. Tactic proofs are elaborated in the private scope even if
-they occur in the public scope, but the info tree does not record this, so we check for them
-separately.
-
-For performance reasons, we only look at the info trees if the last component of the name of a
-tagged declaration occurs in the syntax of the command.
-
-Some uses are treated specially:
-* Tagged declarations are linted as if they were private, so that a definition can be tagged
-  together with the lemmas about it.
-* Deprecated declarations are not linted, since they are going to be removed. However, the
-  replacement that is named in a `@[deprecated]` attribute is linted.
-* The binders of a `variable` command are elaborated again for every later declaration. We only
-  warn once, at the `variable` command.
+The linter reads off from the info trees whether a use is in the public or in the private scope.
+Tactic proofs are always elaborated in the private scope, but the info trees do not record this, so
+we check for them separately.
 
 ## Limitations
 
-The linter only sees the names that are written in the source, and only considers the tagged
-declarations themselves. In particular, there is no warning if
-* a tagged declaration is used by a tactic like `simp` or by instance synthesis without being named,
-  or if it only occurs in an inferred type;
-* the use is hidden behind a macro or notation (the command declaring it is not linted either), or
-  in the configuration of some tactics, like `aesop (add norm simp foo)`;
-* the use is in the default proof of an argument or a structure field, like
-  `(h : p := by simp [foo])`;
-* the used declaration was generated from a tagged one, for example by `@[simps]`, `@[ext]` or
-  `where` (such a declaration can be tagged separately);
-* a `variable` command outside of a `public section` uses a tagged declaration, and a public
-  declaration uses the variable;
-* the use comes before a separate `attribute [going_private (since := "YYYY-MM-DD")] foo`.
-
-Conversely, there is a warning in the few places in the public scope where Lean allows private
-names, such as double-backtick name literals, `@[inherit_doc foo]` and the types of private
-structure fields.
+The linter only sees the names that are written in the source. For example, there is no warning if
+a tagged declaration is used by `simp` or instance synthesis without being named, or through a
+notation. Declarations generated from a tagged one, e.g. by `@[simps]`, have to be tagged
+separately.
 
 ## TODO
 
@@ -214,10 +185,12 @@ def Use.isAllowed (use : Use) (state : State) (cmd : Syntax) (t : InfoTree) :
   let cmdHas (p : Syntax → Bool) : Bool := (cmd.find? p).isSome
   let parentIs (p : Name → Bool) : Bool := use.ctx.parentDecl?.any p
   let isReplacement := cmdHas fun s ↦ s.isOfKind ``Lean.deprecated && use.isIn s
+  -- Deprecated declarations are going to be removed anyway.
   if !isReplacement && parentIs (Linter.isDeprecated env) then return true
   -- This mirrors `Lean.isInaccessiblePrivateName`.
   if let some idx := env.getModuleIdxFor? use.name then
     unless env.header.isModule && env.header.modules[idx]?.any (·.importAll) do return false
+  -- Tagged declarations can use each other, since they are all going to be private.
   if parentIs state.tagged.contains then return true
   -- A replacement has to be accessible wherever the deprecated declaration is.
   if isReplacement then return parentIs isPrivateName
