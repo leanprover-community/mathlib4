@@ -44,20 +44,20 @@ private theorem star'_quot (hr : ∀ a b, r a b → r (star a) (star b)) {a} :
 
 /-- Transfer a `Star` instance through a quotient, if the quotient is invariant to `star` -/
 @[instance_reducible]
-def instStar {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
+protected def star {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
     (hr : ∀ a b, r a b → r (star a) (star b)) : Star (RingQuot r) where
   star := star' r hr
 
 private lemma star_eq_star' (hr : ∀ a b, r a b → r (star a) (star b)) (a : RingQuot r) :
-    letI := instStar r hr
+    letI := RingQuot.star r hr
     star a = star' r hr a := rfl
 
 /-- Transfer a `StarRing` instance through a quotient, if the quotient is invariant to `star` -/
 lemma starRing {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
     (hr : ∀ a b, r a b → r (star a) (star b)) :
-    letI := instStar r hr
+    letI := RingQuot.star r hr
     StarRing (RingQuot r) :=
-  letI := instStar r hr
+  letI := RingQuot.star r hr
   { star_involutive := by
       rintro ⟨⟨⟩⟩
       simp [star_eq_star', star'_quot]
