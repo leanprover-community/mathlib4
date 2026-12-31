@@ -125,7 +125,7 @@ end Cube
 
 open Cube
 
-variable {ι : Type} {cs : ι → Cube (n + 1)} {i i' : ι}
+variable {ι : Type} {cs : ι → Cube (n + 1)} {i : ι}
 
 /-- A finite family of (at least 2) cubes partitioning the unit cube with different sizes -/
 structure Correct (cs : ι → Cube n) : Prop where

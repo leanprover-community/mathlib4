@@ -21,13 +21,11 @@ open scoped NNReal
 
 universe u v w
 
-variable {X : Type u} {Y : Type v} {W : Type*}
+variable {X : Type u} {Y : Type v}
 variable [PseudoMetricSpace X]
 variable {Z : Type w} [MetricSpace Z]
 
 namespace Metric
-
-variable {x : Z} {s : Set Z}
 
 -- see Note [lower instance priority]
 instance (priority := 100) _root_.MetricSpace.instT0Space : T0Space Z where

@@ -48,7 +48,7 @@ open Set Function Filter TopologicalSpace ENNReal Finset
 
 open scoped Topology
 
-variable {α β ι E F 𝕜 : Type*}
+variable {α β E F 𝕜 : Type*}
 
 namespace MeasureTheory
 
@@ -60,7 +60,7 @@ namespace SimpleFunc
 
 section Lp
 
-variable [MeasurableSpace β] [MeasurableSpace E] [NormedAddCommGroup E] [NormedAddCommGroup F]
+variable [MeasurableSpace β] [MeasurableSpace E] [NormedAddCommGroup E]
   {p : ℝ≥0∞}
 
 theorem nnNorm_approxOn_le [OpensMeasurableSpace E] {f : β → E} (hf : Measurable f) {s : Set E}
@@ -401,7 +401,7 @@ open SimpleFunc
 
 namespace Lp
 
-variable [MeasurableSpace α] [NormedAddCommGroup E] [NormedAddCommGroup F] (p : ℝ≥0∞)
+variable [MeasurableSpace α] [NormedAddCommGroup E] (p : ℝ≥0∞)
   (μ : Measure α)
 
 variable (E)
@@ -819,7 +819,7 @@ end simpleFunc
 
 end Lp
 
-variable [MeasurableSpace α] [NormedAddCommGroup E] {f : α → E} {p : ℝ≥0∞} {μ : Measure α}
+variable [MeasurableSpace α] [NormedAddCommGroup E] {p : ℝ≥0∞} {μ : Measure α}
 
 /-- To prove something for an arbitrary `Lp` function in a second countable Borel normed group, it
 suffices to show that

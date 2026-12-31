@@ -103,7 +103,7 @@ end Notation
 
 section Semiring
 
-variable [Semiring R] {x y : R⟦M⟧} {r r₁ r₂ : R} {m m' m₁ m₂ m₁' m₂' : M}
+variable [Semiring R] {x y : R⟦M⟧} {r r₁ r₂ : R} {m m' m₁ m₂ : M}
 
 @[to_additive] lemma coeff_ofCoeff (x : M → R) : (ofCoeff x).coeff = x := rfl
 @[to_additive] lemma ofCoeff_coeff (x : R⟦M⟧) : ofCoeff x.coeff = x := rfl

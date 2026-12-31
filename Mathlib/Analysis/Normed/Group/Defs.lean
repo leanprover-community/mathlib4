@@ -49,7 +49,7 @@ normed group
 
 public section
 
-variable {α E G : Type*}
+variable {E : Type*}
 
 open scoped ENNReal NNReal
 

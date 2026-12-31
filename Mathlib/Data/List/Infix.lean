@@ -39,7 +39,7 @@ variable {α β : Type*}
 
 namespace List
 
-variable {l l₁ l₂ l₃ : List α} {a b : α}
+variable {l l₁ l₂ l₃ : List α} {a : α}
 
 /-! ### prefix, suffix, infix -/
 

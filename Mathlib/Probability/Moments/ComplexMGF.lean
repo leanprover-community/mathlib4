@@ -61,7 +61,7 @@ open scoped Topology
 
 namespace ProbabilityTheory
 
-variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {t u : ℝ} {z ε : ℂ}
+variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {z : ℂ}
 
 /-- Complex extension of the moment-generating function. -/
 noncomputable

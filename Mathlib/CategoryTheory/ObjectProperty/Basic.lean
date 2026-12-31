@@ -38,7 +38,7 @@ variable {C : Type u} {D : Type u'}
 
 section
 
-variable [CategoryStruct.{v} C] [CategoryStruct.{v'} D]
+variable [CategoryStruct.{v} C]
 
 lemma le_def {P Q : ObjectProperty C} :
     P ≤ Q ↔ ∀ (X : C), P X → Q X := Iff.rfl

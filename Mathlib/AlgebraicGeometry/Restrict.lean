@@ -30,8 +30,6 @@ namespace AlgebraicGeometry
 
 universe v v₁ v₂ u u₁
 
-variable {C : Type u₁} [Category.{v} C]
-
 section
 
 variable {X : Scheme.{u}} (U : X.Opens)

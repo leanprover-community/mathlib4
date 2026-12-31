@@ -31,7 +31,7 @@ The concept of uniform covers is used to define two further notions of covering:
 open Set
 
 namespace SetRel
-variable {X : Type*} {U V : SetRel X X} {s t N N₁ N₂ : Set X} {x : X}
+variable {X : Type*} {U V : SetRel X X} {s t N N₁ N₂ : Set X}
 
 /-- For an entourage `U`, a set `N` is a _`U`-cover_ of a set `s` if every point of `s` is `U`-close
 to some point of `N`.

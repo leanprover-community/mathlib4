@@ -46,7 +46,7 @@ noncomputable def orderIsoFunOnFinite [Finite ι] : (ι →₀ M) ≃o (ι → M
 end LE
 
 section Preorder
-variable [Preorder M] {f g : ι →₀ M} {i : ι} {a b : M}
+variable [Preorder M] {f g : ι →₀ M}
 
 instance preorder : Preorder (ι →₀ M) where
   le_refl _ _ := le_rfl

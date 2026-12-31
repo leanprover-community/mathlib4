@@ -25,7 +25,7 @@ universe u v w
 
 namespace Ordinal
 
-variable {α β : Type*}
+variable {β : Type*}
 
 /-! ## Supremum of a family of ordinals -/
 

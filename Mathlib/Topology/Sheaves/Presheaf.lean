@@ -48,8 +48,6 @@ namespace TopCat
 abbrev Presheaf (X : TopCat.{w}) : Type max u v w :=
   (Opens X)ᵒᵖ ⥤ C
 
-variable {C}
-
 namespace Presheaf
 
 @[deprecated (since := "2026-11-28")] alias comp_app := NatTrans.comp_app

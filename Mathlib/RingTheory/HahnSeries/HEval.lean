@@ -32,7 +32,7 @@ given by substitution of the generating variable to an element of strictly posit
 
 open Finset Function
 
-variable {Γ R V α β : Type*}
+variable {Γ R V : Type*}
 
 namespace HahnSeries
 

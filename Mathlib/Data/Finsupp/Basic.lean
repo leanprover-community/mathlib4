@@ -37,7 +37,7 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 
 open Finset Function
 
-variable {α β γ ι M N P G H R S : Type*}
+variable {α β γ ι M N G R : Type*}
 
 namespace Finsupp
 
@@ -833,7 +833,7 @@ end Zero
 
 section AddZeroClass
 
-variable [AddZeroClass M] {p : α → Prop} {v v' : α →₀ M}
+variable [AddZeroClass M] {p : α → Prop}
 
 @[simp]
 theorem subtypeDomain_add {v v' : α →₀ M} :

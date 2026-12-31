@@ -138,7 +138,7 @@ end MapDomain
 
 section OrderedAddCommMonoid
 variable [AddCommMonoid α] [Preorder α] [IsOrderedAddMonoid α]
-  {i : ι} {f : ι → κ} {g g₁ g₂ : ι →₀ α}
+  {f : ι → κ} {g : ι →₀ α}
 
 instance isOrderedAddMonoid : IsOrderedAddMonoid (ι →₀ α) :=
   { add_le_add_left := fun _a _b h c s => add_le_add_left (h s) (c s) }

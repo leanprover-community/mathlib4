@@ -32,7 +32,7 @@ universe v u
 
 namespace CategoryTheory
 
-variable (C : Type u) [Category.{v} C] {X Y : C}
+variable (C : Type u) [Category.{v} C]
 
 open CategoryTheory.Limits
 

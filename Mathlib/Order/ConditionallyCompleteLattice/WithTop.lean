@@ -22,7 +22,7 @@ assert_not_exists Multiset
 
 open Set
 
-variable {α β γ : Type*} {ι : Sort*}
+variable {α : Type*} {ι : Sort*}
 
 namespace WithTop
 

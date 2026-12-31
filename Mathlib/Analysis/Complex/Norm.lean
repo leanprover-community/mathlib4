@@ -20,7 +20,6 @@ open Set
 open scoped ComplexConjugate
 
 namespace Complex
-variable {z : ℂ}
 
 @[no_expose]
 noncomputable instance instNorm : Norm ℂ where

@@ -27,8 +27,6 @@ open Limits MonoidalCategory
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type v₂} [Category.{v₁} C]
-
 section MonoidalClosed
 
 /-- The adjunction `tensorLeft.obj X ⊣ coyoneda.obj (Opposite.op X)`

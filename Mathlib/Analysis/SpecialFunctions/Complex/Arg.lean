@@ -22,7 +22,7 @@ open Filter Metric
 open scoped ComplexConjugate Real Topology
 
 namespace Complex
-variable {a x z : ℂ}
+variable {x z : ℂ}
 
 /-- `arg` returns values in the range `(-π, π]`, such that for `x ≠ 0`,
   `sin (arg x) = x.im / x.abs` and `cos (arg x) = x.re / x.abs`,

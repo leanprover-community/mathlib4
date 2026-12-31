@@ -51,7 +51,7 @@ a theorem in `isOpen_isPathConnected_basis`.
 open Filter Set Function
 open scoped Topology
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y z : X} {ι : Type*} {F : Set X}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {ι : Type*} {F : Set X}
 
 section LocallyPathConnectedSpace
 

@@ -495,7 +495,7 @@ section difference
 
 -- We need more assumptions to use the tensoriality criterion in order to build the difference
 -- operation.
-variable [CompleteSpace 𝕜] [IsManifold I 1 M] [FiniteDimensional 𝕜 F]
+variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
   [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
 
 /-- The difference of two covariant derivatives, as a one-form taking values in the

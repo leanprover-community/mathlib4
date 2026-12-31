@@ -49,8 +49,7 @@ open scoped Uniformity
 
 universe u v w
 
-variable {X : Type u} {β : Type v} {Z : Type*}
-variable [PseudoMetricSpace X]
+variable {Z : Type*}
 
 /--
 A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying

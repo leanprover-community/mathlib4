@@ -136,7 +136,7 @@ def pushforwardCongr {φ ψ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J 
 
 section
 
-variable {K' : GrothendieckTopology D'} {K'' : GrothendieckTopology D''}
+variable {K' : GrothendieckTopology D'}
   {G : D ⥤ D'} {R' : Sheaf K' RingCat.{u}}
   [Functor.IsContinuous G K K']
   (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K K').obj R')

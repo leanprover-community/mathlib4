@@ -139,7 +139,7 @@ theorem IsTrivialBlock.preimage {φ : M → N} {f : α →ₑ[φ] β}
 
 end monoid
 
-variable [Group M] [MulAction M α] [Monoid N] [MulAction N β]
+variable [Group M] [MulAction M α]
 
 @[to_additive]
 theorem IsTrivialBlock.smul {B : Set α} (hB : IsTrivialBlock B) (g : M) :
@@ -462,7 +462,7 @@ theorem IsBlockSystem.of_normal {N : Subgroup G} [N.Normal] :
     exact .orbit_of_normal a
 
 section Group
-variable {S H : Type*} [Group H] [SetLike S H] [SubgroupClass S H] {s : S} {a : G}
+variable {S H : Type*} [Group H] [SetLike S H] [SubgroupClass S H] {s : S}
 
 /-!
 Annoyingly, it seems like the following two lemmas cannot be unified.

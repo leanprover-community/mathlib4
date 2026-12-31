@@ -183,7 +183,7 @@ lemma homologyMap'_smul :
     homologyMap' (a • φ) h₁ h₂ = a • homologyMap' φ h₁ h₂ :=
   leftHomologyMap'_smul _ _ _ _
 
-variable (φ φ')
+variable (φ)
 
 @[simp]
 lemma homologyMap_smul [S₁.HasHomology] [S₂.HasHomology] :

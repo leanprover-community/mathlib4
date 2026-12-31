@@ -62,8 +62,8 @@ not give an explicit bound on the complexity.
 
 @[expose] public section
 
-variable {R₀ R S M A : Type*} [CommRing R₀] [CommRing R] [Algebra R₀ R] [CommRing S] [Algebra R₀ S]
-variable [AddCommGroup M] [Module R M] [CommRing A] [Algebra R A] {n : ℕ}
+variable {R₀ R S : Type*} [CommRing R₀] [CommRing R] [Algebra R₀ R] [CommRing S] [Algebra R₀ S]
+variable {n : ℕ}
 
 open Function Localization MvPolynomial Polynomial PrimeSpectrum
 open scoped Pointwise
@@ -110,7 +110,7 @@ private lemma coeffSubmodule_mapRingHom_comp (e : InductionObj R n) (f : R →�
   simp [coeffSubmodule, Submodule.map_span, Set.image_iUnion, ← Set.range_comp,
     coeff_map_eq_comp]
 
-variable {e T : InductionObj R n}
+variable {e : InductionObj R n}
 
 set_option backward.privateInPublic true in
 private lemma coeff_mem_coeffSubmodule {i : Fin n} {d : ℕ} :
@@ -635,7 +635,7 @@ lemma numBound_casesOn_succ (k₀ k : ℕ) (D : ℕ → ℕ) :
 
 end
 
-variable {k₁ k₂ : ℕ} (hk : k₁ ≤ k₂) {D₁ D₂ : ℕ → ℕ}
+variable {k₁ k₂ : ℕ} {D₁ D₂ : ℕ → ℕ}
 
 mutual
 

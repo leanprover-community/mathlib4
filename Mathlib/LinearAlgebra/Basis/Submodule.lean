@@ -27,8 +27,6 @@ variable {ι R M : Type*}
 namespace Module.Basis
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
-variable (b : Basis ι R M)
-
 /-- If the submodule `P` has a basis, `x ∈ P` iff it is a linear combination of basis vectors. -/
 theorem mem_submodule_iff {P : Submodule R M} (b : Basis ι R P) {x : M} :
     x ∈ P ↔ ∃ c : ι →₀ R, x = Finsupp.sum c fun i x => x • (b i : M) := by
@@ -48,11 +46,8 @@ theorem mem_submodule_iff' [Fintype ι] {P : Submodule R M} (b : Basis ι R P) {
 
 end Basis
 
-variable {v : ι → M}
 variable [Ring R] [AddCommGroup M]
 variable [Module R M]
-variable {x : M}
-variable (b : Basis ι R M)
 
 theorem Basis.eq_bot_of_rank_eq_zero [IsDomain R] (b : Basis ι R M) (N : Submodule R M)
     (rank_eq : ∀ {m : ℕ} (v : Fin m → N), LinearIndependent R ((↑) ∘ v : Fin m → M) → m = 0) :
@@ -72,7 +67,7 @@ end Module
 section Induction
 
 variable [Ring R] [IsDomain R]
-variable [AddCommGroup M] [Module R M] {b : ι → M}
+variable [AddCommGroup M] [Module R M]
 
 /-- If `N` is a submodule with finite rank, do induction on adjoining a linear independent
 element to a submodule. -/

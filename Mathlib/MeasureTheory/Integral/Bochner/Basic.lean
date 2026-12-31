@@ -178,7 +178,7 @@ section Properties
 open MeasureTheory.SimpleFunc
 
 variable [NormedSpace ℝ E]
-variable {f : α → E} {m : MeasurableSpace α} {μ : Measure α}
+variable {m : MeasurableSpace α} {μ : Measure α}
 
 section Basic
 

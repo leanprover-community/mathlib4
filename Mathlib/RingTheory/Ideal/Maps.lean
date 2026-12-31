@@ -99,8 +99,6 @@ lemma exists_ideal_comap_le_prime {S} [CommSemiring S]
     Set.disjoint_left.mpr fun _ ↦ by rintro hI ⟨r, hp, rfl⟩; exact hp (le hI)
   ⟨Q, hIQ, hQ, fun r hp' ↦ of_not_not fun hp ↦ Set.disjoint_left.mp disj hp' ⟨_, hp, rfl⟩⟩
 
-variable {G : Type*} [FunLike G S R]
-
 theorem map_le_comap_of_inv_on (g : S →+* R) (I : Ideal R)
     (hf : Set.LeftInvOn g f I) :
     I.map f ≤ I.comap g := by
@@ -138,7 +136,7 @@ theorem comap_le_map_of_inverse (g : S →+* R) (I : Ideal S) (h : Function.Left
 instance IsPrime.comap [hK : K.IsPrime] : (comap f K).IsPrime :=
   ⟨comap_ne_top _ hK.ne_top', fun {x y} => by simp only [mem_comap, map_mul]; apply hK.mem_or_mem'⟩
 
-variable (I J K L)
+variable (I J L)
 
 theorem map_top : map f ⊤ = ⊤ :=
   (eq_top_iff_one _).2 <| subset_span ⟨1, trivial, map_one f⟩
@@ -188,7 +186,7 @@ theorem map_span (s : Set R) : map f (span s) = span (f '' s) := by
   · rw [map_le_iff_le_comap, span_le, coe_comap, ← Set.image_subset_iff]
     exact subset_span
 
-variable {f I J K L}
+variable {f I}
 
 theorem map_le_of_le_comap : I ≤ K.comap f → I.map f ≤ K :=
   (gc_map_comap f).l_le
@@ -222,7 +220,7 @@ theorem map_bot : (⊥ : Ideal R).map f = ⊥ :=
 theorem ne_bot_of_map_ne_bot (hI : map f I ≠ ⊥) : I ≠ ⊥ :=
   fun h => hI (Eq.mpr (congrArg (fun I ↦ map f I = ⊥) h) map_bot)
 
-variable (f I J K L)
+variable (f I K)
 
 @[simp]
 theorem map_comap_map : ((I.map f).comap f).map f = I.map f :=
@@ -588,7 +586,7 @@ end Semiring
 section Ring
 
 variable [Ring R] [Ring S]
-variable (f : R →+* S) {I : Ideal R}
+variable (f : R →+* S)
 
 section Surjective
 
@@ -649,7 +647,7 @@ section CommRing
 
 variable [CommSemiring R] [CommSemiring S]
 variable (f : R →+* S)
-variable (I J : Ideal R) (K L : Ideal S)
+variable (I : Ideal R) (K L : Ideal S)
 
 protected theorem map_mul {R} [Semiring R]
     (f : R →+* S) (I J : Ideal R) :
@@ -685,7 +683,7 @@ theorem IsRadical.comap (hK : K.IsRadical) : (comap f K).IsRadical := by
   rw [← hK.radical, comap_radical]
   apply radical_isRadical
 
-variable {I J L}
+variable {I L}
 
 theorem map_radical_le : map f (radical I) ≤ radical (map f I) :=
   map_le_iff_le_comap.2 fun r ⟨n, hrni⟩ => ⟨n, map_pow f r n ▸ mem_map_of_mem f hrni⟩
@@ -743,7 +741,7 @@ variable {R : Type u} {S : Type v} {T : Type w}
 section Semiring
 
 variable [Semiring R] [Semiring S] [Semiring T]
-variable (f : R →+* S) (g : T →+* S)
+variable (f : R →+* S)
 
 /-- Kernel of a ring homomorphism as an ideal of the domain. -/
 def ker : Ideal R :=
@@ -957,7 +955,7 @@ abbrev annihilator (N : Submodule R M) : Ideal R :=
 theorem annihilator_top : (⊤ : Submodule R M).annihilator = Module.annihilator R M :=
   topEquiv.annihilator_eq
 
-variable {I J : Ideal R} {N P : Submodule R M}
+variable {N P : Submodule R M}
 
 theorem mem_annihilator {r} : r ∈ N.annihilator ↔ ∀ n ∈ N, r • n = (0 : M) := by
   simp_rw [annihilator, Module.mem_annihilator, Subtype.forall, Subtype.ext_iff]; rfl

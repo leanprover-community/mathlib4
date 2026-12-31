@@ -148,7 +148,7 @@ variable (C)
 
 section Univ
 
-variable (X : C) {F₁ : Discrete.{w} PEmpty ⥤ C} {F₂ : Discrete.{w'} PEmpty ⥤ C}
+variable {F₁ : Discrete.{w} PEmpty ⥤ C} {F₂ : Discrete.{w'} PEmpty ⥤ C}
 
 /-- Being terminal is independent of the empty diagram, its universe, and the cone over it,
 as long as the cone points are isomorphic. -/

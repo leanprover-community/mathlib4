@@ -39,7 +39,7 @@ open Submodule LinearMap Function
 namespace Module.Basis
 
 universe u v w uR uM uK uV uι
-variable {R : Type uR} {M : Type uM} {V : Type uV} {ι : Type uι}
+variable {R : Type uR} {M : Type uM} {ι : Type uι}
 
 section CommSemiring
 

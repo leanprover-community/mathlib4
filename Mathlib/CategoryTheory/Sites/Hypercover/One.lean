@@ -844,7 +844,7 @@ end Category
 
 section
 
-variable (F : PreOneHypercover.{w'} S) {G : PreOneHypercover.{w''} S}
+variable (F : PreOneHypercover.{w'} S)
   [∀ (i : E.I₀) (j : F.I₀), HasPullback (E.f i) (F.f j)]
   [∀ (i j : E.I₀) (k : E.I₁ i j) (a b : F.I₀) (l : F.I₁ a b),
     HasPullback (E.p₁ k ≫ E.f i) (F.p₁ l ≫ F.f a)]
@@ -1013,7 +1013,7 @@ end
 
 section Category
 
-variable {S : C} {E : OneHypercover.{w} J S} {F : OneHypercover.{w'} J S}
+variable {S : C}
 
 /-- A morphism of `1`-hypercovers is a morphism of the underlying pre-`1`-hypercovers. -/
 abbrev Hom (E : OneHypercover.{w} J S) (F : OneHypercover.{w'} J S) :=

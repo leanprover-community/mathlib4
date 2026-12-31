@@ -101,7 +101,7 @@ theorem injective_constr_of_linearIndependent
 
 end Properties
 
-variable {v : ι → M} {x y : M}
+variable {v : ι → M} {x : M}
 
 section Mk
 

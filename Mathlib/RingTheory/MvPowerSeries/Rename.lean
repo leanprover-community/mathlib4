@@ -45,7 +45,7 @@ namespace MvPowerSeries
 
 section Semiring
 
-variable [Semiring R] [Semiring S]
+variable [Semiring R]
 
 /-- Implementation detail for `rename`. Use `MvPowerSeries.rename` instead. -/
 noncomputable def renameFun : MvPowerSeries σ R → MvPowerSeries τ R :=

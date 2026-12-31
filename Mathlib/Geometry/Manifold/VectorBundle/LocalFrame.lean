@@ -441,8 +441,6 @@ lemma localFrameCoeff_congr {i : ι} (hss' : s x = s' x) :
 
 @[deprecated (since := "2026-07-26")] alias localFrame_coeff_congr := localFrameCoeff_congr
 
-variable {n}
-
 variable (e) in
 /-- Suppose `e` is a compatible trivialisation around `x ∈ M`, and `s` a bundle section.
 Then the coefficient of `s` w.r.t. the local frame induced by `b` and `e`

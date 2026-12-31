@@ -438,7 +438,7 @@ end Monoid
 
 section Group
 
-variable [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) {x y : R}
+variable [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀)
 
 theorem map_inv {R : Type*} [DivisionRing R] (v : Valuation R Γ₀) : ∀ x, v x⁻¹ = (v x)⁻¹ :=
   map_inv₀ _
@@ -1285,7 +1285,7 @@ end Monoid
 
 section Group
 
-variable [LinearOrderedAddCommGroupWithTop Γ₀] [Ring R] (v : AddValuation R Γ₀) {x y : R}
+variable [LinearOrderedAddCommGroupWithTop Γ₀]
 
 @[simp]
 theorem map_inv (v : AddValuation K Γ₀) {x : K} : v x⁻¹ = -(v x) :=

@@ -362,7 +362,7 @@ end SurjectiveInjective
 
 variable [Semiring R] [AddCommMonoid M] [Module R M]
   [Semiring R'] [AddCommMonoid M'] [AddCommMonoid M₁]
-  [Module R M'] [Module R M₁] [Module R' M'] [Module R' M₁]
+  [Module R M'] [Module R M₁]
 
 section
 

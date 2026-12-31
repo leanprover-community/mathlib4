@@ -83,7 +83,7 @@ noncomputable def sheafPullbackIso [HasWeakSheafify K A] :
   Adjunction.leftAdjointUniq (Functor.sheafAdjunctionContinuous G A J K)
     (sheafAdjunctionContinuous G A J K)
 
-variable [RepresentablyFlat G] [HasSheafify K A] [HasSheafify J A]
+variable [HasSheafify K A] [HasSheafify J A]
   [PreservesFiniteLimits (G.op.lan : (_ ⥤ _ ⥤ A))]
 
 instance : PreservesFiniteLimits (sheafPullback G A J K) := by

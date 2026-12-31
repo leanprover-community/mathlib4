@@ -56,7 +56,7 @@ instance (L : Type*) [Field L] [NumberField L]
 end Field
 
 variable (G G' K L : Type*) [Group G] [Group G'] [Field K] [Field L] [Algebra K L]
-  [MulSemiringAction G L] [MulSemiringAction G' L]
+  [MulSemiringAction G L]
 
 namespace IsGaloisGroup
 

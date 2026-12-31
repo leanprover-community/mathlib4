@@ -30,7 +30,7 @@ zmod, quotient ring, ideal quotient
 
 open ZMod
 
-variable (n : ℕ) {R : Type*} [Ring R]
+variable (n : ℕ)
 
 namespace Int
 

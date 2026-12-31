@@ -47,7 +47,7 @@ variable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a : R} {e : ℕ} {s : σ →₀ ℕ}
+variable {σ : Type*}
 
 section Equiv
 

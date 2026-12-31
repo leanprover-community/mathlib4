@@ -41,8 +41,8 @@ satisfied for all units).
 
 open Polynomial
 
-variable {M N G R S F : Type*}
-variable [CommMonoid M] [CommMonoid N] [DivisionCommMonoid G]
+variable {M N R S F : Type*}
+variable [CommMonoid M] [CommMonoid N]
 
 section rootsOfUnity
 

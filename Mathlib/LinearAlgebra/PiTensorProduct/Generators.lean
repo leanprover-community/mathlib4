@@ -45,8 +45,6 @@ noncomputable def equivPiTensorComplSingletonTensor (i₀ : ι) :
     ((tmulEquivDep R (fun i ↦ M (Equiv.subtypeNeSumPUnit i₀ i))).symm.trans
       (LinearEquiv.lTensor _ (subsingletonEquiv Unit.unit)))
 
-variable (i₀ : ι)
-
 #adaptation_note
 /--
 After {url}`https://github.com/leanprover/lean4/pull/14624`:

@@ -42,7 +42,7 @@ open scoped DirectSum
 
 section Quotient
 
-variable [Ring R] [CommRing S] [AddCommGroup M] [AddCommGroup M'] [AddCommGroup M₁]
+variable [Ring R] [AddCommGroup M]
 variable [Module R M]
 
 theorem LinearIndependent.sumElim_of_quotient
@@ -163,8 +163,8 @@ end Prod
 
 section Finsupp
 
-variable (R M M')
-variable [StrongRankCondition R] [Module.Free R M] [Module R M'] [Module.Free R M']
+variable (R M)
+variable [StrongRankCondition R] [Module.Free R M]
 
 open Module.Free
 
