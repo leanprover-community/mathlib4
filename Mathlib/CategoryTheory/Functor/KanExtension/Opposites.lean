@@ -81,6 +81,7 @@ def RightExtension.opEquivalence : (L.RightExtension F)ᵒᵖ ≌ L.op.LeftExten
     StructuredArrow.isoMk E.right.unopOpIso
 
 /-- The cone of `E.op` at `op Y` is the opposite of the cocone of `E` at `Y`. -/
+@[simps!]
 def LeftExtension.coneAtOpIso (E : L.LeftExtension F) (Y : D) :
     (E.op.coneAt (.op Y)).whisker (costructuredArrowOpEquivalence L Y).functor ≅
       (E.coconeAt Y).op :=
