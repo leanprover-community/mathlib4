@@ -88,8 +88,12 @@ theorem carrier_eq_coe (s : Compacts X) : s.carrier = s :=
 instance : Max (Compacts X) :=
   ⟨fun s t => ⟨s ∪ t, s.isCompact.union t.isCompact⟩⟩
 
+instance : IsMemSup (Compacts X) X where
+
 instance [T2Space X] : Min (Compacts X) :=
   ⟨fun s t => ⟨s ∩ t, s.isCompact.inter t.isCompact⟩⟩
+
+instance [T2Space X] : IsMemInf (Compacts X) X where
 
 instance [CompactSpace X] : Top (Compacts X) :=
   ⟨⟨univ, isCompact_univ⟩⟩
@@ -486,6 +490,8 @@ theorem range_toCompacts : range (toCompacts (X := X)) = {⊥}ᶜ := by
 instance : Max (NonemptyCompacts X) :=
   ⟨fun s t => ⟨s.toCompacts ⊔ t.toCompacts, s.nonempty.mono subset_union_left⟩⟩
 
+instance : IsMemSup (NonemptyCompacts X) X where
+
 instance [CompactSpace X] [Nonempty X] : Top (NonemptyCompacts X) :=
   ⟨⟨⊤, univ_nonempty⟩⟩
 
@@ -711,6 +717,8 @@ instance : Max (PositiveCompacts X) :=
     ⟨s.toCompacts ⊔ t.toCompacts,
       s.interior_nonempty.mono <| interior_mono subset_union_left⟩⟩
 
+instance : IsMemSup (PositiveCompacts X) X where
+
 instance [CompactSpace X] [Nonempty X] : Top (PositiveCompacts X) :=
   ⟨⟨⊤, interior_univ.symm.subst univ_nonempty⟩⟩
 
@@ -834,6 +842,8 @@ theorem coe_mk (s : Compacts X) (h) : (mk s h : Set X) = s :=
 instance : Max (CompactOpens X) :=
   ⟨fun s t => ⟨s.toCompacts ⊔ t.toCompacts, s.isOpen.union t.isOpen⟩⟩
 
+instance : IsMemSup (CompactOpens X) X where
+
 instance : Bot (CompactOpens X) where bot := ⟨⊥, isOpen_empty⟩
 
 @[simp, norm_cast] lemma coe_sup (s t : CompactOpens X) : ↑(s ⊔ t) = (s ∪ t : Set X) := rfl
@@ -862,6 +872,8 @@ instance instInf : Min (CompactOpens X) where
     ⟨⟨U ∩ V, QuasiSeparatedSpace.inter_isCompact U.toCompacts.carrier V.toCompacts.carrier
         U.isOpen' U.toCompacts.isCompact' V.isOpen' V.toCompacts.isCompact'⟩,
       U.isOpen'.inter V.isOpen'⟩
+
+instance : IsMemInf (CompactOpens X) X where
 
 @[simp, norm_cast] lemma coe_inf (s t : CompactOpens X) : ↑(s ⊓ t) = (s ∩ t : Set X) := rfl
 

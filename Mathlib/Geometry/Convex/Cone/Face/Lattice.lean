@@ -83,6 +83,8 @@ theorem mem_toPointedCone {F : Face C} (x : M) : x ∈ F.toPointedCone ↔ x ∈
 instance : Min (Face C) where
   min F₁ F₂ := ⟨F₁ ⊓ F₂, F₁.isFaceOf.inf_left F₂.isFaceOf⟩
 
+instance : IsMemInf (Face C) M where
+
 instance : InfSet (Face C) where
   sInf S :=
     { toSubmodule := C ⊓ sInf {(s.toSubmodule) | s ∈ S}

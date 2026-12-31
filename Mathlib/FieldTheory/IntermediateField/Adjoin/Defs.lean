@@ -141,6 +141,8 @@ theorem coe_inf (S T : IntermediateField F E) : (↑(S ⊓ T) : Set E) = (S : Se
 theorem mem_inf {S T : IntermediateField F E} {x : E} : x ∈ S ⊓ T ↔ x ∈ S ∧ x ∈ T :=
   Iff.rfl
 
+instance : IsMemInf (IntermediateField F E) E where
+
 @[simp]
 theorem inf_toSubalgebra (S T : IntermediateField F E) :
     (S ⊓ T).toSubalgebra = S.toSubalgebra ⊓ T.toSubalgebra :=

@@ -84,6 +84,9 @@ instance instInfClosedSubgroup : Min (ClosedSubgroup G) :=
   ⟨fun U V ↦ ⟨U ⊓ V, U.isClosed'.inter V.isClosed'⟩⟩
 
 @[to_additive]
+instance : IsMemInf (ClosedSubgroup G) G where
+
+@[to_additive]
 instance instSemilatticeInfClosedSubgroup : SemilatticeInf (ClosedSubgroup G) :=
   SetLike.coe_injective.semilatticeInf _ .rfl .rfl fun _ _ ↦ rfl
 

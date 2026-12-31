@@ -223,6 +223,8 @@ lemma coe_iInf (f : ι → BooleanSubalgebra α) : ⨅ i, f i = ⋂ i, (f i : Se
 @[simp] lemma mem_iInf {f : ι → BooleanSubalgebra α} : a ∈ ⨅ i, f i ↔ ∀ i, a ∈ f i := by
   rw [← SetLike.mem_coe]; simp
 
+instance : IsMemInf (BooleanSubalgebra α) α where
+
 /-- BooleanSubalgebras of a lattice form a complete lattice. -/
 instance instCompleteLattice : CompleteLattice (BooleanSubalgebra α) where
   bot := ⊥

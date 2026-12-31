@@ -280,6 +280,8 @@ theorem coe_inf (p p' : NonUnitalSubring R) :
 theorem mem_inf {p p' : NonUnitalSubring R} {x : R} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
+instance : IsMemInf (NonUnitalSubring R) R where
+
 instance : InfSet (NonUnitalSubring R) :=
   ⟨fun s =>
     NonUnitalSubring.mk' (⋂ t ∈ s, ↑t) (⨅ t ∈ s, NonUnitalSubring.toSubsemigroup t)

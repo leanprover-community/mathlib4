@@ -6,6 +6,7 @@ Authors: Johannes Hölzl, Yury Kudryashov, Yuyang Zhao
 module
 
 public import Mathlib.Data.Set.Defs
+public import Mathlib.Order.Lattice.SetLike
 
 /-!
 # Definitions about upper/lower bounds

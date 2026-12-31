@@ -23,6 +23,10 @@ variable {X : Type*} {L : Sublattice (Set X)}
 
 variable {S T : L} {x : X}
 
+instance instIsMemInfCoe : IsMemInf L X where
+
+instance instIsMemSupCoe : IsMemSup L X where
+
 @[ext] lemma ext_mem (h : ∀ x, x ∈ S ↔ x ∈ T) : S = T := SetLike.ext h
 
 lemma mem_subtype : x ∈ L.subtype T ↔ x ∈ T := Iff.rfl
@@ -39,6 +43,10 @@ namespace CompleteSublattice
 variable {X : Type*} {L : CompleteSublattice (Set X)}
 
 variable {S T : L} {𝒮 : Set L} {I : Sort*} {f : I → L} {x : X}
+
+instance instIsMemInfCoe : IsMemInf L X where
+
+instance instIsMemSupCoe : IsMemSup L X where
 
 @[ext] lemma ext (h : ∀ x, x ∈ S ↔ x ∈ T) : S = T := SetLike.ext h
 

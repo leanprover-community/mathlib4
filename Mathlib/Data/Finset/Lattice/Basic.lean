@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.FinsetOps
+public import Mathlib.Order.Lattice.SetLike
 
 /-!
 # Lattice structure on finite sets
@@ -101,6 +102,9 @@ theorem union_val (s t : Finset α) : (s ∪ t).val = s.val ∪ t.val :=
 theorem mem_union : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t :=
   mem_ndunion
 
+instance : IsMemSup (Finset α) α where
+  mem_sup := mem_union
+
 theorem mem_union_left (t : Finset α) (h : a ∈ s) : a ∈ s ∪ t :=
   mem_union.2 <| Or.inl h
 
@@ -177,6 +181,9 @@ theorem inter_val (s₁ s₂ : Finset α) : (s₁ ∩ s₂).val = s₁.val ∩ s
 @[simp, grind =]
 theorem mem_inter {a : α} {s₁ s₂ : Finset α} : a ∈ s₁ ∩ s₂ ↔ a ∈ s₁ ∧ a ∈ s₂ :=
   mem_ndinter
+
+instance : IsMemInf (Finset α) α where
+  mem_inf := mem_inter
 
 theorem mem_of_mem_inter_left {a : α} {s₁ s₂ : Finset α} (h : a ∈ s₁ ∩ s₂) : a ∈ s₁ :=
   (mem_inter.1 h).1

@@ -66,6 +66,10 @@ instance : Max (ClopenUpperSet X) :=
 instance : Min (ClopenUpperSet X) :=
   ⟨fun s t => ⟨s.toClopens ⊓ t.toClopens, s.upper.inter t.upper⟩⟩
 
+instance : IsMemInf (ClopenUpperSet X) X where
+
+instance : IsMemSup (ClopenUpperSet X) X where
+
 instance : Top (ClopenUpperSet X) :=
   ⟨⟨⊤, isUpperSet_univ⟩⟩
 

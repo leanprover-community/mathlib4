@@ -524,6 +524,12 @@ instance : SDiff ZFSet :=
 @[simp] lemma mem_inter : z ∈ x ∩ y ↔ z ∈ x ∧ z ∈ y := by simp [← sep_mem]
 @[simp] lemma mem_sdiff : z ∈ x \ y ↔ z ∈ x ∧ z ∉ y := by simp [← sep_notMem]
 
+instance : IsMemInf ZFSet ZFSet where
+  mem_inf := mem_inter
+
+instance : IsMemSup ZFSet ZFSet where
+  mem_sup := mem_union
+
 @[simp, norm_cast]
 lemma coe_union (x y : ZFSet.{u}) : ↑(x ∪ y) = (↑x ∪ ↑y : Set ZFSet) := by ext; simp
 

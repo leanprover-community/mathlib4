@@ -69,11 +69,15 @@ instance : Min (PreAbstractSimplicialComplex ι) where
     { faces := K.faces ∩ L.faces
       isRelLowerSet_faces := IsRelLowerSet.inter K.isRelLowerSet_faces L.isRelLowerSet_faces }
 
+instance : IsMemInf (PreAbstractSimplicialComplex ι) (Finset ι) where
+
 /-- The complex consisting of all faces present in either of its arguments. -/
 instance : Max (PreAbstractSimplicialComplex ι) where
   max K L :=
     { faces := K.faces ∪ L.faces
       isRelLowerSet_faces := IsRelLowerSet.union K.isRelLowerSet_faces L.isRelLowerSet_faces }
+
+instance : IsMemSup (PreAbstractSimplicialComplex ι) (Finset ι) where
 
 instance : LE (PreAbstractSimplicialComplex ι) where
   le K L := K.faces ⊆ L.faces
@@ -192,11 +196,15 @@ instance : Min (AbstractSimplicialComplex ι) where
     { K.toPreAbstractSimplicialComplex ⊓ L.toPreAbstractSimplicialComplex with
       singleton_mem v := ⟨K.singleton_mem v, L.singleton_mem v⟩ }
 
+instance : IsMemInf (AbstractSimplicialComplex ι) (Finset ι) where
+
 /-- The complex consisting of all faces present in either of its arguments. -/
 instance : Max (AbstractSimplicialComplex ι) where
   max K L :=
     { K.toPreAbstractSimplicialComplex ⊔ L.toPreAbstractSimplicialComplex with
       singleton_mem v := Or.inl (K.singleton_mem v) }
+
+instance : IsMemSup (AbstractSimplicialComplex ι) (Finset ι) where
 
 instance : LE (AbstractSimplicialComplex ι) where
   le K L := K.faces ⊆ L.faces
