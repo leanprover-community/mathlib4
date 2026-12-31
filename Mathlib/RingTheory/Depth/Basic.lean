@@ -433,9 +433,8 @@ end
 lemma ModuleCat.depth_quotSMulTop_add_one_eq_depth (N M : ModuleCat.{v} R) {x : R}
     (reg : IsSMulRegular M x) (mem : x ∈ Module.annihilator R N) :
     N.depth ↧(QuotSMulTop x M) + 1 = N.depth M := by
-  simp only [ModuleCat.depth, add_comm]
   have iff (i : ℕ) : Subsingleton (Ext N ↧(QuotSMulTop x M) i) ↔
-    (Subsingleton (Ext N M i) ∧ Subsingleton (Ext N M (i + 1))) := by
+      (Subsingleton (Ext N M i) ∧ Subsingleton (Ext N M (i + 1))) := by
     simp only [← AddCommGrpCat.isZero_of_iff_subsingleton]
     refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h1, h3⟩ ↦ ?_⟩
     · exact (Ext.covariant_sequence_exact₂' N reg.smulShortComplex_shortExact
@@ -446,29 +445,20 @@ lemma ModuleCat.depth_quotSMulTop_add_one_eq_depth (N M : ModuleCat.{v} R) {x : 
           (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem (i + 1)))
     · exact (Ext.covariant_sequence_exact₃' N reg.smulShortComplex_shortExact i (i + 1)
         rfl).isZero_of_both_zeros (h1.eq_zero_of_src _) (h3.eq_zero_of_tgt _)
-  apply le_antisymm
-  · rw [ENat.add_sSup ⟨0, by simp⟩]
-    apply iSup_le (fun n ↦ iSup_le (fun hn ↦ ?_))
-    apply le_sSup
-    intro i hi
-    match i with
-    | 0 =>
-      rw [Ext.addEquiv₀.subsingleton_congr, ModuleCat.homAddEquiv.subsingleton_congr]
-      exact linearMap_subsingleton_of_mem_annihilator reg mem
-    | i + 1 =>
-      have : i < n := by simpa [add_comm 1 n] using hi
-      exact ((iff i).mp (hn i this)).2
-  · apply sSup_le (fun n hn ↦ ?_)
-    by_cases eq0 : n = 0
-    · simp [eq0]
-    · have : n - 1 + 1 = n := tsub_add_cancel_of_le (Order.one_le_iff_pos.mpr (Ne.pos eq0))
-      rw [add_comm, ← this]
-      apply add_le_add_left
-      apply le_sSup
-      intro i hi
-      have lt2 : i + 1 < n := lt_tsub_iff_right.mp hi
-      have lt1 : i < n := lt_of_le_of_lt (self_le_add_right _ _) lt2
-      exact (iff i).mpr ⟨hn i lt1, hn (i + 1) lt2⟩
+  have zero : Subsingleton (Ext N M 0) := by
+    rw [Ext.addEquiv₀.subsingleton_congr, ModuleCat.homAddEquiv.subsingleton_congr]
+    exact linearMap_subsingleton_of_mem_annihilator reg mem
+  refine ENat.eq_of_forall_natCast_le_iff fun n ↦ ?_
+  cases n with
+  | zero => simp
+  | succ n =>
+    rw [Nat.cast_succ, ENat.add_le_add_iff_right ENat.one_ne_top, natCast_le_depth_iff,
+      ← Nat.cast_succ, natCast_le_depth_iff]
+    simp only [iff]
+    refine ⟨fun h i hi ↦ ?_, fun h i hi ↦ ⟨h i (by omega), h (i + 1) (by omega)⟩⟩
+    cases i with
+    | zero => exact zero
+    | succ i => exact (h i (by omega)).2
 
 lemma Ideal.depth_quotSMulTop_add_one_eq_depth (I : Ideal R) (M : ModuleCat.{v} R) {x : R}
     (reg : IsSMulRegular M x) (mem : x ∈ I) :
