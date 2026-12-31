@@ -43,40 +43,27 @@ lemma LeftExtension.IsPointwiseLeftKanExtension.preservesColimit {E : L.LeftExte
   preserves {t} ht := by
     have hT (X : C) := (Types.isColimit_iff_coconeTypesIsColimit _).mp
       ⟨isColimitOfPreserves (coyoneda.obj (op (L.obj X))) ht⟩
-    have hs (X : C) (g : L.obj X ⟶ t.pt) :
-        ∃ (j : J) (f : L.obj X ⟶ K.obj j), f ≫ t.ι.app j = g :=
+    have hs {X : C} (g : L.obj X ⟶ t.pt) : ∃ (j : J) (f : L.obj X ⟶ K.obj j), f ≫ t.ι.app j = g :=
       (hT X).ι_jointly_surjective g
-    let c (s : Cocone (K ⋙ E.right)) (X : C) : (K ⋙ coyoneda.obj (op (L.obj X))).CoconeTypes :=
+    refine ⟨.ofExistsUnique fun s ↦ ?_⟩
+    let φ (X : C) : (L.obj X ⟶ t.pt) → (F.obj X ⟶ s.pt) := (hT X).desc
       { pt := F.obj X ⟶ s.pt
         ι j f := E.hom.app X ≫ E.right.map f ≫ s.ι.app j
-        ι_naturality f := by
-          ext g
-          simp [← s.w f] }
-    let φ (s : Cocone (K ⋙ E.right)) (X : C) : (L.obj X ⟶ t.pt) → (F.obj X ⟶ s.pt) :=
-      (hT X).desc (c s X)
-    have hφ (s : Cocone (K ⋙ E.right)) (X : C) (j : J) (f : L.obj X ⟶ K.obj j) :
-        φ s X (f ≫ t.ι.app j) = E.hom.app X ≫ E.right.map f ≫ s.ι.app j :=
-      (hT X).fac_apply (c s X) j f
-    have hφ' (s : Cocone (K ⋙ E.right)) {X Y : C} (m : X ⟶ Y) (g : L.obj Y ⟶ t.pt) :
-        F.map m ≫ φ s Y g = φ s X (L.map m ≫ g) := by
-      obtain ⟨j, f, rfl⟩ := hs _ g
-      rw [← Category.assoc, hφ, hφ]
-      simp
-    let d (s : Cocone (K ⋙ E.right)) : E.right.obj t.pt ⟶ s.pt :=
-      (h t.pt).homEquiv.symm
-        { app g := φ s g.left g.hom
-          naturality _ _ _ := by simp [hφ'] }
-    have hd (s : Cocone (K ⋙ E.right)) (X : C) (g : L.obj X ⟶ t.pt) :
-        E.hom.app X ≫ E.right.map g ≫ d s = φ s X g :=
-      (h t.pt).comp_homEquiv_symm _ (.mk g)
-    exact ⟨{
-      desc := d
-      fac s j := (h (K.obj j)).hom_ext' fun X g ↦ by
-        simpa [hφ] using hd s X (g ≫ t.ι.app j)
-      uniq s m hm := (h t.pt).hom_ext' fun X g ↦ by
-        obtain ⟨j, f, rfl⟩ := hs _ g
-        rw [hd, hφ, ← hm]
-        simp }⟩
+        ι_naturality f := by ext; simp [← s.w f] }
+    have hφ {X : C} {j : J} (f : L.obj X ⟶ K.obj j) {g : L.obj X ⟶ t.pt}
+        (hg : f ≫ t.ι.app j = g) : φ X g = E.hom.app X ≫ E.right.map f ≫ s.ι.app j :=
+      hg ▸ (hT X).fac_apply _ j f
+    let α : CostructuredArrow.proj L t.pt ⋙ F ⟶ (Functor.const _).obj s.pt :=
+      { app g := φ _ g.hom
+        naturality g g' m := by
+          obtain ⟨j, f, hf⟩ := hs g'.hom
+          simp [hφ f hf, hφ (L.map m.left ≫ f) (g := g.hom) (by simp [hf])] }
+    refine existsUnique_of_exists_of_unique
+      ⟨(h t.pt).homEquiv.symm α, fun j ↦ (h _).hom_ext' fun X g ↦ ?_⟩
+      fun m m' hm hm' ↦ (h _).hom_ext' fun X g ↦ ?_
+    · simpa [α, hφ g rfl] using (h t.pt).comp_homEquiv_symm α (.mk (g ≫ t.ι.app j))
+    · obtain ⟨j, f, rfl⟩ := hs g
+      simp [dsimp% hm j, dsimp% hm' j]
 
 instance preservesColimit_leftKanExtension [L.HasPointwiseLeftKanExtension F] (K : J ⥤ D)
     [∀ X, PreservesColimit K (coyoneda.obj (op (L.obj X)))] :
