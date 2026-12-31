@@ -93,7 +93,7 @@ instance : IntCast (AdicCompletion I R) where
 instance : Pow (AdicCompletion I R) ℕ where
   pow x n := ⟨x.val ^ n, fun hmn ↦ by simp [x.property, transitionMap_map_pow I hmn]⟩
 
-instance : CommRing (AdicCompletion I R) :=
+instance : CommRing (AdicCompletion I R) := fast_instance%
   let f : AdicCompletion I R → ∀ n, R ⧸ (I ^ n • ⊤ : Ideal R) := Subtype.val
   Subtype.val_injective.commRing f rfl rfl
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
@@ -223,7 +223,7 @@ instance : IntCast (AdicCauchySequence I R) where
 instance : Pow (AdicCauchySequence I R) ℕ where
   pow x n := ⟨x.val ^ n, fun hmn ↦ SModEq.pow n (x.property hmn)⟩
 
-instance : CommRing (AdicCauchySequence I R) :=
+instance : CommRing (AdicCauchySequence I R) := fast_instance%
   let f : AdicCauchySequence I R → (ℕ → R) := Subtype.val
   Subtype.val_injective.commRing f rfl rfl
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)

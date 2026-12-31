@@ -84,7 +84,7 @@ instance starRing (s : StarSubsemiring R) : StarRing s :=
     star_add := fun r₁ r₂ => Subtype.ext (star_add (r₁ : R) (r₂ : R)) }
 
 instance semiring (s : StarSubsemiring R) : NonAssocSemiring s :=
-  s.toSubsemiring.toNonAssocSemiring
+  SubsemiringClass.toNonAssocSemiring s
 
 theorem mem_carrier {s : StarSubsemiring R} {x : R} : x ∈ s.carrier ↔ x ∈ s :=
   Iff.rfl

@@ -127,7 +127,7 @@ lemma ofCLM_bijective : Function.Bijective (ofCLM : (E →SL[σ] F) → E →SWO
   equiv.symm.bijective
 
 instance instAddCommGroup [IsTopologicalAddGroup F] :
-    AddCommGroup (E →SWOT[σ] F) :=
+    AddCommGroup (E →SWOT[σ] F) := fast_instance%
   equiv.addCommGroup
 
 /-- The additive group equivalence between `ContinuousLinearMapWOT` and `ContinuousLinearMap`. -/
@@ -162,7 +162,7 @@ instance instIsCentralScalar {S : Type*} [Semiring S] [Module S F] [SMulCommClas
     IsCentralScalar S (E →SWOT[σ] F) :=
   equiv.isCentralScalar S
 
-instance instRing [IsTopologicalAddGroup E] : Ring (E →WOT[𝕜₁] E) :=
+instance instRing [IsTopologicalAddGroup E] : Ring (E →WOT[𝕜₁] E) := fast_instance%
   equiv.ring
 
 instance instAlgebra {S : Type*} [CommSemiring S] [Module S E] [SMulCommClass 𝕜₁ S E] [SMul S 𝕜₁]

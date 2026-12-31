@@ -316,7 +316,7 @@ lemma ext {x y : AdicCompletion I M} (h : ∀ n, x.val n = y.val n) : x = y := S
 
 variable (I M)
 
-instance : AddCommGroup (AdicCompletion I M) :=
+instance : AddCommGroup (AdicCompletion I M) := fast_instance%
   let f : AdicCompletion I M → ∀ n, M ⧸ (I ^ n • ⊤ : Submodule R M) := Subtype.val
   Subtype.val_injective.addCommGroup f rfl val_add val_neg val_sub (fun _ _ ↦ val_smul ..)
     (fun _ _ ↦ val_smul ..)

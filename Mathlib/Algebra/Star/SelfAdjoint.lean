@@ -476,7 +476,7 @@ section CommRing
 
 variable [CommRing R] [StarRing R]
 
-instance : CommRing (selfAdjoint R) :=
+instance : CommRing (selfAdjoint R) := fast_instance%
   Function.Injective.commRing _ Subtype.coe_injective (selfAdjoint R).coe_zero val_one
     (selfAdjoint R).coe_add val_mul (selfAdjoint R).coe_neg (selfAdjoint R).coe_sub
     (by intros; rfl) (by intros; rfl) val_pow
