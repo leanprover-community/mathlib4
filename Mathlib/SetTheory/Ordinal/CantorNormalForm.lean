@@ -264,7 +264,7 @@ theorem cantorCoeff_of_notMem {b o e : Ordinal} (h : e ∉ (cantorNF b o).map Pr
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_of_notMem_CNF := cantorCoeff_of_notMem
 
-theorem cantorCoeff_lt {b : Ordinal} (hb : 1 < b) (o e : Ordinal) : cantorCoeff b o e < b := by
+theorem cantorCoeff_lt_left {b : Ordinal} (hb : 1 < b) (o e : Ordinal) : cantorCoeff b o e < b := by
   by_cases he : e ∈ (cantorNF b o).map Prod.fst
   · rw [List.mem_map, Prod.exists] at he
     obtain ⟨e, c, h, rfl⟩ := he
@@ -340,7 +340,7 @@ theorem cantorCoeff_of_lt {b o : Ordinal} (hb : o < b) : cantorCoeff b o = singl
   · simp_rw [cantorCoeff, cantorNF_of_lt ho hb]
     exact singleton_lookupFinsupp ..
 
-theorem support_cantorCoeff_subset {b o e : Ordinal} (h : o < b ^ e) :
+theorem support_cantorCoeff_subset_Iio {b o e : Ordinal} (h : o < b ^ e) :
     ↑(cantorCoeff b o).support ⊆ Set.Iio e := by
   obtain rfl | hb := eq_zero_or_pos b
   · grw [zero_opow_le] at h
