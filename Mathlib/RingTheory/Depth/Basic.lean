@@ -577,44 +577,19 @@ lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetheria
     simpa [← hrs'] using len
 
 omit [Small.{v, u} R] in
-lemma IsLocalRing.depth_quotient_isSMulRegular_add_one_eq_depth [IsLocalRing R] [IsNoetherianRing R]
-    (x : R) (reg : IsSMulRegular R x) (mem : x ∈ maximalIdeal R) :
-    letI : IsLocalRing (R ⧸ x • (⊤ : Ideal R)) :=
-      have : Nontrivial (R ⧸ x • (⊤ : Ideal R)) :=
-        Quotient.nontrivial_iff.mpr (by simpa [← Submodule.ideal_span_singleton_smul])
-      IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-    IsLocalRing.depth (ModuleCat.of (R ⧸ x • (⊤ : Ideal R)) (R ⧸ x • (⊤ : Ideal R))) + 1 =
-    IsLocalRing.depth (ModuleCat.of R R) := by
-  have : Nontrivial (R ⧸ x • (⊤ : Ideal R)) :=
-    Quotient.nontrivial_iff.mpr (by simpa [← Submodule.ideal_span_singleton_smul])
-  have : IsLocalRing (R ⧸ x • (⊤ : Ideal R)) :=
-    IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-  rw [← IsLocalRing.depth_quotSMulTop_add_one_eq_depth (ModuleCat.of R R) x reg mem, eq_comm]
-  congr 1
-  apply depth_eq_of_algebraMap_surjective _
-  simpa only [Quotient.algebraMap_eq] using Ideal.Quotient.mk_surjective
-
-omit [Small.{v, u} R] in
-lemma IsLocalRing.depth_quotient_span_isSMulRegular_add_one_eq_depth [IsLocalRing R]
-    [IsNoetherianRing R] (x : R) (reg : IsSMulRegular R x) (mem : x ∈ maximalIdeal R) :
-    letI : IsLocalRing (R ⧸ Ideal.span {x}) :=
-      have : Nontrivial (R ⧸ Ideal.span {x}) :=
-        Quotient.nontrivial_iff.mpr (by simpa [← Submodule.ideal_span_singleton_smul])
-      IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
+lemma IsLocalRing.depth_quotient_span_singleton_add_one_eq_depth [IsLocalRing R]
+    [IsNoetherianRing R] (x : R)
+    [IsLocalRing (R ⧸ Ideal.span {x})] (reg : IsSMulRegular R x) :
     IsLocalRing.depth (ModuleCat.of (R ⧸ Ideal.span {x}) (R ⧸ Ideal.span {x})) + 1 =
-    IsLocalRing.depth (ModuleCat.of R R) := by
-  have : IsLocalRing (R ⧸ Ideal.span {x}) :=
-    have : Nontrivial (R ⧸ Ideal.span {x}) :=
-      Quotient.nontrivial_iff.mpr (by simpa [← Submodule.ideal_span_singleton_smul])
-    IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-  have : IsLocalRing (R ⧸ x • (⊤ : Ideal R)) :=
-    have : Nontrivial (R ⧸ x • (⊤ : Ideal R)) :=
-      Quotient.nontrivial_iff.mpr (by simpa [← Submodule.ideal_span_singleton_smul])
-    IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-  have := Submodule.ideal_span_singleton_smul x (⊤ : Ideal R)
-  simp only [smul_eq_mul, mul_top] at this
-  rw [IsLocalRing.depth_eq_of_ringEquiv (Ideal.quotientEquivAlgOfEq R this).toRingEquiv,
-    IsLocalRing.depth_quotient_isSMulRegular_add_one_eq_depth x reg mem]
+      IsLocalRing.depth (ModuleCat.of R R) := by
+  have mem : x ∈ maximalIdeal R :=
+    le_maximalIdeal (Ideal.Quotient.nontrivial_iff.mp inferInstance) (mem_span_singleton_self x)
+  rw [← IsLocalRing.depth_quotSMulTop_add_one_eq_depth (ModuleCat.of R R) _ reg mem,
+    ← depth_eq_of_algebraMap_surjective (R := R) (R ⧸ Ideal.span {x})
+      Ideal.Quotient.mk_surjective]
+  congr 1
+  exact depth_eq_of_linearEquiv
+    (Submodule.quotEquivOfEq _ _ (by simp [← Submodule.ideal_span_singleton_smul]))
 
 omit [Small.{v, u} R] in
 lemma IsLocalRing.depth_quotient_ofList_add_length_eq_depth [IsLocalRing R]
