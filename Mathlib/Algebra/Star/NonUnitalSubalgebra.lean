@@ -1177,10 +1177,16 @@ theorem center_toNonUnitalSubalgebra :
 
 variable {R₀ A₀}
 
-instance (priority := 75) instNonUnitalCommSemiring : NonUnitalCommSemiring (center R₀ A₀) where
+/--
+The center of a non-unital star algebra is commutative and associative.
+
+This is not an instance because it would form a non-defeq diamond with
+`NonUnitalSubsemiringClass.toNonUnitalSemiring` once semigroups have `ℕ+` powers.
+-/
+abbrev instNonUnitalCommSemiring' : NonUnitalCommSemiring (center R₀ A₀) where
   __ := NonUnitalSubsemiringClass.toNonUnitalNonAssocSemiring (center R₀ A₀)
-  __ := Subsemigroup.center.commSemigroup.toCommMagma
-  mul_assoc := Subsemigroup.center.commSemigroup.mul_assoc
+  mul_assoc := Subsemigroup.center.commSemigroup'.mul_assoc
+  mul_comm := Subsemigroup.center.commSemigroup'.mul_comm
 
 end NonUnitalNonAssocSemiring
 
@@ -1190,9 +1196,15 @@ variable {R₀ A₀ : Type*}
 variable [CommSemiring R₀] [NonUnitalSemiring A₀] [StarRing A₀] [Module R₀ A₀]
 variable [IsScalarTower R₀ A₀ A₀] [SMulCommClass R₀ A₀ A₀]
 
-instance instNonUnitalCommSemiringOfNonUnitalSemiring : NonUnitalCommSemiring (center R₀ A₀) where
+/-- The center of a non-unital associative star algebra is commutative. -/
+instance instNonUnitalCommSemiring : NonUnitalCommSemiring (center R₀ A₀) where
   __ := NonUnitalSubsemiringClass.toNonUnitalSemiring (center R₀ A₀)
   mul_comm := Subsemigroup.center.commSemigroup.mul_comm
+
+-- no instance diamond, unlike the primed version
+example : (instNonUnitalCommSemiring (R₀ := R₀) (A₀ := A₀)).toNonUnitalSemiring =
+    NonUnitalSubsemiringClass.toNonUnitalSemiring (center R₀ A₀) := by
+  with_reducible_and_instances rfl
 
 @[simp]
 theorem center_eq_top (A₀ : Type*) [StarRing R₀] [NonUnitalCommSemiring A₀] [StarRing A₀]

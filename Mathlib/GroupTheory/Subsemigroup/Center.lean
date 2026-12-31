@@ -46,9 +46,14 @@ def center : Subsemigroup M where
 
 variable {M}
 
-/-- The center of a magma is commutative and associative. -/
+/--
+The center of a magma is commutative and associative.
+
+This is not an instance because it would form a non-defeq diamond with
+`MulMemClass.toSemigroup` once semigroups have `ℕ+` powers.
+-/
 @[to_additive /-- The center of an additive magma is commutative and associative. -/]
-instance center.commSemigroup : CommSemigroup (center M) where
+abbrev center.commSemigroup' : CommSemigroup (center M) where
   mul_assoc _ b _ := Subtype.ext <| b.property.mid_assoc _ _
   mul_comm a _ := Subtype.ext <| a.property.comm _
 
@@ -56,6 +61,16 @@ end Mul
 
 section Semigroup
 variable {M} [Semigroup M]
+
+/-- The center of a semigroup is commutative. -/
+@[to_additive /-- The center of an additive semigroup is additively commutative. -/]
+instance center.commSemigroup : CommSemigroup (center M) where
+  __ := MulMemClass.toSemigroup (center M)
+  mul_comm a _ := Subtype.ext <| a.property.comm _
+
+-- no instance diamond, unlike the primed version
+example : center.commSemigroup.toSemigroup = MulMemClass.toSemigroup (center M) := by
+  with_reducible_and_instances rfl
 
 @[to_additive]
 theorem mem_center_iff {z : M} : z ∈ center M ↔ ∀ g, g * z = z * g := by
