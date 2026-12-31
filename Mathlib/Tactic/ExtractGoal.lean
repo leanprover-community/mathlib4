@@ -108,7 +108,7 @@ public meta section
 
 namespace Mathlib.Tactic.ExtractGoal
 
-open Lean Elab Tactic Meta
+open Lean Elab Tactic
 
 /-- Have `extract_goal` extract the full local context. -/
 syntax star := "*"

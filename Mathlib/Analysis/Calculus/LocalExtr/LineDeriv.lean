@@ -18,7 +18,7 @@ In this file we prove several versions of this fact for line derivatives.
 
 public section
 
-open Function Set Filter
+open Filter
 open scoped Topology
 
 section Module

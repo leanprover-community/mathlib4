@@ -265,8 +265,6 @@ end TopologicalSpace
 
 section SeqCompact
 
-open TopologicalSpace FirstCountableTopology
-
 variable [TopologicalSpace X]
 
 theorem IsSeqCompact.subseq_of_frequently_in {s : Set X} (hs : IsSeqCompact s) {x : ℕ → X}
@@ -284,8 +282,6 @@ theorem SeqCompactSpace.tendsto_subseq [SeqCompactSpace X] (x : ℕ → X) :
 section FirstCountableTopology
 
 variable [FirstCountableTopology X]
-
-open FirstCountableTopology
 
 protected theorem IsCompact.isSeqCompact {s : Set X} (hs : IsCompact s) : IsSeqCompact s :=
   fun _x x_in =>
@@ -336,10 +332,6 @@ end Image
 end SeqCompact
 
 section UniformSpaceSeqCompact
-
-open uniformity
-
-open UniformSpace Prod
 
 variable [UniformSpace X] {s : Set X}
 

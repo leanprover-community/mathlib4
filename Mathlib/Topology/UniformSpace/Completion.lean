@@ -280,7 +280,7 @@ end
 
 end CauchyFilter
 
-open CauchyFilter Set
+open CauchyFilter
 
 namespace UniformSpace
 

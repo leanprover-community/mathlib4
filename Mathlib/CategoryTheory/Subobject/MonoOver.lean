@@ -45,7 +45,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Functor
+open CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {X Y Z : C}
 variable {D : Type u₂} [Category.{v₂} D]
@@ -403,8 +403,6 @@ end
 end Map
 
 section Image
-
-variable (f : X ⟶ Y) [HasImage f]
 
 /-- The `MonoOver Y` for the image inclusion for a morphism `f : X ⟶ Y`.
 -/

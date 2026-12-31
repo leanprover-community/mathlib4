@@ -45,9 +45,7 @@ Lebesgue decomposition theorem
 
 noncomputable section
 
-open scoped MeasureTheory NNReal ENNReal
-
-open Set
+open scoped NNReal
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
 

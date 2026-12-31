@@ -37,9 +37,9 @@ additive group, and a normed space under appropriate conditions.
 
 noncomputable section
 
-open scoped NNReal ENNReal Function
+open scoped NNReal ENNReal
 
-variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
+variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
 
 namespace lp
 
@@ -510,7 +510,8 @@ end lp
 
 section Lipschitz
 
-open ENNReal lp
+open ENNReal
+open scoped lp
 variable {ι : Type*}
 
 lemma LipschitzWith.uniformly_bounded [PseudoMetricSpace α] (g : α → ι → ℝ) {K : ℝ≥0}

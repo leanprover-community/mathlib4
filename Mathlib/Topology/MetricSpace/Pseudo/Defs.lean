@@ -59,7 +59,7 @@ pseudometric space, dist
 
 assert_not_exists compactSpace_uniformity
 
-open Set Filter TopologicalSpace Bornology
+open Set Filter Bornology
 open scoped ENNReal NNReal Uniformity Topology
 
 universe u v w
@@ -254,7 +254,7 @@ theorem dist_nonneg {x y : X} : 0 ≤ dist x y :=
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open Qq
 
 /-- Extension for the `positivity` tactic: distances are nonnegative. -/
 @[positivity Dist.dist _ _]
@@ -388,7 +388,7 @@ theorem dist_edist (x y : X) : dist x y = (edist x y).toReal := by
 namespace Metric
 
 -- instantiate pseudometric space as a topology
-variable {x y z : X} {δ ε ε₁ ε₂ : ℝ} {s : Set X}
+variable {x y : X} {δ ε ε₁ ε₂ : ℝ} {s : Set X}
 
 /-- `ball x ε` is the set of all points `y` with `dist y x < ε` -/
 @[wikidata Q838611]
@@ -1261,7 +1261,7 @@ theorem tendsto_iff_dist_tendsto_zero {f : Y → X} {x : Filter Y} {a : X} :
 
 namespace Metric
 
-variable {x y : X} {ε : ℝ} {s : Set X}
+variable {x : X} {ε : ℝ}
 
 /-- If `f` is a positive radius tending to zero, then the sets of pairs with distance less than
 `f i` form a basis of the uniformity. -/

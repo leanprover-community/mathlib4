@@ -23,7 +23,7 @@ and then, by precomposing with suitable affine functions,
 
 public section
 
-open ContinuousMap Filter
+open ContinuousMap
 
 open scoped unitInterval
 

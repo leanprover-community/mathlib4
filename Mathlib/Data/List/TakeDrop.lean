@@ -30,7 +30,7 @@ namespace List
 
 universe u v w
 
-variable {α : Type u} {l₁ l₂ : List α}
+variable {α : Type u}
 
 /-! ## take, drop -/
 

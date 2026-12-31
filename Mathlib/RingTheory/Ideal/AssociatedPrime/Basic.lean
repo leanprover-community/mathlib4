@@ -46,7 +46,7 @@ Generalize this to a non-commutative setting once there are annihilator for non-
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 -/
 
 @[expose] public section
@@ -56,7 +56,7 @@ open LinearMap Submodule
 namespace Submodule
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] (N : Submodule R M)
-  (I : Ideal R) (x : M)
+  (I : Ideal R)
 
 /-- `I : Ideal R` is an associated prime of a submodule `N : Submodule R M` if `I` is prime
 and `I = (colon N {x}).radical` for some `x : M`. -/
@@ -104,7 +104,7 @@ variable (R) in
 def associatedPrimes : Set (Ideal R) :=
   { I | IsAssociatedPrime I M }
 
-variable {I J M} {M' : Type*} [AddCommMonoid M'] [Module R M'] (f : M →ₗ[R] M')
+variable {I M} {M' : Type*} [AddCommMonoid M'] [Module R M'] (f : M →ₗ[R] M')
 
 theorem AssociatedPrimes.mem_iff : I ∈ associatedPrimes R M ↔ IsAssociatedPrime I M := Iff.rfl
 
@@ -267,7 +267,7 @@ theorem isAssociatedPrime_iff_exists_injective_linearMap [IsNoetherianRing R] :
   · conv_lhs => rw [← I.ker_mkQ, ← ker_comp_of_ker_eq_bot (mkQ I) (ker_eq_bot_of_injective h)]
     simp [SetLike.ext_iff, ← Ideal.Quotient.algebraMap_eq, Algebra.algebraMap_eq_smul_one]
 
-variable {I J M}
+variable {I J}
 
 theorem IsAssociatedPrime.eq_radical (hI : I.IsPrimary) (h : IsAssociatedPrime J (R ⧸ I)) :
     J = I.radical := by

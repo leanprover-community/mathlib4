@@ -584,7 +584,6 @@ end IsComplement
 
 section Action
 
-open scoped Pointwise
 open MulAction
 
 /-- The collection of left transversals of a subgroup -/

@@ -78,8 +78,6 @@ is the set of all `x : Π i, R i` such that `∀ j ∈ S, x j ∈ A j`.
 -/
 def RestrictedProduct (𝓕 : Filter ι) : Type _ := {x : Π i, R i // ∀ᶠ i in 𝓕, x i ∈ A i}
 
-open Batteries.ExtendedBinder
-
 /-- `Πʳ i, [R i, A i]_[𝓕]` is `RestrictedProduct R A 𝓕`. -/
 scoped[RestrictedProduct]
 notation3 "Πʳ " (...) ", " "[" r:(scoped R => R)", " a:(scoped A => A) "]_[" f "]" =>
@@ -91,8 +89,6 @@ notation3 "Πʳ " (...) ", " "[" r:(scoped R => R)", " a:(scoped A => A) "]" =>
   RestrictedProduct r a cofinite
 
 namespace RestrictedProduct
-
-open scoped RestrictedProduct
 
 variable {𝓕 𝓖 : Filter ι}
 

@@ -21,8 +21,8 @@ public section
 
 assert_not_exists UniformOnFun
 
-open Filter Int Metric Set TopologicalSpace Bornology
-open scoped Topology Uniformity Interval
+open Filter Metric Set TopologicalSpace Bornology
+open scoped Topology
 
 universe u v w
 

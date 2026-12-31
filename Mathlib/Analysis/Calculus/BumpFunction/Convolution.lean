@@ -46,7 +46,7 @@ namespace ContDiffBump
 
 variable {G : Type uG} {E' : Type uE'} [NormedAddCommGroup E'] {g : G → E'} [MeasurableSpace G]
   {μ : MeasureTheory.Measure G} [NormedSpace ℝ E'] [NormedAddCommGroup G] [NormedSpace ℝ G]
-  [CompleteSpace E'] {φ : ContDiffBump (0 : G)} {x₀ : G}
+  [CompleteSpace E'] {φ : ContDiffBump (0 : G)}
 
 /-- If `φ` is a bump function, compute `(φ ⋆ g) x₀`
 if `g` is constant on `Metric.ball x₀ φ.rOut`. -/

@@ -388,8 +388,6 @@ lemma invariantsResMap_comp_map_comp {K : Type*} [Group K] (φ : H →* G) (ψ :
 
 end invariantsResMap
 
-open CategoryTheory
-
 variable (k : Type u) (G : Type v) [Ring k] [TopologicalSpace k] [Monoid G]
 
 /-- The forgetful functor from topological representations to topological modules. -/

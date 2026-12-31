@@ -34,7 +34,8 @@ infinite series, absolute convergence, normed group
 
 public section
 
-open ENNReal NNReal
+open ENNReal
+open scoped NNReal
 
 open scoped Topology
 

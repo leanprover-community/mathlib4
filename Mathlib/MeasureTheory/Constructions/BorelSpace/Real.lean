@@ -37,7 +37,7 @@ open scoped Topology NNReal ENNReal
 
 universe u v w x y
 
-variable {α β γ δ : Type*} {ι : Sort y} {s u : Set α}
+variable {α β γ : Type*}
 
 namespace Real
 
@@ -219,8 +219,6 @@ def ennrealEquivSum : ℝ≥0∞ ≃ᵐ ℝ≥0 ⊕ Unit :=
     measurable_toFun := measurable_of_measurable_nnreal measurable_inl
     measurable_invFun :=
       measurable_fun_sum measurable_coe_nnreal_ennreal (@measurable_const ℝ≥0∞ Unit _ _ ∞) }
-
-open Function (uncurry)
 
 theorem measurable_of_measurable_nnreal_prod {_ : MeasurableSpace β} {_ : MeasurableSpace γ}
     {f : ℝ≥0∞ × β → γ} (H₁ : Measurable fun p : ℝ≥0 × β => f (p.1, p.2))

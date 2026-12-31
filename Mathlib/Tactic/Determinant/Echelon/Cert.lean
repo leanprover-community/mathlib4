@@ -38,7 +38,7 @@ exact, as under the rational model's row scaling, the value is the fraction of t
 
 public meta section
 
-open Lean Meta Qq Mathlib.Tactic.Echelon Mathlib.Tactic.Matrix
+open Lean Qq Mathlib.Tactic.Echelon Mathlib.Tactic.Matrix
 
 namespace Mathlib.Tactic.Determinant
 

@@ -18,13 +18,11 @@ public import Mathlib.Algebra.Polynomial.Degree.Operations
 
 public section
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a : R} {n : ℕ}
+variable {R : Type u}
 
 section Semiring
 

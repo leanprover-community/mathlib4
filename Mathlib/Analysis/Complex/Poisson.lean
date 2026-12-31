@@ -21,7 +21,7 @@ open Complex MeasureTheory Metric Real Set
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-  {f : ℂ → E} {R : ℝ} {w c : ℂ} {s : Set ℂ}
+  {f : ℂ → E} {R : ℝ} {w c : ℂ}
 
 /-!
 ## Kernels of Integration

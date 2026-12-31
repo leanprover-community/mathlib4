@@ -32,7 +32,7 @@ public section
 
 assert_not_exists TrivialStar
 
-open Function Set
+open Set
 open scoped BigOperators
 
 namespace NNReal
@@ -137,8 +137,6 @@ section Set
 
 end Set
 
-open Real
-
 section Sub
 
 /-!
@@ -161,8 +159,6 @@ protected theorem coe_sub_of_lt {a b : ℝ≥0} (h : a < b) :
 end Sub
 
 section ciSup
-
-open Set
 
 variable {ι : Sort*} {f : ι → ℝ≥0}
 

@@ -39,8 +39,6 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [NormMulClass R] {p q : ℕ}
 
-open Bornology
-
 theorem Asymptotics.isLittleO_pow_pow_cobounded_of_lt (hpq : p < q) :
     (· ^ p) =o[cobounded R] (· ^ q) := by
   rw [← Nat.add_sub_of_le hpq.le]

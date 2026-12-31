@@ -28,7 +28,7 @@ import Mathlib.Algebra.Module.Submodule.IterateMapComap
 
 @[expose] public section
 
-open IsNoetherian Submodule Function
+open Function
 
 section
 

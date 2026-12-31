@@ -21,8 +21,6 @@ implies `P (X⟦a⟧)` for all `a : A`.
 
 @[expose] public section
 
-open CategoryTheory
-
 namespace CategoryTheory
 
 variable {C : Type*} [Category* C] (P Q : ObjectProperty C)

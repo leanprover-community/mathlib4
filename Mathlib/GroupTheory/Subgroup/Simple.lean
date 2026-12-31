@@ -50,7 +50,7 @@ attribute [instance 100] IsSimpleAddGroup.toNontrivial
 
 attribute [to_additive existing] IsSimpleGroup isSimpleGroup_iff
 
-variable {G} {A}
+variable {G}
 
 @[to_additive]
 theorem Subgroup.Normal.eq_bot_or_eq_top [IsSimpleGroup G] (H : Subgroup G) [H.Normal] :

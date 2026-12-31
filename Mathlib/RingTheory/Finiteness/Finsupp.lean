@@ -17,7 +17,6 @@ public import Mathlib.RingTheory.Finiteness.Basic
 
 public section
 
-open Function (Surjective)
 open Finsupp
 
 namespace LinearMap

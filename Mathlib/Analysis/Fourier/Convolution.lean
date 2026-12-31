@@ -31,7 +31,7 @@ In this file we calculate the Fourier transform of a convolution.
 
 @[expose] public section
 
-variable {𝕜 R E F F₁ F₂ F₃ : Type*}
+variable {𝕜 R E F₁ F₂ F₃ : Type*}
 
 namespace Real
 
@@ -50,7 +50,7 @@ theorem integrable_prod_sub (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) {f₁ : E
     Integrable (fun (p : E × E) ↦ ‖B‖ * (‖f₁ (p.1 - p.2)‖ * ‖f₂ p.2‖)) (volume.prod volume) := by
   simpa [mul_comm] using (hf₂.norm.convolution_integrand (.mul ℝ ℝ) hf₁.norm).const_mul ‖B‖
 
-open FourierTransform
+open scoped FourierTransform
 
 variable [NormedSpace ℂ F₃]
 

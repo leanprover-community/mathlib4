@@ -27,9 +27,7 @@ Kleitman's bound stipulates that `k` intersecting families cover at most `2ⁿ -
 
 public section
 
-open Finset
-
-open Fintype (card)
+open scoped Finset
 
 variable {ι α : Type*} [Fintype α] [DecidableEq α] [Nonempty α]
 

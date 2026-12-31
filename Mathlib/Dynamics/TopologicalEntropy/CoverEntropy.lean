@@ -67,14 +67,14 @@ Get versions of the topological entropy on (pseudo-e)metric spaces.
 
 @[expose] public section
 
-open Set UniformSpace
+open Set
 open SetRel hiding ball ball_mono ball_inter ball_iInter
 
 open scoped Uniformity Finset
 
 namespace Dynamics
 
-variable {X : Type*} {T : X → X} {U V : SetRel X X} {n : ℕ} {F s : Set X} {m n : ℕ}
+variable {X : Type*} {T : X → X} {U V : SetRel X X} {F s : Set X} {m n : ℕ}
 
 /-! ### Dynamical covers -/
 

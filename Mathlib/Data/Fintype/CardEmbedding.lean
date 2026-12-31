@@ -24,8 +24,6 @@ local notation "‖" x "‖" => Fintype.card x
 
 open Function
 
-open Nat
-
 namespace Fintype
 
 theorem card_embedding_eq_of_unique {α β : Type*} [Unique α] [Fintype β] [Fintype (α ↪ β)] :

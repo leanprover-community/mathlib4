@@ -37,7 +37,8 @@ assert_not_exists Module.Basis Ideal ContinuousMul
 
 universe u v w x
 
-open Filter Function Set NNReal ENNReal Bornology
+open Filter Function Set Bornology
+open scoped NNReal
 
 variable {X : Type u} {Y : Type v} {Z : Type w} {ι : Type x}
 
@@ -61,7 +62,7 @@ namespace LipschitzWith
 
 section Metric
 
-variable [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace Z] {K : ℝ≥0} {f : X → Y}
+variable [PseudoMetricSpace X] [PseudoMetricSpace Y] {K : ℝ≥0} {f : X → Y}
   {x y : X} {r : ℝ}
 
 protected theorem of_dist_le {K : ℝ} (h : ∀ x y, dist (f x) (f y) ≤ K * dist x y) :
@@ -221,7 +222,7 @@ namespace LipschitzOnWith
 section Metric
 
 variable [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace Z]
-variable {K : ℝ≥0} {s : Set X} {f : X → Y}
+variable {s : Set X} {f : X → Y}
 
 protected theorem of_dist_le {K : ℝ} (h : ∀ x ∈ s, ∀ y ∈ s, dist (f x) (f y) ≤ K * dist x y) :
     LipschitzOnWith (Real.toNNReal K) f s :=
@@ -307,7 +308,7 @@ theorem const_min (hf : LocallyLipschitz f) (a : ℝ) : LocallyLipschitz fun x =
 end Real
 end LocallyLipschitz
 
-variable [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y}
+variable [PseudoMetricSpace X]
 
 /-- A function `f : X → ℝ` which is `K`-Lipschitz on a subset `s` admits a `K`-Lipschitz extension
 to the whole space. -/

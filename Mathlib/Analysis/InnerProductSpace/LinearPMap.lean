@@ -54,7 +54,7 @@ Unbounded operators, closed operators
 
 noncomputable section
 
-open RCLike LinearPMap WithLp
+open LinearPMap WithLp
 
 open scoped ComplexConjugate
 

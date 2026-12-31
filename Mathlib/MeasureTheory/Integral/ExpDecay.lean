@@ -24,7 +24,7 @@ for integrability:
 
 public section
 
-open Real intervalIntegral MeasureTheory Set Filter Asymptotics
+open Real MeasureTheory Set Filter Asymptotics
 
 open scoped Topology
 

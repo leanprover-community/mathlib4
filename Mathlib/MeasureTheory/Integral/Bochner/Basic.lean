@@ -132,8 +132,8 @@ Bochner integral, simple function, function space, Lebesgue dominated convergenc
 
 noncomputable section
 
-open Filter ENNReal EMetric Set TopologicalSpace Topology
-open scoped NNReal ENNReal MeasureTheory
+open Filter ENNReal Set TopologicalSpace Topology
+open scoped NNReal
 
 namespace MeasureTheory
 
@@ -177,10 +177,10 @@ notation3 "∫ "(...)" in "s", "r:60:(scoped f => integral (Measure.restrict vol
 
 section Properties
 
-open ContinuousLinearMap MeasureTheory.SimpleFunc
+open MeasureTheory.SimpleFunc
 
 variable [NormedSpace ℝ E]
-variable {f : α → E} {m : MeasurableSpace α} {μ : Measure α}
+variable {m : MeasurableSpace α} {μ : Measure α}
 
 section Basic
 
@@ -650,7 +650,7 @@ lemma integral_mono_measure [OrderClosedTopology E] {f : α → E} {ν : Measure
     (Eventually.of_forall <| SimpleFunc.approxOn_range_nonneg hg_nonneg n) hle
     (SimpleFunc.integrable_approxOn_range _ hfi n)
 
-variable [ClosedIciTopology E]
+variable [OrderClosedTopology E]
 
 /-- The integral of a function which is nonnegative almost everywhere is nonnegative. -/
 lemma integral_nonneg_of_ae {f : α → E} (hf : 0 ≤ᵐ[μ] f) :

@@ -27,7 +27,7 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
 * As discussed in this Zulip thread:
   {url}`https://leanprover.zulipchat.com/#narrow/stream/217875/topic/Multiplicity.20in.20the.20naturals`
   We have lots of disparate ways of talking about the multiplicity of a prime
-  in a natural number, including `factors.count`, `padicValNat`, `multiplicity`,
+  in a natural number, including `factors.count`, `multiplicity`,
   and the material in `Data/PNat/Factors`.  Move some of this material to this file,
   prove results about the relationships between these definitions,
   and (where appropriate) choose a uniform canonical way of expressing these ideas.
@@ -42,7 +42,6 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
 open Nat Finset List Finsupp
 
 namespace Nat
-variable {a b n p : ℕ}
 
 /-- `n.factorization` is the finitely supported function `ℕ →₀ ℕ`
 mapping each prime factor of `n` to its multiplicity in `n`. -/
@@ -224,7 +223,7 @@ end Int
 /-! ## Lemmas about factorizations of primes and prime powers -/
 
 namespace Nat
-variable {a b m n p : ℕ}
+variable {a b n : ℕ}
 
 /-- The only prime factor of prime `p` is `p` itself, with multiplicity `1` -/
 @[simp]
