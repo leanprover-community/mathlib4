@@ -157,6 +157,12 @@ lemma _root_.Valuation.Integers.nontrivial_iff (hv : Integers v O) :
     Nontrivial O ↔ Nontrivial R :=
   IsIntegers.nontrivial_iff hv
 
+theorem of_isEquiv {Γ₀' : Type*} [LinearOrderedCommGroupWithZero Γ₀'] {w : Valuation R Γ₀'}
+    (hv : IsIntegers v O) (h : v.IsEquiv w) : IsIntegers w O where
+  hom_inj := hv.hom_inj
+  map_le_one x := h.le_one_iff_le_one.mp (hv.map_le_one x)
+  exists_of_le_one _ hr := hv.exists_of_le_one (h.le_one_iff_le_one.mpr hr)
+
 end IsIntegers
 
 theorem IsTrivialOn.of_le_one {k : Type*} [Field k] [Algebra k R] (v : Valuation R Γ₀)
