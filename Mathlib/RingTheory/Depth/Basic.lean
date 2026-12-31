@@ -43,12 +43,12 @@ all modules refer to `R`-module.
   of Noetherian ring `R` with `IM < M`, `I.depth M` equals to maximal length of
   `M`-regular sequences contained in `I`.
 
-* `IsLocalRing.depth_quotSMulTop_add_one_eq_depth` : For `R` local, a `R`-module `M` and a
+* `IsLocalRing.depth_quotSMulTop_add_one_eq_depth` : For `R` local, an `R`-module `M` and a
   `M`-regular element `x` in `maximalIdeal R`,
   `IsLocalRing.depth (QuotSMulTop x M) + 1 = IsLocalRing.depth M`
 
 * `IsLocalRing.depth_quotient_ofList_smul_top_add_length_eq_depth` : For `R` local, an `R`-module
-  `M` and an `M`-regular sequence `rs` in `maximalIdeal R`,
+  `M` and a weakly `M`-regular sequence `rs` in `maximalIdeal R`,
   `IsLocalRing.depth (M ⧸ (Ideal.ofList rs) • ⊤) + rs.length = IsLocalRing.depth M`
 
 ## References
