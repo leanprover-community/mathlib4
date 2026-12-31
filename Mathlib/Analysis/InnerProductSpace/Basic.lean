@@ -670,7 +670,6 @@ open scoped InnerProductSpace
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-variable {ι : Type*}
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 

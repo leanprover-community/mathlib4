@@ -53,7 +53,7 @@ def TopologicalSpace.ofClosed {X : Type u} (T : Set (Set X)) (empty_mem : ∅ �
 
 section TopologicalSpace
 
-variable {X : Type u} {ι : Sort v} {α : Type*} {x : X} {s s₁ s₂ t : Set X} {p p₁ p₂ : X → Prop}
+variable {X : Type u} {ι : Sort v} {α : Type*} {s s₁ s₂ t : Set X} {p p₁ p₂ : X → Prop}
 
 lemma isOpen_mk {p h₁ h₂ h₃} : IsOpen[⟨p, h₁, h₂, h₃⟩] s ↔ p s := Iff.rfl
 

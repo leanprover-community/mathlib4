@@ -78,7 +78,7 @@ end Diag
 
 section DotProduct
 
-variable [Fintype m] [Fintype n]
+variable [Fintype m]
 
 section StarRing
 

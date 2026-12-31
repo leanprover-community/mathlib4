@@ -18,7 +18,7 @@ open Filter Function
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
-  {f g : 𝕜 → 𝕜'} {x : 𝕜} {U : Set 𝕜}
+  {f g : 𝕜 → 𝕜'} {U : Set 𝕜}
 
 /-!
 ## Arithmetic on Codiscrete Sets

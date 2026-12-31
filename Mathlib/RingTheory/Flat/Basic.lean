@@ -293,7 +293,6 @@ namespace Flat
 /-! ### Flatness over a ring -/
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
-variable {N : Type w} [AddCommGroup N] [Module R N]
 
 /-- `M` is flat if and only if `f ⊗ 𝟙 M` is injective whenever `f` is an injective linear map.
   See `Module.Flat.iff_rTensor_preserves_injective_linearMap` to specialize the universe of

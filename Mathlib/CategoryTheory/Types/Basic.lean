@@ -242,14 +242,11 @@ end Functor
 
 namespace FunctorToTypes
 
-variable {C : Type u} [Category.{v} C] (F G H : C ⥤ Type w) {X Y Z : C}
-variable (σ : F ⟶ G) (τ : G ⟶ H)
+variable {C : Type u} [Category.{v} C]
 
 attribute [elementwise nosimp] Functor.map_comp Functor.map_id NatTrans.comp_app
 
 attribute [elementwise (attr := simp)] eqToHom_map_comp
-
-variable {D : Type u'} [𝒟 : Category.{u'} D] (I J : D ⥤ C) (ρ : I ⟶ J) {W : D}
 
 attribute [elementwise nosimp] IsIso.hom_inv_id_map IsIso.inv_hom_id_map
   Functor.map_hom_inv' Functor.map_inv_hom'

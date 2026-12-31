@@ -25,9 +25,9 @@ namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {n : ℕ}
+variable {R : Type u} {S : Type v}
 
-variable [Semiring R] {p : R[X]} [Semiring S]
+variable [Semiring R] [Semiring S]
 variable (f : R →+* S)
 
 theorem mem_map_rangeS {p : S[X]} : p ∈ (mapRingHom f).rangeS ↔ ∀ n, p.coeff n ∈ f.rangeS := by

@@ -25,7 +25,7 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Subobject Opposite
 
-variable {C : Type u} [Category.{v} C] {X Y Z : C}
+variable {C : Type u} [Category.{v} C] {X Y : C}
 
 namespace CategoryTheory
 

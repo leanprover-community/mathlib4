@@ -107,9 +107,9 @@ section Semiring
 
 variable {R₁ : Type*} {R₂ : Type*} {R₃ : Type*} [Semiring R₁] [Semiring R₂] [Semiring R₃]
   {σ₁₂ : R₁ →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R₁ →+* R₃} {M₁ : Type*} [TopologicalSpace M₁]
-  [AddCommMonoid M₁] {M'₁ : Type*} [TopologicalSpace M'₁] [AddCommMonoid M'₁] {M₂ : Type*}
+  [AddCommMonoid M₁] {M₂ : Type*}
   [TopologicalSpace M₂] [AddCommMonoid M₂] {M₃ : Type*} [TopologicalSpace M₃] [AddCommMonoid M₃]
-  {M₄ : Type*} [TopologicalSpace M₄] [AddCommMonoid M₄] [Module R₁ M₁] [Module R₁ M'₁]
+  {M₄ : Type*} [TopologicalSpace M₄] [AddCommMonoid M₄] [Module R₁ M₁]
   [Module R₂ M₂] [Module R₃ M₃]
 
 attribute [coe] ContinuousLinearMap.toLinearMap
@@ -786,8 +786,8 @@ section Ring
 
 variable {R : Type*} [Ring R] {R₂ : Type*} [Ring R₂] {R₃ : Type*} [Ring R₃] {M : Type*}
   [TopologicalSpace M] [AddCommGroup M] {M₂ : Type*} [TopologicalSpace M₂] [AddCommGroup M₂]
-  {M₃ : Type*} [TopologicalSpace M₃] [AddCommGroup M₃] {M₄ : Type*} [TopologicalSpace M₄]
-  [AddCommGroup M₄] [Module R M] [Module R₂ M₂] [Module R₃ M₃] {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃}
+  {M₃ : Type*} [TopologicalSpace M₃] [AddCommGroup M₃]
+  [Module R M] [Module R₂ M₂] [Module R₃ M₃] {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃}
   {σ₁₃ : R →+* R₃}
 
 section
@@ -948,16 +948,11 @@ end SMulMonoid
 
 section DistribMulAction
 
-variable {R R₂ R₃ S S₃ : Type*} [Semiring R] [Semiring R₂] [Semiring R₃] [Monoid S] [Monoid S₃]
+variable {R R₂ S₃ : Type*} [Semiring R] [Semiring R₂] [Monoid S₃]
   {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [Module R M] {M₂ : Type*}
-  [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R₂ M₂] {M₃ : Type*} [TopologicalSpace M₃]
-  [AddCommMonoid M₃] [Module R₃ M₃] {N₂ : Type*} [TopologicalSpace N₂] [AddCommMonoid N₂]
-  [Module R N₂] {N₃ : Type*} [TopologicalSpace N₃] [AddCommMonoid N₃] [Module R N₃]
-  [DistribMulAction S₃ M₃] [SMulCommClass R₃ S₃ M₃] [ContinuousConstSMul S₃ M₃]
-  [DistribMulAction S N₃] [SMulCommClass R S N₃] [ContinuousConstSMul S N₃] {σ₁₂ : R →+* R₂}
-  {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃} [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
+  [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R₂ M₂]
+  {σ₁₂ : R →+* R₂}
   [DistribMulAction S₃ M₂] [ContinuousConstSMul S₃ M₂] [SMulCommClass R₂ S₃ M₂]
-  [DistribMulAction S N₂] [ContinuousConstSMul S N₂] [SMulCommClass R S N₂]
 
 instance distribMulAction [ContinuousAdd M₂] : DistribMulAction S₃ (M →SL[σ₁₂] M₂) :=
   fast_instance% FunLike.distribMulAction
@@ -967,17 +962,16 @@ end DistribMulAction
 section SMul
 
 -- The M's are used for semilinear maps, and the N's for plain linear maps
-variable {R R₂ R₃ S S₃ : Type*} [Semiring R] [Semiring R₂] [Semiring R₃] [Semiring S] [Semiring S₃]
-  {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [Module R M] {M₂ : Type*}
-  [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R₂ M₂] {M₃ : Type*} [TopologicalSpace M₃]
-  [AddCommMonoid M₃] [Module R₃ M₃] {N₂ : Type*} [TopologicalSpace N₂] [AddCommMonoid N₂]
-  [Module R N₂] {N₃ : Type*} [TopologicalSpace N₃] [AddCommMonoid N₃] [Module R N₃] [Module S₃ M₃]
-  [SMulCommClass R₃ S₃ M₃] [ContinuousConstSMul S₃ M₃] [Module S N₂] [ContinuousConstSMul S N₂]
-  [SMulCommClass R S N₂] [Module S N₃] [SMulCommClass R S N₃] [ContinuousConstSMul S N₃]
-  {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃} [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] (c : S)
-  (h : M₂ →SL[σ₂₃] M₃) (f : M →SL[σ₁₂] M₂)
+variable {R R₃ S S₃ : Type*} [Semiring R] [Semiring R₃] [Semiring S] [Semiring S₃]
+  {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [Module R M]
+  {M₃ : Type*} [TopologicalSpace M₃]
+  [AddCommMonoid M₃] [Module R₃ M₃]
+  {N₃ : Type*} [TopologicalSpace N₃] [AddCommMonoid N₃] [Module R N₃] [Module S₃ M₃]
+  [SMulCommClass R₃ S₃ M₃] [ContinuousConstSMul S₃ M₃]
+  [Module S N₃] [SMulCommClass R S N₃] [ContinuousConstSMul S N₃]
+  {σ₁₃ : R →+* R₃}
 
-variable [ContinuousAdd M₂] [ContinuousAdd M₃] [ContinuousAdd N₂]
+variable [ContinuousAdd M₃]
 
 instance module : Module S₃ (M →SL[σ₁₃] M₃) := fast_instance% FunLike.module
 
@@ -993,7 +987,7 @@ def coeLM : (M →L[R] N₃) →ₗ[S] M →ₗ[R] N₃ where
   map_add' f g := toLinearMap_add f g
   map_smul' c f := toLinearMap_smul c f
 
-variable {S} (σ₁₃)
+variable (σ₁₃)
 
 /-- The coercion from `M →SL[σ] M₂` to `M →ₛₗ[σ] M₂`, as a linear map. -/
 @[simps]

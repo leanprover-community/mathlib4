@@ -47,7 +47,7 @@ variable {ι R A σ : Type*}
 
 section GradedRing
 
-variable [DecidableEq ι] [AddMonoid ι] [CommSemiring R] [Semiring A] [Algebra R A]
+variable [DecidableEq ι] [AddMonoid ι] [Semiring A]
 variable [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ)
 
 open DirectSum

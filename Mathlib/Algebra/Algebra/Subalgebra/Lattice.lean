@@ -320,7 +320,6 @@ open Algebra
 
 variable {R : Type u} {A : Type v} {B : Type w}
 variable [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
-variable (S : Subalgebra R A)
 
 /-- The top subalgebra is isomorphic to the algebra.
 
@@ -354,7 +353,7 @@ instance : Unique (Subalgebra R R) :=
 
 section Center
 
-variable (R A)
+variable (R)
 
 @[simp]
 theorem center_eq_top (A : Type*) [CommSemiring A] [Algebra R A] : center R A = ⊤ :=
@@ -473,7 +472,7 @@ universe uR uS uA uB
 
 open Submodule
 
-variable {R : Type uR} {S : Type uS} {A : Type uA} {B : Type uB}
+variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 namespace Algebra
 
@@ -513,8 +512,8 @@ where
 
 section Semiring
 
-variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
-variable [Algebra R S] [Algebra R A] [Algebra S A] [Algebra R B] [IsScalarTower R S A]
+variable [CommSemiring R] [Semiring A] [Semiring B]
+variable [Algebra R A] [Algebra R B]
 variable {s t : Set A}
 
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
@@ -823,7 +822,7 @@ end CommSemiring
 section Ring
 
 variable [CommRing R] [Ring A]
-variable [Algebra R A] {s : Set A}
+variable [Algebra R A]
 
 @[simp]
 theorem adjoin_singleton_intCast (n : ℤ) : R[n : A] = ⊥ := by
@@ -950,7 +949,7 @@ theorem Subalgebra.adjoin_eq_span_of_eq_span {S : Set K} (h : toSubmodule L = sp
 end
 
 section CommSemiring
-variable (R) [CommSemiring R] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
+variable (R) [CommSemiring R] [Ring A] [Algebra R A]
 
 lemma NonUnitalAlgebra.adjoin_le_algebra_adjoin (s : Set A) :
     adjoin R s ≤ (Algebra.adjoin R s).toNonUnitalSubalgebra := adjoin_le Algebra.subset_adjoin

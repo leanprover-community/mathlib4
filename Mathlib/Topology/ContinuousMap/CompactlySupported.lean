@@ -647,7 +647,7 @@ namespace CompactlySupportedContinuousMapClass
 
 section Basic
 
-variable [Zero β] [TopologicalSpace β] [FunLike F α β] [CompactlySupportedContinuousMapClass F α β]
+variable [Zero β] [TopologicalSpace β]
 
 /-- A continuous function on a compact space has automatically compact support. This is not an
 instance to avoid type class loops. -/

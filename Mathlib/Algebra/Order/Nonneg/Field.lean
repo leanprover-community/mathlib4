@@ -60,7 +60,7 @@ alias val_inv_unitsEquivPos_symm_apply_coe := val_inv_unitsEquivPos_symm_apply_v
 
 section LinearOrderedDivisionSemiring
 
-variable [DivisionSemiring α] [LinearOrder α] [IsStrictOrderedRing α] {x y : α}
+variable [DivisionSemiring α] [LinearOrder α] [IsStrictOrderedRing α]
 
 instance instNNRatCast : NNRatCast (Nonneg α) := ⟨fun q ↦ ⟨q, q.cast_nonneg⟩⟩
 instance instNNRatSMul : SMul ℚ≥0 (Nonneg α) where
@@ -84,7 +84,7 @@ end LinearOrderedDivisionSemiring
 
 section LinearOrderedSemifield
 
-variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] {x y : α}
+variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α]
 
 instance semifield : Semifield (Nonneg α) := fast_instance% {
   __ := divisionSemiring

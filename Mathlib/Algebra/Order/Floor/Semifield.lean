@@ -24,7 +24,7 @@ public section
 
 assert_not_exists Finset
 
-variable {R K : Type*}
+variable {K : Type*}
 
 namespace Nat
 

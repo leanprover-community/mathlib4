@@ -28,7 +28,7 @@ open Order
 variable {α : Type*}
 
 namespace Multiset
-variable {s t : Multiset α} {a : α}
+variable {s t : Multiset α}
 
 @[simp] lemma covBy_cons (s : Multiset α) (a : α) : s ⋖ a ::ₘ s :=
   ⟨lt_cons_self _ _, fun t hst hts ↦ (covBy_succ _).2 (card_lt_card hst) <| by

@@ -34,7 +34,7 @@ lemma image_val [LE α] {s : Set (Nonneg α)} : val '' s = {x : α | ∃ h : 0 �
   exact ⟨by rintro ⟨⟨y, hy⟩, h, rfl⟩; exact ⟨hy, h⟩, fun ⟨h, hs⟩ ↦ ⟨⟨x, h⟩, hs, rfl⟩⟩
 
 section Preorder
-variable [Preorder α] {a b : Nonneg α}
+variable [Preorder α]
 
 /-- `Nonneg α` is order-isomorphic to the interval `Set.Ici 0` of `α`. -/
 @[simps] def orderIsoIci : Nonneg α ≃o Ici (0 : α) where

@@ -175,7 +175,7 @@ def evalCast {α : Q(Type u)} (sα : Q(CommSemiring $α)) {e : Q($α)} :
 
 section
 
-variable {R : Type*} [CommSemiring R] {n : ℕ} {a₁ a₂ a₃ : ℕ} {b₁ b₂ b₃ : R}
+variable {R : Type*} [CommSemiring R] {b₁ b₂ b₃ : R}
 
 /-! ### Scalar multiplication by `ℕ` -/
 

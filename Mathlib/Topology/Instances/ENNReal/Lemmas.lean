@@ -24,7 +24,7 @@ noncomputable section
 open Filter Metric Set
 open scoped ENNReal NNReal Topology
 
-variable {α : Type*} {X : Type*} {γ : Type*}
+variable {α : Type*} {X : Type*}
 
 namespace ENNReal
 

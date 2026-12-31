@@ -62,7 +62,7 @@ lemma zero_mem_smul_set (h : (0 : β) ∈ t) : (0 : β) ∈ a • t := ⟨0, h, 
 end SMulZeroClass
 section SMulWithZero
 
-variable [Zero α] [Zero β] [SMulWithZero α β] {s : Set α} {t : Set β}
+variable [Zero α] [Zero β] [SMulWithZero α β] {t : Set β}
 
 /-!
 Note that we have neither `SMulWithZero α (Set β)` nor `SMulWithZero (Set α) (Set β)`

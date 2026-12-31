@@ -38,8 +38,8 @@ namespace Algebra
 namespace TensorProduct
 
 universe uR uS uA uB uC uD uE uF
-variable {R : Type uR} {S : Type uS} {T : Type*}
-variable {A : Type uA} {B : Type uB} {C : Type uC} {F : Type uF}
+variable {R : Type uR} {S : Type uS}
+variable {A : Type uA} {B : Type uB} {C : Type uC}
 
 /-!
 ### The `R`-algebra structure on `A ⊗[R] B`

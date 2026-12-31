@@ -27,7 +27,7 @@ namespace Matrix
 
 section Finite
 
-variable {m n R A : Type*} [NonUnitalSemiring R] [Finite m] [Finite n] (M : Matrix m n R)
+variable {m n R : Type*} [NonUnitalSemiring R] [Finite m] [Finite n] (M : Matrix m n R)
 
 attribute [local instance] Fintype.ofFinite
 

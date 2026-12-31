@@ -82,7 +82,7 @@ end Metric
 
 namespace TopologicalSpace
 
-variable {X Y : Type*} [EMetricSpace X] [EMetricSpace Y] {s : Set X}
+variable {X Y : Type*} [EMetricSpace X] [EMetricSpace Y]
 
 namespace Closeds
 

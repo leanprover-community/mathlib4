@@ -120,8 +120,6 @@ def mk' (S : StrictPseudofunctorCore B C) : StrictPseudofunctor B C where
 
 section
 
-variable (F : StrictPseudofunctor B C)
-
 variable (B) in
 /-- The identity `StrictPseudofunctor`. -/
 @[simps!]

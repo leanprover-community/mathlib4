@@ -141,7 +141,7 @@ attribute [aesop (rule_sets := [finiteness]) unsafe 20%] ne_top_of_lt
 
 end Preorder
 
-variable [PartialOrder α] [OrderTop α] [Preorder β] {a b : α}
+variable [PartialOrder α] [OrderTop α] {a b : α}
 
 @[to_dual (attr := simp)]
 theorem isMax_iff_eq_top : IsMax a ↔ a = ⊤ :=

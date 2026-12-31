@@ -244,7 +244,7 @@ theorem smul_apply [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSM
 
 section AddMonoid
 
-variable [AddMonoid β] [ContinuousAdd β] (f g : C₀(X, β))
+variable [AddMonoid β] [ContinuousAdd β]
 
 instance instAddMonoid : AddMonoid C₀(X, β) := fast_instance% FunLike.addMonoid
 
@@ -404,8 +404,6 @@ theorem toBCF_injective : Function.Injective (toBCF : C₀(X, β) → X →ᵇ �
   simpa only using! congr($h x)
 
 end
-
-variable {f g : C₀(X, β)}
 
 /-- The type of continuous functions vanishing at infinity, with the uniform distance induced by the
 inclusion `ZeroAtInftyContinuousMap.toBCF`, is a pseudo-metric space. -/

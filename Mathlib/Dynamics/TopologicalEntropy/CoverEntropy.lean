@@ -74,7 +74,7 @@ open scoped Uniformity Finset
 
 namespace Dynamics
 
-variable {X : Type*} {T : X → X} {U V : SetRel X X} {n : ℕ} {F s : Set X} {m n : ℕ}
+variable {X : Type*} {T : X → X} {U V : SetRel X X} {F s : Set X} {m n : ℕ}
 
 /-! ### Dynamical covers -/
 

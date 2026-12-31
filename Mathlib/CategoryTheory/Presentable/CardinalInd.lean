@@ -26,7 +26,7 @@ namespace CategoryTheory
 
 open Opposite Limits
 
-variable {C D : Type*} [Category* C] [Category* D]
+variable {C : Type*} [Category* C]
 
 namespace Presheaf
 
