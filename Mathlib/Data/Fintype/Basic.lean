@@ -20,9 +20,7 @@ This file is a collection of basic `Fintype` instances for types such as `Fin`, 
 
 assert_not_exists Monoid
 
-open Function
-
-open Nat
+open scoped Function
 
 universe u v
 

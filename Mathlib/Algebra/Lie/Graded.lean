@@ -48,7 +48,7 @@ class SetLike.GradedBracket [SetLike σ L] [SetLike τ M] [Bracket L M] [VAdd ι
 
 variable [DecidableEq ι] [AddCommMonoid ι] [CommRing R] [LieRing L] [LieAlgebra R L]
   (ℒ : ι → Submodule R L) [DecidableEq κ] [VAdd ι κ] [AddCommGroup M] [Module R M]
-  [LieRingModule L M] [LieModule R L M] (ℳ : κ → Submodule R M)
+  [LieRingModule L M] (ℳ : κ → Submodule R M)
 
 /-- A class that ensures a Lie algebra has a bracket that preserves a decomposition. -/
 class GradedLieAlgebra extends SetLike.GradedBracket ℒ ℒ, DirectSum.Decomposition ℒ

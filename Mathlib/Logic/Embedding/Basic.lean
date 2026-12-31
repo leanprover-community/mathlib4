@@ -294,8 +294,6 @@ def pprodMap {α β γ δ : Sort*} (e₁ : α ↪ β) (e₂ : γ ↪ δ) : PProd
 
 section Sum
 
-open Sum
-
 /-- If `e₁` and `e₂` are embeddings, then so is `Sum.map e₁ e₂`. -/
 def sumMap {α β γ δ : Type*} (e₁ : α ↪ β) (e₂ : γ ↪ δ) : α ⊕ γ ↪ β ⊕ δ :=
   ⟨Sum.map e₁ e₂, e₁.injective.sumMap e₂.injective⟩
@@ -385,8 +383,6 @@ protected def subtypeMap {α β} {p : α → Prop} {q : β → Prop} (f : α ↪
     (h : ∀ ⦃x⦄, p x → q (f x)) :
     { x : α // p x } ↪ { y : β // q y } :=
   ⟨Subtype.map f h, Subtype.map_injective h f.inj'⟩
-
-open Set
 
 theorem swap_apply {α β : Type*} [DecidableEq α] [DecidableEq β] (f : α ↪ β) (x y z : α) :
     Equiv.swap (f x) (f y) (f z) = f (Equiv.swap x y z) :=

@@ -28,13 +28,13 @@ counterparts.
 public section
 assert_not_imported Mathlib.Algebra.Order.Group.Nat
 
-variable {ι α β M N P G : Type*}
+variable {ι α M N P G : Type*}
 
 namespace List
 
 section Monoid
 
-variable [Monoid M] [Monoid N] [Monoid P] {l l₁ l₂ : List M} {a : M}
+variable [Monoid M] [Monoid N] [Monoid P] {l : List M} {a : M}
 
 open scoped Relator in
 @[to_additive]

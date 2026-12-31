@@ -44,7 +44,7 @@ end One
 
 section Monoid
 
-variable [Monoid M] {s t : Set α} {f : α → M} {a : α} {l : Filter α}
+variable [Monoid M] {s t : Set α} {f : α → M} {l : Filter α}
 
 @[to_additive]
 theorem mulIndicator_union_eventuallyEq (h : ∀ᶠ a in l, a ∉ s ∩ t) :

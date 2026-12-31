@@ -23,7 +23,7 @@ namespace CategoryTheory
 
 namespace Pi
 
-open Category MonoidalCategory
+open MonoidalCategory
 
 variable {I : Type w₁} {C : I → Type u₁} [∀ i, Category.{v₁} (C i)]
   [∀ i, MonoidalCategory (C i)]
@@ -125,8 +125,6 @@ instance symmetricCategory : SymmetricCategory (∀ i, C i) where
 end SymmetricCategory
 
 section Closed
-
-open ihom
 
 variable {I : Type w₁} {C : I → Type u₁} [∀ i, Category.{v₁} (C i)]
   [∀ i, MonoidalCategory (C i)] [∀ i, MonoidalClosed (C i)]

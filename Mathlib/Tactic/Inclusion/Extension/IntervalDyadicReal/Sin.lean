@@ -19,7 +19,6 @@ public section
 namespace Inclusion
 
 namespace IntervalDyadicReal
-open Inclusion.IntervalDyadicReal
 
 /-- The sine of an interval `I`, computed as `cos (π / 2 - I)`.
 

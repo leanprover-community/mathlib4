@@ -28,7 +28,8 @@ by adjunction.
 
 universe u
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal
+open CategoryTheory Functor.LaxMonoidal
+open scoped MonoidalCategory
 
 /-- If two morphisms `f : X ⟶ Y` and `g : X ⟶ Y` in `TopCat` are homotopic, then so
 are their images by the functor `TopCat.toSSet : TopCat ⥤ SSet`. -/

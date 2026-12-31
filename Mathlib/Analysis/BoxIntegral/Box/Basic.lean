@@ -83,7 +83,7 @@ attribute [simp] Box.lower_lt_upper
 
 namespace Box
 
-variable (I J : Box ι) {x y : ι → ℝ}
+variable (I J : Box ι) {x : ι → ℝ}
 
 instance : Inhabited (Box ι) :=
   ⟨⟨0, 1, fun _ ↦ zero_lt_one⟩⟩

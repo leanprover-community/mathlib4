@@ -32,7 +32,7 @@ universe t t' w w' u v
 
 variable (n m : ℕ)
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace RingHom
 
@@ -221,7 +221,7 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
       convert P.algebraMap_surjective.comp e.surjective
       congrm $H
     relation := e.symm ∘ P.relation
-    span_range_relation_eq_ker := by
+    span_range_relation_eq_ker :=
       calc
         _ = Ideal.span (e.symm.toRingHom '' Set.range P.relation) := by simp [Set.range_comp]
         _ = Ideal.map e.symm.toRingHom P.ker := by

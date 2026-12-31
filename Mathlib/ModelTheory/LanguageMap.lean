@@ -299,7 +299,7 @@ protected def refl : L ≃ᴸ L :=
 instance : Inhabited (L ≃ᴸ L) :=
   ⟨LEquiv.refl L⟩
 
-variable {L'' : Language} (e' : L' ≃ᴸ L'') (e : L ≃ᴸ L')
+variable {L'' : Language} (e : L ≃ᴸ L')
 
 /-- The inverse of an equivalence of first-order languages. -/
 @[simps]
@@ -448,8 +448,6 @@ theorem LHom.map_constants_comp_sumInl {f : α → β} :
 
 end
 
-open FirstOrder
-
 variable (α : Type*) [(constantsOn α).Structure M]
 
 instance withConstantsStructure : L[[α]].Structure M :=
@@ -485,7 +483,7 @@ theorem withConstants_funMap_sumInr {a : α} {x : Fin 0 → M} :
   rw [Unique.eq_default x]
   exact (LHom.sumInr : constantsOn α →ᴸ L.sum _).map_onFunction _ _
 
-variable {α} (A : Set M)
+variable (A : Set M)
 
 @[simp]
 theorem coe_con {a : A} : (L.con a : M) = a :=

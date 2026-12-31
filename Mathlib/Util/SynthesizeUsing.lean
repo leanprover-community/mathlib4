@@ -19,7 +19,8 @@ This is a slight simplification of the `solve_aux` tactic in Lean3.
 
 public meta section
 
-open Lean Elab Tactic Meta Qq
+open Lean Elab Tactic Meta
+open scoped Qq
 
 /--
 `synthesizeUsing type tac` synthesizes an element of type `type` using tactic `tac`.

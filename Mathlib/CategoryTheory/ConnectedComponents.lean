@@ -28,8 +28,6 @@ universe v₁ v₂ v₃ u₁ u₂
 
 noncomputable section
 
-open CategoryTheory.Category
-
 namespace CategoryTheory
 
 attribute [instance 100] IsConnected.is_nonempty

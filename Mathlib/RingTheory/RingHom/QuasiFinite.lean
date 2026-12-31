@@ -27,7 +27,7 @@ def QuasiFinite {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) : Prop :
 lemma QuasiFinite.toAlgebra {f : R →+* S} (hf : QuasiFinite f) :
     @Algebra.QuasiFinite R S _ _ f.toAlgebra := hf
 
-variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
+variable {R S : Type*} [CommRing R] [CommRing S]
 
 lemma quasiFinite_algebraMap [Algebra R S] :
     (algebraMap R S).QuasiFinite ↔ Algebra.QuasiFinite R S := by

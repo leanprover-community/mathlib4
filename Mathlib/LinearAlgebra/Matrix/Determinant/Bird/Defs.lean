@@ -142,8 +142,6 @@ theorem birdDet_eq (n k : ℕ) (A : Array R) (hn : n = k + 1) :
 
 namespace Spec
 
-open scoped BigOperators
-
 /-- One entry of one Matrix/Fin Bird recurrence step. -/
 def stepEntry {n : ℕ} (A F : Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=
   .of fun i j ↦ (-∑ k ∈ Finset.Ioi i, F k k) * A i j +

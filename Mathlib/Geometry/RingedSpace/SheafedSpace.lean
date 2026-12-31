@@ -21,8 +21,8 @@ presheaves.
 
 @[expose] public section
 
-open CategoryTheory TopCat TopologicalSpace Opposite CategoryTheory.Limits CategoryTheory.Category
-  CategoryTheory.Functor Topology
+open CategoryTheory TopCat TopologicalSpace Opposite CategoryTheory.Limits CategoryTheory.Functor
+  Topology
 
 universe u v w' w
 

@@ -366,8 +366,6 @@ lemma sSup_iUnion_Iic (f : ι → α) : sSup (⋃ (i : ι), Iic (f i)) = ⨆ i, 
 theorem csSup_eq_top_of_top_mem [OrderTop α] {s : Set α} (hs : ⊤ ∈ s) : sSup s = ⊤ :=
   eq_top_iff.2 <| le_csSup (OrderTop.bddAbove s) hs
 
-open Function
-
 variable [WellFoundedLT α]
 
 @[to_dual]
@@ -585,7 +583,7 @@ section
 variable [ConditionallyCompleteLattice α] [ConditionallyCompleteLattice β]
   [PartialOrder γ] [OrderSupSet γ] {s : Set α} {t : Set β}
 
-variable {l u : α → β → γ} {l₁ u₁ : β → γ → α} {l₂ u₂ : α → γ → β}
+variable {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
 to_dual_name_hint L U, L₁ U₁, L₂ U₂
 
 @[to_dual]

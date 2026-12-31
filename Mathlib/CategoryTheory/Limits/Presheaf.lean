@@ -132,7 +132,7 @@ lemma restrictedULiftYonedaHomEquiv'_symm_app_naturality_left
 
 section
 
-variable {A} (P : ℰᵒᵖ ⥤ Type max w v₁ v₂)
+variable {A}
   [(uliftYoneda.{max w v₂}).HasPointwiseLeftKanExtension A]
   (L : (Cᵒᵖ ⥤ Type max w v₁ v₂) ⥤ ℰ)
   (α : A ⟶ uliftYoneda.{max w v₂} ⋙ L) [L.IsLeftKanExtension α]
@@ -275,7 +275,7 @@ variable {F}
 
 section
 
-variable {X : C} {G : (Cᵒᵖ ⥤ Type max w v₁ v₂) ⥤ Dᵒᵖ ⥤ Type max w v₁ v₂}
+variable {G : (Cᵒᵖ ⥤ Type max w v₁ v₂) ⥤ Dᵒᵖ ⥤ Type max w v₁ v₂}
   (φ : F ⋙ uliftYoneda.{max w v₁} ⟶ uliftYoneda.{max w v₂} ⋙ G)
 
 /-- Auxiliary definition for `presheafHom`. -/

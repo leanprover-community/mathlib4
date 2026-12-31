@@ -62,7 +62,6 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 -/
 
 open Polynomial Set SignType
-open scoped RatFunc
 
 public noncomputable section
 

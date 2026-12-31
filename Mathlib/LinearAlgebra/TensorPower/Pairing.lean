@@ -16,7 +16,8 @@ We construct the pairing
 
 @[expose] public section
 
-open TensorProduct PiTensorProduct
+open PiTensorProduct
+open scoped TensorProduct
 
 namespace TensorPower
 

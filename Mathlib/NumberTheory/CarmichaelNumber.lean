@@ -280,7 +280,8 @@ end Nat
 /-! ### `norm_num` extension -/
 
 namespace Mathlib.Meta.NormNum
-open Lean Meta Qq Nat
+open Lean Meta Nat
+open scoped Qq
 variable {n m m' a : ℕ}
 
 /-- The invariant in the algorithm coming from Korselt's criterion.

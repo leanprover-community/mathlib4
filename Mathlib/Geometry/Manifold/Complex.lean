@@ -41,8 +41,8 @@ stalks, such as the Weierstrass preparation theorem.
 
 public section
 
-open scoped Manifold Topology Filter
-open Function Set Filter Complex
+open scoped Manifold Topology
+open Function Set Filter
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]

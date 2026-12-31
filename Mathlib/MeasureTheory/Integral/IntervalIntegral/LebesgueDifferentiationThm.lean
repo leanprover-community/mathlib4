@@ -26,9 +26,7 @@ versions in this file.
 
 public section
 
-open MeasureTheory Set Filter Function IsUnifLocDoublingMeasure
-
-open scoped Topology
+open MeasureTheory Set IsUnifLocDoublingMeasure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 

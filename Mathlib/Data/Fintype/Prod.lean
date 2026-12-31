@@ -24,8 +24,6 @@ open Finset
 
 namespace Set
 
-variable {s t : Set α}
-
 theorem toFinset_prod (s : Set α) (t : Set β) [Fintype s] [Fintype t] [Fintype (s ×ˢ t)] :
     (s ×ˢ t).toFinset = s.toFinset ×ˢ t.toFinset := by
   ext

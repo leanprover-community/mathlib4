@@ -18,7 +18,7 @@ and `Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean`.
 
 @[expose] public section
 
-open Cardinal Module Module Set Submodule
+open Cardinal Module Set Submodule
 
 universe u v
 

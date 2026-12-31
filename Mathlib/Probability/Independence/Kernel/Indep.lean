@@ -51,8 +51,6 @@ definitions in the particular case of the usual independence notion.
 
 open Set MeasureTheory MeasurableSpace
 
-open scoped MeasureTheory ENNReal
-
 namespace ProbabilityTheory.Kernel
 
 variable {α Ω ι : Type*}
@@ -105,10 +103,9 @@ end Definitions
 
 section ByDefinition
 
-variable {β : ι → Type*} {mβ : ∀ i, MeasurableSpace (β i)}
-  {_mα : MeasurableSpace α} {m : ι → MeasurableSpace Ω} {_mΩ : MeasurableSpace Ω}
+variable {_mα : MeasurableSpace α} {m : ι → MeasurableSpace Ω} {_mΩ : MeasurableSpace Ω}
   {κ η : Kernel α Ω} {μ : Measure α}
-  {π : ι → Set (Set Ω)} {s : ι → Set Ω} {S : Finset ι} {f : ∀ x : ι, Ω → β x}
+  {π : ι → Set (Set Ω)} {s : ι → Set Ω} {S : Finset ι}
   {s1 s2 : Set (Set Ω)} {ι' : Type*} {g : ι' → ι}
 
 @[simp] lemma iIndepSets_zero_right : iIndepSets π κ 0 := by simp [iIndepSets]

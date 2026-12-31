@@ -25,12 +25,12 @@ import Mathlib.Order.Filter.AtTopBot.Finset
 
 noncomputable section
 
-open Filter Function
+open Filter
 
 open scoped Topology
 
 variable {α X ι : Type*} [CommMonoid α] {f : ι → X → α} {g : X → α}
-  {x : X} {s : Set X} {I : Finset ι} [UniformSpace α]
+  {x : X} {s : Set X} [UniformSpace α]
 
 /-!
 ## Uniform convergence of sums and products

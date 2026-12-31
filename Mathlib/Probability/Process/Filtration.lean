@@ -41,7 +41,7 @@ filtration, stochastic process
 
 open Filter TopologicalSpace
 
-open scoped MeasureTheory NNReal ENNReal Topology
+open scoped Topology
 
 namespace MeasureTheory
 

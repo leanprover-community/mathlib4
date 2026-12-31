@@ -63,7 +63,7 @@ noncomputable section
 
 open Finset Ideal MvPolynomial
 
-variable (α R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
+variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 namespace DividedPowerAlgebra
 
@@ -92,8 +92,6 @@ end DividedPowerAlgebra
 abbrev DividedPowerAlgebra := DividedPowerAlgebra.ringCon R M |>.Quotient
 
 namespace DividedPowerAlgebra
-
-open MvPolynomial
 
 variable {R M}
 
@@ -451,12 +449,11 @@ end IsScalarTower
 
 end Map
 
-variable (S : Type*) [CommSemiring S] {N : Type*} [AddCommMonoid N] [Module R N] [Module S N]
-  (f : M →ₗ[R] N)
+variable {N : Type*} [AddCommMonoid N] [Module R N]
 
 section IsScalarTower
 
-variable [Algebra R S] [IsScalarTower R S N] {P : Type*} [AddCommMonoid P] [Module R P]
+variable {P : Type*} [AddCommMonoid P] [Module R P]
 
 lemma map_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P) :
     map R (g.comp f) = (map R g).comp (map R f) := by

@@ -23,7 +23,7 @@ namespace IsArtinianRing
 variable {R A : Type*}
 variable [CommRing R] [IsArtinianRing R] [Ring A] [Algebra R A]
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 /-- In an `R`-algebra over an Artinian ring `R`, if an element is integral and
 is not a zero divisor, then it is a unit. -/
