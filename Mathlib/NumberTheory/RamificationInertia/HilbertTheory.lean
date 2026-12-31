@@ -121,7 +121,7 @@ section rank
 
 variable [IsDomain B] {A : Type*} [CommRing A] [IsDomain A] [Algebra A B] [Module.Finite A B]
   [Module.Flat A B] [FaithfulSMul R B] [IsGaloisGroup G A B] (p : Ideal A) [p.IsPrime]
-  [P.IsPrime] [P.LiesOver p] [Algebra.HasSeparableResidueFieldsAt A B p]
+  [P.IsPrime] [P.LiesOver p]
 
 /-- The degree `[B : R]` of `B` over the decomposition ring `R` equals the product of the
 ramification index and the inertia degree of `p` in `B`. -/
@@ -132,7 +132,8 @@ theorem IsDecompositionRing.finrank_top [P.IsDecompositionRing G R] :
 
 /-- The degree `[B : R]` of `B` over the inertia ring `R` equals the ramification index of `p`
 in `B`. -/
-theorem IsInertiaRing.finrank_top [P.IsInertiaRing G R] :
+theorem IsInertiaRing.finrank_top [Algebra.HasSeparableResidueFieldsAt A B p]
+    [P.IsInertiaRing G R] :
     Module.finrank R B = p.ramificationIdxIn B := by
   have := IsGaloisGroup.finite G A B
   rw [← IsGaloisGroup.card_eq_finrank' (inertia G P) R B, card_inertia_eq_ramificationIdxIn G p]
@@ -153,7 +154,8 @@ theorem IsDecompositionRing.finrank_bot [P.IsDecompositionRing G R] :
 
 /-- The degree `[R : A]` of the inertia ring `R` over `A` equals the product of the number of
 prime ideals of `B` lying over `p` and the inertia degree of `p` in `B`. -/
-theorem IsInertiaRing.finrank_bot [P.IsInertiaRing G R] :
+theorem IsInertiaRing.finrank_bot [Algebra.HasSeparableResidueFieldsAt A B p]
+    [P.IsInertiaRing G R] :
     Module.finrank A R = (p.primesOver B).ncard * p.inertiaDegIn B := by
   have := IsGaloisGroup.finite G A B
   have : IsDomain R := (FaithfulSMul.algebraMap_injective R B).isDomain
@@ -165,9 +167,9 @@ theorem IsInertiaRing.finrank_bot [P.IsInertiaRing G R] :
 
 /-- The degree `[R' : R]` of the inertia ring `R'` over the decomposition ring `R` equals the
 inertia degree of `p` in `B`. -/
-theorem IsInertiaRing.finrank_decompositionRing (R' : Type*) [CommRing R'] [Algebra R' B]
-    [FaithfulSMul R' B] [Algebra R R'] [IsScalarTower R R' B]
-    [P.IsDecompositionRing G R] [P.IsInertiaRing G R'] :
+theorem IsInertiaRing.finrank_decompositionRing [Algebra.HasSeparableResidueFieldsAt A B p]
+    (R' : Type*) [CommRing R'] [Algebra R' B] [FaithfulSMul R' B] [Algebra R R']
+    [IsScalarTower R R' B] [P.IsDecompositionRing G R] [P.IsInertiaRing G R'] :
     Module.finrank R R' = p.inertiaDegIn B := by
   have : IsDomain R' := (FaithfulSMul.algebraMap_injective R' B).isDomain
   have : Module.Finite R B := Module.Finite.right A R B
@@ -201,8 +203,7 @@ theorem primesOver_eq_singleton [P.IsPrime] [Finite (stabilizer G P)] : 𝓟.pri
     fun Q ⟨_, _⟩ ↦ eq_of_liesOver G P R 𝓟 Q⟩
 
 variable [IsGaloisGroup G A B] [IsDomain A] [IsDomain B] [FaithfulSMul R B]
-  [Module.Finite A B] [Module.Flat A B] [Module.Flat R B] [p.IsPrime]
-  [Algebra.HasSeparableResidueFieldsAt A B p] [P.IsPrime]
+  [Module.Finite A B] [Module.Flat A B] [Module.Flat R B] [p.IsPrime] [P.IsPrime]
 
 include G P in
 private lemma ramificationIdxIn_eq_and_inertiaDegIn_eq :
@@ -422,7 +423,7 @@ attribute [local instance] Ideal.Quotient.field
 
 variable [FiniteDimensional K L] [MulSemiringAction Gal(L/K) B]
   [IsGaloisGroup Gal(L/K) A B] [IsDedekindDomain A] [IsDedekindDomain B] [Module.Finite A B]
-  [Module.IsTorsionFree A B] [p.IsPrime] [Algebra.HasSeparableResidueFieldsAt A B p] [P.IsPrime]
+  [Module.IsTorsionFree A B] [p.IsPrime] [P.IsPrime]
 
 variable (D : Type*) [Field D] [Algebra D L]
 
@@ -459,7 +460,8 @@ The degree `[L : E]` of `L` over the inertia field `E` equals the ramification i
 -/
 @[deprecated Ideal.IsInertiaRing.finrank_top "Combine with `IsFractionRing.finrank_eq`."
   +typeChanged (since := "2026-11-28")]
-theorem IsInertiaField.rank_left [IsInertiaField K L P E] :
+theorem IsInertiaField.rank_left [IsInertiaField K L P E]
+    [Algebra.HasSeparableResidueFieldsAt A B p] :
     Module.finrank E L = p.ramificationIdxIn B := by
   rw [← IsGaloisGroup.card_eq_finrank (inertia Gal(L/K) P) E L,
     card_inertia_eq_ramificationIdxIn Gal(L/K) p]
@@ -470,8 +472,8 @@ prime ideals of `B` lying over `p` and the inertia degree of `p` in `B`.
 -/
 @[deprecated Ideal.IsInertiaRing.finrank_bot "Combine with `IsFractionRing.finrank_eq`."
   +typeChanged (since := "2026-11-28")]
-theorem IsInertiaField.rank_right [IsInertiaField K L P E] [IsGalois K L] [Algebra K E]
-    [IsScalarTower K E L] :
+theorem IsInertiaField.rank_right [Algebra.HasSeparableResidueFieldsAt A B p]
+    [IsInertiaField K L P E] [IsGalois K L] [Algebra K E] [IsScalarTower K E L] :
     Module.finrank K E = (p.primesOver B).ncard * p.inertiaDegIn B := by
   have : FiniteDimensional E L := FiniteDimensional.right K E L
   refine mul_left_injective₀ (b := Module.finrank E L) Module.finrank_pos.ne' ?_
@@ -486,9 +488,9 @@ inertia degree of `p` in `B`.
 -/
 @[deprecated Ideal.IsInertiaRing.finrank_decompositionRing
   "Combine with `IsFractionRing.finrank_eq`." +typeChanged (since := "2026-11-28")]
-theorem IsInertiaField.rank_decompositionField [IsDecompositionField K L P D]
-    [IsInertiaField K L P E] [IsGalois K L] [Algebra K D] [Algebra K E]
-    [Algebra D E] [IsScalarTower K D E] [IsScalarTower K E L] [IsScalarTower K D L] :
+theorem IsInertiaField.rank_decompositionField [Algebra.HasSeparableResidueFieldsAt A B p]
+    [IsDecompositionField K L P D] [IsInertiaField K L P E] [IsGalois K L] [Algebra K D]
+    [Algebra K E] [Algebra D E] [IsScalarTower K D E] [IsScalarTower K E L] [IsScalarTower K D L] :
     Module.finrank D E = p.inertiaDegIn B := by
   have := Module.finrank_mul_finrank K D E
   rwa [IsInertiaField.rank_right A K L p P E, IsDecompositionField.rank_right A K L p P D,
@@ -541,7 +543,7 @@ private lemma instances [IsDecompositionField K L P D] :
   exact ⟨inst₁, inst₂, inst₃, inst₄, inst₅,
     IsDecompositionRing.of_isFractionRing Gal(L/K) P 𝓞D L D⟩
 
-variable [p.IsPrime] [Algebra.HasSeparableResidueFieldsAt A B p] [P.IsMaximal]
+variable [p.IsPrime] [P.IsMaximal]
 
 /--
 Let `D` be the decomposition field of `P` in `L/K`. Let `𝓟D` be a prime ideal of `D` below `P`,
