@@ -423,8 +423,7 @@ theorem tendsto_log_mul_rpow_nhdsGT_zero {r : ℝ} (hr : 0 < r) :
     Tendsto (fun x => log x * x ^ r) (𝓝[>] 0) (𝓝 0) :=
   tendsto_log_mul_rPow_nhds_zero hr |>.mono_left nhdsWithin_le_nhds
 
-/-- A version of `tendsto_log_mul_self_nhdsLT_zero` for the full neighborhood of zero.
-See also `Real.continuous_mul_log` for continuity of `x * log x` on the whole real line. -/
+/-- See also `Real.continuous_mul_log` for continuity of `x * log x` on the whole real line. -/
 lemma tendsto_log_mul_self_nhds_zero : Tendsto (fun x ↦ log x * x) (𝓝 0) (𝓝 0) := by
   simpa using tendsto_log_mul_rPow_nhds_zero one_pos
 
