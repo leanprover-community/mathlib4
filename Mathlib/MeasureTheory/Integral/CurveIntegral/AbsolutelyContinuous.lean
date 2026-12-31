@@ -8,6 +8,7 @@ module
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.Calculus.MeanValue
@@ -25,6 +26,10 @@ In this file we prove theorems about `curveIntegral` for *absolutely continuous*
 This class includes piecewise $`C^1` paths and Lipschitz continuous paths.
 
 ## Main results
+
+- `AbsolutelyContinuousOnInterval.extend_symm`, `AbsolutelyContinuousOnInterval.extend_trans`:
+  the reverse of an absolutely continuous path and the concatenation of two such paths
+  are absolutely continuous.
 
 - `ContinuousOn.curveIntegrable_of_absolutelyContinuousOnInterval`:
   a continuous 1-form is curve integrable along an absolutely continuous path.
@@ -52,6 +57,62 @@ public section
 
 open MeasureTheory Set Filter
 open scoped Topology unitInterval
+
+/-!
+### Operations on paths
+-/
+
+namespace AbsolutelyContinuousOnInterval
+
+variable {X : Type*} [PseudoMetricSpace X] {x y z : X}
+
+/-- If a path is absolutely continuous, then so is the reversed path. -/
+theorem extend_symm {γ : Path x y} (h : AbsolutelyContinuousOnInterval γ.extend 0 1) :
+    AbsolutelyContinuousOnInterval γ.symm.extend 0 1 := by
+  have hφ : AbsolutelyContinuousOnInterval (fun t : ℝ ↦ 1 - t) 0 1 :=
+    ContDiffOn.absolutelyContinuousOnInterval (by fun_prop)
+  have hmaps : MapsTo (fun t : ℝ ↦ 1 - t) (uIcc 0 1) (uIcc 0 1) := by
+    rw [uIcc_of_le zero_le_one]
+    exact fun t ht ↦ ⟨by linarith [ht.2], by linarith [ht.1]⟩
+  have := h.comp_antitoneOn hφ (fun s _ t _ hst ↦ by linarith) hmaps
+  rwa [Path.extend_symm]
+
+/-- The concatenation of two absolutely continuous paths is absolutely continuous. -/
+theorem extend_trans {γ₁ : Path x y} {γ₂ : Path y z}
+    (h₁ : AbsolutelyContinuousOnInterval γ₁.extend 0 1)
+    (h₂ : AbsolutelyContinuousOnInterval γ₂.extend 0 1) :
+    AbsolutelyContinuousOnInterval (γ₁.trans γ₂).extend 0 1 := by
+  have hI : uIcc (0 : ℝ) 1 = Icc 0 1 := uIcc_of_le zero_le_one
+  have hI₁ : uIcc (0 : ℝ) (1 / 2) = Icc 0 (1 / 2) := uIcc_of_le (by norm_num)
+  have hI₂ : uIcc (1 / 2 : ℝ) 1 = Icc (1 / 2) 1 := uIcc_of_le (by norm_num)
+  have hφ₁ : AbsolutelyContinuousOnInterval (fun t : ℝ ↦ 2 * t) 0 (1 / 2) :=
+    ContDiffOn.absolutelyContinuousOnInterval (by fun_prop)
+  have hφ₂ : AbsolutelyContinuousOnInterval (fun t : ℝ ↦ 2 * t - 1) (1 / 2) 1 :=
+    ContDiffOn.absolutelyContinuousOnInterval (by fun_prop)
+  have H₁ := h₁.comp_monotoneOn hφ₁ (fun s _ t _ hst ↦ by linarith) <| by
+    rw [hI, hI₁]
+    exact fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have H₂ := h₂.comp_monotoneOn hφ₂ (fun s _ t _ hst ↦ by linarith) <| by
+    rw [hI, hI₂]
+    exact fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  refine AbsolutelyContinuousOnInterval.trans (H₁.congr fun t ht ↦ ?_) (H₂.congr fun t ht ↦ ?_)
+  · rw [hI₁] at ht
+    exact (Path.extend_trans_of_le_half _ _ ht.2).symm
+  · rw [hI₂] at ht
+    exact (Path.extend_trans_of_half_le _ _ ht.1).symm
+
+end AbsolutelyContinuousOnInterval
+
+/-- A path is absolutely continuous iff the reversed path is absolutely continuous. -/
+theorem absolutelyContinuousOnInterval_extend_symm {X : Type*} [PseudoMetricSpace X] {x y : X}
+    {γ : Path x y} :
+    AbsolutelyContinuousOnInterval γ.symm.extend 0 1 ↔
+      AbsolutelyContinuousOnInterval γ.extend 0 1 :=
+  ⟨fun h ↦ by simpa only [Path.symm_symm] using h.extend_symm, .extend_symm⟩
+
+/-!
+### Curve integrals
+-/
 
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {a b : E} {ω : E → E →L[𝕜] F} {γ : Path a b}
