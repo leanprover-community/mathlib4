@@ -518,33 +518,29 @@ lemma IsLocalRing.depth_eq_of_ringEquiv {R R' : Type*} [CommRing R] [CommRing R'
   exact depth_eq_of_linearEquiv (.ofBijective (Algebra.linearMap R R') e.bijective)
 
 omit [Small.{v, u} R] in
-lemma IsLocalRing.depth_quotient_span_singleton_add_one_eq_depth [IsLocalRing R]
-    [IsNoetherianRing R] (x : R)
-    [IsLocalRing (R ⧸ Ideal.span {x})] (reg : IsSMulRegular R x) :
-    IsLocalRing.depth (ModuleCat.of (R ⧸ Ideal.span {x}) (R ⧸ Ideal.span {x})) + 1 =
-      IsLocalRing.depth (ModuleCat.of R R) := by
-  have mem : x ∈ maximalIdeal R :=
-    le_maximalIdeal (Ideal.Quotient.nontrivial_iff.mp inferInstance) (mem_span_singleton_self x)
-  rw [← IsLocalRing.depth_quotSMulTop_add_one_eq_depth (ModuleCat.of R R) reg mem,
-    ← depth_eq_of_algebraMap_surjective (R := R) (R ⧸ Ideal.span {x})
-      Ideal.Quotient.mk_surjective]
-  congr 1
-  exact depth_eq_of_linearEquiv
-    (Submodule.quotEquivOfEq _ _ (by simp [← Submodule.ideal_span_singleton_smul]))
-
-omit [Small.{v, u} R] in
 lemma IsLocalRing.depth_quotient_ofList_add_length_eq_depth [IsLocalRing R]
     [IsNoetherianRing R] (rs : List R)
     [IsLocalRing (R ⧸ Ideal.ofList rs)] (reg : IsWeaklyRegular R rs) :
     IsLocalRing.depth (ModuleCat.of (R ⧸ Ideal.ofList rs) (R ⧸ Ideal.ofList rs)) + rs.length =
       IsLocalRing.depth (ModuleCat.of R R) := by
-  have mem : ∀ r ∈ rs, r ∈ maximalIdeal R := fun r hr ↦
+  have h : Ideal.ofList rs ≤ maximalIdeal R :=
     le_maximalIdeal (Ideal.Quotient.nontrivial_iff.mp inferInstance)
-      (subset_span (s := {r | r ∈ rs}) hr)
-  rw [← depth_quotient_ofList_smul_top_add_length_eq_depth (ModuleCat.of R R) rs reg mem,
-    ← depth_eq_of_algebraMap_surjective (R ⧸ Ideal.ofList rs) Ideal.Quotient.mk_surjective]
+  rw [← depth_eq_of_algebraMap_surjective (R := R) _ Ideal.Quotient.mk_surjective,
+    ← depth_quotient_ofList_smul_top_add_length_eq_depth (.of R R) rs reg
+      fun _ hr ↦ h (subset_span hr)]
   congr 1
   exact depth_eq_of_linearEquiv (Submodule.quotEquivOfEq _ _ (by simp))
+
+omit [Small.{v, u} R] in
+lemma IsLocalRing.depth_quotient_span_singleton_add_one_eq_depth [IsLocalRing R]
+    [IsNoetherianRing R] (x : R)
+    [IsLocalRing (R ⧸ Ideal.span {x})] (reg : IsSMulRegular R x) :
+    IsLocalRing.depth (ModuleCat.of (R ⧸ Ideal.span {x}) (R ⧸ Ideal.span {x})) + 1 =
+      IsLocalRing.depth (ModuleCat.of R R) := by
+  revert ‹IsLocalRing (R ⧸ Ideal.span {x})›
+  rw [← Ideal.ofList_singleton]
+  intro _
+  exact depth_quotient_ofList_add_length_eq_depth [x] ((isWeaklyRegular_singleton_iff R x).mpr reg)
 
 end ring
 
