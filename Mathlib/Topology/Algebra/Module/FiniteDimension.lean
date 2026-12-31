@@ -682,7 +682,7 @@ meaning `[IsTopologicalAddGroup V]` and `[ContinuousSMul K V]`), then `V` is loc
 
 This is not an instance because `K` cannot be inferred.
 -/
-theorem LocallyCompactSpace.of_finiteDimensional_of_complete (K V : Type*)
+theorem LocallyCompactSpace.of_finiteDimensional (K V : Type*)
     [NontriviallyNormedField K] [LocallyCompactSpace K]
     [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V]
     [Module K V] [ContinuousSMul K V] [FiniteDimensional K V] :
@@ -696,6 +696,10 @@ theorem LocallyCompactSpace.of_finiteDimensional_of_complete (K V : Type*)
   have : CompleteSpace K :=
     IsLeftUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace K
   exact b.equivFun.toContinuousLinearEquiv.toHomeomorph.isOpenEmbedding.locallyCompactSpace
+
+@[deprecated (since := "2026-12-31")]
+alias LocallyCompactSpace.of_finiteDimensional_of_complete :=
+  LocallyCompactSpace.of_finiteDimensional
 
 /--
 If `K` is a locally compact field and `V` is a finite-dimensional vector space over `K`

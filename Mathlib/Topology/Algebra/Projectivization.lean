@@ -85,7 +85,6 @@ theorem isOpenQuotientMap_mk' : IsOpenQuotientMap (mk' K : {v : V // v ≠ 0} �
 
 instance [SecondCountableTopology V] : SecondCountableTopology (ℙ K V) := by
   let : SecondCountableTopology {v : V | v ≠ 0} := by infer_instance
-  exact Topology.IsOpenQuotientMap.secondCountableTopology
-    (Projectivization.isOpenQuotientMap_mk' (K := K) (V := V))
+  exact isOpenQuotientMap_mk'.secondCountableTopology
 
 end Projectivization
