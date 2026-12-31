@@ -28,25 +28,14 @@ This file (to-do: fill in this description)
 open Filter Topology CStarAlgebra Metric Set Filter.Eventually UniformSpace UniformSpace.Completion
 open Function ComplexOrder Complex InnerProductSpace
 
-variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (f : A →ₚ[ℂ] ℂ)
+variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] (f : A →ₚ[ℂ] ℂ)
 
-abbrev CStarAlgebra.unitInterval (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A]
-    [StarOrderedRing A] :=
+abbrev CStarAlgebra.unitInterval (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] :=
   {a : A | 0 ≤ a ∧ ‖a‖ ≤ 1}
 
 @[simp, grind →]
 lemma CStarAlgebra.unitInterval.nonneg (a : A) (ha : a ∈ unitInterval A := by grind) : 0 ≤ a :=
   (Set.mem_ofPred.mp ha).1
-
-@[simp, grind →]
-lemma CStarAlgebra.unitInterval.IsSelfAdjoint (a : A) (ha : a ∈ unitInterval A := by grind) :
-    IsSelfAdjoint a :=
-  IsSelfAdjoint.of_nonneg (unitInterval.nonneg a ha)
-
-@[simp, grind →]
-lemma CStarAlgebra.unitInterval.star_eq (a : A) (ha : a ∈ unitInterval A := by grind) :
-    star a = a :=
-  unitInterval.IsSelfAdjoint a ha
 
 @[simp, grind →]
 lemma CStarAlgebra.unitInterval.inUnitBall (a : A) (ha : a ∈ unitInterval A := by grind) :
@@ -61,6 +50,18 @@ lemma CStarAlgebra.unitInterval.inApproxUnit (A : Type*) [NonUnitalCStarAlgebra 
   use 0
   rw [← Set.ofPred_and]
   simp
+
+variable [StarOrderedRing A]
+
+@[simp, grind →]
+lemma CStarAlgebra.unitInterval.IsSelfAdjoint (a : A) (ha : a ∈ unitInterval A := by grind) :
+    IsSelfAdjoint a :=
+  IsSelfAdjoint.of_nonneg (unitInterval.nonneg a ha)
+
+@[simp, grind →]
+lemma CStarAlgebra.unitInterval.star_eq (a : A) (ha : a ∈ unitInterval A := by grind) :
+    star a = a :=
+  unitInterval.IsSelfAdjoint a ha
 
 private
 lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f x - ‖f‖‖ = ‖f‖ - f x := by
@@ -96,7 +97,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   /- We use the approximate unit property to choose a set even further along our filter so that
   dist (y * α) α < ε ^ 2 / (64 * (‖f‖ + 1)) for any y in our new set -/
   obtain ⟨withinNorm2Set, _, _⟩ := exists_mem (Metric.tendsto_nhds.mp
-    ((increasingApproximateUnit A).tendsto_mul_right α) (ε^2 / (64 * (‖f‖ + 1))) (by positivity))
+    ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (64 * (‖f‖ + 1))) (by positivity))
   /- We define the set in our filter whose elements have all the desirable properties. So, our
   goal is now essentially to prove that the set's diameter is less than ε -/
   let mainSet := almostSet ∩ withinNorm2Set
@@ -144,10 +145,10 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : ‖f‖ - ε ^ 2 / 64 < f α := by grind
   have := (Complex.lt_def.mp (this)).left
   norm_cast at this
-  have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε^2/32) < (f (b * α)).re := calc
-    ‖f‖ - (ε ^ 2 / 32) = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2/64 := by field
+  have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
+    ‖f‖ - (ε ^ 2 / 32) = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
     _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
-    _ ≤ (f (b*α-α)).re+(f α).re := by grw [lower_bound_aux b hb]
+    _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux b hb]
     _ ≤ (f (b * α)).re := by simp
   intro b hb
   norm_cast
@@ -171,6 +172,10 @@ theorem PositiveLinearMap.GNSvec_exists :
     _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + ‖f‖ := by grw [f.unitBallBoundedByOpNorm_re α]
     _ = ε ^ 2 / 16 := by field
 
+/--
+The vector associated to the GNS representation. Defined as the limit of the approximate unit in
+`f.GNS`.
+-/
 noncomputable
 def PositiveLinearMap.GNSvec : f.GNS :=
   (approximateUnit A).limUnder (fun x ↦ ((f.toPreGNS x) : f.GNS))
