@@ -21,7 +21,7 @@ public import Mathlib.Topology.Sets.Opens
 
 @[expose] public section
 
-open Function Set Filter Topology
+open Set Filter Topology
 
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 

@@ -25,8 +25,6 @@ assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
 
 open Function
 
-variable {G : Type*}
-
 /-- Bundling an `Add` and `Zero` structure together without any axioms about their
 compatibility. See `AddZeroClass` for the additional assumption that 0 is an identity. -/
 class AddZero (M : Type*) extends Zero M, Add M

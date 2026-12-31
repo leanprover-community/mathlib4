@@ -72,9 +72,6 @@ theorem iIsOrtho_def {n : Type w} {B : BilinForm R M} {v : n → M} :
 
 section
 
-variable {R₄ M₄ : Type*} [CommRing R₄] [IsDomain R₄]
-variable [AddCommGroup M₄] [Module R₄ M₄] {G : BilinForm R₄ M₄}
-
 /-- A set of orthogonal vectors `v` with respect to some bilinear form `B` is linearly independent
   if for all `i`, `B (v i) (v i) ≠ 0`. -/
 theorem linearIndependent_of_iIsOrtho {n : Type w} {B : BilinForm K V} {v : n → V}
@@ -219,7 +216,7 @@ lemma inf_orthogonal_self_le_ker_restrict {W : Submodule R M} (b₁ : B.IsRefl) 
 
 variable [FiniteDimensional K V]
 
-open Module Submodule
+open Submodule
 
 variable {B : BilinForm K V}
 

@@ -18,7 +18,7 @@ import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 public meta section
 
-open Lean Elab Command Linter
+open Lean Elab Command
 
 namespace Lean.Linter
 

@@ -35,8 +35,8 @@ convex and we explicitly give a neighborhood basis in terms of the family of sem
 
 ## References
 
-* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
-* {cite "rudin1991"}[Rudin, _Functional Analysis_]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
+* {cite "rudin1991"}[W. Rudin, _Functional Analysis_]
 
 ## Tags
 
@@ -93,7 +93,7 @@ variable {ι 𝕜 E F : Type*}
 
 open TopologicalSpace
 
-open scoped Topology NNReal
+open scoped NNReal
 
 section
 

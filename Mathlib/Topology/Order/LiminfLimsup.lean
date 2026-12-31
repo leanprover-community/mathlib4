@@ -27,7 +27,7 @@ duplication, we provide an ad hoc axiomatisation of the properties we need.
 
 public section
 
-open Filter TopologicalSpace
+open Filter
 open scoped Topology
 
 universe u v

@@ -161,7 +161,7 @@ theorem isHamiltonian_iff_finite_and_isPath_and_length_eq :
   rcases finite_or_infinite α |>.symm with hinf | hfin
   · simp [hinf]
   cases nonempty_fintype α
-  simp [isHamiltonian_iff_isPath_and_length_eq, hfin]
+  simp [isHamiltonian_iff_isPath_and_length_eq, hfin, Nat.card_eq_fintype_card]
 
 @[simp]
 theorem isHamiltonian_copy {a' b' : α} {ha : a = a'} {hb : b = b'} :
@@ -270,7 +270,7 @@ theorem isHamiltonianCycle_iff_isCycle_and_length_eq_natCard :
   cases (finite_or_infinite α).symm
   · simpa using IsCycle.not_nil
   cases nonempty_fintype α
-  simp [isHamiltonianCycle_iff_isCycle_and_length_eq]
+  simp [isHamiltonianCycle_iff_isCycle_and_length_eq, Nat.card_eq_fintype_card]
 
 @[simp]
 theorem isHamiltonianCycle_copy {p : G.Walk a a} {h : a = b} :
@@ -280,6 +280,12 @@ theorem isHamiltonianCycle_copy {p : G.Walk a a} {h : a = b} :
 theorem IsHamiltonianCycle.copy {p : G.Walk a a} (ha : a = b) (h : p.IsHamiltonianCycle) :
     (p.copy ha ha).IsHamiltonianCycle :=
   isHamiltonianCycle_copy.mpr h
+
+@[simp]
+theorem isHamiltonianCycle_cons {h : G.Adj a b} {p : G.Walk b a} :
+    (p.cons h).IsHamiltonianCycle ↔ p.IsHamiltonian ∧ s(a, b) ∉ p.edges := by
+  simp [isHamiltonianCycle_isCycle_and_isHamiltonian_tail, cons_isCycle_iff]
+  grind only [IsHamiltonian.isPath]
 
 @[simp]
 lemma isHamiltonianCycle_rotate (hv : v ∈ p.support) :

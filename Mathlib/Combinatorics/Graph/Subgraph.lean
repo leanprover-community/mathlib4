@@ -50,8 +50,6 @@ variable {α β : Type*} {x y u v : α} {e : β} {G G₁ G₂ H H₁ H₂ K : Gr
 
 open Set
 
-open scoped Sym2
-
 namespace Graph
 
 section Subgraph

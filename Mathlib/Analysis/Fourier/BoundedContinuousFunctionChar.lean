@@ -38,8 +38,6 @@ measure.
 
 @[expose] public section
 
-open BoundedContinuousFunction Complex
-
 namespace BoundedContinuousFunction
 
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]

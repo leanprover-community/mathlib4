@@ -22,8 +22,6 @@ commutative ring, field of fractions
 
 @[expose] public section
 
-open Function
-
 namespace IsLocalization
 
 section LocalizationLocalization

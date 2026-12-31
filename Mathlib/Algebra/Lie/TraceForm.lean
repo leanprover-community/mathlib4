@@ -240,7 +240,7 @@ lemma traceForm_lieSubalgebra_mk_right (L' : LieSubalgebra R L) {x : L'} {y : L}
     traceForm R L' M x ⟨y, hy⟩ = traceForm R L M x y :=
   rfl
 
-open TensorProduct
+open scoped TensorProduct
 
 variable [LieRing.IsNilpotent L] [IsDomain R]
 
@@ -425,7 +425,6 @@ lemma killingForm_eq :
 
 end LieIdeal
 
-open LieModule Module
 open Submodule (span subset_span)
 
 namespace LieModule

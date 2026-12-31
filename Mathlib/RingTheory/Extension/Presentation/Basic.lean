@@ -45,7 +45,8 @@ in June 2024.
 
 universe t w u v
 
-open TensorProduct MvPolynomial
+open MvPolynomial
+open scoped TensorProduct
 
 variable (R : Type u) (S : Type v) (ι : Type w) (σ : Type t) [CommRing R] [CommRing S] [Algebra R S]
 

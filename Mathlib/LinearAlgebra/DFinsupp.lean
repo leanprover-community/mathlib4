@@ -560,8 +560,6 @@ theorem iSupIndep.dfinsupp_lsum_injective {p : ι → Submodule R N} (h : iSupIn
   -- simplify everything down to binders over equalities in `N`
   rw [iSupIndep_iff_forall_dfinsupp] at h
   suffices LinearMap.ker (lsum ℕ fun i => (p i).subtype) = ⊥ by
-    -- Lean can't find this without our help
-    let thisI : AddCommGroup (Π₀ i, p i) := inferInstance
     rw [LinearMap.ker_eq_bot] at this
     exact this
   rw [LinearMap.ker_eq_bot']
@@ -693,8 +691,6 @@ variable [Module R M] [Module R₂ M₂]
 
 section DFinsupp
 
-open DFinsupp
-
 variable {γ : ι → Type*} [DecidableEq ι]
 
 section Sum
@@ -733,8 +729,6 @@ namespace LinearEquiv
 variable {R : Type*} {R₂ : Type*} {M : Type*} {M₂ : Type*} {ι : Type*}
 
 section DFinsupp
-
-open DFinsupp
 
 variable [Semiring R] [Semiring R₂]
 variable [AddCommMonoid M] [AddCommMonoid M₂]

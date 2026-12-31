@@ -31,7 +31,8 @@ coalgebra structure.
 
 public noncomputable section
 
-open TensorProduct Bialgebra Coalgebra Function WithConv
+open Bialgebra Coalgebra WithConv
+open scoped TensorProduct
 
 variable {R S A B G H I M N O : Type*}
 
@@ -369,7 +370,7 @@ section CommSemiring
 variable [CommSemiring R] [CommSemiring S]
 
 section Semiring
-variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M] [AddMonoid N]
+variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M]
 
 /-- See {library_note}`partially-applied ext lemmas`. -/
 lemma bialgHom_ext' ⦃φ₁ φ₂ : A[M] →ₐc[R] B⦄
@@ -411,7 +412,7 @@ def liftMulEquiv : (Multiplicative M →* A) ≃* WithConv (R[M] →ₐ[R] A) wh
 end CommSemiring
 
 section AddCommMonoid
-variable [AddCommMonoid M] [AddCommMonoid N]
+variable [AddCommMonoid M]
 
 lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
@@ -452,7 +453,7 @@ end AddMonoidAlgebra
 
 namespace LaurentPolynomial
 
-open AddMonoidAlgebra
+open scoped AddMonoidAlgebra
 
 variable {R : Type*} [CommSemiring R] {A : Type*} [Semiring A] [Bialgebra R A]
 

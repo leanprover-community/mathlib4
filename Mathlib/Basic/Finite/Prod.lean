@@ -74,7 +74,7 @@ instance MulEquiv.finite_left {α β : Type*} [Mul α] [Mul β] [Finite α] : Fi
 instance MulEquiv.finite_right {α β : Type*} [Mul α] [Mul β] [Finite β] : Finite (α ≃* β) :=
   Finite.of_injective toEquiv toEquiv_injective
 
-open Set Function
+open Set
 
 variable {γ : Type*}
 
@@ -204,8 +204,6 @@ theorem finite_image_fst_and_snd_iff {s : Set (α × β)} :
     fun h => ⟨h.image _, h.image _⟩⟩
 
 /-! ## Infinite sets -/
-
-variable {s t : Set α}
 
 section Image2
 

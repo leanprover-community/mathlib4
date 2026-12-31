@@ -21,9 +21,9 @@ assert_not_exists Cardinal
 
 universe u v
 
-open Function Module Set
+open Module Set
 
-variable {R S : Type*} {x y : R}
+variable {R : Type*} {x y : R}
 
 theorem RingHom.ker_isRadical_iff_reduced_of_surjective {S} [CommSemiring R] [Semiring S]
     {f : R →+* S} (hf : Function.Surjective f) :

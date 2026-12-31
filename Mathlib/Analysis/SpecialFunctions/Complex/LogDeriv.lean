@@ -19,10 +19,6 @@ public section
 
 assert_not_exists IsConformalMap Conformal
 
-open Set
-
-open scoped Real Topology
-
 namespace Complex
 
 theorem isOpenMap_exp : IsOpenMap exp :=
@@ -57,8 +53,6 @@ end Complex
 section LogDeriv
 
 open Complex
-
-open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 

@@ -23,7 +23,7 @@ We also construct the module of differentials
 
 universe v u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 attribute [local instance] IsScalarTower.of_compHom SMulCommClass.of_commMonoid
 
@@ -122,7 +122,7 @@ protected theorem span_range_derivation :
   _root_.KaehlerDifferential.span_range_derivation A B
 
 @[ext]
-lemma ext {M : ModuleCat B} {α β : KaehlerDifferential f ⟶ M}
+lemma ext {M : ModuleCat.{u} B} {α β : KaehlerDifferential f ⟶ M}
     (h : ∀ (b : B), α (d b) = β (d b)) : α = β := by
   rw [← sub_eq_zero]
   have : ⊤ ≤ LinearMap.ker (α - β).hom := by

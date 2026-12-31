@@ -44,7 +44,7 @@ but they are not left multiplication by some element.
 
 public section
 
-open Module LinearMap LinearEquiv Set Finsupp
+open Module Set Finsupp
 
 namespace LinearMap
 

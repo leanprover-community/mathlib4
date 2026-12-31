@@ -38,7 +38,7 @@ Basic definitions and properties of the above ideas are provided in this file.
 
 ## References
 
-* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_]
 
 ## Tags
 
@@ -757,8 +757,6 @@ lemma trace_toEnd_genWeightSpace [IsDomain R] [IsPrincipalIdealRing R]
   exact isNilpotent_toEnd_sub_algebraMap M χ x
 
 section field
-
-open Module
 
 variable (K)
 variable [Field K] [LieAlgebra K L] [Module K M] [LieModule K L M] [FiniteDimensional K M]

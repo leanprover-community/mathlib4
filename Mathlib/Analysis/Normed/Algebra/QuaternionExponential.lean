@@ -24,7 +24,7 @@ This file contains results about `NormedSpace.exp` on `Quaternion ℝ`.
 
 public section
 
-open scoped Quaternion Nat
+open scoped Nat
 
 open NormedSpace
 

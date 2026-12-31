@@ -20,7 +20,7 @@ of a continuity lemma from the unapplied form.
 
 meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 namespace Mathlib.Tactic
 
 /--

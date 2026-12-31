@@ -42,7 +42,7 @@ universe w v u
 
 namespace CategoryTheory.MorphismProperty
 
-open Limits Opposite
+open Limits
 
 variable {C : Type u} [Category.{v} C] (P : MorphismProperty C)
 

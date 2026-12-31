@@ -33,7 +33,7 @@ in the lemma `PathObject.exists_very_good`.
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
 * {url}`https://ncatlab.org/nlab/show/path+space+object`
 -/
 
@@ -41,7 +41,7 @@ in the lemma `PathObject.exists_very_good`.
 
 universe v u
 
-open CategoryTheory Category Limits Opposite
+open CategoryTheory Limits Opposite
 
 namespace HomotopicalAlgebra
 
@@ -222,7 +222,7 @@ end
 
 end
 
-variable [ModelCategory C] {A : C} (P : PathObject A)
+variable [ModelCategory C] {A : C}
 
 section
 

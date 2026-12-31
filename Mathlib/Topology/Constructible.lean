@@ -315,8 +315,7 @@ lemma _root_.QuasiSeparatedSpace.of_isOpenCover {ι : Type*} {U : ι → Opens X
 
 section CompactSpace
 
-variable [CompactSpace X] {P : ∀ s : Set X, IsConstructible s → Prop} {B : Set (Set X)}
-  {b : ι → Set X}
+variable [CompactSpace X] {P : ∀ s : Set X, IsConstructible s → Prop}
 
 lemma _root_.IsRetrocompact.isCompact (hs : IsRetrocompact s) : IsCompact s := by
   simpa using hs CompactSpace.isCompact_univ

@@ -22,13 +22,14 @@ public section
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Limits
+open CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasShift C ℤ]
 
 namespace CategoryTheory
 
-open Limits Opposite Pretriangulated.Opposite
+open Limits Opposite
+open scoped Pretriangulated.Opposite
 
 namespace Pretriangulated
 

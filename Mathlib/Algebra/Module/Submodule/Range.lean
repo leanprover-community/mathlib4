@@ -242,8 +242,6 @@ variable [Module R M] [Module R₂ M₂]
 variable {τ₁₂ : R →+* R₂}
 variable {f : M →ₛₗ[τ₁₂] M₂}
 
-open Submodule
-
 theorem range_toAddSubgroup [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) :
     (range f).toAddSubgroup = f.toAddMonoidHom.range :=
   rfl

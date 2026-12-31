@@ -32,7 +32,7 @@ contraction, dual module, tensor product
 
 @[expose] public section
 
-open Function LinearMap Matrix Module TensorProduct
+open LinearMap Matrix Module TensorProduct
 
 variable {ι R M N P Q : Type*}
 

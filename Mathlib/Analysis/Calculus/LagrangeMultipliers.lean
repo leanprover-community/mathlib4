@@ -30,9 +30,9 @@ lagrange multiplier, local extremum
 
 public section
 
-open Filter Set
+open Filter
 
-open scoped Topology Filter
+open scoped Topology
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : E → F} {φ : E → ℝ} {x₀ : E}

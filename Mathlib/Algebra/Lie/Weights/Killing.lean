@@ -97,8 +97,7 @@ end IsKilling
 
 section Field
 
-open Module LieModule Set
-open Submodule (span subset_span)
+open LieModule Set
 
 variable [FiniteDimensional K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 
@@ -194,7 +193,6 @@ namespace LieAlgebra
 
 open Module LieModule Set
 open Submodule renaming span → span
-open Submodule renaming subset_span → subset_span
 
 namespace IsKilling
 

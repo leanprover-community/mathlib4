@@ -66,7 +66,6 @@ The proof concludes because characteristic polynomials are independent of the ch
 @[expose] public section
 
 open Module MvPolynomial
-open scoped Matrix
 
 namespace Matrix
 
@@ -134,8 +133,6 @@ lemma toMvPolynomial_mul (M : Matrix m n R) (N : Matrix n o R) (i : m) :
 end Matrix
 
 namespace LinearMap
-
-open MvPolynomial
 
 section
 
@@ -209,7 +206,7 @@ lemma toMvPolynomial_comp (g : M₂ →ₗ[R] M₃) (f : M₁ →ₗ[R] M₂) (i
 
 end LinearMap
 
-variable {R L M n ι ι' ιM : Type*}
+variable {R L M ι ι' ιM : Type*}
 variable [CommRing R] [AddCommGroup L] [Module R L] [AddCommGroup M] [Module R M]
 variable (φ : L →ₗ[R] Module.End R M)
 variable [Fintype ι] [Fintype ι'] [Fintype ιM] [DecidableEq ι] [DecidableEq ι']
@@ -348,7 +345,7 @@ lemma polyCharpolyAux_basisIndep {ιM' : Type*} [Fintype ιM'] [DecidableEq ιM'
 
 end aux
 
-open Module Matrix
+open Matrix
 
 variable [Module.Free R M] [Module.Finite R M] (b : Basis ι R L)
 
@@ -480,7 +477,7 @@ lemma polyCharpoly_coeff_nilRank_ne_zero :
   rw [nilRank_eq_polyCharpoly_natTrailingDegree _ b]
   apply polyCharpoly_coeff_nilRankAux_ne_zero
 
-open Module Module.Free
+open Module.Free
 
 lemma nilRank_le_card {ι : Type*} [Fintype ι] (b : Basis ι R M) : nilRank φ ≤ Fintype.card ι := by
   apply Polynomial.natTrailingDegree_le_of_ne_zero

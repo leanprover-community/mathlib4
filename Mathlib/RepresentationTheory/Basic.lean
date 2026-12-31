@@ -577,7 +577,7 @@ variable {ι : Type*} {V : ι → Type*}
 variable [(i : ι) → AddCommMonoid (V i)] [(i : ι) → Module k (V i)]
 variable (ρ : (i : ι) → Representation k G (V i))
 
-open DirectSum
+open scoped DirectSum
 
 /-- Given representations of `G` on a family `V i` indexed by `i`, there is a
 natural representation of `G` on their direct sum `⨁ i, V i`.

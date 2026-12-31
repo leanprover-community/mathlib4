@@ -33,7 +33,7 @@ universe u v
 abbrev Module.End (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] :=
   M →ₗ[R] M
 
-variable {R R₂ S M M₁ M₂ M₃ N₁ : Type*}
+variable {R R₂ S M M₁ M₂ N₁ : Type*}
 
 open Function LinearMap
 
@@ -389,9 +389,8 @@ end Module
 
 section CommSemiring
 
-variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
-variable [Module R M] [Module R M₂] [Module R M₃]
-variable (f : M →ₗ[R] M₂)
+variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂]
+variable [Module R M] [Module R M₂]
 
 /--
 Applying a linear map at `v : M`, seen as a linear map from `M →ₗ[R] M₂` to `M₂`.

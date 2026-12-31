@@ -56,9 +56,7 @@ product measure, Tonelli's theorem, Fubini-Tonelli theorem
 
 noncomputable section
 
-open ENNReal MeasureTheory Set Function Real ENNReal MeasurableSpace MeasureTheory.Measure
-
-open TopologicalSpace hiding generateFrom
+open MeasureTheory Set Function ENNReal MeasurableSpace MeasureTheory.Measure
 
 open Filter hiding prod_eq map
 
@@ -131,13 +129,12 @@ theorem Measurable.lintegral_prod_right' [SFinite ν] :
     suffices Measurable fun x => c * ν (Prod.mk x ⁻¹' s) by simpa [lintegral_indicator (m hs)]
     exact (measurable_measure_prodMk_left hs).const_mul _
   · rintro f g - hf - h2f h2g
-    simp only [Pi.add_apply]
-    conv => enter [1, x]; erw [lintegral_add_left (hf.comp m)]
-    exact h2f.add h2g
+    convert h2f.add h2g
+    apply lintegral_add_left (hf.comp m)
   · intro f hf h2f h3f
     have : ∀ x, Monotone fun n y => f n (x, y) := fun x i j hij y => h2f hij (x, y)
-    conv => enter [1, x]; erw [lintegral_iSup (fun n => (hf n).comp m) (this x)]
-    exact .iSup h3f
+    convert Measurable.iSup h3f with x
+    exact lintegral_iSup (fun n => (hf n).comp m) (this x)
 
 /-- The Lebesgue integral is measurable. This shows that the integrand of (the right-hand-side of)
   Tonelli's theorem is measurable.
@@ -980,8 +977,6 @@ protected theorem prodMap {ω : Type*} {mω : MeasurableSpace ω} {υ : Measure 
 end QuasiMeasurePreserving
 
 end MeasureTheory
-
-open MeasureTheory.Measure
 
 section
 

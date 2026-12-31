@@ -65,8 +65,6 @@ open CliffordAlgebra
 
 namespace CliffordAlgebraRing
 
-open scoped ComplexConjugate
-
 variable {R : Type*} [CommRing R]
 
 @[simp]
@@ -220,8 +218,6 @@ namespace CliffordAlgebraQuaternion
 
 open scoped Quaternion
 
-open QuaternionAlgebra
-
 variable {R : Type*} [CommRing R] (c₁ c₂ : R)
 
 /-- `Q c₁ c₂` is a quadratic form over `R × R` such that `CliffordAlgebra (Q c₁ c₂)` is isomorphic
@@ -327,8 +323,6 @@ end CliffordAlgebraQuaternion
 /-! ### The clifford algebra isomorphic to the dual numbers -/
 
 namespace CliffordAlgebraDualNumber
-
-open scoped DualNumber
 
 open DualNumber TrivSqZeroExt
 

@@ -67,7 +67,7 @@ open Topology Filter
 
 section Basic
 
-variable {α 𝕜 E F E' F' : Type*} [CommSemiring 𝕜] [TopologicalSpace 𝕜]
+variable {𝕜 E F E' F' : Type*} [CommSemiring 𝕜] [TopologicalSpace 𝕜]
     [AddCommMonoid E] [Module 𝕜 E]
     [AddCommMonoid F] [Module 𝕜 F]
 

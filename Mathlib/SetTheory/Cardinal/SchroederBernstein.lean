@@ -31,7 +31,7 @@ Cardinals are defined and further developed in the folder `SetTheory.Cardinal`.
 
 public section
 
-open Set Function
+open Set
 
 universe u v
 

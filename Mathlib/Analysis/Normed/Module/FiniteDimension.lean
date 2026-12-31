@@ -52,11 +52,10 @@ universe u v w x
 
 noncomputable section
 
-open Asymptotics Filter Module Metric Module NNReal Set TopologicalSpace Topology
+open Filter Metric Module Set Topology
+open scoped Asymptotics NNReal
 
 namespace LinearIsometry
-
-open LinearMap
 
 variable {F E₁ : Type*} [SeminormedAddCommGroup F] [NormedAddCommGroup E₁]
 variable {R₁ : Type*} [Field R₁] [Module R₁ E₁] [Module R₁ F] [FiniteDimensional R₁ E₁]
@@ -478,8 +477,6 @@ lemma ProperSpace.of_locallyCompact_module (V : Type*) [AddCommGroup V] [Topolog
   .of_locallyCompactSpace 𝕜
 
 end Riesz
-
-open ContinuousLinearMap
 
 /-- A family of continuous linear maps is continuous within `s` at `x` iff all its applications
 are. -/

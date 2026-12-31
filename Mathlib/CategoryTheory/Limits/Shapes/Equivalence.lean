@@ -17,7 +17,7 @@ added in the future.
 
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory.Limits
 
 namespace CategoryTheory
 

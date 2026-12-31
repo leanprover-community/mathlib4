@@ -61,9 +61,7 @@ noncomputable section
 
 local notation "𝕊" => Circle
 
-open MeasureTheory Filter
-
-open scoped Topology
+open MeasureTheory
 
 /-! ## Fourier theory for functions on general vector spaces -/
 
@@ -365,11 +363,9 @@ end Defs
 
 end Fourier
 
-open scoped Real
-
 namespace Real
 
-open FourierTransform
+open scoped FourierTransform
 
 variable {V W E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 

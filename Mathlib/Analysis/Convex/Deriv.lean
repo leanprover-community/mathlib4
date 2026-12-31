@@ -25,7 +25,7 @@ Here we relate convexity of functions `ℝ → ℝ` to properties of their deriv
 public section
 
 open Set Filter
-open scoped Topology NNReal
+open scoped Topology
 
 /-!
 ## Monotonicity of `f'` implies convexity of `f`

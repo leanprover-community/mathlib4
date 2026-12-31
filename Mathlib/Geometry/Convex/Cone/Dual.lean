@@ -30,7 +30,8 @@ Furthermore, the strict version `{y | ∀ x ∈ s, 0 < p x y}` is a candidate to
 
 assert_not_exists TopologicalSpace Real Cardinal
 
-open Function LinearMap Pointwise Set
+open Function LinearMap Set
+open scoped Pointwise
 
 namespace PointedCone
 
@@ -49,7 +50,7 @@ points `y` such that for all points `x ∈ s` we have `0 ≤ p x y`. -/
 def dual (s : Set M) : PointedCone R N where
   carrier := {y | ∀ ⦃x⦄, x ∈ s → 0 ≤ p x y}
   zero_mem' := by simp
-  add_mem' {u v} hu hv x hx := by rw [map_add]; exact add_nonneg (hu hx) (hv hx)
+  add_mem' {u v} hu hv x hx := by rw [map_add]; positivity [hu hx, hv hx]
   smul_mem' c y hy x hx := by
     rw [← Nonneg.coe_smul, map_smul]; exact mul_nonneg c.val_nonneg (hy hx)
 

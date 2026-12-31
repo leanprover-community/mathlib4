@@ -24,7 +24,7 @@ This file defines unoriented angles in Euclidean affine spaces.
 
 noncomputable section
 
-open Real
+open scoped Real
 
 namespace EuclideanGeometry
 

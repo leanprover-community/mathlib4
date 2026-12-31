@@ -77,7 +77,7 @@ namespace BoundedContinuousFunction
 section Basics
 
 variable [TopologicalSpace X] [PseudoMetricSpace β] [PseudoMetricSpace γ]
-variable {f g : X →ᵇ β} {x : X} {C : ℝ}
+variable {f g : X →ᵇ β} {C : ℝ}
 
 @[macro_inline]
 instance instFunLike : FunLike (X →ᵇ β) X β where
@@ -606,7 +606,6 @@ end mul
 section add
 
 variable [TopologicalSpace X] [PseudoMetricSpace β]
-variable {C : ℝ}
 
 @[simp]
 theorem mkOfCompact_add [CompactSpace X] [Add β] [BoundedAdd β] [ContinuousAdd β] (f g : C(X, β)) :
@@ -632,7 +631,6 @@ trivial inconvenience, but in any case there are no obvious applications of the 
 version. -/
 
 variable [TopologicalSpace X] [PseudoMetricSpace β] [AddMonoid β] [LipschitzAdd β]
-variable {x : X} {C : ℝ}
 
 instance instLipschitzAdd : LipschitzAdd (X →ᵇ β) where
   lipschitz_add :=
@@ -652,7 +650,6 @@ section sub
 
 variable [TopologicalSpace X]
 variable {R : Type*} [PseudoMetricSpace R] [Sub R] [BoundedSub R] [ContinuousSub R]
-variable (f g : X →ᵇ R)
 
 /-- The pointwise difference of two bounded continuous functions is again bounded continuous. -/
 instance instSub : Sub (X →ᵇ R) where
@@ -771,7 +768,6 @@ end DistribMulAction
 section Module
 
 variable [Semiring 𝕜] [AddCommMonoid β] [Module 𝕜 β] [IsBoundedSMul 𝕜 β]
-variable {f : X →ᵇ β} {x : X} {C : ℝ}
 variable [BoundedAdd β] [ContinuousAdd β]
 
 instance instModule : Module 𝕜 (X →ᵇ β) := fast_instance% FunLike.module

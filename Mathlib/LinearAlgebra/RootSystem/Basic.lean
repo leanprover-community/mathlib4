@@ -31,7 +31,6 @@ This file contains basic results for root systems and root data.
 open Set Function
 open Module hiding reflection
 open Submodule (span)
-open AddSubgroup (zmultiples)
 
 noncomputable section
 
@@ -201,8 +200,6 @@ def mk' [CharZero R] [IsDomain R]
     have : IsReflexive R M := .of_isPerfPair p
     refine (coroot_eq_coreflection_of_root_eq' p root coroot hp hr hc ?_).symm
     rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
-
-variable [P.IsRootSystem]
 
 /-- In characteristic zero over an integral domain, a finite root system is determined entirely by
 its roots. -/

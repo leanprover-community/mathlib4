@@ -30,7 +30,7 @@ public section
 
 namespace Complex
 
-open Nat
+open scoped Nat
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] ⦃f : ℂ → E⦄
 

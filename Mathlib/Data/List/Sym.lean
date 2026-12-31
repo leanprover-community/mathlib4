@@ -208,7 +208,7 @@ protected def sym : (n : ℕ) → List α → List (Sym α n)
   | _, [] => []
   | n + 1, x :: xs => ((x :: xs).sym n |>.map fun p => x ::ₛ p) ++ xs.sym (n + 1)
 
-variable {xs ys : List α} {n : ℕ}
+variable {xs : List α} {n : ℕ}
 
 theorem sym_one_eq : xs.sym 1 = xs.map (· ::ₛ .nil) := by
   induction xs with

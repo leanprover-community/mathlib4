@@ -37,7 +37,7 @@ computes group homology.
 
 universe v u
 
-open CategoryTheory Representation Finsupp
+open CategoryTheory Representation
 
 namespace Rep.FiniteCyclicGroup
 

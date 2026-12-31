@@ -32,14 +32,14 @@ outer measure
 noncomputable section
 
 open Set Function
-open scoped NNReal Topology ENNReal
+open scoped ENNReal
 
 namespace MeasureTheory
 namespace OuterMeasure
 
 section Basic
 
-variable {α β : Type*} {m : OuterMeasure α}
+variable {α β : Type*}
 
 instance instZero : Zero (OuterMeasure α) :=
   ⟨{  measureOf _ := 0

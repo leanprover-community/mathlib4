@@ -18,8 +18,6 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 @[expose] public section
 
-variable {α : Type*}
-
 local infixl:50 " ~ᵤ " => Associated
 
 section

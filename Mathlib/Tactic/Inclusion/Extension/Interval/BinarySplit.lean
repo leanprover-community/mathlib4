@@ -17,7 +17,8 @@ expressions.
 
 public section
 
-open Lean Qq
+open Lean
+open scoped Qq
 
 namespace Inclusion.Interval
 

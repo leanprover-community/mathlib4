@@ -35,13 +35,9 @@ product measure, Fubini's theorem, Fubini-Tonelli theorem
 
 public section
 
-open scoped Topology ENNReal MeasureTheory
-
 open Set Function Real ENNReal
 
-open MeasureTheory MeasurableSpace MeasureTheory.Measure
-
-open TopologicalSpace
+open MeasureTheory
 
 open Filter hiding prod_eq map
 
