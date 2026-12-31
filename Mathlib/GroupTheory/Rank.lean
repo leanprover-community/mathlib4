@@ -69,7 +69,7 @@ lemma rank_le_of_surjective [IsMulFG G] [IsMulFG H] (f : G →* H) (hf : Surject
   obtain ⟨S, hS1, hS2⟩ := rank_spec G
   trans (S.image f).card
   · apply rank_le
-    rw [Finset.coe_image, ← MonoidHom.map_closure, hS2, Subgroup.map_top_of_surjective f hf]
+    rw [Finset.coe_image, ← Subgroup.map_closure, hS2, Subgroup.map_top_of_surjective f hf]
   · exact Finset.card_image_le.trans_eq hS1
 
 @[to_additive]

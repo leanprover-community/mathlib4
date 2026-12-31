@@ -25,9 +25,9 @@ differentiability.
 
 @[expose] public section
 
-open scoped Topology Filter
+open scoped Topology
 
-open Function Set Filter
+open Function Set
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 

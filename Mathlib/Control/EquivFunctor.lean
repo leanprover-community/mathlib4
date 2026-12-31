@@ -21,8 +21,6 @@ In categorical language, it is an endofunctor of the "core" of the category `Typ
 
 universe u₀ u₁ u₂ v₀ v₁ v₂
 
-open Function
-
 /-- An `EquivFunctor` is only functorial with respect to equivalences.
 
 To construct an `EquivFunctor`, it suffices to supply just the function `f α → f β` from

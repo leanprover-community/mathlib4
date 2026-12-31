@@ -139,7 +139,8 @@ end ComonObj
 
 namespace Comon
 
-open MonObj ComonObj
+open ComonObj
+open scoped MonObj
 
 /-- A morphism of comonoid objects. -/
 @[ext]
@@ -458,8 +459,6 @@ variable [BraidedCategory.{v₁} C]
 /-- Predicate for a comonoid object to be commutative. -/
 class IsCommComonObj (X : C) [ComonObj X] where
   comul_comm (X) : Δ ≫ (β_ X X).hom = Δ := by cat_disch
-
-open scoped ComonObj
 
 attribute [reassoc (attr := simp)] IsCommComonObj.comul_comm
 

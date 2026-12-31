@@ -45,7 +45,7 @@ since they enforce conventions which are inherently subjective.
 
 meta section
 
-open Lean Parser Elab Command Meta Linter
+open Lean Parser Elab Command Linter
 
 namespace Mathlib.Linter
 
@@ -161,8 +161,6 @@ initialize addLinter inSectionLinter
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
 -/
-
-open Lean Elab Command
 
 /-- The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).

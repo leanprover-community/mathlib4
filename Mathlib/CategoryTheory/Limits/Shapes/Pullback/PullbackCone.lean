@@ -80,15 +80,13 @@ Interaction with `CommSq`:
 
 noncomputable section
 
-open CategoryTheory
-
 universe w v₁ v₂ v u u₂
 
 namespace CategoryTheory.Limits
 
-open WalkingSpan.Hom WalkingCospan.Hom WidePullbackShape.Hom WidePushoutShape.Hom
+open WalkingCospan.Hom
 
-variable {C : Type u} [Category.{v} C] {W X Y Z : C}
+variable {C : Type u} [Category.{v} C] {X Y Z : C}
 
 to_dual_name_hint One Zero, Fst Inl, Snd Inr, π ι, Lift Desc
 

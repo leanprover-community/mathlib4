@@ -26,8 +26,6 @@ open Nat
 
 namespace List
 
-variable {α : Type u}
-
 theorem getElem_range'_1 {n m} (i) (H : i < (range' n m).length) :
     (range' n m)[i] = n + i := by simp
 

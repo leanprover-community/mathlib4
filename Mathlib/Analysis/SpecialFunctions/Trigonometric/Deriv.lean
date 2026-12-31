@@ -23,7 +23,7 @@ sin, cos, tan, angle
 
 public section
 
-open scoped Asymptotics Topology Filter
+open scoped Asymptotics Topology
 open Set
 
 namespace Complex

@@ -96,8 +96,6 @@ noncomputable abbrev PSL2.Iwasawa : IwasawaStructure PSL(2, F) (ℙ F (Fin 2 →
 
 namespace SL2Simple
 
-open Matrix.SpecialLinearGroup
-
 /-- `commutator (PSL ι F) = ⊤`. -/
 lemma PSL_commutator_eq_top (hF : ∃ a : F, a ≠ 0 ∧ a ^ 2 ≠ 1) :
     commutator PSL(2, F) = ⊤ := by

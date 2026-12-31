@@ -23,7 +23,7 @@ public meta section
 
 namespace Mathlib.Deriving.Traversable
 
-open Lean Meta Elab Term Command Tactic Match List Monad Functor
+open Lean Meta Elab Term Command Tactic Match List Functor
 
 /--
 `nestedMap f α (List (Array (List α)))` synthesizes the expression

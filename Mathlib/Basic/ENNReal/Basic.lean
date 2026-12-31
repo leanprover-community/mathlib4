@@ -178,7 +178,7 @@ noncomputable instance : Inv ℝ≥0∞ := ⟨fun a => sInf { b | 1 ≤ a * b }�
 
 noncomputable instance : DivInvMonoid ℝ≥0∞ where
 
-variable {a b c : ℝ≥0∞} {r p q : ℝ≥0} {n : ℕ}
+variable {a b : ℝ≥0∞} {r p q : ℝ≥0} {n : ℕ}
 
 instance : IsOrderedMonoid ℝ≥0∞ where
   mul_le_mul_left _ _ := mul_le_mul_left
@@ -722,7 +722,7 @@ end CompleteLattice
 
 end ENNReal
 
-open ENNReal
+open scoped ENNReal
 
 namespace Set
 
@@ -757,7 +757,7 @@ unsafe instance : Repr ℝ≥0∞ where
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `ENNReal.toReal`. -/
 @[positivity ENNReal.toReal _]

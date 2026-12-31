@@ -31,8 +31,6 @@ variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A] [HasProdu
 
 namespace Limits.FormalCoproduct
 
-open Opposite
-
 variable (E : SimplicialObject (FormalCoproduct.{w} C))
 
 /-- Given a simplicial object `E` in the category `FormalCoproduct C`, this is the

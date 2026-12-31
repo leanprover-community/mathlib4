@@ -32,8 +32,6 @@ and finally quotienting by the reducibility relation.
 
 @[expose] public section
 
-open Set Function
-
 namespace Quiver
 
 open CategoryTheory
@@ -62,8 +60,6 @@ protected def FreeGroupoid (V) [Q : Quiver V] :=
   CategoryTheory.Quotient (@FreeGroupoid.redStep V Q)
 
 namespace FreeGroupoid
-
-open Quiver
 
 instance {V} [Quiver V] [Nonempty V] : Nonempty (Quiver.FreeGroupoid V) := by
   inhabit V; exact ⟨⟨@default V _⟩⟩

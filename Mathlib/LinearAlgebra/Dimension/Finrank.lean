@@ -35,7 +35,7 @@ You should not assume that there has been any effort to state lemmas as generall
 
 universe u v w
 
-open Cardinal Submodule Module Function
+open Cardinal Module
 
 variable {R : Type u} {M : Type v} {N : Type w}
 variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -107,8 +107,6 @@ end Module
 
 theorem CommSemiring.finrank_self (R) [CommSemiring R] : Module.finrank R R = 1 :=
   finrank_eq_of_rank_eq (rank_self R)
-
-open Module
 
 namespace LinearEquiv
 

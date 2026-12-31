@@ -8,7 +8,6 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Combinatorics.Quiver.Induce
 public import Mathlib.Combinatorics.Quiver.Path.Decomposition
-public import Mathlib.Combinatorics.Quiver.Path.Replicate
 public import Mathlib.Combinatorics.Quiver.Path.Simple
 public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 public import Mathlib.Tactic.Linarith

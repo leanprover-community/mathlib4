@@ -21,7 +21,7 @@ measures coincide. In other words: If a subalgebra separates points, it separate
 
 public section
 
-open MeasureTheory Filter Real RCLike BoundedContinuousFunction
+open Filter Real RCLike BoundedContinuousFunction
 
 open scoped Topology
 

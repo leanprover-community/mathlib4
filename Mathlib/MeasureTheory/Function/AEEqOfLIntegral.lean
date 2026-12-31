@@ -33,11 +33,11 @@ public section
 
 open Filter
 
-open scoped ENNReal NNReal MeasureTheory Topology
+open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory
 
-variable {α : Type*} {m m0 : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}
+variable {α : Type*} {m0 : MeasurableSpace α} {μ : Measure α}
 
 theorem ae_const_le_iff_forall_lt_measure_zero {β} [LinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [FirstCountableTopology β] (f : α → β) (c : β) :

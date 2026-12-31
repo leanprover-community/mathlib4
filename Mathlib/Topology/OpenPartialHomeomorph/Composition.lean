@@ -17,7 +17,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
 @[expose] public section
 
-open Function Set
+open Set
 
 variable {X : Type*} {Y : Type*} {Z Z' : Type*}
   [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace Z']

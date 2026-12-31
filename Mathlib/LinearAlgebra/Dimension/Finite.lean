@@ -23,7 +23,7 @@ variable {R : Type u} {M : Type v} {ι : Type w}
 variable [Semiring R] [AddCommMonoid M]
 variable [Module R M]
 
-open Cardinal Function Module Set Submodule
+open Cardinal Function Module Submodule
 
 /-- If every finite set of linearly independent vectors has cardinality at most `n`,
 then the same is true for arbitrary sets of linearly independent vectors.

@@ -32,7 +32,7 @@ This file contains the conditional Jensen's inequality. We follow the proof in
 
 public section
 
-open MeasureTheory Function Set Filter
+open MeasureTheory Function Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {α : Type*} {f : α → E} {φ : E → ℝ} {m mα : MeasurableSpace α} {μ : Measure α} {s : Set E}

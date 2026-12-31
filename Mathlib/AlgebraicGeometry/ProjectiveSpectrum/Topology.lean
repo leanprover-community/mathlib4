@@ -41,7 +41,7 @@ It is naturally endowed with a topology: the Zariski topology.
 
 noncomputable section
 
-open DirectSum SetLike TopCat TopologicalSpace
+open SetLike
 
 variable {A σ : Type*}
 variable [CommRing A] [SetLike σ A] [AddSubmonoidClass σ A]

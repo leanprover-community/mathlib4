@@ -30,8 +30,6 @@ variable {R α β : Type*}
 
 namespace AddEquiv
 
-variable (e : α ≃ β)
-
 variable [AddCommMonoid α] [TopologicalSpace β] [AddCommMonoid β] [Semiring R] [Module R β]
 
 variable (R) in

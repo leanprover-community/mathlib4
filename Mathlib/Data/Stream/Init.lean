@@ -17,7 +17,7 @@ import Mathlib.Data.Nat.Basic
 
 @[expose] public section
 
-open Nat Function Option
+open Nat Function
 
 namespace Stream'
 

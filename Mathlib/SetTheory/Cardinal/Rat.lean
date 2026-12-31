@@ -21,6 +21,6 @@ public section
 
 assert_not_exists Module Field
 
-open Cardinal
+open scoped Cardinal
 
 theorem Cardinal.mkRat : #ℚ = ℵ₀ := mk_eq_aleph0 ℚ

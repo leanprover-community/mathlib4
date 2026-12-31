@@ -201,7 +201,7 @@ theorem adjoin_rank_le_of_isAlgebraic_right (L : IntermediateField F K)
 
 end Tower
 
-open Set CompleteLattice
+open Set
 
 /-- Adjoining a single element is compact in the lattice of intermediate fields. -/
 theorem adjoin_simple_isCompactElement (x : E) : IsCompactElement F⟮x⟯ := by
@@ -294,8 +294,6 @@ section AdjoinIntermediateFieldLattice
 variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E] {α : E} {S : Set E}
 
 section AdjoinRank
-
-open Module Module
 
 variable {K : IntermediateField F E}
 

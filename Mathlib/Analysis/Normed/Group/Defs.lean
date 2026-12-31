@@ -49,10 +49,9 @@ normed group
 
 public section
 
-variable {α E G : Type*}
+variable {E : Type*}
 
-open Filter Bornology
-open ENNReal Filter NNReal
+open scoped ENNReal NNReal
 
 /-- Auxiliary class, endowing a type `E` with a function `norm : E → ℝ` with notation `‖x‖`. This
 class is designed to be extended in more interesting classes specifying the properties of the norm.

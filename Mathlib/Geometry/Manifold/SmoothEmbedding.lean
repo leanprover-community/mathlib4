@@ -73,7 +73,7 @@ structure IsSmoothEmbedding (f : M → N) where
 
 namespace IsSmoothEmbedding
 
-variable {f g : M → N}
+variable {f : M → N}
 
 protected lemma id [IsManifold I n M] : IsSmoothEmbedding I I n (@id M) := ⟨.id, .id⟩
 

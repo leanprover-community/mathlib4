@@ -18,7 +18,7 @@ nontrivial `cobounded` filter, a closed absorbent set has nonempty interior.
 public section
 
 open Set Filter Bornology
-open scoped Pointwise Topology
+open scoped Pointwise
 
 variable {G₀ E : Type*} [GroupWithZero G₀] [Bornology G₀] [TopologicalSpace E]
   [MulAction G₀ E] [ContinuousConstSMul G₀ E]

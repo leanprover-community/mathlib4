@@ -22,7 +22,7 @@ public import Mathlib.RingTheory.Adjoin.Polynomial.Transcendental
 
 namespace Polynomial.Bivariate
 
-open Polynomial Bivariate Algebra Transcendental
+open Bivariate Algebra
 
 variable {R A : Type*} [CommRing R]
 

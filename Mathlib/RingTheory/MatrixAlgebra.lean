@@ -225,7 +225,6 @@ theorem matrixEquivTensor_apply_symm (a : A) (M : Matrix n n R) :
   rfl
 
 namespace Matrix
-open scoped Kronecker
 
 variable (m) (S B)
 variable [CommSemiring S] [Algebra R S] [Algebra S A] [IsScalarTower R S A]

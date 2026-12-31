@@ -34,8 +34,6 @@ inclusions into `X` are bundled together and functorial in the index category.
 
 namespace CategoryTheory
 
-open Limits
-
 universe v u
 
 variable {C : Type u} [Category.{v} C]

@@ -39,7 +39,7 @@ Together, these two results prove the Galois correspondence.
 
 @[expose] public section
 
-open scoped Polynomial IntermediateField
+open scoped Polynomial
 
 open Module AlgEquiv IntermediateField
 
@@ -64,14 +64,12 @@ theorem isGalois_iff : IsGalois F E ↔ Algebra.IsSeparable F E ∧ Normal F E :
 attribute [instance 100] IsGalois.to_isSeparable IsGalois.to_normal
 
 -- see Note [lower instance priority]
-variable (F E)
+variable (F)
 
 namespace IsGalois
 
 instance self : IsGalois F F :=
   ⟨⟩
-
-variable {E}
 
 theorem integral [IsGalois F E] (x : E) : IsIntegral F x :=
   to_normal.isIntegral x
@@ -429,9 +427,6 @@ in the Galois correspondence and its related results. -/
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-open IntermediateField
-
-open scoped Pointwise
 -- #count_heartbeats in
 lemma IntermediateField.restrictNormalHom_ker (E : IntermediateField K L) [Normal K E] :
     (restrictNormalHom E).ker = E.fixingSubgroup := by
@@ -599,8 +594,7 @@ end GaloisEquivalentDefinitions
 
 section normalClosure
 
-variable (k K F : Type*) [Field k] [Field K] [Field F] [Algebra k K] [Algebra k F] [Algebra K F]
-  [IsScalarTower k K F]
+variable (k K F : Type*) [Field k] [Field K] [Field F] [Algebra k K] [Algebra k F]
 
 /-- Let `F / K / k` be a tower of field extensions. If `K` is separable over `k` and `F` is normal
 over `k`, then the normal closure of `K` over `k` in `F` is Galois over `k`. -/
@@ -805,7 +799,7 @@ instance IsQuadraticExtension.isCyclic : IsCyclic Gal(K/F) := by
   have := finrank_eq_two F K ▸ AlgEquiv.card_le
   rw [← Nat.card_eq_fintype_card] at this
   interval_cases h : Nat.card Gal(K/F)
-  · simp_all
+  · simp_all [Nat.card_pos.ne']
   · exact @isCyclic_of_subsingleton _ _ (Finite.card_le_one_iff_subsingleton.mp h.le)
   · exact isCyclic_of_prime_card h
 

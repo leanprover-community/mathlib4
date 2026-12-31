@@ -47,7 +47,7 @@ variable {α β γ : Type*}
 
 noncomputable section
 
-open Function Rat Set
+open Rat Set
 
 open scoped Pointwise
 
@@ -102,7 +102,6 @@ theorem cutMap_self (a : α) : cutMap α a = Iio a ∩ range (Rat.cast : ℚ →
 end DivisionRing
 
 variable (β) [IsStrictOrderedRing α] [Field β] [LinearOrder β] [IsStrictOrderedRing β]
-  {a : α} {b : β} {q : ℚ}
 
 theorem cutMap_coe (q : ℚ) : cutMap β (q : α) = Rat.cast '' {r : ℚ | (r : β) < q} := by
   simp_rw [cutMap, Rat.cast_lt]
@@ -298,8 +297,6 @@ theorem inducedOrderRingIso_symm : (inducedOrderRingIso β γ).symm = inducedOrd
 @[simp]
 theorem inducedOrderRingIso_self : inducedOrderRingIso β β = OrderRingIso.refl β :=
   OrderRingIso.ext inducedMap_self
-
-open OrderRingIso
 
 /-- There is a unique ordered ring homomorphism from an archimedean linear ordered field to a
 conditionally complete linear ordered field. -/

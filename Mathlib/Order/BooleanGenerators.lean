@@ -35,8 +35,6 @@ A set of _Boolean generators_ in a compactly generated complete lattice is a sub
 
 namespace IsCompactlyGenerated
 
-open CompleteLattice
-
 variable {α : Type*} [CompleteLattice α]
 
 /--

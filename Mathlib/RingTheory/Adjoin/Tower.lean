@@ -24,7 +24,7 @@ open scoped Pointwise
 
 universe u v w u₁
 
-variable (R : Type u) (S : Type v) (A : Type w) (B : Type u₁)
+variable (A : Type w) (B : Type u₁)
 
 namespace Algebra
 

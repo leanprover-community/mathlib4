@@ -37,7 +37,8 @@ suppress_compilation
 
 noncomputable section
 
-open Finset ContinuousMultilinearMap Fin Function
+open ContinuousMultilinearMap Fin Function
+open scoped Finset
 
 /-!
 ### Type variables
