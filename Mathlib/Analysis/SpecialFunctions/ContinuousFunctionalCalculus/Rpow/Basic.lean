@@ -603,7 +603,6 @@ end prod
 
 section pi
 
-variable [IsSemitopologicalRing A] [T2Space A]
 variable {ι : Type*} {C : ι → Type*} [∀ i, PartialOrder (C i)] [∀ i, Ring (C i)]
   [∀ i, StarRing (C i)] [∀ i, TopologicalSpace (C i)] [∀ i, StarOrderedRing (C i)]
   [StarOrderedRing (∀ i, C i)]

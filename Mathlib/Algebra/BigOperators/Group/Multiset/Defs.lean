@@ -33,7 +33,7 @@ namespace Multiset
 
 section CommMonoid
 
-variable [CommMonoid M] [CommMonoid N] {s : Multiset M} {a : M} {m : Multiset ι} {f g : ι → M}
+variable [CommMonoid M] [CommMonoid N] {s : Multiset M} {m : Multiset ι}
 
 /-- Product of a multiset given a commutative monoid structure on `M`.
   `prod {a, b, c} = a * b * c` -/

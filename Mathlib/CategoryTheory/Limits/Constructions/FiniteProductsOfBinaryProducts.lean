@@ -31,7 +31,6 @@ open CategoryTheory.Category CategoryTheory.Limits
 
 namespace CategoryTheory
 
-variable {J : Type v} [SmallCategory J]
 variable {C : Type u} [Category.{v} C]
 variable {D : Type u'} [Category.{v'} D]
 

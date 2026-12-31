@@ -101,7 +101,7 @@ lemma mk' (h₁ : P ≤ isCardinalPresentable C κ)
       IsCardinalFiltered.of_equivalence κ (equivSmallModel.{w} J),
       by rwa [← P.colimitsOfShape_congr (equivSmallModel.{w} J)]⟩
 
-variable (h : P.IsCardinalFilteredGenerator κ) (X : C)
+variable (h : P.IsCardinalFilteredGenerator κ)
 
 include h in
 lemma of_le_isoClosure {P' : ObjectProperty C} (h₁ : P ≤ P'.isoClosure)

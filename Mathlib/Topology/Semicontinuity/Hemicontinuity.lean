@@ -24,7 +24,7 @@ public section
 open Set Filter Topology
 
 variable {X Y : Type*} [TopologicalSpace X]
-variable {f g : X → Set Y} {s : Set X} {x : X}
+variable {f : X → Set Y} {s : Set X} {x : X}
 
 section facts
 

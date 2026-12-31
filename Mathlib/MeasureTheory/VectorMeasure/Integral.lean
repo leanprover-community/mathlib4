@@ -128,8 +128,8 @@ end cbmApplyMeasure
 
 namespace VectorMeasure
 
-variable (μ ν : VectorMeasure X F) (B : E →L[ℝ] F →L[ℝ] G) {C : E →L[ℝ] F →L[ℝ] G}
-  {f g : X → E} {φ : X → Y}
+variable (μ ν : VectorMeasure X F) (B : E →L[ℝ] F →L[ℝ] G)
+  {f : X → E} {φ : X → Y}
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp] lemma transpose_zero : (0 : VectorMeasure X F).transpose B = 0 := by
@@ -277,7 +277,7 @@ The resulting integral is `F`-valued.-/
 notation3 "∫ᵛ "(...)" in "s", "r:60:(scoped f => f)" ∂<•"μ:70 =>
   integral (VectorMeasure.restrict μ s) r (lsmul ℝ ℝ).flip
 
-variable {μ ν B}
+variable {μ B}
 
 lemma integral_eq_setToFun : ∫ᵛ x, f x ∂[B; μ] = setToFun μ.variation (μ.transpose B)
     (dominatedFinMeasAdditive_cbmApplyMeasure μ B) f := by rfl
@@ -813,7 +813,7 @@ theorem nnDist_integral_add_vectorMeasure_le_lintegral
 alias nndist_integral_add_vectorMeasure_le_lintegral :=
   nnDist_integral_add_vectorMeasure_le_lintegral
 
-variable {β : Type*} [MeasurableSpace β] {φ : X → β} {a : X}
+variable {β : Type*} [MeasurableSpace β] {φ : X → β}
 
 lemma variation_transpose_map_le :
     ((μ.map φ).transpose B).variation ≤ Measure.map φ (μ.transpose B).variation := by

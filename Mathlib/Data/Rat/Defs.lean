@@ -40,7 +40,6 @@ assert_not_exists MonoidWithZero Lattice PNat Nat.gcd_greatest
 open Function
 
 namespace Rat
-variable {q : ℚ}
 
 theorem pos (a : ℚ) : 0 < a.den := Nat.pos_of_ne_zero a.den_nz
 
@@ -128,8 +127,6 @@ lemma pow_eq_divInt (q : ℚ) (n : ℕ) : q ^ n = q.num ^ n /. q.den ^ n := by
 
 lemma div_def' (q r : ℚ) : q / r = (q.num * r.den) /. (q.den * r.num) := by
   rw [← divInt_div_divInt, num_divInt_den, num_divInt_den]
-
-variable (a b c : ℚ)
 
 @[simp] lemma divInt_one (n : ℤ) : n /. 1 = n := by simp [divInt, mkRat, normalize]
 

@@ -345,7 +345,7 @@ end Cons
 
 section Insert
 
-variable [DecidableEq α] {s t : Finset α} {a b : α} {f : α → β}
+variable [DecidableEq α] {s t : Finset α} {a b : α}
 
 /-- `insert a s` is the set `{a} ∪ s` containing `a` and the elements of `s`. -/
 instance : Insert α (Finset α) :=

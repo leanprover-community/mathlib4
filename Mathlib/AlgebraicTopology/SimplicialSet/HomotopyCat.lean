@@ -542,7 +542,7 @@ def mapHomotopyCategory {X Y : SSet.{u}} (f : X ⟶ Y) :
 
 namespace HomotopyCategory
 
-variable {X Y : SSet.{u}}
+variable {X : SSet.{u}}
 
 /-- Constructor for objects of the homotopy category of a simplicial set. -/
 @[implicit_reducible]

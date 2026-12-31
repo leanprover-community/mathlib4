@@ -481,7 +481,7 @@ end non_comm
 
 variable {A G V W U : Type*} [CommSemiring A] [Monoid G] [AddCommMonoid V] [AddCommMonoid W]
   [AddCommMonoid U] [Module A V] [Module A W] [Module A U] (ρ : Representation A G V)
-  (σ : Representation A G W) (τ : Representation A G U) (f : V →ₗ[A] W)
+  (σ : Representation A G W) (τ : Representation A G U)
 
 variable {ρ σ} in
 theorem Equiv.conj_apply_self (g : G) (φ : Equiv ρ σ) : φ.conj (ρ g) = σ g := by

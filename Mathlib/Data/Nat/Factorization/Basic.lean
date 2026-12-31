@@ -19,7 +19,7 @@ public section
 open Finset List Finsupp
 
 namespace Nat
-variable {a b m n p : ℕ}
+variable {b m n : ℕ}
 
 /-! ## Basic facts about factorization -/
 

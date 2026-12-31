@@ -25,7 +25,7 @@ field of fractions
 open LinearMap IsLocalization Ideal
 open scoped Pointwise WithZero
 
-variable {R : Type*} {M : Type*} [AddCommMonoid M]
+variable {R : Type*}
 
 namespace Ring
 
@@ -43,7 +43,7 @@ lemma ord_one : ord R 1 = 0 := by
 
 end Ring
 
-variable [CommRing R] [Module R M]
+variable [CommRing R]
 
 /--
 The map `R ⧸ I →ₗ[R] R ⧸ (a • I)` defined by multiplication by `a`

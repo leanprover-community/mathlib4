@@ -24,7 +24,7 @@ normed group
 
 @[expose] public section
 
-variable {𝓕 α ι E F G X : Type*}
+variable {𝓕 α ι E F X : Type*}
 
 open Function Metric
 open Filter NNReal
@@ -34,7 +34,7 @@ open scoped Uniformity Topology
 
 section SeminormedGroup
 
-variable [SeminormedGroup E] [SeminormedGroup F] [SeminormedGroup G] {s : Set E}
+variable [SeminormedGroup E] [SeminormedGroup F]
   {a a₁ a₂ b c d : E} {r r₁ r₂ : ℝ}
 
 @[to_additive]
@@ -358,8 +358,6 @@ theorem NormedGroup.uniformity_basis_dist :
     (𝓤 E).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : E × E | ‖p.fst⁻¹ * p.snd‖ < ε } := by
   convert Metric.uniformity_basis_dist (X := E)
   simp [dist_eq_norm_inv_mul]
-
-variable [FunLike 𝓕 E F]
 
 section NNNorm
 

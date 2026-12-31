@@ -33,7 +33,7 @@ assert_not_exists AddChar comap_norm_atTop DilationEquiv Finset.sup_mul_le_mul_s
   IsOfFinOrder Isometry.norm_map_of_map_one NNReal.isOpen_Ico_zero Rat.norm_cast_real
   RestrictScalars
 
-variable {α β : Type*}
+variable {α : Type*}
 
 open Filter
 open scoped Topology NNReal ENNReal

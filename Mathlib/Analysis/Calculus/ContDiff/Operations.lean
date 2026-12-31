@@ -44,9 +44,9 @@ open scoped Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type uE} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF}
-  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type uG} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
-  {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] {s t : Set E} {f : E → F}
-  {g : F → G} {x x₀ : E} {b : E × F → G} {m n : ℕ∞ω} {p : E → FormalMultilinearSeries 𝕜 E F}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {s : Set E} {f : E → F}
+  {x : E} {n : ℕ∞ω} {p : E → FormalMultilinearSeries 𝕜 E F}
 
 /-!
 ### Smoothness of functions `f : E → Π i, F' i`

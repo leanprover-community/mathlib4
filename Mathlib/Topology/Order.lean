@@ -224,7 +224,7 @@ end TopologicalSpace
 
 section Lattice
 
-variable {X : Type*} {t t₁ t₂ : TopologicalSpace X} {s : Set X}
+variable {X : Type*} {t₁ t₂ : TopologicalSpace X} {s : Set X}
 
 theorem IsOpen.mono (hs : IsOpen[t₂] s) (h : t₁ ≤ t₂) : IsOpen[t₁] s := h s hs
 

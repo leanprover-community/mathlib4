@@ -24,7 +24,7 @@ public import Mathlib.Algebra.Module.Submodule.Lattice
 
 assert_not_exists Field
 
-variable {R M M₂ V S : Type*}
+variable {R M M₂ S : Type*}
 
 namespace Submodule
 
@@ -36,7 +36,6 @@ section AddCommMonoid
 
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 variable {x : M} (p p' : Submodule R M)
-variable [AddCommMonoid M₂]
 
 section
 

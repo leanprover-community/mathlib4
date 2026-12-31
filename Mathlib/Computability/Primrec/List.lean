@@ -450,7 +450,7 @@ namespace PrimrecPred
 
 open List Primrec
 
-variable {α : Type*} {p : α → Prop} {L : List α}
+variable {α : Type*} {p : α → Prop}
 
 variable [Primcodable α]
 
@@ -488,7 +488,7 @@ namespace PrimrecRel
 
 open Primrec
 
-variable {α β : Type*} {R : α → β → Prop} {L : List α} {b : β}
+variable {α β : Type*} {R : α → β → Prop}
 
 variable [Primcodable α] [Primcodable β]
 

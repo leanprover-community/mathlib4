@@ -22,7 +22,7 @@ open MulOpposite
 open scoped Pointwise RightActions
 
 namespace Finset
-variable {G : Type*} [Group G] [DecidableEq G] {A B : Finset G} {s x y : G}
+variable {G : Type*} [Group G] [DecidableEq G] {A B : Finset G} {x : G}
 
 /-- Given finite subsets `A` and `B` of a group `G`, convolution of `A` and `B` is a map `G → ℕ`
 that maps `x ∈ G` to the number of distinct representations of `x` in the form `x = ab`, where

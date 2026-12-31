@@ -50,7 +50,6 @@ assert_not_exists IsOrderedMonoid Multiset Ring
 open Function
 
 variable {G G' : Type*} [Group G] [Group G']
-variable {A : Type*} [AddGroup A]
 
 namespace MonoidHom
 

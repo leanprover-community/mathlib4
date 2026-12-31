@@ -445,7 +445,7 @@ def integralCLM' : (α →₁ₛ[μ] E) →L[𝕜] E :=
 def integralCLM : (α →₁ₛ[μ] E) →L[ℝ] E :=
   integralCLM' α E ℝ μ
 
-variable {α E μ 𝕜}
+variable {α E μ}
 
 local notation "Integral" => integralCLM α E μ
 

@@ -43,7 +43,7 @@ open MulOpposite MulAction
 open scoped Pointwise RightActions
 
 namespace Finset
-variable {G : Type*} [Group G] [DecidableEq G] {K : ℝ} {A B S : Finset G} {a b c d x y : G}
+variable {G : Type*} [Group G] [DecidableEq G] {K : ℝ} {A B S : Finset G} {a b x : G}
 
 /-! ### Doubling exactly `1` -/
 
@@ -500,8 +500,6 @@ theorem doubling_lt_golden_ratio (hK₁ : 1 < K) (hKφ : K < φ)
       using! this
 
 /-! ### Doubling less than `2-ε` -/
-
-variable (ε : ℝ)
 
 /-- Given a constant `K ∈ ℝ` (usually `0 < K ≤ 1`) and a finite subset `S ⊆ G`,
 `expansion K S : Finset G → ℝ` measures the extent to which `S` extends the argument, compared

@@ -1007,7 +1007,7 @@ lemma LieModuleEquiv.ofTop_apply (x : (⊤ : LieSubmodule R L M)) :
   rw [LieModuleHom.range_eq_top]
   exact e.surjective
 
-variable [LieAlgebra R L] [LieModule R L M]
+variable [LieAlgebra R L]
 
 /--
 The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.

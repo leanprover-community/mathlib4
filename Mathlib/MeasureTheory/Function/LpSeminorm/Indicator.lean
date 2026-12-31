@@ -20,8 +20,8 @@ open MeasureTheory
 
 open scoped ENNReal
 
-variable {α ε ε' E F : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
-  [NormedAddCommGroup E] [NormedAddCommGroup F] [ENorm ε] [ENorm ε']
+variable {α E F : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
+  [NormedAddCommGroup E] [NormedAddCommGroup F]
 
 namespace MeasureTheory
 
@@ -32,7 +32,7 @@ variable {f : α → F}
 section Indicator
 
 variable {ε : Type*} [TopologicalSpace ε] [ESeminormedAddMonoid ε]
-  {c : ε} {hf : AEStronglyMeasurable f μ} {s : Set α}
+  {c : ε} {s : Set α}
   {ε' : Type*} [TopologicalSpace ε'] [ContinuousENorm ε']
 
 lemma eLpNorm_indicator_eq_eLpNorm_restrict {f : α → ε} {s : Set α} (hs : NullMeasurableSet s μ) :

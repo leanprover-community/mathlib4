@@ -24,7 +24,7 @@ product variants) are in the file `Mathlib/Topology/Algebra/InfiniteSum/Defs.lea
 
 open Set Filter Function
 
-variable {α β γ : Type*}
+variable {β γ : Type*}
 
 /-- A filter on the set of finite subsets of a type `β`. (Used for defining infinite topological
 sums and products, as limits along the given filter of partial sums / products over finsets.) -/

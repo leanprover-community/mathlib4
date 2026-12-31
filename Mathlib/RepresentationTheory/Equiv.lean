@@ -23,8 +23,8 @@ all the `Iso`s in `Rep` using the equivs in this file.
 
 open scoped MonoidAlgebra
 
-variable {k G V W : Type*} [Semiring k] [Monoid G] [AddCommMonoid V] [Module k V] [AddCommMonoid W]
-  [Module k W] (H : Type*) [Subsingleton H] [MulOneClass H] [MulAction G H]
+variable {k G V W : Type*} [Semiring k] [Monoid G] [AddCommMonoid V] [AddCommMonoid W]
+  (H : Type*) [Subsingleton H] [MulOneClass H] [MulAction G H]
 
 namespace Representation
 

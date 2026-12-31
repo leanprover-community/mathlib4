@@ -21,7 +21,7 @@ namespace Polynomial
 
 universe u v y
 
-variable {R : Type u} {S : Type v} {a : R} {m n : ℕ}
+variable {R : Type u} {S : Type v}
 
 section IntegralNormalization
 

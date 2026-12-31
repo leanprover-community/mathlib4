@@ -34,7 +34,7 @@ variable {α : Type*} {β : Type*} {γ : Type*}
 
 namespace ENNReal
 
-variable {a b : ℝ≥0∞} {r : ℝ≥0} {x : ℝ≥0∞} {ε : ℝ≥0∞}
+variable {a : ℝ≥0∞} {r : ℝ≥0}
 
 section tsum
 

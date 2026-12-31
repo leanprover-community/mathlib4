@@ -50,7 +50,7 @@ open Filter TopologicalSpace Function Set
 
 open ENNReal Topology
 
-variable {α β X ι : Type*} [Countable ι]
+variable {α β X : Type*}
 
 namespace MeasureTheory
 

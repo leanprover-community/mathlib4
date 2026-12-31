@@ -121,7 +121,7 @@ end RingHom
 namespace Ideal
 open Function RingHom
 
-variable {R : Type u} {S : Type v} {F : Type w} [Ring R] [Semiring S]
+variable {R : Type u} {S : Type v} [Ring R] [Semiring S]
 
 @[simp]
 theorem map_quotient_self (I : Ideal R) [I.IsTwoSided] : map (Quotient.mk I) I = ⊥ :=

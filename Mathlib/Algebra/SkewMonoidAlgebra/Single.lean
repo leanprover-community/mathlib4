@@ -20,8 +20,6 @@ noncomputable section
 
 namespace SkewMonoidAlgebra
 
-variable {k G H : Type*}
-
 section erase
 
 variable {M α : Type*} [AddCommMonoid M] (a a' : α) (b : M) (f : SkewMonoidAlgebra M α)

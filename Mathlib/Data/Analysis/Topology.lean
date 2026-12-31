@@ -55,8 +55,6 @@ namespace Ctop
 
 section
 
-variable (F : Ctop X σ)
-
 instance : CoeFun (Ctop X σ) fun _ ↦ σ → Set X :=
   ⟨Ctop.f⟩
 

@@ -722,7 +722,7 @@ theorem Quaternion.equivTuple_apply (R : Type*) [Zero R] [One R] [Neg R] (x : �
 
 namespace Quaternion
 
-variable {S T R : Type*} [CommRing R] (r x y : R) (a b : ℍ[R])
+variable {S R : Type*} [CommRing R] (r x y : R) (a b : ℍ[R])
 
 /-- Coercion `R → ℍ[R]`. -/
 @[deprecated "use the automatic coercion `↑` instead" (since := "2026-11-24")]
@@ -1098,7 +1098,7 @@ end LinearOrderedCommRing
 
 section Field
 
-variable [Field R] (a b : ℍ[R])
+variable [Field R]
 
 instance instNNRatCast : NNRatCast ℍ[R] where nnratCast q := (q : R)
 instance instRatCast : RatCast ℍ[R] where ratCast q := (q : R)

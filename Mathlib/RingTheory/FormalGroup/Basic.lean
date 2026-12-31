@@ -37,7 +37,7 @@ of the formal group law `F(X,Y)`.
 
 @[expose] public section
 
-variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] {σ τ : Type*}
+variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] {σ : Type*}
 
 noncomputable section
 

@@ -535,7 +535,7 @@ lemma eulerChar_orderDual [BoundedOrder α] : eulerChar 𝕜 αᵒᵈ = eulerCha
 end OrderDual
 
 section InversionTop
-variable [Ring 𝕜] [PartialOrder α] [OrderTop α] [LocallyFiniteOrder α] [DecidableEq α] {a b : α}
+variable [Ring 𝕜] [PartialOrder α] [OrderTop α] [LocallyFiniteOrder α] [DecidableEq α]
 
 /-- A general form of Möbius inversion. Based on lemma 2.1.2 of Incidence Algebras by Spiegel and
 O'Donnell. -/

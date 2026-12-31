@@ -45,11 +45,11 @@ open Function Set Filter
 
 namespace BoxIntegral
 
-variable {ι M : Type*}
+variable {ι : Type*}
 
 namespace Box
 
-variable {I : Box ι} {i : ι} {x : ℝ} {y : ι → ℝ}
+variable {I : Box ι} {i : ι} {x : ℝ}
 
 open scoped Classical in
 /-- Given a box `I` and `x ∈ (I.lower i, I.upper i)`, the hyperplane `{y : ι → ℝ | y i = x}` splits

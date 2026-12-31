@@ -52,7 +52,7 @@ name_power_vars X₀, X₁ over R
 section CommSemiring
 
 -- TODO: generalize to `CommSemiring R`.
-variable [CommSemiring A] [CommRing R] [Algebra A R] [CommSemiring S] [Algebra A S]
+variable [CommSemiring A] [CommRing R] [Algebra A R]
 
 /-- A power series `f : R⟦X⟧` is exponential if `f(X + Y) = f(X)*f(Y)` and `f(0) = 1`. -/
 structure IsExponential (f : R⟦X⟧) : Prop where

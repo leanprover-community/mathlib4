@@ -40,7 +40,7 @@ namespace CategoryTheory
 open Category Limits
 
 variable {C : Type u₁} [Category.{v₁} C]
-variable {X Y Z : C} (f : Y ⟶ X)
+variable {X Y Z : C}
 
 /--
 For an object `X` of a category `C`, a `Sieve X` is a predicate on morphisms to `X` which is closed
@@ -59,7 +59,7 @@ instance : CoeFun (Sieve X) fun _ => Presieve X :=
 
 initialize_simps_projections Sieve (arrows → apply)
 
-variable {S R : Sieve X}
+variable {S : Sieve X}
 
 attribute [simp] downward_closed
 

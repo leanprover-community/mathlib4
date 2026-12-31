@@ -38,7 +38,7 @@ variable [PartialOrder R] [IsStrictOrderedRing R]
 
 section AddCommMonoid
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [SetLike F M]
-  [AddSubmonoidClass F M] [SMulMemClass F R M] {f g : M → N}
+  [AddSubmonoidClass F M] [SMulMemClass F R M] {f : M → N}
 
 /--
 Any semimodule over an ordered semiring is a convex space.
@@ -214,7 +214,7 @@ end AddCommMonoid
 section AddCommGroup
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [ConvexSpace R M] [IsModuleConvexSpace R M] [ConvexSpace R N] [IsModuleConvexSpace R N]
-  {x y : M} {s t : Set M} {f g : M → N}
+  {x y : M} {s t : Set M}
 
 @[fun_prop]
 lemma isAffineMap_neg : IsAffineMap R fun x : N ↦ -x := .linearMap (-.id)

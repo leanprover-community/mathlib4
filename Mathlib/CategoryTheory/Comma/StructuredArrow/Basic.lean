@@ -561,7 +561,7 @@ end StructuredArrow
 
 namespace CostructuredArrow
 
-variable {T T' T'' : D} {Y Y' Y'' : C} {S S' : C ⥤ D}
+variable {T : D} {S : C ⥤ D}
 
 @[simp]
 theorem eqToHom_left {X Y : CostructuredArrow S T} (h : X = Y) :

@@ -159,7 +159,7 @@ end
 
 section
 
-variable (F) {D : Type*} [Category* D] [Preadditive D] (H : C ⥤ D) [H.Additive]
+variable {D : Type*} [Category* D] [Preadditive D] (H : C ⥤ D) [H.Additive]
   [∀ (i : α), HasBinaryBiproduct (((H.mapHomologicalComplex c).obj K).X i)
     (((H.mapHomologicalComplex c).obj K).X i)]
   [((H.mapHomologicalComplex c).obj K).HasPathObject]

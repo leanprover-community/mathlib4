@@ -32,7 +32,7 @@ namespace Polynomial
 
 universe u v w z
 
-variable {R : Type u} {S : Type v} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v} {a : R}
 
 section Semiring
 

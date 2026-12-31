@@ -23,7 +23,7 @@ universe u v w x y
 
 namespace Filter
 
-variable {α β γ δ : Type*} {ι : Sort*} {F : Filter α} {G : Filter β}
+variable {α β γ δ : Type*} {ι : Sort*}
 
 /-! ## Push-forwards, pull-backs, and the monad structure -/
 

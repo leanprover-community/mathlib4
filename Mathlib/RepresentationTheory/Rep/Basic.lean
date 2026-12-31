@@ -448,7 +448,7 @@ instance {H : Type u'} {V : Type w} [Group H] [AddCommGroup V] [Module k V]
     (ρ : Representation k H V) (f : G →* H) [Representation.IsTrivial (ρ.comp f)] :
     Representation.IsTrivial ((Rep.of ρ).ρ.comp f) := ‹_›
 
-variable {A B C : Rep.{w} k G}
+variable {A B : Rep.{w} k G}
 
 instance hasForgetToModuleCat :
     HasForget₂ (Rep.{w} k G) (ModuleCat.{w} k) where
@@ -760,7 +760,7 @@ end monoidal
 section MonoidalClosed
 open scoped MonoidalCategory
 
-variable {G : Type v} [Group G] (A B C : Rep.{w} k G)
+variable {G : Type v} [Group G] (A : Rep.{w} k G)
 
 /-- Given a `k`-linear `G`-representation `(A, ρ₁)`, this is the 'internal Hom' functor sending
 `(B, ρ₂)` to the representation `Homₖ(A, B)` that maps `g : G` and `f : A →ₗ[k] B` to
@@ -798,8 +798,6 @@ def tensorHomEquiv (A B C : Rep.{u} k G) : (A ⊗ B ⟶ C) ≃ (B ⟶ (Rep.ihom 
     simpa using LinearMap.ext_iff.1 (hom_comm_apply f g y) (A.ρ g x)⟩
   left_inv _ := Rep.Hom.ext <| Representation.IntertwiningMap.ext <|
     TensorProduct.ext' fun _ _ => rfl
-
-variable {A B C}
 
 noncomputable instance : MonoidalClosed (Rep k G) where
   closed A :=
@@ -933,12 +931,11 @@ lemma free_ext (f g : free k G α ⟶ A)
     (h : ∀ i : α, f.hom (single i (.single 1 1)) = g.hom (single i (.single 1 1))) : f = g :=
   (freeLiftLEquiv k G α A).injective (funext_iff.2 h)
 
-variable {A}
 section
 
 open scoped MonoidalCategory
 
-variable (A B : Rep.{u} k G) (α : Type u) [DecidableEq α]
+variable (A B : Rep.{u} k G) (α : Type u)
 
 open TensorProduct in
 /-- Given representations `A, B` and a type `α`, this is the natural representation isomorphism
@@ -953,7 +950,7 @@ abbrev finsuppTensorRight : A ⊗ B.finsupp α ≅ (A ⊗ B).finsupp α :=
 
 section
 
-variable (k G α : Type u) [DecidableEq α] [CommRing k] [Monoid G]
+variable (k G α : Type u) [CommRing k] [Monoid G]
 
 /-- The natural isomorphism sending `single g r₁ ⊗ single a r₂ ↦ single a (single g r₁r₂)`. -/
 abbrev leftRegularTensorTrivialIsoFree : leftRegular k G ⊗ trivial k G k[α] ≅ free k G α :=

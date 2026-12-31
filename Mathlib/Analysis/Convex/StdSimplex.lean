@@ -167,7 +167,7 @@ theorem convexHull_rangle_single_eq_stdSimplex [DecidableEq ι] :
   convert! convexHull_basis_eq_stdSimplex R ι
   aesop
 
-variable {ι R}
+variable {R}
 
 lemma Convexity.ConvexSpace.AffineMap.convex_range {X : Type*}
     [ConvexSpace R X] {E : Type*} [AddCommGroup E] [Module R E]

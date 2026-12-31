@@ -418,8 +418,6 @@ end Reproducing
 
 section Generating
 
-variable [AddCommMonoid M] [Module R M]
-
 theorem IsReproducing.span_eq_top {R : Type*} {M : Type*} [Ring R] [PartialOrder R]
     [AddCommGroup M] [Module R M] {C : ConvexCone R M} (h : C.IsReproducing) :
     Submodule.span R (C : Set M) = ⊤ := by

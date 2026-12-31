@@ -46,7 +46,7 @@ abbrev AlgebraicCycle (X : Scheme.{u}) (R : Type*) [Zero R] :=
 namespace AlgebraicCycle
 section map
 
-variable (f : X ⟶ Y) [Semiring R] (c : AlgebraicCycle X R) (x : X) (z : Y)
+variable (f : X ⟶ Y) [Semiring R]
 /--
 Implementation detail for `AlgebraicCycle.map`: function used to define the coefficient of the
 pushforward of a cycle `c` at a point `z = f x`.

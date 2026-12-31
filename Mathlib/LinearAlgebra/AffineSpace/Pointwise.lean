@@ -85,7 +85,7 @@ theorem map_pointwise_vadd (f : P₁ →ᵃ[k] P₂) (v : V₁) (s : AffineSubsp
   exact f.map_vadd _ _
 
 section SMul
-variable [DistribSMul M V] [SMulCommClass M k V] {a : M} {s : AffineSubspace k V}
+variable [DistribSMul M V] [SMulCommClass M k V] {s : AffineSubspace k V}
   {p : V}
 
 /--

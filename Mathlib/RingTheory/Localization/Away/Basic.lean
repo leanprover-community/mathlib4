@@ -35,7 +35,7 @@ commutative ring, field of fractions
 
 section CommSemiring
 
-variable {R : Type*} [CommSemiring R] (M : Submonoid R) {S : Type*} [CommSemiring S]
+variable {R : Type*} [CommSemiring R] {S : Type*} [CommSemiring S]
 variable [Algebra R S] {P : Type*} [CommSemiring P]
 
 namespace IsLocalization
@@ -337,8 +337,6 @@ end Away
 
 end Away
 
-variable [IsLocalization M S]
-
 section AtUnits
 
 variable (R) (S)
@@ -475,8 +473,6 @@ end IsLocalization
 namespace Localization
 
 open IsLocalization
-
-variable {M}
 
 /-- Given a map `f : R →+* S` and an element `r : R`, such that `f r` is invertible,
   we may construct a map `Rᵣ →+* S`. -/

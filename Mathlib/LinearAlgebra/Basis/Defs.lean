@@ -64,7 +64,7 @@ universe u
 open Function Set Submodule Finsupp
 
 variable {ι : Type*} {ι' : Type*} {R : Type*}
-variable {M : Type*} {M' M'' : Type*}
+variable {M : Type*} {M' : Type*}
 
 namespace Module
 

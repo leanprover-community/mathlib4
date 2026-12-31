@@ -1139,7 +1139,7 @@ def OrthonormalBasis.fromOrthogonalSpanSingleton (n : ℕ) [Fact (finrank 𝕜 E
 section LinearIsometry
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
-variable {S : Submodule 𝕜 V} {L : S →ₗᵢ[𝕜] V}
+variable {S : Submodule 𝕜 V}
 
 /--
 Let `S` be a subspace of a finite-dimensional complex inner product space `V`.  A linear

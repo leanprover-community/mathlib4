@@ -21,7 +21,7 @@ open Set
 
 namespace Convexity
 variable {R X Y : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X]
-  [ConvexSpace R Y] {C s t : Set X} {x y : X}
+  [ConvexSpace R Y] {C s t : Set X} {x : X}
 
 variable (R) in
 /-- The convex hull of a set `s` is the minimal convex set that includes `s`. -/

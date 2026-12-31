@@ -353,7 +353,7 @@ end deriv
 
 namespace Real
 
-variable {x y : ℝ}
+variable {x : ℝ}
 
 /-- `(x, y) ↦ x ^ y` is strictly differentiable at `p : ℝ × ℝ` such that `0 < p.fst`. -/
 theorem hasStrictFDerivAt_rpow_of_pos (p : ℝ × ℝ) (hp : 0 < p.1) :
@@ -451,8 +451,6 @@ theorem hasStrictDerivAt_const_rpow_of_neg {a x : ℝ} (ha : a < 0) :
 end Real
 
 namespace Real
-
-variable {x y : ℝ}
 
 theorem hasDerivAt_rpow_const {x p : ℝ} (h : x ≠ 0 ∨ 1 ≤ p) :
     HasDerivAt (fun x => x ^ p) (p * x ^ (p - 1)) x := by
@@ -679,7 +677,7 @@ end fderiv
 
 section deriv
 
-variable {f g : ℝ → ℝ} {f' g' x y p : ℝ} {s : Set ℝ}
+variable {f g : ℝ → ℝ} {f' g' x p : ℝ} {s : Set ℝ}
 
 theorem HasDerivWithinAt.rpow (hf : HasDerivWithinAt f f' s x) (hg : HasDerivWithinAt g g' s x)
     (h : 0 < f x) : HasDerivWithinAt (fun x => f x ^ g x)

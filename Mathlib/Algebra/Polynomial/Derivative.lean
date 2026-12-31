@@ -33,7 +33,7 @@ namespace Polynomial
 
 universe u v w y z
 
-variable {R : Type u} {S : Type v} {T : Type w} {ι : Type y} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v} {ι : Type y} {a : R} {n : ℕ}
 
 section Derivative
 

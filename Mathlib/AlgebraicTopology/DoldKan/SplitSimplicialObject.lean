@@ -300,7 +300,7 @@ end Splitting
 
 namespace Split
 
-variable {C : Type*} [Category* C] [Preadditive C] [HasFiniteCoproducts C]
+variable {C : Type*} [Category* C] [Preadditive C]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

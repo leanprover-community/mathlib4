@@ -361,7 +361,7 @@ section Fintype
 instance {R : Type*} [Fintype R] [CommRing R] : Fintype (TruncatedWittVector p n R) :=
   Pi.instFintype
 
-variable (p n R)
+variable (p n)
 
 theorem card {R : Type*} [Fintype R] [CommRing R] :
     Fintype.card (TruncatedWittVector p n R) = Fintype.card R ^ n := by

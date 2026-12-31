@@ -72,7 +72,7 @@ noncomputable section
 
 namespace DiscreteConvolution
 
-variable {M S E E' F F' R : Type*}
+variable {M S E E' F R : Type*}
 
 /-! ### Multiplication Fiber -/
 

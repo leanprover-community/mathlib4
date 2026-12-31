@@ -1089,7 +1089,7 @@ theorem coe_prodAssoc_symm [Module R E₂] [Module R E₃] :
 def ofTop {R : Type*} [Ring R] [Module R E] (p : Submodule R E) (hp : p = ⊤) : p ≃ₗᵢ[R] E :=
   { p.subtypeₗᵢ with toLinearEquiv := LinearEquiv.ofTop p hp }
 
-variable {R E E₂ E₃} {R' : Type*} [Ring R']
+variable {E} {R' : Type*} [Ring R']
 variable [Module R' E] (p q : Submodule R' E)
 
 /-- `LinearEquiv.ofEq` as a `LinearIsometryEquiv`. -/

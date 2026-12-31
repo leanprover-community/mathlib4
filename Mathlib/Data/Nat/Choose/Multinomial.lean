@@ -345,7 +345,7 @@ theorem sum_pow_of_commute (x : α → R) (s : Finset α)
 end Semiring
 
 section CommSemiring
-variable [CommSemiring R] {f : α → R} {s : Finset α}
+variable [CommSemiring R] {s : Finset α}
 
 lemma sum_pow_eq_sum_piAntidiag (s : Finset α) (f : α → R) (n : ℕ) :
     (∑ i ∈ s, f i) ^ n = ∑ k ∈ piAntidiag s n, multinomial s k * ∏ i ∈ s, f i ^ k i := by

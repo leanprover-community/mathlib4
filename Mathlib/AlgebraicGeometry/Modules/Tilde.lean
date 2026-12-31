@@ -474,7 +474,7 @@ lemma isIso_fromTildeΓ_of_presentation (M : (Spec R).Modules) (P : M.Presentati
 
 section IsLocalizing
 
-variable (M : (Spec R).Modules) (f : R) {S : CommRingCat.{u}} (φ : R ⟶ S)
+variable (M : (Spec R).Modules) {S : CommRingCat.{u}} (φ : R ⟶ S)
 
 /-- A sheaf `M` of `R-modules` is localizing if for all `f` in `R`, the restriction map
 from `M(⊤)` to `M(D(f))` is localization with respect to `f`. -/

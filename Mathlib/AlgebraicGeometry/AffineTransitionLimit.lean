@@ -481,7 +481,7 @@ namespace ExistsHomHomCompEqCompAux
 
 noncomputable section
 
-variable {D t f c} [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+variable {D t f} [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
 variable (A : ExistsHomHomCompEqCompAux D t f)
 
 omit [LocallyOfFiniteType f] in

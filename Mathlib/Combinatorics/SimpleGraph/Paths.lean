@@ -759,7 +759,7 @@ abbrev Path (u v : V) := { p : G.Walk u v // p.IsPath }
 
 namespace Path
 
-variable {G G'}
+variable {G}
 
 @[simp]
 protected theorem isPath {u v : V} (p : G.Path u v) : (p : G.Walk u v).IsPath := p.property

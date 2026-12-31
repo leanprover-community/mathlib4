@@ -252,7 +252,7 @@ theorem attach_bind_coe (s : Multiset α) (f : α → Multiset β) :
     (s.attach.bind fun i => f i) = s.bind f :=
   congr(join $(attach_map_val' ..))
 
-variable {f s t}
+variable {f s}
 
 open scoped Function in -- required for scoped `on` notation
 @[simp] lemma nodup_bind :

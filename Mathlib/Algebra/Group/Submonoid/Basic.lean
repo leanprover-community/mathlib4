@@ -55,12 +55,10 @@ submonoid, submonoids
 assert_not_exists MonoidWithZero
 
 variable {M : Type*} {N : Type*}
-variable {A : Type*}
 
 section NonAssoc
 
 variable [MulOneClass M] {s : Set M}
-variable [AddZeroClass A] {t : Set A}
 
 namespace Submonoid
 

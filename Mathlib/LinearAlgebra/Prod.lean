@@ -42,7 +42,7 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 universe u v w x y z u' v' w' y'
 
 variable {R : Type u} {M : Type v} {M₂ : Type w}
-variable {M₃ : Type y} {M₄ : Type z} {ι : Type x}
+variable {M₃ : Type y} {M₄ : Type z}
 variable {M₅ M₆ : Type*}
 
 section Prod
@@ -54,7 +54,6 @@ variable [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMon
 variable [AddCommMonoid M₅] [AddCommMonoid M₆]
 variable [Module R M] [Module R M₂] [Module R M₃] [Module R M₄]
 variable [Module R M₅] [Module R M₆]
-variable (f : M →ₗ[R] M₂)
 
 section
 
@@ -413,7 +412,7 @@ def prodMapRingHom : (M →ₗ[R] M) × (M₂ →ₗ[R] M₂) →+* M × M₂ �
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
 
-variable {R M M₂ M₃ M₄}
+variable {R}
 
 section map_mul
 
@@ -452,8 +451,8 @@ namespace LinearMap
 
 open Submodule
 
-variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMonoid M₄]
-  [Module R M] [Module R M₂] [Module R M₃] [Module R M₄]
+variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
+  [Module R M] [Module R M₂] [Module R M₃]
 
 theorem range_coprod (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) : range (f.coprod g) = range f ⊔ range g :=
   Submodule.ext fun x => by simp [mem_sup]

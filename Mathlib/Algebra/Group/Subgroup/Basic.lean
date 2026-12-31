@@ -70,7 +70,7 @@ end SubgroupClass
 
 namespace Subgroup
 
-variable (H K : Subgroup G)
+variable (H : Subgroup G)
 
 @[to_additive]
 protected theorem div_mem_comm_iff {a b : G} : a / b ∈ H ↔ b / a ∈ H :=
@@ -438,8 +438,6 @@ instance characteristic_of_characteristic_of_characteristic [H.Characteristic]
   have := congr(map H.subtype $(characteristic_iff_map_eq.1 hK (MulAut.characteristic H φ)))
   simpa [Subgroup.map_map, MulAut.characteristic]
 
-variable (H)
-
 section Normalizer
 
 @[to_additive]
@@ -469,8 +467,6 @@ theorem normalizer_le_normalizer_closure (s : Set G) : normalizer s ≤ normaliz
   intro g hg
   rw [mem_normalizer_iff_conj_image_eq] at hg
   rw [mem_normalizer_iff_map_conj_eq, map_closure, MonoidHom.coe_ofClass, hg]
-
-variable {H}
 
 @[to_additive]
 theorem normalizer_eq_top_iff : normalizer (H : Set G) = ⊤ ↔ H.Normal :=
@@ -881,7 +877,7 @@ end MonoidHom
 
 namespace Subgroup
 
-variable {N : Type*} [Group N] (H : Subgroup G)
+variable {N : Type*} [Group N]
 
 @[to_additive]
 theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function.Surjective f) :
@@ -894,7 +890,7 @@ end Subgroup
 
 namespace Subgroup
 
-variable {N : Type*} [Group N] (f : G →* N)
+variable {N : Type*} [Group N]
 
 /-- The preimage of the normalizer is equal to the normalizer of the preimage of a surjective
   function. -/

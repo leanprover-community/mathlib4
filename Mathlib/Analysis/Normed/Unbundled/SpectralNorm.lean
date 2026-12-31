@@ -400,8 +400,6 @@ theorem spectralNorm.eq_of_normalClosure {E : IntermediateField K L} {x : L} (g 
       spectralNorm K L x :=
   h_map ▸ spectralNorm.eq_of_normalClosure' E g
 
-variable (y : L)
-
 open Real
 
 /-- `spectralNorm K L (0 : L) = 0`. -/

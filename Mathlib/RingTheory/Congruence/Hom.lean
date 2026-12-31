@@ -47,7 +47,7 @@ namespace RingCon
 
 section
 
-variable [NonAssocSemiring M] [NonAssocSemiring N] [NonAssocSemiring P] {c d : RingCon M}
+variable [NonAssocSemiring M] [NonAssocSemiring N] [NonAssocSemiring P] {c : RingCon M}
 
 /-- The kernel of a ring homomorphism as a ring congruence relation. -/
 def ker (f : M →+* N) : RingCon M := comap ⊥ f
@@ -147,8 +147,6 @@ def correspondence {c : RingCon M} : Set.Ici c ≃o RingCon c.Quotient where
       mapGen_apply_apply_of_surjective c.mk' (c.ker_mk'_eq.trans_le t.property) c.mk'_surjective]
 
 variable (c : RingCon M)
-
-variable (x y : M)
 
 variable (f : M →+* P)
 
@@ -445,7 +443,7 @@ section
 variable {R : Type*} [CommSemiring R]
   [Semiring M] [Algebra R M] [Semiring N] [Algebra R N] [Semiring P] [Algebra R P]
 
-variable {c d : RingCon M} {f : M →ₐ[R] P}
+variable {c : RingCon M} {f : M →ₐ[R] P}
 
 set_option backward.isDefEq.respectTransparency.types false in
 variable (R) in

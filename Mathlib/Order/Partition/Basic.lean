@@ -58,7 +58,7 @@ proved separately.
 -/
 
 @[expose] public section
-variable {α : Type*} {s t x y z : α} {S : Set α}
+variable {α : Type*} {s t x y z : α}
 
 open Set
 
@@ -269,7 +269,7 @@ lemma mem_inf_iff {α : Type*} [Order.Frame α] {s a : α} {P Q : Partition s} :
 
 end Order
 
-variable {S : Set (Set α)} {u s t : Set α} {a b c : α} {P Q : Partition u}
+variable {S : Set (Set α)} {u s t : Set α} {P Q : Partition u}
 
 section Set
 

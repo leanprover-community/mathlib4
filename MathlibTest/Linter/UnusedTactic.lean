@@ -34,7 +34,7 @@ example : True := by
 
 -- `;` is unseen by the linter
 example : True ∧ True := by
-  constructor; all_goals trivial;
+  constructor; all_goals trivial
 
 set_option linter.unusedTactic true
 /--

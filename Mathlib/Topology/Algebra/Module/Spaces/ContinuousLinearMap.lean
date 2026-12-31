@@ -197,7 +197,7 @@ theorem isUniformEmbedding_postcomp [UniformSpace F] [IsUniformAddGroup F]
     IsUniformEmbedding (f.comp : (E →SL[σ] F) → (E →SL[ρ] G)) :=
   UniformConvergenceCLM.isUniformEmbedding_postcomp _ f hf _
 
-variable [TopologicalSpace F] [TopologicalSpace G] (𝔖 : Set (Set E)) (𝔗 : Set (Set F))
+variable [TopologicalSpace F] [TopologicalSpace G]
 
 theorem isInducing_postcomp [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]
     (f : F →SL[τ] G) (hf : IsInducing f) :
@@ -483,7 +483,7 @@ section Prod
 
 variable {𝕜 E F G : Type*} (S : Type*) [NormedField 𝕜] [Semiring S]
   [AddCommGroup E] [Module 𝕜 E]
-  [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E]
+  [TopologicalSpace E] [IsTopologicalAddGroup E]
   [AddCommGroup F] [Module 𝕜 F]
   [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousConstSMul 𝕜 F]
   [AddCommGroup G] [Module 𝕜 G]

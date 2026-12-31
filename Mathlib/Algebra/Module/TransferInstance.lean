@@ -23,7 +23,6 @@ universe u v
 variable {R α β : Type*} [Semiring R]
 
 namespace Equiv
-variable (e : α ≃ β)
 
 variable (R : Type*) [Zero R] in
 /-- Transfer `NoZeroSMulDivisors` across an `Equiv` -/

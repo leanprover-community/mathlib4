@@ -62,9 +62,7 @@ open Filter
 
 open scoped Nat Topology
 
-variable {p q : ℕ}
-
-variable {a : Multiset ℂ} {b : Multiset ℂ} {n m : ℕ} {j k : ℂ}
+variable {a : Multiset ℂ} {b : Multiset ℂ} {n m : ℕ} {j : ℂ}
 
 /-- The coefficients of the regularized hypergeometric series. -/
 def regularizedHGFunCoeff (a : Multiset ℂ) (b : Multiset ℂ) (n : ℕ) : ℂ :=

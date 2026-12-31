@@ -476,7 +476,7 @@ end FunSpace
 section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-  {f : ℝ → E → E} {α : ℝ → E} {s : Set ℝ} {u : Set E} {t₀ tmin tmax : ℝ}
+  {f : ℝ → E → E} {α : ℝ → E} {u : Set E} {t₀ tmin tmax : ℝ}
 
 -- TODO: generalise to open sets and `Ici` and `Iic`
 /-- If the time-dependent vector field `f` and the curve `α` are continuous, then `f t (α t)` is the
@@ -596,7 +596,7 @@ namespace IsPicardLindelof
 section
 
 variable {E : Type*} [NormedAddCommGroup E]
-  {f : ℝ → E → E} {tmin tmax : ℝ} {t₀ : Icc tmin tmax} {x₀ x : E} {a r L K : ℝ≥0}
+  {f : ℝ → E → E} {tmin tmax : ℝ} {t₀ : Icc tmin tmax} {x₀ : E} {a r L K : ℝ≥0}
 
 lemma continuousOn_uncurry (hf : IsPicardLindelof f t₀ x₀ a r L K) :
     ContinuousOn (uncurry f) ((Icc tmin tmax) ×ˢ (closedBall x₀ a)) :=
