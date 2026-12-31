@@ -224,6 +224,12 @@ lemma isWeaklyRegular_map_algebraMap_iff [CommRing R] [CommRing S]
   (AddEquiv.refl M).isWeaklyRegular_congr <| List.forall₂_map_left_iff.mpr <|
     List.forall₂_same.mpr fun r _ => algebraMap_smul S r
 
+lemma isRegular_map_algebraMap_iff {R : Type*} (S M : Type*) [CommRing R] [CommRing S] [Algebra R S]
+    [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] (rs : List R) :
+    IsRegular M (rs.map (algebraMap R S)) ↔ IsRegular M rs :=
+  (AddEquiv.refl M).isRegular_congr <| List.forall₂_map_left_iff.mpr <|
+    List.forall₂_same.mpr fun r _ ↦ algebraMap_smul S r
+
 variable [CommRing R] [AddCommGroup M] [AddCommGroup M₂] [AddCommGroup M₃]
     [AddCommGroup M₄] [Module R M] [Module R M₂] [Module R M₃] [Module R M₄]
 
