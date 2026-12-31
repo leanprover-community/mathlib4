@@ -170,7 +170,7 @@ theorem affineIndependent_iff_linearIndependent_vsub (p : ι → P) (i1 : ι) :
       let f : ι → V := fun i => w i • (p i -ᵥ p i1)
       have hs2 : (∑ i ∈ (s.erase i1).subtype fun i => i ≠ i1, f i) = 0 := by
         rw [← hs]
-        convert Finset.sum_subtype_of_mem f fun x => Finset.ne_of_mem_erase
+        exact Finset.sum_subtype_of_mem f fun x => Finset.ne_of_mem_erase
       have h2 := h ((s.erase i1).subtype fun i => i ≠ i1) (fun x => w x) hs2
       simp_rw [Finset.mem_subtype] at h2
       have h2b : ∀ i ∈ s, i ≠ i1 → w i = 0 := fun i his hi =>
@@ -198,7 +198,7 @@ theorem affineIndependent_set_iff_linearIndependent_vsub {s : Set P} {p₁ : P} 
   · intro h
     let f : { x : s // x ≠ ⟨p₁, hp₁⟩ } → (fun p : P => (p -ᵥ p₁ : V)) '' (s \ {p₁}) := fun x =>
       ⟨((x : s) : P) -ᵥ p₁, ⟨x, ⟨⟨(x : s).property, fun hx => x.property (Subtype.ext hx)⟩, rfl⟩⟩⟩
-    convert!
+    exact
       h.comp f fun x1 x2 hx => Subtype.ext (Subtype.ext (vsub_left_cancel (Subtype.ext_iff.1 hx)))
 
 /-- A set of nonzero vectors is linearly independent if and only if,
@@ -565,7 +565,7 @@ theorem AffineIndepOn.of_comp {s : Set ι} {p : ι → P} (f : P →ᵃ[k] P₂)
 
 /-- The image of a family of points in affine space, under an injective affine transformation, is
 affine-independent. -/
-theorem AffineIndependent.map' {p : ι → P} (hai : AffineIndependent k p) (f : P →ᵃ[k] P₂)
+theorem AffineIndependent.map {p : ι → P} (hai : AffineIndependent k p) (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndependent k (f ∘ p) := by
   rcases isEmpty_or_nonempty ι with h | h
   · apply affineIndependent_of_subsingleton
@@ -576,21 +576,25 @@ theorem AffineIndependent.map' {p : ι → P} (hai : AffineIndependent k p) (f :
   have hf' : LinearMap.ker f.linear = ⊥ := by rwa [LinearMap.ker_eq_bot, f.linear_injective_iff]
   exact LinearIndependent.map' hai f.linear hf'
 
+@[deprecated (since := "2026-11-23")] alias AffineIndependent.map' := AffineIndependent.map
+
 /-- The image of a set of points in affine space, under an injective affine transformation, is
 affine-independent. -/
-theorem AffineIndepOn.map' {s : Set ι} {p : ι → P} (hai : AffineIndepOn k p s) (f : P →ᵃ[k] P₂)
+theorem AffineIndepOn.map {s : Set ι} {p : ι → P} (hai : AffineIndepOn k p s) (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndepOn k (f ∘ p) s :=
-  AffineIndependent.map' hai f hf
+  AffineIndependent.map hai f hf
+
+@[deprecated (since := "2026-11-23")] alias AffineIndepOn.map' := AffineIndepOn.map
 
 /-- Injective affine maps preserve affine independence. -/
 theorem AffineMap.affineIndependent_iff {p : ι → P} (f : P →ᵃ[k] P₂) (hf : Function.Injective f) :
     AffineIndependent k (f ∘ p) ↔ AffineIndependent k p :=
-  ⟨AffineIndependent.of_comp f, fun hai => AffineIndependent.map' hai f hf⟩
+  ⟨AffineIndependent.of_comp f, fun hai => AffineIndependent.map hai f hf⟩
 
 /-- Injective affine maps preserve affine independence. -/
 theorem AffineMap.affineIndepOn_iff {s : Set ι} {p : ι → P} (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndepOn k (f ∘ p) s ↔ AffineIndepOn k p s :=
-  ⟨AffineIndepOn.of_comp f, fun hai ↦ AffineIndepOn.map' hai f hf⟩
+  ⟨AffineIndepOn.of_comp f, fun hai ↦ AffineIndepOn.map hai f hf⟩
 
 /-- Affine equivalences preserve affine independence of families of points. -/
 theorem AffineEquiv.affineIndependent_iff {p : ι → P} (e : P ≃ᵃ[k] P₂) :

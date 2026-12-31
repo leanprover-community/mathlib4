@@ -258,8 +258,6 @@ noncomputable def tensorQuotMapSMulEquivTensorQuot (I : Ideal R) :
 
 end TensorProduct
 
-open TensorProduct
-
 namespace TensorProduct.AlgebraTensorModule
 
 variable {R : Type*} (A B : Type*) [CommRing R] [CommRing A] [Algebra R A]

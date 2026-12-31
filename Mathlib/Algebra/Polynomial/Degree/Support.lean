@@ -19,7 +19,7 @@ public import Mathlib.Algebra.Polynomial.Degree.Operations
 
 public section
 
-open AddMonoidAlgebra Finsupp Finset Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 

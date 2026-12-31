@@ -36,8 +36,6 @@ assert_not_exists Module
 
 noncomputable section
 
-open Finset Function
-
 variable {α M N R S : Type*}
 
 namespace Finsupp

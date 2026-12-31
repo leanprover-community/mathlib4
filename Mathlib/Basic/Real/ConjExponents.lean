@@ -44,7 +44,7 @@ open scoped ENNReal NNReal
 
 namespace Real
 
-/-- Real numbers `p q r : ℝ` are said to be a **Hölder triple** if `p` and `q` are positive
+/-- Real numbers `p q r : ℝ` are said to be a *Hölder triple* if `p` and `q` are positive
 and `p⁻¹ + q⁻¹ = r⁻¹`. -/
 @[mk_iff]
 structure HolderTriple (p q r : ℝ) : Prop where
@@ -52,7 +52,7 @@ structure HolderTriple (p q r : ℝ) : Prop where
   left_pos : 0 < p
   right_pos : 0 < q
 
-/-- Real numbers `p q : ℝ` are **Hölder conjugate** if they are positive and satisfy the
+/-- Real numbers `p q : ℝ` are *Hölder conjugate* if they are positive and satisfy the
 equality `p⁻¹ + q⁻¹ = 1`. This is an abbreviation for `Real.HolderTriple p q 1`. This condition
 shows up in many theorems in analysis, notably related to `L^p` norms.
 
@@ -214,7 +214,7 @@ end Real
 
 namespace NNReal
 
-/-- Nonnegative real numbers `p q r : ℝ≥0` are said to be a **Hölder triple** if `p` and `q` are
+/-- Nonnegative real numbers `p q r : ℝ≥0` are said to be a *Hölder triple* if `p` and `q` are
 positive and `p⁻¹ + q⁻¹ = r⁻¹`. -/
 @[mk_iff]
 structure HolderTriple (p q r : ℝ≥0) : Prop where
@@ -222,7 +222,7 @@ structure HolderTriple (p q r : ℝ≥0) : Prop where
   left_pos : 0 < p
   right_pos : 0 < q
 
-/-- Nonnegative real numbers `p q : ℝ≥0` are **Hölder conjugate** if they are positive and satisfy
+/-- Nonnegative real numbers `p q : ℝ≥0` are *Hölder conjugate* if they are positive and satisfy
 the equality `p⁻¹ + q⁻¹ = 1`. This is an abbreviation for `NNReal.HolderTriple p q 1`. This
 condition shows up in many theorems in analysis, notably related to `L^p` norms.
 

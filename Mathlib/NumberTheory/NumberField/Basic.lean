@@ -29,7 +29,7 @@ but are independent of that choice.
 ## References
 
 * {cite "marcus1977number"}[D. Marcus, _Number Fields_]
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
@@ -46,7 +46,7 @@ class NumberField (K : Type*) [Field K] : Prop where
   [to_charZero : CharZero K]
   [to_finiteDimensional : FiniteDimensional ℚ K]
 
-open Function Module
+open Module
 
 open scoped nonZeroDivisors
 
@@ -487,6 +487,6 @@ namespace AdjoinRoot
 is a number field. -/
 instance {f : Polynomial ℚ} [hf : Fact (Irreducible f)] : NumberField (AdjoinRoot f) where
   to_charZero := charZero_of_injective_algebraMap (algebraMap ℚ _).injective
-  to_finiteDimensional := by convert (AdjoinRoot.powerBasis hf.out.ne_zero).finite
+  to_finiteDimensional := (AdjoinRoot.powerBasis hf.out.ne_zero).finite
 
 end AdjoinRoot

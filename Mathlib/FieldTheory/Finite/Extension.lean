@@ -142,7 +142,7 @@ theorem exists_forall_apply_eq_pow (l : Type*) [Field l] [Algebra k l] [Finite l
     ∃ i, ∀ x, g x = x ^ Nat.card k ^ i := by
   let n := Module.finrank k l
   have : NeZero n := NeZero.of_pos Module.finrank_pos
-  obtain ⟨i, _, hi⟩ := Extension.exists_frob_pow_eq k p n <|
+  obtain ⟨i, -, hi⟩ := Extension.exists_frob_pow_eq k p n <|
     (algEquivExtension k p n l rfl).symm.trans (g.trans (algEquivExtension k p n l rfl))
   refine ⟨i, fun x ↦ ?_⟩
   simpa using (AlgEquiv.congr_arg (f := (algEquivExtension k p n l rfl).symm) <|
@@ -214,7 +214,7 @@ theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime {f : k[X]} :
     · exact hai.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X.mpr (advd.trans hfdvd)
     · exact hai.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X.mp dvd_rfl
 
-/-- **Rabin's irreducibility test**: a polynomial `f` of degree `n` over a finite field of
+/-- *Rabin's irreducibility test*: a polynomial `f` of degree `n` over a finite field of
 cardinality `q` is irreducible if and only if `n > 0`, `f` divides `X ^ q ^ n - X`, and
 `f` is coprime to `X ^ q ^ (n / p) - X` for every prime `p` dividing `n`. -/
 theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime' {f : k[X]} :

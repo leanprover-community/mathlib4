@@ -95,7 +95,7 @@ inductive XWithInfinity
   | fromCoset : X → XWithInfinity
   | infinity : XWithInfinity
 
-open XWithInfinity Equiv.Perm
+open XWithInfinity
 
 local notation "X'" => XWithInfinity f
 

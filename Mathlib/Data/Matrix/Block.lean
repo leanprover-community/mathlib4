@@ -29,8 +29,6 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 variable {l m n o p q : Type*} {m' n' p' : o → Type*}
 variable {R : Type*} {α : Type*} {β : Type*}
 
-open Matrix
-
 namespace Matrix
 
 theorem dotProduct_block [Fintype m] [Fintype n] [Mul α] [AddCommMonoid α] (v w : m ⊕ n → α) :

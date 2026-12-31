@@ -210,8 +210,6 @@ end Basis
 
 section Fintype
 
-open Fintype
-
 /-- A module over `R` with a finite basis is linearly equivalent to functions from its basis to `R`.
 -/
 def Basis.equivFun [Finite ι] (b : Basis ι R M) : M ≃ₗ[R] ι → R :=

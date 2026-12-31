@@ -37,7 +37,8 @@ suppress_compilation
 
 universe u v w
 
-open TensorProduct Equiv
+open Equiv
+open scoped TensorProduct
 
 variable (R : Type u) (ι : Type w) [CommSemiring R] (M : Type v)
   [AddCommMonoid M] [Module R M] (s : ι → M)

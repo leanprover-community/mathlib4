@@ -22,7 +22,7 @@ public section
 
 namespace Plausible
 
-open Random Gen
+open Gen
 
 section Shrinkers
 
@@ -36,8 +36,6 @@ meta instance PNat.shrinkable : Shrinkable PNat where
 end Shrinkers
 
 section Samplers
-
-open SampleableExt
 
 meta instance Rat.Arbitrary : Arbitrary Rat where
   arbitrary := do

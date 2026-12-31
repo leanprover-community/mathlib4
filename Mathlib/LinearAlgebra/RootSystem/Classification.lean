@@ -53,7 +53,7 @@ variable (P) in
 abbrev HasDynkinType : Prop :=
   ∃ t : DynkinType, Nonempty (P.Equiv <| t.rootSystem k)
 
-/-- **Classification of root systems.** A root pairing over a field of characteristic zero is a
+/-- *Classification of root systems.* A root pairing over a field of characteristic zero is a
 finite, reduced, irreducible, crystallographic root system if and only if it is equivalent to one of
 `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
 theorem hasDynkinType_iff :

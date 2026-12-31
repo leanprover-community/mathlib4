@@ -29,7 +29,8 @@ metric space, partition of unity, locally finite
 
 public section
 
-open ENNReal NNReal Filter Set TopologicalSpace Metric
+open Filter Set
+open scoped ENNReal NNReal
 
 open scoped Topology
 

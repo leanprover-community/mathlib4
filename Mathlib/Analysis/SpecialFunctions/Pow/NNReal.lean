@@ -27,7 +27,8 @@ We also prove basic properties of these functions.
 
 noncomputable section
 
-open Real NNReal ENNReal ComplexConjugate Finset Function Set
+open Real Finset Function
+open scoped NNReal ENNReal
 
 namespace NNReal
 variable {x : ℝ≥0} {w y z : ℝ}
@@ -1163,7 +1164,8 @@ end ENNReal
 /-! ## Positivity extension -/
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq
+open Lean Meta
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: exponentiation by a real number is nonnegative when
 the base is nonnegative and positive when the base is positive.
@@ -1229,7 +1231,7 @@ end Mathlib.Meta.Positivity
 
 namespace Mathlib.Meta.NormNum
 
-open Lean.Meta Qq
+open scoped Qq
 
 theorem IsNat.nnreal_rpow_eq_nnreal_pow {b : ℝ} {n : ℕ} (h : IsNat b n) (a : ℝ≥0) :
     a ^ b = a ^ n := by

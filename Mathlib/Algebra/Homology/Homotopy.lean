@@ -514,7 +514,7 @@ theorem mkInductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
     (mkInductiveAux₂ e zero comm_zero one comm_one succ i).2.1 ≫ (Q.xPrevIso h).hom =
       (P.xNextIso h).inv ≫ (mkInductiveAux₂ e zero comm_zero one comm_one succ j).1 := by
   subst j
-  rcases i with (_ | _ | i) <;> simp [mkInductiveAux₂]
+  rcases i with (- | - | i) <;> simp [mkInductiveAux₂]
 
 /--
 A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed chain complexes,
@@ -632,7 +632,7 @@ theorem mkCoinductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
     (P.xNextIso h).inv ≫ (mkCoinductiveAux₂ e zero comm_zero one comm_one succ i).2.1 =
       (mkCoinductiveAux₂ e zero comm_zero one comm_one succ j).1 ≫ (Q.xPrevIso h).hom := by
   subst j
-  rcases i with (_ | _ | i) <;> simp [mkCoinductiveAux₂]
+  rcases i with (- | - | i) <;> simp [mkCoinductiveAux₂]
 
 /--
 A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed cochain complexes,
@@ -840,8 +840,6 @@ lemma Functor.homotopyEquivalences_mapHomologicalComplex_map
 end CategoryTheory
 
 section
-
-open HomologicalComplex CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] {ι : Type _} {c : ComplexShape ι}
   [DecidableRel c.Rel] {K L : HomologicalComplex C c} {f g : K ⟶ L}

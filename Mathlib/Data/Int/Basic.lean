@@ -22,8 +22,6 @@ depending on Mathlib definitions.
 
 public section
 
-open Nat
-
 namespace Int
 variable {a b c m n : ℤ}
 

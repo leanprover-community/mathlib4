@@ -16,7 +16,8 @@ public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory ConcreteCategory
+open CategoryTheory Limits ConcreteCategory
+open scoped MonoidalCategory
 
 universe u
 

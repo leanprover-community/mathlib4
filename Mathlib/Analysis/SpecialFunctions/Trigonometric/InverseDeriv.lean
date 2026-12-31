@@ -16,7 +16,7 @@ Derivatives of `arcsin` and `arccos`.
 
 public section
 
-open scoped Topology Filter Real ContDiff
+open scoped Topology ContDiff
 open Set
 
 namespace Real

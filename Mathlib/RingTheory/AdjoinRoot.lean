@@ -851,7 +851,7 @@ section minpoly
 
 variable [CommRing R] [CommRing S] [Algebra R S] (x : S) (R)
 
-open Algebra Polynomial
+open Algebra
 
 /-- The surjective algebra morphism `R[X]/(minpoly R x) → R[x]`.
 If `R` is an integrally closed domain and `x` is integral, this is an isomorphism,
@@ -943,7 +943,7 @@ end Equiv
 -- `PowerBasis.quotientEquivQuotientMinpolyMap == PowerBasis.quotientEquivQuotientMinpolyMap`
 section
 
-open Ideal DoubleQuot Polynomial
+open DoubleQuot
 
 variable [CommRing R] (I : Ideal R) (f : R[X])
 
@@ -1118,7 +1118,7 @@ end AdjoinRoot
 
 namespace PowerBasis
 
-open AdjoinRoot AlgEquiv
+open AlgEquiv
 
 variable [CommRing R] [CommRing S] [Algebra R S]
 

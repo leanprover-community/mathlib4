@@ -20,7 +20,7 @@ We also show that a left adjoint commutes with a left Kan extension. Under the a
 
 ## References
 
-* {cite "riehl2017"}[Riehl, _Category theory in context_, Proposition 6.5.2]
+* {cite "riehl2017"}[E. Riehl, _Category Theory in Context_], Proposition 6.5.2
 
 ## TODO
 

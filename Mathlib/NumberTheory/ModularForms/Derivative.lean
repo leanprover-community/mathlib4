@@ -25,8 +25,8 @@ and (Ramanujan-)Serre derivative $`\partial_k := D - \frac{k}{12} E_2` of modula
   `SL(2, ℤ)` it maps a weight `k` level `Γ` modular form to a weight `k + 2` level `Γ` modular form.
 -/
 
-open UpperHalfPlane Real Complex
-open scoped Manifold MatrixGroups ModularForm Topology
+open UpperHalfPlane Complex
+open scoped Manifold MatrixGroups ModularForm Topology Real
 
 namespace Derivative
 
@@ -173,8 +173,6 @@ theorem serreDerivative_mdifferentiable {F : ℍ → ℂ} (k : ℂ) (hF : MDiff 
     (MDifferentiable.mul mdifferentiable_const (E2_mdifferentiable.mul hF) :
       MDiff (fun z ↦ (k * 12⁻¹) * (EisensteinSeries.E2 z * F z)))
   simp [Pi.mul_apply, mul_assoc, mul_left_comm, mul_comm]
-
-open ModularGroup
 
 /-- How `D` interacts with the slash action. -/
 lemma normalizedDerivOfComplex_slash {k : ℤ} {F : ℍ → ℂ} (hF : MDiff F)

@@ -230,8 +230,6 @@ end
 
 section Embedding
 
-open CauSeq
-
 variable {p : ℕ} [Fact p.Prime]
 
 theorem equiv_zero_of_val_eq_of_equiv_zero {f g : PadicSeq p}
@@ -299,8 +297,6 @@ end Embedding
 
 section Valuation
 
-open CauSeq
-
 variable {p : ℕ} [Fact p.Prime]
 
 /-! ### Valuation on `PadicSeq` -/
@@ -363,8 +359,6 @@ end
 namespace PadicSeq
 
 section Embedding
-
-open CauSeq
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -686,7 +680,7 @@ namespace Padic
 
 section Complete
 
-open PadicSeq Padic
+open PadicSeq
 
 variable {p : ℕ} [Fact p.Prime] (f : CauSeq _ (@padicNormE p _))
 
@@ -1035,7 +1029,7 @@ theorem padicNormE_lim_le {f : CauSeq ℚ_[p] norm} {a : ℝ} (ha : 0 < a) (hf :
     _ ≤ max ‖f.lim - f N‖ ‖f N‖ := nonarchimedean _ _
     _ ≤ a := max_le (le_of_lt (hN _ le_rfl)) (hf _)
 
-open Filter Set
+open Filter
 
 instance : CompleteSpace ℚ_[p] := by
   apply complete_of_cauchySeq_tendsto
@@ -1186,8 +1180,6 @@ theorem AddValuation.map_add (x y : ℚ_[p]) :
       · rw [ite_eq_right hx, ite_eq_right hy, ite_eq_right hxy, ← WithTop.coe_min,
           WithTop.coe_le_coe]
         exact le_valuation_add hxy
-
-open WithZero
 
 open scoped Classical in
 /-- The `p`-adic valuation on `ℚ_[p]`, as a `Valuation`, bundled `Padic.valuation`. -/

@@ -824,9 +824,8 @@ end Complete
 
 section Dense
 
-open scoped Multiplicative
-
-open LaurentSeries PowerSeries IsDedekindDomain.HeightOneSpectrum WithZero RatFunc
+open PowerSeries IsDedekindDomain.HeightOneSpectrum WithZero
+open scoped RatFunc
 
 theorem exists_Polynomial_intValuation_lt (F : K⟦X⟧) (η : ℤᵐ⁰ˣ) :
     ∃ P : K[X], (PowerSeries.idealX K).intValuation (F - P) < η := by
@@ -896,7 +895,6 @@ theorem coe_range_dense : DenseRange ((↑) : K⟮X⟯ → K⸨X⸩) := by
   rw [uniformity_eq_comap_neg_add_nhds_zero] at hV
   obtain ⟨T, hT₀, hT₁⟩ := hV
   obtain ⟨γ, hγ⟩ := Valued.mem_nhds_zero.mp hT₀
-  have := embedding γ.val
   obtain ⟨P, hP⟩ := exists_ratFunc_val_lt f
     <| γ.map (embedding (f := ((valued K).v : K⸨X⸩ →*₀ ℤᵐ⁰)))
   use P
@@ -1075,9 +1073,9 @@ def LaurentSeriesAlgEquiv : K⸨X⸩ ≃ₐ[K] RatFuncAdicCompl K where
     rw [← HahnSeries.C_mul_eq_smul (r := r) (x := x), map_mul, Algebra.smul_def]
     rfl
 
-open Filter WithZero
+open Filter
 
-open scoped WithZeroTopology Topology Multiplicative
+open scoped WithZeroTopology Topology
 
 theorem valuation_LaurentSeries_equal_extension :
     (LaurentSeriesPkg K).isDenseInducing.extend Valued.v = (Valued.v : K⸨X⸩ → ℤᵐ⁰) := by

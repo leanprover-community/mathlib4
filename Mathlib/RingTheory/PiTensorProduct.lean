@@ -19,7 +19,8 @@ In particular if we take `R` to be `ℤ`, then this collapses into the tensor pr
 
 @[expose] public section
 
-open TensorProduct Function
+open Function
+open scoped TensorProduct
 
 variable {ι R' R : Type*} {A : ι → Type*}
 

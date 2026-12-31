@@ -16,7 +16,7 @@ This file defines the environment extensions used in the `inclusion` tactic.
 
 public meta section
 
-open Lean Meta DiscrTreeExt
+open Lean DiscrTreeExt
 
 namespace Inclusion
 

@@ -30,7 +30,7 @@ namespace Mathlib.CodeAction
 
 public meta section
 
-open Lean Server Lsp Parser.Term
+open Lean Server Parser.Term
 
 /-- A code action to switch between explicit and implicit binders -/
 @[code_action_provider]

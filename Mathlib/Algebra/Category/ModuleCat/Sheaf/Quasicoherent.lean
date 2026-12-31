@@ -21,7 +21,7 @@ When these coproducts are finite, we say that the sheaf is of finite presentatio
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/01BD
+* {url}`https://stacks.math.columbia.edu/tag/01BD`
 -/
 
 @[expose] public section
@@ -341,12 +341,10 @@ lemma isQuasicoherent_pushforward_of_isLeftAdjoint (η : (pushforward φ).obj (u
   apply +allowSynthFailures isQuasicoherent_pushforward G φ η _
   intro X Y f
   let G' := Over.post (X := X) G ⋙ Over.map f
-  have : G'.IsContinuous (K.over X) (J.over Y) := Functor.isContinuous_comp _ _ _ (J.over _) _
   have : G'.IsCocontinuous (K.over X) (J.over Y) := isCocontinuous_comp _ _ _ (J.over _)
   let a : S.over X ⟶
       (G'.sheafPushforwardContinuous RingCat.{u} (K.over X) (J.over Y)).obj (R.over Y) :=
     ((Over.forget X).sheafPushforwardContinuous RingCat.{u} (K.over X) K).map φ
-  have : (pushforward.{u} a).IsLeftAdjoint := isLeftAdjoint_pushforward_of_isIso a
   infer_instance
 
 end map
@@ -354,8 +352,6 @@ end map
 end
 
 noncomputable section
-
-open CategoryTheory Limits
 
 variable {C : Type u₁} [Category.{v₁} C] [HasBinaryProducts C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}} [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat]

@@ -20,7 +20,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Nat Qq Lean Elab.Tactic Meta
+open Nat Lean
+open scoped Qq
 
 lemma asc_factorial_aux (n l m a b : ℕ) (h₁ : n.ascFactorial l = a)
     (h₂ : (n + l).ascFactorial m = b) : n.ascFactorial (l + m) = a * b := by

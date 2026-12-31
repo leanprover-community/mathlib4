@@ -24,8 +24,6 @@ function with finite support, module, linear algebra
 
 noncomputable section
 
-open LinearMap
-
 namespace Finsupp
 
 variable {α : Type*} {M : Type*} {R : Type*}

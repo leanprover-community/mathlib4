@@ -110,8 +110,6 @@ namespace Fintype
 
 section Choose
 
-open Fintype
-
 variable [Fintype α] (p : α → Prop) [DecidablePred p]
 
 /-- Given a fintype `α` and a predicate `p`, associate to a proof that there is a unique element of

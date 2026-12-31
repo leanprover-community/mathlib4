@@ -27,7 +27,7 @@ is the same as being a splitting field (`Normal.of_isSplittingField` and
 
 noncomputable section
 
-open Polynomial IsScalarTower
+open Polynomial
 
 variable (F K : Type*) [Field F] [Field K] [Algebra F K]
 

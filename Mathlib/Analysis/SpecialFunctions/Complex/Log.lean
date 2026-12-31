@@ -20,7 +20,7 @@ noncomputable section
 
 namespace Complex
 
-open Set Filter Bornology
+open Filter Bornology
 
 open scoped Real Topology ComplexConjugate
 

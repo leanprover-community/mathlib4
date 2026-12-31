@@ -259,7 +259,7 @@ theorem comp_left_eq_zero [IsIso f] : f ≫ g = 0 ↔ g = 0 := by
 
 end IsIso
 
-open ZeroObject
+open scoped ZeroObject
 
 variable [HasZeroObject C]
 

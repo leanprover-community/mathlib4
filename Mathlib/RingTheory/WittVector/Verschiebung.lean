@@ -12,8 +12,8 @@ public import Mathlib.RingTheory.WittVector.IsPoly
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section

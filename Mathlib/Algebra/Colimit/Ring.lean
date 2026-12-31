@@ -121,8 +121,6 @@ theorem induction_on [Nonempty ι] [IsDirectedOrder ι] {C : DirectLimit G f →
 
 variable (P : Type*) [CommRing P]
 
-open FreeCommRing
-
 variable (G f) in
 /-- The universal property of the direct limit: maps from the components to another ring
 that respect the directed system structure (i.e. make some diagram commute) give rise

@@ -20,8 +20,6 @@ among which the pasting lemmas
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂

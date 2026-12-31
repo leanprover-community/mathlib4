@@ -111,7 +111,8 @@ weak-star, weak dual
 
 noncomputable section
 
-open Filter Function Bornology Metric Set Topology Filter
+open Bornology Metric Set
+open scoped Topology
 
 variable {𝕜 M E : Type*}
 variable [NontriviallyNormedField 𝕜]
@@ -380,7 +381,6 @@ end WeakDual
 section RCLike
 
 open RCLike
-open scoped NNReal Topology
 
 namespace WeakDual
 

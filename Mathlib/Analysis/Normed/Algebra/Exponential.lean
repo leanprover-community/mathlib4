@@ -96,9 +96,9 @@ and move it back to the root namespace.
 
 namespace NormedSpace
 
-open Filter RCLike ContinuousMultilinearMap NormedField Asymptotics FormalMultilinearSeries
+open Filter FormalMultilinearSeries
 
-open scoped Nat Topology ENNReal Ring
+open scoped Nat ENNReal Ring
 
 section TopologicalAlgebra
 
@@ -123,7 +123,7 @@ If `𝔸` can't be equipped with a `ℚ`-algebra structure, we use the junk valu
 this approach is taken, see the module documentation for
 `Mathlib/Analysis/Normed/Algebra/Exponential.lean`.
 
-Note that when `𝔸 = Matrix n n 𝕂`, this is the **Matrix Exponential**; see
+Note that when `𝔸 = Matrix n n 𝕂`, this is the *Matrix Exponential*; see
 `Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean` for lemmas
 specific to that case. -/
 @[no_expose] noncomputable def exp (x : 𝔸) : 𝔸 :=

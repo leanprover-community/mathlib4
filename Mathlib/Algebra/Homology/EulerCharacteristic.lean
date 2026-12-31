@@ -91,8 +91,6 @@ instance eulerCharSignsDownNat : (down ℕ).EulerCharSigns where
 
 end ComplexShape
 
-open ComplexShape CategoryTheory
-
 variable {R : Type*} [Ring R] {ι : Type*}
 
 namespace GradedObject

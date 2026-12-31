@@ -19,7 +19,7 @@ Results specific to the additive circle over `ℝ`.
 
 noncomputable section
 
-open AddCommGroup Set Function AddSubgroup
+open AddSubgroup
 
 namespace AddCircle
 

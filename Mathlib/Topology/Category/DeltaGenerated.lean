@@ -23,14 +23,14 @@ for all `n : ℕ`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/Delta-generated+topological+space
+* {url}`https://ncatlab.org/nlab/show/Delta-generated+topological+space`
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 /-- The category of delta-generated topological spaces. -/
 abbrev DeltaGenerated := GeneratedByTopCat.{u} (fun n ↦ Fin n → ℝ)

@@ -25,7 +25,7 @@ This file specializes the theory of minpoly to the case of an algebra over a GCD
 
 @[expose] public section
 
-open Polynomial Set Function minpoly Module
+open Polynomial Set Module
 
 namespace minpoly
 
@@ -195,7 +195,7 @@ lemma _root_.IsIntegrallyClosed.minpoly_smul {r : R} (hr : r ≠ 0) {s : S} (hs 
 
 noncomputable section AdjoinRoot
 
-open Algebra Polynomial AdjoinRoot
+open Algebra AdjoinRoot
 
 variable {x : S}
 

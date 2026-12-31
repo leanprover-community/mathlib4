@@ -202,7 +202,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 
 @[simp] theorem supportedEquivFinsupp_symm_apply_coe (s : Set α) [DecidablePred (· ∈ s)]
     (f : s →₀ M) : (supportedEquivFinsupp (R := R) s).symm f = f.extendDomain := by
-  convert! restrictSupportEquiv_symm_apply_coe ..
+  exact restrictSupportEquiv_symm_apply_coe ..
 
 @[simp] theorem supportedEquivFinsupp_symm_single (s : Set α) (i : s) (a : M) :
     ((supportedEquivFinsupp (R := R) s).symm (single i a) : α →₀ M) = single ↑i a := by
@@ -246,7 +246,6 @@ theorem lmapDomain_disjoint_ker (f : α → α') {s : Set α}
   rintro l ⟨h₁, h₂⟩
   rw [SetLike.mem_coe, mem_ker, lmapDomain_apply, mapDomain] at h₂
   simp only [mem_bot]; ext x
-  have := Classical.decPred fun x => x ∈ s
   by_cases xs : x ∈ s
   · have : Finsupp.sum l (fun a => Finsupp.single (f a)) (f x) = 0 := by
       rw [h₂]

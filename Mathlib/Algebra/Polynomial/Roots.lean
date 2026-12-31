@@ -327,7 +327,7 @@ theorem roots_prod_X_sub_C (s : Finset R) : (s.prod fun a => X - C a).roots = s.
   apply (roots_prod (fun a => X - C a) s ?_).trans
   · simp_rw [roots_X_sub_C]
     rw [Multiset.bind_singleton, Multiset.map_id']
-  · refine prod_ne_zero_iff.mpr (fun a _ => X_sub_C_ne_zero a)
+  · exact prod_ne_zero_iff.mpr (fun a _ => X_sub_C_ne_zero a)
 
 @[simp]
 theorem roots_multiset_prod_X_sub_C (s : Multiset R) : (s.map fun a => X - C a).prod.roots = s := by
@@ -924,7 +924,7 @@ theorem Monic.irreducible_iff_degree_lt (p_monic : Monic p) (p_1 : p ≠ 1) :
     · rwa [degree_smul_of_smul_regular _ (IsSMulRegular.all _)]
     · rwa [degree_smul_of_smul_regular _ (IsSMulRegular.all _)]
     · rw [Units.smul_def, Polynomial.smul_eq_C_mul, (isUnit_C.mpr (Units.isUnit _)).mul_left_dvd]
-  · rintro h q _ deg_pos deg_le dvd
+  · rintro h q - deg_pos deg_le dvd
     exact deg_pos.ne' <| degree_eq_zero_of_isUnit (h q deg_le dvd)
 
 end CommRing

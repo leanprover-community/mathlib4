@@ -20,7 +20,7 @@ then `C ⥤ D` is also preadditive.
 
 namespace CategoryTheory
 
-open CategoryTheory.Limits Preadditive
+open Preadditive
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive D]
 

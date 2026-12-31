@@ -65,8 +65,7 @@ In general we only include the left version, the right one being accessible thro
 
 @[expose] public section
 
-open LinearMap (ker range)
-open Topology ContinuousLinearMap Function Submodule
+open Topology Function Submodule
 
 namespace Submodule
 
