@@ -99,9 +99,7 @@ lemma isCardinalPresentable_of_fullSubcategory
     (κ : Cardinal.{w}) [Fact κ.IsRegular] [HasCardinalFilteredColimits C κ]
     [P.IsClosedUnderCardinalFilteredColimits κ]
     (hX : IsCardinalPresentable X.obj κ := by infer_instance) :
-    IsCardinalPresentable X κ := by
-  let e : coyoneda.obj (op X) ≅ P.ι ⋙ coyoneda.obj (op X.obj) :=
-    NatIso.ofComponents (fun _ ↦ P.fullyFaithfulι.homEquiv.toIso)
-  exact Functor.isCardinalAccessible_of_natIso e.symm _
+    IsCardinalPresentable X κ :=
+  isCardinalPresentable_of_full_of_faithful P.ι κ _ hX
 
 end CategoryTheory.ObjectProperty

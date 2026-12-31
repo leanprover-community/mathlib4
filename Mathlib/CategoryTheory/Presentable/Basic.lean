@@ -252,16 +252,6 @@ lemma isCardinalPresentable_iff_isCardinalAccessible_shrinkCoyoneda_obj [Locally
     (shrinkCoyonedaObjCompUliftFunctorIso (op X))
   exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
 
-lemma isCardinalPresentable_of_full_of_faithful
-    [LocallySmall.{w} C] [LocallySmall.{w} D] (F : C ⥤ D) [F.Full] [F.Faithful]
-    (κ : Cardinal.{w}) [Fact κ.IsRegular] [F.IsCardinalAccessible κ]
-    (X : C) (hX : IsCardinalPresentable (F.obj X) κ := by infer_instance) :
-    IsCardinalPresentable X κ := by
-  rw [isCardinalPresentable_iff_isCardinalAccessible_shrinkCoyoneda_obj]
-  let e : shrinkCoyoneda.{w}.obj (op X) ≅ F ⋙ shrinkCoyoneda.obj (op (F.obj X)) :=
-    asIso (shrinkCoyonedaMap.{w} F (op X))
-  exact Functor.isCardinalAccessible_of_natIso e.symm κ
-
 instance (X : C) [LocallySmall.{w} C] :
     PreservesColimitsOfSize.{w, w} (coyoneda.obj (op (shrinkYoneda.{w}.obj X))) :=
   have e : coyoneda.obj (op (shrinkYoneda.{w}.obj X)) ≅
@@ -512,6 +502,15 @@ lemma isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj :
 instance [IsCardinalPresentable X κ] :
     (uliftCoyoneda.{t}.obj (op X)).IsCardinalAccessible κ :=
   (isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj.{t} X κ).1 inferInstance
+
+lemma isCardinalPresentable_of_full_of_faithful
+    (F : C ⥤ D) [F.Full] [F.Faithful]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [F.IsCardinalAccessible κ]
+    (X : C) (hX : IsCardinalPresentable (F.obj X) κ := by infer_instance) :
+    IsCardinalPresentable X κ := by
+  rw [isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj.{v₂}]
+  exact Functor.isCardinalAccessible_of_natIso
+    ((Functor.FullyFaithful.ofFullyFaithful F).homNatIso' X) κ
 
 end
 
