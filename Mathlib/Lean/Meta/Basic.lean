@@ -24,7 +24,7 @@ def Lean.Meta.preservingMCtx {α : Type} (x : MetaM α) : MetaM α := do
   let mctx ← getMCtx
   try x finally setMCtx mctx
 
-open Lean Meta
+open Lean
 
 /--
 This function is similar to `forallMetaTelescopeReducing`: Given `e` of the

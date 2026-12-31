@@ -28,7 +28,8 @@ We prove the following facts:
 
 assert_not_exists Norm
 
-open Metric Bornology Set Pointwise Convex
+open Metric Set
+open scoped Pointwise Convex
 
 variable {𝕜 E : Type*}
 

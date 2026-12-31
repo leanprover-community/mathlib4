@@ -47,8 +47,6 @@ namespace MvQPF
 
 open TypeVec
 
-open MvFunctor (LiftP LiftR)
-
 open MvFunctor
 
 variable {n : ℕ} {F : TypeVec.{u} (n + 1) → Type u} [q : MvQPF F]

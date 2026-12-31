@@ -27,7 +27,7 @@ public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits
 
 universe v u
 

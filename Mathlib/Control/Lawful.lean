@@ -35,7 +35,7 @@ end StateT
 
 namespace ExceptT
 
-variable {α ε : Type u} {m : Type u → Type v} (x : ExceptT ε m α)
+variable {α ε : Type u} {m : Type u → Type v}
 
 attribute [simp] run_bind
 

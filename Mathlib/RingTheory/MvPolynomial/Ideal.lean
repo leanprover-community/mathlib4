@@ -78,7 +78,7 @@ theorem span_X_image_isPrime [Nontrivial R] [NoZeroDivisors R] (s : Set σ) :
 
 section idealOfVars
 
-open Finset Finsupp
+open Finsupp
 
 variable (σ R) in
 /-- The ideal spanned by all variables. -/

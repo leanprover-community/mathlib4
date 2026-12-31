@@ -38,7 +38,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 ## References
 
 * {url}`https://ncatlab.org/nlab/show/adhesive+category`
-* {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
+* {cite "adhesive2004"}[S. Lack, P. Sobociński, _Adhesive categories_]
 -/
 
 @[expose] public section
@@ -91,7 +91,6 @@ theorem IsPushout.IsVanKampen.flip {H : IsPushout f g h i} (H' : H.IsVanKampen) 
   simpa only [IsPushout.flip_iff, IsPullback.flip_iff, and_comm] using
     H' g' f' i' h' αW αY αX αZ hg hf hi hh w.flip
 
-set_option backward.defeqAttrib.useBackward true in
 theorem IsPushout.isVanKampen_iff (H : IsPushout f g h i) :
     H.IsVanKampen ↔ IsVanKampenColimit (PushoutCocone.mk h i H.w) := by
   constructor

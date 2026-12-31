@@ -44,8 +44,6 @@ instance (priority := low) [SMul M' α] [IsCancelSMul M' α] : IsCancelSMul s α
 
 section MulOneClass
 
-variable [MulOneClass M']
-
 @[to_additive]
 instance (priority := low) [SMul M' β] [SMul α β] [SMulCommClass M' α β] : SMulCommClass s α β :=
   ⟨fun a _ _ => smul_comm (a : M') _ _⟩

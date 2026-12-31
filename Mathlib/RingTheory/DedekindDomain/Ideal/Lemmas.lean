@@ -52,7 +52,7 @@ After the deprecations have been removed, the shorter names can be restored:
 ## References
 
 * {cite "marcus1977number"}[D. Marcus, _Number Fields_]
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 * {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
@@ -74,8 +74,6 @@ variable [Algebra A K] [IsFractionRing A K]
 variable {A K}
 
 namespace FractionalIdeal
-
-open Ideal
 
 theorem exists_notMem_one_of_ne_bot [IsDedekindDomain A] {I : Ideal A} (hI0 : I ≠ ⊥)
     (hI1 : I ≠ ⊤) : ∃ x ∈ (I⁻¹ : FractionalIdeal A⁰ K), x ∉ (1 : FractionalIdeal A⁰ K) :=
@@ -949,7 +947,7 @@ end Ideal
 
 section PID
 
-open UniqueFactorizationMonoid Ideal
+open UniqueFactorizationMonoid
 
 variable {R}
 variable [IsDomain R] [IsPrincipalIdealRing R]
@@ -1139,7 +1137,6 @@ namespace IsDedekindDomain
 theorem primesOver_finite : (primesOver p B).Finite := by
   by_cases hpb : p = ⊥
   · rw [hpb] at hpm ⊢
-    have : IsDomain A := IsDomain.of_bot_isPrime A
     rw [primesOver_bot A B]
     exact Set.finite_singleton ⊥
   · rw [← coe_primesOverFinset hpb B]

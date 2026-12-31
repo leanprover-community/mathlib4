@@ -443,7 +443,6 @@ theorem InjOn.imageFactorization_injective (h : InjOn f s) :
 end injOn
 
 section graphOn
-variable {x : α × β}
 
 lemma graphOn_univ_inj {g : α → β} : univ.graphOn f = univ.graphOn g ↔ f = g := by simp
 
@@ -998,8 +997,6 @@ theorem invFunOn_apply_eq (h : a ∈ s) : f (invFunOn f s (f a)) = f a :=
   invFunOn_eq ⟨a, h, rfl⟩
 
 end Function
-
-open Function
 
 namespace Set
 

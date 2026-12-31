@@ -24,11 +24,9 @@ function with finite support, module, linear algebra
 
 noncomputable section
 
-open LinearMap
-
 namespace Finsupp
 
-variable {α : Type*} {M : Type*} {R : Type*}
+variable {M : Type*} {R : Type*}
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section Sum
@@ -65,7 +63,7 @@ end Sum
 
 section Sigma
 
-variable {η : Type*} [Fintype η] {ιs : η → Type*} [Zero α]
+variable {η : Type*} [Fintype η]
 variable (R)
 
 /-- On a `Fintype η`, `Finsupp.split` is a linear equivalence between

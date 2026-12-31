@@ -86,7 +86,7 @@ variable (R A) in
 end GroupLike
 end Semiring
 
-variable [CommSemiring R] [CommSemiring A] [Bialgebra R A] {a b : A}
+variable [CommSemiring R] [CommSemiring A] [Bialgebra R A]
 
 instance GroupLike.instCommMonoid : CommMonoid (GroupLike R A) :=
   val_injective.commMonoid val val_one val_mul val_pow

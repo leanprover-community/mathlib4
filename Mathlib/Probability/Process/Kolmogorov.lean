@@ -41,7 +41,7 @@ of pairs can be obtained from measurability of each `X t`.
 @[expose] public section
 
 open MeasureTheory
-open scoped ENNReal NNReal
+open scoped NNReal
 
 namespace ProbabilityTheory
 

@@ -29,7 +29,7 @@ variable {R : Type*} [CommRing R] (S : Submonoid R) {R' : Type*} [CommRing R'] [
 variable {M M' : Type*} [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
   (f : M →ₗ[R] M') [IsLocalizedModule S f] [Module R' M'] [IsScalarTower R R' M']
 
-open IsLocalRing LinearMap Submodule
+open IsLocalRing Submodule
 
 namespace Module.associatedPrimes
 

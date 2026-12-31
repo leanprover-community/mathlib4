@@ -25,10 +25,6 @@ In a `Fintype`, all `Set`s are automatically `Finset`s, and there are only finit
 
 assert_not_exists Monoid
 
-open Function
-
-open Nat
-
 universe u v
 
 variable {α β : Type*}
@@ -300,7 +296,7 @@ end Fintype
 theorem mem_image_univ_iff_mem_range {α β : Type*} [Fintype α] [DecidableEq β] {f : α → β}
     {b : β} : b ∈ univ.image f ↔ b ∈ Set.range f := by simp
 
-open Batteries.ExtendedBinder Lean Meta
+open Lean Meta
 
 /-- `finset% t` elaborates `t` as a `Finset`.
 If `t` is a `Set`, then inserts `Set.toFinset`.

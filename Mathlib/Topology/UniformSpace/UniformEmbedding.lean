@@ -16,8 +16,8 @@ Extension of uniform continuous functions.
 
 @[expose] public section
 
-open Filter Function Set Uniformity Topology
-open scoped SetRel
+open Filter Function Set Topology
+open scoped Uniformity
 
 section
 

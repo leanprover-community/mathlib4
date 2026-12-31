@@ -33,8 +33,6 @@ We study the exterior powers of a module `M` over a commutative ring `R`.
 
 @[expose] public section
 
-open scoped TensorProduct
-
 universe u
 
 variable (R : Type u) [CommRing R] (n : ℕ) {M N N' : Type*}

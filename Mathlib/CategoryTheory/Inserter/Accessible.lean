@@ -565,7 +565,6 @@ lemma ξ_map_eq (S : ISeg κ Λ E j) (i i' i'' : Λ)
   simp [ξ, this, ξObjIso, eqToIso, trunc]
 
 section
-open Opposite
 
 variable (S : ISeg κ Λ E j)
 
@@ -783,7 +782,7 @@ def Seg (E : Inserter F G) : Type _ := (PartialChainUpTo.functor κ Λ E).sectio
 
 namespace Seg
 
-variable {κ Λ} {E : Inserter F G} {j : Λ}
+variable {κ Λ} {E : Inserter F G}
 
 section
 

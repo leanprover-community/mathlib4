@@ -199,7 +199,7 @@ end CanonicallyOrderedAddCommMonoid
 section Nat
 variable [DecidableEq ι]
 
-open Pointwise
+open scoped Pointwise
 
 lemma piAntidiag_univ_fin_eq_antidiagonalTuple (n k : ℕ) :
     piAntidiag univ n = Nat.antidiagonalTuple k n := by

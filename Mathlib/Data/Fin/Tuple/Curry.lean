@@ -31,7 +31,7 @@ universe u v w w'
 
 namespace Function.FromTypes
 
-open Matrix (vecCons vecHead vecTail vecEmpty)
+open Matrix (vecCons)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /--

@@ -43,7 +43,7 @@ open scoped ENNReal Uniformity Topology Pointwise
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {ι : Type*}
+variable {α : Type u} {β : Type v}
 
 section UniformSpace
 variable [UniformSpace α] [Preorder α] [CompactIccSpace α]
@@ -66,7 +66,7 @@ namespace Metric
 
 section Bounded
 
-variable {x : α} {s t : Set α} {r : ℝ}
+variable {x : α} {s : Set α} {r : ℝ}
 variable [PseudoMetricSpace α]
 
 /-- Closed balls are bounded -/
@@ -416,23 +416,26 @@ noncomputable def diam (s : Set α) : ℝ :=
   ENNReal.toReal (ediam s)
 
 /-- The diameter of a set is always nonnegative -/
+@[grind! .]
 theorem diam_nonneg : 0 ≤ diam s :=
   ENNReal.toReal_nonneg
 
 theorem diam_subsingleton (hs : s.Subsingleton) : diam s = 0 := by
   simp [diam, ediam_subsingleton hs]
 
+grind_pattern diam_subsingleton => s.Subsingleton, diam s
+
 /-- The empty set has zero diameter -/
-@[simp]
+@[simp, grind =]
 theorem diam_empty : diam (∅ : Set α) = 0 :=
   diam_subsingleton subsingleton_empty
 
 /-- A singleton has zero diameter -/
-@[simp]
+@[simp, grind =]
 theorem diam_singleton : diam ({x} : Set α) = 0 :=
   diam_subsingleton subsingleton_singleton
 
-@[to_additive (attr := simp)]
+@[to_additive (attr := simp, grind =)]
 theorem diam_one [One α] : diam (1 : Set α) = 0 :=
   diam_singleton
 
@@ -600,7 +603,7 @@ end Metric
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: the diameter of a set is always nonnegative. -/
 @[positivity Metric.diam _]

@@ -34,7 +34,7 @@ assert_not_exists DenselyOrdered IsOrderedRing
 variable {F α β : Type*}
 
 section Monoid
-variable [Monoid α] [HasDistribNeg α] {n : ℕ} {a : α}
+variable [Monoid α] [HasDistribNeg α] {n : ℕ}
 
 @[simp] lemma Even.neg_pow : Even n → ∀ a : α, (-a) ^ n = a ^ n := by
   rintro ⟨c, rfl⟩ a
@@ -417,7 +417,7 @@ lemma neg_one_pow_eq_neg_one_iff_odd (h : (-1 : R) ≠ 1) :
 end DistribNeg
 
 section DivisionMonoid
-variable [DivisionMonoid α] [HasDistribNeg α] {a : α} {n : ℤ}
+variable [DivisionMonoid α] [HasDistribNeg α] {n : ℤ}
 
 lemma Even.neg_zpow : Even n → ∀ a : α, (-a) ^ n = a ^ n := by
   rintro ⟨c, rfl⟩ a; simp_rw [← Int.two_mul, zpow_mul, zpow_two, neg_mul_neg]

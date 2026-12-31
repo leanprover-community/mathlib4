@@ -131,8 +131,7 @@ class ContravariantClass : Prop where
 Typeclass for monotonicity of multiplication on the left,
 namely `b₁ ≤ b₂ → a * b₁ ≤ a * b₂`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedMonoid`.
+When dealing with a `CommMonoid`, you should use `IsOrderedMonoid` instead.
 -/
 abbrev MulLeftMono [Mul M] [LE M] : Prop :=
   CovariantClass M M (· * ·) (· ≤ ·)
@@ -141,8 +140,7 @@ abbrev MulLeftMono [Mul M] [LE M] : Prop :=
 Typeclass for monotonicity of multiplication on the right,
 namely `a₁ ≤ a₂ → a₁ * b ≤ a₂ * b`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedMonoid`.
+When dealing with a `CommMonoid`, you should use `IsOrderedMonoid` instead.
 -/
 abbrev MulRightMono [Mul M] [LE M] : Prop :=
   CovariantClass M M (swap (· * ·)) (· ≤ ·)
@@ -151,8 +149,7 @@ abbrev MulRightMono [Mul M] [LE M] : Prop :=
 Typeclass for monotonicity of addition on the left,
 namely `b₁ ≤ b₂ → a + b₁ ≤ a + b₂`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedAddMonoid`.
+When dealing with an `AddCommMonoid`, you should use `IsOrderedAddMonoid` instead.
 -/
 abbrev AddLeftMono [Add M] [LE M] : Prop :=
   CovariantClass M M (· + ·) (· ≤ ·)
@@ -161,8 +158,7 @@ abbrev AddLeftMono [Add M] [LE M] : Prop :=
 Typeclass for monotonicity of addition on the right,
 namely `a₁ ≤ a₂ → a₁ + b ≤ a₂ + b`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedAddMonoid`.
+When dealing with an `AddCommMonoid`, you should use `IsOrderedAddMonoid` instead.
 -/
 abbrev AddRightMono [Add M] [LE M] : Prop :=
   CovariantClass M M (swap (· + ·)) (· ≤ ·)
@@ -393,7 +389,7 @@ end Covariant
 --  Lemma with 4 elements.
 section MEqN
 
-variable {M N μ r} {mu : N → N → N} [IsTrans N r] [i : CovariantClass N N mu r]
+variable {N r} {mu : N → N → N} [IsTrans N r] [i : CovariantClass N N mu r]
   [i' : CovariantClass N N (swap mu) r] {a b c d : N}
 
 theorem act_rel_act_of_rel_of_rel (ab : r a b) (cd : r c d) : r (mu a c) (mu b d) :=

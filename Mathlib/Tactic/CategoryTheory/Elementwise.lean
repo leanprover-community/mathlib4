@@ -35,8 +35,7 @@ reimplemented by Kim Morrison in Lean 4.
 
 public meta section
 
-open Lean Meta Elab Tactic
-open Mathlib.Tactic
+open Lean Meta Elab
 
 open CategoryTheory
 namespace Mathlib.Tactic.Elementwise

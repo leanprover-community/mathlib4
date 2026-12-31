@@ -26,7 +26,7 @@ public section
 
 assert_not_exists IsOrderedRing MonoidWithZero
 
-open Set Function
+open Function
 
 universe u v w x
 
@@ -67,8 +67,6 @@ theorem sUnion_finite_eq_univ {X : Type*} : ⋃₀ {(s : Set X) | Set.Finite s} 
   sUnion_eq_univ_iff.mpr fun x ↦ ⟨{x}, finite_singleton x, rfl⟩
 
 /-! ### Infinite sets -/
-
-variable {s : Set α}
 
 /-! ### Order properties -/
 

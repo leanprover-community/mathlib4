@@ -40,7 +40,7 @@ namespace BoxIntegral
 
 namespace Box
 
-variable {ι : Type*} {I J : Box ι}
+variable {ι : Type*} {I : Box ι}
 
 open scoped Classical in
 /-- For a box `I`, the hyperplanes passing through its center split `I` into `2 ^ card ι` boxes.

@@ -19,8 +19,6 @@ public import Mathlib.Algebra.Group.End
 
 public section
 
-open Equiv Function
-
 namespace Equiv.Perm
 
 variable {α : Type*}

@@ -20,7 +20,7 @@ We show some additional lemmas for pullbacks in the category of types.
 
 universe v u
 
-open CategoryTheory Limits ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 namespace CategoryTheory.Limits.Types
 
@@ -120,8 +120,6 @@ end PullbackCone
 namespace Types
 
 section Pullback
-
-open CategoryTheory.Limits.WalkingCospan
 
 variable {X Y Z : Type u} (f : X ⟶ Z) (g : Y ⟶ Z)
 
