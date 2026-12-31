@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Hom
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bilinear form
 
@@ -48,7 +45,6 @@ universe u v w
 variable {R : Type*} {M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable {R₁ : Type*} {M₁ : Type*} [CommRing R₁] [AddCommGroup M₁] [Module R₁ M₁]
 variable {V : Type*} {K : Type*} [Field K] [AddCommGroup V] [Module K V]
-variable {M' : Type*} [AddCommMonoid M'] [Module R M']
 variable {B : BilinForm R M} {B₁ : BilinForm R₁ M₁}
 
 namespace LinearMap
@@ -182,7 +178,7 @@ lemma isSymm_iff_basis {ι : Type*} (b : Basis ι R M) :
 
 section PositiveSemidefinite
 
-/-- A bilinear form `B` is **nonnegative** if for any `x` we have `0 ≤ B x x`. -/
+/-- A bilinear form `B` is *nonnegative* if for any `x` we have `0 ≤ B x x`. -/
 structure IsNonneg [LE R] (B : BilinForm R M) where
   nonneg : ∀ x, 0 ≤ B x x
 
@@ -205,7 +201,7 @@ protected lemma IsNonneg.smul [Preorder R] [PosMulMono R] {B : BilinForm R M} {c
     (hB : B.IsNonneg) (hc : 0 ≤ c) : (c • B).IsNonneg where
   nonneg x := mul_nonneg hc (hB.nonneg x)
 
-/-- A bilinear form `B` is **positive semidefinite** if it is symmetric and nonnegative. -/
+/-- A bilinear form `B` is *positive semidefinite* if it is symmetric and nonnegative. -/
 structure IsPosSemidef [LE R] (B : BilinForm R M) extends
   isSymm : B.IsSymm,
   isNonneg : B.IsNonneg
@@ -360,7 +356,7 @@ lemma apply_toDual_symm_apply {B : BilinForm K V} {hB : B.Nondegenerate}
     (f : Module.Dual K V) (v : V) :
     B ((B.toDual hB).symm f) v = f v := by
   change B.toDual hB ((B.toDual hB).symm f) v = f v
-  simp only [LinearEquiv.apply_symm_apply]
+  simp
 
 end FiniteDimensional
 

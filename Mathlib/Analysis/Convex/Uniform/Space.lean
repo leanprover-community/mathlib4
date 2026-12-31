@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniformly convex spaces
 

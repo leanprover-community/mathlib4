@@ -11,9 +11,6 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.MeasureTheory.Group.GeometryOfNumbers
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex Bodies
 
@@ -48,7 +45,7 @@ variable (K : Type*) [Field K]
 
 namespace NumberField.mixedEmbedding
 
-open NumberField NumberField.InfinitePlace Module
+open NumberField.InfinitePlace Module
 
 section convexBodyLT
 
@@ -68,7 +65,7 @@ theorem convexBodyLT_mem {x : K} :
     mixedEmbedding K x ∈ (convexBodyLT K f) ↔ ∀ w : InfinitePlace K, w x < f w := by
   simp_rw [mixedEmbedding, RingHom.prod_apply, Set.mem_prod, Set.mem_pi, Set.mem_univ,
     forall_true_left, mem_ball_zero_iff, RingHom.pi_apply, ← Complex.norm_real,
-    embedding_of_isReal_apply, Subtype.forall, ← forall₂_or_left, ← not_isReal_iff_isComplex, em,
+    embeddingOfIsReal_apply, Subtype.forall, ← forall₂_or_left, ← not_isReal_iff_isComplex, em,
     forall_true_left, norm_embedding_eq]
 
 theorem convexBodyLT_neg_mem (x : mixedSpace K) (hx : x ∈ (convexBodyLT K f)) :
@@ -81,7 +78,7 @@ theorem convexBodyLT_neg_mem (x : mixedSpace K) (hx : x ∈ (convexBodyLT K f)) 
 theorem convexBodyLT_convex : Convex ℝ (convexBodyLT K f) :=
   Convex.prod (convex_pi (fun _ _ => convex_ball _ _)) (convex_pi (fun _ _ => convex_ball _ _))
 
-open Fintype MeasureTheory MeasureTheory.Measure ENNReal
+open MeasureTheory MeasureTheory.Measure ENNReal
 
 variable [NumberField K]
 
@@ -99,7 +96,7 @@ open scoped Classical in
 /-- The volume of `(ConvexBodyLt K f)` where `convexBodyLT K f` is the set of points `x`
 such that `‖x w‖ < f w` for all infinite places `w`. -/
 theorem convexBodyLT_volume :
-    volume (convexBodyLT K f) = (convexBodyLTFactor K) * ∏ w, (f w) ^ (mult w) := by
+    volume (convexBodyLT K f) = (convexBodyLTFactor K) * ∏ w, (f w) ^ (mult w) :=
   calc
     _ = (∏ x : {w // InfinitePlace.IsReal w}, ENNReal.ofReal (2 * (f x.val))) *
           ∏ x : {w // InfinitePlace.IsComplex w}, ENNReal.ofReal (f x.val) ^ 2 * NNReal.pi := by
@@ -163,7 +160,7 @@ theorem convexBodyLT'_mem {x : K} :
       |(w₀.val.embedding x).re| < 1 ∧ |(w₀.val.embedding x).im| < (f w₀ : ℝ) ^ 2 := by
   simp_rw [mixedEmbedding, RingHom.prod_apply, Set.mem_prod, Set.mem_pi, Set.mem_univ,
     forall_true_left, RingHom.pi_apply, mem_ball_zero_iff, ← Complex.norm_real,
-    embedding_of_isReal_apply, norm_embedding_eq, Subtype.forall]
+    embeddingOfIsReal_apply, norm_embedding_eq, Subtype.forall]
   refine ⟨fun ⟨h₁, h₂⟩ ↦ ⟨fun w h_ne ↦ ?_, ?_⟩, fun ⟨h₁, h₂⟩ ↦ ⟨fun w hw ↦ ?_, fun w hw ↦ ?_⟩⟩
   · by_cases hw : IsReal w
     · exact norm_embedding_eq w _ ▸ h₁ w hw
@@ -190,7 +187,7 @@ theorem convexBodyLT'_convex : Convex ℝ (convexBodyLT' K f w₀) := by
   refine Convex.prod (convex_pi (fun _ _ => convex_ball _ _)) (convex_pi (fun _ _ => ?_))
   split_ifs
   · simp_rw [abs_lt]
-    refine Convex.inter ((convex_halfSpace_re_gt _).inter (convex_halfSpace_re_lt _))
+    exact Convex.inter ((convex_halfSpace_re_gt _).inter (convex_halfSpace_re_lt _))
       ((convex_halfSpace_im_gt _).inter (convex_halfSpace_im_lt _))
   · exact convex_ball _ _
 
@@ -254,9 +251,9 @@ end convexBodyLT'
 
 section convexBodySum
 
-open ENNReal MeasureTheory Fintype
+open ENNReal MeasureTheory
 
-open scoped Real NNReal
+open scoped NNReal
 
 variable [NumberField K] (B : ℝ)
 variable {K}
@@ -431,14 +428,14 @@ end convexBodySum
 
 section minkowski
 
-open MeasureTheory MeasureTheory.Measure Module ZSpan Real Submodule
+open MeasureTheory ZSpan Real Submodule
 
 open scoped ENNReal NNReal nonZeroDivisors IntermediateField
 
 variable [NumberField K] (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
 
 open scoped Classical in
-/-- The bound that appears in **Minkowski Convex Body theorem**, see
+/-- The bound that appears in *Minkowski Convex Body theorem*, see
 `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`. See
 `NumberField.mixedEmbedding.volume_fundamentalDomain_idealLatticeBasis_eq` and
 `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis` for the computation of
@@ -459,7 +456,7 @@ theorem volume_fundamentalDomain_fractionalIdealLatticeBasis :
     measure_fundamentalDomain ((fractionalIdealLatticeBasis K I).reindex e)]
   · rw [show (fractionalIdealLatticeBasis K I).reindex e = (mixedEmbedding K) ∘
         (basisOfFractionalIdeal K I) ∘ e.symm by
-      ext1; simp only [Basis.coe_reindex, Function.comp_apply, fractionalIdealLatticeBasis_apply]]
+      ext1; simp]
     rw [mixedEmbedding.det_basisOfFractionalIdeal_eq_norm]
 
 theorem minkowskiBound_lt_top : minkowskiBound K I < ⊤ := by
@@ -602,7 +599,7 @@ theorem exists_ne_zero_mem_ideal_of_norm_le {B : ℝ}
   rw [mem_toAddSubgroup, mem_span_fractionalIdealLatticeBasis] at hx
   obtain ⟨a, ha, rfl⟩ := hx
   refine ⟨a, ha, by simpa using h_nz, ?_⟩
-  rw [← rpow_natCast, ← rpow_le_rpow_iff (by simp only [Rat.cast_abs, abs_nonneg])
+  rw [← rpow_natCast, ← rpow_le_rpow_iff (by simp)
       (rpow_nonneg h2 _) h1, ← rpow_mul h2, mul_inv_cancel₀ (Nat.cast_ne_zero.mpr
       (ne_of_gt finrank_pos)), rpow_one, le_div_iff₀' (Nat.cast_pos.mpr finrank_pos)]
   refine le_trans ?_ ((convexBodySum_mem K B).mp h_mem)

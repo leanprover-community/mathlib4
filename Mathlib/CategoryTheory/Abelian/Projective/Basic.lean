@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Projective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projective objects in abelian categories
 
@@ -25,7 +22,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits Projective Opposite
+open Limits Projective
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 

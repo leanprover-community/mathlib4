@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Calculus.Deriv.Shift
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivatives of `x ^ m`, `m : ℤ`
 
@@ -30,7 +27,6 @@ public section
 
 universe u v w
 
-open Set
 open scoped Nat
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]

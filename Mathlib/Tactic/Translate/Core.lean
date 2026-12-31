@@ -19,9 +19,6 @@ public import Mathlib.Tactic.Eqns
 public import Mathlib.Tactic.Translate.Attributes
 public import Mathlib.Tactic.Translate.Expr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The translation attribute.
 
@@ -31,7 +28,7 @@ See the docstring of `to_additive` for more information.
 
 public meta section
 
-open Lean Meta Elab Command Std
+open Lean Meta Elab
 
 namespace Mathlib.Tactic.Translate
 open Translate -- currently needed to enable projection notation

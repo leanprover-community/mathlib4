@@ -11,9 +11,6 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 
 import Mathlib.Topology.Order.LiminfLimsup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compatibility of algebraic operations with metric space structures
 
@@ -31,8 +28,8 @@ be an intermediate typeclass for uniform spaces, but the algebraic hierarchy the
 
 @[expose] public section
 
-open NNReal Filter Set
-open scoped Topology Uniformity
+open Filter Set
+open scoped Topology NNReal
 
 noncomputable section
 

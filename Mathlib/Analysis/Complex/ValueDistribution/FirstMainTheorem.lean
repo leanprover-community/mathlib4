@@ -17,16 +17,21 @@ The First Main Theorem of Value Distribution Theory is a two-part statement, est
 of the characteristic function `characteristic f ⊤` under modifications of `f`.
 
 * If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
-  the function `f` and `f⁻¹` agree up to a constant, see Proposition 2.1 on p. 168 of [Lang,
-  _Introduction to Complex Hyperbolic Spaces_][MR886677].
+  the function `f` and `f⁻¹` agree up to a constant, see Proposition 2.1 on p. 168 of
+  {cite "lang1987"}[Lang 1987].
 
 * If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
-  the function `f` and `f - const` agree up to a constant, see Proposition 2.2 on p. 168 of [Lang,
-  _Introduction to Complex Hyperbolic Spaces_][MR886677]
+  the function `f` and `f - const` agree up to a constant, see Proposition 2.2 on p. 168 of
+  {cite "lang1987"}[Lang 1987].
 
-See Section VI.2 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] or Section 1.1 of
-[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation_][MR3156076] for a detailed discussion.
+See Section VI.2 of {cite "lang1987"}[Lang 1987] or Section 1.1 of
+{cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_]
 -/
 
 public section
@@ -48,7 +53,7 @@ difference between the characteristic functions of `f` and of its inverse.
 -/
 lemma characteristic_sub_characteristic_inv (h : Meromorphic f) :
     characteristic f ⊤ - characteristic f⁻¹ ⊤ =
-      circleAverage (log ‖f ·‖) 0 - (divisor f Set.univ).logCounting := by
+      circleAverage (log ‖f ·‖) 0 - (divisor f Set.univ).logCounting :=
   calc characteristic f ⊤ - characteristic f⁻¹ ⊤
   _ = proximity f ⊤ - proximity f⁻¹ ⊤ - (logCounting f⁻¹ ⊤ - logCounting f ⊤) := by
     unfold characteristic
@@ -66,7 +71,7 @@ the characteristic functions of `f` and `f⁻¹` equals `log ‖meromorphicTrail
 -/
 lemma characteristic_sub_characteristic_inv_of_ne_zero
     (hf : Meromorphic f) (hR : R ≠ 0) :
-    characteristic f ⊤ R - characteristic f⁻¹ ⊤ R = log ‖meromorphicTrailingCoeffAt f 0‖ := by
+    characteristic f ⊤ R - characteristic f⁻¹ ⊤ R = log ‖meromorphicTrailingCoeffAt f 0‖ :=
   calc characteristic f ⊤ R - characteristic f⁻¹ ⊤ R
   _ = (characteristic f ⊤ - characteristic f⁻¹ ⊤) R := by simp
   _ = circleAverage (log ‖f ·‖) 0 R - (divisor f Set.univ).logCounting R := by
@@ -83,7 +88,7 @@ Helper lemma for the first part of the First Main Theorem: At 0, the difference 
 characteristic functions of `f` and `f⁻¹` equals `log ‖f 0‖`.
 -/
 lemma characteristic_sub_characteristic_inv_at_zero (h : Meromorphic f) :
-    characteristic f ⊤ 0 - characteristic f⁻¹ ⊤ 0 = log ‖f 0‖ := by
+    characteristic f ⊤ 0 - characteristic f⁻¹ ⊤ 0 = log ‖f 0‖ :=
   calc characteristic f ⊤ 0 - characteristic f⁻¹ ⊤ 0
   _ = (characteristic f ⊤ - characteristic f⁻¹ ⊤) 0 := by simp
   _ = circleAverage (log ‖f ·‖) 0 0 - (divisor f Set.univ).logCounting 0 := by

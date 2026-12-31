@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.MetricSpace.MetricSeparated
 public import Mathlib.Topology.MetricSpace.Thickening
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Covers in a metric space
 
@@ -68,7 +65,7 @@ lemma IsCover.mono_radius (hεδ : ε ≤ δ) (hε : IsCover ε s N) : IsCover �
 
 lemma IsCover.image_lipschitz {f : X → Y} {s : Set X} {N : Set X} {ε K₂ : ℝ≥0}
     (hs : IsCover ε s N) (hf : LipschitzWith K₂ f) : IsCover (K₂ * ε) (f '' s) (f '' N) := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨x₀, hx₀, hcover⟩ := hs hx
   dsimp at *
   exact ⟨f x₀, ⟨x₀, hx₀, by grind⟩, by grw [hf x x₀, hcover]⟩
@@ -157,7 +154,7 @@ protected alias ⟨_, IsCover.closure⟩ := isCover_closure
 end PseudoMetricSpace
 
 section EMetricSpace
-variable [EMetricSpace X] {ε : ℝ≥0} {s N : Set X}
+variable [EMetricSpace X] {s N : Set X}
 
 @[simp] lemma isCover_zero : IsCover 0 s N ↔ s ⊆ N := by
   simp [isCover_iff_subset_iUnion_closedEBall]
@@ -165,7 +162,7 @@ variable [EMetricSpace X] {ε : ℝ≥0} {s N : Set X}
 end EMetricSpace
 
 section MetricSpace
-variable [MetricSpace X] [ProperSpace X] {ε : ℝ≥0} {s N : Set X} {x : X}
+variable [MetricSpace X] [ProperSpace X] {ε : ℝ≥0} {s N : Set X}
 
 /-- A closed set in a proper metric space which admits a compact cover is compact. -/
 lemma IsCover.isCompact (hsN : IsCover ε s N) (hs : IsClosed s) (hN : IsCompact N) :

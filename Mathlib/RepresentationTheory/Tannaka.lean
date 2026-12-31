@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.FDRep
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tannaka duality for finite groups
 
@@ -30,7 +27,8 @@ The main result is the isomorphism `equiv : G ≃* Aut (forget k G)`.
 
 noncomputable section
 
-open CategoryTheory MonoidalCategory ModuleCat Finset Pi
+open CategoryTheory ModuleCat Finset Pi
+open scoped MonoidalCategory
 
 universe u
 

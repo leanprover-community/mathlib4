@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.ToNat
 
 import Mathlib.SetTheory.Ordinal.Principal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Omega, aleph, and beth functions
 
@@ -50,7 +47,7 @@ assert_not_exists Field Finsupp Module Cardinal.mul_eq_self
 
 noncomputable section
 
-open Function Set Cardinal Equiv Order Ordinal
+open Set Cardinal Order Ordinal
 
 universe u v w
 

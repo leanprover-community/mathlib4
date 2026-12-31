@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.SimpleGraph.UniversalVerts
 
 import Mathlib.Combinatorics.SimpleGraph.Metric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tutte's theorem
 
@@ -31,7 +28,7 @@ set_option doc.verso.suggestions false
 
 namespace SimpleGraph
 
-variable {V : Type*} {G G' : SimpleGraph V} {u x w : V}
+variable {V : Type*} {G G' : SimpleGraph V}
 
 /-- A set certifying non-existence of a perfect matching -/
 def IsTutteViolator (G : SimpleGraph V) (u : Set V) : Prop :=
@@ -63,7 +60,7 @@ lemma IsTutteViolator.mono {u : Set V} (h : G ≤ G') (ht : G'.IsTutteViolator u
   simp only [IsTutteViolator] at *
   have := ncard_oddComponents_mono _ (Subgraph.deleteVerts_mono' (G := G) (G' := G') u h)
   simp only [oddComponents] at *
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `lia` closed this goal.
   It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
   canonicalizer; a minimization would help. The original proof was: `lia` -/
@@ -139,7 +136,9 @@ theorem Subgraph.IsPerfectMatching.exists_of_isClique_supp
   · rw [Subgraph.isSpanning_iff, Subgraph.verts_sup, hM'.1]
     exact M.verts.union_compl_self
 
+omit [Finite V] in
 theorem IsTutteViolator.empty (hodd : Odd (Nat.card V)) : G.IsTutteViolator ∅ := by
+  have : Finite V := Nat.finite_of_card_ne_zero hodd.pos.ne'
   rw [IsTutteViolator, Set.ncard_empty]
   exact ((odd_ncard_oddComponents _).mpr <| by simpa using hodd).pos
 
@@ -312,10 +311,10 @@ lemma exists_isTutteViolator (h : ∀ (M : G.Subgraph), ¬M.IsPerfectMatching)
       rwa [edge_le_iff (v := a.val.val) (w := c), not_or])
     have hcnex : x.val.val ≠ c := by rintro rfl; exact hc.2 hxa.symm
     obtain ⟨Mcon, hMcon⟩ := tutte_exists_isPerfectMatching_of_near_matchings hxa
-      hxb hnadjxb (fun hadj ↦ hc.2 hadj) (by lia) hcnex hc.1 hbnec hG1 hG2
+      hxb hnadjxb (fun hadj ↦ hc.2 hadj) (by lia -filterFacts) hcnex hc.1 hbnec hG1 hG2
     exact hMatchingFree Mcon hMcon
 
-/-- **Tutte's theorem**
+/-- *Tutte's theorem*
 
 A graph has a perfect matching if and only if: For every subset `u` of vertices, removing this
 subset induces at most `u.ncard` components of odd size. This is formally stated using the

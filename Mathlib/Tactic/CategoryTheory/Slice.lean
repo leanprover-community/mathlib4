@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Category.Basic  -- shake: keep (tactic output dependency)
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `slice` tactic
 
@@ -21,7 +18,7 @@ public meta section
 
 namespace Mathlib.Tactic.Slice
 open CategoryTheory
-open Lean Parser.Tactic Elab Command Elab.Tactic Meta
+open Lean Elab.Tactic
 
 -- TODO someone might like to generalise this tactic to work with other associative structures.
 

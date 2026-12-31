@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Monotone.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois connections, insertions and coinsertions
 
@@ -34,7 +31,7 @@ open Function OrderDual
 
 universe u v w x
 
-variable {α : Type u} {β : Type v} {γ : Type w} {ι : Sort x}
+variable {α : Type u} {β : Type v} {γ : Type w}
 
 /-- A Galois connection is a pair of functions `l` and `u` satisfying
 `l a ≤ b ↔ a ≤ u b`. They are special cases of adjoint functors in category theory,

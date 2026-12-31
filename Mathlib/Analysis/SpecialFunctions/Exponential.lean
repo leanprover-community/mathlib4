@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 
 import Mathlib.Topology.MetricSpace.CauSeqFilter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Calculus results on exponential in a Banach algebra
 
@@ -60,9 +57,9 @@ We prove most results for an arbitrary field `𝕂`, and then specialize to `�
 
 public section
 
-open Filter RCLike ContinuousMultilinearMap NormedField NormedSpace Asymptotics
+open Filter NormedSpace Asymptotics
 
-open scoped Nat Topology ENNReal
+open scoped Topology
 
 section AnyFieldAnyAlgebra
 
@@ -241,10 +238,6 @@ section exp_smul
 
 variable {𝕂 𝕊 𝔸 : Type*}
 variable (𝕂)
-
-open scoped Topology
-
-open Asymptotics Filter
 
 section MemBall
 

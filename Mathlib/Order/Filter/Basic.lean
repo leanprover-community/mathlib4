@@ -10,9 +10,6 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Tactic.ToFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of filters on sets
 
@@ -151,7 +148,7 @@ end Filter
 
 namespace Filter
 
-variable {α : Type u} {β : Type v} {γ : Type w} {δ : Type*} {ι : Sort x}
+variable {α : Type u} {β : Type v} {γ : Type w} {ι : Sort x}
 
 theorem mem_principal_self (s : Set α) : s ∈ 𝓟 s := Subset.rfl
 
@@ -186,7 +183,7 @@ theorem le_generate_iff {s : Set (Set α)} {f : Filter α} : f ≤ generate s �
       inter_mem hx hy
 
 @[simp] lemma generate_singleton (s : Set α) : generate {s} = 𝓟 s :=
-  le_antisymm (fun _t ht ↦ mem_of_superset (mem_generate_of_mem <| mem_singleton _) ht) <|
+  le_antisymm (fun _t ht ↦ mem_of_superset (mem_generate_of_mem <| mem_singleton_self _) ht) <|
     le_generate_iff.2 <| singleton_subset_iff.2 Subset.rfl
 
 /-- `mkOfClosure s hs` constructs a filter on `α` whose elements set is exactly
@@ -1402,7 +1399,7 @@ end EventuallyEq
 
 end Filter
 
-open Filter
+open scoped Filter
 
 theorem Set.EqOn.eventuallyEq {α β} {s : Set α} {f g : α → β} (h : EqOn f g s) : f =ᶠ[𝓟 s] g :=
   h

@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.LocalProperties.Exactness
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Support
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite modules over local rings
 
@@ -45,7 +42,7 @@ section
 
 variable [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
 
-open Function (Injective Surjective Exact)
+open Function (Surjective Exact)
 open IsLocalRing TensorProduct
 
 local notation "k" => ResidueField R
@@ -174,7 +171,7 @@ lemma exists_basis_of_basis_baseChange [Module.FinitePresentation R M]
   let i := Finsupp.linearCombination R v
   have hi : Surjective i := by
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination]
-    refine IsLocalRing.span_eq_top_of_tmul_eq_basis (R := R) (f := v) bk
+    exact IsLocalRing.span_eq_top_of_tmul_eq_basis (R := R) (f := v) bk
       (fun _ ↦ by simp [bk])
   have : Module.Finite R (LinearMap.ker i) :=
     .of_fg (Module.FinitePresentation.fg_ker i hi)
@@ -247,7 +244,7 @@ injective, then `M` is free.
 theorem free_of_maximalIdeal_rTensor_injective [Module.FinitePresentation R M]
     (H : Function.Injective ((𝔪).subtype.rTensor M)) :
     Module.Free R M := by
-  obtain ⟨_, _, b, _⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
+  obtain ⟨_, -, b, -⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
   exact Free.of_basis b
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -385,7 +382,7 @@ end
 
 namespace Module
 
-open Ideal TensorProduct Submodule
+open Ideal TensorProduct
 
 variable (R M) [Finite (MaximalSpectrum R)] [AddCommGroup M] [Module R M]
 

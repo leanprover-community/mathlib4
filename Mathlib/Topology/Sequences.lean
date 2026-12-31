@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Defs.Sequences
 public import Mathlib.Topology.Metrizable.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sequences in topological spaces
 
@@ -268,8 +265,6 @@ end TopologicalSpace
 
 section SeqCompact
 
-open TopologicalSpace FirstCountableTopology
-
 variable [TopologicalSpace X]
 
 theorem IsSeqCompact.subseq_of_frequently_in {s : Set X} (hs : IsSeqCompact s) {x : ℕ → X}
@@ -287,8 +282,6 @@ theorem SeqCompactSpace.tendsto_subseq [SeqCompactSpace X] (x : ℕ → X) :
 section FirstCountableTopology
 
 variable [FirstCountableTopology X]
-
-open FirstCountableTopology
 
 protected theorem IsCompact.isSeqCompact {s : Set X} (hs : IsCompact s) : IsSeqCompact s :=
   fun _x x_in =>
@@ -339,10 +332,6 @@ end Image
 end SeqCompact
 
 section UniformSpaceSeqCompact
-
-open uniformity
-
-open UniformSpace Prod
 
 variable [UniformSpace X] {s : Set X}
 
@@ -415,12 +404,12 @@ protected theorem IsSeqCompact.isCompact (hs : IsSeqCompact s) : IsCompact s :=
   haveI := pseudoMetrizableSpaceUniformity_countably_generated X
   isCompact_iff_totallyBounded_isComplete.2 ⟨hs.totallyBounded, hs.isComplete⟩
 
-/-- A version of **Bolzano-Weierstrass**: in a (pseudo)metrizable space, a set is compact if and
+/-- A version of *Bolzano-Weierstrass*: in a (pseudo)metrizable space, a set is compact if and
 only if it is sequentially compact. -/
 theorem isCompact_iff_isSeqCompact : IsCompact s ↔ IsSeqCompact s :=
   ⟨fun H => H.isSeqCompact, fun H => H.isCompact⟩
 
 theorem compactSpace_iff_seqCompactSpace : CompactSpace X ↔ SeqCompactSpace X := by
-  simp only [← isCompact_univ_iff, seqCompactSpace_iff, isCompact_iff_isSeqCompact]
+  simp [← isCompact_univ_iff, seqCompactSpace_iff, isCompact_iff_isSeqCompact]
 
 end MetrizableSpaceSeqCompact

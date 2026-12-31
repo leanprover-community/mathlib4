@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.Topology.Algebra.MvPolynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Smooth functions whose integral calculates the values of polynomials
 
@@ -84,7 +81,6 @@ theorem integrable_eval_mul (p : MvPolynomial ι ℝ)
 end ContDiffSupportedOn
 
 end normed
-open ContDiffSupportedOn
 
 variable (ι)
 /-- Interpreting a multivariate polynomial as an element of the dual of smooth functions supported

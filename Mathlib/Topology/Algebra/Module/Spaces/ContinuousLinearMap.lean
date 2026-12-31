@@ -9,9 +9,6 @@ public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology of bounded convergence on the space of continuous linear map
 
@@ -56,8 +53,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Bornology Filter Function Set Topology
-open scoped UniformConvergence Uniformity
+open Bornology Set Topology
+open scoped Filter
 
 namespace ContinuousLinearMap
 
@@ -200,7 +197,7 @@ theorem isUniformEmbedding_postcomp [UniformSpace F] [IsUniformAddGroup F]
     IsUniformEmbedding (f.comp : (E →SL[σ] F) → (E →SL[ρ] G)) :=
   UniformConvergenceCLM.isUniformEmbedding_postcomp _ f hf _
 
-variable [TopologicalSpace F] [TopologicalSpace G] (𝔖 : Set (Set E)) (𝔗 : Set (Set F))
+variable [TopologicalSpace F] [TopologicalSpace G]
 
 theorem isInducing_postcomp [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]
     (f : F →SL[τ] G) (hf : IsInducing f) :
@@ -246,7 +243,7 @@ lemma toUniformConvergenceCLM_continuous [IsTopologicalAddGroup F]
     Continuous (ContinuousLinearMap.toUniformConvergenceCLM σ F 𝔖) :=
   continuous_id_of_le <| UniformConvergenceCLM.topologicalSpace_mono _ _ h
 
-/-- A bilinear map `B : E × F → G` which is (jointly) continuous is **hypocontinuous**:
+/-- A bilinear map `B : E × F → G` which is (jointly) continuous is *hypocontinuous*:
 in curried form, it defines a continuous linear map `E →L[𝕜] F →L[𝕜] G`.
 
 In the normed setting, the converse is true, see `ContinuousLinearMap.continuous₂`.
@@ -486,7 +483,7 @@ section Prod
 
 variable {𝕜 E F G : Type*} (S : Type*) [NormedField 𝕜] [Semiring S]
   [AddCommGroup E] [Module 𝕜 E]
-  [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E]
+  [TopologicalSpace E] [IsTopologicalAddGroup E]
   [AddCommGroup F] [Module 𝕜 F]
   [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousConstSMul 𝕜 F]
   [AddCommGroup G] [Module 𝕜 G]
@@ -669,6 +666,9 @@ theorem symm_conjContinuousAlgEquiv_apply_apply (e : G ≃L[𝕜] H) (f : H →L
 
 theorem conjContinuousAlgEquiv_apply (e : G ≃L[𝕜] H) (f : G →L[𝕜] G) :
     e.conjContinuousAlgEquiv f = e ∘L f ∘L e.symm := rfl
+
+@[simp] theorem toLinearMap_conjContinuousAlgEquiv_apply (e : G ≃L[𝕜] H) (f : G →L[𝕜] G) :
+    (e.conjContinuousAlgEquiv f : H →ₗ[𝕜] H) = e.toLinearEquiv.conj f := rfl
 
 @[simp] theorem symm_conjContinuousAlgEquiv (e : G ≃L[𝕜] H) :
     e.conjContinuousAlgEquiv.symm = e.symm.conjContinuousAlgEquiv := rfl

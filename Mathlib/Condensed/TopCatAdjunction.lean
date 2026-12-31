@@ -8,9 +8,6 @@ module
 public import Mathlib.Condensed.TopComparison
 public import Mathlib.Topology.Category.CompactlyGenerated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The adjunction between condensed sets and topological spaces
 
@@ -26,7 +23,7 @@ The counit is an isomorphism for compactly generated spaces, and we conclude tha
 
 universe u
 
-open Condensed CategoryTheory CompHaus
+open CategoryTheory CompHaus
 
 variable (X : CondensedSet.{u})
 

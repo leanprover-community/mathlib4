@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
 public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Core function for `monoidal` and `bicategory` tactics
 
@@ -30,8 +27,8 @@ It closes the goal at non-structural parts with `rfl` and the goal at structural
 
 public meta section
 
-open Lean Meta Elab
-open CategoryTheory Mathlib.Tactic.BicategoryLike
+open Lean Meta
+open CategoryTheory
 
 namespace Mathlib.Tactic.BicategoryLike
 

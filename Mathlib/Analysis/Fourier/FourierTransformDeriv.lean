@@ -13,9 +13,6 @@ import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivatives of the Fourier transform
 
@@ -91,7 +88,7 @@ function on the real line whose first `n` derivatives are integrable: `𝓕 f u`
 
 noncomputable section
 
-open Real Complex MeasureTheory Filter TopologicalSpace
+open Real Complex MeasureTheory Filter
 
 open scoped FourierTransform Topology ContDiff
 

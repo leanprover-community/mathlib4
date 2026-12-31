@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products of finite measures and probability measures
 
@@ -32,9 +29,7 @@ continuously on the factors.
 
 @[expose] public section
 
-open MeasureTheory Metric Filter Set ENNReal NNReal
-
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open Metric Filter Set
 
 namespace MeasureTheory
 

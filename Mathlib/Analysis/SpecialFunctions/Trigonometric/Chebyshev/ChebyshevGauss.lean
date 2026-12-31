@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogon
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Topology.Algebra.Polynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chebyshev polynomials over the reals: Chebyshev–Gauss
 
@@ -36,7 +33,7 @@ public section
 
 namespace Polynomial.Chebyshev
 
-open Real Polynomial Finset
+open Real Finset
 open Complex (exp I)
 
 private lemma exp_sub_one_ne_zero {n : ℕ} {k : ℤ} (hn : n ≠ 0) (hk : ¬ (2 * n : ℤ) ∣ k) :

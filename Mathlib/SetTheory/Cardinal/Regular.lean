@@ -5,14 +5,10 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios, Nir Paz
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Ordinal.FundamentalSequence
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Regular cardinals
@@ -32,7 +28,7 @@ public section
 
 universe u v
 
-open Function Cardinal Set Order Ordinal
+open Set Order Ordinal
 
 namespace Cardinal
 variable {c : Cardinal}

@@ -14,9 +14,6 @@ public import Mathlib.Logic.Relator
 
 import Batteries.Linter.Simp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Option of a type
 
@@ -97,7 +94,7 @@ theorem map_coe' {a : α} {f : α → β} : Option.map f (a : Option α) = ↑(f
 
 /-- `Option.map` as a function between functions is injective. -/
 theorem map_injective' : Function.Injective (@Option.map α β) := fun f g h ↦
-  funext fun x ↦ some_injective _ <| by simp only [← map_some, h]
+  funext fun x ↦ some_injective _ <| by simp [← map_some, h]
 
 @[simp]
 theorem map_inj {f g : α → β} : Option.map f = Option.map g ↔ f = g :=
@@ -129,7 +126,7 @@ theorem bind_pmap {α β γ} {p : α → Prop} (f : ∀ a, p a → β) (x : Opti
     pmap f x H >>= g = x.pbind fun a h ↦ g (f a (H _ h)) := by
   grind [cases Option, pmap]
 
-variable {f x}
+variable {x}
 
 theorem pbind_eq_none {f : ∀ a : α, a ∈ x → Option β}
     (h' : ∀ a (H : a ∈ x), f a H = none → x = none) : x.pbind f = none ↔ x = none := by
@@ -222,7 +219,7 @@ lemma elim'_update {α : Type*} {β : Type*} [DecidableEq α]
 @[simp]
 lemma getD_comp_some (d : α) : (fun x ↦ x.getD d) ∘ some = id := by
   ext
-  simp only [Function.comp_apply, getD_some, id_eq]
+  simp
 
 @[simp]
 theorem none_eq_map_iff {x : Option α} {f : α → β} : none = x.map f ↔ x = none := by

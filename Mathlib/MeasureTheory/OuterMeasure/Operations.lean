@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operations on outer measures
 
@@ -35,14 +32,14 @@ outer measure
 noncomputable section
 
 open Set Function
-open scoped NNReal Topology ENNReal
+open scoped ENNReal
 
 namespace MeasureTheory
 namespace OuterMeasure
 
 section Basic
 
-variable {α β : Type*} {m : OuterMeasure α}
+variable {α β : Type*}
 
 instance instZero : Zero (OuterMeasure α) :=
   ⟨{  measureOf _ := 0
@@ -191,9 +188,11 @@ theorem smul_iSup {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ �
 end Supremum
 
 @[mono, gcongr]
-theorem mono'' {m₁ m₂ : OuterMeasure α} {s₁ s₂ : Set α} (hm : m₁ ≤ m₂) (hs : s₁ ⊆ s₂) :
+theorem mono' {m₁ m₂ : OuterMeasure α} {s₁ s₂ : Set α} (hm : m₁ ≤ m₂) (hs : s₁ ⊆ s₂) :
     m₁ s₁ ≤ m₂ s₂ :=
   (hm s₁).trans (m₂.mono hs)
+
+@[deprecated (since := "2026-11-23")] alias mono'' := MeasureTheory.OuterMeasure.mono'
 
 /-- The pushforward of `m` along `f`. The outer measure on `s` is defined to be `m (f ⁻¹' s)`. -/
 def map {β} (f : α → β) : OuterMeasure α →ₗ[ℝ≥0∞] OuterMeasure β where

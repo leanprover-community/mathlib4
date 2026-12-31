@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.LinearAlgebra.PerfectPairing.Restrict
 public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base change for root pairings
 
@@ -35,8 +32,8 @@ extension of scalars.
 
 noncomputable section
 
-open Set Function
-open Submodule (span injective_subtype span subset_span span_setOfPred_mem_eq_top)
+open Set
+open Submodule (injective_subtype span subset_span span_setOfPred_mem_eq_top)
 
 namespace RootPairing
 

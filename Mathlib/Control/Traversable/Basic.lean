@@ -12,9 +12,6 @@ public import Mathlib.Data.Option.Defs
 
 import Mathlib.Tactic.Attr.Register
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Traversable type class
 
@@ -64,8 +61,6 @@ traversable iterator functor applicative
 -/
 
 @[expose] public section
-
-open Function hiding comp
 
 universe u v w
 
@@ -188,8 +183,6 @@ theorem id_comp (η : ApplicativeTransformation F G) : idTransformation.comp η 
   ext fun _ _ => rfl
 
 end ApplicativeTransformation
-
-open ApplicativeTransformation
 
 /-- A traversable functor is a functor along with a way to commute
 with all applicative functors (see `sequence`).  For example, if `t`

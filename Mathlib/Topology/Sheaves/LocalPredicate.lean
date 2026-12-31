@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Sheaves.SheafOfFunctions
 public import Mathlib.Topology.Sheaves.Stalks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functions satisfying a local predicate form a sheaf.
 
@@ -105,18 +102,16 @@ structure LocalPredicate extends PrelocalPredicate T where
       (_ : ∀ x : U, ∃ (V : Opens X) (_ : x.val ∈ V) (i : V ⟶ U),
         pred fun x : V ↦ f (i x : U)), pred f
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Continuity is a "local" predicate on functions to a fixed topological space `T`.
 -/
 def continuousLocal (T) [TopologicalSpace T] : LocalPredicate fun _ : X ↦ T :=
   { continuousPrelocal X T with
     locality := fun {U} f w ↦ by
-      apply continuous_iff_continuousAt.2
+      rw [continuousPrelocal_pred, continuous_iff_continuousAt]
       intro x
       specialize w x
       rcases w with ⟨V, m, i, w⟩
-      dsimp at w
-      rw [continuous_iff_continuousAt] at w
+      simp only [continuousPrelocal, continuous_iff_continuousAt] at w
       specialize w ⟨x, m⟩
       simpa using (Opens.isOpenEmbedding_of_le i.le).continuousAt_iff.1 w }
 
@@ -166,7 +161,7 @@ namespace PrelocalPredicate
 
 theorem sheafifyOf {T : X → Type*} {P : PrelocalPredicate T} {U : Opens X}
     {f : ∀ x : U, T x} (h : P.pred f) : P.sheafify.pred f := fun x ↦
-  ⟨U, x.property, 𝟙 _, by convert h⟩
+  ⟨U, x.property, 𝟙 _, h⟩
 
 /-- For a unary operation (e.g. `x ↦ -x`) defined at each stalk, if a prelocal predicate is closed
 under the operation on each open set (possibly by refinement), then the sheafified predicate is
@@ -242,8 +237,6 @@ variable (P : PrelocalPredicate T)
 into the presheaf of all functions.
 -/
 def subtype : subpresheafToTypes P ⟶ presheafToTypes X T where app _ := ↾fun f ↦ f.val
-
-open TopCat.Presheaf
 
 /-- The functions satisfying a local predicate satisfy the sheaf condition.
 -/

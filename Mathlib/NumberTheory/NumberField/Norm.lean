@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.Localization.NormTrace
 public import Mathlib.RingTheory.Norm.Transitivity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norm in number fields
 
@@ -30,9 +27,8 @@ rings of integers.
 
 @[expose] public section
 
+open Finset Algebra Module IntermediateField
 open scoped NumberField
-
-open Finset NumberField Algebra Module IntermediateField
 
 section Rat
 
@@ -52,7 +48,7 @@ variable {L : Type*} (K : Type*) [Field K] [Field L] [Algebra K L]
 
 /-- `Algebra.norm` as a morphism between the rings of integers. -/
 noncomputable def norm : 𝓞 L →* 𝓞 K :=
-  RingOfIntegers.restrict_monoidHom
+  RingOfIntegers.restrictMonoidHom
     ((Algebra.norm K).comp (algebraMap (𝓞 L) L : (𝓞 L) →* L))
     fun x => isIntegral_norm K x.property
 
@@ -101,7 +97,6 @@ theorem norm_norm [Algebra F L] [FiniteDimensional F L] [IsScalarTower K F L] (x
 variable {F}
 
 theorem isUnit_norm [CharZero K] {x : 𝓞 F} : IsUnit (norm K x) ↔ IsUnit x := by
-  let : Algebra K (AlgebraicClosure K) := AlgebraicClosure.instAlgebra K
   let L := normalClosure K F (AlgebraicClosure F)
   have : FiniteDimensional F L := FiniteDimensional.right K F L
   have : IsGalois F L := IsGalois.tower_top_of_isGalois K F L

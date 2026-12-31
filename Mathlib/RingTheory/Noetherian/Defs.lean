@@ -35,13 +35,13 @@ Let `R` be a ring and let `M` and `P` be `R`-modules. Let `N` be an `R`-submodul
 * `isNoetherian_iff` is the theorem that an R-module M is Noetherian iff `>` is well-founded on
   `Submodule R M`.
 
-Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R[X],
+Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R\[X\],
 is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -51,8 +51,6 @@ Noetherian, noetherian, Noetherian ring, Noetherian module, noetherian ring, noe
 public section
 
 assert_not_exists Finsupp.linearCombination Matrix Pi.basis
-
-open Set
 
 /-- `IsNoetherian R M` is the proposition that `M` is a Noetherian `R`-module,
 implemented as the predicate that all `R`-submodules of `M` are finitely generated.
@@ -68,8 +66,6 @@ section
 variable {R : Type*} {M : Type*}
 variable [Semiring R] [AddCommMonoid M]
 variable [Module R M]
-
-open IsNoetherian
 
 /-- An R-module is Noetherian iff all its submodules are finitely-generated. -/
 theorem isNoetherian_def : IsNoetherian R M ↔ ∀ s : Submodule R M, s.FG :=
@@ -92,8 +88,9 @@ theorem isNoetherian_submodule_right {N : Submodule R M} :
     IsNoetherian R N ↔ ∀ s : Submodule R M, (s ⊓ N).FG :=
   isNoetherian_submodule.trans ⟨fun H _ => H _ inf_le_right, fun H _ hs => inf_of_le_left hs ▸ H _⟩
 
-instance isNoetherian_submodule' [IsNoetherian R M] (N : Submodule R M) : IsNoetherian R N :=
-  isNoetherian_submodule.2 fun _ _ => IsNoetherian.noetherian _
+instance [IsNoetherian R M] {F : Type*} [SetLike F M]
+    [AddSubmonoidClass F M] [SMulMemClass F R M] (N : F) : IsNoetherian R N :=
+  isNoetherian_submodule.mpr fun s (_ : s ≤ .ofClass N) ↦ IsNoetherian.noetherian s
 
 theorem isNoetherian_of_le {s t : Submodule R M} [ht : IsNoetherian R t] (h : s ≤ t) :
     IsNoetherian R s :=
@@ -101,14 +98,13 @@ theorem isNoetherian_of_le {s t : Submodule R M} [ht : IsNoetherian R t] (h : s 
 
 end
 
-open IsNoetherian Submodule Function
+open Submodule
 
 section
 
 universe w
 
-variable {R M : Type*} {N : Type w} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
-  [Module R N]
+variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 theorem isNoetherian_iff : IsNoetherian R M ↔ WellFoundedGT (Submodule R M) := by
   refine .trans ?_ (wellFoundedGT_characterisations.out 1 4).symm

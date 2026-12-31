@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import Mathlib.RingTheory.PowerSeries.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Distinguished polynomial
 

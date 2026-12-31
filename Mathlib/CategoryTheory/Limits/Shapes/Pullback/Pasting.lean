@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pasting lemma
 
@@ -38,8 +35,6 @@ pullback.
 @[expose] public section
 
 noncomputable section
-
-open CategoryTheory
 
 universe w v₁ v₂ v u u₂
 
@@ -276,13 +271,13 @@ The top square is a pullback if the bottom square and the big square are.
 -/
 @[to_dual
 /-- Given
-
+```
 X₁ - f₁ -> X₂ - f₂ -> X₃
 |          |          |
 i₁         i₂         i₃
 ∨          ∨          ∨
 Y₁ - g₁ -> Y₂ - g₂ -> Y₃
-
+```
 Then the right square is a pushout if the left square and the big square are.
 -/]
 def topSquareIsPullback (H₁ : IsLimit t₁) (H₂ : IsLimit (t₁.pasteVert t₂ hi₂)) : IsLimit t₂ :=

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.GroupWithZero.FunLike
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scalar multiplication on `Finsupp`
 
@@ -38,8 +35,6 @@ public section
 assert_not_exists Module
 
 noncomputable section
-
-open Finset Function
 
 variable {α M N R S : Type*}
 

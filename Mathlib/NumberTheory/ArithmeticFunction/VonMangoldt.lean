@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
 import Mathlib.Data.Nat.Cast.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The von Mangoldt Function
 
@@ -42,8 +39,6 @@ functions) and also in the scope `ArithmeticFunction.vonMangoldt`.
 namespace ArithmeticFunction
 
 open Finset Nat
-
-open scoped ArithmeticFunction
 
 /-- `log` as an arithmetic function `ℕ → ℝ`. Note this is in the `ArithmeticFunction`
 namespace to indicate that it is bundled as an `ArithmeticFunction` rather than being the usual
@@ -87,7 +82,7 @@ theorem vonMangoldt_nonneg {n : ℕ} : 0 ≤ Λ n := by
   rfl
 
 theorem vonMangoldt_apply_pow {n k : ℕ} (hk : k ≠ 0) : Λ (n ^ k) = Λ n := by
-  simp only [vonMangoldt_apply, isPrimePow_pow_iff hk, pow_minFac hk]
+  simp [vonMangoldt_apply, isPrimePow_pow_iff hk, pow_minFac hk]
 
 theorem vonMangoldt_apply_prime {p : ℕ} (hp : p.Prime) : Λ p = Real.log p := by
   rw [vonMangoldt_apply, Prime.minFac_eq hp, ite_eq_left hp.prime.isPrimePow]
@@ -162,7 +157,7 @@ end ArithmeticFunction
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: the von Mangoldt function is nonnegative. -/
 @[positivity ArithmeticFunction.vonMangoldt _]

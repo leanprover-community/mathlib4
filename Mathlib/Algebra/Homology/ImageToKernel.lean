@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Image-to-kernel comparison maps
 
@@ -26,7 +23,6 @@ universe v u w
 
 open CategoryTheory CategoryTheory.Limits
 
-variable {ι : Type*}
 variable {V : Type u} [Category.{v} V] [HasZeroMorphisms V]
 
 noncomputable section
@@ -150,7 +146,7 @@ We provide a variant `imageToKernel' : image f ⟶ kernel g`,
 and use this to give alternative formulas for `homology f g w`.
 -/
 
-variable {A B C : V} (f : A ⟶ B) (g : B ⟶ C) (w : f ≫ g = 0) [HasKernels V] [HasImages V]
+variable {A B C : V} (f : A ⟶ B) (g : B ⟶ C) [HasKernels V] [HasImages V]
 
 /-- While `imageToKernel f g w` provides a morphism
 `imageSubobject f ⟶ kernelSubobject g`

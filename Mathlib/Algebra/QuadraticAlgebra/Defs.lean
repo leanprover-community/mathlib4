@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic Algebra
 
@@ -37,7 +34,7 @@ Quadratic algebra, quadratic extension
 
 universe u
 
-/-- Quadratic algebra over a type with fixed coefficient where $ω^2 = a + bω$, implemented as
+/-- Quadratic algebra over a type with fixed coefficient where $`ω^2 = a + bω`, implemented as
 a structure with two fields, `re` and `im`. When `R` is a commutative ring, this is isomorphic to
 `R[X]/(X^2-b*X-a)`. -/
 @[ext]
@@ -63,7 +60,7 @@ def equivProd (a b : R) : QuadraticAlgebra R a b ≃ R × R where
 theorem mk_eta {a b} (z : QuadraticAlgebra R a b) :
     mk z.re z.im = z := rfl
 
-variable {S T : Type*} {a b} (r : R) (x y : QuadraticAlgebra R a b)
+variable {S T : Type*} {a b} (r : R) (x : QuadraticAlgebra R a b)
 
 instance [Subsingleton R] : Subsingleton (QuadraticAlgebra R a b) := (equivProd a b).subsingleton
 
@@ -218,7 +215,7 @@ theorem mk_mul_mk (x1 y1 x2 y2 : R) :
 end Mul
 
 section SMul
-variable [SMul S R] [SMul T R] (s : S)
+variable [SMul S R] [SMul T R]
 
 instance : SMul S (QuadraticAlgebra R a b) where smul s z := ⟨s • z.re, s • z.im⟩
 

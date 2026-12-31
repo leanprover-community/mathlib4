@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.EqToHom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Isomorphisms of categories
 
@@ -32,8 +29,6 @@ to be preferred.
 @[expose] public section
 
 namespace CategoryTheory
-
-open CategoryTheory.Functor
 
 variable {C : Type*} {D : Type*} {E : Type*} [Category* C] [Category* D] [Category* E]
 variable (F : C ⥤ D) (G : D ⥤ E)
@@ -92,7 +87,7 @@ lemma IsoCat.functor_comp_injective
     (e : IsoCat C D) {F G : D ⥤ E} (h : e.functor ⋙ F = e.functor ⋙ G) :
     F = G := by
   have : (e.inverse ⋙ e.functor) ⋙ F = (e.inverse ⋙ e.functor) ⋙ G := by
-    simp only [Functor.assoc, h]
+    simp [Functor.assoc, h]
   simpa [counit_eq, Functor.id_comp] using this
 
 lemma IsoCat.comp_functor_injective
@@ -122,7 +117,7 @@ attribute [instance] Functor.IsIso.faithful Functor.IsIso.full
 instance : (𝟭 C).IsIso where
   bijective_obj := Function.bijective_id
 
-variable [F.IsIso] [G.IsIso]
+variable [F.IsIso]
 
 /-- The bijection on objects induced by a functor that is an isomorphism of categories. -/
 noncomputable def objEquiv : C ≃ D := .ofBijective _ (F.bijective_obj)

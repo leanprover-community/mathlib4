@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Euclidean.Triangle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2001 Q5
 
@@ -18,7 +15,7 @@ Let `ABC` be a triangle. Let `AP` bisect `∠BAC` and let `BQ` bisect `∠ABC`, 
 
 ## Solution
 
-We follow the solution from https://web.evanchen.cc/exams/IMO-2001-notes.pdf.
+We follow the solution from {url}`https://web.evanchen.cc/exams/IMO-2001-notes.pdf`.
 
 Let `x = ∠ABQ = ∠QBC`; it must be in `(0°, 60°)`. By angle chasing and the law of sines we derive
 ```
@@ -29,7 +26,7 @@ Solving this equation gives `x = 40°`, yielding `∠ABC = 80°` and `∠ACB = 4
 
 @[expose] public section
 
-open Affine EuclideanGeometry
+open EuclideanGeometry
 open scoped Real
 
 variable {V X : Type*}

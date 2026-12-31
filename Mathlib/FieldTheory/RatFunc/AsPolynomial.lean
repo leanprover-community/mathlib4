@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 
 import Mathlib.RingTheory.Valuation.IsTrivialOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Generalities on the polynomial structure of rational functions
 
@@ -40,8 +37,6 @@ namespace RatFunc
 section Eval
 
 open scoped nonZeroDivisors Polynomial
-
-open RatFunc
 
 /-! ### Polynomial structure: `C`, `X`, `eval` -/
 
@@ -281,7 +276,7 @@ variable (K : Type*) [Field K]
 
 namespace Polynomial
 
-open RatFunc
+open scoped RatFunc
 
 section HeightOneSpectrum
 

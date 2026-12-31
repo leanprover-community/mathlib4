@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.Primality.Producers
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `primality`
 
@@ -20,7 +17,8 @@ certificate constructed from witnesses it finds itself or takes from the user. I
 
 public meta section
 
-open Lean Meta Elab Tactic Qq Mathlib.Meta.NormNum
+open Lean Meta Elab Tactic Mathlib.Meta.NormNum
+open scoped Qq
 
 namespace Mathlib.Tactic.Primality
 

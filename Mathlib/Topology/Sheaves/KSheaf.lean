@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Sheaves.KPresheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # K-sheaves
 
@@ -40,7 +37,7 @@ compact sets. Indeed, two of three conditions do involve limits, but the third
 
 universe w v u
 
-open Topology CategoryTheory TopologicalSpace Opposite Limits
+open CategoryTheory TopologicalSpace Opposite Limits
 
 variable {A : Type u} [Category.{v} A] {X : TopCat.{w}} [T2Space X]
 

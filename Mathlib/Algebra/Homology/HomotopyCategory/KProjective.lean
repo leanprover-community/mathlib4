@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.CochainComplexOpposite
 public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # K-projective cochain complexes
 
@@ -28,7 +25,7 @@ and show that bounded above complexes of projective objects are K-projective.
 
 @[expose] public section
 
-open CategoryTheory Limits Preadditive Opposite
+open CategoryTheory Opposite
 
 namespace CochainComplex
 

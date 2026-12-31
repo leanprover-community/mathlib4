@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Algebra.Module.Submodule.Lattice
 import Mathlib.Topology.Algebra.OpenSubgroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiples of a real number form a discrete subgroup of `ℝ`
 
@@ -25,12 +22,9 @@ public section
 
 noncomputable section
 
-open Filter Int Metric Set TopologicalSpace
-open scoped Topology Uniformity Interval
+open Filter
 
 universe u v w
-
-variable {α : Type u}
 
 namespace Int
 
@@ -41,7 +35,7 @@ dependencies. -/
 instance {a : ℝ} : DiscreteTopology (AddSubgroup.zmultiples a) := by
   rcases eq_or_ne a 0 with (rfl | ha)
   · rw [AddSubgroup.zmultiples_zero_eq_bot]
-    exact Subsingleton.discreteTopology (α := (⊥ : Submodule ℤ ℝ))
+    exact Subsingleton.discreteTopology (X := (⊥ : Submodule ℤ ℝ))
   rw [discreteTopology_iff_isOpen_singleton_zero, isOpen_induced_iff]
   refine ⟨ball 0 |a|, isOpen_ball, ?_⟩
   ext ⟨x, hx⟩

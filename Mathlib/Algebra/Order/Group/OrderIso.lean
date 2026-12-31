@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse and multiplication as order isomorphisms in ordered groups
 -/
@@ -81,7 +78,7 @@ variable [Group α] [LE α]
 
 section Right
 
-variable [MulRightMono α] {a : α}
+variable [MulRightMono α]
 
 /-- `Equiv.mulRight` as an `OrderIso`. See also `OrderEmbedding.mulRight`. -/
 @[to_additive (attr := simps! +simpRhs toEquiv apply)

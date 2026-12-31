@@ -10,9 +10,6 @@ public meta import Lean.Elab.SyntheticMVars
 public meta import Lean.Meta.Tactic.Assert
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extending `have`, `let` and `suffices`
 
@@ -26,7 +23,7 @@ preferred the old style.
 public meta section
 
 namespace Mathlib.Tactic
-open Lean Elab.Tactic Meta Parser Term Syntax.MonadTraverser
+open Lean Elab.Tactic Meta Parser Term
 
 /-- A parser for optional binder identifiers -/
 def optBinderIdent : Parser := leading_parser

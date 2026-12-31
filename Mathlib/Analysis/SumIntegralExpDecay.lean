@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SumIntegralComparisons
 
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounds for sums and integrals of `x ^ k * exp (-c * x)`
 
@@ -20,7 +17,7 @@ using the Gamma function.
 -/
 
 open scoped Nat
-open Real MeasureTheory Set Filter
+open Real MeasureTheory Set
 
 public section
 
@@ -37,7 +34,7 @@ lemma intervalIntegral_pow_mul_exp_neg_le {k : ℕ} {M c : ℝ} (hM : 0 ≤ M) (
     _ ≤ ∫ x in Ioi (0 : ℝ), x ^ ((↑k + 1 : ℝ) - 1) * rexp (-(c * x)) := by
         apply setIntegral_mono_set hint _ Ioc_subset_Ioi_self.eventuallySubset
         filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
-        exact mul_nonneg (rpow_nonneg hx.le _) (exp_nonneg _)
+        positivity [hx.le]
     _ = k ! / c ^ (k + 1) := by
         simp_rw [key, Gamma_nat_eq_factorial, div_eq_mul_inv,
           one_mul, mul_comm, inv_rpow hc.le, ← rpow_natCast]

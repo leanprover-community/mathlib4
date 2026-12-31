@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.RingTheory.Finiteness.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A finite direct sum of finite modules is finite
 
@@ -19,7 +16,7 @@ This file defines a `Module.Finite` instance for a finite direct sum of finite m
 
 public section
 
-open DirectSum
+open scoped DirectSum
 
 variable {R ι : Type*} [Semiring R] [Finite ι] (M : ι → Type*)
   [∀ i : ι, AddCommMonoid (M i)] [∀ i : ι, Module R (M i)] [∀ (i : ι), Module.Finite R (M i)]

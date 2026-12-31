@@ -10,13 +10,6 @@ public import Mathlib.Analysis.Normed.Lp.Matrix
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Util.Superscript
 
-import Mathlib.Analysis.Normed.Order.Lattice
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `L²` inner product space structure on finite products of inner product spaces
 
@@ -65,8 +58,8 @@ For consequences in infinite dimension (Hilbert bases, etc.), see the file
 
 @[expose] public section
 
-open Module Real Set Filter RCLike Submodule Function Uniformity Topology NNReal ENNReal
-  ComplexConjugate DirectSum WithLp
+open Module Real Set RCLike Submodule Function WithLp
+open scoped ComplexConjugate DirectSum
 
 noncomputable section
 
@@ -129,7 +122,7 @@ instance : IsOrderedAddMonoid (EuclideanSpace ℝ n) :=
 end EuclideanSpace
 
 section Notation
-open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
+open Lean PrettyPrinter.Delaborator SubExpr
 open Mathlib.Tactic (subscriptTerm)
 
 /--
@@ -533,7 +526,7 @@ theorem sum_sq_inner_left {ι E : Type*} [NormedAddCommGroup E]
   simp_rw [← b.sum_sq_inner_right, real_inner_comm]
 
 lemma norm_le_card_mul_iSup_norm_inner (b : OrthonormalBasis ι 𝕜 E) (x : E) :
-    ‖x‖ ≤ √(Fintype.card ι) * ⨆ i, ‖⟪b i, x⟫‖ := by
+    ‖x‖ ≤ √(Fintype.card ι) * ⨆ i, ‖⟪b i, x⟫‖ :=
   calc ‖x‖
   _ = √(∑ i, ‖⟪b i, x⟫‖ ^ 2) := by rw [sum_sq_norm_inner_right, Real.sqrt_sq (by positivity)]
   _ ≤ √(∑ _ : ι, (⨆ j, ‖⟪b j, x⟫‖) ^ 2) := by
@@ -732,8 +725,6 @@ protected theorem span_apply [DecidableEq E] {v' : ι' → E} (h : Orthonormal �
     OrthonormalBasis.map_apply, OrthonormalBasis.coe_mk, LinearIsometryEquiv.coe_ofEq_apply,
     comp_apply]
 
-open Submodule
-
 /-- A finite orthonormal family of vectors whose span has trivial orthogonal complement is an
 orthonormal basis. -/
 protected def mkOfOrthogonalEqBot (hon : Orthonormal 𝕜 v) (hsp : (span 𝕜 (Set.range v))ᗮ = ⊥) :
@@ -907,8 +898,6 @@ theorem Complex.isometryOfOrthonormal_apply (v : OrthonormalBasis (Fin 2) ℝ F)
   simp [Complex.isometryOfOrthonormal, ← v.sum_repr_symm]
 
 end Complex
-
-open Module
 
 /-! ### Matrix representation of an orthonormal basis with respect to another -/
 
@@ -1150,9 +1139,7 @@ def OrthonormalBasis.fromOrthogonalSpanSingleton (n : ℕ) [Fact (finrank 𝕜 E
 section LinearIsometry
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
-variable {S : Submodule 𝕜 V} {L : S →ₗᵢ[𝕜] V}
-
-open Module
+variable {S : Submodule 𝕜 V}
 
 /--
 Let `S` be a subspace of a finite-dimensional complex inner product space `V`.  A linear
@@ -1264,7 +1251,6 @@ theorem InnerProductSpace.toMatrix_rankOne {𝕜 E F ι ι' : Type*} [RCLike �
     [Finite ι] [Fintype ι'] [DecidableEq ι'] (x : E) (y : F) (b : Module.Basis ι 𝕜 E)
     (b' : OrthonormalBasis ι' 𝕜 F) :
     (rankOne 𝕜 x y).toMatrix b'.toBasis b = .vecMulVec (b.repr x) (star (b'.repr y)) := by
-  have := Fintype.ofFinite ι
   rw [rankOne_def', ContinuousLinearMap.toLinearMap_comp, toLinearMap_toSpanSingleton,
     toMatrix_comp _ (OrthonormalBasis.singleton Unit 𝕜).toBasis, toMatrix_toSpanSingleton,
     toLinearMap_innerSL_apply, toMatrix_innerₛₗ_apply, OrthonormalBasis.toBasis_singleton,

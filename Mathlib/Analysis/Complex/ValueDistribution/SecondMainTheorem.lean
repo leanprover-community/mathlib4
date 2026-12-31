@@ -15,9 +15,9 @@ import Mathlib.Topology.MetricSpace.Infsep
 This file will, in the future, establish the second main theorem of Value Distribution Theory. At
 present, it collects material that will be used in the proof.
 
-See Section VI.4 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] for a detailed
-discussion. A full formalized proof of the second main theorem is available at
-https://github.com/kebekus/ProjectVD
+See Section VI.4 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
+detailed discussion. A full formalized proof of the second main theorem is available at
+{url}`https://github.com/kebekus/ProjectVD`
 -/
 
 public section
@@ -29,7 +29,7 @@ namespace Real
 /-!
 ## The Separation Lemma
 
-This section proves the pointwise **separation lemma**, over a general normed field.
+This section proves the pointwise *separation lemma*, over a general normed field.
 -/
 
 variable {𝕜 : Type*} [NormedField 𝕜]
@@ -40,7 +40,7 @@ If `w` keeps distance at least `c` from every point of a finite set `s`, then
 -/
 private lemma sum_posLog_inv_norm_sub_le {s : Finset 𝕜} {w : 𝕜} {c : ℝ} (hc : 0 < c)
     (h : ∀ a ∈ s, c ≤ ‖w - a‖) :
-    ∑ a ∈ s, log⁺ ‖w - a‖⁻¹ ≤ #s * log⁺ c⁻¹ := by
+    ∑ a ∈ s, log⁺ ‖w - a‖⁻¹ ≤ #s * log⁺ c⁻¹ :=
   calc ∑ a ∈ s, log⁺ ‖w - a‖⁻¹
       ≤ ∑ a ∈ s, log⁺ c⁻¹ := by
         refine sum_le_sum fun a ha ↦
@@ -50,7 +50,7 @@ private lemma sum_posLog_inv_norm_sub_le {s : Finset 𝕜} {w : 𝕜} {c : ℝ} 
     _ = #s * log⁺ c⁻¹ := by rw [sum_const, nsmul_eq_mul]
 
 /--
-**Separation lemma**: for a finite set `s` of points, closeness to one point of `s`, measured by
+*Separation lemma*: for a finite set `s` of points, closeness to one point of `s`, measured by
 `∑ a ∈ s, log⁺ ‖· - a‖⁻¹`, is detected by the single function `log⁺ ‖∑ a ∈ s, (· - a)⁻¹‖`, up to a
 constant depending only on `s`.
 -/

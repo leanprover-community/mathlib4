@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.PolynomialAlgebra
 
 import Mathlib.RingTheory.Localization.Ideal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Localization of algebra maps
 
@@ -55,7 +52,7 @@ noncomputable def RingHom.toKerIsLocalization (hy : M ≤ Submonoid.comap g T) :
     RingHom.ker g →ₗ[R] RingHom.ker (IsLocalization.map Q g hy : S →+* Q) where
   toFun x := ⟨algebraMap R S x, by simp [RingHom.mem_ker, RingHom.mem_ker.mp x.property]⟩
   map_add' x y := by
-    simp only [Submodule.coe_add, map_add, AddMemClass.mk_add_mk]
+    simp
   map_smul' a x := by
     simp only [SetLike.val_smul, smul_eq_mul, map_mul, id_apply, SetLike.mk_smul_of_tower_mk,
       Algebra.smul_def]
@@ -92,8 +89,8 @@ namespace IsLocalization
 
 instance isLocalization_algebraMapSubmonoid_map_algHom (f : A →ₐ[R] B) :
     IsLocalization ((algebraMapSubmonoid A M).map f.toRingHom) Bₚ := by
-  rw [AlgHom.toRingHom_eq_coe, ← Submonoid.map_coe_toMonoidHom, AlgHom.toRingHom_toMonoidHom,
-    Submonoid.map_coe_toMonoidHom, algebraMapSubmonoid_map_eq M f]
+  rw [← Submonoid.map_coe_toMonoidHom, AlgHom.toRingHom_toMonoidHom, Submonoid.map_coe_toMonoidHom,
+    algebraMapSubmonoid_map_eq M f]
   infer_instance
 
 /-- An algebra map `A →ₐ[R] B` induces an algebra map on localizations `Aₚ →ₐ[Rₚ] Bₚ`. -/
@@ -156,11 +153,11 @@ open IsLocalization
 
 /-- The canonical linear map from the kernel of an algebra homomorphism to its localization. -/
 noncomputable def AlgHom.toKerIsLocalization (f : A →ₐ[R] B) :
-    RingHom.ker (f : A →+* B) →ₗ[A] RingHom.ker (mapₐ M Rₚ Aₚ Bₚ f : Aₚ →+* Bₚ) :=
+    f.ker →ₗ[A] (mapₐ M Rₚ Aₚ Bₚ f).ker :=
   RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f)
 
 @[simp]
-lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : RingHom.ker (f : A →+* B)) :
+lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : f.ker) :
     AlgHom.toKerIsLocalization M Rₚ Aₚ Bₚ f x =
       RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f) x :=
   rfl

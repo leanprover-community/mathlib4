@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.EckmannHilton
 
 import Mathlib.Algebra.Group.Ext
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `n`th homotopy group
 
@@ -101,7 +98,7 @@ def GenLoop : Set C(I^N, X) :=
 
 @[inherit_doc] scoped[Topology.Homotopy] notation "Ω^" => GenLoop
 
-open Topology.Homotopy
+open scoped Topology.Homotopy
 
 variable {N X x}
 

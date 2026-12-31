@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gaussian distributions in Banach spaces
 
@@ -33,7 +30,7 @@ For Gaussian distributions in `ℝ`, see the file
 
 ## References
 
-* {cite "hairer2009introduction"}[Martin Hairer, _An introduction to stochastic PDEs_]
+* {cite "hairer2009introduction"}[M. Hairer, _An introduction to stochastic PDEs_]
 -/
 
 public section
@@ -106,21 +103,18 @@ lemma isGaussian_map_of_measurable {E F : Type*} [TopologicalSpace E] [AddCommMo
   rw [Measure.map_map (by fun_prop) hL, ← ContinuousLinearMap.coe_comp,
     IsGaussian.map_eq_gaussianReal]
 
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] [BorelSpace F]
   {μ : Measure E} [IsGaussian μ]
 
 /-- Dirac measures are Gaussian. -/
-instance {x : E} : IsGaussian (Measure.dirac x) where
+instance instIsGaussianDirac [MeasurableSingletonClass E] {x : E} :
+    IsGaussian (Measure.dirac x) where
   map_eq_gaussianReal L := by simp
 
-omit [IsGaussian μ] in
-lemma IsGaussian.of_subsingleton [Subsingleton E] [IsProbabilityMeasure μ] :
-    IsGaussian μ := by
-  convert instIsGaussianDirac (x := (0 : E))
-  ext s -
-  apply Subsingleton.set_cases (p := fun s ↦ μ s = _)
-  all_goals simp
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace E]
 
 lemma IsGaussian.memLp_dual (μ : Measure E) [IsGaussian μ] (L : StrongDual ℝ E)
     (p : ℝ≥0∞) (hp : p ≠ ∞) :
@@ -142,19 +136,12 @@ instance isGaussian_map (L : E →L[ℝ] F) : IsGaussian (μ.map L) :=
 instance isGaussian_map_equiv (L : E ≃L[ℝ] F) : IsGaussian (μ.map L) :=
   isGaussian_map (L : E →L[ℝ] F)
 
-lemma isGaussian_map_equiv_iff {μ : Measure E} (L : E ≃L[ℝ] F) :
-    IsGaussian (μ.map L) ↔ IsGaussian μ := by
-  refine ⟨fun h ↦ ?_, fun _ ↦ inferInstance⟩
-  suffices μ = (μ.map L).map L.symm by rw [this]; infer_instance
-  rw [Measure.map_map (by fun_prop) (by fun_prop)]
-  simp
-
 section charFunDual
 
 /-- The characteristic function of a Gaussian measure `μ` has value
 `exp (μ[L] * I - Var[L; μ] / 2)` at `L : Dual ℝ E`. -/
 lemma IsGaussian.charFunDual_eq (L : StrongDual ℝ E) :
-    charFunDual μ L = exp (μ[L] * I - Var[L; μ] / 2) := by
+    charFunDual μ L = exp (μ[L] * I - Var[L; μ] / 2) :=
   calc charFunDual μ L
   _ = charFun (μ.map L) 1 := by rw [charFunDual_eq_charFun_map_one]
   _ = charFun (gaussianReal (μ[L]) (Var[L; μ]).toNNReal) 1 := by
@@ -185,13 +172,15 @@ alias ⟨_, isGaussian_of_charFunDual_eq⟩ := isGaussian_iff_charFunDual_eq
 
 end charFunDual
 
+end OpensMeasurableSpace
+
 section charFun
 
 open InnerProductSpace
 open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
-    [BorelSpace E] {μ : Measure E}
+    [OpensMeasurableSpace E] {μ : Measure E}
 
 lemma IsGaussian.charFun_eq [IsGaussian μ] (t : E) :
     charFun μ t = exp (μ[fun x ↦ ⟪t, x⟫] * I - Var[fun x ↦ ⟪t, x⟫; μ] / 2) := by
@@ -208,6 +197,23 @@ lemma isGaussian_iff_charFun_eq [CompleteSpace E] [IsFiniteMeasure μ] :
   simp [toDualMap, toDual]
 
 end charFun
+
+variable [BorelSpace E]
+
+omit [IsGaussian μ] in
+lemma IsGaussian.of_subsingleton [Subsingleton E] [IsProbabilityMeasure μ] :
+    IsGaussian μ := by
+  convert instIsGaussianDirac (x := (0 : E))
+  ext s -
+  apply Subsingleton.set_cases (p := fun s ↦ μ s = _)
+  all_goals simp
+
+lemma isGaussian_map_equiv_iff {μ : Measure E} (L : E ≃L[ℝ] F) :
+    IsGaussian (μ.map L) ↔ IsGaussian μ := by
+  refine ⟨fun h ↦ ?_, fun _ ↦ inferInstance⟩
+  suffices μ = (μ.map L).map L.symm by rw [this]; infer_instance
+  rw [Measure.map_map (by fun_prop) (by fun_prop)]
+  simp
 
 instance isGaussian_conv [SecondCountableTopology E]
     {μ ν : Measure E} [IsGaussian μ] [IsGaussian ν] :

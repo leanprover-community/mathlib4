@@ -8,9 +8,6 @@ module
 public import Mathlib.Tactic.Echelon.Cert
 public import Mathlib.Tactic.Echelon.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Bareiss decomposition driver
 
@@ -29,7 +26,7 @@ and the certificate construction `certifyDecomposition` in `Mathlib.Tactic.Echel
 
 public meta section
 
-open Lean Meta Qq
+open Lean Qq
 
 namespace Mathlib.Tactic.Echelon
 

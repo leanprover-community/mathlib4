@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.RingTheory.TensorProduct.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kronecker product of matrices
 
@@ -271,8 +268,6 @@ end KroneckerMap
 
 section Kronecker
 
-open Matrix
-
 /-- The Kronecker product. This is just a shorthand for `kroneckerMap (*)`. Prefer the notation
 `⊗ₖ` rather than this definition. -/
 @[simp]
@@ -423,8 +418,6 @@ end Kronecker
 section KroneckerTmul
 
 variable (R)
-
-open TensorProduct
 
 open Matrix TensorProduct
 

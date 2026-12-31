@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Logic.Small.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients by submodules
 
@@ -34,7 +31,7 @@ section Ring
 
 namespace Submodule
 
-variable {R M : Type*} {r : R} {x y : M} [Ring R] [AddCommGroup M] [Module R M]
+variable {R M : Type*} {x y : M} [Ring R] [AddCommGroup M] [Module R M]
 variable (p p' : Submodule R M)
 
 open QuotientAddGroup

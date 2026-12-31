@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The `#trans_imports` command
 
 `#trans_imports` reports how many transitive imports the current module has.

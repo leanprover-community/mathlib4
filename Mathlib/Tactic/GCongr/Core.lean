@@ -13,9 +13,6 @@ public import Batteries.Tactic.Exact
 public import Mathlib.Tactic.Core
 public import Mathlib.Tactic.GCongr.ForwardAttr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `gcongr` ("generalized congruence") tactic
 
@@ -520,7 +517,7 @@ def _root_.Lean.MVarId.applyRflOrId (goal : MVarId) : MetaM Unit := goal.withCon
 /--
 `gcongr_discharger` is used by `gcongr` to discharge side goals.
 
-This is an extensible tactic using [`macro_rules`](lean-manual://section/tactic-macro-extension).
+This is an extensible tactic using {manual section "tactic-macro-extension"}[`macro_rules`].
 By default it calls `positivity` (after importing the `positivity` tactic).
 Example: ``macro_rules | `(tactic| gcongr_discharger) => `(tactic| positivity)``.
 -/

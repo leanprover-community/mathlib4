@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trimming of multiseries
 
@@ -35,7 +32,7 @@ namespace Tactic.ComputeAsymptotics
 
 namespace MultiseriesExpansion
 
-open Filter Topology Stream'
+open Filter
 
 /-- A multiseries is zero if it is the real constant `0` or has an empty sequence. -/
 inductive IsZero : {basis : Basis} → MultiseriesExpansion basis → Prop
@@ -100,7 +97,7 @@ theorem trimmed_iff_seq_trimmed {basis_hd : ℝ → ℝ} {basis_tl : Basis}
       simp [hs]
     | @cons _ _ exp coef tl _ h_trimmed h_ne_zero =>
       convert Trimmed.cons h_trimmed h_ne_zero (exp := exp) (tl := tl) (f := ms.toFun)
-      simp only [ms_eq_mk_iff, hs, and_true]
+      simp [hs]
 
 namespace Multiseries.Trimmed
 

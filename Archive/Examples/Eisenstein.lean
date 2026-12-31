@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import Mathlib.Tactic.ComputeDegree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Example of an application of the generalized Eisenstein criterion
 
 We show here how `Polynomial.generalizedEisenstein` can be applied
@@ -26,7 +23,7 @@ One argues modulo `3`, with `q := X ^ 2 + 1`.
 
 namespace Polynomial
 
-open Ideal.Quotient Ideal RingHom
+open Ideal.Quotient Ideal
 
 example : Irreducible (X ^ 4 - 10 * X ^ 2 + 1 : ℤ[X]) := by
   -- We will apply the generalized Eisenstein criterion with `q = X ^ 2 + 1` and `K = ZMod 3`.

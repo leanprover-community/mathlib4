@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conditionally complete lattices and finite sets.
 -/
@@ -39,7 +36,7 @@ end ConditionallyCompleteLattice
 
 section ConditionallyCompleteLinearOrder
 
-variable [ConditionallyCompleteLinearOrder α] {s : Set α} {a b : α}
+variable [ConditionallyCompleteLinearOrder α] {s : Set α} {a : α}
 
 @[to_dual]
 theorem Finset.Nonempty.csSup_eq_max' {s : Finset α} (h : s.Nonempty) : sSup ↑s = s.max' h :=

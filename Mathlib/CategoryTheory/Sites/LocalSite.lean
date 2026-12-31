@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Elements
 public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local sites
 
@@ -40,7 +37,7 @@ sheaves of types is (see TODOs).
 
 ## References
 
-* https://ncatlab.org/nlab/show/local+site
+* {url}`https://ncatlab.org/nlab/show/local+site`
 
 ## TODO
 
@@ -53,7 +50,7 @@ universe w u v u' v'
 
 @[expose] public section
 
-open CategoryTheory Limits Sheaf Opposite GrothendieckTopology
+open CategoryTheory Limits Sheaf Opposite
 
 namespace CategoryTheory
 

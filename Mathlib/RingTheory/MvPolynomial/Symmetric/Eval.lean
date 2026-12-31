@@ -12,9 +12,6 @@ import Mathlib.Data.Multiset.Fintype
 import Mathlib.RingTheory.Polynomial.ScaleRoots
 import Mathlib.RingTheory.Polynomial.Vieta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Evaluating symmetric polynomials
 
@@ -31,7 +28,6 @@ These are used in the proof of Lindemann-Weierstrass.
 
 @[expose] public section
 
-open Finset
 open scoped Polynomial
 
 variable {σ τ R S A : Type*}

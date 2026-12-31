@@ -8,11 +8,6 @@ module
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 
-import Mathlib.CategoryTheory.Preadditive.Biproducts
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hom orthogonal families.
 
@@ -43,7 +38,7 @@ This is preliminary to defining semisimple categories.
 
 @[expose] public section
 
-open Matrix CategoryTheory.Limits
+open CategoryTheory.Limits
 
 universe v u
 

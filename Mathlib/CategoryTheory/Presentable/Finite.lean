@@ -6,11 +6,7 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.CategoryTheory.Limits.Filtered
-public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 public import Mathlib.CategoryTheory.Presentable.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Finitely Presentable Objects
@@ -25,7 +21,8 @@ universe w v' v u' u
 
 namespace CategoryTheory
 
-open Limits Opposite Cardinal
+open Limits Opposite
+open scoped Cardinal
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
@@ -43,6 +40,10 @@ lemma Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize {F : C �
 lemma Functor.isFinitelyAccessible_iff_preservesFilteredColimits {F : C ⥤ D} :
     IsFinitelyAccessible.{v'} F ↔ PreservesFilteredColimits F :=
   IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize
+
+instance (F : C ⥤ D) [Functor.IsFinitelyAccessible.{w} F] :
+    PreservesFilteredColimitsOfSize.{w, w} F := by
+  rwa [← Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize]
 
 /-- An object `X` is finitely presentable if `Hom(X, -)` preserves all filtered colimits. -/
 abbrev IsFinitelyPresentable (X : C) : Prop :=

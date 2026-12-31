@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Covering.OneDim
 
 import Mathlib.Order.Monotone.Extension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentiability of monotone functions
 
@@ -37,7 +34,7 @@ behavior of `μ [x, y]`.
 
 public section
 
-open Set Filter Function Metric MeasureTheory MeasureTheory.Measure IsUnifLocDoublingMeasure
+open Set Filter Function MeasureTheory MeasureTheory.Measure IsUnifLocDoublingMeasure
 
 open scoped Topology
 

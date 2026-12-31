@@ -9,9 +9,6 @@ public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.Category.BoolAlg
 public import Mathlib.Order.Category.FinBddDistLat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of finite Boolean algebras
 
@@ -33,7 +30,7 @@ FintypeCat_to_FinBoolAlg_op.left_op
 
 universe u
 
-open CategoryTheory OrderDual Opposite
+open CategoryTheory Opposite
 
 /-- The category of finite Boolean algebras with bounded lattice morphisms. -/
 structure FinBoolAlg extends BoolAlg where

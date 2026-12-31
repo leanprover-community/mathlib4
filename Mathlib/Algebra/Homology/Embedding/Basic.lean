@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Ring.Int.Defs
 
 import Mathlib.Tactic.Push
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Embeddings of complex shapes
 
 Given two complex shapes `c : ComplexShape ι` and `c' : ComplexShape ι'`,
@@ -178,7 +175,7 @@ end Embedding
 
 section
 
-variable {A : Type*} [AddCommSemigroup A] [IsRightCancelAdd A] [One A]
+variable {A : Type*} [AddCommSemigroup A] [IsRightCancelAdd A]
 
 /-- The embedding from `up' a` to itself via (· + b). -/
 @[to_dual (attr := simps!, implicit_reducible)

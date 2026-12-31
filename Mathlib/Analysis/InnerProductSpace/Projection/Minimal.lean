@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of minimizers (Hilbert projection theorem)
 
@@ -29,11 +26,12 @@ variable [InnerProductSpace 𝕜 E] [InnerProductSpace ℝ F]
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 local notation "absR" => @abs ℝ _ _
 
-open RCLike Real Filter InnerProductSpace
+open RCLike Real Filter
+open scoped InnerProductSpace
 
 open scoped Topology
 
-/-- **Existence of minimizers**, aka the **Hilbert projection theorem**.
+/-- *Existence of minimizers*, aka the *Hilbert projection theorem*.
 
 Let `u` be a point in a real inner product space, and let `K` be a nonempty complete convex subset.
 Then there exists a (unique) `v` in `K` that minimizes the distance `‖u - v‖` to `u`. -/
@@ -66,10 +64,8 @@ theorem exists_norm_eq_iInf_of_complete_convex {K : Set F} (ne : K.Nonempty) (h�
     -- splits into three goals
     let b := fun n : ℕ => 8 * δ * (1 / (n + 1)) + 4 * (1 / (n + 1)) * (1 / (n + 1))
     use fun n => √(b n)
-    constructor
     -- first goal :  `∀ (n : ℕ), 0 ≤ √(b n)`
-    · intro n
-      exact sqrt_nonneg _
+    refine ⟨fun _ ↦ by positivity, ?_⟩
     constructor
     -- second goal : `∀ (n m N : ℕ), N ≤ n → N ≤ m → dist ↑(w n) ↑(w m) ≤ √(b N)`
     · intro p q N hp hq
@@ -115,8 +111,7 @@ theorem exists_norm_eq_iInf_of_complete_convex {K : Set F} (ne : K.Nonempty) (h�
       have eq₂ : ‖a‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hq]
       have eq₂' : ‖b‖ ≤ δ + div := by grw [hw, Nat.one_div_le_one_div hp]
       rw [dist_eq_norm]
-      apply nonneg_le_nonneg_of_sq_le_sq
-      · exact sqrt_nonneg _
+      apply nonneg_le_nonneg_of_sq_le_sq (by positivity)
       rw [mul_self_sqrt]
       · calc
         ‖wp - wq‖ * ‖wp - wq‖ =

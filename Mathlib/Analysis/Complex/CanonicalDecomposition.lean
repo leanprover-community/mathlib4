@@ -5,13 +5,11 @@ Authors: Stefan Kebekus
 -/
 module
 
+public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.Meromorphic.FactorizedRational
 
 import Mathlib.Analysis.Meromorphic.RCLike
 import Mathlib.Analysis.Normed.Module.Connected
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Canonical Decomposition
@@ -27,7 +25,7 @@ provides API for the canonical decomposition.
 This file also formulates an extended version of the canonical decomposition that takes zeros on
 poles on the boundary of the ball into account.
 
-See Page 160f of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a detailed
+See Page 160f of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a detailed
 discussion.
 -/
 
@@ -102,8 +100,8 @@ The canonical factor `CanonicalFactor R w` has a simple pole at `z = w`.
 theorem meromorphicOrderAt_canonicalFactor (h : w ∈ ball 0 R) :
     meromorphicOrderAt (canonicalFactor R w) w = -1 := by
   unfold canonicalFactor
-  rw [fun_meromorphicOrderAt_div (by fun_prop) (by fun_prop),
-    fun_meromorphicOrderAt_mul (by fun_prop) (by fun_prop)]
+  rw [meromorphicOrderAt_fun_div (by fun_prop) (by fun_prop),
+    meromorphicOrderAt_fun_mul (by fun_prop) (by fun_prop)]
   have : meromorphicOrderAt (fun z ↦ ↑R ^ 2 - (starRingEnd ℂ) w * z) w = 0 := by
     refine (MeromorphicNFAt.meromorphicOrderAt_eq_zero_iff ?_).2 ?_
     · apply AnalyticAt.meromorphicNFAt
@@ -173,6 +171,23 @@ theorem norm_canonicalFactor_eval_circle_eq_one {z : ℂ} (hw : w ∈ ball 0 R) 
   simp [← map_sub]
 
 /--
+The canonical factor `canonicalFactor R w` takes values of norm strictly greater
+than one at every point `z` of the open ball `ball 0 R` other than its pole `w`.
+-/
+theorem one_lt_norm_canonicalFactor {z : ℂ} (hw : w ∈ ball 0 R) (hz : z ∈ ball 0 R)
+    (hzw : z ≠ w) :
+    1 < ‖canonicalFactor R w z‖ := by
+  have hR : 0 < R := pos_of_mem_ball hw
+  have hd : 0 < ‖(R : ℂ) * (z - w)‖ := by simp [hR.ne', sub_ne_zero.2 hzw]
+  rw [mem_ball_zero_iff] at hw hz
+  rw [canonicalFactor_apply, norm_div, one_lt_div hd, ← sq_lt_sq₀ hd.le (norm_nonneg _), ← sub_pos]
+  calc 0 < (R ^ 2 - ‖w‖ ^ 2) * (R ^ 2 - ‖z‖ ^ 2) := by
+        apply mul_pos <;> rw [sub_pos] <;> gcongr
+    _ = ‖(R : ℂ) ^ 2 - conj w * z‖ ^ 2 - ‖(R : ℂ) * (z - w)‖ ^ 2 := by
+        simp [← normSq_eq_norm_sq, normSq_apply, ← ofReal_pow, mul_pow]
+        ring
+
+/--
 Finite Blaschke products, i.e., products of powers of canonical factors `canonicalFactor R u` with
 `u ∈ ball 0 R`, take values of norm one on `sphere 0 R`.
 -/
@@ -226,6 +241,43 @@ theorem divisor_canonicalFactor (hw : w ∈ ball 0 R) :
   · simp_all
 
 /-!
+### The Logarithmic Derivative
+-/
+
+/--
+The logarithmic derivative of the canonical factor, away from its zero and pole.
+-/
+theorem logDeriv_canonicalFactor {z : ℂ} (hz : canonicalFactor R w z ≠ 0) :
+    logDeriv (canonicalFactor R w) z = -((z - w)⁻¹ + conj w / (R ^ 2 - conj w * z)) := by
+  obtain ⟨h₁, hR, h₂⟩ : (R : ℂ) ^ 2 - conj w * z ≠ 0 ∧ (R : ℂ) ≠ 0 ∧ z - w ≠ 0 := by
+    simpa [canonicalFactor_apply] using hz
+  rw [canonicalFactor_def, logDeriv_fun_div z h₁ (by positivity) (by fun_prop) (by fun_prop),
+    logDeriv_const_mul z _ hR]
+  simp [logDeriv_apply]
+  ring
+
+/--
+Norm bound for the logarithmic derivative of the canonical factor on the open ball: for `w` and `z`
+in `ball 0 R`, we have `‖logDeriv (canonicalFactor R w) z‖ ≤ ‖z - w‖⁻¹ + (R - ‖z‖)⁻¹`.
+-/
+theorem norm_logDeriv_canonicalFactor_le {z : ℂ} (hw : w ∈ ball 0 R) (hz : z ∈ ball 0 R) :
+    ‖logDeriv (canonicalFactor R w) z‖ ≤ ‖z - w‖⁻¹ + (R - ‖z‖)⁻¹ := by
+  have hR : 0 < R := pos_of_mem_ball hw
+  obtain rfl | h₁z := eq_or_ne z w
+  · simpa [logDeriv_apply] using (mem_ball_zero_iff.1 hz).le
+  rw [logDeriv_canonicalFactor (canonicalFactor_ne_zero hw (ball_subset_closedBall hz) h₁z),
+    norm_neg]
+  rw [mem_ball_zero_iff] at hw hz
+  suffices R * (R - ‖z‖) ≤ ‖(R : ℂ) ^ 2 - conj w * z‖ by
+    grw [norm_add_le, norm_inv, norm_div, norm_conj, add_le_add_iff_left, ← this]
+    field_simp
+    exact hw.le
+  calc
+    R * (R - ‖z‖) = R ^ 2 - R * ‖z‖ := by ring
+    _ ≤ R ^ 2 - ‖w‖ * ‖z‖ := by gcongr
+    _ ≤ ‖(R : ℂ) ^ 2 - conj w * z‖ := by grw [← norm_sub_norm_le]; simp
+
+/-!
 ## Canonical Decomposition
 
 The canonical decomposition theorem shows that a meromorphic function `f` on a disk is equal, up to
@@ -238,7 +290,7 @@ the conclusions of the decomposition theorem.
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-  {R : ℝ} {c w : ℂ}
+  {R : ℝ} {w : ℂ}
   {f g : ℂ → E}
 
 /--
@@ -324,7 +376,7 @@ private lemma canonicalDecomposition_aux₃ {z : ℂ} (hR : 0 < R) :
   simp [← WithTop.coe_mul]
 
 /--
-**Canonical decomposition:** A meromorphic function `f` on a disk is equal, up to modification over
+*Canonical decomposition:* A meromorphic function `f` on a disk is equal, up to modification over
 a discrete set, to a product of canonical factors and a meromorphic function `g` without zeros or
 poles in the interior of the disk.
 -/
@@ -478,7 +530,7 @@ structure ECanonicalDecomp (f g : ℂ → E) (R : ℝ) where
     * factorizedRational (divisor f (sphere 0 R))) • g
 
 /--
-**Extended canonical decomposition:** A meromorphic function on a closed disk is equal, up to
+*Extended canonical decomposition:* A meromorphic function on a closed disk is equal, up to
 modification over a discrete set, to a product of a non-vanishing analytic function, canonical
 factors and meromorphic functions of the form `(x - const) ^ n` where `const` is on the
 circumference of the disk.
@@ -510,11 +562,11 @@ theorem _root_.MeromorphicOn.exists_ecanonicalDecomp (h₁f : MeromorphicOn f (c
         apply subsingleton_singleton.mem_codiscreteWithin
     }
   obtain ⟨g, D⟩ := h₁f.exists_canonicalDecomp h₂f
-  have h₄g : ∀ (u : closedBall (0 : ℂ) R), meromorphicOrderAt g u ≠ ⊤ := by
-    rw [← D.meromorphicNFOn.meromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall
+  have h₄g : ∀ u ∈ closedBall (0 : ℂ) R, meromorphicOrderAt g u ≠ ⊤ := by
+    rw [← D.meromorphicNFOn.meromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem
       (Metric.isConnected_closedBall hR.le)]
     have s₁ : (0 : ℂ) ∈ closedBall 0 R := by simp [hR.le]
-    use ⟨0, s₁⟩
+    use 0, s₁
     simp [(D.meromorphicNFOn s₁).meromorphicOrderAt_eq_zero_iff.2 (D.ne_zero 0 (by simp [hR]))]
   obtain ⟨h, h₁h, h₂h, h₃h⟩ := D.meromorphicNFOn.meromorphicOn.extract_zeros_poles h₄g <|
     (divisor g (closedBall 0 R)).finiteSupport <| isCompact_closedBall 0 R
@@ -522,7 +574,7 @@ theorem _root_.MeromorphicOn.exists_ecanonicalDecomp (h₁f : MeromorphicOn f (c
   exact {
     meromorphicOn := h₁f
     analyticOnNhd := h₁h
-    ne_zero := (h₂h ⟨·, ·⟩)
+    ne_zero := h₂h
     eventuallyEq := by
       filter_upwards [D.eventuallyEq, h₃h] with a h₁a h₂a
       rw [(funext fun _ ↦ (D.divisor_eq_divisor hR).symm :

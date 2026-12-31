@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.PowerBasis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The minimal polynomial divides the characteristic polynomial of a matrix.
 
@@ -18,7 +15,7 @@ This also includes some miscellaneous results about `minpoly` on matrices.
 
 public section
 
-open Matrix Module Polynomial
+open Matrix Module
 
 universe u v w
 

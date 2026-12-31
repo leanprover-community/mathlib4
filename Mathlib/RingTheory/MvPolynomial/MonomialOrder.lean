@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Degree, leading coefficient and leading term of polynomials with respect to a monomial order
 
 We consider a type `σ` of indeterminates and a commutative semiring `R`
@@ -86,7 +83,7 @@ namespace MonomialOrder
 
 open MvPolynomial
 
-open scoped MonomialOrder nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {σ : Type*} {m : MonomialOrder σ}
 
@@ -1415,7 +1412,7 @@ section Binomial
 
 variable {R : Type*} [CommRing R]
 
-open Finsupp MvPolynomial
+open Finsupp
 
 lemma degree_X_add_C [Nontrivial R]
     {ι : Type*} (m : MonomialOrder ι) (i : ι) (r : R) :
