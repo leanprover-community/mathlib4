@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functor categories have chosen finite products
 
@@ -21,7 +18,7 @@ If `C` is a category with chosen finite products, then so is `J ⥤ C`.
 
 namespace CategoryTheory
 
-open Limits MonoidalCategory Category CartesianMonoidalCategory
+open Limits MonoidalCategory CartesianMonoidalCategory
 
 universe v
 variable {J C D E : Type*} [Category* J] [Category* C] [Category* D] [Category* E]
@@ -58,8 +55,6 @@ instance cartesianMonoidalCategory : CartesianMonoidalCategory (J ⥤ C) where
     subsingleton
 
 namespace Monoidal
-
-open CartesianMonoidalCategory
 
 lemma tensorObj_obj (F₁ F₂ : J ⥤ C) (j : J) : (F₁ ⊗ F₂).obj j = (F₁.obj j) ⊗ (F₂.obj j) := rfl
 

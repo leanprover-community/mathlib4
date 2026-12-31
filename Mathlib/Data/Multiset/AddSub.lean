@@ -270,7 +270,7 @@ end Erase
 /-! ### Subtraction -/
 
 section sub
-variable [DecidableEq α] {s t u : Multiset α} {a : α}
+variable [DecidableEq α] {s t u : Multiset α}
 
 /-- `s - t` is the multiset such that `count a (s - t) = count a s - count a t` for all `a`.
 (note that it is truncated subtraction, so `count a (s - t) = 0` if `count a s ≤ count a t`). -/
@@ -310,7 +310,7 @@ lemma count_sub (a : α) (s t : Multiset α) : count a (s - t) = count a s - cou
 This is needed to prove `OrderedSub (Multiset α)`. -/
 protected lemma sub_le_iff_le_add : s - t ≤ u ↔ s ≤ u + t := by
   induction t using Multiset.induction_on generalizing s with
-  | empty => simp [Multiset.sub_zero]
+  | zero => simp [Multiset.sub_zero]
   | cons a s IH => simp [IH, erase_le_iff_le_cons]
 
 /-- This is a special case of `tsub_le_iff_left`, which should be used instead of this. -/

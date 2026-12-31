@@ -38,13 +38,15 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory ComonObj
+open scoped MonoidalCategory ComonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C] [CopyDiscardCategory.{v} C]
 
-/-- A morphism is deterministic if it preserves the comonoid structure.
+/--
+A morphism is deterministic if it preserves the comonoid structure.
 
-In probabilistic contexts, these are morphisms without randomness. -/
+In probabilistic contexts, these are morphisms without randomness.
+-/
 abbrev Deterministic {X Y : C} (f : X ⟶ Y) := IsComonHom f
 
 namespace Deterministic

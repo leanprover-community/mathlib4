@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Finiteness.Basic
 
 import Mathlib.Data.Fintype.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite suprema of finite modules
 -/
@@ -19,8 +16,6 @@ set_option doc.verso.suggestions false
 public section
 
 namespace Submodule
-
-open Module
 
 variable {R V} [Ring R] [AddCommGroup V] [Module R V]
 

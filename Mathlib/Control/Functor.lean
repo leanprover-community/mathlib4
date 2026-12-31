@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Defs
 
 import Mathlib.Tactic.Attr.Register
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functors
 
@@ -208,10 +205,6 @@ theorem functor_id_comp {F} [AF : Functor F] [LawfulFunctor F] : Comp.functor (F
 end Comp
 
 namespace Comp
-
-open Function hiding comp
-
-open Functor
 
 variable {F : Type u → Type w} {G : Type v → Type u}
 variable [Applicative F] [Applicative G]

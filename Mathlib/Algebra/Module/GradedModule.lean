@@ -9,9 +9,6 @@ public import Mathlib.Algebra.GradedMulAction
 public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Graded Module
 
@@ -27,8 +24,6 @@ graded module
 @[expose] public section
 
 section
-
-open DirectSum
 
 variable {ιA ιB : Type*} (A : ιA → Type*) (M : ιB → Type*)
 
@@ -80,8 +75,6 @@ def smulAddMonoidHom [DecidableEq ιA] [DecidableEq ιB] [GMonoid A] [Gmodule A 
       toAddMonoid fun _j => AddMonoidHom.flip <| (of M _).compHom.comp <| gsmulHom A M
 
 section
-
-open GradedMonoid DirectSum
 
 instance [DecidableEq ιA] [DecidableEq ιB] [GMonoid A] [Gmodule A M] :
     SMul (⨁ i, A i) (⨁ i, M i) where
@@ -143,8 +136,8 @@ instance module [DecidableEq ιA] [DecidableEq ιB] [GSemiring A] [Gmodule A M] 
   mul_smul := by exact mul_smul' _ _
   smul_add r := (smulAddMonoidHom A M r).map_add
   smul_zero r := (smulAddMonoidHom A M r).map_zero
-  add_smul r s x := by simp only [smul_def, map_add, AddMonoidHom.add_apply]
-  zero_smul x := by simp only [smul_def, map_zero, AddMonoidHom.zero_apply]
+  add_smul r s x := by simp
+  zero_smul x := by simp
 
 end
 

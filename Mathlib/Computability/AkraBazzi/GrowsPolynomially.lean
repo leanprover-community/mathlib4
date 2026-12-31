@@ -9,11 +9,7 @@ public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 import Mathlib.Algebra.Order.Interval.Set.Group
-import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.Analysis.SpecialFunctions.Log.Base
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Akra-Bazzi theorem: the polynomial growth condition
@@ -34,7 +30,6 @@ arise in practice.
 @[expose] public section
 
 open Real Filter Asymptotics
-open scoped Topology
 
 namespace AkraBazziRecurrence
 
@@ -67,7 +62,7 @@ variable {f : ℝ → ℝ}
 
 lemma eventually_atTop_le {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPolynomially f) :
     ∃ c > 0, ∀ᶠ x in atTop, ∀ u ∈ Set.Icc (b * x) x, f u ≤ c * f x := by
-  obtain ⟨c₁, _, c₂, hc₂, h⟩ := hf b hb
+  obtain ⟨c₁, -, c₂, hc₂, h⟩ := hf b hb
   refine ⟨c₂, hc₂, ?_⟩
   filter_upwards [h]
   exact fun _ H u hu => (H u hu).2
@@ -79,7 +74,7 @@ lemma eventually_atTop_le_nat {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPoly
 
 lemma eventually_atTop_ge {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPolynomially f) :
     ∃ c > 0, ∀ᶠ x in atTop, ∀ u ∈ Set.Icc (b * x) x, c * f x ≤ f u := by
-  obtain ⟨c₁, hc₁, c₂, _, h⟩ := hf b hb
+  obtain ⟨c₁, hc₁, c₂, -, h⟩ := hf b hb
   refine ⟨c₁, hc₁, ?_⟩
   filter_upwards [h]
   exact fun _ H u hu => (H u hu).1
@@ -112,7 +107,7 @@ lemma eventually_zero_of_frequently_zero (hf : GrowsPolynomially f) (hf' : ∃�
     | succ k ih =>
       intro z hxz hz
       simp only [Nat.cast_add, Nat.cast_one] at *
-      have hx' : x ≤ (2 : ℝ) ^ (-(k : ℤ) - 1) * x₀ := by
+      have hx' : x ≤ (2 : ℝ) ^ (-(k : ℤ) - 1) * x₀ :=
         calc x ≤ z := hxz
           _ ≤ _ := by simp only [neg_add, ← sub_eq_add_neg] at hz; exact hz.2
       specialize hx ((2 : ℝ) ^ (-(k : ℤ) - 1) * x₀) hx' z
@@ -159,7 +154,7 @@ lemma eventually_zero_of_frequently_zero (hf : GrowsPolynomially f) (hf' : ∃�
 
 lemma eventually_atTop_nonneg_or_nonpos (hf : GrowsPolynomially f) :
     (∀ᶠ x in atTop, 0 ≤ f x) ∨ (∀ᶠ x in atTop, f x ≤ 0) := by
-  obtain ⟨c₁, _, c₂, _, h⟩ := hf (1 / 2) (by norm_num)
+  obtain ⟨c₁, -, c₂, -, h⟩ := hf (1 / 2) (by norm_num)
   match lt_trichotomy c₁ c₂ with
   | .inl hlt => -- c₁ < c₂
     left
@@ -338,7 +333,7 @@ protected lemma GrowsPolynomially.add {f g : ℝ → ℝ} (hf : GrowsPolynomiall
   have hf := hf b hb
   have hg := hg b hb
   obtain ⟨c₁, hc₁_mem, c₂, hc₂_mem, hf⟩ := hf
-  obtain ⟨c₃, hc₃_mem, c₄, _, hg⟩ := hg
+  obtain ⟨c₃, hc₃_mem, c₄, -, hg⟩ := hg
   refine ⟨min c₁ c₃, by change 0 < min c₁ c₃; positivity, ?_⟩
   refine ⟨max c₂ c₄, by change 0 < max c₂ c₄; positivity, ?_⟩
   filter_upwards [hf, hg,
@@ -387,21 +382,21 @@ lemma GrowsPolynomially.add_isLittleO {f g : ℝ → ℝ} (hf : GrowsPolynomiall
                     (tendsto_id.const_mul_atTop hb.1).eventually_forall_ge_atTop hf',
                     eventually_ge_atTop 0] with x hf₁ hfg' hf₂ hx_nonneg
     have hbx : b * x ≤ x := by nth_rewrite 2 [← one_mul x]; gcongr
-    have hfg₂ : ‖g x‖ ≤ 1 / 2 * f x := by
+    have hfg₂ : ‖g x‖ ≤ 1 / 2 * f x :=
       calc ‖g x‖ ≤ 1 / 2 * ‖f x‖ := hfg' x hbx
            _ = 1 / 2 * f x := by congr; exact norm_of_nonneg (hf₂ _ hbx)
-    have hx_ub : f x + g x ≤ 3 / 2 * f x := by
+    have hx_ub : f x + g x ≤ 3 / 2 * f x :=
       calc _ ≤ f x + ‖g x‖ := by gcongr; exact le_norm_self (g x)
            _ ≤ f x + 1 / 2 * f x := by gcongr
            _ = 3 / 2 * f x := by ring
-    have hx_lb : 1 / 2 * f x ≤ f x + g x := by
+    have hx_lb : 1 / 2 * f x ≤ f x + g x :=
       calc f x + g x ≥ f x - ‖g x‖ := by
                 rw [sub_eq_add_neg, norm_eq_abs]; gcongr; exact neg_abs_le (g x)
            _ ≥ f x - 1 / 2 * f x := by gcongr
            _ = 1 / 2 * f x := by ring
     intro u ⟨hu_lb, hu_ub⟩
     have hfu_nonneg : 0 ≤ f u := hf₂ _ hu_lb
-    have hfg₃ : ‖g u‖ ≤ 1 / 2 * f u := by
+    have hfg₃ : ‖g u‖ ≤ 1 / 2 * f u :=
       calc ‖g u‖ ≤ 1 / 2 * ‖f u‖ := hfg' _ hu_lb
            _ = 1 / 2 * f u := by congr; simp only [norm_eq_abs, abs_eq_self, hfu_nonneg]
     refine ⟨?lb, ?ub⟩
@@ -430,15 +425,15 @@ lemma GrowsPolynomially.add_isLittleO {f g : ℝ → ℝ} (hf : GrowsPolynomiall
                     (tendsto_id.const_mul_atTop hb.1).eventually_forall_ge_atTop hf',
                     eventually_ge_atTop 0] with x hf₁ hfg' hf₂ hx_nonneg
     have hbx : b * x ≤ x := by nth_rewrite 2 [← one_mul x]; gcongr
-    have hfg₂ : ‖g x‖ ≤ -1 / 2 * f x := by
+    have hfg₂ : ‖g x‖ ≤ -1 / 2 * f x :=
       calc ‖g x‖ ≤ 1 / 2 * ‖f x‖ := hfg' x hbx
            _ = 1 / 2 * (-f x) := by congr; exact norm_of_nonpos (hf₂ x hbx)
            _ = _ := by ring
-    have hx_ub : f x + g x ≤ 1 / 2 * f x := by
+    have hx_ub : f x + g x ≤ 1 / 2 * f x :=
       calc _ ≤ f x + ‖g x‖ := by gcongr; exact le_norm_self (g x)
            _ ≤ f x + (-1 / 2 * f x) := by gcongr
            _ = 1 / 2 * f x := by ring
-    have hx_lb : 3 / 2 * f x ≤ f x + g x := by
+    have hx_lb : 3 / 2 * f x ≤ f x + g x :=
       calc f x + g x ≥ f x - ‖g x‖ := by
                 rw [sub_eq_add_neg, norm_eq_abs]; gcongr; exact neg_abs_le (g x)
            _ ≥ f x + 1 / 2 * f x := by
@@ -449,7 +444,7 @@ lemma GrowsPolynomially.add_isLittleO {f g : ℝ → ℝ} (hf : GrowsPolynomiall
            _ = 3 / 2 * f x := by ring
     intro u ⟨hu_lb, hu_ub⟩
     have hfu_nonpos : f u ≤ 0 := hf₂ _ hu_lb
-    have hfg₃ : ‖g u‖ ≤ -1 / 2 * f u := by
+    have hfg₃ : ‖g u‖ ≤ -1 / 2 * f u :=
       calc ‖g u‖ ≤ 1 / 2 * ‖f u‖ := hfg' _ hu_lb
            _ = 1 / 2 * (-f u) := by congr; exact norm_of_nonpos hfu_nonpos
            _ = -1 / 2 * f u := by ring

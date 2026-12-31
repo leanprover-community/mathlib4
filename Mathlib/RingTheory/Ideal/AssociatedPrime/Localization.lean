@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.Support
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Associated primes of localized module
 
@@ -32,7 +29,7 @@ variable {R : Type*} [CommRing R] (S : Submonoid R) {R' : Type*} [CommRing R'] [
 variable {M M' : Type*} [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
   (f : M →ₗ[R] M') [IsLocalizedModule S f] [Module R' M'] [IsScalarTower R R' M']
 
-open IsLocalRing LinearMap Submodule
+open IsLocalRing Submodule
 
 namespace Module.associatedPrimes
 

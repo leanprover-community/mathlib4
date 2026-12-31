@@ -6,15 +6,10 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.Group.Hom.Instances
-public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.GroupWithZero.FunLike
 
 import Mathlib.Algebra.Group.Action.FunLike
-import Mathlib.Tactic.FastInstance
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Zero-related `•` instances on group-like morphisms -/
 
@@ -42,6 +37,11 @@ instance [SMulZeroClass M B] : SMulZeroClass M (ZeroHom A B) :=
 
 @[simp] theorem smul_apply [SMulZeroClass M B] (m : M) (f : ZeroHom A B) (a : A) :
     (m • f) a = m • f a := rfl
+
+@[simp]
+theorem ofFun_smul [SMulZeroClass M B] [DecidableEq A] (m : M) (f : A → B) :
+    ofFun (m • f) = m • ofFun f :=
+  DFunLike.coe_injective <| by simp [← Function.update_smul]
 
 theorem smul_comp [SMulZeroClass M C] (m : M) (g : ZeroHom B C) (f : ZeroHom A B) :
     (m • g).comp f = m • g.comp f := rfl

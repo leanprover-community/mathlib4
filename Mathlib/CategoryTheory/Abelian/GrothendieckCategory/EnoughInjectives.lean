@@ -53,6 +53,7 @@ the ordered set of subobjects `A'` of `B` containing `A` equipped
 with a lifting `A' ⟶ X` is introduced. The existence of a lifting `B ⟶ X`
 is usually obtained by applying Zorn's lemma in this situation.
 Here, we split the argument into two separate facts:
+
 * any monomorphism `A ⟶ B` is a transfinite composition of pushouts of monomorphisms in
   `generatingMonomorphisms G` (see `generatingMonomorphisms.exists_transfiniteCompositionOfShape`);
 * the class of morphisms that have the left lifting property with respect to `p` is stable under
@@ -60,7 +61,7 @@ Here, we split the argument into two separate facts:
 
 ## References
 
-- [Alexander Grothendieck, *Sur quelques points d'algèbre homologique*][grothendieck-1957]
+* {cite "grothendieck-1957"}[A. Grothendieck, _Sur quelques points d'algèbre homologique_]
 -/
 
 @[expose] public section
@@ -69,7 +70,8 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject
+open Category Limits
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -90,7 +92,7 @@ instance (G : C) [Small.{w} (Subobject G)] :
 
 lemma generatingMonomorphisms_le_monomorphisms (G : C) :
     generatingMonomorphisms G ≤ MorphismProperty.monomorphisms C := by
-  rintro _ _ _ ⟨X⟩
+  rintro - - - ⟨X⟩
   exact inferInstanceAs (Mono _)
 
 variable (G : C)
@@ -176,7 +178,7 @@ lemma le_largerSubobject (A : Subobject X) :
     A ≤ largerSubobject hG A := by
   by_cases hA : A = ⊤
   · subst hA
-    simp only [largerSubobject_top, le_refl]
+    simp
   · exact (lt_largerSubobject hG A hA).le
 
 set_option backward.isDefEq.respectTransparency false in
@@ -313,8 +315,6 @@ lemma generatingMonomorphisms_rlp [IsGrothendieckAbelian.{w} C] (hG : IsSeparato
       generatingMonomorphisms.exists_transfiniteCompositionOfShape hG i
     exact transfiniteCompositionsOfShape_le_llp_rlp _ _ _ h.mem _ (by simpa)
   · exact antitone_rlp (generatingMonomorphisms_le_monomorphisms _)
-
-open MorphismProperty
 
 variable [IsGrothendieckAbelian.{w} C]
 

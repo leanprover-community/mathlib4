@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Sequences
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity of the norm on (semi)normed groups
 
@@ -22,16 +19,17 @@ normed group
 
 public section
 
-variable {α ι κ E F G : Type*}
+variable {X ι κ E F G : Type*}
 
-open Filter Function Metric
-open ENNReal Filter NNReal Topology
+open Metric
+open ENNReal Filter
+open scoped Topology
 
 open scoped Uniformity
 
 section SeminormedGroup
 
-variable [SeminormedGroup E] [SeminormedGroup F] [SeminormedGroup G]
+variable [SeminormedGroup E]
 
 section ContinuousENorm
 
@@ -42,7 +40,7 @@ lemma continuous_eNorm : Continuous fun a : E ↦ ‖a‖ₑ := ContinuousENorm.
 
 @[deprecated (since := "2026-11-06")] alias continuous_enorm := continuous_eNorm
 
-variable {X : Type*} [TopologicalSpace X] {f : X → E} {s : Set X} {a : X}
+variable {X : Type*} [TopologicalSpace X] {f : X → E} {s : Set X}
 
 @[fun_prop]
 lemma Continuous.eNorm : Continuous f → Continuous (‖f ·‖ₑ) :=
@@ -71,17 +69,17 @@ lemma ContinuousOn.eNorm (h : ContinuousOn f s) : ContinuousOn (‖f ·‖ₑ) s
 end ContinuousENorm
 
 @[to_additive]
-theorem tendsto_iff_norm_inv_mul_tendsto_zero {f : α → E} {a : Filter α} {b : E} :
+theorem tendsto_iff_norm_inv_mul_tendsto_zero {f : X → E} {a : Filter X} {b : E} :
     Tendsto f a (𝓝 b) ↔ Tendsto (fun e => ‖(f e)⁻¹ * b‖) a (𝓝 0) := by
   simp only [← dist_eq_norm_inv_mul, ← tendsto_iff_dist_tendsto_zero]
 
 @[to_additive]
-theorem tendsto_one_iff_norm_tendsto_zero {f : α → E} {a : Filter α} :
+theorem tendsto_one_iff_norm_tendsto_zero {f : X → E} {a : Filter X} :
     Tendsto f a (𝓝 1) ↔ Tendsto (‖f ·‖) a (𝓝 0) :=
   tendsto_iff_norm_inv_mul_tendsto_zero.trans <| by simp
 
 @[to_additive]
-theorem tendsto_iff_eNorm_inv_mul_tendsto_zero {f : α → E} {a : Filter α} {b : E} :
+theorem tendsto_iff_eNorm_inv_mul_tendsto_zero {f : X → E} {a : Filter X} {b : E} :
     Tendsto f a (𝓝 b) ↔ Tendsto (fun e => ‖(f e)⁻¹ * b‖ₑ) a (𝓝 0) := by
   simp only [← eDist_eq_eNorm_inv_mul, ← tendsto_iff_edist_tendsto_0]
 
@@ -89,7 +87,7 @@ theorem tendsto_iff_eNorm_inv_mul_tendsto_zero {f : α → E} {a : Filter α} {b
 alias tendsto_iff_enorm_inv_mul_tendsto_zero := tendsto_iff_eNorm_inv_mul_tendsto_zero
 
 @[to_additive]
-theorem tendsto_one_iff_eNorm_tendsto_zero {f : α → E} {a : Filter α} :
+theorem tendsto_one_iff_eNorm_tendsto_zero {f : X → E} {a : Filter X} :
     Tendsto f a (𝓝 1) ↔ Tendsto (‖f ·‖ₑ) a (𝓝 0) :=
   tendsto_iff_eNorm_inv_mul_tendsto_zero.trans <| by simp
 
@@ -110,7 +108,7 @@ a real function `a` which tends to `0`, then `f` tends to `0`. In this pair of l
 (`squeeze_zero_norm'` and `squeeze_zero_norm`), following a convention of similar lemmas in
 `Topology.MetricSpace.Pseudo.Defs` and `Topology.Algebra.Order`, the `'` version is phrased using
 "eventually" and the non-`'` version is phrased absolutely. -/]
-theorem squeeze_one_norm' {f : α → E} {a : α → ℝ} {t₀ : Filter α} (h : ∀ᶠ n in t₀, ‖f n‖ ≤ a n)
+theorem squeeze_one_norm' {f : X → E} {a : X → ℝ} {t₀ : Filter X} (h : ∀ᶠ n in t₀, ‖f n‖ ≤ a n)
     (h' : Tendsto a t₀ (𝓝 0)) : Tendsto f t₀ (𝓝 1) :=
   tendsto_one_iff_norm_tendsto_zero.2 <|
     squeeze_zero' (Eventually.of_forall fun _n => norm_nonneg' _) h h'
@@ -119,7 +117,7 @@ theorem squeeze_one_norm' {f : α → E} {a : α → ℝ} {t₀ : Filter α} (h 
 tends to `0`, then `f` tends to `1`. -/
 @[to_additive /-- Special case of the sandwich theorem: if the norm of `f` is bounded by a real
 function `a` which tends to `0`, then `f` tends to `0`. -/]
-theorem squeeze_one_norm {f : α → E} {a : α → ℝ} {t₀ : Filter α} (h : ∀ n, ‖f n‖ ≤ a n) :
+theorem squeeze_one_norm {f : X → E} {a : X → ℝ} {t₀ : Filter X} (h : ∀ n, ‖f n‖ ≤ a n) :
     Tendsto a t₀ (𝓝 0) → Tendsto f t₀ (𝓝 1) :=
   squeeze_one_norm' <| Eventually.of_forall h
 
@@ -147,7 +145,7 @@ theorem continuous_norm' : Continuous fun a : E => ‖a‖ := by
 
 @[to_additive (attr := continuity, fun_prop) continuous_nnNorm]
 theorem continuous_nnNorm' : Continuous fun a : E => ‖a‖₊ :=
-  continuous_norm'.subtype_mk _
+  continuous_norm'.nonnegMk _
 
 @[to_additive (attr := deprecated (since := "2026-10-31")) continuous_nnnorm]
 alias continuous_nnnorm' := continuous_nnNorm'
@@ -179,7 +177,7 @@ end Instances
 
 section SeminormedGroup
 
-variable [SeminormedGroup E] [SeminormedGroup F] [SeminormedGroup G] {a : E}
+variable [SeminormedGroup E] {a : E}
 
 set_option linter.docPrime false in
 @[to_additive Inseparable.norm_eq_norm]
@@ -210,7 +208,7 @@ theorem closure_one_eq : closure ({1} : Set E) = { x | ‖x‖ = 0 } :=
 
 section
 
-variable {l : Filter α} {f : α → E}
+variable {l : Filter X} {f : X → E}
 
 @[to_additive Filter.Tendsto.norm]
 theorem Filter.Tendsto.norm' (h : Tendsto f l (𝓝 a)) : Tendsto (fun x => ‖f x‖) l (𝓝 ‖a‖) :=
@@ -227,7 +225,7 @@ end
 
 section
 
-variable [TopologicalSpace α] {f : α → E} {a : α}
+variable [TopologicalSpace X] {f : X → E} {a : X}
 
 @[to_additive (attr := fun_prop) Continuous.norm]
 theorem Continuous.norm' : Continuous f → Continuous fun x => ‖f x‖ :=
@@ -245,7 +243,7 @@ end SeminormedGroup
 
 section ContinuousENorm
 
-variable [TopologicalSpace E] [ContinuousENorm E] {a : E} {l : Filter α} {f : α → E}
+variable [TopologicalSpace E] [ContinuousENorm E] {a : E} {l : Filter X} {f : X → E}
 
 lemma Filter.Tendsto.eNorm (h : Tendsto f l (𝓝 a)) : Tendsto (‖f ·‖ₑ) l (𝓝 ‖a‖ₑ) :=
   .comp continuous_eNorm.continuousAt h
@@ -256,30 +254,30 @@ end ContinuousENorm
 
 section SeminormedGroup
 
-variable [SeminormedGroup E] [SeminormedGroup F] [SeminormedGroup G] {s : Set E} {a : E}
+variable [SeminormedGroup E] [SeminormedGroup G] {s : Set E} {a : E}
 
 section
 
-variable [TopologicalSpace α] {f : α → E} {s : Set α} {a : α}
+variable [TopologicalSpace X] {f : X → E} {s : Set X} {a : X}
 
 @[to_additive (attr := fun_prop) ContinuousAt.norm]
-theorem ContinuousAt.norm' {a : α} (h : ContinuousAt f a) : ContinuousAt (fun x => ‖f x‖) a :=
+theorem ContinuousAt.norm' {a : X} (h : ContinuousAt f a) : ContinuousAt (fun x => ‖f x‖) a :=
   Tendsto.norm' h
 
 @[to_additive (attr := fun_prop) ContinuousAt.nnNorm]
-theorem ContinuousAt.nnNorm' {a : α} (h : ContinuousAt f a) : ContinuousAt (fun x => ‖f x‖₊) a :=
+theorem ContinuousAt.nnNorm' {a : X} (h : ContinuousAt f a) : ContinuousAt (fun x => ‖f x‖₊) a :=
   Tendsto.nnNorm' h
 
 @[to_additive (attr := deprecated (since := "2026-10-31")) nnnorm]
 alias ContinuousAt.nnnorm' := ContinuousAt.nnNorm'
 
 @[to_additive ContinuousWithinAt.norm]
-theorem ContinuousWithinAt.norm' {s : Set α} {a : α} (h : ContinuousWithinAt f s a) :
+theorem ContinuousWithinAt.norm' {s : Set X} {a : X} (h : ContinuousWithinAt f s a) :
     ContinuousWithinAt (fun x => ‖f x‖) s a :=
   Tendsto.norm' h
 
 @[to_additive ContinuousWithinAt.nnNorm]
-theorem ContinuousWithinAt.nnNorm' {s : Set α} {a : α} (h : ContinuousWithinAt f s a) :
+theorem ContinuousWithinAt.nnNorm' {s : Set X} {a : X} (h : ContinuousWithinAt f s a) :
     ContinuousWithinAt (fun x => ‖f x‖₊) s a :=
   Tendsto.nnNorm' h
 
@@ -287,11 +285,11 @@ theorem ContinuousWithinAt.nnNorm' {s : Set α} {a : α} (h : ContinuousWithinAt
 alias ContinuousWithinAt.nnnorm' := ContinuousWithinAt.nnNorm'
 
 @[to_additive (attr := fun_prop) ContinuousOn.norm]
-theorem ContinuousOn.norm' {s : Set α} (h : ContinuousOn f s) : ContinuousOn (fun x => ‖f x‖) s :=
+theorem ContinuousOn.norm' {s : Set X} (h : ContinuousOn f s) : ContinuousOn (fun x => ‖f x‖) s :=
   fun x hx => (h x hx).norm'
 
 @[to_additive (attr := fun_prop) ContinuousOn.nnNorm]
-theorem ContinuousOn.nnNorm' {s : Set α} (h : ContinuousOn f s) :
+theorem ContinuousOn.nnNorm' {s : Set X} (h : ContinuousOn f s) :
     ContinuousOn (fun x => ‖f x‖₊) s := fun x hx => (h x hx).nnNorm'
 
 @[to_additive (attr := deprecated (since := "2026-10-31")) nnnorm]
@@ -302,7 +300,7 @@ end
 /-- If `‖y‖ → ∞`, then we can assume `y ≠ x` for any fixed `x`. -/
 @[to_additive eventually_ne_of_tendsto_norm_atTop /-- If `‖y‖→∞`, then we can assume `y≠x` for any
 fixed `x` -/]
-theorem eventually_ne_of_tendsto_norm_atTop' {l : Filter α} {f : α → E}
+theorem eventually_ne_of_tendsto_norm_atTop' {l : Filter X} {f : X → E}
     (h : Tendsto (fun y => ‖f y‖) l atTop) (x : E) : ∀ᶠ y in l, f y ≠ x :=
   (h.eventually_ne_atTop _).mono fun _x => ne_of_apply_ne norm
 
@@ -346,15 +344,15 @@ end SeminormedGroup
 
 section SeminormedCommGroup
 
-variable [SeminormedCommGroup E] [SeminormedCommGroup F] {a b : E}
+variable [SeminormedCommGroup E] [SeminormedCommGroup F] {a : E}
 
 @[to_additive]
-theorem tendsto_iff_norm_div_tendsto_zero {f : α → E} {a : Filter α} {b : E} :
+theorem tendsto_iff_norm_div_tendsto_zero {f : X → E} {a : Filter X} {b : E} :
     Tendsto f a (𝓝 b) ↔ Tendsto (fun e => ‖f e / b‖) a (𝓝 0) := by
   simp only [← dist_eq_norm_div, ← tendsto_iff_dist_tendsto_zero]
 
 @[to_additive]
-theorem tendsto_iff_eNorm_div_tendsto_zero {f : α → E} {a : Filter α} {b : E} :
+theorem tendsto_iff_eNorm_div_tendsto_zero {f : X → E} {a : Filter X} {b : E} :
     Tendsto f a (𝓝 b) ↔ Tendsto (fun e => ‖f e / b‖ₑ) a (𝓝 0) := by
   simp only [← eDist_eq_eNorm_div, ← tendsto_iff_edist_tendsto_0]
 
@@ -434,7 +432,7 @@ end SeminormedCommGroup
 
 section NormedGroup
 
-variable [NormedGroup E] {a b : E}
+variable [NormedGroup E]
 
 /-- See `tendsto_norm_one` for a version with full neighborhoods. -/
 @[to_additive /-- See `tendsto_norm_zero` for a version with full neighborhoods. -/]

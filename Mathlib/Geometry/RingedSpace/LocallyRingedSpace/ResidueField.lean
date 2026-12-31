@@ -19,10 +19,10 @@ canonical evaluation map from `Γ(X, U)` to the residue field of `X` at `x`.
 
 The following are in the `AlgebraicGeometry.LocallyRingedSpace` namespace:
 
-- `residueField`: the residue field of the stalk at `x`.
-- `evaluation`: for open subsets `U` of `X` containing `x`, the evaluation map from sections over
+* `residueField`: the residue field of the stalk at `x`.
+* `evaluation`: for open subsets `U` of `X` containing `x`, the evaluation map from sections over
   `U` to the residue field at `x`.
-- `evaluationMap`: a morphism of locally ringed spaces induces a morphism, i.e. extension, of
+* `evaluationMap`: a morphism of locally ringed spaces induces a morphism, i.e. extension, of
   residue fields.
 -/
 
@@ -95,7 +95,7 @@ lemma Γevaluation_ne_zero_iff_mem_basicOpen (x : X) (f : X.presheaf.obj (op ⊤
     X.Γevaluation x f ≠ 0 ↔ x ∈ X.toRingedSpace.basicOpen f :=
   evaluation_ne_zero_iff_mem_basicOpen X ⟨x, show x ∈ ⊤ by trivial⟩ f
 
-variable {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y) (x : X)
+variable {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y)
 
 /-- If `X ⟶ Y` is a morphism of locally ringed spaces and `x` a point of `X`, we obtain
 a morphism of residue fields in the other direction. -/

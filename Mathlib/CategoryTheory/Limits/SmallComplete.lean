@@ -20,7 +20,7 @@ we instead show that the homsets are subsingleton.
 
 ## References
 
-* https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic
+* {url}`https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic`
 
 ## Tags
 
@@ -31,15 +31,16 @@ public section
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
-open Cardinal
+open scoped Cardinal
 
 universe u
 
 variable {C : Type u} [SmallCategory C] [HasProducts.{u} C]
 
-/-- A small category with products is a thin category.
+/--
+A small category with products is a thin category.
 
 in Lean, a preorder category is one where the morphisms are in Prop, which is weaker than the usual
 notion of a preorder/thin category which says that each homset is subsingleton; we show the latter

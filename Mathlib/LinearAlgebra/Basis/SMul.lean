@@ -23,12 +23,10 @@ noncomputable section
 
 universe u
 
-open Function Set Submodule Finsupp
-
 variable {ι R R₂ M : Type*}
 
 namespace Module.Basis
-variable [Semiring R] [AddCommMonoid M] [Module R M] (b : Basis ι R M)
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section SMul
 variable {G G'}
@@ -36,10 +34,12 @@ variable [Group G] [Group G']
 variable [DistribMulAction G M] [DistribMulAction G' M]
 variable [SMulCommClass G R M] [SMulCommClass G' R M]
 
-/-- The action on a `Basis` by acting on each element.
+/--
+The action on a `Basis` by acting on each element.
 
 See also `Basis.unitsSMul` and `Basis.groupSMul`, for the cases when a different action is applied
-to each basis element. -/
+to each basis element.
+-/
 instance : SMul G (Basis ι R M) where
   smul g b := b.map <| DistribMulAction.toLinearEquiv _ _ g
 
@@ -68,8 +68,6 @@ instance [SMul G G'] [IsScalarTower G G' M] : IsScalarTower G G' (Basis ι R M) 
 end SMul
 
 section CommSemiring
-
-variable {v : ι → M} {x y : M}
 
 theorem groupSMul_span_eq_top {G : Type*} [Group G] [SMul G R] [MulAction G M]
     [IsScalarTower G R M] {v : ι → M} (hv : Submodule.span R (Set.range v) = ⊤) {w : ι → G} :

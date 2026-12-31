@@ -6,7 +6,6 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
-public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineMap
 public import Mathlib.Geometry.Convex.Star
 public import Mathlib.Tactic.NormNum.Basic
@@ -23,6 +22,8 @@ This file shows that every module over ordered coefficients is a convex space.
 * `ConvexSpace.ofModule`: A semimodule space over a semiring is a convex space.
 * `convexSpaceSelf`: A semiring is a convex space over itself.
 * `IsModuleConvexSpace`: Predicate for a convex space and module structures to be compatible.
+* `IsCancelConvexSpace.of_module`: A torsion-free module over linearly ordered scalars is a
+  cancellative convex space.
 -/
 
 open scoped Pointwise
@@ -30,18 +31,23 @@ open scoped Pointwise
 public noncomputable section
 
 namespace Convexity
-variable {F R M N I : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
+variable {F R M N I : Type*} [Semiring R]
+
+section PartialOrder
+variable [PartialOrder R] [IsStrictOrderedRing R]
 
 section AddCommMonoid
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [SetLike F M]
-  [AddSubmonoidClass F M] [SMulMemClass F R M] {f g : M → N}
+  [AddSubmonoidClass F M] [SMulMemClass F R M] {f : M → N}
 
-/-- Any semimodule over an ordered semiring is a convex space.
+/--
+Any semimodule over an ordered semiring is a convex space.
 
 This is not an instance because it creates a diamond with structural instances such as
 `ConvexSpace R X → ConvexSpace R Y → ConvexSpace R (X × Y)` because
 `(∑ i, f i).fst = ∑ i, (f i).fst` isn't defeq, ultimately because `Finset.sum` isn't a field of
-`AddCommMonoid` but derived from them through recursion. -/
+`AddCommMonoid` but derived from them through recursion.
+-/
 @[expose, implicit_reducible]
 def ConvexSpace.ofModule : ConvexSpace R M where
   sConvexComb w := w.weights.sum fun m r ↦ r • m
@@ -50,7 +56,8 @@ def ConvexSpace.ofModule : ConvexSpace R M where
     simp [Finsupp.sum_mapDomain_index, add_smul, Finsupp.sum_sum_index, Finsupp.sum_smul_index,
       mul_smul, Finsupp.smul_sum]
 
-/-- An ordered ring `R` is a convex space over itself with the convex combination operation being
+/--
+An ordered ring `R` is a convex space over itself with the convex combination operation being
 the weighted sum.
 
 Note that the convex hull of `0` and `1` will only be `[0, 1]` when `R` satisfies `ExistsAddOfLE`.
@@ -130,6 +137,9 @@ lemma subtypeVal_submodule_convexCombPair (S : F) (a b : R) (ha hb hab) (x y : S
 
 instance (S : F) : IsModuleConvexSpace R S where sConvexComb_eq_sum w := by ext; simp [Finsupp.sum]
 
+instance [IsCancelConvexSpace R M] (S : F) : IsCancelConvexSpace R S :=
+  .subtype _ <| isConvexSet_coe _
+
 instance : IsModuleConvexSpace R (M × N) where
   sConvexComb_eq_sum w := by ext <;> simp [Finsupp.sum, Prod.fst_sum, Prod.snd_sum]
 
@@ -191,7 +201,7 @@ instance _root_.SMulCommClass.toIsConvexCombComm : IsConvexCombComm R S M where
   iConvexComb_comm' f g := by
     simp only [iConvexComb_eq_sum, Finsupp.sum, Finset.smul_sum]
     rw [Finset.sum_comm]
-    simp only [smul_comm]
+    simp [smul_comm]
 
 end IsConvexCombComm
 
@@ -204,7 +214,7 @@ end AddCommMonoid
 section AddCommGroup
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [ConvexSpace R M] [IsModuleConvexSpace R M] [ConvexSpace R N] [IsModuleConvexSpace R N]
-  {x y : M} {s t : Set M} {f g : M → N}
+  {x y : M} {s t : Set M}
 
 @[fun_prop]
 lemma isAffineMap_neg : IsAffineMap R fun x : N ↦ -x := .linearMap (-.id)
@@ -239,4 +249,17 @@ lemma IsStarConvexSet.sub (hs : IsStarConvexSet R x s) (ht : IsStarConvexSet R y
   rw [← Set.sub_image_prod]; exact (hs.prod ht).image (by fun_prop)
 
 end AddCommGroup
+end PartialOrder
+
+section LinearOrder
+variable [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [ConvexSpace R M]
+  [IsModuleConvexSpace R M] [Module.IsTorsionFree R M]
+
+/-- A torsion-free module over linearly ordered scalars is a cancellative convex space. -/
+instance IsCancelConvexSpace.of_module : IsCancelConvexSpace R M where
+  eq_of_sConvexComb ha _ _ _ _ _ hw₁ hw₂ h :=
+    (IsRegular.of_pos ha).isSMulRegular <| by
+      simpa [hw₁, hw₂, Finsupp.sum_add_index', add_smul] using h
+
+end LinearOrder
 end Convexity

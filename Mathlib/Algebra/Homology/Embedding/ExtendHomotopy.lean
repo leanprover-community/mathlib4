@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.HomotopyCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The extension functor on the homotopy categories
 
@@ -21,7 +18,7 @@ category `C`, we define a fully faithful functor
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

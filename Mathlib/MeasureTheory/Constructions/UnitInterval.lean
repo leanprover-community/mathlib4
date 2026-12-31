@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The canonical measure on the unit interval
 
@@ -21,8 +18,7 @@ It also contains some basic results on the volume of various interval sets.
 
 @[expose] public section
 
-open scoped unitInterval
-open MeasureTheory Measure Set
+open MeasureTheory Measure
 
 namespace unitInterval
 

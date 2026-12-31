@@ -11,9 +11,6 @@ public meta import Mathlib.Lean.Name
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Commands `#long_names` and `#long_instances`
 
@@ -22,7 +19,7 @@ For finding declarations with excessively long names.
 
 public meta section
 
-open Lean Meta Elab
+open Lean Elab
 
 /-- Helper function for `#long_names` and `#long_instances`. -/
 def printNameHashMap (h : Std.HashMap Name (Array Name)) : IO Unit :=

@@ -21,12 +21,13 @@ closure of the set `{ (x, sin x⁻¹) | x ∈ Ioi 0 }`.
 
 This formalization is part of the UniDistance Switzerland bachelor thesis of Daniele Bolla. A
 similar result has also been independently formalized by Vlad Tsyrklevich
-(https://leanprover.zulipchat.com/#narrow/channel/113489-new-members/topic/golf.20request.3A.20Topologist's.20sine.20curve).
+({url}`https://leanprover.zulipchat.com/#narrow/channel/113489-new-members/topic/golf.20request.3A.20Topologist's.20sine.20curve`).
 -/
 
 @[expose] public section
 
-open Topology Filter Set Real
+open Filter Set Real
+open scoped Topology
 
 namespace TopologistsSineCurve
 
@@ -182,7 +183,7 @@ theorem not_isPathConnected_T : ¬ IsPathConnected T := by
   have ha : 0 < a := by
     obtain ⟨x, hxI, hx_eq⟩ : p t₁ ∈ S := by
       refine (h_pathConn.somePath_mem t₁).elim id fun ⟨y, hy⟩ ↦ ?_
-      have : (p t₁).1 = 0 := by simp only [p, ← hy.2]
+      have : (p t₁).1 = 0 := by simp [p, ← hy.2]
       exact ((show t₁ ≤ t₀ from le_sSup this).not_gt ht₁.1).elim
     simpa only [a, ← hx_eq] using! hxI
   have intervalAZeroSubOfT₀T₁Xcoord : Icc 0 a ⊆ (fun t ↦ (p t).1) '' Icc t₀ t₁ :=
