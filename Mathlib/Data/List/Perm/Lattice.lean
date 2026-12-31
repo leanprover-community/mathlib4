@@ -5,10 +5,10 @@ Authors: Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.List.Forall2
-public import Mathlib.Data.List.TakeDrop
 public import Mathlib.Data.List.Lattice
-public import Mathlib.Data.List.Nodup
+
+import Mathlib.Data.List.Nodup
+import Mathlib.Data.List.TakeDrop
 
 /-!
 # List Permutations and list lattice operations.
@@ -21,12 +21,8 @@ public section
 -- Make sure we don't import algebra
 assert_not_exists Monoid
 
-open Nat
-
 namespace List
 variable {α : Type*}
-
-open Perm (swap)
 
 variable [DecidableEq α]
 

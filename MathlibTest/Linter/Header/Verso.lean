@@ -3,10 +3,24 @@ Copyright (c) 2026 Anne Baanen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Anne Baanen
 -/
+module
 
-import Mathlib.Tactic.Linter.Header
+public import Mathlib.Tactic.Linter.Header
 
-set_option doc.verso true in
+set_option linter.style.header true
+
+set_option doc.verso.module true
+
+set_option doc.verso true
+
+set_option doc.verso false
+
+-- A comment
+
+set_option doc.verso true
+
+set_option doc.verso.suggestions true
+
 /-!
 # Test that Verso docstrings are recognized as module docs.
 -/
@@ -15,7 +29,6 @@ set_option doc.verso true in
 set_option linter.style.header true in
 set_option doc.verso true in
 def foo : Nat := 37
-
 
 -- Make sure Verso is indeed enabled when we do `set_option docs.verso true`.
 

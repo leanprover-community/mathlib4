@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Order.Hom.Monoid
-public import Mathlib.Data.Prod.Lex
 public import Mathlib.Order.Prod.Lex.Hom
 
 /-!
@@ -22,7 +21,6 @@ and projections, making it the coproduct as well.
 ## TODO
 
 Create the "OrdCommMon" category.
-
 -/
 
 @[expose] public section
@@ -53,7 +51,7 @@ lemma fst_mono : Monotone (MonoidHom.fst α β) :=
 
 @[to_additive]
 lemma snd_mono : Monotone (MonoidHom.snd α β) :=
-  fun _ _ ↦ by simp +contextual [Prod.le_def]
+  fun _ _ ↦ by simp [Prod.le_def]
 
 end MonoidHom
 
@@ -94,7 +92,7 @@ lexicographic M ×ₗ N. -/
 @[to_additive (attr := simps!) /-- Given ordered additive monoids M, N, the natural inclusion
 ordered homomorphism from M to the lexicographic M ×ₗ N. -/]
 def inlₗ : α →*o α ×ₗ β where
-  __ := (Prod.Lex.toLexOrderHom).comp (inl α β)
+  __ := Prod.Lex.toLexOrderHom.comp (inl α β).toOrderHom
   map_one' := rfl
   map_mul' := by simp [← toLex_mul]
 
@@ -103,7 +101,7 @@ lexicographic M ×ₗ N. -/
 @[to_additive (attr := simps!) /-- Given ordered additive monoids M, N, the natural inclusion
 ordered homomorphism from N to the lexicographic M ×ₗ N. -/]
 def inrₗ : β →*o (α ×ₗ β) where
-  __ := Prod.Lex.toLexOrderHom.comp (inr α β)
+  __ := Prod.Lex.toLexOrderHom.comp (inr α β).toOrderHom
   map_one' := rfl
   map_mul' := by simp [← toLex_mul]
 

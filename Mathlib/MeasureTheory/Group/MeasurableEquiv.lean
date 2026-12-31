@@ -216,7 +216,7 @@ end MeasurableEquiv
 
 namespace MeasureTheory.Measure
 variable {G A : Type*} [Group G] [MulAction G A] [MeasurableSpace A]
-  [MeasurableConstSMul G A] {μ ν : Measure A} {g : G}
+  [MeasurableConstSMul G A]
 
 noncomputable instance : DistribMulAction Gᵈᵐᵃ (Measure A) where
   smul g μ := μ.map (DomMulAct.mk.symm g⁻¹ • ·)
@@ -237,7 +237,7 @@ lemma domSMul_apply (μ : Measure A) (g : Gᵈᵐᵃ) (s : Set A) :
   exact Set.preimage_smul_inv (DomMulAct.mk.symm g) s
 
 instance : SMulCommClass ℝ≥0 Gᵈᵐᵃ (Measure A) where
-  smul_comm r g μ := show r • μ.map _ = (r • μ).map _ by simp
+  smul_comm r g μ := show r • μ.map _ = (r • μ).map _ by rw [Measure.map_smul _ (by fun_prop)]
 
 instance : SMulCommClass Gᵈᵐᵃ ℝ≥0 (Measure A) := .symm ..
 

@@ -3,28 +3,32 @@ Copyright (c) 2026 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan
 -/
-import Mathlib.Analysis.Polynomial.Basic
-import Mathlib.RingTheory.Polynomial.Content
+module
+
+public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.RingTheory.Polynomial.Content
 
 /-!
 # IMO 2002 Q3
 
-Find all pairs of positive integers $m,n ≥ 3$ for which there exist infinitely many
-positive integers $a$ such that $(a^m+a-1) / (a^n+a^2-1)$ is itself an integer.
+Find all pairs of positive integers `m,n ≥ 3` for which there exist infinitely many
+positive integers `a` such that $`(a^m+a-1) / (a^n+a^2-1)` is itself an integer.
 
 ## Solution
 
-It suffices to find $(m,n)$ pairs for which $a^n+a^2-1 ∣ a^m+a-1$, where both sides are viewed as
-polynomials in $a$. This automatically gives $n ≤ m$, so we have
-$$a^n+a^2-1 ∣ (a^m+a-1)(a+1) - (a^n+a^2-1) = a^m(a+1) - a^n.$$
-Since $a^n$ is coprime to $a^n+a^2-1$ we have $a^n+a^2-1 ∣ a^{m-n}(a+1)-1$, so $n ≤ m-n+1$.
+It suffices to find `(m,n)` pairs for which $`a^n+a^2-1 ∣ a^m+a-1`, where both sides are viewed as
+polynomials in `a`. This automatically gives `n ≤ m`, so we have
+$$`a^n+a^2-1 ∣ (a^m+a-1)(a+1) - (a^n+a^2-1) = a^m(a+1) - a^n.`
+Since $`a^n` is coprime to $`a^n+a^2-1` we have $`a^n+a^2-1 ∣ a^{m-n}(a+1)-1`, so `n ≤ m-n+1`.
 
-Because $n ≥ 3$, there exists a real root $0 < r < 1$ of $a^n+a^2-1$,
-whence $r^{m-n+1}+r^{m-n}-1 = 0$. But we must also have $m-n ≤ 2$, for otherwise
-$$r^{m-n+1}+r^{m-n}-1 ≤ r^n+r^{m-n}-1 < r^n+r^2-1 = 0.$$
-This eliminates all possibilities except $m = 5, n = 3$,
+Because `n ≥ 3`, there exists a real root `0 < r < 1` of $`a^n+a^2-1`,
+whence $`r^{m-n+1}+r^{m-n}-1 = 0`. But we must also have `m-n ≤ 2`, for otherwise
+$$`r^{m-n+1}+r^{m-n}-1 ≤ r^n+r^{m-n}-1 < r^n+r^2-1 = 0.`
+This eliminates all possibilities except `m = 5, n = 3`,
 which is easily seen to satisfy the original condition.
 -/
+
+public section
 
 open Polynomial
 

@@ -198,6 +198,7 @@ Certain instances trigger further searches when they are considered as candidate
 these instances should be assigned a priority lower than the default of 1000 (for example, 900).
 
 The conditions for this rule are as follows:
+
 * a class `C` has instances `instT : C T` and `instT' : C T'`;
 * types `T` and `T'` are both reducible specializations of another type `S`;
 * the parameters supplied to `S` to produce `T` are not (fully) determined by `instT`,
@@ -209,7 +210,7 @@ Note that there is no issue unless `T` and `T'` are reducibly equal to `S`, Othe
 discrimination tree can distinguish them, and the note does not apply.
 
 If the type involved is a free variable (rather than an instantiation of some type `S`),
-the instance priority should be even lower, see Note [lower instance priority].
+the instance priority should be even lower, see {library_note}`lower instance priority`.
 -/
 
 @[to_additive]
@@ -230,6 +231,7 @@ theorem mk_injective : Function.Injective (@ConjClasses.mk α _) := fun _ _ =>
 theorem mk_bijective : Function.Bijective (@ConjClasses.mk α _) :=
   ⟨mk_injective, mk_surjective⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The bijection between a `CommGroup` and its `ConjClasses`. -/
 @[to_additive /-- The bijection between an `AddCommGroup` and its `AddConjClasses`. -/]
 def mkEquiv : α ≃ ConjClasses α :=

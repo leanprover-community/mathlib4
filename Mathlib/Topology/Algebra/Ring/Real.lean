@@ -6,8 +6,8 @@ Authors: Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Data.EReal.Operations
-public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Bornology.Real
 public import Mathlib.Topology.Instances.Int
 public import Mathlib.Topology.Order.MonotoneContinuity
@@ -33,7 +33,7 @@ noncomputable section
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {γ : Type w}
+variable {α : Type u}
 
 instance : NoncompactSpace ℝ := Int.isClosedEmbedding_coe_real.noncompactSpace
 
@@ -84,7 +84,7 @@ instance : IsTopologicalSemiring ℝ≥0 where
   toContinuousMul := continuousMul_induced toRealHom
 
 instance : ContinuousSub ℝ≥0 :=
-  ⟨((continuous_coe.fst'.sub continuous_coe.snd').max continuous_const).subtype_mk _⟩
+  ⟨((continuous_coe.fst'.sub continuous_coe.snd').max continuous_const).nonnegMk _⟩
 
 instance : ContinuousInv₀ ℝ≥0 := inferInstance
 
@@ -98,7 +98,8 @@ end NNReal
 
 namespace ENNReal
 
-open Filter NNReal Set Topology
+open Filter Set Topology
+open scoped NNReal
 
 theorem isEmbedding_coe : IsEmbedding ((↑) : ℝ≥0 → ℝ≥0∞) :=
   coe_strictMono.isEmbedding_of_ordConnected <| by rw [range_coe']; exact ordConnected_Iio
@@ -121,7 +122,7 @@ instance : ContinuousAdd ℝ≥0∞ := by
   · exact tendsto_nhds_top_mono' continuousAt_fst fun p => le_add_right le_rfl
   rcases b with (_ | b)
   · exact tendsto_nhds_top_mono' continuousAt_snd fun p => le_add_left le_rfl
-  simp only [ContinuousAt, some_eq_coe, nhds_coe_coe, ← coe_add, tendsto_map'_iff,
+  simp only [ContinuousAt, optionSome_eq_ofNNReal, nhds_coe_coe, ← coe_add, tendsto_map'_iff,
     Function.comp_def, tendsto_coe, tendsto_add]
 
 instance : ContinuousInv ℝ≥0∞ := ⟨OrderIso.invENNReal.continuous⟩
