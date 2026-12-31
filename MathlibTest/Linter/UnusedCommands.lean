@@ -1,0 +1,321 @@
+module
+
+import Mathlib.Init
+import Mathlib.Tactic.Linter.UnusedCommands
+meta import Lean.Parser.Module
+
+/-!
+# Tests for the `unusedCommands` linter
+
+The linter runs at the end of a module, where `#guard_msgs` cannot see its messages. For this
+reason, the tests parse a string as if it were a module and run the linter on the result.
+-/
+
+set_option linter.unusedCommands true
+
+open Lean Elab Command Mathlib.Linter.UnusedCommands in
+/-- `lint source` runs the `unusedCommands` linter on the commands in `source`. If the linter flags
+some commands, then `lint` also shows the text that remains after removing them. -/
+meta partial def lint (source : String) : CommandElabM Unit := do
+  let env ← getEnv
+  let ictx := Parser.mkInputContext source "<input>"
+  let rec parse (state : Parser.ModuleParserState) (messages : MessageLog) (cmds : Array Syntax) :
+      Array Syntax :=
+    let (cmd, state, messages) := Parser.parseCommand ictx { env, options := {} } state messages
+    if Parser.isTerminalCommand cmd then cmds else parse state messages (cmds.push cmd)
+  let cmds := parse {} {} #[]
+  withReader ({ · with fileMap := ictx.fileMap }) <| unusedCommands.run cmds
+  -- Apply the last edit first, so that the positions of the other ones stay valid.
+  let mut result := source
+  for block in (unusedBlocks cmds).reverse do
+    if let some (range, newText) := block.edit? source then
+      result := String.Pos.Raw.extract result 0 range.start ++ newText ++
+        String.Pos.Raw.extract result range.stop result.rawEndPos
+  if result != source then
+    logInfo m!"After the edit:\n{result}<end of file>"
+
+/-! ## A whole section -/
+
+/--
+warning: These commands are unused:
+  section
+  variable (n : Nat)
+  open Nat
+  end
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+theorem X : True := trivial
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "section
+variable (n : Nat)
+open Nat
+end
+theorem X : True := trivial
+"
+
+-- Nested scopes give a single warning. Only the first line of each command is printed.
+/--
+warning: These commands are unused:
+  universe u
+  @[expose] public noncomputable section A
+  namespace B.C
+  variable (n : Nat) …
+  end B.C
+  end A
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+theorem X : True := trivial
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "theorem X : True := trivial
+universe u
+@[expose] public noncomputable section A
+namespace B.C
+variable (n : Nat)
+  (m : Nat)
+end B.C
+end A
+"
+
+/-! ## The end of a scope that is used -/
+
+/--
+warning: These commands are unused:
+  variable (m : Nat)
+  include m
+  omit m
+  set_option autoImplicit true
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+section
+variable (n : Nat)
+theorem X : n = n := rfl
+end
+theorem Y : True := trivial
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "section
+variable (n : Nat)
+theorem X : n = n := rfl
+variable (m : Nat)
+include m
+omit m
+set_option autoImplicit true
+end
+theorem Y : True := trivial
+"
+
+-- A command inside an inner scope uses the outer scopes as well.
+#guard_msgs in
+run_cmd lint "namespace A
+open Nat
+section
+variable (n : Nat)
+theorem X : n = n := rfl
+end
+end A
+"
+
+-- Module docstrings use the scope, since Verso elaborates them.
+#guard_msgs in
+run_cmd lint "section
+open Nat
+/-! A module docstring. -/
+end
+"
+
+/-! ## Scopes with several components -/
+
+-- `end B` and `end A` close the two scopes of `namespace A.B`.
+/--
+warning: These commands are unused:
+  namespace A.B
+  end B
+  end A
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+theorem X : True := trivial
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "namespace A.B
+end B
+end A
+theorem X : True := trivial
+"
+
+-- Here `end B` is needed.
+#guard_msgs in
+run_cmd lint "namespace A.B
+end B
+theorem X : True := trivial
+end A
+"
+
+-- Only the inner scope is unused, so `end A.B` becomes `end A`.
+/--
+warning: These commands are unused:
+  namespace B
+  open Nat
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands and write `end A`
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+namespace A
+theorem X : True := trivial
+end A
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "namespace A
+theorem X : True := trivial
+namespace B
+open Nat
+end A.B
+"
+
+/-! ## Commands with `in` -/
+
+-- The variable is only available until the end of the `in`.
+/--
+warning: This command is unused:
+  open Nat in …
+
+Hint: Its scope ends before another command could use it.
+  [apply] Remove the unused command
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+theorem X : True := trivial
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "open Nat in
+variable (n : Nat)
+theorem X : True := trivial
+"
+
+#guard_msgs in
+run_cmd lint "section
+open Nat in
+theorem X : True := trivial
+end
+"
+
+/-! ## The end of the module -/
+
+-- The linter does not flag `section` and `set_option` at the end of the module.
+/--
+warning: This command is unused:
+  open Nat
+
+Hint: Its scope ends before another command could use it.
+  [apply] Remove the unused command
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+public section
+theorem X : True := trivial
+section
+set_option linter.unusedCommands true
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "public section
+theorem X : True := trivial
+section
+open Nat
+set_option linter.unusedCommands true
+"
+
+/-! ## Blank lines and comments -/
+
+-- The edit keeps the comment after the block and one of the two blank lines around the block. The
+-- second block is at the end of the file, so its edit does not leave a blank line there.
+/--
+warning: These commands are unused:
+  section
+  open Nat
+  end
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+warning: This command is unused:
+  open Nat
+
+Hint: Its scope ends before another command could use it.
+  [apply] Remove the unused command
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+theorem X : True := trivial
+
+-- A comment about `Y`.
+theorem Y : True := trivial
+<end of file>
+-/
+#guard_msgs (whitespace := exact) in
+run_cmd lint "theorem X : True := trivial
+
+section
+
+open Nat
+
+end
+
+-- A comment about `Y`.
+theorem Y : True := trivial
+
+open Nat
+"
+
+/-! ## Syntax errors -/
+
+-- Lean cannot parse the command inside the section, but the section is not empty.
+#guard_msgs in
+run_cmd lint "section
+thoerem X : True := trivial
+end
+"
+
+/-! ## The option -/
+
+set_option linter.unusedCommands false in
+#guard_msgs (warning, drop info) in
+run_cmd lint "section
+end
+theorem X : True := trivial
+"
