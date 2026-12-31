@@ -28,7 +28,7 @@ pushforwards, maps on the range, restrictions, and restriction to a sub-σ-algeb
 
 noncomputable section
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 namespace MeasureTheory
 
@@ -525,7 +525,6 @@ def restrictₗ (i : Set α) : VectorMeasure α M →ₗ[R] VectorMeasure α M w
   map_smul' _ _ := restrict_smul _
 
 end
-
 
 section Trim
 

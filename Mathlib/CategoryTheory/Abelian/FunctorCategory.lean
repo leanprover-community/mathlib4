@@ -15,7 +15,6 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace CategoryTheory

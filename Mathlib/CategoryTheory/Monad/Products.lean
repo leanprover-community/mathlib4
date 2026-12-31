@@ -23,14 +23,13 @@ is a monadic right adjoint.
 
 @[expose] public section
 
-
 noncomputable section
 
 universe v u
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C] (X : C)
 
@@ -81,7 +80,6 @@ def coalgebraEquivOver : Coalgebra (prodComonad X) ≌ Over X where
 end
 
 section
-
 
 variable [HasBinaryCoproducts C]
 

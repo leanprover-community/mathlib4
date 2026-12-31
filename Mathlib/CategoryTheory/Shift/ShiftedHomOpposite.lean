@@ -24,7 +24,8 @@ in a pretriangulated category `C`.
 
 namespace CategoryTheory
 
-open Category Pretriangulated.Opposite Pretriangulated
+open Category Pretriangulated
+open scoped Pretriangulated.Opposite
 
 variable {C : Type*} [Category* C] [HasShift C ℤ] {X Y Z : C}
 
@@ -110,13 +111,12 @@ lemma opEquiv'_symm_comp (f : Y ⟶ X) {n a : ℤ} (x : Opposite.op (Z⟦a⟧) �
     (opEquiv' n a a' h).symm (x ≫ f.op⟦n⟧') = f ≫ (opEquiv' n a a' h).symm x :=
   Quiver.Hom.op_inj (by simp [opEquiv'_symm_apply, opEquiv_symm_apply])
 
-lemma opEquiv'_zero_add_symm (a : ℤ) (f : Opposite.op (Y⟦a⟧) ⟶ (Opposite.op X)⟦(0 : ℤ)⟧) :
+lemma opEquiv'_zero_add_symm (a : ℤ) (f : Opposite.op (Y⟦a⟧) ⟶ (Opposite.op X)⟦0⟧) :
     (opEquiv' 0 a a (zero_add a)).symm f =
       ((shiftFunctorZero Cᵒᵖ ℤ).hom.app _).unop ≫ f.unop := by
   simp [opEquiv'_symm_apply, opEquiv_symm_apply, shiftFunctorAdd'_add_zero,
     opShiftFunctorEquivalence_zero_unitIso_inv_app]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma opEquiv'_add_symm (n m a a' a'' : ℤ) (ha' : n + a = a') (ha'' : m + a' = a'')
     (x : (Opposite.op (Y⟦a⟧) ⟶ (Opposite.op X)⟦m + n⟧)) :
     (opEquiv' (m + n) a a'' (by lia)).symm x =

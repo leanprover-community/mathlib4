@@ -18,14 +18,16 @@ made up only of associators, unitors, and identities.
 
 The function defined here is a meta reimplementation of the formalized coherence theorems provided
 in the following files:
-- Mathlib.CategoryTheory.Monoidal.Free.Coherence
-- Mathlib.CategoryTheory.Bicategory.Coherence
+
+* Mathlib.CategoryTheory.Monoidal.Free.Coherence
+* Mathlib.CategoryTheory.Bicategory.Coherence
 
 See these files for a mathematical explanation of the proof of the coherence theorem.
 
 The actual tactics that users will use are given in
-- `Mathlib/Tactic/CategoryTheory/Monoidal/PureCoherence.lean`
-- `Mathlib/Tactic/CategoryTheory/Bicategory/PureCoherence.lean`
+
+* `Mathlib/Tactic/CategoryTheory/Monoidal/PureCoherence.lean`
+* `Mathlib/Tactic/CategoryTheory/Bicategory/PureCoherence.lean`
 -/
 
 public meta section
@@ -44,9 +46,9 @@ structure Normalize.Result where
   toNormalize : Mor₂Iso
   deriving Inhabited
 
-open Mor₂Iso MonadMor₂Iso
+open MonadMor₂Iso
 
-variable {ρ : Type} [Context ρ] [MonadMor₁ (CoherenceM ρ)] [MonadMor₂Iso (CoherenceM ρ)]
+variable {ρ : Type} [MonadMor₁ (CoherenceM ρ)] [MonadMor₂Iso (CoherenceM ρ)]
 
 /-- Meta version of `CategoryTheory.FreeBicategory.normalizeIso`. -/
 def normalize (p : NormalizedHom) (f : Mor₁) :

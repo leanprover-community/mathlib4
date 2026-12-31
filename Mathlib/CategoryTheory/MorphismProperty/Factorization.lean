@@ -58,8 +58,6 @@ namespace MapFactorizationData
 
 attribute [reassoc (attr := simp)] fac
 
-variable {X Y : C} (f : X ⟶ Y)
-
 /-- The opposite of a factorization. -/
 @[simps]
 def op {X Y : C} {f : X ⟶ Y} (hf : MapFactorizationData W₁ W₂ f) :
@@ -115,7 +113,7 @@ lemma comp_eq_top_iff : W₁.comp W₂ = ⊤ ↔ HasFactorization W₁ W₂ := b
   constructor
   · intro h
     refine ⟨fun f => ?_⟩
-    have : W₁.comp W₂ f := by simp only [h, top_apply]
+    have : W₁.comp W₂ f := by simp [h]
     exact ⟨this.some⟩
   · intro
     ext X Y f

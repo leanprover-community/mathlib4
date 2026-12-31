@@ -14,9 +14,6 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Tactic.Positivity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounds for values of Dirichlet characters
 
@@ -46,6 +43,5 @@ lemma norm_le_one (a : ZMod n) : ‖χ a‖ ≤ 1 := by
   · exact (χ.unit_norm_eq_one h.unit).le
   · rw [χ.map_nonunit h, norm_zero]
     exact zero_le_one
-
 
 end DirichletCharacter

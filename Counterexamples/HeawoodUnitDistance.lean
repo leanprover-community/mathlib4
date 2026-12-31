@@ -16,10 +16,11 @@ Besides being 3-regular and symmetric it has a number of interesting properties:
 it is the unique (3,6)-cage, it can be embedded on the torus with dual `K₇` and so on.
 
 In 1972 Chvátal wrote of a "suspicion" that the Heawood graph was not unit-distance embeddable
-into the Euclidean plane (Problem 21 in [chvatal1972]). In 2009 Gerbracht disproved the suspicion
-by presenting an explicit embedding [gerbracht2009], but the embeddings presented there are
-very hard to describe: the minimal polynomials of their vertex coordinates go up to degree 79.
-Other embeddings found since then, such as the one in [hong2014], suffer from the same
+into the Euclidean plane (Problem 21 in {cite "chvatal1972"}[Chvátal–Klarner–Knuth 1972]). In 2009
+Gerbracht disproved the suspicion by presenting an explicit embedding
+{cite "gerbracht2009"}[Gerbracht 2009], but the embeddings presented there are very hard to
+describe: the minimal polynomials of their vertex coordinates go up to degree 79. Other embeddings
+found since then, such as the one in {cite "hong2014"}[Hong–Ismailescu 2014], suffer from the same
 complexity issue.
 
 This file formalises a much simpler embedding, independently found by Moritz Firsching [in July 2016](https://mathoverflow.net/q/244604)
@@ -36,30 +37,30 @@ open Finset
 /-- The Heawood graph, a notable simple graph on 14 vertices. The numbering corresponds to a
 typical [Hamiltonian cycle-and-arcs drawing](https://commons.wikimedia.org/wiki/File:Heawood_Graph.svg). -/
 def heawoodGraph : SimpleGraph (Fin 14) where
-  Adj i j := (i - j).1 = 1            ∨ (j - i).1 = 1 ∨
-             (i - j).1 = 5 ∧ Even j.1 ∨ (j - i).1 = 5 ∧ Even i.1
+  Adj i j := (i - j).val = 1            ∨ (j - i).val = 1 ∨
+             (i - j).val = 5 ∧ Even j.val ∨ (j - i).val = 5 ∧ Even i.val
 
 instance : DecidableRel heawoodGraph.Adj :=
   inferInstanceAs <| DecidableRel fun (i j : Fin 14) ↦
-    (i - j).1 = 1 ∨ (j - i).1 = 1 ∨ (i - j).1 = 5 ∧ Even j.1 ∨ (j - i).1 = 5 ∧ Even i.1
+    (i - j).val = 1 ∨ (j - i).val = 1 ∨ (i - j).val = 5 ∧ Even j.val ∨ (j - i).val = 5 ∧ Even i.val
 
 lemma heawoodGraph_edgeFinset :
     heawoodGraph.edgeFinset = (univ.image fun i ↦ s(i, i + 1)) ∪
-      (univ.filter (Even ·.1)).image fun i ↦ s(i, i + 5) := by
+      (univ.filter (Even ·.val)).image fun i ↦ s(i, i + 5) := by
   decide +kernel
 
 lemma card_heawoodGraph_edgeFinset : #heawoodGraph.edgeFinset = 21 := by
   rw [heawoodGraph_edgeFinset]; decide
 
 lemma heawoodGraph_neighborFinset (i : Fin 14) :
-    heawoodGraph.neighborFinset i = {i + 1, i - 1, if Even i.1 then i + 5 else i - 5} := by
+    heawoodGraph.neighborFinset i = {i + 1, i - 1, if Even i.val then i + 5 else i - 5} := by
   revert i; decide +kernel
 
 /-- The Heawood graph is 3-regular. -/
 lemma isRegularOfDegree_heawoodGraph : heawoodGraph.IsRegularOfDegree 3 := fun i ↦ by
   rw [← card_neighborFinset_eq_degree, heawoodGraph_neighborFinset]; revert i; decide
 
-/-! ### A key number -/
+/-! ## A key number -/
 
 namespace Heawood
 
@@ -81,7 +82,7 @@ lemma root_bounds : c ∈ Set.Ioo (-1 / 3) (-5 / 16) :=
 lemma root_equation : 2 * c ^ 3 + 3 * c + 1 = 0 :=
   exists_root_in_Ioo.choose_spec.2
 
-/-! ### The embedding proper -/
+/-! ## The embedding proper -/
 
 /-- Notation for the Euclidean plane. -/
 notation "Plane" => EuclideanSpace ℝ (Fin 2)

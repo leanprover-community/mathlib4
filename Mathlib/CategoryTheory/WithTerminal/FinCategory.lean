@@ -18,10 +18,9 @@ and likewise if `C` has finitely many morphisms as well.
 
 @[expose] public section
 
-
 universe v u
 
-variable (C : Type u) [CategoryTheory.Category.{v} C]
+variable (C : Type u)
 
 namespace CategoryTheory.WithTerminal
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Iso
 public import Mathlib.CategoryTheory.NatTrans
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of functors and natural transformations between two fixed categories.
 
@@ -38,11 +35,11 @@ namespace CategoryTheory
 -- declare the `v`'s first; see note [category theory universes].
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-open NatTrans Category CategoryTheory.Functor
+open NatTrans
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 variable {E : Type u₃} [Category.{v₃} E] {E' : Type u₄} [Category.{v₄} E']
-variable {F G H I : C ⥤ D}
+variable {F G H : C ⥤ D}
 
 attribute [local grind =] NatTrans.id_app' in
 /-- `Functor.category C D` gives the category structure on functors and natural transformations
@@ -63,7 +60,7 @@ namespace NatTrans
 @[ext, grind ext, to_dual self]
 theorem ext' {α β : F ⟶ G} (w : α.app = β.app) : α = β := NatTrans.ext w
 
-@[simp, to_dual self]
+@[simp, cat_nf, to_dual self]
 theorem vcomp_eq_comp (α : F ⟶ G) (β : G ⟶ H) : vcomp α β = α ≫ β := rfl
 
 @[to_dual self]
@@ -72,10 +69,10 @@ theorem vcomp_app' (α : F ⟶ G) (β : G ⟶ H) (X : C) : (α ≫ β).app X = �
 @[to_dual self]
 theorem congr_app {α β : F ⟶ G} (h : α = β) (X : C) : α.app X = β.app X := by rw [h]
 
-@[simp, grind =]
+@[simp, cat_nf, grind =]
 theorem id_app (F : C ⥤ D) (X : C) : (𝟙 F : F ⟶ F).app X = 𝟙 (F.obj X) := rfl
 
-@[simp, grind _=_, to_dual self, map (attr := reassoc)]
+@[simp, cat_nf, grind _=_, to_dual self, map (attr := reassoc)]
 theorem comp_app {F G H : C ⥤ D} (α : F ⟶ G) (β : G ⟶ H) (X : C) :
     (α ≫ β).app X = α.app X ≫ β.app X := rfl
 

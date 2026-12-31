@@ -6,8 +6,8 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Algebra.Algebra.Defs
+public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.TransferInstance
-public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
 /-!
@@ -25,7 +25,7 @@ to talk about a `Module R X` structure,
 we need `Preadditive C` as a prerequisite typeclass for `Linear R C`.
 This makes for longer signatures than would be ideal.
 
-## Future work
+## TODO
 
 It would be nice to have a usable framework of enriched categories in which this would just be
 a category enriched in `Module R`.
@@ -34,10 +34,6 @@ a category enriched in `Module R`.
 @[expose] public section
 
 universe w v u
-
-open CategoryTheory.Limits
-
-open LinearMap
 
 namespace CategoryTheory
 
@@ -58,8 +54,6 @@ attribute [simp] Linear.smul_comp Linear.comp_smul
 
 -- (the linter doesn't like `simp` on the `_assoc` lemma)
 end CategoryTheory
-
-open CategoryTheory
 
 namespace CategoryTheory.Linear
 

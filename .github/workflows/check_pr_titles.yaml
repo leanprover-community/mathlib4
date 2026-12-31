@@ -24,7 +24,7 @@ jobs:
         with:
           ref: master
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -77,7 +77,7 @@ jobs:
           header: 'PR Title Check'
           message: |
             ### 🚨 PR Title Needs Formatting
-            Please update the title to match our [commit style conventions](https://leanprover-community.github.io/contribute/commit.html).
+            Please update the title to match our [commit style conventions](https://mathlib.org/contribute/commit.html).
 
             Errors from script:
             ```
@@ -128,5 +128,5 @@ jobs:
           only_update: true
           message: |
             ### ✅ PR Title Formatted Correctly
-            The title of this PR has been updated to match our [commit style conventions](https://leanprover-community.github.io/contribute/commit.html).
+            The title of this PR has been updated to match our [commit style conventions](https://mathlib.org/contribute/commit.html).
             Thank you!

@@ -21,6 +21,7 @@ We include lemmas for simplifying equations involving projections and coprojecti
 braiding and associating isomorphisms, and the product comparison morphism.
 
 ## References
+
 * [Stacks: Products of pairs](https://stacks.math.columbia.edu/tag/001R)
 * [Stacks: coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
 -/
@@ -30,8 +31,6 @@ braiding and associating isomorphisms, and the product comparison morphism.
 universe v v₁ u u₁ u₂
 
 namespace CategoryTheory.Limits
-
-open WalkingPair
 
 variable {C : Type u} [Category.{v} C] {X Y : C}
 
@@ -419,7 +418,7 @@ end ProdFunctor
 
 section swap
 
-variable {C} {s : BinaryFan X Y} {t : BinaryFan Y X}
+variable {C}
 
 /-- Construct `HasBinaryProduct Y X` from `HasBinaryProduct X Y`.
 This can't be an instance, as it would cause a loop in typeclass search. -/

@@ -8,7 +8,6 @@ module
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 
-
 /-! # Basic results on conditionally complete partial orders
 
 This file contains some basic results on conditionally complete partial orders, and is intended
@@ -22,7 +21,7 @@ public section
 -- Guard against import creep
 assert_not_exists Multiset
 
-open OrderDual Set
+open Set
 
 variable {α : Type*}
 
@@ -118,12 +117,12 @@ protected theorem DirectedOn.lt_csSup_of_lt (hd : DirectedOn (· ≤ ·) s) (hs 
 theorem csSup_singleton (a : α) : sSup {a} = a :=
   isGreatest_singleton.csSup_eq
 
-@[simp]
+@[to_dual (attr := simp)]
 theorem csInf_Ici {α : Type*} [ConditionallyCompletePartialOrderInf α] {a : α} :
     sInf (Ici a) = a :=
   isLeast_Ici.csInf_eq
 
-@[simp]
+@[to_dual (attr := simp)]
 theorem csInf_Ico {α : Type*} [ConditionallyCompletePartialOrderInf α] {a b : α} (h : a < b) :
     sInf (Ico a b) = a :=
   (isLeast_Ico h).csInf_eq
@@ -132,14 +131,6 @@ theorem csInf_Ico {α : Type*} [ConditionallyCompletePartialOrderInf α] {a b : 
 theorem csInf_Icc {α : Type*} [ConditionallyCompletePartialOrderInf α] {a b : α}
     (h : a ≤ b) : sInf (Icc a b) = a :=
   (isLeast_Icc h).csInf_eq
-
-@[to_dual existing, simp]
-theorem csSup_Iic : sSup (Iic a) = a :=
-  isGreatest_Iic.csSup_eq
-
-@[to_dual existing, simp]
-theorem csSup_Ioc (h : a < b) : sSup (Ioc a b) = b :=
-  (isGreatest_Ioc h).csSup_eq
 
 @[simp]
 theorem csSup_Icc {a b : α} (h : a ≤ b) : sSup (Icc a b) = b :=
@@ -153,7 +144,7 @@ end ConditionallyCompletePartialOrderSup
 
 section ConditionallyCompletePartialOrder
 
-variable [ConditionallyCompletePartialOrder α] {s : Set α} {a : α}
+variable [ConditionallyCompletePartialOrder α] {s : Set α}
 
 protected theorem DirectedOn.subset_Icc_csInf_csSup (hdb : DirectedOn (· ≥ ·) s)
     (hda : DirectedOn (· ≤ ·) s) (hb : BddBelow s) (ha : BddAbove s) :

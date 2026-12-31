@@ -17,14 +17,14 @@ the smallest subsheaf of `F` containing `𝒮`.
 
 ## Main declarations
 
-- `CategoryTheory.Precoverage.subsheafify`: `K`-sheafification of family of sets `𝒮` in a presheaf
+* `CategoryTheory.Precoverage.subsheafify`: `K`-sheafification of family of sets `𝒮` in a presheaf
   `F`. This is only a sheaf if `F` itself is a sheaf.
-- `CategoryTheory.Precoverage.small_subsheafify_of_small`: If all the sets in the family `𝒮`
+* `CategoryTheory.Precoverage.small_subsheafify_of_small`: If all the sets in the family `𝒮`
   are small, then the `K`-sheafification is again small.
 
-## TODOs
+## TODO
 
-- Relate `Precoverage.subsheafify K` with `Subfunctor.sheafify` for the Grothendieck topology
+* Relate `Precoverage.subsheafify K` with `Subfunctor.sheafify` for the Grothendieck topology
   `Precoverage.toGrothendieck K`.
 -/
 
@@ -63,8 +63,6 @@ a sheaf for `K`, this is the smallest subsheaf of `F` containing `𝒮`. -/
 def subsheafify (𝒮 : ∀ Z : C, Set (F.obj (.op Z))) : Subfunctor F where
   obj U := { x | K.SubsheafClosure 𝒮 U.unop x }
   map _ _ ht := .restrict _ ht
-
-variable (𝒮 : ∀ Z : C, Set (F.obj (.op Z)))
 
 /-- If `F` is a sheaf for `R` and `R ∈ K X`, then the `K`-sheafification of `𝒮` is a
 sheaf for `R`. -/
@@ -132,7 +130,7 @@ lemma small_subsheafify_of_small
       grind [Witness.eval]
     | amalgamate hR hy hmem ht ih =>
       choose x hx using ih
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/14727, the proof
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/14727`, the proof
       `exact ⟨.amalgamate hR x, by simp [Witness.eval, hx]; grind⟩` was sufficient. The `grind`
       now fails to instantiate the remaining existential with `hy`, because `simp` leaves the
       family eta-expanded as `fun x x_1 hr ↦ y x_1 hr`, and `grind` does not identify

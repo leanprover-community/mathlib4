@@ -27,7 +27,8 @@ see `Exact.op` and `Exact.unop`.
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject Preadditive
+open Category Limits Preadditive
+open scoped ZeroObject
 
 variable {C D : Type*} [Category* C] [Category* D]
 
@@ -342,7 +343,7 @@ lemma RightHomologyData.exact_iff_mono_g' [S.HasHomology] (h : RightHomologyData
 
 /-- Given an exact short complex `S` and a limit kernel fork `kf` for `S.g`, this is the
 left homology data for `S` with `K := kf.pt` and `H := 0`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def Exact.leftHomologyDataOfIsLimitKernelFork
     (hS : S.Exact) [HasZeroObject C] (kf : KernelFork S.g) (hkf : IsLimit kf) :
     S.LeftHomologyData where
@@ -364,7 +365,7 @@ noncomputable def Exact.leftHomologyDataOfIsLimitKernelFork
 
 /-- Given an exact short complex `S` and a colimit cokernel cofork `cc` for `S.f`, this is the
 right homology data for `S` with `Q := cc.pt` and `H := 0`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def Exact.rightHomologyDataOfIsColimitCokernelCofork
     (hS : S.Exact) [HasZeroObject C] (cc : CokernelCofork S.f) (hcc : IsColimit cc) :
     S.RightHomologyData where
@@ -480,8 +481,6 @@ lemma Exact.isZero_X₂_iff (hS : S.Exact) : IsZero S.X₂ ↔ S.f = 0 ∧ S.g =
   · rintro ⟨hf, hg⟩
     exact hS.isZero_X₂ hf hg
 
-variable (S)
-
 /-- A splitting for a short complex `S` consists of the data of a retraction `r : X₂ ⟶ X₁`
 of `S.f` and section `s : X₃ ⟶ X₂` of `S.g` which satisfy `r ≫ S.f + S.g ≫ s = 𝟙 _` -/
 structure Splitting (S : ShortComplex C) where
@@ -499,8 +498,6 @@ structure Splitting (S : ShortComplex C) where
 namespace Splitting
 
 attribute [reassoc (attr := simp)] f_r s_g
-
-variable {S}
 
 @[reassoc]
 lemma r_f (s : S.Splitting) : s.r ≫ S.f = 𝟙 _ - S.g ≫ s.s := by rw [← s.id, add_sub_cancel_right]
@@ -547,7 +544,7 @@ lemma ext_s (s s' : S.Splitting) (h : s.s = s'.s) : s = s' := by
   congr
 
 /-- The left homology data on a short complex equipped with a splitting. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def leftHomologyData [HasZeroObject C] (s : S.Splitting) :
     LeftHomologyData S := by
   have hi := KernelFork.IsLimit.ofι S.f S.zero
@@ -571,7 +568,7 @@ noncomputable def leftHomologyData [HasZeroObject C] (s : S.Splitting) :
       hπ := hπ }
 
 /-- The right homology data on a short complex equipped with a splitting. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def rightHomologyData [HasZeroObject C] (s : S.Splitting) :
     RightHomologyData S := by
   have hp := CokernelCofork.IsColimit.ofπ S.g S.zero
@@ -593,9 +590,8 @@ noncomputable def rightHomologyData [HasZeroObject C] (s : S.Splitting) :
       wι := wι
       hι := hι }
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The homology data on a short complex equipped with a splitting. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def homologyData [HasZeroObject C] (s : S.Splitting) : S.HomologyData where
   left := s.leftHomologyData
   right := s.rightHomologyData
@@ -674,8 +670,6 @@ def ofIsZero (h₁ : IsZero S.X₁) (h₂ : IsZero S.X₂) (h₃ : IsZero S.X₃
 
 variable {S}
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The splitting of the short complex `S.op` deduced from a splitting of `S`. -/
 @[simps]
 def op (h : Splitting S) : Splitting S.op where
@@ -688,8 +682,6 @@ def op (h : Splitting S) : Splitting S.op where
       Quiver.Hom.unop_op, unop_id, ← h.id]
     abel)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The splitting of the short complex `S.unop` deduced from a splitting of `S`. -/
 @[simps]
 def unop {S : ShortComplex Cᵒᵖ} (h : Splitting S) : Splitting S.unop where
@@ -714,7 +706,6 @@ end Splitting
 
 section Balanced
 
-variable {S}
 variable [Balanced C]
 
 namespace Exact
@@ -810,7 +801,6 @@ lemma mono_τ₂_of_exact_of_mono {S₁ S₂ : ShortComplex C} (φ : S₁ ⟶ S�
 
 attribute [local instance] balanced_opposite
 
-set_option backward.defeqAttrib.useBackward true in
 lemma epi_τ₂_of_exact_of_epi {S₁ S₂ : ShortComplex C} (φ : S₁ ⟶ S₂)
     (h₂ : S₂.Exact) [Epi S₁.g] [Epi S₂.g] [Epi φ.τ₁] [Epi φ.τ₃] : Epi φ.τ₂ := by
   have : Mono S₁.op.f := by dsimp; infer_instance
@@ -860,15 +850,9 @@ noncomputable def kernelSequence : ShortComplex C :=
 noncomputable def cokernelSequence : ShortComplex C :=
   ShortComplex.mk _ _ (cokernel.condition f)
 
-set_option backward.defeqAttrib.useBackward true in
-instance : Mono (kernelSequence f).f := by
-  dsimp
-  infer_instance
+instance : Mono (kernelSequence f).f := inferInstanceAs (Mono (kernel.ι f))
 
-set_option backward.defeqAttrib.useBackward true in
-instance : Epi (cokernelSequence f).g := by
-  dsimp
-  infer_instance
+instance : Epi (cokernelSequence f).g := inferInstanceAs (Epi (cokernel.π f))
 
 lemma kernelSequence_exact : (kernelSequence f).Exact :=
   exact_of_f_is_kernel _ (kernelIsKernel f)
@@ -902,8 +886,6 @@ lemma quasiIso_iff_of_zeros {S₁ S₂ : ShortComplex C} (φ : S₁ ⟶ S₂)
     · rw [← cancel_mono φ.τ₂, assoc, h₁.lift_f, liftCycles_i, id_comp]
     · rw [← cancel_mono S₂.iCycles, assoc, liftCycles_i, h₁.lift_f, id_comp]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a morphism of short complexes `φ : S₁ ⟶ S₂` in an abelian category, if `S₁.g = 0`
 (e.g when `S₁` is of the form `S₁.X₁ ⟶ S₁.X₂ ⟶ 0`) and both `S₂.f` and `S₂.g` are zero
 (e.g when `S₂` is of the form `0 ⟶ S₂.X₂ ⟶ 0`), then `φ` is a quasi-isomorphism iff
@@ -957,7 +939,6 @@ lemma Exact.liftFromProjective_comp
   dsimp [liftFromProjective]
   rw [← toCycles_i, Projective.factorThru_comp_assoc, liftCycles_i]
 
-
 end Abelian
 
 end ShortComplex
@@ -973,13 +954,11 @@ instance : F.PreservesMonomorphisms where
     exact ((S.map F).exact_iff_mono (by simp [S])).1
       (((S.exact_iff_mono rfl).2 hf).map F)
 
-
 instance : F.PreservesEpimorphisms where
   preserves {X Y} f hf := by
     let S := ShortComplex.mk f (0 : Y ⟶ Y) comp_zero
     exact ((S.map F).exact_iff_epi (by simp [S])).1
       (((S.exact_iff_epi rfl).2 hf).map F)
-
 
 end Functor
 
