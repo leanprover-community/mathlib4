@@ -600,7 +600,7 @@ def latticeHomCongrLeft (e : α₁ ≃o α₂) : LatticeHom α₁ β ≃ Lattice
 
 /-- Postcomposition with an order isomorphism as an equivalence between types of `⊔`- and
 `⊓`-preserving maps. TODO: with an instance `Lattice (LatticeHom α β)` this can be promoted to an
-order isomorphism.  -/
+order isomorphism. -/
 @[simps! apply]
 def latticeHomCongrRight (e : β₁ ≃o β₂) : LatticeHom α β₁ ≃ LatticeHom α β₂ where
   toFun := (LatticeHom.ofClass e).comp
