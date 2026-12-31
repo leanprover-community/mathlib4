@@ -133,7 +133,7 @@ lemma eq_iff {x y : X.N} :
 
 section
 
-variable {A : X.Subcomplex} (x y : X.N) {A : X.Subcomplex}
+variable (x y : X.N) {A : X.Subcomplex}
   (hx : x.simplex ∈ A.obj _) (hy : y.simplex ∈ A.obj _)
 
 /-- If `A : X.Subcomplex`, this constructs an element in `A.toSSet.N`
