@@ -25,8 +25,6 @@ functor from the walking pair, hitting the given objects.
 
 universe v v₁ u u₁ u₂
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 /-- The type of objects for the diagram indexing a binary (co)product. -/
@@ -95,6 +93,7 @@ theorem WalkingPair.equivBool_symm_apply_false : WalkingPair.equivBool.symm fals
 variable {C : Type u}
 
 /-- The function on the walking pair, sending the two points to `X` and `Y`. -/
+@[implicit_reducible]
 def pairFunction (X Y : C) : WalkingPair → C := fun j => WalkingPair.casesOn j X Y
 
 @[simp]

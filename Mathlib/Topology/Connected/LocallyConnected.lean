@@ -10,7 +10,7 @@ public import Mathlib.Topology.Connected.Clopen
 /-!
 # Locally connected topological spaces
 
-A topological space is **locally connected** if each neighborhood filter admits a basis
+A topological space is *locally connected* if each neighborhood filter admits a basis
 of connected _open_ sets. Local connectivity is equivalent to each point having a basis
 of connected (not necessarily open) sets --- but in a non-trivial way, so we choose this definition
 and prove the equivalence later in `locallyConnectedSpace_iff_connected_basis`.
@@ -18,16 +18,16 @@ and prove the equivalence later in `locallyConnectedSpace_iff_connected_basis`.
 
 public section
 
-open Set Topology
+open Set
+open scoped Topology
 
 universe u v
 
 variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
-  {s t : Set X}
 
 section LocallyConnectedSpace
 
-/-- A topological space is **locally connected** if each neighborhood filter admits a basis
+/-- A topological space is *locally connected* if each neighborhood filter admits a basis
 of connected _open_ sets. Note that it is equivalent to each point having a basis of connected
 (not necessarily open) sets but in a non-trivial way, so we choose this definition and prove the
 equivalence later in `locallyConnectedSpace_iff_connected_basis`. -/

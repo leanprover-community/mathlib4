@@ -27,7 +27,7 @@ In this file we show that localizations are flat, and flatness is a local proper
 
 public section
 
-open IsLocalizedModule LocalizedModule LinearMap TensorProduct
+open LocalizedModule LinearMap TensorProduct
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
 variable (p : Submonoid R) [IsLocalization p S]

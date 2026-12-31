@@ -85,8 +85,6 @@ convention:
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Preadditive
 
 open CategoryTheory.Limits
@@ -118,8 +116,6 @@ attribute [instance 100] Abelian.has_finite_products
 attribute [instance 100] Abelian.has_kernels Abelian.has_cokernels
 
 end CategoryTheory
-
-open CategoryTheory
 
 /-!
 We begin by providing an alternative constructor:
@@ -198,9 +194,6 @@ lemma isNormalMonoCategory : IsNormalMonoCategory C where
       g := cokernel.π f
       w := by simp
       isLimit := by
-        haveI : Limits.HasImages C := hasImages
-        haveI : HasEqualizers C := Preadditive.hasEqualizers_of_hasKernels
-        haveI : HasZeroObject C := Limits.hasZeroObject_of_hasFiniteBiproducts _
         have aux (s : KernelFork (cokernel.π f)) :
             (limit.lift (parallelPair (cokernel.π f) 0) s ≫ inv (imageMonoFactorisation f).e) ≫
             Fork.ι (KernelFork.ofι _ (cokernel.condition f)) = Fork.ι s := ?_
@@ -223,9 +216,6 @@ lemma isNormalEpiCategory : IsNormalEpiCategory C where
       g := kernel.ι _
       w := kernel.condition _
       isColimit := by
-        haveI : Limits.HasImages C := hasImages
-        haveI : HasEqualizers C := Preadditive.hasEqualizers_of_hasKernels
-        haveI : HasZeroObject C := Limits.hasZeroObject_of_hasFiniteBiproducts _
         have aux (s : CokernelCofork (kernel.ι f)) :
             Cofork.π (CokernelCofork.ofπ _ (kernel.condition f)) ≫
               inv (imageMonoFactorisation f).m ≫ inv (Abelian.coimageImageComparison f) ≫
@@ -447,7 +437,7 @@ abbrev imageIsoImage : Abelian.image f ≅ image f :=
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_hom_comp_image_ι : (imageIsoImage f).hom ≫ Limits.image.ι _ = kernel.ι _ := by
-  simp only [IsImage.isoExt_hom, IsImage.lift_ι, imageStrongEpiMonoFactorisation_m]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_inv :

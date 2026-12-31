@@ -18,7 +18,7 @@ import Mathlib.Data.Set.Function
 * `image_smul_setₛₗ` : under a `σ`-equivariant map,
   one has `f '' (c • s) = (σ c) • f '' s`.
 
-* `preimage_smul_setₛₗ'` is a general version of the equality
+* `preimage_smul_setₛₗ` is a general version of the equality
   `f ⁻¹' (σ c • s) = c • f⁻¹' s`.
   It requires that `c` acts surjectively and `σ c` acts injectively and
   is provided with specific versions:
@@ -33,7 +33,8 @@ import Mathlib.Data.Set.Function
 
 public section
 
-open Function Set Pointwise
+open Function Set
+open scoped Pointwise
 
 section MulActionSemiHomClass
 
@@ -62,7 +63,7 @@ while the scalar multiplication by `σ c` is injective. -/
 @[to_additive /-- General version of `preimage_vadd_setₛₗ`.
 This version assumes that the vector addition of `c` is surjective
 while the vector addition of `σ c` is injective. -/]
-theorem preimage_smul_setₛₗ' {c : M}
+theorem preimage_smul_setₛₗ {c : M}
     (hc : Function.Surjective (fun (m : α) ↦ c • m))
     (hc' : Function.Injective (fun (n : β) ↦ σ c • n)) :
     f ⁻¹' (σ c • t) = c • f ⁻¹' t := by
@@ -73,29 +74,30 @@ theorem preimage_smul_setₛₗ' {c : M}
   subst y
   exact smul_mem_smul_set hy
 
+@[to_additive (attr := deprecated (since := "2026-11-23"))]
+alias preimage_smul_setₛₗ' := preimage_smul_setₛₗ
+
 end SMul
 
 section Monoid
 
 variable {M N F : Type*} {α β : Type*} {σ : M → N} [Monoid M] [Monoid N]
   [MulAction M α] [MulAction N β] [FunLike F α β] [MulActionSemiHomClass F σ α β]
-  {f : F} {t : Set β} {c : M}
+  {c : M}
 
 /-- `preimage_smul_setₛₗ` when both scalars act by unit -/
 @[to_additive]
 theorem preimage_smul_setₛₗ_of_isUnit_isUnit (f : F)
     (hc : IsUnit c) (hc' : IsUnit (σ c)) (t : Set β) : f ⁻¹' (σ c • t) = c • f ⁻¹' t :=
-  preimage_smul_setₛₗ' hc.smul_bijective.surjective hc'.smul_bijective.injective
+  preimage_smul_setₛₗ hc.smul_bijective.surjective hc'.smul_bijective.injective
 
 /-- `preimage_smul_setₛₗ` when `c` is a unit and `σ` is a monoid homomorphism. -/
 @[to_additive]
-theorem IsUnit.preimage_smul_setₛₗ {F G : Type*} [FunLike G M N] [MonoidHomClass G M N]
+protected theorem IsUnit.preimage_smul_setₛₗ {F G : Type*} [FunLike G M N] [MonoidHomClass G M N]
     (σ : G) [FunLike F α β] [MulActionSemiHomClass F σ α β] (f : F) (hc : IsUnit c) (t : Set β) :
     f ⁻¹' (σ c • t) = c • f ⁻¹' t :=
   preimage_smul_setₛₗ_of_isUnit_isUnit _ hc (hc.map _) _
 
--- TODO: when you remove the next 2 aliases,
--- please move the group version below out of the `Group` namespace.
 /-- `preimage_smul_setₛₗ` when `c` is a unit and `σ` is a monoid homomorphism. -/
 @[to_additive]
 protected theorem MonoidHom.preimage_smul_setₛₗ {F : Type*} (σ : M →* N) [FunLike F α β]

@@ -20,14 +20,12 @@ cofree functors, respectively from and to the original category.
 
 ## References
 
-* {cite "riehl2017"}[Riehl, _Category theory in context_, Section 5.2.4]
+* {cite "riehl2017"}[E. Riehl, _Category Theory in Context_], Section 5.2.4
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
-
-open Category
 
 universe v₁ u₁
 

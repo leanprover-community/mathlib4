@@ -24,7 +24,7 @@ we show that they interact with the composition of morphisms similarly as pseudo
 
 universe w v' u' v v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u
 
-open CategoryTheory Functor Limits
+open CategoryTheory Functor
 
 namespace SheafOfModules
 
@@ -136,7 +136,7 @@ def pushforwardCongr {φ ψ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J 
 
 section
 
-variable {K' : GrothendieckTopology D'} {K'' : GrothendieckTopology D''}
+variable {K' : GrothendieckTopology D'}
   {G : D ⥤ D'} {R' : Sheaf K' RingCat.{u}}
   [Functor.IsContinuous G K K']
   (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K K').obj R')
@@ -194,7 +194,7 @@ def pushforwardNatTrans (α : F ⟶ G) :
       dsimp
       change (X.val.presheaf.map (G.map i.unop).op ≫ X.val.presheaf.map (α.app V.unop).op) _ =
         (X.val.presheaf.map (α.app U.unop).op ≫ X.val.presheaf.map (F.map i.unop).op) _
-      simp only [← CategoryTheory.Functor.map_comp, ← op_comp, α.naturality] }
+      simp [← CategoryTheory.Functor.map_comp, ← op_comp, α.naturality] }
   naturality {X Y} f := by
     ext U x
     exact congr($(f.val.naturality (α.app U.unop).op) x).symm
@@ -386,7 +386,7 @@ instance isLeftAdjoint_pushforward_of_isIso [F.IsCocontinuous J K] [IsIso φ] [F
 
 noncomputable section
 
-open CategoryTheory Limits
+open Limits
 
 variable {C : Type u'} [Category.{v'} C] [HasBinaryProducts C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}

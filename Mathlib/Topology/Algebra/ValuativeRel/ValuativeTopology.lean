@@ -162,8 +162,6 @@ lemma hasBasis_nhds_zero' :
 
 end IsValuativeTopology
 
-open IsValuativeTopology
-
 variable [IsValuativeTopology R]
 
 namespace Valuation
@@ -268,7 +266,7 @@ the restricted valuative relation together with the topology induced by `R → K
 topology of `R` is the topology of its valuative relation. -/
 theorem of_integers {K R : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsValuativeTopology K] [CommRing R] [ValuativeRel R] [Algebra R K] [ValuativeExtension R K]
-    [TopologicalSpace R] (hR : (valuation K).Integers R)
+    [TopologicalSpace R] (hR : (valuation K).IsIntegers R)
     (hi : Topology.IsInducing (algebraMap R K)) : IsValuativeTopology R := by
   have := hi.isTopologicalAddGroup (algebraMap R K)
   set v := (valuation K).comap (algebraMap R K) with hv

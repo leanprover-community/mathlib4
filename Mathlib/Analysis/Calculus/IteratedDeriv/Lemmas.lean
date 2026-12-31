@@ -34,7 +34,6 @@ variable
     [IsScalarTower 𝕜 𝔸 F]
   -- * `𝕜'`: normed `𝕜`-division algebra.
   {𝕜' : Type*} [NormedDivisionRing 𝕜'] [NormedAlgebra 𝕜 𝕜']
-    [Module 𝕜' F] [SMulCommClass 𝕜 𝕜' F] [ContinuousSMul 𝕜' F]
 
 section one_dimensional
 
@@ -221,7 +220,7 @@ theorem iteratedDerivWithin_comp_const_sub (c : 𝕜) :
 @[to_fun iteratedDerivWithin_fun_id]
 lemma iteratedDerivWithin_id :
     iteratedDerivWithin n id s x = if n = 0 then x else if n = 1 then 1 else 0 := by
-  obtain (_ | n) := n
+  obtain (- | n) := n
   · simp
   · rw [iteratedDerivWithin_succ', iteratedDerivWithin_congr (g := fun _ ↦ 1) _ hx]
     · simp [iteratedDerivWithin_const]
@@ -259,7 +258,7 @@ theorem iteratedDerivWithin_pow (m : ℕ) (k : ℕ) :
   induction m generalizing k with
   | zero => cases k <;> simp [iteratedDerivWithin_const]
   | succ i IH =>
-    obtain (_ | k) := k
+    obtain (- | k) := k
     · simp
     simp only [pow_succ]
     refine (iteratedDerivWithin_mul hx h (by fun_prop) (by fun_prop)).trans ?_
@@ -371,7 +370,7 @@ lemma iteratedDeriv_comp_neg (n : ℕ) (f : 𝕜 → F) (a : 𝕜) :
 @[to_fun iteratedDeriv_fun_id]
 lemma iteratedDeriv_id {n : ℕ} {x : 𝕜} :
     iteratedDeriv n id x = if n = 0 then x else if n = 1 then 1 else 0 := by
-  obtain (_ | _ | n) := n <;>
+  obtain (- | - | n) := n <;>
     simp [iteratedDeriv_succ', iteratedDeriv_const]
 
 lemma iteratedDeriv_fun_id_zero :
@@ -420,7 +419,7 @@ variable (n : ℕ) (f : 𝕜 → F) (s : 𝕜)
 lemma iteratedDeriv_comp_const_add :
     iteratedDeriv n (fun z ↦ f (s + z)) = fun t ↦ iteratedDeriv n f (s + t) := by
   induction n with
-  | zero => simp only [iteratedDeriv_zero]
+  | zero => simp
   | succ n IH =>
     simpa only [iteratedDeriv_succ, IH] using funext <| deriv_comp_const_add _ s
 
@@ -428,7 +427,7 @@ lemma iteratedDeriv_comp_const_add :
 lemma iteratedDeriv_comp_add_const :
     iteratedDeriv n (fun z ↦ f (z + s)) = fun t ↦ iteratedDeriv n f (t + s) := by
   induction n with
-  | zero => simp only [iteratedDeriv_zero]
+  | zero => simp
   | succ n IH =>
     simpa only [iteratedDeriv_succ, IH] using funext <| deriv_comp_add_const _ s
 

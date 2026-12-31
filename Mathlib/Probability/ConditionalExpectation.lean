@@ -22,9 +22,7 @@ the main conditional expectation file.
 
 public section
 
-open TopologicalSpace Filter
-
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
+open Filter
 
 namespace MeasureTheory
 

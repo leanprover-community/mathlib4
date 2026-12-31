@@ -48,8 +48,7 @@ The main results are:
 
 @[expose] public section
 
-open AffineSubspace Set Topology
-open scoped Pointwise
+open AffineSubspace Set
 
 variable {𝕜 V W Q P : Type*}
 
@@ -393,7 +392,7 @@ theorem intrinsicClosure_eq_closure : intrinsicClosure 𝕜 s = closure s := by
   · rintro ⟨x, h, rfl⟩ t ht hx
     obtain ⟨z, hz₁, hz₂⟩ := h _ (continuous_induced_dom.isOpen_preimage t ht) hx
     exact ⟨z, hz₁, hz₂⟩
-  · rintro _ ⟨t, ht, rfl⟩ hx
+  · rintro - ⟨t, ht, rfl⟩ hx
     obtain ⟨y, hyt, hys⟩ := h _ ht hx
     exact ⟨⟨_, subset_affineSpan 𝕜 s hys⟩, hyt, hys⟩
   · by_contra hc

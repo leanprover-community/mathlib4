@@ -31,13 +31,11 @@ variable {R : Type*} [CommRing R]
 
 namespace Ideal
 
-open Submodule
-
 open scoped Pointwise
 
 section CommRing
 
-variable {S : Type*} [CommRing S] {f : R →+* S}
+variable {S : Type*} [CommRing S]
 
 variable {p : Ideal R} {P : Ideal S}
 
@@ -149,7 +147,7 @@ lemma isPrime_of_liesOver [P.LiesOver p] [P.IsPrime] : p.IsPrime := by
 
 variable {P}
 
-theorem LiesOver.of_eq_comap [Q.LiesOver p] (f : B →ₐ[A] C) (h : P = Q.comap f.toRingHom) :
+theorem LiesOver.of_eq_comap [Q.LiesOver p] (f : B →ₐ[A] C) (h : P = Q.comap f) :
     P.LiesOver p where
   over := by
     rw [h]
@@ -310,7 +308,7 @@ theorem nontrivial_of_liesOver_of_isPrime [hp : p.IsPrime] : Nontrivial (B ⧸ P
 
 section algEquiv
 
-variable {P} {E : Type*} (σ : B ≃ₐ[A] C)
+variable {P} (σ : B ≃ₐ[A] C)
 
 /-- An `A ⧸ p`-algebra isomorphism between `B ⧸ P` and `C ⧸ Q` induced by an `A`-algebra
   isomorphism between `B` and `C`, where `Q = σ P`. -/

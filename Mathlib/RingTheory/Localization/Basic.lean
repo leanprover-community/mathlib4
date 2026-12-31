@@ -75,8 +75,6 @@ commutative ring, field of fractions
 
 assert_not_exists Ideal
 
-open Function
-
 namespace Localization
 
 open IsLocalization
@@ -149,8 +147,6 @@ instance [Module (Localization M) N₁] [Module (Localization M) N₂]
 
 end CompatibleSMul
 
-variable {g : R →+* P} (hg : ∀ y : M, IsUnit (g y))
-
 variable (M) in
 include M in
 -- This is not an instance since the submonoid `M` would become a metavariable in typeclass search.
@@ -185,7 +181,7 @@ variable (M) in
 include M in
 protected lemma bijective (f : S →+* Q) (hf : f.comp (algebraMap R S) = algebraMap R Q) :
     Function.Bijective f :=
-  (show f = (IsLocalization.algEquiv M S Q).toRingHom by
+  (show f = IsLocalization.algEquiv M S Q by
     apply IsLocalization.ringHom_ext M; rw [hf]; ext; simp) ▸
     (IsLocalization.algEquiv M S Q).toEquiv.bijective
 
@@ -243,12 +239,10 @@ theorem algEquivOfAlgEquiv_eq_map :
       map Q h.toRingHom (M.le_comap_of_map_le (le_of_eq H)) :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem algEquivOfAlgEquiv_eq (x : R) :
     algEquivOfAlgEquiv S Q h H ((algebraMap R S) x) = algebraMap P Q (h x) := by
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 set_option linter.docPrime false in
 theorem algEquivOfAlgEquiv_mk' (x : R) (y : M) :
     algEquivOfAlgEquiv S Q h H (mk' S x y) =
@@ -329,7 +323,7 @@ theorem isLocalization_of_algEquiv [Algebra R P] [IsLocalization M S] (h : S ≃
     IsLocalization M P := by
   constructor; constructor
   · intro y
-    convert (IsLocalization.map_units S y).map h.toAlgHom.toRingHom.toMonoidHom
+    convert (IsLocalization.map_units S y).map h.toAlgHom.toMonoidHom
     exact (h.commutes y).symm
   · intro y
     obtain ⟨⟨x, s⟩, e⟩ := IsLocalization.surj M (h.symm y)

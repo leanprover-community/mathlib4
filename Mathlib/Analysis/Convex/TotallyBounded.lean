@@ -18,7 +18,7 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
 ## References
 
-* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -27,7 +27,8 @@ convex, totally bounded
 
 public section
 
-open Set Pointwise
+open Set
+open scoped Pointwise
 
 variable {E : Type*} {s : Set E}
 variable [AddCommGroup E] [Module ℝ E]

@@ -279,7 +279,7 @@ end unitInterval
 
 section Embedding
 
-open unitInterval Function Set
+open scoped unitInterval
 
 /-- The Sigmoid function as an `OrderEmbedding` from `ℝ` to `I`. -/
 noncomputable def OrderEmbedding.sigmoid : ℝ ↪o I :=

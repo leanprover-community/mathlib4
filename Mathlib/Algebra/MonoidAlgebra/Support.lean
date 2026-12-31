@@ -125,8 +125,6 @@ end MonoidAlgebra
 
 namespace AddMonoidAlgebra
 
-open Finset Finsupp
-
 variable {k : Type u₁} {G : Type u₂} [Semiring k]
 
 section Span

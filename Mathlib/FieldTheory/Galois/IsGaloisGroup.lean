@@ -39,11 +39,9 @@ extensions of rings `B/A` seems to outweigh these terminological issues.
 
 @[expose] public section
 
-open Module
-
 section Field
 
-open NumberField
+open scoped NumberField
 
 instance (K L : Type*) [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
     (G : Type*) [Group G] [MulSemiringAction G L] [IsGaloisGroup G K L] :
@@ -58,7 +56,7 @@ instance (L : Type*) [Field L] [NumberField L]
 end Field
 
 variable (G G' K L : Type*) [Group G] [Group G'] [Field K] [Field L] [Algebra K L]
-  [MulSemiringAction G L] [MulSemiringAction G' L]
+  [MulSemiringAction G L]
 
 namespace IsGaloisGroup
 
@@ -563,7 +561,6 @@ theorem map_quotientMk' [Finite G] [IsGaloisGroup G K L] (h : E ≤ F) :
     IsGaloisGroup (H.map (QuotientGroup.mk' N)) E F :=
   let : Algebra E F := (IntermediateField.inclusion h).toAlgebra
   let : SMul G F := smulOfNormal G F L N
-  have : SMulDistribClass G F L := smulDistribClass_smulOfNormal G F L N
   let := mulSemiringActionOfSmulDistribClass F L G
   have : IsScalarTower E F L := IsScalarTower.of_algebraMap_eq' rfl
   { faithful := have := (inferInstance : IsGaloisGroup (G ⧸ N) K F).faithful; inferInstance

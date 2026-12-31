@@ -66,7 +66,7 @@ attribute [ext] LE
 
 section LE
 
-variable [LE α] {a b c : α}
+variable [LE α] {a b : α}
 
 @[to_dual self] protected lemma LE.le.ge (h : a ≤ b) : b ≥ a := h
 @[to_dual self] protected lemma GE.ge.le (h : a ≥ b) : b ≤ a := h
@@ -78,7 +78,7 @@ end LE
 
 section LT
 
-variable [LT α] {a b c : α}
+variable [LT α] {a b : α}
 
 @[to_dual self] protected lemma LT.lt.gt (h : a < b) : b > a := h
 @[to_dual self] protected lemma GT.gt.lt (h : a > b) : b < a := h
@@ -396,11 +396,11 @@ lemma min_rec' (p : α → Prop) (ha : p a) (hb : p b) : p (min a b) :=
 
 @[to_dual max_def_lt']
 lemma min_def_lt (a b : α) : min a b = if a < b then a else b := by
-  rw [min_comm, min_def, ← ite_not]; simp only [not_le]
+  rw [min_comm, min_def, ← ite_not]; simp
 
 @[to_dual min_def_lt']
 lemma max_def_lt (a b : α) : max a b = if a < b then b else a := by
-  rw [max_comm, max_def, ← ite_not]; simp only [not_le]
+  rw [max_comm, max_def, ← ite_not]; simp
 
 end MinMaxRec
 end LinearOrder
@@ -707,7 +707,7 @@ abbrev Function.Injective.linearOrder [LinearOrder β] [LE α] [LT α] [Max α] 
   toDecidableLE := ‹_›
   toDecidableEq := ‹_›
   toDecidableLT := ‹_›
-  le_total _ _ := by simp only [← le, le_total]
+  le_total _ _ := by simp [← le, le_total]
   min_def _ _ := by simp_rw [← hf.eq_iff, ← le, apply_ite f, ← min_def, min]
   max_def _ _ := by simp_rw [← hf.eq_iff, ← le, apply_ite f, ← max_def, max]
   compare_eq_compareOfLessAndEq _ _ := by

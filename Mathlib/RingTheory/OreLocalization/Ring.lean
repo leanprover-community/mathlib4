@@ -59,7 +59,7 @@ protected theorem add_smul (y z : R[S⁻¹]) (x : X[S⁻¹]) :
   simp only [smul_eq_mul, one_smul, Submonoid.smul_def, mul_add, Submonoid.coe_mul] at hb hc ⊢
   rw [mul_assoc, hb, mul_assoc, ← mul_assoc _ ra, hc, ← mul_assoc, ← add_mul]
   rw [OreLocalization.smul_cancel']
-  simp only [add_smul, ← mul_assoc, smul_smul]
+  simp [add_smul, ← mul_assoc, smul_smul]
 
 end Module
 
@@ -153,7 +153,7 @@ def universalHom : R[S⁻¹] →+* T :=
       have h₃' := Subtype.coe_eq_of_eq_mk h₃
       rw [← Units.val_mul, ← mul_inv_rev, ← fS.map_mul, h₃']
       rw [Units.inv_mul_eq_iff_eq_mul, Units.eq_mul_inv_iff_mul_eq, ← hf, ← hf]
-      simp only [map_mul] }
+      simp }
 
 theorem universalHom_apply {r : R} {s : S} :
     universalHom f fS hf (r /ₒ s) = ((fS s)⁻¹ : Units T) * f r :=
@@ -187,8 +187,6 @@ lemma zsmul_eq_zsmul (n : ℤ) (x : X[S⁻¹]) :
   let inst := OreLocalization.instModuleOfIsScalarTower (R₀ := ℤ) (R := R) (X := X) (S := S)
   congrm $(AddCommGroup.uniqueIntModule.uniq inst).smul n x
 
-open nonZeroDivisors
-
 theorem numeratorHom_inj (hS : S ≤ nonZeroDivisorsLeft R) :
     Function.Injective (numeratorHom : R → R[S⁻¹]) :=
   fun r₁ r₂ h => by
@@ -202,7 +200,7 @@ end Ring
 
 noncomputable section DivisionRing
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {R : Type*} [Ring R] [Nontrivial R] [NoZeroDivisors R] [OreSet R⁰]
 
@@ -238,7 +236,7 @@ end CommRing
 
 section Field
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {R : Type*} [CommRing R] [Nontrivial R] [NoZeroDivisors R] [OreSet R⁰]
 

@@ -15,13 +15,9 @@ import Mathlib.LinearAlgebra.Prod
 
 public section
 
-open Function (Surjective)
-
 namespace Submodule
 
 variable {R : Type*} {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
-
-open Set
 
 variable {P : Type*} [AddCommMonoid P] [Module R P]
 

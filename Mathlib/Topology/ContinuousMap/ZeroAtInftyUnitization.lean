@@ -34,7 +34,8 @@ have their own simp lemmas for various operations.
 
 @[expose] public section
 
-open Filter Topology OnePoint ZeroAtInfty
+open Filter OnePoint
+open scoped ZeroAtInfty
 
 variable {X R S : Type*} [TopologicalSpace X] [R1Space X]
 

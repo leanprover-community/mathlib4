@@ -54,7 +54,7 @@ ways to move between tuples of length `n` and of length `n + 1` by adding/removi
 
 ### Adding in the middle
 
-For a **pivot** `p : Fin (n + 1)`,
+For a *pivot* `p : Fin (n + 1)`,
 
 * `Fin.succAbove`: Send `i : Fin n` to
   * `i : Fin (n + 1)` if `i < p`,
@@ -539,12 +539,12 @@ def snoc (p : ∀ i : Fin n, α i.castSucc) (x : α (last n)) (i : Fin (n + 1)) 
 theorem init_snoc : init (snoc p x) = p := by
   ext i
   simp only [init, snoc, val_castSucc, is_lt, dite_true]
-  convert! cast_eq rfl (p i)
+  exact cast_eq rfl (p i)
 
 @[simp]
 theorem snoc_castSucc : snoc p x i.castSucc = p i := by
   simp only [snoc, val_castSucc, is_lt, dite_true]
-  convert! cast_eq rfl (p i)
+  exact cast_eq rfl (p i)
 
 @[simp]
 theorem snoc_apply_zero [NeZero n] : snoc p x 0 = p 0 := snoc_castSucc x p 0
@@ -968,7 +968,7 @@ theorem insertNth_zero (x : α 0) (p : ∀ j : Fin n, α (succAbove 0 j)) :
       cons x fun j ↦ _root_.cast congr(α ($succAbove_zero j)) (p j) := by
   refine insertNth_eq_iff.2 ⟨by simp, ?_⟩
   ext j
-  convert! (cons_succ x p j).symm
+  exact (cons_succ x p j).symm
 
 @[simp]
 theorem insertNth_zero' (x : β) (p : Fin n → β) : @insertNth _ (fun _ ↦ β) 0 x p = cons x p := by
@@ -1048,8 +1048,6 @@ theorem le_insertNth_iff {i : Fin (n + 1)} {x : α i} {p : ∀ j, α (i.succAbov
 
 end Preorder
 
-open Set
-
 @[simp] lemma removeNth_update (p : Fin (n + 1)) (x) (f : ∀ j, α j) :
     removeNth p (update f p x) = removeNth p f := by ext i; simp [removeNth]
 
@@ -1120,7 +1118,7 @@ theorem removeNth_removeNth_heq_swap {α : Fin (n + 2) → Sort*} (m : ∀ i, α
       (i.predAbove j).removeNth ((j.succAbove i).removeNth m) := by
   apply Function.hfunext rfl
   simp only [heq_iff_eq]
-  rintro k _ rfl
+  rintro k - rfl
   unfold removeNth
   apply congr_arg_heq
   rw [succAbove_succAbove_succAbove_predAbove]
@@ -1143,7 +1141,7 @@ end InsertNth
 
 section Find
 
-variable {p q : Fin n → Prop} [DecidablePred p] [DecidablePred q] {i j : Fin n}
+variable {p q : Fin n → Prop} [DecidablePred p] [DecidablePred q] {i : Fin n}
 
 private def findX {n : ℕ} (p : Fin n → Prop) [DecidablePred p] (h : ∃ k, p k) :
     { i : Fin n // p i ∧ ∀ j < i, ¬ p j } := go n (by grind) where

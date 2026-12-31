@@ -24,7 +24,7 @@ lattice or set operations behave when indexed by a finset.
 
 @[expose] public section
 
-open Function Multiset OrderDual
+open Multiset OrderDual
 
 variable {F α β γ ι : Type*}
 
@@ -107,7 +107,7 @@ theorem _root_.BddAbove.range_finsetSup (hf : BddAbove (.range f)) :
     BddAbove (.range fun s : Finset β => s.sup f) := by
   obtain ⟨a, ha⟩ := hf
   refine ⟨a, ?_⟩
-  rintro _ ⟨s, rfl⟩
+  rintro - ⟨s, rfl⟩
   exact Finset.sup_le fun b _ => ha ⟨b, rfl⟩
 
 @[to_dual le_inf_const]
@@ -321,7 +321,7 @@ theorem exists_sup_ge [SemilatticeSup β] [OrderBot β] [WellFoundedGT β] (f : 
     ∃ t : Finset α, ∀ a, f a ≤ t.sup f := by
   cases isEmpty_or_nonempty α
   · exact ⟨⊥, isEmptyElim⟩
-  obtain ⟨_, ⟨t, rfl⟩, ht⟩ := wellFounded_gt.has_min _ (Set.range_nonempty (sup · f))
+  obtain ⟨-, ⟨t, rfl⟩, ht⟩ := wellFounded_gt.has_min _ (Set.range_nonempty (sup · f))
   refine ⟨t, fun a ↦ ?_⟩
   classical
   have := ht (f a ⊔ t.sup f) ⟨insert a t, by simp⟩
@@ -491,7 +491,7 @@ theorem sup_mem_of_nonempty (hs : s.Nonempty) : s.sup f ∈ f '' s := by
       · rw [sup_eq_right.mpr ha]
         exact Set.image_mono (Set.subset_insert a s) (h hs)
       · rw [sup_eq_left.mpr ha]
-        apply Set.mem_image_of_mem _ (Set.mem_insert a ↑s)
+        apply Set.mem_image_of_mem _ (Set.mem_insert_self a ↑s)
 
 end OrderBot
 
@@ -693,7 +693,6 @@ theorem ofDual_sup' [SemilatticeInf α] {s : Finset ι} (hs : s.Nonempty) (f : �
 
 section DistribLattice
 variable [DistribLattice α] {s : Finset ι} (hs : s.Nonempty)
-  {f : ι → α} {a : α}
 
 @[to_dual]
 theorem sup'_inf_distrib_left (f : ι → α) (a : α) :

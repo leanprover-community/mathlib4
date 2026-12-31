@@ -57,8 +57,8 @@ end Module
   of `D` has the same characteristic as `D` -/
 instance {D : Type*} [DivisionRing D] {p : ℕ} [CharP D p] :
     CharP (D →ₗ[(Subring.center D)] D) p :=
-  charP_of_injective_ringHom (Algebra.lmul (Subring.center D) D).toRingHom.injective p
+  charP_of_injective_ringHom (Algebra.lmul (Subring.center D) D).injective p
 
 instance {D : Type*} [DivisionRing D] {p : ℕ} [ExpChar D p] :
     ExpChar (D →ₗ[Subring.center D] D) p :=
-  expChar_of_injective_ringHom (Algebra.lmul (Subring.center D) D).toRingHom.injective p
+  expChar_of_injective_ringHom (Algebra.lmul (Subring.center D) D).injective p

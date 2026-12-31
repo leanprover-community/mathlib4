@@ -19,15 +19,15 @@ free on the images of the relations of `P'`.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/07CF
+* {url}`https://stacks.math.columbia.edu/tag/07CF`
 -/
 
-open scoped Pointwise
-open MvPolynomial TensorProduct
+open scoped Pointwise TensorProduct
+open MvPolynomial
 
 namespace Algebra.Generators
 
-variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] {σ : Type*}
+variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 noncomputable section
 
@@ -238,7 +238,7 @@ def basisRight : Module.Basis Unit S D.presRight.toExtension.Cotangent :=
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -277,7 +277,7 @@ lemma basis_inl [Nontrivial S] :
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following two instances cannot be synthesized:
@@ -326,7 +326,7 @@ end
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

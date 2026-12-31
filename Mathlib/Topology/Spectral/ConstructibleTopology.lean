@@ -49,7 +49,6 @@ abbrev WithConstructibleTopology (X : Type*) [TopologicalSpace X] : Type _ :=
   WithTopology X (constructibleTopology X)
 
 open TopologicalSpace Topology
-open scoped Topology
 
 variable (X) in
 @[simp]
