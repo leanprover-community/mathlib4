@@ -79,7 +79,7 @@ def finOneEquivSL2 :
 @[simp]
 theorem finOneEquivSL2_apply_coe
     (A : symplecticGroup (Fin 1) R) :
-    ((finOneEquivSL2 R) A : Matrix (Fin 2) (Fin 2) R) =
+    (finOneEquivSL2 R A : Matrix (Fin 2) (Fin 2) R) =
       Matrix.reindex finSumFinEquiv finSumFinEquiv
         (A : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) := rfl
 
