@@ -221,37 +221,38 @@ instance orderBot [IsBotZeroClass α] : OrderBot (ι →₀ α) where
 instance [IsBotZeroClass α] : IsBotZeroClass (ι →₀ α) where
   isBot_zero := isBot_bot
 
-variable [CanonicallyOrderedAdd α]
-
-theorem add_eq_zero_iff (f g : ι →₀ α) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
+theorem add_eq_zero_iff [CanonicallyOrderedAdd α] (f g : ι →₀ α) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
   simp [DFunLike.ext_iff, forall_and]
 
-theorem le_iff' (f g : ι →₀ α) {s : Finset ι} (hf : f.support ⊆ s) :
+theorem le_iff' [IsBotZeroClass α] (f g : ι →₀ α) {s : Finset ι} (hf : f.support ⊆ s) :
     f ≤ g ↔ ∀ i ∈ s, f i ≤ g i := by
   refine ⟨fun h s _ ↦ h s, fun h s ↦ ?_⟩
   by_cases H : s ∈ f.support
   · exact h s (hf H)
   · exact notMem_support_iff.1 H ▸ zero_le
 
-theorem le_iff (f g : ι →₀ α) : f ≤ g ↔ ∀ i ∈ f.support, f i ≤ g i :=
+theorem le_iff [IsBotZeroClass α] (f g : ι →₀ α) : f ≤ g ↔ ∀ i ∈ f.support, f i ≤ g i :=
   le_iff' f g <| Subset.refl _
 
-lemma support_monotone : Monotone (support (α := ι) (M := α)) :=
+lemma support_monotone [IsBotZeroClass α] : Monotone (support (α := ι) (M := α)) :=
   fun f g h a ha ↦ by rw [mem_support_iff, ← pos_iff_ne_zero] at ha ⊢; exact ha.trans_le (h _)
 
-lemma support_mono (hfg : f ≤ g) : f.support ⊆ g.support := support_monotone hfg
+lemma support_mono [IsBotZeroClass α] (hfg : f ≤ g) : f.support ⊆ g.support := support_monotone hfg
 
-instance decidableLE [DecidableLE α] : DecidableLE (ι →₀ α) := fun f g =>
+instance decidableLE [IsBotZeroClass α] [DecidableLE α] : DecidableLE (ι →₀ α) := fun f g =>
   decidable_of_iff _ (le_iff f g).symm
 
-instance decidableLT [DecidableLE α] : DecidableLT (ι →₀ α) :=
+instance decidableLT [IsBotZeroClass α] [DecidableLE α] : DecidableLT (ι →₀ α) :=
   decidableLTOfDecidableLE
 
 @[simp]
-theorem single_le_iff {i : ι} {x : α} {f : ι →₀ α} : single i x ≤ f ↔ x ≤ f i :=
+theorem single_le_iff [IsBotZeroClass α] {i : ι} {x : α} {f : ι →₀ α} : single i x ≤ f ↔ x ≤ f i :=
   (le_iff' _ _ support_single_subset).trans <| by simp
 
-variable [Sub α] [OrderedSub α] {f g : ι →₀ α} {i : ι} {a b : α}
+theorem single_apply_le [IsBotZeroClass α] (f : ι →₀ α) (i : ι) : single i (f i) ≤ f := by
+  simp
+
+variable [CanonicallyOrderedAdd α] [Sub α] [OrderedSub α] {f g : ι →₀ α} {i : ι} {a b : α}
 
 /-- This is called `tsub` for truncated subtraction, to distinguish it with subtraction in an
 additive group. -/
