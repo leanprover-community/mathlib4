@@ -228,21 +228,26 @@ theorem star_div [CommGroup R] [Star R] [InvolutiveStar R] [StarMul R] (x y : R)
   map_div (starMulAut : R ≃* R) _ _
 
 /-- Any type admits the trivial star operation. -/
-abbrev starOfComm {R : Type*} : Star R where
+abbrev trivialStar {R : Type*} : Star R where
   star x := x
 
 /-- Any commutative monoid admits the trivial \*-structure. -/
-lemma starMulOfComm {R : Type*} [CommMagma R] : letI : Star R := starOfComm; StarMul R :=
-  letI : Star R := starOfComm
+lemma starMul_trivialStar_of_comm {R : Type*} [CommMagma R] :
+    letI : Star R := trivialStar; StarMul R :=
+  letI : Star R := trivialStar
   ⟨mul_comm⟩
+
+@[deprecated (since := "2026-12-31")] alias starMulOfComm := starMul_trivialStar_of_comm
 
 section
 
-attribute [local instance] starOfComm
+attribute [local instance] trivialStar
 
-/-- Note that since `starOfComm` is reducible, `simp` can already prove this. -/
-theorem star_id_of_comm {R : Type*} {x : R} : star x = x :=
+/-- Note that since `trivialStar` is reducible, `simp` can already prove this. -/
+theorem star_id_of_trivial {R : Type*} {x : R} : star x = x :=
   rfl
+
+@[deprecated (since := "2026-12-31")] alias star_id_of_comm := star_id_of_trivial
 
 end
 
@@ -416,16 +421,19 @@ theorem star_div₀ [CommGroupWithZero R] [Star R] [InvolutiveStar R] [StarMul R
   rw [division_def, op_div, mul_comm, star_mul, star_inv₀, op_mul, op_inv]
 
 /-- Any commutative semiring admits the trivial \*-structure. -/
-lemma starRingOfComm {R : Type*} [CommSemiring R] : letI : Star R := starOfComm; StarRing R :=
-  letI : Star R := starOfComm
+lemma starRing_trivialStar_of_comm {R : Type*} [CommSemiring R] :
+    letI : Star R := trivialStar; StarRing R :=
+  letI : Star R := trivialStar
   { star_mul := mul_comm
     star_involutive := fun _ ↦ rfl
     star_add := fun _ _ => rfl }
 
-instance Nat.instStar : Star ℕ := starOfComm
-instance Int.instStar : Star ℤ := starOfComm
-instance Nat.instStarRing : StarRing ℕ := starRingOfComm
-instance Int.instStarRing : StarRing ℤ := starRingOfComm
+@[deprecated (since := "2026-12-31")] alias starRingOfComm := starRing_trivialStar_of_comm
+
+instance Nat.instStar : Star ℕ := trivialStar
+instance Int.instStar : Star ℤ := trivialStar
+instance Nat.instStarRing : StarRing ℕ := starRing_trivialStar_of_comm
+instance Int.instStarRing : StarRing ℤ := starRing_trivialStar_of_comm
 instance Nat.instTrivialStar : TrivialStar ℕ := ⟨fun _ ↦ rfl⟩
 instance Int.instTrivialStar : TrivialStar ℤ := ⟨fun _ ↦ rfl⟩
 

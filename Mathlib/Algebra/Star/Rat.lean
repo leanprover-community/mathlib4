@@ -15,10 +15,10 @@ public import Mathlib.Data.Rat.Cast.Defs
 
 public section
 
-instance Rat.instStar : Star ℚ := starOfComm
-instance NNRat.instStar : Star ℚ≥0 := starOfComm
-instance Rat.instStarRing : StarRing ℚ := starRingOfComm
-instance NNRat.instStarRing : StarRing ℚ≥0 := starRingOfComm
+instance Rat.instStar : Star ℚ := trivialStar
+instance NNRat.instStar : Star ℚ≥0 := trivialStar
+instance Rat.instStarRing : StarRing ℚ := starRing_trivialStar_of_comm
+instance NNRat.instStarRing : StarRing ℚ≥0 := starRing_trivialStar_of_comm
 instance Rat.instTrivialStar : TrivialStar ℚ := ⟨fun _ ↦ rfl⟩
 instance NNRat.instTrivialStar : TrivialStar ℚ≥0 := ⟨fun _ ↦ rfl⟩
 

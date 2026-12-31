@@ -48,6 +48,10 @@ def instStar {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Pr
     (hr : ∀ a b, r a b → r (star a) (star b)) : Star (RingQuot r) where
   star := star' r hr
 
+private lemma star_eq_star' (hr : ∀ a b, r a b → r (star a) (star b)) (a : RingQuot r) :
+    letI := instStar r hr
+    star a = star' r hr a := rfl
+
 /-- Transfer a `StarRing` instance through a quotient, if the quotient is invariant to `star` -/
 lemma starRing {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
     (hr : ∀ a b, r a b → r (star a) (star b)) :
@@ -56,16 +60,13 @@ lemma starRing {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → 
   letI := instStar r hr
   { star_involutive := by
       rintro ⟨⟨⟩⟩
-      change star' r hr (star' r hr _) = _
-      simp [star'_quot]
+      simp [star_eq_star', star'_quot]
     star_mul := by
       rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-      change star' r hr _ = star' r hr _ * star' r hr _
-      simp [star'_quot, mul_quot, star_mul]
+      simp [star_eq_star', star'_quot, mul_quot, star_mul]
     star_add := by
       rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-      change star' r hr _ = star' r hr _ + star' r hr _
-      simp [star'_quot, add_quot, star_add] }
+      simp [star_eq_star', star'_quot, add_quot, star_add] }
 
 end StarRing
 
