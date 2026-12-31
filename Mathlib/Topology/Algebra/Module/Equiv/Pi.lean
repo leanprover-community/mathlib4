@@ -5,14 +5,13 @@ Authors: Kevin Buzzard
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 /-!
 # Continuous linear equivalences on (dependent) product types
 
 ## Main Definitions
+
 * `sumPiEquivProdPi`: `Equiv.sumPiEquivProdPi` as a continuous linear equivalence.
 * `piUnique`: `Equiv.piUnique` as a continuous linear equivalence.
 * `piCongrLeft`: `Equiv.piCongrLeft` as a continuous linear equivalence.
@@ -27,8 +26,7 @@ variable (R : Type*) [Semiring R]
 
 namespace ContinuousLinearMap
 
-variable {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [Module R M]
-  {M₂ : Type*} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂] {ι : Type*} (φ : ι → Type*)
+variable {ι : Type*} (φ : ι → Type*)
   [∀ i, TopologicalSpace (φ i)] [∀ i, AddCommMonoid (φ i)] [∀ i, Module R (φ i)]
 
 /-- If `I` and `J` are complementary index sets, the product of the kernels of the `J`th projections
@@ -63,7 +61,8 @@ def piCongrLeft {ι ι' : Type*}
   __ := Homeomorph.piCongrLeft e
   __ := LinearEquiv.piCongrLeft R φ e
 
-/-- The product over `S ⊕ T` of a family of topological modules
+/--
+The product over `S ⊕ T` of a family of topological modules
 is isomorphic (topologically and algebraically) to the product of
 (the product over `S`) and (the product over `T`).
 
@@ -76,7 +75,8 @@ def sumPiEquivProdPi (S T : Type*)
   __ := LinearEquiv.sumPiEquivProdPi R S T A
   __ := Homeomorph.sumPiEquivProdPi S T A
 
-/-- The product `Π t : α, f t` of a family of topological modules is isomorphic
+/--
+The product `Π t : α, f t` of a family of topological modules is isomorphic
 (both topologically and algebraically) to the space `f ⬝` when `α` only contains `⬝`.
 
 This is `Equiv.piUnique` as a `ContinuousLinearEquiv`.

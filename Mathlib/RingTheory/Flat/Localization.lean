@@ -13,7 +13,8 @@ public import Mathlib.RingTheory.LocalProperties.Exactness
 
 In this file we show that localizations are flat, and flatness is a local property.
 
-## Main result
+## Main results
+
 * `IsLocalization.flat`: a localization of a commutative ring is flat over it.
 * `Module.flat_iff_of_isLocalization` : Let `Rₚ` a localization of a commutative ring `R`
   and `M` be a module over `Rₚ`. Then `M` is flat over `R` if and only if `M` is flat over `Rₚ`.
@@ -26,7 +27,7 @@ In this file we show that localizations are flat, and flatness is a local proper
 
 public section
 
-open IsLocalizedModule LocalizedModule LinearMap TensorProduct
+open LocalizedModule LinearMap TensorProduct
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
 variable (p : Submonoid R) [IsLocalization p S]

@@ -18,14 +18,16 @@ We define `TopModuleCat R`, the category of topological modules, and show that
 it has all limits and colimits.
 
 We also provide various adjunctions:
-- `TopModuleCat.withModuleTopologyAdj`:
+
+* `TopModuleCat.withModuleTopologyAdj`:
   equipping the module topology is left adjoint to the forgetful functor into `ModuleCat R`.
-- `TopModuleCat.indiscreteAdj`:
+* `TopModuleCat.indiscreteAdj`:
   equipping the indiscrete topology is right adjoint to the forgetful functor into `ModuleCat R`.
-- `TopModuleCat.freeAdj`:
+* `TopModuleCat.freeAdj`:
   the free-forgetful adjunction between `TopModuleCat R` and `TopCat`.
 
-## Future projects
+## TODO
+
 Show that the forgetful functor to `TopCat` preserves filtered colimits.
 -/
 
@@ -113,6 +115,11 @@ abbrev ofHom {X Y : Type v}
 
 @[simp] lemma hom_id (X : TopModuleCat R) : hom (𝟙 X) = .id _ _ := rfl
 
+@[simp] lemma ofHom_id {X : Type v} [AddCommGroup X] [Module R X]
+  [TopologicalSpace X] [ContinuousAdd X] [ContinuousSMul R X] :
+  ofHom (ContinuousLinearMap.id R X) = 𝟙 (of R X) := rfl
+
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : TopModuleCat.{v} R) (f : A.Hom B) :=
   f.hom
@@ -198,7 +205,7 @@ instance : (forget₂ (TopModuleCat R) TopCat).ReflectsIsomorphisms where
 
 @[simp]
 lemma hom_forget₂_TopCat_map {X Y : TopModuleCat R} (f : X ⟶ Y) :
-    ((forget₂ _ TopCat).map f).hom = f.hom := rfl
+    ((forget₂ _ TopCat).map f).hom = f.hom.toContinuousMap := rfl
 
 @[simp]
 lemma forget₂_TopCat_obj {X : TopModuleCat R} : ((forget₂ _ TopCat).obj X : Type _) = X := rfl
@@ -286,8 +293,6 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The maps from the induced topology as homs in `TopModuleCat R`. -/
 def fromInduced (i) : induced f ⟶ X i :=
   ofHom (X := induced f) ⟨(f i).hom, continuous_iff_le_induced.mpr (iInf_le _ i)⟩
-
-open Limits
 
 /-- The cone of topological modules associated to a cone over the underlying modules, where
 the cone point is given the induced topology. This is limiting when the given cone is. -/

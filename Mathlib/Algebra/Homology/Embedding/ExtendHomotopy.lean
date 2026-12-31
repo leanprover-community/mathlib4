@@ -18,7 +18,7 @@ category `C`, we define a fully faithful functor
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 
@@ -157,7 +157,6 @@ lemma ofExtend_extend (h : Homotopy f g) (e : c.Embedding c') [e.IsRelIff] :
     (h.extend e).ofExtend = h := by
   ext i j
   simp [ofExtend_hom, h.extend_hom_eq e rfl rfl]
-
 
 /-- If `e : c.Embedding c'` is an embedding of complex shapes,
 `f` and `g` are morphism between cochain complexes of shape `c`,

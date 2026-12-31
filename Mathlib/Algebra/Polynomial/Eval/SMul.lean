@@ -13,6 +13,7 @@ import Mathlib.Algebra.Polynomial.Degree.Support
 # Evaluating polynomials and scalar multiplication
 
 ## Main results
+
 * `eval₂_smul`, `eval_smul`, `map_smul`, `comp_smul`: the functions preserve scalar multiplication
 * `Polynomial.leval`: `Polynomial.eval` as linear map
 -/
@@ -23,8 +24,6 @@ noncomputable section
 
 open Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y
@@ -33,12 +32,11 @@ variable {R : Type u} {S : Type v}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p : R[X]}
 
 section
 
 variable [Semiring S]
-variable (x : S)
 
 @[simp]
 theorem eval₂_smul (g : R →+* S) (p : R[X]) (x : S) {s : R} :
@@ -51,8 +49,6 @@ theorem eval₂_smul (g : R →+* S) (p : R[X]) (x : S) {s : R} :
 end
 
 section Eval
-
-variable {x : R}
 
 @[simp]
 theorem eval_smul [SMulZeroClass S R] [IsScalarTower S R R] (s : S) (p : R[X])

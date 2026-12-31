@@ -29,7 +29,7 @@ section SeminormedAddCommGroup
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]
   [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃]
   [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G]
-  {σ₁₂ : 𝕜 →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃} (f : E →SL[σ₁₂] F)
+  {σ₁₂ : 𝕜 →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃}
 
 namespace LinearIsometry
 section
@@ -39,7 +39,7 @@ variable [NontrivialTopology E] [RingHomIsometric σ₁₂]
   f.toContinuousLinearMap.homothety_norm <| by simp
 
 @[simp] lemma nnNorm_toContinuousLinearMap (f : E →ₛₗᵢ[σ₁₂] F) : ‖f.toContinuousLinearMap‖₊ = 1 :=
-  Subtype.ext f.norm_toContinuousLinearMap
+  Nonneg.ext f.norm_toContinuousLinearMap
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_toContinuousLinearMap := nnNorm_toContinuousLinearMap
@@ -101,12 +101,12 @@ section Normed
 variable [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
   [NormedAddCommGroup Fₗ]
 
-open Metric ContinuousLinearMap
+open Metric
 
 section
 
-variable [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃]
-  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G] [NormedSpace 𝕜 Fₗ]
+variable [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜 Fₗ]
   {σ₁₂ : 𝕜 →+* 𝕜₂} (f : E →SL[σ₁₂] F)
 
 namespace LinearMap
@@ -160,8 +160,6 @@ end LinearMap
 
 namespace ContinuousLinearMap
 
-open Real
-
 /-- An operator is zero iff its norm vanishes. -/
 theorem opNorm_zero_iff [RingHomIsometric σ₁₂] : ‖f‖ = 0 ↔ f = 0 :=
   Iff.intro
@@ -211,7 +209,7 @@ theorem norm_smulRightL (c : StrongDual 𝕜 E) [Nontrivial Fₗ] :
 lemma norm_smulRightL_le : ‖StrongDual.smulRightL 𝕜 E Fₗ‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one fun c x ↦ by simp
 
-/-! ### Composition with isometries -/
+/-! ## Composition with isometries -/
 
 /-- Precomposition with a linear isometry preserves the operator norm. -/
 @[simp]
@@ -333,7 +331,7 @@ end ContinuousLinearEquiv
 
 end Normed
 
-/-- A bounded bilinear form `B` in a real normed space is *coercive*
+/-- A bounded bilinear form `B` in a real normed space is _coercive_
 if there is some positive constant C such that `C * ‖u‖ * ‖u‖ ≤ B u u`.
 -/
 def IsCoercive [SeminormedAddCommGroup E] [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) : Prop :=

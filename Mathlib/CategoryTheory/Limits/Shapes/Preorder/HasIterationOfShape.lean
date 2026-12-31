@@ -10,7 +10,6 @@ public import Mathlib.Order.Interval.Set.InitialSeg
 public import Mathlib.Order.SuccPred.Limit
 
 import Mathlib.CategoryTheory.Limits.Comma
-import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 
 /-!
 # An assumption for constructions by transfinite induction

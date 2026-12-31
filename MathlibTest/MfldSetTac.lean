@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Logic.Equiv.PartialEquiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 /-!
 This is a test file for the tactic `mfld_set_tac`. Because this tactic applies a simp-set which
@@ -17,7 +20,7 @@ in realistic conditions. Instead, we create stub definitions and lemmas on objec
 
 open Lean Meta Elab Tactic
 
-/-! ## Syntax of objects and lemmas needed for testing `MfldSetTac` -/
+/-! # Syntax of objects and lemmas needed for testing `MfldSetTac` -/
 
 set_option autoImplicit true
 section stub_lemmas
@@ -74,8 +77,7 @@ test_sorry
 
 end stub_lemmas
 
-
-/-! ## Tests for `MfldSetTac` -/
+/-! # Tests for `MfldSetTac` -/
 section tests
 
 example (e : PartialEquiv α β) (e' : PartialEquiv β γ) :

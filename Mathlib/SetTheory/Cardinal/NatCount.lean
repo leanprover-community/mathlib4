@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Nat.Count
 public import Mathlib.Data.Set.Card
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counting on ℕ
 
@@ -19,9 +16,7 @@ This file provides lemmas about the relation of `Nat.count` with cardinality fun
 
 public section
 
-
 namespace Nat
-open Nat
 
 variable {p : ℕ → Prop} [DecidablePred p] (n : ℕ)
 

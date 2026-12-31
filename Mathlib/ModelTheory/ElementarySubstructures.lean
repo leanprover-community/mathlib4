@@ -13,26 +13,21 @@ public import Mathlib.ModelTheory.ElementaryMaps
 
 ## Main Definitions
 
-- A `FirstOrder.Language.ElementarySubstructure` is a substructure where the realization of each
+* A `FirstOrder.Language.ElementarySubstructure` is a substructure where the realization of each
   formula agrees with the realization in the larger model.
 
 ## Main Results
 
-- The Tarski-Vaught Test for substructures:
+* The Tarski-Vaught Test for substructures:
   `FirstOrder.Language.Substructure.isElementary_of_exists` gives a simple criterion for a
   substructure to be elementary.
 -/
 
 @[expose] public section
 
-
-open FirstOrder
-
 namespace FirstOrder
 
 namespace Language
-
-open Structure
 
 variable {L : Language} {M : Type*} [L.Structure M]
 
@@ -199,8 +194,6 @@ def toElementarySubstructure (hA : L.MeetsDefinable A) :
 end MeetsDefinable
 
 namespace ElementarySubstructure
-
-open Set Formula
 
 /-- An elementary substructure, regarded as a subset of the ambient structure, meets definable
 sets. -/

@@ -5,19 +5,20 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.Data.SetLike.Fintype
-public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.Order.Filter.EventuallyConst
 public import Mathlib.RingTheory.Artinian.Defs
 public import Mathlib.RingTheory.Jacobson.Semiprimary
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
+import Mathlib.Algebra.Group.Units.Opposite
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+
 /-!
 # Artinian rings and modules
 
-A module satisfying these equivalent conditions is said to be an *Artinian* R-module
+A module satisfying these equivalent conditions is said to be an _Artinian_ R-module
 if every decreasing chain of submodules is eventually constant, or equivalently,
 if the relation `<` on submodules is well founded.
 
@@ -28,21 +29,18 @@ itself, or simply Artinian if it is both left and right Artinian.
 
 * `IsArtinianRing.primeSpectrum_finite`, `IsArtinianRing.isMaximal_of_isPrime`: there are only
   finitely prime ideals in a commutative Artinian ring, and each of them is maximal.
-
 * `IsArtinianRing.equivPi`: a reduced commutative Artinian ring `R` is isomorphic to a finite
   product of fields (and therefore is a semisimple ring and a decomposition monoid; moreover
   `R[X]` is also a decomposition monoid).
-
 * `IsArtinian.isSemisimpleModule_iff_jacobson`: an Artinian module is semisimple
   iff its Jacobson radical is zero.
-
 * `instIsSemiprimaryRingOfIsArtinianRing`: an Artinian ring `R` is semiprimary, in particular
   the Jacobson radical of `R` is a nilpotent ideal (`IsArtinianRing.isNilpotent_jacobson`).
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -115,8 +113,6 @@ theorem LinearEquiv.isArtinian_iff (f : M ≃ₗ[R] P) : IsArtinian R M ↔ IsAr
 lemma isArtinian_of_finite [Finite M] : IsArtinian R M :=
   Finite.wellFounded_of_trans_of_irrefl _
 
-open Submodule
-
 theorem IsArtinian.finite_of_linearIndependent [Nontrivial R] [h : IsArtinian R M] {s : Set M}
     (hs : LinearIndependent R ((↑) : s → M)) : s.Finite :=
   WellFoundedLT.finite_of_iSupIndep hs.iSupIndep_span_singleton fun i _ ↦ hs.ne_zero i (by simp_all)
@@ -172,7 +168,7 @@ theorem disjoint_partial_infs_eventually_top (f : ℕ → Submodule R M)
   -- A little off-by-one cleanup first:
   rsuffices ⟨n, w⟩ : ∃ n : ℕ, ∀ m, n ≤ m → OrderDual.toDual f (m + 1) = ⊤
   · use n + 1
-    rintro (_ | m) p
+    rintro (- | m) p
     · cases p
     · apply w
       exact Nat.succ_le_succ_iff.mp p
@@ -195,11 +191,10 @@ variable [IsArtinian R M]
 
 lemma eventually_iInf_range_pow_eq (f : Module.End R M) :
     ∀ᶠ n in atTop, ⨅ m, LinearMap.range (f ^ m) = LinearMap.range (f ^ n) := by
-  obtain ⟨n, hn : ∀ m, n ≤ m → LinearMap.range (f ^ n) = LinearMap.range (f ^ m)⟩ :=
-    IsArtinian.monotone_stabilizes f.iterateRange
+  obtain ⟨n, hn⟩ := IsArtinian.monotone_stabilizes f.iterateRange
   refine eventually_atTop.mpr ⟨n, fun l hl ↦ le_antisymm (iInf_le _ _) (le_iInf fun m ↦ ?_)⟩
   rcases le_or_gt l m with h | h
-  · rw [← hn _ (hl.trans h), hn _ hl]
+  · simpa using ((hn _ (hl.trans h)).symm.trans (hn _ hl)).le
   · exact f.iterateRange.monotone h.le
 
 end LinearMap
@@ -280,7 +275,7 @@ theorem IsArtinian.isSemisimpleModule_iff_jacobson [IsArtinian R M] :
       exact fun m hm ↦ hs ⟨m, hm⟩ <| Submodule.mem_finsetInf.mpr fun i hi ↦
         (Submodule.Quotient.mk_eq_zero i.val).mp congr($hx ⟨i, hi⟩)⟩
 
-open Submodule Function
+open Function
 
 namespace LinearMap
 
@@ -290,29 +285,33 @@ variable [IsArtinian R M]
 and range. -/
 theorem eventually_codisjoint_ker_pow_range_pow (f : Module.End R M) :
     ∀ᶠ n in atTop, Codisjoint (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
-  obtain ⟨n, hn : ∀ m, n ≤ m → LinearMap.range (f ^ n) = LinearMap.range (f ^ m)⟩ :=
-    IsArtinian.monotone_stabilizes f.iterateRange
+  obtain ⟨n, hn : ∀ m, n ≤ m → LinearMap.range (f ^ n) = LinearMap.range (f ^ m)⟩ := by
+    simpa using IsArtinian.monotone_stabilizes f.iterateRange
   refine eventually_atTop.mpr ⟨n, fun m hm ↦ codisjoint_iff.mpr ?_⟩
   simp_rw [← hn _ hm, Submodule.eq_top_iff', Submodule.mem_sup]
   intro x
   rsuffices ⟨y, hy⟩ : ∃ y, (f ^ m) ((f ^ n) y) = (f ^ m) x
-  · exact ⟨x - (f ^ n) y, by simp only [mem_ker, map_sub, hy, sub_self], (f ^ n) y, by simp⟩
+  · exact ⟨x - (f ^ n) y, by simp [hy], (f ^ n) y, by simp⟩
   simp_rw [pow_apply_eq_iterate, ← iterate_add_apply, ← pow_apply_eq_iterate, ← mem_range,
     ← hn _ (n.le_add_left m), hn _ hm]
   exact LinearMap.mem_range_self (f ^ m) x
 
-/-- This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
+/--
+This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
 
-See also `LinearMap.isCompl_iSup_ker_pow_iInf_range_pow` for an alternative spelling. -/
+See also `LinearMap.isCompl_iSup_ker_pow_iInf_range_pow` for an alternative spelling.
+-/
 theorem eventually_isCompl_ker_pow_range_pow [IsNoetherian R M] (f : Module.End R M) :
     ∀ᶠ n in atTop, IsCompl (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
   filter_upwards [f.eventually_disjoint_ker_pow_range_pow.and
     f.eventually_codisjoint_ker_pow_range_pow] with n hn
   simpa only [isCompl_iff]
 
-/-- This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
+/--
+This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
 
-See also `LinearMap.eventually_isCompl_ker_pow_range_pow` for an alternative spelling. -/
+See also `LinearMap.eventually_isCompl_ker_pow_range_pow` for an alternative spelling.
+-/
 theorem isCompl_iSup_ker_pow_iInf_range_pow [IsNoetherian R M] (f : M →ₗ[R] M) :
     IsCompl (⨆ n, LinearMap.ker (f ^ n)) (⨅ n, LinearMap.range (f ^ n)) := by
   obtain ⟨k, hk⟩ := eventually_atTop.mp <| f.eventually_isCompl_ker_pow_range_pow.and <|
@@ -379,7 +378,7 @@ instance (priority := low) (R) [Semiring R] [IsArtinianRing R] : IsDedekindFinit
       (.toSpanSingleton R R a) (isRightRegular_of_mul_eq_one hab) 1
     rwa [← left_inv_eq_right_inv hca hab]
 
-open Submodule Function
+open Function
 
 instance isArtinian_of_fg_of_artinian' {R M} [Ring R] [AddCommGroup M] [Module R M]
     [IsArtinianRing R] [Module.Finite R M] : IsArtinian R M :=
@@ -410,7 +409,7 @@ theorem Function.Surjective.isArtinianRing {R} [Semiring R] {S} [Semiring S] {F}
     [FunLike F R S] [RingHomClass F R S]
     {f : F} (hf : Function.Surjective f) [H : IsArtinianRing R] : IsArtinianRing S := by
   rw [isArtinianRing_iff] at H ⊢
-  exact (Ideal.orderEmbeddingOfSurjective f hf).wellFounded H
+  exact (Ideal.orderEmbeddingOfSurjective (.ofClass f) hf).wellFounded H
 
 instance isArtinianRing_rangeS {R} [Semiring R] {S} [Semiring S] (f : R →+* S) [IsArtinianRing R] :
     IsArtinianRing f.rangeS :=
@@ -461,7 +460,7 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 /-- If an element of an Artinian ring is not a zero divisor then it is a unit. -/
 theorem isUnit_of_mem_nonZeroDivisors [IsArtinianRing R] {a : R} (ha : a ∈ R⁰) : IsUnit a := by
@@ -603,8 +602,8 @@ a finite product of fields, namely the quotients by the maximal ideals. -/
 noncomputable def quotNilradicalEquivPi :
     (R ⧸ nilradical R) ≃ₐ[R] ∀ I : MaximalSpectrum R, R ⧸ I.asIdeal :=
   (Ideal.quotientEquivAlgOfEq R (nilradical_eq_iInf R)).trans
-    { __ := Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ I.isCoprime_of_ne
-      commutes' _ := rfl}
+    (.ofCommutes (Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ I.isCoprime_of_ne)
+      fun _ ↦ rfl)
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
@@ -615,8 +614,8 @@ a finite product of local rings, namely the quotients by the powers of the maxim
 noncomputable def quotNilradicalPowEquivPi (n : ℕ) :
     (R ⧸ nilradical R ^ n) ≃ₐ[R] ∀ I : MaximalSpectrum R, R ⧸ I.asIdeal ^ n :=
   (Ideal.quotientEquivAlgOfEq R (nilradical_pow_eq_iInf R n)).trans
-    { __ := Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ .pow ∘ I.isCoprime_of_ne
-      commutes' _ := rfl}
+    (.ofCommutes (Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ .pow ∘ I.isCoprime_of_ne)
+      fun _ ↦ rfl)
 
 /-- A reduced commutative Artinian ring is isomorphic to a finite product of fields,
 namely the quotients by the maximal ideals. -/

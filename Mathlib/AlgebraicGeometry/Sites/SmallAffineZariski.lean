@@ -104,7 +104,7 @@ instance : (toOpensFunctor X).IsLocallyFull (Opens.grothendieckTopology X) where
 instance : (toOpensFunctor X).IsCoverDense (Opens.grothendieckTopology X) where
   is_cover := by
     intro U x hx
-    obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
+    obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
     exact ⟨V, homOfLE hVU, ⟨⟨V, hV⟩, 𝟙 _, homOfLE hVU, rfl⟩, hxV⟩
 
@@ -176,7 +176,7 @@ lemma generate_presieveOfSections
 lemma generate_presieveOfSections_mem_grothendieckTopology
     {U : X.AffineZariskiSite} {s : Set Γ(X, U.toOpens)} :
     Sieve.generate (presieveOfSections U s) ∈ grothendieckTopology X U ↔ Ideal.span s = ⊤ := by
-  rw [← U.property.self_le_iSup_basicOpen_iff, mem_grothendieckTopology, IsConcreteLE.le_iff]
+  rw [← U.property.self_le_iSup_basicOpen_iff, mem_grothendieckTopology, le_iff_mem_imp_mem]
   refine forall₂_congr fun x hx ↦ ?_
   simp only [exists_and_left, TopologicalSpace.Opens.iSup_mk,
     TopologicalSpace.Opens.carrier_eq_coe, Set.iUnion_coe_set, TopologicalSpace.Opens.mem_mk,
@@ -186,7 +186,7 @@ lemma generate_presieveOfSections_mem_grothendieckTopology
     rintro ⟨⟨V, hV⟩, ⟨f, hfs, g, rfl⟩, -, hxV⟩
     exact ⟨f, hfs, hxV.1⟩
   · rintro ⟨f, hfs, hxf⟩
-    refine ⟨U.basicOpen _, ⟨f, hfs, 1, rfl⟩, ⟨_, rfl⟩, by simpa using hxf⟩
+    exact ⟨U.basicOpen _, ⟨f, hfs, 1, rfl⟩, ⟨_, rfl⟩, by simpa using hxf⟩
 
 lemma mem_grothendieckTopology_iff_sectionsOfPresieve
     {U : X.AffineZariskiSite} {S : Sieve U} :
@@ -208,7 +208,7 @@ variable (X) in
 /-- The directed cover of a scheme indexed by `X.AffineZariskiSite`.
 Note the related `Scheme.directedAffineCover`, which has the same (defeq) cover but a different
 category instance on the indices. -/
-@[simps] abbrev directedCover : X.OpenCover where
+abbrev directedCover : X.OpenCover where
   I₀ := X.AffineZariskiSite
   X U := U.val
   f U := U.val.ι
@@ -308,7 +308,7 @@ lemma opensRange_relativeGluingData_map (F : X.AffineZariskiSiteᵒᵖ ⥤ CommR
   have := coequifibered_iff_forall_isLocalizationAway.mp H U r
   let := (F.map (homOfLE (U.basicOpen_le r)).op).hom.toAlgebra
   apply TopologicalSpace.Opens.coe_inj.mp ?_
-  refine PrimeSpectrum.localization_away_comap_range (F.obj (.op <| U.basicOpen r))
+  exact PrimeSpectrum.localization_away_comap_range (F.obj (.op <| U.basicOpen r))
     (α.app (.op U) r)
 
 set_option backward.isDefEq.respectTransparency false in

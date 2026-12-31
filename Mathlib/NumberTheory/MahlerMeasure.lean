@@ -21,14 +21,15 @@ The main purpose of this file is to prove some facts about the Mahler measure of
 polynomials, in particular Northcott's Theorem for the Mahler measure.
 
 ## Main results
-- `Polynomial.finite_mahlerMeasure_le`: Northcott's Theorem: the set of integer polynomials of
+
+* `Polynomial.finite_mahlerMeasure_le`: Northcott's Theorem: the set of integer polynomials of
   degree at most `n` and Mahler measure at most `B` is finite.
-- `Polynomial.card_mahlerMeasure_le_prod`: an upper bound on the number of integer polynomials
+* `Polynomial.card_mahlerMeasure_le_prod`: an upper bound on the number of integer polynomials
   of degree at most `n` and Mahler measure at most `B`.
-- `Polynomial.cyclotomic_mahlerMeasure_eq_one`: the Mahler measure of a cyclotomic polynomial is 1.
-- `Polynomial.pow_eq_one_of_mahlerMeasure_eq_one`: if an integer polynomial has Mahler measure equal
+* `Polynomial.cyclotomic_mahlerMeasure_eq_one`: the Mahler measure of a cyclotomic polynomial is 1.
+* `Polynomial.pow_eq_one_of_mahlerMeasure_eq_one`: if an integer polynomial has Mahler measure equal
   to 1, then all its complex nonzero roots are roots of unity.
-- `Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one`: if an integer non-constant polynomial has
+* `Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one`: if an integer non-constant polynomial has
   Mahler measure equal to 1 and is not a multiple of X, then it is divisible by a cyclotomic
   polynomial.
 -/
@@ -68,7 +69,7 @@ theorem ncard_boxPoly : (boxPoly n B₁ B₂).ncard = ∏ i, (⌊B₂ i⌋ - ⌈
   · norm_cast
     grind [Pi.card_Icc, card_Icc]
 
-open NNReal
+open scoped NNReal
 
 private lemma card_mahlerMeasure (n : ℕ) (B : ℝ≥0) :
     Set.Finite {p : ℤ[X] | p.natDegree ≤ n ∧ (p.map (castRingHom ℂ)).mahlerMeasure ≤ B} ∧
@@ -102,7 +103,7 @@ private lemma card_mahlerMeasure (n : ℕ) (B : ℝ≥0) :
     grind
   exact ⟨h_finite.subset h_subset, Set.ncard_le_ncard h_subset h_finite⟩
 
-/-- **Northcott's Theorem:** the set of integer polynomials of degree at most `n` and
+/-- *Northcott's Theorem:* the set of integer polynomials of degree at most `n` and
 Mahler measure at most `B` is finite. -/
 theorem finite_mahlerMeasure_le (n : ℕ) (B : ℝ≥0) :
     Set.Finite {p : ℤ[X] | p.natDegree ≤ n ∧ (p.map (castRingHom ℂ)).mahlerMeasure ≤ B} :=
@@ -165,7 +166,7 @@ open Multiset in
 include h hz in
 /-- If an integer polynomial has Mahler measure equal to 1, then all its complex roots have norm at
 most 1. -/
-lemma norm_root_le_one_of_mahlerMeasure_eq_one : ‖z‖ ≤ 1 := by
+lemma norm_root_le_one_of_mahlerMeasure_eq_one : ‖z‖ ≤ 1 :=
   calc
   ‖z‖ ≤ max 1 ‖z‖ := le_max_right 1 ‖z‖
   _   ≤ ((p.map (castRingHom ℂ)).roots.map (fun a ↦ max 1 ‖a‖)).prod :=

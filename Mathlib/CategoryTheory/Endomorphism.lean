@@ -22,7 +22,6 @@ group `CategoryTheory.Aut X`, which is equipped with a bijection with `X ≅ X`.
 
 @[expose] public section
 
-
 universe v v' u u'
 
 namespace CategoryTheory
@@ -57,8 +56,6 @@ protected instance inhabited : Inhabited (End X) := ⟨.of (𝟙 X)⟩
 @[simps]
 protected instance : Mul (End X) where
   mul f g := .of (g.asHom ≫ f.asHom)
-
-variable {X}
 
 @[deprecated (since := "2026-09-12")] alias one_def := one_asHom
 @[deprecated (since := "2026-09-12")] alias mul_def := mul_asHom
@@ -113,7 +110,8 @@ theorem isUnit_iff_isIso {C : Type u} [Category.{v} C] {X : C} (f : End X) :
 
 variable {C : Type u} [Category.{v} C] (X : C)
 
-/-- Automorphisms of an object in a category.
+/--
+Automorphisms of an object in a category.
 
 The order of arguments in multiplication agrees with
 `Function.comp`, not with `CategoryTheory.CategoryStruct.comp`.

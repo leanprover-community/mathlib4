@@ -15,7 +15,8 @@ the center of the category `C`, which is `End (𝟭 C)`, the
 type of endomorphisms of the identity functor of `C`.
 
 ## References
-* https://ncatlab.org/nlab/show/center+of+a+category
+
+* {url}`https://ncatlab.org/nlab/show/center+of+a+category`
 -/
 
 public section

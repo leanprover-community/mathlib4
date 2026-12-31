@@ -24,8 +24,6 @@ submodule, subspace, linear map
 
 public section
 
-open Function
-
 universe u'' u' u v w
 
 variable {S : Type u'} {R : Type u} {M : Type v} {ι : Type w}
@@ -67,7 +65,6 @@ variable [Semiring R] [AddCommMonoid M]
 -- rather than via typeclass resolution.
 variable {module_M : Module R M}
 variable {p : Submodule R M}
-variable {r : R}
 variable (p)
 
 protected theorem sum_mem {t : Finset ι} {f : ι → M} : (∀ c ∈ t, f c ∈ p) → (∑ i ∈ t, f i) ∈ p :=
@@ -94,7 +91,6 @@ These instances work particularly well in conjunction with `AddGroup.toAddAction
 `s +ᵥ m` as an alias for `↑s + m`.
 -/
 
-
 variable {α β : Type*}
 
 instance [VAdd M α] : VAdd p α :=
@@ -120,7 +116,6 @@ section AddCommGroup
 variable [Ring R] [AddCommGroup M]
 variable {module_M : Module R M}
 variable (p p' : Submodule R M)
-
 
 @[gcongr, mono]
 theorem toAddSubgroup_strictMono : StrictMono (toAddSubgroup : Submodule R M → AddSubgroup M) :=

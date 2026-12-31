@@ -9,9 +9,6 @@ public meta import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.SetTheory.Ordinal.Exponential
 public import Mathlib.Tactic.NormNum.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` extensions for Ordinals
 
@@ -24,7 +21,7 @@ We must therefore define new extensions for them.
 public meta section
 
 namespace Mathlib.Meta.NormNum
-open Lean Lean.Meta Qq Ordinal
+open Lean Qq Ordinal
 
 /- The `guard_msgs` in this file are for checking whether the current default extensions have been
 updated and the extensions in this file are no longer needed. -/

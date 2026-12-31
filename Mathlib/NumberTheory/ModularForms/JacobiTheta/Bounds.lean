@@ -37,7 +37,7 @@ hence Dirichlet L-functions, etc).
 
 @[expose] public section
 
-open Set Filter Topology Asymptotics Real
+open Set Filter Asymptotics Real
 
 noncomputable section
 
@@ -62,7 +62,6 @@ private lemma isBigO_one_aux :
     using! tendsto_id.const_mul_atTop pi_pos
 
 end lemmas
-
 
 section nat
 

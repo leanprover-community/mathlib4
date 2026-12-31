@@ -14,9 +14,6 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.Topology.Order.Monotone
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Points in sight
 
@@ -31,7 +28,7 @@ guarded by a finite set `G` (the guards) iff `∀ a ∈ A, ∃ g ∈ G, IsVisibl
 
 @[expose] public section
 
-open AffineMap Filter Finset Set
+open AffineMap Finset Set
 open scoped Cardinal Pointwise Topology
 
 variable {𝕜 V P : Type*}
@@ -39,7 +36,7 @@ variable {𝕜 V P : Type*}
 section AddTorsor
 variable [Field 𝕜] [LinearOrder 𝕜] [IsOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [AddTorsor V P]
-  {s t : Set P} {x y z : P}
+  {s t : Set P} {x y : P}
 
 omit [IsOrderedRing 𝕜] in
 variable (𝕜) in
@@ -70,7 +67,7 @@ end AddTorsor
 
 section Module
 variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
-  [AddCommGroup V] [Module 𝕜 V] {s : Set V} {x y z : V}
+  [AddCommGroup V] [Module 𝕜 V] {s : Set V} {x y : V}
 
 /-- If a point `x` sees a convex combination of points of a set `s` through `convexHull ℝ s ∌ x`,
 then it sees all terms of that combination.
@@ -88,7 +85,7 @@ lemma IsVisible.of_convexHull_of_pos {ι : Type*} {t : Finset ι} {a : ι → V}
       sum_eq_zero_iff_of_nonneg fun j hj ↦ hw₀ _ <| erase_subset _ _ hj] at hw₁
     refine sum_eq_single _ (fun j hj hji ↦ ?_) (by simp [hi])
     rw [hw₁ _ <| mem_erase.2 ⟨hji, hj⟩, zero_smul]
-  rintro _ hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, h⟩
+  rintro - hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, h⟩
   replace hε₀ : 0 < ε := hε₀.lt_of_ne <| by rintro rfl; simp at h
   replace hε₁ : ε < 1 := hε₁.lt_of_ne <| by rintro rfl; simp at h
   have : 0 < 1 - ε := by linarith
@@ -127,7 +124,7 @@ variable [TopologicalSpace 𝕜] [OrderTopology 𝕜] [TopologicalSpace V] [IsTo
 lemma IsVisible.eq_of_mem_interior (hsxy : IsVisible 𝕜 s x y) (hy : y ∈ interior s) :
     x = y := by
   by_contra! hxy
-  suffices h : ∀ᶠ (_δ : 𝕜) in 𝓝[>] 0, False by obtain ⟨_, ⟨⟩⟩ := h.exists
+  suffices h : ∀ᶠ (_δ : 𝕜) in 𝓝[>] 0, False by obtain ⟨-, ⟨⟩⟩ := h.exists
   have hmem : ∀ᶠ (δ : 𝕜) in 𝓝[>] 0, lineMap y x δ ∈ s :=
     lineMap_continuous.continuousWithinAt.eventually_mem
       (by simpa using mem_interior_iff_mem_nhds.1 hy)
@@ -141,7 +138,7 @@ lemma IsOpen.eq_of_isVisible_of_left_mem (hs : IsOpen s) (hsxy : IsVisible 𝕜 
 end Module
 
 section Real
-variable [AddCommGroup V] [Module ℝ V] {s : Set V} {x y z : V}
+variable [AddCommGroup V] [Module ℝ V] {s : Set V} {x y : V}
 
 /-- All points of the convex hull of a set `s` visible from a point `x ∉ convexHull ℝ s` lie in the
 convex hull of such points that actually lie in `s`.
@@ -171,7 +168,7 @@ lemma IsClosed.exists_wbtw_isVisible (hs : IsClosed s) (hy : y ∈ s) (x : V) :
   obtain ⟨hδ₀, hδ⟩ : 0 ≤ δ ∧ lineMap x y δ ∈ s :=
     (isClosed_Ici.inter <| hs.preimage lineMap_continuous).csInf_mem ⟨1, ht₁⟩ ht
   refine ⟨lineMap x y δ, hδ, wbtw_lineMap_iff.2 <| .inr ⟨hδ₀, hδ₁⟩, ?_⟩
-  rintro _ hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, -, h⟩
+  rintro - hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, -, h⟩
   replace hδ₀ : 0 < δ := hδ₀.lt_of_ne' <| by rintro hδ₀; simp [hδ₀] at h
   replace hε₁ : ε < 1 := hε₁.lt_of_ne <| by rintro rfl; simp at h
   rw [lineMap_lineMap_right] at hε
@@ -195,7 +192,7 @@ open Submodule in
 /-- If `s` is a closed set of dimension `d` and `x` is a point outside of its convex hull,
 then `x` sees at least `d` points of the convex hull of `s` that actually lie in `s`. -/
 lemma rank_le_card_isVisible (hs : IsClosed (convexHull ℝ s)) (hx : x ∉ convexHull ℝ s) :
-    Module.rank ℝ (span ℝ (-x +ᵥ s)) ≤ #{y ∈ s | IsVisible ℝ (convexHull ℝ s) x y} := by
+    Module.rank ℝ (span ℝ (-x +ᵥ s)) ≤ #{y ∈ s | IsVisible ℝ (convexHull ℝ s) x y} :=
   calc
     Module.rank ℝ (span ℝ (-x +ᵥ s)) ≤
       Module.rank ℝ (span ℝ

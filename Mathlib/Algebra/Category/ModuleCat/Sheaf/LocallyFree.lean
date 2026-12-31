@@ -14,11 +14,11 @@ A sheaf of modules is locally free if it is locally isomorphic to a free module.
 
 ## Main Definitions
 
-- `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData`: This is defined as a predicate on
+* `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData`: This is defined as a predicate on
   `SheafOfModules.LocalGeneratorData` where `q : M.LocalGeneratorData` is said to be locally
   free data if `(q.generators i).π` is an isomorphism for all `i` in `q.I`.
 
-- `SheafOfModules.IsLocallyFree`: `M : SheafOfModules R` is locally free is there exists locally
+* `SheafOfModules.IsLocallyFree`: `M : SheafOfModules R` is locally free is there exists locally
   free data for it.
 -/
 
@@ -89,7 +89,7 @@ instance (I : Type u) : IsIso (free.generatingSections (R := R) I).π := by
   infer_instance
 
 variable [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}] [HasBinaryProducts C]
-  [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat]
+  [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

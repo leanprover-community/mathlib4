@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.Algebra.GradedMonoid
-public import Mathlib.Algebra.Ring.Associator
+
+import Mathlib.Algebra.Ring.Associator
 
 /-!
 # Additively-graded multiplicative structures on `⨁ i, A i`
@@ -68,7 +69,7 @@ instances for:
 If `sSupIndep A`, these provide a gradation of `⨆ i, A i`, and the mapping `⨁ i, A i →+ ⨆ i, A i`
 can be obtained as `DirectSum.toMonoid (fun i ↦ AddSubmonoid.inclusion <| le_iSup A i)`.
 
-## Implementation details
+## Implementation notes
 
 The instances on `A 0` are scoped to the `DirectSum` namespace, because they have
 very general discriminantion tree keys.
@@ -80,15 +81,11 @@ graded ring, filtered ring, direct sum, additive submonoid
 
 @[expose] public section
 
-
 variable {ι : Type*} [DecidableEq ι]
 
 namespace DirectSum
 
-open DirectSum
-
 /-! ### Typeclasses -/
-
 
 section Defs
 
@@ -154,7 +151,6 @@ variable (A : ι → Type*)
 
 /-! ### Instances for `⨁ i, A i` -/
 
-
 section One
 
 variable [Zero ι] [GradedMonoid.GOne A] [∀ i, AddCommMonoid (A i)]
@@ -168,8 +164,6 @@ end One
 section Mul
 
 variable [Add ι] [∀ i, AddCommMonoid (A i)] [GNonUnitalNonAssocSemiring A]
-
-open AddMonoidHom (flip_apply coe_comp compHom)
 
 /-- The piecewise multiplication from the `Mul` instance, as a bundled homomorphism. -/
 @[simps]
@@ -194,11 +188,10 @@ instance instMul : Mul (⨁ i, A i) where
   mul := fun a b => mulHom A a b
 
 instance : NonUnitalNonAssocSemiring (⨁ i, A i) where
-  zero_mul := fun _ => by simp only [Mul.mul, HMul.hMul, map_zero, AddMonoidHom.zero_apply]
-  mul_zero := fun _ => by simp only [Mul.mul, HMul.hMul, map_zero]
-  left_distrib := fun _ _ _ => by simp only [Mul.mul, HMul.hMul, map_add]
-  right_distrib := fun _ _ _ => by
-    simp only [Mul.mul, HMul.hMul, map_add, AddMonoidHom.add_apply]
+  zero_mul := fun _ => by simp [Mul.mul, HMul.hMul]
+  mul_zero := fun _ => by simp [Mul.mul, HMul.hMul]
+  left_distrib := fun _ _ _ => by simp [Mul.mul, HMul.hMul]
+  right_distrib := fun _ _ _ => by simp [Mul.mul, HMul.hMul]
 
 variable {A}
 
@@ -218,7 +211,7 @@ section Semiring
 
 variable [∀ i, AddCommMonoid (A i)] [AddMonoid ι] [GSemiring A]
 
-open AddMonoidHom (flipHom coe_comp compHom flip_apply)
+open AddMonoidHom (coe_comp flip_apply)
 
 private nonrec theorem one_mul (x : ⨁ i, A i) : 1 * x = x := by
   suffices mulHom A One.one = AddMonoidHom.id (⨁ i, A i) from congr($this x)
@@ -364,7 +357,6 @@ sends typeclass inference on a wild goose chase with any goal of the form `Ring 
 so we scope these instances to the `DirectSum` namespace.
 -/
 
-
 section GradeZero
 
 section One
@@ -418,7 +410,6 @@ theorem of_zero_pow (a : A 0) : ∀ n : ℕ, of A 0 (a ^ n) = of A 0 a ^ n
 /-- The `NatCast` instance on `A 0`, given `GSemiring A`. -/
 scoped instance (priority := 900) : NatCast (A 0) :=
   ⟨GSemiring.natCast⟩
-
 
 -- TODO: These could be replaced by the general lemmas for `AddMonoidHomClass` (`map_natCast'` and
 -- `map_ofNat'`) if those were marked `@[simp low]`.
@@ -517,7 +508,7 @@ variable {A}
 /-- If two ring homomorphisms from `⨁ i, A i` are equal on each `of A i y`,
 then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem ringHom_ext' ⦃F G : (⨁ i, A i) →+* R⦄
     (h : ∀ i, (↑F : _ →+ R).comp (of A i) = (↑G : _ →+ R).comp (of A i)) : F = G :=
@@ -527,13 +518,15 @@ theorem ringHom_ext' ⦃F G : (⨁ i, A i) →+* R⦄
 theorem ringHom_ext ⦃f g : (⨁ i, A i) →+* R⦄ (h : ∀ i x, f (of A i x) = g (of A i x)) : f = g :=
   ringHom_ext' fun i => AddMonoidHom.ext <| h i
 
-/-- A family of `AddMonoidHom`s preserving `DirectSum.One.one` and `DirectSum.Mul.mul`
+/--
+A family of `AddMonoidHom`s preserving `DirectSum.One.one` and `DirectSum.Mul.mul`
 describes a `RingHom`s on `⨁ i, A i`. This is a stronger version of `DirectSum.toMonoid`.
 
 Of particular interest is the case when `A i` are bundled subobjects, `f` is the family of
 coercions such as `AddSubmonoid.subtype (A i)`, and the `[GSemiring A]` structure originates from
 `DirectSum.gsemiring.ofAddSubmonoids`, in which case the proofs about `GOne` and `GMul`
-can be discharged by `rfl`. -/
+can be discharged by `rfl`.
+-/
 @[simps]
 def toSemiring (f : ∀ i, A i →+ R) (hone : f _ GradedMonoid.GOne.one = 1)
     (hmul : ∀ {i j} (ai : A i) (aj : A j), f _ (GradedMonoid.GMul.mul ai aj) = f _ ai * f _ aj) :
@@ -599,7 +592,6 @@ end DirectSum
 
 /-! ### Concrete instances -/
 
-
 section Uniform
 
 variable (ι)
@@ -627,7 +619,7 @@ instance Ring.directSumGRing {R : Type*} [AddMonoid ι] [Ring R] :
   intCast_ofNat := Int.cast_natCast
   intCast_negSucc_ofNat := Int.cast_negSucc
 
-open DirectSum
+open scoped DirectSum
 
 -- To check `Mul.gmul_mul` matches
 example {R : Type*} [AddMonoid ι] [Semiring R] (i j : ι) (a b : R) :

@@ -16,8 +16,6 @@ import Mathlib.Algebra.GroupWithZero.InjSurj
 
 public section
 
-open Function
-
 variable {α β : Type*}
 
 /-- Pullback `IsDomain` instance along an injective function. -/
