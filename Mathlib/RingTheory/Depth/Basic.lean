@@ -438,32 +438,21 @@ end
 lemma ModuleCat.depth_quotSMulTop_add_one_eq_depth (N M : ModuleCat.{v} R) {x : R}
     (reg : IsSMulRegular M x) (mem : x ∈ Module.annihilator R N) :
     N.depth ↧(QuotSMulTop x M) + 1 = N.depth M := by
-  have iff (i : ℕ) : Subsingleton (Ext N ↧(QuotSMulTop x M) i) ↔
-      (Subsingleton (Ext N M i) ∧ Subsingleton (Ext N M (i + 1))) := by
-    simp only [← AddCommGrpCat.isZero_of_iff_subsingleton]
-    refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h1, h3⟩ ↦ ?_⟩
-    · exact (Ext.covariant_sequence_exact₂' N reg.smulShortComplex_shortExact
-        i).isZero_of_both_zeros (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem i)
-          (h.eq_zero_of_tgt _)
-    · exact ((Ext.covariant_sequence_exact₁' N reg.smulShortComplex_shortExact i (i + 1)
-        rfl).isZero_of_both_zeros (h.eq_zero_of_src _)
-          (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem (i + 1)))
-    · exact (Ext.covariant_sequence_exact₃' N reg.smulShortComplex_shortExact i (i + 1)
-        rfl).isZero_of_both_zeros (h1.eq_zero_of_src _) (h3.eq_zero_of_tgt _)
-  have zero : Subsingleton (Ext N M 0) := by
-    rw [Ext.addEquiv₀.subsingleton_congr, ModuleCat.homAddEquiv.subsingleton_congr]
-    exact linearMap_subsingleton_of_mem_annihilator reg mem
-  refine ENat.eq_of_forall_natCast_le_iff fun n ↦ ?_
-  cases n with
-  | zero => simp
-  | succ n =>
-    rw [Nat.cast_succ, ENat.add_le_add_iff_right ENat.one_ne_top, natCast_le_depth_iff,
-      ← Nat.cast_succ, natCast_le_depth_iff]
-    simp only [iff]
-    refine ⟨fun h i hi ↦ ?_, fun h i hi ↦ ⟨h i (by omega), h (i + 1) (by omega)⟩⟩
-    cases i with
-    | zero => exact zero
-    | succ i => exact (h i (by omega)).2
+  refine le_antisymm (le_sSup fun i hi ↦ ?_) ?_
+  · cases i with
+    | zero =>
+      have := linearMap_subsingleton_of_mem_annihilator reg mem
+      exact (Ext.addEquiv₀.trans ModuleCat.homAddEquiv).subsingleton
+    | succ i =>
+      have : Subsingleton (Ext N ↧(QuotSMulTop x M) i) :=
+        subsingleton_ext_of_lt_depth (by simpa using hi)
+      rw [← AddCommGrpCat.isZero_of_iff_subsingleton] at this ⊢
+      exact (Ext.covariant_sequence_exact₁' N reg.smulShortComplex_shortExact i _
+        rfl).isZero_of_both_zeros (this.eq_zero_of_src _)
+          (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem _)
+  · have : N.depth M ⊓ (N.depth M - 1) ≤ N.depth ↧(QuotSMulTop x M) :=
+      depth_min_snd_fst_sub_one_le_trd_right N _ reg.smulShortComplex_shortExact
+    simpa using this
 
 lemma Ideal.depth_quotSMulTop_add_one_eq_depth (I : Ideal R) (M : ModuleCat.{v} R) {x : R}
     (reg : IsSMulRegular M x) (mem : x ∈ I) :
