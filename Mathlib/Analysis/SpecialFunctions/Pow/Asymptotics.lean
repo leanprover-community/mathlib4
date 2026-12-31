@@ -428,5 +428,6 @@ See also `Real.continuous_mul_log` for continuity of `x * log x` on the whole re
 lemma tendsto_log_mul_self_nhds_zero : Tendsto (fun x ↦ log x * x) (𝓝 0) (𝓝 0) := by
   simpa using tendsto_log_mul_rPow_nhds_zero one_pos
 
+@[deprecated tendsto_log_mul_self_nhds_zero +typeChanged (since := "2026-12-30")]
 lemma tendsto_log_mul_self_nhdsLT_zero : Tendsto (fun x ↦ log x * x) (𝓝[<] 0) (𝓝 0) :=
   tendsto_log_mul_self_nhds_zero.mono_left nhdsWithin_le_nhds
