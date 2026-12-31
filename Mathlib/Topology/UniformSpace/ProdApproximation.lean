@@ -21,8 +21,6 @@ sums of functions of the form `f x * g y`.
 
 public section
 
-open UniformSpace
-
 open scoped Uniformity
 
 namespace ContinuousMap

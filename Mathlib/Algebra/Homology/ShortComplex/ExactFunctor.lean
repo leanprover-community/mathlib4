@@ -55,7 +55,8 @@ public section
 
 namespace CategoryTheory
 
-open Limits ZeroObject ShortComplex
+open Limits ShortComplex
+open scoped ZeroObject
 
 namespace Functor
 

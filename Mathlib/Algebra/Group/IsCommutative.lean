@@ -20,8 +20,6 @@ This file provides scoped instances that promote algebraic structures satisfying
 
 assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
 
-open Function
-
 variable {G : Type*}
 
 namespace IsMulCommutative

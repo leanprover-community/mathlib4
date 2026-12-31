@@ -16,7 +16,8 @@ public section
 
 namespace MeasureTheory
 
-open Set Filter ENNReal SimpleFunc
+open Set Filter SimpleFunc
+open scoped ENNReal
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
 

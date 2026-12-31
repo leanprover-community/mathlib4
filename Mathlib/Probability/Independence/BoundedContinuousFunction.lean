@@ -64,7 +64,7 @@ independence, bounded continuous functions
 
 public section
 
-open MeasureTheory Measure ProbabilityTheory ENNReal
+open MeasureTheory Measure ProbabilityTheory
 open scoped BoundedContinuousFunction
 
 variable {Ω S T : Type*} {m mΩ : MeasurableSpace Ω} {P : Measure Ω}

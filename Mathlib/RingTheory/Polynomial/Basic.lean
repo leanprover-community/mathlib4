@@ -337,8 +337,6 @@ end Polynomial
 
 namespace Ideal
 
-open Polynomial
-
 section Semiring
 
 variable [Semiring R]

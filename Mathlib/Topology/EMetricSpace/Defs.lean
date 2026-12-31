@@ -32,7 +32,8 @@ to `EMetricSpace` at the end.
 
 assert_not_exists Nat.instLocallyFiniteOrder IsUniformEmbedding.prod TendstoUniformlyOnFilter
 
-open Filter Set Topology Set.Notation
+open Filter Set Topology
+open scoped Set.Notation
 
 universe u v w
 
@@ -45,7 +46,7 @@ theorem uniformity_dist_of_mem_uniformity [LT Y] {U : Filter (X × X)} (z : Y)
     U = ⨅ ε > z, 𝓟 { p : X × X | D p.1 p.2 < ε } :=
   HasBasis.eq_biInf ⟨fun s => by simp only [H, subset_def, Prod.forall, mem_ofPred]⟩
 
-open scoped Uniformity Topology Filter NNReal ENNReal Pointwise
+open scoped Uniformity NNReal ENNReal
 
 /-- `EDist α` means that `α` is equipped with an extended distance. -/
 @[ext]
@@ -399,8 +400,6 @@ theorem uniformContinuous_iff_le [PseudoEMetricSpace Y] {f : X → Y} :
 end EMetric
 
 end
-
-open EMetric
 
 /-- Auxiliary function to replace the uniformity on a pseudoemetric space with
 a uniformity which is equal to the original one, but maybe not defeq.

@@ -32,7 +32,7 @@ variable {F ι : Type*} {X : Type u} {Y : Type v} {Z : Type w}
 
 open Function Set
 
-open scoped Topology ENNReal
+open scoped ENNReal
 
 /-- An isometry (also known as isometric embedding) is a map preserving the edistance
 between pseudoemetric spaces, or equivalently the distance between pseudometric space. -/

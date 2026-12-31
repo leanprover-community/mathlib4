@@ -62,7 +62,6 @@ lemma val_lt_val (m n : PNat) : m < n ↔ (m : ℕ) < (n : ℕ) := by simp
 
 attribute [pnat_to_nat_coe] PNat.val_add PNat.val_mul PNat.val_ofNat
 
-set_option backward.isDefEq.respectTransparency false in
 @[pnat_to_nat_coe]
 lemma val_sub (a b : PNat) : ((a - b : PNat) : Nat) = a.val - 1 - b.val + 1 := by
   cases a

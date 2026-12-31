@@ -96,10 +96,10 @@ universe u v w
 
 noncomputable section
 
-open scoped Topology ENNReal NNReal
-open Filter Asymptotics Set
+open scoped Topology NNReal Asymptotics
+open Filter Set
 
-open ContinuousLinearMap (smulRight toSpanSingleton_inj toSpanSingleton)
+open ContinuousLinearMap (toSpanSingleton_inj toSpanSingleton)
 
 section TVS
 

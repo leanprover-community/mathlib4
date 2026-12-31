@@ -49,13 +49,13 @@ in the set), but we have the following inequality:
 
 ## References
 
-* {cite "vershynin2018high"}[R. Vershynin, _High-dimensional probability_]
+* {cite "vershynin2018high"}[R. Vershynin, _High-Dimensional Probability_]
 -/
 
 @[expose] public section
 
 open Set
-open scoped ENNReal NNReal
+open scoped NNReal
 
 namespace Metric
 

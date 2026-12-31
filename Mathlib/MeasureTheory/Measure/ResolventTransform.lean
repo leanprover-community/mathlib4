@@ -48,7 +48,7 @@ public section
 
 variable {𝕜 A : Type*}
 
-open MeasureTheory Measure Metric Complex spectrum
+open MeasureTheory Measure Metric Complex
 
 open scoped Topology
 

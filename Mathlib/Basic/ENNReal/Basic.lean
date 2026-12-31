@@ -722,7 +722,7 @@ end CompleteLattice
 
 end ENNReal
 
-open ENNReal
+open scoped ENNReal
 
 namespace Set
 
@@ -757,7 +757,7 @@ unsafe instance : Repr ℝ≥0∞ where
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `ENNReal.toReal`. -/
 @[positivity ENNReal.toReal _]

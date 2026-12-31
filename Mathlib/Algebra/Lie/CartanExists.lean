@@ -41,7 +41,7 @@ variable [Module.Finite K L]
 variable [Module.Finite R L] [Module.Free R L]
 variable [Module.Finite R M] [Module.Free R M]
 
-open Module LieSubalgebra Module.Free Polynomial
+open Module Module.Free Polynomial
 
 variable (K)
 
@@ -66,7 +66,7 @@ variable (R M)
 
 variable (x y : L)
 
-open LieModule LinearMap
+open LinearMap
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "φ" => LieModule.toEnd R L M

@@ -19,7 +19,8 @@ pointwise dominated by a fixed function. This file provides a few variants of th
 
 public section
 
-open Filter ENNReal
+open Filter
+open scoped ENNReal
 
 open scoped Topology
 

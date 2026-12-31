@@ -40,8 +40,8 @@ that it fails to preserve infinite products.
 
 universe u
 
-open CategoryTheory Nerve SimplicialObject.Truncated
-  SimplexCategory.Truncated Opposite Limits
+open CategoryTheory Nerve SimplexCategory.Truncated Opposite Limits
+open scoped SimplicialObject.Truncated
 
 open scoped Simplicial
 

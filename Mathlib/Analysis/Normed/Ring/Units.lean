@@ -34,7 +34,6 @@ properties of `Ring.inverse (x + t)` as `t → 0`.
 noncomputable section
 
 open Topology
-open scoped Ring
 
 variable {R : Type*} [NormedRing R] [HasSummableGeomSeries R]
 
@@ -92,7 +91,7 @@ end nonunits
 
 namespace NormedRing
 
-open Asymptotics Filter Metric Finset Ring
+open Asymptotics Filter Finset Ring
 
 theorem inverse_one_sub (t : R) (h : ‖t‖ < 1) : inverse (1 - t) = ↑(Units.oneSub t h)⁻¹ := by
   rw [← inverse_unit (Units.oneSub t h), Units.val_oneSub]

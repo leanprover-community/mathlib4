@@ -24,7 +24,7 @@ transcendence
 
 public section
 
-open Function Set Subalgebra MvPolynomial Algebra
+open Function Set MvPolynomial Algebra
 
 universe u v
 

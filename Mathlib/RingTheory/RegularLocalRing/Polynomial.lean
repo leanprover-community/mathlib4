@@ -27,7 +27,8 @@ public section
 
 variable (R : Type*) [CommRing R]
 
-open IsLocalRing Polynomial Ideal
+open IsLocalRing Ideal
+open scoped Polynomial
 
 lemma Polynomial.isRegularLocalRing_localization_atPrime_of_comap_eq_maximalIdeal
     [IsRegularLocalRing R] (p : Ideal R[X]) [p.IsPrime] (max : p.comap C = maximalIdeal R) :

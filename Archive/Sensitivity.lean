@@ -43,7 +43,7 @@ but rather use classical logic. -/
 
 local notation "√" => Real.sqrt
 
-open Bool Finset Fintype Function LinearMap Module Module.DualBases
+open Finset Fintype Function LinearMap Module.DualBases
 
 /-!
 ## The hypercube

@@ -28,7 +28,7 @@ assert_not_exists Monoid
 
 universe v
 
-open List Nat Function
+open List
 
 variable {α : Type*} {β : Type v} {γ : Type*}
 

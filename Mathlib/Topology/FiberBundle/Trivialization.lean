@@ -50,7 +50,7 @@ type of linear trivializations is not even particularly well-behaved.
 
 @[expose] public section
 
-open TopologicalSpace Filter Set Bundle Function
+open Filter Set Function
 open scoped Topology
 
 variable {B : Type*} (F : Type*) {E : B → Type*}

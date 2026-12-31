@@ -135,8 +135,6 @@ theorem valuation_equiv_padicValuation (v : HeightOneSpectrum R) :
     padicValuation_le_one_iff, natGenerator_dvd_iff,
     map_natCast (IsIntegralClosure.intEquiv R) _ ▸ Ideal.apply_mem_of_equiv_iff]
 
-open Valuation
-
 /-- The uniform space isomorphism `ℚ ≃ᵤ ℚ`, where the LHS has the uniformity from
 `HeightOneSpectrum.valuation ℚ v` and the RHS has uniformity from
 `Rat.padicValuation (natGenerator v)`, for a height-one prime ideal

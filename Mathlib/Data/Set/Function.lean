@@ -999,8 +999,6 @@ theorem invFunOn_apply_eq (h : a ∈ s) : f (invFunOn f s (f a)) = f a :=
 
 end Function
 
-open Function
-
 namespace Set
 
 variable {s s₁ s₂ : Set α} {t : Set β} {f : α → β}

@@ -23,7 +23,7 @@ topology.
 
 ## References
 
-* {cite "MeyerNieberg1991"}[Meyer-Nieberg, Banach lattices]
+* {cite "MeyerNieberg1991"}[P. Meyer-Nieberg, _Banach lattices_]
 
 ## Tags
 

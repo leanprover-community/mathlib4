@@ -15,7 +15,7 @@ This also includes some miscellaneous results about `minpoly` on matrices.
 
 public section
 
-open Matrix Module Polynomial
+open Matrix Module
 
 universe u v w
 

@@ -18,7 +18,7 @@ as an extended nonnegative real number.
 
 open Set
 
-open scoped Uniformity Topology Filter NNReal ENNReal Pointwise
+open scoped ENNReal Pointwise
 
 variable {α X : Type*} {s t : Set X} {x y z : X}
 

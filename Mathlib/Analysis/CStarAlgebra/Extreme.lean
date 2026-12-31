@@ -41,7 +41,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 public section
 
-open Set Metric CStarAlgebra Unitization CFC ComplexOrder
+open Set Metric CStarAlgebra Unitization CFC
+open scoped ComplexOrder
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 

@@ -463,8 +463,6 @@ end
 
 section
 
-open Subtype
-
 /-- A subtype of a `Sigma`-type defined by componentwise conditions
 is equivalent to a `Sigma`-type of subtypes. -/
 def subtypeSigmaEquivSigma {α} {β : α → Type*} {p : α → Prop} {q : (i : α) → β i → Prop} :

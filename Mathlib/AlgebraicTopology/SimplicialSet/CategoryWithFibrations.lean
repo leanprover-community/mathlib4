@@ -134,7 +134,7 @@ lemma rlp_monomorphisms :
 
 namespace horn.IsCompatible
 
-open modelCategoryQuillen
+open scoped modelCategoryQuillen
 
 variable {X : SSet.{u}} {n : ℕ}
   {i : Fin (n + 2)} {f : ∀ (j : Fin (n + 2)) (_ : j ≠ i), Δ[n] ⟶ X}

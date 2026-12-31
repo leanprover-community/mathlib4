@@ -24,7 +24,7 @@ assert_not_exists Field
 
 noncomputable section
 
-open Finset Function
+open Finset
 
 variable {α ι γ A B C : Type*} [AddCommMonoid A] [AddCommMonoid B] [AddCommMonoid C]
 variable {t : ι → A → C}

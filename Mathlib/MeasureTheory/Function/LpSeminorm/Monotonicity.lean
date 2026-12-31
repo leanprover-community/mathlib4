@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
 public section
 
-open TopologicalSpace MeasureTheory Filter
+open MeasureTheory Filter
 
 open scoped NNReal ENNReal ComplexConjugate
 
