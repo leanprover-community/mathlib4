@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Module.Pi
-public import Mathlib.Data.Finset.NAry
+public import Mathlib.Data.Nat.Find
+
+import Mathlib.Data.Finset.NAry
 
 /-!
 # Basic properties of holors
