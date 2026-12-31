@@ -470,7 +470,7 @@ lemma ModuleCat.depth_quotSMulTop_add_one_eq_depth (N M : ModuleCat.{v} R) {x : 
       have lt1 : i < n := lt_of_le_of_lt (self_le_add_right _ _) lt2
       exact (iff i).mpr ⟨hn i lt1, hn (i + 1) lt2⟩
 
-lemma Ideal.depth_quotSMulTop_add_one_eq_depth (I : Ideal R) (M : ModuleCat.{v} R) (x : R)
+lemma Ideal.depth_quotSMulTop_add_one_eq_depth (I : Ideal R) (M : ModuleCat.{v} R) {x : R}
     (reg : IsSMulRegular M x) (mem : x ∈ I) :
     I.depth ↧(QuotSMulTop x M) + 1 = I.depth M := by
   apply ModuleCat.depth_quotSMulTop_add_one_eq_depth _ M reg
@@ -478,9 +478,9 @@ lemma Ideal.depth_quotSMulTop_add_one_eq_depth (I : Ideal R) (M : ModuleCat.{v} 
 
 @[stacks 090R "The first part."]
 lemma IsLocalRing.depth_quotSMulTop_add_one_eq_depth [IsLocalRing R] (M : ModuleCat.{v} R)
-    (x : R) (reg : IsSMulRegular M x) (mem : x ∈ maximalIdeal R) :
+    {x : R} (reg : IsSMulRegular M x) (mem : x ∈ maximalIdeal R) :
     IsLocalRing.depth (ModuleCat.of R (QuotSMulTop x M)) + 1 = IsLocalRing.depth M :=
-  (maximalIdeal R).depth_quotSMulTop_add_one_eq_depth M x reg mem
+  (maximalIdeal R).depth_quotSMulTop_add_one_eq_depth M reg mem
 
 lemma ModuleCat.depth_quotient_ofList_smul_top_add_length_eq_depth (N M : ModuleCat.{v} R)
     (rs : List R) (reg : IsWeaklyRegular M rs) (h : ∀ r ∈ rs, r ∈ Module.annihilator R N) :
@@ -584,7 +584,7 @@ lemma IsLocalRing.depth_quotient_span_singleton_add_one_eq_depth [IsLocalRing R]
       IsLocalRing.depth (ModuleCat.of R R) := by
   have mem : x ∈ maximalIdeal R :=
     le_maximalIdeal (Ideal.Quotient.nontrivial_iff.mp inferInstance) (mem_span_singleton_self x)
-  rw [← IsLocalRing.depth_quotSMulTop_add_one_eq_depth (ModuleCat.of R R) _ reg mem,
+  rw [← IsLocalRing.depth_quotSMulTop_add_one_eq_depth (ModuleCat.of R R) reg mem,
     ← depth_eq_of_algebraMap_surjective (R := R) (R ⧸ Ideal.span {x})
       Ideal.Quotient.mk_surjective]
   congr 1
