@@ -387,8 +387,8 @@ variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁]
 theorem IsAdjointPair.smulₛₗ (κ : R₂ →+* S₁) [RingHomCompTriple κ σ₂ ρ₁]
     {f : M → M'} {g : N' → N} (c : R₂) (h : IsAdjointPair B B' f g) :
     IsAdjointPair B B' (c • f) (κ c • g) := fun x y ↦ by
-  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', LinearMap.smul_apply,
-    map_smulₛₗ (B x), h x y, RingHomCompTriple.comp_apply]
+  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', smul_apply, map_smulₛₗ (B x), h x y,
+    RingHomCompTriple.comp_apply]
 
 end RingHom
 

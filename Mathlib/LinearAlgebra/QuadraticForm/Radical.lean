@@ -132,7 +132,7 @@ If `2` is invertible in the coefficient ring,
 the radical of a quadratic map is the kernel of its polar bilinear map. -/
 lemma radical_eq_ker_polarBilin : Q.radical = Q.polarBilin.ker := by
   ext m
-  simp only [mem_radical_iff', LinearMap.mem_ker, LinearMap.ext_iff, polarBilin_apply_apply, polar,
+  simp only [mem_radical_iff, LinearMap.mem_ker, LinearMap.ext_iff, polarBilin_apply_apply, polar,
     zero_apply]
   refine ⟨by simp +contextual, fun h ↦ ?_⟩
   suffices Q m = 0 by grind

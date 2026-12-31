@@ -463,7 +463,7 @@ lemma Module.Finite.exists_localizedModuleMap_powers_eq [Module.Finite R M] {u v
     one_smul, Subtype.exists, Submonoid.mk_smul, exists_prop]
   refine ⟨t, ⟨1, by simp⟩, ?_⟩
   obtain ⟨a, rfl⟩ := exists_eq_mul_left_of_dvd ht
-  simp only [mul_smul, ← Submonoid.smul_def, ← LinearMap.smul_apply, hs]
+  simp only [mul_smul, ← Submonoid.smul_def, ← smul_apply, hs]
 
 open Localization IsLocalizedModule in
 lemma Module.Finite.exists_lTensor_away_eq [Module.Finite R M] {u v : M →ₗ[R] N}
