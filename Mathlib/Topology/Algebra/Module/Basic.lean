@@ -6,13 +6,12 @@ Authors: Jan-David Salchow, Sébastien Gouëzel, Jean Lo, Yury Kudryashov, Fréd
 -/
 module
 
-public import Mathlib.Algebra.Module.Opposite
-public import Mathlib.Topology.Algebra.Group.Quotient
-public import Mathlib.Topology.Algebra.Ring.Basic
-public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import Mathlib.Topology.Algebra.Ring.Basic
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
 
 /-!
 # Theory of topological modules
@@ -24,8 +23,8 @@ We use the class `ContinuousSMul` for topological (semi) modules and topological
 
 assert_not_exists Cardinal TrivialStar
 
-open LinearMap (ker range)
-open Topology Filter Pointwise
+open Topology Filter
+open scoped Pointwise
 
 universe u v w u'
 
@@ -53,6 +52,16 @@ theorem ContinuousNeg.of_continuousConstSMul [ContinuousConstSMul R M] : Continu
 
 end
 
+section Submodule
+
+variable {S R M : Type*} [SetLike S M] [TopologicalSpace M] [SMul R M] [SMulMemClass S R M]
+    [ContinuousConstSMul R M]
+
+instance (s : S) : ContinuousConstSMul R s :=
+  IsInducing.subtypeVal.continuousConstSMul id fun {_} {_} => rfl
+
+end Submodule
+
 section
 
 variable {R : Type*} {M : Type*} [Ring R] [TopologicalSpace R] [TopologicalSpace M]
@@ -61,39 +70,45 @@ variable {R : Type*} {M : Type*} [Ring R] [TopologicalSpace R] [TopologicalSpace
 /-- If `M` is a topological module over `R` and `0` is a limit of invertible elements of `R`, then
 `⊤` is the only submodule of `M` with a nonempty interior.
 This is the case, e.g., if `R` is a nontrivially normed field. -/
-theorem Submodule.eq_top_of_nonempty_interior' [NeBot (𝓝[{ x : R | IsUnit x }] 0)]
+theorem Submodule.eq_top_of_nonempty_interior [NeBot (𝓝[{ x : R | IsUnit x }] 0)]
     (s : Submodule R M) (hs : (interior (s : Set M)).Nonempty) : s = ⊤ := by
   rcases hs with ⟨y, hy⟩
   refine Submodule.eq_top_iff'.2 fun x => ?_
   rw [mem_interior_iff_mem_nhds] at hy
-  have : Tendsto (fun c : R => y + c • x) (𝓝[{ x : R | IsUnit x }] 0) (𝓝 (y + (0 : R) • x)) :=
-    tendsto_const_nhds.add ((tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).smul tendsto_const_nhds)
-  rw [zero_smul, add_zero] at this
-  obtain ⟨_, hu : y + _ • _ ∈ s, u, rfl⟩ :=
+  have : Tendsto (fun c : R ↦ y + c • x) (𝓝[{ x : R | IsUnit x }] 0) (𝓝 (y + 0)) :=
+    tendsto_const_nhds.add ((tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).zero_smul_const _)
+  rw [add_zero] at this
+  obtain ⟨-, hu : y + _ • _ ∈ s, u, rfl⟩ :=
     nonempty_of_mem (inter_mem (Filter.mem_map.1 (this hy)) self_mem_nhdsWithin)
   have hy' : y ∈ ↑s := mem_of_mem_nhds hy
   rwa [s.add_mem_iff_right hy', ← Units.smul_def, s.smul_mem_iff' u] at hu
 
+@[deprecated (since := "2026-11-23")]
+alias Submodule.eq_top_of_nonempty_interior' := Submodule.eq_top_of_nonempty_interior
+
 variable (R M) [IsDomain R]
 
 /-- Let `R` be a topological ring such that zero is not an isolated point (e.g., a nontrivially
-normed field, see `NormedField.punctured_nhds_neBot`). Let `M` be a nontrivial module over `R`
+normed field, see `NormedField.nhdsNE_neBot`). Let `M` be a nontrivial module over `R`
 such that `c • x = 0` implies `c = 0 ∨ x = 0`. Then `M` has no isolated points. We formulate this
 using `NeBot (𝓝[≠] x)`.
 
 This lemma is not an instance because Lean would need to find `[ContinuousSMul ?m_1 M]` with
-unknown `?m_1`. We register this as an instance for `R = ℝ` in `Real.punctured_nhds_module_neBot`.
-One can also use `haveI := Module.punctured_nhds_neBot R M` in a proof.
+unknown `?m_1`. We register this as an instance for `R = ℝ` in `Real.nhdsNE_module_neBot`.
+One can also use `haveI := Module.nhdsNE_neBot R M` in a proof.
 -/
-theorem Module.punctured_nhds_neBot [Nontrivial M] [NeBot (𝓝[≠] (0 : R))] [Module.IsTorsionFree R M]
+theorem Module.nhdsNE_neBot [Nontrivial M] [NeBot (𝓝[≠] (0 : R))] [Module.IsTorsionFree R M]
     (x : M) : NeBot (𝓝[≠] x) := by
   rcases exists_ne (0 : M) with ⟨y, hy⟩
   suffices Tendsto (fun c : R => x + c • y) (𝓝[≠] 0) (𝓝[≠] x) from this.neBot
   refine Tendsto.inf ?_ (tendsto_principal_principal.2 <| ?_)
-  · convert tendsto_const_nhds.add ((@tendsto_id R _).smul_const y)
-    rw [zero_smul, add_zero]
+  · convert! tendsto_const_nhds.add ((@tendsto_id R _).zero_smul_const y)
+    rw [add_zero]
   · intro c hc
     simpa [hy] using hc
+
+@[deprecated (since := "2026-12-19")]
+alias Module.punctured_nhds_neBot := Module.nhdsNE_neBot
 
 end
 
@@ -125,14 +140,16 @@ lemma TopologicalSpace.IsSeparable.span {R M : Type*} [AddCommMonoid M] [Semirin
   · have : IsSeparable {f : Fin n → R × M | ∀ (i : Fin n), f i ∈ Set.univ ×ˢ s} := by
       apply isSeparable_pi (fun i ↦ .prod (.of_separableSpace Set.univ) hs)
     rwa [Set.univ_prod] at this
-  · apply continuous_finset_sum _ (fun i _ ↦ ?_)
+  · apply continuous_finsetSum _ (fun i _ ↦ ?_)
     exact (continuous_fst.comp (continuous_apply i)).smul (continuous_snd.comp (continuous_apply i))
 
 namespace Submodule
 
-instance topologicalAddGroup {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+instance isTopologicalAddGroup {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [TopologicalSpace M] [IsTopologicalAddGroup M] (S : Submodule R M) : IsTopologicalAddGroup S :=
   inferInstanceAs (IsTopologicalAddGroup S.toAddSubgroup)
+
+@[deprecated (since := "2026-08-21")] alias topologicalAddGroup := isTopologicalAddGroup
 
 end Submodule
 
@@ -232,7 +249,7 @@ theorem closure_coe_iSup_map_single (s : ∀ i, Submodule R (M i)) :
       Set.univ.pi fun i ↦ closure (s i) := by
   rw [← closure_pi_set]
   refine (closure_mono ?_).antisymm <| closure_minimal ?_ isClosed_closure
-  · exact SetLike.coe_mono <| iSup_map_single_le
+  · exact SetLike.coe_mono iSup_map_single_le
   · simp only [Set.subset_def, mem_closure_iff]
     intro x hx U hU hxU
     rcases isOpen_pi_iff.mp hU x hxU with ⟨t, V, hV, hVU⟩
@@ -289,7 +306,7 @@ closure of the set of linear maps. -/
 def linearMapOfMemClosureRangeCoe (f : M₁ → M₂)
     (hf : f ∈ closure (Set.range ((↑) : (M₁ →ₛₗ[σ] M₂) → M₁ → M₂))) : M₁ →ₛₗ[σ] M₂ :=
   { addMonoidHomOfMemClosureRangeCoe f hf with
-    map_smul' := (isClosed_setOf_map_smul M₁ M₂ σ).closure_subset_iff.2
+    map_smul' := (isClosed_setOfPred_map_smul M₁ M₂ σ).closure_subset_iff.2
       (Set.range_subset_iff.2 map_smulₛₗ) hf }
 
 /-- Construct a bundled linear map from a pointwise limit of linear maps -/
@@ -322,8 +339,16 @@ theorem isOpenMap_mkQ [ContinuousAdd M] : IsOpenMap S.mkQ :=
 theorem isOpenQuotientMap_mkQ [ContinuousAdd M] : IsOpenQuotientMap S.mkQ :=
   QuotientAddGroup.isOpenQuotientMap_mk
 
-instance topologicalAddGroup_quotient [IsTopologicalAddGroup M] : IsTopologicalAddGroup (M ⧸ S) :=
+theorem isQuotientMap_mkQ : IsQuotientMap S.mkQ := isQuotientMap_quot_mk
+
+@[continuity, fun_prop]
+theorem continuous_mkQ : Continuous S.mkQ := continuous_quot_mk
+
+instance isTopologicalAddGroup_quotient [IsTopologicalAddGroup M] : IsTopologicalAddGroup (M ⧸ S) :=
   inferInstanceAs <| IsTopologicalAddGroup (M ⧸ S.toAddSubgroup)
+
+@[deprecated (since := "2026-08-21")]
+alias topologicalAddGroup_quotient := isTopologicalAddGroup_quotient
 
 instance continuousSMul_quotient [TopologicalSpace R] [IsTopologicalAddGroup M]
     [ContinuousSMul R M] : ContinuousSMul R (M ⧸ S) where

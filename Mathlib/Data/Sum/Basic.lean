@@ -6,7 +6,8 @@ Authors: Mario Carneiro, Yury Kudryashov
 module
 
 public import Mathlib.Logic.Function.Basic
-public import Mathlib.Tactic.MkIffOfInductiveProp
+
+import Mathlib.Tactic.MkIffOfInductiveProp
 
 /-!
 # Additional lemmas about sum types
@@ -15,7 +16,6 @@ Most of the former contents of this file have been moved to Batteries.
 -/
 
 @[expose] public section
-
 
 universe u v w x
 
@@ -50,9 +50,11 @@ section get
 
 variable {x : α ⊕ β}
 
+set_option backward.isDefEq.respectTransparency false in
 theorem eq_left_iff_getLeft_eq {a : α} : x = inl a ↔ ∃ h, x.getLeft h = a := by
   cases x <;> simp
 
+set_option backward.isDefEq.respectTransparency false in
 theorem eq_right_iff_getRight_eq {b : β} : x = inr b ↔ ∃ h, x.getRight h = b := by
   cases x <;> simp
 
@@ -136,7 +138,7 @@ theorem update_inr_apply_inr' {γ : α ⊕ β → Type*} [DecidableEq β] [Decid
 lemma rec_update_left {γ : α ⊕ β → Sort*} [DecidableEq α] [DecidableEq β]
     (f : ∀ a, γ (.inl a)) (g : ∀ b, γ (.inr b)) (a : α) (x : γ (.inl a)) :
     Sum.rec (update f a x) g = update (Sum.rec f g) (.inl a) x :=
-  Function.rec_update Sum.inl_injective (Sum.rec · g) (fun _ _ => rfl) (fun
+  Function.rec_update (Sum.rec · g) (fun _ _ => rfl) (fun
     | _, _, .inl _, h => (h _ rfl).elim
     | _, _, .inr _, _ => rfl) _ _ _
 
@@ -144,7 +146,7 @@ lemma rec_update_left {γ : α ⊕ β → Sort*} [DecidableEq α] [DecidableEq �
 lemma rec_update_right {γ : α ⊕ β → Sort*} [DecidableEq α] [DecidableEq β]
     (f : ∀ a, γ (.inl a)) (g : ∀ b, γ (.inr b)) (b : β) (x : γ (.inr b)) :
     Sum.rec f (update g b x) = update (Sum.rec f g) (.inr b) x :=
-  Function.rec_update Sum.inr_injective (Sum.rec f) (fun _ _ => rfl) (fun
+  Function.rec_update (Sum.rec f) (fun _ _ => rfl) (fun
     | _, _, .inr _, h => (h _ rfl).elim
     | _, _, .inl _, _ => rfl) _ _ _
 
@@ -167,6 +169,19 @@ theorem swap_leftInverse : Function.LeftInverse (@swap α β) swap :=
 @[simp]
 theorem swap_rightInverse : Function.RightInverse (@swap α β) swap :=
   swap_swap
+
+theorem swap_injective : Function.Injective (@swap α β) :=
+  swap_leftInverse.injective
+
+theorem swap_surjective : Function.Surjective (@swap α β) :=
+  swap_leftInverse.surjective
+
+theorem swap_bijective : Function.Bijective (@swap α β) :=
+  ⟨swap_injective, swap_surjective⟩
+
+@[simp]
+theorem swap_inj {x y : α ⊕ β} : swap x = swap y ↔ x = y :=
+  swap_injective.eq_iff
 
 mk_iff_of_inductive_prop Sum.LiftRel Sum.liftRel_iff
 
@@ -244,6 +259,11 @@ theorem elim_injective {γ : Sort*} {f : α → γ} {g : β → γ} :
   mpr | ⟨hf, hg, hfg⟩ => hf.sumElim hg hfg
 
 @[simp]
+theorem elim_injective' {γ : Sort*} {f : α → γ} :
+    Injective (Sum.elim f : (β → γ) → (α ⊕ β → γ)) :=
+  fun g₁ g₂ hg ↦ funext fun b ↦ by simpa using congr_fun hg (Sum.inr b)
+
+@[simp]
 theorem map_injective {f : α → γ} {g : β → δ} :
     Injective (Sum.map f g) ↔ Injective f ∧ Injective g where
   mp h := ⟨.of_comp <| h.comp inl_injective, .of_comp <| h.comp inr_injective⟩
@@ -266,12 +286,12 @@ theorem map_surjective {f : α → γ} {g : β → δ} :
 @[simp]
 theorem map_bijective {f : α → γ} {g : β → δ} :
     Bijective (Sum.map f g) ↔ Bijective f ∧ Bijective g :=
-  (map_injective.and map_surjective).trans <| and_and_and_comm
+  (map_injective.and map_surjective).trans and_and_and_comm
 
 end Sum
 
 /-!
-### Ternary sum
+## Ternary sum
 
 Abbreviations for the maps from the summands to `α ⊕ β ⊕ γ`. This is useful for pattern-matching.
 -/
@@ -296,7 +316,7 @@ def in₂ (c : γ) : α ⊕ (β ⊕ γ) :=
 end Sum3
 
 /-!
-### PSum
+## PSum
 -/
 
 namespace PSum

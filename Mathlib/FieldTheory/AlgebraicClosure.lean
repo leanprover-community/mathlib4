@@ -5,9 +5,8 @@ Authors: Junyan Xu, Jiedong Jiang
 -/
 module
 
-public import Mathlib.FieldTheory.Normal.Closure
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.FieldTheory.IntermediateField.Algebraic
+public import Mathlib.FieldTheory.Normal.Closure
 
 /-!
 # Relative Algebraic Closure
@@ -16,22 +15,21 @@ In this file we construct the relative algebraic closure of a field extension.
 
 ## Main Definitions
 
-- `algebraicClosure F E` is the relative algebraic closure (i.e. the maximal algebraic subextension)
+* `algebraicClosure F E` is the relative algebraic closure (i.e. the maximal algebraic subextension)
   of the field extension `E / F`, which is defined to be the integral closure of `F` in `E`.
-
 -/
 
 @[expose] public section
 noncomputable section
 
-open Polynomial FiniteDimensional IntermediateField Field
+open Polynomial IntermediateField
 
 variable (F E : Type*) [Field F] [Field E] [Algebra F E]
 variable {K : Type*} [Field K] [Algebra F K]
 
 /--
-The *relative algebraic closure* of a field `F` in a field extension `E`,
-also called the *maximal algebraic subextension* of `E / F`,
+The _relative algebraic closure_ of a field `F` in a field extension `E`,
+also called the _maximal algebraic subextension_ of `E / F`,
 is defined to be the subalgebra `integralClosure F E`
 upgraded to an intermediate field (since `F` and `E` are both fields).
 This is exactly the intermediate field of `E / F` consisting of all integral/algebraic elements.
@@ -107,7 +105,7 @@ variable (F E K)
 
 /-- The algebraic closure of `F` in `E` is algebraic over `F`. -/
 instance isAlgebraic : Algebra.IsAlgebraic F (algebraicClosure F E) :=
-  ⟨fun x ↦ isAlgebraic_iff.mpr x.2.isAlgebraic⟩
+  ⟨fun x ↦ isAlgebraic_iff.mpr x.property.isAlgebraic⟩
 
 /-- The algebraic closure of `F` in `E` is the integral closure of `F` in `E`. -/
 instance isIntegralClosure : IsIntegralClosure (algebraicClosure F E) F E :=
@@ -115,14 +113,12 @@ instance isIntegralClosure : IsIntegralClosure (algebraicClosure F E) F E :=
 
 end algebraicClosure
 
-set_option backward.isDefEq.respectTransparency false in
 protected theorem Transcendental.algebraicClosure {a : E} (ha : Transcendental F a) :
     Transcendental (algebraicClosure F E) a :=
   ha.extendScalars _
 
 variable (F E K)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An intermediate field of `E / F` is contained in the algebraic closure of `F` in `E`
 if all of its elements are algebraic over `F`. -/
 theorem le_algebraicClosure' {L : IntermediateField F E} (hs : ∀ x : L, IsAlgebraic F x) :
@@ -135,26 +131,23 @@ if it is algebraic over `F`. -/
 theorem le_algebraicClosure (L : IntermediateField F E) [Algebra.IsAlgebraic F L] :
     L ≤ algebraicClosure F E := le_algebraicClosure' F E (Algebra.IsAlgebraic.isAlgebraic)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An intermediate field of `E / F` is contained in the algebraic closure of `F` in `E`
 if and only if it is algebraic over `F`. -/
 theorem le_algebraicClosure_iff (L : IntermediateField F E) :
     L ≤ algebraicClosure F E ↔ Algebra.IsAlgebraic F L :=
   ⟨fun h ↦ ⟨fun x ↦ by simpa only [IsAlgebraic, ne_eq, ← aeval_algebraMap_eq_zero_iff E,
-    IntermediateField.algebraMap_apply,
-    Algebra.algebraMap_self, RingHomCompTriple.comp_apply, mem_algebraicClosure_iff] using h x.2⟩,
+    IntermediateField.algebraMap_apply, Algebra.algebraMap_self, RingHomCompTriple.comp_apply,
+    mem_algebraicClosure_iff] using h x.property⟩,
     fun _ ↦ le_algebraicClosure _ _ _⟩
 
 namespace algebraicClosure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The algebraic closure in `E` of the algebraic closure of `F` in `E` is equal to itself. -/
 theorem algebraicClosure_eq_bot :
     algebraicClosure (algebraicClosure F E) E = ⊥ :=
   bot_unique fun x hx ↦ mem_bot.2
     ⟨⟨x, isIntegral_trans x (mem_algebraicClosure_iff'.1 hx)⟩, rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The normal closure in `E/F` of the algebraic closure of `F` in `E` is equal to itself. -/
 theorem normalClosure_eq_self :
     normalClosure F (algebraicClosure F E) E = algebraicClosure F E :=
@@ -184,7 +177,6 @@ theorem IntermediateField.isAlgebraic_adjoin_iff_isAlgebraic {S : Set E} :
 
 namespace algebraicClosure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `E` is algebraically closed, then the algebraic closure of `F` in `E` is an absolute
 algebraic closure of `F`. -/
 instance isAlgClosure [IsAlgClosed E] : IsAlgClosure F (algebraicClosure F E) :=

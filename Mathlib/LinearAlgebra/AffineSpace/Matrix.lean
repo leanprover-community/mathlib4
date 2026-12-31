@@ -17,8 +17,9 @@ respect to some affine basis.
 
 @[expose] public section
 
+open scoped Matrix
 
-open Affine Matrix
+open scoped Affine
 
 open Set
 
@@ -68,10 +69,9 @@ theorem affineIndependent_of_toMatrix_right_inv [Fintype ι] [Finite ι'] [Decid
       ← Finset.univ.affineCombination_eq_linear_combination _ _ hw₂,
       ← Function.comp_def (b.coord j) p, ← Finset.univ.map_affineCombination p w₁ hw₁,
       ← Finset.univ.map_affineCombination p w₂ hw₂, hweq]
-  replace hweq' := congr_arg (fun w => w ᵥ* A) hweq'
+  replace hweq' := congr($hweq' ᵥ* A)
   simpa only [Matrix.vecMul_vecMul, hA, Matrix.vecMul_one] using hweq'
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a family of points `p : ι' → P` and an affine basis `b`, if the matrix whose rows are the
 coordinates of `p` with respect `b` has a left inverse, then `p` spans the entire space. -/
 theorem affineSpan_eq_top_of_toMatrix_left_inv [Finite ι] [Fintype ι'] [DecidableEq ι]
@@ -83,7 +83,7 @@ theorem affineSpan_eq_top_of_toMatrix_left_inv [Finite ι] [Fintype ι'] [Decida
     rintro q ⟨i, rfl⟩
     exact this i
   intro i
-  have hAi : ∑ j, A i j = 1 := by
+  have hAi : ∑ j, A i j = 1 :=
     calc
       ∑ j, A i j = ∑ j, A i j * ∑ l, b.toMatrix p j l := by simp
       _ = ∑ j, ∑ l, A i j * b.toMatrix p j l := by simp_rw [Finset.mul_sum]
@@ -100,25 +100,25 @@ theorem affineSpan_eq_top_of_toMatrix_left_inv [Finite ι] [Fintype ι'] [Decida
   rw [hbi]
   exact affineCombination_mem_affineSpan hAi p
 
-variable [Fintype ι] (b₂ : AffineBasis ι k P)
-
 /-- A change of basis formula for barycentric coordinates.
 
 See also `AffineBasis.toMatrix_inv_vecMul_toMatrix`. -/
 @[simp]
-theorem toMatrix_vecMul_coords (x : P) : b₂.coords x ᵥ* b.toMatrix b₂ = b.coords x := by
+theorem toMatrix_vecMul_coords [Fintype ι'] (b₂ : AffineBasis ι' k P) (x : P) :
+    b₂.coords x ᵥ* b.toMatrix b₂ = b.coords x := by
   ext j
   change _ = b.coord j x
   conv_rhs => rw [← b₂.affineCombination_coord_eq_self x]
   rw [Finset.map_affineCombination _ _ _ (b₂.sum_coord_apply_eq_one x)]
   simp [Matrix.vecMul, dotProduct, toMatrix_apply, coords]
 
-variable [DecidableEq ι]
-
-theorem toMatrix_mul_toMatrix : b.toMatrix b₂ * b₂.toMatrix b = 1 := by
+theorem toMatrix_mul_toMatrix [Fintype ι] [DecidableEq ι'] (b₂ : AffineBasis ι' k P) :
+    b.toMatrix b₂ * b₂.toMatrix b = 1 := by
   ext l m
   change (b.coords (b₂ l) ᵥ* b₂.toMatrix b) m = _
   rw [toMatrix_vecMul_coords, coords_apply, ← toMatrix_apply, toMatrix_self]
+
+variable [Fintype ι] [DecidableEq ι] (b₂ : AffineBasis ι k P)
 
 theorem isUnit_toMatrix : IsUnit (b.toMatrix b₂) :=
   ⟨{  val := b.toMatrix b₂
@@ -126,8 +126,10 @@ theorem isUnit_toMatrix : IsUnit (b.toMatrix b₂) :=
       val_inv := b.toMatrix_mul_toMatrix b₂
       inv_val := b₂.toMatrix_mul_toMatrix b }, rfl⟩
 
-theorem isUnit_toMatrix_iff [Nontrivial k] (p : ι → P) :
+theorem isUnit_toMatrix_iff (p : ι → P) :
     IsUnit (b.toMatrix p) ↔ AffineIndependent k p ∧ affineSpan k (range p) = ⊤ := by
+  have := b.nonempty
+  nontriviality k using range_nonempty
   constructor
   · rintro ⟨⟨B, A, hA, hA'⟩, rfl : B = b.toMatrix p⟩
     exact ⟨b.affineIndependent_of_toMatrix_right_inv p hA,

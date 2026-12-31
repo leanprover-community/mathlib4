@@ -20,14 +20,13 @@ This file contains a definition of the log-likelihood ratio (llr) and its proper
 
 * `llr μ ν`: Log-Likelihood Ratio between `μ` and `ν`, defined as the function
   `x ↦ log (μ.rnDeriv ν x).toReal`.
-
 -/
 
 @[expose] public section
 
 open Real
 
-open scoped ENNReal NNReal Topology
+open scoped ENNReal NNReal
 
 namespace MeasureTheory
 
@@ -47,19 +46,19 @@ lemma exp_llr (μ ν : Measure α) [SigmaFinite μ] :
   filter_upwards [Measure.rnDeriv_lt_top μ ν] with x hx
   by_cases h_zero : μ.rnDeriv ν x = 0
   · simp only [llr, h_zero, ENNReal.toReal_zero, log_zero, exp_zero, ite_true]
-  · rw [llr, exp_log, if_neg h_zero]
+  · rw [llr, exp_log, ite_eq_right h_zero]
     exact ENNReal.toReal_pos h_zero hx.ne
 
 lemma exp_llr_of_ac (μ ν : Measure α) [SigmaFinite μ] [Measure.HaveLebesgueDecomposition μ ν]
     (hμν : μ ≪ ν) :
     (fun x ↦ exp (llr μ ν x)) =ᵐ[μ] fun x ↦ (μ.rnDeriv ν x).toReal := by
   filter_upwards [hμν.ae_le (exp_llr μ ν), Measure.rnDeriv_pos hμν] with x hx_eq hx_pos
-  rw [hx_eq, if_neg hx_pos.ne']
+  rw [hx_eq, ite_eq_right hx_pos.ne']
 
 lemma exp_llr_of_ac' (μ ν : Measure α) [SigmaFinite μ] [SigmaFinite ν] (hμν : ν ≪ μ) :
     (fun x ↦ exp (llr μ ν x)) =ᵐ[ν] fun x ↦ (μ.rnDeriv ν x).toReal := by
   filter_upwards [exp_llr μ ν, Measure.rnDeriv_pos' hμν] with x hx hx_pos
-  rwa [if_neg hx_pos.ne'] at hx
+  rwa [ite_eq_right hx_pos.ne'] at hx
 
 lemma neg_llr [SigmaFinite μ] [SigmaFinite ν] (hμν : μ ≪ ν) :
     -llr μ ν =ᵐ[μ] llr ν μ := by
@@ -188,7 +187,7 @@ lemma llr_tilted_left [SigmaFinite μ] [SigmaFinite ν] (hμν : μ ≪ ν)
     · simp only [ne_eq, inv_eq_zero]
       exact (integral_exp_pos hf).ne'
     · simp only [ne_eq, div_eq_zero_iff]
-      push_neg
+      push Not
       exact ⟨(exp_pos _).ne', (integral_exp_pos hf).ne'⟩
     · simp [ENNReal.toReal_eq_zero_iff, hx_lt_top.ne, hx_pos.ne']
 
@@ -202,7 +201,7 @@ lemma integrable_llr_tilted_left [IsFiniteMeasure μ] [SigmaFinite ν]
 lemma integral_llr_tilted_left [IsProbabilityMeasure μ] [SigmaFinite ν]
     (hμν : μ ≪ ν) (hf : Integrable f μ) (h_int : Integrable (llr μ ν) μ)
     (hfμ : Integrable (fun x ↦ exp (f x)) μ) (hfν : AEMeasurable f ν) :
-    ∫ x, llr (μ.tilted f) ν x ∂μ = ∫ x, llr μ ν x ∂μ + ∫ x, f x ∂μ - log (∫ x, exp (f x) ∂μ) := by
+    ∫ x, llr (μ.tilted f) ν x ∂μ = ∫ x, llr μ ν x ∂μ + ∫ x, f x ∂μ - log (∫ x, exp (f x) ∂μ) :=
   calc ∫ x, llr (μ.tilted f) ν x ∂μ
     = ∫ x, f x - log (∫ x, exp (f x) ∂μ) + llr μ ν x ∂μ :=
         integral_congr_ae (llr_tilted_left hμν hfμ hfν)
@@ -238,7 +237,7 @@ lemma integrable_llr_tilted_right [IsFiniteMeasure μ] [SigmaFinite ν]
 lemma integral_llr_tilted_right [IsProbabilityMeasure μ] [SigmaFinite ν]
     (hμν : μ ≪ ν) (hfμ : Integrable f μ) (hfν : Integrable (fun x ↦ exp (f x)) ν)
     (h_int : Integrable (llr μ ν) μ) :
-    ∫ x, llr μ (ν.tilted f) x ∂μ = ∫ x, llr μ ν x ∂μ - ∫ x, f x ∂μ + log (∫ x, exp (f x) ∂ν) := by
+    ∫ x, llr μ (ν.tilted f) x ∂μ = ∫ x, llr μ ν x ∂μ - ∫ x, f x ∂μ + log (∫ x, exp (f x) ∂ν) :=
   calc ∫ x, llr μ (ν.tilted f) x ∂μ
     = ∫ x, -f x + log (∫ x, exp (f x) ∂ν) + llr μ ν x ∂μ :=
         integral_congr_ae (llr_tilted_right hμν hfν)

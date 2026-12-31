@@ -30,7 +30,9 @@ rectangular box, induction
 
 @[expose] public section
 
-open Set Function Filter Topology
+open Set Function Filter
+
+open scoped Topology
 
 noncomputable section
 
@@ -40,7 +42,7 @@ namespace Box
 
 variable {ι : Type*} {I J : Box ι}
 
-open Classical in
+open scoped Classical in
 /-- For a box `I`, the hyperplanes passing through its center split `I` into `2 ^ card ι` boxes.
 `BoxIntegral.Box.splitCenterBox I s` is one of these boxes. See also
 `BoxIntegral.Partition.splitCenter` for the corresponding `BoxIntegral.Partition`. -/
@@ -101,7 +103,6 @@ hold true.
 
 * `H_ind` : Consider a smaller box `J ≤ I`. The hyperplanes passing through the center of `J` split
   it into `2 ^ n` boxes. If `p` holds true on each of these boxes, then it true on `J`.
-
 * `H_nhds` : For each `z` in the closed box `I.Icc` there exists a neighborhood `U` of `z` within
   `I.Icc` such that for every box `J ≤ I` such that `z ∈ J.Icc ⊆ U`, if `J` is homothetic to `I`
   with a coefficient of the form `1 / 2 ^ m`, then `p` is true on `J`.
@@ -110,7 +111,8 @@ Then `p I` is true. See also `BoxIntegral.Box.subbox_induction_on` for a version
 `BoxIntegral.Prepartition.splitCenter` instead of `BoxIntegral.Box.splitCenterBox`.
 
 The proof still works if we assume `H_ind` only for subboxes `J ≤ I` that are homothetic to `I` with
-a coefficient of the form `2⁻ᵐ` but we do not need this generalization yet. -/
+a coefficient of the form `2⁻ᵐ` but we do not need this generalization yet.
+-/
 @[elab_as_elim]
 theorem subbox_induction_on' {p : Box ι → Prop} (I : Box ι)
     (H_ind : ∀ J ≤ I, (∀ s, p (splitCenterBox J s)) → p J)
@@ -128,7 +130,7 @@ theorem subbox_induction_on' {p : Box ι → Prop} (I : Box ι)
   -- Now we prove some properties of `J`
   have hJmono : Antitone J :=
     antitone_nat_of_succ_le fun n ↦ by simpa [J_succ] using splitCenterBox_le _ _
-  have hJle (m) : J m ≤ I := hJmono (zero_le m)
+  have hJle (m) : J m ≤ I := hJmono zero_le
   have hJp (m) : ¬p (J m) := Nat.recOn m hpI fun m ↦ by simpa only [J_succ] using hs (J m) (hJle m)
   have hJsub (m i) : (J m).upper i - (J m).lower i = (I.upper i - I.lower i) / 2 ^ m := by
     induction m with

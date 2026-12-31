@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Enriched.Limits.HasConicalLimits
 # Existence of conical products
 -/
 
-@[expose] public section
+public section
 
 universe w v' v u u'
 
@@ -36,7 +36,7 @@ variable {C : Type u} [Category.{v} C] [EnrichedOrdinaryCategory V C]
 abbrev HasConicalProduct {I : Type w} (f : I → C) :=
   HasConicalLimit V (Discrete.functor f)
 
-/-- ensure products exists from the existence of conical products -/
-example [HasConicalProducts.{w} V C] : HasProducts.{w} C := inferInstance
+/-- Products exists when conical products exist. -/
+instance [HasConicalProducts.{w} V C] : HasProducts.{w} C where
 
 end CategoryTheory.Enriched

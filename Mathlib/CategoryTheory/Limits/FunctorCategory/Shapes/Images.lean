@@ -5,12 +5,9 @@ Authors: Dagur Asgeirsson
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Images
 public import Mathlib.CategoryTheory.Subfunctor.Image
-public import Mathlib.Tactic.CategoryTheory.CategoryStar
 
 /-!
-
 # The category of type-valued functors has images
 -/
 
@@ -24,9 +21,8 @@ open Limits
 
 variable {C : Type*} [Category* C]
 
-attribute [local simp] FunctorToTypes.naturality in
 /-- The image of a natural transformation between type-valued functors is a `MonoFactorisation` -/
-@[simps]
+@[simps, implicit_reducible]
 def monoFactorisation {F G : C ⥤ Type u} (f : F ⟶ G) : MonoFactorisation f where
   I := (Subfunctor.range f).toFunctor
   m := (Subfunctor.range f).ι
@@ -37,11 +33,11 @@ property of images -/
 noncomputable def monoFactorisationIsImage {F G : C ⥤ Type u} (f : F ⟶ G) :
     IsImage <| monoFactorisation f where
   lift H := {
-    app X := fun ⟨x, hx⟩ ↦ H.e.app _ hx.choose
+    app X := ↾fun ⟨x, hx⟩ ↦ H.e.app _ hx.choose
     naturality X Y g := by
       ext
       apply injective_of_mono (H.m.app Y)
-      simp [FunctorToTypes.naturality]
+      simp
       grind }
   lift_fac H := by
     ext

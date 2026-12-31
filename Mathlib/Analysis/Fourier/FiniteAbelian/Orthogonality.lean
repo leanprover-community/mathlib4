@@ -5,8 +5,6 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Expect
-public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.Analysis.RCLike.Inner
 
 /-!
@@ -18,19 +16,18 @@ there are at most as many characters as there are elements of the group.
 
 public section
 
-open Finset hiding card
 open Fintype (card)
-open Function RCLike
-open scoped BigOperators ComplexConjugate DirectSum
+open RCLike
+open scoped BigOperators
 
-variable {G H R : Type*}
+variable {G R : Type*}
 
 namespace AddChar
 section AddGroup
 variable [AddGroup G]
 
 section Semifield
-variable [Fintype G] [Semifield R] [IsDomain R] [CharZero R] {ψ : AddChar G R}
+variable [Fintype G] [Semifield R] [CharZero R] {ψ : AddChar G R}
 
 lemma expect_eq_ite (ψ : AddChar G R) : 𝔼 a, ψ a = if ψ = 0 then 1 else 0 := by
   simp [Fintype.expect_eq_sum_div_card, sum_eq_ite, ite_div]

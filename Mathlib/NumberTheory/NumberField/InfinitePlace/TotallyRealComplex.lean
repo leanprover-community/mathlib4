@@ -5,8 +5,9 @@ Authors: Kevin Buzzard, Xavier Roblot
 -/
 module
 
-public import Mathlib.FieldTheory.PrimeField
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+
+import Mathlib.FieldTheory.PrimeField
 
 /-!
 # Totally real and totally complex number fields
@@ -22,6 +23,8 @@ This file defines the type of totally real and totally complex number fields.
 * `NumberField.maximalRealSubfield`: the maximal real subfield of `K`. It is totally real,
   see `NumberField.isTotallyReal_maximalRealSubfield`, and contains all the other totally real
   subfields of `K`, see `NumberField.IsTotallyReal.le_maximalRealSubfield`
+* `NumberField.isTotallyReal_or_isTotallyComplex`: a Galois extension of `ℚ` is either totally
+  real or totally complex.
 
 ## Tags
 
@@ -37,9 +40,7 @@ open InfinitePlace Module
 section TotallyRealField
 
 /-
-
 ## Totally real number fields
-
 -/
 
 /-- A field `K` is totally real if all of its infinite places are real. In other words,
@@ -78,7 +79,6 @@ theorem isTotallyReal_iff_ofRingEquiv (f : F ≃+* K) : IsTotallyReal F ↔ IsTo
 theorem isTotallyReal_top_iff : IsTotallyReal (⊤ : Subfield K) ↔ IsTotallyReal K :=
   isTotallyReal_iff_ofRingEquiv Subfield.topEquiv
 
-set_option backward.isDefEq.respectTransparency false in
 instance [IsTotallyReal K] [CharZero K] (F : IntermediateField ℚ K) [Algebra.IsAlgebraic F K] :
     IsTotallyReal F :=
   IsTotallyReal.of_algebra F K
@@ -113,6 +113,28 @@ instance _root_.Subfield.isTotallyReal_bot [CharZero K] :
     IsTotallyReal (⊥ : Subfield K) := by
   rw [Subfield.bot_eq_of_charZero]
   exact IsTotallyReal.ofRingEquiv (algebraMap ℚ K).rangeRestrictFieldEquiv
+
+section Sup
+
+variable {K}
+
+/-- The compositum of a family of totally real subfields is totally real. -/
+instance isTotallyReal_iSup {ι : Sort*} {k : ι → Subfield K} [∀ i, IsTotallyReal (k i)] :
+    IsTotallyReal (⨆ i, k i : Subfield K) := by
+  refine ⟨fun w ↦ isReal_iff.mpr <| ComplexEmbedding.isReal_iff.mpr <|
+    RingHom.eq_of_eqOn_subfield_top (?_ : ⊤ ≤ RingHom.eqLocusField _ _)⟩
+  rw [← Subfield.comap_subtype_self, Subfield.comap_iSup _ fun _ ↦ by simpa using le_iSup _ _]
+  exact iSup_le fun _ x hx ↦ RingHom.congr_fun (IsTotallyReal.complexEmbedding_isReal
+    (w.embedding.comp (Subfield.inclusion (le_iSup _ _)))) ⟨x, hx⟩
+
+/-- The compositum of two totally real subfields is totally real. -/
+instance isTotallyReal_sup {E F : Subfield K} [IsTotallyReal E] [IsTotallyReal F] :
+    IsTotallyReal (E ⊔ F : Subfield K) := by
+  have {i} : IsTotallyReal ↑(bif i then E else F) := by cases i <;> simpa
+  rw [sup_eq_iSup]
+  infer_instance
+
+end Sup
 
 section maximalRealSubfield
 
@@ -151,7 +173,6 @@ theorem IsTotallyReal.maximalRealSubfield_eq_top [IsTotallyReal K] :
 
 variable [CharZero K] [Algebra.IsAlgebraic ℚ K]
 
-set_option backward.isDefEq.respectTransparency false in
 local instance (k : Subfield K) : Algebra.IsAlgebraic k K :=
   Algebra.IsAlgebraic.tower_top k (K := ℚ) (A := K)
 
@@ -163,7 +184,6 @@ instance isTotallyReal_maximalRealSubfield :
     rw [RingHom.star_apply, ← lift_algebraMap_apply K w.embedding]
     exact x.prop _
 
-set_option backward.isDefEq.respectTransparency false in
 theorem isTotallyReal_iff_le_maximalRealSubfield {E : Subfield K} :
     IsTotallyReal E ↔ E ≤ maximalRealSubfield K := by
   refine ⟨fun h ↦ h.le_maximalRealSubfield, fun h ↦ ?_⟩
@@ -173,25 +193,9 @@ theorem isTotallyReal_iff_le_maximalRealSubfield {E : Subfield K} :
       Algebra.IsAlgebraic.tower_bot E (maximalRealSubfield K) K
   exact IsTotallyReal.of_algebra _ (maximalRealSubfield K)
 
-instance isTotallyReal_sup {E F : Subfield K} [hE : IsTotallyReal E] [hF : IsTotallyReal F] :
-    IsTotallyReal (E ⊔ F : Subfield K) := by
-  rw [isTotallyReal_iff_le_maximalRealSubfield, sup_le_iff,
-    ← isTotallyReal_iff_le_maximalRealSubfield, ← isTotallyReal_iff_le_maximalRealSubfield]
-  exact ⟨hE, hF⟩
-
-instance isTotallyReal_iSup {ι : Type*} {k : ι → Subfield K} [∀ i, IsTotallyReal (k i)] :
-    IsTotallyReal (⨆ i, k i : Subfield K) := by
-  obtain hι | ⟨⟨i⟩⟩ := isEmpty_or_nonempty ι
-  · rw [iSup_of_empty]
-    infer_instance
-  · rw [isTotallyReal_iff_le_maximalRealSubfield, iSup_le_iff]
-    exact fun i ↦ IsTotallyReal.le_maximalRealSubfield (k i)
-
-set_option backward.isDefEq.respectTransparency false in
 theorem maximalRealSubfield_eq_top_iff_isTotallyReal :
     maximalRealSubfield K = ⊤ ↔ IsTotallyReal K where
   mp h := by
-    have : Algebra.IsIntegral (⊤ : Subfield K) K := Algebra.IsIntegral.tower_top ℚ
     rw [← isTotallyReal_top_iff, isTotallyReal_iff_le_maximalRealSubfield, h]
   mpr _ := IsTotallyReal.maximalRealSubfield_eq_top
 
@@ -204,8 +208,6 @@ section TotallyComplexField
 /-
 ## Totally complex number fields
 -/
-
-open InfinitePlace
 
 /--
 A field `K` is totally complex if all of its infinite places are complex.
@@ -243,5 +245,18 @@ protected theorem IsTotallyComplex.finrank [NumberField K] [h : IsTotallyComplex
   rw [← card_add_two_mul_card_eq_rank, nrRealPlaces_eq_zero_iff.mpr h, zero_add]
 
 end TotallyComplexField
+
+section IsGalois
+
+variable {K : Type*} [Field K] [CharZero K] [IsGalois ℚ K]
+
+/-- A Galois extension of `ℚ` is either totally real or totally complex. -/
+theorem isTotallyReal_or_isTotallyComplex : IsTotallyReal K ∨ IsTotallyComplex K := by
+  obtain ⟨w⟩ : Nonempty (InfinitePlace K) := inferInstance
+  obtain hw | hw := w.isReal_or_isComplex
+  · exact .inl ⟨fun _ ↦ (isReal_iff_of_comap_eq (k := ℚ) (Subsingleton.elim _ _)).mp hw⟩
+  · exact .inr ⟨fun _ ↦ (isComplex_iff_of_comap_eq (k := ℚ) (Subsingleton.elim _ _)).mp hw⟩
+
+end IsGalois
 
 end NumberField

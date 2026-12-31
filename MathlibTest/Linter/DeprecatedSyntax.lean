@@ -1,0 +1,150 @@
+module
+
+public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
+public import Mathlib.Tactic.Linter.Style
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+set_option linter.style.admit true
+/--
+warning: declaration uses `sorry`
+---
+warning: The `admit` tactic is discouraged: please strongly consider using the synonymous `sorry` instead.
+
+Note: This linter can be disabled with `set_option linter.style.admit false`
+-/
+#guard_msgs in
+example : False := by admit
+
+/--
+warning: declaration uses `sorry`
+---
+warning: The `admit` tactic is discouraged: please strongly consider using the synonymous `sorry` instead.
+
+Note: This linter can be disabled with `set_option linter.style.admit false`
+---
+warning: The `admit` tactic is discouraged: please strongly consider using the synonymous `sorry` instead.
+
+Note: This linter can be disabled with `set_option linter.style.admit false`
+---
+warning: The `admit` tactic is discouraged: please strongly consider using the synonymous `sorry` instead.
+
+Note: This linter can be disabled with `set_option linter.style.admit false`
+---
+warning: The `admit` tactic is discouraged: please strongly consider using the synonymous `sorry` instead.
+
+Note: This linter can be disabled with `set_option linter.style.admit false`
+-/
+#guard_msgs in
+example : True ∧ True := by
+  have : True := by
+    admit
+  let foo : Nat := by admit
+  refine ⟨?_, ?_⟩
+  · admit
+  · admit
+
+set_option linter.style.admit false
+/--
+warning: declaration uses `sorry`
+-/
+#guard_msgs in
+example : False := by admit
+
+set_option linter.style.includeStr true
+/--
+warning: Using `include_str` is not allowed in mathlib.
+
+This is because the cache and Lake only track the Lean imports of any given module. If the module reads a file via `include_str` and that file is changed, `cache get` gives stale outputs for the module, and `lake build` fails to detect that the module should be rebuilt.
+
+Hint: Define the content of the file as a string literal in a Lean file and use that constant instead.
+
+Note: This linter can be disabled with `set_option linter.style.includeStr false`
+-/
+#guard_msgs in
+example : String := include_str "DeprecatedSyntax.lean"
+
+set_option linter.style.includeStr false in
+-- This is quiet because `linter.style.includeStr` is false.
+example : String := include_str "DeprecatedSyntax.lean"
+
+set_option linter.style.maxHeartbeats true
+-- The following tests intentionally exercise `set_option ... in section`.
+set_option linter.style.inSection false
+/--
+warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 10 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+-/
+#guard_msgs in
+set_option maxHeartbeats 10 in
+section
+
+/--
+warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 10 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+-/
+#guard_msgs in
+set_option maxHeartbeats 10 in
+set_option maxHeartbeats 10 in
+section
+
+/--
+warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 10 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+-/
+#guard_msgs in
+set_option synthInstance.maxHeartbeats 10 in
+section
+
+/--
+warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 10 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+-/
+#guard_msgs in
+set_option maxHeartbeats 10 in
+set_option synthInstance.maxHeartbeats 10 in
+/- The comment here is not enough to silence the linter:
+the *first* `maxHeartbeats` option should have a comment. -/
+section
+
+#guard_msgs in
+set_option maxHeartbeats 10 in
+/- The comment here is enough to silence the linter:
+the *first* `maxHeartbeats` has a comment, to remaining ones are free to be commentless. -/
+set_option synthInstance.maxHeartbeats 10 in
+section
+
+#guard_msgs in
+set_option maxHeartbeats 10 in
+-- no reason, but has a comment
+section
+
+/--
+warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 10 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+-/
+#guard_msgs in
+set_option maxHeartbeats 10 in
+/-- Doc-strings for the following command do not silence the linter. -/
+example : True := trivial

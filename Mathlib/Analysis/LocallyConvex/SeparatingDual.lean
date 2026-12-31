@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Algebra.Central.Basic
 public import Mathlib.Analysis.LocallyConvex.Separation
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.Topology.Algebra.Module.StrongTopology
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Spaces with separating dual
@@ -19,6 +19,9 @@ module `V` over `R` can be separated by continuous linear forms.
 
 This property is satisfied for normed spaces over `ℝ` or `ℂ` (by the analytic Hahn-Banach theorem)
 and for locally convex topological spaces over `ℝ` (by the geometric Hahn-Banach theorem).
+It also holds for projective modules with the module topology, where every linear form is
+continuous, and hence for finite-dimensional Hausdorff topological vector spaces over a complete
+nontrivially normed field.
 
 We show in `SeparatingDual.exists_ne_zero` that given any non-zero vector in an `R`-module `V`
 satisfying `SeparatingDual R V`, there exists a continuous linear functional whose value on `v` is
@@ -35,7 +38,7 @@ Under the assumption `SeparatingDual R V`, we show in
 equivalences acts transitively on the set of nonzero vectors.
 -/
 
-@[expose] public section
+public section
 /-- When `E` is a topological module over a topological ring `R`, the class `SeparatingDual R E`
 registers that continuous linear forms on `E` separate points of `E`. -/
 @[mk_iff separatingDual_def]
@@ -53,11 +56,31 @@ instance {E : Type*} [TopologicalSpace E] [AddCommGroup E] [IsTopologicalAddGrou
 
 instance {E 𝕜 : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] : SeparatingDual 𝕜 E :=
   ⟨fun x hx ↦
-    let : NormedSpace ℝ E := RestrictScalars.normedSpace ℝ 𝕜 E
-    let : Module ℝ E := RestrictScalars.module ℝ 𝕜 E
-    have : IsScalarTower ℝ 𝕜 E := RestrictScalars.isScalarTower ℝ 𝕜 E
+    let : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
+    let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+    have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
     have : LocallyConvexSpace ℝ E := NormedSpace.toLocallyConvexSpace' 𝕜
     RCLike.geometric_hahn_banach_point_point hx |>.imp fun f hf hf' ↦ by simp [hf'] at hf⟩
+
+-- see Note [lower instance priority]
+/-- A projective module with the module topology has separating dual: its algebraic dual separates
+points, and every linear form is continuous for the module topology. -/
+instance (priority := 100) SeparatingDual.of_isModuleTopology {R E : Type*} [Ring R]
+    [TopologicalSpace R] [IsTopologicalSemiring R] [AddCommGroup E] [TopologicalSpace E]
+    [Module R E] [IsModuleTopology R E] [Module.Projective R E] : SeparatingDual R E where
+  exists_ne_zero' _ hx :=
+    have ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero R hx
+    ⟨{ __ := f, cont := IsModuleTopology.continuous_of_linearMap f }, hf⟩
+
+-- see Note [lower instance priority]
+/-- In a finite-dimensional Hausdorff topological vector space over a complete nontrivially normed
+field every linear form is continuous, so continuous linear forms separate points. -/
+instance (priority := 100) SeparatingDual.of_finiteDimensional {𝕜 E : Type*}
+    [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E]
+    [IsTopologicalAddGroup E] [Module 𝕜 E] [ContinuousSMul 𝕜 E] [T2Space E]
+    [FiniteDimensional 𝕜 E] : SeparatingDual 𝕜 E :=
+  have := isModuleTopologyOfFiniteDimensional (𝕜 := 𝕜) (E := E)
+  .of_isModuleTopology
 
 namespace SeparatingDual
 
@@ -85,6 +108,19 @@ protected theorem t2Space [T2Space R] : T2Space V := by
   rcases exists_separating_of_ne (R := R) hxy with ⟨f, hf⟩
   exact separated_by_continuous f.continuous hf
 
+theorem eq_zero_of_forall_dual_eq_zero {x : V} (h : ∀ f : StrongDual R V, f x = 0) : x = 0 := by
+  by_contra hx
+  rcases exists_ne_zero (R := R) hx with ⟨f, hf⟩
+  exact hf (h f)
+
+theorem eq_zero_iff_forall_dual_eq_zero (x : V) : x = 0 ↔ ∀ g : StrongDual R V, g x = 0 :=
+  ⟨by simp +contextual, fun h => eq_zero_of_forall_dual_eq_zero (R := R) h⟩
+
+/-- See also `geometric_hahn_banach_point_point`. -/
+theorem eq_iff_forall_dual_eq {x y : V} : x = y ↔ ∀ g : StrongDual R V, g x = g y := by
+  rw [← sub_eq_zero, eq_zero_iff_forall_dual_eq_zero (R := R) (x - y)]
+  simp [sub_eq_zero]
+
 end Ring
 
 section Field
@@ -98,7 +134,7 @@ theorem _root_.separatingDual_iff_injective : SeparatingDual R V ↔
   simp_rw [separatingDual_def, Ne, injective_iff_map_eq_zero]
   congrm ∀ v, ?_
   rw [not_imp_comm, LinearMap.ext_iff]
-  push_neg; rfl
+  push Not; rfl
 
 variable [SeparatingDual R V]
 
@@ -209,9 +245,7 @@ theorem exists_continuousLinearEquiv_apply_eq
         smul_eq_mul, mul_sub, mul_one]
       rw [mul_comm _ (G y), ← mul_assoc, mul_inv_cancel₀ Gy]
       simp only [smul_sub, one_mul, add_sub_cancel]
-      abel
-    continuous_toFun := by fun_prop
-    continuous_invFun := by fun_prop }
+      abel }
   exact ⟨A, show x + G x • (y - x) = y by simp [Gx]⟩
 
 end Field

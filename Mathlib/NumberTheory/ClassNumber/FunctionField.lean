@@ -17,12 +17,12 @@ the class group of its ring of integers. It also proves some elementary results
 on the class number.
 
 ## Main definitions
-- `FunctionField.classNumber`: the class number of a function field is the (finite)
+
+* `FunctionField.classNumber`: the class number of a function field is the (finite)
   cardinality of the class group of its ring of integers
 -/
 
 @[expose] public section
-
 
 namespace FunctionField
 
@@ -35,9 +35,6 @@ variable [FunctionField Fq F] [Algebra.IsSeparable (RatFunc Fq) F]
 
 namespace RingOfIntegers
 
-open FunctionField
-
-set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
 noncomputable instance : Fintype (ClassGroup (ringOfIntegers Fq F)) :=
   ClassGroup.fintypeOfAdmissibleOfFinite (RatFunc Fq) F

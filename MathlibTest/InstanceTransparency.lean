@@ -1,4 +1,8 @@
-import Mathlib.Data.Real.Basic
+module
+import Mathlib.Basic.Real.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Test transparency level of `Div` field in `DivInvMonoid`
 

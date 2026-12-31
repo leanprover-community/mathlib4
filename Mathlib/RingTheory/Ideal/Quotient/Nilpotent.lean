@@ -30,14 +30,14 @@ theorem Ideal.IsNilpotent.induction_on (hI : IsNilpotent I)
       P (J.map (Ideal.Quotient.mk I)) → P J) :
     P I := by
   obtain ⟨n, hI : I ^ n = ⊥⟩ := hI
-  induction n using Nat.strong_induction_on generalizing S with | _ n H
+  induction n using Nat.strong_induction_on generalizing S with | ind n H
   by_cases hI' : I = ⊥
   · subst hI'
     apply h₁
     rw [← Ideal.zero_eq_bot, zero_pow two_ne_zero]
   rcases n with - | n
   · rw [pow_zero, Ideal.one_eq_top] at hI
-    haveI := subsingleton_of_bot_eq_top hI.symm
+    have := subsingleton_of_bot_eq_top hI.symm
     exact (hI' (Subsingleton.elim _ _)).elim
   rcases n with - | n
   · rw [pow_one] at hI
@@ -50,7 +50,6 @@ theorem Ideal.IsNilpotent.induction_on (hI : IsNilpotent I)
   · apply h₁
     rw [← Ideal.map_pow, Ideal.map_quotient_self]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem IsNilpotent.isUnit_quotient_mk_iff {R : Type*} [CommRing R] {I : Ideal R}
     (hI : IsNilpotent I) {x : R} : IsUnit (Ideal.Quotient.mk I x) ↔ IsUnit x := by
   refine ⟨?_, fun h => h.map <| Ideal.Quotient.mk I⟩
@@ -63,7 +62,7 @@ theorem IsNilpotent.isUnit_quotient_mk_iff {R : Type*} [CommRing R] {I : Ideal R
     exact
       h₃.map
         ((DoubleQuot.quotQuotEquivQuotSup I J).trans
-              (Ideal.quotEquivOfEq (sup_eq_right.mpr e))).symm.toRingHom
+              (Ideal.quotEquivOfEq (sup_eq_right.mpr e))).symm
   · introv e H
     obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (↑H.unit⁻¹ : S ⧸ I)
     have : Ideal.Quotient.mk I (x * y) = Ideal.Quotient.mk I 1 := by
@@ -76,3 +75,24 @@ theorem IsNilpotent.isUnit_quotient_mk_iff {R : Type*} [CommRing R] {I : Ideal R
       rw [eq_comm, ← sub_eq_zero, ← this]
       ring
     exact .of_mul_eq_one _ this
+
+theorem Ideal.Quotient.isUnit_mk_pow_iff_isUnit_mk {x : S} {n : ℕ} (hn : n ≠ 0) :
+    IsUnit (Ideal.Quotient.mk (I ^ n) x) ↔ IsUnit (Ideal.Quotient.mk I x) := by
+  rw [← IsNilpotent.isUnit_quotient_mk_iff (I := Ideal.map (Ideal.Quotient.mk (I ^ n)) I)]
+  · rw [← isUnit_map_iff (DoubleQuot.quotQuotEquivQuotOfLE (Ideal.pow_le_self hn))]
+    rfl
+  · use n
+    simp [← Ideal.map_pow]
+
+theorem Ideal.Quotient.isUnit_mk_pow_iff_notMem [I.IsMaximal] {n : ℕ} (hn : n ≠ 0) {x : S} :
+    IsUnit (mk (I ^ n) x) ↔ x ∉ I := by
+  let := Ideal.Quotient.field I
+  rw [isUnit_mk_pow_iff_isUnit_mk I hn, isUnit_iff_ne_zero]
+  exact Ideal.Quotient.eq_zero_iff_mem.not
+
+theorem Ideal.Quotient.isUnit_mk_pow_of_notMem [I.IsMaximal] {n : ℕ} {x : S} (hx : x ∉ I) :
+    IsUnit (mk (I ^ n) x) := by
+  by_cases! hn : n = 0
+  · rw [pow_eq_top_iff.mpr (Or.inr hn)]
+    exact isUnit_of_subsingleton _
+  exact (isUnit_mk_pow_iff_notMem I hn).mpr hx

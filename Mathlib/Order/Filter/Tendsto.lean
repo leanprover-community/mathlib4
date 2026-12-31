@@ -5,7 +5,6 @@ Authors: Johannes Hölzl, Jeremy Avigad
 -/
 module
 
-public import Mathlib.Order.Filter.Basic
 public import Mathlib.Order.Filter.Map
 
 /-!
@@ -22,7 +21,8 @@ which is a special case of `mem_closure_of_tendsto` from `Topology/Basic`.
 
 public section
 
-open Set Filter
+open Set
+open scoped Filter
 
 variable {α β γ : Type*} {ι : Sort*}
 
@@ -34,7 +34,7 @@ theorem tendsto_def {f : α → β} {l₁ : Filter α} {l₂ : Filter β} :
 
 theorem tendsto_iff_eventually {f : α → β} {l₁ : Filter α} {l₂ : Filter β} :
     Tendsto f l₁ l₂ ↔ ∀ ⦃p : β → Prop⦄, (∀ᶠ y in l₂, p y) → ∀ᶠ x in l₁, p (f x) :=
-  Iff.rfl
+  ⟨fun hf _p h => hf h, fun h s hs => h (p := (· ∈ s)) hs⟩
 
 theorem tendsto_iff_forall_eventually_mem {f : α → β} {l₁ : Filter α} {l₂ : Filter β} :
     Tendsto f l₁ l₂ ↔ ∀ s ∈ l₂, ∀ᶠ x in l₁, f x ∈ s :=
@@ -63,6 +63,10 @@ theorem Tendsto.frequently_map {l₁ : Filter α} {l₂ : Filter β} {p : α →
 
 @[simp]
 theorem tendsto_bot {f : α → β} {l : Filter β} : Tendsto f ⊥ l := by simp [Tendsto]
+
+@[simp]
+theorem tendsto_bot_right_iff {f : α → β} {l : Filter α} : Tendsto f l ⊥ ↔ l = ⊥  := by
+  simp [Tendsto]
 
 theorem Tendsto.of_neBot_imp {f : α → β} {la : Filter α} {lb : Filter β}
     (h : NeBot la → Tendsto f la lb) : Tendsto f la lb := by
@@ -122,7 +126,7 @@ theorem Tendsto.comp {f : α → β} {g : β → γ} {x : Filter α} {y : Filter
 protected theorem Tendsto.iterate {f : α → α} {l : Filter α} (h : Tendsto f l l) :
     ∀ n, Tendsto (f^[n]) l l
   | 0 => tendsto_id
-  | (n + 1) => (h.iterate n).comp h
+  | (n + 1) => h.comp (h.iterate n)
 
 theorem Tendsto.mono_left {f : α → β} {x y : Filter α} {z : Filter β} (hx : Tendsto f x z)
     (h : y ≤ x) : Tendsto f y z :=
@@ -253,7 +257,27 @@ theorem tendsto_pure_left {f : α → β} {a : α} {l : Filter β} :
 @[simp]
 theorem map_inf_principal_preimage {f : α → β} {s : Set β} {l : Filter α} :
     map f (l ⊓ 𝓟 (f ⁻¹' s)) = map f l ⊓ 𝓟 s :=
-  Filter.ext fun t => by simp only [mem_map', mem_inf_principal, mem_setOf_eq, mem_preimage]
+  Filter.ext fun t => by simp only [mem_map', mem_inf_principal, mem_ofPred_eq, mem_preimage]
+
+/-- A function converges along a filter restricted to the values in `s`
+and along the filter restricted to the values not in `s`
+iff it converges along the filter.
+
+This lemma is mostly useful for rewriting right-to-left,
+but it is stated with the more complicated term on the left. -/
+theorem tendsto_inf_principal_and_inf_principal_compl_iff {f : α → β} (s : Set α)
+    {la : Filter α} {lb : Filter β} :
+    Tendsto f (la ⊓ 𝓟 s) lb ∧ Tendsto f (la ⊓ 𝓟 sᶜ) lb ↔ Tendsto f la lb := by
+  simp [tendsto_iff_comap, ← sup_le_iff, ← inf_sup_left]
+
+/-- In order to prove that a function converges along a filter,
+it suffices to show that it converges both along the filter restricted to a set `s`
+and along the filter restricted to its complement. -/
+theorem Tendsto.of_inf_principal_of_inf_principal_compl {f : α → β} (s : Set α)
+    {la : Filter α} {lb : Filter β} (hs : Tendsto f (la ⊓ 𝓟 s) lb)
+    (hsc : Tendsto f (la ⊓ 𝓟 sᶜ) lb) :
+    Tendsto f la lb :=
+  tendsto_inf_principal_and_inf_principal_compl_iff s |>.mp ⟨hs, hsc⟩
 
 /-- If two filters are disjoint, then a function cannot tend to both of them along a non-trivial
 filter. -/
@@ -261,21 +285,29 @@ theorem Tendsto.not_tendsto {f : α → β} {a : Filter α} {b₁ b₂ : Filter 
     [NeBot a] (hb : Disjoint b₁ b₂) : ¬Tendsto f a b₂ := fun hf' =>
   (tendsto_inf.2 ⟨hf, hf'⟩).neBot.ne hb.eq_bot
 
+theorem tendsto_ite_iff {l₁ : Filter α} {l₂ : Filter β} {f g : α → β} {p : α → Prop}
+    [∀ x, Decidable (p x)] :
+    Tendsto (fun x => if p x then f x else g x) l₁ l₂ ↔
+      Tendsto f (l₁ ⊓ 𝓟 { x | p x }) l₂ ∧ Tendsto g (l₁ ⊓ 𝓟 { x | ¬p x }) l₂ := by
+  rw [← tendsto_inf_principal_and_inf_principal_compl_iff {x | p x}]
+  apply and_congr <;> apply tendsto_congr' <;>
+    simp +contextual [EventuallyEq, eventually_inf_principal]
+
 protected theorem Tendsto.if {l₁ : Filter α} {l₂ : Filter β} {f g : α → β} {p : α → Prop}
     [∀ x, Decidable (p x)] (h₀ : Tendsto f (l₁ ⊓ 𝓟 { x | p x }) l₂)
     (h₁ : Tendsto g (l₁ ⊓ 𝓟 { x | ¬p x }) l₂) :
-    Tendsto (fun x => if p x then f x else g x) l₁ l₂ := by
-  simp only [tendsto_def, mem_inf_principal] at *
-  intro s hs
-  filter_upwards [h₀ s hs, h₁ s hs] with x hp₀ hp₁
-  rw [mem_preimage]
-  split_ifs with h
-  exacts [hp₀ h, hp₁ h]
+    Tendsto (fun x => if p x then f x else g x) l₁ l₂ :=
+  tendsto_ite_iff.mpr ⟨h₀, h₁⟩
 
 protected theorem Tendsto.if' {α β : Type*} {l₁ : Filter α} {l₂ : Filter β} {f g : α → β}
     {p : α → Prop} [DecidablePred p] (hf : Tendsto f l₁ l₂) (hg : Tendsto g l₁ l₂) :
     Tendsto (fun a => if p a then f a else g a) l₁ l₂ :=
   (tendsto_inf_left hf).if (tendsto_inf_left hg)
+
+theorem tendsto_piecewise_iff {l₁ : Filter α} {l₂ : Filter β} {f g : α → β} {s : Set α}
+    [∀ x, Decidable (x ∈ s)] :
+    Tendsto (piecewise s f g) l₁ l₂ ↔ Tendsto f (l₁ ⊓ 𝓟 s) l₂ ∧ Tendsto g (l₁ ⊓ 𝓟 sᶜ) l₂ :=
+  tendsto_ite_iff
 
 protected theorem Tendsto.piecewise {l₁ : Filter α} {l₂ : Filter β} {f g : α → β} {s : Set α}
     [∀ x, Decidable (x ∈ s)] (h₀ : Tendsto f (l₁ ⊓ 𝓟 s) l₂) (h₁ : Tendsto g (l₁ ⊓ 𝓟 sᶜ) l₂) :

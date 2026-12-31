@@ -20,21 +20,20 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `H` is a `Subgroup` of `G`
+* `H` is a `Subgroup` of `G`
 
-- `x` is an element of type `G` or type `A`
+* `x` is an element of type `G` or type `A`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
-- `s k` are sets of elements of type `G`
+* `s k` are sets of elements of type `G`
 
 Definitions in the file:
 
 * `Subgroup.comap H f` : the preimage of a subgroup `H` along the group homomorphism `f` is also a
   subgroup
-
 * `Subgroup.map f H` : the image of a subgroup `H` along the group homomorphism `f` is also a
   subgroup
 
@@ -44,6 +43,7 @@ Subgroup inclusion is denoted `≤` rather than `⊆`, although `∈` is defined
 membership of a subgroup's underlying set.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -52,14 +52,13 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
-variable {G G' G'' : Type*} [Group G] [Group G'] [Group G'']
+variable {G G' : Type*} [Group G] [Group G']
 variable {A : Type*} [AddGroup A]
 
 namespace Subgroup
 
-variable (H K : Subgroup G) {k : Set G}
+variable (H K : Subgroup G)
 
 open Set
 
@@ -82,7 +81,7 @@ theorem coe_comap (K : Subgroup N) (f : G →* N) : (K.comap f : Set G) = f ⁻�
 theorem mem_comap {K : Subgroup N} {f : G →* N} {x : G} : x ∈ K.comap f ↔ f x ∈ K :=
   Iff.rfl
 
-@[to_additive]
+@[to_additive (attr := gcongr)]
 theorem comap_mono {f : G →* N} {K K' : Subgroup N} : K ≤ K' → comap f K ≤ comap f K' :=
   preimage_mono
 
@@ -150,7 +149,7 @@ theorem map_map (g : N →* P) (f : G →* N) : (K.map f).map g = K.map (g.comp 
 @[to_additive (attr := simp)]
 theorem map_one_eq_bot : K.map (1 : G →* N) = ⊥ :=
   eq_bot_iff.mpr <| by
-    rintro x ⟨y, _, rfl⟩
+    rintro x ⟨y, -, rfl⟩
     simp
 
 @[to_additive]
@@ -158,11 +157,7 @@ theorem mem_map_equiv {f : G ≃* N} {K : Subgroup G} {x : N} :
     x ∈ K.map f.toMonoidHom ↔ f.symm x ∈ K :=
   Set.mem_image_equiv
 
--- The simpNF linter says that the LHS can be simplified via `Subgroup.mem_map`.
--- However this is a higher priority lemma.
--- It seems the side condition `hf` is not applied by `simpNF`.
--- https://github.com/leanprover/std4/issues/207
-@[to_additive (attr := simp 1100, nolint simpNF)]
+@[to_additive (attr := simp 1100)]
 theorem mem_map_iff_mem {f : G →* N} (hf : Function.Injective f) {K : Subgroup G} {x : G} :
     f x ∈ K.map f ↔ x ∈ K :=
   hf.mem_set_image
@@ -191,10 +186,10 @@ theorem comap_equiv_eq_map_symm' (f : N ≃* G) (K : Subgroup G) :
 theorem map_symm_eq_iff_map_eq {H : Subgroup N} {e : G ≃* N} :
     H.map ↑e.symm = K ↔ K.map ↑e = H := by
   constructor <;> rintro rfl
-  · rw [map_map, ← MulEquiv.coe_monoidHom_trans, MulEquiv.symm_trans_self,
-      MulEquiv.coe_monoidHom_refl, map_id]
-  · rw [map_map, ← MulEquiv.coe_monoidHom_trans, MulEquiv.self_trans_symm,
-      MulEquiv.coe_monoidHom_refl, map_id]
+  · rw [map_map, ← MulEquiv.toMonoidHom_trans, MulEquiv.symm_trans_self,
+      MulEquiv.toMonoidHom_refl, map_id]
+  · rw [map_map, ← MulEquiv.toMonoidHom_trans, MulEquiv.self_trans_symm,
+      MulEquiv.toMonoidHom_refl, map_id]
 
 @[to_additive]
 theorem map_le_iff_le_comap {f : G →* N} {K : Subgroup G} {H : Subgroup N} :
@@ -293,8 +288,8 @@ def subgroupOf (H K : Subgroup G) : Subgroup K :=
 /-- If `H ≤ K`, then `H` as a subgroup of `K` is isomorphic to `H`. -/]
 def subgroupOfEquivOfLe {G : Type*} [Group G] {H K : Subgroup G} (h : H ≤ K) :
     H.subgroupOf K ≃* H where
-  toFun g := ⟨g.1, g.2⟩
-  invFun g := ⟨⟨g.1, h g.2⟩, g.2⟩
+  toFun g := ⟨g.val, g.property⟩
+  invFun g := ⟨⟨g.val, h g.property⟩, g.property⟩
   map_mul' _g _h := rfl
 
 @[to_additive]
@@ -347,7 +342,7 @@ theorem subgroupOf_bot_eq_top : H.subgroupOf ⊥ = ⊤ :=
 
 @[to_additive (attr := simp)]
 theorem subgroupOf_self : H.subgroupOf H = ⊤ :=
-  top_unique fun g _hg => g.2
+  top_unique fun g _hg => g.property
 
 @[to_additive (attr := simp)]
 theorem subgroupOf_inj {H₁ H₂ K : Subgroup G} :
@@ -373,21 +368,20 @@ theorem subgroupOf_eq_top {H K : Subgroup G} : H.subgroupOf K = ⊤ ↔ K ≤ H 
 variable (H : Subgroup G)
 
 @[to_additive]
-instance map_isMulCommutative (f : G →* G') [IsMulCommutative H] : IsMulCommutative (H.map f) :=
-  ⟨⟨by
-      rintro ⟨-, a, ha, rfl⟩ ⟨-, b, hb, rfl⟩
-      rw [Subtype.ext_iff, coe_mul, coe_mul, Subtype.coe_mk, Subtype.coe_mk, ← map_mul, ← map_mul]
-      exact congr_arg f (Subtype.ext_iff.mp (mul_comm (⟨a, ha⟩ : H) ⟨b, hb⟩))⟩⟩
+instance [IsMulCommutative G] : IsMulCommutative H :=
+  IsMulCommutative.of_setLike_mul_comm fun a _ b _ ↦ mul_comm' a b
+
+@[to_additive]
+instance map_isMulCommutative (f : G →* G') [IsMulCommutative H] : IsMulCommutative (H.map f) := by
+  refine .of_setLike_mul_comm ?_
+  rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩
+  simpa [map_mul] using congr(f $(setLike_mul_comm ha hb))
 
 @[to_additive]
 theorem comap_injective_isMulCommutative {f : G' →* G} (hf : Injective f) [IsMulCommutative H] :
     IsMulCommutative (H.comap f) :=
-  ⟨⟨fun a b =>
-      Subtype.ext
-        (by
-          have := mul_comm (⟨f a, a.2⟩ : H) (⟨f b, b.2⟩ : H)
-          rwa [Subtype.ext_iff, coe_mul, coe_mul, coe_mk, coe_mk, ← map_mul, ← map_mul,
-            hf.eq_iff] at this)⟩⟩
+  .of_setLike_mul_comm fun a (ha : f a ∈ H) b (hb : f b ∈ H) ↦ hf <| by
+    simpa using setLike_mul_comm ha hb
 
 @[to_additive]
 instance subgroupOf_isMulCommutative [IsMulCommutative H] : IsMulCommutative (H.subgroupOf K) :=
@@ -454,8 +448,6 @@ end MulEquiv
 
 namespace Subgroup
 
-open MonoidHom
-
 variable {N : Type*} [Group N] (f : G →* N)
 
 @[to_additive (attr := simp, norm_cast)]
@@ -502,9 +494,17 @@ def subgroupComap (f : G →* G') (H' : Subgroup G') : H'.comap f →* H' :=
   f.submonoidComap H'.toSubmonoid
 
 @[to_additive]
-lemma subgroupComap_surjective_of_surjective (f : G →* G') (H' : Subgroup G') (hf : Surjective f) :
+lemma subgroupComap_surjective (f : G →* G') (H' : Subgroup G') (hf : Surjective f) :
     Surjective (f.subgroupComap H') :=
-  f.submonoidComap_surjective_of_surjective H'.toSubmonoid hf
+  f.submonoidComap_surjective H'.toSubmonoid hf
+
+@[to_additive (attr := deprecated (since := "2026-09-09"))]
+alias subgroupComap_surjective_of_surjective := subgroupComap_surjective
+
+@[to_additive]
+lemma subgroupComap_injective (f : G →* G') (H' : Subgroup G') (hf : Injective f) :
+    Injective (f.subgroupComap H') :=
+  f.submonoidComap_injective H'.toSubmonoid hf
 
 /-- The `MonoidHom` from a subgroup to its image. -/
 @[to_additive (attr := simps!) /-- the `AddMonoidHom` from an additive subgroup to its image -/]
@@ -515,6 +515,11 @@ def subgroupMap (f : G →* G') (H : Subgroup G) : H →* H.map f :=
 theorem subgroupMap_surjective (f : G →* G') (H : Subgroup G) :
     Function.Surjective (f.subgroupMap H) :=
   f.submonoidMap_surjective H.toSubmonoid
+
+@[to_additive]
+theorem subgroupMap_injective (f : G →* G') (H : Subgroup G) (hf : Function.Injective f) :
+    Function.Injective (f.subgroupMap H) :=
+  f.submonoidMap_injective hf H.toSubmonoid
 
 end MonoidHom
 
@@ -528,7 +533,7 @@ group are equal. -/
       /-- Makes the identity additive isomorphism from a proof
       two subgroups of an additive group are equal. -/]
 def subgroupCongr (h : H = K) : H ≃* K :=
-  { Equiv.setCongr <| congr_arg _ h with map_mul' := fun _ _ => rfl }
+  { Set.equivOfEq <| congr_arg _ h with map_mul' := fun _ _ => rfl }
 
 @[to_additive (attr := simp)]
 lemma subgroupCongr_apply (h : H = K) (x) :
@@ -553,31 +558,31 @@ theorem coe_subgroupMap_apply (e : G ≃* G') (H : Subgroup G) (g : H) :
 
 @[to_additive (attr := simp)]
 theorem subgroupMap_symm_apply (e : G ≃* G') (H : Subgroup G) (g : H.map (e : G →* G')) :
-    (e.subgroupMap H).symm g = ⟨e.symm g, SetLike.mem_coe.1 <| Set.mem_image_equiv.1 g.2⟩ :=
+    (e.subgroupMap H).symm g = ⟨e.symm g, SetLike.mem_coe.1 <| Set.mem_image_equiv.1 g.property⟩ :=
   rfl
 
 end MulEquiv
 
-namespace MonoidHom
-
-open Subgroup
+namespace Subgroup
 
 @[to_additive]
 theorem closure_preimage_le (f : G →* N) (s : Set N) : closure (f ⁻¹' s) ≤ (closure s).comap f :=
   (closure_le _).2 fun x hx => by rw [SetLike.mem_coe, mem_comap]; exact subset_closure hx
 
+@[to_additive (attr := deprecated (since := "2026-12-27"))]
+alias _root_.MonoidHom.closure_preimage_le := closure_preimage_le
+
 /-- The image under a monoid homomorphism of the subgroup generated by a set equals the subgroup
 generated by the image of the set. -/
 @[to_additive
-      /-- The image under an `AddMonoid` hom of the `AddSubgroup` generated by a set equals
-      the `AddSubgroup` generated by the image of the set. -/]
+/-- The image under an `AddMonoid` hom of the `AddSubgroup` generated by a set equals
+the `AddSubgroup` generated by the image of the set. -/]
 theorem map_closure (f : G →* N) (s : Set G) : (closure s).map f = closure (f '' s) :=
   Set.image_preimage.l_comm_of_u_comm (gc_map_comap f) (Subgroup.gi N).gc (Subgroup.gi G).gc
     fun _ ↦ rfl
 
-end MonoidHom
-
-namespace Subgroup
+@[to_additive (attr := deprecated (since := "2026-12-27"))]
+alias _root_.MonoidHom.map_closure := map_closure
 
 @[to_additive]
 lemma surjOn_iff_le_map {f : G →* N} {H : Subgroup G} {K : Subgroup N} :

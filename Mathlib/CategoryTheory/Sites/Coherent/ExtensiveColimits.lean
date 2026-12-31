@@ -5,11 +5,12 @@ Authors: Dagur Asgeirsson
 -/
 module
 
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Sites.Coherent.ExtensiveSheaves
-public import Mathlib.CategoryTheory.Sites.Limits
-/-!
 
+import Mathlib.CategoryTheory.Preadditive.Biproducts
+import Mathlib.CategoryTheory.Sites.Limits
+
+/-!
 # Colimits in categories of extensive sheaves
 
 This file proves that `J`-shaped colimits of `A`-valued sheaves for the extensive topology are
@@ -21,11 +22,11 @@ This can also easily be applied to filtered `J` in the case when `A` is a catego
 eventually to sifted `J` once that API is developed.
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory
 
-open Limits Sheaf GrothendieckTopology Opposite
+open Limits Sheaf
 
 section
 

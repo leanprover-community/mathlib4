@@ -5,7 +5,6 @@ Authors: Kim Morrison
 -/
 module
 
-public import Lean.Meta.Tactic.TryThis
 public meta import Batteries.Control.Nondet.Basic
 public import Batteries.Linter.UnreachableTactic
 public import Mathlib.Tactic.Basic
@@ -17,7 +16,8 @@ The `hint` tactic tries the kitchen sink:
 it runs every tactic registered via the `register_hint <prio> tac` command
 on the current goal, and reports which ones succeed.
 
-## Future work
+## TODO
+
 It would be nice to run the tactics in parallel.
 -/
 
@@ -64,6 +64,7 @@ initialize
 
 /--
 Construct a suggestion for a tactic.
+
 * Check the passed `MessageLog` for an info message beginning with "Try this: ".
 * If found, use that as the suggestion.
 * Otherwise use the provided syntax.
@@ -85,7 +86,7 @@ def suggestion (tac : TSyntax `tactic) (trees : PersistentArray InfoTree) : Tact
   We use emojis for now instead.
   -/
   -- let style? := if goals.isEmpty then some .success else none
-  let preInfo? := if goals.isEmpty then some "🎉 " else none
+  let preInfo? := if goals.isEmpty then some "🎉️ " else none
   let suggestions := collectTryThisSuggestions trees
   let suggestion := match suggestions[0]? with
   | some s => s.suggestion

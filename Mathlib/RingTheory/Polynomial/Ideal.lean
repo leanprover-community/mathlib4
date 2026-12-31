@@ -15,11 +15,7 @@ public import Mathlib.RingTheory.Ideal.Maps
 
 public section
 
-noncomputable section
-
 open Polynomial
-
-open Finset
 
 universe u v w
 
@@ -31,8 +27,8 @@ theorem mem_span_C_X_sub_C_X_sub_C_iff_eval_eval_eq_zero {b : R[X]} {P : R[X][X]
     P ∈ Ideal.span {C (X - C a), X - C b} ↔ (P.eval b).eval a = 0 := by
   rw [Ideal.mem_span_pair]
   constructor <;> intro h
-  · rcases h with ⟨_, _, rfl⟩
-    simp only [eval_C, eval_X, eval_add, eval_sub, eval_mul, add_zero, mul_zero, sub_self]
+  · rcases h with ⟨-, -, rfl⟩
+    simp
   · rcases dvd_iff_isRoot.mpr h with ⟨p, hp⟩
     rcases @X_sub_C_dvd_sub_C_eval _ b _ P with ⟨q, hq⟩
     exact ⟨C p, q, by rw [mul_comm, mul_comm q, eq_add_of_sub_eq' hq, hp, C_mul]⟩
@@ -54,13 +50,26 @@ lemma ker_constantCoeff : RingHom.ker constantCoeff = .span {(X : R[X])} := by
 
 end Polynomial
 
+namespace Ideal
+
+/-- If `n` divides `g(a)`, then `g(θ)` belongs to the ideal spanned by `n` and `θ - a`. -/
+theorem mem_span_pair_sub_of_dvd_eval {R S : Type*} [CommRing R] [CommRing S] [Algebra S R]
+    (θ : R) {n a : S} {g : S[X]} (hg : n ∣ g.eval a) :
+    aeval θ g ∈ span {algebraMap S R n, θ - algebraMap S R a} := by
+  obtain ⟨k, hk⟩ := hg
+  obtain ⟨q, hq⟩ := sub_dvd_eval_sub θ (algebraMap S R a) (g.map (algebraMap S R))
+  rw [eval_map_algebraMap, eval_map, eval₂_at_apply, hk, map_mul, sub_eq_iff_eq_add'] at hq
+  exact mem_span_pair.mpr ⟨algebraMap S R k, q, by grind⟩
+
+end Ideal
+
 namespace Algebra
 
 variable {R S : Type*}
 
 lemma mem_ideal_map_adjoin [CommSemiring R] [Semiring S] [Algebra R S] (x : S) (I : Ideal R)
-    {y : adjoin R {x}} :
-    y ∈ I.map (algebraMap R (adjoin R {x})) ↔
+    {y : R[x]} :
+    y ∈ I.map (algebraMap R (R[x])) ↔
       ∃ p : R[X], (∀ i, p.coeff i ∈ I) ∧ Polynomial.aeval x p = y := by
   constructor
   · intro H
@@ -83,7 +92,7 @@ lemma mem_ideal_map_adjoin [CommSemiring R] [Semiring S] [Algebra R S] (x : S) (
     have : y = ∑ i ∈ p.support, p.coeff i • ⟨_, (X ^ i).aeval_mem_adjoin_singleton _ x⟩ := by
       trans ∑ i ∈ p.support, ⟨_, (C (p.coeff i) * X ^ i).aeval_mem_adjoin_singleton _ x⟩
       · ext1
-        simp only [AddSubmonoidClass.coe_finset_sum, ← map_sum, ← hp', ← as_sum_support_C_mul_X_pow]
+        simp only [AddSubmonoidClass.coe_finsetSum, ← map_sum, ← hp', ← as_sum_support_C_mul_X_pow]
       · congr with i
         simp [Algebra.smul_def]
     simp_rw [this, Algebra.smul_def]
@@ -91,7 +100,7 @@ lemma mem_ideal_map_adjoin [CommSemiring R] [Semiring S] [Algebra R S] (x : S) (
 
 lemma exists_aeval_invOf_eq_zero_of_idealMap_adjoin_sup_span_eq_top [CommRing R] [CommRing S]
     [Algebra R S] (x : S) (I : Ideal R) (hI : I ≠ ⊤) [Invertible x]
-    (h : I.map (algebraMap R (adjoin R {x})) ⊔ .span {⟨x, subset_adjoin rfl⟩} = ⊤) :
+    (h : I.map (algebraMap R (R[x])) ⊔ .span {⟨x, subset_adjoin rfl⟩} = ⊤) :
     ∃ p : R[X], p.leadingCoeff - 1 ∈ I ∧ p.aeval ⅟x = 0 := by
   rw [← Ideal.one_eq_top, ← Ideal.add_eq_sup, Ideal.add_eq_one_iff] at h
   have ⟨y, hy, z, hz, eq⟩ := h
@@ -100,10 +109,12 @@ lemma exists_aeval_invOf_eq_zero_of_idealMap_adjoin_sup_span_eq_top [CommRing R]
   have ⟨q, hq⟩ := adjoin_eq_exists_aeval R x w
   use (1 - p - X * q).reverse
   have : (1 - p - X * q).coeff 0 - 1 ∈ I := by simpa using hp.1 0
-  apply_fun (·.1) at eq hw
+  apply_fun (·.val) at eq hw
   dsimp at eq
   rw [reverse_leadingCoeff, trailingCoeff_eq_coeff_zero]
   · exact ⟨this, (eval₂_reverse_eq_zero_iff ..).mpr <| by simp [← aeval_def, hp.2, hq, ← eq, hw]⟩
-  · exact fun h ↦ hI <| by simpa [h, Ideal.eq_top_iff_one]
+  · refine fun h ↦ hI <| (Ideal.eq_top_iff_one I).2 ?_
+    rw [h] at this
+    simpa using neg_mem this
 
 end Algebra

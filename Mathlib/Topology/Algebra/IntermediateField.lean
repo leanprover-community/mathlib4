@@ -16,7 +16,15 @@ intermediate fields. The topology on intermediate fields is already defined
 in earlier file `Mathlib/Topology/Algebra/Field.lean` as the subspace topology.
 -/
 
-@[expose] public section
+public section
+
+/-- A subfield of a topological field is dense if and only if its topological closure is the entire
+field. -/
+theorem Subfield.dense_iff_topologicalClosure_eq_top {α : Type*} [Field α] [TopologicalSpace α]
+    [IsTopologicalDivisionRing α] {s : Subfield α} :
+    Dense (s : Set α) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
     [TopologicalSpace L] [IsTopologicalRing L]

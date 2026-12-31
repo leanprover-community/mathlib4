@@ -5,10 +5,10 @@ Authors: Bhavik Mehta, Robin Carlier
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.ConeCategory
 public import Mathlib.CategoryTheory.Limits.Final
-public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
+
+import Mathlib.CategoryTheory.Limits.ConeCategory
 
 /-!
 # Reflexive coequalizers
@@ -43,6 +43,7 @@ reflexive.
   has all colimits of shape `WalkingReflexivePair`.
 
 ## TODO
+
 * If `C` has binary coproducts and reflexive coequalizers, then it has all coequalizers.
 * If `T` is a monad on cocomplete category `C`, then `Algebra T` is cocomplete iff it has reflexive
   coequalizers.
@@ -53,7 +54,6 @@ reflexive.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -117,7 +117,7 @@ theorem right_comp_retraction (f g : A ⟶ B) [IsCoreflexivePair f g] :
 /-- If `f,g` is a kernel pair for some morphism `q`, then it is reflexive. -/
 theorem IsKernelPair.isReflexivePair {R : C} {f g : R ⟶ A} {q : A ⟶ B} (h : IsKernelPair q f g) :
     IsReflexivePair f g :=
-  IsReflexivePair.mk' _ (h.lift' _ _ rfl).2.1 (h.lift' _ _ _).2.2
+  IsReflexivePair.mk' _ (h.lift' _ _ rfl).property.1 (h.lift' _ _ _).property.2
 
 -- This shouldn't be an instance as it would instantly loop.
 /-- If `f,g` is reflexive, then `g,f` is reflexive. -/
@@ -131,7 +131,6 @@ theorem IsCoreflexivePair.swap [IsCoreflexivePair f g] : IsCoreflexivePair g f :
 
 variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- For an adjunction `F ⊣ G` with counit `ε`, the pair `(FGε_B, ε_FGB)` is reflexive. -/
 instance (B : D) :
     IsReflexivePair (F.map (G.map (adj.counit.app B))) (adj.counit.app (F.obj (G.obj B))) :=
@@ -159,12 +158,12 @@ attribute [instance 1] HasCoreflexiveEqualizers.has_eq
 
 theorem hasCoequalizer_of_common_section [HasReflexiveCoequalizers C] {A B : C} {f g : A ⟶ B}
     (r : B ⟶ A) (rf : r ≫ f = 𝟙 _) (rg : r ≫ g = 𝟙 _) : HasCoequalizer f g := by
-  letI := IsReflexivePair.mk' r rf rg
+  let := IsReflexivePair.mk' r rf rg
   infer_instance
 
 theorem hasEqualizer_of_common_retraction [HasCoreflexiveEqualizers C] {A B : C} {f g : A ⟶ B}
     (r : B ⟶ A) (fr : f ≫ r = 𝟙 _) (gr : g ≫ r = 𝟙 _) : HasEqualizer f g := by
-  letI := IsCoreflexivePair.mk' r fr gr
+  let := IsCoreflexivePair.mk' r fr gr
   infer_instance
 
 /-- If `C` has coequalizers, then it has reflexive coequalizers. -/
@@ -190,8 +189,6 @@ inductive WalkingReflexivePair : Type where
   | zero
   | one
   deriving DecidableEq, Inhabited
-
-open WalkingReflexivePair
 
 namespace WalkingReflexivePair
 
@@ -275,7 +272,7 @@ end WalkingReflexivePair
 namespace WalkingParallelPair
 
 /-- The inclusion functor forgetting the common section -/
-@[simps!]
+@[simps!, implicit_reducible]
 def inclusionWalkingReflexivePair : WalkingParallelPair ⥤ WalkingReflexivePair where
   obj := fun x => match x with
     | one => WalkingReflexivePair.zero
@@ -286,8 +283,6 @@ def inclusionWalkingReflexivePair : WalkingParallelPair ⥤ WalkingReflexivePair
     | .id _ => WalkingReflexivePair.Hom.id _
   map_comp := by
     intro _ _ _ f g; cases f <;> cases g <;> rfl
-
-variable {C : Type u} [Category.{v} C]
 
 instance (X : WalkingReflexivePair) :
     Nonempty (StructuredArrow X inclusionWalkingReflexivePair) := by
@@ -332,6 +327,7 @@ variable {A B : C}
 
 /-- Bundle the data of a parallel pair along with a common section as a functor out of the walking
 reflexive pair -/
+@[implicit_reducible]
 def reflexivePair (f g : A ⟶ B) (s : B ⟶ A)
     (sl : s ≫ f = 𝟙 B := by cat_disch) (sr : s ≫ g = 𝟙 B := by cat_disch) :
     (WalkingReflexivePair ⥤ C) where
@@ -361,9 +357,9 @@ variable (f g : A ⟶ B) (s : B ⟶ A) {sl : s ≫ f = 𝟙 B} {sr : s ≫ g = �
 
 @[simp] lemma reflexivePair_obj_one : (reflexivePair f g s sl sr).obj one = A := rfl
 
-@[simp] lemma reflexivePair_map_right : (reflexivePair f g s sl sr).map .left = f := rfl
+@[simp] lemma reflexivePair_map_left : (reflexivePair f g s sl sr).map .left = f := rfl
 
-@[simp] lemma reflexivePair_map_left : (reflexivePair f g s sl sr).map .right = g := rfl
+@[simp] lemma reflexivePair_map_right : (reflexivePair f g s sl sr).map .right = g := rfl
 
 @[simp] lemma reflexivePair_map_reflexion : (reflexivePair f g s sl sr).map .reflexion = s := rfl
 
@@ -403,6 +399,10 @@ open WalkingReflexivePair WalkingReflexivePair.Hom
 section
 section NatTrans
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable {F G : WalkingReflexivePair ⥤ C}
   (e₀ : F.obj zero ⟶ G.obj zero) (e₁ : F.obj one ⟶ G.obj one)
   (h₁ : F.map left ≫ e₀ = e₁ ≫ G.map left := by cat_disch)
@@ -508,7 +508,7 @@ variable {F : WalkingReflexivePair ⥤ C}
 abbrev π (G : ReflexiveCofork F) : F.obj zero ⟶ G.pt := G.ι.app zero
 
 /-- Constructor for `ReflexiveCofork` -/
-@[simps pt]
+@[simps pt, implicit_reducible]
 def mk {X : C} (π : F.obj zero ⟶ X) (h : F.map left ≫ π = F.map right ≫ π) :
     ReflexiveCofork F where
   pt := X
@@ -518,14 +518,12 @@ def mk {X : C} (π : F.obj zero ⟶ X) (h : F.map left ≫ π = F.map right ≫ 
 lemma mk_π {X : C} (π : F.obj zero ⟶ X) (h : F.map left ≫ π = F.map right ≫ π) :
     (mk π h).π = π := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 lemma condition (G : ReflexiveCofork F) : F.map left ≫ G.π = F.map right ≫ G.π := by
   rw [Cocone.w G left, Cocone.w G right]
 
 @[simp]
 lemma app_one_eq_π (G : ReflexiveCofork F) : G.ι.app zero = G.π := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The underlying `Cofork` of a `ReflexiveCofork`. -/
 abbrev toCofork (G : ReflexiveCofork F) : Cofork (F.map left) (F.map right) :=
   Cofork.ofπ G.π (by simp)
@@ -543,7 +541,7 @@ coforks on the underlying parallel pair. -/
 def reflexiveCoforkEquivCofork :
     ReflexiveCofork F ≌ Cofork (F.map left) (F.map right) :=
   (Functor.Final.coconesEquiv _ F).symm.trans (Cocone.precomposeEquivalence
-    (diagramIsoParallelPair (WalkingParallelPair.inclusionWalkingReflexivePair ⋙ F))).symm
+    (diagramIsoParallelPair (WalkingParallelPair.inclusionWalkingReflexivePair ⋙ F)))
 
 @[simp]
 lemma reflexiveCoforkEquivCofork_functor_obj_π (G : ReflexiveCofork F) :
@@ -603,13 +601,12 @@ lemma ι_reflexiveCoequalizerIsoCoequalizer_hom :
   IsColimit.comp_coconePointUniqueUpToIso_hom
     ((ReflexiveCofork.isColimitEquiv F _).symm _) _ WalkingParallelPair.one
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma π_reflexiveCoequalizerIsoCoequalizer_inv :
     coequalizer.π _ _ ≫ (reflexiveCoequalizerIsoCoequalizer F).inv = colimit.ι F _ := by
   rw [reflexiveCoequalizerIsoCoequalizer]
-  simp only [colimit.comp_coconePointUniqueUpToIso_inv, Cofork.ofπ_pt, colimit.cocone_x,
-    Cofork.ofπ_ι_app, colimit.cocone_ι]
+  simp only [colimit.comp_coconePointUniqueUpToIso_inv,
+    Cofork.ofπ_ι_app, ReflexiveCofork.π, colimit.cocone_ι]
 
 end
 
@@ -624,7 +621,6 @@ walking reflexive pair -/
 def colimitOfIsReflexivePairIsoCoequalizer :
     colimit (ofIsReflexivePair f g) ≅ coequalizer f g :=
   @reflexiveCoequalizerIsoCoequalizer _ _ (ofIsReflexivePair f g) h
-
 
 @[reassoc (attr := simp)]
 lemma ι_colimitOfIsReflexivePairIsoCoequalizer_hom :
@@ -641,8 +637,6 @@ end
 end Limits
 
 namespace Limits
-
-open WalkingReflexivePair
 
 variable {C : Type u} [Category.{v} C]
 

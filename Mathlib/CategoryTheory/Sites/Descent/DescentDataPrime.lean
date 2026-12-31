@@ -5,8 +5,8 @@ Authors: Joël Riou, Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.ChosenPullback
+public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 
 /-!
 # Descent data when we have pullbacks
@@ -17,7 +17,6 @@ and threefold wide pullbacks `sq₃` for these morphisms, we define a
 category `F.DescentData' sq sq₃` of objects over the `X i`
 equipped with a descent data relative to the morphisms `f i : X i ⟶ S`, where
 the data and compatibilities are expressed using the chosen pullbacks.
-
 -/
 
 @[expose] public section
@@ -84,7 +83,6 @@ lemma pullHom'₂₃_eq_pullHom_of_chosenPullback₃ (i₁ i₂ i₃ : ι) :
       pullHom (hom i₂ i₃) (sq₃ i₁ i₂ i₃).p₂₃ _ _ :=
   pullHom'_eq_pullHom _ _ _ ..
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma pullHom_pullHom' ⦃Y Y' : C⦄ (g : Y' ⟶ Y) (q : Y ⟶ S) (q' : Y' ⟶ S)
     ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (gf₁ : Y' ⟶ X i₁) (gf₂ : Y' ⟶ X i₂)
@@ -117,13 +115,11 @@ lemma pullHom'_p₁_p₂ (i₁ i₂ : ι) :
     pullHom' hom (sq i₁ i₂).p (sq i₁ i₂).p₁ (sq i₁ i₂).p₂ (by simp) (by simp) = hom i₁ i₂ := by
   simp [pullHom'_eq_pullHom hom (sq i₁ i₂).p (sq i₁ i₂).p₁ (sq i₁ i₂).p₂ (𝟙 _)]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma pullHom'_self' (hom_self : ∀ i, pullHom' hom (f i) (𝟙 (X i)) (𝟙 (X i)) = 𝟙 _)
     ⦃Y : C⦄ (q : Y ⟶ S) ⦃i : ι⦄ (g : Y ⟶ X i) (hg : g ≫ f i = q := by cat_disch) :
     pullHom' hom q g g hg hg = 𝟙 _ := by
   simp [← pullHom_pullHom' hom g (f i) q (𝟙 (X i)) (𝟙 (X i)) g g hg, hom_self, pullHom]
 
-set_option backward.isDefEq.respectTransparency false in
 variable {sq₃} in
 @[reassoc]
 lemma comp_pullHom'' (hom_comp : ∀ (i₁ i₂ i₃ : ι),
@@ -199,7 +195,7 @@ lemma pullHom'_eq_hom (D : F.DescentData' sq sq₃) (i₁ i₂ : ι) :
 
 instance (D : F.DescentData' sq sq₃) (i₁ i₂ : ι) :
     IsIso (D.hom i₁ i₂) := by
-  simpa using inferInstanceAs (IsIso (pullHom' D.hom (sq i₁ i₂).p (sq i₁ i₂).p₁ (sq i₁ i₂).p₂))
+  simpa using (inferInstance : IsIso (pullHom' D.hom (sq i₁ i₂).p (sq i₁ i₂).p₁ (sq i₁ i₂).p₂))
 
 /-- The type of morphisms in the category `F.DescentData' sq sq₃`. -/
 @[ext]
@@ -227,7 +223,6 @@ lemma hom_ext {D₁ D₂ : F.DescentData' sq sq₃} {f g : D₁ ⟶ D₂}
     (h : ∀ i, f.hom i = g.hom i) : f = g :=
   Hom.ext (funext h)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma comm {D₁ D₂ : F.DescentData' sq sq₃} (φ : D₁ ⟶ D₂)
     ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
@@ -255,12 +250,12 @@ def isoMk {D₁ D₂ : F.DescentData' sq sq₃} (e : ∀ (i : ι), D₁.obj i �
   inv.hom i := (e i).inv
   inv.comm i₁ i₂ := by
     rw [← cancel_mono ((F.map _).toFunctor.map (e i₂).hom), Category.assoc,
-      Category.assoc, Iso.map_inv_hom_id, Category.comp_id,
+      Category.assoc, Iso.inv_hom_id_map, Category.comp_id,
       ← cancel_epi ((F.map _).toFunctor.map (e i₁).hom),
-      Iso.map_hom_inv_id_assoc, comm i₁ i₂]
+      Iso.hom_inv_id_map_assoc, comm i₁ i₂]
 
 /-- The functor `toDescentDataFunctor : F.DescentData' sq sq₃ ⥤ F.DescentData f`, on objects. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def descentData (D : F.DescentData' sq sq₃) : F.DescentData f where
   obj := D.obj
   hom _ _ _ _ _ _ _ _ := pullHom' D.hom _ _ _
@@ -269,7 +264,7 @@ noncomputable def descentData (D : F.DescentData' sq sq₃) : F.DescentData f wh
 
 variable (sq sq₃) in
 /-- The functor `fromDescentDataFunctor : F.DescentData f ⥤ F.DescentData' sq sq₃`, on objects. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofDescentData (D : F.DescentData f) : F.DescentData' sq sq₃ where
   obj := D.obj
   hom i₁ i₂ := D.hom (sq i₁ i₂).p (sq i₁ i₂).p₁ (sq i₁ i₂).p₂
@@ -301,7 +296,7 @@ lemma pullHom'_ofDescentData_hom (D : F.DescentData f)
 variable (F sq sq₃)
 
 /-- The functor `F.DescentData' sq sq₃ ⥤ F.DescentData f`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def toDescentDataFunctor : F.DescentData' sq sq₃ ⥤ F.DescentData f where
   obj D := D.descentData
   map φ :=
@@ -310,13 +305,13 @@ noncomputable def toDescentDataFunctor : F.DescentData' sq sq₃ ⥤ F.DescentDa
 
 attribute [local simp] DescentData.Hom.comm in
 /-- The functor `F.DescentData f ⥤ F.DescentData' sq sq₃`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def fromDescentDataFunctor : F.DescentData f ⥤ F.DescentData' sq sq₃ where
   obj D := .ofDescentData _ _ D
   map φ := { hom := φ.hom }
 
 /-- The equivalence `F.DescentData' sq sq₃ ≌ F.DescentData f`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def descentDataEquivalence : F.DescentData' sq sq₃ ≌ F.DescentData f where
   functor := toDescentDataFunctor _ _ _
   inverse := fromDescentDataFunctor _ _ _

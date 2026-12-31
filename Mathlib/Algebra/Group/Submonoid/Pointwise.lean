@@ -39,14 +39,20 @@ on `Set`s.
 
 assert_not_exists GroupWithZero
 
-open Set Pointwise
+open Set
+open scoped Pointwise
 
-variable {α G M R A S : Type*}
-variable [Monoid M] [AddMonoid A]
+variable {α G M S : Type*}
+variable [Monoid M]
 
 @[to_additive (attr := simp, norm_cast)]
 lemma coe_mul_coe [SetLike S M] [SubmonoidClass S M] (H : S) : H * H = (H : Set M) := by
   aesop (add simp mem_mul)
+
+@[to_additive]
+lemma Set.subtype_smul_set {S α β : Type*} [SMul α β] [SetLike S α] {s : S} (x : s) (t : Set β) :
+    (x • t : Set β) = (x : α) • t :=
+  rfl
 
 @[to_additive (attr := simp)]
 lemma coe_set_pow [SetLike S M] [SubmonoidClass S M] :
@@ -61,9 +67,13 @@ namespace Submonoid
 
 variable {s t u : Set M}
 
-@[to_additive]
+@[to_additive (attr := simp)]
 theorem mul_subset {S : Submonoid M} (hs : s ⊆ S) (ht : t ⊆ S) : s * t ⊆ S :=
   mul_subset_iff.2 fun _x hx _y hy ↦ mul_mem (hs hx) (ht hy)
+
+@[to_additive (attr := simp)]
+lemma pow_subset {S : Submonoid M} {n : ℕ} (hs : s ⊆ S) : s ^ n ⊆ S := by
+  induction n <;> simp [pow_succ, *]
 
 @[to_additive]
 theorem mul_subset_closure (hs : s ⊆ u) (ht : t ⊆ u) : s * t ⊆ Submonoid.closure u :=
@@ -76,23 +86,30 @@ theorem coe_mul_self_eq (s : Submonoid M) : (s : Set M) * s = s := by
 @[to_additive]
 theorem closure_mul_le (S T : Set M) : closure (S * T) ≤ closure S ⊔ closure T :=
   sInf_le fun _x ⟨_s, hs, _t, ht, hx⟩ => hx ▸
-    (closure S ⊔ closure T).mul_mem (SetLike.le_def.mp le_sup_left <| subset_closure hs)
-      (SetLike.le_def.mp le_sup_right <| subset_closure ht)
+    (closure S ⊔ closure T).mul_mem (mem_of_le_of_mem le_sup_left <| subset_closure hs)
+      (mem_of_le_of_mem le_sup_right <| subset_closure ht)
+
+@[to_additive] lemma closure_pow_le {n : ℕ} : closure (s ^ n) ≤ closure s := by simp
 
 @[to_additive]
-lemma closure_pow_le : ∀ {n}, n ≠ 0 → closure (s ^ n) ≤ closure s
-  | 1, _ => by simp
-  | n + 2, _ =>
-    calc
-      closure (s ^ (n + 2))
-      _ = closure (s ^ (n + 1) * s) := by rw [pow_succ]
-      _ ≤ closure (s ^ (n + 1)) ⊔ closure s := closure_mul_le ..
-      _ ≤ closure s ⊔ closure s := by gcongr ?_ ⊔ _; exact closure_pow_le n.succ_ne_zero
-      _ = closure s := sup_idem _
+lemma closure_pow_anti {m n : ℕ} (hmn : m ∣ n) : closure (s ^ n) ≤ closure (s ^ m) := by
+  obtain ⟨k, rfl⟩ := hmn
+  simp [pow_mul]
 
 @[to_additive]
 lemma closure_pow {n : ℕ} (hs : 1 ∈ s) (hn : n ≠ 0) : closure (s ^ n) = closure s :=
-  (closure_pow_le hn).antisymm <| by gcongr; exact subset_pow hs hn
+  closure_pow_le.antisymm <| by grw [← subset_pow hs hn]
+
+@[to_additive]
+lemma coe_closure_eq_iUnion_pow (s : Set M) : (closure s : Set M) = ⋃ n : ℕ, s ^ n := by
+  refine subset_antisymm (fun x hx ↦ ?_) (iUnion_subset fun n ↦ pow_subset subset_closure)
+  induction hx using closure_induction with
+  | mem x hx => exact mem_iUnion.2 ⟨1, by simpa using hx⟩
+  | one => exact mem_iUnion.2 ⟨0, by simp⟩
+  | mul x y _ _ hx hy =>
+    obtain ⟨m, hm⟩ := mem_iUnion.1 hx
+    obtain ⟨n, hn⟩ := mem_iUnion.1 hy
+    exact mem_iUnion.2 ⟨m + n, by rw [pow_add]; exact mul_mem_mul hm hn⟩
 
 @[to_additive]
 theorem sup_eq_closure_mul (H K : Submonoid M) : H ⊔ K = closure ((H : Set M) * (K : Set M)) :=
@@ -106,6 +123,11 @@ theorem coe_sup {N : Type*} [CommMonoid N] (H K : Submonoid N) :
     ↑(H ⊔ K) = (H * K : Set N) := by
   ext x
   simp [mem_sup, Set.mem_mul]
+
+@[to_additive]
+theorem coe_iSup_eq_iUnion_finset_coe_biSup {ι : Type*} (S : ι → Submonoid M) :
+    ((⨆ i, S i : Submonoid M) : Set M) = ⋃ s : Finset ι, (⨆ i ∈ s, S i : Submonoid M) := by
+  rw [iSup_eq_iSup_finset, coe_iSup_of_directed <| Monotone.directed_le fun _ _ ↦ biSup_mono]
 
 @[to_additive]
 theorem pow_smul_mem_closure_smul {N : Type*} [CommMonoid N] [MulAction M N] [IsScalarTower M N N]
@@ -122,7 +144,7 @@ theorem pow_smul_mem_closure_smul {N : Type*} [CommMonoid N] [MulAction M N] [Is
 variable [Group G]
 
 /-- The submonoid with every element inverted. -/
-@[to_additive (attr := implicit_reducible)
+@[to_additive (attr := instance_reducible)
   /-- The additive submonoid with every element negated. -/]
 protected def inv : Inv (Submonoid G) where
   inv S :=
@@ -141,7 +163,7 @@ theorem mem_inv {g : G} {S : Submonoid G} : g ∈ S⁻¹ ↔ g⁻¹ ∈ S :=
   Iff.rfl
 
 /-- Inversion is involutive on submonoids. -/
-@[to_additive (attr := implicit_reducible) /-- Inversion is involutive on additive submonoids. -/]
+@[to_additive (attr := instance_reducible) /-- Inversion is involutive on additive submonoids. -/]
 def involutiveInv : InvolutiveInv (Submonoid G) :=
   SetLike.coe_injective.involutiveInv _ fun _ => rfl
 
@@ -188,7 +210,7 @@ theorem inv_bot : (⊥ : Submonoid G)⁻¹ = ⊥ :=
 
 @[to_additive (attr := simp)]
 theorem inv_top : (⊤ : Submonoid G)⁻¹ = ⊤ :=
-  SetLike.coe_injective <| Set.inv_univ
+  SetLike.coe_injective Set.inv_univ
 
 @[to_additive (attr := simp)]
 theorem inv_iInf {ι : Sort*} (S : ι → Submonoid G) : (⨅ i, S i)⁻¹ = ⨅ i, (S i)⁻¹ :=
@@ -207,18 +229,18 @@ section Monoid
 variable [Monoid α] [MulDistribMulAction α M]
 
 -- todo: add `to_additive`?
-/-- The action on a submonoid corresponding to applying the action to every element.
+/--
+The action on a submonoid corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def pointwiseMulAction : MulAction α (Submonoid M) where
   smul a S := S.map (MulDistribMulAction.toMonoidEnd _ M a)
   one_smul S := by
     change S.map _ = S
-    simpa only [map_one] using S.map_id
-  mul_smul _ _ S :=
-    (congr_arg (fun f : Monoid.End M => S.map f) (map_mul _ _ _)).trans
-      (S.map_map _ _).symm
+    simpa only [map_one] using! S.map_id
+  mul_smul _ _ S := congr(S.map $(map_mul ..)).trans (S.map_map _ _).symm
 
 scoped[Pointwise] attribute [instance] Submonoid.pointwiseMulAction
 
@@ -244,7 +266,7 @@ theorem smul_sup (a : α) (S T : Submonoid M) : a • (S ⊔ T) = a • S ⊔ a 
   map_sup _ _ _
 
 theorem smul_closure (a : α) (s : Set M) : a • closure s = closure (a • s) :=
-  MonoidHom.map_mclosure _ _
+  map_closure _ _
 
 lemma pointwise_isCentralScalar [MulDistribMulAction αᵐᵒᵖ M] [IsCentralScalar α M] :
     IsCentralScalar α (Submonoid M) :=
@@ -291,6 +313,6 @@ theorem submonoid_closure (hpos : ∀ x : α, x ∈ s → 1 ≤ x) (h : s.IsPWO)
     IsPWO (Submonoid.closure s : Set α) := by
   rw [Submonoid.closure_eq_image_prod]
   refine (h.partiallyWellOrderedOn_sublistForall₂ (· ≤ ·)).image_of_monotone_on ?_
-  exact fun l1 _ l2 hl2 h12 => h12.prod_le_prod' fun x hx => hpos x <| hl2 x hx
+  exact fun l1 _ l2 hl2 h12 => h12.prod_le_prod fun x hx => hpos x <| hl2 x hx
 
 end Set.IsPWO

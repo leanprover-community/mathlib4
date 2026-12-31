@@ -6,8 +6,6 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Fin.Fin2
-public import Mathlib.Util.Notation3
-public import Mathlib.Tactic.TypeStar
 
 /-!
 # Alternate definition of `Vector` in terms of `Fin2`
@@ -48,7 +46,6 @@ def cons (a : α) (v : Vector3 α n) : Vector3 α (n + 1) := fun i => by
   · exact v
 
 section
-open Lean
 
 scoped macro_rules | `([$l,*]) => `(expand_foldr% (h t => cons h t) nil [$(.ofElems l),*])
 

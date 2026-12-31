@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Topology.Category.CompHausLike.EffectiveEpi
 public import Mathlib.Topology.Category.LightProfinite.Limits
-/-!
 
+/-!
 # Effective epimorphisms in `LightProfinite`
 
 This file proves that `EffectiveEpi` and `Surjective` are equivalent in `LightProfinite`.
@@ -17,11 +17,11 @@ As a consequence we deduce from the material in
 and `Precoherent`.
 -/
 
-@[expose] public section
+public section
 
 universe u
 
-open CategoryTheory Limits CompHausLike
+open CategoryTheory CompHausLike
 
 namespace LightProfinite
 

@@ -6,7 +6,6 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Generator.Presheaf
-public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Sites.Limits
 
 /-!
@@ -14,7 +13,6 @@ public import Mathlib.CategoryTheory.Sites.Limits
 
 In this file, we show that if `J : GrothendieckTopology C` and `A` is a preadditive
 category which has a separator (and suitable coproducts), then `Sheaf J A` has a separator.
-
 -/
 
 @[expose] public section
@@ -48,7 +46,7 @@ lemma isSeparating {ι : Type w} {S : ι → A} (hS : ObjectProperty.IsSeparatin
     ObjectProperty.IsSeparating (.ofObj (fun (⟨X, i⟩ : C × ι) ↦ freeYoneda J X (S i))) := by
   intro F G f g hfg
   refine (sheafToPresheaf J A).map_injective (Presheaf.isSeparating C hS _ _ ?_)
-  rintro _ ⟨X, i⟩ a
+  rintro - ⟨X, i⟩ a
   apply ((sheafificationAdjunction _ _).homEquiv _ _).symm.injective
   simpa only [← Adjunction.homEquiv_naturality_right_symm] using
     hfg _ (ObjectProperty.ofObj_apply _ ⟨X, i⟩)
@@ -63,7 +61,7 @@ variable (A) in
 instance hasSeparator [HasSeparator A] [Preadditive A] [HasCoproducts.{u} A] :
     HasSeparator (Sheaf J A) where
   hasSeparator := ⟨_, isSeparator J (S := fun (_ : Unit) ↦ separator A)
-      (by simpa using isSeparator_separator A)⟩
+      (by simpa using! isSeparator_separator A)⟩
 
 end Sheaf
 

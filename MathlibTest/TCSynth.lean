@@ -6,12 +6,15 @@ Authors: Johan Commelin, Kim Morrison
 module
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Test against slow typeclass synthesis
 
 This file tests against regression in typeclass synthesis speed.
 The tests below became fast by the fix in
-https://github.com/leanprover/lean4/pull/4085
+{url}`https://github.com/leanprover/lean4/pull/4085`
 -/
 
 section
@@ -30,7 +33,6 @@ Hint: Additional diagnostic information may be available using the `set_option d
 set_option synthInstance.maxHeartbeats 3000 in
 #synth AddMonoidHomClass (AddGroupSeminorm ℂ) ℂ ℝ
 
-set_option backward.isDefEq.respectTransparency false in
 set_option synthInstance.maxHeartbeats 3000 in
 -- This then results in a near failure (or failure on nightly-testing) of the simpNF linter on
 -- `Complex.comap_exp_cobounded` and `Complex.map_exp_comap_re_atTop`:

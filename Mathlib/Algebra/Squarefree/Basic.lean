@@ -7,37 +7,41 @@ module
 
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.RingTheory.Nilpotent.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
+
+import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-!
 # Squarefree elements of monoids
+
 An element of a monoid is squarefree when it is not divisible by any squares
 except the squares of units.
 
 Results about squarefree natural numbers are proved in `Data.Nat.Squarefree`.
 
 ## Main Definitions
-- `Squarefree r` indicates that `r` is only divisible by `x * x` if `x` is a unit.
+
+* `Squarefree r` indicates that `r` is only divisible by `x * x` if `x` is a unit.
 
 ## Main Results
-- `multiplicity.squarefree_iff_emultiplicity_le_one`: `x` is `Squarefree` iff for every `y`, either
+
+* `multiplicity.squarefree_iff_emultiplicity_le_one`: `x` is `Squarefree` iff for every `y`, either
   `emultiplicity y x ≤ 1` or `IsUnit y`.
-- `UniqueFactorizationMonoid.squarefree_iff_nodup_factors`: A nonzero element `x` of a unique
+* `UniqueFactorizationMonoid.squarefree_iff_nodup_factors`: A nonzero element `x` of a unique
   factorization monoid is squarefree iff `factors x` has no duplicate factors.
 
 ## Tags
-squarefree, multiplicity
 
+squarefree, multiplicity
 -/
 
 @[expose] public section
-
 
 variable {R : Type*}
 
 /-- An element of a monoid is squarefree if the only squares that
   divide it are the squares of units. -/
+@[oeis A005117]
 def Squarefree [Monoid R] (r : R) : Prop :=
   ∀ x : R, x * x ∣ r → IsUnit x
 
@@ -62,12 +66,8 @@ theorem Squarefree.ne_zero [MonoidWithZero R] [Nontrivial R] {m : R} (hm : Squar
   exact not_squarefree_zero hm
 
 @[simp]
-theorem Irreducible.squarefree [CommMonoid R] {x : R} (h : Irreducible x) : Squarefree x := by
-  rintro y ⟨z, hz⟩
-  rw [mul_assoc] at hz
-  rcases h.isUnit_or_isUnit hz with (hu | hu)
-  · exact hu
-  · apply isUnit_of_mul_isUnit_left hu
+theorem Irreducible.squarefree [CommMonoid R] {x : R} (h : Irreducible x) : Squarefree x :=
+  fun _ ↦ h.isUnit_of_mul_self_dvd
 
 @[simp]
 theorem Prime.squarefree [CommMonoidWithZero R] [IsCancelMulZero R] {x : R} (h : Prime x) :
@@ -154,10 +154,39 @@ theorem squarefree_iff_irreducible_sq_not_dvd_of_exists_irreducible {r : R}
 
 end Irreducible
 
-section IsRadical
-
 section
-variable [CommMonoidWithZero R] [DecompositionMonoid R]
+variable [CommMonoid R] [DecompositionMonoid R]
+
+theorem Squarefree.isRelPrime_of_mul_self_dvd_mul {x y z : R} (hx : Squarefree x)
+    (hp : IsRelPrime x y) (hz : z * z ∣ x * y) : IsRelPrime z x := by
+  intro d hdz hdx
+  have hd : d * d ∣ x * y := (mul_dvd_mul hdz hdz).trans hz
+  have hdy := hp.of_dvd_left hdx
+  exact hx d ((hdy.mul_left hdy).dvd_of_dvd_mul_right hd)
+
+/-- `x * y` is square-free iff `x` and `y` have no common factors and are themselves square-free. -/
+theorem squarefree_mul_iff {x y : R} :
+    Squarefree (x * y) ↔ IsRelPrime x y ∧ Squarefree x ∧ Squarefree y := by
+  refine ⟨fun h ↦ ⟨.of_squarefree_mul h, h.of_mul_left, h.of_mul_right⟩, ?_⟩
+  rintro ⟨hp, hx, hy⟩ z hz
+  have hzx := hx.isRelPrime_of_mul_self_dvd_mul hp hz
+  exact hy z ((hzx.mul_left hzx).dvd_of_dvd_mul_left hz)
+
+open scoped Function in
+theorem Finset.squarefree_prod_iff {ι : Type*} {s : Finset ι} {f : ι → R} :
+    Squarefree (∏ i ∈ s, f i) ↔
+      (s : Set ι).Pairwise (IsRelPrime on f) ∧ ∀ i ∈ s, Squarefree (f i) := by
+  induction s using cons_induction with
+  | empty => simp
+  | cons a s ha ih =>
+    rw [prod_cons, squarefree_mul_iff, IsRelPrime.prod_right_iff]
+    grind [Set.pairwise_insert_of_symm_of_notMem, coe_cons]
+
+open scoped Function in
+theorem Finset.squarefree_prod_of_pairwise_isCoprime {ι : Type*} {s : Finset ι}
+    {f : ι → R} (hs : Set.Pairwise s (IsRelPrime on f)) (hs' : ∀ i ∈ s, Squarefree (f i)) :
+    Squarefree (∏ i ∈ s, f i) :=
+  squarefree_prod_iff.mpr ⟨hs, hs'⟩
 
 theorem Squarefree.isRadical {x : R} (hx : Squarefree x) : IsRadical x :=
   (isRadical_iff_pow_one_lt 2 one_lt_two).2 fun y hy ↦ by
@@ -168,6 +197,8 @@ theorem Squarefree.dvd_pow_iff_dvd {x y : R} {n : ℕ} (hsq : Squarefree x) (h0 
     x ∣ y ^ n ↔ x ∣ y := ⟨hsq.isRadical n y, (·.pow h0)⟩
 
 end
+
+section IsRadical
 
 variable [CommMonoidWithZero R] [IsCancelMulZero R] {x y p d : R}
 
@@ -184,7 +215,7 @@ theorem pow_dvd_of_squarefree_of_pow_succ_dvd_mul_right {k : ℕ}
     p ^ k ∣ y := by
   by_cases hxp : p ∣ x
   · obtain ⟨x', rfl⟩ := hxp
-    have hx' : ¬ p ∣ x' := fun contra ↦ hp.not_unit <| hx p (mul_dvd_mul_left p contra)
+    have hx' : ¬ p ∣ x' := fun contra ↦ hp.not_isUnit <| hx p (mul_dvd_mul_left p contra)
     replace h : p ^ k ∣ x' * y := by
       rw [pow_succ', mul_assoc] at h
       exact (mul_dvd_mul_iff_left hp.ne_zero).mp h
@@ -210,28 +241,22 @@ theorem dvd_of_squarefree_of_mul_dvd_mul_right (hx : Squarefree x) (h : d * d �
 theorem dvd_of_squarefree_of_mul_dvd_mul_left (hy : Squarefree y) (h : d * d ∣ x * y) : d ∣ x :=
   dvd_of_squarefree_of_mul_dvd_mul_right hy (mul_comm x y ▸ h)
 
+/-- If `x` is squarefree and `x * y` is a square, then `x ∣ y`. -/
+theorem dvd_of_isSquare_mul (hx : Squarefree x) (h : IsSquare (x * y)) : x ∣ y := by
+  nontriviality R
+  obtain ⟨c, hc⟩ := h
+  obtain ⟨k, rfl⟩ : x ∣ c := (hx.dvd_pow_iff_dvd two_ne_zero).mp ⟨y, by rwa [sq, eq_comm]⟩
+  rw [mul_mul_mul_comm, mul_assoc, mul_right_inj' hx.ne_zero] at hc
+  exact ⟨k * k, hc⟩
+
+/-- Two squarefree elements whose product is a square are associated. -/
+theorem associated_of_isSquare_mul (hx : Squarefree x) (hy : Squarefree y)
+    (h : IsSquare (x * y)) : Associated x y :=
+  associated_of_dvd_dvd (hx.dvd_of_isSquare_mul h) (hy.dvd_of_isSquare_mul (mul_comm x y ▸ h))
+
 end Squarefree
 
 variable [DecompositionMonoid R]
-
-/-- `x * y` is square-free iff `x` and `y` have no common factors and are themselves square-free. -/
-theorem squarefree_mul_iff : Squarefree (x * y) ↔ IsRelPrime x y ∧ Squarefree x ∧ Squarefree y :=
-  ⟨fun h ↦ ⟨IsRelPrime.of_squarefree_mul h, h.of_mul_left, h.of_mul_right⟩,
-    fun ⟨hp, sqx, sqy⟩ _ dvd ↦ hp (sqy.dvd_of_squarefree_of_mul_dvd_mul_left dvd)
-      (sqx.dvd_of_squarefree_of_mul_dvd_mul_right dvd)⟩
-
-open scoped Function in
-theorem Finset.squarefree_prod_of_pairwise_isCoprime {ι : Type*} {s : Finset ι}
-    {f : ι → R} (hs : Set.Pairwise s (IsRelPrime on f)) (hs' : ∀ i ∈ s, Squarefree (f i)) :
-    Squarefree (∏ i ∈ s, f i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s ha ih =>
-    rw [Finset.prod_cons, squarefree_mul_iff]
-    rw [Finset.coe_cons, Set.pairwise_insert] at hs
-    refine ⟨.prod_right fun i hi ↦ ?_, hs' a (by simp), ?_⟩
-    · exact (hs.right i (by simp [hi]) fun h ↦ ha (h ▸ hi)).left
-    · exact ih hs.left fun i hi ↦ hs' i <| Finset.mem_cons_of_mem hi
 
 theorem isRadical_iff_squarefree_or_zero : IsRadical x ↔ Squarefree x ∨ x = 0 :=
   ⟨fun hx ↦ (em <| x = 0).elim .inr fun h ↦ .inl <| hx.squarefree h,
@@ -265,12 +290,33 @@ lemma _root_.exists_squarefree_dvd_pow_of_ne_zero {x : R} (hx : x ≠ 0) :
         mul_dvd_mul_left p hyx, mul_pow p y n ▸ mul_dvd_mul (dvd_pow_self p hn.ne') hy'⟩
       exact squarefree_mul_iff.mpr ⟨hp.isRelPrime_iff_not_dvd.mpr hp', hp.squarefree, hy⟩
 
-set_option backward.isDefEq.respectTransparency false in
+/-- Every element of a unique factorization monoid is a square times a squarefree element. -/
+theorem _root_.exists_sq_mul_squarefree (x : R) : ∃ e d : R, e ^ 2 * d = x ∧ Squarefree d := by
+  induction x using WfDvdMonoid.induction_on_irreducible with
+  | zero => exact ⟨0, 1, by simp, squarefree_one⟩
+  | unit u hu => exact ⟨1, u, by simp, hu.squarefree⟩
+  | mul z p hz hp ih =>
+    obtain ⟨e, d, rfl, hd⟩ := ih
+    by_cases hpd : p ∣ d
+    · obtain ⟨d', rfl⟩ := hpd
+      exact ⟨e * p, d', by simp only [pow_two]; ac_rfl, hd.of_mul_right⟩
+    · refine ⟨e, d * p, by ac_rfl, ?_⟩
+      rw [squarefree_mul_iff]
+      exact ⟨(hp.isRelPrime_iff_not_dvd.mpr hpd).symm, hd, hp.squarefree⟩
+
+/-- A nonzero square factor can be cancelled from a square. -/
+theorem _root_.IsSquare.of_mul_right {x y : R} (hy : y ≠ 0) (h : IsSquare (x * y))
+    (hy' : IsSquare y) : IsSquare x := by
+  obtain ⟨c, rfl⟩ := hy'
+  obtain ⟨d, hd⟩ := h
+  obtain ⟨e, rfl⟩ : c ∣ d :=
+    (pow_dvd_pow_iff_dvd two_ne_zero).mp ⟨x, by rw [pow_two, pow_two, ← hd, mul_comm]⟩
+  exact ⟨e, mul_right_cancel₀ hy (by rw [hd]; simp [mul_comm, mul_left_comm])⟩
+
 theorem squarefree_iff_nodup_normalizedFactors [NormalizationMonoid R] {x : R}
     (x0 : x ≠ 0) : Squarefree x ↔ Multiset.Nodup (normalizedFactors x) := by
   classical
   rw [squarefree_iff_emultiplicity_le_one, Multiset.nodup_iff_count_le_one]
-  haveI := nontrivial_of_ne x 0 x0
   constructor <;> intro h a
   · by_cases hmem : a ∈ normalizedFactors x
     · have ha := irreducible_of_normalized_factor _ hmem
@@ -278,7 +324,7 @@ theorem squarefree_iff_nodup_normalizedFactors [NormalizationMonoid R] {x : R}
       · rw [← normalize_normalized_factor _ hmem]
         rw [emultiplicity_eq_count_normalizedFactors ha x0] at h
         assumption_mod_cast
-      · have := ha.1
+      · have := ha.not_isUnit
         contradiction
     · simp [Multiset.count_eq_zero_of_notMem hmem]
   · rw [or_iff_not_imp_right]
@@ -288,7 +334,7 @@ theorem squarefree_iff_nodup_normalizedFactors [NormalizationMonoid R] {x : R}
     rcases WfDvdMonoid.exists_irreducible_factor hu h0 with ⟨b, hib, hdvd⟩
     apply le_trans (emultiplicity_le_emultiplicity_of_dvd_left hdvd)
     rw [emultiplicity_eq_count_normalizedFactors hib x0]
-    exact_mod_cast h (normalize b)
+    exact mod_cast h (normalize b)
 
 end UniqueFactorizationMonoid
 

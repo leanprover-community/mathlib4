@@ -6,7 +6,6 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
-public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Category.MonCat.ForgetCorepresentable
 public import Mathlib.Algebra.Category.MonCat.Limits
 public import Mathlib.Algebra.Group.Subgroup.Ker
@@ -18,7 +17,6 @@ public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 
 Further, these limits are preserved by the forgetful functor --- that is,
 the underlying types are just the limits in the category of types.
-
 -/
 
 @[expose] public section
@@ -95,12 +93,11 @@ noncomputable instance Forget₂.createsLimit :
       have : Small.{u} (Functor.sections (F ⋙ forget GrpCat)) := inferInstanceAs <| Small.{u}
         (Functor.sections ((F ⋙ forget₂ GrpCat MonCat) ⋙ forget MonCat))
       { liftedCone :=
-          { pt := GrpCat.of (Types.Small.limitCone (F ⋙ forget GrpCat)).pt
+          { pt := ↧(Types.Small.limitCone (F ⋙ forget GrpCat)).pt
             π :=
               { app j := ofHom <| MonCat.limitπMonoidHom (F ⋙ forget₂ GrpCat MonCat) j
-                naturality i j h := hom_ext <| congr_arg MonCat.Hom.hom <|
-                  (MonCat.HasLimits.limitCone
-                        (F ⋙ forget₂ GrpCat MonCat.{u})).π.naturality h } }
+                naturality i j h := hom_ext congr($((MonCat.HasLimits.limitCone
+                        (F ⋙ forget₂ GrpCat MonCat.{u})).π.naturality h).hom) } }
         validLift := by apply IsLimit.uniqueUpToIso (MonCat.HasLimits.limitConeIsLimit.{v, u} _) t
         makesLimit :=
          IsLimit.ofFaithful (forget₂ GrpCat MonCat.{u}) (MonCat.HasLimits.limitConeIsLimit _)
@@ -255,7 +252,7 @@ noncomputable instance Forget₂.createsLimit :
     have : Small.{u} ((F ⋙ forget₂ CommGrpCat GrpCat) ⋙ forget GrpCat).sections := this
     exact
       { liftedCone :=
-          { pt := CommGrpCat.of (Types.Small.limitCone.{v, u} (F ⋙ forget CommGrpCat)).pt
+          { pt := ↧(Types.Small.limitCone.{v, u} (F ⋙ forget CommGrpCat)).pt
             π :=
               { app j := ofHom <| MonCat.limitπMonoidHom
                   (F ⋙ forget₂ CommGrpCat GrpCat.{u} ⋙ forget₂ GrpCat MonCat.{u}) j
@@ -356,14 +353,18 @@ instance forget₂Group_preservesLimits :
   CommGrpCat.forget₂Group_preservesLimitsOfSize.{u, u}
 
 /-- An auxiliary declaration to speed up typechecking. -/
-@[to_additive AddCommGrpCat.forget₂AddCommMon_preservesLimitsAux
+@[to_additive AddCommGrpCat.forget₂AddCommMonPreservesLimitsAux
 /-- An auxiliary declaration to speed up typechecking. -/]
-noncomputable def forget₂CommMon_preservesLimitsAux
+noncomputable def forget₂CommMonPreservesLimitsAux
     [Small.{u} (F ⋙ forget CommGrpCat).sections] :
     IsLimit ((forget₂ CommGrpCat.{u} CommMonCat.{u}).mapCone (limitCone.{v, u} F)) :=
   letI : Small.{u} (Functor.sections ((F ⋙ forget₂ _ CommMonCat) ⋙ forget CommMonCat)) :=
     inferInstanceAs <| Small (Functor.sections (F ⋙ forget CommGrpCat))
   CommMonCat.limitConeIsLimit.{v, u} (F ⋙ forget₂ CommGrpCat.{u} CommMonCat.{u})
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))
+  AddCommGrpCat.forget₂AddCommMon_preservesLimitsAux]
+alias forget₂CommMon_preservesLimitsAux := forget₂CommMonPreservesLimitsAux
 
 /-- If `J` is `u`-small, the forgetful functor from `CommGrpCat.{u}` to `CommMonCat.{u}`
 preserves limits of shape `J`. -/
@@ -373,7 +374,7 @@ to `AddCommMonCat.{u}` preserves limits of shape `J`. -/]
 instance forget₂CommMon_preservesLimitsOfShape [Small.{u} J] :
     PreservesLimitsOfShape J (forget₂ CommGrpCat.{u} CommMonCat.{u}) where
   preservesLimit {F} := preservesLimit_of_preserves_limit_cone (limitConeIsLimit.{v, u} F)
-      (forget₂CommMon_preservesLimitsAux.{v, u} F)
+      (forget₂CommMonPreservesLimitsAux.{v, u} F)
 
 /-- The forgetful functor from commutative groups to commutative monoids preserves all limits.
 (That is, the underlying commutative monoids could have been computed instead as limits
@@ -406,11 +407,7 @@ types.) -/]
 instance forget_preservesLimitsOfSize :
     PreservesLimitsOfSize.{w, v} (forget CommGrpCat.{u}) := inferInstance
 
-noncomputable instance _root_.AddCommGrpCat.forget_preservesLimits :
-    PreservesLimits (forget AddCommGrpCat.{u}) :=
-  AddCommGrpCat.forget_preservesLimitsOfSize.{u, u}
-
-@[to_additive existing]
+@[to_additive]
 noncomputable instance forget_preservesLimits : PreservesLimits (forget CommGrpCat.{u}) :=
   CommGrpCat.forget_preservesLimitsOfSize.{u, u}
 
@@ -440,21 +437,20 @@ end CommGrpCat
 
 namespace AddCommGrpCat
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The categorical kernel of a morphism in `AddCommGrpCat`
 agrees with the usual group-theoretical kernel.
 -/
 def kernelIsoKer {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
-    kernel f ≅ AddCommGrpCat.of f.hom.ker where
+    kernel f ≅ ↧f.hom.ker where
   hom := ofHom
-    { toFun := fun g => ⟨kernel.ι f g, ConcreteCategory.congr_hom (kernel.condition f) g⟩
+    { toFun := fun g => ⟨kernel.ι f g, congr($(kernel.condition f) g)⟩
       map_zero' := by
         refine Subtype.ext ?_
-        simp only [map_zero, ZeroMemClass.coe_zero]
+        simp
       map_add' := fun g g' => by
         refine Subtype.ext ?_
         simp }
-  inv := kernel.lift f (ofHom (AddSubgroup.subtype f.hom.ker)) <| by ext x; exact x.2
+  inv := kernel.lift f (ofHom (AddSubgroup.subtype f.hom.ker)) <| by ext x; exact x.property
   hom_inv_id := by
     -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11041): it would be nice to do the next two steps by a single `ext`,
     -- but this will require thinking carefully about the relative priorities of `@[ext]` lemmas.
@@ -480,7 +476,7 @@ theorem kernelIsoKer_inv_comp_ι {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
 agrees with the `AddSubgroup.subtype` map.
 -/
 def kernelIsoKerOver {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
-    Over.mk (kernel.ι f) ≅ @Over.mk _ _ G (AddCommGrpCat.of f.hom.ker)
+    Over.mk (kernel.ι f) ≅ @Over.mk _ _ G ↧f.hom.ker
       (ofHom (AddSubgroup.subtype f.hom.ker)) :=
   Over.isoMk (kernelIsoKer f)
 

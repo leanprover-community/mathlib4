@@ -5,24 +5,20 @@ Authors: Oliver Nash, Deepro Choudhury, Mitchell Lee, Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.EuclideanDomain.Basic
-public import Mathlib.Algebra.EuclideanDomain.Int
-public import Mathlib.Algebra.Module.LinearMap.Basic
-public import Mathlib.Algebra.Module.Submodule.Invariant
 public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.LinearAlgebra.Dual.Defs
-public import Mathlib.LinearAlgebra.FiniteSpan
 public import Mathlib.RingTheory.Polynomial.Chebyshev
-public import Mathlib.Tactic.Module
+
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Int
+import Mathlib.LinearAlgebra.FiniteSpan
 
 /-!
 # Reflections in linear algebra
 
 Given an element `x` in a module `M` together with a linear form `f` on `M` such that `f x = 2`, the
 map `y ↦ y - (f y) • x` is an involutive endomorphism of `M`, such that:
- 1. the kernel of `f` is fixed,
- 2. the point `x` maps to `-x`.
+1. the kernel of `f` is fixed,
+2. the point `x` maps to `-x`.
 
 Such endomorphisms are often called reflections of the module `M`. When `M` carries an inner product
 for which `x` is perpendicular to the kernel of `f`, then (with mild assumptions) the endomorphism
@@ -36,8 +32,8 @@ is characterised by properties 1 and 2 above, and is a linear isometry.
 * `Module.reflection`: the definition of the map `y ↦ y - (f y) • x`. This requires the assumption
   that `f x = 2` but by way of compensation it produces a linear equivalence rather than a mere
   linear map.
-* `Module.reflection_mul_reflection_pow_apply`: a formula for $(r_1 r_2)^m z$, where $r_1$ and
-  $r_2$ are reflections and $z \in M$. It involves the Chebyshev polynomials and holds over any
+* `Module.reflection_mul_reflection_pow_apply`: a formula for $`(r_1 r_2)^m z`, where $`r_1` and
+  $`r_2` are reflections and $`z \in M`. It involves the Chebyshev polynomials and holds over any
   commutative ring. This is used to define reflection representations of Coxeter groups.
 * `Module.Dual.eq_of_preReflection_mapsTo`: a uniqueness result about reflections that preserve
   finite spanning sets. It is useful in the theory of root data / systems.
@@ -48,7 +44,6 @@ Related definitions of reflection exist elsewhere in the library. These more spe
 definitions, which require an ambient `InnerProductSpace` structure, are `reflection` (of type
 `LinearIsometryEquiv`) and `EuclideanGeometry.reflection` (of type `AffineIsometryEquiv`). We
 should connect (or unify) these definitions with `Module.reflection` defined here.
-
 -/
 
 @[expose] public section
@@ -63,11 +58,13 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (x : M) (f : D
 
 namespace Module
 
-/-- Given an element `x` in a module `M` and a linear form `f` on `M`, we define the endomorphism
+/--
+Given an element `x` in a module `M` and a linear form `f` on `M`, we define the endomorphism
 of `M` for which `y ↦ y - (f y) • x`.
 
 One is typically interested in this endomorphism when `f x = 2`; this definition exists to allow the
-user defer discharging this proof obligation. See also `Module.reflection`. -/
+user defer discharging this proof obligation. See also `Module.reflection`.
+-/
 def preReflection : End R M :=
   LinearMap.id - f.smulRight x
 
@@ -94,10 +91,12 @@ lemma preReflection_preReflection (g : Dual R M) (h : f x = 2) :
     smul_smul, sub_mul, comp_apply, map_sub, map_smul, add_smul]
   abel
 
-/-- Given an element `x` in a module `M` and a linear form `f` on `M` for which `f x = 2`, we define
+/--
+Given an element `x` in a module `M` and a linear form `f` on `M` for which `f x = 2`, we define
 the endomorphism of `M` for which `y ↦ y - (f y) • x`.
 
-It is an involutive endomorphism of `M` fixing the kernel of `f` for which `x ↦ -x`. -/
+It is an involutive endomorphism of `M` fixing the kernel of `f` for which `x ↦ -x`.
+-/
 def reflection (h : f x = 2) : M ≃ₗ[R] M :=
   { preReflection x f, (involutive_preReflection h).toPerm with }
 
@@ -148,30 +147,30 @@ lemma _root_.Submodule.mem_invtSubmodule_reflection_iff [IsDomain R] [NeZero (2 
       rw [hp.eq_bot, Submodule.mem_bot, smul_eq_zero] at aux
       exact aux.resolve_right hx
     specialize h' hy
-    simp only [Submodule.mem_comap, LinearEquiv.coe_coe, reflection_apply] at h'
+    simp only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, reflection_apply] at h'
     simpa using p.sub_mem h' hy
   · have hy' : f y = 0 := by simpa using h' hy
     simpa [reflection_apply, hy']
 
 /-! ### Powers of the product of two reflections
 
-Let $M$ be a module over a commutative ring $R$. Let $x, y \in M$ and $f, g \in M^*$ with
-$f(x) = g(y) = 2$. The corresponding reflections $r_1, r_2 \colon M \to M$ (`Module.reflection`) are
-given by $r_1z = z - f(z) x$ and $r_2 z = z - g(z) y$. These are linear automorphisms of $M$.
+Let `M` be a module over a commutative ring `R`. Let $`x, y \in M` and $`f, g \in M^*` with
+`f(x) = g(y) = 2`. The corresponding reflections $`r_1, r_2 \colon M \to M` (`Module.reflection`)
+are given by $`r_1z = z - f(z) x` and $`r_2 z = z - g(z) y`. These are linear automorphisms of `M`.
 
 To define reflection representations of a Coxeter group, it is important to be able to compute the
-order of the composition $r_1 r_2$.
+order of the composition $`r_1 r_2`.
 
-Note that if $M$ is a real inner product space and $r_1$ and $r_2$ are both orthogonal
-reflections (i.e. $f(z) = 2 \langle x, z \rangle / \langle x, x \rangle$ and
-$g(z) = 2 \langle y, z\rangle / \langle y, y\rangle$ for all $z \in M$),
-then $r_1 r_2$ is a rotation by the angle
-$$\cos^{-1}\left(\frac{f(y) g(x) - 2}{2}\right)$$
-and one may determine the order of $r_1 r_2$ accordingly.
+Note that if `M` is a real inner product space and $`r_1` and $`r_2` are both orthogonal
+reflections (i.e. $`f(z) = 2 \langle x, z \rangle / \langle x, x \rangle` and
+$`g(z) = 2 \langle y, z\rangle / \langle y, y\rangle` for all $`z \in M`),
+then $`r_1 r_2` is a rotation by the angle
+$$`\cos^{-1}\left(\frac{f(y) g(x) - 2}{2}\right)`
+and one may determine the order of $`r_1 r_2` accordingly.
 
-However, if $M$ does not have an inner product, and even if $R$ is not $\mathbb{R}$, then we may
+However, if `M` does not have an inner product, and even if `R` is not $`\mathbb{R}`, then we may
 instead use the formulas in this section. These formulas all involve evaluating Chebyshev
-$S$-polynomials (`Polynomial.Chebyshev.S`) at $t = f(y) g(x) - 2$, and they hold over any
+`S`-polynomials (`Polynomial.Chebyshev.S`) at `t = f(y) g(x) - 2`, and they hold over any
 commutative ring. -/
 section
 
@@ -179,7 +178,7 @@ open Int Polynomial.Chebyshev
 
 variable {x y : M} {f g : Dual R M} (hf : f x = 2) (hg : g y = 2)
 
-/-- A formula for $(r_1 r_2)^m z$, where $m$ is a natural number and $z \in M$. -/
+/-- A formula for $`(r_1 r_2)^m z`, where `m` is a natural number and $`z \in M`. -/
 lemma reflection_mul_reflection_pow_apply (m : ℕ) (z : M)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m) z =
@@ -199,9 +198,9 @@ lemma reflection_mul_reflection_pow_apply (m : ℕ) (z : M)
     have S_eval_t_sq_add_S_eval_t_sq (k : ℤ) :
         (S R k).eval t ^ 2 + (S R (k + 1)).eval t ^ 2 - t * (S R k).eval t * (S R (k + 1)).eval t
         = 1 := by
-      simpa using congr_arg (Polynomial.eval t) (S_sq_add_S_sq R k)
+      simpa using congr(Polynomial.eval t $(S_sq_add_S_sq R k))
     -- Apply the inductive hypothesis.
-    rw [pow_succ', LinearEquiv.mul_apply, ih, LinearEquiv.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp, ih, mul_apply_eq_comp]
     -- Expand out all the reflections and use `hf`, `hg`.
     simp only [reflection_apply, map_add, map_sub, map_smul, hf, hg]
     -- `m` can be written in the form `2 * k + e`, where `e` is `0` or `1`.
@@ -228,7 +227,7 @@ lemma reflection_mul_reflection_pow_apply (m : ℕ) (z : M)
       subst ht
       obtain rfl | rfl : e = 0 ∨ e = 1 := he <;> ring_nf
 
-/-- A formula for $(r_1 r_2)^m$, where $m$ is a natural number. -/
+/-- A formula for $`(r_1 r_2)^m`, where `m` is a natural number. -/
 lemma reflection_mul_reflection_pow (m : ℕ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m).toLinearMap =
@@ -240,7 +239,7 @@ lemma reflection_mul_reflection_pow (m : ℕ)
   ext z
   simpa using reflection_mul_reflection_pow_apply hf hg m z t ht
 
-/-- A formula for $(r_1 r_2)^m z$, where $m$ is an integer and $z \in M$. -/
+/-- A formula for $`(r_1 r_2)^m z`, where `m` is an integer and $`z \in M`. -/
 lemma reflection_mul_reflection_zpow_apply (m : ℤ) (z : M)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m) z =
@@ -250,7 +249,7 @@ lemma reflection_mul_reflection_zpow_apply (m : ℤ) (z : M)
         ((S R ((m - 1) / 2)).eval t * ((S R (m / 2)).eval t + (S R ((m - 2) / 2)).eval t)) •
           ((f y * g z - f z) • x - g z • y) := by
   induction m using Int.negInduction with
-  | nat m => exact_mod_cast reflection_mul_reflection_pow_apply hf hg m z t ht
+  | nat m => exact mod_cast reflection_mul_reflection_pow_apply hf hg m z t ht
   | neg _ m =>
     have ht' : t = g x * f y - 2 := by rwa [mul_comm (g x)]
     rw [zpow_neg, ← inv_zpow, mul_inv_rev, reflection_inv, reflection_inv, zpow_natCast,
@@ -260,7 +259,7 @@ lemma reflection_mul_reflection_zpow_apply (m : ℤ) (z : M)
     simp only [S_neg_sub_two, Polynomial.eval_neg]
     ring_nf
 
-/-- A formula for $(r_1 r_2)^m$, where $m$ is an integer. -/
+/-- A formula for $`(r_1 r_2)^m`, where `m` is an integer. -/
 lemma reflection_mul_reflection_zpow (m : ℤ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m).toLinearMap =
@@ -272,8 +271,8 @@ lemma reflection_mul_reflection_zpow (m : ℤ)
   ext z
   simpa using reflection_mul_reflection_zpow_apply hf hg m z t ht
 
-/-- A formula for $(r_1 r_2)^m x$, where $m$ is an integer. This is the special case of
-`Module.reflection_mul_reflection_zpow_apply` with $z = x$. -/
+/-- A formula for $`(r_1 r_2)^m x`, where `m` is an integer. This is the special case of
+`Module.reflection_mul_reflection_zpow_apply` with `z = x`. -/
 lemma reflection_mul_reflection_zpow_apply_self (m : ℤ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m) x =
@@ -287,7 +286,7 @@ lemma reflection_mul_reflection_zpow_apply_self (m : ℤ)
   | zero => simp
   | succ m ih =>
     -- Apply the inductive hypothesis.
-    rw [add_comm (m : ℤ) 1, zpow_one_add, LinearEquiv.mul_apply, LinearEquiv.mul_apply, ih]
+    rw [add_comm (m : ℤ) 1, zpow_one_add, mul_apply_eq_comp, mul_apply_eq_comp, ih]
     -- Expand out all the reflections and use `hf`, `hg`.
     simp only [reflection_apply, map_add, map_sub, map_smul, hf, hg]
     -- Equate coefficients of `x` and `y`.
@@ -297,7 +296,7 @@ lemma reflection_mul_reflection_zpow_apply_self (m : ℤ)
   | pred m ih =>
     -- Apply the inductive hypothesis.
     rw [sub_eq_add_neg (-m : ℤ) 1, add_comm (-m : ℤ) (-1), zpow_add, zpow_neg_one, mul_inv_rev,
-      reflection_inv, reflection_inv, LinearEquiv.mul_apply, LinearEquiv.mul_apply, ih]
+      reflection_inv, reflection_inv, mul_apply_eq_comp, mul_apply_eq_comp, ih]
     -- Expand out all the reflections and use `hf`, `hg`.
     simp only [reflection_apply, map_add, map_sub, map_smul, hf, hg]
     -- Equate coefficients of `x` and `y`.
@@ -305,26 +304,26 @@ lemma reflection_mul_reflection_zpow_apply_self (m : ℤ)
     · linear_combination (norm := ring_nf) -S_eval_t_sub_two (-m)
     · linear_combination (norm := ring_nf) g x * S_eval_t_sub_two (-m)
 
-/-- A formula for $(r_1 r_2)^m x$, where $m$ is a natural number. This is the special case of
-`Module.reflection_mul_reflection_pow_apply` with $z = x$. -/
+/-- A formula for $`(r_1 r_2)^m x`, where `m` is a natural number. This is the special case of
+`Module.reflection_mul_reflection_pow_apply` with `z = x`. -/
 lemma reflection_mul_reflection_pow_apply_self (m : ℕ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m) x =
       ((S R m).eval t + (S R (m - 1)).eval t) • x + ((S R (m - 1)).eval t * -g x) • y :=
   mod_cast reflection_mul_reflection_zpow_apply_self hf hg m t ht
 
-/-- A formula for $r_2 (r_1 r_2)^m x$, where $m$ is an integer. -/
+/-- A formula for $`r_2 (r_1 r_2)^m x`, where `m` is an integer. -/
 lemma reflection_mul_reflection_mul_reflection_zpow_apply_self (m : ℤ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     (reflection hg * (reflection hf * reflection hg) ^ m) x =
       ((S R m).eval t + (S R (m - 1)).eval t) • x + ((S R m).eval t * -g x) • y := by
-  rw [LinearEquiv.mul_apply, reflection_mul_reflection_zpow_apply_self hf hg m t ht]
+  rw [mul_apply_eq_comp, reflection_mul_reflection_zpow_apply_self hf hg m t ht]
   -- Expand out all the reflections and use `hf`, `hg`.
   simp only [reflection_apply, map_add, map_smul, hg]
   -- Equate coefficients of `x` and `y`.
   module
 
-/-- A formula for $r_2 (r_1 r_2)^m x$, where $m$ is a natural number. -/
+/-- A formula for $`r_2 (r_1 r_2)^m x`, where `m` is a natural number. -/
 lemma reflection_mul_reflection_mul_reflection_pow_apply_self (m : ℕ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     (reflection hg * (reflection hf * reflection hg) ^ m) x =
@@ -351,7 +350,7 @@ lemma Dual.eq_of_preReflection_mapsTo [CharZero R] [IsDomain R] [IsTorsionFree R
   have hu : u = LinearMap.id (R := R) (M := M) + (f - g).smulRight x := by
     ext y
     simp only [u, reflection_apply, hg₁, two_smul, LinearEquiv.coe_toLinearMap_mul,
-      LinearMap.id_coe, LinearEquiv.coe_coe, Module.End.mul_apply, LinearMap.add_apply, id_eq,
+      LinearMap.id_coe, LinearEquiv.coe_toLinearMap, mul_apply_eq_comp, LinearMap.add_apply, id_eq,
       LinearMap.coe_smulRight, LinearMap.sub_apply, map_sub, map_smul, sub_add_cancel_left,
       smul_neg, sub_neg_eq_add, sub_smul]
     abel
@@ -388,12 +387,12 @@ lemma Dual.eq_of_preReflection_mapsTo' [CharZero R] [IsDomain R] [IsTorsionFree 
     rw [range_inclusion]
     simp
   let x' : span R Φ := ⟨x, hx⟩
-  have this : ∀ {F : Dual R M}, MapsTo (preReflection x F) Φ Φ →
+  have : ∀ {F : Dual R M}, MapsTo (preReflection x F) Φ Φ →
       MapsTo (preReflection x' ((span R Φ).subtype.dualMap F)) Φ' Φ' := by
     intro F hF ⟨y, hy⟩ hy'
     simp only [Φ'] at hy' ⊢
     rw [range_inclusion] at hy'
-    simp only [SetLike.coe_sort_coe, mem_setOf_eq] at hy' ⊢
+    simp only [SetLike.coe_sort_coe, mem_ofPred_eq] at hy' ⊢
     rw [range_inclusion]
     exact hF hy'
   exact eq_of_preReflection_mapsTo hΦ'₁ hΦ'₂ hf₁ (this hf₂) hg₁ (this hg₂)
@@ -417,13 +416,13 @@ lemma reflection_reflection_iterate
       map_nsmul, map_smul, smul_neg, hz, add_smul]
     abel
 
-lemma infinite_range_reflection_reflection_iterate_iff [IsAddTorsionFree M]
+lemma infinite_range_reflection_reflection_iterate_iff [HasUniqueDiv M]
     (hfx : f x = 2) (hgy : g y = 2) (hgxfy : f y * g x = 4) :
     (range <| fun n ↦ ((reflection hgy).trans (reflection hfx))^[n] y).Infinite ↔
     f y • x ≠ (2 : R) • y := by
   simp only [reflection_reflection_iterate hfx hgy hgxfy, infinite_range_add_nsmul_iff, sub_ne_zero]
 
-lemma eq_of_mapsTo_reflection_of_mem [IsAddTorsionFree M] {Φ : Set M} (hΦ : Φ.Finite)
+lemma eq_of_mapsTo_reflection_of_mem [HasUniqueDiv M] {Φ : Set M} (hΦ : Φ.Finite)
     (hfx : f x = 2) (hgy : g y = 2) (hgx : g x = 2) (hfy : f y = 2)
     (hxfΦ : MapsTo (preReflection x f) Φ Φ)
     (hygΦ : MapsTo (preReflection y g) Φ Φ)
@@ -441,7 +440,7 @@ lemma eq_of_mapsTo_reflection_of_mem [IsAddTorsionFree M] {Φ : Set M} (hΦ : Φ
     (bijOn_reflection_of_mapsTo hgy hygΦ)).image_eq n]
   exact mem_image_of_mem _ hyΦ
 
-lemma injOn_dualMap_subtype_span_range_range {ι : Type*} [IsAddTorsionFree M]
+lemma injOn_dualMap_subtype_span_range_range {ι : Type*} [HasUniqueDiv M]
     {r : ι ↪ M} {c : ι → Dual R M} (hfin : (range r).Finite)
     (h_two : ∀ i, c i (r i) = 2)
     (h_mapsTo : ∀ i, MapsTo (preReflection (r i) (c i)) (range r) (range r)) :
@@ -453,6 +452,6 @@ lemma injOn_dualMap_subtype_span_range_range {ι : Type*} [IsAddTorsionFree M]
     exact eq_of_mapsTo_reflection_of_mem (f := c i) (g := c j) hfin (h_two i) (h_two j)
       (by rw [← this, h_two]) (by rw [this, h_two]) (h_mapsTo i) (h_mapsTo j) (mem_range_self j)
   intro k
-  simpa using LinearMap.congr_fun hij ⟨r k, Submodule.subset_span (mem_range_self k)⟩
+  simpa using congr($hij ⟨r k, Submodule.subset_span (mem_range_self k)⟩)
 
 end Module

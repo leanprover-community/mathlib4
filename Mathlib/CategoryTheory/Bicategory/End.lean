@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Monoidal.Category
 # Endomorphisms of an object in a bicategory, as a monoidal category.
 -/
 
-@[expose] public section
+public section
 
 universe w v u
 
@@ -32,9 +32,7 @@ instance (X : C) : Category (EndMonoidal X) :=
 instance (X : C) : Inhabited (EndMonoidal X) :=
   ⟨𝟙 X⟩
 
-open Bicategory
-
-open MonoidalCategory
+open scoped Bicategory
 
 @[simps]
 instance (X : C) : MonoidalCategory (X ⟶ X) where

@@ -26,14 +26,13 @@ valid "moves" of the game are modelled by the relation `CutExpand r` on `Multise
 `CutExpand r s' s` is true iff `s'` is obtained by removing one head `a ∈ s` and
 adding back an arbitrary multiset `t` of heads such that all `a' ∈ t` satisfy `r a' a`.
 
-We follow the proof by Peter LeFanu Lumsdaine at https://mathoverflow.net/a/229084/3332.
+We follow the proof by Peter LeFanu Lumsdaine at {url}`https://mathoverflow.net/a/229084/3332`.
 
 TODO: formalize the relations corresponding to more powerful (e.g. Kirby–Paris and Buchholz)
 hydras, and prove their well-foundedness.
 -/
 
 @[expose] public section
-
 
 namespace Relation
 
@@ -64,10 +63,9 @@ theorem cutExpand_le_invImage_lex [DecidableEq α] [Std.Irrefl r] :
     CutExpand r ≤ InvImage (Finsupp.Lex (rᶜ ⊓ (· ≠ ·)) (· < ·)) toFinsupp := by
   rintro s t ⟨u, a, hr, he⟩
   replace hr := fun a' ↦ mt (hr a')
-  classical
   refine ⟨a, fun b h ↦ ?_, ?_⟩ <;> simp_rw [toFinsupp_apply]
   · apply_fun count b at he
-    simpa only [count_add, count_singleton, if_neg h.2, add_zero, count_eq_zero.2 (hr b h.1)]
+    simpa only [count_add, count_singleton, ite_eq_right h.2, add_zero, count_eq_zero.2 (hr b h.1)]
       using he
   · apply_fun count a at he
     simp only [count_add, count_singleton_self, count_eq_zero.2 (hr _ (irrefl_of r a)),
@@ -108,7 +106,7 @@ theorem cutExpand_iff [DecidableEq α] [Std.Irrefl r] {s' s : Multiset α} :
 theorem not_cutExpand_zero [Std.Irrefl r] (s) : ¬CutExpand r s 0 := by
   classical
   rw [cutExpand_iff]
-  rintro ⟨_, _, _, ⟨⟩, _⟩
+  rintro ⟨-, -, -, ⟨⟩, -⟩
 
 lemma cutExpand_zero {x} : CutExpand r 0 {x} := ⟨0, x, nofun, add_comm 0 _⟩
 
@@ -158,7 +156,7 @@ lemma cutExpand_double_left {a a₁ a₂ b} (h₁ : r a₁ a) (h₂ : r a₂ a) 
 theorem acc_of_singleton [Std.Irrefl r] {s : Multiset α} (hs : ∀ a ∈ s, Acc (CutExpand r) {a}) :
     Acc (CutExpand r) s := by
   induction s using Multiset.induction with
-  | empty => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
+  | zero => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
   | cons a s ihs =>
     rw [← s.singleton_add a]
     rw [forall_mem_cons] at hs
@@ -177,10 +175,7 @@ theorem _root_.Acc.cutExpand [Std.Irrefl r] {a : α} (hacc : Acc r a) : Acc (Cut
   exact ih a' ∘ hr a'
 
 /-- `CutExpand r` is well-founded when `r` is. -/
-theorem _root_.WellFounded.cutExpand (hr : WellFounded r) : WellFounded (CutExpand r) :=
+instance _root_.WellFounded.cutExpand [hr : WellFounded r] : WellFounded (CutExpand r) :=
   ⟨have := hr.irrefl; fun _ ↦ acc_of_singleton fun a _ ↦ (hr.apply a).cutExpand⟩
-
-instance [h : IsWellFounded α r] : IsWellFounded _ (CutExpand r) :=
-  ⟨h.wf.cutExpand⟩
 
 end Relation

@@ -13,13 +13,13 @@ public import Mathlib.CategoryTheory.Sites.Spaces
 
 Given two open subsets `U` and `V` of a topological space `T`,
 we construct the associated Mayer-Vietoris square:
+
 ```
 U ⊓ V --->   U
   |          |
   v          v
   V   ---> U ⊔ V
 ```
-
 -/
 
 @[expose] public section
@@ -32,14 +32,13 @@ open CategoryTheory Limits TopologicalSpace
 
 variable {T : Type u} [TopologicalSpace T]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A square consisting of opens `X₂ ⊓ X₃`, `X₂`, `X₃` and `X₂ ⊔ X₃` is
 a Mayer-Vietoris square. -/
 @[simps! toSquare]
 noncomputable def mayerVietorisSquare' (sq : Square (Opens T))
     (h₄ : sq.X₄ = sq.X₂ ⊔ sq.X₃) (h₁ : sq.X₁ = sq.X₂ ⊓ sq.X₃) :
     (Opens.grothendieckTopology T).MayerVietorisSquare :=
-  GrothendieckTopology.MayerVietorisSquare.mk_of_isPullback
+  GrothendieckTopology.MayerVietorisSquare.mkOfIsPullback
     (J := (Opens.grothendieckTopology T)) sq
     (Square.IsPullback.mk _ (by
       refine PullbackCone.IsLimit.mk _ ?_ ?_ ?_ ?_

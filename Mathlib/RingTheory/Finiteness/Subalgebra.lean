@@ -6,17 +6,15 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Finiteness.Bilinear
+
+import Mathlib.RingTheory.Finiteness.Basic
 
 /-!
 # Subalgebras that are finitely generated as submodules
 -/
 
-@[expose] public section
-
-open Function (Surjective)
-open Finsupp
+public section
 
 namespace Subalgebra
 

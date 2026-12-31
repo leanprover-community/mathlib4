@@ -14,10 +14,10 @@ public import Mathlib.Tactic.Spread
 
 This file contains the `CommMonoidWithZero` and `IsCancelMulZero` instances on the natural numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists Ring
 
