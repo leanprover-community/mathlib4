@@ -87,6 +87,7 @@ def LeftExtension.coneAtOpIso (E : L.LeftExtension F) (Y : D) :
   Cone.ext (Iso.refl _)
 
 /-- The cocone of `E.op` at `op Y` is the opposite of the cone of `E` at `Y`. -/
+@[simps!]
 def RightExtension.coconeAtOpIso (E : L.RightExtension F) (Y : D) :
     (E.op.coconeAt (.op Y)).whisker (structuredArrowOpEquivalence L Y).functor ≅
       (E.coneAt Y).op :=
