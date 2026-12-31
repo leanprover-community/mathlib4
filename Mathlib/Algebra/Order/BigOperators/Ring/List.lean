@@ -6,7 +6,6 @@ Authors: Stuart Presnell
 module
 
 public import Mathlib.Algebra.Order.Ring.Canonical
-public import Batteries.Data.List.Lemmas
 
 /-!
 # Big operators on a list in ordered rings
@@ -15,8 +14,6 @@ This file contains the results concerning the interaction of list big operators 
 -/
 
 public section
-
-variable {R : Type*}
 
 /-- A variant of `List.prod_pos` for `CanonicallyOrderedAdd`. -/
 @[simp] lemma CanonicallyOrderedAdd.list_prod_pos {α : Type*}

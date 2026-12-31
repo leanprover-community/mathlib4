@@ -15,7 +15,6 @@ We introduce the bundled category `CoalgCat` of coalgebras over a fixed commutat
 along with the forgetful functor to `ModuleCat`.
 
 This file mimics `Mathlib/LinearAlgebra/QuadraticForm/QuadraticModuleCat.lean`.
-
 -/
 
 @[expose] public section
@@ -36,13 +35,11 @@ variable {R}
 
 namespace CoalgCat
 
-open Coalgebra
-
 instance : CoeSort (CoalgCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩
 
-@[simp] theorem moduleCat_of_toModuleCat (X : CoalgCat.{v} R) :
-    ModuleCat.of R X.toModuleCat = X.toModuleCat :=
+theorem moduleCat_of_toModuleCat (X : CoalgCat.{v} R) :
+    ↧X.toModuleCat = X.toModuleCat :=
   rfl
 
 variable (R) in
@@ -52,11 +49,14 @@ abbrev of (X : Type v) [AddCommGroup X] [Module R X] [Coalgebra R X] :
   { ModuleCat.of R X with
     instCoalgebra := (inferInstance : Coalgebra R X) }
 
-@[simp]
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CoalgCat.of R X` as `↧X`. -/
+@[app_delab CoalgCat.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
+
 lemma of_comul {X : Type v} [AddCommGroup X] [Module R X] [Coalgebra R X] :
     Coalgebra.comul (A := of R X) = Coalgebra.comul (R := R) (A := X) := rfl
 
-@[simp]
 lemma of_counit {X : Type v} [AddCommGroup X] [Module R X] [Coalgebra R X] :
     Coalgebra.counit (A := of R X) = Coalgebra.counit (R := R) (A := X) := rfl
 
@@ -103,19 +103,19 @@ lemma hom_ext {M N : CoalgCat.{v} R} (f g : M ⟶ N) (h : f.toCoalgHom = g.toCoa
     Hom.toCoalgHom (𝟙 M) = CoalgHom.id _ _ :=
   rfl
 
-instance hasForgetToModule : HasForget₂ (CoalgCat R) (ModuleCat R) where
+instance hasForgetToModule : HasForget₂ (CoalgCat R) (ModuleCat.{v} R) where
   forget₂ :=
-    { obj := fun M => ModuleCat.of R M
+    { obj := fun M => ↧M
       map := fun f => ModuleCat.ofHom f.toCoalgHom.toLinearMap }
 
 @[simp]
 theorem forget₂_obj (X : CoalgCat R) :
-    (forget₂ (CoalgCat R) (ModuleCat R)).obj X = ModuleCat.of R X :=
+    (forget₂ (CoalgCat R) (ModuleCat.{v} R)).obj X = ↧X :=
   rfl
 
 @[simp]
 theorem forget₂_map (X Y : CoalgCat R) (f : X ⟶ Y) :
-    (forget₂ (CoalgCat R) (ModuleCat R)).map f = ModuleCat.ofHom (f.toCoalgHom : X →ₗ[R] Y) :=
+    (forget₂ (CoalgCat R) (ModuleCat.{v} R)).map f = ModuleCat.ofHom (f.toCoalgHom : X →ₗ[R] Y) :=
   rfl
 
 end CoalgCat
@@ -132,8 +132,8 @@ variable [Coalgebra R X] [Coalgebra R Y] [Coalgebra R Z]
 `CoalgEquiv`. -/
 @[simps]
 def toCoalgIso (e : X ≃ₗc[R] Y) : CoalgCat.of R X ≅ CoalgCat.of R Y where
-  hom := CoalgCat.ofHom e
-  inv := CoalgCat.ofHom e.symm
+  hom := CoalgCat.ofHom e.toCoalgHom
+  inv := CoalgCat.ofHom e.symm.toCoalgHom
   hom_inv_id := Hom.ext <| DFunLike.ext _ _ e.left_inv
   inv_hom_id := Hom.ext <| DFunLike.ext _ _ e.right_inv
 
@@ -153,8 +153,6 @@ end CoalgEquiv
 
 namespace CategoryTheory.Iso
 
-open Coalgebra
-
 variable {X Y Z : CoalgCat.{v} R}
 
 /-- Build a `CoalgEquiv` from an isomorphism in the category
@@ -162,11 +160,11 @@ variable {X Y Z : CoalgCat.{v} R}
 def toCoalgEquiv (i : X ≅ Y) : X ≃ₗc[R] Y :=
   { i.hom.toCoalgHom with
     invFun := i.inv.toCoalgHom
-    left_inv := fun x => CoalgHom.congr_fun (congr_arg CoalgCat.Hom.toCoalgHom i.3) x
-    right_inv := fun x => CoalgHom.congr_fun (congr_arg CoalgCat.Hom.toCoalgHom i.4) x }
+    left_inv := fun x => congr($(i.hom_inv_id).toCoalgHom x)
+    right_inv := fun x => congr($(i.inv_hom_id).toCoalgHom x) }
 
 @[simp] theorem toCoalgEquiv_toCoalgHom (i : X ≅ Y) :
-    i.toCoalgEquiv = i.hom.toCoalgHom := rfl
+    i.toCoalgEquiv.toCoalgHom = i.hom.toCoalgHom := rfl
 
 @[simp] theorem toCoalgEquiv_refl : toCoalgEquiv (.refl X) = .refl _ _ :=
   rfl
@@ -186,4 +184,4 @@ instance CoalgCat.forget_reflects_isos :
   reflects {X Y} f _ := by
     let i := asIso ((forget (CoalgCat.{v} R)).map f)
     let e : X ≃ₗc[R] Y := { f.toCoalgHom, i.toEquiv with }
-    exact ⟨e.toCoalgIso.isIso_hom.1⟩
+    exact ⟨e.toCoalgIso.isIso_hom.out⟩

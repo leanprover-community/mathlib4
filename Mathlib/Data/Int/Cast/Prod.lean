@@ -14,7 +14,6 @@ public import Mathlib.Data.Nat.Cast.Prod
 
 public section
 
-
 namespace Prod
 
 variable {α β : Type*} [AddGroupWithOne α] [AddGroupWithOne β]

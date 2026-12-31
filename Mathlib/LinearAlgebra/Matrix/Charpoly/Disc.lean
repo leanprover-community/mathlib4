@@ -5,17 +5,13 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
-
 
 /-!
 # The discriminant of a matrix
 -/
 
 @[expose] public section
-
-open Polynomial
 
 namespace Matrix
 

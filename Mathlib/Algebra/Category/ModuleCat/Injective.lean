@@ -5,17 +5,15 @@ Authors: Jujian Zhang
 -/
 module
 
+public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
-public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 
 /-!
-# Injective objects in the category of $R$-modules
+# Injective objects in the category of `R`-modules
 -/
 
 public section
-
-open CategoryTheory
 
 universe u v
 variable (R : Type u) (M : Type v) [Ring R] [AddCommGroup M] [Module R M]

@@ -13,8 +13,9 @@ public import Mathlib.LinearAlgebra.Finsupp.Supported
 This file provides the following results in the `Pointwise` locale:
 
 When we consider subsets of `R` acting on `M`
-- `Submodule.pointwiseSetDistribMulAction` : the action described above is distributive.
-- `Submodule.mem_set_smul` : `x ∈ s • N` iff `x` can be written as `r₀ n₀ + ... + rₖ nₖ` where
+
+* `Submodule.pointwiseSetDistribMulAction` : the action described above is distributive.
+* `Submodule.mem_set_smul` : `x ∈ s • N` iff `x` can be written as `r₀ n₀ + ... + rₖ nₖ` where
   `rᵢ ∈ s` and `nᵢ ∈ N`.
 -/
 
@@ -22,7 +23,7 @@ When we consider subsets of `R` acting on `M`
 
 assert_not_exists Ideal
 
-variable {α : Type*} {R : Type*} {M : Type*}
+variable {R : Type*} {M : Type*}
 
 open scoped Pointwise
 
@@ -32,10 +33,7 @@ variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section DistribMulAction
 
-variable {S : Type*} [Monoid S]
-variable [DistribMulAction S M]
-
-variable (sR : Set R) (s : Set S) (N : Submodule R M)
+variable (sR : Set R) (N : Submodule R M)
 
 -- Implementation note: if `N` is both an `R`-submodule and `S`-submodule and `SMulCommClass R S M`,
 -- this lemma is also true for any `s : Set S`.
@@ -44,7 +42,6 @@ lemma set_smul_eq_map [SMulCommClass R R N] :
     Submodule.map
       (N.subtype.comp (Finsupp.lsum R <| DistribSMul.toLinearMap _ _))
       (Finsupp.supported N R sR) := by
-  classical
   apply set_smul_eq_of_le
   · intro r n hr hn
     exact ⟨Finsupp.single r ⟨n, hn⟩, Finsupp.single_mem_supported _ _ hr, by simp⟩
@@ -56,7 +53,7 @@ lemma set_smul_eq_map [SMulCommClass R R N] :
     · rintro r hr
       rw [mem_set_smul_def, Submodule.mem_sInf]
       rintro p hp
-      exact hp (hc hr) (c r).2
+      exact hp (hc hr) (c r).property
     · ext x : 1
       simp only [Set.mem_iInter, SetLike.mem_coe]
       fconstructor
@@ -75,7 +72,7 @@ lemma mem_set_smul (x : M) [SMulCommClass R R N] :
   · rw [mem_set_smul_def, Submodule.mem_sInf]
     rintro ⟨c, hc1, rfl⟩ p hp
     rw [Finsupp.sum, AddSubmonoid.coe_finsetSum]
-    exact Submodule.sum_mem _ fun r hr ↦ hp (hc1 hr) (c _).2
+    exact Submodule.sum_mem _ fun r hr ↦ hp (hc1 hr) (c _).property
 
 -- Note that this can't be generalized to `Set S`, because even though `SMulCommClass R R M` implies
 -- `SMulComm R R N` for all `R`-submodules `N`, `SMulCommClass R S N` for all `R`-submodules `N`
@@ -96,7 +93,7 @@ protected noncomputable def pointwiseSetMulAction [SMulCommClass R R M] :
       rw [Finsupp.sum, AddSubmonoid.coe_finsetSum]
       simp only [SetLike.val_smul, Finset.smul_sum, smul_smul]
       exact Submodule.sum_mem _ fun r' hr' ↦
-        mem_set_smul_of_mem_mem (Set.mul_mem_mul hr (hc1 hr')) (c _).2)
+        mem_set_smul_of_mem_mem (Set.mul_mem_mul hr (hc1 hr')) (c _).property)
 
 scoped[Pointwise] attribute [instance] Submodule.pointwiseSetMulAction
 

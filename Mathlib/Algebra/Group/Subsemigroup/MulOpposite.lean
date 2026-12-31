@@ -13,7 +13,6 @@ public import Mathlib.Algebra.Opposites
 
 For every semigroup `M`, we construct an equivalence between subsemigroups of `M` and that of
 `Mᵐᵒᵖ`.
-
 -/
 
 @[expose] public section
@@ -50,7 +49,7 @@ theorem unop_op (S : Subsemigroup M) : S.op.unop = S := rfl
 @[to_additive (attr := simp)]
 theorem op_unop (S : Subsemigroup Mᵐᵒᵖ) : S.unop.op = S := rfl
 
-/-! ### Lattice results -/
+/-! ## Lattice results -/
 
 @[to_additive]
 theorem op_le_iff {S₁ : Subsemigroup M} {S₂ : Subsemigroup Mᵐᵒᵖ} : S₁.op ≤ S₂ ↔ S₁ ≤ S₂.unop :=
@@ -160,7 +159,7 @@ theorem unop_iInf (S : ι → Subsemigroup Mᵐᵒᵖ) : (iInf S).unop = ⨅ i, 
 
 @[to_additive]
 theorem op_closure (s : Set M) : (closure s).op = closure (MulOpposite.unop ⁻¹' s) := by
-  simp_rw [closure, op_sInf, Set.preimage_setOf_eq, Subsemigroup.coe_unop]
+  simp_rw [closure, op_sInf, Set.preimage_ofPred_eq, Subsemigroup.coe_unop]
   congr with a
   exact MulOpposite.unop_surjective.forall
 

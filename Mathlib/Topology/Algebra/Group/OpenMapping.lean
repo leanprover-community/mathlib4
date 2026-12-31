@@ -5,7 +5,6 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Algebra.Group.Pointwise
 
 /-! # Open mapping theorem for morphisms of topological groups
@@ -25,7 +24,7 @@ public section
 
 open scoped Topology Pointwise
 
-open MulAction Set Function
+open MulAction Set
 
 variable {G X : Type*} [TopologicalSpace G] [TopologicalSpace X]
   [Group G] [IsTopologicalGroup G] [MulAction G X]
@@ -50,7 +49,7 @@ theorem smul_singleton_mem_nhds_of_sigmaCompact
   obtain ⟨V, V_mem, V_closed, V_symm, VU⟩ : ∃ V ∈ 𝓝 (1 : G), IsClosed V ∧ V⁻¹ = V ∧ V * V ⊆ U :=
     exists_closed_nhds_one_inv_eq_mul_subset hU
   obtain ⟨s, s_count, hs⟩ : ∃ (s : Set G), s.Countable ∧ ⋃ g ∈ s, g • V = univ :=
-    countable_cover_nhds_of_sigmaCompact fun _ ↦ by simpa
+    LindelofSpace.elim_nhds_subcover (· • V) fun _ ↦ by simpa
   let K : ℕ → Set G := compactCovering G
   let F : ℕ × s → Set X := fun p ↦ (K p.1 ∩ (p.2 : G) • V) • ({x} : Set X)
   obtain ⟨⟨n, ⟨g, hg⟩⟩, hi⟩ : ∃ i, (interior (F i)).Nonempty := by
@@ -109,7 +108,9 @@ theorem isOpenMap_smul_of_sigmaCompact (x : X) : IsOpenMap (fun (g : G) ↦ g �
 
 /-- A surjective morphism of topological groups is open when the source group is sigma-compact and
 the target group is a Baire space (for instance a locally compact group). -/
-@[to_additive]
+@[to_additive /-- A surjective morphism of additive topological groups is open when the source group
+is sigma-compact and the target group is a Baire space (for instance a locally compact additive
+group). -/]
 theorem MonoidHom.isOpenMap_of_sigmaCompact
     {H : Type*} [Group H] [TopologicalSpace H] [BaireSpace H] [T2Space H] [ContinuousMul H]
     (f : G →* H) (hf : Function.Surjective f) (h'f : Continuous f) :

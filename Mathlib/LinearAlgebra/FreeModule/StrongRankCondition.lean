@@ -5,11 +5,10 @@ Authors: Riccardo Brasca
 -/
 module
 
-public import Mathlib.RingTheory.FiniteType
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
+public import Mathlib.RingTheory.FiniteType
 
 /-!
-
 # Strong rank condition for commutative rings
 
 We provide a shortcut instance for the fact that any nontrivial commutative ring satisfies
@@ -29,11 +28,10 @@ is injective.
 
 ## References
 
-* [Orzech, Morris. *Onto endomorphisms are isomorphisms*][orzech1971]
-* [Djoković, D. Ž. *Epimorphisms of modules which must be isomorphisms*][djokovic1973]
-* [Ribenboim, Paulo. *Épimorphismes de modules qui sont nécessairement
-  des isomorphismes*][ribenboim1971]
-
+* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
+* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
+* {cite "ribenboim1971"}[P. Ribenboim, _Épimorphismes de modules qui sont nécessairement des
+  isomorphismes_]
 -/
 
 /-- Shortcut instance for the fact that any nontrivial commutative ring satisfies

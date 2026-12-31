@@ -19,7 +19,6 @@ typeclass `ContinuousSMul` to express the latter condition.
 
 Any non-unital subalgebra of a non-unital topological algebra is itself a non-unital
 topological algebra, and its closure is again a non-unital subalgebra.
-
 -/
 
 @[expose] public section
@@ -48,6 +47,19 @@ def topologicalClosure (s : NonUnitalSubalgebra R A) : NonUnitalSubalgebra R A :
   { s.toNonUnitalSubsemiring.topologicalClosure, s.toSubmodule.topologicalClosure with
     carrier := _root_.closure (s : Set A) }
 
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalSubalgebra R A) :
+    (s.topologicalClosure : Set A) = _root_.closure (s : Set A) :=
+  rfl
+
+/-- A non-unital subalgebra of a non-unital topological algebra is dense if and only if its
+topological closure is the entire algebra. -/
+theorem dense_iff_topologicalClosure_eq_top [IsScalarTower R A A] [SMulCommClass R A A]
+    {s : NonUnitalSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem le_topologicalClosure (s : NonUnitalSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
 
@@ -63,13 +75,21 @@ theorem topologicalClosure_mono {s t : NonUnitalSubalgebra R A} (h : s ≤ t) :
     s.topologicalClosure ≤ t.topologicalClosure :=
   closure_mono h
 
+instance isMulCommutative_topologicalClosure [T2Space A] (s : NonUnitalSubalgebra R A)
+    [IsMulCommutative s] : IsMulCommutative s.topologicalClosure :=
+  s.toSubsemigroup.isMulCommutative_topologicalClosure
+
+open scoped IsMulCommutative in
 /-- If a non-unital subalgebra of a non-unital topological algebra is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
+@[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommSemiringTopologicalClosure [T2Space A] (s : NonUnitalSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommSemiring s.topologicalClosure :=
-  fast_instance% s.toNonUnitalSubsemiring.nonUnitalCommSemiringTopologicalClosure hs
+  fast_instance%
+  haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
+  inferInstance
 
 variable [TopologicalSpace B] [NonUnitalSemiring B] [Module R B] [IsTopologicalSemiring B]
     [ContinuousConstSMul R B] (s : NonUnitalSubalgebra R A) {φ : A →ₙₐ[R] B}
@@ -111,13 +131,16 @@ instance instIsSemitopologicalRing [IsSemitopologicalRing A] (s : NonUnitalSubal
 
 variable [IsSemitopologicalRing A]
 
+open scoped IsMulCommutative in
 /-- If a non-unital subalgebra of a non-unital topological algebra is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
+@[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommRingTopologicalClosure [T2Space A] (s : NonUnitalSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommRing s.topologicalClosure :=
-  { s.topologicalClosure.toNonUnitalRing, s.toSubsemigroup.commSemigroupTopologicalClosure hs with }
+  haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
+  inferInstance
 
 end Ring
 
@@ -137,7 +160,7 @@ def elemental (x : A) : NonUnitalSubalgebra R A :=
 
 namespace elemental
 
-@[simp, aesop safe (rule_sets := [SetLike])]
+@[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem self_mem (x : A) : x ∈ elemental R x :=
   le_topologicalClosure _ <| self_mem_adjoin_singleton R x
 
@@ -154,15 +177,8 @@ theorem le_iff_mem {x : A} {s : NonUnitalSubalgebra R A} (hs : IsClosed (s : Set
 instance isClosed (x : A) : IsClosed (elemental R x : Set A) :=
   isClosed_topologicalClosure _
 
-open scoped IsMulCommutative in
-instance [T2Space A] {x : A} : NonUnitalCommSemiring (elemental R x) :=
-  fast_instance% nonUnitalCommSemiringTopologicalClosure _ mul_comm
-
-instance {R A : Type*} [CommRing R] [NonUnitalRing A]
-    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
-    [TopologicalSpace A] [IsSemitopologicalRing A] [ContinuousConstSMul R A]
-    [T2Space A] {x : A} : NonUnitalCommRing (elemental R x) where
-  mul_comm := mul_comm
+instance [T2Space A] {x : A} : IsMulCommutative (elemental R x) :=
+  isMulCommutative_topologicalClosure _
 
 instance {A : Type*} [UniformSpace A] [CompleteSpace A] [NonUnitalSemiring A]
     [IsSemitopologicalSemiring A] [Module R A] [IsScalarTower R A A]
