@@ -51,17 +51,17 @@ def starComp [Star R'] [StarRing R'] (χ : MulChar R R') : MulChar R R' :=
 instance instStar [Star R'] [StarRing R'] : Star (MulChar R R') where
   star := starComp
 
-instance instStarMul [Star R'] [StarRing R'] : StarMul (MulChar R R') where
-  star_involutive χ := by
-    ext1
-    simp [star, starComp_apply]
-  star_mul χ χ' := by
-    ext1
-    simp [star, starComp_apply, mul_comm]
-
 @[simp]
 lemma star_apply [Star R'] [StarRing R'] (χ : MulChar R R') (a : R) : (star χ) a = star (χ a) :=
   rfl
+
+instance instStarMul [Star R'] [StarRing R'] : StarMul (MulChar R R') where
+  star_involutive χ := by
+    ext1
+    simp
+  star_mul χ χ' := by
+    ext1
+    simp [mul_comm]
 
 /-- The values of a multiplicative character on `R` are `n`th roots of unity, where `n = #Rˣ`. -/
 lemma apply_mem_rootsOfUnity [Fintype Rˣ] (a : Rˣ) {χ : MulChar R R'} :
