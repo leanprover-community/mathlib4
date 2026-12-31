@@ -464,50 +464,6 @@ theorem cantorEval_lt {b e : Ordinal} {f : Ordinal →₀ Ordinal}
 @[deprecated (since := "2026-11-12")]
 alias CNF.eval_lt := cantorEval_lt
 
-theorem cantorEval_monotone {b : Ordinal} : Monotone (cantorEval b) := by
-  intro f g h
-  induction f using induction_on_max generalizing g with
-  | zero => simp
-  | single_add e x f hf hx IH =>
-    rw [cantorEval_single_add' b hf]
-    induction g using induction_on_max with
-    | zero =>
-      simp_rw [le_def, zero_apply, nonpos_iff_eq_zero, add_apply, add_eq_zero,
-        single_apply_eq_zero] at h
-      grind
-    | single_add e' y g hg hy IH' =>
-      rw [cantorEval_single_add' b hg]
-      simp_rw [mem_support_iff] at hf hg
-      obtain hee | rfl | hee := lt_trichotomy e' e
-      · suffices g e = 0 by simpa [hee.ne, this, hx] using h e
-        contrapose! hg
-        exact ⟨e, hg, hee.le⟩
-      · apply add_le_add
-        · apply mul_le_mul_right
-          suffices f e' = 0 ∧ g e' = 0 by simpa [this.1, this.2] using h e'
-          constructor
-          · contrapose! hf
-            exact ⟨e', hf, le_rfl⟩
-          · contrapose! hg
-            exact ⟨e', hg, le_rfl⟩
-        · apply IH
-          intro i
-          by_cases hi : f i = 0
-          · simp [hi]
-          · simpa [(hf _ hi).ne] using h i
-      · grw [← self_le_add_left]
-        apply IH'
-        intro i
-        obtain rfl | hi := eq_or_ne i e'
-        · suffices f i = 0 by simp [this, hee.ne]
-          contrapose! hf
-          exact ⟨i, hf, hee.le⟩
-        · simpa [hi] using h i
-
-theorem opow_mul_le_cantorEval (b e : Ordinal) (f : Ordinal →₀ Ordinal) :
-    b ^ e * f e ≤ cantorEval b f := by
-  simpa using cantorEval_monotone (single_apply_le f e)
-
 @[simp]
 theorem cantorEval_cantorCoeff (b o : Ordinal) : cantorEval b (cantorCoeff b o) = o := by
   conv_rhs => rw [← sum_cantorNF b o]
@@ -553,5 +509,56 @@ theorem cantorCoeff_inj {b x y : Ordinal} : cantorCoeff b x = cantorCoeff b y �
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_inj := cantorCoeff_inj
+
+theorem cantorEval_injOn (b : Ordinal) : Set.InjOn (cantorEval b) {f | ∀ e, f e < b} := by
+  intro f hf g hg h
+  rw [← cantorCoeff_cantorEval hf, h, cantorCoeff_cantorEval hg]
+
+theorem cantorEval_monotone (b : Ordinal) : Monotone (cantorEval b) := by
+  intro f g h
+  induction f using induction_on_max generalizing g with
+  | zero => simp
+  | single_add e x f hf hx IH =>
+    rw [cantorEval_single_add' b hf]
+    induction g using induction_on_max with
+    | zero =>
+      simp_rw [le_def, zero_apply, nonpos_iff_eq_zero, add_apply, add_eq_zero,
+        single_apply_eq_zero] at h
+      grind
+    | single_add e' y g hg hy IH' =>
+      rw [cantorEval_single_add' b hg]
+      simp_rw [mem_support_iff] at hf hg
+      obtain hee | rfl | hee := lt_trichotomy e' e
+      · suffices g e = 0 by simpa [hee.ne, this, hx] using h e
+        contrapose! hg
+        exact ⟨e, hg, hee.le⟩
+      · apply add_le_add
+        · apply mul_le_mul_right
+          suffices f e' = 0 ∧ g e' = 0 by simpa [this.1, this.2] using h e'
+          constructor
+          · contrapose! hf
+            exact ⟨e', hf, le_rfl⟩
+          · contrapose! hg
+            exact ⟨e', hg, le_rfl⟩
+        · apply IH
+          intro i
+          by_cases hi : f i = 0
+          · simp [hi]
+          · simpa [(hf _ hi).ne] using h i
+      · grw [← self_le_add_left]
+        apply IH'
+        intro i
+        obtain rfl | hi := eq_or_ne i e'
+        · suffices f i = 0 by simp [this, hee.ne]
+          contrapose! hf
+          exact ⟨i, hf, hee.le⟩
+        · simpa [hi] using h i
+
+theorem cantorEval_strictMonoOn (b : Ordinal) : StrictMonoOn (cantorEval b) {f | ∀ e, f e < b} :=
+  fun _f hf _g hg h ↦ (cantorEval_monotone b h.le).lt_of_ne <| (cantorEval_injOn b).ne hf hg h.ne
+
+theorem opow_mul_le_cantorEval (b e : Ordinal) (f : Ordinal →₀ Ordinal) :
+    b ^ e * f e ≤ cantorEval b f := by
+  simpa using cantorEval_monotone b (single_apply_le f e)
 
 end Ordinal
