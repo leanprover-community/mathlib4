@@ -30,26 +30,28 @@ open Function ComplexOrder Complex InnerProductSpace
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] (f : A →ₚ[ℂ] ℂ)
 
+namespace CStarAlgebra
+
 /--
 This is the set of non-negative elements of a C⋆-algebra that are contained in the closed unit ball.
 This set is in contained in `approximateUnit A` and its elements have various nice properties of
 which simp and grind make susbstantial use.
 -/
-abbrev CStarAlgebra.unitInterval (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] :=
+abbrev unitInterval (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] :=
   {a : A | 0 ≤ a ∧ ‖a‖ ≤ 1}
 
 @[simp, grind →]
-lemma CStarAlgebra.unitInterval.nonneg (a : A) (ha : a ∈ unitInterval A := by grind) : 0 ≤ a :=
+lemma unitInterval.nonneg (a : A) (ha : a ∈ unitInterval A := by grind) : 0 ≤ a :=
   (Set.mem_ofPred.mp ha).1
 
 @[simp, grind →]
-lemma CStarAlgebra.unitInterval.inUnitBall (a : A) (ha : a ∈ unitInterval A := by grind) :
+lemma unitInterval.inUnitBall (a : A) (ha : a ∈ unitInterval A := by grind) :
     ‖a‖ ≤ 1 :=
   (Set.mem_ofPred.mp ha).2
 
 @[simp, grind .]
-lemma CStarAlgebra.unitInterval.inApproxUnit (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A]
-  [StarOrderedRing A] :
+lemma unitInterval_mem_approximateUnit (A : Type*) [NonUnitalCStarAlgebra A]
+  [PartialOrder A] [StarOrderedRing A] :
     unitInterval A ∈ approximateUnit A := by
   apply (HasBasis.mem_iff' (hasBasis_approximateUnit A) (t := unitInterval A)).mpr
   use 0
@@ -59,14 +61,18 @@ lemma CStarAlgebra.unitInterval.inApproxUnit (A : Type*) [NonUnitalCStarAlgebra 
 variable [StarOrderedRing A]
 
 @[simp, grind →]
-lemma CStarAlgebra.unitInterval.IsSelfAdjoint (a : A) (ha : a ∈ unitInterval A := by grind) :
+lemma unitInterval.IsSelfAdjoint (a : A) (ha : a ∈ unitInterval A := by grind) :
     IsSelfAdjoint a :=
   IsSelfAdjoint.of_nonneg (unitInterval.nonneg a ha)
 
 @[simp, grind →]
-lemma CStarAlgebra.unitInterval.star_eq (a : A) (ha : a ∈ unitInterval A := by grind) :
+lemma unitInterval.star_eq (a : A) (ha : a ∈ unitInterval A := by grind) :
     star a = a :=
   unitInterval.IsSelfAdjoint a ha
+
+end CStarAlgebra
+
+variable [StarOrderedRing A]
 
 private
 lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f x - ‖f‖‖ = ‖f‖ - f x := by
@@ -91,8 +97,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   /- We choose/construct a set from 'far enough' along our filter that all elements are
     self-adjoint, non-negative, and in the unit ball,
     and their image under f is within ε ^ 2 / 64 of ‖f‖ -/
-  obtain ⟨withinNormSet, _, _⟩ :=
-    exists_mem eventually_withinNormf
+  obtain ⟨withinNormSet, _, _⟩ := exists_mem eventually_withinNormf
   let almostSet := unitInterval A ∩ withinNormSet
   -- We choose an element from that set to use in the triangle inequality later on
   obtain ⟨α, _⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
@@ -107,44 +112,33 @@ theorem PositiveLinearMap.GNSvec_exists :
   goal is now essentially to prove that the set's diameter is less than ε -/
   let mainSet := almostSet ∩ withinNorm2Set
   have mainSetInFilter : mainSet ∈ approximateUnit A := by simp_all [mainSet, almostSet]
-  use mainSet.image ((fun (x : f.PreGNS) ↦ (x : f.GNS)) ∘ f.toPreGNS)
+  use mainSet.image (fun x ↦ (f.toPreGNS x : f.GNS))
   simp only [Set.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
-    Function.comp_apply]
-  constructor
-  · exact mem_of_superset mainSetInFilter (subset_preimage_image _ _)
+    mem_of_superset mainSetInFilter (subset_preimage_image _ _), true_and]
   intro x hx y hy
-  -- Is there a way to shorten these 3 lines to 1?
-  rw [dist_eq_norm]
-  norm_cast
-  rw [norm_coe]
   -- Simplify goal via triangle inequality
-  suffices ∀ b ∈ mainSet, dist (f.toPreGNS b) (f.toPreGNS α) < ε / 4 by
-    rw [← dist_eq_norm]
-    have h := dist_triangle (x := (f.toPreGNS x)) (z := (f.toPreGNS y)) (y := f.toPreGNS α)
+  suffices ∀ b ∈ mainSet, dist (f.toPreGNS b : f.GNS) (f.toPreGNS α) < ε / 4 by
+    have h := dist_triangle (x := (f.toPreGNS x : f.GNS)) (z := (f.toPreGNS y)) (y := f.toPreGNS α)
     nth_rw 3 [dist_comm] at h
     linarith [this x (by grind), this y (by grind)]
   -- change the goal to use normSq instead of norm
-  suffices ∀ b ∈ mainSet, ‖(f.toPreGNS b : f.GNS) - (f.toPreGNS α : f.GNS)‖ ^ 2 < ε ^ 2 / 16 by
+  suffices ∀ b ∈ mainSet, (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 16 by
     intro b hb
-    have h := this b hb
-    norm_cast at h
-    simp only [norm_coe, ← dist_eq_norm] at h
-    nlinarith [norm_nonneg (↑(f.toPreGNS b) - ↑(f.toPreGNS α))]
+    nlinarith [this b hb]
+  simp only [dist_eq_norm, ← coe_sub, norm_coe]
   -- Establish that this bound implies the goal
   suffices lower_bound_aux : ∀ b ∈ mainSet, - ε ^ 2 / 64 ≤ (f (b * α - α)).re by
     have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [← aux f α]; norm_cast; grind
     have : ‖f‖ - ε ^ 2 / 64 < f α := by grind
-    have := (Complex.lt_def.mp (this)).left
-    norm_cast at this
+    have : ‖f‖ - ε ^ 2 / 64 < (f α).re := by exact_mod_cast (Complex.lt_def.mp (this)).left
     have (b : A) (hb : b ∈ mainSet) : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
       _ = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
       _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
       _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux b hb]
       _ ≤ (f (b * α)).re := by simp
     intro b hb
-    norm_cast
-    simp only [norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS, star_sub,
-      unitInterval.star_eq b, unitInterval.star_eq α]
+    simp only [preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS, star_sub, unitInterval.star_eq b,
+      unitInterval.star_eq α]
     calc
       _ = (f (b * b)).re - (f (α * b)).re - ((f (b * α)).re - (f (α * α)).re) := by
         noncomm_ring; simp
@@ -153,8 +147,7 @@ theorem PositiveLinearMap.GNSvec_exists :
           mul_self_le_of_nonneg_of_norm_le_one (e := b) (by grind) (by grind)]
       _ = (f b).re - (f (α * b)).re - (f (b * α)).re + (f (α * α)).re := by module
       _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
-        grw [add_le_add_iff_left,
-          mul_self_le_of_nonneg_of_norm_le_one (e := α) (by grind) (by grind)]
+        grw [add_le_add_iff_left, mul_self_le_of_nonneg_of_norm_le_one (e := α)] <;> grind
       _ < (f b).re - (f (α * b)).re - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by simp [this b hb]
       _ = (f b).re - (f (b * α)).re - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by
         congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
@@ -170,7 +163,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   rw [← h2, ← h1]
   apply neg_le_neg
   calc
-    _ ≤ ‖- f (b * α - α)‖ := by exact re_le_norm _
+    _ ≤ ‖- f (b * α - α)‖ := re_le_norm _
     _ = ‖-1 * f (b * α - α)‖ := by simp
     _ = ‖-1‖ * ‖f (b * α - α)‖ := by rw [Complex.norm_mul]; simp
     _ = ‖f (b * α - α)‖ := by simp
