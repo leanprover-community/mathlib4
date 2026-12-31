@@ -26,17 +26,13 @@ semimodule, module, vector space
 
 assert_not_exists Field Invertible Multiset Pi.single_smul₀ Set.indicator
 
-open Function
-
 universe u v
 
 variable {R S M : Type*}
 
 section AddCommMonoid
 
-variable [Semiring R] [AddCommMonoid M] [Module R M] (r s : R) (x : M)
-
-variable (R)
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 /--
 Push forward the action of `R` on `M` along a compatible surjective map `f : R →+* S`.
@@ -50,7 +46,7 @@ abbrev Function.Surjective.moduleLeft {R S M : Type*} [Semiring R] [AddCommMonoi
     zero_smul := fun x => by rw [← f.map_zero, hsmul, zero_smul]
     add_smul := hf.forall₂.mpr fun a b x => by simp only [← f.map_add, hsmul, add_smul] }
 
-variable {R} (M)
+variable (M)
 
 /-- Compose a `Module` with a `RingHom`, with action `f s • m`.
 

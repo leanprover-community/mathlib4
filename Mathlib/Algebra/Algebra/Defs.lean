@@ -388,7 +388,7 @@ instance (priority := 1100) id : Algebra R R where
 
 @[simp] lemma linearMap_self : Algebra.linearMap R R = .id := rfl
 
-variable {R A}
+variable {R}
 
 @[simp] lemma algebraMap_self : algebraMap R R = .id _ := rfl
 lemma algebraMap_self_apply (x : R) : algebraMap R R x = x := rfl

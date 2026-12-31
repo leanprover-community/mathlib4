@@ -57,7 +57,7 @@ with Bourbaki's proof.
 * {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 3, n° 1
 -/
 
-open Topology Set Submodule Function ContinuousLinearMap
+open Topology Set Submodule ContinuousLinearMap
 
 variable {𝕜 : Type*}
   [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]

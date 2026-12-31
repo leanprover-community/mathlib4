@@ -19,7 +19,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq Lean Elab.Tactic
+open Lean
+open scoped Qq
 open Nat
 
 /-- Auxiliary definition for `proveFib` extension. -/

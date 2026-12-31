@@ -9,7 +9,6 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 open scoped ContDiff
-open Topology
 
 namespace Manifold
 

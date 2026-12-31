@@ -163,7 +163,7 @@ theorem eq_iff_eqOn_range_order (u v : ℕ → R) (hu : E.IsSolution u) (hv : E.
   rw [← Subtype.mk.injEq u hu v hv, ← E.basis.repr.injective.eq_iff]
   constructor
   · exact fun h n hn ↦ congr($h ⟨n, Finset.mem_range.mp hn⟩)
-  · exact fun h ↦ Finsupp.ext fun n ↦ h <| Finset.mem_range.mpr n.prop
+  · exact fun h ↦ Finsupp.ext fun n ↦ h <| Finset.mem_range.mpr n.isLt
 
 /-! `E.tupleSucc` maps `![s₀, s₁, ..., sₙ]` to `![s₁, ..., sₙ, ∑ (E.coeffs i) * sᵢ]`,
 where `n := E.order`. This operation is quite useful for determining closed-form

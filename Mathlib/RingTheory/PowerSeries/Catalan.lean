@@ -31,8 +31,6 @@ We introduce the Catalan generating function as a formal power series over `ℕ`
 
 @[expose] public section
 
-open Finset
-
 namespace PowerSeries
 
 /-- The Catalan generating function as a power series. -/

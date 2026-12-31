@@ -18,14 +18,13 @@ This file proves the corners theorem and Roth's theorem on arithmetic progressio
 
 ## References
 
-* {cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
+* {cite "srl_itp"}[Y. Dillies, B. Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 * [Wikipedia, _Corners theorem_](https://en.wikipedia.org/wiki/Corners_theorem)
 -/
 
 @[expose] public section
 
 open Finset SimpleGraph TripartiteFromTriangles
-open Function hiding graph
 open Fintype (card)
 
 variable {G : Type*} [AddCommGroup G] {A : Finset (G × G)} {a b c : G} {n : ℕ} {ε : ℝ}

@@ -29,7 +29,7 @@ public section
 
 open Set
 
-variable {α β γ : Type*} {a b : α} {f : α → β} {g : β → γ}
+variable {α β γ : Type*} {a : α} {f : α → β} {g : β → γ}
 
 namespace Order
 
@@ -186,6 +186,22 @@ theorem le_iff_le_sSup' [WellFoundedLT α] {f : α → α} (hf : IsNormal f) {x 
   hf.le_iff_le_sSup h ⟨y, fun _ ↦ hf.strictMono.le_apply.trans⟩
 
 end ConditionallyCompleteLinearOrder
+
+section ConditionallyCompleteLinearOrderBot
+variable {ι : Sort*} [ConditionallyCompleteLinearOrder α] [OrderBot α]
+  [ConditionallyCompleteLinearOrder β] [OrderBot β]
+
+theorem _root_.InitialSeg.map_csSup (f : α ≤i β) {s : Set α} (hs : BddAbove s) :
+    f (sSup s) = sSup (f '' s) := by
+  obtain rfl | hs' := s.eq_empty_or_nonempty
+  · simp
+  · exact f.isNormal.leftOrdContinuous.map_csSup hs' hs
+
+theorem _root_.InitialSeg.map_ciSup (f : α ≤i β) {g : ι → α} (hg : BddAbove (range g)) :
+    f (⨆ i, g i) = ⨆ i, f (g i) := by
+  rw [← sSup_range, ← sSup_range, f.map_csSup hg, ← range_comp, Function.comp_def]
+
+end ConditionallyCompleteLinearOrderBot
 
 section ConditionallyCompleteLinearOrderBot
 variable [ConditionallyCompleteLinearOrderBot α] [ConditionallyCompleteLinearOrder β]

@@ -40,7 +40,8 @@ fractional ideal, fractional ideals, invertible ideal
 
 @[expose] public section
 
-open IsLocalization Pointwise nonZeroDivisors
+open IsLocalization
+open scoped Pointwise nonZeroDivisors
 
 namespace FractionalIdeal
 
@@ -235,6 +236,11 @@ theorem mem_canonicalEquiv_apply {I : FractionalIdeal S P} {x : P'} :
   rw [canonicalEquiv, mapEquiv_apply, mem_map]
   exact ⟨fun ⟨y, mem, Eq⟩ => ⟨y, mem, Eq⟩, fun ⟨y, mem, Eq⟩ => ⟨y, mem, Eq⟩⟩
 
+theorem canonicalEquiv_eq_map (I : FractionalIdeal S P) :
+    canonicalEquiv S P P' I = map (IsLocalization.algEquiv S P P').toAlgHom I := by
+  ext
+  simp
+
 @[simp]
 theorem canonicalEquiv_symm : (canonicalEquiv S P P').symm = canonicalEquiv S P' P :=
   RingEquiv.ext fun I =>
@@ -284,7 +290,7 @@ i.e. the type `FractionalIdeal R⁰ K` where `IsFractionRing R K`.
 
 variable {K K' : Type*} [Field K] [Field K']
 variable [Algebra R K] [IsFractionRing R K] [Algebra R K'] [IsFractionRing R K']
-variable {I J : FractionalIdeal R⁰ K} (h : K →ₐ[R] K')
+variable {I : FractionalIdeal R⁰ K} (h : K →ₐ[R] K')
 
 /-- Nonzero fractional ideals contain a nonzero integer. -/
 theorem exists_ne_zero_mem_isInteger [Nontrivial R] (hI : I ≠ 0) :
@@ -400,8 +406,6 @@ theorem isFractional_div_of_ne_zero {I J : FractionalIdeal R₁⁰ K} (h : J ≠
 open scoped Classical in
 noncomputable instance : Div (FractionalIdeal R₁⁰ K) :=
   ⟨fun I J => if h : J = 0 then 0 else ⟨I / J, isFractional_div_of_ne_zero h⟩⟩
-
-variable {I J : FractionalIdeal R₁⁰ K}
 
 @[simp]
 theorem div_zero {I : FractionalIdeal R₁⁰ K} : I / 0 = 0 :=

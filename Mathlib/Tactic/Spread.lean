@@ -37,7 +37,7 @@ but we need them to be implementation details so that `simp` will see them as "r
 -/
 syntax (name := letImplDetailStx) "let_impl_detail " ident " := " term "; " term : term
 
-open Lean Elab Term Meta
+open Elab Term Meta
 
 @[term_elab letImplDetailStx, inherit_doc letImplDetailStx]
 def elabLetImplDetail : TermElab := fun stx expectedType? =>

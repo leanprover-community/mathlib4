@@ -19,7 +19,7 @@ public section
 
 universe v v₁ u₁ u
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 namespace PresheafOfModules
 

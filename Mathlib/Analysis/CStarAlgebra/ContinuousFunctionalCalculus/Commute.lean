@@ -132,7 +132,7 @@ variable {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [StarRing A]
 variable [Module 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [TopologicalSpace A]
 variable [NonUnitalContinuousFunctionalCalculus 𝕜 A p] [IsTopologicalRing A] [T2Space A]
 
-open ContinuousMapZero
+open scoped ContinuousMapZero
 
 open NonUnitalStarAlgebra.elemental in
 protected theorem Commute.cfcₙHom {a b : A} (ha : p a) (hb₁ : Commute a b)

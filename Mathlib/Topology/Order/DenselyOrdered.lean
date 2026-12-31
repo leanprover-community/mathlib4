@@ -17,14 +17,11 @@ open Set Filter TopologicalSpace
 
 open scoped Topology
 
-open OrderDual (toDual ofDual)
-
 variable {X : Type*}
 
 section DenselyOrdered
 
-variable [TopologicalSpace X] [LinearOrder X] [OrderTopology X] [DenselyOrdered X] {a b : X}
-  {s : Set X}
+variable [TopologicalSpace X] [LinearOrder X] [OrderTopology X] [DenselyOrdered X]
 
 /-- The closure of the interval `(a, +∞)` is the closed interval `[a, +∞)`, unless `a` is a top
 element. -/

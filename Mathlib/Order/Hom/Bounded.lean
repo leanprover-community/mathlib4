@@ -30,7 +30,7 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-open Function OrderDual
+open Function
 
 variable {F α β γ δ : Type*}
 

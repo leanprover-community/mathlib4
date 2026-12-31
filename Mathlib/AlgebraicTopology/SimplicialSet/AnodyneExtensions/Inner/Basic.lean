@@ -28,7 +28,7 @@ public section
 
 universe u
 
-open CategoryTheory HomotopicalAlgebra
+open CategoryTheory
 
 open scoped Simplicial
 

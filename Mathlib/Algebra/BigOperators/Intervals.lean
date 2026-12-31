@@ -19,14 +19,15 @@ We prove results about big operators over intervals.
 
 public section
 
-open Nat Finset
+open Finset
+open scoped Nat
 
-variable {α G M : Type*}
+variable {α M : Type*}
 
 namespace Finset
 
 section Generic
-variable [CommMonoid M] {s : Finset α} {a : α} {f : α → M}
+variable [CommMonoid M] {f : α → M}
 
 @[to_additive]
 theorem prod_Ico_add' [AddCommMonoid α] [PartialOrder α] [IsOrderedCancelAddMonoid α]

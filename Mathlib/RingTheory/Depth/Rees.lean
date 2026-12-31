@@ -33,14 +33,14 @@ certain `Ext` groups and the length of a maximal regular sequence in a certain i
 
 ## References
 
-* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
+* {cite "matsumuraCommAlg"}[H. Matsumura, _Commutative Algebra_], Theorem 28
 -/
 
 public section
 
 universe v u
 
-open LinearMap RingTheory.Sequence Ideal CategoryTheory Abelian Limits Pointwise IsSMulRegular
+open RingTheory.Sequence Ideal CategoryTheory Abelian Limits IsSMulRegular
 
 variable {R : Type u} [CommRing R]
 
@@ -160,7 +160,7 @@ lemma exists_isRegular_tfae [Small.{v} R] [IsNoetherianRing R] (I : Ideal R) (n 
     [∀ N : ModuleCat.{v} R, Nontrivial N → Module.Finite R N →
       Module.support R N ⊆ PrimeSpectrum.zeroLocus I → ∀ i < n, Subsingleton (Ext N M i),
       ∀ i < n, Subsingleton (Ext ↧(Shrink.{v} (R ⧸ I)) M i),
-      ∃ N : ModuleCat R, Nontrivial N ∧ Module.Finite R N ∧
+      ∃ N : ModuleCat.{v} R, Nontrivial N ∧ Module.Finite R N ∧
       Module.support R N = PrimeSpectrum.zeroLocus I ∧ ∀ i < n, Subsingleton (Ext N M i),
       ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs
       ].TFAE := by

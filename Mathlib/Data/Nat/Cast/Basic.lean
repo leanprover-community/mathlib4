@@ -30,7 +30,7 @@ assert_not_exists IsOrderedMonoid Commute.zero_right Commute.add_right abs_eq_ma
 -- TODO: `MulOpposite.op_natCast` was not intended to be imported
 -- assert_not_exists MulOpposite.op_natCast
 
-variable {α β : Type*}
+variable {α : Type*}
 
 namespace Nat
 
@@ -140,7 +140,7 @@ theorem map_natCast [FunLike F R S] [RingHomClass F R S] (f : F) : ∀ n : ℕ, 
 
 /--
 This lemma is not marked `@[simp]` lemma because its `#discr_tree_key` (for the LHS) would just
-be `DFunLike.coe _ _`, due to the `ofNat` that https://github.com/leanprover/lean4/issues/2867
+be `DFunLike.coe _ _`, due to the `ofNat` that {url}`https://github.com/leanprover/lean4/issues/2867`
 forces us to include, and therefore it would negatively impact performance.
 
 If that issue is resolved, this can be marked `@[simp]`.

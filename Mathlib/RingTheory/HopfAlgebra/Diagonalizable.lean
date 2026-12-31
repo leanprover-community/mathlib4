@@ -28,7 +28,8 @@ Note that the last result is false in general.
 
 public section
 
-open Function MonoidAlgebra TensorProduct
+open Function MonoidAlgebra
+open scoped TensorProduct
 
 universe u
 

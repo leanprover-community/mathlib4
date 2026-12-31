@@ -18,7 +18,7 @@ public section
 
 assert_not_exists IsTopologicalRing UniformContinuousConstSMul UniformOnFun
 
-open Metric Set
+open Set
 
 instance Real.instIsOrderBornology : IsOrderBornology ℝ :=
   .of_isCompactIcc 0 (by simp [closedBall_eq_Icc]) (by simp [closedBall_eq_Icc])

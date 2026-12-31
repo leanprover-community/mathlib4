@@ -8,6 +8,7 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.Combinatorics.SimpleGraph.Init
 public import Mathlib.Data.Sym.Sym2.Card
+public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.Data.Set.Finite.Lattice
 
@@ -110,7 +111,9 @@ def SimpleGraph.mk' {V : Type u} :
 
 /-- We can enumerate simple graphs by enumerating all functions `V → V → Bool`
 and filtering on whether they are symmetric and irreflexive. -/
-instance {V : Type u} [Fintype V] [DecidableEq V] : Fintype (SimpleGraph V) where
+@[instance_reducible]
+def SimpleGraph.fintypeOfDecidableEq {V : Type u} [Fintype V] [DecidableEq V] :
+    Fintype (SimpleGraph V) where
   elems := Finset.univ.map SimpleGraph.mk'
   complete := by
     classical
@@ -469,6 +472,7 @@ def edgeSetEmbedding (V : Type*) : SimpleGraph V ↪o Set (Sym2 V) :=
 
 /-- `G.edgeSet` is the edge set for `G`.
 This is an abbreviation for `edgeSetEmbedding G` that permits dot notation. -/
+@[wikidata Q124247109]
 abbrev edgeSet (G : SimpleGraph V) : Set (Sym2 V) := edgeSetEmbedding V G
 
 @[simp]

@@ -28,8 +28,6 @@ section Ring
 
 namespace TensorProduct
 
-open TensorProduct
-
 open DirectSum
 
 open LinearMap

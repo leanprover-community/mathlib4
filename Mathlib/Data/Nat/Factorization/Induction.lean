@@ -13,10 +13,10 @@ public import Mathlib.Data.Nat.Factorization.Defs
 
 @[expose] public section
 
-open Nat Finsupp
+open Finsupp
 
 namespace Nat
-variable {a b n p : ℕ}
+variable {n : ℕ}
 
 /-! ## Definitions -/
 

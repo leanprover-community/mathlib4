@@ -26,7 +26,7 @@ sheafification functor `PresheafOfModules R.val ⥤ SheafOfModules R`.
 
 universe v v' u u'
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   {R₀ : Cᵒᵖ ⥤ RingCat.{u}} {R : Sheaf J RingCat.{u}} (α : R₀ ⟶ R.obj)

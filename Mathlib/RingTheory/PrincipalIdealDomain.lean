@@ -43,7 +43,7 @@ universe u v
 
 variable {R : Type u} {M : Type v}
 
-open Set Function
+open Set
 
 open Submodule
 
@@ -375,8 +375,6 @@ end
 end PrincipalIdealRing
 
 section Surjective
-
-open Submodule
 
 variable {S N F : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [Semiring S]
 variable [Module R M] [Module R N]

@@ -21,12 +21,8 @@ public section
 -- Make sure we don't import algebra
 assert_not_exists Monoid
 
-open Nat
-
 namespace List
 variable {α : Type*}
-
-open Perm (swap)
 
 variable [DecidableEq α]
 

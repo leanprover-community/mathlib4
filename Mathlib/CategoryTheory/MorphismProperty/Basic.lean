@@ -25,8 +25,6 @@ The following meta-property is defined
 
 universe w v v' u u'
 
-open CategoryTheory Opposite
-
 noncomputable section
 
 namespace CategoryTheory

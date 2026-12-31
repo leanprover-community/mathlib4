@@ -21,8 +21,7 @@ public section
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-open Function Localization Polynomial TensorProduct PrimeSpectrum Topology
-open scoped Pointwise
+open Topology
 
 namespace PrimeSpectrum
 

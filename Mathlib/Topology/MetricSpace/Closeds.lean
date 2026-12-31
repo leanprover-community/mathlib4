@@ -27,7 +27,8 @@ public section
 
 noncomputable section
 
-open Set Function TopologicalSpace Filter ENNReal Metric
+open Set TopologicalSpace Filter Metric
+open scoped ENNReal
 
 open scoped Topology
 
@@ -81,7 +82,7 @@ end Metric
 
 namespace TopologicalSpace
 
-variable {X Y : Type*} [EMetricSpace X] [EMetricSpace Y] {s : Set X}
+variable {X Y : Type*} [EMetricSpace X] [EMetricSpace Y]
 
 namespace Closeds
 

@@ -75,7 +75,7 @@ singular values
 
 public section
 
-open Module InnerProductSpace
+open Module
 
 namespace LinearMap
 

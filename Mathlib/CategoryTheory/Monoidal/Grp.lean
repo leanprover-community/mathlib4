@@ -462,7 +462,7 @@ noncomputable instance : HasZeroMorphisms (Grp C) where
 
 /-! ## `Grp C` is cartesian-monoidal -/
 
-variable [BraidedCategory C] {G H H₁ H₂ : Grp C}
+variable [BraidedCategory C] {G H₁ H₂ : Grp C}
 
 @[to_additive (attr := simps! tensorObj_X tensorHom_hom)]
 instance instMonoidalCategoryStruct : MonoidalCategoryStruct (Grp C) where
@@ -587,8 +587,6 @@ scoped[CategoryTheory.Obj] attribute [instance] CategoryTheory.Functor.grpObjObj
 
 @[to_additive (attr := reassoc, simp) neg_def]
 lemma obj.ι_def {G : C} [GrpObj G] : ι[F.obj G] = F.map ι := rfl
-
-open Monoidal
 
 variable (F) in
 /-- A finite-product-preserving functor takes group objects to group objects. -/

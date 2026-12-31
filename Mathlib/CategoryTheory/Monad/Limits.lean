@@ -503,7 +503,6 @@ theorem commuting (j : J) : lambda c t ≫ (T : C ⥤ C).map (c.π.app j) = c.π
   (isLimitOfPreserves _ t).fac (newCone c) j
 
 variable [PreservesLimit ((D ⋙ forget T) ⋙ T.toFunctor) T.toFunctor]
-variable [PreservesColimit ((D ⋙ forget T) ⋙ ↑T) (T : C ⥤ C)]
 
 /-- (Impl)
 Construct the limiting coalgebra from the map `λ : L ⟶ TL` given by `lambda`. We are required to

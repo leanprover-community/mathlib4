@@ -139,9 +139,9 @@ end
 
 section
 
-variable {R A B S : Type*}
-variable [CommRing R] [CommRing A] [Ring B] [CommRing S]
-variable [Algebra R A] [Algebra R B] (f : R →+* S)
+variable {R A B : Type*}
+variable [CommRing R] [CommRing A] [Ring B]
+variable [Algebra R A] [Algebra R B]
 
 theorem IsIntegral.map_of_comp_eq {R S T U : Type*} [CommRing R] [Ring S]
     [CommRing T] [Ring U] [Algebra R S] [Algebra T U] (φ : R →+* T) (ψ : S →+* U)

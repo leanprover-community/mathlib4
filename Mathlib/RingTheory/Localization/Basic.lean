@@ -75,8 +75,6 @@ commutative ring, field of fractions
 
 assert_not_exists Ideal
 
-open Function
-
 namespace Localization
 
 open IsLocalization
@@ -148,8 +146,6 @@ instance [Module (Localization M) N₁] [Module (Localization M) N₂]
   linearMap_compatibleSMul M ..
 
 end CompatibleSMul
-
-variable {g : R →+* P} (hg : ∀ y : M, IsUnit (g y))
 
 variable (M) in
 include M in
@@ -243,12 +239,10 @@ theorem algEquivOfAlgEquiv_eq_map :
       map Q h.toRingHom (M.le_comap_of_map_le (le_of_eq H)) :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem algEquivOfAlgEquiv_eq (x : R) :
     algEquivOfAlgEquiv S Q h H ((algebraMap R S) x) = algebraMap P Q (h x) := by
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 set_option linter.docPrime false in
 theorem algEquivOfAlgEquiv_mk' (x : R) (y : M) :
     algEquivOfAlgEquiv S Q h H (mk' S x y) =

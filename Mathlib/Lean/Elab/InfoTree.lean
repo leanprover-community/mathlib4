@@ -22,7 +22,6 @@ public section
 
 namespace Lean.Elab
 
-open Lean.Meta
 open Lean.Meta.Tactic.TryThis
 
 /--

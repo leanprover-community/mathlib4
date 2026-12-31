@@ -33,8 +33,6 @@ assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice IsOrderedMo
 
 universe u
 
-variable {α : Type*}
-
 namespace Finset
 
 open Multiset
@@ -42,8 +40,6 @@ open Multiset
 /-! ### range -/
 
 section Range
-
-open Nat
 
 variable {n m : ℕ}
 

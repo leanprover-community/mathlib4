@@ -22,7 +22,7 @@ public section
 
 namespace CategoryTheory
 
-open Limits Category Pretriangulated
+open Limits Pretriangulated
 
 variable {C₁ C₂ H D₂ : Type*}
   [Category* C₁] [Category* C₂] [Category* H] [Category* D₂]

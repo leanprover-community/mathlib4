@@ -19,7 +19,7 @@ In this file we prove that `C(X, Y)` with compact-open topology has second count
 public section
 
 open scoped Topology
-open Set Function Filter TopologicalSpace
+open Set Filter TopologicalSpace
 
 namespace ContinuousMap
 

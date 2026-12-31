@@ -60,7 +60,7 @@ Results for completed L-functions:
 
 @[expose] public section
 
-open HurwitzZeta Complex ZMod Finset Filter Set
+open HurwitzZeta Complex Finset Filter Set
 
 open scoped Topology
 

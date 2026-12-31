@@ -139,7 +139,7 @@ lemma IsTranscendenceBasis.algebraMap_comp
   let f := IsScalarTower.toAlgHom R S A
   refine hx.1.map (f := f) (FaithfulSMul.algebraMap_injective S A).injOn
     |>.isTranscendenceBasis_iff_isAlgebraic.mpr ?_
-  rw [Set.range_comp, ← AlgHom.map_adjoin]
+  rw [Set.range_comp, ← map_adjoin]
   set Rx := adjoin R (range x)
   let e := Rx.equivMapOfInjective f (FaithfulSMul.algebraMap_injective S A)
   let := e.toRingHom.toAlgebra
@@ -355,7 +355,7 @@ theorem matroid_spanning_iff [IsDomain A] {s : Set A} :
   simp_rw [Matroid.spanning_iff, matroid_e, subset_univ, and_true, eq_univ_iff_forall,
     matroid_closure_eq, SetLike.mem_coe, mem_algebraicClosure, Algebra.isAlgebraic_def]
 
-open Subsingleton -- brings the Subsingleton.to_noZeroDivisors instance into scope
+open scoped Subsingleton -- brings the Subsingleton.to_noZeroDivisors instance into scope
 
 theorem matroid_isFlat_of_subsingleton [Subsingleton A] (s : Set A) : (matroid R A).IsFlat s := by
   simp_rw [Matroid.isFlat_iff, matroid_e, subset_univ,
@@ -409,7 +409,7 @@ theorem isAlgebraic_iff_exists_isTranscendenceBasis_subset
   simp_rw [← matroid_spanning_iff, ← matroid_isBase_iff, and_comm (a := _ ⊆ s)]
   exact Matroid.spanning_iff_exists_isBase_subset (subset_univ _)
 
-open Cardinal AlgebraicIndependent
+open Cardinal
 
 namespace IsTranscendenceBasis
 
@@ -427,7 +427,7 @@ theorem cardinalMk_eq_trdeg {ι : Type w} {x : ι → A} (hx : IsTranscendenceBa
   rw [← lift_id #ι, lift_cardinalMk_eq_trdeg hx, lift_id]
 
 /-- Any two transcendence bases of a domain `A` have the same cardinality.
-May fail if `A` is not a domain; see https://mathoverflow.net/a/144580. -/
+May fail if `A` is not a domain; see {url}`https://mathoverflow.net/a/144580`. -/
 @[stacks 030F]
 theorem lift_cardinalMk_eq (hx : IsTranscendenceBasis R x) (hy : IsTranscendenceBasis R y) :
     lift.{u'} #ι = lift.{u} #ι' := by

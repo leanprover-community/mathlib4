@@ -28,11 +28,11 @@ Results require `RCLike 𝕜`.
 
 @[expose] public section
 
-open RCLike Real Matrix
+open RCLike
 
 open scoped InnerProductSpace ComplexOrder ComplexConjugate
 
-variable {E n α 𝕜 : Type*}
+variable {E n 𝕜 : Type*}
 namespace Matrix
 
 /-- The entries of a Gram matrix are inner products of vectors in an inner product space. -/
