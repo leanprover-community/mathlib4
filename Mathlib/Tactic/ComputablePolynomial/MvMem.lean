@@ -5,8 +5,8 @@ Authors: Michail Karatarakis
 -/
 module
 
-public import Mathlib.Tactic.ComputablePolynomial.MvReflect
 public import Mathlib.RingTheory.Ideal.Span
+public import Mathlib.Tactic.ComputablePolynomial.MvReflect
 
 /-!
 # `mv_mem`: axiom-free ideal membership for `MvPolynomial`
@@ -28,7 +28,7 @@ open MvSparsePoly
 
 variable {R : Type} [CommRing R] [DecidableEq R] {nvars : ℕ}
 
-/-! ### Axiom-free ideal membership (`p ∈ Ideal.span {g₁,…,gₖ}`)
+/-! ## Axiom-free ideal membership (`p ∈ Ideal.span {g₁,…,gₖ}`)
 
 A kernel-reducible multivariate multidivisor reduction. At each step we cancel the leading term of
 the running polynomial using the first generator whose leading monomial divides it, **recording**
@@ -69,10 +69,10 @@ lemma findDiv_mem (dp : MvDegrees nvars) :
   | ((d, c) :: rest) :: gs, g, dg, cg, h => by
     simp only [findDiv] at h
     by_cases hd : dvdMonK d dp
-    · rw [if_pos hd] at h
+    · rw [ite_eq_left hd] at h
       simp only [Option.some.injEq] at h
       obtain ⟨rfl, _, _⟩ := h; exact List.mem_cons_self ..
-    · rw [if_neg hd] at h; exact List.mem_cons_of_mem _ (findDiv_mem dp h)
+    · rw [ite_eq_right hd] at h; exact List.mem_cons_of_mem _ (findDiv_mem dp h)
 
 /-- Multidivisor reduction. Returns the recorded `(cofactor, generator)` steps and the remainder. -/
 def mReduceK [Div R] :
@@ -105,7 +105,7 @@ lemma toPolyCore_mReduceK [Div R] : ∀ (n : ℕ) (p : TL R nvars) (gs : List (T
       by_cases hz : cp = 0
       · simp only [mReduceK, toPolyCore_cons, hz, map_zero, zero_add]
         exact toPolyCore_mReduceK n pt gs
-      · simp only [mReduceK, if_neg hz]
+      · simp only [mReduceK, ite_eq_right hz]
         match hf : findDiv dp gs with
         | none => simp [toPolyCore]
         | some (g, dg, cg) =>
@@ -124,8 +124,8 @@ lemma mReduceK_gens_mem [Div R] : ∀ (n : ℕ) (p : TL R nvars) (gs : List (TL 
     | [] => simp [mReduceK] at h
     | (dp, cp) :: pt =>
       by_cases hz : cp = 0
-      · rw [mReduceK, if_pos hz] at h; exact mReduceK_gens_mem n pt gs s h
-      · rw [mReduceK, if_neg hz] at h
+      · rw [mReduceK, ite_eq_left hz] at h; exact mReduceK_gens_mem n pt gs s h
+      · rw [mReduceK, ite_eq_right hz] at h
         match hf : findDiv dp gs with
         | none => rw [hf] at h; simp at h
         | some (g, dg, cg) =>
