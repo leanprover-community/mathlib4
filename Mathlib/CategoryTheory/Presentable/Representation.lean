@@ -33,7 +33,7 @@ If `C` is a locally `κ`-presentable category, we show that the functor
 `C` to the category of `κ`-continuous presheaves on the category of
 `κ`-presentable objects in `C` is an equivalence. (Note that under
 this assumption that `C` is a locally `κ`-presentable category,
-implies that this full subcategory of `κ`-continuous presheaves
+this full subcategory of `κ`-continuous presheaves
 coincides with the full subcategory of `κ`-ind objects, see the lemma
 `IsCardinalLocallyPresentable.isCardinalIndObject_eq_isCardinalContinuous`.)
 It follows that a category is `κ`-locally presentable iff it is equivalent
