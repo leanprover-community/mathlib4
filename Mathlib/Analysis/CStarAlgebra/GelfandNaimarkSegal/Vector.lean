@@ -134,14 +134,16 @@ theorem PositiveLinearMap.GNSvec_exists :
   simp only [dist_eq_norm, ← coe_sub, norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS,
     star_sub, unitInterval.star_eq b, unitInterval.star_eq α]
   calc
-    _ ≤ (f b).re - (f (α * b)).re - ((f (b * α)).re - (f (α * α)).re) := by
-      noncomm_ring; grw [mul_self_le_of_nonneg_of_norm_le_one (e := b) (by grind) (by grind)]; simp
     _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
-      ring_nf; grw [add_le_add_iff_left, mul_self_le_of_nonneg_of_norm_le_one (e := α)] <;> grind
+      noncomm_ring
+      repeat grw [mul_self_le_of_nonneg_of_norm_le_one (e := _) (by grind) (by grind)]
+      simp
     _ = (f b).re - (f (b * α)).re - (f (b * α)).re + (f α).re := by
-      congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
+      congr 3
+      rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]
+      grind
     _ < (f b).re - (‖f‖ - (ε ^ 2 / 32)) - (‖f‖ - (ε ^ 2 / 32)) + (f α).re := by grw [this, this]
-    _ = (f b).re - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by ring_nf
+    _ = (f b).re - 2 * ‖f‖ + (ε ^ 2 / 16) + (f α).re := by ring
     _ ≤ ‖f‖ - 2 * ‖f‖ + (ε ^ 2 / 16) + ‖f‖ := by
       grw [f.unitBallBoundedByOpNorm_re b, f.unitBallBoundedByOpNorm_re α]
     _ = ε ^ 2 / 16 := by ring
