@@ -361,8 +361,8 @@ theorem summable_star_iff' : Summable (star f) L ↔ Summable f L :=
 theorem tsum_star [T2Space α] : star (∑'[L] b, f b) = ∑'[L] b, star (f b) :=
   Function.LeftInverse.map_tsum (g := starAddEquiv) f continuous_star continuous_star star_star
 
-omit [AddCommMonoid α] [StarAddMonoid α] in
-theorem isClosed_setOfPred_isSelfAdjoint [T2Space α] : IsClosed {a : α | IsSelfAdjoint a} :=
+theorem isClosed_setOfPred_isSelfAdjoint {α : Type*} [TopologicalSpace α] [Star α]
+    [ContinuousStar α] [T2Space α] : IsClosed {a : α | IsSelfAdjoint a} :=
   isClosed_eq continuous_star continuous_id
 
 theorem HasSum.isSelfAdjoint [T2Space α] [L.NeBot] (hf : HasSum f a L)

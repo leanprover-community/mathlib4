@@ -74,29 +74,24 @@ theorem starL'_symm_apply (x : A) : (starL' R).symm x = starAddEquiv.symm x := b
 
 end starL
 
-variable (R : Type*) (A : Type*) [Semiring R] [Star R] [InvolutiveStar R] [StarMul R]
-  [TrivialStar R] [AddCommGroup A] [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
-  [Invertible (2 : R)] [TopologicalSpace A]
+variable (R : Type*) (A : Type*) [Semiring R] [Star R] [TrivialStar R] [AddCommGroup A]
+  [Module R A] [Star A] [StarAddMonoid A] [StarModule R A] [Invertible (2 : R)] [TopologicalSpace A]
 
-omit [InvolutiveStar R] [StarMul R] in
 @[fun_prop]
 theorem continuous_selfAdjointPart [ContinuousAdd A] [ContinuousStar A] [ContinuousConstSMul R A] :
     Continuous (selfAdjointPart R (A := A)) :=
   ((continuous_const_smul _).comp <| continuous_id.add continuous_star).subtype_mk _
 
-omit [InvolutiveStar R] [StarMul R] in
 @[fun_prop]
 theorem continuous_skewAdjointPart [ContinuousSub A] [ContinuousStar A] [ContinuousConstSMul R A] :
     Continuous (skewAdjointPart R (A := A)) :=
   ((continuous_const_smul _).comp <| continuous_id.sub continuous_star).subtype_mk _
 
-omit [InvolutiveStar R] [StarMul R] in
 @[fun_prop]
 theorem continuous_decomposeProdAdjoint [IsTopologicalAddGroup A] [ContinuousStar A]
     [ContinuousConstSMul R A] : Continuous (StarModule.decomposeProdAdjoint R A) :=
   (continuous_selfAdjointPart R A).prodMk (continuous_skewAdjointPart R A)
 
-omit [InvolutiveStar R] [StarMul R] in
 @[fun_prop]
 theorem continuous_decomposeProdAdjoint_symm [ContinuousAdd A] :
     Continuous (StarModule.decomposeProdAdjoint R A).symm :=

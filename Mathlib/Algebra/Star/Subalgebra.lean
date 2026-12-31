@@ -342,7 +342,7 @@ namespace Subalgebra
 
 open scoped Pointwise
 
-variable {R A : Type*} [CommSemiring R] [Star R] [StarRing R]
+variable {R A : Type*} [CommSemiring R] [Star R]
 variable [Semiring A] [Algebra R A] [Star A] [StarRing A] [StarModule R A]
 
 /-- The pointwise `star` of a subalgebra is a subalgebra. -/
@@ -366,30 +366,27 @@ instance involutiveStar : InvolutiveStar (Subalgebra R A) where
     Subalgebra.ext fun x =>
       ⟨fun hx => star_star x ▸ hx, fun hx => ((star_star x).symm ▸ hx : star (star x) ∈ S)⟩
 
-omit [StarRing R] in
 @[simp]
 theorem mem_star_iff (S : Subalgebra R A) (x : A) : x ∈ star S ↔ star x ∈ S :=
   Iff.rfl
 
-omit [StarRing R] in
 theorem star_mem_star_iff (S : Subalgebra R A) (x : A) : star x ∈ star S ↔ x ∈ S := by
   simp
 
-omit [StarRing R] in
 @[simp]
 theorem coe_star (S : Subalgebra R A) : ((star S : Subalgebra R A) : Set A) = star (S : Set A) :=
   rfl
 
-omit [StarRing R] in
 theorem star_mono : Monotone (star : Subalgebra R A → Subalgebra R A) := fun _ _ h _ hx => h hx
 
 variable (R) in
-omit [StarRing R] in
 /-- The star operation on `Subalgebra` commutes with `Algebra.adjoin`. -/
 theorem star_adjoin_comm (s : Set A) : star (Algebra.adjoin R s) = Algebra.adjoin R (star s) :=
   have : ∀ t : Set A, Algebra.adjoin R (star t) ≤ star (Algebra.adjoin R t) := fun _ =>
     Algebra.adjoin_le fun _ hx => Algebra.subset_adjoin hx
   le_antisymm (by simpa only [star_star] using Subalgebra.star_mono (this (star s))) (this s)
+
+variable [StarRing R]
 
 /-- The `StarSubalgebra` obtained from `S : Subalgebra R A` by taking the smallest subalgebra
 containing both `S` and `star S`. -/
@@ -738,13 +735,12 @@ namespace StarAlgHom
 open StarSubalgebra StarAlgebra
 
 variable {F R A B : Type*} [CommSemiring R] [Star R] [StarRing R]
-variable [Semiring A] [Algebra R A] [Star A] [StarRing A]
-variable [Semiring B] [Algebra R B] [Star B] [StarRing B]
+variable [Semiring A] [Algebra R A] [Star A]
+variable [Semiring B] [Algebra R B] [Star B]
 
 section
-variable [StarModule R A]
+variable [StarRing A] [StarModule R A]
 
-omit [StarRing B] in
 theorem ext_adjoin {s : Set A} [FunLike F (adjoin R s) B]
     [AlgHomClass F R (adjoin R s) B] [StarHomClass F (adjoin R s) B] {f g : F}
     (h : ∀ x : adjoin R s, (x : A) ∈ s → f x = g x) : f = g := by
@@ -756,7 +752,6 @@ theorem ext_adjoin {s : Set A} [FunLike F (adjoin R s) B]
   | mul x y ihx ihy => simp only [map_mul, ihx, ihy]
   | star x ih => simp only [map_star, ih]
 
-omit [StarRing B] in
 theorem ext_adjoin_singleton {a : A} [FunLike F (adjoin R ({a} : Set A)) B]
     [AlgHomClass F R (adjoin R ({a} : Set A)) B] [StarHomClass F (adjoin R ({a} : Set A)) B]
     {f g : F} (h : f ⟨a, self_mem_adjoin_singleton R a⟩ = g ⟨a, self_mem_adjoin_singleton R a⟩) :
@@ -773,23 +768,20 @@ def equalizer : StarSubalgebra R A where
   toSubalgebra := AlgHom.equalizer f.toAlgHom g.toAlgHom
   star_mem' {a} (ha : f a = g a) := by simpa only [← map_star] using! congrArg star ha
 
-omit [StarRing B] in
 @[simp]
 theorem mem_equalizer (x : A) : x ∈ StarAlgHom.equalizer f g ↔ f x = g x :=
   Iff.rfl
 
-omit [StarRing B] in
 theorem adjoin_le_equalizer {s : Set A} (h : s.EqOn f g) : adjoin R s ≤ StarAlgHom.equalizer f g :=
   adjoin_le h
 
-omit [StarRing B] in
 theorem ext_of_adjoin_eq_top [FunLike F A B] [AlgHomClass F R A B] [StarHomClass F A B]
     {s : Set A} (h : adjoin R s = ⊤) ⦃f g : F⦄ (hs : s.EqOn f g) :
     f = g :=
   DFunLike.ext f g fun _x ↦
     StarAlgHom.adjoin_le_equalizer (.ofClass f) (.ofClass g) hs <| h.symm ▸ trivial
 
-variable [StarModule R B]
+variable [StarRing B] [StarModule R B]
 
 theorem _root_.StarAlgebra.map_adjoin (f : A →⋆ₐ[R] B) (s : Set A) :
     map f (adjoin R s) = adjoin R (f '' s) :=
@@ -815,26 +807,23 @@ theorem range_id : (StarAlgHom.id R A).range = ⊤ :=
 
 end
 
-variable [StarModule R B]
+variable [StarRing B] [StarModule R B]
 /-- Restriction of the codomain of a `StarAlgHom` to a star subalgebra containing the range. -/
 protected def codRestrict (f : A →⋆ₐ[R] B) (S : StarSubalgebra R B) (hf : ∀ x, f x ∈ S) :
     A →⋆ₐ[R] S where
   toAlgHom := AlgHom.codRestrict f.toAlgHom S.toSubalgebra hf
   map_star' := fun x => Subtype.ext (map_star f x)
 
-omit [StarRing A] in
 @[simp]
 theorem coe_codRestrict (f : A →⋆ₐ[R] B) (S : StarSubalgebra R B) (hf : ∀ x, f x ∈ S) (x : A) :
     ↑(f.codRestrict S hf x) = f x :=
   rfl
 
-omit [StarRing A] in
 @[simp]
 theorem subtype_comp_codRestrict (f : A →⋆ₐ[R] B) (S : StarSubalgebra R B)
     (hf : ∀ x : A, f x ∈ S) : S.subtype.comp (f.codRestrict S hf) = f :=
   StarAlgHom.ext <| coe_codRestrict _ S hf
 
-omit [StarRing A] in
 theorem injective_codRestrict (f : A →⋆ₐ[R] B) (S : StarSubalgebra R B) (hf : ∀ x : A, f x ∈ S) :
     Function.Injective (StarAlgHom.codRestrict f S hf) ↔ Function.Injective f :=
   ⟨fun H _x _y hxy => H <| Subtype.ext hxy, fun H _x _y hxy => H congr($(hxy).val)⟩

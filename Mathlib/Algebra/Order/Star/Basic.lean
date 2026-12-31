@@ -46,10 +46,10 @@ open Set
 variable {R A : Type*}
 
 section prereq
-variable [Semiring R] [Star R] [StarRing R] [NonUnitalSemiring A] [Star A] [StarRing A] [Module R A]
+variable [Semiring R] [Star R]
+  [NonUnitalSemiring A] [Star A] [Module R A]
   [StarModule R A] [IsScalarTower R A A] [SMulCommClass R A A]
 
-omit [StarRing R] [StarRing A] in
 lemma smul_mem_closure_star_mul {r : R}
     (hr : r ∈ AddSubmonoid.closure (range fun s ↦ star s * s)) {a : A}
     (ha : a ∈ AddSubmonoid.closure (range fun s ↦ star s * s)) :

@@ -134,14 +134,13 @@ end starLinearEquiv
 
 section selfAdjoint
 
-variable (R : Type*) (A : Type*) [Semiring R] [Star R] [InvolutiveStar R] [StarMul R]
-  [TrivialStar R] [AddCommMonoid A] [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
+variable (R : Type*) (A : Type*) [Semiring R] [Star R] [TrivialStar R] [AddCommMonoid A]
+  [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
 
 /-- The self-adjoint elements of a star module, as a submodule. -/
 def selfAdjoint.submodule : Submodule R A :=
   { selfAdjoint.addSubmonoid A with smul_mem' := fun _ _ => (IsSelfAdjoint.all _).smul }
 
-omit [InvolutiveStar R] [StarMul R] in
 @[simp]
 theorem selfAdjoint.toAddSubmonoid_submodule :
     (selfAdjoint.submodule R A).toAddSubmonoid = selfAdjoint.addSubmonoid A := rfl
@@ -150,10 +149,9 @@ end selfAdjoint
 
 section selfAdjoint_ring
 
-variable (R : Type*) (A : Type*) [Ring R] [Star R] [InvolutiveStar R] [StarMul R] [TrivialStar R]
-  [AddCommGroup A] [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
+variable (R : Type*) (A : Type*) [Ring R] [Star R] [TrivialStar R] [AddCommGroup A]
+  [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
 
-omit [InvolutiveStar R] [StarMul R] in
 @[simp]
 theorem selfAdjoint.toAddSubgroup_submodule :
     (selfAdjoint.submodule R A).toAddSubgroup = selfAdjoint A := rfl
@@ -162,8 +160,8 @@ end selfAdjoint_ring
 
 section SelfSkewAdjoint
 
-variable (R : Type*) (A : Type*) [Semiring R] [Star R] [InvolutiveStar R] [StarMul R]
-  [TrivialStar R] [AddCommGroup A] [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
+variable (R : Type*) (A : Type*) [Semiring R] [Star R] [TrivialStar R] [AddCommGroup A]
+  [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
 
 /-- The skew-adjoint elements of a star module, as a submodule. -/
 def skewAdjoint.submodule : Submodule R A :=
@@ -199,46 +197,38 @@ def skewAdjointPart : A →ₗ[R] skewAdjoint A where
     simp [← mul_smul, ← smul_sub,
       show r * ⅟2 = ⅟2 * r from Commute.invOf_right <| (2 : ℕ).commute_cast r]
 
-omit [InvolutiveStar R] [StarMul R] in
 theorem StarModule.selfAdjointPart_add_skewAdjointPart (x : A) :
     (selfAdjointPart R x : A) + skewAdjointPart R x = x := by
   simp only [smul_sub, selfAdjointPart_apply_coe, smul_add, skewAdjointPart_apply_coe,
     add_add_sub_cancel, invOf_two_smul_add_invOf_two_smul]
 
-omit [InvolutiveStar R] [StarMul R] in
 theorem IsSelfAdjoint.coe_selfAdjointPart_apply {x : A} (hx : IsSelfAdjoint x) :
     (selfAdjointPart R x : A) = x := by
   rw [selfAdjointPart_apply_coe, hx.star_eq, smul_add, invOf_two_smul_add_invOf_two_smul]
 
-omit [InvolutiveStar R] [StarMul R] in
 theorem IsSelfAdjoint.selfAdjointPart_apply {x : A} (hx : IsSelfAdjoint x) :
     selfAdjointPart R x = ⟨x, hx⟩ :=
   Subtype.ext (hx.coe_selfAdjointPart_apply R)
 
-omit [InvolutiveStar R] [StarMul R] in
 @[simp]
 theorem selfAdjointPart_comp_subtype_selfAdjoint :
     (selfAdjointPart R).comp (selfAdjoint.submodule R A).subtype = .id :=
   LinearMap.ext fun x ↦ x.property.selfAdjointPart_apply R
 
-omit [InvolutiveStar R] [StarMul R] in
 theorem IsSelfAdjoint.skewAdjointPart_apply {x : A} (hx : IsSelfAdjoint x) :
     skewAdjointPart R x = 0 := Subtype.ext <| by
   rw [skewAdjointPart_apply_coe, hx.star_eq, sub_self, smul_zero, ZeroMemClass.coe_zero]
 
-omit [InvolutiveStar R] [StarMul R] in
 @[simp]
 theorem skewAdjointPart_comp_subtype_selfAdjoint :
     (skewAdjointPart R).comp (selfAdjoint.submodule R A).subtype = 0 :=
   LinearMap.ext fun x ↦ x.property.skewAdjointPart_apply R
 
-omit [InvolutiveStar R] [StarMul R] in
 @[simp]
 theorem selfAdjointPart_comp_subtype_skewAdjoint :
     (selfAdjointPart R).comp (skewAdjoint.submodule R A).subtype = 0 :=
   LinearMap.ext fun ⟨x, (hx : _ = _)⟩ ↦ Subtype.ext <| by simp [hx]
 
-omit [InvolutiveStar R] [StarMul R] in
 @[simp]
 theorem skewAdjointPart_comp_subtype_skewAdjoint :
     (skewAdjointPart R).comp (skewAdjoint.submodule R A).subtype = .id :=
@@ -263,21 +253,18 @@ end SelfSkewAdjoint
 
 section algebraMap
 
-variable {R A : Type*} [CommSemiring R] [Star R] [StarRing R] [Semiring A]
+variable {R A : Type*} [CommSemiring R] [Star R] [Semiring A]
 variable [Star A] [InvolutiveStar A] [StarMul A] [Algebra R A] [StarModule R A]
 
-omit [StarRing R] in
 @[simp]
 theorem algebraMap_star_comm (r : R) : algebraMap R A (star r) = star (algebraMap R A r) := by
   simp only [Algebra.algebraMap_eq_smul_one, star_smul, star_one]
 
 variable (A) in
-omit [StarRing R] in
 protected lemma IsSelfAdjoint.algebraMap {r : R} (hr : IsSelfAdjoint r) :
     IsSelfAdjoint (algebraMap R A r) := by
   simpa using! congr(algebraMap R A $hr.star_eq)
 
-omit [StarRing R] in
 lemma isSelfAdjoint_algebraMap_iff {r : R} (h : Function.Injective (algebraMap R A)) :
     IsSelfAdjoint (algebraMap R A r) ↔ IsSelfAdjoint r :=
   ⟨fun hr ↦ h <| algebraMap_star_comm r (A := A) ▸ hr.star_eq, IsSelfAdjoint.algebraMap A⟩

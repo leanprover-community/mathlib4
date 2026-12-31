@@ -109,9 +109,11 @@ theorem Matrix.WithConv.IsIdempotentElem.isSelfAdjoint [Semiring α] [IsLeftCanc
   obtain (h | h) := hf i j <;> simp_all
 
 section toLin'
-variable [CommSemiring α] [Star α] [StarRing α] [Fintype n] [DecidableEq n]
+variable [CommSemiring α] [Fintype n] [DecidableEq n]
 
 namespace WithConv
+
+variable [Star α] [StarRing α]
 
 variable (m n α) in
 /--
@@ -134,24 +136,22 @@ def matrixToLin'StarAlgEquiv :
 
 end WithConv
 
-omit [Star α] [StarRing α] in
 lemma Matrix.mulVecLin_hadamard (x y : Matrix m n α) :
     (x ⊙ y).mulVecLin = (toConv x.mulVecLin * toConv y.mulVecLin).ofConv := by ext; simp
 
-omit [Star α] [StarRing α] in
 @[deprecated Matrix.mulVecLin_hadamard +typeChanged (since := "2026-11-25")]
 lemma Matrix.toLin'_hadamard (x y : Matrix m n α) :
     (x ⊙ y).toLin' = (toConv x.toLin' * toConv y.toLin').ofConv :=
   x.mulVecLin_hadamard y
 
 omit [DecidableEq n] in
-theorem Matrix.isSymm_iff_intrinsicStar_mulVecLin {A : Matrix n n α} :
+theorem Matrix.isSymm_iff_intrinsicStar_mulVecLin [Star α] [StarRing α] {A : Matrix n n α} :
     A.IsSymm ↔ star (toConv A.mulVecLin) = toConv (star A).mulVecLin := by
   rw [intrinsicStar_mulVecLin, toConv_injective.eq_iff, mulVecLin_inj,
     ← transpose_conjTranspose, star_eq_conjTranspose, conjTranspose_inj, IsSymm]
 
 @[deprecated Matrix.isSymm_iff_intrinsicStar_mulVecLin +typeChanged (since := "2026-11-25")]
-theorem Matrix.isSymm_iff_intrinsicStar_toLin' {A : Matrix n n α} :
+theorem Matrix.isSymm_iff_intrinsicStar_toLin' [Star α] [StarRing α] {A : Matrix n n α} :
     A.IsSymm ↔ star (toConv A.toLin') = toConv (star A).toLin' :=
   isSymm_iff_intrinsicStar_mulVecLin
 

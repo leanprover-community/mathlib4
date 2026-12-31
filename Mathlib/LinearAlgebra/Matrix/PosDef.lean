@@ -51,7 +51,7 @@ open Function Matrix
 namespace Matrix
 
 variable {m n R R' : Type*}
-variable [Ring R] [PartialOrder R] [Star R] [StarRing R]
+variable [Ring R] [PartialOrder R] [Star R]
 variable [CommRing R'] [PartialOrder R'] [Star R'] [StarRing R']
 
 /-!
@@ -63,7 +63,8 @@ nonnegative for all `x` of finite support. -/
 def PosSemidef (M : Matrix n n R) : Prop :=
   M.IsHermitian ∧ ∀ x : n →₀ R, 0 ≤ x.sum fun i xi ↦ x.sum fun j xj ↦ star xi * M i j * xj
 
-protected theorem PosSemidef.diagonal [StarOrderedRing R] [DecidableEq n] {d : n → R} (h : 0 ≤ d) :
+protected theorem PosSemidef.diagonal [StarRing R] [StarOrderedRing R] [DecidableEq n]
+    {d : n → R} (h : 0 ≤ d) :
     PosSemidef (diagonal d) where
   left := isHermitian_diagonal_of_self_adjoint _ <| funext fun i => IsSelfAdjoint.of_nonneg (h i)
   right x := by
@@ -72,17 +73,17 @@ protected theorem PosSemidef.diagonal [StarOrderedRing R] [DecidableEq n] {d : n
     simp +contextual [diagonal, apply_ite, star_left_conjugate_nonneg (h _)]
 
 /-- A diagonal matrix is positive semidefinite iff its diagonal entries are nonnegative. -/
-@[simp] lemma posSemidef_diagonal_iff [StarOrderedRing R] [DecidableEq n] {d : n → R} :
+@[simp] lemma posSemidef_diagonal_iff [StarRing R] [StarOrderedRing R] [DecidableEq n]
+    {d : n → R} :
     PosSemidef (diagonal d) ↔ ∀ i, 0 ≤ d i :=
   ⟨fun ⟨_, hP⟩ i ↦ by simpa using hP (.single i 1), .diagonal⟩
 
 namespace PosSemidef
 
-omit [StarRing R] in
 theorem isHermitian {M : Matrix n n R} (hM : M.PosSemidef) : M.IsHermitian :=
   hM.1
 
-theorem submatrix {M : Matrix n n R} (hM : M.PosSemidef) (e : m → n) :
+theorem submatrix [StarRing R] {M : Matrix n n R} (hM : M.PosSemidef) (e : m → n) :
     (M.submatrix e e).PosSemidef := by
   refine ⟨hM.1.submatrix _, fun x ↦ ?_⟩
   simpa [Finsupp.sum_mapDomain_index, add_mul, mul_add] using hM.2 <| x.mapDomain e
@@ -97,25 +98,25 @@ theorem transpose {M : Matrix n n R'} (hM : M.PosSemidef) : Mᵀ.PosSemidef := b
 theorem _root_.Matrix.posSemidef_transpose_iff {M : Matrix n n R'} : Mᵀ.PosSemidef ↔ M.PosSemidef :=
   ⟨.transpose, .transpose⟩
 
-omit [StarRing R] in
 theorem conjTranspose {M : Matrix n n R} (hM : M.PosSemidef) : Mᴴ.PosSemidef := hM.1.symm ▸ hM
 
 @[simp]
-theorem _root_.Matrix.posSemidef_conjTranspose_iff {M : Matrix n n R} :
+theorem _root_.Matrix.posSemidef_conjTranspose_iff [StarRing R] {M : Matrix n n R} :
     Mᴴ.PosSemidef ↔ M.PosSemidef :=
   ⟨(by simpa using ·.conjTranspose), .conjTranspose⟩
 
-protected lemma add [IsOrderedAddMonoid R] {A : Matrix m m R} {B : Matrix m m R}
+protected lemma add [StarRing R] [IsOrderedAddMonoid R] {A : Matrix m m R} {B : Matrix m m R}
     (hA : A.PosSemidef) (hB : B.PosSemidef) : (A + B).PosSemidef :=
   ⟨hA.isHermitian.add hB.isHermitian, fun x => by
     simpa [mul_add, add_mul] using add_nonneg (hA.2 x) (hB.2 x)⟩
 
-omit [StarRing R] in
 protected theorem smul {α : Type*} [CommSemiring α] [PartialOrder α] [Star α] [StarRing α]
     [StarOrderedRing α] [Algebra α R] [StarModule α R] [PosSMulMono α R] {x : Matrix n n R}
     (hx : x.PosSemidef) {a : α} (ha : 0 ≤ a) : (a • x).PosSemidef := by
   refine ⟨IsSelfAdjoint.smul (.of_nonneg ha) hx.1, fun y => ?_⟩
   simpa [mul_smul_comm, smul_mul_assoc, ← Finsupp.smul_sum] using smul_nonneg ha (hx.2 _)
+
+variable [StarRing R]
 
 protected lemma zero : PosSemidef (0 : Matrix n n R) := ⟨isHermitian_zero, by simp⟩
 
@@ -161,11 +162,11 @@ theorem mem_addSubmonoid [IsOrderedAddMonoid R] {A : Matrix n n R} :
 end PosSemidef
 
 @[simp]
-theorem posSemidef_submatrix_equiv {M : Matrix n n R} (e : m ≃ n) :
+theorem posSemidef_submatrix_equiv [StarRing R] {M : Matrix n n R} (e : m ≃ n) :
     (M.submatrix e e).PosSemidef ↔ M.PosSemidef :=
   ⟨fun h => by simpa using h.submatrix e.symm, fun h => h.submatrix _⟩
 
-theorem posSemidef_sum {ι : Type*} [IsOrderedAddMonoid R]
+theorem posSemidef_sum {ι : Type*} [StarRing R] [IsOrderedAddMonoid R]
     {x : ι → Matrix n n R} (s : Finset ι) (h : ∀ i ∈ s, PosSemidef (x i)) :
     PosSemidef (∑ i ∈ s, x i) := by
   refine ⟨isSelfAdjoint_sum s fun _ hi => h _ hi |>.1, fun y => ?_⟩
@@ -183,15 +184,13 @@ def PosDef (M : Matrix n n R) :=
 
 namespace PosDef
 
-omit [StarRing R] in
 theorem isHermitian {M : Matrix n n R} (hM : M.PosDef) : M.IsHermitian :=
   hM.1
 
-omit [StarRing R] in
 theorem posSemidef {M : Matrix n n R} (hM : M.PosDef) : M.PosSemidef :=
   ⟨hM.1, fun x ↦ by obtain rfl | hx := eq_or_ne x 0 <;> simp [le_of_lt, hM.2, *]⟩
 
-theorem submatrix {M : Matrix n n R} (hM : M.PosDef) {e : m → n}
+theorem submatrix [StarRing R] {M : Matrix n n R} (hM : M.PosDef) {e : m → n}
     (he : Function.Injective e) : (M.submatrix e e).PosDef := by
   refine ⟨hM.1.submatrix _, fun x hx ↦ ?_⟩
   simpa [Finsupp.sum_mapDomain_index, add_mul, mul_add] using
@@ -208,7 +207,7 @@ theorem transpose {M : Matrix n n R'} (hM : M.PosDef) : Mᵀ.PosDef := by
 theorem transpose_iff {M : Matrix n n R'} : Mᵀ.PosDef ↔ M.PosDef :=
   ⟨(by simpa using ·.transpose), .transpose⟩
 
-protected theorem diagonal [StarOrderedRing R] [DecidableEq n] [NoZeroDivisors R]
+protected theorem diagonal [StarRing R] [StarOrderedRing R] [DecidableEq n] [NoZeroDivisors R]
     {d : n → R} (h : ∀ i, 0 < d i) :
     PosDef (diagonal d) where
   left := isHermitian_diagonal_of_self_adjoint _ <| funext fun i => IsSelfAdjoint.of_nonneg (h i).le
@@ -221,15 +220,18 @@ protected theorem diagonal [StarOrderedRing R] [DecidableEq n] [NoZeroDivisors R
       star_left_conjugate_pos (h i), IsRegular.of_ne_zero hxi, Finsupp.mem_support_iff.mpr hxi]
 
 @[simp]
-theorem _root_.Matrix.posDef_diagonal_iff
+theorem _root_.Matrix.posDef_diagonal_iff [StarRing R]
     [StarOrderedRing R] [DecidableEq n] [NoZeroDivisors R] [Nontrivial R] {d : n → R} :
     PosDef (diagonal d) ↔ ∀ i, 0 < d i :=
   ⟨fun h i => by simpa using h.2 (x := .single i 1), .diagonal⟩
 
-omit [StarRing R] in
 @[simp, nontriviality]
 theorem of_subsingleton (h : Subsingleton R) (M : Matrix n n R) : M.PosDef :=
   ⟨.of_subsingleton, fun _ hx ↦ (hx <| Subsingleton.elim ..).elim⟩
+
+section
+
+variable [StarRing R]
 
 protected theorem one [StarOrderedRing R] [DecidableEq n] [IsProperStar R] :
     PosDef (1 : Matrix n n R) :=
@@ -291,21 +293,23 @@ theorem _root_.Matrix.posDef_sum {ι : Type*} [IsOrderedAddMonoid R] {A : ι →
       · exact PosDef.add (hA _ <| Finset.mem_insert_self i hi) <|
           H (not_not.mp h) fun _ _hi => hA _ (Finset.mem_insert_of_mem _hi)
 
-omit [StarRing R] in
+end
+
 protected theorem smul {α : Type*} [CommSemiring α] [PartialOrder α] [Star α] [StarRing α]
     [StarOrderedRing α] [Algebra α R] [StarModule α R] [PosSMulStrictMono α R]
     {x : Matrix n n R} (hx : x.PosDef) {a : α} (ha : 0 < a) : (a • x).PosDef := by
   refine ⟨IsSelfAdjoint.smul (IsSelfAdjoint.of_nonneg ha.le) hx.1, fun y hy => ?_⟩
   simpa [← Finsupp.smul_sum] using smul_pos ha (hx.2 hy)
 
-omit [StarRing R] in
 theorem conjTranspose {M : Matrix n n R} (hM : M.PosDef) : Mᴴ.PosDef := hM.1.symm ▸ hM
 
 @[simp]
-theorem _root_.Matrix.posDef_conjTranspose_iff {M : Matrix n n R} : Mᴴ.PosDef ↔ M.PosDef :=
+theorem _root_.Matrix.posDef_conjTranspose_iff [StarRing R] {M : Matrix n n R} :
+    Mᴴ.PosDef ↔ M.PosDef :=
   ⟨(by simpa using ·.conjTranspose), .conjTranspose⟩
 
-lemma diag_pos [Nontrivial R] {A : Matrix n n R} (hA : A.PosDef) {i : n} : 0 < A i i := by
+lemma diag_pos [StarRing R] [Nontrivial R] {A : Matrix n n R} (hA : A.PosDef) {i : n} :
+    0 < A i i := by
   simpa [trace] using hA.2 (x := Finsupp.single i 1)
 
 end PosDef
@@ -314,7 +318,7 @@ end PosDef
 ## Finite positive semidefinite matrices
 -/
 
-variable [Fintype n] [Fintype m]
+variable [StarRing R] [Fintype n] [Fintype m]
 
 /-- A finite matrix `M : Matrix n n R` is positive semidefinite iff it is
 Hermitian and `xᴴ * M * x` is nonnegative for all `x`. -/

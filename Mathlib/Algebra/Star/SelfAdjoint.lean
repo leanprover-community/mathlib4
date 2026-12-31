@@ -270,9 +270,8 @@ end Semiring
 
 section CommSemigroup
 
-variable [CommSemigroup R] [Star R] [InvolutiveStar R] [StarMul R]
+variable [CommSemigroup R] [Star R] [StarMul R]
 
-omit [InvolutiveStar R] in
 theorem mul {x y : R} (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) : IsSelfAdjoint (x * y) := by
   simp only [isSelfAdjoint_iff, star_mul', hx.star_eq, hy.star_eq]
 

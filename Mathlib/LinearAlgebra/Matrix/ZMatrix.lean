@@ -93,12 +93,11 @@ end
 
 open Module.End
 
-variable [DecidableEq ι] [Star R] [StarRing R] [TrivialStar R] (d : ι → R)
+variable [DecidableEq ι] [Star R] [TrivialStar R] (d : ι → R)
   (hA : (diagonal d * A).PosDef) (hD : ∀ i, 0 < d i)
 
 include hA hD
 
-omit [StarRing R] in
 public lemma diag_pos_of_mul_diagonal_posDef (i : ι) :
     0 < A i i := by
   rw [← mul_pos_iff_of_pos_left (hD i)]
@@ -111,7 +110,7 @@ It is important because it applies to Cartan matrices, and shows that all (real)
 be strictly less than 4 (a fact which is necessary in the proof of
 `RootPairing.GeckConstruction.instIsIrreducible`).
 -/
-public lemma lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen
+public lemma lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen [StarRing R]
     (μ ρ : R) (hμ : ∀ i j, A i j ≤ if i = j then μ else 0) (hρ : HasEigenvalue A.mulVecLin ρ) :
     ρ < 2 * μ := by
   by_contra! contra

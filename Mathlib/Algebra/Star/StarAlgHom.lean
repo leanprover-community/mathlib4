@@ -221,7 +221,7 @@ section Zero
 
 -- the `zero` requires extra type class assumptions because we need `star_zero`
 variable {R A B : Type*} [Monoid R]
-variable [NonUnitalNonAssocSemiring A] [DistribMulAction R A] [Star A] [StarAddMonoid A]
+variable [NonUnitalNonAssocSemiring A] [DistribMulAction R A] [Star A]
 variable [NonUnitalNonAssocSemiring B] [DistribMulAction R B] [Star B] [StarAddMonoid B]
 
 instance : Zero (A →⋆ₙₐ[R] B) :=
@@ -230,18 +230,17 @@ instance : Zero (A →⋆ₙₐ[R] B) :=
 instance : Inhabited (A →⋆ₙₐ[R] B) :=
   ⟨0⟩
 
+variable [StarAddMonoid A] in
 instance : MonoidWithZero (A →⋆ₙₐ[R] A) :=
   { (inferInstance : Monoid (A →⋆ₙₐ[R] A)),
     (inferInstance : Zero (A →⋆ₙₐ[R] A)) with
     zero_mul := fun _ => ext fun _ => rfl
     mul_zero := fun f => ext fun _ => map_zero f }
 
-omit [StarAddMonoid A] in
 @[simp]
 theorem coe_zero : ((0 : A →⋆ₙₐ[R] B) : A → B) = 0 :=
   rfl
 
-omit [StarAddMonoid A] in
 theorem zero_apply (a : A) : (0 : A →⋆ₙₐ[R] B) a = 0 :=
   rfl
 

@@ -54,7 +54,7 @@ instance instSetLike {R : Type v} [NonUnitalNonAssocSemiring R] [Star R] :
 
 initialize_simps_projections NonUnitalStarSubsemiring (carrier → coe, as_prefix coe)
 
-variable {R : Type v} [NonUnitalNonAssocSemiring R] [Star R] [StarRing R]
+variable {R : Type v} [NonUnitalNonAssocSemiring R] [Star R]
 
 /-- The actual `NonUnitalStarSubsemiring` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass` and `StarMemClass`. -/
@@ -89,7 +89,6 @@ instance instNonUnitalSubsemiringClass :
 instance instStarMemClass : StarMemClass (NonUnitalStarSubsemiring R) R where
   star_mem {s} := s.star_mem'
 
-omit [StarRing R] in
 theorem mem_carrier {s : NonUnitalStarSubsemiring R} {x : R} : x ∈ s.carrier ↔ x ∈ s :=
   Iff.rfl
 
@@ -103,13 +102,11 @@ protected def copy (S : NonUnitalStarSubsemiring R) (s : Set R) (hs : s = ↑S) 
       rw [hs] at hx ⊢
       exact S.star_mem' hx }
 
-omit [StarRing R] in
 @[simp, norm_cast]
 theorem coe_copy (S : NonUnitalStarSubsemiring R) (s : Set R) (hs : s = ↑S) :
     (S.copy s hs : Set R) = s :=
   rfl
 
-omit [StarRing R] in
 theorem copy_eq (S : NonUnitalStarSubsemiring R) (s : Set R) (hs : s = ↑S) : S.copy s hs = S :=
   SetLike.coe_injective hs
 

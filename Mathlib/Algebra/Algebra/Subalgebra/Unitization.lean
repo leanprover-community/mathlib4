@@ -200,11 +200,9 @@ end NonUnitalSubring
 namespace Unitization
 
 variable {R A C : Type*} [CommSemiring R] [NonUnitalSemiring A] [Star R] [StarRing R] [Star A]
-  [StarRing A]
-variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] [StarModule R A]
+variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
 variable [Semiring C] [Star C] [StarRing C] [Algebra R C] [StarModule R C]
 
-omit [StarRing A] [StarModule R A] in
 theorem starLift_range_le
     {f : A →⋆ₙₐ[R] C} {S : StarSubalgebra R C} :
     (starLift f).range ≤ S ↔ NonUnitalStarAlgHom.range f ≤ S.toNonUnitalStarSubalgebra := by
@@ -215,7 +213,6 @@ theorem starLift_range_le
     induction x with
     | _ r a => simpa using! add_mem (algebraMap_mem S r) (h ⟨a, rfl⟩)
 
-omit [StarRing A] [StarModule R A] in
 theorem starLift_range (f : A →⋆ₙₐ[R] C) :
     (starLift f).range = StarAlgebra.adjoin R (NonUnitalStarAlgHom.range f : Set C) :=
   eq_of_forall_ge_iff fun c ↦ by

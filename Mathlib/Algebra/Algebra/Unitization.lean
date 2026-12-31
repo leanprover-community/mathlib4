@@ -802,11 +802,9 @@ end AlgHom
 section StarAlgHom
 
 variable {R A C : Type*} [CommSemiring R] [Star R] [StarRing R] [NonUnitalSemiring A] [Star A]
-  [StarRing A]
 variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
-variable [Semiring C] [Algebra R C] [Star C] [StarRing C]
+variable [Semiring C] [Algebra R C] [Star C]
 
-omit [StarRing A] [StarRing C] in
 /-- See {library_note}`partially-applied ext lemmas` -/
 @[ext]
 theorem starAlgHom_ext {φ ψ : Unitization R A →⋆ₐ[R] C}
@@ -815,7 +813,7 @@ theorem starAlgHom_ext {φ ψ : Unitization R A →⋆ₐ[R] C}
     φ = ψ :=
   Unitization.algHom_ext'' <| DFunLike.congr_fun h
 
-variable [StarModule R C]
+variable [StarRing C] [StarModule R C]
 
 /-- Non-unital star algebra homomorphisms from `A` into a unital star `R`-algebra `C` lift uniquely
 to `Unitization R A →⋆ₐ[R] C`. This is the universal property of the unitization. -/
@@ -829,19 +827,16 @@ def starLift : (A →⋆ₙₐ[R] C) ≃ (Unitization R A →⋆ₐ[R] C) :=
   left_inv _ := by ext; simp,
   right_inv _ := by ext; simp }
 
-omit [StarRing A] in
 @[simp]
 theorem toAlgHom_starLift (φ : A →⋆ₙₐ[R] C) :
     (starLift φ).toAlgHom = lift φ.toNonUnitalAlgHom :=
   rfl
 
-omit [StarRing A] in
 @[deprecated toAlgHom_starLift +typeChanged (since := "2026-11-15")]
 theorem starLift_apply (φ : A →⋆ₙₐ[R] C) :
     starLift φ = { toAlgHom := lift φ.toNonUnitalAlgHom, map_star' := (starLift φ).map_star' } :=
   rfl
 
-omit [StarRing A] in
 @[simp] theorem starLift_symm_apply_apply (φ : Unitization R A →⋆ₐ[R] C) (a : A) :
     Unitization.starLift.symm φ a = φ a :=
   rfl
@@ -851,8 +846,7 @@ end StarAlgHom
 section StarMap
 
 variable {R A B C : Type*} [CommSemiring R] [Star R] [StarRing R]
-variable [NonUnitalSemiring A] [Star A] [StarRing A] [Module R A] [SMulCommClass R A A]
-  [IsScalarTower R A A]
+variable [NonUnitalSemiring A] [Star A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
 variable [NonUnitalSemiring B] [Star B] [StarRing B] [Module R B] [SMulCommClass R B B]
   [IsScalarTower R B B]
 variable [NonUnitalSemiring C] [Star C] [StarRing C] [Module R C] [SMulCommClass R C C]
@@ -871,27 +865,22 @@ This sends `φ : A →⋆ₙₐ[R] B` to a map `Unitization R A →⋆ₐ[R] Uni
 def starMap (φ : A →⋆ₙₐ[R] B) : Unitization R A →⋆ₐ[R] Unitization R B :=
   Unitization.starLift <| (Unitization.inrNonUnitalStarAlgHom R B).comp φ
 
-omit [StarRing A] in
 @[simp high]
 lemma starMap_inr (φ : A →⋆ₙₐ[R] B) (a : A) :
     starMap φ (inr a) = inr (φ a) := by
   simp
 
-omit [StarRing A] in
 @[simp high]
 lemma starMap_inl (φ : A →⋆ₙₐ[R] B) (r : R) :
     starMap φ (inl r) = algebraMap R (Unitization R B) r := by
   simp
 
-omit [StarRing A] in
 lemma fst_starMap (φ : A →⋆ₙₐ[R] B) (x : Unitization R A) : (starMap φ x).fst = x.fst := by
   simp
 
-omit [StarRing A] in
 lemma snd_starMap (φ : A →⋆ₙₐ[R] B) (x : Unitization R A) : (starMap φ x).snd = φ x.snd := by
   simp
 
-omit [StarRing A] in
 /-- If `φ : A →⋆ₙₐ[R] B` is injective, the lift `starMap φ : Unitization R A →⋆ₐ[R] Unitization R B`
 is also injective. -/
 lemma starMap_injective {φ : A →⋆ₙₐ[R] B} (hφ : Function.Injective φ) :
@@ -901,7 +890,6 @@ lemma starMap_injective {φ : A →⋆ₙₐ[R] B} (hφ : Function.Injective φ)
   · simpa using! congr($(h).fst)
   · exact hφ <| by simpa [algebraMap_eq_inl] using! congr($(h).snd)
 
-omit [StarRing A] in
 /-- If `φ : A →⋆ₙₐ[R] B` is surjective, the lift
 `starMap φ : Unitization R A →⋆ₐ[R] Unitization R B` is also surjective. -/
 lemma starMap_surjective {φ : A →⋆ₙₐ[R] B} (hφ : Function.Surjective φ) :
@@ -912,7 +900,6 @@ lemma starMap_surjective {φ : A →⋆ₙₐ[R] B} (hφ : Function.Surjective �
     obtain ⟨a, rfl⟩ := hφ b
     exact ⟨mk (r, a), by rfl⟩
 
-omit [StarRing A] in
 /-- `starMap` is functorial: `starMap (ψ.comp φ) = (starMap ψ).comp (starMap φ)`. -/
 lemma starMap_comp {φ : A →⋆ₙₐ[R] B} {ψ : B →⋆ₙₐ[R] C} :
     starMap (ψ.comp φ) = (starMap ψ).comp (starMap φ) := by
@@ -944,31 +931,31 @@ end IsSelfAdjointInl
 
 section StarNormal
 
-variable {R A : Type*} [Semiring R]
-variable [Star R] [StarAddMonoid R] [Star A] {a : A}
+variable {R A : Type*}
+variable [Star R] [Star A] {a : A}
 
 @[simp]
-lemma isSelfAdjoint_inr : IsSelfAdjoint (a : Unitization R A) ↔ IsSelfAdjoint a := by
+lemma isSelfAdjoint_inr [Semiring R] [StarAddMonoid R] :
+    IsSelfAdjoint (a : Unitization R A) ↔ IsSelfAdjoint a := by
   simp only [isSelfAdjoint_iff, ← inr_star, inr_injective.eq_iff]
 
 alias ⟨_root_.IsSelfAdjoint.of_inr, _⟩ := isSelfAdjoint_inr
 
 variable (R) in
-lemma _root_.IsSelfAdjoint.inr (ha : IsSelfAdjoint a) : IsSelfAdjoint (a : Unitization R A) :=
+lemma _root_.IsSelfAdjoint.inr [Semiring R] [StarAddMonoid R] (ha : IsSelfAdjoint a) :
+    IsSelfAdjoint (a : Unitization R A) :=
   isSelfAdjoint_inr.mpr ha
 
-omit [Semiring R] [StarAddMonoid R] in
 lemma isSelfAdjoint_iff_fst_snd {x : Unitization R A} :
     IsSelfAdjoint x ↔ IsSelfAdjoint x.fst ∧ IsSelfAdjoint x.snd :=
   Unitization.ext_iff
 
-omit [Semiring R] [StarAddMonoid R] in
 @[simp]
 lemma isSelfAdjoint_iff_snd [TrivialStar R] {x : Unitization R A} :
     IsSelfAdjoint x ↔ IsSelfAdjoint x.snd := by
   rw [isSelfAdjoint_iff_fst_snd, and_iff_right (.all _)]
 
-variable [AddCommMonoid A] [Mul A] [SMulWithZero R A]
+variable [Semiring R] [StarAddMonoid R] [AddCommMonoid A] [Mul A] [SMulWithZero R A]
 
 @[simp]
 lemma isStarNormal_inr : IsStarNormal (a : Unitization R A) ↔ IsStarNormal a := by

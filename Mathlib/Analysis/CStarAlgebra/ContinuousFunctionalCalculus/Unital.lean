@@ -203,23 +203,23 @@ class ContinuousMap.UniqueHom (R A : Type*) [CommSemiring R] [Star R] [MetricSpa
     (h : φ (.restrict s <| .id R) = ψ (.restrict s <| .id R)) :
     φ = ψ
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [MetricSpace R]
 variable [IsTopologicalSemiring R] [ContinuousStar R] [TopologicalSpace A] [Ring A] [Star A]
-  [StarRing A]
-variable [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+variable [Algebra R A]
 
-include instCFC in
-lemma ContinuousFunctionalCalculus.isCompact_spectrum (a : A) :
+lemma ContinuousFunctionalCalculus.isCompact_spectrum [StarRing R] [StarRing A]
+    [ContinuousFunctionalCalculus R A p] (a : A) :
     IsCompact (spectrum R a) :=
   isCompact_iff_compactSpace.mpr inferInstance
 
-omit [StarRing R] [StarRing A] in
 lemma StarAlgHom.ext_continuousMap [UniqueHom R A]
     (a : A) [CompactSpace (spectrum R a)] (φ ψ : C(spectrum R a, R) →⋆ₐ[R] A)
     (hφ : Continuous φ) (hψ : Continuous ψ)
     (h : φ (.restrict (spectrum R a) <| .id R) = ψ (.restrict (spectrum R a) <| .id R)) :
     φ = ψ :=
   UniqueHom.eq_of_continuous_of_map_id (spectrum R a) φ ψ hφ hψ h
+
+variable [StarRing R] [StarRing A] [instCFC : ContinuousFunctionalCalculus R A p]
 
 section cfcHom
 

@@ -389,13 +389,13 @@ instance instStarModule [Star R] [StarRing R] {M : Type*} [SMulZeroClass M R]
     StarModule M C(X, R)₀ where
   star_smul r f := ext fun x ↦ star_smul r (f x)
 
-omit [IsTopologicalSemiring R] in
-@[simp] lemma coe_star [Star R] [StarRing R] [ContinuousStar R] (f : C(X, R)₀) :
+@[simp] lemma coe_star {R : Type*} [TopologicalSpace R] [CommSemiring R] [Star R] [StarRing R]
+    [ContinuousStar R] (f : C(X, R)₀) :
     ⇑(star f) = star ⇑f := rfl
 
-omit [IsTopologicalSemiring R] in
 @[simp]
-lemma ofZeroHom_star [DiscreteTopology X] [Star R] [StarRing R] [ContinuousStar R]
+lemma ofZeroHom_star {R : Type*} [TopologicalSpace R] [CommSemiring R]
+    [DiscreteTopology X] [Star R] [StarRing R] [ContinuousStar R]
     (f : ZeroHom X R) : ofZeroHom (star f) = star (ofZeroHom f) :=
   rfl
 

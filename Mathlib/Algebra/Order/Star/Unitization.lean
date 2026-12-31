@@ -44,9 +44,8 @@ open AddSubmonoid Unitization
 
 variable {R A : Type*} [CommRing R] [Star R] [StarRing R] [PartialOrder R] [StarOrderedRing R]
   [IsProperStar R] [NonUnitalRing A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
-  [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+  [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
 
-omit [StarModule R A] in
 lemma of_mem_starOrder {x : Unitization R A} (hx : x ∈ starOrder (Unitization R A)) :
     0 ≤ x.fst ∧ (x.fst = 0 → 0 ≤ x.snd) := by
   induction hx using closure_induction with
@@ -59,7 +58,6 @@ lemma of_mem_starOrder {x : Unitization R A} (hx : x ∈ starOrder (Unitization 
     rw [fst_add, add_eq_zero_iff_of_nonneg_left hx.1 hy.1] at h
     simpa using add_nonneg (hx.2 h.1) (hy.2 h.2)
 
-omit [StarModule R A] in
 lemma isPointed_starOrder : (starOrder (Unitization R A)).IsPointed := by
   intro x hx hx'
   obtain ⟨h₁, h₂⟩ := of_mem_starOrder hx
@@ -72,6 +70,8 @@ instance instPartialOrder : PartialOrder (Unitization R A) :=
 
 instance instIsOrderedAddMonoid : IsOrderedAddMonoid (Unitization R A) :=
   .ofAddSubmonoid isPointed_starOrder
+
+variable [StarModule R A]
 
 instance instStarOrderedRing : StarOrderedRing (Unitization R A) :=
   .of_nonneg_iff (by simp) (by simp [mem_starOrder_iff, PartialOrder.ofAddSubmonoid_le_iff])

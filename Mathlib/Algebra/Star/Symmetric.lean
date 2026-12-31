@@ -55,18 +55,16 @@ attribute [simp] isQuasiregular_star_mul_self
 
 section NonUnitalSemiring
 
-variable {R : Type*} [NonUnitalSemiring R] [Star R] [StarRing R] [IsSymmetricStarRing R]
+variable {R : Type*} [NonUnitalSemiring R] [Star R] [IsSymmetricStarRing R]
 
 @[simp]
-theorem isQuasiregular_mul_star_self (x : R) : IsQuasiregular (x * star x) :=
+theorem isQuasiregular_mul_star_self [StarRing R] (x : R) : IsQuasiregular (x * star x) :=
   congr(IsQuasiregular ($(star_star x) * star x)).mp (isQuasiregular_star_mul_self (star x))
 
-omit [StarRing R] in
 theorem IsSelfAdjoint.isQuasiregular_mul_self {x : R} (hx : IsSelfAdjoint x) :
     IsQuasiregular (x * x) :=
   congr(IsQuasiregular ($hx.star_eq * x)).mp (isQuasiregular_star_mul_self x)
 
-omit [StarRing R] in
 theorem isQuasiregular_star_mul_self_smul_star_mul_self {S : Type*} [Monoid S] [Star S]
     [MulAction S R] [StarModule S R] [IsScalarTower S R R] [SMulCommClass S R R] (s : S) (x : R) :
     IsQuasiregular ((star s * s) • (star x * x)) := by
@@ -90,24 +88,22 @@ end NonUnitalRing
 
 section Semiring
 
-variable {R : Type*} [Semiring R] [Star R] [StarRing R] [IsSymmetricStarRing R]
+variable {R : Type*} [Semiring R] [Star R] [IsSymmetricStarRing R]
 
-omit [StarRing R] in
 @[simp]
 theorem isUnit_one_add_star_mul_self (x : R) : IsUnit (1 + star x * x) :=
   (isQuasiregular_star_mul_self x).isUnit_one_add
 
 @[simp]
-theorem isUnit_one_add_mul_star_self (x : R) : IsUnit (1 + x * star x) :=
+theorem isUnit_one_add_mul_star_self [StarRing R] (x : R) : IsUnit (1 + x * star x) :=
   (isQuasiregular_mul_star_self x).isUnit_one_add
 
-omit [StarRing R] in
 theorem IsSelfAdjoint.isUnit_one_add_mul_self {x : R} (hx : IsSelfAdjoint x) :
     IsUnit (1 + x * x) :=
   hx.isQuasiregular_mul_self.isUnit_one_add
 
 variable (R) in
-theorem IsSymmetricStarRing.isUnit_two : IsUnit (2 : R) := by
+theorem IsSymmetricStarRing.isUnit_two [StarRing R] : IsUnit (2 : R) := by
   have h := isUnit_one_add_star_mul_self (1 : R)
   rwa [star_one, one_mul, one_add_one_eq_two] at h
 
