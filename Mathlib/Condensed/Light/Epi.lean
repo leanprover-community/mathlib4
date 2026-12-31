@@ -25,7 +25,7 @@ public section
 
 universe v u w u' v'
 
-open CategoryTheory Sheaf Limits GrothendieckTopology
+open CategoryTheory Sheaf Limits
 
 namespace LightCondensed
 
@@ -122,8 +122,6 @@ end LightCondensed
 open CategoryTheory.Limits.SequentialProduct
 
 namespace LightCondensed
-
-variable (n : ℕ)
 
 attribute [local instance] functorMap_epi Abelian.hasFiniteBiproducts
 

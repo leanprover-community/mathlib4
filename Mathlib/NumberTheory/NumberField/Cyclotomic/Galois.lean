@@ -45,7 +45,7 @@ defined by `(n, χ) ↦ χ n`.
 
 namespace IsCyclotomicExtension.Rat
 
-open NumberField IsCyclotomicExtension
+open scoped NumberField
 
 variable (n : ℕ) [NeZero n] (K : Type*) [Field K] [NumberField K]
   [hK : IsCyclotomicExtension {n} ℚ K]

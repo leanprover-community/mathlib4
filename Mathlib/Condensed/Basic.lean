@@ -31,8 +31,6 @@ public section
 
 open CategoryTheory
 
-open CategoryTheory
-
 universe u v w
 
 /--

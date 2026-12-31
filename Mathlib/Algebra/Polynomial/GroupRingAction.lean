@@ -21,7 +21,7 @@ This file contains instances and definitions relating `MulSemiringAction` to `Po
 
 variable (M : Type*) [Monoid M]
 
-open Polynomial
+open scoped Polynomial
 
 namespace Polynomial
 

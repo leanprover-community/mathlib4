@@ -63,7 +63,7 @@ Use `AddCircle.exists_norm_nsmul_le` to prove:
 
 open Set Filter Function Metric MeasureTheory
 
-open scoped MeasureTheory Nat Topology Pointwise
+open scoped Nat Topology Pointwise
 
 /-- In a seminormed group `A`, given `n : ℕ` and `δ : ℝ`, `approxOrderOf A n δ` is the set of
 elements within a distance `δ` of a point of order `n`. -/

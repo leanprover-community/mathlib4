@@ -42,13 +42,13 @@ submonoid, submonoids
 
 assert_not_exists MonoidWithZero
 
-variable {M A B : Type*}
+variable {M A : Type*}
 
 section NonAssoc
 
 variable [MulOneClass M]
 
-open Function Set
+open scoped Function
 
 namespace Submonoid
 

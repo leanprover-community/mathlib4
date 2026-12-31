@@ -68,7 +68,7 @@ The kernel used is `ProbabilityTheory.condExpKernel`.
 
 open MeasureTheory MeasurableSpace
 
-open scoped MeasureTheory ENNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

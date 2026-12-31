@@ -18,12 +18,12 @@ and prove the equivalence later in `locallyConnectedSpace_iff_connected_basis`.
 
 public section
 
-open Set Topology
+open Set
+open scoped Topology
 
 universe u v
 
 variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
-  {s t : Set X}
 
 section LocallyConnectedSpace
 

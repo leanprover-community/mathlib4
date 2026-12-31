@@ -29,7 +29,7 @@ universe w v u w'
 
 namespace CategoryTheory.Functor.IsDenseSubsite
 
-open CategoryTheory Opposite
+open Opposite
 
 variable {C D : Type*} [Category* C] [Category* D]
 variable (G : C ⥤ D)

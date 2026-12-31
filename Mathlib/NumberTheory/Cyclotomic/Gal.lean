@@ -41,7 +41,7 @@ it is always a subgroup, and if the `n`th cyclotomic polynomial is irreducible, 
 
 variable {n : ℕ} [NeZero n] (K : Type*) [Field K] {L : Type*} {μ : L}
 
-open Polynomial IsCyclotomicExtension
+open Polynomial
 
 open scoped Cyclotomic
 

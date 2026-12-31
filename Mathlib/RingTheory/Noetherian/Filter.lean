@@ -32,8 +32,6 @@ public section
 
 open Filter
 
-open IsNoetherian Submodule
-
 section Semiring
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]

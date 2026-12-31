@@ -24,7 +24,7 @@ public section
 
 open scoped Topology Pointwise
 
-open MulAction Set Function
+open MulAction Set
 
 variable {G X : Type*} [TopologicalSpace G] [TopologicalSpace X]
   [Group G] [IsTopologicalGroup G] [MulAction G X]

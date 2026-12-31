@@ -16,7 +16,7 @@ We also show that products, `Pi` types and `Finsupp` types of cancellative conve
 cancellative.
 -/
 
-open Convexity Finsupp
+open Convexity
 
 public noncomputable section
 

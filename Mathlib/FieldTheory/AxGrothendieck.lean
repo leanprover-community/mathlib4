@@ -85,7 +85,7 @@ end
 
 namespace FirstOrder
 
-open MvPolynomial FreeCommRing Language FirstOrder.Field FirstOrder.Ring BoundedFormula
+open MvPolynomial Language FirstOrder.Field FirstOrder.Ring BoundedFormula
 
 variable {ι α : Type*} [Finite α] {K : Type*} [Field K] [CompatibleRing K]
 
@@ -187,7 +187,7 @@ theorem ACF_models_genericPolyMapSurjOnOfInjOn_of_prime_or_zero
 
 end FirstOrder
 
-open FirstOrder Language Field Ring MvPolynomial
+open FirstOrder Field Ring MvPolynomial
 
 variable {K ι : Type*} [Field K] [IsAlgClosed K] [Finite ι]
 

@@ -50,8 +50,6 @@ group action
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
-
 variable {M N G H α β γ δ : Type*}
 
 -- `instSMulOfMul` carries priority 1100 in core, and `to_additive` copies that priority
@@ -409,7 +407,7 @@ lemma Commute.smul_left [Mul α] [SMulCommClass M α α] [IsScalarTower M α α]
 end
 
 section
-variable [Monoid M] [MulAction M α] {a : M}
+variable [Monoid M] [MulAction M α]
 
 @[to_additive]
 lemma smul_smul (a₁ a₂ : M) (b : α) : a₁ • a₂ • b = (a₁ * a₂) • b := (mul_smul _ _ _).symm

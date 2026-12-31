@@ -64,7 +64,7 @@ universe u
 open Function Set Submodule Finsupp
 
 variable {ι : Type*} {ι' : Type*} {R : Type*}
-variable {M : Type*} {M' M'' : Type*}
+variable {M : Type*} {M' : Type*}
 
 namespace Module
 
@@ -209,8 +209,6 @@ end Reindex
 end Basis
 
 section Fintype
-
-open Fintype
 
 /-- A module over `R` with a finite basis is linearly equivalent to functions from its basis to `R`.
 -/

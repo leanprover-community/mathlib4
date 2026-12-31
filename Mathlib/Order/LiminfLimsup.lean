@@ -911,8 +911,6 @@ end Order
 
 section MinMax
 
-open Filter
-
 @[to_dual]
 theorem limsup_max [ConditionallyCompleteLinearOrder β] {f : Filter α} {u v : α → β}
     (h₁ : f.IsCoboundedUnder (· ≤ ·) u := by isBoundedDefault)

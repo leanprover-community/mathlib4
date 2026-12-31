@@ -43,7 +43,7 @@ real plane has only finitely many limit cycles).
 public section
 
 open Set Function Filter Asymptotics Metric Complex Bornology
-open scoped Topology Filter Real
+open scoped Topology Real
 
 local notation "expR" => Real.exp
 

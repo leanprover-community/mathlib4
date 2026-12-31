@@ -91,7 +91,7 @@ weak convergence of measures, finite measure
 
 noncomputable section
 
-open BoundedContinuousFunction Filter MeasureTheory Set Topology
+open BoundedContinuousFunction Filter Set Topology
 open scoped ENNReal NNReal Function
 
 namespace MeasureTheory

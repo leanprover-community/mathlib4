@@ -26,7 +26,7 @@ integral curve, vector field
 
 public section
 
-open Function Set
+open Function
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

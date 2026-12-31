@@ -56,9 +56,7 @@ product measure, Tonelli's theorem, Fubini-Tonelli theorem
 
 noncomputable section
 
-open ENNReal MeasureTheory Set Function Real ENNReal MeasurableSpace MeasureTheory.Measure
-
-open TopologicalSpace hiding generateFrom
+open MeasureTheory Set Function ENNReal MeasurableSpace MeasureTheory.Measure
 
 open Filter hiding prod_eq map
 
@@ -979,8 +977,6 @@ protected theorem prodMap {ω : Type*} {mω : MeasurableSpace ω} {υ : Measure 
 end QuasiMeasurePreserving
 
 end MeasureTheory
-
-open MeasureTheory.Measure
 
 section
 

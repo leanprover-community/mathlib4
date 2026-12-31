@@ -94,8 +94,6 @@ open MvPolynomial
 
 open Finset (range)
 
-open Finsupp (single)
-
 -- This lemma reduces a bundled morphism to a "mere" function,
 -- and consequently the simplifier cannot use a lot of powerful simp-lemmas.
 -- We disable this locally, and probably it should be disabled globally in mathlib.
@@ -383,8 +381,6 @@ theorem constantCoeff_wittStructureInt (Φ : MvPolynomial idx ℤ) (h : constant
   apply inj
   rw [← constantCoeff_map, map_wittStructureInt, constantCoeff_wittStructureRat, map_zero]
   rw [constantCoeff_map, h, map_zero]
-
-variable (R)
 
 -- we could relax the fintype on `idx`, but then we need to cast from finset to set.
 -- for our applications `idx` is always finite.

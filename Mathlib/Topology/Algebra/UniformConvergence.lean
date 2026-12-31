@@ -42,11 +42,11 @@ public section
 
 open Filter
 
-open scoped Topology Pointwise UniformConvergence Uniformity
+open scoped Topology UniformConvergence
 
 section AlgebraicInstances
 
-variable {α β R : Type*} {𝔖 : Set <| Set α} {x : α}
+variable {α β R : Type*} {𝔖 : Set <| Set α}
 
 @[to_additive] instance [One β] : One (α →ᵤ β) := inferInstanceAs <| One (α → β)
 

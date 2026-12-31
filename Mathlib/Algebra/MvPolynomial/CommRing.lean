@@ -37,7 +37,7 @@ As in other polynomial files, we typically use the notation:
 
 noncomputable section
 
-open Function Finsupp AddMonoidAlgebra
+open AddMonoidAlgebra
 
 universe u v
 
@@ -45,7 +45,7 @@ variable {R : Type u} {S : Type v}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' : R} {n m : σ}
+variable {σ : Type*} {a a' : R}
 
 section CommRing
 

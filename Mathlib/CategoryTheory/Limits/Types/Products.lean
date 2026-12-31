@@ -20,8 +20,6 @@ and the terminal object.
 
 universe v u
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits.Types
 
 example : HasProducts.{v} (Type v) := inferInstance

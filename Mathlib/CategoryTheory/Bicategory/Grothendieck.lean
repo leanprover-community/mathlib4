@@ -69,7 +69,7 @@ namespace CategoryTheory.Pseudofunctor
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory.Functor Category Opposite Discrete Bicategory StrongTrans
+open CategoryTheory.Functor Category Opposite Bicategory StrongTrans
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
 
@@ -153,8 +153,6 @@ instance category : Category (∫ F) where
     · simp
     · simp [mapComp_assoc_right_hom_app_assoc, Strict.associator_eqToIso]
 
-variable (F)
-
 /-- The projection `∫ F ⥤ 𝒮` given by projecting both objects and homs to the first factor. -/
 @[simps]
 def forget (F : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}) : ∫ F ⥤ 𝒮 where
@@ -166,7 +164,7 @@ section
 attribute [local simp]
   Strict.leftUnitor_eqToIso Strict.rightUnitor_eqToIso Strict.associator_eqToIso
 
-variable {F} {G : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}}
+variable {G : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}}
   {H : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}}
 
 /-- The Grothendieck construction is functorial: a strong natural transformation `α : F ⟶ G`
@@ -311,8 +309,6 @@ instance category : Category (∫ᶜ F) where
     · simp
     · simp [← NatTrans.naturality_assoc, F.mapComp_assoc_right_inv_app, Strict.associator_eqToIso]
 
-variable (F)
-
 /-- The projection `∫ᶜ F ⥤ 𝒮` given by projecting both objects and homs to the first factor. -/
 @[simps]
 def forget (F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}) : ∫ᶜ F ⥤ 𝒮 where
@@ -324,7 +320,7 @@ section
 attribute [local simp]
   Strict.leftUnitor_eqToIso Strict.rightUnitor_eqToIso Strict.associator_eqToIso
 
-variable {F} {G : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
+variable {G : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
   {H : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
 
 /-- The CoGrothendieck construction is functorial: a strong natural transformation `α : F ⟶ G`

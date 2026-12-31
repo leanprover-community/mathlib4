@@ -78,9 +78,9 @@ make no sense. However, the measure is not globally zero if the space is big eno
 
 @[expose] public section
 
-open MeasureTheory Metric Set Filter TopologicalSpace MeasureTheory.Measure
+open MeasureTheory Set Filter MeasureTheory.Measure
 
-open scoped Filter ENNReal MeasureTheory NNReal Topology
+open scoped ENNReal Topology
 
 variable {X : Type*} [PseudoMetricSpace X] {m0 : MeasurableSpace X} {μ : Measure X}
   (v : VitaliFamily μ)

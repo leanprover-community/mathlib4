@@ -25,7 +25,8 @@ universe u
 
 noncomputable section
 
-open CategoryTheory Monoidal Sheaf MonoidalCategory MonoidalClosed MonoidalClosed.FunctorCategory
+open CategoryTheory Monoidal Sheaf
+open scoped MonoidalClosed.FunctorCategory
 
 namespace LightCondensed
 

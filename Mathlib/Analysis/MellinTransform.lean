@@ -26,7 +26,7 @@ differentiable in a suitable vertical strip.
 
 @[expose] public section
 
-open MeasureTheory Set Filter Asymptotics TopologicalSpace
+open MeasureTheory Set Filter Asymptotics
 
 open Real
 

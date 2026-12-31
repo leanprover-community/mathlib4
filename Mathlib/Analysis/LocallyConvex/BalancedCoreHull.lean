@@ -48,11 +48,12 @@ balanced
 
 @[expose] public section
 
-open Set Pointwise Filter
+open Set Filter
+open scoped Pointwise
 
 open scoped Topology
 
-variable {𝕜 E ι : Type*}
+variable {𝕜 E : Type*}
 
 section balancedHull
 

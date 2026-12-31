@@ -39,7 +39,8 @@ noncomputable section
 
 universe u v
 
-open CategoryTheory LinearMap CategoryTheory.MonoidalCategory Representation Module
+open CategoryTheory LinearMap Representation Module
+open scoped CategoryTheory.MonoidalCategory
 
 variable {k : Type u} [Field k]
 

@@ -351,7 +351,7 @@ end Simplex
 
 namespace Triangle
 
-open EuclideanGeometry Finset Simplex AffineSubspace Module
+open EuclideanGeometry Finset Simplex AffineSubspace
 
 variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
@@ -550,7 +550,7 @@ end Affine
 
 namespace EuclideanGeometry
 
-open Affine AffineSubspace Module
+open Affine AffineSubspace
 
 variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]

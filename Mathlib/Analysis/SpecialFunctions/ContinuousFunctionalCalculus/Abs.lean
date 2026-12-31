@@ -27,7 +27,6 @@ and provides basic API.
 variable {𝕜 A : Type*}
 
 open scoped NNReal
-open CFC
 
 namespace CFC
 
@@ -209,7 +208,7 @@ variable {p : A → Prop} [RCLike 𝕜]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
   [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
 
-open ComplexOrder
+open scoped ComplexOrder
 
 lemma _root_.cfcₙ_norm_sq_nonneg (f : 𝕜 → 𝕜) (a : A) : 0 ≤ cfcₙ (fun z ↦ star (f z) * (f z)) a :=
   cfcₙ_nonneg fun _ _ ↦ star_mul_self_nonneg _
@@ -353,8 +352,6 @@ variable [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
   [NormedSpace ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [PartialOrder A] [StarOrderedRing A]
-
-open CFC
 
 @[simp, grind =]
 lemma abs_eq_zero_iff {a : A} : abs a = 0 ↔ a = 0 := by

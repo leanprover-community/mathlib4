@@ -32,8 +32,7 @@ lying between the indicator functions of two nested intervals.
 
 noncomputable section
 
-open Set Metric TopologicalSpace Function MeasureTheory Module
-  ContinuousLinearMap Filter MeasureTheory.Measure Bornology
+open Set Metric Function MeasureTheory Module ContinuousLinearMap MeasureTheory.Measure Bornology
 
 open scoped Pointwise Topology NNReal Convolution ContDiff
 

@@ -16,7 +16,7 @@ closed balls in a seminormed group.
 
 public section
 
-open Metric Set Topology
+open Metric Topology
 
 variable {E : Type*} [i : SeminormedAddCommGroup E] {r : ℝ}
 

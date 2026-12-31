@@ -54,14 +54,14 @@ universe w w' v u
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite Category Limits Sieve
 
 namespace Presieve
 
 variable {C : Type u} [Category.{v} C]
 variable {P : Cᵒᵖ ⥤ Type w}
 variable {X : C}
-variable (J J₂ : GrothendieckTopology C)
+variable (J : GrothendieckTopology C)
 
 /-- A presheaf is separated for a topology if it is separated for every sieve in the topology. -/
 def IsSeparated (P : Cᵒᵖ ⥤ Type w) : Prop :=

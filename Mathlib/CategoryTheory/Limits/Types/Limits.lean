@@ -169,8 +169,6 @@ we leave them in the main `CategoryTheory.Limits.Types` namespace.
 -/
 section UnivLE
 
-open UnivLE
-
 instance hasLimit [Small.{u} J] (F : J ⥤ Type u) : HasLimit F :=
   (hasLimit_iff_small_sections F).mpr inferInstance
 

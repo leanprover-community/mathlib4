@@ -224,7 +224,7 @@ end TopologicalSpace
 
 section Lattice
 
-variable {X : Type*} {t t₁ t₂ : TopologicalSpace X} {s : Set X}
+variable {X : Type*} {t₁ t₂ : TopologicalSpace X} {s : Set X}
 
 theorem IsOpen.mono (hs : IsOpen[t₂] s) (h : t₁ ≤ t₂) : IsOpen[t₁] s := h s hs
 
@@ -760,8 +760,6 @@ theorem TopologicalSpace.nontrivial_iff_exists_not_inseparable {t : TopologicalS
 
 alias ⟨NontrivialTopology.exists_not_inseparable, NontrivialTopology.of_exists_not_inseparable⟩ :=
   TopologicalSpace.nontrivial_iff_exists_not_inseparable
-
-open TopologicalSpace
 
 variable {Z : Type*} {f : X → Y} {ι : Sort*}
 

@@ -23,8 +23,6 @@ universe u
 
 open CategoryTheory
 
-open TopCat
-
 namespace TopCat
 
 theorem epi_iff_surjective {X Y : TopCat.{u}} (f : X ⟶ Y) : Epi f ↔ Function.Surjective f := by

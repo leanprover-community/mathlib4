@@ -59,7 +59,7 @@ noncomputable section
 
 open TopologicalSpace CategoryTheory Opposite Topology
 
-open CategoryTheory.Limits AlgebraicGeometry.PresheafedSpace
+open CategoryTheory.Limits
 
 open AlgebraicGeometry.PresheafedSpace.IsOpenImmersion
 

@@ -23,8 +23,6 @@ When the category `C` is idempotent complete, it is shown that
 
 namespace CategoryTheory
 
-open Category
-
 variable {C : Type*} [Category* C] [Preadditive C] {ι : Type*} {c : ComplexShape ι}
 
 namespace Idempotents

@@ -65,8 +65,6 @@ universe u v w
 
 noncomputable section PolynomialLaw
 
-open scoped TensorProduct
-
 open LinearMap TensorProduct AlgHom RingCon
 
 /--
@@ -290,8 +288,6 @@ end Composition
 
 section Universe
 
-open scoped TensorProduct
-
 open MvPolynomial
 
 variable (R : Type u) [CommSemiring R]
@@ -301,8 +297,6 @@ variable (R : Type u) [CommSemiring R]
   (f : M →ₚₗ[R] N)
 
 section Lift
-
-open LinearMap
 
 -- The universe of `PolynomialLaw.lifts` is computed by the compiler
 /-- The type of lifts of  `S ⊗[R] M` to a polynomial ring. -/
@@ -347,7 +341,6 @@ variable
     {A : Type u} [CommSemiring A] [Algebra R A] {φ : A →ₐ[R] S} (p : A ⊗[R] M)
     {T : Type w} [CommSemiring T] [Algebra R T]
     {B : Type u} [CommSemiring B] [Algebra R B] {ψ : B →ₐ[R] T} (q : B ⊗[R] M)
-    (g : A →ₐ[R] B) (h : S →ₐ[R] T)
 
 /-- Compare the values of `PolynomialLaw.toFun'` in a square diagram -/
 theorem toFun'_eq_of_diagram
@@ -535,7 +528,7 @@ variable
   {R : Type u} [CommSemiring R]
   {M : Type*} [AddCommMonoid M] [Module R M]
   {N : Type*} [AddCommMonoid N] [Module R N]
-  (r a b : R) (f g : M →ₚₗ[R] N)
+  (r : R) (f g : M →ₚₗ[R] N)
   {S : Type*} [CommSemiring S] [Algebra R S]
 
 /-- Extension of `PolynomialLaw.zero_def` -/
@@ -604,8 +597,7 @@ variable {R : Type u} [CommSemiring R]
   {M : Type*} [AddCommMonoid M] [Module R M]
   {N : Type*} [AddCommMonoid N] [Module R N]
   {P : Type*} [AddCommMonoid P] [Module R P]
-  {Q : Type*} [AddCommMonoid Q] [Module R Q]
-  (f : M →ₚₗ[R] N) (g : N →ₚₗ[R] P) (h : P →ₚₗ[R] Q)
+  (f : M →ₚₗ[R] N) (g : N →ₚₗ[R] P)
 
 /-- Extension of `MvPolynomial.comp_toFun'` -/
 @[simp]

@@ -70,8 +70,6 @@ Fraïssé limit - the countable ultrahomogeneous structure with that age.
 
 universe u v w w'
 
-open scoped FirstOrder
-
 open Set CategoryTheory
 
 namespace FirstOrder

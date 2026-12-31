@@ -169,7 +169,7 @@ end affineHomeomorph
 section LocalExtr
 
 variable {X β : Type*} [TopologicalSpace X]
-  [Semifield β] [LinearOrder β] [IsStrictOrderedRing β] {a : X}
+  [Semifield β] [LinearOrder β] [IsStrictOrderedRing β]
 
 open scoped Topology
 
@@ -225,7 +225,7 @@ end Preconnected
 
 section ContinuousSMul
 
-variable {F : Type*} [DivisionRing F] [TopologicalSpace F] [IsTopologicalRing F]
+variable {F : Type*} [DivisionRing F] [TopologicalSpace F]
     (X : Type*) [TopologicalSpace X] [MulAction F X] [ContinuousSMul F X]
 
 instance Subfield.continuousSMul (M : Subfield F) : ContinuousSMul M X :=

@@ -31,7 +31,7 @@ An oplax functor `F` between bicategories `B` and `C` consists of
 
 namespace CategoryTheory
 
-open Category Bicategory
+open Category
 
 open Bicategory
 

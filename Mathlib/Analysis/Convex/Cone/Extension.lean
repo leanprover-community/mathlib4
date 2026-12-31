@@ -31,7 +31,7 @@ public section
 
 open Set LinearMap
 
-variable {E F G : Type*}
+variable {E : Type*}
 
 /-!
 ## M. Riesz extension theorem

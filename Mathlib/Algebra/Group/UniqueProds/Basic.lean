@@ -60,7 +60,7 @@ The file `Algebra/MonoidAlgebra/NoZeroDivisors` contains several examples of thi
 
 assert_not_exists Cardinal Subsemiring Algebra Submodule StarModule FreeMonoid IsOrderedMonoid
 
-open Finset
+open scoped Finset
 
 /-- Let `G` be a Type with multiplication, let `A B : Finset G` be finite subsets and
 let `a0 b0 : G` be two elements.  `UniqueMul A B a0 b0` asserts `a0 * b0` can be written in at

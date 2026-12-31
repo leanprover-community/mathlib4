@@ -105,7 +105,7 @@ scoped notation "∂L" => leftDistrib
 
 end Distributive
 
-open Distributive
+open scoped Distributive
 
 lemma IsMonoidalLeftDistrib.of_isIso_coprodComparisonTensorLeft
     [i : ∀ {X Y Z : C}, IsIso (coprodComparison (tensorLeft X) Y Z)] : IsMonoidalLeftDistrib C where

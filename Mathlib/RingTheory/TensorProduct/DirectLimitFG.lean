@@ -72,7 +72,7 @@ end Semiring
 
 section TensorProducts
 
-open TensorProduct
+open scoped TensorProduct
 
 universe u v
 
@@ -229,7 +229,7 @@ end TensorProducts
 
 section Algebra
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {R S M N : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
   [AddCommMonoid M] [Module R M]

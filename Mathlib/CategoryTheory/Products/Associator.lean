@@ -17,8 +17,6 @@ The associator functor `((C × D) × E) ⥤ (C × (D × E))` and its inverse for
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-open CategoryTheory
-
 namespace CategoryTheory.prod
 
 open scoped CategoryTheory.Prod

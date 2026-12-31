@@ -47,9 +47,9 @@ random variables with this distribution.
 
 @[expose] public section
 
-open scoped MeasureTheory NNReal ENNReal
+open scoped ENNReal
 
-open TopologicalSpace MeasureTheory Measure ProbabilityTheory
+open MeasureTheory Measure ProbabilityTheory
 
 noncomputable section
 

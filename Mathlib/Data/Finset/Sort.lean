@@ -20,8 +20,6 @@ import Mathlib.Order.RelIso.Set
 
 namespace Finset
 
-open Multiset Nat
-
 variable {α β : Type*}
 
 /-! ## sort -/

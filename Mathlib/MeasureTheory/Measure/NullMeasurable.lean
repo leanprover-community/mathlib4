@@ -58,7 +58,7 @@ measurable, measure, null measurable, completion
 
 @[expose] public section
 
-open Filter Set Encodable
+open Set
 open scoped ENNReal
 
 variable {ι α β γ : Type*}

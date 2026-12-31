@@ -21,7 +21,6 @@ This module defines labelings of the edges of a graph.
 
 @[expose] public section
 
-open Finset
 open Fintype (card)
 
 namespace SimpleGraph

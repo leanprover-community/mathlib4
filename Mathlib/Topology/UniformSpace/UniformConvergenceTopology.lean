@@ -158,7 +158,7 @@ def UniformOnFun (α β : Type*) (_ : Set (Set α)) :=
 
 @[inherit_doc] scoped[UniformConvergence] notation:25 α " →ᵤ[" 𝔖 "] " β:0 => UniformOnFun α β 𝔖
 
-open UniformConvergence
+open scoped UniformConvergence
 
 variable {α β : Type*} {𝔖 : Set (Set α)}
 
@@ -197,7 +197,7 @@ def UniformOnFun.toFun (𝔖) : (α →ᵤ[𝔖] β) ≃ (α → β) :=
 -- `f x` (because of definitional equality with `α → β`).
 end TypeAlias
 
-open UniformConvergence
+open scoped UniformConvergence
 
 namespace UniformFun
 

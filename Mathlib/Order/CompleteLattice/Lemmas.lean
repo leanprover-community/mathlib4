@@ -37,15 +37,13 @@ In lemma names,
 
 public section
 
-open Function OrderDual Set
+open Set
 
 variable {α β : Type*} {ι : Sort*}
 
-open OrderDual
-
 section
 
-variable [CompleteLattice α] {f : ι → α} {a b : α}
+variable [CompleteLattice α]
 
 /-!
 ### `iSup` and `iInf` under `Bool`

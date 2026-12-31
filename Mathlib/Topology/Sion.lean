@@ -61,7 +61,7 @@ We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 * {cite "Komiya-1988"}[H. Komiya, _Elementary proof for Sion's minimax theorem_]
 -/
 
-open Set Filter
+open Set
 
 namespace Sion
 
@@ -482,7 +482,7 @@ end CompleteLinearOrder
 
 section DedekindMacNeille
 
-variable {E F Z γ : Type*} [LinearOrder Z]
+variable {E F Z : Type*} [LinearOrder Z]
 
 variable {X : Set E} {Y : Set F} {f : E → F → Z}
 variable [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]

@@ -39,7 +39,7 @@ variable
   [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-open SchwartzMap MeasureTheory FourierTransform
+open SchwartzMap FourierTransform
 
 open scoped ComplexInnerProductSpace
 
@@ -148,7 +148,7 @@ section L1Space
 
 namespace MeasureTheory.Lp
 
-open SchwartzMap MeasureTheory FourierTransform
+open SchwartzMap FourierTransform
 
 open scoped ZeroAtInfty
 

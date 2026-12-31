@@ -39,7 +39,7 @@ extends the former by the dimension axiom.
 
 @[expose] public section
 
-open CategoryTheory TopPair ObjectProperty Limits
+open CategoryTheory ObjectProperty Limits
 
 universe u
 

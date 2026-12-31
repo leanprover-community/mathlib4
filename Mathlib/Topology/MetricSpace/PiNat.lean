@@ -787,7 +787,8 @@ theorem exists_nat_nat_continuous_surjective_of_completeSpace (X : Type*) [Metri
     simpa only [nonempty_coe_sort] using g_surj.nonempty
   exact ⟨g ∘ f, g_cont.comp f_cont, g_surj.comp f_surj⟩
 
-open Encodable ENNReal
+open Encodable
+open scoped ENNReal
 namespace PiCountable
 
 /-!
@@ -1114,7 +1115,7 @@ lemma TopologicalSpace.MetrizableSpace.of_countable_separating (f : ∀ i, X →
 
 end CompactSpace
 
-open TopologicalSpace Filter unitInterval
+open scoped unitInterval
 
 variable [MetricSpace X] [SeparableSpace X]
 

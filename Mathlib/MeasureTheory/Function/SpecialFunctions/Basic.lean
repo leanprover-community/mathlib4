@@ -28,7 +28,8 @@ assert_not_exists InnerProductSpace Real.arctan FiniteDimensional.proper
 
 noncomputable section
 
-open NNReal ENNReal MeasureTheory
+open MeasureTheory
+open scoped NNReal ENNReal
 
 namespace Real
 

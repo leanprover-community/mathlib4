@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 @[expose] public section
 
-open Function Set Submodule Finsupp Module
+open Set Submodule Finsupp Module
 
 assert_not_exists Ordinal
 
@@ -26,8 +26,6 @@ variable {ι R M : Type*}
 
 namespace Module.Basis
 variable [Semiring R] [AddCommMonoid M] [Module R M]
-
-variable (b : Basis ι R M)
 
 /-- If the submodule `P` has a basis, `x ∈ P` iff it is a linear combination of basis vectors. -/
 theorem mem_submodule_iff {P : Submodule R M} (b : Basis ι R P) {x : M} :
@@ -48,11 +46,8 @@ theorem mem_submodule_iff' [Fintype ι] {P : Submodule R M} (b : Basis ι R P) {
 
 end Basis
 
-variable {v : ι → M}
 variable [Ring R] [AddCommGroup M]
 variable [Module R M]
-variable {x : M}
-variable (b : Basis ι R M)
 
 theorem Basis.eq_bot_of_rank_eq_zero [IsDomain R] (b : Basis ι R M) (N : Submodule R M)
     (rank_eq : ∀ {m : ℕ} (v : Fin m → N), LinearIndependent R ((↑) ∘ v : Fin m → M) → m = 0) :
@@ -72,7 +67,7 @@ end Module
 section Induction
 
 variable [Ring R] [IsDomain R]
-variable [AddCommGroup M] [Module R M] {b : ι → M}
+variable [AddCommGroup M] [Module R M]
 
 /-- If `N` is a submodule with finite rank, do induction on adjoining a linear independent
 element to a submodule. -/
@@ -160,8 +155,6 @@ variable {S : Type*} [CommRing R] [IsDomain R] [Ring S] [Nontrivial S] [AddCommG
 variable [Algebra R S] [Module S M] [Module R M]
 variable [IsScalarTower R S M] [IsTorsionFree R S] (b : Basis ι S M)
 variable (R)
-
-open Submodule
 
 /-- Let `b` be an `S`-basis of `M`. Let `R` be a CommRing such that `Algebra R S` has no zero smul
 divisors, then the submodule of `M` spanned by `b` over `R` admits `b` as an `R`-basis. -/

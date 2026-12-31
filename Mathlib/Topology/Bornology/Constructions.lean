@@ -18,7 +18,7 @@ on these types.
 
 public section
 
-open Set Filter Bornology Function
+open Set Bornology Function
 
 open Filter
 
@@ -135,8 +135,6 @@ end Bornology
 /-!
 ## Bounded spaces
 -/
-
-open Bornology
 
 instance [BoundedSpace α] [BoundedSpace β] : BoundedSpace (α × β) := by
   simp [← cobounded_eq_bot_iff, cobounded_prod]

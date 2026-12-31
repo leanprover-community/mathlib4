@@ -28,9 +28,6 @@ inversion, derivative
 
 public section
 
-open Function Set
-open scoped Topology RealInnerProductSpace
-
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 

@@ -68,13 +68,11 @@ Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` 
 
 @[expose] public section
 
-open scoped BigOperators
-
 noncomputable section
 
 namespace DiscreteConvolution
 
-variable {M S E E' F F' R : Type*}
+variable {M S E E' F R : Type*}
 
 /-! ### Multiplication Fiber -/
 

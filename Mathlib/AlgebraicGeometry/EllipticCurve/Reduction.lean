@@ -63,8 +63,6 @@ noncomputable def integralModel (W : WeierstrassCurve K) [hW : IsIntegral R W] :
     WeierstrassCurve R :=
   hW.integral.choose
 
-variable (W : WeierstrassCurve K) [hW : IsIntegral R W]
-
 lemma baseChange_integralModel_eq (W : WeierstrassCurve K) [hW : IsIntegral R W] :
     (integralModel R W)⁄K = W :=
   hW.integral.choose_spec.symm
@@ -249,7 +247,7 @@ section Minimal
 variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-open WithZero Multiplicative
+open scoped WithZero
 open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
 
 open scoped Classical in

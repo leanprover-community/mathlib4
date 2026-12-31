@@ -136,8 +136,6 @@ end TopCat.Opens
 
 section IsOpenEmbedding
 
-open TopCat.Presheaf Opposite
-
 variable {C : Type u} [Category.{v} C]
 variable {X Y : TopCat.{w}} {f : X ⟶ Y} {F : Y.Presheaf C}
 
@@ -213,7 +211,7 @@ end IsOpenEmbedding
 
 namespace TopCat.Sheaf
 
-open TopCat Opposite
+open Opposite
 
 variable {C : Type u} [Category.{v} C]
 variable {X : TopCat.{w}} {ι : Type*} {B : ι → Opens X}

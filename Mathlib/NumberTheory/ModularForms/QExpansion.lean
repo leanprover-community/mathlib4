@@ -56,9 +56,9 @@ assert_not_exists AddCircle.fourierCoeffOn -- guard against import creep
 
 @[expose] public noncomputable section
 
-open ModularForm Complex Filter Function Matrix.SpecialLinearGroup Metric Set UpperHalfPlane
+open Complex Filter Function UpperHalfPlane
 
-open scoped Real MatrixGroups CongruenceSubgroup Topology Manifold
+open scoped Real Topology Manifold
 
 variable {k : ℤ} {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup (GL (Fin 2) ℝ)} {h : ℝ} (f : F)
 
@@ -357,8 +357,6 @@ theorem exp_decay_sub_atImInfty {f : ℍ → ℂ} (hh : 0 < h)
     (cuspFunction_apply_zero hh (analyticAt_cuspFunction_zero hh hfper hfhol hfbdd) hfper).symm
 
 namespace IsZeroAtImInfty
-
-variable {f}
 
 lemma zero_at_infty_comp_ofComplex {f : ℍ → ℂ} (hf : IsZeroAtImInfty f) :
     ZeroAtFilter I∞ (f ∘ ofComplex) :=

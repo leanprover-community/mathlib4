@@ -25,7 +25,7 @@ cyclic group of order `n`, see `Data.ZMod.Basic`.
 
 assert_not_exists Subgroup Ideal TwoSidedIdeal Field
 
-variable {α G G' : Type*} {a : α}
+variable {α G G' : Type*}
 
 section Cyclic
 

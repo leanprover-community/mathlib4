@@ -25,16 +25,17 @@ constant, using norm maps to reduce to the case of level `SL(2, ℤ)`.
 
 @[expose] public noncomputable section
 
-open UpperHalfPlane ModularForm OnePoint
+open UpperHalfPlane OnePoint
 
-open scoped ModularForm Topology Filter Manifold
+open scoped ModularForm
 
 variable {𝒢 ℋ : Subgroup (GL (Fin 2) ℝ)} {F : Type*} [FunLike F ℍ ℂ]
   {k : ℤ} {f : F} {g : GL (Fin 2) ℝ}
 
 section Translate
 
-open ConjAct Pointwise
+open ConjAct
+open scoped Pointwise
 
 variable (f g) in
 /-- Translating a `SlashInvariantForm` by `g : GL (Fin 2) ℝ`, to obtain a new

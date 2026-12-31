@@ -187,8 +187,6 @@ lemma zsmul_eq_zsmul (n : ℤ) (x : X[S⁻¹]) :
   let inst := OreLocalization.instModuleOfIsScalarTower (R₀ := ℤ) (R := R) (X := X) (S := S)
   congrm $(AddCommGroup.uniqueIntModule.uniq inst).smul n x
 
-open nonZeroDivisors
-
 theorem numeratorHom_inj (hS : S ≤ nonZeroDivisorsLeft R) :
     Function.Injective (numeratorHom : R → R[S⁻¹]) :=
   fun r₁ r₂ h => by
@@ -202,7 +200,7 @@ end Ring
 
 noncomputable section DivisionRing
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {R : Type*} [Ring R] [Nontrivial R] [NoZeroDivisors R] [OreSet R⁰]
 
@@ -238,7 +236,7 @@ end CommRing
 
 section Field
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {R : Type*} [CommRing R] [Nontrivial R] [NoZeroDivisors R] [OreSet R⁰]
 

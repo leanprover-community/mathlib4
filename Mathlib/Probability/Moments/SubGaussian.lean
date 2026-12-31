@@ -124,7 +124,7 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 open MeasureTheory Real
 
-open scoped ENNReal NNReal Topology
+open scoped NNReal Topology
 
 namespace ProbabilityTheory
 

@@ -23,7 +23,7 @@ euclidean domain
 
 section
 
-open EuclideanDomain Set Ideal
+open Ideal
 
 section GCDMonoid
 

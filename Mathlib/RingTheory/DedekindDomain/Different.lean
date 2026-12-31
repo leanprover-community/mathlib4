@@ -52,7 +52,8 @@ variable (A K : Type*) {L : Type u} {B} [CommRing A] [Field K] [CommRing B] [Fie
 variable [Algebra A K] [Algebra B L] [Algebra A B] [Algebra K L] [Algebra A L]
 variable [IsScalarTower A K L] [IsScalarTower A B L]
 
-open nonZeroDivisors IsLocalization Matrix Algebra Pointwise Polynomial Submodule
+open IsLocalization Matrix Algebra Polynomial Submodule
+open scoped nonZeroDivisors Pointwise
 section BIsDomain
 
 /-- Under the AKLB setting, `Iᵛ := traceDual A K (I : Submodule B L)` is the
@@ -141,8 +142,6 @@ lemma traceDual_top [Decidable (IsField A)] :
   simp [le_iff_mem_imp_mem]
 
 end Submodule
-
-open Submodule
 
 variable [IsFractionRing A K]
 
@@ -258,8 +257,6 @@ variable [IsDomain A] [IsFractionRing A K]
 namespace FractionalIdeal
 
 variable [IsFractionRing B L] [IsIntegrallyClosed A]
-
-open Submodule
 
 local notation:max I:max "ᵛ" => Submodule.traceDual A K I
 
@@ -572,7 +569,7 @@ lemma differentialIdeal_le_iff {I : Ideal B} (hI : I ≠ ⊥) :
   (FractionalIdeal.coeIdeal_le_coeIdeal _).symm.trans
     (differentialIdeal_le_fractionalIdeal_iff (I := (I : FractionalIdeal B⁰ L)) (by simpa))
 
-variable (A K B L)
+variable (A K B)
 
 set_option linter.overlappingInstances false
 
@@ -593,8 +590,6 @@ theorem differentIdeal_eq_differentIdeal_mul_differentIdeal (C : Type*) [IsDomai
   rw [← extendedHom_coeIdeal_eq_map (K := FractionRing B), coeIdeal_differentIdeal A
     (FractionRing A), map_inv₀, ← mul_inv, ← inv_eq_iff_eq_inv, inv_inv]
   exact dual_eq_dual_mul_dual A (FractionRing A) (FractionRing B) B C (FractionRing C)
-
-variable {B L}
 
 lemma traceForm_dualSubmodule_adjoin
     {x : L} (hx : Algebra.adjoin K {x} = ⊤) (hAx : IsIntegral A x) :
@@ -809,8 +804,6 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
 
 @[deprecated (since := "2026-09-28")]
 alias not_dvd_differentIdeal_of_intTrace_not_mem := not_dvd_differentIdeal_of_intTrace_notMem
-
-open nonZeroDivisors
 
 theorem not_dvd_differentIdeal_of_isCoprime_of_isSeparable
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)]

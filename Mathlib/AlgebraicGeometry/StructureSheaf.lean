@@ -252,10 +252,6 @@ def structurePresheafCompForget :
     structurePresheafInCommRingCat R ⋙ forget CommRingCat ≅ (structureSheafInType R R).obj :=
   NatIso.ofComponents fun _ => Iso.refl _
 
-open TopCat.Presheaf
-
-open TopCat.Presheaf
-
 namespace StructureSheaf
 
 @[simp]

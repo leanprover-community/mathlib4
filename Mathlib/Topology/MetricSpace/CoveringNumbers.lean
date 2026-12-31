@@ -55,12 +55,12 @@ in the set), but we have the following inequality:
 @[expose] public section
 
 open Set
-open scoped ENNReal NNReal
+open scoped NNReal
 
 namespace Metric
 
 variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
-  {A B C : Set X} {ε δ : ℝ≥0} {x : X}
+  {A B C : Set X} {ε δ : ℝ≥0}
 
 section Definitions
 

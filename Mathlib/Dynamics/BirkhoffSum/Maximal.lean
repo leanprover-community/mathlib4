@@ -65,7 +65,8 @@ weak-type inequality.
 
 @[expose] public section
 
-open MeasureTheory Measure MeasurableSpace Filter Topology
+open MeasureTheory Filter
+open scoped Topology
 
 variable {α M : Type*} {f : α → α} {g : α → M} {m n : ℕ} {x : α}
 

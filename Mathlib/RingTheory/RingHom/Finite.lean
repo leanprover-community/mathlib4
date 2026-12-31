@@ -27,10 +27,6 @@ public section
 
 namespace RingHom
 
-open scoped TensorProduct
-
-open TensorProduct Algebra.TensorProduct
-
 theorem finite_stableUnderComposition : StableUnderComposition @Finite := by
   introv R hf hg
   exact hg.comp hf
@@ -50,13 +46,7 @@ theorem finite_isStableUnderBaseChange : IsStableUnderBaseChange @Finite := by
 
 end RingHom
 
-open scoped Pointwise
-
 universe u
-
-variable {R S : Type*} [CommRing R] [CommRing S] (M : Submonoid R) (f : R →+* S)
-variable (R' S' : Type*) [CommRing R'] [CommRing S']
-variable [Algebra R R'] [Algebra S S']
 
 /-- If `S` is a finite `R`-algebra, then `S' = M⁻¹S` is a finite `R' = M⁻¹R`-algebra. -/
 theorem RingHom.finite_localizationPreserves : RingHom.LocalizationPreserves @RingHom.Finite := by

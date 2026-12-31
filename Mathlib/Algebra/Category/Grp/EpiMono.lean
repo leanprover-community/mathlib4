@@ -95,7 +95,7 @@ inductive XWithInfinity
   | fromCoset : X → XWithInfinity
   | infinity : XWithInfinity
 
-open XWithInfinity Equiv.Perm
+open XWithInfinity
 
 local notation "X'" => XWithInfinity f
 
@@ -322,8 +322,6 @@ theorem epi_iff_range_eq_top : Epi f ↔ f.hom.range = ⊤ :=
 end AddGrpCat
 
 namespace GrpCat
-
-variable {A B : GrpCat.{u}} (f : A ⟶ B)
 
 @[to_additive AddGrpCat.forget_grp_preserves_mono]
 instance forget_grp_preserves_mono : (forget GrpCat).PreservesMonomorphisms where

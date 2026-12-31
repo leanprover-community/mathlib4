@@ -44,8 +44,7 @@ In the definitions below, we use the following notation:
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
-open scoped Pointwise
+open Function Finsupp AddMonoidAlgebra
 
 universe u v w x
 
@@ -53,7 +52,7 @@ variable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ : Type*} {a : R} {s : σ →₀ ℕ}
 
 section CommSemiring
 

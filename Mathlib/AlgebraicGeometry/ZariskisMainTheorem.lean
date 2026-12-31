@@ -38,7 +38,7 @@ namespace AlgebraicGeometry
 
 universe u
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
 
 set_option backward.isDefEq.respectTransparency false in
 open TensorProduct in

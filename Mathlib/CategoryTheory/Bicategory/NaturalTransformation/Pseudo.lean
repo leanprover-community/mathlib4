@@ -38,7 +38,7 @@ See `Pseudofunctor.StrongTrans.categoryStruct`.
 
 namespace CategoryTheory.Pseudofunctor
 
-open Category Bicategory Oplax
+open Category Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

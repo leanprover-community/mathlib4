@@ -31,7 +31,7 @@ by units of `K` is continuous on `V`.
 
 @[expose] public section
 
-open Set Topology
+open Topology
 open scoped LinearAlgebra.Projectivization
 
 namespace Projectivization
