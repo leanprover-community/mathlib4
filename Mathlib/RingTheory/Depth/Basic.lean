@@ -220,6 +220,11 @@ lemma depth_eq_zero_iff_nontrivial_linearMap (N M : ModuleCat.{v} R) :
     simpa [not_subsingleton_iff_nontrivial, Ext.addEquiv₀.nontrivial_congr,
       (ModuleCat.homLinearEquiv (S := R)).nontrivial_congr] using h
 
+lemma natCast_le_depth_iff (N M : ModuleCat.{v} R) (n : ℕ) :
+    n ≤ N.depth M ↔ ∀ i < n, Subsingleton (Ext N M i) :=
+  ⟨fun h _ hi ↦ subsingleton_ext_of_lt_depth (lt_of_lt_of_le (Nat.cast_lt.mpr hi) h),
+    fun h ↦ le_sSup fun i hi ↦ h i (Nat.cast_lt.mp hi)⟩
+
 lemma depth_min_fst_trd_le_snd_left
     (S : ShortComplex (ModuleCat.{v} R)) (hS : S.ShortExact) (N : ModuleCat.{v} R) :
     S.X₁.depth N ⊓ S.X₃.depth N ≤ S.X₂.depth N := by
