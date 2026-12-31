@@ -46,8 +46,8 @@ namespace BorelCaratheodory
 
 open scoped Nat ComplexConjugate
 
-/- Main identity for the higher derivatives at the center. -/
 variable (M) in
+/-- Main identity for the higher derivatives at the center. -/
 lemma iteratedDeriv_div_factorial_eq_circleAverage_re
     (hf : DiffContOnCl ℂ f (ball c R)) (hR : 0 < R) (hn : n ≠ 0) :
     iteratedDeriv n f c / n !
