@@ -57,7 +57,7 @@ noncomputable def functorN'Iso : X.functorN' ≅ X.functorN :=
     simp [← cancel_mono (Subcomplex.ι _)])
 
 @[reassoc (attr := simp)]
-lemma funtorN'Iso_hom_app_coconeN_ι_app (x : X.N) :
+lemma functorN'Iso_hom_app_coconeN_ι_app (x : X.N) :
     dsimp% X.functorN'Iso.hom.app x ≫ X.coconeN.ι.app x = yonedaEquiv.symm x.simplex := rfl
 
 /-- If `X` is a nonsingular simplicial set, this is the cocone consisting
