@@ -31,6 +31,9 @@ def HasFiniteMulSupport (f : α → M) : Prop := f.mulSupport.Finite
 lemma HasFiniteMulSupport.finite_mulSupport {f : α → M} (hf : HasFiniteMulSupport f) :
     f.mulSupport.Finite := hf
 
+@[to_additive]
+lemma hasFiniteMulSupport_iff {f : α → M} : HasFiniteMulSupport f ↔ f.mulSupport.Finite := .rfl
+
 @[to_additive (attr := fun_prop)]
 lemma hasFiniteMulSupport_one : HasFiniteMulSupport fun _ : α ↦ (1 : M) := by
   simp [HasFiniteMulSupport]
