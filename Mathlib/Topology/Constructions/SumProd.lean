@@ -50,7 +50,12 @@ instance instTopologicalSpaceSum [t₁ : TopologicalSpace X] [t₂ : Topological
 
 instance instTopologicalSpaceProd [t₁ : TopologicalSpace X] [t₂ : TopologicalSpace Y] :
     TopologicalSpace (X × Y) :=
-  induced Prod.fst t₁ ⊓ induced Prod.snd t₂
+  (induced Prod.fst t₁ ⊓ induced Prod.snd t₂).replaceUniv (t₁.univSet ×ˢ t₂.univSet) <| by simp
+
+theorem instTopologicalSpaceProd_eq_inf [t₁ : TopologicalSpace X] [t₂ : TopologicalSpace Y] :
+    (instTopologicalSpaceProd : TopologicalSpace (X × Y)) =
+      induced Prod.fst t₁ ⊓ induced Prod.snd t₂ :=
+  TopologicalSpace.replaceUniv_eq ..
 
 section Prod
 
@@ -59,8 +64,9 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [Topolog
 
 @[simp]
 theorem continuous_prodMk {f : X → Y} {g : X → Z} :
-    (Continuous fun x => (f x, g x)) ↔ Continuous f ∧ Continuous g :=
-  continuous_inf_rng.trans <| continuous_induced_rng.and continuous_induced_rng
+    (Continuous fun x => (f x, g x)) ↔ Continuous f ∧ Continuous g := by
+  rw [instTopologicalSpaceProd_eq_inf]
+  exact continuous_inf_rng.trans <| continuous_induced_rng.and continuous_induced_rng
 
 @[continuity]
 theorem continuous_fst : Continuous (@Prod.fst X Y) :=
@@ -246,8 +252,10 @@ theorem IsOpen.prod {s : Set X} {t : Set Y} (hs : IsOpen s) (ht : IsOpen t) : Is
 
 -- Porting note: Lean fails to find `t₁` and `t₂` by unification
 theorem nhds_prod_eq {x : X} {y : Y} : 𝓝 (x, y) = 𝓝 x ×ˢ 𝓝 y := by
-  rw [prod_eq_inf, instTopologicalSpaceProd, nhds_inf (t₁ := TopologicalSpace.induced Prod.fst _)
-    (t₂ := TopologicalSpace.induced Prod.snd _), nhds_induced, nhds_induced]
+  rw [prod_eq_inf, instTopologicalSpaceProd_eq_inf,
+    nhds_inf (t₁ := TopologicalSpace.induced Prod.fst _)
+      (t₂ := TopologicalSpace.induced Prod.snd _),
+    nhds_induced, nhds_induced]
 
 theorem nhdsWithin_prod_eq (x : X) (y : Y) (s : Set X) (t : Set Y) :
     𝓝[s ×ˢ t] (x, y) = 𝓝[s] x ×ˢ 𝓝[t] y := by
@@ -411,7 +419,7 @@ theorem prod_generateFrom_generateFrom_eq {X Y : Type*} {s : Set (Set X)} {t : S
       g_eq.symm ▸
         @IsOpen.prod _ _ (generateFrom s) (generateFrom t) _ _ (GenerateOpen.basic _ hu)
           (GenerateOpen.basic _ hv))
-    (le_inf
+    (le_trans' (instTopologicalSpaceProd_eq_inf (t₁ := _) (t₂ := _)).ge <| le_inf
       (coinduced_le_iff_le_induced.mp <|
         le_generateFrom fun u hu =>
           have : ⋃ v ∈ t, u ×ˢ v = Prod.fst ⁻¹' u := by
@@ -435,7 +443,7 @@ theorem prod_eq_generateFrom :
     instTopologicalSpaceProd =
       generateFrom { g | ∃ (s : Set X) (t : Set Y), IsOpen s ∧ IsOpen t ∧ g = s ×ˢ t } :=
   le_antisymm (le_generateFrom fun _ ⟨_, _, hs, ht, g_eq⟩ => g_eq.symm ▸ hs.prod ht)
-    (le_inf
+    (le_trans' instTopologicalSpaceProd_eq_inf.ge <| le_inf
       (coinduced_le_iff_le_induced.mp fun U hU ↦
         .basic _ ⟨U, univ, hU, isOpen_univ, prod_univ.symm⟩)
       (coinduced_le_iff_le_induced.mp fun U hU ↦
@@ -451,8 +459,7 @@ theorem isOpen_prod_iff {s : Set (X × Y)} :
 theorem prod_induced_induced {X Z} (f : X → Y) (g : Z → W) :
     @instTopologicalSpaceProd X Z (induced f ‹_›) (induced g ‹_›) =
       induced (fun p => (f p.1, g p.2)) instTopologicalSpaceProd := by
-  delta instTopologicalSpaceProd
-  simp_rw [induced_inf, induced_compose]
+  simp_rw [instTopologicalSpaceProd_eq_inf, induced_inf, induced_compose]
   rfl
 
 /-- Given a neighborhood `s` of `(x, x)`, then `(x, x)` has a square open neighborhood
@@ -587,13 +594,13 @@ lemma Topology.IsInducing.prodMap {f : X → Y} {g : Z → W} (hf : IsInducing f
 @[simp]
 lemma Topology.isInducing_const_prod {x : X} {f : Y → Z} :
     IsInducing (fun x' => (x, f x')) ↔ IsInducing f := by
-  simp_rw [isInducing_iff, instTopologicalSpaceProd, induced_inf, induced_compose,
+  simp_rw [isInducing_iff, instTopologicalSpaceProd_eq_inf, induced_inf, induced_compose,
     Function.comp_def, induced_const, top_inf_eq]
 
 @[simp]
 lemma Topology.isInducing_prod_const {y : Y} {f : X → Z} :
     IsInducing (fun x => (f x, y)) ↔ IsInducing f := by
-  simp_rw [isInducing_iff, instTopologicalSpaceProd, induced_inf, induced_compose,
+  simp_rw [isInducing_iff, instTopologicalSpaceProd_eq_inf, induced_inf, induced_compose,
     Function.comp_def, induced_const, inf_top_eq]
 
 lemma isInducing_prodMkLeft (y : Y) : IsInducing (fun x : X ↦ (x, y)) :=

@@ -78,7 +78,7 @@ section Prod
 /-- The product of two open partial homeomorphisms, as an open partial homeomorphism on the product
 space. -/
 @[simps! (attr := mfld_simps) -fullyApplied toPartialHomeomorph apply,
-  simps! -isSimp source target symm_apply]
+  simps! -isSimp source target symm_apply, instance_reducible]
 def prod (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') :
     OpenPartialHomeomorph (X × Y) (X' × Y') where
   open_source := eX.open_source.prod eY.open_source
@@ -100,7 +100,7 @@ theorem prod_symm (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph 
 @[simp]
 theorem refl_prod_refl : (OpenPartialHomeomorph.refl X).prod (OpenPartialHomeomorph.refl Y) =
     OpenPartialHomeomorph.refl (X × Y) :=
-  OpenPartialHomeomorph.ext _ _ (fun _ => rfl) (fun _ => rfl) univ_prod_univ
+  rfl
 
 @[simp, mfld_simps]
 theorem prod_trans (e : OpenPartialHomeomorph X Y) (f : OpenPartialHomeomorph Y Z)
@@ -143,7 +143,7 @@ variable {ι : Type*} [Finite ι] {X Y : ι → Type*} [∀ i, TopologicalSpace 
   [∀ i, TopologicalSpace (Y i)] (ei : ∀ i, OpenPartialHomeomorph (X i) (Y i))
 
 /-- The product of a finite family of `OpenPartialHomeomorph`s. -/
-@[simps! toPartialHomeomorph apply symm_apply]
+@[simps! toPartialHomeomorph apply symm_apply, instance_reducible]
 def pi : OpenPartialHomeomorph (∀ i, X i) (∀ i, Y i) where
   toPartialEquiv := PartialEquiv.pi fun i => (ei i).toPartialEquiv
   open_source := isOpen_set_pi finite_univ fun i _ => (ei i).open_source

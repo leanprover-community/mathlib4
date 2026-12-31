@@ -98,7 +98,7 @@ lemma topologicalSpace_eq (M : Type v) [Finite M] :
     refine le_trans ?_ (le_iSup _ (by assumption))
     refine le_trans ?_ (le_iSup _ id)
     rw [map_id']
-    rfl
+    exact (@coinduced_id _ (topologicalSpaceInduced R M)).ge
 
 variable {R} in
 public lemma continuous_iff

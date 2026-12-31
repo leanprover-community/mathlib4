@@ -25,7 +25,8 @@ variable {ι ι' X : Type*} (α : ι → Type u) [U : ∀ i, UniformSpace (α i)
 instance Pi.uniformSpace : UniformSpace (∀ i, α i) :=
   UniformSpace.ofCoreEq (⨅ i, UniformSpace.comap (eval i) (U i)).toCore
       Pi.topologicalSpace <|
-    Eq.symm toTopologicalSpace_iInf
+    Pi.topologicalSpace_eq_iInf.trans <| Eq.symm <|
+      toTopologicalSpace_iInf (u := fun i ↦ UniformSpace.comap (eval i) (U i))
 
 lemma Pi.uniformSpace_eq :
     Pi.uniformSpace α = ⨅ i, UniformSpace.comap (eval i) (U i) := by
@@ -134,7 +135,7 @@ protected theorem CompleteSpace.iInf {ι X : Type*} {u : ι → UniformSpace X}
   -- since the topology associated to each `u i` is finer than `t`.
   have : Pi.topologicalSpace (t₂ := fun i ↦ (u i).toTopologicalSpace) ≤
          Pi.topologicalSpace (t₂ := fun _ ↦ t) :=
-    iInf_mono fun i ↦ induced_mono <| hut i
+    TopologicalSpace.pi_mono hut
   refine IsClosed.isComplete <| .mono ?_ this
   exact isClosed_iInter fun i ↦ isClosed_iInter fun j ↦
     isClosed_eq (continuous_apply _) (continuous_apply _)

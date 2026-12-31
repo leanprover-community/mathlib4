@@ -400,7 +400,8 @@ homeomorphism correspond to the fields of the original homeomorphism. -/
 @[simp, mfld_simps]
 theorem refl_toOpenPartialHomeomorph :
     (Homeomorph.refl X).toOpenPartialHomeomorph = OpenPartialHomeomorph.refl X :=
-  rfl
+  OpenPartialHomeomorph.ext _ _ (fun _ ↦ rfl) (fun _ ↦ rfl)
+    (OpenPartialHomeomorph.refl_source X).symm
 
 @[simp, mfld_simps]
 theorem symm_toOpenPartialHomeomorph :

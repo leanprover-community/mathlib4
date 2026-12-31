@@ -157,13 +157,15 @@ lemma completelyRegularSpace_inf {X : Type*} {t₁ t₂ : TopologicalSpace X}
   rw [inf_eq_iInf]; apply completelyRegularSpace_iInf; simp [*]
 
 instance {ι : Type*} {X : ι → Type*} [t : Π (i : ι), TopologicalSpace (X i)]
-    [ht : Π (i : ι), CompletelyRegularSpace (X i)] : CompletelyRegularSpace (Π i, X i) :=
-  completelyRegularSpace_iInf (fun i => completelyRegularSpace_induced (ht i) _)
+    [ht : Π (i : ι), CompletelyRegularSpace (X i)] : CompletelyRegularSpace (Π i, X i) := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact completelyRegularSpace_iInf (fun i => completelyRegularSpace_induced (ht i) _)
 
 instance {X Y : Type*} [tX : TopologicalSpace X] [tY : TopologicalSpace Y]
     [htX : CompletelyRegularSpace X] [htY : CompletelyRegularSpace Y] :
-    CompletelyRegularSpace (X × Y) :=
-  completelyRegularSpace_inf
+    CompletelyRegularSpace (X × Y) := by
+  rw [instTopologicalSpaceProd_eq_inf]
+  exact completelyRegularSpace_inf
     (completelyRegularSpace_induced htX _) ((completelyRegularSpace_induced htY _))
 
 lemma isInducing_stoneCechUnit [CompletelyRegularSpace X] :
