@@ -854,7 +854,7 @@ def Complex.orthonormalBasisOneI : OrthonormalBasis (Fin 2) ℝ ℂ :=
   Complex.basisOneI.toOrthonormalBasis
     (by
       rw [orthonormal_iff_ite]
-      intro i; fin_cases i <;> intro j <;> fin_cases j <;> simp [real_inner_eq_re_inner])
+      intro i; fin_cases i <;> intro j <;> fin_cases j <;> simp)
 
 @[simp]
 theorem Complex.orthonormalBasisOneI_repr_apply (z : ℂ) :
