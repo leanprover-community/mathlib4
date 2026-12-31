@@ -178,7 +178,7 @@ noncomputable instance : Inv ℝ≥0∞ := ⟨fun a => sInf { b | 1 ≤ a * b }�
 
 noncomputable instance : DivInvMonoid ℝ≥0∞ where
 
-variable {a b c : ℝ≥0∞} {r p q : ℝ≥0} {n : ℕ}
+variable {a b : ℝ≥0∞} {r p q : ℝ≥0} {n : ℕ}
 
 instance : IsOrderedMonoid ℝ≥0∞ where
   mul_le_mul_left _ _ := mul_le_mul_left
@@ -581,9 +581,9 @@ theorem toReal_le_coe_of_le_coe {a : ℝ≥0∞} {b : ℝ≥0} (h : a ≤ b) : a
 theorem lt_iff_exists_rat_btwn :
     a < b ↔ ∃ q : ℚ, 0 ≤ q ∧ a < Real.toNNReal q ∧ (Real.toNNReal q : ℝ≥0∞) < b :=
   ⟨fun h => by
-    rcases lt_iff_exists_coe.1 h with ⟨p, rfl, _⟩
+    rcases lt_iff_exists_coe.1 h with ⟨p, rfl, -⟩
     rcases exists_between h with ⟨c, pc, cb⟩
-    rcases lt_iff_exists_coe.1 cb with ⟨r, rfl, _⟩
+    rcases lt_iff_exists_coe.1 cb with ⟨r, rfl, -⟩
     rcases (NNReal.lt_iff_exists_rat_btwn _ _).1 (coe_lt_coe.1 pc) with ⟨q, hq0, pq, qr⟩
     exact ⟨q, hq0, coe_lt_coe.2 pq, lt_trans (coe_lt_coe.2 qr) cb⟩,
       fun ⟨_, _, qa, qb⟩ => lt_trans qa qb⟩
@@ -722,7 +722,7 @@ end CompleteLattice
 
 end ENNReal
 
-open ENNReal
+open scoped ENNReal
 
 namespace Set
 
@@ -757,7 +757,7 @@ unsafe instance : Repr ℝ≥0∞ where
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `ENNReal.toReal`. -/
 @[positivity ENNReal.toReal _]

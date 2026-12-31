@@ -24,7 +24,7 @@ public meta section
 
 namespace Lean.Expr
 
-open Lean Meta
+open Meta
 
 /-- A helper type to keep track of universe levels and types in iterated products. -/
 inductive ProdTree where

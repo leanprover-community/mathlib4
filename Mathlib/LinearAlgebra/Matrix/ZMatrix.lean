@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
 
 /-!
 # Z-matrices
@@ -46,6 +47,47 @@ public lemma sum_le_apply_of_mem {s : Finset ι} {k l : ι} (hk : k ∉ s) (hl :
     ∑ j ∈ s, A k j ≤ A k l := by
   simpa using Finset.sum_le_sum_of_subset_of_nonpos (Finset.singleton_subset_iff.mpr hl)
     fun j hj _ ↦ hA k j (ne_of_mem_of_not_mem hj hk).symm
+
+open Finset in
+public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [StarRing R] [TrivialStar R]
+    {d u : ι → R} (hd : ∀ i, 0 < d i) (hsymm : (diagonal d * A).IsSymm) (hu : ∀ i, 0 < u i)
+    (hAu : ∀ i, 0 < (A *ᵥ u) i) :
+    (diagonal d * A).PosDef := by
+  refine posDef_iff_dotProduct_mulVec.mpr ⟨isHermitian_iff_isSymm.mpr hsymm, fun x hx ↦ ?_⟩
+  let y i := (∏ k ∈ univ.erase i, u k) * x i
+  suffices 0 < (u * y) ⬝ᵥ (diagonal d * A) *ᵥ (u * y) by
+    have hy : u * y = (∏ k, u k) • x := funext fun _ ↦ by simp [y, ← mul_assoc, mul_prod_erase]
+    simpa [hy, dotProduct_smul, mulVec_smul, mul_pos_iff_of_pos_left (prod_pos fun k _ ↦ hu k)]
+  let C i j := d i * A i j * u i * u j
+  have : ∑ i, ∑ j, C i j * y j ^ 2 = ∑ i, ∑ j, C i j * y i ^ 2 := by
+    rw [sum_comm]
+    exact sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ by grind [hsymm.apply i j, diagonal_mul]
+  have : 2 * (u * y) ⬝ᵥ (diagonal d * A) *ᵥ (u * y) = ∑ i, ∑ j, C i j * y i ^ 2 +
+      ∑ i, ∑ j, C i j * y j ^ 2 - ∑ i, ∑ j, C i j * (y i - y j) ^ 2 := by
+    simpa [mulVec, dotProduct, mul_sum, ← sum_add_distrib, ← sum_sub_distrib] using sum_congr rfl
+      fun _ _ ↦ sum_congr rfl fun _ _ ↦ by ring
+  have : ∑ i, ∑ j, C i j * (y i - y j) ^ 2 ≤ 0 := by
+    refine sum_nonpos fun i _ ↦ sum_nonpos fun j _ ↦ ?_
+    by_cases h : i = j
+    · simp [h]
+    · linarith [mul_nonpos_of_nonpos_of_nonneg (hA i j h) <|
+        mul_nonneg (mul_pos (hd i) (mul_pos (hu i) (hu j))).le (sq_nonneg (y i - y j))]
+  have : 0 < ∑ i, ∑ j, C i j * y i ^ 2 := by
+    have hr j : ∑ k, C j k * y j ^ 2 = d j * u j * (A *ᵥ u) j * y j ^ 2 := by
+      simpa [C, mulVec, dotProduct, mul_sum, sum_mul] using sum_congr rfl fun _ _ ↦ by ring
+    have hr' j : 0 < d j * u j * (A *ᵥ u) j := mul_pos (mul_pos (hd j) (hu j)) (hAu j)
+    obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
+    have : y i ≠ 0 := mul_ne_zero (prod_pos fun k _ ↦ hu k).ne' hi
+    simpa only [hr] using sum_pos' (fun j _ ↦ mul_nonneg (hr' j).le (sq_nonneg _))
+      ⟨i, mem_univ i, mul_pos (hr' i) <| by positivity⟩
+  linarith
+
+public lemma exists_posDef_diagonal_mul_of_isPosSymmetrizable [DecidableEq ι] [StarRing R]
+    [TrivialStar R] {u : ι → R} (h : A.IsPosSymmetrizable) (hu : ∀ i, 0 < u i)
+    (hAu : ∀ i, 0 < (A *ᵥ u) i) :
+    ∃ d, (∀ i, 0 < d i) ∧ (diagonal d * A).PosDef := by
+  obtain ⟨d, hd, hsymm⟩ := isPosSymmetrizable_iff.mp h
+  exact ⟨d, hd, posDef_diagonal_mul_of_mulVec_pos hA hd hsymm hu hAu⟩
 
 end
 

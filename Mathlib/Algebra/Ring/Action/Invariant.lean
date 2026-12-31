@@ -24,8 +24,6 @@ section Ring
 variable (M R : Type*) [Monoid M] [Ring R] [MulSemiringAction M R]
 variable (S : Subring R)
 
-open MulAction
-
 variable {R}
 
 /-- A typeclass for subrings invariant under a `MulSemiringAction`. -/
@@ -59,7 +57,11 @@ theorem IsInvariantSubring.coe_subtypeHom :
     (IsInvariantSubring.subtypeHom M U : U → R') = Subtype.val := rfl
 
 @[simp]
+theorem IsInvariantSubring.toRingHom_subtypeHom :
+    (IsInvariantSubring.subtypeHom M U).toRingHom = U.subtype := rfl
+
+@[deprecated IsInvariantSubring.toRingHom_subtypeHom +typeChanged (since := "2026-12-09")]
 theorem IsInvariantSubring.coe_subtypeHom' :
-    ((IsInvariantSubring.subtypeHom M U) : U →+* R') = U.subtype := rfl
+    RingHom.ofClass (IsInvariantSubring.subtypeHom M U) = U.subtype := rfl
 
 end

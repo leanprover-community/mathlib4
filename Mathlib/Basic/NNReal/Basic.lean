@@ -32,7 +32,7 @@ public section
 
 assert_not_exists TrivialStar
 
-open Function Set
+open Set
 open scoped BigOperators
 
 namespace NNReal
@@ -92,6 +92,7 @@ lemma toReal_finsuppProd (f : ι →₀ M) (g : ι → M → ℝ≥0) :
 
 @[simp, norm_cast]
 lemma coe_expect (s : Finset ι) (f : ι → ℝ≥0) : 𝔼 i ∈ s, f i = 𝔼 i ∈ s, (f i : ℝ) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ≥0 →+* ℝ)
   map_expect toRealHom ..
 
 theorem _root_.Real.toNNReal_sum_of_nonneg (hf : ∀ i ∈ s, 0 ≤ f i) :
@@ -136,8 +137,6 @@ section Set
 
 end Set
 
-open Real
-
 section Sub
 
 /-!
@@ -160,8 +159,6 @@ protected theorem coe_sub_of_lt {a b : ℝ≥0} (h : a < b) :
 end Sub
 
 section ciSup
-
-open Set
 
 variable {ι : Sort*} {f : ι → ℝ≥0}
 

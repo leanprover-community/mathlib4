@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
 ## Main definition
 
-- `LinearMap.rank`: The rank of a linear map.
+* `LinearMap.rank`: The rank of a linear map.
 -/
 
 public section
@@ -27,7 +27,8 @@ universe u v v' v''
 
 variable {K : Type u} {V V₁ : Type v} {V' V'₁ : Type v'} {V'' : Type v''}
 
-open Cardinal Submodule Function Set
+open Submodule Function Set
+open scoped Cardinal
 
 namespace LinearMap
 
@@ -85,8 +86,8 @@ end Semiring
 
 section HasRankNullity
 
-variable [Ring K] [HasRankNullity.{v'} K] [AddCommGroup V] [Module K V] [AddCommGroup V₁]
-  [Module K V₁] [AddCommGroup V'] [Module K V']
+variable [Ring K] [HasRankNullity.{v'} K] [AddCommGroup V] [Module K V]
+  [AddCommGroup V'] [Module K V']
 
 theorem rank_add_le (f g : V →ₗ[K] V') : rank (f + g) ≤ rank f + rank g :=
   calc
@@ -106,7 +107,7 @@ end HasRankNullity
 
 section DivisionRing
 
-variable [DivisionRing K] [AddCommGroup V] [Module K V] [AddCommGroup V₁] [Module K V₁]
+variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable [AddCommGroup V'] [Module K V']
 
 theorem le_rank_iff_exists_linearIndependent {c : Cardinal} {f : V →ₗ[K] V'} :
@@ -119,13 +120,13 @@ theorem le_rank_iff_exists_linearIndependent {c : Cardinal} {f : V →ₗ[K] V'}
     refine ⟨g '' s, Cardinal.mk_image_eq_lift _ _ fg.injective, ?_⟩
     replace fg : ∀ x, f (g x) = x := by
       intro x
-      convert! congr($(fg x).val)
+      exact congr($(fg x).val)
     replace si : LinearIndepOn K (fun x => f (g x)) s := by
       simpa only [fg] using! si.map' _ (ker_subtype _)
     exact si.image_of_comp
   · rintro ⟨s, hsc, si⟩
     have : LinearIndepOn K f.rangeRestrict s :=
-      LinearIndependent.of_comp (LinearMap.range f).subtype (by convert! si)
+      LinearIndependent.of_comp (LinearMap.range f).subtype (si)
     convert this.id_image.cardinal_le_rank
     rw [← Cardinal.lift_inj, ← hsc, Cardinal.mk_image_eq_of_injOn_lift]
     exact injOn_iff_injective.2 this.injective

@@ -39,11 +39,11 @@ In lemma names,
 
 public section
 
-open Function Set
+open Function
 
 universe u
 
-variable {α β γ δ : Type*} {ι ι' ι₂ : Sort*} {κ : ι → Sort*}
+variable {α β γ δ : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 namespace Set
 
@@ -180,8 +180,6 @@ theorem image2_sInter_left_subset (S : Set (Set α)) (t : Set β) (f : α → β
 /-! ### `restrictPreimage` -/
 
 section
-
-open Function
 
 variable {f : α → β} {U : ι → Set β} (hU : iUnion U = univ)
 include hU

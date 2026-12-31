@@ -36,12 +36,12 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 
 noncomputable section
 
-open Filter MeasureTheory Set Topology
-open scoped NNReal ENNReal MeasureTheory
+open MeasureTheory Set Topology
+open scoped NNReal ENNReal
 
 universe u v w x y
 
-variable {α X γ γ₂ δ : Type*} {ι : Sort y} {s t u : Set α}
+variable {α X γ γ₂ δ : Type*} {s : Set α}
 
 open MeasurableSpace TopologicalSpace
 
@@ -66,7 +66,8 @@ theorem borel_eq_generateFrom_of_subbasis {s : Set (Set α)} [t : TopologicalSpa
       | univ => exact @MeasurableSet.univ α (generateFrom s)
       | inter s₁ s₂ _ _ hs₁ hs₂ => exact @MeasurableSet.inter α (generateFrom s) _ _ hs₁ hs₂
       | sUnion f hf ih =>
-        rcases isOpen_sUnion_countable f (by rwa [hs]) with ⟨v, hv, vf, vu⟩
+        rcases exists_countable_sUnion_eq_sUnion_of_isOpen (S := f) (by rwa [hs])
+          with ⟨v, vf, hv, vu⟩
         rw [← vu]
         exact @MeasurableSet.sUnion α (generateFrom s) _ hv fun x xv => ih _ (vf xv))
     (generateFrom_le fun u hu =>
@@ -116,7 +117,7 @@ class BorelSpace (X : Type*) [TopologicalSpace X] [MeasurableSpace X] : Prop whe
 
 namespace Mathlib.Tactic.Borelize
 
-open Lean Elab Term Tactic Meta
+open Lean Elab Tactic Meta
 
 /-- The behaviour of `borelize α` depends on the existing assumptions on `α`.
 
@@ -630,8 +631,7 @@ end
 section BorelSpace
 
 variable [TopologicalSpace α] [mα : MeasurableSpace α] [BorelSpace α] [mβ : TopologicalSpace X]
-  [MeasurableSpace X] [BorelSpace X] [TopologicalSpace γ] [MeasurableSpace γ] [BorelSpace γ]
-  [MeasurableSpace δ]
+  [MeasurableSpace X] [BorelSpace X]
 
 theorem pi_le_borel_pi {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     [∀ i, MeasurableSpace (X i)] [∀ i, BorelSpace (X i)] :

@@ -75,8 +75,8 @@ lemma exists_orderEmbedding_insert [DenselyOrdered β] [NoMinOrder β] [NoMaxOrd
   obtain ⟨b, hb, hb'⟩ := Order.exists_between_finsets Slt Sgt (fun x hx y hy => by
     simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_attach, true_and, Subtype.exists,
       exists_and_left, Slt, Sgt] at hx hy
-    obtain ⟨_, hx, _, rfl⟩ := hx
-    obtain ⟨_, hy, _, rfl⟩ := hy
+    obtain ⟨_, hx, -, rfl⟩ := hx
+    obtain ⟨_, hy, -, rfl⟩ := hy
     exact f.strictMono (hx.trans hy))
   refine ⟨OrderEmbedding.ofStrictMono
     (fun (x : (insert a S : Finset α)) => if hx : x.val ∈ S then f ⟨x.val, hx⟩ else b) ?_, ?_⟩
@@ -242,7 +242,7 @@ theorem embedding_from_countable_to_dense [Countable α] [DenselyOrdered β] [No
   exact (lt_iff_lt_of_cmp_eq_cmp <| m.prop (a₁, _) (fm ha₁) (a₂, _) (gm ha₂)).mp
 
 /-- Any two countable dense, nonempty linear orders without endpoints are order isomorphic. This is
-also known as **Cantor's isomorphism theorem**. -/
+also known as *Cantor's isomorphism theorem*. -/
 theorem iso_of_countable_dense [Countable α] [DenselyOrdered α] [NoMinOrder α] [NoMaxOrder α]
     [Nonempty α] [Countable β] [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β] [Nonempty β] :
     Nonempty (α ≃o β) := by
@@ -256,7 +256,7 @@ theorem iso_of_countable_dense [Countable α] [DenselyOrdered α] [NoMinOrder α
   exact ⟨OrderIso.ofCmpEqCmp (fun a ↦ (F a).val) (fun b ↦ (G b).val) fun a b ↦ by
       rcases (F a).prop with ⟨f, hf, ha⟩
       rcases (G b).prop with ⟨g, hg, hb⟩
-      rcases our_ideal.directed _ hf _ hg with ⟨m, _, fm, gm⟩
+      rcases our_ideal.directed _ hf _ hg with ⟨m, -, fm, gm⟩
       exact m.prop (a, _) (fm ha) (_, b) (gm hb)⟩
 
 end Order

@@ -19,7 +19,7 @@ We first prove the stamentes in `SimplexCategory.Truncated d`, and then in `Simp
 
 public section
 
-open CategoryTheory Simplicial
+open CategoryTheory
 
 namespace SimplexCategory
 

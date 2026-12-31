@@ -609,7 +609,6 @@ theorem replaceFun_seq {basis_hd basis_tl}
 section leadingExp
 
 variable {basis_hd : ℝ → ℝ} {basis_tl : Basis}
-  {ms : MultiseriesExpansion (basis_hd :: basis_tl)}
 
 namespace Multiseries
 
@@ -890,7 +889,7 @@ theorem replaceFun {ms : MultiseriesExpansion (basis_hd :: basis_tl)} {f : ℝ �
       ∃ (ms' : MultiseriesExpansion (basis_hd :: basis_tl)) (f' : ℝ → ℝ),
       ms = ms'.replaceFun f' ∧ ms'.Approximates ∧ ms'.toFun =ᶠ[atTop] f'
   apply Approximates.coind motive ⟨ms, f, by grind⟩
-  rintro _ ⟨ms, f, rfl, h_approx, h_eq⟩
+  rintro - ⟨ms, f, rfl, h_approx, h_eq⟩
   cases ms with
   | nil g =>
     simp only [nil_iff, mk_toFun, mk_replaceFun, mk_seq, true_and,

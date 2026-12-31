@@ -23,7 +23,8 @@ public section
 
 namespace MeasureTheory
 
-open Set ENNReal NNReal Measure
+open Set ENNReal Measure
+open scoped NNReal
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 

@@ -78,7 +78,7 @@ Some specific considerations on the assumptions in the different implications:
 
 ## References
 
-* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
+* {cite "billingsley1999"}[P. Billingsley, _Convergence of probability measures_]
 
 ## Tags
 
@@ -88,8 +88,8 @@ probability measure
 
 public section
 
-open MeasureTheory Set Filter BoundedContinuousFunction
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open Set Filter BoundedContinuousFunction
+open scoped Topology ENNReal NNReal
 
 namespace MeasureTheory
 
@@ -388,8 +388,6 @@ Combining with earlier proven implications, we get that (B) implies also
       the measure of G under μ, i.e., μ(G) ≤ liminfᵢ μsᵢ(G).
 -/
 
-open ENNReal
-
 section PseudoMetricSpace
 
 variable {Ω : Type*} [PseudoMetricSpace Ω] [MeasurableSpace Ω] [OpensMeasurableSpace Ω]
@@ -408,7 +406,7 @@ theorem exists_null_frontier_thickening (μ : Measure Ω) [SFinite μ] (s : Set 
 theorem exists_null_frontiers_thickening (μ : Measure Ω) [SFinite μ] (s : Set Ω) :
     ∃ rs : ℕ → ℝ,
       Tendsto rs atTop (𝓝 0) ∧ ∀ n, 0 < rs n ∧ μ (frontier (Metric.thickening (rs n) s)) = 0 := by
-  rcases exists_seq_strictAnti_tendsto (0 : ℝ) with ⟨Rs, ⟨_, ⟨Rs_pos, Rs_lim⟩⟩⟩
+  rcases exists_seq_strictAnti_tendsto (0 : ℝ) with ⟨Rs, ⟨-, ⟨Rs_pos, Rs_lim⟩⟩⟩
   have obs := fun n : ℕ => exists_null_frontier_thickening μ s (Rs_pos n)
   refine ⟨fun n : ℕ => (obs n).choose, ⟨?_, ?_⟩⟩
   · exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds Rs_lim
@@ -643,10 +641,14 @@ theorem tendsto_of_forall_isClosed_limsup_le
   exact (limsup_comp (fun i ↦ μs i F) u _).trans_le
     (limsup_le_limsup_of_le hu (by isBoundedDefault) ⟨1, by simp⟩)
 
-lemma tendsto_of_forall_isClosed_limsup_real_le' {L : Filter ι} [L.IsCountablyGenerated]
+lemma tendsto_of_forall_isClosed_limsup_real_le {L : Filter ι} [L.IsCountablyGenerated]
     (h : ∀ F : Set Ω, IsClosed F →
       limsup (fun i ↦ (μs i : Measure Ω).real F) L ≤ (μ : Measure Ω).real F) :
     Tendsto μs L (𝓝 μ) := tendsto_of_forall_isClosed_limsup_le (by simpa using h)
+
+@[deprecated (since := "2026-11-23")]
+alias tendsto_of_forall_isClosed_limsup_real_le' :=
+  MeasureTheory.tendsto_of_forall_isClosed_limsup_real_le
 
 /-- A different version of the (C) → (T) implication of the portmanteau theorem:
 If the set of measures is tight, a `limsup` inequality for compact sets implies weak convergence. -/
@@ -703,7 +705,7 @@ theorem tendsto_iff_forall_lipschitz_integral_tendsto {γ Ω : Type*} {mΩ : Mea
   -- We approximate the indicator function of a closed set by bounded Lipschitz functions.
   rcases F.eq_or_neBot with rfl | hne
   · simp
-  refine fun h ↦ tendsto_of_forall_isClosed_limsup_real_le' fun s hs ↦ ?_
+  refine fun h ↦ tendsto_of_forall_isClosed_limsup_real_le fun s hs ↦ ?_
   refine le_of_forall_pos_le_add fun ε ε_pos ↦ ?_
   let fs : ℕ → Ω → ℝ := fun n ω ↦ thickenedIndicator (δ := (1 : ℝ) / (n + 1)) (by positivity) s ω
   have key₁ : Tendsto (fun n ↦ ∫ ω, fs n ω ∂μ) atTop (𝓝 ((μ : Measure Ω).real s)) :=
@@ -799,7 +801,7 @@ lemma ProbabilityMeasure.exists_lt_measure_biUnion_of_isOpen
   obtain ⟨T, TS, T_count, hT⟩ : ∃ T : Set (Set Ω), T ⊆ S ∧ T.Countable ∧ ⋃ t ∈ T, t = G := by
     have : ∀ (x : G), ∃ s ∈ S, s ∈ 𝓝 (x : Ω) ∧ s ⊆ G := fun x ↦ h G hG x x.property
     choose! s hsS hs_nhds hsG using this
-    rcases TopologicalSpace.isOpen_iUnion_countable (fun i ↦ interior (s i))
+    rcases exists_countable_biUnion_eq_iUnion_of_isOpen (U := fun i ↦ interior (s i))
       (fun i ↦ isOpen_interior) with ⟨T₀, T₀_count, hT₀⟩
     refine ⟨s '' T₀, by grind, T₀_count.image s, ?_⟩
     refine Subset.antisymm (by simp; grind) ?_

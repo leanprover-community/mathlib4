@@ -39,13 +39,13 @@ variable [Module R M] [Module R N] [Module R S]
 variable [Module R₂ M₂] [Module R₂ N₂]
 variable [Module R₃ M₃] [Module R₃ N₃] [Module R₃ P₃]
 
-variable (M N)
+variable (M)
 
 namespace TensorProduct
 
 variable [Module R P] [Module R Q]
 
-variable {M N}
+variable {M}
 
 open LinearMap
 
@@ -331,8 +331,6 @@ variable [Module R P] [Module R Q]
 
 namespace LinearMap
 
-variable {N}
-
 /-- `LinearMap.lTensor M f : M ⊗ N →ₗ M ⊗ P` is the natural linear map
 induced by `f : N →ₗ P`. -/
 def lTensor (f : N →ₗ[R] P) : M ⊗[R] N →ₗ[R] M ⊗[R] P :=
@@ -594,8 +592,6 @@ theorem lTensor_pow (f : N →ₗ[R] N) (n : ℕ) : f.lTensor M ^ n = (f ^ n).lT
 end LinearMap
 
 namespace LinearEquiv
-
-variable {N}
 
 /-- `LinearEquiv.lTensor M f : M ⊗ N ≃ₗ M ⊗ P` is the natural linear equivalence
 induced by `f : N ≃ₗ P`. -/

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.RingTheory.Etale.Descent
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace Algebra
 

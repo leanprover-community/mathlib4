@@ -47,8 +47,6 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
 
 noncomputable section
 
-open LinearMap (ker range)
-
 namespace ContinuousLinearMap
 
 variable [CompleteSpace E] [CompleteSpace (F × G)]

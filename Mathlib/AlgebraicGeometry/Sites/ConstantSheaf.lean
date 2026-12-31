@@ -33,7 +33,7 @@ universe w' w v₂ u₂ v u
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u}) (T : Type v) [TopologicalSpace T]
+variable (T : Type v) [TopologicalSpace T]
 
 /--
 The yoneda embedding of `TopCat` precomposed with the forgetful functor from `Scheme`. This is the

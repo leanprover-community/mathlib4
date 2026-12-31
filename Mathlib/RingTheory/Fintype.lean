@@ -15,7 +15,7 @@ import Mathlib.Tactic.NormNum
 
 public section
 
-open Finset ZMod
+open ZMod
 
 section Ring
 

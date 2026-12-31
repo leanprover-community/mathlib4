@@ -20,7 +20,7 @@ public meta section
 
 namespace Mathlib.Tactic
 
-open Lean Meta Elab Elab.Tactic
+open Lean Meta Elab.Tactic
 
 /--
 This is `Lean.MVarId.changeLocalDecl` but makes sure to preserve local variable order.

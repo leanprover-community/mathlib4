@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -25,8 +25,6 @@ classes `PreservesBiproduct` and `PreservesBinaryBiproduct`. We then
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
 noncomputable section
-
-open CategoryTheory
 
 open CategoryTheory.Limits
 
@@ -191,8 +189,6 @@ lemma preservesBinaryBiproducts_of_preservesBiproducts (F : C ⥤ D) [PreservesZ
 attribute [instance 100] PreservesBinaryBiproducts.preserves
 
 end Limits
-
-open CategoryTheory.Limits
 
 namespace Functor
 

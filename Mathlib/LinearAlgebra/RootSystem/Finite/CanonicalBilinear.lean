@@ -39,7 +39,7 @@ Weyl group.
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie groups and Lie algebras. Chapters 4--6_]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_]
 * {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 -/
 
@@ -182,7 +182,7 @@ end Fintype
 section IsValuedIn
 
 variable (S : Type*) [CommRing S] [Algebra S R] [FaithfulSMul S R] [Module S M]
-  [IsScalarTower S R M] [Module S N] [IsScalarTower S R N] [P.IsValuedIn S] [Fintype ι] {i j : ι}
+  [IsScalarTower S R M] [Module S N] [IsScalarTower S R N] [P.IsValuedIn S] [Fintype ι]
 
 /-- Polarization restricted to `S`-span of roots. -/
 def PolarizationIn : P.rootSpan S →ₗ[S] N :=

@@ -30,7 +30,7 @@ open Function Module
 
 namespace Algebra
 
-variable {R A M : Type*}
+variable {R A : Type*}
 
 section Semiring
 
@@ -169,7 +169,7 @@ abbrev semiringToRing (R : Type*) [CommRing R] [Semiring A] [Algebra R A] : Ring
   { __ := (inferInstance : Semiring A)
     __ := Module.addCommMonoidToAddCommGroup R
     intCast := fun z => algebraMap R A z
-    intCast_ofNat := fun z => by simp only [Int.cast_natCast, map_natCast]
+    intCast_ofNat := fun z => by simp
     intCast_negSucc := fun z => by simp }
 
 /-- The `CommRing` structure on a `CommSemiring` induced by a ring morphism from a `CommRing`. -/
@@ -192,8 +192,6 @@ instance {R : Type*} [Ring R] : Algebra (Subring.center R) R where
 end Ring
 
 end Algebra
-
-open scoped Algebra
 
 namespace Module
 
