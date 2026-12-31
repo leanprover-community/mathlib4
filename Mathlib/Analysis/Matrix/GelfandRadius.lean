@@ -1,17 +1,23 @@
 /-
 Copyright (c) 2026 Thomas Browning. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Thomas Browning
+Authors: Thomas Browning, Matteo Cipollina, Michail Karatarakis
 -/
 module
 
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+public import Mathlib.Analysis.Normed.Algebra.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Stochastic
+
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 
 /-!
 # Golfand radius of matrices
 
 This file proves some results on the Gelfand radius of matrices with respect to the operator norm.
+It also bounds the operator norm of row-stochastic matrices, and the spectral radius and Gelfand
+radius of row- and column-stochastic matrices.
 -/
 
 public section
@@ -51,6 +57,82 @@ theorem gelfandRadius_blockDiagonal (M : n → Matrix m m R) :
     gelfandRadius (Matrix.blockDiagonal M) = ⨆ i, gelfandRadius (M i) := by
   have h : Isometry (Matrix.blockDiagonalRingHom m n R) := linfty_opNorm_isometry_blockDiagonal
   exact (h.gelfandRadius_map M).trans (Pi.gelfandRadius_eq M)
+
+section Stochastic
+
+open scoped ComplexOrder
+
+variable {𝕜 : Type*} [RCLike 𝕜] {A : Matrix n n 𝕜}
+
+theorem linfty_opNorm_eq_one_of_mem_rowStochastic [Nonempty n] (hA : A ∈ rowStochastic 𝕜 n) :
+    ‖A‖ = 1 := by
+  have hrow (i : n) : ∑ j, ‖A i j‖₊ = 1 := NNReal.eq <| RCLike.ofReal_injective (K := 𝕜) <| by
+    push_cast [RCLike.norm_of_nonneg' (nonneg_of_mem_rowStochastic hA)]
+    exact sum_row_of_mem_rowStochastic hA i
+  simp [linfty_opNorm_def, hrow, Finset.sup_const Finset.univ_nonempty]
+
+theorem linfty_opNorm_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) : ‖A‖ ≤ 1 := by
+  cases isEmpty_or_nonempty n
+  · simp [Subsingleton.elim A 0]
+  · exact (linfty_opNorm_eq_one_of_mem_rowStochastic hA).le
+
+theorem norm_mulVec_le_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) (v : n → 𝕜) :
+    ‖A *ᵥ v‖ ≤ ‖v‖ := by
+  grw [linfty_opNorm_mulVec, linfty_opNorm_le_one_of_mem_rowStochastic hA, one_mul]
+
+theorem norm_vecMul_le_of_mem_colStochastic (hA : A ∈ colStochastic 𝕜 n) (v : n → 𝕜) :
+    ‖v ᵥ* A‖ ≤ ‖v‖ := by
+  simpa [mulVec_transpose] using norm_mulVec_le_of_mem_rowStochastic
+    (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA) v
+
+theorem spectralRadius_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) :
+    spectralRadius 𝕜 A ≤ 1 :=
+  (spectralRadius_le_eNorm 𝕜 A).trans <| by
+    rw [eNorm_eq_nnNorm]
+    exact_mod_cast linfty_opNorm_le_one_of_mem_rowStochastic hA
+
+theorem spectralRadius_le_one_of_mem_colStochastic (hA : A ∈ colStochastic 𝕜 n) :
+    spectralRadius 𝕜 A ≤ 1 := by
+  simpa [spectralRadius_eq_of_unital, spectrum_transpose] using
+    spectralRadius_le_one_of_mem_rowStochastic
+      (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA)
+
+theorem spectralRadius_eq_one_of_mem_rowStochastic [Nonempty n] (hA : A ∈ rowStochastic 𝕜 n) :
+    spectralRadius 𝕜 A = 1 := by
+  have h : (1 : 𝕜) ∈ spectrum 𝕜 A := by
+    rw [spectrum.mem_iff, isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not,
+      ← exists_mulVec_eq_zero_iff]
+    exact ⟨1, one_ne_zero, by simp [sub_mulVec, one_vecMul_of_mem_rowStochastic hA]⟩
+  refine (spectralRadius_le_one_of_mem_rowStochastic hA).antisymm ?_
+  rw [spectralRadius_eq_of_unital]
+  simpa using le_iSup₂ (f := fun k (_ : k ∈ spectrum 𝕜 A) ↦ ‖k‖ₑ) 1 h
+
+theorem spectralRadius_eq_one_of_mem_colStochastic [Nonempty n] (hA : A ∈ colStochastic 𝕜 n) :
+    spectralRadius 𝕜 A = 1 := by
+  simpa [spectralRadius_eq_of_unital, spectrum_transpose] using
+    spectralRadius_eq_one_of_mem_rowStochastic
+      (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA)
+
+theorem gelfandRadius_le_one_of_mem_rowStochastic (hA : A ∈ rowStochastic 𝕜 n) :
+    gelfandRadius A ≤ 1 :=
+  (gelfandRadius_le_norm A).trans (linfty_opNorm_le_one_of_mem_rowStochastic hA)
+
+theorem gelfandRadius_le_one_of_mem_colStochastic (hA : A ∈ colStochastic 𝕜 n) :
+    gelfandRadius A ≤ 1 := by
+  simpa using gelfandRadius_le_one_of_mem_rowStochastic
+    (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA)
+
+theorem gelfandRadius_eq_one_of_mem_rowStochastic [Nonempty n] (hA : A ∈ rowStochastic 𝕜 n) :
+    gelfandRadius A = 1 :=
+  (gelfandRadius_eq_of_norm_pow_eq (b := (1 : Matrix n n 𝕜)) fun k ↦ by
+    simp [linfty_opNorm_eq_one_of_mem_rowStochastic (pow_mem hA k)]).trans gelfandRadius_one
+
+theorem gelfandRadius_eq_one_of_mem_colStochastic [Nonempty n] (hA : A ∈ colStochastic 𝕜 n) :
+    gelfandRadius A = 1 := by
+  simpa using gelfandRadius_eq_one_of_mem_rowStochastic
+    (transpose_mem_rowStochastic_iff_mem_colStochastic.2 hA)
+
+end Stochastic
 
 end Matrix
 
