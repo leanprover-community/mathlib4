@@ -430,7 +430,7 @@ lemma Ideal.depth_shrink (I : Ideal R) : I.depth ↧(Shrink.{v} R) = I.depth ↧
 
 end
 
-lemma ModuleCat.depth_quotSMulTop_add_one_eq_depth (N M : ModuleCat.{v} R) (x : R)
+lemma ModuleCat.depth_quotSMulTop_add_one_eq_depth (N M : ModuleCat.{v} R) {x : R}
     (reg : IsSMulRegular M x) (mem : x ∈ Module.annihilator R N) :
     N.depth ↧(QuotSMulTop x M) + 1 = N.depth M := by
   simp only [ModuleCat.depth, add_comm]
@@ -473,7 +473,7 @@ lemma ModuleCat.depth_quotSMulTop_add_one_eq_depth (N M : ModuleCat.{v} R) (x : 
 lemma Ideal.depth_quotSMulTop_add_one_eq_depth (I : Ideal R) (M : ModuleCat.{v} R) (x : R)
     (reg : IsSMulRegular M x) (mem : x ∈ I) :
     I.depth ↧(QuotSMulTop x M) + 1 = I.depth M := by
-  apply ModuleCat.depth_quotSMulTop_add_one_eq_depth _ M x reg
+  apply ModuleCat.depth_quotSMulTop_add_one_eq_depth _ M reg
   simpa [LinearEquiv.annihilator_eq (Shrink.linearEquiv R (R ⧸ I)), Ideal.annihilator_quotient]
 
 lemma IsLocalRing.depth_quotSMulTop_add_one_eq_depth [IsLocalRing R] (M : ModuleCat.{v} R)
@@ -499,7 +499,7 @@ lemma ModuleCat.depth_quotient_ofList_smul_top_add_length_eq_depth (N M : Module
       have : IsSMulRegular M x := ((isWeaklyRegular_cons_iff M _ _).mp reg).1
       rw [depth_eq_of_iso_right N
         (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M x rs').toModuleIso,
-        ← depth_quotSMulTop_add_one_eq_depth N M x this (h x List.mem_cons_self),
+        ← depth_quotSMulTop_add_one_eq_depth N M this (h x List.mem_cons_self),
         ← hn ↧(QuotSMulTop x M) rs' ((isWeaklyRegular_cons_iff M _ _).mp reg).2
         (fun r hr ↦ h r (List.mem_cons_of_mem x hr)) len, add_assoc]
 
