@@ -209,14 +209,15 @@ theorem _root_.DirectSum.IsInternal.map₂_mk (hm : IsInternal ℳ) (hn : IsInte
     IsInternal fun pq : ι × κ ↦ Submodule.map₂ (mk R M N) (ℳ pq.1) (𝒩 pq.2) := by
   have := hm.chooseDecomposition
   have := hn.chooseDecomposition
-  convert (isInternal_range_lof R (P := fun pq : ι × κ ↦ ℳ pq.1 ⊗[R] 𝒩 pq.2)).submodule_map
-    (congr (decomposeLinearEquiv ℳ) (decomposeLinearEquiv 𝒩) ≪≫ₗ
-      TensorProduct.directSum R R (ℳ ·) (𝒩 ·)).symm using 1
-  funext ⟨p, q⟩
-  rw [← range_mapIncl, ← LinearMap.range_comp]
-  congr 1
-  ext x y
-  simp
+  have key : toModule R (ι × κ) _ (fun pq : ι × κ ↦ mapIncl (ℳ pq.1) (𝒩 pq.2)) =
+      (congr (decomposeLinearEquiv ℳ) (decomposeLinearEquiv 𝒩) ≪≫ₗ
+        TensorProduct.directSum R R (ℳ ·) (𝒩 ·)).symm.toLinearMap := by
+    ext ⟨p, q⟩ x y
+    simp [directSum_symm_lof_tmul (R := R) (S := R) (M₁ := (ℳ ·)) (M₂ := (𝒩 ·)) p x q y]
+  convert isInternal_range_of_bijective (fun pq : ι × κ ↦ mapIncl (ℳ pq.1) (𝒩 pq.2)) ?_ using 2
+  · exact (range_mapIncl _ _).symm
+  · rw [key]
+    exact LinearEquiv.bijective _
 
 variable [DecidableEq μ]
 
