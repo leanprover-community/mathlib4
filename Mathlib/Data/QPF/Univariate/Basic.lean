@@ -59,7 +59,7 @@ namespace QPF
 
 variable {F : Type u → Type v} [q : QPF F]
 
-open Functor (Liftp Liftr)
+open Functor (Liftp)
 
 /-
 Show that every qpf is a lawful functor.
@@ -309,7 +309,7 @@ namespace QPF
 
 variable {F : Type u → Type u} [q : QPF F]
 
-open Functor (Liftp Liftr)
+open Functor (Liftr)
 
 /-- does recursion on `q.P.M` using `g : α → F α` rather than `g : α → P α` -/
 def corecF {α : Type _} (g : α → F α) : α → q.P.M :=
@@ -493,7 +493,7 @@ namespace QPF
 
 variable {F : Type u → Type u} [q : QPF F]
 
-open Functor (Liftp Liftr supp)
+open Functor (Liftp supp)
 
 open Set
 

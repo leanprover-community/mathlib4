@@ -15,7 +15,7 @@ public section
 
 noncomputable section
 
-open scoped Uniformity Topology
+open scoped Uniformity
 open Filter UniformSpace Function Set
 
 universe u

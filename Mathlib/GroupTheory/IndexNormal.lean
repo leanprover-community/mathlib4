@@ -25,7 +25,7 @@ public section
 
 assert_not_exists Field
 
-open MulAction MonoidHom Nat
+open MulAction Nat
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 

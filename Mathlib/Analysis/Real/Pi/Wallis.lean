@@ -35,7 +35,7 @@ algebraic manipulation.
 
 open scoped Real Topology Nat
 
-open Filter Finset intervalIntegral
+open Filter Finset
 
 namespace Real
 

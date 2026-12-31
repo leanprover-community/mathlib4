@@ -42,7 +42,7 @@ in the sense that either `R` is an `S`-algebra or `S` is an `R`-algebra.
 -/
 
 open Lean hiding Module
-open Meta Elab Qq Mathlib.Tactic Mathlib.Meta AtomM
+open Meta Qq Mathlib.Meta
 
 public meta section
 
@@ -290,7 +290,7 @@ def ringCompute (cR : Algebra.Cache sR) (cA : Algebra.Cache sA) :
 
 end BaseType
 
-open Lean Parser.Tactic Elab Command Elab.Tactic Meta Qq
+open Elab.Tactic
 
 theorem Nat.cast_eq_algebraMap (A : Type*) [CommSemiring A] (n : ℕ) :
     Nat.cast n = algebraMap ℕ A n := rfl

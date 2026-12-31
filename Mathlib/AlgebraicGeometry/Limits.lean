@@ -33,7 +33,7 @@ suppress_compilation
 
 universe u v
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 attribute [local instance] Opposite.small
 

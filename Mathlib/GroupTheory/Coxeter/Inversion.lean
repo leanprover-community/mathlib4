@@ -51,7 +51,7 @@ assert_not_exists TwoSidedIdeal
 
 namespace CoxeterSystem
 
-open List Function
+open List
 
 variable {B : Type*}
 variable {W : Type*} [Group W]

@@ -16,7 +16,8 @@ import Mathlib.Topology.Algebra.Group.Subgroup
 
 public section
 
-open Set Filter TopologicalSpace Function Topology Pointwise MulOpposite
+open Set Filter Function MulOpposite
+open scoped Topology Pointwise
 
 universe u v w x
 

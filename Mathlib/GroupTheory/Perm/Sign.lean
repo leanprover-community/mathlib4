@@ -33,7 +33,7 @@ Other lemmas have been moved to `Mathlib/GroupTheory/Perm/Finite.lean`
 
 universe u v
 
-open Equiv Function Fintype Finset
+open Function Finset
 
 variable {α : Type u} [DecidableEq α] {β : Type v}
 

@@ -1046,7 +1046,7 @@ unsafe instance : Repr ℝ≥0 where
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open scoped Qq
 
 alias ⟨_, nnreal_coe_pos⟩ := coe_pos
 

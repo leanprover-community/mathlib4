@@ -46,7 +46,6 @@ def cons (a : α) (v : Vector3 α n) : Vector3 α (n + 1) := fun i => by
   · exact v
 
 section
-open Lean
 
 scoped macro_rules | `([$l,*]) => `(expand_foldr% (h t => cons h t) nil [$(.ofElems l),*])
 

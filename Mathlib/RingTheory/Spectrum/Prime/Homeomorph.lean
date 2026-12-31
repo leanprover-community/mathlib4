@@ -27,7 +27,7 @@ homeomorphism, i.e. it stays a homeomorphism after arbitrary base change.
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 variable (k K R S : Type*) [Field k] [Field K] [Algebra k K] [CommRing R] [Algebra k R] [CommRing S]
 

@@ -871,8 +871,6 @@ variable {a b : α}
 
 /-! ### `(WithBot α)ᵒᵈ ≃ WithTop αᵒᵈ`, `(WithTop α)ᵒᵈ ≃ WithBot αᵒᵈ` -/
 
-open Function
-
 /-- `WithBot.toDual` is the equivalence sending `⊥` to `⊤` and any `a : α` to `toDual a : αᵒᵈ`.
 See `WithBot.toDualTopEquiv` for the related order-iso. -/
 @[to_dual

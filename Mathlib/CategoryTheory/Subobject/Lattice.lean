@@ -105,7 +105,7 @@ section ZeroOrderBot
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- The object underlying `⊥ : Subobject B` is (up to isomorphism) the zero object. -/
 def botCoeIsoZero {B : C} : ((⊥ : MonoOver B) : C) ≅ 0 :=
@@ -292,7 +292,7 @@ section ZeroOrderBot
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- The object underlying `⊥ : Subobject B` is (up to isomorphism) the zero object. -/
 def botCoeIsoZero {B : C} : ((⊥ : Subobject B) : C) ≅ 0 :=
@@ -741,7 +741,7 @@ section ZeroObject
 
 variable [HasZeroMorphisms C] [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- A nonzero object has nontrivial subobject lattice. -/
 theorem nontrivial_of_not_isZero {X : C} (h : ¬IsZero X) : Nontrivial (Subobject X) :=

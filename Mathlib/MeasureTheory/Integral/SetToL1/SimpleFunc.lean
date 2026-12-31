@@ -20,7 +20,8 @@ the continuous linear map `L1.SimpleFunc.setToL1SCLM`.
 
 noncomputable section
 
-open Set ENNReal
+open Set
+open scoped ENNReal
 
 namespace MeasureTheory
 

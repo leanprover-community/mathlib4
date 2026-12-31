@@ -26,7 +26,8 @@ similar result has also been independently formalized by Vlad Tsyrklevich
 
 @[expose] public section
 
-open Topology Filter Set Real
+open Filter Set Real
+open scoped Topology
 
 namespace TopologistsSineCurve
 

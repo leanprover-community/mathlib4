@@ -20,7 +20,7 @@ public import Mathlib.Data.Set.Image
 
 variable {α β γ : Type*} {ι : Sort*} {π : α → Type*}
 
-open Equiv.Perm Function
+open Function
 
 namespace Set
 

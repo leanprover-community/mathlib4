@@ -21,8 +21,8 @@ public import Mathlib.Topology.Order.LiminfLimsup
 
 noncomputable section
 
-open Filter Function Metric Set Topology
-open scoped Finset ENNReal NNReal
+open Filter Metric Set
+open scoped ENNReal NNReal Topology
 
 variable {α : Type*} {X : Type*} {γ : Type*}
 
@@ -31,8 +31,6 @@ namespace ENNReal
 variable {a b : ℝ≥0∞} {r : ℝ≥0} {x : ℝ≥0∞} {ε : ℝ≥0∞}
 
 section TopologicalSpace
-
-open TopologicalSpace
 
 theorem isOpen_ne_top : IsOpen { a : ℝ≥0∞ | a ≠ ∞ } := isOpen_ne
 
@@ -554,8 +552,6 @@ section
 
 variable [EMetricSpace X]
 
-open ENNReal Filter
-
 /-- In an emetric ball, the distance between points is everywhere finite -/
 theorem edist_ne_top_of_mem_ball {a : X} {r : ℝ≥0∞} (x y : eball a r) : edist x.val y.val ≠ ∞ :=
   ne_of_lt <|
@@ -580,8 +576,6 @@ end
 section
 
 variable [PseudoEMetricSpace α]
-
-open EMetric
 
 theorem tendsto_iff_edist_tendsto_0 {l : Filter X} {f : X → α} {y : α} :
     Tendsto f l (𝓝 y) ↔ Tendsto (fun x => edist (f x) y) l (𝓝 0) := by

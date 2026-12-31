@@ -28,8 +28,6 @@ are affinely independent.
 
 @[expose] public section
 
-open Finset Set
-
 namespace Geometry
 
 namespace AbstractSimplicialComplex

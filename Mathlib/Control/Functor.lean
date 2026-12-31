@@ -206,10 +206,6 @@ end Comp
 
 namespace Comp
 
-open Function hiding comp
-
-open Functor
-
 variable {F : Type u → Type w} {G : Type v → Type u}
 variable [Applicative F] [Applicative G]
 

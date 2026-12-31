@@ -25,7 +25,7 @@ import Mathlib.Order.Filter.AtTopBot.Finset
 
 noncomputable section
 
-open Filter Function
+open Filter
 
 open scoped Topology
 

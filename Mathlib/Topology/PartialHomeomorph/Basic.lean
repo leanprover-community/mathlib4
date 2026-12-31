@@ -20,7 +20,7 @@ public import Mathlib.Topology.PartialHomeomorph.Defs
 
 @[expose] public section
 
-open Function Set Topology
+open Set Topology
 
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 

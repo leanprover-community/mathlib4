@@ -30,7 +30,7 @@ We also define the pushforward of a presheaf by a proper map.
 
 universe w v u
 
-open Topology CategoryTheory TopologicalSpace Opposite Limits Compacts
+open CategoryTheory TopologicalSpace Opposite Limits Compacts
 
 variable {A : Type u} [Category.{v} A] {X : TopCat.{w}}
 
@@ -401,7 +401,7 @@ namespace KPresheaf
 
 variable [HasFilteredColimitsOfSize.{w, w} A] [HasCofilteredLimitsOfSize.{w, w} A]
 
-open TopCat Presheaf Compacts Opens
+open Presheaf Opens
 
 namespace adjunction
 

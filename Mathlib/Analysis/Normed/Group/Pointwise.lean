@@ -19,7 +19,8 @@ Notably, we show that the sum of bounded sets remain bounded.
 
 public section
 
-open Metric Set Pointwise Topology
+open Metric Set
+open scoped Pointwise
 
 variable {E : Type*}
 
@@ -94,8 +95,6 @@ section SeminormedCommGroup
 variable [SeminormedCommGroup E] {δ : ℝ} {s : Set E} {x y : E}
 
 section EMetric
-
-open EMetric
 
 @[to_additive (attr := simp)]
 theorem infEDist_inv_inv (x : E) (s : Set E) : infEDist x⁻¹ s⁻¹ = infEDist x s := by

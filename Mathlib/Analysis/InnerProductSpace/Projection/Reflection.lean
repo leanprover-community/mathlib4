@@ -22,7 +22,7 @@ namespace Submodule
 
 section reflection
 
-open Submodule RCLike
+open RCLike
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]

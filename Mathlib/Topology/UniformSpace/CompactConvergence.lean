@@ -87,8 +87,8 @@ so that the resulting instance uses the compact-open topology.
 
 @[expose] public section
 
-open Filter Set Topology UniformSpace
-open scoped Uniformity UniformConvergence
+open Filter Set UniformSpace
+open scoped Uniformity UniformConvergence Topology
 
 universe u₁ u₂ u₃
 variable {α : Type u₁} {β : Type u₂} [TopologicalSpace α] [UniformSpace β]

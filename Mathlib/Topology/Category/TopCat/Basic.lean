@@ -23,7 +23,7 @@ resp. right adjoint to the forgetful functor, see
 
 assert_not_exists Module
 
-open CategoryTheory TopologicalSpace Topology
+open CategoryTheory Topology
 
 universe u
 

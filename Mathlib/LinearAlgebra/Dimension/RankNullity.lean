@@ -28,7 +28,7 @@ See `nonempty_oreSet_of_strongRankCondition` for a start.
 public section
 universe u v
 
-open Function Set Cardinal Module Submodule LinearMap
+open Function Set Cardinal Module Submodule
 
 variable {R} {M M₁ : Type u} {M' : Type v} [Ring R]
 variable [AddCommGroup M] [AddCommGroup M₁] [AddCommGroup M']
@@ -208,7 +208,7 @@ theorem Submodule.exists_smul_notMem_of_rank_lt {N : Submodule R M}
   simp_rw [← N.mkQ_apply, ← map_smul, N.mkQ_apply, ne_eq, Submodule.Quotient.mk_eq_zero] at this
   exact this
 
-open Cardinal Submodule Function LinearMap
+open LinearMap
 
 theorem Submodule.rank_sup_add_rank_inf_eq (s t : Submodule R M) :
     Module.rank R (s ⊔ t : Submodule R M) + Module.rank R (s ⊓ t : Submodule R M) =
@@ -227,8 +227,6 @@ theorem Submodule.rank_add_le_rank_add_rank (s t : Submodule R M) :
   exact self_le_add_right _ _
 
 section Finrank
-
-open Submodule Module
 
 variable [StrongRankCondition R]
 
@@ -281,8 +279,6 @@ lemma Submodule.disjoint_ker_of_finrank_le [IsDomain R] [IsTorsionFree R M] {N :
 end Finrank
 
 section
-
-open Submodule Module
 
 variable [StrongRankCondition R] [Module.Finite R M]
 

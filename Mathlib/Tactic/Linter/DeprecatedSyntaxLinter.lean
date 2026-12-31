@@ -25,7 +25,7 @@ It is not inherently limited to tactics.
 
 meta section
 
-open Lean Elab Linter
+open Lean Linter
 
 namespace Mathlib.Linter.Style
 

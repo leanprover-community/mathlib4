@@ -19,9 +19,7 @@ similar statement about irrational numbers.
 
 public section
 
-open scoped Filter
-
-open Filter Set Metric
+open Set Metric
 
 theorem setOfPred_liouville_eq_iInter_iUnion :
     { x | Liouville x } =

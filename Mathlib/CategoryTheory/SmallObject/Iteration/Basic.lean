@@ -65,7 +65,7 @@ universe w v v' u u'
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 namespace SmallObject
 

@@ -55,7 +55,7 @@ We then use a limit argument to cover the case when either of the sides are `0`.
 
 @[expose] public section
 
-open Set Filter Function Complex
+open Set Filter Function
 
 open scoped Topology
 

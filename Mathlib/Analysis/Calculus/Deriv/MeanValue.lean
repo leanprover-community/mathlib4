@@ -61,7 +61,7 @@ is not differentiable on the right at that point, and similarly differentiabilit
 
 public section
 
-open Set Function Filter
+open Set Filter
 open scoped Topology
 
 /-! ### Functions `[a, b] → ℝ`. -/

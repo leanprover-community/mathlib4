@@ -43,7 +43,7 @@ metrizable space, uniform space
 
 @[expose] public section
 
-open Set Function Metric List Filter
+open Set Metric List Filter
 open scoped NNReal SetRel Uniformity
 
 variable {X : Type*}

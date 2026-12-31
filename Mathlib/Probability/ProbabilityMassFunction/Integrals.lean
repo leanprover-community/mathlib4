@@ -20,7 +20,7 @@ public section
 
 namespace PMF
 
-open MeasureTheory NNReal ENNReal TopologicalSpace
+open MeasureTheory
 
 section General
 

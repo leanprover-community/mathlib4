@@ -56,8 +56,6 @@ noncomputable section
 
 universe v v₂ u u' u₂
 
-open CategoryTheory
-
 open CategoryTheory.Limits.WalkingParallelPair
 
 namespace CategoryTheory.Limits
@@ -582,7 +580,7 @@ section HasZeroObject
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- The morphism from the zero object determines a cone on a kernel diagram -/
 @[to_dual (attr := simps! pt)
@@ -769,7 +767,7 @@ section HasZeroObject
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- The kernel of the cokernel of an epimorphism is an isomorphism -/
 @[to_dual /-- The cokernel of the kernel of a monomorphism is an isomorphism -/]

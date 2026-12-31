@@ -18,7 +18,7 @@ This file was split from `Mathlib/Data/Num/Lemmas.lean` to keep the former under
 
 public section
 
-open Int
+open scoped Int
 
 attribute [local simp] add_assoc
 

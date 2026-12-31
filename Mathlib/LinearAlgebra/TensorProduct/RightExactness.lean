@@ -89,7 +89,8 @@ assert_not_exists Cardinal
 
 section Modules
 
-open TensorProduct LinearMap
+open LinearMap
+open scoped TensorProduct
 
 section Semiring
 
@@ -465,8 +466,6 @@ end Modules
 section Algebras
 
 open Algebra.TensorProduct
-
-open scoped TensorProduct
 
 variable
     {R : Type*} [CommSemiring R]

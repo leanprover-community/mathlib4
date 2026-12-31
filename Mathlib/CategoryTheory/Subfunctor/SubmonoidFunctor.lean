@@ -29,8 +29,6 @@ We provide the complete lattice structure and the basic functoriality properties
 
 universe w v u
 
-open CategoryTheory
-
 namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] {M : C ⥤ MonCat.{w}}

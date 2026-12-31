@@ -32,7 +32,7 @@ convex open neighborhoods of zero.
 
 @[expose] public section
 
-open NormedField Set
+open Set
 
 open scoped Topology
 

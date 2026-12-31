@@ -35,7 +35,7 @@ universe u v w
 
 namespace Matrix
 
-open Finset Matrix Polynomial
+open Finset Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable {m n : Type*} [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n]

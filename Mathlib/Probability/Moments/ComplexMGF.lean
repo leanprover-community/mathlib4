@@ -57,7 +57,7 @@ properties of the mgf from those of the characteristic function).
 
 open MeasureTheory Filter Real Complex
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology
+open scoped Topology
 
 namespace ProbabilityTheory
 

@@ -28,7 +28,7 @@ We also give the ranges of `pullback.fst`, `pullback.snd` and `pullback.map`.
 
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace IsLocalRing TensorProduct
+open CategoryTheory Limits
 
 noncomputable section
 

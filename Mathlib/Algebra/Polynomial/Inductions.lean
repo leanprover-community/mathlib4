@@ -18,7 +18,7 @@ This file contains lemmas dealing with different flavours of induction on polyno
 
 noncomputable section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 

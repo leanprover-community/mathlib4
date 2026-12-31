@@ -42,7 +42,7 @@ section
 
 variable [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
 
-open Function (Injective Surjective Exact)
+open Function (Surjective Exact)
 open IsLocalRing TensorProduct
 
 local notation "k" => ResidueField R
@@ -382,7 +382,7 @@ end
 
 namespace Module
 
-open Ideal TensorProduct Submodule
+open Ideal TensorProduct
 
 variable (R M) [Finite (MaximalSpectrum R)] [AddCommGroup M] [Module R M]
 

@@ -48,13 +48,14 @@ arbitrary commutative rings.
 
 ## References
 
-* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative algebra, Chapters 1–7_]
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_]
 -/
 
 public section
 
 open Valuation ValuativeRel IsValuativeTopology UniformSpace MonoidWithZeroHom ValueGroup₀
-open Set Filter Topology
+open Set Filter
+open scoped Topology
 
 variable {R K Γ₀ : Type*}
 
@@ -70,8 +71,6 @@ not vanish, for any topology on `Γ₀`. -/
 theorem continuousAt_valuation_of_ne_zero [TopologicalSpace Γ₀] {x : R} (h : v x ≠ 0) :
     ContinuousAt v x :=
   Filter.EventuallyEq.continuousAt (y := v x) (v.locally_const h)
-
-open WithZeroTopology
 
 /-- For `y : K` with `v y ≠ 0`, the open ball `{x | v x < v y}` is a neighbourhood of `0`. -/
 theorem eventually_lt_nhds_zero {y : R} (hy : v y ≠ 0) : ∀ᶠ x in 𝓝 (0 : R), v x < v y :=
@@ -210,7 +209,7 @@ namespace Valuation
 
 variable [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀) [v.Compatible]
 
-open WithZeroTopology
+open scoped WithZeroTopology
 
 /-- The underlying auxiliary function of the valuation extension of a valued field
 to its completion. -/

@@ -55,7 +55,7 @@ birkhoff, representation, stone duality, lattice embedding
 
 @[expose] public section
 
-open Finset Function UpperSet LowerSet
+open Finset Function LowerSet
 
 variable {α : Type*}
 

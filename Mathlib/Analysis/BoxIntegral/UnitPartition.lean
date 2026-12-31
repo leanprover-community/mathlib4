@@ -84,7 +84,7 @@ end hasIntegralVertices
 
 namespace BoxIntegral.unitPartition
 
-open Bornology MeasureTheory Fintype BoxIntegral
+open Bornology MeasureTheory Fintype
 
 variable (n : ℕ)
 

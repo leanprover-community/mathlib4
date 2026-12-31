@@ -354,7 +354,7 @@ theorem coeff_zero_X_mul (φ : R⟦X⟧) : coeff 0 (X * φ) = 0 := by simp
 theorem constantCoeff_surj : Function.Surjective (constantCoeff (R := R)) :=
   fun r => ⟨C r, constantCoeff_C r⟩
 
--- The following section duplicates the API of `Mathlib.Data.Polynomial.Coeff` and should attempt
+-- The following section duplicates the API of `Mathlib.Algebra.Polynomial.Coeff` and should attempt
 -- to keep up to date with that
 section
 
@@ -557,7 +557,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-open Finset Nat
+open Finset
 
 /-- The ring homomorphism taking a power series `f(X)` to `f(aX)`. -/
 noncomputable def rescale (a : R) : R⟦X⟧ →+* R⟦X⟧ where
@@ -632,7 +632,7 @@ end CommSemiring
 
 section CommSemiring
 
-open Finset.HasAntidiagonal Finset
+open Finset
 
 variable {R : Type*} [CommSemiring R] {ι : Type*}
 
@@ -765,7 +765,7 @@ end PowerSeries
 
 namespace Polynomial
 
-open Finsupp Polynomial
+open Finsupp
 
 section Semiring
 variable {R : Type*} [Semiring R] (φ ψ : R[X])
@@ -937,7 +937,7 @@ namespace PowerSeries
 
 section Algebra
 
-open Polynomial
+open scoped Polynomial
 
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : R⟦X⟧)
 

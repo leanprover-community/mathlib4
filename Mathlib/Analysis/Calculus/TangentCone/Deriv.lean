@@ -17,7 +17,8 @@ TODO: Hannah Scholz is working on the converse.
 
 @[expose] public section
 
-open Filter Set Topology NNReal
+open Filter Set
+open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {s : Set E} {x y : E} {γ : ℝ → E} {t₀ : ℝ}

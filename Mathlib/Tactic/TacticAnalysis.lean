@@ -44,7 +44,7 @@ in the future. Please do not rely on this interface being stable.
 
 public meta section
 
-open Lean Elab Term Command Linter
+open Lean Elab Command Linter
 
 /-- The tactic analysis framework hooks into the linter to run analysis rounds on sequences
 of tactics.

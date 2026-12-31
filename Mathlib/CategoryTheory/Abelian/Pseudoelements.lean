@@ -76,11 +76,7 @@ writing `g a` raises a "function expected" error. This error can be fixed by wri
 
 @[expose] public section
 
-open CategoryTheory
-
 open CategoryTheory.Limits
-
-open CategoryTheory.Abelian
 
 open CategoryTheory.Preadditive
 

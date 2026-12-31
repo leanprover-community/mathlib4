@@ -402,8 +402,6 @@ theorem IsPreirreducible.interior (ht : IsPreirreducible t) : IsPreirreducible (
 
 section
 
-open Set.Notation
-
 @[stacks 004Z]
 lemma IsPreirreducible.preimage_of_dense_isPreirreducible_fiber
     {V : Set Y} (hV : IsPreirreducible V) (f : X → Y) (hf' : IsOpenMap f)

@@ -39,8 +39,7 @@ gives the q-expansion with a Riemann zeta factor, which we simplify using the fo
 
 public section
 
-open Set Metric TopologicalSpace Function Filter Complex ArithmeticFunction
-  ModularForm EisensteinSeries UpperHalfPlane
+open Set Function Filter Complex ModularForm EisensteinSeries UpperHalfPlane
 
 open scoped Real Nat ArithmeticFunction.sigma Topology
 
@@ -302,8 +301,6 @@ lemma EisensteinSeries.q_expansion_bernoulli {k : ℕ} (hk : 3 ≤ k) (hk2 : Eve
   rw [eisensteinSeries_coeff_identity hk2 (by grind), neg_mul, ← sub_eq_add_neg]
 
 section NonZero
-
-open ModularFormClass
 
 local notation "𝕢" => Periodic.qParam
 

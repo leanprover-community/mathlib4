@@ -24,8 +24,8 @@ ambient space, which allows us to relate `AnalyticWithinAt` to analyticity of a 
 
 public section
 
-open scoped Topology Filter ENNReal
-open Set Filter Metric
+open scoped Topology ENNReal
+open Set Metric
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 

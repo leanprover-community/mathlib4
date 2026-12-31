@@ -273,7 +273,7 @@ theorem reduce_cons_reduce (a : α × Bool) : reduce (a :: reduce L) = reduce (a
 theorem reduce_invRev_left_cancel : reduce (invRev L ++ L) = [] := by
   simp [← toWord_mk, ← mul_mk, ← inv_mk]
 
-open List -- for <+ notation
+open scoped List -- for <+ notation
 
 @[to_additive]
 lemma toWord_mul_sublist (x y : FreeGroup α) : (x * y).toWord <+ x.toWord ++ y.toWord := by

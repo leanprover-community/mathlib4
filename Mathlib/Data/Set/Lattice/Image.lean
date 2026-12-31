@@ -39,7 +39,7 @@ In lemma names,
 
 public section
 
-open Function Set
+open Function
 
 universe u
 
@@ -180,8 +180,6 @@ theorem image2_sInter_left_subset (S : Set (Set α)) (t : Set β) (f : α → β
 /-! ### `restrictPreimage` -/
 
 section
-
-open Function
 
 variable {f : α → β} {U : ι → Set β} (hU : iUnion U = univ)
 include hU

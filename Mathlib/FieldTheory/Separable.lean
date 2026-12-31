@@ -30,7 +30,7 @@ properties about separable polynomials here.
 
 universe u v w
 
-open Polynomial Finset
+open Finset
 
 namespace Polynomial
 
@@ -764,8 +764,6 @@ end IntermediateField
 end Field
 
 section AlgEquiv
-
-open RingHom RingEquiv
 
 variable {A₁ B₁ A₂ B₂ : Type*} [Field A₁] [Ring B₁] [Field A₂] [Ring B₂]
     [Algebra A₁ B₁] [Algebra A₂ B₂] (e₁ : A₁ ≃+* A₂) (e₂ : B₁ ≃+* B₂)

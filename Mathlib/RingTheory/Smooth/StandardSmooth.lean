@@ -55,7 +55,7 @@ in June 2024.
 
 universe t t' w w' u v
 
-open TensorProduct
+open scoped TensorProduct
 
 variable (n m : ℕ)
 

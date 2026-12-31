@@ -53,8 +53,6 @@ This definition is equivalent to left exact functors (functors that preserves fi
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 open Opposite

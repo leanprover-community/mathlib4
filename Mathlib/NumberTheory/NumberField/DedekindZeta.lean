@@ -36,7 +36,7 @@ variable (K : Type*) [Field K] [NumberField K]
 
 noncomputable section
 
-open Filter Ideal NumberField.InfinitePlace NumberField.Units nonZeroDivisors
+open Filter Ideal NumberField.InfinitePlace NumberField.Units
 
 open scoped Topology
 

@@ -74,8 +74,6 @@ Theorem 1.28 in {cite "kallenberg2017"}[O. Kallenberg, Random Measures, Theory a
 
 open MeasureTheory Set Filter ENNReal
 
-open scoped NNReal MeasureTheory Topology ProbabilityTheory
-
 namespace ProbabilityTheory.Kernel
 
 variable {α γ : Type*} {mα : MeasurableSpace α} {mγ : MeasurableSpace γ} {κ η : Kernel α γ}

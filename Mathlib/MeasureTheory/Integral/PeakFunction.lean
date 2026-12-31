@@ -37,7 +37,7 @@ Note that there are related results about convolution with respect to peak funct
 
 public section
 
-open Set Filter MeasureTheory MeasureTheory.Measure TopologicalSpace Metric
+open Filter MeasureTheory MeasureTheory.Measure TopologicalSpace Metric
 
 open scoped Topology ENNReal
 

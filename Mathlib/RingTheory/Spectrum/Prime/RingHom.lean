@@ -35,8 +35,6 @@ def PrimeSpectrum.comap {R S : Type*} [CommSemiring R] [CommSemiring S] (f : R �
 
 namespace PrimeSpectrum
 
-open RingHom
-
 variable {R S} {S' : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring S']
 
 variable (f : R →+* S)
@@ -269,7 +267,7 @@ lemma PrimeSpectrum.mem_range_comap_iff {p : PrimeSpectrum R} :
   rintro ⟨q, _, hq⟩
   exact ⟨⟨q, inferInstance⟩, PrimeSpectrum.ext hq⟩
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- A prime `p` is in the range of `Spec S → Spec R` if the fiber over `p` is nontrivial. -/
 lemma PrimeSpectrum.nontrivial_iff_mem_rangeComap {S : Type*} [CommRing S]

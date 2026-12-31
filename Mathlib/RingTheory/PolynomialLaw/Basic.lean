@@ -54,8 +54,7 @@ only assumes `R` is a commutative semiring.
 
 ## References
 
-* {cite "Roby-1963"}[Roby, Norbert. 1963. «Lois polynomes et lois formelles en théorie des modules».
-  Annales scientifiques de l’École Normale Supérieure 80 (3): 213‑348]
+* {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des modules_]
 -/
 
 open scoped Finset
@@ -65,8 +64,6 @@ open scoped Finset
 universe u v w
 
 noncomputable section PolynomialLaw
-
-open scoped TensorProduct
 
 open LinearMap TensorProduct AlgHom RingCon
 
@@ -291,8 +288,6 @@ end Composition
 
 section Universe
 
-open scoped TensorProduct
-
 open MvPolynomial
 
 variable (R : Type u) [CommSemiring R]
@@ -302,8 +297,6 @@ variable (R : Type u) [CommSemiring R]
   (f : M →ₚₗ[R] N)
 
 section Lift
-
-open LinearMap
 
 -- The universe of `PolynomialLaw.lifts` is computed by the compiler
 /-- The type of lifts of  `S ⊗[R] M` to a polynomial ring. -/

@@ -35,7 +35,7 @@ universe u
 
 open Algebra IsCyclotomicExtension Polynomial NumberField
 
-open scoped Cyclotomic Nat
+open scoped Nat
 
 variable {p k n : ℕ} {K : Type u} [Field K] {ζ : K} [hp : Fact p.Prime]
 
@@ -601,7 +601,8 @@ section discr
 
 namespace IsCyclotomicExtension.Rat
 
-open nonZeroDivisors IsPrimitiveRoot
+open IsPrimitiveRoot
+open scoped nonZeroDivisors
 
 variable (K p k)
 variable [CharZero K]
@@ -798,7 +799,7 @@ theorem isIntegralClosure_adjoin_singleton {ζ : K} [hcycl : IsCyclotomicExtensi
   · exact FaithfulSMul.algebraMap_injective _ K
   · intro _
     have := congr(Subalgebra.map (IsScalarTower.toAlgHom ℤ (𝓞 K) K) $(adjoin_singleton_eq_top hζ))
-    simp only [AlgHom.map_adjoin_singleton, IsScalarTower.coe_toAlgHom', RingOfIntegers.map_mk,
+    simp only [map_adjoin_singleton, IsScalarTower.coe_toAlgHom', RingOfIntegers.map_mk,
       Algebra.map_top] at this
     simp [IsIntegralClosure.isIntegral_iff (A := 𝓞 K), this, ← SetLike.mem_coe]
 

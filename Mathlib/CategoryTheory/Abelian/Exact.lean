@@ -223,7 +223,7 @@ end Functor
 
 namespace Functor
 
-open Limits Abelian
+open Abelian
 
 variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]
 variable [Abelian A] [Abelian B]
@@ -235,7 +235,7 @@ variable [L.PreservesZeroMorphisms]
 variable (hL : ∀ (S : ShortComplex A), S.Exact → (S.map L).Exact)
 include hL
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- A functor which preserves exactness preserves monomorphisms. -/
 theorem preservesMonomorphisms_of_map_exact : L.PreservesMonomorphisms where

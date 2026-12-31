@@ -50,9 +50,9 @@ Generally useful lemmas which are not related to integrals:
 
 public section
 
-open MeasureTheory TopologicalSpace NormedSpace Filter
+open TopologicalSpace Filter
 
-open scoped ENNReal NNReal MeasureTheory Topology
+open scoped ENNReal Topology
 
 namespace MeasureTheory
 

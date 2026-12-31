@@ -27,7 +27,7 @@ Typical examples of this are affine morphisms (where `Q` is trivial), finite mor
 
 universe v u
 
-open CategoryTheory TopologicalSpace Opposite MorphismProperty
+open CategoryTheory TopologicalSpace MorphismProperty
 
 namespace AlgebraicGeometry
 

@@ -41,7 +41,7 @@ these dynamical entourages.
 
 namespace Dynamics
 
-open Prod Set UniformSpace
+open Prod Set
 open scoped SetRel Topology Uniformity
 
 variable {X : Type*} {T : X → X} {U V : SetRel X X} {m n : ℕ} {x y : X}

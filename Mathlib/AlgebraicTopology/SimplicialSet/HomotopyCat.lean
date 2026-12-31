@@ -36,8 +36,9 @@ composing a pair of adjunctions, which factor through the category of 2-truncate
 @[expose] public section
 
 namespace SSet
-open CategoryTheory Category Limits Functor Opposite Nerve
-open SimplexCategory.Truncated SimplicialObject.Truncated
+open CategoryTheory Category Limits Functor Nerve
+open SimplexCategory.Truncated
+open scoped SimplicialObject.Truncated
 
 open scoped Simplicial
 

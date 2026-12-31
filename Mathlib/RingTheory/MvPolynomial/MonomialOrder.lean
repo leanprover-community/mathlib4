@@ -83,7 +83,7 @@ namespace MonomialOrder
 
 open MvPolynomial
 
-open scoped MonomialOrder nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {σ : Type*} {m : MonomialOrder σ}
 
@@ -1412,7 +1412,7 @@ section Binomial
 
 variable {R : Type*} [CommRing R]
 
-open Finsupp MvPolynomial
+open Finsupp
 
 lemma degree_X_add_C [Nontrivial R]
     {ι : Type*} (m : MonomialOrder ι) (i : ι) (r : R) :

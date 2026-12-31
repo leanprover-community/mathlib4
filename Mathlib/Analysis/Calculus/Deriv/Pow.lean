@@ -78,8 +78,6 @@ section NormedCommRing
 variable [NontriviallyNormedField 𝕜] [NormedCommRing 𝔸]
 variable [NormedAlgebra 𝕜 𝔸] {f : 𝕜 → 𝔸} {f' : 𝔸} {x : 𝕜} {s : Set 𝕜}
 
-open scoped RightActions
-
 theorem HasStrictDerivAt.fun_pow (h : HasStrictDerivAt f f' x) (n : ℕ) :
     HasStrictDerivAt (fun x ↦ f x ^ n) (n * f x ^ (n - 1) * f') x := by
   simpa using h.hasStrictFDerivAt.pow n |>.hasStrictDerivAt

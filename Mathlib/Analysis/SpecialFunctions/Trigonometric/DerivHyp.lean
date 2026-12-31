@@ -29,7 +29,7 @@ public section
 
 noncomputable section
 
-open scoped Asymptotics Topology Filter
+open scoped Asymptotics Topology
 open Set
 
 namespace Complex
@@ -807,7 +807,7 @@ end LogDeriv
 end
 
 namespace Mathlib.Meta.Positivity
-open Lean Qq
+open scoped Qq
 
 alias ⟨_, sinh_pos_of_pos⟩ := Real.sinh_pos_iff
 alias ⟨_, sinh_nonneg_of_nonneg⟩ := Real.sinh_nonneg_iff

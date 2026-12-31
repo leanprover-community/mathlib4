@@ -27,7 +27,7 @@ universe u
 
 namespace SSet
 
-open CategoryTheory Opposite Limits
+open CategoryTheory Limits
 
 open scoped Simplicial
 

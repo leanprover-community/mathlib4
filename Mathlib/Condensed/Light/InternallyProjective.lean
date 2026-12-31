@@ -41,7 +41,8 @@ light profinite set (`free_lightProfinite_internallyProjective_iff_tensor_condit
 
 universe u
 
-open CategoryTheory Category MonoidalCategory Functor Monoidal LaxMonoidal OplaxMonoidal
+open CategoryTheory Category Functor Monoidal LaxMonoidal OplaxMonoidal
+open scoped MonoidalCategory
 
 variable (R : Type u) [CommRing R]
 

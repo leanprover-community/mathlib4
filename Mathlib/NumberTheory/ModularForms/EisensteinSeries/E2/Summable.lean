@@ -41,7 +41,7 @@ open UpperHalfPlane hiding σ
 
 open Filter Complex Finset SummationFilter
 
-open scoped Interval Real Topology Nat ArithmeticFunction.sigma
+open scoped Real Topology ArithmeticFunction.sigma
 
 public section
 

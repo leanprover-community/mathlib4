@@ -448,7 +448,7 @@ instance instDecidablePredIrreducible : DecidablePred (Irreducible : ℕ → Pro
 /-- The type of prime numbers -/
 def Primes :=
   { p : ℕ // p.Prime }
-  deriving DecidableEq
+  deriving DecidableEq, LinearOrder
 
 namespace Primes
 

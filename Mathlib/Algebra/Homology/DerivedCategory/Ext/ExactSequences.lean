@@ -41,7 +41,8 @@ universe w' w v u
 
 namespace CategoryTheory
 
-open Opposite DerivedCategory Pretriangulated Pretriangulated.Opposite
+open Opposite DerivedCategory Pretriangulated
+open scoped Pretriangulated.Opposite
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 

@@ -28,7 +28,7 @@ finite product of completions over its infinite places.
 
 ## References
 
-* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -41,7 +41,7 @@ noncomputable section
 
 namespace NumberField
 
-open InfinitePlace AbsoluteValue.Completion InfinitePlace.Completion IsDedekindDomain
+open InfinitePlace InfinitePlace.Completion
 
 /-! ## The infinite adele ring
 

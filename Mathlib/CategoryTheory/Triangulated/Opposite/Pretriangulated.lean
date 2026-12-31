@@ -18,7 +18,7 @@ The shift on `Cᵒᵖ` was constructed in `Mathlib.CategoryTheory.Triangulated.O
 and is such that shifting by `n : ℤ` on `Cᵒᵖ` corresponds to the shift by
 `-n` on `C`. In `Mathlib.CategoryTheory.Triangulated.Opposite.Triangle`, we constructed
 an equivalence `(Triangle C)ᵒᵖ ≌ Triangle Cᵒᵖ`, called
-`Mathlib.CategoryTheory.Pretriangulated.triangleOpEquivalence`.
+`CategoryTheory.Pretriangulated.triangleOpEquivalence`.
 
 Here, we defined the notion of distinguished triangles in `Cᵒᵖ`, such that
 `triangleOpEquivalence` sends distinguished triangles in `C` to distinguished triangles
@@ -28,12 +28,12 @@ shall be a distinguished triangle in `Cᵒᵖ`. This is equivalent to the defini
 in {cite "verdier1996"}[Verdier's thesis, p. 96] which would require that the triangle
 `(op X)⟦-1⟧ ⟶ op Z ⟶ op Y ⟶ op X` (without signs) is _antidistinguished_.
 
-In the file `Mathlib.Triangulated.Opposite.Triangulated`, we show that `Cᵒᵖ` is
+In the file `Mathlib.CategoryTheory.Triangulated.Opposite.Triangulated`, we show that `Cᵒᵖ` is
 triangulated if `C` is triangulated.
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
@@ -42,14 +42,15 @@ assert_not_exists TwoSidedIdeal
 
 namespace CategoryTheory
 
-open Category Limits Preadditive ZeroObject
+open Category Limits
+open scoped ZeroObject
 
 variable (C : Type*) [Category* C] [HasShift C ℤ] [HasZeroObject C] [Preadditive C]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
 
 namespace Pretriangulated
 
-open Pretriangulated.Opposite
+open scoped Pretriangulated.Opposite
 
 namespace Opposite
 
@@ -190,7 +191,8 @@ end Pretriangulated
 
 namespace Functor
 
-open Pretriangulated.Opposite Pretriangulated
+open Pretriangulated
+open scoped Pretriangulated.Opposite
 
 variable {C}
 

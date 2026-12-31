@@ -18,17 +18,11 @@ It also shows that rotation gives an equivalence on the category of triangles.
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Preadditive
-
-open CategoryTheory.Limits
 
 universe v v₀ v₁ v₂ u u₀ u₁ u₂
 
 namespace CategoryTheory.Pretriangulated
-
-open CategoryTheory.Category
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable [HasShift C ℤ]

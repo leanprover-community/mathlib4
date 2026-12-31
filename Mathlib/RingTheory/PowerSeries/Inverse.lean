@@ -31,11 +31,9 @@ noncomputable section
 
 open Polynomial
 
-open Finset (antidiagonal mem_antidiagonal)
+open Finset (antidiagonal)
 
 namespace PowerSeries
-
-open Finsupp (single)
 
 variable {R : Type*}
 

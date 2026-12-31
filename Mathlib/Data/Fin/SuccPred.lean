@@ -25,7 +25,7 @@ related to `Fin.succ`, `Fin.pred`, and related operations on `Fin n`.
 
 assert_not_exists Monoid Finset Preorder
 
-open Fin Nat Function
+open Function
 
 attribute [simp] Fin.succ_ne_zero Fin.castSucc_lt_last
 

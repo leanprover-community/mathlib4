@@ -17,7 +17,7 @@ public section
 
 noncomputable section
 
-open Filter Metric Set Topology
+open Metric Set Topology
 
 namespace Nat
 

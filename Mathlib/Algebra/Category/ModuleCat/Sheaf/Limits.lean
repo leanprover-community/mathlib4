@@ -22,7 +22,7 @@ public section
 
 universe v v₁ v₂ u₁ u₂ u
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {D : Type u₂} [Category.{v₂} D]

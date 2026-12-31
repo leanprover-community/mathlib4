@@ -47,8 +47,6 @@ public section
 
 open MulAction SubMulAction Subgroup
 
-open scoped Pointwise
-
 section Jordan
 
 variable {G α : Type*} [Group G] [MulAction G α]
@@ -89,8 +87,6 @@ theorem normalClosure_of_stabilizer_eq_top (hsn' : 2 < ENat.card α)
     rw [← hgbc, SetLike.val_smul, ← hinvab, inv_smul_eq_iff, eq_comm]
     simp only [subgroup_smul_def, smul_smul, ← mul_assoc, ← mem_stabilizer_iff]
     exact hyp (normalClosure_normal.conj_mem g (le_normalClosure hg) h)
-
-open MulAction.IsPreprimitive
 
 open scoped Pointwise
 
@@ -282,8 +278,6 @@ section Subgroups
 
 namespace Equiv.Perm
 
-open Equiv
-
 variable {α : Type*}
 
 variable {G : Subgroup (Perm α)}
@@ -304,7 +298,7 @@ theorem isMultiplyPretransitive_of_nontrivial {K : Type*} [Group K] [MulAction K
   suffices h2 : IsMultiplyPretransitive K α 2 by
     by_cases hn : n ≤ 2
     · apply MulAction.isMultiplyPretransitive_of_le' hn
-      simp [← hα]
+      simp [← hα, Nat.card_eq_fintype_card]
     · suffices (IsEmpty (Fin n ↪ α)) by infer_instance
       rwa [← not_nonempty_iff, Function.Embedding.nonempty_iff_card_le, Fintype.card_fin,
         ← Nat.card_eq_fintype_card, hα]

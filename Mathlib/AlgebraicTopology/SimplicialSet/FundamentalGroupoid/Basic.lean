@@ -32,7 +32,8 @@ by `with_implicit rfl`.
 
 universe u
 
-open CategoryTheory Simplicial SimplicialObject.Truncated
+open CategoryTheory
+open scoped Simplicial SimplicialObject.Truncated
 
 namespace SSet.Truncated
 

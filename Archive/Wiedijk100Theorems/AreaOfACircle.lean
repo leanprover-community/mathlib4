@@ -46,7 +46,7 @@ to the n-ball.
 
 open Set Real MeasureTheory intervalIntegral
 
-open scoped Real NNReal
+open scoped NNReal
 
 namespace Theorems100
 

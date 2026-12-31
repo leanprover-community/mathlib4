@@ -61,7 +61,7 @@ noncomputable section
 
 namespace NumberField.InfinitePlace
 
-open NumberField.ComplexEmbedding AbsoluteValue.Completion
+open NumberField.ComplexEmbedding
 
 variable {K : Type*} [Field K] (v : InfinitePlace K)
 

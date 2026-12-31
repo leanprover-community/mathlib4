@@ -15,7 +15,8 @@ public import Mathlib.Geometry.Manifold.ChartedSpace
 
 noncomputable section
 
-open TopologicalSpace Topology
+open TopologicalSpace
+open scoped Topology
 
 universe u
 
@@ -274,8 +275,6 @@ end Topology.IsOpenEmbedding
 end Singleton
 
 namespace TopologicalSpace.Opens
-
-open TopologicalSpace
 
 variable (G : StructureGroupoid H) [HasGroupoid M G]
 variable (s : Opens M)

@@ -22,7 +22,7 @@ This equivalence is bi-continuous, and thus induces an equivalence of sheaf cate
 
 universe u
 
-open CategoryTheory Topology
+open CategoryTheory
 
 namespace TopologicalSpace
 

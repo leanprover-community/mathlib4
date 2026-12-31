@@ -45,7 +45,7 @@ and `MonomialOrder.lex_lt_iff` rewrite the ordering as comparisons in the type `
 ## References
 
 * {cite "coxlittleoshea1997"}[D. Cox, J. Little, D. O'Shea, _Ideals, varieties, and algorithms_]
-* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner bases_]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 
 ## Note
 
@@ -173,8 +173,6 @@ notation:50 c " ≼'[" m:25 "] " d:50 =>
 end MonomialOrder
 
 section Lex
-
-open Finsupp
 
 open scoped MonomialOrder
 

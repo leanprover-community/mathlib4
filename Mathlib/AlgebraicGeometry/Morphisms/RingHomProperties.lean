@@ -63,7 +63,7 @@ We also provide the instances `P.IsMultiplicative`, `P.IsStableUnderComposition`
 
 universe u
 
-open CategoryTheory Opposite TopologicalSpace CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory TopologicalSpace CategoryTheory.Limits AlgebraicGeometry
 
 namespace RingHom
 

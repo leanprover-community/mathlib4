@@ -23,7 +23,7 @@ public section
 
 universe v u
 
-open CategoryTheory TopologicalSpace Opposite MorphismProperty
+open CategoryTheory MorphismProperty
 
 namespace AlgebraicGeometry
 

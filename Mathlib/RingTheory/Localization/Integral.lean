@@ -32,8 +32,6 @@ namespace IsLocalization
 
 section IntegerNormalization
 
-open Polynomial
-
 variable [IsLocalization M S]
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -175,8 +173,6 @@ variable {Rₘ Sₘ : Type*} [CommRing Rₘ] [CommRing Sₘ]
 variable [Algebra R Rₘ] [IsLocalization M Rₘ]
 variable [Algebra S Sₘ] [IsLocalization (Algebra.algebraMapSubmonoid S M) Sₘ]
 variable {M}
-
-open Polynomial
 
 theorem RingHom.isIntegralElem_localization_at_leadingCoeff {R S : Type*} [CommSemiring R]
     [CommSemiring S] (f : R →+* S) (x : S) (p : R[X]) (hf : p.eval₂ f x = 0) (M : Submonoid R)
@@ -388,8 +384,6 @@ variable {L : Type*} [Field K] [Field L] [Algebra A K] [Algebra A L] [IsFraction
 variable (C : Type*) [CommRing C] [IsDomain C] [Algebra C L] [IsIntegralClosure C A L]
 variable [Algebra A C] [IsScalarTower A C L]
 
-open Algebra
-
 /-- If the field `L` is an algebraic extension of the integral domain `A`,
 the integral closure `C` of `A` in `L` has fraction field `L`. -/
 theorem isFractionRing_of_algebraic [Algebra.IsAlgebraic A L]
@@ -424,8 +418,6 @@ end IsIntegralClosure
 namespace integralClosure
 
 variable {L : Type*} [Field K] [Field L] [Algebra A K] [IsFractionRing A K]
-
-open Algebra
 
 /-- If the field `L` is an algebraic extension of the integral domain `A`,
 the integral closure of `A` in `L` has fraction field `L`. -/
@@ -523,7 +515,7 @@ theorem isAlgebraic_iff' [Field K] [IsDomain R] [Algebra R K] [Algebra S K]
       (injective_iff_map_eq_zero (algebraMap S K)).1 (FaithfulSMul.algebraMap_injective _ _) _
         hf₂
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {S K}
 

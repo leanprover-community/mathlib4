@@ -43,7 +43,7 @@ noncomputable section
 
 universe w
 
-open TopologicalSpace TopCat Opposite CategoryTheory CategoryTheory.Limits
+open TopologicalSpace Opposite CategoryTheory CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {X : TopCat.{w}}
 
@@ -303,8 +303,6 @@ end TopCat.Presheaf
 namespace TopCat.Sheaf
 
 variable (F : X.Sheaf C) (U V : Opens X)
-
-open CategoryTheory.Limits
 
 /-- For a sheaf `F`, `F(U ⊔ V)` is the pullback of `F(U) ⟶ F(U ⊓ V)` and `F(V) ⟶ F(U ⊓ V)`.
 This is the pullback cone. -/

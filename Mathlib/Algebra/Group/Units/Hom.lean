@@ -40,8 +40,6 @@ Add a `@[to_additive]` version of `IsLocalHom`.
 
 assert_not_exists MonoidWithZero DenselyOrdered
 
-open Function
-
 universe u v w
 
 section MonoidHomClass

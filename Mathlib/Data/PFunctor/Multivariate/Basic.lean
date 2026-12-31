@@ -34,8 +34,6 @@ structure MvPFunctor (n : ℕ) where
 
 namespace MvPFunctor
 
-open MvFunctor (LiftP LiftR)
-
 variable {n m : ℕ} (P : MvPFunctor.{u} n)
 
 /-- Applying `P` to an object of `Type` -/

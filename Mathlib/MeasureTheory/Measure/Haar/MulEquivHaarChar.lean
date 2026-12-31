@@ -25,7 +25,7 @@ real constant which we call `mulEquivHaarChar φ`.
 
 open MeasureTheory.Measure
 
-open scoped NNReal Pointwise ENNReal
+open scoped NNReal ENNReal
 
 namespace MeasureTheory
 

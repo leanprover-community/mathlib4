@@ -28,8 +28,6 @@ variable {R : Type u} {Γ₀ : Type v} [CommRing R] [LinearOrderedCommGroupWithZ
 variable {v : Valuation R Γ₀} {O : Type w} [CommRing O] [Algebra O R] (hv : IsIntegers v O)
 include hv
 
-open Polynomial
-
 lemma isIntegral_iff_v_le_one {x : R} :
     IsIntegral O x ↔ v x ≤ 1 := by
   nontriviality R

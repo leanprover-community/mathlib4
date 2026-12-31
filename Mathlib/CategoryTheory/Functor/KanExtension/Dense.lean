@@ -34,8 +34,6 @@ universe w v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
 
-open Limits Opposite ConcreteCategory
-
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   {C' : Type u₃} [Category.{v₃} C']
 

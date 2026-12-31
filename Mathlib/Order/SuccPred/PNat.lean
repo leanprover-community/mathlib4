@@ -15,7 +15,6 @@ public import Mathlib.Data.PNat.Basic
 public section
 
 namespace PNat
-open Nat
 
 instance instSuccOrder : SuccOrder ℕ+ :=
   .ofSuccLeIff (· + 1) Iff.rfl

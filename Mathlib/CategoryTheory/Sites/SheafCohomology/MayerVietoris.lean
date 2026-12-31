@@ -27,7 +27,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Opposite Limits Abelian
+open Category Limits Abelian
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type v)] [HasSheafify J AddCommGrpCat.{v}]

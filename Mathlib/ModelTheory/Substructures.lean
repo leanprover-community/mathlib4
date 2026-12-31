@@ -53,7 +53,7 @@ namespace Language
 variable {L : Language.{u, v}} {M : Type w} {N P : Type*}
 variable [L.Structure M] [L.Structure N] [L.Structure P]
 
-open FirstOrder Cardinal
+open Cardinal
 
 open Structure
 
