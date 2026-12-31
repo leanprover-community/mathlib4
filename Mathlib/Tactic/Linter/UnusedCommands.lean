@@ -8,6 +8,7 @@ module
 public meta import Lean.Elab.Command
 public meta import Lean.Meta.Hint
 public meta import Lean.Parser.Command
+public meta import Lean.Parser.Syntax
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
@@ -38,6 +39,8 @@ The commands are of three kinds.
 
 * `section`, `namespace` and `end` open and close scopes.
 * The commands in `scopeOnlyKinds`, such as `open` and `variable`, only change the current scope.
+  The same is true of `local notation` and of `attribute` commands that only add local attributes,
+  such as `local simp`, or remove attributes, such as `-simp`.
 * Every other command may depend on all the scopes that are open when it runs. This includes module
   docstrings, since Verso elaborates them in the current scope.
 
@@ -52,14 +55,18 @@ there.
 
 A command `A in B` is short for `section A B end`. Thus, if both `A` and `B` only change the scope,
 then the command is unused, no matter what follows. An example is `open Nat in variable (n : Nat)`.
+The exception is when `B` is a `local notation` or an `attribute`: Lean keeps their effect until the
+end of the scope around `A in B`, so the linter treats `A in B` like `B`.
+
+An empty `namespace X ... end X` does have an effect: it makes `X` available to later `open X`
+commands. The linter flags it on purpose, since a namespace should exist because of what it
+contains.
 
 Lean does not support code actions in module linters. For this reason, the link that removes the
 commands is available in the infoview, but not in the light bulb menu.
 
 ## Limitations
 
-* An empty `namespace X ... end X` does have an effect: it makes `X` available to later `open X`
-  commands. The linter flags it anyway.
 * The link also removes the comments between the unused commands.
 * The linter reads its option at the end of the module, so `set_option ... in` does not silence it.
 -/
@@ -90,13 +97,38 @@ def scopeOnlyKinds : List Name := [
     ``Parser.Command.set_option
   ]
 
+/-- The commands that introduce a notation. The last one is the `notation3` of Mathlib, which is not
+available in this file. -/
+def notationKinds : List Name := [
+    ``Parser.Command.notation,
+    ``Parser.Command.mixfix,
+    `Mathlib.Notation3.notation3
+  ]
+
+/-- Whether `stx` is the modifier `local` of a notation or of an attribute. -/
+def isLocalModifier (stx : Syntax) : Bool :=
+  stx.isOfKind ``Parser.Term.attrKind && stx[0][0].isOfKind ``Parser.Term.local
+
+/-- Whether `cmd` is a `local notation`, or an `attribute` command that only adds local attributes
+or removes attributes. The effect of these commands lasts until the end of the scope. -/
+def isLocal (cmd : Syntax) : Bool :=
+  if cmd.isOfKind ``Parser.Command.attribute then
+    cmd[2].getSepArgs.all fun attr =>
+      attr.isOfKind ``Parser.Command.eraseAttr || isLocalModifier attr[0]
+  else
+    notationKinds.contains cmd.getKind && cmd.getArgs.any isLocalModifier
+
 /-- Whether the only effect of `cmd` is to change the current scope. For `A in B`, this means that
 both `A` and `B` only change the scope. -/
 partial def isScopeOnly (cmd : Syntax) : Bool :=
   if cmd.isOfKind ``Parser.Command.in then
     isScopeOnly cmd[0] && isScopeOnly cmd[2]
   else
-    scopeOnlyKinds.contains cmd.getKind
+    scopeOnlyKinds.contains cmd.getKind || isLocal cmd
+
+/-- The last command of a chain `A in B in ... in Z`. This is `cmd` itself if there is no `in`. -/
+partial def lastCommand (cmd : Syntax) : Syntax :=
+  if cmd.isOfKind ``Parser.Command.in then lastCommand cmd[2] else cmd
 
 /-- The number of scopes that a `section`, `namespace` or `end` command opens or closes. For
 example, this is `2` for `namespace A.B` and `1` for a `section` without a name. -/
@@ -179,7 +211,9 @@ def findUnused (cmds : Array Syntax) : Array Verdict := Id.run do
             scopes := scopes.modify (scopes.size - 1) fun s =>
               { s with pending := s.pending.push i }
     else if isScopeOnly cmd then
-      if cmd.isOfKind ``Parser.Command.in then
+      -- The scope of `A in B` ends right after `B`, but this does not affect local notations and
+      -- attributes.
+      if cmd.isOfKind ``Parser.Command.in && !isLocal (lastCommand cmd) then
         verdicts := verdicts.set! i .unused
       else
         scopes := scopes.modify (scopes.size - 1) fun s => { s with pending := s.pending.push i }

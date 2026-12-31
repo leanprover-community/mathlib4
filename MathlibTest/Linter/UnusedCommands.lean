@@ -2,6 +2,7 @@ module
 
 import Mathlib.Init
 import Mathlib.Tactic.Linter.UnusedCommands
+import Mathlib.Util.Notation3
 meta import Lean.Parser.Module
 
 /-!
@@ -88,6 +89,29 @@ variable (n : Nat)
   (m : Nat)
 end B.C
 end A
+"
+
+-- An empty namespace is flagged, even if a later command opens it.
+/--
+warning: These commands are unused:
+  namespace A
+  end A
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+open A
+theorem X : True := trivial
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "namespace A
+end A
+open A
+theorem X : True := trivial
 "
 
 /-! ## The end of a scope that is used -/
@@ -227,6 +251,75 @@ theorem X : True := trivial
 run_cmd lint "section
 open Nat in
 theorem X : True := trivial
+end
+"
+
+/-! ## Local notations and attributes -/
+
+/--
+warning: These commands are unused:
+  local notation "N" => Nat
+  local infixl:65 " +' " => Nat.add
+  local notation3 "N'" => Nat
+  attribute [local simp, -instance] Nat.add_comm
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+section
+theorem X : True := trivial
+end
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "section
+theorem X : True := trivial
+local notation \"N\" => Nat
+local infixl:65 \" +' \" => Nat.add
+local notation3 \"N'\" => Nat
+attribute [local simp, -instance] Nat.add_comm
+end
+"
+
+-- These commands have an effect outside of the section, because of `notation` and `instance`.
+#guard_msgs in
+run_cmd lint "section
+notation \"N\" => Nat
+end
+section
+attribute [local simp, instance] Nat.add_comm
+end
+"
+
+-- A local notation after an `in` is available until the end of the section. Thus, the first one is
+-- not flagged, since the theorem could use it.
+/--
+warning: This command is unused:
+  set_option quotPrecheck false in …
+
+Hint: Its scope ends before another command could use it.
+  [apply] Remove the unused command
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+section
+set_option quotPrecheck false in
+local notation "N" => Nat
+theorem X : True := trivial
+end
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint "section
+set_option quotPrecheck false in
+local notation \"N\" => Nat
+theorem X : True := trivial
+set_option quotPrecheck false in
+local notation \"N'\" => Nat
 end
 "
 
