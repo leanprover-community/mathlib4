@@ -26,8 +26,6 @@ open Nat
 
 namespace List
 
-variable {α : Type u}
-
 theorem getElem_range'_1 {n m} (i) (H : i < (range' n m).length) :
     (range' n m)[i] = n + i := by simp
 
@@ -74,7 +72,7 @@ theorem ranges_disjoint (l : List ℕ) :
     simp only [ranges, pairwise_cons]
     constructor
     · intro s hs
-      obtain ⟨s', _, rfl⟩ := mem_map.mp hs
+      obtain ⟨s', -, rfl⟩ := mem_map.mp hs
       intro u hu
       rw [mem_map]
       rw [mem_range] at hu

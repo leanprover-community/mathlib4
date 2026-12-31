@@ -33,7 +33,7 @@ ultrametric, nonarchimedean
 -/
 
 @[expose] public section
-open Metric NNReal
+open NNReal
 
 namespace IsUltrametricDist
 

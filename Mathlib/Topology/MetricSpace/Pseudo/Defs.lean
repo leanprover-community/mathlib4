@@ -59,7 +59,7 @@ pseudometric space, dist
 
 assert_not_exists compactSpace_uniformity
 
-open Set Filter TopologicalSpace Bornology
+open Set Filter Bornology
 open scoped ENNReal NNReal Uniformity Topology
 
 universe u v w
@@ -90,7 +90,7 @@ abbrev Bornology.ofDist {α : Type*} (dist : α → α → ℝ) (dist_comm : ∀
       · refine ⟨C + C, fun a ha b hb => (dist_triangle a x b).trans ?_⟩
         simpa only [dist_comm] using add_le_add (hC _ ha) (hC _ hb)
       rcases hs with ⟨Cs, hs⟩; rcases ht with ⟨Ct, ht⟩
-      refine ⟨max Cs (dist x y + Ct), fun z hz => hz.elim
+      exact ⟨max Cs (dist x y + Ct), fun z hz => hz.elim
         (fun hz => (hs hx hz).trans (le_max_left _ _))
         (fun hz => (dist_triangle x y z).trans <|
           (add_le_add le_rfl (ht hy hz)).trans (le_max_right _ _))⟩)
@@ -254,7 +254,7 @@ theorem dist_nonneg {x y : X} : 0 ≤ dist x y :=
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Qq
+open Qq
 
 /-- Extension for the `positivity` tactic: distances are nonnegative. -/
 @[positivity Dist.dist _ _]
@@ -388,7 +388,7 @@ theorem dist_edist (x y : X) : dist x y = (edist x y).toReal := by
 namespace Metric
 
 -- instantiate pseudometric space as a topology
-variable {x y z : X} {δ ε ε₁ ε₂ : ℝ} {s : Set X}
+variable {x y : X} {δ ε ε₁ ε₂ : ℝ} {s : Set X}
 
 /-- `ball x ε` is the set of all points `y` with `dist y x < ε` -/
 @[wikidata Q838611]
@@ -1261,7 +1261,7 @@ theorem tendsto_iff_dist_tendsto_zero {f : Y → X} {x : Filter Y} {a : X} :
 
 namespace Metric
 
-variable {x y : X} {ε : ℝ} {s : Set X}
+variable {x : X} {ε : ℝ}
 
 /-- If `f` is a positive radius tending to zero, then the sets of pairs with distance less than
 `f i` form a basis of the uniformity. -/
@@ -1291,9 +1291,11 @@ theorem mem_closure_range_iff_nat {e : Y → X} {a : X} :
   (mem_closure_iff_nhds_basis nhds_basis_ball_inv_nat_succ).trans <| by
     simp only [mem_ball, dist_comm, exists_range_iff, forall_const]
 
-theorem mem_of_closed' {s : Set X} (hs : IsClosed s) {a : X} :
+theorem mem_of_closed {s : Set X} (hs : IsClosed s) {a : X} :
     a ∈ s ↔ ∀ ε > 0, ∃ b ∈ s, dist a b < ε := by
   simpa only [hs.closure_eq] using @mem_closure_iff _ _ s a
+
+@[deprecated (since := "2026-11-23")] alias mem_of_closed' := Metric.mem_of_closed
 
 theorem dense_iff {s : Set X} : Dense s ↔ ∀ x, ∀ r > 0, (ball x r ∩ s).Nonempty :=
   forall_congr' fun x => by

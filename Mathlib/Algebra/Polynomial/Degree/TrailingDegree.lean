@@ -25,19 +25,17 @@ end of a polynomial
 
 noncomputable section
 
-open AddMonoidAlgebra Function Polynomial Finset
-
-open scoped Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b : R} {n m : ℕ}
+variable {R : Type u} {S : Type v} {a : R} {n : ℕ}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 /-- `trailingDegree p` is the multiplicity of `x` in the polynomial `p`, i.e. the smallest
 `X`-exponent in `p`.
@@ -351,7 +349,7 @@ end Semiring
 
 section NonzeroSemiring
 
-variable [Semiring R] [Nontrivial R] {p q : R[X]}
+variable [Semiring R] [Nontrivial R]
 
 @[simp]
 theorem trailingDegree_one : trailingDegree (1 : R[X]) = (0 : ℕ∞) :=

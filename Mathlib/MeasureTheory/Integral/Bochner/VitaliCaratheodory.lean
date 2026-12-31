@@ -412,7 +412,7 @@ theorem exists_upperSemicontinuous_le_integral_le (f : X → ℝ≥0)
 
 /-! ### Vitali-Carathéodory theorem -/
 
-/-- **Vitali-Carathéodory Theorem**: given an integrable real function `f`, there exists an
+/-- *Vitali-Carathéodory Theorem*: given an integrable real function `f`, there exists an
 integrable function `g > f` which is lower semicontinuous, with integral arbitrarily close
 to that of `f`. This function has to be `EReal`-valued in general. -/
 theorem exists_lt_lowerSemicontinuous_integral_lt [SigmaFinite μ] (f : X → ℝ) (hf : Integrable f μ)
@@ -489,7 +489,7 @@ theorem exists_lt_lowerSemicontinuous_integral_lt [SigmaFinite μ] (f : X → �
     · intro x
       exact EReal.continuousAt_add (by simp) (by simp)
 
-/-- **Vitali-Carathéodory Theorem**: given an integrable real function `f`, there exists an
+/-- *Vitali-Carathéodory Theorem*: given an integrable real function `f`, there exists an
 integrable function `g < f` which is upper semicontinuous, with integral arbitrarily close to that
 of `f`. This function has to be `EReal`-valued in general. -/
 theorem exists_upperSemicontinuous_lt_integral_gt [SigmaFinite μ] (f : X → ℝ) (hf : Integrable f μ)

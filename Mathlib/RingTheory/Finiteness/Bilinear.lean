@@ -14,8 +14,6 @@ public import Mathlib.RingTheory.Finiteness.Defs
 
 public section
 
-open Function (Surjective)
-
 namespace Submodule
 
 section Map₂

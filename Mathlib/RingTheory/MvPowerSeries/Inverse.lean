@@ -42,8 +42,6 @@ open Finset (antidiagonal mem_antidiagonal)
 
 namespace MvPowerSeries
 
-open Finsupp
-
 variable {σ R : Type*}
 
 section Ring
@@ -89,7 +87,7 @@ theorem coeff_invOfUnit [DecidableEq σ] (n : σ →₀ ℕ) (φ : MvPowerSeries
         -↑u⁻¹ *
           ∑ x ∈ antidiagonal n,
             if x.2 < n then coeff x.1 φ * coeff x.2 (invOfUnit φ u) else 0 := by
-  convert! coeff_inv_aux n (↑u⁻¹) φ
+  exact coeff_inv_aux n (↑u⁻¹) φ
 
 @[simp]
 theorem constantCoeff_invOfUnit (φ : MvPowerSeries σ R) (u : Rˣ) :
@@ -185,8 +183,6 @@ theorem map.isLocalHom : IsLocalHom (map (σ := σ) f) :=
 end IsLocalRing
 
 section Field
-
-open MvPowerSeries
 
 variable {k : Type*} [Field k]
 

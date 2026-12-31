@@ -48,7 +48,7 @@ public section
 assert_not_exists InnerProductSpace
 assert_not_exists MeasureTheory.VectorMeasure
 
-open scoped MeasureTheory NNReal ENNReal
+open scoped ENNReal
 
 variable {α β : Type*} {m : MeasurableSpace α}
 
@@ -64,7 +64,7 @@ theorem withDensity_rnDeriv_eq (μ ν : Measure α) [HaveLebesgueDecomposition �
 
 variable {μ ν : Measure α}
 
-/-- **The Radon-Nikodym theorem**: Given two measures `μ` and `ν`, if
+/-- *The Radon-Nikodym theorem*: Given two measures `μ` and `ν`, if
 `HaveLebesgueDecomposition μ ν`, then `μ` is absolutely continuous to `ν` if and only if
 `ν.withDensity (rnDeriv μ ν) = μ`. -/
 theorem absolutelyContinuous_iff_withDensity_rnDeriv_eq

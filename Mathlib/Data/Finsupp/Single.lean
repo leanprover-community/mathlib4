@@ -33,7 +33,7 @@ noncomputable section
 
 open Finset Function
 
-variable {α β ι M N P H : Type*}
+variable {α β M N P : Type*}
 
 namespace Finsupp
 
@@ -401,7 +401,7 @@ end Erase
 
 section MapRange
 
-variable [Zero M] [Zero N] [Zero P]
+variable [Zero M] [Zero N]
 
 @[simp]
 theorem mapRange_single {f : M → N} {hf : f 0 = 0} {a : α} {b : M} :
@@ -414,7 +414,7 @@ end MapRange
 
 section EmbDomain
 
-variable [Zero M] [Zero N]
+variable [Zero M]
 
 theorem single_of_embDomain_single (l : α →₀ M) (f : α ↪ β) (a : β) (b : M) (hb : b ≠ 0)
     (h : l.embDomain f = single a b) : ∃ x, l = single x b ∧ f x = a := by

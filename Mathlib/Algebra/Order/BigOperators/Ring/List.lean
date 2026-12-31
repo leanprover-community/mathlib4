@@ -15,8 +15,6 @@ This file contains the results concerning the interaction of list big operators 
 
 public section
 
-variable {R : Type*}
-
 /-- A variant of `List.prod_pos` for `CanonicallyOrderedAdd`. -/
 @[simp] lemma CanonicallyOrderedAdd.list_prod_pos {α : Type*}
     [CommSemiring α] [PartialOrder α] [CanonicallyOrderedAdd α] [NoZeroDivisors α] [Nontrivial α] :

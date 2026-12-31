@@ -33,7 +33,7 @@ public section
 
 variable {R : Type*} [CommRing R]
 
-open TensorProduct PrimeSpectrum
+open PrimeSpectrum
 
 /-- An ideal `I` of `R` is pure if `R ⧸ I` is a flat `R`-module. -/
 @[stacks 04PR]

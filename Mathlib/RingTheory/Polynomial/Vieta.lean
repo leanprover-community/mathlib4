@@ -26,7 +26,8 @@ the roots of `p` for a polynomial `p` that splits (i.e. having as many roots as 
 
 public section
 
-open Finset Polynomial
+open Polynomial
+open scoped Finset
 
 namespace Multiset
 
@@ -34,7 +35,7 @@ section Semiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A sum version of **Vieta's formula** for `Multiset`: the product of the linear terms `X + λ`
+/-- A sum version of *Vieta's formula* for `Multiset`: the product of the linear terms `X + λ`
 where `λ` runs through a multiset `s` is equal to a linear combination of the symmetric functions
 `esymm s` of the `λ`'s . -/
 theorem prod_X_add_C_eq_sum_esymm (s : Multiset R) :
@@ -130,7 +131,7 @@ end Multiset
 
 section MvPolynomial
 
-open Finset Polynomial Fintype
+open Finset Fintype
 
 variable (R σ : Type*) [CommSemiring R] [Fintype σ]
 

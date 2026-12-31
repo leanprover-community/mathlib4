@@ -23,8 +23,6 @@ the image of the homomorphism `i`.
 
 open Polynomial
 
-open Polynomial
-
 section DenomsClearable
 
 variable {R K : Type*} [Semiring R] [CommSemiring K] {i : R →+* K}
@@ -75,8 +73,6 @@ theorem denomsClearable_natDegree (i : R →+* K) (f : R[X]) (a : R) (bu : bi * 
   denomsClearable_of_natDegree_le f.natDegree a bu f le_rfl
 
 end DenomsClearable
-
-open RingHom
 
 /-- Evaluating a polynomial with integer coefficients at a rational number and clearing
 denominators, yields a number greater than or equal to one.  The target can be any

@@ -22,9 +22,9 @@ it defines the same uniformity as the already defined uniform structure on the c
 
 @[expose] public section
 
-open Set Filter UniformSpace Metric
+open Set Metric
 
-open Filter Topology
+open Filter
 
 open scoped Uniformity
 
@@ -181,7 +181,8 @@ instance {M} [Zero M] [Zero α] [SMul M α] [PseudoMetricSpace M] [IsBoundedSMul
 
 end UniformSpace.Completion
 
-open UniformSpace Completion NNReal
+open UniformSpace Completion
+open scoped NNReal
 
 theorem LipschitzWith.completion_extension [MetricSpace β] [CompleteSpace β] {f : α → β}
     {K : ℝ≥0} (h : LipschitzWith K f) : LipschitzWith K (Completion.extension f) :=

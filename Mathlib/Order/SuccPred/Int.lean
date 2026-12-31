@@ -16,7 +16,7 @@ In this file, we show that `ℤ` is both an archimedean `SuccOrder` and an archi
 
 public section
 
-open Function Order
+open Order
 
 namespace Int
 

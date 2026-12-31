@@ -44,7 +44,7 @@ are partially unbundled.
 
 ## References
 
-* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1–3_]
 
 ## Tags
 
@@ -311,7 +311,7 @@ def LieRing.toNonUnitalNonAssocRing : NonUnitalNonAssocRing L :=
     zero_mul := zero_lie
     mul_zero := lie_zero }
 
-variable {ι κ : Type*}
+variable {ι : Type*}
 
 theorem sum_lie (s : Finset ι) (f : ι → L) (m : M) : ⁅∑ i ∈ s, f i, m⁆ = ∑ i ∈ s, ⁅f i, m⁆ :=
   map_sum ((LieRingModule.toEnd L M).flip m) f s

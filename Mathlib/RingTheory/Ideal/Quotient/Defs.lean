@@ -34,7 +34,7 @@ namespace Ideal
 
 open Set
 
-variable {R : Type u} [Ring R] (I J : Ideal R) {a b : R}
+variable {R : Type u} [Ring R] (I J : Ideal R) {a : R}
 variable {S : Type v}
 
 /-- The quotient `R/I` of a ring `R` by an ideal `I`,
@@ -59,7 +59,7 @@ protected def ringCon (I : Ideal R) [I.IsTwoSided] : RingCon R where
     rw [Submodule.quotientRel_def] at h₁ h₂ ⊢
     exact mul_sub_mul_mem I h₁ h₂
 
-/-- **Quotient ring**: the quotient of a ring by a two-sided ideal is a ring. -/
+/-- *Quotient ring*: the quotient of a ring by a two-sided ideal is a ring. -/
 @[wikidata Q619436]
 instance ring (I : Ideal R) [I.IsTwoSided] : Ring (R ⧸ I) :=
   inferInstanceAs <| Ring (Quotient.ringCon I).Quotient

@@ -28,7 +28,7 @@ noncomputable section
 
 universe u v v' w
 
-open Cardinal Function Set Module
+open Cardinal Module
 
 section Tower
 
@@ -126,7 +126,7 @@ theorem exists_linearMap_injective_of_linearIndependent_of_lift_rank_le
   replace cnd := (Cardinal.lift_le.2 B.linearIndependent.cardinal_le_rank).trans cnd
   rw [Cardinal.lift_mk_le'] at cnd
   rcases cnd with ⟨i, hi⟩
-  refine ⟨B.constr ℕ (v ∘ i), B.injective_constr_of_linearIndependent (hv.comp _ hi)⟩
+  exact ⟨B.constr ℕ (v ∘ i), B.injective_constr_of_linearIndependent (hv.comp _ hi)⟩
 
 theorem exists_linearMap_injective_of_linearIndependent_of_rank_le
     {ι : Type v} {v : ι → N} (hv : LinearIndependent R v) (cnd : Module.rank R M ≤ #ι) :
@@ -177,8 +177,6 @@ lemma rank_eq_mk_of_infinite_lt [Infinite R] (h_lt : lift.{v} #R < lift.{u} #M) 
 end Module.Free
 
 open Module.Free
-
-open Cardinal
 
 theorem lift_rank_le_iff_exists_linearMap :
     Cardinal.lift.{v'} (Module.rank R M) ≤ Cardinal.lift.{v} (Module.rank R M') ↔

@@ -32,7 +32,7 @@ variable {F ι : Type*} {X : Type u} {Y : Type v} {Z : Type w}
 
 open Function Set
 
-open scoped Topology ENNReal
+open scoped ENNReal
 
 /-- An isometry (also known as isometric embedding) is a map preserving the edistance
 between pseudoemetric spaces, or equivalently the distance between pseudometric space. -/
@@ -73,7 +73,7 @@ namespace Isometry
 section PseudoEMetricIsometry
 
 variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
-variable {f : X → Y} {x : X}
+variable {f : X → Y}
 
 /-- An isometry preserves edistances. -/
 theorem edist_eq (hf : Isometry f) (x y : X) : edist (f x) (f y) = edist x y :=
@@ -752,12 +752,12 @@ locally Lipschitz on `g '' s`. -/
 lemma Isometry.locallyLipschitzOn_image {X Y Z : Type*} [EMetricSpace X] [PseudoEMetricSpace Y]
     [PseudoEMetricSpace Z] {g : X → Y} {h : Y → Z} {s : Set X} (hg : Isometry g)
     (hL : LocallyLipschitzOn s (h ∘ g)) : LocallyLipschitzOn (g '' s) h := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨K, t, ht, hK⟩ := hL hx
   refine ⟨K, g '' t, ?_, ?_⟩
   · rw [← hg.isEmbedding.map_nhdsWithin_eq]
     exact Filter.image_mem_map ht
-  · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+  · rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩
     simpa [hg.edist_eq] using hK ha hb
 
 namespace IsometryClass

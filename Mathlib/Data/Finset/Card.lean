@@ -374,7 +374,7 @@ lemma card_bij (i : ∀ a ∈ s, β) (hi : ∀ a ha, i a ha ∈ t)
   · congr 1
     ext b
     constructor <;> intro h
-    · obtain ⟨_, _, rfl⟩ := mem_image.1 h; apply hi
+    · obtain ⟨-, -, rfl⟩ := mem_image.1 h; apply hi
     · obtain ⟨a, ha, rfl⟩ := i_surj b h; exact mem_image.2 ⟨⟨a, ha⟩, by simp⟩
 
 /--
@@ -667,7 +667,7 @@ lemma card_sdiff_eq_card_sdiff_iff : #(s \ t) = #(t \ s) ↔ #s = #t := by grind
 
 alias ⟨_, card_sdiff_comm⟩ := card_sdiff_eq_card_sdiff_iff
 
-/-- **Pigeonhole principle** for two finsets inside an ambient finset. -/
+/-- *Pigeonhole principle* for two finsets inside an ambient finset. -/
 theorem inter_nonempty_of_card_lt_card_add_card (hts : t ⊆ s) (hus : u ⊆ s)
     (hstu : #s < #t + #u) : (t ∩ u).Nonempty := by
   contrapose! hstu

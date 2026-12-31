@@ -46,7 +46,7 @@ for properties of the risk increase and relations to statistical divergences.
 
 open MeasureTheory Set Function
 
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

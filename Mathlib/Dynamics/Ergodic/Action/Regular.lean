@@ -17,8 +17,7 @@ In this file we prove that the left and right actions of a group on itself are e
 
 public section
 
-open MeasureTheory Measure Filter Set
-open scoped Pointwise
+open MeasureTheory Measure Filter
 
 variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]
   {μ : Measure G} [SFinite μ]

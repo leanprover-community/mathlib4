@@ -39,7 +39,7 @@ variable {α β : Type*}
 
 namespace List
 
-variable {l l₁ l₂ l₃ : List α} {a b : α}
+variable {l l₁ l₂ l₃ : List α} {a : α}
 
 /-! ### prefix, suffix, infix -/
 
@@ -154,7 +154,7 @@ theorem singleton_infix_iff (x : α) (xs : List α) :
 theorem singleton_infix_singleton_iff {x y : α} :
     [x] <:+: [y] ↔ x = y := by
   constructor
-  · rintro ⟨_ | _, bs, h⟩ <;> simp_all
+  · rintro ⟨- | _, bs, h⟩ <;> simp_all
   · rintro rfl; rfl
 
 theorem infix_singleton_iff (xs : List α) (x : α) :
@@ -164,7 +164,7 @@ theorem infix_singleton_iff (xs : List α) (x : α) :
   | [_] => simp [List.singleton_infix_singleton_iff]
   | _ :: _ :: _ =>
     constructor
-    · rintro ⟨_ | _, _, h⟩ <;> simp at h
+    · rintro ⟨- | _, _, h⟩ <;> simp at h
     · simp
 
 lemma infix_antisymm {l₁ l₂ : List α} (h₁ : l₁ <:+: l₂) (h₂ : l₂ <:+: l₁) :
@@ -336,7 +336,7 @@ section Insert
 
 variable [DecidableEq α]
 
-theorem insert_eq_ite (a : α) (l : List α) : insert a l = if a ∈ l then l else a :: l := by
+theorem insert_eq_ite (a : α) (l : List α) : l.insert a = if a ∈ l then l else a :: l := by
   simp only [← elem_iff]
   rfl
 

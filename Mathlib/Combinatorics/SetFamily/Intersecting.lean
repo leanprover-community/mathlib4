@@ -40,7 +40,7 @@ section SemilatticeInf
 
 variable {α : Type*}
 
-variable [SemilatticeInf α] [OrderBot α] {s t : Set α} {a b c : α}
+variable [SemilatticeInf α] [OrderBot α] {s t : Set α} {a : α}
 
 /-- A set family is intersecting if every pair of elements is non-disjoint. -/
 def Intersecting (s : Set α) : Prop :=

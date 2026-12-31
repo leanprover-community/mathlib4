@@ -45,8 +45,7 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 * {url}`https://qchu.wordpress.com/2014/10/19/the-picard-groups/`
 * {url}`https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring`
 * {url}`https://mathoverflow.net/questions/375725/picard-group-vs-class-group`
-* {cite "Weibel2013"}[C. A. Weibel, _The K-book_],
-  {url}`https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf`
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_], Chapter I
 * [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
 * {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
   _Subintegrality, invertible modules and the Picard group_]
@@ -392,7 +391,7 @@ theorem exists_finset_free_localization :
   · simpa [Ideal.eq_top_iff_one, (LinearEquiv.symm_apply_eq _).mp hS, linearEquiv]
       using Ideal.sum_mem _ fun i hi ↦ Ideal.subset_span (Finset.mem_image_of_mem _ hi)
   -- Part 2: After localizing at any f(m), the module becomes free
-  obtain ⟨⟨f, m⟩, _, rfl⟩ := Finset.mem_image.mp hr
+  obtain ⟨⟨f, m⟩, -, rfl⟩ := Finset.mem_image.mp hr
   -- Extend f to a R_{f(m)}-linear functional f' on the localized module
   let f' : Dual (Localization.Away (f m)) (LocalizedModule.Away (f m) M) :=
     .extendScalarsOfIsLocalization (.powers (f m)) _ <| IsLocalizedModule.map
@@ -656,9 +655,9 @@ end Module.Invertible
 
 namespace Submodule
 
-open Module Invertible
+open Module
 
-variable {R M A}
+variable {R A}
 
 section Semiring
 
@@ -837,7 +836,7 @@ section PicardGroup
 
 variable [CommSemiring A] [Algebra R A] [FaithfulSMul R A]
 
-open CommRing Pic LinearMap Module.Flat
+open CommRing Pic Module.Flat
 
 theorem Submodule.range_unitsToPic : (unitsToPic R A).range = relPic R A := by
   ext M; constructor <;> intro h

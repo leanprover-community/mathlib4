@@ -21,7 +21,7 @@ set `X`.
 
 universe w v v' u u'
 
-open CategoryTheory Limits AlgebraicTopology TypeCat
+open CategoryTheory Limits
 
 open scoped Simplicial
 

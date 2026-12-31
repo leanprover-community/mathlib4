@@ -881,6 +881,20 @@ lemma support_truncate (D : locallyFinsuppWithin U Y) (y : Y) (hy : 0 < y) :
     (D.truncate y hy.le).support = D.support :=
   le_antisymm (D.support_mapRange_subset _ _) <| by grind
 
+/--
+For non-negative integer-valued functions, adding a multiple of the truncation at level one does not
+change the truncation at level one.
+-/
+theorem truncate_add_nsmul_truncate {D : locallyFinsuppWithin U ℤ} (hD : 0 ≤ D) (k : ℕ) :
+    (D + k • D.truncate₁).truncate₁ = D.truncate₁ := by
+  ext z
+  have h₀ : 0 ≤ D z := hD z
+  simp only [truncate_apply, coe_add, Pi.add_apply, coe_nsmul, Pi.smul_apply]
+  obtain h | h : D z = 0 ∨ 1 ≤ D z := by lia
+  · simp [h]
+  · simp only [min_eq_right h]
+    lia
+
 variable (U) in
 /-- Truncation as an order homomorphism. -/
 noncomputable def truncateOrderHom (y : Y) (hy : 0 ≤ y) :

@@ -18,10 +18,11 @@ We discuss several of its properties that are analogous to properties of measura
 
 public section
 
-open MeasureTheory MeasureTheory.Measure Filter Set Function ENNReal
+open MeasureTheory MeasureTheory.Measure Filter Set Function
+open scoped ENNReal
 
 variable {ι α β γ δ R : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] [MeasurableSpace γ]
-  [MeasurableSpace δ] {f g : α → β} {μ ν : Measure α}
+  [MeasurableSpace δ] {f : α → β} {μ ν : Measure α}
 
 section
 
@@ -195,7 +196,7 @@ theorem exists_ae_eq_range_subset (H : AEMeasurable f μ) {t : Set β} (ht : ∀
   let g : α → β := piecewise s (fun _ => h₀.some) (H.mk f)
   refine ⟨g, ?_, ?_, ?_⟩
   · exact Measurable.piecewise (measurableSet_toMeasurable _ _) measurable_const H.measurable_mk
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     by_cases hx : x ∈ s
     · simpa [g, hx] using h₀.some_mem
     · simp only [g, hx, piecewise_eq_of_notMem, not_false_iff]

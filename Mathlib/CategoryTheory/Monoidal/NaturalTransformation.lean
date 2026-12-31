@@ -17,8 +17,6 @@ an additional compatibility relation with the tensorators:
 
 @[expose] public section
 
-open CategoryTheory
-
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 open CategoryTheory.Category
@@ -124,7 +122,7 @@ namespace Adjunction
 
 variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
-open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
+open Functor.Monoidal
 
 namespace IsMonoidal
 

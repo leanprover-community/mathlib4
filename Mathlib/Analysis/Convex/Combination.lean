@@ -31,7 +31,8 @@ lemmas unconditional on the sum of the weights being `1`.
 
 assert_not_exists Cardinal
 
-open Set Function Pointwise
+open Set Function
+open scoped Pointwise
 
 universe u u'
 
@@ -179,7 +180,7 @@ lemma Finset.centerMass_of_sum_add_sum_eq_zero {s t : Finset ι}
     s.centerMass w z = t.centerMass w z := by
   simp [centerMass, eq_neg_of_add_eq_zero_right hw, eq_neg_of_add_eq_zero_left hz]
 
-variable [LinearOrder R] [IsStrictOrderedRing R] [IsOrderedAddMonoid α] [PosSMulMono R α]
+variable [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The center of mass of a finite subset of a convex set belongs to the set
 provided that all weights are non-negative, and the total weight is positive. -/
@@ -355,7 +356,7 @@ theorem convexHull_eq (s : Set E) : convexHull R s =
     · intro i hi
       rw [Finset.mem_disjSum] at hi
       rcases hi with (⟨j, hj, rfl⟩ | ⟨j, hj, rfl⟩) <;> apply_rules [hzx, hzy]
-  · rintro _ ⟨ι, t, w, z, hw₀, hw₁, hz, rfl⟩
+  · rintro - ⟨ι, t, w, z, hw₀, hw₁, hz, rfl⟩
     exact t.centerMass_mem_convexHull hw₀ (hw₁.symm ▸ zero_lt_one) hz
 
 /-- Universe polymorphic version of the reverse implication of `mem_convexHull_iff_exists_fintype`.
@@ -399,7 +400,7 @@ theorem Finset.convexHull_eq (s : Finset E) : convexHull R ↑s =
     · rintro i hi
       apply_rules [add_nonneg, mul_nonneg, hwx₀, hwy₀]
     · simp only [Finset.sum_add_distrib, ← mul_sum, mul_one, *]
-  · rintro _ ⟨w, hw₀, hw₁, rfl⟩
+  · rintro - ⟨w, hw₀, hw₁, rfl⟩
     exact
       s.centerMass_mem_convexHull (fun x hx => hw₀ _ hx) (hw₁.symm ▸ zero_lt_one) fun x hx => hx
 

@@ -21,7 +21,7 @@ namespace Mathlib.Tactic.Order
 
 universe u
 
-open Lean Expr Meta
+open Lean Meta
 
 section Lemmas
 

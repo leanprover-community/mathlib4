@@ -21,7 +21,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
 
-open Limits MonoidalCategory Functor.PushoutObjObj
+open Limits Functor.PushoutObjObj
 
 namespace Functor.PushoutObjObj
 

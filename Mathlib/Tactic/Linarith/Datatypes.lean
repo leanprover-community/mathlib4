@@ -20,7 +20,8 @@ This file also contains a few convenient auxiliary functions.
 
 public meta section
 
-open Lean Elab Tactic Meta Qq
+open Lean Meta
+open scoped Qq
 
 initialize registerTraceClass `linarith
 initialize registerTraceClass `linarith.detail

@@ -34,8 +34,9 @@ sets in this file, and ω-Scott continuity on chains later in
 
 ## References
 
-* {cite "abramsky_gabbay_maibaum_1994"}[Abramsky and Jung, _Domain Theory_]
-* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
+* {cite "abramsky_gabbay_maibaum_1994"}[S. Abramsky, A. Jung, _Domain Theory_]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove,
+  D. S. Scott, _A Compendium of Continuous Lattices_]
 -/
 
 @[expose] public section
@@ -90,7 +91,7 @@ lemma UpperScottContinuousOn.id : UpperScottContinuousOn D (id : α → α) := b
 
 @[to_dual (attr := fun_prop, to_fun (attr := simp))]
 lemma UpperScottContinuousOn.const (x : β) : UpperScottContinuousOn D (Function.const α x) := by
-  rintro s _ ⟨a⟩ _ _ _
+  rintro s - ⟨a⟩ - - -
   simp [IsLUB, IsLeast, upperBounds, lowerBounds]; grind
 
 @[deprecated (since := "2026-11-08")] alias ScottContinuousOn.const := UpperScottContinuousOn.const
