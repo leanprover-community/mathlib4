@@ -210,6 +210,14 @@ theorem mapRange_add_of_disjoint {f : M → N} {hf : f 0 = 0} {g₁ g₂ : ι �
     simp_all
   · simp_all
 
+theorem mapRange_single_add_of_notMem {f : M → N} {hf : f 0 = 0} {g : ι →₀ M} {a : ι} {b : M}
+    (hg : a ∉ g.support) : mapRange f hf (single a b + g) = single a (f b) + mapRange f hf g := by
+  rw [mapRange_add_of_disjoint (disjoint_support_single hg), mapRange_single]
+
+theorem mapRange_add_single_of_notMem {f : M → N} {hf : f 0 = 0} {g : ι →₀ M} {a : ι} {b : M}
+    (hg : a ∉ g.support) : mapRange f hf (g + single a b) = mapRange f hf g + single a (f b) := by
+  rw [mapRange_add_of_disjoint (disjoint_support_single hg).symm, mapRange_single]
+
 /-- `Finsupp.single` as an `AddMonoidHom`.
 
 See `Finsupp.lsingle` in `Mathlib/LinearAlgebra/Finsupp/Defs.lean` for the stronger version as a
