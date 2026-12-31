@@ -18,7 +18,7 @@ public section
 
 namespace ENat.WithBot
 
-lemma eq_natCast_of_ne_bot_of_ne_top {x : WithBot ℕ∞} (hbot : x ≠ ⊥) (htop : x ≠ ⊤) :
+lemma exists_eq_natCast_of_ne_bot_of_ne_top {x : WithBot ℕ∞} (hbot : x ≠ ⊥) (htop : x ≠ ⊤) :
     ∃ n : ℕ, x = n :=
   WithBotTop.eq_coe_of_ne_bot_of_ne_top hbot htop
 
