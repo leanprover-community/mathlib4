@@ -375,7 +375,7 @@ theorem tangentBundle_model_space_chartAt (p : TangentBundle I H) :
     apply heq_of_eq
     exact (tangentBundleCore I H).coordChange_self (achart _ x.1) x.1 (mem_achart_source H x.1) x.2
   ext x
-  simp only [TangentBundle.mem_chart_source_iff, mfld_simps]
+  simp
 
 @[simp, mfld_simps]
 theorem tangentBundle_model_space_coe_chartAt (p : TangentBundle I H) :

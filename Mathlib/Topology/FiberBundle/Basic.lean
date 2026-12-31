@@ -589,7 +589,6 @@ theorem continuousOn_of_comp_right {X : Type*} [TopologicalSpace X] {f : TotalSp
   · rw [e.mem_source]
     exact a.mem_base_pretrivializationAt z.proj
 
-
 /-- The topology on the total space of a fiber prebundle is the finest topology such that
 `e.toPartialEquiv.symm : e.target → TotalSpace F E` is continuous for all `e` in the atlas. -/
 theorem totalSpaceTopology_eq_iSup :
@@ -762,14 +761,18 @@ theorem localTrivAsPartialEquiv_apply (p : Z.TotalSpace) :
     (Z.localTrivAsPartialEquiv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
   rfl
 
+theorem localTrivAsPartialEquiv_symm_apply (p : B × F) :
+    (Z.localTrivAsPartialEquiv i).symm p = ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩ :=
+  rfl
+
 /-- The composition of two local trivializations is the trivialization change `Z.trivChange i j`. -/
 theorem localTrivAsPartialEquiv_trans (i j : ι) :
     (Z.localTrivAsPartialEquiv i).symm.trans (Z.localTrivAsPartialEquiv j) ≈
       (Z.trivChange i j).toPartialEquiv := by
   constructor
   · ext x
-    simp only [mem_localTrivAsPartialEquiv_target, mfld_simps]
-    rfl
+    simp [mem_localTrivAsPartialEquiv_source, mem_localTrivAsPartialEquiv_target,
+      localTrivAsPartialEquiv_symm_apply]
   · rintro ⟨x, v⟩ hx
     simp only [trivChange, localTrivAsPartialEquiv, PartialEquiv.symm,
       Prod.mk_inj, prodMk_mem_set_prod_eq, PartialEquiv.trans_source, mem_inter_iff,
@@ -794,6 +797,9 @@ theorem localPretriv_toPartialEquiv (i : ι) :
 
 @[simp, mfld_simps]
 theorem localPretriv_baseSet (i : ι) : (Z.localPretriv i).baseSet = Z.baseSet i := rfl
+
+@[simp, mfld_simps]
+theorem coe_localPretriv (i : ι) : ⇑(Z.localPretriv i) = Z.localTrivAsPartialEquiv i := rfl
 
 /-- The fiber prebundle defined by a fiber bundle core. Its pretrivializations are
 `Z.localPretriv i`, `i : ι`. -/
@@ -843,8 +849,7 @@ theorem toTopologicalSpace_eq_generateFrom :
   rw [toTopologicalSpace, FiberPrebundle.totalSpaceTopology_eq_generateFrom]
   congr 1
   ext t
-  simp [toFiberPrebundle, eq_comm]
-  rfl
+  simp [eq_comm]
 
 variable (b : B) (a : F)
 
