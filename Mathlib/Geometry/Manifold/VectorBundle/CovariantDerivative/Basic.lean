@@ -26,9 +26,9 @@ a vector bundle over `M` with model fiber `F`.
 ## Main definitions and constructions
 
 * `IsCovariantDerivativeOn`: A function from sections of a vector bundle `V` over a manifold `M` to
-  sections of $Hom(TM, V)$ is a *covariant derivative* on a set `s` in `M` if it is additive and
+  sections of `Hom(TM, V)` is a _covariant derivative_ on a set `s` in `M` if it is additive and
   satisfies the Leibniz rule when applied to sections that are differentiable at a point of `s`.
-* `ContMDiffCovariantDerivativeOn`: A covariant derivative ∇ on some set is called *of class* `C^k`
+* `ContMDiffCovariantDerivativeOn`: A covariant derivative ∇ on some set is called _of class_ `C^k`
   iff, whenever `X` is a `C^k` section and `σ` a `C^{k+1}` section, the result `∇_X σ` is a `C^k`
   section. This is a class so typeclass inference can deduce this automatically.
 * `IsCovariantDerivativeOn.add_one_form`: Adding a one-form taking values in the endomorphisms of
@@ -37,7 +37,7 @@ a vector bundle over `M` with model fiber `F`.
   as a one-form taking values in the endomorphism bundle.
 * `CovariantDerivative`: a globally defined covariant derivative on a vector bundle, as a bundled
   object.
-* `ContMDiffCovariantDerivative`: A covariant derivative ∇ is called *of class* `C^k`
+* `ContMDiffCovariantDerivative`: A covariant derivative ∇ is called _of class_ `C^k`
   iff, whenever `X` is a `C^k` section and `σ` a `C^{k+1}` section, the result `∇_X σ` is a `C^k`
   section. This is a class so typeclass inference can deduce this automatically.
 * `CovariantDerivative.addOneForm`: Adding a one-form taking values in the endomorphisms of the
@@ -64,7 +64,7 @@ This file proves that `(∇_X σ) x` depends only on the germ of `σ` at `x`, bu
 statement that it depends only the 1-jet of `σ` at `x`. This will be proved in a later file.
 -/
 
-open Bundle NormedSpace
+open Bundle
 open scoped Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -83,8 +83,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
   [FiberBundle F V]
 
-/-- A function from sections of a vector bundle `V` on a manifold `M` to sections of $Hom(TM, E)$
-is a *covariant derivative* over a set `s` in `M` if it is additive and satisfies the Leibniz rule
+/-- A function from sections of a vector bundle `V` on a manifold `M` to sections of `Hom(TM, E)`
+is a _covariant derivative_ over a set `s` in `M` if it is additive and satisfies the Leibniz rule
 when applied to sections that are differentiable at a point of `s`.
 
 Caution, the argument order is nonstandard: `cov σ x (X x)` corresponds to `∇_X σ x` on paper.
@@ -173,7 +173,6 @@ lemma congr_of_eqOn
     apply Filter.eventuallyEq_of_mem hxs
     intro t ht
     simp [ψ, ht]
-  have := hcov.leibniz hσ hψ'.mdifferentiableAt
   -- Then, it's a chain of (dependent) equalities.
   calc cov σ x
     _ = cov ((ψ : M → 𝕜) • σ) x := by
@@ -269,7 +268,7 @@ lemma finite_affine_combination {ι : Type*} {s : Finset ι}
     congr
     ext i
     rw [← smul_add, (h i).add hσ hσ' hx]
-  leibniz {σ g x} hσ hg hx := by
+  leibniz {σ g x} hσ hg hx :=
     calc ∑ i ∈ s, f i x • cov i (g • σ) x
       _ = ∑ i ∈ s, (g x • f i x • cov i σ x + f i x • (d% g x).smulRight (σ x)) := by
           congr! 1 with i hi
@@ -496,7 +495,7 @@ section difference
 
 -- We need more assumptions to use the tensoriality criterion in order to build the difference
 -- operation.
-variable [CompleteSpace 𝕜] [IsManifold I 1 M] [FiniteDimensional 𝕜 F]
+variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
   [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
 
 /-- The difference of two covariant derivatives, as a one-form taking values in the

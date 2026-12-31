@@ -34,7 +34,7 @@ set_option linter.unusedDecidableInType false
 namespace Quotient
 
 section List
-variable {ι : Type*} [DecidableEq ι] {α : ι → Sort*} {S : ∀ i, Setoid (α i)} {β : Sort*}
+variable {ι : Type*} [DecidableEq ι] {α : ι → Sort*} {S : ∀ i, Setoid (α i)}
 
 /-- Given a collection of setoids indexed by a type `ι`, a list `l` of indices, and a function that
   for each `i ∈ l` gives a term of the corresponding quotient type, then there is a corresponding
@@ -106,7 +106,7 @@ def finChoice (q : ∀ i, Quotient (S i)) :
   let e := Equiv.subtypeQuotientEquivQuotientSubtype (fun l : List ι ↦ ∀ i, i ∈ l)
     (fun s : Multiset ι ↦ ∀ i, i ∈ s) (fun i ↦ Iff.rfl) (fun _ _ ↦ Iff.rfl) ⟨_, Finset.mem_univ⟩
   refine e.liftOn
-    (fun l ↦ (listChoice fun i _ ↦ q i).map (fun a i ↦ a i (l.2 i)) ?_) ?_
+    (fun l ↦ (listChoice fun i _ ↦ q i).map (fun a i ↦ a i (l.property i)) ?_) ?_
   · exact fun _ _ h i ↦ h i _
   intro _ _ _
   refine ind_fintype_pi (fun a ↦ ?_) q

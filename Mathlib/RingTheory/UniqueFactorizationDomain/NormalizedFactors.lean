@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 # Unique factorization and normalization
 
 ## Main definitions
+
 * `UniqueFactorizationMonoid.normalizedFactors`: choose a multiset of prime factors that are unique
   by normalizing them.
 * `UniqueFactorizationMonoid.normalizationMonoid`: choose a way of normalizing the elements of a UFM
@@ -78,7 +79,7 @@ theorem normalize_normalized_factor {a : α} :
   rw [normalizedFactors, factors]
   split_ifs with h; · simp
   intro x hx
-  obtain ⟨y, _, rfl⟩ := Multiset.mem_map.1 hx
+  obtain ⟨y, -, rfl⟩ := Multiset.mem_map.1 hx
   apply normalize_idem
 
 theorem normalizedFactors_irreducible {a : α} (ha : Irreducible a) :
@@ -120,7 +121,7 @@ theorem exists_mem_normalizedFactors_of_dvd {a p : α} (ha0 : a ≠ 0) (hp : Irr
 theorem exists_mem_normalizedFactors {x : α} (hx : x ≠ 0) (h : ¬IsUnit x) :
     ∃ p, p ∈ normalizedFactors x := by
   obtain ⟨p', hp', hp'x⟩ := WfDvdMonoid.exists_irreducible_factor h hx
-  obtain ⟨p, hp, _⟩ := exists_mem_normalizedFactors_of_dvd hx hp' hp'x
+  obtain ⟨p, hp, -⟩ := exists_mem_normalizedFactors_of_dvd hx hp' hp'x
   exact ⟨p, hp⟩
 
 @[simp]
@@ -179,7 +180,7 @@ theorem _root_.Irreducible.normalizedFactors_pow {p : α} (hp : Irreducible p) (
 theorem normalizedFactors_prod_eq (s : Multiset α) (hs : ∀ a ∈ s, Irreducible a) :
     normalizedFactors s.prod = s.map normalize := by
   induction s using Multiset.induction with
-  | empty => rw [Multiset.prod_zero, normalizedFactors_one, Multiset.map_zero]
+  | zero => rw [Multiset.prod_zero, normalizedFactors_one, Multiset.map_zero]
   | cons a s ih =>
     have ia := hs a (Multiset.mem_cons_self a _)
     have ib := fun b h => hs b (Multiset.mem_cons_of_mem h)
@@ -312,7 +313,7 @@ theorem normalizedFactors_of_isUnit {x : α} (hx : IsUnit x) :
 theorem dvdNotUnit_iff_normalizedFactors_lt_normalizedFactors {x y : α} (hx : x ≠ 0) (hy : y ≠ 0) :
     DvdNotUnit x y ↔ normalizedFactors x < normalizedFactors y := by
   constructor
-  · rintro ⟨_, c, hc, rfl⟩
+  · rintro ⟨-, c, hc, rfl⟩
     simp only [hx, right_ne_zero_of_mul hy, normalizedFactors_mul, Ne, not_false_iff,
       lt_add_iff_pos_right, normalizedFactors_pos, hc]
   · intro h
@@ -330,7 +331,7 @@ theorem normalizedFactors_multiset_prod (s : Multiset α) (hs : 0 ∉ s) :
       convert hs
     simp
   induction s using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons _ _ IH =>
     rw [Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons, normalizedFactors_mul, IH]
     · exact fun h ↦ hs (Multiset.mem_cons_of_mem h)
@@ -348,11 +349,8 @@ bijection between the `normalizedFactors` of `a` and of `f a`.
 def normalizedFactorsEquiv (he : ∀ x, normalize (f x) = f (normalize x)) (a : α) :
     {x // x ∈ normalizedFactors a} ≃ {y // y ∈ normalizedFactors (f a)} :=
   Equiv.subtypeEquiv f fun x ↦ by
-    rcases eq_or_ne a 0 with rfl | ha
-    · simp
-    · simp [mem_normalizedFactors_iff' ha,
-        mem_normalizedFactors_iff' (EmbeddingLike.map_ne_zero_iff.mpr ha), map_dvd_iff_dvd_symm,
-        MulEquiv.irreducible_iff, he]
+    obtain rfl | ha := eq_or_ne a 0 <;>
+      simp [mem_normalizedFactors_iff', MulEquiv.irreducible_iff, *]
 
 @[simp]
 theorem normalizedFactorsEquiv_apply (he : ∀ x, normalize (f x) = f (normalize x))

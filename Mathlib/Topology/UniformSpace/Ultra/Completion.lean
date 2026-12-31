@@ -21,15 +21,12 @@ public section
 
 variable {X Y : Type*} [UniformSpace X] [UniformSpace Y]
 
-open Filter Set
-
 lemma IsUniformInducing.isUltraUniformity [IsUltraUniformity Y] {f : X → Y}
     (hf : IsUniformInducing f) : IsUltraUniformity X :=
   hf.comap_uniformSpace ▸ .comap inferInstance f
 
 instance CauchyFilter.isSymm_gen {s : SetRel X X} [s.IsSymm] : (gen s).IsSymm where
   symm _ := by simp [CauchyFilter.gen, s.mem_filter_prod_comm]
-
 
 instance CauchyFilter.isTrans_gen {s : SetRel X X} [s.IsTrans] : (gen s).IsTrans where
   trans _ _ _ := IsTransitiveRel.mem_filter_prod_trans

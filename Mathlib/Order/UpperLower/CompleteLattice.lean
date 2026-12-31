@@ -17,7 +17,7 @@ pulled back across the canonical injection (`UpperSet.carrier`, `LowerSet.carrie
 
 ## Notes
 
-Upper sets are ordered by **reverse** inclusion. This convention is motivated by the fact that this
+Upper sets are ordered by *reverse* inclusion. This convention is motivated by the fact that this
 makes them order-isomorphic to lower sets and antichains, and matches the convention on `Filter`.
 -/
 
@@ -38,8 +38,8 @@ instance : SetLike (UpperSet α) α where
   coe := UpperSet.carrier
   coe_injective s t h := by cases s; cases t; congr
 
-/-- See Note [custom simps projection]. -/
-@[to_dual /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_dual /-- See {library_note}`custom simps projection`. -/]
 def Simps.coe (s : UpperSet α) : Set α := s
 
 initialize_simps_projections UpperSet (carrier → coe, as_prefix coe)
@@ -146,8 +146,8 @@ theorem coe_eq_univ : (s : Set α) = univ ↔ s = ⊥ := by simp [SetLike.ext'_i
 theorem coe_eq_empty : (s : Set α) = ∅ ↔ s = ⊤ := by simp [SetLike.ext'_iff]
 
 @[to_dual (attr := simp, norm_cast)]
-lemma coe_nonempty : (s : Set α).Nonempty ↔ s ≠ ⊤ :=
-  nonempty_iff_ne_empty.trans coe_eq_empty.not
+lemma coe_nonempty : (s : Set α).Nonempty ↔ s ≠ ⊤ := by
+  simp [← ne_empty_iff_nonempty]
 
 @[to_dual (attr := simp, norm_cast)]
 theorem coe_sup (s t : UpperSet α) : (↑(s ⊔ t) : Set α) = (s : Set α) ∩ t :=
@@ -329,7 +329,7 @@ section Map
 
 variable [Preorder α] [Preorder β] [Preorder γ]
 
-variable {f : α ≃o β} {s t : UpperSet α} {a : α} {b : β}
+variable {f : α ≃o β} {s : UpperSet α} {b : β}
 
 /-- An order isomorphism of Preorders induces an order isomorphism of their upper sets. -/
 @[to_dual
@@ -367,7 +367,7 @@ theorem map_map (g : β ≃o γ) (f : α ≃o β) : map g (map f s) = map (f.tra
   ext
   simp
 
-variable (f s t)
+variable (f s)
 
 @[to_dual (attr := norm_cast)]
 theorem coe_map : (map f s : Set β) = f '' s :=
@@ -376,7 +376,6 @@ theorem coe_map : (map f s : Set β) = f '' s :=
 @[to_dual (attr := simp)]
 theorem compl_map : (map f s).compl = LowerSet.map f s.compl :=
   SetLike.coe_injective (Set.image_compl_eq f.bijective).symm
-
 
 end Map
 

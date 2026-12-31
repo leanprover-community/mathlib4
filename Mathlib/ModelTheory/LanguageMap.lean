@@ -17,20 +17,21 @@ structures.
 
 ## Main Definitions
 
-- A `FirstOrder.Language.LHom`, denoted `L →ᴸ L'`, is a map between languages, sending the symbols
+* A `FirstOrder.Language.LHom`, denoted `L →ᴸ L'`, is a map between languages, sending the symbols
   of one to symbols of the same kind and arity in the other.
-- A `FirstOrder.Language.LEquiv`, denoted `L ≃ᴸ L'`, is an invertible language homomorphism.
-- `FirstOrder.Language.withConstants` is defined so that if `M` is an `L.Structure` and
+* A `FirstOrder.Language.LEquiv`, denoted `L ≃ᴸ L'`, is an invertible language homomorphism.
+* `FirstOrder.Language.withConstants` is defined so that if `M` is an `L.Structure` and
   `A : Set M`, `L.withConstants A`, denoted `L[[A]]`, is a language which adds constant symbols for
   elements of `A` to `L`.
 
 ## References
 
 For the Flypitch project:
-- [J. Han, F. van Doorn, *A formal proof of the independence of the continuum
-  hypothesis*][flypitch_cpp]
-- [J. Han, F. van Doorn, *A formalization of forcing and the unprovability of
-  the continuum hypothesis*][flypitch_itp]
+
+* {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
+  hypothesis_]
+* {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
+  the continuum hypothesis_]
 -/
 
 @[expose] public section
@@ -110,7 +111,7 @@ instance [L.IsAlgebraic] [L.IsRelational] : Unique (L →ᴸ L') :=
 /-- The composition of two language homomorphisms. -/
 @[simps]
 def comp (g : L' →ᴸ L'') (f : L →ᴸ L') : L →ᴸ L'' :=
-  ⟨fun _n F => g.1 (f.1 F), fun _ R => g.2 (f.2 R)⟩
+  ⟨fun _n F => g.onFunction (f.onFunction F), fun _ R => g.onRelation (f.onRelation R)⟩
 
 -- added ᴸ to avoid clash with function composition
 @[inherit_doc]
@@ -298,7 +299,7 @@ protected def refl : L ≃ᴸ L :=
 instance : Inhabited (L ≃ᴸ L) :=
   ⟨LEquiv.refl L⟩
 
-variable {L'' : Language} (e' : L' ≃ᴸ L'') (e : L ≃ᴸ L')
+variable {L'' : Language} (e : L ≃ᴸ L')
 
 /-- The inverse of an equivalence of first-order languages. -/
 @[simps]
@@ -447,8 +448,6 @@ theorem LHom.map_constants_comp_sumInl {f : α → β} :
 
 end
 
-open FirstOrder
-
 variable (α : Type*) [(constantsOn α).Structure M]
 
 instance withConstantsStructure : L[[α]].Structure M :=
@@ -484,7 +483,7 @@ theorem withConstants_funMap_sumInr {a : α} {x : Fin 0 → M} :
   rw [Unique.eq_default x]
   exact (LHom.sumInr : constantsOn α →ᴸ L.sum _).map_onFunction _ _
 
-variable {α} (A : Set M)
+variable (A : Set M)
 
 @[simp]
 theorem coe_con {a : A} : (L.con a : M) = a :=

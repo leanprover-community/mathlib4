@@ -17,15 +17,15 @@ division-free algorithm for computing determinants. The algorithm runs in O(n^4)
 for an n-by-n matrix.
 
 This determinant algorithm comes from
-[Richard S. Bird, *A simple division-free algorithm for computing determinants*][bird2011].
+{cite "bird2011"}[Richard S. Bird, _A simple division-free algorithm for computing determinants_].
 
 ## Main definitions
 
-- `BirdDet.birdDet`: The entrypoint for the determinant calculation.
-- `BirdDet.get`: matrix entry lookup.
-- `BirdDet.sumFrom`: The sum `f lo + ... + f (n - 1)`.
-- `BirdDet.stepEntry`: One scalar recurrence step.
-- `BirdDet.Spec.birdDet`: An implementation of Bird's algorithm using `Matrix`.
+* `BirdDet.birdDet`: The entrypoint for the determinant calculation.
+* `BirdDet.get`: matrix entry lookup.
+* `BirdDet.sumFrom`: The sum `f lo + ... + f (n - 1)`.
+* `BirdDet.stepEntry`: One scalar recurrence step.
+* `BirdDet.Spec.birdDet`: An implementation of Bird's algorithm using `Matrix`.
 
 ## Main lemmas
 
@@ -141,8 +141,6 @@ theorem birdDet_eq (n k : ℕ) (A : Array R) (hn : n = k + 1) :
   exact birdDet_succ k A
 
 namespace Spec
-
-open scoped BigOperators
 
 /-- One entry of one Matrix/Fin Bird recurrence step. -/
 def stepEntry {n : ℕ} (A F : Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=

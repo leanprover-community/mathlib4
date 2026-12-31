@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.OuterMeasure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `ℝ≥0∞`-module of measures
 
@@ -22,12 +19,12 @@ measure, module
 
 @[expose] public section
 
-open Set Function
+open Set
 open scoped NNReal ENNReal
 
 namespace MeasureTheory.Measure
 
-variable {α ι R R' : Type*} {mα : MeasurableSpace α}
+variable {α R R' : Type*} {mα : MeasurableSpace α}
   {μ ν : Measure α} {s t : Set α} {c : ℝ≥0∞}
 
 instance : Zero (Measure α) :=

@@ -12,8 +12,9 @@ public import Mathlib.Algebra.Polynomial.Degree.Defs
 # Lemmas for calculating the degree of univariate polynomials
 
 ## Main results
-- `degree_mul` : The degree of the product is the sum of degrees
-- `leadingCoeff_add_of_degree_eq` and `leadingCoeff_add_of_degree_lt` :
+
+* `degree_mul` : The degree of the product is the sum of degrees
+* `leadingCoeff_add_of_degree_eq` and `leadingCoeff_add_of_degree_lt` :
     The leading coefficient of a sum is determined by the leading coefficients and degrees
 -/
 
@@ -21,19 +22,17 @@ public import Mathlib.Algebra.Polynomial.Degree.Defs
 
 noncomputable section
 
-open AddMonoidAlgebra Finsupp Finset
-
-open Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b c : R} {n m : ℕ}
+variable {R : Type u} {S : Type v} {a b : R} {n : ℕ}
 
 section Semiring
 
-variable [Semiring R] [Semiring S] {p q : R[X]}
+variable [Semiring R] [Semiring S] {p : R[X]}
 
 theorem supDegree_eq_degree (p : R[X]) : p.supDegree WithBot.some = p.degree :=
   max_eq_sup_coe

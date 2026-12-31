@@ -264,7 +264,6 @@ The `SNum` representation uses a bit string, essentially a list of 0 (`false`) a
 and the negation of the MSB is sign-extended to all higher bits.
 -/
 
-
 namespace NzsNum
 
 @[inherit_doc]
@@ -360,8 +359,6 @@ def drec' {C : SNum → Sort*} (z : ∀ b, C (SNum.zero b)) (s : ∀ b p, C p �
 end NzsNum
 
 namespace SNum
-
-open NzsNum
 
 /-- The `head` of a `SNum` is the Boolean value of its LSB. -/
 def head : SNum → Bool

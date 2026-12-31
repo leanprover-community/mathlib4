@@ -28,7 +28,7 @@ instance : Countable ℤ :=
   Countable.of_equiv ℕ Equiv.intEquivNat.symm
 
 /-!
-### Definition in terms of `Function.Embedding`
+## Definition in terms of `Function.Embedding`
 -/
 
 section Embedding
@@ -36,7 +36,7 @@ section Embedding
 variable {α : Sort u} {β : Sort v}
 
 theorem countable_iff_nonempty_embedding : Countable α ↔ Nonempty (α ↪ ℕ) :=
-  ⟨fun ⟨⟨f, hf⟩⟩ => ⟨⟨f, hf⟩⟩, fun ⟨f⟩ => ⟨⟨f, f.2⟩⟩⟩
+  ⟨fun ⟨⟨f, hf⟩⟩ => ⟨⟨f, hf⟩⟩, fun ⟨f⟩ => ⟨⟨f, f.inj'⟩⟩⟩
 
 theorem uncountable_iff_isEmpty_embedding : Uncountable α ↔ IsEmpty (α ↪ ℕ) := by
   rw [← not_countable_iff, countable_iff_nonempty_embedding, not_nonempty_iff]
@@ -53,7 +53,7 @@ protected lemma Function.Embedding.uncountable [Uncountable α] (f : α ↪ β) 
 end Embedding
 
 /-!
-### Operations on `Type*`s
+## Operations on `Type*`s
 -/
 
 section type
@@ -142,7 +142,7 @@ section sort
 variable {α : Sort u} {β : Sort v} {π : α → Sort w}
 
 /-!
-### Operations on `Sort*`s
+## Operations on `Sort*`s
 -/
 
 instance [Countable α] [Countable β] : Countable (α ⊕' β) :=
