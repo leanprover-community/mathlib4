@@ -327,8 +327,7 @@ variable (n) (R : Type v) [CommRing R]
 -- TODO: will lemmas about `Matrix.orthogonalGroup` work without making
 -- `starRing_trivialStar_of_comm` a local instance? E.g., can we talk about unitary group and
 -- orthogonal group at the same time?
-local instance : Star R := trivialStar
-attribute [local instance] starRing_trivialStar_of_comm
+attribute [local instance] trivialStar starRing_trivialStar_of_comm
 
 /-- `Matrix.orthogonalGroup n` is the group of `n` by `n` matrices where the transpose is the
 inverse. -/
@@ -348,8 +347,7 @@ section specialOrthogonalGroup
 
 variable (n) (R : Type v) [CommRing R]
 
-local instance : Star R := trivialStar
-attribute [local instance] starRing_trivialStar_of_comm
+attribute [local instance] trivialStar starRing_trivialStar_of_comm
 
 /-- `Matrix.specialOrthogonalGroup n` is the group of orthogonal `n` by `n` where the determinant
 is one. (This definition is only correct if 2 is invertible.) -/
