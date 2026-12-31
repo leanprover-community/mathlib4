@@ -21,7 +21,7 @@ is symplectic if and only if its determinant is one.
 
 * `SymplecticGroup.mem_iff_det_eq_one`: a matrix indexed by `ι ⊕ ι`,
   where `ι` is a subsingleton type, is symplectic if and only if its determinant is one.
-* `SymplecticGroup.subsingletonEquivSpecialLinear`: for a subsingleton `ι`, the symplectic
+* `SymplecticGroup.subsingletonEquivSpecialLinearGroup`: for a subsingleton `ι`, the symplectic
   group is equivalent to the special linear group on `ι ⊕ ι`.
 * `SymplecticGroup.finOneEquivSL2`: a group equivalence with $`\operatorname{SL}_2(R)`,
   indexed by `Fin 2`.
@@ -51,9 +51,8 @@ variable (R) (ι)
 /-- If `ι` is a subsingleton, the symplectic group is equivalent to the special linear group
 on `ι ⊕ ι`. The underlying matrix is unchanged. -/
 @[expose]
-def subsingletonEquivSpecialLinear :
-    ↥(symplecticGroup ι R) ≃*
-      SpecialLinearGroup (ι ⊕ ι) R where
+def subsingletonEquivSpecialLinearGroup :
+    ↥(symplecticGroup ι R) ≃* SpecialLinearGroup (ι ⊕ ι) R where
   __ := Equiv.subtypeEquivRight fun A ↦ mem_iff_det_eq_one (M := A)
   map_mul' _ _ := rfl
 
@@ -61,9 +60,8 @@ def subsingletonEquivSpecialLinear :
 The source matrices are indexed by `Fin 1 ⊕ Fin 1`, and the target matrices by `Fin 2`. -/
 @[expose]
 def finOneEquivSL2 :
-    ↥(symplecticGroup (Fin 1) R) ≃*
-      SpecialLinearGroup (Fin 2) R :=
-  (subsingletonEquivSpecialLinear R (Fin 1)).trans
+    ↥(symplecticGroup (Fin 1) R) ≃* SpecialLinearGroup (Fin 2) R :=
+  (subsingletonEquivSpecialLinearGroup R (Fin 1)).trans
     (SpecialLinearGroup.reindex R finSumFinEquiv)
 
 @[simp]
