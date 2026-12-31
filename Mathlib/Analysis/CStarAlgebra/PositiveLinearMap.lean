@@ -178,7 +178,7 @@ lemma opNorm_nonneg : 0 ≤ ‖f‖ :=
   ContinuousLinearMap.opNorm_nonneg f.toContinuousLinearMap
 
 @[simp]
-lemma norm_toPLC_toCLM_coe : ‖f.toPositiveContinuousLinearMap.toContinuousLinearMap‖ = ‖f‖ := rfl
+lemma toPCL_toCLM_norm_coe : ‖f.toPositiveContinuousLinearMap.toContinuousLinearMap‖ = ‖f‖ := rfl
 
 end PositiveLinearMap
 

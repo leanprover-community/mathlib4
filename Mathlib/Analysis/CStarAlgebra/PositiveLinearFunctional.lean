@@ -112,8 +112,7 @@ lemma ofSelfAdjointNonneg_eq_norm (a : A) (h : IsSelfAdjoint a) (nonneg : 0 ≤ 
 lemma unitBallBoundedByOpNorm (a : A) (ha : ‖a‖ ≤ 1) : ‖f a‖ ≤ ‖f‖  := by
   nlinarith [f.opNorm_nonneg, f.le_opNorm a]
 
-lemma unitBallBoundedByOpNorm_re (a : A) (ha : ‖a‖ ≤ 1 := by grind) :
-    (f a).re ≤ ‖f‖ := by
+lemma unitBallBoundedByOpNorm_re (a : A) (ha : ‖a‖ ≤ 1 := by grind) : (f a).re ≤ ‖f‖ := by
   nlinarith [f.unitBallBoundedByOpNorm a ha, re_le_norm (f a)]
 
 end PositiveLinearMap
