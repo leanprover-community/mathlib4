@@ -20,8 +20,6 @@ This file relates `IntermediateField.adjoin` to `Algebra.adjoin`.
 
 public section
 
-open Module
-
 namespace IntermediateField
 
 section AdjoinDef
@@ -137,7 +135,7 @@ end FG
 
 section AdjoinSimple
 
-open Algebra
+open scoped Algebra
 
 variable (α : E)
 

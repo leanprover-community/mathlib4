@@ -304,8 +304,6 @@ end DCT
 
 section ContinuousPrimitive
 
-open scoped Interval
-
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]
   {a b b₀ b₁ b₂ : ℝ} {μ : Measure ℝ} {f : ℝ → E}
 

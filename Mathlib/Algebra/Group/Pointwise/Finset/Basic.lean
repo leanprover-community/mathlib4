@@ -53,7 +53,7 @@ pointwise subtraction
 
 assert_not_exists Cardinal Finset.dens MonoidWithZero MulAction IsOrderedMonoid
 
-open Function MulOpposite
+open MulOpposite
 
 open scoped Pointwise
 
@@ -266,8 +266,6 @@ lemma map_op_inv (s : Finset α) : s⁻¹.map opEquiv.toEmbedding = (s.map opEqu
 
 end Inv
 
-open scoped Pointwise
-
 section InvolutiveInv
 variable [DecidableEq α] [InvolutiveInv α] {s : Finset α} {a : α}
 
@@ -305,8 +303,6 @@ lemma inv_product [DecidableEq β] [InvolutiveInv β] (s : Finset α) (t : Finse
     (s ×ˢ t)⁻¹ = s⁻¹ ×ˢ t⁻¹ := mod_cast (s : Set α).inv_prod (t : Set β)
 
 end InvolutiveInv
-
-open scoped Pointwise
 
 /-! ### Finset addition/multiplication -/
 
@@ -1266,8 +1262,6 @@ lemma piFinset_inv [∀ i, Inv (α i)] (s : ∀ i, Finset (α i)) :
     piFinset (fun i ↦ (s i)⁻¹) = (piFinset s)⁻¹ := piFinset_image _ _
 
 end Fintype
-
-open scoped Pointwise
 
 namespace Set
 

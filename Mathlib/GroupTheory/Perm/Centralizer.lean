@@ -97,7 +97,7 @@ open scoped Finset Pointwise
 
 namespace Equiv.Perm
 
-open MulAction Equiv Subgroup
+open Subgroup
 
 variable {α : Type*} [DecidableEq α] [Fintype α] {g : Equiv.Perm α}
 
@@ -452,7 +452,8 @@ end Basis
 
 namespace OnCycleFactors
 
-open Basis Nat
+open Basis
+open scoped Nat
 
 theorem mem_range_toPermHom_iff {τ} : τ ∈ (toPermHom g).range ↔
     ∀ c, #(τ c).val.supportFinset = #c.val.supportFinset := by

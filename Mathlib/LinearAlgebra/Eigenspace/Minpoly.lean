@@ -27,9 +27,7 @@ namespace Module
 
 namespace End
 
-open Polynomial Module
-
-open scoped Polynomial
+open Polynomial
 
 section CommSemiring
 

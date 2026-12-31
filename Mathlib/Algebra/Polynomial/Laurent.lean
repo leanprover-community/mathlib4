@@ -89,7 +89,7 @@ abbrev LaurentPolynomial (R : Type*) [Semiring R] :=
 @[nolint docBlame]
 scoped[LaurentPolynomial] notation:9000 R "[T;T⁻¹]" => LaurentPolynomial R
 
-open LaurentPolynomial
+open scoped LaurentPolynomial
 
 @[ext]
 theorem LaurentPolynomial.ext [Semiring R] {p q : R[T;T⁻¹]} (h : ∀ a, p.coeff a = q.coeff a) :

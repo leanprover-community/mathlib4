@@ -33,7 +33,7 @@ means that for all elements `x` and `y > 0` there exists a natural number `n` su
 
 assert_not_exists Finset
 
-open Int Set
+open Set
 
 variable {G M R K : Type*}
 

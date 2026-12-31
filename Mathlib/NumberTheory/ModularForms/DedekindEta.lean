@@ -22,13 +22,13 @@ import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 
 ## References
 
-* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], section
+* {cite "diamondshurman2005"}[F. Diamond, J. Shurman, _A First Course in Modular Forms_], section
   1.2
 -/
 
 @[expose] public section
 
-open Set Function Complex UpperHalfPlane
+open Function Complex UpperHalfPlane
 open scoped Real
 
 local notation "𝕢" => Periodic.qParam

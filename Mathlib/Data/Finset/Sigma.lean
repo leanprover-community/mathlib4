@@ -28,11 +28,9 @@ worth it, we must first refactor the functor library so that the `alternative` i
 is computable and universe-polymorphic.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
-open Function Multiset
+open Function
 
 variable {ι : Type*}
 

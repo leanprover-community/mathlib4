@@ -84,7 +84,7 @@ end Matrix.Module
 
 namespace LinearMap
 
-open Matrix.Module
+open scoped Matrix.Module
 
 variable (ι) in
 /-- The induced linear map from `Mⁿ` to `Nⁿ` by a linear map `f : M → N`, this is the matrix linear

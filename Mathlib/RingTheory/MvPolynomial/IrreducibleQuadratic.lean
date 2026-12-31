@@ -55,8 +55,6 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 namespace MvPolynomial
 
-open scoped Polynomial
-
 section
 
 variable {n : Type*} {R : Type*} [CommRing R]

@@ -47,8 +47,7 @@ subgroup, subgroups
 
 assert_not_exists IsOrderedMonoid Multiset Ring
 
-open Function
-open scoped Int
+open scoped Function
 
 variable {G : Type*} [Group G]
 

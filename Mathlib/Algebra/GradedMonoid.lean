@@ -607,8 +607,6 @@ instance SetLike.gCommMonoid {S : Type*} [SetLike S R] [CommMonoid R] [AddCommMo
 
 section DProd
 
-open SetLike SetLike.GradedMonoid
-
 variable {α S : Type*} [SetLike S R] [Monoid R] [AddMonoid ι]
 
 @[simp]

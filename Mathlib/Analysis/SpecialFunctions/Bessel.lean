@@ -43,8 +43,6 @@ $`J_a(0) = 0` for all complex $`a \ne 0`. For `a = 0`, we have $`J_0(0) = 1`.
 
 @[expose] public noncomputable section
 
-open Nat FormalMultilinearSeries
-
 namespace Complex
 
 local notation "F₀₁(" a ")" => regularizedHGFun 0 {(a : ℂ)}

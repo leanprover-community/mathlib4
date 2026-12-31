@@ -37,7 +37,7 @@ public section
 
 open Filter Asymptotics Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup UpperHalfPlane
 
-open scoped Matrix Modular MatrixGroups ComplexConjugate ModularForm Manifold Topology Real
+open scoped Modular MatrixGroups Manifold Topology Real
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
@@ -425,7 +425,7 @@ lemma ModularFormClass.exists_bound {k : ℤ} (hk : 0 ≤ k) {Γ : Subgroup (GL 
   rw [(pow_left_mono k).map_max, (pow_left_mono 2).map_max, ← max_div_div_right (by positivity)]
   congr <;> simp [field, ht.ne']
 
-open Complex ModularFormClass
+open Complex
 
 /-- General result on bounding q-expansion coefficients using a bound on the norm of the function.
 This will get used twice over, once for cusp forms (with `e = k / 2`) and once for modular forms

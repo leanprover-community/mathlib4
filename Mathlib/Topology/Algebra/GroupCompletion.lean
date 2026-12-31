@@ -64,8 +64,6 @@ end Group
 
 namespace UniformSpace.Completion
 
-open UniformSpace
-
 section Zero
 
 instance [UniformSpace α] [MonoidWithZero M] [Zero α] [MulActionWithZero M α]

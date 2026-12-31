@@ -17,8 +17,6 @@ open Set Filter TopologicalSpace
 
 open scoped Topology
 
-open OrderDual (toDual ofDual)
-
 variable {X : Type*}
 
 section DenselyOrdered

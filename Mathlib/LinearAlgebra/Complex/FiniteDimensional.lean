@@ -60,7 +60,7 @@ theorem finrank_real_of_complex (E : Type*) [AddCommGroup E] [Module ℂ E] :
 
 section Rational
 
-open Cardinal Module
+open Cardinal
 
 @[simp]
 lemma Real.rank_rat_real : Module.rank ℚ ℝ = continuum := by

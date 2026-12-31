@@ -18,8 +18,7 @@ related by the lemma `Ordinal.opow_le_iff_le_log : b ^ c ≤ x ↔ c ≤ log b x
 
 public noncomputable section
 
-open Function Set Equiv Order
-open scoped Cardinal Ordinal
+open Set Order
 
 universe u v w
 

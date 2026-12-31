@@ -84,7 +84,7 @@ together.
 
 ## References
 
-* {cite "hatcher02"}[A. Hatcher, _Algebraic Topology_]
+* {cite "hatcher02"}[A. Hatcher, _Algebraic topology_]
 -/
 
 @[expose] public section

@@ -647,8 +647,6 @@ end IdealSheafData
 
 noncomputable section image
 
-open Limits
-
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.affineOpens)
 
 /-- The scheme-theoretic image of a morphism. -/

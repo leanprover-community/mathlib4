@@ -51,7 +51,7 @@ noncomputable section
 
 open Filter Nat Real
 
-open scoped Topology NNReal
+open scoped Topology
 
 variable {R : Type*} [CommRing R] (μ : RingSeminorm R)
 

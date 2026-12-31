@@ -17,8 +17,7 @@ public import Mathlib.Order.Filter.Basic
 
 assert_not_exists IsOrderedRing Fintype
 
-open Function Set Order
-open scoped symmDiff
+open Function Set
 
 universe u v w x y
 
@@ -300,8 +299,6 @@ theorem _root_.Function.Commute.filter_comap {f g : α → α} (h : Function.Com
   h.semiconj.filter_comap
 
 section
-
-open Filter
 
 theorem _root_.Function.LeftInverse.filter_map {f : α → β} {g : β → α} (hfg : LeftInverse g f) :
     LeftInverse (map g) (map f) := fun F ↦ by
@@ -992,7 +989,7 @@ end Bind
 
 end Filter
 
-open Filter
+open scoped Filter
 
 variable {α β : Type*} {F : Filter α} {G : Filter β}
 

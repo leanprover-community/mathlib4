@@ -28,8 +28,6 @@ public section
 
 variable {α β : Type*} {G H : Graph α β} {u v : α} {e f : β}
 
-open Set SimpleGraph
-
 namespace Graph
 
 section Loopless

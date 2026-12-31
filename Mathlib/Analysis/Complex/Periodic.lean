@@ -25,7 +25,7 @@ to zero. These results are important in the theory of modular forms.
 
 @[expose] public section
 
-open Complex Filter Asymptotics
+open Complex Filter
 
 open scoped Real Topology
 

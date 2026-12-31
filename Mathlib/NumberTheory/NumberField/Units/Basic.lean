@@ -34,11 +34,10 @@ number field, units
 
 @[expose] public section
 
-open scoped NumberField
-
 noncomputable section
 
-open NumberField Units
+open Units
+open scoped NumberField
 
 section Rat
 

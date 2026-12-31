@@ -27,7 +27,8 @@ The main result is the isomorphism `equiv : G ≃* Aut (forget k G)`.
 
 noncomputable section
 
-open CategoryTheory MonoidalCategory ModuleCat Finset Pi
+open CategoryTheory ModuleCat Finset Pi
+open scoped MonoidalCategory
 
 universe u
 

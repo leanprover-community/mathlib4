@@ -45,8 +45,6 @@ This definition does not depend on the choice of basis, see `Matrix.rank_eq_finr
 
 @[expose] public section
 
-open Matrix
-
 namespace Matrix
 
 open Module Cardinal Set Submodule

@@ -52,7 +52,8 @@ in June 2024.
 
 universe t t' w w' u v
 
-open TensorProduct Module MvPolynomial
+open Module MvPolynomial
+open scoped TensorProduct
 
 namespace Algebra
 

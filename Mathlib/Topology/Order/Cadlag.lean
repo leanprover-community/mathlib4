@@ -22,7 +22,7 @@ Using the `to_dual` machinery we also define _càglàd functions_ (left-continuo
 @[expose] public section
 
 open Filter TopologicalSpace Bornology Set
-open scoped Topology ENNReal
+open scoped Topology
 
 -- Allow `to_fun` to eta-expand `g ∘ f`. Ideally, `Function.comp_def` would be a global pull lemma
 -- instead, which is not supported yet: see https://github.com/leanprover-community/mathlib4/issues/40183.

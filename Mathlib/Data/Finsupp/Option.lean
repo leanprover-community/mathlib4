@@ -38,7 +38,7 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 
 noncomputable section
 
-open Finset Function
+open Function
 
 variable {α M N R : Type*}
 

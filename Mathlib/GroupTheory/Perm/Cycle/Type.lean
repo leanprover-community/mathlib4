@@ -39,8 +39,7 @@ open scoped Finset
 
 namespace Equiv.Perm
 
-open List (Vector)
-open Equiv List Multiset
+open List Multiset
 
 variable {α : Type*} [Fintype α]
 

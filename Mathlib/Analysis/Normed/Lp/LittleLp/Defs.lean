@@ -41,7 +41,7 @@ is defined in `Mathlib/Analysis/Normed/Lp/LittleLp/Basic.lean`.
 
 noncomputable section
 
-open scoped NNReal ENNReal Function
+open scoped NNReal ENNReal
 
 variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
 

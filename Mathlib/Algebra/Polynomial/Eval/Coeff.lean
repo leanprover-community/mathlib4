@@ -21,8 +21,6 @@ noncomputable section
 
 open Finset AddMonoidAlgebra
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y

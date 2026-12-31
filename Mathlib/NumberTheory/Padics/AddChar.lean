@@ -42,7 +42,7 @@ equivalent if `NormMulClass R` holds.
 
 open Filter
 
-open scoped fwdDiff Topology
+open scoped Topology
 
 variable {p : ℕ} [Fact p.Prime]
 

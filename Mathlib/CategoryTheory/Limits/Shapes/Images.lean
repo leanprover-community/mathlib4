@@ -28,13 +28,13 @@ so that `m` factors through the `m'` in any other such factorisation.
   arrow category `Arrow C`. Then `sq : f ⟶ g` is a commutative square in `C`. If `f` and `g` have
   images, then `HasImageMap sq` represents the fact that there is a morphism
   `i : image f ⟶ image g` making the diagram
-
+  ```
   X ----→ image f ----→ Y
   |         |           |
   |         |           |
   ↓         ↓           ↓
   P ----→ image g ----→ Q
-
+  ```
   commute, where the top row is the image factorisation of `f`, the bottom row is the image
   factorisation of `g`, and the outer rectangle is the commutative square `sq`.
 * If a category `HasImages`, then `HasImageMaps` means that every commutative square admits an
@@ -58,10 +58,6 @@ so that `m` factors through the `m'` in any other such factorisation.
 noncomputable section
 
 universe w v u
-
-open CategoryTheory
-
-open CategoryTheory.Limits.WalkingParallelPair
 
 namespace CategoryTheory.Limits
 
@@ -1012,8 +1008,6 @@ theorem hasStrongEpiMonoFactorisations_imp_of_isEquivalence (F : C ⥤ D) [IsEqu
   ⟨fun {X} {Y} f => by
     let em : StrongEpiMonoFactorisation (F.inv.map f) :=
       (HasStrongEpiMonoFactorisations.has_fac (F.inv.map f)).some
-    have : Mono (F.map em.m ≫ F.asEquivalence.counitIso.hom.app Y) := mono_comp _ _
-    have : StrongEpi (F.asEquivalence.counitIso.inv.app X ≫ F.map em.e) := strongEpi_comp _ _
     exact
       Nonempty.intro
         { I := F.obj em.I

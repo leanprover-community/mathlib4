@@ -27,7 +27,7 @@ Generalize to the special linear group over a division ring.
 
 @[expose] public section
 
-open scoped LinearAlgebra.Projectivization Matrix
+open scoped LinearAlgebra.Projectivization
 
 namespace Projectivization
 
@@ -63,7 +63,7 @@ lemma smul_mk (g : G) {v : V} (hv : v ≠ 0) :
 
 section transitivity
 
-open MulAction FiniteDimensional LinearEquiv
+open MulAction FiniteDimensional
 
 variable (K V) in
 instance linearEquiv_is_two_pretransitive :

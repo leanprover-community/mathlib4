@@ -22,7 +22,8 @@ field of fractions
 
 @[expose] public section
 
-open LinearMap Pointwise IsLocalization Ideal WithZero
+open LinearMap IsLocalization Ideal
+open scoped Pointwise WithZero
 
 variable {R : Type*} {M : Type*} [AddCommMonoid M]
 

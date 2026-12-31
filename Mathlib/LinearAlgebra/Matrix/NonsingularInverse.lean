@@ -60,7 +60,7 @@ universe u u' v
 
 variable {l : Type*} {m : Type u} {n : Type u'} {α : Type v}
 
-open Matrix Equiv Equiv.Perm Finset
+open Finset
 open scoped Ring
 
 /-! ### Matrices are `Invertible` iff their determinants are -/
@@ -182,7 +182,6 @@ theorem invOf_eq_nonsing_inv [Invertible A] : ⅟A = A⁻¹ := by
 nonsingular inverse. -/
 @[simp, norm_cast]
 theorem coe_units_inv (A : (Matrix n n α)ˣ) : ↑A⁻¹ = (A⁻¹ : Matrix n n α) := by
-  let := A.invertible
   rw [← invOf_eq_nonsing_inv, invOf_units]
 
 /-- The nonsingular inverse is the same as the general `Ring.inverse`. -/

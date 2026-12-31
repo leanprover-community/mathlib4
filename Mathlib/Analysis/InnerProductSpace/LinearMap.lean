@@ -29,11 +29,9 @@ inner product space, Hilbert space, norm
 
 noncomputable section
 
-open RCLike Real
+open RCLike
 
 open scoped ComplexConjugate
-
-open LinearMap (BilinForm)
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 
@@ -406,7 +404,7 @@ end InnerProductSpace
 
 namespace ContinuousLinearMap
 
-open InnerProductSpace
+open scoped InnerProductSpace
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]

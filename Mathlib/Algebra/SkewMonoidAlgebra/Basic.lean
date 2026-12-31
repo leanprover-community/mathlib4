@@ -711,8 +711,6 @@ section Semiring
 
 variable [Semiring k] [Monoid G] [MulSemiringAction G k]
 
-open MulSemiringAction
-
 instance : NonUnitalSemiring (SkewMonoidAlgebra k G) where
   mul_assoc f g h := by
     induction f with
@@ -1213,7 +1211,6 @@ theorem lhom_ext' {α : Type*} [Module R M] [Module R N] ⦃φ ψ : SkewMonoidAl
   lhom_ext fun a ↦ LinearMap.congr_fun (h a)
 
 variable {A : Type*} [NonUnitalNonAssocSemiring A] [Monoid G] [Semiring k] [MulSemiringAction G k]
-open NonUnitalAlgHom
 
 /-- A non-unital `k`-algebra homomorphism from `SkewMonoidAlgebra k G` is uniquely defined by its
 values on the functions `single a 1`. -/

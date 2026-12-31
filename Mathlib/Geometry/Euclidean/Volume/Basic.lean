@@ -23,7 +23,7 @@ This file provides lemmas related to the volume of a simplex.
 
 public section
 
-open MeasureTheory Measure Module
+open MeasureTheory Module
 
 namespace Affine.Simplex
 

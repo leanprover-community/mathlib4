@@ -336,7 +336,7 @@ section Insert
 
 variable [DecidableEq α]
 
-theorem insert_eq_ite (a : α) (l : List α) : insert a l = if a ∈ l then l else a :: l := by
+theorem insert_eq_ite (a : α) (l : List α) : l.insert a = if a ∈ l then l else a :: l := by
   simp only [← elem_iff]
   rfl
 

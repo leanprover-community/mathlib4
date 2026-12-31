@@ -242,8 +242,6 @@ section ApplicativeTransformation
 
 variable {α β γ : Type u}
 
-open Function hiding const
-
 set_option backward.isDefEq.respectTransparency.types false in
 def mapFold [Monoid α] [Monoid β] (f : α →* β) : ApplicativeTransformation (Const α) (Const β) where
   app _ := f
@@ -279,8 +277,6 @@ theorem foldMap_hom_free [Monoid β] (f : FreeMonoid α →* β) (x : t α) :
 end ApplicativeTransformation
 
 section Equalities
-
-open LawfulTraversable
 
 open List (cons)
 

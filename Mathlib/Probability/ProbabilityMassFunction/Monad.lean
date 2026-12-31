@@ -25,7 +25,7 @@ noncomputable section
 
 variable {α β γ : Type*}
 
-open ENNReal CompleteLattice
+open CompleteLattice
 
 open MeasureTheory
 

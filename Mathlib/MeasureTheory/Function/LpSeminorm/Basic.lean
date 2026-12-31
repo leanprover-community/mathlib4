@@ -22,7 +22,7 @@ public section
 
 open TopologicalSpace MeasureTheory Filter
 
-open scoped NNReal ENNReal Topology ComplexConjugate
+open scoped NNReal ENNReal
 
 variable {α ε ε' ε'' E F G : Type*} {m m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ ν : Measure α}
   [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G] [ENorm ε]

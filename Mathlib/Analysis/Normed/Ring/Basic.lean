@@ -718,8 +718,6 @@ instance Real.normedCommRing : NormedCommRing ℝ :=
 
 namespace NNReal
 
-open NNReal
-
 theorem norm_eq (x : ℝ≥0) : ‖(x : ℝ)‖ = x := by rw [Real.norm_eq_abs, x.abs_eq]
 
 @[simp] lemma nnNorm_eq (x : ℝ≥0) : ‖(x : ℝ)‖₊ = x := by ext; simp [nnNorm]

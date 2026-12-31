@@ -142,8 +142,6 @@ noncomputable def projection (hpq : IsCompl p q) :=
 
 variable {p q}
 
-open Submodule
-
 theorem projection_apply (hpq : IsCompl p q) (x : E) :
     p.projection q hpq x = p.projectionOnto q hpq x :=
   rfl
@@ -760,7 +758,7 @@ end CommRing
 
 namespace LinearMap.IsIdempotentElem
 
-open Submodule LinearMap
+open LinearMap
 
 variable {E R : Type*} [Ring R] [AddCommGroup E] [Module R E] {T f : E →ₗ[R] E}
 

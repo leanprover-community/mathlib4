@@ -42,7 +42,7 @@ assert_not_exists Module.Basis
 noncomputable section
 
 open Set Function CompleteLattice
-open scoped NNReal Topology ENNReal
+open scoped ENNReal
 
 namespace MeasureTheory
 namespace OuterMeasure

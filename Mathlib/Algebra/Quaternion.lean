@@ -703,7 +703,7 @@ abbrev Quaternion (R : Type*) [Zero R] [One R] [Neg R] :=
 @[inherit_doc]
 scoped[Quaternion] notation "ℍ[" R "]" => Quaternion R
 
-open Quaternion
+open scoped Quaternion
 
 /-- The equivalence between the quaternions over `R` and `R × R × R × R`. -/
 @[simps!]
@@ -1181,8 +1181,6 @@ end Field
 end Quaternion
 
 namespace Cardinal
-
-open Quaternion
 
 section QuaternionAlgebra
 

@@ -41,7 +41,7 @@ without first determining the normalizations once and for all.
 
 ## References
 
-* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_] Chapter VI §3, Valuations.
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_], Chapter VI, §3, Valuations
 * {url}`https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations`
 
 ## Tags
@@ -178,7 +178,7 @@ end integer
 
 section AlgebraInstances
 
-open IsLocalRing Valuation ValuationSubring
+open IsLocalRing
 
 variable {K L Γ₀ Γ₁ : outParam Type*} [Field K] [Field L] [Algebra K L]
   [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ₁] (vK : Valuation K Γ₀)

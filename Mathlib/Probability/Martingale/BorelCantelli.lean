@@ -37,7 +37,7 @@ the results here), and `ProbabilityTheory.measure_limsup_eq_one` for the second 
 
 open Filter
 
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory Topology
+open scoped NNReal Topology
 
 namespace MeasureTheory
 
@@ -290,8 +290,6 @@ theorem integrable_process (μ : Measure Ω) [IsFiniteMeasure μ] (hs : ∀ n, M
     IntegrableOn.integrable_indicator (integrable_const 1) <| ℱ.le _ _ <| hs _
 
 end BorelCantelli
-
-open BorelCantelli
 
 /-- An a.e. monotone strongly adapted process `f` with uniformly bounded differences converges to
 `+∞` if and only if its predictable part also converges to `+∞`. -/

@@ -19,7 +19,8 @@ Follows `LinearMap.range`.
 
 @[expose] public section
 
-open Affine AffineMap AffineSubspace Function
+open AffineSubspace Function
+open scoped Affine
 
 section
 

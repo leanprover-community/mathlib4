@@ -23,7 +23,7 @@ variable (R : Type u) [CommRing R]
 
 variable (M N : Type*) [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace ExteriorAlgebra
 

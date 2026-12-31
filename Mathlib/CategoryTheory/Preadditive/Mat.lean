@@ -45,7 +45,7 @@ Ideally this would conveniently interact with both `Mat_` and `Matrix`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Preadditive
+open CategoryTheory.Preadditive
 
 noncomputable section
 
@@ -505,8 +505,6 @@ deriving Inhabited
 
 instance (R : Type u) : CoeSort (Mat R) (Type u) :=
   FintypeCat.instCoeSort
-
-open Matrix
 
 set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] FintypeCat.fintype in

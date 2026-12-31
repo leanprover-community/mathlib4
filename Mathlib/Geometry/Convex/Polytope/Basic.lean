@@ -65,8 +65,6 @@ namespace Convexity
 
 variable {R X Y V A : Type*}
 
-open ConvexSpace
-
 section Semiring
 
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]

@@ -48,8 +48,6 @@ noncomputable section
 
 open Module RCLike
 
-open scoped ComplexConjugate
-
 variable {𝕜 E F G : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
 variable [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 F] [InnerProductSpace 𝕜 G]
@@ -876,7 +874,8 @@ end ContinuousLinearMap
 
 namespace LinearIsometryEquiv
 
-open ContinuousLinearMap ContinuousLinearEquiv in
+open ContinuousLinearMap ContinuousLinearEquiv
+
 /--
 An isometric linear equivalence of two Hilbert spaces induces an equivalence of
 ⋆-algebras of their endomorphisms.
@@ -898,16 +897,52 @@ theorem symm_conjStarAlgEquiv_apply_apply (e : H ≃ₗᵢ[𝕜] K) (f : K →L[
 lemma conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
     e.conjStarAlgEquiv x = e ∘L x ∘L e.symm := rfl
 
+@[simp]
+lemma toLinearMap_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
+    (e.conjStarAlgEquiv x : K →ₗ[𝕜] K) = e.toLinearEquiv.conj x :=
+  rfl
+
+lemma symm_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (f : K →L[𝕜] K) :
+    e.conjStarAlgEquiv.symm f = e.symm ∘L f ∘L e := rfl
+
 @[simp] lemma symm_conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) :
     e.conjStarAlgEquiv.symm = e.symm.conjStarAlgEquiv := rfl
 
-@[simp] theorem conjStarAlgEquiv_refl : conjStarAlgEquiv (.refl 𝕜 H) = .refl _ _ := rfl
+@[simp]
+lemma conjStarAlgEquiv_conjStarAlgEquiv_symm (e : H ≃ₗᵢ[𝕜] K) (f : K →L[𝕜] K) :
+    e.conjStarAlgEquiv (e.symm.conjStarAlgEquiv f) = f :=
+  e.conjStarAlgEquiv.apply_symm_apply f
+
+@[simp]
+lemma conjStarAlgEquiv_symm_conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) (f : H →L[𝕜] H) :
+    e.symm.conjStarAlgEquiv (e.conjStarAlgEquiv f) = f :=
+  e.conjStarAlgEquiv.symm_apply_apply f
+
+@[simp]
+theorem conjStarAlgEquiv_refl : conjStarAlgEquiv (.refl 𝕜 H) = .refl 𝕜 (H →L[𝕜] H) := rfl
+
+@[simp]
+lemma conjStarAlgEquiv_id (e : H ≃ₗᵢ[𝕜] K) :
+    e.conjStarAlgEquiv (.id 𝕜 H) = .id 𝕜 K :=
+  map_one e.conjStarAlgEquiv
 
 theorem conjStarAlgEquiv_trans {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
     [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (f : K ≃ₗᵢ[𝕜] G) :
     (e.trans f).conjStarAlgEquiv = e.conjStarAlgEquiv.trans f.conjStarAlgEquiv := rfl
 
-open ContinuousLinearEquiv ContinuousLinearMap in
+lemma conjStarAlgEquiv_comp_eq_comp_adjoint {G : Type*} [NormedAddCommGroup G]
+    [InnerProductSpace 𝕜 G] [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (T : G →L[𝕜] H) (S : H →L[𝕜] G) :
+    e.conjStarAlgEquiv (T ∘L S) = (e ∘L T) ∘L (e ∘L S.adjoint).adjoint := by
+  simp [conjStarAlgEquiv_apply, comp_assoc]
+
+lemma adjoint_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
+    (e.conjStarAlgEquiv x).adjoint = e.conjStarAlgEquiv x.adjoint :=
+  (map_star e.conjStarAlgEquiv x).symm
+
+lemma conjStarAlgEquiv_comp (e : H ≃ₗᵢ[𝕜] K) (x y : H →L[𝕜] H) :
+    e.conjStarAlgEquiv (x ∘L y) = e.conjStarAlgEquiv x ∘L e.conjStarAlgEquiv y :=
+  map_mul e.conjStarAlgEquiv x y
+
 theorem conjStarAlgEquiv_ext_iff (f g : H ≃ₗᵢ[𝕜] K) :
     f.conjStarAlgEquiv = g.conjStarAlgEquiv ↔ ∃ α : unitary 𝕜, f = α • g := by
   conv_lhs => rw [eq_comm]
@@ -1033,8 +1068,6 @@ lemma LinearMap.toMatrixOrthonormal_reindex (e : n ≃ m) (f : E →ₗ[𝕜] E)
       _ = v₁.repr (f (v₁ (e.symm j))) (e.symm i) := by simp
       _ = toMatrixOrthonormal v₁ f (e.symm i) (e.symm j) := Eq.symm (f.toMatrix_apply ..)
 
-open scoped ComplexConjugate
-
 /-- The adjoint of the linear map associated to a matrix is the linear map associated to the
 conjugate transpose of that matrix. -/
 theorem Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A : Matrix m n 𝕜) :
@@ -1044,19 +1077,44 @@ theorem Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A : Matrix m n 𝕜) :
 end Matrix
 
 @[simp]
-theorem LinearIsometry.adjoint_comp_self {E E' : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
-    [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E'] (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.adjoint_comp_toContinuousLinearMap [CompleteSpace E] [CompleteSpace F]
+    (f : E →ₗᵢ[𝕜] F) :
     f.toContinuousLinearMap.adjoint ∘L f.toContinuousLinearMap = 1 :=
   f.toContinuousLinearMap.isometry_iff_adjoint_comp_self.mp f.isometry
 
-/-- A version of `LinearIsometry.adjoint_comp_self` in terms of `LinearMap.adjoint`. -/
+@[deprecated (since := "2026-12-22")]
+alias LinearIsometry.adjoint_comp_self := LinearIsometry.adjoint_comp_toContinuousLinearMap
+
+/-- A version of `LinearIsometry.adjoint_comp_toContinuousLinearMap` in terms of
+`LinearMap.adjoint`. -/
 @[simp]
-theorem LinearIsometry.adjoint_comp_self' {E E' : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
-    [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [FiniteDimensional 𝕜 E'] (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.adjoint_comp_toLinearMap [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
+    (f : E →ₗᵢ[𝕜] F) :
     f.adjoint ∘ₗ f.toLinearMap = LinearMap.id := by
   have := FiniteDimensional.completeSpace 𝕜 E
-  have := FiniteDimensional.completeSpace 𝕜 E'
+  have := FiniteDimensional.completeSpace 𝕜 F
   ext x
-  congrm $f.adjoint_comp_self x
+  congrm $f.adjoint_comp_toContinuousLinearMap x
+
+@[deprecated (since := "2026-12-22")]
+alias LinearIsometry.adjoint_comp_self' := LinearIsometry.adjoint_comp_toLinearMap
+
+@[simp]
+theorem LinearIsometry.toContinuousLinearMap_comp_adjoint [CompleteSpace E] [CompleteSpace F]
+    (f : E →ₗᵢ[𝕜] F) :
+    f.toContinuousLinearMap ∘L f.toContinuousLinearMap.adjoint = f.range.starProjection := by
+  ext
+  symm
+  refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero (LinearMap.mem_range_self _ _) ?_
+  simp [inner_sub_left, ContinuousLinearMap.adjoint_inner_left]
+
+/-- A version of `LinearIsometry.toContinuousLinearMap_comp_adjoint` in terms of
+`LinearMap.adjoint`. -/
+@[simp]
+theorem LinearIsometry.toLinearMap_comp_adjoint [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
+    (f : E →ₗᵢ[𝕜] F) :
+    f.toLinearMap ∘ₗ f.adjoint = f.range.starProjection.toLinearMap := by
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 F
+  ext x
+  congrm $f.toContinuousLinearMap_comp_adjoint x

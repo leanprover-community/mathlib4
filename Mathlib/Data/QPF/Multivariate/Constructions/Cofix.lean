@@ -49,8 +49,6 @@ namespace MvQPF
 
 open TypeVec MvPFunctor
 
-open MvFunctor (LiftP LiftR)
-
 variable {n : ℕ} {F : TypeVec.{u} (n + 1) → Type u} [q : MvQPF F]
 
 /-- `corecF` is used as a basis for defining the corecursor of `Cofix F α`. `corecF`
@@ -412,7 +410,7 @@ end MvQPF
 
 namespace Mathlib.Tactic.MvBisim
 
-open Lean Expr Elab Term Tactic Meta Qq
+open Lean Expr Elab Term Tactic Meta
 
 /-- tactic for proof by bisimulation -/
 syntax "mv_bisim" (ppSpace colGt term) (" with" (ppSpace colGt binderIdent)+)? : tactic
@@ -471,9 +469,7 @@ end Mathlib.Tactic.MvBisim
 
 namespace MvQPF
 
-open TypeVec MvPFunctor
-
-open MvFunctor (LiftP LiftR)
+open TypeVec
 
 variable {n : ℕ} {F : TypeVec.{u} (n + 1) → Type u} [q : MvQPF F]
 

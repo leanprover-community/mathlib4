@@ -36,7 +36,7 @@ def ndinsert (a : α) (s : Multiset α) : Multiset α :=
   Quot.liftOn s (fun l => (l.insert a : Multiset α)) fun _ _ p => Quot.sound (p.insert a)
 
 @[simp]
-theorem coe_ndinsert (a : α) (l : List α) : ndinsert a l = (insert a l : List α) :=
+theorem coe_ndinsert (a : α) (l : List α) : ndinsert a l = l.insert a :=
   rfl
 
 @[simp]

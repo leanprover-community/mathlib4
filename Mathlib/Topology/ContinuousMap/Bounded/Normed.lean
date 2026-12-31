@@ -24,7 +24,7 @@ assert_not_exists CStarRing
 
 noncomputable section
 
-open NNReal Set Function
+open NNReal Function
 
 universe u v w
 

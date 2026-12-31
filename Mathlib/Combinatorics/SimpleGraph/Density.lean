@@ -265,8 +265,6 @@ end Symmetric
 
 end Rel
 
-open Rel
-
 /-! ### Density of a graph -/
 
 namespace SimpleGraph

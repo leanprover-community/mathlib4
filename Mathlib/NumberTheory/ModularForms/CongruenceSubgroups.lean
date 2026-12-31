@@ -22,7 +22,7 @@ It also contains basic results about congruence subgroups.
 
 open Matrix.SpecialLinearGroup Matrix
 
-open scoped MatrixGroups ModularGroup Real
+open scoped MatrixGroups
 
 variable (N : ℕ)
 

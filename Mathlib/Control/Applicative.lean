@@ -28,8 +28,6 @@ universe u v w
 
 section Lemmas
 
-open Function
-
 variable {F : Type u → Type v}
 variable [Applicative F] [LawfulApplicative F]
 variable {α β γ σ : Type u}
@@ -82,8 +80,6 @@ namespace Functor
 namespace Comp
 
 open Function hiding comp
-
-open Functor
 
 variable {F : Type u → Type w} {G : Type v → Type u}
 variable [Applicative F] [Applicative G]

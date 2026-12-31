@@ -231,7 +231,7 @@ end LieIdeal
 
 namespace LieAlgebra.IsKilling
 
-open LieAlgebra LieModule Module
+open LieModule Module
 
 variable {K L : Type*} [Field K] [CharZero K]
   [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L]

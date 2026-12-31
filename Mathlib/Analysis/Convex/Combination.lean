@@ -31,7 +31,8 @@ lemmas unconditional on the sum of the weights being `1`.
 
 assert_not_exists Cardinal
 
-open Set Function Pointwise
+open Set Function
+open scoped Pointwise
 
 universe u u'
 

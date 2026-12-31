@@ -40,7 +40,6 @@ efloor, eceil
 
 public section
 
-open Set
 open scoped ENNReal NNReal
 
 namespace ENat
@@ -250,7 +249,7 @@ lemma ceil_add_le : ∀ (r s : ℝ≥0∞), ⌈r + s⌉ₑ ≤ ⌈r⌉ₑ + ⌈s
 end ENat
 
 namespace Mathlib.Meta.Positivity
-open Lean.Meta Qq
+open scoped Qq
 
 alias ⟨_, natCeil_pos⟩ := ENat.ceil_pos
 

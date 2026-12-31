@@ -93,8 +93,6 @@ instance {T : Type*} [CommSemiring T] [Algebra R T] :
 
 namespace IsLocalization
 
-open TensorProduct Algebra.TensorProduct
-
 instance tensorProduct_isLocalizedModule : IsLocalizedModule S (TensorProduct.mk R A M 1) :=
   (isLocalizedModule_iff_isBaseChange _ A _).mpr (TensorProduct.isBaseChange _ _ _)
 
@@ -247,8 +245,6 @@ section
 
 variable (S : Submonoid A) {N : Type*} [AddCommMonoid N] [Module R N]
 variable [Module A M] [IsScalarTower R A M]
-
-open TensorProduct
 
 /-- `S⁻¹M ⊗[R] N = S⁻¹(M ⊗[R] N)`. -/
 instance IsLocalizedModule.rTensor (g : M →ₗ[A] M') [h : IsLocalizedModule S g] :

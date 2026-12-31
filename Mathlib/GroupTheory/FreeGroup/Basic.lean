@@ -53,7 +53,6 @@ free group, Newman's diamond lemma, Church-Rosser theorem
 @[expose] public section
 
 open Relation
-open scoped List
 
 universe u v w
 
@@ -309,7 +308,7 @@ theorem inv_of_red_of_ne {x1 b1 x2 b2} (H1 : (x1, b1) ≠ (x2, b2))
     rw [red_iff_irreducible H1] at h₁
     rwa [h₁] at h₂
 
-open List -- for <+ notation
+open scoped List -- for <+ notation
 
 @[to_additive]
 theorem Step.sublist (H : Red.Step L₁ L₂) : L₂ <+ L₁ := by

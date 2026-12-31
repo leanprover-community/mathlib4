@@ -21,7 +21,7 @@ See {library_note}`foundational algebra order theory`.
 
 @[expose] public section
 
-open List Nat
+open Nat
 
 variable {α β : Type*}
 

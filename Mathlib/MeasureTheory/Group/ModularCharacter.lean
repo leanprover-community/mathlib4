@@ -28,7 +28,6 @@ TODO: Show that the character is continuous.
 
 @[expose] public section
 
-open MeasureTheory
 open scoped NNReal
 
 namespace MeasureTheory

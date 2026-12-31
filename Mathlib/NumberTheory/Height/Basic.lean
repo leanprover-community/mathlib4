@@ -88,7 +88,7 @@ class AdmissibleAbsValues (K : Type*) [Field K] where
   product_formula {x : K} (_ : x ≠ 0) :
       (archAbsVal.map (· x)).prod * ∏ᶠ v : nonarchAbsVal, v.val x = 1
 
-open AdmissibleAbsValues Real Function
+open AdmissibleAbsValues Real
 
 attribute [fun_prop] hasFiniteMulSupport
 
@@ -181,7 +181,8 @@ end Height
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq Height
+open Height
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Height.mulHeight₁` is always positive. -/
 @[positivity Height.mulHeight₁ _]
@@ -499,7 +500,7 @@ end Height
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq Height
+open Qq Height
 
 /-- Extension for the `positivity` tactic: `Height.mulHeight` is always positive. -/
 @[positivity Height.mulHeight _]
@@ -537,7 +538,7 @@ end Mathlib.Meta.Positivity
 
 namespace Height
 
-open AdmissibleAbsValues Real Function
+open Real Function
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] {ι : Type*} [Finite ι]
 
@@ -643,7 +644,7 @@ We also show the corresponding statements for product with arbitrarily many fact
 
 namespace Height
 
-open Height.AdmissibleAbsValues Function
+open Function
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K]
 

@@ -64,7 +64,8 @@ public section
 
 assert_not_exists StoneCech
 
-open Filter Topology Function Set
+open Filter Function Set
+open scoped Topology
 open Prod (fst snd)
 
 variable {X Y Z W ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]

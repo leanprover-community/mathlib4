@@ -46,7 +46,6 @@ iterated derivative within `s` nonnegative.
 
 public section
 
-open Set
 open scoped ContDiff
 
 /-- A function `f : ℝ → ℝ` is *absolutely monotone on a set `s`* if, heuristically, all
@@ -105,7 +104,7 @@ theorem add (hf : AbsolutelyMonotoneOn f s) (hg : AbsolutelyMonotoneOn g s) :
   obtain ⟨q, hq, hq_nn⟩ := hg
   refine ⟨p + q, hp.add hq, fun n x hx => ?_⟩
   simp only [Pi.add_apply, FormalMultilinearSeries.add_apply, add_apply]
-  exact add_nonneg (hp_nn n hx) (hq_nn n hx)
+  positivity [hp_nn n hx, hq_nn n hx]
 
 /-- A nonnegative scalar multiple of an absolutely monotone function is absolutely monotone. -/
 theorem smul {c : ℝ} (hf : AbsolutelyMonotoneOn f s) (hc : 0 ≤ c) :
@@ -117,6 +116,6 @@ theorem smul {c : ℝ} (hf : AbsolutelyMonotoneOn f s) (hc : 0 ≤ c) :
   refine ⟨_, hcomp ▸ hp.continuousLinearMap_comp T, fun n x hx => ?_⟩
   simp only [ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply, hT,
     smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
-  exact mul_nonneg hc (hp_nn n hx)
+  positivity [hp_nn n hx]
 
 end AbsolutelyMonotoneOn

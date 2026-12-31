@@ -62,8 +62,7 @@ require that it is compatible with reflections and coreflections.
 
 open Set Function
 open Module hiding reflection
-open Submodule (span span_image)
-open AddSubgroup (zmultiples)
+open Submodule (span)
 
 noncomputable section
 

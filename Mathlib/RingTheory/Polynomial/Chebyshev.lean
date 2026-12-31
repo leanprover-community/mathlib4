@@ -59,8 +59,6 @@ approach_]
 
 namespace Polynomial.Chebyshev
 
-open Polynomial
-
 variable (R R' : Type*) [CommRing R] [CommRing R']
 
 /-- `T n` is the `n`-th Chebyshev polynomial of the first kind. -/

@@ -37,11 +37,11 @@ finite measure, probability measure, weak convergence, convergence in distributi
 
 @[expose] public section
 
-open Topology Metric Filter Set ENNReal NNReal
+open Metric Filter Set ENNReal
 
 namespace MeasureTheory
 
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open scoped Topology
 
 section Levy_Prokhorov
 

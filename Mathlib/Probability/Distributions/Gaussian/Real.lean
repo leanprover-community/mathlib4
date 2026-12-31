@@ -33,7 +33,7 @@ We define a Gaussian measure over the reals.
 
 @[expose] public section
 
-open scoped ENNReal NNReal Real Complex
+open scoped ENNReal NNReal Real
 
 open MeasureTheory
 

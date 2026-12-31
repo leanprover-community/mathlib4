@@ -34,7 +34,7 @@ types of properties.
 
 universe u v w
 
-open TopologicalSpace CategoryTheory CategoryTheory.Limits Opposite
+open TopologicalSpace CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 

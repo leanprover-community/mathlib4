@@ -29,7 +29,7 @@ public section
 
 assert_not_exists Module Finsupp Ordinal.log
 
-open Function Set Cardinal Equiv Order Ordinal
+open Function Set Equiv Ordinal
 
 universe u v w
 

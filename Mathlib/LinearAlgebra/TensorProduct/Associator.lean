@@ -133,8 +133,6 @@ lemma CompatibleSMul.of_algebraMap_surjective {A : Type*} [CommSemiring A] [Alge
 
 end CompatibleSMul
 
-open LinearMap
-
 section
 
 variable (R M N P)

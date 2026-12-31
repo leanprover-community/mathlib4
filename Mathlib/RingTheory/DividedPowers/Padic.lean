@@ -25,7 +25,7 @@ TODO: If `K` is a `p`-adic local field with ring of integers `R` and uniformizer
 
 @[expose] public section
 
-open DividedPowers DividedPowers.OfInvertibleFactorial Nat Ring
+open DividedPowers Nat Ring
 
 section Injective
 

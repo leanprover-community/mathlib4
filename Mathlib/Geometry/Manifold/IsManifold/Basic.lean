@@ -147,9 +147,9 @@ lemma Continuous.invFun {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 end PartialEquiv
 
-open Set Filter Function PartialEquiv
+open Set Filter Function
 
-open scoped Manifold Topology ContDiff
+open scoped Manifold ContDiff
 
 /-! ### Models with corners. -/
 
@@ -448,8 +448,6 @@ protected theorem locallyCompactSpace [LocallyCompactSpace E] (I : ModelWithCorn
   rintro x s ⟨-, hsc⟩
   exact (hsc.inter_right I.isClosed_range).image I.continuous_symm
 
-open TopologicalSpace
-
 protected theorem secondCountableTopology [SecondCountableTopology E] (I : ModelWithCorners 𝕜 E H) :
     SecondCountableTopology H :=
   I.isClosedEmbedding.isEmbedding.secondCountableTopology
@@ -486,7 +484,7 @@ end
 
 section ModelWithCornersProd
 
-/-- Given two model_with_corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
+/-- Given two models with corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
 corners `I.prod I'` on `(E × E', ModelProd H H')`. This appears in particular for the manifold
 structure on the tangent bundle to a manifold modelled on `(E, H)`: it will be modelled on
 `(E × E, H × E)`. See {library_note}`Manifold type tags` for explanation about `ModelProd H H'`
@@ -1001,8 +999,6 @@ theorem Topology.IsOpenEmbedding.isManifold_singleton {𝕜 E H : Type*}
   (h.toOpenPartialHomeomorph f).isManifold_singleton (by simp)
 
 namespace TopologicalSpace.Opens
-
-open TopologicalSpace
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω}

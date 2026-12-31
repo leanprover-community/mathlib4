@@ -20,8 +20,6 @@ public section
 
 assert_not_exists Ring DenselyOrdered
 
-open Nat
-
 namespace Int
 
 /-! ## Instances -/

@@ -25,8 +25,8 @@ Given a `2`-truncated simplicial set `X`, we introduce two types:
 
 universe v u
 
-open CategoryTheory SimplicialObject.Truncated
-  SimplexCategory.Truncated
+open CategoryTheory SimplexCategory.Truncated
+open scoped SimplicialObject.Truncated
 
 namespace SSet.Truncated
 

@@ -41,7 +41,7 @@ namespace Matrix
 
 section PartialOrder
 
-variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
+variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [IsOrderedAddMonoid R]
 
 /-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`.
 
@@ -59,7 +59,7 @@ abbrev instPreOrder : Preorder (Matrix n n R) where
 
 scoped[MatrixOrder] attribute [instance] Matrix.instPreOrder
 
-open MatrixOrder
+open scoped MatrixOrder
 
 lemma le_iff {A B : Matrix n n R} : A ≤ B ↔ (B - A).PosSemidef := Iff.rfl
 
@@ -121,7 +121,6 @@ lemma instNonnegSpectrumClass : NonnegSpectrumClass ℝ (Matrix n n 𝕜) where
 lemma instStarOrderedRing : StarOrderedRing (Matrix n n 𝕜) :=
   .of_nonneg_iff' add_le_add_right fun A ↦
     ⟨fun hA ↦ by
-      classical
       have := instNonnegSpectrumClass (n := n) (𝕜 := 𝕜)
       obtain ⟨X, hX, -, rfl⟩ :=
         sub_zero A ▸ CFC.exists_sqrt_of_isSelfAdjoint_of_quasispectrumRestricts hA.isHermitian
@@ -338,5 +337,39 @@ scoped[Matrix.Norms.L2Operator] attribute [instance]
   Matrix.instIsometricContinuousFunctionalCalculus
 
 end
+
+section sqrt_abs_lemmas
+variable [Fintype m] [Fintype n]
+
+open scoped Kronecker
+
+lemma sqrt_kronecker {A : Matrix m m 𝕜} {B : Matrix n n 𝕜} (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    CFC.sqrt (A ⊗ₖ B) = CFC.sqrt A ⊗ₖ CFC.sqrt B := CFC.sqrt_unique
+  (by rw [← mul_kronecker_mul, CFC.sqrt_mul_sqrt_self .., CFC.sqrt_mul_sqrt_self ..])
+  ((CFC.sqrt_nonneg A).posSemidef.kronecker (CFC.sqrt_nonneg B).posSemidef).nonneg
+
+lemma abs_kronecker (A : Matrix n n 𝕜) (B : Matrix m m 𝕜) :
+    CFC.abs (A ⊗ₖ B) = CFC.abs A ⊗ₖ CFC.abs B := by
+  simp [CFC.abs, star_eq_conjTranspose, conjTranspose_kronecker, ← mul_kronecker_mul,
+    sqrt_kronecker, posSemidef_conjTranspose_mul_self]
+
+lemma transpose_sqrt (A : Matrix n n 𝕜) : (CFC.sqrt A)ᵀ = CFC.sqrt Aᵀ := by
+  by_cases hA : A.PosSemidef
+  · apply CFC.sqrt_unique _ (CFC.sqrt_nonneg A).posSemidef.transpose.nonneg |>.symm
+    rw [← transpose_mul, CFC.sqrt_mul_sqrt_self ..]
+  rw [CFC.sqrt_of_not_nonneg (nonneg_iff_posSemidef.not.mpr hA),
+    CFC.sqrt_of_not_nonneg (nonneg_iff_posSemidef.not.mpr (by simpa)), transpose_zero]
+
+lemma transpose_abs (A : Matrix n n 𝕜) : (CFC.abs A)ᵀ = CFC.abs (A.map star) := by
+  simp [CFC.abs, transpose_sqrt, -RCLike.star_def, ← conjTranspose_transpose,
+    star_eq_conjTranspose, transpose_conjTranspose]
+
+lemma map_sqrt_star (A : Matrix n n 𝕜) : (CFC.sqrt A).map star = CFC.sqrt Aᵀ := by
+  rw [← transpose_conjTranspose, transpose_sqrt, (CFC.sqrt_nonneg _).isSelfAdjoint.isHermitian.eq]
+
+lemma map_abs_star (A : Matrix n n 𝕜) : (CFC.abs A).map star = CFC.abs (A.map star) := by
+  rw [← transpose_conjTranspose, transpose_abs, (CFC.sqrt_nonneg _).isSelfAdjoint.isHermitian.eq]
+
+end sqrt_abs_lemmas
 
 end Matrix

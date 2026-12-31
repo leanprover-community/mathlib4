@@ -69,7 +69,7 @@ and then replace the uniformity and bornology with the correct ones.
 
 @[expose] public section
 
-open CStarModule CStarRing
+open CStarModule
 
 namespace WithCStarModule
 
@@ -177,7 +177,7 @@ noncomputable def normedAddCommGroupProdAux : NormedAddCommGroup C⋆ᵐᵒᵈ(A
 
 attribute [local instance] normedAddCommGroupProdAux
 
-open Filter Bornology
+open Bornology
 
 open scoped Uniformity
 
@@ -346,7 +346,7 @@ end Pi
 
 section InnerProductSpace
 
-open ComplexOrder
+open scoped ComplexOrder
 
 variable {E : Type*}
 variable [NormedAddCommGroup E] [InnerProductSpace ℂ E]

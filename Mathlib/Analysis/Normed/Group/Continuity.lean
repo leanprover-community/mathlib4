@@ -21,8 +21,9 @@ public section
 
 variable {X ι κ E F G : Type*}
 
-open Filter Function Metric
-open ENNReal Filter NNReal Topology
+open Metric
+open ENNReal Filter
+open scoped Topology
 
 open scoped Uniformity
 

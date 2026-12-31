@@ -29,7 +29,7 @@ local infixl:50 " ~ᵤ " => Associated
 
 namespace Associates
 
-open UniqueFactorizationMonoid Associated Multiset
+open UniqueFactorizationMonoid Multiset
 
 variable [CommMonoidWithZero α]
 

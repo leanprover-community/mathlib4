@@ -96,7 +96,7 @@ public section
 
 open Filter
 
-open scoped uniformity Filter Topology
+open scoped Topology
 
 section LimitsOfDerivatives
 

@@ -21,7 +21,7 @@ and provide formulas for `∅`, `univ`, and intervals.
 
 @[expose] public section
 
-open Function Set
+open Set
 
 open OrderDual (toDual ofDual)
 

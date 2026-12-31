@@ -70,8 +70,6 @@ import Mathlib.Order.Setoid.Partition.Card
 
 public section
 
-open scoped Pointwise
-
 namespace MulAction
 
 variable (G : Type*) (X : Type*)
@@ -227,8 +225,6 @@ end EquivariantMap
 section Stabilizer
 
 variable (G : Type*) [Group G] {X : Type*} [MulAction G X]
-
-open scoped Pointwise
 
 /-- A pretransitive action on a nontrivial type is preprimitive iff
 the set of blocks containing a given element is a simple order -/

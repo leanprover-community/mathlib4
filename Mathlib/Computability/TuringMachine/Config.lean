@@ -27,8 +27,6 @@ Turing machine for evaluating these functions. This amounts to a constructive pr
 
 open List (Vector)
 
-open Function (update)
-
 open Relation
 
 namespace Turing

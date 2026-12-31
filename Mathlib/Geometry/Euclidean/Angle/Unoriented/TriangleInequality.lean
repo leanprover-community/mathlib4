@@ -15,7 +15,6 @@ import Mathlib.Geometry.Euclidean.Triangle
 This file contains the proof that angles obey the triangle inequality.
 -/
 
-open InnerProductGeometry
 open NormedSpace
 
 open scoped Real NNReal RealInnerProductSpace

@@ -34,8 +34,8 @@ We also give several variations around these results.
 
 public section
 
-open scoped NNReal Topology ENNReal
-open Set MeasureTheory Filter
+open scoped NNReal ENNReal
+open Set MeasureTheory
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 

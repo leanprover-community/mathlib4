@@ -37,7 +37,8 @@ assert_not_exists Module.Basis Ideal ContinuousMul
 
 universe u v w x
 
-open Filter Function Set NNReal ENNReal Bornology
+open Filter Function Set Bornology
+open scoped NNReal
 
 variable {X : Type u} {Y : Type v} {Z : Type w} {ι : Type x}
 

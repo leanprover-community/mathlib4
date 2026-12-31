@@ -32,8 +32,6 @@ variable {α : Type u} {F : Type w}
 
 open Set
 
-open scoped Pointwise
-
 section Semiring
 
 namespace Ideal

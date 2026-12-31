@@ -19,7 +19,7 @@ has the same property, see `UniqueDiffOn.pi` and  `UniqueDiffOn.univ_pi`.
 
 public section
 
-open Filter Set
+open Set
 open scoped Topology
 
 section Semiring

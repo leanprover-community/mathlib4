@@ -38,9 +38,8 @@ by `M ≃SL[σ] M₂`, `M ≃L[R] M₂` and `M ≃L⋆[R] M₂`.
 
 assert_not_exists TrivialStar
 
-open LinearMap (ker range)
-open Topology Filter
-open scoped Ring
+open Filter
+open scoped Topology
 
 universe u v w u'
 

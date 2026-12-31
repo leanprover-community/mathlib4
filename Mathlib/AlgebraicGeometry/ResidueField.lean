@@ -30,7 +30,7 @@ The following are in the `AlgebraicGeometry.Scheme` namespace:
 
 universe u
 
-open CategoryTheory TopologicalSpace Opposite IsLocalRing
+open CategoryTheory Opposite IsLocalRing
 
 noncomputable section
 

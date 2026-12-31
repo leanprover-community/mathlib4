@@ -32,7 +32,7 @@ Let `s : Set α` be a finite set.
 
 public section
 
-open Set Fin Function Function.Embedding
+open Set Function Function.Embedding
 
 namespace Fin.Embedding
 

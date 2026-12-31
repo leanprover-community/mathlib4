@@ -40,8 +40,6 @@ assert_not_exists Field
 
 namespace PEquiv
 
-open Matrix
-
 universe u v
 
 variable {k l m n : Type*}

@@ -56,7 +56,7 @@ stopping time, stochastic process
 
 open Filter Order TopologicalSpace WithTop
 
-open scoped MeasureTheory NNReal ENNReal Topology
+open scoped ENNReal Topology
 
 namespace MeasureTheory
 

@@ -19,7 +19,7 @@ composition of functions (the chain rule).
 
 public section
 
-open Filter Asymptotics ContinuousLinearMap Set
+open Filter ContinuousLinearMap Set
 
 open scoped Topology
 

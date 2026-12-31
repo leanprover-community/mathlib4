@@ -45,8 +45,6 @@ derivative, strictly differentiable, continuously differentiable, smooth, invers
 
 @[expose] public section
 
-open Set Filter
-
 open scoped Topology NNReal
 
 noncomputable section
@@ -55,9 +53,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-open Asymptotics Filter Set
-
-open ContinuousLinearMap (id)
+open Filter Set
 
 /-!
 ### Inverse function theorem

@@ -526,8 +526,6 @@ end Homothety
 
 variable {P₁}
 
-open Function
-
 /-- The affine equivalence given by reflection about the point `x`.
 This is `Equiv.pointReflection` as an `AffineEquiv`. -/
 def pointReflection (x : P₁) : P₁ ≃ᵃ[k] P₁ :=

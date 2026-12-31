@@ -17,7 +17,6 @@ This file proves theorems about `MeasureTheory.lpNorm`,
 a real-valued version of `MeasureTheory.eLpNorm`.
 -/
 
-open Filter
 open scoped BigOperators ComplexConjugate ENNReal NNReal
 
 public section

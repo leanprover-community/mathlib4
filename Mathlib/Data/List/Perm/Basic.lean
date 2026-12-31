@@ -26,12 +26,8 @@ public section
 -- Make sure we don't import algebra
 assert_not_exists Monoid Preorder
 
-open Nat
-
 namespace List
 variable {α β : Type*} {l : List α}
-
-open Perm (swap)
 
 lemma perm_rfl : l ~ l := Perm.refl _
 

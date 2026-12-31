@@ -593,8 +593,6 @@ def quotientQuotientEquivQuotient (s : Setoid α) (h : r ≤ s) :
 
 variable {r f}
 
-open Quotient
-
 /-- Given an equivalence relation `r` on `α`, the order-preserving bijection between the set of
 equivalence relations containing `r` and the equivalence relations on the quotient of `α` by `r`. -/
 def correspondence (r : Setoid α) : { s // r ≤ s } ≃o Setoid (Quotient r) where

@@ -28,8 +28,6 @@ This file is very similar to `Mathlib/Data/Set/NAry.lean`, `Mathlib/Data/Finset/
 
 open Function Set
 
-open Filter
-
 namespace Filter
 
 variable {α α' β β' γ γ' δ δ' ε ε' : Type*} {m : α → β → γ} {f f₁ f₂ : Filter α}

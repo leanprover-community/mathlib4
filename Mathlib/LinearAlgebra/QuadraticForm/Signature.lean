@@ -199,7 +199,8 @@ lemma sigPos_weightedSumSquares :
     (sigPos_isGreatest _).2 ⟨Pi.spanSubset 𝕜 p, Pi.dim_spanSubset,
       posDef_spanSubset p (by grind)⟩
   suffices sigPos (weightedSumSquares 𝕜 w) + m.ncard ≤ Nat.card ι by lia
-  simpa using sigPos_add_finrank_le_of_nonpos <| negSemidef_spanSubset m (fun _ hi ↦ hi)
+  simpa [Nat.card_eq_fintype_card] using
+    sigPos_add_finrank_le_of_nonpos <| negSemidef_spanSubset m fun _ hi ↦ hi
 
 lemma sigNeg_weightedSumSquares :
     sigNeg (weightedSumSquares 𝕜 w) = {i | w i < 0}.ncard := by

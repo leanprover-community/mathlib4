@@ -19,7 +19,7 @@ public section
 
 open Module
 
-open scoped EuclideanGeometry Real RealInnerProductSpace ComplexConjugate
+open scoped Real RealInnerProductSpace
 
 namespace Orientation
 
@@ -72,7 +72,7 @@ variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V
 
 namespace Sphere
 
-open Real InnerProductSpace InnerProductGeometry
+open InnerProductGeometry
 
 /-- *Thales' theorem*: The angle inscribed in a semicircle is a right angle. -/
 theorem angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter {p₁ p₂ p₃ : P} {s : Sphere P}

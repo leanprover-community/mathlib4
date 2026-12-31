@@ -24,7 +24,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 
 namespace AlgebraicGeometry
 
-open CategoryTheory Opposite TopologicalSpace IsLocalRing
+open CategoryTheory TopologicalSpace IsLocalRing
 
 universe u
 

@@ -20,9 +20,9 @@ We define the cusps of a subgroup of `GL(2, ℝ)` as the fixed points of parabol
 
 @[expose] public section
 
-open Matrix SpecialLinearGroup GeneralLinearGroup Filter Polynomial OnePoint
+open Matrix SpecialLinearGroup GeneralLinearGroup OnePoint
 
-open scoped MatrixGroups LinearAlgebra.Projectivization
+open scoped MatrixGroups
 
 namespace OnePoint
 

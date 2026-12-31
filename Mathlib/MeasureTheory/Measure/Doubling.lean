@@ -30,7 +30,8 @@ assert_not_exists Real.instPow
 
 noncomputable section
 
-open Set Filter Metric MeasureTheory ENNReal NNReal
+open Set Metric MeasureTheory
+open scoped NNReal
 
 open scoped Topology
 

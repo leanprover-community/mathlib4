@@ -305,8 +305,6 @@ variable {K}
 
 section LiftHom
 
-open RatFunc
-
 variable {G₀ L R S F : Type*} [CommGroupWithZero G₀] [Field L] [CommRing R] [CommRing S]
 variable [FunLike F R[X] S[X]]
 
@@ -844,7 +842,7 @@ section NumDenom
 
 /-! ### Numerator and denominator -/
 
-open GCDMonoid Polynomial
+open Polynomial
 
 variable [Field K]
 

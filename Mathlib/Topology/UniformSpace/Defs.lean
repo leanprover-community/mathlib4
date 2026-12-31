@@ -594,8 +594,6 @@ theorem UniformSpace.hasBasis_nhds (x : X) :
     HasBasis (𝓝 x) (fun s : SetRel X X => s ∈ 𝓤 X ∧ s.IsSymm) fun s => s.ball x :=
   ⟨fun t => by simp [UniformSpace.mem_nhds_iff_symm, and_assoc]⟩
 
-open UniformSpace
-
 theorem UniformSpace.mem_closure_iff_symm_ball {s : Set X} {x} :
     x ∈ closure s ↔ ∀ {V : SetRel X X}, V ∈ 𝓤 X → V.IsSymm → (s ∩ V.ball x).Nonempty := by
   simp [mem_closure_iff_nhds_basis (hasBasis_nhds x), Set.Nonempty]

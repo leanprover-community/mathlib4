@@ -33,7 +33,7 @@ public import Mathlib.RingTheory.Localization.Defs
 
 universe w u v
 
-open TensorProduct MvPolynomial
+open TensorProduct
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 

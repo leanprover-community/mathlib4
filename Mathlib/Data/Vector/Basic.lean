@@ -616,11 +616,7 @@ section Traverse
 variable {F G : Type u → Type u}
 variable [Applicative F] [Applicative G]
 
-open Applicative Functor
-
-open List (cons)
-
-open Nat
+open Functor
 
 private def traverseAux {α β : Type u} (f : α → F β) : ∀ x : List α, F (Vector β x.length)
   | [] => pure Vector.nil
@@ -645,8 +641,6 @@ protected theorem id_traverse : ∀ x : Vector α n, x.traverse (pure : _ → Id
   induction x with | nil => rfl | cons x xs IH => simp! [IH]
 
 end
-
-open Function
 
 variable [LawfulApplicative G]
 variable {α β γ : Type u}

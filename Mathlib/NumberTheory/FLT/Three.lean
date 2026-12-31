@@ -150,7 +150,8 @@ theorem fermatLastTheoremThree_of_three_dvd_only_c
 
 section eisenstein
 
-open NumberField IsCyclotomicExtension.Rat.Three
+open IsCyclotomicExtension.Rat.Three
+open scoped NumberField
 
 variable {K : Type*} [Field K]
 variable {ζ : K} (hζ : IsPrimitiveRoot ζ 3)

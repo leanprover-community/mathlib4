@@ -277,8 +277,6 @@ theorem sum (n : ℕ) : (∑ ν ∈ Finset.range (n + 1), bernsteinPolynomial R 
       simp only [bernsteinPolynomial, mul_comm, mul_assoc]
     _ = 1 := by simp
 
-open Polynomial
-
 open MvPolynomial hiding X
 
 theorem sum_smul (n : ℕ) :

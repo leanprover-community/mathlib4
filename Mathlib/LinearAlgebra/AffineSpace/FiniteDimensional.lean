@@ -30,8 +30,7 @@ subspaces of affine spaces.
 
 noncomputable section
 
-open Affine
-open scoped Finset
+open scoped Finset Affine
 
 section AffineSpace'
 
@@ -850,7 +849,7 @@ section DivisionRing
 
 variable {k : Type*} {V : Type*} {P : Type*}
 
-open AffineSubspace Module Module
+open AffineSubspace Module
 
 variable [DivisionRing k] [AddCommGroup V] [Module k V] [AffineSpace V P]
 

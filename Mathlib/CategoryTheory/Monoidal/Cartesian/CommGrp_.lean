@@ -17,7 +17,8 @@ public import Mathlib.CategoryTheory.Monoidal.CommGrp_
 
 assert_not_exists Field
 
-open CategoryTheory MonoidalCategory Limits Opposite CartesianMonoidalCategory MonObj
+open CategoryTheory Opposite
+open scoped MonObj
 
 namespace CategoryTheory
 universe w v u

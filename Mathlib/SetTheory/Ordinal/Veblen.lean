@@ -34,7 +34,7 @@ The following notation is scoped to the `Ordinal` namespace.
 
 ## References
 
-* {cite "Miller_1976"}[Larry W. Miller, Normal functions and constructive ordinal notations]
+* {cite "Miller_1976"}[L. W. Miller, _Normal functions and constructive ordinal notations_]
 -/
 
 @[expose] public section

@@ -33,10 +33,8 @@ for small `d`.
 
 ## References
 
-* {cite "assouad1983"}[P. Assouad, _Densité et dimension_, Ann. Inst. Fourier *33* (3) (1983),
-  Theorem 2.13]
-* {cite "matousek2002"}[J. Matoušek, _Lectures on Discrete Geometry_, Graduate Texts in
-  Mathematics *212*, Springer, 2002, §10.3 Lemma 10.3.3]
+* {cite "assouad1983"}[P. Assouad, _Densité et dimension_], Theorem 2.13
+* {cite "matousek2002"}[J. Matoušek, _Lectures on Discrete Geometry_], §10.3, Lemma 10.3.3
 
 ## Tags
 

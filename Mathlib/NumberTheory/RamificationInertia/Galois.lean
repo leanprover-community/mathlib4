@@ -39,7 +39,7 @@ Assume `B / A` is a finite extension of Dedekind domains, `K` is the fraction ri
 
 ## References
 
-* {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section
@@ -318,10 +318,6 @@ section inertia
 
 variable {R S : Type*} (G : Type*) [CommRing R] [CommRing S] [Algebra R S] [Group G]
   [MulSemiringAction G S] [IsGaloisGroup G R S] [Finite G]
-
-open scoped Pointwise
-
-open Algebra
 
 attribute [local instance] Ideal.Quotient.field in
 theorem card_stabilizer_eq_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]

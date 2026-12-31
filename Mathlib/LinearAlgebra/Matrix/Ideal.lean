@@ -29,7 +29,6 @@ We also characterize Jacobson radicals of ideals in such rings.
 /-! ### Left ideals in a matrix semiring -/
 
 namespace Ideal
-open Matrix
 
 variable {R : Type*} [Semiring R]
          (n : Type*) [Fintype n] [DecidableEq n]

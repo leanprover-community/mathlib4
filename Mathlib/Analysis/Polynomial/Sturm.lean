@@ -43,8 +43,8 @@ fields.
 * {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_]
 -/
 
-open List RatFunc Set SignType Topology
-open scoped Finset
+open List RatFunc Set SignType
+open scoped Finset Topology
 
 public noncomputable section
 

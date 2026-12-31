@@ -31,7 +31,8 @@ noncomputable section
 
 @[expose] public section
 
-open Function Topology unitInterval
+open Function
+open scoped Topology unitInterval
 
 variable {E X A : Type*} [TopologicalSpace E] [TopologicalSpace X] [TopologicalSpace A] {p : E → X}
 

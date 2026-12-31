@@ -461,8 +461,6 @@ namespace Primrec₂
 variable {α : Type*} {β : Type*} {σ : Type*}
 variable [Primcodable α] [Primcodable β] [Primcodable σ]
 
-open Nat.Primrec
-
 protected theorem swap {f : α → β → σ} (h : Primrec₂ f) : Primrec₂ (swap f) :=
   h.comp₂ Primrec₂.right Primrec₂.left
 
@@ -789,8 +787,6 @@ theorem sumCasesOn {f : α → β ⊕ γ} {g : α → β → σ} {h : α → γ 
 end Primrec
 
 namespace PrimrecRel
-
-open PrimrecPred
 
 variable {α β : Type*} {R : α → β → Prop} {b : β}
 

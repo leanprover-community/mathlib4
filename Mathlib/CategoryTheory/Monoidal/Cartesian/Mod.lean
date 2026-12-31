@@ -21,7 +21,8 @@ for every `Z : C`.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
+open CategoryTheory CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 namespace CategoryTheory
 universe v u

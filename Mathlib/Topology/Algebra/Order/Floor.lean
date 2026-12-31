@@ -29,7 +29,8 @@ This file proves statements about limits and continuity of functions involving `
 
 public section
 
-open Filter Function Int Set Topology
+open Filter Function Int Set
+open scoped Topology
 
 namespace FloorSemiring
 

@@ -45,7 +45,8 @@ namespace CategoryTheory
 
 universe v v₁ v₂ v₃ u u₁ u₂ u₃
 
-open MonoidalCategory Limits
+open Limits
+open scoped MonoidalCategory
 
 /-- A monoidal category is semicartesian if the unit for the tensor product is a terminal object. -/
 class SemiCartesianMonoidalCategory (C : Type u) [Category.{v} C] extends MonoidalCategory C where
@@ -523,8 +524,6 @@ abbrev terminalComparison : F.obj (𝟙_ C) ⟶ 𝟙_ D := toUnit _
 lemma map_toUnit_comp_terminalComparison (A : C) :
     F.map (toUnit A) ≫ terminalComparison F = toUnit _ := toUnit_unique _ _
 
-open Limits
-
 /-- If `terminalComparison F` is an Iso, then `F` preserves terminal objects. -/
 lemma preservesLimit_empty_of_isIso_terminalComparison [IsIso (terminalComparison F)] :
     PreservesLimit (Functor.empty.{0} C) F := by
@@ -697,7 +696,6 @@ instance [∀ A B, IsIso (prodComparison F A B)] : IsIso (prodComparisonBifuncto
     fun _ ↦ by dsimp; apply NatIso.isIso_of_isIso_app
   apply NatIso.isIso_of_isIso_app
 
-open Limits
 section PreservesLimitPairs
 
 section
@@ -793,8 +791,6 @@ noncomputable def tensorLeftIsoProd [HasBinaryProducts C] (X : C) :
     (CartesianMonoidalCategory.tensorProductIsBinaryProduct X Y).conePointUniqueUpToIso
       (limit.isLimit _)
 
-open Limits
-
 variable {P : ObjectProperty C}
 
 -- TODO: Introduce `ClosedUnderFiniteProducts`?
@@ -821,7 +817,7 @@ instance fullSubcategory
 
 end CartesianMonoidalCategory
 
-open MonoidalCategory CartesianMonoidalCategory
+open CartesianMonoidalCategory
 
 variable
   {C : Type u₁} [Category.{v₁} C] [CartesianMonoidalCategory C]
@@ -830,7 +826,6 @@ variable
   (F : C ⥤ D) (G : D ⥤ E) {X Y Z : C}
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal
-open Limits (PreservesFiniteProducts)
 
 namespace Functor.OplaxMonoidal
 variable [F.OplaxMonoidal]

@@ -567,8 +567,6 @@ end Continuity
 
 section TendstoCompAddSub
 
-open Filter
-
 namespace Real
 
 theorem tendsto_log_comp_add_sub_log (y : ℝ) :
@@ -588,7 +586,7 @@ end Real
 end TendstoCompAddSub
 
 namespace Mathlib.Meta.Positivity
-open Lean.Meta Qq
+open scoped Qq
 
 variable {e : ℝ} {d : ℕ}
 

@@ -46,7 +46,8 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory ComonObj
+open MonoidalCategory
+open scoped ComonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C]
 

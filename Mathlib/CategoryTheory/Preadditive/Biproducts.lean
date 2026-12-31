@@ -49,12 +49,6 @@ and `Matrix.invertibleOfFromBlocks₁₁Invertible` are all closely related.
 
 @[expose] public section
 
-open CategoryTheory
-
-open CategoryTheory.Preadditive
-
-open CategoryTheory.Limits
-
 open CategoryTheory.Functor
 
 open CategoryTheory.Preadditive

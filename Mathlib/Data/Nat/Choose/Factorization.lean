@@ -30,7 +30,7 @@ These results appear in the {cite "aigner1999proofs"}[Erdős proof of Bertrand's
 
 public section
 
-open Finset List Finsupp
+open Finset
 
 namespace Nat
 variable {a b c : ℕ}

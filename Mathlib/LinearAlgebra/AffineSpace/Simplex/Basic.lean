@@ -30,8 +30,7 @@ This file defines n-dimensional simplices in affine space.
 
 noncomputable section
 
-open Finset Function Module
-open scoped Affine
+open Finset Function
 
 namespace Affine
 

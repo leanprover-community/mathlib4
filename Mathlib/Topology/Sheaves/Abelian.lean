@@ -76,7 +76,7 @@ instance : Limits.PreservesFiniteLimits (forget C X ⋙ stalkFunctor C p₀) :=
     exact Functor.map_mono (forget C X ⋙ stalkFunctor C p₀) _
   (forget C X ⋙ stalkFunctor C p₀).preservesFiniteLimits_of_preservesHomology
 
-open ZeroObject
+open scoped ZeroObject
 
 include instCC in
 /-- A sheaf is zero if and only if its stalks are all zero. -/

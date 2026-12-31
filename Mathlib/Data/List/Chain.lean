@@ -26,8 +26,6 @@ public section
 
 assert_not_imported Mathlib.Algebra.Order.Group.Nat
 
-open Nat
-
 variable {α β : Type*} {R r : α → α → Prop} {l l₁ l₂ : List α} {a b : α}
 
 namespace List

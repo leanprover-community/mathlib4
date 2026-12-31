@@ -27,7 +27,8 @@ variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [AddCommGroup M] (R : Type*) [CommRing R] [Module R M] (I : Ideal R)
 variable (b : ι → M)
 
-open Polynomial Matrix
+open Matrix
+open scoped Polynomial
 
 /-- The composition of a matrix (as an endomorphism of `ι → R`) with the projection
 `(ι → R) →ₗ[R] M`. -/

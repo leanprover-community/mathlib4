@@ -27,7 +27,8 @@ When `f : X → Y` is a map between finite types, we define the map
 
 @[expose] public section
 
-open Set Convex Bornology Convexity
+open Set Bornology Convexity
+open scoped Convex
 
 section OrderedSemiring
 

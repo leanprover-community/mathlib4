@@ -134,7 +134,7 @@ lemma norm_cfc_lt_iff (f : 𝕜 → 𝕜) (a : A) {c : ℝ} (hc : 0 < c)
     (ha : p a := by cfc_tac) : ‖cfc f a‖ < c ↔ ∀ x ∈ σ 𝕜 a, ‖f x‖ < c :=
   ⟨fun h _ hx ↦ norm_apply_le_norm_cfc f a hx hf ha |>.trans_lt h, norm_cfc_lt hc⟩
 
-open NNReal
+open scoped NNReal
 
 lemma nnNorm_cfc_le {f : 𝕜 → 𝕜} {a : A} (c : ℝ≥0) (h : ∀ x ∈ σ 𝕜 a, ‖f x‖₊ ≤ c) :
     ‖cfc f a‖₊ ≤ c :=
@@ -277,7 +277,6 @@ variable [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A] [NormedSpace 𝕜 A]
 variable [SMulCommClass 𝕜 A A]
 variable [NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p]
 
-open NonUnitalIsometricContinuousFunctionalCalculus
 open scoped ContinuousMapZero NonUnitalContinuousFunctionalCalculus
 
 lemma norm_cfcₙHom (a : A) (f : C(σₙ 𝕜 a, 𝕜)₀) (ha : p a := by cfc_tac) :
@@ -352,7 +351,7 @@ lemma norm_cfcₙ_lt_iff (f : 𝕜 → 𝕜) (a : A) (c : ℝ)
     (ha : p a := by cfc_tac) : ‖cfcₙ f a‖ < c ↔ ∀ x ∈ σₙ 𝕜 a, ‖f x‖ < c :=
   ⟨fun h _ hx ↦ norm_apply_le_norm_cfcₙ f a hx hf hf₀ ha |>.trans_lt h, norm_cfcₙ_lt⟩
 
-open NNReal
+open scoped NNReal
 
 lemma nnNorm_cfcₙ_le {f : 𝕜 → 𝕜} {a : A} {c : ℝ≥0} (h : ∀ x ∈ σₙ 𝕜 a, ‖f x‖₊ ≤ c) :
     ‖cfcₙ f a‖₊ ≤ c :=
@@ -427,8 +426,6 @@ end NonUnitalIsometricContinuousFunctionalCalculus
 end NormedRing
 
 namespace QuasispectrumRestricts
-
-open NonUnitalIsometricContinuousFunctionalCalculus
 
 variable {R S A : Type*} {p q : A → Prop}
 variable [Semifield R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
@@ -563,7 +560,7 @@ end Instances
 
 section NNReal
 
-open NNReal
+open scoped NNReal
 
 section Unital
 

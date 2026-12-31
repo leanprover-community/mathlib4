@@ -18,8 +18,6 @@ This file provides a `WSeq α` type representing partially defined possibly infi
 
 namespace Stream'
 
-open Function
-
 universe u v w
 
 /-- Weak sequences.

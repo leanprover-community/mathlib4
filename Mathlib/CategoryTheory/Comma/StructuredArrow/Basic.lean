@@ -597,8 +597,6 @@ lemma _root_.CategoryTheory.ObjectProperty.CostructuredArrow.left_hom_comp_hom
     f.left.hom ≫ y.hom = x.hom := by
   simpa using f.w
 
-open CategoryTheory.Limits
-
 variable {A : Type u₃} [Category.{v₃} A] {B : Type u₄} [Category.{v₄} B]
 
 instance (F : B ⥤ C) (G : C ⥤ D) (S : C) [G.Full] : (post F G S).EssSurj where

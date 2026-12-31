@@ -25,7 +25,7 @@ should take this into consideration.
 
 @[expose] public section
 
-open scoped Topology uniformity
+open scoped Topology
 open MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀ Set Valuation
 
 noncomputable section

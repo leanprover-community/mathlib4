@@ -428,8 +428,6 @@ theorem linearIndependent_iUnion_finite {η : Type*} {ιs : η → Type*} {f : �
   rw [range_sigma_eq_iUnion_range]
   apply linearIndepOn_id_iUnion_finite (fun j => (hindep j).linearIndepOn_id) hd
 
-open LinearMap
-
 @[stacks 0CKM]
 lemma linearIndependent_algHom_toLinearMap
     (K M L) [CommSemiring K] [Semiring M] [Algebra K M] [CommRing L] [IsDomain L] [Algebra K L] :
@@ -573,8 +571,6 @@ section Module
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable {v : ι → V} {s t : Set V} {x y : V}
-
-open Submodule
 
 /- TODO: some of the following proofs can generalized with a zero_ne_one predicate type class
 (instead of a data containing type class) -/

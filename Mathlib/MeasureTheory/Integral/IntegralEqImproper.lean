@@ -77,7 +77,7 @@ the corresponding versions of integration by parts.
 
 public section
 
-open MeasureTheory Filter Set TopologicalSpace Topology
+open Filter Set TopologicalSpace Topology
 open scoped ENNReal NNReal
 
 namespace MeasureTheory
@@ -729,8 +729,6 @@ end IntegralOfIntervalIntegral
 
 open Real
 
-open scoped Interval
-
 section IoiFTC
 
 variable {E : Type*} {f f' : ℝ → E} {g g' : ℝ → ℝ} {a l : ℝ} {m : E} [NormedAddCommGroup E]
@@ -1113,8 +1111,6 @@ end UnivFTC
 
 section IoiChangeVariables
 
-open Real
-
 open scoped Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1261,10 +1257,6 @@ theorem integral_comp_mul_right_Ioi' (g : ℝ → E) (a : ℝ) {b : ℝ} (hb : 0
 end IoiChangeVariables
 
 section IoiIntegrability
-
-open Real
-
-open scoped Interval
 
 variable {E : Type*} [NormedAddCommGroup E]
 

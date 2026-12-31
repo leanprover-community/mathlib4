@@ -15,7 +15,7 @@ public import Mathlib.Data.Int.Cast.Lemmas
 
 public section
 
-open Nat Set
+open Set
 
 variable {α β : Type*}
 

@@ -58,7 +58,7 @@ pointwise subtraction
 
 assert_not_exists Set.iUnion MulAction MonoidWithZero IsOrderedMonoid
 
-open Function MulOpposite
+open MulOpposite
 
 variable {α β γ : Type*}
 

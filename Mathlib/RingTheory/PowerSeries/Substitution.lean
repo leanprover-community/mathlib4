@@ -445,8 +445,6 @@ section Invertible
 
 variable (P : R⟦X⟧) (hP : P.constantCoeff = 0) [Invertible (coeff 1 P)]
 
-open PowerSeries
-
 /-- Given a power series `P = u • X + O(X²)` with `u` invertible,
 this is the construction of a power series `Q` such that `P(Q(X)) = X`. -/
 noncomputable

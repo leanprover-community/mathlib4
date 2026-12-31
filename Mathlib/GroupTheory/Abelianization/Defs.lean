@@ -48,8 +48,6 @@ assert_not_exists Cardinal Field
 -- Let G be a group.
 variable (G A : Type*) [Group G] [Group A]
 
-open Subgroup (centralizer)
-
 namespace Group
 
 /-- The abelianization of the group `G` is the quotient of `G` by its commutator subgroup. -/

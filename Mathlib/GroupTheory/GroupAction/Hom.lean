@@ -243,7 +243,6 @@ theorem id_apply (x : X) :
 end MulActionHom
 
 namespace MulActionHom
-open MulActionHom
 
 variable {φ ψ χ X Y Z}
 
@@ -1011,7 +1010,6 @@ theorem id_apply (x : R) : MulSemiringActionHom.id M x = x :=
 end MulSemiringActionHom
 
 namespace MulSemiringActionHom
-open MulSemiringActionHom
 
 variable {R S T}
 

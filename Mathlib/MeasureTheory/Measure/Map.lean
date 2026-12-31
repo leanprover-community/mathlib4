@@ -30,7 +30,8 @@ If `f` is not a.e. measurable, then we define `map f μ` to be zero.
 
 variable {α β γ : Type*}
 
-open Set Function ENNReal NNReal
+open Set Function
+open scoped ENNReal
 open Filter hiding map
 
 namespace MeasureTheory
@@ -294,7 +295,7 @@ namespace MeasurableEquiv
 
 /-! Interactions of measurable equivalences and measures -/
 
-open Equiv MeasureTheory MeasureTheory.Measure
+open MeasureTheory MeasureTheory.Measure
 
 variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
 

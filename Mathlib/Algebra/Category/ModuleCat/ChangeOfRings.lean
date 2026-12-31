@@ -344,8 +344,6 @@ instance restrictScalarsEquivalenceOfRingEquiv_linear
 
 end Algebra
 
-open TensorProduct
-
 variable {R : Type u₁} {S : Type u₂} [CommRing R] [CommRing S] (f : R →+* S)
 
 section ModuleCat.Unbundled

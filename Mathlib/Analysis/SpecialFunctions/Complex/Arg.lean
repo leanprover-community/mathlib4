@@ -18,7 +18,7 @@ while `arg 0` defaults to `0`
 
 @[expose] public section
 
-open Filter Metric Set
+open Filter Metric
 open scoped ComplexConjugate Real Topology
 
 namespace Complex

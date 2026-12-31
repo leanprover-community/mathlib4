@@ -27,11 +27,11 @@ matrix determinant, polynomial
 
 public section
 
-open AddMonoidAlgebra Matrix Polynomial
+open AddMonoidAlgebra
 
 variable {n α : Type*} [DecidableEq n] [Fintype n] [CommRing α]
 
-open Polynomial Matrix Equiv.Perm
+open Matrix Equiv.Perm
 
 namespace Polynomial
 

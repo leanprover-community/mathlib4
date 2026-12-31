@@ -43,8 +43,6 @@ algNormOfAlgEquiv, invariantExtension, norm, nonarchimedean
 
 @[expose] public section
 
-open scoped NNReal
-
 noncomputable section
 
 variable {K : Type*} [NormedField K] {L : Type*} [Field L] [Algebra K L]

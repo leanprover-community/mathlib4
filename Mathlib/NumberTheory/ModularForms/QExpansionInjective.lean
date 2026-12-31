@@ -46,7 +46,7 @@ public noncomputable section
 open DirectSum Function OnePoint UpperHalfPlane ModularFormClass
 open Matrix.GeneralLinearGroup (upperRightHom)
 
-open scoped LaurentPolynomial Manifold MatrixGroups Topology
+open scoped LaurentPolynomial Manifold
 
 namespace ModularForm
 

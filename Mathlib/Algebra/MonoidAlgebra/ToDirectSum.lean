@@ -56,7 +56,7 @@ proofs. Recall that `AddMonoidAlgebra M ι` is defeq to `ι →₀ M` and `⨁ i
 
 variable {ι : Type*} {R : Type*} {M : Type*} {A : Type*}
 
-open DirectSum
+open scoped DirectSum
 
 /-! ### Basic definitions and lemmas -/
 

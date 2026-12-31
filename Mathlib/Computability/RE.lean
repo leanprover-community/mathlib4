@@ -17,8 +17,7 @@ equivalence of recursive, r.e., and co-r.e. sets.
 
 @[expose] public section
 
-open List (Vector)
-open Encodable Denumerable
+open Encodable
 
 namespace Nat.Partrec
 
@@ -60,8 +59,6 @@ variable {α : Type*} {β : Type*} {γ : Type*} {σ : Type*}
 variable [Primcodable α] [Primcodable β] [Primcodable γ] [Primcodable σ]
 
 open Computable Part
-
-open Nat.Partrec (Code)
 
 open Nat.Partrec.Code
 
@@ -188,10 +185,6 @@ end Computable
 namespace ComputablePred
 
 variable {α : Type*} [Primcodable α]
-
-open Nat.Partrec (Code)
-
-open Nat.Partrec.Code Computable
 
 theorem computable_iff {p : α → Prop} :
     ComputablePred p ↔ ∃ f : α → Bool, Computable f ∧ p = fun a => (f a : Prop) :=

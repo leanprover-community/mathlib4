@@ -54,7 +54,7 @@ public section
 -- Make sure we don't import algebra
 assert_not_exists Monoid
 
-open Nat Function
+open Nat
 
 variable {α β : Type*}
 

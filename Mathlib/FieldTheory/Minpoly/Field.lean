@@ -18,7 +18,7 @@ are irreducible, and uniquely determined by their defining property.
 
 @[expose] public section
 
-open Polynomial Set Function minpoly
+open Polynomial Set Function
 
 namespace minpoly
 

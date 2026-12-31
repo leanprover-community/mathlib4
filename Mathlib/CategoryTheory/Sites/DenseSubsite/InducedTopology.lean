@@ -26,7 +26,7 @@ Given a fully faithful cover-dense functor `G : C ⥤ (D, K)` between small site
 
 ## References
 
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2
 * {url}`https://ncatlab.org/nlab/show/dense+sub-site`
 * {url}`https://ncatlab.org/nlab/show/comparison+lemma`
 -/
@@ -37,7 +37,7 @@ namespace CategoryTheory
 
 universe v u
 
-open Limits Opposite Presieve CategoryTheory
+open Limits
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] (G : C ⥤ D)
 variable {J : GrothendieckTopology C} (K : GrothendieckTopology D)

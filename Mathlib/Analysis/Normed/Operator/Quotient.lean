@@ -30,7 +30,7 @@ For a submodule `S` of a seminormed space `E`, we compute the operator norms of 
 
 @[expose] public section
 
-open NNReal
+open scoped NNReal
 
 variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
   [NontriviallyNormedField 𝕜₃] {σ₁₂ : 𝕜 →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃}

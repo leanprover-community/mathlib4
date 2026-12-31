@@ -17,8 +17,6 @@ public section
 
 open Polynomial
 
-open Finset
-
 universe u v w
 
 namespace Polynomial
@@ -53,8 +51,6 @@ lemma ker_constantCoeff : RingHom.ker constantCoeff = .span {(X : R[X])} := by
 end Polynomial
 
 namespace Ideal
-
-open Polynomial
 
 /-- If `n` divides `g(a)`, then `g(θ)` belongs to the ideal spanned by `n` and `θ - a`. -/
 theorem mem_span_pair_sub_of_dvd_eval {R S : Type*} [CommRing R] [CommRing S] [Algebra S R]

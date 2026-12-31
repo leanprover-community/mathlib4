@@ -56,8 +56,6 @@ Cantor's theorem, König's theorem, Konig's theorem
 
 assert_not_exists Monoid
 
-open List
-
 noncomputable section
 
 universe u v w v' w'

@@ -19,9 +19,7 @@ for similarity based on sides and angles.
 
 public section
 
-open scoped Congruent EuclideanGeometry
-
-open Similar
+open scoped Similar
 
 namespace EuclideanGeometry
 

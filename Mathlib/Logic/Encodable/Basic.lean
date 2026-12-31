@@ -341,8 +341,6 @@ end Prod
 
 section Subtype
 
-open Subtype
-
 variable {P : α → Prop} [encA : Encodable α] [decP : DecidablePred P]
 
 /-- Explicit encoding function for a decidable subtype of an encodable type -/
@@ -484,8 +482,6 @@ private local instance decidable_good : DecidablePred (good p)
   | some a => inferInstanceAs <| Decidable (p a)
   | none => inferInstanceAs <| Decidable False
 
-open Encodable
-
 variable {p}
 
 /-- Constructive choice function for a decidable subtype of an encodable type. -/
@@ -590,7 +586,7 @@ end Directed
 
 section Quotient
 
-open Encodable Quotient
+open Encodable
 
 variable {α : Type*} {s : Setoid α} [DecidableRel (α := α) (· ≈ ·)] [Encodable α]
 

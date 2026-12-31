@@ -17,7 +17,7 @@ public import Mathlib.Order.PiLex
 
 assert_not_exists Monoid
 
-open Function Set
+open Set
 
 namespace Fin
 variable {n : ℕ} {α : Fin (n + 1) → Type*} (x : α 0) (q : ∀ i, α i) (p : ∀ i : Fin n, α i.succ)

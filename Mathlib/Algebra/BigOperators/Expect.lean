@@ -50,7 +50,6 @@ combination operator.
 @[expose] public section
 
 open Finset Function
-open Fintype (card)
 open scoped Pointwise
 
 variable {ι κ K M N : Type*}
@@ -62,7 +61,7 @@ def Finset.expect [AddCommMonoid M] [Module ℚ≥0 M] (s : Finset ι) (f : ι �
   (#s : ℚ≥0)⁻¹ • ∑ i ∈ s, f i
 
 namespace BigOperators
-open Batteries.ExtendedBinder Lean Meta
+open Lean
 
 /--
 * `𝔼 i ∈ s, f i` is notation for `Finset.expect s f`. It is the expectation of `f i` where `i`
@@ -87,8 +86,7 @@ scoped macro_rules (kind := bigexpect)
     | some p => `(Finset.expect (Finset.filter (fun $i ↦ $p) $s) (fun $i ↦ $v))
     | none => `(Finset.expect $s (fun $i ↦ $v))
 
-open Lean Meta Parser.Term PrettyPrinter.Delaborator SubExpr
-open Batteries.ExtendedBinder
+open PrettyPrinter.Delaborator SubExpr
 
 /-- Delaborator for `Finset.expect`. The `pp.funBinderTypes` option controls whether
 to show the domain type when the expect is over `Finset.univ`. -/

@@ -64,7 +64,7 @@ We also define variants of these two notions for `On`/`At`/`WithinAt`.
 
 open scoped Topology
 
-open Set Function Filter
+open Set Filter
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
 
@@ -523,8 +523,6 @@ abbrev LowerHemicontinuousAt (f : X → Set Y) (x : X) :=
 intersecting `f x`, then `t` also intersects `f x'` for all `x'` sufficiently close to `x`. -/
 abbrev LowerHemicontinuous (f : X → Set Y) :=
   Semicontinuous (fun x t ↦ IsOpen t ∧ ((f x) ∩ t).Nonempty)
-
-open scoped Topology
 
 /-- A function `f : X → Set Y` is upper hemicontinuous at `x` within a set `s` if, whenever `t` is
 a neighborhood of `f x`, then `t` is a neighborhood of `f x'` for all `x'` sufficiently close to

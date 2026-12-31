@@ -61,7 +61,7 @@ Indexed products:
 
 assert_not_exists TrivialStar
 
-open LinearMap (ker range)
+open LinearMap (ker)
 
 universe u v w u'
 

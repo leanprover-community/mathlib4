@@ -69,7 +69,7 @@ then it should use `e.source ∩ s` or `e.target ∩ t`, not `s ∩ e.source` or
 -/
 
 @[expose] public section
-open Lean Meta Elab Tactic
+open Lean Elab Tactic
 
 /-!
 Implementation of the `mfld_set_tac` tactic for working with the domains of partially-defined

@@ -55,7 +55,8 @@ metric space, Hausdorff distance
 
 noncomputable section
 
-open NNReal ENNReal Set Filter Pointwise Bornology
+open ENNReal Set Filter Bornology
+open scoped NNReal Pointwise
 
 open scoped Topology
 

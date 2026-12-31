@@ -38,7 +38,8 @@ A few order isomorphisms are worthy of mention:
 
 assert_not_exists Finset
 
-open Set NNReal
+open Set
+open scoped NNReal
 
 namespace ENNReal
 

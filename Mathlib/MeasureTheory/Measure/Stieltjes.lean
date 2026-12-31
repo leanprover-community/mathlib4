@@ -46,7 +46,7 @@ is not representable as a Stieltjes measure.
 
 noncomputable section
 
-open Set Filter Function ENNReal NNReal MeasureTheory
+open Set Filter Function ENNReal NNReal
 
 open scoped Topology
 

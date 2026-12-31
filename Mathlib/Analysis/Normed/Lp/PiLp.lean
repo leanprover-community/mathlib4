@@ -68,7 +68,8 @@ the only remaining results are about `Lipschitz` and `Antilipschitz`.
 
 @[expose] public section
 
-open Module Real Set Filter Bornology NNReal ENNReal WithLp
+open Module Real Set Bornology ENNReal WithLp
+open scoped NNReal
 
 open scoped Uniformity
 
@@ -1240,7 +1241,7 @@ theorem basisFun_map :
 
 end Basis
 
-open Matrix
+open scoped Matrix
 
 nonrec theorem basis_toMatrix_basisFun_mul {ι' κ : Type*} [Fintype ι]
     {𝕜} [SeminormedCommRing 𝕜] (b : Basis ι' 𝕜 (PiLp p fun _ : ι => 𝕜))

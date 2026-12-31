@@ -23,7 +23,7 @@ this API can be used to remove Noetherian hypothesis in certain cases.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {R S ι σ : Type*} [CommRing R] [CommRing S] [Algebra R S]
 

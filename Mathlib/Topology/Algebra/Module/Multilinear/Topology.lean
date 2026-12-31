@@ -24,7 +24,7 @@ and `F` is a topological vector space.
 @[expose] public section
 
 open Bornology Function Set Topology
-open scoped UniformConvergence Filter
+open scoped UniformConvergence
 
 namespace ContinuousMultilinearMap
 
@@ -67,7 +67,7 @@ instance instTopologicalSpace [TopologicalSpace F] [IsTopologicalAddGroup F] :
 instance instUniformSpace [UniformSpace F] [IsUniformAddGroup F] :
     UniformSpace (ContinuousMultilinearMap 𝕜 E F) :=
   .replaceTopology (.comap toUniformOnFun <| UniformOnFun.uniformSpace _ _ _) <| by
-    rw [instTopologicalSpace, IsUniformAddGroup.rightUniformSpace_eq]; rfl
+    rw [instTopologicalSpace, IsRightUniformAddGroup.rightUniformSpace_eq]; rfl
 
 section IsUniformAddGroup
 

@@ -31,8 +31,6 @@ namespace FirstOrder
 
 namespace Language
 
-open FirstOrder
-
 open Structure
 
 variable {V : Type u} {n : ℕ}

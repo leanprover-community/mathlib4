@@ -26,7 +26,8 @@ public section
 
 assert_not_exists Finset
 
-open Set NNReal ENNReal
+open Set
+open scoped NNReal
 
 namespace ENNReal
 

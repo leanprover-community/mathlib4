@@ -22,7 +22,7 @@ see `LinearIsometry.tendsto_birkhoffAverage_orthogonalProjection`.
 public section
 
 open Function Set Filter
-open scoped Topology ENNReal Uniformity
+open scoped Topology
 
 section
 
