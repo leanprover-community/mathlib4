@@ -5,11 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.Nat.NthRoot.Defs
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring.Basic
-public import Mathlib.Tactic.Zify
 public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Data.Nat.NthRoot.Defs
+
+import Mathlib.Tactic.Linarith
 
 /-!
 # Lemmas about `Nat.nthRoot`
@@ -21,7 +20,7 @@ public section
 
 namespace Nat
 
-variable {m n a b guess fuel : ℕ}
+variable {n a b guess fuel : ℕ}
 
 @[simp] theorem nthRoot_zero_left (a : ℕ) : nthRoot 0 a = 1 := rfl
 
@@ -29,11 +28,11 @@ variable {m n a b guess fuel : ℕ}
 
 @[simp]
 theorem nthRoot_zero_right (h : n ≠ 0) : nthRoot n 0 = 0 := by
-  rcases n with _ | _ | _ <;> grind [nthRoot, nthRoot.go]
+  rcases n with - | - | - <;> grind [nthRoot, nthRoot.go]
 
 @[simp]
 theorem nthRoot_one_right : nthRoot n 1 = 1 := by
-  rcases n with _ | _ | _ <;> simp [nthRoot, nthRoot.go, Nat.add_comm 1]
+  rcases n with - | - | - <;> simp [nthRoot, nthRoot.go, Nat.add_comm 1]
 
 private theorem nthRoot.pow_go_le (hle : guess ≤ fuel) (n a : ℕ) :
     go n a fuel guess ^ (n + 2) ≤ a := by
@@ -43,6 +42,7 @@ private theorem nthRoot.pow_go_le (hle : guess ≤ fuel) (n a : ℕ) :
     simp [go]
   | succ fuel ih =>
     rw [go]
+    dsimp only
     split_ifs with h
     case pos =>
       grind
@@ -55,7 +55,7 @@ private theorem nthRoot.pow_go_le (hle : guess ≤ fuel) (n a : ℕ) :
 /-- `nthRoot n a ^ n ≤ a` unless both `n` and `a` are zeros. -/
 @[simp]
 theorem pow_nthRoot_le_iff : nthRoot n a ^ n ≤ a ↔ n ≠ 0 ∨ a ≠ 0 := by
-  rcases n with _ | _ | _ <;> first | grind | simp [nthRoot, nthRoot.pow_go_le]
+  rcases n with - | - | - <;> first | grind | simp [nthRoot, nthRoot.pow_go_le]
 
 alias ⟨_, pow_nthRoot_le⟩ := pow_nthRoot_le_iff
 
@@ -76,7 +76,7 @@ private theorem nthRoot.lt_pow_go_succ_aux0 (hb : b ≠ 0) :
     (ha := by positivity) (Hsq := by positivity) (Hsq' := by positivity) (H := by omega)
     (n := n + 1)
   rw [← sub_nonneg] at h ⊢
-  convert! h using 1
+  convert h using 1
   rw [pow_succ]; push_cast; ring1
 
 private theorem nthRoot.always_exists (n a : ℕ) :
@@ -108,6 +108,7 @@ private theorem nthRoot.lt_pow_go_succ (hlt : a < (guess + 1) ^ (n + 2)) :
   | zero => simpa [go]
   | succ fuel ih =>
     rw [go]
+    dsimp only
     split_ifs with h
     case pos =>
       rcases eq_or_ne guess 0 with rfl | hguess
@@ -155,7 +156,9 @@ theorem nthRoot_eq_of_le_of_lt (h₁ : a ^ n ≤ b) (h₂ : b < (a + 1) ^ n) :
   simp only [← le_nthRoot_iff hn, ← nthRoot_lt_iff hn] at h₁ h₂
   grind
 
-theorem exists_pow_eq_iff' (hn : n ≠ 0) : (∃ x, x ^ n = a) ↔ (nthRoot n a) ^ n = a := by
+theorem exists_pow_eq_iff' : (∃ x, x ^ n = a) ↔ (nthRoot n a) ^ n = a := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp
   constructor
   · rintro ⟨x, rfl⟩
     rw [nthRoot_pow hn]

@@ -5,8 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 
 /-!
 # The category of quadratic modules
@@ -29,13 +29,13 @@ variable {R}
 
 namespace QuadraticModuleCat
 
-open QuadraticForm QuadraticMap
+open QuadraticMap
 
 instance : CoeSort (QuadraticModuleCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩
 
-@[simp] theorem moduleCat_of_toModuleCat (X : QuadraticModuleCat.{v} R) :
-    ModuleCat.of R X.toModuleCat = X.toModuleCat :=
+theorem moduleCat_of_toModuleCat (X : QuadraticModuleCat.{v} R) :
+    ↧X.toModuleCat = X.toModuleCat :=
   rfl
 
 /-- The object in the category of quadratic R-modules associated to a quadratic R-module. -/
@@ -88,19 +88,19 @@ lemma hom_ext {M N : QuadraticModuleCat.{v} R} (f g : M ⟶ N) (h : f.toIsometry
     Hom.toIsometry (𝟙 M) = Isometry.id _ :=
   rfl
 
-instance hasForgetToModule : HasForget₂ (QuadraticModuleCat R) (ModuleCat R) where
+instance hasForgetToModule : HasForget₂ (QuadraticModuleCat R) (ModuleCat.{v} R) where
   forget₂ :=
-    { obj := fun M => ModuleCat.of R M
+    { obj := fun M => ↧M
       map := fun f => ModuleCat.ofHom f.toIsometry.toLinearMap }
 
 @[simp]
 theorem forget₂_obj (X : QuadraticModuleCat R) :
-    (forget₂ (QuadraticModuleCat R) (ModuleCat R)).obj X = ModuleCat.of R X :=
+    (forget₂ (QuadraticModuleCat R) (ModuleCat.{v} R)).obj X = ↧X :=
   rfl
 
 @[simp]
 theorem forget₂_map (X Y : QuadraticModuleCat R) (f : X ⟶ Y) :
-    (forget₂ (QuadraticModuleCat R) (ModuleCat R)).map f =
+    (forget₂ (QuadraticModuleCat R) (ModuleCat.{v} R)).map f =
       ModuleCat.ofHom f.toIsometry.toLinearMap :=
   rfl
 
@@ -130,8 +130,6 @@ def ofIso (e : Q₁.IsometryEquiv Q₂) : QuadraticModuleCat.of Q₁ ≅ Quadrat
 end QuadraticModuleCat
 
 namespace CategoryTheory.Iso
-
-open QuadraticForm
 
 variable {X Y Z : QuadraticModuleCat.{v} R}
 

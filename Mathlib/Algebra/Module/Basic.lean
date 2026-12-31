@@ -14,14 +14,13 @@ public import Mathlib.Algebra.Ring.Invertible
 
 /-!
 # Further basic results about modules.
-
 -/
 
 public section
 
 assert_not_exists Nonneg.inv Multiset
 
-open Function Set
+open Set
 
 universe u v
 

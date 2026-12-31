@@ -5,8 +5,9 @@ Authors: David Ledvinka
 -/
 module
 
+public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Set.Countable
-public import Mathlib.Data.Finite.Prod
+public import Mathlib.Data.Set.Lattice.Order
 
 /-!
 # Finite Exhaustions
@@ -17,8 +18,6 @@ countable set by an increasing sequence of finite sets. Given a countable set `s
 -/
 
 @[expose] public section
-
-open Set
 
 /-- A `FiniteExhaustion` of a set `s` is a monotonically increasing sequence
 of finite sets such that their union is `s`. -/
@@ -34,6 +33,7 @@ structure Set.FiniteExhaustion {α : Type*} (s : Set α) where
 
 namespace Set.FiniteExhaustion
 
+@[macro_inline]
 instance {α : Type*} {s : Set α} : FunLike (FiniteExhaustion s) ℕ (Set α) where
   coe := toFun
   coe_injective | ⟨_, _, _, _⟩, ⟨_, _, _, _⟩, rfl => rfl
@@ -79,10 +79,6 @@ lemma _root_.Set.nonempty_finiteExhaustion_iff {s : Set α} :
   refine ⟨fun ⟨K⟩ ↦ ?_, fun h ↦ ⟨h.finiteExhaustion⟩⟩
   rw [← K.iUnion_eq]
   exact countable_iUnion <| fun i ↦ (K.finite i).countable
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias Set.nonempty_finiteExhaustion_iff := Set.nonempty_finiteExhaustion_iff
 
 section prod
 

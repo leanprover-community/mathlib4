@@ -5,8 +5,8 @@ Authors: Kevin Buzzard, Bryan Wang
 -/
 module
 
-public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
 
 /-!
 # Tensor product with free modules.
@@ -16,7 +16,7 @@ This file contains lemmas about tensoring with free modules.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {R : Type*} (A : Type*) {V : Type*}
     [CommSemiring A] [CommSemiring R] [Algebra R A]

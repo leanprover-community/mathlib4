@@ -5,9 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Data.Int.Range
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.NumberTheory.MulChar.Basic
+
+import Mathlib.Data.Int.Range
 
 /-!
 # Quadratic characters on ℤ/nℤ
@@ -16,6 +17,12 @@ This file defines some quadratic characters on the rings ℤ/4ℤ and ℤ/8ℤ.
 
 We set them up to be of type `MulChar (ZMod n) ℤ`, where `n` is `4` or `8`.
 
+## Main definitions
+
+* `ZMod.χ₄`: the nontrivial quadratic character on `ZMod 4`, corresponding to `ℚ(√-1)/ℚ`.
+* `ZMod.χ₈`: the first primitive quadratic character on `ZMod 8`, corresponding to `ℚ(√2)/ℚ`.
+* `ZMod.χ₈'`: the second primitive quadratic character on `ZMod 8`, corresponding to `ℚ(√-2)/ℚ`.
+
 ## Tags
 
 quadratic character, zmod
@@ -23,14 +30,12 @@ quadratic character, zmod
 
 @[expose] public section
 
-
 /-!
 ### Quadratic characters mod 4 and 8
 
 We define the primitive quadratic characters `χ₄` on `ZMod 4`
 and `χ₈`, `χ₈'` on `ZMod 8`.
 -/
-
 
 namespace ZMod
 
@@ -76,7 +81,7 @@ theorem χ₄_nat_eq_if_mod_four (n : ℕ) :
 /-- Alternative description of `χ₄ n` for odd `n : ℕ` in terms of powers of `-1` -/
 theorem χ₄_eq_neg_one_pow {n : ℕ} (hn : n % 2 = 1) : χ₄ n = (-1) ^ (n / 2) := by
   rw [χ₄_nat_eq_if_mod_four]
-  simp only [hn, Nat.one_ne_zero, if_false]
+  simp only [hn, Nat.one_ne_zero, ite_false]
   nth_rewrite 3 [← Nat.div_add_mod n 4]
   nth_rewrite 3 [show 4 = 2 * 2 by lia]
   rw [mul_assoc, add_comm, Nat.add_mul_div_left _ _ zero_lt_two, pow_add, pow_mul,

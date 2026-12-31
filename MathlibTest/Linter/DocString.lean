@@ -1,7 +1,9 @@
-import Mathlib.Tactic.AdaptationNote
-import Mathlib.Tactic.Linter.DocString
+module
 
-/-! Tests for the `docstring` linter -/
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Linter.DocString
+
+/-! # Tests for the `docstring` linter -/
 
 set_option linter.style.docString true
 
@@ -144,8 +146,7 @@ def extractAttrs (stx : TSyntax ``Command.declModifiers) :
   | _ => return #[]
 end
 
-
-/-! # Tests for Verso-compatible docstrings -/
+/-! ## Tests for Verso-compatible docstrings -/
 
 set_option linter.style.docStringVerso true
 
@@ -164,7 +165,7 @@ example : Nat := 0
 
 -- Errors on underscores, but not when they appear in a URL:
 /--
-warning: expected '_' without preceding space
+warning: unterminated emphasis; expected '_'
 
 Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
 -/
@@ -177,6 +178,14 @@ example : Nat := 0
 
 -- Error on underscores or backslashes, but not inside a LaTeX block.
 /--
+warning: expected identifier
+
+Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
+---
+warning: unexpected end of input; expected '![', '$$', '$', '*', '[', '[^', '_', '`' or '{'
+
+Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
+---
 warning: expected identifier
 
 Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
@@ -198,7 +207,15 @@ warning: expected identifier
 
 Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
 ---
-warning: unexpected end of input; expected '![', '$$', '$', '*', '[', '[^', '_', '`' or '{'
+warning: unexpected ' '; expected '![', '$$', '*', '[', '[^', '_', '`', '{' or backticks to open inline code
+
+Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
+---
+warning: expected identifier
+
+Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
+---
+warning: unexpected ' '; expected '![', '$$', '*', '[', '[^', '_', '`', '{' or backticks to open inline code
 
 Note: This linter can be disabled with `set_option linter.style.docStringVerso false`
 -/
@@ -214,3 +231,64 @@ $
 signs.
 -/
 example : Nat := 0
+
+-- Check that the `docString` linter also inspects docstrings that are parsed as Verso.
+section Verso
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/--
+warning: warning: this doc-string is empty
+
+Note: This linter can be disabled with `set_option linter.style.docString.empty false`
+-/
+#guard_msgs in
+/-- -/
+example : Nat := 0
+
+/--
+warning: error: doc-strings should start with a single space or newline
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/--Missing space, *bold* -/
+example : Nat := 1
+
+/--
+warning: error: doc-strings should end with a single space or newline
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/-- Missing ending space, `code`-/
+example : Nat := 1
+
+/--
+warning: error: doc-strings should not end with a comma
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/-- Ending in a comma, -/
+example : Nat := 1
+
+/--
+warning: error: doc-strings should start with a single space or newline
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/-- The structure `Y`. -/
+structure Y where
+  /--  A field of `Y`.
+  -/
+  x : Unit
+  /--
+  A field of `Y`
+  spanning multiple lines.
+  -/
+  y : Unit
+
+end Verso

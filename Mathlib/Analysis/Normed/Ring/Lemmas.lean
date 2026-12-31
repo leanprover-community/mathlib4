@@ -20,10 +20,10 @@ In this file we continue building the theory of (semi)normed rings.
 
 @[expose] public section
 
-variable {α : Type*} {β : Type*} {ι : Type*}
+variable {α : Type*} {ι : Type*}
 
 open Filter Bornology
-open scoped Topology NNReal Pointwise
+open scoped Topology
 
 section NonUnitalSeminormedRing
 
@@ -48,7 +48,7 @@ instance Pi.nonUnitalSeminormedRing {R : ι → Type*} [Fintype ι]
   { seminormedAddCommGroup, nonUnitalRing with
     norm_mul_le x y := NNReal.coe_mono <| calc
       (univ.sup fun i ↦ ‖x i * y i‖₊) ≤ univ.sup ((‖x ·‖₊) * (‖y ·‖₊)) :=
-        sup_mono_fun fun _ _ ↦ nnnorm_mul_le _ _
+        sup_mono_fun fun _ _ ↦ nnNorm_mul_le _ _
       _ ≤ (univ.sup (‖x ·‖₊)) * univ.sup (‖y ·‖₊) :=
         sup_mul_le_mul_sup_of_nonneg (fun _ _ ↦ zero_le) fun _ _ ↦ zero_le }
 
@@ -85,8 +85,6 @@ end SeminormedRing
 
 section NonUnitalNormedRing
 
-variable [NonUnitalNormedRing α]
-
 /-- Normed ring structure on the product of finitely many non-unital normed rings, using the sup
 norm. -/
 instance Pi.nonUnitalNormedRing {R : ι → Type*} [Fintype ι] [∀ i, NonUnitalNormedRing (R i)] :
@@ -97,8 +95,6 @@ end NonUnitalNormedRing
 
 section NormedRing
 
-variable [NormedRing α]
-
 /-- Normed ring structure on the product of finitely many normed rings, using the sup norm. -/
 instance Pi.normedRing {R : ι → Type*} [Fintype ι] [∀ i, NormedRing (R i)] :
     NormedRing (∀ i, R i) :=
@@ -107,8 +103,6 @@ instance Pi.normedRing {R : ι → Type*} [Fintype ι] [∀ i, NormedRing (R i)]
 end NormedRing
 
 section NonUnitalSeminormedCommRing
-
-variable [NonUnitalSeminormedCommRing α]
 
 /-- Non-unital seminormed commutative ring structure on the product of finitely many non-unital
 seminormed commutative rings, using the sup norm. -/
@@ -120,8 +114,6 @@ end NonUnitalSeminormedCommRing
 
 section NonUnitalNormedCommRing
 
-variable [NonUnitalNormedCommRing α]
-
 /-- Normed commutative ring structure on the product of finitely many non-unital normed
 commutative rings, using the sup norm. -/
 instance Pi.nonUnitalNormedCommRing {R : ι → Type*} [Fintype ι]
@@ -132,8 +124,6 @@ end NonUnitalNormedCommRing
 
 section SeminormedCommRing
 
-variable [SeminormedCommRing α]
-
 /-- Seminormed commutative ring structure on the product of finitely many seminormed commutative
 rings, using the sup norm. -/
 instance Pi.seminormedCommRing {R : ι → Type*} [Fintype ι] [∀ i, SeminormedCommRing (R i)] :
@@ -143,8 +133,6 @@ instance Pi.seminormedCommRing {R : ι → Type*} [Fintype ι] [∀ i, Seminorme
 end SeminormedCommRing
 
 section NormedCommRing
-
-variable [NormedCommRing α]
 
 /-- Normed commutative ring structure on the product of finitely many normed commutative rings,
 using the sup norm. -/
@@ -168,7 +156,7 @@ instance (priority := 100) NonUnitalSeminormedRing.toContinuousMul [NonUnitalSem
             _ ≤ ‖e.1‖ * ‖e.2 - x.2‖ + ‖e.1 - x.1‖ * ‖x.2‖ :=
               norm_add_le_of_le (norm_mul_le _ _) (norm_mul_le _ _)
         refine squeeze_zero (fun e => norm_nonneg _) this ?_
-        convert!
+        convert
           ((continuous_fst.tendsto x).norm.mul
                 ((continuous_snd.tendsto x).sub tendsto_const_nhds).norm).add
             (((continuous_fst.tendsto x).sub tendsto_const_nhds).norm.mul tendsto_const_nhds)
@@ -214,8 +202,8 @@ lemma lipschitzWith_sub : LipschitzWith 2 (fun (p : ℝ≥0 × ℝ≥0) ↦ p.1 
   have : Isometry (Prod.map ((↑) : ℝ≥0 → ℝ) ((↑) : ℝ≥0 → ℝ)) :=
     NNReal.isometry_coe.prodMap NNReal.isometry_coe
   convert!
-    (((LipschitzWith.prod_fst.comp this.lipschitz).sub
-          (LipschitzWith.prod_snd.comp this.lipschitz)).max_const
+    (((LipschitzWith.prod_fst.comp this.lipschitzWith).sub
+          (LipschitzWith.prod_snd.comp this.lipschitzWith)).max_const
       0)
   norm_num
 
@@ -224,7 +212,7 @@ end NNReal
 instance Int.instNormedCommRing : NormedCommRing ℤ where
   __ := instCommRing
   __ := instNormedAddCommGroup
-  norm_mul_le m n := by simp only [norm, Int.cast_mul, abs_mul, le_rfl]
+  norm_mul_le m n := by simp [norm]
 
 instance Int.instNormOneClass : NormOneClass ℤ :=
   ⟨by simp [← Int.norm_cast_real]⟩
@@ -233,7 +221,7 @@ instance Int.instNormMulClass : NormMulClass ℤ :=
   ⟨fun a b ↦ by simp [← Int.norm_cast_real, abs_mul]⟩
 
 section NonUnitalNormedRing
-variable [NonUnitalNormedRing α] [NormMulClass α] {a : α}
+variable [NonUnitalNormedRing α] [NormMulClass α]
 
 lemma antilipschitzWith_mul_left {a : α} (ha : a ≠ 0) : AntilipschitzWith (‖a‖₊⁻¹) (a * ·) :=
   AntilipschitzWith.of_le_mul_dist fun _ _ ↦ by simp [dist_eq_norm, ← mul_sub, ha]
@@ -246,16 +234,16 @@ multiplicative norm. -/
 @[simps!]
 def Dilation.mulLeft (a : α) (ha : a ≠ 0) : α →ᵈ α where
   toFun b := a * b
-  edist_eq' := ⟨‖a‖₊, nnnorm_ne_zero_iff.2 ha, fun x y ↦ by
-    simp [edist_nndist, nndist_eq_nnnorm, ← mul_sub]⟩
+  edist_eq' := ⟨‖a‖₊, nnNorm_ne_zero_iff.2 ha, fun x y ↦ by
+    simp [eDist_nnDist, nnDist_eq_nnNorm, ← mul_sub]⟩
 
 /-- Multiplication by a nonzero element `a` on the right, as a `Dilation` of a ring with a strictly
 multiplicative norm. -/
 @[simps!]
 def Dilation.mulRight (a : α) (ha : a ≠ 0) : α →ᵈ α where
   toFun b := b * a
-  edist_eq' := ⟨‖a‖₊, nnnorm_ne_zero_iff.2 ha, fun x y ↦ by
-    simp [edist_nndist, nndist_eq_nnnorm, ← sub_mul, ← mul_comm (‖a‖₊)]⟩
+  edist_eq' := ⟨‖a‖₊, nnNorm_ne_zero_iff.2 ha, fun x y ↦ by
+    simp [eDist_nnDist, nnDist_eq_nnNorm, ← sub_mul, ← mul_comm (‖a‖₊)]⟩
 
 namespace Filter
 

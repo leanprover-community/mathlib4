@@ -44,7 +44,7 @@ theorem coe_restrictScalars' (f : M₁ →L[A] M₂) : ⇑(f.restrictScalars R) 
 
 @[simp]
 theorem toContinuousAddMonoidHom_restrictScalars (f : M₁ →L[A] M₂) :
-    ↑(f.restrictScalars R) = (f : ContinuousAddMonoidHom M₁ M₂) := rfl
+    (f.restrictScalars R).toContinuousAddMonoidHom = f.toContinuousAddMonoidHom := rfl
 
 @[simp] lemma restrictScalars_zero : (0 : M₁ →L[A] M₂).restrictScalars R = 0 := rfl
 
@@ -75,7 +75,7 @@ theorem coe_restrictScalarsₗ : ⇑(restrictScalarsₗ A M₁ M₂ R S) = restr
 end Semiring
 
 section Ring
-variable {A R S M₁ M₂ : Type*} [Ring A] [Ring R] [Ring S]
+variable {A R M₁ M₂ : Type*} [Ring A] [Ring R]
   [AddCommGroup M₁] [Module A M₁] [Module R M₁] [TopologicalSpace M₁]
   [AddCommGroup M₂] [Module A M₂] [Module R M₂] [TopologicalSpace M₂]
   [LinearMap.CompatibleSMul M₁ M₂ R A] [IsTopologicalAddGroup M₂]

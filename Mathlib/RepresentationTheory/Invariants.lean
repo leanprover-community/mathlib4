@@ -5,7 +5,6 @@ Authors: Antoine Labelle
 -/
 module
 
-public import Mathlib.RepresentationTheory.Intertwining
 public import Mathlib.RepresentationTheory.FDRep
 public import Mathlib.RepresentationTheory.Rep.Res
 
@@ -27,8 +26,6 @@ suppress_compilation
 universe w u v
 
 open MonoidAlgebra
-
-open Representation
 
 namespace GroupAlgebra
 
@@ -72,10 +69,17 @@ variable (ρ : Representation k G V) (σ : Representation k G W)
 /-- The subspace of invariants, consisting of the vectors fixed by all elements of `G`.
 -/
 def invariants : Submodule k V where
-  carrier := setOf fun v => ∀ g : G, ρ g v = v
-  zero_mem' g := by simp only [map_zero]
-  add_mem' hv hw g := by simp only [hv g, hw g, map_add]
-  smul_mem' r v hv g := by simp only [hv g, map_smulₛₗ, RingHom.id_apply]
+  carrier := Set.ofPred fun v => ∀ g : G, ρ g v = v
+  zero_mem' g := by simp
+  add_mem' hv hw g := by simp [hv g, hw g]
+  smul_mem' r v hv g := by simp [hv g]
+
+/-- The restricted `k`-module structure on the invariants submodule, registered at priority 1100.
+At `k = ℤ` this wins over `AddCommGroup.toIntModule`, keeping the inferred `Module ℤ` instance on
+`↥(invariants ρ)` uniform with the general-`k` default (both are `Submodule.module`).
+This is a local fix for issue #47740.
+-/
+instance (priority := 1100) invariantsModule : Module k ↥(invariants ρ) := Submodule.module _
 
 @[simp]
 theorem mem_invariants (v : V) : v ∈ invariants ρ ↔ ∀ g : G, ρ g v = v := by rfl
@@ -130,7 +134,7 @@ noncomputable def averageMap : V →ₗ[k] V :=
 /-- The `averageMap` sends elements of `V` to the subspace of invariants.
 -/
 theorem averageMap_invariant (v : V) : averageMap ρ v ∈ invariants ρ := fun g => by
-  rw [averageMap, ← asAlgebraHom_single_one, ← Module.End.mul_apply, ← map_mul (asAlgebraHom ρ),
+  rw [averageMap, ← asAlgebraHom_single_one, ← mul_apply_eq_comp, ← map_mul (asAlgebraHom ρ),
     mul_average_left]
 
 /-- The `averageMap` acts as the identity on the subspace of invariants.
@@ -170,16 +174,19 @@ abbrev quotientToInvariants :
   ofQuotient (toInvariants ρ S) S
 
 /-- The intertwining map between the `G ⧸ S`-representation on the invariants of `ρ|_S` and `ρ`. -/
-abbrev quotientToInvariants_lift :
+abbrev quotientToInvariantsLift :
     Representation.IntertwiningMap (MonoidHom.comp (quotientToInvariants ρ S)
       (QuotientGroup.mk' _)) ρ := ⟨Submodule.subtype _, fun _ ↦ rfl⟩
+
+@[deprecated (since := "2026-12-21")]
+alias quotientToInvariants_lift := quotientToInvariantsLift
 
 end Subgroup
 end Invariants
 
 namespace linHom
 
-open CategoryTheory Action
+open CategoryTheory
 
 section Rep
 
@@ -202,10 +209,10 @@ variable (X Y) in
 homomorphisms from `X` to `Y`. -/
 @[simps]
 def invariantsEquivRepHom : (linHom X.ρ Y.ρ).invariants ≃ₗ[k] X ⟶ Y where
-  toFun f := Rep.ofHom ⟨f.val, fun g ↦ (mem_invariants_iff_comm _ g).1 <| f.2 g⟩
+  toFun f := Rep.ofHom ⟨f.val, fun g ↦ (mem_invariants_iff_comm _ g).1 <| f.property g⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-  invFun f := ⟨f.hom, fun g => (mem_invariants_iff_comm _ g).2 <| f.hom.2 g⟩
+  invFun f := ⟨f.hom, fun g => (mem_invariants_iff_comm _ g).2 <| f.hom.isIntertwining' g⟩
 
 end Rep
 
@@ -230,7 +237,7 @@ end Representation
 
 namespace Rep
 
-open CategoryTheory
+open scoped CategoryTheory
 
 variable {k : Type u} {G : Type v} [CommRing k] [Group G] (A : Rep.{w} k G)
   (S : Subgroup G) [S.Normal]
@@ -247,8 +254,8 @@ variable (k G)
 
 /-- The functor sending a representation to its submodule of invariants. -/
 @[implicit_reducible, simps! obj_carrier map_hom]
-noncomputable def invariantsFunctor : Rep.{w} k G ⥤ ModuleCat k where
-  obj A := ModuleCat.of k A.ρ.invariants
+noncomputable def invariantsFunctor : Rep.{w} k G ⥤ ModuleCat.{w} k where
+  obj A := ↧A.ρ.invariants
   map {A B} f := ModuleCat.ofHom <| (f.hom ∘ₗ A.ρ.invariants.subtype).codRestrict
     B.ρ.invariants fun ⟨c, hc⟩ g => by
       have := (hom_comm_apply f g c).symm
@@ -261,29 +268,30 @@ instance : (invariantsFunctor k G).Linear k where
 variable {G} in
 /-- Given a normal subgroup S ≤ G, this is the functor sending a `G`-representation `A` to the
 `G ⧸ S`-representation it induces on `A^S`. -/
+@[implicit_reducible, simps]
 noncomputable def quotientToInvariantsFunctor (S : Subgroup G) [S.Normal] :
     Rep.{w} k G ⥤ Rep k (G ⧸ S) where
   obj X := X.quotientToInvariants S
   map {X Y} f := Rep.ofHom ⟨((invariantsFunctor k S).map ((Rep.resFunctor S.subtype).map f)).hom,
     fun g ↦ QuotientGroup.induction_on g fun g ↦ by ext; simp [hom_comm_apply]⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The adjunction between the functor equipping a module with the trivial representation, and
 the functor sending a representation to its submodule of invariants. -/
 @[simps]
 noncomputable def invariantsAdjunction : trivialFunctor k G ⊣ invariantsFunctor k G where
   unit := { app _ := ModuleCat.ofHom <| LinearMap.id.codRestrict _ <| by simp [trivialFunctor] }
-  counit := { app X := Rep.ofHom ⟨Submodule.subtype _, fun g ↦ by ext x; exact (x.2 g).symm⟩ }
+  counit :=
+    { app X := Rep.ofHom ⟨Submodule.subtype _, fun g ↦ by ext x; exact (x.property g).symm⟩ }
 
 @[simp]
 lemma invariantsAdjunction_homEquiv_apply_hom
-    {X : ModuleCat k} {Y : Rep k G} (f : (trivialFunctor k G).obj X ⟶ Y) :
+    {X : ModuleCat.{w} k} {Y : Rep k G} (f : (trivialFunctor k G).obj X ⟶ Y) :
     ((invariantsAdjunction k G).homEquiv _ _ f).hom =
       f.hom.codRestrict _ (by intro _ _; exact (hom_comm_apply f _ _).symm) := rfl
 
 @[simp]
 lemma invariantsAdjunction_homEquiv_symm_apply_hom
-    {X : ModuleCat k} {Y : Rep k G} (f : X ⟶ (invariantsFunctor k G).obj Y) :
+    {X : ModuleCat.{w} k} {Y : Rep k G} (f : X ⟶ (invariantsFunctor k G).obj Y) :
     (((invariantsAdjunction k G).homEquiv _ _).symm f).hom.toLinearMap =
       Submodule.subtype _ ∘ₗ f.hom := rfl
 

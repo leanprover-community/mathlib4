@@ -6,7 +6,11 @@ Authors: David Loeffler
 module
 
 public import Mathlib.NumberTheory.Padics.Measure.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Topologies on spaces of measures
@@ -17,8 +21,6 @@ instances in order to avoid favouring one topology over the other.
 
 @[expose] public section
 
-open ContinuousMap Topology
-
 variable {X R E : Type*} [TopologicalSpace X]
 
 namespace AbstractMeasure
@@ -28,7 +30,7 @@ section Topology
 section Weak
 
 variable [NormedAddCommGroup E] [CommRing R] [Module R E] [TopologicalSpace R]
-  [IsTopologicalRing R] [ContinuousSMul R E]
+  [IsTopologicalRing R]
 
 /--
 The weak topology on `AbstractMeasure G R E` (the weakest topology such that `μ ↦ μ f` is
@@ -39,7 +41,7 @@ continuous for all `f`).
 
 end Weak
 
-variable [CompactSpace X] [NontriviallyNormedField R] [NormedAddCommGroup E] [NormedSpace R E]
+variable [NontriviallyNormedField R] [NormedAddCommGroup E] [NormedSpace R E]
 
 /-- The strong topology on `AbstractMeasure G R E` (the topology induced by the norm). -/
 @[reducible] def StrongTopology : TopologicalSpace (AbstractMeasure X R E) :=

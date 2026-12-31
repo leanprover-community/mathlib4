@@ -16,14 +16,13 @@ This file proves some properties of a perfectly normal space.
 ## TODO
 
 Prove that the product of a perfectly normal space and a metric space is perfectly normal.
-
 -/
 
-@[expose] public section
+public section
 
-open Set Topology
+open Set
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X : Type*} [TopologicalSpace X]
 
 /-- A topological space is perfectly normal iff every closed set is the zero set of a continuous
 function taking values in the unit interval. -/
@@ -55,7 +54,7 @@ theorem perfectlyNormalSpace_iff_forall_isClosed_preimage_zero :
       · suffices ∀ n, f n x = 0 from by simp [h, this]
         exact fun n => hfs n hp
       · contrapose h
-        simp only [preimage, notMem_setOf_iff, ContinuousMap.coe_mk, mem_singleton_iff]
+        simp only [preimage, notMem_ofPred_iff, ContinuousMap.coe_mk, mem_singleton_iff]
         apply ne_of_gt
         obtain ⟨i, hi⟩ := mem_iUnion.1 <| compl_iInter _ ▸ mem_compl (hu ▸ h)
         calc

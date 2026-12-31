@@ -5,10 +5,8 @@ Authors: Yuma Mizuno, Fernando Chu
 -/
 module
 
-public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
-public import Mathlib.Tactic.CategoryTheory.BicategoricalComp
 
 /-!
 # Adjunctions in bicategories
@@ -39,7 +37,7 @@ identities. The 2-morphism `η` is called the unit and `ε` is called the counit
 
 namespace CategoryTheory
 
-open Category Bicategory
+open Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -129,7 +127,7 @@ def compCounit (adj₁ : f₁ ⊣ g₁) (adj₂ : f₂ ⊣ g₂) : (g₂ ≫ g�
   𝟙 _ ⊗≫ g₂ ◁ adj₁.counit ▷ f₂ ⊗≫ adj₂.counit
 
 theorem comp_left_triangle_aux (adj₁ : f₁ ⊣ g₁) (adj₂ : f₂ ⊣ g₂) :
-    leftZigzag (compUnit adj₁ adj₂) (compCounit adj₁ adj₂) = (λ_ _).hom ≫ (ρ_ _).inv := by
+    leftZigzag (compUnit adj₁ adj₂) (compCounit adj₁ adj₂) = (λ_ _).hom ≫ (ρ_ _).inv :=
   calc
     _ = 𝟙 _ ⊗≫
           adj₁.unit ▷ (f₁ ≫ f₂) ⊗≫
@@ -144,7 +142,7 @@ theorem comp_left_triangle_aux (adj₁ : f₁ ⊣ g₁) (adj₂ : f₂ ⊣ g₂)
       simp_rw [left_triangle]; bicategory
 
 theorem comp_right_triangle_aux (adj₁ : f₁ ⊣ g₁) (adj₂ : f₂ ⊣ g₂) :
-    rightZigzag (compUnit adj₁ adj₂) (compCounit adj₁ adj₂) = (ρ_ _).hom ≫ (λ_ _).inv := by
+    rightZigzag (compUnit adj₁ adj₂) (compCounit adj₁ adj₂) = (ρ_ _).hom ≫ (λ_ _).inv :=
   calc
     _ = 𝟙 _ ⊗≫
           (g₂ ≫ g₁) ◁ adj₁.unit ⊗≫
@@ -281,6 +279,14 @@ def mkOfAdjointifyCounit (η : 𝟙 a ≅ f ≫ g) (ε : g ≫ f ≅ 𝟙 b) : a
   unit := η
   counit := adjointifyCounit η ε
   left_triangle := adjointifyCounit_left_triangle η ε
+
+/-- The adjunction induced by an equivalence in a bicategory. -/
+@[implicit_reducible, simps]
+def adj (e : a ≌ b) : e.hom ⊣ e.inv where
+  unit := e.unit.hom
+  counit := e.counit.hom
+  left_triangle := e.left_triangle_hom
+  right_triangle := e.right_triangle_hom
 
 end Equivalence
 

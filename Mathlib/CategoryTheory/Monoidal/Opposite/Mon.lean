@@ -17,7 +17,7 @@ In this file, we record the equivalence between `Mon C` and `Mon Cᴹᵒᵖ`.
 
 namespace MonObj
 
-open CategoryTheory MonoidalCategory MonoidalOpposite
+open CategoryTheory MonoidalOpposite
 
 variable {C : Type*} [Category* C] [MonoidalCategory C]
 
@@ -89,6 +89,7 @@ instance unmop_isMonHom {N : Cᴹᵒᵖ} [MonObj N]
 
 end unmop
 
+set_option backward.isDefEq.respectTransparency.types false in
 variable (C) in
 /-- The equivalence of categories between monoids internal to `C`
 and monoids internal to the monoidal opposite of `C`. -/

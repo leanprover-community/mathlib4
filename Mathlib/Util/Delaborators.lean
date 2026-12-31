@@ -5,7 +5,6 @@ Authors: Kyle Miller
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Util.PPOptions
 
@@ -102,7 +101,7 @@ def delabPi' : Delab := whenPPOption Lean.getPPNotation do
 end PiNotation
 
 section existential
-open Lean Parser Term PrettyPrinter Delaborator
+open Lean PrettyPrinter Delaborator
 
 /-- Delaborator for existential quantifier, including extended binders. -/
 -- TODO: reduce the duplication in this code
@@ -168,7 +167,7 @@ def exists_delab : Delab := whenPPOption Lean.getPPNotation do
   | _ => pure stx
 end existential
 
-open Lean Lean.PrettyPrinter.Delaborator
+open Lean.PrettyPrinter.Delaborator
 
 /-- Delaborator for `∉`. -/
 @[app_delab Not] def delabNotIn := whenPPOption Lean.getPPNotation do
