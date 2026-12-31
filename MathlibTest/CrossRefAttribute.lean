@@ -293,7 +293,7 @@ theorem t : True := .intro
 example (a not : Nat) : a +not = a + not := rfl
 
 /--
-info: @[pibase +not topology P000002 "A vacuous comment"]
+info: @[pibase +not✝ topology P000002 "A vacuous comment"]
 example : True✝ :=
   .intro✝
 -/

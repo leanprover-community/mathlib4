@@ -7,6 +7,7 @@ module
 
 public meta import Batteries.Data.Char
 public meta import Lean.Elab.Command
+public meta import Lean.Elab.ConfigEval
 public import Mathlib.Init
 
 /-!
@@ -589,9 +590,13 @@ def getPiBaseTopic? : TSyntax ``pibaseTopic → Option PiBaseTopic
   | `(pibaseTopic| topology) => some .topology
   | _ => none
 
-/-- The `+not` option of the `pibase` attribute: the declaration formalizes the negation of
-the given π-Base property. -/
-syntax pibaseNot := " +" noWs &"not"
+/-- Options for the `pibase` attribute. -/
+structure PiBaseConfig where
+  /-- The declaration formalizes the negation of the given π-Base property. -/
+  not : Bool := false
+
+/-- Elaborate the options of the `pibase` attribute. -/
+declare_core_config_elab elabPiBaseConfig PiBaseConfig
 
 /-- The `pibase` attribute.
 Use it as `@[pibase <topic> P000001 "Optional comment"]` to associate a Mathlib declaration with
@@ -609,24 +614,26 @@ Use `@[pibase +not <topic> P000001 "Optional comment"]` if the declaration forma
 the *negation* of a π-Base property. This option is only allowed for properties,
 i.e., for identifiers that start with `P`.
 -/
-syntax (name := pibaseTag) "pibase" (pibaseNot)? pibaseTopic pibaseIdParser (ppSpace str)? : attr
+syntax (name := pibaseTag)
+  "pibase" Parser.Tactic.optConfig ppSpace pibaseTopic pibaseIdParser (ppSpace str)? : attr
 
 initialize Lean.registerBuiltinAttribute {
   name := `pibaseTag
   descr := "Apply a π-Base identifier to a declaration."
   add decl stx _attrKind := do
-    let (neg, id, topic, comment) ← match stx with
-      | `(attr| pibase $[$neg:pibaseNot]? $topic $id $[$comment]?) =>
+    let (cfg, id, topic, comment) ← match stx with
+      | `(attr| pibase $cfg:optConfig $topic $id $[$comment]?) =>
         let some topic := getPiBaseTopic? topic | throwUnsupportedSyntax
-        pure (neg, id, topic, comment)
+        pure (cfg, id, topic, comment)
       | _ => throwUnsupportedSyntax
     let idStr ← id.getPibaseId
-    if let some neg := neg then
+    let negated := (← elabPiBaseConfig cfg).not
+    if negated then
       unless idStr.startsWith "P" do
-        throwErrorAt neg "`+not` can only be used with π-Base properties, but `{idStr}` is not a \
+        throwErrorAt cfg "`+not` can only be used with π-Base properties, but `{idStr}` is not a \
           property identifier."
     addCrossRefDoc (.pibase topic) decl idStr ((comment.map (·.getString)).getD "")
-      (negated := neg.isSome)
+      (negated := negated)
   -- docstrings are immutable once an asynchronous elaboration task has been started
   applicationTime := .beforeElaboration
 }
