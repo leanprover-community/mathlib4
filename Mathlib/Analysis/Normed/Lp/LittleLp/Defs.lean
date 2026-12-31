@@ -288,6 +288,9 @@ end IsBoundedSMul
 theorem nsmul {f : Π i, E i} (hf : Memℓp f p) (n : ℕ) : Memℓp (n • f) p :=
   (hf.norm.const_mul (n : ℝ)).mono fun i ↦ by simpa using norm_nsmul_le (n := n) (a := f i)
 
+theorem psmul {f : Π i, E i} (hf : Memℓp f p) (n : ℕ+) : Memℓp (n • f) p :=
+  nsmul_val_eq_psmul n f ▸ hf.nsmul n
+
 theorem zsmul {f : Π i, E i} (hf : Memℓp f p) (n : ℤ) : Memℓp (n • f) p :=
   (hf.norm.const_mul ‖n‖).mono fun i ↦ by simpa using norm_zsmul_le n (f i)
 
@@ -393,6 +396,7 @@ instance : Zero (lp E p) := ⟨⟨0, zero_memℓp⟩⟩
 instance : Add (lp E p) := ⟨fun f g ↦ ⟨f + g, f.memℓp.add g.memℓp⟩⟩
 instance : Neg (lp E p) := ⟨fun f ↦ ⟨-f, f.memℓp.neg⟩⟩
 instance : Sub (lp E p) := ⟨fun f g ↦ ⟨f - g, f.memℓp.sub g.memℓp⟩⟩
+instance instSMulPNat : SMul ℕ+ (lp E p) := ⟨fun n f ↦ ⟨n • ⇑f, f.memℓp.psmul n⟩⟩
 instance instSMulNat : SMul ℕ (lp E p) := ⟨fun n f ↦ ⟨n • ⇑f, f.memℓp.nsmul n⟩⟩
 instance instSMulInt : SMul ℤ (lp E p) := ⟨fun n f ↦ ⟨n • ⇑f, f.memℓp.zsmul n⟩⟩
 
@@ -400,6 +404,7 @@ instance : IsZeroApply (lp E p) where
 instance : IsAddApply (lp E p) where
 instance : IsNegApply (lp E p) where
 instance : IsSubApply (lp E p) where
+instance : IsSMulApply ℕ+ (lp E p) where
 instance : IsSMulApply ℕ (lp E p) where
 instance : IsSMulApply ℤ (lp E p) where
 

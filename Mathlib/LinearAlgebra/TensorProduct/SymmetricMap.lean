@@ -168,8 +168,11 @@ instance instIsCentralScalar [DistribMulAction Sᵐᵒᵖ N] [IsCentralScalar S 
 
 end SMul
 
+instance : SMul ℕ+ (M [Σ^ι]→ₗ[R] N) :=
+  ⟨fun c f ↦ ⟨c • f.toMultilinearMap, fun v e ↦ by simp⟩⟩
+
 instance : AddCommMonoid (M [Σ^ι]→ₗ[R] N) := fast_instance%
-  coe_injective.addCommMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
+  coe_injective.addCommMonoid _ rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) fun _ _ ↦ rfl
 
 section DistribMulAction
 

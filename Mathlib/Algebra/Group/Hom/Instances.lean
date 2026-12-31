@@ -7,6 +7,7 @@ Authors: Patrick Massot, Kevin Buzzard, Kim Morrison, Johan Commelin, Chris Hugh
 module
 
 public import Mathlib.Algebra.Group.FunLike
+public import Mathlib.Algebra.Group.PPow.Defs
 public import Mathlib.Tactic.FastInstance
 
 /-!
@@ -31,6 +32,15 @@ universe uM uN uP uQ
 variable {M : Type uM} {N : Type uN} {P : Type uP} {Q : Type uQ}
 
 @[to_additive]
+instance OneHom.instPPow [One M] [Monoid N] : Pow (OneHom M N) ℕ+ where
+  pow f n :=
+    { toFun := f ^ n
+      map_one' := by simp }
+
+@[to_additive]
+instance [One M] [Monoid N] : IsPowApply ℕ+ (OneHom M N) where
+
+@[to_additive]
 instance OneHom.instPow [One M] [Monoid N] : Pow (OneHom M N) ℕ where
   pow f n :=
     { toFun := f ^ n
@@ -48,6 +58,16 @@ lemma ZeroHom.nsmul_apply [Zero M] [AddMonoid N] (f : ZeroHom M N) (n : ℕ) (x 
 protected lemma OneHom.pow_apply [One M] [Monoid N] (f : OneHom M N) (n : ℕ) (x : M) :
     (f ^ n) x = f x ^ n :=
   rfl
+
+@[to_additive]
+instance MonoidHom.instPPow [MulOneClass M] [CommMonoid N] : Pow (M →* N) ℕ+ where
+  pow f n :=
+    { toFun := f ^ n
+      map_one' := by simp
+      map_mul' x y := by simp [mul_ppow] }
+
+@[to_additive]
+instance [MulOneClass M] [CommMonoid N] : IsPowApply ℕ+ (M →* N) where
 
 @[to_additive]
 instance MonoidHom.instPow [MulOneClass M] [CommMonoid N] : Pow (M →* N) ℕ where

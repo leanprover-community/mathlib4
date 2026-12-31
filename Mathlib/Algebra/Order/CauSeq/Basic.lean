@@ -368,6 +368,21 @@ protected theorem pow_apply (f : CauSeq β abv) (n i : ℕ) : (f ^ n) i = f i ^ 
 theorem const_pow (x : β) (n : ℕ) : const (x ^ n) = const x ^ n :=
   rfl
 
+instance : Pow (CauSeq β abv) ℕ+ :=
+  ⟨fun f n =>
+    (ofEq (ppowRec n f) fun i => f i ^ n) <| fun i ↦ by
+      refine Semigroup.ppow_induction (f i) n ?_ ?_ <;> simp +contextual [ppowRec]⟩
+
+instance : IsPowApply ℕ+ (CauSeq β abv) where
+
+theorem const_ppow (x : β) (n : ℕ+) : const (x ^ n) = const x ^ n :=
+  rfl
+
+@[norm_cast]
+theorem npow_val_eq_ppow (f : CauSeq β abv) (n : ℕ+) : f ^ n.val = f ^ n := by
+  ext
+  simp [← _root_.npow_val_eq_ppow]
+
 instance ring : Ring (CauSeq β abv) := fast_instance% FunLike.ring
 
 instance {β : Type*} [CommRing β] {abv : β → α} [IsAbsoluteValue abv] : CommRing (CauSeq β abv) :=
@@ -514,6 +529,9 @@ theorem pow_equiv_pow {f1 f2 : CauSeq β abv} (hf : f1 ≈ f2) (n : ℕ) : f1 ^ 
   induction n with
   | zero => simp
   | succ n ih => simpa only [pow_succ'] using mul_equiv_mul hf ih
+
+theorem ppow_equiv_ppow {f1 f2 : CauSeq β abv} (hf : f1 ≈ f2) (n : ℕ+) : f1 ^ n ≈ f2 ^ n := by
+  simp [← npow_val_eq_ppow, pow_equiv_pow hf n.val]
 
 end Ring
 

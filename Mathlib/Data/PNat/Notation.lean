@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Data.Nat.Notation
 
-import Mathlib.Tactic.Basify.Attr
-
 /-!
 # Definition and notation for positive natural numbers
 
@@ -58,7 +56,7 @@ theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
 instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
   ⟨a.ne_zero⟩
 
-@[norm_cast, basify_simp ←]
+@[norm_cast]
 theorem val_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
   Pos.val_inj
 
@@ -71,7 +69,7 @@ instance : Inhabited ℕ+ :=
 theorem mk_one {h} : (⟨1, h⟩ : ℕ+) = (1 : ℕ+) :=
   rfl
 
-@[norm_cast, basify_op]
+@[norm_cast]
 theorem val_one : ((1 : ℕ+) : ℕ) = 1 :=
   rfl
 
@@ -83,13 +81,13 @@ theorem val_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
 
 @[deprecated (since := "2026-12-27")] alias coe_eq_one_iff := val_eq_one_iff
 
-@[norm_cast, basify_op]
+@[norm_cast]
 theorem val_add (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
   rfl
 
 @[deprecated (since := "2026-12-27")] alias add_coe := val_add
 
-@[norm_cast, basify_op]
+@[norm_cast]
 theorem val_mul (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
   rfl
 

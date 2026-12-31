@@ -233,6 +233,21 @@ theorem toAlternatingMap_add (f g : M [⋀^ι]→L[R] N) :
     (f + g).toAlternatingMap = f.toAlternatingMap + g.toAlternatingMap :=
   rfl
 
+instance : SMul ℕ+ (M [⋀^ι]→L[R] N) :=
+  ⟨fun c f => ⟨c • f.toContinuousMultilinearMap, (c • f.toAlternatingMap).map_eq_zero_of_eq⟩⟩
+
+instance : IsSMulApply ℕ+ (M [⋀^ι]→L[R] N) where
+
+@[simp]
+theorem toContinuousMultilinearMap_psmul (c : ℕ+) (f : M [⋀^ι]→L[R] N) :
+    (c • f).toContinuousMultilinearMap = c • f.toContinuousMultilinearMap :=
+  rfl
+
+@[simp]
+theorem toAlternatingMap_psmul (c : ℕ+) (f : M [⋀^ι]→L[R] N) :
+    (c • f).toAlternatingMap = c • f.toAlternatingMap :=
+  rfl
+
 instance addCommMonoid : AddCommMonoid (M [⋀^ι]→L[R] N) := fast_instance% FunLike.addCommMonoid
 
 @[deprecated (since := "2026-11-30")] alias applyAddHom := FunLike.evalAddMonoidHom

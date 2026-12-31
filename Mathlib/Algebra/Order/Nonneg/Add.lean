@@ -121,21 +121,40 @@ instance addRightReflectLE [AddRightReflectLE α] : AddRightReflectLE (Pos α) :
 
 end Add
 
+section PSMul
+variable [AddMonoid α] [Preorder α] [AddLeftStrictMono α]
+
+instance psmul : SMul ℕ+ (Pos α) where
+  smul n x := ⟨n • x.val, by
+    induction n using AddSemigroup.psmul_induction x.val with
+    | h1 => exact x.val_pos
+    | hsucc n ih => exact add_pos ih x.val_pos⟩
+
+@[simp, norm_cast]
+protected theorem val_psmul (n : ℕ+) (a : Pos α) : ((n • a : Pos α) : α) = n • (a : α) := rfl
+
+@[simp]
+theorem psmul_mk (n : ℕ+) {x : α} (hx : 0 < x) :
+    n • (⟨x, hx⟩ : Pos α) = ⟨n • x, (n • (⟨x, hx⟩ : Pos α)).val_pos⟩ :=
+  rfl
+
+end PSMul
+
 instance addSemigroup [AddMonoid α] [Preorder α] [AddLeftStrictMono α] :
     AddSemigroup (Pos α) :=
-  fast_instance% val_injective.addSemigroup _ Pos.val_add
+  fast_instance% val_injective.addSemigroup _ Pos.val_add fun _ _ ↦ rfl
 
 instance addCommSemigroup [AddCommMonoid α] [Preorder α] [AddLeftStrictMono α] :
     AddCommSemigroup (Pos α) :=
-  fast_instance% val_injective.addCommSemigroup _ Pos.val_add
+  fast_instance% val_injective.addCommSemigroup _ Pos.val_add fun _ _ ↦ rfl
 
 instance addLeftCancelSemigroup [AddLeftCancelMonoid α] [Preorder α] [AddLeftStrictMono α] :
     AddLeftCancelSemigroup (Pos α) :=
-  fast_instance% val_injective.addLeftCancelSemigroup _ Pos.val_add
+  fast_instance% val_injective.addLeftCancelSemigroup _ Pos.val_add fun _ _ ↦ rfl
 
 instance addRightCancelSemigroup [AddRightCancelMonoid α] [Preorder α] [AddLeftStrictMono α] :
     AddRightCancelSemigroup (Pos α) :=
-  fast_instance% val_injective.addRightCancelSemigroup _ Pos.val_add
+  fast_instance% val_injective.addRightCancelSemigroup _ Pos.val_add fun _ _ ↦ rfl
 
 end Pos
 

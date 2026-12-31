@@ -205,6 +205,12 @@ theorem mul_apply [MulZeroClass β] [ContinuousMul β] (f g : C₀(X, β)) : (f 
 instance instMulZeroClass [MulZeroClass β] [ContinuousMul β] : MulZeroClass C₀(X, β) :=
   fast_instance% FunLike.mulZeroClass
 
+instance instPPow [SemigroupWithZero β] [ContinuousMul β] : Pow C₀(X, β) ℕ+ :=
+  ⟨fun f n =>
+    ⟨f.toContinuousMap ^ n, by simpa only [zero_ppow] using! (zero_at_infty f).ppow n⟩⟩
+
+instance [SemigroupWithZero β] [ContinuousMul β] : IsPowApply ℕ+ C₀(X, β) where
+
 instance instSemigroupWithZero [SemigroupWithZero β] [ContinuousMul β] :
     SemigroupWithZero C₀(X, β) := fast_instance% FunLike.semigroupWithZero
 

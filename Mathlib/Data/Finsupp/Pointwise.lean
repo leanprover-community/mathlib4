@@ -73,6 +73,12 @@ instance : MulZeroClass (α →₀ β) := fast_instance% FunLike.mulZeroClass
 
 end
 
+instance [SemigroupWithZero β] : Pow (α →₀ β) ℕ+ where
+  pow g n := Finsupp.ofSupportFinite (fun a ↦ g a ^ n)
+    (Set.Finite.subset g.hasFiniteSupport (by simp; grind [zero_ppow]))
+
+instance [SemigroupWithZero β] : IsPowApply ℕ+ (α →₀ β) where
+
 instance [SemigroupWithZero β] : SemigroupWithZero (α →₀ β) := fast_instance%
   FunLike.semigroupWithZero
 

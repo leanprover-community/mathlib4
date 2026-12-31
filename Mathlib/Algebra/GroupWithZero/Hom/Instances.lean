@@ -22,6 +22,13 @@ variable {M N : Type*}
 instance [Zero M] [MulZeroClass N] : MulZeroClass (ZeroHom M N) :=
   fast_instance% FunLike.mulZeroClass
 
+instance [Zero M] [SemigroupWithZero N] : Pow (ZeroHom M N) ℕ+ where
+  pow f n :=
+    { toFun := f ^ n
+      map_zero' := by simp }
+
+instance [Zero M] [SemigroupWithZero N] : IsPowApply ℕ+ (ZeroHom M N) where
+
 instance [Zero M] [SemigroupWithZero N] : SemigroupWithZero (ZeroHom M N) :=
   fast_instance% FunLike.semigroupWithZero
 

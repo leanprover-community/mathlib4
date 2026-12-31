@@ -157,6 +157,10 @@ theorem neg_comp : (-f) ≫ g = -f ≫ g :=
 @[to_dual self, reassoc]
 theorem neg_comp_neg : (-f) ≫ (-g) = f ≫ g := by simp
 
+@[to_dual (reorder := f g) comp_psmul]
+theorem psmul_comp (n : ℕ+) : (n • f) ≫ g = n • f ≫ g :=
+  map_psmul (rightComp P g) n f
+
 @[to_dual (reorder := f g) comp_nsmul]
 theorem nsmul_comp (n : ℕ) : (n • f) ≫ g = n • f ≫ g :=
   map_nsmul (rightComp P g) n f

@@ -427,6 +427,16 @@ theorem toContinuousAddMonoidHom_add (f g : M₁ →SL[σ₁₂] M₂) :
     (f + g).toContinuousAddMonoidHom =
       f.toContinuousAddMonoidHom + g.toContinuousAddMonoidHom := rfl
 
+instance instPSMul : SMul ℕ+ (M₁ →SL[σ₁₂] M₂) where
+  smul c f := ⟨c • (f : M₁ →ₛₗ[σ₁₂] M₂), f.cont.const_smul c⟩
+
+instance : IsSMulApply ℕ+ (M₁ →SL[σ₁₂] M₂) where
+
+@[simp, norm_cast]
+theorem toLinearMap_psmul (c : ℕ+) (f : M₁ →SL[σ₁₂] M₂) :
+    ↑(c • f) = c • (f : M₁ →ₛₗ[σ₁₂] M₂) :=
+  rfl
+
 -- The `AddMonoid` instance exists to help speedup unification
 instance : AddMonoid (M₁ →SL[σ₁₂] M₂) := fast_instance% FunLike.addMonoid
 

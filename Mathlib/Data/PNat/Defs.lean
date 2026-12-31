@@ -27,6 +27,9 @@ Most algebraic facts are deferred to `Data.PNat.Basic`, as they need more import
 
 namespace PNat
 
+attribute [basify_simp ←] val_inj
+attribute [basify_op] val_one val_add val_mul
+
 @[deprecated (since := "2026-12-26")] alias mk_coe := Pos.val_mk
 
 /-- Predecessor of a `ℕ+`, as a `ℕ`. -/

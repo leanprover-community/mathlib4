@@ -535,6 +535,18 @@ instance [Mul R] [BoundedMul R] [ContinuousMul R] : IsMulApply (X →ᵇ R) wher
 @[to_additive existing, deprecated (since := "2026-10-20")] protected alias mul_apply := mul_apply
 
 @[to_additive]
+instance instPPow [Semigroup R] [BoundedMul R] [ContinuousMul R] : Pow (X →ᵇ R) ℕ+ where
+  pow f n :=
+    { toFun := fun x ↦ (f x) ^ n
+      continuous_toFun := f.continuous.ppow n
+      map_bounded' := by
+        obtain ⟨C, hC⟩ := Metric.isBounded_iff.mp <| isBounded_ppow (isBounded_range f) n
+        exact ⟨C, fun x y ↦ hC (by simp) (by simp)⟩ }
+
+@[to_additive]
+instance [Semigroup R] [BoundedMul R] [ContinuousMul R] : IsPowApply ℕ+ (X →ᵇ R) where
+
+@[to_additive]
 instance instPow [Monoid R] [BoundedMul R] [ContinuousMul R] : Pow (X →ᵇ R) ℕ where
   pow f n :=
     { toFun := fun x ↦ (f x) ^ n

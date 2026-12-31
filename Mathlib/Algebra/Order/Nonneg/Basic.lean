@@ -40,6 +40,19 @@ variable {α : Type*}
 
 namespace Nonneg
 
+instance psmul [AddMonoid α] [Preorder α] [AddLeftMono α] : SMul ℕ+ (Nonneg α) :=
+  ⟨fun n x => ⟨n • (x : α), psmul_nonneg x.val_nonneg n⟩⟩
+
+@[simp]
+theorem psmul_mk [AddMonoid α] [Preorder α] [AddLeftMono α] (n : ℕ+) {x : α}
+    (hx : 0 ≤ x) : (n • (⟨x, hx⟩ : Nonneg α)) = ⟨n • x, psmul_nonneg hx n⟩ :=
+  rfl
+
+@[simp, norm_cast]
+protected theorem coe_psmul [AddMonoid α] [Preorder α] [AddLeftMono α]
+    (n : ℕ+) (a : Nonneg α) : ((n • a : Nonneg α) : α) = n • (a : α) :=
+  rfl
+
 instance nsmul [AddMonoid α] [Preorder α] [AddLeftMono α] : SMul ℕ (Nonneg α) :=
   ⟨fun n x => ⟨n • (x : α), nsmul_nonneg x.val_nonneg n⟩⟩
 
@@ -58,7 +71,8 @@ section AddMonoid
 variable [AddMonoid α] [Preorder α] [AddLeftMono α]
 
 instance addMonoid : AddMonoid (Nonneg α) :=
-  fast_instance% Nonneg.val_injective.addMonoid _ Nonneg.coe_zero (fun _ _ => rfl) fun _ _ => rfl
+  fast_instance% Nonneg.val_injective.addMonoid _ Nonneg.coe_zero (fun _ _ => rfl)
+    (fun _ _ => rfl) fun _ _ => rfl
 
 /-- Coercion `Nonneg α → α` as an `AddMonoidHom`. -/
 @[simps]
@@ -81,6 +95,7 @@ variable [AddCommMonoid α] [Preorder α] [AddLeftMono α]
 instance addCommMonoid : AddCommMonoid (Nonneg α) :=
   fast_instance%
     Nonneg.val_injective.addCommMonoid _ Nonneg.coe_zero (fun _ _ => rfl) (fun _ _ => rfl)
+      fun _ _ => rfl
 
 end AddCommMonoid
 
@@ -90,6 +105,7 @@ variable [AddCancelCommMonoid α] [Preorder α] [AddLeftMono α]
 instance addCancelCommMonoid : AddCancelCommMonoid (Nonneg α) :=
   fast_instance%
     Nonneg.val_injective.addCancelCommMonoid _ Nonneg.coe_zero (fun _ _ => rfl) (fun _ _ => rfl)
+      fun _ _ => rfl
 
 end AddCancelCommMonoid
 
@@ -126,8 +142,8 @@ variable [Semiring α] [PartialOrder α] [ZeroLEOneClass α]
 
 instance semiring : Semiring (Nonneg α) :=
   fast_instance% Nonneg.val_injective.semiring _ Nonneg.coe_zero Nonneg.coe_one
-    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun _ _ => rfl) fun _ => rfl
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ => rfl) (fun _ _ => rfl) fun _ => rfl
 
 instance monoidWithZero : MonoidWithZero (Nonneg α) := by infer_instance
 
@@ -148,8 +164,8 @@ variable [CommSemiring α] [PartialOrder α] [ZeroLEOneClass α]
 
 instance commSemiring : CommSemiring (Nonneg α) :=
   fast_instance% Nonneg.val_injective.commSemiring _ Nonneg.coe_zero Nonneg.coe_one
-    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun _ _ => rfl) fun _ => rfl
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ => rfl) (fun _ _ => rfl) fun _ => rfl
 
 instance commMonoidWithZero : CommMonoidWithZero (Nonneg α) := inferInstance
 

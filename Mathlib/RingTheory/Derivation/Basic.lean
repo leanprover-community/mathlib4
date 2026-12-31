@@ -225,7 +225,20 @@ instance : SMul S (Derivation R A M) :=
       leibniz' := fun a b => by simp only [LinearMap.smul_apply, coeFn_coe, leibniz, smul_add,
         smul_comm r (_ : A) (_ : M)] }⟩
 
+-- instead of forcing this instance, we could assume
+--  [DistribSMul S (A →ₗ[R] M)] [DistribSMul S M] [SMulCommClass R S M] [SMulCommClass S A M]
+-- that is, inherit SMul from the underlying linear map instead of relying on the
+-- same instance synthesis that provides SMul for a linear map in the most common case
+instance : SMul ℕ+ (Derivation R A M) :=
+  ⟨fun r D =>
+    { toLinearMap := r • D.toLinearMap
+      map_one_eq_zero' := by rw [LinearMap.smul_apply, coeFn_coe, D.map_one_eq_zero, smul_zero]
+      leibniz' := fun a b => by simp only [LinearMap.smul_apply, coeFn_coe, leibniz, smul_add,
+        smul_comm r (_ : A) (_ : M)] }⟩
+
 instance : IsSMulApply S (Derivation R A M) where
+
+instance : IsSMulApply ℕ+ (Derivation R A M) where
 
 @[deprecated FunLike.coe_smul +typeChanged (since := "2026-10-26")]
 theorem coe_smul (r : S) (D : Derivation R A M) : ⇑(r • D) = r • ⇑D :=

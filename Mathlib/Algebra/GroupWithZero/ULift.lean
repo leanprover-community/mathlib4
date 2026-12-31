@@ -47,16 +47,18 @@ instance isCancelMulZero [Mul α] [Zero α] [IsCancelMulZero α] :
   Equiv.ulift.injective.isCancelMulZero _ rfl fun _ _ => rfl
 
 instance semigroupWithZero [SemigroupWithZero α] : SemigroupWithZero (ULift α) :=
-  fast_instance% Equiv.ulift.injective.semigroupWithZero _ rfl fun _ _ => rfl
+  fast_instance% Equiv.ulift.injective.semigroupWithZero _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance mulZeroOneClass [MulZeroOneClass α] : MulZeroOneClass (ULift α) :=
   fast_instance% Equiv.ulift.injective.mulZeroOneClass _ rfl rfl (by intros; rfl)
 
 instance monoidWithZero [MonoidWithZero α] : MonoidWithZero (ULift α) :=
-  fast_instance% Equiv.ulift.injective.monoidWithZero _ rfl rfl (fun _ _ => rfl) fun _ _ => rfl
+  fast_instance% Equiv.ulift.injective.monoidWithZero _ rfl rfl (fun _ _ => rfl) (fun _ _ => rfl)
+    fun _ _ => rfl
 
 instance commMonoidWithZero [CommMonoidWithZero α] : CommMonoidWithZero (ULift α) :=
-  fast_instance% Equiv.ulift.injective.commMonoidWithZero _ rfl rfl (fun _ _ => rfl) fun _ _ => rfl
+  fast_instance% Equiv.ulift.injective.commMonoidWithZero _ rfl rfl (fun _ _ => rfl)
+    (fun _ _ => rfl) fun _ _ => rfl
 
 instance mulDivCancelClass [MonoidWithZero α] [Div α] [MulDivCancelClass α] :
     MulDivCancelClass (ULift α) where
@@ -66,10 +68,10 @@ instance mulDivCancelClass [MonoidWithZero α] [Div α] [MulDivCancelClass α] :
 
 instance groupWithZero [GroupWithZero α] : GroupWithZero (ULift α) :=
   fast_instance% Equiv.ulift.injective.groupWithZero _ rfl rfl (fun _ _ => rfl) (fun _ => rfl)
-    (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
 instance commGroupWithZero [CommGroupWithZero α] : CommGroupWithZero (ULift α) :=
   fast_instance% Equiv.ulift.injective.commGroupWithZero _ rfl rfl (fun _ _ => rfl) (fun _ => rfl)
-    (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
 end ULift

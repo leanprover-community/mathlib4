@@ -49,6 +49,16 @@ instance : Mul (lp B ∞) where
 
 instance : IsMulApply (lp B ∞) where
 
+theorem _root_.Memℓp.infty_ppow {f : Π i, B i} (hf : Memℓp f ∞) (n : ℕ+) :
+    Memℓp (f ^ n) ∞ := by
+  induction n using Semigroup.ppow_induction f with
+  | h1 => exact hf
+  | hsucc n IH => exact IH.infty_mul hf
+
+instance : Pow (lp B ∞) ℕ+ := ⟨fun f n ↦ ⟨⇑f ^ n, f.memℓp.infty_ppow n⟩⟩
+
+instance : IsPowApply ℕ+ (lp B ∞) where
+
 @[deprecated (since := "2026-11-27")] alias infty_coeFn_mul := FunLike.coe_mul
 
 instance nonUnitalRing : NonUnitalRing (lp B ∞) := fast_instance% FunLike.nonUnitalRing

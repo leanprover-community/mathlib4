@@ -133,16 +133,6 @@ theorem coe_div [Div Y] (f g : LocallyConstant X Y) : ⇑(f / g) = f / g :=
 protected theorem div_apply [Div Y] (f g : LocallyConstant X Y) (x : X) : (f / g) x = f x / g x :=
   rfl
 
-@[to_additive]
-instance [Semigroup Y] : Semigroup (LocallyConstant X Y) := fast_instance% FunLike.semigroup
-
-instance [SemigroupWithZero Y] : SemigroupWithZero (LocallyConstant X Y) :=
-  fast_instance% FunLike.semigroupWithZero
-
-@[to_additive]
-instance [CommSemigroup Y] : CommSemigroup (LocallyConstant X Y) :=
-  fast_instance% FunLike.commSemigroup
-
 variable {α R : Type*}
 
 @[to_additive (attr := to_additive) instSMul]
@@ -165,6 +155,16 @@ protected theorem pow_apply [Pow Y R] (r : R) (f : LocallyConstant X Y) (x : X) 
 @[deprecated FunLike.coe_vadd +typeChanged (since := "2026-12-08")]
 theorem vadd_apply [VAdd R Y] (r : R) (f : LocallyConstant X Y) (x : X) : (r +ᵥ f) x = r +ᵥ (f x) :=
   rfl
+
+@[to_additive]
+instance [Semigroup Y] : Semigroup (LocallyConstant X Y) := fast_instance% FunLike.semigroup
+
+instance [SemigroupWithZero Y] : SemigroupWithZero (LocallyConstant X Y) :=
+  fast_instance% FunLike.semigroupWithZero
+
+@[to_additive]
+instance [CommSemigroup Y] : CommSemigroup (LocallyConstant X Y) :=
+  fast_instance% FunLike.commSemigroup
 
 @[to_additive]
 instance [Monoid Y] : Monoid (LocallyConstant X Y) := fast_instance% FunLike.monoid

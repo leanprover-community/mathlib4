@@ -521,9 +521,19 @@ instance [SMul K β] : IsSMulApply K (α →ₛ β) where
 @[deprecated (since := "2026-10-20")] protected alias vadd_apply := vadd_apply
 @[to_additive existing, deprecated (since := "2026-10-20")] protected alias smul_apply := smul_apply
 
+instance hasPNatSMul [AddSemigroup β] : SMul ℕ+ (α →ₛ β) := inferInstance
 instance hasNatSMul [AddMonoid β] : SMul ℕ (α →ₛ β) := inferInstance
 
+instance [AddSemigroup β] : IsSMulApply ℕ+ (α →ₛ β) where
+
 instance [AddMonoid β] : IsSMulApply ℕ (α →ₛ β) where
+
+@[to_additive existing hasPNatSMul]
+instance hasPNatPow [Semigroup β] : Pow (α →ₛ β) ℕ+ :=
+  ⟨fun f n => f.map (· ^ n)⟩
+
+@[to_additive existing instIsSMulApplyPNat]
+instance [Semigroup β] : IsPowApply ℕ+ (α →ₛ β) where
 
 @[to_additive existing hasNatSMul]
 instance hasNatPow [Monoid β] : Pow (α →ₛ β) ℕ :=

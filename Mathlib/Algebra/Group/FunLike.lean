@@ -129,16 +129,17 @@ protected abbrev commMagma [∀ a, CommMagma (β a)] [IsMulApply F] : CommMagma 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a semigroup if `β` is a semigroup. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is an additive semigroup
 if `β` is an additive semigroup. -/]
-protected abbrev semigroup [∀ a, Semigroup (β a)] [IsMulApply F] : Semigroup F :=
-  DFunLike.coe_injective.semigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul
+protected abbrev semigroup [∀ a, Semigroup (β a)] [Pow F ℕ+] [IsMulApply F] [IsPowApply ℕ+ F] :
+    Semigroup F :=
+  DFunLike.coe_injective.semigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a commutative semigroup if `β` is a
 commutative semigroup. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is a commutative additive
 semigroup if `β` is a commutative additive semigroup. -/]
-protected abbrev commSemigroup [∀ a, CommSemigroup (β a)] [IsMulApply F] :
-    CommSemigroup F :=
-  DFunLike.coe_injective.commSemigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul
+protected abbrev commSemigroup [∀ a, CommSemigroup (β a)] [Pow F ℕ+] [IsMulApply F]
+    [IsPowApply ℕ+ F] : CommSemigroup F :=
+  DFunLike.coe_injective.commSemigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` has left cancellative multiplication if
 `β` has left cancellative multiplication. -/
@@ -168,17 +169,18 @@ protected theorem isCancelMul [∀ a, Mul (β a)] [∀ a, IsCancelMul (β a)] [I
 left cancel semigroup. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is a left cancel additive
 semigroup if `β` is a left cancel additive semigroup. -/]
-protected abbrev leftCancelSemigroup [∀ a, LeftCancelSemigroup (β a)] [IsMulApply F] :
+protected abbrev leftCancelSemigroup [∀ a, LeftCancelSemigroup (β a)] [IsMulApply F] [Pow F ℕ+]
+    [IsPowApply ℕ+ F] :
     LeftCancelSemigroup F :=
-  DFunLike.coe_injective.leftCancelSemigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul
+  DFunLike.coe_injective.leftCancelSemigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a right cancel semigroup if `β` is a
 right cancel semigroup. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is a right cancel additive
 semigroup if `β` is a right cancel additive semigroup. -/]
-protected abbrev rightCancelSemigroup [∀ a, RightCancelSemigroup (β a)] [IsMulApply F] :
-    RightCancelSemigroup F :=
-  DFunLike.coe_injective.rightCancelSemigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul
+protected abbrev rightCancelSemigroup [∀ a, RightCancelSemigroup (β a)] [IsMulApply F] [Pow F ℕ+]
+    [IsPowApply ℕ+ F] : RightCancelSemigroup F :=
+  DFunLike.coe_injective.rightCancelSemigroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul coe_pow
 
 variable [One F]
 
@@ -189,24 +191,25 @@ protected abbrev mulOneClass [∀ a, MulOneClass (β a)] [IsOneApply F] [IsMulAp
     MulOneClass F :=
   DFunLike.coe_injective.mulOneClass (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul
 
-variable [Pow F ℕ]
+variable [Pow F ℕ+] [Pow F ℕ]
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x`, `1 x = 1`, and `(f ^ n) x = f x ^ n`
 is a monoid if `β` is a monoid. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x`, `0 x = 0`, and
 `(n • f) x = n • f x` is an additive monoid if `β` is an additive monoid. -/]
-protected abbrev monoid [∀ a, Monoid (β a)] [IsOneApply F] [IsMulApply F] [IsPowApply ℕ F] :
-    Monoid F :=
+protected abbrev monoid [∀ a, Monoid (β a)] [IsOneApply F] [IsMulApply F] [IsPowApply ℕ+ F]
+    [IsPowApply ℕ F] : Monoid F :=
   DFunLike.coe_injective.monoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_pow
+    coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x`, `1 x = 1`, and `(f ^ n) x = f x ^ n`
 is a left cancel monoid if `β` is a left cancel monoid. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x`, `0 x = 0`, and
 `(n • f) x = n • f x` is a left cancel additive monoid if `β` is a left cancel additive monoid. -/]
 protected abbrev leftCancelMonoid [∀ a, LeftCancelMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsPowApply ℕ F] : LeftCancelMonoid F :=
+    [IsPowApply ℕ+ F] [IsPowApply ℕ F] : LeftCancelMonoid F :=
   DFunLike.coe_injective.leftCancelMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul
-    coe_pow
+    coe_pow coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x`, `1 x = 1`, and `(f ^ n) x = f x ^ n`
 is a right cancel monoid if `β` is a right cancel monoid. -/
@@ -214,25 +217,27 @@ is a right cancel monoid if `β` is a right cancel monoid. -/
 `(n • f) x = n • f x` is a right cancel additive monoid if `β` is a right cancel
 additive monoid. -/]
 protected abbrev rightCancelMonoid [∀ a, RightCancelMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsPowApply ℕ F] : RightCancelMonoid F :=
+    [IsPowApply ℕ+ F] [IsPowApply ℕ F] : RightCancelMonoid F :=
   DFunLike.coe_injective.rightCancelMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul
-    coe_pow
+    coe_pow coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x`, `1 x = 1`, and `(f ^ n) x = f x ^ n`
 is a cancel monoid if `β` is a cancel monoid. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x`, `0 x = 0`, and
 `(n • f) x = n • f x` is a cancel additive monoid if `β` is a cancel additive monoid. -/]
 protected abbrev cancelMonoid [∀ a, CancelMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsPowApply ℕ F] : CancelMonoid F :=
+    [IsPowApply ℕ+ F] [IsPowApply ℕ F] : CancelMonoid F :=
   DFunLike.coe_injective.cancelMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_pow
+    coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x`, `1 x = 1`, and `(f ^ n) x = f x ^ n`
 is a commutative monoid if `β` is a commutative monoid. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x`, `0 x = 0`, and
 `(n • f) x = n • f x` is a commutative additive monoid if `β` is a commutative additive monoid. -/]
 protected abbrev commMonoid [∀ a, CommMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsPowApply ℕ F] : CommMonoid F :=
+    [IsPowApply ℕ+ F] [IsPowApply ℕ F] : CommMonoid F :=
   DFunLike.coe_injective.commMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_pow
+    coe_pow
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x`, `1 x = 1`, and `(f ^ n) x = f x ^ n`
 is a cancel commutative monoid if `β` is a cancel commutative monoid. -/
@@ -240,9 +245,9 @@ is a cancel commutative monoid if `β` is a cancel commutative monoid. -/
 `(n • f) x = n • f x` is a cancel commutative additive monoid if `β` is a cancel commutative
 additive monoid. -/]
 protected abbrev cancelCommMonoid [∀ a, CancelCommMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsPowApply ℕ F] : CancelCommMonoid F :=
+    [IsPowApply ℕ+ F] [IsPowApply ℕ F] : CancelCommMonoid F :=
   DFunLike.coe_injective.cancelCommMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul
-    coe_pow
+    coe_pow coe_pow
 
 variable [Inv F]
 
@@ -265,53 +270,53 @@ variable [Div F] [Pow F ℤ]
 /-- A `FunLike` type is a `DivInvMonoid` if `β` is a `DivInvMonoid`. -/
 @[to_additive /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
 protected abbrev divInvMonoid [∀ a, DivInvMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
+    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ+ F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivInvMonoid F :=
   DFunLike.coe_injective.divInvMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_inv
-    coe_div coe_pow coe_pow
+    coe_div coe_pow coe_pow coe_pow
 
 /-- A `FunLike` type is a `DivInvOneMonoid` if `β` is a `DivInvOneMonoid`. -/
 @[to_additive
 /-- A `FunLike` type is a `SubNegOneMonoid` if `β` is a `SubNegOneMonoid`. -/]
 protected abbrev divInvOneMonoid [∀ a, DivInvOneMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
+    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ+ F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivInvOneMonoid F :=
   DFunLike.coe_injective.divInvOneMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul
-    coe_inv coe_div coe_pow coe_pow
+    coe_inv coe_div coe_pow coe_pow coe_pow
 
 /-- A `FunLike` type is a division monoid if `β` is a division monoid. -/
 @[to_additive /-- A `FunLike` type is a subtraction monoid if `β` is a subtraction monoid. -/]
 protected abbrev divisionMonoid [∀ a, DivisionMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
+    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ+ F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivisionMonoid F :=
   DFunLike.coe_injective.divisionMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul
-    coe_inv coe_div coe_pow coe_pow
+    coe_inv coe_div coe_pow coe_pow coe_pow
 
 /-- A `FunLike` type is a division commutative monoid if `β` is a division commutative monoid. -/
 @[to_additive subtractionCommMonoid /-- A `FunLike` type is a subtraction commutative monoid if `β`
 is a subtraction commutative monoid. -/]
 protected abbrev divisionCommMonoid [∀ a, DivisionCommMonoid (β a)] [IsOneApply F] [IsMulApply F]
-    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
+    [IsInvApply F] [IsDivApply F] [IsPowApply ℕ+ F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivisionCommMonoid F :=
   DFunLike.coe_injective.divisionCommMonoid (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul
-    coe_inv coe_div coe_pow coe_pow
+    coe_inv coe_div coe_pow coe_pow coe_pow
 
 /-- A `FunLike` type is a group if `β` is a group. -/
 @[to_additive /-- A `FunLike` type is an additive group if `β` is an additive group. -/]
 protected abbrev group [∀ a, Group (β a)] [IsOneApply F] [IsMulApply F] [IsInvApply F]
-    [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
+    [IsDivApply F] [IsPowApply ℕ+ F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     Group F :=
   DFunLike.coe_injective.group (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_inv coe_div
-    coe_pow coe_pow
+    coe_pow coe_pow coe_pow
 
 /-- A `FunLike` type is a commutative group if `β` is a commutative group. -/
 @[to_additive /-- A `FunLike` type is an additive commutative group if `β` is an additive
 commutative group. -/]
 protected abbrev commGroup [∀ a, CommGroup (β a)] [IsOneApply F] [IsMulApply F] [IsInvApply F]
-    [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
+    [IsDivApply F] [IsPowApply ℕ+ F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     CommGroup F :=
   DFunLike.coe_injective.commGroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_inv
-    coe_div coe_pow coe_pow
+    coe_div coe_pow coe_pow coe_pow
 
 end GroupInstances
 

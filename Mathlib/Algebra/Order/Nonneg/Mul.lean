@@ -64,6 +64,24 @@ theorem mk_mul_mk {x y : α} (hx : 0 ≤ x) (hy : 0 ≤ y) :
 
 end Mul
 
+section PPow
+
+variable [SemigroupWithZero α] [Preorder α] [PosMulMono α]
+
+instance ppow : Pow (Nonneg α) ℕ+ where
+  pow x n := ⟨(x : α) ^ n, ppow_nonneg x.val_nonneg n⟩
+
+@[simp, norm_cast]
+protected theorem coe_ppow (a : Nonneg α) (n : ℕ+) : ((a ^ n : Nonneg α) : α) = (a : α) ^ n :=
+  rfl
+
+@[simp]
+theorem mk_ppow {x : α} (hx : 0 ≤ x) (n : ℕ+) :
+    (⟨x, hx⟩ : Nonneg α) ^ n = ⟨x ^ n, ppow_nonneg hx n⟩ :=
+  rfl
+
+end PPow
+
 section Pow
 
 variable [MonoidWithZero α] [Preorder α] [ZeroLEOneClass α] [PosMulMono α]
@@ -103,9 +121,27 @@ theorem mk_mul_mk {x y : α} (hx : 0 < x) (hy : 0 < y) :
 
 end Mul
 
+section PPow
+
+variable [SemigroupWithZero α] [Preorder α] [PosMulStrictMono α]
+
+instance ppow : Pow (Pos α) ℕ+ where
+  pow x n := ⟨(x : α) ^ n, ppow_pos x.val_pos n⟩
+
+@[simp, norm_cast]
+protected theorem val_ppow (a : Pos α) (n : ℕ+) : ((a ^ n : Pos α) : α) = (a : α) ^ n :=
+  rfl
+
+@[simp]
+theorem mk_ppow {x : α} (hx : 0 < x) (n : ℕ+) :
+    (⟨x, hx⟩ : Pos α) ^ n = ⟨x ^ n, ppow_pos hx n⟩ :=
+  rfl
+
+end PPow
+
 instance semigroup [SemigroupWithZero α] [Preorder α] [PosMulStrictMono α] :
     Semigroup (Pos α) :=
-  fast_instance% val_injective.semigroup _ Pos.val_mul
+  fast_instance% val_injective.semigroup _ Pos.val_mul Pos.val_ppow
 
 instance distrib [NonUnitalNonAssocSemiring α] [Preorder α] [AddLeftStrictMono α]
     [PosMulStrictMono α] : Distrib (Pos α) :=
@@ -142,13 +178,13 @@ theorem mk_pow {x : α} (hx : 0 < x) (n : ℕ) :
 variable [NeZero (1 : α)]
 
 instance monoid : Monoid (Pos α) :=
-  fast_instance% val_injective.monoid _ Pos.val_one Pos.val_mul Pos.val_pow
+  fast_instance% val_injective.monoid _ Pos.val_one Pos.val_mul Pos.val_ppow Pos.val_pow
 
 end Pow
 
 instance commMonoid [CommMonoidWithZero α] [PartialOrder α] [PosMulStrictMono α]
     [ZeroLEOneClass α] [NeZero (1 : α)] : CommMonoid (Pos α) :=
-  fast_instance% val_injective.commMonoid _ Pos.val_one Pos.val_mul Pos.val_pow
+  fast_instance% val_injective.commMonoid _ Pos.val_one Pos.val_mul Pos.val_ppow Pos.val_pow
 
 end Pos
 

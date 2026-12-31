@@ -429,13 +429,6 @@ theorem coe_npowRec (f : X →ᵇ R) : ∀ n, ⇑(npowRec n f) = (⇑f) ^ n
   | 0 => by rw [npowRec, pow_zero, FunLike.coe_one]
   | n + 1 => by rw [npowRec, pow_succ, FunLike.coe_mul, coe_npowRec f n]
 
-instance hasNatPow : Pow (X →ᵇ R) ℕ where
-  pow f n :=
-    { toContinuousMap := f.toContinuousMap ^ n
-      map_bounded' := by simpa [coe_npowRec] using (npowRec n f).map_bounded' }
-
-instance : IsPowApply ℕ (X →ᵇ R) where
-
 instance : NatCast (X →ᵇ R) :=
   ⟨fun n => BoundedContinuousFunction.const _ n⟩
 

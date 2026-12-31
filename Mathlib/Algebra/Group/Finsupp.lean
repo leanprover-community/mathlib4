@@ -335,6 +335,10 @@ end AddZeroClass
 section AddMonoid
 variable [AddMonoid M]
 
+instance instPNatSMul : SMul ℕ+ (ι →₀ M) where smul n v := v.mapRange (n • ·) (psmul_zero _)
+
+instance : IsSMulApply ℕ+ (ι →₀ M) where
+
 /-- Note the general `SMul` instance for `Finsupp` doesn't apply as `ℕ` is not distributive
 unless `F i`'s addition is commutative. -/
 instance instNatSMul : SMul ℕ (ι →₀ M) where smul n v := v.mapRange (n • ·) (nsmul_zero _)

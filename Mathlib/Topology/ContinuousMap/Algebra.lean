@@ -113,6 +113,13 @@ instance [IntCast β] : IsIntCastApply C(X, β) where
 /-! ## `nsmul` and `pow` -/
 
 @[to_additive]
+instance instPPow [Semigroup β] [ContinuousMul β] : Pow C(X, β) ℕ+ :=
+  ⟨fun f n => ⟨(⇑f) ^ n, f.continuous.ppow n⟩⟩
+
+@[to_additive]
+instance [Semigroup β] [ContinuousMul β] : IsPowApply ℕ+ C(X, β) where
+
+@[to_additive]
 instance instPow [Monoid β] [ContinuousMul β] : Pow C(X, β) ℕ :=
   ⟨fun f n => ⟨(⇑f) ^ n, f.continuous.pow n⟩⟩
 

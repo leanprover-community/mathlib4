@@ -317,6 +317,11 @@ instance {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R] :
 protected lemma coe_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
     (m : M) (f : C(X, R)₀) : ⇑(m • f) = m • f := rfl
 
+instance instPPow [SemigroupWithZero R] [ContinuousMul R] : Pow C(X, R)₀ ℕ+ where
+  pow f n := ⟨f.toContinuousMap ^ n, by simp⟩
+
+instance [SemigroupWithZero R] [ContinuousMul R] : IsPowApply ℕ+ C(X, R)₀ where
+
 @[simp]
 lemma ofZeroHom_zero [DiscreteTopology X] [Zero R] : ofZeroHom (0 : ZeroHom X R) = 0 :=
   rfl

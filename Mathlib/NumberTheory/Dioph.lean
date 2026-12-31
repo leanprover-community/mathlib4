@@ -157,6 +157,14 @@ instance : Pow (Poly α) ℕ where
 
 instance : IsPowApply ℕ (Poly α) where
 
+instance : Pow (Poly α) ℕ+ where
+  pow f n := ⟨f ^ n, by
+    induction n with
+    | one => rw [ppow_one]; exact f.property
+    | succ n h => rw [ppow_succ]; exact h.mul f.property⟩
+
+instance : IsPowApply ℕ+ (Poly α) where
+
 instance : IntCast (Poly α) where
   intCast n := ⟨fun _ ↦ n, .const n⟩
 
