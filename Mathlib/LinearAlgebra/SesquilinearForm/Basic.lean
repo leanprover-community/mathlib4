@@ -336,6 +336,12 @@ theorem isAdjointPair_iff_comp_eq_compl₂
     IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g :=
   ⟨fun h ↦ ext fun x ↦ ext (h x), fun h x y ↦ congr($h x y)⟩
 
+attribute [local instance] SMulCommClass.symm in
+@[simp]
+theorem isAdjointPair_flip_iff {f : M → M'} {g : N' → N} :
+    IsAdjointPair B'.flip B.flip g f ↔ IsAdjointPair B B' f g :=
+  ⟨fun h x y ↦ (h y x).symm, fun h y x ↦ (h x y).symm⟩
+
 theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by
   simp only [Pi.zero_apply, map_zero, LinearMap.zero_apply]
 
