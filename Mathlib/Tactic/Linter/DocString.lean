@@ -188,8 +188,9 @@ def docStringLinter : Linter where run := withSetOptionIn fun stx ↦ do
     unless docStx.getKind == ``Parser.Command.docComment do continue
     -- We read the text between `/--` and `-/` from the source file instead of from the syntax tree:
     -- a Verso docstring is stored there as a parsed document rather than as a string.
-    let some startPos := docStx[0].getTailPos? | continue
-    let some stopPos := docStx[1][1].getPos? | continue
+    let .node _ _ #[opener, .node _ _ #[_, closer]] := docStx | continue
+    let some startPos := opener.getTailPos? | continue
+    let some stopPos := closer.getPos? | continue
     let docString : Substring.Raw := ⟨fm.source, startPos, stopPos⟩
     let docTrim := docString.trim
     if docTrim.isEmpty then
