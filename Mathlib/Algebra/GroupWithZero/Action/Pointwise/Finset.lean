@@ -16,8 +16,6 @@ import Mathlib.Algebra.GroupWithZero.Pointwise.Finset
 This file proves properties of pointwise operations of finsets in a group with zero.
 -/
 
-open scoped Finset
-
 @[expose] public section
 
 assert_not_exists Ring
@@ -73,7 +71,7 @@ lemma zero_mem_smul_finset (h : (0 : β) ∈ t) : (0 : β) ∈ a • t :=
 end SMulZeroClass
 
 section SMulWithZero
-variable [Zero α] [Zero β] [SMulWithZero α β] {s : Finset α} {t : Finset β}
+variable [Zero α] [Zero β] [SMulWithZero α β] {t : Finset β}
 
 /-!
 Note that we have neither `SMulWithZero α (Finset β)` nor `SMulWithZero (Finset α) (Finset β)`
@@ -162,7 +160,7 @@ lemma card_dvd_card_smul_right₀ {s : Finset α} (hs : ∀ a ∈ s, a ≠ 0) :
 
 end MulAction
 
-variable [DecidableEq α] {s : Finset α}
+variable [DecidableEq α]
 
 open scoped RightActions
 
@@ -185,7 +183,7 @@ variable [Monoid α] [AddGroup β] [DistribMulAction α β]
 
 @[simp]
 lemma smul_finset_neg (a : α) (t : Finset β) : a • -t = -(a • t) := by
-  simp only [← image_smul, ← image_neg_eq_neg, Function.comp_def, image_image, smul_neg]
+  simp [← image_smul, ← image_neg_eq_neg, Function.comp_def, image_image]
 
 @[simp]
 protected lemma smul_neg (s : Finset α) (t : Finset β) : s • -t = -(s • t) := by

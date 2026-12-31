@@ -138,7 +138,7 @@ end MapDomain
 
 section OrderedAddCommMonoid
 variable [AddCommMonoid α] [Preorder α] [IsOrderedAddMonoid α]
-  {i : ι} {f : ι → κ} {g g₁ g₂ : ι →₀ α}
+  {f : ι → κ} {g : ι →₀ α}
 
 instance isOrderedAddMonoid : IsOrderedAddMonoid (ι →₀ α) :=
   { add_le_add_left := fun _a _b h c s => add_le_add_left (h s) (c s) }
@@ -223,7 +223,6 @@ instance [IsBotZeroClass α] : IsBotZeroClass (ι →₀ α) where
 
 variable [CanonicallyOrderedAdd α]
 
-@[simp]
 theorem add_eq_zero_iff (f g : ι →₀ α) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
   simp [DFunLike.ext_iff, forall_and]
 
@@ -351,7 +350,7 @@ lemma sub_add_single_one_cancel {u : ι →₀ ℕ} {i : ι} (h : u i ≠ 0) :
 
 theorem isLowerSet_range_embDomain (f : α ↪ β) :
     IsLowerSet ((Set.range (embDomain f)) : Set (β →₀ ℕ)) := by
-  rintro _ y h ⟨z, rfl⟩
+  rintro - y h ⟨z, rfl⟩
   obtain ⟨w, hw⟩ := exists_add_of_le h
   rw [mem_range_embDomain_iff]
   trans ↑(y + w).support

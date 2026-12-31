@@ -29,7 +29,7 @@ are obtained as `leftKanExtension L F` and `rightKanExtension L F`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/Kan+extension
+* {url}`https://ncatlab.org/nlab/show/Kan+extension`
 -/
 
 @[expose] public section
@@ -666,7 +666,7 @@ attribute [nolint simpNF] _root_.CategoryTheory.Functor.LeftExtension.precomp₂
 
 variable
     {L : C ⥤ D} {L' : D ⥤ D'}
-    {F₀ : C ⥤ H} {F₁ : D ⥤ H} {F₂ : D' ⥤ H}
+    {F₀ : C ⥤ H} {F₁ : D ⥤ H}
     (α : F₀ ⟶ L ⋙ F₁)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -792,7 +792,7 @@ section postcompose₂
 variable (F' : D ⥤ H) {L : C ⥤ D} {F : C ⥤ H}
 
 -- Note: the forward direction of this lemma becomes an instance if we import
--- the file `Mathlib/CategoryTheory/Functor/KanExtension/PreservesAdjunction.lean`
+-- the file `Mathlib/CategoryTheory/Functor/KanExtension/AdjunctionPreserves.lean`
 set_option backward.isDefEq.respectTransparency false in
 lemma isLeftKanExtension_postcompose₂_iff
     (α : F ⟶ L ⋙ F') (G : H ⥤ H') [G.IsEquivalence] :
@@ -804,7 +804,7 @@ lemma isLeftKanExtension_postcompose₂_iff
   exact StructuredArrow.isoMk (Iso.refl _)
 
 -- Note: the forward direction of this lemma becomes an instance if we import
--- the file `Mathlib/CategoryTheory/Functor/KanExtension/PreservesAdjunction.lean`
+-- the file `Mathlib/CategoryTheory/Functor/KanExtension/AdjunctionPreserves.lean`
 set_option backward.isDefEq.respectTransparency false in
 lemma isRightKanExtension_postcompose₂_iff
     (β : L ⋙ F' ⟶ F) (G : H ⥤ H') [G.IsEquivalence] :

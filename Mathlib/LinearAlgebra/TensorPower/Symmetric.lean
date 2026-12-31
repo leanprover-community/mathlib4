@@ -37,10 +37,11 @@ suppress_compilation
 
 universe u v w
 
-open TensorProduct Equiv
+open Equiv
+open scoped TensorProduct
 
 variable (R : Type u) (ι : Type w) [CommSemiring R] (M : Type v)
-  [AddCommMonoid M] [Module R M] (s : ι → M)
+  [AddCommMonoid M] [Module R M]
 
 /-- The relation on the `ι`-indexed tensor power of `M` where two tensors are equal
 if they are related by a permutation of `ι`. -/

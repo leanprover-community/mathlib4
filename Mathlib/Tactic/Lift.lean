@@ -72,7 +72,7 @@ instance Subtype.canLift {α : Sort*} (p : α → Prop) :
 
 namespace Mathlib.Tactic
 
-open Lean Parser Elab Tactic Meta
+open Lean Elab Tactic Meta
 
 /--
 `lift e to t with x` lifts the expression `e` to the type `t` by introducing a new variable `x : t`

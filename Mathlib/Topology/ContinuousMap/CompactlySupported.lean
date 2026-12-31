@@ -419,7 +419,7 @@ instance : Star C_c(α, β) where
         rw [HasCompactSupport, tsupport]
         have support_star : (Function.support fun (x : α) => star (f x)) = Function.support f := by
           ext x
-          simp only [Function.mem_support, ne_eq, star_eq_zero]
+          simp
         rw [support_star]
         exact f.hasCompactSupport' }
 
@@ -647,7 +647,7 @@ namespace CompactlySupportedContinuousMapClass
 
 section Basic
 
-variable [Zero β] [TopologicalSpace β] [FunLike F α β] [CompactlySupportedContinuousMapClass F α β]
+variable [Zero β] [TopologicalSpace β]
 
 /-- A continuous function on a compact space has automatically compact support. This is not an
 instance to avoid type class loops. -/
@@ -685,7 +685,7 @@ end CompactlySupportedContinuousMapClass
 
 section NonnegativePart
 
-open NNReal
+open scoped NNReal
 
 namespace CompactlySupportedContinuousMap
 

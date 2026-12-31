@@ -34,7 +34,7 @@ universe u v w z
 open Function
 
 -- Unless required to be `Type*`, all variables in this file are `Sort*`
-variable {α α₁ α₂ β β₁ β₂ γ : Sort*}
+variable {α β γ : Sort*}
 
 namespace Equiv
 
@@ -184,8 +184,6 @@ end
 
 section prodCongr
 
-variable (e : α₁ → β₁ ≃ β₂)
-
 -- See also `Equiv.ofPreimageEquiv`.
 /-- A family of equivalences between fibers gives an equivalence between domains. -/
 @[simps!]
@@ -201,8 +199,6 @@ end prodCongr
 
 section
 
-open Sum
-
 /-- An equivalence that separates out the 0th fiber of `(Σ (n : ℕ), f n)`. -/
 def sigmaNatSucc (f : ℕ → Type u) : (Σ n, f n) ≃ f 0 ⊕ Σ n, f (n + 1) :=
   ⟨fun x =>
@@ -216,7 +212,7 @@ end
 
 section
 
-open Sum Nat
+open Sum
 
 /-- The set of natural numbers is equivalent to `ℕ ⊕ PUnit`. -/
 def natEquivNatSumPUnit : ℕ ≃ ℕ ⊕ PUnit where
@@ -254,8 +250,6 @@ protected theorem isEmpty (e : α ≃ β) [IsEmpty β] : IsEmpty α :=
   e.isEmpty_congr.mpr ‹_›
 
 section
-
-open Subtype
 
 /-- If `α` is equivalent to `β` and the predicates `p : α → Prop` and `q : β → Prop` are equivalent
 at corresponding points, then `{a // p a}` is equivalent to `{b // q b}`.

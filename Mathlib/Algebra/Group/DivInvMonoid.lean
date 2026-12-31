@@ -22,8 +22,6 @@ or negation, up to `DivisionCommMonoid` and `SubtractionCommMonoid`. Group struc
 
 assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
 
-open Function
-
 variable {G : Type*}
 
 /-- The fundamental power operation in a group. `zpowRec n a = a*a*...*a` n times, for integer `n`.

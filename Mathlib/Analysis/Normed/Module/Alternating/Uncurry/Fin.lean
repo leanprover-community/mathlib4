@@ -32,10 +32,10 @@ not only a field of characteristic zero.
 
 ## Main results
 
-- `ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft`:
+* `ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft`:
   the round-trip formula for currying/uncurrying, see above.
 
-- `ContinuousAlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric`:
+* `ContinuousAlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric`:
   If `f` is a symmetric bilinear map taking values in the space of continuous alternating maps,
   then the twice uncurried `f` is zero.
 
@@ -45,7 +45,7 @@ to prove that the second exterior derivative of a differential form is zero.
 
 @[expose] public section
 
-open Fin Function
+open Fin
 
 namespace ContinuousAlternatingMap
 

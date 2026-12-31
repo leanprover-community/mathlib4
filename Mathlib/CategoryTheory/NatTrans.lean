@@ -83,8 +83,6 @@ theorem id_app' (F : C ⥤ D) (X : C) : (NatTrans.id F).app X = 𝟙 (F.obj X) :
 
 instance (F : C ⥤ D) : Inhabited (NatTrans F F) := ⟨NatTrans.id F⟩
 
-open CategoryTheory.Functor
-
 section
 
 variable {F G H : C ⥤ D}

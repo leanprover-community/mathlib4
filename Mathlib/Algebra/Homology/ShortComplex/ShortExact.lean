@@ -18,7 +18,7 @@ A short complex `S : ShortComplex C` is short exact (`S.ShortExact`) when it is 
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject
+open Category Limits
 
 variable {C D : Type*} [Category* C] [Category* D]
 

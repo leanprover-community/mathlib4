@@ -5,6 +5,7 @@ Authors: Kim Morrison, Justus Springer
 -/
 module
 
+public import Mathlib.CategoryTheory.Limits.Shapes.Preorder.Basic
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 
@@ -38,7 +39,7 @@ a category, a morphism of sheaves is an isomorphism if and only if all of its st
 isomorphisms.
 
 See also the definition of "algebraic structures" in the stacks project:
-https://stacks.math.columbia.edu/tag/007L
+{url}`https://stacks.math.columbia.edu/tag/007L`
 
 TODO(@joelriou): refactor the definitions in this file so as to make them
 particular cases of general constructions for points of sites from
@@ -54,8 +55,6 @@ noncomputable section
 universe v u v' u'
 
 open CategoryTheory
-
-open TopCat
 
 open CategoryTheory.Limits CategoryTheory.Functor
 
@@ -469,7 +468,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma exists_mem_germ_eq_of_isBasis (F : X.Presheaf C) (x : X) (t : ToType (F.stalk x)) :
     ∃ (U : Opens X) (m : x ∈ U) (_ : U ∈ B) (s : ToType (F.obj (op U))), F.germ _ x m s = t := by
   obtain ⟨U, hxU, s, rfl⟩ := F.exists_germ_eq t
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ := hB.exists_subset_of_mem_open hxU U.is_open'
+  obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ := hB.exists_subset_of_mem_open hxU U.is_open'
   exact ⟨V, hxV, hV, F.map (homOfLE hVU).op s, by rw [← ConcreteCategory.comp_apply, F.germ_res']⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -479,7 +478,7 @@ lemma germ_eq_of_isBasis (F : X.Presheaf C) {U V : Opens X} (x : X) (mU : x ∈ 
     ∃ (W : Opens X) (_ : x ∈ W) (_ : W ∈ B) (hWU : W ≤ U) (hWV : W ≤ V),
       F.map (homOfLE hWU).op s = F.map (homOfLE hWV).op t := by
   obtain ⟨W, hxW, hWU, hWV, e⟩ := F.germ_eq x mU mV _ _ h
-  obtain ⟨_, ⟨W', hW', rfl⟩, hxW', hW'W⟩ := hB.exists_subset_of_mem_open hxW W.is_open'
+  obtain ⟨-, ⟨W', hW', rfl⟩, hxW', hW'W⟩ := hB.exists_subset_of_mem_open hxW W.is_open'
   refine ⟨W', hxW', hW', hW'W.trans hWU.le, hW'W.trans hWV.le, ?_⟩
   simpa only [← ConcreteCategory.comp_apply, ← F.map_comp] using!
     congr(ConcreteCategory.hom (F.map (homOfLE hW'W).op) $e)
@@ -675,5 +674,29 @@ theorem isIso_iff_stalkFunctor_map_iso {F G : Sheaf C X} (f : F ⟶ G) :
    fun _ => isIso_of_stalkFunctor_map_iso f⟩
 
 end Concrete
+
+/-- Taking stalks on an indiscrete topological space is isomorphic to taking global sections. -/
+def stalkFunctorIsoOfIndiscreteTopology (X : TopCat) [IndiscreteTopology X] (x : X) :
+    TopCat.Presheaf.stalkFunctor C x ≅ (evaluation _ _).obj (.op ⊤) :=
+  letI F := (orderDualEquivalence _).functor ⋙
+    (OrderIso.ofUnique (OpenNhds x) PUnit.{1}).equivalence.op.inverse
+  Functor.isoWhiskerLeft _
+    (colimIsoEvaluation (X := F.obj ⊤) _ <| IsTerminal.isTerminalObj _ _ isTerminalTop) ≪≫
+    whiskeringLeftCompEvaluation _ _
+
+variable {C} in
+/-- The stalk of a presheaf `F` on an indiscrete topological space is isomorphic to the global
+sections of `F`. -/
+abbrev stalkIsoOfIndiscreteTopology [IndiscreteTopology X] (F : TopCat.Presheaf C X) (x : X) :
+    F.stalk x ≅ F.obj (.op ⊤) :=
+  (TopCat.Presheaf.stalkFunctorIsoOfIndiscreteTopology _ _ _).app F
+
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
+@[reassoc (attr := simp)]
+lemma germ_stalkIsoOfIndiscreteTopology_hom [IndiscreteTopology X] (F : TopCat.Presheaf C X)
+    (x : X) :
+    dsimp% F.germ ⊤ _ (by simp) ≫ (F.stalkIsoOfIndiscreteTopology x).hom = 𝟙 _ := by
+  simp [stalkFunctorIsoOfIndiscreteTopology, TopCat.Presheaf.germ]
 
 end TopCat.Presheaf

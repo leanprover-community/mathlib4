@@ -44,7 +44,7 @@ public meta section
 
 namespace Mathlib.Tactic.DeprecateTo
 
-open Lean Elab Term Command
+open Lean Elab Command
 
 /-- Produce the syntax for the command `@[deprecated (since := "YYYY-MM-DD")] alias n := id`. -/
 def mkDeprecationStx (id : TSyntax `ident) (n : Name) (date : Option String := none) :

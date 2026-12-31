@@ -33,7 +33,7 @@ universe u v w
 
 noncomputable section
 
-open CategoryTheory Functor CartesianMonoidalCategory Limits AlgebraicGeometry
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme
 
@@ -724,7 +724,8 @@ section Spec
 
 variable (R S T : Type u) [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
 
-open TensorProduct Algebra.TensorProduct CommRingCat RingHomClass
+open Algebra.TensorProduct CommRingCat
+open scoped TensorProduct
 
 /-- The isomorphism between the fibred product of two schemes `Spec S` and `Spec T`
 over a scheme `Spec R` and the `Spec` of the tensor product `S ⊗[R] T`. -/
@@ -810,7 +811,7 @@ lemma isPullback_SpecMap_pushout {A B C : CommRingCat} (f : A ⟶ B) (g : A ⟶ 
 
 lemma diagonal_SpecMap :
     pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom) ≫
+      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S)) ≫
         (pullbackSpecIso R S S).inv := by
   ext1 <;> simp only [pullback.diagonal_fst, pullback.diagonal_snd, ← Spec.map_comp, ← Spec.map_id,
     Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]

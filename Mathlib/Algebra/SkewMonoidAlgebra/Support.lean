@@ -20,7 +20,7 @@ open scoped Pointwise
 
 namespace SkewMonoidAlgebra
 
-open Finset Finsupp
+open Finset
 
 variable {k G : Type*}
 

@@ -16,8 +16,8 @@ public import Mathlib.Order.Hom.Basic
 Terms of type `Finset α` are one way of talking about finite subsets of `α` in Mathlib.
 Below, `Finset α` is defined as a structure with 2 fields:
 
-  1. `val` is a `Multiset α` of elements;
-  2. `nodup` is a proof that `val` has no duplicates.
+1. `val` is a `Multiset α` of elements;
+2. `nodup` is a proof that `val` has no duplicates.
 
 Finsets in Lean are constructive in that they have an underlying `List` that enumerates their
 elements. In particular, any function that uses the data of the underlying list cannot depend on its
@@ -26,8 +26,8 @@ worry about it explicitly.
 
 Finsets give a basic foundation for defining finite sums and products over types:
 
-  1. `∑ i ∈ (s : Finset α), f i`;
-  2. `∏ i ∈ (s : Finset α), f i`.
+1. `∑ i ∈ (s : Finset α), f i`;
+2. `∏ i ∈ (s : Finset α), f i`.
 
 Lean refers to these operations as big operators.
 More information can be found in `Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean`.
@@ -62,7 +62,7 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset DirectedSystem CompleteLattice Monoid
 
-open Multiset Subtype Function
+open Multiset Function
 
 universe u
 
@@ -333,7 +333,7 @@ end Finset
 
 namespace List
 
-variable [DecidableEq α] {f : α → β} {s : Finset α} {t : Set β} {t' : Finset β}
+variable {f : α → β} {s : Finset α} {t : Set β} {t' : Finset β}
 
 instance [DecidablePred (· ∈ t)] : Decidable (Set.MapsTo f s t) :=
   inferInstanceAs (Decidable (∀ x ∈ s, f x ∈ t))

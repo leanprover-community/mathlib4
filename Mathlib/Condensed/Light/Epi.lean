@@ -25,7 +25,7 @@ public section
 
 universe v u w u' v'
 
-open CategoryTheory Sheaf Limits GrothendieckTopology
+open CategoryTheory Sheaf Limits
 
 namespace LightCondensed
 
@@ -123,13 +123,10 @@ open CategoryTheory.Limits.SequentialProduct
 
 namespace LightCondensed
 
-variable (n : ℕ)
-
 attribute [local instance] functorMap_epi Abelian.hasFiniteBiproducts
 
 variable {R : Type u} [Ring R] {M N : ℕ → LightCondMod.{u} R} (f : ∀ n, M n ⟶ N n) [∀ n, Epi (f n)]
 
-set_option backward.defeqAttrib.useBackward true in
 instance : Epi (Limits.Pi.map f) :=
   epi_π_app_zero_of_epi R (isLimit f) (fun n ↦ by
     simp only [Nat.succ_eq_add_one, Functor.ofOpSequence_obj, Functor.ofOpSequence_map_homOfLE_succ]

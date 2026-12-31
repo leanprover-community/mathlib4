@@ -30,7 +30,7 @@ with minor modifications.
 
 @[expose] public section
 
-open NNReal
+open scoped NNReal
 
 namespace Imo1986Q5
 
@@ -41,7 +41,7 @@ structure IsGood (f : ℝ≥0 → ℝ≥0) : Prop where
 
 namespace IsGood
 
-variable {f : ℝ≥0 → ℝ≥0} (hf : IsGood f) {x y : ℝ≥0}
+variable {f : ℝ≥0 → ℝ≥0} (hf : IsGood f) {x : ℝ≥0}
 include hf
 
 theorem map_add (x y : ℝ≥0) : f (x + y) = f (x * f y) * f y :=

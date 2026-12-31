@@ -96,9 +96,9 @@ and move it back to the root namespace.
 
 namespace NormedSpace
 
-open Filter RCLike ContinuousMultilinearMap NormedField Asymptotics FormalMultilinearSeries
+open Filter FormalMultilinearSeries
 
-open scoped Nat Topology ENNReal Ring
+open scoped Nat ENNReal Ring
 
 section TopologicalAlgebra
 
@@ -123,7 +123,7 @@ If `𝔸` can't be equipped with a `ℚ`-algebra structure, we use the junk valu
 this approach is taken, see the module documentation for
 `Mathlib/Analysis/Normed/Algebra/Exponential.lean`.
 
-Note that when `𝔸 = Matrix n n 𝕂`, this is the **Matrix Exponential**; see
+Note that when `𝔸 = Matrix n n 𝕂`, this is the *Matrix Exponential*; see
 `Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean` for lemmas
 specific to that case. -/
 @[no_expose] noncomputable def exp (x : 𝔸) : 𝔸 :=
@@ -219,8 +219,6 @@ theorem exp_mem
   have := SMulMemClass.ofIsScalarTower S ℚ R 𝔸
   rw [exp_eq_tsum ℚ]
   exact tsum_mem h_closed fun i => SMulMemClass.smul_mem _ <| pow_mem h _
-
-variable (𝕂)
 
 @[aesop safe apply]
 theorem _root_.IsSelfAdjoint.exp [T2Space 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] {x : 𝔸}
@@ -658,7 +656,7 @@ end DivisionAlgebra
 
 section CommAlgebra
 
-variable {𝕂 𝔸 : Type*} [NormedCommRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸]
+variable {𝔸 : Type*} [NormedCommRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸]
 
 /-- In a commutative Banach-algebra `𝔸` over `𝕂 = ℝ` or `𝕂 = ℂ`,
 `NormedSpace.exp (x+y) = (NormedSpace.exp x) * (NormedSpace.exp y)`. -/

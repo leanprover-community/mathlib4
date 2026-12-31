@@ -27,7 +27,7 @@ is the same as being a splitting field (`Normal.of_isSplittingField` and
 
 noncomputable section
 
-open Polynomial IsScalarTower
+open Polynomial
 
 variable (F K : Type*) [Field F] [Field K] [Algebra F K]
 
@@ -51,7 +51,7 @@ theorem Normal.exists_isSplittingField [h : Normal F K] [FiniteDimensional F K] 
 
 section NormalTower
 
-variable (E : Type*) [Field E] [Algebra F E] [Algebra K E] [IsScalarTower F K E]
+variable (E : Type*) [Field E] [Algebra F E]
 
 variable {E F}
 
@@ -75,7 +75,7 @@ theorem Normal.of_isSplittingField (p : F[X]) [hFEp : IsSplittingField F E p] : 
     rw [← j.comp_algebraMap, ← Polynomial.map_map] at hL2
     refine ⟨hx, Splits.of_splits_map j.toRingHom hL2 fun a ha ↦ ?_⟩
     rw [Polynomial.map_map, j.comp_algebraMap] at ha
-    let : Algebra F⟮x⟯ L := ((algHomAdjoinIntegralEquiv F hx).symm ⟨a, ha⟩).toRingHom.toAlgebra
+    let : Algebra F⟮x⟯ L := ((algHomAdjoinIntegralEquiv F hx).symm ⟨a, ha⟩).toAlgebra
     let j' : E →ₐ[F⟮x⟯] L := IsSplittingField.lift E (p.map (algebraMap F F⟮x⟯)) ?_
     · change a ∈ j.range
       rw [← IsSplittingField.adjoin_rootSet_eq_range E p j,
@@ -159,14 +159,10 @@ instance normal_inf
 end IntermediateField
 
 variable {F} {K}
-variable {K₁ K₂ K₃ : Type*} [Field K₁] [Field K₂] [Field K₃] [Algebra F K₁]
-  [Algebra F K₂] [Algebra F K₃] (ϕ : K₁ →ₐ[F] K₂) (χ : K₁ ≃ₐ[F] K₂) (ψ : K₂ →ₐ[F] K₃)
-  (ω : K₂ ≃ₐ[F] K₃)
+variable {K₁ K₂ : Type*} [Field K₁] [Field K₂] [Algebra F K₁]
+  [Algebra F K₂] (ϕ : K₁ →ₐ[F] K₂) (χ : K₁ ≃ₐ[F] K₂)
 
 section Restrict
-
-variable (E : Type*) [Field E] [Algebra F E] [Algebra E K₁] [Algebra E K₂] [Algebra E K₃]
-  [IsScalarTower F E K₁] [IsScalarTower F E K₂] [IsScalarTower F E K₃]
 
 theorem AlgHom.fieldRange_of_normal {E : IntermediateField F K} [Normal F E]
     (f : E →ₐ[F] K) : f.fieldRange = E := by
@@ -187,10 +183,10 @@ variable (E : Type*) [Field E] [Algebra F E] [Algebra K₁ E] [Algebra K₂ E] [
 @[stacks 0BME "Part 2"]
 noncomputable def AlgHom.liftNormal [h : Normal F E] : E →ₐ[F] E :=
   @AlgHom.restrictScalars F K₁ E E _ _ _ _ _ _
-      ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toRingHom.toAlgebra _ _ _ _ <|
+      ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toAlgebra _ _ _ _ <|
     Nonempty.some <|
       @IntermediateField.nonempty_algHom_of_adjoin_splits _ _ _ _ _ _ _
-        ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toRingHom.toAlgebra _
+        ((IsScalarTower.toAlgHom F K₂ E).comp ϕ).toAlgebra _
         (fun x _ ↦ ⟨(h.out x).1.tower_top,
           @IsIntegral.minpoly_splits_tower_top F K₁ E E _ _ _ _ _ _ _ _ x
             (RingHom.toAlgebra _) _ _ (h.out x).1 (h.out x).2⟩)

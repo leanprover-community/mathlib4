@@ -17,12 +17,12 @@ In this file we prove that a completely pseudometrizable topological space is a 
 
 public section
 
-open Filter Metric Set TopologicalSpace
-open scoped Uniformity ENNReal
+open Metric Set TopologicalSpace
+open scoped ENNReal
 
 variable {X : Type*} [TopologicalSpace X] [IsCompletelyPseudoMetrizableSpace X]
 
-/-- **First Baire theorem**: a completely pseudometrizable topological space has Baire property. -/
+/-- *First Baire theorem*: a completely pseudometrizable topological space has Baire property. -/
 @[wikidata Q1052678]
 instance (priority := 100) BaireSpace.of_completelyPseudoMetrizable : BaireSpace X := by
   let _ := upgradeIsCompletelyPseudoMetrizable X
