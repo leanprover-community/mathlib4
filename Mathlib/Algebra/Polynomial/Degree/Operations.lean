@@ -330,8 +330,9 @@ lemma leadingCoeff_add_eq_of_natDegree_eq {f g : R[X]} (h : f.natDegree = g.natD
   · simp
   exact leadingCoeff_add_of_degree_eq (degree_eq_degree_of_natDegree_eq_natDegree h hf hg) hlc
 
-lemma leadingCoeff_add_mem_submonoid {M : AddSubmonoid R} [Subsingleton (AddUnits M)] {f g : R[X]}
-    (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) : (f + g).leadingCoeff ∈ M := by
+lemma leadingCoeff_add_mem_addSubmonoid [SetLike S R] [AddSubmonoidClass S R] {M : S}
+    [Subsingleton (AddUnits M)] {f g : R[X]} (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) :
+    (f + g).leadingCoeff ∈ M := by
   rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
   rotate_right
   · exact leadingCoeff_add_eq_left_of_natDegree_lt h ▸ hf
@@ -344,14 +345,12 @@ lemma leadingCoeff_add_mem_submonoid {M : AddSubmonoid R} [Subsingleton (AddUnit
   · exact add_mem hf hg
   contrapose hf'
   have : ⟨_, hf⟩ = (0 : M) := isAddUnit_iff_eq_zero.mp
-    (IsAddUnit.of_add_eq_zero ⟨_, hg⟩ (by simp [hf']))
-  simpa using this
+    (IsAddUnit.of_add_eq_zero ⟨_, hg⟩ (Subtype.ext (by simp [hf'])))
+  simpa [← Subtype.coe_inj] using this
 
 lemma leadingCoeff_add_nonneg [PartialOrder R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
-    0 ≤ (f + g).leadingCoeff := by
-  rw [← AddSubmonoid.mem_nonneg] at *
-  exact leadingCoeff_add_mem_submonoid hf hg
+    0 ≤ (f + g).leadingCoeff := leadingCoeff_add_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf hg
 
 lemma le_leadingCoeff_add_of_nonneg [SemilatticeInf R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
