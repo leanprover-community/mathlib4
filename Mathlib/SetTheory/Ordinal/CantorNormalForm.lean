@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.SetTheory.Ordinal.Exponential
 
+import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.AList
 
@@ -148,13 +149,20 @@ theorem cantorNF_one_right (b : Ordinal) : cantorNF b 1 = [(0, 1)] := by
   · exact cantorNF_of_lt one_ne_zero hb
 
 /-- Evaluating the Cantor normal form of an ordinal returns the ordinal. -/
+theorem sum_cantorNF (b o : Ordinal) :
+    ((cantorNF b o).map fun p ↦ b ^ p.1 * p.2).sum = o := by
+  induction o using cantorRec b with
+  | zero => simp
+  | ne_zero o ho IH => rw [cantorNF_of_ne_zero b ho, map_cons, sum_cons, IH, div_add_mod]
+
+@[deprecated sum_cantorNF +typeChanged (since := "2026-12-31")]
 theorem foldr_cantorNF (b o : Ordinal) :
     (cantorNF b o).foldr (fun p r ↦ b ^ p.1 * p.2 + r) 0 = o := by
   induction o using cantorRec b with
   | zero => simp
   | ne_zero o ho IH => rw [cantorNF_of_ne_zero b ho, foldr_cons, IH, div_add_mod]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated sum_cantorNF +typeChanged (since := "2026-11-12")]
 alias CNF.foldr := foldr_cantorNF
 
 /-- Every exponent in the Cantor normal form `CNF b o` is less or equal to `log b o`. -/
@@ -395,7 +403,7 @@ theorem cantorCoeff_opow {b e : Ordinal} (hb : 1 < b) : cantorCoeff b (b ^ e) = 
 base `b` expansion on ordinals.
 -/
 def cantorEval (b : Ordinal) (f : Ordinal →₀ Ordinal) : Ordinal :=
-  (f.support.sort (· ≥ ·)).foldr (fun p r ↦ b ^ p * f p + r) 0
+  ((f.support.sort (· ≥ ·)).map fun p ↦ b ^ p * f p).sum
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.eval := cantorEval
@@ -407,6 +415,15 @@ theorem cantorEval_zero_right (b : Ordinal) : cantorEval b 0 = 0 := by
 @[deprecated (since := "2026-11-12")]
 alias CNF.eval_zero_right := cantorEval_zero_right
 
+theorem opow_mul_le_cantorEval (b e : Ordinal) (f : Ordinal →₀ Ordinal) :
+    b ^ e * f e ≤ cantorEval b f := by
+  by_cases he : f e = 0
+  · simp [he]
+  · apply List.le_sum_of_mem
+    rw [mem_map]
+    use e
+    simpa
+
 private theorem cantorEval_single_add' (b : Ordinal) {e x : Ordinal} {f : Ordinal →₀ Ordinal}
     (h : ∀ e' ∈ f.support, e' < e) :
     cantorEval b (.single e x + f) = b ^ e * x + cantorEval b f := by
@@ -415,12 +432,9 @@ private theorem cantorEval_single_add' (b : Ordinal) {e x : Ordinal} {f : Ordina
     rw [← notMem_support_iff]
     exact fun he ↦ (h e he).false
   rw [cantorEval, support_single_add (by simpa) hx, Finset.sort_cons]
-  · simp only [add_apply, foldr_cons, single_eq_same, hf, add_zero, add_right_inj]
-    apply foldr_ext
-    intro e' he' _
-    congr
-    rw [single_eq_of_ne, zero_add]
-    aesop
+  · simp only [add_apply, map_cons, sum_cons, single_eq_same, hf, add_zero, add_right_inj]
+    refine congrArg _ <| List.map_congr_left ?_
+    aesop (add simp [single_apply])
   · exact fun e' he' ↦ (h e' he').le
 
 @[simp]
@@ -495,10 +509,11 @@ alias CNF.eval_lt := cantorEval_lt
 
 @[simp]
 theorem cantorEval_cantorCoeff (b o : Ordinal) : cantorEval b (cantorCoeff b o) = o := by
-  conv_rhs => rw [← foldr_cantorNF b o]
-  rw [cantorEval, support_cantorCoeff, (sortedGT_cantorNF b o).sort_toFinset, foldr_map]
-  apply foldr_ext
-  intro a ha x
+  conv_rhs => rw [← sum_cantorNF b o]
+  rw [cantorEval, support_cantorCoeff, (sortedGT_cantorNF b o).sort_toFinset, map_map]
+  refine congrArg _ <| List.map_congr_left ?_
+  intro a ha
+  dsimp
   rw [cantorCoeff_of_mem ha]
 
 @[deprecated (since := "2026-11-12")]
