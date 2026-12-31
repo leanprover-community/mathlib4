@@ -100,6 +100,17 @@ lemma closure_pow {n : ℕ} (hs : 1 ∈ s) (hn : n ≠ 0) : closure (s ^ n) = cl
   closure_pow_le.antisymm <| by grw [← subset_pow hs hn]
 
 @[to_additive]
+lemma coe_closure_eq_iUnion_pow (s : Set M) : (closure s : Set M) = ⋃ n : ℕ, s ^ n := by
+  refine subset_antisymm (fun x hx ↦ ?_) (iUnion_subset fun n ↦ pow_subset subset_closure)
+  induction hx using closure_induction with
+  | mem x hx => exact mem_iUnion.2 ⟨1, by simpa using hx⟩
+  | one => exact mem_iUnion.2 ⟨0, by simp⟩
+  | mul x y _ _ hx hy =>
+    obtain ⟨m, hm⟩ := mem_iUnion.1 hx
+    obtain ⟨n, hn⟩ := mem_iUnion.1 hy
+    exact mem_iUnion.2 ⟨m + n, by rw [pow_add]; exact mul_mem_mul hm hn⟩
+
+@[to_additive]
 theorem sup_eq_closure_mul (H K : Submonoid M) : H ⊔ K = closure ((H : Set M) * (K : Set M)) :=
   le_antisymm
     (sup_le (fun h hh => subset_closure ⟨h, hh, 1, K.one_mem, mul_one h⟩) fun k hk =>

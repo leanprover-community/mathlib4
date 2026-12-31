@@ -35,8 +35,6 @@ lemma sqrt_le_add (n : ℕ) : n ≤ sqrt n * sqrt n + sqrt n + sqrt n := by
 
 lemma le_sqrt' : m ≤ sqrt n ↔ m ^ 2 ≤ n := by simpa only [Nat.pow_two] using le_sqrt
 
-lemma sqrt_lt : sqrt m < n ↔ m < n * n := by simp only [← not_le, le_sqrt]
-
 lemma sqrt_lt' : sqrt m < n ↔ m < n ^ 2 := by simp only [← not_le, le_sqrt']
 
 lemma sqrt_le_self (n : ℕ) : sqrt n ≤ n := le_trans (le_mul_self _) (sqrt_le n)
@@ -86,9 +84,6 @@ lemma log2_two : (2 : ℕ).log2 = 1 := by simp [log2_def]
 
 @[simp, grind =] lemma sqrt_one : sqrt 1 = 1 :=
   eq_comm.1 (by simp [eq_sqrt])
-
-lemma sqrt_eq_zero : sqrt n = 0 ↔ n = 0 :=
-  ⟨fun h ↦ have := @sqrt_lt n 1; by grind, by grind⟩
 
 @[simp]
 lemma sqrt_two : sqrt 2 = 1 :=

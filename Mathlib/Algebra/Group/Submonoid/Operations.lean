@@ -623,10 +623,10 @@ theorem prod_le_iff {s : Submonoid M} {t : Submonoid N} {u : Submonoid (M × N)}
   constructor
   · intro h
     constructor
-    · rintro _ ⟨x, hx, rfl⟩
+    · rintro - ⟨x, hx, rfl⟩
       apply h
       exact ⟨hx, Submonoid.one_mem _⟩
-    · rintro _ ⟨x, hx, rfl⟩
+    · rintro - ⟨x, hx, rfl⟩
       apply h
       exact ⟨Submonoid.one_mem _, hx⟩
   · rintro ⟨hH, hK⟩ ⟨x1, x2⟩ ⟨h1, h2⟩
@@ -928,7 +928,7 @@ def submonoidMap (f : M →* N) (M' : Submonoid M) : M' →* M'.map f where
 @[to_additive]
 theorem submonoidMap_surjective (f : M →* N) (M' : Submonoid M) :
     Function.Surjective (f.submonoidMap M') := by
-  rintro ⟨_, x, hx, rfl⟩
+  rintro ⟨-, x, hx, rfl⟩
   exact ⟨⟨x, hx⟩, rfl⟩
 
 @[to_additive (attr := grind inj)]
@@ -963,11 +963,11 @@ theorem mrange_inr' : mrange (inr M N) = comap (fst M N) ⊥ :=
 
 @[to_additive (attr := simp)]
 theorem mrange_fst : mrange (fst M N) = ⊤ :=
-  mrange_eq_top_of_surjective (fst M N) <| @Prod.fst_surjective _ _ ⟨1⟩
+  mrange_eq_top.mpr Prod.fst_surjective
 
 @[to_additive (attr := simp)]
 theorem mrange_snd : mrange (snd M N) = ⊤ :=
-  mrange_eq_top_of_surjective (snd M N) <| @Prod.snd_surjective _ _ ⟨1⟩
+  mrange_eq_top.mpr Prod.snd_surjective
 
 @[to_additive (attr := simp) prod_eq_bot_iff]
 theorem prod_eq_bot_iff {s : Submonoid M} {t : Submonoid N} : s.prod t = ⊥ ↔ s = ⊥ ∧ t = ⊥ := by

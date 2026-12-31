@@ -73,7 +73,7 @@ attribute [simp] StdSimplex.total StdSimplex.nonneg
 grind_pattern StdSimplex.nonneg => self.weights
 grind_pattern StdSimplex.total => self.weights
 
-initialize_simps_projections StdSimplex (as_prefix weights)
+initialize_simps_projections StdSimplex (as_prefix weights, +weights, -support, -toFun)
 
 namespace StdSimplex
 section Semiring
@@ -82,7 +82,7 @@ variable {R : Type u} [PartialOrder R] [Semiring R] {w : StdSimplex R X} {x : X}
 @[simp] lemma weights_nonneg {w : StdSimplex R X} (i : X) : 0 ≤ w.weights i := w.nonneg i
 
 @[simp] lemma weights_ne_zero [Nontrivial R] : ∀ w : StdSimplex R X, w.weights ≠ 0 := by
-  rintro ⟨_, -, total⟩ rfl; simp at total
+  rintro ⟨-, -, total⟩ rfl; simp at total
 
 @[simp] lemma weights_pos [Nontrivial R] (w : StdSimplex R X) : 0 < w.weights :=
   w.nonneg.lt_of_ne w.weights_ne_zero.symm

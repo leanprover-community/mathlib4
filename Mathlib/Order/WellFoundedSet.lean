@@ -338,7 +338,7 @@ theorem partiallyWellOrderedOn_iff_finite_antichains [Std.Symm r] :
     · refine (H _ _ h ?_).elim
       rw [hmn]
       exact refl _
-  rintro _ ⟨m, hm, rfl⟩ _ ⟨n, hn, rfl⟩ hmn
+  rintro - ⟨m, hm, rfl⟩ - ⟨n, hn, rfl⟩ hmn
   obtain h | h := (ne_of_apply_ne _ hmn).lt_or_gt
   · exact H _ _ h
   · exact mt symm (H _ _ h)
@@ -368,7 +368,7 @@ protected theorem PartiallyWellOrderedOn.prod {t : Set β} (hs : PartiallyWellOr
   obtain ⟨m, n, hlt, hle⟩ := ht.exists_lt fun n => (hf _).2
   exact ⟨g₁ m, g₁ n, g₁.strictMono hlt, h₁ _ _ hlt.le, hle⟩
 
-/-- A version of **Dickson's lemma** on finite product of well-quasi-ordered sets. See
+/-- A version of *Dickson's lemma* on finite product of well-quasi-ordered sets. See
 `WellQuasiOrdered.pi` when the type `α i` is well-quasi-ordered. -/
 protected theorem PartiallyWellOrderedOn.pi {α : ι → Type*} [Finite ι] {r : ∀ i, α i → α i → Prop}
     [∀ i, IsPreorder (α i) (r i)] {s : ∀ i, Set (α i)}
@@ -433,7 +433,7 @@ protected theorem IsPWO.isWF (h : s.IsPWO) : s.IsWF := by
 nonrec theorem IsPWO.prod {t : Set β} (hs : s.IsPWO) (ht : t.IsPWO) : IsPWO (s ×ˢ t) :=
   hs.prod ht
 
-/-- A version of **Dickson's lemma** on finite product of well-quasi-ordered sets.
+/-- A version of *Dickson's lemma* on finite product of well-quasi-ordered sets.
 See `Pi.wellQuasiOrderedLE` when the type `α i` is `WellQuasiOrderedLE`. -/
 theorem IsPWO.pi {α : ι → Type*} [Finite ι] [∀ i, Preorder (α i)] {s : ∀ i, Set (α i)}
     (hs : ∀ i, (s i).IsPWO) : (Set.univ.pi s).IsPWO :=
@@ -496,7 +496,7 @@ theorem IsPWO.exists_le_minimal {a} (hs : s.IsPWO) (ha : a ∈ s) :
 theorem IsPWO.exists_minimal (h : s.IsPWO) (hs : s.Nonempty) :
     ∃ a, Minimal (· ∈ s) a := by
   rcases hs with ⟨a, ha⟩
-  obtain ⟨b, _, hb⟩ := h.exists_le_minimal ha
+  obtain ⟨b, -, hb⟩ := h.exists_le_minimal ha
   exact ⟨b, hb⟩
 
 theorem IsPWO.exists_minimalFor (f : ι → α) (s : Set ι) (h : (f '' s).IsPWO) (hs : s.Nonempty) :
@@ -779,7 +779,7 @@ noncomputable def minBadSeqOfBadSeq (r : α → α → Prop) (rk : α → ℕ) (
     have h : ∃ (k : ℕ) (g : ℕ → α), (∀ m, m < n → f m = g m) ∧ IsBadSeq r s g ∧ rk (g n) = k :=
       ⟨_, f, fun _ _ => rfl, hf, rfl⟩
     obtain ⟨h1, h2, h3⟩ := Classical.choose_spec (Nat.find_spec h)
-    refine ⟨Classical.choose (Nat.find_spec h), h1, by convert h2, fun g hg1 hg2 con => ?_⟩
+    refine ⟨Classical.choose (Nat.find_spec h), h1, h2, fun g hg1 hg2 con => ?_⟩
     refine Nat.find_min h ?_ ⟨g, fun m mn => (h1 m mn).trans (hg1 m mn), con, rfl⟩
     rwa [← h3]
 

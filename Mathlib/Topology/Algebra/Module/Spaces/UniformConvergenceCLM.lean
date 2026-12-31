@@ -417,7 +417,7 @@ theorem topologicalSpace_mono [TopologicalSpace F] [IsTopologicalAddGroup F] (h 
 variable {𝕜₁ : Type*} [NontriviallyNormedField 𝕜₁] {σ : 𝕜₁ →+* 𝕜₂} [Module 𝕜₁ E] in
 variable {F} in
 /-- Let `𝔖` be a family of bounded subsets of `F`, and `B : E × F → G` a bilinear map.
-If `B` is (jointly) continuous, then it is `𝔖`-**hypocontinuous**:
+If `B` is (jointly) continuous, then it is `𝔖`-*hypocontinuous*:
 in curried form, it defines a continuous linear map `E →L[𝕜] (F →Lᵤ[𝕜, 𝔖] G)`.
 
 Note that, in full generality, the converse is not true.
@@ -442,7 +442,7 @@ protected theorem continuous_of_continuous_uncurry [AddCommGroup G]
   rcases RingHom.surjective τ (σ c) with ⟨d, hd⟩
   have d_ne : d ≠ 0 := by rwa [← map_ne_zero τ, hd, map_ne_zero σ]
   filter_upwards [(set_smul_mem_nhds_zero_iff d_ne).mpr hV]
-  rintro _ ⟨a, ha, rfl⟩ x hx
+  rintro - ⟨a, ha, rfl⟩ x hx
   rw [map_smulₛₗ, hd, smul_apply, ← map_smulₛₗ]
   exact @hVW ⟨_, _⟩ ⟨ha, hc hx⟩
 

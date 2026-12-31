@@ -165,6 +165,14 @@ theorem range_one : (1 : G →* N).range = ⊥ :=
   SetLike.ext fun x => by simp
 
 @[to_additive (attr := simp)]
+theorem range_fst : MonoidHom.range (MonoidHom.fst G N) = ⊤ :=
+  range_eq_top.mpr Prod.fst_surjective
+
+@[to_additive (attr := simp)]
+theorem range_snd : MonoidHom.range (MonoidHom.snd G N) = ⊤ :=
+  range_eq_top.mpr Prod.snd_surjective
+
+@[to_additive (attr := simp)]
 theorem _root_.Subgroup.range_subtype (H : Subgroup G) : H.subtype.range = H :=
   SetLike.coe_injective <| (coe_range _).trans Subtype.range_coe
 
@@ -376,7 +384,7 @@ theorem ker_inr : (inr M G).ker = ⊥ := by
 
 @[to_additive]
 theorem range_le_ker_iff (f : G →* G') (g : G' →* M) : f.range ≤ g.ker ↔ g.comp f = 1 :=
-  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h _ ⟨y, rfl⟩; congrm $h y⟩
+  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h - ⟨y, rfl⟩; congrm $h y⟩
 
 @[to_additive]
 instance (priority := 100) normal_ker (f : G →* M) : f.ker.Normal :=

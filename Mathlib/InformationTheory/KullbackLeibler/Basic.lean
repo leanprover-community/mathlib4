@@ -139,7 +139,7 @@ section Real
 
 variable [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
-/-- **Gibbs' inequality**: the Kullback-Leibler divergence is nonnegative.
+/-- *Gibbs' inequality*: the Kullback-Leibler divergence is nonnegative.
 Note that since `klDiv` takes value in `ℝ≥0∞` (defined when it is finite as `ENNReal.ofReal (...)`),
 it is nonnegative by definition. This lemma proves that the argument of `ENNReal.ofReal`
 is also nonnegative. -/
@@ -366,7 +366,7 @@ lemma mul_log_le_klDiv (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMeasur
 
 end Inequalities
 
-/-- **Converse Gibbs' inequality**: the Kullback-Leibler divergence between two finite measures is
+/-- *Converse Gibbs' inequality*: the Kullback-Leibler divergence between two finite measures is
 zero if and only if the two measures are equal. -/
 lemma klDiv_eq_zero_iff [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     klDiv μ ν = 0 ↔ μ = ν := by

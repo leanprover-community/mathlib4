@@ -178,7 +178,7 @@ theorem support_coeff (b o : Ordinal) :
   rw [coeff, lookupFinsupp_support, filter_eq_self.2]
   · simp [List.keys]
   · simp_rw [mem_map]
-    rintro _ ⟨a, ⟨ha, rfl⟩⟩
+    rintro - ⟨a, ⟨ha, rfl⟩⟩
     apply decide_eq_true
     simpa using (snd_pos ha).ne'
 

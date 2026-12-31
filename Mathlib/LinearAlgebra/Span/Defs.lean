@@ -129,18 +129,18 @@ theorem closure_le_toAddSubmonoid_span {s : Set M} :
 theorem span_closure {s : Set M} : span R (AddSubmonoid.closure s : Set M) = span R s :=
   le_antisymm (span_le.mpr closure_subset_span) (span_mono AddSubmonoid.subset_closure)
 
-/-- An induction principle for span membership. If `p` holds for 0 and all elements of `s`, and is
-preserved under addition and scalar multiplication, then `p` holds for all elements of the span of
-`s`. -/
+/-- An induction principle for span membership. If `motive` holds for `0` and all elements of `s`,
+and is preserved under addition and scalar multiplication,
+then `motive` holds for all elements of the span of `s`. -/
 @[elab_as_elim]
-theorem span_induction {p : (x : M) → x ∈ span R s → Prop}
-    (mem : ∀ (x) (h : x ∈ s), p x (subset_span h))
-    (zero : p 0 (Submodule.zero_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (Submodule.add_mem _ ‹_› ‹_›))
-    (smul : ∀ (a : R) (x hx), p x hx → p (a • x) (Submodule.smul_mem _ _ ‹_›)) {x}
-    (hx : x ∈ span R s) : p x hx := by
+theorem span_induction {motive : (x : M) → x ∈ span R s → Prop}
+    (mem : ∀ x h, motive x (subset_span h))
+    (zero : motive 0 (zero_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (smul : ∀ a x hx, motive x hx → motive (a • x) (smul_mem _ a hx))
+    {x} (hx : x ∈ span R s) : motive x hx := by
   let p : Submodule R M :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       add_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, add _ _ _ _ hpx hpy⟩
       zero_mem' := ⟨_, zero⟩
       smul_mem' := fun r ↦ fun ⟨_, hpx⟩ ↦ ⟨_, smul r _ _ hpx⟩ }
@@ -149,18 +149,21 @@ theorem span_induction {p : (x : M) → x ∈ span R s → Prop}
 /-- An induction principle for span membership. This is a version of `Submodule.span_induction`
 for binary predicates. -/
 theorem span_induction₂ {N : Type*} [AddCommMonoid N] [Module R N] {t : Set N}
-    {p : (x : M) → (y : N) → x ∈ span R s → y ∈ span R t → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ t), p x y (subset_span hx) (subset_span hy))
-    (zero_left : ∀ y hy, p 0 y (zero_mem _) hy) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (smul_left : ∀ (r : R) x y hx hy, p x y hx hy → p (r • x) y (smul_mem _ r hx) hy)
-    (smul_right : ∀ (r : R) x y hx hy, p x y hx hy → p x (r • y) hx (smul_mem _ r hy))
+    {motive : (x : M) → (y : N) → x ∈ span R s → y ∈ span R t → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_span hx) (subset_span hy))
+    (zero_left : ∀ y hy, motive 0 y (zero_mem _) hy)
+    (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (smul_left : ∀ r x y hx hy, motive x y hx hy → motive (r • x) y (smul_mem _ r hx) hy)
+    (smul_right : ∀ r x y hx hy, motive x y hx hy → motive x (r • y) hx (smul_mem _ r hy))
     {a : M} {b : N} (ha : a ∈ Submodule.span R s)
-    (hb : b ∈ Submodule.span R t) : p a b ha hb := by
+    (hb : b ∈ Submodule.span R t) : motive a b ha hb := by
   induction hb using span_induction with
   | mem z hz => induction ha using span_induction with
-    | mem _ h => exact mem_mem _ _ h hz
+    | mem _ h => exact mem _ _ h hz
     | zero => exact zero_left _ _
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
     | smul _ _ _ h => exact smul_left _ _ _ _ _ h
@@ -190,16 +193,19 @@ theorem span_eq_closure {s : Set M} : (span R s).toAddSubmonoid = closure (@univ
     exact smul_mem _ _ (subset_span hx)
 
 open AddSubmonoid in
-/-- A variant of `span_induction` that combines `∀ x ∈ s, p x` and `∀ r x, p x → p (r • x)`
-into a single condition `∀ r, ∀ x ∈ s, p (r • x)`, which can be easier to verify. -/
+/-- A variant of `span_induction` that combines
+`∀ (x : M) (hx : x ∈ span R s), motive x hx`
+and `∀ (r : R) (x : M) (hx : x ∈ span R s), motive x hx → motive (r • x) ⋯`
+into a single condition `∀ (r : R) (x : M) (h : x ∈ s), motive (r • x) ⋯`,
+which can be easier to verify. -/
 @[elab_as_elim]
-theorem closure_induction {p : (x : M) → x ∈ span R s → Prop}
-    (zero : p 0 (Submodule.zero_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (Submodule.add_mem _ ‹_› ‹_›))
-    (smul_mem : ∀ (r x) (h : x ∈ s), p (r • x) (Submodule.smul_mem _ _ <| subset_span h)) {x}
-    (hx : x ∈ span R s) : p x hx := by
+theorem closure_induction {motive : (x : M) → x ∈ span R s → Prop}
+    (zero : motive 0 (zero_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (smul_mem : ∀ r x h, motive (r • x) (smul_mem _ r <| subset_span h))
+    {x} (hx : x ∈ span R s) : motive x hx := by
   have key {v} : v ∈ span R s ↔ v ∈ closure (@univ R • s) := by simp [← span_eq_closure]
-  refine AddSubmonoid.closure_induction (motive := fun x hx ↦ p x (key.mpr hx))
+  refine AddSubmonoid.closure_induction (motive := fun x hx ↦ motive x (key.mpr hx))
     ?_ zero (by simpa only [key] using add) (key.mp hx)
   rintro - ⟨r, -, x, hx, rfl⟩
   exact smul_mem r x hx
@@ -335,7 +341,7 @@ theorem span_range_eq_iSup {ι : Sort*} {v : ι → M} : span R (range v) = ⨆ 
 
 theorem span_smul_le (s : Set M) (r : R) : span R (r • s) ≤ span R s := by
   rw [span_le]
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   exact smul_mem (span R s) r (subset_span hx)
 
 theorem subset_span_trans {U V W : Set M} (hUV : U ⊆ Submodule.span R V)
@@ -385,10 +391,10 @@ theorem mem_sup : x ∈ p ⊔ p' ↔ ∃ y ∈ p, ∃ z ∈ p', y + z = x :=
       · exact ⟨y, h, 0, by simp, by simp⟩
       · exact ⟨0, by simp, y, h, by simp⟩
     · exact ⟨0, by simp, 0, by simp⟩
-    · rintro _ _ - - ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
+    · rintro - - - - ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
       exact ⟨_, add_mem hy₁ hy₂, _, add_mem hz₁ hz₂, by
         rw [add_assoc, add_assoc, ← add_assoc y₂, ← add_assoc z₁, add_comm y₂]⟩
-    · rintro a - _ ⟨y, hy, z, hz, rfl⟩
+    · rintro a - - ⟨y, hy, z, hz, rfl⟩
       exact ⟨_, smul_mem _ a hy, _, smul_mem _ a hz, by simp [smul_add]⟩, by
     rintro ⟨y, hy, z, hz, rfl⟩
     exact add_mem ((le_sup_left : p ≤ p ⊔ p') hy) ((le_sup_right : p' ≤ p ⊔ p') hz)⟩
@@ -446,12 +452,12 @@ theorem nontrivial_span_singleton {x : M} (h : x ≠ 0) : Nontrivial (R ∙ x) :
 theorem mem_span_singleton {y : M} : x ∈ R ∙ y ↔ ∃ a : R, a • y = x :=
   ⟨fun h => by
     refine span_induction ?_ ?_ ?_ ?_ h
-    · rintro y (rfl | ⟨⟨_⟩⟩)
+    · rintro y (rfl | ⟨⟨-⟩⟩)
       exact ⟨1, by simp⟩
     · exact ⟨0, by simp⟩
-    · rintro _ _ - - ⟨a, rfl⟩ ⟨b, rfl⟩
+    · rintro - - - - ⟨a, rfl⟩ ⟨b, rfl⟩
       exact ⟨a + b, by simp [add_smul]⟩
-    · rintro a _ - ⟨b, rfl⟩
+    · rintro a - - ⟨b, rfl⟩
       exact ⟨a * b, by simp [smul_smul]⟩, by
     rintro ⟨a, y, rfl⟩; exact smul_mem _ _ (subset_span <| by simp)⟩
 
@@ -462,7 +468,7 @@ theorem le_span_singleton_iff {s : Submodule R M} {v₀ : M} :
 theorem eq_span_singleton_of_surjective {s : Submodule R M}
     {f : R →ₗ[R] s} (hf : Surjective f) : s = span R {(f 1 : M)} := by
   refine le_antisymm (fun x hx ↦ mem_span_singleton.mpr ?_)
-    (span_le.mpr <| by rintro _ rfl; exact (f 1).property)
+    (span_le.mpr <| by rintro - rfl; exact (f 1).property)
   have ⟨r, eq⟩ := hf ⟨x, hx⟩
   exact ⟨r, by rw [← coe_smul, ← map_smul, smul_eq_mul, mul_one, eq]⟩
 
@@ -566,7 +572,7 @@ theorem submodule_eq_sSup_le_nonzero_spans (p : Submodule R M) :
       simp
     · exact @le_sSup _ _ S _ ⟨m, ⟨hm, ⟨h, rfl⟩⟩⟩ m (mem_span_singleton_self m)
   · rw [sSup_le_iff]
-    rintro S ⟨_, ⟨_, ⟨_, rfl⟩⟩⟩
+    rintro S ⟨_, ⟨_, ⟨-, rfl⟩⟩⟩
     rwa [span_singleton_le_iff_mem]
 
 theorem lt_sup_iff_notMem {I : Submodule R M} {a : M} : I < I ⊔ R ∙ a ↔ a ∉ I := by simp

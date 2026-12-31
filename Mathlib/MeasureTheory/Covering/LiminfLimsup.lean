@@ -39,7 +39,7 @@ This is really an auxiliary result en route to `blimsup_cthickening_ae_le_of_eve
 (which is itself an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`).
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932.
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`.
 -/
 theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s : ℕ → Set X}
     (hs : ∀ i, IsClosed (s i)) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0)) (hrp : 0 ≤ r₁)
@@ -154,7 +154,7 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s
 This is really an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`.
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932.
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`.
 -/
 theorem blimsup_cthickening_ae_le_of_eventually_mul_le (p : ℕ → Prop) {s : ℕ → Set X} {M : ℝ}
     (hM : 0 < M) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0))
@@ -188,7 +188,7 @@ This lemma is a generalisation of Lemma 9 appearing on page 217 of
 See also `blimsup_thickening_mul_ae_eq`.
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`. -/
 theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M : ℝ} (hM : 0 < M)
     (r : ℕ → ℝ) (hr : Tendsto r atTop (𝓝 0)) :
     (blimsup (fun i => cthickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]
@@ -260,7 +260,7 @@ This lemma is a generalisation of Lemma 9 appearing on page 217 of
 See also `blimsup_cthickening_mul_ae_eq`.
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`. -/
 theorem blimsup_thickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M : ℝ} (hM : 0 < M) (r : ℕ → ℝ)
     (hr : Tendsto r atTop (𝓝 0)) :
     (blimsup (fun i => thickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]

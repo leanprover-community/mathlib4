@@ -108,10 +108,10 @@ private lemma wellFoundedOn_devosMulRel :
     add_le_add ((card_le_card_mul_right hx.1.2).trans_eq hx.2) <|
       (card_le_card_mul_left hx.1.1).trans_eq hx.2
 
-/-- A generalisation of the **Cauchy-Davenport theorem** to arbitrary groups. The size of `s * t` is
+/-- A generalisation of the *Cauchy-Davenport theorem* to arbitrary groups. The size of `s * t` is
 lower-bounded by `|s| + |t| - 1` unless this quantity is greater than the size of the smallest
 subgroup. -/
-@[to_additive /-- A generalisation of the **Cauchy-Davenport theorem** to arbitrary groups. The
+@[to_additive /-- A generalisation of the *Cauchy-Davenport theorem* to arbitrary groups. The
 size of `s + t` is lower-bounded by `|s| + |t| - 1` unless this quantity is greater than the size
 of the smallest subgroup. -/]
 lemma cauchy_davenport_minOrder_mul (hs : s.Nonempty) (ht : t.Nonempty) :
@@ -182,10 +182,10 @@ lemma cauchy_davenport_minOrder_mul (hs : s.Nonempty) (ht : t.Nonempty) :
 
 end General
 
-/-- The **Cauchy-Davenport Theorem** for torsion-free groups. The size of `s * t` is lower-bounded
+/-- The *Cauchy-Davenport Theorem* for torsion-free groups. The size of `s * t` is lower-bounded
 by `|s| + |t| - 1`. -/
 @[to_additive
-/-- The **Cauchy-Davenport theorem** for torsion-free groups. The size of `s + t` is lower-bounded
+/-- The *Cauchy-Davenport theorem* for torsion-free groups. The size of `s + t` is lower-bounded
 by `|s| + |t| - 1`. -/]
 lemma cauchy_davenport_of_isMulTorsionFree [DecidableEq G] [Group G] [IsMulTorsionFree G]
     {s t : Finset G} (hs : s.Nonempty) (ht : t.Nonempty) : #s + #t - 1 ≤ #(s * t) := by
@@ -194,7 +194,7 @@ lemma cauchy_davenport_of_isMulTorsionFree [DecidableEq G] [Group G] [IsMulTorsi
 
 /-! ### `ℤ/nℤ` -/
 
-/-- The **Cauchy-Davenport Theorem**. If `s`, `t` are nonempty sets in `ℤ/pℤ`, then the size of
+/-- The *Cauchy-Davenport Theorem*. If `s`, `t` are nonempty sets in `ℤ/pℤ`, then the size of
 `s + t` is lower-bounded by `|s| + |t| - 1`, unless this quantity is greater than `p`. -/
 lemma ZMod.cauchy_davenport {p : ℕ} (hp : p.Prime) {s t : Finset (ZMod p)} (hs : s.Nonempty)
     (ht : t.Nonempty) : min p (#s + #t - 1) ≤ #(s + t) := by
@@ -203,10 +203,10 @@ lemma ZMod.cauchy_davenport {p : ℕ} (hp : p.Prime) {s t : Finset (ZMod p)} (hs
 
 /-! ### Linearly ordered cancellative semigroups -/
 
-/-- The **Cauchy-Davenport Theorem** for linearly ordered cancellative semigroups. The size of
+/-- The *Cauchy-Davenport Theorem* for linearly ordered cancellative semigroups. The size of
 `s * t` is lower-bounded by `|s| + |t| - 1`. -/
 @[to_additive
-/-- The **Cauchy-Davenport theorem** for linearly ordered additive cancellative semigroups. The
+/-- The *Cauchy-Davenport theorem* for linearly ordered additive cancellative semigroups. The
 size of `s + t` is lower-bounded by `|s| + |t| - 1`. -/]
 lemma cauchy_davenport_mul_of_linearOrder_isCancelMul [LinearOrder α] [Mul α] [IsCancelMul α]
     [MulLeftMono α] [MulRightMono α]

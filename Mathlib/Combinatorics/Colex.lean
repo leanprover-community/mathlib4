@@ -54,7 +54,7 @@ Related files are:
 
 ## References
 
-* https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf
+* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
 
 ## Tags
 

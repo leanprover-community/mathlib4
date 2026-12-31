@@ -433,9 +433,9 @@ theorem map_linearMap_volume_pi_eq_smul_volume_pi {f : (ι → ℝ) →ₗ[ℝ] 
     rwa [A] at hf
 
 open scoped Pointwise in
-/-- One-dimensional **Brunn–Minkowski theorem**.
+/-- One-dimensional *Brunn–Minkowski theorem*.
 
-See also **Cauchy-Davenport Theorem** at `cauchy_davenport_mul_of_linearOrder_isCancelMul` for a
+See also *Cauchy-Davenport Theorem* at `cauchy_davenport_mul_of_linearOrder_isCancelMul` for a
 similar result for the counting measure. -/
 theorem volume_add_volume_le {A B : Set ℝ} (hA : A.Nonempty) (hB : B.Nonempty) :
     volume A + volume B ≤ volume (A + B) := by

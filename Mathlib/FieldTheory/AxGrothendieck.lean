@@ -170,7 +170,7 @@ theorem ACF_models_genericPolyMapSurjOnOfInjOn_of_prime [Finite ι]
   let := compatibleRingOfRing (AlgebraicClosure (ZMod p))
   rw [← (ACF_isComplete (Or.inl hp)).realize_sentence_iff _
     (AlgebraicClosure (ZMod p)), realize_genericPolyMapSurjOnOfInjOn]
-  rintro v ⟨f, _⟩
+  rintro v ⟨f, -⟩
   exact ax_grothendieck_of_locally_finite (K := ZMod p) (ι := ι) f _
 
 theorem ACF_models_genericPolyMapSurjOnOfInjOn_of_prime_or_zero
@@ -191,7 +191,7 @@ open FirstOrder Language Field Ring MvPolynomial
 
 variable {K ι : Type*} [Field K] [IsAlgClosed K] [Finite ι]
 
-/-- A slight generalization of the **Ax-Grothendieck** theorem
+/-- A slight generalization of the *Ax-Grothendieck* theorem
 
 If `K` is an algebraically closed field, `ι` is a finite type, and `S` is a definable subset of
 `ι → K`, then any injective polynomial map `S → S`  is also surjective on `S`. -/
@@ -204,7 +204,7 @@ theorem ax_grothendieck_of_definable [CompatibleRing K] {c : Set K}
   let := Fintype.ofFinite ι
   let p : ℕ := ringChar K
   rw [Set.definable_iff_finitely_definable] at hS
-  rcases hS with ⟨c, _, hS⟩
+  rcases hS with ⟨c, -, hS⟩
   rw [Set.definable_iff_exists_formula_sum] at hS
   rcases hS with ⟨φ, hφ⟩
   rw [hφ]
@@ -214,7 +214,7 @@ theorem ax_grothendieck_of_definable [CompatibleRing K] {c : Set K}
     realize_genericPolyMapSurjOnOfInjOn] at this
   exact this Subtype.val ⟨ps, fun i => Set.Subset.refl _⟩
 
-/-- The **Ax-Grothendieck** theorem
+/-- The *Ax-Grothendieck* theorem
 
 If `K` is an algebraically closed field, and `S : Set (ι → K)` is the `zeroLocus` of an ideal
 of the multivariable polynomial ring, then any injective polynomial map `S → S`  is also
@@ -231,7 +231,7 @@ theorem ax_grothendieck_zeroLocus
   obtain ⟨s, rfl⟩ : I.FG := IsNoetherian.noetherian I
   exact ax_grothendieck_of_definable S (mvPolynomial_zeroLocus_definable s) p
 
-/-- A special case of the **Ax-Grothendieck** theorem
+/-- A special case of the *Ax-Grothendieck* theorem
 
 Any injective polynomial map `K^n → K^n` is also surjective if `K` is an
 algebraically closed field. -/

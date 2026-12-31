@@ -23,12 +23,12 @@ This file defines the discriminant of a number field.
 
 ## Main result
 
-* `NumberField.abs_discr_gt_two`: **Hermite-Minkowski Theorem**. A nontrivial number field has
+* `NumberField.abs_discr_gt_two`: *Hermite-Minkowski Theorem*. A nontrivial number field has
   discriminant greater than `2`.
-* `NumberField.finite_of_discr_bdd`: **Hermite Theorem**. Let `N` be an integer. There are only
+* `NumberField.finite_of_discr_bdd`: *Hermite Theorem*. Let `N` be an integer. There are only
   finitely many number fields (in some fixed extension of `ℚ`) of discriminant bounded by `N`.
 
-* `NumberField.discr_emod_four_eq_zero_or_one`: **Stickelberger's theorem**. The discriminant of a
+* `NumberField.discr_emod_four_eq_zero_or_one`: *Stickelberger's theorem*. The discriminant of a
   number field is congruent to `0` or `1` modulo `4`.
 
 ## Tags
@@ -91,7 +91,7 @@ theorem sign_discr :
   · rw [Int.sign_eq_neg_one_of_neg h, Odd.neg_one_pow]
     rwa [← Nat.not_even_iff_odd, ← this, Int.cast_nonneg_iff, not_le]
 
-/-- **Stickelberger's theorem**: the discriminant of a number field is congruent to `0` or `1`
+/-- *Stickelberger's theorem*: the discriminant of a number field is congruent to `0` or `1`
 modulo `4`. -/
 theorem discr_emod_four_eq_zero_or_one : discr K % 4 = 0 ∨ discr K % 4 = 1 := by
   rsuffices ⟨m, c, h⟩ : ∃ m c, discr K = m ^ 2 + 4 * c
@@ -324,7 +324,7 @@ theorem abs_discr_ge (h : 1 < finrank ℚ K) :
       refine le_trans (le_of_eq (by simp [field]; norm_num)) (one_add_mul_le_pow ?_ (2 * m))
       exact le_trans (by simp : (-2 : ℝ) ≤ 0) (by positivity)
 
-/-- **Hermite-Minkowski Theorem**. A nontrivial number field has discriminant greater than `2`. -/
+/-- *Hermite-Minkowski Theorem*. A nontrivial number field has discriminant greater than `2`. -/
 theorem abs_discr_gt_two (h : 1 < finrank ℚ K) : 2 < |discr K| := by
   rw [← Nat.succ_le_iff] at h
   rify
@@ -542,7 +542,7 @@ theorem finite_of_discr_bdd_of_isComplex :
     _ = 1 * B := by rw [one_mul]
     _ ≤ convexBodyLT'Factor K * B := by gcongr; exact mod_cast one_le_convexBodyLT'Factor K
 
-/-- **Hermite Theorem**. Let `N` be an integer. There are only finitely many number fields
+/-- *Hermite Theorem*. Let `N` be an integer. There are only finitely many number fields
 (in some fixed extension of `ℚ`) of discriminant bounded by `N`. -/
 theorem _root_.NumberField.finite_of_discr_bdd :
     {K : { F : IntermediateField ℚ A // FiniteDimensional ℚ F} |

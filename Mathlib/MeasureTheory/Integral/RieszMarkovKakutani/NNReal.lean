@@ -42,7 +42,7 @@ section rieszMeasure
 
 variable [BorelSpace X]
 
-/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+/-- The *Riesz-Markov-Kakutani representation theorem*: given a positive linear functional `Λ`,
 the (Bochner) integral of `f` (as a `ℝ`-valued function) with respect to the `rieszMeasure`
 associated to `Λ` is equal to `Λ f`. -/
 @[simp]
@@ -51,7 +51,7 @@ theorem integral_rieszMeasure (f : C_c(X, ℝ≥0)) : ∫ (x : X), (f x : ℝ) �
       ← RealRMK.integral_rieszMeasure (toRealPositiveLinear Λ) f.toReal]
   simp [RealRMK.rieszMeasure, NNRealRMK.rieszMeasure]
 
-/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+/-- The *Riesz-Markov-Kakutani representation theorem*: given a positive linear functional `Λ`,
 the (lower) Lebesgue integral of `f` with respect to the `rieszMeasure` associated to `Λ` is equal
 to `Λ f`. -/
 @[simp]

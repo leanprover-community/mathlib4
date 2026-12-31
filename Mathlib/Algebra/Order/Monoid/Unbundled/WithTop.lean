@@ -172,18 +172,17 @@ theorem add_eq_coe :
 @[to_dual]
 lemma _root_.IsAddLeftRegular.withTop (ha : IsAddLeftRegular a) :
     IsAddLeftRegular (a : WithTop α) := by
-  rintro (_ | b) (_ | c) <;> simp [top_eq_top, ← coe_add, ha.eq_iff]
+  rintro (- | b) (- | c) <;> simp [top_eq_top, ← coe_add, ha.eq_iff]
 
 @[to_dual]
 lemma _root_.IsAddRightRegular.withTop (ha : IsAddRightRegular a) :
     IsAddRightRegular (a : WithTop α) := by
-  rintro (_ | b) (_ | c) <;> simp [top_eq_top, ← coe_add, ha.eq_iff]
+  rintro (- | b) (- | c) <;> simp [top_eq_top, ← coe_add, ha.eq_iff]
 
 set_option backward.isDefEq.respectTransparency false in
-
 lemma _root_.AddLECancellable.withTop [LE α] (ha : AddLECancellable a) :
     AddLECancellable (a : WithTop α) := by
-  rintro (_ | b) (_ | c)
+  rintro (- | b) (- | c)
   · simp [top_eq_top]
   · simp [top_eq_top]
   · simp [top_eq_top]

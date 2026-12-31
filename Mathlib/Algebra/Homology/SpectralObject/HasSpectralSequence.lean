@@ -156,13 +156,13 @@ def coreE₂Cohomological :
   i₀_prev := by
     rintro r r' hr pq rfl _ _
     dsimp
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
   i₃_next := by
     rintro r r' hr pq rfl _ _
     dsimp
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
 
@@ -185,24 +185,24 @@ def coreE₂CohomologicalNat :
   hc r pq pq' hpq hr := by simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq; lia
   hc₀₂ r pq pq' hpq hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
   hc₁₃ r pq pq' hpq hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
   antitone_i₀ r r' pq hr hrr' := by simp; lia
   monotone_i₃ r r' pq hr hrr' := by simp; lia
   i₀_prev r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
   i₃_next r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
 
@@ -271,24 +271,24 @@ def coreE₂HomologicalNat :
     lia
   hc₀₂ r pq pq' hpq hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
   hc₁₃ r pq pq' hpq hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
   antitone_i₀ r r' pq hr hrr' := by simp; lia
   monotone_i₃ r r' pq hr hrr' := by simp; lia
   i₀_prev r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
   i₃_next r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
-    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+    #adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/13593`
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc -filterFacts
 

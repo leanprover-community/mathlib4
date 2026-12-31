@@ -73,7 +73,7 @@ theorem exists_retractionCantorSet {X : Set (ℕ → Bool)} (h_closed : IsClosed
   obtain ⟨f, fs, frange, hf⟩ := PiNat.exists_lipschitz_retraction_of_isClosed h_closed h_nonempty
   exact ⟨f, hf.continuous, frange⟩
 
-/-- **Hausdorff–Alexandroff theorem**: every nonempty compact metric space is a continuous image
+/-- *Hausdorff–Alexandroff theorem*: every nonempty compact metric space is a continuous image
 of the Cantor set. -/
 theorem exists_nat_bool_continuous_surjective_of_compact (X : Type*) [Nonempty X] [MetricSpace X]
     [CompactSpace X] : ∃ f : (ℕ → Bool) → X, Continuous f ∧ Function.Surjective f := by

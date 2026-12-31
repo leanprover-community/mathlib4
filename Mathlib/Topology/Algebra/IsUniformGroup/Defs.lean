@@ -15,7 +15,7 @@ Given a topological group `G`, one can naturally build two uniform structures
 (the "left" and "right" ones) on `G` inducing its topology.
 This file defines typeclasses for groups equipped with either of these uniform structures, as well
 as a separate typeclass for the (very common) case where the given uniform structure
-coincides with **both** the left and right uniform structures.
+coincides with *both* the left and right uniform structures.
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ open Filter
 
 variable {G Gₗ Gᵣ : Type*}
 
-/-- A **right-uniform additive group** is a topological additive group endowed with the associated
+/-- A *right-uniform additive group* is a topological additive group endowed with the associated
 right uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 0` by the map
 `(x, y) ↦ y + (-x)`.
 
@@ -71,7 +71,7 @@ class IsRightUniformAddGroup (G : Type*) [UniformSpace G] [AddGroup G] : Prop
   uniformity_eq :
     𝓤 G = comap (fun x : G × G ↦ x.2 + (-x.1)) (𝓝 0)
 
-/-- A **right-uniform group** is a topological group endowed with the associated
+/-- A *right-uniform group* is a topological group endowed with the associated
 right uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 1` by the map
 `(x, y) ↦ y * x⁻¹`.
 
@@ -83,7 +83,7 @@ class IsRightUniformGroup (G : Type*) [UniformSpace G] [Group G] : Prop
   uniformity_eq :
     𝓤 G = comap (fun x : G × G ↦ x.2 * x.1⁻¹) (𝓝 1)
 
-/-- A **left-uniform additive group** is a topological additive group endowed with the associated
+/-- A *left-uniform additive group* is a topological additive group endowed with the associated
 left uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 0` by the map
 `(x, y) ↦ (-x) + y`.
 
@@ -94,7 +94,7 @@ class IsLeftUniformAddGroup (G : Type*) [UniformSpace G] [AddGroup G] : Prop
   uniformity_eq :
     𝓤 G = comap (fun x : G × G ↦ (-x.1) + x.2) (𝓝 0)
 
-/-- A **left-uniform group** is a topological group endowed with the associated
+/-- A *left-uniform group* is a topological group endowed with the associated
 left uniform structure: the uniformity filter `𝓤 G` is the inverse image of `𝓝 1` by the map
 `(x, y) ↦ x⁻¹ * y`.
 
@@ -178,11 +178,11 @@ variable {α : Type*} {β : Type*}
 /-- A uniform group is a group in which multiplication and inversion are uniformly continuous.
 
 `IsUniformGroup G` is equivalent to the fact that `G` is a topological group, and the uniformity
-coincides with **both** the associated left and right uniformities
+coincides with *both* the associated left and right uniformities
 (see `IsUniformGroup.isRightUniformGroup`, `IsUniformGroup.isLeftUniformGroup` and
 `IsUniformGroup.of_left_right`).
 
-Since there are topological groups where these two uniformities do **not** coincide,
+Since there are topological groups where these two uniformities do *not* coincide,
 not all topological groups admit a uniform group structure in this sense. This is however the
 case for commutative groups, which are the main motivation for the existence of this
 typeclass. -/
@@ -193,11 +193,11 @@ class IsUniformGroup (α : Type*) [UniformSpace α] [Group α] : Prop where
 uniformly continuous.
 
 `IsUniformAddGroup G` is equivalent to the fact that `G` is a topological additive group, and the
-uniformity coincides with **both** the associated left and right uniformities
+uniformity coincides with *both* the associated left and right uniformities
 (see `IsUniformAddGroup.isRightUniformAddGroup`, `IsUniformAddGroup.isLeftUniformAddGroup` and
 `IsUniformAddGroup.of_left_right`).
 
-Since there are topological groups where these two uniformities do **not** coincide,
+Since there are topological groups where these two uniformities do *not* coincide,
 not all topological groups admit a uniform group structure in this sense. This is however the
 case for commutative groups, which are the main motivation for the existence of this
 typeclass. -/

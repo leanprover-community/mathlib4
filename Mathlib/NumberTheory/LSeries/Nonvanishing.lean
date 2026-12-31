@@ -19,8 +19,8 @@ As a consequence, we have the corresponding statement for the Riemann ζ functio
 `riemannZeta_ne_zero_of_one_le_re` (which does not require `s ≠ 1`, since the junk value at `s = 1`
 happens to be non-zero).
 
-These results are prerequisites for the **Prime Number Theorem** and
-**Dirichlet's Theorem** on primes in arithmetic progressions.
+These results are prerequisites for the *Prime Number Theorem* and
+*Dirichlet's Theorem* on primes in arithmetic progressions.
 
 Using the functional equation, these results are extended to the left half-plane in
 `LFunction_eq_zero_iff_of_re_nonpos` and `riemannZeta_eq_zero_iff_of_re_nonpos`, excluding negative
@@ -449,21 +449,21 @@ theorem rootNumber_ne_zero (hχ : χ.IsPrimitive) : rootNumber χ ≠ 0 := by
 theorem norm_gaussSum_inv (ψ : AddChar (ZMod N) ℂ) : ‖gaussSum χ⁻¹ ψ‖ = ‖gaussSum χ ψ‖ := by
   simp [gaussSum_inv_eq_conj]
 
-/-- **The root number of a primitive Dirichlet character has absolute value one.** -/
+/-- *The root number of a primitive Dirichlet character has absolute value one.* -/
 theorem norm_rootNumber (hχ : χ.IsPrimitive) : ‖rootNumber χ‖ = 1 := by
   have : ‖rootNumber χ‖ = ‖rootNumber χ⁻¹‖ := by simp [rootNumber, -pow_ite, χ.norm_gaussSum_inv]
   have : ‖rootNumber χ‖ * ‖rootNumber χ⁻¹‖ = 1 := by
     simp [← norm_mul, rootNumber_mul_rootNumber_inv hχ]
   nlinarith [norm_nonneg (rootNumber χ)]
 
-/-- **The Gauss sum of a primitive Dirichlet character has absolute value `√N`.** -/
+/-- *The Gauss sum of a primitive Dirichlet character has absolute value `√N`.* -/
 theorem norm_gaussSum_stdAddChar (hχ : χ.IsPrimitive) :
     ‖gaussSum χ ZMod.stdAddChar‖ = .sqrt N := by
   suffices ‖gaussSum χ ZMod.stdAddChar‖ / .sqrt N = ‖rootNumber χ‖ by grind [norm_rootNumber]
   simp [rootNumber, -pow_ite, norm_natCast_cpow_of_pos, NeZero.pos, Real.sqrt_eq_rpow]
 
-/-- **The zeros of a primitive Dirichlet `L`-function in the closed left half-plane `re s ≤ 0`
-are exactly those of its archimedean Gamma factor**, with the sole exception
+/-- *The zeros of a primitive Dirichlet `L`-function in the closed left half-plane `re s ≤ 0`
+are exactly those of its archimedean Gamma factor*, with the sole exception
 of `s = 0` for the trivial character. -/
 theorem LFunction_eq_zero_iff_of_re_nonpos (hχ : χ.IsPrimitive) {s : ℂ} (hs : s.re ≤ 0) :
     LFunction χ s = 0 ↔ χ.gammaFactor s = 0 ∧ (N ≠ 1 ∨ s ≠ 0):= by
@@ -479,7 +479,7 @@ theorem LFunction_eq_zero_iff_of_re_nonpos (hχ : χ.IsPrimitive) {s : ℂ} (hs 
     completedLFunction_ne_zero_of_one_le_re]
   <;> grind [cpow_eq_zero_iff, Nat.cast_eq_zero, sub_re, one_re, inv_eq_one, sub_ne_zero]
 
-/-- **The zeros of `ζ` in the closed left half-plane `re s ≤ 0` are exactly the trivial ones**. -/
+/-- *The zeros of `ζ` in the closed left half-plane `re s ≤ 0` are exactly the trivial ones*. -/
 theorem _root_.riemannZeta_eq_zero_iff_of_re_nonpos {s : ℂ} (hs : s.re ≤ 0) :
     riemannZeta s = 0 ↔ ∃ n : ℕ, s = -2 * (n + 1) := by
   rw [← LFunction_modOne_eq (χ := 1), LFunction_eq_zero_iff_of_re_nonpos

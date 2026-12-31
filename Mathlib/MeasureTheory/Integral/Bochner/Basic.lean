@@ -1182,7 +1182,7 @@ lemma withDensity_real_apply_eq_integral {f : α → ℝ≥0∞} {s : Set α}
   rw [withDensity_real_apply₀ f hs, ← integral_toReal hf]
   rwa [ae_restrict_iff'₀ hs]
 
-/-- **Markov's inequality** also known as **Chebyshev's first inequality**. -/
+/-- *Markov's inequality* also known as *Chebyshev's first inequality*. -/
 theorem mul_meas_ge_le_integral_of_nonneg {f : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f)
     (hf_int : Integrable f μ) (ε : ℝ) : ε * μ.real { x | ε ≤ f x } ≤ ∫ x, f x ∂μ := by
   rcases eq_top_or_lt_top (μ {x | ε ≤ f x}) with hμ | hμ

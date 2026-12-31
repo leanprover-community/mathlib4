@@ -26,7 +26,7 @@ it is always a subgroup, and if the `n`th cyclotomic polynomial is irreducible, 
 
 ## References
 
-* https://kconrad.math.uconn.edu/blurbs/galoistheory/cyclotomic.pdf
+* {url}`https://kconrad.math.uconn.edu/blurbs/galoistheory/cyclotomic.pdf`
 
 ## TODO
 

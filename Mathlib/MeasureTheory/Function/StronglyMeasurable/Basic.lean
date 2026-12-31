@@ -673,7 +673,7 @@ protected theorem isSeparable_range {m : MeasurableSpace α} [TopologicalSpace �
   have : IsSeparable (closure (⋃ n, range (hf.approx n))) :=
     .closure <| .iUnion fun n => (hf.approx n).finite_range.isSeparable
   apply this.mono
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   apply mem_closure_of_tendsto (hf.tendsto_approx x)
   filter_upwards with n
   apply mem_iUnion_of_mem n
@@ -812,7 +812,7 @@ theorem _root_.stronglyMeasurable_of_tendsto {ι : Type*} {m : MeasurableSpace �
     have : IsSeparable (closure (⋃ i, range (f (v i)))) :=
       .closure <| .iUnion fun i => (hf (v i)).isSeparable_range
     apply this.mono
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     rw [tendsto_pi_nhds] at lim
     apply mem_closure_of_tendsto ((lim x).comp hv)
     filter_upwards with n
@@ -1201,7 +1201,7 @@ protected theorem add [AddZeroClass β] [ContinuousAdd β] (hf : FinStronglyMeas
 protected theorem neg [SubtractionMonoid β] [ContinuousNeg β] (hf : FinStronglyMeasurable f μ) :
     FinStronglyMeasurable (-f) μ := by
   refine ⟨fun n ↦ -hf.approx n, fun n ↦ ?_, fun x ↦ (hf.tendsto_approx x).neg⟩
-  suffices μ (Function.support fun x ↦ -(hf.approx n) x) < ∞ by convert! this
+  suffices μ (Function.support fun x ↦ -(hf.approx n) x) < ∞ from this
   rw [Function.support_fun_neg (hf.approx n)]
   exact hf.fin_support_approx n
 

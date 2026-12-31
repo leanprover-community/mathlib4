@@ -134,7 +134,7 @@ lemma regularityReduced_edges_card_aux [Nonempty α] (hε : 0 < ε) (hP : P.IsEq
       · exact hP.card_interedges_sparsePairs_le (G := G) (ε := ε / 4) (by positivity)
     _ = 2 * ε * (card α ^ 2 : ℕ) := by norm_cast; ring
 
-/-- **Triangle Removal Lemma**. If not all triangles can be removed by removing few edges (on the
+/-- *Triangle Removal Lemma*. If not all triangles can be removed by removing few edges (on the
 order of `(card α)^2`), then there were many triangles to start with (on the order of
 `(card α)^3`). -/
 lemma FarFromTriangleFree.le_card_cliqueFinset (hG : G.FarFromTriangleFree ε) :
@@ -159,7 +159,7 @@ lemma FarFromTriangleFree.le_card_cliqueFinset (hG : G.FarFromTriangleFree ε) :
   obtain ⟨t, ht⟩ := hG.cliqueFinset_nonempty' regularityReduced_le k
   exact triangle_removal_aux hε hG.lt_one.le hP₁ hP₃ ht
 
-/-- **Triangle Removal Lemma**. If there are not too many triangles (on the order of `(card α)^3`)
+/-- *Triangle Removal Lemma*. If there are not too many triangles (on the order of `(card α)^3`)
 then they can all be removed by removing a few edges (on the order of `(card α)^2`). -/
 lemma triangle_removal (hG : #(G.cliqueFinset 3) < triangleRemovalBound ε * card α ^ 3) :
     ∃ G' ≤ G, ∃ _ : DecidableRel G'.Adj,
