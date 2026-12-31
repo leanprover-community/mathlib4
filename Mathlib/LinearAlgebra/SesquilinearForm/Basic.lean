@@ -339,8 +339,7 @@ theorem isAdjointPair_iff_comp_eq_compl₂
 
 attribute [local instance] SMulCommClass.symm in
 @[simp]
-theorem isAdjointPair_flip_iff
-    {f : M → M'} {g : N' → N} :
+theorem isAdjointPair_flip_iff {f : M → M'} {g : N' → N} :
     IsAdjointPair B'.flip B.flip g f ↔ IsAdjointPair B B' f g :=
   ⟨fun h x y ↦ (h y x).symm, fun h y x ↦ (h x y).symm⟩
 
