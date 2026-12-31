@@ -125,6 +125,11 @@ theorem IsSumSq.sum [AddCommMonoid R] [Mul R] {ι : Type*} {I : Finset ι} {s : 
     (hs : ∀ i ∈ I, IsSumSq <| s i) : IsSumSq (∑ i ∈ I, s i) := by
   simpa using sum_mem (S := AddSubmonoid.sumSq _) hs
 
+@[aesop unsafe 90% apply, grind .]
+theorem IsSumSq.multiset_sum [AddCommMonoid R] [Mul R] {m : Multiset R}
+    (hs : ∀ i ∈ m, IsSumSq i) : IsSumSq m.sum := by
+  simpa using multiset_sum_mem (S := AddSubmonoid.sumSq _) _ hs
+
 /--
 In an additive commutative monoid with multiplication,
 `∑ i ∈ I, x i`, where each `x i` is a square, is a sum of squares.
@@ -237,23 +242,13 @@ theorem IsSumSq.nonneg {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrdered
 
 theorem isSumSq_iff_eq_sum_mul_self [AddCommMonoid R] [Mul R] {a : R} :
     IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x * x).sum := by
-  constructor
-  · intro h
-    induction h with
-    | zero => exact ⟨∅, by simp⟩
-    | sq_add b hs hd =>
-      obtain ⟨s, hs⟩ := hd
-      exact ⟨s.cons b, by simp [hs]⟩
-  · intro ⟨s, hs⟩
-    induction s using Multiset.induction generalizing a with
-    | zero =>
-      rw [Multiset.map_zero, Multiset.sum_zero] at hs
-      exact hs ▸ IsSumSq.zero
-    | cons b s hd =>
-      rw [Multiset.map_cons, Multiset.sum_cons] at hs
-      exact hs ▸ IsSumSq.add (IsSumSq.mul_self b) (by simp [hd])
+  refine ⟨fun h ↦ ?_, by aesop⟩
+  induction h with
+  | zero => exact ⟨∅, by simp⟩
+  | sq_add b hs hd =>
+    obtain ⟨s, rfl⟩ := hd
+    exact ⟨s.cons b, by simp⟩
 
 theorem isSumSq_iff_eq_sum_sq [AddCommMonoid R] [Monoid R] {a : R} :
     IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x ^ 2).sum := by
-  simp only [sq]
-  exact isSumSq_iff_eq_sum_mul_self
+  simpa  [sq] using isSumSq_iff_eq_sum_mul_self
