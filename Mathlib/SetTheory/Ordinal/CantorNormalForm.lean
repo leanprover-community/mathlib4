@@ -386,7 +386,7 @@ theorem cantorCoeff_opow_add {b e y : Ordinal} (hb : 1 < b) (hxb : y < b ^ e) :
   simpa using cantorCoeff_opow_mul_add hb hxb
 
 theorem cantorCoeff_opow {b e : Ordinal} (hb : 1 < b) : cantorCoeff b (b ^ e) = single e 1 := by
-  simpa using cantorCoeff_opow_add hb (opow_pos e hb.pos)
+  simpa using cantorCoeff_opow_mul hb
 
 /-! ### Evaluate a Cantor normal form -/
 
