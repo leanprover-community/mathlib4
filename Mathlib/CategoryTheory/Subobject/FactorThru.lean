@@ -21,9 +21,9 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory CategoryTheory.Limits
 
-variable {C : Type u₁} [Category.{v₁} C] {X Y Z : C}
+variable {C : Type u₁} [Category.{v₁} C] {X Y : C}
 
 namespace CategoryTheory
 

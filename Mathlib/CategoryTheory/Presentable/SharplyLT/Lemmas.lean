@@ -27,7 +27,7 @@ that is sharply greater than all the cardinals in the family.
 
 universe u v w
 
-open CategoryTheory Limits
+open CategoryTheory
 
 namespace Cardinal
 

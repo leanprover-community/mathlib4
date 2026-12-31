@@ -74,9 +74,10 @@ be open is potentially strictly stronger than SLC.
 
 noncomputable section
 
-open Topology Filter Set Function ContinuousMap
+open Filter Set ContinuousMap
+open scoped Topology
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {ι : Type*}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {ι : Type*}
 
 section LocallyContractible
 

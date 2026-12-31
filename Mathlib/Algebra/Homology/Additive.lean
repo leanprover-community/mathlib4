@@ -19,7 +19,7 @@ and `homologyFunctor` is additive.
 
 universe v u
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits HomologicalComplex
+open CategoryTheory CategoryTheory.Limits HomologicalComplex
 
 variable {ι : Type*}
 variable {V : Type u} [Category.{v} V] [Preadditive V]
@@ -27,7 +27,6 @@ variable {W : Type*} [Category* W] [Preadditive W]
 variable {W₁ W₂ W₃ : Type*} [Category* W₁] [Category* W₂] [Category* W₃]
   [HasZeroMorphisms W₁] [HasZeroMorphisms W₂] [HasZeroMorphisms W₃]
 variable {c : ComplexShape ι} {C D : HomologicalComplex V c}
-variable (f : C ⟶ D) (i : ι)
 
 namespace HomologicalComplex
 

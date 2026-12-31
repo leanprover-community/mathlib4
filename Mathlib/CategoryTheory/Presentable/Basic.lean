@@ -250,6 +250,14 @@ instance (X : C) [LocallySmall.{w} C] [IsCardinalPresentable X κ] :
       (shrinkCoyonedaObjCompUliftFunctorIso (op X)).symm
     preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
 
+lemma isCardinalPresentable_iff_isCardinalAccessible_shrinkCoyoneda_obj [LocallySmall.{w} C] :
+    IsCardinalPresentable X κ ↔ (shrinkCoyoneda.{w}.obj (op X)).IsCardinalAccessible κ := by
+  refine ⟨fun _ ↦ inferInstance, fun _ ↦ ⟨fun J _ _ ↦ ?_⟩⟩
+  have := (shrinkCoyoneda.{w}.obj (op X)).preservesColimitsOfShape_of_isCardinalAccessible κ J
+  have := preservesColimitsOfShape_of_natIso (J := J)
+    (shrinkCoyonedaObjCompUliftFunctorIso (op X))
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
+
 instance (X : C) [LocallySmall.{w} C] :
     PreservesColimitsOfSize.{w, w} (coyoneda.obj (op (shrinkYoneda.{w}.obj X))) :=
   have e : coyoneda.obj (op (shrinkYoneda.{w}.obj X)) ≅
@@ -337,7 +345,7 @@ lemma Limits.exists_eq_of_preservesColimit_coyoneda_self_of_hasCardinalLT [IsCar
     {i : J} {ι : Type*} (hi : HasCardinalLT ι κ)
     (f : ι → (X ⟶ D.obj i)) (h : ∀ (k k' : ι), f k ≫ c.ι.app i = f k' ≫ c.ι.app i) :
     ∃ (j : J) (a : i ⟶ j), ∀ (k k' : ι), f k ≫ D.map a = f k' ≫ D.map a :=
-  (Types.FilteredColimit.isColimit_eq_iff'_of_hasCardinalLT κ
+  (Types.FilteredColimit.isConst_isColimit_iff_of_hasCardinalLT κ
     (isColimitOfPreserves (coyoneda.obj (.op X)) hc) hi f).mp h
 
 lemma Limits.exists_hom_of_preservesColimit_yoneda {c : Cone D} (hc : IsLimit c) {X : C}
@@ -481,7 +489,7 @@ lemma IsCardinalPresentable.exists_commSq_of_isColimit
   have := isFiltered_of_isCardinalFiltered J κ
   obtain ⟨j₁, l', hl'⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ hc₁ l
   obtain ⟨j₂, r', hr'⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ hc₂ r
-  obtain ⟨j₃, a, b, _⟩ := IsFilteredOrEmpty.cocone_objs j₁ j₂
+  obtain ⟨j₃, a, b, -⟩ := IsFilteredOrEmpty.cocone_objs j₁ j₂
   obtain ⟨j₄, c, hc⟩ := IsCardinalPresentable.exists_eq_of_isColimit' κ
     hc₂ (t ≫ r' ≫ Y.map b) (l' ≫ X.map a ≫ f.app j₃) (by
       simp [dsimp% hr', sq.w, ← dsimp% hf', reassoc_of% dsimp% hl'])
@@ -500,6 +508,15 @@ lemma isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj :
 instance [IsCardinalPresentable X κ] :
     (uliftCoyoneda.{t}.obj (op X)).IsCardinalAccessible κ :=
   (isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj.{t} X κ).1 inferInstance
+
+lemma isCardinalPresentable_of_full_of_faithful
+    (F : C ⥤ D) [F.Full] [F.Faithful]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [F.IsCardinalAccessible κ]
+    (X : C) (hX : IsCardinalPresentable (F.obj X) κ := by infer_instance) :
+    IsCardinalPresentable X κ := by
+  rw [isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj.{v₂}]
+  exact Functor.isCardinalAccessible_of_natIso
+    ((Functor.FullyFaithful.ofFullyFaithful F).homNatIso' X) κ
 
 end
 

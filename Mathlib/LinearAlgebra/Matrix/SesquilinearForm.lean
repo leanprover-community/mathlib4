@@ -35,9 +35,8 @@ Sesquilinear form, Sesquilinear map, matrix, basis
 @[expose] public section
 
 open Finset LinearMap Matrix Module
-open scoped RightActions
 
-variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' ι : Type*}
+variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' : Type*}
 
 section AuxToLinearMap
 
@@ -532,8 +531,6 @@ end ToMatrix
 
 section MatrixAdjoints
 
-open Matrix
-
 variable [CommRing R]
 variable [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
 variable [Fintype n] [Fintype n']
@@ -654,8 +651,6 @@ end MatrixAdjoints
 namespace LinearMap
 
 /-! ### Nondegenerate bilinear forms -/
-
-open Matrix
 
 variable [CommRing R] [DecidableEq m] [Fintype m] [DecidableEq n] [Fintype n]
   {M : Matrix m n R}
@@ -822,7 +817,6 @@ case of a domain
 variable [IsDomain R] {M : Matrix n n R}
 
 section DecidableEq
-variable [DecidableEq m]
 
 theorem nondegenerate_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by
@@ -836,17 +830,29 @@ theorem separatingRight_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by
   simpa using separatingRight_iff_det_ne_zero
 
-theorem separatingLeft_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+theorem separatingLeft_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingLeft (S₁ := R) (S₂ := R) :=
   separatingLeft_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem separatingRight_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingLeft_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingLeft_toLinearMap₂'_of_det_ne_zero
+
+theorem separatingRight_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) :=
   separatingRight_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem nondegenerate_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingRight_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingRight_toLinearMap₂'_of_det_ne_zero
+
+theorem nondegenerate_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) :=
   nondegenerate_toLinearMap₂'_iff_det_ne_zero.mpr h
+
+@[deprecated (since := "2026-11-23")]
+alias nondegenerate_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.nondegenerate_toLinearMap₂'_of_det_ne_zero
 
 end DecidableEq
 

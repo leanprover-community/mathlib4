@@ -113,8 +113,6 @@ theorem down_up {f : Type u₀ → Type u₁} {g : Type max u₀ v₀ → Type v
 
 end ULiftable
 
-open ULift
-
 instance instULiftableId : ULiftable Id Id where
   congr F := F
 

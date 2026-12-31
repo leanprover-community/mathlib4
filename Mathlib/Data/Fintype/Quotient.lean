@@ -34,7 +34,7 @@ set_option linter.unusedDecidableInType false
 namespace Quotient
 
 section List
-variable {ι : Type*} [DecidableEq ι] {α : ι → Sort*} {S : ∀ i, Setoid (α i)} {β : Sort*}
+variable {ι : Type*} [DecidableEq ι] {α : ι → Sort*} {S : ∀ i, Setoid (α i)}
 
 /-- Given a collection of setoids indexed by a type `ι`, a list `l` of indices, and a function that
   for each `i ∈ l` gives a term of the corresponding quotient type, then there is a corresponding

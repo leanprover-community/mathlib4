@@ -226,14 +226,14 @@ lemma _root_.FaithfulSMul.of_injective
     FaithfulSMul M' Y where
   eq_of_smul_eq_smul {_ _} h := eq_of_smul_eq_smul fun m ↦ hf <| by simp_rw [map_smul, h]
 
-variable {ψ χ} (M N)
+variable (M)
 
 /-- The identity map as an equivariant map. -/
 @[to_additive (attr := instance_reducible) /-- The identity map as an equivariant map. -/]
 protected def id : X →[M] X :=
   ⟨fun x ↦ x, fun _ _ => rfl⟩
 
-variable {M N Z}
+variable {M}
 
 @[to_additive (attr := simp)]
 theorem id_apply (x : X) :
@@ -243,7 +243,6 @@ theorem id_apply (x : X) :
 end MulActionHom
 
 namespace MulActionHom
-open MulActionHom
 
 variable {φ ψ χ X Y Z}
 
@@ -295,7 +294,7 @@ def inverse (f : X →[M] Y₁) (g : Y₁ → X)
   map_smul' m x :=
     calc
       g (m • x) = g (m • f (g x)) := by rw [h₂]
-      _ = g (f (m • g x)) := by simp only [map_smul]
+      _ = g (f (m • g x)) := by simp
       _ = m • g x := by rw [h₁]
 
 /-- The inverse of a bijective equivariant map is equivariant. -/
@@ -685,7 +684,7 @@ instance : MulDistribMulActionSemiHomClass (A →ₑ*[φ] B) φ A B where
   map_one := MulDistribMulActionHom.map_one'
   map_mul := MulDistribMulActionHom.map_mul'
 
-variable {φ φ' A B B₁}
+variable {φ A B B₁}
 variable {F : Type*} [FunLike F A B]
 
 /-- Turn an element of a type `F` satisfying `MulDistribMulActionHomClass F M X Y` into an actual
@@ -856,8 +855,8 @@ end MulDistribMulActionHom
 
 section Semiring
 
-variable (R : Type*) [Semiring R] [MulSemiringAction M R]
-variable (S : Type*) [Semiring S] [MulSemiringAction N S]
+variable (R : Type*) [Semiring R]
+variable (S : Type*) [Semiring S]
 
 variable {R S N'}
 variable [AddMonoid N'] [DistribMulAction S N']
@@ -1011,7 +1010,6 @@ theorem id_apply (x : R) : MulSemiringActionHom.id M x = x :=
 end MulSemiringActionHom
 
 namespace MulSemiringActionHom
-open MulSemiringActionHom
 
 variable {R S T}
 

@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 @[expose] public section
 
-open Function Set Submodule Finsupp Module
+open Set Submodule Finsupp Module
 
 assert_not_exists Ordinal
 
@@ -26,8 +26,6 @@ variable {ι R M : Type*}
 
 namespace Module.Basis
 variable [Semiring R] [AddCommMonoid M] [Module R M]
-
-variable (b : Basis ι R M)
 
 /-- If the submodule `P` has a basis, `x ∈ P` iff it is a linear combination of basis vectors. -/
 theorem mem_submodule_iff {P : Submodule R M} (b : Basis ι R P) {x : M} :
@@ -48,11 +46,8 @@ theorem mem_submodule_iff' [Fintype ι] {P : Submodule R M} (b : Basis ι R P) {
 
 end Basis
 
-variable {v : ι → M}
 variable [Ring R] [AddCommGroup M]
 variable [Module R M]
-variable {x : M}
-variable (b : Basis ι R M)
 
 theorem Basis.eq_bot_of_rank_eq_zero [IsDomain R] (b : Basis ι R M) (N : Submodule R M)
     (rank_eq : ∀ {m : ℕ} (v : Fin m → N), LinearIndependent R ((↑) ∘ v : Fin m → M) → m = 0) :
@@ -72,7 +67,7 @@ end Module
 section Induction
 
 variable [Ring R] [IsDomain R]
-variable [AddCommGroup M] [Module R M] {b : ι → M}
+variable [AddCommGroup M] [Module R M]
 
 /-- If `N` is a submodule with finite rank, do induction on adjoining a linear independent
 element to a submodule. -/
@@ -161,8 +156,6 @@ variable [Algebra R S] [Module S M] [Module R M]
 variable [IsScalarTower R S M] [IsTorsionFree R S] (b : Basis ι S M)
 variable (R)
 
-open Submodule
-
 /-- Let `b` be an `S`-basis of `M`. Let `R` be a CommRing such that `Algebra R S` has no zero smul
 divisors, then the submodule of `M` spanned by `b` over `R` admits `b` as an `R`-basis. -/
 noncomputable def restrictScalars : Basis ι R (span R (Set.range b)) :=
@@ -170,7 +163,7 @@ noncomputable def restrictScalars : Basis ι R (span R (Set.range b)) :=
 
 @[simp]
 theorem restrictScalars_apply (i : ι) : (b.restrictScalars R i : M) = b i := by
-  simp only [Basis.restrictScalars, Basis.span_apply]
+  simp [Basis.restrictScalars]
 
 @[simp]
 theorem restrictScalars_repr_apply (m : span R (Set.range b)) (i : ι) :
@@ -185,10 +178,12 @@ theorem restrictScalars_repr_apply (m : span R (Set.range b)) (i : ι) :
     Algebra.linearMap_apply, LinearMap.domRestrict_apply,
     Basis.restrictScalars_apply, LinearMap.coe_restrictScalars]
 
+omit [Nontrivial S] in
 /-- Let `b` be an `S`-basis of `M`. Then `m : M` lies in the `R`-module spanned by `b` iff all the
 coordinates of `m` on the basis `b` are in `R` (see `Basis.mem_span` for the case `R = S`). -/
 theorem mem_span_iff_repr_mem (m : M) :
     m ∈ span R (Set.range b) ↔ ∀ i, b.repr m i ∈ Set.range (algebraMap R S) := by
+  nontriviality S using Module.subsingleton S M
   refine
     ⟨fun hm i => ⟨(b.restrictScalars R).repr ⟨m, hm⟩ i, b.restrictScalars_repr_apply R ⟨m, hm⟩ i⟩,
       fun h => ?_⟩

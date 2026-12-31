@@ -71,8 +71,6 @@ section Abelian
 
 variable [Abelian C]
 
-open Abelian
-
 /-- In a well-powered abelian category with coproducts, if `P` is closed under quotients,
 extensions, and coproducts, then for any `X`, the cokernel of the arrow of the largest
 `P`-subobject of `X` satisfies `P.rightOrthogonal`. -/

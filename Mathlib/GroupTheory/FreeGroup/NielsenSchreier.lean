@@ -41,7 +41,7 @@ general, but simple for functors to single object categories.
 
 ## References
 
-https://ncatlab.org/nlab/show/Nielsen-Schreier+theorem
+{url}`https://ncatlab.org/nlab/show/Nielsen-Schreier+theorem`
 
 ## Tags
 
@@ -54,7 +54,7 @@ noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.ActionCategory CategoryTheory.SingleObj Quiver FreeGroup
+open CategoryTheory CategoryTheory.ActionCategory CategoryTheory.SingleObj Quiver
 
 /-- `IsFreeGroupoid.Generators G` is a type synonym for `G`. We think of this as
 the vertices of the generating quiver of `G` when `G` is free. We can't use `G` directly,
@@ -209,7 +209,7 @@ theorem loopOfHom_eq_id {a b : Generators G} (e) (H : e ∈ wideSubquiverSymmetr
   · rw [treeHom_eq T (Path.cons default ⟨Sum.inl e, H⟩), homOfPath]
     rfl
   · rw [treeHom_eq T (Path.cons default ⟨Sum.inr e, H⟩), homOfPath]
-    simp only [IsIso.inv_hom_id, Category.comp_id, Category.assoc, treeHom]
+    simp [treeHom]
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in

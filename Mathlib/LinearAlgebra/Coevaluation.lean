@@ -28,9 +28,9 @@ noncomputable section
 
 section coevaluation
 
-open TensorProduct Module
+open Module
 
-open TensorProduct
+open scoped TensorProduct
 
 universe u v
 

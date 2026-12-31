@@ -41,9 +41,7 @@ unitary).
 
 namespace CategoryTheory
 
-open Category Bicategory
-
-open Bicategory
+open scoped Bicategory
 
 universe w₁ w₂ w₃ w₄ v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 

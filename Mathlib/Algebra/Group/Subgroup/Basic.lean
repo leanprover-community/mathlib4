@@ -20,17 +20,17 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `A` is an `AddGroup`
+* `A` is an `AddGroup`
 
-- `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
+* `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
 
-- `x` is an element of type `G` or type `A`
+* `x` is an element of type `G` or type `A`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
-- `s k` are sets of elements of type `G`
+* `s k` are sets of elements of type `G`
 
 Definitions in the file:
 
@@ -52,7 +52,6 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
 variable {G G' : Type*} [Group G] [Group G']
 variable {A : Type*} [AddGroup A]
@@ -71,13 +70,11 @@ end SubgroupClass
 
 namespace Subgroup
 
-variable (H K : Subgroup G)
+variable (H : Subgroup G)
 
 @[to_additive]
 protected theorem div_mem_comm_iff {a b : G} : a / b ∈ H ↔ b / a ∈ H :=
   div_mem_comm_iff
-
-open Set
 
 variable {N : Type*} [Group N]
 
@@ -441,8 +438,6 @@ instance characteristic_of_characteristic_of_characteristic [H.Characteristic]
   have := congr(map H.subtype $(characteristic_iff_map_eq.1 hK (MulAut.characteristic H φ)))
   simpa [Subgroup.map_map, MulAut.characteristic]
 
-variable (H)
-
 section Normalizer
 
 @[to_additive]
@@ -471,9 +466,7 @@ theorem mem_normalizer_iff_map_conj_eq {H : Subgroup G} {g : G} :
 theorem normalizer_le_normalizer_closure (s : Set G) : normalizer s ≤ normalizer (closure s) := by
   intro g hg
   rw [mem_normalizer_iff_conj_image_eq] at hg
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure, MonoidHom.coe_ofClass, hg]
-
-variable {H}
+  rw [mem_normalizer_iff_map_conj_eq, map_closure, MonoidHom.coe_ofClass, hg]
 
 @[to_additive]
 theorem normalizer_eq_top_iff : normalizer (H : Set G) = ⊤ ↔ H.Normal :=
@@ -510,9 +503,9 @@ theorem le_normalizer_iff : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h *
 theorem le_normalizer_closure_iff {s : Set G} :
     H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by
   refine ⟨fun hH h hh g hg ↦ hH hh g |>.mp <| mem_closure_of_mem hg, fun hH h hh ↦ ?_⟩
-  rw [mem_normalizer_iff_map_conj_eq, MonoidHom.map_closure]
+  rw [mem_normalizer_iff_map_conj_eq, map_closure]
   apply le_antisymm <| by simpa using! hH h hh
-  rw [closure_le, ← MonoidHom.map_closure]
+  rw [closure_le, ← map_closure]
   exact fun g hg ↦ ⟨_, hH _ (inv_mem hh) g hg, by simp [mul_assoc]⟩
 
 variable {N : Type*} [Group N]
@@ -853,7 +846,10 @@ open Subgroup
 
 section Ker
 
-@[to_additive prodMap_comap_prod]
+/-- This theorem uses `Subgroup.prod`. For `Submonoid.prod` see the primed version
+`MonoidHom.prodMap_comap_prod'`. -/
+@[to_additive prodMap_comap_prod /-- This theorem uses `AddSubgroup.prod`. For `AddSubmonoid.prod`
+  see the primed version `AddMonoidHom.prodMap_comap_prod'`. -/]
 theorem prodMap_comap_prod {G' : Type*} {N' : Type*} [Group G'] [Group N'] (f : G →* N)
     (g : G' →* N') (S : Subgroup N) (S' : Subgroup N') :
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
@@ -881,7 +877,7 @@ end MonoidHom
 
 namespace Subgroup
 
-variable {N : Type*} [Group N] (H : Subgroup G)
+variable {N : Type*} [Group N]
 
 @[to_additive]
 theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function.Surjective f) :
@@ -894,9 +890,7 @@ end Subgroup
 
 namespace Subgroup
 
-open MonoidHom
-
-variable {N : Type*} [Group N] (f : G →* N)
+variable {N : Type*} [Group N]
 
 /-- The preimage of the normalizer is equal to the normalizer of the preimage of a surjective
   function. -/
@@ -1222,7 +1216,7 @@ theorem normalClosure_eq_top_of {N : Subgroup G} [hn : N.Normal] {g g' : G} {hg 
   rw [Set.singleton_subset_iff, SetLike.mem_coe]
   simp only [MonoidHom.codRestrict_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
     MonoidHom.domRestrict_apply, mem_comap]
-  exact subset_normalClosure (Set.mem_singleton _)
+  exact subset_normalClosure (Set.mem_singleton_self _)
 
 end IsConj
 

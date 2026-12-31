@@ -32,7 +32,8 @@ to `EMetricSpace` at the end.
 
 assert_not_exists Nat.instLocallyFiniteOrder IsUniformEmbedding.prod TendstoUniformlyOnFilter
 
-open Filter Set Topology Set.Notation
+open Filter Set Topology
+open scoped Set.Notation
 
 universe u v w
 
@@ -45,7 +46,7 @@ theorem uniformity_dist_of_mem_uniformity [LT Y] {U : Filter (X × X)} (z : Y)
     U = ⨅ ε > z, 𝓟 { p : X × X | D p.1 p.2 < ε } :=
   HasBasis.eq_biInf ⟨fun s => by simp only [H, subset_def, Prod.forall, mem_ofPred]⟩
 
-open scoped Uniformity Topology Filter NNReal ENNReal Pointwise
+open scoped Uniformity NNReal ENNReal
 
 /-- `EDist α` means that `α` is equipped with an extended distance. -/
 @[ext]
@@ -57,7 +58,7 @@ export EDist (edist)
 
 namespace Metric
 
-variable {x y : X} {ε ε₁ ε₂ : ℝ≥0∞} [EDist X]
+variable {x : X} {ε₁ ε₂ : ℝ≥0∞} [EDist X]
 
 /-- `Metric.eball x ε` is the set of all points `y` with `edist y x < ε` -/
 def eball (x : X) (ε : ℝ≥0∞) : Set X :=
@@ -400,8 +401,6 @@ end EMetric
 
 end
 
-open EMetric
-
 /-- Auxiliary function to replace the uniformity on a pseudoemetric space with
 a uniformity which is equal to the original one, but maybe not defeq.
 This is useful if one wants to construct a pseudoemetric space with a
@@ -531,7 +530,7 @@ theorem Prod.edist_eq [PseudoEMetricSpace Y] (x y : X × Y) :
 
 namespace Metric
 
-variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X] {x y z : X} {ε ε₁ ε₂ : ℝ≥0∞}
+variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X] {x y : X} {ε ε₁ ε₂ : ℝ≥0∞}
   {s : Set X}
 
 theorem mem_eball' : y ∈ eball x ε ↔ edist x y < ε := by rw [edist_comm, mem_eball]
@@ -639,7 +638,7 @@ theorem nhdsWithin_basis_closedEBall {X : Type*} [PseudoEMetricSpace X] {s : Set
 end Metric
 
 namespace EMetric
-variable {x : X} {ε : ℝ≥0∞} {s t : Set X}
+variable {x : X} {s t : Set X}
 
 open Metric
 

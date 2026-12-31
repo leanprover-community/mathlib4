@@ -27,9 +27,7 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice Monoid
 
-open Multiset Function
-
-variable {ι α β γ : Type*}
+variable {ι α : Type*}
 
 namespace Finset
 
@@ -40,7 +38,7 @@ attribute [local trans] Subset.trans Superset.trans
 
 section Disjoint
 
-variable {f : α → β} {s t u : Finset α} {a b : α}
+variable {s t u : Finset α} {a b : α}
 
 theorem disjoint_left : Disjoint s t ↔ ∀ ⦃a⦄, a ∈ s → a ∉ t :=
   ⟨fun h a hs ht => notMem_empty a <|
@@ -173,7 +171,7 @@ theorem disjUnion_singleton (s : Finset α) (a : α) (h : Disjoint s {a}) :
 
 section Insert
 
-variable [DecidableEq α] {s t u v : Finset α} {a b : α} {f : α → β}
+variable [DecidableEq α] {s t : Finset α} {a : α}
 
 @[simp, grind =]
 theorem disjoint_insert_left : Disjoint (insert a s) t ↔ a ∉ t ∧ Disjoint s t := by

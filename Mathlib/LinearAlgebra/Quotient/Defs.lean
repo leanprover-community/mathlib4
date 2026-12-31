@@ -31,7 +31,7 @@ section Ring
 
 namespace Submodule
 
-variable {R M : Type*} {r : R} {x y : M} [Ring R] [AddCommGroup M] [Module R M]
+variable {R M : Type*} {x y : M} [Ring R] [AddCommGroup M] [Module R M]
 variable (p p' : Submodule R M)
 
 open QuotientAddGroup

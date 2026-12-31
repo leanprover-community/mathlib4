@@ -45,7 +45,7 @@ Properly merge with pointwise actions on sets, by renaming and deduplicating lem
 
 assert_not_exists Cardinal Multiset
 
-open Function MulOpposite Set
+open MulOpposite Set
 open scoped Pointwise
 
 variable {α : Type*}
@@ -116,8 +116,6 @@ end CosetMonoid
 
 section CosetSubmonoid
 
-open Submonoid
-
 variable [Monoid α] (s : Submonoid α)
 
 @[to_additive mem_own_leftAddCoset]
@@ -155,8 +153,6 @@ theorem mem_rightCoset_iff (a : α) : x ∈ op a • s ↔ x * a⁻¹ ∈ s :=
 end CosetGroup
 
 section CosetSubgroup
-
-open Subgroup
 
 variable [Group α] (s : Subgroup α)
 
@@ -290,7 +286,7 @@ theorem strictMono_comap_prod_image :
   convert t₁.mul_mem h' (@le1 ⟨_, QuotientGroup.eq.1 eq⟩ <| t₂.mul_mem (t₂.inv_mem <| h.1 h') ha)
   simp
 
-variable {s} {a b : α}
+variable {s}
 
 @[to_additive]
 theorem eq_class_eq_leftCoset (s : Subgroup α) (g : α) :
@@ -308,7 +304,7 @@ lemma orbit_mk_eq_smul (x : α) : MulAction.orbitRel.Quotient.orbit (x : α ⧸ 
 @[to_additive]
 lemma orbit_eq_out_smul (x : α ⧸ s) : MulAction.orbitRel.Quotient.orbit x = x.out • s := by
   induction x using QuotientGroup.induction_on
-  simp only [orbit_mk_eq_smul, ← eq_class_eq_leftCoset, Quotient.out_eq']
+  simp [orbit_mk_eq_smul, ← eq_class_eq_leftCoset]
 
 end QuotientGroup
 
@@ -367,8 +363,7 @@ def quotientEquivProdOfLE' (h_le : s ≤ t) (f : α ⧸ t → α)
         have key : f b = f c :=
           congr(f $(Quotient.sound' (leftRel_apply.mpr (h_le (leftRel_apply.mp h)))))
         rwa [key, mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left, ← leftRel_apply]⟩
-  invFun a := by
-    refine a.2.map' (fun (b : { x // x ∈ t}) => f a.1 * b) fun b c h => by
+  invFun a := a.2.map' (fun (b : { x // x ∈ t}) => f a.1 * b) fun b c h => by
       rw [leftRel_apply] at h ⊢
       rwa [mul_inv_rev, mul_assoc, inv_mul_cancel_left]
   left_inv := by
@@ -540,7 +535,7 @@ noncomputable def preimageMkEquivSubgroupProdSet (s : Subgroup α) (t : Set (α 
   invFun a :=
     ⟨Quotient.out a.2.val * a.1.val,
       show QuotientGroup.mk _ ∈ t by
-        rw [mk_mul_of_mem _ a.1.property, out_eq']
+        rw [mk_mul_of_mem _ a.1.property, out_eq]
         exact a.2.property⟩
   left_inv := fun ⟨a, _⟩ => Subtype.ext <| show _ * _ = a by simp
   right_inv := fun ⟨⟨a, ha⟩, ⟨x, hx⟩⟩ => by ext <;> simp [ha]

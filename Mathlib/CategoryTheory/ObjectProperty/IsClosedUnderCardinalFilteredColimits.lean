@@ -36,7 +36,7 @@ universe w
 
 namespace CategoryTheory.ObjectProperty
 
-open Limits Opposite
+open Opposite
 
 variable {C : Type*} [Category* C]
 
@@ -109,9 +109,7 @@ lemma isCardinalPresentable_of_fullSubcategory
     [P.IsClosedUnderCardinalFilteredColimits κ]
     (hX : IsCardinalPresentable X.obj κ := by infer_instance) :
     IsCardinalPresentable X κ :=
-  let e : coyoneda.obj (op X) ≅ P.ι ⋙ coyoneda.obj (op X.obj) :=
-    NatIso.ofComponents (fun _ ↦ P.fullyFaithfulι.homEquiv.toIso)
-  Functor.isCardinalAccessible_of_natIso e.symm _
+  isCardinalPresentable_of_full_of_faithful P.ι κ _ hX
 
 /-- If `P : ObjectProperty C`, we say that `P` is an accessibly embedded
 full subcategory when `P` is closed under `κ`-filtered colimits

@@ -116,7 +116,7 @@ end OrderedSemiring
 
 section StrictOrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] (r : α → β → Prop)
-  {s : Finset α} {t : Finset β} (a b) {m n : R}
+  {s : Finset α} {t : Finset β} {m n : R}
 
 /-- *Double counting* argument.
 

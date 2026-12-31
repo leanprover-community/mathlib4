@@ -18,8 +18,7 @@ It also contains some basic results on the volume of various interval sets.
 
 @[expose] public section
 
-open scoped unitInterval
-open MeasureTheory Measure Set
+open MeasureTheory Measure
 
 namespace unitInterval
 

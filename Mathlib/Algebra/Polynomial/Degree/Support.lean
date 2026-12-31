@@ -19,13 +19,13 @@ public import Mathlib.Algebra.Polynomial.Degree.Operations
 
 public section
 
-open AddMonoidAlgebra Finsupp Finset Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a c : R} {n m : ℕ}
+variable {R : Type u} {S : Type v} {m : ℕ}
 
 section Semiring
 

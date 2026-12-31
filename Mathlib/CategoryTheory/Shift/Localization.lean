@@ -256,8 +256,6 @@ end
 
 namespace LocalizerMorphism
 
-open Localization
-
 variable {C₁ C₂ : Type*} [Category* C₁] [Category* C₂]
   {W₁ : MorphismProperty C₁} {W₂ : MorphismProperty C₂} (Φ : LocalizerMorphism W₁ W₂)
   {M : Type*} [AddMonoid M] [HasShift C₁ M] [HasShift C₂ M]

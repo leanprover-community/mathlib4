@@ -36,7 +36,8 @@ noncomputable section
 
 variable {α β γ : Type*}
 
-open NNReal ENNReal Finset MeasureTheory CompleteLattice
+open Finset MeasureTheory CompleteLattice
+open scoped ENNReal
 
 section Map
 
@@ -77,7 +78,7 @@ theorem bind_map (p : PMF α) (f : α → β) (q : β → PMF γ) : (p.map f).bi
 
 @[simp]
 theorem map_const : p.map (Function.const α b) = pure b := by
-  simp only [map, Function.comp_def, bind_const, Function.const]
+  simp [map, Function.comp_def, Function.const]
 
 section Measure
 
