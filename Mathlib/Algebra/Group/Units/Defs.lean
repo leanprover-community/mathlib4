@@ -35,8 +35,6 @@ The results here should be used to golf the basic `Group` lemmas.
 
 assert_not_exists Multiplicative MonoidWithZero DenselyOrdered
 
-open Function
-
 universe u
 
 variable {α : Type u}

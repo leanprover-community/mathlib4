@@ -34,7 +34,7 @@ open Function
 
 namespace Nat
 
-open Finset Nat ZMod
+open Finset
 
 /-- Fermat numbers: the `n`-th Fermat number is defined as `2^(2^n) + 1`. -/
 @[oeis A000215]

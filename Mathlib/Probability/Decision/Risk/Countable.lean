@@ -18,7 +18,7 @@ with sums instead of integrals.
 public section
 
 open MeasureTheory
-open scoped ENNReal NNReal
+open scoped ENNReal
 
 namespace ProbabilityTheory
 

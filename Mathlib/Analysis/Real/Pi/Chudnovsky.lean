@@ -34,14 +34,13 @@ but at present we are a long way off.
 
 ## References
 
-* {cite "Milla_2018"}[Milla, _A detailed proof of the Chudnovsky formula_]
-* {cite "Chen_Glebov_2018"}[Chen and Glebov, _On Chudnovsky--Ramanujan type formulae_]
+* {cite "Milla_2018"}[L. Milla, _A detailed proof of the Chudnovsky formula_]
+* {cite "Chen_Glebov_2018"}[I. Chen, G. Glebov, _On Chudnovsky–Ramanujan type formulae_]
 -/
 
 @[expose] public section
 
-open scoped Real
-open Nat
+open scoped Nat
 
 /-- The numerator of the nth term in Chudnovsky's series -/
 def chudnovskyNum (n : ℕ) : ℤ :=

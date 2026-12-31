@@ -74,7 +74,6 @@ variable [Semiring R] [AddCommMonoid M]
 -- rather than via typeclass resolution.
 variable {module_M : Module R M}
 variable {p : Submodule R M}
-variable {x y : M}
 variable (p)
 
 /-- Embedding of a submodule `p` to the ambient space `M`. -/
@@ -307,7 +306,6 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂]
 variable [Module R M] [Module R M₂]
-variable (f g : M →ₗ[R] M₂)
 
 /-- Alternative version of `domRestrict` as a linear map. -/
 def domRestrict' (p : Submodule R M) : (M →ₗ[R] M₂) →ₗ[R] p →ₗ[R] M₂ where
@@ -346,8 +344,6 @@ theorem inclusion_apply (h : p ≤ p') (x : p) : inclusion h x = ⟨x, h x.prope
 
 theorem inclusion_injective (h : p ≤ p') : Function.Injective (inclusion h) := fun _ _ h =>
   Subtype.val_injective (Subtype.mk.inj h)
-
-variable (p p')
 
 theorem subtype_comp_inclusion (p q : Submodule R M) (h : p ≤ q) :
     q.subtype.comp (inclusion h) = p.subtype := rfl

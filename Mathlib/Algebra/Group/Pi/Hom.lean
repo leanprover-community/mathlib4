@@ -19,7 +19,7 @@ This file defines various operations on products as bundled homomorphisms.
 
 assert_not_exists AddMonoidWithOne MonoidWithZero
 
-variable {ι α I : Type*}
+variable {ι I : Type*}
 variable {f : I → Type*} {M N : ι → Type*}
 
 section MulHom

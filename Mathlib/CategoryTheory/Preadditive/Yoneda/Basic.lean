@@ -27,7 +27,7 @@ embedding in the expected way and deduce that the preadditive Yoneda embedding i
 
 universe v u u₁
 
-open CategoryTheory.Preadditive Opposite CategoryTheory.Limits CategoryTheory.Functor
+open CategoryTheory.Preadditive Opposite CategoryTheory.Functor
 
 noncomputable section
 

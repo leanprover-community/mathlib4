@@ -18,15 +18,10 @@ interpreted as linear maps `E → F → G` as usual (and similarly for semilinea
 
 suppress_compilation
 
-open Filter hiding map_smul
-open scoped NNReal Topology Uniformity
-
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
 variable {𝕜 𝕜₂ 𝕜₃ E Eₗ E' Eₗ' F Fₗ F' Fₗ' G Gₗ G' Gₗ' : Type*}
 
 section SemiNormed
-
-open ContinuousLinearMap
 
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup Eₗ] [SeminormedAddCommGroup F]
   [SeminormedAddCommGroup Fₗ] [SeminormedAddCommGroup G] [SeminormedAddCommGroup Gₗ]
@@ -47,8 +42,6 @@ variable
 namespace ContinuousLinearMap
 
 section OpNorm
-
-open Real
 
 theorem opNorm_ext [RingHomIsometric σ₁₃] (f : E →SL[σ₁₂] F) (g : E →SL[σ₁₃] G)
     (h : ∀ x, ‖f x‖ = ‖g x‖) : ‖f‖ = ‖g‖ :=
@@ -333,7 +326,7 @@ theorem norm_compSL_le : ‖compSL E F G σ₁₂ σ₂₃‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one
     fun f g => by simpa only [one_mul] using! opNorm_comp_le f g
 
-variable {σ₁₂ σ₂₃ E F G E' F' G'}
+variable {σ₁₂ σ₂₃ E' F' G'}
 
 @[simp]
 theorem compSL_apply (f : F' →SL[σ₂₃] G') (g : E' →SL[σ₁₂] F') :
@@ -350,7 +343,7 @@ theorem _root_.Continuous.clm_comp_const {X} [TopologicalSpace X] {g : X → F' 
     Continuous (fun x => (g x).comp f : X → E' →SL[σ₁₃] G') :=
   (ContinuousLinearMap.flip (compSL E' F' G' σ₁₂ σ₂₃) f).continuous.comp hg
 
-variable (𝕜 σ₁₂ σ₂₃ E E' Fₗ Fₗ' Gₗ Gₗ')
+variable (𝕜 E' Fₗ Fₗ' Gₗ Gₗ')
 
 /-- Composition of continuous linear maps as a continuous bilinear map. -/
 def compL : (Fₗ' →L[𝕜] Gₗ') →L[𝕜] (E' →L[𝕜] Fₗ') →L[𝕜] E' →L[𝕜] Gₗ' :=
@@ -427,7 +420,7 @@ lemma bilinearComp_zero_left {f : E' →SL[σ₁₃] F' →SL[σ₂₃] G'} {gF 
 lemma bilinearComp_zero_right {f : E' →SL[σ₁₃] F' →SL[σ₂₃] G'} {gE : E'' →SL[σ₁'] E'} :
     bilinearComp f gE (0 : F'' →SL[σ₂'] F') = 0 := by ext; simp
 
-variable [RingHomIsometric σ₁₃] [RingHomIsometric σ₁'] [RingHomIsometric σ₂'] [IsNormableSpace 𝕜 E']
+variable [IsNormableSpace 𝕜 E']
 
 /-- Derivative of a continuous bilinear map `f : E →L[𝕜] F →L[𝕜] G` interpreted as a map `E × F → G`
 at point `p : E × F` evaluated at `q : E × F`, as a continuous bilinear map. -/

@@ -30,7 +30,7 @@ public section
 
 universe v u
 
-open CategoryTheory MorphismProperty Limits
+open CategoryTheory Limits
 
 namespace CategoryTheory.MorphismProperty
 

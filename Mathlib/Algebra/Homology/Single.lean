@@ -22,7 +22,8 @@ an augmented exact complex of projectives.)
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Category Limits
+open scoped ZeroObject
 
 universe v u
 

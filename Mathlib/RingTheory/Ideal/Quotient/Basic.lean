@@ -29,7 +29,7 @@ See `RingCon.Quotient` for quotients of (possibly non-commutative) semirings.
 
 open Set
 
-variable {ι ι' R : Type*} [Ring R] (I J : Ideal R) {a b : R}
+variable {ι ι' R : Type*} [Ring R] (I : Ideal R)
 
 namespace Ideal.Quotient
 
@@ -39,7 +39,7 @@ lemma mk_span_range (f : ι → R) [(span (range f)).IsTwoSided] (i : ι) :
   rw [Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span ⟨i, rfl⟩
 
-variable {I} {x y : R}
+variable {I}
 
 theorem zero_eq_one_iff : (0 : R ⧸ I) = 1 ↔ I = ⊤ :=
   eq_comm.trans <| (Submodule.Quotient.mk_eq_zero _).trans (eq_top_iff_one _).symm
@@ -94,7 +94,6 @@ theorem isDomain_iff_prime : IsDomain (R ⧸ I) ↔ I.IsPrime := by
   refine ⟨fun H => ⟨zero_ne_one_iff.1 ?_, fun {x y} h => ?_⟩, fun h => inferInstance⟩
   · exact zero_ne_one
   · simp only [← eq_zero_iff_mem, (mk I).map_mul] at h ⊢
-    have := @IsDomain.to_noZeroDivisors (R ⧸ I) _ H
     exact eq_zero_or_eq_zero_of_mul_eq_zero h
 
 set_option backward.isDefEq.respectTransparency false in

@@ -24,7 +24,7 @@ universe w'' w' w v u
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C]
 
@@ -831,7 +831,7 @@ def isoMk {E F : ZeroHypercover.{w} J S} (e : E.toPreZeroHypercover ≅ F.toPreZ
 
 section Functoriality
 
-variable {D : Type*} [Category* D] {F : C ⥤ D} {K : Precoverage D}
+variable {D : Type*} [Category* D] {K : Precoverage D}
 
 /-- The image of a `0`-hypercover under a functor. -/
 @[simps toPreZeroHypercover]

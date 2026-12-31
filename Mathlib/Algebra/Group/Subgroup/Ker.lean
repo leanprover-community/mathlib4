@@ -48,10 +48,8 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
 variable {G G' : Type*} [Group G] [Group G']
-variable {A : Type*} [AddGroup A]
 
 namespace MonoidHom
 

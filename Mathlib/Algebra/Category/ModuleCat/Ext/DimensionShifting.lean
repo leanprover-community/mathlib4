@@ -24,8 +24,6 @@ universe v u
 
 variable {R : Type u} [Ring R]
 
-variable {M : Type v} [AddCommGroup M] [Module R M] {N : Type v} [AddCommGroup N] [Module R N]
-
 open CategoryTheory Abelian
 
 /-- The standard short complex `0 → N → P → M → 0` with `P= R^{⊕M}` free. -/

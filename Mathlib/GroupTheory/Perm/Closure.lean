@@ -22,7 +22,7 @@ public import Mathlib.GroupTheory.Perm.Cycle.Basic
 
 public section
 
-open Equiv Function Finset
+open Function Finset
 
 variable {α β : Type*}
 

@@ -18,8 +18,6 @@ public section
 
 universe v u
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 /-- If the product `X ⨯ Y` and the equalizer of `π₁ ≫ f` and `π₂ ≫ g` exist, then the

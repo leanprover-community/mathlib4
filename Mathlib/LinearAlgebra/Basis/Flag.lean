@@ -30,8 +30,7 @@ namespace Module.Basis
 
 section Semiring
 
-variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {n : ℕ} {b : Basis (Fin n) R M}
-  {i j : Fin (n + 1)}
+variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {n : ℕ}
 
 /-- The subspace spanned by the first `k` vectors of the basis `b`. -/
 def flag (b : Basis (Fin n) R M) (k : Fin (n + 1)) : Submodule R M :=

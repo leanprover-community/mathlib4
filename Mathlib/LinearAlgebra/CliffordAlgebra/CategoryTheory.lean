@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat
 @[expose] public section
 
 universe v u
-open CategoryTheory
+open scoped CategoryTheory
 
 variable {R : Type u} [CommRing R]
 

@@ -292,12 +292,6 @@ noncomputable section Gluing
 
 namespace TopCat.Sheaf
 
-open TopologicalSpace Opposite CategoryTheory
-
-variable {C : Type u} [Category.{v} C] {X : TopCat.{w}}
-
-variable (F : X.Sheaf C) (U V : Opens X)
-
 open CategoryTheory.Limits
 
 /-- `F(U ⊔ V)` is isomorphic to the `eq_locus` of the two maps `F(U) × F(V) ⟶ F(U ⊓ V)`. -/

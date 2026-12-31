@@ -32,7 +32,7 @@ Definition of the integers mod n, and the field structure on the integers mod p.
 
 assert_not_exists Field Submodule TwoSidedIdeal
 
-open Function ZMod
+open Function
 
 namespace ZMod
 
@@ -1205,7 +1205,7 @@ future.
 -/
 
 section Module
-variable {n : ℕ} {S G : Type*} [AddCommGroup G] [SetLike S G] [AddSubgroupClass S G] {K : S} {x : G}
+variable {n : ℕ} {S G : Type*} [AddCommGroup G] [SetLike S G] [AddSubgroupClass S G] {K : S}
 
 section general
 variable [Module (ZMod n) G] {x : G}

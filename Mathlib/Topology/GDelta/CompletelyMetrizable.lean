@@ -21,7 +21,7 @@ a Polish space are Gδ.
 
 public section
 
-open Set Metric Topology TopologicalSpace Filter
+open Set Metric Topology Filter
 open scoped ENNReal
 
 namespace TopologicalSpace.IsCompletelyMetrizableSpace

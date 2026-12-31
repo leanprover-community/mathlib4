@@ -26,7 +26,7 @@ so they're private.
 set_option linter.privateModule false -- TODO: remove when we add the main theorem
 
 open Function Filter Metric Set
-open scoped Pointwise Topology
+open scoped Topology
 
 namespace Complex
 

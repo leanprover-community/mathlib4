@@ -17,7 +17,7 @@ public import Mathlib.Tactic.Spread
 
 assert_not_exists IsOrderedMonoid MonoidWithZero
 
-open Additive Multiplicative
+open Multiplicative
 
 variable {M : Type*}
 

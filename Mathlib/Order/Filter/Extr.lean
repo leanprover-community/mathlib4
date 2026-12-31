@@ -85,7 +85,8 @@ universe u v w x
 
 variable {α : Type u} {β : Type v} {γ : Type w} {δ : Type x}
 
-open Set Filter Relator
+open Set Filter
+open scoped Relator
 
 section Preorder
 

@@ -34,9 +34,9 @@ The conditional expectation of an `L²` function is defined in
 
 noncomputable section
 
-open TopologicalSpace MeasureTheory.Lp Filter ContinuousLinearMap
+open MeasureTheory.Lp Filter
 
-open scoped NNReal ENNReal Topology MeasureTheory
+open scoped ENNReal Topology
 
 namespace MeasureTheory
 

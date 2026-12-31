@@ -163,8 +163,6 @@ lemma krullTopology_mem_nhds_one_iff_of_normal (K L : Type*) [Field K] [Field L]
 
 section KrullT2
 
-open scoped Topology Filter
-
 /-- Let `L/E/K` be a tower of fields with `E/K` finite. Then `Gal(L/E)` is an open subgroup of
   `Gal(L/K)`. -/
 theorem IntermediateField.fixingSubgroup_isOpen {K L : Type*} [Field K] [Field L] [Algebra K L]

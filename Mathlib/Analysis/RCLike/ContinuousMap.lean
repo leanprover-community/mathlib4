@@ -31,7 +31,7 @@ variable {X : Type*} (𝕜 : Type*) [TopologicalSpace X] [RCLike 𝕜]
     spectrum ℝ (f.realToRCLike 𝕜) = spectrum ℝ f := by
   ext; simp [spectrum.mem_iff, isUnit_iff_forall_isUnit, RCLike.ext_iff (K := 𝕜)]
 
-open ComplexOrder
+open scoped ComplexOrder
 
 set_option backward.isDefEq.respectTransparency.types false in
 variable (X) in

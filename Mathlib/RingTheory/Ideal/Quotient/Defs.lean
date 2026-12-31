@@ -34,7 +34,7 @@ namespace Ideal
 
 open Set
 
-variable {R : Type u} [Ring R] (I J : Ideal R) {a b : R}
+variable {R : Type u} [Ring R] (I J : Ideal R) {a : R}
 variable {S : Type v}
 
 /-- The quotient `R/I` of a ring `R` by an ideal `I`,
