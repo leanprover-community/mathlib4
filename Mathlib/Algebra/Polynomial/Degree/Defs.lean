@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Data.Nat.Cast.WithTop
 public import Mathlib.Order.SuccPred.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Degree of univariate polynomials
 
@@ -38,11 +35,11 @@ namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b c d : R} {n m : ℕ}
+variable {R : Type u} {S : Type v} {a : R} {n m : ℕ}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 /-- `degree p` is the degree of the polynomial `p`, i.e. the largest `X`-exponent in `p`.
 `degree p = some n` when `p ≠ 0` and `n` is the highest power of `X` that appears in `p`, otherwise
@@ -257,7 +254,7 @@ end Semiring
 
 section NonzeroSemiring
 
-variable [Semiring R] [Nontrivial R] {p q : R[X]}
+variable [Semiring R] [Nontrivial R]
 
 @[simp]
 theorem degree_one : degree (1 : R[X]) = (0 : WithBot ℕ) :=
@@ -507,7 +504,7 @@ end Semiring
 
 section NontrivialSemiring
 
-variable [Semiring R] [Nontrivial R] {p q : R[X]} (n : ℕ)
+variable [Semiring R] [Nontrivial R] (n : ℕ)
 
 @[simp]
 theorem degree_X_pow : degree ((X : R[X]) ^ n) = n := by

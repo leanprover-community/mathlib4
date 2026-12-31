@@ -8,9 +8,6 @@ module
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Mathlib.Probability.Kernel.RadonNikodym
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute continuity of the composition of measures and kernels
 
@@ -31,9 +28,7 @@ or mutually singular.
 
 public section
 
-open ProbabilityTheory Filter
-
-open scoped ENNReal
+open ProbabilityTheory
 
 namespace MeasureTheory.Measure
 

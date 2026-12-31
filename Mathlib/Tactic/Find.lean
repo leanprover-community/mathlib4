@@ -10,9 +10,6 @@ public meta import Lean.Elab.Command
 public meta import Lean.HeadIndex
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `#find` command and tactic.
 
@@ -36,7 +33,7 @@ docstring would cause a panic in Lean if it tries to run the command.)
 
 public meta section
 
-open Lean Std
+open Lean
 open Lean.Meta
 open Lean.Elab
 

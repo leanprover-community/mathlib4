@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled subsemirings
 
@@ -154,7 +151,7 @@ initialize_simps_projections Subsemiring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subsemiring` obtained from an element of a `SubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R]
+protected def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R]
     (s : S) : Subsemiring R where
   carrier := s
   add_mem' := add_mem
@@ -406,9 +403,7 @@ end Subsemiring
 
 namespace RingHom
 
-variable {s : Subsemiring R} {σR : Type*} [SetLike σR R] [SubsemiringClass σR R]
-
-open Subsemiring
+variable {σR : Type*} [SetLike σR R] [SubsemiringClass σR R]
 
 /-- Restriction of a ring homomorphism to a subsemiring of the domain. -/
 def domRestrict (f : R →+* S) (s : σR) : s →+* S :=

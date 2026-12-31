@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
 import Mathlib.Analysis.RCLike.BoundedContinuous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extensionality of finite measures
 
@@ -24,7 +21,7 @@ measures coincide. In other words: If a subalgebra separates points, it separate
 
 public section
 
-open MeasureTheory Filter Real RCLike BoundedContinuousFunction
+open Filter Real RCLike BoundedContinuousFunction
 
 open scoped Topology
 

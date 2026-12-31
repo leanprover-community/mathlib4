@@ -9,9 +9,6 @@ public import Mathlib.Topology.Sheaves.Presheaf
 
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presheafed spaces
 
@@ -375,7 +372,7 @@ end PresheafedSpace
 
 end AlgebraicGeometry
 
-open AlgebraicGeometry AlgebraicGeometry.PresheafedSpace
+open AlgebraicGeometry
 
 variable {C}
 

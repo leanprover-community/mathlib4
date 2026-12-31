@@ -25,7 +25,7 @@ in the form of `LieAddGroup` and `ContMDiffSMul` instances.
 public section
 
 open Set ChartedSpace
-open scoped Topology Manifold
+open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   -- declare a charted space `M` over the pair `(E, H)`.
@@ -99,7 +99,7 @@ theorem ContDiff.comp_contMDiff {g : F → F'} {f : M → F} (hg : ContDiff 𝕜
 
 end Module
 
-/-! ### Linear maps between normed spaces are smooth -/
+/-! ## Linear maps between normed spaces are smooth -/
 
 theorem ContinuousLinearMap.contMDiff (L : E →L[𝕜] F) : CMDiff n L :=
   L.contDiff.contMDiff
@@ -145,7 +145,7 @@ nonrec theorem ContMDiffAt.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {x : M}
     CMDiffAt n (fun y ↦ (f y).postcomp F₁ : M → (F₁ →L[𝕜] F₂) →L[𝕜] (F₁ →L[𝕜] F₃)) x :=
   hf.clm_postcomp
 
-nonrec theorem ContMDiffOn.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {s : Set M}
+theorem ContMDiffOn.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {s : Set M}
     (hf : CMDiff[s] n f) :
     CMDiff[s] n (fun y ↦ (f y).postcomp F₁ : M → (F₁ →L[𝕜] F₂) →L[𝕜] (F₁ →L[𝕜] F₃)) := fun x hx ↦
   (hf x hx).clm_postcomp
@@ -247,7 +247,7 @@ theorem ContMDiff.clm_prodMap {g : M → F₁ →L[𝕜] F₃} {f : M → F₂ �
     (hg : CMDiff n g) (hf : CMDiff n f) : CMDiff n fun x => (g x).prodMap (f x) := fun x =>
   (hg x).clm_prodMap (hf x)
 
-/-! ### Continuous alternating maps between normed spaces are smooth -/
+/-! ## Continuous alternating maps between normed spaces are smooth -/
 
 variable {ι : Type*} [Fintype ι]
 

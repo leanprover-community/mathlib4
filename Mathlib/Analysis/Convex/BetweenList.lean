@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Data.List.Triplewise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Betweenness for lists of points.
 
@@ -26,7 +23,7 @@ This file defines notions of lists of points in an affine space being in order o
 
 variable (R : Type*) {V V' P P' : Type*}
 
-open AffineEquiv AffineMap
+open AffineMap
 
 namespace List
 
@@ -177,7 +174,7 @@ end OrderedRing
 section LinearOrderedField
 
 variable [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-  [AddCommGroup V] [Module R V] [AddTorsor V P] {x : P}
+  [AddCommGroup V] [Module R V] [AddTorsor V P]
 variable {R}
 
 lemma SortedLE.wbtw {l : List R} (h : l.SortedLE) : l.Wbtw R := by

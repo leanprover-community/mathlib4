@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Action.Basic
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categorical properties of `Action V G`
 
@@ -332,8 +329,8 @@ instance : Preadditive (Action V G) where
   homGroup X Y :=
     hom_injective.addCommGroup (M₂ := X.V ⟶ Y.V) _ zero_hom add_hom neg_hom sub_hom
       (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
-  add_comp := by intros; ext; exact Preadditive.add_comp _ _ _ _ _ _
-  comp_add := by intros; ext; exact Preadditive.comp_add _ _ _ _ _ _
+  add_comp := by intros; ext; exact Preadditive.add_comp ..
+  comp_add := by intros; ext; exact Preadditive.comp_add ..
 
 instance forget_additive : Functor.Additive (forget V G) where
 
@@ -364,8 +361,8 @@ instance : Linear R (Action V G) where
       add_smul := by intros; ext; exact add_smul _ _ _
       smul_add := by intros; ext; exact smul_add _ _ _
       mul_smul := by intros; ext; exact mul_smul _ _ _ }
-  smul_comp := by intros; ext; exact Linear.smul_comp _ _ _ _ _ _
-  comp_smul := by intros; ext; exact Linear.comp_smul _ _ _ _ _ _
+  smul_comp := by intros; ext; exact Linear.smul_comp ..
+  comp_smul := by intros; ext; exact Linear.comp_smul ..
 
 instance forget_linear : Functor.Linear R (forget V G) where
 

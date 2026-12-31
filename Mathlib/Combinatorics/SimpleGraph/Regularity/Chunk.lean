@@ -33,7 +33,7 @@ Once ported to mathlib4, this file will be a great golfing ground for Heather's 
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
@@ -110,8 +110,8 @@ private theorem card_nonuniformWitness_sdiff_biUnion_star (hV : V ∈ P.parts) (
     intro B hB
     unfold chunk
     split_ifs with h₁
-    · convert card_parts_equitabilise_subset_le _ (card_aux₁ h₁) hB
-    · convert card_parts_equitabilise_subset_le _ (card_aux₂ hP hU h₁) hB
+    · exact card_parts_equitabilise_subset_le _ (card_aux₁ h₁) hB
+    · exact card_parts_equitabilise_subset_le _ (card_aux₂ hP hU h₁) hB
   grw [sum_const, smul_eq_mul, card_filter_atomise_le_two_pow (s := U) hX,
     Finpartition.card_nonuniformWitnesses_le, filter_subset]
 
@@ -505,6 +505,6 @@ theorem edgeDensity_chunk_uniform [Nonempty α] (hPα : #P.parts * 16 ^ #P.parts
     rw [card_product, cast_mul, card_chunk (m_pos hPα).ne', card_chunk (m_pos hPα).ne', ←
       cast_mul, ← mul_pow]; norm_cast
   simp_rw [key]
-  convert sum_div_card_sq_le_sum_sq_div_card (α := ℝ)
+  exact sum_div_card_sq_le_sum_sq_div_card (α := ℝ)
 
 end SzemerediRegularity

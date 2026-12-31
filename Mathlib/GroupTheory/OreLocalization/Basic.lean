@@ -26,8 +26,8 @@ a denominator `s : S`.
 
 ## References
 
-* <https://ncatlab.org/nlab/show/Ore+localization>
-* [Zoran Škoda, *Noncommutative localization in noncommutative geometry*][skoda2006]
+* {url}`https://ncatlab.org/nlab/show/Ore+localization`
+* {cite "skoda2006"}[Z. Škoda, _Noncommutative localization in noncommutative geometry_]
 
 ## Tags
 
@@ -38,7 +38,7 @@ localization, Ore, non-commutative
 Some of the declarations are marked reducible to avoid diamonds with
 `Mathlib/Algebra/Module/LocalizedModule/Basic.lean`. This causes a significant performance
 regression, most notably in `Mathlib/AlgebraicGeometry/AffineSpace.lean`.
-Also see https://github.com/leanprover-community/mathlib4/pull/31862.
+Also see {url}`https://github.com/leanprover-community/mathlib4/pull/31862`.
 
 We shall investigate if there are ways to improve performances. For example by introducing
 typeclasses to unify the two constructions on this and `LocalizedModule`, or by marking some

@@ -15,6 +15,7 @@ We give an equivalent formulation of the sheaf condition.
 
 Given any indexed type `ι`, we define `overlap ι`,
 a category with objects corresponding to
+
 * individual open sets, `single i`, and
 * intersections of pairs of open sets, `pair i j`,
   with morphisms from `pair i j` to both `single i` and `single j`.
@@ -26,6 +27,7 @@ and in fact this is a limit cone.
 
 A presheaf `F : Presheaf C X` is a sheaf precisely if it preserves this limit.
 We express this in two equivalent ways, as
+
 * `isLimit (F.mapCone (cone U))`, or
 * `preservesLimit (diagram U) F`
 
@@ -41,7 +43,7 @@ noncomputable section
 
 universe w
 
-open TopologicalSpace TopCat Opposite CategoryTheory CategoryTheory.Limits
+open TopologicalSpace Opposite CategoryTheory CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {X : TopCat.{w}}
 
@@ -49,7 +51,8 @@ namespace TopCat.Presheaf
 
 section
 
-/-- An alternative formulation of the sheaf condition
+/--
+An alternative formulation of the sheaf condition
 (which we prove equivalent to the usual one below as
 `isSheaf_iff_isSheafPairwiseIntersections`).
 
@@ -59,7 +62,8 @@ A presheaf is a sheaf if `F` sends the cone `(Pairwise.cocone U).op` to a limit 
 def IsSheafPairwiseIntersections (F : Presheaf C X) : Prop :=
   ∀ ⦃ι : Type w⦄ (U : ι → Opens X), Nonempty (IsLimit (F.mapCone (Pairwise.cocone U).op))
 
-/-- An alternative formulation of the sheaf condition
+/--
+An alternative formulation of the sheaf condition
 (which we prove equivalent to the usual one below as
 `isSheaf_iff_isSheafPreservesLimitPairwiseIntersections`).
 
@@ -300,8 +304,6 @@ namespace TopCat.Sheaf
 
 variable (F : X.Sheaf C) (U V : Opens X)
 
-open CategoryTheory.Limits
-
 /-- For a sheaf `F`, `F(U ⊔ V)` is the pullback of `F(U) ⟶ F(U ⊓ V)` and `F(V) ⟶ F(U ⊓ V)`.
 This is the pullback cone. -/
 def interUnionPullbackCone :
@@ -349,7 +351,7 @@ def interUnionPullbackConeLift : s.pt ⟶ F.obj.obj (op (U ⊔ V)) := by
           { app := ?_
             naturality := ?_ }⟩ ≫
       F.obj.map (eqToHom hι).op
-  · rintro ((_ | _) | (_ | _))
+  · rintro ((- | -) | (- | -))
     exacts [s.fst, s.snd, s.fst ≫ F.obj.map (homOfLE inf_le_left).op,
       s.snd ≫ F.obj.map (homOfLE inf_le_left).op]
   rintro ⟨i⟩ ⟨j⟩ f
@@ -404,7 +406,7 @@ def isLimitPullbackCone : IsLimit (interUnionPullbackCone F U V) := by
   · intro m h₁ h₂
     rw [← cancel_mono (F.obj.map (eqToHom hι.symm).op)]
     apply (F.presheaf.isSheaf_iff_isSheafPairwiseIntersections.mp F.property ι).some.hom_ext
-    rintro ((_ | _) | (_ | _)) <;>
+    rintro ((- | -) | (- | -)) <;>
     rw [Category.assoc, Category.assoc, Functor.mapCone_π_app, ← F.obj.map_comp]
     · convert! h₁
       apply interUnionPullbackConeLift_left

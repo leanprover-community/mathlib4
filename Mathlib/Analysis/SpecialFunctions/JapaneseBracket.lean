@@ -15,20 +15,20 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # Japanese Bracket
 
-In this file, we show that Japanese bracket $(1 + \|x\|^2)^{1/2}$ can be estimated from above
-and below by $1 + \|x\|$.
-The functions $(1 + \|x\|^2)^{-r/2}$ and $(1 + |x|)^{-r}$ are integrable provided that `r` is larger
-than the dimension.
+In this file, we show that Japanese bracket $`(1 + \|x\|^2)^{1/2}` can be estimated from above
+and below by $`1 + \|x\|`.
+The functions $`(1 + \|x\|^2)^{-r/2}` and $`(1 + |x|)^{-r}` are integrable provided that `r` is
+larger than the dimension.
 
 ## Main statements
 
-* `integrable_one_add_norm`: the function $(1 + |x|)^{-r}$ is integrable
+* `integrable_one_add_norm`: the function $`(1 + |x|)^{-r}` is integrable
 * `integrable_jap` the Japanese bracket is integrable
 -/
 
 public section
 
-open scoped NNReal Filter Topology ENNReal
+open scoped ENNReal
 
 open Filter Set Real MeasureTheory Module
 
@@ -75,7 +75,7 @@ variable {E}
 theorem finite_integral_rpow_sub_one_pow_aux {r : ℝ} (n : ℕ) (hnr : (n : ℝ) < r) :
     (∫⁻ x : ℝ in Ioc 0 1, ENNReal.ofReal ((x ^ (-r⁻¹) - 1) ^ n)) < ∞ := by
   have hr : 0 < r := lt_of_le_of_lt n.cast_nonneg hnr
-  have h_int x (hx : x ∈ Ioc (0 : ℝ) 1) := by
+  have h_int x (hx : x ∈ Ioc (0 : ℝ) 1) :=
     calc
       ENNReal.ofReal ((x ^ (-r⁻¹) - 1) ^ n) ≤ .ofReal ((x ^ (-r⁻¹) - 0) ^ n) := by
         gcongr

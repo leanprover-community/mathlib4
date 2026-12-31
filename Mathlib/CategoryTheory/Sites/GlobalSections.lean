@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Global sections of sheaves
 
@@ -50,7 +47,7 @@ on a terminal object and `Functor.sectionsFunctor`.
 
 universe u v w u₂ v₂
 
-open CategoryTheory Limits Sheaf Opposite GrothendieckTopology
+open CategoryTheory Limits Sheaf Opposite
 
 namespace CategoryTheory
 

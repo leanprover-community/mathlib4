@@ -19,7 +19,7 @@ as a subalgebra of the field `K` over `A`.
 
 namespace Localization
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {A : Type*} (K : Type*) [CommRing A] (S : Submonoid A) (hS : S ≤ A⁰)
 
@@ -68,7 +68,8 @@ instance isFractionRing_range_mapToFractionRing (B : Type*) [CommRing B] [Algebr
     [IsLocalization S B] (hS : S ≤ A⁰) : IsFractionRing (mapToFractionRing K S B hS).range K :=
   IsFractionRing.isFractionRing_of_isLocalization S _ _ hS
 
-/-- Given a commutative ring `A` with fraction ring `K`, and a submonoid `S` of `A` which
+/--
+Given a commutative ring `A` with fraction ring `K`, and a submonoid `S` of `A` which
 contains no zero divisor, this is the localization of `A` at `S`, considered as
 a subalgebra of `K` over `A`.
 
@@ -112,7 +113,8 @@ theorem mem_range_mapToFractionRing_iff_ofField (B : Type*) [CommRing B] [Algebr
   rw [Units.val_inv_eq_inv_val]
   rfl
 
-/-- Given a domain `A` with fraction field `K`, and a submonoid `S` of `A` which
+/--
+Given a domain `A` with fraction field `K`, and a submonoid `S` of `A` which
 contains no zero divisor, this is the localization of `A` at `S`, considered as
 a subalgebra of `K` over `A`.
 

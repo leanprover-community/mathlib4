@@ -18,19 +18,17 @@ This file contains lemmas about integers, which require further imports than
 
 public section
 
-open Nat
-
 namespace Int
 
 theorem le_natCast_sub (m n : ℕ) : (m - n : ℤ) ≤ ↑(m - n : ℕ) := by
   lia
 
-/-! ### `succ` and `pred` -/
+/-! ## `succ` and `pred` -/
 
 theorem succ_natCast_pos (n : ℕ) : 0 < (n : ℤ) + 1 :=
   lt_add_one_iff.mpr (by simp)
 
-/-! ### `natAbs` -/
+/-! ## `natAbs` -/
 
 theorem natAbs_eq_iff_sq_eq {a b : ℤ} : a.natAbs = b.natAbs ↔ a ^ 2 = b ^ 2 := by
   rw [sq, sq]
@@ -95,7 +93,7 @@ theorem injOn_natAbs_Iic : InjOn natAbs (Iic 0) :=
 
 end Intervals
 
-/-! ### bitwise ops
+/-! ## bitwise ops
 
 This lemma is orphaned from `Data.Int.Bitwise` as it also requires material from `Data.Int.Order`.
 -/

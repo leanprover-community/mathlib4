@@ -9,12 +9,12 @@ public import Mathlib.Probability.CondVar
 public import Mathlib.Probability.Distributions.Binomial
 
 open MeasureTheory
-open scoped ProbabilityTheory unitInterval
+open scoped unitInterval
 
 namespace ProbabilityTheory
 variable {Ω : Type*} {m : MeasurableSpace Ω} {P : Measure Ω} {n : ℕ} {p : I} {X : Ω → ℝ}
 
-/-- **Conditional variance of a binomial random variable**.
+/-- *Conditional variance of a binomial random variable*.
 
 The conditional variance of a binomial random variable is the product of the conditional
 probabilities that it's equal to `0` and that it's equal to `1`. -/

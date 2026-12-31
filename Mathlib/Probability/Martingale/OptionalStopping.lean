@@ -18,7 +18,7 @@ stopped value of `f` at `τ` has expectation smaller than its stopped value at `
 This file also contains Doob's maximal inequality: given a non-negative submartingale `f`, for all
 `ε : ℝ≥0`, we have `ε • μ {ε ≤ f* n} ≤ ∫ ω in {ε ≤ f* n}, f n` where `f * n ω = max_{k ≤ n}, f k ω`.
 
-### Main results
+## Main results
 
 * `MeasureTheory.submartingale_iff_expected_stoppedValue_mono`: the optional stopping theorem.
 * `MeasureTheory.Submartingale.stoppedProcess`: the stopped process of a submartingale with
@@ -28,7 +28,7 @@ This file also contains Doob's maximal inequality: given a non-negative submarti
 
 public section
 
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
+open scoped NNReal ProbabilityTheory
 
 namespace MeasureTheory
 
@@ -40,7 +40,7 @@ expectation of `stoppedValue f τ` is less than or equal to the expectation of `
 This is the forward direction of the optional stopping theorem. -/
 theorem Submartingale.expected_stoppedValue_mono {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] [PartialOrder E] [IsOrderedAddMonoid E]
-    [IsOrderedModule ℝ E] [ClosedIciTopology E] [SigmaFiniteFiltration μ 𝒢] {f : ℕ → Ω → E}
+    [IsOrderedModule ℝ E] [OrderClosedTopology E] [SigmaFiniteFiltration μ 𝒢] {f : ℕ → Ω → E}
     (hf : Submartingale f 𝒢 μ) (hτ : IsStoppingTime 𝒢 τ) (hπ : IsStoppingTime 𝒢 π) (hle : τ ≤ π)
     {N : ℕ} (hbdd : ∀ ω, π ω ≤ N) : μ[stoppedValue f τ] ≤ μ[stoppedValue f π] := by
   rw [← sub_nonneg, ← integral_sub', stoppedValue_sub_eq_sum' hle hbdd]
@@ -79,7 +79,7 @@ theorem submartingale_of_expected_stoppedValue_mono [SigmaFiniteFiltration μ �
     integral_piecewise (𝒢.le _ _ hs) (hint _).integrableOn (hint _).integrableOn, ←
     integral_add_compl (𝒢.le _ _ hs) (hint j), add_le_add_iff_right] at hf
 
-/-- **The optional stopping theorem** (fair game theorem): a strongly adapted integrable process `f`
+/-- *The optional stopping theorem* (fair game theorem): a strongly adapted integrable process `f`
 is a submartingale if and only if for all bounded stopping times `τ` and `π` such that `τ ≤ π`, the
 stopped value of `f` at `τ` has expectation smaller than its stopped value at `π`. -/
 theorem submartingale_iff_expected_stoppedValue_mono [SigmaFiniteFiltration μ 𝒢]
@@ -134,7 +134,7 @@ theorem smul_le_stoppedValue_hittingBtwn [IsFiniteMeasure μ] (hsub : Submarting
   · exact ENNReal.mul_ne_top (by simp) (measure_ne_top _ _)
   · exact le_trans (mul_nonneg ε.coe_nonneg ENNReal.toReal_nonneg) h
 
-/-- **Doob's maximal inequality**: Given a non-negative submartingale `f`, for all `ε : ℝ≥0`,
+/-- *Doob's maximal inequality*: Given a non-negative submartingale `f`, for all `ε : ℝ≥0`,
 we have `ε • μ {ε ≤ f* n} ≤ ∫ ω in {ε ≤ f* n}, f n` where `f* n ω = max_{k ≤ n}, f k ω`.
 
 In some literature, the Doob's maximal inequality refers to what we call Doob's Lp inequality

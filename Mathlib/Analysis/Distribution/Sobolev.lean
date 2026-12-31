@@ -44,8 +44,8 @@ The bundled variant of `TemperedDistribution.MemSobolev` is called `BesselPotent
 
 ## References
 
-* [M. Taylor, *Partial Differential Equations 1*][taylorPDE1]
-* [W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*][mclean2000]
+* {cite "taylorPDE1"}[M. Taylor, _Partial Differential Equations 1_]
+* {cite "mclean2000"}[W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_]
 -/
 
 @[expose] public noncomputable section
@@ -54,8 +54,8 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-open FourierTransform TemperedDistribution ENNReal MeasureTheory
-open scoped SchwartzMap
+open FourierTransform MeasureTheory
+open scoped SchwartzMap ENNReal
 
 namespace TemperedDistribution
 
@@ -64,11 +64,13 @@ section normed
 variable [NormedSpace ℂ F]
 
 variable (E F) in
-/-- The Bessel potential operator is the Fourier multiplier with the function
+/--
+The Bessel potential operator is the Fourier multiplier with the function
 `(1 + ‖x‖ ^ 2) ^ (s / 2)`.
 
 Note that due to the convention of the Fourier transform, this is the operator
-`(1 - (2 * π) ^ (-2) • Δ) ^ (s / 2)` not `(1 - Δ) ^ (s / 2)`. -/
+`(1 - (2 * π) ^ (-2) • Δ) ^ (s / 2)` not `(1 - Δ) ^ (s / 2)`.
+-/
 def besselPotential (s : ℝ) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F) :=
   fourierMultiplierCLM F (fun x ↦ ((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ))
 
@@ -131,8 +133,6 @@ section inner
 
 variable [InnerProductSpace ℂ F]
 
-open FourierTransform
-
 @[simp]
 theorem fourier_besselPotential_eq_smulLeftCLM_fourier_apply (s : ℝ) (f : 𝓢'(E, F)) :
     𝓕 (besselPotential E F s f) =
@@ -145,10 +145,12 @@ section normed
 
 variable [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- A tempered distribution `f` is a Sobolev function of order `s` if there exists an `Lp` function
+/--
+A tempered distribution `f` is a Sobolev function of order `s` if there exists an `Lp` function
 `f'` such that `𝓕⁻ (1 + ‖x‖ ^ 2) ^ (s / 2) 𝓕 f = f'`.
 
-The bundled variant of these variant of Sobolev functions is called `BesselPotentialSpace`. -/
+The bundled variant of these variant of Sobolev functions is called `BesselPotentialSpace`.
+-/
 def MemSobolev (s : ℝ) (p : ℝ≥0∞) [hp : Fact (1 ≤ p)] (f : 𝓢'(E, F)) : Prop :=
   ∃ (f' : Lp F p (volume : Measure E)),
     besselPotential E F s f = f'
@@ -230,10 +232,12 @@ theorem memSobolev_zero_iff_exists_fourier {f : 𝓢'(E, F)} :
     MemSobolev 0 2 f ↔ ∃ (f' : Lp F 2 (volume : Measure E)), 𝓕 f = f' := by
   simp [memSobolev_iff_exists_smulLeftCLM_fourier]
 
-/-- The Fourier transform of a Sobolev function of order `s` with `s > d / 2` can be represented by
+/--
+The Fourier transform of a Sobolev function of order `s` with `s > d / 2` can be represented by
 a `L1` function.
 
-This is the main calculation of the Sobolev embedding theorem. -/
+This is the main calculation of the Sobolev embedding theorem.
+-/
 theorem MemSobolev.fourier_memL1 {s : ℝ} (hs : Module.finrank ℝ E < 2 * s) {f : 𝓢'(E, F)}
     (hf : MemSobolev s 2 f) :
     ∃ (v : Lp F 1 (volume : Measure E)), 𝓕 f = (v : 𝓢'(E, F)) := by
@@ -305,7 +309,7 @@ theorem MemSobolev.mono {s s' : ℝ} (h : s' ≤ s) {f : 𝓢'(E, F)} (hf : MemS
 
 section LineDeriv
 
-open scoped LineDeriv Laplacian Real
+open scoped LineDeriv Laplacian
 
 /-- The directional derivative maps `H ^ s` to `H ^ {s - 1}`. -/
 theorem MemSobolev.lineDerivOp {s : ℝ} {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) {m : E} :

@@ -21,19 +21,18 @@ definable.
 
 ## Main Results
 
-- `presburger.definable_iff_isSemilinearSet`: a set is Presburger definable in `ℕ` if and only if it
+* `presburger.definable_iff_isSemilinearSet`: a set is Presburger definable in `ℕ` if and only if it
   is semilinear.
-- `presburger.definable₁_iff_ultimately_periodic`: in the 1-dimensional case, a set is Presburger
+* `presburger.definable₁_iff_ultimately_periodic`: in the 1-dimensional case, a set is Presburger
   arithmetic definable in `ℕ` if and only if it is ultimately periodic, i.e. periodic after some
   number `k`.
-- `presburger.mul_not_definable`: the graph of multiplication is not Presburger definable in `ℕ`.
+* `presburger.mul_not_definable`: the graph of multiplication is not Presburger definable in `ℕ`.
 
 ## References
 
-* [Seymour Ginsburg and Edwin H. Spanier, *Bounded ALGOL-Like Languages*][ginsburg1964]
-* [Seymour Ginsburg and Edwin H. Spanier, *Semigroups, Presburger Formulas, and
-  Languages*][ginsburg1966]
-* [Samuel Eilenberg and M. P. Schützenberger, *Rational Sets in Commutative Monoids*][eilenberg1969]
+* {cite "ginsburg1964"}[S. Ginsburg, E. H. Spanier, _Bounded ALGOL-Like Languages_]
+* {cite "ginsburg1966"}[S. Ginsburg, E. Spanier, _Semigroups, Presburger Formulas, and Languages_]
+* {cite "eilenberg1969"}[S. Eilenberg, M.-P. Schützenberger, _Rational Sets in Commutative Monoids_]
 -/
 
 public section

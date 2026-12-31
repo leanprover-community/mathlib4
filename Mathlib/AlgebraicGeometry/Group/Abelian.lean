@@ -16,7 +16,7 @@ import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 ## Main results
 
-- `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`:
+* `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`:
   A proper geometrically integral group scheme over a field is commutative.
 -/
 
@@ -28,9 +28,10 @@ namespace AlgebraicGeometry
 
 universe u
 
-variable {K : Type u} [Field K] {X : Scheme.{u}}
+variable {K : Type u} [Field K]
 
-open MonoidalCategory CartesianMonoidalCategory MonObj
+open CartesianMonoidalCategory MonObj
+open scoped MonoidalCategory
 
 instance (G : Over (Spec (.of K))) [GrpObj G] : IsClosedImmersion η[G].left :=
   isClosedImmersion_of_comp_eq_id (Y := Spec (.of K)) G.hom η[G].left (by simp)
@@ -45,7 +46,6 @@ theorem isCommMonObj_of_isProper_of_isIntegral_tensorObj_of_isAlgClosed [IsAlgCl
   have : Nonempty G.left := ⟨η[G].left point⟩
   have : IsProper (G ⊗ G).hom := by dsimp; infer_instance
   have : JacobsonSpace (G ⊗ G).left := LocallyOfFiniteType.jacobsonSpace (Y := Spec _) (G ⊗ G).hom
-  have : Surjective G.hom := ⟨Function.surjective_to_subsingleton (α := G.left) (β := Spec _) _⟩
   have : IsProper (fst G G).left := by dsimp; infer_instance
   have : Surjective (fst G G).left := by dsimp; infer_instance
   have : IsProper ((GrpObj.commutator G).left ≫ G.hom) := by rw [Over.w]; infer_instance

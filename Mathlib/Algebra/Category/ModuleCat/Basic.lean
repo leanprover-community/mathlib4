@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2019 Robert A. Spencer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Robert A. Spencer, Markus Himmel
+Authors: Robert A. Spencer, Julia Himmel
 -/
 module
 
@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
-
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The category of `R`-modules
@@ -44,8 +39,6 @@ open CategoryTheory
 
 open CategoryTheory.Limits
 
-open CategoryTheory.Limits.WalkingParallelPair
-
 universe v u
 
 variable (R : Type u) [Ring R]
@@ -74,7 +67,7 @@ instance : CoeSort (ModuleCat.{v} R) (Type v) :=
 
 attribute [coe] ModuleCat.carrier
 
-/-- The object in the category of R-algebras associated to a type equipped with the appropriate
+/-- The object in the category of R-modules associated to a type equipped with the appropriate
 typeclasses. This is the preferred way to construct a term of `ModuleCat R`. -/
 abbrev of (X : Type v) [AddCommGroup X] [Module R X] : ModuleCat.{v} R :=
   ⟨X⟩
@@ -217,33 +210,33 @@ end
 definitional equality issues. -/
 lemma forget_obj {M : ModuleCat.{v} R} : (forget (ModuleCat.{v} R)).obj M = M := rfl
 
-instance hasForgetToAddCommGroup : HasForget₂ (ModuleCat R) AddCommGrpCat where
+instance hasForgetToAddCommGroup : HasForget₂ (ModuleCat.{v} R) AddCommGrpCat where
   forget₂ :=
     { obj := fun M => ↧M
       map := fun f => AddCommGrpCat.ofHom f.hom.toAddMonoidHom }
 
 @[simp]
-theorem forget₂_obj (X : ModuleCat R) :
-    (forget₂ (ModuleCat R) AddCommGrpCat).obj X = ↧X :=
+theorem forget₂_obj (X : ModuleCat.{v} R) :
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).obj X = ↧X :=
   rfl
 
 theorem forget₂_obj_moduleCat_of (X : Type v) [AddCommGroup X] [Module R X] :
-    (forget₂ (ModuleCat R) AddCommGrpCat).obj (of R X) = ↧X :=
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).obj (of R X) = ↧X :=
   rfl
 
 @[simp]
-theorem forget₂_map (X Y : ModuleCat R) (f : X ⟶ Y) :
-    (forget₂ (ModuleCat R) AddCommGrpCat).map f = AddCommGrpCat.ofHom f.hom :=
+theorem forget₂_map (X Y : ModuleCat.{v} R) (f : X ⟶ Y) :
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map f = AddCommGrpCat.ofHom f.hom :=
   rfl
 
-instance : Inhabited (ModuleCat R) :=
+instance : Inhabited (ModuleCat.{v} R) :=
   ⟨of R PUnit⟩
 
-@[simp] theorem of_coe (X : ModuleCat R) : of R X = X := rfl
+@[simp] theorem of_coe (X : ModuleCat.{v} R) : of R X = X := rfl
 
 variable {R}
 
-theorem isZero_of_subsingleton (M : ModuleCat R) [Subsingleton M] : IsZero M where
+theorem isZero_of_subsingleton (M : ModuleCat.{v} R) [Subsingleton M] : IsZero M where
   unique_to X := ⟨⟨⟨ofHom (0 : M →ₗ[R] X)⟩, fun f => by
     ext x
     rw [Subsingleton.elim x (0 : M)]
@@ -358,7 +351,7 @@ def homAddEquiv : (M ⟶ N) ≃+ (M →ₗ[R] N) :=
 theorem subsingleton_of_isZero (h : IsZero M) : Subsingleton M := by
   refine subsingleton_of_forall_eq 0 (fun x ↦ ?_)
   rw [← LinearMap.id_apply (R := R) x, ← ModuleCat.hom_id]
-  simp only [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h, hom_zero, LinearMap.zero_apply]
+  simp [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h]
 
 lemma isZero_iff_subsingleton : IsZero M ↔ Subsingleton M where
   mp := subsingleton_of_isZero
@@ -416,7 +409,7 @@ namespace Algebra
 
 variable {S₀ : Type u₀} [CommSemiring S₀] {S : Type u} [Ring S] [Algebra S₀ S]
 
-variable {M N : ModuleCat.{v} S}
+variable {M : ModuleCat.{v} S}
 
 /--
 Let `S` be an `S₀`-algebra. Then `S`-modules are modules over `S₀`.
@@ -473,7 +466,7 @@ variable (M N : ModuleCat.{v} R)
 
 /-- The scalar multiplication on an object of `ModuleCat R` considered as
 a morphism of rings from `R` to the endomorphisms of the underlying abelian group. -/
-def smul : R →+* End ((forget₂ (ModuleCat R) AddCommGrpCat).obj M) where
+def smul : R →+* End ((forget₂ (ModuleCat.{v} R) AddCommGrpCat).obj M) where
   toFun r := .of (AddCommGrpCat.ofHom
     { toFun := fun (m : M) => r • m
       map_zero' := by rw [smul_zero]
@@ -484,8 +477,8 @@ def smul : R →+* End ((forget₂ (ModuleCat R) AddCommGrpCat).obj M) where
   map_add' r s := by ext; simp [add_smul]
 
 lemma smul_naturality {M N : ModuleCat.{v} R} (f : M ⟶ N) (r : R) :
-    (forget₂ (ModuleCat R) AddCommGrpCat).map f ≫ (N.smul r).asHom =
-      (M.smul r).asHom ≫ (forget₂ (ModuleCat R) AddCommGrpCat).map f := by
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map f ≫ (N.smul r).asHom =
+      (M.smul r).asHom ≫ (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map f := by
   ext x
   exact (f.hom.map_smul r x).symm
 
@@ -493,7 +486,7 @@ variable (R) in
 /-- The scalar multiplication on `ModuleCat R` considered as a morphism of rings
 to the endomorphisms of the forgetful functor to `AddCommGrpCat`. -/
 @[simps]
-def smulNatTrans : R →+* End (forget₂ (ModuleCat R) AddCommGrpCat) where
+def smulNatTrans : R →+* End (forget₂ (ModuleCat.{v} R) AddCommGrpCat) where
   toFun r := .of
     { app M := (M.smul r).asHom
       naturality := fun _ _ _ => smul_naturality _ r }
@@ -555,11 +548,11 @@ def homMk : M ⟶ N where
   hom'.map_smul' r x := congr($(hφ r) x).symm
 
 lemma forget₂_map_homMk :
-    (forget₂ (ModuleCat R) AddCommGrpCat).map (homMk φ hφ) = φ := rfl
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat).map (homMk φ hφ) = φ := rfl
 
 /-- Constructor for isomorphisms in `ModuleCat R` taking an isomorphism in `AddCommGrpCat`
 and a compatibility condition. -/
-def isoMk (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+def isoMk (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     M ≅ N :=
   LinearEquiv.toModuleIso
@@ -567,19 +560,19 @@ def isoMk (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
       map_smul' r x := congr($(hφ r) x).symm }
 
 @[simp]
-lemma isoMk_hom (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+lemma isoMk_hom (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     (isoMk φ hφ).hom = homMk φ.hom hφ :=
   rfl
 
 @[simp]
-lemma isoMk_inv (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+lemma isoMk_inv (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     (isoMk φ hφ).inv = homMk φ.inv (ModuleCat.smul_naturality (isoMk φ hφ).inv) :=
   rfl
 
 @[simp]
-lemma isoMk_symm (φ : (forget₂ (ModuleCat R) Ab).obj M ≅ (forget₂ _ _).obj N)
+lemma isoMk_symm (φ : (forget₂ (ModuleCat.{v} R) Ab).obj M ≅ (forget₂ _ _).obj N)
     (hφ : ∀ r, φ.hom ≫ (N.smul r).asHom = (M.smul r).asHom ≫ φ.hom) :
     (isoMk φ hφ).symm = isoMk φ.symm (ModuleCat.smul_naturality (isoMk φ hφ).inv) :=
   rfl

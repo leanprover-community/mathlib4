@@ -9,9 +9,6 @@ public import Mathlib.Data.ENat.Pow
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.SetTheory.Cardinal.ToNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite Cardinality Functions
 
@@ -46,7 +43,6 @@ protected def card (α : Type*) : ℕ :=
 theorem _root_.Cardinal.toNat_mk (α : Type*) : (mk α).toNat = Nat.card α :=
   rfl
 
-@[simp]
 theorem card_eq_fintype_card [Fintype α] : Nat.card α = Fintype.card α :=
   mk_toNat_eq_card
 
@@ -74,7 +70,7 @@ theorem subtype_card {p : α → Prop} (s : Finset α) (H : ∀ x : α, x ∈ s 
 
 lemma cast_card [Finite α] : (Nat.card α : Cardinal) = Cardinal.mk α := by
   rw [Nat.card, Cardinal.cast_toNat_of_lt_aleph0]
-  exact Cardinal.lt_aleph0_of_finite _
+  exact Cardinal.mk_lt_aleph0 _
 
 lemma _root_.Set.Infinite.card_eq_zero {s : Set α} (hs : s.Infinite) : Nat.card s = 0 :=
   @card_eq_zero_of_infinite _ hs.to_subtype
@@ -142,6 +138,7 @@ theorem _root_.Function.Surjective.bijective_of_nat_card_le [Finite α] {f : α 
 theorem card_eq_of_equiv_fin {α : Type*} {n : ℕ} (f : α ≃ Fin n) : Nat.card α = n := by
   simpa only [card_eq_fintype_card, Fintype.card_fin] using card_congr f
 
+@[simp]
 lemma card_fin (n : ℕ) : Nat.card (Fin n) = n := by
   rw [Nat.card_eq_fintype_card, Fintype.card_fin]
 
@@ -150,7 +147,7 @@ open Set
 variable {s t : Set α}
 
 lemma card_mono (ht : t.Finite) (h : s ⊆ t) : Nat.card s ≤ Nat.card t :=
-  toNat_le_toNat (mk_le_mk_of_subset h) ht.lt_aleph0
+  toNat_le_toNat (mk_le_mk_of_subset h) ht.mk_lt_aleph0
 
 lemma card_image_le {f : α → β} (hs : s.Finite) : Nat.card (f '' s) ≤ Nat.card s :=
   have := hs.to_subtype
@@ -304,7 +301,7 @@ theorem card_eq_top_of_infinite [Infinite α] : card α = ⊤ := by
 
 @[simp high] theorem card_lt_top_of_finite [Finite α] : card α < ⊤ := by simp [← toENat_mk]
 
-@[simp] theorem card_lt_top : card α < ⊤ ↔ Finite α := by simp [← toENat_mk, lt_aleph0_iff_finite]
+@[simp] theorem card_lt_top : card α < ⊤ ↔ Finite α := by simp [← toENat_mk, mk_lt_aleph0_iff]
 
 @[simp]
 theorem card_sum (α β : Type*) :

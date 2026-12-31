@@ -10,11 +10,7 @@ public import Mathlib.Algebra.Group.IsCommutative
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
 import Mathlib.Algebra.Group.Action.Defs
-import Mathlib.Algebra.Group.Basic
 import Mathlib.Tactic.Contrapose
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Cyclic groups
@@ -29,7 +25,7 @@ cyclic group of order `n`, see `Data.ZMod.Basic`.
 
 assert_not_exists Subgroup Ideal TwoSidedIdeal Field
 
-variable {α G G' : Type*} {a : α}
+variable {α G G' : Type*}
 
 section Cyclic
 

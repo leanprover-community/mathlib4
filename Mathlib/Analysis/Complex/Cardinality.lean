@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Basic.Complex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The cardinality of the complex numbers
 
@@ -18,8 +15,6 @@ This file shows that the complex numbers have cardinality continuum, i.e. `#ℂ 
 -/
 
 public section
-
-open Cardinal Set
 
 open Cardinal
 

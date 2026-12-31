@@ -11,10 +11,6 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.LinearAlgebra.SpecialLinearGroup
 
 import Mathlib.LinearAlgebra.Center
-import Mathlib.LinearAlgebra.Transvection.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Group actions on projectivization
@@ -31,7 +27,7 @@ Generalize to the special linear group over a division ring.
 
 @[expose] public section
 
-open scoped LinearAlgebra.Projectivization Matrix
+open scoped LinearAlgebra.Projectivization
 
 namespace Projectivization
 
@@ -57,7 +53,7 @@ lemma generalLinearGroup_smul_def (g : LinearMap.GeneralLinearGroup K V) (x : �
 
 lemma matrixSpecialLinearGroup_smul_def {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F]
     (g : Matrix.SpecialLinearGroup ι F) (x : ℙ F (ι → F)) :
-    g • x = g.toLin'_equiv • x := by
+    g • x = g.toLin'Equiv • x := by
   rfl
 
 @[simp]
@@ -67,7 +63,7 @@ lemma smul_mk (g : G) {v : V} (hv : v ≠ 0) :
 
 section transitivity
 
-open MulAction FiniteDimensional LinearEquiv
+open MulAction FiniteDimensional
 
 variable (K V) in
 instance linearEquiv_is_two_pretransitive :
@@ -179,7 +175,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 instance : IsMultiplyPretransitive (Matrix.SpecialLinearGroup ι K) (ℙ K (ι → K)) 2 :=
   let φ : SpecialLinearGroup K (ι → K) →* Matrix.SpecialLinearGroup ι K :=
-    Matrix.SpecialLinearGroup.toLin'_equiv.symm.toMonoidHom
+    Matrix.SpecialLinearGroup.toLin'Equiv.symm.toMonoidHom
   let f : ℙ K (ι → K) →ₑ[φ] ℙ K (ι → K) :=
     { toFun := id
       map_smul' g D := by simp [φ, matrixSpecialLinearGroup_smul_def]}

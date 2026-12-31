@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Filtered
 
 import Mathlib.CategoryTheory.Limits.Opposites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Filtered colimits and cofiltered limits in `C` and `Cᵒᵖ`
 
@@ -23,12 +20,6 @@ public section
 universe v₁ v₂ u₁ u₂
 
 noncomputable section
-
-open CategoryTheory
-
-open CategoryTheory.Functor
-
-open Opposite
 
 namespace CategoryTheory.Limits
 
