@@ -27,7 +27,7 @@ the factor `C (d ^ k)` is left out.
 
 public meta section
 
-open Lean Elab Tactic Meta Qq Mathlib.Tactic
+open Lean Elab Tactic Meta Qq Mathlib.Tactic Mathlib.Meta
 
 namespace Polynomial.DvdCert
 
@@ -35,14 +35,19 @@ variable {u : Level} {R : Q(Type u)}
 
 /-! ## Arithmetic on coefficients
 
-Coefficients are expressions of type `R` in `ring_nf` normal form. So a coefficient is the literal
+Coefficients are expressions of type `R`, simplified by `normalize`. So a coefficient is the literal
 `0` exactly when `ring` can prove it is zero. -/
 
-/-- Put a coefficient in `ring_nf` normal form. -/
+/-- Simplify a coefficient. If `norm_num` can evaluate it, the result is a number. Otherwise the
+coefficient contains variables, and it is put in `ring_nf` normal form, so that for example
+`a * b - b * a` becomes `0`. -/
 private def normalize (e : Q($R)) : AtomM Q($R) := do
-  match ← RingNF.evalExpr? e with
-  | none => return e
-  | some r => return (← RingNF.cleanup {} r).expr
+  try
+    return (← (← NormNum.derive e).toSimpResult).expr
+  catch _ =>
+    match ← RingNF.evalExpr? e with
+    | none => return e
+    | some r => return (← RingNF.cleanup {} r).expr
 
 private def isZero (e : Q($R)) : Bool := e.nat? == some 0
 

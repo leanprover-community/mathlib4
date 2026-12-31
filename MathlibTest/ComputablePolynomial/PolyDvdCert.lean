@@ -44,6 +44,10 @@ example {R : Type*} [CommRing R] (a b : R) :
     (X ^ 2 - C (a + b) * X + C (a * b) : R[X]) ∣ X ^ 3 - C (a + b) * X ^ 2 + C (a * b) * X := by
   poly_dvd_cert
 
+-- The remainder `b ^ 3 * a ^ 3 - (a * b) ^ 3` is zero only up to commutativity
+example {R : Type*} [CommRing R] (a b : R) : (X + C (a * b) : R[X]) ∣ X ^ 3 + C (b ^ 3 * a ^ 3) := by
+  poly_dvd_cert
+
 -- `monomial` and `algebraMap`
 example : (monomial 1 (1 : ℚ) - 1) ∣ X ^ 2 - 1 := by poly_dvd_cert
 example : (X - algebraMap ℚ ℚ[X] 1) ∣ X ^ 2 - 1 := by poly_dvd_cert
@@ -84,6 +88,13 @@ error: poly_dvd_cert failed: dividing X ^ 2 + 1 by X - 1 leaves the remainder
 -/
 #guard_msgs in
 example : (X - 1 : ℚ[X]) ∣ X ^ 2 + 1 := by poly_dvd_cert
+
+/--
+error: poly_dvd_cert failed: dividing X ^ 2 by X - C (1 / 2) leaves the remainder
+  C (1 / 4)
+-/
+#guard_msgs in
+example : (X - C (1 / 2) : ℚ[X]) ∣ X ^ 2 := by poly_dvd_cert
 
 /--
 error: poly_dvd_cert failed: dividing X + 1 by X ^ 2 leaves the remainder
