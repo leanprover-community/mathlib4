@@ -5,9 +5,10 @@ Authors: Patrick Massot
 -/
 module
 
+public meta import ProofWidgets.Component.Basic
 public import Mathlib.Tactic.Widget.SelectPanelUtils
-public import ProofWidgets.Component.Basic
-public import ProofWidgets.Component.OfRpcMethod
+
+meta import ProofWidgets.Component.OfRpcMethod
 
 /-! # GCongr widget
 
@@ -17,7 +18,7 @@ a `gcongr` call with holes specified by selecting subexpressions in the goal.
 
 public meta section
 
-open Lean Meta Server ProofWidgets
+open Lean ProofWidgets
 
 /-- Return the link text and inserted text above and below of the gcongr widget. -/
 @[nolint unusedArguments]

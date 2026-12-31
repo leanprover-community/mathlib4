@@ -5,10 +5,7 @@ Authors: Calle Sönne, Joël Riou, Ravi Vakil
 -/
 module
 
-public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.Sites.BigZariski
-public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
-public import Mathlib.CategoryTheory.Sites.Hypercover.One
 
 /-!
 # The 1-hypercover of a glue data
@@ -22,7 +19,6 @@ for sections over `D.glued` of a sheaf of types over the big Zariski site.
 
 This contribution was created as part of the AIM workshop
 "Formalizing algebraic geometry" in June 2024.
-
 -/
 
 @[expose] public section
@@ -48,7 +44,7 @@ noncomputable def oneHypercover : Scheme.zariskiTopology.OneHypercover D.glued w
   Y i₁ i₂ _ := D.V (i₁, i₂)
   p₁ i₁ i₂ _ := D.f i₁ i₂
   p₂ i₁ i₂ _ := D.t i₁ i₂ ≫ D.f i₂ i₁
-  w i₁ i₂ _ := by simp only [Category.assoc, Scheme.GlueData.glue_condition]
+  w i₁ i₂ _ := by simp
   mem₀ := by
     refine zariskiTopology.superset_covering ?_ D.openCover.mem_grothendieckTopology
     rw [Sieve.generate_le_iff]

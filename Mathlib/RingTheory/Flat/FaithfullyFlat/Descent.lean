@@ -6,17 +6,18 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
-public import Mathlib.RingTheory.RingHom.Injective
-public import Mathlib.RingTheory.RingHom.Surjective
+
+import Mathlib.RingTheory.RingHom.Injective
+import Mathlib.RingTheory.RingHom.Surjective
 
 /-!
 # Properties satisfying faithfully flat descent for rings
 
 We show the following properties of ring homomorphisms descend under faithfully flat ring maps:
 
-- injective
-- surjective
-- bijective
+* injective
+* surjective
+* bijective
 -/
 
 public section

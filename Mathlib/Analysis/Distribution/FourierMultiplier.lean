@@ -13,10 +13,12 @@ We define a Fourier multiplier as continuous linear maps on Schwartz functions a
 distributions. The multiplier function is throughout assumed to have temperate growth.
 
 ## Main definitions
+
 * `SchwartzMap.fourierMultiplierCLM`: Fourier multiplier on Schwartz functions
 * `TemperedDistribution.fourierMultiplierCLM`: Fourier multiplier on tempered distribution
 
 ## Main statements
+
 * `SchwartzMap.lineDeriv_eq_fourierMultiplierCLM`: the directional derivative is equal to the
   Fourier multiplier with `inner ℝ . m`.
 * `SchwartzMap.laplacian_eq_fourierMultiplierCLM`: the Laplacian is equal to the Fourier multiplier
@@ -25,18 +27,15 @@ distributions. The multiplier function is throughout assumed to have temperate g
   derivative is equal to the Fourier multiplier with `inner ℝ . m`.
 * `TemperedDistribution.laplacian_eq_fourierMultiplierCLM`: the distributional Laplacian is equal to
   the Fourier multiplier with `‖·‖`.
-
 -/
 
 @[expose] public noncomputable section
 
-variable {ι 𝕜 E F F₁ F₂ : Type*}
+variable {ι 𝕜 E F : Type*}
 
 namespace SchwartzMap
 
 /-! ## Schwartz functions -/
-
-open scoped SchwartzMap
 
 variable [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedAddCommGroup F]
@@ -95,14 +94,14 @@ theorem fourierMultiplierCLM_compL_fourierMultiplierCLM {g₁ g₂ : E → 𝕜}
   ext1 f
   simp [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂]
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 theorem lineDeriv_eq_fourierMultiplierCLM (m : E) (f : 𝓢(E, F)) :
     ∂_{m} f = (2 * π * Complex.I) • fourierMultiplierCLM F (inner ℝ · m) f := by
   rw [fourierMultiplierCLM_apply, ← FourierTransform.fourierInv_smul, ← fourier_lineDerivOp_eq,
     FourierTransform.fourierInv_fourier_eq]
 
-open Laplacian
+open scoped Laplacian
 
 theorem laplacian_eq_fourierMultiplierCLM (f : 𝓢(E, F)) :
     Δ f = -(2 * π) ^ 2 • fourierMultiplierCLM F (‖·‖ ^ 2) f := by
@@ -196,14 +195,14 @@ theorem fourierMultiplierCLM_toTemperedDistributionCLM_eq {g : E → ℂ}
 
 end embedding
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 theorem lineDeriv_eq_fourierMultiplierCLM (m : E) (f : 𝓢'(E, F)) :
     ∂_{m} f = (2 * π * Complex.I) • fourierMultiplierCLM F (inner ℝ · m) f := by
   rw [fourierMultiplierCLM_apply, ← FourierTransform.fourierInv_smul, ← fourier_lineDerivOp_eq,
     FourierTransform.fourierInv_fourier_eq]
 
-open Laplacian
+open scoped Laplacian
 
 theorem laplacian_eq_fourierMultiplierCLM (f : 𝓢'(E, F)) :
     Δ f = -(2 * π) ^ 2 • fourierMultiplierCLM F (fun x ↦ Complex.ofReal (‖x‖ ^ 2)) f := by

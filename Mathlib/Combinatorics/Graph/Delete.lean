@@ -14,11 +14,11 @@ This file defines the deletion of edges and vertices from a graph.
 
 ## Main definitions
 
-- `restrict`: the subgraph of `G` restricted to the edges in `F` without
+* `restrict`: the subgraph of `G` restricted to the edges in `F` without
   removing vertices
-- `deleteEdges`: the subgraph of `G` with the edges in `F` deleted
-- `induce`: the subgraph of `G` induced by the set `X` of vertices
-- `deleteVerts` : the graph obtained from `G` by deleting the set `X` of vertices
+* `deleteEdges`: the subgraph of `G` with the edges in `F` deleted
+* `induce`: the subgraph of `G` induced by the set `X` of vertices
+* `deleteVerts` : the graph obtained from `G` by deleting the set `X` of vertices
 
 ## Tags
 
@@ -29,7 +29,7 @@ public section
 
 variable {α β : Type*} {x y : α} {e : β} {G H : Graph α β} {F F₀ : Set β} {X : Set α}
 
-open Set Function
+open Set
 
 namespace Graph
 
@@ -189,7 +189,7 @@ lemma deleteVerts_isLink (G : Graph α β) (X : Set α) :
 @[simp]
 lemma edgeSet_deleteVerts (G : Graph α β) (X : Set α) :
     E(G.deleteVerts X) = {e | ∃ x y, G.IsLink e x y ∧ x ∉ X ∧ y ∉ X} := by
-  simp [edgeSet_eq_setOf_exists_isLink]
+  simp [edgeSet_eq_setOfPred_exists_isLink]
 
 @[simp, grind =]
 lemma deleteVerts_empty (G : Graph α β) : G.deleteVerts (∅ : Set α) = G := by

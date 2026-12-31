@@ -5,8 +5,8 @@ Authors: Mario Carneiro, James Davenport, Michail Karatarakis
 -/
 module
 
-public import Mathlib.Tactic.ComputablePolynomial.MvDegreesOrder
 public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Tactic.ComputablePolynomial.MvDegreesOrder
 
 /-!
 # Computable multivariate polynomials (`MvSparsePoly`): definition and addition
@@ -72,7 +72,7 @@ def degLt (a : MvDegrees nvars) (l : List (MvDegrees nvars × R)) : Prop :=
 
 /-- The `Finsupp` underlying an `MvDegrees`, bridging to Mathlib's `MvPolynomial`. -/
 noncomputable def MvDegrees.toFinsupp (deg : MvDegrees nvars) : Fin nvars →₀ ℕ :=
-  Finsupp.onFinset Finset.univ (fun i => deg.degrees[i]'(by simp [deg.correct, i.2])) (by simp)
+  Finsupp.onFinset Finset.univ (fun i => deg.degrees[i]'(by simp [deg.correct, i.isLt])) (by simp)
 
 /-- Interpret a raw term list as an honest `MvPolynomial`, by summing the monomials
 `monomial (toFinsupp i) a` over the terms. This is the noncomputable semantics against which the

@@ -6,7 +6,6 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Algebra.Algebra.RestrictScalars
-public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
 /-!
@@ -32,7 +31,6 @@ requiring users to write `ModuleCat' ℤ A` when `A` is merely a ring.)
 -/
 
 @[expose] public section
-
 
 universe v u w
 

@@ -6,7 +6,6 @@ Authors: Vasily Nesterov
 module
 
 public import Mathlib.Analysis.Convex.Combination
-public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.Topology.Separation.Hausdorff
 
@@ -37,7 +36,7 @@ namespace Convex
 variable {ι 𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup E] [Module 𝕜 E]
 
-/-- **Radon's theorem on convex sets**.
+/-- *Radon's theorem on convex sets*.
 
 Any family `f` of affine dependent vectors contains a set `I` with the property that convex hulls of
 `I` and `Iᶜ` intersect nontrivially.
@@ -57,7 +56,7 @@ theorem radon_partition {f : ι → E} (h : ¬ AffineIndependent 𝕜 f) :
     rcases exists_pos_of_sum_zero_of_exists_nonzero _ h_wsum ⟨nonzero_w_index, h1, h2⟩
       with ⟨pos_w_index, h1', h2'⟩
     exact sum_pos' (fun _i hi ↦ (mem_filter.1 hi).2)
-      ⟨pos_w_index, by simp only [I, mem_filter, h1', h2'.le, and_self, h2']⟩
+      ⟨pos_w_index, by simp [I, h1', h2'.le, h2']⟩
   have hp : centerMass J w f = p := centerMass_of_sum_add_sum_eq_zero hJI <| by
     simpa only [← h_vsum, not_lt] using sum_filter_add_sum_filter_not s (fun i ↦ w i < 0) _
   refine ⟨I, p, ?_, ?_⟩
@@ -80,7 +79,7 @@ private lemma helly_theorem_corner {F : ι → Set E} {s : Finset ι}
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- **Helly's theorem** for finite families of convex sets.
+/-- *Helly's theorem* for finite families of convex sets.
 
 If `F` is a finite family of convex sets in a vector space of finite dimension `d`, and any
 `k ≤ d + 1` sets of `F` intersect nontrivially, then all sets of `F` intersect nontrivially. -/
@@ -126,7 +125,7 @@ theorem helly_theorem' {F : ι → Set E} {s : Finset ι}
   /- Given any subcollection `J` of `ι` containing `i`, because `F i` is convex, we need only
   show that `a j ∈ F i` for each `j ∈ s \ J`. -/
   intro J hi
-  rw [convexHull_subset_iff (h_convex i.1 i.2)]
+  rw [convexHull_subset_iff (h_convex i.val i.property)]
   rintro v ⟨j, hj, hj_v⟩
   rw [← hj_v]
   /- Since `j ∈ Jᶜ` and `i ∈ J`, we conclude that `i ≠ j`, and hence by the definition of `a`:
@@ -136,7 +135,7 @@ theorem helly_theorem' {F : ι → Set E} {s : Finset ι}
     simp [mem_erase, ne_of_mem_of_not_mem hi hj]
   · apply Nonempty.some_mem
 
-/-- **Helly's theorem** for finite families of convex sets in its classical form.
+/-- *Helly's theorem* for finite families of convex sets in its classical form.
 
 If `F` is a family of `n` convex sets in a vector space of finite dimension `d`, with `n ≥ d + 1`,
 and any `d + 1` sets of `F` intersect nontrivially, then all sets of `F` intersect nontrivially. -/
@@ -151,7 +150,7 @@ theorem helly_theorem {F : ι → Set E} {s : Finset ι}
   apply Set.Nonempty.mono <| biInter_mono hI_ss_J (fun _ _ ↦ Set.Subset.rfl)
   exact h_inter J hJ_ss hJ_card
 
-/-- **Helly's theorem** for finite sets of convex sets.
+/-- *Helly's theorem* for finite sets of convex sets.
 
 If `F` is a finite set of convex sets in a vector space of finite dimension `d`, and any `k ≤ d + 1`
 sets from `F` intersect nontrivially, then all sets from `F` intersect nontrivially. -/
@@ -166,7 +165,7 @@ theorem helly_theorem_set' {F : Finset (Set E)}
   rw [show ⋂ X ∈ G, X = ⋂₀ G by ext; simp]
   exact h_inter G hG_ss hG_card
 
-/-- **Helly's theorem** for finite sets of convex sets in its classical form.
+/-- *Helly's theorem* for finite sets of convex sets in its classical form.
 
 If `F` is a finite set of convex sets in a vector space of finite dimension `d`, with `n ≥ d + 1`,
 and any `d + 1` sets from `F` intersect nontrivially,
@@ -183,7 +182,7 @@ theorem helly_theorem_set {F : Finset (Set E)}
   apply Set.Nonempty.mono this
   exact h_inter J hJ_ss (by lia)
 
-/-- **Helly's theorem** for families of compact convex sets.
+/-- *Helly's theorem* for families of compact convex sets.
 
 If `F` is a family of compact convex sets in a vector space of finite dimension `d`, and any
 `k ≤ d + 1` sets of `F` intersect nontrivially, then all sets of `F` intersect nontrivially. -/
@@ -194,7 +193,7 @@ theorem helly_theorem_compact' [TopologicalSpace E] [T2Space E] {F : ι → Set 
   classical
   /- If `ι` is empty the statement is trivial. -/
   rcases isEmpty_or_nonempty ι with _ | h_nonempty
-  · simp only [iInter_of_empty, Set.univ_nonempty]
+  · simp
   /- By the finite version of theorem, every finite subfamily has an intersection. -/
   have h_fin (I : Finset ι) : (⋂ i ∈ I, F i).Nonempty := by
     apply helly_theorem' (s := I) (𝕜 := 𝕜) (by simp [h_convex])
@@ -210,7 +209,7 @@ theorem helly_theorem_compact' [TopologicalSpace E] [T2Space E] {F : ι → Set 
   · intro I
     simpa using h_fin ({i0} ∪ I)
 
-/-- **Helly's theorem** for families of compact convex sets in its classical form.
+/-- *Helly's theorem* for families of compact convex sets in its classical form.
 
 If `F` is a (possibly infinite) family of more than `d + 1` compact convex sets in a vector space of
 finite dimension `d`, and any `d + 1` sets of `F` intersect nontrivially,
@@ -234,7 +233,7 @@ theorem helly_theorem_compact [TopologicalSpace E] [T2Space E] {F : ι → Set E
   apply Set.Nonempty.mono <| biInter_mono hJ_ss (by intro _ _; rfl)
   exact h_inter J hJ_card
 
-/-- **Helly's theorem** for sets of compact convex sets.
+/-- *Helly's theorem* for sets of compact convex sets.
 
 If `F` is a set of compact convex sets in a vector space of finite dimension `d`, and any
 `k ≤ d + 1` sets from `F` intersect nontrivially, then all sets from `F` intersect nontrivially. -/
@@ -255,7 +254,7 @@ theorem helly_theorem_set_compact' [TopologicalSpace E] [T2Space E] {F : Set (Se
   · apply le_trans card_image_le
     assumption
 
-/-- **Helly's theorem** for sets of compact convex sets in its classical version.
+/-- *Helly's theorem* for sets of compact convex sets in its classical version.
 
 If `F` is a (possibly infinite) set of more than `d + 1` compact convex sets in a vector space of
 finite dimension `d`, and any `d + 1` sets from `F` intersect nontrivially,
@@ -268,14 +267,14 @@ theorem helly_theorem_set_compact [TopologicalSpace E] [T2Space E] {F : Set (Set
     (⋂₀ (F : Set (Set E))).Nonempty := by
   apply helly_theorem_set_compact' h_convex h_compact
   intro I hI_ss hI_card
-  obtain ⟨J, _, hJ_ss, hJ_card⟩ := exists_superset_subset_encard_eq hI_ss (hkt := h_card)
-    (by simpa only [encard_coe_eq_coe_finsetCard, ← ENat.coe_one, ← ENat.coe_add, Nat.cast_le])
+  obtain ⟨J, _, hJ_ss, hJ_card⟩ := exists_superset_subset_encard_eq hI_ss (by norm_cast) h_card
   apply Set.Nonempty.mono <| sInter_mono (by simpa [hI_ss])
   have hJ_fin : Fintype J := Finite.fintype <| finite_of_encard_eq_coe hJ_card
   let J' := J.toFinset
   rw [← coe_toFinset J]
   apply h_inter J'
   · simpa [J']
-  · rwa [encard_eq_coe_toFinset_card J, ← ENat.coe_one, ← ENat.coe_add, Nat.cast_inj] at hJ_card
+  · rwa [encard_eq_coe_toFinset_card J, ← ENat.natCast_one, ← ENat.natCast_add, Nat.cast_inj]
+      at hJ_card
 
 end Convex

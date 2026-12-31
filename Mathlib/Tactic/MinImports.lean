@@ -5,14 +5,16 @@ Authors: Damiano Testa
 -/
 module
 
-public meta import Lean.Elab.DefView
-public meta import Lean.Util.CollectAxioms
 public meta import ImportGraph.Imports.Redundant
 public meta import ImportGraph.Imports.RequiredModules
+public meta import Lean.Elab.DeclModifiers
+public meta import Lean.Elab.DefView
+public meta import Lean.Util.CollectAxioms
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
-public import Lean.Elab.DeclModifiers
+
+meta import Mathlib.Util.VersoRoles
 
 /-! # `#min_imports in` a command to find minimal imports
 
@@ -27,7 +29,7 @@ Unlike the related `#find_home`, this command takes into account notation and ta
 
 Parsing of `attribute`s is hard and the command makes minimal effort to support them.
 Here is an example where the command fails to notice a dependency:
-```lean
+```code lean
 import Mathlib.Data.Sym.Sym2.Init -- the actual minimal import
 import Aesop.Frontend.Attribute   -- the import that `#min_imports in` suggests
 
@@ -45,14 +47,14 @@ inductive Rel (α : Type) : α × α → α × α → Prop
 
 ## Todo
 
-*Examples*
+_Examples_
 When parsing an `example`, `#min_imports in` retrieves all the information that it can from the
 `Syntax` of the `example`, but, since the `example` is not added to the environment, it fails
 to retrieve any `Expr` information about the proof term.
 It would be desirable to make `#min_imports in example ...` inspect the resulting proof and
 report imports, but this feature is missing for the moment.
 
-*Using `InfoTrees`*
+_Using `InfoTrees`_
 It may be more efficient (not necessarily in terms of speed, but of simplicity of code),
 to inspect the `InfoTrees` for each command and retrieve information from there.
 I have not looked into this yet.
@@ -190,6 +192,7 @@ def getDeclName (cmd : Syntax) : CommandElabM Name := do
 
 /-- `getAllDependencies cmd id` takes a `Syntax` input `cmd` and returns the `NameSet` of all the
 declaration names that are implied by
+
 * the `SyntaxNodeKinds`,
 * the attributes of `cmd` (if there are any),
 * the identifiers contained in `cmd`,
@@ -214,6 +217,7 @@ def getAllDependencies (cmd id : Syntax) :
 
 /-- `getAllImports cmd id` takes a `Syntax` input `cmd` and returns the `NameSet` of all the
 module names that are implied by
+
 * the `SyntaxNodeKinds`,
 * the attributes of `cmd` (if there are any),
 * the identifiers contained in `cmd`,
@@ -249,7 +253,7 @@ def getIrredundantImports (env : Environment) (importNames : NameSet) : NameSet 
 
 /-- `minImpsCore stx id` is the internal function to elaborate the `#min_imports in` command.
 It collects the irredundant imports to parse and elaborate `stx` and logs
-```lean
+```code lean
 import A
 import B
 ...

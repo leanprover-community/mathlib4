@@ -5,10 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.CondVar
-
-import Mathlib.Probability.Notation
 
 /-!
 # Distributions on two values
@@ -33,13 +30,13 @@ lemma integral_of_ae_eq_zero_or_one (hXmeas : AEMeasurable X μ) (hX : ∀ᵐ ω
   by_cases h : μ {ω | X ω = 1} = ⊤
   · simp [h, Measure.real, Set.preimage, integral_undef, Integrable, HasFiniteIntegral]
   rw [integral_add_measure ⟨by fun_prop, by simp [HasFiniteIntegral]⟩ <|
-    .smul_measure (by simp [integrable_dirac]) h]
+    .smul_measure (by simp [integrable_dirac]) (c := μ (X ⁻¹' {1})) h]
   simp [Measure.real, Set.preimage]
 
 /-- If a random variable is ae equal to `0` or `1`, then one minus its expectation is equal to the
 probability that it equals `0`. -/
 lemma integral_one_sub_of_ae_eq_zero_or_one (hXmeas : AEMeasurable X μ)
-    (hX : ∀ᵐ ω ∂μ, X ω = 0 ∨ X ω = 1) : ∫ ω, 1 - X ω ∂μ = μ.real {ω | X ω = 0} := by
+    (hX : ∀ᵐ ω ∂μ, X ω = 0 ∨ X ω = 1) : ∫ ω, 1 - X ω ∂μ = μ.real {ω | X ω = 0} :=
   calc
     _ = μ.real {ω | 1 - X ω = 1} :=
       integral_of_ae_eq_zero_or_one (aemeasurable_const (b := 1).sub hXmeas)
@@ -48,9 +45,8 @@ lemma integral_one_sub_of_ae_eq_zero_or_one (hXmeas : AEMeasurable X μ)
 
 end MeasureTheory
 
-
 namespace ProbabilityTheory
-variable {Ω : Type*} {m : MeasurableSpace Ω} {X Y : Ω → ℝ} {μ : Measure ℝ} {P : Measure Ω}
+variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ}
 
 /-- If a random variable is ae equal to `0` or `1`, then its conditional variance is the product of
 the conditional probabilities that it's equal to `0` and that it's equal to `1`. -/

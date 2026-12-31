@@ -5,9 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Order.Monotone.Union
+
+import Mathlib.Algebra.Order.Group.Defs
 
 /-!
 # Monotonicity of odd functions
@@ -18,7 +19,6 @@ prove versions of this lemma for `Antitone`, `StrictMono`, and `StrictAnti`.
 -/
 
 public section
-
 
 open Set
 

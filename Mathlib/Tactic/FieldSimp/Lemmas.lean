@@ -5,14 +5,13 @@ Authors: Heather Macbeth, Arend Mellendijk, Michael Rothgang
 -/
 module
 
+public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Field.Defs  -- shake: keep (Qq dependency)
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Algebra.Ring.Int.Parity -- shake: keep (Qq dependency)
-public meta import Mathlib.Util.Qq
 
 /-! # Lemmas for the `field_simp` tactic
-
 -/
 
 public section
@@ -29,7 +28,7 @@ variable {α : Type*}
 section
 variable [GroupWithZero α]
 
-open Classical in
+open scoped Classical in
 /-- This is a variant of integer exponentiation, defined for internal use in the `field_simp` tactic
 implementation. It differs from the usual integer exponentiation in that `0 ^ 0` is `0`, not `1`.
 With this choice, the function `n ↦ a ^ n` is always a homomorphism (`a ^ (n + m) = a ^ n * a ^ m`),
@@ -59,10 +58,8 @@ lemma zero_zpow' (n : ℤ) : zpow' (0 : α) n = 0 := by
   exact zero_zpow n hn
 
 lemma zpow'_eq_zero_iff (a : α) (n : ℤ) : zpow' a n = 0 ↔ a = 0 := by
-  obtain rfl | hn := eq_or_ne n 0
-  · simp [zpow']
-  · simp [zpow', zpow_eq_zero_iff hn]
-    tauto
+  simp [zpow']
+  tauto
 
 @[simp]
 lemma one_zpow' (n : ℤ) : zpow' (1 : α) n = 1 := by
@@ -91,7 +88,7 @@ lemma zpow'_mul (a : α) (m n : ℤ) : zpow' a (m * n) = zpow' (zpow' a m) n := 
   · simp [ha]
   by_cases hn : n = 0
   · rw [hn]
-    simp [zpow', ha, zpow_ne_zero ]
+    simp [zpow', ha]
   by_cases hm : m = 0
   · rw [hm]
     simp [zpow', ha]
@@ -100,7 +97,7 @@ lemma zpow'_mul (a : α) (m n : ℤ) : zpow' a (m * n) = zpow' (zpow' a m) n := 
 lemma zpow'_ofNat (a : α) {n : ℕ} (hn : n ≠ 0) : zpow' a n = a ^ n := by
   rw [zpow'_of_ne_zero_right]
   · simp
-  exact_mod_cast hn
+  exact mod_cast hn
 
 end
 
@@ -173,7 +170,7 @@ theorem lt_eq_cancel_lt {M : Type*} [MonoidWithZero M] [PartialOrder M] [PosMulS
   apply Iff.eq
   exact mul_lt_mul_iff_of_pos_left HL
 
-/-! ### Theory of lists of pairs (exponent, atom)
+/-! ## Theory of lists of pairs (exponent, atom)
 
 This section contains the lemmas which are orchestrated by the `field_simp` tactic
 to prove goals in fields.  The basic object which these lemmas concern is `NF M`, a type synonym
@@ -201,6 +198,7 @@ the corresponding `ℤ` term, then multiply them all together. -/
 noncomputable def eval [GroupWithZero M] (l : NF M) : M :=
   (l.map (fun (⟨r, x⟩ : ℤ × M) ↦ zpow' x r)).prod
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp] theorem eval_cons [CommGroupWithZero M] (p : ℤ × M) (l : NF M) :
     (p ::ᵣ l).eval = l.eval * zpow' p.2 p.1 := by
   unfold eval cons
@@ -314,6 +312,7 @@ theorem cons_zero_eq_div_of_eq_div [CommGroupWithZero M] (e : M) {t t_n t_d : NF
 instance : Inv (NF M) where
   inv l := l.map fun (a, x) ↦ (-a, x)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem eval_inv [CommGroupWithZero M] (l : NF M) : (l⁻¹).eval = l.eval⁻¹ := by
   simp +instances only [NF.eval, List.map_map, NF.instInv, List.prod_inv]
   congr! 2
@@ -332,6 +331,7 @@ instance : Pow (NF M) ℤ where
 
 @[simp] theorem zpow_apply (r : ℤ) (l : NF M) : l ^ r = l.map fun (a, x) ↦ (r * a, x) := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem eval_zpow' [CommGroupWithZero M] (l : NF M) (r : ℤ) :
     (l ^ r).eval = zpow' l.eval r := by
   unfold NF.eval at ⊢
@@ -373,7 +373,7 @@ theorem eval_cons_eq_eval_of_eq_of_eq [CommGroupWithZero M] (r : ℤ) (x : M) {t
 end NF
 end
 
-/-! ### Negations of algebraic operations -/
+/-! ## Negations of algebraic operations -/
 
 @[expose] public meta section Sign
 open Lean Qq
@@ -497,7 +497,7 @@ def Sign.congr {y y' : Q($M)} (g : Sign M) (pf : Q($y = $y')) : Q($(g.expr y)= $
   | .plus => pf
   | .minus _ => q(congr_arg Neg.neg $pf)
 
-/-- If `a` = ± `b`, `b = C * d`, and `d = e`, construct a proof that `a` = `C` * ± `e`. -/
+/-- If `a = ± b`, `b = C * d`, and `d = e`, construct a proof that `a = C * ± e`. -/
 def Sign.mkEqMul (iM : Q(CommGroupWithZero $M)) {a b C d e : Q($M)} {g : Sign M}
       (pf₁ : Q($a = $(g.expr b))) (pf₂ : Q($b = $C * $d))
       (pf₃ : Q($d = $e)) : MetaM Q($a = $C * $(g.expr e)) := do

@@ -5,9 +5,10 @@ Authors: David Renshaw
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Util.CollectAxioms
 public meta import Lean.Elab.Command
+public meta import Lean.Util.CollectAxioms
+
+import Mathlib.Init
 
 /-!
 # Defines the `assert_no_sorry` command.
@@ -17,7 +18,7 @@ Throws an error if the given identifier uses sorryAx.
 
 public meta section
 
-open Lean Meta Elab Command
+open Lean Elab Command
 
 /-- Throws an error if the given identifier uses sorryAx. -/
 elab "assert_no_sorry " n:ident : command => do

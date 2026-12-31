@@ -25,7 +25,7 @@ but not about homogeneous bivariate polynomials encoded as `R[X][Y]`.
 
 @[expose] public section
 
-open Finset
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
@@ -33,10 +33,12 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Given a polynomial `p` and a number `n ≥ natDegree p`,
+/--
+Given a polynomial `p` and a number `n ≥ natDegree p`,
 returns a homogeneous bivariate polynomial `q` of degree `n` such that `q(x, 1) = p(x)`.
 
-It is defined as `∑ k + l = n, a_k X_0^k X_1^l`, where `a_k` is the `k`th coefficient of `p`. -/
+It is defined as `∑ k + l = n, a_k X_0^k X_1^l`, where `a_k` is the `k`th coefficient of `p`.
+-/
 noncomputable def homogenize (p : R[X]) (n : ℕ) : MvPolynomial (Fin 2) R :=
   ∑ kl ∈ antidiagonal n, .monomial (fun₀ | 0 => kl.1 | 1 => kl.2) (p.coeff kl.1)
 
@@ -73,7 +75,7 @@ lemma homogenize_map {S : Type*} [CommSemiring S] (f : R →+* S) (p : R[X]) (n 
 @[simp]
 lemma homogenize_C_mul (c : R) (p : R[X]) (n : ℕ) :
     homogenize (C c * p) n = .C c * homogenize p n := by
-  simp only [C_mul', homogenize_smul, MvPolynomial.C_mul']
+  simp [C_mul', MvPolynomial.C_mul']
 
 @[simp]
 lemma homogenize_monomial {m n : ℕ} (h : m ≤ n) (r : R) :
@@ -87,7 +89,7 @@ lemma homogenize_monomial_of_lt {m n : ℕ} (h : n < m) (r : R) :
     homogenize (monomial m r) n = 0 := by
   rw [homogenize]
   apply Finset.sum_eq_zero
-  aesop (add simp coeff_monomial)
+  aesop (add simp Finsupp.single_apply)
 
 @[simp]
 lemma homogenize_X_pow {m n : ℕ} (h : m ≤ n) :
@@ -115,10 +117,10 @@ lemma coeff_homogenize (p : R[X]) (n : ℕ) (m : Fin 2 →₀ ℕ) :
     simp [*, ite_add_ite]
   | monomial k c =>
     rcases le_or_gt k n with hkn | hnk
-    · rw [homogenize_monomial hkn, coeff_monomial, MvPolynomial.coeff_monomial]
+    · rw [homogenize_monomial hkn, coeff_monomial_apply, MvPolynomial.coeff_monomial]
       have : (fun₀ | 0 => m 0 | 1 => m 1) = m := by ext i; fin_cases i <;> simp
       aesop
-    · aesop (add simp homogenize_monomial_of_lt) (add simp coeff_monomial)
+    · aesop (add simp homogenize_monomial_of_lt) (add simp Finsupp.single_apply)
 
 lemma eq_zero_of_homogenize_eq_zero {p : R[X]} {n : ℕ} (hn : p.natDegree ≤ n)
     (h : p.homogenize n = 0) :
@@ -260,9 +262,6 @@ lemma isHomogeneous_toTupleMvPolynomial (p : R[X]) (i : Fin 2) :
   · simp [toTupleMvPolynomial]
   · simpa [toTupleMvPolynomial] using MvPolynomial.isHomogeneous_X_pow 1 p.natDegree
 
-@[deprecated (since := "2026-04-06")]
-alias isHomogenous_toTupleMvPolynomial := isHomogeneous_toTupleMvPolynomial
-
 lemma eval_X_toTupleMvPolynomial_zero_eq (p : R[X]) :
     MvPolynomial.aeval ![X, 1] (p.toTupleMvPolynomial 0) =
       p * MvPolynomial.aeval ![X, 1] (p.toTupleMvPolynomial 1) := by
@@ -282,7 +281,8 @@ lemma sum_eq_natDegree_of_mem_support_homogenize (p : R[X]) {s : Fin 2 →₀ �
 /-- Summing a function over the coefficients of the homogenization of a polynomial `p`
 (of degree `p.natDegree`) gives the same result as summing over the coefficients of `p`. -/
 lemma finsuppSum_homogenize_eq {M : Type*} [AddCommMonoid M] (p : R[X]) {f : R → M} :
-    (Finsupp.sum (p.homogenize p.natDegree) fun _ c ↦ f c) = p.sum fun _ c ↦ f c := by
+    (AddMonoidAlgebra.coeff <| p.homogenize p.natDegree).sum (fun _ c ↦ f c) =
+      p.sum fun _ c ↦ f c := by
   rw [MvPolynomial.sum_def, sum_def p]
   -- We set up a bijection between the sets indexing the terms on both sides
   -- and show that it maps the terms in the one sum to those in the other.

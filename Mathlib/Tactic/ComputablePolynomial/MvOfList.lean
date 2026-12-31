@@ -5,8 +5,8 @@ Authors: Mario Carneiro, James Davenport, Michail Karatarakis
 -/
 module
 
-public import Mathlib.Tactic.ComputablePolynomial.MvBasic
 public import Mathlib.Data.List.Sort
+public import Mathlib.Tactic.ComputablePolynomial.MvBasic
 
 /-!
 # `MvSparsePoly`: construction from unsorted term lists, `X`, and monomial multiplication
