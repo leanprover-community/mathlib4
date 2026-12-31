@@ -14,7 +14,7 @@ reason, the tests parse a string as if it were a module and run the linter on th
 
 set_option linter.unusedCommands true
 
-open Lean Elab Command Mathlib.Linter.UnusedCommands in
+open Lean Elab Command Linter Mathlib.Linter.UnusedCommands in
 /-- `lint source` runs the `unusedCommands` linter on the commands in `source`. If the linter flags
 some commands, then `lint` also shows the text that remains after removing them. -/
 meta partial def lint (source : String) : CommandElabM Unit := do
@@ -28,7 +28,9 @@ meta partial def lint (source : String) : CommandElabM Unit := do
   withReader ({ · with fileMap := ictx.fileMap }) <| unusedCommands.run cmds
   -- Apply the last edit first, so that the positions of the other ones stay valid.
   let mut result := source
+  let opts ← getLinterOptions
   for block in (unusedBlocks cmds).reverse do
+    unless getLinterValue block.option opts do continue
     if let some (range, newText) := block.edit? source then
       result := String.Pos.Raw.extract result 0 range.start ++ newText ++
         String.Pos.Raw.extract result range.stop result.rawEndPos
@@ -225,6 +227,132 @@ open Nat
 end A.B
 "
 
+/-! ## Closing and reopening a namespace -/
+
+-- The edit keeps the comment between the two commands.
+/--
+warning: These commands are unused:
+  end A
+  namespace A
+
+Hint: Nothing before them changes the scope, so the namespace can stay open.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+namespace A
+theorem X : True := trivial
+-- A comment.
+
+theorem Y : True := trivial
+end A
+<end of file>
+-/
+#guard_msgs (whitespace := exact) in
+run_cmd lint "namespace A
+theorem X : True := trivial
+end A
+
+-- A comment.
+namespace A
+
+theorem Y : True := trivial
+end A
+"
+
+-- Here, `variable` and `local simp` stop at the end of their blocks, so joining the blocks is not
+-- the same.
+#guard_msgs in
+run_cmd lint "namespace A
+variable (n : Nat)
+theorem X : n = n := rfl
+end A
+namespace A
+@[local simp] theorem Y : True := trivial
+end A
+namespace A
+theorem Z : True := trivial
+end A
+"
+
+-- The option `tryHarder` flags them, since we may not need them.
+/--
+warning: These commands may be unnecessary:
+  end A
+  namespace A
+
+They end the scope of
+  variable (n : Nat)
+
+Hint: If the commands after them do not depend on this, then remove them.
+  [apply] Remove the commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands.tryHarder false`
+---
+warning: These commands may be unnecessary:
+  end A
+  namespace A
+
+They end the scope of
+  @[local simp] theorem Y : True := trivial
+
+Hint: If the commands after them do not depend on this, then remove them.
+  [apply] Remove the commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands.tryHarder false`
+---
+info: After the edit:
+namespace A
+variable (n : Nat)
+theorem X : n = n := rfl
+@[local simp] theorem Y : True := trivial
+theorem Z : True := trivial
+end A
+<end of file>
+-/
+#guard_msgs in
+set_option linter.unusedCommands.tryHarder true in
+run_cmd lint "namespace A
+variable (n : Nat)
+theorem X : n = n := rfl
+end A
+namespace A
+@[local simp] theorem Y : True := trivial
+end A
+namespace A
+theorem Z : True := trivial
+end A
+"
+
+-- The second block is empty: there is a single warning.
+/--
+warning: These commands are unused:
+  namespace A
+  end A
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+namespace A
+variable (n : Nat)
+theorem X : n = n := rfl
+end A
+<end of file>
+-/
+#guard_msgs in
+set_option linter.unusedCommands.tryHarder true in
+run_cmd lint "namespace A
+variable (n : Nat)
+theorem X : n = n := rfl
+end A
+namespace A
+end A
+"
+
 /-! ## Commands with `in` -/
 
 -- The variable is only available until the end of the `in`.
@@ -407,7 +535,7 @@ end
 /-! ## The option -/
 
 set_option linter.unusedCommands false in
-#guard_msgs (warning, drop info) in
+#guard_msgs in
 run_cmd lint "section
 end
 theorem X : True := trivial
