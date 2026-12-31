@@ -108,7 +108,6 @@ lemma inTangentCoordinates_eq_mfderiv_comp_abuse
       mfderiv[range I] (extChartAt I (f x₀)).symm (extChartAt I (f x₀) (f x)) :=
   inTangentCoordinates_eq_mfderiv_comp hx hy
 
-open Bundle
 variable (I) in
 /-- The canonical identification between the tangent bundle to the model space and the product,
 as a diffeomorphism. -/

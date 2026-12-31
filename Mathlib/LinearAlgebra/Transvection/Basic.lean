@@ -57,8 +57,6 @@ def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
 
 namespace transvection
 
-open LinearMap
-
 theorem apply (f : Dual R V) (v x : V) :
     transvection f v x = x + f x • v :=
   rfl
@@ -492,7 +490,7 @@ end LinearEquiv.dilatransvections
 
 section baseChange
 
-open IsBaseChange LinearMap LinearEquiv Module
+open LinearMap Module
 
 open scoped TensorProduct
 
@@ -549,8 +547,6 @@ section determinant
 namespace LinearMap.transvection
 
 open Module
-
-open scoped TensorProduct
 
 section Field
 
@@ -628,7 +624,6 @@ See `LinearMap.transvection.det` for the general case.
 private theorem det_ofDomain [Free R V] [Module.Finite R V] [IsDomain R] (f : Dual R V) (v : V) :
     (transvection f v).det = 1 + f v := by
   let K := FractionRing R
-  let : Field K := inferInstance
   apply FaithfulSMul.algebraMap_injective R K
   have := det_ofField (f.baseChange K) (1 ⊗ₜ[R] v)
   rw [← transvection.baseChange, det_baseChange,

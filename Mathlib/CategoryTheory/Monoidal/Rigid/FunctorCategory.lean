@@ -18,8 +18,6 @@ public section
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.MonoidalCategory
 
 namespace CategoryTheory.Monoidal

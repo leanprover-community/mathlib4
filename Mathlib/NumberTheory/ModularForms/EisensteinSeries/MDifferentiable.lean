@@ -21,7 +21,7 @@ MDifferentiable.
 
 public section
 
-open UpperHalfPlane Filter Function Complex CongruenceSubgroup
+open UpperHalfPlane Filter Function
 
 open scoped Manifold
 

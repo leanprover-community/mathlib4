@@ -23,7 +23,8 @@ when `C` is a preadditive category with finite coproducts, and get an isomorphis
 
 namespace CategoryTheory.SimplicialObject
 
-open AlgebraicTopology Limits Category Preadditive Idempotents Opposite DoldKan Simplicial
+open AlgebraicTopology Limits Category Preadditive Idempotents Opposite DoldKan
+open scoped Simplicial
 
 namespace Splitting
 

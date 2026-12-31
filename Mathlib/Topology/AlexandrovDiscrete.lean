@@ -30,7 +30,7 @@ public section
 
 open Filter Set TopologicalSpace Topology
 
-/-- A topological space is **Alexandrov-discrete** or **finitely generated** if the intersection of
+/-- A topological space is *Alexandrov-discrete* or *finitely generated* if the intersection of
 a family of open sets is open. -/
 @[mk_iff, pibase topology P000090]
 class AlexandrovDiscrete (X : Type*) [TopologicalSpace X] : Prop where

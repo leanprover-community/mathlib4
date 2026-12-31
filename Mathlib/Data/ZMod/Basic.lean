@@ -32,7 +32,7 @@ Definition of the integers mod n, and the field structure on the integers mod p.
 
 assert_not_exists Field Submodule TwoSidedIdeal
 
-open Function ZMod
+open Function
 
 namespace ZMod
 
@@ -884,7 +884,7 @@ def unitsEquivCoprime {n : ℕ} [NeZero n] : (ZMod n)ˣ ≃ { x : ZMod n // Nat.
   right_inv := fun ⟨_, _⟩ => by simp
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The **Chinese remainder theorem**. For a pair of coprime natural numbers, `m` and `n`,
+/-- The *Chinese remainder theorem*. For a pair of coprime natural numbers, `m` and `n`,
   the rings `ZMod (m * n)` and `ZMod m × ZMod n` are isomorphic.
 
 See `Ideal.quotientInfRingEquivPiQuotient` for the Chinese remainder theorem for ideals in any

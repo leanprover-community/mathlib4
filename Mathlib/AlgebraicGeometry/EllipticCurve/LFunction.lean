@@ -23,7 +23,7 @@ In this file, we define the L-function of a Weierstrass curve.
 
 ## References
 
-* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 -/
 
 @[expose] public section
@@ -61,7 +61,8 @@ end LocalField
 
 section NumberField
 
-open ArithmeticFunction IsDedekindDomain NumberField
+open ArithmeticFunction IsDedekindDomain
+open scoped NumberField
 
 variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 

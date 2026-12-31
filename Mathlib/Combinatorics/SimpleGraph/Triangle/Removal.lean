@@ -53,7 +53,7 @@ lemma triangleRemovalBound_nonpos (hε : ε ≤ 0) : triangleRemovalBound ε ≤
   rw [triangleRemovalBound, ceil_eq_zero.2 (div_nonpos_of_nonneg_of_nonpos _ hε)] <;> simp
 
 lemma triangleRemovalBound_mul_cube_lt (hε : 0 < ε) :
-    triangleRemovalBound ε * ⌈4 / ε⌉₊ ^ 3 < 1 := by
+    triangleRemovalBound ε * ⌈4 / ε⌉₊ ^ 3 < 1 :=
   calc
     _ ≤ (2 * ⌈4 / ε⌉₊ ^ 3 : ℝ)⁻¹ * ↑⌈4 / ε⌉₊ ^ 3 := by gcongr; exact min_le_left _ _
     _ = 2⁻¹ := by rw [mul_inv, inv_mul_cancel_right₀]; positivity
@@ -134,7 +134,7 @@ lemma regularityReduced_edges_card_aux [Nonempty α] (hε : 0 < ε) (hP : P.IsEq
       · exact hP.card_interedges_sparsePairs_le (G := G) (ε := ε / 4) (by positivity)
     _ = 2 * ε * (card α ^ 2 : ℕ) := by norm_cast; ring
 
-/-- **Triangle Removal Lemma**. If not all triangles can be removed by removing few edges (on the
+/-- *Triangle Removal Lemma*. If not all triangles can be removed by removing few edges (on the
 order of `(card α)^2`), then there were many triangles to start with (on the order of
 `(card α)^3`). -/
 lemma FarFromTriangleFree.le_card_cliqueFinset (hG : G.FarFromTriangleFree ε) :
@@ -159,7 +159,7 @@ lemma FarFromTriangleFree.le_card_cliqueFinset (hG : G.FarFromTriangleFree ε) :
   obtain ⟨t, ht⟩ := hG.cliqueFinset_nonempty' regularityReduced_le k
   exact triangle_removal_aux hε hG.lt_one.le hP₁ hP₃ ht
 
-/-- **Triangle Removal Lemma**. If there are not too many triangles (on the order of `(card α)^3`)
+/-- *Triangle Removal Lemma*. If there are not too many triangles (on the order of `(card α)^3`)
 then they can all be removed by removing a few edges (on the order of `(card α)^2`). -/
 lemma triangle_removal (hG : #(G.cliqueFinset 3) < triangleRemovalBound ε * card α ^ 3) :
     ∃ G' ≤ G, ∃ _ : DecidableRel G'.Adj,
@@ -172,7 +172,8 @@ lemma triangle_removal (hG : #(G.cliqueFinset 3) < triangleRemovalBound ε * car
 end SimpleGraph
 
 namespace Mathlib.Meta.Positivity
-open Lean.Meta Qq SimpleGraph
+open SimpleGraph
+open scoped Qq
 
 /--
 Extension for the `positivity` tactic: `SimpleGraph.triangleRemovalBound ε` is positive

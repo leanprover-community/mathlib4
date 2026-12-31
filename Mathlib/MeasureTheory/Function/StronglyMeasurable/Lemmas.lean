@@ -24,7 +24,8 @@ functions, started in `Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.l
 
 public section
 
-open MeasureTheory Filter Set ENNReal NNReal
+open MeasureTheory Filter Set
+open scoped ENNReal NNReal
 
 variable {α X Y : Type*} {m : MeasurableSpace α} {μ : Measure α} [TopologicalSpace X]
   [TopologicalSpace Y] {f g : α → X}

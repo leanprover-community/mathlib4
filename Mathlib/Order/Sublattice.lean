@@ -29,7 +29,7 @@ variable {ι : Sort*} (α β γ : Type*) [Lattice α] [Lattice β] [Lattice γ]
 
 /-- A sublattice of a lattice is a set containing the suprema and infima of any of its elements. -/
 structure Sublattice where
-  /-- The underlying set of a sublattice. **Do not use directly**. Instead, use the coercion
+  /-- The underlying set of a sublattice. *Do not use directly*. Instead, use the coercion
   `Sublattice α → Set α`, which Lean should automatically insert for you in most cases. -/
   carrier : Set α
   supClosed' : SupClosed carrier

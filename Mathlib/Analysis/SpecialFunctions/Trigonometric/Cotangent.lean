@@ -70,7 +70,7 @@ section MittagLeffler
 
 open Filter Function
 
-open scoped Topology Nat Complex
+open scoped Topology
 
 variable {x : ℂ} {Z : Set ℂ}
 

@@ -25,7 +25,8 @@ The theorem `canonicalCovariantTensor_eq_sum` shows that
 
 @[expose] public section
 
-open InnerProductSpace TensorProduct
+open TensorProduct
+open scoped InnerProductSpace
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 

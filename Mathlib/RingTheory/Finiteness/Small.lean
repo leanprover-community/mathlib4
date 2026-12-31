@@ -69,8 +69,6 @@ variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
 namespace Algebra
 
-open MvPolynomial AlgHom
-
 instance small_adjoin [Small.{u} R] {s : Set S} [Small.{u} s] :
     Small.{u} (adjoin R s : Subalgebra R S) := by
   rw [Algebra.adjoin_eq_range]

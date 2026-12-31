@@ -21,9 +21,9 @@ for positive real `a`, or complex `a` with positive real part. (See also
 
 public section
 
-open Real Set MeasureTheory Filter Asymptotics intervalIntegral
+open Real Filter Asymptotics
 
-open scoped Real Topology FourierTransform RealInnerProductSpace
+open scoped Topology FourierTransform
 
 open Complex hiding exp continuous_exp
 

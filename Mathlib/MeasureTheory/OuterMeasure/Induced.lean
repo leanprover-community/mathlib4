@@ -29,8 +29,8 @@ outer measure
 
 noncomputable section
 
-open Set Function Filter
-open scoped NNReal Topology ENNReal
+open Set Filter
+open scoped Topology ENNReal Function
 
 namespace MeasureTheory
 

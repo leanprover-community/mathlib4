@@ -115,7 +115,7 @@ register_simp_attr pnat_to_nat_coe
 /-- `mon_tauto` is a simp set to prove tautologies about morphisms from some (tensor) power of `M`
 to `M`, where `M` is a (commutative) monoid object in a (braided) monoidal category.
 
-**This `simp` set is incompatible with the standard simp set.**
+*This `simp` set is incompatible with the standard simp set.*
 If you want to use it, make sure to add the following to your simp call to disable the problematic
 default simp lemmas:
 ```

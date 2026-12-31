@@ -44,7 +44,7 @@ We define the predicate for any `k : ℕ`, then assume `k ≠ 0` whenever it is 
 public section
 
 open scoped unitInterval Topology NNReal
-open Asymptotics Filter Set
+open Asymptotics Filter
 
 variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]

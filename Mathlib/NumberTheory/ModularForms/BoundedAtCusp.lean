@@ -18,9 +18,9 @@ an element of `OnePoint ℝ`.
 
 @[expose] public section
 
-open Matrix SpecialLinearGroup UpperHalfPlane Filter Polynomial OnePoint
+open Matrix SpecialLinearGroup UpperHalfPlane Filter
 
-open scoped MatrixGroups LinearAlgebra.Projectivization ModularForm
+open scoped MatrixGroups ModularForm
 
 namespace UpperHalfPlane
 

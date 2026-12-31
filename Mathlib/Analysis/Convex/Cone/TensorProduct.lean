@@ -28,7 +28,7 @@ to avoid explicit topology assumptions on `Module.Dual`.
 
 The proof relies on the following result:
 
-* **Bipolar theorem** (`ProperCone.dual_dual_flip`): The double dual of a proper cone is itself.
+* *Bipolar theorem* (`ProperCone.dual_dual_flip`): The double dual of a proper cone is itself.
 
 This requires:
 
@@ -47,7 +47,8 @@ This requires:
 
 ## References
 
-* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
+* {cite "aubrunEntangleabilityCones2021"}[G. Aubrun, L. Lami, C. Palazuelos, M. Plávala,
+  _Entangleability of cones_]
 -/
 
 public section

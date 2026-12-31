@@ -19,8 +19,6 @@ import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
 @[expose] public section
 
-open Function OrderDual
-
 variable {α β : Type*}
 
 section PartialOrderedSemifield

@@ -21,8 +21,7 @@ public section
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-open Function Localization Polynomial TensorProduct PrimeSpectrum Topology
-open scoped Pointwise
+open Topology
 
 namespace PrimeSpectrum
 
@@ -34,7 +33,7 @@ lemma isConstructible_comap_C
   rw [hT]
   exact T.isConstructible_toSet
 
-/-- **Chevalley's theorem**: If `f` is of finite presentation,
+/-- *Chevalley's theorem*: If `f` is of finite presentation,
 then the image of a constructible set under `Spec(f)` is constructible. -/
 lemma isConstructible_comap_image
     {f : R →+* S} (hf : f.FinitePresentation)

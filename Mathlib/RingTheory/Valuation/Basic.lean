@@ -70,7 +70,7 @@ boilerplate lemmas to `ValuationClass`.
 
 @[expose] public section
 
-open Function Ideal
+open Function
 
 noncomputable section
 

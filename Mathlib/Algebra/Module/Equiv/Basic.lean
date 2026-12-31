@@ -646,8 +646,6 @@ section CommSemiring
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
 variable [Module R M] [Module R M₂] [Module R M₃]
 
-open LinearMap
-
 /-- Multiplying by a unit `a` of the ring `R` is a linear equivalence. -/
 def smulOfUnit (a : Rˣ) : M ≃ₗ[R] M :=
   DistribMulAction.toLinearEquiv R M a

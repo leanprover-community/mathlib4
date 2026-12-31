@@ -25,7 +25,8 @@ section PiTensorProduct
 
 attribute [local ext] PiTensorProduct.ext
 
-open PiTensorProduct Module TensorProduct
+open PiTensorProduct Module
+open scoped TensorProduct
 
 variable {ι R : Type*} {M : ι → Type*} {κ : ι → Type*} [CommSemiring R] [∀ i, AddCommMonoid (M i)]
   [∀ i, Module R (M i)]

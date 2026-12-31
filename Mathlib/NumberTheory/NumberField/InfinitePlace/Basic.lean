@@ -43,7 +43,7 @@ number field, infinite places
 
 @[expose] public section
 
-open scoped Finset Topology
+open scoped Finset
 
 namespace NumberField
 

@@ -42,7 +42,7 @@ is normed) that `‖f x‖` is bounded by a multiple of `‖x‖`. Hence the "bo
 ## Implementation notes
 
 The main use of this file is `IsBoundedBilinearMap`.
-The file `Mathlib/Analysis/NormedSpace/Multilinear/Basic.lean`
+The file `Mathlib/Analysis/Normed/Module/Multilinear/Basic.lean`
 already expounds the theory of multilinear maps,
 but the `2`-variables case is sufficiently simpler to currently deserve its own treatment.
 
@@ -472,6 +472,9 @@ theorem ContinuousWithinAt.clm_comp {g : X → F →L[𝕜] G} {f : X → E →L
 theorem Continuous.clm_apply {f : X → E →L[𝕜] F} {g : X → E}
     (hf : Continuous f) (hg : Continuous g) : Continuous (fun x ↦ f x (g x)) :=
   isBoundedBilinearMap_apply.continuous.comp₂ hf hg
+
+instance : ContinuousEval (E →L[𝕜] F) E F where
+  continuous_eval := Continuous.clm_apply continuous_fst continuous_snd
 
 @[fun_prop]
 theorem ContinuousOn.clm_apply {f : X → E →L[𝕜] F} {g : X → E}

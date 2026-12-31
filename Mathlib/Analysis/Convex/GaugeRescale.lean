@@ -22,7 +22,7 @@ to the interior, the closure, and the frontier of the other set.
 @[expose] public section
 
 open Metric Bornology Filter Set
-open scoped NNReal Topology Pointwise
+open scoped Topology Pointwise
 
 noncomputable section
 

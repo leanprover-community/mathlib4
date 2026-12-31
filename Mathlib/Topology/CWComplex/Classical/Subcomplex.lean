@@ -27,7 +27,7 @@ public section
 
 noncomputable section
 
-open Metric Set
+open Set
 
 namespace Topology
 

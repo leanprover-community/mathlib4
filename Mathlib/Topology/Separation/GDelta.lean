@@ -23,7 +23,7 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 
 public section
 
-open Function Set Filter Topology TopologicalSpace
+open Set Topology
 
 universe u
 

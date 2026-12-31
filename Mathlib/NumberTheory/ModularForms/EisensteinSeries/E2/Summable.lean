@@ -20,10 +20,10 @@ prove how it transforms under the slash action.
 The key results concern the difference between two different orders of summation for the
 telescoping series `∑_{m,n} (1/(mz + n) - 1/(mz + n + 1))`:
 
-1. **`tsum_symmetricIco_tsum_sub_eq`**: Summing first over `n` (in symmetric intervals), then `m`:
+1. *`tsum_symmetricIco_tsum_sub_eq`*: Summing first over `n` (in symmetric intervals), then `m`:
    `∑'[symmetricIco] n : ℤ, ∑' m : ℤ, (1/(mz+n) - 1/(mz+n+1)) = -2πi/z`
 
-2. **`tsum_tsum_symmetricIco_sub_eq`**: Summing first over `m`, then `n` (in symmetric intervals):
+2. *`tsum_tsum_symmetricIco_sub_eq`*: Summing first over `m`, then `n` (in symmetric intervals):
    `∑' m : ℤ, ∑'[symmetricIco] n : ℤ, (1/(mz+n) - 1/(mz+n+1)) = 0`
 
 The difference `-2πi/z` between these two orderings is precisely the correction term
@@ -41,7 +41,7 @@ open UpperHalfPlane hiding σ
 
 open Filter Complex Finset SummationFilter
 
-open scoped Interval Real Topology Nat ArithmeticFunction.sigma
+open scoped Real Topology ArithmeticFunction.sigma
 
 public section
 
@@ -234,7 +234,7 @@ private lemma aux_tsum_identity_2 (d : ℕ+) :
     simp only [cotTerm, one_div] at *
     simp only [← Nat.cast_add_one] at this
     rw [summable_nat_add_iff (f := fun n ↦ (-d / (z : ℂ) - n)⁻¹ + (-d / (z : ℂ) + n)⁻¹)] at this
-    apply this.subtype
+    exact this.comp_injective Pos.val_injective
 
 private lemma aux_tendsto_tsum_cexp_pnat :
     Tendsto (fun N : ℕ+ ↦ ∑' (n : ℕ+), cexp (2 * π * I * (-N / z)) ^ (n : ℕ)) atTop (𝓝 0) := by
@@ -246,7 +246,7 @@ private lemma aux_tendsto_tsum_cexp_pnat :
 to use the cotangent series to write this as a sum of exponentials.-/
 private lemma aux_tendsto_tsum : Tendsto (fun n : ℕ ↦ 2 / z *
     ∑' (m : ℕ+), (1 / (-(n : ℂ) / z - m) + 1 / (-n / z + m))) atTop (𝓝 (-2 * π * I / z)) := by
-  rw [← PNat.tendsto_comp_val_iff]
+  rw [← Pos.tendsto_comp_val_iff]
   have H0 : (fun n : ℕ+ ↦ (2 / z * ∑' (m : ℕ+), (1 / (-(n : ℂ) / z - m) + 1 / (-n / z + m)))) =
       (fun n : ℕ+ ↦ (-2 * π * I / z) - (2 / z * (2 * π * I)) *
       (∑' m : ℕ+, cexp (2 * π * I * (-n / z)) ^ (m : ℕ)) + 2 / n) := by
@@ -259,7 +259,7 @@ private lemma aux_tendsto_tsum : Tendsto (fun n : ℕ ↦ 2 / z *
   rw [H0]
   nth_rw 2 [show -2 * π * I / z = (-2 * π * I / z) - (2 / z * (2 * π * I)) * 0 + 2 * 0 by ring]
   refine aux_tendsto_tsum_cexp_pnat z |>.const_mul _ |>.const_sub _ |>.add (.const_mul _ ?_)
-  exact PNat.tendsto_comp_val_iff.mpr tendsto_inv_atTop_nhds_zero_nat
+  exact Pos.tendsto_comp_val_iff.mpr tendsto_inv_atTop_nhds_zero_nat
 
 /- This shows that the limit of the conditional sum over larger intervals tends
 to `-2 * π * I / z`. We will then show, in `tsum_tsum_symmetricIco_sub_eq` that if we swap the
@@ -276,9 +276,9 @@ lemma tendsto_tsum_one_div_linear_sub_succ_eq :
   simp only [telescope_aux, aux_tsum_identity_1] at this
   rw [funext this, show -2 * π * I / z = 0 + -2 * π * I / z by ring]
   apply Tendsto.add
-  · simpa [← PNat.tendsto_comp_val_iff] using!
+  · simpa [← Pos.tendsto_comp_val_iff] using!
       (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℂ)).const_mul (-2)
-  · simpa only [aux_tsum_identity_2, ← PNat.tendsto_comp_val_iff] using! aux_tendsto_tsum z
+  · simpa only [aux_tsum_identity_2, ← Pos.tendsto_comp_val_iff] using! aux_tendsto_tsum z
 
 /- These are the two key lemmas, which show that swapping the order of summation gives
 results differing by the term `-2 * π * I / z`. -/
@@ -286,7 +286,7 @@ lemma tsum_symmetricIco_tsum_sub_eq :
     ∑'[symmetricIco ℤ] n : ℤ, ∑' m : ℤ, (1 / ((m : ℂ) * z + n) - 1 / (m * z + n + 1)) =
     -2 * π * I / z := by
   apply HasSum.tsum_eq
-  simpa [HasSum, ← Nat.map_cast_int_atTop, ← PNat.tendsto_comp_val_iff]
+  simpa [HasSum, ← Nat.map_cast_int_atTop, ← Pos.tendsto_comp_val_iff]
     using tendsto_tsum_one_div_linear_sub_succ_eq z
 
 lemma tsum_tsum_symmetricIco_sub_eq :

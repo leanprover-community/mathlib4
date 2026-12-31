@@ -90,7 +90,7 @@ theorem digamma_apply_add_one (s : ℂ) (hs : ∀ m : ℕ, s ≠ - m) :
   rw [digamma_def, logDeriv_apply, logDeriv_apply, deriv_Gamma_add_one s hs0, Gamma_add_one s hs0,
     add_div, div_mul_cancel_right₀ (Gamma_ne_zero hs), mul_div_mul_left _ _ hs0, add_comm]
 
-/-- **The iterated digamma recurrence** `ψ(s + n) = ψ(s) + ∑_{k < n} 1 / (s + k)`, for
+/-- *The iterated digamma recurrence* `ψ(s + n) = ψ(s) + ∑_{k < n} 1 / (s + k)`, for
 `s ∉ {0, -1, -2, …}`. Proved by induction from `digamma_apply_add_one`. -/
 theorem digamma_apply_add_nat {s : ℂ} (hs : ∀ m : ℕ, s ≠ -m) (n : ℕ) :
     digamma (s + n) = digamma s + ∑ k ∈ .range n, (s + k)⁻¹ := by
@@ -112,7 +112,7 @@ theorem digamma_nat_add_one (n : ℕ) :
   ring
 
 open scoped Real in
-/-- **Euler's reflection formula for the digamma function**:
+/-- *Euler's reflection formula for the digamma function*:
 `ψ (1 - s) = ψ s + π * cot (π * s)` for `s` not an integer. -/
 theorem digamma_one_sub {s : ℂ} (hs : ∀ n : ℤ, s ≠ n) :
     digamma (1 - s) = digamma s + π * cot (π * s) := by
@@ -140,7 +140,7 @@ theorem _root_.HasDerivAt.logDeriv_Gamma {g : ℂ → ℂ} {a s : ℂ} (hg : Has
     logDeriv_comp (differentiableAt_Gamma _ h) hg.differentiableAt, hg.deriv, digamma_def]
   exact mul_comm _ _
 
-/-- **The digamma duplication formula** `ψ(2s) = ½(ψ(s) + ψ(s + ½)) + log 2`, for
+/-- *The digamma duplication formula* `ψ(2s) = ½(ψ(s) + ψ(s + ½)) + log 2`, for
 `2s ∉ {0, -1, -2, …}`, which is equivalent to `s` and `s + ½` both avoiding the poles of `ψ`.
 Proved from Legendre's doubling `Complex.Gamma_mul_Gamma_add_half` by taking logarithmic
 derivatives. -/
@@ -173,7 +173,7 @@ theorem digamma_two_mul {s : ℂ} (hs : ∀ m : ℕ, 2 * s ≠ -(m : ℂ)) :
       rw [logDeriv_apply, hd2.deriv, div_eq_iff hpow]
       ring
 
-/-- **`Complex.digamma` agrees with `Real.digamma` along the reals.** -/
+/-- *`Complex.digamma` agrees with `Real.digamma` along the reals.* -/
 theorem digamma_ofReal {x : ℝ} : digamma x = x.digamma := by
   by_cases hx : ∀ m : ℕ, x ≠ -m
   · rw [Real.digamma_def, digamma_def, ← logDeriv_comp_ofReal]
@@ -265,7 +265,7 @@ theorem digamma_le_log (hx : 0 < x) : digamma x ≤ x.log := (digamma_le_log_le 
 theorem log_le_digamma_add_one (hx : 0 < x) : x.log ≤ digamma (x + 1) :=
   (digamma_le_log_le hx).right
 
-/-- **`|ψ(x) − log x| ≤ 1 / x` for real `x > 0`**. -/
+/-- *`|ψ(x) − log x| ≤ 1 / x` for real `x > 0`*. -/
 theorem abs_digamma_sub_log_le (hx : 0 < x) : |digamma x - x.log| ≤ 1 / x := by
   grind [abs_le, digamma_apply_add_one (ne_neg_natCast_of_pos hx), digamma_le_log_le hx]
 
@@ -291,8 +291,7 @@ the non-positive integers.
 
 namespace Complex
 
-open scoped Real Topology
-open Filter Set
+open Filter
 
 variable {s : ℂ} {x : ℝ}
 
@@ -373,8 +372,7 @@ end Complex
 
 namespace Real
 
-open Complex Filter
-open scoped Topology
+open Filter
 
 variable {x : ℝ}
 
@@ -396,7 +394,7 @@ theorem hasSum_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
     ring
   · simp
 
-/-- **Gauss' series for the digamma function (real version)** -/
+/-- *Gauss' series for the digamma function (real version)* -/
 theorem digamma_eq_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
     digamma x = -eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (x + n)) := by
   rw [(hasSum_gaussSeries hx).tsum_eq]
@@ -406,12 +404,12 @@ end Real
 
 namespace Complex
 
-open scoped Real Topology
-open Filter Set
+open scoped Topology
+open Filter
 
 variable {s : ℂ}
 
-/-- **Gauss' series for the digamma function**:
+/-- *Gauss' series for the digamma function*:
 `ψ(s) = −γ + ∑ₙ (1/(n+1) − 1/(s+n))` for `s` not a non-positive integer. -/
 theorem digamma_eq_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
     digamma s = -Real.eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (s + n)) := by
