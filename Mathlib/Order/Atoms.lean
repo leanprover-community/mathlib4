@@ -167,8 +167,7 @@ variable [DistribLattice α] [OrderBot α] {a b c : α}
 @[to_dual inf_le]
 protected lemma IsAtom.le_sup (ha : IsAtom a) : a ≤ b ⊔ c ↔ a ≤ b ∨ a ≤ c := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.elim le_sup_of_le_left le_sup_of_le_right⟩
-  by_contra
-  push Not at this
+  by_contra!
   have hab : Disjoint a b :=
     fun x hxa hx ↦ (ha.le_iff.1 hxa).elim Eq.le (fun h' ↦ (this.1 <| h' ▸ hx).elim)
   have hac : Disjoint a c :=
