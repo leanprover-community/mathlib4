@@ -132,7 +132,7 @@ theorem isHadamard_of_abs_det_eq_sqrt_card_pow_card_of_abs_apply_le_one
       rw [Finset.prod_pow, ← habs, hdetB, Real.sq_sqrt (by positivity)]
     have hinner_sq_eq : ∀ i, |⟪b i, v i⟫_ℝ| ^ 2 = N := fun i =>
       (hinner_sq_le i).eq_of_not_lt fun hlt => by
-        have := Finset.prod_lt_prod (fun j _ => (sq_nonneg _).lt_of_ne' <|
+        have := Finset.prod_lt_prod₀ (fun j _ => (sq_nonneg _).lt_of_ne' <|
           Finset.prod_ne_zero_iff.mp (hprod ▸ pow_ne_zero _ hNpos.ne') j (Finset.mem_univ j))
           (fun j _ => hinner_sq_le j) ⟨i, Finset.mem_univ i, hlt⟩
         rw [hprod] at this
@@ -147,7 +147,7 @@ theorem isHadamard_of_abs_det_eq_sqrt_card_pow_card_of_abs_apply_le_one
         (by simpa [v, N, EuclideanSpace.real_norm_sq_eq] using (key i).2) j (Finset.mem_univ j)
   · simpa [v, PiLp.inner_apply, dotProduct, mul_comm] using
       gramSchmidtOrthonormalBasis_pairwise_inner_eq_zero_of_parallel finrank_euclideanSpace v
-        (fun i => Or.resolve_left (((norm_inner_eq_norm_tfae ℝ (b i) (v i)).out 0 2).1
+        (fun i => Or.resolve_left (((norm_inner_eq_norm_tfae ℝ (b i) (v i)).out 1 3).1
           (by rw [Real.norm_eq_abs, (key i).1, b.norm_eq_one, one_mul]))
           (norm_pos_iff.1 (by rw [b.norm_eq_one]; norm_num))) hik
 
