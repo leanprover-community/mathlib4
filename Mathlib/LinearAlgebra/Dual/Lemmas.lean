@@ -5,7 +5,6 @@ Authors: Johan Commelin, Fabian Glöckle, Kyle Miller
 -/
 module
 
-public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -15,10 +14,12 @@ public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
+
 /-!
 # Dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to R`.
 This file contains basic results on dual vector spaces.
 
 ## Main definitions
@@ -100,7 +101,7 @@ end Module
 
 section
 
-open Module Module.Dual LinearMap Cardinal Function
+open LinearMap Cardinal
 
 universe uR uM uK uV uι
 variable {R : Type uR} {M : Type uM} {K : Type uK} {V : Type uV} {ι : Type uι}
@@ -159,7 +160,7 @@ universe uK uV
 variable {K : Type uK} {V : Type uV}
 variable [CommSemiring K] [AddCommMonoid V] [Module K V] [Projective K V]
 
-open Module Module.Dual Submodule LinearMap Cardinal Module
+open Module.Dual LinearMap Cardinal
 
 section
 
@@ -224,7 +225,7 @@ instance instNontrivialDual [Nontrivial V] : Nontrivial (Dual K V) :=
 
 omit [Projective K V] in
 /-- For an example of a non-free projective `K`-module `V` for which the forward implication
-fails, see https://stacks.math.columbia.edu/tag/05WG#comment-9913. -/
+fails, see {url}`https://stacks.math.columbia.edu/tag/05WG#comment-9913`. -/
 theorem finite_dual_iff [Free K V] : Module.Finite K (Dual K V) ↔ Module.Finite K V := by
   refine ⟨fun h ↦ ?_, fun _ ↦ inferInstance⟩
   have ⟨⟨ι, b⟩⟩ := Free.exists_basis (R := K) (M := V)
@@ -273,7 +274,7 @@ instance _root_.Prod.instModuleIsReflexive [IsReflexive R N] :
     have : Dual.eval R (M × N) = e.symm.comp ((Dual.eval R M).prodMap (Dual.eval R N)) := by
       ext m f <;> simp [e]
     simp only [this,
-      coe_comp, LinearEquiv.coe_coe, EquivLike.comp_bijective]
+      coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective]
     exact (bijective_dual_eval R M).prodMap (bijective_dual_eval R N)
 
 instance _root_.ULift.instModuleIsReflexive.{w} : IsReflexive R (ULift.{w} M) :=
@@ -338,8 +339,6 @@ end LinearMap
 
 namespace Submodule
 
-open Module
-
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {p : Submodule R M}
 
 @[simp]
@@ -394,9 +393,9 @@ theorem _root_.FiniteDimensional.mem_span_of_iInf_ker_le_ker [FiniteDimensional 
     exact ⟨L i, Submodule.subset_span ⟨i, rfl⟩, (apply_evalEquiv_symm_apply 𝕜 E _ φ).symm⟩
   simp only [apply_evalEquiv_symm_apply, φs, φne] at this
 
-/-- Given some linear forms $L_1, ..., L_n, K$ over a vector space $E$, if
-$\bigcap_{i=1}^n \mathrm{ker}(L_i) \subseteq \mathrm{ker}(K)$, then $K$ is in the space generated
-by $L_1, ..., L_n$. -/
+/-- Given some linear forms $`L_1, ..., L_n, K` over a vector space `E`, if
+$`\bigcap_{i=1}^n \mathrm{ker}(L_i) \subseteq \mathrm{ker}(K)`, then `K` is in the space generated
+by $`L_1, ..., L_n`. -/
 theorem _root_.mem_span_of_iInf_ker_le_ker [Finite ι] {L : ι → E →ₗ[𝕜] 𝕜} {K : E →ₗ[𝕜] 𝕜}
     (h : ⨅ i, ker (L i) ≤ ker K) : K ∈ span 𝕜 (range L) := by
   have _ := Fintype.ofFinite ι
@@ -423,7 +422,7 @@ end Submodule
 
 namespace Subspace
 
-open Submodule LinearMap
+open LinearMap
 
 -- We work in vector spaces because `exists_isCompl` only hold for vector spaces
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -532,7 +531,7 @@ theorem dualEquivDual_apply (φ : Module.Dual K W) :
 
 section
 
-open FiniteDimensional Module
+open FiniteDimensional
 
 instance instModuleDualFiniteDimensional [FiniteDimensional K V] :
     FiniteDimensional K (Module.Dual K V) := by
@@ -566,8 +565,6 @@ noncomputable def quotEquivAnnihilator (W : Subspace K V) : (V ⧸ W) ≃ₗ[K] 
   let ψ := LinearEquiv.quotEquivOfEquiv φ (Basis.ofVectorSpace K V).toDualEquiv
   ψ ≪≫ₗ W.quotDualEquivAnnihilator
 
-open Module
-
 theorem finrank_add_finrank_dualAnnihilator_eq (W : Subspace K V) :
     finrank K W + finrank K W.dualAnnihilator = finrank K V := by
   rw [← W.quotEquivAnnihilator.finrank_eq, add_comm, Submodule.finrank_quotient_add_finrank]
@@ -586,8 +583,6 @@ end
 
 end Subspace
 
-open Module
-
 section CommRing
 
 variable {R M M' : Type*}
@@ -595,10 +590,12 @@ variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R 
 
 namespace Submodule
 
-/-- Given a submodule, corestrict to the pairing on `M ⧸ W` by
+/--
+Given a submodule, corestrict to the pairing on `M ⧸ W` by
 simultaneously restricting to `W.dualAnnihilator`.
 
-See `Subspace.dualCopairing_nondegenerate`. -/
+See `Subspace.dualCopairing_nondegenerate`.
+-/
 def dualCopairing (W : Submodule R M) : W.dualAnnihilator →ₗ[R] M ⧸ W →ₗ[R] R :=
   LinearMap.flip <| W.liftQ W.dualAnnihilator.subtype.flip (by
     intro w hw
@@ -618,12 +615,14 @@ theorem dualCopairing_apply {W : Submodule R M} (φ : W.dualAnnihilator) (x : M)
     W.dualCopairing φ (Quotient.mk x) = φ x :=
   rfl
 
-/-- Given a submodule, restrict to the pairing on `W` by
+/--
+Given a submodule, restrict to the pairing on `W` by
 simultaneously corestricting to `Module.Dual R M ⧸ W.dualAnnihilator`.
 This is `Submodule.dualRestrict` factored through the quotient by its kernel (which
 is `W.dualAnnihilator` by definition).
 
-See `Subspace.dualPairing_nondegenerate`. -/
+See `Subspace.dualPairing_nondegenerate`.
+-/
 def dualPairing (W : Submodule R M) : Module.Dual R M ⧸ W.dualAnnihilator →ₗ[R] W →ₗ[R] R :=
   W.dualAnnihilator.liftQ W.dualRestrict le_rfl
 
@@ -632,7 +631,7 @@ theorem dualPairing_apply {W : Submodule R M} (φ : Module.Dual R M) (x : W) :
     W.dualPairing (Quotient.mk φ) x = φ x :=
   rfl
 
-/-- That $\operatorname{im}(q^* : (V/W)^* \to V^*) = \operatorname{ann}(W)$. -/
+/-- That $`\operatorname{im}(q^* : (V/W)^* \to V^*) = \operatorname{ann}(W)`. -/
 theorem range_dualMap_mkQ_eq (W : Submodule R M) :
     LinearMap.range W.mkQ.dualMap = W.dualAnnihilator := by
   ext φ
@@ -644,7 +643,7 @@ theorem range_dualMap_mkQ_eq (W : Submodule R M) :
   · intro hφ
     exists W.dualCopairing ⟨φ, hφ⟩
 
-/-- Equivalence $(M/W)^* \cong \operatorname{ann}(W)$. That is, there is a one-to-one
+/-- Equivalence $`(M/W)^* \cong \operatorname{ann}(W)`. That is, there is a one-to-one
 correspondence between the dual of `M ⧸ W` and those elements of the dual of `M` that
 vanish on `W`.
 
@@ -718,8 +717,6 @@ theorem quotDualCoannihilatorToDual_nondegenerate (W : Submodule R (Dual R M)) :
 end Submodule
 
 namespace LinearMap
-
-open Submodule
 
 theorem range_dualMap_eq_dualAnnihilator_ker_of_surjective (f : M →ₗ[R] M')
     (hf : Function.Surjective f) : LinearMap.range f.dualMap = (LinearMap.ker f).dualAnnihilator :=
@@ -842,8 +839,6 @@ variable [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂]
 
 namespace Subspace
 
-open Submodule
-
 theorem dualPairing_eq (W : Subspace K V₁) :
     W.dualPairing = W.quotAnnihilatorEquiv.toLinearMap := by
   ext
@@ -923,7 +918,7 @@ end Subspace
 
 section FiniteDimensional
 
-open Module LinearMap
+open LinearMap
 
 namespace LinearMap
 
@@ -992,14 +987,12 @@ theorem quotDualCoannihilatorToDual_bijective (W : Subspace K (Dual K V)) [Finit
 
 theorem flip_quotDualCoannihilatorToDual_bijective (W : Subspace K (Dual K V))
     [FiniteDimensional K W] : Function.Bijective W.quotDualCoannihilatorToDual.flip :=
-  letI : AddCommGroup W := inferInstance
   flip_bijective_iff₂.mpr W.quotDualCoannihilatorToDual_bijective
 
 theorem dualCoannihilator_dualAnnihilator_eq {W : Subspace K (Dual K V)} [FiniteDimensional K W] :
     W.dualCoannihilator.dualAnnihilator = W :=
   let e := (LinearEquiv.ofBijective _ W.flip_quotDualCoannihilatorToDual_bijective).trans
     (Submodule.dualQuotEquivDualAnnihilator _)
-  letI : AddCommGroup W := inferInstance
   haveI : FiniteDimensional K W.dualCoannihilator.dualAnnihilator := LinearEquiv.finiteDimensional e
   (eq_of_le_of_finrank_eq W.le_dualCoannihilator_dualAnnihilator e.finrank_eq).symm
 
@@ -1097,11 +1090,7 @@ namespace TensorProduct
 
 variable (R A : Type*) (M : Type*) (N : Type*)
 
-open TensorProduct
-
 attribute [local ext] TensorProduct.ext
-
-open TensorProduct
 
 open LinearMap
 

@@ -21,7 +21,7 @@ functions.
 
 open MeasureTheory
 
-open scoped ENNReal NNReal CompactlySupported
+open scoped NNReal CompactlySupported
 
 variable {X : Type*}
 

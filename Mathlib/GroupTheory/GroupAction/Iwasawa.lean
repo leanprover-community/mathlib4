@@ -10,21 +10,21 @@ public import Mathlib.GroupTheory.Subgroup.Simple
 
 /-! # Iwasawa criterion for simplicity
 
-- `IwasawaStructure` : the structure underlying the Iwasawa criterion.
+* `IwasawaStructure` : the structure underlying the Iwasawa criterion.
   For a group `G`, this consists of an action of `G` on a type `α` and,
   for every `a : α`, of a subgroup `T a`, such that the following properties hold:
-  - for all `a`, `T a` is commutative
-  - for all `g : G` and `a : α`, `T (g • a) = MulAut.conj g • T a`
-  - the subgroups `T a` generate `G`
+  * for all `a`, `T a` is commutative
+  * for all `g : G` and `a : α`, `T (g • a) = MulAut.conj g • T a`
+  * the subgroups `T a` generate `G`
 
 We then prove two versions of the Iwasawa criterion when
 there is an Iwasawa structure.
 
-- `IwasawaStructure.commutator_le` asserts that if the action of `G` on `α`
+* `IwasawaStructure.commutator_le` asserts that if the action of `G` on `α`
   is quasiprimitive, then every normal subgroup that acts nontrivially
   contains `commutator G`.
 
-- `IwasawaStructure.isSimpleGroup` : the Iwasawa criterion for simplicity.
+* `IwasawaStructure.isSimpleGroup` : the Iwasawa criterion for simplicity.
   If the action of `G` on `α` is quasiprimitive and faithful,
   and `G` is nontrivial and perfect, then `G` is simple.
 
@@ -74,7 +74,7 @@ theorem commutator_le (IwaS : IwasawaStructure M α) [IsQuasiPreprimitive M α]
   intro x
   obtain ⟨g, rfl⟩ := MulAction.exists_smul_eq N a x
   rw [Subgroup.smul_def, IwaS.is_conj g a]
-  rintro _ ⟨k, hk, rfl⟩
+  rintro - ⟨k, hk, rfl⟩
   have hg' : ↑g ∈ N ⊔ IwaS.T a := Subgroup.mem_sup_left (Subtype.mem g)
   have hk' : k ∈ N ⊔ IwaS.T a := Subgroup.mem_sup_right hk
   exact (N ⊔ IwaS.T a).mul_mem ((N ⊔ IwaS.T a).mul_mem hg' hk') ((N ⊔ IwaS.T a).inv_mem hg')

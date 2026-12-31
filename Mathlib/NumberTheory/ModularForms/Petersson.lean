@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Petersson scalar product
 
@@ -21,7 +18,6 @@ We show this function is (weight 0) invariant under `Γ` if `f, f'` are (weight 
 -/
 
 @[expose] public section
-
 
 open UpperHalfPlane Asymptotics Filter
 

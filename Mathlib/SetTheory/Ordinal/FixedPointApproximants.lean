@@ -11,8 +11,8 @@ public import Mathlib.SetTheory.Ordinal.Arithmetic
 # Ordinal Approximants for the Fixed points on complete lattices
 
 This file sets up the ordinal-indexed approximation theory of fixed points
-of a monotone function in a complete lattice [Cousot1979].
-The proof follows loosely the one from [Echenique2005].
+of a monotone function in a complete lattice {cite "Cousot1979"}[Cousot–Cousot 1979]. The
+proof follows loosely the one from {cite "Echenique2005"}[Echenique 2005].
 
 However, the proof given here is not constructive as we use the non-constructive axiomatization of
 ordinals from mathlib. It still allows an approximation scheme indexed over the ordinals.
@@ -24,15 +24,19 @@ ordinals from mathlib. It still allows an approximation scheme indexed over the 
 * `OrdinalApprox.gfpApprox`: The ordinal-indexed approximation of the greatest fixed point
   less or equal than an initial value of a bundled monotone function.
 
-## Main theorems
+## Main results
+
 * `OrdinalApprox.lfp_mem_range_lfpApprox`: The ordinal-indexed approximation of
   the least fixed point eventually reaches the least fixed point
 * `OrdinalApprox.gfp_mem_range_gfpApprox`: The ordinal-indexed approximation of
   the greatest fixed point eventually reaches the greatest fixed point
 
 ## References
-* [F. Echenique, *A short and constructive proof of Tarski’s fixed-point theorem*][Echenique2005]
-* [P. Cousot & R. Cousot, *Constructive Versions of Tarski's Fixed Point Theorems*][Cousot1979]
+
+* {cite "Echenique2005"}[F. Echenique, _A short and constructive proof of Tarski’s fixed-point
+  theorem_]
+* {cite "Cousot1979"}[P. Cousot, R. Cousot, _Constructive Versions of Tarski's Fixed Point
+  Theorems_]
 
 ## Tags
 
@@ -47,7 +51,7 @@ universe u
 variable {α : Type u}
 variable (g : Ordinal → α)
 
-open Cardinal Ordinal SuccOrder Function Set
+open Ordinal SuccOrder Set
 
 theorem not_injective_limitation_set : ¬ InjOn g (Iio (ord <| succ #α)) := by
   intro h_inj
@@ -66,7 +70,7 @@ universe u
 variable {α : Type u}
 variable [CompleteLattice α] (f : α →o α) {x : α} {a b c : Ordinal.{u}}
 
-open Function fixedPoints Cardinal Order OrderHom
+open Function Cardinal Order OrderHom
 
 variable (x) in
 /-- The ordinal-indexed sequence approximating the least fixed point greater than

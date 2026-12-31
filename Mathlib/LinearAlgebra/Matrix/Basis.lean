@@ -5,10 +5,11 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Basis.Submodule
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+import Mathlib.GroupTheory.GroupAction.Ring
 
 /-!
 # Bases and matrices
@@ -35,10 +36,9 @@ matrix, basis
 
 @[expose] public section
 
-
 noncomputable section
 
-open Function LinearMap Matrix Module Set Submodule
+open Function LinearMap Matrix Module Submodule
 
 variable {ι ι' κ κ' : Type*}
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
@@ -73,7 +73,7 @@ theorem coePiBasisFun.toMatrix_eq_transpose [Finite ι] :
 theorem toMatrix_self [DecidableEq ι] : e.toMatrix e = 1 := by
   unfold Basis.toMatrix
   ext i j
-  simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [Matrix.one_apply, Finsupp.single_apply]
 
 theorem toMatrix_update [DecidableEq ι'] (x : M) :
     e.toMatrix (Function.update v j x) = Matrix.updateCol (e.toMatrix v) j (e.repr x) := by
@@ -164,8 +164,6 @@ variable {N : Type*} [AddCommMonoid N] [Module R N]
 variable (b : Basis ι R M) (b' : Basis ι' R M) (c : Basis κ R N) (c' : Basis κ' R N)
 variable (f : M →ₗ[R] N)
 
-open LinearMap
-
 section Fintype
 
 /-- A generalization of `LinearMap.toMatrix_id`. -/
@@ -244,9 +242,6 @@ namespace Module.Basis
 @[simp]
 theorem toMatrix_mul_toMatrix {ι'' : Type*} [Fintype ι'] (b'' : ι'' → M) :
     b.toMatrix b' * b'.toMatrix b'' = b.toMatrix b'' := by
-  have := Classical.decEq ι
-  have := Classical.decEq ι'
-  have := Classical.decEq ι''
   ext i j
   simp only [Matrix.mul_apply, toMatrix_apply, sum_repr_mul_repr]
 

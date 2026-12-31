@@ -8,6 +8,8 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 
+import Mathlib.Order.Bounds.Lattice
+
 /-!
 # Cofinality of an ordinal
 
@@ -27,8 +29,7 @@ cofinality of the ordinal `o` when viewed as a linear order.
 
 public noncomputable section
 
-open Function Cardinal Set Order
-open scoped Ordinal
+open Cardinal Set Order
 
 universe u v w
 
@@ -85,6 +86,9 @@ theorem ord_cof_le (o : Ordinal) : o.cof.ord ≤ o :=
 theorem cof_eq_zero {o} : cof o = 0 ↔ o = 0 := by
   rw [← cof_toType, cof_eq_zero_iff, isEmpty_toType_iff]
 
+theorem cof_ne_zero {o} : cof o ≠ 0 ↔ o ≠ 0 :=
+  cof_eq_zero.not
+
 @[simp]
 theorem cof_pos {o} : 0 < cof o ↔ 0 < o := by
   simp [pos_iff_ne_zero]
@@ -105,9 +109,15 @@ theorem cof_add_one (o) : cof (o + 1) = 1 :=
 theorem cof_one : cof 1 = 1 := by
   simpa using cof_add_one 0
 
-@[deprecated cof_add_one +typeChanged (since := "2026-05-25")]
-theorem cof_succ (o) : cof (succ o) = 1 :=
-  cof_add_one o
+@[simp]
+theorem cof_natCast {n : ℕ} (hn : n ≠ 0) : cof n = 1 := by
+  cases n with
+  | zero => contradiction
+  | succ n => rw [Nat.cast_add_one, cof_add_one]
+
+@[simp]
+theorem cof_ofNat (n : ℕ) [n.AtLeastTwo] : cof ofNat(n) = 1 :=
+  cof_natCast (NeZero.ne n)
 
 theorem one_lt_cof_iff {o : Ordinal} : 1 < cof o ↔ IsSuccLimit o := by
   rw [← not_iff_not, not_lt, Cardinal.le_one_iff, isSuccLimit_iff,
@@ -138,7 +148,7 @@ theorem exists_ord_cof_eq [LinearOrder α] [WellFoundedLT α] :
     ∃ s : Set α, IsCofinal s ∧ typeLT s = (Order.cof α).ord := by
   obtain ⟨s, hs, hs'⟩ := exists_cof_eq α
   obtain ⟨r, hr, hr'⟩ := exists_ord_eq s
-  have ht := hs.trans (isCofinal_setOfPred_imp_lt r)
+  have ht := hs.trans (WellFounded.isCofinal_setOfPred_imp_lt r)
   refine ⟨_, ht, (ord_le.2 (cof_le ht)).antisymm' ?_⟩
   rw [← hs', hr', type_le_iff']
   refine ⟨.ofMonotone (fun x ↦ ⟨x.val, ?_⟩) fun x y hxy ↦ ?_⟩
@@ -149,8 +159,6 @@ theorem exists_ord_cof_eq [LinearOrder α] [WellFoundedLT α] :
     · obtain ⟨x, z, hz, rfl⟩ := x
       exact (hz _ hxy').asymm hxy
 
-@[deprecated (since := "2026-05-25")] alias ord_cof_eq := exists_ord_cof_eq
-
 /-- Every cofinal set has a cofinal subset of order type `(cof α).ord`. -/
 theorem exists_ord_cof_eq_of_isCofinal [LinearOrder α] [WellFoundedLT α]
     {s : Set α} (hs : IsCofinal s) : ∃ t ⊆ s, IsCofinal t ∧ typeLT t = (Order.cof α).ord := by
@@ -159,7 +167,7 @@ theorem exists_ord_cof_eq_of_isCofinal [LinearOrder α] [WellFoundedLT α]
   refine ⟨t, ?_, hs.trans ht, ?_⟩
   · simp
   · rw [← ht']
-    exact ((Subtype.strictMono_coe _).strictMonoOn _).orderIso.ordinalType_congr.symm
+    exact ((Subtype.val_strictMono _).strictMonoOn _).orderIso.ordinalType_congr.symm
 
 @[simp]
 theorem _root_.Order.cof_ord_cof (α : Type*) [LinearOrder α] [WellFoundedLT α] :
@@ -182,7 +190,7 @@ theorem lift_cof_iSup_add_one [Small.{u} β] {f : β → Ordinal} (hf : StrictMo
   · have := lift_cof_congr_of_strictMono this ?_
     · rw [← Cardinal.lift_inj.{_, max (u + 1) v}, Cardinal.lift_lift.{_, _, v},
         Cardinal.lift_umax.{_, u + 1}, Cardinal.lift_umax.{_, u + 1}, this]
-      simp
+      simp [-lift_iSup]
     · intro ⟨b, hb⟩
       rw [mem_Iio, Ordinal.lt_iSup_add_one_iff] at hb
       obtain ⟨i, hi⟩ := hb
@@ -214,7 +222,7 @@ theorem cof_iSup_Iio {a} {f : Iio a → Ordinal} (hf : StrictMono f) (ha : IsSuc
 
 theorem cof_map_of_isNormal {f} (hf : IsNormal f) {a} (ha : IsSuccLimit a) : cof (f a) = cof a := by
   rw [hf.apply_of_isSuccLimit ha, cof_iSup_Iio _ ha.isSuccPrelimit]
-  exact hf.strictMono.comp <| Subtype.strictMono_coe _
+  exact hf.strictMono.comp <| Subtype.val_strictMono _
 
 theorem le_cof_map_of_isNormal {f} (hf : IsNormal f) (a) : cof a ≤ cof (f a) := by
   cases a using limitRecOn with
@@ -329,6 +337,30 @@ theorem cof_mul {a b : Ordinal} (ha : a ≠ 0) (hb : IsSuccPrelimit b) : cof (a 
   by_cases hb' : IsMin b
   · simp [hb'.eq_bot]
   · exact cof_map_of_isNormal (isNormal_mul_right ha.pos) ⟨hb', hb⟩
+
+@[simp]
+theorem cof_mul_add_one {a b : Ordinal} : cof (a * (b + 1)) = cof a := by
+  obtain rfl | ha := eq_or_ne a 0
+  · simp
+  · rw [mul_add_one, cof_add _ ha]
+
+@[simp]
+theorem cof_opow {a b : Ordinal} (ha : 1 < a) (hb : IsSuccLimit b) : cof (a ^ b) = cof b :=
+  cof_map_of_isNormal (isNormal_opow ha) hb
+
+/-- This lemma lets `simp` solve goals about `cof (ω ^ b)`. -/
+@[simp]
+theorem cof_opow_of_cof_left_eq_aleph0 {a b : Ordinal} (ha : cof a = ℵ₀) (hb : b ≠ 0) :
+    cof (a ^ b) = max ℵ₀ (cof b) := by
+  have ha' := ha.ge
+  rw [aleph0_le_cof_iff, one_lt_cof_iff] at ha'
+  rcases zero_or_succ_or_isSuccLimit b with (rfl | ⟨c, rfl⟩ | hb)
+  · contradiction
+  · rw [succ_eq_add_one, opow_add_one, cof_mul ?_ ha'.isSuccPrelimit, ha]
+    · simp
+    · simp [ha'.ne_zero]
+  · rw [cof_opow (one_lt_of_isSuccLimit ha') hb]
+    simpa [one_lt_cof_iff]
 
 @[simp]
 theorem cof_preOmega {o : Ordinal} (ho : IsSuccPrelimit o) : (preOmega o).cof = o.cof := by

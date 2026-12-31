@@ -15,14 +15,9 @@ We construct limits and colimits in the opposite categories.
 
 @[expose] public section
 
-
 universe w v₁ v₂ u₁ u₂
 
 noncomputable section
-
-open CategoryTheory
-
-open CategoryTheory.Functor
 
 open Opposite
 

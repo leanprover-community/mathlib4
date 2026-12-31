@@ -12,7 +12,7 @@ public import Mathlib.Data.Nat.Cast.Order.Ring
 /-!
 # Order properties of cast of integers
 
-This file proves additional properties about the *canonical* homomorphism from
+This file proves additional properties about the _canonical_ homomorphism from
 the integers into an additive group with a one (`Int.cast`),
 particularly results involving algebraic homomorphisms or the order structure on `ℤ`
 which were not available in the import dependencies of `Mathlib/Data/Int/Cast/Basic.lean`.
@@ -24,14 +24,12 @@ Move order lemmas about `Nat.cast`, `Rat.cast`, `NNRat.cast` here.
 
 public section
 
-open Nat
-
 variable {R : Type*}
 
 namespace Int
 section OrderedAddCommGroupWithOne
 
-variable [AddCommGroupWithOne R] [PartialOrder R] [AddLeftMono R]
+variable [AddCommGroupWithOne R] [PartialOrder R] [IsOrderedAddMonoid R]
 variable [ZeroLEOneClass R]
 
 @[gcongr]

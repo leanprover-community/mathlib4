@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Adam Topaz, Johan Commelin, Jakob von Raumer
+Authors: Julia Himmel, Adam Topaz, Johan Commelin, Jakob von Raumer
 -/
 module
 
@@ -15,6 +15,7 @@ In an abelian category, we get several interesting results related to exactness 
 true in more general settings.
 
 ## Main results
+
 * A short complex `S` is exact iff `imageSubobject S.f = kernelSubobject S.g`.
 * If `(f, g)` is exact, then `image.ι f` has the universal property of the kernel of `g`.
 * `f` is a monomorphism iff `kernel.ι f = 0` iff `Exact 0 f`, and `f` is an epimorphism iff
@@ -222,7 +223,7 @@ end Functor
 
 namespace Functor
 
-open Limits Abelian
+open Abelian
 
 variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]
 variable [Abelian A] [Abelian B]
@@ -234,7 +235,7 @@ variable [L.PreservesZeroMorphisms]
 variable (hL : ∀ (S : ShortComplex A), S.Exact → (S.map L).Exact)
 include hL
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- A functor which preserves exactness preserves monomorphisms. -/
 theorem preservesMonomorphisms_of_map_exact : L.PreservesMonomorphisms where

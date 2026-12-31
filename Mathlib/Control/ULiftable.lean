@@ -26,8 +26,8 @@ to transport over to `Option.{v}`. `ULiftable` is an attempt at improving the si
 `Option.{u}` in a context that requires `Option.{v}`. It is often used in tandem with
 `ULift` but the two are purposefully decoupled.
 
-
 ## Main definitions
+
 * `ULiftable` class
 
 ## Tags
@@ -36,7 +36,6 @@ universe polymorphism functor
 -/
 
 @[expose] public section
-
 
 universe v u₀ u₁ v₀ v₁ v₂ w w₀ w₁
 
@@ -113,8 +112,6 @@ theorem down_up {f : Type u₀ → Type u₁} {g : Type max u₀ v₀ → Type v
   (ULiftable.congr Equiv.ulift.symm).left_inv _
 
 end ULiftable
-
-open ULift
 
 instance instULiftableId : ULiftable Id Id where
   congr F := F

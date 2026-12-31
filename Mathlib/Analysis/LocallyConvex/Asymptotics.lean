@@ -5,9 +5,10 @@ Authors: Anatole Dedecker, Moritz Doll
 -/
 module
 
-public import Mathlib.Analysis.Asymptotics.Basic
 public import Mathlib.Analysis.Asymptotics.TVS
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+
+import Mathlib.Analysis.Asymptotics.Arith
 
 /-!
 # Asymptotics for locally convex topological vector spaces
@@ -15,7 +16,7 @@ public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 We provide a characterization of `IsBigOTVS` and `IsLittleOTVS` in terms of continuous seminorms
 and families of seminorms.
 
-## Main results:
+## Main results
 
 * `PolynormableSpace.isBigOTVS_iff`
 * `PolynormableSpace.isLittleOTVS_iff`
@@ -28,7 +29,11 @@ and families of seminorms.
 open scoped NNReal
 open Filter
 
-variable {ι κ α 𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
+variable {ι κ α 𝕜 E F G : Type*}
+
+section TVS
+
+variable [NontriviallyNormedField 𝕜]
   [AddCommGroup E] [Module 𝕜 E]
   [AddCommGroup F] [Module 𝕜 F]
 variable {f f₁ f₂ : α → E} {g g₁ g₂ : α → F} {l : Filter α}
@@ -111,7 +116,7 @@ theorem isBigOTVS_iff_le_continuous (hp : WithSeminorms p) [PolynormableSpace �
       exact ⟨q, q_cont, hq.mono fun x hx ↦ (h _).trans hx⟩
     · intro r C ⟨q, q_cont, hq⟩
       exact ⟨C • q, q_cont.const_smul _,
-        hq.mono fun x hx ↦ (smul_le_smul_of_nonneg_left hx C.property)⟩
+        hq.mono fun x hx ↦ (smul_le_smul_of_nonneg_left hx C.val_nonneg)⟩
 
 theorem isBigOTVS_iff_le (hp : WithSeminorms p) (hq : WithSeminorms q) :
     f =O[𝕜; l] g ↔ ∀ i : ι, ∃ s : Finset κ, ∃ C : ℝ≥0, p i ∘ f ≤ᶠ[l] ((C • s.sup q) ∘ g) := by
@@ -148,7 +153,7 @@ theorem isLittleOTVS_iff_le_continuous (hp : WithSeminorms p) [PolynormableSpace
     · intro r C ⟨q, q_cont, hq⟩
       refine ⟨C • q, q_cont.const_smul _, fun ε ε_ne ↦ hq ε ε_ne |>.mono fun x hx ↦ ?_⟩
       rw [smul_comm]
-      exact smul_le_smul_of_nonneg_left hx C.property
+      exact smul_le_smul_of_nonneg_left hx C.val_nonneg
 
 theorem isLittleOTVS_iff_le (hp : WithSeminorms p) (hq : WithSeminorms q) :
     f =o[𝕜; l] g ↔
@@ -171,4 +176,33 @@ theorem isLittleOTVS_iff (hp : WithSeminorms p) (hq : WithSeminorms q) :
 
 end WithSeminorms
 
-end
+end TVS
+
+section NormedSpace
+
+variable [NontriviallyNormedField 𝕜]
+  [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+variable {f f₁ f₂ : α → E} {g g₁ g₂ : α → F} {l : Filter α}
+
+namespace WithSeminorms
+
+variable {p : SeminormFamily 𝕜 E ι}
+
+theorem isBigOTVS_iff_norm_right (hp : WithSeminorms p) :
+    f =O[𝕜; l] g ↔ ∀ i : ι, (p i ∘ f) =O[l] fun x ↦ ‖g x‖ := by
+  rw [hp.isBigOTVS_iff (norm_withSeminorms 𝕜 F)]
+  congrm ∀ i, ?_
+  refine ⟨fun ⟨s, h⟩ ↦ h.trans_le fun _ ↦ ?_, by intro; use {1}; simpa⟩
+  simpa using Seminorm.finset_sup_apply_le (by positivity) (by simp)
+
+theorem isLittleOTVS_iff_norm_right (hp : WithSeminorms p) :
+    f =o[𝕜; l] g ↔ ∀ i : ι, (p i ∘ f) =o[l] fun x ↦ ‖g x‖ := by
+  rw [hp.isLittleOTVS_iff (norm_withSeminorms 𝕜 F)]
+  congrm ∀ i, ?_
+  refine ⟨fun ⟨s, h⟩ ↦ h.trans_le fun _ ↦ ?_, by intro; use {1}; simpa⟩
+  simpa using Seminorm.finset_sup_apply_le (by positivity) (by simp)
+
+end WithSeminorms
+
+end NormedSpace

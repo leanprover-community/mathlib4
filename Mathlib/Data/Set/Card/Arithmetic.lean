@@ -20,9 +20,9 @@ It has been separated out to not burden `Mathlib/Data/Set/Card.lean` with extra 
 
 ## Main results
 
-- `exists_union_disjoint_ncard_eq_of_even`: Given a set `s` with an even cardinality, there exist
+* `exists_union_disjoint_ncard_eq_of_even`: Given a set `s` with an even cardinality, there exist
   disjoint sets `t` and `u` such that `t ∪ u = s` and `t.ncard = u.ncard`.
-- `exists_union_disjoint_cardinal_eq_iff` is the same, except using cardinal notation.
+* `exists_union_disjoint_cardinal_eq_iff` is the same, except using cardinal notation.
 -/
 
 public section
@@ -126,7 +126,7 @@ lemma Finite.encard_biUnion {t : Set ι} (ht : t.Finite) {s : ι → Set α}
       ← finsum_mem_congr rfl fun i hi ↦ (h i hi).cast_ncard_eq, Nat.cast_finsum_mem ht]
   · obtain ⟨i, hi, (hn : (s i).Infinite)⟩ := h
     rw [← Set.insert_sdiff_self_of_mem hi,
-      finsum_mem_insert _ (notMem_sdiff_of_mem <| mem_singleton i) ht.sdiff]
+      finsum_mem_insert _ (notMem_sdiff_of_mem <| mem_singleton_self i) ht.sdiff]
     simp [hn]
 
 lemma encard_iUnion_of_finite [Finite ι] {s : ι → Set α} (hs : Pairwise (Disjoint on s)) :

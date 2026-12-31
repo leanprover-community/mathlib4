@@ -13,12 +13,11 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 ## Main statements
 
-- `derivationToSquareZeroOfLift`: The `R`-derivations from `A` into a square-zero ideal `I`
+* `derivationToSquareZeroOfLift`: The `R`-derivations from `A` into a square-zero ideal `I`
   of `B` corresponds to the lifts `A →ₐ[R] B` of the map `A →ₐ[R] B ⧸ I`.
 -/
 
 @[expose] public section
-
 
 section ToSquareZero
 
@@ -106,7 +105,7 @@ theorem liftOfDerivationToSquareZero_mk_apply [IsScalarTower R A B] (d : Derivat
 @[simp]
 theorem liftOfDerivationToSquareZero_mk_apply' (d : Derivation R A I) (x : A) :
     (Ideal.Quotient.mk I) (d x) + (algebraMap A (B ⧸ I)) x = algebraMap A (B ⧸ I) x := by
-  simp only [Ideal.Quotient.eq_zero_iff_mem.mpr (d x).prop, zero_add]
+  simp [Ideal.Quotient.eq_zero_iff_mem.mpr (d x).prop]
 
 /-- Given a tower of algebras `R → A → B`, and a square-zero `I : Ideal B`,
 there is a 1-1 correspondence between `R`-derivations from `A` to `I` and

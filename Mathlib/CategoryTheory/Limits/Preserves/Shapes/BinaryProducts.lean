@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preserving binary products
 
@@ -23,12 +20,11 @@ the product of `X` and `Y`.
 
 @[expose] public section
 
-
 noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]

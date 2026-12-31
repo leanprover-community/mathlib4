@@ -13,7 +13,8 @@ public import Mathlib.Algebra.Lie.Semisimple.Basic
 
 This file is a home for lemmas about semisimple and reductive Lie algebras.
 
-## Main definitions / results:
+## Main definitions / results
+
 * `LieAlgebra.hasCentralRadical_and_of_isIrreducible_of_isFaithful`: a finite-dimensional Lie
   algebra with an irreducible faithful finite-dimensional representation is reductive.
 * `LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful`: a finite-dimensional Lie
@@ -31,7 +32,7 @@ public section
 
 namespace LieAlgebra
 
-open LieModule LieSubmodule Module Set
+open LieModule LieSubmodule Module
 
 variable (k L M : Type*) [Field k] [CharZero k]
   [LieRing L] [LieAlgebra k L] [Module.Finite k L]

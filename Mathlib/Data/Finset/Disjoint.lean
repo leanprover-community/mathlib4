@@ -27,8 +27,6 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice Monoid
 
-open Multiset Function
-
 variable {ι α β γ : Type*}
 
 namespace Finset
@@ -37,7 +35,6 @@ namespace Finset
 attribute [local trans] Subset.trans Superset.trans
 
 /-! ### disjoint -/
-
 
 section Disjoint
 
@@ -121,7 +118,6 @@ instance decidableDisjoint (U V : Finset α) : Decidable (Disjoint U V) :=
 end Disjoint
 
 /-! ### disjoint union -/
-
 
 /-- `disjUnion s t h` is the set such that `a ∈ disjUnion s t h` iff `a ∈ s` or `a ∈ t`.
 It is the same as `s ∪ t`, but it does not require decidable equality on the type. The hypothesis

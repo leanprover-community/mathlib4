@@ -6,7 +6,6 @@ Authors: Peter Pfaffelhuber
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 import Mathlib.Analysis.Matrix.Order
 
@@ -29,7 +28,7 @@ Results require `RCLike 𝕜`.
 
 @[expose] public section
 
-open RCLike Real Matrix
+open RCLike
 
 open scoped InnerProductSpace ComplexOrder ComplexConjugate
 

@@ -22,7 +22,7 @@ A summand of the partition is called a part.
 * `p : Partition n` is a structure, made of a multiset of integers which are all positive and
   add up to `n`.
 
-## Implementation details
+## Implementation notes
 
 The main motivation for this structure and its API is to show Euler's partition theorem, and
 related results.
@@ -36,7 +36,7 @@ Partition
 
 ## References
 
-<https://en.wikipedia.org/wiki/Partition_(number_theory)>
+{url}`https://en.wikipedia.org/wiki/Partition_(number_theory)`
 -/
 
 @[expose] public section
@@ -126,6 +126,7 @@ def ofSymShapeEquiv (μ : Partition n) (e : σ ≃ τ) :
 /-- Convert a `Partition n` to a member of `(Finset.Icc 1 n).finsuppAntidiag n`
 (see `Nat.Partition.toFinsuppAntidiag_mem_finsuppAntidiag` for the proof).
 `p.toFinsuppAntidiag i` is defined as `i` times the number of occurrence of `i` in `p`. -/
+@[simps]
 def toFinsuppAntidiag {n : ℕ} (p : Partition n) : ℕ →₀ ℕ where
   toFun m := p.parts.count m * m
   support := p.parts.toFinset

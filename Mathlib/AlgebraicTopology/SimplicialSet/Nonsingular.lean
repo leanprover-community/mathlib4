@@ -18,20 +18,21 @@ functor (TODO @joelriou).
 
 The condition `SSet.Nonsingular` is a weaker condition compared
 to the notion of "polyhedral complex" which appears in the article
-*Simplicial approximation* by Jardine, and which says that there
+_Simplicial approximation_ by Jardine, and which says that there
 exists a monomorphism `X ⟶ nerve T` where `T` is a partially ordered type.
 
 ## References
-* [Vegard Fjellbo and John Rognes,
-  *Exponentials of non-singular simplicial sets*][fjellbo-rognes-2022]
-* [J. F. Jardine, *Simplicial approximation*][jardine-2004]
+
+* {cite "fjellbo-rognes-2022"}[V. Fjellbo, J. Rognes, _Exponentials of non-singular simplicial
+  sets_]
+* {cite "jardine-2004"}[J. F. Jardine, _Simplicial approximation_]
 -/
 
 public section
 
 universe u
 
-open CategoryTheory Opposite
+open CategoryTheory
 
 open scoped MonoidalCategory Simplicial
 

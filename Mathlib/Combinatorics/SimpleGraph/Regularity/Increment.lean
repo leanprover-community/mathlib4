@@ -13,7 +13,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Energy
 
 In the proof of Szemerédi Regularity Lemma, we need to partition each part of a starting partition
 to increase the energy. This file defines the partition obtained by gluing the parts partitions
-together (the *increment partition*) and shows that the energy globally increases.
+together (the _increment partition_) and shows that the energy globally increases.
 
 This entire file is internal to the proof of Szemerédi Regularity Lemma.
 
@@ -32,15 +32,12 @@ Once ported to mathlib4, this file will be a great golfing ground for Heather's 
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
 
-
 open Finset Fintype SimpleGraph SzemerediRegularity
-
-open scoped SzemerediRegularity.Positivity
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {P : Finpartition (univ : Finset α)}
   (hP : P.IsEquipartition) (G : SimpleGraph α) [DecidableRel G.Adj] (ε : ℝ)
@@ -49,16 +46,16 @@ local notation3 "m" => (card α / stepBound #P.parts : ℕ)
 
 namespace SzemerediRegularity
 
-/-- The **increment partition** in Szemerédi's Regularity Lemma.
+/-- The *increment partition* in Szemerédi's Regularity Lemma.
 
-If an equipartition is *not* uniform, then the increment partition is a (much bigger) equipartition
+If an equipartition is _not_ uniform, then the increment partition is a (much bigger) equipartition
 with a slightly higher energy. This is helpful since the energy is bounded by a constant (see
 `Finpartition.energy_le_one`), so this process eventually terminates and yields a
 not-too-big uniform equipartition. -/
 noncomputable def increment : Finpartition (univ : Finset α) :=
   P.bind fun _ => chunk hP G ε
 
-open Finpartition Finpartition.IsEquipartition
+open Finpartition
 
 variable {hP G ε}
 
@@ -111,7 +108,7 @@ private lemma pairwiseDisjoint_distinctPairs :
       (distinctPairs hP G ε) := by
   simp +unfoldPartialApp only [distinctPairs, Set.PairwiseDisjoint,
     Function.onFun, Finset.disjoint_left, mem_product]
-  rintro ⟨⟨s₁, s₂⟩, hs⟩ _ ⟨⟨t₁, t₂⟩, ht⟩ _ hst ⟨u, v⟩ huv₁ huv₂
+  rintro ⟨⟨s₁, s₂⟩, hs⟩ - ⟨⟨t₁, t₂⟩, ht⟩ - hst ⟨u, v⟩ huv₁ huv₂
   rw [mem_offDiag] at hs ht
   obtain ⟨a, ha⟩ := Finpartition.nonempty_of_mem_parts _ huv₁.1
   obtain ⟨b, hb⟩ := Finpartition.nonempty_of_mem_parts _ huv₁.2

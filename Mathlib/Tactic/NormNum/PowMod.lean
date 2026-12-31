@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2023 Markus Himmel. All rights reserved.
+Copyright (c) 2023 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -31,10 +31,9 @@ set_option autoImplicit true
 
 namespace Mathlib
 open Lean
-open Meta
 
 namespace Meta.NormNum
-open Qq
+open scoped Qq
 
 /-- Represents and proves equalities of the form `a^b % m = c` for natural numbers. -/
 structure IsNatPowModT (p : Prop) (a b m c : Nat) : Prop where

@@ -16,9 +16,7 @@ that the function is `C^1` on the interval. This is restrictive, but satisfied i
 
 public section
 
-open MeasureTheory Set Filter Function
-
-open scoped Topology ENNReal Interval NNReal
+open MeasureTheory Set
 
 variable {𝕜 E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : ℝ → E} {a b : ℝ}

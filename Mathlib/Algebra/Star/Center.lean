@@ -40,8 +40,6 @@ theorem Set.union_star_self_comm (hcomm : ∀ x ∈ s, ∀ y ∈ s, y * x = x * 
 theorem Set.star_mem_centralizer' (h : ∀ a : R, a ∈ s → star a ∈ s) (ha : a ∈ Set.centralizer s) :
     star a ∈ Set.centralizer s := fun y hy => by simpa using congr(star $((ha _ (h _ hy)).symm))
 
-open scoped Pointwise
-
 theorem Set.star_mem_centralizer (ha : a ∈ Set.centralizer (s ∪ star s)) :
     star a ∈ Set.centralizer (s ∪ star s) :=
   Set.star_mem_centralizer'

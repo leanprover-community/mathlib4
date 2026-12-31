@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled non-unital subsemirings
 
@@ -65,8 +62,6 @@ instance (priority := 100) NonUnitalSubsemiringClass.mulMemClass (S : Type*) (R 
 namespace NonUnitalSubsemiringClass
 
 variable [SetLike S R] [NonUnitalSubsemiringClass S R] (s : S)
-
-open AddSubmonoidClass
 
 /- Prefer subclasses of `NonUnitalNonAssocSemiring` over subclasses of
 `NonUnitalSubsemiringClass`. -/
@@ -146,15 +141,21 @@ instance : SetLike (NonUnitalSubsemiring R) R where
   coe s := s.carrier
   coe_injective := SetLike.coe_injective.comp toAddSubmonoid_injective
 
+@[simp] lemma carrier_eq_coe (s : NonUnitalSubsemiring R) : s.carrier = s := rfl
+
 lemma toSubsemigroup_injective :
     Function.Injective (toSubsemigroup : NonUnitalSubsemiring R → Subsemigroup R)
   | _, _, h => SetLike.ext (SetLike.ext_iff.mp h :)
+
+-- Not `@[simp]` since `simp` can already prove it.
+lemma toSubsemigroup_inj {s t : NonUnitalSubsemiring R} :
+    s.toSubsemigroup = t.toSubsemigroup ↔ s = t := by simp
 
 instance : PartialOrder (NonUnitalSubsemiring R) := .ofSetLike (NonUnitalSubsemiring R)
 
 /-- The actual `NonUnitalSubsemiring` obtained from an element of a `NonUnitalSubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
+protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
     [NonUnitalSubsemiringClass S R] (s : S) : NonUnitalSubsemiring R where
   carrier := s
   add_mem' := add_mem
@@ -234,7 +235,6 @@ namespace NonUnitalSubsemiring
 variable [NonUnitalNonAssocSemiring S]
 variable (s : NonUnitalSubsemiring R)
 
-@[simp, norm_cast]
 theorem coe_zero : ((0 : s) : R) = (0 : R) :=
   rfl
 
@@ -247,7 +247,6 @@ theorem coe_mul (x y : s) : ((x * y : s) : R) = (x * y : R) :=
   rfl
 
 /-! Note: currently, there are no ordered versions of non-unital rings. -/
-
 
 @[simp high]
 theorem mem_toSubsemigroup {s : NonUnitalSubsemiring R} {x : R} : x ∈ s.toSubsemigroup ↔ x ∈ s :=
@@ -291,7 +290,7 @@ namespace NonUnitalSubsemiring
 instance : Bot (NonUnitalSubsemiring R) :=
   ⟨{  carrier := {0}
       add_mem' := fun _ _ => by simp_all
-      zero_mem' := Set.mem_singleton 0
+      zero_mem' := Set.mem_singleton_self 0
       mul_mem' := fun _ _ => by simp_all }⟩
 
 instance : Inhabited (NonUnitalSubsemiring R) :=
@@ -328,8 +327,6 @@ variable [NonUnitalNonAssocSemiring S]
   [NonUnitalRingHomClass F R S]
   {S' : Type*} [SetLike S' S] [NonUnitalSubsemiringClass S' S]
   {s : NonUnitalSubsemiring R}
-
-open NonUnitalSubsemiringClass NonUnitalSubsemiring
 
 /-- Restriction of a non-unital ring homomorphism to a non-unital subsemiring of the codomain. -/
 def codRestrict (f : F) (s : S') (h : ∀ x, f x ∈ s) : R →ₙ+* s where
