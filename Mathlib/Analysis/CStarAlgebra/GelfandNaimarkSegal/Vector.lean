@@ -125,8 +125,8 @@ theorem PositiveLinearMap.GNSvec_exists :
     intro b hb
     nlinarith [this b hb]
   -- establish a useful lemma for the final calculation
-  have lower_bound_aux : ∀ b ∈ mainSet, - ε ^ 2 / 64 ≤ (f (b * α - α)).re := by
-    intro b _
+  intro b hb
+  have lower_bound_aux : - ε ^ 2 / 64 ≤ (f (b * α - α)).re := by
     have h2 : -ε ^ 2 / 64 = -(ε ^ 2 / 64) := by field_simp
     rw [h2, ← neg_neg (f (b * α - α)), neg_re]
     apply neg_le_neg
@@ -137,11 +137,10 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : ‖f‖ - f α < ε ^ 2 / 64 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
   have : ‖f‖ - ε ^ 2 / 64 < (f α).re := by
     exact_mod_cast (Complex.lt_def.mp (sub_lt_comm.mp this)).left
-  intro b hb
   have : ‖f‖ - (ε ^ 2 / 32) < (f (b * α)).re := calc
     _ = - ε ^ 2 / 64 + ‖f‖ - ε ^ 2 / 64 := by field
     _ < - ε ^ 2 / 64 + (f α).re := by nlinarith
-    _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux b hb]
+    _ ≤ (f (b * α - α)).re + (f α).re := by grw [lower_bound_aux]
     _ ≤ (f (b * α)).re := by simp
   simp only [dist_eq_norm, ← coe_sub, norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS,
     star_sub, unitInterval.star_eq b, unitInterval.star_eq α]
