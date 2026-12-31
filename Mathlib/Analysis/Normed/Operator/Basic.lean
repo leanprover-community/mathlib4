@@ -36,9 +36,8 @@ is isometric, as expressed by the typeclass `[RingHomIsometric σ]`.
 
 suppress_compilation
 
-open Bornology Metric
-open Filter hiding map_smul
-open scoped NNReal Topology Uniformity ENNReal
+open Metric
+open scoped NNReal Topology Uniformity Filter
 
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
 variable {𝕜 𝕜₂ 𝕜₃ E F Fₗ G 𝓕 : Type*}
@@ -164,7 +163,7 @@ end
 
 section OpNorm
 
-open Set Real
+open Set
 
 /-- The operator norm of a continuous linear map is the inf of all its bounds. -/
 def opNorm (f : E →SL[σ₁₂] F) :=
@@ -434,6 +433,19 @@ respect to the operator norm. -/
 instance toNormedAlgebra : NormedAlgebra 𝕜 (E →L[𝕜] E) := { toNormedSpace, algebra with }
 
 end
+
+/-- If `f` has dense range and is `K`-antilipschitz, then the norm of a continuous linear map
+from the codomain of `f` is bounded by `K` multiplied by the norm of the precomposition with `f`.
+See `opNorm_le_mul_opNorm_comp_of_antilipschitz_liftQL` for a version which instead assumes the
+induced map `E ⧸ f.ker →SL[σ₁₂] F` is antilipschitz, rather than `f` itself. -/
+theorem opNorm_le_mul_opNorm_comp_of_antilipschitz [RingHomIsometric σ₁₃] (g : F →SL[σ₂₃] G)
+    {f : E →SL[σ₁₂] F} (hf : DenseRange f) {K : ℝ≥0} (hK : AntilipschitzWith K f) :
+    ‖g‖ ≤ K * ‖g.comp f‖ := by
+  refine g.opNorm_le_bound (by positivity) fun y ↦ ?_
+  refine hf.induction_on y (isClosed_le (by fun_prop) (by fun_prop)) fun x ↦ ?_
+  calc ‖g (f x)‖ ≤ ‖g.comp f‖ * ‖x‖ := (g.comp f).le_opNorm x
+    _ ≤ ‖g.comp f‖ * (K * ‖f x‖) := by grw [f.bound_of_antilipschitz hK]
+    _ = K * ‖g.comp f‖ * ‖f x‖ := by ring
 
 variable [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F)
 

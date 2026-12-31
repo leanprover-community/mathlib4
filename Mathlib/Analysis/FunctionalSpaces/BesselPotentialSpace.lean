@@ -34,8 +34,8 @@ variable [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [CompleteSpace F]
 
-open FourierTransform TemperedDistribution ENNReal MeasureTheory
-open scoped SchwartzMap
+open TemperedDistribution MeasureTheory
+open scoped SchwartzMap FourierTransform ENNReal
 
 variable (E F) in
 /--

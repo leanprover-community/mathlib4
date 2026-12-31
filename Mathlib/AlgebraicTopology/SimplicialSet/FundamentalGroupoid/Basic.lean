@@ -8,8 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory
 
-import Mathlib.CategoryTheory.IsoCat
-
 /-!
 # The fundamental groupoid of a simplicial set
 
@@ -34,7 +32,8 @@ by `with_implicit rfl`.
 
 universe u
 
-open CategoryTheory Simplicial SimplicialObject.Truncated
+open CategoryTheory
+open scoped Simplicial SimplicialObject.Truncated
 
 namespace SSet.Truncated
 

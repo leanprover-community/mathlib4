@@ -165,8 +165,6 @@ protected def congr {n m : ℕ} (h : n = m) : Vector α n → Vector α m
 
 section Accum
 
-open Prod
-
 /-- Runs a function over a vector returning the intermediate results and a
 final result.
 -/

@@ -35,8 +35,7 @@ reimplemented by Kim Morrison in Lean 4.
 
 public meta section
 
-open Lean Meta Elab Tactic
-open Mathlib.Tactic
+open Lean Meta Elab
 
 open CategoryTheory
 namespace Mathlib.Tactic.Elementwise
@@ -163,9 +162,9 @@ to some value.
 
 Syntax examples:
 
-- `@[elementwise]`
-- `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
-- `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and
+* `@[elementwise]`
+* `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
+* `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and
   the original lemma.
 
 Example application of `elementwise`:

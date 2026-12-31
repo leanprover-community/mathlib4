@@ -6,12 +6,10 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.Group.Hom.Instances
-public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.GroupWithZero.FunLike
 
 import Mathlib.Algebra.Group.Action.FunLike
-import Mathlib.Tactic.FastInstance
 
 /-! # Zero-related `•` instances on group-like morphisms -/
 

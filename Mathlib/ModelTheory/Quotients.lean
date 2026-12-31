@@ -29,8 +29,6 @@ namespace Language
 
 variable (L : Language) {M : Type*}
 
-open FirstOrder
-
 open Structure
 
 /-- A prestructure is a first-order structure with a `Setoid` equivalence relation on it,
@@ -70,7 +68,7 @@ theorem Term.realize_quotient_mk' {β : Type*} (t : L.Term β) (x : β → M) :
     (t.realize fun i => (⟦x i⟧ : Quotient s)) = ⟦@Term.realize _ _ ps.toStructure _ x t⟧ := by
   induction t with
   | var => rfl
-  | func _ _ ih => simp only [ih, funMap_quotient_mk', Term.realize]
+  | func _ _ ih => simp [ih, funMap_quotient_mk', Term.realize]
 
 end Language
 

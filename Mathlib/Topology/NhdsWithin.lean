@@ -28,7 +28,7 @@ to develop relative versions `ContinuousOn` and `ContinuousWithinAt` of `Continu
 
 public section
 
-open Set Filter Function Topology
+open Set Filter Topology
 
 variable {X β : Type*} [TopologicalSpace X]
 
@@ -136,12 +136,24 @@ alias nhdsWithin_eq_iff_eventuallyEq := nhdsWithin_eq_iff_eventuallyEqSet
 theorem nhdsWithin_le_iff {s t : Set X} {x : X} : 𝓝[s] x ≤ 𝓝[t] x ↔ t ∈ 𝓝[s] x :=
   eventuallySubset_iff_inf_principal_le.symm.trans eventuallySubset_iff_mem_inf_principal
 
-theorem preimage_nhdsWithin_coinduced' {g : X → β} {s : Set β} {t : Set X} {a : X} (h : a ∈ t)
+theorem isOpen_setOfPred_eventually_nhdsWithin_apply {Y : Type*} [TopologicalSpace Y]
+    {f : X → Y} {p : Y → Prop} {s : Y → Set Y} (hfc : Continuous f)
+    (hs : ∀ y₁ y₂, 𝓝[s y₁] y₁ ≤ 𝓝[s y₂] y₁) :
+    IsOpen {x | ∀ᶠ y in 𝓝[s (f x)] (f x), p y} := by
+  refine isOpen_iff_mem_nhds.mpr fun x hx ↦ ?_
+  rw [mem_ofPred, ← eventually_nhds_nhdsWithin] at hx
+  filter_upwards [hfc.continuousAt.eventually hx] with z hz
+  exact hz.filter_mono <| hs _ _
+
+theorem preimage_nhdsWithin_coinduced {g : X → β} {s : Set β} {t : Set X} {a : X} (h : a ∈ t)
     (hs : s ∈ @nhds β (.coinduced (fun x : t => g x) inferInstance) (g a)) :
     g ⁻¹' s ∈ 𝓝[t] a := by
   lift a to t using h
   replace hs : (fun x : t => g x) ⁻¹' s ∈ 𝓝 a := preimage_nhds_coinduced hs
   rwa [← map_nhds_subtypeVal, mem_map]
+
+@[deprecated (since := "2026-11-23")]
+alias preimage_nhdsWithin_coinduced' := preimage_nhdsWithin_coinduced
 
 theorem mem_nhdsWithin_of_mem_nhds {s t : Set X} {a : X} (h : s ∈ 𝓝 a) : s ∈ 𝓝[t] a :=
   mem_inf_of_left h
@@ -210,7 +222,7 @@ theorem preimage_nhds_within_coinduced {g : X → β} {s : Set β} {t : Set X} {
     (hs : s ∈ @nhds β (.coinduced (fun x : t => g x) inferInstance) (g a)) :
     g ⁻¹' s ∈ 𝓝 a := by
   rw [← ht.nhdsWithin_eq h]
-  exact preimage_nhdsWithin_coinduced' h hs
+  exact preimage_nhdsWithin_coinduced h hs
 
 @[simp]
 theorem nhdsWithin_empty (a : X) : 𝓝[∅] a = ⊥ := by rw [nhdsWithin, principal_empty, inf_bot_eq]
@@ -235,11 +247,6 @@ theorem union_mem_nhds_of_mem_nhdsWithin {b : X}
     {R : Set X} (hR : R ∈ nhdsWithin b I₂) : L ∪ R ∈ nhds b := by
   rw [← nhdsWithin_univ b, h, nhdsWithin_union]
   exact ⟨mem_of_superset hL (by simp), mem_of_superset hR (by simp)⟩
-
-/-- Writing a punctured neighborhood filter as a sup of left and right filters. -/
-lemma punctured_nhds_eq_nhdsWithin_sup_nhdsWithin [LinearOrder X] {x : X} :
-    𝓝[≠] x = 𝓝[<] x ⊔ 𝓝[>] x := by
-  rw [← Iio_union_Ioi, nhdsWithin_union]
 
 /-- Obtain a "predictably-sided" neighborhood of `b` from two one-sided neighborhoods. -/
 theorem nhds_of_Ici_Iic [LinearOrder X] {b : X}
@@ -295,6 +302,14 @@ theorem insert_mem_nhds_iff {a : X} {s : Set X} : insert a s ∈ 𝓝 a ↔ s �
   simp only [nhdsWithin, mem_inf_principal, mem_compl_iff, mem_singleton_iff, or_iff_not_imp_left,
     insert_def]
 
+theorem Filter.Eventually.exists_ne_of_nhdsNE {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝[≠] x, p y) : ∃ y ≠ x, p y :=
+  eventually_mem_nhdsWithin.and h |>.exists
+
+theorem Filter.Eventually.exists_ne {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝 x, p y) : ∃ y ≠ x, p y :=
+  h.filter_mono nhdsWithin_le_nhds |>.exists_ne_of_nhdsNE
+
 @[simp]
 theorem nhdsNE_sup_pure (a : X) : 𝓝[≠] a ⊔ pure a = 𝓝 a := by
   rw [← nhdsWithin_singleton, ← nhdsWithin_union, compl_union_self, nhdsWithin_univ]
@@ -302,9 +317,27 @@ theorem nhdsNE_sup_pure (a : X) : 𝓝[≠] a ⊔ pure a = 𝓝 a := by
 @[simp]
 theorem pure_sup_nhdsNE (a : X) : pure a ⊔ 𝓝[≠] a = 𝓝 a := by rw [← sup_comm, nhdsNE_sup_pure]
 
-lemma continuousAt_iff_punctured_nhds [TopologicalSpace β] {f : X → β} {a : X} :
+@[simp]
+lemma insert_eventuallyEqSet_nhdsNE_iff {s t : Set X} {x : X} :
+    insert x s =ᶠ[𝓝[≠] x] t ↔ s =ᶠ[𝓝[≠] x] t :=
+  eventually_congr <| eventually_mem_nhdsWithin.mono <| by grind
+
+@[simp]
+lemma eventuallyEqSet_insert_nhdsNE_iff {s t : Set X} {x : X} :
+    s =ᶠ[𝓝[≠] x] insert x t ↔ s =ᶠ[𝓝[≠] x] t := by
+   rw [eventuallyEqSet_comm, insert_eventuallyEqSet_nhdsNE_iff, eventuallyEqSet_comm]
+
+lemma eventuallyEqSet_insert_iff {s t : Set X} {x : X} :
+    insert x s =ᶠ[𝓝 x] insert x t ↔ s =ᶠ[𝓝[≠] x] t :=
+  calc
+    _ ↔ insert x s =ᶠ[𝓝[≠] x] insert x t := by simp [eventuallyEqSet_iff, ← pure_sup_nhdsNE]
+    _ ↔ _ := by simp
+
+lemma continuousAt_iff_nhdsNE [TopologicalSpace β] {f : X → β} {a : X} :
     ContinuousAt f a ↔ Tendsto f (𝓝[≠] a) (𝓝 (f a)) := by
   simp [ContinuousAt, -pure_sup_nhdsNE, ← pure_sup_nhdsNE a, tendsto_pure_nhds]
+
+alias continuousAt_iff_punctured_nhds := continuousAt_iff_nhdsNE
 
 theorem nhdsWithin_prod [TopologicalSpace β]
     {s u : Set X} {t v : Set β} {a : X} {b : β} (hu : u ∈ 𝓝[s] a) (hv : v ∈ 𝓝[t] b) :
@@ -619,7 +652,6 @@ lemma nhdsSetWithin_prod_le {s s' : Set X} {t t' : Set β} :
 
 lemma mem_nhdsSet_induced {α X : Type*} {t : TopologicalSpace X} (f : α → X) (s u : Set α) :
     u ∈ @nhdsSet α (t.induced f) s ↔ ∃ v ∈ 𝓝ˢ (f '' s), f ⁻¹' v ⊆ u := by
-  let := t.induced f
   simp_rw [mem_nhdsSet_iff_exists, isOpen_induced_iff]
   refine ⟨fun ⟨v, ⟨v', hv'⟩, hv⟩ ↦ ?_, fun ⟨v, ⟨v', hv'⟩, hv⟩ ↦ ?_⟩
   · refine ⟨v', ⟨v', hv'.1, ?_, subset_rfl⟩, hv'.2.trans_subset hv.2⟩

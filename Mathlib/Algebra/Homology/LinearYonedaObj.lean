@@ -5,10 +5,7 @@ Authors: Kim Morrison, Adam Topaz, Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
-public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexIsStrictlyGE
-public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 public import Mathlib.CategoryTheory.Linear.Yoneda
 
@@ -42,7 +39,7 @@ universe v
 
 @[expose] public section
 
-open CategoryTheory Limits
+open CategoryTheory
 
 variable {C : Type*} [Category.{v} C] [Abelian C]
 

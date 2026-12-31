@@ -32,9 +32,9 @@ compactification.
 
 public section
 
-open Set Filter TopologicalSpace
+open Set Filter
 
-open OnePoint
+open scoped OnePoint
 
 open scoped Topology
 

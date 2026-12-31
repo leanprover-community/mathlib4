@@ -545,7 +545,7 @@ theorem setToSimpleFunc_nonneg' (T : Set α → G' →L[ℝ] G'')
   rw [mem_range] at hi
   obtain ⟨y, hy⟩ := Set.mem_range.mp hi
   rw [← hy]
-  convert! hf y
+  exact hf y
 
 theorem setToSimpleFunc_mono [IsOrderedAddMonoid G']
     {T : Set α → G' →L[ℝ] G''} (h_add : FinMeasAdditive μ T)
@@ -617,14 +617,14 @@ theorem setToSimpleFunc_indicator (T : Set α → F →L[ℝ] F') (hT_empty : T 
   simp only [coe_piecewise, piecewise_eq_indicator, coe_const, Function.const_zero,
     piecewise_eq_indicator]
   rw [indicator_preimage, ← Function.const_def, preimage_const_of_mem]
-  swap; · exact Set.mem_singleton x
+  swap; · exact mem_singleton_self x
   rw [← Function.const_zero, ← Function.const_def, preimage_const_of_notMem]
   swap; · rw [Set.mem_singleton_iff]; exact Ne.symm hx0
   simp
 
 theorem setToSimpleFunc_const' [Nonempty α] (T : Set α → F →L[ℝ] F') (x : F)
     {m : MeasurableSpace α} : SimpleFunc.setToSimpleFunc T (SimpleFunc.const α x) = T univ x := by
-  simp only [setToSimpleFunc, range_const, Set.mem_singleton, preimage_const_of_mem,
+  simp only [setToSimpleFunc, range_const, Set.mem_singleton_self, preimage_const_of_mem,
     sum_singleton, ← Function.const_def, coe_const]
 
 theorem setToSimpleFunc_const (T : Set α → F →L[ℝ] F') (hT_empty : T ∅ = 0) (x : F)

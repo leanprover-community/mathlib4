@@ -93,8 +93,6 @@ theorem x_not_pseudo_eq : ¬PseudoEqual _ x y := by
 
 attribute [local instance] Pseudoelement.setoid
 
-open scoped Pseudoelement
-
 /-- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`. -/
 theorem fst_mk'_x_eq_fst_mk'_y :
     pseudoApply biprod.fst ⟦x⟧ = pseudoApply biprod.fst ⟦y⟧ :=

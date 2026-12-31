@@ -23,7 +23,7 @@ public section
 
 universe u
 
-open Condensed CategoryTheory Limits
+open CategoryTheory Limits
 
 namespace Condensed
 

@@ -8,8 +8,6 @@ module
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Localization.Defs
 
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-
 /-!
 # Extension of algebras
 
@@ -35,7 +33,7 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 universe w u v
 
-open TensorProduct MvPolynomial
+open TensorProduct
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
@@ -233,7 +231,7 @@ def Hom.ofAlgHom [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
     (H : (IsScalarTower.toAlgHom R P'.Ring S').comp f =
       (IsScalarTower.toAlgHom R S S').comp (IsScalarTower.toAlgHom R P.Ring S)) :
     P.Hom P' where
-  toRingHom := f.toRingHom
+  toRingHom := f
   toRingHom_algebraMap := f.commutes'
   algebraMap_toRingHom x := congr($H x)
 

@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Tactic.Rify
 
-import Mathlib.Tactic.Qify
-
 /-!
 # Complex roots of unity
 
@@ -29,8 +27,6 @@ are exactly the complex numbers `exp (2 * π * I * (i / n))` for `i ∈ Finset.r
 public section
 
 namespace Complex
-
-open Polynomial Real
 
 open scoped Nat Real
 
@@ -120,7 +116,7 @@ nonrec theorem mem_rootsOfUnity (n : ℕ) [NeZero n] (x : Units ℂ) :
     rw [← H, ← exp_natCast_mul]
     congr 1
     ring
-  · rintro ⟨i, _, H⟩
+  · rintro ⟨i, -, H⟩
     rw [← H, ← exp_natCast_mul, exp_eq_one_iff]
     use i
     simp [field]

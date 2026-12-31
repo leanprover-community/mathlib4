@@ -173,8 +173,6 @@ theorem diag_sum {ι} [AddCommMonoid α] (s : Finset ι) (f : ι → Matrix n n 
 
 end Diag
 
-open Matrix
-
 section NonAssocSemiring
 
 variable [NonAssocSemiring α]
@@ -609,7 +607,7 @@ theorem mapMatrix_trans (f : α ≃ₛₗ[σᵣₛ] β) (g : β ≃ₛₗ[σₛ�
 lemma entryLinearMap_comp_mapMatrix (f : α ≃ₛₗ[σᵣₛ] β) (i : m) (j : n) :
     (entryLinearMap S _ i j).comp f.mapMatrix.toLinearMap =
       f.toLinearMap.comp (entryLinearMap R _ i j) := by
-  simp only [mapMatrix_toLinearMap, LinearMap.entryLinearMap_comp_mapMatrix]
+  simp
 
 end LinearEquiv
 
@@ -774,7 +772,7 @@ theorem mapMatrix_comp (f : β →ₐ[R] γ) (g : α →ₐ[R] β) :
   rfl
 
 @[simp] lemma toRingHom_mapMatrix (f : α →ₐ[R] β) :
-    (f.mapMatrix (m := m) : _ →+* Matrix m m β) = f.toRingHom.mapMatrix := rfl
+    (f.mapMatrix (m := m)).toRingHom = f.toRingHom.mapMatrix := rfl
 
 @[simp] lemma toNonUnitalAlgHom_mapMatrix (f : α →ₐ[R] β) :
     (f.mapMatrix (m := m) : _ →ₙₐ[R] Matrix m m β) = f.toNonUnitalAlgHom.mapMatrix := rfl
@@ -900,8 +898,6 @@ def matrix (S : Submodule R M) : Submodule R (Matrix m n M) where
   smul_mem' _ _ hm i j := Submodule.smul_mem _ _ (hm i j)
 
 end Submodule
-
-open Matrix
 
 namespace Matrix
 
@@ -1039,8 +1035,6 @@ variable (R) [Fintype n]
 end Pi
 
 section Transpose
-
-open Matrix
 
 variable (m n α)
 
@@ -1220,12 +1214,12 @@ theorem sum_mulVec (s : Finset ι) (x : ι → Matrix m n α) (y : n → α) :
 theorem mulVec_sum (x : Matrix m n α) (s : Finset ι) (y : ι → (n → α)) :
     x *ᵥ ∑ i ∈ s, y i = ∑ i ∈ s, x *ᵥ y i := by
   ext
-  simp only [mulVec, dotProduct_sum, Finset.sum_apply]
+  simp [mulVec, dotProduct_sum]
 
 theorem sum_vecMul (s : Finset ι) (x : ι → (n → α)) (y : Matrix n m α) :
     (∑ i ∈ s, x i) ᵥ* y = ∑ i ∈ s, x i ᵥ* y := by
   ext
-  simp only [vecMul, sum_dotProduct, Finset.sum_apply]
+  simp [vecMul, sum_dotProduct]
 
 theorem vecMul_sum (x : n → α) (s : Finset ι) (y : ι → Matrix n m α) :
     x ᵥ* (∑ i ∈ s, y i) = ∑ i ∈ s, x ᵥ* y i := by

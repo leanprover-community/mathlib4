@@ -34,7 +34,7 @@ endowed with an order.
 
 @[expose] public section
 
-open Set Function Filter
+open Set Filter
 
 open scoped Topology
 
@@ -64,7 +64,7 @@ variable (f : Filter τ) (ϕ : τ → α → X) (s s₁ s₂ : Set α)
 /-!
 ### Elementary properties
 -/
-open omegaLimit
+open scoped omegaLimit
 
 theorem omegaLimit_def : ω f ϕ s = ⋂ u ∈ f, closure (image2 ϕ u s) := rfl
 
@@ -121,7 +121,7 @@ theorem mem_omegaLimit_iff_frequently (y : X) :
   simp_rw [frequently_iff, omegaLimit_def, mem_iInter, mem_closure_iff_nhds]
   constructor
   · intro h _ hn _ hu
-    rcases h _ hu _ hn with ⟨_, _, _, ht, _, hx, rfl⟩
+    rcases h _ hu _ hn with ⟨-, _, _, ht, _, hx, rfl⟩
     exact ⟨_, ht, _, hx, by rwa [mem_preimage]⟩
   · intro h _ hu _ hn
     rcases h _ hn hu with ⟨_, ht, _, hx, hϕtx⟩
@@ -302,7 +302,7 @@ namespace Flow
 variable {τ : Type*} [TopologicalSpace τ] [AddMonoid τ] {X : Type*}
   [TopologicalSpace X] (f : Filter τ) (ϕ : Flow τ X) (s : Set X)
 
-open omegaLimit
+open scoped omegaLimit
 
 theorem isInvariant_omegaLimit (hf : ∀ t, Tendsto (t + ·) f f) : IsInvariant ϕ (ω f ϕ s) := by
   refine fun t ↦ MapsTo.mono_right ?_ (omegaLimit_subset_of_tendsto ϕ s (hf t))
@@ -325,7 +325,7 @@ namespace Flow
 variable {τ : Type*} [TopologicalSpace τ] [AddCommGroup τ] {X : Type*}
   [TopologicalSpace X] (f : Filter τ) (ϕ : Flow τ X) (s : Set X)
 
-open omegaLimit
+open scoped omegaLimit
 
 /-- the ω-limit of a forward image of `s` is the same as the ω-limit of `s`. -/
 @[simp]

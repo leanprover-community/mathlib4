@@ -23,8 +23,6 @@ preserves all limits/colimits.
 
 public section
 
-open OrderHomClass
-
 namespace CategoryTheory.Limits.CompleteLattice
 
 universe w w' u v
