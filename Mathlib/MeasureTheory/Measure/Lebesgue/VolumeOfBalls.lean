@@ -400,14 +400,14 @@ lemma volume_closedBall_fin_two (x : EuclideanSpace ℝ (Fin 2)) (r : ℝ) :
     volume (closedBall x r) = .ofReal r ^ 2 * .ofReal π := by
   rw [addHaar_closedBall_eq_addHaar_ball, volume_ball_fin_two x r]
 
-/-- **Volume of a Sphere**: the volume of an (open) sphere with radius `r` is
+/-- **Volume of a Ball**: the volume of an (open) 3-ball with radius `r` is
 `4 / 3 * π * r ^ 3`. -/
 @[simp]
 lemma volume_ball_fin_three (x : EuclideanSpace ℝ (Fin 3)) (r : ℝ) :
     volume (ball x r) = .ofReal r ^ 3 * .ofReal (π * 4 / 3) := by
   norm_num [InnerProductSpace.volume_ball_of_dim_odd (k := 1)]
 
-/-- **Volume of a Sphere**: the volume of a (closed) sphere with radius `r` is
+/-- **Volume of a Ball**: the volume of a (closed) 3-ball with radius `r` is
 `4 / 3 * π * r ^ 3`. -/
 @[simp]
 lemma volume_closedBall_fin_three (x : EuclideanSpace ℝ (Fin 3)) (r : ℝ) :
