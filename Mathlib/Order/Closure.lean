@@ -160,11 +160,16 @@ theorem le_closure_iff : x ≤ c y ↔ c x ≤ c y :=
 theorem IsClosed.closure_le_iff (hy : c.IsClosed y) : c x ≤ y ↔ x ≤ y := by
   rw [← hy.closure_eq, ← le_closure_iff]
 
-lemma closure_min (hxy : x ≤ y) (hy : c.IsClosed y) : c x ≤ y := hy.closure_le_iff.2 hxy
+alias ⟨_, IsClosed.closure_le⟩ := IsClosed.closure_le_iff
 
-lemma closure_isGLB (x : α) : IsGLB { y | x ≤ y ∧ c.IsClosed y } (c x) where
-  left _ := and_imp.mpr closure_min
-  right _ h := h ⟨c.le_closure x, c.isClosed_closure x⟩
+lemma closure_min (hxy : x ≤ y) (hy : c.IsClosed y) : c x ≤ y := hy.closure_le hxy
+
+lemma closure_isLeast (x : α) : IsLeast { y | x ≤ y ∧ c.IsClosed y } (c x) where
+  left := ⟨c.le_closure _, c.isClosed_closure _⟩
+  right _ h := h.2.closure_le h.1
+
+lemma closure_isGLB (x : α) : IsGLB { y | x ≤ y ∧ c.IsClosed y } (c x) :=
+  (c.closure_isLeast x).isGLB
 
 /-- If the closed elements are stable under a binary operation `f` that is monotone in both of its
 arguments, then the closure is sub-`f`: `c (f x y) ≤ f (c x) (c y)`. Compare `closure_inf_le`,
