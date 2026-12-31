@@ -99,7 +99,7 @@ with a `Precoverage`.
 
 universe u v
 
-open TopologicalSpace CategoryTheory CategoryTheory.Limits Opposite
+open TopologicalSpace CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 

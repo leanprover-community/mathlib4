@@ -23,7 +23,7 @@ We also define instances `Additive.*` and `Multiplicative.*` that actually trans
 
 ## See also
 
-This file is similar to `Mathlib/Order/Synonym.lean`.
+This file is similar to `Mathlib/Order/Lex.lean`.
 -/
 
 @[expose] public section
@@ -32,7 +32,7 @@ assert_not_exists MonoidWithZero DenselyOrdered MonoidHom Finite
 
 universe u v
 
-variable {α : Type u} {β : Type v}
+variable {α : Type u}
 
 /-- If `α` carries some multiplicative structure, then `Additive α` carries the corresponding
 additive structure. -/

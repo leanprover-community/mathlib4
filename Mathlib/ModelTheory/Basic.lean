@@ -800,7 +800,7 @@ end FirstOrder
 
 namespace Equiv
 
-open FirstOrder FirstOrder.Language FirstOrder.Language.Structure
+open FirstOrder FirstOrder.Language.Structure
 
 variable {L : Language} {M : Type*} {N : Type*} [L.Structure M]
 

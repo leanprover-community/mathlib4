@@ -34,10 +34,10 @@ section Ring
 
 namespace Submodule
 
-variable {R M : Type*} {x y : M} [Ring R] [AddCommGroup M] [Module R M]
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 variable (p p' p'' : Submodule R M)
 
-open LinearMap QuotientAddGroup
+open LinearMap
 
 namespace Quotient
 
@@ -359,8 +359,6 @@ theorem Quotient.equiv_trans {R₃ : Type*} {O : Type*} [Ring R₃] [AddCommGrou
 
 end Submodule
 
-open Submodule
-
 namespace LinearMap
 
 section Ring
@@ -394,7 +392,7 @@ open LinearMap
 
 namespace Submodule
 
-variable {R M : Type*} {x : M} [Ring R] [AddCommGroup M] [Module R M]
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 variable (p : Submodule R M)
 
 /-- If `p = ⊥`, then `M / p ≃ₗ[R] M`. -/
@@ -429,7 +427,7 @@ end Ring
 
 section CommRing
 
-variable {R M M₂ : Type*} {x y : M} [CommRing R] [AddCommGroup M] [Module R M]
+variable {R M M₂ : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup M₂] [Module R M₂] (p : Submodule R M) (q : Submodule R M₂)
 
 namespace Submodule

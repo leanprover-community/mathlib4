@@ -39,7 +39,6 @@ ultrametric, nonarchimedean
 -/
 
 public section
-open NNReal
 
 namespace IsUltrametricDist
 

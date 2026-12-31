@@ -225,7 +225,7 @@ instance hasZeroMorphisms [HasZeroMorphisms C] (β : Type w) :
 
 section
 
-open ZeroObject
+open scoped ZeroObject
 
 instance hasZeroObject [HasZeroObject C] [HasZeroMorphisms C] (β : Type w) :
     HasZeroObject.{max w v} (GradedObject β C) := by

@@ -27,7 +27,7 @@ These are partial orders for which every directed set has a least upper bound.
 
 ## References
 
-* {cite "davey_priestley"}[B. A. Davey and H. A. Priestley, Introduction to lattices and order]
+* {cite "davey_priestley"}[B. A. Davey, H. A. Priestley, _Introduction to Lattices and Order_]
 
 ## Tags
 
@@ -96,8 +96,6 @@ lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :
 
 @[deprecated (since := "2026-11-08")]
 alias CompletePartialOrder.scottContinuous := CompletePartialOrder.upperScottContinuous_iff
-
-open OmegaCompletePartialOrder
 
 /-- A complete partial order is an conditionally complete partial order. -/
 instance (priority := 100) : ConditionallyCompletePartialOrderSup α where

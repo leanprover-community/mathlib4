@@ -20,8 +20,6 @@ assert_not_exists Finset
 
 variable {α β γ : Type*}
 
-open Set
-
 namespace OrderIso
 
 open Filter

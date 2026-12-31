@@ -298,7 +298,7 @@ theorem sublistsLen_length : ∀ l : List α, sublistsLen l.length l = [l]
     simp only [length, sublistsLen_succ_cons, sublistsLen_length, map,
       sublistsLen_of_length_lt (lt_succ_self _), nil_append]
 
-open Function
+open scoped Function
 
 theorem Pairwise.sublists' {R} :
     ∀ {l : List α}, Pairwise R l → Pairwise (Lex (Function.swap R)) (sublists' l)

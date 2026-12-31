@@ -17,7 +17,7 @@ to show that `Set.IccExtend h f` is continuous if and only if `f` is continuous.
 
 public section
 
-open Set Filter Topology
+open Set Topology
 
 variable {X Y Z : Type*} [LinearOrder X] {a b : X} {h : a ≤ b}
 

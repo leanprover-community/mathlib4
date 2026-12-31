@@ -50,7 +50,7 @@ universe w u v u' v'
 
 @[expose] public section
 
-open CategoryTheory Limits Sheaf Opposite GrothendieckTopology
+open CategoryTheory Limits Sheaf Opposite
 
 namespace CategoryTheory
 

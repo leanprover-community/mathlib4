@@ -38,7 +38,7 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 @[expose] public section
 
-variable {R A B : Type*}
+variable {R B : Type*}
 
 /-- The type of dual numbers, numbers of the form `a + bε` where $`ε^2 = 0`.
 `R[ε]` is notation for `DualNumber R`. -/
@@ -54,8 +54,6 @@ scoped[DualNumber] notation "ε" => DualNumber.eps
 
 @[inherit_doc]
 scoped[DualNumber] postfix:1024 "[ε]" => DualNumber
-
-open DualNumber
 
 namespace DualNumber
 
@@ -220,7 +218,7 @@ theorem range_lift
     (fe : {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)}) :
     (lift fe).range = fe.val.1.range ⊔ R[fe.val.2] := by
   simp_rw [← Algebra.map_top, ← range_inlAlgHom_sup_adjoin_eps, Algebra.map_sup,
-    AlgHom.map_adjoin, ← AlgHom.range_comp, Set.image_singleton, lift_apply_eps, lift_comp_inlHom,
+    map_adjoin, ← AlgHom.range_comp, Set.image_singleton, lift_apply_eps, lift_comp_inlHom,
     Algebra.map_top]
 
 /-- Show DualNumber with values x and y as an `"x + y*ε"` string -/

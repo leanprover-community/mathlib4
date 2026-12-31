@@ -16,7 +16,7 @@ This file contains lemmas about the integral against a kernel and over a set.
 
 public section
 
-open MeasureTheory ProbabilityTheory
+open MeasureTheory
 
 namespace ProbabilityTheory.Kernel
 

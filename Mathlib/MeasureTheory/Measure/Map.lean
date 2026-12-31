@@ -30,13 +30,14 @@ If `f` is not a.e. measurable, then we define `map f μ` to be zero.
 
 variable {α β γ : Type*}
 
-open Set Function ENNReal NNReal
+open Set Function
+open scoped ENNReal
 open Filter hiding map
 
 namespace MeasureTheory
 
 variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
-  {μ ν : Measure α} {s : Set α}
+  {μ ν : Measure α}
 
 namespace Measure
 
@@ -263,7 +264,7 @@ namespace MeasurableEmbedding
 
 open MeasureTheory Measure
 
-variable {m0 : MeasurableSpace α} {m1 : MeasurableSpace β} {f : α → β} {μ ν : Measure α}
+variable {m0 : MeasurableSpace α} {m1 : MeasurableSpace β} {f : α → β}
 
 nonrec theorem map_apply (hf : MeasurableEmbedding f) (μ : Measure α) (s : Set β) :
     μ.map f s = μ (f ⁻¹' s) := by
@@ -294,7 +295,7 @@ namespace MeasurableEquiv
 
 /-! Interactions of measurable equivalences and measures -/
 
-open Equiv MeasureTheory MeasureTheory.Measure
+open MeasureTheory MeasureTheory.Measure
 
 variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
 

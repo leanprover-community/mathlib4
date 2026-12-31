@@ -26,7 +26,7 @@ public section
 
 namespace CategoryTheory
 
-open Limits Sheaf GrothendieckTopology Opposite
+open Limits Sheaf
 
 section
 

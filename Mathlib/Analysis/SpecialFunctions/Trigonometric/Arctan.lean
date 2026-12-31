@@ -395,7 +395,7 @@ theorem coe_tanPartialHomeomorph_symm : ⇑tanPartialHomeomorph.symm = arctan :=
 end Real
 
 namespace Mathlib.Meta.Positivity
-open Lean Qq
+open scoped Qq
 
 /-- Extension for `Real.arctan`. -/
 @[positivity Real.arctan _]

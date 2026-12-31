@@ -20,9 +20,7 @@ boundedness of Eisenstein series at infinity.
 @[expose] public section
 noncomputable section
 
-open Complex UpperHalfPlane Set Finset Topology Filter Asymptotics
-
-open scoped UpperHalfPlane Topology Nat
+open Complex UpperHalfPlane Finset Topology Filter Asymptotics
 
 variable (z : ℍ)
 

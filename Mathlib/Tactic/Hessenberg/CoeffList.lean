@@ -28,7 +28,7 @@ polynomial with these coefficients.
 
 public meta section
 
-open Lean Meta Qq
+open Lean Qq
 
 namespace Mathlib.Tactic.Hessenberg
 

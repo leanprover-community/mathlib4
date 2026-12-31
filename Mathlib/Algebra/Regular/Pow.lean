@@ -19,8 +19,6 @@ Move to `Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean`?
 
 public section
 
-variable {R : Type*} {a : R}
-
 section CommMonoid
 
 variable {ι R : Type*} [CommMonoid R] {s : Finset ι} {f : ι → R}
