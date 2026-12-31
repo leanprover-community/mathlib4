@@ -33,7 +33,7 @@ noncomputable section
 
 open Finset Function
 
-variable {α β ι M N P H : Type*}
+variable {α β M N P : Type*}
 
 namespace Finsupp
 
@@ -54,15 +54,14 @@ def single (a : α) (b : M) : α →₀ M where
   mem_support_toFun a' := by grind
 
 @[grind =]
-theorem single_apply [Decidable (a = a')] : single a b a' = if a = a' then b else 0 := by
-  classical
-  simp_rw [@eq_comm _ a a', single, coe_mk, Pi.single_apply]
+theorem single_apply [Decidable (a' = a)] : single a b a' = if a' = a then b else 0 := by
+  classical simp [single, Pi.single_apply]
 
 theorem single_apply_left {f : α → β} (hf : Function.Injective f) (x z : α) (y : M) :
     single (f x) y (f z) = single x y z := by classical simp only [single_apply, hf.eq_iff]
 
 theorem coe_single [DecidableEq α] (a : α) (b : M) : ⇑(single a b) = Pi.single a b := by
-  ext; simp [single_apply, Pi.single_apply, eq_comm]
+  ext; simp [single_apply, Pi.single_apply]
 
 @[deprecated (since := "2026-11-28")] alias single_eq_pi_single := coe_single
 
@@ -88,8 +87,7 @@ theorem single_eq_update [DecidableEq α] (a : α) (b : M) :
 
 @[simp, grind =]
 theorem single_zero (a : α) : (single a 0 : α →₀ M) = 0 :=
-  DFunLike.coe_injective <| by
-    classical simpa only [single_eq_update, coe_zero] using! Function.update_eq_self a (0 : α → M)
+  DFunLike.coe_injective <| by classical simp [single_eq_update]
 
 theorem single_of_single_apply (a a' : α) (b : M) :
     single a ((single a' b) a) = single a' (single a' b) a := by
@@ -403,7 +401,7 @@ end Erase
 
 section MapRange
 
-variable [Zero M] [Zero N] [Zero P]
+variable [Zero M] [Zero N]
 
 @[simp]
 theorem mapRange_single {f : M → N} {hf : f 0 = 0} {a : α} {b : M} :
@@ -416,7 +414,7 @@ end MapRange
 
 section EmbDomain
 
-variable [Zero M] [Zero N]
+variable [Zero M]
 
 theorem single_of_embDomain_single (l : α →₀ M) (f : α ↪ β) (a : β) (b : M) (hb : b ≠ 0)
     (h : l.embDomain f = single a b) : ∃ x, l = single x b ∧ f x = a := by

@@ -8,9 +8,6 @@ module
 public import Mathlib.SetTheory.Ordinal.FixedPointApproximants
 public import Mathlib.Topology.DerivedSet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cantor-Bendixson derivatives and perfect kernel
 
@@ -57,7 +54,7 @@ Cantor-Bendixson derivative sequence of a closed set.
 
 @[expose] public section
 
-open Set Cardinal OrdinalApprox Function
+open Set OrdinalApprox Function
 
 universe u
 
@@ -76,7 +73,7 @@ scoped[CantorBendixson] notation:max s "ᵈ[" a "]" => iteratedDerivedSet s a
 
 open scoped CantorBendixson
 
-variable {s t : Set X} {a b : Ordinal}
+variable {s t : Set X} {a : Ordinal}
 
 @[simp]
 theorem iteratedDerivedSet_zero : sᵈ[0] = s := by

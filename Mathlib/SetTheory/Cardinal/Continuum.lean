@@ -15,7 +15,7 @@ We also prove some `simp` lemmas about cardinal arithmetic involving `𝔠`.
 
 ## Notation
 
-- `𝔠` : notation for `Cardinal.continuum` in scope `Cardinal`.
+* `𝔠` : notation for `Cardinal.continuum` in scope `Cardinal`.
 -/
 
 @[expose] public section
@@ -23,8 +23,6 @@ We also prove some `simp` lemmas about cardinal arithmetic involving `𝔠`.
 namespace Cardinal
 
 universe u v
-
-open Cardinal
 
 /-- Cardinality of the continuum. -/
 def continuum : Cardinal.{u} :=

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial homeomorphisms and continuity
 
@@ -25,7 +22,7 @@ set_option doc.verso.suggestions false
 
 public section
 
-open Function Set Filter
+open Set Filter
 
 open scoped Topology
 

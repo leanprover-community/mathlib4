@@ -22,15 +22,16 @@ space `V`.
 
 ## Constructing terms of `ℙ K V`.
 We have three ways to construct terms of `ℙ K V`:
-- `Projectivization.mk K v hv` where `v : V` and `hv : v ≠ 0`.
-- `Projectivization.mk' K v` where `v : { w : V // w ≠ 0 }`.
-- `Projectivization.mk'' H h` where `H : Submodule K V` and `h : finrank H = 1`.
+
+* `Projectivization.mk K v hv` where `v : V` and `hv : v ≠ 0`.
+* `Projectivization.mk' K v` where `v : { w : V // w ≠ 0 }`.
+* `Projectivization.mk'' H h` where `H : Submodule K V` and `h : finrank H = 1`.
 
 ## Other definitions
-- For `v : ℙ K V`, `v.submodule` gives the corresponding submodule of `V`.
-- `Projectivization.equivSubmodule` is the equivalence between `ℙ K V`
+* For `v : ℙ K V`, `v.submodule` gives the corresponding submodule of `V`.
+* `Projectivization.equivSubmodule` is the equivalence between `ℙ K V`
   and `{ H : Submodule K V // finrank H = 1 }`.
-- For `v : ℙ K V`, `v.rep : V` is a representative of `v`.
+* For `v : ℙ K V`, `v.rep : V` is a representative of `v`.
 -/
 
 @[expose] public section
@@ -250,7 +251,7 @@ theorem linearIndependent_pair_iff_ne {D D' : ℙ K V} :
     rw [LinearIndependent.pair_iff' (rep_ne_zero _)]
     refine ⟨fun h hD ↦ h 1 (by simp [hD]), fun h a hD ↦ h ?_⟩
     rw [eq_comm, ← mk_rep D, ← mk_rep D', mk_eq_mk_iff]
-    suffices a ≠ 0 by refine ⟨(Ne.isUnit this).unit, by simp [← hD]⟩
+    suffices a ≠ 0 from ⟨(Ne.isUnit this).unit, by simp [← hD]⟩
     exact fun ha ↦ D'.rep_ne_zero (by simp [← hD, ha])
 
 theorem linearIndepOn_pair (D D' : ℙ K V) :

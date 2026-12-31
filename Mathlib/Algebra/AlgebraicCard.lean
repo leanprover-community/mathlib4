@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Algebraic.Basic
 
 import Mathlib.Algebra.Polynomial.Cardinal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of algebraic numbers
 
@@ -26,7 +23,7 @@ public section
 
 universe u v
 
-open Cardinal Polynomial Set
+open Set
 
 open Cardinal Polynomial
 

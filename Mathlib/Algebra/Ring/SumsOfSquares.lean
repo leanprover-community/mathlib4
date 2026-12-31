@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
@@ -19,11 +19,11 @@ We introduce a predicate for sums of squares in a ring.
 
 ## Main declarations
 
-- `IsSumSq : R → Prop`: for a type `R` with addition, multiplication and a zero,
+* `IsSumSq : R → Prop`: for a type `R` with addition, multiplication and a zero,
   an inductive predicate defining the property of being a sum of squares in `R`.
   `0 : R` is a sum of squares and if `S` is a sum of squares, then, for all `a : R`,
   `a * a + s` is a sum of squares.
-- `AddMonoid.sumSq R` and `Subsemiring.sumSq R`: respectively
+* `AddMonoid.sumSq R` and `Subsemiring.sumSq R`: respectively
   the submonoid or subsemiring of sums of squares in an additive monoid or semiring `R`
   with multiplication.
 -/
@@ -52,7 +52,7 @@ theorem IsSumSq.rec' [Mul R] [Add R] [Zero R]
     {motive : (s : R) → (h : IsSumSq s) → Prop}
     (zero : motive 0 zero)
     (sq_add : ∀ {x s}, (hx : IsSquare x) → (hs : IsSumSq s) → motive s hs →
-      motive (x + s) (by rcases hx with ⟨_, rfl⟩; exact sq_add _ hs))
+      motive (x + s) (by rcases hx with ⟨-, rfl⟩; exact sq_add _ hs))
     {s : R} (h : IsSumSq s) : motive s h :=
   match h with
   | .zero        => zero

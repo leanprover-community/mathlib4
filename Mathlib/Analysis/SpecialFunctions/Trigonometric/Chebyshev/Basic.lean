@@ -22,8 +22,6 @@ public section
 
 namespace Polynomial.Chebyshev
 
-open Polynomial
-
 @[simp, norm_cast]
 theorem complex_ofReal_eval_T : ∀ (x : ℝ) n, (((T ℝ n).eval x : ℝ) : ℂ) = (T ℂ n).eval (x : ℂ) :=
   @algebraMap_eval_T ℝ ℂ _ _ _
@@ -40,7 +38,7 @@ theorem complex_ofReal_eval_C : ∀ (x : ℝ) n, (((C ℝ n).eval x : ℝ) : ℂ
 theorem complex_ofReal_eval_S : ∀ (x : ℝ) n, (((S ℝ n).eval x : ℝ) : ℂ) = (S ℂ n).eval (x : ℂ) :=
   @algebraMap_eval_S ℝ ℂ _ _ _
 
-/-! ### Complex versions -/
+/-! ## Complex versions -/
 
 section Complex
 
@@ -134,7 +132,7 @@ theorem S_two_mul_complex_cosh (n : ℤ) : (S ℂ n).eval (2 * cosh θ) * sinh �
 
 end Complex
 
-/-! ### Real versions -/
+/-! ## Real versions -/
 
 section Real
 

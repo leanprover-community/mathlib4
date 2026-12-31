@@ -11,9 +11,6 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.UniformConverge
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Holomorphicity of Eisenstein series
 
@@ -24,7 +21,7 @@ MDifferentiable.
 
 public section
 
-open UpperHalfPlane Filter Function Complex CongruenceSubgroup
+open UpperHalfPlane Filter Function
 
 open scoped Manifold
 

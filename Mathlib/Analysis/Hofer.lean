@@ -12,12 +12,12 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 
 This is an elementary lemma about complete metric spaces. It is motivated by an
 application to the bubbling-off analysis for holomorphic curves in symplectic topology.
-We are *very* far away from having these applications, but the proof here is a nice
+We are _very_ far away from having these applications, but the proof here is a nice
 example of a proof needing to construct a sequence by induction in the middle of the proof.
 
 ## References
 
-* H. Hofer and C. Viterbo, *The Weinstein conjecture in the presence of holomorphic spheres*
+* H. Hofer and C. Viterbo, _The Weinstein conjecture in the presence of holomorphic spheres_
 -/
 
 public section
@@ -42,7 +42,6 @@ theorem hofer {X : Type*} [MetricSpace X] [CompleteSpace X] (x : X) (ε : ℝ) (
     intro k x'
     have := H (ε / 2 ^ k) (by positivity) x' (div_le_self ε_pos.le <| one_le_pow₀ one_le_two)
     simpa [reformulation] using! this
-  have : Nonempty X := ⟨x⟩
   choose! F hF using H
   -- Use the axiom of choice
   -- Now define u by induction starting at x, with u_{n+1} = F(n, u_n)
@@ -86,7 +85,7 @@ theorem hofer {X : Type*} [MetricSpace X] [CompleteSpace X] (x : X) (ε : ℝ) (
   have lim_top : Tendsto (ϕ ∘ u) atTop atTop := by
     let v n := (ϕ ∘ u) (n + 1)
     suffices Tendsto v atTop atTop by rwa [tendsto_add_atTop_iff_nat] at this
-    have hv₀ : 0 < v 0 := by
+    have hv₀ : 0 < v 0 :=
       calc
         0 ≤ 2 * ϕ (u 0) := by specialize nonneg (u 0); positivity
         _ < ϕ (u (0 + 1)) := key₂ 0

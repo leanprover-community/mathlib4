@@ -32,7 +32,7 @@ theorem eq_empty_relation (r : α → α → Prop) [Std.Irrefl r] [Subsingleton 
 
 /-- Construct a partial order from an `isStrictOrder` relation.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev partialOrderOfSO (r) [IsStrictOrder α r] : PartialOrder α where
   le x y := x = y ∨ r x y
   lt := r
@@ -53,7 +53,7 @@ abbrev partialOrderOfSO (r) [IsStrictOrder α r] : PartialOrder α where
 
 /-- Construct a linear order from an `IsStrictTotalOrder` relation.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev linearOrderOfSTO (r) [IsStrictTotalOrder α r] [DecidableRel r] : LinearOrder α :=
   let hD : DecidableRel (fun x y => x = y ∨ r x y) := fun x y => decidable_of_iff (¬r y x)
     ⟨fun h => ((trichotomous_of r y x).resolve_left h).imp Eq.symm id, fun h =>
@@ -68,20 +68,21 @@ abbrev linearOrderOfSTO (r) [IsStrictTotalOrder α r] [DecidableRel r] : LinearO
     toMax := maxOfLe,
     toDecidableLE := hD }
 
-/-! ### Order connection -/
-
 /-- A connected order is one satisfying the condition `a < c → a < b ∨ b < c`.
   This is recognizable as an intuitionistic substitute for `a ≤ b ∨ b ≤ a` on
   the constructive reals, and is also known as negative transitivity,
   since the contrapositive asserts transitivity of the relation `¬ a < b`. -/
+@[deprecated IsStrictTotalOrder +typeChanged (since := "2026-11-08")]
 class IsOrderConnected (α : Type u) (lt : α → α → Prop) : Prop where
   /-- A connected order is one satisfying the condition `a < c → a < b ∨ b < c`. -/
   conn : ∀ a b c, lt a c → lt a b ∨ lt b c
 
+@[deprecated "`IsOrderConnected` is deprecated" (since := "2026-11-08")]
 theorem IsOrderConnected.neg_trans {r : α → α → Prop} [IsOrderConnected α r] {a b c}
     (h₁ : ¬r a b) (h₂ : ¬r b c) : ¬r a c :=
   mt (IsOrderConnected.conn a b c) <| by simp [h₁, h₂]
 
+@[deprecated "`IsOrderConnected` is deprecated" (since := "2026-11-08")]
 theorem isStrictWeakOrder_of_isOrderConnected [Std.Asymm r] [IsOrderConnected α r] :
     IsStrictWeakOrder α r :=
   { @Std.Asymm.irrefl α r _ with
@@ -89,13 +90,13 @@ theorem isStrictWeakOrder_of_isOrderConnected [Std.Asymm r] [IsOrderConnected α
     incomp_trans := fun _ _ _ ⟨h₁, h₂⟩ ⟨h₃, h₄⟩ =>
       ⟨IsOrderConnected.neg_trans h₁ h₃, IsOrderConnected.neg_trans h₄ h₂⟩ }
 
--- see Note [lower instance priority]
+@[deprecated "`IsOrderConnected` is deprecated" (since := "2026-11-08")]
 instance (priority := 100) isStrictOrderConnected_of_isStrictTotalOrder [IsStrictTotalOrder α r] :
     IsOrderConnected α r :=
   ⟨fun _ _ _ h ↦ (trichotomous _ _).imp_right
     fun o ↦ o.elim (fun e ↦ e ▸ h) fun h' ↦ _root_.trans h' h⟩
 
-/-! ### Inverse Image -/
+/-! ## Inverse Image -/
 
 namespace InvImage
 
@@ -148,7 +149,7 @@ theorem isStrictTotalOrder [IsStrictTotalOrder α r] (hf : Function.Injective f)
 
 end InvImage
 
-/-! ### Well-order -/
+/-! ## Well-order -/
 
 -- TODO: upstream this attribute to core?
 attribute [class] WellFounded
@@ -457,7 +458,7 @@ theorem isStrictTotalOrder [IsStrictTotalOrder α r] {f : β → α} (hf : f.Inj
 
 end Order.Preimage
 
-/-! ### Strict-non strict relations -/
+/-! ## Strict-non strict relations -/
 
 /-- An unbundled relation class stating that `r` is the nonstrict relation corresponding to the
 strict relation `s`. Compare `lt_iff_le_not_ge`. This is mostly meant to provide dot
@@ -479,7 +480,7 @@ theorem right_iff_left_not_left_of (r s : α → α → Prop) [IsNonstrictStrict
 instance {s : α → α → Prop} [IsNonstrictStrictOrder α r s] : Std.Irrefl s :=
   ⟨fun _ h => ((right_iff_left_not_left_of r s).1 h).2 ((right_iff_left_not_left_of r s).1 h).1⟩
 
-/-! #### `⊆` and `⊂` -/
+/-! ### `⊆` and `⊂` -/
 
 section Subset
 
@@ -527,7 +528,7 @@ alias ssubset_iff_subset_ne := ssubset_iff_subset_and_ne
 
 end SubsetSSubset
 
-/-! ### Conversion of bundled order typeclasses to unbundled relation typeclasses -/
+/-! ## Conversion of bundled order typeclasses to unbundled relation typeclasses -/
 
 @[to_dual instReflGe]
 instance instReflLe [Preorder α] : @Std.Refl α (· ≤ ·) :=

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of `R`-modules has finite biproducts
 -/
@@ -114,7 +111,7 @@ end HasLimit
 
 open HasLimit
 
-variable {J : Type} (f : J → ModuleCat.{v} R)
+variable {J : Type}
 
 /-- We verify that the biproduct we've just defined is isomorphic to the `ModuleCat R` structure
 on the dependent function type.

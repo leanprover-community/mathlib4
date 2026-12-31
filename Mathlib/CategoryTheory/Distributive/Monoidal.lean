@@ -31,15 +31,15 @@ A distributive monoidal category is a monoidal category that is both left and ri
 
 ## Main results
 
-- A symmetric monoidal category is left distributive if and only if it is right distributive.
+* A symmetric monoidal category is left distributive if and only if it is right distributive.
 
-- A closed monoidal category is left distributive.
+* A closed monoidal category is left distributive.
 
-- For a category `C` the category of endofunctors `C ⥤ C` is left distributive (but almost
+* For a category `C` the category of endofunctors `C ⥤ C` is left distributive (but almost
   never right distributive). The left distributivity is tantamount to the fact that the coproduct
   in the functor categories is computed pointwise.
 
-- We show that any preadditive monoidal category with coproducts is distributive. This includes the
+* We show that any preadditive monoidal category with coproducts is distributive. This includes the
   examples of abelian groups, R-modules, and vector bundles.
 
 ## TODO
@@ -51,9 +51,8 @@ pointed types and the coproduct given by the wedge sum is distributive.
 
 ## References
 
-* [Hans-Joachim Baues, Mamuka Jibladze, Andy Tonks, Cohomology of
-  monoids in monoidal categories, in: Operads: Proceedings of Renaissance
-  Conferences, Contemporary Mathematics 202, AMS (1997) 137-166][MR1268290]
+* {cite "MR1268290"}[H.-J. Baues, M. Jibladze, A. Tonks, _Cohomology of monoids in monoidal
+  categories_]
 -/
 
 @[expose] public section
@@ -106,7 +105,7 @@ scoped notation "∂L" => leftDistrib
 
 end Distributive
 
-open Distributive
+open scoped Distributive
 
 lemma IsMonoidalLeftDistrib.of_isIso_coprodComparisonTensorLeft
     [i : ∀ {X Y Z : C}, IsIso (coprodComparison (tensorLeft X) Y Z)] : IsMonoidalLeftDistrib C where

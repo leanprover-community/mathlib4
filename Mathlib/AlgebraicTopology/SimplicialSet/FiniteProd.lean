@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A binary product of finite simplicial sets is finite
 
@@ -23,7 +20,8 @@ public section
 
 universe u
 
-open CategoryTheory Limits MonoidalCategory Opposite
+open CategoryTheory Limits
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

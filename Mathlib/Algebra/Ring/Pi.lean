@@ -9,12 +9,6 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Pi
 public import Mathlib.Algebra.Ring.CompTypeclasses
 
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Pi
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pi instances for ring
 
@@ -33,8 +27,6 @@ variable {I : Type u}
 
 -- The indexing type
 variable {f : I → Type v}
-
-variable (i : I)
 
 instance leftDistribClass [∀ i, Mul (f i)] [∀ i, Add (f i)] [∀ i, LeftDistribClass (f i)] :
     LeftDistribClass (∀ i : I, f i) where

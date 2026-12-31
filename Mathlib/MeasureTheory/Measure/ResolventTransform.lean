@@ -13,10 +13,6 @@ public import Mathlib.MeasureTheory.Measure.Support
 
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Tactic.Positivity
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Resolvent Transform of a Measure
@@ -52,7 +48,7 @@ public section
 
 variable {𝕜 A : Type*}
 
-open MeasureTheory Measure Metric Complex spectrum
+open MeasureTheory Measure Metric Complex
 
 open scoped Topology
 
@@ -132,7 +128,7 @@ end Definition
 section Deriv
 
 variable [NontriviallyNormedField 𝕜] [HereditarilyLindelofSpace 𝕜] [CompleteSpace 𝕜]
-  [MeasurableSpace 𝕜] [BorelSpace 𝕜]
+  [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜]
 
 theorem hasDerivAt_resolventTransform [RCLike A] [NormedAlgebra 𝕜 A] {μ : Measure 𝕜}
     [IsFiniteMeasure μ] (a : A) (ha : a ∉ algebraMap 𝕜 A '' μ.support) :

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ring objects in cartesian monoidal categories
 
@@ -33,7 +30,8 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory CartesianMonoidalCategory
+open CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 

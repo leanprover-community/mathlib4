@@ -31,18 +31,22 @@ variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   (hL₁ : Surjective (Prod.fst ∘ L.subtype)) (hL₂ : Surjective (Prod.snd ∘ L.subtype))
 
 variable (L) in
-/-- For `L` a submodule of `M × N`, `L.goursatFst` is the kernel of the projection map `L → N`,
+/--
+For `L` a submodule of `M × N`, `L.goursatFst` is the kernel of the projection map `L → N`,
 considered as a submodule of `M`.
 
-This is the first submodule appearing in Goursat's lemma. See `Subgroup.goursat`. -/
+This is the first submodule appearing in Goursat's lemma. See `Subgroup.goursat`.
+-/
 def goursatFst : Submodule R M :=
   (LinearMap.ker <| (LinearMap.snd R M N).comp L.subtype).map ((LinearMap.fst R M N).comp L.subtype)
 
 variable (L) in
-/-- For `L` a subgroup of `M × N`, `L.goursatSnd` is the kernel of the projection map `L → M`,
+/--
+For `L` a subgroup of `M × N`, `L.goursatSnd` is the kernel of the projection map `L → M`,
 considered as a subgroup of `N`.
 
-This is the second subgroup appearing in Goursat's lemma. See `Subgroup.goursat`. -/
+This is the second subgroup appearing in Goursat's lemma. See `Subgroup.goursat`.
+-/
 def goursatSnd : Submodule R N :=
   (LinearMap.ker <| (LinearMap.fst R M N).comp L.subtype).map ((LinearMap.snd R M N).comp L.subtype)
 
@@ -63,7 +67,7 @@ lemma goursatFst_prod_goursatSnd_le : L.goursatFst.prod L.goursatSnd ≤ L := by
 
 set_option backward.isDefEq.respectTransparency false in
 include hL₁ hL₂ in
-/-- **Goursat's lemma** for a submodule of a product with surjective projections.
+/-- *Goursat's lemma* for a submodule of a product with surjective projections.
 
 If `L` is a submodule of `M × N` which projects fully on both factors, then there exist submodules
 `M' ≤ M` and `N' ≤ N` such that `M' × N' ≤ L` and the image of `L` in `(M ⧸ M') × (N ⧸ N')` is the
@@ -93,7 +97,7 @@ lemma goursat_surjective : ∃ e : (M ⧸ L.goursatFst) ≃ₗ[R] N ⧸ L.goursa
   rw [mem_toAddSubgroup, mem_graph_iff, Eq.comm]
   rfl
 
-/-- **Goursat's lemma** for an arbitrary submodule of a product.
+/-- *Goursat's lemma* for an arbitrary submodule of a product.
 
 If `L` is a submodule of `M × N`, then there exist submodules `M'' ≤ M' ≤ M` and `N'' ≤ N' ≤ N` such
 that `L ≤ M' × N'`, and `L` is (the image in `M × N` of) the preimage of the graph of an `R`-linear

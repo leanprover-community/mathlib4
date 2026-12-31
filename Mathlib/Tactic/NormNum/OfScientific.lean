@@ -22,7 +22,7 @@ open Lean
 open Meta
 
 namespace Meta.NormNum
-open Qq
+open scoped Qq
 
 variable {α : Type*}
 

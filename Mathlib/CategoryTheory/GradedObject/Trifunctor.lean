@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.GradedObject.Bifunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The action of trifunctors on graded objects
 
@@ -550,7 +547,7 @@ lemma HasGoodTrifunctor₂₃Obj.hasMap :
     HasMap ((((mapTrifunctor (bifunctorComp₂₃ F G₂₃) I₁ I₂ I₃).obj X₁).obj X₂).obj X₃) r :=
   fun j => ⟨_, isColimitCofan₃MapBifunctorBifunctor₂₃MapObj F G₂₃ ρ₂₃ X₁ X₂ X₃ j⟩
 
-variable (F₁₂ G ρ₁₂ X₁ X₂ X₃)
+variable (X₁ X₂ X₃)
 
 section
 variable [HasMap ((((mapTrifunctor (bifunctorComp₂₃ F G₂₃) I₁ I₂ I₃).obj X₁).obj X₂).obj X₃) r]

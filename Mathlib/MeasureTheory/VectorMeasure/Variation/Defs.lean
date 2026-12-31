@@ -26,7 +26,7 @@ not less than this function. It turns out that this function is a measure.
 
 ## References
 
-* [Walter Rudin, Real and Complex Analysis.][rudin1987]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 @[expose] public section

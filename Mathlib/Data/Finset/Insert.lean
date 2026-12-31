@@ -37,7 +37,7 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice IsOrderedMonoid
 
-open Multiset Subtype Function
+open Multiset Function
 
 universe u
 
@@ -345,7 +345,7 @@ end Cons
 
 section Insert
 
-variable [DecidableEq α] {s t : Finset α} {a b : α} {f : α → β}
+variable [DecidableEq α] {s t : Finset α} {a b : α}
 
 /-- `insert a s` is the set `{a} ∪ s` containing `a` and the elements of `s`. -/
 instance : Insert α (Finset α) :=
@@ -470,7 +470,7 @@ theorem cons_induction {α : Type*} {motive : Finset α → Prop} (empty : motiv
     (cons : ∀ (a : α) (s : Finset α) (h : a ∉ s), motive s → motive (cons a s h)) : ∀ s, motive s
   | ⟨s, nd⟩ => by
     induction s using Multiset.induction with
-    | empty => exact empty
+    | zero => exact empty
     | cons a s IH =>
       rw [mk_cons nd]
       exact cons a _ _ (IH _)

@@ -20,8 +20,8 @@ is a statement and proof of the universal property of these quotients.
 
 ## Main definitions
 
-  * `LieSubmodule.Quotient.lieQuotientLieModule`
-  * `LieSubmodule.Quotient.lieQuotientLieAlgebra`
+* `LieSubmodule.Quotient.lieQuotientLieModule`
+* `LieSubmodule.Quotient.lieQuotientLieAlgebra`
 
 ## Tags
 
@@ -79,7 +79,7 @@ theorem mk_eq_zero' {m : M} : mk (N := N) m = 0 ↔ m ∈ N :=
 theorem is_quotient_mk (m : M) : ⟦m⟧ = (mk m : M ⧸ N) :=
   rfl
 
-variable [LieAlgebra R L] [LieModule R L M] (I J : LieIdeal R L)
+variable [LieAlgebra R L] [LieModule R L M] (I : LieIdeal R L)
 
 /-- Given a Lie module `M` over a Lie algebra `L`, together with a Lie submodule `N ⊆ M`, there
 is a natural linear map from `L` to the endomorphisms of `M` leaving `N` invariant. -/
@@ -198,7 +198,7 @@ theorem map_mk'_eq_bot_le : map (mk' N) N' = ⊥ ↔ N' ≤ N := by
 /-- Two `LieModuleHom`s from a quotient lie module are equal if their compositions with
 `LieSubmodule.Quotient.mk'` are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem lieModuleHom_ext ⦃f g : M ⧸ N →ₗ⁅R,L⁆ M⦄ (h : f.comp (mk' N) = g.comp (mk' N)) : f = g :=
   LieModuleHom.ext fun x => Quotient.inductionOn x <| LieModuleHom.congr_fun h

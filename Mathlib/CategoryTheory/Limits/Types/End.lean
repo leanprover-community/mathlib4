@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Chosen.End
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ends and coends in `Type`
 
@@ -23,7 +20,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Opposite TypeCat
+open Opposite
 
 namespace Limits.Types
 

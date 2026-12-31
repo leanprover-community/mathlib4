@@ -149,7 +149,7 @@ theorem add_tprodCoeff' (z₁ z₂ : R) (f : Π i, s i) :
 
 theorem smul_tprodCoeff_aux [DecidableEq ι] (z : R) (f : Π i, s i) (i : ι) (r : R) :
     tprodCoeff R z (update f i (r • f i)) = tprodCoeff R (r * z) f :=
-  Quotient.sound' <| AddConGen.Rel.of _ _ <| Eqv.of_smul _ _ _ _ _
+  Quotient.sound' <| AddConGen.Rel.of _ _ <| Eqv.of_smul ..
 
 theorem smul_tprodCoeff [DecidableEq ι] (z : R) (f : Π i, s i) (i : ι) (r : R₁) [SMul R₁ R]
     [IsScalarTower R₁ R R] [SMul R₁ (s i)] [IsScalarTower R₁ R (s i)] :
@@ -198,7 +198,7 @@ protected theorem induction_on' {motive : (⨂[R] i, s i) → Prop} (z : ⨂[R] 
   refine AddCon.induction_on z fun x ↦ FreeAddMonoid.addRecOn x C0 ?_
   simp_rw [AddCon.coe_add]
   refine fun f y ih ↦ add _ _ ?_ ih
-  convert! tprodCoeff f.1 f.2
+  exact tprodCoeff f.1 f.2
 
 section DistribMulAction
 
@@ -271,9 +271,11 @@ instance : IsScalarTower R R (⨂[R] i, s i) :=
   PiTensorProduct.isScalarTower'
 
 variable (R) in
-/-- The canonical `(Π i, s i) →ₘₗ[R] ⨂[R] i, s i`.
+/--
+The canonical `(Π i, s i) →ₘₗ[R] ⨂[R] i, s i`.
 
-`tprod R fun i => f i` has notation `⨂ₜ[R] i, f i`. -/
+`tprod R fun i => f i` has notation `⨂ₜ[R] i, f i`.
+-/
 def tprod : (Π i, s i) →ₘₗ[R] ⨂[R] i, s i where
   toFun := tprodCoeff R 1
   map_update_add' {_ f} i x y := (add_tprodCoeff (1 : R) f i x y).symm
@@ -550,15 +552,13 @@ open Function in
 protected theorem map_update_add [DecidableEq ι] (i : ι) (u v : s i →ₛₗ[σ₁₂] t i) :
     map (update f i (u + v)) = map (update f i u) + map (update f i v) := by
   ext x
-  simp only [LinearMap.compMultilinearMap_apply, map_tprod, map_add_smul_aux, LinearMap.add_apply,
-    MultilinearMap.map_update_add]
+  simp [map_add_smul_aux]
 
 open Function in
 protected theorem map_update_smul [DecidableEq ι] (i : ι) (c : R₂) (u : s i →ₛₗ[σ₁₂] t i) :
     map (update f i (c • u)) = c • map (update f i u) := by
   ext x
-  simp only [LinearMap.compMultilinearMap_apply, map_tprod, map_add_smul_aux, LinearMap.smul_apply,
-    MultilinearMap.map_update_smul, RingHom.id_apply]
+  simp [map_add_smul_aux]
 
 variable (R s t) in
 /-- The tensor of a family of linear maps from `sᵢ` to `tᵢ`, as a multilinear map of
@@ -591,7 +591,8 @@ lemma piTensorHomMap_tprod_eq_map (f : Π i, s i →ₛₗ[σ₁₂] t i) :
     piTensorHomMap (tprod R₂ f) = map f := by
   ext; simp
 
-/-- If `s i` and `t i` are linearly equivalent for every `i` in `ι`, then `⨂[R] i, s i` and
+/--
+If `s i` and `t i` are linearly equivalent for every `i` in `ι`, then `⨂[R] i, s i` and
 `⨂[R₂] i, t i` are linearly equivalent.
 
 This is the n-ary version of `TensorProduct.congr`
@@ -642,13 +643,11 @@ def piTensorHomMapFun₂ : (⨂[R₃] i, s i →ₛₗ[σ₁₃] t i →ₛₗ[�
 
 theorem piTensorHomMapFun₂_add (φ ψ : ⨂[R₃] i, s i →ₛₗ[σ₁₃] t i →ₛₗ[σ₂₃] t' i) :
     piTensorHomMapFun₂ (φ + ψ) = piTensorHomMapFun₂ φ + piTensorHomMapFun₂ ψ := by
-  dsimp [piTensorHomMapFun₂]; ext; simp only [map_add, LinearMap.compMultilinearMap_apply,
-    lift.tprod, add_apply, LinearMap.add_apply]
+  dsimp [piTensorHomMapFun₂]; ext; simp
 
 theorem piTensorHomMapFun₂_smul (r : R₃) (φ : ⨂[R₃] i, s i →ₛₗ[σ₁₃] t i →ₛₗ[σ₂₃] t' i) :
     piTensorHomMapFun₂ (r • φ) = r • piTensorHomMapFun₂ φ := by
-  dsimp [piTensorHomMapFun₂]; ext; simp only [map_smul, LinearMap.compMultilinearMap_apply,
-    lift.tprod, smul_apply, LinearMap.smul_apply]
+  dsimp [piTensorHomMapFun₂]; ext; simp
 
 /--
 Let `sᵢ`, `tᵢ` and `t'ᵢ` be families of `R`-, `R₂`- and `R₃`-modules, respectively.
@@ -883,10 +882,12 @@ end tmulEquivDep
 
 section tmulEquiv
 
-/-- Equivalence between a `TensorProduct` of `PiTensorProduct`s and a single
+/--
+Equivalence between a `TensorProduct` of `PiTensorProduct`s and a single
 `PiTensorProduct` indexed by a `Sum` type.
 
-See `PiTensorProduct.tmulEquivDep` for the dependent version. -/
+See `PiTensorProduct.tmulEquivDep` for the dependent version.
+-/
 def tmulEquiv :
     (⨂[R] (_ : ι), M) ⊗[R] (⨂[R] (_ : ι₂), M) ≃ₗ[R] ⨂[R] (_ : ι ⊕ ι₂), M :=
   tmulEquivDep R (fun _ ↦ M)
@@ -914,9 +915,7 @@ section Ring
 
 namespace PiTensorProduct
 
-open PiTensorProduct
-
-open TensorProduct
+open scoped TensorProduct
 
 variable {ι : Type*} {R : Type*} [CommRing R]
 variable {s : ι → Type*} [∀ i, AddCommGroup (s i)] [∀ i, Module R (s i)]

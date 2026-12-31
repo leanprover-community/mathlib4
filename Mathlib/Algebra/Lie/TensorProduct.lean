@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor products of Lie modules
 
@@ -30,8 +27,6 @@ variable {R : Type u} [CommRing R]
 open LieModule
 
 namespace TensorProduct
-
-open scoped TensorProduct
 
 namespace LieModule
 
@@ -54,8 +49,7 @@ def hasBracketAux (x : L) : Module.End R (M ⊗[R] N) :=
 instance lieRingModule : LieRingModule L (M ⊗[R] N) where
   bracket x := hasBracketAux x
   add_lie x y t := by
-    simp only [hasBracketAux, LinearMap.lTensor_add, LinearMap.rTensor_add, map_add,
-      LinearMap.add_apply]
+    simp only [hasBracketAux, LinearMap.lTensor_add, LinearMap.rTensor_add, map_add, add_apply]
     abel
   lie_add _ := map_add _
   leibniz_lie x y t := by
@@ -65,25 +59,22 @@ instance lieRingModule : LieRingModule L (M ⊗[R] N) where
     ext m n
     simp only [hasBracketAux, AlgebraTensorModule.curry_apply, curry_apply, sub_tmul, tmul_sub,
       LinearMap.coe_restrictScalars, Function.comp_apply, LinearMap.coe_comp,
-      LinearMap.rTensor_tmul, LieHom.map_lie, toEnd_apply_apply, LinearMap.add_apply,
-      map_add, LieHom.lie_apply, Module.End.lie_apply, LinearMap.lTensor_tmul]
+      LinearMap.rTensor_tmul, LieHom.map_lie, toEnd_apply_apply, add_apply, map_add,
+      LieHom.lie_apply, Module.End.lie_apply, LinearMap.lTensor_tmul]
     abel
 
 /-- The tensor product of two Lie modules is a Lie module. -/
 instance lieModule : LieModule R L (M ⊗[R] N) where
   smul_lie c x t := by
     change hasBracketAux (c • x) _ = c • hasBracketAux _ _
-    simp only [hasBracketAux, smul_add, LinearMap.rTensor_smul, LinearMap.smul_apply,
-      LinearMap.lTensor_smul, map_smul, LinearMap.add_apply]
+    simp [hasBracketAux]
   lie_smul c _ := map_smul _ c
 
 @[simp]
 theorem lie_tmul_right (x : L) (m : M) (n : N) : ⁅x, m ⊗ₜ[R] n⁆ = ⁅x, m⁆ ⊗ₜ n + m ⊗ₜ ⁅x, n⁆ :=
-  show hasBracketAux x (m ⊗ₜ[R] n) = _ by
-    simp only [hasBracketAux, LinearMap.rTensor_tmul, toEnd_apply_apply,
-      LinearMap.add_apply, LinearMap.lTensor_tmul]
+  show hasBracketAux x (m ⊗ₜ[R] n) = _ by simp [hasBracketAux]
 
-variable (R L M N P Q)
+variable (R L M N P)
 
 /-- The universal property for tensor product of modules of a Lie algebra: the `R`-linear
 tensor-hom adjunction is equivariant with respect to the `L` action. -/
@@ -93,7 +84,7 @@ def lift : (M →ₗ[R] N →ₗ[R] P) ≃ₗ⁅R,L⁆ M ⊗[R] N →ₗ[R] P :=
       ext m n
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
         AlgebraTensorModule.curry_apply, curry_apply, LinearMap.coe_restrictScalars,
-        lift.equiv_apply, LieHom.lie_apply, LinearMap.sub_apply, lie_tmul_right, map_add]
+        lift.equiv_apply, LieHom.lie_apply, sub_apply, lie_tmul_right, map_add]
       abel }
 
 @[simp]
@@ -117,7 +108,7 @@ theorem liftLie_apply (f : M →ₗ⁅R,L⁆ N →ₗ[R] P) (m : M) (n : N) :
     liftLie R L M N P f (m ⊗ₜ n) = f m n := by
   simp only [coe_liftLie_eq_lift_coe, LieModuleHom.coe_toLinearMap, lift_apply]
 
-variable {R L M N P Q}
+variable {R L M N P}
 
 /-- A pair of Lie module morphisms `f : M → P` and `g : N → Q`, induce a Lie module morphism:
 `M ⊗ N → P ⊗ Q`. -/
@@ -180,8 +171,6 @@ namespace LieSubmodule
 open scoped TensorProduct
 
 open TensorProduct.LieModule
-
-open LieModule
 
 variable {L : Type v} {M : Type w}
 variable [LieRing L] [LieAlgebra R L]

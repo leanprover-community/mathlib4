@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preserving images
 
@@ -23,8 +20,6 @@ noncomputable section
 namespace CategoryTheory
 
 namespace PreservesImage
-
-open CategoryTheory
 
 open CategoryTheory.Limits
 

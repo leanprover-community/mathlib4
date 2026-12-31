@@ -34,7 +34,8 @@ namespace Finset
 
 section Decidable
 
-/-- `LocallyFiniteOrder` instance for `Finset α`.
+/--
+`LocallyFiniteOrder` instance for `Finset α`.
 
 We provide an optimized definition for `Finset.Icc (s : Finset α) t`,
 then define the other intervals based on `Icc`.
@@ -111,7 +112,7 @@ theorem card_Iio_finset : (Iio s).card = 2 ^ s.card - 1 := by
 
 end Decidable
 
-variable [Preorder β] {s t : Finset α} {f : Finset α → β}
+variable [Preorder β] {f : Finset α → β}
 
 section Cons
 

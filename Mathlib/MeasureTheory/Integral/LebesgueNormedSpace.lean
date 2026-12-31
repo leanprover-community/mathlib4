@@ -8,16 +8,13 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # A lemma about measurability with density under scalar multiplication in normed spaces -/
 
 public section
 
-open MeasureTheory Filter ENNReal Set
+open MeasureTheory Filter Set
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
 

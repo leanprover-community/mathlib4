@@ -43,13 +43,12 @@ namespace Matrix
 
 universe u uₘ uₙ uₒ
 
-variable {α : Type u} {o n m : ℕ} {m' : Type uₘ} {n' : Type uₙ} {o' : Type uₒ}
-
-open Matrix
+variable {α : Type u} {n m : ℕ} {m' : Type uₘ} {n' : Type uₙ} {o' : Type uₒ}
 
 section toExpr
 
-open Lean Qq
+open Lean
+open scoped Qq
 
 open Qq in
 /-- `Matrix.mkLiteralQ !![a, b; c, d]` produces the term `q(!![$a, $b; $c, $d])`. -/
@@ -75,11 +74,12 @@ protected meta instance toExpr [ToLevel.{u}] [ToLevel.{uₘ}] [ToLevel.{uₙ}]
 end toExpr
 
 section Parser
-open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
+open Lean Meta PrettyPrinter.Delaborator SubExpr
 
 /-- Notation for m×n matrices, aka `Matrix (Fin m) (Fin n) α`.
 
 For instance:
+
 * `!![a, b, c; d, e, f]` is the matrix with two rows and three columns, of type
   `Matrix (Fin 2) (Fin 3) α`
 * `!![a, b, c]` is a row vector of type `Matrix (Fin 1) (Fin 3) α` (see also `Matrix.row`).
@@ -143,9 +143,8 @@ meta def delabMatrixNotation : Delab := whenNotPPOption getPPExplicit <|
 
 end Parser
 
-variable (a b : ℕ)
-
-/-- Use `![...]` notation for displaying a `Fin`-indexed matrix, for example:
+/--
+Use `![...]` notation for displaying a `Fin`-indexed matrix, for example:
 
 ```
 #eval !![1, 2; 3, 4] + !![3, 4; 5, 6]  -- !![4, 6; 8, 10]

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `F.op.lan` is a pointwise left Kan extension
 
@@ -30,7 +27,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 namespace Presheaf
 
-open Limits Opposite
+open Opposite
 
 section shrinkYoneda
 

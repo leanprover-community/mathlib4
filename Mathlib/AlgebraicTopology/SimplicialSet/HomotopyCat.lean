@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import Mathlib.CategoryTheory.Category.Cat.Terminal
 public import Mathlib.CategoryTheory.Category.ReflQuiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homotopy category of a simplicial set
 
@@ -39,8 +36,9 @@ composing a pair of adjunctions, which factor through the category of 2-truncate
 @[expose] public section
 
 namespace SSet
-open CategoryTheory Category Limits Functor Opposite Nerve
-open SimplexCategory.Truncated SimplicialObject.Truncated
+open CategoryTheory Category Limits Functor Nerve
+open SimplexCategory.Truncated
+open scoped SimplicialObject.Truncated
 
 open scoped Simplicial
 
@@ -323,9 +321,9 @@ lemma morphismPropertyHomMk_eq_strictMap :
       (Cat.FreeRefl.morphismPropertyHomMk (OneTruncation₂ V)).strictMap (quotientFunctor V) := by
   ext _ _ f
   constructor
-  · rintro ⟨_⟩
+  · rintro ⟨-⟩
     exact MorphismProperty.map_mem_strictMap _ _ _ ⟨_⟩
-  · rintro ⟨⟨_, _, e⟩⟩
+  · rintro ⟨⟨-, -, e⟩⟩
     exact morphismPropertyHomMk_of_edge e
 
 open MorphismProperty in
@@ -345,7 +343,7 @@ lemma morphismProperty_eq_top {W : MorphismProperty V.HomotopyCategory}
   le_antisymm (by simp) (by
     rw [← multiplicativeClosure_morphismPropertyHomMk,
       MorphismProperty.multiplicativeClosure_le_iff]
-    rintro _ _ _ ⟨_, _, e⟩
+    rintro - - - ⟨-, -, e⟩
     exact hW e)
 
 /-- Induction principle for proving a property for all the morphisms
@@ -544,7 +542,7 @@ def mapHomotopyCategory {X Y : SSet.{u}} (f : X ⟶ Y) :
 
 namespace HomotopyCategory
 
-variable {X Y : SSet.{u}}
+variable {X : SSet.{u}}
 
 /-- Constructor for objects of the homotopy category of a simplicial set. -/
 @[implicit_reducible]

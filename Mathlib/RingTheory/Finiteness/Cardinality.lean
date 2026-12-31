@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.RingTheory.Finiteness.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite modules and types with finitely many elements
 
@@ -55,8 +52,6 @@ theorem AddSubgroup.fg_iff_exists_fin_addMonoidHom {M : Type*} [AddCommGroup M]
 namespace Module
 
 namespace Finite
-
-open Submodule Set
 
 /-- A finite module admits a surjective linear map from a finite free module. -/
 lemma exists_fin' [Module.Finite R M] : ∃ (n : ℕ) (f : (Fin n → R) →ₗ[R] M), Surjective f :=

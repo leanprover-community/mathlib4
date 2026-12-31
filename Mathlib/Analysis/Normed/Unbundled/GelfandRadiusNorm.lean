@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Matrix.GelfandRadius
 public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Gelfand radius as an algebra norm
 
@@ -194,7 +191,7 @@ theorem gelfandRadiusNorm_nonneg (x : L) : 0 ≤ gelfandRadiusNorm K L x := by
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 /-- The `positivity` extension which identifies expressions of the form `gelfandRadiusNorm a`. -/
 @[positivity gelfandRadiusNorm _ _ _]
 meta def evalGelfandRadiusNorm : PositivityExt where eval {u α} _ pα? e :=
