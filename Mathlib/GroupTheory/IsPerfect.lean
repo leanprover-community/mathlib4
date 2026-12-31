@@ -30,6 +30,9 @@ Among the basic results, we show that
 * `IsPerfect.instQuotientSubgroup`: The quotient of a perfect group by a normal subgroup is perfect.
 * `IsPerfect.ofSurjective`: The image of a perfect group under a surjective monoid
   homomorphism is perfect.
+* `IsSimpleGroup.isPerfect_iff`: A simple group is perfect if and only if it is not commutative.
+* `IsPerfect.map_inf_eq_top`: If two normal subgroups map onto a perfect group, then so does their
+  intersection.
 -/
 
 public section
@@ -119,6 +122,15 @@ theorem subsingleton_of_isMulCommutative
   by_contra! h_not_subsingleton
   exact not_isMulCommutative G h_comm
 
+/-- A simple group is perfect if and only if it is not commutative. -/
+@[to_additive /-- A simple additive group is perfect if and only if it is not commutative. -/]
+theorem _root_.IsSimpleGroup.isPerfect_iff [IsSimpleGroup G] :
+    IsPerfect G ↔ ¬ IsMulCommutative G := by
+  refine ⟨fun _ ↦ not_isMulCommutative G, fun hG ↦ ⟨?_⟩⟩
+  refine (Subgroup.Normal.eq_bot_or_eq_top (commutator G)).resolve_left fun h ↦ hG ?_
+  rwa [commutator_def, commutator_top_right_eq_bot_iff_le_center, top_le_iff,
+    center_eq_top_iff] at h
+
 @[to_additive]
 protected lemma map [IsPerfect H] : IsPerfect (H.map f) := by
   rw [isPerfect_iff, ← map_commutator, commutator_eq_self]
@@ -133,6 +145,18 @@ variable {f} in
 lemma ofSurjective [IsPerfect G] (hf : Function.Surjective f) : IsPerfect G' := by
   rw [← top_iff, ← MonoidHom.range_eq_top_of_surjective f hf]
   exact IsPerfect.range f
+
+variable {f} in
+/-- If two normal subgroups map onto a perfect group, then so does their intersection. -/
+@[to_additive /-- If two normal additive subgroups map onto a perfect additive group, then so does
+their intersection. -/]
+theorem map_inf_eq_top [IsPerfect G'] {A B : Subgroup G} [A.Normal] [B.Normal]
+    (hA : A.map f = ⊤) (hB : B.map f = ⊤) : (A ⊓ B).map f = ⊤ := by
+  rw [eq_top_iff]
+  calc
+    ⊤ = ⁅A.map f, B.map f⁆ := by rw [hA, hB]; exact commutator_eq_top.symm
+    _ = ⁅A, B⁆.map f := (map_commutator A B f).symm
+    _ ≤ (A ⊓ B).map f := map_mono (commutator_le_inf A B)
 
 @[to_additive]
 instance instQuotientSubgroup [H.Normal] [IsPerfect G] : IsPerfect (G ⧸ H) :=
