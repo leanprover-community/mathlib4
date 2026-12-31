@@ -31,7 +31,8 @@ secants) in spheres in real inner product spaces and Euclidean affine spaces.
 
 @[expose] public section
 
-open Real EuclideanGeometry Real Module
+open Module
+open scoped Real
 
 open scoped RealInnerProductSpace
 
@@ -73,7 +74,7 @@ namespace EuclideanGeometry
 This section develops some results on spheres in Euclidean affine spaces.
 -/
 
-open InnerProductGeometry EuclideanGeometry
+open InnerProductGeometry
 
 variable {P : Type*} [MetricSpace P] [NormedAddTorsor V P]
 
@@ -188,7 +189,7 @@ theorem cospherical_of_mul_dist_eq_mul_dist_of_angle_eq_pi {p₁ p₂ p₃ p₄ 
   have hp₁'p₂' : ∠ p₁' p' p₂' = π := by simpa [AffineIsometry.angle_map s_isom]
   have hp₃'p₄' : ∠ p₃' p' p₄' = π := by simpa [AffineIsometry.angle_map s_isom]
   suffices h_cospherical' : Cospherical {p₁', p₂', p₃', p₄'} by
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was:

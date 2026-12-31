@@ -35,7 +35,8 @@ public section
 assert_not_exists MeasureTheory.Measure.rnDeriv
 assert_not_exists MeasureTheory.VectorMeasure
 
-open Set Filter ENNReal
+open Set Filter
+open scoped ENNReal
 
 open scoped Topology
 

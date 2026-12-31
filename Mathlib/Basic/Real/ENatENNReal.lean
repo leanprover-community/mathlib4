@@ -19,7 +19,7 @@ In this file we define a coercion from `ℕ∞` to `ℝ≥0∞` and prove some b
 
 assert_not_exists Finset
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 noncomputable section
 

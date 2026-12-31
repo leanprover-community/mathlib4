@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 A diffeological space is a concrete sheaf on the site of cartesian spaces ℝⁿ and smooth maps
 between them, or equivalently a type `X` with a well-behaved notion of smoothness for functions from
-the spaces ℝⁿ to X - see https://ncatlab.org/nlab/show/diffeological+space. In this file we focus on
+the spaces ℝⁿ to X - see {url}`https://ncatlab.org/nlab/show/diffeological+space`. In this file we focus on
 the latter viewpoint and define some of the basic notions of diffeology, like diffeological spaces
 and smooth maps between them.
 
@@ -125,22 +125,22 @@ possible to extend this to all normed spaces though in the future.
 ## TODO
 
 Much of the basic theory of diffeological spaces has already been formalised at
-https://github.com/peabrainiac/lean-orbifolds and just needs to be upstreamed. However, some TODOs
+{url}`https://github.com/peabrainiac/lean-orbifolds` and just needs to be upstreamed. However, some TODOs
 that haven't been formalised at all yet and only depend on the material here are:
 
 * Generalise `NormedSpace.toDiffeology` to infinite-dimensional normed spaces. The hard part of this
   is showing that the D-topology of any normed space is just its usual topology, as is needed to
   make that equality definitional. On paper, this is relatively straightforward:
-  for a set U ⊆ X that is not open under the standard normed space topology, take a sequence x_i
+  for a set U ⊆ X that is not open under the standard normed space topology, take a sequence `x_i`
   outside of U that converges to a point in U, a smooth map ℝ → X under which a convergent sequence
-  in ℝ maps to this sequence (x_i), and use it to conclude that U is not D-open either. However,
+  in ℝ maps to this sequence `(x_i)`, and use it to conclude that U is not D-open either. However,
   constructing the needed smooth map explicitly is probably a lot of work.
 * Generalise `dSmooth_iff_contDiff` to infinite-dimensional normed spaces if possible. There should
   be some references at least for the case of Banach spaces in the literature.
 
 ## References
 
-* {cite "zemmour2013diffeology"}[Patrick Iglesias-Zemmour, _Diffeology_]
+* {cite "zemmour2013diffeology"}[P. Iglesias-Zemmour, _Diffeology_]
 * {url}`https://ncatlab.org/nlab/show/diffeological+space`
 
 ## Tags
@@ -156,7 +156,7 @@ assert_not_exists ChartedSpace
 
 local macro:max "𝔼" noWs n:superscript(term) : term => `(EuclideanSpace ℝ (Fin $(⟨n.raw[0]⟩)))
 
-open ContDiff
+open scoped ContDiff
 
 open scoped Topology
 

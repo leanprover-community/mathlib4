@@ -25,7 +25,7 @@ and corresponds to uniform convergence of paths on `I`, see `Path.hasBasis_unifo
 
 public section
 
-open scoped unitInterval Topology Uniformity
+open scoped unitInterval Uniformity
 
 variable {X : Type*} [UniformSpace X] {x y z : X}
 

@@ -25,8 +25,6 @@ Turing machine for evaluating these functions. This amounts to a constructive pr
 
 @[expose] public section
 
-open List (Vector)
-
 open Function (update)
 
 open Relation StateTransition

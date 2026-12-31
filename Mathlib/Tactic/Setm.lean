@@ -28,7 +28,7 @@ binders to the local declarations).
 
 meta section
 
-open Lean Mathlib Elab Tactic Meta Term Syntax
+open Lean Elab Tactic Meta Term
 
 namespace Mathlib.Tactic.SetM
 

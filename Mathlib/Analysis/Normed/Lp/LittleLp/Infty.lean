@@ -22,7 +22,7 @@ When each `B i` is a normed ring, `lp B ∞` is one too.
 
 noncomputable section
 
-open scoped NNReal ENNReal Function
+open scoped ENNReal
 
 variable {𝕜 : Type*}
 

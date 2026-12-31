@@ -78,7 +78,7 @@ open TensorProduct
 
 namespace Module
 
-open Function (Injective Surjective)
+open Function (Injective)
 
 open LinearMap Submodule DirectSum
 
@@ -293,7 +293,6 @@ namespace Flat
 /-! ### Flatness over a ring -/
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
-variable {N : Type w} [AddCommGroup N] [Module R N]
 
 /-- `M` is flat if and only if `f ⊗ 𝟙 M` is injective whenever `f` is an injective linear map.
   See `Module.Flat.iff_rTensor_preserves_injective_linearMap` to specialize the universe of
@@ -533,7 +532,7 @@ independent under some flatness conditions.
 The flatness condition could be removed over domains.
 See `LinearIndepOn.tmul_of_isDomain`.
 -/
-nonrec lemma LinearIndepOn.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndepOn R v s)
+lemma LinearIndepOn.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_left hw).comp _ (Equiv.Set.prod _ _).injective :)
 
@@ -557,7 +556,7 @@ independent under some flatness conditions.
 The flatness condition could be removed over domains.
 See `LinearIndepOn.tmul_of_isDomain`.
 -/
-nonrec lemma LinearIndepOn.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndepOn R v s)
+lemma LinearIndepOn.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_right hw).comp _ (Equiv.Set.prod _ _).injective :)
 

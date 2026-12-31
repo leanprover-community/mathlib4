@@ -39,7 +39,7 @@ Generalise to noncommutative (semi)rings
 
 noncomputable section
 
-open Set LinearMap Module Submodule
+open Set Module
 
 universe u v
 

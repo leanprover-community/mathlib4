@@ -19,7 +19,7 @@ is the quotient of `Y` by `∀ x : Y, f x ~ g x`
 
 universe v u
 
-open CategoryTheory Limits ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 namespace CategoryTheory.Limits.Types
 

@@ -85,7 +85,7 @@ end
 
 namespace FirstOrder
 
-open MvPolynomial FreeCommRing Language FirstOrder.Field FirstOrder.Ring BoundedFormula
+open MvPolynomial Language FirstOrder.Field FirstOrder.Ring BoundedFormula
 
 variable {ι α : Type*} [Finite α] {K : Type*} [Field K] [CompatibleRing K]
 
@@ -187,7 +187,7 @@ theorem ACF_models_genericPolyMapSurjOnOfInjOn_of_prime_or_zero
 
 end FirstOrder
 
-open FirstOrder Language Field Ring MvPolynomial
+open FirstOrder Field Ring MvPolynomial
 
 variable {K ι : Type*} [Field K] [IsAlgClosed K] [Finite ι]
 
@@ -201,7 +201,6 @@ theorem ax_grothendieck_of_definable [CompatibleRing K] {c : Set K}
     S.MapsTo (fun v i => eval v (ps i)) S →
     S.InjOn (fun v i => eval v (ps i)) →
     S.SurjOn (fun v i => eval v (ps i)) S := by
-  let := Fintype.ofFinite ι
   let p : ℕ := ringChar K
   rw [Set.definable_iff_finitely_definable] at hS
   rcases hS with ⟨c, -, hS⟩

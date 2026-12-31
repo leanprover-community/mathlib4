@@ -23,7 +23,7 @@ as `R`-modules.
 
 @[expose] public section
 
-open TensorProduct Module Module.DirectLimit
+open Module Module.DirectLimit
 
 variable {R : Type*} [CommSemiring R]
 variable {ι : Type*}

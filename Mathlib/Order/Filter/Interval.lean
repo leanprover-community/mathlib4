@@ -78,7 +78,7 @@ public section
 
 variable {α β : Type*}
 
-open Filter Set
+open Set
 
 namespace Filter
 

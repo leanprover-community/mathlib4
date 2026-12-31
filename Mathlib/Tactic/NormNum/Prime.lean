@@ -28,7 +28,8 @@ Note: `evalMinFac.aux` does not raise a stack overflow, which can be checked by 
 
 public meta section
 
-open Nat Qq Lean Meta
+open Nat Lean Meta
+open scoped Qq
 
 namespace Mathlib.Meta.NormNum
 

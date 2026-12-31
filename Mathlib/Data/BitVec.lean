@@ -58,7 +58,7 @@ theorem toFin_injective {n : Nat} : Function.Injective (toFin : BitVec n → _)
 ## Scalar Multiplication and Powers
 -/
 
-open Fin.NatCast
+open scoped Fin.NatCast
 
 lemma toFin_nsmul (n : ℕ) (x : BitVec w) : toFin (n • x) = n • x.toFin :=
   toFin_mul _ _ |>.trans <| by

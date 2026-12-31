@@ -51,8 +51,6 @@ namespace Filter
 
 variable {α : Type u} {β : Type v} {γ : Type w}
 
-open Filter
-
 /-! ### Relations -/
 
 /-- The forward map of a filter under a relation. Generalization of `Filter.map` to relations. Note

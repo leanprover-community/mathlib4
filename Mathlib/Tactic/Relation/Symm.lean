@@ -19,8 +19,6 @@ open Lean Meta Symm
 
 namespace Mathlib.Tactic
 
-open Lean.Elab.Tactic
-
 /-- If `e` is the form `@R .. x y`, where `R` is a symmetric
 relation, return `some (R, x, y)`.
 As a special case, if `e` is `@HEq α a β b`, return ``some (`HEq, a, b)``. -/

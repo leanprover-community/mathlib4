@@ -36,8 +36,8 @@ The key results proved here are:
 
 ## References
 
-* http://b-mehta.github.io/maths-notes/iii/mich/combinatorics.pdf
-* http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf
+* {url}`http://b-mehta.github.io/maths-notes/iii/mich/combinatorics.pdf`
+* {url}`http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf`
 
 ## Tags
 
@@ -120,7 +120,6 @@ protected lemma IsInitSeg.shadow [Finite α] (h₁ : IsInitSeg 𝒜 r) : IsInitS
 end Colex
 
 open Finset.Colex UV
-open scoped FinsetFamily
 
 variable {α : Type*} [LinearOrder α] {s U V : Finset α} {n : ℕ}
 

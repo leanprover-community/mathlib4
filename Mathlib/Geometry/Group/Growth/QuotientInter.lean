@@ -19,7 +19,7 @@ finset by its growth in `H` and `G ⧸ H`.
 
 public section
 
-open Finset Function
+open Function
 open scoped Pointwise
 
 namespace Finset

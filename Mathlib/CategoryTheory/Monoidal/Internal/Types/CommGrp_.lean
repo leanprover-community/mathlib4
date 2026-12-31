@@ -23,7 +23,8 @@ assert_not_exists Field
 
 universe v u
 
-open CategoryTheory MonObj ConcreteCategory
+open CategoryTheory ConcreteCategory
+open scoped MonObj
 
 namespace CommGrpTypeEquivalenceCommGrp
 

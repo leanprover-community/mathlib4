@@ -17,9 +17,10 @@ This file proves miscellaneous results under the assumption of `OrderTopology` p
 
 public section
 
-variable {X : Type*} [LinearOrder X] [TopologicalSpace X] {a b : X} {s : Set X}
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X] {a b : X}
 
-open Filter Order Set
+open Order Set
+open scoped Filter
 
 open scoped Topology
 

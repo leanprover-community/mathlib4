@@ -67,8 +67,6 @@ end Coyoneda
 
 variable {C : Type u} [Category.{v} C]
 
-open Limits
-
 section
 
 variable {J : Type w} [Category.{t} J]

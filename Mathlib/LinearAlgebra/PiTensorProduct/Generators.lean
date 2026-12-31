@@ -26,7 +26,7 @@ are finitely generated, then so is `⨂[R] i, M i`.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace PiTensorProduct
 
@@ -45,11 +45,9 @@ noncomputable def equivPiTensorComplSingletonTensor (i₀ : ι) :
     ((tmulEquivDep R (fun i ↦ M (Equiv.subtypeNeSumPUnit i₀ i))).symm.trans
       (LinearEquiv.lTensor _ (subsingletonEquiv Unit.unit)))
 
-variable (i₀ : ι)
-
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

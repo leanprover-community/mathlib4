@@ -27,7 +27,7 @@ The definition only requires `EDist`; stronger metric assumptions are added when
 
 open scoped NNReal ENNReal
 open Function Filter Bornology
-open Dilation (ratio ratio_ne_zero ratio_pos edist_eq)
+open Dilation (ratio ratio_ne_zero edist_eq)
 
 section Class
 

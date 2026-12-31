@@ -25,7 +25,7 @@ open CategoryTheory Category Limits HomologicalComplex
 variable {ι : Type*}
 variable {V : Type u} [Category.{v} V] [Preadditive V]
 variable {c : ComplexShape ι} {C D E : HomologicalComplex V c}
-variable (f g : C ⟶ D) (h k : D ⟶ E) (i : ι)
+variable (f g : C ⟶ D)
 
 section
 
@@ -840,8 +840,6 @@ lemma Functor.homotopyEquivalences_mapHomologicalComplex_map
 end CategoryTheory
 
 section
-
-open HomologicalComplex CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] {ι : Type _} {c : ComplexShape ι}
   [DecidableRel c.Rel] {K L : HomologicalComplex C c} {f g : K ⟶ L}

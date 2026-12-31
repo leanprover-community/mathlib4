@@ -297,8 +297,6 @@ lemma continuousOn_LFunctionResidueClassAux :
 
 variable {a}
 
-open scoped LSeries.notation
-
 /-- The auxiliary function agrees on `re s > 1` with the L-series of the von Mangoldt function
 restricted to the residue class `a : ZMod q` minus the principal part `(q.totient)⁻¹/(s-1)`
 of its pole at `s = 1`. -/

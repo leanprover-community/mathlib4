@@ -31,7 +31,7 @@ theory of `SeminormedAddGroupHom` and we specialize to `NormedAddGroupHom` when 
 
 noncomputable section
 
-open NNReal
+open scoped NNReal
 
 -- TODO: migrate to the new morphism / morphism_class style
 /-- A morphism of seminormed abelian groups is a bounded group homomorphism. -/
@@ -47,7 +47,6 @@ structure NormedAddGroupHom (V W : Type*) [SeminormedAddCommGroup V]
 namespace AddMonoidHom
 
 variable {V W : Type*} [SeminormedAddCommGroup V] [SeminormedAddCommGroup W]
-  {f : NormedAddGroupHom V W}
 
 /--
 Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
@@ -361,7 +360,7 @@ theorem coe_zero : ⇑(0 : NormedAddGroupHom V₁ V₂) = 0 :=
 theorem zero_apply (v : V₁) : (0 : NormedAddGroupHom V₁ V₂) v = 0 :=
   rfl
 
-variable {f g}
+variable {f}
 
 /-! ## The identity normed group hom -/
 

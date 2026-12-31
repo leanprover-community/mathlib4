@@ -28,13 +28,13 @@ counterparts.
 public section
 assert_not_imported Mathlib.Algebra.Order.Group.Nat
 
-variable {ι α β M N P G : Type*}
+variable {ι α M N P G : Type*}
 
 namespace List
 
 section Monoid
 
-variable [Monoid M] [Monoid N] [Monoid P] {l l₁ l₂ : List M} {a : M}
+variable [Monoid M] [Monoid N] [Monoid P] {l : List M} {a : M}
 
 open scoped Relator in
 @[to_additive]
@@ -76,10 +76,7 @@ theorem prod_map_hom (L : List ι) (f : ι → M) {G : Type*} [FunLike G M N] [M
     (g : G) :
     (L.map (g ∘ f)).prod = g (L.map f).prod := by rw [← prod_hom, map_map]
 
-@[to_additive (attr := simp)]
-theorem prod_take_mul_prod_drop (L : List M) (i : ℕ) :
-    (L.take i).prod * (L.drop i).prod = L.prod := by
-  simp [← prod_append]
+attribute [to_additive existing] prod_take_mul_prod_drop
 
 @[to_additive (attr := simp)]
 theorem prod_take_succ (L : List M) (i : ℕ) (p : i < L.length) :

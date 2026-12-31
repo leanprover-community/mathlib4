@@ -31,8 +31,6 @@ namespace Tactic.ComputeAsymptotics
 
 namespace MultiseriesExpansion
 
-open Filter Stream' Topology
-
 mutual
 
 /-- `Multiseries`-part of `MultiseriesExpansion.const`. -/

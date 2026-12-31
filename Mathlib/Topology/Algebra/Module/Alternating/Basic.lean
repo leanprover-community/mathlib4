@@ -422,7 +422,7 @@ theorem map_add_univ [DecidableEq ι] [Fintype ι] (m m' : ι → M) :
 
 section ApplySum
 
-open Fintype Finset
+open Fintype
 
 variable {α : ι → Type*} [Fintype ι] [DecidableEq ι] (g' : ∀ i, α i → M) (A : ∀ i, Finset (α i))
 

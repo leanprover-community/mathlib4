@@ -130,8 +130,6 @@ theorem copy_eq (S : StarSubsemiring R) (s : Set R) (hs : s = ↑S) : S.copy s h
 
 section Center
 
-variable (R)
-
 /-- The center of a semiring `R` is the set of elements that commute and associate with everything
 in `R` -/
 def center (R) [NonAssocSemiring R] [StarRing R] : StarSubsemiring R where

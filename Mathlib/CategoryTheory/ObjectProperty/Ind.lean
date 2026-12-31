@@ -36,7 +36,7 @@ universe w v u
 
 namespace CategoryTheory.ObjectProperty
 
-open Limits Opposite
+open Limits
 
 variable {C : Type u} [Category.{v} C] {P : ObjectProperty C}
 

@@ -191,8 +191,6 @@ noncomputable instance forget_createsLimits : CreatesLimits (forget MonCat.{u}) 
 
 end MonCat
 
-open MonCat
-
 namespace CommMonCat
 
 variable {J : Type v} [Category.{w} J] (F : J ⥤ CommMonCat.{u})

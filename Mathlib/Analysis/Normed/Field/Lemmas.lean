@@ -28,10 +28,10 @@ Some useful results that relate the topology of the normed field to the discrete
 -- Guard against import creep.
 assert_not_exists RestrictScalars
 
-variable {α β ι : Type*}
+variable {α : Type*}
 
 open Filter Bornology Metric
-open scoped Topology NNReal Pointwise Uniformity
+open scoped Topology NNReal Pointwise
 
 section NormedDivisionRing
 

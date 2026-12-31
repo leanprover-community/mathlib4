@@ -24,7 +24,7 @@ This contribution was created as part of the AIM workshop
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory BraidedCategory Category Limits
+open CategoryTheory MonoidalCategory Limits
 
 universe v u v₁ u₁
 
@@ -38,7 +38,7 @@ variable (M₁ M₂ M₃ M₄ : PresheafOfModulesOfCommRing.{u} R)
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

@@ -64,7 +64,7 @@ lemma isMulticoequalizer_iff {J : MultispanShape.{w, w'}} {d : MultispanIndex J 
 
 end CategoryTheory.Functor.CoconeTypes
 
-open CompleteLattice CategoryTheory Limits
+open CompleteLattice
 
 namespace CategoryTheory.Limits.Types
 

@@ -801,8 +801,6 @@ def pointwiseHasSMul : SMul G (ValuationSubring K) where
 
 scoped[Pointwise] attribute [instance] ValuationSubring.pointwiseHasSMul
 
-open scoped Pointwise
-
 @[simp]
 theorem coe_pointwise_smul (g : G) (S : ValuationSubring K) : ↑(g • S) = g • (S : Set K) := rfl
 
@@ -822,8 +820,6 @@ def pointwiseMulAction : MulAction G (ValuationSubring K) :=
   toSubring_injective.mulAction toSubring pointwise_smul_toSubring
 
 scoped[Pointwise] attribute [instance] ValuationSubring.pointwiseMulAction
-
-open scoped Pointwise
 
 theorem smul_mem_pointwise_smul (g : G) (x : K) (S : ValuationSubring K) : x ∈ S → g • x ∈ g • S :=
   (Set.smul_mem_smul_set : _ → _ ∈ g • (S : Set K))

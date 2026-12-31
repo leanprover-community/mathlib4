@@ -27,7 +27,8 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 
 namespace PiTensorProduct
 
-open PiTensorProduct LinearMap Module TensorProduct
+open LinearMap Module
+open scoped TensorProduct
 
 variable {ι : Type*}
 
