@@ -1,5 +1,9 @@
-import Mathlib.Tactic.ToFun
-import Mathlib.Analysis.Normed.Ring.Basic
+module
+
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.Tactic.ToFun
+
+@[expose] public section
 
 set_option pp.unicode.fun true
 
@@ -112,7 +116,6 @@ Look I am the doc-string of `foo`.
 run_meta
   let some doc  ← findDocString? (← getEnv) ``fun_foo | throwError "no docstring found"
   logInfo doc
-
 
 -- Test that it also works when the generated proof is not a `rfl` proof:
 

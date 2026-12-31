@@ -14,19 +14,17 @@ public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 
 public section
 
-noncomputable section
-
-open Finsupp Finset Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b c d : R} {n m : ℕ}
+variable {R : Type u}
 
 section Semiring
 
-variable [Semiring R] [NoZeroDivisors R] {p q : R[X]}
+variable [Semiring R] [NoZeroDivisors R] {p : R[X]}
 
 lemma natDegree_eq_zero_of_isUnit (h : IsUnit p) : natDegree p = 0 := by
   nontriviality R

@@ -5,16 +5,15 @@ Authors: Henrik Böving, Simon Hudon
 -/
 module
 
-public import Mathlib.Data.Int.Order.Basic
 public meta import Mathlib.Data.List.Monad
 public meta import Mathlib.Data.PNat.Defs
-public import Plausible.Sampleable
-public import Plausible.Arbitrary
-public import Plausible.Gen
-public import Plausible.Random
 public meta import Plausible.Sampleable
+public import Mathlib.Data.Int.Order.Basic
+public import Plausible.Sampleable
 
 /-!
+# `Plausible`: `Shrinkable` and `SampleableExt` instances
+
 This module contains `Plausible.Shrinkable` and `Plausible.SampleableExt` instances for mathlib
 types.
 -/
@@ -23,7 +22,7 @@ public section
 
 namespace Plausible
 
-open Random Gen
+open Gen
 
 section Shrinkers
 
@@ -38,8 +37,6 @@ end Shrinkers
 
 section Samplers
 
-open SampleableExt
-
 meta instance Rat.Arbitrary : Arbitrary Rat where
   arbitrary := do
     let d ← choose Int (-(← getSize)) (← getSize)
@@ -48,7 +45,6 @@ meta instance Rat.Arbitrary : Arbitrary Rat where
     return Rat.divInt d n
 
 meta instance Rat.sampleableExt : SampleableExt Rat := by infer_instance
-
 
 meta instance PNat.Arbitrary : Arbitrary PNat where
   arbitrary := do

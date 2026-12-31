@@ -5,22 +5,22 @@ Authors: Jack McKoen
 -/
 module
 
-public import Mathlib.CategoryTheory.Adjunction.ParametrizedLimits
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+
+import Mathlib.CategoryTheory.Adjunction.ParametrizedLimits
 
 /-!
 # Closed braided monoidal categories
 
 Interactions between monoidal closed and braided category structures.
-
 -/
 
 public section
 
 namespace CategoryTheory
 
-open Category MonoidalCategory Limits
+open MonoidalCategory Limits
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 

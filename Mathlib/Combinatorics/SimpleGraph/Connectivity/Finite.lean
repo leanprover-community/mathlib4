@@ -5,20 +5,21 @@ Authors: Kyle Miller
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Ring.Nat
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
-public import Mathlib.Data.Set.Card
+
+import Mathlib.Algebra.BigOperators.Ring.Nat
 
 /-!
 # Counting walks of a given length
 
 ## Main definitions
-- `walkLengthTwoEquivCommonNeighbors`: bijective correspondence between walks of length two
-from `u` to `v` and common neighbours of `u` and `v`. Note that `u` and `v` may be the same.
-- `finsetWalkLength`: the `Finset` of length-`n` walks from `u` to `v`.
-This is used to give `{p : G.walk u v | p.length = n}` a `Fintype` instance, and it
-can also be useful as a recursive description of this set when `V` is finite.
+
+* `walkLengthTwoEquivCommonNeighbors`: bijective correspondence between walks of length two
+  from `u` to `v` and common neighbours of `u` and `v`. Note that `u` and `v` may be the same.
+* `finsetWalkLength`: the `Finset` of length-`n` walks from `u` to `v`.
+  This is used to give `{p : G.walk u v | p.length = n}` a `Fintype` instance, and it
+  can also be useful as a recursive description of this set when `V` is finite.
 
 TODO: should this be extended further?
 -/
@@ -27,7 +28,7 @@ public section
 
 assert_not_exists Field
 
-open Finset Function
+open Finset
 
 universe u v w
 
@@ -50,7 +51,7 @@ theorem reachable_iff_exists_finsetWalkLength_nonempty (u v : V) :
     refine r.elim_path fun p => ?_
     refine ⟨⟨_, p.isPath.length_lt⟩, p, ?_⟩
     simp [mem_finsetWalkLength_iff]
-  · rintro ⟨_, p, _⟩
+  · rintro ⟨-, p, -⟩
     exact ⟨p⟩
 
 instance : DecidableRel G.Reachable := fun u v =>
@@ -74,8 +75,9 @@ variable {G} in
 lemma disjiUnion_supp_toFinset_eq_supp_toFinset {G' : SimpleGraph V} (h : G ≤ G')
     (c' : ConnectedComponent G') [Fintype c'.supp]
     [DecidablePred fun c : G.ConnectedComponent ↦ c.supp ⊆ c'.supp] :
-    .disjiUnion {c : ConnectedComponent G | c.supp ⊆ c'.supp} (fun c ↦ c.supp.toFinset)
-      (fun x _ y _ hxy ↦ by simpa using pairwise_disjoint_supp_connectedComponent _ hxy) =
+    .disjiUnion {c : ConnectedComponent G | c.supp ⊆ c'.supp} (fun c ↦ c.supp.toFinset) (by
+      intro _ _ _ _ hxy
+      simpa using pairwise_disjoint_supp_connectedComponent _ hxy) =
       c'.supp.toFinset :=
   Finset.coe_injective <| by simpa using ConnectedComponent.biUnion_supp_eq_supp h _
 
@@ -96,7 +98,7 @@ lemma ConnectedComponent.odd_oddComponents_ncard_subset_supp [Finite V] {G'}
   rw [Finset.odd_sum_iff_odd_card_odd, Nat.card_eq_fintype_card, Fintype.card_ofFinset]
   congr! 2
   ext c
-  simp_rw [Set.toFinset_setOf, mem_filter, ← Set.ncard_coe_finset, coe_filter,
+  simp_rw [Set.toFinset_ofPred, mem_filter, ← Set.ncard_coe_finset, coe_filter,
     mem_supp_iff, mem_univ, true_and, supp, and_comm]
 
 lemma odd_ncard_oddComponents [Finite V] : Odd G.oddComponents.ncard ↔ Odd (Nat.card V) := by
@@ -122,7 +124,7 @@ lemma ncard_oddComponents_mono [Finite V] {G' : SimpleGraph V} (h : G ≤ G') :
   refine Nat.card_le_card_of_injective f fun c c' fcc' ↦ ?_
   simp only [Subtype.mk.injEq, f] at fcc'
   exact Subtype.val_injective (ConnectedComponent.eq_of_common_vertex
-    ((fcc' ▸ (aux c.1 c.2).choose_spec.2) (ConnectedComponent.nonempty_supp _).some_mem)
-      ((aux c'.1 c'.2).choose_spec.2 (ConnectedComponent.nonempty_supp _).some_mem))
+    ((fcc' ▸ (aux c.val c.property).choose_spec.2) (ConnectedComponent.nonempty_supp _).some_mem)
+      ((aux c'.val c'.property).choose_spec.2 (ConnectedComponent.nonempty_supp _).some_mem))
 
 end SimpleGraph

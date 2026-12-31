@@ -5,7 +5,6 @@ Authors: Yoh Tanimoto
 -/
 module
 
-public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
 /-!
@@ -21,20 +20,17 @@ obtain unitary representations of various Lie groups.
 
 * `instance : InnerProductSpace ℝ H` for `InnerProductSpace ℂ H`, by restricting the scalar product
   to its real part
-
 * `StandardSubspace` as a structure with a `ClosedSubmodule` for `InnerProductSpace ℝ H` satisfying
   `IsCyclic` and `IsSeparating`. Actually the interesting cases need `CompleteSpace H`, but the
   definition is given for a general case.
 
 * `symplComp` as a `StandardSubspace` of the symplectic complement of a standard subspace with
   respect to `⟪⬝, ⬝⟫.im`
-
 * `symplComp_symplComp_eq` the double symplectic complement is equal to itself
 
 ## References
 
 * [Chap. 2 of Lecture notes by R. Longo](https://www.mat.uniroma2.it/longo/Lecture-Notes_files/LN-Part1.pdf)
-
 * [Oberwolfach report](https://ems.press/content/serial-article-files/48171)
 
 ## TODO
@@ -44,7 +40,7 @@ Define the Tomita conjugation, prove Tomita's theorem, prove the KMS condition.
 
 @[expose] public section
 
-open Complex ContinuousLinearMap
+open Complex
 open scoped ComplexInnerProductSpace
 
 section ScalarSMulCLE
@@ -75,8 +71,8 @@ noncomputable scoped instance : InnerProductSpace ℝ H where
   conj_inner_symm x y := by
     simp only [← ipc.conj_inner_symm x y, conj_trivial]
     rfl
-  add_left := by simp
-  smul_left := by simp
+  add_left := by simp [inner_add_left]
+  smul_left := by simp [inner_smul_left, ← Complex.coe_smul]
 
 lemma inner_real_eq_re_inner (x y : H) : inner ℝ x y = ⟪x, y⟫.re := rfl
 
@@ -96,8 +92,8 @@ image of `mulI` and `orthogonal`. The proof that this is the symplectic compleme
 `mem_symplComp_iff`. -/
 noncomputable abbrev symplComp (S : ClosedSubmodule ℝ H) := (S.mulI)ᗮ
 
-lemma mem_iff (S : ClosedSubmodule ℝ H) {x : H} : x ∈ S ↔ x ∈ S.toSubmodule.carrier := by
-  exact Eq.to_iff rfl
+lemma mem_iff (S : ClosedSubmodule ℝ H) {x : H} : x ∈ S ↔ x ∈ S.toSubmodule.carrier :=
+  Eq.to_iff rfl
 
 lemma mem_symplComp_iff {x : H} {S : ClosedSubmodule ℝ H} :
     x ∈ S.symplComp ↔ ∀ y ∈ S, ⟪y, x⟫.im = 0 := by
@@ -107,7 +103,7 @@ lemma mem_symplComp_iff {x : H} {S : ClosedSubmodule ℝ H} :
   · intro h y hy
     have hiy := h (I • y)
     simp only [← smul_assoc, smul_eq_mul, I_mul_I, neg_smul, one_smul, neg_neg] at hiy
-    simpa [inner_real_eq_re_inner] using! hiy hy
+    simpa [inner_real_eq_re_inner, inner_smul_left] using! hiy hy
   · intro h _ hy
     have hiy := h _ hy
     simpa [inner_smul_left] using! hiy
@@ -116,8 +112,7 @@ lemma mulI_orthogonal_eq_symplComp (S : ClosedSubmodule ℝ H) : Sᗮ.mulI = S.s
   ext x
   rw [← mem_iff, ← mem_iff, mem_symplComp_iff, mem_mapEquiv_iff, scalarSMulCLE_symm_apply,
     Units.inv_mk, Units.smul_mk_apply]
-  simp [inner_real_eq_re_inner]
-
+  simp [inner_real_eq_re_inner, inner_smul_right]
 
 lemma mulI_orthogonal (S : ClosedSubmodule ℝ H) : Sᗮ.mulI = S.mulIᗮ := by
   rw [mulI_orthogonal_eq_symplComp]

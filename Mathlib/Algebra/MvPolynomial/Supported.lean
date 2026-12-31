@@ -19,11 +19,11 @@ This file contains the definition and lemmas about `MvPolynomial.supported`.
   This subalgebra is isomorphic to `MvPolynomial s R`.
 
 ## Tags
+
 variables, polynomial, vars
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -43,7 +43,7 @@ noncomputable def supported (s : Set σ) : Subalgebra R (MvPolynomial σ R) :=
 open Algebra
 
 theorem supported_eq_range_rename (s : Set σ) : supported R s = (rename ((↑) : s → σ)).range := by
-  rw [supported, Set.image_eq_range, adjoin_range_eq_range_aeval, rename]
+  rw [supported, Set.image_eq_range, adjoin_range_eq_range_aeval, rename_eq_aeval]
   congr
 
 /-- The isomorphism between the subalgebra of polynomials supported by `s` and
@@ -120,7 +120,7 @@ theorem exists_restrict_to_vars (R : Type*) [CommRing R] {F : MvPolynomial σ �
   obtain ⟨F', hF'⟩ := hF
   use fun z ↦ aeval z F'
   intro x
-  simp only [← hF', aeval_rename]
+  simp [← hF', aeval_rename]
 
 end CommSemiring
 

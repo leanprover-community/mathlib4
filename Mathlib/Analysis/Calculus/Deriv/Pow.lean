@@ -18,7 +18,7 @@ where the result is instead `∑ i ∈ Finset.range n, f x ^ (n.pred - i) * f' *
 For a more detailed overview of one-dimensional derivatives in mathlib, see the module docstring of
 `Mathlib/Analysis/Calculus/Deriv/Basic.lean`.
 
-## Keywords
+## Tags
 
 derivative, power
 -/
@@ -59,37 +59,24 @@ theorem HasDerivAt.pow' (h : HasDerivAt f f' x) (n : ℕ) :
     HasDerivAt (f ^ n)
       (∑ i ∈ Finset.range n, f x ^ (n.pred - i) * f' * f x ^ i) x := h.fun_pow' n
 
-@[simp low]
-theorem derivWithin_fun_pow' (h : DifferentiableWithinAt 𝕜 f s x) (n : ℕ) :
-    derivWithin (fun x => f x ^ n) s x =
+@[to_fun (attr := simp low) derivWithin_fun_pow']
+theorem derivWithin_pow' (h : DifferentiableWithinAt 𝕜 f s x) (n : ℕ) :
+    derivWithin (f ^ n) s x =
       ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * derivWithin f s x * f x ^ i := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (h.hasDerivWithinAt.pow' n).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-@[simp low]
-theorem derivWithin_pow' (h : DifferentiableWithinAt 𝕜 f s x) (n : ℕ) :
-    derivWithin (f ^ n) s x =
-      ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * derivWithin f s x * f x ^ i :=
-  derivWithin_fun_pow' h n
-
-@[simp low]
-theorem deriv_fun_pow' (h : DifferentiableAt 𝕜 f x) (n : ℕ) :
-    deriv (fun x => f x ^ n) x = ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * deriv f x * f x ^ i :=
-  (h.hasDerivAt.pow' n).deriv
-
-@[simp low]
+@[to_fun (attr := simp low) deriv_fun_pow']
 theorem deriv_pow' (h : DifferentiableAt 𝕜 f x) (n : ℕ) :
     deriv (f ^ n) x = ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * deriv f x * f x ^ i :=
-  deriv_fun_pow' h n
+  (h.hasDerivAt.pow' n).deriv
 
 end NormedRing
 
 section NormedCommRing
 variable [NontriviallyNormedField 𝕜] [NormedCommRing 𝔸]
 variable [NormedAlgebra 𝕜 𝔸] {f : 𝕜 → 𝔸} {f' : 𝔸} {x : 𝕜} {s : Set 𝕜}
-
-open scoped RightActions
 
 theorem HasStrictDerivAt.fun_pow (h : HasStrictDerivAt f f' x) (n : ℕ) :
     HasStrictDerivAt (fun x ↦ f x ^ n) (n * f x ^ (n - 1) * f') x := by
@@ -124,7 +111,7 @@ theorem deriv_pow (h : DifferentiableAt 𝕜 f x) (n : ℕ) :
 end NormedCommRing
 
 section NontriviallyNormedField
-variable [NontriviallyNormedField 𝕜] {x : 𝕜} {s : Set 𝕜} {c : 𝕜 → 𝕜}
+variable [NontriviallyNormedField 𝕜] {x : 𝕜} {s : Set 𝕜}
 
 theorem hasStrictDerivAt_pow (n : ℕ) (x : 𝕜) :
     HasStrictDerivAt (fun x : 𝕜 ↦ x ^ n) (n * x ^ (n - 1)) x := by

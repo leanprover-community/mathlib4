@@ -29,7 +29,7 @@ proving theorems without a `[Finite ι]` assumption saves us some typeclass sear
 
 public section
 
-open Bornology Filter Set Function
+open Filter Set Function
 open scoped Topology
 
 namespace Bornology.IsVonNBounded

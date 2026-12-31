@@ -5,17 +5,22 @@ Authors: Rémy Degenne, David Ledvinka
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
-public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.EMetricSpace.Defs
+
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Order.SuccPred.Nat
 
 /-!
 # Pair Reduction
 
 The goal of this file is to prove the theorem `pair_reduction`. This is essentially Lemma 6.1 in
-[kratschmer_urusov2023] which is an extension of Lemma B.2.7. in [talagrand2014].
-Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of `T` such that
-`|J| ≤ aⁿ` for some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a set `K ⊆ J²`
-such that for any function `f : T → E`:
+{cite "kratschmer_urusov2023"}[Krätschmer–Urusov 2023] which is an extension of Lemma B.2.7.
+in {cite "talagrand2014"}[Talagrand 2014]. Given
+pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of `T` such that `|J| ≤ aⁿ` for
+some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a set `K ⊆ J²` such that for any
+function `f : T → E`:
 
 1. `|K| ≤ a|J|`
 2. `∀ (s, t) ∈ K, d(s, t) ≤ cn`
@@ -27,13 +32,16 @@ covering numbers of the pseudometric space. As a simple example of how it could 
 `T` has an `ε`-covering number `N` and suppose `J` is an `ε`-covering of `T` with `|J| = N`.
 Let `f : Ω → T → E` be any stochastic process such that `𝔼 d(f(s), f(t)) ≤ d (s, t)` for all
 `s, t ∈ T`. Then naively
+
 ```
   𝔼[sup_{(s, t) ∈ J} : d(s, t) ≤ c} d(f(s), f(t))]
     ≤ ∑_{(s, t) ∈ J² : d(s, t) ≤ c} 𝔼[d(f(s), f(t))]
     ≤ |J|² c
     = c N²
 ```
+
 but applying `pair_reduction` with `n = log |J|` we get
+
 ```
   𝔼[sup_{(s, t) ∈ J : d(s, t) ≤ c} d(f(s), f(t))]
     ≤ 2 𝔼[sup_{(s, t) ∈ K} d(f(s), f(t))]
@@ -41,9 +49,9 @@ but applying `pair_reduction` with `n = log |J|` we get
     ≤ 2 a |J| c log |J|
     ≤ 2 a c N log N
 ```
-`pair_reduction` is used in [kratschmer_urusov2023] to prove a form of the Kolmogorov-Chentsov
-theorem that applies to stochastic processes which satisfy the Kolmogorov condition but works
-on very general metric spaces.
+`pair_reduction` is used in {cite "kratschmer_urusov2023"}[Krätschmer–Urusov 2023] to prove a form
+of the Kolmogorov-Chentsov theorem that applies to stochastic processes which satisfy the Kolmogorov
+condition but works on very general metric spaces.
 
 ## Implementation
 
@@ -69,6 +77,7 @@ We will show that `K = ⋃_{i=1}^|J| {tᵢ} × {x ∈ Vᵢ | d(tᵢ, x) ≤ cr�
 (see `pairSet` and `pairSetSeq`).
 
 To prove (1) we have that
+
 ```
   |K| ≤ ∑_{i=0}^|J| |{x ∈ Vᵢ : d(t, x) ≤ crᵢ}|
       ≤ ∑_{i=0}^|J| a ^ rᵢ  (by definition of `rᵢ`)
@@ -76,6 +85,7 @@ To prove (1) we have that
       ≤ a ∑_{i=0}^|J| |Bᵢ| (by definition of `rᵢ`)
       ≤ a |J| (since the `Bᵢ` are disjoint (see `disjoint_smallBall_logSizeBallSeq`))
 ```
+
 (see `card_pairSet_le`).
 
 (2) follows easily from the definition of K and the fact that `rᵢ ≤ n` for each `i`
@@ -95,28 +105,28 @@ taking supremums completes the proof (see `iSup_edist_pairSet`).
 
 ## References
 
-* [V. Krätschmer, M. Urusov, *A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
-  Applications to Limit Theorems for Banach-Valued Processes*][kratschmer_urusov2023]
-* [M. Talagrand, *Upper and Lower Bounds for Stochastic Processes*][talagrand2014]
-
+* {cite "kratschmer_urusov2023"}[V. Krätschmer, M. Urusov, _A Kolmogorov–Chentsov Type Theorem on
+  General Metric Spaces with Applications to Limit Theorems for Banach-Valued Processes_]
+* {cite "talagrand2014"}[M. Talagrand, _Upper and Lower Bounds for Stochastic Processes_]
 -/
 
 @[expose] public section
 
 open scoped ENNReal NNReal Finset
 
-variable {T : Type*} [PseudoEMetricSpace T] {a c : ℝ≥0∞} {n : ℕ} {V J : Finset T} {t : T}
+variable {T : Type*} [TopologicalSpace T] [WeakPseudoEMetricSpace T]
+  {a c : ℝ≥0∞} {n : ℕ} {V J : Finset T} {t : T}
 
 namespace PairReduction
 
 lemma exists_radius_le (t : T) (V : Finset T) (ha : 1 < a) (c : ℝ≥0∞) :
     ∃ r : ℕ, 1 ≤ r ∧ #(V.filter fun x ↦ edist t x ≤ r * c) ≤ a ^ r := by
-  have := ENNReal.tendsto_nhds_top_iff_nat.1
-    ((ENNReal.tendsto_rpow_atTop_of_one_lt_base ha).comp tendsto_natCast_atTop_atTop) #V
-  simp only [Function.comp_apply, ENNReal.rpow_natCast, Filter.eventually_atTop] at this
-  obtain ⟨r, hr⟩ := this
-  exact ⟨max r 1, le_max_right r 1,
-    le_trans (mod_cast Finset.card_filter_le V _) (hr (max r 1) (le_max_left r 1)).le⟩
+  cases a with
+    | top => exact ⟨1, by simp⟩
+    | coe a =>
+      obtain ⟨r, hr⟩ := pow_unbounded_of_one_lt (#V : ℝ≥0) (mod_cast ha)
+      refine ⟨r + 1, le_add_self, mod_cast ?_⟩
+      grw [V.card_filter_le, hr.le, pow_le_pow_right₀ (mod_cast ha.le) r.le_succ]
 
 /-- The log-size radius of `t` in `V` is the smallest natural number n greater than zero such that
 `|{x ∈ V | d(t, x) ≤ nc}| ≤ aⁿ`. -/
@@ -126,12 +136,12 @@ def logSizeRadius (t : T) (V : Finset T) (a c : ℝ≥0∞) : ℕ :=
 
 lemma one_le_logSizeRadius (ha : 1 < a) :
     1 ≤ logSizeRadius t V a c := by
-  rw [logSizeRadius, dif_pos ha]
+  rw [logSizeRadius, dite_eq_left ha]
   exact (Nat.find_spec (exists_radius_le t V ha c)).1
 
 lemma card_le_logSizeRadius_le_pow_logSizeRadius (ha : 1 < a) :
     #(V.filter fun x ↦ edist t x ≤ logSizeRadius t V a c * c) ≤ a ^ (logSizeRadius t V a c) := by
-  rw [logSizeRadius, dif_pos ha]
+  rw [logSizeRadius, dite_eq_left ha]
   exact (Nat.find_spec (exists_radius_le t V ha c)).2
 
 lemma pow_logSizeRadius_le_card_le_logSizeRadius (ha : 1 < a) (ht : t ∈ V) :
@@ -141,7 +151,7 @@ lemma pow_logSizeRadius_le_card_le_logSizeRadius (ha : 1 < a) (ht : t ∈ V) :
   · simp only [h_one, tsub_self, pow_zero, Nat.cast_one, zero_mul, nonpos_iff_eq_zero,
       Nat.one_le_cast, Finset.one_le_card]
     exact ⟨t, by simpa⟩
-  rw [logSizeRadius, dif_pos ha] at h_one ⊢
+  rw [logSizeRadius, dite_eq_left ha] at h_one ⊢
   have : Nat.find (exists_radius_le t V ha c) - 1 < Nat.find (exists_radius_le t V ha c) := by
     simp
   have h := Nat.find_min (exists_radius_le t V ha c) this
@@ -176,9 +186,9 @@ def logSizeBallStruct.ball (struct : logSizeBallStruct T) (c : ℝ≥0∞) :
 variable [DecidableEq T]
 
 /-- We recursively define a log-size ball sequence `(Vᵢ, tᵢ, rᵢ)` by
-  * `V₀ = J`, `t₀` is chosen arbitrarily in `J`, `r₀` is the log-size radius of `t₀` in `V₀`
-  * `Vᵢ₊₁ = Vᵢ \ {x ∈ V | d(t, x) ≤ (rᵢ - 1)c}`, `tᵢ₊₁` is chosen arbitrarily in `Vᵢ₊₁`, `rᵢ₊₁` is
-    the log-size radius of `tᵢ₊₁` in `Vᵢ₊₁`. -/
+* `V₀ = J`, `t₀` is chosen arbitrarily in `J`, `r₀` is the log-size radius of `t₀` in `V₀`
+* `Vᵢ₊₁ = Vᵢ \ {x ∈ V | d(t, x) ≤ (rᵢ - 1)c}`, `tᵢ₊₁` is chosen arbitrarily in `Vᵢ₊₁`, `rᵢ₊₁` is
+  the log-size radius of `tᵢ₊₁` in `Vᵢ₊₁`. -/
 noncomputable
 def logSizeBallSeq (J : Finset T) (hJ : J.Nonempty) (a c : ℝ≥0∞) : ℕ → logSizeBallStruct T
   | 0 => { finset := J, point := hJ.choose, radius := logSizeRadius hJ.choose J a c }
@@ -243,6 +253,7 @@ lemma one_le_radius_logSizeBallSeq (hJ : J.Nonempty) (ha : 1 < a) (i : ℕ) :
   | 0 => exact one_le_logSizeRadius ha
   | i + 1 => exact one_le_logSizeRadius ha
 
+set_option backward.isDefEq.respectTransparency false in
 lemma point_mem_finset_logSizeBallSeq (hJ : J.Nonempty) (i : ℕ)
     (h : (logSizeBallSeq J hJ a c i).finset.Nonempty) :
     (logSizeBallSeq J hJ a c i).point ∈ (logSizeBallSeq J hJ a c i).finset := by
@@ -357,6 +368,7 @@ lemma logSizeRadius_le_card_smallBall (hJ : J.Nonempty) (i : ℕ) (ha : 1 < a) :
           (point_mem_finset_logSizeBallSeq hJ _ h)
     simp [h]
 
+set_option backward.isDefEq.respectTransparency false in
 lemma card_pairSet_le (ha : 1 < a) : #(pairSet J a c) ≤ a * #J := by
   wlog hJ : J.Nonempty
   · simp [Finset.not_nonempty_iff_eq_empty.mp hJ]
@@ -385,14 +397,15 @@ lemma edist_le_of_mem_pairSet (ha : 1 < a) (hJ_card : #J ≤ a ^ n) {s t : T}
     have ⟨hs, ht⟩ := Finset.mem_product.mp (pairSet_subset h)
     exact Finset.card_le_one_iff.mp hJ_card hs ht
   simp only [pairSetSeq, hJ, ↓reduceDIte, logSizeBallStruct.ball, Finset.product_eq_sprod,
-    Finset.singleton_product, Finset.mem_map, Finset.mem_filter, Function.Embedding.coeFn_mk,
+    Finset.singleton_product, Finset.mem_map, Finset.mem_filter, Function.Embedding.sectR_apply,
     Prod.mk.injEq, exists_eq_right_right] at h'
   obtain ⟨⟨ht, hdist⟩, rfl⟩ := h'
   grw [hdist, radius_logSizeBallSeq_le hJ ha hn hJ_card i]
 
-lemma iSup_edist_pairSet {E : Type*} [PseudoEMetricSpace E] (ha : 1 < a) (f : T → E) :
+lemma iSup_edist_pairSet {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpace E] (ha : 1 < a)
+    (f : T → E) :
     ⨆ (s : J) (t : { t : J // edist s t ≤ c}), edist (f s) (f t)
-        ≤ 2 * ⨆ p : pairSet J a c, edist (f p.1.1) (f p.1.2) := by
+        ≤ 2 * ⨆ p : pairSet J a c, edist (f p.val.1) (f p.val.2) := by
   rw [iSup_le_iff]; rintro ⟨s, hs⟩
   rw [iSup_le_iff]; rintro ⟨⟨t, ht⟩, hst⟩
   have hJ : J.Nonempty := ⟨s, hs⟩
@@ -448,7 +461,7 @@ lemma iSup_edist_pairSet {E : Type*} [PseudoEMetricSpace E] (ha : 1 < a) (f : T 
   have htP : ((logSizeBallSeq J hJ a c l).point, t) ∈ pairSetSeq J a c l := by
     simp [pairSetSeq, hJ, htB]
   have sup_bound {x y : T} (hxy : (x, y) ∈ pairSetSeq J a c l) :
-    edist (f x) (f y) ≤ ⨆ p : pairSet J a c, edist (f p.1.1) (f p.1.2) := by
+    edist (f x) (f y) ≤ ⨆ p : pairSet J a c, edist (f p.val.1) (f p.val.2) := by
     simp only [iSup_subtype]
     apply le_iSup_of_le (i := (x, y))
     apply le_iSup_of_le
@@ -464,21 +477,21 @@ lemma iSup_edist_pairSet {E : Type*} [PseudoEMetricSpace E] (ha : 1 < a) (f : T 
 end PairReduction
 
 open PairReduction in
-/-- **Pair Reduction**: Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of
+/-- *Pair Reduction*: Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of
 `T` such that `|J| ≤ aⁿ` for some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a
 set `K ⊆ J²` such that for any function `f : T → E`:
 1. `|K| ≤ a|J|`
 2. `∀ (s, t) ∈ K, d(s, t) ≤ cn`
 3. `sup_{s, t ∈ J : d(s, t) ≤ c} d(f(s), f(t)) ≤ 2 sup_{(s, t) ∈ K} d(f(s), f(t))`
 -/
-theorem EMetric.pair_reduction
-    (hJ_card : #J ≤ a ^ n) (c : ℝ≥0∞) (E : Type*) [PseudoEMetricSpace E] :
+theorem EMetric.pair_reduction (hJ_card : #J ≤ a ^ n) (c : ℝ≥0∞) (E : Type*) [TopologicalSpace E]
+      [WeakPseudoEMetricSpace E] :
     ∃ K : Finset (T × T), K ⊆ J ×ˢ J
       ∧ #K ≤ a * #J
       ∧ (∀ s t, (s, t) ∈ K → edist s t ≤ n * c)
       ∧ (∀ f : T → E,
         ⨆ (s : J) (t : { t : J // edist s t ≤ c}), edist (f s) (f t)
-        ≤ 2 * ⨆ p : K, edist (f p.1.1) (f p.1.2)) := by
+        ≤ 2 * ⨆ p : K, edist (f p.val.1) (f p.val.2)) := by
   classical
   rcases le_or_gt a 1 with ha1 | ha1
   · rcases isEmpty_or_nonempty J with hJ | hJ
@@ -488,9 +501,7 @@ theorem EMetric.pair_reduction
       rw [← Finset.card_eq_one]
       refine le_antisymm ?_ ?_
       · suffices (#J : ENNReal) ≤ 1 by norm_cast at this
-        refine hJ_card.trans ?_
-        conv_rhs => rw [← one_pow n]
-        exact ENNReal.pow_le_pow_left ha1
+        grw [hJ_card, ha1, one_pow]
       · rwa [Finset.one_le_card, ← Finset.nonempty_coe_sort]
     simp_all
   · exact ⟨pairSet J a c, pairSet_subset, card_pairSet_le ha1,

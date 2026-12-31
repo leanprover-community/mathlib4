@@ -5,18 +5,17 @@ Authors: Xavier Généreux, Patrick Massot
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.RCLike.Basic
+
+import Mathlib.Data.EReal.Inv
 
 /-!
 # A collection of specific limit computations for `RCLike`
-
 -/
 
 public section
 
-open Set Algebra Filter
-open scoped Topology
+open Filter
 
 namespace RCLike
 

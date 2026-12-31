@@ -5,10 +5,11 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Topology.Algebra.ContinuousAffineMap
-public import Mathlib.Topology.MetricSpace.TransferInstance
-public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Analysis.Normed.Group.AddTorsor
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Topology.Algebra.ContinuousAffineMap.Topology
+
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 /-!
 # Norm on the continuous affine maps between normed vector spaces.
@@ -28,26 +29,24 @@ isometric decomposition.
 On the other hand, choosing a base point breaks the affine invariance so the norm fails to be
 submultiplicative: for a composition of maps, we have only `‖f.comp g‖ ≤ ‖f‖ * ‖g‖ + ‖f 0‖`.
 
-## Main definitions:
+## Main definitions
 
 * `ContinuousAffineMap.hasNorm`
 * `ContinuousAffineMap.norm_comp_le`
 * `ContinuousAffineMap.toConstProdContinuousLinearMap`
-
 -/
 
 @[expose] public section
 
-
 namespace ContinuousAffineMap
 
-variable {𝕜 R V W W₂ Q : Type*}
+variable {𝕜 R V W W₂ P Q : Type*}
 
 section Seminormed
 
 variable [SeminormedAddCommGroup V] [SeminormedAddCommGroup W] [SeminormedAddCommGroup W₂]
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 V] [NormedSpace 𝕜 W] [NormedSpace 𝕜 W₂]
-variable [PseudoMetricSpace Q] [NormedAddTorsor W Q]
+variable [PseudoMetricSpace P] [NormedAddTorsor V P] [PseudoMetricSpace Q] [NormedAddTorsor W Q]
 
 variable (f : V →ᴬ[𝕜] W)
 
@@ -73,7 +72,7 @@ theorem norm_eq (h : f 0 = 0) : ‖f‖ = ‖f.contLinear‖ :=
     _ = ‖f.contLinear‖ := max_eq_right (norm_nonneg _)
 
 noncomputable instance : PseudoMetricSpace (V →ᴬ[𝕜] Q) :=
-  (decompEquiv 𝕜 V Q).pseudometricSpace
+  (decompHomeomorph 𝕜 V Q).isEmbedding.comapPseudoMetricSpace
 
 noncomputable instance : SeminormedAddCommGroup (V →ᴬ[𝕜] W) where
   dist_eq _ _ := dist_eq_norm_neg_add (E := W × (V →L[𝕜] W)) _ _
@@ -97,6 +96,14 @@ theorem norm_comp_le (g : W₂ →ᴬ[𝕜] V) : ‖f.comp g‖ ≤ ‖f‖ * �
         (g.comp_contLinear f).symm ▸ f.contLinear.opNorm_comp_le _
       _ ≤ ‖f‖ * ‖g‖ := by grw [f.norm_contLinear_le, g.norm_contLinear_le]
       _ ≤ ‖f‖ * ‖g‖ + ‖f 0‖ := by rw [le_add_iff_nonneg_right]; apply norm_nonneg
+
+instance : ContinuousEval (P →ᴬ[𝕜] Q) P Q where
+  continuous_eval := by
+    obtain ⟨p⟩ : Nonempty P := inferInstance
+    have : (fun q : (P →ᴬ[𝕜] Q) × P ↦ q.1 q.2) = fun q ↦ q.1.contLinear (q.2 -ᵥ p) +ᵥ q.1 p := by
+      ext; simp
+    rw [this]
+    fun_prop
 
 variable (𝕜 R V W) [Ring R] [Module R W] [ContinuousConstSMul R W] [SMulCommClass 𝕜 R W]
 
@@ -128,20 +135,6 @@ theorem decompLinearIsometryEquiv_symm_contLinear (p : W × (V →L[𝕜] W)) :
   rw [decompLinearIsometryEquiv, ← LinearIsometryEquiv.coe_symm_toLinearEquiv,
     decompLinearEquiv_symm_contLinear]
 
-@[deprecated decompLinearIsometryEquiv (since := "2026-03-03"),
-  inherit_doc decompLinearIsometryEquiv]
-abbrev toConstProdContinuousLinearMap := decompLinearIsometryEquiv 𝕜 𝕜 V W
-
-@[deprecated fst_decompLinearIsometryEquiv (since := "2026-03-03")]
-theorem toConstProdContinuousLinearMap_fst (f : V →ᴬ[𝕜] W) :
-    (toConstProdContinuousLinearMap 𝕜 V W f).fst = f 0 :=
-  rfl
-
-@[deprecated snd_decompLinearIsometryEquiv (since := "2026-03-03")]
-theorem toConstProdContinuousLinearMap_snd (f : V →ᴬ[𝕜] W) :
-    (toConstProdContinuousLinearMap 𝕜 V W f).snd = f.contLinear :=
-  rfl
-
 end Seminormed
 
 section Normed
@@ -151,7 +144,7 @@ variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 V] [NormedSpace 𝕜 W
 variable [MetricSpace Q] [NormedAddTorsor W Q]
 
 noncomputable instance : MetricSpace (V →ᴬ[𝕜] Q) :=
-  (decompEquiv 𝕜 V Q).metricSpace
+  (decompHomeomorph 𝕜 V Q).isEmbedding.comapMetricSpace
 
 noncomputable instance : NormedAddCommGroup (V →ᴬ[𝕜] W) where
   __ : SeminormedAddCommGroup (V →ᴬ[𝕜] W) := inferInstance
