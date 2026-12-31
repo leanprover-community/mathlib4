@@ -370,8 +370,8 @@ lemma nonsingular_zero : W.Nonsingular ![1, 1, 0] := ⟨equation_zero,
 
 lemma nonsingular_some (a b : R) : W.Nonsingular ![a, b, 1] ↔ W.toAffine.Nonsingular a b := by
   simp_rw [nonsingular_iff, equation_some, Affine.nonsingular_iff, Affine.equation_iff,
-    and_congr_right_iff, Module.isUnimodular_iff_span_eq_top, ← sup_eq_top_iff_isCoprime, sup_comm]
-  congr! 1
+    Module.isUnimodular_iff_span_eq_top, ← sup_eq_top_iff_isCoprime, sup_comm]
+  refine and_congr_right fun _ ↦ eq_iff_eq_cancel_right.mpr ?_
   simpa [span_insert, mem_span_singleton_sup, mem_span_singleton'] using ⟨-3 * b, -2 * a, by grind⟩
 
 lemma isUnit_Y_of_Z_eq_zero {P : Fin 3 → R} (hP : W.Nonsingular P) (hPz : P z = 0) :
