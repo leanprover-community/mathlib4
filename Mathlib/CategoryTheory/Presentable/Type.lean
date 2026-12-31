@@ -56,7 +56,7 @@ lemma isCardinalPresentable (hX : HasCardinalLT X κ) [Fact κ.IsRegular] :
             IsCardinalFiltered.toCoeq φ hX,
             fun x ↦ IsCardinalFiltered.toMax k hX x ≫ IsCardinalFiltered.coeqHom φ hX,
             fun x ↦ by simpa [φ] using IsCardinalFiltered.coeq_condition φ hX x⟩
-        refine ⟨l, b, by ext x; simp [← hl x, hk]⟩⟩⟩⟩
+        exact ⟨l, b, by ext x; simp [← hl x, hk]⟩⟩⟩⟩
 
 /-- Given `X : Type u` and `κ : Cardinal.{u} X`, this is the preordered type
 of subsets of `X` of cardinality `< κ`. -/
@@ -70,7 +70,7 @@ instance [Fact κ.IsRegular] :
     (fun ι A hι ↦ ⟨⟨⋃ (i : ι), (A i).val,
       hasCardinalLT_iUnion _
         (by rwa [hasCardinalLT_iff_cardinal_mk_lt]) (fun i ↦ (A i).prop)⟩,
-      le_iSup (fun i ↦ (A i).1)⟩)
+      le_iSup (fun i ↦ (A i).val)⟩)
 
 instance [Fact κ.IsRegular] :
     IsFiltered (HasCardinalLT.Set X κ) :=
@@ -83,7 +83,7 @@ lemma isFiltered_of_aleph0_le (hκ : Cardinal.aleph0 ≤ κ) :
     have : IsDirectedOrder (HasCardinalLT.Set X κ) :=
       ⟨fun A B ↦ ⟨⟨A.val ∪ B.val, hasCardinalLT_union hκ A.prop B.prop⟩,
         Set.subset_union_left, Set.subset_union_right⟩⟩
-    exact isFilteredOrEmpty_of_directed_le _
+    infer_instance
 
 /-- The functor `HasCardinalLT.Set X κ ⥤ Type u` which sends a subset of `X`
 of cardinality `κ` to the corresponding subtype. -/

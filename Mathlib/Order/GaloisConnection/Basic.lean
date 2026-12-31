@@ -8,16 +8,13 @@ module
 public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.Order.WithBot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois connections, insertions and coinsertions
 
 This file contains basic results on Galois connections, insertions and coinsertions in various
 order structures, and provides constructions that lift order structures from one type to another.
 
-## Implementation details
+## Implementation notes
 
 Galois insertions can be used to lift order structures from one type to another.
 For example, if `α` is a complete lattice, and `l : α → β` and `u : β → α` form a Galois insertion,
@@ -42,12 +39,11 @@ intersection.
 
 @[expose] public section
 
-
 open Function OrderDual Set
 
 universe u v w x
 
-variable {α β γ δ : Type*} {ι : Sort*} {κ : ι → Sort*} {a₁ a₂ : α} {b₁ b₂ : β}
+variable {α β γ δ : Type*} {ι : Sort*} {κ : ι → Sort*} {a₁ a₂ : α}
 
 namespace GaloisConnection
 
@@ -142,7 +138,7 @@ section image2
 section LUB_GLB
 
 variable [Preorder α] [Preorder β] [Preorder γ] {s : Set α}
-  {t : Set β} {l u : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
+  {t : Set β} {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
   {a₀ : α} {b₀ : β}
 
 @[to_dual]
@@ -180,7 +176,7 @@ end LUB_GLB
 section CompleteLattice
 
 variable [CompleteLattice α] [CompleteLattice β] [CompleteLattice γ] {s : Set α}
-  {t : Set β} {l u : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
+  {t : Set β} {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → β}
 
 @[to_dual]
 theorem sSup_image2_eq_sSup_sSup (h₁ : ∀ b, GaloisConnection (swap l b) (u₁ b))
@@ -360,13 +356,8 @@ abbrev liftSemilatticeInf [SemilatticeInf α] (gi : GaloisInsertion l u) : Semil
 
 -- See note [reducible non-instances]
 /-- Lift the suprema and infima along a Galois insertion -/
+@[to_dual /-- Lift the suprema and infima along a Galois coinsertion -/]
 abbrev liftLattice [Lattice α] (gi : GaloisInsertion l u) : Lattice β :=
-  { gi.liftSemilatticeSup, gi.liftSemilatticeInf with }
-
--- See note [reducible non-instances]
-/-- Lift the suprema and infima along a Galois coinsertion -/
-@[to_dual existing]
-abbrev _root_.GaloisCoinsertion.liftLattice [Lattice α] (gi : GaloisCoinsertion u l) : Lattice β :=
   { gi.liftSemilatticeSup, gi.liftSemilatticeInf with }
 
 -- See note [reducible non-instances]

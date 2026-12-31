@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Ring.Parity
 /-!
 # Basic parity lemmas for the ring `ℤ`
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section
@@ -20,7 +20,7 @@ assert_not_exists DenselyOrdered Set.Subsingleton
 
 namespace Int
 
-/-! #### Parity -/
+/-! ## Parity -/
 
 variable {m n : ℤ}
 
@@ -45,8 +45,9 @@ lemma even_xor_odd (n : ℤ) : Xor (Even n) (Odd n) := by
   grind
 
 lemma even_xor_odd' (n : ℤ) : ∃ k, Xor (n = 2 * k) (n = 2 * k + 1) := by
-  rcases even_or_odd n with (⟨k, rfl⟩ | ⟨k, rfl⟩) <;>
-  · use k
+  rcases even_or_odd n with (⟨k, rfl⟩ | ⟨k, rfl⟩)
+  all_goals
+    use k
     grind
 
 instance : DecidablePred (Odd : ℤ → Prop) := fun _ => decidable_of_iff _ not_even_iff_odd

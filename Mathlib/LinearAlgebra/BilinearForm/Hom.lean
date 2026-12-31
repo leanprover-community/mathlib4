@@ -26,13 +26,14 @@ Given any term `B` of type `BilinForm`, due to a coercion, can use
 the notation `B x y` to refer to the function field, i.e. `B x y = B.bilin x y`.
 
 In this file we use the following type variables:
-- `M`, `M'`, ... are modules over the commutative semiring `R`,
-- `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
-- `V`, ... is a vector space over the field `K`.
+
+* `M`, `M'`, ... are modules over the commutative semiring `R`,
+* `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
+* `V`, ... is a vector space over the field `K`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bilinear_form>
+* {url}`https://en.wikipedia.org/wiki/Bilinear_form`
 
 ## Tags
 
@@ -48,9 +49,7 @@ open Module
 universe u v w
 
 variable {R : Type*} {M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
-variable {R₁ : Type*} {M₁ : Type*} [CommRing R₁] [AddCommGroup M₁] [Module R₁ M₁]
-variable {V : Type*} {K : Type*} [Field K] [AddCommGroup V] [Module K V]
-variable {B : BilinForm R M} {B₁ : BilinForm R₁ M₁}
+variable {B : BilinForm R M}
 
 namespace LinearMap
 
@@ -67,16 +66,11 @@ theorem sum_left {α} (t : Finset α) (g : α → M) (w : M) :
     B (∑ i ∈ t, g i) w = ∑ i ∈ t, B (g i) w :=
   B.map_sum₂ t g w
 
-variable (w : M)
-
 theorem sum_right {α} (t : Finset α) (w : M) (g : α → M) :
     B w (∑ i ∈ t, g i) = ∑ i ∈ t, B w (g i) := map_sum _ _ _
 
-theorem sum_apply {α} (t : Finset α) (B : α → BilinForm R M) (v w : M) :
-    (∑ i ∈ t, B i) v w = ∑ i ∈ t, B i v w := by
-  simp only [coe_sum, Finset.sum_apply]
-
-variable {B}
+protected theorem sum_apply {α} (t : Finset α) (B : α → BilinForm R M) (v w : M) :
+    (∑ i ∈ t, B i) v w = ∑ i ∈ t, B i v w := by simp
 
 /-- The linear map obtained from a `BilinForm` by fixing the right co-ordinate and evaluating in
 the left. -/

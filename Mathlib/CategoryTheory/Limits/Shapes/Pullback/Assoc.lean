@@ -17,8 +17,6 @@ This file shows that pullbacks (and pushouts) are associative up to natural isom
 
 noncomputable section
 
-open CategoryTheory
-
 universe w v₁ v₂ v u u₂
 
 namespace CategoryTheory.Limits

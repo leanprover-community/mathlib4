@@ -24,7 +24,7 @@ noncomputable section
 
 namespace CategoryTheory.Pretriangulated
 
-open Limits Category Preadditive Pretriangulated
+open Limits
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, Functor.Additive (shiftFunctor C n)] [Pretriangulated C]

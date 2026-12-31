@@ -9,7 +9,6 @@ public meta import Mathlib.NumberTheory.Divisors
 public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Util.Qq
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.Common
 import Mathlib.Tactic.Finiteness.Attr
@@ -19,13 +18,14 @@ import Mathlib.Util.CompileInductive
 /-! # Divisor Simprocs
 
 This file implements (d)simprocs to compute various objects related to divisors:
-- `Nat.divisors_ofNat`: computes `Nat.divisors n` for explicit values of `n`
-- `Nat.properDivisors_ofNat`: computes `Nat.properDivisors n` for explicit values of `n`
+
+* `Nat.divisors_ofNat`: computes `Nat.divisors n` for explicit values of `n`
+* `Nat.properDivisors_ofNat`: computes `Nat.properDivisors n` for explicit values of `n`
 -/
 
 public meta section
 
-open Lean Meta Simp Qq
+open Lean Qq
 
 /-- The dsimproc `Nat.divisors_ofNat` computes the finset `Nat.divisors n` when `n` is a
 numeral. For instance, this simplifies `Nat.divisors 6` to `{1, 2, 3, 6}`. -/

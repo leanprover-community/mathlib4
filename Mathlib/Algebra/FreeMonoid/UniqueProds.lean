@@ -7,10 +7,8 @@ module
 
 public import Mathlib.Algebra.FreeMonoid.Basic
 public import Mathlib.Algebra.Group.UniqueProds.Basic
-public import Mathlib.Algebra.Order.Group.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.Order.Group.Nat
 
 /-!
 # Free monoids have unique products
@@ -19,8 +17,6 @@ set_option doc.verso.suggestions false
 public section
 
 assert_not_exists Cardinal Subsemiring Algebra Submodule StarModule
-
-open Finset
 
 /-- Any `FreeMonoid` has the `TwoUniqueProds` property. -/
 instance FreeMonoid.instTwoUniqueProds {κ : Type*} : TwoUniqueProds (FreeMonoid κ) :=

@@ -68,10 +68,12 @@ abbrev mkHom {X Y : InducedBicategory C F} (f : F X ⟶ F Y) : X ⟶ Y :=
 lemma hom_ext {X Y : InducedBicategory C F} {f g : X ⟶ Y} (h : f.hom = g.hom) : f = g :=
   Hom.ext h
 
-/-- `InducedBicategory.Hom₂ f g` is a type-alias for 2-morphisms between `f g : X ⟶ Y`, where
+/--
+`InducedBicategory.Hom₂ f g` is a type-alias for 2-morphisms between `f g : X ⟶ Y`, where
 `f` and `g` are 1-morphisms for the induced bicategory structure on `B`.
 
-This is given a `Category` instance below, induced from the corresponding one in `C`. -/
+This is given a `Category` instance below, induced from the corresponding one in `C`.
+-/
 @[ext]
 structure Hom₂ {X Y : InducedBicategory C F} (f g : X ⟶ Y) where
   /-- The 2-morphism in `C` underlying the 2-morphism in `InducedBicategory C F`. -/
@@ -129,12 +131,12 @@ section
 @[simp]
 lemma eqToHom_hom {X Y : InducedBicategory C F} {f g : X ⟶ Y} (h : f = g) :
     (eqToHom h).hom = eqToHom (h ▸ rfl) := by
-  subst h; simp only [eqToHom_refl, Hom.category_id_hom]
+  subst h; simp
 
 @[simp]
 lemma mkHom_eqToHom {X Y : InducedBicategory C F} {f g : F X ⟶ F Y} (h : f = g) :
     mkHom₂ (eqToHom h) = eqToHom (h ▸ rfl) := by
-  ext; subst h; simp only [eqToHom_refl, Hom.category_id_hom]
+  ext; subst h; simp
 
 variable [Strict C]
 

@@ -80,7 +80,7 @@ def MVarId.rintroWithPats (g : MVarId) (patterns : List (TSyntax `rintroPat))
     return ([g], patterns)
   let (pats, remaining) := patterns.splitAt n
   let pats := pats.toArray
-  let pats := (n - pats.size).repeat (·.push (Unhygienic.run `(rintroPat| _))) pats
+  let pats := (n - pats.size).iterate (·.push (Unhygienic.run `(rintroPat| _))) pats
   return (← RCases.rintro pats none g |>.run', remaining)
 
 end Lean
@@ -138,13 +138,15 @@ def getFVarIdAt (goal : MVarId) (id : Syntax) : TacticM FVarId := withRef id do
   | Expr.fvar fvarId => return fvarId
   | _                => throwError "unexpected term '{e}'; expected single reference to variable"
 
-/-- Get the array of `FVarId`s in the local context of the given `goal`.
+/--
+Get the array of `FVarId`s in the local context of the given `goal`.
 
 If `ids` is specified, elaborate them in the local context of the given goal to obtain the array of
 `FVarId`s.
 
 If `includeImplementationDetails` is `false` (the default), we filter out implementation details
-(`implDecl`s and `auxDecl`s) from the resulting list of `FVarId`s. -/
+(`implDecl`s and `auxDecl`s) from the resulting list of `FVarId`s.
+-/
 def getFVarIdsAt (goal : MVarId) (ids : Option (Array Syntax) := none)
     (includeImplementationDetails : Bool := false) : TacticM (Array FVarId) :=
   goal.withContext do

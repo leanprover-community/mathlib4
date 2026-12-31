@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Span.Defs
 /-!
 # Dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to R`.
 
 ## Main definitions
 
@@ -45,8 +45,6 @@ The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to 
 -/
 
 @[expose] public section
-
-open Module Submodule
 
 noncomputable section
 
@@ -186,7 +184,7 @@ end DualMap
 
 namespace Module
 
-open Module Module.Dual Submodule LinearMap Module
+open Module.Dual LinearMap
 
 section IsReflexive
 
@@ -195,10 +193,12 @@ open Function
 variable (R M N : Type*)
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
 
-/-- A reflexive module is one for which the natural map to its double dual is a bijection.
+/--
+A reflexive module is one for which the natural map to its double dual is a bijection.
 
 Any finitely-generated projective module (and thus any finite-dimensional vector space)
-is reflexive. See `Module.instIsReflexiveOfFiniteOfProjective`. -/
+is reflexive. See `Module.instIsReflexiveOfFiniteOfProjective`.
+-/
 class IsReflexive : Prop where
   /-- A reflexive module is one for which the natural map to its double dual is a bijection. -/
   bijective_dual_eval' : Bijective (Dual.eval R M)
@@ -287,7 +287,7 @@ lemma equiv (e : M ≃ₗ[R] N) : IsReflexive R N where
       ext m f
       congrm f $((e.apply_symm_apply m).symm)
     simp only [this,
-      coe_comp, LinearEquiv.coe_coe, EquivLike.comp_bijective]
+      coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective]
     exact Bijective.comp (bijective_dual_eval R M) (LinearEquiv.bijective _)
 
 instance _root_.MulOpposite.instModuleIsReflexive : IsReflexive R (MulOpposite M) :=
@@ -330,10 +330,10 @@ def dualAnnihilator {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M
 @[simp]
 theorem mem_dualAnnihilator (φ : Module.Dual R M) : φ ∈ W.dualAnnihilator ↔ ∀ w ∈ W, φ w = 0 := by
   simp_rw [dualAnnihilator, LinearMap.mem_ker, LinearMap.ext_iff, dualRestrict_apply,
-    Subtype.forall, LinearMap.zero_apply]
+    Subtype.forall, zero_apply]
 
-/-- That $\operatorname{ker}(\iota^* : V^* \to W^*) = \operatorname{ann}(W)$.
-This is the definition of the dual annihilator of the submodule $W$. -/
+/-- That $`\operatorname{ker}(\iota^* : V^* \to W^*) = \operatorname{ann}(W)`.
+This is the definition of the dual annihilator of the submodule `W`. -/
 theorem dualRestrict_ker_eq_dualAnnihilator (W : Submodule R M) :
     LinearMap.ker W.dualRestrict = W.dualAnnihilator :=
   rfl
@@ -368,7 +368,7 @@ theorem dualAnnihilator_gc :
   intro a b
   induction b using OrderDual.rec
   simp only [Function.comp_apply, OrderDual.toDual_le_toDual, OrderDual.ofDual_toDual,
-    IsConcreteLE.le_iff, mem_dualAnnihilator, mem_dualCoannihilator]
+    le_iff_mem_imp_mem, mem_dualAnnihilator, mem_dualCoannihilator]
   grind
 
 theorem le_dualAnnihilator_iff_le_dualCoannihilator {U : Submodule R (Module.Dual R M)}
@@ -381,7 +381,7 @@ theorem dualAnnihilator_bot : (⊥ : Submodule R M).dualAnnihilator = ⊤ :=
 
 @[simp]
 theorem dualAnnihilator_top : (⊤ : Submodule R M).dualAnnihilator = ⊥ := by
-  simp [eq_bot_iff, IsConcreteLE.le_iff, LinearMap.ext_iff]
+  simp [eq_bot_iff, le_iff_mem_imp_mem, LinearMap.ext_iff]
 
 @[simp]
 theorem dualCoannihilator_bot : (⊥ : Submodule R (Module.Dual R M)).dualCoannihilator = ⊤ :=
@@ -470,12 +470,12 @@ variable (f : M₁ →ₗ[R] M₂)
 theorem ker_dualMap_eq_dualAnnihilator_range :
     LinearMap.ker f.dualMap = (range f).dualAnnihilator := by
   ext
-  simp_rw [mem_ker, LinearMap.ext_iff, Submodule.mem_dualAnnihilator,
-    ← SetLike.mem_coe, coe_range, Set.forall_mem_range, dualMap_apply, LinearMap.zero_apply]
+  simp_rw [mem_ker, LinearMap.ext_iff, Submodule.mem_dualAnnihilator, ← SetLike.mem_coe, coe_range,
+    Set.forall_mem_range, dualMap_apply, zero_apply]
 
 theorem range_dualMap_le_dualAnnihilator_ker :
     LinearMap.range f.dualMap ≤ (ker f).dualAnnihilator := by
-  rintro _ ⟨ψ, rfl⟩
+  rintro - ⟨ψ, rfl⟩
   simp +contextual
 
 end LinearMap
@@ -486,8 +486,6 @@ variable {R M M' : Type*}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
 
 namespace LinearMap
-
-open Submodule
 
 theorem ker_dualMap_eq_dualCoannihilator_range (f : M →ₗ[R] M') :
     LinearMap.ker f.dualMap = (range (Dual.eval R M' ∘ₗ f)).dualCoannihilator := by

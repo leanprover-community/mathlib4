@@ -20,7 +20,7 @@ satisfies the descending chain condition. The corresponding property of
 objects `isArtinianObject : ObjectProperty C` is always
 closed under subobjects.
 
-## Future work
+## TODO
 
 * when `C` is an abelian category, relate `IsArtinianObject` in `C`
   with `IsNoetherianObject` in `Cᵒᵖ`.
@@ -32,7 +32,8 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C]
 

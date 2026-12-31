@@ -19,9 +19,9 @@ of a geometrically connected scheme over a field.
 
 ## Main results
 
-- `AlgebraicGeometry.GeometricallyConnected`: A morphism `f : X ⟶ Y` is geometrically connected if
+* `AlgebraicGeometry.GeometricallyConnected`: A morphism `f : X ⟶ Y` is geometrically connected if
   for all `Spec K ⟶ Y` with `K` a field, `X ×[Y] Spec K` is connected.
-- `GeometricallyConnected.iff_geometricallyConnected_fiber`: A scheme is geometrically connected
+* `GeometricallyConnected.iff_geometricallyConnected_fiber`: A scheme is geometrically connected
   over `S` iff the fibers of all `s : S` are geometrically connected.
 -/
 
@@ -31,6 +31,8 @@ open CategoryTheory MorphismProperty Limits
 
 namespace AlgebraicGeometry
 
+universe u
+
 variable {X Y Z S : Scheme} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- We say that a morphism `f : X ⟶ Y` is geometrically connected if for all `Spec K ⟶ Y` with `K`
@@ -39,28 +41,32 @@ a field, `X ×[Y] Spec K` is connected. -/
 class GeometricallyConnected (f : X ⟶ Y) : Prop where
   geometrically_connectedSpace : geometrically (ConnectedSpace ·) f
 
+/-- The morphism property `GeometricallyConnected`. -/
+abbrev geometricallyConnected : MorphismProperty Scheme.{u} := @GeometricallyConnected
+
+@[simp]
+lemma geometricallyConnected_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    geometricallyConnected f ↔ GeometricallyConnected f := Iff.rfl
+
 lemma GeometricallyConnected.eq_geometrically :
-    @GeometricallyConnected = geometrically (ConnectedSpace ·) := by
+    geometricallyConnected = geometrically (ConnectedSpace ·) := by
   ext; exact geometricallyConnected_iff _
 
-instance : IsStableUnderBaseChange @GeometricallyConnected :=
+instance : IsStableUnderBaseChange geometricallyConnected :=
   GeometricallyConnected.eq_geometrically ▸ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyConnected g] : GeometricallyConnected (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g inferInstance
+  geometricallyConnected.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyConnected f] : GeometricallyConnected (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  geometricallyConnected.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyConnected f] : GeometricallyConnected (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (s : S) [GeometricallyConnected f] :
     GeometricallyConnected (f.fiberToSpecResidueField s) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  geometricallyConnected.pullback_snd _ _ inferInstance
 
 instance (s : S) [GeometricallyConnected f] : ConnectedSpace (f.fiber s) :=
   GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _)

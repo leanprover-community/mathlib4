@@ -22,13 +22,11 @@ universe u v w
 
 noncomputable section
 
-open CategoryTheory
-
 variable {C : Type*} [Category* C]
 
 namespace CategoryTheory.Limits
 
-variable {W X Y Z : C}
+variable {X Y Z : C}
 
 /-- Two morphisms `f : X ⟶ Z` and `g : Y ⟶ Z` have a weak pullback if the diagram
 `cospan f g` has a weak limit. -/
@@ -107,7 +105,8 @@ theorem weakPullback.condition {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasWeakP
     weakPullback.fst f g ≫ f = weakPullback.snd f g ≫ g :=
   PullbackCone.condition _
 
-/-- Given such a diagram, then there is a natural morphism from the weak pullback of
+/--
+Given such a diagram, then there is a natural morphism from the weak pullback of
 `W ⟶ S` and `X ⟶ S` to the weak pullback of `Y ⟶ T` and `Z ⟶ T`.
 
 ```
@@ -123,7 +122,7 @@ abbrev weakPullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [Has
     (eq₁ : f₁ ≫ i₃ = i₁ ≫ g₁) (eq₂ : f₂ ≫ i₃ = i₂ ≫ g₂) :
     weakPullback f₁ f₂ ⟶ weakPullback g₁ g₂ :=
   weakPullback.lift (weakPullback.fst f₁ f₂ ≫ i₁) (weakPullback.snd f₁ f₂ ≫ i₂)
-    (by simp only [Category.assoc, ← eq₁, ← eq₂, weakPullback.condition_assoc])
+    (by simp [← eq₁, ← eq₂, weakPullback.condition_assoc])
 
 /-- A morphism from the weak pullback of `W ⟶ S` and `X ⟶ S` to the weak pullback of
 `Y ⟶ T` and `Z ⟶ T` given `S ⟶ T`. -/
@@ -155,8 +154,8 @@ def isWeakLimitAux' (t : PullbackCone f g)
     (create :
       ∀ s : PullbackCone f g, { l // l ≫ t.fst = s.fst ∧ l ≫ t.snd = s.snd}) :
     Limits.IsWeakLimit t :=
-  PullbackCone.isWeakLimitAux t (fun s => (create s).1)
-    (fun s => (create s).2.1) (fun s => (create s).2.2)
+  PullbackCone.isWeakLimitAux t (fun s => (create s).val)
+    (fun s => (create s).property.1) (fun s => (create s).property.2)
 
 /-- This is a more convenient formulation to show that a `PullbackCone` constructed using
 `PullbackCone.mk` is a weak limit cone.

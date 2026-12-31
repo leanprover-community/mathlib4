@@ -17,7 +17,6 @@ that `F.op.lan` is a pointwise left Kan extension of
 `F ⋙ shrinkYoneda : C ⥤ Dᵒᵖ ⥤ Type w` along the Yoneda embedding of `C`.
 -/
 
-
 @[expose] public section
 
 universe w v₁ v₂ u₁ u₂
@@ -28,7 +27,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 namespace Presheaf
 
-open Limits Opposite
+open Opposite
 
 section shrinkYoneda
 

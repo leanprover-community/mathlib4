@@ -21,7 +21,7 @@ public section
 
 assert_not_exists Monoid DenselyOrdered
 
-variable {G H M N R S : Type*}
+variable {G M N R S : Type*}
 
 namespace Prod
 
@@ -167,6 +167,5 @@ theorem snd_star (x : R × S) : (star x).2 = star x.2 := rfl
 theorem star_def (x : R × S) : star x = (star x.1, star x.2) := rfl
 
 end Star
-
 
 end Prod
