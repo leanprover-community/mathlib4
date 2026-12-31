@@ -87,7 +87,7 @@ coxeter system, coxeter group
 
 open Function Set List
 
-/-! ### Coxeter groups -/
+/-! ### The Coxeter group of a Coxeter matrix -/
 
 namespace CoxeterMatrix
 
@@ -217,6 +217,8 @@ protected def reindex (e : B ≃ B') : CoxeterSystem (M.reindex e) W :=
 @[simps]
 protected def map (e : W ≃* H) : CoxeterSystem M H := ⟨e.symm.trans cs.mulEquiv⟩
 
+/-! #### Simple reflections -/
+
 /-- The simple reflection of `W` at the index `i`. -/
 def simple (i : B) : W := cs.mulEquiv.symm (M.simple i)
 
@@ -283,7 +285,7 @@ theorem submonoidClosure_range_simple : Submonoid.closure (range cs.simple) = �
 @[deprecated (since := "2026-11-08")]
 alias submonoid_closure_range_simple := submonoidClosure_range_simple
 
-/-! ### Induction principles for Coxeter systems -/
+/-! #### Induction principles for Coxeter systems -/
 
 /-- If `p : W → Prop` holds for all simple reflections, it holds for the identity, and it is
 preserved under multiplication, then it holds for all elements of `W`. -/
