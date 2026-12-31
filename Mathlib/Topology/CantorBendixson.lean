@@ -102,7 +102,7 @@ alias CantorBendixson.iteratedDerivedSet_succ :=
 theorem iteratedDerivedSet_limit (s : Set X) (ha : IsSuccLimit a) : sᵈ[a] = ⋂ b < a, sᵈ[b] := by
   simpa [iteratedDerivedSet] using gfpApprox_of_isSuccLimit relDerivedSet ha
 
-theorem iteratedDerivSet_of_ne_zero (s : Set X) (ha : a ≠ 0) :
+theorem iteratedDerivedSet_of_ne_zero (s : Set X) (ha : a ≠ 0) :
     sᵈ[a] = ⋂ b < a, relDerivedSet sᵈ[b] := by
   rw [iteratedDerivedSet_def, inter_eq_right]
   apply (iInter₂_subset 0 ha.pos).trans
