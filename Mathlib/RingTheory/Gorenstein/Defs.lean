@@ -67,7 +67,7 @@ lemma isGorensteinRing_iff [IsNoetherianRing R] : IsGorensteinRing R ↔
     ∀ (p : Ideal R) [p.IsPrime], IsGorensteinLocalRing (Localization.AtPrime p) :=
   ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
 
-lemma isGorensteinRing_iff' [IsNoetherianRing R] : IsGorensteinRing R ↔
+lemma isGorensteinRing_iff_forall_primeSpectrum [IsNoetherianRing R] : IsGorensteinRing R ↔
     ∀ p : PrimeSpectrum R, IsGorensteinLocalRing (Localization.AtPrime p.asIdeal) :=
   ⟨fun ⟨h⟩ ↦ fun p ↦ h p.asIdeal, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
 
