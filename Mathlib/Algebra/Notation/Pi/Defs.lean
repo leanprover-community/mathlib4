@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Push.Attr
 
 import Mathlib.Logic.Function.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Notation for algebraic operators on pi types
 

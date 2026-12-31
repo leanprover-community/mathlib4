@@ -9,9 +9,6 @@ public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Logic.Equiv.List
 public import Mathlib.Order.Preorder.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Countable sets
 
@@ -32,7 +29,7 @@ assert_not_exists Monoid Multiset.sort
 
 noncomputable section
 
-open Function Set Encodable
+open Function Encodable
 
 universe u v w x
 
@@ -97,7 +94,7 @@ lemma range_enumerateCountable_subset {s : Set α} (h : s.Countable) (default : 
   refine range_subset_iff.mpr (fun n ↦ ?_)
   rw [enumerateCountable]
   match @decode s (Countable.toEncodable h) n with
-  | none => exact mem_insert _ _
+  | none => exact mem_insert_self _ _
   | some val => simp
 
 lemma range_enumerateCountable_of_mem {s : Set α} (h : s.Countable) {default : α}

@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Localization.Defs
 
 import Mathlib.Algebra.Field.Equiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Artinian rings
 
@@ -38,7 +35,7 @@ so that we can apply basic API on Artinian modules to division rings without a h
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
@@ -47,8 +44,6 @@ Artinian, artinian, Artinian ring, artinian ring
 -/
 
 public section
-
-open Set Submodule IsArtinian
 
 namespace IsArtinianRing
 

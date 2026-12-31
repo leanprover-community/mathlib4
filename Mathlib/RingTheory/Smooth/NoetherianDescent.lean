@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
 import Mathlib.RingTheory.Extension.Presentation.Core
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Smooth algebras have Noetherian models
 
@@ -24,7 +21,8 @@ The analogous result for etale algebras is also provided.
 
 universe u
 
-open TensorProduct MvPolynomial
+open MvPolynomial
+open scoped TensorProduct
 
 namespace Algebra.Smooth
 
@@ -102,7 +100,7 @@ lemma fg_subalgebra [Finite D.vars] [Finite D.rels] : (D.subalgebra R).FG := by
 set_option backward.isDefEq.respectTransparency false in
 instance hasCoeffs : D.P.HasCoeffs (D.subalgebra R) where
   coeffs_subset_range := by
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
     without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
     problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -119,7 +117,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma coeffs_h_subset (i) : ↑(D.h i).coeffs ⊆ Set.range ⇑(algebraMap (D.subalgebra R) A) := by
   have : ((D.h i).coeffs : Set _) ⊆ ⋃ i, ((D.h i).coeffs : Set A) :=
     Set.subset_iUnion_of_subset i subset_rfl
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
   problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -134,7 +132,7 @@ lemma coeffs_p_subset (i) :
   intro p hp
   have : (p.coeffs : Set A) ⊆ ⋃ i, ⋃ x ∈ (D.p i).coeffs, ↑x.coeffs :=
     Set.subset_iUnion_of_subset i (Set.subset_iUnion₂_of_subset p hp subset_rfl)
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
   problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -150,7 +148,7 @@ lemma coeffs_q_subset (i) :
   intro q hq
   have : (q.coeffs : Set A) ⊆ ⋃ i, ⋃ x ∈ (D.q i).coeffs, ↑(coeffs x) :=
     Set.subset_iUnion_of_subset i (Set.subset_iUnion₂_of_subset q hq subset_rfl)
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `rw`. It is not yet clear whether this is due to defeq abuse in Mathlib or a
   problem in the new canonicalizer; a minimization would help. The original proof was:
@@ -159,7 +157,6 @@ lemma coeffs_q_subset (i) :
   rw [MvPolynomial.mem_range_map_iff_coeffs_subset, Subalgebra.setRange_algebraMap]
   grind [subalgebra, Algebra.subset_adjoin]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma exists_kerSquareLift_comp_eq_id :
     ∃ (σ₀ : D.P.ModelOfHasCoeffs (D.subalgebra R) →ₐ[D.subalgebra R]
         MvPolynomial D.vars (D.subalgebra R) ⧸ (RingHom.ker (AlgHom.toRingHom f₀) ^ 2)),
@@ -168,11 +165,11 @@ lemma exists_kerSquareLift_comp_eq_id :
   choose p hp using fun i ↦ (D.h i).mem_range_map_iff_coeffs_subset.mpr (D.coeffs_h_subset R i)
   refine ⟨?_, ?_⟩
   · refine Ideal.Quotient.liftₐ _ ((Ideal.Quotient.mkₐ _ _).comp <| aeval p) ?_
-    rw [← RingHom.coe_coe]
+    rw [← AlgHom.coe_toRingHom]
     simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le, Set.range_subset_iff]
     intro i
     simp only [← AlgHom.comap_ker, Ideal.coe_comap, Set.mem_preimage, SetLike.mem_coe]
-    rw [Ideal.Quotient.mkₐ_ker, AlgHom.toRingHom_eq_coe, Ideal.Quotient.mkₐ_ker]
+    rw [Ideal.Quotient.mkₐ_ker, Ideal.Quotient.mkₐ_ker]
     have hinj : Function.Injective
         (MvPolynomial.map (σ := D.vars) (algebraMap (D.subalgebra R) A)) :=
       map_injective _ (FaithfulSMul.algebraMap_injective (D.subalgebra R) A)
@@ -182,7 +179,7 @@ lemma exists_kerSquareLift_comp_eq_id :
     · rw [hq]
       exact D.hphom i
     · simp_rw [map_eval, Function.comp_def, Presentation.map_relationOfHasCoeffs,
-        hq, D.hp, RingHom.coe_coe, MvPolynomial.map_aeval, hp]
+        hq, D.hp, AlgHom.coe_toRingHom, MvPolynomial.map_aeval, hp]
       simp [MvPolynomial.eval₂_map_comp_C, Presentation.map_relationOfHasCoeffs, aeval_def]
   · have hf₀ : Function.Surjective f₀ := Ideal.Quotient.mk_surjective
     rw [← AlgHom.cancel_right hf₀]
@@ -220,16 +217,16 @@ public theorem exists_subalgebra_fg [Smooth A B] :
       A₀.FG ∧ Smooth A₀ B₀ ∧ Nonempty (B ≃ₐ[A] A ⊗[A₀] B₀) := by
   let P := Presentation.ofFinitePresentation A B
   let f : P.Ring →ₐ[A] B := IsScalarTower.toAlgHom _ _ _
-  have hkerf : RingHom.ker (f : P.Ring →+* B) = Ideal.span (.range P.relation) :=
+  have hkerf : f.ker = Ideal.span (.range P.relation) :=
     P.span_range_relation_eq_ker.symm
-  obtain ⟨(σ : B →ₐ[A] MvPolynomial _ A ⧸ RingHom.ker (f : P.Ring →+* B) ^ 2), hsig⟩ :=
+  obtain ⟨(σ : B →ₐ[A] MvPolynomial _ A ⧸ f.ker ^ 2), hsig⟩ :=
     (FormallySmooth.iff_split_surjection f P.algebraMap_surjective).mp inferInstance
   have (i : _) := Ideal.Quotient.mk_surjective (σ <| P.val i)
   choose h hh using this
   have hdiag : (Ideal.Quotient.mkₐ _ _).comp (aeval h) = σ.comp (aeval P.val) :=
-    algHom_ext (by simp [hh, -AlgHom.toRingHom_eq_coe])
+    algHom_ext (by simp [hh])
   have (j : _) :
-      Ideal.Quotient.mk (RingHom.ker (f : P.Ring →+* B) ^ 2) (aeval h (P.relation j)) = 0 := by
+      Ideal.Quotient.mk (f.ker ^ 2) (aeval h (P.relation j)) = 0 := by
     suffices ho : σ (aeval P.val (P.relation j)) = 0 by
       convert ho
       congrm $hdiag _

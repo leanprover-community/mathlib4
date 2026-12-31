@@ -21,7 +21,7 @@ there are finitely many such states.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Syntactic_monoid#Myhill%E2%80%93Nerode_theorem>
+* {url}`https://en.wikipedia.org/wiki/Syntactic_monoid#Myhill%E2%80%93Nerode_theorem`
 -/
 
 @[expose] public section
@@ -100,7 +100,7 @@ theorem IsRegular.of_finite_range_leftQuotient (h : Set.Finite (Set.range L.left
   Language.isRegular_iff.mpr ⟨_, h.fintype, L.toDFA, by simp⟩
 
 /--
-**Myhill–Nerode theorem**. A language is regular if and only if the set of left quotients is finite.
+*Myhill–Nerode theorem*. A language is regular if and only if the set of left quotients is finite.
 -/
 theorem isRegular_iff_finite_range_leftQuotient :
     L.IsRegular ↔ (Set.range L.leftQuotient).Finite :=

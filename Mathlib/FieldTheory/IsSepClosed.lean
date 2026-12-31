@@ -7,9 +7,6 @@ module
 
 public import Mathlib.FieldTheory.Galois.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separably Closed Field
 
@@ -175,7 +172,7 @@ theorem exists_aeval_eq_zero {k : Type*} [CommSemiring k] [IsSepClosed K] [Algeb
     ∃ x : K, p.aeval x = 0 :=
   exists_eval₂_eq_zero_of_injective _ (FaithfulSMul.algebraMap_injective ..) p hp hsep
 
-variable (k) {K}
+variable (k)
 
 theorem of_exists_root (H : ∀ p : k[X], p.Monic → Irreducible p → Separable p → ∃ x, p.eval x = 0) :
     IsSepClosed k := by
@@ -196,8 +193,6 @@ theorem of_exists_root (H : ∀ p : k[X], p.Monic → Irreducible p → Separabl
 theorem degree_eq_one_of_irreducible [IsSepClosed k] {p : k[X]}
     (hp : Irreducible p) (hsep : p.Separable) : p.degree = 1 :=
   (IsSepClosed.splits_of_separable p hsep).degree_eq_one_of_irreducible hp
-
-variable (K)
 
 theorem algebraMap_surjective
     [IsSepClosed k] [Algebra k K] [Algebra.IsSeparable k K] :

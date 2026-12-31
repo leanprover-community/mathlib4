@@ -13,9 +13,9 @@ public import Mathlib.Basic.NNReal.Basic
 Find all functions `f`, defined on the non-negative real numbers and taking nonnegative real values,
 such that:
 
-- $f(xf(y))f(y) = f(x + y)$ for all $x, y \ge 0$,
-- $f(2) = 0$,
-- $f(x) \ne 0$ for $0 \le x < 2$.
+* `f(xf(y))f(y) = f(x + y)` for all $`x, y \ge 0`,
+* `f(2) = 0`,
+* $`f(x) \ne 0` for $`0 \le x < 2`.
 
 We formalize the assumptions on `f` in `Imo1986Q5.IsGood` predicate,
 then prove `Imo1986Q5.IsGood f ↔ f = fun x ↦ 2 / (2 - x)`.
@@ -30,7 +30,7 @@ with minor modifications.
 
 @[expose] public section
 
-open NNReal
+open scoped NNReal
 
 namespace Imo1986Q5
 
@@ -41,7 +41,7 @@ structure IsGood (f : ℝ≥0 → ℝ≥0) : Prop where
 
 namespace IsGood
 
-variable {f : ℝ≥0 → ℝ≥0} (hf : IsGood f) {x y : ℝ≥0}
+variable {f : ℝ≥0 → ℝ≥0} (hf : IsGood f) {x : ℝ≥0}
 include hf
 
 theorem map_add (x y : ℝ≥0) : f (x + y) = f (x * f y) * f y :=

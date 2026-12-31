@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.WalkingPair
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binary fans and cofans
 
@@ -310,7 +307,7 @@ protected def BinaryFan.IsLimit.unop {c : BinaryFan (op X) (op Y)} (hc : IsLimit
 end opposite
 
 section swap
-variable {s : BinaryFan X Y} {t : BinaryFan Y X}
+variable {s : BinaryFan X Y}
 
 /-- Swap the two sides of a `BinaryFan`. -/
 @[implicit_reducible]

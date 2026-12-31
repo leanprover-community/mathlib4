@@ -49,7 +49,7 @@ used to model undirected edges.
 
 A link traverses an edge by entering at a source incidence and leaving at a distinct target
 incidence of the same edge.
-Requiring two *distinct* incidences separates a loop (an edge with two incidences at the same
+Requiring two _distinct_ incidences separates a loop (an edge with two incidences at the same
 vertex), which has links from that vertex to itself, from a dangling edge (an edge with a single
 incidence), which has no links.
 The relation `IsLink G e u v` forgets the incidence data. `Adj G u v` then additionally forgets the
@@ -63,7 +63,8 @@ primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
 
 @[expose] public section
 
-open Set Function
+open Set
+open scoped Function
 
 /-- `HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
 incidence, and edge labels.
@@ -109,7 +110,7 @@ scoped notation "I(" G ")" => incs G
 @[inherit_doc edges]
 scoped notation "E(" G ")" => edges G
 
-variable {V I E Gr : Type*} {G : Gr} [HypergraphLike V I E G] {u u' v v' w : V} {i j : I} {e f : E}
+variable {V I E Gr : Type*} {G : Gr} [HypergraphLike V I E G] {u v : V} {i j : I} {e : E}
 
 lemma IsSource.mem_incs (h : IsSource G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.inl h)
 
@@ -236,11 +237,11 @@ lemma vertexFiber_subset_incs : vertexFiber G v ⊆ I(G) :=
   image_subset_iff.mpr fun i _ ↦ i.property
 
 lemma mem_edges_of_mem_edgeFiber (hi : i ∈ edgeFiber G e) : e ∈ E(G) := by
-  obtain ⟨j, rfl, _⟩ := hi
+  obtain ⟨j, rfl, -⟩ := hi
   exact (edgeMap' j).property
 
 lemma mem_verts_of_mem_vertexFiber (hi : i ∈ vertexFiber G v) : v ∈ V(G) := by
-  obtain ⟨j, rfl, _⟩ := hi
+  obtain ⟨j, rfl, -⟩ := hi
   exact (attach' j).property
 
 @[simp]
@@ -378,11 +379,11 @@ lemma mem_incEdges : e ∈ incEdges G v ↔ v ∈ incVerts G e := by
 
 lemma incVerts_eq_image [Nonempty V] (G : Gr) [HypergraphLike V I E G] :
     incVerts G e = attach G '' edgeFiber G e := by
-  simp only [incVerts, edgeFiber, image_image, val_attach']
+  simp [incVerts, edgeFiber, image_image]
 
 lemma incEdges_eq_image [Nonempty E] (G : Gr) [HypergraphLike V I E G] :
     incEdges G v = edgeMap G '' vertexFiber G v := by
-  simp only [incEdges, vertexFiber, image_image, val_edgeMap']
+  simp [incEdges, vertexFiber, image_image]
 
 lemma mem_incVerts_iff_exists_incidence [Nonempty V] [Nonempty E] :
     v ∈ incVerts G e ↔ ∃ i, i ∈ I(G) ∧ edgeMap G i = e ∧ attach G i = v := by
@@ -390,16 +391,16 @@ lemma mem_incVerts_iff_exists_incidence [Nonempty V] [Nonempty E] :
 
 lemma mem_incEdges_iff_exists_incidence [Nonempty V] [Nonempty E] :
     e ∈ incEdges G v ↔ ∃ i, i ∈ I(G) ∧ attach G i = v ∧ edgeMap G i = e := by
-  simp only [incEdges_eq_image, mem_image, mem_vertexFiber, and_assoc]
+  simp [incEdges_eq_image, and_assoc]
 
 @[grind! ←]
 lemma incVerts_subset_verts : incVerts G e ⊆ V(G) := by
-  rintro v ⟨i, _, rfl⟩
+  rintro v ⟨i, -, rfl⟩
   exact (attach' i).property
 
 @[grind! ←]
 lemma incEdges_subset_edges : incEdges G v ⊆ E(G) := by
-  rintro e ⟨i, _, rfl⟩
+  rintro e ⟨i, -, rfl⟩
   exact (edgeMap' i).property
 
 @[grind →]

@@ -19,11 +19,11 @@ In this file we prove two closely related versions of maximal ergodic theorem fo
 measure-preserving map `f`.
 
 The first version deals with integrable real-valued functions `g`, and states that the integral of
-`g` over the set $\left\{ x : \sup_{n ≥ 0} \sum_{i = 0}^{n - 1} (g ∘ f ^ i)(x) > 0\right\}$ is
+`g` over the set $`\left\{ x : \sup_{n ≥ 0} \sum_{i = 0}^{n - 1} (g ∘ f ^ i)(x) > 0\right\}` is
 nonnegative.
 
 The second version, a corollary of the first, states that for integrable normed-space valued `g`,
-the operator $g ↦ \sup_{n ≥ 0} \frac{1}{n}\sum_{i=0}^{n-1}g ∘ f^i$ satisfies a weak-type
+the operator $`g ↦ \sup_{n ≥ 0} \frac{1}{n}\sum_{i=0}^{n-1}g ∘ f^i` satisfies a weak-type
 inequality. In other words, its cumulative distribution function
 `a ↦ a * μ.real {x | a < birkhoffAverageSup f g x}` is bounded above by the `L1` norm of `g`.
 
@@ -46,12 +46,12 @@ inequality. In other words, its cumulative distribution function
 
 ## Implementation
 
-Write $M_n$ for `birkhoffMax f g n`, which is non-negative and monotone in `n`. We have a
-recurrence relation $M_{n+1} = g + M_n ∘ f$ in the set where $M_{n+1} > 0$ (`birkhoffMax_succ'`),
-so by monotonicity of $M_n$, $M_n ≤ 1_{\{M_n > 0\}} g + M_n ∘ f$ pointwise
+Write $`M_n` for `birkhoffMax f g n`, which is non-negative and monotone in `n`. We have a
+recurrence relation $`M_{n+1} = g + M_n ∘ f` in the set where $`M_{n+1} > 0` (`birkhoffMax_succ'`),
+so by monotonicity of $`M_n`, $`M_n ≤ 1_{\{M_n > 0\}} g + M_n ∘ f` pointwise
 (`birkhoffMax_le_indicator_add_comp`). Integrating this inequality and using
-that `f` preserves `μ`, we conclude that $\int_{\{M_n > 0\}} g$ is nonnegative
-(`setIntegral_support_birkhoffMax_nonneg`). The sets $\{M_n > 0\}$ increase to the set where
+that `f` preserves `μ`, we conclude that $`\int_{\{M_n > 0\}} g` is nonnegative
+(`setIntegral_support_birkhoffMax_nonneg`). The sets $`\{M_n > 0\}` increase to the set where
 `birkhoffSumSup f g` is positive (`setOf_birkhoffSumSup_pos_eq_iUnion_birkhoffMax_support`), so
 `setIntegral_birkhoffSumSup_nonneg` follows by passing to the limit
 (`tendsto_setIntegral_support_birkhoffMax`).
@@ -65,7 +65,8 @@ weak-type inequality.
 
 @[expose] public section
 
-open MeasureTheory Measure MeasurableSpace Filter Topology
+open MeasureTheory Filter
+open scoped Topology
 
 variable {α M : Type*} {f : α → α} {g : α → M} {m n : ℕ} {x : α}
 
@@ -233,7 +234,7 @@ integral of `g` on the set where `a < birkhoffAverageSup f g x`. -/
 theorem mul_measureReal_lt_birkhoffAverageSup_le_integral [IsFiniteMeasure μ]
     (hf : MeasurePreserving f μ μ) (hg : Integrable g μ) (a : ℝ) (ha : 0 ≤ a) :
     a * μ.real {x | a < birkhoffAverageSup f g x}
-    ≤ ∫ x in {x | a < birkhoffAverageSup f g x}, g x ∂μ := by
+    ≤ ∫ x in {x | a < birkhoffAverageSup f g x}, g x ∂μ :=
   calc
     a * μ.real {x | a < birkhoffAverageSup f g x}
     _ = ∫ x in {x | 0 < birkhoffSumSup f (g - fun _ ↦ a) x}, a ∂μ := by

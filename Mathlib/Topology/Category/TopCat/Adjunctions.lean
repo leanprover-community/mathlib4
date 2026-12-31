@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.Topology.Category.TopCat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunctions regarding the category of topological spaces
 
@@ -24,8 +21,6 @@ the discrete, resp. trivial, topology.
 universe u
 
 open CategoryTheory
-
-open TopCat
 
 namespace TopCat
 

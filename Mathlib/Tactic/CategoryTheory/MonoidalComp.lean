@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoidal composition `⊗≫` (composition up to associators)
 
@@ -43,8 +40,6 @@ open CategoryTheory MonoidalCategory
 namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
-
-open scoped MonoidalCategory
 
 /--
 A typeclass carrying a choice of monoidal structural isomorphism between two objects.

@@ -46,8 +46,8 @@ This file does not import `MeasureTheory.MeasurableSpace.Basic`, but only `Measu
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Measure_(mathematics)>
-* <https://en.wikipedia.org/wiki/Almost_everywhere>
+* {url}`https://en.wikipedia.org/wiki/Measure_(mathematics)`
+* {url}`https://en.wikipedia.org/wiki/Almost_everywhere`
 
 ## Tags
 
@@ -60,7 +60,8 @@ assert_not_exists Module.Basis
 
 noncomputable section
 
-open Set Function MeasurableSpace Filter ENNReal
+open Set Function
+open scoped ENNReal
 
 open Filter hiding map
 
@@ -367,12 +368,10 @@ theorem measure_toMeasurable (s : Set α) : μ (toMeasurable μ s) = μ s := by
 /-- A measure space is a measurable space equipped with a
   measure, referred to as `volume`. -/
 class MeasureSpace (α : Type*) extends MeasurableSpace α where
+  /-- `volume` is the canonical measure on `α`. -/
   volume : Measure α
 
 export MeasureSpace (volume)
-
-/-- `volume` is the canonical measure on `α`. -/
-add_decl_doc volume
 
 section MeasureSpace
 

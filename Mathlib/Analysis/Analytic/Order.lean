@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vanishing Order of Analytic Functions
 
@@ -164,6 +161,19 @@ lemma apply_eq_zero_of_analyticOrderAt_ne_zero (hf : analyticOrderAt f z₀ ≠ 
 lemma apply_eq_zero_of_analyticOrderNatAt_ne_zero (hf : analyticOrderNatAt f z₀ ≠ 0) :
     f z₀ = 0 := by
   by_cases hf' : AnalyticAt 𝕜 f z₀ <;> simp_all [analyticOrderNatAt, analyticOrderAt_eq_zero]
+
+lemma analyticOrderNatAt_eq_zero :
+    analyticOrderNatAt f z₀ = 0 ↔ ¬AnalyticAt 𝕜 f z₀ ∨ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt, analyticOrderAt_eq_zero, analyticOrderAt_eq_top, or_assoc,
+    Filter.EventuallyEq]
+
+protected lemma AnalyticAt.analyticOrderNatAt_eq_zero (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderNatAt f z₀ = 0 ↔ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt_eq_zero, hf]
+
+lemma analyticOrderNatAt_pos :
+    0 < analyticOrderNatAt f z₀ ↔ AnalyticAt 𝕜 f z₀ ∧ f z₀ = 0 ∧ ¬f =ᶠ[𝓝 z₀] 0 := by
+  simp [pos_iff_ne_zero, analyticOrderNatAt_eq_zero]
 
 /-- Characterization of which natural numbers are `≤ hf.order`. Useful for avoiding case splits,
 since it applies whether or not the order is `∞`. -/
@@ -416,7 +426,7 @@ lemma analyticOrderAt_iterated_deriv {𝕜 : Type*} {E : Type*} [NontriviallyNor
       (n := n - n'.succ) horder)
 
 attribute [local simp] Nat.factorial_ne_zero in
-/-- A version of **Taylor's theorem** for analytic functions in one variable, with the error
+/-- A version of *Taylor's theorem* for analytic functions in one variable, with the error
 term of the form `z ^ n` times a function analytic at 0.
 
 (See `AnalyticAt.exists_eq_sum_add_pow_mul` for a version asserting global equality rather than
@@ -440,7 +450,7 @@ lemma AnalyticAt.exists_eventuallyEq_sum_add_pow_mul [CharZero 𝕜] [CompleteSp
     simp [ite_div, Finset.sum_ite_eq_of_mem _ _ _ (Finset.mem_range.mpr hi)]
 
 attribute [local simp] Nat.factorial_ne_zero in
-/-- A version of **Taylor's theorem** for analytic functions in one variable, with the error
+/-- A version of *Taylor's theorem* for analytic functions in one variable, with the error
 term of the form `z ^ n` times a function analytic at 0.
 
 (See `AnalyticAt.exists_eventuallyEq_sum_add_pow_mul` for a version asserting equality on a
@@ -647,7 +657,7 @@ lemma analyticOrderAt_comp_of_deriv_ne_zero (hg : AnalyticAt 𝕜 g z₀) (hg' :
   by_cases hf : AnalyticAt 𝕜 f (g z₀)
   · simp [hf.analyticOrderAt_comp hg, hg.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hg']
   · rw [analyticOrderAt_of_not_analyticAt hf, analyticOrderAt_of_not_analyticAt]
-    rwa [analyticAt_comp_iff_of_deriv_ne_zero hg hg']
+    rwa [analyticAt_comp_iff_left_of_deriv_ne_zero hg hg']
 
 end comp
 

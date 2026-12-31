@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of objects which hold for a zero object
 
@@ -26,7 +23,8 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Limits ZeroObject Opposite
+open Limits Opposite
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.UrysohnsLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Perfectly normal topological spaces.
 
@@ -23,9 +20,9 @@ Prove that the product of a perfectly normal space and a metric space is perfect
 
 public section
 
-open Set Topology
+open Set
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X : Type*} [TopologicalSpace X]
 
 /-- A topological space is perfectly normal iff every closed set is the zero set of a continuous
 function taking values in the unit interval. -/

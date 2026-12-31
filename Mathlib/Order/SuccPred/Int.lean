@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Order.SuccPred.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Successors and predecessors of integers
 
@@ -19,7 +16,7 @@ In this file, we show that `ℤ` is both an archimedean `SuccOrder` and an archi
 
 public section
 
-open Function Order
+open Order
 
 namespace Int
 

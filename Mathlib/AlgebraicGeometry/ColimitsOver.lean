@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.RelativeGluing
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Colimits in `P.Over ⊤ S`
 
@@ -85,7 +82,6 @@ lemma cocone_ι_transitionMap {i j : 𝒰.I₀} (hij : i ⟶ j) (a : J) :
       d.transitionMap hij = (d.trans hij).app a ≫ (d.cocone j).ι.app a := by
   simp [transitionMap, ← Functor.mapCocone_ι_app, transitionCocone]
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma transitionMap_id (i : 𝒰.I₀) :
     d.transitionMap (𝟙 i) = ((Over.mapId _ _ _).hom.app (d.cocone i).pt) := by
@@ -94,8 +90,6 @@ lemma transitionMap_id (i : 𝒰.I₀) :
   ext
   simp [cocone_ι_transitionMap]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma transitionMap_comp {i j k : 𝒰.I₀} (hij : i ⟶ j) (hjk : j ⟶ k) :
     d.transitionMap (hij ≫ hjk) =
@@ -115,8 +109,6 @@ noncomputable def functor : 𝒰.I₀ ⥤ Scheme where
 
 variable [∀ {i j} (hij : i ⟶ j), PreservesColimitsOfShape J (Over.pullback P ⊤ (𝒰.trans hij))]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma isPullback {i j : 𝒰.I₀} (hij : i ⟶ j) :
     IsPullback (d.transitionMap hij).left (d.cocone i).pt.hom
       (d.cocone j).pt.hom (𝒰.trans hij) := by

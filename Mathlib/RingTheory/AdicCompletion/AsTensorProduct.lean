@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Flat.Tensor
 
 import Mathlib.Algebra.FiveLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adic completion as tensor product
 
@@ -243,8 +240,6 @@ by the previous section the first vertical map is surjective.
 Moreover, both rows are exact by right-exactness of the tensor product and exactness of adic
 completions over Noetherian rings. Hence we conclude by the 5-lemma.
 -/
-
-open CategoryTheory
 
 section
 

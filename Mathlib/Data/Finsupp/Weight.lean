@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Group.TypeTags.Pointwise
 import Mathlib.Data.Finsupp.Antidiagonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # weights of Finsupp functions
 
 The theory of multivariate polynomials and power series is built
@@ -318,7 +315,7 @@ lemma degree_preimage_add {σ : Type*} (s t : Set ℕ) :
 open scoped Pointwise in
 lemma degree_preimage_nsmul {σ : Type*} (s : Set ℕ) (n : ℕ) (hn : n ≠ 0) :
     degree (σ := σ) ⁻¹' (n • s) = n • degree (σ := σ) ⁻¹' s := by
-  obtain (_ | n) := n; · contradiction
+  obtain (- | n) := n; · contradiction
   induction n <;> simp_all [succ_nsmul, degree_preimage_add]
 
 open scoped Pointwise in

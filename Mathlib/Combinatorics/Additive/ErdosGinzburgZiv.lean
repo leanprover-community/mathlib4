@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.ChevalleyWarning
 
 import Mathlib.Data.Multiset.Fintype
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Erdős–Ginzburg–Ziv theorem
 
@@ -43,21 +40,20 @@ private noncomputable def f₂ (s : Finset ι) (a : ι → ZMod p) : MvPolynomia
   ∑ i : s, a i • X i ^ (p - 1)
 
 private lemma totalDegree_f₁_add_totalDegree_f₂ {a : ι → ZMod p} :
-    (f₁ s a).totalDegree + (f₂ s a).totalDegree < 2 * p - 1 := by
+    (f₁ s a).totalDegree + (f₂ s a).totalDegree < 2 * p - 1 :=
   calc
     _ ≤ (p - 1) + (p - 1) := by
-      gcongr <;> apply totalDegree_finsetSum_le <;> rintro i _
+      gcongr <;> apply totalDegree_finsetSum_le <;> rintro i -
       · exact (totalDegree_X_pow ..).le
       · exact (totalDegree_smul_le ..).trans (totalDegree_X_pow ..).le
     _ < 2 * p - 1 := by have := (Fact.out : p.Prime).two_le; lia
 
-/-- The prime case of the **Erdős–Ginzburg–Ziv theorem** for `ℤ/pℤ`.
+/-- The prime case of the *Erdős–Ginzburg–Ziv theorem* for `ℤ/pℤ`.
 
 Any sequence of `2 * p - 1` elements of `ZMod p` contains a subsequence of `p` elements whose sum is
 zero. -/
 private theorem ZMod.erdos_ginzburg_ziv_prime (a : ι → ZMod p) (hs : #s = 2 * p - 1) :
     ∃ t ⊆ s, #t = p ∧ ∑ i ∈ t, a i = 0 := by
-  have : NeZero p := inferInstance
   classical
   -- Let `N` be the number of common roots of our polynomials `f₁` and `f₂` (`f s ff` and `f s tt`).
   set N := Fintype.card {x // eval x (f₁ s a) = 0 ∧ eval x (f₂ s a) = 0}
@@ -91,7 +87,7 @@ private theorem ZMod.erdos_ginzburg_ziv_prime (a : ι → ZMod p) (hs : #s = 2 *
   -- From `f₂ x = 0`, we get that `p` divides the sum of the `a ∈ s` such that `x a ≠ 0`.
   · simpa [f₂, ZMod.pow_card_sub_one, Finset.sum_filter] using x.property.2
 
-/-- The prime case of the **Erdős–Ginzburg–Ziv theorem** for `ℤ`.
+/-- The prime case of the *Erdős–Ginzburg–Ziv theorem* for `ℤ`.
 
 Any sequence of `2 * p - 1` elements of `ℤ` contains a subsequence of `p` elements whose sum is
 divisible by `p`. -/
@@ -105,7 +101,7 @@ end prime
 section composite
 variable {n : ℕ} {s : Finset ι}
 
-/-- The **Erdős–Ginzburg–Ziv theorem** for `ℤ`.
+/-- The *Erdős–Ginzburg–Ziv theorem* for `ℤ`.
 
 Any sequence of at least `2 * n - 1` elements of `ℤ` contains a subsequence of `n` elements whose
 sum is divisible by `n`. -/
@@ -156,7 +152,7 @@ theorem Int.erdos_ginzburg_ziv (a : ι → ℤ) (hs : 2 * n - 1 ≤ #s) :
     obtain ⟨𝒜, h𝒜card, h𝒜disj, h𝒜⟩ := ih (Nat.le_of_succ_le hk)
     -- There are at least `2 * (m * n) - 1 - k * n ≥ 2 * m - 1` elements in `s` that have not been
     -- taken in any element of `𝒜`.
-    have : 2 * n - 1 ≤ #(s \ 𝒜.biUnion id) := by
+    have : 2 * n - 1 ≤ #(s \ 𝒜.biUnion id) :=
       calc
         _ ≤ (2 * m - k) * n - 1 := by gcongr; lia
         _ = (2 * (m * n) - 1) - ∑ t ∈ 𝒜, #t := by
@@ -178,7 +174,7 @@ theorem Int.erdos_ginzburg_ziv (a : ι → ℤ) (hs : 2 * n - 1 ≤ #s) :
     · simp only [cons_eq_insert, mem_insert, forall_eq_or_imp, and_assoc]
       exact ⟨ht₀.trans sdiff_subset, ht₀card, ht₀sum, h𝒜⟩
 
-/-- The **Erdős–Ginzburg–Ziv theorem** for `ℤ/nℤ`.
+/-- The *Erdős–Ginzburg–Ziv theorem* for `ℤ/nℤ`.
 
 Any sequence of at least `2 * n - 1` elements of `ZMod n` contains a subsequence of `n` elements
 whose sum is zero. -/
@@ -186,7 +182,7 @@ theorem ZMod.erdos_ginzburg_ziv (a : ι → ZMod n) (hs : 2 * n - 1 ≤ #s) :
     ∃ t ⊆ s, #t = n ∧ ∑ i ∈ t, a i = 0 := by
   simpa [← ZMod.intCast_zmod_eq_zero_iff_dvd] using Int.erdos_ginzburg_ziv (ZMod.cast ∘ a) hs
 
-/-- The **Erdős–Ginzburg–Ziv theorem** for `ℤ` for multiset.
+/-- The *Erdős–Ginzburg–Ziv theorem* for `ℤ` for multiset.
 
 Any multiset of at least `2 * n - 1` elements of `ℤ` contains a submultiset of `n` elements whose
 sum is divisible by `n`. -/
@@ -195,7 +191,7 @@ theorem Int.erdos_ginzburg_ziv_multiset (s : Multiset ℤ) (hs : 2 * n - 1 ≤ M
   obtain ⟨t, hts, ht⟩ := Int.erdos_ginzburg_ziv (s := s.toEnumFinset) Prod.fst (by simpa using hs)
   exact ⟨t.val.map Prod.fst, Multiset.map_fst_le_of_subset_toEnumFinset hts, by simpa using ht⟩
 
-/-- The **Erdős–Ginzburg–Ziv theorem** for `ℤ/nℤ` for multiset.
+/-- The *Erdős–Ginzburg–Ziv theorem* for `ℤ/nℤ` for multiset.
 
 Any multiset of at least `2 * n - 1` elements of `ℤ` contains a submultiset of `n` elements whose
 sum is divisible by `n`. -/

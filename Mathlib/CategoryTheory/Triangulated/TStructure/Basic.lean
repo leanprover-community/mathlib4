@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # t-structures on triangulated categories
 
@@ -35,7 +32,7 @@ use depending on the context.
 
 ## References
 
-* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_]
+* {cite "bbd-1982"}[A. A. Beilinson, J. Bernstein, P. Deligne, O. Gabber, _Faisceaux pervers_]
 -/
 
 @[expose] public section

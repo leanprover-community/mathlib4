@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modifying skew monoid algebra at exactly one point
 
@@ -22,8 +19,6 @@ one point of the domain.
 noncomputable section
 
 namespace SkewMonoidAlgebra
-
-variable {k G H : Type*}
 
 section erase
 
@@ -73,7 +68,7 @@ theorem induction {p : SkewMonoidAlgebra M α → Prop} (f : SkewMonoidAlgebra M
     apply ha
     · rw [support_erase, Finset.mem_erase]
       exact fun H ↦ H.1 rfl
-    · simp only [← mem_support_iff, hf, Finset.mem_cons_self]
+    · simp [← mem_support_iff, hf]
     · apply ih
       rw [support_erase, hf, Finset.erase_cons]
 

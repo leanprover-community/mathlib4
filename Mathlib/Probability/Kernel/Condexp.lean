@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Kernel.CondDistrib
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kernel associated with a conditional expectation
 
@@ -34,9 +31,7 @@ on `Ω` allows us to do so.
 
 public section
 
-open MeasureTheory Set Filter TopologicalSpace
-
-open scoped ENNReal MeasureTheory ProbabilityTheory
+open MeasureTheory Set
 
 namespace ProbabilityTheory
 

@@ -8,11 +8,6 @@ module
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Localization.Defs
 
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension of algebras
 
@@ -38,7 +33,7 @@ set_option doc.verso.suggestions false
 
 universe w u v
 
-open TensorProduct MvPolynomial
+open TensorProduct
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
@@ -236,7 +231,7 @@ def Hom.ofAlgHom [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
     (H : (IsScalarTower.toAlgHom R P'.Ring S').comp f =
       (IsScalarTower.toAlgHom R S S').comp (IsScalarTower.toAlgHom R P.Ring S)) :
     P.Hom P' where
-  toRingHom := f.toRingHom
+  toRingHom := f
   toRingHom_algebraMap := f.commutes'
   algebraMap_toRingHom x := congr($H x)
 
@@ -248,7 +243,7 @@ lemma Hom.toAlgHom_ofAlgHom [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTowe
     (Hom.ofAlgHom f H).toAlgHom = f :=
   rfl
 
-variable (P P')
+variable (P)
 
 /-- The identity hom. -/
 @[simps]
@@ -257,7 +252,7 @@ protected noncomputable def Hom.id : Hom P P := ⟨RingHom.id _, by simp, by sim
 @[simp]
 lemma Hom.toAlgHom_id : Hom.toAlgHom (.id P) = AlgHom.id _ _ := by ext1; simp
 
-variable {P P' P''}
+variable {P P''}
 
 variable [IsScalarTower R R' R''] [IsScalarTower S S' S''] in
 /-- The composition of two homs. -/
@@ -482,7 +477,7 @@ def Cotangent.map (f : Hom P P') : P.Cotangent →ₗ[S] P'.Cotangent where
 @[simp]
 lemma Cotangent.map_mk (f : Hom P P') (x) :
     Cotangent.map f (.mk x) =
-      .mk ⟨f.toAlgHom x, by simpa [-map_aeval] using congr(algebraMap S S' $(x.property))⟩ :=
+      .mk ⟨f.toAlgHom x, by simpa using congr(algebraMap S S' $(x.property))⟩ :=
   rfl
 
 @[simp]

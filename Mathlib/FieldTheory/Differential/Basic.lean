@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.RingTheory.Derivation.MapCoeffs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differential Fields
 
@@ -22,7 +19,8 @@ This is defined algebraically, compared to `logDeriv` which is analytical.
 
 namespace Differential
 
-open algebraMap Polynomial IntermediateField
+open Polynomial
+open scoped algebraMap IntermediateField
 
 variable {R : Type*} [Field R] [Differential R] (a b : R)
 
@@ -64,9 +62,9 @@ lemma logDeriv_eq_zero : logDeriv a = 0 ↔ a′ = 0 :=
 
 lemma logDeriv_multisetProd {ι : Type*} (s : Multiset ι) {f : ι → R} (h : ∀ x ∈ s, f x ≠ 0) :
     logDeriv (s.map f).prod = (s.map fun x ↦ logDeriv (f x)).sum := by
-  induction s using Multiset.induction_on
-  · simp
-  · rename_i h₂
+  induction s using Multiset.induction_on with
+  | zero => simp
+  | cons _ _ h₂ =>
     simp only [Multiset.map_cons, Multiset.sum_cons, Multiset.prod_cons]
     rw [← h₂]
     · apply logDeriv_mul
@@ -149,7 +147,6 @@ lemma differentialAlgebraFiniteDimensional [FiniteDimensional F K] :
     letI := differentialFiniteDimensional F K
     DifferentialAlgebra F K := by
   let k := (Field.exists_primitive_element F K).choose
-  have h : F⟮k⟯ = ⊤ := (Field.exists_primitive_element F K).choose_spec
   have : Fact (minpoly F k).Monic := ⟨minpoly.monic (IsAlgebraic.of_finite ..).isIntegral⟩
   have : Fact (Irreducible (minpoly F k)) :=
     ⟨minpoly.irreducible (IsAlgebraic.of_finite ..).isIntegral⟩

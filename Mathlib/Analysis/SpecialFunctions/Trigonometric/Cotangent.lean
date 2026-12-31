@@ -12,12 +12,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 import Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Cotangent
@@ -74,7 +70,7 @@ section MittagLeffler
 
 open Filter Function
 
-open scoped Topology Nat Complex
+open scoped Topology
 
 variable {x : ℂ} {Z : Set ℂ}
 
@@ -295,7 +291,7 @@ private lemma summable_cotTermUpperBound (A B : ℝ) (hB : 0 < B) {k : ℕ} (hk 
     Summable fun a : ℕ ↦ cotTermUpperBound k A B hB a := by
   simp_rw [← mul_assoc]
   apply Summable.mul_left
-  conv => enter [1, n]; rw [show (-1 - k : ℤ) = -(1 + k :) by lia, zpow_neg, zpow_natCast];
+  conv => enter [1, n]; rw [show (-1 - k : ℤ) = -(1 + k :) by lia, zpow_neg, zpow_natCast]
           enter [1, 1, 1]; norm_cast
   rw [summable_norm_iff, summable_nat_add_iff (f := fun n : ℕ ↦ ((n : ℝ) ^ (1 + k))⁻¹)]
   exact summable_nat_pow_inv.mpr <| by lia

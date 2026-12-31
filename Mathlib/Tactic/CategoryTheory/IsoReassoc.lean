@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Iso
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension of `reassoc` to isomorphisms.
 
@@ -27,7 +24,7 @@ that are already right associated.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta
 open CategoryTheory
 
 namespace Mathlib.Tactic.Reassoc

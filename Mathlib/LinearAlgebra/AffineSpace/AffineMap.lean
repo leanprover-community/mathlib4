@@ -6,7 +6,6 @@ Authors: Joseph Myers
 module
 
 public import Mathlib.Algebra.Group.Action.FunLike
-public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import Mathlib.Algebra.Order.Module.Defs
@@ -15,8 +14,6 @@ public import Mathlib.LinearAlgebra.AffineSpace.Defs
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Tactic.Abel
-
-import Mathlib.Algebra.Group.FunLike
 
 /-!
 # Affine maps
@@ -46,8 +43,8 @@ topology are defined elsewhere; see `Analysis.Normed.Affine.AddTorsor` and
 
 ## References
 
-* https://en.wikipedia.org/wiki/Affine_space
-* https://en.wikipedia.org/wiki/Principal_homogeneous_space
+* {url}`https://en.wikipedia.org/wiki/Affine_space`
+* {url}`https://en.wikipedia.org/wiki/Principal_homogeneous_space`
 -/
 
 @[expose] public section
@@ -748,7 +745,7 @@ variable (R)
 domain with the space of linear maps, by taking the value of the affine map at `(0 : V1)` and the
 linear part.
 
-See note [bundled maps over different rings] -/
+See {library_note}`bundled maps over different rings` -/
 @[simps]
 def toConstProdLinearMap : (V1 →ᵃ[k] V2) ≃ₗ[R] V2 × (V1 →ₗ[k] V2) where
   toFun f := ⟨f 0, f.linear⟩
@@ -840,12 +837,12 @@ theorem pi_ext_nonempty [Nonempty ι] (h : ∀ i x, f (Pi.single i x) = g (Pi.si
   apply h
 
 /-- This is used as the ext lemma instead of `AffineMap.pi_ext_nonempty` for reasons explained in
-note [partially-applied ext lemmas]. Analogous to `LinearMap.pi_ext'` -/
+{library_note}`partially-applied ext lemmas`. Analogous to `LinearMap.pi_ext'` -/
 @[ext (iff := false)]
 theorem pi_ext_nonempty' [Nonempty ι] (h : ∀ i, f.comp (LinearMap.single _ _ i).toAffineMap =
     g.comp (LinearMap.single _ _ i).toAffineMap) : f = g := by
   refine pi_ext_nonempty fun i x => ?_
-  convert! congr($(h i) x)
+  exact congr($(h i) x)
 
 end Ext
 

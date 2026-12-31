@@ -9,21 +9,18 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local frames in a vector bundle
 
 Let `V → M` be a finite rank smooth vector bundle with standard fiber `F`.
-A family of sections `s i` of `V → M` is called a **C^k local frame** on a set `U ⊆ M` iff each
+A family of sections `s i` of `V → M` is called a *C^k local frame* on a set `U ⊆ M` iff each
 section `s i` is `C^k` on `U`, and the section values `s i x` form a basis for each `x ∈ U`.
 We define a predicate `IsLocalFrame` for a collection of sections to be a local frame on a set,
 and define basic notions (such as the coefficients of a section w.r.t. a local frame, and
 checking the smoothness of `t` via its coefficients in a local frame).
 
 Given a basis `b` for `F` and a local trivialisation `e` for `V`, we construct a
-**smooth local frame** on `V` w.r.t. `e` and `b`, i.e. a collection of sections `sᵢ` of `V`
+*smooth local frame* on `V` w.r.t. `e` and `b`, i.e. a collection of sections `sᵢ` of `V`
 which is smooth on `e.baseSet` such that `{sᵢ x}` is a basis of `V x` for each `x ∈ e.baseSet`.
 Any section `s` of `e` can be uniquely written as `s = ∑ i, f^i sᵢ` near `x`,
 and `s` is smooth at `x` iff the functions `f^i` are.
@@ -36,7 +33,7 @@ has smooth partitions of unity.
 
 ## Main definitions and results
 
-* `IsLocalFrameOn`: a family of sections `s i` of `V → M` is called a **C^k local frame** on a set
+* `IsLocalFrameOn`: a family of sections `s i` of `V → M` is called a *C^k local frame* on a set
   `U ⊆ M` iff each section `s i` is `C^k` on `U`, and the section values `s i x` form a basis for
   each `x ∈ U`
 
@@ -100,11 +97,11 @@ vector bundle, local frame, smoothness
 -/
 
 @[expose] public section
-open Bundle Filter Function Module
+open Bundle Filter Module
 
 open scoped Topology
 
-open scoped Bundle Manifold ContDiff
+open scoped Manifold ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -127,7 +124,7 @@ variable {ι : Type*} {s s' : ι → (x : M) → V x} {u u' : Set M} {x : M} {n 
 
 variable (I F n) in
 /--
-A family of sections `s i` of `V → M` is called a **C^k local frame** on a set `U ⊆ M` iff
+A family of sections `s i` of `V → M` is called a *C^k local frame* on a set `U ⊆ M` iff
 
 * the section values `s i x` form a basis for each `x ∈ U`,
 * each section `s i` is `C^k` on `U`.
@@ -281,7 +278,6 @@ coefficients at `x ∈ u` w.r.t. `s i`, then `t` is `C^n` at `x`. -/
 lemma contMDiffAt_of_coeff_aux [FiniteDimensional 𝕜 F]
     (h : ∀ i, CMDiffAt n ((LinearMap.piApply (hs.coeff i)) t) x)
     (hu : IsOpen u) (hx : x ∈ u) : CMDiffAt n (T% t) x := by
-  have := fintypeOfFiniteDimensional hs hx
   exact hs.contMDiffAt_of_coeff h (hu.mem_nhds hx)
 
 section
@@ -444,8 +440,6 @@ lemma localFrameCoeff_congr {i : ι} (hss' : s x = s' x) :
   simpa using! (isLocalFrameOn_localFrame_baseSet I 1 e b).coeff_congr hss' i
 
 @[deprecated (since := "2026-07-26")] alias localFrame_coeff_congr := localFrameCoeff_congr
-
-variable {n}
 
 variable (e) in
 /-- Suppose `e` is a compatible trivialisation around `x ∈ M`, and `s` a bundle section.

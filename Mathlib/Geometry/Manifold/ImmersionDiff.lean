@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Immersions in the sense of differentials
 
 Given a map `f : M → N` between manifolds, we say `f` is an immersion in the sense of differentials
@@ -39,16 +36,15 @@ equivalence to prove that immersions compose (in nice situations).
   `x` and `N` is finite-dimensional, then `f` is an immersion at `x`
 -/
 
-open Function Topology
-open scoped Manifold
+open Function
+open scoped Manifold Topology
 
 public section
 
 universe u
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F F' G : Type*} {E' : Type u}
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} {E' : Type u}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
-  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
-  [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {H : Type*} [TopologicalSpace H] {H' : Type*} [TopologicalSpace H']
   {G : Type*} [TopologicalSpace G] {G' : Type*} [TopologicalSpace G']
   {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'}

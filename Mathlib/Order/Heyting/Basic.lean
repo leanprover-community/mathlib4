@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.GaloisConnection.Defs
 public import Mathlib.Order.PropInstances
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Heyting algebras
 
@@ -46,7 +43,7 @@ use of `to_dual none`.
 
 ## References
 
-* {cite "borceux-vol3"}[Francis Borceux, _Handbook of Categorical Algebra III_]
+* {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra 3_]
 
 ## Tags
 
@@ -57,7 +54,7 @@ Heyting, Brouwer, algebra, implication, negation, intuitionistic
 
 assert_not_exists RelIso
 
-open Function OrderDual
+open OrderDual
 
 to_dual_name_hint Compl HNot
 to_dual_name_hint SDiff HImp
@@ -131,6 +128,15 @@ class CoheytingAlgebra (α : Type*) extends GeneralizedCoheytingAlgebra α, Orde
 class BiheytingAlgebra (α : Type*) extends HeytingAlgebra α, CoheytingAlgebra α where
 
 attribute [to_dual existing] BiheytingAlgebra.toHeytingAlgebra
+
+to_dual_for GeneralizedHeytingAlgebra.le_himp_iff := by
+  rw [GeneralizedCoheytingAlgebra.sdiff_le_iff, sup_comm]
+
+to_dual_for BiheytingAlgebra.toSDiff := self.toHImp
+to_dual_for BiheytingAlgebra.toHNot := self.toCompl
+to_dual_for BiheytingAlgebra.sdiff_le_iff := by
+  rw [GeneralizedHeytingAlgebra.le_himp_iff, inf_comm]
+to_dual_for BiheytingAlgebra.top_sdiff := HeytingAlgebra.himp_bot a
 
 -- See note [lower instance priority]
 attribute [instance 100] GeneralizedHeytingAlgebra.toOrderTop
@@ -244,7 +250,7 @@ theorem inf_himp_self (a b : α) : a ⊓ (a ⇨ b) = a ⊓ b :=
 @[to_dual (attr := simp)]
 theorem himp_inf_self (a b : α) : (a ⇨ b) ⊓ a = b ⊓ a := by rw [inf_comm, inf_himp_self, inf_comm]
 
-/-- The **deduction theorem** in the Heyting algebra model of intuitionistic logic:
+/-- The *deduction theorem* in the Heyting algebra model of intuitionistic logic:
 an implication holds iff the conclusion follows from the hypothesis. -/
 @[to_dual (attr := simp)]
 theorem himp_eq_top_iff : a ⇨ b = ⊤ ↔ a ≤ b := by rw [← top_le_iff, le_himp_iff, top_inf_eq]
@@ -378,7 +384,7 @@ end GeneralizedHeytingAlgebra
 
 section GeneralizedCoheytingAlgebra
 
-variable [GeneralizedCoheytingAlgebra α] {a b c d : α}
+variable [GeneralizedCoheytingAlgebra α] {a b c : α}
 
 @[to_dual none]
 theorem Disjoint.disjoint_sdiff_left (h : Disjoint a b) : Disjoint (a \ c) b :=
@@ -416,12 +422,14 @@ theorem sup_sdiff_eq_sup (h : c ≤ a) : a ⊔ b \ c = a ⊔ b :=
 
 -- cf. `Set.union_sdiff_cancel'`
 @[to_dual none]
-theorem sup_sdiff_cancel' (hab : a ≤ b) (hbc : b ≤ c) : b ⊔ c \ a = c := by
+theorem sup_sdiff_cancel (hab : a ≤ b) (hbc : b ≤ c) : b ⊔ c \ a = c := by
   rw [sup_sdiff_eq_sup hab, sup_of_le_right hbc]
+
+@[deprecated (since := "2026-11-23")] alias sup_sdiff_cancel' := sup_sdiff_cancel
 
 @[to_dual none]
 theorem sup_sdiff_cancel_right (h : a ≤ b) : a ⊔ b \ a = b :=
-  sup_sdiff_cancel' le_rfl h
+  sup_sdiff_cancel le_rfl h
 
 @[to_dual none]
 theorem sdiff_sup_cancel (h : b ≤ a) : a \ b ⊔ b = a := by rw [sup_comm, sup_sdiff_cancel_right h]
@@ -755,7 +763,7 @@ end HeytingAlgebra
 
 section CoheytingAlgebra
 
-variable [CoheytingAlgebra α] {a : α}
+variable [CoheytingAlgebra α]
 
 @[to_dual existing]
 instance Prod.instCoheytingAlgebra [CoheytingAlgebra β] : CoheytingAlgebra (α × β) where

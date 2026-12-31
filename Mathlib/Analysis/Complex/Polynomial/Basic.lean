@@ -12,9 +12,6 @@ public import Mathlib.Topology.Algebra.Polynomial
 
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The fundamental theorem of algebra
 
@@ -30,13 +27,13 @@ We also show that an irreducible real polynomial has degree at most two.
 
 public section
 
-open Polynomial Bornology Complex
+open Polynomial Complex
 
 open scoped ComplexConjugate
 
 namespace Complex
 
-/-- **Fundamental theorem of algebra**: every nonconstant complex polynomial
+/-- *Fundamental theorem of algebra*: every nonconstant complex polynomial
   has a root. -/
 theorem exists_root {f : ℂ[X]} (hf : 0 < degree f) : ∃ z : ℂ, IsRoot f z := by
   by_contra! hf'
@@ -51,7 +48,7 @@ theorem exists_root {f : ℂ[X]} (hf : 0 < degree f) : ∃ z : ℂ, IsRoot f z :
   obtain rfl : f = C 0 := Polynomial.funext fun z ↦ inv_injective <| by simp [this]
   simp at hf
 
-/-- **Fundamental theorem of algebra**: the field `ℂ` of complex numbers is algebraically closed. -/
+/-- *Fundamental theorem of algebra*: the field `ℂ` of complex numbers is algebraically closed. -/
 @[wikidata Q192760]
 instance isAlgClosed : IsAlgClosed ℂ :=
   IsAlgClosed.of_exists_root _ fun _p _ hp => Complex.exists_root <| degree_pos_of_irreducible hp
@@ -67,10 +64,10 @@ namespace Polynomial.Gal
 
 section Rationals
 
+@[deprecated "Now an instance." (since := "2026-12-23")]
 theorem splits_ℚ_ℂ {p : ℚ[X]} : Fact ((p.map (algebraMap ℚ ℂ)).Splits) :=
-  ⟨IsAlgClosed.splits _⟩
+  inferInstance
 
-attribute [local instance] splits_ℚ_ℂ
 attribute [local ext] Complex.ext
 
 /-- The number of complex roots equals the number of real roots plus

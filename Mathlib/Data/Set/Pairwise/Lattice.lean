@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Data.Set.Lattice.Disjoint
 public import Mathlib.Data.Set.Pairwise.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relations holding pairwise
 
@@ -24,8 +21,6 @@ open Function Set Order
 
 variable {α ι ι' : Type*} {κ : Sort*} {r : α → α → Prop}
 section Pairwise
-
-variable {f : ι → α} {s : Set α}
 
 namespace Set
 
@@ -65,7 +60,7 @@ namespace Set
 
 section PartialOrderBot
 
-variable [PartialOrder α] [OrderBot α] {s : Set ι} {f : ι → α}
+variable [PartialOrder α] [OrderBot α] {f : ι → α}
 
 theorem pairwiseDisjoint_iUnion {g : ι' → Set ι} (h : Directed (· ⊆ ·) g) :
     (⋃ n, g n).PairwiseDisjoint f ↔ ∀ ⦃n⦄, (g n).PairwiseDisjoint f :=

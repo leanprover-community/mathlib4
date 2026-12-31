@@ -11,10 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs
 
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Data.Fintype.Order
-import Mathlib.Order.Preorder.Finite
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Correctness of Bird's determinant algorithm
@@ -48,7 +44,7 @@ The theorem names `paper_eq1`, ..., `paper_eq5` follow Bird's numbering.
 namespace BirdDet
 
 open Function
-variable {R : Type*} [CommRing R] {m n : ℕ}
+variable {R : Type*} [CommRing R] {n : ℕ}
 
 /-- `sumFrom n lo f` is the sum of `f` over the half-open interval `[lo, n)`. -/
 theorem sumFrom_eq_sum_Ico {lo : ℕ} (f : ℕ → R) :
@@ -198,7 +194,7 @@ abbrev Eq1 : Prop :=
 /-- Bird's equation (2), assuming equation (1) at `p` as the induction hypothesis. -/
 theorem paper_eq2 (i : Fin n) (hEq1 : Eq1 A p) :
     (-∑ k ∈ Finset.Ioi i, (Spec.stepEntry A)^[p] A k k) =
-      (-1) ^ (p + 1) * ∑ α ∈ S (p + 1) i, pminor A α := by
+      (-1) ^ (p + 1) * ∑ α ∈ S (p + 1) i, pminor A α :=
   calc
     (-∑ k ∈ Finset.Ioi i, (Spec.stepEntry A)^[p] A k k) =
         (-1) ^ (p + 1) * ∑ k ∈ Finset.Ioi i, ∑ α ∈ S p k, bminor A k k α := by

@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Free
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite-dimensional vector spaces
 
@@ -71,7 +68,8 @@ assert_not_exists Module.Projective Subalgebra
 
 universe u v v' w
 
-open Cardinal Module Submodule
+open Module Submodule
+open scoped Cardinal
 
 /-- `FiniteDimensional` vector spaces are defined to be finite modules.
 Use `Module.Basis.finiteDimensional_of_finite` to prove finite dimension from another definition. -/
@@ -94,7 +92,7 @@ theorem of_surjective (f : V →ₗ[K] V₂) (w : Function.Surjective f) [Finite
     FiniteDimensional K V₂ :=
   Module.Finite.of_surjective f w
 
-variable (K V)
+variable (K)
 
 instance finiteDimensional_pi {ι : Type*} [Finite ι] : FiniteDimensional K (ι → K) :=
   Finite.pi
@@ -103,7 +101,7 @@ instance finiteDimensional_pi' {ι : Type*} [Finite ι] (M : ι → Type*) [∀ 
     [∀ i, Module K (M i)] [∀ i, FiniteDimensional K (M i)] : FiniteDimensional K (∀ i, M i) :=
   Finite.pi
 
-variable {K V}
+variable {K}
 
 /-- If a vector space has a finite basis, then it is finite-dimensional. -/
 theorem _root_.Module.Basis.finiteDimensional_of_finite {ι : Type w} [Finite ι] (h : Basis ι K V) :

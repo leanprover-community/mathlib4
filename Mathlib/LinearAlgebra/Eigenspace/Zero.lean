@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
-import Mathlib.RingTheory.Artinian.Module
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on the eigenvalue 0
 
@@ -67,7 +62,7 @@ lemma charpoly_nilpotent_tfae [IsNoetherian R M] (φ : Module.End R M) :
   tfae_have 2 → 3
   | h, m => by
     use finrank R M
-    suffices φ ^ finrank R M = 0 by simp only [this, LinearMap.zero_apply]
+    suffices φ ^ finrank R M = 0 by simp [this]
     simpa only [h, map_pow, aeval_X] using φ.aeval_self_charpoly
   tfae_have 3 → 1
   | h => by

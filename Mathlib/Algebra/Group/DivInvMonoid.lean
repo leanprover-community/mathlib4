@@ -10,9 +10,6 @@ public import Mathlib.Data.Int.Notation
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.OfNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Division monoids
 
@@ -24,8 +21,6 @@ or negation, up to `DivisionCommMonoid` and `SubtractionCommMonoid`. Group struc
 @[expose] public section
 
 assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
-
-open Function
 
 variable {G : Type*}
 

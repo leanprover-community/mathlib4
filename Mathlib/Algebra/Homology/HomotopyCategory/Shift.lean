@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.CategoryTheory.Shift.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The shift on cochain complexes and on the homotopy category
 
@@ -188,8 +185,6 @@ def shiftEval (n i i' : ℤ) (hi : n + i = i') :
 end CochainComplex
 
 namespace CategoryTheory
-
-open Category
 
 namespace Functor
 

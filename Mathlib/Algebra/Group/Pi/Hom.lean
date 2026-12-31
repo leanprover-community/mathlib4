@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Util.Delaborators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extra definitions about products of monoids and groups
 
@@ -22,7 +19,7 @@ This file defines various operations on products as bundled homomorphisms.
 
 assert_not_exists AddMonoidWithOne MonoidWithZero
 
-variable {ι α I : Type*}
+variable {ι I : Type*}
 variable {f : I → Type*} {M N : ι → Type*}
 
 section MulHom

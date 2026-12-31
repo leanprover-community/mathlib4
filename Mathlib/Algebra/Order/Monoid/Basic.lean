@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordered monoids
 
@@ -18,8 +15,6 @@ This file develops some additional material on ordered monoids.
 -/
 
 @[expose] public section
-
-open Function
 
 universe u
 

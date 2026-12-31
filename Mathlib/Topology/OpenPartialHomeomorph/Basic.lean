@@ -9,9 +9,6 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 public import Mathlib.Topology.PartialHomeomorph.Basic
 public import Mathlib.Topology.Sets.Opens
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial homeomorphisms: basic theory
 
@@ -24,7 +21,7 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-open Function Set Filter Topology
+open Set Filter Topology
 
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -183,7 +180,7 @@ theorem nhds_eq_comap_inf_principal {x} (hx : x ∈ e.source) :
   lift x to e.source using hx
   rw [← e.open_source.nhdsWithin_eq x.property, ← map_nhds_subtypeVal, ← map_comap_setCoe_val,
     e.toHomeomorphSourceTarget.nhds_eq_comap, nhds_subtype_eq_comap]
-  simp only [Function.comp_def, toHomeomorphSourceTarget_apply_coe, comap_comap]
+  simp [Function.comp_def, comap_comap]
 
 /-- If an open partial homeomorphism has source and target equal to univ, then it induces a
 homeomorphism between the whole spaces, expressed in this definition. -/

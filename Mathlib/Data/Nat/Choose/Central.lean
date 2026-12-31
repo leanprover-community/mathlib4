@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Ring
 
 import Mathlib.Data.Nat.GCD.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Central binomial coefficients
 
@@ -95,7 +92,7 @@ This bound is of interest because it appears in
 {cite "tochiori_bertrand"}[Tochiori's refinement of Erdős's proof of Bertrand's postulate].
 -/
 theorem four_pow_lt_mul_centralBinom (n : ℕ) (n_big : 4 ≤ n) : 4 ^ n < n * centralBinom n := by
-  induction n using Nat.strong_induction_on with | _ n IH
+  induction n using Nat.strong_induction_on with | ind n IH
   rcases lt_trichotomy n 4 with (hn | rfl | hn)
   · clear IH; exact False.elim ((not_lt.2 n_big) hn)
   · simp [centralBinom, choose]
@@ -122,7 +119,7 @@ theorem four_pow_le_two_mul_self_mul_centralBinom :
       4 ^ (n + 4) ≤ (n + 4) * centralBinom (n + 4) :=
         (four_pow_lt_mul_centralBinom _ le_add_self).le
       _ ≤ 2 * (n + 4) * centralBinom (n + 4) := by
-        rw [mul_assoc]; refine Nat.le_mul_of_pos_left _ zero_lt_two
+        rw [mul_assoc]; exact Nat.le_mul_of_pos_left _ zero_lt_two
 
 theorem four_pow_le_two_mul_add_one_mul_centralBinom (n : ℕ) :
     4 ^ n ≤ (2 * n + 1) * centralBinom n := by

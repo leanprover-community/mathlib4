@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Yoneda embedding of `CommMon C`
 -/
@@ -18,7 +15,8 @@ public section
 
 assert_not_exists MonoidWithZero
 
-open CategoryTheory MonoidalCategory Limits Opposite CartesianMonoidalCategory MonObj
+open CategoryTheory CartesianMonoidalCategory
+open scoped MonObj
 
 namespace CategoryTheory
 universe w v u

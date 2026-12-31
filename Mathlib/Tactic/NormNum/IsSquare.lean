@@ -8,9 +8,6 @@ module
 public meta import Batteries.Data.Nat.Basic
 public import Mathlib.Tactic.NormNum.GCD
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` extension for `IsSquare`
 
@@ -25,7 +22,7 @@ Probably, these extensions should go to different files.
 public meta section
 
 namespace Mathlib.Meta.NormNum
-open Qq
+open scoped Qq
 
 theorem isSquare_nat_of_isNat (a n : ℕ) (h : IsNat a n) (m : ℕ) (hm : m * m = n) :
     IsSquare a :=

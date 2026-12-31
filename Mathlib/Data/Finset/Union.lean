@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Fold
 public import Mathlib.Data.Multiset.Bind
 public import Mathlib.Order.SetNotation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unions of finite sets
 
@@ -102,7 +99,7 @@ variable [DecidableEq β] {s : Finset α} {t : Finset β} {f : α → β}
 set_option backward.privateInPublic true in
 private lemma pairwiseDisjoint_fibers : Set.PairwiseDisjoint ↑t fun a ↦ s.filter (f · = a) :=
   fun x' hx y' hy hne ↦ by
-    simp_rw [disjoint_left, mem_filter]; rintro i ⟨_, rfl⟩ ⟨_, rfl⟩; exact hne rfl
+    simp_rw [disjoint_left, mem_filter]; rintro i ⟨-, rfl⟩ ⟨-, rfl⟩; exact hne rfl
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in

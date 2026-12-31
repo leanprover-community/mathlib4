@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Transport
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Full monoidal subcategories
 
@@ -35,7 +32,7 @@ universe u v
 
 namespace CategoryTheory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 

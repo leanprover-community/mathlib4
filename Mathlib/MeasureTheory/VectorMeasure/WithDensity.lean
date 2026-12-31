@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import Mathlib.MeasureTheory.VectorMeasure.Relations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vector measure defined by an integral
 
@@ -28,13 +25,11 @@ the Radon-Nikodym theorem for signed measures.
 
 noncomputable section
 
-open scoped MeasureTheory NNReal ENNReal
+open scoped NNReal ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α}
 
 namespace MeasureTheory
-
-open TopologicalSpace
 
 variable {μ : Measure α}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

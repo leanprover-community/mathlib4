@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category `TopModuleCat R` of topological modules
 
@@ -117,6 +114,11 @@ abbrev ofHom {X Y : Type v}
     (f ≫ g).hom = g.hom.comp f.hom := rfl
 
 @[simp] lemma hom_id (X : TopModuleCat R) : hom (𝟙 X) = .id _ _ := rfl
+
+@[simp] lemma ofHom_id {X : Type v} [AddCommGroup X] [Module R X]
+  [TopologicalSpace X] [ContinuousAdd X] [ContinuousSMul R X] :
+  ofHom (ContinuousLinearMap.id R X) = 𝟙 (of R X) := rfl
+
 
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : TopModuleCat.{v} R) (f : A.Hom B) :=
@@ -291,8 +293,6 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The maps from the induced topology as homs in `TopModuleCat R`. -/
 def fromInduced (i) : induced f ⟶ X i :=
   ofHom (X := induced f) ⟨(f i).hom, continuous_iff_le_induced.mpr (iInf_le _ i)⟩
-
-open Limits
 
 /-- The cone of topological modules associated to a cone over the underlying modules, where
 the cone point is given the induced topology. This is limiting when the given cone is. -/

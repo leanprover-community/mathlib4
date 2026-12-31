@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Metric connections
 
 This file defines connections on a Riemannian vector bundle which are compatible with the ambient
@@ -43,8 +40,8 @@ metric `g` if and only if the differentiated metric tensor `∇ g` (defined by
   `CovariantDerivative.derivMetricTensor`, to be simply the covariant derivative of the
   metric tensor (considered as a section of `Hom(V, Hom(V, ℝ))`).
 -/
-open Bundle NormedSpace
-open scoped Manifold ContDiff
+open Bundle
+open scoped Manifold
 
 variable
   -- Let `M` be a real manifold modeled on `(E, H)`
@@ -67,7 +64,7 @@ In our definition, we ask for this identity to hold at each `x : M`, whenever `X
 differentiable at `x`.
 -/
 
-variable {σ σ' τ : Π x : M, V x}
+variable {σ τ : Π x : M, V x}
 
 local notation "⟪" σ ", " τ "⟫" => fun x ↦ inner ℝ (σ x) (τ x)
 

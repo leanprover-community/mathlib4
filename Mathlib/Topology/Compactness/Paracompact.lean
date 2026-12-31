@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Paracompact topological spaces
 
@@ -47,9 +44,10 @@ compact space, paracompact space, locally finite covering
 
 public section
 
-open Set Filter Function
+open Set
 
-open Filter Topology
+open Filter
+open scoped Topology
 
 universe u v w
 
@@ -58,6 +56,7 @@ finite refinement. We use the same universe for all types in the definition to a
 class like `ParacompactSpace.{u v}`. Due to lemma `precise_refinement` below, every open covering
 `s : α → Set X` indexed on `α : Type v` has a _precise_ locally finite refinement, i.e., a locally
 finite refinement `t : α → Set X` indexed on the same type such that each `∀ i, t i ⊆ s i`. -/
+@[pibase topology P000030]
 class ParacompactSpace (X : Type v) [TopologicalSpace X] : Prop where
   /-- Every open cover of a paracompact space assumes a locally finite refinement. -/
   locallyFinite_refinement :
@@ -140,7 +139,7 @@ theorem Homeomorph.paracompactSpace_iff (e : X ≃ₜ Y) : ParacompactSpace X �
 
 /--
 The product of a compact space and a paracompact space is a paracompact space. The formalization
-is based on https://dantopology.wordpress.com/2009/10/24/compact-x-paracompact-is-paracompact/
+is based on {url}`https://dantopology.wordpress.com/2009/10/24/compact-x-paracompact-is-paracompact/`
 with some minor modifications.
 
 This version assumes that `X` in `X × Y` is compact and `Y` is paracompact, see next lemma for the
@@ -297,7 +296,7 @@ instance (priority := 100) paracompact_of_locallyCompact_sigmaCompact [WeaklyLoc
     ⟨β, c, t, hto, htc, htf⟩
   exact ⟨β, t, fun x ↦ (hto x).1.2, htc, htf, fun b ↦ ⟨i <| c b, (hto b).2⟩⟩
 
-/-- **Dieudonné's theorem**: a paracompact R₁ space is normal.
+/-- *Dieudonné's theorem*: a paracompact R₁ space is normal.
 Formalization is based on the proof
 at [ncatlab](https://ncatlab.org/nlab/show/paracompact+Hausdorff+spaces+are+normal). -/
 instance (priority := 100) NormalSpace.of_paracompactSpace_r1Space

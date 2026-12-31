@@ -6,14 +6,7 @@ Authors: Ellen Arlt, Blair Shi, Sean Leather, Mario Carneiro, Johan Commelin, Lu
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
-
-import Mathlib.Data.Int.Cast.Basic
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Basic
-import Mathlib.Logic.Embedding.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Diagonal matrices
@@ -34,7 +27,7 @@ assert_not_exists Algebra TrivialStar
 universe u u' v w
 
 variable {l m n : Type*}
-variable {R : Type*} {S : Type*} {α : Type v} {β : Type w}
+variable {R : Type*} {α : Type v} {β : Type w}
 
 namespace Matrix
 
@@ -52,6 +45,7 @@ This is available in bundled forms as:
 * `Matrix.diagonalRingHom`
 * `Matrix.diagonalAlgHom`
 -/
+@[wikidata Q332791]
 def diagonal [Zero α] (d : n → α) : Matrix n n α :=
   of fun i j => if i = j then d i else 0
 
@@ -258,7 +252,7 @@ protected theorem map_one [Zero β] [One β] (f : α → β) (h₀ : f 0 = 0) (h
   split_ifs <;> simp [h₀, h₁]
 
 theorem one_eq_pi_single {i j} : (1 : Matrix n n α) i j = Pi.single (M := fun _ => α) i 1 j := by
-  simp only [Matrix.one_apply, Pi.single_apply, eq_comm]
+  simp [Matrix.one_apply, Pi.single_apply, eq_comm]
 
 end One
 
@@ -342,8 +336,6 @@ theorem diag_map {f : α → β} {A : Matrix n n α} : diag (A.map f) = f ∘ di
 end Diag
 
 end Matrix
-
-open Matrix
 
 namespace Matrix
 

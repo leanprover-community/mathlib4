@@ -4,6 +4,9 @@ module
 
 import all MathlibTest.Linter.DeprecatedModule.ImportBase -- deprecated_module: ignore
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 This file imports a deprecated module with `import all`.
 -/

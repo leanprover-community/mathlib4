@@ -11,11 +11,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.Star
 
-import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Topological properties of matrices
@@ -54,6 +50,9 @@ instance [TopologicalSpace R] : TopologicalSpace (Matrix m n R) :=
 
 instance [TopologicalSpace R] [T2Space R] : T2Space (Matrix m n R) :=
   inferInstanceAs <| T2Space (m → n → R)
+
+instance [TopologicalSpace R] [CompactSpace R] : CompactSpace (Matrix m n R) :=
+  inferInstanceAs <| CompactSpace (m → n → R)
 
 /-- The topology on finite matrices over a discrete space is discrete. -/
 instance [TopologicalSpace R] [Finite m] [Finite n] [DiscreteTopology R] :
@@ -113,6 +112,41 @@ lemma continuous_matrixOf [TopologicalSpace α] {f : α → m → n → R} :
 
 @[fun_prop]
 alias ⟨_, Continuous.matrixOf⟩ := continuous_matrixOf
+
+lemma continuous_matrixRow [TopologicalSpace α] {f : α → Matrix m n R} :
+    Continuous (fun x ↦ (f x).row) ↔ Continuous f := by
+  rfl
+
+@[fun_prop]
+alias ⟨_, Continuous.matrixRow⟩ := continuous_matrixRow
+
+lemma continuous_matrixCol [TopologicalSpace α] {f : α → Matrix m n R} :
+    Continuous (fun x ↦ (f x).col) ↔ Continuous f := by
+  simp_rw [← continuous_matrixRow, continuous_pi_iff]
+  rw [forall_comm]
+  rfl
+
+@[fun_prop]
+alias ⟨_, Continuous.matrixCol⟩ := continuous_matrixCol
+
+/-- `Matrix.of` bundled as a homeomorphism. -/
+@[expose] def Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R where
+  toEquiv := Matrix.of
+
+@[simp]
+lemma Matrix.coe_ofHomeomorph :
+    ⇑(Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R) = Matrix.of :=
+  rfl
+
+@[simp]
+lemma Matrix.coe_ofHomeomorph_symm :
+    ⇑(Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R).symm = Matrix.of.symm :=
+  rfl
+
+@[simp]
+lemma Matrix.toEquiv_ofHomeomorph :
+    (Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R).toEquiv = Matrix.of :=
+  rfl
 
 @[continuity, fun_prop]
 theorem Continuous.matrix_map [TopologicalSpace S] {A : X → Matrix m n S} {f : S → R}

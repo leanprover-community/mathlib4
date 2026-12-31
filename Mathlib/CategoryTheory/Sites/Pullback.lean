@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Sites.Continuous
 
 import Mathlib.CategoryTheory.Sites.LeftExact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pullback of sheaves
 
@@ -88,7 +85,7 @@ def sheafPullbackIso [HasWeakSheafify K A] :
   Adjunction.leftAdjointUniq (Functor.sheafAdjunctionContinuous G A J K)
     (sheafAdjunctionContinuous G A J K)
 
-variable [RepresentablyFlat G] [HasSheafify K A] [HasSheafify J A]
+variable [HasSheafify K A] [HasSheafify J A]
   [PreservesFiniteLimits (G.op.lan : (_ ⥤ _ ⥤ A))]
 
 instance : PreservesFiniteLimits (sheafPullback G A J K) := by

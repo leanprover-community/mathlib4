@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Distributive.Monoidal
 public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Distributive categories
 
@@ -39,8 +36,9 @@ monoidal distributive.
 
 ## References
 
-- {cite "cockett1993"}[J.R.B.Cockett, Introduction to distributive categories, 1993]
-- {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
+* {cite "cockett1993"}[J. R. B. Cockett, _Introduction to distributive categories_]
+* {cite "CARBONI1993145"}[A. Carboni, S. Lack, R. F. C. Walters, _Introduction to extensive and
+  distributive categories_]
 -/
 
 public section
@@ -51,7 +49,8 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory Distributive CartesianMonoidalCategory
+open Limits CartesianMonoidalCategory
+open scoped MonoidalCategory Distributive
 
 variable (C : Type u) [Category.{v} C] [CartesianMonoidalCategory C] [HasBinaryCoproducts C]
 

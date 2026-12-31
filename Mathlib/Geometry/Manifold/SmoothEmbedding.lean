@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Manifold.Immersion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Smooth embeddings
 
 In this file, we define `C^n` embeddings between `C^n` manifolds.
@@ -35,8 +32,8 @@ This will be useful to define embedded submanifolds.
   `IsSmoothEmbeddingAt`. (Besides, it would be equivalent to being an immersion at `x`.)
 * Note that being a smooth embedding is a stronger condition than being a smooth map
   which is a topological embedding. Even being a homeomorphism and a smooth map is not sufficient.
-  See e.g. https://math.stackexchange.com/a/2583667 and
-  https://math.stackexchange.com/a/3769328 for counterexamples.
+  See e.g. {url}`https://math.stackexchange.com/a/2583667` and
+  {url}`https://math.stackexchange.com/a/3769328` for counterexamples.
 
 ## TODO
 
@@ -76,7 +73,7 @@ structure IsSmoothEmbedding (f : M → N) where
 
 namespace IsSmoothEmbedding
 
-variable {f g : M → N}
+variable {f : M → N}
 
 protected lemma id [IsManifold I n M] : IsSmoothEmbedding I I n (@id M) := ⟨.id, .id⟩
 

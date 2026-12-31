@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.Echelon.Bareiss
 public import Mathlib.Tactic.Echelon.Bareiss
 public import Mathlib.Tactic.Matrix.Parsing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `eval_rank`: rank of matrix literals by Bareiss elimination
 
@@ -22,7 +19,8 @@ the rank of a matrix literal with non-symbolic entries through an
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean Meta Elab
+open scoped Qq
 
 namespace Mathlib.Tactic.Echelon
 

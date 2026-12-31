@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Functors that are linear with respect to an action
 
 Given a monoidal category `C` acting on the left or on the right on categories
@@ -42,7 +39,7 @@ open MonoidalCategory
 
 section leftAction
 
-open MonoidalLeftAction
+open scoped MonoidalLeftAction
 
 /-- `F.LaxLinear C` equips `F : D ⥤ D'` with a family of morphisms
 `μₗ F : ∀ (c : C) (d : D), c ⊙ₗ F.obj d ⟶ F.obj (c ⊙ₗ d)`
@@ -204,7 +201,7 @@ end leftAction
 
 section rightAction
 
-open MonoidalRightAction
+open scoped MonoidalRightAction
 
 /-- `F.LaxLinear C` equips `F : D ⥤ D'` with a family of morphisms
 `μₗ F : ∀ (c : C) (d : D), c ⊙ₗ F.obj d ⟶ F.obj (c ⊙ₗ d)`
