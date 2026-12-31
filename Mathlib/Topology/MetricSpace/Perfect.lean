@@ -194,6 +194,7 @@ lemma of_forall_exists_subset (hT : IsBernsteinSet p T)
     let ⟨_, hPQ, hP, hPc⟩ := hqp Q hQ hQc
     (hT.sdiff_nonempty hP hPc).mono <| sdiff_subset_sdiff_left hPQ
 
+@[gcongr]
 protected lemma anti (hqp : ∀ Q, q Q → p Q) (hT : IsBernsteinSet p T) : IsBernsteinSet q T :=
   hT.of_forall_exists_subset fun Q hQ hQc ↦ ⟨Q, subset_rfl, hqp Q hQ, hQc⟩
 
