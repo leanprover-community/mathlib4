@@ -79,9 +79,6 @@ lemma intCast_injOn_Ico : InjOn (Int.cast : ℤ → R) (Ico 0 p) := by
   exact natCast_injOn_Iio _ _ ha hb hab
 
 end AddGroupWithOne
-end CharP
-
-namespace CharP
 
 section NonAssocSemiring
 

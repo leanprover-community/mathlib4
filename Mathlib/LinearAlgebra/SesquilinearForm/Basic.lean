@@ -297,10 +297,6 @@ end Semiring
 
 end Alternating
 
-end LinearMap
-
-namespace LinearMap
-
 /-! ### Adjoint pairs -/
 
 section AdjointPair

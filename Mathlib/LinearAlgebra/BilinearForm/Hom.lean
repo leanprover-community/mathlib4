@@ -85,10 +85,6 @@ end ToLin'
 
 end BilinForm
 
-end LinearMap
-
-namespace LinearMap
-
 variable {R' : Type*} [CommSemiring R'] [Algebra R' R] [Module R' M] [IsScalarTower R' R M]
 
 /-- Apply a linear map on the output of a bilinear form. -/

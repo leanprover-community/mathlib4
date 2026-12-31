@@ -1318,10 +1318,6 @@ theorem domCongr_trans [AddCommMonoid M] (e : α ≃ β) (f : β ≃ γ) :
       (Finsupp.domCongr (e.trans f) : (α →₀ M) ≃+ _) :=
   AddEquiv.ext fun _ => (equivMapDomain_trans _ _ _).symm
 
-end Finsupp
-
-namespace Finsupp
-
 /-! ### Declarations about sigma types -/
 
 section Sigma

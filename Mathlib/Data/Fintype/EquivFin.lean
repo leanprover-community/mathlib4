@@ -103,10 +103,6 @@ def truncFinBijection (α) [Fintype α] : Trunc { f : Fin (card α) → α // Bi
       (fun l (h : ∀ x : α, x ∈ l) (nd : l.Nodup) => Trunc.mk (nd.getBijectionOfForallMemList _ h))
       mem_univ_val univ.nodup
 
-end Fintype
-
-namespace Fintype
-
 section
 
 variable [Fintype α] [Fintype β]

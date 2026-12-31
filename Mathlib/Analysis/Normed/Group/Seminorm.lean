@@ -809,10 +809,6 @@ instance : SemilatticeSup (GroupNorm E) :=
 
 end Group
 
-end GroupNorm
-
-namespace GroupNorm
-
 variable [Group E] [DecidableEq E]
 
 @[to_additive instOne]
