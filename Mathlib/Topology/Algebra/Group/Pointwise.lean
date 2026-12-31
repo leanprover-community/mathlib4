@@ -150,7 +150,7 @@ section SeparatelyContinuousMul
 variable [TopologicalSpace G] [Group G] [SeparatelyContinuousMul G]
 
 @[to_additive]
-theorem closure_subset_mul_left_of_mem_nhds_one_of_isSelfInv {s : Set G} (s' : Set G)
+protected theorem Set.IsSelfInv.closure_subset_mul_left_of_mem_nhds_one {s : Set G} (s' : Set G)
     (hs₀ : s ∈ 𝓝 1) (h_symm : IsSelfInv s) :
     closure s' ⊆ s * s' := by
   intro y hy
@@ -159,8 +159,12 @@ theorem closure_subset_mul_left_of_mem_nhds_one_of_isSelfInv {s : Set G} (s' : S
       (by simpa using (isOpenMap_mul_right y).image_mem_nhds hs₀)
   simpa using Set.mul_mem_mul (h_symm.inv_mem hb) hc
 
+@[to_additive, deprecated (since := "2026-09-14")]
+alias closure_subset_mul_left_of_mem_nhds_one_of_inv :=
+  Set.IsSelfInv.closure_subset_mul_left_of_mem_nhds_one
+
 @[to_additive]
-theorem closure_subset_mul_right_of_mem_nhds_one_of_isSelfInv (s : Set G) {s' : Set G}
+protected theorem Set.IsSelfInv.closure_subset_mul_right_of_mem_nhds_one (s : Set G) {s' : Set G}
     (hs'₀ : s' ∈ 𝓝 1) (h_symm : IsSelfInv s') :
     closure s ⊆ s * s' := by
   intro y hy
@@ -169,33 +173,29 @@ theorem closure_subset_mul_right_of_mem_nhds_one_of_isSelfInv (s : Set G) {s' : 
       (by simpa using (isOpenMap_mul_left y).image_mem_nhds hs'₀)
   simpa using Set.mul_mem_mul hc (h_symm.inv_mem hb)
 
-@[to_additive]
-theorem closure_subset_of_mem_nhds_one_of_isSelfInv_mul_left_subset {s s' t : Set G}
-    (hs₀ : s ∈ 𝓝 1) (h_symm : IsSelfInv s) (hs : s * s' ⊆ t) :
-    closure s' ⊆ t :=
-  closure_subset_mul_left_of_mem_nhds_one_of_isSelfInv s' hs₀ h_symm |>.trans hs
-
-@[to_additive]
-theorem closure_subset_of_mem_nhds_one_of_isSelfInv_mul_right_subset {s s' t : Set G}
-    (hs'₀ : s' ∈ 𝓝 1) (h_symm : IsSelfInv s') (hs : s * s' ⊆ t) :
-    closure s ⊆ t :=
-  closure_subset_mul_right_of_mem_nhds_one_of_isSelfInv s hs'₀ h_symm |>.trans hs
-
-@[to_additive, deprecated (since := "2026-09-14")]
-alias closure_subset_mul_left_of_mem_nhds_one_of_inv :=
-  closure_subset_mul_left_of_mem_nhds_one_of_isSelfInv
-
 @[to_additive, deprecated (since := "2026-09-14")]
 alias closure_subset_mul_right_of_mem_nhds_one_of_inv :=
-  closure_subset_mul_right_of_mem_nhds_one_of_isSelfInv
+  Set.IsSelfInv.closure_subset_mul_right_of_mem_nhds_one
+
+@[to_additive]
+protected theorem Set.IsSelfInv.closure_subset_of_mem_nhds_one_of_mul_left_subset {s s' t : Set G}
+    (hs₀ : s ∈ 𝓝 1) (h_symm : IsSelfInv s) (hs : s * s' ⊆ t) :
+    closure s' ⊆ t :=
+  h_symm.closure_subset_mul_left_of_mem_nhds_one s' hs₀ |>.trans hs
 
 @[to_additive, deprecated (since := "2026-09-14")]
 alias closure_subset_of_mem_nhds_one_of_inv_mul_left_subset :=
-  closure_subset_of_mem_nhds_one_of_isSelfInv_mul_left_subset
+  Set.IsSelfInv.closure_subset_of_mem_nhds_one_of_mul_left_subset
+
+@[to_additive]
+protected theorem Set.IsSelfInv.closure_subset_of_mem_nhds_one_of_mul_right_subset
+    {s s' t : Set G} (hs'₀ : s' ∈ 𝓝 1) (h_symm : IsSelfInv s') (hs : s * s' ⊆ t) :
+    closure s ⊆ t :=
+  h_symm.closure_subset_mul_right_of_mem_nhds_one s hs'₀ |>.trans hs
 
 @[to_additive, deprecated (since := "2026-09-14")]
 alias closure_subset_of_mem_nhds_one_of_inv_mul_right_subset :=
-  closure_subset_of_mem_nhds_one_of_isSelfInv_mul_right_subset
+  Set.IsSelfInv.closure_subset_of_mem_nhds_one_of_mul_right_subset
 
 end SeparatelyContinuousMul
 
@@ -311,14 +311,14 @@ lemma IsOpen.mul_closure_one_eq {U : Set G} (hU : IsOpen U) :
 @[to_additive]
 theorem closure_subset_mul_right_of_mem_nhds_one {V : Set G} (U : Set G) (hV : V ∈ 𝓝 1) :
     closure U ⊆ U * V := by
-  apply closure_subset_mul_right_of_mem_nhds_one_of_isSelfInv U
+  apply Set.IsSelfInv.closure_subset_mul_right_of_mem_nhds_one U
     (Filter.inter_mem hV (inv_mem_nhds_one _ hV)) isSelfInv_inter_inv |>.trans
   gcongr; simp
 
 @[to_additive]
 theorem closure_subset_mul_left_of_mem_nhds_one {U : Set G} (V : Set G) (hU : U ∈ 𝓝 1) :
     closure V ⊆ U * V := by
-  apply closure_subset_mul_left_of_mem_nhds_one_of_isSelfInv V
+  apply Set.IsSelfInv.closure_subset_mul_left_of_mem_nhds_one V
     (Filter.inter_mem hU (inv_mem_nhds_one _ hU)) isSelfInv_inter_inv |>.trans
   gcongr; simp
 

@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Combinatorics.Additive.CovBySMul
 public import Mathlib.Combinatorics.Additive.SmallTripling
 
+import Mathlib.Algebra.Group.Pointwise.Set.SelfInv
 import Mathlib.Combinatorics.Additive.RuzsaCovering
 
 /-!
@@ -71,6 +72,9 @@ structure IsApproximateSubgroup (K : ℝ) (A : Set G) : Prop where
   sq_covBySMul : CovBySMul G K (A ^ 2) A
 
 namespace IsApproximateSubgroup
+
+@[to_additive, deprecated (since := "2026-09-14")]
+alias inv_eq_self := isSelfInv
 
 @[to_additive] lemma nonempty (hA : IsApproximateSubgroup K A) : A.Nonempty := ⟨1, hA.one_mem⟩
 
@@ -183,9 +187,6 @@ lemma pow_inter_pow (hA : IsApproximateSubgroup K A) (hB : IsApproximateSubgroup
     calc
       (A ^ m ∩ B ^ n) ^ 2 ⊆ (A ^ m) ^ 2 ∩ (B ^ n) ^ 2 := Set.inter_pow_subset
       _ = A ^ (2 * m) ∩ B ^ (2 * n) := by simp [pow_mul']
-
-@[to_additive, deprecated (since := "2026-09-14")]
-alias inv_eq_self := isSelfInv
 
 end IsApproximateSubgroup
 
