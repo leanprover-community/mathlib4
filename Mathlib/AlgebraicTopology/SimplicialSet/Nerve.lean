@@ -272,11 +272,9 @@ lemma mem_range_nerveMap_app_iff_of_orderEmbedding
     exact fun i ↦ ⟨y.obj i, rfl⟩
   · simp only [Set.mem_range] at hy
     choose x hx using hy
-    let f : Fin (n + 1) →o X :=
-      { toFun := x
-        monotone' a b h := by
-          simpa only [← OrderEmbedding.le_iff_le f, hx] using y.monotone h }
-    exact ⟨f.monotone.functor, by ext; apply hx⟩
+    have hx' : Monotone x := fun a b h ↦ by
+      simpa only [← OrderEmbedding.le_iff_le f, hx] using y.monotone h
+    exact ⟨hx'.functor, by ext; apply hx⟩
 
 end nerve
 
