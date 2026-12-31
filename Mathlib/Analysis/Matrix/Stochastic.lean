@@ -22,20 +22,11 @@ bounds. Norms are the `L∞` operator norm, from `Matrix.Norms.Operator`.
 
 * `Matrix.linfty_opNorm_eq_one_of_mem_rowStochastic`: a nonempty row-stochastic matrix has `L∞`
   operator norm `1`.
-* `Matrix.linfty_opNorm_le_one_of_mem_rowStochastic`: a row-stochastic matrix has `L∞` operator
-  norm at most `1`.
-* `Matrix.norm_mulVec_le_of_mem_rowStochastic`: a row-stochastic matrix is nonexpansive for
-  `Matrix.mulVec`.
-* `Matrix.spectralRadius_le_one_of_mem_rowStochastic`,
-  `Matrix.spectralRadius_le_one_of_mem_colStochastic`: a row- or column-stochastic matrix has
-  spectral radius at most `1`.
-* `Matrix.gelfandRadius_le_one_of_mem_rowStochastic`,
-  `Matrix.gelfandRadius_le_one_of_mem_colStochastic`: a row- or column-stochastic matrix has
-  Gelfand radius at most `1`. For a real matrix, this bounds the moduli of all its complex
-  eigenvalues, whereas `spectralRadius ℝ` only sees the real ones.
-* `Matrix.gelfandRadius_eq_one_of_mem_rowStochastic`,
-  `Matrix.gelfandRadius_eq_one_of_mem_colStochastic`: a nonempty row- or column-stochastic matrix
-  has Gelfand radius `1`.
+* `Matrix.spectralRadius_le_one_of_mem_rowStochastic`: a row-stochastic matrix has spectral radius
+  at most `1`.
+* `Matrix.gelfandRadius_eq_one_of_mem_rowStochastic`: a nonempty row-stochastic matrix has Gelfand
+  radius `1`. For a real matrix, this bounds the moduli of all its complex eigenvalues, whereas
+  `spectralRadius ℝ` only sees the real ones.
 -/
 
 @[expose] public section
