@@ -486,23 +486,17 @@ lemma ModuleCat.depth_quotient_ofList_smul_top_add_length_eq_depth (N M : Module
     (rs : List R) (reg : IsWeaklyRegular M rs) (h : ∀ r ∈ rs, r ∈ Module.annihilator R N) :
     N.depth ↧(M ⧸ (Ideal.ofList rs) • (⊤ : Submodule R M)) + rs.length =
     N.depth M := by
-  generalize len : rs.length = n
-  induction n generalizing M rs with
-  | zero =>
-    rw [List.length_eq_zero_iff.mp len, Ideal.ofList_nil, Submodule.bot_smul]
+  induction rs generalizing M with
+  | nil =>
+    rw [Ideal.ofList_nil, Submodule.bot_smul]
     simpa using depth_eq_of_iso_right N (Submodule.quotEquivOfEqBot ⊥ rfl).toModuleIso
-  | succ n hn =>
-    match rs with
-    | [] => simp at len
-    | x :: rs' =>
-      simp only [Nat.cast_add, Nat.cast_one]
-      simp only [List.length_cons, Nat.add_right_cancel_iff] at len
-      have : IsSMulRegular M x := ((isWeaklyRegular_cons_iff M _ _).mp reg).1
-      rw [depth_eq_of_iso_right N
-        (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M x rs').toModuleIso,
-        ← depth_quotSMulTop_add_one_eq_depth N M this (h x List.mem_cons_self),
-        ← hn ↧(QuotSMulTop x M) rs' ((isWeaklyRegular_cons_iff M _ _).mp reg).2
-        (fun r hr ↦ h r (List.mem_cons_of_mem x hr)) len, add_assoc]
+  | cons x rs ih =>
+    rw [isWeaklyRegular_cons_iff] at reg
+    rw [List.forall_mem_cons] at h
+    rw [depth_eq_of_iso_right N
+        (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M x rs).toModuleIso,
+      ← depth_quotSMulTop_add_one_eq_depth N M reg.1 h.1,
+      ← ih ↧(QuotSMulTop x M) reg.2 h.2, List.length_cons, Nat.cast_succ, add_assoc]
 
 lemma Ideal.depth_quotient_ofList_smul_top_add_length_eq_depth (I : Ideal R)
     (M : ModuleCat.{v} R) (rs : List R) (reg : IsWeaklyRegular M rs) (h : ∀ r ∈ rs, r ∈ I) :
