@@ -1811,7 +1811,9 @@ public import Mathlib.Analysis.CStarAlgebra.Exponential
 public import Mathlib.Analysis.CStarAlgebra.Extreme
 public import Mathlib.Analysis.CStarAlgebra.Fuglede
 public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
-public import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+public import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal.Hom
+public import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal.Space
+public import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal.Vector
 public import Mathlib.Analysis.CStarAlgebra.Hom
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
