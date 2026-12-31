@@ -31,7 +31,7 @@ public section
 
 noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open CategoryTheory Limits
 
 universe u
 

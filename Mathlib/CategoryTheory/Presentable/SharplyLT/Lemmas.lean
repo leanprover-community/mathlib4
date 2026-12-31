@@ -27,7 +27,7 @@ that is sharply greater than all the cardinals in the family.
 
 universe u
 
-open CategoryTheory Limits
+open CategoryTheory
 
 namespace CategoryTheory.CardinalDirectedPoset.SetCardinalLT
 

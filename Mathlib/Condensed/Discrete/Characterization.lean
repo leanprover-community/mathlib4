@@ -35,7 +35,7 @@ public section
 
 universe u
 
-open CategoryTheory Limits Functor FintypeCat
+open CategoryTheory Limits Functor
 
 namespace Condensed
 
@@ -49,8 +49,6 @@ abbrev IsDiscrete (X : Condensed.{u} C) := X.IsConstant (coherentTopology CompHa
 end Condensed
 
 namespace CondensedSet
-
-open CompHausLike.LocallyConstant
 
 lemma mem_locallyConstant_essImage_of_isColimit_mapCocone (X : CondensedSet.{u})
     (h : ∀ S : Profinite.{u}, IsColimit <|
@@ -69,8 +67,6 @@ sets to sets.
 noncomputable abbrev LocallyConstant.adjunction :
     CondensedSet.LocallyConstant.functor ⊣ Condensed.underlying (Type (u + 1)) :=
   CompHausLike.LocallyConstant.adjunction _ _
-
-open Condensed
 
 open CondensedSet.LocallyConstant List in
 theorem isDiscrete_tfae (X : CondensedSet.{u}) :

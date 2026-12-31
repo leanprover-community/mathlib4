@@ -42,7 +42,7 @@ noncomputable section
 universe u
 namespace UniformSpace.Completion
 
-open IsDenseInducing UniformSpace Function
+open Function
 
 section one_and_mul
 variable (α : Type*) [Ring α] [UniformSpace α]
@@ -228,8 +228,6 @@ end CommRing
 end UniformSpace.Completion
 
 namespace UniformSpace
-
-variable {α : Type*}
 
 -- TODO: move (some of) these results to the file about topological rings
 theorem inseparableSetoid_ring (α) [Ring α] [TopologicalSpace α] [IsTopologicalRing α] :

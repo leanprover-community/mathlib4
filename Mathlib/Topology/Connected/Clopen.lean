@@ -25,12 +25,12 @@ to clopen sets.
 
 @[expose] public section
 
-open Set Function Topology TopologicalSpace
+open Set Function Topology
 
 universe u v
 
 variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
-  {s t u v : Set X}
+  {s : Set X}
 
 section Preconnected
 
@@ -556,7 +556,6 @@ section
 
 variable {ι : Type*} {U : ι → Set X} (hclopen : ∀ i, IsClopen (U i))
   (hdisj : Pairwise (Disjoint on U)) (hunion : ⋃ i, U i = Set.univ)
-  (hconn : ∀ i, IsPreconnected (U i))
 
 include hclopen hdisj hunion in
 /-- A pairwise disjoint cover by clopens partitions the connected components. -/

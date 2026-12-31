@@ -71,7 +71,7 @@ end SMulWithZero
 
 section IsOrderedModule
 
-variable [IsOrderedRing R] [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M]
+variable [AddCommMonoid M] [PartialOrder M]
   [SMulWithZero R M]
 
 instance instIsOrderedModule [hM : IsOrderedModule R M] : IsOrderedModule R≥0 M where

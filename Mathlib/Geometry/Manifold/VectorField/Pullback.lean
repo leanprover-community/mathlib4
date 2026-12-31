@@ -41,7 +41,7 @@ a function from `M` to its tangent bundle through a coercion, as in:
 
 @[expose] public section
 
-open Set Function Filter
+open Set
 open scoped Topology Manifold ContDiff
 
 noncomputable section
@@ -64,7 +64,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H'' : Type*} [TopologicalSpace H''] {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {I'' : ModelWithCorners 𝕜 E'' H''}
   {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H'' M'']
-  {f : M → M'} {s t : Set M} {x x₀ : M}
+  {f : M → M'} {s : Set M} {x x₀ : M}
 
 instance {n : ℕ} [n.AtLeastTwo] [IsManifold I (minSmoothness 𝕜 (ofNat(n))) M] :
     IsManifold I (ofNat(n)) M :=

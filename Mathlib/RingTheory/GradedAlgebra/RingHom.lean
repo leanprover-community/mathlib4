@@ -130,8 +130,6 @@ end coe
 
 section
 
-variable (f : 𝒜 →+*ᵍ ℬ)
-
 protected theorem congr_fun {f g : 𝒜 →+*ᵍ ℬ} (h : f = g) (x : A) : f x = g x :=
   congr($h x)
 

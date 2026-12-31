@@ -23,7 +23,7 @@ The counit is an isomorphism for compactly generated spaces, and we conclude tha
 
 universe u
 
-open Condensed CategoryTheory CompHaus
+open CategoryTheory CompHaus
 
 variable (X : CondensedSet.{u})
 

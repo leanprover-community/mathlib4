@@ -166,8 +166,6 @@ end
 
 /-! ### Actions _by_ the opposite type (right actions) -/
 
-open MulOpposite
-
 @[to_additive]
 instance Semigroup.opposite_smulCommClass [Semigroup α] : SMulCommClass αᵐᵒᵖ α α where
   smul_comm _ _ _ := mul_assoc _ _ _

@@ -133,8 +133,6 @@ In the future, it would be good to make the corresponding typeclasses in
 
 assert_not_exists Field Finset
 
-open OrderDual
-
 variable (α β : Type*)
 
 section Defs

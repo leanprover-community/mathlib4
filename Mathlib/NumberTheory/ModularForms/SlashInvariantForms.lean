@@ -20,15 +20,13 @@ open scoped Finset
 
 @[expose] public section
 
-open Complex UpperHalfPlane ModularForm
+open UpperHalfPlane ModularForm
 
 open scoped MatrixGroups
 
 noncomputable section
 
 section SlashInvariantForms
-
-open ModularForm
 
 variable (F : Type*) (Γ : outParam <| Subgroup (GL (Fin 2) ℝ)) (k : outParam ℤ)
 
@@ -62,7 +60,7 @@ instance (priority := 100) SlashInvariantFormClass.slashInvariantForm :
     SlashInvariantFormClass (SlashInvariantForm Γ k) Γ k where
   slash_action_eq := SlashInvariantForm.slash_action_eq'
 
-variable {F Γ k}
+variable {Γ k}
 
 @[simp]
 theorem SlashInvariantForm.toFun_eq_coe {f : SlashInvariantForm Γ k} : f.toFun = (f : ℍ → ℂ) :=

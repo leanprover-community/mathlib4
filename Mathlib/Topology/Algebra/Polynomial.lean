@@ -152,7 +152,7 @@ theorem _root_.isClosedMap_pow [ProperSpace R] (n : ℕ) : IsClosedMap fun x : R
 
 section Roots
 
-open Polynomial NNReal
+open scoped NNReal
 
 variable {F K : Type*} [CommRing F] [SeminormedCommRing K] [IsDomain K]
 

@@ -18,7 +18,7 @@ This file provides the implementation of the normalization given in
 
 public meta section
 
-open Lean Meta Elab Qq
+open scoped Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike Bicategory
 
 namespace Mathlib.Tactic.Bicategory
@@ -30,7 +30,7 @@ universe w v u
 variable {B : Type u} [Bicategory.{w, v} B]
 
 variable {a b c d : B}
-variable {f f' g h i j : a ⟶ b}
+variable {f g h i j : a ⟶ b}
 
 @[nolint synTaut]
 theorem evalComp_nil_nil (α : f ≅ g) (β : g ≅ h) :
@@ -156,8 +156,6 @@ theorem eval_bicategoricalComp
   simp [e_η, e_θ, e_αθ, e_ηαθ]
 
 end
-
-open Mor₂Iso
 
 instance : MkEvalComp BicategoryM where
   mkEvalCompNilNil α β := do

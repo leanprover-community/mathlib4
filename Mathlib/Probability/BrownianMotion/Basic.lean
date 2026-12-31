@@ -55,7 +55,7 @@ pre-Brownian motion, Brownian motion, Markov property
 public section
 
 open MeasureTheory ProbabilityTheory.BrownianReal
-open scoped ENNReal NNReal Topology
+open scoped NNReal Topology
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {B X : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
 

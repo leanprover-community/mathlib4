@@ -62,12 +62,12 @@ assert_not_exists Module Field
 noncomputable section
 
 open Function Cardinal Set Equiv Order
-open scoped Cardinal InitialSeg
+open scoped InitialSeg
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {γ : Type w}
-  {r : α → α → Prop} {s : β → β → Prop} {t : γ → γ → Prop}
+variable {α : Type u} {β : Type v}
+  {r : α → α → Prop}
 
 /-! ### Definition of ordinals -/
 
