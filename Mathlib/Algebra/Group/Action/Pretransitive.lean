@@ -14,10 +14,10 @@ This file defines a typeclass for pretransitive group actions.
 
 ## Notation
 
-- `a • b` is used as notation for `SMul.smul a b`.
-- `a +ᵥ b` is used as notation for `VAdd.vadd a b`.
+* `a • b` is used as notation for `SMul.smul a b`.
+* `a +ᵥ b` is used as notation for `VAdd.vadd a b`.
 
-## Implementation details
+## Implementation notes
 
 This file should avoid depending on other parts of `GroupTheory`, to avoid import cycles.
 More sophisticated lemmas belong in `GroupTheory.GroupAction`.
@@ -31,7 +31,7 @@ public section
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
+open Function (Surjective)
 
 variable {M G α β : Type*}
 
@@ -66,7 +66,7 @@ instance MulAction.instIsPretransitiveOfSubsingleton
     {M α : Type*} [Monoid M] [MulAction M α] [Subsingleton α] :
     MulAction.IsPretransitive M α where
   exists_smul_eq x y := ⟨1, by
-    simp only [one_smul, Subsingleton.elim x y] ⟩
+    simp [Subsingleton.elim x y] ⟩
 
 namespace MulAction
 variable (M) [SMul M α] [IsPretransitive M α]
@@ -123,8 +123,6 @@ end CompatibleScalar
 /-! ### `Additive`, `Multiplicative` -/
 
 section
-
-open Additive Multiplicative
 
 instance Additive.addAction_isPretransitive [Monoid α] [MulAction α β]
     [MulAction.IsPretransitive α β] : AddAction.IsPretransitive (Additive α) β :=

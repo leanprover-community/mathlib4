@@ -6,8 +6,10 @@ Authors: Bingyu Xia
 
 module
 
-public import Mathlib.Algebra.Torsor.Defs
-public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.Algebra.Algebra.Prod
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.LocalRing.Defs
 
 import Mathlib.Algebra.Ring.Subring.Units
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
@@ -23,7 +25,6 @@ suitable conditions.
 
 * `RingHom.pullback`: The pullback of two ring homomorphisms `f : R →+* T` and `g : S →+* T`,
   defined as the subring of `R × S` consisting of pairs `(r, s)` such that `f r = g s`.
-
 * `RingHom.pullbackFst`, `RingHom.pullbackSnd`: The canonical projection maps from the
   pullback to `R` and `S`.
 
@@ -31,13 +32,11 @@ suitable conditions.
 
 * `RingHom.isLocalRing_eqLocus`: The equalizer of two ring homomorphisms from a local
   ring is again a local ring.
-
 * `RingHom.isLocalRing_pullback`: The pullback of `f : R →+* T` and `g : S →+* T` is a
   local ring, provided that `R` is a local ring and `g` is a local homomorphism.
-
 -/
 
-@[expose] public section
+public section
 
 namespace RingHom
 
@@ -63,6 +62,7 @@ theorem pullback_comm_sq (f : R →+* T) (g : S →+* T) :
     f.comp (f.pullbackFst g) = g.comp (f.pullbackSnd g) :=
   ext fun x ↦ x.prop
 
+set_option backward.isDefEq.respectTransparency.types false in
 theorem isUnit_pullback_mk_iff (f : R →+* T) (g : S →+* T) {a : R × S} (a_in : a ∈ f.pullback g) :
     IsUnit (⟨a, a_in⟩ : f.pullback g) ↔ IsUnit a.1 ∧ IsUnit a.2 := by
   rw [isUnit_eqLocus_mk_iff, Prod.isUnit_iff]
@@ -89,7 +89,7 @@ theorem map_pullbackSnd_ker_pullbackFst_eq (f : R →+* T) (g : S →+* T) :
     Ideal.map (f.pullbackSnd g) (RingHom.ker (f.pullbackFst g)) = RingHom.ker g := by
   apply le_antisymm
   · rw [Ideal.map_le_iff_le_comap]
-    rintro ⟨⟨_, _⟩, h⟩
+    rintro ⟨⟨-, -⟩, h⟩
     simp at h ⊢; grind
   · intro s hs
     exact Ideal.mem_map_of_mem (f.pullbackSnd g) (x := ⟨(0, s), by simpa using hs.symm⟩)
@@ -134,19 +134,19 @@ variable [Ring A] [Algebra R A] [Ring B] [Algebra R B] [Semiring C] [Algebra R C
 theorem isUnit_pullback_mk_iff (f : A →ₐ[R] C) (g : B →ₐ[R] C) {a : A × B}
     (a_in : a ∈ f.pullback g) : IsUnit (⟨a, a_in⟩ : f.pullback g) ↔
       IsUnit a.1 ∧ IsUnit a.2 :=
-  RingHom.isUnit_pullback_mk_iff (f : A →+* C) (g : B →+* C) a_in
+  RingHom.isUnit_pullback_mk_iff f.toRingHom g.toRingHom a_in
 
 theorem surjective_pullbackFst_of_surjective (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     (h : Function.Surjective g) : Function.Surjective (pullbackFst f g) :=
-  RingHom.surjective_pullbackFst_of_surjective (f : A →+* C) (g : B →+* C) h
+  RingHom.surjective_pullbackFst_of_surjective f.toRingHom g.toRingHom h
 
 theorem surjective_pullbackSnd_of_surjective (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     (h : Function.Surjective f) : Function.Surjective (pullbackSnd f g) :=
-  RingHom.surjective_pullbackSnd_of_surjective (f : A →+* C) (g : B →+* C) h
+  RingHom.surjective_pullbackSnd_of_surjective f.toRingHom g.toRingHom h
 
 theorem isLocalRing_pullback [IsLocalRing A] (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     [IsLocalHom g] : IsLocalRing (f.pullback g) :=
-  RingHom.isLocalRing_pullback (f : A →+* C) (g : B →+* C)
+  RingHom.isLocalRing_pullback f.toRingHom g.toRingHom
 
 end Ring
 

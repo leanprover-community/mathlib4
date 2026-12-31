@@ -6,7 +6,6 @@ Authors: Kim Morrison, Robin Carlier
 module
 
 public import Mathlib.CategoryTheory.Functor.Basic
-public import Mathlib.Util.AddRelatedDecl
 
 /-!
 # The `reassoc` attribute
@@ -29,7 +28,7 @@ to support creating isomorphism reassociation lemmas.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 open CategoryTheory
 
 namespace Mathlib.Tactic.Reassoc
@@ -110,7 +109,7 @@ and returns a proof of the reassociation lemma.
 Handlers are considered in order of registration.
 They are applied directly to the equation in the body of the forall.
 -/
-def registerReassocExpr (f : Expr → MetaM (Expr × Array MVarId)) : IO Unit := do
+def registerReassocExpr (f : Expr → MetaM (Expr × Array MVarId)) : BaseIO Unit := do
   reassocImplRef.modify (·.push f)
 
 /--

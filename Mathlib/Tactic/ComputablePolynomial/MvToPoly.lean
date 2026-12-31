@@ -26,7 +26,7 @@ open MvPolynomial
 
 variable {R : Type} [CommRing R] [DecidableEq R]
 
-/-! ### The Mathlib `Finsupp` bridge, identity and injectivity -/
+/-! ## The Mathlib `Finsupp` bridge, identity and injectivity -/
 
 open MvPolynomial
 
@@ -54,7 +54,7 @@ lemma toFinsupp_add (i j : MvDegrees nvars) :
     MvDegrees.toFinsupp (i + j) =
     MvDegrees.toFinsupp i + MvDegrees.toFinsupp j := by
   ext v
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   unfold MvDegrees.toFinsupp
   simp only [Finsupp.onFinset_apply]
   dsimp only [HAdd.hAdd, Add.add]
@@ -64,7 +64,7 @@ lemma toFinsupp_add (i j : MvDegrees nvars) :
 lemma toFinsupp_zero :
     MvDegrees.toFinsupp (0 : MvDegrees nvars) = 0 := by
   ext v
-  rw [Finsupp.zero_apply]
+  rw [zero_apply]
   unfold MvDegrees.toFinsupp
   simp only [Finsupp.onFinset_apply]
   have h_zero_def : (0 : MvDegrees nvars).degrees =
@@ -101,27 +101,27 @@ omit [DecidableEq R] in
 /-- The coefficient at `n` of a polynomial with all degrees `< n` is zero. -/
 theorem coeff_toPolyCore_of_degLt {n : MvDegrees nvars}
      (xs : List (MvDegrees nvars × R)) (h : degLt n xs) :
-    MvPolynomial.coeff (MvDegrees.toFinsupp n) (toPolyCore xs) = 0 := by
+    (toPolyCore xs).coeff (MvDegrees.toFinsupp n) = 0 := by
   induction xs with
   | nil => rfl
   | cons hd tl ih =>
     rcases hd with ⟨i, a⟩
     dsimp only [toPolyCore]
-    rw [MvPolynomial.coeff_add]
+    rw [AddMonoidAlgebra.coeff_add, add_apply]
     have h_deg : i < n := h (i, a) List.mem_cons_self
     have h_finsupp_ne : MvDegrees.toFinsupp i ≠ MvDegrees.toFinsupp n :=
       fun h_eq => ne_of_lt h_deg (toFinsupp_inj.mp h_eq)
-    rw [MvPolynomial.coeff_monomial, if_neg h_finsupp_ne,
+    rw [MvPolynomial.coeff_monomial, ite_eq_right h_finsupp_ne.symm,
       ih (fun x hx => h x (List.mem_cons_of_mem _ hx)), zero_add]
 
 omit [DecidableEq R] in
 /-- The coefficient of the head term at its own exponent `i` is its coefficient. -/
 theorem coeff_toPolyCore_head {i : MvDegrees nvars} {a : R}
   (xs : List (MvDegrees nvars × R)) (h : degLt i xs) :
-    MvPolynomial.coeff (MvDegrees.toFinsupp i) (toPolyCore ((i, a) :: xs)) = a := by
+    (toPolyCore ((i, a) :: xs)).coeff (MvDegrees.toFinsupp i) = a := by
   dsimp only [toPolyCore]
-  simp only [MvPolynomial.coeff_add]
-  rw [MvPolynomial.coeff_monomial, if_pos rfl, coeff_toPolyCore_of_degLt xs h, add_zero]
+  simp only [AddMonoidAlgebra.coeff_add, add_apply]
+  rw [MvPolynomial.coeff_monomial, ite_eq_left rfl, coeff_toPolyCore_of_degLt xs h, add_zero]
 
 omit [CommRing R] [DecidableEq R] in
 /-- Extract `degLt` from `Pairwise` sortedness. -/
@@ -138,19 +138,16 @@ theorem toPolyCore_injective_of_sorted : ∀ (l1 l2 : List (MvDegrees nvars × R
     toPolyCore l1 = toPolyCore l2 → l1 = l2
   | [], [], _, _, _, _, _ => rfl
   | [], (j, b) :: ys, _, s2, _, nz2, heq => by
-    have h_coeff : MvPolynomial.coeff (MvDegrees.toFinsupp j) (toPolyCore []) =
-                   MvPolynomial.coeff (MvDegrees.toFinsupp j)
-                   (toPolyCore ((j, b) :: ys)) := by
+    have h_coeff : (toPolyCore []).coeff (MvDegrees.toFinsupp j) =
+                   (toPolyCore ((j, b) :: ys)).coeff (MvDegrees.toFinsupp j) := by
                     rw [heq]
     change 0 = _ at h_coeff
     rw [coeff_toPolyCore_head ys (degLt_of_sorted_cons s2)] at h_coeff
     have hb_nz := nz2 (j, b) List.mem_cons_self
     exact False.elim (hb_nz h_coeff.symm)
   | (i, a) :: xs, [], s1, _, nz1, _, heq => by
-    have h_coeff : MvPolynomial.coeff (MvDegrees.toFinsupp i)
-                   (toPolyCore ((i, a) :: xs)) =
-                   MvPolynomial.coeff (MvDegrees.toFinsupp i)
-                   (toPolyCore []) := by rw [heq]
+    have h_coeff : (toPolyCore ((i, a) :: xs)).coeff (MvDegrees.toFinsupp i) =
+                   (toPolyCore []).coeff (MvDegrees.toFinsupp i) := by rw [heq]
     change _ = 0 at h_coeff
     rw [coeff_toPolyCore_head xs (degLt_of_sorted_cons s1)] at h_coeff
     have ha_nz := nz1 (i, a) List.mem_cons_self
@@ -159,24 +156,23 @@ theorem toPolyCore_injective_of_sorted : ∀ (l1 l2 : List (MvDegrees nvars × R
     have h_deg_x : degLt i xs := degLt_of_sorted_cons s1
     have h_deg_y : degLt j ys := degLt_of_sorted_cons s2
     obtain hij | rfl | hji := lt_trichotomy i j
-    · have h_coeff : MvPolynomial.coeff (MvDegrees.toFinsupp j)
-                     (toPolyCore ((i, a) :: xs)) =
-                     MvPolynomial.coeff (MvDegrees.toFinsupp j) (toPolyCore ((j, b) :: ys)) := by
+    · have h_coeff : (toPolyCore ((i, a) :: xs)).coeff (MvDegrees.toFinsupp j) =
+                     (toPolyCore ((j, b) :: ys)).coeff (MvDegrees.toFinsupp j) := by
                      rw [heq]
       rw [coeff_toPolyCore_head ys h_deg_y] at h_coeff
       have h_xs_j : degLt j xs := fun e he => lt_trans (h_deg_x e he) hij
-      have h_lhs : MvPolynomial.coeff (MvDegrees.toFinsupp j) (toPolyCore ((i, a) :: xs)) = 0 := by
+      have h_lhs : (toPolyCore ((i, a) :: xs)).coeff (MvDegrees.toFinsupp j) = 0 := by
         dsimp only [toPolyCore]
-        simp only [MvPolynomial.coeff_add]
+        simp only [AddMonoidAlgebra.coeff_add, add_apply]
         have h_finsupp_ne : MvDegrees.toFinsupp i ≠ MvDegrees.toFinsupp j :=
           fun h_eq => (ne_of_lt hij) (toFinsupp_inj.mp h_eq)
-        rw [MvPolynomial.coeff_monomial, if_neg h_finsupp_ne,
+        rw [MvPolynomial.coeff_monomial, ite_eq_right h_finsupp_ne.symm,
           coeff_toPolyCore_of_degLt xs h_xs_j, zero_add]
       rw [h_lhs] at h_coeff
       have hb_nz := nz2 (j, b) List.mem_cons_self
       exact False.elim (hb_nz h_coeff.symm)
-    · have h_coeff : MvPolynomial.coeff (MvDegrees.toFinsupp i) (toPolyCore ((i, a) :: xs)) =
-                     MvPolynomial.coeff (MvDegrees.toFinsupp i) (toPolyCore ((i, b) :: ys)) := by
+    · have h_coeff : (toPolyCore ((i, a) :: xs)).coeff (MvDegrees.toFinsupp i) =
+                     (toPolyCore ((i, b) :: ys)).coeff (MvDegrees.toFinsupp i) := by
                      rw [heq]
       rw [coeff_toPolyCore_head xs h_deg_x, coeff_toPolyCore_head ys h_deg_y] at h_coeff
       subst h_coeff
@@ -187,17 +183,17 @@ theorem toPolyCore_injective_of_sorted : ∀ (l1 l2 : List (MvDegrees nvars × R
       have nz1_xs : ∀ x ∈ xs, x.2 ≠ 0 := fun e he => nz1 e (List.mem_cons_of_mem _ he)
       have nz2_ys : ∀ x ∈ ys, x.2 ≠ 0 := fun e he => nz2 e (List.mem_cons_of_mem _ he)
       rw [toPolyCore_injective_of_sorted xs ys s1_xs s2_ys nz1_xs nz2_ys heq_xs_ys]
-    · have h_coeff : MvPolynomial.coeff (MvDegrees.toFinsupp i) (toPolyCore ((i, a) :: xs)) =
-                     MvPolynomial.coeff (MvDegrees.toFinsupp i) (toPolyCore ((j, b) :: ys)) := by
+    · have h_coeff : (toPolyCore ((i, a) :: xs)).coeff (MvDegrees.toFinsupp i) =
+                     (toPolyCore ((j, b) :: ys)).coeff (MvDegrees.toFinsupp i) := by
                      rw [heq]
       rw [coeff_toPolyCore_head xs h_deg_x] at h_coeff
       have h_ys_i : degLt i ys := fun e he => lt_trans (h_deg_y e he) hji
-      have h_rhs : MvPolynomial.coeff (MvDegrees.toFinsupp i) (toPolyCore ((j, b) :: ys)) = 0 := by
+      have h_rhs : (toPolyCore ((j, b) :: ys)).coeff (MvDegrees.toFinsupp i) = 0 := by
         dsimp only [toPolyCore]
-        simp only [MvPolynomial.coeff_add]
+        simp only [AddMonoidAlgebra.coeff_add, add_apply]
         have h_finsupp_ne : MvDegrees.toFinsupp j ≠ MvDegrees.toFinsupp i :=
           fun h_eq => (ne_of_lt hji) (toFinsupp_inj.mp h_eq)
-        rw [MvPolynomial.coeff_monomial, if_neg h_finsupp_ne,
+        rw [MvPolynomial.coeff_monomial, ite_eq_right h_finsupp_ne.symm,
           coeff_toPolyCore_of_degLt ys h_ys_i, zero_add]
       rw [h_rhs] at h_coeff
       have ha_nz := nz1 (i, a) List.mem_cons_self

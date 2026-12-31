@@ -5,7 +5,6 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Topology.Instances.Int
 
 /-!
@@ -18,7 +17,7 @@ public section
 
 noncomputable section
 
-open Filter Metric Set Topology
+open Metric Set Topology
 
 namespace Nat
 

@@ -5,8 +5,8 @@ Authors: Robin Carlier
 -/
 module
 
-public import Mathlib.CategoryTheory.PathCategory.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
+public import Mathlib.CategoryTheory.PathCategory.Basic
 
 /-!
 # Properties of morphisms in a path category.
@@ -15,11 +15,11 @@ We provide a formulation of induction principles for morphisms in a path categor
 `MorphismProperty`. This file is separate from `Mathlib/CategoryTheory/PathCategory/Basic.lean` in
 order to reduce transitive imports.
 
-We also define a morpism property `W.paths : MorphismProperty (Paths C)` for any
-`W : MorphismProperty C`, consisting of all paths in `C` that consist only of morphisms in `W`. -/
+We also define a morphism property `W.paths : MorphismProperty (Paths C)` for any
+`W : MorphismProperty C`, consisting of all paths in `C` that consist only of morphisms in `W`.
+-/
 
 @[expose] public section
-
 
 universe v₁ u₁
 
@@ -159,7 +159,7 @@ lemma composePath_mem_of_length_pos (W : MorphismProperty C) [W.IsStableUnderCom
   refine p.rec (by simp) fun p f hp hp' hp'' ↦ ?_
   cases p
   · simpa [paths] using hp'
-  · refine W.comp_mem _ _ (hp hp'.1 (by simp)) hp'.2
+  · exact W.comp_mem _ _ (hp hp'.1 (by simp)) hp'.2
 
 lemma composePath_mem (W : MorphismProperty C) [W.IsMultiplicative] {X Y : C}
     {p : Path X Y} (hp : W.paths p) : W (composePath p) :=

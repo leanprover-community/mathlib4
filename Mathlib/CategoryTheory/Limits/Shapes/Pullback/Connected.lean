@@ -9,9 +9,7 @@ public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
 /-!
-
 # Pullbacks commute with connected limits
-
 -/
 
 @[expose] public section
@@ -20,7 +18,6 @@ universe v u
 
 namespace CategoryTheory.Limits
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 Let `F` and `G` be two diagrams indexed by a connected `I`, and `X` and `Y` be two cones over
 `F` and `G` respectively, with maps `α : F ⟶ G` and `f : X ⟶ Y` that commutes with the cone maps.
@@ -39,7 +36,7 @@ def isLimitOfIsPullbackOfIsConnected
     let f (i : _) : s.pt ⟶ cF.pt :=
       (hf i).lift (s.π.app i) (hcG.lift ((Cone.postcompose α).obj s)) (by simp)
     have (i j : _) : f i = f j := by
-      refine constant_of_preserves_morphisms f (fun j₁ j₂ g ↦ ?_) i j
+      refine isConst_of_preserves_morphisms f (fun j₁ j₂ g ↦ ?_) i j
       refine (hf j₂).hom_ext ?_ (by simp [f])
       rw [IsPullback.lift_fst, ← cF.w g, IsPullback.lift_fst_assoc, Cone.w]
     change f _ ≫ _ = _
@@ -48,7 +45,6 @@ def isLimitOfIsPullbackOfIsConnected
   uniq s g hg := (hf (Classical.arbitrary _)).hom_ext (by simp [hg])
     (hcG.hom_ext <| by simp [reassoc_of% hg])
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 Let `F` and `G` be two diagrams indexed by a connected `I`, and `X` and `Y` be two cocones over
 `F` and `G` respectively, with maps `α : F ⟶ G` and `f : X ⟶ Y` that commutes with the cocone maps.
@@ -67,7 +63,7 @@ def isColimitOfIsPushoutOfIsConnected
     let f (i : _) : cG.pt ⟶ s.pt :=
       (hf i).desc (hcF.desc ((Cocone.precompose α).obj s)) (s.ι.app i) (by simp)
     have (i j : _) : f i = f j := by
-      refine constant_of_preserves_morphisms f (fun j₁ j₂ g ↦ ?_) i j
+      refine isConst_of_preserves_morphisms f (fun j₁ j₂ g ↦ ?_) i j
       refine (hf j₁).hom_ext (by simp [f]) ?_
       rw [IsPushout.inr_desc, ← cG.w g, Category.assoc, IsPushout.inr_desc, Cocone.w]
     change _ ≫ f _ = _

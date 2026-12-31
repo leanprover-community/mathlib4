@@ -5,7 +5,7 @@ Authors: Jason Yuen
 -/
 module
 
-public import Mathlib.Data.Real.ConjExponents
+public import Mathlib.Basic.Real.ConjExponents
 public import Mathlib.NumberTheory.Real.Irrational
 
 /-!
@@ -40,7 +40,7 @@ The main statements are:
 
 ## References
 
-* [Wikipedia, *Beatty sequence*](https://en.wikipedia.org/wiki/Beatty_sequence)
+* [Wikipedia, _Beatty sequence_](https://en.wikipedia.org/wiki/Beatty_sequence)
 
 ## Tags
 
@@ -140,9 +140,9 @@ theorem beattySeq_symmDiff_beattySeq'_pos {r s : ℝ} (hrs : r.HolderConjugate s
     {beattySeq r k | k > 0} ∆ {beattySeq' s k | k > 0} = {n | 0 < n} := by
   apply Set.eq_of_subset_of_subset
   · rintro j (⟨⟨k, hk, hjk⟩, -⟩ | ⟨⟨k, hk, hjk⟩, -⟩)
-    · rw [Set.mem_setOf_eq, ← hjk, beattySeq, Int.floor_pos]
+    · rw [Set.mem_ofPred_eq, ← hjk, beattySeq, Int.floor_pos]
       exact one_le_mul_of_one_le_of_one_le (by norm_cast) hrs.lt.le
-    · rw [Set.mem_setOf_eq, ← hjk, beattySeq', sub_pos, Int.lt_ceil, Int.cast_one]
+    · rw [Set.mem_ofPred_eq, ← hjk, beattySeq', sub_pos, Int.lt_ceil, Int.cast_one]
       exact one_lt_mul_of_le_of_lt (by norm_cast) hrs.symm.lt
   intro j (hj : 0 < j)
   have hb₁ : ∀ s ≥ 0, j ∈ {beattySeq s k | k > 0} ↔ j ∈ {beattySeq s k | k} := by
@@ -172,7 +172,7 @@ theorem Irrational.beattySeq'_pos_eq {r : ℝ} (hr : Irrational r) :
   refine ⟨(Int.floor_le _).lt_of_ne fun h ↦ ?_, (Int.lt_floor_add_one _).le⟩
   exact (hr.intCast_mul hk.ne').ne_int ⌊k * r⌋ h.symm
 
-/-- **Rayleigh's theorem** on Beatty sequences. Let `r` be an irrational number greater than 1, and
+/-- *Rayleigh's theorem* on Beatty sequences. Let `r` be an irrational number greater than 1, and
 `1/r + 1/s = 1`. Then `B⁺_r` and `B⁺_s` partition the positive integers. -/
 theorem Irrational.beattySeq_symmDiff_beattySeq_pos {r s : ℝ}
     (hrs : r.HolderConjugate s) (hr : Irrational r) :

@@ -21,7 +21,7 @@ public section
 
 namespace CategoryTheory
 
-open Category MonoidalCategory
+open scoped MonoidalCategory
 
 universe u
 

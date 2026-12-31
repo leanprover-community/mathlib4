@@ -27,15 +27,14 @@ if it has weak kernels.
 
 ## References
 
-* [Peter J Freyd, *Representations in Abelian categories*, p. 99][freyd1966repabelian]
-
+* {cite "freyd1966repabelian"}[P. J. Freyd, _Representations in Abelian categories_], p. 99
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory Category Limits
+open CategoryTheory Category
 
 variable {J : Type*} [Category* J] {K : Type*} [Category* K] {C : Type*}
     [Category* C] {F : Functor J C} {D : Type*} [Category* D] {G : Functor K D}
@@ -101,7 +100,7 @@ theorem HasWeakLimit.mk {F : J ⥤ C} (d : WeakLimitCone F) : HasWeakLimit F :=
 /-- Use the axiom of choice to extract explicit `WeakLimitCone F` from `HasWeakLimit F`. -/
 @[no_expose]
 def getWeakLimitCone (F : J ⥤ C) [HasWeakLimit F] : WeakLimitCone F :=
-  Classical.choice <| HasWeakLimit.exists_weakLimitCone
+  Classical.choice HasWeakLimit.exists_weakLimitCone
 
 variable (J C) in
 /-- `C` has weak limits of shape `J` if there exists a weak limit for every functor

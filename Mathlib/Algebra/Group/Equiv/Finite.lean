@@ -27,8 +27,6 @@ open Function
 
 universe u v
 
-variable {α β γ : Type*}
-
 namespace Fintype
 
 section BundledHoms

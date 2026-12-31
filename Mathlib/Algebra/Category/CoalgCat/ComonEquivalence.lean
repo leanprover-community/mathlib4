@@ -7,11 +7,10 @@ module
 
 public import Mathlib.Algebra.Category.CoalgCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
-public import Mathlib.CategoryTheory.Monoidal.Braided.Opposite
 public import Mathlib.CategoryTheory.Monoidal.Comon_
-public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
-public import Mathlib.Tactic.SuppressCompilation
+
+import Mathlib.Tactic.SuppressCompilation
 
 /-!
 # The category equivalence between `R`-coalgebras and comonoid objects in `R-Mod`
@@ -30,7 +29,6 @@ use this to show the comultiplication and counit on a tensor product of coalgebr
 the coalgebra axioms, but our actual `MonoidalCategory` instance on `CoalgCat` is
 constructed in `Mathlib/Algebra/Category/CoalgCat/Monoidal.lean` to have better
 definitional equalities.
-
 -/
 
 @[expose] public section
@@ -41,7 +39,7 @@ universe v u
 
 namespace CoalgCat
 
-open CategoryTheory MonoidalCategory ComonObj
+open CategoryTheory ComonObj
 
 variable {R : Type u} [CommRing R]
 
@@ -55,30 +53,30 @@ noncomputable instance (X : CoalgCat R) : ComonObj (ModuleCat.of R X) where
 
 /-- An `R`-coalgebra is a comonoid object in the category of `R`-modules. -/
 @[simps X]
-noncomputable def toComonObj (X : CoalgCat R) : Comon (ModuleCat R) := ⟨ModuleCat.of R X⟩
+noncomputable def toComonObj (X : CoalgCat R) : Comon (ModuleCat.{u} R) := ⟨↧X⟩
 
 variable (R) in
 /-- The natural functor from `R`-coalgebras to comonoid objects in the category of `R`-modules. -/
 @[simps]
-def toComon : CoalgCat R ⥤ Comon (ModuleCat R) where
+def toComon : CoalgCat R ⥤ Comon (ModuleCat.{u} R) where
   obj X := toComonObj X
   map f :=
-    { hom := ModuleCat.ofHom f.1
+    { hom := ModuleCat.ofHom f.toCoalgHom'
       isComonHom_hom :=
-        { hom_counit := ModuleCat.hom_ext f.1.counit_comp
-          hom_comul := ModuleCat.hom_ext f.1.map_comp_comul.symm } }
+        { hom_counit := ModuleCat.hom_ext f.toCoalgHom'.counit_comp
+          hom_comul := ModuleCat.hom_ext f.toCoalgHom'.map_comp_comul.symm } }
 
 /-- A comonoid object in the category of `R`-modules has a natural comultiplication
 and counit. -/
 @[simps]
-noncomputable instance ofComonObjCoalgebraStruct (X : ModuleCat R) [ComonObj X] :
+noncomputable instance ofComonObjCoalgebraStruct (X : ModuleCat.{u} R) [ComonObj X] :
     CoalgebraStruct R X where
   comul := Δ[X].hom
   counit := ε[X].hom
 
 /-- A comonoid object in the category of `R`-modules has a natural `R`-coalgebra
 structure. -/
-noncomputable def ofComonObj (X : ModuleCat R) [ComonObj X] : CoalgCat R :=
+noncomputable def ofComonObj (X : ModuleCat.{u} R) [ComonObj X] : CoalgCat R :=
   { ModuleCat.of R X with
     instCoalgebra :=
       { ofComonObjCoalgebraStruct X with
@@ -89,7 +87,7 @@ noncomputable def ofComonObj (X : ModuleCat R) [ComonObj X] : CoalgCat R :=
 variable (R)
 
 /-- The natural functor from comonoid objects in the category of `R`-modules to `R`-coalgebras. -/
-noncomputable def ofComon : Comon (ModuleCat R) ⥤ CoalgCat R where
+noncomputable def ofComon : Comon (ModuleCat.{u} R) ⥤ CoalgCat R where
   obj X := ofComonObj X.X
   map f :=
     { toCoalgHom' :=
@@ -100,7 +98,7 @@ noncomputable def ofComon : Comon (ModuleCat R) ⥤ CoalgCat R where
 /-- The natural category equivalence between `R`-coalgebras and comonoid objects in the
 category of `R`-modules. -/
 @[simps]
-def comonEquivalence : CoalgCat R ≌ Comon (ModuleCat R) where
+def comonEquivalence : CoalgCat R ≌ Comon (ModuleCat.{u} R) where
   functor := toComon R
   inverse := ofComon R
   unitIso := NatIso.ofComponents (fun _ => Iso.refl _) fun _ => by rfl
@@ -124,7 +122,8 @@ variable {M N P Q : Type u} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P] [
 
 attribute [local instance] instMonoidalCategoryAux
 
-open MonoidalCategory ModuleCat.MonoidalCategory
+open ModuleCat.MonoidalCategory
+open scoped MonoidalCategory
 
 set_option backward.isDefEq.respectTransparency false in
 theorem tensorObj_comul (K L : CoalgCat R) :
@@ -139,20 +138,20 @@ theorem tensorObj_comul (K L : CoalgCat R) :
   rfl
 
 theorem tensorHom_toLinearMap (f : M →ₗc[R] N) (g : P →ₗc[R] Q) :
-    (CoalgCat.ofHom f ⊗ₘ CoalgCat.ofHom g).1.toLinearMap
+    (CoalgCat.ofHom f ⊗ₘ CoalgCat.ofHom g).toCoalgHom'.toLinearMap
       = TensorProduct.map f.toLinearMap g.toLinearMap := rfl
 
 theorem associator_hom_toLinearMap :
-    (α_ (CoalgCat.of R M) (CoalgCat.of R N) (CoalgCat.of R P)).hom.1.toLinearMap
+    (α_ (CoalgCat.of R M) (CoalgCat.of R N) (CoalgCat.of R P)).hom.toCoalgHom'.toLinearMap
       = (TensorProduct.assoc R M N P).toLinearMap :=
   TensorProduct.ext <| TensorProduct.ext <| by ext; rfl
 
 theorem leftUnitor_hom_toLinearMap :
-    (λ_ (CoalgCat.of R M)).hom.1.toLinearMap = (TensorProduct.lid R M).toLinearMap :=
+    (λ_ (CoalgCat.of R M)).hom.toCoalgHom'.toLinearMap = (TensorProduct.lid R M).toLinearMap :=
   TensorProduct.ext <| by ext; rfl
 
 theorem rightUnitor_hom_toLinearMap :
-    (ρ_ (CoalgCat.of R M)).hom.1.toLinearMap = (TensorProduct.rid R M).toLinearMap :=
+    (ρ_ (CoalgCat.of R M)).hom.toCoalgHom'.toLinearMap = (TensorProduct.rid R M).toLinearMap :=
   TensorProduct.ext <| by ext; rfl
 
 open TensorProduct
@@ -160,7 +159,7 @@ open TensorProduct
 set_option backward.isDefEq.respectTransparency false in
 attribute [local simp] MonObj.tensorObj.one_def MonObj.tensorObj.mul_def in
 theorem comul_tensorObj :
-    Coalgebra.comul (R := R) (A := (CoalgCat.of R M ⊗ CoalgCat.of R N : CoalgCat R))
+    Coalgebra.comul (R := R) (A := (↧M ⊗ ↧N : CoalgCat R))
       = Coalgebra.comul (A := M ⊗[R] N) := by
   rw [ofComonObjCoalgebraStruct_comul]
   simp [tensorμ_eq_tensorTensorTensorComm, TensorProduct.comul_def,
@@ -170,8 +169,8 @@ theorem comul_tensorObj :
 set_option backward.isDefEq.respectTransparency false in
 attribute [local simp] MonObj.tensorObj.one_def MonObj.tensorObj.mul_def in
 theorem comul_tensorObj_tensorObj_right :
-    Coalgebra.comul (R := R) (A := (CoalgCat.of R M ⊗
-      (CoalgCat.of R N ⊗ CoalgCat.of R P) : CoalgCat R))
+    Coalgebra.comul (R := R) (A := (↧M ⊗
+      (↧N ⊗ ↧P) : CoalgCat R))
       = Coalgebra.comul (A := M ⊗[R] (N ⊗[R] P)) := by
   rw [ofComonObjCoalgebraStruct_comul]
   simp only [Comon.monoidal_tensorObj_comon_comul]
@@ -179,23 +178,20 @@ theorem comul_tensorObj_tensorObj_right :
     AlgebraTensorModule.tensorTensorTensorComm_eq]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 attribute [local simp] MonObj.tensorObj.one_def MonObj.tensorObj.mul_def in
 theorem comul_tensorObj_tensorObj_left :
     Coalgebra.comul (R := R)
-      (A := ((CoalgCat.of R M ⊗ CoalgCat.of R N) ⊗ CoalgCat.of R P : CoalgCat R))
+      (A := ((↧M ⊗ ↧N) ⊗ ↧P : CoalgCat R))
       = Coalgebra.comul (A := M ⊗[R] N ⊗[R] P) := by
   rw [ofComonObjCoalgebraStruct_comul]
-  dsimp +instances
-  simp +instances only [toComonObj]
   simp [tensorμ_eq_tensorTensorTensorComm, TensorProduct.comul_def,
     AlgebraTensorModule.tensorTensorTensorComm_eq]
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem counit_tensorObj :
-    Coalgebra.counit (R := R) (A := (CoalgCat.of R M ⊗ CoalgCat.of R N : CoalgCat R))
+    Coalgebra.counit (R := R) (A := (↧M ⊗ ↧N : CoalgCat R))
       = Coalgebra.counit (A := M ⊗[R] N) := by
   rw [ofComonObjCoalgebraStruct_counit]
   simp [TensorProduct.counit_def, TensorProduct.AlgebraTensorModule.rid_eq_rid, ← lid_eq_rid]
@@ -204,7 +200,7 @@ theorem counit_tensorObj :
 set_option backward.isDefEq.respectTransparency false in
 theorem counit_tensorObj_tensorObj_right :
     Coalgebra.counit (R := R)
-      (A := (CoalgCat.of R M ⊗ (CoalgCat.of R N ⊗ CoalgCat.of R P) : CoalgCat R))
+      (A := (↧M ⊗ (↧N ⊗ ↧P) : CoalgCat R))
       = Coalgebra.counit (A := M ⊗[R] (N ⊗[R] P)) := by
   rw [ofComonObjCoalgebraStruct_counit]
   simp [TensorProduct.counit_def, TensorProduct.AlgebraTensorModule.rid_eq_rid, ← lid_eq_rid]
@@ -213,7 +209,7 @@ theorem counit_tensorObj_tensorObj_right :
 set_option backward.isDefEq.respectTransparency false in
 theorem counit_tensorObj_tensorObj_left :
     Coalgebra.counit (R := R)
-      (A := ((CoalgCat.of R M ⊗ CoalgCat.of R N) ⊗ CoalgCat.of R P : CoalgCat R))
+      (A := ((↧M ⊗ ↧N) ⊗ ↧P : CoalgCat R))
       = Coalgebra.counit (A := (M ⊗[R] N) ⊗[R] P) := by
   rw [ofComonObjCoalgebraStruct_counit]
   simp [TensorProduct.counit_def, TensorProduct.AlgebraTensorModule.rid_eq_rid, ← lid_eq_rid]

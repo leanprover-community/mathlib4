@@ -93,7 +93,7 @@ theorem prod_hom (s : Multiset M) {F : Type*} [FunLike F M N]
 theorem prod_hom' (s : Multiset ι) {F : Type*} [FunLike F M N]
     [MonoidHomClass F M N] (f : F)
     (g : ι → M) : (s.map fun i => f <| g i).prod = f (s.map g).prod := by
-  convert! (s.map g).prod_hom f
+  convert (s.map g).prod_hom f
   exact (map_map _ _ _).symm
 
 @[to_additive]
@@ -156,11 +156,8 @@ lemma dvd_prod : a ∈ s → a ∣ s.prod :=
 end CommMonoid
 
 theorem prod_dvd_prod_of_dvd [CommMonoid N] {S : Multiset M} (g1 g2 : M → N)
-    (h : ∀ a ∈ S, g1 a ∣ g2 a) : (Multiset.map g1 S).prod ∣ (Multiset.map g2 S).prod := by
-  apply Multiset.induction_on' S
-  · simp
-  intro a T haS _ IH
-  simp [mul_dvd_mul (h a haS) IH]
+    (h : ∀ a ∈ S, g1 a ∣ g2 a) : (Multiset.map g1 S).prod ∣ (Multiset.map g2 S).prod :=
+  Multiset.induction_on' S (by simp) (fun {a} {T} haS _ IH => by simp [mul_dvd_mul (h a haS) IH])
 
 section AddCommMonoid
 
@@ -231,8 +228,8 @@ theorem sum_map_tsub [AddCommMonoid M] [PartialOrder M] [ExistsAddOfLE M]
 
 end OrderedSub
 
-instance {M : Type*} : IsAddTorsionFree (Multiset M) :=
-  ⟨fun n hn x y h ↦ open Classical in Multiset.ext' fun _ ↦
+instance {M : Type*} : HasUniqueDiv (Multiset M) :=
+  ⟨fun n hn x y h ↦ open scoped Classical in Multiset.ext' fun _ ↦
     (Nat.mul_right_inj hn).mp <| by simp only [← Multiset.count_nsmul, h]⟩
 
 end Multiset

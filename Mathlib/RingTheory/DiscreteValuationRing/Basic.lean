@@ -7,9 +7,7 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.Length
-public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 public import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
@@ -53,7 +51,7 @@ universe u
 
 open Ideal IsLocalRing
 
-/-- An integral domain is a *discrete valuation ring* (DVR) if it's a local PID which
+/-- An integral domain is a _discrete valuation ring_ (DVR) if it's a local PID which
   is not a field. -/
 class IsDiscreteValuationRing (R : Type u) [CommRing R] [IsDomain R] : Prop
     extends IsPrincipalIdealRing R, IsLocalRing R where
@@ -122,7 +120,7 @@ theorem iff_pid_with_one_nonzero_prime (R : Type u) [CommRing R] [IsDomain R] :
     constructor
     · exact ⟨Rlocal, inferInstance⟩
     · rintro Q ⟨hQ1, hQ2⟩
-      obtain ⟨q, rfl⟩ := (IsPrincipalIdealRing.principal Q).1
+      obtain ⟨q, rfl⟩ := (IsPrincipalIdealRing.principal Q).principal
       have hq : q ≠ 0 := by
         rintro rfl
         apply hQ1
@@ -132,10 +130,10 @@ theorem iff_pid_with_one_nonzero_prime (R : Type u) [CommRing R] [IsDomain R] :
       rw [irreducible_iff_uniformizer] at hQ2
       exact hQ2.symm
   · rintro ⟨RPID, Punique⟩
-    haveI : IsLocalRing R := IsLocalRing.of_unique_nonzero_prime Punique
+    have : IsLocalRing R := IsLocalRing.of_unique_nonzero_prime Punique
     refine { not_a_field' := ?_ }
-    rcases Punique with ⟨P, ⟨hP1, hP2⟩, _⟩
-    have hPM : P ≤ maximalIdeal R := le_maximalIdeal hP2.1
+    rcases Punique with ⟨P, ⟨hP1, hP2⟩, -⟩
+    have hPM : P ≤ maximalIdeal R := le_maximalIdeal hP2.ne_top'
     order
 
 theorem associated_of_irreducible {a b : R} (ha : Irreducible a) (hb : Irreducible b) :
@@ -225,7 +223,7 @@ theorem of_ufd_of_unique_irreducible [UniqueFactorizationMonoid R] (h₁ : ∃ p
   symm
   rw [Multiset.eq_replicate]
   simp only [true_and, and_imp, Multiset.card_map, Multiset.mem_map, exists_imp]
-  rintro _ q hq rfl
+  rintro - q hq rfl
   rw [Associates.mk_eq_mk_iff_associated]
   apply h₂ (hfx.1 _ hq) hp
 
@@ -243,7 +241,7 @@ theorem aux_pid_of_ufd_of_unique_irreducible (R : Type u) [CommRing R]
     use 0
     simp only [Set.singleton_zero, Submodule.span_zero]
   obtain ⟨x, hxI, hx0⟩ : ∃ x ∈ I, x ≠ (0 : R) := I.ne_bot_iff.mp I0
-  obtain ⟨p, _, H⟩ := HasUnitMulPowIrreducibleFactorization.of_ufd_of_unique_irreducible h₁ h₂
+  obtain ⟨p, -, H⟩ := HasUnitMulPowIrreducibleFactorization.of_ufd_of_unique_irreducible h₁ h₂
   have ex : ∃ n : ℕ, p ^ n ∈ I := by
     obtain ⟨n, u, rfl⟩ := H hx0
     refine ⟨n, ?_⟩
@@ -272,7 +270,7 @@ theorem of_ufd_of_unique_irreducible {R : Type u} [CommRing R] [IsDomain R]
     (h₂ : ∀ ⦃p q : R⦄, Irreducible p → Irreducible q → Associated p q) :
     IsDiscreteValuationRing R := by
   rw [iff_pid_with_one_nonzero_prime]
-  haveI PID : IsPrincipalIdealRing R := aux_pid_of_ufd_of_unique_irreducible R h₁ h₂
+  have PID : IsPrincipalIdealRing R := aux_pid_of_ufd_of_unique_irreducible R h₁ h₂
   obtain ⟨p, hp⟩ := h₁
   refine ⟨PID, ⟨Ideal.span {p}, ⟨?_, ?_⟩, ?_⟩⟩
   · rw [Submodule.ne_bot_iff]
@@ -292,7 +290,7 @@ is a discrete valuation ring.
 -/
 theorem ofHasUnitMulPowIrreducibleFactorization {R : Type u} [CommRing R] [IsDomain R]
     (hR : HasUnitMulPowIrreducibleFactorization R) : IsDiscreteValuationRing R := by
-  letI : UniqueFactorizationMonoid R := hR.toUniqueFactorizationMonoid
+  let : UniqueFactorizationMonoid R := hR.toUniqueFactorizationMonoid
   apply of_ufd_of_unique_irreducible _ hR.unique_irreducible
   obtain ⟨p, hp, H⟩ := hR
   exact ⟨p, hp⟩
@@ -302,8 +300,8 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing A] [EquivLike E A B] [RingEquivClass E A B]
     (e : E) : IsDiscreteValuationRing B where
   principal := (isPrincipalIdealRing_iff _).1 <|
-    .of_surjective _ (EquivLike.surjective e)
-  __ : IsLocalRing B := (RingEquivClass.toRingEquiv e).isLocalRing
+    .of_surjective (RingHom.ofClass e) (EquivLike.surjective e)
+  __ : IsLocalRing B := (RingEquiv.ofClass e).isLocalRing
   not_a_field' := by
     obtain ⟨a, ha⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr
       <| IsDiscreteValuationRing.not_a_field A)
@@ -311,7 +309,7 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     refine ⟨e a, ⟨?_, by simp only [ne_eq, EmbeddingLike.map_eq_zero_iff, ZeroMemClass.coe_eq_zero,
       ha, not_false_eq_true]⟩⟩
     rw [IsLocalRing.mem_maximalIdeal, map_mem_nonunits_iff e, ← IsLocalRing.mem_maximalIdeal]
-    exact a.2
+    exact a.property
 
 section
 
@@ -320,7 +318,6 @@ variable {R}
 
 theorem associated_pow_irreducible {x : R} (hx : x ≠ 0) {ϖ : R} (hirr : Irreducible ϖ) :
     ∃ n : ℕ, Associated x (ϖ ^ n) := by
-  have : WfDvdMonoid R := IsNoetherianRing.wfDvdMonoid
   obtain ⟨fx, hfx⟩ := WfDvdMonoid.exists_factors x hx
   use Multiset.card fx
   have H := hfx.2
@@ -329,7 +326,7 @@ theorem associated_pow_irreducible {x : R} (hx : x ≠ 0) {ϖ : R} (hirr : Irred
   congr 1
   rw [Multiset.eq_replicate]
   simp only [true_and, and_imp, Multiset.card_map, Multiset.mem_map, exists_imp]
-  rintro _ _ _ rfl
+  rintro - _ _ rfl
   rw [Associates.mk_eq_mk_iff_associated]
   refine associated_of_irreducible _ ?_ hirr
   apply hfx.1
@@ -364,8 +361,7 @@ See `idealOrderIsoENat` for a precise classification of ideals in a DVR. -/
 theorem ideal_eq_span_pow_irreducible {s : Ideal R} (hs : s ≠ ⊥) {ϖ : R} (hirr : Irreducible ϖ) :
     ∃ n : ℕ, s = Ideal.span {ϖ ^ n} := by
   have gen_ne_zero : generator s ≠ 0 := by
-    rw [Ne, ← eq_bot_iff_generator_eq_zero]
-    assumption
+    rwa [Ne, ← eq_bot_iff_generator_eq_zero]
   rcases associated_pow_irreducible gen_ne_zero hirr with ⟨n, u, hnu⟩
   use n
   have : span _ = _ := Ideal.span_singleton_generator s
@@ -401,7 +397,6 @@ theorem unit_mul_pow_congr_unit {ϖ : R} (hirr : Irreducible ϖ) (u v : Rˣ) (m 
 ## The additive valuation on a DVR
 -/
 
-open Classical in
 /-- The `ℕ∞`-valued additive valuation on a DVR. -/
 noncomputable def addVal (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] :
     AddValuation R ℕ∞ :=
@@ -409,7 +404,6 @@ noncomputable def addVal (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValua
 
 theorem addVal_def (r : R) (u : Rˣ) {ϖ : R} (hϖ : Irreducible ϖ) (n : ℕ) (hr : r = u * ϖ ^ n) :
     addVal R r = n := by
-  classical
   rw [addVal, multiplicity_addValuation_apply, hr, emultiplicity_eq_of_associated_left
       (associated_of_irreducible R hϖ (Classical.choose_spec (exists_prime R)).irreducible),
     emultiplicity_eq_of_associated_right (Associated.symm ⟨u, mul_comm _ _⟩),
@@ -455,7 +449,6 @@ theorem addVal_eq_top_iff {a : R} : addVal R a = ⊤ ↔ a = 0 := by
     exact addVal_zero
 
 theorem addVal_le_iff_dvd {a b : R} : addVal R a ≤ addVal R b ↔ a ∣ b := by
-  classical
   have hp := Classical.choose_spec (exists_prime R)
   constructor <;> intro h
   · by_cases ha0 : a = 0
@@ -495,7 +488,7 @@ lemma addVal_eq_iff_associated (x y : R) :
     · simp_all only [AddValuation.map_zero]
       rw [addVal_eq_top_iff.mp h.symm]
     by_cases hy : y = 0
-    · simp_all only [AddValuation.map_zero, associated_zero_iff_eq_zero]
+    · simp_all only [AddValuation.map_zero, associated_zero_iff]
       exact hx (addVal_eq_top_iff.mp h)
     obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
     obtain ⟨m, α, hx'⟩ := eq_unit_mul_pow_irreducible hx hϖ
@@ -503,11 +496,11 @@ lemma addVal_eq_iff_associated (x y : R) :
     simp only [hx', AddValuation.map_mul, addVal_eq_zero_of_unit, AddValuation.map_pow,
       nsmul_eq_mul, zero_add, hy', associated_unit_mul_right_iff,
       associated_unit_mul_left_iff] at h ⊢
-    simp only [addVal_uniformizer hϖ, mul_one, ENat.coe_inj] at h
+    simp only [addVal_uniformizer hϖ, mul_one, ENat.natCast_inj] at h
     rw [h]
     exact Associates.mk_eq_mk_iff_associated.mp rfl
   · rintro ⟨u, rfl⟩
-    simp_all
+    simp
 
 variable (R)
 
@@ -525,7 +518,7 @@ noncomputable def idealOrderIsoENat : Ideal R ≃o ENatᵒᵈ where
     · obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
       obtain ⟨n, u, hu⟩ := eq_unit_mul_pow_irreducible hx0 hϖ
       rw [hu, addVal_def' u hϖ, span_singleton_mul_left_unit u.isUnit,
-        ENat.recTopCoe_coe, hϖ.maximalIdeal_eq, span_singleton_pow]
+        ENat.recTopCoe_natCast, hϖ.maximalIdeal_eq, span_singleton_pow]
   right_inv n := by
     obtain ⟨k, rfl⟩ := OrderDual.toDual.surjective n
     dsimp
@@ -533,7 +526,7 @@ noncomputable def idealOrderIsoENat : Ideal R ≃o ENatᵒᵈ where
     | top => simp
     | coe k =>
       obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
-      rw [OrderDual.toDual_inj, ENat.recTopCoe_coe, hϖ.maximalIdeal_eq,
+      rw [OrderDual.toDual_inj, ENat.recTopCoe_natCast, hϖ.maximalIdeal_eq,
         span_singleton_pow, ← hϖ.addVal_pow k, addVal_eq_iff_associated]
       exact associated_generator_span_self (ϖ ^ k)
   map_rel_iff' {I J} := by
@@ -553,20 +546,23 @@ theorem coheight_pow_maximalIdeal (n : ℕ) : Order.coheight (maximalIdeal R ^ n
   simpa only [Order.coheight_toDual, Order.height_enat] using!
     Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual n)
 
+theorem coheight_bot : Order.coheight (⊥ : Ideal R) = ⊤ := by
+  simpa only [Order.coheight_toDual, Order.height_enat] using!
+    Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual ⊤)
+
 theorem length_quotient_pow_maximalIdeal (n : ℕ) :
     Module.length R (R ⧸ maximalIdeal R ^ n) = n := by
   rw [Module.length_quotient, coheight_pow_maximalIdeal]
 
 end
 
-set_option backward.isDefEq.respectTransparency false in
 instance (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] :
     IsHausdorff (maximalIdeal R) R where
   haus' x hx := by
     obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
     simp only [← Ideal.one_eq_top, smul_eq_mul, mul_one, SModEq.zero, hϖ.maximalIdeal_eq,
       Ideal.span_singleton_pow, Ideal.mem_span_singleton, ← addVal_le_iff_dvd, hϖ.addVal_pow] at hx
-    rwa [← addVal_eq_top_iff, WithTop.eq_top_iff_forall_ge]
+    rwa [← addVal_eq_top_iff, ENat.eq_top_iff_forall_ge]
 
 noncomputable section toEuclideanDomain
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
@@ -575,13 +571,13 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 two steps to terminate. Given `GCD(x,y)`, if `x ∣ y` then `y%x = 0` so we're done in one step;
 otherwise `y%x = y` and then `GCD(x,y) = GCD(y,x)` which brings us back to the first case. -/
 def quotient (x y : R) : R :=
-  open Classical in if y = 0 then 0 else if h : y ∣ x then h.choose else 0
+  open scoped Classical in if y = 0 then 0 else if h : y ∣ x then h.choose else 0
 
 /-- A noncomputable remainder to define the Euclidean domain structure. The GCD algorithm only takes
 two steps to terminate. Given `GCD(x,y)`, if `x ∣ y` then `y%x = 0` so we're done in one step;
 otherwise `y%x = y` and then `GCD(x,y) = GCD(y,x)` which brings us back to the first case. -/
 def remainder (x y : R) : R :=
-  open Classical in if y ∣ x then 0 else x
+  open scoped Classical in if y ∣ x then 0 else x
 
 /-- A modification of the valuation, sending `0` to `⊥` instead of `⊤`. -/
 def toWithBotNat (x : R) : WithBot ℕ :=
@@ -620,8 +616,8 @@ variable (R) in
 /-- A noncomputable Euclidean domain structure on a discrete valuation ring, where the GCD algorithm
 only takes two steps to terminate. Given `GCD(x,y)`, if `x ∣ y` then `y%x = 0` so we're done in one
 step; otherwise `y%x = y` and then `GCD(x,y) = GCD(y,x)` which brings us back to the first case.
-See `EuclideanDomain.to_principal_ideal_domain` for EuclideanDomain ⇒ PID. -/
-@[implicit_reducible]
+See `EuclideanDomain.instIsPrincipalIdealRing` for EuclideanDomain ⇒ PID. -/
+@[instance_reducible]
 def toEuclideanDomain : EuclideanDomain R where
   quotient := quotient
   quotient_zero x := by simp [quotient]
@@ -650,7 +646,6 @@ end toEuclideanDomain
 
 end IsDiscreteValuationRing
 
-
 section
 
 variable (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -660,47 +655,86 @@ instance (priority := 100) of_isDiscreteValuationRing : ValuationRing A := infer
 
 end
 
-namespace Valuation.Integers
+namespace Valuation.IsIntegers
 
 variable {K Γ₀ O : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [CommRing O]
-    [Algebra O K] {v : Valuation K Γ₀} (hv : v.Integers O)
+    [Algebra O K] {v : Valuation K Γ₀} (hv : v.IsIntegers O)
 include hv
 
-lemma maximalIdeal_eq_setOf_le_v_algebraMap :
+lemma maximalIdeal_eq_setOfPred_le_v_algebraMap :
     letI : IsDomain O := hv.hom_inj.isDomain
     ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ),
     (IsLocalRing.maximalIdeal O : Set O) =
       {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ)} := by
-  letI : IsDomain O := hv.hom_inj.isDomain
+  let : IsDomain O := hv.hom_inj.isDomain
   intro _ _ h
-  rw [← hv.coe_span_singleton_eq_setOf_le_v_algebraMap, ← h.maximalIdeal_eq]
+  rw [← hv.coe_span_singleton_eq_setOfPred_le_v_algebraMap, ← h.maximalIdeal_eq]
 
-lemma maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow :
+omit hv in
+@[deprecated IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap (hv : v.Integers O) :
+    letI : IsDomain O := (IsIntegers.hom_inj hv).isDomain
+    ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ),
+    (IsLocalRing.maximalIdeal O : Set O) =
+      {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ)} :=
+  IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap hv
+
+@[deprecated IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.maximalIdeal_eq_setOf_le_v_algebraMap :=
+  Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap
+
+lemma maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow :
     letI : IsDomain O := hv.hom_inj.isDomain
     ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ) (n : ℕ),
     ((IsLocalRing.maximalIdeal O ^ n : Ideal O) : Set O) =
       {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ) ^ n} := by
-  letI : IsDomain O := hv.hom_inj.isDomain
+  let : IsDomain O := hv.hom_inj.isDomain
   intro _ ϖ h n
   have : (v (algebraMap O K ϖ)) ^ n = v (algebraMap O K (ϖ ^ n)) := by simp
-  rw [this, ← hv.coe_span_singleton_eq_setOf_le_v_algebraMap,
+  rw [this, ← hv.coe_span_singleton_eq_setOfPred_le_v_algebraMap,
       ← Ideal.span_singleton_pow, ← h.maximalIdeal_eq]
 
-end Valuation.Integers
+omit hv in
+@[deprecated IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow +typeChanged
+  (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
+    (hv : v.Integers O) :
+    letI : IsDomain O := (IsIntegers.hom_inj hv).isDomain
+    ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ) (n : ℕ),
+    ((IsLocalRing.maximalIdeal O ^ n : Ideal O) : Set O) =
+      {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ) ^ n} :=
+  IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow hv
+
+@[deprecated IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow :=
+  Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
+
+end Valuation.IsIntegers
 
 section Valuation.integer
 
 variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀)
 
-lemma _root_.Irreducible.maximalIdeal_eq_setOf_le_v_coe
+lemma _root_.Irreducible.maximalIdeal_eq_setOfPred_le_v_coe
     [IsDiscreteValuationRing v.integer] {ϖ : v.integer} (h : Irreducible ϖ) :
     (IsLocalRing.maximalIdeal v.integer : Set v.integer) = {y : v.integer | v y ≤ v ϖ} :=
-  (Valuation.integer.integers v).maximalIdeal_eq_setOf_le_v_algebraMap h
+  (Valuation.integer.isIntegers v).maximalIdeal_eq_setOfPred_le_v_algebraMap h
 
-lemma _root_.Irreducible.maximalIdeal_pow_eq_setOf_le_v_coe_pow
+@[deprecated (since := "2026-07-09")]
+alias _root_.Irreducible.maximalIdeal_eq_setOf_le_v_coe :=
+  _root_.Irreducible.maximalIdeal_eq_setOfPred_le_v_coe
+
+lemma _root_.Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
     [IsDiscreteValuationRing v.integer] {ϖ : v.integer} (h : Irreducible ϖ) (n : ℕ) :
     ((IsLocalRing.maximalIdeal v.integer ^ n : Ideal v.integer) : Set v.integer) =
       {y : v.integer | v y ≤ v (ϖ : K) ^ n} :=
-  (Valuation.integer.integers v).maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow h _
+  (Valuation.integer.isIntegers v).maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow h _
+
+@[deprecated (since := "2026-07-09")]
+alias _root_.Irreducible.maximalIdeal_pow_eq_setOf_le_v_coe_pow :=
+  _root_.Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
 
 end Valuation.integer

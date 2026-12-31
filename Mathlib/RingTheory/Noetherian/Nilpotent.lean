@@ -12,15 +12,12 @@ public import Mathlib.RingTheory.Noetherian.Defs
 /-!
 # Nilpotent ideals in Noetherian rings
 
-
 ## Main results
 
 * `IsNoetherianRing.isNilpotent_nilradical`
 -/
 
 public section
-
-open IsNoetherian
 
 theorem IsNoetherianRing.isNilpotent_nilradical (R : Type*) [CommSemiring R] [IsNoetherianRing R] :
     IsNilpotent (nilradical R) := by

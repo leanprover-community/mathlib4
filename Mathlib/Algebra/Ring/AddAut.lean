@@ -5,9 +5,9 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.Algebra.GroupWithZero.Action.Basic
 public import Mathlib.Algebra.GroupWithZero.Action.Units
-public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.Algebra.Module.Opposite
 
 /-!
@@ -21,7 +21,6 @@ See also `AddMonoidHom.mulLeft`, `AddMonoidHom.mulRight`, `AddMonoid.End.mulLeft
 -/
 
 @[expose] public section
-
 
 namespace AddAut
 

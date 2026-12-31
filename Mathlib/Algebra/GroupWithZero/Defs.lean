@@ -5,10 +5,11 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Logic.Nontrivial.Defs
-public import Mathlib.Logic.Basic
-public import Batteries.Tactic.SeqFocus
+public import Mathlib.Algebra.Group.DivInvMonoid
+public import Mathlib.Basic.Logic.Basic
+public import Mathlib.Basic.Nontrivial.Defs
+
+import Batteries.Tactic.SeqFocus
 
 /-!
 # Typeclasses for groups with an adjoined zero element
@@ -137,11 +138,6 @@ theorem pow_mul_apply_eq_pow_mul {M : Type*} [Monoid M] (f : M₀ → M) {x : M�
 
 end MonoidWithZero
 
-/-- A type `M` is a `CancelMonoidWithZero` if it is a monoid with zero element, `0` is left
-and right absorbing, and left/right multiplication by a non-zero element is injective. -/
-@[deprecated "Use `[MonoidWithZero M₀] [IsCancelMulZero M₀].`" (since := "2026-01-11")]
-structure CancelMonoidWithZero (M₀ : Type*) extends MonoidWithZero M₀, IsCancelMulZero M₀
-
 /-- A type `M` is a commutative “monoid with zero” if it is a commutative monoid with zero
 element, and `0` is left and right absorbing. -/
 class CommMonoidWithZero (M₀ : Type*) extends CommMonoid M₀, MonoidWithZero M₀
@@ -188,17 +184,12 @@ lemma IsRightCancelMulZero.to_isCancelMulZero [IsRightCancelMulZero M₀] :
 
 end CommMagma
 
-/-- A type `M` is a `CancelCommMonoidWithZero` if it is a commutative monoid with zero element,
-`0` is left and right absorbing,
-and left/right multiplication by a non-zero element is injective. -/
-@[deprecated "Use `[CommMonoidWithZero M₀] [IsCancelMulZero M₀].`" (since := "2026-01-11")]
-structure CancelCommMonoidWithZero (M₀ : Type*)
-    extends CommMonoidWithZero M₀, IsLeftCancelMulZero M₀
-
-/-- Prop-valued mixin for a monoid with zero to be equipped with a cancelling division.
+/--
+Prop-valued mixin for a monoid with zero to be equipped with a cancelling division.
 
 The obvious use case is groups with zero, but this condition is also satisfied by `ℕ`, `ℤ` and, more
-generally, any Euclidean domain. -/
+generally, any Euclidean domain.
+-/
 class MulDivCancelClass (M₀ : Type*) [MonoidWithZero M₀] [Div M₀] : Prop where
   protected mul_div_cancel (a b : M₀) : b ≠ 0 → a * b / b = a
 
@@ -218,12 +209,14 @@ variable [CommMonoidWithZero M₀] [Div M₀] [MulDivCancelClass M₀]
 
 end MulDivCancelClass
 
-/-- A type `G₀` is a “group with zero” if it is a monoid with zero element (distinct from `1`)
+/--
+A type `G₀` is a “group with zero” if it is a monoid with zero element (distinct from `1`)
 such that every nonzero element is invertible.
 The type is required to come with an “inverse” function, and the inverse of `0` must be `0`.
 
 Examples include division rings and the ordered monoids that are the
-target of valuations in general valuation theory. -/
+target of valuations in general valuation theory.
+-/
 class GroupWithZero (G₀ : Type u) extends MonoidWithZero G₀, DivInvMonoid G₀, Nontrivial G₀ where
   /-- The inverse of `0` in a group with zero is `0`. -/
   protected inv_zero : (0 : G₀)⁻¹ = 0
