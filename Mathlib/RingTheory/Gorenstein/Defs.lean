@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
-# Definition of Gorenstein Local Ring
+# Definition of Gorenstein rings
 
 In this file, we define the notion of a Gorenstein (local) ring. A Noetherian local ring `R` is a
 Gorenstein local ring if `R`, as a module over itself, has finite injective dimension. A Noetherian
