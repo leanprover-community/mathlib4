@@ -351,7 +351,7 @@ section Algebra
 
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {a b : E}
-  {ω ω₁ ω₂ : E → E →L[𝕜] F} {γ : Path a b} {t : ℝ}
+  {ω ω₁ ω₂ : E → E →L[𝕜] F} {γ : Path a b}
 
 @[simp]
 theorem curveIntegralFun_add :
@@ -494,7 +494,7 @@ section FDeriv
 
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
-  {a b : E} {s : Set E} {ω : E → E →L[𝕜] F}
+  {a : E} {s : Set E} {ω : E → E →L[𝕜] F}
 
 /-!
 ### Derivative of the curve integral w.r.t. the right endpoint

@@ -459,7 +459,7 @@ instance : IsIso (t.eTruncLTGELTSelfToLTGE a b) := by
       all_goals exact Functor.map_isZero _ (Functor.zero_obj _)
   | top => simpa using inferInstanceAs (IsIso (𝟙 _))
 
-variable (b : EInt) (X : C)
+variable (b : EInt)
 
 instance : IsIso (t.eTruncLTGELTSelfToGELT a b) := by
   rw [NatTrans.isIso_iff_isIso_app]

@@ -219,7 +219,7 @@ end disjointSigma
 
 section Sum
 
-variable {α : Type u} {β : Type v} {M N : Matroid α}
+variable {α : Type u} {β : Type v}
 
 /-- The sum of two matroids as a matroid on the sum type. -/
 protected def sum (M : Matroid α) (N : Matroid β) : Matroid (α ⊕ β) :=

@@ -101,7 +101,7 @@ def algEquivOfAlgEquiv (i : E ≃ₐ[F] K) :
 
 alias _root_.AlgEquiv.algebraicClosure := algEquivOfAlgEquiv
 
-variable (F E K)
+variable (F E)
 
 /-- The algebraic closure of `F` in `E` is algebraic over `F`. -/
 instance isAlgebraic : Algebra.IsAlgebraic F (algebraicClosure F E) :=

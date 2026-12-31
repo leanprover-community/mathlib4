@@ -78,8 +78,8 @@ end Subalgebra
 
 section MulSemiringAction
 
-variable (A B B' : Type*) [CommSemiring A] [Ring B] [Semiring B'] [Algebra A B] [Algebra A B']
-variable (G : Type*) [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
+variable (A B B' : Type*) [CommSemiring A] [Ring B] [Semiring B'] [Algebra A B']
+variable (G : Type*) [Monoid G] [MulSemiringAction G B]
   [MulSemiringAction G B'] [SMulCommClass G A B']
 
 /-- The set of fixed points under a group action, as a subring. -/

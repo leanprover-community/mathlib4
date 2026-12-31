@@ -44,10 +44,10 @@ assert_not_exists Field
 open Function Fintype Nat Subgroup Submonoid
 open scoped Finset Pointwise
 
-variable {G H A α β : Type*}
+variable {G H α β : Type*}
 
 section Monoid
-variable [Monoid G] {a b x y : G} {n m : ℕ}
+variable [Monoid G] {a x y : G} {n m : ℕ}
 
 section IsOfFinOrder
 
@@ -594,7 +594,7 @@ lemma IsOfFinOrder.pow_inj_mod {n m : ℕ} : x ^ n = x ^ m ↔ n % orderOf x = m
 end Monoid
 
 section CancelMonoid
-variable [LeftCancelMonoid G] {x y : G} {a : G} {m n : ℕ}
+variable [LeftCancelMonoid G] {x : G} {a : G} {m n : ℕ}
 
 @[to_additive]
 theorem pow_eq_pow_iff_modEq : x ^ n = x ^ m ↔ n ≡ m [MOD orderOf x] := by
@@ -656,7 +656,7 @@ lemma Nat.card_submonoidPowers : Nat.card (powers a) = orderOf a := by
 end CancelMonoid
 
 section RightCancelMonoid
-variable [RightCancelMonoid G] {x y : G} {a : G} {m n : ℕ}
+variable [RightCancelMonoid G] {x : G} {a : G} {m n : ℕ}
 
 namespace RightCancelMonoid
 

@@ -128,7 +128,7 @@ theorem card_sym2 (s : Finset α) : s.sym2.card = Nat.choose (s.card + 1) 2 := b
 
 end
 
-variable {s t : Finset α} {a b : α}
+variable {s t : Finset α} {a : α}
 
 theorem sym2_eq_image [DecidableEq α] : s.sym2 = (s ×ˢ s).image Sym2.mk.uncurry := by
   ext ⟨a, b⟩; simp; grind

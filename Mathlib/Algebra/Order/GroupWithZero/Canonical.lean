@@ -46,7 +46,7 @@ class LinearOrderedCommGroupWithZero (α : Type*) extends LinearOrderedCommMonoi
   CommGroupWithZero α
 
 section LinearOrderedCommMonoidWithZero
-variable [LinearOrderedCommMonoidWithZero α] {a b : α} {n : ℕ}
+variable [LinearOrderedCommMonoidWithZero α] {a : α} {n : ℕ}
 
 /-!
 The following facts are true more generally in a (linearly) ordered commutative monoid.
@@ -108,7 +108,7 @@ lemma pow_pos_iff (hn : n ≠ 0) : 0 < a ^ n ↔ 0 < a := by
 end LinearOrderedCommMonoidWithZero
 
 section LinearOrderedCommGroupWithZero
-variable [LinearOrderedCommGroupWithZero α] {a b c d : α} {n : ℕ}
+variable [LinearOrderedCommGroupWithZero α] {a b c d : α}
 
 @[simp]
 theorem Units.zero_lt (u : αˣ) : (0 : α) < u :=
@@ -286,7 +286,7 @@ end LT
 
 section Preorder
 
-variable [Preorder α] [Preorder β] {x y : WithZero α} {a b : α}
+variable [Preorder α] [Preorder β] {x : WithZero α}
 
 instance instPreorder : Preorder (WithZero α) := inferInstanceAs <| Preorder (WithBot α)
 

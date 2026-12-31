@@ -92,7 +92,7 @@ open scoped Uniformity UniformConvergence Topology
 
 universe u₁ u₂ u₃
 variable {α : Type u₁} {β : Type u₂} [TopologicalSpace α] [UniformSpace β]
-variable (K : Set α) (V : Set (β × β)) (f : C(α, β))
+variable (f : C(α, β))
 
 namespace ContinuousMap
 

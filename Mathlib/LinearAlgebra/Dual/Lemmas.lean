@@ -339,7 +339,7 @@ end LinearMap
 
 namespace Submodule
 
-variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {p : Submodule R M}
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 @[simp]
 theorem dualCoannihilator_top [Projective R M] :

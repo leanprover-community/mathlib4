@@ -587,7 +587,7 @@ open ProbabilityMeasure
 
 namespace MeasureTheory
 
-variable {𝓧 : Type*} {m𝓧 : MeasurableSpace 𝓧} {μ : Measure 𝓧} [PseudoMetricSpace 𝓧]
+variable {𝓧 : Type*} {m𝓧 : MeasurableSpace 𝓧} [PseudoMetricSpace 𝓧]
   [OpensMeasurableSpace 𝓧] [SecondCountableTopology 𝓧] {S : Set (ProbabilityMeasure 𝓧)}
 
 lemma exists_measure_iUnion_gt_of_isCompact_closure

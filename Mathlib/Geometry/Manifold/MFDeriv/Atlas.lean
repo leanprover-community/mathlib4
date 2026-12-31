@@ -104,7 +104,7 @@ lemma mdifferentiableAt_symm_of_mem_maximalAtlas
     MDiffAt e.symm x :=
   contMDiffAt_symm_of_mem_maximalAtlas h hx |>.mdifferentiableAt one_ne_zero
 
-variable [IsManifold I 1 M] [IsManifold I' 1 M'] [IsManifold I'' 1 M'']
+variable [IsManifold I 1 M]
 
 theorem mdifferentiableAt_atlas (h : e ∈ atlas H M) {x : M} (hx : x ∈ e.source) : MDiffAt e x :=
   contMDiffAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h) hx

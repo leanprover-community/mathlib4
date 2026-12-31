@@ -21,7 +21,7 @@ open scoped Topology Pointwise
 
 universe u v w x
 
-variable {G : Type w} {H : Type x} {α : Type u} {β : Type v}
+variable {G : Type w} {α : Type u} {β : Type v}
 
 /-!
 ## Topological operations on pointwise sums and products

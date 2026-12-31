@@ -281,8 +281,8 @@ end Functor
 
 namespace NatTrans
 
-variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
-  [HasShift C ℤ] [HasShift D ℤ] [HasShift E ℤ]
+variable {C D : Type*} [Category* C] [Category* D]
+  [HasShift C ℤ] [HasShift D ℤ]
   {F₁ F₂ : C ⥤ D} [F₁.CommShift ℤ] [F₂.CommShift ℤ] (τ : F₁ ⟶ F₂)
   [τ.CommShift ℤ]
 

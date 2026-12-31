@@ -217,7 +217,7 @@ noncomputable def counitApp [HasExplicitFiniteCoproducts.{u} P]
     apply congrArg
     exact image_eq_image_mk (g := g.unop) (a := a)
 
-variable (P) (X : TopCat.{max u w})
+variable (P)
     [HasExplicitFiniteCoproducts.{0} P] [HasExplicitPullbacks P]
     (hs : ∀ ⦃X Y : CompHausLike P⦄ (f : X ⟶ Y), EffectiveEpi f → Function.Surjective f)
 

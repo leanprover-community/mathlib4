@@ -493,7 +493,7 @@ lemma support_trinomial_subset [MulSemiringAction (Multiplicative ℕ) R] (k m n
 
 end Support
 
-variable {a b : R}
+variable {a : R}
 
 lemma X_pow_eq_monomial (n) [MulSemiringAction (Multiplicative ℕ) R] :
     X ^ n = monomial n (1 : R) := by

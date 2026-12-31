@@ -748,7 +748,6 @@ end Subsemiring
 
 namespace RingHom
 
-variable {s : Subsemiring R}
 variable {σR σS : Type*}
 variable [SetLike σR R] [SetLike σS S] [SubsemiringClass σR R] [SubsemiringClass σS S]
 
@@ -956,8 +955,6 @@ section Actions
 namespace Subsemiring
 
 variable {R' α β : Type*}
-
-variable {S' : Type*} [SetLike S' R'] (s : S)
 
 section NonAssocSemiring
 

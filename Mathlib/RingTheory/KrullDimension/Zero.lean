@@ -21,7 +21,7 @@ public section
 
 section CommSemiring
 
-variable {R : Type*} [CommSemiring R] [Ring.KrullDimLE 0 R] (I : Ideal R)
+variable {R : Type*} [CommSemiring R] [Ring.KrullDimLE 0 R]
 
 lemma Ring.KrullDimLE.mem_minimalPrimes_iff {I J : Ideal R} :
     I ∈ J.minimalPrimes ↔ I.IsPrime ∧ J ≤ I :=

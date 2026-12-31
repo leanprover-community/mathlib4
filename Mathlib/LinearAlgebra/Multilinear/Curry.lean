@@ -31,7 +31,7 @@ universe uR uS uι uι' v v' v₁ v₂ v₃
 
 variable {R : Type uR} {S : Type uS} [Semiring R] [CommSemiring S] {σ : R →+* S}
   {ι : Type uι} {ι' : Type uι'} {n : ℕ}
-  {M : Fin n.succ → Type v} {M₁ : ι → Type v₁} {M₂ : Type v₂} {M' : Type v'}
+  {M : Fin n.succ → Type v} {M₂ : Type v₂} {M' : Type v'}
   [∀ i, AddCommMonoid (M i)] [AddCommMonoid M'] [AddCommMonoid M₂]
   [∀ i, Module R (M i)] [Module R M'] [Module S M₂]
 

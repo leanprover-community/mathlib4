@@ -53,7 +53,7 @@ namespace CategoryTheory
 
 universe v' u' v u v'' u''
 
-variable {J : Type v'} [Category.{u'} J] {C : Type u} [Category.{v} C]
+variable {C : Type u} [Category.{v} C]
 variable {D : Type u''} [Category.{v''} D]
 
 section Extensive

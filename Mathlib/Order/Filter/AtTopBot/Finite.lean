@@ -19,7 +19,7 @@ the finiteness theory developed in Mathlib.
 
 public section
 
-variable {ι α β : Type*}
+variable {α β : Type*}
 
 open Set
 

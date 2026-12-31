@@ -45,13 +45,13 @@ cyclic group, exponent, totient
 
 assert_not_exists Ideal TwoSidedIdeal
 
-variable {α G G' : Type*} {a : α}
+variable {α G G' : Type*}
 
 section Cyclic
 
 open Subgroup
 
-variable [Group α] [Group G] [Group G']
+variable [Group α]
 
 open Finset Nat
 

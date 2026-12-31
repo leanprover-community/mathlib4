@@ -49,8 +49,6 @@ universe u
 section Properties
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
-variable (R' S' : Type u) [CommRing R'] [CommRing S']
-variable [Algebra R R'] [Algebra S S']
 
 section CommRing
 
@@ -296,7 +294,7 @@ theorem RingHom.HoldsForLocalizationAway.of_bijective
     (AlgEquiv.ofBijective (Algebra.ofId R S) hf)
   exact H _ 1
 
-variable {P f R' S'}
+variable {P}
 
 lemma RingHom.StableUnderComposition.stableUnderCompositionWithLocalizationAway
     (hPc : RingHom.StableUnderComposition P) (hPl : HoldsForLocalizationAway P) :

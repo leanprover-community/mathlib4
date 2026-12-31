@@ -626,7 +626,7 @@ end CartanMatrix
 
 namespace Matrix.IsFiniteCartan
 
-variable {n R M N} {A : Matrix n n ℤ} (hA : A.IsFiniteCartan)
+variable {n R} {A : Matrix n n ℤ} (hA : A.IsFiniteCartan)
 
 /-- If a Cartan matrix is invertible in `R` then it has a canonical realisation. -/
 def toRealisation (hAI : Invertible <| A.map (Int.cast : ℤ → R)) :

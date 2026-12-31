@@ -1005,7 +1005,7 @@ theorem coe_pow (n : ℕ) :
     ((φ ^ n : MvPolynomial σ R) : MvPowerSeries σ R) = (φ : MvPowerSeries σ R) ^ n :=
   coeToMvPowerSeries.ringHom.map_pow _ _
 
-variable (φ ψ)
+variable (φ)
 
 @[simp]
 theorem coeToMvPowerSeries.ringHom_apply : coeToMvPowerSeries.ringHom φ = φ :=

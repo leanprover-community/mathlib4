@@ -36,7 +36,7 @@ See {library_note}`foundational algebra order theory`.
 assert_not_exists Monoid
 
 namespace Nat
-variable {a b c m n k : ℕ} {p : ℕ → Prop}
+variable {a b c m n k : ℕ}
 
 /-! ## `succ`, `pred` -/
 

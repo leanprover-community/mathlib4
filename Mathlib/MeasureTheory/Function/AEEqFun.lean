@@ -77,7 +77,7 @@ open Filter TopologicalSpace MeasureTheory Function
 
 open scoped Topology
 
-variable {α β γ X : Type*} [MeasurableSpace α] {μ ν : Measure α}
+variable {α β γ X : Type*} [MeasurableSpace α] {μ : Measure α}
 
 namespace MeasureTheory
 
@@ -100,8 +100,6 @@ strongly measurable functions are equivalent if they agree almost everywhere, i.
 they differ on a set of measure `0`. -/
 def AEEqFun (μ : Measure α) : Type _ :=
   Quotient (μ.aeEqSetoid β)
-
-variable {α β}
 
 @[inherit_doc MeasureTheory.AEEqFun]
 notation:25 α " →ₘ[" μ "] " β => AEEqFun α β μ

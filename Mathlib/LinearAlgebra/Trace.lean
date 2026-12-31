@@ -218,13 +218,13 @@ theorem trace_prodMap :
   refine (cancel_right e.surjective).1 ?_
   ext <;> simp [e]
 
-variable {R M N P}
+variable {R M N}
 
 theorem trace_prodMap' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M × N) (prodMap f g) = trace R M f + trace R N g := by
   simpa using congr($(trace_prodMap R M N) (f, g))
 
-variable (R M N P)
+variable (R M N)
 
 open TensorProduct Function
 
@@ -250,7 +250,7 @@ theorem trace_comp_comm :
     comp_dualTensorHom, LinearMapClass.map_smul, trace_eq_contract_apply,
     contractLeft_apply, smul_eq_mul, mul_comm]
 
-variable {R M N P}
+variable {R M N}
 
 @[simp]
 theorem trace_transpose' (f : M →ₗ[R] M) :

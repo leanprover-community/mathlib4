@@ -58,7 +58,7 @@ assert_not_exists IsOrderedRing
 open scoped Relator
 namespace Filter
 
-variable {α β γ δ : Type*} {l : Filter α} {f g h : α → β}
+variable {α β γ δ : Type*} {l : Filter α} {f g : α → β}
 
 /-- Setoid used to define the space of germs. -/
 @[instance_reducible]

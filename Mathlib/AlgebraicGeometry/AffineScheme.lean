@@ -1290,7 +1290,7 @@ end Factorization
 
 section Stalks
 
-variable {R S : CommRingCat.{u}} (f : R ⟶ S) (p : PrimeSpectrum S) (x : PrimeSpectrum R)
+variable {R : CommRingCat.{u}} (x : PrimeSpectrum R)
 
 variable (R) (x : PrimeSpectrum R) in
 /-- The stalk of `Spec R` at `x` is isomorphic to `Rₚ`,

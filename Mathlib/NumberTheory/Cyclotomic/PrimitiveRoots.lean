@@ -72,7 +72,7 @@ open scoped IntermediateField
 
 universe u v w z
 
-variable {p n : ℕ} [NeZero n] (A : Type w) (B : Type z) (K : Type u) {L : Type v} (C : Type w)
+variable {p n : ℕ} [NeZero n] (A : Type w) (B : Type z) (K : Type u) {L : Type v}
 variable [CommRing A] [CommRing B] [Algebra A B] [IsCyclotomicExtension {n} A B]
 
 section Zeta
@@ -116,8 +116,6 @@ variable [Field K] [CommRing L] [IsDomain L] [Algebra K L] [IsCyclotomicExtensio
 
 namespace IsPrimitiveRoot
 
-variable {C}
-
 /-- The `PowerBasis` given by a primitive root `η`. -/
 @[simps!]
 protected noncomputable def powerBasis : PowerBasis K L :=
@@ -137,7 +135,7 @@ noncomputable def subOnePowerBasis : PowerBasis K L := by
   apply PowerBasis.ofAdjoinEqTop (((integral {n} K L).isIntegral ζ).sub isIntegral_one)
   exact PowerBasis.adjoin_eq_top_of_gen_mem_adjoin (hζ.powerBasis_gen_mem_adjoin_zeta_sub_one _)
 
-variable {K} (C)
+variable {K}
 
 -- We are not using @[simps] to avoid a timeout.
 /-- The equivalence between `L →ₐ[K] C` and `primitiveRoots n C` given by a primitive root `ζ`. -/

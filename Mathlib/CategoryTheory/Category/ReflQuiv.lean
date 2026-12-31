@@ -426,9 +426,6 @@ lemma adj_unit_app (V) [ReflQuiver V] :
 lemma adj_counit_app (D : Type u) [Category.{max u v} D] :
     adj.counit.app ↧D = (Cat.FreeRefl.lift (𝟭rq D)).toCatHom := rfl
 
-variable {V : Type*} [ReflQuiver V]
-  {C : Type*} [Category* C]
-
 lemma adj_homEquiv (V : Type u) [ReflQuiver.{max u v} V] (C : Type u) [Category.{max u v} C] :
     (adj).homEquiv ↧V ↧C = (Cat.Hom.equivFunctor _ _).trans adj.homEquiv := by
   ext F

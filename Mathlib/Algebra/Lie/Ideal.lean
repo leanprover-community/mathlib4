@@ -133,9 +133,8 @@ end LieSubmodule
 
 section LieSubmoduleMapAndComap
 
-variable {R L L' L'' M : Type*} [CommRing R] [LieRing L]
+variable {R L L' L'' : Type*} [CommRing R] [LieRing L]
 variable [LieAlgebra R L] [LieRing L'] [LieAlgebra R L'] [LieRing L''] [LieAlgebra R L'']
-variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
 namespace LieIdeal
 
@@ -203,7 +202,7 @@ theorem map_le_iff_le_comap : map f I ≤ J ↔ I ≤ comap f J := by
 variable (f) in
 theorem gc_map_comap : GaloisConnection (map f) (comap f) := fun _ _ ↦ map_le_iff_le_comap
 
-variable (f I I₂ J)
+variable (f I)
 
 lemma comap_comp (I : LieIdeal R L'') : comap (g.comp f) I = comap f (comap g I) := by
   ext; simp
@@ -238,7 +237,7 @@ lemma mem_map_equiv {x} : x ∈ map e I ↔ e.symm x ∈ I := by
 lemma coe_map_equiv : (↑(map e.toLieHom I) : Set L') = e '' I := by
   simp [Set.ext_iff, e.symm.surjective.exists]
 
-variable {f g e I I₂ J}
+variable {f I}
 
 @[simp]
 theorem map_sup : (I ⊔ I₂).map f = I.map f ⊔ I₂.map f :=
@@ -514,7 +513,7 @@ lemma surjective_map_of_surjective (hf : Function.Surjective f) :
   use comap f I
   simp [f.isIdealMorphism_of_surjective, hf]
 
-variable (f I J)
+variable (I)
 
 /-- Regarding an ideal `I` as a subalgebra, the inclusion map into its ambient space is a morphism
 of Lie algebras. -/

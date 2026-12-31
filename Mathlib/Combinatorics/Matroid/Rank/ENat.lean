@@ -67,7 +67,7 @@ open Set
 
 namespace Matroid
 
-variable {α : Type*} {M : Matroid α} {I B X Y : Set α} {n : ℕ∞} {e f : α}
+variable {α : Type*} {M : Matroid α} {I B X Y : Set α} {n : ℕ∞} {e : α}
 
 section Basic
 

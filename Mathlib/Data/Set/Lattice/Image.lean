@@ -43,7 +43,7 @@ open Function
 
 universe u
 
-variable {α β γ δ : Type*} {ι ι' ι₂ : Sort*} {κ : ι → Sort*}
+variable {α β γ δ : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 namespace Set
 

@@ -71,7 +71,7 @@ open scoped Isocrystal
 
 section PerfectRing
 
-variable [IsDomain k] [CharP k p] [PerfectRing k p]
+variable [CharP k p] [PerfectRing k p]
 
 /-! ### Frobenius-linear maps -/
 

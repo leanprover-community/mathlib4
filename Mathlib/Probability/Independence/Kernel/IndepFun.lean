@@ -38,7 +38,7 @@ open Set MeasureTheory MeasurableSpace
 namespace ProbabilityTheory.Kernel
 
 variable {α Ω ι β β' γ γ' : Type*} {mα : MeasurableSpace α} {mΩ : MeasurableSpace Ω}
-  {κ η : Kernel α Ω} {μ : Measure α} {f : Ω → β} {g : Ω → β'}
+  {κ : Kernel α Ω} {μ : Measure α} {f : Ω → β} {g : Ω → β'}
 
 section Definitions
 
@@ -64,10 +64,10 @@ end Definitions
 section ByDefinition
 
 variable {β : ι → Type*} {mβ : ∀ i, MeasurableSpace (β i)}
-  {_mα : MeasurableSpace α} {m : ι → MeasurableSpace Ω} {_mΩ : MeasurableSpace Ω}
+  {_mα : MeasurableSpace α} {_mΩ : MeasurableSpace Ω}
   {κ η : Kernel α Ω} {μ : Measure α}
-  {π : ι → Set (Set Ω)} {s : ι → Set Ω} {S : Finset ι} {f : ∀ x : ι, Ω → β x}
-  {s1 s2 : Set (Set Ω)} {ι' : Type*} {g : ι' → ι}
+  {s : ι → Set Ω} {S : Finset ι} {f : ∀ x : ι, Ω → β x}
+  {ι' : Type*} {g : ι' → ι}
 
 @[simp] lemma iIndepFun_zero_right {β : ι → Type*} {m : ∀ x : ι, MeasurableSpace (β x)}
     {f : ∀ x : ι, Ω → β x} : iIndepFun f κ 0 := by simp [iIndepFun]

@@ -145,8 +145,6 @@ theorem Separable.aeval_derivative_ne_zero [Nontrivial S] [Algebra R S] {p : R[X
     aeval x (derivative p) ≠ 0 :=
   h.eval₂_derivative_ne_zero (algebraMap R S) hx
 
-variable (p q : ℕ)
-
 theorem isUnit_of_self_mul_dvd_separable {p q : R[X]} (hp : p.Separable) (hq : q * q ∣ p) :
     IsUnit q := by
   obtain ⟨p, rfl⟩ := hq

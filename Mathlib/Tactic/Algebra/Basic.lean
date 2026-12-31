@@ -71,7 +71,7 @@ open Mathlib.Tactic.Ring hiding ExSum ExProd ExBase
 section BaseType
 
 variable {u v : Lean.Level} {R : Q(Type u)} {A : Q(Type v)} {sR : Q(CommSemiring $R)}
-  {sA : Q(CommSemiring $A)} (sAlg : Q(Algebra $R $A)) (a : Q($A)) (b : Q($A))
+  {sA : Q(CommSemiring $A)} (sAlg : Q(Algebra $R $A)) (a : Q($A))
 
 /-- The type used to store the coefficients of the algebra tactic, which are expressions in `R`
   kept in ring normal form and mapped into `A` by the algebraMap.
@@ -363,8 +363,8 @@ def pickLargerRing (r1 r2 : Σ u : Lean.Level, Q(Type u)) :
   catch _ =>
     return r1
 
-variable {u v : Lean.Level} {R : Q(Type u)} {A : Q(Type v)} {sR : Q(CommSemiring $R)}
-  {sA : Q(CommSemiring $A)} (sAlg : Q(Algebra $R $A)) (a : Q($A)) (b : Q($A))
+variable {v : Lean.Level} {A : Q(Type v)}
+  {sA : Q(CommSemiring $A)}
 
 /-- Infer from the expression what base ring the normalization should use.
 Finds all scalar rings in the expression and picks the 'larger' one in the sense that

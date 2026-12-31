@@ -138,7 +138,7 @@ section Field
 namespace QuadraticForm
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
-  [Module 𝕜 M] [Module 𝕜 M'] {Q : QuadraticForm 𝕜 M}
+  [Module 𝕜 M] {Q : QuadraticForm 𝕜 M}
 
 /-- Key lemma for Sylvester's law of inertia: the sum of `sigPos Q` and the dimension of any
 negative-semidefinite subspace is bounded above by the dimension of the whole space. -/

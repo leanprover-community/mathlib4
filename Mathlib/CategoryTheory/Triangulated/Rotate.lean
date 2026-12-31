@@ -26,7 +26,6 @@ namespace CategoryTheory.Pretriangulated
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable [HasShift C ℤ]
-variable (X : C)
 
 /-- If you rotate a triangle, you get another triangle.
 Given a triangle of the form:

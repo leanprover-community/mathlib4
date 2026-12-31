@@ -43,7 +43,7 @@ end Defs
 
 section Mul
 
-variable [Mul M] [One M] {a : M} {l : List M}
+variable [Mul M] [One M] {l : List M}
 
 @[to_additive]
 lemma prod_induction
@@ -60,7 +60,7 @@ end Mul
 
 section MulOneClass
 
-variable [MulOneClass M] {l : List M} {a : M}
+variable [MulOneClass M] {l : List M}
 
 @[to_additive]
 theorem prod_map_one {l : List ι} :

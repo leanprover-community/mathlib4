@@ -614,7 +614,7 @@ theorem isNontrivial : v.val.IsNontrivial := by
   obtain ⟨n, hn⟩ := exists_gt (1 : ℕ)
   exact ⟨n, v.pos_iff.1 <| zero_lt_one.trans (by simpa), by simp [← coe_apply]; grind⟩
 
-variable {v} (K)
+variable (K)
 
 /--
 _Weak approximation for infinite places_

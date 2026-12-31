@@ -25,11 +25,11 @@ namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 section Eval₂
 
@@ -53,8 +53,6 @@ end
 end Eval₂
 
 section Eval
-
-variable {x : R}
 
 theorem eval_eq_sum_range {p : R[X]} (x : R) :
     p.eval x = ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i * x ^ i := by
@@ -202,7 +200,7 @@ section Eval
 
 section
 
-variable [Semiring R] {p q : R[X]} {x : R} [CommSemiring S] (f : R →+* S)
+variable [Semiring R] {p q : R[X]} [CommSemiring S] (f : R →+* S)
 
 theorem eval₂_comp {x : S} : eval₂ f x (p.comp q) = eval₂ f (eval₂ f x q) p := by
   rw [comp, p.as_sum_range]; simp [eval₂_finsetSum, eval₂_pow]
@@ -218,7 +216,7 @@ end
 
 section
 
-variable [CommSemiring R] {p q : R[X]} {x : R} [CommSemiring S]
+variable [CommSemiring R] {p q : R[X]}
 
 @[simp]
 theorem iterate_comp_eval :

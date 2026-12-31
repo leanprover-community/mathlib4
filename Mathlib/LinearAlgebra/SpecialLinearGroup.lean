@@ -313,7 +313,7 @@ end SpecialLinearGroup
 
 namespace Matrix.SpecialLinearGroup
 
-variable {n : Type*} [Fintype n] [DecidableEq n] (b : Module.Basis n R V)
+variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- The canonical isomorphism from `SL(n, R)` to the special linear group of the module `n → R`. -/
 def toLin'Equiv : SpecialLinearGroup n R ≃* _root_.SpecialLinearGroup R (n → R) where

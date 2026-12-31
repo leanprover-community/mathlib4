@@ -58,8 +58,6 @@ namespace MapFactorizationData
 
 attribute [reassoc (attr := simp)] fac
 
-variable {X Y : C} (f : X ⟶ Y)
-
 /-- The opposite of a factorization. -/
 @[simps]
 def op {X Y : C} {f : X ⟶ Y} (hf : MapFactorizationData W₁ W₂ f) :

@@ -20,7 +20,7 @@ open scoped Topology
 
 universe u
 
-variable {H : Type u} {H' : Type*} {M : Type*} {M' : Type*} {M'' : Type*}
+variable {H : Type u} {M : Type*} {M' : Type*} {M'' : Type*}
 
 open Set OpenPartialHomeomorph
 

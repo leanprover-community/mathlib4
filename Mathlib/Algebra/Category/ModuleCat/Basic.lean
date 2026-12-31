@@ -409,7 +409,7 @@ namespace Algebra
 
 variable {S₀ : Type u₀} [CommSemiring S₀] {S : Type u} [Ring S] [Algebra S₀ S]
 
-variable {M N : ModuleCat.{v} S}
+variable {M : ModuleCat.{v} S}
 
 /--
 Let `S` be an `S₀`-algebra. Then `S`-modules are modules over `S₀`.

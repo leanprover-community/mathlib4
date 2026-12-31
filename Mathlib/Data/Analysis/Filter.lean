@@ -47,7 +47,7 @@ namespace CFilter
 
 section
 
-variable [PartialOrder α] (F : CFilter α σ)
+variable [PartialOrder α]
 
 /-
 A DFunLike instance would not be mathematically meaningful here, since the coercion to f cannot b
