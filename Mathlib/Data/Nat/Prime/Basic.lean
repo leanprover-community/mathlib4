@@ -5,16 +5,16 @@ Authors: Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Nat.Prime.Defs
+
+import Mathlib.Algebra.GroupWithZero.Associated
 
 /-!
 # Prime numbers
 
 This file develops the theory of prime numbers: natural numbers `p ≥ 2` whose only divisors are
 `p` and `1`.
-
 -/
 
 public section
@@ -23,7 +23,7 @@ namespace Nat
 variable {n : ℕ}
 
 theorem prime_mul_iff {a b : ℕ} : Nat.Prime (a * b) ↔ a.Prime ∧ b = 1 ∨ b.Prime ∧ a = 1 := by
-  simp only [irreducible_mul_iff, ← irreducible_iff_nat_prime, Nat.isUnit_iff]
+  simp [irreducible_mul_iff, ← irreducible_iff_nat_prime]
 
 theorem not_prime_mul {a b : ℕ} (a1 : a ≠ 1) (b1 : b ≠ 1) : ¬Prime (a * b) := by
   simp [prime_mul_iff, *]
@@ -34,7 +34,7 @@ theorem not_prime_of_mul_eq {a b n : ℕ} (h : a * b = n) (h₁ : a ≠ 1) (h₂
 theorem Prime.dvd_iff_eq {p a : ℕ} (hp : p.Prime) (a1 : a ≠ 1) : a ∣ p ↔ p = a := by
   refine ⟨?_, by rintro rfl; rfl⟩
   rintro ⟨j, rfl⟩
-  rcases prime_mul_iff.mp hp with (⟨_, rfl⟩ | ⟨_, rfl⟩)
+  rcases prime_mul_iff.mp hp with (⟨-, rfl⟩ | ⟨-, rfl⟩)
   · exact mul_one _
   · exact (a1 rfl).elim
 
@@ -105,6 +105,17 @@ theorem Prime.odd_of_ne_two {p : ℕ} (hp : p.Prime) (h_two : p ≠ 2) : Odd p :
 
 theorem Prime.even_sub_one {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2) : Even (p - 1) :=
   let ⟨n, hn⟩ := hp.odd_of_ne_two h2; ⟨n, by rw [hn, Nat.add_sub_cancel, two_mul]⟩
+
+/-- A property holds for every prime iff it holds for `2` and for every odd prime. -/
+theorem forall_prime_iff_two_and_odd {P : ℕ → Prop} :
+    (∀ p, p.Prime → P p) ↔ P 2 ∧ ∀ p, p.Prime → Odd p → P p := by
+  refine ⟨fun h ↦ ⟨h 2 prime_two, fun p hp _ ↦ h p hp⟩, fun h p hp ↦ ?_⟩
+  obtain rfl | hne := eq_or_ne p 2
+  · exact h.1
+  · exact h.2 p hp (hp.odd_of_ne_two hne)
+
+/-- To prove a property of all primes, it is enough to prove it for `2` and for the odd primes. -/
+alias ⟨_, forall_prime_of_two_of_odd⟩ := forall_prime_iff_two_and_odd
 
 /-- A prime `p` satisfies `p % 2 = 1` if and only if `p ≠ 2`. -/
 theorem Prime.mod_two_eq_one_iff_ne_two {p : ℕ} (hp : p.Prime) : p % 2 = 1 ↔ p ≠ 2 := by
@@ -248,9 +259,7 @@ theorem eq_one_iff_not_exists_prime_dvd {n : ℕ} : n = 1 ↔ ∀ p : ℕ, p.Pri
 theorem succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul {p : ℕ} (p_prime : Prime p) {m n k l : ℕ}
     (hpm : p ^ k ∣ m) (hpn : p ^ l ∣ n) (hpmn : p ^ (k + l + 1) ∣ m * n) :
     p ^ (k + 1) ∣ m ∨ p ^ (l + 1) ∣ n := by
-  have hpd : p ^ (k + l) * p ∣ m * n := by
-      let hpmn' : p ^ (succ (k + l)) ∣ m * n := hpmn
-      rwa [pow_succ'] at hpmn'
+  have hpd : p ^ (k + l) * p ∣ m * n := by rwa [pow_succ] at hpmn
   have hpd2 : p ∣ m * n / p ^ (k + l) := dvd_div_of_mul_dvd hpd
   have hpd3 : p ∣ m * n / (p ^ k * p ^ l) := by simpa [pow_add] using hpd2
   have hpd4 : p ∣ m / p ^ k * (n / p ^ l) := by simpa [Nat.div_mul_div_comm hpm hpn] using hpd3

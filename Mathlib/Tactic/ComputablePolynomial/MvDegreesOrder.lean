@@ -5,8 +5,8 @@ Authors: Mario Carneiro, James Davenport, Michail Karatarakis
 -/
 module
 
-public import Mathlib.Tactic.ComputablePolynomial.MvDegrees
 public import Mathlib.Data.DFinsupp.WellFounded
+public import Mathlib.Tactic.ComputablePolynomial.MvDegrees
 
 /-!
 # The lexicographic monomial order on `MvDegrees`
@@ -168,14 +168,14 @@ lemma list_lex_strict_first_diff : ∀ {l1 l2 : List ℕ}, l1.length = l2.length
       rcases lt_trichotomy x y with hxy | hxy | hxy
       · exact ⟨0, by simp, fun m hm => absurd hm (by omega), by simpa using hxy⟩
       · subst hxy
-        simp only [lt_self_iff_false, if_false] at h1 h2
+        simp only [lt_self_iff_false, ite_false] at h1 h2
         obtain ⟨n, hn, heq, hlt⟩ := ih hlen' h1 h2
         refine ⟨n + 1, by simpa using hn, fun m hm => ?_, by simpa using hlt⟩
         cases m with
         | zero => rfl
         | succ k => simpa using heq k (by omega)
       · exfalso
-        rw [if_neg (asymm hxy), if_pos hxy] at h1
+        rw [ite_eq_right (asymm hxy), ite_eq_left hxy] at h1
         exact absurd h1 (by simp)
 
 /-- Bridge `toList[k]!` to the bounded array access. -/
@@ -189,9 +189,8 @@ private lemma mvDegrees_getElem!_toList (d : MvDegrees nvars) (k : ℕ) (hk : k 
 lemma mvDegrees_lex_wf :
     WellFounded (fun a b : MvDegrees nvars => lexorder a b = true ∧ ¬ (lexorder b a = true)) := by
   let f : MvDegrees nvars → (Fin nvars → ℕ) :=
-    fun d k => d.degrees[(k : ℕ)]'(by rw [d.correct]; exact k.2)
-  have hpi := Pi.Lex.wellFounded (α := fun _ : Fin nvars => ℕ) (· < ·)
-    (fun _ => wellFounded_lt)
+    fun d k => d.degrees[(k : ℕ)]'(by rw [d.correct]; exact k.isLt)
+  have hpi := Pi.Lex.wellFounded (α := fun _ : Fin nvars => ℕ) (s := fun _ => (· < ·)) (· < ·)
   refine Subrelation.wf ?_ (InvImage.wf f hpi)
   intro a b hab
   obtain ⟨hab1, hab2⟩ := hab

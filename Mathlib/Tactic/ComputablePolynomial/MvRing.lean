@@ -76,10 +76,8 @@ theorem toPolyCore_monomial_mul (l : List (MvDegrees nvars × R)) (i : MvDegrees
   | nil => simp [toPolyCore]
   | cons hd tl ih =>
     rcases hd with ⟨j, b⟩
-    dsimp [toPolyCore]
-    rw [mul_add, ← ih]
-    congr 1
-    rw [MvPolynomial.monomial_mul, toFinsupp_add, mul_comm a b, add_comm]
+    simp only [List.map_cons, toPolyCore]
+    rw [mul_add, ← ih, MvPolynomial.monomial_mul_monomial, toFinsupp_add]
 
 theorem toPolyCore_ofList_terms (l : List (MvDegrees nvars × R)) :
     toPolyCore (ofList l).terms = toPolyCore l := by
@@ -111,7 +109,7 @@ theorem toPolyCore_monomial_mul_flatMap (l : List (MvDegrees nvars × R))
     rw [ih]
     erw [mul_add]
     congr 1
-    rw [MvPolynomial.monomial_mul, toFinsupp_add, mul_comm a hd.2, add_comm]
+    rw [MvPolynomial.monomial_mul_monomial, toFinsupp_add, mul_comm a hd.2, add_comm]
 
 omit [DecidableEq R] in
 /-- The product of two term lists, expanded via `flatMap`, computes the polynomial product. -/
@@ -202,7 +200,7 @@ lemma toFinsupp_singleDegree (v : Fin nvars) :
   simp only [List.getElem_set, List.getElem_replicate]
   by_cases h : v = i
   · subst h; simp
-  · rw [if_neg h]
+  · rw [ite_eq_right (Ne.symm h)]
     split
     · rename_i hc
       exact absurd (Fin.ext (show (v : ℕ) = (i : ℕ) by omega)) h

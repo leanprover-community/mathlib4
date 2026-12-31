@@ -5,7 +5,6 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Control.Functor.Multivariate
 public import Mathlib.Data.QPF.Multivariate.Basic
 
 /-!
@@ -20,12 +19,11 @@ specification.
 
 @[expose] public section
 
-
 universe u
 
 namespace MvQPF
 
-open MvFunctor
+open scoped MvFunctor
 
 variable (n : ℕ)
 

@@ -1,10 +1,14 @@
 module
 import Mathlib.Data.Finset.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Tests that `List.choose` and friends all reduce appropriately.
 
 Previously this was blocked by reducibility issues with `And.rec`
-(https://leanprover.zulipchat.com/#narrow/stream/236446-Type-theory/topic/And.2Erec/near/398483665).
+({url}`https://leanprover.zulipchat.com/#narrow/stream/236446-Type-theory/topic/And.2Erec/near/398483665`).
 -/
 
 namespace List

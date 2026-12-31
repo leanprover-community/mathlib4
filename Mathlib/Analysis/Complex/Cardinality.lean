@@ -6,7 +6,7 @@ Authors: Violeta Hernández Palacios
 module
 
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 # The cardinality of the complex numbers
@@ -15,8 +15,6 @@ This file shows that the complex numbers have cardinality continuum, i.e. `#ℂ 
 -/
 
 public section
-
-open Cardinal Set
 
 open Cardinal
 

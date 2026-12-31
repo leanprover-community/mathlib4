@@ -15,7 +15,7 @@ Allows setting undeclared options.
 
 public meta section
 
-open Lean Elab
+open Lean
 
 private def setOption {m : Type → Type} [Monad m] [MonadError m]
     (name val : Syntax) (opts : Options) : m Options := do
@@ -47,7 +47,7 @@ but it also allows to set undeclared options.
 elab "sudo " "set_option " n:ident ppSpace val:term " in " body:term : term <= expectedType => do
   let options ← setOption n val (← getOptions)
   withTheReader Core.Context (fun ctx ↦
-      { ctx with maxRecDepth := maxRecDepth.get options, options := options }) do
+      { ctx.setOptions options with maxRecDepth := maxRecDepth.get options }) do
     elabTerm body expectedType
 
 /-

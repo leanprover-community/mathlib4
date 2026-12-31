@@ -14,18 +14,13 @@ public import Mathlib.Data.Fintype.Basic
 
 public section
 
-
-open Function
-
-open Nat
-
 universe u v
 
 variable {ι α β : Type*}
 
 namespace Finset
 
-variable [Fintype α] {s : Finset α}
+variable [Fintype α]
 
 /-- A special case of `Finset.sup_eq_iSup` that omits the useless `x ∈ univ` binder. -/
 theorem sup_univ_eq_iSup [CompleteLattice β] (f : α → β) : Finset.univ.sup f = iSup f :=

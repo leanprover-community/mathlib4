@@ -5,7 +5,6 @@ Authors: Shanghe Chen
 -/
 module
 
-public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.CategoryTheory.Discrete.Basic
 
 /-!
@@ -16,11 +15,9 @@ public import Mathlib.CategoryTheory.Discrete.Basic
 
 universe w v u
 
-open CategoryTheory
-
 namespace CategoryTheory.prod
 
-open scoped Prod
+open scoped CategoryTheory.Prod
 
 variable (C : Type u) [Category.{v} C]
 
