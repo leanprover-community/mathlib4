@@ -389,6 +389,8 @@ theorem injective_simple : Injective (simple : CoxeterSystem M W → B → W) :=
   nth_rw 2 [h]
   simp
 
+@[deprecated (since := "2026-11-08")] alias simple_determines_coxeterSystem := injective_simple
+
 end CoxeterSystem
 
 /-! #### Product of Coxeter systems -/
