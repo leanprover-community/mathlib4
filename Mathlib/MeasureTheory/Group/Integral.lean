@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bochner Integration on Groups
 
@@ -22,9 +19,7 @@ public section
 
 namespace MeasureTheory
 
-open Measure TopologicalSpace
-
-open scoped ENNReal
+open Measure
 
 variable {α G E F : Type*} [MeasurableSpace G]
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]

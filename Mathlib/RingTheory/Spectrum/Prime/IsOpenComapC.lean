@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Spec R[X] → Spec R` is an open map
 
@@ -17,7 +14,7 @@ The morphism `Spec R[x] --> Spec R` induced by the natural inclusion `R --> R[x]
 
 The main result is the first part of the statement of Lemma 00FB in the Stacks Project.
 
-https://stacks.math.columbia.edu/tag/00FB
+{url}`https://stacks.math.columbia.edu/tag/00FB`
 -/
 
 @[expose] public section

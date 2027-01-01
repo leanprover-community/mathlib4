@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Approximate units
 
 An _approximate unit_ is a filter `l` such that multiplication on the left (or right) by `m : α`
@@ -24,8 +21,6 @@ Examples of approximate units include:
 -/
 
 public section
-
-open Filter
 
 open scoped Topology
 

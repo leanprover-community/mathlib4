@@ -9,9 +9,6 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projections in C⋆-algebras
 
@@ -19,8 +16,6 @@ Here we collect results about projections specific to C⋆-algebras.
 -/
 
 public section
-
-open scoped CStarAlgebra
 
 section NonUnital
 variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [StarRing A]

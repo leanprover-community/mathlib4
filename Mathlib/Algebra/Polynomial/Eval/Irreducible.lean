@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mapping irreducible polynomials
 
@@ -21,13 +18,11 @@ set_option doc.verso.suggestions false
 
 public section
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {a b : R}
+variable {R : Type u} {S : Type v}
 
 section
 variable [CommRing R] [IsDomain R] [CommRing S] [IsDomain S] (φ : R →+* S)

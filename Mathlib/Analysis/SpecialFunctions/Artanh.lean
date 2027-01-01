@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse of the tanh function
 
@@ -43,11 +40,7 @@ noncomputable section
 
 open Function Set
 
-open scoped Topology
-
 namespace Real
-
-variable {x y : ℝ}
 
 /-- `artanh` is defined using a logarithm, `artanh x = log √((1 + x) / (1 - x))`. -/
 @[pp_nodot]

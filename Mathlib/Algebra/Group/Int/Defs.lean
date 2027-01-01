@@ -6,20 +6,19 @@ Authors: Jeremy Avigad
 module
 
 public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Data.Nat.FoundationalLibraryNote
 
 /-!
 # The integers form a group
 
 This file contains the additive group and multiplicative monoid instances on the integers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section
 
 assert_not_exists Ring DenselyOrdered
-
-open Nat
 
 namespace Int
 

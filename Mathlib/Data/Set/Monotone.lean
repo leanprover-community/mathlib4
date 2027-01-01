@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotone functions over sets
 -/
@@ -17,8 +14,6 @@ set_option doc.verso.suggestions false
 public section
 
 variable {α β : Type*}
-
-open Equiv Equiv.Perm Function
 
 namespace Set
 
@@ -104,8 +99,6 @@ lemma antitoneOn_insert_iff {a : α} :
 end Mono
 
 end Set
-
-open Function
 
 /-! ## Monotone -/
 

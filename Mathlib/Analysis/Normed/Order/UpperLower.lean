@@ -14,9 +14,6 @@ import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Topology.Algebra.Order.UpperLower
 import Mathlib.Topology.MetricSpace.Sequences
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Upper/lower/order-connected sets in normed groups
 
@@ -31,7 +28,6 @@ are measurable.
 public section
 
 open Function Metric Set
-open scoped Pointwise
 
 variable {α ι : Type*}
 
@@ -155,7 +151,7 @@ lemma dist_le_dist_of_le {a₁ a₂ b₁ b₂ : α} (ha : a₂ ≤ a₁) (h₁ :
 end NormedLatticeAddCommGroup
 
 section Fintype
-variable [Fintype ι] {s : Set (ι → ℝ)} {a₁ a₂ b₁ b₂ x y : ι → ℝ} {δ : ℝ}
+variable [Fintype ι] {s : Set (ι → ℝ)} {x : ι → ℝ} {δ : ℝ}
 
 theorem IsUpperSet.exists_subset_ball (hs : IsUpperSet s) (hx : x ∈ closure s) (hδ : 0 < δ) :
     ∃ y, closedBall y (δ / 4) ⊆ closedBall x δ ∧ closedBall y (δ / 4) ⊆ interior s := by
@@ -220,7 +216,6 @@ protected lemma IsClosed.lowerClosure_pi (hs : IsClosed s) (hs' : BddAbove s) :
   cases nonempty_fintype ι
   refine IsSeqClosed.isClosed fun f x hf hx ↦ ?_
   choose g hg hfg using hf
-  have : BoundedGENhdsClass ℝ := by infer_instance
   obtain ⟨a, ha⟩ := hx.bddBelow_range
   obtain ⟨b, hb, φ, hφ, hbf⟩ := tendsto_subseq_of_bounded (hs'.isBounded_inter bddBelow_Ici) fun n ↦
     ⟨hg n, (ha <| mem_range_self _).trans <| hfg _⟩

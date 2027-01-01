@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functoriality of group cohomology
 
@@ -35,7 +32,7 @@ We also provide extra API for these maps in degrees 0, 1, 2.
 universe v u
 
 namespace groupCohomology
-open Rep CategoryTheory Representation
+open Rep CategoryTheory
 
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
   {A : Rep k H} {B : Rep k G} (f : G →* H) (φ : res f A ⟶ B) (n : ℕ)
@@ -364,16 +361,16 @@ variable (A : Rep k G) (S : Subgroup G) [S.Normal]
 /-- The short complex `Hⁿ(G ⧸ S, A^S) ⟶ Hⁿ(G, A) ⟶ Hⁿ(S, A)`. -/
 @[implicit_reducible, simps]
 noncomputable def HInfRes (n : ℕ) [NeZero n] :
-    ShortComplex (ModuleCat k) where
+    ShortComplex (ModuleCat.{u} k) where
   X₁ := groupCohomology (A.quotientToInvariants S) n
   X₂ := groupCohomology A n
   X₃ := groupCohomology (res S.subtype A) n
-  f := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariants_lift S) n
+  f := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariantsLift S) n
   g := map S.subtype (𝟙 _) n
   zero := by rw [← map_comp, map_eq_zero _ _ _ (by simp)]
 
 /-- The short complex `H¹(G ⧸ S, A^S) ⟶ H¹(G, A) ⟶ H¹(S, A)`. -/
-noncomputable abbrev H1InfRes : ShortComplex (ModuleCat k) := HInfRes A S 1
+noncomputable abbrev H1InfRes : ShortComplex (ModuleCat.{u} k) := HInfRes A S 1
 
 /-- The inflation map `H¹(G ⧸ S, A^S) ⟶ H¹(G, A)` is a monomorphism. -/
 instance : Mono (H1InfRes A S).f := by
@@ -505,7 +502,7 @@ variable (k G)
 
 /-- The functor sending a representation to its complex of inhomogeneous cochains. -/
 @[simps]
-noncomputable def cochainsFunctor : Rep k G ⥤ CochainComplex (ModuleCat k) ℕ where
+noncomputable def cochainsFunctor : Rep k G ⥤ CochainComplex (ModuleCat.{u} k) ℕ where
   obj A := inhomogeneousCochains A
   map f := cochainsMap (MonoidHom.id _) f
   map_id _ := cochainsMap_id
@@ -516,7 +513,7 @@ instance : (cochainsFunctor k G).Additive where
 
 /-- The functor sending a `G`-representation `A` to `Hⁿ(G, A)`. -/
 @[implicit_reducible, simps]
-noncomputable def functor (n : ℕ) : Rep k G ⥤ ModuleCat k where
+noncomputable def functor (n : ℕ) : Rep k G ⥤ ModuleCat.{u} k where
   obj A := groupCohomology A n
   map φ := map (MonoidHom.id _) φ n
   map_id _ := HomologicalComplex.homologyMap_id _ _
@@ -540,7 +537,7 @@ sending `A : Rep k G` to `Hⁿ(G ⧸ S, A^S)` and to `Hⁿ(G, A)`. -/
 @[simps]
 noncomputable def infNatTrans (S : Subgroup G) [S.Normal] (n : ℕ) :
     quotientToInvariantsFunctor k S ⋙ functor k (G ⧸ S) n ⟶ functor k G n where
-  app A := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariants_lift S) n
+  app A := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariantsLift S) n
   naturality {X Y} φ := by simpa [← map_comp] using map_congr (by simp) (by ext; simp) _
 
 end groupCohomology

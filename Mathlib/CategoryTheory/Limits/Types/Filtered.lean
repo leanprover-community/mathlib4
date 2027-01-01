@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Filtered colimits in the category of types.
 
@@ -21,7 +18,7 @@ lemma `CategoryTheory.Limits.Types.FilteredColimit.colimit_eq_iff`:
 
 @[expose] public section
 
-open CategoryTheory Limits ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 universe v u w
 

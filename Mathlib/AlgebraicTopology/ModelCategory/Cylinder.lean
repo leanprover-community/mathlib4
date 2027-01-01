@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cylinders
 
@@ -35,8 +32,8 @@ in the lemma `Cylinder.exists_very_good`.
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
-* https://ncatlab.org/nlab/show/cylinder+object
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
+* {url}`https://ncatlab.org/nlab/show/cylinder+object`
 -/
 
 @[expose] public section
@@ -223,7 +220,7 @@ end
 
 end
 
-variable [ModelCategory C] {A : C} (P : Cylinder A)
+variable [ModelCategory C] {A : C}
 
 section
 

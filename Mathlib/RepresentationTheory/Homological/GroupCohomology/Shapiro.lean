@@ -8,9 +8,6 @@ module
 public import Mathlib.RepresentationTheory.Coinduced
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Shapiro's lemma for group cohomology
 
@@ -39,7 +36,7 @@ namespace groupCohomology
 
 open CategoryTheory Rep
 
-variable {k G : Type u} [CommRing k] [Group G] {S : Subgroup G} (A : Rep k S)
+variable {k G : Type u} [CommRing k] [Group G] {S : Subgroup G}
 
 set_option backward.defeqAttrib.useBackward true in
 -- Note: this proof breaks if `resCoindHomEquiv.{u}` is replaced with `resCoindHomEquiv`.

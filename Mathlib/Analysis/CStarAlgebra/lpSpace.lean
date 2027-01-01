@@ -6,10 +6,8 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Complete
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Infty
 
 /-! # `lp ∞ A` as a C⋆-algebra
 

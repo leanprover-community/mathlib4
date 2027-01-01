@@ -9,9 +9,6 @@ public import Mathlib.Data.List.Defs
 public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Common
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The type `List.Vector`
 
@@ -167,8 +164,6 @@ protected def congr {n m : ℕ} (h : n = m) : Vector α n → Vector α m
   | ⟨x, p⟩ => ⟨x, h ▸ p⟩
 
 section Accum
-
-open Prod
 
 /-- Runs a function over a vector returning the intermediate results and a
 final result.

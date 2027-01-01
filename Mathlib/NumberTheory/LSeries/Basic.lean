@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.PSeries
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # L-series
 
@@ -280,8 +277,6 @@ section delta
 open scoped LSeries.notation
 
 namespace LSeries
-
-open Nat Complex
 
 lemma term_delta (s : ℂ) (n : ℕ) : term δ s n = if n = 1 then 1 else 0 := by
   rcases eq_or_ne n 0 with rfl | hn

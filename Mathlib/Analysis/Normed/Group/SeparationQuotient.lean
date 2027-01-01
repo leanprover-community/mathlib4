@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Hom
 public import Mathlib.Topology.Algebra.SeparationQuotient.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lifts of maps to separation quotients of seminormed groups
 
@@ -40,7 +37,7 @@ All the following definitions are in the `SeparationQuotient` namespace. Hence w
 
 section
 
-open SeparationQuotient NNReal
+open scoped NNReal
 
 variable {M N : Type*} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N]
 
@@ -135,7 +132,7 @@ theorem normedMk_eq_zero_iff : normedMk (M := M) = 0 ↔ ∀ (x : M), ‖x‖ = 
     rw [SeparationQuotient.mk_eq_zero_iff.mp]
     have : normedMk x = 0 := by
       rw [h]
-      simp only [NormedAddGroupHom.zero_apply]
+      simp
     rw [← this]
     simp
   · intro h

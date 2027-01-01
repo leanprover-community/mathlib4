@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.HomLift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Co-Cartesian morphisms
 
@@ -41,7 +38,7 @@ equalities.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory Functor Category IsHomLift
+open CategoryTheory Category IsHomLift
 
 namespace CategoryTheory.Functor
 

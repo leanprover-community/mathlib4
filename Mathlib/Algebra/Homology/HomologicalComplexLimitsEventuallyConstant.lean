@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 
 import Mathlib.Algebra.Homology.HomologicalComplexLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits of degreewise eventually constant systems
 
@@ -25,7 +22,7 @@ isomorphism, and that `cf.π.app j` is a quasi-isomorphism in degree `q`.
 
 public section
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 variable {C J ι : Type*} [Category C] [Category J]
   {c : ComplexShape ι} [IsCofiltered J]

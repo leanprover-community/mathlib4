@@ -31,12 +31,12 @@ For `F` a QPF, we define `Cofix F α` in terms of the M-type of the polynomial f
 We define the relation `Mcongr` and take its quotient as the definition of `Cofix F α`.
 
 `Mcongr` is taken as the weakest bisimulation on M-type. See
-[avigad-carneiro-hudon2019] for more details.
+{cite "avigad-carneiro-hudon2019"}[Avigad–Carneiro–Hudon 2019] for more details.
 
 ## References
 
-* Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [_Data Types as Quotients of Polynomial Functors_][avigad-carneiro-hudon2019]
+* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+  _Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
@@ -48,8 +48,6 @@ open MvFunctor
 namespace MvQPF
 
 open TypeVec MvPFunctor
-
-open MvFunctor (LiftP LiftR)
 
 variable {n : ℕ} {F : TypeVec.{u} (n + 1) → Type u} [q : MvQPF F]
 
@@ -77,7 +75,7 @@ def Mcongr {α : TypeVec n} (x y : q.P.M α) : Prop :=
 /-- Greatest fixed point of functor F. The result is a functor with one fewer parameters
 than the input. For `F a b c` a ternary functor, fix F is a binary functor such that
 
-```lean
+```code lean
 Cofix F a b = F a b (Cofix F a b)
 ```
 -/
@@ -412,7 +410,7 @@ end MvQPF
 
 namespace Mathlib.Tactic.MvBisim
 
-open Lean Expr Elab Term Tactic Meta Qq
+open Lean Expr Elab Term Tactic Meta
 
 /-- tactic for proof by bisimulation -/
 syntax "mv_bisim" (ppSpace colGt term) (" with" (ppSpace colGt binderIdent)+)? : tactic
@@ -471,9 +469,7 @@ end Mathlib.Tactic.MvBisim
 
 namespace MvQPF
 
-open TypeVec MvPFunctor
-
-open MvFunctor (LiftP LiftR)
+open TypeVec
 
 variable {n : ℕ} {F : TypeVec.{u} (n + 1) → Type u} [q : MvQPF F]
 
@@ -483,7 +479,7 @@ theorem corec_roll {α : TypeVec n} {X Y} {x₀ : X} (f : X → Y) (g : Y → F 
   rw [Ha, Hb, Cofix.dest_corec, Cofix.dest_corec, Function.comp_apply, Function.comp_apply]
   rw [MvFunctor.map_map, ← appendFun_comp_id]
   refine liftR_map_last _ _ _ _ ?_
-  intro a; refine ⟨a, rfl, rfl⟩
+  intro a; exact ⟨a, rfl, rfl⟩
 
 theorem Cofix.dest_corec' {α : TypeVec.{u} n} {β : Type u}
     (g : β → F (α.append1 (Cofix F α ⊕ β))) (x : β) :

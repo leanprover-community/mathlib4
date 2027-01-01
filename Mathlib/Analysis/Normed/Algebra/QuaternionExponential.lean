@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about `NormedSpace.exp` on `Quaternion`s
 
@@ -27,7 +24,7 @@ This file contains results about `NormedSpace.exp` on `Quaternion ℝ`.
 
 public section
 
-open scoped Quaternion Nat
+open scoped Nat
 
 open NormedSpace
 

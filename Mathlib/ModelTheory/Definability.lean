@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.ModelTheory.Semantics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definable Sets
 
@@ -46,7 +43,8 @@ namespace Set
 
 variable {M : Type w} (A : Set M) (L : FirstOrder.Language.{u, v}) [L.Structure M]
 
-open FirstOrder FirstOrder.Language FirstOrder.Language.Structure
+open FirstOrder.Language
+open scoped FirstOrder
 
 variable {α : Type u₁} {β : Type*}
 
@@ -62,7 +60,7 @@ theorem Definable.map_expansion {L' : FirstOrder.Language} [L'.Structure M] (h :
   obtain ⟨ψ, rfl⟩ := h
   refine ⟨(φ.addConstants A).onFormula ψ, ?_⟩
   ext x
-  simp only [mem_ofPred_eq, LHom.realize_onFormula]
+  simp
 
 theorem definable_iff_exists_formula_sum :
     A.Definable L s ↔ ∃ φ : L.Formula (A ⊕ α), s = {v | φ.Realize (Sum.elim (↑) v)} := by
@@ -74,7 +72,7 @@ theorem definable_iff_exists_formula_sum :
   simp only [Term.constantsVarsEquivLeft_symm_apply, Term.realize_varsToConstants,
     coe_con, Term.realize_relabel]
   congr 1 with a
-  rcases a with (_ | _) | _ <;> rfl
+  rcases a with (- | -) | - <;> rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem empty_definable_iff :
@@ -176,7 +174,7 @@ theorem Definable.preimage_comp (f : α → β) {s : Set (α → M)} (h : A.Defi
   obtain ⟨φ, rfl⟩ := h
   refine ⟨φ.relabel f, ?_⟩
   ext
-  simp only [Set.preimage_ofPred_eq, mem_ofPred_eq, Formula.realize_relabel]
+  simp
 
 theorem Definable.image_comp_equiv {s : Set (β → M)} (h : A.Definable L s) (f : α ≃ β) :
     A.Definable L ((fun g : β → M => g ∘ f) '' s) := by
@@ -184,7 +182,7 @@ theorem Definable.image_comp_equiv {s : Set (β → M)} (h : A.Definable L s) (f
   rw [image_eq_preimage_of_inverse]
   · intro i
     ext b
-    simp only [Function.comp_apply, Equiv.apply_symm_apply]
+    simp
   · intro i
     ext a
     simp
@@ -435,7 +433,7 @@ end FirstOrder
 
 section
 
-open FirstOrder FirstOrder.Language Set Function
+open FirstOrder FirstOrder.Language Function
 
 variable {M : Type*} (L : Language) [L.Structure M]
 variable {α β : Type*} (A : Set M)
@@ -583,7 +581,8 @@ variable [L.Structure M] [L'.Structure M]
 
 variable {α : Type u₁} {β : Type*}
 
-open FirstOrder FirstOrder.Language FirstOrder.Language.Structure
+open FirstOrder.Language
+open scoped FirstOrder
 
 /-- A function from a Cartesian power of a structure to that structure is term-definable over
 a set `A` when the value of the function is given by a term with constants `A`. -/

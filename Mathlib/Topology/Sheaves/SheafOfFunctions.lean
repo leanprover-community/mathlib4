@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Sheaves.PresheafOfFunctions
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaf conditions for presheaves of (continuous) functions.
 
@@ -37,13 +34,11 @@ Obviously there's more to do:
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opens
+open TopologicalSpace
 
 noncomputable section
 
 variable (X : TopCat)
-
-open TopCat
 
 namespace TopCat.Presheaf
 

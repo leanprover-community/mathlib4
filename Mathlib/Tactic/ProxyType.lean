@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.Logic.Equiv.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Generating "proxy types"
 
@@ -47,7 +44,7 @@ public meta section
 
 namespace Mathlib.ProxyType
 open Lean Elab Lean.Parser.Term
-open Meta Command
+open Meta
 
 initialize registerTraceClass `Elab.ProxyType
 

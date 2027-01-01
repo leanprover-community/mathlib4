@@ -12,9 +12,6 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Displacement is at most the integral of the speed
 

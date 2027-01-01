@@ -14,9 +14,6 @@ public import Mathlib.Tactic.Continuity
 
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dimension Shifting
 -/
@@ -26,8 +23,6 @@ public section
 universe v u
 
 variable {R : Type u} [Ring R]
-
-variable {M : Type v} [AddCommGroup M] [Module R M] {N : Type v} [AddCommGroup N] [Module R N]
 
 open CategoryTheory Abelian
 

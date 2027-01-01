@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Homology.ShortComplex.SnakeLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homology sequence
 
@@ -30,7 +27,7 @@ the Liquid Tensor Experiment.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/0111
+* {url}`https://stacks.math.columbia.edu/tag/0111`
 -/
 
 @[expose] public section
@@ -179,7 +176,7 @@ lemma opcycles_right_exact (S : ShortComplex (HomologicalComplex C c)) (hS : S.E
   have : Epi (ShortComplex.map S (eval C c i)).g := by dsimp; infer_instance
   have hj := (hS.map (HomologicalComplex.eval C c i)).gIsCokernel
   apply ShortComplex.exact_of_g_is_cokernel
-  refine CokernelCofork.IsColimit.ofπ' _ _ (fun {A} k hk => by
+  exact CokernelCofork.IsColimit.ofπ' _ _ (fun {A} k hk => by
     dsimp at k hk ⊢
     have H := CokernelCofork.IsColimit.desc' hj (S.X₂.pOpcycles i ≫ k) (by
       dsimp
@@ -214,7 +211,6 @@ lemma cycles_left_exact (S : ShortComplex (HomologicalComplex C c)) (hS : S.Exac
     · rw [← cancel_mono (S.X₂.iCycles i), liftCycles_comp_cyclesMap, liftCycles_i, H.property])
 
 variable {S : ShortComplex (HomologicalComplex C c)}
-  (hS : S.ShortExact) (i j : ι) (hij : c.Rel i j)
 
 namespace HomologySequence
 

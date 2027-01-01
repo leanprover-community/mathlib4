@@ -9,9 +9,6 @@ public import Mathlib.Basic.NNReal.Star
 public import Mathlib.Topology.Algebra.Star
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological properties of conjugation on ℝ
 -/

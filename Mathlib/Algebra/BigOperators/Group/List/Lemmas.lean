@@ -16,9 +16,6 @@ public import Mathlib.Data.List.Rotate
 import Mathlib.Data.List.Dedup
 import Mathlib.Data.List.Flatten
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sums and products from lists
 
@@ -30,13 +27,13 @@ and `List.alternatingProd`, `List.alternatingSum`, their alternating counterpart
 public section
 assert_not_imported Mathlib.Algebra.Order.Group.Nat
 
-variable {α β M N G : Type*}
+variable {α M N G : Type*}
 
 namespace List
 
 section Monoid
 
-variable [Monoid M] [Monoid N] {l₁ l₂ : List M} {a : M}
+variable [Monoid M] {l₁ l₂ : List M}
 
 @[to_additive]
 theorem prod_isUnit : ∀ {L : List M}, (∀ m ∈ L, IsUnit m) → IsUnit L.prod

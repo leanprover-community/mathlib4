@@ -1,14 +1,11 @@
 /-
-Copyright (c) 2026 Artie Khovanov. All rights reserved.
+Copyright (c) 2026 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
 public import Mathlib.Basic.SetLike.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Lattice operations agreeing with set operations
@@ -36,7 +33,7 @@ end SemilatticeSup
 
 section OrderBot
 
-variable [LE A] [OrderBot A] [IsMemLE A B] {p q : A}
+variable [LE A] [OrderBot A] [IsMemLE A B] {p : A}
 
 theorem mem_of_mem_bot {x : B} (h : x ∈ (⊥ : A)) : x ∈ p :=
   mem_of_le_of_mem bot_le h
@@ -63,7 +60,7 @@ end SemilatticeInf
 
 section OrderTop
 
-variable [LE A] [OrderTop A] [IsMemLE A B] {p q : A}
+variable [LE A] [OrderTop A] [IsMemLE A B] {p : A}
 
 theorem mem_top_of_mem {x : B} (h : x ∈ p) : x ∈ (⊤ : A) :=
   mem_of_le_of_mem le_top h

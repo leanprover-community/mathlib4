@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.Bivariate
 public import Mathlib.RingTheory.Adjoin.Polynomial.Transcendental
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bivariate polynomials and adjoining transcendental elements
 
@@ -25,7 +22,7 @@ set_option doc.verso.suggestions false
 
 namespace Polynomial.Bivariate
 
-open Polynomial Bivariate Algebra Transcendental
+open Bivariate Algebra
 
 variable {R A : Type*} [CommRing R]
 

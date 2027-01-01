@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nontriviality of tensor product of algebras
 
@@ -21,7 +18,7 @@ This file contains some more results on nontriviality of tensor product of algeb
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace Algebra.TensorProduct
 
@@ -40,9 +37,8 @@ theorem nontrivial_of_algebraMap_injective_of_isDomain
   let fb : FR →ₐ[R] FB := IsFractionRing.liftAlgHom (g := Algebra.ofId R FB)
     ((IsFractionRing.injective B FB).comp hb)
   algebraize_only [fa.toRingHom, fb.toRingHom]
-  let : CompatibleSMul FR R FA FB := CompatibleSMul.isScalarTower
   exact Algebra.TensorProduct.mapOfCompatibleSMul FR R R FA FB |>.comp
     (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R A FA) (IsScalarTower.toAlgHom R B FB))
-    |>.toRingHom.domain_nontrivial
+    |>.domain_nontrivial
 
 end Algebra.TensorProduct

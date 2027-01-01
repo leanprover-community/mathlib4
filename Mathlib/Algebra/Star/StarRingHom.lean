@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Star.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Morphisms of star rings
 
@@ -22,7 +19,7 @@ As with `NonUnitalRingHom`, the multiplications are not assumed to be associativ
 
 ## Main definitions
 
-  * `NonUnitalStarRingHom`
+* `NonUnitalStarRingHom`
 
 ## Implementation
 

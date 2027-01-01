@@ -13,9 +13,6 @@ public import Mathlib.Tactic.GCongr
 
 import Mathlib.Basic.Logic.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic operations on the natural numbers
 
@@ -33,7 +30,7 @@ assert_not_exists Monoid
 open Function
 
 namespace Nat
-variable {a b c m n k : ℕ}
+variable {a m n k : ℕ}
 
 -- TODO: Move the `LinearOrder ℕ` instance to `Order.Nat` (https://github.com/leanprover-community/mathlib4/pull/13092).
 instance instLinearOrder : LinearOrder ℕ where

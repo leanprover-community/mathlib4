@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.Algebra.Lie.TensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension and restriction of scalars for Lie algebras and Lie modules
 
@@ -71,17 +68,16 @@ private theorem bracket_lie_self (x : A ⊗[R] L) : ⁅x, x⁆ = 0 := by
     simp only [bracket'_tmul, TensorProduct.tmul_zero, lie_self]
   · intro z₁ z₂ h₁ h₂
     suffices bracket' R A L L z₁ z₂ + bracket' R A L L z₂ z₁ = 0 by
-      rw [map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, h₁, h₂,
-        zero_add, add_zero, add_comm, this]
+      rw [map_add, map_add, add_apply, add_apply, h₁, h₂, zero_add, add_zero, add_comm, this]
     refine z₁.inductionOn ?_ ?_
     · intro a₁ l₁; refine z₂.inductionOn ?_ ?_
       · intro a₂ l₂
         simp only [← lie_skew l₂ l₁, mul_comm a₁ a₂, TensorProduct.tmul_neg, bracket'_tmul,
           add_neg_cancel]
       · intro y₁ y₂ hy₁ hy₂
-        simp only [hy₁, hy₂, add_add_add_comm, add_zero, LinearMap.add_apply, map_add]
+        simp [hy₁, hy₂, add_add_add_comm]
     · intro y₁ y₂ hy₁ hy₂
-      simp only [add_add_add_comm, hy₁, hy₂, add_zero, LinearMap.add_apply, map_add]
+      simp [add_add_add_comm, hy₁, hy₂]
 
 set_option backward.privateInPublic true in
 private theorem bracket_leibniz_lie (x y : A ⊗[R] L) (z : A ⊗[R] M) :
@@ -95,14 +91,14 @@ private theorem bracket_leibniz_lie (x y : A ⊗[R] L) (z : A ⊗[R] M) :
       · intro a₃ l₃; simp only [bracket'_tmul]
         rw [mul_left_comm a₂ a₁ a₃, mul_assoc, leibniz_lie, TensorProduct.tmul_add]
       · grind
-    · grind [LinearMap.add_apply]
-  · grind [LinearMap.add_apply]
+    · grind
+  · grind
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 instance instLieRing : LieRing (A ⊗[R] L) where
-  add_lie x y z := by simp only [bracket_def, LinearMap.add_apply, map_add]
-  lie_add x y z := by simp only [bracket_def, map_add]
+  add_lie x y z := by simp [bracket_def]
+  lie_add x y z := by simp [bracket_def]
   lie_self := bracket_lie_self R A L
   leibniz_lie := bracket_leibniz_lie R A L L
 
@@ -113,12 +109,12 @@ instance instLieAlgebra : LieAlgebra A (A ⊗[R] L) where lie_smul _a _x _y := m
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 instance instLieRingModule : LieRingModule (A ⊗[R] L) (A ⊗[R] M) where
-  add_lie x y z := by simp only [bracket_def, LinearMap.add_apply, map_add]
-  lie_add x y z := by simp only [bracket_def, map_add]
+  add_lie x y z := by simp [bracket_def]
+  lie_add x y z := by simp [bracket_def]
   leibniz_lie := bracket_leibniz_lie R A L M
 
 instance instLieModule : LieModule A (A ⊗[R] L) (A ⊗[R] M) where
-  smul_lie t x m := by simp only [bracket_def, map_smul, LinearMap.smul_apply]
+  smul_lie t x m := by simp [bracket_def]
   lie_smul _ _ _ := map_smul _ _ _
 
 /-- The Lie algebra homomorphism induced by an algebra map. -/
@@ -130,9 +126,9 @@ def map {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing B
       simp only [bracket_def, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
       refine x.inductionOn ?_ ?_
       · intro _ _
-        refine y.inductionOn (fun _ _ ↦ by simp) (fun _ _ h1 h2 ↦ by simp [h1, h2])
+        exact y.inductionOn (fun _ _ ↦ by simp) (fun _ _ h1 h2 ↦ by simp [h1, h2])
       · intro _ _
-        refine y.inductionOn (fun _ _ h ↦ by simp [h]) (by simp_all) }
+        exact y.inductionOn (fun _ _ h ↦ by simp [h]) (by simp_all) }
 
 @[simp]
 lemma map_apply_tmul {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing B]
@@ -241,10 +237,18 @@ lemma lie_baseChange {I : LieIdeal R L} {N : LieSubmodule R L M} :
            1 ⊗ₜ m, tmul_mem_baseChange_of_mem 1 hm, by simp⟩
   · rintro - ⟨x, hx, m, hm, rfl⟩
     rw [mem_baseChange_iff] at hx hm
-    refine Submodule.span_induction₂ (p := fun x m _ _ ↦ ⁅x, m⁆ ∈ Submodule.span A s)
-      ?_ (by simp) (by simp) ?_ ?_ ?_ ?_ hx hm
-    · rintro - - ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩; exact Submodule.subset_span ⟨x, hx, y, hy, by simp⟩
-    all_goals { intros; simp [add_mem, Submodule.smul_mem, *] }
+    rw [SetLike.mem_coe]
+    induction hx, hm using Submodule.span_induction₂ with
+    | zero_left m hm
+    | zero_right x hx => simp
+    | add_left x y z hx hy hx ihx ihy
+    | add_right z x y hz hx hy ihx ihy => simp [ihx, ihy, add_mem]
+    | smul_left r x m hx hm ih
+    | smul_right r x m hx hm ih => simp [SMulMemClass.smul_mem, ih]
+    | mem x m hx hm =>
+      obtain ⟨x, hx, rfl⟩ := hx
+      obtain ⟨m, hm, rfl⟩ := hm
+      exact Submodule.subset_span ⟨x, hx, m, hm, by simp⟩
 
 end LieSubmodule
 

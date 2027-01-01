@@ -10,11 +10,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.Tactic.Linarith
 
-import Mathlib.Algebra.Module.Equiv.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Shifting cochains
 
 Let `C` be a preadditive category. Given two cochain complexes (indexed by `ℤ`),
@@ -33,14 +28,14 @@ appearing in the introduction of
 
 ## References
 
-* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 -/
 
 @[expose] public section
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory Category Preadditive
 
 universe v u
 

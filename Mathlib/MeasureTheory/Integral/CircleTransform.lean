@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Circle integral transform
 
@@ -23,7 +20,7 @@ is holomorphic.
 
 @[expose] public section
 
-open Set MeasureTheory Metric Function
+open Set Metric Function
 
 open scoped Interval Real
 

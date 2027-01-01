@@ -13,9 +13,6 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Change Of Rings
 
@@ -26,7 +23,7 @@ set_option doc.verso.suggestions false
   is seen as an `R`-module by `r • m := f r • m` and `S`-linear map `l : M ⟶ M'` is `R`-linear as
   well.
 
-* `ModuleCat.extendScalars`: given **commutative** rings `R, S` and ring homomorphism
+* `ModuleCat.extendScalars`: given *commutative* rings `R, S` and ring homomorphism
   `f : R ⟶ S`, then `extendScalars : ModuleCat R ⥤ ModuleCat S` is defined by `M ↦ S ⨂ M` where the
   module structure is defined by `s • (s' ⊗ m) := (s * s') ⊗ m` and `R`-linear map `l : M ⟶ M'`
   is sent to `S`-linear map `s ⊗ m ↦ s ⊗ l m : S ⨂ M ⟶ S ⨂ M'`.
@@ -299,7 +296,7 @@ end
 def restrictScalarsEquivalenceOfRingEquiv {R S : Type*} [Ring R] [Ring S] (e : R ≃+* S) :
     ModuleCat S ≌ ModuleCat R where
   functor := ModuleCat.restrictScalars e.toRingHom
-  inverse := ModuleCat.restrictScalars e.symm
+  inverse := ModuleCat.restrictScalars e.symm.toRingHom
   unitIso := (restrictScalarsId S).symm ≪≫
     restrictScalarsComp' _ _ _ e.toRingHom_comp_symm_toRingHom.symm
   counitIso := (restrictScalarsComp' _ _ _ e.symm_toRingHom_comp_toRingHom.symm).symm ≪≫
@@ -347,13 +344,9 @@ instance restrictScalarsEquivalenceOfRingEquiv_linear
 
 end Algebra
 
-open TensorProduct
-
 variable {R : Type u₁} {S : Type u₂} [CommRing R] [CommRing S] (f : R →+* S)
 
 section ModuleCat.Unbundled
-
-variable (M : Type v) [AddCommMonoid M] [Module R M]
 
 /--
 Tensor product of elements along a base change.
@@ -438,7 +431,7 @@ lemma hom_ext {M : ModuleCat R} {N : ModuleCat S}
   change α (s ⊗ₜ m) = β (s ⊗ₜ m)
   have : s ⊗ₜ[R] (m : M) = s • (1 : S) ⊗ₜ[R] m := by
     rw [ExtendScalars.smul_tmul, mul_one]
-  simp only [this, map_smul, h]
+  simp [this, h]
 
 end ExtendScalars
 
@@ -748,7 +741,7 @@ def HomEquiv.fromExtendScalars {X : ModuleCat R} {Y : ModuleCat S}
     { toFun s := HomEquiv.evalAt f s g, map_add' := fun (s₁ s₂ : S) ↦ ?_,
       map_smul' := fun (r : R) (s : S) ↦ ?_ }
     · ext
-      dsimp only [m2, evalAt_apply, LinearMap.add_apply]
+      simp only [m2, evalAt_apply, add_apply]
       rw [← add_smul]
     · ext x
       apply mul_smul (f r) s (g x)

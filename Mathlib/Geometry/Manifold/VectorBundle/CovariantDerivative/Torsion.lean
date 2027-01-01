@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Torsion of an affine connection
 
 We define the torsion tensor of an affine connection, i.e. a covariant derivative on the tangent
@@ -28,8 +25,8 @@ bundle `TM` of some manifold `M`.
 
 public noncomputable section
 
-open Bundle Set NormedSpace FiberBundle
-open scoped Manifold ContDiff
+open Set FiberBundle
+open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

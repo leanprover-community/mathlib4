@@ -7,13 +7,10 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Typeclasses for `S`-objects and `S`-morphisms
 
-**Warning**: This is not usually how typeclasses should be used.
+*Warning*: This is not usually how typeclasses should be used.
 This is only a sensible approach when the morphism is considered as a structure on `X`,
 typically in algebraic geometry.
 

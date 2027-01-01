@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Hom.Lattice
 public import Mathlib.Order.Setoid.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice Congruences
 
@@ -26,7 +23,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* {cite "Graetzer2003"}[Grätzer et al, _General lattice theory_]
+* {cite "Graetzer2003"}[G. Grätzer, _General lattice theory_]
 
 ## Tags
 

@@ -9,9 +9,6 @@ public import Mathlib.Condensed.Discrete.LocallyConstant
 public import Mathlib.Condensed.Equivalence
 public import Mathlib.Topology.Category.LightProfinite.Extend
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The condensed set given by left Kan extension from `FintypeCat` to `Profinite`.
 
@@ -212,7 +209,7 @@ def fintypeCatAsCofan (X : Profinite) :
 def fintypeCatAsCofanIsColimit (X : Profinite) [Finite X] :
     IsColimit (fintypeCatAsCofan X) :=
   Cofan.IsColimit.mk _ (fun t ↦ ConcreteCategory.ofHom ⟨fun x ↦ t.inj x PUnit.unit,
-    continuous_of_discreteTopology (α := X)⟩) (by aesop)
+    continuous_of_discreteTopology (X := X)⟩) (by aesop)
     (fun _ _ h ↦ by ext x; congrm $(h x) _)
 
 variable [PreservesFiniteProducts F]
@@ -306,8 +303,6 @@ lemma isoLocallyConstantOfIsColimit_inv (X : Profinite.{u}ᵒᵖ ⥤ Type (u + 1
   dsimp [toProfinite_obj]
   rw [incl_of_counitAppApp.{u, u + 1}]
   simp only [counitAppAppImage]
-  have : Finite (fiber.{u, u + 1} f x) :=
-    Finite.of_injective (sigmaIncl.{u, u + 1} f x).hom Subtype.val_injective
   apply injective_of_mono (isoFinYonedaComponents X (fiber.{u, u + 1} f x)).hom
   ext y
   simp only [isoFinYonedaComponents_hom, ConcreteCategory.hom_ofHom, TypeCat.Fun.coe_mk,
@@ -502,7 +497,7 @@ def fintypeCatAsCofan (X : LightProfinite) :
 def fintypeCatAsCofanIsColimit (X : LightProfinite) [Finite X] :
     IsColimit (fintypeCatAsCofan X) :=
   Cofan.IsColimit.mk _ (fun t ↦ ConcreteCategory.ofHom ⟨fun x ↦ t.inj x PUnit.unit,
-    continuous_of_discreteTopology (α := X)⟩) (by aesop)
+    continuous_of_discreteTopology (X := X)⟩) (by aesop)
     (fun _ _ h ↦ by ext x; congrm $(h x) _)
 
 variable [PreservesFiniteProducts F]
@@ -595,8 +590,6 @@ lemma isoLocallyConstantOfIsColimit_inv (X : LightProfinite.{u}ᵒᵖ ⥤ Type u
   dsimp [toLightProfinite_obj]
   rw [incl_of_counitAppApp]
   simp only [counitAppAppImage]
-  have : Finite (fiber.{u, u} f x) :=
-    Finite.of_injective (sigmaIncl.{u, u} f x).hom Subtype.val_injective
   apply injective_of_mono (isoFinYonedaComponents X (fiber.{u, u} f x)).hom
   ext y
   simp only [toLightProfinite_obj, isoFinYonedaComponents_hom, TypeCat.hom_ofHom,

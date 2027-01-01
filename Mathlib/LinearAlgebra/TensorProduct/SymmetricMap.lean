@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric Multilinear Maps
 
@@ -44,7 +41,7 @@ notation M:arg " [Σ^" ι "]→ₗ[" R "] " N:arg => SymmetricMap R M N ι
 
 namespace SymmetricMap
 
-variable {R M N P ι} (f g : M [Σ^ι]→ₗ[R] N) (v x y : ι → M)
+variable {R M N P ι} (f g : M [Σ^ι]→ₗ[R] N) (x y : ι → M)
 
 instance : FunLike (M [Σ^ι]→ₗ[R] N) (ι → M) N where
   coe f := f.toFun

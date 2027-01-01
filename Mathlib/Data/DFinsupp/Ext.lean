@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Data.DFinsupp.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extensionality principles for `DFinsupp`
 
@@ -24,7 +21,7 @@ public section
 
 universe u u₁ u₂ v v₁ v₂ v₃ w x y l
 
-variable {ι : Type u} {γ : Type w} {β : ι → Type v}
+variable {ι : Type u} {β : ι → Type v}
 
 namespace DFinsupp
 

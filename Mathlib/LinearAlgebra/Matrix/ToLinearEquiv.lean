@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.Nonsingular
 
 import Mathlib.RingTheory.Localization.Integer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrices and linear equivalences
 
@@ -126,8 +123,6 @@ end ToLinearEquiv
 
 section Nondegenerate
 
-open Matrix
-
 /-- This holds for all integral domains (see `Matrix.exists_mulVec_eq_zero_iff`),
 not just fields, but it's easier to prove it for the field of fractions first. -/
 private theorem exists_mulVec_eq_zero_iff_aux {K : Type*} [DecidableEq n] [Field K]
@@ -146,8 +141,9 @@ private theorem exists_mulVec_eq_zero_iff_aux {K : Type*} [DecidableEq n] [Field
     exact Matrix.det_ne_zero_of_right_inverse this
 
 private theorem exists_mulVec_eq_zero_iff' {A : Type*} (K : Type*) [DecidableEq n] [CommRing A]
-    [Nontrivial A] [Field K] [Algebra A K] [IsFractionRing A K] {M : Matrix n n A} :
+    [Field K] [Algebra A K] [IsFractionRing A K] {M : Matrix n n A} :
     (∃ v ≠ 0, M *ᵥ v = 0) ↔ M.det = 0 := by
+  have : Nontrivial A := Module.nontrivial A K
   have : (∃ v ≠ 0, (algebraMap A K).mapMatrix M *ᵥ v = 0) ↔ _ :=
     exists_mulVec_eq_zero_iff_aux
   rw [← RingHom.map_det, IsFractionRing.to_map_eq_zero_iff] at this
@@ -180,7 +176,7 @@ private theorem exists_mulVec_eq_zero_iff' {A : Type*} (K : Type*) [DecidableEq 
       · rw [mulVec_smul, mul_eq, Pi.smul_apply, Pi.zero_apply, smul_zero]
 
 section IsDomain
-variable {A : Type*} [CommRing A] [IsDomain A] {M N : Matrix n n A}
+variable {A : Type*} [CommRing A] [IsDomain A] {M : Matrix n n A}
 
 theorem exists_mulVec_eq_zero_iff [DecidableEq n] : (∃ v ≠ 0, M *ᵥ v = 0) ↔ M.det = 0 :=
   exists_mulVec_eq_zero_iff' (FractionRing A)

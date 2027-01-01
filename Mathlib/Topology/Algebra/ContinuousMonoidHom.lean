@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Topology.Algebra.Group.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous Monoid Homs
 
@@ -33,7 +30,7 @@ section
 
 open Function
 
-variable (F A B C D E : Type*)
+variable (A B C D E : Type*)
 variable [Monoid A] [Monoid B] [Monoid C] [Monoid D]
 variable [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C] [TopologicalSpace D]
 
@@ -82,7 +79,7 @@ infixr:25 " →ₜ+ " => ContinuousAddMonoidHom
 /-- The type of continuous monoid homomorphisms from `A` to `B`.-/
 infixr:25 " →ₜ* " => ContinuousMonoidHom
 
-variable {A B C D E}
+variable {A B C D}
 
 @[to_additive (attr := macro_inline)]
 instance instFunLike : FunLike (A →ₜ* B) A B where
@@ -186,7 +183,7 @@ def prodMap (f : A →ₜ* C) (g : B →ₜ* D) :
     (A × B) →ₜ* (C × D) :=
   ⟨f.toMonoidHom.prodMap g.toMonoidHom, f.continuous_toFun.prodMap g.continuous_toFun⟩
 
-variable (A B C D E)
+variable (A B)
 
 /-- The trivial continuous homomorphism. -/
 @[to_additive /-- The trivial continuous homomorphism. -/]
@@ -252,7 +249,7 @@ variable [CommMonoid E] [TopologicalSpace E] [ContinuousMul E]
 @[to_additive (attr := simps!) /-- The continuous homomorphism given by addition. -/]
 def mul : (E × E) →ₜ* E := ⟨mulMonoidHom, continuous_mul⟩
 
-variable {A B C D E}
+variable {A B E}
 
 @[to_additive]
 instance : CommMonoid (A →ₜ* E) where

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
 public import Mathlib.CategoryTheory.Monad.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunctions related to the over category
 
@@ -47,12 +44,10 @@ namespace CategoryTheory
 
 open Category Limits Comonad
 
-variable {C : Type u} [Category.{v} C] (X Y : C)
+variable {C : Type u} [Category.{v} C] (X : C)
 variable {D : Type u₂} [Category.{v₂} D]
 
 namespace Over
-
-open Limits
 
 attribute [local instance] hasPullback_of_right_iso
 
@@ -134,8 +129,6 @@ def postAdjunctionLeft [HasPullbacks C] {X : C} {F : C ⥤ D} {G : D ⥤ C} (a :
 instance isLeftAdjoint_post [HasPullbacks C] {F : C ⥤ D} [F.IsLeftAdjoint] :
     (post (X := X) F).IsLeftAdjoint :=
   let ⟨G, ⟨a⟩⟩ := ‹F.IsLeftAdjoint›; ⟨_, ⟨postAdjunctionLeft a⟩⟩
-
-open Limits
 
 /-- The category over any object `X` factors through the category over the terminal object `T`. -/
 @[simps!]

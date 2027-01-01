@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Solvable Lie algebras
 
@@ -21,15 +18,15 @@ prove that it is solvable when the Lie algebra is Noetherian.
 
 ## Main definitions
 
-  * `LieAlgebra.derivedSeriesOfIdeal`
-  * `LieAlgebra.derivedSeries`
-  * `LieAlgebra.IsSolvable`
-  * `LieAlgebra.isSolvableAdd`
-  * `LieAlgebra.radical`
-  * `LieAlgebra.radicalIsSolvable`
-  * `LieAlgebra.derivedLengthOfIdeal`
-  * `LieAlgebra.derivedLength`
-  * `LieAlgebra.derivedAbelianOfIdeal`
+* `LieAlgebra.derivedSeriesOfIdeal`
+* `LieAlgebra.derivedSeries`
+* `LieAlgebra.IsSolvable`
+* `LieAlgebra.isSolvableAdd`
+* `LieAlgebra.radical`
+* `LieAlgebra.radicalIsSolvable`
+* `LieAlgebra.derivedLengthOfIdeal`
+* `LieAlgebra.derivedLength`
+* `LieAlgebra.derivedAbelianOfIdeal`
 
 ## Tags
 
@@ -40,9 +37,9 @@ lie algebra, derived series, derived length, solvable, radical
 
 universe u v w w₁ w₂
 
-variable (R : Type u) (L : Type v) (M : Type w) {L' : Type w₁}
+variable (R : Type u) (L : Type v) {L' : Type w₁}
 variable [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
-variable (I J : LieIdeal R L) {f : L' →ₗ⁅R⁆ L}
+variable (I : LieIdeal R L) {f : L' →ₗ⁅R⁆ L}
 
 namespace LieAlgebra
 
@@ -469,7 +466,7 @@ theorem abelian_of_solvable_ideal_eq_bot_iff (I : LieIdeal R L) [h : IsSolvable 
   split
   · simp_all only [derivedLength_zero]
   · rename_i k h
-    obtain ⟨_, h₂⟩ := (derivedSeries_of_derivedLength_succ R L I k).mp h
+    obtain ⟨-, h₂⟩ := (derivedSeries_of_derivedLength_succ R L I k).mp h
     have h₃ : I ≠ ⊥ := by rintro rfl; apply h₂; apply derivedSeries_of_bot_eq_bot
     simp only [h₂, h₃]
 

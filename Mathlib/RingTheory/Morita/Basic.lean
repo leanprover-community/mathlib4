@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
 import Mathlib.CategoryTheory.Adjunction.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Morita equivalence
 
@@ -36,7 +33,7 @@ relation and that isomorphic algebras are Morita equivalent.
 
 ## References
 
-* {cite "jacobson1989"}[Nathan Jacobson, _Basic Algebra II_]
+* {cite "jacobson1989"}[N. Jacobson, _Basic Algebra II_]
 
 ## Tags
 

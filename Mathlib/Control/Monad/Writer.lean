@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Monoid
 public import Mathlib.Logic.Equiv.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Writer monads
 
@@ -20,7 +17,7 @@ computation progresses.
 
 ## References
 
-* https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html
+* {url}`https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html`
 * [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
 -/
 

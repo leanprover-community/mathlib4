@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.LinearAlgebra.Multilinear.Curry
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Currying and uncurrying continuous multilinear maps
 
@@ -40,7 +37,8 @@ suppress_compilation
 
 noncomputable section
 
-open Finset ContinuousMultilinearMap Fin Function
+open ContinuousMultilinearMap Fin Function
+open scoped Finset
 
 /-!
 ### Type variables

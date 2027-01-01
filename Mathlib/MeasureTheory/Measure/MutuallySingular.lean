@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Mutually singular measures
 
 Two measures `μ`, `ν` are said to be mutually singular (`MeasureTheory.Measure.MutuallySingular`,
@@ -30,7 +27,8 @@ measure, mutually singular
 
 open Set CompleteLattice
 
-open MeasureTheory NNReal ENNReal Filter
+open ENNReal
+open scoped NNReal
 
 namespace MeasureTheory
 

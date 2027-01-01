@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.AdjointAction.Basic
 public import Mathlib.LinearAlgebra.JordanChevalley
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Jordan–Chevalley decomposition and the adjoint action
 
@@ -27,7 +24,7 @@ public section
 
 namespace LieAlgebra
 
-open Algebra
+open scoped Algebra
 
 variable {K V : Type*} [Field K] [PerfectField K] [AddCommGroup V] [Module K V]
 variable [FiniteDimensional K V] {n s : Module.End K V}

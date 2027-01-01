@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.CompactOpen
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Second countable topology on `C(X, Y)`
 
@@ -22,7 +19,7 @@ In this file we prove that `C(X, Y)` with compact-open topology has second count
 public section
 
 open scoped Topology
-open Set Function Filter TopologicalSpace
+open Set Filter TopologicalSpace
 
 namespace ContinuousMap
 

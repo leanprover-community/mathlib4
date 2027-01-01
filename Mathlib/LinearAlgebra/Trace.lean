@@ -14,9 +14,6 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.RingTheory.TensorProduct.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trace of a linear map
 
@@ -37,8 +34,8 @@ universe u v w
 
 namespace LinearMap
 
-open scoped Matrix
-open Module TensorProduct
+open Module
+open scoped TensorProduct
 
 section
 
@@ -116,7 +113,7 @@ theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g 
   · let ⟨s, ⟨b⟩⟩ := H
     simp_rw [trace_eq_matrix_trace R b, LinearMap.toMatrix_mul]
     apply Matrix.trace_mul_comm
-  · rw [trace, dite_eq_right H, LinearMap.zero_apply, LinearMap.zero_apply]
+  · rw [trace, dite_eq_right H, zero_apply, zero_apply]
 
 lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
@@ -221,13 +218,13 @@ theorem trace_prodMap :
   refine (cancel_right e.surjective).1 ?_
   ext <;> simp [e]
 
-variable {R M N P}
+variable {R M N}
 
 theorem trace_prodMap' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M × N) (prodMap f g) = trace R M f + trace R N g := by
   simpa using congr($(trace_prodMap R M N) (f, g))
 
-variable (R M N P)
+variable (R M N)
 
 open TensorProduct Function
 
@@ -253,7 +250,7 @@ theorem trace_comp_comm :
     comp_dualTensorHom, LinearMapClass.map_smul, trace_eq_contract_apply,
     contractLeft_apply, smul_eq_mul, mul_comm]
 
-variable {R M N P}
+variable {R M N}
 
 @[simp]
 theorem trace_transpose' (f : M →ₗ[R] M) :
@@ -304,8 +301,7 @@ theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj 
     have := (Module.free_def R N).mpr ⟨_, ⟨(b.map e).reindex (e.toEquiv.image _)⟩⟩
     rw [e.conj_apply, trace_comp_comm', ← comp_assoc, LinearEquiv.comp_coe,
       LinearEquiv.self_trans_symm, LinearEquiv.refl_toLinearMap, id_comp]
-  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, LinearMap.zero_apply,
-      LinearMap.zero_apply]
+  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, zero_apply, zero_apply]
     rintro ⟨s, ⟨b⟩⟩
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
@@ -398,10 +394,10 @@ end LinearMap
 /-- If `S` is an `R`-algebra that is free of rank `1` over `R`, the map `R →+* S` is an
 isomorphism. -/
 lemma Module.Free.bijective_algebraMap_of_finrank_eq_one {R S : Type*} [CommRing R] [Ring S]
-    [Algebra R S] [Nontrivial R] [Free R S] (h : finrank R S = 1) :
+    [Algebra R S] [Free R S] (h : finrank R S = 1) :
     Function.Bijective (algebraMap R S) := by
+  nontriviality R using Module.subsingleton R S
   have : Module.Finite R S := finite_of_finrank_pos (by grind)
-  have : Free R (Module.End R S) := .of_equiv (dualTensorHomEquiv R S S)
   let f : S →ₐ[R] (S →ₗ[R] S) := Algebra.lmul R S
   have h1 : LinearMap.trace R S ∘ₗ f ∘ₗ Algebra.linearMap R S = LinearMap.id := by ext; simp [h]
   let b : Basis (Unit × Unit) R (End R S) :=

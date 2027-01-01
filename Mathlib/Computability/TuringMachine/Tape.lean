@@ -12,9 +12,6 @@ public import Mathlib.Tactic.ApplyFun
 
 import Mathlib.Algebra.Group.Int.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Turing machine tapes
 
@@ -34,7 +31,7 @@ All but finitely many of the cells are required to hold the blank symbol `defaul
 
 assert_not_exists MonoidWithZero
 
-open Function (iterate_succ iterate_succ_apply iterate_zero_apply)
+open Function (iterate_succ)
 
 namespace Turing
 

@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import Mathlib.LinearAlgebra.Matrix.Reindex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of Brauer group of a field K
 
@@ -31,7 +28,7 @@ that `Mₙ(A) ≃ₐ[K] Mₘ(B)`.
 
 ## References
 
-* {cite "cassels1967algebraic"}[Algebraic Number Theory, _J.W.S Cassels_]
+* {cite "cassels1967algebraic"}[J. W. S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 
 ## Tags
 

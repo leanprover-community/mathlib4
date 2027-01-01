@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 
 import Mathlib.Algebra.MvPolynomial.Division
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multivariate polynomials over integral domains
 
@@ -27,7 +24,7 @@ variable {R : Type*}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' : R} {n m : σ} {s : σ →₀ ℕ}
+variable {σ : Type*} {n : σ}
 
 section CommSemiring
 
@@ -61,8 +58,12 @@ lemma degreeOf_prod_eq {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ 
       simp [a_not_mem, not_false_eq_true, prod_insert, sum_insert, degreeOf_mul_eq ha
         (by rw [prod_ne_zero_iff]; exact hs), ih hs]
 
-theorem degreeOf_pow_eq (i : σ) (p : MvPolynomial σ R) (n : ℕ) (hp : p ≠ 0) :
+theorem degreeOf_pow_eq (i : σ) (p : MvPolynomial σ R) (n : ℕ) :
     degreeOf i (p ^ n) = n * degreeOf i p := by
+  rcases n.eq_zero_or_pos with rfl | hn
+  · simp
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp [zero_pow hn.ne']
   rw [pow_eq_prod_const, degreeOf_prod_eq (range n) (fun _ ↦ p) (fun _ _ ↦ hp)]
   simp
 
@@ -110,7 +111,7 @@ end NoZeroDivisors
 
 section nonZeroDivisors
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 theorem degreeOf_C_mul (j : σ) (c : R) (hc : c ∈ R⁰) : degreeOf j (C c * p) = degreeOf j p := by
   by_cases hp : p = 0
@@ -135,7 +136,7 @@ end CommSemiring
 
 section CommRing
 
-variable [CommRing R] [NoZeroDivisors R] {p r : MvPolynomial σ R}
+variable [CommRing R] [NoZeroDivisors R] {p : MvPolynomial σ R}
 
 theorem dvd_monomial_iff_exists {n : σ →₀ ℕ} {a : R} (ha : a ≠ 0) :
     p ∣ monomial n a ↔ ∃ m b, m ≤ n ∧ b ∣ a ∧ p = monomial m b := by

@@ -1,16 +1,13 @@
 /-
 Copyright (c) 2020 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Subobject.Lattice
 public import Mathlib.Order.Atoms
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Simple objects
@@ -87,18 +84,16 @@ theorem Simple.of_iso {X Y : C} [Simple Y] (i : X ≅ Y) : Simple X :=
 theorem Simple.iff_of_iso {X Y : C} (i : X ≅ Y) : Simple X ↔ Simple Y :=
   ⟨fun _ => Simple.of_iso i.symm, fun _ => Simple.of_iso i⟩
 
-theorem simple_obj {D : Type*} [Category* D] [HasZeroMorphisms D] (F : C ⥤ D)
-    [F.IsEquivalence] (X : C) [Simple X] : Simple (F.obj X) := by
-  rw [← F.asEquivalence_functor]
-  have := F.asEquivalence.counitIso.app (F.asEquivalence.functor.obj X)
-  rw [Functor.comp_obj, Functor.id_obj] at this
-  have := Simple.of_iso <| Functor.preimageIso _ this
-  exact Functor.simple_of_simple_obj F.asEquivalence.inverse _
+theorem Functor.simple_obj {D : Type*} [Category* D] [HasZeroMorphisms D] (F : C ⥤ D)
+    [F.IsEquivalence] (X : C) [Simple X] : Simple (F.obj X) :=
+  have : Simple (F.asEquivalence.inverse.obj (F.obj X)) :=
+    (Simple.iff_of_iso (F.asEquivalence.unitIso.app X)).mp ‹Simple X›
+  Functor.simple_of_simple_obj F.asEquivalence.inverse (F.obj X)
 
-theorem simple_obj_iff {D : Type*} [Category* D] [HasZeroMorphisms D] (F : C ⥤ D)
+theorem Functor.simple_obj_iff {D : Type*} [Category* D] [HasZeroMorphisms D] (F : C ⥤ D)
     [F.IsEquivalence] (X : C) :
     Simple (F.obj X) ↔ Simple X :=
-  ⟨fun _ ↦ Functor.simple_of_simple_obj F X, fun _ ↦ simple_obj F X⟩
+  ⟨fun _ ↦ F.simple_of_simple_obj X, fun _ ↦ F.simple_obj X⟩
 
 theorem kernel_zero_of_ne_zero_from_simple {X Y : C} [Simple X] {f : X ⟶ Y} [HasKernel f]
     (w : f ≠ 0) : kernel.ι f = 0 := by
@@ -141,7 +136,7 @@ theorem Simple.not_isZero (X : C) [Simple X] : ¬IsZero X := by
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 variable (C)
 
@@ -231,8 +226,6 @@ end Indecomposable
 section Subobject
 
 variable [HasZeroMorphisms C] [HasZeroObject C]
-
-open ZeroObject
 
 open Subobject
 

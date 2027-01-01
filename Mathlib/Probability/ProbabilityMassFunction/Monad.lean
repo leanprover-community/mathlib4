@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monad Operations for Probability Mass Functions
 
@@ -28,7 +25,7 @@ noncomputable section
 
 variable {α β γ : Type*}
 
-open ENNReal CompleteLattice
+open CompleteLattice
 
 open MeasureTheory
 

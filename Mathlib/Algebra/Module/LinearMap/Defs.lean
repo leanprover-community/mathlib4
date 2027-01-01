@@ -6,13 +6,12 @@ Authors: Nathaniel Thomas, Jeremy Avigad, Johannes Hölzl, Mario Carneiro, Anne 
 -/
 module
 
+public import Mathlib.Algebra.Group.Action.FunLike
+public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.NatInt
 public import Mathlib.Algebra.Module.RingHom
 public import Mathlib.Algebra.Ring.CompTypeclasses
 public import Mathlib.GroupTheory.GroupAction.Hom
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # (Semi)linear maps
@@ -136,8 +135,8 @@ namespace SemilinearMapClass
 
 variable (F : Type*)
 variable [Semiring R] [Semiring S]
-variable [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃]
-variable [Module R M] [Module R M₂] [Module S M₃]
+variable [AddCommMonoid M] [AddCommMonoid M₃]
+variable [Module R M] [Module S M₃]
 variable {σ : R →+* S}
 
 instance (priority := 100) instAddMonoidHomClass [FunLike F M M₃] [SemilinearMapClass F σ M M₃] :
@@ -184,8 +183,8 @@ variable [Semiring R] [Semiring S]
 
 section
 
-variable [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃]
-variable [Module R M] [Module R M₂] [Module S M₃]
+variable [AddCommMonoid M] [AddCommMonoid M₃]
+variable [Module R M] [Module S M₃]
 variable {σ : R →+* S}
 
 @[macro_inline]
@@ -297,7 +296,7 @@ variable (fₗ : M →ₗ[R] M₂) (f g : M →ₛₗ[σ] M₃)
 theorem isLinear : IsLinearMap R fₗ :=
   ⟨fₗ.map_add', fₗ.map_smul'⟩
 
-variable {fₗ f g σ}
+variable {f g σ}
 
 theorem coe_injective : Injective (DFunLike.coe : (M →ₛₗ[σ] M₃) → _) :=
   DFunLike.coe_injective
@@ -312,7 +311,7 @@ protected theorem congr_fun (h : f = g) (x : M) : f x = g x :=
 @[simp] lemma mk_coe (f : M →ₛₗ[σ] M₃) (h) : (mk f h : M →ₛₗ[σ] M₃) = f := rfl
 @[simp] lemma mk_coe' (f : M →ₛₗ[σ] M₃) (h) : (mk f.toAddHom h : M →ₛₗ[σ] M₃) = f := rfl
 
-variable (fₗ f g)
+variable (f)
 
 protected theorem map_add (x y : M) : f (x + y) = f x + f y :=
   map_add f x y
@@ -474,7 +473,7 @@ def _root_.RingHom.toSemilinearMap (f : R →+* S) : R →ₛₗ[f] S :=
 section
 
 variable [Semiring R₁] [Semiring R₂] [Semiring R₃]
-variable [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃]
+variable [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃]
 variable {module_M₁ : Module R₁ M₁} {module_M₂ : Module R₂ M₂} {module_M₃ : Module R₃ M₃}
 variable {σ₁₂ : R₁ →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R₁ →+* R₃}
 
@@ -483,9 +482,9 @@ variable {σ₁₂ : R₁ →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R
 def comp [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] (f : M₂ →ₛₗ[σ₂₃] M₃) (g : M₁ →ₛₗ[σ₁₂] M₂) :
     M₁ →ₛₗ[σ₁₃] M₃ where
   toFun x := f (g x)
-  map_add' := by simp only [map_add, forall_const]
+  map_add' := by simp
   -- Note that https://github.com/leanprover-community/mathlib4/pull/8386 changed `map_smulₛₗ` to `map_smulₛₗ _`
-  map_smul' r x := by simp only [map_smulₛₗ _, RingHomCompTriple.comp_apply]
+  map_smul' r x := by simp [map_smulₛₗ _]
 
 variable [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
 variable (f : M₂ →ₛₗ[σ₂₃] M₃) (g : M₁ →ₛₗ[σ₁₂] M₂)
@@ -551,7 +550,7 @@ theorem cancel_left (hf : Injective f) : f.comp g = f.comp g' ↔ g = g' :=
 
 end
 
-variable [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
+variable [AddCommMonoid M] [AddCommMonoid M₂]
 variable [Module R M] [Module S M₂] {σ : R →+* S} {σ' : S →+* R} [RingHomInvPair σ σ']
 
 /-- If a function `g` is a left and right inverse of a linear map `f`, then `g` is linear itself. -/
@@ -663,7 +662,7 @@ theorem isLinearMap_smul {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Modul
     IsLinearMap R fun z : M ↦ c • z := by
   refine IsLinearMap.mk (smul_add c) ?_
   intro _ _
-  simp only [smul_smul, mul_comm]
+  simp [smul_smul, mul_comm]
 
 theorem isLinearMap_smul' {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] (a : M) :
     IsLinearMap R fun c : R ↦ c • a :=
@@ -741,28 +740,28 @@ variable [DistribSMul T M₂] [SMulCommClass R₂ T M₂]
 instance : SMul S (M →ₛₗ[σ₁₂] M₂) :=
   ⟨fun a f ↦
     { toFun := a • (f : M → M₂)
-      map_add' := fun x y ↦ by simp only [Pi.smul_apply, f.map_add, smul_add]
+      map_add' := fun x y ↦ by simp [f.map_add]
       map_smul' := fun c x ↦ by simp [Pi.smul_apply, smul_comm] }⟩
 
-@[simp]
+instance : IsSMulApply S (M →ₛₗ[σ₁₂] M₂) where
+
+@[deprecated smul_apply +typeChanged (since := "2026-12-18")]
 protected theorem smul_apply (a : S) (f : M →ₛₗ[σ₁₂] M₂) (x : M) : (a • f) x = a • f x :=
   rfl
 
-@[simp]
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-12-18")]
 theorem coe_smul (a : S) (f : M →ₛₗ[σ₁₂] M₂) : (a • f : M →ₛₗ[σ₁₂] M₂) = a • (f : M → M₂) :=
   rfl
 
-instance [SMulCommClass S T M₂] : SMulCommClass S T (M →ₛₗ[σ₁₂] M₂) :=
-  ⟨fun _ _ _ ↦ ext fun _ ↦ smul_comm _ _ _⟩
+instance [SMulCommClass S T M₂] : SMulCommClass S T (M →ₛₗ[σ₁₂] M₂) := FunLike.smulCommClass
 
 -- example application of this instance: if S -> T -> R are homomorphisms of commutative rings and
 -- M and M₂ are R-modules then the S-module and T-module structures on Hom_R(M,M₂) are compatible.
-instance [SMul S T] [IsScalarTower S T M₂] : IsScalarTower S T (M →ₛₗ[σ₁₂] M₂) where
-  smul_assoc _ _ _ := ext fun _ ↦ smul_assoc _ _ _
+instance [SMul S T] [IsScalarTower S T M₂] : IsScalarTower S T (M →ₛₗ[σ₁₂] M₂) :=
+  FunLike.isScalarTower
 
 instance [DistribSMul Sᵐᵒᵖ M₂] [SMulCommClass R₂ Sᵐᵒᵖ M₂] [IsCentralScalar S M₂] :
-    IsCentralScalar S (M →ₛₗ[σ₁₂] M₂) where
-  op_smul_eq_smul _ _ := ext fun _ ↦ op_smul_eq_smul _ _
+    IsCentralScalar S (M →ₛₗ[σ₁₂] M₂) := FunLike.isCentralScalar
 
 end SMul
 
@@ -783,16 +782,19 @@ instance : Zero (M →ₛₗ[σ₁₂] M₂) :=
       map_add' := by simp
       map_smul' := by simp }⟩
 
-@[simp] lemma coe_zero_iff (f : M →ₛₗ[σ₁₂] M₂) : ⇑f = 0 ↔ f = 0 := by
+instance : IsZeroApply (M →ₛₗ[σ₁₂] M₂) where
+
+@[deprecated FunLike.coe_zero_iff +typeChanged (since := "2026-12-22")]
+lemma coe_zero_iff (f : M →ₛₗ[σ₁₂] M₂) : ⇑f = 0 ↔ f = 0 := by
   aesop
 
-@[simp]
+@[deprecated zero_apply +typeChanged (since := "2026-12-18")]
 protected theorem zero_apply (x : M) : (0 : M →ₛₗ[σ₁₂] M₂) x = 0 :=
   rfl
 
 @[simp]
 theorem comp_zero (g : M₂ →ₛₗ[σ₂₃] M₃) : (g.comp (0 : M →ₛₗ[σ₁₂] M₂) : M →ₛₗ[σ₁₃] M₃) = 0 :=
-  ext fun c ↦ by rw [comp_apply, LinearMap.zero_apply, LinearMap.zero_apply, g.map_zero]
+  ext fun c ↦ by rw [comp_apply, zero_apply, zero_apply, g.map_zero]
 
 @[simp]
 theorem zero_comp (f : M →ₛₗ[σ₁₂] M₂) : ((0 : M₂ →ₛₗ[σ₂₃] M₃).comp f : M →ₛₗ[σ₁₃] M₃) = 0 :=
@@ -828,9 +830,12 @@ instance : Add (M →ₛₗ[σ₁₂] M₂) :=
       map_add' := by simp [add_comm, add_left_comm]
       map_smul' := by simp [smul_add] }⟩
 
-@[simp] protected theorem coe_add (f g : M →ₛₗ[σ₁₂] M₂) : ⇑(f + g) = ⇑f + ⇑g := rfl
+instance : IsAddApply (M →ₛₗ[σ₁₂] M₂) where
 
-@[simp]
+@[deprecated FunLike.coe_add +typeChanged (since := "2026-12-18")]
+protected theorem coe_add (f g : M →ₛₗ[σ₁₂] M₂) : ⇑(f + g) = ⇑f + ⇑g := rfl
+
+@[deprecated add_apply +typeChanged (since := "2026-12-18")]
 protected theorem add_apply (f g : M →ₛₗ[σ₁₂] M₂) (x : M) : (f + g) x = f x + g x :=
   rfl
 
@@ -843,12 +848,10 @@ theorem comp_add (f g : M →ₛₗ[σ₁₂] M₂) (h : M₂ →ₛₗ[σ₂₃
   ext fun _ ↦ h.map_add _ _
 
 -- The `AddMonoid` instance exists to help speedup unification
-instance addMonoid : AddMonoid (M →ₛₗ[σ₁₂] M₂) := fast_instance%
-  DFunLike.coe_injective.addMonoid _ rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+instance addMonoid : AddMonoid (M →ₛₗ[σ₁₂] M₂) := fast_instance% FunLike.addMonoid
 
 /-- The type of linear maps is an additive monoid. -/
-instance addCommMonoid : AddCommMonoid (M →ₛₗ[σ₁₂] M₂) := fast_instance%
-  DFunLike.coe_injective.addCommMonoid _ rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+instance addCommMonoid : AddCommMonoid (M →ₛₗ[σ₁₂] M₂) := fast_instance% FunLike.addCommMonoid
 
 /-- The negation of a linear map is linear. -/
 instance : Neg (M →ₛₗ[σ₁₂] N₂) :=
@@ -857,9 +860,12 @@ instance : Neg (M →ₛₗ[σ₁₂] N₂) :=
       map_add' := by simp [add_comm]
       map_smul' := by simp }⟩
 
-@[simp] protected theorem coe_neg (f : M →ₛₗ[σ₁₂] N₂) : ⇑(-f) = -⇑f := rfl
+instance : IsNegApply (M →ₛₗ[σ₁₂] N₂) where
 
-@[simp]
+@[deprecated FunLike.coe_neg +typeChanged (since := "2026-12-18")]
+protected theorem coe_neg (f : M →ₛₗ[σ₁₂] N₂) : ⇑(-f) = -⇑f := rfl
+
+@[deprecated neg_apply +typeChanged (since := "2026-12-18")]
 protected theorem neg_apply (f : M →ₛₗ[σ₁₂] N₂) (x : M) : (-f) x = -f x :=
   rfl
 
@@ -875,10 +881,12 @@ theorem comp_neg (f : M →ₛₗ[σ₁₂] N₂) (g : N₂ →ₛₗ[σ₂₃] 
 instance : Sub (M →ₛₗ[σ₁₂] N₂) :=
   ⟨fun f g ↦
     { toFun := f - g
-      map_add' := fun x y ↦ by simp only [Pi.sub_apply, map_add, add_sub_add_comm]
+      map_add' := fun x y ↦ by simp [add_sub_add_comm]
       map_smul' := fun r x ↦ by simp [Pi.sub_apply, smul_sub] }⟩
 
-@[simp]
+instance : IsSubApply (M →ₛₗ[σ₁₂] N₂) where
+
+@[deprecated sub_apply +typeChanged (since := "2026-12-18")]
 protected theorem sub_apply (f g : M →ₛₗ[σ₁₂] N₂) (x : M) : (f - g) x = f x - g x :=
   rfl
 
@@ -891,16 +899,17 @@ theorem comp_sub (f g : M →ₛₗ[σ₁₂] N₂) (h : N₂ →ₛₗ[σ₂₃
   ext fun _ ↦ h.map_sub _ _
 
 /-- The type of linear maps is an additive group. -/
-instance addCommGroup : AddCommGroup (M →ₛₗ[σ₁₂] N₂) := fast_instance%
-  DFunLike.coe_injective.addCommGroup _ rfl (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl)
-    (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+instance addCommGroup : AddCommGroup (M →ₛₗ[σ₁₂] N₂) := fast_instance% FunLike.addCommGroup
 
 /-- Evaluation of a `σ₁₂`-linear map at a fixed `a`, as an `AddMonoidHom`. -/
-@[simps]
+@[deprecated FunLike.evalAddMonoidHom +typeChanged (since := "2026-12-18")]
 def evalAddMonoidHom (a : M) : (M →ₛₗ[σ₁₂] M₂) →+ M₂ where
   toFun f := f a
   map_add' f g := LinearMap.add_apply f g a
   map_zero' := rfl
+
+@[deprecated FunLike.evalAddMonoidHom_apply +typeChanged (since := "2026-12-18")]
+lemma evalAddMonoidHom_apply (a : M) (f : M →ₛₗ[σ₁₂] N₂) : evalAddMonoidHom a f = f a := rfl
 
 /-- `LinearMap.toAddMonoidHom` promoted to an `AddMonoidHom`. -/
 @[simps]
@@ -910,9 +919,11 @@ def toAddMonoidHom' : (M →ₛₗ[σ₁₂] M₂) →+ M →+ M₂ where
   map_add' := by intros; ext; rfl
 
 /-- If `M` is the zero module, then the identity map of `M` is the zero map. -/
-@[simp]
-theorem identityMapOfZeroModuleIsZero [Subsingleton M] : id (R := R₁) (M := M) = 0 :=
+theorem id_eq_zero_of_subsingleton [Subsingleton M] : id (R := R₁) (M := M) = 0 :=
   Subsingleton.eq_zero id
+
+@[deprecated (since := "2026-11-27")] alias identityMapOfZeroModuleIsZero :=
+  id_eq_zero_of_subsingleton
 
 end Arithmetic
 
@@ -928,11 +939,7 @@ section SMul
 variable [Monoid S] [DistribMulAction S M₂] [SMulCommClass R₂ S M₂]
 variable [Monoid S₃] [DistribMulAction S₃ M₃] [SMulCommClass R₃ S₃ M₃]
 
-instance : DistribMulAction S (M →ₛₗ[σ₁₂] M₂) where
-  one_smul _ := ext fun _ ↦ one_smul _ _
-  mul_smul _ _ _ := ext fun _ ↦ mul_smul _ _ _
-  smul_add _ _ _ := ext fun _ ↦ smul_add _ _ _
-  smul_zero _ := ext fun _ ↦ smul_zero _
+instance : DistribMulAction S (M →ₛₗ[σ₁₂] M₂) := FunLike.distribMulAction
 
 theorem smul_comp (a : S₃) (g : M₂ →ₛₗ[σ₂₃] M₃) (f : M →ₛₗ[σ₁₂] M₂) :
     (a • g).comp f = a • g.comp f :=
@@ -945,16 +952,6 @@ theorem comp_smul [Module R M₂] [Module R M₃] [SMulCommClass R S M₂] [Dist
   ext fun _ ↦ g.map_smul_of_tower _ _
 
 end SMul
-
-section Module
-
-variable [Semiring S] [Module S M] [Module S M₂] [SMulCommClass R₂ S M₂]
-
-instance module : Module S (M →ₛₗ[σ₁₂] M₂) where
-  add_smul _ _ _ := ext fun _ ↦ add_smul _ _ _
-  zero_smul _ := ext fun _ ↦ zero_smul _ _
-
-end Module
 
 end Actions
 
@@ -997,15 +994,6 @@ lemma restrictScalars_trans {T : Type*} [Semiring T] [Module T M] [Module T N]
     [CompatibleSMul M N S T] [CompatibleSMul M N R T] (f : M →ₗ[T] N) :
     (f.restrictScalars S).restrictScalars R = f.restrictScalars R :=
   rfl
-
-variable (S M N R R₁)
-
-/-- `LinearMap.restrictScalars` as a `LinearMap`. -/
-@[simps apply]
-def restrictScalarsₗ : (M →ₗ[S] N) →ₗ[R₁] M →ₗ[R] N where
-  toFun := restrictScalars R
-  map_add' := restrictScalars_add
-  map_smul' := restrictScalars_smul
 
 end RestrictScalarsAsLinearMap
 

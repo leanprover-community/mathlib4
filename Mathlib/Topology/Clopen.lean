@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.BoolIndicator
 public import Mathlib.Topology.ContinuousOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Clopen sets
 
@@ -19,7 +16,7 @@ A clopen set is a set that is both closed and open.
 
 public section
 
-open Set Topology TopologicalSpace
+open Set Topology
 
 universe u v
 

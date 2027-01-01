@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group-like elements in a Hopf algebra
 
@@ -24,7 +21,7 @@ open HopfAlgebra
 variable {R A : Type*}
 
 section Semiring
-variable [CommSemiring R] [Semiring A] [HopfAlgebra R A] {a b : A}
+variable [CommSemiring R] [Semiring A] [HopfAlgebra R A] {a : A}
 
 @[simp] lemma IsGroupLikeElem.antipode_mul_cancel (ha : IsGroupLikeElem R a) :
     antipode R a * a = 1 := by
@@ -70,7 +67,7 @@ instance : Group (GroupLike R A) where
 end GroupLike
 end Semiring
 
-variable [CommSemiring R] [CommSemiring A] [HopfAlgebra R A] {a b : A}
+variable [CommSemiring R] [CommSemiring A] [HopfAlgebra R A]
 
 instance GroupLike.instCommGroup : CommGroup (GroupLike R A) where
   __ := instCommMonoid

@@ -15,9 +15,9 @@ import Mathlib.Algebra.Polynomial.Inductions
 
 We introduce Laurent polynomials over a semiring `R`.  Mathematically, they are expressions of the
 form
-$$
+$$`
 \sum_{i \in \mathbb{Z}} a_i T ^ i
-$$
+`
 where the sum extends over a finite subset of `ℤ`.  Thus, negative exponents are allowed.  The
 coefficients come from the semiring `R` and the variable `T` commutes with everything.
 
@@ -89,7 +89,7 @@ abbrev LaurentPolynomial (R : Type*) [Semiring R] :=
 @[nolint docBlame]
 scoped[LaurentPolynomial] notation:9000 R "[T;T⁻¹]" => LaurentPolynomial R
 
-open LaurentPolynomial
+open scoped LaurentPolynomial
 
 @[ext]
 theorem LaurentPolynomial.ext [Semiring R] {p q : R[T;T⁻¹]} (h : ∀ a, p.coeff a = q.coeff a) :
@@ -642,8 +642,8 @@ end SMulWithZero
 
 section MulActionWithZero
 
-variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S] (f g : R[T;T⁻¹])
-  (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S]
+  (x : Sˣ)
 
 @[simp]
 theorem smeval_T_pow (n : ℤ) (x : Sˣ) : (T n : R[T;T⁻¹]).smeval x = (x ^ n).val := by
@@ -657,7 +657,7 @@ end MulActionWithZero
 
 section Module
 
-variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x : Sˣ)
 
 @[simp]
 theorem smeval_add : (f + g).smeval x = f.smeval x + g.smeval x := by

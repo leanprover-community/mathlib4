@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 public import Mathlib.MeasureTheory.Measure.AEDisjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Null measurable sets and complete measures
 
@@ -61,7 +58,7 @@ measurable, measure, null measurable, completion
 
 @[expose] public section
 
-open Filter Set Encodable
+open Set
 open scoped ENNReal
 
 variable {ι α β γ : Type*}
@@ -218,6 +215,16 @@ theorem exists_measurable_subset_ae_eq (h : NullMeasurableSet s μ) :
     ∃ t ⊆ s, MeasurableSet t ∧ t =ᵐ[μ] s :=
   ⟨(toMeasurable μ sᶜ)ᶜ, compl_subset_comm.2 <| subset_toMeasurable _ _,
     (measurableSet_toMeasurable _ _).compl, compl_toMeasurable_compl_ae_eq h⟩
+
+/-- A null measurable set all of whose points have positive mass is measurable. -/
+theorem measurableSet_of_measure_singleton_ne_zero (h : NullMeasurableSet s μ)
+    (hs : ∀ a ∈ s, μ {a} ≠ 0) : MeasurableSet s := by
+  obtain ⟨t, hts, ht, hae⟩ := h.exists_measurable_subset_ae_eq
+  convert ht
+  refine (subset_antisymm hts fun a ha ↦ ?_).symm
+  by_contra hat
+  exact hs a ha <| measure_mono_null (singleton_subset_iff.2 (mem_sdiff_of_mem ha hat))
+    (ae_eq_set.1 hae).2
 
 end NullMeasurableSet
 

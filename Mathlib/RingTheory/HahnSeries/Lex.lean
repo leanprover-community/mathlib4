@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.HahnSeries.Multiplication
 
 import Mathlib.Algebra.Order.GroupWithZero.Synonym
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lexicographical order on Hahn series
 
@@ -117,7 +114,7 @@ theorem leadingCoeff_nonpos_iff {x : Lex R⟦Γ⟧} : (ofLex x).leadingCoeff ≤
 end LinearOrder
 
 section OrderedMonoid
-variable [PartialOrder R] [AddCommMonoid R] [AddLeftStrictMono R] [IsOrderedAddMonoid R]
+variable [PartialOrder R] [AddCommMonoid R] [AddLeftStrictMono R]
 
 instance : IsOrderedAddMonoid (Lex R⟦Γ⟧) where
   add_le_add_left a b hab c := by

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Distribution.FourierMultiplier
 public import Mathlib.Analysis.Fourier.LpSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Sobolev tempered distributions
 
 In this file we define Sobolev spaces on normed vector spaces via the Fourier transform.
@@ -57,8 +54,8 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-open FourierTransform TemperedDistribution ENNReal MeasureTheory
-open scoped SchwartzMap
+open FourierTransform MeasureTheory
+open scoped SchwartzMap ENNReal
 
 namespace TemperedDistribution
 
@@ -135,8 +132,6 @@ end normed
 section inner
 
 variable [InnerProductSpace ℂ F]
-
-open FourierTransform
 
 @[simp]
 theorem fourier_besselPotential_eq_smulLeftCLM_fourier_apply (s : ℝ) (f : 𝓢'(E, F)) :
@@ -314,7 +309,7 @@ theorem MemSobolev.mono {s s' : ℝ} (h : s' ≤ s) {f : 𝓢'(E, F)} (hf : MemS
 
 section LineDeriv
 
-open scoped LineDeriv Laplacian Real
+open scoped LineDeriv Laplacian
 
 /-- The directional derivative maps `H ^ s` to `H ^ {s - 1}`. -/
 theorem MemSobolev.lineDerivOp {s : ℝ} {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) {m : E} :

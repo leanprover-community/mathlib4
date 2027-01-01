@@ -15,9 +15,6 @@ import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike
 import Mathlib.Util.CompileInductive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Divisor Simprocs
 
 This file implements (d)simprocs to compute various objects related to divisors:
@@ -28,7 +25,7 @@ This file implements (d)simprocs to compute various objects related to divisors:
 
 public meta section
 
-open Lean Meta Simp Qq
+open Lean Qq
 
 /-- The dsimproc `Nat.divisors_ofNat` computes the finset `Nat.divisors n` when `n` is a
 numeral. For instance, this simplifies `Nat.divisors 6` to `{1, 2, 3, 6}`. -/

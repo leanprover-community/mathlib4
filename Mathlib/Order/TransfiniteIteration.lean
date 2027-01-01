@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.SuccPred.Limit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transfinite iteration of a function `I → I`
 
@@ -34,8 +31,6 @@ not injective (which shall hold when we know `Cardinal.mk I < Cardinal.mk J`).
 -/
 
 public section
-
-open Order
 
 variable {I J : Type*} [LinearOrder J] [WellFoundedLT J] (φ : I → I) (i₀ : I)
 
