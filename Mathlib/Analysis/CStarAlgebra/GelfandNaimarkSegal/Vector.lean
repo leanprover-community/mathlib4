@@ -91,7 +91,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   simp only [map_neBot, gt_iff_lt, mem_map, true_and]
   intro ε _
   -- We create a set whose elements' image under f is within ε ^ 2 / 64 of ‖f‖
-  obtain ⟨set1⟩ := exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε ^ 2 / 32) (by positivity))
+  obtain ⟨set1⟩ := exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε ^ 2 / 16) (by positivity))
   let almostSet := unitInterval A ∩ set1
   -- We choose an element from that set to use in the triangle inequality later on
   obtain ⟨α, _⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
@@ -101,7 +101,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   /- We use the approximate unit property to choose a set even further along our filter so that
   dist (y * α) α < ε ^ 2 / (64 * (‖f‖ + 1)) for any y in our new set -/
   obtain ⟨set2, _, set2Prop⟩ := exists_mem (Metric.tendsto_nhds.mp
-    ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (32 * (‖f‖ + 1))) (by positivity))
+    ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (16 * (‖f‖ + 1))) (by positivity))
   simp_rw [dist_eq_norm] at set2Prop -- this is necessary for lower_bound_aux
   /- We define the set in our filter whose elements have all the desirable properties. So, our
   goal is now essentially to prove that this set's diameter is less than ε -/
@@ -118,17 +118,17 @@ theorem PositiveLinearMap.GNSvec_exists :
     linarith [this x (by grind), this y (by grind)]
   intro b hb
   -- Change the goal to use normSq instead of norm
-  suffices (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 8 by nlinarith
+  suffices (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 4 by nlinarith
   -- Do some tedious calculations and use them to prove the goal
-  have lower_bound_aux : - ε ^ 2 / 32 ≤ (f (b * α - α)).re := by
-    have h2 : -ε ^ 2 / 32 = -(ε ^ 2 / 32) := by field_simp
+  have lower_bound_aux : - ε ^ 2 / 16 ≤ (f (b * α - α)).re := by
+    have h2 : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
     grw [h2, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
       set2Prop b (by grind)]
     field_simp; simp
-  have : ‖f‖ - f α < ε ^ 2 / 32 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
-  have : ‖f‖ - ε ^ 2 / 32 < (f α).re := by exact_mod_cast (lt_def.mp (sub_lt_comm.mp this)).left
-  have : ‖f‖ - (ε ^ 2 / 16) < (f (b * α)).re := calc
-    _ < - ε ^ 2 / 32 + (f α).re := by field_simp; nlinarith
+  have : ‖f‖ - f α < ε ^ 2 / 16 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
+  have : ‖f‖ - ε ^ 2 / 16 < (f α).re := by exact_mod_cast (lt_def.mp (sub_lt_comm.mp this)).left
+  have : ‖f‖ - (ε ^ 2 / 8) < (f (b * α)).re := calc
+    _ < - ε ^ 2 / 16 + (f α).re := by field_simp; nlinarith
     _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
   simp only [dist_eq_norm, ← coe_sub, norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS,
     star_sub, unitInterval.star_eq b, unitInterval.star_eq α]
@@ -138,8 +138,8 @@ theorem PositiveLinearMap.GNSvec_exists :
       simp
     _ = (f b).re - (f (b * α)).re - (f (b * α)).re + (f α).re := by
       congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
-    _ < (f b).re - (‖f‖ - (ε ^ 2 / 16)) - (‖f‖ - (ε ^ 2 / 16)) + (f α).re := by grw [this, this]
-    _ ≤ ε ^ 2 / 8 := by
+    _ < (f b).re - (‖f‖ - (ε ^ 2 / 8)) - (‖f‖ - (ε ^ 2 / 8)) + (f α).re := by grw [this, this]
+    _ ≤ ε ^ 2 / 4 := by
       grw [f.unitBallBoundedByOpNorm_re b, f.unitBallBoundedByOpNorm_re α]; ring_nf; rfl
 
 /--
