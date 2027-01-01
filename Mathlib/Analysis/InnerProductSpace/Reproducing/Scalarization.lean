@@ -68,13 +68,54 @@ lemma scalarize_inj_iff {K L : Matrix X X (V →L[𝕜] V)} :
     K.scalarize = L.scalarize ↔ K = L :=
   Matrix.scalarize_injective.eq_iff
 
+@[simp]
+lemma scalarize_zero : (0 : Matrix X X (V →L[𝕜] V)).scalarize = 0 := by
+  ext ⟨⟩ ⟨⟩
+  simp
+
+@[simp]
+lemma scalarize_add (K L : Matrix X X (V →L[𝕜] V)) :
+    (K + L).scalarize = K.scalarize + L.scalarize := by
+  ext ⟨⟩ ⟨⟩
+  simp [inner_add_right]
+
+@[simp]
+lemma scalarize_neg (K : Matrix X X (V →L[𝕜] V)) : (-K).scalarize = -K.scalarize := by
+  ext ⟨⟩ ⟨⟩
+  simp [inner_neg_right]
+
+@[simp]
+lemma scalarize_sub (K L : Matrix X X (V →L[𝕜] V)) :
+    (K - L).scalarize = K.scalarize - L.scalarize := by
+  ext ⟨⟩ ⟨⟩
+  simp [inner_sub_right]
+
+@[simp]
+lemma scalarize_smul (c : 𝕜) (K : Matrix X X (V →L[𝕜] V)) :
+    (c • K).scalarize = c • K.scalarize := by
+  ext ⟨⟩ ⟨⟩
+  simp [inner_smul_right]
+
+@[simp]
+lemma scalarize_eq_zero_iff : K.scalarize = 0 ↔ K = 0 := by
+  rw [← scalarize_zero, scalarize_inj_iff]
+
 variable [CompleteSpace V]
+
+lemma scalarize_conjTranspose (K : Matrix X X (V →L[𝕜] V)) : Kᴴ.scalarize = K.scalarizeᴴ := by
+  ext
+  rw [conjTranspose_apply, scalarize_apply, scalarize_apply, conjTranspose_apply, star_eq_adjoint,
+    adjoint_inner_right, RCLike.star_def, inner_conj_symm]
 
 /-- The scalarization of a Hermitian kernel is Hermitian. -/
 theorem IsHermitian.scalarize (hK : K.IsHermitian) : K.scalarize.IsHermitian := by
   ext
   rw [Matrix.conjTranspose_apply, Matrix.scalarize_apply, Matrix.scalarize_apply,
     ← hK.apply, star_eq_adjoint, adjoint_inner_right, RCLike.star_def, inner_conj_symm]
+
+@[simp]
+theorem isHermitian_scalarize_iff : K.scalarize.IsHermitian ↔ K.IsHermitian := by
+  rw [IsHermitian, IsHermitian, ← scalarize_conjTranspose, scalarize_inj_iff]
 
 end Matrix
 
@@ -84,6 +125,11 @@ variable (H) in
 /-- The feature map `(x, v) ↦ (f ↦ ⟪v, f x⟫)`. -/
 @[expose]
 def scalarFeatureMap : X × V → H →L[𝕜] 𝕜 := fun (x, v) ↦ innerSL 𝕜 v ∘L eval H x
+
+@[simp]
+lemma scalarFeatureMap_apply (x : X) (v : V) (f : H) :
+    scalarFeatureMap H (x, v) f = ⟪v, f x⟫_𝕜 :=
+  rfl
 
 lemma ker_featureOperator_scalarFeatureMap : (featureOperator (scalarFeatureMap H)).ker = ⊥ := by
   refine LinearMap.ker_eq_bot.mpr fun f g h ↦ ext fun x ↦ ext_inner_left 𝕜 fun v ↦ ?_
@@ -148,6 +194,7 @@ theorem scalarizeEquiv_apply (h : (kernel H).scalarize = scalarKernel H') (f : H
     scalarizeEquiv h f (x, v) = ⟪v, f x⟫_𝕜 := by
   simp [scalarizeEquiv, scalarFeatureMap]
 
+@[simp]
 theorem scalarizeEquiv_kerFun (h : (kernel H).scalarize = scalarKernel H') (x : X) (v : V) :
     scalarizeEquiv h (kerFun H x v) = kerFun H' (x, v) 1 := by
   ext ⟨y, u⟩
