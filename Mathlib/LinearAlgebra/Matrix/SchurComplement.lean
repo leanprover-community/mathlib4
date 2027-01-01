@@ -436,6 +436,46 @@ theorem det_add_mul {A : Matrix m m α} (U : Matrix m n α)
   rwa [← Matrix.mul_nonsing_inv_cancel_left A (U * V), ← Matrix.mul_add,
     det_mul, ← Matrix.mul_assoc, det_one_add_mul_comm, ← Matrix.mul_assoc]
 
+/-- **Generalized matrix determinant lemma** via Schur complement (`⅟` form):
+for invertible `A` and `C`, `(A + U * C * V).det = A.det * C.det * (⅟C + V * ⅟A * U).det`. -/
+theorem det_add_mul_mul (A : Matrix m m α) (U : Matrix m n α) (C : Matrix n n α)
+    (V : Matrix n m α) [Invertible A] [Invertible C] :
+    (A + U * C * V).det = A.det * C.det * (⅟C + V * ⅟A * U).det := by
+  have : Invertible (⅟C) := invertibleInvOf
+  have h1 := det_fromBlocks₁₁ A U (-V) (⅟C)
+  have h2 := det_fromBlocks₂₂ A U (-V) (⅟C)
+  rw [Matrix.neg_mul, Matrix.neg_mul, sub_neg_eq_add] at h1
+  rw [invOf_invOf, Matrix.mul_neg, sub_neg_eq_add] at h2
+  have hdet : C.det * (⅟C).det = 1 := by
+    rw [← det_mul, mul_invOf_self, det_one]
+  calc (A + U * C * V).det
+      = (C.det * (⅟C).det) * (A + U * C * V).det := by rw [hdet, one_mul]
+    _ = C.det * ((⅟C).det * (A + U * C * V).det) := by ring
+    _ = C.det * (fromBlocks A U (-V) (⅟C)).det := by rw [← h2]
+    _ = C.det * (A.det * (⅟C + V * ⅟A * U).det) := by rw [h1]
+    _ = A.det * C.det * (⅟C + V * ⅟A * U).det := by ring
+
+/-- **Generalized matrix determinant lemma** via Schur complement (`Matrix.inv` form). -/
+theorem det_add_mul_mul_of_isUnit {A : Matrix m m α} (U : Matrix m n α)
+    {C : Matrix n n α} (V : Matrix n m α) (hA : IsUnit A.det) (hC : IsUnit C.det) :
+    (A + U * C * V).det = A.det * C.det * (C⁻¹ + V * A⁻¹ * U).det := by
+  have := invertibleOfIsUnitDet A hA
+  have := invertibleOfIsUnitDet C hC
+  rw [← invOf_eq_nonsing_inv A, ← invOf_eq_nonsing_inv C]
+  exact det_add_mul_mul A U C V
+
+/-- For invertible `A` and `C`, `A + U * C * V` is a unit iff `⅟C + V * ⅟A * U` is. -/
+theorem isUnit_add_mul_mul_iff (A : Matrix m m α) (U : Matrix m n α) (C : Matrix n n α)
+    (V : Matrix n m α) [Invertible A] [Invertible C] :
+    IsUnit (A + U * C * V) ↔ IsUnit (⅟C + V * ⅟A * U) := by
+  have : Invertible (-⅟C) := invertibleNeg (⅟C)
+  have h1 := isUnit_fromBlocks_iff_of_invertible₂₂ (A := A) (B := U) (C := V) (D := -⅟C)
+  have h2 := isUnit_fromBlocks_iff_of_invertible₁₁ (A := A) (B := U) (C := V) (D := -⅟C)
+  rw [invOf_neg, invOf_invOf, Matrix.mul_neg, Matrix.neg_mul, sub_neg_eq_add] at h1
+  rw [← h1, h2]
+  have hneg : -(⅟C + V * ⅟A * U) = -⅟C - V * ⅟A * U := by abel
+  rw [← hneg, IsUnit.neg_iff]
+
 end Det
 
 end CommRing
