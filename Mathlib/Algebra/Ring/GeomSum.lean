@@ -14,8 +14,8 @@ import Mathlib.Algebra.Ring.Opposite
 /-!
 # Partial sums of geometric series in a ring
 
-This file determines the values of the geometric series $\sum_{i=0}^{n-1} x^i$ and
-$\sum_{i=0}^{n-1} x^i y^{n-1-i}$ and variants thereof.
+This file determines the values of the geometric series $`\sum_{i=0}^{n-1} x^i` and
+$`\sum_{i=0}^{n-1} x^i y^{n-1-i}` and variants thereof.
 
 Several variants are recorded, generalising in particular to the case of a noncommutative ring in
 which `x` and `y` commute. Even versions not using division or subtraction, valid in each semiring,
@@ -35,7 +35,7 @@ variable [Semiring R] [Semiring S] {x y : R}
 
 lemma geom_sum_succ {x : R} {n : ℕ} :
     ∑ i ∈ range (n + 1), x ^ i = (x * ∑ i ∈ range n, x ^ i) + 1 := by
-  simp only [mul_sum, ← pow_succ', sum_range_succ', pow_zero]
+  simp [mul_sum, ← pow_succ', sum_range_succ']
 
 lemma geom_sum_succ' {x : R} {n : ℕ} :
     ∑ i ∈ range (n + 1), x ^ i = x ^ n + ∑ i ∈ range n, x ^ i :=
@@ -73,7 +73,7 @@ lemma geom_sum₂_with_one (x : R) (n : ℕ) :
     ∑ i ∈ range n, x ^ i * 1 ^ (n - 1 - i) = ∑ i ∈ range n, x ^ i :=
   sum_congr rfl fun i _ => by rw [one_pow, mul_one]
 
-/-- $x^n-y^n = (x-y) \sum x^ky^{n-1-k}$ reformulated without `-` signs. -/
+/-- $`x^n-y^n = (x-y) \sum x^ky^{n-1-k}` reformulated without `-` signs. -/
 protected lemma Commute.geom_sum₂_mul_add {x y : R} (h : Commute x y) (n : ℕ) :
     (∑ i ∈ range n, (x + y) ^ i * y ^ (n - 1 - i)) * x + y ^ n = (x + y) ^ n := by
   let f : ℕ → ℕ → R := fun m i : ℕ => (x + y) ^ i * y ^ (m - 1 - i)
@@ -133,7 +133,7 @@ end Semiring
 section CommSemiring
 variable [CommSemiring R]
 
-/-- $x^n-y^n = (x-y) \sum x^ky^{n-1-k}$ reformulated without `-` signs. -/
+/-- $`x^n-y^n = (x-y) \sum x^ky^{n-1-k}` reformulated without `-` signs. -/
 lemma geom_sum₂_mul_add (x y : R) (n : ℕ) :
     (∑ i ∈ range n, (x + y) ^ i * y ^ (n - 1 - i)) * x + y ^ n = (x + y) ^ n :=
   (Commute.all x y).geom_sum₂_mul_add n
@@ -285,7 +285,7 @@ protected lemma Commute.geom_sum₂_Ico_mul (h : Commute x y) {m n : ℕ}
     have hp := Commute.pow_pow (Commute.op h.symm) (n - 1 - k) k
     simpa [Commute, SemiconjBy] using hp
   simp only [this]
-  convert (Commute.op h).mul_geom_sum₂_Ico hmn
+  exact (Commute.op h).mul_geom_sum₂_Ico hmn
 
 lemma geom_sum_Ico_mul (x : R) {m n : ℕ} (hmn : m ≤ n) :
     (∑ i ∈ Finset.Ico m n, x ^ i) * (x - 1) = x ^ n - x ^ m := by

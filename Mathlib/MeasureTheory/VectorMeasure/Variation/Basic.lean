@@ -29,7 +29,7 @@ such vector-valued measures.
 
 ## References
 
-* [Walter Rudin, Real and Complex Analysis.][rudin1987]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 public section

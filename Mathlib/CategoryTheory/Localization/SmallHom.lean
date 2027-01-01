@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Localization.HomEquiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Shrinking morphisms in localized categories
 
@@ -53,7 +50,7 @@ class HasSmallLocalizedHom : Prop where
 
 attribute [instance] HasSmallLocalizedHom.small
 
-variable {X Y Z}
+variable {X Y}
 
 lemma hasSmallLocalizedHom_iff :
     HasSmallLocalizedHom.{w} W X Y ↔ Small.{w} (L.obj X ⟶ L.obj Y) := by
@@ -161,8 +158,6 @@ lemma equiv_comp (L : C ⥤ D) [L.IsLocalization W] {X Y Z : C} [HasSmallLocaliz
     [HasSmallLocalizedHom.{w} W Y Z] [HasSmallLocalizedHom.{w} W X Z]
     (α : SmallHom.{w} W X Y) (β : SmallHom.{w} W Y Z) :
     equiv W L (α.comp β) = equiv W L α ≫ equiv W L β := by
-  let := small_of_hasSmallLocalizedHom.{w} W W.Q X Y
-  let := small_of_hasSmallLocalizedHom.{w} W W.Q Y Z
   obtain ⟨α, rfl⟩ := (equivShrink _).surjective α
   obtain ⟨β, rfl⟩ := (equivShrink _).surjective β
   dsimp [equiv, comp]

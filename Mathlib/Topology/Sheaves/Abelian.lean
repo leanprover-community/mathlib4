@@ -13,9 +13,6 @@ public import Mathlib.Topology.Sheaves.Skyscraper
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaves over Abelian categories
 
@@ -39,7 +36,7 @@ variable {X : TopCat.{u}}
 
 section
 
-variable {C : Type v₁} [Category.{v₂} C] [HasSheafify (Opens.grothendieckTopology X) C] [Abelian C]
+variable {C : Type v₁} [Category.{v₂} C] [Abelian C]
 
 noncomputable instance : Abelian (Presheaf C X) := inferInstanceAs (Abelian (_ ⥤ _))
 
@@ -79,7 +76,7 @@ instance : Limits.PreservesFiniteLimits (forget C X ⋙ stalkFunctor C p₀) :=
     exact Functor.map_mono (forget C X ⋙ stalkFunctor C p₀) _
   (forget C X ⋙ stalkFunctor C p₀).preservesFiniteLimits_of_preservesHomology
 
-open ZeroObject
+open scoped ZeroObject
 
 include instCC in
 /-- A sheaf is zero if and only if its stalks are all zero. -/

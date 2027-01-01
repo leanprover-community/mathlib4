@@ -26,7 +26,7 @@ import Mathlib.Algebra.Module.Basic
 * `midpoint x y` is linear both in `x` and `y`;
 * `pointReflection_midpoint_left`, `pointReflection_midpoint_right`:
   `Equiv.pointReflection (midpoint R x y)` swaps `x` and `y`;
-* `midpoint_midpoint_midpoint_rotate`: **Varignon's theorem**.
+* `midpoint_midpoint_midpoint_rotate`: *Varignon's theorem*.
 
 We do not mark most lemmas as `@[simp]` because it is hard to tell which side is simpler.
 
@@ -48,7 +48,7 @@ variable (R : Type*) {V V' P P' : Type*} [Ring R] [Invertible (2 : R)] [AddCommG
 def midpoint (x y : P) : P :=
   lineMap x y (⅟2 : R)
 
-variable {R} {x y z : P}
+variable {R}
 
 @[simp]
 theorem AffineMap.map_midpoint (f : P →ᵃ[R] P') (a b : P) :
@@ -229,17 +229,17 @@ theorem midpoint_vsub_midpoint_same_right (p₁ p₂ p₃ : P) :
   rw [midpoint_vsub_midpoint, vsub_self, midpoint_eq_smul_add, add_zero]
 
 /-- The medial property of `midpoint`. See
-<https://teorth.github.io/equational_theories/implications/?934128>. -/
+{url}`https://teorth.github.io/equational_theories/implications/?934128`. -/
 lemma midpoint_midpoint_midpoint_comm (p₁ p₂ p₃ p₄ : P) :
     midpoint R (midpoint R p₁ p₂) (midpoint R p₃ p₄) =
       midpoint R (midpoint R p₁ p₃) (midpoint R p₂ p₄) := by
   rw [midpoint_eq_midpoint_iff_vsub_eq_vsub, midpoint_vsub_midpoint_same_left,
     midpoint_vsub_midpoint_same_right]
 
-/-- **Varignon's theorem**: the midpoints of the sides of the quadrilateral `p₁ p₂ p₃ p₄` form a
+/-- *Varignon's theorem*: the midpoints of the sides of the quadrilateral `p₁ p₂ p₃ p₄` form a
 parallelogram. The statement says that the two diagonals of this parallelogram have the same
-midpoint. See <https://en.wikipedia.org/wiki/Varignon%27s_theorem> and
-<https://teorth.github.io/equational_theories/implications/?934154>. -/
+midpoint. See {url}`https://en.wikipedia.org/wiki/Varignon%27s_theorem` and
+{url}`https://teorth.github.io/equational_theories/implications/?934154`. -/
 theorem midpoint_midpoint_midpoint_rotate (p₁ p₂ p₃ p₄ : P) :
     midpoint R (midpoint R p₁ p₂) (midpoint R p₃ p₄) =
       midpoint R (midpoint R p₂ p₃) (midpoint R p₄ p₁) := by

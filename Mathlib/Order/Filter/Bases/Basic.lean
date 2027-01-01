@@ -206,7 +206,7 @@ structure HasBasis (l : Filter α) (p : ι → Prop) (s : ι → Set α) : Prop 
 section SameType
 
 variable {l l' : Filter α} {p : ι → Prop} {s : ι → Set α} {t : Set α} {i : ι} {p' : ι' → Prop}
-  {s' : ι' → Set α} {i' : ι'}
+  {s' : ι' → Set α}
 
 /-- Definition of `HasBasis` unfolded with implicit set argument. -/
 theorem HasBasis.mem_iff (hl : l.HasBasis p s) : t ∈ l ↔ ∃ i, p i ∧ s i ⊆ t :=
@@ -611,14 +611,22 @@ protected theorem HasBasis.biInf_mem [CompleteLattice β] {f : Set α → β} (h
       let ⟨i, hpi, hi⟩ := h.mem_iff.1 ht
       iInf₂_le_of_le i hpi (hf hi)
 
+protected theorem HasBasis.biSup_mem [CompleteLattice β] {f : Set α → β} (h : HasBasis l p s)
+    (hf : Antitone f) : ⨆ t ∈ l, f t = ⨆ (i) (_ : p i), f (s i) :=
+  h.biInf_mem hf.dual_right
+
 protected theorem HasBasis.biInter_mem {f : Set α → Set β} (h : HasBasis l p s) (hf : Monotone f) :
     ⋂ t ∈ l, f t = ⋂ (i) (_ : p i), f (s i) :=
   h.biInf_mem hf
 
+protected theorem HasBasis.biUnion_mem {f : Set α → Set β} (h : HasBasis l p s) (hf : Antitone f) :
+    ⋃ t ∈ l, f t = ⋃ (i) (_ : p i), f (s i) :=
+  h.biSup_mem hf
+
 protected theorem HasBasis.ker (h : HasBasis l p s) : l.ker = ⋂ (i) (_ : p i), s i :=
   sInter_eq_biInter.trans <| h.biInter_mem monotone_id
 
-variable {ι'' : Type*} [Preorder ι''] (l) (s'' : ι'' → Set α)
+variable {ι'' : Type*} [Preorder ι''] (s'' : ι'' → Set α)
 
 /-- `IsAntitoneBasis s` means the image of `s` is a filter basis such that `s` is decreasing. -/
 structure IsAntitoneBasis : Prop extends IsBasis (fun _ => True) s'' where

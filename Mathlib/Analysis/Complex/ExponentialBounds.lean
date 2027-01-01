@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounds on specific values of the exponential
 -/
@@ -20,7 +17,7 @@ public section
 
 namespace Real
 
-open IsAbsoluteValue Finset CauSeq Complex
+open Finset
 
 theorem exp_one_near_10 : |exp 1 - 2244083 / 825552| ≤ 1 / 10 ^ 10 := by
   apply exp_approx_start

@@ -39,13 +39,13 @@ Once this is done,
 @[expose] public section
 
 open Set WithLp
-open scoped Manifold Topology
+open scoped Manifold
 
 noncomputable section
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : WithTop ℕ∞}
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 instance (x : ℝ) : One (TangentSpace 𝓘(ℝ) x) where
@@ -55,7 +55,7 @@ instance (x : ℝ) : One (TangentSpace 𝓘(ℝ) x) where
 under the canonical projection. It is also mapped to the unit vector in the real line through
 the canonical injection, see `mfderiv_subtypeVal_Icc_one`.
 
-Note that one cannot abuse defeqs for this definition: this is *not* the same as the vector
+Note that one cannot abuse defeqs for this definition: this is _not_ the same as the vector
 `fun _ ↦ 1` in `EuclideanSpace ℝ (Fin 1)` through defeqs, as one of the charts of `Icc x y` is
 orientation-reversing. -/
 @[no_expose] def oneTangentSpaceIcc {x y : ℝ} [h : Fact (x < y)] (z : Icc x y) :

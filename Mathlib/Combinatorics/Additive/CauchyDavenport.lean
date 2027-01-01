@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Additive.ETransform
 public import Mathlib.GroupTheory.Order.Min
 
+import Mathlib.Algebra.Group.Pointwise.Set.Card
+
 /-!
 # The Cauchy-Davenport theorem
 
@@ -45,7 +47,7 @@ Version for `circle`.
 
 ## References
 
-* [M. DeVos, *On a generalization of the Cauchy-Davenport theorem*][devos2016]
+* {cite "devos2016"}[M. DeVos, _On a generalization of the Cauchy-Davenport theorem_]
 
 ## Tags
 
@@ -54,8 +56,8 @@ additive combinatorics, number theory, sumset, cauchy-davenport
 
 public section
 
-open Finset Function Monoid MulOpposite Subgroup
-open scoped Pointwise
+open Finset Monoid MulOpposite Subgroup
+open scoped Pointwise Function
 
 variable {G α : Type*}
 
@@ -108,10 +110,10 @@ private lemma wellFoundedOn_devosMulRel :
     add_le_add ((card_le_card_mul_right hx.1.2).trans_eq hx.2) <|
       (card_le_card_mul_left hx.1.1).trans_eq hx.2
 
-/-- A generalisation of the **Cauchy-Davenport theorem** to arbitrary groups. The size of `s * t` is
+/-- A generalisation of the *Cauchy-Davenport theorem* to arbitrary groups. The size of `s * t` is
 lower-bounded by `|s| + |t| - 1` unless this quantity is greater than the size of the smallest
 subgroup. -/
-@[to_additive /-- A generalisation of the **Cauchy-Davenport theorem** to arbitrary groups. The
+@[to_additive /-- A generalisation of the *Cauchy-Davenport theorem* to arbitrary groups. The
 size of `s + t` is lower-bounded by `|s| + |t| - 1` unless this quantity is greater than the size
 of the smallest subgroup. -/]
 lemma cauchy_davenport_minOrder_mul (hs : s.Nonempty) (ht : t.Nonempty) :
@@ -156,8 +158,7 @@ lemma cauchy_davenport_minOrder_mul (hs : s.Nonempty) (ht : t.Nonempty) :
       s.finite_toSet.smul_set.subset hS).trans <| WithTop.coe_le_coe.2 <|
         ((Nat.card_mono s.finite_toSet.smul_set hS).trans_eq <| ?_).trans <|
           card_le_card_mul_right ht)
-    rw [← coe_smul_finset]
-    simp [-coe_smul_finset]
+    simp
   -- Else, we can transform `s`, `t` to `s'`, `t'` and `s''`, `t''`, such that one of `(s', t')` and
   -- `(s'', t'')` is strictly smaller than `(s, t)` according to `DevosMulRel`.
   replace hsg : #(s ∩ op g • s) < #s := card_lt_card ⟨inter_subset_left, fun h ↦
@@ -182,19 +183,19 @@ lemma cauchy_davenport_minOrder_mul (hs : s.Nonempty) (ht : t.Nonempty) :
 
 end General
 
-/-- The **Cauchy-Davenport Theorem** for torsion-free groups. The size of `s * t` is lower-bounded
+/-- The *Cauchy-Davenport Theorem* for torsion-free groups. The size of `s * t` is lower-bounded
 by `|s| + |t| - 1`. -/
 @[to_additive
-/-- The **Cauchy-Davenport theorem** for torsion-free groups. The size of `s + t` is lower-bounded
+/-- The *Cauchy-Davenport theorem* for torsion-free groups. The size of `s + t` is lower-bounded
 by `|s| + |t| - 1`. -/]
 lemma cauchy_davenport_of_isMulTorsionFree [DecidableEq G] [Group G] [IsMulTorsionFree G]
     {s t : Finset G} (hs : s.Nonempty) (ht : t.Nonempty) : #s + #t - 1 ≤ #(s * t) := by
   simpa only [Monoid.minOrder_eq_top, min_eq_right, le_top, Nat.cast_le]
     using cauchy_davenport_minOrder_mul hs ht
 
-/-! ### $ℤ/nℤ$ -/
+/-! ### `ℤ/nℤ` -/
 
-/-- The **Cauchy-Davenport Theorem**. If `s`, `t` are nonempty sets in `ℤ/pℤ`, then the size of
+/-- The *Cauchy-Davenport Theorem*. If `s`, `t` are nonempty sets in `ℤ/pℤ`, then the size of
 `s + t` is lower-bounded by `|s| + |t| - 1`, unless this quantity is greater than `p`. -/
 lemma ZMod.cauchy_davenport {p : ℕ} (hp : p.Prime) {s t : Finset (ZMod p)} (hs : s.Nonempty)
     (ht : t.Nonempty) : min p (#s + #t - 1) ≤ #(s + t) := by
@@ -203,10 +204,10 @@ lemma ZMod.cauchy_davenport {p : ℕ} (hp : p.Prime) {s t : Finset (ZMod p)} (hs
 
 /-! ### Linearly ordered cancellative semigroups -/
 
-/-- The **Cauchy-Davenport Theorem** for linearly ordered cancellative semigroups. The size of
+/-- The *Cauchy-Davenport Theorem* for linearly ordered cancellative semigroups. The size of
 `s * t` is lower-bounded by `|s| + |t| - 1`. -/
 @[to_additive
-/-- The **Cauchy-Davenport theorem** for linearly ordered additive cancellative semigroups. The
+/-- The *Cauchy-Davenport theorem* for linearly ordered additive cancellative semigroups. The
 size of `s + t` is lower-bounded by `|s| + |t| - 1`. -/]
 lemma cauchy_davenport_mul_of_linearOrder_isCancelMul [LinearOrder α] [Mul α] [IsCancelMul α]
     [MulLeftMono α] [MulRightMono α]

@@ -13,7 +13,7 @@ public import Mathlib.Data.NNRat.Defs
 
 This file contains the field instance on the rational numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## Tags
 
@@ -55,13 +55,13 @@ end Rat
 namespace NNRat
 
 instance instInv : Inv ℚ≥0 where
-  inv x := ⟨x⁻¹, Rat.inv_nonneg x.property⟩
+  inv x := ⟨x⁻¹, Rat.inv_nonneg x.val_nonneg⟩
 
 instance instDiv : Div ℚ≥0 where
-  div x y := ⟨x / y, Rat.div_nonneg x.property y.property⟩
+  div x y := ⟨x / y, Rat.div_nonneg x.val_nonneg y.val_nonneg⟩
 
 instance instZPow : Pow ℚ≥0 ℤ where
-  pow x n := ⟨x ^ n, Rat.zpow_nonneg x.property⟩
+  pow x n := ⟨x ^ n, Rat.zpow_nonneg x.val_nonneg⟩
 
 @[simp, norm_cast] lemma coe_inv (q : ℚ≥0) : ((q⁻¹ : ℚ≥0) : ℚ) = (q : ℚ)⁻¹ := rfl
 @[simp, norm_cast] lemma coe_div (p q : ℚ≥0) : ((p / q : ℚ≥0) : ℚ) = p / q := rfl
@@ -75,13 +75,11 @@ theorem divNat_eq_div (a b : ℕ) : divNat a b = a / b := by
   ext
   simp [Rat.mkRat_eq_div]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma num_inv_of_ne_zero {q : ℚ≥0} (hq : q ≠ 0) : q⁻¹.num = q.den := by
   rw [inv_def, divNat, num, coe_mk, Rat.divInt_ofNat, ← Rat.mk_eq_mkRat _ _ (num_ne_zero.mpr hq),
     Int.natAbs_natCast]
   simpa using q.coprime_num_den.symm
 
-set_option backward.isDefEq.respectTransparency false in
 lemma den_inv_of_ne_zero {q : ℚ≥0} (hq : q ≠ 0) : q⁻¹.den = q.num := by
   rw [inv_def, divNat, den, coe_mk, Rat.divInt_ofNat, ← Rat.mk_eq_mkRat _ _ (num_ne_zero.mpr hq)]
   simpa using q.coprime_num_den.symm

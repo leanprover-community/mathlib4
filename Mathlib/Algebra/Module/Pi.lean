@@ -9,11 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Ring.Pi
 
-import Mathlib.Algebra.Regular.SMul
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pi instances for modules
 
@@ -78,7 +73,7 @@ end Pi
 
 namespace LinearMap
 
-variable {R M M₂ M₃ ι ι' : Type*}
+variable {R M₂ M₃ ι : Type*}
 variable [Semiring R] [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid M₃] [Module R M₃]
   {φ : ι → Type*} [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)]
 

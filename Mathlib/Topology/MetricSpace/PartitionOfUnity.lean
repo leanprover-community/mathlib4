@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.PartitionOfUnity
 
 import Mathlib.Topology.EMetricSpace.Paracompact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about (e)metric spaces that need partition of unity
 
@@ -32,7 +29,8 @@ metric space, partition of unity, locally finite
 
 public section
 
-open ENNReal NNReal Filter Set TopologicalSpace Metric
+open Filter Set
+open scoped ENNReal NNReal
 
 open scoped Topology
 

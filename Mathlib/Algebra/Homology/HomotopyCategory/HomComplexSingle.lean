@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cochains from or to single complexes
 
@@ -23,7 +20,7 @@ definitions for cochains and cocycles to a single complex.
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory Limits
 
 universe v u
 

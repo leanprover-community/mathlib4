@@ -124,7 +124,7 @@ lemma piFinset_update_singleton_eq_filter_piFinset_eq (s : ∀ i, Finset (δ i))
 
 end Fintype
 
-/-! ### pi -/
+/-! ## pi -/
 
 /-- A dependent product of fintypes, indexed by a fintype, is a fintype. -/
 instance Pi.instFintype {α : Type*} {β : α → Type*} [DecidableEq α] [Fintype α]
@@ -163,10 +163,10 @@ theorem Finset.univ_pi_univ {α : Type*} {β : α → Type*} [DecidableEq α] [F
     (Finset.univ.pi fun a : α => (Finset.univ : Finset (β a))) = Finset.univ := by
   ext; simp
 
-/-! ### Diagonal -/
+/-! ## Diagonal -/
 
 namespace Finset
-variable {ι : Type*} [DecidableEq (ι → α)] {s : Finset α} {f : ι → α}
+variable {ι : Type*} [DecidableEq (ι → α)] {s : Finset α}
 
 lemma piFinset_filter_const [DecidableEq ι] [Fintype ι] :
     {f ∈ Fintype.piFinset fun _ : ι ↦ s | ∃ a ∈ s, const ι a = f} = s.piDiag ι := by aesop
@@ -178,7 +178,7 @@ end Finset
 
 namespace Set
 
-/-! ### Constructors for `Set.Finite`
+/-! ## Constructors for `Set.Finite`
 
 Every constructor here should have a corresponding `Fintype` instance in the previous section
 (or in the `Fintype` module).

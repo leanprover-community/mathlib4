@@ -137,7 +137,7 @@ theorem iSup_range_single_le_iInf_ker_proj (I J : Set ι) (h : Disjoint I J) :
   refine iSup_le fun i => iSup_le fun hi => range_le_iff_comap.2 ?_
   simp only [← ker_comp, eq_top_iff, le_iff_mem_imp_mem, mem_ker, comap_iInf, mem_iInf]
   rintro b - j hj
-  rw [proj_comp_single_ne R φ j i, LinearMap.zero_apply]
+  rw [proj_comp_single_ne R φ j i, zero_apply]
   rintro rfl
   exact h.le_bot ⟨hi, hj⟩
 
@@ -180,7 +180,7 @@ theorem disjoint_single_single (I J : Set ι) (h : Disjoint I J) :
     · exact hI i hiI
 
 /-- The linear equivalence between linear functions on a finite product of modules and
-families of functions on these modules. See note [bundled maps over different rings]. -/
+families of functions on these modules. See {library_note}`bundled maps over different rings`. -/
 @[simps symm_apply]
 def lsum (S) [AddCommMonoid M] [Module R M] [Fintype ι] [Semiring S] [Module S M]
     [SMulCommClass R S M] : ((i : ι) → φ i →ₗ[R] M) ≃ₗ[S] ((i : ι) → φ i) →ₗ[R] M where
@@ -204,8 +204,7 @@ theorem lsum_apply (S) [AddCommMonoid M] [Module R M] [Fintype ι] [Semiring S]
 theorem lsum_piSingle (S) [AddCommMonoid M] [Module R M] [Fintype ι] [Semiring S]
     [Module S M] [SMulCommClass R S M] (f : (i : ι) → φ i →ₗ[R] M) (i : ι) (x : φ i) :
     lsum R φ S f (Pi.single i x) = f i x := by
-  simp_rw [lsum_apply, LinearMap.sum_apply, comp_apply, proj_apply, apply_single,
-    Fintype.sum_pi_single']
+  simp_rw [lsum_apply, sum_apply, comp_apply, proj_apply, apply_single, Fintype.sum_pi_single']
 
 @[simp high]
 theorem lsum_single (S) [Fintype ι] [Semiring S]
@@ -226,11 +225,11 @@ theorem pi_ext_iff : f = g ↔ ∀ i x, f (Pi.single i x) = g (Pi.single i x) :=
   ⟨fun h _ _ => h ▸ rfl, pi_ext⟩
 
 /-- This is used as the ext lemma instead of `LinearMap.pi_ext` for reasons explained in
-note [partially-applied ext lemmas]. -/
+{library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem pi_ext' (h : ∀ i, f.comp (single R φ i) = g.comp (single R φ i)) : f = g := by
   refine pi_ext fun i x => ?_
-  convert! congr($(h i) x)
+  exact congr($(h i) x)
 
 end Ext
 
@@ -251,7 +250,7 @@ def iInfKerProjEquiv {I J : Set ι} [DecidablePred fun i => i ∈ I] (hd : Disjo
     simp only [mem_iInf, mem_ker, proj_apply, pi_apply]
     intro j hjJ
     have : j ∉ I := fun hjI => hd.le_bot ⟨hjI, hjJ⟩
-    rw [dite_eq_right this, LinearMap.zero_apply]
+    rw [dite_eq_right this, zero_apply]
   · simp only [pi_comp, comp_assoc, subtype_comp_codRestrict, proj_pi, Subtype.coe_prop]
     ext b ⟨j, hj⟩
     simp only [dite_eq_left,
@@ -491,7 +490,7 @@ are represented as `ι → R` and `ι → M`, respectively, where `ι` is a fini
 This as an `S`-linear equivalence, under the assumption that `S` acts on `M` commuting with `R`.
 When `R` is commutative, we can take this to be the usual action with `S = R`.
 Otherwise, `S = ℕ` shows that the equivalence is additive.
-See note [bundled maps over different rings]. -/
+See {library_note}`bundled maps over different rings`. -/
 def piRing : ((ι → R) →ₗ[R] M) ≃ₗ[S] ι → M :=
   (LinearMap.lsum R (fun _ : ι => R) S).symm.trans
     (piCongrRight fun _ => LinearMap.ringLmapEquivSelf R S M)
@@ -707,11 +706,8 @@ def LinearMap.vecEmpty₂ : M →ₗ[R] M₂ →ₗ[R] Fin 0 → M₃ where
 def LinearMap.vecCons₂ {n} (f : M →ₗ[R] M₂ →ₗ[R] M₃) (g : M →ₗ[R] M₂ →ₗ[R] Fin n → M₃) :
     M →ₗ[R] M₂ →ₗ[R] Fin n.succ → M₃ where
   toFun m := LinearMap.vecCons (f m) (g m)
-  map_add' x y :=
-    LinearMap.ext fun z => by
-      simp only [f.map_add, g.map_add, LinearMap.add_apply, LinearMap.vecCons_apply,
-        Matrix.cons_add_cons (f x z)]
-  map_smul' r x := LinearMap.ext fun z => by simp [Matrix.smul_cons r (f x z)]
+  map_add' x y := LinearMap.ext fun z => by simp
+  map_smul' r x := LinearMap.ext fun z => by simp
 
 end CommSemiring
 

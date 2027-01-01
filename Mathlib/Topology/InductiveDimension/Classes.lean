@@ -36,12 +36,13 @@ Formalize the large inductive dimension as well.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Inductive_dimension
+* {url}`https://en.wikipedia.org/wiki/Inductive_dimension`
 -/
 
 public section
 
-open Set Topology TopologicalSpace
+open Set TopologicalSpace
+open scoped Topology
 
 /--
 For a topological space, the property of having small inductive dimension less than `n : ℕ`  is
@@ -56,7 +57,7 @@ class inductive HasSmallInductiveDimensionLT.{u} :
       (h : ∀ U ∈ s, HasSmallInductiveDimensionLT (frontier U) n) :
       HasSmallInductiveDimensionLT X (n + 1)
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X : Type*} [TopologicalSpace X]
 
 variable (X) in
 /-- A topological space has dimension `≤ n` if it has dimension `< n + 1`. -/
@@ -102,6 +103,7 @@ speaking, it is (-1)-dimensional.
 
 An equivalent characterization is that a zero-dimensional space is one with a basis of clopen
 sets. -/
+@[pibase topology P000050]
 abbrev ZeroDimensionalSpace :=
   HasSmallInductiveDimensionLT X 1
 
@@ -172,7 +174,7 @@ theorem ZeroDimensionalSpace.of_hasBasis
 
 instance [DiscreteTopology X] : ZeroDimensionalSpace X := by
   rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
-  simpa using isTopologicalBasis_opens (α := X)
+  simpa using isTopologicalBasis_opens (X := X)
 
 instance [IndiscreteTopology X] : ZeroDimensionalSpace X := by
   refine ZeroDimensionalSpace.of_hasBasis fun x ↦ ?_
@@ -252,7 +254,7 @@ theorem exists_clopen_partition_of_clopen_cover
     -- and verify the needed properties
     let C : Option I → Set X := fun i ↦ Option.casesOn i C0 C'
     refine ⟨C, ?_, ?_, ?_, ?_, ?_⟩
-    all_goals try rintro (_ | i); all_goals grind
+    all_goals try rintro (- | i); all_goals grind
     · intro x hx
       rw [mem_iUnion] at hx ⊢
       by_cases hx0 : x ∈ C0; { exact ⟨none, hx0⟩ }
@@ -265,7 +267,7 @@ theorem exists_clopen_partition_of_clopen_cover
         obtain ⟨k, hk⟩ := mem_iUnion.mp <| C'_cover_D' hxD'
         exact ⟨some k, hk⟩
     · rw [Set.pairwiseDisjoint_iff]
-      rintro (_ | i) _ (_ | j) _
+      rintro (- | i) - (- | j) -
       · simp
       · simpa [C, C0, Set.not_nonempty_iff_eq_empty, ← Set.disjoint_iff_inter_eq_empty] using
           Disjoint.mono_right (subset_iUnion C' j) disjoint_sdiff_left

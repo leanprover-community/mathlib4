@@ -7,8 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Kan.IsKan
 
-import Mathlib.CategoryTheory.Limits.Shapes.Terminal
-
 /-!
 # Existence of Kan extensions and Kan lifts in bicategories
 
@@ -23,7 +21,7 @@ we define the left Kan extension `lan f g` by using the axiom of choice.
 * `lanLift f g` is the left Kan lift of `g` along `f`, and is denoted by `f₊ g`.
 
 These notations are inspired by
-[M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006].
+{cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_].
 
 ## TODO
 

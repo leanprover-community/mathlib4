@@ -15,7 +15,7 @@ public import Mathlib.Algebra.Homology.Single
 
 noncomputable section
 
-open CategoryTheory Limits HomologicalComplex
+open CategoryTheory Limits
 
 universe v u
 

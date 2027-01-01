@@ -105,7 +105,7 @@ theorem coe_apply (e : A ≃A[R] B) (a : A) : (e : A →A[R] B) a = e a := rfl
 theorem coe_coe (e : A ≃A[R] B) : ⇑(e : A →A[R] B) = e := rfl
 
 theorem toAlgEquiv_injective : Function.Injective (toAlgEquiv : (A ≃A[R] B) → A ≃ₐ[R] B) := by
-  rintro ⟨e, _, _⟩ ⟨e', _, _⟩ rfl
+  rintro ⟨e, -, -⟩ ⟨e', -, -⟩ rfl
   rfl
 
 @[ext]
@@ -180,11 +180,11 @@ theorem continuousWithinAt (e : A ≃A[R] B) {S : Set A} {a : A} :
     ContinuousWithinAt e S a :=
   e.continuous.continuousWithinAt
 
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] (e : A ≃A[R] B) {f : α → A} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] (e : A ≃A[R] B) {f : X → A} :
     Continuous (e ∘ f) ↔ Continuous f :=
   e.toHomeomorph.comp_continuous_iff
 
-theorem comp_continuous_iff' {β : Type*} [TopologicalSpace β] (e : A ≃A[R] B) {g : B → β} :
+theorem comp_continuous_iff' {X : Type*} [TopologicalSpace X] (e : A ≃A[R] B) {g : B → X} :
     Continuous (g ∘ e) ↔ Continuous g :=
   e.toHomeomorph.comp_continuous_iff'
 

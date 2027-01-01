@@ -43,13 +43,14 @@ distributive lattice.
 
 ## References
 
-* [Wikipedia, *Complete Heyting algebra*](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
-* [Francis Borceux, *Handbook of Categorical Algebra III*][borceux-vol3]
+* [Wikipedia, _Complete Heyting algebra_](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
+* {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra 3_]
 -/
 
 @[expose] public section
 
-open Function Set
+open Set
+open scoped Function
 
 universe u v w w'
 
@@ -237,8 +238,6 @@ theorem of [CompleteDistribLattice α] : MinimalAxioms α where
   inf_sSup_le_iSup_inf a s := inf_sSup_eq.le
   iInf_sup_le_sup_sInf a s := sup_sInf_eq.ge
 
-variable [CompleteLattice α] (minAx : MinimalAxioms α)
-
 end MinimalAxioms
 
 /--
@@ -289,7 +288,7 @@ private lemma iSup_iInf_eq [CompleteLattice α] (minAx : MinimalAxioms α) (f : 
 `CompleteDistribLattice`. -/
 theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α) :
     CompleteDistribLattice.MinimalAxioms α where
-  inf_sSup_le_iSup_inf a s := by
+  inf_sSup_le_iSup_inf a s :=
     calc
       _ = ⨅ i : ULift.{u} Bool, ⨆ j : match i with | .up true => PUnit.{u + 1} | .up false => s,
           match i with
@@ -298,7 +297,7 @@ theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α)
       _ ≤ _ := by
         simp only [minAx.iInf_iSup_eq, iInf_ulift, iInf_bool_eq, iSup_le_iff]
         exact fun x ↦ le_biSup _ (x (.up false)).property
-  iInf_sup_le_sup_sInf a s := by
+  iInf_sup_le_sup_sInf a s :=
     calc
       _ ≤ ⨆ i : ULift.{u} Bool, ⨅ j : match i with | .up true => PUnit.{u + 1} | .up false => s,
           match i with
@@ -382,7 +381,7 @@ instance (priority := 100) CompleteLinearOrder.toCompletelyDistribLattice [Compl
 
 section Frame
 
-variable [Frame α] {s t : Set α} {a b c d : α}
+variable [Frame α] {s t : Set α} {a b c : α}
 
 @[to_dual]
 instance OrderDual.instCoframe : Coframe αᵒᵈ where
@@ -564,7 +563,7 @@ end Frame
 
 section Coframe
 
-variable [Coframe α] {s t : Set α} {a b c d : α}
+variable [Coframe α] {a b c : α}
 
 theorem sdiff_eq_sInf : a \ b = sInf {w | a ≤ b ⊔ w} :=
   (isLeast_sdiff a b).isGLB.sInf_eq.symm
@@ -675,7 +674,7 @@ end CompleteBooleanAlgebra
 A complete atomic Boolean algebra is a complete Boolean algebra
 that is also completely distributive.
 
-We take iSup_iInf_eq as the definition here,
+We take `iSup_iInf_eq` as the definition here,
 and prove later on that this implies atomicity.
 -/
 -- We do not directly extend `CompletelyDistribLattice` to avoid having the `hnot` field

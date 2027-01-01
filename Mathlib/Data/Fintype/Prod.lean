@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Fintype.EquivFin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # fintype instance for the product of two fintypes.
 -/
@@ -26,8 +23,6 @@ variable {α β : Type*}
 open Finset
 
 namespace Set
-
-variable {s t : Set α}
 
 theorem toFinset_prod (s : Set α) (t : Set β) [Fintype s] [Fintype t] [Fintype (s ×ˢ t)] :
     (s ×ˢ t).toFinset = s.toFinset ×ˢ t.toFinset := by

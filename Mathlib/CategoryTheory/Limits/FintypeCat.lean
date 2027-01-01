@@ -14,9 +14,6 @@ public import Mathlib.CategoryTheory.Limits.Types.Products
 
 import Mathlib.Basic.Finite.Sigma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)limits in the category of finite types
 
@@ -26,7 +23,7 @@ inclusion `FintypeCat.incl`.
 
 @[expose] public section
 
-open CategoryTheory Limits Functor
+open CategoryTheory Functor
 
 universe u
 

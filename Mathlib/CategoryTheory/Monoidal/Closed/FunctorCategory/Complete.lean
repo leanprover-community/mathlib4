@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 public import Mathlib.CategoryTheory.Monad.Comonadicity
 public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Groupoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functors into a complete monoidal closed category form a monoidal closed category.
 
@@ -25,7 +22,7 @@ categories.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory MonoidalClosed Limits
+open CategoryTheory MonoidalCategory Limits
 
 noncomputable section
 

@@ -69,7 +69,7 @@ then it should use `e.source ∩ s` or `e.target ∩ t`, not `s ∩ e.source` or
 -/
 
 @[expose] public section
-open Lean Meta Elab Tactic
+open Lean Elab Tactic
 
 /-!
 Implementation of the `mfld_set_tac` tactic for working with the domains of partially-defined
@@ -157,7 +157,7 @@ protected def symm : PartialEquiv β α where
 instance : CoeFun (PartialEquiv α β) fun _ => α → β :=
   ⟨PartialEquiv.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : PartialEquiv α β) : β → α :=
   e.symm
 

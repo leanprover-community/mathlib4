@@ -21,6 +21,11 @@ for all natural numbers `n`.
 * `Nat.pepin_primality`: For 0 < n, Fermat number Fₙ is prime if `3 ^ (2 ^ (2 ^ n - 1)) = -1 mod Fₙ`
 * `fermat_primeFactors_one_lt`: For 1 < n, Prime factors the Fermat number Fₙ are of
   form `k * 2 ^ (n + 2) + 1`.
+
+## References
+
+* {cite "juskevic2022"}[A. P. Juškevič, E. Winter,
+  _Leonhard Euler und Christian Goldbach: Briefwechsel 1729–1764_]
 -/
 
 @[expose] public section
@@ -29,7 +34,7 @@ open Function
 
 namespace Nat
 
-open Finset Nat ZMod
+open Finset
 
 /-- Fermat numbers: the `n`-th Fermat number is defined as `2^(2^n) + 1`. -/
 @[oeis A000215]
@@ -73,7 +78,6 @@ theorem fermatNumber_succ (n : ℕ) : fermatNumber (n + 1) = (fermatNumber n - 1
 theorem two_mul_fermatNumber_sub_one_sq_le_fermatNumber_sq (n : ℕ) :
     2 * (fermatNumber n - 1) ^ 2 ≤ (fermatNumber (n + 1)) ^ 2 := by
   simp only [fermatNumber, add_tsub_cancel_right]
-  have : 0 ≤ 1 + 2 ^ (2 ^ n * 4) := le_add_left _ _
   ring_nf
   lia
 
@@ -97,9 +101,9 @@ namespace Nat
 
 open Finset
 /--
-**Goldbach's theorem** : no two distinct Fermat numbers share a common factor greater than one.
+*Goldbach's theorem* : no two distinct Fermat numbers share a common factor greater than one.
 
-From a letter to Euler, see page 37 in [juskevic2022].
+From a letter to Euler, see page 37 in {cite "juskevic2022"}[Juškevič–Winter 2022].
 -/
 theorem coprime_fermatNumber_fermatNumber {m n : ℕ} (hmn : m ≠ n) :
     Coprime (fermatNumber m) (fermatNumber n) := by
@@ -118,7 +122,7 @@ lemma pairwise_coprime_fermatNumber :
 
 open ZMod
 
-/-- Prime `a ^ n + 1` implies `n` is a power of two (**Fermat primes**). -/
+/-- Prime `a ^ n + 1` implies `n` is a power of two (*Fermat primes*). -/
 theorem pow_of_pow_add_prime {a n : ℕ} (ha : 1 < a) (hn : n ≠ 0) (hP : (a ^ n + 1).Prime) :
     ∃ m : ℕ, n = 2 ^ m := by
   obtain ⟨k, m, hm, rfl⟩ := exists_eq_two_pow_mul_odd hn
@@ -129,7 +133,7 @@ theorem pow_of_pow_add_prime {a n : ℕ} (ha : 1 < a) (hn : n ≠ 0) (hP : (a ^ 
   rw [one_pow, hP.dvd_iff_eq (Nat.lt_add_right 1 ha).ne', add_left_inj, pow_eq_self_iff ha] at h
   rw [h, mul_one]
 
-/-- `Fₙ = 2^(2^n)+1` is prime if `3^(2^(2^n-1)) = -1 mod Fₙ` (**Pépin's test**). -/
+/-- `Fₙ = 2^(2^n)+1` is prime if `3^(2^(2^n-1)) = -1 mod Fₙ` (*Pépin's test*). -/
 lemma pepin_primality (n : ℕ) (h : 3 ^ (2 ^ (2 ^ n - 1)) = (-1 : ZMod (fermatNumber n))) :
     (fermatNumber n).Prime := by
   have := Fact.mk (two_lt_fermatNumber n)
@@ -142,7 +146,7 @@ lemma pepin_primality (n : ℕ) (h : 3 ^ (2 ^ (2 ^ n - 1)) = (-1 : ZMod (fermatN
         key, pow_succ, Nat.mul_div_cancel _ two_pos, ← pow_succ, ← key, h]
     exact neg_one_ne_one
 
-/-- `Fₙ = 2^(2^n)+1` is prime if `3^((Fₙ - 1)/2) = -1 mod Fₙ` (**Pépin's test**). -/
+/-- `Fₙ = 2^(2^n)+1` is prime if `3^((Fₙ - 1)/2) = -1 mod Fₙ` (*Pépin's test*). -/
 lemma pepin_primality' (n : ℕ) (h : 3 ^ ((fermatNumber n - 1) / 2) = (-1 : ZMod (fermatNumber n))) :
     (fermatNumber n).Prime := by
   apply pepin_primality

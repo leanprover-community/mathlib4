@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.RingTheory.Adjoin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some results on dimensions of algebra adjoin
 

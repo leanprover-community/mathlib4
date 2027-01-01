@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.LinearAlgebra.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products of subalgebras
 
@@ -23,8 +20,6 @@ In this file we define the product of subalgebras as a subalgebra of the product
 -/
 
 @[expose] public section
-
-open Algebra
 
 namespace Subalgebra
 variable {ι R : Type*} {S : ι → Type*} [CommSemiring R] [∀ i, Semiring (S i)] [∀ i, Algebra R (S i)]

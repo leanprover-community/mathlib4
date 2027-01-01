@@ -61,7 +61,7 @@ mirrored in `Mathlib/AlgebraicGeometry/EllipticCurve/Jacobian/Basic.lean`.
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -176,7 +176,7 @@ lemma equiv_iff_eq_of_Z_eq [NoZeroDivisors R] {P Q : Fin 3 → R} (hz : P z = Q 
   equiv_iff_eq_of_Z_eq' hz <| mem_nonZeroDivisors_of_ne_zero hQz
 
 lemma Z_eq_zero_of_equiv {P Q : Fin 3 → R} (h : P ≈ Q) : P z = 0 ↔ Q z = 0 := by
-  rcases h with ⟨_, rfl⟩
+  rcases h with ⟨-, rfl⟩
   simp only [Units.smul_def, smul_fin3_ext, Units.mul_right_eq_zero]
 
 lemma X_eq_of_equiv {P Q : Fin 3 → R} (h : P ≈ Q) : P x * Q z = Q x * P z := by
@@ -544,12 +544,12 @@ lemma baseChange_polynomial : (W'⁄B).polynomial = .map f (W'⁄A).polynomial :
 variable {W'} in
 lemma Equation.baseChange {P : Fin 3 → A} (h : (W'⁄A).Equation P) : (W'⁄B).Equation (f ∘ P) := by
   convert Equation.map f.toRingHom h using 1
-  rw [AlgHom.toRingHom_eq_coe, map_baseChange]
+  rw [map_baseChange]
 
 variable {f} in
 lemma baseChange_equation (hf : Function.Injective f) (P : Fin 3 → A) :
     (W'⁄B).Equation (f ∘ P) ↔ (W'⁄A).Equation P := by
-  rw [← RingHom.coe_coe, ← map_equation _ hf, AlgHom.toRingHom_eq_coe, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_equation _ hf, map_baseChange]
 
 lemma baseChange_polynomialX : (W'⁄B).polynomialX = .map f (W'⁄A).polynomialX := by
   rw [← map_polynomialX, map_baseChange]
@@ -563,7 +563,7 @@ lemma baseChange_polynomialZ : (W'⁄B).polynomialZ = .map f (W'⁄A).polynomial
 variable {f} in
 lemma baseChange_nonsingular (hf : Function.Injective f) (P : Fin 3 → A) :
     (W'⁄B).Nonsingular (f ∘ P) ↔ (W'⁄A).Nonsingular P := by
-  rw [← RingHom.coe_coe, ← map_nonsingular _ hf, AlgHom.toRingHom_eq_coe, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_nonsingular _ hf, map_baseChange]
 
 end Projective
 

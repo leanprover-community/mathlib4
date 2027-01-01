@@ -13,7 +13,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Quotient
 /-!
 # Faithfully flat modules
 
-A module `M` over a commutative ring `R` is *faithfully flat* if it is flat and `IM ≠ M` whenever
+A module `M` over a commutative ring `R` is _faithfully flat_ if it is flat and `IM ≠ M` whenever
 `I` is a maximal ideal of `R`.
 
 ## Main declaration
@@ -30,10 +30,10 @@ A module `M` over a commutative ring `R` is *faithfully flat* if it is flat and 
   is flat and tensoring with `M` is faithful, i.e. `N ≠ 0` implies `M ⊗ N ≠ 0`.
 * `Module.FaithfullyFlat.iff_exact_iff_rTensor_exact`: an `R`-module `M` is faithfully flat iff
   tensoring with `M` preserves and reflects exact sequences, i.e. the sequence `N₁ → N₂ → N₃` is
-  exact *iff* the sequence `N₁ ⊗ M → N₂ ⊗ M → N₃ ⊗ M` is exact.
+  exact _iff_ the sequence `N₁ ⊗ M → N₂ ⊗ M → N₃ ⊗ M` is exact.
 * `Module.FaithfullyFlat.iff_exact_iff_lTensor_exact`: an `R`-module `M` is faithfully flat iff
   tensoring with `M` preserves and reflects exact sequences, i.e. the sequence `N₁ → N₂ → N₃` is
-  exact *iff* the sequence `M ⊗ N₁ → M ⊗ N₂ → M ⊗ N₃` is exact.
+  exact _iff_ the sequence `M ⊗ N₁ → M ⊗ N₂ → M ⊗ N₃` is exact.
 * `Module.FaithfullyFlat.iff_zero_iff_lTensor_zero`: an `R`-module `M` is faithfully flat iff for
   all linear maps `f : N → N'`, `f = 0` iff `M ⊗ f = 0`.
 * `Module.FaithfullyFlat.iff_zero_iff_rTensor_zero`: an `R`-module `M` is faithfully flat iff for
@@ -50,7 +50,8 @@ A module `M` over a commutative ring `R` is *faithfully flat* if it is flat and 
 
 universe u v
 
-open TensorProduct DirectSum
+open TensorProduct
+open scoped DirectSum
 
 namespace Module
 
@@ -279,7 +280,7 @@ lemma range_le_ker_of_exact_rTensor [fl : FaithfullyFlat R M]
     (ex : Function.Exact (l12.rTensor M) (l23.rTensor M)) :
     LinearMap.range l12 ≤ LinearMap.ker l23 := by
   -- let `n1 ∈ N1`. We need to show `l23 (l12 n1) = 0`. Suppose this is not the case.
-  rintro _ ⟨n1, rfl⟩
+  rintro - ⟨n1, rfl⟩
   rw [LinearMap.mem_ker]
   by_contra! hn1
   -- Let `E` be the submodule spanned by `l23 (l12 n1)`. Then because `l23 (l12 n1) ≠ 0`, we have
@@ -386,7 +387,7 @@ variable {N N' : Type*} [AddCommGroup N] [AddCommGroup N'] [Module R N] [Module 
 lemma lTensor_injective_iff_injective [Module.FaithfullyFlat R M] :
     Function.Injective (f.lTensor M) ↔ Function.Injective f := by
   rw [← LinearMap.exact_zero_iff_injective (M ⊗[R] Unit), ← LinearMap.exact_zero_iff_injective Unit]
-  conv_rhs => rw [← lTensor_exact_iff_exact R M]
+  conv_rhs => rw [← FunLike.coe_zero (F := Unit →ₗ[R] N), ← lTensor_exact_iff_exact R M]
   simp
 
 @[simp]
@@ -394,7 +395,7 @@ lemma lTensor_surjective_iff_surjective [Module.FaithfullyFlat R M] :
     Function.Surjective (f.lTensor M) ↔ Function.Surjective f := by
   rw [← LinearMap.exact_zero_iff_surjective (M ⊗[R] Unit),
     ← LinearMap.exact_zero_iff_surjective Unit]
-  conv_rhs => rw [← lTensor_exact_iff_exact R M]
+  conv_rhs => rw [← FunLike.coe_zero (F := N' →ₗ[R] Unit), ← lTensor_exact_iff_exact R M]
   simp
 
 @[simp]
@@ -551,7 +552,7 @@ end linearMap
 
 section trans
 
-open TensorProduct LinearMap
+open LinearMap
 
 variable (R : Type*) [CommRing R]
 variable (S : Type*) [CommRing S] [Algebra R S]

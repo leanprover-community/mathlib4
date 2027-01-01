@@ -29,7 +29,7 @@ Link `IsLocallyConstant` to `Function.IsConst(On)`.
 
 @[expose] public section
 
-variable {X Y Z α : Type*} [TopologicalSpace X]
+variable {X Y Z : Type*} [TopologicalSpace X]
 
 open Set Filter
 open scoped Topology
@@ -161,8 +161,12 @@ theorem exists_eq_const [PreconnectedSpace X] [Nonempty Y] {f : X → Y} (hf : I
   · exact ⟨Classical.arbitrary Y, funext h.elim⟩
   · exact ⟨f (Classical.arbitrary X), hf.eq_const _⟩
 
-theorem iff_is_const [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ ∀ x y, f x = f y :=
+theorem iff_isConst [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ Function.IsConst f :=
   ⟨fun h _ _ => h.apply_eq_of_isPreconnected isPreconnected_univ trivial trivial, of_constant _⟩
+
+@[deprecated iff_isConst +typeChanged (since := "2026-12-29")]
+theorem iff_is_const [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ ∀ x y, f x = f y :=
+  iff_isConst
 
 theorem range_finite [CompactSpace X] {f : X → Y} (hf : IsLocallyConstant f) :
     (Set.range f).Finite := by
@@ -229,7 +233,7 @@ instance : FunLike (LocallyConstant X Y) X Y where
   coe := LocallyConstant.toFun
   coe_injective := by rintro ⟨_, _⟩ ⟨_, _⟩ _; congr
 
-/-- See Note [custom simps projections]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.apply (f : LocallyConstant X Y) : X → Y := f
 
 initialize_simps_projections LocallyConstant (toFun → apply)

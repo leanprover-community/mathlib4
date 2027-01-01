@@ -36,8 +36,6 @@ noncomputable section
 
 open Polynomial Finset
 
-open scoped Polynomial
-
 instance FiniteField.isSplittingField_sub (K F : Type*) [Field K] [Fintype K]
     [Field F] [Algebra F K] : IsSplittingField F K (X ^ Fintype.card K - X) where
   splits' := by
@@ -47,7 +45,7 @@ instance FiniteField.isSplittingField_sub (K F : Type*) [Field K] [Fintype K]
   adjoin_rootSet' := by
     classical
     trans Algebra.adjoin F ((roots (X ^ Fintype.card K - X : K[X])).toFinset : Set K)
-    · simp only [rootSet, aroots, Polynomial.map_pow, map_X, Polynomial.map_sub]
+    · simp [rootSet, aroots]
     · rw [FiniteField.roots_X_pow_card_sub_X, val_toFinset, coe_univ, Algebra.adjoin_univ]
 
 theorem galois_poly_separable {K : Type*} [CommRing K] (p q : ℕ) [CharP K p] (h : p ∣ q) :
@@ -167,7 +165,7 @@ theorem _root_.Polynomial.splits_X_pow_nat_card_sub_X :
     Splits (X ^ (Nat.card K) - X : K[X]) := by
   cases fintypeOrInfinite K
   · have := (IsSplittingField.splits (L := K) (X ^ (Fintype.card K) - X : K[X]))
-    simpa [Algebra.algebraMap_self, map_sub, map_pow, map_X] using this
+    simpa [Algebra.algebraMap_self, map_sub, map_pow, map_X, Nat.card_eq_fintype_card] using this
   · rw [← Polynomial.splits_neg_iff]
     simpa [Nat.card_eq_zero_of_infinite, pow_zero, neg_sub] using Splits.X_sub_C (1 : K)
 

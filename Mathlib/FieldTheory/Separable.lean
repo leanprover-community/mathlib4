@@ -30,7 +30,7 @@ properties about separable polynomials here.
 
 universe u v w
 
-open Polynomial Finset
+open Finset
 
 namespace Polynomial
 
@@ -144,8 +144,6 @@ theorem Separable.aeval_derivative_ne_zero [Nontrivial S] [Algebra R S] {p : R[X
     (h : p.Separable) {x : S} (hx : aeval x p = 0) :
     aeval x (derivative p) ≠ 0 :=
   h.eval₂_derivative_ne_zero (algebraMap R S) hx
-
-variable (p q : ℕ)
 
 theorem isUnit_of_self_mul_dvd_separable {p q : R[X]} (hp : p.Separable) (hq : q * q ∣ p) :
     IsUnit q := by
@@ -355,7 +353,7 @@ theorem separable_or {f : F[X]} (hf : Irreducible f) :
 theorem exists_separable_of_irreducible {f : F[X]} (hf : Irreducible f) (hp : p ≠ 0) :
     ∃ (n : ℕ) (g : F[X]), g.Separable ∧ expand F (p ^ n) g = f := by
   replace hp : p.Prime := (CharP.char_is_prime_or_zero F p).resolve_right hp
-  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | _ N ih
+  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | ind N ih
   rcases separable_or p hf with (h | ⟨h1, g, hg, hgf⟩)
   · refine ⟨0, f, h, ?_⟩
     rw [pow_zero, expand_one]
@@ -541,7 +539,7 @@ variable (F L K : Type*) [CommRing F] [Ring K] [Algebra F K]
 
 variable {K} in
 /--
-An element `x` of an algebra `K` over a commutative ring `F` is said to be *separable*, if its
+An element `x` of an algebra `K` over a commutative ring `F` is said to be _separable_, if its
 minimal polynomial over `K` is separable. Note that the minimal polynomial of any element not
 integral over `F` is defined to be `0`, which is not a separable polynomial.
 -/
@@ -765,11 +763,9 @@ end Field
 
 section AlgEquiv
 
-open RingHom RingEquiv
-
 variable {A₁ B₁ A₂ B₂ : Type*} [Field A₁] [Ring B₁] [Field A₂] [Ring B₂]
     [Algebra A₁ B₁] [Algebra A₂ B₂] (e₁ : A₁ ≃+* A₂) (e₂ : B₁ ≃+* B₂)
-    (he : RingHom.comp (algebraMap A₂ B₂) ↑e₁ = RingHom.comp ↑e₂ (algebraMap A₁ B₁))
+    (he : (algebraMap A₂ B₂).comp e₁.toRingHom = e₂.toRingHom.comp (algebraMap A₁ B₁))
 include he
 
 lemma IsSeparable.of_equiv_equiv {x : B₁} (h : IsSeparable A₁ x) : IsSeparable A₂ (e₂ x) :=
@@ -778,7 +774,7 @@ lemma IsSeparable.of_equiv_equiv {x : B₁} (h : IsSeparable A₁ x) : IsSeparab
     { (algebraMap A₁ B₁).comp e₁.symm.toRingHom with
         algebraMap := (algebraMap A₁ B₁).comp e₁.symm.toRingHom
         smul := fun a b ↦ ((algebraMap A₁ B₁).comp e₁.symm.toRingHom a) * b
-        commutes' := fun r x ↦ (Algebra.commutes) (e₁.symm.toRingHom r) x
+        commutes' := fun r x ↦ (Algebra.commutes) (e₁.symm r) x
         smul_def' := fun _ _ ↦ rfl }
   haveI : IsScalarTower A₁ A₂ B₁ := IsScalarTower.of_algebraMap_eq <| fun x ↦
       (algebraMap A₁ B₁).congr_arg <| id ((e₁.symm_apply_apply x).symm)

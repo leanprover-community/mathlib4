@@ -28,7 +28,7 @@ In this file we use the following type variables:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bilinear_form>
+* {url}`https://en.wikipedia.org/wiki/Bilinear_form`
 
 ## Tags
 
@@ -45,7 +45,6 @@ universe u v w
 variable {R : Type*} {M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable {R₁ : Type*} {M₁ : Type*} [CommRing R₁] [AddCommGroup M₁] [Module R₁ M₁]
 variable {V : Type*} {K : Type*} [Field K] [AddCommGroup V] [Module K V]
-variable {M' : Type*} [AddCommMonoid M'] [Module R M']
 variable {B : BilinForm R M} {B₁ : BilinForm R₁ M₁}
 
 namespace LinearMap
@@ -136,7 +135,7 @@ variable {R : Type*} [Field R] [NeZero (2 : R)] [Module R M] {B C : BilinForm R 
 it takes on the diagonal. -/
 lemma IsSymm.polarization (x y : M) (hB : B.IsSymm) :
     B x y = (B (x + y) (x + y) - B x x - B y y) / 2 := by
-  simp only [map_add, LinearMap.add_apply]
+  simp only [map_add, add_apply]
   rw [hB.eq y x]
   ring_nf
   rw [mul_assoc, inv_mul_cancel₀ two_ne_zero, mul_one]
@@ -166,8 +165,7 @@ lemma isSymm_iff_basis {ι : Type*} (b : Basis ι R M) :
     obtain ⟨fy, ty, iy, -, hy⟩ := Submodule.mem_span_iff_exists_finset_subset.1
       (by simp : y ∈ Submodule.span R (Set.range b))
     rw [← hx, ← hy]
-    simp only [map_sum, map_smul, coe_sum, Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul,
-      Finset.mul_sum]
+    simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun b₁ h₁ ↦ Finset.sum_congr rfl fun b₂ h₂ ↦ ?_)
     rw [mul_left_comm]
@@ -179,7 +177,7 @@ lemma isSymm_iff_basis {ι : Type*} (b : Basis ι R M) :
 
 section PositiveSemidefinite
 
-/-- A bilinear form `B` is **nonnegative** if for any `x` we have `0 ≤ B x x`. -/
+/-- A bilinear form `B` is *nonnegative* if for any `x` we have `0 ≤ B x x`. -/
 structure IsNonneg [LE R] (B : BilinForm R M) where
   nonneg : ∀ x, 0 ≤ B x x
 
@@ -202,7 +200,7 @@ protected lemma IsNonneg.smul [Preorder R] [PosMulMono R] {B : BilinForm R M} {c
     (hB : B.IsNonneg) (hc : 0 ≤ c) : (c • B).IsNonneg where
   nonneg x := mul_nonneg hc (hB.nonneg x)
 
-/-- A bilinear form `B` is **positive semidefinite** if it is symmetric and nonnegative. -/
+/-- A bilinear form `B` is *positive semidefinite* if it is symmetric and nonnegative. -/
 structure IsPosSemidef [LE R] (B : BilinForm R M) extends
   isSymm : B.IsSymm,
   isNonneg : B.IsNonneg
@@ -357,7 +355,7 @@ lemma apply_toDual_symm_apply {B : BilinForm K V} {hB : B.Nondegenerate}
     (f : Module.Dual K V) (v : V) :
     B ((B.toDual hB).symm f) v = f v := by
   change B.toDual hB ((B.toDual hB).symm f) v = f v
-  simp only [LinearEquiv.apply_symm_apply]
+  simp
 
 end FiniteDimensional
 
@@ -387,6 +385,7 @@ theorem apply_dualBasis_left (hB : B.Nondegenerate) (b : Basis ι K V) (i j) :
   have := b.finiteDimensional_of_finite
   rw [dualBasis, Basis.map_apply, Basis.coe_dualBasis, ← toDual_def hB,
     LinearEquiv.apply_symm_apply, Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem apply_dualBasis_right (hB : B.Nondegenerate) (sym : B.IsSymm)
     (b : Basis ι K V) (i j) : B (b i) (B.dualBasis hB b j) = if i = j then 1 else 0 := by

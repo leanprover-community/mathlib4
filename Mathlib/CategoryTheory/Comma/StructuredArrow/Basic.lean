@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import Mathlib.CategoryTheory.PUnit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of "structured arrows"
 
@@ -149,7 +146,7 @@ theorem id_right (X : StructuredArrow S T) : (𝟙 X : X ⟶ X).right = 𝟙 X.r
 theorem eqToHom_right {X Y : StructuredArrow S T} (h : X = Y) :
     (eqToHom h).right = eqToHom (by rw [h]) := by
   subst h
-  simp only [eqToHom_refl, id_right]
+  simp
 
 @[to_dual (attr := simp)]
 theorem left_eq_id {X Y : StructuredArrow S T} (f : X ⟶ Y) : f.left = 𝟙 X.left := rfl
@@ -564,13 +561,13 @@ end StructuredArrow
 
 namespace CostructuredArrow
 
-variable {T T' T'' : D} {Y Y' Y'' : C} {S S' : C ⥤ D}
+variable {T : D} {S : C ⥤ D}
 
 @[simp]
 theorem eqToHom_left {X Y : CostructuredArrow S T} (h : X = Y) :
     (eqToHom h).left = eqToHom (by rw [h]) := by
   subst h
-  simp only [eqToHom_refl, id_left]
+  simp
 
 /-- To construct an isomorphism of costructured arrows,
 we need an isomorphism of the objects underlying the source,
@@ -599,8 +596,6 @@ lemma _root_.CategoryTheory.ObjectProperty.CostructuredArrow.left_hom_comp_hom
     {x y : CostructuredArrow P.ι X} (f : x ⟶ y) :
     f.left.hom ≫ y.hom = x.hom := by
   simpa using f.w
-
-open CategoryTheory.Limits
 
 variable {A : Type u₃} [Category.{v₃} A] {B : Type u₄} [Category.{v₄} B]
 

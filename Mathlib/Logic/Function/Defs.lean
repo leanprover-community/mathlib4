@@ -9,9 +9,6 @@ public import Mathlib.Init
 
 import Mathlib.Tactic.Attr.Register
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # General operations on functions
 -/
@@ -120,7 +117,7 @@ end Prod
 
 section Diag
 
-variable {α β γ : Type*} (f : α → β) (g : α → γ) (a b : α)
+variable {α β γ : Type*} (f : α → β) (g : α → γ) (a : α)
 
 theorem diag_def : Function.diag = fun a : α ↦ (a, a) := rfl
 
@@ -171,8 +168,6 @@ theorem Bijective.comp {g : β → φ} {f : α → β} : Bijective g → Bijecti
 
 theorem bijective_id : Bijective (@id α) :=
   ⟨injective_id, surjective_id⟩
-
-variable {f : α → β}
 
 theorem Injective.beq_eq {α β : Type*} [BEq α] [LawfulBEq α] [BEq β] [LawfulBEq β] {f : α → β}
     (I : Injective f) {a b : α} : (f a == f b) = (a == b) := by

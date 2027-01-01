@@ -49,7 +49,7 @@ they can be inferred from the type it is faster to use this method than to use t
 This file used to define typeclasses for order-preserving (additive) monoid homomorphisms:
 `OrderAddMonoidHomClass`, `OrderMonoidHomClass`, and `OrderMonoidWithZeroHomClass`.
 
-In https://github.com/leanprover-community/mathlib4/pull/10544 we migrated from these typeclasses
+In {url}`https://github.com/leanprover-community/mathlib4/pull/10544` we migrated from these typeclasses
 to assumptions like `[FunLike F M N] [MonoidHomClass F M N] [OrderHomClass F M N]`,
 making some definitions and lemmas irrelevant.
 
@@ -666,13 +666,13 @@ theorem toOrderIso_eq_ofClass (f : α ≃*o β) : f.toOrderIso = .ofClass f :=
 def symm (f : α ≃*o β) : β ≃*o α :=
   ⟨f.toMulEquiv.symm, f.toOrderIso.symm.map_rel_iff⟩
 
-/-- See Note [custom simps projection]. -/
-@[to_additive /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_additive /-- See {library_note}`custom simps projection`. -/]
 def Simps.apply (h : α ≃*o β) : α → β :=
   h
 
-/-- See Note [custom simps projection] -/
-@[to_additive /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection` -/
+@[to_additive /-- See {library_note}`custom simps projection`. -/]
 def Simps.symm_apply (h : α ≃*o β) : β → α :=
   h.symm
 

@@ -241,8 +241,6 @@ Moreover, both rows are exact by right-exactness of the tensor product and exact
 completions over Noetherian rings. Hence we conclude by the 5-lemma.
 -/
 
-open CategoryTheory
-
 section
 
 variable {ι : Type} (f : (ι → R) →ₗ[R] M)

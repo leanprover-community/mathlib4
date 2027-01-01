@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Util.AtomM
 public import Mathlib.Tactic.Order.CollectFacts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Facts preprocessing for the `order` tactic
 
@@ -24,7 +21,7 @@ namespace Mathlib.Tactic.Order
 
 universe u
 
-open Lean Expr Meta
+open Lean Meta
 
 section Lemmas
 

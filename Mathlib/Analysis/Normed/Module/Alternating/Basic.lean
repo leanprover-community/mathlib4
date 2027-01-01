@@ -23,11 +23,11 @@ Most proofs just invoke the corresponding fact about continuous multilinear maps
 
 noncomputable section
 
-open scoped NNReal Nat
+open scoped NNReal
 open Finset
 
 /-!
-### Type variables
+## Type variables
 
 We use the following type variables in this file:
 
@@ -53,14 +53,14 @@ instance ContinuousAlternatingMap.instContinuousEval {𝕜 ι E F : Type*}
 section Seminorm
 
 universe u wE wF wG v
-variable {𝕜 : Type u} {n : ℕ} {E : Type wE} {F : Type wF} {G : Type wG} {ι : Type v}
+variable {𝕜 : Type u} {E : Type wE} {F : Type wF} {G : Type wG} {ι : Type v}
   [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
 /-!
-### Continuity properties of alternating maps
+## Continuity properties of alternating maps
 
 We relate continuity of alternating maps to the inequality `‖f m‖ ≤ C * ∏ i, ‖m i‖`, in
 both directions. Along the way, we prove useful bounds on the difference `‖f m₁ - f m₂‖`.
@@ -157,7 +157,7 @@ def mkContinuous (f : E [⋀^ι]→ₗ[𝕜] F) (C : ℝ) (H : ∀ m, ‖f m‖ 
 end AlternatingMap
 
 /-!
-### Continuous alternating maps
+## Continuous alternating maps
 
 We define the norm `‖f‖` of a continuous alternating map `f` in finitely many variables
 as the smallest nonnegative number such that `‖f m‖ ≤ ‖f‖ * ∏ i, ‖m i‖` for all `m`.
@@ -441,8 +441,6 @@ theorem LinearIsometry.norm_compContinuousAlternatingMap (g : F →ₗᵢ[𝕜] 
     ‖g.toContinuousLinearMap.compContinuousAlternatingMap f‖ = ‖f‖ :=
   g.norm_compContinuousMultilinearMap f.toContinuousMultilinearMap
 
-open ContinuousAlternatingMap
-
 section
 
 namespace ContinuousAlternatingMap
@@ -554,8 +552,6 @@ lemma fderivCompContinuousLinearMapCLM_apply (f : F [⋀^ι]→L[𝕜] G) (g : E
 end ContinuousAlternatingMap
 
 end
-
-open ContinuousAlternatingMap
 
 namespace AlternatingMap
 

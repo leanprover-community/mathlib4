@@ -30,7 +30,7 @@ This file expands on the development in the core library.
 
 assert_not_exists Monoid Finset Preorder
 
-open Fin Nat Function
+open Nat Function
 
 attribute [simp] Fin.succ_ne_zero Fin.castSucc_lt_last
 
@@ -73,8 +73,7 @@ lemma size_positive : Fin n → 0 < n := Fin.pos
 lemma size_positive' [Nonempty (Fin n)] : 0 < n :=
   ‹Nonempty (Fin n)›.elim Fin.pos
 
-protected theorem prop (a : Fin n) : a.val < n :=
-  a.isLt
+@[deprecated (since := "2026-12-25")] protected alias prop := isLt
 
 lemma lt_last_iff_ne_last {a : Fin (n + 1)} : a < last n ↔ a ≠ last n := by
   simp [Fin.lt_iff_le_and_ne, le_last]
@@ -179,11 +178,13 @@ theorem min_val {a : Fin n} : min (a : ℕ) n = a := by simp
 
 theorem max_val {a : Fin n} : max (a : ℕ) n = n := by simp
 
+-- TODO: the example in the following docstring is stale: it uses Lean 3 syntax, and once
+-- updated, the definition is accepted even without this instance.
 /-- Use the ordering on `Fin n` for checking recursive definitions.
 
 For example, the following definition is not accepted by the termination checker,
 unless we declare the `WellFoundedRelation` instance:
-```lean
+```code lean
 def factorial {n : ℕ} : Fin n → ℕ
   | ⟨0, _⟩ := 1
   | ⟨i + 1, hi⟩ := (i + 1) * factorial ⟨i, i.lt_succ_self.trans hi⟩
@@ -351,7 +352,7 @@ lemma one_le_of_ne_zero {n : ℕ} {k : Fin n} :
   intro hk
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   cases n with
-  | zero => simp only [Fin.isValue, Fin.zero_le]
+  | zero => simp
   | succ n => rwa [Fin.le_iff_val_le_val, Fin.val_one, Nat.one_le_iff_ne_zero, val_ne_zero_iff]
 
 lemma val_sub_one_of_ne_zero {i : Fin n} :
@@ -366,7 +367,7 @@ lemma val_sub_one_of_ne_zero {i : Fin n} :
 section OfNatCoe
 
 -- We allow the coercion from `Nat` to `Fin` in this section.
-open Fin.NatCast
+open scoped Fin.NatCast
 
 @[simp]
 theorem ofNat_eq_cast (n : ℕ) [NeZero n] (a : ℕ) : Fin.ofNat n a = (a : Fin n) :=
@@ -461,13 +462,15 @@ section Rec
 ### recursion and induction principles
 -/
 
+-- false positive on `ih`, which is used by the `casesExpand` tactic code action
+set_option linter.unusedVariables false in
 @[elab_as_elim]
 lemma strong_induction_on {n : ℕ} {motive : Fin n → Prop}
-    (h : ∀ (j : Fin n) (_ : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
+    (ind : ∀ (j : Fin n) (ih : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
     motive i := by
   obtain ⟨i, hi⟩ := i
   induction i using Nat.strong_induction_on with
-  | ind j hj => exact h _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
+  | ind j hj => exact ind _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
 
 end Rec
 

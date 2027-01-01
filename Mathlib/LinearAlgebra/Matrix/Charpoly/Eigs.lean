@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Eigenvalues are characteristic polynomial roots.
 
@@ -62,9 +59,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 variable {R K : Type*} [CommRing R] [Field K]
 variable {A : Matrix n n K} {B : Matrix n n R}
 
-open Matrix Polynomial
-
-open scoped Matrix
+open Polynomial
 
 namespace Matrix
 
@@ -97,7 +92,7 @@ theorem det_eq_prod_roots_charpoly_of_splits [IsDomain R] (hAps : B.charpoly.Spl
 
 theorem trace_eq_sum_roots_charpoly_of_splits [IsDomain R] (hAps : B.charpoly.Splits) :
     B.trace = (Matrix.charpoly B).roots.sum := by
-  rcases isEmpty_or_nonempty n with h | _
+  rcases isEmpty_or_nonempty n with h | -
   · simp
   · rw [trace_eq_neg_charpoly_nextCoeff, neg_eq_iff_eq_neg,
       ← hAps.nextCoeff_eq_neg_sum_roots_of_monic B.charpoly_monic]

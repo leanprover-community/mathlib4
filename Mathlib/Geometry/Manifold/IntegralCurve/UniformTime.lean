@@ -18,7 +18,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
 ## References
 
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012]
+* {cite "lee2012"}[J. M. Lee, _Introduction to Smooth Manifolds_]
 
 ## Tags
 
@@ -27,9 +27,7 @@ integral curve, vector field, global existence
 
 public section
 
-open scoped Topology
-
-open Function Set
+open Set
 
 open scoped Manifold
 
@@ -37,7 +35,7 @@ variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
-  [T2Space M] {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {s : Set ℝ} {t₀ : ℝ}
+  [T2Space M] {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {t₀ : ℝ}
 
 /-- This is the uniqueness theorem of integral curves applied to a real-indexed family of integral
 curves with the same starting point. -/
@@ -166,7 +164,7 @@ lemma isMIntegralCurveOn_piecewise [BoundarylessManifold I M]
 least on an open interval `Ioo (-ε) ε`, then every point on `M` has a global integral curve
 passing through it.
 
-See Lemma 9.15, [J.M. Lee (2012)][lee2012]. -/
+See Lemma 9.15, {cite "lee2012"}[J.M. Lee (2012)]. -/
 lemma exists_isMIntegralCurve_of_isMIntegralCurveOn [BoundarylessManifold I M]
     {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))

@@ -38,7 +38,7 @@ equalities.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory Functor Category IsHomLift
+open CategoryTheory Category IsHomLift
 
 namespace CategoryTheory.Functor
 

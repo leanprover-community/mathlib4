@@ -198,7 +198,8 @@ corresponding proof term.
 
 namespace Mathlib.Meta.NormNum
 
-open Lean Elab Tactic Qq
+open Lean
+open scoped Qq
 
 -- TODO: redefined here for reduction; should this be special-handled in quote4?
 private def mkRawIntLit' (n : ℤ) : Q(ℤ) :=
@@ -356,7 +357,8 @@ namespace Tactic
 
 namespace NormNum
 
-open Lean Elab Tactic Qq Mathlib.Meta.NormNum
+open Lean Mathlib.Meta.NormNum
+open scoped Qq
 
 /-- This is the `norm_num` plug-in that evaluates Jacobi symbols. -/
 @[norm_num jacobiSym _ _]

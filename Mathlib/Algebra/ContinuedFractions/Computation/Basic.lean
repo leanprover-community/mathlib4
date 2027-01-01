@@ -53,7 +53,7 @@ with a head term (`seq1`) is then transformed to a generalized continued fractio
 
 ## References
 
-* https://en.wikipedia.org/wiki/Continued_fraction
+* {url}`https://en.wikipedia.org/wiki/Continued_fraction`
 
 ## Tags
 

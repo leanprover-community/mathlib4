@@ -55,13 +55,15 @@ namespace Equiv
 
 variable {α : Sort u} {β : Sort v} (f : α ≃ β)
 
+-- TODO: the second example in the following docstring, marked as an error, now succeeds, so the
+-- stated problem with the coercion may be gone. This should be looked at.
 /-- Convert an `α ≃ β` to `α ↪ β`.
 
 This is also available as a coercion `Equiv.coeEmbedding`.
 The explicit `Equiv.toEmbedding` version is preferred though, since the coercion can have issues
 inferring the type of the resulting embedding. For example:
 
-```lean
+```code lean
 -- Works:
 example (s : Finset (Fin 3)) (f : Equiv.Perm (Fin 3)) : s.map f.toEmbedding = s.map f := by simp
 -- Error, `f` has type `Fin 3 ≃ Fin 3` but is expected to have type `Fin 3 ↪ ?m_1 : Type ?`
@@ -292,8 +294,6 @@ def pprodMap {α β γ δ : Sort*} (e₁ : α ↪ β) (e₂ : γ ↪ δ) : PProd
 
 section Sum
 
-open Sum
-
 /-- If `e₁` and `e₂` are embeddings, then so is `Sum.map e₁ e₂`. -/
 def sumMap {α β γ δ : Type*} (e₁ : α ↪ β) (e₂ : γ ↪ δ) : α ⊕ γ ↪ β ⊕ δ :=
   ⟨Sum.map e₁ e₂, e₁.injective.sumMap e₂.injective⟩
@@ -383,8 +383,6 @@ protected def subtypeMap {α β} {p : α → Prop} {q : β → Prop} (f : α ↪
     (h : ∀ ⦃x⦄, p x → q (f x)) :
     { x : α // p x } ↪ { y : β // q y } :=
   ⟨Subtype.map f h, Subtype.map_injective h f.inj'⟩
-
-open Set
 
 theorem swap_apply {α β : Type*} [DecidableEq α] [DecidableEq β] (f : α ↪ β) (x y z : α) :
     Equiv.swap (f x) (f y) (f z) = f (Equiv.swap x y z) :=

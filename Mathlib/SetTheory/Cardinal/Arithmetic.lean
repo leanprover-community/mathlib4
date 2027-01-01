@@ -29,7 +29,7 @@ public section
 
 assert_not_exists Module Finsupp Ordinal.log
 
-open Function Set Cardinal Equiv Order Ordinal
+open Function Set Equiv Ordinal
 
 universe u v w
 
@@ -831,7 +831,7 @@ theorem mk_bounded_subset_le {α : Type u} (s : Set α) (c : Cardinal.{u}) :
     apply Subtype.ext
     dsimp only at h ⊢
     refine (preimage_eq_preimage' ?_ ?_).1 h <;> rw [Subtype.range_coe] <;> assumption
-  rintro ⟨t, _, h2t⟩; exact (mk_preimage_of_injective _ _ Subtype.val_injective).trans h2t
+  rintro ⟨t, -, h2t⟩; exact (mk_preimage_of_injective _ _ Subtype.val_injective).trans h2t
 
 end computing
 
@@ -933,4 +933,23 @@ theorem extend_function_of_lt {α β : Type*} {s : Set α} (f : s ↪ β) (hs : 
     rwa [← lift_lt, mk_range_eq_of_injective f.injective, ← h, lift_lt]
 
 end extend
+
+/-! ### Splitting a family of large sets -/
+
+/-- If `S` is a family of at most `κ` sets, each of cardinality at least `κ`, then there is a set
+such that both it and its complement meet every member of `S`. -/
+lemma exists_forall_mem_inter_nonempty_sdiff_nonempty {α : Type u} {S : Set (Set α)}
+    {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hSκ : #S ≤ κ) (hκS : ∀ s ∈ S, κ ≤ #s) :
+    ∃ t : Set α, ∀ s ∈ S, (s ∩ t).Nonempty ∧ (s \ t).Nonempty := by
+  have hS : #(S × Bool) ≤ κ := by
+    rw [mk_prod, lift_uzero, mk_bool, lift_ofNat]
+    exact mul_le_of_le hκ hSκ (natCast_lt_aleph0.le.trans hκ)
+  obtain ⟨x, hx, hxS⟩ := exists_injective_forall_mem (s := fun i : S × Bool ↦ (i.1 : Set α))
+    fun i ↦ by simpa only [lift_id] using hS.trans (hκS _ i.1.property)
+  refine ⟨range fun s ↦ x (s, true), fun s hs ↦
+    ⟨⟨x (⟨s, hs⟩, true), hxS (⟨s, hs⟩, true), ⟨s, hs⟩, rfl⟩,
+      x (⟨s, hs⟩, false), hxS (⟨s, hs⟩, false), ?_⟩⟩
+  rintro ⟨i, hi⟩
+  simpa using hx hi
+
 end Cardinal

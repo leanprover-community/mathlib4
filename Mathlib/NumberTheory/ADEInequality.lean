@@ -23,7 +23,7 @@ in the classification of Dynkin diagrams, root systems, and semisimple Lie algeb
 
 -/
 
-/-- The **ADE Inequality**. -/
+/-- The *ADE Inequality*. -/
 public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
     (p q r : ℕ) (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
     (1 : ℚ) < 1 / p + 1 / q + 1 / r ↔
@@ -42,7 +42,7 @@ public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
   · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
     all_goals grind [inv_pos, Nat.cast_pos]
 
-/-! ### Deprecated material -/
+/-! ## Deprecated material -/
 
 @[expose] public section
 
@@ -61,7 +61,7 @@ def A' (q r : ℕ+) : Multiset ℕ+ :=
 that is a solution to the inequality
 `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1`.
 
-These solutions are related to the Dynkin diagrams $A_r$. -/
+These solutions are related to the Dynkin diagrams $`A_r`. -/
 @[deprecated "No replacement" (since := "2026-12-04")]
 def A (r : ℕ+) : Multiset ℕ+ :=
   A' 1 r
@@ -70,7 +70,7 @@ def A (r : ℕ+) : Multiset ℕ+ :=
 that is a solution to the inequality
 `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1`.
 
-These solutions are related to the Dynkin diagrams $D_{r+2}$. -/
+These solutions are related to the Dynkin diagrams $`D_{r+2}`. -/
 @[deprecated "No replacement" (since := "2026-12-04")]
 def D' (r : ℕ+) : Multiset ℕ+ :=
   {2, 2, r}
@@ -79,7 +79,7 @@ def D' (r : ℕ+) : Multiset ℕ+ :=
 For `r ∈ {3,4,5}` is a solution to the inequality
 `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1`.
 
-These solutions are related to the Dynkin diagrams $E_{r+3}$. -/
+These solutions are related to the Dynkin diagrams $`E_{r+3}`. -/
 @[deprecated "No replacement" (since := "2026-12-04")]
 def E' (r : ℕ+) : Multiset ℕ+ :=
   {2, 3, r}
@@ -88,7 +88,7 @@ def E' (r : ℕ+) : Multiset ℕ+ :=
 that is a solution to the inequality
 `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1`.
 
-This solution is related to the Dynkin diagrams $E_6$. -/
+This solution is related to the Dynkin diagrams $`E_6`. -/
 @[deprecated "No replacement" (since := "2026-12-04")]
 def E6 : Multiset ℕ+ :=
   E' 3
@@ -97,7 +97,7 @@ def E6 : Multiset ℕ+ :=
 that is a solution to the inequality
 `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1`.
 
-This solution is related to the Dynkin diagrams $E_7$. -/
+This solution is related to the Dynkin diagrams $`E_7`. -/
 @[deprecated "No replacement" (since := "2026-12-04")]
 def E7 : Multiset ℕ+ :=
   E' 4
@@ -106,7 +106,7 @@ def E7 : Multiset ℕ+ :=
 that is a solution to the inequality
 `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1`.
 
-This solution is related to the Dynkin diagrams $E_8$. -/
+This solution is related to the Dynkin diagrams $`E_8`. -/
 @[deprecated "No replacement" (since := "2026-12-04")]
 def E8 : Multiset ℕ+ :=
   E' 5
@@ -167,7 +167,7 @@ theorem Admissible.one_lt_sumInv {pqr : Multiset ℕ+} : Admissible pqr → 1 < 
   rw [Admissible]
   rintro (⟨p', q', H⟩ | ⟨n, H⟩ | H | H | H)
   · rw [← H, A', sumInv_pqr, add_assoc]
-    simp only [lt_add_iff_pos_right, PNat.one_coe, inv_one, Nat.cast_one]
+    simp only [lt_add_iff_pos_right, PNat.val_one, inv_one, Nat.cast_one]
     apply add_pos <;> simp only [PNat.pos, Nat.cast_pos, inv_pos]
   · rw [← H, D', sumInv_pqr]
     norm_num

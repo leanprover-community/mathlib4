@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.IndYoneda
 public import Mathlib.CategoryTheory.Limits.Indization.IndObject
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # There are only `v`-many natural transformations between Ind-objects
@@ -37,8 +34,7 @@ section
 
 variable {I : Type u₁} [Category.{v₁} I] [HasColimitsOfShape I (Type v)]
   [HasLimitsOfShape Iᵒᵖ (Type v)]
-variable {J : Type u₂} [Category.{v₂} J]
-  [HasLimitsOfShape Iᵒᵖ (Type (max u v))]
+variable [HasLimitsOfShape Iᵒᵖ (Type (max u v))]
 variable (F : I ⥤ C) (G : Cᵒᵖ ⥤ Type v)
 
 /-- Variant of `colimitYonedaHomIsoLimitOp`: natural transformations with domain
@@ -70,7 +66,7 @@ theorem colimitYonedaHomEquiv_π_apply (η : colimit (F ⋙ yoneda) ⟶ G) (i : 
   refine Eq.trans (dsimp% this _) ?_
   rw [HasLimit.isoOfNatIso_hom_π_apply]
   dsimp
-  erw [colimitYonedaHomIsoLimitOp_π_apply]
+  rw [colimitYonedaHomIsoLimitOp_π_apply]
 
 instance : Small.{v} (colimit (F ⋙ yoneda) ⟶ G) where
   equiv_small := ⟨_, ⟨colimitYonedaHomEquiv F G⟩⟩

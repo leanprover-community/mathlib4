@@ -5,10 +5,7 @@ Authors: Sven Manthe
 -/
 module
 
-public import Mathlib.Order.CompleteLattice.SetLike
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Order.CompleteSublattice.SetLike
 
 /-!
 # Trees in the sense of descriptive set theory

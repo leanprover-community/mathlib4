@@ -17,9 +17,7 @@ public import Mathlib.Algebra.GroupWithZero.Action.Units
 
 assert_not_exists RelIso Equiv.Perm.equivUnitsEnd Prod.fst_mul Ring
 
-open Function
-
-variable {M N A α β : Type*}
+variable {M N A α : Type*}
 
 /--
 Push forward the action of `R` on `M` along a compatible surjective map `f : R →* S`.
@@ -36,7 +34,7 @@ section AddMonoid
 variable (A) [AddMonoid A] [Monoid M] [DistribMulAction M A]
 
 /-- Compose a `DistribMulAction` with a `MonoidHom`, with action `f r' • m`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev DistribMulAction.compHom [Monoid N] (f : N →* M) : DistribMulAction N A :=
   { DistribSMul.compFun A f, MulAction.compHom A f with }
 
@@ -47,7 +45,7 @@ section Monoid
 variable (A) [Monoid A] [Monoid M] [MulDistribMulAction M A]
 
 /-- Compose a `MulDistribMulAction` with a `MonoidHom`, with action `f r' • m`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev MulDistribMulAction.compHom [Monoid N] (f : N →* M) : MulDistribMulAction N A :=
   { MulAction.compHom A f with
     smul_one := fun x => smul_one (f x),

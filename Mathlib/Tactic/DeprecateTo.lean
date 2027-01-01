@@ -14,13 +14,13 @@ import Mathlib.Init
 # `#deprecate to` -- a deprecation tool
 
 Writing
-```lean
+```code lean
 #deprecate to new_name new_name₂ ... new_nameₙ
 theorem old_name : True := .intro
 ```
 where `new_name new_name₂ ... new_nameₙ` is a sequence of identifiers produces the
 `Try this` suggestion:
-```lean
+```code lean
 theorem new_name : True := .intro
 
 @[deprecated (since := "YYYY-MM-DD")] alias old_name := new_name
@@ -44,7 +44,7 @@ public meta section
 
 namespace Mathlib.Tactic.DeprecateTo
 
-open Lean Elab Term Command
+open Lean Elab Command
 
 /-- Produce the syntax for the command `@[deprecated (since := "YYYY-MM-DD")] alias n := id`. -/
 def mkDeprecationStx (id : TSyntax `ident) (n : Name) (date : Option String := none) :
@@ -86,13 +86,13 @@ def renameTheorem (newName : String) (stx : TSyntax `command) : CoreM (Name × S
 open Meta.Tactic.TryThis in
 /--
 Writing
-```lean
+```code lean
 #deprecate to new_name new_name₂ ... new_nameₙ
 theorem old_name : True := .intro
 ```
 where `new_name new_name₂ ... new_nameₙ` is a sequence of identifiers produces the
 `Try this` suggestion:
-```lean
+```code lean
 theorem new_name : True := .intro
 
 @[deprecated (since := "YYYY-MM-DD")] alias old_name := new_name

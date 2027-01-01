@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Data.Set.SMulAntidiagonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Antidiagonal for scalar multiplication as a `Finset`.
 
@@ -49,7 +46,7 @@ theorem IsWF.min_smul [LinearOrder G] [LinearOrder P] [SMul G P] [IsOrderedSMul 
     (hs.smul ht).min (hsn.smul htn) = hs.min hsn • ht.min htn := by
   refine le_antisymm (IsWF.min_le _ _ (mem_smul.2 ⟨_, hs.min_mem _, _, ht.min_mem _, rfl⟩)) ?_
   rw [IsWF.le_min_iff]
-  rintro _ ⟨x, hx, y, hy, rfl⟩
+  rintro - ⟨x, hx, y, hy, rfl⟩
   exact IsOrderedSMul.smul_le_smul (hs.min_le _ hx) (ht.min_le _ hy)
 
 end Set
@@ -98,7 +95,7 @@ theorem support_smulAntidiagonal_subset_smul {s : Set G}
   grind [mem_smul, mem_smulAntidiagonal]
 
 variable [PartialOrder G] [PartialOrder P] [IsOrderedCancelSMul G P] {s : Set G}
-    {t : Set P} (hs : s.IsPWO) (ht : t.IsPWO) (a : P)
+    {t : Set P} (hs : s.IsPWO) (ht : t.IsPWO)
 
 @[to_additive]
 theorem isPWO_support_smulAntidiagonal :

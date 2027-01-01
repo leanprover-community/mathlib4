@@ -63,10 +63,10 @@ the file `Mathlib/CategoryTheory/SmallObject/TransfiniteCompositionLifting.lean`
 
 ## References
 
-- [Henri Cartan and Samuel Eilenberg, *Homological algebra*][cartan-eilenberg-1956]
-- [Alexander Grothendieck, *Sur quelques points d'algèbre homologique*][grothendieck-1957]
-- [Daniel G. Quillen, *Homotopical algebra*][Quillen1967]
-- https://ncatlab.org/nlab/show/small+object+argument
+* {cite "cartan-eilenberg-1956"}[H. Cartan, S. Eilenberg, _Homological Algebra_]
+* {cite "grothendieck-1957"}[A. Grothendieck, _Sur quelques points d'algèbre homologique_]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section
@@ -75,7 +75,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Limits SmallObject
+open SmallObject
 
 namespace MorphismProperty
 

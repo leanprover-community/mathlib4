@@ -4,6 +4,9 @@ meta import Batteries.Data.List.Basic
 import all Mathlib.Tactic.Linter.TextBased
 import all Mathlib.Tactic.Linter.TextBased.UnicodeLinter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for mathlib's text-based linters
 -/
@@ -49,7 +52,7 @@ def isPrivateUseAreaChar (c : Char) : Bool :=
 /-!
 Ensure parsing back error messages in `parse?_errorContext` works.
 
-**These tests guard against changes in the error message.**
+*These tests guard against changes in the error message.*
 Changes to the error message may mean the indices in `parse?_errorContext` need to be adjusted
 -/
 
@@ -181,6 +184,7 @@ meta def ErrorContext.isValid_parse?_error_context (ec : ErrorContext) : Bool :=
   error := .unicodeVariant "\u271d\uFE0F" none,
   lineNumber := 22, path:="Mathlib/Tactic/Measurability/Init.lean"}
 
+set_option trustEvalAsAxioms true in
 /-- An error in this proof could mean that `replaceDisallowed` contains a character
 which is not disallowed by `isAllowedCharacter`. -/
 private theorem disallowed_of_replaceable (c : Char) (creplaced : replaceDisallowed c ≠ none) :

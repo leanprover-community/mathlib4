@@ -23,10 +23,10 @@ This is better suited, for instance, to split files.
 
 meta section
 
-open Lean Elab Command Linter
+open Lean Linter
 
 /-!
-### The "minImports" linter
+## The "minImports" linter
 
 The "minImports" linter tracks information about minimal imports over several commands.
 -/
