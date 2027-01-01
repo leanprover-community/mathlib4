@@ -42,7 +42,7 @@ open Set Function Equiv
 
 universe uι
 
-variable {α β γ δ δ' : Type*} {ι : Sort uι} {s t u : Set α}
+variable {α β γ δ δ' : Type*} {s : Set α}
 
 /-- A map `f : α → β` is called a _measurable embedding_ if it is injective, measurable, and sends
 measurable sets to measurable sets. The latter assumption can be replaced with “`f` has measurable
@@ -679,7 +679,7 @@ end MeasurableEquiv
 
 namespace MeasurableEmbedding
 
-variable [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {f : α → β} {g : β → α}
+variable [MeasurableSpace α] [MeasurableSpace β] {f : α → β} {g : β → α}
 
 @[simp] theorem comap_eq (hf : MeasurableEmbedding f) : MeasurableSpace.comap f ‹_› = ‹_› :=
   hf.measurable.comap_le.antisymm fun _s h ↦

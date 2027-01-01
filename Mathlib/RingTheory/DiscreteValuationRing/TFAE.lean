@@ -31,8 +31,6 @@ public section
 
 variable (R : Type*) [CommRing R]
 
-open scoped Multiplicative
-
 open IsLocalRing Module
 
 theorem exists_maximalIdeal_pow_eq_of_principal [IsNoetherianRing R] [IsLocalRing R] [IsDomain R]

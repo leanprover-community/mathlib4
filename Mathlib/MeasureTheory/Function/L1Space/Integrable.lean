@@ -38,7 +38,8 @@ integrable
 
 noncomputable section
 
-open ENNReal Filter MeasureTheory NNReal Set TopologicalSpace
+open ENNReal Filter MeasureTheory Set TopologicalSpace
+open scoped NNReal
 
 open scoped Topology
 
@@ -1057,7 +1058,7 @@ end NormedSpaceOverCompleteField
 
 section NormedRing
 
-variable {𝕜 : Type*} [NormedRing 𝕜] {f : α → 𝕜}
+variable {𝕜 : Type*} [NormedRing 𝕜]
 
 @[fun_prop]
 theorem Integrable.const_mul {f : α → 𝕜} (h : Integrable f μ) (c : 𝕜) :
@@ -1115,7 +1116,7 @@ end NormedRing
 
 section NormedDivisionRing
 
-variable {𝕜 : Type*} [NormedDivisionRing 𝕜] {f : α → 𝕜}
+variable {𝕜 : Type*} [NormedDivisionRing 𝕜]
 
 @[fun_prop]
 theorem Integrable.div_const {f : α → 𝕜} (h : Integrable f μ) (c : 𝕜) :
@@ -1206,8 +1207,6 @@ end restrict
 end MeasureTheory
 
 section ContinuousLinearMap
-
-open MeasureTheory
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedAddCommGroup H]
   {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']

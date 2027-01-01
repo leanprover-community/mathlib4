@@ -37,9 +37,9 @@ We prove the integrability of other functions for `t` in the interior of that in
 
 @[expose] public section
 
-open MeasureTheory Filter Real
+open MeasureTheory Real
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology
+open scoped NNReal
 
 namespace ProbabilityTheory
 

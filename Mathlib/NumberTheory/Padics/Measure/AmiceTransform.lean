@@ -43,8 +43,6 @@ public noncomputable section
 
 open scoped AbstractMeasure PowerSeries
 
-open Submodule
-
 variable {p : ℕ} [Fact p.Prime]
 
 section Preliminaries

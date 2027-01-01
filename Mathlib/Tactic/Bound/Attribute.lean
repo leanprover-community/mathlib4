@@ -20,7 +20,7 @@ on the number and types of the lemma's hypotheses.
 public meta section
 
 open Lean (MetaM)
-open Qq
+open scoped Qq
 
 namespace Mathlib.Tactic.Bound
 

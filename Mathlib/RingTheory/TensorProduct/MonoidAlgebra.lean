@@ -17,7 +17,8 @@ In this file we show that monoid algebras are stable under pushout.
 
 @[expose] public noncomputable section
 
-open Algebra TensorProduct
+open Algebra
+open scoped TensorProduct
 
 namespace MonoidAlgebra
 variable {R M N S A B : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring A] [CommSemiring B]

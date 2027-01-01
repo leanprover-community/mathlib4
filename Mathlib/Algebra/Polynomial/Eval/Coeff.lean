@@ -21,22 +21,20 @@ noncomputable section
 
 open Finset AddMonoidAlgebra
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {T : Type w} {ι : Type y} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v} {T : Type w}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p : R[X]}
 
 section
 
 variable [Semiring S]
-variable (f : R →+* S) (x : S)
+variable (f : R →+* S)
 
 @[simp]
 theorem eval₂_at_zero : p.eval₂ f 0 = f (coeff p 0) := by
@@ -182,7 +180,7 @@ section Eval
 
 section
 
-variable [Semiring R] {p : R[X]} {x : R} [Semiring S] (f : R →+* S)
+variable [Semiring R] {p : R[X]} [Semiring S] (f : R →+* S)
 
 theorem eval₂_hom (x : R) : p.eval₂ f (f x) = f (p.eval x) :=
   RingHom.comp_id f ▸ (hom_eval₂ p (RingHom.id R) f x).symm
@@ -190,8 +188,6 @@ theorem eval₂_hom (x : R) : p.eval₂ f (f x) = f (p.eval x) :=
 end
 
 section
-
-variable [CommSemiring R] {p : R[X]} [CommSemiring S]
 
 theorem evalRingHom_zero : evalRingHom 0 = constantCoeff :=
   DFunLike.ext _ _ fun p => p.coeff_zero_eq_eval_zero.symm
@@ -213,7 +209,7 @@ theorem support_map_of_injective [Semiring R] [Semiring S] (p : R[X]) {f : R →
   simp_rw [Finset.ext_iff, mem_support_iff, coeff_map, ← map_zero f, hf.ne_iff,
     forall_const]
 
-variable [CommSemiring R] [CommSemiring S] (f : R →+* S)
+variable [CommSemiring R] [CommSemiring S]
 
 theorem IsRoot.map (f : R →+* S) {x : R} {p : R[X]} (h : IsRoot p x) : IsRoot (p.map f) (f x) := by
   rw [IsRoot, eval_map, eval₂_hom, h.eq_zero, f.map_zero]

@@ -233,8 +233,6 @@ namespace MonoidHom
 
 variable {N : Type*} [Group N]
 
-open Subgroup
-
 @[to_additive]
 instance decidableMemRange (f : G →* N) [Fintype G] [DecidableEq N] : DecidablePred (· ∈ f.range) :=
   fun _ => Fintype.decidableExistsFintype

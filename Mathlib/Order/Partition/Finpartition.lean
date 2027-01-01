@@ -392,7 +392,7 @@ end Lattice
 
 section DistribLattice
 
-variable [DistribLattice α] [OrderBot α] [DecidableEq α] {a b c : α}
+variable [DistribLattice α] [OrderBot α] [DecidableEq α] {a b : α}
 
 instance : Min (Finpartition a) :=
   ⟨fun P Q ↦

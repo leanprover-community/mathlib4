@@ -20,7 +20,8 @@ This file introduces horns `Λ[n, i]`.
 
 universe u
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
+open scoped Simplicial
 
 namespace SSet
 
@@ -175,7 +176,7 @@ lemma op_horn {n : ℕ} (i : Fin (n + 1)) :
 
 namespace horn
 
-open SimplexCategory Finset Opposite
+open Finset
 
 section
 

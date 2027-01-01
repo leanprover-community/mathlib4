@@ -27,10 +27,6 @@ public section
 
 namespace RingHom
 
-open scoped TensorProduct
-
-open TensorProduct Algebra.TensorProduct
-
 theorem finite_stableUnderComposition : StableUnderComposition @Finite := by
   introv R hf hg
   exact hg.comp hf
@@ -50,13 +46,7 @@ theorem finite_isStableUnderBaseChange : IsStableUnderBaseChange @Finite := by
 
 end RingHom
 
-open scoped Pointwise
-
 universe u
-
-variable {R S : Type*} [CommRing R] [CommRing S] (M : Submonoid R) (f : R →+* S)
-variable (R' S' : Type*) [CommRing R'] [CommRing S']
-variable [Algebra R R'] [Algebra S S']
 
 /-- If `S` is a finite `R`-algebra, then `S' = M⁻¹S` is a finite `R' = M⁻¹R`-algebra. -/
 theorem RingHom.finite_localizationPreserves : RingHom.LocalizationPreserves @RingHom.Finite := by
@@ -123,3 +113,11 @@ theorem RingHom.finite_ofLocalizationSpan : RingHom.OfLocalizationSpan @RingHom.
   simp_rw [Submonoid.map_powers] at hn₂
   use n₂ + n₁
   exact le_iSup (fun x : s => Submodule.span R (sf x : Set S)) r hn₂
+
+open TensorProduct in
+lemma Module.Finite.of_exists_of_isPrime {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
+      Module.Finite (Localization.Away r) (Localization.Away r ⊗[R] S)) :
+    Module.Finite R S := by
+  simp_rw [← RingHom.finite_algebraMap] at H ⊢
+  exact RingHom.finite_ofLocalizationSpan.of_tensorProduct_of_isPrime RingHom.finite_respectsIso H

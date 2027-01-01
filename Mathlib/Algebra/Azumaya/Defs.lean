@@ -22,7 +22,7 @@ TODO : Add the three more definitions and prove they are equivalent:
 
 ## References
 
-* {cite "bensonfarb1993"}[Benson Farb, R. Keith Dennis, _Noncommutative Algebra_]
+* {cite "bensonfarb1993"}[B. Farb, R. K. Dennis, _Noncommutative Algebra_]
 
 ## Tags
 
@@ -33,7 +33,7 @@ Azumaya algebra, central simple algebra, noncommutative algebra
 
 variable (R A : Type*) [CommSemiring R] [Semiring A] [Algebra R A]
 
-open TensorProduct MulOpposite
+open scoped TensorProduct
 
 /-- `A` as a `A ⊗[R] Aᵐᵒᵖ`-module (or equivalently, an `A`-`A` bimodule). -/
 abbrev instModuleTensorProductMop : Module (A ⊗[R] Aᵐᵒᵖ) A := TensorProduct.Algebra.module

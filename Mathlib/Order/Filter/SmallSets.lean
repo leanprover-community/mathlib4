@@ -25,8 +25,6 @@ assert_not_exists Set.Finite
 
 @[expose] public section
 
-open Filter
-
 open Set
 
 variable {α β : Type*} {ι : Sort*}

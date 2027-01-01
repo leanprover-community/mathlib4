@@ -30,7 +30,8 @@ def FixedDetMatrix (m : R) := { A : Matrix n n R // A.det = m }
 namespace FixedDetMatrices
 
 open Matrix hiding mul_smul
-open ModularGroup SpecialLinearGroup MatrixGroups
+open ModularGroup
+open scoped MatrixGroups
 
 variable {n R} in
 /-- Make a `A : FixedDetMatrix n R m` from `A : Matrix n n R ` such that `det A = m`.
@@ -271,7 +272,7 @@ end IntegralFixedDetMatrices
 
 end FixedDetMatrices
 
-open MatrixGroups FixedDetMatrices
+open FixedDetMatrices
 
 section SL2Z_generators
 

@@ -20,7 +20,6 @@ universe v
 variable {R α β : Type*} [CommSemiring R]
 
 namespace Equiv
-variable (e : α ≃ β)
 
 -- See note [instance transfer via equivalence]
 variable (R) in

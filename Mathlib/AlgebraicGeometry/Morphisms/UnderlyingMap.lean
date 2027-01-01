@@ -26,15 +26,13 @@ of the underlying map of topological spaces, including
 
 @[expose] public section
 
-open CategoryTheory Topology TopologicalSpace
+open CategoryTheory Topology
 
 namespace AlgebraicGeometry
 
 universe u v
 
 section Injective
-
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 instance : MorphismProperty.RespectsIso (topologically Function.Injective) :=
   topologically_respectsIso _ (fun e ↦ e.injective) (fun _ _ hf hg ↦ hg.comp hf)

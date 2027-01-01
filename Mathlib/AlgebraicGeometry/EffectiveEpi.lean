@@ -37,7 +37,7 @@ public section
 
 universe v u
 
-open CategoryTheory Limits Opposite
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 

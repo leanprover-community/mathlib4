@@ -182,7 +182,7 @@ theorem fourier_fderivCLM_eq (f : 𝓢(V, E)) :
   simp [fourier_fderiv f.integrable f.differentiable (fderivCLM ℝ V E f).integrable,
     innerSL_apply_apply ℝ, fourier_coe]
 
-open LineDeriv
+open scoped LineDeriv
 
 /-- The line derivative in direction `m` of the Fourier transform is given by the Fourier transform
 of the multiplication with `-(2 * π * Complex.I) • (inner ℝ · m)`. -/

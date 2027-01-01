@@ -124,7 +124,7 @@ variable {n : ℕ} {α : Type*}
 
 section
 
-open Finset
+open scoped Finset
 
 variable {j : Fin n} {f : Fin n → α} [Preorder α] {a : α}
 

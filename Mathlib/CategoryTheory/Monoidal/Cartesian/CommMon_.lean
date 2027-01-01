@@ -15,7 +15,8 @@ public section
 
 assert_not_exists MonoidWithZero
 
-open CategoryTheory MonoidalCategory Limits Opposite CartesianMonoidalCategory MonObj
+open CategoryTheory CartesianMonoidalCategory
+open scoped MonObj
 
 namespace CategoryTheory
 universe w v u

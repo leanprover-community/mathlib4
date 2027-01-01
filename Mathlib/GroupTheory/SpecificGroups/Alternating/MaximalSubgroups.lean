@@ -188,8 +188,6 @@ end alternatingGroup
 
 namespace MulAction.IsBlock
 
-open alternatingGroup
-
 theorem subsingleton_of_ssubset_compl_of_stabilizer_alternatingGroup_le
     {s B : Set α} {G : Subgroup (alternatingGroup α)}
     (hs : s.Nontrivial) (hB_ss_sc : B ⊂ sᶜ) (hG : stabilizer (alternatingGroup α) s ≤ G)
