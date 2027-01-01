@@ -291,8 +291,6 @@ end Submodule
 
 /-!
 ## Related properties of the even and odd submodules
-
-TODO: show that these are `iff`s when `Invertible (2 : R)`.
 -/
 
 theorem involute_eq_of_mem_even {x : CliffordAlgebra Q} (h : x ∈ evenOdd Q 0) : involute x = x := by
@@ -310,5 +308,47 @@ theorem involute_eq_of_mem_odd {x : CliffordAlgebra Q} (h : x ∈ evenOdd Q 1) :
     rw [map_add, ihx, ihy, neg_add]
   | ι_mul_ι_mul m₁ m₂ x _hx ihx =>
     rw [map_mul, map_mul, involute_ι, involute_ι, ihx, neg_mul_neg, mul_neg]
+
+/-- For any `x : CliffordAlgebra Q`, `x + involute x` lies in `evenOdd Q 0`. -/
+theorem add_involute_mem_even (x : CliffordAlgebra Q) :
+    x + involute x ∈ evenOdd Q 0 := by
+  have htop : x ∈ evenOdd Q 0 ⊔ evenOdd Q 1 := by
+    rw [(evenOdd_isCompl Q).sup_eq_top]
+    trivial
+  obtain ⟨e, he, o, ho, rfl⟩ := Submodule.mem_sup.mp htop
+  rw [map_add, involute_eq_of_mem_even he, involute_eq_of_mem_odd ho]
+  have : e + o + (e + -o) = e + e := by abel
+  rw [this]
+  exact Submodule.add_mem _ he he
+
+/-- For any `x : CliffordAlgebra Q`, `x - involute x` lies in `evenOdd Q 1`. -/
+theorem sub_involute_mem_odd (x : CliffordAlgebra Q) :
+    x - involute x ∈ evenOdd Q 1 := by
+  have htop : x ∈ evenOdd Q 0 ⊔ evenOdd Q 1 := by
+    rw [(evenOdd_isCompl Q).sup_eq_top]
+    trivial
+  obtain ⟨e, he, o, ho, rfl⟩ := Submodule.mem_sup.mp htop
+  rw [map_add, involute_eq_of_mem_even he, involute_eq_of_mem_odd ho]
+  have : e + o - (e + -o) = o + o := by abel
+  rw [this]
+  exact Submodule.add_mem _ ho ho
+
+/-- When `2` is invertible in `R`, `involute x = x` iff `x` belongs to the even submodule. -/
+theorem involute_eq_self_iff_mem_even [Invertible (2 : R)] {x : CliffordAlgebra Q} :
+    involute x = x ↔ x ∈ evenOdd Q 0 := by
+  refine ⟨fun h => ?_, involute_eq_of_mem_even⟩
+  have hmem : x + involute x ∈ evenOdd Q 0 := add_involute_mem_even x
+  rw [h, ← two_smul R x] at hmem
+  have := Submodule.smul_mem (evenOdd Q 0) (⅟(2 : R)) hmem
+  rwa [smul_smul, invOf_mul_self, one_smul] at this
+
+/-- When `2` is invertible in `R`, `involute x = -x` iff `x` belongs to the odd submodule. -/
+theorem involute_eq_neg_iff_mem_odd [Invertible (2 : R)] {x : CliffordAlgebra Q} :
+    involute x = -x ↔ x ∈ evenOdd Q 1 := by
+  refine ⟨fun h => ?_, involute_eq_of_mem_odd⟩
+  have hmem : x - involute x ∈ evenOdd Q 1 := sub_involute_mem_odd x
+  rw [h, sub_neg_eq_add, ← two_smul R x] at hmem
+  have := Submodule.smul_mem (evenOdd Q 1) (⅟(2 : R)) hmem
+  rwa [smul_smul, invOf_mul_self, one_smul] at this
 
 end CliffordAlgebra
