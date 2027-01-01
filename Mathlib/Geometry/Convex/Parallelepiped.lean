@@ -96,7 +96,7 @@ theorem zero_mem_parallelepiped (v : ι → E) : (0 : E) ∈ parallelepiped K v 
 theorem parallelepiped_eq_sum_segment (v : ι → E) :
     parallelepiped K v = ∑ i, segment K 0 (v i) := by
   simp_rw [parallelepiped, segment_eq_image, smul_zero, zero_add, ← image_fintype_sum_pi,
-    ← piMap_image_univ_pi, ← image_comp, pi_univ_Icc, Function.comp_def, Pi.map_apply,
+    ← piMap_image_univ_pi, ← image_comp, pi_univ_Icc, Function.comp_def, Function.piMap_apply,
     ← Pi.zero_def, ← Pi.one_def]
 
 /-- A parallelepiped spanned by a single vector is a segment. -/
@@ -116,7 +116,7 @@ theorem parallelepiped_eq_convexHull (v : ι → E) :
 /-- The axis aligned parallelepiped over `ι → K` is a cuboid. -/
 theorem parallelepiped_single [DecidableEq ι] (a : ι → K) :
     (parallelepiped K fun i => Pi.single i (a i)) = Set.uIcc 0 a := by
-  have h : (fun t : ι → K ↦ ∑ i, t i • Pi.single i (a i)) = Pi.map fun i ↦ (· * a i) := by
+  have h : (fun t : ι → K ↦ ∑ i, t i • Pi.single i (a i)) = Function.piMap fun i ↦ (· * a i) := by
     ext t j
     simp [Pi.single_apply]
   simp_rw [parallelepiped, h, ← pi_univ_Icc, piMap_image_univ_pi, ← pi_univ_uIcc, Pi.zero_apply,

@@ -141,7 +141,7 @@ instance Function.bicompl.bifunctor : Bifunctor (bicompl F G H) where
 set_option backward.isDefEq.respectTransparency false in
 instance Function.bicompl.lawfulBifunctor [LawfulFunctor G] [LawfulFunctor H] [LawfulBifunctor F] :
     LawfulBifunctor (bicompl F G H) := by
-  constructor <;> intros <;> simp [bimap, map_id, map_comp_map, functor_norm]
+  constructor <;> intros <;> simp [bimap, Functor.map_id, Functor.map_comp_map, functor_norm]
 
 end Bicompl
 

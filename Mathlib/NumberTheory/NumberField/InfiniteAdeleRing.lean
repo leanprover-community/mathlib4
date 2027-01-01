@@ -115,7 +115,7 @@ _Weak approximation for the infinite adele ring_
 The number field `K` is dense in the infinite adele ring $`\prod_v K_v`.
 -/
 theorem denseRange_algebraMap [NumberField K] : DenseRange <| algebraMap K K∞ := by
-  have h : ⇑(algebraMap K K∞) = (Pi.map fun v (x : WithAbs v.val) => (x : v.Completion)) ∘
+  have h : ⇑(algebraMap K K∞) = (Function.piMap fun v (x : WithAbs v.val) => (x : v.Completion)) ∘
       algebraMap K ((v : InfinitePlace K) → WithAbs v.val) :=
     funext₂ (algebraMap_apply K)
   exact h ▸ (DenseRange.piMap fun v => AbsoluteValue.Completion.denseRange_coe v.val).comp
