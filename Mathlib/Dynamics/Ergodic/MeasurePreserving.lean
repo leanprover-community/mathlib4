@@ -83,6 +83,7 @@ theorem symm (e : α ≃ᵐ β) {μa : Measure α} {μb : Measure β} (h : Measu
   ⟨e.symm.aemeasurable, by
     rw [← h.map_eq, map_map e.symm.measurable e.measurable, e.symm_comp_self, map_id]⟩
 
+@[fun_prop]
 protected theorem quasiMeasurePreserving {f : α → β} (hf : MeasurePreserving f μa μb) :
     QuasiMeasurePreserving f μa μb :=
   ⟨hf.aemeasurable, hf.map_eq.absolutelyContinuous⟩
