@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Fintype.Powerset
 
+import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Set.Finite.Basic
 
 /-!
@@ -29,6 +30,7 @@ A description of this formalization is in {cite "Gusakov2021"}[Gusakov–Mehta�
 * `Finset.all_card_le_biUnion_card_iff_existsInjective'` is Hall's theorem with
   a finite index set.  This is elsewhere generalized to
   `Finset.all_card_le_biUnion_card_iff_existsInjective`.
+* `Finset.exists_injective_card_inter_le_iff` bounds the use of a fixed subset.
 
 ## References
 
@@ -256,3 +258,59 @@ theorem Finset.all_card_le_biUnion_card_iff_existsInjective' {ι α : Type*} [Fi
     rw [mem_image, mem_biUnion]
     rintro ⟨x, hx, rfl⟩
     exact ⟨x, hx, hf₂ x⟩
+
+/-- **Hall's marriage theorem with a bound on the use of a subset**. A family of finite sets
+has distinct representatives with at most `k` of them in `u` if and only if it satisfies Hall's
+condition and deleting `u` from each union leaves a deficit of at most `k`.
+
+For sufficiency, add `#u - k` copies of `u` to the family. Their representatives reserve enough
+elements of `u` to enforce the bound on the original family. -/
+theorem Finset.exists_injective_card_inter_le_iff {ι α : Type*} [Fintype ι] [DecidableEq α]
+    (t : ι → Finset α) (u : Finset α) (k : ℕ) :
+    (∃ f : ι → α, Function.Injective f ∧ (∀ i, f i ∈ t i) ∧ #(univ.image f ∩ u) ≤ k) ↔
+      (∀ s : Finset ι, #s ≤ #(s.biUnion t)) ∧
+      ∀ s : Finset ι, #s ≤ #(s.biUnion t \ u) + k := by
+  constructor
+  · rintro ⟨f, hf, ht, hu⟩
+    refine ⟨(all_card_le_biUnion_card_iff_existsInjective' t).mpr ⟨f, hf, ht⟩, fun s => ?_⟩
+    have hs : s.image f ⊆ s.biUnion t :=
+      image_subset_iff.mpr fun i hi => mem_biUnion.mpr ⟨i, hi, ht i⟩
+    rw [← card_image_of_injective s hf, ← card_sdiff_add_card_inter (s.image f) u]
+    exact Nat.add_le_add (card_le_card (sdiff_subset_sdiff hs Subset.rfl))
+      ((card_le_card (inter_subset_inter (image_subset_image (subset_univ s)) Subset.rfl)).trans hu)
+  · rintro ⟨ht, hu⟩
+    -- Each extra index must take a different element of `u`.
+    let v : ι ⊕ Fin (#u - k) → Finset α := Sum.elim t fun _ => u
+    have hall (s : Finset (ι ⊕ Fin (#u - k))) : #s ≤ #(s.biUnion v) := by
+      have hs : s.toLeft.biUnion t ⊆ s.biUnion v := by
+        intro x hx
+        obtain ⟨i, hi, h⟩ := mem_biUnion.mp hx
+        exact mem_biUnion.mpr ⟨.inl i, mem_toLeft.mp hi, h⟩
+      rw [← card_toLeft_add_card_toRight]
+      rcases s.toRight.eq_empty_or_nonempty with h | ⟨j, hj⟩
+      · rw [h, card_empty, add_zero]
+        exact (ht _).trans (card_le_card hs)
+      -- One extra index suffices to include all of `u` in the union.
+      have sub : u ⊆ s.biUnion v :=
+        fun _ hx => mem_biUnion.mpr ⟨.inr j, mem_toRight.mp hj, hx⟩
+      refine le_trans ?_ (card_le_card (union_subset hs sub))
+      rw [← card_sdiff_add_card]
+      have hleft := hu s.toLeft
+      have hright := card_le_univ s.toRight
+      rw [Fintype.card_fin] at hright
+      have hpos : 0 < #s.toRight := card_pos.mpr ⟨j, hj⟩
+      omega
+    obtain ⟨g, hg, hv⟩ := (all_card_le_biUnion_card_iff_existsInjective' v).mp hall
+    let f : ι → α := fun i => g (.inl i)
+    let r : Fin (#u - k) → α := fun j => g (.inr j)
+    refine ⟨f, hg.comp Sum.inl_injective, fun i => hv (.inl i), ?_⟩
+    -- The extra representatives avoid the image of the original family.
+    have sub : univ.image r ⊆ u \ (univ.image f ∩ u) := by
+      refine image_subset_iff.mpr fun j _ => mem_sdiff.mpr ⟨hv (.inr j), fun h => ?_⟩
+      obtain ⟨i, _, he⟩ := mem_image.mp (mem_inter.mp h).1
+      exact Sum.inl_ne_inr (hg he)
+    have h := card_le_card sub
+    rw [card_image_of_injective _ (show Function.Injective r from hg.comp Sum.inr_injective),
+      card_univ, Fintype.card_fin] at h
+    have := card_sdiff_add_card_eq_card (show univ.image f ∩ u ⊆ u from inter_subset_right)
+    omega
