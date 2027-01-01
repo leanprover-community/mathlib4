@@ -31,6 +31,7 @@ open IsAlgClosed Polynomial Polynomial.Gal
 noncomputable def quintic : ℚ[X] :=
   X ^ 5 - X - 1
 
+@[simp]
 theorem degree_quintic : quintic.degree = 5 := by
   rw [quintic]
   compute_degree!
@@ -39,21 +40,18 @@ theorem irreducible_quintic : Irreducible quintic :=
   X_pow_sub_X_sub_one_irreducible_rat (by norm_num)
 
 theorem gal_quintic : Function.Bijective (galActionHom quintic ℂ) :=
-  X_pow_sub_X_sub_one_gal
+  bijective_galActionHom_X_pow_sub_X_sub_one
 
 theorem not_solvable_by_rad (x : ℂ) (hx : aeval x quintic = 0) : x ∉ solvableByRad ℚ ℂ := by
-  refine mt (fun h ↦ isSolvable_gal_of_irreducible h irreducible_quintic hx)
-    fun h ↦ Equiv.Perm.not_isSolvable (rootSet quintic ℂ) ?_
-      (Group.isSolvable_of_surjective gal_quintic.2)
+  refine mt (fun h ↦ isSolvable_gal_of_irreducible h irreducible_quintic hx) fun h ↦
+    Equiv.Perm.not_isSolvable (rootSet quintic ℂ) ?_ (Group.isSolvable_of_surjective gal_quintic.2)
   rw [Cardinal.mk_fintype, card_rootSet_eq_natDegree irreducible_quintic.separable (splits _),
     natDegree_eq_of_degree_eq_some degree_quintic, Nat.ofNat_le_cast]
 
 /-- *Abel-Ruffini Theorem* -/
 theorem exists_not_solvable_by_rad : ∃ x : ℂ, IsAlgebraic ℚ x ∧ x ∉ solvableByRad ℚ ℂ := by
-  have h : quintic.degree > 0 := by rw [degree_quintic]; norm_num
-  obtain ⟨x, hx⟩ := Splits.exists_eval_eq_zero (splits (quintic.map (algebraMap ℚ ℂ)))
-    (by rw [degree_map]; exact h.ne')
+  obtain ⟨x, hx⟩ := (splits (quintic.map (algebraMap ℚ ℂ))).exists_eval_eq_zero (by simp)
   rw [eval_map_algebraMap] at hx
-  exact ⟨x, ⟨quintic, ne_zero_of_degree_gt h, hx⟩, not_solvable_by_rad x hx⟩
+  exact ⟨x, ⟨quintic, irreducible_quintic.ne_zero, hx⟩, not_solvable_by_rad x hx⟩
 
 end AbelRuffini
