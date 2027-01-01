@@ -139,6 +139,21 @@ theorem map_surjective {f : α → β} (hf : f.Surjective) : (P.map f).Surjectiv
   refine ⟨P.map (Function.surjInv hf) x, ?_⟩
   rw [P.map_map, Function.comp_surjInv, P.map_id_apply]
 
+theorem map_injective_iff {f : α → β} (h : ∃ a, Nonempty (P.B a)) :
+    (P.map f).Injective ↔ f.Injective := by
+  refine ⟨fun hf x y hxy => ?_, P.map_injective⟩
+  obtain ⟨a, ⟨b⟩⟩ := h
+  exact congr($(@hf (.mk a fun _ => x) (.mk a fun _ => y) congr(.mk a fun _ => $hxy)).snd b)
+
+theorem map_surjective_iff {f : α → β} (h : ∃ a, Nonempty (P.B a)) :
+    (P.map f).Surjective ↔ f.Surjective := by
+  refine ⟨fun hf y => ?_, P.map_surjective⟩
+  obtain ⟨a, ⟨b⟩⟩ := h
+  obtain ⟨x, h⟩ := hf (.mk a fun _ => y)
+  cases x with | mk a' g
+  cases congr(($h).fst)
+  exact ⟨g b, congr(($h).snd b)⟩
+
 instance : LawfulFunctor (Obj.{v} P) where
   map_const := rfl
   id_map x := P.map_id_apply x
