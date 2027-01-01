@@ -610,10 +610,10 @@ abbrev LocallyFiniteOrder.ofUnique [Unique α] : LocallyFiniteOrder α where
   finsetIco _ _ := ∅
   finsetIoc _ _ := ∅
   finsetIoo _ _ := ∅
-  finset_mem_Icc a b x := by simp [Unique.eq_default]
-  finset_mem_Ico a b x := by simp [Unique.eq_default]
-  finset_mem_Ioc a b x := by simp [Unique.eq_default]
-  finset_mem_Ioo a b x := by simp [Unique.eq_default]
+  finset_mem_Icc _ _ _ := by simp [Unique.eq_default]
+  finset_mem_Ico _ _ _ := by simp [Unique.eq_default]
+  finset_mem_Ioc _ _ _ := by simp [Unique.eq_default]
+  finset_mem_Ioo _ _ _ := by simp [Unique.eq_default]
 
 instance PUnit.instLocallyFiniteOrder : LocallyFiniteOrder PUnit :=
   .ofUnique
@@ -621,6 +621,27 @@ instance PUnit.instLocallyFiniteOrder : LocallyFiniteOrder PUnit :=
 @[to_dual]
 instance PUnit.instLocallyFiniteOrderTop : LocallyFiniteOrderTop PUnit :=
   inferInstance
+
+instance Bool.instLocallyFiniteOrder : LocallyFiniteOrder Bool where
+  finsetIcc a b :=
+    match a, b with
+    | false, true  => {false, true}
+    | false, false => {false}
+    | true , true  => {true}
+    | true , false => ∅
+  finsetIco a b :=
+    match a, b with
+    | false, true  => {false}
+    | _    , _     => ∅
+  finsetIoc a b :=
+    match a, b with
+    | false, true  => {true}
+    | _    , _     => ∅
+  finsetIoo _ _ := ∅
+  finset_mem_Icc a b x := by decide +revert
+  finset_mem_Ico a b x := by decide +revert
+  finset_mem_Ioc a b x := by decide +revert
+  finset_mem_Ioo a b x := by decide +revert
 
 instance : Subsingleton (LocallyFiniteOrder α) :=
   Subsingleton.intro fun h₀ h₁ => by
