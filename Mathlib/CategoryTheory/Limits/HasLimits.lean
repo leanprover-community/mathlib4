@@ -590,7 +590,11 @@ theorem limit.map_pre' [HasLimitsOfShape K C] (F : J ⥤ C) {E₁ E₂ : K ⥤ J
 theorem limit.pre_id (F : J ⥤ C) : limit.pre F (𝟭 _) = lim.map (Functor.leftUnitor F).inv := by
   cat_disch
 
-@[to_dual (attr := simps)]
+/-- When `E : K ⥤ J`, this is `limit.pre`, as a natural transformation
+`lim ⟶ (Functor.whiskeringLeft K J C).obj E ⋙ lim`. -/
+@[to_dual (attr := simps)
+/-- When `E : K ⥤ J`, this is `colimit.pre`, as a natural transformation
+`(whiskeringLeft K J C).obj E ⋙ colim ⟶ colim`. -/]
 def lim.pre [HasLimitsOfShape K C] (E : K ⥤ J) :
     lim ⟶ (Functor.whiskeringLeft K J C).obj E ⋙ lim where
   app _ := limit.pre _ _
