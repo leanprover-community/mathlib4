@@ -5,11 +5,11 @@ Authors: Nicolò Cavalleri, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Group.Action.FunLike
-public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
+
+import Mathlib.Algebra.Group.Action.FunLike
 
 /-!
 # Derivations
@@ -19,20 +19,22 @@ This file defines derivation. A derivation `D` from the `R`-algebra `A` to the `
 
 ## Main results
 
-- `Derivation`: The type of `R`-derivations from `A` to `M`. This has an `A`-module structure.
-- `Derivation.llcomp`: We may compose linear maps and derivations to obtain a derivation,
+* `Derivation`: The type of `R`-derivations from `A` to `M`. This has an `A`-module structure.
+* `Derivation.llcomp`: We may compose linear maps and derivations to obtain a derivation,
   and the composition is bilinear.
 
 See `Mathlib/RingTheory/Derivation/Lie.lean` for
-- `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
+
+* `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
 
 and `Mathlib/RingTheory/Derivation/ToSquareZero.lean` for
-- `derivationToSquareZeroEquivLift`: The `R`-derivations from `A` into a square-zero ideal `I`
+
+* `derivationToSquareZeroEquivLift`: The `R`-derivations from `A` into a square-zero ideal `I`
   of `B` corresponds to the lifts `A →ₐ[R] B` of the map `A →ₐ[R] B ⧸ I`.
 
 ## Future project
 
-- Generalize derivations into bimodules.
+* Generalize derivations into bimodules.
 -/
 
 @[expose] public section
@@ -62,7 +64,6 @@ variable [CommSemiring R] [CommSemiring A] [CommSemiring B] [AddCommMonoid M]
 variable [Algebra R A] [Algebra R B]
 variable [Module A M] [Module B M] [Module R M]
 
-
 variable (D : Derivation R A M) {D1 D2 : Derivation R A M} (r : R) (a b : A)
 
 @[macro_inline]
@@ -78,7 +79,7 @@ instance : AddMonoidHomClass (Derivation R A M) A M where
 theorem toFun_eq_coe : D.toFun = ⇑D :=
   rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (D : Derivation R A M) : A → M := D
 
 initialize_simps_projections Derivation (toFun → apply)
@@ -171,7 +172,7 @@ theorem ext_of_adjoin_eq_top (s : Set A) (hs : adjoin R s = ⊤) (h : Set.EqOn D
 instance : Zero (Derivation R A M) :=
   ⟨{  toLinearMap := 0
       map_one_eq_zero' := rfl
-      leibniz' := fun a b => by simp only [add_zero, LinearMap.zero_apply, smul_zero] }⟩
+      leibniz' := fun a b => by simp }⟩
 
 instance : IsZeroApply (Derivation R A M) where
 
@@ -191,8 +192,7 @@ instance : Add (Derivation R A M) :=
   ⟨fun D1 D2 =>
     { toLinearMap := D1 + D2
       map_one_eq_zero' := by simp
-      leibniz' := fun a b => by
-        simp only [leibniz, LinearMap.add_apply, coeFn_coe, smul_add, add_add_add_comm] }⟩
+      leibniz' := fun a b => by simp [smul_add, add_add_add_comm] }⟩
 
 instance : IsAddApply (Derivation R A M) where
 
@@ -219,10 +219,9 @@ variable [Monoid T] [DistribMulAction T M] [SMulCommClass R T M] [SMulCommClass 
 
 instance : SMul S (Derivation R A M) :=
   ⟨fun r D =>
-    { toLinearMap := r • D.1
-      map_one_eq_zero' := by rw [LinearMap.smul_apply, coeFn_coe, D.map_one_eq_zero, smul_zero]
-      leibniz' := fun a b => by simp only [LinearMap.smul_apply, coeFn_coe, leibniz, smul_add,
-        smul_comm r (_ : A) (_ : M)] }⟩
+    { toLinearMap := r • D.toLinearMap
+      map_one_eq_zero' := by rw [smul_apply, coeFn_coe, D.map_one_eq_zero, smul_zero]
+      leibniz' := fun a b => by simp [smul_add, smul_comm r (_ : A) (_ : M)] }⟩
 
 instance : IsSMulApply S (Derivation R A M) where
 
@@ -385,7 +384,8 @@ variable {F : Type*} [FunLike F A M] [AlgHomClass F R A M]
 /--
 Lift a derivation via an algebra homomorphism `f` with a right inverse such that
 `f(x) = 0 → f(d(x)) = 0`. This gives the derivation `f ∘ d ∘ f⁻¹`.
-This is needed for an argument in [Rosenlicht, M. Integration in finite terms][Rosenlicht_1972].
+This is needed for an argument in {cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite
+terms].
 -/
 def liftOfRightInverse {f : F} {f_inv : M → A} (hf : Function.RightInverse f_inv f)
     ⦃d : Derivation R A A⦄ (hd : ∀ x, f x = 0 → f (d x) = 0) : Derivation R M M where
@@ -534,8 +534,7 @@ end Field
 
 instance : Neg (Derivation R A M) :=
   ⟨fun D =>
-    mk' (-D) fun a b => by
-      simp only [LinearMap.neg_apply, smul_neg, neg_add_rev, leibniz, coeFn_coe, add_comm]⟩
+    mk' (-D) fun a b => by simp [add_comm]⟩
 
 instance : IsNegApply (Derivation R A M) where
 
@@ -553,8 +552,7 @@ protected theorem neg_apply : (-D) a = -D a :=
 
 instance : Sub (Derivation R A M) :=
   ⟨fun D1 D2 =>
-    mk' (D1 - D2 : A →ₗ[R] M) fun a b => by
-      simp only [LinearMap.sub_apply, leibniz, coeFn_coe, smul_sub, add_sub_add_comm]⟩
+    mk' (D1 - D2 : A →ₗ[R] M) fun a b => by simp [smul_sub, add_sub_add_comm]⟩
 
 instance : IsSubApply (Derivation R A M) where
 

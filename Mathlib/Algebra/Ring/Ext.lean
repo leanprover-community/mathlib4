@@ -17,7 +17,7 @@ In this file we prove extensionality lemmas for the ring-like structures defined
 extensionality lemmas take the form of asserting that two algebraic structures on a type are equal
 whenever the addition and multiplication defined by them are both the same.
 
-## Implementation details
+## Implementation notes
 
 We follow `Mathlib/Algebra/Group/Ext.lean` in using the term `(letI := i; HMul.hMul : R → R → R)` to
 refer to the multiplication specified by a typeclass instance `i` on a type `R` (and similarly for
@@ -27,6 +27,7 @@ Since `Mathlib/Algebra/Group/Ext.lean` proved several injectivity lemmas, we do 
 sometimes we don't need them to prove extensionality.
 
 ## Tags
+
 semiring, ring, extensionality
 -/
 
@@ -223,7 +224,6 @@ TODO consider relocating these lemmas. -/
     inst₁ = inst₂ := by
   have : inst₁.toAddMonoidWithOne = inst₂.toAddMonoidWithOne :=
     AddMonoidWithOne.ext h_add h_one
-  have : inst₁.toNatCast = inst₂.toNatCast := congrArg (·.toNatCast) this
   have h_group : inst₁.toAddGroup = inst₂.toAddGroup := by ext : 1; exact h_add
   -- Extract equality of necessary substructures from h_group
   injection h_group with h_group; injection h_group

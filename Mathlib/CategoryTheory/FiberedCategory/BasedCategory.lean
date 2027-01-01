@@ -31,7 +31,7 @@ universe v₅ u₅ v₄ u₄ v₃ u₃ v₂ u₂ v₁ u₁
 
 namespace CategoryTheory
 
-open CategoryTheory.Functor Category NatTrans IsHomLift
+open CategoryTheory.Functor IsHomLift
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
 
@@ -128,7 +128,6 @@ lemma isHomLift_iff : IsHomLift 𝒴.p f (F.map φ) ↔ IsHomLift 𝒳.p f φ :=
 end
 
 end BasedFunctor
-
 
 /-- A `BasedNatTrans` between two `BasedFunctor`s is a natural transformation `α` between the
 underlying functors, such that for all `a : 𝒳`, `α.app a` lifts `𝟙 S` whenever `𝒳.p.obj a = S`. -/

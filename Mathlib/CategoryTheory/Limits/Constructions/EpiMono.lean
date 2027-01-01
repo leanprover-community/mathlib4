@@ -17,12 +17,11 @@ We also provide the dual version for epimorphisms.
 
 public section
 
-
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 variable (F : C ⥤ D)

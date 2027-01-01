@@ -15,14 +15,14 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import Mathlib.RingTheory.Polynomial.Subring
 
 /-!
-# # Integral closure as a characteristic predicate
+# Integral closure as a characteristic predicate
 
 We prove basic properties of `IsIntegralClosure`.
 -/
 
 @[expose] public section
 
-open Module Polynomial Submodule
+open Module Polynomial
 
 section inv
 
@@ -76,6 +76,15 @@ theorem IsIntegral.mem_of_inv_mem (int : IsIntegral R x) (inv_mem : x⁻¹ ∈ A
 
 end inv
 
+section div
+
+variable {R S : Type*} [Field R] [Field S] [Algebra R S] {x y : S}
+
+theorem IsIntegral.div (hx : IsIntegral R x) (hy : IsIntegral R y) : IsIntegral R (x / y) := by
+  simpa [div_eq_mul_inv] using hx.mul hy.inv
+
+end div
+
 section
 
 variable {R A B S : Type*}
@@ -84,7 +93,7 @@ variable [Algebra R A] [Algebra R B] {f : R →+* S}
 
 /-- The [Kurosh problem](https://en.wikipedia.org/wiki/Kurosh_problem) asks to show that
   this is still true when `A` is not necessarily commutative and `R` is a field, but it has
-  been solved in the negative. See https://arxiv.org/pdf/1706.02383.pdf for criteria for a
+  been solved in the negative. See {url}`https://arxiv.org/pdf/1706.02383.pdf` for criteria for a
   finitely generated algebraic (= integral) algebra over a field to be finite dimensional.
 
 This could be an `instance`, but we tend to go from `Module.Finite` to `IsIntegral`/`IsAlgebraic`,
@@ -187,7 +196,7 @@ theorem AlgEquiv.coe_mapIntegralClosure [Algebra R S] (f : A ≃ₐ[R] S)
     (x : integralClosure R A) : (f.mapIntegralClosure x : S) = f (x : A) := rfl
 
 theorem integralClosure.isIntegral (x : integralClosure R A) : IsIntegral R x :=
-  let ⟨p, hpm, hpx⟩ := x.2
+  let ⟨p, hpm, hpx⟩ := x.property
   ⟨p, hpm,
     Subtype.ext <| by
       rwa [← aeval_def, ← Subalgebra.val_apply, aeval_algHom_apply] at hpx⟩
@@ -339,8 +348,8 @@ end
 
 lemma Polynomial.Monic.quotient_isIntegralElem {g : S[X]} (mon : g.Monic) {I : Ideal S[X]}
     (h : g ∈ I) :
-    ((Ideal.Quotient.mk I).comp (algebraMap S S[X])).IsIntegralElem (Ideal.Quotient.mk I X) := by
-  exact ⟨g, mon, by
+    ((Ideal.Quotient.mk I).comp (algebraMap S S[X])).IsIntegralElem (Ideal.Quotient.mk I X) :=
+  ⟨g, mon, by
   rw [← (Ideal.Quotient.eq_zero_iff_mem.mpr h), eval₂_eq_sum_range]
   nth_rw 3 [(as_sum_range_C_mul_X_pow g)]
   simp only [map_sum, algebraMap_eq, RingHom.coe_comp, Function.comp_apply, map_mul, map_pow]⟩
@@ -539,9 +548,6 @@ theorem isIntegral_trans [Algebra.IsIntegral R A] (x : B) (hx : IsIntegral A x) 
   refine .of_mem_of_fg ((S[x]).restrictScalars R) ?_ _
     ((Subalgebra.mem_restrictScalars R).mpr <| subset_adjoin rfl)
   rw [← Module.Finite.iff_fg]
-  let : SMul S Sx := { MSx with } -- need this even though MSx is there
-  have : IsScalarTower R S Sx :=
-    Submodule.isScalarTower Sx -- Lean looks for `Module A Sx` without this
   exact Module.Finite.trans S Sx
 
 variable (A) in
@@ -697,7 +703,6 @@ end Algebra
 
 theorem integralClosure_idem {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] :
     integralClosure (integralClosure R A) A = ⊥ :=
-  letI := (integralClosure R A).algebra
   eq_bot_iff.2 fun x hx ↦ Algebra.mem_bot.2
     ⟨⟨x, isIntegral_trans (A := integralClosure R A) x hx⟩, rfl⟩
 
@@ -711,5 +716,14 @@ instance : IsDomain (integralClosure R S) :=
 theorem roots_mem_integralClosure {f : R[X]} (hf : f.Monic) {a : S}
     (ha : a ∈ f.aroots S) : a ∈ integralClosure R S :=
   ⟨f, hf, (eval₂_eq_eval_map _).trans <| (mem_roots (hf.map _).ne_zero).1 ha⟩
+
+theorem Polynomial.Splits.of_isIntegralClosure {A : Type*} [CommRing A] [Algebra R A] [Algebra A S]
+    [IsScalarTower R A S] [IsIntegralClosure A R S] {f : R[X]}
+    (hf : (f.map (algebraMap R S)).Splits) (hfm : f.Monic) : (f.map (algebraMap R A)).Splits := by
+  have := IsIntegralClosure.faithfulSMul R A S
+  rw [IsScalarTower.algebraMap_eq R A S, ← map_map] at hf
+  refine hf.of_splits_algebraMap fun x hx ↦ ?_
+  rw [rootSet_map] at hx
+  exact IsIntegralClosure.isIntegral_iff.mp ⟨f, hfm, aeval_eq_zero_of_mem_rootSet hx⟩
 
 end IsDomain

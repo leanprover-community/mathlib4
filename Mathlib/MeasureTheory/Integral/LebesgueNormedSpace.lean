@@ -12,10 +12,9 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 
 public section
 
+open MeasureTheory Filter Set
 
-open MeasureTheory Filter ENNReal Set
-
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
 

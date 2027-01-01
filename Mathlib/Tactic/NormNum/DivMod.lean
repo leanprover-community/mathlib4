@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Data.Int.Init
 public import Mathlib.Tactic.NormNum.Ineq
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` extension for integer div/mod and divides
 
@@ -25,7 +22,7 @@ open Lean
 open Meta
 
 namespace Meta.NormNum
-open Qq
+open scoped Qq
 
 lemma isInt_ediv_zero : ∀ {a b r : ℤ}, IsInt a r → IsNat b (nat_lit 0) → IsNat (a / b) (nat_lit 0)
   | _, _, _, ⟨rfl⟩, ⟨rfl⟩ => ⟨by simp [Int.ediv_zero]⟩

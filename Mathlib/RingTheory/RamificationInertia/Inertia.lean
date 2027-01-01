@@ -36,12 +36,14 @@ section
 variable {S : Type*} [CommRing S] (q : Ideal S) (R : Type*) [CommRing R] [Algebra R S]
 
 open scoped Classical in
-/-- Given a prime ideal `q` of an `R`-algebra `S`, the inertia degree of `q` over `R` is defined
+/--
+Given a prime ideal `q` of an `R`-algebra `S`, the inertia degree of `q` over `R` is defined
 to be the degree of the residue field of `q` over the residue field of its preimage `p` in `R`.
 
 When `q` is not prime, we use a junk value of `0`.
 
-This will eventually replace the existing definition of `Ideal.inertiaDeg'`. -/
+This will eventually replace the existing definition of `Ideal.inertiaDeg'`.
+-/
 noncomputable def inertiaDeg : ℕ :=
   if _ : q.IsPrime then
     letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
@@ -131,7 +133,6 @@ theorem inertiaDeg_tower [r.LiesOver q] :
     r.inertiaDeg R = q.inertiaDeg R * r.inertiaDeg S := by
   by_cases hr : r.IsPrime
   · have : q.IsPrime := isPrime_of_liesOver r q
-    have : q.LiesOver (r.under R) := LiesOver.tower_bot r q (r.under R)
     let := Localization.AtPrime.algebraOfLiesOver (r.under R) r
     let := Localization.AtPrime.algebraOfLiesOver (r.under R) q
     let := Localization.AtPrime.algebraOfLiesOver q r

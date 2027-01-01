@@ -16,7 +16,7 @@ In this file, we define the norm of a normed space as a bundled seminorm.
 
 public section
 
-variable {𝕜 E F : Type*}
+variable {𝕜 E : Type*}
 
 variable [NormedField 𝕜]
 
@@ -88,7 +88,7 @@ end Seminormed
 section Normed
 
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {r : ℝ} {x : E} {c : 𝕜} {ε : ℝ}
+variable {x : E} {c : 𝕜} {ε : ℝ}
 
 lemma rescale_to_shell_zpow (hc : 1 < ‖c‖) (εpos : 0 < ε) (hx : x ≠ 0) :
     ∃ n : ℤ, c ^ n ≠ 0 ∧ ‖c ^ n • x‖ < ε ∧ (ε / ‖c‖ ≤ ‖c ^ n • x‖) ∧

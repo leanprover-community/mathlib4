@@ -29,7 +29,7 @@ public section
 
 assert_not_exists Module Finsupp Ordinal.log
 
-open Function Set Cardinal Equiv Order Ordinal
+open Function Set Equiv Ordinal
 
 universe u v w
 
@@ -105,7 +105,7 @@ theorem aleph_mul_aleph0 (o : Ordinal) : ℵ_ o * ℵ₀ = ℵ_ o := by
 
 theorem mul_le_of_le {a b c : Cardinal} (hc : ℵ₀ ≤ c) (ha : a ≤ c) (hb : b ≤ c) : a * b ≤ c := by
   rw [← Cardinal.mul_eq_self hc]
-  exact mul_le_mul' ha hb
+  gcongr
 
 theorem mul_lt_of_lt {a b c : Cardinal} (hc : ℵ₀ ≤ c) (ha : a < c) (hb : b < c) : a * b < c := by
   apply (mul_le_mul' (le_max_left a b) (le_max_right a b)).trans_lt
@@ -797,7 +797,7 @@ theorem mk_bounded_set_le_of_infinite (α : Type u) [Infinite α] (c : Cardinal)
     by_cases h' : ∃ z : s, g z = y
     · rw [dite_eq_left h'] at h
       cases Sum.inl.inj h
-      exact (Classical.choose h').2
+      exact (Classical.choose h').property
     · rw [dite_eq_right h'] at h
       cases h
   · intro h
@@ -807,7 +807,7 @@ theorem mk_bounded_set_le_of_infinite (α : Type u) [Infinite α] (c : Cardinal)
     rw [dite_eq_left this]
     congr
     suffices Classical.choose this = ⟨x, h⟩ from congr($(this).val)
-    apply g.2
+    apply g.inj'
     exact Classical.choose_spec this
 
 theorem mk_bounded_set_le (α : Type u) (c : Cardinal) :
@@ -826,12 +826,12 @@ theorem mk_bounded_subset_le {α : Type u} (s : Set α) (c : Cardinal.{u}) :
     #{ t : Set α // t ⊆ s ∧ #t ≤ c } ≤ max #s ℵ₀ ^ c := by
   refine le_trans ?_ (mk_bounded_set_le s c)
   refine ⟨.codRestrict {t : Set s | #t ≤ c} ?_ ?_⟩
-  · use fun t => (↑) ⁻¹' t.1
+  · use fun t => (↑) ⁻¹' t.val
     rintro ⟨t, ht1, ht2⟩ ⟨t', h1t', h2t'⟩ h
     apply Subtype.ext
     dsimp only at h ⊢
     refine (preimage_eq_preimage' ?_ ?_).1 h <;> rw [Subtype.range_coe] <;> assumption
-  rintro ⟨t, _, h2t⟩; exact (mk_preimage_of_injective _ _ Subtype.val_injective).trans h2t
+  rintro ⟨t, -, h2t⟩; exact (mk_preimage_of_injective _ _ Subtype.val_injective).trans h2t
 
 end computing
 
@@ -911,7 +911,7 @@ theorem extend_function {α β : Type*} {s : Set α} (f : s ↪ β)
   have := h; obtain ⟨g⟩ := this
   let h : α ≃ β :=
     (Set.sumCompl (s : Set α)).symm.trans
-      ((sumCongr (Equiv.ofInjective f f.2) g).trans (Set.sumCompl (range f)))
+      ((sumCongr (Equiv.ofInjective f f.inj') g).trans (Set.sumCompl (range f)))
   refine ⟨h, ?_⟩; rintro ⟨x, hx⟩; simp [h, Set.sumCompl_symm_apply_of_mem, hx]
 
 theorem extend_function_finite {α : Type u} {β : Type v} [Finite α] {s : Set α} (f : s ↪ β)
@@ -919,7 +919,7 @@ theorem extend_function_finite {α : Type u} {β : Type v} [Finite α] {s : Set 
   apply extend_function.{u, v} f
   rw [← lift_mk_eq'] at h
   rw [← lift_mk_eq', mk_compl_eq_mk_compl_finite_lift h]
-  rw [mk_range_eq_of_injective]; exact f.2
+  rw [mk_range_eq_of_injective]; exact f.inj'
 
 theorem extend_function_of_lt {α β : Type*} {s : Set α} (f : s ↪ β) (hs : #s < #α)
     (h : Nonempty (α ≃ β)) : ∃ g : α ≃ β, ∀ x : s, g x = f x := by
@@ -933,4 +933,23 @@ theorem extend_function_of_lt {α β : Type*} {s : Set α} (f : s ↪ β) (hs : 
     rwa [← lift_lt, mk_range_eq_of_injective f.injective, ← h, lift_lt]
 
 end extend
+
+/-! ### Splitting a family of large sets -/
+
+/-- If `S` is a family of at most `κ` sets, each of cardinality at least `κ`, then there is a set
+such that both it and its complement meet every member of `S`. -/
+lemma exists_forall_mem_inter_nonempty_sdiff_nonempty {α : Type u} {S : Set (Set α)}
+    {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hSκ : #S ≤ κ) (hκS : ∀ s ∈ S, κ ≤ #s) :
+    ∃ t : Set α, ∀ s ∈ S, (s ∩ t).Nonempty ∧ (s \ t).Nonempty := by
+  have hS : #(S × Bool) ≤ κ := by
+    rw [mk_prod, lift_uzero, mk_bool, lift_ofNat]
+    exact mul_le_of_le hκ hSκ (natCast_lt_aleph0.le.trans hκ)
+  obtain ⟨x, hx, hxS⟩ := exists_injective_forall_mem (s := fun i : S × Bool ↦ (i.1 : Set α))
+    fun i ↦ by simpa only [lift_id] using hS.trans (hκS _ i.1.property)
+  refine ⟨range fun s ↦ x (s, true), fun s hs ↦
+    ⟨⟨x (⟨s, hs⟩, true), hxS (⟨s, hs⟩, true), ⟨s, hs⟩, rfl⟩,
+      x (⟨s, hs⟩, false), hxS (⟨s, hs⟩, false), ?_⟩⟩
+  rintro ⟨i, hi⟩
+  simpa using hx hi
+
 end Cardinal

@@ -39,7 +39,7 @@ extends the former by the dimension axiom.
 
 @[expose] public section
 
-open CategoryTheory TopPair ObjectProperty Limits
+open CategoryTheory ObjectProperty Limits
 
 universe u
 
@@ -265,7 +265,6 @@ abbrev hasPairSequence : ObjectProperty (HomologyPretheory.{u} C c) :=
 lemma hasPairSequence_iff : hasPairSequence C c HP ↔ HP.HasPairSequence := .rfl
 
 open ComposableArrows in
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 instance : IsClosedUnderIsomorphisms (hasPairSequence.{u} C c) where
   of_iso e hPS := {

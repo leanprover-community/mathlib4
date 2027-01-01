@@ -58,11 +58,13 @@ def endCapitalNames : TreeMap String (List String) compare :=
     ("Coe", ["TC", "T", "HTCT"])]
 
 open String in
-/-- This function takes a String and splits it into separate parts based on the following
-[naming conventions](https://leanprover-community.github.io/contribute/naming.html).
+/--
+This function takes a String and splits it into separate parts based on the following
+[naming conventions](https://mathlib.org/contribute/naming.html).
 
 E.g. `#eval "InvHMulLEConjugate₂SMul_ne_top".splitCase` yields
-`["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]`. -/
+`["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]`.
+-/
 partial def String.splitCase (s : String) (i₀ : Pos.Raw := 0) (r : List String := []) :
     List String := Id.run do
   -- We test if we need to split between `i₀` and `i₁`.
@@ -72,8 +74,8 @@ partial def String.splitCase (s : String) (i₀ : Pos.Raw := 0) (r : List String
     let r := s::r
     return r.reverse
   /- We split the string in three cases
-  * We split on both sides of `_` to keep them there when rejoining the string;
-  * We split after a name in `endCapitalNames`;
+  * We split on both sides of `_` to keep them there when rejoining the string
+  * We split after a name in `endCapitalNames`
   * We split after a lower-case letter that is followed by an upper-case letter
     (unless it is part of a name in `endCapitalNames`). -/
   if i₀.get s == '_' || i₁.get s == '_' then
@@ -114,9 +116,11 @@ def decapitalizeFirstLike (s : String) : List String → List String
 Apply the `nameDict` and decapitalize the output like the input.
 
 E.g.
+
 ```
 #eval applyNameDict ["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]
 ```
+
 yields `["Neg", "HAdd", "LE", "Conjugate₂", "VAdd", "_", "ne", "_", "top"]`.
 -/
 def applyNameDict (g : GuessNameData) : List String → List String

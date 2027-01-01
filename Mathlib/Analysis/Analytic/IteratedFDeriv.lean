@@ -48,7 +48,7 @@ analyticity, for ease of use.
 
 @[expose] public section
 
-open scoped ENNReal Topology ContDiff
+open scoped ENNReal ContDiff
 open Equiv Set
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

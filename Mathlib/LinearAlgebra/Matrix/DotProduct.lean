@@ -5,7 +5,6 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Order.Star.Pi
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
@@ -29,8 +28,7 @@ matrix
 
 public section
 
-
-variable {m n p R : Type*}
+variable {m n R : Type*}
 
 section Semiring
 
@@ -70,7 +68,7 @@ end OrderedSemiring
 
 section Self
 
-variable [Fintype m] [Fintype n] [Fintype p]
+variable [Fintype m] [Fintype n]
 
 @[simp]
 theorem dotProduct_self_eq_zero [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {v : n → R} :
@@ -122,7 +120,7 @@ lemma self_mul_conjTranspose_eq_zero {m} {A : Matrix m n R} : A * Aᴴ = 0 ↔ A
 
 lemma conjTranspose_mul_self_mul_eq_zero {p} (A : Matrix m n R) (B : Matrix n p R) :
     (Aᴴ * A) * B = 0 ↔ A * B = 0 := by
-  refine ⟨fun h => ?_, fun h => by simp only [Matrix.mul_assoc, h, Matrix.mul_zero]⟩
+  refine ⟨fun h => ?_, fun h => by simp [Matrix.mul_assoc, h]⟩
   apply_fun (Bᴴ * ·) at h
   rwa [Matrix.mul_zero, Matrix.mul_assoc, ← Matrix.mul_assoc, ← conjTranspose_mul,
     conjTranspose_mul_self_eq_zero] at h

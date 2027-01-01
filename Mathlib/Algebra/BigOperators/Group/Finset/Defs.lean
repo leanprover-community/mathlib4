@@ -34,7 +34,7 @@ Let `s` be a `Finset ι`, and `f : ι → β` a function.
 * `∑ (x ∈ s) (y ∈ t), f x y` is notation for `Finset.sum (s ×ˢ t) (fun ⟨x, y⟩ ↦ f x y)`.
 * Other supported binders: `x < n`, `x > n`, `x ≤ n`, `x ≥ n`, `x ≠ n`, `x ∉ s`, `x + y = n`
 
-## Implementation Notes
+## Implementation notes
 
 The first arguments in all definitions and lemmas is the codomain of the function of the big
 operator. This is necessary for the heuristic in `@[to_additive]`.
@@ -49,8 +49,6 @@ assert_not_exists MulAction
 assert_not_exists IsOrderedMonoid
 
 variable {ι κ M N G α : Type*}
-
-open Fin Function
 
 namespace Finset
 
@@ -82,22 +80,22 @@ There is no established mathematical convention
 for the operator precedence of big operators like `∏` and `∑`.
 We will have to make a choice.
 
-Online discussions, such as https://math.stackexchange.com/q/185538/30839
+Online discussions, such as {url}`https://math.stackexchange.com/q/185538/30839`
 seem to suggest that `∏` and `∑` should have the same precedence,
 and that this should be somewhere between `*` and `+`.
 The latter have precedence levels `70` and `65` respectively,
 and we therefore choose the level `67`.
 
 In practice, this means that parentheses should be placed as follows:
-```lean
+```code lean
 ∑ k ∈ K, (a k + b k) = ∑ k ∈ K, a k + ∑ k ∈ K, b k →
   ∏ k ∈ K, a k * b k = (∏ k ∈ K, a k) * (∏ k ∈ K, b k)
 ```
-(Example taken from page 490 of Knuth's *Concrete Mathematics*.)
+(Example taken from page 490 of Knuth's _Concrete Mathematics_.)
 -/
 
 namespace BigOperators
-open Batteries.ExtendedBinder Lean Meta
+open Lean
 
 -- TODO: contribute this modification back to `extBinder`
 
@@ -112,9 +110,11 @@ syntax bigOpBinderCollection := bigOpBinderParenthesized+
 /-- A single (unparenthesized) binder, or a list of parenthesized binders -/
 syntax bigOpBinders := bigOpBinderCollection <|> (ppSpace bigOpBinder)
 
-/-- Collects additional binder/Finset pairs for the given `bigOpBinder`.
+/--
+Collects additional binder/Finset pairs for the given `bigOpBinder`.
 
-Note: this is not extensible at the moment, unlike the usual `bigOpBinder` expansions. -/
+Note: this is not extensible at the moment, unlike the usual `bigOpBinder` expansions.
+-/
 meta def processBigOpBinder (processed : (Array (Term × Term))) (binder : TSyntax ``bigOpBinder) :
     MacroM (Array (Term × Term)) :=
   set_option hygiene false in
@@ -165,13 +165,13 @@ meta def bigOpBindersProd (processed : Array (Term × Term)) : MacroM Term := do
 syntax BigOpWith := " with " atomic(binderIdent " : ")? term
 
 /--
-- `∑ x, f x` is notation for `Finset.sum Finset.univ f`. It is the sum of `f x`,
+* `∑ x, f x` is notation for `Finset.sum Finset.univ f`. It is the sum of `f x`,
   where `x` ranges over the finite domain of `f`.
-- `∑ x ∈ s, f x` is notation for `Finset.sum s f`. It is the sum of `f x`,
+* `∑ x ∈ s, f x` is notation for `Finset.sum s f`. It is the sum of `f x`,
   where `x` ranges over the finite set `s` (either a `Finset` or a `Set` with a `Fintype` instance).
-- `∑ x ∈ s with p x, f x` is notation for `Finset.sum (Finset.filter p s) f`.
-- `∑ x ∈ s with h : p x, f x h` is notation for `Finset.sum s fun x ↦ if h : p x then f x h else 0`.
-- `∑ (x ∈ s) (y ∈ t), f x y` is notation for `Finset.sum (s ×ˢ t) (fun ⟨x, y⟩ ↦ f x y)`.
+* `∑ x ∈ s with p x, f x` is notation for `Finset.sum (Finset.filter p s) f`.
+* `∑ x ∈ s with h : p x, f x h` is notation for `Finset.sum s fun x ↦ if h : p x then f x h else 0`.
+* `∑ (x ∈ s) (y ∈ t), f x y` is notation for `Finset.sum (s ×ˢ t) (fun ⟨x, y⟩ ↦ f x y)`.
 
 These support destructuring, for example `∑ ⟨x, y⟩ ∈ s ×ˢ t, f x y`.
 
@@ -179,14 +179,14 @@ Notation: `"∑" bigOpBinders* (" with" (ident ":")? term)? "," term` -/
 syntax (name := bigsum) "∑ " bigOpBinders BigOpWith ? ", " term:67 : term
 
 /--
-- `∏ x, f x` is notation for `Finset.prod Finset.univ f`. It is the product of `f x`,
+* `∏ x, f x` is notation for `Finset.prod Finset.univ f`. It is the product of `f x`,
   where `x` ranges over the finite domain of `f`.
-- `∏ x ∈ s, f x` is notation for `Finset.prod s f`. It is the product of `f x`,
+* `∏ x ∈ s, f x` is notation for `Finset.prod s f`. It is the product of `f x`,
   where `x` ranges over the finite set `s` (either a `Finset` or a `Set` with a `Fintype` instance).
-- `∏ x ∈ s with p x, f x` is notation for `Finset.prod (Finset.filter p s) f`.
-- `∏ x ∈ s with h : p x, f x h` is notation for
+* `∏ x ∈ s with p x, f x` is notation for `Finset.prod (Finset.filter p s) f`.
+* `∏ x ∈ s with h : p x, f x h` is notation for
   `Finset.prod s fun x ↦ if h : p x then f x h else 1`.
-- `∏ (x ∈ s) (y ∈ t), f x y` is notation for `Finset.prod (s ×ˢ t) (fun ⟨x, y⟩ ↦ f x y)`.
+* `∏ (x ∈ s) (y ∈ t), f x y` is notation for `Finset.prod (s ×ˢ t) (fun ⟨x, y⟩ ↦ f x y)`.
 
 These support destructuring, for example `∏ ⟨x, y⟩ ∈ s ×ˢ t, f x y`.
 
@@ -220,7 +220,6 @@ macro_rules (kind := bigprod)
     | _, none => `(Finset.prod $s (fun $x ↦ $v))
 
 open PrettyPrinter.Delaborator SubExpr
-open scoped Batteries.ExtendedBinder
 
 /-- The possibilities we distinguish to delaborate the finset indexing a big operator:
 * `finset s` corresponds to `∑ x ∈ s, f x`
@@ -237,6 +236,7 @@ private inductive FinsetResult where
 
 /-- The possibilities we distinguish to delaborate the finset indexing a big operator, including
 filters.
+
 * `{finset := s, filter = none}` represents `∑ x ∈ s, f x`;
 * `{finset := s, filter = some p}` represents `∑ x ∈ s with p, f x`.
 -/
@@ -343,8 +343,6 @@ end BigOperators
 
 namespace Finset
 
-variable {s : Finset ι} {a : ι} {f : ι → M}
-
 @[to_additive]
 theorem prod_eq_multiset_prod [CommMonoid M] (s : Finset ι) (f : ι → M) :
     ∏ x ∈ s, f x = (s.val.map f).prod :=
@@ -365,7 +363,7 @@ theorem map_prod [CommMonoid M] [CommMonoid N] {G : Type*} [FunLike G M N] [Mono
     (g : G) (f : ι → M) (s : Finset ι) : g (∏ x ∈ s, f x) = ∏ x ∈ s, g (f x) := by
   simp only [Finset.prod_eq_multiset_prod, map_multiset_prod, Multiset.map_map]; rfl
 
-variable {s : Finset ι} {a : ι} {f g : ι → M}
+variable {s : Finset ι} {f : ι → M}
 
 namespace Finset
 
@@ -388,7 +386,7 @@ theorem prod_of_isEmpty [IsEmpty ι] (s : Finset ι) : ∏ i ∈ s, f i = 1 := b
 
 @[to_additive (attr := simp)]
 theorem prod_const_one : (∏ _x ∈ s, (1 : M)) = 1 := by
-  simp only [Finset.prod, Multiset.map_const', Multiset.prod_replicate, one_pow]
+  simp [Finset.prod]
 
 @[to_additive (attr := simp)]
 theorem prod_map (s : Finset ι) (e : ι ↪ κ) (f : κ → M) :
@@ -481,7 +479,7 @@ theorem prod_bij' (i : ∀ a ∈ s, κ) (j : ∀ a ∈ t, ι) (hi : ∀ a ha, i 
     ∏ x ∈ s, f x = ∏ x ∈ t, g x := by
   refine prod_bij i hi (fun a1 h1 a2 h2 eq ↦ ?_) (fun b hb ↦ ⟨_, hj b hb, right_inv b hb⟩) h
   rw [← left_inv a1 h1, ← left_inv a2 h2]
-  simp only [eq]
+  simp [eq]
 
 /-- Reorder a product.
 
@@ -556,13 +554,13 @@ theorem prod_hom_rel [CommMonoid N] {r : M → N → Prop} {f : ι → M} {g : �
   delta Finset.prod
   apply Multiset.prod_hom_rel <;> assumption
 
-variable (f s)
+variable (s)
 
 @[to_additive]
 theorem prod_coe_sort_eq_attach (f : s → M) : ∏ i : s, f i = ∏ i ∈ s.attach, f i :=
   rfl
 
-variable {f s}
+variable {s}
 
 @[to_additive]
 theorem prod_ite_index (p : Prop) [Decidable p] (s t : Finset ι) (f : ι → M) :
@@ -583,12 +581,12 @@ theorem prod_dite_irrel (p : Prop) [Decidable p] (s : Finset ι) (f : p → ι �
 @[to_additive]
 theorem ite_prod_one (p : Prop) [Decidable p] (s : Finset ι) (f : ι → M) :
     (if p then (∏ x ∈ s, f x) else 1) = ∏ x ∈ s, if p then f x else 1 := by
-  simp only [prod_ite_irrel, prod_const_one]
+  simp
 
 @[to_additive]
 theorem ite_one_prod (p : Prop) [Decidable p] (s : Finset ι) (f : ι → M) :
     (if p then 1 else (∏ x ∈ s, f x)) = ∏ x ∈ s, if p then 1 else f x := by
-  simp only [prod_ite_irrel, prod_const_one]
+  simp
 
 @[to_additive]
 theorem nonempty_of_prod_ne_one (h : ∏ x ∈ s, f x ≠ 1) : s.Nonempty :=
@@ -602,9 +600,6 @@ open List
 theorem sum_filter_count_eq_countP [DecidableEq ι] (p : ι → Prop) [DecidablePred p] (l : List ι) :
     ∑ x ∈ l.toFinset with p x, l.count x = l.countP p := by
   simp [Finset.sum, sum_map_count_dedup_filter_eq_countP p l]
-
-open Multiset
-
 
 @[to_additive]
 theorem prod_mem_multiset [DecidableEq ι] (m : Multiset ι) (f : { x // x ∈ m } → M) (g : ι → M)
@@ -628,7 +623,7 @@ the property is additive and holds on summands. -/]
 theorem prod_induction_nonempty {M : Type*} [CommMonoid M] (f : ι → M) (p : M → Prop)
     (hom : ∀ a b, p a → p b → p (a * b)) (nonempty : s.Nonempty) (base : ∀ x ∈ s, p <| f x) :
     p <| ∏ x ∈ s, f x :=
-  Multiset.prod_induction_nonempty p hom (by simp [nonempty_iff_ne_empty.mp nonempty])
+  Multiset.prod_induction_nonempty p hom (by simp [nonempty])
     (Multiset.forall_mem_map_iff.mpr base)
 
 @[to_additive]
@@ -775,7 +770,7 @@ theorem disjoint_list_sum_left {a : Multiset α} {l : List (Multiset α)} :
     Disjoint l.sum a ↔ ∀ b ∈ l, Disjoint b a := by
   induction l with
   | nil =>
-    simp only [zero_disjoint, List.not_mem_nil, IsEmpty.forall_iff, forall_const, List.sum_nil]
+    simp
   | cons b bs ih =>
     simp [ih]
 
@@ -822,9 +817,7 @@ theorem Units.coe_prod [CommMonoid M] (f : α → Mˣ) (s : Finset α) :
     (↑(∏ i ∈ s, f i) : M) = ∏ i ∈ s, (f i : M) :=
   map_prod (Units.coeHom M) _ _
 
-
 /-! ### `Additive`, `Multiplicative` -/
-
 
 open Additive Multiplicative
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.Topology.Algebra.Module.Multilinear.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Images of (von Neumann) bounded sets under continuous multilinear maps
 
@@ -32,7 +29,7 @@ proving theorems without a `[Finite ι]` assumption saves us some typeclass sear
 
 public section
 
-open Bornology Filter Set Function
+open Filter Set Function
 open scoped Topology
 
 namespace Bornology.IsVonNBounded

@@ -16,9 +16,9 @@ This file defines orthonormal sets in inner product spaces.
 
 ## Main results
 
-- We define `Orthonormal`, a predicate on a function `v : ι → E`, and prove the existence of a
+* We define `Orthonormal`, a predicate on a function `v : ι → E`, and prove the existence of a
   maximal orthonormal set, `exists_maximal_orthonormal`.
-- Bessel's inequality, `Orthonormal.tsum_inner_products_le`, states that given an orthonormal set
+* Bessel's inequality, `Orthonormal.tsum_inner_products_le`, states that given an orthonormal set
   `v` and a vector `x`, the sum of the norm-squares of the inner products `⟪v i, x⟫` is no more
   than the norm-square of `x`.
 
@@ -30,18 +30,15 @@ For the existence of orthonormal bases, Hilbert bases, etc., see the file
 
 noncomputable section
 
-open RCLike Real Module Finsupp
+open RCLike Module Finsupp
 
 open scoped ComplexConjugate
 
-open LinearMap (BilinForm)
-
-variable {𝕜 E F : Type*} [RCLike 𝕜]
+variable {𝕜 E : Type*} [RCLike 𝕜]
 
 section OrthonormalSets_Seminormed
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
-variable [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
@@ -252,7 +249,7 @@ theorem orthonormal_iUnion_of_directed {η : Type*} {s : η → Set E} (hs : Dir
     Orthonormal 𝕜 (fun x => x : (⋃ i, s i) → E) := by
   classical
   rw [orthonormal_subtype_iff_ite]
-  rintro x ⟨_, ⟨i, rfl⟩, hxi⟩ y ⟨_, ⟨j, rfl⟩, hyj⟩
+  rintro x ⟨-, ⟨i, rfl⟩, hxi⟩ y ⟨-, ⟨j, rfl⟩, hyj⟩
   obtain ⟨k, hik, hjk⟩ := hs i j
   have h_orth : Orthonormal 𝕜 (fun x => x : s k → E) := h k
   rw [orthonormal_subtype_iff_ite] at h_orth
@@ -275,8 +272,6 @@ theorem exists_maximal_orthonormal {s : Set E} (hs : Orthonormal 𝕜 (Subtype.v
     · exact orthonormal_sUnion_of_directed cc.directedOn fun x xc => hc xc
     · exact fun _ => Set.subset_sUnion_of_mem
 
-open Module
-
 /-- A family of orthonormal vectors with the correct cardinality forms a basis. -/
 def basisOfOrthonormalOfCardEqFinrank [Fintype ι] [Nonempty ι] {v : ι → E} (hv : Orthonormal 𝕜 v)
     (card_eq : Fintype.card ι = finrank 𝕜 E) : Basis ι 𝕜 E :=
@@ -297,10 +292,7 @@ end OrthonormalSets_Seminormed
 
 section Norm_Seminormed
 
-open scoped InnerProductSpace
-
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
-variable [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
@@ -354,9 +346,9 @@ isometric equivalence. -/
 def LinearEquiv.isometryOfOrthonormal (f : E ≃ₗ[𝕜] E') {v : Basis ι 𝕜 E} (hv : Orthonormal 𝕜 v)
     (hf : Orthonormal 𝕜 (f ∘ v)) : E ≃ₗᵢ[𝕜] E' :=
   f.isometryOfInner fun x y => by
-    rw [← LinearEquiv.coe_coe] at hf
+    rw [← coe_toLinearMap] at hf
     rw [← v.linearCombination_repr x, ← v.linearCombination_repr y,
-      ← LinearEquiv.coe_coe f, Finsupp.apply_linearCombination,
+      ← coe_toLinearMap f, Finsupp.apply_linearCombination,
       Finsupp.apply_linearCombination, hv.inner_finsupp_eq_sum_left, hf.inner_finsupp_eq_sum_left]
 
 @[simp]
@@ -441,8 +433,8 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 theorem Orthonormal.sum_inner_products_le {s : Finset ι} (hv : Orthonormal 𝕜 v) :
     ∑ i ∈ s, ‖⟪v i, x⟫‖ ^ 2 ≤ ‖x‖ ^ 2 := by
   have h₂ :
-    (∑ i ∈ s, ∑ j ∈ s, ⟪v i, x⟫ * ⟪x, v j⟫ * ⟪v j, v i⟫) = (∑ k ∈ s, ⟪v k, x⟫ * ⟪x, v k⟫ : 𝕜) := by
-    exact hv.inner_left_right_finset
+    (∑ i ∈ s, ∑ j ∈ s, ⟪v i, x⟫ * ⟪x, v j⟫ * ⟪v j, v i⟫) = (∑ k ∈ s, ⟪v k, x⟫ * ⟪x, v k⟫ : 𝕜) :=
+    hv.inner_left_right_finset
   have h₃ : ∀ z : 𝕜, re (z * conj z) = ‖z‖ ^ 2 := by
     intro z
     simp only [mul_conj]
