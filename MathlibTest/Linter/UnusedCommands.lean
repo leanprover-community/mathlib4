@@ -16,8 +16,10 @@ set_option linter.unusedCommands true
 
 open Lean Elab Command Linter Mathlib.Linter.UnusedCommands in
 /-- `lint source` runs the `unusedCommands` linter on the commands in `source`. If the linter flags
-some commands, then `lint` also shows the text that remains after removing them. -/
-meta partial def lint (source : String) : CommandElabM Unit := do
+some commands, then `lint` also shows the text that remains after removing them. The linter behaves
+as on the command line, or as in the editor if `inServer` is `true`, no matter where the test
+runs. -/
+meta partial def lint (source : String) (inServer : Bool := false) : CommandElabM Unit := do
   let env ← getEnv
   let ictx := Parser.mkInputContext source "<input>"
   let rec parse (state : Parser.ModuleParserState) (messages : MessageLog) (cmds : Array Syntax) :
@@ -25,11 +27,12 @@ meta partial def lint (source : String) : CommandElabM Unit := do
     let (cmd, state, messages) := Parser.parseCommand ictx { env, options := {} } state messages
     if Parser.isTerminalCommand cmd then cmds else parse state messages (cmds.push cmd)
   let cmds := parse {} {} #[]
-  withReader ({ · with fileMap := ictx.fileMap }) <| unusedCommands.run cmds
+  withScope (fun scope => { scope with opts := Elab.inServer.set scope.opts inServer }) do
+    withReader ({ · with fileMap := ictx.fileMap }) <| unusedCommands.run cmds
   -- Apply the last edit first, so that the positions of the other ones stay valid.
   let mut result := source
   let opts ← getLinterOptions
-  for block in (unusedBlocks cmds).reverse do
+  for block in (unusedBlocks cmds (complete := !inServer)).reverse do
     unless getLinterValue block.option opts do continue
     if let some (range, newText) := block.edit? source then
       result := String.Pos.Raw.extract result 0 range.start ++ newText ++
@@ -476,6 +479,36 @@ theorem X : True := trivial
 section
 open Nat
 set_option linter.unusedCommands true
+"
+
+-- In the editor, the linter does not flag the last `open`, since the file may not be finished. It
+-- still flags the section.
+/--
+warning: These commands are unused:
+  section
+  variable (n : Nat)
+  end
+
+Hint: Their scope ends before another command could use them.
+  [apply] Remove the unused commands
+
+Note: This linter can be disabled with `set_option linter.unusedCommands false`
+---
+info: After the edit:
+namespace A
+theorem X : True := trivial
+variable (m : Nat)
+open Nat
+<end of file>
+-/
+#guard_msgs in
+run_cmd lint (inServer := true) "namespace A
+theorem X : True := trivial
+variable (m : Nat)
+section
+variable (n : Nat)
+end
+open Nat
 "
 
 /-! ## Blank lines and comments -/

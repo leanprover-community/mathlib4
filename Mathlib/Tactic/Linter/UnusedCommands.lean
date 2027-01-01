@@ -62,6 +62,10 @@ The end of the module closes all the scopes, with two exceptions. The linter nev
 not flag a `set_option` that reaches the end of the module, since module linters read their options
 there.
 
+In the editor, the end of the module does not close any scope, since you may still be writing the
+module. Otherwise, the linter would flag an `open` as soon as you write it. Lean sets the option
+`Elab.inServer` in the editor.
+
 A command `A in B` is short for `section A B end`. Thus, if both `A` and `B` only change the scope,
 then the command is unused, no matter what follows. An example is `open Nat in variable (n : Nat)`.
 The exception is when `B` is a `local notation` or an `attribute`: Lean keeps their effect until the
@@ -220,9 +224,10 @@ structure OpenScope where
 def OpenScope.markUsed (s : OpenScope) : OpenScope :=
   { s with pending := #[], used := true }
 
-/-- `findUnused cmds` returns the verdict about each command in `cmds`. The input `cmds` should
-consist of all the commands of a module, in order. -/
-def findUnused (cmds : Array Syntax) : Array Verdict := Id.run do
+/-- `findUnused cmds complete` returns the verdict about each command in `cmds`. The input `cmds`
+should consist of all the commands of a module, in order. If `complete` is `false`, then more
+commands may follow, so the end of `cmds` does not close any scope. -/
+def findUnused (cmds : Array Syntax) (complete : Bool) : Array Verdict := Id.run do
   let mut verdicts : Array Verdict := Array.replicate cmds.size .needed
   -- The scopes that are currently open. The first one is the scope of the whole module.
   let mut scopes : Array OpenScope := #[{}]
@@ -295,6 +300,7 @@ def findUnused (cmds : Array Syntax) : Array Verdict := Id.run do
     else
       scopes := scopes.modify (scopes.size - 1) fun s => { s with cmds := s.cmds.push i }
       scopes := scopes.map (·.markUsed)
+  unless complete do return verdicts
   -- The end of the module closes the remaining scopes.
   for s in scopes do
     for j in s.pending do
@@ -322,9 +328,10 @@ def UnusedBlock.option (block : UnusedBlock) : Lean.Option Bool :=
     linter.unusedCommands.tryHarder
 
 /-- Collect the commands that the linter flags, in the order in which they appear. Unused commands
-form maximal blocks, while each pair `end X` and `namespace X` is a block of its own. -/
-def unusedBlocks (cmds : Array Syntax) : Array UnusedBlock := Id.run do
-  let verdicts := findUnused cmds
+form maximal blocks, while each pair `end X` and `namespace X` is a block of its own. See
+`findUnused` for the meaning of `complete`. -/
+def unusedBlocks (cmds : Array Syntax) (complete : Bool) : Array UnusedBlock := Id.run do
+  let verdicts := findUnused cmds complete
   let mut blocks : Array UnusedBlock := #[]
   let mut block : UnusedBlock := {}
   for i in [0:cmds.size] do
@@ -435,7 +442,8 @@ def unusedCommands : ModuleLinter where run cmds := do
       getLinterValue linter.unusedCommands.tryHarder opts do
     return
   let source := (← getFileMap).source
-  for block in unusedBlocks cmds do
+  let complete := !Elab.inServer.get (← getOptions)
+  for block in unusedBlocks cmds complete do
     unless getLinterValue block.option opts do continue
     let some (range, newText) := block.edit? source | continue
     let (warning, hint, label) := block.messages
