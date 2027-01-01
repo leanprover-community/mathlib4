@@ -595,14 +595,19 @@ instance (μ : Measure α) (f : α → β) [SFinite μ] : SFinite (μ.map f) := 
   · rw [← sum_sfiniteSeq μ] at H ⊢
     rw [map_sum H]
     infer_instance
-  · obtain rfl | hμ := eq_or_ne μ 0
-    · rw [Measure.map_zero]; infer_instance
-    rw [map_of_not_aemeasurable_of_ne_zero H hμ]
+  · rw [map_of_not_aemeasurable H]
     have : Nonempty β := by
       contrapose! H
       exact (measurable_of_empty_codomain f).aemeasurable
-    have : IsFiniteMeasure (dirac Classical.ofNonempty : Measure β) := isFiniteMeasure_dirac
-    infer_instance
+    rcases eq_top_or_lt_top (μ univ) with h | h
+    · have : μ univ • (dirac Classical.ofNonempty : Measure β) =
+        Measure.sum (fun (n : ℕ) ↦ dirac Classical.ofNonempty) := by ext s hs; simp [hs, h]
+      rw [this]
+      have : IsFiniteMeasure (dirac Classical.ofNonempty : Measure β) := isFiniteMeasure_dirac
+      infer_instance
+    · have : IsFiniteMeasure (μ univ • (dirac Classical.ofNonempty : Measure β)) := by
+        simp [isFiniteMeasure_iff, h]
+      infer_instance
 
 end Measure
 end MeasureTheory

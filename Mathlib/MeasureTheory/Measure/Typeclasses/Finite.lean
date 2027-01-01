@@ -120,27 +120,19 @@ theorem isFiniteMeasure_dirac {a : α} : IsFiniteMeasure (dirac a) where
   measure_univ_lt_top := by
     simp [dirac_apply_of_mem <| mem_univ a]
 
+@[simp]
+theorem Measure.isFiniteMeasure_map_iff {μ : Measure α} {f : α → β} :
+    IsFiniteMeasure (μ.map f) ↔ IsFiniteMeasure μ := by
+  simp [isFiniteMeasure_iff]
+
 @[instance]
 theorem Measure.isFiniteMeasure_map {m : MeasurableSpace α} (μ : Measure α) [IsFiniteMeasure μ]
     (f : α → β) : IsFiniteMeasure (μ.map f) := by
-  by_cases hf : AEMeasurable f μ
-  · constructor
-    rw [map_apply_of_aemeasurable hf MeasurableSet.univ]
-    exact measure_lt_top μ _
-  · obtain rfl | hμ := eq_or_ne μ 0
-    · rw [Measure.map_zero]; infer_instance
-    rw [map_of_not_aemeasurable_of_ne_zero hf hμ]
-    exact isFiniteMeasure_dirac
+  simp [isFiniteMeasure_iff]
 
-theorem Measure.isFiniteMeasure_of_map {μ : Measure α} {f : α → β}
-    (hf : AEMeasurable f μ) [IsFiniteMeasure (μ.map f)] : IsFiniteMeasure μ where
-  measure_univ_lt_top := by
-    rw [← Set.preimage_univ (f := f), ← map_apply_of_aemeasurable hf .univ]
-    exact IsFiniteMeasure.measure_univ_lt_top
-
-theorem Measure.isFiniteMeasure_map_iff {μ : Measure α} {f : α → β}
-    (hf : AEMeasurable f μ) : IsFiniteMeasure (μ.map f) ↔ IsFiniteMeasure μ :=
-  ⟨fun _ ↦ isFiniteMeasure_of_map hf, fun _ ↦ isFiniteMeasure_map μ f⟩
+theorem Measure.isFiniteMeasure_of_map {μ : Measure α} (f : α → β)
+    [h : IsFiniteMeasure (μ.map f)] : IsFiniteMeasure μ := by
+  simpa [isFiniteMeasure_iff] using h
 
 instance IsFiniteMeasure_comap (f : β → α) [IsFiniteMeasure μ] : IsFiniteMeasure (μ.comap f) where
   measure_univ_lt_top :=

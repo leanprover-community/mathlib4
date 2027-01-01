@@ -46,7 +46,7 @@ lemma IdentDistrib.prodMk [IsFiniteMeasure μ]
   map_eq := by
     have : IsFiniteMeasure ν := by
       have : IsFiniteMeasure (ν.map Z) := by rw [← hXZ.map_eq]; infer_instance
-      exact Measure.isFiniteMeasure_of_map hXZ.aemeasurable_snd
+      exact Measure.isFiniteMeasure_of_map Z
     rw [hXY.map_prod_eq_prod_map_map hXZ.aemeasurable_fst hYW.aemeasurable_fst,
       hZW.map_prod_eq_prod_map_map hXZ.aemeasurable_snd hYW.aemeasurable_snd,
       hXZ.map_eq, hYW.map_eq]

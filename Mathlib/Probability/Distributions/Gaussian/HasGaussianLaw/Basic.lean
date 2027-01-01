@@ -57,7 +57,7 @@ lemma IsGaussian.hasGaussianLaw_id {μ : Measure E} [IsGaussian μ] : HasGaussia
 
 lemma HasGaussianLaw.isProbabilityMeasure (hX : HasGaussianLaw X P) : IsProbabilityMeasure P :=
     haveI := hX.isGaussian_map
-    P.isProbabilityMeasure_of_map hX.aemeasurable
+    P.isProbabilityMeasure_of_map X
 
 variable {mE} in
 lemma HasLaw.hasGaussianLaw {μ : Measure E} (hX : HasLaw X μ P) [IsGaussian μ] :

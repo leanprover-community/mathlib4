@@ -66,8 +66,9 @@ theorem aeconst_of_forall_preimage_smul_ae_eq [SMul G α] [ErgodicSMul G α μ] 
     exact Measure.tendsto_ae_map (hG g) |>.eventually hst.symm
   · -- If one of the maps is not a.e. measurable, then `μ` is a Dirac measure.
     obtain ⟨g, hg⟩ := hG
-    obtain ⟨x, rfl⟩ := exists_eq_dirac_of_not_aemeasurable_smul hg
-    exact eventuallyEmptyOrUniv_ae_dirac hm
+    obtain ⟨x, hx⟩ := exists_eq_smul_dirac_of_not_aemeasurable_smul hg
+    rw [hx] at hm ⊢
+    exact eventuallyEmptyOrUniv_ae_smul_dirac hm
 
 section Group
 

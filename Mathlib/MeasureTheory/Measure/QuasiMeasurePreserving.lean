@@ -104,7 +104,7 @@ protected theorem congr (hf : QuasiMeasurePreserving f μa μb) {f' : α → β}
 theorem smul_measure {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
     (hf : QuasiMeasurePreserving f μa μb) (c : R) : QuasiMeasurePreserving f (c • μa) (c • μb) :=
   ⟨hf.aemeasurable.smul_measure c, by
-    rw [Measure.map_smul _ hf.aemeasurable]
+    rw [Measure.map_smul]
     exact hf.absolutelyContinuous.smul c⟩
 
 theorem ae_map_le (h : QuasiMeasurePreserving f μa μb) : ae (μa.map f) ≤ ae μb :=

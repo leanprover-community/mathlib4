@@ -409,14 +409,9 @@ theorem map_matrix_volume_pi_eq_smul_volume_pi [DecidableEq ι] {M : Matrix ι �
     simp_rw [Matrix.TransvectionStruct.det, _root_.inv_one, abs_one, ENNReal.ofReal_one, one_smul,
       (volume_preserving_transvectionStruct _).map_eq]
   · intro A B _ _ IHA IHB
-    rw [mulVecLin_mul, det_mul, LinearMap.coe_comp, ← Measure.map_map, IHB, Measure.map_smul, IHA,
-      smul_smul, ← ENNReal.ofReal_mul (abs_nonneg _), ← abs_mul, mul_comm, mul_inv]
-    · apply Continuous.aemeasurable
-      apply LinearMap.continuous_on_pi
-    · apply Continuous.measurable
-      apply LinearMap.continuous_on_pi
-    · apply Continuous.measurable
-      apply LinearMap.continuous_on_pi
+    rw [mulVecLin_mul, det_mul, LinearMap.coe_comp, ← Measure.map_map (by fun_prop) (by fun_prop),
+      IHB, Measure.map_smul, IHA, smul_smul, ← ENNReal.ofReal_mul (abs_nonneg _), ← abs_mul,
+      mul_comm, mul_inv]
 
 /-- Any invertible linear map rescales Lebesgue measure through the absolute value of its
 determinant. -/
