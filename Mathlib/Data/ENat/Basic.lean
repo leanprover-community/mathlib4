@@ -173,10 +173,6 @@ theorem natSucc_ofNat (n : ℕ) [n.AtLeastTwo] : natSucc ofNat(n) = n + 1 :=
   rfl
 
 @[simp]
-theorem _root_.Nat.predENat_one : (1).predENat = 0 :=
-  rfl
-
-@[simp]
 theorem recTopCoe_zero {C : ℕ∞ → Sort*} (d : C ⊤) (f : ∀ a : ℕ, C a) : @recTopCoe C d f 0 = f 0 :=
   rfl
 
