@@ -299,8 +299,7 @@ instance instMulLeftMono [Mul α] [MulLeftMono α] :
   rw [← coe_mul _ c, ← coe_mul, coe_le_coe]
   exact mul_le_mul_right hbc' _
 
-instance addLeftMono [AddZeroClass α] [AddLeftMono α] [IsBotZeroClass α] :
-    AddLeftMono (WithZero α) := by
+instance [AddZeroClass α] [AddLeftMono α] [IsBotZeroClass α] : AddLeftMono (WithZero α) := by
   refine ⟨fun a b c hbc => ?_⟩
   induction a
   · rwa [zero_add, zero_add]
@@ -313,6 +312,12 @@ instance addLeftMono [AddZeroClass α] [AddLeftMono α] [IsBotZeroClass α] :
   · rcases WithZero.coe_le_iff.1 hbc with ⟨c, rfl, hbc'⟩
     rw [← coe_add, ← coe_add _ c, coe_le_coe]
     gcongr
+
+@[deprecated "This is now an instance using `IsBotZeroClass`" +typeChanged (since := "2027-01-01")]
+protected lemma addLeftMono [AddZeroClass α] [AddLeftMono α] (h : ∀ a : α, 0 ≤ a) :
+    AddLeftMono (WithZero α) :=
+  have : IsBotZeroClass α := { isBot_zero := h }
+  inferInstance
 
 instance instExistsAddOfLE [Add α] [ExistsAddOfLE α] : ExistsAddOfLE (WithZero α) where
   exists_add_of_le {a b} := by
@@ -476,9 +481,15 @@ Mathematicians might be more likely to use the order-dual version, where all
 elements are ≤ 1 and then 1 is the top element.
 -/
 /-- If `0` is the least element in `α`, then `WithZero α` is an ordered `AddMonoid`. -/
-instance isOrderedAddMonoid [AddCommMonoid α] [PartialOrder α] [IsOrderedAddMonoid α]
-    [IsBotZeroClass α] : IsOrderedAddMonoid (WithZero α) :=
-  ⟨fun _ _ ↦ add_le_add_left, by simpa [add_comm] using fun _ _ ↦ add_le_add_left⟩
+instance [AddCommMonoid α] [PartialOrder α] [IsOrderedAddMonoid α] [IsBotZeroClass α] :
+    IsOrderedAddMonoid (WithZero α) :=
+  ⟨fun _ _ ↦ add_le_add_left, fun _ _ ↦ add_le_add_right⟩
+
+@[deprecated "This is now an instance using `IsBotZeroClass`" +typeChanged (since := "2027-01-01")]
+protected lemma isOrderedAddMonoid [AddCommMonoid α] [PartialOrder α] [IsOrderedAddMonoid α]
+    (h : ∀ a : α, 0 ≤ a) : IsOrderedAddMonoid (WithZero α) :=
+  have : IsBotZeroClass α := { isBot_zero := h }
+  inferInstance
 
 /-- Adding a new zero to a canonically ordered additive monoid produces another one. -/
 instance instCanonicallyOrderedAdd [AddZeroClass α] [Preorder α] [CanonicallyOrderedAdd α] :
