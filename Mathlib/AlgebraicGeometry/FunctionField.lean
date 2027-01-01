@@ -104,24 +104,19 @@ noncomputable instance (R : CommRingCat.{u}) [IsDomain R] :
     Algebra R (Spec R).functionField :=
   (StructureSheaf.toStalk R _).hom.toAlgebra
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem genericPoint_eq_bot_of_affine (R : CommRingCat) [IsDomain R] :
     genericPoint (Spec R) = (⊥ : PrimeSpectrum R) := by
-  apply (genericPoint_spec (Spec R)).eq
-  rw [isGenericPoint_def]
-  rw [← PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, PrimeSpectrum.vanishingIdeal_singleton]
-  rw [← PrimeSpectrum.zeroLocus_singleton_zero]
-  rfl
+  have h : IsGenericPoint (⊥ : PrimeSpectrum R) Set.univ := by
+    simp [isGenericPoint_def, PrimeSpectrum.closure_singleton]
+  exact (genericPoint_spec (Spec R)).eq h
 
 instance functionField_isFractionRing_of_affine (R : CommRingCat.{u}) [IsDomain R] :
     IsFractionRing R (Spec R).functionField := by
   convert StructureSheaf.IsLocalization.to_stalk R (genericPoint (Spec R))
   delta IsFractionRing IsLocalization.AtPrime
   congr! 1
-  rw [genericPoint_eq_bot_of_affine]
-  ext
-  exact mem_nonZeroDivisors_iff_ne_zero
+  simp [Ideal.primeCompl_bot]
 
 instance {X : Scheme} [IsIntegral X] {U : X.Opens} [Nonempty U] :
     IsIntegral U :=
@@ -135,7 +130,7 @@ theorem IsAffineOpen.primeIdealOf_genericPoint {X : Scheme} [IsIntegral X] {U : 
       genericPoint (Spec Γ(X, U)) := by
   rw [IsAffineOpen.primeIdealOf, ← genericPoint_eq_of_isOpenImmersion hU.isoSpec.hom]
   congr 1
-  exact Subtype.ext (genericPoint_eq_of_isOpenImmersion U.ι).symm
+  exact U.ι.isOpenEmbedding.injective (genericPoint_eq_of_isOpenImmersion U.ι).symm
 
 theorem functionField_isFractionRing_of_isAffineOpen [IsIntegral X] (U : X.Opens)
     (hU : IsAffineOpen U) [Nonempty U] :
@@ -146,8 +141,7 @@ theorem functionField_isFractionRing_of_isAffineOpen [IsIntegral X] (U : X.Opens
       ⟨genericPoint X,
         (((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U›))⟩
     using 1
-  rw [hU.primeIdealOf_genericPoint, genericPoint_eq_bot_of_affine]
-  ext; exact mem_nonZeroDivisors_iff_ne_zero
+  simp [hU.primeIdealOf_genericPoint, Ideal.primeCompl_bot]
 
 instance (x : X) : IsAffine (X.affineCover.X x) :=
   AlgebraicGeometry.isAffine_Spec _
