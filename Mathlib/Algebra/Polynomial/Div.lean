@@ -775,7 +775,7 @@ lemma leadingCoeff_divByMonic_of_monic (hmonic : q.Monic)
     simpa [divByMonic_eq_zero_iff hmonic, hmonic.leadingCoeff,
       Nat.WithBot.one_le_iff_zero_lt] using hdegree
   nth_rw 2 [← modByMonic_add_div p q]
-  rw [leadingCoeff_add_of_degree_lt, leadingCoeff_monic_mul hmonic]
+  rw [leadingCoeff_add_eq_right_of_degree_lt, leadingCoeff_monic_mul hmonic]
   rw [degree_mul' h, degree_add_divByMonic hmonic hdegree]
   exact (degree_modByMonic_lt p hmonic).trans_le hdegree
 

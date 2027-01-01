@@ -5,6 +5,7 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 -/
 module
 
+public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Algebra.Polynomial.Degree.Defs
 
@@ -229,6 +230,38 @@ theorem degree_add_eq_of_leadingCoeff_add_ne_zero (h : leadingCoeff p + leadingC
     | Or.inr (Or.inr hlt) => by
       rw [degree_add_eq_left_of_degree_lt hlt, max_eq_left_of_lt hlt]
 
+theorem natDegree_add_eq_of_leadingCoeff_add_ne_zero (h : leadingCoeff p + leadingCoeff q ≠ 0) :
+    natDegree (p + q) = max p.natDegree q.natDegree := by
+  rw [natDegree, degree_add_eq_of_leadingCoeff_add_ne_zero h]
+  exact Monotone.map_max <| WithBot.unbotD_bot_monotone ℕ
+
+lemma degree_add_of_leadingCoeff_mem_addSubmonoid [SetLike S R] [AddSubmonoidClass S R] {M : S}
+    [Subsingleton (AddUnits M)] {f g : R[X]} (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) :
+    (f + g).degree = max f.degree g.degree := by
+  rcases eq_or_ne f 0 with rfl | hf'
+  · simp
+  refine degree_add_eq_of_leadingCoeff_add_ne_zero ?_
+  contrapose hf'
+  have : ⟨_, hf⟩ = (0 : M) := isAddUnit_iff_eq_zero.mp
+    (IsAddUnit.of_add_eq_zero ⟨_, hg⟩ (Subtype.ext (by simp [hf'])))
+  simpa [← Subtype.coe_inj] using this
+
+lemma degree_add_of_leadingCoeff_nonneg [PartialOrder R] [AddLeftMono R]
+    {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
+    (f + g).degree = max f.degree g.degree :=
+  degree_add_of_leadingCoeff_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf hg
+
+lemma natDegree_add_of_leadingCoeff_mem_addSubmonoid [SetLike S R] [AddSubmonoidClass S R] {M : S}
+    [Subsingleton (AddUnits M)] {f g : R[X]} (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) :
+    (f + g).natDegree = max f.natDegree g.natDegree := by
+  rw [natDegree, degree_add_of_leadingCoeff_mem_addSubmonoid hf hg]
+  exact Monotone.map_max <| WithBot.unbotD_bot_monotone ℕ
+
+lemma natDegree_add_of_leadingCoeff_nonneg [PartialOrder R] [AddLeftMono R]
+    {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
+    (f + g).natDegree = max f.natDegree g.natDegree :=
+  natDegree_add_of_leadingCoeff_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf hg
+
 lemma natDegree_eq_of_natDegree_add_lt_left (p q : R[X])
     (H : natDegree (p + q) < natDegree p) : natDegree p = natDegree q := by
   by_contra h
@@ -259,16 +292,22 @@ theorem monic_of_natDegree_le_of_coeff_eq_one (n : ℕ) (pn : p.natDegree ≤ n)
 theorem monic_of_degree_le (n : ℕ) (pn : p.degree ≤ n) (p1 : p.coeff n = 1) : Monic p :=
   monic_of_natDegree_le_of_coeff_eq_one n (natDegree_le_of_degree_le pn) p1
 
-theorem leadingCoeff_add_of_degree_lt (h : degree p < degree q) :
+theorem leadingCoeff_add_eq_right_of_degree_lt (h : degree p < degree q) :
     leadingCoeff (p + q) = leadingCoeff q := by
   have : coeff p (natDegree q) = 0 := coeff_natDegree_eq_zero_of_degree_lt h
   simp only [leadingCoeff, natDegree_eq_of_degree_eq (degree_add_eq_right_of_degree_lt h), this,
     coeff_add, zero_add]
 
-theorem leadingCoeff_add_of_degree_lt' (h : degree q < degree p) :
+@[deprecated (since := "2026-12-27")] alias leadingCoeff_add_of_degree_lt :=
+  leadingCoeff_add_eq_right_of_degree_lt
+
+theorem leadingCoeff_add_eq_left_of_degree_lt (h : degree q < degree p) :
     leadingCoeff (p + q) = leadingCoeff p := by
   rw [add_comm]
-  exact leadingCoeff_add_of_degree_lt h
+  exact leadingCoeff_add_eq_right_of_degree_lt h
+
+@[deprecated (since := "2026-12-27")] alias leadingCoeff_add_of_degree_lt' :=
+  leadingCoeff_add_eq_left_of_degree_lt
 
 theorem leadingCoeff_add_of_degree_eq (h : degree p = degree q)
     (hlc : leadingCoeff p + leadingCoeff q ≠ 0) :
@@ -277,6 +316,63 @@ theorem leadingCoeff_add_of_degree_eq (h : degree p = degree q)
     apply natDegree_eq_of_degree_eq
     rw [degree_add_eq_of_leadingCoeff_add_ne_zero hlc, h, max_self]
   simp only [leadingCoeff, this, natDegree_eq_of_degree_eq h, coeff_add]
+
+lemma leadingCoeff_add_eq_right_of_natDegree_lt {f g : R[X]} (h : f.natDegree < g.natDegree) :
+    (f + g).leadingCoeff = g.leadingCoeff :=
+  leadingCoeff_add_eq_right_of_degree_lt (degree_lt_degree h)
+
+lemma leadingCoeff_add_eq_left_of_natDegree_lt {f g : R[X]} (h : g.natDegree < f.natDegree) :
+    (f + g).leadingCoeff = f.leadingCoeff := by
+  rw [add_comm]
+  exact leadingCoeff_add_eq_right_of_natDegree_lt h
+
+lemma degree_eq_degree_of_natDegree_eq_natDegree {f g : R[X]} (h : f.natDegree = g.natDegree)
+    (hf : f ≠ 0) (hg : g ≠ 0) : f.degree = g.degree := by
+  rw [degree_eq_natDegree hf, degree_eq_natDegree hg, h]
+
+lemma leadingCoeff_add_eq_of_natDegree_eq {f g : R[X]} (h : f.natDegree = g.natDegree)
+    (hlc : f.leadingCoeff + g.leadingCoeff ≠ 0) :
+    (f + g).leadingCoeff = f.leadingCoeff + g.leadingCoeff := by
+  rcases eq_or_ne f 0 with rfl | hf
+  · simp
+  rcases eq_or_ne g 0 with rfl | hg
+  · simp
+  exact leadingCoeff_add_of_degree_eq (degree_eq_degree_of_natDegree_eq_natDegree h hf hg) hlc
+
+lemma leadingCoeff_add_mem_addSubmonoid [SetLike S R] [AddSubmonoidClass S R] {M : S}
+    [Subsingleton (AddUnits M)] {f g : R[X]} (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) :
+    (f + g).leadingCoeff ∈ M := by
+  rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
+  rotate_right
+  · exact leadingCoeff_add_eq_left_of_natDegree_lt h ▸ hf
+  · exact leadingCoeff_add_eq_right_of_natDegree_lt h ▸ hg
+  rcases eq_or_ne f 0 with rfl | hf'
+  · simp [hg]
+  rcases eq_or_ne g 0 with rfl | hg'
+  · simp [hf]
+  rw [leadingCoeff_add_eq_of_natDegree_eq h]
+  · exact add_mem hf hg
+  contrapose hf'
+  have : ⟨_, hf⟩ = (0 : M) := isAddUnit_iff_eq_zero.mp
+    (IsAddUnit.of_add_eq_zero ⟨_, hg⟩ (Subtype.ext (by simp [hf'])))
+  simpa [← Subtype.coe_inj] using this
+
+lemma leadingCoeff_add_nonneg [PartialOrder R] [AddLeftMono R]
+    {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
+    0 ≤ (f + g).leadingCoeff := leadingCoeff_add_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf hg
+
+lemma inf_leadingCoeff_le_leadingCoeff_add [SemilatticeInf R] [AddLeftMono R]
+    {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
+    f.leadingCoeff ⊓ g.leadingCoeff ≤ (f + g).leadingCoeff := by
+  rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
+  rotate_right
+  · exact inf_le_of_left_le (le_of_eq (leadingCoeff_add_eq_left_of_natDegree_lt h).symm)
+  · exact inf_le_of_right_le (le_of_eq (leadingCoeff_add_eq_right_of_natDegree_lt h).symm)
+  refine inf_le_of_left_le ?_
+  have := natDegree_add_of_leadingCoeff_nonneg hf hg
+  rw [← h, max_self] at this
+  rw [leadingCoeff, leadingCoeff, this, coeff_add, ← leadingCoeff, h, ← leadingCoeff]
+  exact le_add_of_nonneg_right hg
 
 @[simp]
 theorem coeff_mul_degree_add_degree (p q : R[X]) :
@@ -555,12 +651,12 @@ theorem natDegree_sub_C {a : R} : natDegree (p - C a) = natDegree p := by
 theorem leadingCoeff_sub_of_degree_lt (h : Polynomial.degree q < Polynomial.degree p) :
     (p - q).leadingCoeff = p.leadingCoeff := by
   rw [← q.degree_neg] at h
-  rw [sub_eq_add_neg, leadingCoeff_add_of_degree_lt' h]
+  rw [sub_eq_add_neg, leadingCoeff_add_eq_left_of_degree_lt h]
 
 theorem leadingCoeff_sub_of_degree_lt' (h : Polynomial.degree p < Polynomial.degree q) :
     (p - q).leadingCoeff = -q.leadingCoeff := by
   rw [← q.degree_neg] at h
-  rw [sub_eq_add_neg, leadingCoeff_add_of_degree_lt h, leadingCoeff_neg]
+  rw [sub_eq_add_neg, leadingCoeff_add_eq_right_of_degree_lt h, leadingCoeff_neg]
 
 theorem leadingCoeff_sub_of_degree_eq (h : degree p = degree q)
     (hlc : leadingCoeff p ≠ leadingCoeff q) :

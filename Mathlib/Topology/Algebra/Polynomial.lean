@@ -105,7 +105,7 @@ theorem tendsto_abv_eval₂_atTop {R S k α : Type*} [Semiring R] [Ring S]
     rw [leadingCoeff_mul_X] at hf
     simpa [abv_mul abv] using (ihp hf).atTop_mul_atTop₀ hz
   · intro _ a hd ihp hf
-    rw [add_comm, leadingCoeff_add_of_degree_lt (degree_C_le.trans_lt hd)] at hf
+    rw [leadingCoeff_add_eq_left_of_degree_lt (degree_C_le.trans_lt hd)] at hf
     refine .atTop_of_add_const (abv (-f a)) ?_
     refine tendsto_atTop_mono (fun _ => abv_add abv _ _) ?_
     simpa using ihp hf

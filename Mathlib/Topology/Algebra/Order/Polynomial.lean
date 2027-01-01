@@ -43,7 +43,7 @@ theorem tendsTo_atTop_div_nhds_leadingCoeff [TopologicalSpace F] [OrderTopology 
   | ha _ a _ hdeg _ ih =>
     convert ih.add ((tendsto_pow_neg_atTop hdeg.ne').const_mul a)
     · grind [eval_add, eval_C, zpow_neg, zpow_natCast]
-    · simp_all [leadingCoeff_add_of_degree_lt' (degree_lt_degree _)]
+    · simp_all [leadingCoeff_add_eq_left_of_degree_lt (degree_lt_degree _)]
   | hX _ _ ih =>
     convert ih.congr' _ using 2
     · simp
