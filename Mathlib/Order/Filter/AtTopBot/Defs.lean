@@ -8,6 +8,7 @@ module
 public import Mathlib.Order.Filter.Basic
 
 import Mathlib.Data.Set.Piecewise
+import Mathlib.Order.Filter.Ker
 
 /-!
 # Definition of `Filter.atTop` and `Filter.atBot` filters
@@ -95,6 +96,15 @@ lemma atTop_eq_generate_of_forall_exists_le [Preorder α] {s : Set α} (hs : ∀
     have A : Ici y ∈ generate (Ici '' s) := mem_generate_of_mem (mem_image_of_mem _ ys)
     have B : Ici y ⊆ Ici x := Ici_subset_Ici.2 hy
     exact sets_of_superset (generate (Ici '' s)) A B
+
+@[to_dual]
+theorem ker_atTop_eq_setOf_isTop [Preorder α] : (atTop : Filter α).ker = {x | IsTop x} := by
+  ext x
+  simp [atTop, ker_iInf, IsTop]
+
+@[to_dual (attr := simp)]
+theorem ker_atTop [Preorder α] [NoTopOrder α] : (atTop : Filter α).ker = ∅ := by
+  simp [ker_atTop_eq_setOf_isTop]
 
 @[to_dual]
 lemma atTop_eq_generate_of_not_bddAbove [LinearOrder α] {s : Set α} (hs : ¬ BddAbove s) :
