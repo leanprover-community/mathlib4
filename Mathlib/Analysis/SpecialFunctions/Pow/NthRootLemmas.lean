@@ -28,11 +28,11 @@ variable {n a b guess fuel : ℕ}
 
 @[simp]
 theorem nthRoot_zero_right (h : n ≠ 0) : nthRoot n 0 = 0 := by
-  rcases n with - | - | - <;> grind [nthRoot, nthRoot.go]
+  rcases n with - | - | - <;> simp_all [nthRoot]
 
 @[simp]
 theorem nthRoot_one_right : nthRoot n 1 = 1 := by
-  rcases n with - | - | - <;> simp [nthRoot, nthRoot.go, Nat.add_comm 1]
+  rcases n with - | - | - <;> simp [nthRoot]
 
 private theorem nthRoot.pow_go_le (hle : guess ≤ fuel) (n a : ℕ) :
     go n a fuel guess ^ (n + 2) ≤ a := by
@@ -55,7 +55,13 @@ private theorem nthRoot.pow_go_le (hle : guess ≤ fuel) (n a : ℕ) :
 /-- `nthRoot n a ^ n ≤ a` unless both `n` and `a` are zeros. -/
 @[simp]
 theorem pow_nthRoot_le_iff : nthRoot n a ^ n ≤ a ↔ n ≠ 0 ∨ a ≠ 0 := by
-  rcases n with - | - | - <;> first | grind | simp [nthRoot, nthRoot.pow_go_le]
+  match n with
+  | 0 | 1 => grind [nthRoot]
+  | n + 2 =>
+    rw [nthRoot]
+    split_ifs
+    · cases a <;> simp
+    · simp [nthRoot.pow_go_le]
 
 alias ⟨_, pow_nthRoot_le⟩ := pow_nthRoot_le_iff
 
@@ -117,13 +123,24 @@ private theorem nthRoot.lt_pow_go_succ (hlt : a < (guess + 1) ^ (n + 2)) :
     case neg =>
       assumption
 
+/-- `2 ^ (a.log2 / n + 1)` is a strict upper estimate on `√[n] a`. -/
+private theorem nthRoot.lt_pow_guess (hn : n ≠ 0) (a : ℕ) : a < (2 ^ (a.log2 / n + 1)) ^ n :=
+  calc a < 2 ^ (a.log2 + 1) := Nat.lt_log2_self
+    _ ≤ 2 ^ ((a.log2 / n + 1) * n) := by
+      gcongr 2 ^ ?_
+      exact Nat.lt_mul_of_div_lt (Nat.lt_add_one _) (Nat.pos_of_ne_zero hn)
+    _ = (2 ^ (a.log2 / n + 1)) ^ n := Nat.pow_mul ..
+
 theorem lt_pow_nthRoot_add_one (hn : n ≠ 0) (a : ℕ) : a < (nthRoot n a + 1) ^ n := by
   match n, hn with
   | 1, _ => simp
   | n + 2, hn =>
-    simp only [nthRoot]
-    apply nthRoot.lt_pow_go_succ
-    exact a.lt_succ_self.trans_le (Nat.le_self_pow hn _)
+    rw [nthRoot]
+    split_ifs with h
+    · cases a with
+      | zero => simp
+      | succ a => simpa using (Nat.log2_lt a.succ_ne_zero).1 h
+    · exact nthRoot.lt_pow_go_succ <| (nthRoot.lt_pow_guess hn a).trans_le (by gcongr; simp)
 
 @[simp]
 theorem le_nthRoot_iff (hn : n ≠ 0) : a ≤ nthRoot n b ↔ a ^ n ≤ b := by
