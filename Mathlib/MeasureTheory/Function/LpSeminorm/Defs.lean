@@ -192,7 +192,7 @@ and to `essSup ‖f‖ μ` for `p = ∞`.
 
 This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`.
 -/
-noncomputable def lpNorm (f : α → E) (p : ℝ≥0∞) (μ : Measure α) : ℝ :=
+def lpNorm (f : α → E) (p : ℝ≥0∞) (μ : Measure α) : ℝ :=
   (eLpNorm f p μ).toReal
 
 end Homogeneous

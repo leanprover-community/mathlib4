@@ -80,7 +80,7 @@ def equivCompletion : adicCompletion K v ≃ (v.valuation K).Completion where
   left_inv _ := rfl
   right_inv _ := rfl
 
-noncomputable instance : Field (adicCompletion K v) := fast_instance% (equivCompletion K v).field
+instance : Field (adicCompletion K v) := fast_instance% (equivCompletion K v).field
 
 /-- `adicCompletion.toCompletion` as a ring isomorphism onto the underlying completion. -/
 @[simps! apply]
@@ -107,7 +107,7 @@ theorem toCompletion_surjective : Function.Surjective (toCompletion (K := K) (v 
 theorem ofCompletion_surjective : Function.Surjective (ofCompletion (K := K) (v := v)) :=
   (equivCompletion K v).symm.surjective
 
-noncomputable instance : UniformSpace (adicCompletion K v) := .comap toCompletion inferInstance
+instance : UniformSpace (adicCompletion K v) := .comap toCompletion inferInstance
 
 theorem isUniformInducing_toCompletion :
     IsUniformInducing (toCompletion (K := K) (v := v)) := ⟨rfl⟩
@@ -117,7 +117,7 @@ instance : IsUniformAddGroup (adicCompletion K v) :=
 
 /-- The `v`-adic valuation on `adicCompletion K v`, transported from the completion along `equiv`.
 -/
-noncomputable def valuation : Valuation (adicCompletion K v) ℤᵐ⁰ :=
+def valuation : Valuation (adicCompletion K v) ℤᵐ⁰ :=
   (Valuation.extension (WithVal.valuation (v.valuation K))).comap (equiv K v).toRingHom
 
 @[simp] theorem valuationExtension_toCompletion (x : adicCompletion K v) :
@@ -149,7 +149,7 @@ def valueGroupMulEquiv :
 /-- The value group with zero `(valuation K v).ValueGrou₀` of the canonical valuation on
 `v.adicCompletion K` is multiplicatively order isomorphic to the value group with zero of the
 valuation of `K` extended to `v.adicCompletion K`. -/
-noncomputable def valueGroupOrderMonoidIso :
+def valueGroupOrderMonoidIso :
     (valuation K v).ValueGroup₀ ≃*o
       (Valuation.extension (WithVal.valuation (v.valuation K))).ValueGroup₀ where
   toFun := WithZero.map' (valueGroupMulEquiv K v)
@@ -198,11 +198,11 @@ instance : IsValuativeTopology (v.adicCompletion K) := by
   rw [vle_iff_le (valuation K v)]
   exact vle_iff_le _
 
-noncomputable instance : Valued (adicCompletion K v) ℤᵐ⁰ where
+instance : Valued (adicCompletion K v) ℤᵐ⁰ where
   v := valuation K v
   is_topological_valuation s := (valuation K v).is_topological_valuation s
 
-noncomputable instance : CompleteSpace (adicCompletion K v) :=
+instance : CompleteSpace (adicCompletion K v) :=
   ((isUniformInducing_toCompletion K v).completeSpace_congr (toCompletion_surjective K v)).mpr
     inferInstance
 
@@ -327,7 +327,7 @@ instance adicValued.uniformContinuousConstSMul :
 
 open UniformSpace in
 /-- The `S`-algebra structure on the underlying completion. -/
-noncomputable instance instAlgebraCompletion : Algebra S ((v.valuation K).Completion) where
+instance instAlgebraCompletion : Algebra S ((v.valuation K).Completion) where
   toSMul := Completion.instSMul _ _
   algebraMap := Completion.coeRingHom.comp (algebraMap S (WithVal (v.valuation K)))
   commutes' r x := by
@@ -343,7 +343,7 @@ noncomputable instance instAlgebraCompletion : Algebra S ((v.valuation K).Comple
       simp [Algebra.smul_def, Completion.algebraMap_def, WithVal.algebraMap_right_apply,
         Completion.coeRingHom]
 
-noncomputable instance : Algebra S (v.adicCompletion K) :=
+instance : Algebra S (v.adicCompletion K) :=
   fast_instance% (adicCompletion.equivCompletion K v).algebra S
 
 theorem algebraMap_adicCompletion_toCompletion (r : S) :

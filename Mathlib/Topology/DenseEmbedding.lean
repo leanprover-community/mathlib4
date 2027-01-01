@@ -228,7 +228,7 @@ variable [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
 is dense then the coercion `(↑) : s → X` automatically satisfies `IsUniformInducing` and
 `IsDenseInducing` so this gives access to the theorems satisfied by a uniform extension by simply
 mentioning the density hypothesis. -/
-noncomputable def extend (hs : Dense s) (f : s → Y) : X → Y :=
+def extend (hs : Dense s) (f : s → Y) : X → Y :=
     hs.isDenseInducing_val.extend f
 
 variable {f : s → Y}

@@ -241,10 +241,9 @@ instance {X : Scheme.{u}} (x : X) : IsPreimmersion (X.fromSpecResidueField x) :=
   rw [IsPreimmersion.comp_iff]
   infer_instance
 
-@[simps] noncomputable
+@[simps]
 instance (x : X) : (Spec (X.residueField x)).Over X := ⟨X.fromSpecResidueField x⟩
 
-noncomputable
 instance (x : X) : (Spec (X.residueField x)).CanonicallyOver X where
 
 @[reassoc (attr := simp)]
@@ -295,7 +294,6 @@ variable (R : CommRingCat) (x : Spec R)
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The residue fields of `Spec R` are isomorphic to `Ideal.ResidueField`. -/
-noncomputable
 def Spec.residueFieldIso :
     (Spec R).residueField x ≅ ↧x.asIdeal.ResidueField :=
   (IsLocalRing.ResidueField.mapEquiv
@@ -343,7 +341,7 @@ instance Spec.isIso_Γevaluation {k : Type u} [Field k] (x : Spec (.of k)) :
 /-- For a field `k`, the residue field of `Spec k` at any point `x` is canonically isomorphic
 to `k`. -/
 @[simps! -isSimp inv]
-noncomputable def Spec.residueFieldIsoOfField {k : Type u} [Field k] (x : Spec (.of k)) :
+def Spec.residueFieldIsoOfField {k : Type u} [Field k] (x : Spec (.of k)) :
     (Spec (.of k)).residueField x ≅ .of k :=
   (asIso ((Spec (.of k)).Γevaluation x)).symm ≪≫ Scheme.ΓSpecIso (.of k)
 

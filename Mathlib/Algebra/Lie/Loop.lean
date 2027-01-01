@@ -77,7 +77,7 @@ def loopAlgebraEquivLaurent :
 namespace LoopAlgebra
 
 open DirectSum in
-noncomputable instance [DecidableEq A] [AddCommMonoid A] :
+instance [DecidableEq A] [AddCommMonoid A] :
     GradedLieAlgebra (fun a : A ↦ (decomposeTensor (AddMonoidAlgebra.grade R) L a)) where
   bracket_mem i j xi xj hi hj := by
     rw [decomposeTensor_apply] at hi hj ⊢

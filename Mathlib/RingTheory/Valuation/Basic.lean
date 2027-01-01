@@ -833,7 +833,7 @@ open MonoidWithZeroHom MonoidWithZeroHom.valueGroup MonoidWithZeroHom.ValueGroup
 `w.valueGroup`: given `x : v.valueGroup` and nonzero `a b : R` such that `(v a) * x = (v b)`,
 `valueGroupFun x` is defined as `(w b) * (w a)⁻¹`. -/
 @[no_expose]
-noncomputable def valueGroupFun (h : v.IsEquiv w) (x : v.valueGroup) : w.valueGroup :=
+def valueGroupFun (h : v.IsEquiv w) (x : v.valueGroup) : w.valueGroup :=
   letI hx := exists_mk (v : R →*₀ Γ₀) x
   valueGroup.mk (w : R →*₀ Γ'₀) hx.choose hx.choose_spec.choose
     (h.eq_zero.ne.mp hx.choose_spec.choose_spec.1) (h.eq_zero.ne.mp hx.choose_spec.choose_spec.2.1)
@@ -879,7 +879,7 @@ theorem orderMonoidIso_spec (h : v.IsEquiv w) {r s : R} (hr : v r ≠ 0) (hs : v
   simp [orderMonoidIso, valueGroupFun_spec h hr hs]
 
 /-- The isomorphism between the `ValueGroup₀`'s of two equivalent valuations. -/
-noncomputable def orderMonoidIso₀ (h : v.IsEquiv w) :
+def orderMonoidIso₀ (h : v.IsEquiv w) :
     v.ValueGroup₀ ≃*o w.ValueGroup₀ := h.orderMonoidIso.withZero
 
 @[simp]

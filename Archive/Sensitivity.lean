@@ -308,7 +308,7 @@ theorem f_matrix (p q : Q n) : |ε q (f n (e p))| = if p ∈ q.adjacent then 1 e
         Q.adj_iff_proj_adj]
 
 /-- The linear operator $`g_m` corresponding to Knuth's matrix $`B_m`. -/
-noncomputable def g (m : ℕ) : V m →ₗ[ℝ] V m.succ :=
+def g (m : ℕ) : V m →ₗ[ℝ] V m.succ :=
   LinearMap.prod (f m + √(m + 1) • LinearMap.id) LinearMap.id
 
 /-! In the following lemmas, `m` will denote a natural number. -/

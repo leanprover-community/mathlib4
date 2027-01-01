@@ -101,7 +101,7 @@ set_option backward.isDefEq.respectTransparency false in
 variable (F) in
 /-- The standard Riemannian metric on a vector space with an inner product, given by this inner
 product on each tangent space. -/
-noncomputable def riemannianMetricVectorSpace :
+def riemannianMetricVectorSpace :
     ContMDiffRiemannianMetric 𝓘(ℝ, F) ω F (fun (x : F) ↦ TangentSpace% x) where
   inner x := (innerSL ℝ (E := F) : F →L[ℝ] F →L[ℝ] ℝ)
   symm x v w := real_inner_comm _ _
@@ -124,7 +124,7 @@ noncomputable def riemannianMetricVectorSpace :
     ext v w
     simp [hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates, TangentSpace]
 
-noncomputable instance : RiemannianBundle (fun (x : F) ↦ TangentSpace% x) :=
+instance : RiemannianBundle (fun (x : F) ↦ TangentSpace% x) :=
   ⟨(riemannianMetricVectorSpace F).toRiemannianMetric⟩
 
 lemma norm_tangentSpace_vectorSpace {x : F} {v : TangentSpace% x} :

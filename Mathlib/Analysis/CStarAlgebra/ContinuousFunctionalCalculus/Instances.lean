@@ -238,7 +238,7 @@ variable (x : Unitization 𝕜 A) [CompactSpace (σₙ 𝕜 x.snd)]
 The continuous functional calculus on `Unitization 𝕜 A` obtained from a non-unital one on `A`
 (see `Unitization.continuousFunctionalCalculus`) is the composition of this homeomorphism with
 `starMap (cfcₙHom hx)`; see `Unitization.toProd_cfcHom`. -/
-noncomputable def continuousMapSpectrumHomeomorph :
+def continuousMapSpectrumHomeomorph :
     C(σ 𝕜 x, 𝕜) ≃ₜ Unitization 𝕜 C(σₙ 𝕜 x.snd, 𝕜)₀ where
   toEquiv := (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeomorphSpectrum x)).trans
     (unitizationStarAlgEquiv (σₙ 𝕜 x.snd) 𝕜).symm

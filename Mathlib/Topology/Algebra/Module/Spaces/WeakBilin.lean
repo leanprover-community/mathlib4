@@ -91,7 +91,7 @@ variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 
 /-- The canonical linear equivalence (over `𝕝`) between `WeakBilin (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)`
 and `E`. -/
-noncomputable def linearEquiv (𝕝 : Type*) [CommSemiring 𝕝] [Module 𝕝 E] :
+def linearEquiv (𝕝 : Type*) [CommSemiring 𝕝] [Module 𝕝 E] :
     WeakBilin B ≃ₗ[𝕝] E :=
   LinearEquiv.refl ..
 
@@ -99,7 +99,7 @@ noncomputable def linearEquiv (𝕝 : Type*) [CommSemiring 𝕝] [Module 𝕝 E]
 of the definitional equality between `E` and `WeakBilin B`, it is necessary to use this pairing
 instead of `B` itself when considering statements involving the weak topology induced by the
 pairing, such as the bipolar theorem. -/
-noncomputable def pairing : WeakBilin B →ₗ[𝕜] F →ₗ[𝕜] 𝕜 :=
+def pairing : WeakBilin B →ₗ[𝕜] F →ₗ[𝕜] 𝕜 :=
   (linearEquiv B 𝕜).symm.arrowCongr (.refl _ _) B
 
 variable {B}
