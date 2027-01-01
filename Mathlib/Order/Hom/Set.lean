@@ -123,24 +123,6 @@ protected def Set.univ : (Set.univ : Set α) ≃o α where
   toEquiv := Equiv.Set.univ α
   map_rel_iff' := Iff.rfl
 
-instance : LinearOrder (∅ : Set α) :=
-  .ofSubsingleton
-
-/-- Order isomorphism between `∅ : Set α` and `Empty`. -/
-protected def Set.empty (α) : (∅ : Set α) ≃o Empty where
-  toEquiv := Equiv.Set.empty α
-  map_rel_iff' := by simp
-
-/-- Order isomorphism between `∅ : Set α` and `PEmpty`. -/
-protected def Set.pempty (α) : (∅ : Set α) ≃o PEmpty where
-  toEquiv := Equiv.Set.pempty α
-  map_rel_iff' := by simp
-
-/-- Order isomorphism between `{a} : Set α` and `PUnit`. -/
-protected def Set.singleton (a : α) : ({a} : Set α) ≃o PUnit where
-  toEquiv := Equiv.Set.singleton a
-  map_rel_iff' := by simp
-
 /-- Order isomorphism between `{ x ∈ s | t x } : Set α` and `{ x : s | t x }`. -/
 protected def Set.sep (s : Set α) (t : α → Prop) :
     ({ x ∈ s | t x } : Set α) ≃o { x : s | t x } where
