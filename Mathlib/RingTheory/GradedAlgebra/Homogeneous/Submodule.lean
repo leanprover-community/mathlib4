@@ -86,7 +86,7 @@ instance : AddSubmonoidClass (HomogeneousSubmodule 𝒜 ℳ) M where
   zero_mem p := p.toSubmodule.zero_mem
   add_mem hx hy := Submodule.add_mem _ hx hy
 
-instance : SMulMemClass (HomogeneousSubmodule 𝒜 ℳ) A M where
+instance : SMulMemClass (HomogeneousSubmodule 𝒜 ℳ) A where
   smul_mem := by
     intro x r m hm
     exact Submodule.smul_mem x.toSubmodule r hm

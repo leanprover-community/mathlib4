@@ -27,7 +27,7 @@ universe u u' v v' w w'
 section NonUnitalSubalgebraClass
 
 variable {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
-variable [SetLike S A] [NonUnitalSubsemiringClass S A] [hSR : SMulMemClass S R A] (s : S)
+variable [SetLike S A] [NonUnitalSubsemiringClass S A] [hSR : SMulMemClass S R] (s : S)
 
 namespace NonUnitalSubalgebraClass
 
@@ -95,7 +95,7 @@ instance : PartialOrder (NonUnitalSubalgebra R A) := .ofSetLike (NonUnitalSubalg
 `NonUnitalSubsemiringClass` and `SMulMemClass`. -/
 @[simps]
 protected def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
-    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A]
+    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R]
     (s : S) : NonUnitalSubalgebra R A where
   carrier := s
   add_mem' := add_mem
@@ -120,7 +120,7 @@ instance instNonUnitalSubsemiringClass :
   mul_mem {s} := s.mul_mem'
   zero_mem {s} := s.zero_mem'
 
-instance instSMulMemClass : SMulMemClass (NonUnitalSubalgebra R A) R A where
+instance instSMulMemClass : SMulMemClass (NonUnitalSubalgebra R A) R where
   smul_mem {s} := s.smul_mem'
 
 theorem mem_carrier {s : NonUnitalSubalgebra R A} {x : A} : x ∈ s.carrier ↔ x ∈ s :=
