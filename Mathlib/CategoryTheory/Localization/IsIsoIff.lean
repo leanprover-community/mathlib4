@@ -7,7 +7,11 @@ module
 
 public import Mathlib.CategoryTheory.Localization.Predicate
 
-/-! ...
+/-! Properties of morphisms that exactly the inverted morphisms in the localized category
+
+If `W : MorphismProperty C`, we introduce a typeclass `W.IsIsoIff` expressing
+that `W` is precisely the class of morphisms which become isomorphisms
+in the localized category.
 
 -/
 
@@ -36,6 +40,9 @@ end Localization
 
 namespace MorphismProperty
 
+/-- If `W : MorphismProperty C`, we say it satisfies to property `W.IsIsoIff`
+if a morphism `f : X ⟶ Y` satisfies `W` iff `f` becomes an isomorphism
+in the localized category. -/
 class IsIsoIff : Prop where private mk' ::
   private mem_of_isIso_map {X Y : C} (f : X ⟶ Y) : IsIso (W.Q.map f) → W f
 

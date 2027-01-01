@@ -8,8 +8,7 @@ module
 public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 
 /-!
-# ...
-
+# Left whiskering functors as a localizer morphisms
 
 -/
 
@@ -17,11 +16,11 @@ public section
 
 namespace CategoryTheory
 
-open CategoryTheory
-
 variable {J J' C D : Type*} [Category* J] [Category* J'] [Category* C] [Category* D]
   (W : MorphismProperty C) (F : J ⥤ J')
 
+/-- If `W : MorphismProperty C` and `F : J ⥤ J'`, this is the
+left whiskering functor `(J' ⥤ C) ⥤ J ⥤ C` as a localizer morphism. -/
 @[expose, simps, implicit_reducible]
 def LocalizerMorphism.whiskeringLeft :
     LocalizerMorphism (W.functorCategory J') (W.functorCategory J) where
