@@ -134,8 +134,8 @@ end starLinearEquiv
 
 section selfAdjoint
 
-variable (R : Type*) (A : Type*) [Semiring R] [Star R] [TrivialStar R] [AddCommMonoid A]
-  [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
+variable (R A : Type*) [Semiring R] [Star R] [TrivialStar R]
+  [AddCommMonoid A] [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
 
 /-- The self-adjoint elements of a star module, as a submodule. -/
 def selfAdjoint.submodule : Submodule R A :=
@@ -149,8 +149,8 @@ end selfAdjoint
 
 section selfAdjoint_ring
 
-variable (R : Type*) (A : Type*) [Ring R] [Star R] [TrivialStar R] [AddCommGroup A]
-  [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
+variable (R A : Type*) [Ring R] [Star R] [TrivialStar R]
+  [AddCommGroup A] [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
 
 @[simp]
 theorem selfAdjoint.toAddSubgroup_submodule :
@@ -160,8 +160,8 @@ end selfAdjoint_ring
 
 section SelfSkewAdjoint
 
-variable (R : Type*) (A : Type*) [Semiring R] [Star R] [TrivialStar R] [AddCommGroup A]
-  [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
+variable (R A : Type*) [Semiring R] [Star R] [TrivialStar R]
+  [AddCommGroup A] [Module R A] [Star A] [StarAddMonoid A] [StarModule R A]
 
 /-- The skew-adjoint elements of a star module, as a submodule. -/
 def skewAdjoint.submodule : Submodule R A :=
@@ -253,8 +253,8 @@ end SelfSkewAdjoint
 
 section algebraMap
 
-variable {R A : Type*} [CommSemiring R] [Star R] [Semiring A]
-variable [Star A] [StarMul A] [Algebra R A] [StarModule R A]
+variable {R A : Type*} [CommSemiring R] [Star R]
+variable [Semiring A] [Star A] [StarMul A] [Algebra R A] [StarModule R A]
 
 @[simp]
 theorem algebraMap_star_comm (r : R) : algebraMap R A (star r) = star (algebraMap R A r) := by

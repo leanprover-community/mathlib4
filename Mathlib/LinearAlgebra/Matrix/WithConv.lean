@@ -81,8 +81,7 @@ instance [Star α] [InvolutiveStar α] : InvolutiveStar (WithConv (Matrix m n α
 instance [AddMonoid α] [Star α] [StarAddMonoid α] : StarAddMonoid (WithConv (Matrix m n α)) where
   star_add _ _ := by simp [Matrix.map_add]
 
-instance [Mul α] [Star α] [StarMul α] :
-    StarMul (WithConv (Matrix m n α)) where
+instance [Mul α] [Star α] [StarMul α] : StarMul (WithConv (Matrix m n α)) where
   star_mul _ _ := by ext; simp
 
 instance [NonUnitalNonAssocSemiring α] [Star α] [StarRing α] :

@@ -548,8 +548,8 @@ section CompHoms
 variable {X Y M R S : Type*} [Zero X] [Zero Y] [CommSemiring M]
   [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace R] [TopologicalSpace S]
   [CommSemiring R] [Star R] [StarRing R] [IsTopologicalSemiring R] [ContinuousStar R]
-  [CommSemiring S] [Star S] [StarRing S] [IsTopologicalSemiring S] [ContinuousStar S] [Module M R]
-  [Module M S] [ContinuousConstSMul M R] [ContinuousConstSMul M S]
+  [CommSemiring S] [Star S] [StarRing S] [IsTopologicalSemiring S] [ContinuousStar S]
+  [Module M R] [Module M S] [ContinuousConstSMul M R] [ContinuousConstSMul M S]
 
 variable (R) in
 /-- The functor `C(·, R)₀` from topological spaces with zero (and `ContinuousMapZero` maps) to

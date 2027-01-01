@@ -600,7 +600,7 @@ section Left
 section Generic
 
 variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
-  [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
     [StarRing A] [TopologicalSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     [NonUnitalContinuousFunctionalCalculus R A p]
 
@@ -689,7 +689,7 @@ end Generic
 section Isometric
 
 variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
-  [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
     [StarRing A] [MetricSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     [NonUnitalIsometricContinuousFunctionalCalculus R A p]
 

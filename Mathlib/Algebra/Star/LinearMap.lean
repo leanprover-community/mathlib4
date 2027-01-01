@@ -28,9 +28,9 @@ The reason we chose `WithConv` is because together with the convolution product 
 
 public section
 
-variable {R E F : Type*} [Semiring R] [Star R] [InvolutiveStar R] [AddCommMonoid E] [Module R E]
-  [Star E] [StarAddMonoid E] [StarModule R E] [AddCommMonoid F] [Module R F] [Star F]
-  [StarAddMonoid F] [StarModule R F]
+variable {R E F : Type*} [Semiring R] [Star R] [InvolutiveStar R]
+  [AddCommMonoid E] [Module R E] [Star E] [StarAddMonoid E] [StarModule R E]
+  [AddCommMonoid F] [Module R F] [Star F] [StarAddMonoid F] [StarModule R F]
 
 open WithConv
 
@@ -105,10 +105,11 @@ instance intrinsicStarModule : StarModule R (WithConv (E →ₗ[R] F)) where
   star_smul _ _ := by ext; simp
 
 section CommSemiring
-variable {R E F G H : Type*} [CommSemiring R] [Star R] [StarRing R] [AddCommMonoid E] [Star E]
-  [StarAddMonoid E] [Module R E] [StarModule R E] [AddCommMonoid F] [Star F] [StarAddMonoid F]
-  [Module R F] [StarModule R F] [AddCommMonoid G] [Star G] [StarAddMonoid G] [Module R G]
-  [StarModule R G] [AddCommMonoid H] [Star H] [StarAddMonoid H] [Module R H] [StarModule R H]
+variable {R E F G H : Type*} [CommSemiring R] [Star R] [StarRing R]
+  [AddCommMonoid E] [Star E] [StarAddMonoid E] [Module R E] [StarModule R E]
+  [AddCommMonoid F] [Star F] [StarAddMonoid F] [Module R F] [StarModule R F]
+  [AddCommMonoid G] [Star G] [StarAddMonoid G] [Module R G] [StarModule R G]
+  [AddCommMonoid H] [Star H] [StarAddMonoid H] [Module R H] [StarModule R H]
 
 theorem _root_.TensorProduct.intrinsicStar_map
     (f : WithConv (E →ₗ[R] F)) (g : WithConv (G →ₗ[R] H)) :
