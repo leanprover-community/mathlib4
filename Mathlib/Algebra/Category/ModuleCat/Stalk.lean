@@ -22,7 +22,7 @@ of the scalar action and `TopCat.Presheaf.germ`.
 
 @[expose] public section
 
-open CategoryTheory LinearMap Opposite TopologicalSpace
+open CategoryTheory Opposite TopologicalSpace
 
 universe w₀ w u v
 

@@ -48,7 +48,7 @@ public section
 assert_not_exists InnerProductSpace
 assert_not_exists MeasureTheory.VectorMeasure
 
-open scoped MeasureTheory NNReal ENNReal
+open scoped ENNReal
 
 variable {α β : Type*} {m : MeasurableSpace α}
 

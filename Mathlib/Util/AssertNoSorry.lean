@@ -18,7 +18,7 @@ Throws an error if the given identifier uses sorryAx.
 
 public meta section
 
-open Lean Meta Elab Command
+open Lean Elab Command
 
 /-- Throws an error if the given identifier uses sorryAx. -/
 elab "assert_no_sorry " n:ident : command => do

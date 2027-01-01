@@ -26,8 +26,7 @@ variable (R : Type*) [Semiring R]
 
 namespace ContinuousLinearMap
 
-variable {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [Module R M]
-  {M₂ : Type*} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂] {ι : Type*} (φ : ι → Type*)
+variable {ι : Type*} (φ : ι → Type*)
   [∀ i, TopologicalSpace (φ i)] [∀ i, AddCommMonoid (φ i)] [∀ i, Module R (φ i)]
 
 /-- If `I` and `J` are complementary index sets, the product of the kernels of the `J`th projections

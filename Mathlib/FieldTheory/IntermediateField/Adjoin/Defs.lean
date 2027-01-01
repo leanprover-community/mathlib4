@@ -22,7 +22,7 @@ For example, `K[x]` might not include `x⁻¹`.
 
 @[expose] public section
 
-open Module Polynomial
+open Polynomial
 
 namespace IntermediateField
 

@@ -22,7 +22,7 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
 public section
 
-open Function Algebra
+open Algebra
 
 section
 

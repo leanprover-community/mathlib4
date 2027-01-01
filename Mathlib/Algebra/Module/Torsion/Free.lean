@@ -147,7 +147,7 @@ lemma Module.isTorsionFree_nat_iff_hasUniqueDiv : IsTorsionFree ℕ M ↔ HasUni
 end AddCommMonoid
 
 section AddCommGroup
-variable [CharZero R] [IsDomain R] [AddCommGroup M] [Module R M]
+variable [AddCommGroup M]
 
 instance [HasUniqueDiv M] : IsTorsionFree ℤ M where
   isSMulRegular n hn := zsmul_right_injective (by simpa [isRegular_iff_ne_zero] using hn)

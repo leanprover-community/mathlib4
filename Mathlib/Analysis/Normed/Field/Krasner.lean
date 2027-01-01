@@ -43,7 +43,7 @@ Krasner's lemma, normed field
 
 public section
 
-open IntermediateField
+open scoped IntermediateField
 
 variable (K L : Type*) [NormedField L]
 

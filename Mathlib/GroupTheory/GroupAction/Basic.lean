@@ -34,7 +34,7 @@ of `•` belong elsewhere.
 
 universe u v
 
-open Function Module
+open Module
 open scoped Pointwise
 
 namespace MulAction

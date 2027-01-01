@@ -94,8 +94,7 @@ Change of variables in integrals
 
 public section
 
-open MeasureTheory MeasureTheory.Measure Metric Filter Set Module Asymptotics
-  TopologicalSpace
+open MeasureTheory MeasureTheory.Measure Metric Filter Set Module
 
 open scoped NNReal ENNReal Topology Pointwise
 
@@ -136,7 +135,7 @@ theorem exists_closed_cover_approximatesLinearOn_of_hasFDerivWithinAt [SecondCou
   obtain ⟨T, T_count, hT⟩ :
     ∃ T : Set s,
       T.Countable ∧ ⋃ x ∈ T, ball (f' (x : E)) (r (f' x)) = ⋃ x : s, ball (f' x) (r (f' x)) :=
-    TopologicalSpace.isOpen_iUnion_countable _ fun x => isOpen_ball
+    exists_countable_biUnion_eq_iUnion_of_isOpen fun x => isOpen_ball
   -- fix a sequence `u` of positive reals tending to zero.
   obtain ⟨u, -, u_pos, u_lim⟩ :
     ∃ u : ℕ → ℝ, StrictAnti u ∧ (∀ n : ℕ, 0 < u n) ∧ Tendsto u atTop (𝓝 0) :=

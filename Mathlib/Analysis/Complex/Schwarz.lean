@@ -56,7 +56,7 @@ Schwarz lemma
 
 open Metric Set Function Filter
 
-open scoped Topology ComplexConjugate
+open scoped Topology
 
 namespace Complex
 

@@ -34,7 +34,6 @@ variable
     [IsScalarTower 𝕜 𝔸 F]
   -- * `𝕜'`: normed `𝕜`-division algebra.
   {𝕜' : Type*} [NormedDivisionRing 𝕜'] [NormedAlgebra 𝕜 𝕜']
-    [Module 𝕜' F] [SMulCommClass 𝕜 𝕜' F] [ContinuousSMul 𝕜' F]
 
 section one_dimensional
 

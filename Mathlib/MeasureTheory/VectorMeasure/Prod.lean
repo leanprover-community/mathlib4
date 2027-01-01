@@ -26,10 +26,10 @@ The API is modelled on the one for the product of positive measures.
 
 public section
 
-open Filter Function MeasureTheory Set TopologicalSpace
-open scoped ENNReal NNReal Finset Topology
+open Filter Function MeasureTheory Set
+open scoped ENNReal Topology
 
-variable {ι X Y E F G H I J : Type*} {mX : MeasurableSpace X} {mY : MeasurableSpace Y}
+variable {X Y E F G H I J : Type*} {mX : MeasurableSpace X} {mY : MeasurableSpace Y}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]

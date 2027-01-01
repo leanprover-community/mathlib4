@@ -96,9 +96,6 @@ singular manifold, bordism, bordism group
 
 public section
 
-open scoped Manifold
-open Module
-
 suppress_compilation
 
 /-- A *singular manifold* on a topological space `X` is a pair `(M, f)` of a closed
@@ -242,8 +239,6 @@ perturbations yield bordant manifolds.)
   M := s.M × t.M
   f := fun _ ↦ PUnit.unit
   hf := continuous_const
-
-variable (s t : SingularManifold X k I)
 
 /-- The disjoint union of two singular `I`-manifolds on `X` is a singular `I`-manifold on `X`. -/
 @[expose] def sum (s t : SingularManifold X k I) : SingularManifold X k I where

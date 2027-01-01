@@ -37,7 +37,8 @@ This file gives the definition and properties of the following two functions:
 
 @[expose] public section
 
-open Set Real Complex Filter
+open Set Complex Filter
+open scoped Real
 
 open scoped Topology
 

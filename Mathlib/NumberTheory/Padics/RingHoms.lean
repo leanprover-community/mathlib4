@@ -523,7 +523,7 @@ section lift
 
 /-! ### Universal property as projective limit -/
 
-open CauSeq PadicSeq
+open CauSeq
 
 variable {R : Type*} [NonAssocSemiring R] {p : Nat} (f : ∀ k : ℕ, R →+* ZMod (p ^ k))
 

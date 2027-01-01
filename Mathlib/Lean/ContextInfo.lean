@@ -18,7 +18,7 @@ in the context of an infotree node.
 
 public meta section
 
-open Lean Elab Term Command Linter
+open Lean Elab Command
 
 namespace Lean.Elab.ContextInfo
 

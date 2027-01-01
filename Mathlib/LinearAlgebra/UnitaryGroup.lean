@@ -44,7 +44,7 @@ universe u v
 
 namespace Matrix
 
-open LinearMap Matrix
+open LinearMap
 
 /-! ### Statements which hold over non-commutative rings. -/
 section

@@ -36,17 +36,13 @@ Gauss's Lemma is one of a few results pertaining to irreducibility of primitive 
 
 public section
 
-open scoped nonZeroDivisors Polynomial
+open scoped nonZeroDivisors
 
 variable {R : Type*} [CommRing R]
 
 section IsIntegrallyClosed
 
 open Polynomial
-
-open integralClosure
-
-open IsIntegrallyClosed
 
 variable (K : Type*) [Field K] [Algebra R K]
 

@@ -29,7 +29,7 @@ under `∈`.
 
 universe u
 
-variable {x y z w : ZFSet.{u}}
+variable {x y z : ZFSet.{u}}
 
 open Set
 

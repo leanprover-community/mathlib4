@@ -210,7 +210,8 @@ namespace Module.End
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [Module ℚ M] [Module ℚ N]
 
-open IsNilpotent TensorProduct
+open IsNilpotent
+open scoped TensorProduct
 
 theorem commute_exp_left_of_commute
     {fM : Module.End R M} {fN : Module.End R N} {g : M →ₗ[R] N}

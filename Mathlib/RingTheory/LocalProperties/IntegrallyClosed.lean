@@ -24,7 +24,7 @@ public section
 
 open scoped nonZeroDivisors
 
-open Localization Ideal IsLocalization
+open Localization IsLocalization
 
 variable {R K : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
 

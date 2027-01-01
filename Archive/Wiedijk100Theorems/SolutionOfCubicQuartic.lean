@@ -78,7 +78,7 @@ section Field
 
 open Polynomial
 
-variable {K : Type*} [Field K] (a b c d e : K) {ω p q r s t u v w x y : K}
+variable {K : Type*} [Field K] (a b c d e : K) {ω p q r s t u v w : K}
 
 section Cubic
 

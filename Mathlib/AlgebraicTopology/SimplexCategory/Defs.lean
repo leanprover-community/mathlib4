@@ -58,7 +58,7 @@ namespace SimplexCategory
 /-- the `n`-dimensional simplex can be denoted `⦋n⦌` -/
 scoped[Simplicial] notation "⦋" n "⦌" => SimplexCategory.mk n
 
-open Simplicial
+open scoped Simplicial
 
 theorem len_mk (n : ℕ) : ⦋n⦌.len = n := rfl
 

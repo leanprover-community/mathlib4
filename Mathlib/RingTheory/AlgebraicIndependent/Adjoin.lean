@@ -26,7 +26,7 @@ This file concerns adjoining an algebraic independent family to a field.
 
 noncomputable section
 
-open Function Set Subalgebra MvPolynomial Algebra
+open Set MvPolynomial
 
 namespace AlgebraicIndependent
 

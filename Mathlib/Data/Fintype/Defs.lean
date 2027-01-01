@@ -45,8 +45,6 @@ assert_not_exists Monoid
 
 open Function
 
-open Nat
-
 universe u v
 
 variable {α β : Type*}
@@ -73,7 +71,7 @@ end Finset
 
 namespace List
 
-variable [DecidableEq α] {f : α → β} {s : Finset α} {t' : Finset β}
+variable {f : α → β} {s : Finset α} {t' : Finset β}
 
 instance [DecidableEq β] : Decidable (Set.InjOn f s) :=
   -- Use custom implementation for better performance.
@@ -118,7 +116,7 @@ theorem mem_filter_univ {p : α → Prop} [DecidablePred p] : ∀ x, x ∈ univ.
 end Finset
 
 namespace Mathlib.Meta
-open Lean Elab Term Meta Batteries.ExtendedBinder Parser.Term PrettyPrinter.Delaborator SubExpr
+open Lean Elab Term Meta PrettyPrinter.Delaborator SubExpr
 
 /--
 Elaborate set builder notation for `Finset`.

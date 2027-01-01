@@ -32,7 +32,7 @@ open CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-open CategoryTheory Localization DerivedCategory
+open Localization DerivedCategory
 
 namespace CochainComplex
 

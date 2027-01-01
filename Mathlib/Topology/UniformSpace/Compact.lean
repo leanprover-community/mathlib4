@@ -24,7 +24,7 @@ variable {X : Type ua} {Y : Type ub} {Z : Type uc} {ι : Sort*}
 
 section Compact
 
-open Set Filter UniformSpace
+open Set Filter
 
 open scoped Uniformity SetRel Topology
 

@@ -138,7 +138,7 @@ section Field
 namespace QuadraticForm
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
-  [Module 𝕜 M] [Module 𝕜 M'] {Q : QuadraticForm 𝕜 M}
+  [Module 𝕜 M] {Q : QuadraticForm 𝕜 M}
 
 /-- Key lemma for Sylvester's law of inertia: the sum of `sigPos Q` and the dimension of any
 negative-semidefinite subspace is bounded above by the dimension of the whole space. -/
@@ -199,7 +199,8 @@ lemma sigPos_weightedSumSquares :
     (sigPos_isGreatest _).2 ⟨Pi.spanSubset 𝕜 p, Pi.dim_spanSubset,
       posDef_spanSubset p (by grind)⟩
   suffices sigPos (weightedSumSquares 𝕜 w) + m.ncard ≤ Nat.card ι by lia
-  simpa using sigPos_add_finrank_le_of_nonpos <| negSemidef_spanSubset m (fun _ hi ↦ hi)
+  simpa [Nat.card_eq_fintype_card] using
+    sigPos_add_finrank_le_of_nonpos <| negSemidef_spanSubset m fun _ hi ↦ hi
 
 lemma sigNeg_weightedSumSquares :
     sigNeg (weightedSumSquares 𝕜 w) = {i | w i < 0}.ncard := by

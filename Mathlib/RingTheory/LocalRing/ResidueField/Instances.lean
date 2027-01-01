@@ -14,8 +14,7 @@ import Mathlib.RingTheory.Finiteness.Quotient
 
 public section
 
-variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B]
-    [Algebra R B] [IsScalarTower R A B]
+variable {R A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
 variable (p : Ideal A) (q : Ideal B) [q.LiesOver p]
 

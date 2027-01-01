@@ -15,9 +15,7 @@ This file is for elementary lemmas that depend on both Cauchy filters and separa
 
 public section
 
-open Filter
-
-open Topology Filter
+open Topology
 
 variable {X Y : Type*}
 

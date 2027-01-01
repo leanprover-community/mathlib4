@@ -34,7 +34,7 @@ public section
 
 open Set Function Filter MeasureTheory MeasureTheory.Measure
 
-open ENNReal
+open scoped ENNReal
 
 variable {α : Type*} {m : MeasurableSpace α} {s : Set α}
 

@@ -23,7 +23,7 @@ universe v u
 
 namespace CategoryTheory.Preadditive
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open Limits MonoidalCategory CartesianMonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [CartesianMonoidalCategory C]
 

@@ -24,10 +24,11 @@ functions, started in `Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.l
 
 public section
 
-open MeasureTheory Filter Set ENNReal NNReal
+open MeasureTheory Filter Set
+open scoped ENNReal NNReal
 
 variable {α X Y : Type*} {m : MeasurableSpace α} {μ : Measure α} [TopologicalSpace X]
-  [TopologicalSpace Y] {f g : α → X}
+  [TopologicalSpace Y] {g : α → X}
 
 @[fun_prop]
 lemma aestronglyMeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → X} :

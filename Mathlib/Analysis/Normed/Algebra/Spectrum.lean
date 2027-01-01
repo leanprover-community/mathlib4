@@ -56,8 +56,8 @@ non-unital normed algebras too. When `A` is unital, `quasispectrum 𝕜 a = spec
 assert_not_exists ProbabilityTheory.cond
 assert_not_exists HasFDerivAt
 
-open NormedSpace Topology Filter Set WithLp Unitization ENNReal
-open scoped ENNReal NNReal Topology Set.Notation
+open NormedSpace Topology Filter WithLp ENNReal
+open scoped NNReal Set.Notation
 
 variable {𝕜 A : Type*}
 
@@ -385,8 +385,6 @@ protected alias spectrum.spectralRadius_lt_of_forall_lt_of_nonempty :=
 end ProperSpace
 section LiminfPow
 
-open Polynomial
-
 variable (𝕜)
 
 -- TODO: generalize this and the next two to `PNat` powers in semigroups once #40785 is merged.
@@ -472,9 +470,7 @@ in complex Banach algebras.
 -/
 section resolvent
 
-open Filter Asymptotics Bornology spectrum
-
-open scoped Topology
+open Asymptotics Bornology spectrum
 
 variable [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A]
 
@@ -568,9 +564,7 @@ section BoundarySpectrum
 variable {𝕜 A SA : Type*}
   [NormedRing A] [HasSummableGeomSeries A] [SetLike SA A] [SubringClass SA A]
 
-open Filter Set
-
-open scoped Topology
+open Set
 
 section NormedField
 

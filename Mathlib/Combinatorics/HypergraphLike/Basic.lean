@@ -63,7 +63,8 @@ primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
 
 @[expose] public section
 
-open Set Function
+open Set
+open scoped Function
 
 /-- `HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
 incidence, and edge labels.
@@ -109,7 +110,7 @@ scoped notation "I(" G ")" => incs G
 @[inherit_doc edges]
 scoped notation "E(" G ")" => edges G
 
-variable {V I E Gr : Type*} {G : Gr} [HypergraphLike V I E G] {u u' v v' w : V} {i j : I} {e f : E}
+variable {V I E Gr : Type*} {G : Gr} [HypergraphLike V I E G] {u v : V} {i j : I} {e : E}
 
 lemma IsSource.mem_incs (h : IsSource G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.inl h)
 

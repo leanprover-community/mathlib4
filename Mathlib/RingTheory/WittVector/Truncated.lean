@@ -30,8 +30,8 @@ The ring of Witt vectors is the projective limit of all the rings of truncated W
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
@@ -361,7 +361,7 @@ section Fintype
 instance {R : Type*} [Fintype R] [CommRing R] : Fintype (TruncatedWittVector p n R) :=
   Pi.instFintype
 
-variable (p n R)
+variable (p n)
 
 theorem card {R : Type*} [Fintype R] [CommRing R] :
     Fintype.card (TruncatedWittVector p n R) = Fintype.card R ^ n := by

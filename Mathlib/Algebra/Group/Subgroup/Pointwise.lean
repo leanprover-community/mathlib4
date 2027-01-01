@@ -35,7 +35,7 @@ assert_not_exists GroupWithZero
 open Set
 open scoped Pointwise
 
-variable {α G A S : Type*}
+variable {α G S : Type*}
 
 @[to_additive (attr := simp, norm_cast)]
 theorem inv_coe_set [InvolutiveInv G] [SetLike S G] [InvMemClass S G] {H : S} : (H : Set G)⁻¹ = H :=
@@ -64,7 +64,7 @@ lemma op_smul_coe_set [Group G] [SetLike S G] [SubgroupClass S G] {s : S} {a : G
 lemma coe_div_coe [SetLike S G] [DivisionMonoid G] [SubgroupClass S G] (H : S) :
     H / H = (H : Set G) := by simp [div_eq_mul_inv]
 
-variable [Group G] [AddGroup A] {s : Set G}
+variable [Group G] {s : Set G}
 
 namespace Set
 
@@ -484,7 +484,7 @@ theorem smul_sup (a : α) (S T : Subgroup G) : a • (S ⊔ T) = a • S ⊔ a �
   map_sup _ _ _
 
 theorem smul_closure (a : α) (s : Set G) : a • closure s = closure (a • s) :=
-  MonoidHom.map_closure _ _
+  map_closure _ _
 
 instance pointwise_isCentralScalar [MulDistribMulAction αᵐᵒᵖ G] [IsCentralScalar α G] :
     IsCentralScalar α (Subgroup G) :=
