@@ -352,11 +352,16 @@ theorem center_toNonUnitalSubsemiring :
     (center R).toNonUnitalSubsemiring = NonUnitalSubsemiring.center R :=
   rfl
 
-/-- The center is commutative and associative. -/
-instance center.instNonUnitalCommRing : NonUnitalCommRing (center R) where
-  __ : NonUnitalCommSemiring (center R) :=
-    inferInstanceAs <| NonUnitalCommSemiring (NonUnitalSubsemiring.center R)
-  __ := (inferInstance : NonUnitalNonAssocRing (center R))
+/--
+The center is commutative and associative.
+
+This is not an instance because it would form a non-defeq diamond with
+`NonUnitalSubringClass.toNonUnitalRing` once semigroups have `ℕ+` powers.
+-/
+abbrev center.instNonUnitalCommRing' : NonUnitalCommRing (center R) where
+  __ := NonUnitalSubringClass.toNonUnitalNonAssocRing (center R)
+  mul_assoc := Subsemigroup.center.commSemigroup'.mul_assoc
+  mul_comm := Subsemigroup.center.commSemigroup'.mul_comm
 
 variable {R}
 
@@ -374,8 +379,14 @@ end NonUnitalNonAssocRing
 section NonUnitalRing
 variable [NonUnitalRing R] [NonUnitalRing S]
 
--- no instance diamond, unlike the unital version
-example : (center.instNonUnitalCommRing _).toNonUnitalRing =
+/-- The center is commutative. -/
+instance center.instNonUnitalCommRing : NonUnitalCommRing (center R) where
+  __ : NonUnitalCommSemiring (center R) :=
+    inferInstanceAs <| NonUnitalCommSemiring (NonUnitalSubsemiring.center R)
+  __ := (inferInstance : NonUnitalNonAssocRing (center R))
+
+-- no instance diamond, unlike the primed version
+example : center.instNonUnitalCommRing.toNonUnitalRing =
       NonUnitalSubringClass.toNonUnitalRing (center R) := by
   with_reducible_and_instances rfl
 

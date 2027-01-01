@@ -69,7 +69,7 @@ field.
 -/
 @[to_additive /-- The center of an addition with zero is commutative and associative. -/]
 abbrev center.commMonoid' : CommMonoid (center M) :=
-  { (center M).toMulOneClass, Subsemigroup.center.commSemigroup with }
+  { (center M).toMulOneClass, Subsemigroup.center.commSemigroup' with }
 
 @[to_additive]
 protected theorem center_prod {N : Type*} [MulOneClass N] :

@@ -1117,13 +1117,29 @@ def center : NonUnitalSubalgebra R A :=
 theorem coe_center : (center R A : Set A) = Set.center A :=
   rfl
 
-/-- The center of a non-unital algebra is commutative and associative -/
-instance center.instNonUnitalCommSemiring : NonUnitalCommSemiring (center R A) :=
-  inferInstanceAs <| NonUnitalCommSemiring (NonUnitalSubsemiring.center A)
+/--
+The center of a non-unital algebra is commutative and associative.
 
-instance center.instNonUnitalCommRing {A : Type*} [NonUnitalNonAssocRing A] [Module R A]
-    [IsScalarTower R A A] [SMulCommClass R A A] : NonUnitalCommRing (center R A) :=
-  inferInstanceAs <| NonUnitalCommRing (NonUnitalSubring.center A)
+This is not an instance because it would form a non-defeq diamond with
+`NonUnitalSubsemiringClass.toNonUnitalSemiring` once semigroups have `ℕ+` powers.
+-/
+abbrev center.instNonUnitalCommSemiring' : NonUnitalCommSemiring (center R A) where
+  __ := NonUnitalSubsemiringClass.toNonUnitalNonAssocSemiring (center R A)
+  mul_assoc := Subsemigroup.center.commSemigroup'.mul_assoc
+  mul_comm := Subsemigroup.center.commSemigroup'.mul_comm
+
+/--
+The center of a non-unital algebra is commutative and associative.
+
+This is not an instance because it would form a non-defeq diamond with
+`NonUnitalSubringClass.toNonUnitalRing` once semigroups have `ℕ+` powers.
+-/
+abbrev center.instNonUnitalCommRing' {A : Type*} [NonUnitalNonAssocRing A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] : NonUnitalCommRing (center R A) where
+  __ : NonUnitalNonAssocRing (center R A) :=
+    inferInstanceAs <| NonUnitalNonAssocRing (NonUnitalSubring.center A)
+  mul_assoc := Subsemigroup.center.commSemigroup'.mul_assoc
+  mul_comm := Subsemigroup.center.commSemigroup'.mul_comm
 
 @[simp]
 theorem center_toNonUnitalSubsemiring :
@@ -1142,20 +1158,34 @@ protected theorem center_prod {B : Type*} [NonUnitalNonAssocSemiring B] [Module 
 
 end NonUnitalNonAssocSemiring
 
-variable (R A : Type*) [CommSemiring R] [NonUnitalSemiring A] [Module R A] [IsScalarTower R A A]
+variable {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A] [IsScalarTower R A A]
   [SMulCommClass R A A]
 
--- no instance diamond, as the `npow` field isn't present in the non-unital case.
-example : center.instNonUnitalCommSemiring.toNonUnitalSemiring =
+/-- The center of a non-unital associative algebra is commutative. -/
+instance center.instNonUnitalCommSemiring : NonUnitalCommSemiring (center R A) :=
+  inferInstanceAs <| NonUnitalCommSemiring (NonUnitalSubsemiring.center A)
+
+/-- The center of a non-unital associative algebra is commutative. -/
+instance center.instNonUnitalCommRing {A : Type*} [NonUnitalRing A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] : NonUnitalCommRing (center R A) :=
+  inferInstanceAs <| NonUnitalCommRing (NonUnitalSubring.center A)
+
+-- no instance diamond, unlike the primed version
+example : (center.instNonUnitalCommSemiring (R := R) (A := A)).toNonUnitalSemiring =
     NonUnitalSubsemiringClass.toNonUnitalSemiring (center R A) := by
   with_reducible_and_instances rfl
 
+-- no instance diamond, unlike the primed version
+example {A : Type*} [NonUnitalRing A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] :
+    (center.instNonUnitalCommRing (R := R) (A := A)).toNonUnitalSemiring =
+      NonUnitalSubsemiringClass.toNonUnitalSemiring (center R A) := by
+  with_reducible_and_instances rfl
+
+variable (R) in
 @[simp]
 theorem center_eq_top (A : Type*) [NonUnitalCommSemiring A] [Module R A] [IsScalarTower R A A]
     [SMulCommClass R A A] : center R A = ⊤ :=
   SetLike.coe_injective (Set.center_eq_univ A)
-
-variable {R A}
 
 theorem mem_center_iff {a : A} : a ∈ center R A ↔ ∀ b : A, b * a = a * b :=
   Subsemigroup.mem_center_iff
