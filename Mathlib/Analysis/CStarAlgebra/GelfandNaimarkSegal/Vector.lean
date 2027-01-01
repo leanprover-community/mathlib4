@@ -107,7 +107,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   goal is now essentially to prove that this set's diameter is less than ε -/
   let mainSet := almostSet ∩ set2
   have mainSetInFilter : mainSet ∈ approximateUnit A := by simp_all [mainSet, almostSet]
-  use mainSet.image (fun x ↦ f.toPreGNS x)
+  use mainSet.image (f.toPreGNS ·)
   simp only [mem_of_superset mainSetInFilter (subset_preimage_image _ _), mem_image, true_and,
   forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, Completion.dist_eq]
   intro x hx y hy
