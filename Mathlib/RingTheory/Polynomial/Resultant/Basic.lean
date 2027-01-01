@@ -1029,6 +1029,133 @@ lemma discr_of_degree_eq_three {f : R[X]} (hf : f.degree = 3) :
     Matrix.det_fin_three, Finset.sum_fin_eq_sum_range, Finset.sum_range_succ, hf]
   ring_nf
 
+/-- Ring homomorphisms commute with `Polynomial.discr` whenever the degree is preserved. -/
+lemma discr_map {S : Type*} [CommRing S] {f : R[X]} (φ : R →+* S)
+    (hf : (f.map φ).natDegree = f.natDegree) : (f.map φ).discr = φ f.discr := by
+  let e : Fin ((f.map φ).natDegree - 1 + (f.map φ).natDegree) ≃
+      Fin (f.natDegree - 1 + f.natDegree) := finCongr (by rw [hf])
+  have hmat : (f.map φ).sylvesterDeriv.reindex e e = φ.mapMatrix f.sylvesterDeriv := by
+    ext ⟨i, hi⟩ ⟨j, hj⟩
+    by_cases hn : f.natDegree = 0
+    · have : i < 0 := by lia
+      omega
+    · have hn' : (f.map φ).natDegree ≠ 0 := by lia
+      simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_symm, finCongr_apply,
+        Fin.cast_mk, RingHom.mapMatrix_apply, Matrix.map_apply, sylvesterDeriv, dite_eq_right hn,
+        dite_eq_right hn']
+      rcases eq_or_ne i (2 * f.natDegree - 2) with rfl | hi'
+      · simp [Matrix.updateRow_apply, hf, apply_ite φ]
+      · have hi'' : (⟨i, by lia⟩ : Fin ((f.map φ).natDegree - 1 + (f.map φ).natDegree)) ≠
+            ⟨2 * (f.map φ).natDegree - 2, by lia⟩ := by
+          simp [Fin.ext_iff, hf, hi']
+        have hi''' : (⟨i, hi⟩ : Fin (f.natDegree - 1 + f.natDegree)) ≠
+            ⟨2 * f.natDegree - 2, by lia⟩ := by
+          simp [Fin.ext_iff, hi']
+        rw [Matrix.updateRow_ne hi'', Matrix.updateRow_ne hi''']
+        have hs := congr_fun (congr_fun
+          (sylvester_map_map f.derivative f (f.natDegree - 1) f.natDegree φ)
+          ⟨i, hi⟩) ⟨j, hj⟩
+        rw [← derivative_map] at hs
+        simpa [sylvester, hf, Fin.addCases] using hs
+  rw [discr, discr, ← Matrix.det_reindex_self e, hmat, ← RingHom.map_det, hf, map_mul, map_pow,
+    map_neg, map_one]
+
+/-- Ring homomorphisms commute with `Polynomial.discr` on monic polynomials. -/
+lemma discr_map_of_monic {S : Type*} [CommRing S] {f : R[X]} (φ : R →+* S) (hf : f.Monic) :
+    (f.map φ).discr = φ f.discr := by
+  nontriviality S
+  exact discr_map φ (hf.natDegree_map φ)
+
+/-- Scaling a polynomial by `r` scales its discriminant by `r ^ (2 * f.natDegree - 2)` whenever
+the degree is preserved. -/
+lemma discr_C_mul {f : R[X]} {r : R} (hf : (C r * f).natDegree = f.natDegree) :
+    (C r * f).discr = r ^ (2 * f.natDegree - 2) * f.discr := by
+  by_cases hn : f.natDegree = 0
+  · rw [eq_C_of_natDegree_eq_zero hn, ← C_mul, discr_C, discr_C]
+    simp
+  · let n := f.natDegree
+    let e : Fin ((C r * f).natDegree - 1 + (C r * f).natDegree) ≃ Fin (n - 1 + n) :=
+      finCongr (by rw [hf])
+    let d : Fin (n - 1 + n) → R := fun i ↦ if (i : ℕ) = 2 * n - 2 then 1 else r
+    have hmat : (C r * f).sylvesterDeriv.reindex e e = Matrix.diagonal d * f.sylvesterDeriv := by
+      ext ⟨i, hi⟩ ⟨j, hj⟩
+      have hn' : (C r * f).natDegree ≠ 0 := by lia
+      simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_symm, finCongr_apply,
+        Fin.cast_mk, Matrix.diagonal_mul, d, sylvesterDeriv, dite_eq_right hn, dite_eq_right hn']
+      rcases eq_or_ne i (2 * n - 2) with rfl | hi'
+      · simp [Matrix.updateRow_apply, hf, n]
+      · have hi'' : (⟨i, by lia⟩ : Fin ((C r * f).natDegree - 1 + (C r * f).natDegree)) ≠
+            ⟨2 * (C r * f).natDegree - 2, by lia⟩ := by
+          simp [Fin.ext_iff, hf, hi', n]
+        have hi''' : (⟨i, hi⟩ : Fin (n - 1 + n)) ≠ ⟨2 * n - 2, by lia⟩ := by
+          simp [Fin.ext_iff, hi']
+        rw [ite_eq_right_iff.mpr (fun h ↦ (hi' h).elim), Matrix.updateRow_ne hi'',
+          Matrix.updateRow_ne hi''']
+        simp only [sylvester, Matrix.of_apply, Fin.addCases, Fin.val_castLT, Fin.val_subNat,
+          Fin.val_cast, derivative_mul, derivative_C, zero_mul, zero_add, coeff_C_mul, hf, n]
+        split_ifs <;> simp
+    have hdet : (Matrix.diagonal d).det = r ^ (2 * n - 2) := by
+      rw [Matrix.det_diagonal]
+      have hlast : (⟨2 * n - 2, by lia⟩ : Fin (n - 1 + n)) ∈ Finset.univ := Finset.mem_univ _
+      rw [← Finset.mul_prod_erase _ _ hlast]
+      have h1 : d ⟨2 * n - 2, by lia⟩ = 1 := by simp [d]
+      have h2 : ∀ i ∈ Finset.univ.erase (⟨2 * n - 2, by lia⟩ : Fin (n - 1 + n)), d i = r := by
+        intro i hi
+        have hne : (i : ℕ) ≠ 2 * n - 2 := fun h ↦ (Finset.mem_erase.mp hi).1 (Fin.ext h)
+        simp [d, hne]
+      rw [h1, one_mul, Finset.prod_congr rfl h2, Finset.prod_const, Finset.card_erase_of_mem hlast,
+        Finset.card_univ, Fintype.card_fin]
+      congr 1
+      lia
+    rw [discr, discr, ← Matrix.det_reindex_self e, hmat, Matrix.det_mul, hdet, hf]
+    ring
+
+@[simp]
+lemma discr_neg (f : R[X]) : (-f).discr = f.discr := by
+  have h := discr_C_mul (f := f) (r := (-1 : R)) (by simp)
+  rw [map_neg, map_one, neg_one_mul] at h
+  rw [h, show 2 * f.natDegree - 2 = 2 * (f.natDegree - 1) by lia, pow_mul, neg_one_sq, one_pow,
+    one_mul]
+
+/-- A monic polynomial over a commutative ring has unit discriminant if and only if it is coprime
+to its derivative. -/
+lemma isUnit_discr_iff_isCoprime {f : R[X]} (hf : f.Monic) :
+    IsUnit f.discr ↔ IsCoprime f f.derivative := by
+  by_cases h0 : f.natDegree = 0
+  · obtain rfl := eq_one_of_monic_natDegree_zero hf h0
+    rw [← C_1, discr_C]
+    simp [isCoprime_one_left]
+  · have hpos : 0 < f.degree := natDegree_pos_iff_degree_pos.mp (Nat.pos_of_ne_zero h0)
+    have hres := resultant_deriv hpos
+    rw [hf.leadingCoeff, mul_one] at hres
+    have hpad : f.resultant f.derivative f.natDegree (f.natDegree - 1) =
+        f.resultant f.derivative := by
+      rw [← Nat.add_sub_of_le (natDegree_derivative_le f),
+        resultant_add_right_deg _ _ _ _ _ le_rfl, coeff_natDegree, hf.leadingCoeff, one_pow,
+        one_mul]
+    rw [hpad] at hres
+    rw [← isUnit_resultant_iff_isCoprime hf, hres, IsUnit.mul_iff,
+      and_iff_right ((isUnit_one.neg).pow _)]
+
+/-- Over a field, a polynomial of positive degree has zero discriminant if and only if it is not
+coprime to its derivative. -/
+lemma discr_eq_zero_iff {K : Type*} [Field K] {f : K[X]} (hf : 0 < f.degree) :
+    f.discr = 0 ↔ ¬ IsCoprime f f.derivative := by
+  have hf0 : f ≠ 0 := fun h ↦ by simp [h] at hf
+  have hmonic : (C f.leadingCoeff⁻¹ * f).Monic := by
+    rw [Monic, ← coeff_natDegree, natDegree_C_mul (by simp [hf0]), coeff_C_mul]
+    simp [hf0]
+  have hdeg : (C f.leadingCoeff⁻¹ * f).natDegree = f.natDegree := natDegree_C_mul (by simp [hf0])
+  have h := isUnit_discr_iff_isCoprime hmonic
+  rw [discr_C_mul hdeg, isUnit_iff_ne_zero, mul_ne_zero_iff,
+    and_iff_right (pow_ne_zero _ (inv_ne_zero (leadingCoeff_ne_zero.mpr hf0))),
+    derivative_C_mul,
+    isCoprime_mul_unit_left_left (isUnit_C.mpr (isUnit_iff_ne_zero.mpr
+      (inv_ne_zero (leadingCoeff_ne_zero.mpr hf0)))),
+    isCoprime_mul_unit_left_right (isUnit_C.mpr (isUnit_iff_ne_zero.mpr
+      (inv_ne_zero (leadingCoeff_ne_zero.mpr hf0))))] at h
+  exact not_iff_not.mp (by simpa using h)
+
 end disc
 
 end Polynomial
