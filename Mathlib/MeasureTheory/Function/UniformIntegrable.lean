@@ -862,7 +862,7 @@ lemma UniformIntegrable.uniformIntegrable_of_tendstoInMeasure {κ : Type*} (u : 
     UniformIntegrable (fun (f : {g : α → E | ∃ ni : κ → ι,
       TendstoInMeasure μ (fn ∘ ni) u g}) ↦ f.val) p μ := by
   refine ⟨hUI.unifIntegrable.unifIntegrable_of_tendstoInMeasure u
-    (fun i ↦ hUI.aestronglyMeasurable i), ?_⟩
+    hUI.aestronglyMeasurable, ?_⟩
   refine hUI.iSup_eLpNorm_lt.trans_le' (iSup_le fun ⟨f, s, hs⟩ ↦ ?_)
   refine eLpNorm_le_of_tendstoInMeasure (Eventually.of_forall fun i ↦ ?_) hs (fun i ↦ ?_)
   · exact le_iSup (fun j ↦ eLpNorm (fn j) p μ) (s i)

@@ -184,14 +184,14 @@ theorem tendstoInDistribution_inv_sqrt_smul_sum_sub
       (∑ k ∈ Finset.range n, X k ω - (n : ℝ) • P[X 0])) atTop Y (fun _ ↦ P) P' := by
   have mX n : AEMeasurable (X n) P := (hident n).aemeasurable_fst
   have hS : S.PosSemidef := by
-    convert posSemidef_covariance (fun i ↦ hX.eval_piLp i) using 1
+    convert posSemidef_covariance hX.eval_piLp using 1
     ext i j
     exact (hcov i j).symm
   refine .of_inner hY.aemeasurable (by fun_prop) fun t ↦ ?_
   have hYmean : P[fun ω ↦ ⟪t, X 0 ω⟫] = ⟪t, P[X 0]⟫ :=
     integral_inner (hX.integrable (by norm_num)) t
   have hYVar : Var[fun ω ↦ ⟪t, X 0 ω⟫; P] = t ⬝ᵥ S *ᵥ t := by
-    convert variance_fun_sum_mul (fun i ↦ hX.eval_piLp i) t using 2
+    convert variance_fun_sum_mul hX.eval_piLp t using 2
     · simp [PiLp.inner_apply, mul_comm]
     · simp only [hcov]; rfl
   simpa [hYmean, real_inner_comm, real_inner_smul_right, inner_sum, inner_sub_left, inner_sub_right]

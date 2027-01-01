@@ -358,7 +358,7 @@ lemma isLocallyClosed_tfae (s : Set X) :
   tfae_have 1 → 2 := fun H x ↦ H.isLocallyClosedAt
   tfae_have 2 → 3 := fun H x hx ↦ by
     rw [coborder, compl_sdiff, mem_union] at hx
-    exact hx.elim (H x) (fun hx ↦ .of_notMem_closure hx)
+    exact hx.elim (H x) .of_notMem_closure
   tfae_have 3 ↔ 4 := by
     simp [isOpen_iff_mem_nhds, isLocallyClosedAt_iff_coborder_mem_nhds]
   tfae_have 4 → 5 := fun H ↦ ⟨coborder s, H, by rw [coborder_inter_closure]⟩
