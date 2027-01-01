@@ -370,11 +370,13 @@ theorem isUnramifiedAt_iff_inertia_eq_bot [IsDomain R] [IsDomain S] [Module.Fini
 /-- The cardinality of the decomposition group is equal to the ramification index times the
 inertia degree. -/
 lemma card_stabilizer_eq [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]
-    (p : Ideal R) (P : Ideal S) [P.LiesOver p] [p.IsPrime] [P.IsPrime]
-    [Algebra.HasSeparableResidueFieldsAt R S p] :
+    (p : Ideal R) (P : Ideal S) [hPp : P.LiesOver p] [p.IsPrime] [hP : P.IsPrime] :
     Nat.card (MulAction.stabilizer G P) = p.ramificationIdxIn S * p.inertiaDegIn S := by
-  rw [card_stabilizer_eq_card_inertia_mul_finrank G p P, card_inertia_eq_ramificationIdxIn G p,
-    inertiaDegIn_eq_inertiaDeg p P G]
+  have : (primesOver p S).ncard ≠ 0 :=
+    Set.ncard_ne_zero_of_mem (a := P) ⟨hP, hPp⟩ <| Algebra.QuasiFinite.finite_primesOver p
+  rw [← mul_right_inj' this, ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p S G,
+    ← Subgroup.index_mul_card (MulAction.stabilizer G P),
+    ← IsInvariant.orbit_eq_primesOver R S G p P, MulAction.index_stabilizer]
 
 end inertia
 
