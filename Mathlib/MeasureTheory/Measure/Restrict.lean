@@ -781,6 +781,12 @@ lemma nullMeasurableSet_restrict_of_subset {t : Set α} (ht : t ⊆ s) :
 
 namespace Measure
 
+theorem map_comap₀ {f : α → β} {μ : Measure β} (hf : Function.Injective f) (hf' : Measurable f)
+    (h : ∀ t, MeasurableSet t → NullMeasurableSet (f '' t) μ) :
+    (μ.comap f).map f = μ.restrict (range f) := by
+  ext t ht
+  rw [map_apply hf' ht, comap_preimage f μ hf hf' h ht, restrict_apply ht]
+
 section Subtype
 
 /-! ## Subtype of a measure space -/
@@ -949,6 +955,11 @@ theorem comap_subtypeVal_apply {_m0 : MeasurableSpace α} {s : Set α} (hs : Mea
   (MeasurableEmbedding.subtypeVal hs).comap_apply _ _
 
 @[deprecated (since := "2026-11-10")] alias comap_subtype_coe_apply := comap_subtypeVal_apply
+
+theorem map_comap_subtypeVal₀ {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
+    (hs : NullMeasurableSet s μ) : (comap (↑) μ).map ((↑) : s → α) = μ.restrict s := by
+  rw [map_comap₀ Subtype.val_injective measurable_subtypeVal
+    fun _ ↦ MeasurableSet.nullMeasurableSet_subtypeVal hs, Subtype.range_coe]
 
 theorem map_comap_subtypeVal {m0 : MeasurableSpace α} {s : Set α} (hs : MeasurableSet s)
     (μ : Measure α) : (comap (↑) μ).map ((↑) : s → α) = μ.restrict s := by
