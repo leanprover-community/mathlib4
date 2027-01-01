@@ -185,7 +185,7 @@ lemma sigPos_eq_finrank_iff_posDef [FiniteDimensional 𝕜 M] (Q : QuadraticForm
   · intro hpos
     apply le_antisymm (sigPos_le_finrank Q)
     have htop : (Q.restrict (⊤ : Submodule 𝕜 M)).PosDef := fun v hv =>
-      hpos v.1 (by simpa using hv)
+      hpos v.val (by simpa using hv)
     simpa [finrank_top] using le_sigPos_of_posDef Q htop
 
 lemma sigNeg_eq_finrank_iff_negDef [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) :
