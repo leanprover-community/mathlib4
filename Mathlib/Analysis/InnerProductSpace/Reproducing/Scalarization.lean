@@ -5,7 +5,7 @@ Authors: Tjeerd Jan Heeringa
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Reproducing
+public import Mathlib.Analysis.InnerProductSpace.Reproducing.Basic
 
 /-!
 # Scalarization of vector-valued reproducing kernel Hilbert spaces
@@ -16,27 +16,25 @@ A vector-valued RKHS `H` of functions `X → V` can be seen as a scalar-valued R
 
 ## Main definitions
 
-- `Matrix.scalarize`: the scalar kernel `((x, v), (y, u)) ↦ ⟪v, K x y u⟫` associated to
+* `Matrix.scalarize`: the scalar kernel `((x, v), (y, u)) ↦ ⟪v, K x y u⟫` associated to
   an operator-valued kernel `K`.
-- `RKHS.Scalarization`: a vector-valued RKHS `H` viewed as a scalar-valued RKHS.
-- `RKHS.scalarizeEquiv`: the isometric equivalence between a vector-valued RKHS and any
+* `RKHS.Scalarization`: a vector-valued RKHS `H` viewed as a scalar-valued RKHS.
+* `RKHS.scalarizeEquiv`: the isometric equivalence between a vector-valued RKHS and any
   scalar-valued RKHS whose kernel is the scalarization of its kernel.
 
 ## Main results
 
-- `RKHS.scalarize_kernel`: the scalarization of the kernel is the Gram matrix of the kernel
+* `RKHS.scalarize_kernel`: the scalarization of the kernel is the Gram matrix of the kernel
   functions.
-- `Matrix.PosSemidef.scalarize`: the scalarization of a positive semidefinite kernel is positive
+* `Matrix.PosSemidef.scalarize`: the scalarization of a positive semidefinite kernel is positive
   semidefinite.
-- `RKHS.Scalarization.scalarKernel_scalarization`: the scalar kernel of `Scalarization H` is the
+* `RKHS.Scalarization.scalarKernel_scalarization`: the scalar kernel of `Scalarization H` is the
   scalarization of the kernel of `H`.
 -/
 
 public noncomputable section
 
 open ContinuousLinearMap InnerProductSpace
-
-namespace RKHS
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable {X : Type*}
@@ -45,17 +43,19 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 variable [RKHS 𝕜 H X V] [CompleteSpace H]
 variable {K : Matrix X X (V →L[𝕜] V)}
 
+namespace Matrix
+
 /-- The scalarization of an operator-valued kernel `K : Matrix X X (V →L[𝕜] V)` is the scalar
 kernel on `X × V` with entries `((x, v), (y, u)) ↦ ⟪v, K x y u⟫`. -/
 @[expose]
-def _root_.Matrix.scalarize (K : Matrix X X (V →L[𝕜] V)) : Matrix (X × V) (X × V) 𝕜 :=
+def scalarize (K : Matrix X X (V →L[𝕜] V)) : Matrix (X × V) (X × V) 𝕜 :=
   .of fun (x, v) (y, u) ↦ ⟪v, K x y u⟫_𝕜
 
 @[simp]
-lemma _root_.Matrix.scalarize_apply (K : Matrix X X (V →L[𝕜] V)) (x y : X) (u v : V) :
+lemma scalarize_apply (K : Matrix X X (V →L[𝕜] V)) (x y : X) (u v : V) :
     K.scalarize (x, v) (y, u) = ⟪v, K x y u⟫_𝕜 := rfl
 
-lemma _root_.Matrix.scalarize_injective :
+lemma scalarize_injective :
     Function.Injective (Matrix.scalarize : Matrix X X (V →L[𝕜] V) → _) := by
   intro _ _ h
   ext
@@ -63,17 +63,23 @@ lemma _root_.Matrix.scalarize_injective :
   rw [← Matrix.scalarize_apply, ← Matrix.scalarize_apply, h]
 
 @[simp]
-lemma _root_.Matrix.scalarize_inj_iff {K L : Matrix X X (V →L[𝕜] V)} :
+lemma scalarize_inj_iff {K L : Matrix X X (V →L[𝕜] V)} :
     K.scalarize = L.scalarize ↔ K = L :=
   Matrix.scalarize_injective.eq_iff
 
 variable [CompleteSpace V]
 
 /-- The scalarization of a Hermitian kernel is Hermitian. -/
-theorem _root_.Matrix.IsHermitian.scalarize (hK : K.IsHermitian) : K.scalarize.IsHermitian := by
+theorem IsHermitian.scalarize (hK : K.IsHermitian) : K.scalarize.IsHermitian := by
   ext
   rw [Matrix.conjTranspose_apply, Matrix.scalarize_apply, Matrix.scalarize_apply,
     ← hK.apply, star_eq_adjoint, adjoint_inner_right, RCLike.star_def, inner_conj_symm]
+
+end Matrix
+
+namespace RKHS
+
+variable [CompleteSpace V]
 
 /-- The scalarization of the kernel is the Gram matrix of the kernel functions. -/
 lemma scalarize_kernel :
