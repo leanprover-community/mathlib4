@@ -365,6 +365,13 @@ theorem pullbackRightPullbackFstIso_inv_snd_fst :
   rw [← pullback.condition]
   exact pullbackRightPullbackFstIso_inv_fst_assoc f g f' _
 
+@[to_dual (attr := reassoc) inr_pushoutRightPushoutInlIso_hom_eq_map]
+theorem pullbackRightPullbackFstIso_inv_snd_eq_map :
+    (pullbackRightPullbackFstIso f g f').inv ≫ pullback.snd _ _ =
+      pullback.map (f' ≫ f) g f g f' (𝟙 _) (𝟙 _) (by simp) (by simp) := by
+  rw [Iso.inv_comp_eq]
+  ext <;> simp [pullback.condition]
+
 end
 section
 /- Let's consider the following diagram of pullbacks
@@ -431,10 +438,11 @@ theorem pullbackLeftPullbackSndIso_inv_fst_snd :
   rw [pullback.condition]
   exact pullbackLeftPullbackSndIso_inv_snd_snd_assoc f g g' g'
 
-@[reassoc]
+@[to_dual (attr := reassoc) inl_pushoutLeftPushoutInrIso_hom_eq_map]
 theorem pullbackLeftPullbackSndIso_inv_fst_eq_map :
     (pullbackLeftPullbackSndIso f g g').inv ≫ pullback.fst _ _ =
       pullback.map f (g' ≫ g) f g (𝟙 _) g' (𝟙 _) (by simp) (by simp) := by
+  rw [Iso.inv_comp_eq]
   ext <;> simp [pullback.condition]
 
 end
