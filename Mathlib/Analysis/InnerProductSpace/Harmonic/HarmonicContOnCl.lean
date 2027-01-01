@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functions Harmonic on a Domain and Continuous on Its Closure
 
@@ -24,9 +21,9 @@ variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {f f₁ f₂ : E → F}
-  {x : E} {s : Set E} {c : ℝ}
+  {x : E} {s : Set E}
 
-open Laplacian Metric
+open Metric
 
 namespace InnerProductSpace
 

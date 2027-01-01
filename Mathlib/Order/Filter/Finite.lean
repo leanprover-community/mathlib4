@@ -17,14 +17,13 @@ This file proves that finitely many conditions eventually hold if each of them e
 
 public section
 
-open Function Set Order
-open scoped symmDiff
+open Function Set
 
 universe u v w x y
 
 namespace Filter
 
-variable {α : Type u} {f : Filter α} {s : Set α}
+variable {α : Type u} {f : Filter α}
 
 @[simp]
 theorem biInter_mem {β : Type v} {s : β → Set α} {is : Set β} (hf : is.Finite) :
@@ -56,7 +55,7 @@ variable {α : Type u} {β : Type v} {ι : Sort x}
 
 section Lattice
 
-variable {f g : Filter α} {s t : Set α}
+variable {f : Filter α}
 
 theorem mem_generate_iff {s : Set <| Set α} {U : Set α} :
     U ∈ generate s ↔ ∃ t ⊆ s, Set.Finite t ∧ ⋂₀ t ⊆ U := by
@@ -147,7 +146,7 @@ theorem mem_biInf_principal {ι : Type*} {p : ι → Prop} {s : ι → Set α} {
     refine mem_iInf_of_iInter hIf (fun i ↦ ?_) hst
     simp [hpI i i.property]
 
-/-! ### Lattice equations -/
+/-! ## Lattice equations -/
 
 theorem _root_.Pairwise.exists_mem_filter_of_disjoint {ι : Type*} [Finite ι] {l : ι → Filter α}
     (hd : Pairwise (Disjoint on l)) :
@@ -200,7 +199,7 @@ theorem mem_iInf_finset {s : Finset α} {f : α → Filter β} {t : Set β} :
   · rintro ⟨p, hpf, rfl⟩
     exact iInter_mem.2 fun a => mem_iInf_of_mem a (hpf a a.property)
 
-/-! #### `principal` equations -/
+/-! ### `principal` equations -/
 
 @[simp]
 theorem iInf_principal_finset {ι : Type w} (s : Finset ι) (f : ι → Set α) :
@@ -239,7 +238,7 @@ theorem principal_surjective [Finite α] : Surjective (𝓟 : Set α → Filter 
 
 end Lattice
 
-/-! ### Eventually and Frequently -/
+/-! ## Eventually and Frequently -/
 
 @[simp]
 theorem eventually_all {ι : Sort*} [Finite ι] {l} {p : ι → α → Prop} :
@@ -284,11 +283,11 @@ lemma eventually_subset_of_finite {ι : Type*} {f : Filter ι} {s : ι → Set �
   simpa [Set.subset_def, eventually_all_finite ht] using hs
 
 /-!
-### Relation “eventually equal”
+## Relation “eventually equal”
 -/
 
 section EventuallyEq
-variable {l : Filter α} {f g : α → β}
+variable {l : Filter α}
 
 variable {l : Filter α}
 

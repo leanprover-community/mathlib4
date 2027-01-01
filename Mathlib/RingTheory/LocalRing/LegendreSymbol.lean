@@ -25,10 +25,8 @@ composition of the reduction map to `ResidueField R` and the quadratic character
 ## Main results
 
 * `IsLocalRing.legendreSym.eq_one_or_neg_one` shows the Legendre symbol of a unit `a` is 1 or -1.
-
 * `IsLocalRing.legendreSym.eq_one_iff` shows that if `a` is a unit, then the Legendre symbol is 1
   if and only if `a` is a square in `ResidueField R`.
-
 * `IsLocalRing.legendreSym.eq_pow` shows that if `ringChar R` is odd, then `legendreSym a` can
   be computed in terms of `a ^ (Fintype.card (ResidueField R) / 2)`.
 
@@ -50,7 +48,7 @@ noncomputable def legendreSym : MulChar R ℤ := open scoped Classical in
 
 namespace legendreSym
 
-variable {a b : R}
+variable {a : R}
 
 /-- If `a` is a unit, then `legendreSym a` is `1` or `-1`. -/
 theorem eq_one_or_neg_one (ha : IsUnit a) : legendreSym a = 1 ∨ legendreSym a = -1 :=

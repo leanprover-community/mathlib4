@@ -30,14 +30,12 @@ public section
 
 noncomputable section
 
-open NNReal ENNReal
+open scoped NNReal ENNReal
 
 open scoped Function -- required for scoped `on` notation
 namespace MeasureTheory
 
 variable {α β : Type*} {m : MeasurableSpace α}
-
-open Set
 
 namespace VectorMeasure
 
@@ -45,9 +43,11 @@ section
 
 variable {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [PartialOrder M]
 
-/-- Vector measures over a partially ordered monoid is partially ordered.
+/--
+Vector measures over a partially ordered monoid is partially ordered.
 
-This definition is consistent with `Measure.instPartialOrder`. -/
+This definition is consistent with `Measure.instPartialOrder`.
+-/
 instance instPartialOrder : PartialOrder (VectorMeasure α M) where
   le v w := ∀ i, MeasurableSet i → v i ≤ w i
   le_refl _ _ _ := le_rfl
@@ -171,7 +171,7 @@ theorem restrict_le_restrict_union (hi₁ : MeasurableSet i) (hi₂ : v ≤[i] w
   rw [Set.union_eq_iUnion]
   refine restrict_le_restrict_countable_iUnion v w ?_ ?_
   · measurability
-  · rintro (_ | _) <;> simpa
+  · rintro (- | -) <;> simpa
 
 end
 
@@ -215,7 +215,7 @@ end
 section
 
 variable {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [LinearOrder M]
-variable (v : VectorMeasure α M) {i j : Set α}
+variable (v : VectorMeasure α M) {i : Set α}
 
 theorem exists_pos_measure_of_not_restrict_le_zero (hi : ¬v ≤[i] 0) :
     ∃ j : Set α, MeasurableSet j ∧ j ⊆ i ∧ 0 < v j := by
@@ -241,8 +241,6 @@ end VectorMeasure
 namespace SignedMeasure
 
 open VectorMeasure
-
-open MeasureTheory
 
 /-- The underlying function for `SignedMeasure.toMeasureOfZeroLE`. -/
 def toMeasureOfZeroLE' (s : SignedMeasure α) (i : Set α) (hi : 0 ≤[i] s) (j : Set α)

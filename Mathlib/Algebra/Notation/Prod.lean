@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Notation.Defs
 public import Mathlib.Data.Prod.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Arithmetic operators on (pairwise) product types
 
@@ -24,7 +21,7 @@ public section
 
 assert_not_exists Monoid DenselyOrdered
 
-variable {G H M N R S : Type*}
+variable {G M N R S : Type*}
 
 namespace Prod
 

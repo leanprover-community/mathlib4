@@ -24,6 +24,7 @@ induces the equivalence of seminorms and locally convex topological vector space
 ## Main declarations
 
 For a real vector space,
+
 * `gauge`: Aka Minkowski functional. `gauge s x` is the least (actually, an infimum) `r` such
   that `x ∈ r • s`.
 * `gaugeSeminorm`: The Minkowski functional as a seminorm, when `s` is symmetric, convex and
@@ -31,7 +32,7 @@ For a real vector space,
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -40,7 +41,7 @@ Minkowski functional, gauge
 
 @[expose] public section
 
-open NormedField Set
+open Set
 open scoped Pointwise Topology NNReal
 
 noncomputable section
@@ -449,8 +450,6 @@ theorem comap_gauge_nhds_zero (hb : Bornology.IsVonNBounded ℝ s) (h₀ : s ∈
 end ContinuousSMul
 
 section TopologicalVectorSpace
-
-open Filter
 
 variable [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
 

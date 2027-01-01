@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Opens and Over categories
 
@@ -25,7 +22,7 @@ This equivalence is bi-continuous, and thus induces an equivalence of sheaf cate
 
 universe u
 
-open CategoryTheory Topology
+open CategoryTheory
 
 namespace TopologicalSpace
 

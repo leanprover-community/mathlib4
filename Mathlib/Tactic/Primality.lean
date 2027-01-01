@@ -17,7 +17,8 @@ certificate constructed from witnesses it finds itself or takes from the user. I
 
 public meta section
 
-open Lean Meta Elab Tactic Qq Mathlib.Meta.NormNum
+open Lean Meta Elab Tactic Mathlib.Meta.NormNum
+open scoped Qq
 
 namespace Mathlib.Tactic.Primality
 
@@ -69,7 +70,7 @@ By default the witnesses are searched for, factorizing each `p - 1` by trial div
 rho method, and `(cert := .search { factors := […] })` adds candidate prime factors to the search.
 `(cert := .witnesses […])` takes the witnesses from the user instead:
 
-```lean
+```code lean
 example : Nat.Prime 1000003 := by
   primality (cert := .witnesses [
     -- Proves `1000003` prime, since `1000003 - 1 = 2 * 3 * 166667` and `2` is a primitive root.

@@ -4,6 +4,9 @@ public meta import Mathlib.Algebra.Quaternion
 public meta import Mathlib.Basic.Real.Basic
 public meta import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Quaternion
 /--
 info: { re := 0, imI := 0, imJ := 0, imK := 0 }

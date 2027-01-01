@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # MulOpposite of coalgebras
 
@@ -20,8 +17,6 @@ then `Aᵐᵒᵖ` is an `R`-coalgebra, where we define the comultiplication and 
 public section
 
 namespace MulOpposite
-
-open scoped TensorProduct
 
 open TensorProduct Coalgebra LinearMap
 

@@ -254,11 +254,13 @@ theorem eq_of_boxes_subset_iUnion_superset (h₁ : π₁.boxes ⊆ π₂.boxes) 
         (π₂.eq_of_mem_of_mem hJ₁ (h₁ hJ₂) Hne.choose_spec.1 Hne.choose_spec.2).le, h₂⟩
 
 open scoped Classical in
-/-- Given a prepartition `π` of a box `I` and a collection of prepartitions `πi J` of all boxes
+/--
+Given a prepartition `π` of a box `I` and a collection of prepartitions `πi J` of all boxes
 `J ∈ π`, returns the prepartition of `I` into the union of the boxes of all `πi J`.
 
 Though we only use the values of `πi` on the boxes of `π`, we require `πi` to be a globally defined
-function. -/
+function.
+-/
 @[simps]
 def biUnion (πi : ∀ J : Box ι, Prepartition J) : Prepartition I where
   boxes := π.boxes.biUnion fun J => (πi J).boxes
@@ -565,7 +567,7 @@ open scoped Classical in
 theorem sum_fiberwise {α M} [AddCommMonoid M] (π : Prepartition I) (f : Box ι → α) (g : Box ι → M) :
     (∑ y ∈ π.boxes.image f, ∑ J ∈ (π.filter fun J => f J = y).boxes, g J) =
       ∑ J ∈ π.boxes, g J := by
-  convert! sum_fiberwise_of_maps_to (fun _ => Finset.mem_image_of_mem f) g
+  exact sum_fiberwise_of_maps_to (fun _ => Finset.mem_image_of_mem f) g
 
 open scoped Classical in
 /-- Union of two disjoint prepartitions. -/

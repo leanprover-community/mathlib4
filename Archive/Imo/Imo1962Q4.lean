@@ -113,8 +113,6 @@ theorem solve_cos2x_0 {x : ℝ} : cos (2 * x) = 0 ↔ ∃ k : ℤ, x = (2 * ↑k
 
 end Imo1962Q4
 
-open Imo1962Q4
-
 /-
 Again, the final theorem is now just gluing together our lemmas.
 -/

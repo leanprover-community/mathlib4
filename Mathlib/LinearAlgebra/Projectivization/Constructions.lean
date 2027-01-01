@@ -17,8 +17,8 @@ This file defines the dot product and cross product on projective spaces.
 
 ## Main definitions
 
-- `Projectivization.orthogonal v w` is defined as vanishing of the dot product.
-- `Projectivization.cross v w` for `v w : ℙ F (Fin 3 → F)` is defined as the cross product of
+* `Projectivization.orthogonal v w` is defined as vanishing of the dot product.
+* `Projectivization.cross v w` for `v w : ℙ F (Fin 3 → F)` is defined as the cross product of
   `v` and `w` provided that `v ≠ w`. If `v = w`, then the cross product would be zero, so we
   instead define `cross v v = v`.
 -/
@@ -73,8 +73,8 @@ def cross : ℙ F (Fin 3 → F) → ℙ F (Fin 3 → F) → ℙ F (Fin 3 → F) 
   Quotient.map₂
     (fun v w ↦ if h : crossProduct v.val w.val = 0 then v else ⟨crossProduct v.val w.val, h⟩)
     (fun _ _ ⟨a, ha⟩ _ _ ⟨b, hb⟩ ↦ by
-      simp_rw [← ha, ← hb, LinearMap.map_smul_of_tower, LinearMap.smul_apply, smul_smul,
-        mul_comm b a, smul_eq_zero_iff_eq]
+      simp_rw [← ha, ← hb, LinearMap.map_smul_of_tower, smul_apply, smul_smul, mul_comm b a,
+        smul_eq_zero_iff_eq]
       split_ifs
       · use a
       · use a * b)

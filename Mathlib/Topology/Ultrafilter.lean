@@ -8,20 +8,17 @@ module
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Topology.Continuous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Characterization of basic topological properties in terms of ultrafilters -/
 
 public section
 
-open Set Filter
+open Filter
 
 open scoped Topology
 
 universe u v w x
 
-variable {X : Type u} {Y : Type v} {α β : Type*} {x : X} {s : Set X}
+variable {X : Type u} {Y : Type v} {α : Type*} {x : X} {s : Set X}
     [TopologicalSpace X] [TopologicalSpace Y] {F : Filter α} {u : α → X}
 
 theorem Ultrafilter.clusterPt_iff {f : Ultrafilter X} : ClusterPt x f ↔ ↑f ≤ 𝓝 x :=

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categorical constructions for `IsSMulRegular`
 -/
@@ -20,7 +17,8 @@ universe u v w
 
 variable {R : Type u} [CommRing R] (M : ModuleCat.{v} R)
 
-open CategoryTheory Abelian Pointwise
+open CategoryTheory
+open scoped Pointwise
 
 lemma LinearMap.exact_lsmul_mkQ_smul_top (M : Type v) [AddCommGroup M] [Module R M] (r : R) :
     Function.Exact (LinearMap.lsmul _ M r) (r • (⊤ : Submodule R M)).mkQ := by
@@ -31,7 +29,7 @@ namespace ModuleCat
 
 /-- The short (exact) complex `M → M → M⧸xM` obtain from the scalar multiple of `x : R` on `M`. -/
 @[implicit_reducible, simps! X₁_carrier X₂_carrier X₃_carrier g_hom_apply]
-def smulShortComplex (r : R) : ShortComplex (ModuleCat R) :=
+def smulShortComplex (r : R) : ShortComplex (ModuleCat.{v} R) :=
   ModuleCat.shortComplexOfCompEqZero (LinearMap.lsmul _ M r) (r • (⊤ : Submodule R M)).mkQ
     (LinearMap.exact_lsmul_mkQ_smul_top M r).linearMap_comp_eq_zero
 

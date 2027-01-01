@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Localization.BaseChange
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base change properties
 
@@ -110,7 +107,7 @@ namespace IsBaseChange
 
 section DirectSum
 
-open TensorProduct LinearMap DirectSum
+open TensorProduct DirectSum
 
 variable {ι : Type*}
     {N : ι → Type*} [(i : ι) → AddCommMonoid (N i)] [(i : ι) → Module R (N i)]

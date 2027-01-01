@@ -30,7 +30,7 @@ section Group
 
 variable (k G : Type u) [Group G] [CommRing k] (n : ℕ)
 
-open MonoidalCategory Finsupp Representation.IntertwiningMap
+open MonoidalCategory
 
 /-- An isomorphism of `k`-linear representations of `G` from `k[Gⁿ⁺¹]` to `k[G] ⊗ₖ k[Gⁿ]` (on
 which `G` acts by `ρ(g₁)(g₂ ⊗ x) = (g₁ * g₂) ⊗ x`) sending `(g₀, ..., gₙ)` to
@@ -61,12 +61,10 @@ abbrev diagonalHomEquiv :
 end Group
 
 /-!
-### The categorical equivalence `Rep k G ≌ Module.{u} k[G]`.
+## The categorical equivalence `Rep k G ≌ Module.{u} k[G]`.
 -/
 
 variable {k : Type u} {G : Type v} [CommRing k] [Monoid G]
-
-open MonoidAlgebra
 
 /-- Auxiliary lemma for `toModuleMonoidAlgebra`. -/
 theorem to_Module_monoidAlgebra_map_aux {k G : Type*} [CommRing k] [Monoid G] (V W : Type*)
@@ -79,9 +77,9 @@ theorem to_Module_monoidAlgebra_map_aux {k G : Type*} [CommRing k] [Monoid G] (V
   · intro g
     simp only [one_smul, MonoidAlgebra.lift_single, MonoidAlgebra.of_apply]
     congrm $(w g) x
-  · intro g h gw hw; simp only [map_add, LinearMap.add_apply, hw, gw]
+  · intro g h gw hw; simp [hw, gw]
   · intro r g w
-    simp only [map_smul, w, LinearMap.smul_apply]
+    simp [w]
 
 /-- Auxiliary definition for `toModuleMonoidAlgebra`. -/
 def toModuleMonoidAlgebraMap {V W : Rep.{w} k G} (f : V ⟶ W) :
@@ -92,13 +90,13 @@ def toModuleMonoidAlgebraMap {V W : Rep.{w} k G} (f : V ⟶ W) :
         f.hom.toLinearMap f.hom.isIntertwining' r x }
 
 /-- Functorially convert a representation of `G` into a module over `k[G]`. -/
-def toModuleMonoidAlgebra : Rep.{w} k G ⥤ ModuleCat k[G] where
+def toModuleMonoidAlgebra : Rep.{w} k G ⥤ ModuleCat.{w} k[G] where
   obj V := ↧V.ρ.asModule
   map f := toModuleMonoidAlgebraMap f
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Functorially convert a module over `k[G]` into a representation of `G`. -/
-def ofModuleMonoidAlgebra : ModuleCat k[G] ⥤ Rep.{w} k G where
+def ofModuleMonoidAlgebra : ModuleCat.{w} k[G] ⥤ Rep.{w} k G where
   obj M := Rep.of (Representation.ofModule M)
   map f := ofHom {
     __ := f.hom
@@ -153,7 +151,7 @@ def unitIso (V : Rep.{w} k G) : V ≅ (toModuleMonoidAlgebra ⋙ ofModuleMonoidA
       rfl } fun g ↦ by ext; exact unit_iso_comm ..
 
 /-- The categorical equivalence `Rep k G ≌ ModuleCat k[G]`. -/
-def equivalenceModuleMonoidAlgebra : Rep.{w} k G ≌ ModuleCat k[G] where
+def equivalenceModuleMonoidAlgebra : Rep.{w} k G ≌ ModuleCat.{w} k[G] where
   functor := toModuleMonoidAlgebra
   inverse := ofModuleMonoidAlgebra
   unitIso := NatIso.ofComponents (fun V => unitIso V) (by cat_disch)

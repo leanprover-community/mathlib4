@@ -43,10 +43,12 @@ namespace CliffordAlgebra
 
 section Foldr
 
-/-- Fold a bilinear map along the generators of a term of the clifford algebra, with the rule
+/--
+Fold a bilinear map along the generators of a term of the clifford algebra, with the rule
 given by `foldr Q f hf n (ι Q m * x) = f m (foldr Q f hf n x)`.
 
-For example, `foldr f hf n (r • ι R u + ι R v * ι R w) = r • f u n + f v (f w n)`. -/
+For example, `foldr f hf n (r • ι R u + ι R v * ι R w) = r • f u n + f v (f w n)`.
+-/
 def foldr (f : M →ₗ[R] N →ₗ[R] N) (hf : ∀ m x, f m (f m x) = Q m • x) :
     N →ₗ[R] CliffordAlgebra Q →ₗ[R] N :=
   (CliffordAlgebra.lift Q ⟨f, fun v => LinearMap.ext <| hf v⟩).toLinearMap.flip
@@ -80,10 +82,12 @@ end Foldr
 
 section Foldl
 
-/-- Fold a bilinear map along the generators of a term of the clifford algebra, with the rule
+/--
+Fold a bilinear map along the generators of a term of the clifford algebra, with the rule
 given by `foldl Q f hf n (ι Q m * x) = f m (foldl Q f hf n x)`.
 
-For example, `foldl f hf n (r • ι R u + ι R v * ι R w) = r • f u n + f v (f w n)`. -/
+For example, `foldl f hf n (r • ι R u + ι R v * ι R w) = r • f u n + f v (f w n)`.
+-/
 def foldl (f : M →ₗ[R] N →ₗ[R] N) (hf : ∀ m x, f m (f m x) = Q m • x) :
     N →ₗ[R] CliffordAlgebra Q →ₗ[R] N :=
   LinearMap.compl₂ (foldr Q f hf) reverse
@@ -105,16 +109,16 @@ theorem foldl_ι (f : M →ₗ[R] N →ₗ[R] N) (hf) (n : N) (m : M) : foldl Q 
 @[simp]
 theorem foldl_algebraMap (f : M →ₗ[R] N →ₗ[R] N) (hf) (n : N) (r : R) :
     foldl Q f hf n (algebraMap R _ r) = r • n := by
-  rw [← foldr_reverse, reverse.commutes, foldr_algebraMap]
+  rw [← foldr_reverse, CliffordAlgebra.reverse_algebraMap, foldr_algebraMap]
 
 @[simp]
 theorem foldl_one (f : M →ₗ[R] N →ₗ[R] N) (hf) (n : N) : foldl Q f hf n 1 = n := by
-  rw [← foldr_reverse, reverse.map_one, foldr_one]
+  rw [← foldr_reverse, CliffordAlgebra.reverse_one, foldr_one]
 
 @[simp]
 theorem foldl_mul (f : M →ₗ[R] N →ₗ[R] N) (hf) (n : N) (a b : CliffordAlgebra Q) :
     foldl Q f hf n (a * b) = foldl Q f hf (foldl Q f hf n a) b := by
-  rw [← foldr_reverse, ← foldr_reverse, ← foldr_reverse, reverse.map_mul, foldr_mul]
+  rw [← foldr_reverse, ← foldr_reverse, ← foldr_reverse, reverse_mul, foldr_mul]
 
 /-- This lemma demonstrates the origin of the `foldl` name. -/
 theorem foldl_prod_map_ι (l : List M) (f : M →ₗ[R] N →ₗ[R] N) (hf) (n : N) :
@@ -149,9 +153,9 @@ theorem left_induction {P : CliffordAlgebra Q → Prop} (algebraMap : ∀ r : R,
   refine reverse_involutive.surjective.forall.2 ?_
   intro x
   induction x using CliffordAlgebra.right_induction with
-  | algebraMap r => simpa only [reverse.commutes] using algebraMap r
+  | algebraMap r => simpa only [reverse_algebraMap] using algebraMap r
   | add _ _ hx hy => simpa only [map_add] using add _ _ hx hy
-  | mul_ι _ _ hx => simpa only [reverse.map_mul, reverse_ι] using ι_mul _ _ hx
+  | mul_ι _ _ hx => simpa only [reverse_mul, reverse_ι] using ι_mul _ _ hx
 
 /-! ### Versions with extra state -/
 
@@ -189,12 +193,12 @@ def foldr' (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
 theorem foldr'_algebraMap (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
     (hf : ∀ m x fx, f m (ι Q m * x, f m (x, fx)) = Q m • fx) (n r) :
     foldr' Q f hf n (algebraMap R _ r) = r • n :=
-  congr_arg Prod.snd (foldr_algebraMap _ _ _ _ _)
+  congr_arg Prod.snd (foldr_algebraMap ..)
 
 theorem foldr'_ι (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
     (hf : ∀ m x fx, f m (ι Q m * x, f m (x, fx)) = Q m • fx) (n m) :
     foldr' Q f hf n (ι Q m) = f m (1, n) :=
-  congr_arg Prod.snd (foldr_ι _ _ _ _ _)
+  congr_arg Prod.snd (foldr_ι ..)
 
 theorem foldr'_ι_mul (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
     (hf : ∀ m x fx, f m (ι Q m * x, f m (x, fx)) = Q m • fx) (n m) (x) :

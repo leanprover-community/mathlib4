@@ -28,7 +28,6 @@ are measurable.
 public section
 
 open Function Metric Set
-open scoped Pointwise
 
 variable {α ι : Type*}
 
@@ -69,7 +68,7 @@ protected theorem IsLowerSet.cthickening' (hs : IsLowerSet s) (ε : ℝ) :
 
 end NormedOrderedGroup
 
-/-! ### `ℝⁿ` -/
+/-! ## `ℝⁿ` -/
 
 section Finite
 variable [Finite ι] {s : Set (ι → ℝ)} {x y : ι → ℝ}
@@ -152,7 +151,7 @@ lemma dist_le_dist_of_le {a₁ a₂ b₁ b₂ : α} (ha : a₂ ≤ a₁) (h₁ :
 end NormedLatticeAddCommGroup
 
 section Fintype
-variable [Fintype ι] {s : Set (ι → ℝ)} {a₁ a₂ b₁ b₂ x y : ι → ℝ} {δ : ℝ}
+variable [Fintype ι] {s : Set (ι → ℝ)} {x : ι → ℝ} {δ : ℝ}
 
 theorem IsUpperSet.exists_subset_ball (hs : IsUpperSet s) (hx : x ∈ closure s) (hδ : 0 < δ) :
     ∃ y, closedBall y (δ / 4) ⊆ closedBall x δ ∧ closedBall y (δ / 4) ⊆ interior s := by
@@ -194,7 +193,7 @@ section Finite
 variable [Finite ι] {s : Set (ι → ℝ)}
 
 /-!
-#### Note
+### Note
 
 The closure and frontier of an antichain might not be antichains. Take for example the union
 of the open segments from `(0, 2)` to `(1, 1)` and from `(2, 1)` to `(3, 0)`. `(1, 1)` and `(2, 1)`
@@ -217,7 +216,6 @@ protected lemma IsClosed.lowerClosure_pi (hs : IsClosed s) (hs' : BddAbove s) :
   cases nonempty_fintype ι
   refine IsSeqClosed.isClosed fun f x hf hx ↦ ?_
   choose g hg hfg using hf
-  have : BoundedGENhdsClass ℝ := by infer_instance
   obtain ⟨a, ha⟩ := hx.bddBelow_range
   obtain ⟨b, hb, φ, hφ, hbf⟩ := tendsto_subseq_of_bounded (hs'.isBounded_inter bddBelow_Ici) fun n ↦
     ⟨hg n, (ha <| mem_range_self _).trans <| hfg _⟩

@@ -13,9 +13,6 @@ To post-process the `measurements.jsonl` file this way,
 run `scripts/bench/combine.py measurements.jsonl -o measurements_combined.jsonl`
 in the repo root after executing the benchmark suite.
 
-The `*.py` symlinks exist only so the python files are a bit nicer to edit
-in text editors that rely on the file ending.
-
 ## Adding a benchmark
 
 To add a benchmark to the suite, follow these steps:

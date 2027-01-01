@@ -45,7 +45,7 @@ jobs:
           owner: leanprover-community
 
       - name: Run splice bot action
-        uses: leanprover-community/SpliceBot/.github/actions/splice-wf-run@d004ecff78992a31a444fe6ba23914bf9bfbc01e # master
+        uses: leanprover-community/SpliceBot/.github/actions/splice-wf-run@3a860a755b8687daf08a3b3fda66ff66cca8457b # master
         with:
           source_workflow: ${{ github.event.workflow_run.name }}
           push_to_fork: leanprover-community/mathlib4_copy
@@ -62,3 +62,50 @@ jobs:
           authz_token: ${{ steps.authz-token.outputs.token }}
           branch_token: ${{ steps.branch-token.outputs.token }}
           label_commands: ${{ vars.SPLICEBOT_LABEL_COMMANDS }}
+          # When a split adds or deletes a module, update the aggregator files (Mathlib.lean,
+          # Mathlib/Tactic.lean, ...) as `lake exe mk_all` would. This must not run anything from
+          # the checkout since this job is privileged. See "post_splice_run runs with
+          # the job's privileges" in SpliceBot's README.
+          post_splice_run: |
+            export LC_ALL=C
+            refuse() {
+              echo "::error::No split PR was opened: $1 Split this file by hand."
+              exit 1
+            }
+            case "$SPLICE_FILE_STATUS" in A|D) ;; *) exit 0 ;; esac
+            case "$SPLICE_FILE_PATH" in
+              Mathlib/Tactic.lean) refuse "Mathlib/Tactic.lean is an aggregator file, which mk_all writes." ;;
+              Mathlib/*.lean|Archive/*.lean|Counterexamples/*.lean|Wanted/*.lean|docs/*.lean) ;;
+              *) exit 0 ;;
+            esac
+            # The path comes from the PR, and its module name is written into the files below.
+            # This also refuses names that mk_all would write as «…».
+            if ! [[ $SPLICE_FILE_PATH =~ ^[A-Za-z][A-Za-z0-9_]*(/[A-Za-z_][A-Za-z0-9_]*)+\.lean$ ]]; then
+              refuse "the aggregator files are updated only for paths made of letters, digits and underscores, with no part starting with a digit."
+            fi
+            mod=${SPLICE_FILE_PATH%.lean}
+            mod=${mod//\//.}
+            tmp=$(mktemp)
+            trap 'rm -f -- "$tmp"' EXIT
+            # update FILE ROOT: add or remove the import of $mod in FILE. The imports of ROOT's
+            # modules go last, sorted by module name in byte order as mk_all does (some are
+            # `public meta import`). The other lines (the header, and Std and Batteries in
+            # Mathlib.lean) stay first, in their order.
+            update() {
+              if [ -L "$1" ] || [ ! -f "$1" ] ||
+                [ "$(head -n 1 -- "$1")" != "module -- shake: keep-all -- deprecated_module: ignore" ]; then
+                refuse "$1 isn't a regular file in the form that mk_all writes."
+              fi
+              grep -qF -e " import $2." -- "$1" || refuse "mk_all writes $1 differently when it imports no modules."
+              grep -vxF -e "public import $mod" -e "public meta import $mod" -- "$1" > "$tmp" || [ $? = 1 ]
+              if [ "$SPLICE_FILE_STATUS" = A ]; then printf 'public import %s\n' "$mod" >> "$tmp"; fi
+              grep -qF -e " import $2." -- "$tmp" || refuse "mk_all writes $1 differently when it imports no modules."
+              {
+                grep -vF -e " import $2." -- "$tmp" || [ $? = 1 ]
+                grep -F -e " import $2." -- "$tmp" |
+                  awk '{ print $NF "\t" $0 }' | sort -t "$(printf '\t')" -k1,1 | cut -f2- || [ $? = 1 ]
+              } > "$1"
+              echo "Updated $1 for $mod"
+            }
+            update "${SPLICE_FILE_PATH%%/*}.lean" "${SPLICE_FILE_PATH%%/*}"
+            case "$SPLICE_FILE_PATH" in Mathlib/Tactic/*) update Mathlib/Tactic.lean Mathlib.Tactic ;; esac

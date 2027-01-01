@@ -141,8 +141,8 @@ instance : PartialOrder (NonUnitalSubring R) := .ofSetLike (NonUnitalSubring R)
 
 /-- The actual `NonUnitalSubring` obtained from an element of a `NonUnitalSubringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocRing R] [SetLike S R] [NonUnitalSubringClass S R]
-    (s : S) : NonUnitalSubring R where
+protected def ofClass {S R : Type*} [NonUnitalNonAssocRing R] [SetLike S R]
+    [NonUnitalSubringClass S R] (s : S) : NonUnitalSubring R where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -371,8 +371,6 @@ section Hom
 namespace NonUnitalSubring
 
 variable {R : Type u} [NonUnitalNonAssocRing R]
-
-open NonUnitalRingHom
 
 /-- The ring homomorphism associated to an inclusion of `NonUnitalSubring`s. -/
 def inclusion {S T : NonUnitalSubring R} (h : S ≤ T) : S →ₙ+* T :=

@@ -16,6 +16,7 @@ When `D` is a monoidal category,
 monoid objects in `C ⥤ D` are the same thing as functors from `C` into the monoid objects of `D`.
 
 This is formalised as:
+
 * `monFunctorCategoryEquivalence : Mon (C ⥤ D) ≌ C ⥤ Mon D`
 
 The intended application is that as `Ring ≌ Mon Ab` (not yet constructed!),
@@ -33,7 +34,7 @@ if the appropriate framework was available.
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory MonObj ComonObj
+open CategoryTheory MonObj ComonObj
 
 namespace CategoryTheory.Monoidal
 

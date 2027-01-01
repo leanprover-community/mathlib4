@@ -19,13 +19,13 @@ commute with base change.
 
 ## Main results
 
-- `Algebra.Extension.tensorCotangentSpace`: If `T` is an `R`-algebra, there is a `T`-linear
+* `Algebra.Extension.tensorCotangentSpace`: If `T` is an `R`-algebra, there is a `T`-linear
   isomorphism `T ⊗[R] P.CotangentSpace ≃ₗ[T] (P.baseChange).CotangentSpace`.
-- `Algebra.Extension.tensorCotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
+* `Algebra.Extension.tensorCotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
   isomorphism `T ⊗[R] P.Cotangent ≃ₗ[T] (P.baseChange).Cotangent`.
-- `Algebra.Extension.tensorH1CotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
+* `Algebra.Extension.tensorH1CotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
   isomorphism `T ⊗[R] P.H1Cotangent ≃ₗ[T] (P.baseChange).H1Cotangent`.
-- `Algebra.tensorH1CotangentOfFlat`: Flat base change commutes with `H1Cotangent`.
+* `Algebra.tensorH1CotangentOfFlat`: Flat base change commutes with `H1Cotangent`.
 -/
 
 public section
@@ -165,13 +165,13 @@ lemma tensorToH1Cotangent_bijective_of_flat [Module.Flat R T] :
   · ext
     simp [CotangentSpace.map_cotangentComplex]
   · tauto
-  · simp only [LinearMap.exact_zero_iff_injective]
+  · simp only [FunLike.coe_zero, LinearMap.exact_zero_iff_injective]
     apply Module.Flat.lTensor_preserves_injective_linearMap
     exact h1Cotangentι_injective
   · apply Module.Flat.lTensor_exact
     exact P.exact_hCotangentι_cotangentComplex
   · tauto
-  · rw [LinearMap.exact_zero_iff_injective]
+  · rw [FunLike.coe_zero, LinearMap.exact_zero_iff_injective]
     simp only [LinearMap.coe_restrictScalars]
     exact h1Cotangentι_injective
   · apply exact_hCotangentι_cotangentComplex

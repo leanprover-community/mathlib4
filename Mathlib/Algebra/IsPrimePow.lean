@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Prime.Pow
 import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Order.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime powers
 
@@ -23,7 +20,7 @@ This file deals with prime powers: numbers which are positive integer powers of 
 @[expose] public section
 assert_not_exists Nat.divisors
 
-variable {R : Type*} [CommMonoidWithZero R] (n p : R) (k : ℕ)
+variable {R : Type*} [CommMonoidWithZero R] (n : R)
 
 /-- `n` is a prime power if there is a prime `p` and a positive natural `k` such that `n` can be
 written as `p^k`. -/

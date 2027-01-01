@@ -2,6 +2,9 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 namespace CategoryTheory.Functor
 
 variable {C₁ C₂ C₃ C₄ : Type*}

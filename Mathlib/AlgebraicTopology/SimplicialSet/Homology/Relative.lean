@@ -30,7 +30,8 @@ of simplicial sets `P.left` and `P.right` via a long homology sequence
 
 @[expose] public section
 
-open Simplicial CategoryTheory Limits Opposite
+open CategoryTheory Limits Opposite
+open scoped Simplicial
 
 universe w
 
@@ -108,7 +109,7 @@ instance : HasCokernel (chainComplexFunctorLeftToRight.{w} C) :=
   hasCokernel_of_hasCokernel_app _
 
 /--
-The relative chain complex associated to a *pair* of simplicial sets, with
+The relative chain complex associated to a _pair_ of simplicial sets, with
 coefficients in `R : C`, as a bifunctor `C ⥤ SSetPair.{w} ⥤ ChainComplex C ℕ`.
 It computes the simplicial homology of a pair of simplicial sets with coefficients
 in `R`. One can recover the ordinary relative simplicial chain complex when `C := Ab`

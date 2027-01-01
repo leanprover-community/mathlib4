@@ -19,14 +19,17 @@ In this file we introduce the theory of restricted multivariate power series (hi
 Tate algebras when `c` = 1).
 
 Specifically we define the predicate:
+
 * `IsRestricted` : a multivariate power series over a normed ring `R` is restricted for a
   tuple `c` if `‖coeff t f‖ * ∏ i ∈ t.support, c i ^ t i → 0` under the cofinite filter.
 
 And then promote it to a type:
+
 * `Restricted`: the set of restricted multivariate power series over a normed ring `R` for a tuple
   `c`.
 
 When `R` is an ultrametric (non-archimedean) normed ring we have the following key properties:
+
 * `MvPowerSeries.instRingRestricted`: `Restricted R c` is a ring
 * `MvPowerSeries.instModuleRestricted`: `Restricted R c` is an `R`-module
 * `MvPowerSeries.instAlgebraRestricted`: `Restricted R c` is an `R`-algebra
@@ -37,7 +40,7 @@ When `R` is an ultrametric (non-archimedean) normed ring we have the following k
 namespace MvPowerSeries
 
 open Filter
-open scoped Topology Pointwise
+open scoped Topology
 
 variable {R : Type*} [NormedRing R] {σ : Type*}
 
@@ -73,8 +76,6 @@ lemma isRestricted_of_finite_support (c : σ → ℝ) {f : MvPowerSeries σ R}
     (hf : (Function.support fun t ↦ coeff t f).Finite) : IsRestricted c f :=
   tendsto_nhds_of_eventually_eq <| eventually_cofinite.mpr <| hf.subset fun t ht ↦
     Function.mem_support.mpr fun h0 ↦ ht (by simp [h0])
-
-open IsUltrametricDist
 
 open Finset.HasAntidiagonal in
 lemma tendsto_antidiagonal {M S : Type*} [AddMonoid M] [Finset.HasAntidiagonal M] [NormedRing S]

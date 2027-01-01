@@ -55,7 +55,7 @@ where the diagram commutes, the action by `R` commutes with everything, and the 
 Typically this is most useful with `B = R` as `Algebra.lsmul R R A : A →ₐ[R] Module.End R M`.
 However this can be used to get the fact that left-multiplication by `A` is right `A`-linear, and
 vice versa, as
-```lean
+```code lean
 example : A →ₐ[R] Module.End Aᵐᵒᵖ A := Algebra.lsmul R Aᵐᵒᵖ A
 example : Aᵐᵒᵖ →ₐ[R] Module.End A A := Algebra.lsmul R A A
 ```
@@ -111,7 +111,7 @@ theorem of_algebraMap_eq [Algebra R A]
     (h : ∀ x, algebraMap R A x = algebraMap S A (algebraMap R S x)) : IsScalarTower R S A :=
   ⟨fun x y z => by simp_rw [Algebra.smul_def, map_mul, mul_assoc, h]⟩
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 theorem of_algebraMap_eq' [Algebra R A]
     (h : algebraMap R A = (algebraMap S A).comp (algebraMap R S)) : IsScalarTower R S A :=
   of_algebraMap_eq <| RingHom.ext_iff.1 h
@@ -144,7 +144,7 @@ variable (R)
 
 @[simp]
 theorem _root_.AlgHom.comp_algebraMap_of_tower (f : A →ₐ[S] B) :
-    (f : A →+* B).comp (algebraMap R A) = algebraMap R B :=
+    f.toRingHom.comp (algebraMap R A) = algebraMap R B :=
   RingHom.ext (AlgHom.map_algebraMap f)
 
 -- conflicts with IsScalarTower.Subalgebra
@@ -154,8 +154,8 @@ instance (priority := 999) subsemiring (U : Subsemiring S) : IsScalarTower U S A
 -- Porting note (https://github.com/leanprover-community/mathlib4/issues/12096): removed @[nolint instance_priority], linter not ported yet
 instance (priority := 999) of_algHom {R A B : Type*} [CommSemiring R] [CommSemiring A]
     [CommSemiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) :
-    @IsScalarTower R A B _ f.toRingHom.toAlgebra.toSMul _ :=
-  letI := (f : A →+* B).toAlgebra
+    @IsScalarTower R A B _ f.toAlgebra.toSMul _ :=
+  letI := f.toAlgebra
   of_algebraMap_eq fun x => (f.commutes x).symm
 
 end Semiring
@@ -176,7 +176,7 @@ namespace AlgHom
 
 /-- R ⟶ S induces S-Alg ⥤ R-Alg -/
 def restrictScalars (f : A →ₐ[S] B) : A →ₐ[R] B :=
-  { (f : A →+* B) with
+  { f.toRingHom with
     commutes' := fun r => by
       rw [algebraMap_apply R S A, algebraMap_apply R S B]
       exact f.commutes (algebraMap R S r) }
@@ -187,7 +187,12 @@ theorem restrictScalars_apply (f : A →ₐ[S] B) (x : A) : f.restrictScalars R 
     (f.restrictScalars R).toLinearMap = f.toLinearMap.restrictScalars R := rfl
 
 @[simp]
-theorem coe_restrictScalars (f : A →ₐ[S] B) : (f.restrictScalars R : A →+* B) = f := rfl
+theorem toRingHom_restrictScalars (f : A →ₐ[S] B) :
+    (f.restrictScalars R).toRingHom = f.toRingHom := rfl
+
+@[deprecated toRingHom_restrictScalars +typeChanged (since := "2026-12-09")]
+theorem coe_restrictScalars (f : A →ₐ[S] B) :
+    RingHom.ofClass (f.restrictScalars R) = .ofClass f := rfl
 
 @[simp]
 theorem coe_restrictScalars' (f : A →ₐ[S] B) : (restrictScalars R f : A → B) = f := rfl
@@ -378,8 +383,6 @@ section Module
 variable [Semiring R] [Semiring S] [AddCommMonoid A]
 variable [Module R S] [Module S A] [Module R A] [IsScalarTower R S A]
 
-open IsScalarTower
-
 theorem smul_mem_span_smul_of_mem {s : Set S} {t : Set A} {k : S} (hks : k ∈ span R s) {x : A}
     (hx : x ∈ t) : k • x ∈ span R (s • t) :=
   span_induction (fun _ hc => subset_span <| Set.smul_mem_smul hc hx)
@@ -413,8 +416,8 @@ end Module
 
 section Algebra
 
-variable [CommSemiring R] [Semiring S] [AddCommMonoid A]
-variable [Algebra R S] [Module S A] [Module R A] [IsScalarTower R S A]
+variable [CommSemiring R] [Semiring S]
+variable [Algebra R S]
 
 /-- A variant of `Submodule.span_image` for `algebraMap`. -/
 theorem span_algebraMap_image (a : Set R) :

@@ -18,9 +18,7 @@ definitions and results.
 
 * `LieRinehartSubalgebra` as an `A`-submodule of `L` stable under the Lie bracket. (This is also
   applicable to Lie-Rinehart rings and more generally any `A`-module with a Lie ring structure).
-
 * A Lie-Rinehart subalgebra of a Lie-Rinehart ring is a Lie-Rinehart ring
-
 * A Lie-Rinehart subalgebra of a Lie-Rinehart algebra is a Lie-Rinehart algebra over the same ring.
 
 ## Remark:
@@ -245,7 +243,7 @@ Lie module `M` of `L`, we may regard `M` as a Lie module of `L'` by restriction.
 instance lieModule [LieModule R L M] : LieModule R L' M where
   smul_lie t x m := by
     rw [coe_bracket_of_module, Submodule.coe_smul_of_tower, smul_lie, coe_bracket_of_module]
-  lie_smul t x m := by simp only [coe_bracket_of_module, lie_smul]
+  lie_smul t x m := by simp
 
 end LieModule
 

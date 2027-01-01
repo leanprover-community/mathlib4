@@ -51,8 +51,6 @@ definitions in the particular case of the usual independence notion.
 
 open Set MeasureTheory MeasurableSpace
 
-open scoped MeasureTheory ENNReal
-
 namespace ProbabilityTheory.Kernel
 
 variable {α Ω ι : Type*}
@@ -105,10 +103,9 @@ end Definitions
 
 section ByDefinition
 
-variable {β : ι → Type*} {mβ : ∀ i, MeasurableSpace (β i)}
-  {_mα : MeasurableSpace α} {m : ι → MeasurableSpace Ω} {_mΩ : MeasurableSpace Ω}
+variable {_mα : MeasurableSpace α} {m : ι → MeasurableSpace Ω} {_mΩ : MeasurableSpace Ω}
   {κ η : Kernel α Ω} {μ : Measure α}
-  {π : ι → Set (Set Ω)} {s : ι → Set Ω} {S : Finset ι} {f : ∀ x : ι, Ω → β x}
+  {π : ι → Set (Set Ω)} {s : ι → Set Ω} {S : Finset ι}
   {s1 s2 : Set (Set Ω)} {ι' : Type*} {g : ι' → ι}
 
 @[simp] lemma iIndepSets_zero_right : iIndepSets π κ 0 := by simp [iIndepSets]
@@ -752,6 +749,7 @@ section IndepSet
 /-! ### Independence of measurable sets
 
 We prove the following equivalences on `IndepSet`, for measurable sets `s, t`.
+
 * `IndepSet s t κ μ ↔ ∀ᵐ a ∂μ, κ a (s ∩ t) = κ a s * κ a t`,
 * `IndepSet s t κ μ ↔ IndepSets {s} {t} κ μ`.
 -/
@@ -831,8 +829,8 @@ theorem indep_iff_forall_indepSet (m₁ m₂ : MeasurableSpace Ω) {_m0 : Measur
     (κ : Kernel α Ω) (μ : Measure α) :
     Indep m₁ m₂ κ μ ↔ ∀ s t, MeasurableSet[m₁] s → MeasurableSet[m₂] t → IndepSet s t κ μ :=
   ⟨fun h => fun _s _t hs ht => h.indepSet_of_measurableSet hs ht, fun h s t hs ht =>
-    h s t hs ht s t (measurableSet_generateFrom (Set.mem_singleton s))
-      (measurableSet_generateFrom (Set.mem_singleton t))⟩
+    h s t hs ht s t (measurableSet_generateFrom (mem_singleton_self s))
+      (measurableSet_generateFrom (mem_singleton_self t))⟩
 
 end IndepSet
 

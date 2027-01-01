@@ -8,9 +8,6 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # MDifferentiability of the weight 2 Eisenstein series
 
@@ -21,7 +18,8 @@ the Dedekind eta function.
 
 public section
 
-open UpperHalfPlane Real Complex EisensteinSeries ModularForm
+open UpperHalfPlane Complex EisensteinSeries ModularForm
+open scoped Real
 
 open scoped Manifold
 

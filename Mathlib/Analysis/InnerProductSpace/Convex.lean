@@ -5,7 +5,7 @@ Authors: Zhouhang Zhou, Sébastien Gouëzel, Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Analysis.Convex.Uniform
+public import Mathlib.Analysis.Convex.Uniform.Space
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
@@ -13,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 ## Main results
 
-- `InnerProductSpace.toUniformConvexSpace`: an inner product space is a uniformly convex space.
+* `InnerProductSpace.toUniformConvexSpace`: an inner product space is a uniformly convex space.
 
 ## Tags
 
@@ -25,7 +25,6 @@ public section
 noncomputable section
 
 open Real
-open LinearMap (BilinForm)
 
 variable {F : Type*}
   [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
