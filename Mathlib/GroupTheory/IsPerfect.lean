@@ -31,8 +31,8 @@ Among the basic results, we show that
 * `IsPerfect.ofSurjective`: The image of a perfect group under a surjective monoid
   homomorphism is perfect.
 * `IsSimpleGroup.isPerfect_iff`: A simple group is perfect if and only if it is not commutative.
-* `IsPerfect.map_inf_eq_top`: If a homomorphism takes two normal subgroups of a group onto a
-  perfect group, then it does the same to their intersection.
+* `IsPerfect.map_inf_eq`: If a homomorphism takes two normal subgroups of a group onto the same
+  perfect subgroup, then it does the same to their intersection.
 -/
 
 public section
@@ -149,9 +149,11 @@ instance instQuotientSubgroup [H.Normal] [IsPerfect G] : IsPerfect (G ⧸ H) :=
 
 variable {f} in
 @[to_additive]
-theorem map_inf_eq_top [IsPerfect G'] {A B : Subgroup G} [A.Normal] [B.Normal]
-    (hA : A.map f = ⊤) (hB : B.map f = ⊤) : (A ⊓ B).map f = ⊤ := by
-  grw [eq_top_iff, ← commutator_le_inf, map_commutator, hA, hB, ← commutator_def, commutator_eq_top]
+theorem map_inf_eq {A B : Subgroup G} [A.Normal] [B.Normal] {K : Subgroup G'} [IsPerfect K]
+    (hA : A.map f = K) (hB : B.map f = K) : (A ⊓ B).map f = K := by
+  apply le_antisymm
+  · grw [inf_le_left, hA]
+  · grw [← commutator_le_inf, map_commutator, hA, hB, commutator_eq_self]
 
 variable (G) in
 @[to_additive (attr := simp)]
