@@ -50,7 +50,8 @@ theorem star_univ [Star α] : (univ : Set α)⋆ = univ := rfl
 theorem nonempty_star [Star α] [InvolutiveStar α] {s : Set α} : s⋆.Nonempty ↔ s.Nonempty :=
   star_involutive.surjective.nonempty_preimage
 
-protected theorem Nonempty.star [Star α] [InvolutiveStar α] {s : Set α} (h : s.Nonempty) : s⋆.Nonempty :=
+protected theorem Nonempty.star [Star α] [InvolutiveStar α] {s : Set α} (h : s.Nonempty) :
+    s⋆.Nonempty :=
   nonempty_star.2 h
 
 @[simp, push]
