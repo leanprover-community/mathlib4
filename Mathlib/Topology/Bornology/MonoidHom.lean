@@ -6,6 +6,7 @@ Authors: Tjeerd Jan Heeringa
 module
 
 public import Mathlib.Topology.Bornology.BoundedOperation
+public import Mathlib.Topology.Bornology.Hom
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -26,8 +27,8 @@ the notion of a uniformly bounded representation.
 * `MonoidHom.IsRangeBounded.comp`: bounded range is preserved by precomposition.
 * `MonoidHom.isRangeBounded_comp_iff`: precomposition with a surjective homomorphism does not change
   boundedness of the range.
-* `MonoidHom.IsRangeBounded.map`: bounded range is preserved by postcomposition with a homomorphism
-  sending bounded sets to bounded sets.
+* `MonoidHom.IsRangeBounded.map`: bounded range is preserved by postcomposition with a locally
+  bounded homomorphism.
 * `MonoidHom.IsRangeBounded.mul`: if multiplication is bounded, the pointwise product of two
   homomorphisms with bounded range has bounded range.
 -/
@@ -70,12 +71,12 @@ theorem of_finite [Finite M] : ρ.IsRangeBounded :=
 protected theorem comp (hρ : ρ.IsRangeBounded) (φ : N →* M) : (ρ.comp φ).IsRangeBounded :=
   IsBounded.subset hρ <| Set.range_comp_subset_range φ ρ
 
-/-- Bounded range is preserved by postcomposition with a homomorphism sending bounded sets to
-bounded sets. -/
-theorem map (hρ : ρ.IsRangeBounded) (f : A →* B) (hf : ∀ s, IsBounded s → IsBounded (f '' s)) :
-    (f.comp ρ).IsRangeBounded := by
+/-- Bounded range is preserved by postcomposition with a locally bounded homomorphism. -/
+theorem map {F : Type*} [FunLike F A B] [MonoidHomClass F A B] [LocallyBoundedMapClass F A B]
+    (hρ : ρ.IsRangeBounded) (f : F) : ((f : A →* B).comp ρ).IsRangeBounded := by
   rw [isRangeBounded_iff, coe_comp, Set.range_comp]
-  exact hf _ hρ
+  exact hρ.image f
+
 
 end IsRangeBounded
 
