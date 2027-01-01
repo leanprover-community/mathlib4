@@ -216,11 +216,8 @@ def isColimitGluedCocone : IsColimit d.gluedCocone := by
           pullback.snd _ _ = _ := Over.w ((d.isColimit k).desc (Functor.mapCocone _ s))
       change d.transitionMap hij ≫ _ ≫ _ = _
       refine d.hom_ext (Y := s.pt) (𝒰.f i) ?_ ?_ fun a ↦ ?_
-      · dsimp
-        rw [Category.assoc, Category.assoc, pullback.condition, reassoc_of% h j,
-          transitionMap_hom_assoc, 𝒰.trans_map]
-      · dsimp
-        rw [Category.assoc, pullback.condition, reassoc_of% h i]
+      · simp [pullback.condition, reassoc_of% h]
+      · simp [pullback.condition, reassoc_of% h]
       · have h2 (k) := congr($((d.isColimit k).fac
           ((Over.pullback P ⊤ (𝒰.f k)).mapCocone s) a).left ≫ pullback.fst _ _)
         simp only [Comma.comp_hom, CategoryTheory.Comma.comp_left, Category.assoc] at h2
