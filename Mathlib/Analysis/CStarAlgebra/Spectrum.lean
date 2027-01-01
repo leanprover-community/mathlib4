@@ -5,18 +5,14 @@ Authors: Jireh Loreaux
 -/
 module
 
+public import Mathlib.Analysis.CStarAlgebra.SelfAdjointSpectrum
 public import Mathlib.Analysis.CStarAlgebra.Unitization
-public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-public import Mathlib.Analysis.SpecialFunctions.Exponential
-
-import Mathlib.Analysis.Complex.Convex
 
 /-! # Spectral properties in C⋆-algebras
 
 In this file, we establish various properties related to the spectrum of elements in C⋆-algebras.
-In particular, we show that the spectrum of a unitary element is contained in the unit circle in
-`ℂ`, the spectrum of a selfadjoint element is real, the spectral radius of a selfadjoint element
-or normal element is its norm, among others.
+Facts about the spectrum of unitary, selfadjoint and normal elements which do not depend on the
+`CStarAlgebra` class can be found in `Mathlib/Analysis/CStarAlgebra/SelfAdjointSpectrum.lean`.
 
 An essential feature of C⋆-algebras is *spectral permanence*. This is the property that the
 spectrum of an element in a closed subalgebra is the same as the spectrum of the element in the
@@ -36,15 +32,6 @@ we can still establish a form of spectral permanence.
 
 ## Main statements
 
-* `Unitary.spectrum_subset_circle`: The spectrum of a unitary element is contained in the unit
-  sphere in `ℂ`.
-* `IsSelfAdjoint.spectralRadius_eq_nnNorm`: The spectral radius of a selfadjoint element is equal
-  to its norm.
-* `IsStarNormal.spectralRadius_eq_nnNorm`: The spectral radius of a normal element is equal to
-  its norm.
-* `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
-  the square of the norm of `a`.
-* `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
 * `StarSubalgebra.coe_isUnit`: for `x : S` in a C⋆-Subalgebra `S` of `A`, then `↑x : A` is a Unit
   if and only if `x` is a unit.
 * `StarSubalgebra.spectrum_eq`: *spectral permanence* for `x : S`, where `S` is a C⋆-Subalgebra
@@ -58,39 +45,11 @@ we can still establish a form of spectral permanence.
 
 public section
 
-local notation "σ" => spectrum
 local postfix:max "⋆" => star
 
 section
 
 open Filter ENNReal spectrum CStarRing NormedSpace
-
-section UnitarySpectrum
-
-variable {𝕜 : Type*} [NormedField 𝕜] {E : Type*} [NormedRing E] [StarRing E] [CStarRing E]
-  [NormedAlgebra 𝕜 E] [CompleteSpace E]
-
-theorem Unitary.spectrum_subset_circle (u : unitary E) :
-    spectrum 𝕜 (u : E) ⊆ Metric.sphere 0 1 := by
-  nontriviality E
-  refine fun k hk => mem_sphere_zero_iff_norm.mpr (le_antisymm ?_ ?_)
-  · simpa only [CStarRing.norm_coe_unitary u] using norm_le_norm_of_mem hk
-  · rw [← Unitary.val_toUnits_apply u] at hk
-    have hnk := ne_zero_of_mem_of_unit hk
-    rw [← inv_inv (Unitary.toUnits u), ← spectrum.map_inv, Set.mem_inv] at hk
-    have : ‖k‖⁻¹ ≤ ‖(↑(Unitary.toUnits u)⁻¹ : E)‖ := by
-      simpa only [norm_inv] using norm_le_norm_of_mem hk
-    simpa using inv_le_of_inv_le₀ (norm_pos_iff.mpr hnk) this
-
-theorem spectrum.subset_circle_of_unitary {u : E} (h : u ∈ unitary E) :
-    spectrum 𝕜 u ⊆ Metric.sphere 0 1 :=
-  Unitary.spectrum_subset_circle ⟨u, h⟩
-
-theorem spectrum.norm_eq_one_of_unitary {u : E} (hu : u ∈ unitary E)
-    ⦃z : 𝕜⦄ (hz : z ∈ spectrum 𝕜 u) : ‖z‖ = 1 := by
-  simpa using spectrum.subset_circle_of_unitary hu hz
-
-end UnitarySpectrum
 
 section Quasispectrum
 
@@ -111,120 +70,42 @@ open Complex
 
 variable {A : Type*} [CStarAlgebra A]
 
-local notation "↑ₐ" => algebraMap ℂ A
-
-theorem IsSelfAdjoint.spectralRadius_eq_nnNorm {a : A} (ha : IsSelfAdjoint a) :
-    spectralRadius ℂ a = ‖a‖₊ := by
-  have hconst : Tendsto (fun _n : ℕ => (‖a‖₊ : ℝ≥0∞)) atTop _ := tendsto_const_nhds
-  refine tendsto_nhds_unique_of_forall ((pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius a).comp
-      (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)) hconst fun n ↦ ?_
-  rw [Function.comp_apply, eNorm_eq_nnNorm, ha.nnNorm_pow_two_pow, ENNReal.coe_pow, ← rpow_natCast,
-    ← rpow_mul]
-  simp
-
-@[deprecated (since := "2026-10-31")]
-alias IsSelfAdjoint.spectralRadius_eq_nnnorm := IsSelfAdjoint.spectralRadius_eq_nnNorm
-
-/-- In a C⋆-algebra, the spectral radius of a self-adjoint element is equal to its norm.
-See `IsSelfAdjoint.toReal_spectralRadius_eq_norm` for a version involving
-`spectralRadius ℝ a`. -/
-lemma IsSelfAdjoint.toReal_spectralRadius_complex_eq_norm {a : A} (ha : IsSelfAdjoint a) :
-    (spectralRadius ℂ a).toReal = ‖a‖ := by
-  simp [ha.spectralRadius_eq_nnNorm]
-
-theorem IsStarNormal.spectralRadius_eq_nnNorm (a : A) [IsStarNormal a] :
-    spectralRadius ℂ a = ‖a‖₊ := by
-  refine (ENNReal.pow_right_strictMono two_ne_zero).injective ?_
-  have heq :
-    (fun n : ℕ => ‖(a⋆ * a) ^ n‖ₑ ^ (1 / n : ℝ)) =
-      (fun x => x ^ 2) ∘ fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ) := by
-    funext n
-    rw [Function.comp_apply, ← rpow_natCast, ← rpow_mul, mul_comm, rpow_mul, rpow_natCast,
-      eNorm_eq_nnNorm, eNorm_eq_nnNorm, ← coe_pow, sq, ← nnNorm_star_mul_self,
-      Commute.mul_pow (star_comm_self' a), star_pow]
-  have h₂ :=
-    ((ENNReal.continuous_pow 2).tendsto (spectralRadius ℂ a)).comp
-      (pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius a)
-  rw [← heq] at h₂
-  convert tendsto_nhds_unique h₂ (pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius (a⋆ * a))
-  rw [(IsSelfAdjoint.star_mul_self a).spectralRadius_eq_nnNorm, sq, nnNorm_star_mul_self, coe_mul]
-
-@[deprecated (since := "2026-10-31")]
-alias IsStarNormal.spectralRadius_eq_nnnorm := IsStarNormal.spectralRadius_eq_nnNorm
-
-namespace CStarAlgebra
-
-theorem toReal_spectralRadius_star_mul_self_eq_norm_sq (a : A) :
-    (spectralRadius ℂ (a⋆ * a)).toReal = ‖a‖ ^ 2 := by
-  rw [(IsSelfAdjoint.star_mul_self a).toReal_spectralRadius_complex_eq_norm,
-    CStarRing.norm_star_mul_self, ← pow_two]
-
-theorem toReal_spectralRadius_self_mul_star_eq_norm_sq (a : A) :
-    (spectralRadius ℂ (a * a⋆)).toReal = ‖a‖ ^ 2 := by
-  rw [← norm_star a, ← toReal_spectralRadius_star_mul_self_eq_norm_sq, star_star]
-
-theorem sqrt_toReal_spectralRadius_star_mul_self_eq_norm (a : A) :
-    (spectralRadius ℂ (a⋆ * a)).toReal.sqrt = ‖a‖ := by
-  simp [toReal_spectralRadius_star_mul_self_eq_norm_sq]
-
-theorem sqrt_toReal_spectralRadius_self_mul_star_eq_norm (a : A) :
-    (spectralRadius ℂ (a * a⋆)).toReal.sqrt = ‖a‖ := by
-  simp [toReal_spectralRadius_self_mul_star_eq_norm_sq]
-
-end CStarAlgebra
-
 /-- Any element of the spectrum of a selfadjoint is real. -/
+@[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
+  `SpectrumRestricts.real_iff`" (since := "2026-12-30")]
 theorem IsSelfAdjoint.mem_spectrum_eq_re {a : A} (ha : IsSelfAdjoint a) {z : ℂ}
-    (hz : z ∈ spectrum ℂ a) : z = z.re := by
-  let +nondep : NormedAlgebra ℚ A := .restrictScalars ℚ ℂ A
-  have hu := exp_mem_unitary_of_mem_skewAdjoint (ha.smul_mem_skewAdjoint conj_I)
-  let Iu := Units.mk0 I I_ne_zero
-  have : NormedSpace.exp (I • z) ∈ spectrum ℂ (NormedSpace.exp (I • a)) := by
-    simpa only [Units.smul_def, Units.val_mk0] using!
-      exp_mem_spectrum_exp (Iu • a) (smul_mem_smul_iff.mpr hz)
-  exact Complex.ext (ofReal_re _) <| by
-    simpa only [← Complex.exp_eq_exp_ℂ, mem_sphere_zero_iff_norm, norm_exp, Real.exp_eq_one_iff,
-      smul_eq_mul, I_mul, neg_eq_zero] using!
-      spectrum.subset_circle_of_unitary hu this
+    (hz : z ∈ spectrum ℂ a) : z = z.re :=
+  SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cStarRing z hz
 
 /-- Any element of the spectrum of a selfadjoint is real. -/
+@[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
+  `SpectrumRestricts.real_iff`" (since := "2026-12-30")]
 theorem selfAdjoint.mem_spectrum_eq_re (a : selfAdjoint A) {z : ℂ}
     (hz : z ∈ spectrum ℂ (a : A)) : z = z.re :=
-  a.prop.mem_spectrum_eq_re hz
+  SpectrumRestricts.real_iff.mp a.prop.spectrumRestricts_of_cStarRing z hz
 
 /-- Any element of the spectrum of a selfadjoint is real. -/
+@[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
+  `SpectrumRestricts.real_iff`" (since := "2026-12-30")]
 theorem IsSelfAdjoint.im_eq_zero_of_mem_spectrum {a : A} (ha : IsSelfAdjoint a)
     {z : ℂ} (hz : z ∈ spectrum ℂ a) : z.im = 0 := by
-  rw [ha.mem_spectrum_eq_re hz, ofReal_im]
+  rw [SpectrumRestricts.real_iff.mp ha.spectrumRestricts_of_cStarRing z hz, ofReal_im]
 
 /-- The spectrum of a selfadjoint is real -/
+@[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
+  `SpectrumRestricts.algebraMap_image`" (since := "2026-12-30")]
 theorem IsSelfAdjoint.val_re_map_spectrum {a : A} (ha : IsSelfAdjoint a) :
-    spectrum ℂ a = ((↑) ∘ re '' spectrum ℂ a : Set ℂ) :=
-  le_antisymm (fun z hz => ⟨z, hz, (ha.mem_spectrum_eq_re hz).symm⟩) fun z => by
-    rintro ⟨z, hz, rfl⟩
-    simpa only [(ha.mem_spectrum_eq_re hz).symm, Function.comp_apply] using hz
+    spectrum ℂ a = ((↑) ∘ re '' spectrum ℂ a : Set ℂ) := by
+  have h := ha.spectrumRestricts_of_cStarRing
+  rw [Set.image_comp]
+  exact (congr(_ '' $h.image).trans h.algebraMap_image).symm
 
 /-- The spectrum of a selfadjoint is real -/
+@[deprecated "use `IsSelfAdjoint.spectrumRestricts` with \
+  `SpectrumRestricts.algebraMap_image`" (since := "2026-12-30")]
 theorem selfAdjoint.val_re_map_spectrum (a : selfAdjoint A) :
     spectrum ℂ (a : A) = ((↑) ∘ re '' spectrum ℂ (a : A) : Set ℂ) :=
   a.property.val_re_map_spectrum
-
-/-- The complement of the spectrum of a selfadjoint element in a C⋆-algebra is connected. -/
-lemma IsSelfAdjoint.isConnected_spectrum_compl {a : A} (ha : IsSelfAdjoint a) :
-    IsConnected (σ ℂ a)ᶜ := by
-  suffices IsConnected (((σ ℂ a)ᶜ ∩ {z | 0 ≤ z.im}) ∪ (σ ℂ a)ᶜ ∩ {z | z.im ≤ 0}) by
-    simpa [← Set.inter_union_distrib_left, ← Set.ofPred_or, le_total] using this
-  refine IsConnected.union ?nonempty ?upper ?lower
-  case nonempty =>
-    have := Filter.NeBot.nonempty_of_mem inferInstance <| Filter.mem_map.mp <|
-      Complex.isometry_ofReal.antilipschitzWith.tendsto_cobounded (spectrum.isBounded ℂ a |>.compl)
-    exact this.image Complex.ofReal |>.mono <| by simp
-  case' upper => apply Complex.isConnected_of_upperHalfPlane ?_ Set.inter_subset_right
-  case' lower => apply Complex.isConnected_of_lowerHalfPlane ?_ Set.inter_subset_right
-  all_goals
-    refine Set.subset_inter (fun z hz hz' ↦ ?_) (fun _ ↦ by simpa using le_of_lt)
-    rw [Set.mem_ofPred_eq, ha.im_eq_zero_of_mem_spectrum hz'] at hz
-    simp_all
 
 namespace StarSubalgebra
 
@@ -326,7 +207,8 @@ noncomputable instance (priority := 100) Complex.instStarHomClass : StarHomClass
       rw [← realPart_add_I_smul_imaginaryPart a]
       simp only [map_add, map_smul, star_add, star_smul, hsa, selfAdjoint.star_val_eq]
     intro s
-    rw [selfAdjoint.mem_spectrum_eq_re s (AlgHom.apply_mem_spectrum φ (s : A))]
+    rw [SpectrumRestricts.real_iff.mp s.property.spectrumRestricts_of_cStarRing _
+      (AlgHom.apply_mem_spectrum φ (s : A))]
     simp
 
 /-- This is not an instance to avoid type class inference loops. See
