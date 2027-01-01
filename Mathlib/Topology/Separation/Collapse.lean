@@ -15,8 +15,8 @@ obtained from `X` by collapsing `s` to a single point. This file develops basics
 
 ## Main results
 
-* `Setoid.isOpenMap_mk_collapse`, `Setoid.isClosedMap_mk_collapse`: the collapsing map is open
-  (closed) if `s` is open (closed).
+* `Setoid.isOpenMap_mk_collapse`, `Setoid.isClosedMap_mk_collapse`: the collapsing map is
+  open/closed if `s` is open/closed.
 * `IsCompact.t2Space_quotient_collapse`: collapsing a compact set in a Hausdorff space gives a
   Hausdorff space.
 * `IsClosed.t2Space_quotient_collapse`: collapsing a closed set in a `T₃` space gives a Hausdorff
