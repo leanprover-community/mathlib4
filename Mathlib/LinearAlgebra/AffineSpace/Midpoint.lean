@@ -48,7 +48,7 @@ variable (R : Type*) {V V' P P' : Type*} [Ring R] [Invertible (2 : R)] [AddCommG
 def midpoint (x y : P) : P :=
   lineMap x y (⅟2 : R)
 
-variable {R} {x y z : P}
+variable {R}
 
 @[simp]
 theorem AffineMap.map_midpoint (f : P →ᵃ[R] P') (a b : P) :

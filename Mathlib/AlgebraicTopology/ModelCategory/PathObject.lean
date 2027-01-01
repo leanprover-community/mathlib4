@@ -222,7 +222,7 @@ end
 
 end
 
-variable [ModelCategory C] {A : C} (P : PathObject A)
+variable [ModelCategory C] {A : C}
 
 section
 

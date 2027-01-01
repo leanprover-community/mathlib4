@@ -18,7 +18,7 @@ public section
 
 open MeasureTheory Set
 
-variable {𝕜 E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : ℝ → E} {a b : ℝ}
 
 namespace intervalIntegral

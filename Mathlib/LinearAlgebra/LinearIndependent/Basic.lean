@@ -58,9 +58,6 @@ section Semiring
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
-variable (R) (v)
-
-variable {R v}
 
 /--
 A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly

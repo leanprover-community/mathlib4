@@ -133,7 +133,7 @@ instance [IsSepClosed k] [EssFiniteType k R] [FormallyEtale k R] : IsFiniteSplit
   have : IsArtinianRing R := isArtinian_of_tower k inferInstance
   exact .of_algEquiv (Algebra.FormallyEtale.equivPiOfIsSepClosed k R).symm
 
-variable {n : ℕ} {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
 /--
 If `S` is finite étale over `R` of (constant) rank `n`, there exists

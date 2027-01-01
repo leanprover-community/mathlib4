@@ -782,7 +782,7 @@ def Seg (E : Inserter F G) : Type _ := (PartialChainUpTo.functor κ Λ E).sectio
 
 namespace Seg
 
-variable {κ Λ} {E : Inserter F G} {j : Λ}
+variable {κ Λ} {E : Inserter F G}
 
 section
 

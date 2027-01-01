@@ -206,7 +206,7 @@ lemma toMvPolynomial_comp (g : M₂ →ₗ[R] M₃) (f : M₁ →ₗ[R] M₂) (i
 
 end LinearMap
 
-variable {R L M n ι ι' ιM : Type*}
+variable {R L M ι ι' ιM : Type*}
 variable [CommRing R] [AddCommGroup L] [Module R L] [AddCommGroup M] [Module R M]
 variable (φ : L →ₗ[R] Module.End R M)
 variable [Fintype ι] [Fintype ι'] [Fintype ιM] [DecidableEq ι] [DecidableEq ι']
@@ -265,7 +265,7 @@ lemma polyCharpolyAux_baseChange (A : Type*) [CommRing A] [Algebra R A] :
     intro kl
     rw [toMatrix_apply, tensorProduct, TensorProduct.AlgebraTensorModule.lift_apply,
       basis_apply, TensorProduct.lift.tmul, coe_restrictScalars]
-    dsimp only [coe_mk, AddHom.coe_mk, LinearMap.smul_apply, baseChangeHom_apply]
+    simp only [coe_mk, AddHom.coe_mk, smul_apply, baseChangeHom_apply]
     rw [one_smul, Basis.baseChange_end, Basis.repr_self_apply]
 
 open LinearMap in

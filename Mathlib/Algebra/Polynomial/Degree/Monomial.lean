@@ -21,7 +21,7 @@ namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {a : R} {n : ℕ}
+variable {R : Type u} {n : ℕ}
 
 section Semiring
 

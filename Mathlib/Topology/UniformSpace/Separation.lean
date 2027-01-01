@@ -261,7 +261,7 @@ If `f x` isn't inseparable from `g x` for all `x ∈ s`,
 then there is an entourage in `Y` that separates them for all `x`.
 
 This is a version with a basis of entourages in the codomain.
- -/
+-/
 theorem ContinuousOn.exists_mem_uniformity_basis_of_forall_not_inseparable
     {X : Type*} [TopologicalSpace X]
     {ι : Sort*} {p : ι → Prop} {U : ι → Set (Y × Y)} {f g : X → Y} {s : Set X}

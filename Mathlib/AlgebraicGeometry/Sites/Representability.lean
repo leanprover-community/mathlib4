@@ -59,7 +59,7 @@ variable (F : Sheaf Scheme.zariskiTopology.{u} (Type u))
 
 namespace LocalRepresentability
 
-variable {F f} (i j k : ι)
+variable {F f} (i j : ι)
 
 set_option backward.isDefEq.respectTransparency false in
 open Functor.relativelyRepresentable in

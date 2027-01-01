@@ -31,7 +31,7 @@ open Filter
 
 universe u v
 
-variable {ι α β R : Type*}
+variable {ι α R : Type*}
 
 section LiminfLimsupAdd
 

@@ -255,7 +255,7 @@ end NonemptyInterval
 
 namespace Interval
 
-variable [CommMonoid α] [Preorder α] [IsOrderedMonoid α] {n : ℕ}
+variable [CommMonoid α] [Preorder α] [IsOrderedMonoid α]
 
 @[to_additive]
 theorem bot_pow : ∀ {n : ℕ}, n ≠ 0 → (⊥ : Interval α) ^ n = ⊥

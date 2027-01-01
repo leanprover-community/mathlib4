@@ -213,7 +213,7 @@ instance Quotient.finite {α : Sort*} [Finite α] (s : Setoid α) : Finite (Quot
 
 namespace Fintype
 
-variable [Fintype α] [Fintype β]
+variable [Fintype α]
 
 theorem card_eq_one_iff : card α = 1 ↔ ∃ x : α, ∀ y, y = x := by
   rw [← card_unit, card_eq]
@@ -514,7 +514,7 @@ instance [Infinite α] : Infinite (Option α) :=
 /-- A nonempty preorder with no maximal element is infinite. -/
 instance NoMaxOrder.infinite [Preorder α] [Nonempty α] [NoMaxOrder α] : Infinite α :=
   let ⟨f, hf⟩ := Nat.exists_strictMono α
-  .of_injective f hf.injective
+  Infinite.of_injective f hf.injective
 
 /-- A nonempty preorder with no minimal element is infinite. -/
 instance NoMinOrder.infinite [Preorder α] [Nonempty α] [NoMinOrder α] : Infinite α :=

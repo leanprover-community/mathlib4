@@ -213,7 +213,7 @@ end
 
 section
 
-variable [IsFibered p] {R S : 𝒮} {a : 𝒳} {b : Fib p R}
+variable [IsFibered p] {R S : 𝒮} {a : 𝒳}
 
 /-- Given `a : 𝒳`, `b : Fib p R`, and a diagram
 ```

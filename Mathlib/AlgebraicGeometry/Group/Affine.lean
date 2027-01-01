@@ -311,7 +311,7 @@ def algΓAlgSpecAdjunction (R : CommRingCat.{u}) : algΓ R ⊣ algSpec R := by
 end universe_polymorphic
 
 section universe_monomorphic
-variable {R A : CommRingCat.{u}} {X M G : Scheme.{u}}
+variable {R : CommRingCat.{u}} {X M G : Scheme.{u}}
 
 /-- The global sections of an affine scheme over `Spec R` are a `R`-algebra. -/
 instance [X.Over (Spec R)] [IsAffine X] : Algebra R Γ(X, ⊤) :=

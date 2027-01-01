@@ -358,8 +358,6 @@ theorem exp_decay_sub_atImInfty {f : ℍ → ℂ} (hh : 0 < h)
 
 namespace IsZeroAtImInfty
 
-variable {f}
-
 lemma zero_at_infty_comp_ofComplex {f : ℍ → ℂ} (hf : IsZeroAtImInfty f) :
     ZeroAtFilter I∞ (f ∘ ofComplex) :=
   hf.comp tendsto_comap_im_ofComplex

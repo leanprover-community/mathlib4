@@ -26,7 +26,7 @@ variable {ι α β : Type*}
 
 namespace Finset
 section IsTrans
-variable [LE α] [IsTrans α LE.le] {s : Finset α} {a : α}
+variable [LE α] [IsTrans α LE.le] {s : Finset α}
 
 @[to_dual]
 lemma exists_maximalFor (f : ι → α) (s : Finset ι) (hs : s.Nonempty) :
@@ -47,7 +47,7 @@ lemma exists_maximal (hs : s.Nonempty) : ∃ i, Maximal (· ∈ s) i := s.exists
 end IsTrans
 
 section Preorder
-variable [Preorder α] {s : Finset α} {a : α}
+variable [Preorder α] {a : α}
 
 @[to_dual]
 lemma exists_le_maximal (s : Finset α) (ha : a ∈ s) : ∃ b, a ≤ b ∧ Maximal (· ∈ s) b := by
@@ -61,7 +61,7 @@ end Finset
 
 namespace Set
 section IsTrans
-variable [LE α] [IsTrans α LE.le] {s : Set α} {a : α}
+variable [LE α] [IsTrans α LE.le] {s : Set α}
 
 @[to_dual]
 lemma Finite.exists_maximalFor (f : ι → α) (s : Set ι) (h : s.Finite) (hs : s.Nonempty) :

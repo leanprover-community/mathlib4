@@ -349,7 +349,7 @@ theorem map_set_pairwise {f : α → β} {r : β → β → Prop} {m : Multiset 
 
 section Nodup
 
-variable {s t : Multiset α} {a : α}
+variable {s t : Multiset α}
 
 theorem nodup_add {s t : Multiset α} : Nodup (s + t) ↔ Nodup s ∧ Nodup t ∧ Disjoint s t :=
   Quotient.inductionOn₂ s t fun _ _ => by simp [nodup_append, disjoint_iff_ne]

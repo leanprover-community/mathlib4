@@ -54,7 +54,7 @@ lemma smul_def' (N : Matrix ι ι R) (v : ι → M) : N • v = ∑ j : ι, fun 
   ext; simp [smul_def]
 
 @[simp]
-lemma smul_apply (N : Matrix ι ι R) (v : ι → M) (i : ι) :
+protected lemma smul_apply (N : Matrix ι ι R) (v : ι → M) (i : ι) :
     (N • v) i = ∑ j : ι, N i j • v j := rfl
 
 @[simp]

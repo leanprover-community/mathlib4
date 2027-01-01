@@ -67,7 +67,7 @@ def unitClosed : Closed (𝟙_ C) where
   rightAdj := 𝟭 C
   adj := Adjunction.id.ofNatIsoLeft (MonoidalCategory.leftUnitorNatIso C).symm
 
-variable (A B : C) {X X' Y Y' Z : C}
+variable (A B : C) {X X' Y Y' : C}
 variable [Closed A]
 
 /-- This is the internal hom `A ⟶[C] -`.

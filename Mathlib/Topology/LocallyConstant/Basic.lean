@@ -29,7 +29,7 @@ Link `IsLocallyConstant` to `Function.IsConst(On)`.
 
 @[expose] public section
 
-variable {X Y Z α : Type*} [TopologicalSpace X]
+variable {X Y Z : Type*} [TopologicalSpace X]
 
 open Set Filter
 open scoped Topology
