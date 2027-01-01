@@ -69,6 +69,12 @@ lemma sum_row_of_mem_rowStochastic (hM : M ∈ rowStochastic R n) (i : n) : ∑ 
 lemma one_vecMul_of_mem_rowStochastic (hM : M ∈ rowStochastic R n) : M *ᵥ 1 = 1 :=
   (mem_rowStochastic.1 hM).2
 
+lemma one_mem_spectrum_of_mem_rowStochastic {K S : Type*} [CommSemiring K] [Ring S]
+    [PartialOrder S] [IsOrderedRing S] [Nontrivial S] [Algebra K S] [Nonempty n]
+    {A : Matrix n n S} (hA : A ∈ rowStochastic S n) : (1 : K) ∈ spectrum K A := fun h ↦
+  one_ne_zero (α := n → S) <| mulVec_injective_of_isUnit h <| by
+    simp [sub_mulVec, one_vecMul_of_mem_rowStochastic hA]
+
 /-- Every entry of a row stochastic matrix is less than or equal to 1. -/
 lemma le_one_of_mem_rowStochastic (hM : M ∈ rowStochastic R n) {i j : n} :
     M i j ≤ 1 := by

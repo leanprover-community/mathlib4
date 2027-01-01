@@ -99,13 +99,10 @@ theorem spectralRadius_le_one_of_mem_colStochastic (hA : A ∈ colStochastic �
 
 theorem spectralRadius_eq_one_of_mem_rowStochastic [Nonempty n] (hA : A ∈ rowStochastic 𝕜 n) :
     spectralRadius 𝕜 A = 1 := by
-  have h : (1 : 𝕜) ∈ spectrum 𝕜 A := by
-    rw [spectrum.mem_iff, isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not,
-      ← exists_mulVec_eq_zero_iff]
-    exact ⟨1, one_ne_zero, by simp [sub_mulVec, one_vecMul_of_mem_rowStochastic hA]⟩
   refine (spectralRadius_le_one_of_mem_rowStochastic hA).antisymm ?_
   rw [spectralRadius_eq_of_unital]
-  simpa using le_iSup₂ (f := fun k (_ : k ∈ spectrum 𝕜 A) ↦ ‖k‖ₑ) 1 h
+  simpa using le_iSup₂ (f := fun k (_ : k ∈ spectrum 𝕜 A) ↦ ‖k‖ₑ) 1
+    (one_mem_spectrum_of_mem_rowStochastic hA)
 
 theorem spectralRadius_eq_one_of_mem_colStochastic [Nonempty n] (hA : A ∈ colStochastic 𝕜 n) :
     spectralRadius 𝕜 A = 1 := by
