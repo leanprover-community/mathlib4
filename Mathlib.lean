@@ -6503,6 +6503,7 @@ public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Order.Interval.Set.Card
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Interval.Set.Disjoint
+public import Mathlib.Order.Interval.Set.DisjointImage
 public import Mathlib.Order.Interval.Set.Fin
 public import Mathlib.Order.Interval.Set.Final
 public import Mathlib.Order.Interval.Set.Image
