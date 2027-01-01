@@ -9,6 +9,7 @@ public import Batteries.Data.List.Basic
 public import Mathlib.Basic.Logic.Lemmas
 public import Mathlib.Combinatorics.Quiver.Prefunctor
 public import Mathlib.Data.Nat.Notation
+public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Util.CompileInductive
 
 /-!
@@ -170,6 +171,28 @@ lemma eq_toPath_comp_of_length_eq_succ (p : Path a b) {n : ℕ}
     · rw [length_cons, Nat.add_right_cancel_iff] at hp
       obtain ⟨x, q'', p'', hl, rfl⟩ := h hp
       exact ⟨x, q'', p''.cons q, by simpa, rfl⟩
+
+/-- Compose a loop with itself `n` times: `replicate n p` is `p.comp (p.comp (... p))`.
+For `n = 0` this is the nil path. -/
+def replicate (n : ℕ) (p : Path a a) : Path a a := p.comp^[n] .nil
+
+@[simp] lemma replicate_zero (p : Path a a) : replicate 0 p = .nil := rfl
+
+lemma replicate_succ' (n : ℕ) (p : Path a a) :
+    replicate (n + 1) p = p.comp (replicate n p) :=
+  iterate_succ_apply' ..
+
+lemma replicate_succ (n : ℕ) (p : Path a a) :
+    replicate (n + 1) p = (replicate n p).comp p := by
+  induction n with
+  | zero => simp [replicate_succ']
+  | succ k ih => rw [replicate_succ', ih, ← comp_assoc, ← replicate_succ', ih]
+
+@[simp]
+lemma length_replicate (n : ℕ) (p : Path a a) : (replicate n p).length = n * p.length := by
+  induction n with
+  | zero => simp
+  | succ k ih => simp [replicate_succ, ih, Nat.succ_mul]
 
 section Decomposition
 
