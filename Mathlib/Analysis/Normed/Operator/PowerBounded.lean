@@ -6,7 +6,7 @@ Authors: Tjeerd Jan Heeringa
 module
 
 public import Mathlib.Analysis.Normed.Algebra.PowerBounded
-public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+public import Mathlib.Analysis.Normed.Operator.RangeBounded
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -17,7 +17,7 @@ set_option doc.verso.suggestions false
 A continuous linear map `T : E →L[𝕜] E` is *power bounded* if the norms `‖T ^ n‖` are bounded
 uniformly in `n : ℕ`.
 
-This is a specifial case of power boundedness for seminormed rings see
+This is a special case of power boundedness for seminormed rings see
 `Mathlib/Analysis/Normed/Algebra/PowerBounded.lean`.
 
 ## Main statements
@@ -35,7 +35,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGro
 
 protected theorem IsPowerBounded.conj (hT : IsPowerBounded T) (e : E ≃L[𝕜] F) :
     IsPowerBounded (e.conjContinuousAlgEquiv T) :=
-  hT.map e.conjContinuousAlgEquiv.toContinuousAlgHom
+  hT.map_continuousAlgHom e.conjContinuousAlgEquiv.toContinuousAlgHom
 
 protected theorem IsPowerBounded.comp (hS : IsPowerBounded S) (hT : IsPowerBounded T)
     (hST : Commute S T) : IsPowerBounded (S ∘L T) :=
@@ -45,14 +45,15 @@ namespace ContinuousLinearMap
 
 /-- Power boundedness is invariant under similarity. -/
 theorem isPowerBounded_conj_iff (e : E ≃L[𝕜] F) :
-    IsPowerBounded (e.conjContinuousAlgEquiv T) ↔ IsPowerBounded T :=
-  ⟨fun h ↦ by simpa [← ContinuousLinearEquiv.symm_conjContinuousAlgEquiv] using h.conj e.symm,
-    fun h ↦ h.conj e⟩
+    IsPowerBounded (e.conjContinuousAlgEquiv T) ↔ IsPowerBounded T := by
+  simp_rw [isPowerBounded_iff_isRangeBounded_powersHom, ← MonoidHom.comp_powersHom,
+    MonoidHom.isRangeBounded_conj_iff]
 
 /-- Power boundedness is equivalent to having uniformly bounded orbits. -/
 theorem isPowerBounded_iff_forall_exists_norm_le [CompleteSpace E] :
-    IsPowerBounded T ↔ ∀ x, ∃ C : ℝ, ∀ n : ℕ, ‖(T ^ n) x‖ ≤ C :=
-  isPowerBounded_iff_exists_norm_pow_le.trans
-    ⟨fun ⟨C, hC⟩ x ↦ ⟨C * ‖x‖, fun n ↦ (T ^ n).le_of_opNorm_le (hC n) x⟩, banach_steinhaus⟩
+    IsPowerBounded T ↔ ∀ x, ∃ C : ℝ, ∀ n : ℕ, ‖(T ^ n) x‖ ≤ C := by
+  rw [isPowerBounded_iff_isRangeBounded_powersHom,
+    MonoidHom.isRangeBounded_iff_forall_exists_norm_le]
+  simp
 
 end ContinuousLinearMap

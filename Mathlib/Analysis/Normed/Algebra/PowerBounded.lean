@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Analysis.Normed.Algebra.RangeBounded
+public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 public import Mathlib.Topology.Bornology.PowerBounded
 
 set_option doc.verso true
@@ -23,7 +25,9 @@ in `n : ℕ`. This is the general notion `IsPowerBounded` from
 
 * `isPowerBounded_iff_exists_norm_pow_le`: an element is power bounded if and only if the norms of
   its powers are uniformly bounded.
-* `IsPowerBounded.map`: power boundedness is preserved by continuous algebra homomorphisms.
+* `IsPowerBounded.map_continuousAlgHom`: power boundedness is preserved by continuous algebra
+  homomorphisms.
+* `IsTopologicallyNilpotent.isPowerBounded`: a topologically nilpotent element is power bounded.
 * `IsPowerBounded.gelfandRadius_le_one`: the Gelfand radius of a power bounded element is at most
   one.
 * `IsPowerBounded.of_gelfandRadius_lt_one`: an element with Gelfand radius less than one is power
@@ -70,18 +74,21 @@ protected theorem smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra 𝕜 A] 
   exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg c) hc)).trans (hC n)
 
 /-- Power boundedness is preserved by bounded multiplicative maps, which need not be linear. See
-`IsPowerBounded.map` for a version for continuous algebra homomorphisms. -/
+`IsPowerBounded.map_continuousAlgHom` for a version for continuous algebra homomorphisms. -/
 theorem map_of_bound {B F : Type*} [SeminormedRing B] [FunLike F A B] [MonoidHomClass F A B]
-    (ha : IsPowerBounded a) (f : F) {K : ℝ} (hK : 0 ≤ K) (hf : ∀ x, ‖f x‖ ≤ K * ‖x‖) :
-    IsPowerBounded (f a) := by
-  obtain ⟨C, hC⟩ := ha.exists_norm_pow_le
-  exact of_norm_pow_le fun n ↦ by grw [← map_pow, hf, hC n]
+    (ha : IsPowerBounded a) (f : F) {K : ℝ} (hf : ∀ x, ‖f x‖ ≤ K * ‖x‖) :
+    IsPowerBounded (f a) :=
+  .of_isRangeBounded_powersHom <| by
+    rw [← MonoidHom.comp_powersHom]
+    exact ha.isRangeBounded_powersHom.map_of_bound _ hf
 
 /-- Power boundedness is preserved by continuous algebra homomorphisms. -/
-protected theorem map {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A]
+theorem map_continuousAlgHom {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A]
     [SeminormedRing B] [NormedAlgebra 𝕜 B] (ha : IsPowerBounded a) (f : A →A[𝕜] B) :
     IsPowerBounded (f a) :=
-  ha.map_of_bound f (norm_nonneg _) f.toContinuousLinearMap.le_opNorm
+  .of_isRangeBounded_powersHom <| by
+    rw [← MonoidHom.comp_powersHom]
+    exact ha.isRangeBounded_powersHom.map_continuousAlgHom f
 
 theorem gelfandRadius_le_one (ha : IsPowerBounded a) : gelfandRadius a ≤ 1 := by
   obtain ⟨C, hC⟩ := ha.exists_norm_pow_le
@@ -92,6 +99,11 @@ theorem of_gelfandRadius_lt_one (ha : gelfandRadius a < 1) : IsPowerBounded a :=
   exact of_norm_pow_le (by simpa using hC)
 
 end IsPowerBounded
+
+/-- A topologically nilpotent element of a seminormed ring is power bounded. -/
+theorem IsTopologicallyNilpotent.isPowerBounded (ha : IsTopologicallyNilpotent a) :
+    IsPowerBounded a :=
+  Metric.isBounded_range_of_tendsto _ ha
 
 @[simp]
 theorem isPowerBounded_neg_iff : IsPowerBounded (-a) ↔ IsPowerBounded a := by
