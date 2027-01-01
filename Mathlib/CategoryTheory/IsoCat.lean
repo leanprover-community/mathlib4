@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.EqToHom
 # Isomorphisms of categories
 
 An `IsoCat C D` is an isomorphism of categories: a pair of functors `C ⥤ D` and `D ⥤ C`
-whose composites are *equal* (not merely naturally isomorphic) to the identity functors.
+whose composites are _equal_ (not merely naturally isomorphic) to the identity functors.
 This is a strict notion, stronger than an equivalence of categories `C ≌ D`.
 We also define `Functor.IsIso` as a property saying that a functor is fully faithful and
 bijective on objects. We develop basic api for these two concepts.
@@ -29,8 +29,6 @@ to be preferred.
 @[expose] public section
 
 namespace CategoryTheory
-
-open CategoryTheory.Functor
 
 variable {C : Type*} {D : Type*} {E : Type*} [Category* C] [Category* D] [Category* E]
 variable (F : C ⥤ D) (G : D ⥤ E)
@@ -89,7 +87,7 @@ lemma IsoCat.functor_comp_injective
     (e : IsoCat C D) {F G : D ⥤ E} (h : e.functor ⋙ F = e.functor ⋙ G) :
     F = G := by
   have : (e.inverse ⋙ e.functor) ⋙ F = (e.inverse ⋙ e.functor) ⋙ G := by
-    simp only [Functor.assoc, h]
+    simp [Functor.assoc, h]
   simpa [counit_eq, Functor.id_comp] using this
 
 lemma IsoCat.comp_functor_injective
@@ -119,7 +117,7 @@ attribute [instance] Functor.IsIso.faithful Functor.IsIso.full
 instance : (𝟭 C).IsIso where
   bijective_obj := Function.bijective_id
 
-variable [F.IsIso] [G.IsIso]
+variable [F.IsIso]
 
 /-- The bijection on objects induced by a functor that is an isomorphism of categories. -/
 noncomputable def objEquiv : C ≃ D := .ofBijective _ (F.bijective_obj)
@@ -146,7 +144,6 @@ noncomputable def strictInv : D ⥤ C where
   map_comp _ _ := by simp [← preimage_comp]
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A functor that is an isomorphism of categories assembles into an `IsoCat`,
 with `Functor.strictInv` as its inverse. -/
 noncomputable def asIsomorphism : IsoCat C D where

@@ -16,6 +16,7 @@ This file defines bifunctors.
 
 A bifunctor is a function `F : Type* → Type* → Type*` along with a bimap which turns `F α β` into
 `F α' β'` given two functions `α → α'` and `β → β'`. It further
+
 * respects the identity: `bimap id id = id`
 * composes in the obvious way: `(bimap f' g') ∘ (bimap f g) = bimap (f' ∘ f) (g' ∘ g)`
 
@@ -27,10 +28,7 @@ A bifunctor is a function `F : Type* → Type* → Type*` along with a bimap whi
 
 public section
 
-
 universe u₀ u₁ u₂ v₀ v₁ v₂
-
-open Function
 
 /-- Lawless bifunctor. This typeclass only holds the data for the bimap. -/
 class Bifunctor (F : Type u₀ → Type u₁ → Type u₂) where
@@ -124,8 +122,6 @@ instance Sum.bifunctor : Bifunctor Sum where bimap := @Sum.map
 instance Sum.lawfulBifunctor : LawfulBifunctor Sum where
   id_bimap := by aesop
   bimap_bimap := by aesop
-
-open Bifunctor
 
 instance (priority := 10) Bifunctor.functor {α} : Functor (F α) where map f x := snd f x
 

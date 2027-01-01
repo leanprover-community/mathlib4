@@ -29,8 +29,6 @@ assert_not_exists IsOrderedMonoid Field Finset Set.Icc GaloisConnection
 
 namespace Rat
 
-variable {a b c q : ℚ}
-
 @[simp] lemma mkRat_nonneg {a : ℤ} (ha : 0 ≤ a) (b : ℕ) : 0 ≤ mkRat a b := by
   simpa using divInt_nonneg ha (Int.natCast_nonneg _)
 
@@ -107,8 +105,6 @@ instance instDistribLattice : DistribLattice ℚ := inferInstance
 instance instLattice : Lattice ℚ := inferInstance
 instance instSemilatticeInf : SemilatticeInf ℚ := inferInstance
 instance instSemilatticeSup : SemilatticeSup ℚ := inferInstance
-instance instInf : Min ℚ := inferInstance
-instance instSup : Max ℚ := inferInstance
 instance instPartialOrder : PartialOrder ℚ := inferInstance
 instance instPreorder : Preorder ℚ := inferInstance
 

@@ -12,14 +12,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 # Geometrically Irreducible Schemes
 
 ## Main results
-- `AlgebraicGeometry.GeometricallyIrreducible`:
+
+* `AlgebraicGeometry.GeometricallyIrreducible`:
   We say that morphism `f : X ⟶ Y` is geometrically irreducible if for all `Spec K ⟶ Y` with `K`
   a field, `X ×[Y] Spec K` is irreducible.
   We also provide the fact that this is stable under base change (by `infer_instance`)
-- `GeometricallyIrreducible.iff_geometricallyIrreducible_fiber`:
+* `GeometricallyIrreducible.iff_geometricallyIrreducible_fiber`:
   A scheme is geometrically irreducible over `S` iff the fibers of all
   `s : S` are geometrically irreducible.
-- `AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace`:
+* `AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace`:
   If `X` is geometrically irreducible and universally open (e.g. when flat + finite presentation),
   over an irreducible scheme, then `X` is also irreducible.
   In particular, the base change of a geometrically irreducible and universally open scheme to an
@@ -42,28 +43,32 @@ a field, `X ×[Y] Spec K` is irreducible. -/
 class GeometricallyIrreducible (f : X ⟶ Y) : Prop where
   geometrically_irreducibleSpace : geometrically (IrreducibleSpace ·) f
 
+/-- The morphism property `GeometricallyIrreducible`. -/
+abbrev geometricallyIrreducible : MorphismProperty Scheme.{u} := @GeometricallyIrreducible
+
+@[simp]
+lemma geometricallyIrreducible_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    geometricallyIrreducible f ↔ GeometricallyIrreducible f := Iff.rfl
+
 lemma GeometricallyIrreducible.eq_geometrically :
-    @GeometricallyIrreducible = geometrically (IrreducibleSpace ·) := by
+    geometricallyIrreducible = geometrically (IrreducibleSpace ·) := by
   ext; exact geometricallyIrreducible_iff _
 
-instance : IsStableUnderBaseChange @GeometricallyIrreducible :=
+instance : IsStableUnderBaseChange geometricallyIrreducible :=
   GeometricallyIrreducible.eq_geometrically ▸ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyIrreducible g] : GeometricallyIrreducible (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g inferInstance
+  geometricallyIrreducible.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyIrreducible f] : GeometricallyIrreducible (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  geometricallyIrreducible.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyIrreducible f] : GeometricallyIrreducible (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (s : S) [GeometricallyIrreducible f] :
     GeometricallyIrreducible (f.fiberToSpecResidueField s) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  geometricallyIrreducible.pullback_snd _ _ inferInstance
 
 instance (s : S) [GeometricallyIrreducible f] : IrreducibleSpace (f.fiber s) :=
   GeometricallyIrreducible.geometrically_irreducibleSpace _ _ _ (.of_hasPullback _ _)
@@ -103,11 +108,13 @@ lemma GeometricallyIrreducible.irreducibleSpace_of_subsingleton
   have : IrreducibleSpace S := ⟨‹_›⟩
   GeometricallyIrreducible.irreducibleSpace (f := f) fun _ _ ↦ isOpen_discrete _
 
-/-- If `X` is geometrically irreducible and universally open over `S` and `Y` is irreducible,
+/--
+If `X` is geometrically irreducible and universally open over `S` and `Y` is irreducible,
 then `X ×ₛ Y` is irreducible.
 
 The universally open assumption in particular holds when it is flat and locally of finite
-presentation, or when `S` is a field. -/
+presentation, or when `S` is a field.
+-/
 instance [GeometricallyIrreducible f] [UniversallyOpen f] [IrreducibleSpace Y] :
     IrreducibleSpace ↥(pullback f g) :=
   GeometricallyIrreducible.irreducibleSpace (pullback.snd _ _) (pullback.snd f g).isOpenMap

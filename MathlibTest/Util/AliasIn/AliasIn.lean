@@ -1,5 +1,8 @@
 import Mathlib.Util.AliasIn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Tests for the `@[alias_in]` attribute without the module system -/
 
 @[alias_in Baz] def Foo.Bar.baz : Nat := 1
@@ -18,7 +21,6 @@ Use `@[alias_in Baz.Qux 2]` instead.
 -/
 #guard_msgs in
 @[alias_in Baz.Qux 3] def Foo.Bar.baz3 : Nat := 2
-
 
 /-- error: The `alias_in` attribute cannot be used for private declarations. -/
 #guard_msgs in

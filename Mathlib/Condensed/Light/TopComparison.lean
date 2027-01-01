@@ -9,18 +9,16 @@ public import Mathlib.Condensed.Light.Basic
 public import Mathlib.Condensed.TopComparison
 
 /-!
-
 # The functor from topological spaces to light condensed sets
 
 We define the functor `topCatToLightCondSet : TopCat.{u} ⥤ LightCondSet.{u}`.
-
 -/
 
 public section
 
 universe u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 /--
 Associate to a `u`-small topological space the corresponding light condensed set, given by

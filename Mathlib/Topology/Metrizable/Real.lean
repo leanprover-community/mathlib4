@@ -13,7 +13,7 @@ import Mathlib.Topology.Order.MonotoneContinuity
 /-!
 # `ENNReal` is metrizable
 
-## Implementation details
+## Implementation notes
 
 This file currently only contains results on `ENNReal` but is named `Real.lean`
 to make it clear we can accept more `(E)(NN)Real` results.
@@ -23,7 +23,7 @@ public section
 
 namespace ENNReal
 
-open NNReal TopologicalSpace
+open TopologicalSpace
 
 instance : MetrizableSpace ENNReal :=
   orderIsoUnitIntervalBirational.toHomeomorph.isEmbedding.metrizableSpace

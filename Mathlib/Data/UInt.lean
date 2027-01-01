@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Data.BitVec
 
-
 /-!
 # Adds Mathlib specific instances to the `UIntX` data types.
 

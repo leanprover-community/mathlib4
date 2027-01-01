@@ -24,8 +24,8 @@ This file proves results about linear independence and span in exact sequences o
   short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` where `X₁` and `X₃` are free, `X₂` is free as well.
 
 ## Tags
-linear algebra, module, free
 
+linear algebra, module, free
 -/
 
 @[expose] public section
@@ -37,7 +37,7 @@ namespace ModuleCat
 variable {ι ι' R : Type*} [Ring R] {S : ShortComplex (ModuleCat R)}
   (hS : S.Exact) (hS' : S.ShortExact) {v : ι → S.X₁}
 
-open CategoryTheory Submodule Set
+open Submodule Set
 
 section LinearIndependent
 

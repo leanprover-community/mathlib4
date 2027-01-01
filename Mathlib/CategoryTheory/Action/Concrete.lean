@@ -140,7 +140,7 @@ def toEndHom [N.Normal] : G →* End (G ⧸ₐ N) where
         apply (QuotientGroup.leftRel_apply).mpr
         -- We avoid `group` here to minimize imports while low in the hierarchy;
         -- typically it would be better to invoke the tactic.
-        simpa [mul_assoc] using Subgroup.Normal.conj_mem ‹_› _ (QuotientGroup.leftRel_apply.mp h) _)
+        simpa [mul_assoc] using Subgroup.Normal.conj_mem _ (QuotientGroup.leftRel_apply.mp h) _)
       comm := fun (g : G) ↦ by
         ext (x : G ⧸ N)
         induction x using Quotient.inductionOn with | h x
@@ -208,7 +208,10 @@ section ToMulAction
 variable {V : Type (u + 1)} [LargeCategory V] {FV : V → V → Type*} {CV : V → Type*}
 variable [∀ X Y, FunLike (FV X Y) (CV X) (CV Y)] [ConcreteCategory V FV]
 
-instance instMulAction {G : Type*} [Monoid G] (X : Action V G) :
+-- We use the `{}` binder for the `FunLike` instance in order to get the right synthOrder.
+instance instMulAction {FV : V → V → Type*} {CV : V → Type*}
+    {_ : ∀ X Y, FunLike (FV X Y) (CV X) (CV Y)} [ConcreteCategory V FV]
+    {G : Type*} [Monoid G] (X : Action V G) :
     MulAction G (ToType X) where
   smul g x := (X.ρ g).asHom x
   one_smul x := by

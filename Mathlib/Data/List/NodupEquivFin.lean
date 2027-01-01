@@ -16,19 +16,15 @@ Given a list `l`,
 * if `l` has no duplicates, then `List.Nodup.getEquiv` is the equivalence between
   `Fin (length l)` and `{x // x ∈ l}` sending `i` to `⟨get l i, _⟩` with the inverse
   sending `⟨x, hx⟩` to `⟨indexOf x l, _⟩`;
-
 * if `l` has no duplicates and contains every element of a type `α`, then
   `List.Nodup.getEquivOfForallMemList` defines an equivalence between `Fin (length l)` and `α`;
   if `α` does not have decidable equality, then
   there is a bijection `List.Nodup.getBijectionOfForallMemList`;
-
 * if `l` is sorted w.r.t. `(<)`, then `List.SortedLT.getIso` is the same bijection reinterpreted
   as an `OrderIso`.
-
 -/
 
 @[expose] public section
-
 
 namespace List
 
@@ -54,14 +50,16 @@ the set of elements of `l`. -/
 @[simps]
 def getEquiv (l : List α) (H : Nodup l) : Fin (length l) ≃ { x // x ∈ l } where
   toFun i := ⟨get l i, get_mem _ _⟩
-  invFun x := ⟨idxOf (↑x) l, idxOf_lt_length_iff.2 x.2⟩
+  invFun x := ⟨idxOf (↑x) l, idxOf_lt_length_iff.2 x.property⟩
   left_inv i := by simp only [List.get_idxOf, Fin.eta, H]
   right_inv x := by simp
 
-/-- If `l` lists all the elements of `α` without duplicates, then `List.get` defines
+/--
+If `l` lists all the elements of `α` without duplicates, then `List.get` defines
 an equivalence between `Fin l.length` and `α`.
 
-See `List.Nodup.getBijectionOfForallMemList` for a version without decidable equality. -/
+See `List.Nodup.getBijectionOfForallMemList` for a version without decidable equality.
+-/
 @[simps]
 def getEquivOfForallMemList (l : List α) (nd : l.Nodup) (h : ∀ x : α, x ∈ l) :
     Fin l.length ≃ α where
@@ -152,8 +150,8 @@ theorem sublist_iff_exists_orderEmbedding_getElem?_eq {l l' : List α} :
       obtain ⟨f, hf⟩ := IH
       refine
         ⟨OrderEmbedding.ofMapLEIff (fun ix : ℕ => if ix = 0 then 0 else (f ix.pred).succ) ?_, ?_⟩
-      · rintro ⟨_ | a⟩ ⟨_ | b⟩ <;> simp [Nat.succ_le_succ_iff]
-      · rintro ⟨_ | i⟩
+      · rintro ⟨- | a⟩ ⟨- | b⟩ <;> simp [Nat.succ_le_succ_iff]
+      · rintro ⟨- | i⟩
         · simp
         · simpa using hf _
   · rintro ⟨f, hf⟩
@@ -180,7 +178,7 @@ theorem sublist_iff_exists_fin_orderEmbedding_get_eq {l l' : List α} :
     · simp
     · intro i
       apply Option.some_injective
-      simpa [getElem?_eq_getElem i.2, getElem?_eq_getElem (h i.2)] using hf i
+      simpa [getElem?_eq_getElem i.isLt, getElem?_eq_getElem (h i.isLt)] using hf i
   · rintro ⟨f, hf⟩
     refine
       ⟨OrderEmbedding.ofStrictMono (fun i => if hi : i < l.length then f ⟨i, hi⟩ else i + l'.length)
@@ -211,13 +209,13 @@ theorem duplicate_iff_exists_distinct_get {l : List α} {x : α} :
       rw [← hf, ← hf]; simp
     · rintro ⟨n, m, hnm, h, h'⟩
       refine ⟨OrderEmbedding.ofStrictMono (fun i => if (i : ℕ) = 0 then n else m) ?_, ?_⟩
-      · rintro ⟨⟨_ | i⟩, hi⟩ ⟨⟨_ | j⟩, hj⟩
+      · rintro ⟨⟨- | i⟩, hi⟩ ⟨⟨- | j⟩, hj⟩
         · simp
         · simp [hnm]
         · simp
         · simp only [Nat.lt_succ_iff, Nat.succ_le_succ_iff, replicate, length, Nat.le_zero] at hi hj
           simp [hi, hj]
-      · rintro ⟨⟨_ | i⟩, hi⟩
+      · rintro ⟨⟨- | i⟩, hi⟩
         · simpa using h
         · simpa using h'
 

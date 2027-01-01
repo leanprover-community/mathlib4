@@ -14,15 +14,15 @@ In this file, it is shown that under suitable assumptions,
 limits exist in the category `SheafOfModules R`.
 
 ## TODO
-* do the same for colimits (which requires constructing the associated sheaf of modules functor)
 
+* do the same for colimits (which requires constructing the associated sheaf of modules functor)
 -/
 
 public section
 
 universe v v₁ v₂ u₁ u₂ u
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {D : Type u₂} [Category.{v₂} D]

@@ -14,7 +14,6 @@ public import Mathlib.Data.Finset.NatAntidiagonal
 
 This file contains lemmas providing sufficient conditions for the cast of `n!` to a (semi)ring `A`
 to be a unit.
-
 -/
 
 public section
@@ -98,7 +97,8 @@ end Nilpotent
 
 end IsUnit
 
-open Nat Ring
+open Ring
+open scoped Nat
 
 lemma Nat.castChoose_eq {A : Type*} [CommSemiring A] {m : ℕ} {k : ℕ × ℕ}
     (hm : IsUnit (m ! : A)) (hk : k ∈ Finset.antidiagonal m) :

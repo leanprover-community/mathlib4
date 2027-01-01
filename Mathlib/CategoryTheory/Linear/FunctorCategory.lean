@@ -6,21 +6,19 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.CategoryTheory.Linear.Basic
-public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
 /-!
 # Linear structure on functor categories
 
 If `C` and `D` are categories and `D` is `R`-linear,
 then `C ⥤ D` is also `R`-linear.
-
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open CategoryTheory.Limits Linear
+open Linear
 
 variable {R : Type*} [Semiring R]
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive D] [Linear R D]

@@ -12,12 +12,11 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 # Building GCD out of unique factorization
 
 ## Main results
+
 * `UniqueFactorizationMonoid.toGCDMonoid`: choose a GCD monoid structure given unique factorization.
 -/
 
 @[expose] public section
-
-variable {α : Type*}
 
 local infixl:50 " ~ᵤ " => Associated
 

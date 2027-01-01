@@ -21,15 +21,13 @@ We provide the complete lattice structure and the basic functoriality properties
 
 ## TODO
 
-- Show the Galois connection between `SubmonoidFunctor.image` and `SubmonoidFunctor.comap`
+* Show the Galois connection between `SubmonoidFunctor.image` and `SubmonoidFunctor.comap`
   and provide the related API.
 -/
 
 @[expose] public section
 
 universe w v u
-
-open CategoryTheory
 
 namespace CategoryTheory
 
@@ -65,7 +63,7 @@ def toSubfunctor : Subfunctor (M ⋙ forget MonCat) where
   obj _ := (S.obj _).carrier
   map := S.map
 
-variable {M M' M'' : C ⥤ MonCat.{w}} (S : SubmonoidFunctor M) (S' : SubmonoidFunctor M')
+variable {M M' M'' : C ⥤ MonCat.{w}} (S : SubmonoidFunctor M)
 
 instance {U : C} : CoeHead (S.toFunctor.obj U) (M.obj U) where
   coe := Subtype.val

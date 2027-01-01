@@ -10,12 +10,9 @@ public import Mathlib.RingTheory.Finiteness.Cardinality
 
 /-!
 # Finite and projective modules
-
 -/
 
 public section
-
-open Function (Surjective)
 
 namespace Module
 

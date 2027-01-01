@@ -10,16 +10,11 @@ public import Mathlib.Data.Finset.Sigma
 
 /-!
 # Product and sums indexed by finite sets in sigma types.
-
 -/
 
 public section
 
-variable {ι κ α β γ : Type*}
-
-open Function
-
-variable {s : Finset α} {a : α} {f : α → β}
+variable {κ α β γ : Type*}
 
 namespace Finset
 

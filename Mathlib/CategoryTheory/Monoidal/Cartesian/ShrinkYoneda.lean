@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 Let `C` be a locally `w`-small category. We define the Yoneda
 embedding `shrinkYonedaMon : Mon C ⥤ Cᵒᵖ ⥤ MonCat.{w} w` and its `Grp` analogue.
-
 -/
 
 @[expose] public section
@@ -22,8 +21,6 @@ embedding `shrinkYonedaMon : Mon C ⥤ Cᵒᵖ ⥤ MonCat.{w} w` and its `Grp` a
 universe w w' v u
 
 namespace CategoryTheory
-
-open Opposite
 
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] [CartesianMonoidalCategory C]
 
@@ -46,7 +43,7 @@ noncomputable def shrinkYonedaMon :
   obj X := MonCat.shrinkFunctor (yonedaMon.obj X)
   map f := MonCat.shrinkFunctorMap (yonedaMon.map f)
 
-open MonObj
+open scoped MonObj
 
 /-- The type `(shrinkYonedaMon.obj M).obj Y` is equivalent to `Y.unop ⟶ M.X`. -/
 noncomputable def shrinkYonedaMonObjObjEquiv {M : Mon C} {Y : Cᵒᵖ} :

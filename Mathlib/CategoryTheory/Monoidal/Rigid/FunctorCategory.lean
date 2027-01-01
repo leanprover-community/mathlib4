@@ -16,10 +16,7 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 public section
 
-
 noncomputable section
-
-open CategoryTheory
 
 open CategoryTheory.MonoidalCategory
 
