@@ -120,16 +120,13 @@ theorem PositiveLinearMap.GNSvec_exists :
   -- Change the goal to use normSq instead of norm
   suffices (dist (f.toPreGNS b) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 4 by nlinarith
   -- Do some tedious calculations and use them to prove the goal
+  have that : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
   have lower_bound_aux : - ε ^ 2 / 16 ≤ (f (b * α - α)).re := by
-    have h2 : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
-    grw [h2, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
+    grw [that, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
       set2Prop b (by grind)]
     field_simp; simp
   have : ‖f‖ - f α < ε ^ 2 / 16 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
   have : ‖f‖ - ε ^ 2 / 16 < (f α).re := by exact_mod_cast (lt_def.mp (sub_lt_comm.mp this)).left
-  have : ‖f‖ - (ε ^ 2 / 8) < (f (b * α)).re := calc
-    _ < - ε ^ 2 / 16 + (f α).re := by field_simp; nlinarith
-    _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
   calc
     _ ≤ (f ((b - α) * (b - α))).re := by simp [dist_eq_norm, preGNS_norm_sq_re,
       unitInterval.star_eq b, unitInterval.star_eq α]
@@ -137,7 +134,10 @@ theorem PositiveLinearMap.GNSvec_exists :
       noncomm_ring; (repeat grw [mul_self_le_of_nonneg_of_norm_le_one (by grind) (by grind)]); simp
     _ = (f b).re - (f (b * α)).re - (f (b * α)).re + (f α).re := by
       congr 3; rw [← Complex.conj_re, starRingEnd_apply, ← map_star f _, star_mul]; grind
-    _ < (f b).re - (‖f‖ - (ε ^ 2 / 8)) - (‖f‖ - (ε ^ 2 / 8)) + (f α).re := by grw [this, this]
+    _ = (f b).re - 2 * (f (b * α)).re + (f α).re := by ring
+    _ < (f b).re - 2 * (‖f‖ - (ε ^ 2 / 8)) + (f α).re := by gcongr; calc
+      _ < - ε ^ 2 / 16 + (f α).re := by field_simp; nlinarith
+      _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
     _ ≤ ε ^ 2 / 4 := by
       grw [f.unitBallBoundedByOpNorm_re b, f.unitBallBoundedByOpNorm_re α]; ring_nf; rfl
 
