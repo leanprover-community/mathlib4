@@ -730,14 +730,19 @@ theorem one_lt_adicAbvBase : 1 < v.adicAbvBase := by
   rw [adicAbvBase]
   split_ifs with h <;> simp [h]
 
+theorem adicAbvBase_of_one_lt (hv : 1 < v.asIdeal.absNorm) :
+    v.adicAbvBase = v.asIdeal.absNorm := by
+  simp [adicAbvBase, hv]
+
 /-- The `v`-adic absolute value on `K` defined as the index of `v` raised to negative `v`-adic
 valuation. If `v` has infinite index, then `37` is arbitrarily picked as the base instead. -/
 def adicAbv : AbsoluteValue K ℝ :=
   v.adicAbvOfBase v.one_lt_adicAbvBase
 
-theorem adicAbv_eq_adicAbvOfBase (hv : 1 < (v.asIdeal.absNorm : ℝ≥0)) {x : K} :
-    adicAbv K v x = v.adicAbvOfBase hv x := by
-  simp [adicAbv, adicAbvBase, (mod_cast hv : 1 < v.asIdeal.absNorm)]
+theorem adicAbv_eq_adicAbvOfBase (hv : 1 < (v.asIdeal.absNorm : ℝ≥0)) :
+    adicAbv K v = v.adicAbvOfBase hv := by
+  ext
+  simp [adicAbv, v.adicAbvBase_of_one_lt (mod_cast hv)]
 
 theorem adicAbv_coe_le_one (x : R) : adicAbv K v (algebraMap R K x) ≤ 1 :=
   v.adicAbvOfBase_coe_le_one v.one_lt_adicAbvBase x
