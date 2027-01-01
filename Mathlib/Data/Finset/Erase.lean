@@ -41,7 +41,7 @@ attribute [local trans] Subset.trans Superset.trans
 
 section Erase
 
-variable [DecidableEq α] {s t : Finset α} {a b : α}
+variable [DecidableEq α] {s : Finset α} {a b : α}
 
 /-- `erase s a` is the set `s - {a}`, that is, the elements of `s` which are
   not equal to `a`. -/

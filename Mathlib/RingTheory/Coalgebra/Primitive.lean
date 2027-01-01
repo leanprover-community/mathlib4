@@ -26,7 +26,7 @@ This file defines `(g, h)`-skew-primitive elements in a coalgebra, i.e. elements
 
 ## References
 
-* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_]
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_]
 -/
 
 @[expose] public section

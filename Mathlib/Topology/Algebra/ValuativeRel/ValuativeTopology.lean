@@ -162,8 +162,6 @@ lemma hasBasis_nhds_zero' :
 
 end IsValuativeTopology
 
-open IsValuativeTopology
-
 variable [IsValuativeTopology R]
 
 namespace Valuation

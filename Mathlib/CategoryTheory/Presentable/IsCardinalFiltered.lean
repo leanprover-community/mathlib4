@@ -33,7 +33,7 @@ universe w v' v u' u
 
 namespace CategoryTheory
 
-open Limits Opposite
+open Limits
 
 /-- A category `J` is `κ`-filtered (for a regular cardinal `κ`) if
 any functor `F : A ⥤ J` from a category `A` such that `HasCardinalLT (Arrow A) κ`

@@ -30,9 +30,7 @@ We construct the universal ring of the following functors on `R-Alg`:
 
 @[expose] public section
 
-open scoped Polynomial TensorProduct
-
-open RingHomClass
+open scoped TensorProduct
 
 variable (R S T : Type*) [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
 variable (n m k : ℕ) (hn : n = m + k)
@@ -47,8 +45,8 @@ def freeMonic : (MvPolynomial (Fin n) R)[X] :=
 
 lemma coeff_freeMonic :
     (freeMonic R n).coeff k = if h : k < n then .X ⟨k, h⟩ else if k = n then 1 else 0 := by
-  simp only [freeMonic, Polynomial.coeff_add, Polynomial.coeff_X_pow, Polynomial.finsetSum_coeff,
-    Polynomial.coeff_C_mul, mul_ite, mul_one, mul_zero]
+  simp only [freeMonic, Polynomial.coeff_add, Polynomial.coeff_X_pow_apply,
+    Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, mul_ite, mul_one, mul_zero]
   by_cases h : k < n
   · simp +contextual [Finset.sum_eq_single (ι := Fin n) (a := ⟨k, h⟩),
       Fin.ext_iff, @eq_comm _ k, h, h.ne']
@@ -70,8 +68,6 @@ omit [Algebra R S] in
 lemma map_map_freeMonic (f : R →+* S) :
     (freeMonic R n).map (MvPolynomial.map f) = freeMonic S n := by
   simp [freeMonic, Polynomial.map_sum]
-
-open Polynomial (MonicDegreeEq)
 
 /-- The free monic polynomial of degree `n`, as a `MonicDegreeEq` in `R[X₁,...,Xₙ][X]`. -/
 @[simps]

@@ -27,7 +27,8 @@ universe u v v' v''
 
 variable {K : Type u} {V V₁ : Type v} {V' V'₁ : Type v'} {V'' : Type v''}
 
-open Cardinal Submodule Function Set
+open Submodule Function Set
+open scoped Cardinal
 
 namespace LinearMap
 
@@ -85,8 +86,8 @@ end Semiring
 
 section HasRankNullity
 
-variable [Ring K] [HasRankNullity.{v'} K] [AddCommGroup V] [Module K V] [AddCommGroup V₁]
-  [Module K V₁] [AddCommGroup V'] [Module K V']
+variable [Ring K] [HasRankNullity.{v'} K] [AddCommGroup V] [Module K V]
+  [AddCommGroup V'] [Module K V']
 
 theorem rank_add_le (f g : V →ₗ[K] V') : rank (f + g) ≤ rank f + rank g :=
   calc
@@ -106,7 +107,7 @@ end HasRankNullity
 
 section DivisionRing
 
-variable [DivisionRing K] [AddCommGroup V] [Module K V] [AddCommGroup V₁] [Module K V₁]
+variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable [AddCommGroup V'] [Module K V']
 
 theorem le_rank_iff_exists_linearIndependent {c : Cardinal} {f : V →ₗ[K] V'} :

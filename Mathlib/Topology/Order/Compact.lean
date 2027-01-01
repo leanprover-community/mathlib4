@@ -29,9 +29,7 @@ compact, extreme value theorem
 
 public section
 
-open Filter OrderDual TopologicalSpace Function Set
-
-open scoped Filter Topology
+open Filter Set
 
 /-!
 ### Compactness of a closed interval

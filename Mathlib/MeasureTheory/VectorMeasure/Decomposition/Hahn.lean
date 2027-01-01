@@ -39,9 +39,7 @@ Hahn decomposition theorem
 
 noncomputable section
 
-open scoped NNReal ENNReal MeasureTheory
-
-variable {α β : Type*} [MeasurableSpace α]
+variable {α : Type*} [MeasurableSpace α]
 
 namespace MeasureTheory
 

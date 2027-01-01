@@ -19,9 +19,7 @@ import Mathlib.Algebra.Order.Module.Field
 
 public section
 
-open Function
-open Fintype (card)
-open scoped BigOperators Pointwise NNRat
+open scoped BigOperators
 
 variable {ι α R : Type*}
 
@@ -189,8 +187,6 @@ lemma expect_mul_sq_le_sq_mul_sq (s : Finset ι) (f g : ι → R) :
 end LinearOrderedCommSemiring
 end Finset
 
-open Finset
-
 namespace Fintype
 variable [Fintype ι]
 
@@ -208,11 +204,8 @@ lemma expect_eq_zero_iff_of_nonpos (hf : f ≤ 0) : 𝔼 i, f i = 0 ↔ f = 0 :=
 end OrderedAddCommMonoid
 end Fintype
 
-open Finset
-
 namespace Mathlib.Meta.Positivity
 open Qq Lean Meta Finset
-open scoped BigOperators
 
 attribute [local instance] monadLiftOptionMetaM in
 /-- Positivity extension for `Finset.expect`. -/

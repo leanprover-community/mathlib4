@@ -16,11 +16,9 @@ import Mathlib.Algebra.Order.Group.Nat
 
 public section
 
-open Set Filter TopologicalSpace Function
+open Set Filter Function
 
 open scoped Topology
-
-open OrderDual (toDual ofDual)
 
 variable {X Y : Type*}
 

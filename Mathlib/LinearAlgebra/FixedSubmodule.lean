@@ -23,8 +23,8 @@ import Mathlib.Tactic.NormNum
 namespace LinearMap
 
 variable {R : Type*} [Semiring R]
-  {U V : Type*} [AddCommMonoid U] [AddCommMonoid V]
-  [Module R U] [Module R V] (e : V ≃ₗ[R] V)
+  {V : Type*} [AddCommMonoid V]
+  [Module R V]
 
 /-- The fixed submodule of a linear map. -/
 def fixedSubmodule (f : V →ₗ[R] V) : Submodule R V where
@@ -62,10 +62,8 @@ open scoped Pointwise
 open LinearMap Submodule MulAction
 
 variable {R : Type*} [Semiring R]
-  {U V : Type*} [AddCommMonoid U] [AddCommMonoid V]
-  [Module R U] [Module R V] (e : V ≃ₗ[R] V)
-
-variable {P : Submodule R U} {Q : Submodule R V}
+  {V : Type*} [AddCommMonoid V]
+  [Module R V] (e : V ≃ₗ[R] V)
 
 theorem fixedSubmodule_eq_top_iff {f : V ≃ₗ[R] V} :
     f.fixedSubmodule = ⊤ ↔ f = .refl R V := by

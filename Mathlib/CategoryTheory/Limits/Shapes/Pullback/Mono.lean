@@ -30,13 +30,9 @@ The dual notions for pushouts are also available.
 
 noncomputable section
 
-open CategoryTheory
-
 universe w v₁ v₂ v u u₂
 
 namespace CategoryTheory.Limits
-
-open WalkingSpan.Hom WalkingCospan.Hom WidePullbackShape.Hom WidePushoutShape.Hom
 
 variable {C : Type u} [Category.{v} C] {W X Y Z : C}
 

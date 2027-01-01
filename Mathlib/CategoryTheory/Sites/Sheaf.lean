@@ -64,7 +64,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite Category Limits Sieve
 
 namespace Presheaf
 
@@ -88,7 +88,7 @@ def IsSeparated (P : Cᵒᵖ ⥤ A) {FA : A → A → Type*} {CA : A → Type*}
 
 section LimitSheafCondition
 
-open Presieve Presieve.FamilyOfElements Limits
+open Presieve Presieve.FamilyOfElements
 
 variable (P : Cᵒᵖ ⥤ A) {X : C} (S : Sieve X) (R : Presieve X) (E : Aᵒᵖ)
 
@@ -492,7 +492,7 @@ end CategoryTheory
 
 namespace CategoryTheory
 
-open Opposite CategoryTheory Category Limits Sieve
+open Opposite Category Limits Sieve
 
 namespace Presheaf
 

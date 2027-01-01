@@ -36,9 +36,9 @@ type class and the main results are the instances `UniformSpace.Completion.Field
 
 noncomputable section
 
-open uniformity Topology
+open scoped Topology
 
-open Set UniformSpace UniformSpace.Completion Filter
+open Set UniformSpace Filter
 
 variable (K : Type*) [Field K] [UniformSpace K]
 

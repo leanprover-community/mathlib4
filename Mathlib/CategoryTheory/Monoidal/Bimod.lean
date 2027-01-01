@@ -18,7 +18,8 @@ universe v₁ v₂ u₁ u₂
 
 open CategoryTheory
 
-open CategoryTheory.MonoidalCategory MonObj
+open CategoryTheory.MonoidalCategory
+open scoped MonObj
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
 
@@ -98,7 +99,7 @@ attribute [reassoc (attr := simp)] Bimod.one_actLeft Bimod.actRight_one Bimod.le
 
 namespace Bimod
 
-variable {A B : Mon C} (M : Bimod A B)
+variable {A B : Mon C}
 
 /-- A morphism of bimodule objects. -/
 @[ext]

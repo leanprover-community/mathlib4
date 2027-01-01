@@ -222,7 +222,8 @@ section DivisionRing
 variable {k : Type*} {V : Type*} {P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V]
 variable [AffineSpace V P] {ι : Type*}
 
-open Set Finset
+open Set
+open scoped Finset
 
 /-- The centroid lies in the affine span if the number of points,
 converted to `k`, is not zero. -/

@@ -227,7 +227,7 @@ theorem app_inv_app' (U : Opens Y) (hU : (U : Set Y) ⊆ Set.range f.base) :
 instance ofIso {X Y : PresheafedSpace C} (H : X ≅ Y) : IsOpenImmersion H.hom where
   base_open := (TopCat.homeoOfIso ((forget C).mapIso H)).isOpenEmbedding
   -- Porting note: `inferInstance` will fail if Lean is not told that `H.hom.c` is iso
-  c_iso _ := letI : IsIso H.hom.c := inferInstance;
+  c_iso _ := letI : IsIso H.hom.c := inferInstance
     inferInstance
 
 instance (priority := 100) ofIsIso {X Y : PresheafedSpace C} (f : X ⟶ Y) [IsIso f] :
@@ -514,8 +514,6 @@ def isoOfRangeEq [IsOpenImmersion g] (e : Set.range f.base = Set.range g.base) :
   inv_hom_id := by rw [← cancel_mono g]; simp
 
 end Pullback
-
-open CategoryTheory.Limits.WalkingCospan
 
 section ToSheafedSpace
 

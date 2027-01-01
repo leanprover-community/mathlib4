@@ -33,7 +33,7 @@ ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a _primi
 
 ## References
 
-* {cite "lam_2006"}[T. Y. Lam, _Serre's Problem on Projective Modules_].
+* {cite "lam_2006"}[T. Y. Lam, _Serre's Problem on Projective Modules_]
 -/
 
 public section

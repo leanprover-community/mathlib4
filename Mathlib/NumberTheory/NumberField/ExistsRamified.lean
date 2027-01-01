@@ -20,7 +20,7 @@ This is a trivial corollary of `NumberField.not_dvd_discr_iff_forall_mem` and
 -/
 public section
 
-open scoped NumberField nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {K 𝒪 : Type*} [Field K] [NumberField K] [CommRing 𝒪] [Algebra 𝒪 K]
 variable [IsIntegralClosure 𝒪 ℤ K]

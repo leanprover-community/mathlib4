@@ -15,8 +15,6 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
 @[expose] public section
 
-open Opposite
-
 namespace CategoryTheory
 
 variable (C : Type*) [Category* C] [Preadditive C]

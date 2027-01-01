@@ -17,8 +17,6 @@ public section
 
 open Polynomial
 
-open Finset
-
 universe u v w
 
 namespace Polynomial
@@ -54,8 +52,6 @@ end Polynomial
 
 namespace Ideal
 
-open Polynomial
-
 /-- If `n` divides `g(a)`, then `g(θ)` belongs to the ideal spanned by `n` and `θ - a`. -/
 theorem mem_span_pair_sub_of_dvd_eval {R S : Type*} [CommRing R] [CommRing S] [Algebra S R]
     (θ : R) {n a : S} {g : S[X]} (hg : n ∣ g.eval a) :
@@ -80,7 +76,7 @@ lemma mem_ideal_map_adjoin [CommSemiring R] [Semiring S] [Algebra R S] (x : S) (
     induction H using Submodule.span_induction with
     | mem a ha =>
       obtain ⟨a, ha, rfl⟩ := ha
-      exact ⟨C a, fun i ↦ by rw [coeff_C]; aesop, aeval_C _ _⟩
+      exact ⟨C a, fun i ↦ by rw [coeff_C_apply]; aesop, aeval_C _ _⟩
     | zero => exact ⟨0, by simp, aeval_zero _⟩
     | add a b ha hb ha' hb' =>
       obtain ⟨a, ha, ha'⟩ := ha'

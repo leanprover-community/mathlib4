@@ -54,12 +54,9 @@ variable {ι κ : Type w}
 
 open Module
 
-open LinearMap (BilinForm)
 open LinearMap
 
 open Matrix
-
-open scoped Matrix
 
 theorem Algebra.traceForm_toMatrix_powerBasis (h : PowerBasis R S) :
     (traceForm R S).toMatrix h.basis = of fun i j => trace R S (h.gen ^ (i.val + j.val)) := by
@@ -93,11 +90,9 @@ theorem PowerBasis.trace_gen_eq_sum_roots [Nontrivial S] (pb : PowerBasis K S)
 
 namespace IntermediateField.AdjoinSimple
 
-open IntermediateField
-
 theorem trace_gen_eq_zero {x : L} (hx : ¬IsIntegral K x) :
     Algebra.trace K K⟮x⟯ (AdjoinSimple.gen K x) = 0 := by
-  rw [trace_eq_zero_of_not_exists_basis, LinearMap.zero_apply]
+  rw [trace_eq_zero_of_not_exists_basis, zero_apply]
   contrapose hx
   obtain ⟨s, ⟨b⟩⟩ := hx
   refine .of_mem_of_fg K⟮x⟯.toSubalgebra ?_ x ?_
@@ -190,8 +185,8 @@ lemma Algebra.trace_eq_of_ringEquiv {A B C : Type*} [CommRing A] [CommRing B] [C
     congr
     ext i j
     simp [leftMulMatrix_apply, LinearMap.toMatrix_apply]
-  rw [trace_eq_zero_of_not_exists_basis _ h, trace_eq_zero_of_not_exists_basis,
-    LinearMap.zero_apply, LinearMap.zero_apply, map_zero]
+  rw [trace_eq_zero_of_not_exists_basis _ h, trace_eq_zero_of_not_exists_basis, zero_apply,
+    zero_apply, map_zero]
   intro ⟨s, ⟨b⟩⟩
   exact h ⟨s, ⟨b.mapCoeffs e (by simp [Algebra.smul_def, ← he])⟩⟩
 
@@ -298,7 +293,7 @@ lemma Algebra.trace_eq_zero_of_not_isSeparable (H : ¬ Algebra.IsSeparable K L) 
         cases H hn
       | prime hprime =>
         rw [hn, pow_succ', mul_smul, LinearMap.map_smul_of_tower, nsmul_eq_mul,
-          CharP.cast_eq_zero, zero_mul, LinearMap.zero_apply]
+          CharP.cast_eq_zero, zero_mul, zero_apply]
   · rw [trace_eq_finrank_mul_minpoly_nextCoeff]
     obtain ⟨g, hg₁, m, hg₂⟩ :=
       (minpoly.irreducible (IsIntegral.isIntegral (R := K) x)).hasSeparableContraction p
@@ -308,7 +303,7 @@ lemma Algebra.trace_eq_zero_of_not_isSeparable (H : ¬ Algebra.IsSeparable K L) 
       cases hx hg₁
     | succ n =>
       rw [nextCoeff, ite_eq_right, ← hg₂, coeff_expand (by positivity),
-        ite_eq_right, neg_zero, mul_zero, LinearMap.zero_apply]
+        ite_eq_right, neg_zero, mul_zero, zero_apply]
       · rw [natDegree_expand]
         intro h
         have := Nat.dvd_sub (dvd_mul_left (p ^ (n + 1)) g.natDegree) h
@@ -616,10 +611,10 @@ lemma Module.Basis.traceDual_powerBasis_eq (pb : PowerBasis K L) (i) :
   intro i j
   apply (algebraMap K (AlgebraicClosure K)).injective
   have := congr($(sum_smul_minpolyDiv_eq_X_pow (AlgebraicClosure K)
-    pb.adjoin_gen_eq_top (r := j) (pb.finrank.symm ▸ j.prop)).coeff i)
+    pb.adjoin_gen_eq_top (r := j) (pb.finrank.symm ▸ j.isLt)).coeff i)
   simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom,
     AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_smul, sum_apply, smul_apply, coeff_map,
-    smul_eq_mul, coeff_X_pow, ← Fin.ext_iff, @eq_comm _ i] at this
+    smul_eq_mul, coeff_X_pow_apply, ← Fin.ext_iff, @eq_comm _ i] at this
   rw [PowerBasis.coe_basis]
   simp only [traceForm_apply, MonoidWithZeroHom.map_ite_one_zero]
   rw [← this, trace_eq_sum_embeddings (E := AlgebraicClosure K)]

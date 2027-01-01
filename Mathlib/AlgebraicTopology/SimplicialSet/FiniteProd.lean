@@ -20,7 +20,8 @@ public section
 
 universe u
 
-open CategoryTheory Limits MonoidalCategory Opposite
+open CategoryTheory Limits
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

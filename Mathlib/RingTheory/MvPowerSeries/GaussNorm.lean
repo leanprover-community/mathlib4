@@ -273,8 +273,6 @@ lemma ultrametric_strict (na : IsNonarchimedean f)
   · simpa [max_eq_left (le_of_lt hab)] using h
   · exact absurd h (not_le.mpr (by simpa [Neg b] using hab))
 
-variable [Semiring S]
-
 lemma Finset.Nonempty.map_sum_le_sup'_map
     {α S : Type*} [LinearOrder S] [AddCommMonoid α] (g : α → S)
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) (f : ι → α)

@@ -31,7 +31,7 @@ There is also a term elaborator `to_app_of% t` for use within proofs.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 open CategoryTheory
 namespace Mathlib.Tactic.CategoryTheory.ToApp
 

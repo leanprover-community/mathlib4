@@ -30,7 +30,7 @@ specialized to the degree of the residue field extension
 
 @[expose] public section
 
-open Set TopologicalSpace
+open Set
 
 variable {X Y R : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {f : X → Y} (hf : IsSpectralMap f) (w : X → R)

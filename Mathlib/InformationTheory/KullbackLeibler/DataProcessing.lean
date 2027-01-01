@@ -34,8 +34,7 @@ Let `μ, ν` be finite measures on `𝓧`, with sigma-algebra `m𝓧`.
 
 public section
 
-open Real MeasureTheory Set ProbabilityTheory
-open scoped ENNReal
+open MeasureTheory Set ProbabilityTheory
 
 namespace ConvexOn
 

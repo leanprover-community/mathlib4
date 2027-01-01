@@ -22,7 +22,8 @@ public section
 
 namespace MeasureTheory
 
-open Set Filter ENNReal NNReal SimpleFunc
+open Set Filter SimpleFunc
+open scoped ENNReal NNReal
 
 open scoped Topology
 

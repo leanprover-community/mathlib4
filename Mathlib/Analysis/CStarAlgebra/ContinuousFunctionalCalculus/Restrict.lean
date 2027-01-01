@@ -196,7 +196,6 @@ end SpectrumRestricts
 namespace QuasispectrumRestricts
 
 local notation "σₙ" => quasispectrum
-open ContinuousMapZero Set
 
 /-- The homeomorphism `quasispectrum S a ≃ₜ quasispectrum R a` induced by
 `QuasispectrumRestricts a f`. -/

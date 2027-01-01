@@ -28,8 +28,8 @@ ball/sphere with another center and radius.
 
 noncomputable section
 
-open Filter Metric Real Set Topology
-open scoped UpperHalfPlane ComplexConjugate NNReal Topology MatrixGroups
+open Metric Real Set
+open scoped UpperHalfPlane ComplexConjugate MatrixGroups
 
 variable {z w : ℍ} {r : ℝ}
 

@@ -40,7 +40,6 @@ noncomputable section
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-  {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {V W V₁ W₁ : E → E} {s t : Set E} {x : E}
 
 /-!
@@ -509,8 +508,6 @@ lemma pullbackWithin_eq_of_fderivWithin_eq
   ext x
   simp [pullbackWithin, pullback]
 
-open scoped Topology Filter
-
 lemma fderiv_pullback (f : E → F) (V : F → F) (x : E) (h'f : (fderiv 𝕜 f x).IsInvertible) :
     fderiv 𝕜 f x (pullback 𝕜 f V x) = V (f x) := by
   rcases h'f with ⟨M, hM⟩
@@ -521,8 +518,6 @@ lemma fderivWithin_pullbackWithin {f : E → F} {V : F → F} {x : E}
     fderivWithin 𝕜 f s x (pullbackWithin 𝕜 f V s x) = V (f x) := by
   rcases h'f with ⟨M, hM⟩
   simp [pullbackWithin_eq_of_fderivWithin_eq hM, ← hM]
-
-open Set
 
 variable [CompleteSpace E]
 

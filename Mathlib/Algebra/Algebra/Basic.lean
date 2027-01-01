@@ -30,7 +30,7 @@ open Function Module
 
 namespace Algebra
 
-variable {R A M : Type*}
+variable {R A : Type*}
 
 section Semiring
 
@@ -192,8 +192,6 @@ instance {R : Type*} [Ring R] : Algebra (Subring.center R) R where
 end Ring
 
 end Algebra
-
-open scoped Algebra
 
 namespace Module
 

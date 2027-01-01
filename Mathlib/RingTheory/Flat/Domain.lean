@@ -24,7 +24,8 @@ variable {R M N : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
 variable [AddCommGroup N] [Module R N]
 variable {P Q : Type*} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
 
-open TensorProduct Function
+open Function
+open scoped TensorProduct
 
 attribute [local instance 1100] Module.Free.of_divisionRing Module.Flat.of_free in
 /-- Tensor product of injective maps over domains are injective under some flatness conditions.

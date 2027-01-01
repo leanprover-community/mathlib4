@@ -27,9 +27,9 @@ period `T`.
 
 @[expose] public section
 
-open Set Function MeasureTheory MeasureTheory.Measure TopologicalSpace AddSubgroup intervalIntegral
+open Set Function MeasureTheory MeasureTheory.Measure TopologicalSpace intervalIntegral
 
-open scoped MeasureTheory NNReal ENNReal
+open scoped ENNReal
 
 /-!
 ## Measures and integrability on ℝ and on the circle

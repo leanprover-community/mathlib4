@@ -36,7 +36,8 @@ noncomputable section
 
 variable {α β γ : Type*}
 
-open NNReal ENNReal Finset MeasureTheory CompleteLattice
+open Finset MeasureTheory CompleteLattice
+open scoped ENNReal
 
 section Map
 

@@ -17,7 +17,7 @@ where `x` is an integral element over `R`.
 
 @[expose] public section
 
-open Module Polynomial PowerBasis
+open Module Polynomial
 
 variable {K S : Type*} [Field K] [CommRing S] [Algebra K S]
 
@@ -75,13 +75,9 @@ theorem _root_.PowerBasis.ofAdjoinEqTop_dim {x : S} (hx : IsIntegral K x)
 
 end Algebra
 
-open Algebra
-
 section IsIntegral
 
 namespace PowerBasis
-
-open Polynomial
 
 variable {R : Type*} [CommRing R] [Algebra R S] [Algebra R K] [IsScalarTower R K S]
 variable {A : Type*} [CommRing A] [Algebra R A] [Algebra S A]
@@ -107,7 +103,7 @@ theorem repr_gen_pow_isIntegral (hB : IsIntegral R B.gen)
       natDegree_lt_natDegree_iff hQ]
     let : Nontrivial R := Nontrivial.of_polynomial_ne hQ
     exact degree_modByMonic_lt _ (minpoly.monic hB)
-  rw [this, aeval_eq_sum_range' hlt]
+  rw [this, aeval_eq_sum_range' (degree_le_natDegree.trans_lt <| mod_cast hlt)]
   simp only [map_sum, sum_apply]
   refine IsIntegral.sum _ fun j hj => ?_
   replace hj := Finset.mem_range.1 hj

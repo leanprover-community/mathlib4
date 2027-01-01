@@ -58,7 +58,7 @@ noncomputable section
 
 open MeasureTheory Set Filter Function TopologicalSpace
 
-open scoped Topology Filter ENNReal Interval NNReal
+open scoped Topology ENNReal Interval
 
 variable {ι 𝕜 ε ε' E F A : Type*} [NormedAddCommGroup E]
   [TopologicalSpace ε] [ENormedAddMonoid ε] [TopologicalSpace ε'] [ENormedAddMonoid ε']
@@ -875,11 +875,11 @@ end Basic
 
 -- TODO: add `Complex.ofReal` version of `_root_.integral_ofReal`
 
-nonrec theorem _root_.RCLike.intervalIntegral_ofReal {𝕜 : Type*} [RCLike 𝕜] {a b : ℝ}
+theorem _root_.RCLike.intervalIntegral_ofReal {𝕜 : Type*} [RCLike 𝕜] {a b : ℝ}
     {μ : Measure ℝ} {f : ℝ → ℝ} : (∫ x in a..b, (f x : 𝕜) ∂μ) = ↑(∫ x in a..b, f x ∂μ) := by
   simp only [intervalIntegral, integral_ofReal, RCLike.ofReal_sub]
 
-nonrec theorem integral_ofReal {a b : ℝ} {μ : Measure ℝ} {f : ℝ → ℝ} :
+theorem integral_ofReal {a b : ℝ} {μ : Measure ℝ} {f : ℝ → ℝ} :
     (∫ x in a..b, (f x : ℂ) ∂μ) = ↑(∫ x in a..b, f x ∂μ) :=
   RCLike.intervalIntegral_ofReal
 
@@ -905,7 +905,7 @@ end ContinuousLinearMap
 
 section LinearIsometry
 
-variable {a b : ℝ} {μ : Measure ℝ} {f : ℝ → E} [RCLike 𝕜]
+variable {a b : ℝ} {μ : Measure ℝ} [RCLike 𝕜]
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F]
 
 variable [NormedSpace ℝ F] [CompleteSpace E] [CompleteSpace F]
@@ -940,7 +940,7 @@ Includes addition, scalar multiplication and affine transformations.
 -/
 section Comp
 
-variable {a b c d : ℝ} (f : ℝ → E)
+variable {a b c : ℝ} (f : ℝ → E)
 
 @[simp]
 theorem integral_comp_mul_right (hc : c ≠ 0) :
@@ -951,9 +951,8 @@ theorem integral_comp_mul_right (hc : c ≠ 0) :
   simp_rw [integral_smul_measure, intervalIntegral, A.setIntegral_map,
     ENNReal.toReal_ofReal (abs_nonneg c)]
   rcases hc.lt_or_gt with h | h
-  · simp [h, mul_div_cancel_right₀, hc, abs_of_neg,
-      Measure.restrict_congr_set (α := ℝ) (μ := volume) Ico_ae_eq_Ioc]
-  · simp [h, mul_div_cancel_right₀, hc, abs_of_pos]
+  · simp [h, hc, abs_of_neg, Measure.restrict_congr_set (α := ℝ) (μ := volume) Ico_ae_eq_Ioc]
+  · simp [h, hc, abs_of_pos]
 
 @[simp]
 theorem smul_integral_comp_mul_right (c) :
@@ -990,7 +989,7 @@ theorem integral_comp_add_right (d) : (∫ x in a..b, f (x + d)) = ∫ x in a + 
     _ = ∫ x in a + d..b + d, f x := by rw [map_add_right_eq_self]
 
 @[simp]
-nonrec theorem integral_comp_add_left (d) :
+theorem integral_comp_add_left (d) :
     (∫ x in a..b, f (d + x)) = ∫ x in d + a..d + b, f x := by
   simpa only [add_comm d] using integral_comp_add_right f d
 

@@ -72,7 +72,7 @@ universe w v' u' v u
 
 namespace CategoryTheory
 
-open Limits Localization Opposite
+open Limits Opposite
 
 variable {C : Type u} [Category.{v} C] (W : MorphismProperty C)
 

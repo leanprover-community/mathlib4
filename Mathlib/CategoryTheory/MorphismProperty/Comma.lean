@@ -611,7 +611,6 @@ lemma Arrow.w {A B : P.Arrow Q W} (f : A ⟶ B) :
 section
 
 variable {P' Q' W' : MorphismProperty T} [Q'.IsMultiplicative] [W'.IsMultiplicative]
-    (hPP' : P ≤ P') (hQQ' : Q ≤ Q')
 
 /-- The natural inclusion induced by implications of morphism properties. -/
 abbrev Arrow.changeProp (hPP' : P ≤ P') (hQQ' : Q ≤ Q') (hWW' : W ≤ W') :
@@ -703,7 +702,7 @@ lemma Over.w {A B : P.Over Q X} (f : A ⟶ B) :
 
 section
 
-variable {P' Q' : MorphismProperty T} [Q'.IsMultiplicative] (hPP' : P ≤ P') (hQQ' : Q ≤ Q')
+variable {P' Q' : MorphismProperty T} [Q'.IsMultiplicative]
 
 variable (X) in
 /-- The natural inclusion induced by implications of morphism properties. -/
@@ -892,5 +891,30 @@ instance HasFactorization.under
       hi := hf.hi
       hp := hf.hp
     }⟩
+
+instance (f : (isomorphisms C).objectPropertyArrow.FullSubcategory) :
+    IsIso f.obj.hom :=
+  f.property
+
+variable (C) in
+/-- The equivalence between the full subcategory of `Arrow C` consisting of isomorphisms
+and the category `C`. -/
+@[implicit_reducible, simps! functor_obj functor_map inverse_obj_obj inverse_map_hom
+  counitIso_hom_app counitIso_inv_app
+  unitIso_hom_app_hom_left unitIso_hom_app_hom_right
+  unitIso_inv_app_hom_left unitIso_inv_app_hom_right]
+noncomputable def isomorphisms.fullSubcategoryObjectPropertyArrowEquivalence :
+    (isomorphisms C).objectPropertyArrow.FullSubcategory ≌ C where
+  functor := ObjectProperty.ι _ ⋙ Arrow.rightFunc
+  inverse :=
+    ObjectProperty.lift _
+      { obj X := CategoryTheory.Arrow.mk (𝟙 X)
+        map f := CategoryTheory.Arrow.homMk f f }
+      (fun X ↦ (inferInstance : IsIso (𝟙 X)) )
+  unitIso :=
+    NatIso.ofComponents
+      (fun f ↦ ObjectProperty.isoMk _
+        (CategoryTheory.Arrow.isoMk (asIso f.obj.hom) (Iso.refl _)))
+  counitIso := Iso.refl _
 
 end CategoryTheory.MorphismProperty

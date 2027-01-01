@@ -27,18 +27,15 @@ base rings to be a field, so we also generalize the lemma to rings in this file.
 
 @[expose] public section
 
-open Module
-open scoped Pointwise
-
 variable (R S A B : Type*)
 
 namespace IsScalarTower
 
 section Semiring
 
-variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
-variable [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
-variable [IsScalarTower R S A] [IsScalarTower R S B]
+variable [CommSemiring R] [CommSemiring S] [Semiring A]
+variable [Algebra R S] [Algebra S A] [Algebra R A]
+variable [IsScalarTower R S A]
 
 /-- Suppose that `R → S → A` is a tower of algebras.
 If an element `r : R` is invertible in `S`, then it is invertible in `A`. -/

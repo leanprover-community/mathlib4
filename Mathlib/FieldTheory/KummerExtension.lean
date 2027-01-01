@@ -67,7 +67,8 @@ universe u
 
 variable {K : Type u} [Field K]
 
-open Polynomial IntermediateField AdjoinRoot
+open Polynomial AdjoinRoot
+open scoped IntermediateField
 
 section Splits
 
@@ -119,7 +120,7 @@ theorem norm_root_X_pow_sub_C {n : ℕ} {a : K} (hn : n ≠ 0) :
   rw [← AdjoinRoot.powerBasis_gen (X_pow_sub_C_ne_zero (Nat.pos_of_ne_zero hn) a),
     Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly,
     minpoly_powerBasis_gen_of_monic (monic_X_pow_sub_C a hn),
-    coeff_sub, coeff_X_pow, ite_eq_right hn.symm]
+    coeff_sub, coeff_X_pow_apply, ite_eq_right hn.symm]
   simp
 
 -- TODO: generalize to even `n`
@@ -388,7 +389,7 @@ lemma Algebra.adjoin_root_eq_top_of_isSplittingField :
   apply Subalgebra.map_injective (B := K[n√a]) (f := (adjoinRootXPowSubCEquiv hζ H hα).symm)
     (adjoinRootXPowSubCEquiv hζ H hα).symm.injective
   rw [Algebra.map_top, (AlgHom.range_eq_top _).mpr
-    (adjoinRootXPowSubCEquiv hζ H hα).symm.surjective, AlgHom.map_adjoin,
+    (adjoinRootXPowSubCEquiv hζ H hα).symm.surjective, map_adjoin,
     Set.image_singleton, AlgEquiv.coe_toAlgHom, adjoinRootXPowSubCEquiv_symm_eq_root,
       adjoinRoot_eq_top]
 

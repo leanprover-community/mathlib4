@@ -12,7 +12,7 @@ public import Mathlib.Topology.Instances.Int
 
 public section
 
-open NNReal
+open scoped NNReal
 
 variable {α : Type*}
 namespace Int

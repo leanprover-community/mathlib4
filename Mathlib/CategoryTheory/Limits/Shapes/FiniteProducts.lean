@@ -18,8 +18,6 @@ public section
 
 universe w v u
 
-open CategoryTheory
-
 namespace CategoryTheory.Limits
 
 variable (C : Type u) [Category.{v} C]

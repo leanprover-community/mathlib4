@@ -19,7 +19,8 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-open Function Topology
+open Function
+open scoped Topology
 
 section ContinuousMapClass
 
@@ -40,8 +41,6 @@ namespace ContinuousMap
 
 variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   [TopologicalSpace W]
-
-variable {f g : C(X, Y)}
 
 /-- Deprecated. Use `map_continuousAt` instead. -/
 protected theorem continuousAt (f : C(X, Y)) (x : X) : ContinuousAt f x :=

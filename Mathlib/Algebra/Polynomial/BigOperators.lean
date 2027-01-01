@@ -35,8 +35,6 @@ open AddMonoidAlgebra Finset
 
 open Multiset
 
-open Polynomial
-
 universe u w
 
 variable {R : Type u} {ι : Type w}
