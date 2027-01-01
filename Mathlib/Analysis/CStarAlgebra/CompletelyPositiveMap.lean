@@ -201,8 +201,8 @@ instance : SMul ℕ (A₁ →CP A₂) where
       change 0 ≤ M.map 0
       simp
     | succ n ih =>
-      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_smul, coe_toLinearMap,
-        CStarMatrix.map_smul, add_smul, one_smul, LinearMap.coe_add, CStarMatrix.map_add] at ih ⊢
+      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, FunLike.coe_smul, coe_toLinearMap,
+        CStarMatrix.map_smul, add_smul, one_smul, FunLike.coe_add, CStarMatrix.map_add] at ih ⊢
       exact add_nonneg
         (smul_nonneg (Nat.zero_le n) (M.map_nonneg f h)) (M.map_nonneg f h)
 
