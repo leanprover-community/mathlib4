@@ -90,7 +90,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   apply cauchy_map_iff_exists_tendsto.mp ∘ Metric.cauchy_iff.mpr
   simp only [map_neBot, gt_iff_lt, mem_map, true_and]
   intro ε _
-  -- We create a set whose elements' image under f is within ε ^ 2 / 64 of ‖f‖
+  -- We create a set whose elements' image under f is within ε ^ 2 / 16 of ‖f‖
   obtain ⟨set1⟩ := exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε ^ 2 / 16) (by positivity))
   let almostSet := unitInterval A ∩ set1
   -- We choose an element from that set to use in the triangle inequality later on
@@ -99,7 +99,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   -- We put this fact in the environment so that positivity and simp can use it later
   have : 0 ≤ ‖f‖ := f.opNorm_nonneg
   /- We use the approximate unit property to choose a set even further along our filter so that
-  dist (y * α) α < ε ^ 2 / (64 * (‖f‖ + 1)) for any y in our new set -/
+  dist (y * α) α < ε ^ 2 / (16 * (‖f‖ + 1)) for any y in our new set -/
   obtain ⟨set2, _, set2Prop⟩ := exists_mem (Metric.tendsto_nhds.mp
     ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (16 * (‖f‖ + 1))) (by positivity))
   simp_rw [dist_eq_norm] at set2Prop -- this is necessary for lower_bound_aux
