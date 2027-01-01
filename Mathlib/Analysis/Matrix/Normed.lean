@@ -565,7 +565,7 @@ lemma lipschitzWith_row_linftyOp [SeminormedAddCommGroup R] :
 open scoped Norms.Operator in
 lemma lipschitzWith_col_linftyOp [SeminormedAddCommGroup R] :
     LipschitzWith 1 (Matrix.col : Matrix m n R → n → m → R) := by
-  have hcol : (Matrix.col : Matrix m n R → n → m → R) = Function.swap ∘ Matrix.row := by
+  have hcol : (Matrix.col : Matrix m n R → n → m → R) = Function.dflip ∘ Matrix.row := by
     ext; rfl
   simpa only [hcol, one_mul] using isometry_swap.lipschitzWith.comp lipschitzWith_row_linftyOp
 
@@ -870,7 +870,7 @@ lemma lipschitzWith_row_frobenius [SeminormedAddCommGroup R] :
 open scoped Norms.Frobenius in
 lemma lipschitzWith_col_frobenius [SeminormedAddCommGroup R] :
     LipschitzWith 1 (Matrix.col : Matrix m n R → n → m → R) := by
-  have hcol : (Matrix.col : Matrix m n R → n → m → R) = Function.swap ∘ Matrix.row := by
+  have hcol : (Matrix.col : Matrix m n R → n → m → R) = Function.dflip ∘ Matrix.row := by
     ext; rfl
   simpa only [hcol, one_mul] using isometry_swap.lipschitzWith.comp lipschitzWith_row_frobenius
 

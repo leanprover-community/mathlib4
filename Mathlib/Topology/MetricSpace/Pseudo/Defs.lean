@@ -242,7 +242,9 @@ theorem dist_triangle8 (a b c d e f g h : X) : dist a h ≤ dist a b + dist b c 
   gcongr
   exact dist_triangle4 a b c d
 
-theorem swap_dist : Function.swap (@dist X _) = dist := by funext x y; exact dist_comm _ _
+theorem dflip_dist : Function.dflip (@dist X _) = dist := by funext x y; exact dist_comm _ _
+
+@[deprecated (since := "2026-10-14")] alias swap_dist := dflip_dist
 
 theorem abs_dist_sub_le (x y z : X) : |dist x z - dist y z| ≤ dist x y :=
   abs_sub_le_iff.2

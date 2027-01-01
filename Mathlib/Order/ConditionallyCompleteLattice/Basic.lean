@@ -587,25 +587,25 @@ variable {l : α → β → γ} {u₁ : β → γ → α} {u₂ : α → γ → 
 to_dual_name_hint L U, L₁ U₁, L₂ U₂
 
 @[to_dual]
-theorem csSup_image2_eq_csSup_csSup (h₁ : ∀ b, GaloisConnection (swap l b) (u₁ b))
+theorem csSup_image2_eq_csSup_csSup (h₁ : ∀ b, GaloisConnection (dflip l b) (u₁ b))
     (h₂ : ∀ a, GaloisConnection (l a) (u₂ a)) (hs₀ : s.Nonempty) (hs₁ : BddAbove s)
     (ht₀ : t.Nonempty) (ht₁ : BddAbove t) : sSup (image2 l s t) = l (sSup s) (sSup t) :=
   isLUB_image2_of_isLUB_isLUB h₁ h₂ (isLUB_csSup hs₀ hs₁) (isLUB_csSup ht₀ ht₁) |>.sSup_eq
 
 @[to_dual]
-theorem csSup_image2_eq_csSup_csInf (h₁ : ∀ b, GaloisConnection (swap l b) (u₁ b))
+theorem csSup_image2_eq_csSup_csInf (h₁ : ∀ b, GaloisConnection (dflip l b) (u₁ b))
     (h₂ : ∀ a, GaloisConnection (l a ∘ ofDual) (toDual ∘ u₂ a)) :
     s.Nonempty → BddAbove s → t.Nonempty → BddBelow t → sSup (image2 l s t) = l (sSup s) (sInf t) :=
   csSup_image2_eq_csSup_csSup (β := βᵒᵈ) h₁ h₂
 
 @[to_dual]
-theorem csSup_image2_eq_csInf_csSup (h₁ : ∀ b, GaloisConnection (swap l b ∘ ofDual) (toDual ∘ u₁ b))
+theorem csSup_image2_eq_csInf_csSup (h₁ : ∀ b, GaloisConnection (dflip l b ∘ ofDual) (toDual ∘ u₁ b))
     (h₂ : ∀ a, GaloisConnection (l a) (u₂ a)) :
     s.Nonempty → BddBelow s → t.Nonempty → BddAbove t → sSup (image2 l s t) = l (sInf s) (sSup t) :=
   csSup_image2_eq_csSup_csSup (α := αᵒᵈ) h₁ h₂
 
 @[to_dual]
-theorem csSup_image2_eq_csInf_csInf (h₁ : ∀ b, GaloisConnection (swap l b ∘ ofDual) (toDual ∘ u₁ b))
+theorem csSup_image2_eq_csInf_csInf (h₁ : ∀ b, GaloisConnection (dflip l b ∘ ofDual) (toDual ∘ u₁ b))
     (h₂ : ∀ a, GaloisConnection (l a ∘ ofDual) (toDual ∘ u₂ a)) :
     s.Nonempty → BddBelow s → t.Nonempty → BddBelow t → sSup (image2 l s t) = l (sInf s) (sInf t) :=
   csSup_image2_eq_csSup_csSup (α := αᵒᵈ) (β := βᵒᵈ) h₁ h₂
