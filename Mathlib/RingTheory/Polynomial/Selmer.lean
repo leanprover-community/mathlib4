@@ -7,18 +7,18 @@ module
 
 public import Mathlib.Analysis.Complex.Polynomial.UnitTrinomial
 
-import Mathlib.RingTheory.Polynomial.GaussLemma
+import Mathlib.RingTheory.Polynomial.Morse
 
 /-!
-# Irreducibility of Selmer Polynomials
+# Irreducibility and Galois Groups of Selmer Polynomials
 
-This file proves irreducibility of the Selmer polynomials `X ^ n - X - 1`.
+This file shows that the Selmer polynomial `X ^ n - X - 1` is irreducible with Galois group `S_n`.
 
 ## Main results
 
-* `X_pow_sub_X_sub_one_irreducible`: The Selmer polynomials `X ^ n - X - 1` are irreducible.
-
-TODO: Show that the Selmer polynomials have full Galois group.
+- `X_pow_sub_X_sub_one_irreducible`: The Selmer polynomials `X ^ n - X - 1` are irreducible.
+- `bijective_galActionHom_X_pow_sub_X_sub_one`:
+  The Selmer polynomial `X ^ n - X - 1` has Galois group `S_n`.
 -/
 
 public section
@@ -43,6 +43,7 @@ theorem X_pow_sub_X_sub_one_irreducible_aux (z : ℂ) : ¬(z ^ n = z + 1 ∧ z ^
   · exact one_ne_zero (by rwa [key, left_eq_add] at h1)
   · exact z_ne_zero (eq_zero_of_pow_eq_zero (by rwa [key, add_self_eq_zero] at h2))
 
+/-- The Selmer polynomials `X ^ n - X - 1` are irreducible. -/
 theorem X_pow_sub_X_sub_one_irreducible (hn1 : n ≠ 1) : Irreducible (X ^ n - X - 1 : ℤ[X]) := by
   by_cases hn0 : n = 0
   · rw [hn0, pow_zero, sub_sub, add_comm, ← sub_sub, sub_self, zero_sub]
@@ -75,5 +76,35 @@ theorem X_pow_sub_X_sub_one_irreducible_rat (hn1 : n ≠ 1) : Irreducible (X ^ n
   · rwa [Polynomial.map_sub, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_one,
       Polynomial.map_X] at h
   · exact hp.symm ▸ (trinomial_monic zero_lt_one hn).isPrimitive
+
+/-- The Selmer polynomial `X ^ n - X - 1` has Galois group `S_n`. -/
+theorem bijective_galActionHom_X_pow_sub_X_sub_one :
+    Function.Bijective (Gal.galActionHom (X ^ n - X - 1 : ℚ[X]) ℂ) := by
+  rcases le_or_gt n 1 with hn | hn
+  · have h : (X ^ n - X - 1 : ℚ[X]).natDegree ≤ 1 := by compute_degree!
+    have : Subsingleton ((X ^ n - X - 1 : ℚ[X]).rootSet ℂ) := by
+      grw [Set.subsingleton_coe, ← Set.ncard_le_one_iff_subsingleton, ncard_rootSet_le, h]
+    have := Gal.uniqueGalOfSplits (X ^ n - X - 1) (.of_natDegree_le_one h)
+    exact Unique.bijective
+  have hp : (X ^ n - X - 1 : ℤ[X]).Monic := by rw [sub_sub]; apply monic_X_pow_sub; compute_degree!
+  classical
+  have h := Gal.galActionHom_bijective_of_natDegree_le_ncard_rootSet_of_splits (X ^ n - X - 1)
+    (X_pow_sub_X_sub_one_irreducible hn.ne') hp ?_ ℂ
+  · rwa [show (X ^ n - X - 1 : ℤ[X]).map (algebraMap ℤ ℚ) = X ^ n - X - 1 by simp] at h
+  intro F _ _ hF
+  rw [← hp.natDegree_map (algebraMap ℤ F), hF.natDegree_eq_card_roots,
+    rootSet_def, aroots_def, Set.ncard_coe_finset, Multiset.card_le_card_toFinset_add_one_iff]
+  simp only [count_roots]
+  have h x (hx : 1 < rootMultiplicity x (map (algebraMap ℤ F) (X ^ n - X - 1))) :
+      x = n / (1 - n) ∧ x ≠ 0 := by
+    rw [one_lt_rootMultiplicity_iff_isRoot_iterate_derivative (hp.map _).ne_zero] at hx
+    have : x ^ n = 1 + x := by simpa [derivative_X_pow, sub_eq_iff_eq_add] using hx 0 (by grind)
+    have : n * x ^ (n - 1) = 1 := by simpa [derivative_X_pow, sub_eq_iff_eq_add] using hx 1 le_rfl
+    grind [pow_sub_of_lt]
+  refine fun x y hx hy ↦ ⟨by grind, le_antisymm ?_ hx⟩
+  by_contra! h
+  apply isRoot_iterate_derivative_of_lt_rootMultiplicity at h
+  simp [derivative_X_pow, hn.le] at h
+  grind
 
 end Polynomial
