@@ -142,14 +142,16 @@ lemma natDegree_sum_of_leadingCoeff_nonneg [Semiring R] [PartialOrder R] [AddLef
 
 lemma degree_sum_pow_eq_of_even [Semiring R] [LinearOrder R]
     [IsStrictOrderedRing R] [ExistsAddOfLE R] {s : Finset ι} (f : ι → R[X])
-    {n : ℕ} (hn : Even n) : (∑ i ∈ s, f i ^ n).degree = s.sup fun i ↦ (f i ^ n).degree := by
+    {n : ℕ} (hn : Even n) : (∑ i ∈ s, f i ^ n).degree = s.sup fun i ↦ n * (f i).degree := by
+  simp only [← nsmul_eq_mul, ← degree_pow]
   refine degree_sum_of_leadingCoeff_nonneg fun i hi ↦ ?_
   rw [leadingCoeff_pow]
   exact hn.pow_nonneg _
 
 lemma natDegree_sum_pow_eq_of_even [Semiring R] [LinearOrder R] [IsStrictOrderedRing R]
     [ExistsAddOfLE R] {s : Finset ι} (f : ι → R[X]) {n : ℕ} (hn : Even n) :
-    (∑ i ∈ s, f i ^ n).natDegree = s.sup fun i ↦ (f i ^ n).natDegree := by
+    (∑ i ∈ s, f i ^ n).natDegree = s.sup fun i ↦ n * (f i).natDegree := by
+  simp only [← natDegree_pow]
   refine natDegree_sum_of_leadingCoeff_nonneg fun i hi ↦ ?_
   rw [leadingCoeff_pow]
   exact hn.pow_nonneg _
