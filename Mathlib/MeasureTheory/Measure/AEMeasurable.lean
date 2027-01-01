@@ -261,6 +261,13 @@ theorem MeasurableEmbedding.aemeasurable_comp_iff {g : β → γ} (hg : Measurab
     rwa [(rightInverse_rangeSplitting hg.injective).comp_eq_id] at this
   exact hg.measurable_rangeSplitting.comp_aemeasurable H.subtype_mk
 
+theorem MeasurableEmbedding.map_map (hf : MeasurableEmbedding f) {g : β → γ} :
+    (μ.map f).map g = μ.map (g ∘ f) := by
+  by_cases hg : AEMeasurable g (μ.map f)
+  · exact hg.map_map_of_aemeasurable hf.measurable.aemeasurable
+  · have hg' : ¬AEMeasurable (g ∘ f) μ := by rwa [← hf.aemeasurable_map_iff]
+    rw [map_of_not_aemeasurable hg, map_of_not_aemeasurable hg', map_univ]
+
 theorem aemeasurable_restrict_iff_comap_subtype {s : Set α} (hs : MeasurableSet s) {μ : Measure α}
     {f : α → β} : AEMeasurable f (μ.restrict s) ↔ AEMeasurable (f ∘ (↑) : s → β) (comap (↑) μ) := by
   rw [← map_comap_subtypeVal hs, (MeasurableEmbedding.subtypeVal hs).aemeasurable_map_iff]
@@ -595,14 +602,16 @@ instance (μ : Measure α) (f : α → β) [SFinite μ] : SFinite (μ.map f) := 
   · rw [← sum_sfiniteSeq μ] at H ⊢
     rw [map_sum H]
     infer_instance
-  · obtain rfl | hμ := eq_or_ne μ 0
-    · rw [Measure.map_zero]; infer_instance
-    rw [map_of_not_aemeasurable_of_ne_zero H hμ]
-    have : Nonempty β := by
-      contrapose! H
-      exact (measurable_of_empty_codomain f).aemeasurable
+  · rw [map_of_not_aemeasurable H]
+    have := nonempty_of_not_aemeasurable H
     have : IsFiniteMeasure (dirac Classical.ofNonempty : Measure β) := isFiniteMeasure_dirac
-    infer_instance
+    rcases eq_or_ne (μ univ) ∞ with h | h
+    · have : μ univ • (dirac Classical.ofNonempty : Measure β) =
+          Measure.sum (fun (n : ℕ) ↦ dirac Classical.ofNonempty) := by ext s hs; simp [hs, h]
+      rw [this]
+      infer_instance
+    · have := (dirac Classical.ofNonempty : Measure β).smul_finite h
+      infer_instance
 
 end Measure
 end MeasureTheory

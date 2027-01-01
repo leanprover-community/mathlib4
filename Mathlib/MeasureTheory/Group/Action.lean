@@ -45,13 +45,12 @@ instance add [MeasurableConstSMul M α] [SMulInvariantMeasure M α μ] [SMulInva
     rw [Measure.map_add _ _ (measurable_const_smul c), map_smul_eq_self, map_smul_eq_self]⟩
 
 @[to_additive]
-instance smul [MeasurableConstSMul M α] [SMulInvariantMeasure M α μ] (c : ℝ≥0∞) :
+instance smul [SMulInvariantMeasure M α μ] (c : ℝ≥0∞) :
     SMulInvariantMeasure M α (c • μ) :=
-  ⟨fun a => by rw [Measure.map_smul _ (measurable_const_smul a).aemeasurable, map_smul_eq_self]⟩
+  ⟨fun a => by rw [Measure.map_smul, map_smul_eq_self]⟩
 
 @[to_additive]
-instance smul_nnreal [MeasurableConstSMul M α] [SMulInvariantMeasure M α μ] (c : ℝ≥0) :
-    SMulInvariantMeasure M α (c • μ) :=
+instance smul_nnreal [SMulInvariantMeasure M α μ] (c : ℝ≥0) : SMulInvariantMeasure M α (c • μ) :=
   SMulInvariantMeasure.smul c
 
 end SMulInvariantMeasure
@@ -176,16 +175,22 @@ protected theorem map_smul {m : MeasurableSpace α} [SMul M α] (c : M) (μ : Me
   SMulInvariantMeasure.map_smul_eq_self c
 
 /-- If `μ` is invariant under an action and one of the maps `(c • ·)` is not a.e. measurable,
-then `μ` is a Dirac measure, because of the junk value of `MeasureTheory.Measure.map`. -/
-@[to_additive
+then `μ` is a multiple of a Dirac measure, because of the junk value
+of `MeasureTheory.Measure.map`. -/
+@[to_additive exists_eq_smul_dirac_of_not_aemeasurable_vadd
 /-- If `μ` is invariant under an additive action and one of the maps `(c +ᵥ ·)`
-is not a.e. measurable, then `μ` is a Dirac measure,
+is not a.e. measurable, then `μ` is a multiple of a Dirac measure,
 because of the junk value of `MeasureTheory.Measure.map`. -/]
-theorem exists_eq_dirac_of_not_aemeasurable_smul {m : MeasurableSpace α} [SMul M α] {c : M}
+theorem exists_eq_smul_dirac_of_not_aemeasurable_smul {m : MeasurableSpace α} [SMul M α] {c : M}
     {μ : Measure α} [SMulInvariantMeasure M α μ] (hc : ¬AEMeasurable (c • ·) μ) :
-    ∃ x, μ = dirac x := by
-  have hμ : μ ≠ 0 := by rintro rfl; exact hc aemeasurable_zero_measure
-  exact ⟨_, (MeasureTheory.map_smul c μ).symm.trans (map_of_not_aemeasurable_of_ne_zero hc hμ)⟩
+    ∃ x, μ = μ univ • dirac x :=
+  ⟨_, (MeasureTheory.map_smul c μ).symm.trans (map_of_not_aemeasurable hc)⟩
+
+@[deprecated (since := "2027-01-01")]
+alias exists_eq_dirac_of_not_aemeasurable_smul := exists_eq_smul_dirac_of_not_aemeasurable_smul
+
+@[deprecated (since := "2027-01-01")]
+alias exists_eq_dirac_of_not_aemeasurable_vadd := exists_eq_smul_dirac_of_not_aemeasurable_vadd
 
 @[to_additive (attr := simp)]
 theorem measurePreserving_smul {m : MeasurableSpace α} [SMul M α] [MeasurableConstSMul M α] (c : M)
@@ -310,7 +315,8 @@ theorem NullMeasurableSet.smul {s} (hs : NullMeasurableSet s μ) (c : G) :
 section IsMinimal
 
 variable (G)
-variable [TopologicalSpace α] [ContinuousConstSMul G α] [MulAction.IsMinimal G α] {K U : Set α}
+variable [TopologicalSpace α] [ContinuousConstSMul G α] [MeasurableConstSMul G α]
+  [MulAction.IsMinimal G α] {K U : Set α}
 
 include G in
 /-- If measure `μ` is invariant under a group action and is nonzero on a compact set `K`, then it is
@@ -320,7 +326,7 @@ positive on any nonempty open set. In case of a regular measure, one can assume 
 /-- If measure `μ` is invariant under an additive group action and is nonzero on a compact set `K`,
 then it is positive on any nonempty open set. In case of a regular measure, one can assume `μ ≠ 0`
 instead of `μ K ≠ 0`, see `MeasureTheory.measure_isOpen_pos_of_vaddInvariant_of_ne_zero`. -/]
-theorem measure_isOpen_pos_of_smulInvariant_of_compact_ne_zero [MeasurableConstSMul G α]
+theorem measure_isOpen_pos_of_smulInvariant_of_compact_ne_zero
     (hK : IsCompact K) (hμK : μ K ≠ 0) (hU : IsOpen U) (hne : U.Nonempty) : 0 < μ U :=
   let ⟨t, ht⟩ := hK.exists_finite_cover_smul G hU hne
   pos_iff_ne_zero.2 fun hμU =>
@@ -335,17 +341,13 @@ theorem isLocallyFiniteMeasure_of_smulInvariant (hU : IsOpen U) (hne : U.Nonempt
     IsLocallyFiniteMeasure μ := by
   refine ⟨fun x ↦ ?_⟩
   obtain ⟨g, hg⟩ := hU.exists_smul_mem G x hne
-  by_cases hgm : AEMeasurable (g • · : α → α) μ
-  · refine ⟨(g • ·) ⁻¹' U, (hU.preimage (continuous_const_smul g)).mem_nhds hg, ?_⟩
-    calc
-      μ ((g • ·) ⁻¹' U) ≤ μ.map (g • ·) U := le_map_apply hgm U
-      _ = μ U := by rw [MeasureTheory.map_smul]
-      _ < ∞ := hμU.lt_top
-  · -- In this case, `μ` is a Dirac measure, hence it is finite.
-    obtain ⟨y, rfl⟩ := exists_eq_dirac_of_not_aemeasurable_smul hgm
-    exact ⟨univ, univ_mem, isFiniteMeasure_dirac.measure_univ_lt_top⟩
+  refine ⟨(g • ·) ⁻¹' U, (hU.preimage (continuous_const_smul g)).mem_nhds hg, ?_⟩
+  calc
+    μ ((g • ·) ⁻¹' U) ≤ μ.map (g • ·) U := le_map_apply (by fun_prop) U
+    _ = μ U := by rw [MeasureTheory.map_smul]
+    _ < ∞ := hμU.lt_top
 
-variable [MeasurableConstSMul G α] [Measure.Regular μ]
+variable [Measure.Regular μ]
 
 @[to_additive]
 theorem measure_isOpen_pos_of_smulInvariant_of_ne_zero (hμ : μ ≠ 0) (hU : IsOpen U)

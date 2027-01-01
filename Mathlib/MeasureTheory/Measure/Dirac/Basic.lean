@@ -55,6 +55,17 @@ theorem eventuallyEmptyOrUniv_ae_dirac {a : α} (hs : NullMeasurableSet s (dirac
   Filter.eventuallyEmptyOrUniv_iff.2 <|
     (em (a ∈ s)).imp (mem_ae_dirac_iff₀ hs).2 (mem_ae_dirac_iff₀ hs.compl).2
 
+/-- A null measurable set is either a.e. empty or a.e. equal to the whole space
+with respect to a multiple of a Dirac measure. -/
+theorem eventuallyEmptyOrUniv_ae_smul_dirac {a : α} {c : ℝ≥0∞}
+    (hs : NullMeasurableSet s (c • dirac a)) :
+    Filter.EventuallyEmptyOrUniv s (ae (c • dirac a)) := by
+  rcases eq_or_ne c 0 with rfl | hc
+  · simp
+  rw [nullMeasurableSet_smul_measure_iff hc] at hs
+  rw [ae_ennreal_smul_measure_eq hc]
+  exact eventuallyEmptyOrUniv_ae_dirac hs
+
 theorem ae_dirac_eq' (ha : MeasurableSet {a}) : ae (dirac a) = pure a := by
   rw [Filter.NeBot.eq_pure_iff (by simp)]
   simp [mem_ae_dirac_iff ha]

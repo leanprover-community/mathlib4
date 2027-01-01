@@ -121,24 +121,16 @@ lemma isProbabilityMeasure_iff_real {μ : Measure α} :
     IsProbabilityMeasure μ ↔ μ.real univ = 1 := by
   exact ⟨fun h ↦ probReal_univ, fun h ↦ ⟨(ENNReal.toReal_eq_one_iff (μ univ)).mp h⟩⟩
 
-instance {f : α → β} : IsProbabilityMeasure (map f μ) where
-  measure_univ := by
-    rw [Measure.map_def]
-    split_ifs with hf hμ
-    · simp [mapₗ_mk_apply_of_aemeasurable, hf]
-    · have := measure_univ (μ := μ)
-      simp [hμ] at this
-    · exact dirac_apply_of_mem <| mem_univ _
+instance {f : α → β} : IsProbabilityMeasure (map f μ) := by
+  simp [isProbabilityMeasure_iff]
 
-theorem Measure.isProbabilityMeasure_of_map {μ : Measure α} {f : α → β}
-    [IsProbabilityMeasure (μ.map f)] (hf : AEMeasurable f μ) : IsProbabilityMeasure μ where
-  measure_univ := by
-    rw [← Set.preimage_univ (f := f), ← map_apply_of_aemeasurable hf .univ]
-    exact IsProbabilityMeasure.measure_univ
+@[simp] theorem Measure.isProbabilityMeasure_map_iff {μ : Measure α} {f : α → β} :
+    IsProbabilityMeasure (μ.map f) ↔ IsProbabilityMeasure μ := by
+  simp [isProbabilityMeasure_iff]
 
-theorem Measure.isProbabilityMeasure_map_iff {μ : Measure α} {f : α → β}
-    (hf : AEMeasurable f μ) : IsProbabilityMeasure (μ.map f) ↔ IsProbabilityMeasure μ :=
-  ⟨fun _ ↦ isProbabilityMeasure_of_map hf, fun _ ↦ inferInstance⟩
+theorem Measure.isProbabilityMeasure_of_map {μ : Measure α} (f : α → β)
+    [h : IsProbabilityMeasure (μ.map f)] : IsProbabilityMeasure μ := by
+  simpa using h
 
 instance IsProbabilityMeasure_comap_equiv (f : β ≃ᵐ α) : IsProbabilityMeasure (μ.comap f) := by
   rw [← MeasurableEquiv.map_symm]; infer_instance

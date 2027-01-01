@@ -96,11 +96,11 @@ protected lemma HasLaw.ae_iff (hX : HasLaw X μ P) {p : 𝓧 → Prop} (hp : Mea
 
 protected theorem HasLaw.isFiniteMeasure_iff (hX : HasLaw X μ P) :
     IsFiniteMeasure P ↔ IsFiniteMeasure μ := by
-  rw [← hX.map_eq, isFiniteMeasure_map_iff hX.aemeasurable]
+  rw [← hX.map_eq, isFiniteMeasure_map_iff]
 
 protected theorem HasLaw.isProbabilityMeasure_iff (hX : HasLaw X μ P) :
     IsProbabilityMeasure P ↔ IsProbabilityMeasure μ := by
-  rw [← hX.map_eq, isProbabilityMeasure_map_iff hX.aemeasurable]
+  rw [← hX.map_eq, isProbabilityMeasure_map_iff]
 
 lemma HasLaw.isFiniteMeasure [IsFiniteMeasure μ] (hX : HasLaw X μ P) : IsFiniteMeasure P :=
   hX.isFiniteMeasure_iff.2 ‹_›

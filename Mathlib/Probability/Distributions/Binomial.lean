@@ -144,7 +144,7 @@ lemma map_cast_binomial_eq_sum_dirac (n : ℕ) (p : I) :
       ∑ k ∈ Finset.Iic n, ENNReal.ofReal ((n.choose k) * p ^ k * (1 - p) ^ (n - k)) •
         dirac (k : R) := by
   rw [binomial_eq_sum_dirac, Measure.map_finset_sum .of_discrete]
-  exact Finset.sum_congr rfl fun _ _ ↦ by rw [Measure.map_smul _ (by fun_prop), map_dirac]
+  exact Finset.sum_congr rfl fun _ _ ↦ by rw [Measure.map_smul, map_dirac]
 
 section Integral
 

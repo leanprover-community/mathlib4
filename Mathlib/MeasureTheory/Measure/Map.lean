@@ -14,7 +14,8 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Def
 
 In this file we define the pushforward `MeasureTheory.Measure.map f μ`
 of a measure `μ` along an almost everywhere measurable map `f`.
-If `f` is not a.e. measurable, then we define `map f μ` to be zero.
+If `f` is not a.e. measurable, then we define `map f μ` to be `μ univ` times an arbitrary Dirac
+mass, to make sure that the pushforward of a probability measure is a probability measure.
 
 ## Main definitions
 
@@ -87,20 +88,20 @@ lemma nonempty_of_not_aemeasurable {f : α → β} (hf : ¬AEMeasurable f μ) :
   exact (measurable_of_empty_codomain f).aemeasurable
 
 open scoped Classical in
-/-- The pushforward of a measure. If `f` is not an almost everywhere measurable function,
-we define it to be `0` if `μ = 0`, and to be an arbitrary Dirac mass otherwise. That way
-we always have `map f 0 = 0`, and the push-forward of a probability measure is always a
-probability measure. -/
+/-- The pushforward of a measure, giving mass `μ (f⁻¹' s)` to a measurable set `s` if `f` is almost
+everywhere measurable with respect to `μ`.
+If `f` is not an almost everywhere measurable function, we define the pushforward to be `μ univ`
+times an arbitrary Dirac mass. That way we always have `map f 0 = 0`,
+and the push-forward of a probability measure is always a probability measure. -/
 @[no_expose]
 noncomputable
 def map [MeasurableSpace α] [MeasurableSpace β] (f : α → β) (μ : Measure α) :
     Measure β :=
   if hf : AEMeasurable f μ
     then mapₗ (hf.mk f) μ
-    else if μ = 0 then 0
-    else
-      haveI : Nonempty β := nonempty_of_not_aemeasurable hf
-      dirac Classical.ofNonempty
+  else
+    haveI : Nonempty β := nonempty_of_not_aemeasurable hf
+    μ univ • dirac Classical.ofNonempty
 
 alias map_def := map.eq_def
 
@@ -121,10 +122,12 @@ protected theorem map_zero (f : α → β) : (0 : Measure α).map f = 0 := by
   by_cases hf : AEMeasurable f (0 : Measure α) <;> simp [map, hf]
 
 @[simp]
-theorem map_of_not_aemeasurable_of_ne_zero {f : α → β} {μ : Measure α} (hf : ¬AEMeasurable f μ)
-    (hμ : μ ≠ 0) :
+theorem map_of_not_aemeasurable {f : α → β} {μ : Measure α} (hf : ¬AEMeasurable f μ) :
     haveI : Nonempty β := by exact nonempty_of_not_aemeasurable hf
-    μ.map f = dirac Classical.ofNonempty := by simp [map, hf, hμ]
+    μ.map f = μ univ • dirac Classical.ofNonempty := by simp [map, hf]
+
+@[deprecated (since := "2027-01-01")]
+alias map_of_not_aemeasurable_of_ne_zero := map_of_not_aemeasurable
 
 theorem map_congr {f g : α → β} (h : f =ᵐ[μ] g) : Measure.map f μ = Measure.map g μ := by
   by_cases hf : AEMeasurable f μ
@@ -133,23 +136,26 @@ theorem map_congr {f g : α → β} (h : f =ᵐ[μ] g) : Measure.map f μ = Meas
     exact
       mapₗ_congr hf.measurable_mk hg.measurable_mk (hf.ae_eq_mk.symm.trans (h.trans hg.ae_eq_mk))
   · have hg : ¬AEMeasurable g μ := by simpa [← aemeasurable_congr h] using hf
-    obtain rfl | hμ := eq_or_ne μ 0
-    · simp
-    simp [map_of_not_aemeasurable_of_ne_zero, hf, hg, hμ]
+    simp [map_of_not_aemeasurable, hf, hg]
 
 @[simp]
 protected theorem map_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
-    (c : R) {μ : Measure α} {f : α → β} (hf : AEMeasurable f μ) : (c • μ).map f = c • μ.map f := by
+    (c : R) {μ : Measure α} {f : α → β} : (c • μ).map f = c • μ.map f := by
   suffices ∀ c : ℝ≥0∞, (c • μ).map f = c • μ.map f by simpa using this (c • 1)
   clear c; intro c
   rcases eq_or_ne c 0 with (rfl | hc); · simp
-  have hfc : AEMeasurable f (c • μ) :=
-    ⟨hf.mk f, hf.measurable_mk, (ae_ennreal_smul_measure_iff hc).2 hf.ae_eq_mk⟩
-  simp only [← mapₗ_mk_apply_of_aemeasurable hf, ← mapₗ_mk_apply_of_aemeasurable hfc, map_smulₛₗ,
-    RingHom.id_apply]
-  congr 1
-  apply mapₗ_congr hfc.measurable_mk hf.measurable_mk
-  exact .trans ((ae_ennreal_smul_measure_iff hc).1 hfc.ae_eq_mk.symm) hf.ae_eq_mk
+  by_cases hf : AEMeasurable f μ
+  · have hfc : AEMeasurable f (c • μ) :=
+      ⟨hf.mk f, hf.measurable_mk, (ae_ennreal_smul_measure_iff hc).2 hf.ae_eq_mk⟩
+    simp only [← mapₗ_mk_apply_of_aemeasurable hf, ← mapₗ_mk_apply_of_aemeasurable hfc, map_smulₛₗ,
+      RingHom.id_apply]
+    congr 1
+    apply mapₗ_congr hfc.measurable_mk hf.measurable_mk
+    exact .trans ((ae_ennreal_smul_measure_iff hc).1 hfc.ae_eq_mk.symm) hf.ae_eq_mk
+  · have hfc : ¬(AEMeasurable f (c • μ)) := by
+      contrapose hf
+      exact ⟨hf.mk f, hf.measurable_mk, (ae_ennreal_smul_measure_iff hc).1 hf.ae_eq_mk⟩
+    simp [hf, hfc, smul_smul]
 
 variable {f : α → β}
 
@@ -176,11 +182,16 @@ theorem map_toOuterMeasure (hf : AEMeasurable f μ) :
   intro s hs
   simp [hf, hs]
 
-@[simp] lemma map_eq_zero_iff (hf : AEMeasurable f μ) : μ.map f = 0 ↔ μ = 0 := by
-  simp_rw [← measure_univ_eq_zero, map_apply_of_aemeasurable hf .univ, preimage_univ]
+@[simp] lemma map_univ : μ.map f univ = μ univ := by
+  by_cases hf : AEMeasurable f μ
+  · simp [map_apply_of_aemeasurable hf]
+  · simp [hf]
+
+@[simp] lemma map_eq_zero_iff : μ.map f = 0 ↔ μ = 0 := by
+  simp [← measure_univ_eq_zero]
 
 @[simp] lemma mapₗ_eq_zero_iff (hf : Measurable f) : Measure.mapₗ f μ = 0 ↔ μ = 0 := by
-  rw [mapₗ_apply_of_measurable hf, map_eq_zero_iff hf.aemeasurable]
+  rw [mapₗ_apply_of_measurable hf, map_eq_zero_iff]
 
 /-- If `map f μ = μ`, then the measure of the preimage of any null measurable set `s`
 is equal to the measure of `s`. -/
@@ -189,7 +200,7 @@ lemma measure_preimage_of_map_eq_self {f : α → α} (hf : map f μ = μ) (hfm 
   rw [← map_apply₀ hfm, hf]
   rwa [hf]
 
-lemma map_ne_zero_iff (hf : AEMeasurable f μ) : μ.map f ≠ 0 ↔ μ ≠ 0 := (map_eq_zero_iff hf).not
+lemma map_ne_zero_iff : μ.map f ≠ 0 ↔ μ ≠ 0 := map_eq_zero_iff.not
 lemma mapₗ_ne_zero_iff (hf : Measurable f) : Measure.mapₗ f μ ≠ 0 ↔ μ ≠ 0 :=
   (mapₗ_eq_zero_iff hf).not
 

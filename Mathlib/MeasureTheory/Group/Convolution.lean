@@ -103,10 +103,10 @@ theorem mconv_zero (μ : Measure M) : μ ∗ₘ (0 : Measure M) = (0 : Measure M
 -- `mconv_smul_right` needs an instance to get `SFinite (c • ν)` from `SFinite ν`,
 -- hence it is placed in the `WithDensity` file, where the instance is defined.
 @[to_additive conv_smul_left]
-theorem mconv_smul_left [MeasurableMul₂ M] (μ : Measure M) (ν : Measure M) [SFinite ν] (s : ℝ≥0∞) :
+theorem mconv_smul_left (μ : Measure M) (ν : Measure M) [SFinite ν] (s : ℝ≥0∞) :
     (s • μ) ∗ₘ ν = s • (μ ∗ₘ ν) := by
   unfold mconv
-  rw [← Measure.map_smul _ (by fun_prop), Measure.prod_smul_left]
+  rw [← Measure.map_smul, Measure.prod_smul_left]
 
 @[to_additive]
 theorem mconv_add [MeasurableMul₂ M] (μ : Measure M) (ν : Measure M) (ρ : Measure M) [SFinite μ]
@@ -124,12 +124,12 @@ theorem add_mconv [MeasurableMul₂ M] (μ : Measure M) (ν : Measure M) (ρ : M
 
 /-- To get commutativity, we need the underlying multiplication to be commutative. -/
 @[to_additive /-- To get commutativity, we need the underlying addition to be commutative. -/]
-theorem mconv_comm {M : Type*} [CommMonoid M] [MeasurableSpace M] [MeasurableMul₂ M] (μ : Measure M)
+theorem mconv_comm {M : Type*} [CommMonoid M] [MeasurableSpace M] (μ : Measure M)
     (ν : Measure M) [SFinite μ] [SFinite ν] : μ ∗ₘ ν = ν ∗ₘ μ := by
-  unfold mconv
-  rw [← prod_swap, map_map (by fun_prop)]
-  · simp [Function.comp_def, mul_comm]
-  fun_prop
+  rw [mconv, mconv, ← prod_swap]
+  refine MeasurableEquiv.prodComm.measurableEmbedding.map_map.trans ?_
+  congr with x
+  exact mul_comm _ _
 
 /-- The convolution of s-finite measures is s-finite. -/
 @[to_additive /-- The convolution of s-finite measures is s-finite. -/]

@@ -55,10 +55,8 @@ lemma toReal_rnDeriv_map [IsFiniteMeasure μ] (hμν : μ ≪ ν)
       ν[(fun a ↦ (μ.rnDeriv ν a).toReal) | m𝓨.comap g] := by
   have : SigmaFinite (ν.trim hg.comap_le) := by
     rw [← map_trim_comap hg] at hσ
-    refine SigmaFinite.of_map (ν.trim hg.comap_le) ?_ hσ
-    refine Measurable.aemeasurable ?_
-    exact measurable_iff_comap_le.mpr le_rfl
-  have : SigmaFinite ν := SigmaFinite.of_map _ hg.aemeasurable hσ
+    refine SigmaFinite.of_map (ν.trim hg.comap_le) hσ
+  have : SigmaFinite ν := SigmaFinite.of_map _ hσ
   refine ae_eq_condExp_of_forall_setIntegral_eq _ (by fun_prop) ?_ ?_ ?_
   · rintro - ⟨t, -, rfl⟩ -
     exact Integrable.integrableOn (Measure.integrable_toReal_rnDeriv.comp_measurable hg)
@@ -85,7 +83,7 @@ the trimmed measure `ν.trim hg.comap_le`.
 lemma rnDeriv_map [IsFiniteMeasure μ] (hμν : μ ≪ ν)
     {g : 𝓧 → 𝓨} (hg : Measurable g) [hσ : SigmaFinite (ν.map g)] :
     (fun a ↦ (μ.map g).rnDeriv (ν.map g) (g a)) =ᵐ[ν] ν⁻[μ.rnDeriv ν|m𝓨.comap g] := by
-  have : SigmaFinite ν := SigmaFinite.of_map _ hg.aemeasurable hσ
+  have : SigmaFinite ν := SigmaFinite.of_map _ hσ
   have h_ne_top1 : ∀ᵐ x ∂ν, (μ.map g).rnDeriv (ν.map g) (g x) ≠ ∞ :=
     ae_of_ae_map hg.aemeasurable (Measure.rnDeriv_ne_top (μ.map g) (ν.map g))
   have h_ne_top2 : ∀ᵐ x ∂ν, ν⁻[μ.rnDeriv ν|MeasurableSpace.comap g m𝓨] x ≠ ∞ := by

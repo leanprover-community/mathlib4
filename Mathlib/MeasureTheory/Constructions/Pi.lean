@@ -387,7 +387,7 @@ lemma pi_map_pi {X Y : ι → Type*} {mX : ∀ i, MeasurableSpace (X i)} {μ : (
     [∀ i, MeasurableSpace (Y i)] {f : (i : ι) → X i → Y i} [hμ : ∀ i, SigmaFinite ((μ i).map (f i))]
     (hf : ∀ i, AEMeasurable (f i) (μ i)) :
     (Measure.pi μ).map (fun x i ↦ (f i (x i))) = Measure.pi (fun i ↦ (μ i).map (f i)) := by
-  have (i : ι) := (hμ i).of_map _ (hf i)
+  have (i : ι) := (hμ i).of_map _
   refine (pi_eq fun s hs ↦ ?_).symm
   rw [map_apply_of_aemeasurable _ (.univ_pi hs)]
   swap

@@ -304,8 +304,8 @@ theorem bind_sum {ι : Type*} (m : ι → Measure α) (f : α → Measure β)
   simp_rw [bind, map_sum h, join_sum]
 
 lemma bind_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞] (c : R) (m : Measure α)
-    {f : α → Measure β} (hf : AEMeasurable f m) : (c • m).bind f = c • (m.bind f) := by
-  simp_rw [bind, Measure.map_smul _ hf, join_smul]
+    {f : α → Measure β} : (c • m).bind f = c • (m.bind f) := by
+  simp_rw [bind, Measure.map_smul, join_smul]
 
 theorem lintegral_bind {m : Measure α} {μ : α → Measure β} {f : β → ℝ≥0∞} (hμ : AEMeasurable μ m)
     (hf : AEMeasurable f (bind m μ)) : ∫⁻ x, f x ∂bind m μ = ∫⁻ a, ∫⁻ x, f x ∂μ a ∂m :=
