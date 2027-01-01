@@ -20,7 +20,7 @@ This file proves two foundational signature theorems:
    the hyperbolic form `QuadraticForm.dualProd 𝕜 M` has balanced signature
    `(Module.finrank 𝕜 M, Module.finrank 𝕜 M)`.
 2. **Haynsworth inertia additivity (1968)** via block-matrix Schur-complement congruence
-   (`Matrix.toQuadraticForm'_fromBlocks₁₁_isometryEquiv`,
+   (`Matrix.toQuadraticForm'FromBlocks₁₁IsometryEquiv`,
    `Matrix.sigPos_toQuadraticForm'_fromBlocks₁₁`, `Matrix.sigNeg_toQuadraticForm'_fromBlocks₁₁`,
    and the `22` block duals): for any symmetric block matrix `fromBlocks A B Bᵀ D` with symmetric
    invertible leading block `A`, its positive and negative signatures split additively as the
@@ -160,7 +160,7 @@ private lemma dotProduct_mulVec_fromBlocks₂₂ [DecidableEq n]
 /-- Block-matrix Schur-complement congruence over any commutative ring `R` as an explicit
 `QuadraticMap.IsometryEquiv` between `(fromBlocks A B Bᵀ D).toQuadraticForm'` and
 `A.toQuadraticForm'.prod (D - Bᵀ * A⁻¹ * B).toQuadraticForm'`. -/
-noncomputable def toQuadraticForm'_fromBlocks₁₁_isometryEquiv [DecidableEq m] [DecidableEq n]
+noncomputable def toQuadraticForm'FromBlocks₁₁IsometryEquiv [DecidableEq m] [DecidableEq n]
     {A : Matrix m m R} (B : Matrix m n R) (D : Matrix n n R)
     (hA : A.IsSymm) [Invertible A] :
     (fromBlocks A B Bᵀ D).toQuadraticForm'.IsometryEquiv
@@ -194,7 +194,7 @@ noncomputable def toQuadraticForm'_fromBlocks₁₁_isometryEquiv [DecidableEq m
 
 /-- Symmetric `22` block-matrix Schur-complement congruence over any commutative ring `R` as an
 explicit `QuadraticMap.IsometryEquiv`. -/
-noncomputable def toQuadraticForm'_fromBlocks₂₂_isometryEquiv [DecidableEq m] [DecidableEq n]
+noncomputable def toQuadraticForm'FromBlocks₂₂IsometryEquiv [DecidableEq m] [DecidableEq n]
     (A : Matrix m m R) (B : Matrix m n R) {D : Matrix n n R}
     (hD : D.IsSymm) [Invertible D] :
     (fromBlocks A B Bᵀ D).toQuadraticForm'.IsometryEquiv
@@ -276,7 +276,7 @@ theorem sigPos_toQuadraticForm'_fromBlocks₁₁ [DecidableEq m] [DecidableEq n]
     (hA : A.IsSymm) [Invertible A] :
     sigPos (fromBlocks A B Bᵀ D).toQuadraticForm' =
       sigPos A.toQuadraticForm' + sigPos (D - Bᵀ * A⁻¹ * B).toQuadraticForm' := by
-  rw [QuadraticMap.Equivalent.sigPos_eq ⟨toQuadraticForm'_fromBlocks₁₁_isometryEquiv B D hA⟩,
+  rw [QuadraticMap.Equivalent.sigPos_eq ⟨toQuadraticForm'FromBlocks₁₁IsometryEquiv B D hA⟩,
     sigPos_prod_aux]
 
 /-- **Haynsworth inertia additivity** (negative index, `11` Schur complement). -/
@@ -285,7 +285,7 @@ theorem sigNeg_toQuadraticForm'_fromBlocks₁₁ [DecidableEq m] [DecidableEq n]
     (hA : A.IsSymm) [Invertible A] :
     sigNeg (fromBlocks A B Bᵀ D).toQuadraticForm' =
       sigNeg A.toQuadraticForm' + sigNeg (D - Bᵀ * A⁻¹ * B).toQuadraticForm' := by
-  rw [QuadraticMap.Equivalent.sigNeg_eq ⟨toQuadraticForm'_fromBlocks₁₁_isometryEquiv B D hA⟩,
+  rw [QuadraticMap.Equivalent.sigNeg_eq ⟨toQuadraticForm'FromBlocks₁₁IsometryEquiv B D hA⟩,
     sigNeg_prod_aux]
 
 /-- **Haynsworth inertia additivity** (positive index, `22` Schur complement). -/
@@ -294,7 +294,7 @@ theorem sigPos_toQuadraticForm'_fromBlocks₂₂ [DecidableEq m] [DecidableEq n]
     (hD : D.IsSymm) [Invertible D] :
     sigPos (fromBlocks A B Bᵀ D).toQuadraticForm' =
       sigPos (A - B * D⁻¹ * Bᵀ).toQuadraticForm' + sigPos D.toQuadraticForm' := by
-  rw [QuadraticMap.Equivalent.sigPos_eq ⟨toQuadraticForm'_fromBlocks₂₂_isometryEquiv A B hD⟩,
+  rw [QuadraticMap.Equivalent.sigPos_eq ⟨toQuadraticForm'FromBlocks₂₂IsometryEquiv A B hD⟩,
     sigPos_prod_aux]
 
 /-- **Haynsworth inertia additivity** (negative index, `22` Schur complement). -/
@@ -303,7 +303,7 @@ theorem sigNeg_toQuadraticForm'_fromBlocks₂₂ [DecidableEq m] [DecidableEq n]
     (hD : D.IsSymm) [Invertible D] :
     sigNeg (fromBlocks A B Bᵀ D).toQuadraticForm' =
       sigNeg (A - B * D⁻¹ * Bᵀ).toQuadraticForm' + sigNeg D.toQuadraticForm' := by
-  rw [QuadraticMap.Equivalent.sigNeg_eq ⟨toQuadraticForm'_fromBlocks₂₂_isometryEquiv A B hD⟩,
+  rw [QuadraticMap.Equivalent.sigNeg_eq ⟨toQuadraticForm'FromBlocks₂₂IsometryEquiv A B hD⟩,
     sigNeg_prod_aux]
 
 end HaynsworthInertia
