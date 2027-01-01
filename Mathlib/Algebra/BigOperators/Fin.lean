@@ -498,6 +498,14 @@ theorem partialProd_succ' (f : Fin (n + 1) → M) (j : Fin (n + 1)) :
   simp [partialProd]
   rfl
 
+/-- The tail of the partial products of a tuple `g` is `g 0` times the partial products of the tail
+of `g`. -/
+@[to_additive /-- The tail of the partial sums of a tuple `g` is `g 0` plus the partial sums of the
+tail of `g`. -/]
+lemma tail_partialProd (g : Fin (n + 1) → M) :
+    tail (partialProd g) = g 0 • partialProd (tail g) := by
+  ext; simp [tail_def, partialProd_succ']
+
 @[to_additive]
 lemma partialProd_init {f : Fin (n + 1) → M} (i : Fin (n + 1)) :
     partialProd (init f) i = partialProd f i.castSucc :=
@@ -538,6 +546,14 @@ lemma partialProd_contractNth {G : Type*} [Monoid G] {n : ℕ}
         castSucc_succ] <;>
       simp only [le_def, val_succ, val_castSucc] <;>
       lia
+
+/-- Removing the `(j + 1)`-st partial product of a tuple `g` gives the partial products of the
+tuple obtained from `g` by multiplying its `j`-th and `(j + 1)`-st entries. -/
+@[to_additive /-- Removing the `(j + 1)`-st partial sum of a tuple `g` gives the partial sums of
+the tuple obtained from `g` by adding its `j`-th and `(j + 1)`-st entries. -/]
+lemma removeNth_succ_partialProd (g : Fin (n + 1) → M) (j : Fin (n + 1)) :
+    j.succ.removeNth (partialProd g) = partialProd (j.contractNth (· * ·) g) := by
+  ext; simp [partialProd_contractNth, removeNth_apply]
 
 /-- Let `(g₀, g₁, ..., gₙ)` be a tuple of elements in `Gⁿ⁺¹`.
 Then if `k < j`, this says `(g₀g₁...gₖ₋₁)⁻¹ * g₀g₁...gₖ = gₖ`.

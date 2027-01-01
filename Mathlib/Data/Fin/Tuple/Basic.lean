@@ -922,6 +922,13 @@ lemma removeNth_fun_const {α : Type*} {n : ℕ} (i : Fin (n + 1)) (a : α) :
 @[simp] lemma removeNth_last {α : Type*} (f : Fin (n + 1) → α) : removeNth (last n) f = init f := by
   ext; simp [init, removeNth]
 
+/-- Removing a nonzero entry of a tuple and taking its tail commute. We state this lemma in a
+non-dependent setting, as otherwise it would involve a cast. -/
+lemma tail_removeNth_succ (i : Fin (n + 1)) (f : Fin (n + 2) → β) :
+    tail (i.succ.removeNth f) = i.removeNth (tail f) := by
+  ext j
+  simp [removeNth, tail]
+
 @[simp]
 theorem insertNth_comp_succAbove (i : Fin (n + 1)) (x : β) (p : Fin n → β) :
     insertNth i x p ∘ i.succAbove = p :=
