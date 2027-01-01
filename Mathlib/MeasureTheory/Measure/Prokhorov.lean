@@ -206,8 +206,8 @@ lemma isCompact_setOfPred_finiteMeasure_le_of_isCompact
     · simp only [null_iff_toMeasure_null, image_subset_iff, preimage_ofPred_eq, toMeasure_map,
         ofPred_subset_ofPred, F, T]
       intro μ hμ
-      rw [Measure.map_apply hf.continuous.measurable hK.measurableSet.compl]
-      exact ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
+      rw [Measure.map_apply hf.continuous.measurable hK.measurableSet.compl, mass_map]
+      exact ⟨hμ, by simp [f]⟩
   rw [this]
   apply IsCompact.image _ (by fun_prop)
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK

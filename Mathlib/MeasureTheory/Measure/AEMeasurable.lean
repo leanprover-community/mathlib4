@@ -266,7 +266,7 @@ theorem MeasurableEmbedding.map_map (hf : MeasurableEmbedding f) {g : β → γ}
   by_cases hg : AEMeasurable g (μ.map f)
   · exact hg.map_map_of_aemeasurable hf.measurable.aemeasurable
   · have hg' : ¬AEMeasurable (g ∘ f) μ := by rwa [← hf.aemeasurable_map_iff]
-    rw [Measure.map_of_not_aemeasurable hg, Measure.map_of_not_aemeasurable hg', Measure.map_univ]
+    rw [map_of_not_aemeasurable hg, map_of_not_aemeasurable hg', map_univ]
 
 theorem aemeasurable_restrict_iff_comap_subtype {s : Set α} (hs : MeasurableSet s) {μ : Measure α}
     {f : α → β} : AEMeasurable f (μ.restrict s) ↔ AEMeasurable (f ∘ (↑) : s → β) (comap (↑) μ) := by
