@@ -600,9 +600,11 @@ abbrev Fintype.toLocallyFiniteOrder [Fintype α] [DecidableLT α] [DecidableLE �
   finset_mem_Ioc a b x := by simp only [Set.mem_toFinset, Set.mem_Ioc]
   finset_mem_Ioo a b x := by simp only [Set.mem_toFinset, Set.mem_Ioo]
 
-/-- A type with a unique term is locally finite.
+/--
+A type with a unique term is locally finite.
 
-This is not an instance as it would not be defeq to more specific instances. -/
+This is not an instance as it would not be defeq to more specific instances.
+-/
 abbrev LocallyFiniteOrder.ofUnique [Unique α] : LocallyFiniteOrder α where
   finsetIcc _ _ := {default}
   finsetIco _ _ := ∅
