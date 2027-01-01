@@ -105,12 +105,12 @@ protected theorem IsRecurrent.iUnion {ι : Sort*} [Countable ι] {s : ι → Set
 
 protected theorem IsRecurrent.biUnion {ι : Type*} {s : ι → Set α} {t : Set ι} (hS : t.Countable)
     (h : ∀ i ∈ t, (s i).IsRecurrent f μ) : (⋃ i ∈ t, s i).IsRecurrent f μ := by
-  simp only [← countable_coe_iff, biUnion_eq_iUnion] at *
+  simp only [← countable_coe_iff, biUnion_eq_iUnion] at hS ⊢
   exact IsRecurrent.iUnion fun i ↦ h i.val i.mem
 
 protected theorem IsRecurrent.sUnion {S : Set (Set α)} (hS : S.Countable)
     (h : ∀ s ∈ S, s.IsRecurrent f μ) : (⋃₀ S).IsRecurrent f μ := by
-  simp only [← countable_coe_iff, sUnion_eq_iUnion] at *
+  simp only [← countable_coe_iff, sUnion_eq_iUnion] at hS ⊢
   exact IsRecurrent.iUnion fun s ↦ h s.val s.mem
 
 theorem IsRecurrent.exists_mem_iterate_mem (hs : s.IsRecurrent f μ) (h : μ s ≠ 0) :
