@@ -190,9 +190,11 @@ theorem tsirelson_inequality [Ring R] [PartialOrder R] [Star R] [StarRing R] [St
     grind
   have pos : 0 ≤ (√2)⁻¹ • (P ^ 2 + Q ^ 2) := by
     have P_sa : star P = P := by
-      simp only [P, star_smul, star_add, star_sub, star_id_of_trivial, T.A₀_sa, T.A₁_sa, T.B₀_sa]
+      simp only [P, star_smul, star_add, star_sub, star_eq_self_of_trivial,
+        T.A₀_sa, T.A₁_sa, T.B₀_sa]
     have Q_sa : star Q = Q := by
-      simp only [Q, star_smul, star_add, star_sub, star_id_of_trivial, T.A₀_sa, T.A₁_sa, T.B₁_sa]
+      simp only [Q, star_smul, star_add, star_sub, star_eq_self_of_trivial,
+        T.A₀_sa, T.A₁_sa, T.B₁_sa]
     have P2_nonneg : 0 ≤ P ^ 2 := by simpa only [P_sa, sq] using star_mul_self_nonneg P
     have Q2_nonneg : 0 ≤ Q ^ 2 := by simpa only [Q_sa, sq] using star_mul_self_nonneg Q
     positivity

@@ -243,10 +243,10 @@ section
 attribute [local instance] trivialStar
 
 /-- Note that since `trivialStar` is reducible, `simp` can already prove this. -/
-theorem star_id_of_trivial {R : Type*} {x : R} : star x = x :=
+theorem star_eq_self_of_trivial {R : Type*} {x : R} : star x = x :=
   rfl
 
-@[deprecated (since := "2026-12-31")] alias star_id_of_comm := star_id_of_trivial
+@[deprecated (since := "2026-12-31")] alias star_id_of_comm := star_eq_self_of_trivial
 
 end
 
