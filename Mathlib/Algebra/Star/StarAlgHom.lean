@@ -230,8 +230,7 @@ instance : Zero (A →⋆ₙₐ[R] B) :=
 instance : Inhabited (A →⋆ₙₐ[R] B) :=
   ⟨0⟩
 
-variable [StarAddMonoid A] in
-instance : MonoidWithZero (A →⋆ₙₐ[R] A) :=
+instance [StarAddMonoid A] : MonoidWithZero (A →⋆ₙₐ[R] A) :=
   { (inferInstance : Monoid (A →⋆ₙₐ[R] A)),
     (inferInstance : Zero (A →⋆ₙₐ[R] A)) with
     zero_mul := fun _ => ext fun _ => rfl

@@ -217,8 +217,7 @@ instance : Zero (A →⋆ₙ+* B) :=
 instance : Inhabited (A →⋆ₙ+* B) :=
   ⟨0⟩
 
-variable [StarAddMonoid A] in
-instance : MonoidWithZero (A →⋆ₙ+* A) where
+instance [StarAddMonoid A] : MonoidWithZero (A →⋆ₙ+* A) where
   zero_mul := fun _ => ext fun _ => rfl
   mul_zero := fun f => ext fun _ => map_zero f
 
