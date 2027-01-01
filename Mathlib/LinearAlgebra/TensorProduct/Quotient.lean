@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 /-!
-
 # Interaction between Quotients and Tensor Products
 
 This file contains constructions that relate quotients and tensor products. This file is also a home
@@ -20,21 +19,21 @@ Let `M, N` be `R`-modules, `m ≤ M` and `n ≤ N` be an `R`-submodules and `I �
 the following isomorphisms:
 
 ## Main results
-- `TensorProduct.quotientTensorQuotientEquiv`:
+
+* `TensorProduct.quotientTensorQuotientEquiv`:
   `(M ⧸ m) ⊗[R] (N ⧸ n) ≃ₗ[R] (M ⊗[R] N) ⧸ (m ⊗ N ⊔ M ⊗ n)`
-- `TensorProduct.quotientTensorEquiv`:
+* `TensorProduct.quotientTensorEquiv`:
   `(M ⧸ m) ⊗[R] N ≃ₗ[R] (M ⊗[R] N) ⧸ (m ⊗ N)`
-- `TensorProduct.tensorQuotientEquiv`:
+* `TensorProduct.tensorQuotientEquiv`:
   `M ⊗[R] (N ⧸ n) ≃ₗ[R] (M ⊗[R] N) ⧸ (M ⊗ n)`
-- `TensorProduct.quotTensorEquivQuotSMul`:
+* `TensorProduct.quotTensorEquivQuotSMul`:
   `(R ⧸ I) ⊗[R] M ≃ₗ[R] M ⧸ (I • M)`
-- `TensorProduct.tensorQuotEquivQuotSMul`:
+* `TensorProduct.tensorQuotEquivQuotSMul`:
   `M ⊗[R] (R ⧸ I) ≃ₗ[R] M ⧸ (I • M)`
 
 ## Tags
 
 Quotient, Tensor Product
-
 -/
 
 @[expose] public section
@@ -63,12 +62,12 @@ noncomputable def quotientTensorQuotientEquiv (m : Submodule R M) (n : Submodule
       ((mk R (M := M) (N := N)).flip.compr₂ (Submodule.mkQ _)) fun x hx => by
       ext y
       simp only [LinearMap.compr₂_apply, LinearMap.flip_apply, mk_apply, Submodule.mkQ_apply,
-        LinearMap.zero_apply, Submodule.Quotient.mk_eq_zero]
+        zero_apply, Submodule.Quotient.mk_eq_zero]
       exact Submodule.mem_sup_right ⟨y ⊗ₜ ⟨x, hx⟩, rfl⟩) fun x hx => by
       ext y
       simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.mkQ_apply, LinearMap.flip_apply,
         Submodule.liftQ_apply, LinearMap.compr₂_apply, mk_apply, LinearMap.zero_comp,
-        LinearMap.zero_apply, Submodule.Quotient.mk_eq_zero]
+        zero_apply, Submodule.Quotient.mk_eq_zero]
       exact Submodule.mem_sup_left ⟨⟨x, hx⟩ ⊗ₜ y, rfl⟩)
     (Submodule.liftQ _ (map (Submodule.mkQ _) (Submodule.mkQ _)) fun x hx => by
       rw [Submodule.mem_sup] at hx
@@ -78,8 +77,8 @@ noncomputable def quotientTensorQuotientEquiv (m : Submodule R M) (n : Submodule
       set g := (map m.mkQ n.mkQ) ∘ₗ (map LinearMap.id n.subtype)
       have eq : LinearMap.coprod f g = 0 := by
         ext x y
-        · simp [f, Submodule.Quotient.mk_eq_zero _ |>.2 x.2]
-        · simp [g, Submodule.Quotient.mk_eq_zero _ |>.2 y.2]
+        · simp [f, Submodule.Quotient.mk_eq_zero _ |>.2 x.property]
+        · simp [g, Submodule.Quotient.mk_eq_zero _ |>.2 y.property]
       congrm $eq (a, b))
     (by ext; simp) (by ext; simp)
 
@@ -259,8 +258,6 @@ noncomputable def tensorQuotMapSMulEquivTensorQuot (I : Ideal R) :
 
 end TensorProduct
 
-open TensorProduct
-
 namespace TensorProduct.AlgebraTensorModule
 
 variable {R : Type*} (A B : Type*) [CommRing R] [CommRing A] [Algebra R A]
@@ -275,7 +272,7 @@ noncomputable def tensorQuotientEquiv (n : Submodule B N) :
       (M ⊗[R] N) ⧸ LinearMap.range (lTensor A M (n.subtype.restrictScalars R)) where
   __ := TensorProduct.tensorQuotientEquiv M (n.restrictScalars R)
   map_smul' m x := by
-    simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe]
+    simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap]
     induction x with
     | add x y hx hy => simp [hx, hy]
     | tmul x y =>
@@ -294,7 +291,6 @@ lemma tensorQuotientEquiv_symm_apply_mk_tmul (n : Submodule B N) (x : M) (y : N)
     (tensorQuotientEquiv A B M n).symm (Submodule.Quotient.mk (x ⊗ₜ[R] y)) =
       x ⊗ₜ[R] Submodule.Quotient.mk y :=
   rfl
-
 
 variable [Module A N] [IsScalarTower R A N]
 

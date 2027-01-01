@@ -13,7 +13,6 @@ import Mathlib.Geometry.Manifold.SmoothApprox
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
 /-!
-
 # Density of smooth compactly supported functions in `Lp`
 
 In this file, we prove that `Lp` functions can be approximated by smooth compactly supported
@@ -24,14 +23,14 @@ This result is recorded in `MeasureTheory.MemLp.exist_sub_eLpNorm_le`.
 
 public section
 
-variable {α β E F : Type*} [MeasurableSpace E] [NormedAddCommGroup F]
+variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup F]
 
-open scoped Nat NNReal ContDiff
+open scoped ContDiff
 open MeasureTheory ENNReal
 
 namespace HasCompactSupport
 
-variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E]
+variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [OpensMeasurableSpace E]
   [NormedSpace ℝ F]
 
 /-- For every continuous compactly supported function `f` there exists a smooth compactly supported

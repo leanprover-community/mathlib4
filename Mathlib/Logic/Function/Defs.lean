@@ -61,8 +61,6 @@ theorem Bijective.comp {g : β → φ} {f : α → β} : Bijective g → Bijecti
 theorem bijective_id : Bijective (@id α) :=
   ⟨injective_id, surjective_id⟩
 
-variable {f : α → β}
-
 theorem Injective.beq_eq {α β : Type*} [BEq α] [LawfulBEq α] [BEq β] [LawfulBEq β] {f : α → β}
     (I : Injective f) {a b : α} : (f a == f b) = (a == b) := by
   by_cases h : a == b <;> simp [h] <;> simpa [I.eq_iff] using h

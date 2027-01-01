@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
 /-!
 # Partial homeomorphisms and continuity
 
@@ -21,7 +22,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
 public section
 
-open Function Set Filter
+open Set Filter
 
 open scoped Topology
 

@@ -15,7 +15,6 @@ Given a category `C` and `P : ObjectProperty C`, we define a type class `P.Conta
 expressing that there exists a zero object for which `P` holds. (We do not require
 that `P` holds for all zero objects, as in some applications (e.g. triangulated categories),
 `P` may not necessarily be closed under isomorphisms.)
-
 -/
 
 public section
@@ -24,7 +23,8 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Limits ZeroObject Opposite
+open Limits Opposite
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 

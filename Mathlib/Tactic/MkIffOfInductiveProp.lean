@@ -12,13 +12,13 @@ public meta import Mathlib.Lean.Name
 public import Mathlib.Init
 
 /-!
-# mk_iff_of_inductive_prop
+# `mk_iff_of_inductive_prop`
 
 This file defines a command `mk_iff_of_inductive_prop` that generates `iff` rules for
 inductive `Prop`s. For example, when applied to `List.Chain`, it creates a declaration with
 the following type:
 
-```lean
+```code lean
 ∀ {α : Type*} (R : α → α → Prop) (a : α) (l : List α),
   Chain R a l ↔ l = [] ∨ ∃ (b : α) (l' : List α), R a b ∧ Chain R b l ∧ l = b :: l'
 ```
@@ -49,7 +49,7 @@ private def select (m n : Nat) (goal : MVarId) : MetaM MVarId :=
   | _, _             => failure
 
 /-- `compactRelation bs as_ps`: Produce a relation of the form:
-```lean
+```code lean
 R := fun as ↦ ∃ bs, ⋀_i a_i = p_i[bs]
 ```
 This relation is user-visible, so we compact it by removing each `b_j` where a `p_i = b_j`, and
@@ -114,14 +114,14 @@ structure Shape : Type where
   if that variable has been kept after `compactRelation`.
 
   For example, `List.Chain.nil` has type
-  ```lean
-    ∀ {α : Type u_1} {R : α → α → Prop} {a : α}, List.Chain R a []`
+  ```code lean
+    ∀ {α : Type u_1} {R : α → α → Prop} {a : α}, List.Chain R a []
   ```
   and the first two variables `α` and `R` are "params", while the `a : α` gets
   eliminated in a `compactRelation`, so `variablesKept = [false]`.
 
   `List.Chain.cons` has type
-  ```lean
+  ```code lean
     ∀ {α : Type u_1} {R : α → α → Prop} {a b : α} {l : List α},
        R a b → List.Chain R b l → List.Chain R a (b :: l)
   ```
@@ -240,6 +240,7 @@ result and continue with the tail of first list. Otherwise, wrap the first eleme
 list with `some` and continue with the tails of both lists. Return when either list is empty.
 
 Example:
+
 ```
 listBoolMerge [false, true, false, true] [0, 1, 2, 3, 4] = [none, (some 0), none, (some 1)]
 ```
@@ -349,7 +350,7 @@ In each case, we remove constructor parameters (i.e. `cs`) when the correspondin
 be just `c = i` for some index `i`.
 
 For example, if we try the following:
-```lean
+```code lean
 @[mk_iff]
 structure Foo (m n : Nat) : Prop where
   equal : m = n
@@ -357,13 +358,13 @@ structure Foo (m n : Nat) : Prop where
 ```
 
 Then `#check foo_iff` returns:
-```lean
+```code lean
 foo_iff : ∀ (m n : Nat), Foo m n ↔ m = n ∧ m + n = 2
 ```
 
 You can add an optional string after `mk_iff` to change the name of the generated lemma.
 For example, if we try the following:
-```lean
+```code lean
 @[mk_iff bar]
 structure Foo (m n : Nat) : Prop where
   equal : m = n
@@ -371,7 +372,7 @@ structure Foo (m n : Nat) : Prop where
 ```
 
 Then `#check bar` returns:
-```lean
+```code lean
 bar : ∀ (m n : ℕ), Foo m n ↔ m = n ∧ m + n = 2
 ```
 
@@ -382,6 +383,7 @@ syntax (name := mkIff) "mk_iff" (ppSpace ident)? : attr
 /--
 `mk_iff_of_inductive_prop i r` makes an `iff` rule for the inductively-defined proposition `i`.
 The new rule `r` has the shape `∀ ps is, i as ↔ ⋁_j, ∃ cs, is = cs`, where
+
 * `ps` are the type parameters,
 * `is` are the indices,
 * `j` ranges over all possible constructors,
@@ -394,7 +396,7 @@ be just `c = i` for some index `i`.
 
 For example, `mk_iff_of_inductive_prop` on `List.Chain` produces:
 
-```lean
+```code lean
 ∀ { α : Type*} (R : α → α → Prop) (a : α) (l : List α),
   Chain R a l ↔ l = [] ∨ ∃ (b : α) (l' : List α), R a b ∧ Chain R b l ∧ l = b :: l'
 ```

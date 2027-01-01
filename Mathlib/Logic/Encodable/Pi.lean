@@ -21,9 +21,6 @@ This file provides instances of `Encodable` for types of vectors and (dependent)
 
 @[expose] public section
 
-open List (Vector)
-open Nat List
-
 namespace Encodable
 
 variable {α : Type*}

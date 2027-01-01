@@ -8,6 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Simplicial complexes
@@ -43,7 +44,6 @@ Simplicial complexes can be generalized to affine spaces once `ConvexHull` has b
 
 @[expose] public section
 
-
 open Finset Set
 
 variable (𝕜 E : Type*) [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
@@ -55,7 +55,7 @@ namespace Geometry
 Note that the textbook meaning of "glue nicely" is given in
 `Geometry.SimplicialComplex.disjoint_or_exists_inter_eq_convexHull`. It is mostly useless, as
 `Geometry.SimplicialComplex.convexHull_inter_convexHull` is enough for all purposes. -/
-@[ext]
+@[ext, wikidata Q994399]
 structure SimplicialComplex extends PreAbstractSimplicialComplex E where
   /-- the vertices in each face are affine independent: this is an implementation detail -/
   indep : ∀ {s}, s ∈ faces → AffineIndependent 𝕜 ((↑) : s → E)
@@ -113,7 +113,7 @@ theorem disjoint_or_exists_inter_eq_convexHull (hs : s ∈ K.faces) (ht : t ∈ 
 @[simps]
 def ofErase (faces : Set (Finset E)) (indep : ∀ s ∈ faces, AffineIndependent 𝕜 ((↑) : s → E))
     (down_closed : IsLowerSet faces)
-    (inter_subset_convexHull : ∀ᵉ (s ∈ faces) (t ∈ faces),
+    (inter_subset_convexHull : ∀ s ∈ faces, ∀ t ∈ faces,
       convexHull 𝕜 ↑s ∩ convexHull 𝕜 ↑t ⊆ convexHull 𝕜 (s ∩ t : Set E)) :
     SimplicialComplex 𝕜 E where
   faces := faces \ {∅}
@@ -133,7 +133,6 @@ def ofSubcomplex (K : SimplicialComplex 𝕜 E) (faces : Set (Finset E)) (subset
     inter_subset_convexHull := fun hs ht => K.inter_subset_convexHull (subset hs) (subset ht) }
 
 /-! ### Vertices -/
-
 
 /-- The vertices of a simplicial complex are its zero-dimensional faces. -/
 def vertices (K : SimplicialComplex 𝕜 E) : Set E :=
@@ -170,7 +169,6 @@ theorem face_subset_face_iff (hs : s ∈ K.faces) (ht : t ∈ K.faces) :
 
 /-! ### Facets -/
 
-
 /-- A facet of a simplicial complex is a maximal face. -/
 def facets (K : SimplicialComplex 𝕜 E) : Set (Finset E) :=
   { s ∈ K.faces | ∀ ⦃t⦄, t ∈ K.faces → s ⊆ t → s = t }
@@ -195,7 +193,6 @@ theorem not_facet_iff_subface (hs : s ∈ K.faces) : s ∉ K.facets ↔ ∃ t, t
 
 `K ≤ L` means that `K.faces ⊆ L.faces`.
 -/
-
 
 -- `HasSSubset.SSubset.ne` would be handy here
 variable (𝕜 E)

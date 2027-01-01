@@ -21,11 +21,9 @@ Most results about `star` can be obtained by unfolding it via `CliffordAlgebra.s
 ## Main definitions
 
 * `CliffordAlgebra.instStarRing`
-
 -/
 
 public section
-
 
 variable {R : Type*} [CommRing R]
 variable {M : Type*} [AddCommGroup M] [Module R M]
@@ -36,9 +34,9 @@ namespace CliffordAlgebra
 instance instStarRing : StarRing (CliffordAlgebra Q) where
   star x := reverse (involute x)
   star_involutive x := by
-    simp only [reverse_involute_commute.eq, reverse_reverse, involute_involute]
-  star_mul x y := by simp only [map_mul, reverse.map_mul]
-  star_add x y := by simp only [map_add]
+    simp [reverse_involute_commute.eq]
+  star_mul x y := by simp
+  star_add x y := by simp
 
 theorem star_def (x : CliffordAlgebra Q) : star x = reverse (involute x) :=
   rfl
@@ -59,6 +57,6 @@ theorem star_smul (r : R) (x : CliffordAlgebra Q) : star (r • x) = r • star 
 @[simp]
 theorem star_algebraMap (r : R) :
     star (algebraMap R (CliffordAlgebra Q) r) = algebraMap R (CliffordAlgebra Q) r := by
-  rw [star_def, involute.commutes, reverse.commutes]
+  rw [star_def, involute.commutes, CliffordAlgebra.reverse_algebraMap]
 
 end CliffordAlgebra

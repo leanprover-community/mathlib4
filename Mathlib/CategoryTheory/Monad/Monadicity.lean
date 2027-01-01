@@ -34,7 +34,6 @@ Please try to keep them in sync.
 ## Tags
 
 Beck, monadicity, descent
-
 -/
 
 @[expose] public section
@@ -229,7 +228,6 @@ variable {C : Type u₁} {D : Type u₂}
 variable [Category.{v₁} C] [Category.{v₁} D]
 variable {G : D ⥤ C} {F : C ⥤ D} (adj : F ⊣ G)
 
-set_option backward.defeqAttrib.useBackward true in
 variable (G) in
 /--
 If `G` is monadic, it creates colimits of `G`-split pairs. This is the "boring" direction of Beck's
@@ -344,7 +342,7 @@ instance [CreatesColimitOfIsSplitPair G] : ∀ (A : Algebra adj.toMonad),
   fun _ => CreatesColimitOfIsSplitPair.out _ _
 
 /--
-**Beck's monadicity theorem**: if `G` has a left adjoint and creates coequalizers of `G`-split
+*Beck's monadicity theorem*: if `G` has a left adjoint and creates coequalizers of `G`-split
 pairs, then it is monadic.
 This is the converse of `createsGSplitCoequalizersOfMonadic`.
 -/
@@ -359,7 +357,7 @@ def monadicOfCreatesGSplitCoequalizers [CreatesColimitOfIsSplitPair G] :
   have : ReflectsColimitOfIsSplitPair G := ⟨by intros; infer_instance⟩
   exact monadicOfHasPreservesReflectsGSplitCoequalizers adj
 
-/-- An alternate version of **Beck's monadicity theorem**: if `G` reflects isomorphisms, preserves
+/-- An alternate version of *Beck's monadicity theorem*: if `G` reflects isomorphisms, preserves
 coequalizers of `G`-split pairs and `C` has coequalizers of `G`-split pairs, then it is monadic.
 -/
 @[instance_reducible]

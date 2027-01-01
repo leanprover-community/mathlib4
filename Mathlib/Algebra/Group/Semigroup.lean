@@ -19,6 +19,8 @@ supporting lemmas and instances.
 
 public section
 
+universe u
+
 open Function
 
 variable {G : Type*}
@@ -160,6 +162,11 @@ variable [Semigroup G]
 @[to_additive]
 theorem mul_assoc : ∀ a b c : G, a * b * c = a * (b * c) :=
   Semigroup.mul_assoc
+
+@[to_additive]
+instance : Semigroup PEmpty.{u + 1} where
+  mul x _ := by cases x
+  mul_assoc x y z := by cases x
 
 end Semigroup
 
@@ -304,7 +311,7 @@ library_note «lower cancel priority» /--
 We lower the priority of inheriting from cancellative structures.
 This attempts to avoid expensive checks involving bundling and unbundling with the `IsDomain` class.
 since `IsDomain` already depends on `Semiring`, we can synthesize that one first.
-Zulip discussion: https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Why.20is.20.60simpNF.60.20complaining.20here.3F
+Zulip discussion: {url}`https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Why.20is.20.60simpNF.60.20complaining.20here.3F`
 -/
 attribute [instance 75] LeftCancelSemigroup.toSemigroup -- See note [lower cancel priority]
 
@@ -343,7 +350,6 @@ add_decl_doc RightCancelSemigroup.toIsRightCancelMul
 
 /-- Any `AddRightCancelSemigroup` satisfies `IsRightCancelAdd`. -/
 add_decl_doc AddRightCancelSemigroup.toIsRightCancelAdd
-
 
 /-! We initialize the projections for the semigroup structures for `@[simps]` here. -/
 initialize_simps_projections Semigroup

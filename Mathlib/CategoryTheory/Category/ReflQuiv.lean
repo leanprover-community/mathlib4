@@ -237,7 +237,7 @@ lemma morphismProperty_eq_top {W : MorphismProperty (FreeRefl V)}
   le_antisymm (by simp) (by
     rw [← multiplicativeClosure_morphismPropertyHomMk,
       MorphismProperty.multiplicativeClosure_le_iff]
-    rintro _ _ _ ⟨h⟩
+    rintro - - - ⟨h⟩
     apply hW)
 
 section
@@ -363,7 +363,6 @@ theorem freeReflMap_naturality
     freeMap F.toPrefunctor ⋙ FreeRefl.quotientFunctor W :=
   Paths.ext_functor rfl (by cat_disch)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The functor sending a reflexive quiver to the free category it generates, a quotient of
 its path category -/
 @[simps]
@@ -426,9 +425,6 @@ lemma adj_unit_app (V) [ReflQuiver V] :
 
 lemma adj_counit_app (D : Type u) [Category.{max u v} D] :
     adj.counit.app ↧D = (Cat.FreeRefl.lift (𝟭rq D)).toCatHom := rfl
-
-variable {V : Type*} [ReflQuiver V]
-  {C : Type*} [Category* C]
 
 lemma adj_homEquiv (V : Type u) [ReflQuiver.{max u v} V] (C : Type u) [Category.{max u v} C] :
     (adj).homEquiv ↧V ↧C = (Cat.Hom.equivFunctor _ _).trans adj.homEquiv := by

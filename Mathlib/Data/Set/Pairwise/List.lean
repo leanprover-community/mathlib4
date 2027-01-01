@@ -17,7 +17,6 @@ On a list with no duplicates, the condition of `Set.Pairwise` and `List.Pairwise
 
 public section
 
-
 variable {α : Type*} {r : α → α → Prop}
 
 namespace List

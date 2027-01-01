@@ -15,12 +15,11 @@ public import Mathlib.Tactic.CategoryTheory.MonoidalComp
 This file converts lean expressions representing morphisms in monoidal categories into `Mor₂Iso`
 or `Mor` terms. The converted expressions are used in the coherence tactics and the string diagram
 widgets.
-
 -/
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean Meta Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike MonoidalCategory
 
 namespace Mathlib.Tactic.Monoidal
@@ -137,8 +136,6 @@ theorem structuralIsoOfExpr_horizontalComp {f₁ g₁ f₂ g₂ : C}
   simp [ih_η, ih_θ]
 
 end
-
-open MonadMor₁
 
 instance : MonadMor₂Iso MonoidalM where
   associatorM f g h := do

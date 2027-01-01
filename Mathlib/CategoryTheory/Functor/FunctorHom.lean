@@ -16,16 +16,15 @@ which is a proxy for the "internal hom" functor Hom(F ⊗ coyoneda(-), G). This 
 that the functor category `C ⥤ D` is enriched over `C ⥤ Type max v' v u`. This is also useful
 for showing that `C ⥤ Type max w v u` is monoidal closed.
 
-See `Mathlib/CategoryTheory/Closed/FunctorToTypes.lean`.
-
+See `Mathlib/CategoryTheory/Monoidal/Closed/FunctorToTypes.lean`.
 -/
 
 @[expose] public section
 
-
 universe w v' v u u'
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
@@ -100,7 +99,7 @@ def homObjFunctor : (C ⥤ Type w)ᵒᵖ ⥤ Type (max w v' u) where
 
 /-- Composition of `homObjFunctor` with the co-Yoneda embedding, i.e. Hom(F ⊗ coyoneda(-), G).
 When `F G : C ⥤ Type max v' v u`, this is the internal hom of `F` and `G`: see
-`Mathlib/CategoryTheory/Closed/FunctorToTypes.lean`. -/
+`Mathlib/CategoryTheory/Monoidal/Closed/FunctorToTypes.lean`. -/
 abbrev functorHom (F G : C ⥤ D) : C ⥤ Type (max v' v u) :=
   coyoneda.rightOp ⋙ homObjFunctor.{v} F G
 
@@ -110,7 +109,6 @@ lemma functorHom_ext {X : C} {x y : (F.functorHom G).obj X}
     (h : ∀ (Y : C) (f : X ⟶ Y), x.app Y f = y.app Y f) : x = y :=
   HomObj.ext (by ext; apply h)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The equivalence `(A ⟶ F.functorHom G) ≃ HomObj F G A`. -/
 @[simps]
@@ -132,7 +130,6 @@ def functorHomEquiv (A : C ⥤ Type (max u v v')) : (A ⟶ F.functorHom G) ≃ H
       congr((φ.app X a).app Y $(by simp))
   right_inv x := by simp [functorHom, homObjFunctor]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 variable {F G} in
 /-- Morphisms `(𝟙_ (C ⥤ Type max v' v u) ⟶ F.functorHom G)` are in bijection with

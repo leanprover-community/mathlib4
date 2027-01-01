@@ -46,10 +46,8 @@ theorem gal_mul_isSolvable {p q : F[X]} (_ : Group.IsSolvable p.Gal) (_ : Group.
   Group.isSolvable_of_isSolvable_injective (Gal.restrictProd_injective p q)
 
 theorem gal_prod_isSolvable {s : Multiset F[X]} (hs : ∀ p ∈ s, Group.IsSolvable (Gal p)) :
-    Group.IsSolvable s.prod.Gal := by
-  apply Multiset.induction_on' s
-  · exact gal_one_isSolvable
-  · intro p t hps _ ht
+    Group.IsSolvable s.prod.Gal :=
+  Multiset.induction_on' s gal_one_isSolvable fun {p} {t} hps _ ht => by
     rw [Multiset.insert_eq_cons, Multiset.prod_cons]
     exact gal_mul_isSolvable (hs p hps) ht
 
@@ -266,7 +264,7 @@ private theorem induction_rad {x : E} (hx : x ∈ solvableByRad F E) {n : ℕ} (
       rw [Multiset.mem_map] at hq
       obtain ⟨q, hq, rfl⟩ := hq
       rw [Multiset.mem_map] at hq
-      obtain ⟨q, _, rfl⟩ := hq
+      obtain ⟨q, -, rfl⟩ := hq
       rw [sub_comp, X_comp, C_comp]
       exact gal_X_pow_sub_C_isSolvable n q
 
@@ -308,7 +306,7 @@ theorem isSolvable_gal_minpoly {x : E} (hx : x ∈ solvableByRad F E) :
     apply induction_step hy hz (mul_mem hy hz) hy' hz' (mul_mem ..) <;> apply subset_adjoin <;> simp
   | rad n y hn hy hy' => exact induction_rad (solvableByRad.rad_mem hn hy) hn hy'
 
-/-- **Abel-Ruffini Theorem** (one direction): An irreducible polynomial with a `solvableByRad` root
+/-- *Abel-Ruffini Theorem* (one direction): An irreducible polynomial with a `solvableByRad` root
 has a solvable Galois group. -/
 theorem isSolvable_gal_of_irreducible {x : E} (hx : x ∈ solvableByRad F E) {q : F[X]}
     (q_irred : Irreducible q) (q_aeval : aeval x q = 0) : Group.IsSolvable q.Gal := by

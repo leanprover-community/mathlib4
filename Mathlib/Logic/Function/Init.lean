@@ -79,7 +79,7 @@ section
 variable {ι κ} {α β : ι → Type*} (f f' : ∀ i, α i) (g g' : ∀ i, β i) (h : ∀ i, α i × β i)
   (i : ι)
 
-@[simp, grind =] theorem prod_apply : (f ×ᶠ g) i = (f i, g i) := rfl
+@[simp, grind =] protected theorem prod_apply : (f ×ᶠ g) i = (f i, g i) := rfl
 @[simp, grind =] theorem fstComp_apply : h₍₁₎ i = (h i).1 := rfl
 @[simp, grind =] theorem sndComp_apply : h₍₂₎ i = (h i).2 := rfl
 
@@ -198,7 +198,7 @@ end
 
 section
 
-variable {α β γ} (f : α → β) (g : α → γ) (a b : α)
+variable {α β γ} (f : α → β) (g : α → γ) (a : α)
 
 theorem diag_def : Function.diag = fun a : α ↦ (a, a) := rfl
 

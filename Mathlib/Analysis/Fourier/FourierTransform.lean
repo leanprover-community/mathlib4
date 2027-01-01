@@ -21,6 +21,7 @@ We set up the Fourier transform for complex-valued functions on finite-dimension
 ## Design choices
 
 In namespace `VectorFourier`, we define the Fourier integral in the following context:
+
 * `𝕜` is a commutative ring.
 * `V` and `W` are `𝕜`-modules.
 * `e` is a unitary additive character of `𝕜`, i.e. an `AddChar 𝕜 Circle`.
@@ -56,14 +57,11 @@ Fourier transform of an integrable function is continuous (under mild assumption
 
 @[expose] public section
 
-
 noncomputable section
 
 local notation "𝕊" => Circle
 
-open MeasureTheory Filter
-
-open scoped Topology
+open MeasureTheory
 
 /-! ## Fourier theory for functions on general vector spaces -/
 
@@ -112,8 +110,8 @@ theorem fourierIntegral_comp_add_right [MeasurableAdd V] (e : AddChar 𝕜 𝕊)
   conv in L _ => rw [← add_sub_cancel_right v v₀]
   rw [integral_add_right_eq_self fun v : V ↦ (e (-L (v - v₀) w) : ℂ) • f v, ← integral_smul]
   congr 1 with v
-  rw [← smul_assoc, smul_eq_mul, ← Circle.coe_mul, ← e.map_add_eq_mul, ← LinearMap.neg_apply,
-    ← sub_eq_add_neg, ← LinearMap.sub_apply, map_sub, neg_sub]
+  rw [← smul_assoc, smul_eq_mul, ← Circle.coe_mul, ← e.map_add_eq_mul, ← neg_apply,
+    ← sub_eq_add_neg, ← sub_apply, map_sub, neg_sub]
 
 end Defs
 
@@ -180,10 +178,12 @@ variable [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜] [TopologicalSpace V] [
 
 variable {σ : ℂ →+* ℂ} [RingHomIsometric σ]
 
-/-- Fubini's theorem for the Fourier integral.
+/--
+Fubini's theorem for the Fourier integral.
 
 This is the main technical step in proving both Parseval's identity and self-adjointness of the
-Fourier transform. -/
+Fourier transform.
+-/
 theorem integral_fourierIntegral_swap
     {f : V → E} {g : W → F} (M : F →L[ℂ] E →SL[σ] G) (he : Continuous e)
     (hL : Continuous fun p : V × W ↦ L p.1 p.2) (hf : Integrable f μ) (hg : Integrable g ν) :
@@ -211,15 +211,17 @@ theorem integral_fourierIntegral_swap
 variable [CompleteSpace E] [CompleteSpace F]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Fourier transform satisfies `∫ 𝓕 f * g = ∫ f * 𝓕 g`, i.e., it is self-adjoint.
+/--
+The Fourier transform satisfies `∫ 𝓕 f * g = ∫ f * 𝓕 g`, i.e., it is self-adjoint.
 
-Version where the multiplication is replaced by a general bilinear form `M`. -/
+Version where the multiplication is replaced by a general bilinear form `M`.
+-/
 theorem integral_bilin_fourierIntegral_eq_flip
     {f : V → E} {g : W → F} (M : E →L[ℂ] F →L[ℂ] G) (he : Continuous e)
     (hL : Continuous fun p : V × W ↦ L p.1 p.2) (hf : Integrable f μ) (hg : Integrable g ν) :
     ∫ ξ, M (fourierIntegral e μ L f ξ) (g ξ) ∂ν =
       ∫ x, M (f x) (fourierIntegral e ν L.flip g x) ∂μ := by
-  by_cases hG : CompleteSpace G; swap; · simp [integral, hG]
+  by_cases hG : CompleteSpace G; swap; · simp [integral_of_not_completeSpace hG]
   calc
   ∫ ξ, M.flip (g ξ) (∫ x, e (-L x ξ) • f x ∂μ) ∂ν
     = ∫ ξ, (∫ x, M.flip (g ξ) (e (-L x ξ) • f x) ∂μ) ∂ν := by
@@ -245,17 +247,19 @@ theorem integral_fourierIntegral_smul_eq_flip
       ∫ x, (f x) • (fourierIntegral e ν L.flip g x) ∂μ :=
   integral_bilin_fourierIntegral_eq_flip (ContinuousLinearMap.lsmul ℂ ℂ) he hL hf hg
 
-/-- The Fourier transform satisfies `∫ 𝓕 f * conj g = ∫ f * conj (𝓕⁻¹ g)`, which together
+/--
+The Fourier transform satisfies `∫ 𝓕 f * conj g = ∫ f * conj (𝓕⁻¹ g)`, which together
 with the Fourier inversion theorem yields Plancherel's theorem. The stated version is more
 convenient since it does only require integrability of `f` and `g`.
 
-Version where the multiplication is replaced by a general bilinear form `M`. -/
+Version where the multiplication is replaced by a general bilinear form `M`.
+-/
 theorem integral_sesq_fourierIntegral_eq_neg_flip
     {f : V → E} {g : W → F} (M : E →L⋆[ℂ] F →L[ℂ] G) (he : Continuous e)
     (hL : Continuous fun p : V × W ↦ L p.1 p.2) (hf : Integrable f μ) (hg : Integrable g ν) :
     ∫ ξ, M (fourierIntegral e μ L f ξ) (g ξ) ∂ν =
       ∫ x, M (f x) (fourierIntegral e ν (-L.flip) g x) ∂μ := by
-  by_cases hG : CompleteSpace G; swap; · simp [integral, hG]
+  by_cases hG : CompleteSpace G; swap; · simp [integral_of_not_completeSpace hG]
   calc
   ∫ ξ, M.flip (g ξ) (∫ x, e (-L x ξ) • f x ∂μ) ∂ν
     = ∫ ξ, (∫ x, M.flip (g ξ) (e (-L x ξ) • f x) ∂μ) ∂ν := by
@@ -271,9 +275,7 @@ theorem integral_sesq_fourierIntegral_eq_neg_flip
     simp only [map_smulₛₗ, ContinuousLinearMap.flip_apply, LinearMap.flip_apply, RingHom.id_apply,
       Circle.smul_def, smul_eq_mul, mul_one, ← Circle.coe_inv_eq_conj, AddChar.map_neg_eq_inv,
       inv_inv]
-  _ = ∫ x, (∫ ξ, M (f x) (e (-(-L.flip ξ) x) • g ξ) ∂ν) ∂μ := by
-    simp only [LinearMap.flip_apply, ContinuousLinearMap.map_smul_of_tower, LinearMap.neg_apply,
-      neg_neg]
+  _ = ∫ x, (∫ ξ, M (f x) (e (-(-L.flip ξ) x) • g ξ) ∂ν) ∂μ := by simp
   _ = ∫ x, M (f x) (∫ ξ, e (-(-L.flip ξ) x) • g ξ ∂ν) ∂μ := by
     congr with x
     apply ContinuousLinearMap.integral_comp_comm
@@ -323,9 +325,7 @@ theorem fourierIntegral_continuousMultilinearMap_apply
 
 end VectorFourier
 
-
 /-! ## Fourier theory for functions on `𝕜` -/
-
 
 namespace Fourier
 
@@ -345,29 +345,27 @@ theorem fourierIntegral_def (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : �
 
 theorem fourierIntegral_const_smul (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : 𝕜 → E) (r : ℂ) :
     fourierIntegral e μ (r • f) = r • fourierIntegral e μ f :=
-  VectorFourier.fourierIntegral_const_smul _ _ _ _ _
+  VectorFourier.fourierIntegral_const_smul ..
 
 /-- The uniform norm of the Fourier transform of `f` is bounded by the `L¹` norm of `f`. -/
 theorem norm_fourierIntegral_le_integral_norm (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     (f : 𝕜 → E) (w : 𝕜) : ‖fourierIntegral e μ f w‖ ≤ ∫ x : 𝕜, ‖f x‖ ∂μ :=
-  VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _
+  VectorFourier.norm_fourierIntegral_le_integral_norm ..
 
 /-- The Fourier transform converts right-translation into scalar multiplication by a phase
 factor. -/
 theorem fourierIntegral_comp_add_right [MeasurableAdd 𝕜] (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     [μ.IsAddRightInvariant] (f : 𝕜 → E) (v₀ : 𝕜) :
     fourierIntegral e μ (f ∘ fun v ↦ v + v₀) = fun w ↦ e (v₀ * w) • fourierIntegral e μ f w :=
-  VectorFourier.fourierIntegral_comp_add_right _ _ _ _ _
+  VectorFourier.fourierIntegral_comp_add_right ..
 
 end Defs
 
 end Fourier
 
-open scoped Real
-
 namespace Real
 
-open FourierTransform
+open scoped FourierTransform
 
 variable {V W E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
@@ -538,7 +536,7 @@ def Lp.fourierTransformCLM : Lp (α := V) E 1 →L[ℂ] V →ᵇ E :=
     { toFun := Lp.fourierTransform
       map_add' f g := by
         ext x
-        simp only [Lp.fourierTransform_apply, BoundedContinuousFunction.coe_add, Pi.add_apply,
+        simp only [Lp.fourierTransform_apply, FunLike.coe_add, Pi.add_apply,
           Real.fourier_eq]
         rw [← integral_add]
         · apply integral_congr_ae
@@ -551,7 +549,7 @@ def Lp.fourierTransformCLM : Lp (α := V) E 1 →L[ℂ] V →ᵇ E :=
           exact L1.integrable_coeFn g
       map_smul' c f := by
         ext x
-        simp only [Lp.fourierTransform_apply, BoundedContinuousFunction.coe_smul, Real.fourier_eq]
+        simp only [fourierTransform_apply, fourier_eq, RingHom.id_apply, smul_apply]
         rw [← integral_smul]
         apply integral_congr_ae
         filter_upwards [Lp.coeFn_smul c f] with x h

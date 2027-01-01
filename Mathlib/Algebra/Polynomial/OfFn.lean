@@ -7,9 +7,10 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Data.List.ToFinsupp
-public import Mathlib.LinearAlgebra.Pi
 
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.LinearAlgebra.Pi
+
 /-!
 # `Polynomial.ofFn` and `Polynomial.toFn`
 
@@ -18,8 +19,8 @@ of its coefficients and vice versa. We prove some basic APIs for these functions
 
 ## Main definitions
 
-- `Polynomial.toFn n` associates to a polynomial the vector of its first `n` coefficients.
-- `Polynomial.ofFn n` associates to a vector of length `n` the polynomial that has the entries of
+* `Polynomial.toFn n` associates to a polynomial the vector of its first `n` coefficients.
+* `Polynomial.ofFn n` associates to a vector of length `n` the polynomial that has the entries of
   the vector as coefficients.
 -/
 
@@ -43,17 +44,9 @@ variable {R : Type*} [Semiring R] [DecidableEq R]
 
 /-- `ofFn n v` is the polynomial whose coefficients are the entries of the vector `v`. -/
 def ofFn (n : ℕ) : (Fin n → R) →ₗ[R] R[X] where
-  toFun v := ⟨.ofCoeff (List.ofFn v).toFinsupp⟩
-  map_add' x y := by
-    ext i
-    by_cases h : i < n
-    · simp [h]
-    · simp [h]
-  map_smul' x p := by
-    ext i
-    by_cases h : i < n
-    · simp [h]
-    · simp [h]
+  toFun v := .ofCoeff (List.ofFn v).toFinsupp
+  map_add' x y := by ext i; by_cases h : i < n <;> simp [h]
+  map_smul' x p := by ext i; by_cases h : i < n <;> simp [h]
 
 theorem ofFn_zero (n : ℕ) : ofFn n (0 : Fin n → R) = 0 := by simp
 
@@ -90,13 +83,8 @@ theorem ofFn_degree_lt {n : ℕ} (v : Fin n → R) : (ofFn n v).degree < n := by
   · exact (natDegree_lt_iff_degree_lt h).mp
       <| ofFn_natDegree_lt (Nat.one_le_iff_ne_zero.mpr <| ne_zero_of_ofFn_ne_zero h) _
 
-theorem ofFn_eq_sum_monomial {n : ℕ} (v : Fin n → R) : ofFn n v =
-    ∑ i : Fin n, monomial i (v i) := by
-  by_cases h : n = 0
-  · subst h
-    simp [ofFn]
-  · rw [as_sum_range' (ofFn n v) n <| ofFn_natDegree_lt (Nat.one_le_iff_ne_zero.mpr h) v]
-    simp [Finset.sum_range]
+lemma ofFn_eq_sum_monomial {n : ℕ} (v : Fin n → R) : ofFn n v = ∑ i : Fin n, monomial i (v i) := by
+  rw [as_sum_range' (ofFn n v) n <| ofFn_degree_lt v]; simp [Finset.sum_range]
 
 theorem toFn_comp_ofFn_eq_id (n : ℕ) (v : Fin n → R) : toFn n (ofFn n v) = v := by
   simp [toFn, ofFn, LinearMap.pi]

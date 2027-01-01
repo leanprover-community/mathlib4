@@ -20,17 +20,14 @@ import Mathlib.CategoryTheory.Sites.LeftExact
   between sites (for topologies `J` on `C` and `K` on `D`) such that the functor
   `G.sheafPushforwardContinuous A J K : Sheaf K A ⥤ Sheaf J A` has a left adjoint,
   this is the pullback functor defined as a chosen left adjoint.
-
 * `CategoryTheory.Functor.sheafAdjunctionContinuous`: the adjunction
   `G.sheafPullback A J K ⊣ G.sheafPushforwardContinuous A J K` when the functor
   `G` is continuous. In case `G` is representably flat, the pullback functor
   on sheaves commutes with finite limits: this is a morphism of sites in the
   sense of SGA 4 IV 4.9.
-
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -88,7 +85,7 @@ def sheafPullbackIso [HasWeakSheafify K A] :
   Adjunction.leftAdjointUniq (Functor.sheafAdjunctionContinuous G A J K)
     (sheafAdjunctionContinuous G A J K)
 
-variable [RepresentablyFlat G] [HasSheafify K A] [HasSheafify J A]
+variable [HasSheafify K A] [HasSheafify J A]
   [PreservesFiniteLimits (G.op.lan : (_ ⥤ _ ⥤ A))]
 
 instance : PreservesFiniteLimits (sheafPullback G A J K) := by

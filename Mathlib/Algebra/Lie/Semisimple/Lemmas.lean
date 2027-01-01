@@ -13,7 +13,8 @@ public import Mathlib.Algebra.Lie.Semisimple.Basic
 
 This file is a home for lemmas about semisimple and reductive Lie algebras.
 
-## Main definitions / results:
+## Main definitions / results
+
 * `LieAlgebra.hasCentralRadical_and_of_isIrreducible_of_isFaithful`: a finite-dimensional Lie
   algebra with an irreducible faithful finite-dimensional representation is reductive.
 * `LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful`: a finite-dimensional Lie
@@ -25,14 +26,13 @@ This file is a home for lemmas about semisimple and reductive Lie algebras.
   `(toEnd R L M).range ≤ LieAlgebra.derivedSeries R (Module.End R M) 1`, prove
   `f ∈ LieAlgebra.derivedSeries k (Module.End k V) 1 ↔ LinearMap.trace k _ f = 0`, and restate
   `LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful` using `LieModule.IsTracefree`.
-
 -/
 
 public section
 
 namespace LieAlgebra
 
-open LieModule LieSubmodule Module Set
+open LieModule LieSubmodule Module
 
 variable (k L M : Type*) [Field k] [CharZero k]
   [LieRing L] [LieAlgebra k L] [Module.Finite k L]
@@ -76,7 +76,7 @@ theorem hasTrivialRadical_of_isIrreducible_of_isFaithful
   suffices t = 0 by simp [← toEnd_eq_zero_iff (R := k) (L := L) (M := M), ← ht, this]
   simpa [this, ← ht] using h
 
-variable {k L M}
+variable {L M}
 variable {R : Type*} [CommRing R] [LieAlgebra R L] [Module R M] [LieModule R L M]
 
 open LinearMap in

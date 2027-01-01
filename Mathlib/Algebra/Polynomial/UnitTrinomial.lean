@@ -17,13 +17,12 @@ This file defines irreducible trinomials and proves an irreducibility criterion.
 
 ## Main definitions
 
-- `Polynomial.IsUnitTrinomial`
+* `Polynomial.IsUnitTrinomial`
 
 ## Main results
 
-- `Polynomial.IsUnitTrinomial.irreducible_of_coprime`: An irreducibility criterion for unit
+* `Polynomial.IsUnitTrinomial.irreducible_of_coprime`: An irreducibility criterion for unit
   trinomials.
-
 -/
 
 @[expose] public section
@@ -31,8 +30,6 @@ This file defines irreducible trinomials and proves an irreducibility criterion.
 assert_not_exists TopologicalSpace
 
 namespace Polynomial
-
-open scoped Polynomial
 
 open Finset
 
@@ -149,15 +146,15 @@ theorem coeff_isUnit (hp : p.IsUnitTrinomial) {k : ℕ} (hk : k ∈ p.support) :
   have := support_trinomial_subset k m n (u : ℤ) v w hk
   rw [mem_insert, mem_insert, mem_singleton] at this
   rcases this with (rfl | rfl | rfl)
-  · refine ⟨u, by rw [trinomial_trailing_coeff' hkm hmn]⟩
-  · refine ⟨v, by rw [trinomial_middle_coeff hkm hmn]⟩
-  · refine ⟨w, by rw [trinomial_leading_coeff' hkm hmn]⟩
+  · exact ⟨u, by rw [trinomial_trailing_coeff' hkm hmn]⟩
+  · exact ⟨v, by rw [trinomial_middle_coeff hkm hmn]⟩
+  · exact ⟨w, by rw [trinomial_leading_coeff' hkm hmn]⟩
 
 theorem leadingCoeff_isUnit (hp : p.IsUnitTrinomial) : IsUnit p.leadingCoeff :=
-  hp.coeff_isUnit (natDegree_mem_support_of_nonzero hp.ne_zero)
+  hp.coeff_isUnit (natDegree_mem_support_of_ne_zero hp.ne_zero)
 
 theorem trailingCoeff_isUnit (hp : p.IsUnitTrinomial) : IsUnit p.trailingCoeff :=
-  hp.coeff_isUnit (natTrailingDegree_mem_support_of_nonzero hp.ne_zero)
+  hp.coeff_isUnit (natTrailingDegree_mem_support_of_ne_zero hp.ne_zero)
 
 end IsUnitTrinomial
 
@@ -169,7 +166,7 @@ theorem isUnitTrinomial_iff :
   replace hx := hp.2 k (mem_insert_self k {m, n})
   replace hy := hp.2 m (mem_insert_of_mem (mem_insert_self m {n}))
   replace hz := hp.2 n (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self n)))
-  simp_rw [coeff_add, coeff_C_mul, coeff_X_pow_self, mul_one, coeff_X_pow] at hx hy hz
+  simp_rw [coeff_add, coeff_C_mul, coeff_X_pow_self, mul_one, coeff_X_pow_apply] at hx hy hz
   rw [ite_eq_right hkm.ne, ite_eq_right (hkm.trans hmn).ne] at hx
   rw [ite_eq_right hkm.ne', ite_eq_right hmn.ne] at hy
   rw [ite_eq_right (hkm.trans hmn).ne', ite_eq_right hmn.ne'] at hz
@@ -184,7 +181,7 @@ theorem isUnitTrinomial_iff' :
     Nat.mul_div_right _ zero_lt_two, coeff_mul_mirror]
   refine ⟨?_, fun hp => ?_⟩
   · rintro ⟨k, m, n, hkm, hmn, u, v, w, rfl⟩
-    rw [sum_def, trinomial_support hkm hmn u.ne_zero v.ne_zero w.ne_zero,
+    rw [Finsupp.sum, ← support, trinomial_support hkm hmn u.ne_zero v.ne_zero w.ne_zero,
       sum_insert (mt mem_insert.mp (not_or_intro hkm.ne (mt mem_singleton.mp (hkm.trans hmn).ne))),
       sum_insert (mt mem_singleton.mp hmn.ne), sum_singleton, trinomial_leading_coeff' hkm hmn,
       trinomial_middle_coeff hkm hmn, trinomial_trailing_coeff' hkm hmn]
@@ -194,7 +191,7 @@ theorem isUnitTrinomial_iff' :
       Int.sq_eq_one_of_sq_le_three
         ((single_le_sum (fun k _ => sq_nonneg (p.coeff k)) hk).trans hp.le) (mem_support_iff.mp hk)
     refine isUnitTrinomial_iff.mpr ⟨?_, fun k hk => .of_pow_eq_one (key k hk) two_ne_zero⟩
-    rw [sum_def, sum_congr rfl key, sum_const, Nat.smul_one_eq_cast] at hp
+    rw [Finsupp.sum, ← support, sum_congr rfl key, sum_const, Nat.smul_one_eq_cast] at hp
     exact Nat.cast_injective hp
 
 theorem isUnitTrinomial_iff'' (h : p * p.mirror = q * q.mirror) :
@@ -206,18 +203,16 @@ namespace IsUnitTrinomial
 theorem irreducible_aux1 {k m n : ℕ} (hkm : k < m) (hmn : m < n) (u v w : Units ℤ)
     (hp : p = trinomial k m n (u : ℤ) v w) :
     C (v : ℤ) * (C (u : ℤ) * X ^ (m + n) + C (w : ℤ) * X ^ (n - m + k + n)) =
-      ⟨.ofCoeff <| (p * p.mirror).toFinsupp.coeff.filter (· ∈ Set.Ioo (k + n) (n + n))⟩ := by
+      ⟨(AddMonoidAlgebra.coeff (p * p.mirror)).filter (· ∈ Set.Ioo (k + n) (n + n))⟩ := by
   have key : n - m + k < n := by rwa [← lt_tsub_iff_right, tsub_lt_tsub_iff_left_of_le hmn.le]
   rw [hp, trinomial_mirror hkm hmn u.ne_zero w.ne_zero]
   simp_rw [trinomial_def, C_mul_X_pow_eq_monomial, add_mul, mul_add, monomial_mul_monomial,
-    toFinsupp_add, toFinsupp_monomial, AddMonoidAlgebra.coeff_add, Finsupp.filter_add,
-    AddMonoidAlgebra.coeff_single]
+    AddMonoidAlgebra.coeff_add, coeff_monomial, Finsupp.filter_add]
   rw [Finsupp.filter_single_of_neg, Finsupp.filter_single_of_neg, Finsupp.filter_single_of_neg,
     Finsupp.filter_single_of_neg, Finsupp.filter_single_of_neg, Finsupp.filter_single_of_pos,
     Finsupp.filter_single_of_neg, Finsupp.filter_single_of_pos, Finsupp.filter_single_of_neg]
-  · simp only [add_zero, zero_add, AddMonoidAlgebra.ofCoeff_add, ofFinsupp_add,
-      AddMonoidAlgebra.ofCoeff_single, ofFinsupp_single, C_mul_monomial, C_mul_monomial,
-      mul_comm (v : ℤ) w, add_comm (n - m + k) n]
+  · simp only [add_zero, zero_add, AddMonoidAlgebra.ofCoeff_add, AddMonoidAlgebra.ofCoeff_single,
+      single_eq_monomial, C_mul_monomial, mul_comm (v : ℤ) w, add_comm (n - m + k) n]
   · simp
   · refine ⟨?_, by gcongr⟩
     rwa [add_comm, add_lt_add_iff_left, lt_add_iff_pos_left, tsub_pos_iff_lt]
@@ -233,7 +228,7 @@ theorem irreducible_aux1 {k m n : ℕ} (hkm : k < m) (hmn : m < n) (u v w : Unit
 theorem irreducible_aux2 {k m m' n : ℕ} (hkm : k < m) (hmn : m < n) (hkm' : k < m') (hmn' : m' < n)
     (u v w : Units ℤ) (hp : p = trinomial k m n (u : ℤ) v w) (hq : q = trinomial k m' n (u : ℤ) v w)
     (h : p * p.mirror = q * q.mirror) : q = p ∨ q = p.mirror := by
-  let f (p : ℤ[X]) : ℤ[X] := ⟨.ofCoeff <| .filter (· ∈ Set.Ioo (k + n) (n + n)) p.toFinsupp.coeff⟩
+  let f (p : ℤ[X]) : ℤ[X] := ⟨p.coeff.filter (· ∈ Set.Ioo (k + n) (n + n))⟩
   replace h := congr(f $h)
   replace h := (irreducible_aux1 hkm hmn u v w hp).trans h
   replace h := h.trans (irreducible_aux1 hkm' hmn' u v w hq).symm

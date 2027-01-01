@@ -14,7 +14,6 @@ public import Mathlib.Data.Finset.SMulAntidiagonal
 Given sets `G` and `P`, with a left-cancellative scalar-multiplication (or vector-addition) of `G`
 on `P`, together with a module `V` over a semiring `R`, we define a convolution action of the monoid
 algebra `R[G]` on the set of functions `P → V`.
-
 -/
 
 public section
@@ -71,5 +70,14 @@ theorem smul_apply_mulAction [Group G] [MulAction G P] [Semiring R] [AddCommMono
       aesop
   rw [smul_eq, Finset.sum_of_injOn Prod.fst h₁ h₂ h₃]
   aesop
+
+@[to_additive (dont_translate := R) smul_coeff_eq_coeff_mul]
+theorem smul_coeff_eq_coeff_mul [Semiring R] [Mul G] [IsLeftCancelMul G] (a b : MonoidAlgebra R G) :
+    a • (b.coeff : G → R) = (a * b).coeff := by
+  classical
+  ext
+  rw [smul_eq]
+  simp_rw [coeff_mul, Finsupp.sum, ← Finset.sum_product', ← Finset.sum_filter]
+  exact Finset.sum_congr (Finset.ext (by simp [and_assoc])) fun _ _ ↦ rfl
 
 end MonoidAlgebra

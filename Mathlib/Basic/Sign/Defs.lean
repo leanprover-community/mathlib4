@@ -10,18 +10,14 @@ public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
 
-import Mathlib.Data.Fintype.Defs
-import Mathlib.Data.Multiset.Defs
-
 /-!
 # Sign type
 
-This file defines the type of signs $\{-1, 0, 1\}$ and its basic arithmetic instances.
+This file defines the type of signs $`\{-1, 0, 1\}` and its basic arithmetic instances.
 -/
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false in
 -- Don't generate unnecessary `sizeOf_spec` lemmas which the `simpNF` linter will complain about.
 set_option genSizeOfSpec false in
 /-- The type of signs. -/
@@ -57,6 +53,36 @@ theorem neg_eq_neg_one : neg = -1 :=
 @[simp]
 theorem pos_eq_one : pos = 1 :=
   rfl
+
+/-- Recursor for `SignType` using the preferred forms `0`, `-1`, and `1`. -/
+@[elab_as_elim, cases_eliminator, induction_eliminator]
+def recZeroNegOne {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) (t : SignType) : motive t :=
+  match t with
+  | 0 => zero
+  | -1 => neg_one
+  | 1 => one
+
+@[simp]
+theorem recZeroNegOne_zero {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) :
+    recZeroNegOne zero neg_one one 0 = zero := rfl
+
+@[simp]
+theorem recZeroNegOne_neg_one {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) :
+    recZeroNegOne zero neg_one one (-1) = neg_one := rfl
+
+@[simp]
+theorem recZeroNegOne_one {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) :
+    recZeroNegOne zero neg_one one 1 = one := rfl
+
+@[simp]
+theorem recZeroNegOne_neg {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) (t : SignType) :
+    @recZeroNegOne motive zero neg_one one (-t) =
+      recZeroNegOne zero one neg_one t := by cases t <;> rfl
 
 theorem trichotomy (a : SignType) : a = -1 ∨ a = 0 ∨ a = 1 := by
   cases a <;> simp
@@ -106,9 +132,12 @@ instance : BoundedOrder SignType where
   le_top := LE.of_pos
   bot := -1
   bot_le :=
-    #adaptation_note /-- https://github.com/leanprover/lean4/pull/6053
+    #adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/6053`
     Added `by exact`, but don't understand why it was needed. -/
     by exact LE.of_neg
+
+@[simp] theorem bot_eq_neg_one : (⊥ : SignType) = -1 := rfl
+@[simp] theorem top_eq_one : (⊤ : SignType) = 1 := rfl
 
 instance : HasDistribNeg SignType where
   neg_neg := by rintro ⟨_⟩ <;> rfl
@@ -224,7 +253,7 @@ instance (s : SignType) : CoeDep SignType s α :=
 lemma map_cast' {β : Type*} [One β] [Neg β] [Zero β]
     (f : α → β) (h₁ : f 1 = 1) (h₂ : f 0 = 0) (h₃ : f (-1) = -1) (s : SignType) :
     f s = s := by
-  cases s <;> simp only [SignType.cast, h₁, h₂, h₃]
+  cases s <;> simp [SignType.cast, h₁, h₂, h₃]
 
 /-- Casting out of `SignType` respects composition with suitable bundled homomorphism types. -/
 lemma map_cast {α β F : Type*} [AddGroupWithOne α] [One β] [SubtractionMonoid β]
@@ -251,6 +280,65 @@ lemma coe_neg {α : Type*} [One α] [SubtractionMonoid α] (s : SignType) :
 
 end cast
 
+section Ordering
+
+/-- The function `(cmp · 0)`, as an {name}`Equiv`. -/
+def orderingEquiv : SignType ≃ Ordering where
+  toFun
+  | zero => .eq
+  | neg => .lt
+  | pos => .gt
+  invFun
+  | .eq => zero
+  | .lt => neg
+  | .gt => pos
+  left_inv := by decide
+  right_inv := by decide
+
+@[simp] theorem orderingEquiv_zero : orderingEquiv 0 = .eq := rfl
+@[simp] theorem orderingEquiv_one : orderingEquiv 1 = .gt := rfl
+@[simp] theorem orderingEquiv_neg_one : orderingEquiv (-1) = .lt := rfl
+
+@[simp] theorem orderingEquiv_symm_eq : orderingEquiv.symm .eq = 0 := rfl
+@[simp] theorem orderingEquiv_symm_gt : orderingEquiv.symm .gt = 1 := rfl
+@[simp] theorem orderingEquiv_symm_lt : orderingEquiv.symm .lt = -1 := rfl
+
+@[simp] theorem orderingEquiv_eq_eq_iff {x : SignType} : orderingEquiv x = .eq ↔ x = 0 := by
+  rw [← orderingEquiv_zero, Equiv.apply_eq_iff_eq]
+@[simp] theorem orderingEquiv_eq_gt_iff {x : SignType} : orderingEquiv x = .gt ↔ x = 1 := by
+  rw [← orderingEquiv_one, Equiv.apply_eq_iff_eq]
+@[simp] theorem orderingEquiv_eq_lt_iff {x : SignType} : orderingEquiv x = .lt ↔ x = -1 := by
+  rw [← orderingEquiv_neg_one, Equiv.apply_eq_iff_eq]
+
+@[simp]
+theorem orderingEquiv_symm_eq_zero_iff {x : Ordering} : orderingEquiv.symm x = 0 ↔ x = .eq := by
+  rw [← orderingEquiv_symm_eq, Equiv.apply_eq_iff_eq]
+@[simp]
+theorem orderingEquiv_symm_eq_one_iff {x : Ordering} : orderingEquiv.symm x = 1 ↔ x = .gt := by
+  rw [← orderingEquiv_symm_gt, Equiv.apply_eq_iff_eq]
+@[simp]
+theorem orderingEquiv_symm_eq_neg_one_iff {x : Ordering} : orderingEquiv.symm x = -1 ↔ x = .lt := by
+  rw [← orderingEquiv_symm_lt, Equiv.apply_eq_iff_eq]
+
+@[simp]
+theorem orderingEquiv_neg (x : SignType) : orderingEquiv (-x) = (orderingEquiv x).swap := by
+  cases x <;> rfl
+
+@[simp]
+theorem orderingEquiv_symm_swap (x : Ordering) :
+    orderingEquiv.symm x.swap = -orderingEquiv.symm x := by
+  cases x <;> rfl
+
+@[simp]
+theorem cmp_zero (x : SignType) : cmp x 0 = x.orderingEquiv := by
+  cases x <;> rfl
+
+@[simp]
+theorem zero_cmp (x : SignType) : cmp 0 x = x.orderingEquiv.swap := by
+  cases x <;> rfl
+
+end Ordering
+
 end SignType
 
 variable {α : Type*}
@@ -263,7 +351,7 @@ variable [Zero α] [Preorder α] [DecidableLT α] {a : α}
 
 /-- The sign of an element is 1 if it's positive, -1 if negative, 0 otherwise. -/
 def SignType.sign : α →o SignType :=
-  ⟨fun a => if 0 < a then 1 else if a < 0 then -1 else 0, fun a b h => by
+  ⟨fun a => if 0 < a then 1 else if a < 0 then -1 else 0, id fun a b h => by
     dsimp
     split_ifs with h₁ h₂ h₃ h₄ _ _ h₂ h₃ <;> try constructor!
     · cases lt_irrefl 0 (h₁.trans <| h.trans_lt h₃)
@@ -351,7 +439,11 @@ end OrderedSemiring
 
 section AddGroup
 
-variable [AddGroup α] [Preorder α] [DecidableLT α]
+variable [AddGroup α]
+
+section Preorder
+
+variable [Preorder α] [DecidableLT α]
 
 theorem Left.sign_neg [AddLeftStrictMono α] (a : α) : sign (-a) = -sign a := by
   simp_rw [sign_apply, Left.neg_pos_iff, Left.neg_neg_iff]
@@ -370,7 +462,29 @@ theorem Right.sign_neg [AddRightStrictMono α] (a : α) :
   · simp
   · simp
 
+end Preorder
+
+section LinearOrder
+
+variable [LinearOrder α] [AddRightStrictMono α]
+
+@[simp]
+theorem orderingEquiv_sign_sub (x y : α) :
+    orderingEquiv (sign (x - y)) = cmp x y := by
+  obtain h | rfl | h := lt_trichotomy x y
+  · rw [h.cmp_eq_lt, sign_eq_neg_one_iff.2, orderingEquiv_neg_one]
+    rwa [sub_neg]
+  · simp
+  · rw [h.cmp_eq_gt, sign_eq_one_iff.2, orderingEquiv_one]
+    rwa [sub_pos]
+
+theorem orderingEquiv_symm_cmp (x y : α) :
+    orderingEquiv.symm (cmp x y) = sign (x - y) := by
+  rw [Equiv.symm_apply_eq, orderingEquiv_sign_sub]
+
+end LinearOrder
+
 end AddGroup
 
 theorem Int.sign_eq_sign (n : ℤ) : Int.sign n = SignType.sign n := by
-  obtain (n | _) | _ := n <;> simp [sign, negSucc_lt_zero]
+  obtain (n | -) | - := n <;> simp [sign, negSucc_lt_zero]

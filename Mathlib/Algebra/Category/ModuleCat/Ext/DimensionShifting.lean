@@ -9,14 +9,13 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.Tactic.Continuity
 
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 
 /-!
-
 # Dimension Shifting
-
 -/
 
 public section
@@ -24,8 +23,6 @@ public section
 universe v u
 
 variable {R : Type u} [Ring R]
-
-variable {M : Type v} [AddCommGroup M] [Module R M] {N : Type v} [AddCommGroup N] [Module R N]
 
 open CategoryTheory Abelian
 

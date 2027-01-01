@@ -5,7 +5,6 @@ Authors: Junyan Xu
 -/
 module
 
-public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Star.StarRingHom
 public import Mathlib.Data.Rat.Cast.Defs
@@ -707,7 +706,7 @@ variable [Nonempty ι]
 variable (G f) in
 /-- The canonical map from a component to the direct limit. -/
 @[simps]
-nonrec def of (i) : G i →ₙ+* DirectLimit G f where
+def of (i) : G i →ₙ+* DirectLimit G f where
   toFun x := ⟦⟨i, x⟩⟧
   map_mul' _ _ := (mul_def ..).symm
   map_zero' := (zero_def i).symm
@@ -738,7 +737,8 @@ theorem lift_comp_of {i} : (lift G f P g Hg).comp (of G f i) = g i := rfl
 theorem lift_of (i x) : lift G f P g Hg (of G f i x) = g i x := rfl
 
 @[ext]
-theorem hom_ext {g₁ g₂ : DirectLimit G f →ₙ+* P} (h : ∀ i, g₁.comp (of G f i) = g₂.comp (of G f i)):
+theorem hom_ext {g₁ g₂ : DirectLimit G f →ₙ+* P}
+    (h : ∀ i, g₁.comp (of G f i) = g₂.comp (of G f i)) :
     g₁ = g₂ := by
   ext x
   induction x using DirectLimit.induction with | _ i x
@@ -753,7 +753,7 @@ variable [∀ i, NonAssocSemiring (G i)] [∀ i j h, RingHomClass (T h) (G i) (G
 variable (G f) in
 /-- The canonical map from a component to the direct limit. -/
 @[simps]
-nonrec def of (i) : G i →+* DirectLimit G f where
+def of (i) : G i →+* DirectLimit G f where
   __ := NonUnitalRing.of G f i
   toFun x := ⟦⟨i, x⟩⟧
   map_one' := (one_def i).symm

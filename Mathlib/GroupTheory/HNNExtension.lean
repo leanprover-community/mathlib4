@@ -21,15 +21,14 @@ and Hanna Neumann.
 
 ## Main definitions
 
-- `HNNExtension G A B φ` : The HNN Extension of a group `G`, where `A` and `B` are subgroups and `φ`
+* `HNNExtension G A B φ` : The HNN Extension of a group `G`, where `A` and `B` are subgroups and `φ`
   is an isomorphism between `A` and `B`.
-- `HNNExtension.of` : The canonical embedding of `G` into `HNNExtension G A B φ`.
-- `HNNExtension.t` : The stable letter of the HNN extension.
-- `HNNExtension.lift` : Define a function `HNNExtension G A B φ →* H`, by defining it on `G` and `t`
-- `HNNExtension.of_injective` : The canonical embedding `G →* HNNExtension G A B φ` is injective.
-- `HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range` : Britton's Lemma. If an element of
+* `HNNExtension.of` : The canonical embedding of `G` into `HNNExtension G A B φ`.
+* `HNNExtension.t` : The stable letter of the HNN extension.
+* `HNNExtension.lift` : Define a function `HNNExtension G A B φ →* H`, by defining it on `G` and `t`
+* `HNNExtension.of_injective` : The canonical embedding `G →* HNNExtension G A B φ` is injective.
+* `HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range` : Britton's Lemma. If an element of
   `G` is represented by a reduced word, then this reduced word does not contain `t`.
-
 -/
 
 @[expose] public section
@@ -134,7 +133,7 @@ theorem induction_on {motive : HNNExtension G A B φ → Prop}
     hom_ext (by ext; simp [f]) (by simp [f])
   change motive (MonoidHom.id _ x)
   rw [← hf]
-  exact (f x).2
+  exact (f x).property
 
 variable (A B φ)
 
@@ -679,7 +678,7 @@ theorem map_fst_eq_and_of_prod_eq {w₁ w₂ : ReducedWord G A B}
   rw [← hw₁'3 _ hu, ← hw₂'3 _]
   rwa [← List.head?_map, ← hw₂'2, hw₁'2, List.head?_map]
 
-/-- **Britton's Lemma**. Any reduced word whose product is an element of `G`, has no
+/-- *Britton's Lemma*. Any reduced word whose product is an element of `G`, has no
 occurrences of `t`. -/
 theorem toList_eq_nil_of_mem_of_range (w : ReducedWord G A B)
     (hw : w.prod φ ∈ (of.range : Subgroup (HNNExtension G A B φ))) :
