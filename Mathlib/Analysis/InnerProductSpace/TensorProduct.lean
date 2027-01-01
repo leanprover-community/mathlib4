@@ -43,7 +43,7 @@ inner product spaces.
 ## TODO
 
 * Define the normed space without needing inner products, this should be analogous to
-  `Mathlib/Analysis/NormedSpace/PiTensorProduct/InjectiveSeminorm.lean`.
+  `Mathlib/Analysis/Normed/Module/PiTensorProduct/InjectiveSeminorm.lean`.
 -/
 
 @[expose] public section
@@ -78,7 +78,6 @@ lemma inner_mapIncl_mapIncl (E' : Submodule 𝕜 E) (F' : Submodule 𝕜 F) (x y
     inner 𝕜 (mapIncl E' F' x) (mapIncl E' F' y) = inner 𝕜 x y :=
   inner_map_map E'.subtypeₗᵢ F'.subtypeₗᵢ x y
 
-open scoped ComplexOrder
 open Module
 
 /-- This holds in any inner product space, but we need this to set up the instance.
@@ -91,7 +90,7 @@ private theorem inner_self {ι ι' : Type*} [Fintype ι] [Fintype ι'] (x : E �
     conv_lhs => rw [← (e.toBasis.tensorProduct f.toBasis).sum_repr x]
     simp [← Finset.sum_product', Basis.tensorProduct_apply']
   conv_lhs => rw [this]
-  simp only [inner_def, map_sum, LinearMap.sum_apply]
+  simp only [inner_def, map_sum, sum_apply]
   simp [OrthonormalBasis.inner_eq_ite, ← Finset.sum_product', RCLike.mul_conj]
 
 set_option backward.privateInPublic true in
@@ -352,7 +351,7 @@ noncomputable def mapInclIsometry (E' : Submodule 𝕜 E) (F' : Submodule 𝕜 F
   x.inductionOn (fun _ _ =>
     y.inductionOn (by simp [mul_comm])
     fun _ _ h1 h2 => by simp only [inner_add_right, map_add, h1, h2])
-  fun _ _ h1 h2 => by simp only [inner_add_left, map_add, h1, h2]
+  fun _ _ h1 h2 => by simp [inner_add_left, h1, h2]
 
 variable (𝕜 E F) in
 /-- The linear isometry equivalence version of `TensorProduct.comm`. -/
@@ -382,7 +381,7 @@ noncomputable def commIsometry : E ⊗[𝕜] F ≃ₗᵢ[𝕜] F ⊗[𝕜] E :=
   x.inductionOn (fun _ _ =>
     y.inductionOn (by simp [inner_smul_left, inner_smul_right, mul_assoc])
     fun _ _ h1 h2 => by simp only [inner_add_right, map_add, h1, h2])
-  fun _ _ h1 h2 => by simp only [inner_add_left, map_add, h1, h2]
+  fun _ _ h1 h2 => by simp [inner_add_left, h1, h2]
 
 variable (𝕜 E) in
 /-- The linear isometry equivalence version of `TensorProduct.lid`. -/
@@ -451,9 +450,9 @@ lemma lidIsometry_eq_ridIsometry : lidIsometry 𝕜 𝕜 = ridIsometry 𝕜 𝕜
       a.inductionOn (fun _ _ =>
         c.inductionOn (by simp [mul_assoc])
         fun _ _ h1 h2 => by simp only [add_tmul, inner_add_right, map_add, h1, h2])
-      fun _ _ h1 h2 => by simp only [add_tmul, inner_add_left, map_add, h1, h2])
-    fun _ _ h1 h2 => by simp only [inner_add_right, map_add, h1, h2])
-  fun _ _ h1 h2 => by simp only [inner_add_left, map_add, h1, h2]
+      fun _ _ h1 h2 => by simp [add_tmul, inner_add_left, h1, h2])
+    fun _ _ h1 h2 => by simp [inner_add_right, h1, h2])
+  fun _ _ h1 h2 => by simp [inner_add_left, h1, h2]
 
 variable (𝕜 E F G) in
 /-- The linear isometry equivalence version of `TensorProduct.assoc`. -/

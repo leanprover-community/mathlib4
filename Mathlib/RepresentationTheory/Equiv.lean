@@ -8,6 +8,8 @@ module
 public import Mathlib.RepresentationTheory.Intertwining
 
 /-!
+# Constructions of equivalences of representations
+
 ## Main purpose
 
 This file is a preliminary file for the `Iso`s in `Rep`, we build all the isomorphisms from
@@ -21,8 +23,8 @@ all the `Iso`s in `Rep` using the equivs in this file.
 
 open scoped MonoidAlgebra
 
-variable {k G V W : Type*} [Semiring k] [Monoid G] [AddCommMonoid V] [Module k V] [AddCommMonoid W]
-  [Module k W] (H : Type*) [Subsingleton H] [MulOneClass H] [MulAction G H]
+variable {k G V W : Type*} [Semiring k] [Monoid G] [AddCommMonoid V] [AddCommMonoid W]
+  (H : Type*) [Subsingleton H] [MulOneClass H] [MulAction G H]
 
 namespace Representation
 

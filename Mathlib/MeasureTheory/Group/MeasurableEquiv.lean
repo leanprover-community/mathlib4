@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Scalar) multiplication and (vector) addition as measurable equivalences
 
@@ -219,7 +216,7 @@ end MeasurableEquiv
 
 namespace MeasureTheory.Measure
 variable {G A : Type*} [Group G] [MulAction G A] [MeasurableSpace A]
-  [MeasurableConstSMul G A] {μ ν : Measure A} {g : G}
+  [MeasurableConstSMul G A]
 
 noncomputable instance : DistribMulAction Gᵈᵐᵃ (Measure A) where
   smul g μ := μ.map (DomMulAct.mk.symm g⁻¹ • ·)

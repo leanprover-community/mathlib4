@@ -9,16 +9,13 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 import Mathlib.Analysis.Real.Cardinality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A Polish Borel space is measurably equivalent to a set of reals
 -/
 
 @[expose] public section
 
-open Set Function PolishSpace TopologicalSpace Topology MeasureTheory
+open Set
 
 namespace MeasureTheory
 variable (α : Type*) [MeasurableSpace α] [StandardBorelSpace α]

@@ -34,7 +34,7 @@ Let `K` be a nonarchimedean normed field and `L/K` be a finite algebraic extensi
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 
@@ -42,8 +42,6 @@ algNormOfAlgEquiv, invariantExtension, norm, nonarchimedean
 -/
 
 @[expose] public section
-
-open scoped NNReal
 
 noncomputable section
 

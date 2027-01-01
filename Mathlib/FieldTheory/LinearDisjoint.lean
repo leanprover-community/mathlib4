@@ -14,7 +14,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality
 # Linearly disjoint fields
 
 This file contains basics about the linearly disjoint fields.
-We adapt the definitions in <https://en.wikipedia.org/wiki/Linearly_disjoint>.
+We adapt the definitions in {url}`https://en.wikipedia.org/wiki/Linearly_disjoint`.
 See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean`
 and `Mathlib/RingTheory/LinearDisjoint.lean` for details.
 
@@ -31,7 +31,7 @@ The `Subalgebra.LinearDisjoint` is stated for two `Subalgebra`s. The original de
 `IntermediateField.LinearDisjoint` is also stated for two `IntermediateField`s
 (see `IntermediateField.linearDisjoint_iff'` for the original statement).
 But it's probably useful if one of them can be generalized to an abstract field
-(see <https://github.com/leanprover-community/mathlib4/pull/9651#discussion_r1464070324>).
+(see {url}`https://github.com/leanprover-community/mathlib4/pull/9651#discussion_r1464070324`).
 This leads to the current design of `IntermediateField.LinearDisjoint`
 which is for one `IntermediateField` and one abstract field.
 It is not generalized to two abstract fields as this will break the dot notation.
@@ -74,7 +74,7 @@ It is not generalized to two abstract fields as this will break the dot notation
 ### Equivalent characterization by `IsDomain` or `IsField` of tensor product
 
 The following results are related to the equivalent characterizations in
-<https://mathoverflow.net/questions/8324>.
+{url}`https://mathoverflow.net/questions/8324`.
 
 * `IntermediateField.LinearDisjoint.isDomain'`,
   `IntermediateField.LinearDisjoint.exists_field_of_isDomain`:
@@ -136,7 +136,7 @@ linearly disjoint, linearly independent, tensor product
 
 open scoped TensorProduct
 
-open Module IntermediateField
+open Module
 
 noncomputable section
 
@@ -628,12 +628,6 @@ theorem isDomain' {A B : Type*} [Field A] [Algebra F A] [Field B] [Algebra F B]
 /-- If `A ⊗[F] L` is a field, then `A` and `L` are linearly disjoint over `F`. -/
 theorem of_isField (H : IsField (A ⊗[F] L)) : A.LinearDisjoint L := by
   apply Subalgebra.LinearDisjoint.of_isField
-  -- need these otherwise the `exact` will stuck at typeclass
-  have : SMulCommClass F A A := SMulCommClass.of_commMonoid F A A
-  have : SMulCommClass F A.toSubalgebra A.toSubalgebra := ‹SMulCommClass F A A›
-  let : Mul (A ⊗[F] L) := Algebra.TensorProduct.instMul
-  let : Mul (A.toSubalgebra ⊗[F] (IsScalarTower.toAlgHom F L E).range) :=
-    Algebra.TensorProduct.instMul
   exact Algebra.TensorProduct.congr (AlgEquiv.refl : A ≃ₐ[F] A)
     (AlgEquiv.ofInjective (IsScalarTower.toAlgHom F L E) (RingHom.injective _))
       |>.symm.toMulEquiv.isField H

@@ -57,7 +57,8 @@ variable (R : Type*) [CommSemiring R]
 variable (A : Type*) [Semiring A] [Algebra R A]
 variable (B : Type*) [Semiring B] [Algebra R B]
 
-open Finsupp TensorProduct
+open Finsupp
+open scoped TensorProduct
 
 /--
 Let `R` be a commutative ring and `A, B` be `R`-algebras where `B` is free as `R`-module.
@@ -87,11 +88,10 @@ lemma centralizer_coe_image_includeLeft_eq_center_tensorProduct
     simp only [Finsupp.coe_lsum]
     rw [sum_of_support_subset (s := b.support) (hs := Finsupp.support_smul) (h := by simp),
       sum_of_support_subset (s := b.support) (hs := support_mapRange) (h := by simp)]
-    simpa only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, LinearMap.flip_apply,
-      TensorProduct.mk_apply, Finsupp.mapRange_apply] using hw
+    simpa
   · rintro ⟨w, rfl⟩
     rw [Subalgebra.mem_centralizer_iff]
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     induction w using TensorProduct.inductionOn with
     | tmul b c =>
       simp [Subalgebra.mem_centralizer_iff _ |>.1 b.property x hx]

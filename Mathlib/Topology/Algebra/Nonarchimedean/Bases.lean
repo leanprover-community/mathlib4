@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.FilterBasis
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Neighborhood bases for non-archimedean rings and modules
 
@@ -31,9 +28,10 @@ sub-modules in a commutative algebra. This important example gives rise to the a
 
 @[expose] public section
 
-open Set Filter Function Lattice
+open Set
 
-open Filter Pointwise
+open Filter
+open scoped Pointwise
 
 open scoped Topology
 
@@ -213,7 +211,7 @@ structure SubmodulesRingBasis (B : ι → Submodule R A) : Prop where
 
 namespace SubmodulesRingBasis
 
-variable {B : ι → Submodule R A} (hB : SubmodulesRingBasis B)
+variable {B : ι → Submodule R A}
 
 theorem toRing_subgroups_basis (hB : SubmodulesRingBasis B) :
     RingSubgroupsBasis fun i => (B i).toAddSubgroup := by
@@ -379,7 +377,6 @@ theorem RingFilterBasis.submodulesBasisIsBasis (BR : RingFilterBasis R) {B : ι 
   let _ := BR.topology
   { inter := hB.inter
     smul := by
-      let := BR.topology
       intro m i
       rcases hB.smul m i with ⟨V, V_in, hV⟩
       exact mem_of_superset (BR.toAddGroupFilterBasis.mem_nhds_zero V_in) hV }

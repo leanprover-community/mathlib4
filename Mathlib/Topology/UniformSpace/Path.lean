@@ -12,9 +12,6 @@ import Mathlib.Topology.ContinuousMap.Interval
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Topology.UniformSpace.HeineCantor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Paths in uniform spaces
 
@@ -28,7 +25,7 @@ and corresponds to uniform convergence of paths on `I`, see `Path.hasBasis_unifo
 
 public section
 
-open scoped unitInterval Topology Uniformity
+open scoped unitInterval Uniformity
 
 variable {X : Type*} [UniformSpace X] {x y z : X}
 

@@ -27,14 +27,14 @@ if it has weak kernels.
 
 ## References
 
-* [Peter J Freyd, _Representations in Abelian categories_, p. 99][freyd1966repabelian]
+* {cite "freyd1966repabelian"}[P. J. Freyd, _Representations in Abelian categories_], p. 99
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory Category Limits
+open CategoryTheory Category
 
 variable {J : Type*} [Category* J] {K : Type*} [Category* K] {C : Type*}
     [Category* C] {F : Functor J C} {D : Type*} [Category* D] {G : Functor K D}

@@ -35,9 +35,9 @@ This file introduces the following properties of a map `f : X → Y` between top
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Open_and_closed_maps>
-* <https://en.wikipedia.org/wiki/Embedding#General_topology>
-* <https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map>
+* {url}`https://en.wikipedia.org/wiki/Open_and_closed_maps`
+* {url}`https://en.wikipedia.org/wiki/Embedding#General_topology`
+* {url}`https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map`
 
 ## Tags
 
@@ -46,7 +46,7 @@ open map, closed map, embedding, quotient map, identification map
 
 public section
 
-open Set Filter Function
+open Set Function
 
 open TopologicalSpace Topology Filter
 
@@ -394,7 +394,7 @@ theorem range_mem_nhds (hf : IsOpenMap f) (x : X) : range f ∈ 𝓝 (f x) :=
 
 theorem mapsTo_interior (hf : IsOpenMap f) {s : Set X} {t : Set Y} (h : MapsTo f s t) :
     MapsTo f (interior s) (interior t) :=
-  mapsTo_iff_image_subset.2 <|
+  .of_image_subset <|
     interior_maximal (h.mono interior_subset Subset.rfl).image_subset (hf _ isOpen_interior)
 
 theorem image_interior_subset (hf : IsOpenMap f) (s : Set X) :
@@ -492,7 +492,7 @@ end IsOpenMap
 /-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed.
 
 One way to understand this result is that `f : X → Y` is open if and only if its fibers vary in a
-**lower hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
+*lower hemicontinuous* way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
 `(f ⁻¹' {y} ∩ U).Nonempty` is open in `Y`. See `isOpenMap_iff_lowerHemicontinuous`. -/
 lemma isOpenMap_iff_kernImage :
     IsOpenMap f ↔ ∀ {u : Set X}, IsClosed u → IsClosed (kernImage f u) := by
@@ -538,7 +538,6 @@ section IsClosedMap
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 namespace IsClosedMap
-open Function
 
 protected theorem id : IsClosedMap (@id X) := fun s hs => by rwa [image_id]
 
@@ -581,7 +580,7 @@ end IsClosedMap
 /-- A map is closed if and only if the `Set.kernImage` of every _open_ set is open.
 
 One way to understand this result is that `f : X → Y` is closed if and only if its fibers vary in an
-**upper hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
+*upper hemicontinuous* way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
 `f ⁻¹' {y} ⊆ U` is open in `Y`. See `isClosedMap_iff_upperHemicontinuous`. -/
 lemma isClosedMap_iff_kernImage :
     IsClosedMap f ↔ ∀ {u : Set X}, IsOpen u → IsOpen (kernImage f u) := by
@@ -611,7 +610,7 @@ theorem isClosedMap_iff_kernImage_interior :
 /-- A map `f : X → Y` is closed if and only if for all sets `s`, any cluster point of `f '' s` is
 the image by `f` of some cluster point of `s`.
 If you require this for all filters instead of just principal filters, and also that `f` is
-continuous, you get the notion of **proper map**. See `isProperMap_iff_clusterPt`. -/
+continuous, you get the notion of *proper map*. See `isProperMap_iff_clusterPt`. -/
 theorem isClosedMap_iff_clusterPt :
     IsClosedMap f ↔ ∀ s y, MapClusterPt y (𝓟 s) f → ∃ x, f x = y ∧ ClusterPt x (𝓟 s) := by
   simp [MapClusterPt, isClosedMap_iff_closure_image, subset_def, mem_closure_iff_clusterPt,

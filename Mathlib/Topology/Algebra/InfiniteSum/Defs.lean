@@ -47,7 +47,7 @@ rather than in `ℝ`.
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966], Chapter 3 §5 (Infinite sums in commutative
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter 3 §5 (Infinite sums in commutative
   groups)
 -/
 

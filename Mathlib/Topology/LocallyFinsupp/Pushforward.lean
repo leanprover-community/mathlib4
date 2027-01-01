@@ -25,12 +25,12 @@ of algebraic cycles in algebraic geometry.
 
 In the case of algebraic cycles, the weight function used in `Function.locallyFinsupp.map` will be
 specialized to the degree of the residue field extension
-(see https://stacks.math.columbia.edu/tag/02R4).
+(see {url}`https://stacks.math.columbia.edu/tag/02R4`).
 -/
 
 @[expose] public section
 
-open Set TopologicalSpace
+open Set
 
 variable {X Y R : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {f : X → Y} (hf : IsSpectralMap f) (w : X → R)

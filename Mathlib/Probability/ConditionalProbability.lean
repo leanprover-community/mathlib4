@@ -60,7 +60,8 @@ conditional, conditioned, bayes
 
 noncomputable section
 
-open ENNReal MeasureTheory MeasureTheory.Measure MeasurableSpace Set
+open MeasureTheory MeasureTheory.Measure Set
+open scoped ENNReal
 
 variable {Ω Ω' α : Type*} {m : MeasurableSpace Ω} {m' : MeasurableSpace Ω'} {μ : Measure Ω}
   {s t : Set Ω}
@@ -76,42 +77,13 @@ def cond (s : Set Ω) : Measure Ω :=
   (μ s)⁻¹ • μ.restrict s
 
 @[inherit_doc ProbabilityTheory.cond]
-scoped macro:max μ:term noWs "[|" s:term "]" : term =>
-  `(ProbabilityTheory.cond $μ $s)
+scoped notation3:max μ (noWs) "[|" s "]" => ProbabilityTheory.cond μ s
 @[inherit_doc cond]
-scoped macro:max μ:term noWs "[" t:term " | " s:term "]" : term =>
-  `(ProbabilityTheory.cond $μ $s $t)
-
-/-!
-We can't use `notation` or `notation3` as it does not support `noWs`, and so we have to write
-our own delaborators.
--/
-
-section delaborators
-open Lean PrettyPrinter.Delaborator SubExpr
-
-/-- Unexpander for `μ[|s]` notation. -/
-@[app_unexpander ProbabilityTheory.cond]
-meta def condUnexpander : Lean.PrettyPrinter.Unexpander
-  | `($_ $μ $s) => `($μ[|$s])
-  | _ => throw ()
+scoped notation3:max μ (noWs) "[" t " | " s "]" => ProbabilityTheory.cond μ s t
 
 /-- info: μ[|s] : Measure Ω -/
 #guard_msgs in
 #check μ[|s]
-
-/-- Delaborator for `μ[t | s]` notation. -/
-@[app_delab DFunLike.coe]
-meta def delabCondApplied : Delab :=
-  whenNotPPOption getPPExplicit <| whenPPOption getPPNotation <| withOverApp 6 do
-    let e ← getExpr
-    guard <| e.isAppOfArity' ``DFunLike.coe 6
-    guard <| (e.getArg!' 4).isAppOf' ``ProbabilityTheory.cond
-    let t ← withAppArg delab
-    withAppFn <| withAppArg do
-      let μ ← withNaryArg 2 delab
-      let s ← withNaryArg 3 delab
-      `($μ[$t|$s])
 
 /-- info: μ[t | s] : ℝ≥0∞ -/
 #guard_msgs in
@@ -119,8 +91,6 @@ meta def delabCondApplied : Delab :=
 /-- info: μ[t | s] : ℝ≥0∞ -/
 #guard_msgs in
 #check μ[|s] t
-
-end delaborators
 
 /--
 The conditional probability measure of measure `μ` on `{ω | X ω ∈ s}`.
@@ -277,7 +247,7 @@ theorem cond_add_cond_compl_eq (hms : MeasurableSet s) (μ : Measure Ω) [IsFini
     Set.inter_comm _ t]
   exact measure_inter_add_sdiff t hms
 
-/-- **Bayes' Theorem** -/
+/-- *Bayes' Theorem* -/
 theorem cond_eq_inv_mul_cond_mul (hms : MeasurableSet s) (hmt : MeasurableSet t) (μ : Measure Ω)
     [IsFiniteMeasure μ] : μ[t | s] = (μ s)⁻¹ * μ[s | t] * μ t := by
   rw [mul_assoc, cond_mul_eq_inter hmt s, Set.inter_comm, cond_apply hms]
@@ -301,7 +271,7 @@ lemma comap_cond {i : Ω' → Ω} (hi : MeasurableEmbedding i) (hi' : ∀ᵐ ω 
 
 variable [Fintype α] [MeasurableSpace α] [DiscreteMeasurableSpace α]
 
-/-- The **law of total probability** for a random variable taking finitely many values: a measure
+/-- The *law of total probability* for a random variable taking finitely many values: a measure
 `μ` can be expressed as a linear combination of its conditional measures `μ[|X ← x]` on fibers of a
 random variable `X` valued in a fintype. -/
 lemma sum_meas_smul_cond_fiber {X : Ω → α} (hX : Measurable X) (μ : Measure Ω) [IsFiniteMeasure μ] :

@@ -44,7 +44,7 @@ We define cardinal numbers as a quotient of types under the equivalence relation
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Cardinal_number>
+* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
 
 ## Tags
 
@@ -55,8 +55,6 @@ Cantor's theorem, König's theorem, Konig's theorem
 @[expose] public section
 
 assert_not_exists Monoid
-
-open List
 
 noncomputable section
 

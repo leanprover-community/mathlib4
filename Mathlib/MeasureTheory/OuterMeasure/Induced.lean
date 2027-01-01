@@ -8,8 +8,6 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
 
-import Mathlib.Basic.ENNReal.Action
-
 /-!
 # Induced Outer Measure
 
@@ -31,8 +29,8 @@ outer measure
 
 noncomputable section
 
-open Set Function Filter
-open scoped NNReal Topology ENNReal
+open Set Filter
+open scoped Topology ENNReal Function
 
 namespace MeasureTheory
 
@@ -450,7 +448,7 @@ theorem trim_iSup {ι} [Countable ι] (μ : ι → OuterMeasure α) :
     trim (⨆ i, μ i) = ⨆ i, trim (μ i) := by
   simp_rw [← @iSup_plift_down _ ι]
   ext1 s
-  obtain ⟨t, _, _, hμt⟩ :=
+  obtain ⟨t, -, -, hμt⟩ :=
     exists_measurable_superset_forall_eq_trim
       (Option.elim' (⨆ i, μ (PLift.down i)) (μ ∘ PLift.down)) s
   simp only [Option.forall, Option.elim'] at hμt

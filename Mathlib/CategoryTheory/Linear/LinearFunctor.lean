@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Module.LinearMap.Rat
 public import Mathlib.CategoryTheory.Linear.Basic
 
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-
 /-!
 # Linear Functors
 
@@ -116,7 +114,7 @@ instance fullSubcategoryInclusionLinear {C : Type*} [Category* C] [Preadditive C
 
 section
 
-variable {R} [Additive F]
+variable [Additive F]
 
 instance natLinear : F.Linear ℕ where
   map_smul f r := F.mapAddHom.map_nsmul r f

@@ -25,7 +25,7 @@ by Gabriel and Zisman.
 
 ## References
 
-* [P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_][gabriel-zisman-1967]
+* {cite "gabriel-zisman-1967"}[P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_]
 -/
 
 @[expose] public section

@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Lattice.Fold
 
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Finset.sup` in a group with zero
 -/
@@ -48,7 +45,7 @@ lemma inf'_mul_le_mul_inf'_of_nonneg [SemilatticeInf M₀] [PosMulMono M₀] [Mu
 end MonoidWithZero
 
 section GroupWithZero
-variable [GroupWithZero G₀] [SemilatticeSup G₀] {s : Finset ι} {a : G₀}
+variable [GroupWithZero G₀] [SemilatticeSup G₀] {a : G₀}
 
 lemma sup'_mul₀ [MulPosReflectLT G₀] (ha : 0 ≤ a) (f : ι → G₀) (s : Finset ι) (hs) :
     s.sup' hs f * a = s.sup' hs fun i ↦ f i * a := by
@@ -71,10 +68,10 @@ lemma sup'_div₀ [MulPosReflectLT G₀] (ha : 0 ≤ a) (f : ι → G₀) (s : F
 
 end GroupWithZero
 
-lemma sup_div₀ [LinearOrderedCommGroupWithZero G₀] {a : G₀} (ha : 0 ≤ a)
+lemma sup_div₀ [LinearOrderedCommGroupWithZero G₀] (a : G₀)
     (s : Finset ι) (f : ι → G₀) : s.sup f / a = s.sup fun i ↦ f i / a := by
   obtain rfl | hs := s.eq_empty_or_nonempty
   · simp [bot_eq_zero]
-  rw [← Finset.sup'_eq_sup hs, ← Finset.sup'_eq_sup hs, sup'_div₀ (ha := ha)]
+  rw [← Finset.sup'_eq_sup hs, ← Finset.sup'_eq_sup hs, sup'_div₀ (ha := zero_le)]
 
 end Finset

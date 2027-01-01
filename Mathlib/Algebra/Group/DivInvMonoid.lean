@@ -22,8 +22,6 @@ or negation, up to `DivisionCommMonoid` and `SubtractionCommMonoid`. Group struc
 
 assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
 
-open Function
-
 variable {G : Type*}
 
 /-- The fundamental power operation in a group. `zpowRec n a = a*a*...*a` n times, for integer `n`.
@@ -55,7 +53,7 @@ theorem inv_inv (a : G) : a⁻¹⁻¹ = a :=
 end InvolutiveInv
 
 /-!
-### Design note on `DivInvMonoid`/`SubNegMonoid` and `DivisionMonoid`/`SubtractionMonoid`
+## Design note on `DivInvMonoid`/`SubNegMonoid` and `DivisionMonoid`/`SubtractionMonoid`
 
 Those two pairs of made-up classes fulfill slightly different roles.
 
@@ -142,7 +140,7 @@ also have an instance `∀ X [Cromulent X], GroupWithZero (Foo X)`. Then the
 the `(/)` coming from `Foo.Div`.
 
 In the same way, adding a `zpow` field makes it possible to avoid definitional failures
-in diamonds. See the definition of `Monoid` and Note [forgetful inheritance] for more
+in diamonds. See the definition of `Monoid` and {library_note}`forgetful inheritance` for more
 explanations on this.
 -/
 class DivInvMonoid (G : Type*) extends Monoid G, Inv G, Div G, ZPow G where
@@ -173,7 +171,7 @@ Let `foo X` be a type with a `∀ X, Sub (Foo X)` instance but no
 `Foo.Sub`.
 
 In the same way, adding a `zsmul` field makes it possible to avoid definitional failures
-in diamonds. See the definition of `AddMonoid` and Note [forgetful inheritance] for more
+in diamonds. See the definition of `AddMonoid` and {library_note}`forgetful inheritance` for more
 explanations on this.
 -/
 class SubNegMonoid (G : Type*) extends AddMonoid G, Neg G, Sub G, ZSMul G where

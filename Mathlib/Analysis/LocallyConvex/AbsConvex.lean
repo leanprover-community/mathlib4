@@ -38,9 +38,9 @@ disks, convex, balanced
 
 @[expose] public section
 
-open NormedField Set
+open Set
 
-open NNReal Pointwise
+open scoped Pointwise
 
 open scoped Topology
 
@@ -326,8 +326,7 @@ theorem convexHull_union_neg_eq_absConvexHull {s : Set E} :
       rw [← Convex.convexHull_eq (convex_convexHull ℝ (s ∪ -s))]
       exact convexHull_mono balancedHull_subset_convexHull_union_neg)
 
-variable (𝕜) {s : Set E}
-variable [NontriviallyNormedField 𝕜] [PartialOrder 𝕜] [Module 𝕜 E] [SMulCommClass ℝ 𝕜 E]
+variable {s : Set E}
 variable [UniformSpace E] [IsUniformAddGroup E] [lcs : LocallyConvexSpace ℝ E] [ContinuousSMul ℝ E]
 
 @[simp]
@@ -342,7 +341,7 @@ lemma zero_mem_absConvexHull {s : Set E} [SeminormedRing 𝕜] [PartialOrder �
     [Module 𝕜 E] [Nonempty s] : 0 ∈ absConvexHull 𝕜 s :=
   balanced_absConvexHull.zero_mem (Nonempty.mono subset_absConvexHull Set.Nonempty.of_subtype)
 
-/-- [Bourbaki, _Topological Vector Spaces_, III §1.6][bourbaki1987] -/
+/-- {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_, III §1.6] -/
 theorem isCompact_closedAbsConvexHull_of_totallyBounded {E : Type*} [AddCommGroup E] [Module ℝ E]
     [UniformSpace E] [IsUniformAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
     [QuasiCompleteSpace ℝ E] {s : Set E} (ht : TotallyBounded s) :

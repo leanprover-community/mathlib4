@@ -29,10 +29,10 @@ noncomputable section
 
 namespace Metric
 variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
-variable {s t : Set X} {ε δ : ℝ≥0∞} {x : X} {y : Y}
+variable {s t : Set X} {ε δ : ℝ≥0∞} {x : X}
 
 /-!
-### Metric-separated sets
+## Metric-separated sets
 
 In this section we define the predicate `Metric.IsSeparated` for `ε`-separated sets.
 -/
@@ -53,7 +53,7 @@ protected lemma IsSeparated.singleton : IsSeparated ε {x} := pairwise_singleton
 
 alias _root_.Set.Subsingleton.isSeparated := IsSeparated.of_subsingleton
 
-nonrec lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s := by
+lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s := by
   unfold IsSeparated at *; gconvert hs
 
 lemma IsSeparated.subset (hst : s ⊆ t) (hs : IsSeparated ε t) : IsSeparated ε s := hs.mono hst
@@ -84,7 +84,7 @@ lemma IsSeparated.image_antilipschitz {ε K₁ : ℝ≥0} {f : X → Y}
   exact ENNReal.coe_div hK₁.ne' ▸ ENNReal.div_lt_of_lt_mul hmul
 
 /-!
-### Metric separated pairs of sets
+## Metric separated pairs of sets
 
 In this section we define the predicate `Metric.AreSeparated`. We say that two sets in an
 (extended) metric space are _metric separated_ if the (extended) distance between `x ∈ s` and

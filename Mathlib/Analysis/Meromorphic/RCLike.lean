@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Meromorphic Functions over the Real and Complex Numbers
 
@@ -18,7 +15,7 @@ This file gathers results on meromorphic functions specific to the real and comp
 
 public section
 
-open Filter Set
+open Filter
 
 variable
   {𝕜 : Type*} [RCLike 𝕜]

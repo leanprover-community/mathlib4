@@ -35,7 +35,7 @@ there exists `C < ∞` such that `‖μ s‖ ≤ C` for all `s`.
 
 ## References
 
-* [J. Diestel and J.J. Uhl, Vector Measures][DiestelUhl1977]
+* {cite "DiestelUhl1977"}[J. Diestel, J. J. Uhl, _Vector Measures_]
 -/
 
 public section

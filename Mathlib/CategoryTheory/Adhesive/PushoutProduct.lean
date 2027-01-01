@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adhesive.Basic
 public import Mathlib.CategoryTheory.Monoidal.PushoutProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pushout-products in adhesive categories
 
@@ -24,7 +21,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
 
-open Limits MonoidalCategory Functor.PushoutObjObj
+open Limits Functor.PushoutObjObj
 
 namespace Functor.PushoutObjObj
 

@@ -45,7 +45,7 @@ namespace Language
 variable {L : Language.{u, v}}
 variable {α : Type u'}
 
-open FirstOrder Cardinal
+open Cardinal
 
 open Computability List Fin
 

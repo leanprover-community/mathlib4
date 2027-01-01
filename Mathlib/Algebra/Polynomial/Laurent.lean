@@ -15,9 +15,9 @@ import Mathlib.Algebra.Polynomial.Inductions
 
 We introduce Laurent polynomials over a semiring `R`.  Mathematically, they are expressions of the
 form
-$$
+$$`
 \sum_{i \in \mathbb{Z}} a_i T ^ i
-$$
+`
 where the sum extends over a finite subset of `ℤ`.  Thus, negative exponents are allowed.  The
 coefficients come from the semiring `R` and the variable `T` commutes with everything.
 
@@ -89,7 +89,7 @@ abbrev LaurentPolynomial (R : Type*) [Semiring R] :=
 @[nolint docBlame]
 scoped[LaurentPolynomial] notation:9000 R "[T;T⁻¹]" => LaurentPolynomial R
 
-open LaurentPolynomial
+open scoped LaurentPolynomial
 
 @[ext]
 theorem LaurentPolynomial.ext [Semiring R] {p q : R[T;T⁻¹]} (h : ∀ a, p.coeff a = q.coeff a) :
@@ -158,7 +158,7 @@ For these reasons, the definition of `T` is as a sequence.
 -/
 def T (n : ℤ) : R[T;T⁻¹] := .single n 1
 
-@[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if n = m then 1 else 0 :=
+@[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if m = n then 1 else 0 :=
   Finsupp.single_apply
 
 @[simp]
@@ -254,7 +254,7 @@ protected theorem induction_on {M : R[T;T⁻¹] → Prop} (p : R[T;T⁻¹]) (h_C
   ext a
   simp_rw [← single_eq_C_mul_T]
   simp only [AddMonoidAlgebra.coeff_sum, coeff_single]
-  rw [Finset.sum_apply', Finset.sum_eq_single a, single_eq_same]
+  rw [sum_apply, Finset.sum_eq_single a, single_eq_same]
   · intro b _ hb
     rw [single_eq_of_ne' hb]
   · intro ha
@@ -415,7 +415,7 @@ theorem degree_zero : degree (0 : R[T;T⁻¹]) = ⊥ :=
 theorem degree_eq_bot_iff {f : R[T;T⁻¹]} : f.degree = ⊥ ↔ f = 0 := by
   refine ⟨fun h => ?_, fun h => by rw [h, degree_zero]⟩
   ext n
-  simp only [AddMonoidAlgebra.coeff_zero, coe_zero, Pi.ofNat_apply]
+  simp only [AddMonoidAlgebra.coeff_zero, zero_apply]
   simp_rw [degree, Finset.max_eq_sup_withBot, Finset.sup_eq_bot_iff, Finsupp.mem_support_iff, Ne,
     WithBot.coe_ne_bot, imp_false, not_not] at h
   exact h n
@@ -642,8 +642,8 @@ end SMulWithZero
 
 section MulActionWithZero
 
-variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S] (f g : R[T;T⁻¹])
-  (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S]
+  (x : Sˣ)
 
 @[simp]
 theorem smeval_T_pow (n : ℤ) (x : Sˣ) : (T n : R[T;T⁻¹]).smeval x = (x ^ n).val := by
@@ -657,7 +657,7 @@ end MulActionWithZero
 
 section Module
 
-variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x : Sˣ)
 
 @[simp]
 theorem smeval_add : (f + g).smeval x = f.smeval x + g.smeval x := by

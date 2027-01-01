@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Operator.Conformal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conformal maps between inner product spaces
 
@@ -23,7 +20,7 @@ variable {E F : Type*}
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]
 variable [InnerProductSpace ℝ E] [InnerProductSpace ℝ F]
 
-open LinearIsometry ContinuousLinearMap
+open LinearIsometry
 
 open scoped RealInnerProductSpace
 
@@ -41,7 +38,7 @@ theorem isConformalMap_iff (f : E →L[ℝ] F) :
     obtain ⟨c, hc, rfl⟩ : ∃ c : ℝ, 0 < c ∧ c₁ = c * c :=
       ⟨√c₁, Real.sqrt_pos.2 hc₁, (Real.mul_self_sqrt hc₁.le).symm⟩
     refine ⟨c, hc.ne', (c⁻¹ • f : E →ₗ[ℝ] F).isometryOfInner fun u v => ?_, ?_⟩
-    · simp only [real_inner_smul_left, real_inner_smul_right, huv, mul_assoc,
-        inv_mul_cancel_left₀ hc.ne', LinearMap.smul_apply, ContinuousLinearMap.coe_coe]
+    · simp [real_inner_smul_left, real_inner_smul_right, huv, mul_assoc,
+        inv_mul_cancel_left₀ hc.ne']
     · ext1 x
       exact (smul_inv_smul₀ hc.ne' (f x)).symm

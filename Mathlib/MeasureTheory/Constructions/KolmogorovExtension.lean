@@ -29,7 +29,7 @@ second-countable and completely pseudo-metrizable (for example Polish spaces).
 
 * `projectiveFamilyContent_iUnion_eq_tsum_of_innerRegular`: the content `projectiveFamilyContent hP`
   is σ-additive if the measures `P J` are inner regular with respect to compact closed sets.
-* `isProjectiveLimit_projectiveLimit`: **Kolmogorov extension theorem**, `projectiveLimit P hP` is
+* `isProjectiveLimit_projectiveLimit`: *Kolmogorov extension theorem*, `projectiveLimit P hP` is
   the projective limit of `P`.
 -/
 
@@ -118,7 +118,7 @@ noncomputable def projectiveLimit (P : ∀ J : Finset ι, Measure (Π j : J, α 
   (projectiveFamilyContent hP).measure isSetSemiring_measurableCylinders
     generateFrom_measurableCylinders.symm.le (isSigmaSubadditive_projectiveFamilyContent hP)
 
-/-- **Kolmogorov extension theorem**: for any projective measure family `P` of finite measures,
+/-- *Kolmogorov extension theorem*: for any projective measure family `P` of finite measures,
 there exists a measure on `Π i, α i` which is the projective limit of `P`. That measure is given by
 `projectiveLimit P hP`, where `hP : IsProjectiveMeasureFamily P`.
 The projective limit is unique: see `IsProjectiveLimit.unique`.

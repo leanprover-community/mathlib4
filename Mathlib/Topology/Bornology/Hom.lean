@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Bornology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally bounded maps
 
@@ -29,7 +26,7 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-open Bornology Filter Function Set
+open Bornology Filter Function
 
 variable {F α β γ δ : Type*}
 

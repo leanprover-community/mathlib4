@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.Opposites
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Limit preservation properties of `Functor.op` and related constructions
@@ -21,8 +18,6 @@ preserve certain (co)limits and vice versa.
 public section
 
 universe w w' v₁ v₂ u₁ u₂
-
-open CategoryTheory
 
 namespace CategoryTheory.Limits
 

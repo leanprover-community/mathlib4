@@ -121,7 +121,7 @@ positive.
 This lemma is a small wrapper based on `coprime_of_probablePrime`
 -/
 theorem coprime_of_fermatPsp {n b : ℕ} (h : FermatPsp n b) (h₁ : 1 ≤ b) : Nat.Coprime n b := by
-  rcases h with ⟨hp, _, hn₂⟩
+  rcases h with ⟨hp, -, hn₂⟩
   exact coprime_of_probablePrime hp (by lia) h₁
 
 /-- All composite numbers are Fermat pseudoprimes to base 1.
@@ -196,7 +196,7 @@ private def psp_from_prime (b : ℕ) (p : ℕ) : ℕ :=
 This is a proof that the number produced using `psp_from_prime` is actually pseudoprime to base `b`.
 The primary purpose of this lemma is to help prove `exists_infinite_pseudoprimes`.
 
-We use <https://primes.utm.edu/notes/proofs/a_pseudoprimes.html> as a rough outline of the proof.
+We use {url}`https://primes.utm.edu/notes/proofs/a_pseudoprimes.html` as a rough outline of the proof.
 -/
 private theorem psp_from_prime_psp {b : ℕ} (b_ge_two : 2 ≤ b) {p : ℕ} (p_prime : p.Prime)
     (p_gt_two : 2 < p) (not_dvd : ¬p ∣ b * (b ^ 2 - 1)) : FermatPsp (psp_from_prime b p) b := by
@@ -305,7 +305,7 @@ private theorem psp_from_prime_gt_p {b : ℕ} (b_ge_two : 2 ≤ b) {p : ℕ} (p_
     lia
   exact hA.trans_le (Nat.le_mul_of_pos_right _ hB)
 
-/-- For all positive bases, there exist infinitely many **Fermat pseudoprimes** to that base.
+/-- For all positive bases, there exist infinitely many *Fermat pseudoprimes* to that base.
 Given in this form: for all numbers `b ≥ 1` and `m`, there exists a pseudoprime `n` to base `b` such
 that `m ≤ n`. This form is similar to `Nat.exists_infinite_primes`.
 -/

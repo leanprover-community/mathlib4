@@ -38,14 +38,14 @@ derived functors.
 ## TODO
 
 * Define the notion of derivability structure from
-  [the paper by Kahn and Maltsiniotis][KahnMaltsiniotis2008] using Guitart exact squares
+  {cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsiniotis] using Guitart exact squares
   and construct (pointwise) derived functors using this notion
 
 ## References
 
-* https://ncatlab.org/nlab/show/exact+square
-* [René Guitart, _Relations et carrés exacts_][Guitart1980]
-* [Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_][KahnMaltsiniotis2008]
+* {url}`https://ncatlab.org/nlab/show/exact+square`
+* {cite "Guitart1980"}[R. Guitart, _Relations et carrés exacts_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section
@@ -53,8 +53,6 @@ derived functors.
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory
-
-open Category
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃} {C₄ : Type u₄}
   [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₃} C₃] [Category.{v₄} C₄]

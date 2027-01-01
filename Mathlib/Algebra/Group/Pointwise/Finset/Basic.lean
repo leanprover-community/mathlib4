@@ -33,12 +33,13 @@ For finsets `s` and `t`:
 For `α` a semigroup/monoid, `Finset α` is a semigroup/monoid.
 As an unfortunate side effect, this means that `n • s`, where `n : ℕ`, is ambiguous between
 pointwise scaling and repeated pointwise addition; the former has `(2 : ℕ) • {1, 2} = {2, 4}`, while
-the latter has `(2 : ℕ) • {1, 2} = {2, 3, 4}`. See note [pointwise nat action].
+the latter has `(2 : ℕ) • {1, 2} = {2, 3, 4}`. See {library_note}`pointwise nat action`.
 
 ## Implementation notes
 
 We put all instances in the scope `Pointwise`, so that these instances are not available by
-default. Note that we do not mark them as reducible (as argued by note [reducible non-instances])
+default. Note that we do not mark them as reducible
+(as argued by {library_note}`reducible non-instances`)
 since we expect the scope to be open whenever the instances are actually used (and making the
 instances reducible changes the behavior of `simp`).
 
@@ -52,7 +53,7 @@ pointwise subtraction
 
 assert_not_exists Cardinal Finset.dens MonoidWithZero MulAction IsOrderedMonoid
 
-open Function MulOpposite
+open MulOpposite
 
 open scoped Pointwise
 
@@ -265,8 +266,6 @@ lemma map_op_inv (s : Finset α) : s⁻¹.map opEquiv.toEmbedding = (s.map opEqu
 
 end Inv
 
-open scoped Pointwise
-
 section InvolutiveInv
 variable [DecidableEq α] [InvolutiveInv α] {s : Finset α} {a : α}
 
@@ -304,8 +303,6 @@ lemma inv_product [DecidableEq β] [InvolutiveInv β] (s : Finset α) (t : Finse
     (s ×ˢ t)⁻¹ = s⁻¹ ×ˢ t⁻¹ := mod_cast (s : Set α).inv_prod (t : Set β)
 
 end InvolutiveInv
-
-open scoped Pointwise
 
 /-! ### Finset addition/multiplication -/
 
@@ -695,18 +692,18 @@ section Instances
 variable [DecidableEq α] [DecidableEq β]
 
 /-- Repeated pointwise multiplication (not the same as pointwise repeated multiplication!) of a
-`Finset`. See note [pointwise nat action]. -/
+`Finset`. See {library_note}`pointwise nat action`. -/
 @[to_additive (attr := instance_reducible)
 /-- Repeated pointwise addition (not the same as pointwise repeated addition!) of a `Finset`. See
-note [pointwise nat action]. -/]
+{library_note}`pointwise nat action`. -/]
 protected def npow [One α] [Mul α] : Pow (Finset α) ℕ :=
   ⟨fun s n => npowRec n s⟩
 
 /-- Repeated pointwise multiplication/division (not the same as pointwise repeated
-multiplication/division!) of a `Finset`. See note [pointwise nat action]. -/
+multiplication/division!) of a `Finset`. See {library_note}`pointwise nat action`. -/
 @[to_additive (attr := instance_reducible)
 /-- Repeated pointwise addition/subtraction (not the same as pointwise repeated
-addition/subtraction!) of a `Finset`. See note [pointwise nat action]. -/]
+addition/subtraction!) of a `Finset`. See {library_note}`pointwise nat action`. -/]
 protected def zpow [One α] [Mul α] [Inv α] : Pow (Finset α) ℤ :=
   ⟨fun s n => zpowRec npowRec n s⟩
 
@@ -888,7 +885,7 @@ theorem mem_pow {a : α} {n : ℕ} :
 @[to_additive]
 lemma card_pow_le : ∀ {n}, #(s ^ n) ≤ #s ^ n
   | 0 => by simp
-  | n + 1 => by rw [pow_succ, pow_succ]; refine card_mul_le.trans (by gcongr; exact card_pow_le)
+  | n + 1 => by rw [pow_succ, pow_succ]; exact card_mul_le.trans (by gcongr; exact card_pow_le)
 
 @[to_additive]
 theorem mul_univ_of_one_mem [Fintype α] (hs : (1 : α) ∈ s) : s * univ = univ :=
@@ -1137,7 +1134,7 @@ end Monoid
 
 section IsLeftCancelMul
 
-variable [Mul α] [IsLeftCancelMul α] [DecidableEq α] {s t : Finset α} {a : α}
+variable [Mul α] [IsLeftCancelMul α] [DecidableEq α] {s t : Finset α}
 
 @[to_additive]
 lemma Nontrivial.mul_left : t.Nontrivial → s.Nonempty → (s * t).Nontrivial := by
@@ -1174,7 +1171,7 @@ end IsLeftCancelMul
 
 section IsRightCancelMul
 
-variable [Mul α] [IsRightCancelMul α] [DecidableEq α] {s t : Finset α} {a : α}
+variable [Mul α] [IsRightCancelMul α] [DecidableEq α] {s t : Finset α}
 
 @[to_additive]
 lemma Nontrivial.mul_right : s.Nontrivial → t.Nonempty → (s * t).Nontrivial := by
@@ -1265,8 +1262,6 @@ lemma piFinset_inv [∀ i, Inv (α i)] (s : ∀ i, Finset (α i)) :
     piFinset (fun i ↦ (s i)⁻¹) = (piFinset s)⁻¹ := piFinset_image _ _
 
 end Fintype
-
-open scoped Pointwise
 
 namespace Set
 

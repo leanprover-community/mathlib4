@@ -40,12 +40,12 @@ Let `S/R` be formally unramified and essentially of finite type.
 
 ## References
 
-- [B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_][iversen]
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 @[expose] public section
 
-open Algebra Module
+open Module
 open scoped TensorProduct
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -56,7 +56,7 @@ variable (N : Type*) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R
 namespace Algebra.FormallyUnramified
 
 /--
-Proposition I.2.3 + I.2.6 of [iversen]
+Proposition I.2.3 + I.2.6 of {cite "iversen"}[Iversen 2006]
 A finite-type `R`-algebra `S` is (formally) unramified iff there exists a `t : S ⊗[R] S` satisfying
 1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
 2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
@@ -69,7 +69,7 @@ theorem iff_exists_tensorProduct [EssFiniteType R S] :
       (KaehlerDifferential.ideal_fg R S)]
   have : ∀ t : S ⊗[R] S, TensorProduct.lmul' R t = 1 ↔ 1 - t ∈ KaehlerDifferential.ideal R S := by
     intro t
-    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, RingHom.coe_coe,
+    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, AlgHom.coe_toRingHom,
       sub_eq_zero, @eq_comm S 1]
   simp_rw [this, ← KaehlerDifferential.span_range_eq_ideal]
   constructor
@@ -108,8 +108,7 @@ lemma finite_of_free_aux (I) [DecidableEq I] (b : Basis I R S)
     simp only [TensorProduct.tmul_mul_tmul, one_mul, mul_comm x (b _),
       ← show ∀ i, Finsupp.linearCombination _ b (a i) = b i * x from
           fun _ ↦ b.linearCombination_repr _]
-  conv_lhs => simp only [Finsupp.linearCombination, Finsupp.coe_lsum,
-    LinearMap.coe_smulRight, LinearMap.id_coe, id_eq, Finsupp.sum, TensorProduct.tmul_sum,
+  conv_lhs => simp only [Finsupp.linearCombination_apply, Finsupp.sum, TensorProduct.tmul_sum,
     ← TensorProduct.smul_tmul]
   have h₁ : ∀ k,
     (Finsupp.sum (Finsupp.sum f fun i y ↦ a i k • b.repr y) fun j z ↦ z • b j ⊗ₜ[R] b k) =
@@ -252,7 +251,7 @@ lemma finite_of_free [Module.Free R S] : Module.Finite R S := by
   use j, hj, i, hi
 
 /--
-Proposition I.2.3 of [iversen]
+Proposition I.2.3 of {cite "iversen"}[Iversen 2006]
 If `S` is an unramified `R`-algebra, and `M` is an `S`-module, then the map
 `S ⊗[R] M →ₗ[S] M` taking `(b, m) ↦ b • m` admits an `S`-linear section. -/
 noncomputable

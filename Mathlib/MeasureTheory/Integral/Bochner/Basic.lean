@@ -34,40 +34,40 @@ file `Mathlib/MeasureTheory/Integral/SetToL1.lean`).
 1. Basic properties of the Bochner integral on functions of type `α → E`, where `α` is a measure
    space and `E` is a real normed space.
 
-  * `integral_zero`                  : `∫ 0 ∂μ = 0`
-  * `integral_add`                   : `∫ x, f x + g x ∂μ = ∫ x, f ∂μ + ∫ x, g x ∂μ`
-  * `integral_neg`                   : `∫ x, - f x ∂μ = - ∫ x, f x ∂μ`
-  * `integral_sub`                   : `∫ x, f x - g x ∂μ = ∫ x, f x ∂μ - ∫ x, g x ∂μ`
-  * `integral_smul`                  : `∫ x, r • f x ∂μ = r • ∫ x, f x ∂μ`
-  * `integral_congr_ae`              : `f =ᵐ[μ] g → ∫ x, f x ∂μ = ∫ x, g x ∂μ`
-  * `norm_integral_le_integral_norm` : `‖∫ x, f x ∂μ‖ ≤ ∫ x, ‖f x‖ ∂μ`
+   * `integral_zero`                  : `∫ 0 ∂μ = 0`
+   * `integral_add`                   : `∫ x, f x + g x ∂μ = ∫ x, f ∂μ + ∫ x, g x ∂μ`
+   * `integral_neg`                   : `∫ x, - f x ∂μ = - ∫ x, f x ∂μ`
+   * `integral_sub`                   : `∫ x, f x - g x ∂μ = ∫ x, f x ∂μ - ∫ x, g x ∂μ`
+   * `integral_smul`                  : `∫ x, r • f x ∂μ = r • ∫ x, f x ∂μ`
+   * `integral_congr_ae`              : `f =ᵐ[μ] g → ∫ x, f x ∂μ = ∫ x, g x ∂μ`
+   * `norm_integral_le_integral_norm` : `‖∫ x, f x ∂μ‖ ≤ ∫ x, ‖f x‖ ∂μ`
 
 2. Basic order properties of the Bochner integral on functions of type `α → E`, where `α` is a
    measure space and `E` is a real ordered Banach space.
 
-  * `integral_nonneg_of_ae` : `0 ≤ᵐ[μ] f → 0 ≤ ∫ x, f x ∂μ`
-  * `integral_nonpos_of_ae` : `f ≤ᵐ[μ] 0 → ∫ x, f x ∂μ ≤ 0`
-  * `integral_mono_ae`      : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
-  * `integral_nonneg`       : `0 ≤ f → 0 ≤ ∫ x, f x ∂μ`
-  * `integral_nonpos`       : `f ≤ 0 → ∫ x, f x ∂μ ≤ 0`
-  * `integral_mono`         : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
+   * `integral_nonneg_of_ae` : `0 ≤ᵐ[μ] f → 0 ≤ ∫ x, f x ∂μ`
+   * `integral_nonpos_of_ae` : `f ≤ᵐ[μ] 0 → ∫ x, f x ∂μ ≤ 0`
+   * `integral_mono_ae`      : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
+   * `integral_nonneg`       : `0 ≤ f → 0 ≤ ∫ x, f x ∂μ`
+   * `integral_nonpos`       : `f ≤ 0 → ∫ x, f x ∂μ ≤ 0`
+   * `integral_mono`         : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
 
 3. Propositions connecting the Bochner integral with the integral on `ℝ≥0∞`-valued functions,
    which is called `lintegral` and has the notation `∫⁻`.
 
-  * `integral_eq_lintegral_pos_part_sub_lintegral_neg_part` :
-    `∫ x, f x ∂μ = ∫⁻ x, f⁺ x ∂μ - ∫⁻ x, f⁻ x ∂μ`,
-    where `f⁺` is the positive part of `f` and `f⁻` is the negative part of `f`.
-  * `integral_eq_lintegral_of_nonneg_ae`          : `0 ≤ᵐ[μ] f → ∫ x, f x ∂μ = ∫⁻ x, f x ∂μ`
+   * `integral_eq_lintegral_pos_part_sub_lintegral_neg_part` :
+     `∫ x, f x ∂μ = ∫⁻ x, f⁺ x ∂μ - ∫⁻ x, f⁻ x ∂μ`,
+     where `f⁺` is the positive part of `f` and `f⁻` is the negative part of `f`.
+   * `integral_eq_lintegral_of_nonneg_ae`          : `0 ≤ᵐ[μ] f → ∫ x, f x ∂μ = ∫⁻ x, f x ∂μ`
 
 4. (In the file `Mathlib/MeasureTheory/Integral/DominatedConvergence.lean`)
-  `tendsto_integral_of_dominated_convergence` : the Lebesgue dominated convergence theorem
+   `tendsto_integral_of_dominated_convergence` : the Lebesgue dominated convergence theorem
 
 5. (In `Mathlib/MeasureTheory/Integral/Bochner/Set.lean`) integration commutes with continuous
-  linear maps.
+   linear maps.
 
-  * `ContinuousLinearMap.integral_comp_comm`
-  * `LinearIsometry.integral_comp_comm`
+   * `ContinuousLinearMap.integral_comp_comm`
+   * `LinearIsometry.integral_comp_comm`
 
 ## Notes
 
@@ -132,8 +132,8 @@ Bochner integral, simple function, function space, Lebesgue dominated convergenc
 
 noncomputable section
 
-open Filter ENNReal EMetric Set TopologicalSpace Topology
-open scoped NNReal ENNReal MeasureTheory
+open Filter ENNReal Set TopologicalSpace Topology
+open scoped NNReal
 
 namespace MeasureTheory
 
@@ -177,10 +177,10 @@ notation3 "∫ "(...)" in "s", "r:60:(scoped f => integral (Measure.restrict vol
 
 section Properties
 
-open ContinuousLinearMap MeasureTheory.SimpleFunc
+open MeasureTheory.SimpleFunc
 
 variable [NormedSpace ℝ E]
-variable {f : α → E} {m : MeasurableSpace α} {μ : Measure α}
+variable {m : MeasurableSpace α} {μ : Measure α}
 
 section Basic
 
@@ -571,9 +571,10 @@ theorem SimpleFunc.integral_eq_sum [CompleteSpace E] (f : α →ₛ E) (hfi : In
     ∫ x, f x ∂μ = ∑ x ∈ f.range, μ.real (f ⁻¹' {x}) • x := by
   rw [← f.integral_eq_integral hfi, SimpleFunc.integral, ← SimpleFunc.integral_eq]; rfl
 
-theorem tendsto_integral_approxOn_of_measurable [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
-    {f : α → E} {s : Set E} [SeparableSpace s] (hfi : Integrable f μ) (hfm : Measurable f)
-    (hs : ∀ᵐ x ∂μ, f x ∈ closure s) {y₀ : E} (h₀ : y₀ ∈ s) (h₀i : Integrable (fun _ => y₀) μ) :
+theorem tendsto_integral_approxOn_of_measurable [CompleteSpace E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] {f : α → E} {s : Set E} [SeparableSpace s] (hfi : Integrable f μ)
+    (hfm : Measurable f) (hs : ∀ᵐ x ∂μ, f x ∈ closure s) {y₀ : E} (h₀ : y₀ ∈ s)
+    (h₀i : Integrable (fun _ => y₀) μ) :
     Tendsto (fun n => (SimpleFunc.approxOn f hfm s y₀ h₀ n).integral μ)
       atTop (𝓝 <| ∫ x, f x ∂μ) := by
   have hfi' := SimpleFunc.integrable_approxOn hfm hfi h₀ h₀i
@@ -582,7 +583,7 @@ theorem tendsto_integral_approxOn_of_measurable [CompleteSpace E] [MeasurableSpa
     hfi hfm hs h₀ h₀i
 
 theorem tendsto_integral_approxOn_of_measurable_of_range_subset
-    [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+    [CompleteSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {f : α → E} (fmeas : Measurable f) (hf : Integrable f μ) (s : Set E) [SeparableSpace s]
     (hs : range f ∪ {0} ⊆ s) :
     Tendsto (fun n => (SimpleFunc.approxOn f fmeas s 0 (hs <| by simp) n).integral μ) atTop
@@ -649,7 +650,7 @@ lemma integral_mono_measure [OrderClosedTopology E] {f : α → E} {ν : Measure
     (Eventually.of_forall <| SimpleFunc.approxOn_range_nonneg hg_nonneg n) hle
     (SimpleFunc.integrable_approxOn_range _ hfi n)
 
-variable [ClosedIciTopology E]
+variable [OrderClosedTopology E]
 
 /-- The integral of a function which is nonnegative almost everywhere is nonnegative. -/
 lemma integral_nonneg_of_ae {f : α → E} (hf : 0 ≤ᵐ[μ] f) :
@@ -769,7 +770,7 @@ theorem integral_coe_le_of_lintegral_coe_le {f : α → ℝ≥0} {b : ℝ≥0} (
     ∫ a, (f a : ℝ) ∂μ ≤ b := by
   by_cases hf : Integrable (fun a => (f a : ℝ)) μ
   · exact (lintegral_coe_le_coe_iff_integral_le hf).1 h
-  · rw [integral_undef hf]; exact b.property
+  · rw [integral_undef hf]; exact b.val_nonneg
 
 theorem integral_eq_zero_iff_of_nonneg_ae {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) :
     ∫ x, f x ∂μ = 0 ↔ f =ᵐ[μ] 0 := by
@@ -1181,7 +1182,7 @@ lemma withDensity_real_apply_eq_integral {f : α → ℝ≥0∞} {s : Set α}
   rw [withDensity_real_apply₀ f hs, ← integral_toReal hf]
   rwa [ae_restrict_iff'₀ hs]
 
-/-- **Markov's inequality** also known as **Chebyshev's first inequality**. -/
+/-- *Markov's inequality* also known as *Chebyshev's first inequality*. -/
 theorem mul_meas_ge_le_integral_of_nonneg {f : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f)
     (hf_int : Integrable f μ) (ε : ℝ) : ε * μ.real { x | ε ≤ f x } ≤ ∫ x, f x ∂μ := by
   rcases eq_top_or_lt_top (μ {x | ε ≤ f x}) with hμ | hμ
@@ -1385,7 +1386,6 @@ theorem eLpNorm_one_le_of_le {r : ℝ≥0} (hfint : Integrable f μ) (hfint' : 0
     · exact le_top
     · simp [hr]
     · simp
-  have := hμ
   rw [integral_eq_integral_pos_part_sub_integral_neg_part hfint, sub_nonneg] at hfint'
   have hposbdd : ∫ ω, max (f ω) 0 ∂μ ≤ μ.real Set.univ • (r : ℝ) := by
     rw [← integral_const]

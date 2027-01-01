@@ -31,7 +31,7 @@ This adjunction provides a framework in which several Stone-type dualities fit.
 
 ## References
 
-* [J. Picado and A. Pultr, Frames and Locales: topology without points][picado2011frames]
+* {cite "picado2011frames"}[J. Picado and A. Pultr, Frames and Locales: topology without points]
 
 ## Tags
 
@@ -40,7 +40,8 @@ topological space, frame, locale, Stone duality, adjunction, points
 
 @[expose] public section
 
-open CategoryTheory Order Set TopologicalSpace
+open Set TopologicalSpace
+open scoped CategoryTheory
 
 namespace Locale
 

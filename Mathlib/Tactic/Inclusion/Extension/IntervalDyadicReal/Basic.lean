@@ -8,14 +8,14 @@ module
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.BinarySplit
 
 /-!
-# Basic inclusion extensions for interval_dyadic_real
+# Basic inclusion extensions for `interval_dyadic_real`
 
 This file defines basic operations for the `interval_dyadic_real` inclusion family.
 -/
 
 @[expose] public section
 
-open Lean Qq
+open scoped Qq
 
 namespace Inclusion
 namespace IntervalDyadicReal

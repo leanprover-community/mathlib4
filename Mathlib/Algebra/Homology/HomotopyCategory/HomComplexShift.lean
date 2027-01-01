@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.Tactic.Linarith
 
-import Mathlib.Algebra.Module.Equiv.Basic
-
 /-! # Shifting cochains
 
 Let `C` be a preadditive category. Given two cochain complexes (indexed by `ℤ`),
@@ -26,18 +24,18 @@ This definition does not involve signs, but the analogous definition
 of `leftShiftAddEquiv K L n a n' h' : Cochain K L n ≃+ Cochain (K⟦a⟧) L n'`
 when `h' : n + a = n'` does involve signs, as we follow the conventions
 appearing in the introduction of
-[Brian Conrad's book _Grothendieck duality and base change_][conrad2000].
+{cite "conrad2000"}[Brian Conrad's book _Grothendieck duality and base change_].
 
 ## References
 
-* [Brian Conrad, Grothendieck duality and base change][conrad2000]
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 -/
 
 @[expose] public section
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory Category Preadditive
 
 universe v u
 

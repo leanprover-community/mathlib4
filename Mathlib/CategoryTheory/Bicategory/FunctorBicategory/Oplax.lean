@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Modification.Oplax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bicategories of oplax functors
 
@@ -25,8 +22,6 @@ Given bicategories `B` and `C`, we give bicategory structures on `B ⥤ᵒᵖᴸ
 namespace CategoryTheory.Oplax
 
 open Category Bicategory
-
-open scoped Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

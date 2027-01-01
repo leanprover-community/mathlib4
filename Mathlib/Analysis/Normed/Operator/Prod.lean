@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operator norm: Cartesian products
 
@@ -20,8 +17,6 @@ Interaction of operator norm with Cartesian products.
 @[expose] public section
 
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
-
-open Set Real ContinuousLinearMap
 
 section SemiNormed
 
@@ -62,7 +57,7 @@ theorem opNorm_prod (f : E →L[𝕜] F) (g : E →L[𝕜] G) : ‖f.prod g‖ =
 
 @[simp]
 theorem opNNNorm_prod (f : E →L[𝕜] F) (g : E →L[𝕜] G) : ‖f.prod g‖₊ = ‖(f, g)‖₊ :=
-  Subtype.ext <| opNorm_prod f g
+  Nonneg.ext <| opNorm_prod f g
 
 /-- `ContinuousLinearMap.prod` as a `LinearIsometryEquiv`. -/
 noncomputable def prodₗᵢ (R : Type*)
