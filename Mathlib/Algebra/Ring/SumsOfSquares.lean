@@ -240,7 +240,7 @@ theorem IsSumSq.nonneg {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrdered
   | zero          => simp
   | sq_add hx _ h => exact add_nonneg (IsSquare.nonneg hx) h
 
-theorem isSumSq_iff_eq_sum_mul_self [AddCommMonoid R] [Mul R] {a : R} :
+theorem isSumSq_iff_eq_multisetSum_map_mul_self [AddCommMonoid R] [Mul R] {a : R} :
     IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x * x).sum := by
   refine ⟨fun h ↦ ?_, by aesop⟩
   induction h with
@@ -249,6 +249,6 @@ theorem isSumSq_iff_eq_sum_mul_self [AddCommMonoid R] [Mul R] {a : R} :
     obtain ⟨s, rfl⟩ := hd
     exact ⟨s.cons b, by simp⟩
 
-theorem isSumSq_iff_eq_sum_sq [AddCommMonoid R] [Monoid R] {a : R} :
+theorem isSumSq_iff_eq_multisetSum_map_sq [AddCommMonoid R] [Monoid R] {a : R} :
     IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x ^ 2).sum := by
-  simpa [sq] using isSumSq_iff_eq_sum_mul_self
+  simpa [sq] using isSumSq_iff_eq_multisetSum_map_mul_self
