@@ -34,8 +34,6 @@ universe w
 
 namespace CategoryTheory.ObjectProperty
 
-open Limits
-
 variable {C : Type*} [Category* C]
 
 /-- For a property of object `P : ObjectProperty C` and a regular cardinal `κ`,

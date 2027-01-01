@@ -29,11 +29,9 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 
 @[expose] public section
 
-variable {ι α β : Type*}
+variable {ι α : Type*}
 
 open Set Function
-
-open scoped Pointwise
 
 section Semiring
 
@@ -211,7 +209,7 @@ end CommSemiring
 
 section DivisionSemiring
 
-variable {K : Type*} [DivisionSemiring K] (I : Ideal K)
+variable {K : Type*} [DivisionSemiring K]
 
 namespace Ideal
 

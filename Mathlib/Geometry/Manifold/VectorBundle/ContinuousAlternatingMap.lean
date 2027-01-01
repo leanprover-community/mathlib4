@@ -30,7 +30,7 @@ noncomputable section
 
 open Bundle Set OpenPartialHomeomorph ContinuousAlternatingMap Pretrivialization FiberBundle
 
-open scoped Manifold Bundle Topology
+open scoped Manifold Topology
 
 section
 
@@ -343,16 +343,13 @@ and three vector bundles `E₁`, `E₂` and `E₃` over `B` (with model fibers `
 
 Also a second manifold `M`, which will be the source of all our maps.
 -/
-variable {𝕜 B F₁ F₂ F₃ M ι : Type*} [Fintype ι] [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
+variable {𝕜 B F₁ F₂ M ι : Type*} [Fintype ι] [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
   {E₁ : B → Type*}
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
   [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
   {E₂ : B → Type*} [∀ x, AddCommGroup (E₂ x)]
   [∀ x, Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
   [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
-  {E₃ : B → Type*} [∀ x, AddCommGroup (E₃ x)]
-  [∀ x, Module 𝕜 (E₃ x)] [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
-  [TopologicalSpace (TotalSpace F₃ E₃)] [∀ x, TopologicalSpace (E₃ x)]
   {EB : Type*}
   [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B] [ChartedSpace HB B] {EM : Type*}
@@ -360,7 +357,6 @@ variable {𝕜 B F₁ F₂ F₃ M ι : Type*} [Fintype ι] [NontriviallyNormedFi
   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
-  [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
   {b : M → B} {v : ι → Π x, E₁ (b x)} {s : Set M} {x : M}
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   {ϕ : Π x, (E₁ (b x) [⋀^ι]→L[𝕜] E₂ (b x))}

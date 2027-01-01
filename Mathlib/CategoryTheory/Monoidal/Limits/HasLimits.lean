@@ -27,7 +27,7 @@ universe v v₁ u u₁
 
 namespace CategoryTheory.MonoidalCategory
 
-open Limits MonoidalCategory
+open Limits
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 

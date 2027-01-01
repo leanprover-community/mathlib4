@@ -20,11 +20,9 @@ assert_not_exists WithTop
 
 universe u v w x
 
-open Set Set.Notation
+open Set
 
 section Equiv
-
-variable {α : Sort u} {β : Sort v}
 
 @[simp]
 theorem Equiv.asEmbedding_range {α β : Sort _} {p : β → Prop} (e : α ≃ Subtype p) :

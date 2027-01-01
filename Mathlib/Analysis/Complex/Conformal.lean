@@ -70,7 +70,7 @@ theorem isConformalMap_complex_linear {map : ℂ →L[ℂ] E} (nonzero : map ≠
     simpa only [ContinuousLinearMap.ext_ring_iff, Ne, norm_eq_zero] using! nonzero
   refine ⟨‖map 1‖, minor₁, ⟨‖map 1‖⁻¹ • ((map : ℂ →ₗ[ℂ] E) : ℂ →ₗ[ℝ] E), ?_⟩, ?_⟩
   · intro x
-    simp only [LinearMap.smul_apply]
+    simp only [smul_apply]
     have : x = x • (1 : ℂ) := by rw [smul_eq_mul, mul_one]
     nth_rw 1 [this]
     rw [LinearMap.coe_restrictScalars]
@@ -86,8 +86,6 @@ theorem isConformalMap_complex_linear_conj {map : ℂ →L[ℂ] E} (nonzero : ma
 end ConformalIntoComplexNormed
 
 section ConformalIntoComplexPlane
-
-open ContinuousLinearMap
 
 variable {g : ℂ →L[ℝ] ℂ}
 
@@ -169,8 +167,6 @@ end Conformality
 -/
 
 section CauchyRiemann
-
-open Complex
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]

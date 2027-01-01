@@ -29,7 +29,7 @@ reduce imports.
 
 @[expose] public section
 
-open Finsupp Function
+open Finsupp
 
 variable {ι μ : Type*}
 

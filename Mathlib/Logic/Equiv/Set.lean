@@ -30,8 +30,6 @@ open Function Set
 
 universe u v w z
 
-variable {α : Sort u} {β : Sort v} {γ : Sort w}
-
 namespace EquivLike
 
 @[simp]

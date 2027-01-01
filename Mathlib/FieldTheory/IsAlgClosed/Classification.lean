@@ -30,8 +30,6 @@ This file contains results related to classifying algebraically closed fields.
 
 universe u v w
 
-open scoped Cardinal Polynomial
-
 open Cardinal
 
 namespace IsAlgClosed
@@ -45,15 +43,12 @@ variable [Field K] [Algebra R K]
 variable [Field L] [Algebra R L]
 variable {ι : Type*} (v : ι → K)
 variable {κ : Type*} (w : κ → L)
-variable (hv : AlgebraicIndependent R v)
 
 theorem isAlgClosure_of_transcendence_basis [IsAlgClosed K] (hv : IsTranscendenceBasis R v) :
     IsAlgClosure (Algebra.adjoin R (Set.range v)) K :=
   letI := RingHom.domain_nontrivial (algebraMap R K)
   { isAlgClosed := by infer_instance
     isAlgebraic := hv.isAlgebraic }
-
-variable (hw : AlgebraicIndependent R w)
 
 /-- setting `R` to be `ZMod (ringChar R)` this result shows that if two algebraically
 closed fields have equipotent transcendence bases and the same characteristic then they are

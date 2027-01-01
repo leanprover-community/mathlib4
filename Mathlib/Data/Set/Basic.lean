@@ -65,7 +65,7 @@ universe u v
 
 namespace Set
 
-variable {α : Type u} {s t : Set α}
+variable {α : Type u}
 
 /-- Membership as an equivalence between sets and predicates. -/
 @[simps]
@@ -174,7 +174,7 @@ theorem Subtype.mem {α : Type*} {s : Set α} (p : s) : (p : α) ∈ s :=
 
 namespace Set
 
-variable {α : Type u} {β : Type v} {a b : α} {s s₁ s₂ t t₁ t₂ u : Set α}
+variable {α : Type u} {a : α} {s s₁ s₂ t t₁ t₂ u : Set α}
 
 instance : Inhabited (Set α) :=
   ⟨∅⟩
@@ -1111,7 +1111,7 @@ noncomputable instance decidableEq : DecidableEq (Set α) := Classical.typeDecid
 
 end Set
 
-variable {α : Type*} {s : Set α}
+variable {α : Type*}
 
 namespace Equiv
 

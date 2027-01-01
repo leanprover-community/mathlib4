@@ -27,7 +27,7 @@ We also show that an irreducible real polynomial has degree at most two.
 
 public section
 
-open Polynomial Bornology Complex
+open Polynomial Complex
 
 open scoped ComplexConjugate
 

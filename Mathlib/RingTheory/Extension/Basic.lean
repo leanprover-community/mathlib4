@@ -33,7 +33,7 @@ public import Mathlib.RingTheory.Localization.Defs
 
 universe w u v
 
-open TensorProduct MvPolynomial
+open TensorProduct
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
@@ -243,7 +243,7 @@ lemma Hom.toAlgHom_ofAlgHom [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTowe
     (Hom.ofAlgHom f H).toAlgHom = f :=
   rfl
 
-variable (P P')
+variable (P)
 
 /-- The identity hom. -/
 @[simps]
@@ -252,7 +252,7 @@ protected noncomputable def Hom.id : Hom P P := ⟨RingHom.id _, by simp, by sim
 @[simp]
 lemma Hom.toAlgHom_id : Hom.toAlgHom (.id P) = AlgHom.id _ _ := by ext1; simp
 
-variable {P P' P''}
+variable {P P''}
 
 variable [IsScalarTower R R' R''] [IsScalarTower S S' S''] in
 /-- The composition of two homs. -/

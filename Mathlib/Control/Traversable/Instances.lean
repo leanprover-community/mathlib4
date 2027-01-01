@@ -67,7 +67,7 @@ section
 
 variable [LawfulApplicative G]
 
-open Applicative Functor List
+open Functor
 
 protected theorem id_traverse {α} (xs : List α) : (List.traverse pure xs : Id _) = pure xs := by
   induction xs <;> simp! [*, List.traverse, functor_norm]
@@ -136,7 +136,7 @@ variable {σ : Type u}
 variable {F G : Type u → Type u}
 variable [Applicative F] [Applicative G]
 
-open Applicative Functor
+open Functor
 
 protected theorem traverse_map {α β γ : Type u} (g : α → β) (f : β → G γ) (x : σ ⊕ α) :
     Sum.traverse f (g <$> x) = Sum.traverse (f ∘ g) x := by

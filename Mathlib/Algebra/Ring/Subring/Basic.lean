@@ -63,7 +63,6 @@ variable {R : Type u} {S : Type v} {T : Type w} [NonAssocRing R]
 variable [NonAssocRing S] [NonAssocRing T]
 
 namespace Subring
-variable {s : Subring R}
 
 @[gcongr, mono]
 theorem toSubsemiring_strictMono : StrictMono (toSubsemiring : Subring R → Subsemiring R) :=
@@ -811,8 +810,6 @@ end Subring
 
 namespace RingHom
 
-variable {s : Subring R}
-
 open Subring
 
 /--
@@ -1003,8 +1000,6 @@ def restrict {R : Type u} {S : Type v} [NonAssocSemiring R] [NonAssocSemiring S]
 end RingEquiv
 
 namespace Subring
-
-variable {s : Set R}
 
 @[elab_as_elim]
 protected theorem InClosure.recOn {R} [Ring R] {s : Set R}

@@ -104,7 +104,7 @@ lemma sheafCompose_comp :
 
 namespace GrothendieckTopology.Cover
 
-variable (F G) {J}
+variable (F) {J}
 variable (P : Cᵒᵖ ⥤ A) {X : C} (S : J.Cover X)
 
 set_option backward.defeqAttrib.useBackward true in

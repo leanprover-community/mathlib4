@@ -45,8 +45,8 @@ This file introduces versions of `WellFounded` and `WellQuasiOrdered` for sets.
 
 ## References
 
-* {cite "Higman52"}[Higman, _Ordering by Divisibility in Abstract Algebras_]
-* {cite "Nash-Williams63"}[Nash-Williams, _On Well-Quasi-Ordering Finite Trees_]
+* {cite "Higman52"}[G. Higman, _Ordering by Divisibility in Abstract Algebras_]
+* {cite "Nash-Williams63"}[C. St. J. A. Nash-Williams, _On Well-Quasi-Ordering Finite Trees_]
 -/
 
 @[expose] public section
@@ -75,7 +75,7 @@ variable {r r' : α → α → Prop}
 
 section AnyRel
 
-variable {f : β → α} {s t : Set α} {x y : α}
+variable {f : β → α} {s t : Set α} {x : α}
 
 theorem wellFoundedOn_iff :
     s.WellFoundedOn r ↔ WellFounded fun a b : α => r a b ∧ a ∈ s ∧ b ∈ s :=

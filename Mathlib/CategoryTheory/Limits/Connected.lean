@@ -32,7 +32,7 @@ noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category CategoryTheory.Limits
 
 namespace CategoryTheory
 

@@ -147,7 +147,7 @@ end Random
 
 namespace IO
 
-variable {m : Type* → Type*} {m₀ : Type → Type}
+variable {m₀ : Type → Type}
 variable [Monad m] [MonadLiftT (ST RealWorld) m₀] [ULiftable m₀ m]
 
 /--

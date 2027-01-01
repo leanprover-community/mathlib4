@@ -20,7 +20,8 @@ This file provides tooling to use the Katona circle method, which is double-coun
 
 @[expose] public section
 
-open Fintype Finset Nat
+open Fintype Finset
+open scoped Nat
 
 variable {X : Type*} [Fintype X]
 

@@ -35,7 +35,7 @@ Then we extend the valuation given on `K` to a valuation on `hat K`.
 
 open Filter Set
 
-open Topology
+open scoped Topology
 
 section DivisionRing
 
@@ -79,9 +79,7 @@ instance (priority := 100) ValuedRing.separated [Valued K Γ₀] : T0Space K := 
 
 section
 
-open WithZeroTopology
-
-open Valued
+open scoped WithZeroTopology
 
 theorem Valued.continuous_valuation [hv : Valued K Γ₀] :
     Continuous (v.restrict : K → hv.v.ValueGroup₀) := by

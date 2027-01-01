@@ -24,7 +24,7 @@ various instances.
 
 noncomputable section
 
-open Complex Filter Function Set TopologicalSpace Topology
+open Complex Function Set TopologicalSpace Topology
 
 open scoped ComplexConjugate
 

@@ -119,7 +119,7 @@ def nonZeroSMulDivisors (M₀ : Type*) [MonoidWithZero M₀] (M : Type*) [Zero M
 /-- The notation for the submonoid of non-zero smul-divisors. -/
 scoped[nonZeroSMulDivisors] notation:9000 M₀ "⁰[" M "]" => nonZeroSMulDivisors M₀ M
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 section MonoidWithZero
 variable {F M₀ M₀' : Type*} [MonoidWithZero M₀] [MonoidWithZero M₀'] {r x y : M₀}
@@ -362,15 +362,13 @@ end GroupWithZero
 
 section nonZeroSMulDivisors
 
-open nonZeroSMulDivisors
+open scoped nonZeroSMulDivisors
 
 variable {M₀ M : Type*} [MonoidWithZero M₀] [Zero M] [MulAction M₀ M] {x : M₀}
 
 lemma mem_nonZeroSMulDivisors_iff : x ∈ M₀⁰[M] ↔ ∀ (m : M), x • m = 0 → m = 0 := Iff.rfl
 
 end nonZeroSMulDivisors
-
-open scoped nonZeroDivisors
 
 variable {M₀}
 

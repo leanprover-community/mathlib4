@@ -312,8 +312,6 @@ theorem ContinuousLinearMap.isBoundedLinearMap (f : E →L[𝕜] F) : IsBoundedL
 
 namespace IsBoundedLinearMap
 
-variable {f : E → F}
-
 /-- A map between normed spaces is linear and continuous if and only if it is bounded. -/
 theorem isLinearMap_and_continuous_iff_isBoundedLinearMap (f : E → F) :
     IsLinearMap 𝕜 f ∧ Continuous f ↔ IsBoundedLinearMap 𝕜 f where
@@ -472,6 +470,9 @@ theorem ContinuousWithinAt.clm_comp {g : X → F →L[𝕜] G} {f : X → E →L
 theorem Continuous.clm_apply {f : X → E →L[𝕜] F} {g : X → E}
     (hf : Continuous f) (hg : Continuous g) : Continuous (fun x ↦ f x (g x)) :=
   isBoundedBilinearMap_apply.continuous.comp₂ hf hg
+
+instance : ContinuousEval (E →L[𝕜] F) E F where
+  continuous_eval := Continuous.clm_apply continuous_fst continuous_snd
 
 @[fun_prop]
 theorem ContinuousOn.clm_apply {f : X → E →L[𝕜] F} {g : X → E}

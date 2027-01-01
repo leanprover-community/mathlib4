@@ -703,8 +703,6 @@ theorem toIocMod_le_toIcoMod_add (a b : α) : toIocMod hp a b ≤ toIcoMod hp a 
 
 end IcoIoc
 
-open AddCommGroup
-
 theorem toIcoMod_eq_self : toIcoMod hp a b = b ↔ b ∈ Set.Ico a (a + p) := by
   rw [toIcoMod_eq_iff, and_iff_left]
   exact ⟨0, by simp⟩
@@ -1399,7 +1397,7 @@ end LinearOrderedField
 
 section Union
 
-open Set Int
+open Set
 
 section LinearOrderedAddCommGroup
 

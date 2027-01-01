@@ -32,7 +32,7 @@ We define the subsheaf of a type-valued presheaf.
 
 universe w v u
 
-open Opposite CategoryTheory
+open Opposite
 
 namespace CategoryTheory
 

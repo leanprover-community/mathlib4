@@ -34,7 +34,7 @@ namespace Cardinal
 
 universe u
 
-variable {a b : Cardinal.{u}} {n m : ℕ}
+variable {a : Cardinal.{u}} {n : ℕ}
 
 instance : Unique Cardinal.{u}ˣ where
   default := 1

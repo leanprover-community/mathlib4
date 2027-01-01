@@ -45,7 +45,7 @@ open MeasureTheory Filter Finset
 
 noncomputable section
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal
+open scoped ENNReal NNReal
 
 namespace ProbabilityTheory
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {X Y : Ω → ℝ} {μ : Measure Ω}

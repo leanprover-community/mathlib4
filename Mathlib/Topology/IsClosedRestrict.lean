@@ -26,7 +26,7 @@ with `X = Sᶜ.domRestrict '' s` and `Y = Π i : S, α i`.
 
 open Set
 
-variable {ι : Type*} {α : ι → Type*} {s : Set (Π i, α i)} {i : ι} {S : Set ι}
+variable {ι : Type*} {α : ι → Type*} {s : Set (Π i, α i)} {S : Set ι}
 
 namespace Topology
 

@@ -44,11 +44,12 @@ build the general theory. We do not define it here.
 
 noncomputable section
 
-variable {𝕜 𝕜' E F G : Type*}
+variable {𝕜 E F G : Type*}
 
-open NNReal Filter ENNReal Set Asymptotics
+open Filter ENNReal Set Asymptotics
+open scoped NNReal
 
-open scoped Topology Pointwise
+open scoped Topology
 
 namespace FormalMultilinearSeries
 

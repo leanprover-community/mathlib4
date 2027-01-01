@@ -27,7 +27,7 @@ finiteness of the class group for number fields and function fields.
 
 @[expose] public section
 
-open Module Ring
+open Module
 open scoped nonZeroDivisors
 
 namespace ClassGroup

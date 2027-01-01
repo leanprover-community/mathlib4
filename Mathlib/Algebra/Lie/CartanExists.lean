@@ -33,17 +33,14 @@ namespace LieAlgebra
 
 section CommRing
 
-variable {K R L M : Type*}
-variable [Field K] [CommRing R]
-variable [LieRing L] [LieAlgebra K L] [LieAlgebra R L]
+variable {R L M : Type*}
+variable [CommRing R]
+variable [LieRing L] [LieAlgebra R L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
-variable [Module.Finite K L]
 variable [Module.Finite R L] [Module.Free R L]
 variable [Module.Finite R M] [Module.Free R M]
 
-open Module LieSubalgebra Module.Free Polynomial
-
-variable (K)
+open Module Module.Free Polynomial
 
 namespace engel_isBot_of_isMin
 
@@ -66,7 +63,7 @@ variable (R M)
 
 variable (x y : L)
 
-open LieModule LinearMap
+open LinearMap
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "φ" => LieModule.toEnd R L M

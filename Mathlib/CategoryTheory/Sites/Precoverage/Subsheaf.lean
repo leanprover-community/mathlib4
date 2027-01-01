@@ -64,8 +64,6 @@ def subsheafify (𝒮 : ∀ Z : C, Set (F.obj (.op Z))) : Subfunctor F where
   obj U := { x | K.SubsheafClosure 𝒮 U.unop x }
   map _ _ ht := .restrict _ ht
 
-variable (𝒮 : ∀ Z : C, Set (F.obj (.op Z)))
-
 /-- If `F` is a sheaf for `R` and `R ∈ K X`, then the `K`-sheafification of `𝒮` is a
 sheaf for `R`. -/
 lemma isSheafFor_subsheafify (𝒮 : ∀ Z : C, Set (F.obj (.op Z))) {X : C} {R : Presieve X}

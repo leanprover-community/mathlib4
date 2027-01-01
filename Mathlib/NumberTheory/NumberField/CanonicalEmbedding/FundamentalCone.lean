@@ -41,7 +41,7 @@ variable (K : Type*) [Field K]
 
 namespace NumberField.mixedEmbedding
 
-open NumberField NumberField.InfinitePlace
+open NumberField.InfinitePlace
 
 noncomputable section UnitSMul
 

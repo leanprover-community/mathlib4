@@ -67,7 +67,8 @@ universe u
 
 variable {K : Type u} [Field K]
 
-open Polynomial IntermediateField AdjoinRoot
+open Polynomial AdjoinRoot
+open scoped IntermediateField
 
 section Splits
 

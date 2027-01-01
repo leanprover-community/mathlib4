@@ -35,7 +35,7 @@ Let `G` be a group acting on a type `α`.
 
 public section
 
-open scoped Pointwise Cardinal
+open scoped Pointwise
 
 namespace MulAction
 

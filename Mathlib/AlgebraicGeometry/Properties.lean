@@ -29,7 +29,7 @@ public section
 
 universe u
 
-open TopologicalSpace Opposite CategoryTheory CategoryTheory.Limits TopCat Topology
+open TopologicalSpace Opposite CategoryTheory TopCat Topology
 
 namespace AlgebraicGeometry
 

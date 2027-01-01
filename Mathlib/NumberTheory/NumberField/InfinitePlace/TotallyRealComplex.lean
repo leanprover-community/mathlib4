@@ -209,8 +209,6 @@ section TotallyComplexField
 ## Totally complex number fields
 -/
 
-open InfinitePlace
-
 /--
 A field `K` is totally complex if all of its infinite places are complex.
 -/

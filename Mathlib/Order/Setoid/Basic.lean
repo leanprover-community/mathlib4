@@ -575,7 +575,7 @@ noncomputable def comapQuotientEquiv (f : α → β) (r : Setoid β) :
   (Quotient.congrRight <| Setoid.ext_iff.1 comap_eq).trans <| quotientKerEquivRange <|
     Quotient.mk'' ∘ f
 
-variable (r f)
+variable (r)
 
 /-- The third isomorphism theorem for sets. -/
 def quotientQuotientEquivQuotient (s : Setoid α) (h : r ≤ s) :
@@ -590,10 +590,6 @@ def quotientQuotientEquivQuotient (s : Setoid α) (h : r ≤ s) :
   left_inv x :=
     Quotient.inductionOn x fun y => Quotient.inductionOn y fun w => by change ⟦_⟧ = _; rfl
   right_inv x := Quotient.inductionOn x fun y => by change ⟦_⟧ = _; rfl
-
-variable {r f}
-
-open Quotient
 
 /-- Given an equivalence relation `r` on `α`, the order-preserving bijection between the set of
 equivalence relations containing `r` and the equivalence relations on the quotient of `α` by `r`. -/

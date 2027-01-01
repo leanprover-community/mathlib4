@@ -63,8 +63,6 @@ local postfix:max "⋆" => star
 
 section
 
-open scoped Topology ENNReal
-
 open Filter ENNReal spectrum CStarRing NormedSpace
 
 section UnitarySpectrum
@@ -317,10 +315,6 @@ end StarAlgEquiv
 end
 
 namespace WeakDual
-
-open Complex
-
-open scoped ComplexStarModule
 
 variable {F A : Type*} [CStarAlgebra A] [FunLike F A ℂ] [hF : AlgHomClass F ℂ A ℂ]
 

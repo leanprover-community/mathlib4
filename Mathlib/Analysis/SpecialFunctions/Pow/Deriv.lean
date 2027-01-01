@@ -24,7 +24,7 @@ We also prove differentiability and provide derivatives for the power functions 
 
 public section
 
-open scoped Real Topology NNReal ENNReal
+open scoped Real Topology
 open Filter
 
 namespace Complex
@@ -321,7 +321,7 @@ theorem deriv_cpow_const (hf : DifferentiableAt ℂ f x) (hx : f x ∈ Complex.s
   (hf.hasDerivAt.cpow_const hx).deriv
 
 theorem isTheta_deriv_ofReal_cpow_const_atTop {c : ℂ} (hc : c ≠ 0) :
-    deriv (fun (x : ℝ) => (x : ℂ) ^ c) =Θ[atTop] fun x => x ^ (c.re - 1) := by
+    deriv (fun (x : ℝ) => (x : ℂ) ^ c) =Θ[atTop] fun x => x ^ (c.re - 1) :=
   calc
     _ =ᶠ[atTop] fun x : ℝ ↦ c * x ^ (c - 1) := by
       filter_upwards [eventually_ne_atTop 0] with x hx using by rw [deriv_ofReal_cpow_const c hx]
@@ -353,7 +353,7 @@ end deriv
 
 namespace Real
 
-variable {x y : ℝ}
+variable {x : ℝ}
 
 /-- `(x, y) ↦ x ^ y` is strictly differentiable at `p : ℝ × ℝ` such that `0 < p.fst`. -/
 theorem hasStrictFDerivAt_rpow_of_pos (p : ℝ × ℝ) (hp : 0 < p.1) :
@@ -451,8 +451,6 @@ theorem hasStrictDerivAt_const_rpow_of_neg {a x : ℝ} (ha : a < 0) :
 end Real
 
 namespace Real
-
-variable {x y : ℝ}
 
 theorem hasDerivAt_rpow_const {x p : ℝ} (h : x ≠ 0 ∨ 1 ≤ p) :
     HasDerivAt (fun x => x ^ p) (p * x ^ (p - 1)) x := by
@@ -679,7 +677,7 @@ end fderiv
 
 section deriv
 
-variable {f g : ℝ → ℝ} {f' g' x y p : ℝ} {s : Set ℝ}
+variable {f g : ℝ → ℝ} {f' g' x p : ℝ} {s : Set ℝ}
 
 theorem HasDerivWithinAt.rpow (hf : HasDerivWithinAt f f' s x) (hg : HasDerivWithinAt g g' s x)
     (h : 0 < f x) : HasDerivWithinAt (fun x => f x ^ g x)
@@ -721,7 +719,7 @@ theorem deriv_norm_ofReal_cpow (c : ℂ) {t : ℝ} (ht : 0 < t) :
     rw [Complex.norm_cpow_eq_rpow_re_of_pos hx]
 
 lemma isTheta_deriv_rpow_const_atTop {p : ℝ} (hp : p ≠ 0) :
-    deriv (fun (x : ℝ) ↦ x ^ p) =Θ[atTop] fun x => x ^ (p - 1) := by
+    deriv (fun (x : ℝ) ↦ x ^ p) =Θ[atTop] fun x => x ^ (p - 1) :=
   calc deriv (fun (x : ℝ) ↦ x ^ p) = fun x => p * x ^ (p - 1) := Real.deriv_rpow_const' p
     _ =Θ[atTop] fun x ↦ x ^ (p - 1) :=
       Asymptotics.IsTheta.const_mul_left hp Asymptotics.isTheta_rfl

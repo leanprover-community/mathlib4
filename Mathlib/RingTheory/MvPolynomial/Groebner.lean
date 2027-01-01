@@ -44,8 +44,6 @@ namespace MonomialOrder
 
 open MvPolynomial
 
-open scoped MonomialOrder
-
 variable {σ : Type*} {m : MonomialOrder σ} {R : Type*} [CommRing R]
 
 variable (m) in

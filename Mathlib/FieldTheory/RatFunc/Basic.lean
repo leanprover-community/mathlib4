@@ -301,11 +301,7 @@ instance instCommRing : CommRing K⟮X⟯ :=
     right_distrib := by frac_tac
     npow := npowRec }
 
-variable {K}
-
 section LiftHom
-
-open RatFunc
 
 variable {G₀ L R S F : Type*} [CommGroupWithZero G₀] [Field L] [CommRing R] [CommRing S]
 variable [FunLike F R[X] S[X]]
@@ -469,8 +465,6 @@ theorem liftRingHom_injective [Nontrivial R] (φ : R[X] →+* L) (hφ : Function
   liftMonoidWithZeroHom_injective _ hφ
 
 end LiftHom
-
-variable (K)
 
 @[stacks 09FK]
 instance instField [IsDomain K] : Field K⟮X⟯ where
@@ -844,7 +838,7 @@ section NumDenom
 
 /-! ### Numerator and denominator -/
 
-open GCDMonoid Polynomial
+open Polynomial
 
 variable [Field K]
 

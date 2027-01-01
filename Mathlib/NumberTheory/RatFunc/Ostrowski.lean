@@ -26,7 +26,7 @@ valuation at infinity `FunctionField.inftyValuation K`.
 
 @[expose] public noncomputable section
 
-open Multiplicative WithZero
+open WithZero
 
 variable {K Γ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ] {v : Valuation (RatFunc K) Γ}
 

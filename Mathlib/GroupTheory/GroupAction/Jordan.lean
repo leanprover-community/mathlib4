@@ -47,8 +47,6 @@ public section
 
 open MulAction SubMulAction Subgroup
 
-open scoped Pointwise
-
 section Jordan
 
 variable {G α : Type*} [Group G] [MulAction G α]
@@ -89,8 +87,6 @@ theorem normalClosure_of_stabilizer_eq_top (hsn' : 2 < ENat.card α)
     rw [← hgbc, SetLike.val_smul, ← hinvab, inv_smul_eq_iff, eq_comm]
     simp only [subgroup_smul_def, smul_smul, ← mul_assoc, ← mem_stabilizer_iff]
     exact hyp (normalClosure_normal.conj_mem g (le_normalClosure hg) h)
-
-open MulAction.IsPreprimitive
 
 open scoped Pointwise
 
@@ -281,8 +277,6 @@ end Jordan
 section Subgroups
 
 namespace Equiv.Perm
-
-open Equiv
 
 variable {α : Type*}
 

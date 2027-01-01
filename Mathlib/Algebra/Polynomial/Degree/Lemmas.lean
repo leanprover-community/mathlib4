@@ -17,13 +17,13 @@ Some of the main results include
 
 public section
 
-open AddMonoidAlgebra Finset Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 
 universe u v w
 
-variable {R : Type u} {S : Type v} {ι : Type w} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v} {a : R} {m n : ℕ}
 
 section Semiring
 

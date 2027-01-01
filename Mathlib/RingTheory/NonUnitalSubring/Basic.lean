@@ -67,7 +67,7 @@ universe u v w
 
 section Basic
 
-variable {R : Type u} {S : Type v} [NonUnitalNonAssocRing R]
+variable {R : Type u} [NonUnitalNonAssocRing R]
 
 namespace NonUnitalSubring
 

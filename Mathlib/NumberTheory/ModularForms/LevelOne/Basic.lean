@@ -23,8 +23,9 @@ Finite-dimensionality of these spaces is proved in a later file
 
 public section
 
-open UpperHalfPlane ModularGroup SlashInvariantForm ModularForm Complex
-  CongruenceSubgroup Real Function SlashInvariantFormClass ModularFormClass Periodic
+open UpperHalfPlane ModularGroup SlashInvariantForm Complex CongruenceSubgroup Real Function
+  ModularFormClass Periodic
+open scoped ModularForm
 
 open scoped MatrixGroups
 

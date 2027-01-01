@@ -28,9 +28,9 @@ probability measure, Dirac delta, embedding
 
 @[expose] public section
 
-open Topology Filter Set ENNReal NNReal BoundedContinuousFunction
+open Topology Filter Set
 
-open scoped Topology ENNReal NNReal BoundedContinuousFunction
+open scoped ENNReal NNReal BoundedContinuousFunction
 
 lemma CompletelyRegularSpace.exists_BCNN {X : Type*} [TopologicalSpace X] [CompletelyRegularSpace X]
     {K : Set X} (K_closed : IsClosed K) {x : X} (x_notin_K : x ∉ K) :

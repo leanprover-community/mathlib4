@@ -25,7 +25,7 @@ subset of the complex plane.
 
 @[expose] public section
 
-open Set Metric Filter Complex
+open Metric Filter
 
 open scoped Real Topology
 

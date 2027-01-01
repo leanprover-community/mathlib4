@@ -21,9 +21,9 @@ stating that for a subspace `K` of `E` such that `K` admits an orthogonal projec
 
 public section
 
-variable {𝕜 E F : Type*} [RCLike 𝕜]
-variable [NormedAddCommGroup E] [NormedAddCommGroup F]
-variable [InnerProductSpace 𝕜 E] [InnerProductSpace ℝ F]
+variable {𝕜 E : Type*} [RCLike 𝕜]
+variable [NormedAddCommGroup E]
+variable [InnerProductSpace 𝕜 E]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
@@ -121,7 +121,7 @@ theorem orthogonal_eq_bot_iff [K.HasOrthogonalProjection] : Kᗮ = ⊥ ↔ K = �
   have : K ⊔ Kᗮ = ⊤ := Submodule.sup_orthogonal_of_hasOrthogonalProjection
   rwa [h, sup_comm, bot_sup_eq] at this
 
-open RCLike Real Filter
+open Filter
 
 open scoped Topology
 

@@ -30,7 +30,7 @@ section Group
 
 variable (k G : Type u) [Group G] [CommRing k] (n : ℕ)
 
-open MonoidalCategory Finsupp Representation.IntertwiningMap
+open MonoidalCategory
 
 /-- An isomorphism of `k`-linear representations of `G` from `k[Gⁿ⁺¹]` to `k[G] ⊗ₖ k[Gⁿ]` (on
 which `G` acts by `ρ(g₁)(g₂ ⊗ x) = (g₁ * g₂) ⊗ x`) sending `(g₀, ..., gₙ)` to
@@ -66,8 +66,6 @@ end Group
 
 variable {k : Type u} {G : Type v} [CommRing k] [Monoid G]
 
-open MonoidAlgebra
-
 /-- Auxiliary lemma for `toModuleMonoidAlgebra`. -/
 theorem to_Module_monoidAlgebra_map_aux {k G : Type*} [CommRing k] [Monoid G] (V W : Type*)
     [AddCommGroup V] [AddCommGroup W] [Module k V] [Module k W] (ρ : G →* V →ₗ[k] V)
@@ -79,9 +77,9 @@ theorem to_Module_monoidAlgebra_map_aux {k G : Type*} [CommRing k] [Monoid G] (V
   · intro g
     simp only [one_smul, MonoidAlgebra.lift_single, MonoidAlgebra.of_apply]
     congrm $(w g) x
-  · intro g h gw hw; simp only [map_add, LinearMap.add_apply, hw, gw]
+  · intro g h gw hw; simp [hw, gw]
   · intro r g w
-    simp only [map_smul, w, LinearMap.smul_apply]
+    simp [w]
 
 /-- Auxiliary definition for `toModuleMonoidAlgebra`. -/
 def toModuleMonoidAlgebraMap {V W : Rep.{w} k G} (f : V ⟶ W) :

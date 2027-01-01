@@ -220,7 +220,7 @@ end Equiv.Perm
 
 namespace MulAction.IsBlock
 
-open Equiv Equiv.Perm MulAction SubMulAction
+open Equiv Equiv.Perm SubMulAction
 
 lemma subsingleton_of_ssubset_of_stabilizer_le
     {B : Set α} (hB_ss_sc : B ⊂ s) (hB : IsBlock M B)
@@ -321,7 +321,7 @@ end MulAction.IsBlock
 
 namespace Equiv.Perm
 
-open MulAction Equiv
+open MulAction
 
 variable [Finite α]
 

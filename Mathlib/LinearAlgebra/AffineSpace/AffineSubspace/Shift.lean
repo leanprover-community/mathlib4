@@ -29,7 +29,7 @@ when `r` is a unit.
 
 public section
 
-open Module Submodule Finset AffineMap AffineSubspace
+open Submodule Finset AffineMap
 
 variable {k V P : Type*}
 

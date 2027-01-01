@@ -38,7 +38,7 @@ sub-σ-algebra `m` in a normed space, it suffices to show that
 
 open TopologicalSpace Filter
 
-open scoped ENNReal MeasureTheory
+open scoped ENNReal
 
 namespace MeasureTheory
 

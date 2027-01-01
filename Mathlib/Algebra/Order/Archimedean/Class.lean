@@ -124,7 +124,7 @@ theorem le_def {a b : MulArchimedeanOrder M} : a ≤ b ↔ ∃ n, |b.val|ₘ ≤
 theorem lt_def {a b : MulArchimedeanOrder M} : a < b ↔ ∀ n, |b.val|ₘ ^ n < |a.val|ₘ := .rfl
 
 variable {M : Type*}
-variable [CommGroup M] [LinearOrder M] [IsOrderedMonoid M] {a b : M}
+variable [CommGroup M] [LinearOrder M] [IsOrderedMonoid M]
 
 @[to_additive]
 instance : Preorder (MulArchimedeanOrder M) where

@@ -75,8 +75,6 @@ commutative ring, field of fractions
 
 assert_not_exists Ideal
 
-open Function
-
 namespace Localization
 
 open IsLocalization
@@ -148,8 +146,6 @@ instance [Module (Localization M) N₁] [Module (Localization M) N₂]
   linearMap_compatibleSMul M ..
 
 end CompatibleSMul
-
-variable {g : R →+* P} (hg : ∀ y : M, IsUnit (g y))
 
 variable (M) in
 include M in

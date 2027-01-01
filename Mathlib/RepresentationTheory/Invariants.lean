@@ -27,8 +27,6 @@ universe w u v
 
 open MonoidAlgebra
 
-open Representation
-
 namespace GroupAlgebra
 
 variable (k G : Type*) [CommSemiring k] [Group G]
@@ -188,7 +186,7 @@ end Invariants
 
 namespace linHom
 
-open CategoryTheory Action
+open CategoryTheory
 
 section Rep
 
@@ -239,7 +237,7 @@ end Representation
 
 namespace Rep
 
-open CategoryTheory
+open scoped CategoryTheory
 
 variable {k : Type u} {G : Type v} [CommRing k] [Group G] (A : Rep.{w} k G)
   (S : Subgroup G) [S.Normal]

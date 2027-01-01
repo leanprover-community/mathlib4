@@ -27,8 +27,6 @@ norm, nonarchimedean, rank one, compact, locally compact
 
 public section
 
-open NNReal
-
 section NormedField
 
 open scoped NormedField
@@ -108,13 +106,9 @@ variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [Val
 
 section FiniteResidueField
 
-open Valued
-
 @[deprecated (since := "2026-08-26")]
 alias finite_quotient_maximalIdeal_pow_of_finite_residueField :=
   IsLocalRing.instFiniteQuotientIdealHPowNatMaximalIdealOfIsNoetherianRingOfResidueField
-
-open scoped Valued
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma totallyBounded_iff_finite_residueField [(Valued.v : Valuation K Γ₀).RankOne]
@@ -167,8 +161,6 @@ lemma totallyBounded_iff_finite_residueField [(Valued.v : Valuation K Γ₀).Ran
 end FiniteResidueField
 
 section CompactDVR
-
-open Valued
 
 lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X := K) 𝒪[K]) :
     Nonempty (LocallyFiniteOrder (MonoidHom.mrange (Valued.v : Valuation K Γ₀))ˣ) := by

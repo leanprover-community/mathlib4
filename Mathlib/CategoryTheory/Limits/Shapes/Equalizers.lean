@@ -49,7 +49,7 @@ general limits can be used.
 
 section
 
-open CategoryTheory Opposite
+open Opposite
 
 namespace CategoryTheory.Limits
 

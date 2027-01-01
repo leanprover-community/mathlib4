@@ -31,13 +31,11 @@ this definition of finite generation to define the others.
 
 @[expose] public section
 
-open FirstOrder Set
+open Set
 
 namespace FirstOrder
 
 namespace Language
-
-open Structure
 
 variable {L : Language} {M : Type*} [L.Structure M]
 

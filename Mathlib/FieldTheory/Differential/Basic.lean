@@ -19,7 +19,8 @@ This is defined algebraically, compared to `logDeriv` which is analytical.
 
 namespace Differential
 
-open algebraMap Polynomial IntermediateField
+open Polynomial
+open scoped algebraMap IntermediateField
 
 variable {R : Type*} [Field R] [Differential R] (a b : R)
 

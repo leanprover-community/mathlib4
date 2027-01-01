@@ -23,8 +23,6 @@ the finite sets of that type.
 
 @[expose] public noncomputable section
 
-open Finset Function Set
-
 namespace Set.powersetCard
 
 section order

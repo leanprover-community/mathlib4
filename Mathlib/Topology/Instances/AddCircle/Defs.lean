@@ -59,7 +59,7 @@ the rational circle `AddCircle (1 : ℚ)`, and so we set things up more generall
 
 noncomputable section
 
-open AddCommGroup Set Function AddSubgroup TopologicalSpace
+open AddCommGroup Set Function AddSubgroup
 
 open Topology
 

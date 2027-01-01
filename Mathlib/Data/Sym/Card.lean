@@ -53,15 +53,13 @@ stars and bars, multichoose
 
 @[expose] public section
 
-open Finset Fintype Function Sum Nat
+open Finset Fintype Nat
 
 variable {α : Type*}
 
 namespace Sym
 
 section Sym
-
-variable (α) (n : ℕ)
 
 /-- Over `Fin (n + 1)`, the multisets of size `k + 1` containing `0` are equivalent to those of size
 `k`, as demonstrated by respectively erasing or appending `0`. -/

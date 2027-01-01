@@ -353,7 +353,7 @@ theorem localization_comap_isEmbedding [Algebra R S] (M : Submonoid R) [IsLocali
     IsEmbedding (comap (algebraMap R S)) :=
   ⟨localization_comap_isInducing S M, localization_comap_injective S M⟩
 
-open Function RingHom
+open Function
 
 theorem comap_isInducing_of_surjective (hf : Surjective f) : IsInducing (comap f) where
   eq_induced := by
@@ -391,7 +391,7 @@ section SpecOfSurjective
 
 /-! The comap of a surjective ring homomorphism is a closed embedding between the prime spectra. -/
 
-open Function RingHom
+open Function
 
 variable [CommRing R] [CommRing S]
 variable (f : R →+* S)

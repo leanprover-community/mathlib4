@@ -29,8 +29,8 @@ universe v u
 namespace CoalgCat
 variable (R : Type u) [CommRing R]
 
-open CategoryTheory Coalgebra
-open scoped TensorProduct MonoidalCategory
+open CategoryTheory
+open scoped TensorProduct
 
 @[simps]
 noncomputable instance instMonoidalCategoryStruct :

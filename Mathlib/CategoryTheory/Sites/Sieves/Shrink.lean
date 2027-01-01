@@ -31,8 +31,6 @@ universe w w' v₁ u₁
 
 namespace CategoryTheory
 
-open Category
-
 variable {C : Type u₁} [Category.{v₁} C] {X : C}
 
 namespace Sieve

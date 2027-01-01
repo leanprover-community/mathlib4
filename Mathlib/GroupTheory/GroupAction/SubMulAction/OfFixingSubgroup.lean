@@ -468,7 +468,7 @@ end Comparisons
 
 section Construction
 
-open Function.Embedding Fin.Embedding
+open Function.Embedding
 
 /-- Append `Fin m ↪ ofFixingSubgroup M s` at the end of an enumeration of `s`. -/
 @[to_additive
@@ -503,8 +503,6 @@ theorem ofFixingSubgroup.append_right {n : ℕ} [Finite s]
 end Construction
 
 section TwoCriteria
-
-open MulAction
 
 /-- A pretransitivity criterion. -/
 theorem IsPretransitive.isPretransitive_ofFixingSubgroup_inter
@@ -547,7 +545,7 @@ theorem IsPreprimitive.isPreprimitive_ofFixingSubgroup_inter
   rw [show Nat.card (ofFixingSubgroup M (s ∩ g • s)) = (s ∩ g • s)ᶜ.ncard from
     Nat.card_coe_set_eq _, Set.ncard_range_of_injective ofFixingSubgroupOfInclusion_injective,
     show Nat.card (ofFixingSubgroup M s) = sᶜ.ncard from Nat.card_coe_set_eq _, Set.compl_inter]
-  refine (Set.ncard_union_lt sᶜ.toFinite (g • s)ᶜ.toFinite ?_).trans_le ?_
+  refine (Set.ncard_union_lt sᶜ.toFinite ?_).trans_le ?_
   · rwa [Set.disjoint_compl_right_iff_subset, Set.compl_subset_iff_union]
   · rw [← Set.smul_set_compl, Set.ncard_smul_set, two_mul]
 
@@ -556,8 +554,6 @@ end TwoCriteria
 end SubMulAction
 
 section Pointwise
-
-open MulAction Set
 
 variable (G : Type*) [Group G] {α : Type*} [MulAction G α]
 

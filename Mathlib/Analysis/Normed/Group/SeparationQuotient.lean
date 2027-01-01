@@ -37,7 +37,7 @@ All the following definitions are in the `SeparationQuotient` namespace. Hence w
 
 section
 
-open SeparationQuotient NNReal
+open scoped NNReal
 
 variable {M N : Type*} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N]
 

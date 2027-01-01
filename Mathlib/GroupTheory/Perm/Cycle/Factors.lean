@@ -23,7 +23,7 @@ Let `β` be a `Fintype` and `f : Equiv.Perm β`.
 
 public section
 
-open Equiv Function Finset
+open Finset
 
 variable {α β : Type*}
 

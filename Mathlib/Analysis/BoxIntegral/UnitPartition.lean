@@ -84,7 +84,7 @@ end hasIntegralVertices
 
 namespace BoxIntegral.unitPartition
 
-open Bornology MeasureTheory Fintype BoxIntegral
+open Bornology MeasureTheory Fintype
 
 variable (n : ℕ)
 
@@ -316,7 +316,7 @@ open Submodule
 
 open scoped Pointwise
 
-variable (c : ℝ) (s : Set (ι → ℝ)) (F : (ι → ℝ) → ℝ)
+variable (s : Set (ι → ℝ)) (F : (ι → ℝ) → ℝ)
 
 -- The image of `ι → ℤ` inside `ι → ℝ`
 local notation "L" => span ℤ (Set.range (Pi.basisFun ℝ ι))

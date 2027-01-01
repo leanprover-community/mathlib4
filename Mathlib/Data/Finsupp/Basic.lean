@@ -39,7 +39,7 @@ noncomputable section
 
 open Finset Function
 
-variable {α β γ ι M N P G H R S : Type*}
+variable {α β γ ι M N G R : Type*}
 
 namespace Finsupp
 
@@ -341,6 +341,10 @@ theorem mapDomain_equiv_apply {f : α ≃ β} (x : α →₀ M) (a : β) :
     exact ⟨a, by simpa [f.injective] using h⟩
   · rintro ⟨a, ha, rfl⟩
     simpa [f.injective]
+
+lemma mapDomain_eq_single_add_mapDomain_erase (f : α → β) (a : α) :
+    v.mapDomain f = single (f a) (v a) + (v.erase a).mapDomain f := by
+  rw [← mapDomain_single, ← mapDomain_add, single_add_erase]
 
 /-- `Finsupp.mapDomain` is an `AddMonoidHom`. -/
 @[simps]
@@ -830,7 +834,7 @@ end Zero
 
 section AddZeroClass
 
-variable [AddZeroClass M] {p : α → Prop} {v v' : α →₀ M}
+variable [AddZeroClass M] {p : α → Prop}
 
 @[simp]
 theorem subtypeDomain_add {v v' : α →₀ M} :

@@ -446,7 +446,7 @@ end Northcott
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open Qq
 
 /-- Extension for the `positivity` tactic: `Height.totalWeight` is positive for number fields. -/
 @[positivity Height.totalWeight _]

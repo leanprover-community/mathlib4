@@ -213,8 +213,6 @@ end Kernel
 
 section GelfandTransform
 
-open ContinuousMap
-
 variable (𝕜 A) [CommRing 𝕜] [NoZeroDivisors 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
   [TopologicalSpace A] [Semiring A] [Algebra 𝕜 A]
 

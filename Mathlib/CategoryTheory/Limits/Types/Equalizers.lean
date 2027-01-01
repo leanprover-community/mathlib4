@@ -18,7 +18,7 @@ The equalizer of a pair of maps `(g, h)` from `X` to `Y` is the subtype `{x : Y 
 
 universe v u
 
-open CategoryTheory Limits ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 namespace CategoryTheory.Limits.Types
 

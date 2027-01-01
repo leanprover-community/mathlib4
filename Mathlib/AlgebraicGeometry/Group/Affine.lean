@@ -45,8 +45,9 @@ so that in particular we do not easily know that its inverse is given by `Γ`.
 
 suppress_compilation
 
-open AlgebraicGeometry Coalgebra Scheme CategoryTheory MonoidalCategory CartesianMonoidalCategory
-  Functor Monoidal Opposite TensorProduct MonObj GrpObj
+open AlgebraicGeometry Coalgebra Scheme CategoryTheory CartesianMonoidalCategory Functor Monoidal
+  Opposite
+open scoped MonoidalCategory MonObj
 open Limits hiding prodComparison
 
 universe w v u
@@ -310,7 +311,7 @@ def algΓAlgSpecAdjunction (R : CommRingCat.{u}) : algΓ R ⊣ algSpec R := by
 end universe_polymorphic
 
 section universe_monomorphic
-variable {R A : CommRingCat.{u}} {X M G : Scheme.{u}}
+variable {R : CommRingCat.{u}} {X M G : Scheme.{u}}
 
 /-- The global sections of an affine scheme over `Spec R` are a `R`-algebra. -/
 instance [X.Over (Spec R)] [IsAffine X] : Algebra R Γ(X, ⊤) :=
@@ -348,7 +349,8 @@ instance [G.Over (Spec R)] [GrpObj (G.asOver (Spec R))] [IsAffine G] :
 
 variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
 
-open TensorProduct Algebra.TensorProduct CommRingCat RingHomClass
+open Algebra.TensorProduct CommRingCat
+open scoped TensorProduct
 
 variable (R S T) in
 /--

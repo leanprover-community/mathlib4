@@ -15,7 +15,7 @@ This file gathers results on meromorphic functions specific to the real and comp
 
 public section
 
-open Filter Set
+open Filter
 
 variable
   {𝕜 : Type*} [RCLike 𝕜]

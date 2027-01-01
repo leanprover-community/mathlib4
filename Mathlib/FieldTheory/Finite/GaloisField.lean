@@ -36,8 +36,6 @@ noncomputable section
 
 open Polynomial Finset
 
-open scoped Polynomial
-
 instance FiniteField.isSplittingField_sub (K F : Type*) [Field K] [Fintype K]
     [Field F] [Algebra F K] : IsSplittingField F K (X ^ Fintype.card K - X) where
   splits' := by

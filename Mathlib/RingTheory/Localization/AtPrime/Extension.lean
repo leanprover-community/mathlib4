@@ -41,7 +41,7 @@ bijection and that the residual degree and ramification index are preserved by t
 
 @[expose] public section
 
-open Algebra Module IsLocalRing Ideal Localization.AtPrime
+open Algebra Module IsLocalRing Ideal
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
   (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ]

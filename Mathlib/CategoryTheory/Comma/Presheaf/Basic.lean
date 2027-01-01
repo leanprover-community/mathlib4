@@ -71,7 +71,7 @@ presheaf, over category, coyoneda
 
 namespace CategoryTheory
 
-open Category Opposite
+open Opposite
 
 universe w v u
 

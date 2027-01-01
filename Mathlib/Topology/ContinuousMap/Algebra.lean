@@ -36,7 +36,6 @@ assert_not_exists StoneCech
 namespace ContinuousFunctions
 
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-variable {f : { f : X → Y | Continuous f }}
 
 instance : CoeFun { f : X → Y | Continuous f } fun _ => X → Y :=
   ⟨Subtype.val⟩
@@ -689,7 +688,6 @@ protected theorem ContinuousMap.algebraMap_apply (k : R) (a : X) :
   rfl
 
 variable {𝕜 : Type*} [TopologicalSpace 𝕜]
-variable (s : Set C(X, 𝕜)) (f : s) (x : X)
 
 /--
 A set of continuous maps "separates points strongly"

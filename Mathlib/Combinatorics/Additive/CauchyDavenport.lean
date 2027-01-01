@@ -56,8 +56,8 @@ additive combinatorics, number theory, sumset, cauchy-davenport
 
 public section
 
-open Finset Function Monoid MulOpposite Subgroup
-open scoped Pointwise
+open Finset Monoid MulOpposite Subgroup
+open scoped Pointwise Function
 
 variable {G α : Type*}
 

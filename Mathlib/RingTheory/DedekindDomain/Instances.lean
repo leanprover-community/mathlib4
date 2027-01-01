@@ -32,7 +32,8 @@ special case of _the_ localization at a prime ideal is useful in working with De
 
 public section
 
-open nonZeroDivisors IsLocalization Algebra Module IsFractionRing IsScalarTower
+open IsLocalization Algebra Module IsFractionRing IsScalarTower
+open scoped nonZeroDivisors
 
 attribute [local instance] FractionRing.liftAlgebra
 

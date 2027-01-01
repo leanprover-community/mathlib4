@@ -54,9 +54,10 @@ open scoped Finset
 @[expose] public section
 
 variable {M N ι κ F : Type*} [AddCommMonoid M] [AddCommMonoid N]
-  [FunLike F M N] [AddMonoidHomClass F M N] {a : M} {s s₁ s₂ : Set M}
+  [FunLike F M N] [AddMonoidHomClass F M N] {s s₁ s₂ : Set M}
 
-open Set Pointwise AddSubmonoid
+open Set AddSubmonoid
+open scoped Pointwise
 
 /-- A set is linear if it is a coset of a finitely generated additive submonoid. -/
 def IsLinearSet (s : Set M) : Prop :=

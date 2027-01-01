@@ -57,11 +57,11 @@ properties of the mgf from those of the characteristic function).
 
 open MeasureTheory Filter Real Complex
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology
+open scoped Topology
 
 namespace ProbabilityTheory
 
-variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {t u : ℝ} {z ε : ℂ}
+variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {z : ℂ}
 
 /-- Complex extension of the moment-generating function. -/
 noncomputable

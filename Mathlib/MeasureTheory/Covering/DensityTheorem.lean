@@ -33,7 +33,7 @@ noncomputable section
 
 open Set Filter Metric MeasureTheory
 
-open scoped NNReal Topology
+open scoped Topology
 
 namespace IsUnifLocDoublingMeasure
 
@@ -43,8 +43,6 @@ variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] (μ : Measure X)
 section
 
 variable [SecondCountableTopology X] [BorelSpace X] [IsLocallyFiniteMeasure μ]
-
-open scoped Topology
 
 /-- A Vitali family in a space with a uniformly locally doubling measure, designed so that the sets
 at `x` contain all `closedBall y r` when `dist x y ≤ K * r`. -/

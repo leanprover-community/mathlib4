@@ -15,7 +15,7 @@ public section
 
 open Filter
 
-open scoped ENNReal NNReal Topology
+open scoped ENNReal NNReal
 
 namespace MeasureTheory
 

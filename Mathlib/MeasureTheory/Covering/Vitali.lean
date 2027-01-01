@@ -39,7 +39,7 @@ This version is given in `Vitali.vitaliFamily`.
 
 variable {X ι : Type*}
 
-open Set Metric MeasureTheory TopologicalSpace Filter
+open Set Metric MeasureTheory Filter
 open scoped NNReal ENNReal Topology
 
 namespace Vitali

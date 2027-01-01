@@ -24,8 +24,6 @@ In this file, for any `Ring R`, we reinterpret `I : RingCon R` as a two-sided-id
 
 @[expose] public section
 
-open MulOpposite
-
 section definitions
 
 /--

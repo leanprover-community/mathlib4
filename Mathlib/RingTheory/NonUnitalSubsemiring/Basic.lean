@@ -679,10 +679,9 @@ theorem eq_of_eqOn_stop {F : Type*} [FunLike F R S] {f g : F}
     (h : Set.EqOn (f : R → S) (g : R → S) (⊤ : NonUnitalSubsemiring R)) : f = g :=
   DFunLike.ext _ _ fun _ => h trivial
 
-variable [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T]
-  {s : NonUnitalSubsemiring R}
+variable [NonUnitalNonAssocSemiring S]
 
-open NonUnitalSubsemiringClass NonUnitalSubsemiring
+open NonUnitalSubsemiring
 
 /--
 Restriction of a non-unital ring homomorphism to its range interpreted as a

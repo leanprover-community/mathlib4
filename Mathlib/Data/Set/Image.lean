@@ -1101,8 +1101,6 @@ namespace Function
 
 variable {α β : Type*} {ι : Sort*} {f : α → β}
 
-open Set
-
 theorem Surjective.preimage_injective (hf : Surjective f) : Injective (preimage f) := fun _ _ =>
   (preimage_eq_preimage hf).1
 

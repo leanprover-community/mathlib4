@@ -59,13 +59,13 @@ proof for more details.
 
 ## References
 
-* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 5, n° 1, lemme 1
 -/
 
 public section
 
 open Topology Filter Set
-open scoped Pointwise Set.Notation
+open scoped Pointwise
 
 variable {𝕜₁ 𝕜₂ E F : Type*} [NontriviallyNormedField 𝕜₁] [NontriviallyNormedField 𝕜₂]
   [AddCommGroup E] [AddCommGroup F] [Module 𝕜₁ E] [Module 𝕜₂ F] {σ : 𝕜₁ →+* 𝕜₂} {f : E →ₛₗ[σ] F}

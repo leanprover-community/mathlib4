@@ -43,15 +43,14 @@ public section
 
 namespace NumberField
 
-open Module NumberField NumberField.InfinitePlace
+open Module
 open Matrix hiding zpow_neg_one zpow_mul
 
 open scoped Real nonZeroDivisors
 
 variable (K : Type*) [Field K] [NumberField K]
 
-open MeasureTheory MeasureTheory.Measure ZSpan NumberField.mixedEmbedding
-  NumberField.InfinitePlace ENNReal NNReal Complex
+open MeasureTheory ZSpan NumberField.mixedEmbedding NumberField.InfinitePlace ENNReal NNReal Complex
 
 /-- The discriminant of `K` is the square of the determinant of the matrix of the embeddings
 applied to an integral basis. -/

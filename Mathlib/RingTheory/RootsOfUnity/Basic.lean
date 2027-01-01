@@ -43,10 +43,8 @@ noncomputable section
 
 open Polynomial
 
-open Finset
-
-variable {M N G R S F : Type*}
-variable [CommMonoid M] [CommMonoid N] [DivisionCommMonoid G]
+variable {M N R S F : Type*}
+variable [CommMonoid M] [CommMonoid N]
 
 section rootsOfUnity
 

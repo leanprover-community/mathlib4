@@ -65,14 +65,12 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
 
 ## References
 
-* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
 
 noncomputable section
-
-open DirectSum
 
 open DirectSum SetLike
 
@@ -96,8 +94,6 @@ structure NumDenSameDeg (𝒜 : ι → σ) (x : Submonoid A) where
 end
 
 namespace NumDenSameDeg
-
-open SetLike.GradedMonoid
 
 @[ext]
 theorem ext {𝒜 : ι → σ} (x : Submonoid A)
@@ -278,7 +274,7 @@ def HomogeneousLocalization (𝒜 : ι → σ) (x : Submonoid A) : Type _ :=
 
 namespace HomogeneousLocalization
 
-open HomogeneousLocalization HomogeneousLocalization.NumDenSameDeg
+open HomogeneousLocalization.NumDenSameDeg
 
 section
 variable {𝒜 : ι → σ} {x : Submonoid A}
@@ -513,7 +509,7 @@ end HomogeneousLocalization
 
 namespace HomogeneousLocalization
 
-open HomogeneousLocalization HomogeneousLocalization.NumDenSameDeg
+open HomogeneousLocalization.NumDenSameDeg
 
 section
 variable {𝒜 : ι → σ} {x : Submonoid A}
@@ -556,7 +552,7 @@ end
 
 section
 
-variable [AddSubgroupClass σ A] {𝒜 : ι → σ} {x : Submonoid A}
+variable [AddSubgroupClass σ A] {𝒜 : ι → σ}
 variable [AddCommMonoid ι] [DecidableEq ι] [GradedRing 𝒜]
 variable (𝒜) (𝔭 : Ideal A) [Ideal.IsPrime 𝔭]
 

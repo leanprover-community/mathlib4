@@ -23,8 +23,6 @@ of this predicate without assuming Galois theory for fields.
 -- material involving Galois theory should be placed in `FieldTheory/IsGaloisGroup.lean`
 assert_not_exists IntermediateField.adjoin
 
-open Module
-
 section CommRing
 
 variable (G B : Type*) [Group G] [Semiring B]

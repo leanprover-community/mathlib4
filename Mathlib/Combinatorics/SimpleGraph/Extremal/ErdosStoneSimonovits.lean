@@ -23,7 +23,7 @@ This file proves the *Erdős-Stone-Simonovits theorem* for simple graphs.
   minimal degree version of the *Erdős-Stone theorem* for simple graphs.
 -/
 
-open Filter Finset Fintype Real
+open Filter Finset Fintype
 
 namespace SimpleGraph
 

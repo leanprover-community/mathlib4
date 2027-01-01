@@ -56,8 +56,6 @@ def s : Multiset ℕ := {0, 0, 0}
 
 @[expose] public section
 
-open Function
-
 namespace Finset
 
 /-- The class of additive types with an antidiagonal. -/

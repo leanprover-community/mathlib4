@@ -14,8 +14,9 @@ import Mathlib.Topology.Category.LightProfinite.Injective
 # The free light condensed `R`-module `R[ℕ∪∞]` is internally projective
 -/
 
-open CategoryTheory Category Functor LightProfinite OnePoint LightCondensed
-  MonoidalCategory CartesianMonoidalCategory CompHausLike
+open CategoryTheory Category Functor LightProfinite LightCondensed CartesianMonoidalCategory
+  CompHausLike
+open scoped OnePoint MonoidalCategory
 
 variable (R : Type) [CommRing R]
 -- `R` is in `Type` because `ℕ∪∞` currently only exists in `LightProfinite.{0}`.

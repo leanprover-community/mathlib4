@@ -49,8 +49,6 @@ noncomputable section
 
 namespace CategoryTheory.Limits
 
-open CategoryTheory
-
 universe w w' v u u₂
 
 variable {J : Type w}

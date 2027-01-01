@@ -31,8 +31,6 @@ sorted, nodup
 
 public section
 
-open Nat
-
 namespace List
 
 variable {α : Type*} {R : α → α → Prop} {l l₁ l₂ : List α} {a b : α}

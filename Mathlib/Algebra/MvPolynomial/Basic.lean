@@ -67,7 +67,7 @@ polynomial, multivariate polynomial, multivariable polynomial
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
+open Set Finsupp AddMonoidAlgebra
 open scoped Pointwise
 
 universe u v w x
@@ -81,7 +81,7 @@ abbrev MvPolynomial (σ : Type*) (R : Type*) [CommSemiring R] :=
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ : Type*} {a a' : R} {e : ℕ} {n : σ} {s : σ →₀ ℕ}
 
 section CommSemiring
 variable [CommSemiring R] [CommSemiring S₁] {p q : MvPolynomial σ R}
@@ -968,7 +968,7 @@ section coeffsIn
 variable {R S σ : Type*} [CommSemiring R] [CommSemiring S]
 
 section Module
-variable [Module R S] {M N : Submodule R S} {p : MvPolynomial σ S} {s : σ} {i : σ →₀ ℕ} {x : S}
+variable [Module R S] {M : Submodule R S} {p : MvPolynomial σ S} {s : σ} {i : σ →₀ ℕ} {x : S}
   {n : ℕ}
 
 variable (σ M) in

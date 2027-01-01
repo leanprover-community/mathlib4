@@ -52,10 +52,8 @@ subgroup, subgroups
 assert_not_exists IsOrderedMonoid Multiset Ring
 
 open Function
-open scoped Int
 
 variable {G G' : Type*} [Group G] [Group G']
-variable {A : Type*} [AddGroup A]
 
 namespace Subgroup
 
@@ -448,8 +446,6 @@ lemma symm_mapSubgroup (e : G ≃* H) : (mapSubgroup e).symm = mapSubgroup e.sym
 end MulEquiv
 
 namespace Subgroup
-
-open MonoidHom
 
 variable {N : Type*} [Group N] (f : G →* N)
 

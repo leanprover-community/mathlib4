@@ -22,7 +22,7 @@ public noncomputable section
 
 namespace EReal
 
-open DedekindCut Concept Order
+open DedekindCut
 
 @[simp]
 theorem upperBounds_setOfPred_ratCast_le (x : EReal) :
