@@ -17,7 +17,7 @@ division-free algorithm for computing determinants. The algorithm runs in O(n^4)
 for an n-by-n matrix.
 
 This determinant algorithm comes from
-[Richard S. Bird, *A simple division-free algorithm for computing determinants*][bird2011].
+{cite "bird2011"}[Richard S. Bird, _A simple division-free algorithm for computing determinants_].
 
 ## Main definitions
 
@@ -141,8 +141,6 @@ theorem birdDet_eq (n k : ℕ) (A : Array R) (hn : n = k + 1) :
   exact birdDet_succ k A
 
 namespace Spec
-
-open scoped BigOperators
 
 /-- One entry of one Matrix/Fin Bird recurrence step. -/
 def stepEntry {n : ℕ} (A F : Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=

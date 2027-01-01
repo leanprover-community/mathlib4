@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The star structure on tensor products
 
@@ -25,8 +22,6 @@ variable {R A B : Type*}
   [CommSemiring R] [StarRing R]
   [AddCommMonoid A] [StarAddMonoid A] [Module R A] [StarModule R A]
   [AddCommMonoid B] [StarAddMonoid B] [Module R B] [StarModule R B]
-
-open scoped TensorProduct
 
 instance : Star (A ⊗[R] B) where
   star x := congr (starLinearEquiv R) (starLinearEquiv R) x

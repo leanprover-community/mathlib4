@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
 import Mathlib.CategoryTheory.Limits.Opposites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products and coproducts in `C` and `Cᵒᵖ`
 
@@ -24,16 +21,11 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-open CategoryTheory
-
-open CategoryTheory.Functor
-
 open Opposite
 
 namespace CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C]
-variable {J : Type u₂} [Category.{v₂} J]
 variable (X : Type v₂)
 
 /-- If `C` has products indexed by `X`, then `Cᵒᵖ` has coproducts indexed by `X`.

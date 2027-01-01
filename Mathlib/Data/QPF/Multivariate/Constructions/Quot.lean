@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.QPF.Multivariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The quotient of QPF is itself a QPF
 
@@ -22,7 +19,7 @@ functions found in the definition of `MvQPF`
 
 universe u
 
-open MvFunctor
+open scoped MvFunctor
 
 namespace MvQPF
 

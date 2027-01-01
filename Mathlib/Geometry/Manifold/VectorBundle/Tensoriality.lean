@@ -11,14 +11,13 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import Mathlib.Topology.Algebra.Module.TransferInstance
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 
-import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
 /-!
 # The tensoriality criterion
 
 Given vector bundles `V` and `W` over a manifold `M`, one can construct a section of the hom-bundle
-`Π x, V x →L[𝕜] W x` from a *tensorial* operation sending sections of `V` to sections of `W`.
+`Π x, V x →L[𝕜] W x` from a _tensorial_ operation sending sections of `V` to sections of `W`.
 This file provides this construction.
 
 In fact, we define tensoriality, and provide the above criterion, in slightly greater generality:
@@ -39,7 +38,7 @@ open Bundle FiberBundle Module
 
 open scoped Topology
 
-open scoped Manifold ContDiff
+open scoped Manifold
 
 @[expose] public section
 
@@ -63,7 +62,7 @@ variable
 
 variable {A : Type*} [AddCommGroup A] [Module 𝕜 A]
 
-/-- An operation `Φ` on sections of a vector bundle `V` over `M` is *tensorial* at `x : M`, if it
+/-- An operation `Φ` on sections of a vector bundle `V` over `M` is _tensorial_ at `x : M`, if it
 respects addition and scalar multiplication by germs of differentiable functions at `f`. -/
 structure TensorialAt (Φ : (Π x : M, V x) → A) (x : M) : Prop where
   smul : ∀ {f : M → 𝕜} {σ : Π x : M, V x}, MDiffAt f x → MDiffAt (T% σ) x → Φ (f • σ) = f x • Φ σ
@@ -104,7 +103,7 @@ variable [VectorBundle 𝕜 F V] [VectorBundle 𝕜 F' V']
 
 /-- A tensorial operation on sections of a vector bundle respects zero (since it respects scalar
 multiplication). -/
-theorem zero (hΦ : TensorialAt I F Φ x) : Φ 0 = 0 := by
+theorem zero (hΦ : TensorialAt I F Φ x) : Φ 0 = 0 :=
   calc
     Φ 0 = Φ ((0 : M → 𝕜) • (0 : Π x, V x)) := by simp
     _   = 0 • Φ 0 := hΦ.smul mdifferentiableAt_const (mdifferentiable_zeroSection ..)

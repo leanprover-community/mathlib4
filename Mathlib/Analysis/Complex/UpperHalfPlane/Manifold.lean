@@ -29,7 +29,7 @@ a suitable measure).
 
 open Filter
 
-open scoped Manifold ContDiff MatrixGroups Topology
+open scoped Manifold ContDiff Topology
 
 variable {n : ℕ∞ω}
 
@@ -54,10 +54,10 @@ lemma contMDiffAt_ofComplex {z : ℂ} (hz : 0 < z.im) : CMDiffAt n ofComplex z :
   constructor
   · -- continuity at z
     rw [ContinuousAt, nhds_induced, tendsto_comap_iff]
-    refine Tendsto.congr' (eventuallyEq_coe_comp_ofComplex hz).symm ?_
+    refine Tendsto.congr' (coe_comp_ofComplex_eventuallyEq_id hz).symm ?_
     simpa [ofComplex_apply_of_im_pos hz] using! tendsto_id
   · -- smoothness in local chart
-    simpa using! contDiffAt_id.congr_of_eventuallyEq (eventuallyEq_coe_comp_ofComplex hz)
+    simpa using! contDiffAt_id.congr_of_eventuallyEq (coe_comp_ofComplex_eventuallyEq_id hz)
 
 lemma mdifferentiableAt_ofComplex {z : ℂ} (hz : 0 < z.im) : MDiffAt ofComplex z :=
   (contMDiffAt_ofComplex hz).mdifferentiableAt one_ne_zero
@@ -159,7 +159,8 @@ TODO(MR): investigate if using `mvfderiv` can avoid the "pain" above, and be a c
 
 section Complex
 
-/-- Derivative of `z ↦ (denom g z) ^ k`: $\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}$. -/
+/-- Derivative of `z ↦ (denom g z) ^ k`:
+$`\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}`. -/
 lemma hasDerivAt_denom_zpow (g : GL (Fin 2) ℝ) (k : ℤ) (τ : ℍ) :
     HasDerivAt (fun z ↦ denom g z ^ k) (k * g 1 0 * denom g τ ^ (k - 1)) τ := by
   have hd : HasDerivAt (denom g ·) (g 1 0) τ := by
@@ -168,7 +169,7 @@ lemma hasDerivAt_denom_zpow (g : GL (Fin 2) ℝ) (k : ℤ) (τ : ℍ) :
   simpa only [Function.comp_def, mul_right_comm] using this
 
 /-- Derivative of `z ↦ (denom g z) ^ k`:
-$\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}$. -/
+$`\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}`. -/
 lemma deriv_denom_zpow (g : GL (Fin 2) ℝ) (k : ℤ) (τ : ℍ) :
     deriv (fun z ↦ denom g z ^ k) τ = k * g 1 0 * denom g τ ^ (k - 1) :=
   (hasDerivAt_denom_zpow g k τ).deriv

@@ -19,7 +19,7 @@ composition of functions (the chain rule).
 
 public section
 
-open Filter Asymptotics ContinuousLinearMap Set
+open Filter ContinuousLinearMap Set
 
 open scoped Topology
 
@@ -31,10 +31,10 @@ variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F] [Cont
   [ContinuousSMul 𝕜 F]
 variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G] [ContinuousAdd G]
   [ContinuousSMul 𝕜 G]
-variable {f g : E → F} {f' g' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
+variable {f : E → F} {f' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
 
 /-!
-### Derivative of the composition of two functions
+## Derivative of the composition of two functions
 
 For composition lemmas, we put `x` explicit to help the elaborator, as otherwise Lean tends to
 get confused since there are too many possibilities for composition. -/
@@ -118,9 +118,11 @@ theorem DifferentiableWithinAt.comp' {g : F → G} {t : Set F}
   hg.comp x (hf.mono inter_subset_left) inter_subset_right
 
 @[fun_prop]
-theorem DifferentiableAt.fun_comp' {f : E → F} {g : F → G} (hg : DifferentiableAt 𝕜 g (f x))
+theorem DifferentiableAt.fun_comp {f : E → F} {g : F → G} (hg : DifferentiableAt 𝕜 g (f x))
     (hf : DifferentiableAt 𝕜 f x) : DifferentiableAt 𝕜 (fun x ↦ g (f x)) x :=
   (hg.hasFDerivAt.comp x hf.hasFDerivAt).differentiableAt
+
+@[deprecated (since := "2026-11-23")] alias DifferentiableAt.fun_comp' := DifferentiableAt.fun_comp
 
 @[fun_prop]
 theorem DifferentiableAt.comp {g : F → G} (hg : DifferentiableAt 𝕜 g (f x))
@@ -212,7 +214,7 @@ variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G] [Cont
   [ContinuousSMul 𝕜 G]
 variable {G' : Type*} [AddCommGroup G'] [TopologicalSpace G'] [Module 𝕜 G'] [ContinuousAdd G']
   [ContinuousSMul 𝕜 G'] [T2Space G']
-variable {f g : E → F} {f' g' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
+variable {f : E → F} {x : E} {s : Set E}
 
 /-- Ternary version of `fderivWithin_comp`, with equality assumptions of basepoints added, in
   order to apply more easily as a rewrite from right-to-left. -/
@@ -235,19 +237,15 @@ variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [Cont
   [ContinuousSMul 𝕜 E]
 variable {f : E → E} {f' : E →L[𝕜] E} {x : E} {s : Set E} {L : Filter (E × E)}
 
-variable (x)
-
 @[fun_prop]
 protected theorem Differentiable.iterate (hf : Differentiable 𝕜 f) (n : ℕ) :
     Differentiable 𝕜 f^[n] :=
-  Nat.recOn n differentiable_id fun _ ihn => ihn.comp hf
+  Nat.recOn n differentiable_id fun _ ihn => hf.comp ihn
 
 @[fun_prop]
 protected theorem DifferentiableOn.iterate (hf : DifferentiableOn 𝕜 f s) (hs : MapsTo f s s)
     (n : ℕ) : DifferentiableOn 𝕜 f^[n] s :=
-  Nat.recOn n differentiableOn_id fun _ ihn => ihn.comp hf hs
-
-variable {x}
+  Nat.recOn n differentiableOn_id fun n ihn => hf.comp ihn (hs.iterate n)
 
 protected theorem HasFDerivAtFilter.iterate (hf : HasFDerivAtFilter f f' L)
     (hL : Tendsto (Prod.map f f) L L) (n : ℕ) : HasFDerivAtFilter f^[n] (f' ^ n) L := by

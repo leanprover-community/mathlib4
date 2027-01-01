@@ -1,16 +1,13 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The concrete (co)kernels in the category of modules are (co)kernels in the categorical sense.
@@ -84,14 +81,12 @@ def isColimitCokernelCofork (f : M ⟶ N) (g : N ⟶ P) (H : Function.Exact f.ho
 end
 
 /-- The category of R-modules has kernels, given by the inclusion of the kernel submodule. -/
-theorem hasKernels_moduleCat : HasKernels (ModuleCat R) :=
+theorem hasKernels_moduleCat : HasKernels (ModuleCat.{v} R) :=
   ⟨fun f => HasLimit.mk ⟨_, kernelIsLimit f⟩⟩
 
 /-- The category of R-modules has cokernels, given by the projection onto the quotient. -/
-theorem hasCokernels_moduleCat : HasCokernels (ModuleCat R) :=
+theorem hasCokernels_moduleCat : HasCokernels (ModuleCat.{v} R) :=
   ⟨fun f => HasColimit.mk ⟨_, cokernelIsColimit f⟩⟩
-
-open ModuleCat
 
 attribute [local instance] hasKernels_moduleCat
 

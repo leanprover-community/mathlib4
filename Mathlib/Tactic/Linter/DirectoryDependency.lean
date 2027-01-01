@@ -63,7 +63,7 @@ def Lean.Name.prefixToName (p : Name) (ns : Array Name) : Option Name :=
 
 namespace Mathlib.Linter
 
-open Lean Elab Command Linter
+open Lean Elab Command
 
 /--
 The `directoryDependency` linter detects imports between directories that are supposed to be
@@ -255,6 +255,8 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   (`Mathlib.Logic, `Mathlib.Tactic),
   (`Mathlib.Logic.Fin.Rotate, `Mathlib.Algebra.Group.Fin.Basic),
   (`Mathlib.Logic, `Mathlib.Algebra.Notation),
+  -- `Mathlib.Algebra.HierarchyDesign` only contains library notes.
+  (`Mathlib.Logic, `Mathlib.Algebra.HierarchyDesign),
   (`Mathlib.Logic, `Mathlib.Algebra.NeZero),
   (`Mathlib.Logic, `Mathlib.Algebra.Order),
   (`Mathlib.Logic, `Mathlib.Data),

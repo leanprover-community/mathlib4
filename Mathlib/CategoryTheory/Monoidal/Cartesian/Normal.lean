@@ -27,7 +27,7 @@ This is applied in the study of group schemes.
 ## References
 
 * In the context of group schemes:
-  [Görtz, Wedhorn, Algebraic Geometry II, Definition 27.3][goertz-wedhorn-2]
+  {cite "goertz-wedhorn-2"}[Görtz, Wedhorn, Algebraic Geometry II, Definition 27.3]
 -/
 
 public section
@@ -36,7 +36,8 @@ namespace CategoryTheory
 
 variable {C : Type*} [Category* C] [CartesianMonoidalCategory C]
 
-open MonObj GrpObj MonoidalCategory CartesianMonoidalCategory
+open MonObj GrpObj CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 /-- A morphism `φ : H ⟶ G` of additive group objects is a normal monoid homomorphism if it is a
 monoid homomorphism that is mono and such that the conjugation map `(g, h) ↦ g + h - g`

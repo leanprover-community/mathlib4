@@ -25,7 +25,7 @@ In this file we prove some basic properties of two filters on `Π i, α i`.
 
 @[expose] public section
 
-open Set Function Filter
+open Set Function
 
 namespace Filter
 
@@ -270,7 +270,7 @@ theorem pi_comap {β : ι → Type*} {f : ∀ i, α i → β i} {l : ∀ i, Filt
 
 end Pi
 
-/-! ### `n`-ary coproducts of filters -/
+/-! ## `n`-ary coproducts of filters -/
 
 section CoprodCat
 

@@ -1,6 +1,9 @@
 module
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! We test that the instances on `LocalizedModule` and `Localization` are reducibly equal. -/
 
 variable {R : Type*} [CommRing R] {S : Submonoid R}

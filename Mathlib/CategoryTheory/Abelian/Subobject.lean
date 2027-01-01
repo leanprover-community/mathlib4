@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Subobject.Limits
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Equivalence between subobjects and quotients in an abelian category
@@ -17,7 +14,7 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open CategoryTheory.Limits Opposite
 
 universe w v u
 

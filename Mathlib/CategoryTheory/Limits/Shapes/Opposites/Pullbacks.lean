@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Opposites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pullbacks and pushouts in `C` and `Cᵒᵖ`
 
@@ -22,11 +19,7 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Functor
-
-open Opposite
 
 namespace CategoryTheory.Limits
 

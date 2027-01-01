@@ -20,14 +20,15 @@ The main result is the isomorphism `equiv : G ≃* Aut (forget k G)`.
 
 ## References
 
-<https://math.leidenuniv.nl/scripties/1bachCommelin.pdf>
+{url}`https://math.leidenuniv.nl/scripties/1bachCommelin.pdf`
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory MonoidalCategory ModuleCat Finset Pi
+open CategoryTheory ModuleCat Finset Pi
+open scoped MonoidalCategory
 
 universe u
 
@@ -214,7 +215,7 @@ lemma toRightFDRepComp_in_rightRegular [IsDomain k] (η : Aut (forget k G)) :
       congr(($nat.symm).hom (single u 1) 1)
     _ = evalAlgHom _ _ s (leftRegular t⁻¹ (single u 1)) :=
       congr($hs (leftRegular t⁻¹ (single u 1)))
-    _ = _ := by by_cases u = t * s <;> simp_all
+    _ = _ := by by_cases u = t * s <;> simp
 
 lemma equivHom_surjective [IsDomain k] : Function.Surjective (equivHom k G) := by
   intro η

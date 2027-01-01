@@ -30,8 +30,8 @@ open Polynomial
 
 section Ring
 
-variable {R S A : Type*}
-variable [CommRing R] [Ring A] [Ring S] (f : R →+* S)
+variable {R A : Type*}
+variable [CommRing R] [Ring A]
 
 /-- An element `x` of `A` is said to be integral over `R` with respect to `f`
 if it is a root of a monic polynomial `p : R[X]` evaluated under `f` -/
@@ -46,7 +46,7 @@ def RingHom.IsIntegral (f : R →+* A) :=
 
 variable [Algebra R A] (R)
 
-/-- An element `x` of an algebra `A` over a commutative ring `R` is said to be *integral*,
+/-- An element `x` of an algebra `A` over a commutative ring `R` is said to be _integral_,
 if it is a root of some monic polynomial `p : R[X]`.
 Equivalently, the element is integral over `R` with respect to the induced `algebraMap` -/
 def IsIntegral (x : A) : Prop :=

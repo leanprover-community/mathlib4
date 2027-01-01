@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Init -- `import Lean.Elab.Command` is enough
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The "commandRanges" linter
 
@@ -25,7 +22,7 @@ This linter is strictly tied to the `#clear_deprecations` command in
 
 meta section
 
-open Lean Elab Linter
+open Lean Linter
 
 namespace Mathlib.Linter
 

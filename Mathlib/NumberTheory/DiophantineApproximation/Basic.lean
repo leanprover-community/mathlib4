@@ -13,16 +13,16 @@ import Mathlib.RingTheory.Int.Basic
 # Diophantine Approximation
 
 The first part of this file gives proofs of various versions of
-**Dirichlet's approximation theorem** and its important consequence that when $\xi$ is an
-irrational real number, then there are infinitely many rationals $x/y$ (in lowest terms)
+*Dirichlet's approximation theorem* and its important consequence that when $`\xi` is an
+irrational real number, then there are infinitely many rationals `x/y` (in lowest terms)
 such that
-$$\left|\xi - \frac{x}{y}\right| < \frac{1}{y^2} \,.$$
+$$`\left|\xi - \frac{x}{y}\right| < \frac{1}{y^2} \,.`
 The proof is based on the pigeonhole principle.
 
-The second part of the file gives a proof of **Legendre's Theorem** on rational approximation,
-which states that if $\xi$ is a real number and $x/y$ is a rational number such that
-$$\left|\xi - \frac{x}{y}\right| < \frac{1}{2y^2} \,,$$
-then $x/y$ must be a convergent of the continued fraction expansion of $\xi$.
+The second part of the file gives a proof of *Legendre's Theorem* on rational approximation,
+which states that if $`\xi` is a real number and `x/y` is a rational number such that
+$$`\left|\xi - \frac{x}{y}\right| < \frac{1}{2y^2} \,,`
+then `x/y` must be a convergent of the continued fraction expansion of $`\xi`.
 
 ## Main statements
 
@@ -66,8 +66,8 @@ of Legendre's Theorem. For remarks on the proof of Legendre's Theorem, see below
 
 ## References
 
-<https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem>
-<https://de.wikipedia.org/wiki/Kettenbruch> (The German Wikipedia page on continued
+{url}`https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem`
+{url}`https://de.wikipedia.org/wiki/Kettenbruch` (The German Wikipedia page on continued
 fractions is much more extensive than the English one.)
 
 ## Tags
@@ -90,7 +90,7 @@ such that `q.den ≤ n` and `|ξ - q| ≤ 1/((n+1)*q.den)`.
 
 open Finset Int
 
-/-- *Dirichlet's approximation theorem:*
+/-- _Dirichlet's approximation theorem:_
 For any real number `ξ` and positive natural `n`, there are integers `j` and `k`,
 with `0 < k ≤ n` and `|k*ξ - j| ≤ 1/(n+1)`.
 
@@ -107,7 +107,7 @@ theorem exists_int_int_abs_mul_sub_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
     have hf' : ((n : ℤ) : ℝ) ≤ fract (ξ * m) * (n + 1) := hf ▸ floor_le (fract (ξ * m) * (n + 1))
     have hm₀ : 0 < m := by
       have hf₀ : f 0 = 0 := by
-        simp only [f, cast_zero, mul_zero, fract_zero, zero_mul, floor_zero]
+        simp [f]
       refine Ne.lt_of_le (fun h => n_pos.ne ?_) (mem_Icc.mp hm).1
       exact mod_cast hf₀.symm.trans (h.symm ▸ hf : f 0 = n)
     refine ⟨⌊ξ * m⌋ + 1, m, hm₀, (mem_Icc.mp hm).2, ?_⟩
@@ -131,7 +131,7 @@ theorem exists_int_int_abs_mul_sub_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
     · congr; push_cast; simp only [fract]; ring
     exact (abs_sub_lt_one_of_floor_eq_floor hxy.symm).le
 
-/-- *Dirichlet's approximation theorem:*
+/-- _Dirichlet's approximation theorem:_
 For any real number `ξ` and positive natural `n`, there is a natural number `k`,
 with `0 < k ≤ n` such that `|k*ξ - round(k*ξ)| ≤ 1/(n+1)`.
 -/
@@ -142,7 +142,7 @@ theorem exists_nat_abs_mul_sub_round_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
   rw [← hk] at hk₀ hk₁ h
   exact ⟨k.toNat, natCast_pos.mp hk₀, Nat.cast_le.mp hk₁, (round_le (↑k.toNat * ξ) j).trans h⟩
 
-/-- *Dirichlet's approximation theorem:*
+/-- _Dirichlet's approximation theorem:_
 For any real number `ξ` and positive natural `n`, there is a fraction `q`
 such that `q.den ≤ n` and `|ξ - q| ≤ 1/((n+1)*q.den)`.
 
@@ -160,7 +160,7 @@ theorem exists_rat_abs_sub_le_and_den_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
   rwa [← abs_of_pos hk₀', Rat.cast_div, Rat.cast_intCast, Rat.cast_intCast, ← abs_mul, sub_mul,
     div_mul_cancel₀ _ hk₀'.ne', mul_comm]
 
-/-- *Simultaneous Dirichlet's approximation theorem:*
+/-- _Simultaneous Dirichlet's approximation theorem:_
 For any `d`-tuple of real numbers `ξ` and positive natural `n`,
 there exist a natural `k` with `0 < k ≤ n ^ d` and a `d`-tuple of integers `j`
 with `|k * ξ i - j i| < 1 / n` for all `i`. -/
@@ -224,7 +224,7 @@ rational approximations to `ξ`. -/
 theorem infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational {ξ : ℝ} (hξ : Irrational ξ) :
     {q : ℚ | |ξ - q| < 1 / (q.den : ℝ) ^ 2}.Infinite := by
   refine Or.resolve_left (Set.finite_or_infinite _) fun h => ?_
-  obtain ⟨q, _, hq⟩ :=
+  obtain ⟨q, -, hq⟩ :=
     exists_min_image {q : ℚ | |ξ - q| < 1 / (q.den : ℝ) ^ 2} (fun q => |ξ - q|) h
       ⟨⌊ξ⌋, by simp [abs_of_nonneg, Int.fract_lt_one]⟩
   obtain ⟨q', hmem, hbetter⟩ := exists_rat_abs_sub_lt_and_lt_of_irrational hξ q
@@ -259,7 +259,7 @@ theorem den_le_and_le_num_le_of_sub_lt_one_div_den_sq {ξ q : ℚ}
   · rcases eq_or_ne ξ q with (rfl | H)
     · exact le_rfl
     · have hξ₀ : (0 : ℚ) < ξ.den := Nat.cast_pos.mpr ξ.pos
-      rw [← Rat.num_div_den ξ, div_mul_eq_mul_div, div_sub' hξ₀.ne', abs_div, abs_of_pos hξ₀,
+      rw [← Rat.num_div_den ξ, div_mul_eq_mul_div, div_sub hξ₀.ne', abs_div, abs_of_pos hξ₀,
         div_lt_iff₀ hξ₀, div_mul_comm, mul_one] at h
       refine Nat.cast_le.mp ((one_lt_div hq₀).mp <| lt_of_le_of_lt ?_ h).le
       norm_cast
@@ -313,15 +313,15 @@ theorem Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational (ξ : ℝ) :
 /-!
 ### Legendre's Theorem on Rational Approximation
 
-We prove **Legendre's Theorem** on rational approximation: If $\xi$ is a real number and
-$x/y$ is a rational number such that $|\xi - x/y| < 1/(2y^2)$,
-then $x/y$ is a convergent of the continued fraction expansion of $\xi$.
+We prove *Legendre's Theorem* on rational approximation: If $`\xi` is a real number and
+`x/y` is a rational number such that $`|\xi - x/y| < 1/(2y^2)`,
+then `x/y` is a convergent of the continued fraction expansion of $`\xi`.
 
 The proof is by induction. However, the induction proof does not work with the
 statement as given, since the assumption is too weak to imply the corresponding
 statement for the application of the induction hypothesis. This can be remedied
-by making the statement slightly stronger. Namely, we assume that $|\xi - x/y| < 1/(y(2y-1))$
-when $y \ge 2$ and $-\frac{1}{2} < \xi - x < 1$ when $y = 1$.
+by making the statement slightly stronger. Namely, we assume that $`|\xi - x/y| < 1/(y(2y-1))`
+when $`y \ge 2` and $`-\frac{1}{2} < \xi - x < 1` when `y = 1`.
 -/
 
 section Convergent
@@ -363,15 +363,15 @@ theorem convergent_succ (ξ : ℝ) (n : ℕ) :
 @[simp]
 theorem convergent_of_zero (n : ℕ) : convergent 0 n = 0 := by
   induction n with
-  | zero => simp only [convergent_zero, floor_zero, cast_zero]
+  | zero => simp
   | succ n ih =>
-    simp only [ih, convergent_succ, floor_zero, cast_zero, fract_zero, add_zero, inv_zero]
+    simp [ih]
 
 /-- If `ξ` is an integer, all its convergents equal `ξ`. -/
 @[simp]
 theorem convergent_of_int {ξ : ℤ} (n : ℕ) : convergent ξ n = ξ := by
   cases n
-  · simp only [convergent_zero, floor_intCast]
+  · simp
   · simp only [convergent_succ, floor_intCast, fract_intCast, convergent_of_zero, add_zero,
       inv_zero]
 
@@ -409,7 +409,7 @@ include hv h
 private theorem aux₁ : 0 < fract ξ := by
   have hv₀ : (0 : ℝ) < v := cast_pos.mpr (zero_lt_two.trans_le hv)
   obtain ⟨hv₁, hv₂⟩ := aux₀ (zero_lt_two.trans_le hv)
-  obtain ⟨hcop, _, h⟩ := h
+  obtain ⟨hcop, -, h⟩ := h
   refine fract_pos.mpr fun hf => ?_
   rw [hf] at h
   have H : (2 * v - 1 : ℝ) < 1 := by
@@ -425,7 +425,7 @@ private theorem aux₁ : 0 < fract ξ := by
 
 -- An auxiliary lemma for the inductive step.
 private theorem aux₂ : 0 < u - ⌊ξ⌋ * v ∧ u - ⌊ξ⌋ * v < v := by
-  obtain ⟨hcop, _, h⟩ := h
+  obtain ⟨hcop, -, h⟩ := h
   obtain ⟨hv₀, hv₀'⟩ := aux₀ (zero_lt_two.trans_le hv)
   have hv₁ : 0 < 2 * v - 1 := by linarith only [hv]
   rw [← one_div, lt_div_iff₀ (mul_pos hv₀ hv₀'), ← abs_of_pos (mul_pos hv₀ hv₀'), ← abs_mul,
@@ -511,7 +511,7 @@ end
 ### The main result
 -/
 
-/-- The technical version of *Legendre's Theorem*. -/
+/-- The technical version of _Legendre's Theorem_. -/
 theorem exists_rat_eq_convergent' {v : ℕ} (h : ContfracLegendre.Ass ξ u v) :
     ∃ n, (u / v : ℚ) = ξ.convergent n := by
   induction v using Nat.strong_induction_on generalizing ξ u with | ind v ih
@@ -521,7 +521,7 @@ theorem exists_rat_eq_convergent' {v : ℕ} (h : ContfracLegendre.Ass ξ u v) :
       cast_zero, inv_zero] at h
     exact False.elim (lt_irrefl _ <| (abs_nonneg ξ).trans_lt h)
   · rw [Nat.cast_one, div_one]
-    obtain ⟨_, h₁, h₂⟩ := h
+    obtain ⟨-, h₁, h₂⟩ := h
     rcases le_or_gt (u : ℝ) ξ with ht | ht
     · use 0
       rw [convergent_zero, Rat.intCast_inj, eq_comm, floor_eq_iff]
@@ -554,7 +554,7 @@ theorem exists_rat_eq_convergent' {v : ℕ} (h : ContfracLegendre.Ass ξ u v) :
       (mod_cast toNat_of_nonneg huv₀.le : ((u - ⌊ξ⌋ * v).toNat : ℚ) = u - ⌊ξ⌋ * v),
       cast_natCast, inv_div, sub_div, mul_div_cancel_right₀ _ Hv, add_sub_cancel]
 
-/-- The main result, *Legendre's Theorem* on rational approximation:
+/-- The main result, _Legendre's Theorem_ on rational approximation:
 if `ξ` is a real number and `q` is a rational number such that `|ξ - q| < 1/(2*q.den^2)`,
 then `q` is a convergent of the continued fraction expansion of `ξ`.
 This version uses `Real.convergent`. -/

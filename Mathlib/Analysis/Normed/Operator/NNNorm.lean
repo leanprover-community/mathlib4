@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operator norm as an `NNNorm`
 
@@ -20,10 +17,9 @@ public section
 
 suppress_compilation
 
-open Filter hiding map_smul
-open scoped NNReal Topology Uniformity ENNReal
+open scoped NNReal Topology ENNReal
 open Metric ContinuousLinearMap
-open Set Real
+open Set
 
 variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*}
 
@@ -79,10 +75,10 @@ alias opNNNorm_le_of_lipschitz := opNNNorm_le_of_lipschitzWith
 
 theorem opNNNorm_eq_of_bounds {φ : E →SL[σ₁₂] F} (M : ℝ≥0) (h_above : ∀ x, ‖φ x‖₊ ≤ M * ‖x‖₊)
     (h_below : ∀ N, (∀ x, ‖φ x‖₊ ≤ N * ‖x‖₊) → M ≤ N) : ‖φ‖₊ = M :=
-  Subtype.ext <| opNorm_eq_of_bounds (zero_le (a := M)) h_above <| Subtype.forall'.mpr h_below
+  Nonneg.ext <| opNorm_eq_of_bounds (zero_le (a := M)) h_above fun N hN h ↦ h_below ⟨N, hN⟩ h
 
 theorem opNNNorm_le_iff {f : E →SL[σ₁₂] F} {C : ℝ≥0} : ‖f‖₊ ≤ C ↔ ∀ x, ‖f x‖₊ ≤ C * ‖x‖₊ :=
-  opNorm_le_iff C.property
+  opNorm_le_iff C.val_nonneg
 
 theorem isLeast_opNNNorm (f : E →SL[σ₁₂] F) : IsLeast {C : ℝ≥0 | ∀ x, ‖f x‖₊ ≤ C * ‖x‖₊} ‖f‖₊ := by
   simpa only [← opNNNorm_le_iff] using! isLeast_Ici
@@ -168,6 +164,43 @@ protected theorem lipschitzWith (e : E ≃SL[σ₁₂] F) : LipschitzWith ‖(e 
 @[deprecated (since := "2026-08-16")] alias lipschitz := lipschitzWith
 
 end ContinuousLinearEquiv
+
+namespace ContinuousLinearMap
+
+/-- A continuous linear map sufficiently close to an antilipschitz one is antilipschitz. -/
+theorem antilipschitzWith_of_nnNorm_sub_lt {f g : E →SL[σ₁₂] F} {K : ℝ≥0}
+    (hf : AntilipschitzWith K f) (hfg : ‖g - f‖₊ < K⁻¹) :
+    AntilipschitzWith (K⁻¹ - ‖g - f‖₊)⁻¹ g :=
+  hf.add_sub_lipschitzWith (g - f).lipschitzWith hfg
+
+/-- If a continuous linear map `f` is antilipschitz with constant `K`, then for every `K' > K` all
+continuous linear maps in a neighbourhood of `f` are antilipschitz with constant `K'`. -/
+theorem eventually_nhds_antilipschitzWith {f : E →SL[σ₁₂] F} {K K' : ℝ≥0} (hK : K < K')
+    (hf : AntilipschitzWith K f) : ∀ᶠ g : E →SL[σ₁₂] F in 𝓝 f, AntilipschitzWith K' g := by
+  obtain ⟨L, hKL, hLK'⟩ := exists_between hK
+  have hL : 0 < L := hKL.pos
+  have hr : 0 < L⁻¹ - K'⁻¹ := tsub_pos_of_lt ((inv_lt_inv₀ (hL.trans hLK') hL).2 hLK')
+  filter_upwards [ball_mem_nhds f (NNReal.coe_pos.2 hr)] with g hg
+  have hg : ‖g - f‖₊ < L⁻¹ - K'⁻¹ := mem_ball_iff_norm.1 hg
+  exact (antilipschitzWith_of_nnNorm_sub_lt (hf.mono hKL.le) (hg.trans_le tsub_le_self)).mono <|
+    inv_le_of_inv_le₀ (hL.trans hLK') (le_tsub_of_add_le_right (lt_tsub_iff_left.1 hg).le)
+
+/-- If all maps in a compact set `S` of continuous linear maps are antilipschitz, then all maps in
+a neighbourhood of `S` are antilipschitz with a common constant. -/
+theorem exists_eventually_nhdsSet_antilipschitzWith {S : Set (E →SL[σ₁₂] F)}
+    (hS : IsCompact S) (h : ∀ f ∈ S, ∃ K, AntilipschitzWith K f) :
+    ∃ K, ∀ᶠ g : E →SL[σ₁₂] F in 𝓝ˢ S, AntilipschitzWith K g := by
+  have hmono : Monotone fun K : ℝ≥0 ↦ interior {g : E →SL[σ₁₂] F | AntilipschitzWith K g} :=
+    fun _ _ hK ↦ interior_mono fun _ hg ↦ hg.mono hK
+  have hcover : S ⊆ ⋃ K : ℝ≥0, interior {g : E →SL[σ₁₂] F | AntilipschitzWith K g} := by
+    intro f hf
+    obtain ⟨K, hK⟩ := h f hf
+    exact mem_iUnion.2 ⟨K + 1, mem_interior_iff_mem_nhds.2 <|
+      eventually_nhds_antilipschitzWith (lt_add_one K) hK⟩
+  obtain ⟨K, hK⟩ := hS.elim_directed_cover _ (fun _ ↦ isOpen_interior) hcover hmono.directed_le
+  exact ⟨K, subset_interior_iff_mem_nhdsSet.1 hK⟩
+
+end ContinuousLinearMap
 
 end NontriviallySemiNormed
 

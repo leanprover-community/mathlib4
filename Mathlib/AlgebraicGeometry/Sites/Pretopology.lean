@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Grothendieck topology defined by a morphism property
 
@@ -98,7 +95,7 @@ def jointlySurjectiveTopology : GrothendieckTopology Scheme.{u} :=
   jointlySurjectivePretopology.toGrothendieck.copy
     (fun X ↦ {s | ↑s ∈ jointlySurjectivePretopology X}) <|
     funext fun _ ↦ Set.ext fun s ↦
-      ⟨fun ⟨_, hp, hps⟩ x ↦ let ⟨Y, u, hu, hmem⟩ := hp x;
+      ⟨fun ⟨_, hp, hps⟩ x ↦ let ⟨Y, u, hu, hmem⟩ := hp x
         ⟨Y, u, Presieve.map_monotone hps _ _ hu, hmem⟩,
       fun hs ↦ ⟨s, hs, le_rfl⟩⟩
 

@@ -165,8 +165,6 @@ protected def congr {n m : ℕ} (h : n = m) : Vector α n → Vector α m
 
 section Accum
 
-open Prod
-
 /-- Runs a function over a vector returning the intermediate results and a
 final result.
 -/
@@ -185,7 +183,7 @@ def mapAccumr₂ (f : α → β → σ → σ × φ) : Vector α n → Vector β
 
 end Accum
 
-/-! ### Shift Primitives -/
+/-! ## Shift Primitives -/
 section Shift
 
 /-- `shiftLeftFill v i` is the vector obtained by left-shifting `v` `i` times and padding with the
@@ -200,7 +198,7 @@ def shiftRightFill (v : Vector α n) (i : ℕ) (fill : α) : Vector α n :=
 
 end Shift
 
-/-! ### Basic Theorems -/
+/-! ## Basic Theorems -/
 /-- Vector is determined by the underlying list. -/
 protected theorem eq {n : ℕ} : ∀ a1 a2 : Vector α n, toList a1 = toList a2 → a1 = a2
   | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl

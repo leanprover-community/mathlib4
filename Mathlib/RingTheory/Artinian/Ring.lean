@@ -35,8 +35,8 @@ so that we can apply basic API on Artinian modules to division rings without a h
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -44,8 +44,6 @@ Artinian, artinian, Artinian ring, artinian ring
 -/
 
 public section
-
-open Set Submodule IsArtinian
 
 namespace IsArtinianRing
 

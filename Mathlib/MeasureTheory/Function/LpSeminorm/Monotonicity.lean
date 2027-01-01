@@ -7,20 +7,17 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotonicity and ℒp seminorms
 -/
 
 public section
 
-open TopologicalSpace MeasureTheory Filter
+open MeasureTheory Filter
 
 open scoped NNReal ENNReal ComplexConjugate
 
-variable {α E F G : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ : Measure α}
+variable {α E F G : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
   [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
 
 namespace MeasureTheory

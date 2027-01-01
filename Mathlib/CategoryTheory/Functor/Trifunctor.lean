@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Category
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trifunctors obtained by composition of bifunctors
 
@@ -148,7 +145,7 @@ def bifunctorComp₂₃FunctorMap {F F' : C₁ ⥤ C₂₃ ⥤ C₄} (φ : F ⟶
       naturality X₁ Y₁ f := by
         ext X₂ X₃
         dsimp
-        simp only [← NatTrans.comp_app, NatTrans.naturality] }
+        simp [← NatTrans.comp_app] }
 
 /-- The functor `(C₁ ⥤ C₂₃ ⥤ C₄) ⥤ (C₂ ⥤ C₃ ⥤ C₂₃) ⥤ C₁ ⥤ C₂ ⥤ C₃ ⥤ C₄` which
 sends `F : C₁ ⥤ C₂₃ ⥤ C₄` and `G₂₃ : C₂ ⥤ C₃ ⥤ C₂₃` to the

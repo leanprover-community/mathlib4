@@ -36,8 +36,6 @@ there are some common specializations which may be more familiar.
 
 @[expose] public section
 
-open Polynomial
-
 namespace Polynomial
 
 section Semiring
@@ -45,7 +43,7 @@ section Semiring
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
 variable (R) in
-/-- `annIdeal R a` is the *annihilating ideal* of all `p : R[X]` such that `p(a) = 0`.
+/-- `annIdeal R a` is the _annihilating ideal_ of all `p : R[X]` such that `p(a) = 0`.
 
 The informal notation `p(a)` stands for `Polynomial.aeval a p`.
 Again informally, the annihilating ideal of `a` is

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Whiskering of adjunctions
 
@@ -22,7 +19,7 @@ and the functor categories `E ⥤ C` and `D ⥤ C`.
 
 namespace CategoryTheory.Adjunction
 
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory.Functor
 
 variable (C : Type*) {D E : Type*} [Category* C] [Category* D] [Category* E] {F : D ⥤ E} {G : E ⥤ D}
 

@@ -10,9 +10,6 @@ public import Mathlib.Topology.ContinuousMap.CompactlySupported
 
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integrating compactly supported continuous functions
 
@@ -24,7 +21,7 @@ functions.
 
 open MeasureTheory
 
-open scoped ENNReal NNReal CompactlySupported
+open scoped NNReal CompactlySupported
 
 variable {X : Type*}
 
@@ -35,8 +32,6 @@ lemma integrable {E : Type*} [NormedAddCommGroup E] (f : C_c(X, E))
     {μ : Measure X} [IsFiniteMeasureOnCompacts μ] :
     Integrable f μ :=
   f.continuous.integrable_of_hasCompactSupport f.hasCompactSupport
-
-variable [T2Space X] [LocallyCompactSpace X] (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ)
 
 /-- Integral as a positive linear functional on `C_c(X, ℝ)`. -/
 @[simps!]

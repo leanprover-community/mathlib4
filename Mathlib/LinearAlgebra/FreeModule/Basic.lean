@@ -33,7 +33,7 @@ assert_not_exists DirectSum Matrix TensorProduct
 
 universe u v w z
 
-variable {ι : Type*} (R : Type u) (M : Type v) (N : Type z)
+variable (R : Type u) (M : Type v) (N : Type z)
 
 namespace Module
 section Basic
@@ -98,7 +98,7 @@ This definition is parameterized over an extra `Semiring S`,
 such that `SMulCommClass R S M'` holds.
 If `R` is commutative, you can set `S := R`; if `R` is not commutative,
 you can recover an `AddEquiv` by setting `S := ℕ`.
-See library note [bundled maps over different rings]. -/
+See {library_note}`bundled maps over different rings`. -/
 noncomputable def constr {S : Type z} [Semiring S] [Module S N] [SMulCommClass R S N] :
     (ChooseBasisIndex R M → N) ≃ₗ[S] M →ₗ[R] N :=
   Basis.constr (chooseBasis R M) S

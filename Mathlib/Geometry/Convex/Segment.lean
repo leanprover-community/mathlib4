@@ -25,14 +25,12 @@ contrast to `Set.Ico` and `Set.Ioc`. See also `Ioo_insert_left` and `Ioo_insert_
 
 namespace Convexity
 
-open Convexity Function
-
 @[expose] public section
 
 section Semiring
 
 variable (R) {X} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X] {s : Set X}
-  {x y z : X}
+  {x y : X}
 
 /-- Segment in a convex space. -/
 def Icc (x y : X) : Set X :=
@@ -52,7 +50,7 @@ def Ico (x y : X) : Set X :=
   { z : X | ∃ (a b : R) (ha : 0 < a) (hb : 0 ≤ b) (hab : a + b = 1),
     convexCombPair a b ha.le hb hab x y = z }
 
-/-- [x,y] = [y,x] -/
+/-- `[x,y] = [y,x]` -/
 theorem Icc_symm (x y : X) : Icc R x y = Icc R y x := by
   ext z
   constructor

@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.RingTheory.Finiteness.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on finitely generated (sub)modules
 
@@ -113,7 +110,6 @@ theorem fg_map_iff (hf : Function.Injective f) {N : Submodule R M} :
 end
 
 variable {P : Type*} [AddCommMonoid P] [Module R P]
-variable {f : M →ₗ[R] P}
 
 theorem fg_of_fg_map {R M P : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup P]
     [Module R P] (f : M →ₗ[R] P) (hf : LinearMap.ker f = ⊥) {N : Submodule R M}
@@ -221,7 +217,7 @@ end Submodule
 
 section ModuleAndAlgebra
 
-variable (R A M N : Type*)
+variable (R M N : Type*)
 
 namespace Module
 
@@ -295,8 +291,6 @@ theorem _root_.Ideal.fg_top : (⊤ : Ideal R).FG :=
 
 instance self : Module.Finite R R := ⟨Ideal.fg_top R⟩
 
-variable (M)
-
 theorem of_restrictScalars_finite (R A M : Type*) [Semiring R] [Semiring A] [AddCommMonoid M]
     [Module R M] [Module A M] [SMul R A] [IsScalarTower R A M] [hM : Module.Finite R M] :
     Module.Finite A M := by
@@ -306,7 +300,7 @@ theorem of_restrictScalars_finite (R A M : Type*) [Semiring R] [Semiring A] [Add
   have := span_le_restrictScalars R A S
   rwa [hSgen] at this
 
-variable {R M}
+variable {R}
 
 theorem equiv [Module.Finite R M] (e : M ≃ₗ[R] N) : Module.Finite R N :=
   of_surjective (e : M →ₗ[R] N) e.surjective
@@ -340,7 +334,7 @@ instance top [Module.Finite R M] : Module.Finite R (⊤ : Submodule R M) := .of_
 
 instance top_left [Module.Finite R M] : Module.Finite (⊤ : Subsemiring R) M :=
   have : RingHomSurjective (Subsemiring.topEquiv (R := R)).symm.toRingHom :=
-    RingHomSurjective.instToRingHomRingEquiv Subsemiring.topEquiv.symm
+    RingHomSurjective.instToRingHom Subsemiring.topEquiv.symm
   of_surjective (σ := (Subsemiring.topEquiv (R := R)).symm.toRingHom)
       ⟨⟨id, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩ Function.surjective_id
 
@@ -358,8 +352,6 @@ instance span_singleton (x : M) : Module.Finite R (R ∙ x) :=
 instance span_finset (s : Finset M) : Module.Finite R (span R (s : Set M)) :=
   of_fg ⟨s, rfl⟩
 
-variable {R}
-
 section Algebra
 
 theorem trans {R : Type*} (A M : Type*) [Semiring R] [Semiring A] [Module R A]
@@ -375,7 +367,7 @@ theorem trans {R : Type*} (A M : Type*) [Semiring R] [Semiring A] [Module R A]
 lemma of_equiv_equiv {A₁ B₁ A₂ B₂ : Type*} [CommSemiring A₁] [CommSemiring B₁]
     [CommSemiring A₂] [Semiring B₂] [Algebra A₁ B₁] [Algebra A₂ B₂] (e₁ : A₁ ≃+* A₂)
     (e₂ : B₁ ≃+* B₂)
-    (he : RingHom.comp (algebraMap A₂ B₂) ↑e₁ = RingHom.comp ↑e₂ (algebraMap A₁ B₁))
+    (he : (algebraMap A₂ B₂).comp e₁.toRingHom = e₂.toRingHom.comp (algebraMap A₁ B₁))
     [Module.Finite A₁ B₁] : Module.Finite A₂ B₂ := by
   let := e₁.toRingHom.toAlgebra
   let := ((algebraMap A₁ B₁).comp e₁.symm.toRingHom).toAlgebra

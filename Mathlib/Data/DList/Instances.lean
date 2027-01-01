@@ -10,9 +10,6 @@ public import Mathlib.Control.Traversable.Equiv
 
 import Mathlib.Control.Traversable.Instances
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Traversable instance for DLists
 
@@ -21,8 +18,6 @@ for `DList`.
 -/
 
 @[expose] public section
-
-open Equiv
 
 namespace Batteries
 

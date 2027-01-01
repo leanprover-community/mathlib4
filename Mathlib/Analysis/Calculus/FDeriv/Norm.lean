@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.Deriv.Abs
 
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentiability of the norm in a real normed vector space
 
@@ -42,7 +39,7 @@ differentiability, norm
 
 public section
 
-open ContinuousLinearMap Filter NNReal Real Set
+open ContinuousLinearMap Filter Real Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {n : WithTop ℕ∞} {f : StrongDual ℝ E} {x : E} {t : ℝ}

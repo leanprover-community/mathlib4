@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import Mathlib.Probability.Moments.MGFAnalytic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gaussian distributions over ℝ
 
@@ -36,7 +33,7 @@ We define a Gaussian measure over the reals.
 
 @[expose] public section
 
-open scoped ENNReal NNReal Real Complex
+open scoped ENNReal NNReal Real
 
 open MeasureTheory
 

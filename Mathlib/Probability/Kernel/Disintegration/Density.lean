@@ -76,8 +76,8 @@ We have obtained the desired density function.
 ## References
 
 The construction of the density process in this file follows the proof of Theorem 9.27 in
-[O. Kallenberg, Foundations of modern probability][kallenberg2021], adapted to use a countably
-generated hypothesis instead of specializing to `ℝ`.
+{cite "kallenberg2021"}[O. Kallenberg, Foundations of modern probability], adapted to use a
+countably generated hypothesis instead of specializing to `ℝ`.
 -/
 
 @[expose] public section
@@ -173,7 +173,7 @@ lemma densityProcess_nonneg (κ : Kernel α (γ × β)) (ν : Kernel α γ) (n :
 
 lemma meas_countablePartitionSet_le_of_fst_le (hκν : fst κ ≤ ν) (n : ℕ) (a : α) (x : γ)
     (s : Set β) :
-    κ a (countablePartitionSet n x ×ˢ s) ≤ ν a (countablePartitionSet n x) := by
+    κ a (countablePartitionSet n x ×ˢ s) ≤ ν a (countablePartitionSet n x) :=
   calc κ a (countablePartitionSet n x ×ˢ s)
     ≤ fst κ a (countablePartitionSet n x) := by
         rw [fst_apply' _ _ (measurableSet_countablePartitionSet _ _)]
@@ -296,8 +296,9 @@ lemma condExp_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel ν]
 
 lemma martingale_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel ν]
     (a : α) {s : Set β} (hs : MeasurableSet s) :
-    Martingale (fun n x ↦ densityProcess κ ν n a x s) (countableFiltration γ) (ν a) :=
-  ⟨stronglyAdapted_densityProcess κ ν a hs, fun _ _ h ↦ condExp_densityProcess hκν h a hs⟩
+    Martingale (fun n x ↦ densityProcess κ ν n a x s) (countableFiltration γ) (ν a) where
+  stronglyAdapted := stronglyAdapted_densityProcess κ ν a hs
+  condExp_ae_eq h := condExp_densityProcess hκν h a hs
 
 lemma densityProcess_mono_set (hκν : fst κ ≤ ν) (n : ℕ) (a : α) (x : γ)
     {s s' : Set β} (h : s ⊆ s') :

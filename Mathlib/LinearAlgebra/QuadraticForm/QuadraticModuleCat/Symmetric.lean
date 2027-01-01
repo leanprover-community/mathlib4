@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Monoidal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal structure on `QuadraticModuleCat` is symmetric.
 
@@ -40,7 +37,7 @@ instance : BraidedCategory (QuadraticModuleCat.{u} R) :=
     fun X Y ↦ ofIso <| tensorComm X.form Y.form
 
 /-- `forget₂ (QuadraticModuleCat R) (ModuleCat R)` is a braided functor. -/
-instance : (forget₂ (QuadraticModuleCat R) (ModuleCat R)).Braided where
+instance : (forget₂ (QuadraticModuleCat R) (ModuleCat.{u} R)).Braided where
 
 instance instSymmetricCategory : SymmetricCategory (QuadraticModuleCat.{u} R) :=
   .ofFaithful (forget₂ (QuadraticModuleCat R) (ModuleCat R))

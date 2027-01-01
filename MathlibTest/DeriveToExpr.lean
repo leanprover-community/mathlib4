@@ -40,10 +40,13 @@ run_cmd Elab.Command.liftTermElabM <|
   Meta.check <| toExpr (Foo.l [Foo.l [], Foo.l [Foo.l []]])
 
 /--
-error: failed to synthesize instance of type class
-  ToExpr (Bool → Nat)
+error: While deriving an instance for ToExpr, the following complex instance requirements were encountered that could not be synthesized:
+  ToExpr (Bool → Nat), reason:
+    No matching instances
 
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Hint: You may be able to derive the missing instance using the syntax `deriving instance ClassName for TypeName`.
+
+Hint: If you want to keep these hypotheses as-is, you can disable this error using `set_option deriving.strict false`
 -/
 #guard_msgs in
 inductive Bar

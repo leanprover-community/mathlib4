@@ -5,6 +5,9 @@ public meta import Lean.Elab.InfoTree.Util
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.style.numericProjections true
 
 open Lean
@@ -111,7 +114,7 @@ inductive Ind | mk (x y : Nat)
 example (i : Ind) := i.2
 
 /-!
-## Stress tests
+# Stress tests
 
 The following tests attempt to test the linter in many different circumstances.
 -/

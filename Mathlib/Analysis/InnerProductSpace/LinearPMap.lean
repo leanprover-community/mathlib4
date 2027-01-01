@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend
-public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 
 /-!
@@ -44,7 +43,7 @@ We use the junk value pattern to define the adjoint for all `LinearPMap`s. In th
 
 ## References
 
-* [J. Weidmann, *Linear Operators in Hilbert Spaces*][weidmann_linear]
+* {cite "weidmann_linear"}[J. Weidmann, _Linear Operators in Hilbert Spaces_]
 
 ## Tags
 
@@ -55,7 +54,7 @@ Unbounded operators, closed operators
 
 noncomputable section
 
-open RCLike LinearPMap WithLp
+open LinearPMap WithLp
 
 open scoped ComplexConjugate
 
@@ -178,7 +177,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem adjoint_apply_of_not_dense (hT : ¬Dense (T.domain : Set E)) (y : T†.domain) : T† y = 0 := by
   classical
   change (if hT : Dense (T.domain : Set E) then adjointAux hT else 0) y = _
-  simp only [hT, not_false_iff, dite_eq_right, LinearMap.zero_apply]
+  simp [hT]
 
 theorem adjoint_apply_of_dense (y : T†.domain) : T† y = adjointAux hT y := by
   classical
@@ -233,7 +232,6 @@ namespace ContinuousLinearMap
 variable [CompleteSpace E] [CompleteSpace F]
 variable (A : E →L[𝕜] F) {p : Submodule 𝕜 E}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Restricting `A` to a dense submodule and taking the `LinearPMap.adjoint` is the same
 as taking the `ContinuousLinearMap.adjoint` interpreted as a `LinearPMap`. -/
 theorem toPMap_adjoint_eq_adjoint_toPMap_of_dense (hp : Dense (p : Set E)) :
@@ -243,7 +241,7 @@ theorem toPMap_adjoint_eq_adjoint_toPMap_of_dense (hp : Dense (p : Set E)) :
       LinearPMap.mem_adjoint_domain_iff]
     exact ((innerSL 𝕜 x).comp <| A.comp <| Submodule.subtypeL _).cont
   refine LinearPMap.adjoint_apply_eq hp _ fun v => ?_
-  simp only [adjoint_inner_left, LinearMap.toPMap_apply, coe_coe]
+  simp [adjoint_inner_left]
 
 end ContinuousLinearMap
 

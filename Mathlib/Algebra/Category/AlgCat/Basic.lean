@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.Algebra.FreeAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Category instance for algebras over a commutative ring
 
@@ -158,7 +155,7 @@ instance {S : AlgCat.{v} R} : Algebra R ((forget (AlgCat R)).obj S) :=
 instance hasForgetToRing : HasForget₂ (AlgCat.{v} R) RingCat.{v} where
   forget₂ :=
     { obj := fun A => ↧A
-      map := fun f => RingCat.ofHom f.hom.toRingHom }
+      map := fun f => RingCat.ofHom f.hom }
 
 @[simp]
 lemma forget₂_ringCat_obj (X : AlgCat.{v} R) :

@@ -26,16 +26,15 @@ bilinear, tensor, tensor product
 
 section Semiring
 
-variable {R R₂ R₃ R' : Type*}
-variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃] [Monoid R']
+variable {R R₂ R₃ : Type*}
+variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃]
 variable {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃}
-variable {A M N P Q S : Type*}
+variable {M N P Q : Type*}
 variable {P₂ P₃ : Type*}
-variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q] [AddCommMonoid S]
+variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q]
 variable [AddCommMonoid P₂]
 variable [AddCommMonoid P₃]
-variable [DistribMulAction R' M]
-variable [Module R M] [Module R N] [Module R S]
+variable [Module R M] [Module R N]
 variable [Module R₂ P₂]
 variable [Module R₃ P₃]
 
@@ -62,12 +61,11 @@ def liftAddHom (f : M →+ N →+ P)
       match x, y, hxy with
       | _, _, .of_zero_left n =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero,
-          AddMonoidHom.zero_apply]
+          zero_apply]
       | _, _, .of_zero_right m =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero]
       | _, _, .of_add_left m₁ m₂ n =>
-        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add,
-          AddMonoidHom.add_apply]
+        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add, add_apply]
       | _, _, .of_add_right m n₁ n₂ =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add]
       | _, _, .of_smul s m n =>
@@ -161,7 +159,7 @@ it in some cases, notably when one wants to show equality of two linear maps. Th
 attribute is now added locally where it is needed. Using this as the `@[ext]` lemma instead of
 `TensorProduct.ext'` allows `ext` to apply lemmas specific to `M →ₗ _` and `N →ₗ _`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 theorem ext {g h : M ⊗ N →ₛₗ[σ₁₂] P₂} (H : (mk R M N).compr₂ₛₗ g = (mk R M N).compr₂ₛₗ h) :
     g = h := by
   rw [← lift_mk_compr₂ₛₗ g, H, lift_mk_compr₂ₛₗ]
@@ -257,10 +255,9 @@ theorem ext_fourfold'' {φ ψ : M ⊗[R] (N ⊗[R] P) ⊗[R] Q →ₛₗ[σ₁�
 
 end UniversalProperty
 
-variable {M N}
 section
 
-variable (R M N)
+variable (R)
 
 /-- The tensor product of modules is commutative, up to linear equivalence. -/
 protected def comm : M ⊗[R] N ≃ₗ[R] N ⊗[R] M :=
@@ -326,7 +323,6 @@ def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
 @[simp] theorem mapOfCompatibleSMulAddMonoidHom_tmul (m n) :
     mapOfCompatibleSMulAddMonoidHom R A M N (m ⊗ₜ n) = m ⊗ₜ n := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If M and N are both R- and A-modules and their actions on them commute,
 and if the A-action on `M ⊗[R] N` can switch between the two factors, then there is a
 canonical S-linear map from `M ⊗[A] N` to `M ⊗[R] N`,
@@ -372,15 +368,11 @@ end Semiring
 section Ring
 
 variable {R : Type*} [CommSemiring R]
-variable {M : Type*} {N : Type*} {P : Type*} {S : Type*}
+variable {M : Type*} {N : Type*} {P : Type*}
 variable [AddCommGroup M] [AddCommMonoid N] [AddCommGroup P]
 variable [Module R M] [Module R N] [Module R P]
 
 namespace TensorProduct
-
-open TensorProduct
-
-open LinearMap
 
 variable (R) in
 /-- Auxiliary function to defining negation multiplication on tensor product. -/

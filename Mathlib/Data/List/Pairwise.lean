@@ -31,8 +31,6 @@ sorted, nodup
 
 public section
 
-open Nat
-
 namespace List
 
 variable {α : Type*} {R : α → α → Prop} {l l₁ l₂ : List α} {a b : α}
@@ -148,7 +146,7 @@ theorem Pairwise.rel_get_of_le [Std.Refl R] {l : List α} (h : l.Pairwise R) {a 
 
 theorem Pairwise.decide [DecidableRel R] (l : List α) (h : Pairwise R l) :
     Pairwise (fun a b => decide (R a b) = true) l := by
-  refine h.imp fun {a b} h => by simpa using h
+  exact h.imp fun {a b} h => by simpa using h
 
 /-! ## TFAE -/
 

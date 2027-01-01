@@ -22,13 +22,13 @@ public import Mathlib.Algebra.Module.Prod
 open Function
 
 variable {R : Type*} {R₂ : Type*}
-variable {K : Type*} {S : Type*} {M : Type*} {M₁ : Type*} {M₂ : Type*} {M₃ : Type*}
+variable {K : Type*} {S : Type*} {M : Type*} {M₂ : Type*} {M₃ : Type*}
 
 section AddCommMonoid
 
 namespace LinearEquiv
 
-variable [Semiring R] [Semiring S] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂]
+variable [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid M₂]
 
 section RestrictScalars
 
@@ -181,9 +181,9 @@ namespace Module
 /-- `g : R ≃+* S` is `R`-linear when the module structure on `S` is `Module.compHom S g` . -/
 @[simps]
 def compHom.toLinearEquiv {R S : Type*} [Semiring R] [Semiring S] (g : R ≃+* S) :
-    haveI := compHom S (↑g : R →+* S)
+    haveI := compHom S g.toRingHom
     R ≃ₗ[R] S :=
-  letI := compHom S (↑g : R →+* S)
+  letI := compHom S g.toRingHom
   { g with
     toFun := (g : R → S)
     invFun := (g.symm : S → R)
@@ -366,7 +366,7 @@ This says that the forgetful functor from `R`-modules to types is representable,
 This is an `S`-linear equivalence, under the assumption that `S` acts on `M` commuting with `R`.
 When `R` is commutative, we can take this to be the usual action with `S = R`.
 Otherwise, `S = ℕ` shows that the equivalence is additive.
-See note [bundled maps over different rings].
+See {library_note}`bundled maps over different rings`.
 -/
 @[simps]
 def ringLmapEquivSelf [Module S M] [SMulCommClass R S M] : (R →ₗ[R] M) ≃ₗ[S] M :=
@@ -611,13 +611,13 @@ See also `LinearEquiv.arrowCongr` for the linear version of this isomorphism.
   invFun f := (e₂.symm.comp f).comp e₁.toLinearMap
   left_inv f := by
     ext x
-    simp only [symm_apply_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
+    simp
   right_inv f := by
     ext x
-    simp only [Function.comp_apply, apply_symm_apply, coe_comp, coe_toLinearMap]
+    simp
   map_add' f g := by
     ext x
-    simp only [map_add, LinearMap.add_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
+    simp
 
 /--
 If `M` and `M₂` are linearly isomorphic then the endomorphism rings of `M` and `M₂`
@@ -645,8 +645,6 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
 variable [Module R M] [Module R M₂] [Module R M₃]
-
-open LinearMap
 
 /-- Multiplying by a unit `a` of the ring `R` is a linear equivalence. -/
 def smulOfUnit (a : Rˣ) : M ≃ₗ[R] M :=

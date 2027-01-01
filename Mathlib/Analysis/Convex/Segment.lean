@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Segments in vector spaces
@@ -48,6 +49,7 @@ section SMul
 variable (𝕜) [SMul 𝕜 E] {s : Set E} {x y : E}
 
 /-- Segments in a vector space. Denoted as `[x -[𝕜] y]` within the `Convex` namespace. -/
+@[wikidata Q166154]
 def segment (x y : E) : Set E :=
   { z : E | ∃ a b : 𝕜, 0 ≤ a ∧ 0 ≤ b ∧ a + b = 1 ∧ a • x + b • y = z }
 
@@ -165,8 +167,6 @@ end Module
 
 end OrderedSemiring
 
-open scoped Convex
-
 section OrderedRing
 
 variable (𝕜) [Ring 𝕜] [PartialOrder 𝕜] [AddRightMono 𝕜]
@@ -247,7 +247,7 @@ theorem image_openSegment (f : E →ᵃ[𝕜] F) (a b : E) :
 @[simp]
 theorem vadd_segment [AddTorsor G E] [VAddCommClass G E E] (a : G) (b c : E) :
     a +ᵥ [b -[𝕜] c] = [a +ᵥ b -[𝕜] a +ᵥ c] :=
-  #adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12286/
+  #adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12286/`
   we didn't need this `let` statement. -/
   let : AddTorsor E E := AddGroup.instAddTorsor E
   image_segment 𝕜 ⟨_, LinearMap.id, fun _ _ => vadd_comm _ _ _⟩ b c
@@ -255,7 +255,7 @@ theorem vadd_segment [AddTorsor G E] [VAddCommClass G E E] (a : G) (b c : E) :
 @[simp]
 theorem vadd_openSegment [AddTorsor G E] [VAddCommClass G E E] (a : G) (b c : E) :
     a +ᵥ openSegment 𝕜 b c = openSegment 𝕜 (a +ᵥ b) (a +ᵥ c) :=
-  #adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12286/
+  #adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12286/`
   we didn't need this `let` statement. -/
   let : AddTorsor E E := AddGroup.instAddTorsor E
   image_openSegment 𝕜 ⟨_, LinearMap.id, fun _ _ => vadd_comm _ _ _⟩ b c
@@ -359,12 +359,12 @@ theorem mem_segment_add_sub [Invertible (2 : 𝕜)] (x y : E) : x ∈ [x + y -[�
 theorem left_mem_openSegment_iff [DenselyOrdered 𝕜] [IsTorsionFree 𝕜 E] :
     x ∈ openSegment 𝕜 x y ↔ x = y := by
   constructor
-  · rintro ⟨a, b, _, hb, hab, hx⟩
+  · rintro ⟨a, b, -, hb, hab, hx⟩
     refine smul_right_injective _ hb.ne' ((add_right_inj (a • x)).1 ?_)
     rw [hx, ← add_smul, hab, one_smul]
   · rintro rfl
     rw [openSegment_same]
-    exact mem_singleton _
+    exact mem_singleton_self _
 
 @[simp]
 theorem right_mem_openSegment_iff [DenselyOrdered 𝕜] [IsTorsionFree 𝕜 E] :
@@ -444,7 +444,7 @@ theorem openSegment_subset_union (x y : E) {z : E} (hz : z ∈ range (lineMap x 
 end LinearOrderedField
 
 /-!
-#### Segments in an ordered space
+## Segments in an ordered space
 
 Relates `segment`, `openSegment` and `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`
 -/
@@ -601,19 +601,19 @@ end LinearOrderedField
 
 namespace Nonneg
 
-variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {x y : 𝕜}
+variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 protected lemma Icc_subset_segment {x y : Nonneg 𝕜} :
     Icc x y ⊆ segment (Nonneg 𝕜) x y := by
   intro a ⟨hxa, hay⟩
-  rw [← Subtype.coe_le_coe] at hxa hay
+  rw [← Nonneg.val_le_val] at hxa hay
   rcases Icc_subset_segment ⟨hxa, hay⟩ with ⟨t₁, t₂, t₁_nonneg, t₂_nonneg, t_add, hta⟩
   refine ⟨⟨t₁, t₁_nonneg⟩, ⟨t₂, t₂_nonneg⟩, zero_le, zero_le, ?_, ?_⟩ <;>
   ext <;> simpa
 
 protected lemma segment_eq_Icc {x y : Nonneg 𝕜} (hxy : x ≤ y) :
     segment (Nonneg 𝕜) x y = Icc x y := by
-  refine subset_antisymm (segment_subset_Icc hxy) Nonneg.Icc_subset_segment
+  exact subset_antisymm (segment_subset_Icc hxy) Nonneg.Icc_subset_segment
 
 protected lemma segment_eq_uIcc {x y : Nonneg 𝕜} :
     segment (Nonneg 𝕜) x y = uIcc x y := by

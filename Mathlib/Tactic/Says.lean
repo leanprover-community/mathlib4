@@ -11,9 +11,6 @@ public meta import Qq.MatchImpl
 public import Batteries.Linter.UnreachableTactic
 public import Mathlib.Tactic.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `says` tactic combinator.
 
@@ -34,7 +31,7 @@ runs `X` and verifies that it still prints "Try this: Y".
 
 public meta section
 
-open Lean Elab Tactic
+open Lean Elab
 open Lean.Meta.Tactic.TryThis
 
 namespace Mathlib.Tactic.Says

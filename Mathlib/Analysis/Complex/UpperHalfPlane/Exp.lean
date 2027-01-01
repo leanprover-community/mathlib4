@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Complex.Periodic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exp on the upper half plane
 
@@ -20,7 +17,8 @@ q-expansions of modular forms.
 
 public section
 
-open Real Complex UpperHalfPlane Function
+open Complex Function
+open scoped Real UpperHalfPlane
 
 local notation "𝕢" => Periodic.qParam
 
