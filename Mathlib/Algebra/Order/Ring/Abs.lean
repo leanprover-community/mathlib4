@@ -39,7 +39,7 @@ lemma odd_abs [LinearOrder α] [Ring α] {a : α} : Odd (abs a) ↔ Odd a := by
 
 section LinearOrderedRing
 
-variable [Ring α] [LinearOrder α] [IsOrderedRing α] {n : ℕ} {a b : α}
+variable [Ring α] [LinearOrder α] [IsOrderedRing α] {n : ℕ}
 
 @[simp] lemma abs_one : |(1 : α)| = 1 := abs_of_nonneg zero_le_one
 

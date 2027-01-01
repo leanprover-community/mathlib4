@@ -33,13 +33,13 @@ open scoped Finset
 
 @[expose] public section
 
-open Filter Metric Real Set
+open Filter Metric
 
 namespace ValueDistribution
 
 variable
   {E : Type*} [NormedAddCommGroup E]
-  {f g : ℂ → E} {a : WithTop E} {a₀ : E}
+  {f : ℂ → E} {a : WithTop E} {a₀ : E}
 
 open Real
 

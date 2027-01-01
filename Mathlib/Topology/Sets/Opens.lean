@@ -53,7 +53,7 @@ We define order structures on both `Opens X` (`CompleteLattice`, `Frame`) and `O
 
 universe u
 
-open Filter Function Order Set
+open Function Order Set
 
 open Topology
 

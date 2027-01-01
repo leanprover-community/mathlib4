@@ -30,7 +30,7 @@ of scalars of `M.obj Y` via `R.map f`.
 
 universe v v₁ u₁ u
 
-open CategoryTheory LinearMap Opposite
+open CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 

@@ -29,7 +29,7 @@ structure BooleanSubalgebra [BooleanAlgebra α] extends Sublattice α where
 namespace BooleanSubalgebra
 section BooleanAlgebra
 variable [BooleanAlgebra α] [BooleanAlgebra β] [BooleanAlgebra γ] {L M : BooleanSubalgebra α}
-  {f : BoundedLatticeHom α β} {s t : Set α} {a b : α}
+  {f : BoundedLatticeHom α β} {t : Set α} {a b : α}
 
 initialize_simps_projections BooleanSubalgebra (carrier → coe, as_prefix coe)
 

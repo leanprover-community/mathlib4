@@ -57,8 +57,7 @@ assert_not_exists Differentiable
 
 noncomputable section
 
-open Filter ENNReal Set
-open scoped NNReal ENNReal MeasureTheory
+open ENNReal Set
 
 namespace MeasureTheory
 
@@ -446,11 +445,9 @@ def integralCLM' : (α →₁ₛ[μ] E) →L[𝕜] E :=
 def integralCLM : (α →₁ₛ[μ] E) →L[ℝ] E :=
   integralCLM' α E ℝ μ
 
-variable {α E μ 𝕜}
+variable {α E μ}
 
 local notation "Integral" => integralCLM α E μ
-
-open ContinuousLinearMap
 
 theorem norm_Integral_le_one : ‖Integral‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one fun f ↦ by

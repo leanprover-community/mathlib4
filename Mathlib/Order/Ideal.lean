@@ -97,7 +97,7 @@ variable [LE P]
 
 section
 
-variable {I s t : Ideal P} {x : P}
+variable {I s t : Ideal P}
 
 theorem toLowerSet_injective : Injective (toLowerSet : Ideal P → LowerSet P) := fun s t _ ↦ by
   cases s

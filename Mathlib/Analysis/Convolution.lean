@@ -86,10 +86,10 @@ The following notations are localized in the scope `Convolution`:
 assert_not_exists ContDiffAt HasDerivAt
 
 @[expose] public section
-open Set Function Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
+open Set Function Filter MeasureTheory MeasureTheory.Measure
 
-open ContinuousLinearMap Metric Topology
-open scoped Pointwise NNReal Filter
+open ContinuousLinearMap Metric
+open scoped Pointwise Topology
 
 universe u𝕜 uG uE uE' uE'' uF uF' uF'' uP
 
@@ -97,13 +97,13 @@ variable {𝕜 : Type u𝕜} {G : Type uG} {E : Type uE} {E' : Type uE'} {E'' : 
   {F' : Type uF'} {F'' : Type uF''} {P : Type uP}
 
 variable [NormedAddCommGroup E] [NormedAddCommGroup E'] [NormedAddCommGroup E'']
-  [NormedAddCommGroup F] {f f' : G → E} {g g' : G → E'} {x x' : G} {y : E}
+  [NormedAddCommGroup F] {f f' : G → E} {g g' : G → E'} {x : G}
 
 namespace MeasureTheory
 section NontriviallyNormedField
 
 variable [NontriviallyNormedField 𝕜]
-variable [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 E''] [NormedSpace 𝕜 F]
+variable [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 F]
 variable (L : E →L[𝕜] E' →L[𝕜] F)
 
 section NoMeasurability
@@ -823,7 +823,7 @@ theorem dist_convolution_le' {x₀ : G} {R ε : ℝ} {z₀ : E'} (hε : 0 ≤ ε
   refine (integral_mono (L.integrable_comp hif).norm (hif.norm.const_mul _) h3).trans_eq ?_
   rw [integral_const_mul]
 
-variable [NormedSpace ℝ E] [NormedSpace ℝ E'] [CompleteSpace E']
+variable [NormedSpace ℝ E'] [CompleteSpace E']
 
 /--
 Approximate `f ⋆ g` if the support of the `f` is bounded within a ball, and `g` is near `g x₀`

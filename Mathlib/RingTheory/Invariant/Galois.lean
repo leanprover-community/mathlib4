@@ -19,8 +19,6 @@ This file relates this predicate `Algebra.IsInvariant` to Galois theory.
 
 @[expose] public section
 
-open scoped Pointwise
-
 section Galois
 
 variable (A K L B : Type*) [CommRing A] [CommRing B] [Field K] [Field L]

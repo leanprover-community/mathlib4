@@ -29,7 +29,7 @@ open RCLike
 
 namespace Matrix
 
-variable {𝕜 m n : Type*} {A : Matrix n n 𝕜} [RCLike 𝕜]
+variable {𝕜 n : Type*} {A : Matrix n n 𝕜} [RCLike 𝕜]
 
 /-- The diagonal elements of a complex Hermitian matrix are real. -/
 lemma IsHermitian.coe_re_apply_self (h : A.IsHermitian) (i : n) : (re (A i i) : 𝕜) = A i i := by

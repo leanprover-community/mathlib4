@@ -47,8 +47,8 @@ However the difference is illusory since the construction stays inside the Lie s
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_]
-* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_],
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_],
   chapter VIII, §4.3
 * {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_], chapter VI, appendix
 

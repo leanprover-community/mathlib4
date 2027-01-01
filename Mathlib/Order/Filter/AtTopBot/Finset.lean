@@ -17,7 +17,7 @@ import Mathlib.Data.Finset.Order
 
 public section
 
-variable {ι α β γ : Type*}
+variable {α β γ : Type*}
 
 open Set
 

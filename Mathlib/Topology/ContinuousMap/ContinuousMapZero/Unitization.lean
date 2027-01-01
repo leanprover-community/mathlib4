@@ -27,7 +27,7 @@ with inverse given by `fun f ↦ (f 0, fun x ↦ f x - f 0)`.
 
 @[expose] public section
 
-open ContinuousMapZero Unitization
+open Unitization
 
 namespace ContinuousMapZero
 

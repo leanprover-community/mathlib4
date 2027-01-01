@@ -40,8 +40,6 @@ composition of partial equivs with `≫`.
 
 noncomputable section
 
-open TopologicalSpace
-
 variable {H : Type*}
 
 /- Notational shortcut for the composition of open partial homeomorphisms and partial equivs, i.e.,

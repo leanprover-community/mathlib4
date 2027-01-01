@@ -74,7 +74,7 @@ filter, countable
 
 public section
 
-open Function Set Filter
+open Function Set
 
 /-- We say that a type `α` has a _countable separating family of sets_ satisfying a predicate
 `p : Set α → Prop` on a set `t` if there exists a countable family of sets `S : Set (Set α)` such

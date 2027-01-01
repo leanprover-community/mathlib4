@@ -5,6 +5,7 @@ Authors: Felix Weilacher
 -/
 module
 
+public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Perfect
 
@@ -17,14 +18,26 @@ import Mathlib.Topology.Metrizable.Real
 In this file we define properties of `Perfect` subsets of a metric space,
 including a version of the Cantor-Bendixson Theorem.
 
+## Main Definitions
+
+* `IsBernsteinSet`: Given a predicate `p` on sets, a set is Bernstein if both it and its complement
+  intersect every uncountable set satisfying `p`. The classical notion is `p := IsClosed`.
+
 ## Main Statements
 
 * `Perfect.exists_nat_bool_injection`: A perfect nonempty set in a complete metric space
   admits an embedding from the Cantor space.
+* `IsClosed.continuum_le_mk_of_not_countable`: A closed uncountable subset of a Polish space has at
+  least continuum many points.
+* `exists_isBernsteinSet_isClosed_of_continuum_le_mk`: Existence of a Bernstein set in a second
+  countable space whose closed uncountable sets all have at least continuum many points.
+* `exists_isBernsteinSet_isClosed_of_continuum_eq_aleph_one`: Existence of a Bernstein set in a
+  second countable space, assuming the continuum hypothesis.
+* `exists_isBernsteinSet_isClosed`: Existence of a Bernstein set in a Polish space.
 
 ## References
 
-* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_], Chapters 6–7
 
 ## Tags
 
@@ -33,7 +46,7 @@ accumulation point, perfect set, cantor-bendixson.
 
 public section
 
-open Set Filter Metric Function
+open Set Filter Function
 open scoped ENNReal
 
 section CantorInjMetric
@@ -140,3 +153,122 @@ theorem IsClosed.exists_nat_bool_injection_of_not_countable {X : Type*} [Topolog
   obtain ⟨D, hD, Dnonempty, hDC⟩ := exists_perfect_nonempty_of_isClosed_of_not_countable hC hunc
   obtain ⟨f, hfD, hf⟩ := hD.exists_nat_bool_injection Dnonempty
   exact ⟨f, hfD.trans hDC, hf⟩
+
+open Cardinal in
+/-- Any closed uncountable subset of a Polish space has at least continuum many points. -/
+lemma IsClosed.continuum_le_mk_of_not_countable {X : Type*} [TopologicalSpace X] [PolishSpace X]
+    {C : Set X} (hC : IsClosed C) (hunc : ¬ C.Countable) : 𝔠 ≤ #C := by
+  obtain ⟨f, hfC, -, hf⟩ := hC.exists_nat_bool_injection_of_not_countable hunc
+  have hf' : Injective fun a ↦ (⟨f a, hfC ⟨a, rfl⟩⟩ : C) := fun a b h ↦ hf congr($h)
+  simpa using lift_mk_le_lift_mk_of_injective hf'
+
+/-! ### Bernstein sets -/
+
+section IsBernsteinSet
+
+variable {X : Type*} {p q : Set X → Prop} {P T : Set X}
+
+/-- Given a predicate `p` on sets, a set `T` is a *Bernstein set* if both `T` and its complement
+meet every uncountable set satisfying `p`.
+
+The classical notion in a topological space is `IsBernsteinSet IsClosed T`. In a Polish space, it is
+equivalent to `IsBernsteinSet MeasurableSet T`. See `isBernsteinSet_measurableSet_iff_isClosed`. -/
+structure IsBernsteinSet (p : Set X → Prop) (T : Set X) : Prop where
+  /-- A Bernstein set intersects every uncountable set satisfying `p`. -/
+  inter_nonempty ⦃P : Set X⦄ (hP : p P) (hPc : ¬ P.Countable) : (P ∩ T).Nonempty
+  /-- The complement of a Bernstein set intersects every uncountable set satisfying `p`. -/
+  sdiff_nonempty ⦃P : Set X⦄ (hP : p P) (hPc : ¬ P.Countable) : (P \ T).Nonempty
+
+namespace IsBernsteinSet
+
+protected lemma compl (hT : IsBernsteinSet p T) : IsBernsteinSet p Tᶜ where
+  inter_nonempty := hT.sdiff_nonempty
+  sdiff_nonempty P hP hPc := by simpa [sdiff_eq] using hT.inter_nonempty hP hPc
+
+lemma of_forall_exists_subset (hT : IsBernsteinSet p T)
+    (hqp : ∀ Q, q Q → ¬ Q.Countable → ∃ P ⊆ Q, p P ∧ ¬ P.Countable) : IsBernsteinSet q T where
+  inter_nonempty Q hQ hQc :=
+    let ⟨_, hPQ, hP, hPc⟩ := hqp Q hQ hQc
+    (hT.inter_nonempty hP hPc).mono <| inter_subset_inter_left _ hPQ
+  sdiff_nonempty Q hQ hQc :=
+    let ⟨_, hPQ, hP, hPc⟩ := hqp Q hQ hQc
+    (hT.sdiff_nonempty hP hPc).mono <| sdiff_subset_sdiff_left hPQ
+
+@[gcongr]
+protected lemma anti (hqp : ∀ Q, q Q → p Q) (hT : IsBernsteinSet p T) : IsBernsteinSet q T :=
+  hT.of_forall_exists_subset fun Q hQ hQc ↦ ⟨Q, subset_rfl, hqp Q hQ, hQc⟩
+
+lemma of_countable [Countable X] (p : Set X → Prop) (T : Set X) : IsBernsteinSet p T where
+  inter_nonempty P _ hPc := (hPc P.to_countable).elim
+  sdiff_nonempty P _ hPc := (hPc P.to_countable).elim
+
+lemma countable_of_subset (hT : IsBernsteinSet p T) (hP : p P) (hPT : P ⊆ T) : P.Countable := by
+  by_contra hPc
+  exact (hT.sdiff_nonempty hP hPc).ne_empty (sdiff_eq_empty.2 hPT)
+
+protected lemma nonempty [Uncountable X] (hT : IsBernsteinSet p T) (hp : p univ) : T.Nonempty :=
+  (hT.inter_nonempty hp not_countable_univ).right
+
+lemma ne_univ [Uncountable X] (hT : IsBernsteinSet p T) (hp : p univ) : T ≠ univ :=
+  nonempty_compl.1 <| hT.compl.nonempty hp
+
+end IsBernsteinSet
+
+@[simp]
+lemma isBernsteinSet_compl : IsBernsteinSet p Tᶜ ↔ IsBernsteinSet p T :=
+  ⟨fun hT ↦ by simpa using hT.compl, .compl⟩
+
+variable [TopologicalSpace X]
+
+open Cardinal TopologicalSpace in
+/-- *Existence of a Bernstein set*: if every closed uncountable set in a second countable space
+has at least continuum many points, then the space has a Bernstein set.
+
+See `exists_isBernsteinSet_isClosed` for the version in Polish spaces. -/
+theorem exists_isBernsteinSet_isClosed_of_continuum_le_mk [SecondCountableTopology X]
+    (hX : ∀ P : Set X, IsClosed P → ¬ P.Countable → 𝔠 ≤ #P) :
+    ∃ T : Set X, IsBernsteinSet IsClosed T := by
+  suffices hcard : #{P : Set X | IsClosed P} ≤ 𝔠 by
+    obtain ⟨T, hT⟩ := exists_forall_mem_inter_nonempty_sdiff_nonempty
+      (S := {P : Set X | IsClosed P ∧ ¬ P.Countable}) aleph0_le_continuum
+      ((mk_le_mk_of_subset <| sep_subset _ _).trans hcard) fun P hP ↦ hX P hP.1 hP.2
+    exact ⟨T, fun P hP hPc ↦ (hT P ⟨hP, hPc⟩).1, fun P hP hPc ↦ (hT P ⟨hP, hPc⟩).2⟩
+  have : Injective fun P : {P : Set X | IsClosed P} ↦
+      {n : countableBasis X | Disjoint (n : Set X) P} := by
+    rintro ⟨P, hP⟩ ⟨Q, hQ⟩ h
+    have key {P Q : Set X} (hP : IsClosed P)
+        (h : ∀ n ∈ countableBasis X, Disjoint n P → Disjoint n Q) : Q ⊆ P := by
+      intro x hxQ
+      by_contra hxP
+      obtain ⟨n, hn, hxn, hnP⟩ :=
+        (isBasis_countableBasis X).exists_subset_of_mem_open hxP hP.isOpen_compl
+      exact disjoint_left.1 (h n hn <| disjoint_left.2 fun y hy ↦ hnP hy) hxn hxQ
+    simp only [Set.ext_iff, mem_ofPred_eq, Subtype.forall] at h
+    exact Subtype.ext <| (key hQ fun n hn ↦ (h n hn).2).antisymm (key hP fun n hn ↦ (h n hn).1)
+  refine (mk_le_of_injective this).trans ?_
+  rw [mk_set, ← two_power_aleph0]
+  exact power_le_power_left two_ne_zero mk_le_aleph0
+
+open Cardinal in
+variable (X) in
+/-- *Existence of a Bernstein set under the continuum hypothesis*: assuming CH, every second
+countable space has a Bernstein set.
+
+Second countability cannot be dropped: an uncountable discrete space has no Bernstein set.
+
+See `exists_isBernsteinSet_isClosed` for the version in Polish spaces, which doesn't need CH. -/
+theorem exists_isBernsteinSet_isClosed_of_continuum_eq_aleph_one [SecondCountableTopology X]
+    (ch : (𝔠 : Cardinal.{0}) = ℵ₁) : ∃ T : Set X, IsBernsteinSet IsClosed T :=
+  exists_isBernsteinSet_isClosed_of_continuum_le_mk fun P _ hP ↦ by
+    have ch' := congr(lift $ch)
+    rw [lift_continuum, lift_aleph, Ordinal.lift_one] at ch'
+    rwa [ch', ← succ_aleph0, Order.succ_le_iff, ← not_le, le_aleph0_iff_set_countable]
+
+variable (X) in
+/-- *Existence of a Bernstein set*: every Polish space has a Bernstein set. -/
+theorem exists_isBernsteinSet_isClosed [PolishSpace X] :
+    ∃ T : Set X, IsBernsteinSet IsClosed T :=
+  exists_isBernsteinSet_isClosed_of_continuum_le_mk fun _ ↦
+    IsClosed.continuum_le_mk_of_not_countable
+
+end IsBernsteinSet

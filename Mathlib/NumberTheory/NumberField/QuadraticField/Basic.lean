@@ -42,7 +42,7 @@ zero which is a quadratic extension of `ℚ` in the sense of `Algebra.IsQuadrati
 
 public section
 
-open NumberField Polynomial
+open Polynomial
 
 open scoped QuadraticAlgebra
 

@@ -26,7 +26,8 @@ topological space, group, topological group
 
 @[expose] public section
 
-open Set Filter TopologicalSpace Function Topology MulOpposite Pointwise
+open Set Filter TopologicalSpace MulOpposite
+open scoped Topology Pointwise
 
 variable {G H α β : Type*}
 

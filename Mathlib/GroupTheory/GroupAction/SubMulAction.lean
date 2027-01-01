@@ -33,8 +33,6 @@ submodule, multiplicative action
 
 @[expose] public section
 
-open Function
-
 universe u u' u'' v
 
 variable {S : Type u'} {T : Type u''} {R : Type u} {M : Type v}
@@ -294,7 +292,7 @@ section SMul
 
 variable [SMul R M]
 variable (p : SubMulAction R M)
-variable {r : R} {x : M}
+variable {x : M}
 
 @[to_additive]
 theorem smul_mem (r : R) (h : x ∈ p) : r • x ∈ p :=

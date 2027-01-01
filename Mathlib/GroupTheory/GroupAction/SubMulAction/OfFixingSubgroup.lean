@@ -468,7 +468,7 @@ end Comparisons
 
 section Construction
 
-open Function.Embedding Fin.Embedding
+open Function.Embedding
 
 /-- Append `Fin m ↪ ofFixingSubgroup M s` at the end of an enumeration of `s`. -/
 @[to_additive
@@ -503,8 +503,6 @@ theorem ofFixingSubgroup.append_right {n : ℕ} [Finite s]
 end Construction
 
 section TwoCriteria
-
-open MulAction
 
 /-- A pretransitivity criterion. -/
 theorem IsPretransitive.isPretransitive_ofFixingSubgroup_inter
@@ -556,8 +554,6 @@ end TwoCriteria
 end SubMulAction
 
 section Pointwise
-
-open MulAction Set
 
 variable (G : Type*) [Group G] {α : Type*} [MulAction G α]
 

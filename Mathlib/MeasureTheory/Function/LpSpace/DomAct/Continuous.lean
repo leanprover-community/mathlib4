@@ -37,13 +37,12 @@ measure theory, group action, domain action, continuous action, Lp space
 public section
 
 open scoped ENNReal
-open DomMulAct
 
 namespace MeasureTheory
 
 variable {X M E : Type*}
   [TopologicalSpace X] [R1Space X] [MeasurableSpace X] [BorelSpace X]
-  [Monoid M] [TopologicalSpace M] [MeasurableSpace M] [OpensMeasurableSpace M]
+  [TopologicalSpace M] [MeasurableSpace M] [OpensMeasurableSpace M]
   [SMul M X] [ContinuousSMul M X]
   [NormedAddCommGroup E]
   {μ : Measure X} [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]

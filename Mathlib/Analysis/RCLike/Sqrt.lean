@@ -20,7 +20,7 @@ This file contains the definitions `Complex.sqrt` and `RCLike.sqrt` and builds b
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-open ComplexOrder
+open scoped ComplexOrder
 
 /-- The square root of a complex number. -/
 noncomputable def Complex.sqrt (a : ℂ) : ℂ := a ^ (2⁻¹ : ℂ)

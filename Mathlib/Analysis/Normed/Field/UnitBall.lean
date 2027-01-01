@@ -19,7 +19,7 @@ from `NonUnitalSeminormedRing` to `NormedField`.
 
 @[expose] public section
 
-open Set Metric
+open Metric
 
 variable {𝕜 : Type*}
 

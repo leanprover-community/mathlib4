@@ -23,8 +23,6 @@ matrix, trace, diagonal
 
 @[expose] public section
 
-open Matrix
-
 namespace Matrix
 
 variable {ι m n p : Type*} {α R S : Type*}
@@ -89,7 +87,7 @@ def traceLinearMap [Semiring α] [Module α R] : Matrix n n R →ₗ[α] R where
   map_add' := trace_add
   map_smul' := trace_smul
 
-variable {n α R}
+variable {n R}
 
 @[simp]
 theorem trace_list_sum (l : List (Matrix n n R)) : trace l.sum = (l.map trace).sum :=

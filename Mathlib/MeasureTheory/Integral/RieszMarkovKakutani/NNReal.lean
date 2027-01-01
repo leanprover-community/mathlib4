@@ -22,7 +22,7 @@ reducing the statement to the `ℝ`-version of the theorem.
 
 ## References
 
-* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 public section

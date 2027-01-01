@@ -23,9 +23,9 @@ The proof is based on the Cauchy integral formula for the derivative of an analy
 
 public section
 
-open Asymptotics Bornology Filter Function Metric Polynomial Set TopologicalSpace
+open Asymptotics Bornology Filter Function Metric Polynomial Set
 
-open scoped Topology Filter NNReal Real
+open scoped Topology Real
 
 universe u v
 

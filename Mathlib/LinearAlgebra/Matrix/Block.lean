@@ -43,8 +43,6 @@ matrix, diagonal, det, block triangular
 
 open Finset Function OrderDual
 
-open Matrix
-
 universe v
 
 variable {α m n : Type*} {m' : α → Type*}
@@ -557,7 +555,7 @@ theorem StrictBlockTriangular.trace_eq_zero [Preorder α] [Fintype m] [AddCommMo
 
 /-! ### Determinant -/
 
-variable [CommRing R] [DecidableEq m] [Fintype m] [DecidableEq n] [Fintype n]
+variable [CommRing R] [DecidableEq m] [Fintype m]
 
 @[congr]
 theorem det_toBlock_congr {M M' : Matrix m m R} {p q : m → Prop} [DecidablePred p] [DecidablePred q]

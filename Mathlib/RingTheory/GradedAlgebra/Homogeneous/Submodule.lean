@@ -38,7 +38,7 @@ graded algebra, homogeneous
 
 @[expose] public section
 
-open SetLike DirectSum Set
+open SetLike DirectSum
 
 variable {ιA ιM σA σM A M : Type*}
 

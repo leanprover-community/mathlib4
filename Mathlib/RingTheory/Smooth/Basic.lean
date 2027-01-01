@@ -53,7 +53,7 @@ open Algebra.Extension KaehlerDifferential MvPolynomial
 universe u v w
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
-variable {B P C : Type*} [CommRing B] [Algebra R B] [CommRing C] [Algebra R C]
+variable {B P : Type*} [CommRing B] [Algebra R B]
   [CommRing P] [Algebra R P]
 namespace Algebra
 
@@ -423,8 +423,7 @@ end Comp
 section surjective
 
 variable {R : Type*} [CommRing R]
-variable {P A : Type*} [CommRing A] [Algebra R A] [CommRing P] [Algebra R P]
-variable (f : P →ₐ[R] A)
+variable {P A : Type*} [CommRing A] [Algebra R A]
 
 lemma iff_of_surjective (h : Function.Surjective (algebraMap R A)) :
     Algebra.FormallySmooth R A ↔ IsIdempotentElem (RingHom.ker (algebraMap R A)) := by
@@ -523,8 +522,8 @@ end FormallySmooth
 
 section
 
-variable (R : Type*) [CommRing R]
-variable (A : Type*) [CommRing A] [Algebra R A]
+variable (R : Type*)
+variable (A : Type*)
 
 /-- An `R` algebra `A` is smooth if it is formally smooth and of finite presentation. -/
 @[stacks 00T2 "In the stacks project, the definition of smooth is completely different, and tag

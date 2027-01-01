@@ -41,7 +41,7 @@ public section
 
 open CategoryTheory ProbabilityTheory Kernel
 
-open scoped MonoidalCategory SFinKer ComonObj
+open scoped SFinKer ComonObj
 
 universe u
 

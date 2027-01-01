@@ -67,7 +67,8 @@ theorem FactorsHelper.primeFactorsList_eq {n : ℕ} {l : List ℕ} (H : FactorsH
   ((Nat.primeFactorsList_unique h₃ h₂).eq_of_pairwise'
      this (Nat.primeFactorsList_sorted _).pairwise).symm
 
-open Lean Elab Tactic Qq
+open Lean
+open scoped Qq
 
 /-- Given `n` and `a` (in expressions `en` and `ea`) corresponding to literal numerals
 (in `enl` and `eal`), returns `(l, ⊢ factorsHelper n a l)`. -/
@@ -76,7 +77,7 @@ private partial def evalPrimeFactorsListAux
     MetaM ((l : Q(List ℕ)) × Q(FactorsHelper $en $ea $l)) := do
   /-
   In this function we will use the convention that all `e` prefixed variables (proofs or otherwise)
-  contain `Expr`s. The variables starting with `h` are proofs about the _meta_ code;
+  contain `Expr`s. The variables starting with `h` are proofs about the _meta_ code
   these will not actually be used in the construction of the proof, and are simply used to help the
   reader reason about why the proof construction is correct.
   -/
@@ -154,7 +155,8 @@ def evalPrimeFactorsList
 
 end Mathlib.Meta.Simproc
 
-open Qq Mathlib.Meta.Simproc Mathlib.Meta.NormNum
+open Mathlib.Meta.Simproc Mathlib.Meta.NormNum
+open scoped Qq
 
 /-- A simproc for terms of the form `Nat.primeFactorsList (OfNat.ofNat n)`. -/
 simproc Nat.primeFactorsList_ofNat (Nat.primeFactorsList _) := .ofQ fun u α e => do

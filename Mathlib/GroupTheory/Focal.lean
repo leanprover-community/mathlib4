@@ -40,7 +40,7 @@ This file defines the focal subgroup and proves the Focal Subgroup Theorem.
 
 open scoped commutatorElement
 
-open Function Sylow
+open Function
 
 namespace Subgroup
 

@@ -49,7 +49,7 @@ assert_not_exists MonoidWithZero
 
 section
 
-open Pointwise
+open scoped Pointwise
 
 /--
 A type with addition is finitely generated if there is a finite subset such that every
@@ -123,7 +123,7 @@ end Mul
 
 namespace Semigroup
 
-variable {M M' : Type*} [Mul M] [Mul M'] (f : M →ₙ* M')
+variable {M : Type*} [Mul M]
 
 @[to_additive]
 theorem isMulFG_iff : IsMulFG M ↔ ∃ S : Finset M, Subsemigroup.closure (S : Set M) = ⊤ :=
@@ -248,7 +248,7 @@ end Group
 
 namespace Subsemigroup
 
-variable {M M' : Type*} [Mul M] [Mul M'] {P : Subsemigroup M} {P' : Subsemigroup M'} (f : M →ₙ* M')
+variable {M M' : Type*} [Mul M] [Mul M'] {P : Subsemigroup M} (f : M →ₙ* M')
 
 @[to_additive]
 theorem isMulFG_iff : IsMulFG P ↔ ∃ S : Finset M, Subsemigroup.closure (S : Set M) = P := by
@@ -490,8 +490,6 @@ end Extension
 end
 
 /-! ### Monoids and submonoids -/
-
-open scoped Pointwise
 
 variable {M N : Type*} [Monoid M]
 
@@ -767,7 +765,7 @@ end Subgroup
 
 section Group
 
-variable (G H)
+variable (G)
 
 /-- A group is finitely generated if it is finitely generated as a subgroup of itself. -/
 @[to_additive /-- An additive group is finitely generated if it is finitely generated as an additive
@@ -775,7 +773,7 @@ subgroup of itself. -/]
 abbrev Group.FG : Prop :=
   IsMulFG G
 
-variable {G H}
+variable {G}
 
 @[to_additive]
 theorem Group.fg_def : Group.FG G ↔ (⊤ : Subgroup G).FG :=

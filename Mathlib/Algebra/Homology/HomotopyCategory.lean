@@ -78,7 +78,7 @@ instance [Linear R V] : Linear R (HomotopyCategory V c) :=
 instance [Linear R V] : Functor.Linear R (quotient V c) :=
   Quotient.linear_functor _ (homotopic V c) _
 
-open ZeroObject
+open scoped ZeroObject
 
 instance [HasZeroObject V] : Inhabited (HomotopyCategory V c) :=
   ⟨(quotient V c).obj 0⟩

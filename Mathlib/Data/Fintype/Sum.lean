@@ -29,7 +29,7 @@ instance (α : Type u) (β : Type v) [Fintype α] [Fintype β] : Fintype (α ⊕
   complete := by rintro (_ | _) <;> simp
 
 namespace Finset
-variable {α β : Type*} {u : Finset (α ⊕ β)} {s : Finset α} {t : Finset β}
+variable {α β : Type*}
 
 section left
 variable [Fintype α] {u : Finset (α ⊕ β)}

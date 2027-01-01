@@ -123,7 +123,7 @@ what is the best way to do this. The exact design may be decided when it is need
 
 noncomputable section
 
-open CategoryTheory Category Idempotents
+open CategoryTheory Idempotents
 
 variable {A : Type*} [Category* A] [Abelian A]
 

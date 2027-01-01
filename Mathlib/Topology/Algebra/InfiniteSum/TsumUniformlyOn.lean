@@ -24,9 +24,7 @@ version.
 
 public section
 
-open Set TopologicalSpace Filter
-
-open scoped Topology NNReal
+open Filter
 
 section UniformlyOn
 

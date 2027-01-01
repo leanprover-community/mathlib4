@@ -29,7 +29,7 @@ because we lack a theory of normed semifields.
 
 @[expose] public section
 
-open Function Set Filter Metric
+open Set Filter Metric
 open scoped Topology Pointwise ENNReal NNReal
 
 section SMul

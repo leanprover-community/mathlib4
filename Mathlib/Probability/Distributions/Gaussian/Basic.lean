@@ -30,7 +30,7 @@ For Gaussian distributions in `ℝ`, see the file
 
 ## References
 
-* {cite "hairer2009introduction"}[Martin Hairer, _An introduction to stochastic PDEs_]
+* {cite "hairer2009introduction"}[M. Hairer, _An introduction to stochastic PDEs_]
 -/
 
 public section

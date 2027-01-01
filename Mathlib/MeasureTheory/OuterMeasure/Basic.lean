@@ -32,7 +32,7 @@ outer measure
 public section
 
 open Set Function Filter
-open scoped NNReal Topology ENNReal
+open scoped Topology ENNReal
 
 namespace MeasureTheory
 
@@ -164,7 +164,7 @@ end OuterMeasureClass
 
 namespace OuterMeasure
 
-variable {α : Type*} {m : OuterMeasure α}
+variable {α : Type*}
 
 /-- If `s : ι → Set α` is a sequence of sets, `S = ⋃ n, s n`, and `m (S \ s n)` tends to zero along
 some nontrivial filter (usually `atTop` on `ι = ℕ`), then `m S = ⨆ n, m (s n)`. -/

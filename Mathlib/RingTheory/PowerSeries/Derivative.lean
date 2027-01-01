@@ -38,7 +38,7 @@ See also `MvPowerSeries.pderiv` for the multivariate setting.
 
 namespace PowerSeries
 
-open Polynomial Derivation Nat
+open Polynomial Nat
 
 variable {R : Type*}
 

@@ -45,8 +45,7 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 * {url}`https://qchu.wordpress.com/2014/10/19/the-picard-groups/`
 * {url}`https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring`
 * {url}`https://mathoverflow.net/questions/375725/picard-group-vs-class-group`
-* {cite "Weibel2013"}[C. A. Weibel, _The K-book_],
-  {url}`https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf`
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_], Chapter I
 * [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
 * {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
   _Subintegrality, invertible modules and the Picard group_]
@@ -656,9 +655,9 @@ end Module.Invertible
 
 namespace Submodule
 
-open Module Invertible
+open Module
 
-variable {R M A}
+variable {R A}
 
 section Semiring
 
@@ -683,7 +682,7 @@ private theorem projective_units_and_mul'_comp_lTensor_bijective (I : (Submodule
     exact LinearEquiv.ofInjective_symm_apply ..
   let g : (S → R) →ₗ[R] I := .lsum _ _ ℕ fun i ↦ .toSpanSingleton _ _ ⟨b i, hT' <| hb i⟩
   have hgf : g ∘ₗ f = .id := LinearMap.ext fun x ↦ Subtype.ext <| by
-    simp only [g, lsum_apply, comp_apply, LinearMap.sum_apply, toSpanSingleton_apply, proj_apply]
+    simp only [g, lsum_apply, comp_apply, sum_apply, toSpanSingleton_apply, proj_apply]
     simp_rw [coe_sum, coe_smul, Algebra.smul_def, hf, mul_assoc, ← Finset.mul_sum,
       Algebra.smul_mul_assoc, eq, (Finset.sum_coe_sort ..).trans hr.2, mul_one, id_apply]
   set m := mul' R A ∘ₗ I.val.subtype.lTensor A
@@ -837,7 +836,7 @@ section PicardGroup
 
 variable [CommSemiring A] [Algebra R A] [FaithfulSMul R A]
 
-open CommRing Pic LinearMap Module.Flat
+open CommRing Pic Module.Flat
 
 theorem Submodule.range_unitsToPic : (unitsToPic R A).range = relPic R A := by
   ext M; constructor <;> intro h

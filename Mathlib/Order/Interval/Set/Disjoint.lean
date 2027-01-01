@@ -22,7 +22,7 @@ public section
 
 universe u v w
 
-variable {ι : Sort u} {α : Type v} {β : Type w}
+variable {ι : Sort u} {α : Type v}
 
 open Set
 

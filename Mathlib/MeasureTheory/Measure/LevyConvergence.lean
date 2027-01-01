@@ -30,8 +30,8 @@ characteristic functions and convergence in distribution in finite dimensional i
 
 public section
 
-open Filter BoundedContinuousFunction Real RCLike
-open scoped Topology RealInnerProductSpace ENNReal
+open Filter BoundedContinuousFunction Real
+open scoped Topology RealInnerProductSpace
 
 namespace MeasureTheory
 
@@ -192,7 +192,7 @@ lemma ProbabilityMeasure.tendsto_of_tight_of_separatesPoints (𝕜 : Type*) [RCL
   rw [ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto 𝕜] at hμ'
   exact hμ' g
 
-variable {ι : Type*} {𝓕 : Filter ι} {μ₀ : ProbabilityMeasure E}
+variable {μ₀ : ProbabilityMeasure E}
 
 variable {μ : ℕ → ProbabilityMeasure E}
 

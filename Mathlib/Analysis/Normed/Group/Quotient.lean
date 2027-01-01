@@ -93,7 +93,7 @@ the previous paragraph kicks in.
 
 noncomputable section
 
-open Metric Set NNReal
+open Metric Set
 
 open scoped Topology
 
@@ -263,7 +263,8 @@ def quotientQuotientIsometryEquivQuotient (h : S ≤ T) : (M ⧸ S) ⧸ T.map (m
 
 end QuotientGroup
 
-open QuotientAddGroup Metric Set NNReal
+open QuotientAddGroup
+open scoped NNReal
 
 variable {M N : Type*} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N]
 

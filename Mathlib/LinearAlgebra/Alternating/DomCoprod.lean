@@ -27,7 +27,7 @@ taking values in the tensor product of the codomains of the original maps.
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {ιa ιb : Type*} [Fintype ιa] [Fintype ιb]
 variable {R' : Type*} {Mᵢ N₁ N₂ : Type*} [CommSemiring R'] [AddCommGroup N₁] [Module R' N₁]
