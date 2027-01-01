@@ -107,18 +107,18 @@ theorem PositiveLinearMap.GNSvec_exists :
   goal is now essentially to prove that this set's diameter is less than ε -/
   let mainSet := almostSet ∩ set2
   have mainSetInFilter : mainSet ∈ approximateUnit A := by simp_all [mainSet, almostSet]
-  use mainSet.image (fun x ↦ (f.toPreGNS x : f.GNS))
-  simp only [Set.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
-    mem_of_superset mainSetInFilter (subset_preimage_image _ _), true_and]
+  use mainSet.image (fun x ↦ f.toPreGNS x)
+  simp only [mem_of_superset mainSetInFilter (subset_preimage_image _ _), mem_image, true_and,
+  forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, Completion.dist_eq]
   intro x hx y hy
   -- Simplify goal via triangle inequality
-  suffices ∀ b ∈ mainSet, dist (f.toPreGNS b : f.GNS) (f.toPreGNS α) < ε / 2 by
+  suffices ∀ b ∈ mainSet, dist (f.toPreGNS b) (f.toPreGNS α) < ε / 2 by
     grw [dist_triangle]
     nth_rw 2 [dist_comm]
     linarith [this x (by grind), this y (by grind)]
   intro b hb
   -- Change the goal to use normSq instead of norm
-  suffices (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 4 by nlinarith
+  suffices (dist (f.toPreGNS b) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 4 by nlinarith
   -- Do some tedious calculations and use them to prove the goal
   have lower_bound_aux : - ε ^ 2 / 16 ≤ (f (b * α - α)).re := by
     have h2 : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
@@ -131,7 +131,7 @@ theorem PositiveLinearMap.GNSvec_exists :
     _ < - ε ^ 2 / 16 + (f α).re := by field_simp; nlinarith
     _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
   calc
-    _ ≤ (f ((b - α) * (b - α))).re := by simp [dist_eq_norm, ← coe_sub, preGNS_norm_sq_re,
+    _ ≤ (f ((b - α) * (b - α))).re := by simp [dist_eq_norm, preGNS_norm_sq_re,
       unitInterval.star_eq b, unitInterval.star_eq α]
     _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
       noncomm_ring; (repeat grw [mul_self_le_of_nonneg_of_norm_le_one (by grind) (by grind)]); simp
