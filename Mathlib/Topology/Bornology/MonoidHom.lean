@@ -5,6 +5,7 @@ Authors: Tjeerd Jan Heeringa
 -/
 module
 
+public import Mathlib.GroupTheory.NoncommCoprod
 public import Mathlib.Topology.Bornology.BoundedOperation
 public import Mathlib.Topology.Bornology.Hom
 
@@ -29,7 +30,11 @@ the notion of a uniformly bounded representation.
   boundedness of the range.
 * `MonoidHom.IsRangeBounded.map`: bounded range is preserved by postcomposition with a locally
   bounded homomorphism.
+* `MonoidHom.IsRangeBounded.noncommCoprod`: if multiplication is bounded, the coproduct of two
+  homomorphisms with bounded and commuting ranges has bounded range.
 * `MonoidHom.IsRangeBounded.mul`: if multiplication is bounded, the pointwise product of two
+  homomorphisms with bounded range has bounded range.
+* `MonoidHom.IsRangeBounded.coprod`: if multiplication is bounded, the coproduct of two
   homomorphisms with bounded range has bounded range.
 -/
 
@@ -77,6 +82,13 @@ theorem map {F : Type*} [FunLike F A B] [MonoidHomClass F A B] [LocallyBoundedMa
   rw [isRangeBounded_iff, coe_comp, Set.range_comp]
   exact hρ.image f
 
+/-- If multiplication is bounded, the coproduct of two homomorphisms with bounded and commuting
+ranges has bounded range. -/
+protected theorem noncommCoprod [BoundedMul A] {σ : N →* A} (hρ : ρ.IsRangeBounded)
+    (hσ : σ.IsRangeBounded) (comm : ∀ m n, Commute (ρ m) (σ n)) :
+    (ρ.noncommCoprod σ comm).IsRangeBounded :=
+  (isBounded_mul hρ hσ).subset <| Set.range_subset_iff.2 fun p ↦
+    Set.mul_mem_mul (Set.mem_range_self p.1) (Set.mem_range_self p.2)
 
 end IsRangeBounded
 
@@ -84,14 +96,20 @@ end Monoid
 
 section CommMonoid
 
-variable {M A : Type*} [Monoid M] [CommMonoid A] [Bornology A] [BoundedMul A] {ρ σ : M →* A}
+variable {M N A : Type*} [Monoid M] [Monoid N] [CommMonoid A] [Bornology A] [BoundedMul A]
+  {ρ σ : M →* A}
+
+/-- If multiplication is bounded, the coproduct of two homomorphisms with bounded range has bounded
+range. -/
+protected theorem IsRangeBounded.coprod {τ : N →* A} (hρ : ρ.IsRangeBounded)
+    (hτ : τ.IsRangeBounded) : (ρ.coprod τ).IsRangeBounded :=
+  hρ.noncommCoprod hτ fun _ _ ↦ .all _ _
 
 /-- If multiplication is bounded, the pointwise product of two homomorphisms with bounded range has
 bounded range. -/
 protected theorem IsRangeBounded.mul (hρ : ρ.IsRangeBounded) (hσ : σ.IsRangeBounded) :
     (ρ * σ).IsRangeBounded :=
-  (isBounded_mul hρ hσ).subset <| Set.range_subset_iff.2 fun m ↦
-    Set.mul_mem_mul (Set.mem_range_self m) (Set.mem_range_self m)
+  (hρ.coprod hσ).comp ((MonoidHom.id M).prod (MonoidHom.id M))
 
 end CommMonoid
 
