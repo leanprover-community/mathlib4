@@ -6,7 +6,7 @@ Authors: Johan Commelin, Kenny Lau, Ralf Stephan
 module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.RingTheory.Ideal.Basic
+public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Tactic.MoveAdd
@@ -354,7 +354,7 @@ theorem coeff_zero_X_mul (φ : R⟦X⟧) : coeff 0 (X * φ) = 0 := by simp
 theorem constantCoeff_surj : Function.Surjective (constantCoeff (R := R)) :=
   fun r => ⟨C r, constantCoeff_C r⟩
 
--- The following section duplicates the API of `Mathlib.Data.Polynomial.Coeff` and should attempt
+-- The following section duplicates the API of `Mathlib.Algebra.Polynomial.Coeff` and should attempt
 -- to keep up to date with that
 section
 
@@ -513,7 +513,7 @@ theorem X_pow_dvd_iff {n : ℕ} {φ : R⟦X⟧} :
   convert! @MvPowerSeries.X_pow_dvd_iff Unit R _ () n φ
   constructor <;> intro h m hm
   · rw [Finsupp.unique_single m]
-    convert! h _ hm
+    exact h _ hm
   · apply h
     simpa only [Finsupp.single_eq_same] using hm
 
@@ -523,6 +523,11 @@ theorem X_dvd_iff {φ : R⟦X⟧} : (X : R⟦X⟧) ∣ φ ↔ constantCoeff φ =
   · exact h 0 zero_lt_one
   · intro m hm
     rwa [Nat.eq_zero_of_le_zero (Nat.le_of_succ_le_succ hm)]
+
+lemma ker_constantCoeff {R : Type*} [CommSemiring R] :
+    RingHom.ker (constantCoeff (R := R)) = Ideal.span {X} := by
+  ext
+  simp [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
 
 end Semiring
 
@@ -552,7 +557,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-open Finset Nat
+open Finset
 
 /-- The ring homomorphism taking a power series `f(X)` to `f(aX)`. -/
 noncomputable def rescale (a : R) : R⟦X⟧ →+* R⟦X⟧ where
@@ -627,7 +632,7 @@ end CommSemiring
 
 section CommSemiring
 
-open Finset.HasAntidiagonal Finset
+open Finset
 
 variable {R : Type*} [CommSemiring R] {ι : Type*}
 
@@ -760,7 +765,7 @@ end PowerSeries
 
 namespace Polynomial
 
-open Finsupp Polynomial
+open Finsupp
 
 section Semiring
 variable {R : Type*} [Semiring R] (φ ψ : R[X])
@@ -932,7 +937,7 @@ namespace PowerSeries
 
 section Algebra
 
-open Polynomial
+open scoped Polynomial
 
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : R⟦X⟧)
 

@@ -22,9 +22,9 @@ public section
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-open scoped Topology NNReal ENNReal
+open scoped NNReal ENNReal
 
-open Filter Asymptotics
+open Filter
 
 namespace FormalMultilinearSeries
 

@@ -25,7 +25,7 @@ and show that bounded above complexes of projective objects are K-projective.
 
 @[expose] public section
 
-open CategoryTheory Limits Preadditive Opposite
+open CategoryTheory Opposite
 
 namespace CochainComplex
 

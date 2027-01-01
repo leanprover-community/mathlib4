@@ -14,10 +14,10 @@ In this file we prove the Schur-Zassenhaus theorem.
 
 ## Main results
 
-* `Subgroup.exists_right_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
+* `Subgroup.exists_right_complement'_of_coprime`: The *Schur-Zassenhaus* theorem:
   If `H : Subgroup G` is normal and has order coprime to its index,
   then there exists a subgroup `K` which is a (right) complement of `H`.
-* `Subgroup.exists_left_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
+* `Subgroup.exists_left_complement'_of_coprime`: The *Schur-Zassenhaus* theorem:
   If `H : Subgroup G` is normal and has order coprime to its index,
   then there exists a subgroup `K` which is a (left) complement of `H`.
 -/
@@ -79,7 +79,7 @@ noncomputable instance : MulAction G H.QuotientDiff where
     Quotient.inductionOn q fun T =>
       congr(Quotient.mk'' $(by rw [inv_one]; apply one_smul Gᵐᵒᵖ T))
 
-theorem smul_diff' (h : H) :
+theorem smul_diff (h : H) :
     diff (MonoidHom.id H) α (op (h : G) • β) = diff (MonoidHom.id H) α β * h ^ H.index := by
   let := H.fintypeQuotientOfFiniteIndex
   rw [diff, diff, index_eq_card, Nat.card_eq_fintype_card,
@@ -90,13 +90,15 @@ theorem smul_diff' (h : H) :
     ← Subtype.ext_iff, Equiv.apply_eq_iff_eq, inv_smul_eq_iff]
   exact left_eq_mul.mpr ((QuotientGroup.eq_one_iff _).mpr h.property)
 
+@[deprecated (since := "2026-11-23")] alias smul_diff' := Subgroup.smul_diff
+
 theorem eq_one_of_smul_eq_one (hH : Nat.Coprime (Nat.card H) H.index) (α : H.QuotientDiff)
     (h : H) : h • α = α → h = 1 :=
   Quotient.inductionOn α fun α hα =>
     (powCoprime hH).injective <|
       calc
         h ^ H.index = diff (MonoidHom.id H) (op ((h⁻¹ : H) : G) • α) α := by
-          rw [← diff_inv, smul_diff', diff_self, one_mul, inv_pow, inv_inv]
+          rw [← diff_inv, smul_diff, diff_self, one_mul, inv_pow, inv_inv]
         _ = 1 ^ H.index := (Quotient.exact' hα).trans (one_pow H.index).symm
 
 theorem exists_smul_eq (hH : Nat.Coprime (Nat.card H) H.index) (α β : H.QuotientDiff) :
@@ -107,7 +109,7 @@ theorem exists_smul_eq (hH : Nat.Coprime (Nat.card H) H.index) (α β : H.Quotie
         ⟨(powCoprime hH).symm (diff (MonoidHom.id H) β α),
           (diff_inv _ _ _).symm.trans
             (inv_eq_one.mpr
-              ((smul_diff' β α ((powCoprime hH).symm (diff (MonoidHom.id H) β α))⁻¹).trans
+              ((smul_diff β α ((powCoprime hH).symm (diff (MonoidHom.id H) β α))⁻¹).trans
                 (by rw [inv_pow, ← powCoprime_apply hH, Equiv.apply_symm_apply, mul_inv_cancel])))⟩)
 
 theorem isComplement'_stabilizer_of_coprime {α : H.QuotientDiff}
@@ -190,7 +192,7 @@ private theorem step2 (K : Subgroup G) [K.Normal] (hK : K ≤ N) : K = ⊥ ∨ K
   contrapose! h4
   have h5 : Nat.card (G ⧸ K) < Nat.card G := by
     rw [← index_eq_card, ← K.index_mul_card]
-    refine
+    exact
       lt_mul_of_one_lt_right (Nat.pos_of_ne_zero index_ne_zero_of_finite)
         (K.one_lt_card_iff_ne_bot.mpr h4.1)
   have h6 :
@@ -268,7 +270,7 @@ private theorem exists_right_complement'_of_coprime_aux' [Finite G] (hG : Nat.ca
   have := SchurZassenhausInduction.step7 hN (fun G' _ _ hG' => by apply ih _ hG'; rfl) h3
   exact not_exists_of_forall_not h3 (exists_right_complement'_of_coprime_aux hN)
 
-/-- **Schur-Zassenhaus** for normal subgroups:
+/-- *Schur-Zassenhaus* for normal subgroups:
   If `H : Subgroup G` is normal, and has order coprime to its index, then there exists a
   subgroup `K` which is a (right) complement of `H`. -/
 theorem exists_right_complement'_of_coprime {N : Subgroup G} [N.Normal]
@@ -288,7 +290,7 @@ theorem exists_right_complement'_of_coprime {N : Subgroup G} [N.Normal]
     exact mul_ne_zero hN1 hN2
   exact exists_right_complement'_of_coprime_aux' rfl hN
 
-/-- **Schur-Zassenhaus** for normal subgroups:
+/-- *Schur-Zassenhaus* for normal subgroups:
   If `H : Subgroup G` is normal, and has order coprime to its index, then there exists a
   subgroup `K` which is a (left) complement of `H`. -/
 theorem exists_left_complement'_of_coprime {N : Subgroup G} [N.Normal]

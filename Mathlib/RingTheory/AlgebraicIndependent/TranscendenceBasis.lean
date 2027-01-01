@@ -139,7 +139,7 @@ lemma IsTranscendenceBasis.algebraMap_comp
   let f := IsScalarTower.toAlgHom R S A
   refine hx.1.map (f := f) (FaithfulSMul.algebraMap_injective S A).injOn
     |>.isTranscendenceBasis_iff_isAlgebraic.mpr ?_
-  rw [Set.range_comp, ← AlgHom.map_adjoin]
+  rw [Set.range_comp, ← map_adjoin]
   set Rx := adjoin R (range x)
   let e := Rx.equivMapOfInjective f (FaithfulSMul.algebraMap_injective S A)
   let := e.toRingHom.toAlgebra
@@ -206,13 +206,13 @@ theorem IsTranscendenceBasis.sumElim_comp [NoZeroDivisors A] {x : ι → S} {y :
   set Sy := adjoin S (range y)
   let _ : Algebra Rxy Sy := by
     refine (Subalgebra.inclusion (T := Sy.restrictScalars Rx) <| adjoin_le ?_).toAlgebra
-    rintro _ ⟨i, rfl⟩; exact subset_adjoin (s := range y) ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩; exact subset_adjoin (s := range y) ⟨i, rfl⟩
   have : IsScalarTower Rxy Sy A := .of_algebraMap_eq fun ⟨a, _⟩ ↦ show a = _ from rfl
   have : IsScalarTower Rx Rxy Sy := .of_algebraMap_eq fun ⟨a, _⟩ ↦ Subtype.ext rfl
   have : Algebra.IsAlgebraic Rxy Sy := by
     refine ⟨fun ⟨a, ha⟩ ↦ adjoin_induction ?_ (fun _ ↦ .extendScalars (R := Rx) ?_ ?_)
       (fun _ _ _ _ ↦ .add) (fun _ _ _ _ ↦ .mul) ha⟩
-    · rintro _ ⟨i, rfl⟩; exact isAlgebraic_algebraMap (⟨y i, subset_adjoin ⟨i, rfl⟩⟩ : Rxy)
+    · rintro - ⟨i, rfl⟩; exact isAlgebraic_algebraMap (⟨y i, subset_adjoin ⟨i, rfl⟩⟩ : Rxy)
     · exact fun _ _ ↦ (Subtype.ext <| hy.1.algebraMap_injective <| Subtype.ext_iff.mp ·)
     · exact (hx.isAlgebraic.isAlgebraic _).algHom (IsScalarTower.toAlgHom Rx S Sy)
   exact .trans _ Sy _
@@ -313,7 +313,7 @@ theorem matroid_isBasis_iff [IsDomain A] {s t : Set A} : (matroid R A).IsBasis s
     (fun ha ↦ tr (isAlgebraic_algebraMap (⟨a, subset_adjoin ha⟩ : adjoin R s)))
       ⟨.insert h.1 (by rwa [image_id]), insert_subset ha h.2⟩,
     fun alg a ha h ↦ ((AlgebraicIndepOn.insert_iff ha).mp h.1).2 <| by
-      rw [image_id]; exact alg _ <| h.2 <| mem_insert ..⟩
+      rw [image_id]; exact alg _ <| h.2 <| mem_insert_self ..⟩
 
 open Subsingleton in
 theorem matroid_isBasis_iff_of_subsingleton [Subsingleton A] {s t : Set A} :
@@ -355,7 +355,7 @@ theorem matroid_spanning_iff [IsDomain A] {s : Set A} :
   simp_rw [Matroid.spanning_iff, matroid_e, subset_univ, and_true, eq_univ_iff_forall,
     matroid_closure_eq, SetLike.mem_coe, mem_algebraicClosure, Algebra.isAlgebraic_def]
 
-open Subsingleton -- brings the Subsingleton.to_noZeroDivisors instance into scope
+open scoped Subsingleton -- brings the Subsingleton.to_noZeroDivisors instance into scope
 
 theorem matroid_isFlat_of_subsingleton [Subsingleton A] (s : Set A) : (matroid R A).IsFlat s := by
   simp_rw [Matroid.isFlat_iff, matroid_e, subset_univ,
@@ -409,7 +409,7 @@ theorem isAlgebraic_iff_exists_isTranscendenceBasis_subset
   simp_rw [← matroid_spanning_iff, ← matroid_isBase_iff, and_comm (a := _ ⊆ s)]
   exact Matroid.spanning_iff_exists_isBase_subset (subset_univ _)
 
-open Cardinal AlgebraicIndependent
+open Cardinal
 
 namespace IsTranscendenceBasis
 
@@ -427,7 +427,7 @@ theorem cardinalMk_eq_trdeg {ι : Type w} {x : ι → A} (hx : IsTranscendenceBa
   rw [← lift_id #ι, lift_cardinalMk_eq_trdeg hx, lift_id]
 
 /-- Any two transcendence bases of a domain `A` have the same cardinality.
-May fail if `A` is not a domain; see https://mathoverflow.net/a/144580. -/
+May fail if `A` is not a domain; see {url}`https://mathoverflow.net/a/144580`. -/
 @[stacks 030F]
 theorem lift_cardinalMk_eq (hx : IsTranscendenceBasis R x) (hy : IsTranscendenceBasis R y) :
     lift.{u'} #ι = lift.{u} #ι' := by

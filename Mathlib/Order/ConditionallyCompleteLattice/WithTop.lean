@@ -20,9 +20,9 @@ public noncomputable section
 -- Guard against import creep
 assert_not_exists Multiset
 
-open Function OrderDual Set
+open Set
 
-variable {α β γ : Type*} {ι : Sort*}
+variable {α : Type*} {ι : Sort*}
 
 namespace WithTop
 
@@ -325,23 +325,18 @@ instance [CompleteLinearOrder α] : CompleteLinearOrder (WithBot α) where
   __ := WithBot.linearOrder.toBiheytingAlgebra
   __ := show CompleteLattice (WithBot α) from inferInstance
 
-instance [ConditionallyCompleteLinearOrder α] :
+@[to_dual]
+instance WithTop.conditionallyCompleteLinearOrder [ConditionallyCompleteLinearOrder α] :
     ConditionallyCompleteLinearOrder (WithTop α) where
   le_total
-  toDecidableLE := inferInstance
-  toDecidableEq := inferInstance
-  toDecidableLT := inferInstance
+  toDecidableLE := WithTop.decidableLE
+  toDecidableEq := WithTop.decidableEq
+  toDecidableLT := WithTop.decidableLT
   csSup_of_not_bddAbove s := absurd <| OrderTop.bddAbove s
   csInf_of_not_bddBelow s h := by simp [h]
 
 instance [ConditionallyCompleteLinearOrder α] :
     ConditionallyCompleteLinearOrderBot (WithBot α) where
-  le_total
-  toDecidableLE := inferInstance
-  toDecidableEq := inferInstance
-  toDecidableLT := inferInstance
-  csSup_of_not_bddAbove s h := by simp [h]
-  csInf_of_not_bddBelow s := absurd <| OrderBot.bddBelow s
 
 open scoped Classical in
 @[to_dual WithBot.WithTop.completeLattice]

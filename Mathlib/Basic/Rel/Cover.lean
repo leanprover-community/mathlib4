@@ -31,7 +31,7 @@ The concept of uniform covers is used to define two further notions of covering:
 open Set
 
 namespace SetRel
-variable {X : Type*} {U V : SetRel X X} {s t N N₁ N₂ : Set X} {x : X}
+variable {X : Type*} {U V : SetRel X X} {s t N N₁ N₂ : Set X}
 
 /-- For an entourage `U`, a set `N` is a _`U`-cover_ of a set `s` if every point of `s` is `U`-close
 to some point of `N`.
@@ -46,7 +46,7 @@ def IsCover (U : SetRel X X) (s N : Set X) : Prop := ∀ ⦃x⦄, x ∈ s → �
 @[simp] lemma isCover_empty_right : IsCover U s ∅ ↔ s = ∅ := by
   simp [IsCover, eq_empty_iff_forall_notMem]
 
-protected nonrec lemma IsCover.nonempty (hsN : IsCover U s N) (hs : s.Nonempty) : N.Nonempty :=
+protected lemma IsCover.nonempty (hsN : IsCover U s N) (hs : s.Nonempty) : N.Nonempty :=
   let ⟨_x, hx⟩ := hs; let ⟨y, hy, _⟩ := hsN hx; ⟨y, hy⟩
 
 @[simp] lemma IsCover.refl (U : SetRel X X) [U.IsRefl] (s : Set X) : IsCover U s s :=
@@ -77,7 +77,7 @@ lemma IsCover.of_maximal_isSeparated [U.IsRefl] [U.IsSymm]
   rintro x hx
   by_contra! h
   simpa [U.rfl] using h _ <| hN.2 (y := insert x N) ⟨by simp [insert_subset_iff, hx, hN.1.1],
-    hN.1.2.insert fun y hy hxy ↦ (h y hy hxy).elim⟩ (subset_insert _ _) (mem_insert _ _)
+    hN.1.2.insert fun y hy hxy ↦ (h y hy hxy).elim⟩ (subset_insert _ _) (mem_insert_self _ _)
 
 @[simp] lemma isCover_id : IsCover .id s N ↔ s ⊆ N := by simp [IsCover, subset_def]
 

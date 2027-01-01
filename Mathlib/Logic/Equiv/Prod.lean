@@ -17,8 +17,8 @@ focusing on product types.
 
 ## Main definitions
 
-  * `Equiv.prodCongr ea eb : α₁ × β₁ ≃ α₂ × β₂`: combine two equivalences `ea : α₁ ≃ α₂` and
-    `eb : β₁ ≃ β₂` using `Prod.map`.
+* `Equiv.prodCongr ea eb : α₁ × β₁ ≃ α₂ × β₂`: combine two equivalences `ea : α₁ ≃ α₂` and
+  `eb : β₁ ≃ β₂` using `Prod.map`.
 
 ## Tags
 
@@ -462,8 +462,6 @@ def boolArrowEquivProd (α : Type*) : (Bool → α) ≃ α × α where
 end
 
 section
-
-open Subtype
 
 /-- A subtype of a `Sigma`-type defined by componentwise conditions
 is equivalent to a `Sigma`-type of subtypes. -/

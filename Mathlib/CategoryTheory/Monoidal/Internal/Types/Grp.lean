@@ -24,7 +24,8 @@ assert_not_exists Field
 
 universe v u
 
-open CategoryTheory MonObj
+open CategoryTheory
+open scoped MonObj
 
 namespace GrpTypeEquivalenceGrp
 

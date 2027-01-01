@@ -35,9 +35,8 @@ Sesquilinear form, Sesquilinear map, matrix, basis
 @[expose] public section
 
 open Finset LinearMap Matrix Module
-open scoped RightActions
 
-variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' ι : Type*}
+variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' : Type*}
 
 section AuxToLinearMap
 
@@ -381,7 +380,7 @@ theorem dotProduct_toMatrix₂_mulVec (B : M₁ →ₛₗ[σ₁] M₂ →ₛₗ[
       B (b₁.equivFun.symm x) (b₂.equivFun.symm y) := by
   simp only [dotProduct, Function.comp_apply, Function.comp_def, mulVec_eq_sum, op_smul_eq_smul,
     Finset.sum_apply, Pi.smul_apply, transpose_apply, toMatrix₂_apply, smul_eq_mul, mul_sum,
-    Basis.equivFun_symm_apply, map_sum, map_smulₛₗ, coe_sum, LinearMap.smul_apply]
+    Basis.equivFun_symm_apply, map_sum, map_smulₛₗ, FunLike.coe_sum, smul_apply]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_)
   ring
@@ -391,7 +390,8 @@ lemma apply_eq_dotProduct_toMatrix₂_mulVec (B : M₁ →ₛₗ[σ₁] M₂ →
   nth_rw 1 [← b₁.sum_repr x, ← b₂.sum_repr y]
   suffices ∑ j, ∑ i, σ₂ (b₂.repr y j) * σ₁ (b₁.repr x i) * B (b₁ i) (b₂ j) =
            ∑ i, ∑ j, σ₁ (b₁.repr x i) * σ₂ (b₂.repr y j) * B (b₁ i) (b₂ j) by
-    simpa [dotProduct, Matrix.mulVec_eq_sum, Finset.mul_sum, -Basis.sum_repr, ← mul_assoc]
+    simpa [dotProduct, Matrix.mulVec_eq_sum, Finset.mul_sum, -Basis.sum_repr, ← mul_assoc,
+      -sum_apply, FunLike.coe_sum]
   simp_rw [mul_comm (σ₂ _)]
   exact Finset.sum_comm
 
@@ -532,8 +532,6 @@ end ToMatrix
 
 section MatrixAdjoints
 
-open Matrix
-
 variable [CommRing R]
 variable [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
 variable [Fintype n] [Fintype n']
@@ -654,8 +652,6 @@ end MatrixAdjoints
 namespace LinearMap
 
 /-! ### Nondegenerate bilinear forms -/
-
-open Matrix
 
 variable [CommRing R] [DecidableEq m] [Fintype m] [DecidableEq n] [Fintype n]
   {M : Matrix m n R}
@@ -822,7 +818,6 @@ case of a domain
 variable [IsDomain R] {M : Matrix n n R}
 
 section DecidableEq
-variable [DecidableEq m]
 
 theorem nondegenerate_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by
@@ -836,17 +831,29 @@ theorem separatingRight_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by
   simpa using separatingRight_iff_det_ne_zero
 
-theorem separatingLeft_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+theorem separatingLeft_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingLeft (S₁ := R) (S₂ := R) :=
   separatingLeft_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem separatingRight_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingLeft_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingLeft_toLinearMap₂'_of_det_ne_zero
+
+theorem separatingRight_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) :=
   separatingRight_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem nondegenerate_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingRight_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingRight_toLinearMap₂'_of_det_ne_zero
+
+theorem nondegenerate_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) :=
   nondegenerate_toLinearMap₂'_iff_det_ne_zero.mpr h
+
+@[deprecated (since := "2026-11-23")]
+alias nondegenerate_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.nondegenerate_toLinearMap₂'_of_det_ne_zero
 
 end DecidableEq
 

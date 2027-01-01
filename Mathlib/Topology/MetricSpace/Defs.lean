@@ -45,12 +45,11 @@ metric, pseudometric space, dist
 assert_not_exists Finset.sum
 
 open Set Filter Bornology
-open scoped NNReal Uniformity
+open scoped Uniformity
 
 universe u v w
 
-variable {X : Type u} {β : Type v} {Z : Type*}
-variable [PseudoMetricSpace X]
+variable {Z : Type*}
 
 /--
 A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
@@ -118,20 +117,20 @@ theorem eq_of_forall_dist_le {x y : Y} (h : ∀ ε > 0, dist x y ≤ ε) : x = y
 
 /-- Deduce the equality of points from the vanishing of the nonnegative distance -/
 theorem eq_of_nnDist_eq_zero {x y : Y} : nnDist x y = 0 → x = y := by
-  simp only [NNReal.eq_iff, ← dist_nnDist, imp_self, NNReal.coe_zero, dist_eq_zero]
+  simp [NNReal.eq_iff]
 
 @[deprecated (since := "2026-11-07")] alias eq_of_nndist_eq_zero := eq_of_nnDist_eq_zero
 
 /-- Characterize the equality of points as the vanishing of the nonnegative distance -/
 @[simp]
 theorem nnDist_eq_zero {x y : Y} : nnDist x y = 0 ↔ x = y := by
-  simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, dist_eq_zero]
+  simp [NNReal.eq_iff]
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq_zero := nnDist_eq_zero
 
 @[simp]
 theorem zero_eq_nnDist {x y : Y} : 0 = nnDist x y ↔ x = y := by
-  simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, zero_eq_dist]
+  simp [NNReal.eq_iff]
 
 @[deprecated (since := "2026-11-07")] alias zero_eq_nndist := zero_eq_nnDist
 

@@ -42,7 +42,7 @@ noncomputable section
 universe u
 namespace UniformSpace.Completion
 
-open IsDenseInducing UniformSpace Function
+open Function
 
 section one_and_mul
 variable (α : Type*) [Ring α] [UniformSpace α]
@@ -229,8 +229,6 @@ end UniformSpace.Completion
 
 namespace UniformSpace
 
-variable {α : Type*}
-
 -- TODO: move (some of) these results to the file about topological rings
 theorem inseparableSetoid_ring (α) [Ring α] [TopologicalSpace α] [IsTopologicalRing α] :
     inseparableSetoid α = Submodule.quotientRel (Ideal.closure ⊥) :=
@@ -275,7 +273,7 @@ noncomputable def IsDenseInducing.extendRingHom {i : α →+* β} {f : α →+* 
     exacts [i.map_one.symm, f.map_one.symm]
   map_zero' := by
     convert IsDenseInducing.extend_eq (ue.isDenseInducing dr) hf.continuous 0 <;>
-    simp only [map_zero]
+    simp
   map_add' := by
     have h := (uniformContinuous_uniformly_extend ue dr hf).continuous
     refine fun x y => DenseRange.induction_on₂ dr ?_ (fun a b => ?_) x y

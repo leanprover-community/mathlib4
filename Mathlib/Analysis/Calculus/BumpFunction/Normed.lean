@@ -26,7 +26,7 @@ open scoped Topology
 namespace ContDiffBump
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E]
-  [MeasurableSpace E] {c : E} (f : ContDiffBump c) {x : E} {n : ℕ∞} {μ : Measure E}
+  [MeasurableSpace E] {c : E} (f : ContDiffBump c) {μ : Measure E}
 
 /-- A bump function normed so that `∫ x, f.normed μ x ∂μ = 1`. -/
 protected def normed (μ : Measure E) : E → ℝ := fun x => f x / ∫ x, f x ∂μ
@@ -77,7 +77,7 @@ theorem tsupport_normed_eq : tsupport (f.normed μ) = Metric.closedBall c f.rOut
   rw [tsupport, f.support_normed_eq, closure_ball _ f.rOut_pos.ne']
 
 theorem hasCompactSupport_normed : HasCompactSupport (f.normed μ) := by
-  simp only [HasCompactSupport, f.tsupport_normed_eq (μ := μ), isCompact_closedBall]
+  simp [HasCompactSupport, f.tsupport_normed_eq (μ := μ), isCompact_closedBall]
 
 theorem tendsto_support_normed_smallSets {ι} {φ : ι → ContDiffBump c} {l : Filter ι}
     (hφ : Tendsto (fun i => (φ i).rOut) l (𝓝 0)) :
@@ -99,7 +99,7 @@ end
 
 variable (μ)
 
-theorem measure_closedBall_le_integral : μ.real (closedBall c f.rIn) ≤ ∫ x, f x ∂μ := by calc
+theorem measure_closedBall_le_integral : μ.real (closedBall c f.rIn) ≤ ∫ x, f x ∂μ := calc
   μ.real (closedBall c f.rIn) = ∫ x in closedBall c f.rIn, 1 ∂μ := by simp
   _ = ∫ x in closedBall c f.rIn, f x ∂μ := setIntegral_congr_fun measurableSet_closedBall
         (fun x hx ↦ (one_of_mem_closedBall f hx).symm)
@@ -113,7 +113,7 @@ theorem normed_le_div_measure_closedBall_rIn [μ.IsOpenPosMeasure] (x : E) :
   · exact f.le_one
   · exact f.measure_closedBall_le_integral μ
 
-theorem integral_le_measure_closedBall : ∫ x, f x ∂μ ≤ μ.real (closedBall c f.rOut) := by calc
+theorem integral_le_measure_closedBall : ∫ x, f x ∂μ ≤ μ.real (closedBall c f.rOut) := calc
   ∫ x, f x ∂μ = ∫ x in closedBall c f.rOut, f x ∂μ := by
     apply (setIntegral_eq_integral_of_forall_compl_eq_zero (fun x hx ↦ ?_)).symm
     apply f.zero_of_le_dist (le_of_lt _)

@@ -67,7 +67,7 @@ section IsAtom
 
 section Preorder
 
-variable [Preorder α] [OrderBot α] {a b x : α}
+variable [Preorder α] [OrderBot α] {a x : α}
 
 /-- An atom of an `OrderBot` is an element with no other element between it and `⊥`,
 which is not `⊥`. -/

@@ -21,9 +21,8 @@ bounded linear map between Banach spaces has a bounded inverse.
 
 @[expose] public section
 
-open Function Metric Set Filter Finset Topology NNReal
-
-open LinearMap (range ker)
+open Function Metric Set Filter Finset Topology
+open scoped NNReal
 
 variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜'] {σ : 𝕜 →+* 𝕜'}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -110,7 +109,7 @@ theorem exists_approx_preimage_norm_le (surj : Surjective f) :
   refine ⟨(ε / 2)⁻¹ * ‖c‖ * 2 * n, by positivity, fun y => ?_⟩
   rcases eq_or_ne y 0 with rfl | hy
   · simp
-  · have hc' : 1 < ‖σ c‖ := by simp only [RingHomIsometric.norm_map, hc]
+  · have hc' : 1 < ‖σ c‖ := by simp [hc]
     rcases rescale_to_shell hc' (half_pos εpos) hy with ⟨d, hd, ydlt, -, dinv⟩
     let δ := ‖d‖ * ‖y‖ / 4
     have δpos : 0 < δ := by positivity
@@ -182,7 +181,7 @@ theorem exists_preimage_norm_le (surj : Surjective f) :
   have hnle : ∀ n : ℕ, ‖h^[n] y‖ ≤ (1 / 2) ^ n * ‖y‖ := by
     intro n
     induction n with
-    | zero => simp only [one_div, one_mul, iterate_zero_apply, pow_zero, le_rfl]
+    | zero => simp [iterate_zero_apply]
     | succ n IH =>
       rw [iterate_succ']
       apply le_trans (hle _) _
@@ -478,7 +477,7 @@ lemma _root_.ContinuousLinearMap.isUnit_iff_bijective {f : E →L[𝕜] E} :
   · rintro ⟨f, rfl⟩
     exact ofUnit f |>.bijective
   · refine fun h ↦ ⟨toUnit <| .ofBijective f ?_ ?_, rfl⟩ <;>
-    simp only [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
+    simp [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
 
 end ContinuousLinearEquiv
 
@@ -536,7 +535,6 @@ theorem closed_complemented_range_of_isCompl_of_ker_eq_bot {F : Type*} [NormedAd
     [NormedSpace 𝕜 F] [CompleteSpace F] (f : E →L[𝕜] F) (G : Submodule 𝕜 F)
     (h : IsCompl f.range G) (hG : IsClosed (G : Set F)) (hker : f.ker = ⊥) :
     IsClosed (f.range : Set F) := by
-  have : CompleteSpace G := hG.completeSpace_coe
   let g := coprodSubtypeLEquivOfIsCompl f h hker
   rw [range_eq_map_coprodSubtypeLEquivOfIsCompl f h hker]
   apply g.toHomeomorph.isClosed_image.2
@@ -549,11 +547,10 @@ section ClosedGraphThm
 variable [CompleteSpace E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F] (g : E →ₗ[𝕜] F)
 
-/-- The **closed graph theorem** : a linear map between two Banach spaces whose graph is closed
+/-- The *closed graph theorem* : a linear map between two Banach spaces whose graph is closed
 is continuous. -/
 protected theorem LinearMap.continuous_of_isClosed_graph (hg : IsClosed (g.graph : Set <| E × F)) :
     Continuous g := by
-  let : CompleteSpace g.graph := completeSpace_coe_iff_isComplete.mpr hg.isComplete
   let φ₀ : E →ₗ[𝕜] E × F := LinearMap.id.prod g
   have : Function.LeftInverse Prod.fst φ₀ := fun x => rfl
   let φ : E ≃ₗ[𝕜] g.graph :=
@@ -562,7 +559,7 @@ protected theorem LinearMap.continuous_of_isClosed_graph (hg : IsClosed (g.graph
     φ.symm.toContinuousLinearEquivOfContinuous continuous_subtypeVal.fst
   exact (continuous_subtypeVal.comp ψ.symm.continuous).snd
 
-/-- A useful form of the **closed graph theorem** : let `f` be a linear map between two Banach
+/-- A useful form of the *closed graph theorem* : let `f` be a linear map between two Banach
 spaces. To show that `f` is continuous, it suffices to show that for any convergent sequence
 `uₙ ⟶ x`, if `f(uₙ) ⟶ y` then `y = f(x)`. -/
 theorem LinearMap.continuous_of_seq_closed_graph
@@ -581,7 +578,7 @@ variable {g}
 
 namespace ContinuousLinearMap
 
-/-- Upgrade a `LinearMap` to a `ContinuousLinearMap` using the **closed graph theorem**. -/
+/-- Upgrade a `LinearMap` to a `ContinuousLinearMap` using the *closed graph theorem*. -/
 def ofIsClosedGraph (hg : IsClosed (g.graph : Set <| E × F)) : E →L[𝕜] F where
   toLinearMap := g
   cont := g.continuous_of_isClosed_graph hg
@@ -597,7 +594,7 @@ theorem coe_ofIsClosedGraph (hg : IsClosed (g.graph : Set <| E × F)) :
   rfl
 
 /-- Upgrade a `LinearMap` to a `ContinuousLinearMap` using a variation on the
-**closed graph theorem**. -/
+*closed graph theorem*. -/
 def ofSeqClosedGraph
     (hg : ∀ (u : ℕ → E) (x y), Tendsto u atTop (𝓝 x) → Tendsto (g ∘ u) atTop (𝓝 y) → y = g x) :
     E →L[𝕜] F where
@@ -640,14 +637,13 @@ lemma _root_.AntilipschitzWith.completeSpace_range_clm {f : E →SL[σ] F} {c : 
 
 variable [RingHomInvPair σ' σ] [RingHomIsometric σ] [RingHomIsometric σ']
 
-open Function
 lemma bijective_iff_dense_range_and_antilipschitz (f : E →SL[σ] F) :
     Bijective f ↔ f.range.topologicalClosure = ⊤ ∧ ∃ c, AntilipschitzWith c f := by
   refine ⟨fun h ↦ ⟨?eq_top, ?anti⟩, fun ⟨hd, c, hf⟩ ↦ ⟨hf.injective, ?surj⟩⟩
   case eq_top => simpa [SetLike.ext'_iff] using! h.2.denseRange.closure_eq
   case anti =>
     refine ⟨_, ContinuousLinearEquiv.ofBijective f ?_ ?_ |>.antilipschitzWith⟩ <;>
-    simp only [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
+    simp [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
   case surj => rwa [← f.coe_coe, ← LinearMap.range_eq_top, ← closed_range_of_antilipschitz hf]
 
 end ContinuousLinearMap

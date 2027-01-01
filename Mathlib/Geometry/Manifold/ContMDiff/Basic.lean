@@ -195,7 +195,7 @@ theorem contMDiff_const : ContMDiff I I' n fun _ : M => c := by
 
 @[to_additive]
 theorem contMDiff_one [One M'] : ContMDiff I I' n (1 : M → M') := by
-  simp only [Pi.one_def, contMDiff_const]
+  simp [Pi.one_def, contMDiff_const]
 
 theorem contMDiffOn_const : ContMDiffOn I I' n (fun _ : M => c) s :=
   contMDiff_const.contMDiffOn
@@ -391,17 +391,17 @@ end Inclusion
 @[simp]
 lemma ContMDiffWithinAt.subtypeVal_comp_iff (U : TopologicalSpace.Opens M') (f : M → U) (s : Set M)
     (x : M) :
-    ContMDiffWithinAt I I' ∞ (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' ∞ f s x :=
+    ContMDiffWithinAt I I' n (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' n f s x :=
   ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
 
 @[simp]
 lemma ContMDiffAt.subtypeVal_comp_iff (U : TopologicalSpace.Opens M') (f : M → U) (x : M) :
-    ContMDiffAt I I' ∞ (Subtype.val ∘ f) x ↔ ContMDiffAt I I' ∞ f x := by
+    ContMDiffAt I I' n (Subtype.val ∘ f) x ↔ ContMDiffAt I I' n f x := by
   rw [ContMDiffAt, ContMDiffAt, ContMDiffWithinAt.subtypeVal_comp_iff]
 
 @[simp]
 lemma ContMDiff.subtypeVal_comp_iff (U : TopologicalSpace.Opens M') (f : M → U) :
-    ContMDiff I I' ∞ (Subtype.val ∘ f) ↔ ContMDiff I I' ∞ f := by
+    ContMDiff I I' n (Subtype.val ∘ f) ↔ ContMDiff I I' n f := by
   simp_rw [ContMDiff, ContMDiffAt.subtypeVal_comp_iff]
 
 end ChartedSpace

@@ -109,7 +109,7 @@ alias not_mem_of_mem_ofFixingSubgroup := notMem_of_mem_ofFixingSubgroup
 theorem disjoint_val_image {t : Set (ofFixingSubgroup M s)} :
     Disjoint s (Subtype.val '' t) := by
   rw [Set.disjoint_iff]
-  rintro a ⟨hbs, ⟨b, _, rfl⟩⟩; exact (b.prop hbs).elim
+  rintro a ⟨hbs, ⟨b, -, rfl⟩⟩; exact (b.prop hbs).elim
 
 variable (M s) in
 /-- The identity map of the `SubMulAction` of the `fixingSubgroup`
@@ -176,7 +176,7 @@ theorem mem_ofFixingSubgroup_insert_iff {a : α} {s : Set (ofStabilizer M a)} {x
 @[to_additive /-- The natural additive group isomorphism between fixing additive subgroups. -/]
 def fixingSubgroupInsertEquiv (a : α) (s : Set (ofStabilizer M a)) :
     fixingSubgroup M (insert a (Subtype.val '' s)) ≃* fixingSubgroup (stabilizer M a) s where
-  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.prop a (Set.mem_insert _ _)⟩,
+  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.prop a (Set.mem_insert_self _ _)⟩,
       fun ⟨x, hx⟩ => by
         simp only [← SetLike.coe_eq_coe]
         refine (mem_fixingSubgroup_iff M).mp m.prop _ (Set.mem_insert_of_mem a ?_)
@@ -416,7 +416,7 @@ and `ofFixingSubgroup M {a}`. -/
 and `ofFixingAddSubgroup M {a}`. -/]
 def ofFixingSubgroupOfSingleton (a : α) :
     let φ : fixingSubgroup M ({a} : Set α) → stabilizer M a := fun ⟨m, hm⟩ =>
-      ⟨m, ((mem_fixingSubgroup_iff M).mp hm) a (Set.mem_singleton a)⟩
+      ⟨m, ((mem_fixingSubgroup_iff M).mp hm) a (Set.mem_singleton_self a)⟩
     ofFixingSubgroup M ({a} : Set α) →ₑ[φ] ofStabilizer M a where
   toFun x := ⟨x, by simp⟩
   map_smul' _ _ := rfl
@@ -468,7 +468,7 @@ end Comparisons
 
 section Construction
 
-open Function.Embedding Fin.Embedding
+open Function.Embedding
 
 /-- Append `Fin m ↪ ofFixingSubgroup M s` at the end of an enumeration of `s`. -/
 @[to_additive
@@ -503,8 +503,6 @@ theorem ofFixingSubgroup.append_right {n : ℕ} [Finite s]
 end Construction
 
 section TwoCriteria
-
-open MulAction
 
 /-- A pretransitivity criterion. -/
 theorem IsPretransitive.isPretransitive_ofFixingSubgroup_inter
@@ -547,7 +545,7 @@ theorem IsPreprimitive.isPreprimitive_ofFixingSubgroup_inter
   rw [show Nat.card (ofFixingSubgroup M (s ∩ g • s)) = (s ∩ g • s)ᶜ.ncard from
     Nat.card_coe_set_eq _, Set.ncard_range_of_injective ofFixingSubgroupOfInclusion_injective,
     show Nat.card (ofFixingSubgroup M s) = sᶜ.ncard from Nat.card_coe_set_eq _, Set.compl_inter]
-  refine (Set.ncard_union_lt sᶜ.toFinite (g • s)ᶜ.toFinite ?_).trans_le ?_
+  refine (Set.ncard_union_lt sᶜ.toFinite ?_).trans_le ?_
   · rwa [Set.disjoint_compl_right_iff_subset, Set.compl_subset_iff_union]
   · rw [← Set.smul_set_compl, Set.ncard_smul_set, two_mul]
 
@@ -556,8 +554,6 @@ end TwoCriteria
 end SubMulAction
 
 section Pointwise
-
-open MulAction Set
 
 variable (G : Type*) [Group G] {α : Type*} [MulAction G α]
 

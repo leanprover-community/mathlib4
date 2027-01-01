@@ -23,7 +23,7 @@ When we consider subsets of `R` acting on `M`
 
 assert_not_exists Ideal
 
-variable {α : Type*} {R : Type*} {M : Type*}
+variable {R : Type*} {M : Type*}
 
 open scoped Pointwise
 
@@ -33,10 +33,7 @@ variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section DistribMulAction
 
-variable {S : Type*} [Monoid S]
-variable [DistribMulAction S M]
-
-variable (sR : Set R) (s : Set S) (N : Submodule R M)
+variable (sR : Set R) (N : Submodule R M)
 
 -- Implementation note: if `N` is both an `R`-submodule and `S`-submodule and `SMulCommClass R S M`,
 -- this lemma is also true for any `s : Set S`.

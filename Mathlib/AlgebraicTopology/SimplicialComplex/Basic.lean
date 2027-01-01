@@ -40,7 +40,7 @@ name `Geometry.SimplicialComplex` using affine combinations in another file.
 
 @[expose] public section
 
-open Finset Set
+open Set
 
 variable (ι : Type*)
 

@@ -28,7 +28,7 @@ over `S` and equip it with the induced topology.
 
 ## References
 
-- {cite "proetale2015"}[Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes]
+* {cite "proetale2015"}[B. Bhatt, P. Scholze, _The pro-étale topology for schemes_]
 -/
 
 @[expose] public section
@@ -128,7 +128,6 @@ instance : PreservesFiniteLimits (ProEt.forget S) :=
 instance : RepresentablyFlat (ProEt.forget S) :=
   flat_of_preservesFiniteLimits _
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : (ProEt.forget S).LocallyCoverDense (proetaleTopology.over S) := by
   apply MorphismProperty.locallyCoverDense_forget_of_le
   exact proetalePrecoverage_le_precoverage_weaklyEtale
@@ -141,7 +140,6 @@ def precoverage : Precoverage S.ProEt :=
 abbrev topology : GrothendieckTopology S.ProEt :=
   (precoverage S).toGrothendieck
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : (ProEt.forget S).IsContinuous (topology S) (proetaleTopology.over S) := by
   rw [Functor.isContinuous_iff_coverPreserving]
   exact coverPreserving_comap_forget _ proetalePrecoverage_le_precoverage_weaklyEtale

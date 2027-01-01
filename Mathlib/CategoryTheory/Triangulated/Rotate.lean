@@ -18,21 +18,14 @@ It also shows that rotation gives an equivalence on the category of triangles.
 
 noncomputable section
 
-open CategoryTheory
-
 open CategoryTheory.Preadditive
-
-open CategoryTheory.Limits
 
 universe v v₀ v₁ v₂ u u₀ u₁ u₂
 
 namespace CategoryTheory.Pretriangulated
 
-open CategoryTheory.Category
-
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable [HasShift C ℤ]
-variable (X : C)
 
 /-- If you rotate a triangle, you get another triangle.
 Given a triangle of the form:
@@ -89,7 +82,7 @@ def rotate : Triangle C ⥤ Triangle C where
     hom₃ := f.hom₁⟦1⟧'
     comm₃ := by
       dsimp
-      simp only [comp_neg, neg_comp, ← Functor.map_comp, f.comm₁] }
+      simp [← Functor.map_comp, f.comm₁] }
 
 /-- The inverse rotation of triangles gives an endofunctor on the category of triangles in `C`.
 -/

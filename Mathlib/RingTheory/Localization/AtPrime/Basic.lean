@@ -277,7 +277,7 @@ theorem localRingHom_comp {S : Type*} [CommSemiring S] (J : Ideal S) [hJ : J.IsP
     localRingHom I K (g.comp f) (by rw [hIJ, hJK, Ideal.comap_comap f g]) =
       (localRingHom J K g hJK).comp (localRingHom I J f hIJ) :=
   localRingHom_unique _ _ _ _ fun r => by
-    simp only [Function.comp_apply, RingHom.coe_comp, localRingHom_to_map]
+    simp
 
 /-- Isomorphic rings have isomorphic localizations. -/
 @[simps]
@@ -431,11 +431,9 @@ end AtPrime
 
 section localAlg
 
-open AtPrime
-
 variable {S} [Algebra R P] (J : Ideal S) (K : Ideal P) [J.IsPrime] [K.IsPrime]
-  [J.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime J)]
-  [K.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime K)]
+  [Algebra (Localization.AtPrime I) (Localization.AtPrime J)]
+  [Algebra (Localization.AtPrime I) (Localization.AtPrime K)]
   [IsScalarTower R (Localization.AtPrime I) (Localization.AtPrime J)]
   [IsScalarTower R (Localization.AtPrime I) (Localization.AtPrime K)]
 
@@ -470,7 +468,7 @@ end Localization
 
 section
 
-variable (q : Ideal R) [q.IsPrime] (M : Submonoid R) {S : Type*} [CommSemiring S] [Algebra R S]
+variable (q : Ideal R) [q.IsPrime] {S : Type*} [CommSemiring S] [Algebra R S]
   [IsLocalization.AtPrime S q]
 
 lemma Ideal.isPrime_map_of_isLocalizationAtPrime {p : Ideal R} [p.IsPrime] (hpq : p ≤ q) :
@@ -518,11 +516,11 @@ end
 
 namespace IsLocalization.AtPrime
 
-open Algebra IsLocalRing Ideal IsLocalization IsLocalization.AtPrime
+open Algebra IsLocalRing Ideal
 
 variable (p : Ideal R) [p.IsPrime] (Rₚ : Type*) [CommSemiring Rₚ] [Algebra R Rₚ]
   [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ] (Sₚ : Type*) [CommSemiring Sₚ] [Algebra S Sₚ]
-  [IsLocalization (Algebra.algebraMapSubmonoid S p.primeCompl) Sₚ] [Algebra Rₚ Sₚ]
+  [IsLocalization (Algebra.algebraMapSubmonoid S p.primeCompl) Sₚ]
   (P : Ideal S)
 
 theorem isPrime_map_of_liesOver [P.IsPrime] [P.LiesOver p] : (P.map (algebraMap S Sₚ)).IsPrime :=
@@ -554,8 +552,6 @@ attribute [local instance] Ideal.Quotient.field
 
 variable {S R : Type*} [CommRing R] (p : Ideal R) [p.IsMaximal]
 variable (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ]
-
-open IsLocalRing
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The isomorphism `R ⧸ p ^ n ≃ₐ[R] Rₚ ⧸ maximalIdeal Rₚ ^ n`, where `Rₚ` satisfies

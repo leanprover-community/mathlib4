@@ -25,7 +25,7 @@ This file provides the basic API for open covers of schemes.
 
 noncomputable section
 
-open TopologicalSpace CategoryTheory Opposite CategoryTheory.Limits
+open TopologicalSpace CategoryTheory CategoryTheory.Limits
 
 universe v v₁ v₂ u
 
@@ -39,8 +39,7 @@ instance : MorphismProperty.HasPullbacks IsOpenImmersion where
 /-- An open cover of a scheme `X` is a cover where all component maps are open immersions. -/
 abbrev OpenCover (X : Scheme.{u}) : Type _ := Cover.{v} (precoverage @IsOpenImmersion) X
 
-variable {X Y Z : Scheme.{u}} (𝒰 : OpenCover X) (f : X ⟶ Z) (g : Y ⟶ Z)
-variable [∀ x, HasPullback (𝒰.f x ≫ f) g]
+variable {X Y : Scheme.{u}} (𝒰 : OpenCover X)
 
 instance (i : 𝒰.I₀) : IsOpenImmersion (𝒰.f i) := 𝒰.map_prop i
 
@@ -299,7 +298,7 @@ theorem affineBasisCover_is_basis (X : Scheme.{u}) :
       {x : Set X |
         ∃ a : X.affineBasisCover.I₀, x = Set.range (X.affineBasisCover.f a)} := by
   apply TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds
-  · rintro _ ⟨a, rfl⟩
+  · rintro - ⟨a, rfl⟩
     exact IsOpenImmersion.isOpen_range (X.affineBasisCover.f a)
   · rintro a U haU hU
     rcases X.affineCover.covers a with ⟨x, e⟩

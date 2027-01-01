@@ -53,7 +53,7 @@ open Algebra.Extension KaehlerDifferential MvPolynomial
 universe u v w
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
-variable {B P C : Type*} [CommRing B] [Algebra R B] [CommRing C] [Algebra R C]
+variable {B P : Type*} [CommRing B] [Algebra R B]
   [CommRing P] [Algebra R P]
 namespace Algebra
 
@@ -164,7 +164,6 @@ noncomputable def liftOfSurjective [FormallySmooth R A] (f : A →ₐ[R] C)
     A →ₐ[R] B :=
   FormallySmooth.lift _ hg' ((Ideal.quotientKerAlgEquivOfSurjective hg).symm.toAlgHom.comp f)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem liftOfSurjective_apply [FormallySmooth R A] (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     (hg : Function.Surjective g) (hg' : IsNilpotent <| g.ker) (x : A) :
@@ -273,7 +272,6 @@ lemma kerCotangentToTensor_injective_iff
     [Algebra P A] [IsScalarTower R P A] (hf : Function.Surjective (algebraMap P A)) :
     Function.Injective (kerCotangentToTensor R P A) ↔ Subsingleton (Algebra.H1Cotangent R A) :=
   let P' : Algebra.Extension R A := ⟨P, _, Function.surjInv_eq hf⟩
-  have : Algebra.FormallySmooth R P'.Ring := ‹_›
   P'.cotangentComplex_injective_iff
 
 /--
@@ -340,7 +338,6 @@ theorem of_split (f : P →ₐ[R] A) (g : A →ₐ[R] P ⧸ f.ker ^ 2)
   obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (g x)
   exact ⟨y, congr(f.kerSquareLift $hy).trans congr($h x)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem of_comp_surjective
     (H : ∀ ⦃B : Type max u v⦄ [CommRing B] [Algebra R B] (I : Ideal B) (_ : I ^ 2 = ⊥),
         Function.Surjective ((Ideal.Quotient.mkₐ R I).comp : (A →ₐ[R] B) → A →ₐ[R] B ⧸ I)) :
@@ -426,8 +423,7 @@ end Comp
 section surjective
 
 variable {R : Type*} [CommRing R]
-variable {P A : Type*} [CommRing A] [Algebra R A] [CommRing P] [Algebra R P]
-variable (f : P →ₐ[R] A)
+variable {P A : Type*} [CommRing A] [Algebra R A]
 
 lemma iff_of_surjective (h : Function.Surjective (algebraMap R A)) :
     Algebra.FormallySmooth R A ↔ IsIdempotentElem (RingHom.ker (algebraMap R A)) := by
@@ -526,8 +522,8 @@ end FormallySmooth
 
 section
 
-variable (R : Type*) [CommRing R]
-variable (A : Type*) [CommRing A] [Algebra R A]
+variable (R : Type*)
+variable (A : Type*)
 
 /-- An `R` algebra `A` is smooth if it is formally smooth and of finite presentation. -/
 @[stacks 00T2 "In the stacks project, the definition of smooth is completely different, and tag

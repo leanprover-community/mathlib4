@@ -223,7 +223,7 @@ lemma mem_range_toGeneralLinearGroup_iff {u : LinearMap.GeneralLinearGroup R V} 
     rw [← hv, toGeneralLinearGroup_toLinearEquiv_apply]
     exact v.prop
   · intro hu
-    refine ⟨⟨u.toLinearEquiv, hu⟩, rfl⟩
+    exact ⟨⟨u.toLinearEquiv, hu⟩, rfl⟩
 
 /-- The natural action of `SpecialLinearGroup R V` on `V`. -/
 instance : DistribMulAction (SpecialLinearGroup R V) V :=
@@ -241,7 +241,7 @@ instance : SMulCommClass (SpecialLinearGroup R V) R V where
 
 section baseChange
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {S : Type*} [CommRing S] [Algebra R S]
   [Module.Free R V] [Module.Finite R V]
@@ -313,7 +313,7 @@ end SpecialLinearGroup
 
 namespace Matrix.SpecialLinearGroup
 
-variable {n : Type*} [Fintype n] [DecidableEq n] (b : Module.Basis n R V)
+variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- The canonical isomorphism from `SL(n, R)` to the special linear group of the module `n → R`. -/
 def toLin'Equiv : SpecialLinearGroup n R ≃* _root_.SpecialLinearGroup R (n → R) where
@@ -496,7 +496,7 @@ noncomputable def centerEquivRootsOfUnity :
         apply FaithfulSMul.eq_of_smul_eq_smul (α := V)
         intro x
         rw [LinearMap.ext_iff] at this
-        simp only [LinearMap.smul_apply, LinearMap.id_coe, id_eq] at this
+        simp only [smul_apply, LinearMap.id_coe, id_eq] at this
         rw [this x]
       rw [← H.choose_spec.2]
       simp [centerEquivRootsOfUnityInvFun]
@@ -562,7 +562,7 @@ theorem centerEquivRootsOfUnity_symm_apply
 
 section
 
-open Subgroup Matrix Matrix.SpecialLinearGroup
+open Subgroup Matrix.SpecialLinearGroup
 
 variable {R : Type*} [CommRing R]
 
@@ -580,7 +580,7 @@ theorem centerCongr_toLinEquiv_trans_centerEquivRootsOfUnity_eq (g) :
     all_goals
       apply rootsOfUnity.eq_one
       rw [← Module.finrank_eq_zero_iff_of_free (R := R)] at hV
-      simp only [hV, sup_eq_right, zero_le_one, ← Module.finrank_eq_card_basis b]
+      simp [hV, ← Module.finrank_eq_card_basis b]
   · have hι : ¬ IsEmpty ι := fun hι ↦ hV (by
       rw [← Module.finrank_eq_zero_iff_of_free (R := R),
         Module.finrank_eq_card_basis b, Fintype.card_of_isEmpty])
@@ -592,7 +592,7 @@ theorem centerCongr_toLinEquiv_trans_centerEquivRootsOfUnity_eq (g) :
       rw [← Units.val_inj]
       apply FaithfulSMul.eq_of_smul_eq_smul (α := V)
       intro x
-      simp only [MulEquiv.trans_apply, LinearMap.ext_iff, LinearMap.smul_apply, LinearMap.id_coe,
+      simp only [MulEquiv.trans_apply, LinearMap.ext_iff, smul_apply, LinearMap.id_coe,
         id_eq] at this
       rw [MulEquiv.trans_apply, this]
     simp only [MulEquiv.trans_apply]
@@ -602,7 +602,7 @@ theorem centerCongr_toLinEquiv_trans_centerEquivRootsOfUnity_eq (g) :
     ext x
     have := centerEquivRootsOfUnity_apply_apply g' x
     simp only [Subgroup.smul_def, Units.smul_def] at this
-    simp only [LinearMap.smul_apply, LinearMap.id_coe, id_eq]
+    simp only [smul_apply, LinearMap.id_coe, id_eq]
     rw [this, ← LinearEquiv.coe_toLinearMap, hgg',
       Matrix.SpecialLinearGroup.toLinEquiv.toLinearMap_eq,
       Matrix.SpecialLinearGroup.eq_scalar_center_equiv_rootsOfUnity g,

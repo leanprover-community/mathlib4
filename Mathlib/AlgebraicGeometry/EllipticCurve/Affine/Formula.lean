@@ -473,7 +473,7 @@ end slope
 
 /-! ## Maps and base changes -/
 
-variable (f : R →+* S) (x y x₁ y₁ x₂ y₂ ℓ : R)
+variable (f : R →+* S) (x y x₁ y₁ x₂ ℓ : R)
 
 lemma map_negPolynomial : (W'.map f).negPolynomial = W'.negPolynomial.map (mapRingHom f) := by
   simp only [negPolynomial]

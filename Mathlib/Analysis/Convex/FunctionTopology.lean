@@ -20,7 +20,6 @@ We prove the following facts:
 * `isClosed_setOfPred_concaveOn` : the set of concave functions on a set is closed
 -/
 
-open scoped Topology
 open Set
 
 variable {𝕜 α β : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [PartialOrder β]

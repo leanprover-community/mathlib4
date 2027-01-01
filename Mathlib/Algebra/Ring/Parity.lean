@@ -34,7 +34,7 @@ assert_not_exists DenselyOrdered IsOrderedRing
 variable {F α β : Type*}
 
 section Monoid
-variable [Monoid α] [HasDistribNeg α] {n : ℕ} {a : α}
+variable [Monoid α] [HasDistribNeg α] {n : ℕ}
 
 @[simp] lemma Even.neg_pow : Even n → ∀ a : α, (-a) ^ n = a ^ n := by
   rintro ⟨c, rfl⟩ a
@@ -125,7 +125,9 @@ lemma Odd.add_odd : Odd a → Odd b → Even (a + b) := by
 
 lemma odd_two_mul_add_one (a : α) : Odd (2 * a + 1) := ⟨_, rfl⟩
 
-@[simp] lemma odd_add_self_one' : Odd (a + (a + 1)) := by simp [← add_assoc]
+@[simp] lemma odd_add_self_one : Odd (a + (a + 1)) := by simp [← add_assoc]
+
+@[deprecated (since := "2026-11-23")] alias odd_add_self_one' := odd_add_self_one
 @[simp] lemma odd_add_one_self : Odd (a + 1 + a) := by simp [add_comm _ a]
 @[simp] lemma odd_add_one_self' : Odd (a + (1 + a)) := by simp [add_comm 1 a]
 
@@ -203,7 +205,7 @@ end Monoid
 section Ring
 variable [Ring α] {a b : α}
 
-lemma even_neg_two : Even (-2 : α) := by simp only [even_neg, even_two]
+lemma even_neg_two : Even (-2 : α) := by simp
 
 lemma Odd.neg (hp : Odd a) : Odd (-a) := by
   obtain ⟨k, hk⟩ := hp
@@ -415,7 +417,7 @@ lemma neg_one_pow_eq_neg_one_iff_odd (h : (-1 : R) ≠ 1) :
 end DistribNeg
 
 section DivisionMonoid
-variable [DivisionMonoid α] [HasDistribNeg α] {a : α} {n : ℤ}
+variable [DivisionMonoid α] [HasDistribNeg α] {n : ℤ}
 
 lemma Even.neg_zpow : Even n → ∀ a : α, (-a) ^ n = a ^ n := by
   rintro ⟨c, rfl⟩ a; simp_rw [← Int.two_mul, zpow_mul, zpow_two, neg_mul_neg]

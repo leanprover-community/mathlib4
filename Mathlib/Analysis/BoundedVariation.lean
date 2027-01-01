@@ -34,8 +34,8 @@ We also give several variations around these results.
 
 public section
 
-open scoped NNReal Topology ENNReal
-open Set MeasureTheory Filter
+open scoped NNReal ENNReal
+open Set MeasureTheory
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
@@ -47,7 +47,7 @@ variable {α : Type*} [LinearOrder α] {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {s : Set α} {f : α → E} {g : α → F} {C D : ℝ≥0∞} {B : E →L[ℝ] F →L[ℝ] G}
+  {s : Set α} {f : α → E} {g : α → F} {C D : ℝ≥0∞}
 
 lemma eVariationOn_bilinear_comp_le (hf : ∀ x ∈ s, ‖f x‖ₑ ≤ C) (hg : ∀ x ∈ s, ‖g x‖ₑ ≤ D)
     (B : E →L[ℝ] F →L[ℝ] G) :
@@ -153,8 +153,12 @@ namespace BoundedVariationOn
 
 variable {X E M : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
   [PseudoEMetricSpace M]
-  [SecondCountableTopologyEither X M] [MeasurableSpace X] [BorelSpace X]
+  [SecondCountableTopologyEither X M] [MeasurableSpace X]
   [NormedAddCommGroup E] [SecondCountableTopologyEither X E]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace X]
 
 theorem stronglyMeasurable {f : X → M} (hf : BoundedVariationOn f univ) :
     StronglyMeasurable f :=
@@ -164,7 +168,9 @@ theorem measurable [MeasurableSpace M] [BorelSpace M] {f : X → M} (hf : Bounde
     Measurable f :=
   hf.stronglyMeasurable.measurable
 
-variable {μ : Measure X} {f : X → E}
+end OpensMeasurableSpace
+
+variable [BorelSpace X] {μ : Measure X} {f : X → E}
 
 theorem memLp_top (hf : BoundedVariationOn f univ) : MemLp f ∞ μ := by
   rcases isEmpty_or_nonempty X with hα | ⟨⟨x⟩⟩

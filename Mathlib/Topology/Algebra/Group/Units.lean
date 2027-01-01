@@ -21,7 +21,7 @@ including results about submonoid units and units of product spaces.
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] [Monoid M] [Monoid N]
 
-open Units Topology
+open Topology
 
 /-- If a submonoid is open in a topological monoid, then its units form an open subset
 of the units of the monoid. -/
@@ -72,7 +72,7 @@ theorem toMulEquiv_mapContinuousMulEquiv (f : M ≃ₜ* N) :
 
 end Units
 
-open Set Filter TopologicalSpace Function Topology MulOpposite Pointwise
+open MulOpposite
 
 variable {G H α β : Type*}
 

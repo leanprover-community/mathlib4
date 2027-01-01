@@ -194,7 +194,7 @@ section InvolutiveInv
 variable [InvolutiveInv α] {s t : Set α} {a : α}
 
 @[to_additive]
-theorem inv_mem_inv : a⁻¹ ∈ s⁻¹ ↔ a ∈ s := by simp only [mem_inv, inv_inv]
+theorem inv_mem_inv : a⁻¹ ∈ s⁻¹ ↔ a ∈ s := by simp
 
 @[to_additive (attr := simp)]
 theorem image_inv_eq_inv : (·⁻¹) '' s = s⁻¹ :=
@@ -226,7 +226,7 @@ theorem nontrivial_inv : s⁻¹.Nontrivial ↔ s.Nontrivial :=
 @[to_additive (attr := simp, instance_reducible)
   /-- Pointwise negation of sets is involutive in scope `Pointwise`. -/]
 def involutiveInv : InvolutiveInv (Set α) where
-  inv_inv s := by simp only [← inv_preimage, preimage_preimage, inv_inv, preimage_id']
+  inv_inv s := by simp [← inv_preimage, preimage_preimage]
 
 scoped [Pointwise] attribute [instance] Set.involutiveInv Set.involutiveNeg
 
@@ -248,6 +248,9 @@ theorem inv_singleton (a : α) : ({a} : Set α)⁻¹ = {a⁻¹} := by
 @[to_additive (attr := simp)]
 theorem inv_insert (a : α) (s : Set α) : (insert a s)⁻¹ = insert a⁻¹ s⁻¹ := by
   rw [insert_eq, union_inv, inv_singleton, insert_eq]
+
+@[to_additive (attr := simp)]
+theorem inv_preimage' {ι : Type*} (f : ι → α) : (f⁻¹) ⁻¹' s = f ⁻¹' (s⁻¹) := rfl
 
 @[to_additive]
 theorem inv_range {ι : Sort*} {f : ι → α} : (range f)⁻¹ = range fun i => (f i)⁻¹ := by
@@ -276,8 +279,6 @@ theorem forall_inv_mem {p : α → Prop} : (∀ x, x⁻¹ ∈ s → p x) ↔ ∀
 theorem exists_inv_mem {p : α → Prop} : (∃ x, x⁻¹ ∈ s ∧ p x) ↔ ∃ x ∈ s, p x⁻¹ := by
   rw [← (Equiv.inv _).exists_congr_right]
   simp
-
-open MulOpposite
 
 @[to_additive]
 theorem image_op_inv : op '' s⁻¹ = (op '' s)⁻¹ := by
@@ -417,8 +418,6 @@ theorem coe_singletonMulHom : (singletonMulHom : α → Set α) = singleton :=
 @[to_additive (attr := simp)]
 theorem singletonMulHom_apply (a : α) : singletonMulHom a = {a} :=
   rfl
-
-open MulOpposite
 
 @[to_additive (attr := simp)]
 theorem image_op_mul : op '' (s * t) = op '' t * op '' s :=
@@ -755,7 +754,7 @@ lemma Nontrivial.mul_right : s.Nontrivial → t.Nonempty → (s * t).Nontrivial 
 end IsRightCancelMul
 
 section CancelMonoid
-variable [CancelMonoid α] {s : Set α} {a : α} {n : ℕ}
+variable [CancelMonoid α] {s : Set α}
 
 @[to_additive]
 lemma Nontrivial.pow (hs : s.Nontrivial) : ∀ {n}, n ≠ 0 → (s ^ n).Nontrivial
@@ -771,8 +770,6 @@ protected def commMonoid [CommMonoid α] : CommMonoid (Set α) :=
   { Set.monoid, Set.commSemigroup with }
 
 scoped[Pointwise] attribute [instance] Set.commMonoid Set.addCommMonoid
-
-open scoped Pointwise
 
 section DivisionMonoid
 
@@ -904,7 +901,7 @@ theorem isUnit_singleton (a : α) : IsUnit ({a} : Set α) :=
 
 @[to_additive (attr := simp)]
 theorem isUnit_iff_singleton : IsUnit s ↔ ∃ a, s = {a} := by
-  simp only [isUnit_iff, Group.isUnit, and_true]
+  simp [Group.isUnit]
 
 @[to_additive (attr := simp)]
 theorem image_mul_left : (a * ·) '' t = (a⁻¹ * ·) ⁻¹' t := by
@@ -981,14 +978,14 @@ theorem image_mul : m '' (s * t) = m '' s * m '' t :=
 
 @[to_additive]
 lemma mul_subset_range {s t : Set β} (hs : s ⊆ range m) (ht : t ⊆ range m) : s * t ⊆ range m := by
-  rintro _ ⟨a, ha, b, hb, rfl⟩
+  rintro - ⟨a, ha, b, hb, rfl⟩
   obtain ⟨a, rfl⟩ := hs ha
   obtain ⟨b, rfl⟩ := ht hb
   exact ⟨a * b, map_mul ..⟩
 
 @[to_additive]
 theorem preimage_mul_preimage_subset {s t : Set β} : m ⁻¹' s * m ⁻¹' t ⊆ m ⁻¹' (s * t) := by
-  rintro _ ⟨_, _, _, _, rfl⟩
+  rintro - ⟨_, _, _, _, rfl⟩
   exact ⟨_, ‹_›, _, ‹_›, (map_mul m ..).symm⟩
 
 @[to_additive]
@@ -1033,14 +1030,14 @@ theorem image_div : m '' (s / t) = m '' s / m '' t :=
 
 @[to_additive]
 lemma div_subset_range {s t : Set β} (hs : s ⊆ range m) (ht : t ⊆ range m) : s / t ⊆ range m := by
-  rintro _ ⟨a, ha, b, hb, rfl⟩
+  rintro - ⟨a, ha, b, hb, rfl⟩
   obtain ⟨a, rfl⟩ := hs ha
   obtain ⟨b, rfl⟩ := ht hb
   exact ⟨a / b, map_div ..⟩
 
 @[to_additive]
 theorem preimage_div_preimage_subset {s t : Set β} : m ⁻¹' s / m ⁻¹' t ⊆ m ⁻¹' (s / t) := by
-  rintro _ ⟨_, _, _, _, rfl⟩
+  rintro - ⟨_, _, _, _, rfl⟩
   exact ⟨_, ‹_›, _, ‹_›, (map_div m ..).symm⟩
 
 @[to_additive]
@@ -1062,8 +1059,6 @@ lemma inv_pi (s : Set ι) (t : ∀ i, Set (α i)) : (s.pi t)⁻¹ = s.pi fun i �
 end Pi
 
 section Pointwise
-
-open scoped Pointwise
 
 @[to_additive]
 lemma MapsTo.mul [Mul β] {A : Set α} {B₁ B₂ : Set β} {f₁ f₂ : α → β}
