@@ -8,6 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.DerivedFunctor
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.QuillenAdjunction
 public import Mathlib.AlgebraicTopology.ModelCategory.WeakEquivalenceIffIsIso
+public import Mathlib.CategoryTheory.Localization.FunctorCategory
 
 /-!
 # Homotopy colimits
@@ -37,7 +38,8 @@ open CategoryTheory Limits
 
 namespace HomotopicalAlgebra
 
-variable {J C D E : Type*} [Category* J] [Category* C] [Category* D] [Category* E]
+variable {J C D E E' : Type*} [Category* J] [Category* C] [Category* D]
+  [Category* E] [Category* E']
 
 section
 
@@ -118,6 +120,52 @@ noncomputable abbrev homotopyColimitFunctorCounit' :
   homotopyColimitFunctorCounit toHomotopyCategory toHomotopyCategory
 
 end
+
+namespace HasHomotopyColimitsOfShape
+
+variable {J' : Type*} [Category* J'] [HasHomotopyColimitsOfShape J' C]
+  {G : J' ⥤ J} (L₁ : C ⥤ D) [L₁.IsHomotopyCategory]
+  {L₂ : (J ⥤ C) ⥤ E} [L₂.IsHomotopyCategory] {L₂' : (J' ⥤ C) ⥤ E'} [L₂'.IsHomotopyCategory]
+  {G' : E ⥤ E'}
+  (iso : L₂ ⋙ G' ≅ (Functor.whiskeringLeft J' J C).obj G ⋙ L₂')
+
+open Functor
+
+noncomputable def whiskerCounit :
+    L₂ ⋙ G' ⋙ homotopyColimitFunctor L₁ L₂' ⟶ colim ⋙ L₁ :=
+  (associator _ _ _).inv ≫ whiskerRight iso.hom _ ≫ (associator _ _ _).hom ≫
+    whiskerLeft _ (homotopyColimitFunctorCounit L₁ L₂') ≫
+    (associator _ _ _).inv ≫ whiskerRight (colim.pre G) _
+
+variable [G.IsEquivalence]
+
+instance :
+    (G' ⋙ homotopyColimitFunctor L₁ L₂').IsLeftDerivedFunctor
+      (whiskerCounit L₁ iso) (weakEquivalences _) := by
+  have : G.IsEquivalence := inferInstance
+  sorry
+
+noncomputable def whiskerNatIso :
+    G' ⋙ homotopyColimitFunctor L₁ L₂' ≅ homotopyColimitFunctor L₁ L₂ :=
+  leftDerivedNatIso _ _ (whiskerCounit L₁ iso)
+    (homotopyColimitFunctorCounit L₁ L₂) (weakEquivalences _) (Iso.refl _)
+
+@[reassoc (attr := simp)]
+lemma whiskerNatIso_hom_app_comp (F : J ⥤ C) :
+    (whiskerNatIso L₁ iso).hom.app (L₂.obj F) ≫ (homotopyColimitFunctorCounit L₁ L₂).app F =
+    (homotopyColimitFunctor L₁ L₂').map (iso.hom.app F) ≫
+      (homotopyColimitFunctorCounit L₁ L₂').app (G ⋙ F) ≫ L₁.map (colimit.pre F G) := by
+  simp [whiskerNatIso, whiskerCounit]
+
+noncomputable def whiskerArrowIso {F : J ⥤ C} (c : Cocone F) :
+    Arrow.mk ((homotopyColimitFunctorCounit L₁ L₂').app (G ⋙ F) ≫
+      L₁.map (colimit.desc (G ⋙ F) (c.whisker G))) ≅
+    Arrow.mk ((homotopyColimitFunctorCounit L₁ L₂).app F ≫ L₁.map (colimit.desc F c)) :=
+  Arrow.isoMk ((homotopyColimitFunctor L₁ L₂').mapIso (iso.symm.app _) ≪≫
+    (whiskerNatIso L₁ iso).app (L₂.obj F)) (Iso.refl _)
+      (by simp [← Functor.map_comp])
+
+end HasHomotopyColimitsOfShape
 
 namespace HasHomotopyColimitsOfShape
 
@@ -295,8 +343,17 @@ section
 
 variable {J' : Type*} [Category* J'] [HasHomotopyColimitsOfShape J' C]
 
-lemma whisker (hc : IsHomotopyColimit c) (F : J' ⥤ J) [F.IsEquivalence] :
-    IsHomotopyColimit (c.whisker F) := sorry
+open Localization MorphismProperty Functor HasHomotopyColimitsOfShape in
+attribute [local instance] HasHomotopyCategory.standard in
+lemma whisker [(weakEquivalences C).RespectsIso]
+    (hc : IsHomotopyColimit c) (G : J' ⥤ J) [G.IsEquivalence] :
+    IsHomotopyColimit (c.whisker G) := by
+  let L₁ : C ⥤ _ := toHomotopyCategory
+  let L₂ := (whiskeringLeft _ _ C).obj G ⋙ toHomotopyCategory
+  let iso : L₂ ⋙ 𝟭 _ ≅ (whiskeringLeft J' J C).obj G ⋙ toHomotopyCategory :=
+    L₂.rightUnitor.symm
+  exact iff'.2 (((isomorphisms _).arrow_mk_iso_iff (whiskerArrowIso L₁ iso c)).2
+    ((iff L₁ L₂).1 hc))
 
 end
 

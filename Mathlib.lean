@@ -3269,6 +3269,7 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Pointwis
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Product
 public import Mathlib.CategoryTheory.Localization.Equivalence
 public import Mathlib.CategoryTheory.Localization.FiniteProducts
+public import Mathlib.CategoryTheory.Localization.FunctorCategory
 public import Mathlib.CategoryTheory.Localization.HasLocalization
 public import Mathlib.CategoryTheory.Localization.HomEquiv
 public import Mathlib.CategoryTheory.Localization.Linear

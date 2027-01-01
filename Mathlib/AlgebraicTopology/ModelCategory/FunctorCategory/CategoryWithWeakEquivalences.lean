@@ -6,6 +6,8 @@ Authors: Joël Riou
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations
+public import Mathlib.AlgebraicTopology.ModelCategory.HomotopyCategory
+public import Mathlib.CategoryTheory.Localization.FunctorCategory
 public import Mathlib.CategoryTheory.MorphismProperty.Retract
 
 /-!
@@ -70,6 +72,13 @@ instance [(weakEquivalences C).IsStableUnderRetracts] :
 instance [(weakEquivalences C).HasTwoOutOfThreeProperty] :
     (weakEquivalences (J ⥤ C)).HasTwoOutOfThreeProperty:= by
   rw [weakEquivalences_eq]
+  infer_instance
+
+instance [(weakEquivalences C).RespectsIso]
+    {J' D : Type*} [Category* J'] [Category* D] (F : J ⥤ J') [F.IsEquivalence]
+    (L : (J ⥤ C) ⥤ D) [h : L.IsHomotopyCategory] :
+    ((Functor.whiskeringLeft _ _ C).obj F ⋙ L).IsHomotopyCategory := by
+  simp only [Functor.IsHomotopyCategory, weakEquivalences_eq] at h ⊢
   infer_instance
 
 end FunctorCategory

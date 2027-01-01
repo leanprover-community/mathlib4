@@ -745,6 +745,12 @@ lemma functorCategory_inf (W₁ W₂ : MorphismProperty C) (J : Type*) [Category
     (W₁ ⊓ W₂).functorCategory J = W₁.functorCategory J ⊓ W₂.functorCategory J := by
   cat_disch
 
+instance (W : MorphismProperty C) (J : Type*) [Category* J] [W.RespectsIso] :
+    (W.functorCategory J).RespectsIso :=
+  RespectsIso.of_respects_arrow_iso _
+    (fun _ _ e h j ↦ (W.arrow_mk_iso_iff (Arrow.isoMk ((Arrow.leftFunc.mapIso e).app j)
+      ((Arrow.rightFunc.mapIso e).app j) congr($(e.hom.w).app j))).1 (h j))
+
 /-- Given `W : MorphismProperty C`, this is the morphism property on `Arrow C` of morphisms
 whose left and right parts are in `W`. -/
 def arrow (W : MorphismProperty C) :

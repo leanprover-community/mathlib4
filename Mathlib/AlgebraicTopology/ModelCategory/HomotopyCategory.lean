@@ -39,6 +39,9 @@ with respect to weak equivalences. -/
 abbrev IsHomotopyCategory [CategoryWithWeakEquivalences C] (L : C ⥤ D) : Prop :=
   L.IsLocalization (weakEquivalences C)
 
+lemma isHomotopyCategory_iff [CategoryWithWeakEquivalences C] (L : C ⥤ D) :
+    L.IsHomotopyCategory ↔ L.IsLocalization (weakEquivalences C) := Iff.rfl
+
 instance [CategoryWithWeakEquivalences C] (L : C ⥤ D) [L.IsHomotopyCategory]
     {X Y : C} (f : X ⟶ Y) [WeakEquivalence f] :
     IsIso (L.map f) :=
