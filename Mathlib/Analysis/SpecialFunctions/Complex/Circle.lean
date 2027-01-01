@@ -496,9 +496,8 @@ theorem Circle.eq_one_of_forall_pow_mem_centeredArc_pi_div_two {z : Circle}
 theorem Circle.isOpen_ker_of_continuous {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [ZeroDimensionalSpace G] (χ : G →* Circle)
     (hχ : Continuous χ) : IsOpen (χ.ker : Set G) := by
-  have : χ 1 ∈ centeredArc (π / 2) := by simp [mem_centeredArc (half_le_self pi_nonneg), pi_pos]
   obtain ⟨U, hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
-    ((isOpen_centeredArc _).preimage hχ) this
+    ((isOpen_centeredArc (π / 2)).preimage hχ) <| by simp [mem_centeredArc, pi_pos, pi_nonneg]
   refine Subgroup.isOpen_mono (fun g hg ↦ ?_) U.isOpen
   exact eq_one_of_forall_pow_mem_centeredArc_pi_div_two fun n _ ↦ map_pow χ g n ▸ hU (pow_mem hg n)
 
