@@ -600,6 +600,26 @@ abbrev Fintype.toLocallyFiniteOrder [Fintype α] [DecidableLT α] [DecidableLE �
   finset_mem_Ioc a b x := by simp only [Set.mem_toFinset, Set.mem_Ioc]
   finset_mem_Ioo a b x := by simp only [Set.mem_toFinset, Set.mem_Ioo]
 
+/-- A type with a unique term is locally finite.
+
+This is not an instance as it would not be defeq to more specific instances. -/
+abbrev LocallyFiniteOrder.ofUnique [Unique α] : LocallyFiniteOrder α where
+  finsetIcc _ _ := {default}
+  finsetIco _ _ := ∅
+  finsetIoc _ _ := ∅
+  finsetIoo _ _ := ∅
+  finset_mem_Icc a b x := by simp [Unique.eq_default]
+  finset_mem_Ico a b x := by simp [Unique.eq_default]
+  finset_mem_Ioc a b x := by simp [Unique.eq_default]
+  finset_mem_Ioo a b x := by simp [Unique.eq_default]
+
+instance PUnit.instLocallyFiniteOrder : LocallyFiniteOrder PUnit :=
+  .ofUnique
+
+@[to_dual]
+instance PUnit.instLocallyFiniteOrderTop : LocallyFiniteOrderTop PUnit :=
+  LocallyFiniteOrder.toLocallyFiniteOrderTop
+
 instance : Subsingleton (LocallyFiniteOrder α) :=
   Subsingleton.intro fun h₀ h₁ => by
     obtain ⟨h₀_finset_Icc, h₀_finset_Ico, h₀_finset_Ioc, h₀_finset_Ioo,
@@ -1138,24 +1158,6 @@ lemma toFinset_Ioi (a : α) [Fintype (Ioi a)] : (Ioi a).toFinset = Finset.Ioi a 
 
 end LocallyFiniteOrderTop
 end Set
-
-/-- A type with a unique term is locally finite. -/
-abbrev LocallyFiniteOrder.ofUnique [Unique α] : LocallyFiniteOrder α where
-  finsetIcc _ _ := {default}
-  finsetIco _ _ := ∅
-  finsetIoc _ _ := ∅
-  finsetIoo _ _ := ∅
-  finset_mem_Icc a b x := by simp [Unique.eq_default]
-  finset_mem_Ico a b x := by simp [Unique.eq_default]
-  finset_mem_Ioc a b x := by simp [Unique.eq_default]
-  finset_mem_Ioo a b x := by simp [Unique.eq_default]
-
-instance PUnit.instLocallyFiniteOrder : LocallyFiniteOrder PUnit :=
-  .ofUnique
-
-@[to_dual]
-instance PUnit.instLocallyFiniteOrderTop : LocallyFiniteOrderTop PUnit :=
-  LocallyFiniteOrder.toLocallyFiniteOrderTop
 
 /-- A `LocallyFiniteOrder` can be transferred across an order isomorphism. -/
 -- See note [reducible non-instances]
