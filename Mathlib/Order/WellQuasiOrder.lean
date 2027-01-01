@@ -81,7 +81,7 @@ theorem WellQuasiOrdered.prod [IsPreorder α r] (hr : WellQuasiOrdered r) (hs : 
   obtain ⟨m, n, h, hf⟩ := hs (Prod.snd ∘ f ∘ g)
   exact ⟨g m, g n, g.strictMono h, h₁ _ _ h.le, hf⟩
 
-/-- A version of **Dickson's lemma**: the Pi type `∀ i : ι, α i` is well-quasi-ordered when `ι` is
+/-- A version of *Dickson's lemma*: the Pi type `∀ i : ι, α i` is well-quasi-ordered when `ι` is
 finite and each `σ i` is well-quasi-ordered. See `Set.PartiallyWellOrderedOn.pi` for the finite
 product of well-quasi-ordered sets and `Pi.wellQuasiOrderedLE` when the relation is `≤`. -/
 theorem WellQuasiOrdered.pi {ι : Type*} {α : ι → Type*} [Finite ι] {r : ∀ i, (α i → α i → Prop)}
@@ -99,7 +99,7 @@ theorem WellQuasiOrdered.pi {ι : Type*} {α : ι → Type*} [Finite ι] {r : �
   refine Finset.cons_induction ?_ ?_
   · intro f
     exists RelEmbedding.refl (· ≤ ·)
-    simp only [IsEmpty.forall_iff, imp_true_iff, Finset.notMem_empty]
+    simp
   · intro i s hi ih f
     obtain ⟨g, hg⟩ := (hr i).exists_monotone_subseq (f · i)
     obtain ⟨g', hg'⟩ := ih (f ∘ g)
@@ -174,7 +174,7 @@ theorem wellQuasiOrderedLE_iff :
     exact (RelEmbedding.ofMonotone _ h1).swap
   · contrapose! hc
     refine ⟨Set.range (f ∘ g), ?_, ?_⟩
-    · rintro _ ⟨m, rfl⟩ _ ⟨n, rfl⟩ _ hf
+    · rintro - ⟨m, rfl⟩ - ⟨n, rfl⟩ _ hf
       obtain h | rfl | h := lt_trichotomy m n
       · exact hc _ _ (g.strictMono h) hf
       · contradiction
@@ -211,7 +211,7 @@ instance [h : WellFoundedLT α] : WellQuasiOrderedLE α :=
 
 end LinearOrder
 
-/-- A version of **Dickson's lemma**. See `Set.IsPWO.pi` for the finite product of
+/-- A version of *Dickson's lemma*. See `Set.IsPWO.pi` for the finite product of
 well-quasi-ordered sets. -/
 instance Pi.wellQuasiOrderedLE {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)]
     [h : ∀ i, WellQuasiOrderedLE (α i)] [Finite ι] : WellQuasiOrderedLE (∀ i, α i) :=

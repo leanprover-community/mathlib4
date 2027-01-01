@@ -24,7 +24,7 @@ This file relates `Equiv.Perm.support`, `Equiv.Perm.supportFinset` and `Equiv.Pe
 
 public section
 
-open Function
+open scoped Function
 
 namespace Equiv.Perm
 

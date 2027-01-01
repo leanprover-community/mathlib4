@@ -57,7 +57,7 @@ since there is no well-behaved measure on the domain of `f`.
 @[expose] public section
 
 open scoped ENNReal
-open Function Equiv Finset
+open Function Finset
 
 noncomputable section
 
@@ -67,7 +67,7 @@ section LMarginal
 
 variable {δ δ' : Type*} {X : δ → Type*} [∀ i, MeasurableSpace (X i)]
 variable {μ : ∀ i, Measure (X i)} [DecidableEq δ]
-variable {s t : Finset δ} {f : (∀ i, X i) → ℝ≥0∞} {x : ∀ i, X i}
+variable {s t : Finset δ} {f : (∀ i, X i) → ℝ≥0∞}
 
 /-- Integrate `f(x₁,…,xₙ)` over all variables `xᵢ` where `i ∈ s`. Return a function in the
   remaining variables (it will be constant in the `xᵢ` for `i ∈ s`).

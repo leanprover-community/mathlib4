@@ -38,7 +38,7 @@ section infinite_place
 
 namespace NumberField.InfinitePlace
 
-open NumberField.ComplexEmbedding Finset AbsoluteValue.Completion
+open NumberField.ComplexEmbedding AbsoluteValue.Completion
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (v : InfinitePlace K) {w : InfinitePlace L}
 

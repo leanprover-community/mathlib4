@@ -32,7 +32,7 @@ namespace Polynomial
 
 universe u v w y z
 
-variable {R : Type u} {S : Type v} {k : Type y} {A : Type z} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v} {k : Type y} {a b : R}
 
 section CommRing
 
@@ -135,7 +135,7 @@ theorem one_lt_rootMultiplicity_iff_isRoot
     1 < p.rootMultiplicity t ↔ p.IsRoot t ∧ (derivative p).IsRoot t := by
   rw [one_lt_rootMultiplicity_iff_isRoot_iterate_derivative h]
   refine ⟨fun h ↦ ⟨h 0 (by simp), h 1 (by simp)⟩, fun ⟨h0, h1⟩ m hm ↦ ?_⟩
-  obtain (_ | _ | m) := m
+  obtain (- | - | m) := m
   exacts [h0, h1, by lia]
 
 end CommRing
@@ -335,6 +335,9 @@ theorem div_def : p / q = C (leadingCoeff q)⁻¹ * (p /ₘ (q * C (leadingCoeff
 theorem mod_def : p % q = p %ₘ (q * C (leadingCoeff q)⁻¹) := rfl
 
 theorem neg_mod : (-p) % q = -(p % q) := by rw [mod_def, mod_def, neg_modByMonic]
+
+theorem C_mul_mod (a : R) (p q : R[X]) : (C a * p) % q = C a * (p % q) := by
+  simp [mod_def, ← smul_eq_C_mul, smul_modByMonic]
 
 theorem modByMonic_eq_mod (p : R[X]) (hq : Monic q) : p %ₘ q = p % q :=
   show p %ₘ q = p %ₘ (q * C (leadingCoeff q)⁻¹) by
@@ -547,7 +550,7 @@ theorem exists_root_of_natDegree_eq_one (h : natDegree p = 1) : ∃ x, IsRoot p 
 
 theorem coeff_inv_units (u : R[X]ˣ) (n : ℕ) : ((↑u : R[X]).coeff n)⁻¹ = (↑u⁻¹ : R[X]).coeff n := by
   rw [eq_C_of_degree_eq_zero (degree_coe_units u), eq_C_of_degree_eq_zero (degree_coe_units u⁻¹),
-    coeff_C, coeff_C, inv_eq_one_div]
+    coeff_C_apply, coeff_C_apply, inv_eq_one_div]
   split_ifs
   · rw [div_eq_iff_mul_eq (coeff_coe_units_zero_ne_zero u), coeff_zero_eq_eval_zero,
         coeff_zero_eq_eval_zero, ← eval_mul, ← Units.val_mul, inv_mul_cancel]

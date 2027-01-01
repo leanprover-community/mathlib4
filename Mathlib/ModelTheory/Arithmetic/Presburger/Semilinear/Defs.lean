@@ -54,9 +54,10 @@ open scoped Finset
 @[expose] public section
 
 variable {M N ι κ F : Type*} [AddCommMonoid M] [AddCommMonoid N]
-  [FunLike F M N] [AddMonoidHomClass F M N] {a : M} {s s₁ s₂ : Set M}
+  [FunLike F M N] [AddMonoidHomClass F M N] {s s₁ s₂ : Set M}
 
-open Set Pointwise AddSubmonoid
+open Set AddSubmonoid
+open scoped Pointwise
 
 /-- A set is linear if it is a coset of a finitely generated additive submonoid. -/
 def IsLinearSet (s : Set M) : Prop :=
@@ -102,7 +103,7 @@ theorem IsLinearSet.add (hs₁ : IsLinearSet s₁) (hs₂ : IsLinearSet s₂) : 
 theorem IsLinearSet.image (hs : IsLinearSet s) (f : F) : IsLinearSet (f '' s) := by
   rcases hs with ⟨a, t, ht, rfl⟩
   refine ⟨f a, f '' t, ht.image f, ?_⟩
-  simp [image_vadd_distrib, ← AddMonoidHom.map_mclosure]
+  simp [image_vadd_distrib, ← map_closure]
 
 /-- A set is semilinear if it is a finite union of linear sets. -/
 def IsSemilinearSet (s : Set M) : Prop :=
@@ -240,12 +241,12 @@ protected lemma IsLinearSet.closure (hs : IsLinearSet s) : IsSemilinearSet (clos
       · simpa
       · rcases ih₂ with rfl | ⟨y, hy, rfl⟩
         · exact Or.inr ⟨x, hx, by simp⟩
-        · refine Or.inr ⟨_, add_mem (mem_closure_of_mem (mem_insert _ _)) (add_mem hx hy), ?_⟩
+        · refine Or.inr ⟨_, add_mem (mem_closure_of_mem (mem_insert_self _ _)) (add_mem hx hy), ?_⟩
           simp_rw [← add_assoc, add_right_comm a a x]
   · rintro (rfl | ⟨x, hx, rfl⟩)
     · simp
     · simp_rw [insert_eq, closure_union, mem_sup, mem_closure_singleton] at hx
-      rcases hx with ⟨_, ⟨n, rfl⟩, ⟨x, hx, rfl⟩⟩
+      rcases hx with ⟨-, ⟨n, rfl⟩, ⟨x, hx, rfl⟩⟩
       rw [add_left_comm]
       refine add_mem (nsmul_mem (mem_closure_of_mem ?_) _)
         (mem_closure_of_mem (vadd_mem_vadd_set hx))
@@ -274,7 +275,7 @@ theorem isProperLinearSet_iff :
     ⟨fun ⟨t, ht, hs⟩ => ⟨ht.toFinset, by simpa⟩, fun ⟨t, hs⟩ => ⟨t, t.finite_toSet, hs⟩⟩
 
 theorem IsProperLinearSet.isLinearSet (hs : IsProperLinearSet s) : IsLinearSet s := by
-  rcases hs with ⟨a, t, ht, _, rfl⟩
+  rcases hs with ⟨a, t, ht, -, rfl⟩
   exact ⟨a, t, ht, rfl⟩
 
 @[simp]
@@ -448,6 +449,6 @@ theorem Nat.isSemilinearSet_iff_ultimately_periodic {s : Set ℕ} :
         · grind
         · exact Nat.add_lt_add_left (Nat.mod_lt _ hp) _
         · rw [add_assoc, Nat.mod_add_div', add_tsub_cancel_of_le hx']
-    · rintro (⟨hx, hx'⟩ | ⟨x, ⟨⟨hx, hx'⟩, _⟩, m, rfl⟩)
+    · rintro (⟨hx, hx'⟩ | ⟨x, ⟨⟨hx, hx'⟩, -⟩, m, rfl⟩)
       · exact hx
       · induction m with grind

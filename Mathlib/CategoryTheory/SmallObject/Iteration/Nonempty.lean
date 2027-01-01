@@ -26,7 +26,7 @@ namespace SmallObject
 
 namespace SuccStruct
 
-open Category Limits
+open Limits
 
 variable {C : Type*} [Category* C] (Φ : SuccStruct C)
   {J : Type u} [LinearOrder J] [OrderBot J] [SuccOrder J] [WellFoundedLT J]

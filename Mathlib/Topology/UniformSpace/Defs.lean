@@ -417,7 +417,7 @@ theorem subset_comp_self_of_mem_uniformity {s : SetRel X X} (h : s ∈ 𝓤 X) :
 
 theorem comp_comp_symm_mem_uniformity_sets {s : SetRel X X} (hs : s ∈ 𝓤 X) :
     ∃ t ∈ 𝓤 X, SetRel.IsSymm t ∧ t ○ t ○ t ⊆ s := by
-  rcases comp_symm_mem_uniformity_sets hs with ⟨w, w_in, _, w_sub⟩
+  rcases comp_symm_mem_uniformity_sets hs with ⟨w, w_in, -, w_sub⟩
   rcases comp_symm_mem_uniformity_sets w_in with ⟨t, t_in, t_symm, t_sub⟩
   use t, t_in, t_symm
   have : t ⊆ t ○ t := subset_comp_self_of_mem_uniformity t_in
@@ -587,14 +587,12 @@ theorem UniformSpace.mem_nhds_iff_symm {x : X} {s : Set X} :
   · rintro ⟨V, V_in, V_sub⟩
     use SetRel.symmetrize V, symmetrize_mem_uniformity V_in, inferInstance
     exact Subset.trans (SetRel.ball_mono SetRel.symmetrize_subset_self x) V_sub
-  · rintro ⟨V, V_in, _, V_sub⟩
+  · rintro ⟨V, V_in, -, V_sub⟩
     exact ⟨V, V_in, V_sub⟩
 
 theorem UniformSpace.hasBasis_nhds (x : X) :
     HasBasis (𝓝 x) (fun s : SetRel X X => s ∈ 𝓤 X ∧ s.IsSymm) fun s => s.ball x :=
   ⟨fun t => by simp [UniformSpace.mem_nhds_iff_symm, and_assoc]⟩
-
-open UniformSpace
 
 theorem UniformSpace.mem_closure_iff_symm_ball {s : Set X} {x} :
     x ∈ closure s ↔ ∀ {V : SetRel X X}, V ∈ 𝓤 X → V.IsSymm → (s ∩ V.ball x).Nonempty := by

@@ -16,12 +16,12 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 
 public section
 
-open TopologicalSpace MeasureTheory Filter
+open MeasureTheory
 
-open scoped NNReal ENNReal Topology ComplexConjugate
+open scoped ENNReal
 
-variable {α ε ε' E F : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
-  [NormedAddCommGroup E] [NormedAddCommGroup F] [ENorm ε] [ENorm ε']
+variable {α E F : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
+  [NormedAddCommGroup E] [NormedAddCommGroup F]
 
 namespace MeasureTheory
 
@@ -32,7 +32,7 @@ variable {f : α → F}
 section Indicator
 
 variable {ε : Type*} [TopologicalSpace ε] [ESeminormedAddMonoid ε]
-  {c : ε} {hf : AEStronglyMeasurable f μ} {s : Set α}
+  {c : ε} {s : Set α}
   {ε' : Type*} [TopologicalSpace ε'] [ContinuousENorm ε']
 
 lemma eLpNorm_indicator_eq_eLpNorm_restrict {f : α → ε} {s : Set α} (hs : NullMeasurableSet s μ) :
@@ -45,7 +45,7 @@ lemma eLpNorm_indicator_eq_eLpNorm_restrict {f : α → ε} {s : Set α} (hs : N
     simp [eLpNorm_of_not_aestronglyMeasurable, hfi, hfr]
   have hfr : AEStronglyMeasurable f (μ.restrict s) := A.1 hfi
   by_cases hp_zero : p = 0
-  · simp only [hp_zero, eLpNorm_exponent_zero hfi, eLpNorm_exponent_zero hfr]
+  · simp [hp_zero, eLpNorm_exponent_zero hfi, eLpNorm_exponent_zero hfr]
   by_cases hp_top : p = ∞
   · simp_rw [hp_top, eLpNorm_exponent_top hfi, eLpNorm_exponent_top hfr,
       eLpNormEssSup_eq_essSup_eNorm, eNorm_indicator_eq_indicator_eNorm,

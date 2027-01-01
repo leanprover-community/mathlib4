@@ -25,13 +25,13 @@ noncomputable section
 
 open Set Filter TopologicalSpace MeasureTheory Function
 
-open scoped Topology Interval Filter ENNReal MeasureTheory
+open scoped Topology ENNReal
 
 variable {α X ε ε' E : Type*} {mα : MeasurableSpace α}
 
 section
 
-variable [TopologicalSpace X] [ENorm ε] [TopologicalSpace ε]
+variable [TopologicalSpace X]
   {l l' : Filter α} {f : α → X} {μ : Measure α}
 
 /-- A function `f` is strongly measurable at a filter `l` w.r.t. a measure `μ` if it is
@@ -90,15 +90,17 @@ alias HasFiniteIntegral.restrict_of_bounded_enorm := HasFiniteIntegral.restrict_
 
 /-- A function is `IntegrableOn` a set `s` if it is almost everywhere strongly measurable on `s`
 and if the integral of its pointwise norm over `s` is less than infinity. -/
+@[fun_prop]
 def IntegrableOn (f : α → ε) (s : Set α) (μ : Measure α := by volume_tac) : Prop :=
   Integrable f (μ.restrict s)
 
+@[fun_prop]
 theorem IntegrableOn.integrable (h : IntegrableOn f s μ) : Integrable f (μ.restrict s) :=
   h
 
 variable [TopologicalSpace ε'] [ESeminormedAddMonoid ε']
 
-@[simp]
+@[simp, fun_prop]
 theorem integrableOn_empty : IntegrableOn f ∅ μ := by
   simp [IntegrableOn]
 
@@ -106,6 +108,7 @@ theorem integrableOn_empty : IntegrableOn f ∅ μ := by
 theorem integrableOn_univ : IntegrableOn f univ μ ↔ Integrable f μ := by
   rw [IntegrableOn, Measure.restrict_univ]
 
+@[fun_prop]
 theorem integrableOn_zero : IntegrableOn (fun _ => (0 : ε')) s μ :=
   integrable_zero _ _ _
 
@@ -117,6 +120,7 @@ theorem integrableOn_const_iff {C : ε'} (hC : ‖C‖ₑ ≠ ∞ := by finitene
     IntegrableOn (fun _ ↦ C) s μ ↔ ‖C‖ₑ = 0 ∨ μ s < ∞ := by
   rw [IntegrableOn, integrable_const_iff_eNorm hC, isFiniteMeasure_restrict, lt_top_iff_ne_top]
 
+@[fun_prop]
 theorem integrableOn_const {C : ε'} (hs : μ s ≠ ∞ := by finiteness)
     (hC : ‖C‖ₑ ≠ ∞ := by finiteness) : IntegrableOn (fun _ ↦ C) s μ :=
   (integrableOn_const_iff hC).2 <| Or.inr <| lt_top_iff_ne_top.2 hs
@@ -162,6 +166,7 @@ theorem integrableOn_congr_fun (hst : EqOn f g s) (hs : MeasurableSet s) :
     IntegrableOn f s μ ↔ IntegrableOn g s μ :=
   ⟨fun h => h.congr_fun hst hs, fun h => h.congr_fun hst.symm hs⟩
 
+@[fun_prop]
 theorem Integrable.integrableOn (h : Integrable f μ) : IntegrableOn f s μ := h.restrict
 
 @[simp]
@@ -214,7 +219,7 @@ theorem integrableOn_singleton_iff {f : α → ε'} {x : α}
     IntegrableOn f {x} μ ↔ ‖f x‖ₑ = 0 ∨ μ {x} < ∞ := by
   have : f =ᵐ[μ.restrict {x}] fun _ => f x := by
     filter_upwards [ae_restrict_mem (measurableSet_singleton x)] with _ ha
-    simp only [mem_singleton_iff.1 ha]
+    simp [mem_singleton_iff.1 ha]
   rw [IntegrableOn, integrable_congr this, integrable_const_iff_eNorm, isFiniteMeasure_restrict,
     lt_top_iff_ne_top]
   exact hfx
@@ -263,17 +268,17 @@ theorem IntegrableOn.add_measure [PseudoMetrizableSpace ε]
     IntegrableOn f s (μ + ν) := by
   delta IntegrableOn; rw [Measure.restrict_add]; exact hμ.integrable.add_measure hν
 
-@[to_fun]
+@[to_fun (attr := fun_prop)]
 theorem IntegrableOn.add [ContinuousAdd ε'] {f g : α → ε'}
     (hf : IntegrableOn f s μ) (hg : IntegrableOn g s μ) : IntegrableOn (f + g) s μ :=
   Integrable.add hf hg
 
-@[to_fun]
+@[to_fun (attr := fun_prop)]
 theorem IntegrableOn.sub {f g : α → E}
     (hf : IntegrableOn f s μ) (hg : IntegrableOn g s μ) : IntegrableOn (f - g) s μ :=
   Integrable.sub hf hg
 
-@[to_fun]
+@[to_fun (attr := fun_prop)]
 theorem IntegrableOn.neg {f : α → E} (hf : IntegrableOn f s μ) : IntegrableOn (-f) s μ :=
   Integrable.neg hf
 
@@ -315,7 +320,7 @@ theorem integrableOn_iff_comap_subtypeVal (hs : MeasurableSet s) :
 
 theorem integrableOn_map_equiv [MeasurableSpace X] (e : α ≃ᵐ X) {f : X → ε} {μ : Measure α}
     {s : Set X} : IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
-  simp only [IntegrableOn, e.restrict_map, integrable_map_equiv e]
+  simp [IntegrableOn, e.restrict_map, integrable_map_equiv e]
 
 theorem MeasurePreserving.integrableOn_comp_preimage [MeasurableSpace X] {e : α → X} {ν}
     (h₁ : MeasurePreserving e μ ν) (h₂ : MeasurableEmbedding e) {f : X → ε} {s : Set X} :
@@ -360,6 +365,7 @@ theorem Integrable.indicator₀ (h : Integrable f μ) (hs : NullMeasurableSet s 
     Integrable (s.indicator f) μ :=
   h.integrableOn.integrable_indicator₀ hs
 
+@[fun_prop]
 theorem IntegrableOn.indicator (h : IntegrableOn f s μ) (ht : MeasurableSet t) :
     IntegrableOn (indicator t f) s μ :=
   Integrable.indicator h ht
@@ -384,7 +390,7 @@ to `s`. -/
 theorem IntegrableOn.restrict_toMeasurable {f : α → ε'}
     (hf : IntegrableOn f s μ) (h's : ∀ x ∈ s, ‖f x‖ₑ ≠ 0) :
     μ.restrict (toMeasurable μ s) = μ.restrict s := by
-  rcases exists_seq_strictAnti_tendsto' ENNReal.zero_lt_top with ⟨u, _, u_pos, u_lim⟩
+  rcases exists_seq_strictAnti_tendsto' ENNReal.zero_lt_top with ⟨u, -, u_pos, u_lim⟩
   let v n := toMeasurable (μ.restrict s) { x | u n ≤ ‖f x‖ₑ }
   have A : ∀ n, μ (s ∩ v n) ≠ ∞ := by
     intro n
@@ -495,6 +501,7 @@ theorem IntegrableOn.iff_ofReal {f : α → ℝ} :
     IntegrableOn f s μ ↔ IntegrableOn (fun x ↦ (f x : 𝕜)) s μ :=
   Integrable.iff_ofReal
 
+@[fun_prop]
 theorem IntegrableOn.ofReal {f : α → ℝ} (hf : IntegrableOn f s μ) :
     IntegrableOn (fun x ↦ (f x : 𝕜)) s μ :=
   Integrable.ofReal hf
@@ -504,10 +511,12 @@ theorem IntegrableOn.re_im_iff {f : α → 𝕜} :
       IntegrableOn (fun x ↦ RCLike.im (f x)) s μ ↔ IntegrableOn f s μ :=
   Integrable.re_im_iff
 
+@[fun_prop]
 theorem IntegrableOn.re {f : α → 𝕜} (hf : IntegrableOn f s μ) :
     IntegrableOn (fun x ↦ RCLike.re (f x)) s μ :=
   Integrable.re hf
 
+@[fun_prop]
 theorem IntegrableOn.im {f : α → 𝕜} (hf : IntegrableOn f s μ) :
     IntegrableOn (fun x ↦ RCLike.im (f x)) s μ :=
   Integrable.im hf
@@ -752,8 +761,6 @@ end NormedAddCommGroup
 
 end MeasureTheory
 
-open MeasureTheory
-
 variable [NormedAddCommGroup E]
 
 /-- A function which is continuous on a set `s` is almost everywhere measurable with respect to
@@ -787,7 +794,6 @@ theorem ContinuousOn.aestronglyMeasurable_of_isSeparable [TopologicalSpace α]
     [PseudoMetrizableSpace X] {f : α → X} {s : Set α} {μ : Measure α} (hf : ContinuousOn f s)
     (hs : MeasurableSet s) (h's : TopologicalSpace.IsSeparable s) :
     AEStronglyMeasurable f (μ.restrict s) := by
-  let := pseudoMetrizableSpacePseudoMetric α
   borelize X
   rw [aestronglyMeasurable_iff_aemeasurable_separable]
   refine ⟨hf.aemeasurable hs, f '' s, hf.isSeparable_image h's, ?_⟩

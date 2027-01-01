@@ -62,11 +62,8 @@ theorem eq_one_of_noncommProd_eq_one_of_iSupIndep {ι : Type*} (s : Finset ι) (
     | insert i s hnotMem ih =>
       have hcomm := comm.mono (Finset.coe_subset.2 <| Finset.subset_insert _ _)
       simp only [Finset.forall_mem_insert] at hmem
-      have hmem_biSup : s.noncommProd f hcomm ∈ ⨆ i ∈ (s : Set ι), K i := by
-        refine Subgroup.noncommProd_mem _ _ ?_
-        intro x hx
-        have : K x ≤ ⨆ i ∈ (s : Set ι), K i := le_iSup₂ (f := fun i _ => K i) x hx
-        exact this (hmem.2 x hx)
+      have hmem_biSup : s.noncommProd f hcomm ∈ ⨆ i ∈ (s : Set ι), K i :=
+        Subgroup.noncommProd_mem _ _ fun x hx ↦ le_iSup₂ (f := fun i _ => K i) x hx <| (hmem.2 x hx)
       intro heq1
       rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hnotMem] at heq1
       have hnotMem' : i ∉ (s : Set ι) := by simpa
@@ -76,7 +73,7 @@ theorem eq_one_of_noncommProd_eq_one_of_iSupIndep {ι : Type*} (s : Finset ι) (
       simp only [Finset.mem_insert] at h
       rcases h with (rfl | h)
       · exact heq1i
-      · refine ih hcomm hmem.2 heq1S _ h
+      · exact ih hcomm hmem.2 heq1S _ h
 
 end Subgroup
 
@@ -248,8 +245,8 @@ theorem injective_noncommPiCoprod_of_iSupIndep [Fintype ι]
 @[to_additive]
 theorem independent_range_of_coprime_order
     (hcomm : Pairwise fun i j : ι => ∀ (x : H i) (y : H j), Commute (ϕ i x) (ϕ j y))
-    [Finite ι] [∀ i, Fintype (H i)]
-    (hcoprime : Pairwise fun i j => Nat.Coprime (Fintype.card (H i)) (Fintype.card (H j))) :
+    [Finite ι]
+    (hcoprime : Pairwise fun i j => Nat.Coprime (Nat.card (H i)) (Nat.card (H j))) :
     iSupIndep fun i => (ϕ i).range := by
   cases nonempty_fintype ι
   let := Classical.decEq ι
@@ -264,12 +261,12 @@ theorem independent_range_of_coprime_order
     exact hj ∘ Subtype.ext
   obtain ⟨g, hgf⟩ := hxp
   obtain ⟨g', hg'f⟩ := hxi
-  have hxi : orderOf f ∣ Fintype.card (H i) := by
+  have hxi : orderOf f ∣ Nat.card (H i) := by
     rw [← hg'f]
-    exact (orderOf_map_dvd _ _).trans orderOf_dvd_card
-  have hxp : orderOf f ∣ ∏ j : { j // j ≠ i }, Fintype.card (H j) := by
-    rw [← hgf, ← Fintype.card_pi]
-    exact (orderOf_map_dvd _ _).trans orderOf_dvd_card
+    exact (orderOf_map_dvd _ _).trans (orderOf_dvd_natCard _)
+  have hxp : orderOf f ∣ ∏ j : { j // j ≠ i }, Nat.card (H j) := by
+    rw [← hgf, ← Nat.card_pi]
+    exact (orderOf_map_dvd _ _).trans (orderOf_dvd_natCard _)
   change f = 1
   rw [← pow_one f, ← orderOf_dvd_iff_pow_eq_one]
   obtain ⟨c, hc⟩ := Nat.dvd_gcd hxp hxi
@@ -306,8 +303,8 @@ theorem commute_subtype_of_commute
 @[to_additive]
 theorem independent_of_coprime_order
     (hcomm : Pairwise fun i j : ι => ∀ x y : G, x ∈ H i → y ∈ H j → Commute x y)
-    [Finite ι] [∀ i, Fintype (H i)]
-    (hcoprime : Pairwise fun i j => Nat.Coprime (Fintype.card (H i)) (Fintype.card (H j))) :
+    [Finite ι]
+    (hcoprime : Pairwise fun i j => Nat.Coprime (Nat.card (H i)) (Nat.card (H j))) :
     iSupIndep H := by
   simpa using
     MonoidHom.independent_range_of_coprime_order (fun i => (H i).subtype)

@@ -61,12 +61,9 @@ def toRingSeminorm' (f : AlgebraNorm R S) : RingSeminorm S :=
 instance : FunLike (AlgebraNorm R S) S ℝ where
   coe f := f.toFun
   coe_injective f f' h := by
-    simp only [AddGroupSeminorm.toFun_eq_coe, RingSeminorm.toFun_eq_coe] at h
-    cases f; cases f'; congr
-    simp only at h
-    ext s
-    erw [h]
-    rfl
+    rcases f with ⟨⟨⟨⟨_⟩⟩⟩⟩
+    rcases f' with ⟨⟨⟨⟨_⟩⟩⟩⟩
+    congr
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 instance algebraNormClass : AlgebraNormClass (AlgebraNorm R S) R S where
@@ -154,7 +151,6 @@ class MulAlgebraNormClass (F : Type*) (R : outParam Type*) [SeminormedCommRing R
 namespace MulAlgebraNorm
 
 variable {R S : outParam Type*} [SeminormedCommRing R] [Ring S] [Algebra R S]
-  {f : AlgebraNorm R S}
 
 @[macro_inline]
 instance : FunLike (MulAlgebraNorm R S) S ℝ where

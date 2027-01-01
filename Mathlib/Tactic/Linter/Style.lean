@@ -45,7 +45,7 @@ since they enforce conventions which are inherently subjective.
 
 meta section
 
-open Lean Parser Elab Command Meta Linter
+open Lean Parser Elab Command Linter
 
 namespace Mathlib.Linter
 
@@ -79,14 +79,14 @@ This also warns if an option containing `maxHeartbeats` (typically, the `maxHear
 `synthInstance.maxHeartbeats` option) or the `linter.flexible` or
 `backward.inferInstanceAs.wrap.reuseSubInstances ` option is set.
 
-**Why is this bad?** The `debug`, `pp`, `profiler` and `trace` options are good for debugging,
+*Why is this bad?* The `debug`, `pp`, `profiler` and `trace` options are good for debugging,
 but should not be used in production code.
 
 `maxHeartbeats` options should be scoped as `set_option opt in ...` (and be followed by a comment
 explaining the need for them; another linter enforces this).
 The `linter.flexible` option should be scoped as `set_option opt in ...`.
 
-**How to fix this?** The `maxHeartbeats` and `linter.flexible` option changes can be scoped to
+*How to fix this?* The `maxHeartbeats` and `linter.flexible` option changes can be scoped to
 individual commands, if they are truly necessary.
 New `backward.inferInstanceAs.wrap.reuseSubInstances` instances are technical debt,
 and should not be introduced.
@@ -161,8 +161,6 @@ initialize addLinter inSectionLinter
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
 -/
-
-open Lean Elab Command
 
 /-- The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
@@ -356,9 +354,9 @@ end Style.longLine
 /-- The `nameCheck` linter emits a warning on declarations whose name is non-standard style.
 (Currently, this only includes declarations whose name includes a double underscore.)
 
-**Why is this bad?** Double underscores in theorem names can be considered non-standard style and
+*Why is this bad?* Double underscores in theorem names can be considered non-standard style and
 probably have been introduced by accident.
-**How to fix this?** Use single underscores to separate parts of a name, following standard naming
+*How to fix this?* Use single underscores to separate parts of a name, following standard naming
 conventions.
 -/
 public register_option linter.style.nameCheck : Bool := {

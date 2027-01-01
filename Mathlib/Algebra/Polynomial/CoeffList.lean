@@ -114,7 +114,7 @@ theorem coeffList_monomial {x : R} (hx : x ≠ 0) (n : ℕ) :
     (monomial n x).coeffList = x :: List.replicate n 0 := by
   have h := mt (Polynomial.monomial_eq_zero_iff x n).mp hx
   apply List.ext_get (by classical simp [hx])
-  rintro (_ | k) _ h₁
+  rintro (- | k) - h₁
   · exact (coeffList_eq_cons_leadingCoeff h).rec (by simp_all)
   · rw [List.length_cons, List.length_replicate] at h₁
     have : ((monomial n) x).natDegree.succ = n + 1 := by
@@ -145,7 +145,7 @@ theorem coeffList_eraseLead (h : P ≠ 0) :
     lia
   rw [← hn2]; clear hn2
   apply List.ext_getElem?
-  rintro (_ | k)
+  rintro (- | k)
   · obtain ⟨w, h⟩ := (coeffList_eq_cons_leadingCoeff h)
     simp_all
   simp only [coeffList, List.map_reverse]
@@ -337,7 +337,8 @@ theorem digits_eval {b : ℕ} {P : ℕ[X]} (hP : ∀ i, P.coeff i < b) :
 theorem coeff_le_eval_one [Semiring R] [Preorder R] [CanonicallyOrderedAdd R] (P : R[X]) (i : ℕ) :
     P.coeff i ≤ P.eval 1 := by
   by_cases hi : i ∈ P.support
-  · simpa [eval_eq_sum, Polynomial.sum] using Finset.single_le_sum_of_canonicallyOrdered hi
+  · rw [eval_one_eq_sum_coeff]
+    exact Finset.single_le_sum_of_canonicallyOrdered hi
   · simp [notMem_support_iff.mp hi]
 
 theorem eq_of_eval_eq_of_eval_one_lt {b : ℕ} {P Q : ℕ[X]} (h : P.eval b = Q.eval b)

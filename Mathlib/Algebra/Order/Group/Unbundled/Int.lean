@@ -30,8 +30,6 @@ public section
 -- We should need only a minimal development of sets in order to get here.
 assert_not_exists Set.Subsingleton Ring
 
-open Nat
-
 namespace Int
 
 theorem natCast_strictMono : StrictMono (· : ℕ → ℤ) := fun _ _ ↦ Int.ofNat_lt.2
@@ -114,7 +112,7 @@ theorem abs_ediv_le_abs : ∀ a b : ℤ, |a / b| ≤ |a| :=
     | _, ⟨n, Or.inl rfl⟩ => this _ _
     | _, ⟨n, Or.inr rfl⟩ => by rw [Int.ediv_neg, abs_neg]; apply this
   fun a n => by
-  rw [abs_eq_natAbs, abs_eq_natAbs];
+  rw [abs_eq_natAbs, abs_eq_natAbs]
   exact ofNat_le_ofNat_of_le
     (match a, n with
       | (m : ℕ), n => Nat.div_le_self _ _

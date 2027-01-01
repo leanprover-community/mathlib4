@@ -36,19 +36,22 @@ open Unitization
 
 /-- The natural map between `Unitization 𝕜 A` and `𝕜 × A`, transferred to their `WithLp 1`
 synonyms. -/
-noncomputable def unitization_addEquiv_prod : WithLp 1 (Unitization 𝕜 A) ≃+ WithLp 1 (𝕜 × A) :=
+noncomputable def unitizationAddEquivProd : WithLp 1 (Unitization 𝕜 A) ≃+ WithLp 1 (𝕜 × A) :=
   (WithLp.linearEquiv 1 𝕜 (Unitization 𝕜 A)).toAddEquiv.trans <|
     (addEquiv 𝕜 A).trans (WithLp.linearEquiv 1 𝕜 (𝕜 × A)).symm.toAddEquiv
+
+@[deprecated (since := "2026-12-21")]
+alias unitization_addEquiv_prod := unitizationAddEquivProd
 
 noncomputable instance instUnitizationNormedAddCommGroup :
     NormedAddCommGroup (WithLp 1 (Unitization 𝕜 A)) :=
   NormedAddCommGroup.induced (WithLp 1 (Unitization 𝕜 A)) (WithLp 1 (𝕜 × A))
-    (unitization_addEquiv_prod 𝕜 A) (AddEquiv.injective _)
+    (unitizationAddEquivProd 𝕜 A) (AddEquiv.injective _)
 
-/-- Bundle `WithLp.unitization_addEquiv_prod` as a `UniformEquiv`. -/
+/-- Bundle `WithLp.unitizationAddEquivProd` as a `UniformEquiv`. -/
 noncomputable def uniformEquiv_unitization_addEquiv_prod :
     WithLp 1 (Unitization 𝕜 A) ≃ᵤ WithLp 1 (𝕜 × A) :=
-  { unitization_addEquiv_prod 𝕜 A with
+  { unitizationAddEquivProd 𝕜 A with
     uniformContinuous_invFun := uniformContinuous_comap' uniformContinuous_id
     uniformContinuous_toFun := uniformContinuous_iff_le_comap.mpr le_rfl }
 
@@ -73,6 +76,10 @@ lemma unitization_nnNorm_def (x : WithLp 1 (Unitization 𝕜 A)) :
 
 @[deprecated (since := "2026-10-31")] alias unitization_nnnorm_def := unitization_nnNorm_def
 
+lemma unitization_eNorm_def (x : WithLp 1 (Unitization 𝕜 A)) :
+    ‖x‖ₑ = ‖(ofLp x).fst‖ₑ + ‖(ofLp x).snd‖ₑ := by
+  simp [eNorm_eq_nnNorm, unitization_nnNorm_def]
+
 @[simp]
 lemma unitization_norm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖ = ‖x‖ := by
   simp [unitization_norm_def]
@@ -82,6 +89,10 @@ lemma unitization_nnNorm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖₊ 
   simp [unitization_nnNorm_def]
 
 @[deprecated (since := "2026-10-31")] alias unitization_nnnorm_inr := unitization_nnNorm_inr
+
+@[simp]
+lemma unitization_eNorm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖ₑ = ‖x‖ₑ := by
+  simp [eNorm_eq_nnNorm]
 
 lemma unitization_isometry_inr : Isometry fun x : A ↦ toLp 1 (x : Unitization 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm

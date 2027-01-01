@@ -98,9 +98,9 @@ noncomputable section
 
 universe u
 
-open Metric Set Filter Fin MeasureTheory TopologicalSpace
+open Metric Set Filter Fin MeasureTheory
 
-open scoped Topology ENNReal MeasureTheory NNReal
+open scoped Topology ENNReal
 
 /-!
 ## Satellite configurations
@@ -133,7 +133,7 @@ structure Besicovitch.SatelliteConfig (X : Type*) [MetricSpace X] (N : ℕ) (τ 
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Besicovitch.SatelliteConfig.r`. -/
 @[positivity Besicovitch.SatelliteConfig.r _ _]
@@ -516,8 +516,6 @@ theorem exist_disjoint_covering_families {N : ℕ} {τ : ℝ} (hτ : 1 < τ)
 ## The measurable Besicovitch covering theorem
 -/
 
-open scoped NNReal
-
 variable [SecondCountableTopology X] [MeasurableSpace X] [OpensMeasurableSpace X]
 
 /-- Consider, for each `x` in a set `s`, a radius `r x ∈ (0, 1]`. Then one can find finitely
@@ -639,16 +637,16 @@ theorem exist_finset_disjoint_balls_large_measure (μ : Measure X) [IsFiniteMeas
           apply omeas.inter measurableSet_closedBall
   -- show that the balls are disjoint
   · intro k hk l hl hkl
-    obtain ⟨k', _, rfl⟩ : ∃ k' : u i, k' ∈ w ∧ ↑k' = k := by
+    obtain ⟨k', -, rfl⟩ : ∃ k' : u i, k' ∈ w ∧ ↑k' = k := by
       simpa only [mem_image, Finset.mem_coe, Finset.coe_image] using hk
-    obtain ⟨l', _, rfl⟩ : ∃ l' : u i, l' ∈ w ∧ ↑l' = l := by
+    obtain ⟨l', -, rfl⟩ : ∃ l' : u i, l' ∈ w ∧ ↑l' = l := by
       simpa only [mem_image, Finset.mem_coe, Finset.coe_image] using hl
     have k'nel' : (k' : s) ≠ l' := by intro h; rw [h] at hkl; exact hkl rfl
     exact hu i k'.property l'.property k'nel'
 
 variable [HasBesicovitchCovering X]
 
-/-- The **measurable Besicovitch covering theorem**. Assume that, for any `x` in a set `s`,
+/-- The *measurable Besicovitch covering theorem*. Assume that, for any `x` in a set `s`,
 one is given a set of admissible closed balls centered at `x`, with arbitrarily small radii.
 Then there exists a disjoint covering of almost all `s` by admissible closed balls centered at some
 points of `s`.
@@ -792,7 +790,7 @@ theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measur
     rw [← Nat.succ_eq_add_one, u_succ]
     exact (hF (u n) (Pu n)).1
 
-/-- The measurable **Besicovitch covering theorem**.
+/-- The measurable *Besicovitch covering theorem*.
 
 Assume that, for any `x` in a set `s`, one is given a set of admissible closed balls centered at
 `x`, with arbitrarily small radii. Then there exists a disjoint covering of almost all `s` by
@@ -818,7 +816,7 @@ theorem exists_disjoint_closedBall_covering_ae_aux (μ : Measure X) [SFinite μ]
     ⟨t, t_count, ts, tr, tν, tdisj⟩
   exact ⟨t, t_count, ts, tr, hμν tν, tdisj⟩
 
-/-- The measurable **Besicovitch covering theorem**.
+/-- The measurable *Besicovitch covering theorem*.
 
 Assume that, for any `x` in a set `s`, one is given a set of admissible closed balls centered at
 `x`, with arbitrarily small radii. Then there exists a disjoint covering of almost all `s` by
@@ -934,7 +932,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure X) [SFinite μ]
     | inr hx =>
       have h'x : x ∈ s' := by
         simp only [mem_iUnion, mem_image] at hx
-        rcases hx with ⟨i, y, _, rfl⟩
+        rcases hx with ⟨i, y, -, rfl⟩
         exact y.property
       simp only [r, ite_eq_left h'x, (hr1 x h'x).1.1]
   · intro x hx

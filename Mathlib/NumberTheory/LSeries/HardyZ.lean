@@ -40,7 +40,7 @@ The numerator is real, by `completedRiemannZeta_conj` together with the function
 
 @[expose] public section
 
-open Complex Real Filter Topology
+open Complex
 open scoped ComplexConjugate
 
 private lemma half_add_mul_I_re (t : ℝ) : ((1 : ℂ) / 2 + t * I).re = 1 / 2 := by simp

@@ -33,8 +33,8 @@ Carathéodory-measurable, Carathéodory's criterion
 
 noncomputable section
 
-open Set Function
-open scoped NNReal Topology ENNReal
+open Set
+open scoped ENNReal Function
 
 namespace MeasureTheory
 namespace OuterMeasure

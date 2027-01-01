@@ -50,7 +50,7 @@ assert_not_exists Cardinal
 
 noncomputable section
 
-open Polynomial
+open scoped Polynomial
 
 universe u v
 
@@ -247,7 +247,7 @@ theorem isSupported_of {p} {s : Set α} : IsSupported (of p) s ↔ p ∈ s :=
       norm_cast
     · use -1
       rw [map_neg, map_one, Int.cast_neg, Int.cast_one]
-    · rintro _ ⟨z, hzs, rfl⟩ _ _
+    · rintro - ⟨z, hzs, rfl⟩ - -
       use 0
       rw [map_mul, lift_of, ite_eq_left hzs, zero_mul]
       norm_cast
@@ -262,17 +262,14 @@ theorem isSupported_of {p} {s : Set α} : IsSupported (of p) s ↔ p ∈ s :=
   exfalso
   apply Ne.symm Int.zero_ne_one
   rcases this with ⟨w, H⟩
-  rw [← Polynomial.C_eq_intCast] at H
-  have : Polynomial.X.coeff 1 = (Polynomial.C ↑w).coeff 1 := by rw [H]; rfl
-  rwa [Polynomial.coeff_C, ite_eq_right (one_ne_zero : 1 ≠ 0), Polynomial.coeff_X,
-    ite_eq_left rfl] at this
+  simpa [← Polynomial.C_eq_intCast, -eq_intCast] using congr($(H).coeff 1)
 
 theorem map_subtypeVal_restriction {x} (s : Set α) [DecidablePred (· ∈ s)]
     (hxs : IsSupported x s) : map (↑) (restriction s x) = x := by
   refine Subring.InClosure.recOn hxs ?_ ?_ ?_ ?_
   · rw [← RingHom.comp_apply, map_one]
   · rw [← RingHom.comp_apply, map_neg, map_one]
-  · rintro _ ⟨p, hps, rfl⟩ n ih
+  · rintro - ⟨p, hps, rfl⟩ n ih
     rw [map_mul, restriction_of, dite_eq_left hps, map_mul, map_of, ih]
   · intro x y ihx ihy
     rw [map_add, map_add, ihx, ihy]
@@ -282,7 +279,7 @@ alias map_subtype_val_restriction := map_subtypeVal_restriction
 
 theorem exists_finite_support (x : FreeCommRing α) : ∃ s : Set α, Set.Finite s ∧ IsSupported x s :=
   FreeCommRing.induction_on x ⟨∅, Set.finite_empty, isSupported_neg isSupported_one⟩
-    (fun p => ⟨{p}, Set.finite_singleton p, isSupported_of.2 <| Set.mem_singleton _⟩)
+    (fun p => ⟨{p}, Set.finite_singleton p, isSupported_of.2 <| Set.mem_singleton_self _⟩)
     (fun _ _ ⟨s, hfs, hxs⟩ ⟨t, hft, hxt⟩ =>
       ⟨s ∪ t, hfs.union hft,
         isSupported_add (isSupported_upwards hxs Set.subset_union_left)

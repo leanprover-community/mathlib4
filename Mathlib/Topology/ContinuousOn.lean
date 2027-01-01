@@ -23,10 +23,11 @@ equipped with the subspace topology.
 
 public section
 
-open Set Filter Function Topology
+open Set Filter
+open scoped Topology
 
 variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-  [TopologicalSpace W] {f g : X → Y} {s s' s₁ t : Set X} {x : X}
+  [TopologicalSpace W] {f g : X → Y} {s s₁ t : Set X} {x : X}
 
 /-!
 ## `ContinuousWithinAt`
@@ -285,6 +286,13 @@ theorem continuousWithinAt_insert_self :
 
 protected alias ⟨_, ContinuousWithinAt.insert⟩ := continuousWithinAt_insert_self
 
+/-- If two sets coincide in a punctured neighborhood of `x`, then it is equivalent to be
+continuous at `x` within one set or the other. -/
+theorem continuousWithinAt_congr_set_nhdsNE (h : s =ᶠ[𝓝[≠] x] t) :
+    ContinuousWithinAt f s x ↔ ContinuousWithinAt f t x := by
+  rw [← continuousWithinAt_insert_self, ← continuousWithinAt_insert_self (s := t)]
+  exact continuousWithinAt_congr_set <| eventuallyEqSet_insert_iff.mpr h
+
 /-- `continuousWithinAt_insert` gives the same equivalence but at a point `y` possibly different
 from `x`. As this requires the space to be T1, and this property is not available in this file,
 this is found in another file although it is part of the basic API for `continuousWithinAt`. -/
@@ -411,7 +419,7 @@ theorem ContinuousWithinAt.congr_of_eventuallyEq_insert
     (h : ContinuousWithinAt f s x) (h₁ : g =ᶠ[𝓝[insert x s] x] f) :
     ContinuousWithinAt g s x :=
   h.congr_of_eventuallyEq (nhdsWithin_mono _ (subset_insert _ _) h₁)
-    (mem_of_mem_nhdsWithin (mem_insert _ _) h₁ :)
+    (mem_of_mem_nhdsWithin (mem_insert_self _ _) h₁ :)
 
 theorem Filter.EventuallyEq.congr_continuousWithinAt_of_insert (h : f =ᶠ[𝓝[insert x s] x] g) :
     ContinuousWithinAt f s x ↔ ContinuousWithinAt g s x :=
@@ -436,12 +444,12 @@ theorem continuousWithinAt_congr_of_mem (h₁ : ∀ y ∈ s, g y = f y) (hx : x 
 
 theorem ContinuousWithinAt.congr_of_insert (h : ContinuousWithinAt f s x)
     (h₁ : ∀ y ∈ insert x s, g y = f y) : ContinuousWithinAt g s x :=
-  h.congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert _ _))
+  h.congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert_self _ _))
 
 theorem continuousWithinAt_congr_of_insert
     (h₁ : ∀ y ∈ insert x s, g y = f y) :
     ContinuousWithinAt g s x ↔ ContinuousWithinAt f s x :=
-  continuousWithinAt_congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert _ _))
+  continuousWithinAt_congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert_self _ _))
 
 theorem ContinuousWithinAt.congr_mono
     (h : ContinuousWithinAt f s x) (h' : EqOn g f s₁) (h₁ : s₁ ⊆ s) (hx : g x = f x) :

@@ -67,7 +67,7 @@ lemma cmem_asymm : A ᶜ∈ B → B ᶜ∉ A := asymm_of ZFClass.CMem
 
 lemma cmem_irrefl : A ᶜ∉ A := irrefl_of _ _
 
-/-- **There is no universal set.**
+/-- *There is no universal set.*
 
 This is stated as `univ ᶜ∉ univ`, meaning that `univ` (the class of all sets) is proper
 (does not belong to the class of all sets). -/
@@ -150,7 +150,7 @@ lemma cmem_sInter (h : A.Nonempty) : B ᶜ∈ ⋂₀ A ↔ ∀ z, z ᶜ∈ A →
   refine ⟨fun hy z ↦ cmem_of_cmem_sInter hy, fun H ↦ ?_⟩
   simp_rw [ZFClass.CMem]
   obtain ⟨z, hz⟩ := h
-  obtain ⟨y, rfl, _⟩ := H z (coe_cmem.2 hz)
+  obtain ⟨y, rfl, -⟩ := H z (coe_cmem.2 hz)
   exact ⟨y, rfl, fun w hxw ↦ by simpa using H w hxw⟩
 
 @[simp] lemma sUnion_empty : ⋃₀ (∅ : ZFClass.{u}) = ∅ := by ext; simp [sUnion, classToCong]
@@ -310,7 +310,7 @@ theorem mem_asymm {x y : Class} : x ∈ y → y ∉ x :=
 theorem mem_irrefl (x : Class) : x ∉ x :=
   irrefl_of (· ∈ ·) x
 
-/-- **There is no universal set.**
+/-- *There is no universal set.*
 This is stated as `univ ∉ univ`, meaning that `univ` (the class of all sets) is proper (does not
 belong to the class of all sets). -/
 @[deprecated ZFClass.univ_notCMem_univ +typeChanged (since := "2026-09-25")]
@@ -460,7 +460,7 @@ theorem mem_sInter {x y : Class.{u}} (h : x.Nonempty) : y ∈ ⋂₀ x ↔ ∀ z
   refine ⟨fun hy z => mem_of_mem_sInter hy, fun H => ?_⟩
   simp_rw [mem_def, sInter_apply]
   obtain ⟨z, hz⟩ := h
-  obtain ⟨y, rfl, _⟩ := H z (coe_mem.2 hz)
+  obtain ⟨y, rfl, -⟩ := H z (coe_mem.2 hz)
   refine ⟨y, rfl, fun w hxw => ?_⟩
   simpa only [coe_mem, coe_apply] using H w (coe_mem.2 hxw)
 

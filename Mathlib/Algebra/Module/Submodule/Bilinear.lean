@@ -34,8 +34,6 @@ universe uι u v
 
 open Set
 
-open scoped Pointwise
-
 namespace Submodule
 
 variable {ι : Sort uι} {R M N P : Type*}
@@ -70,8 +68,8 @@ theorem map₂_span_span (f : M →ₗ[R] N →ₗ[R] P) (s : Set M) (t : Set N)
         exact subset_span ⟨_, ‹_›, _, ‹_›, rfl⟩
     all_goals
       intros
-      simp only [*, add_mem, smul_mem, zero_mem, map_zero, map_add,
-        LinearMap.zero_apply, LinearMap.add_apply, LinearMap.smul_apply, map_smul]
+      simp only [*, add_mem, smul_mem, zero_mem, map_zero, map_add, zero_apply, add_apply,
+        smul_apply, map_smul]
   · rw [span_le, image2_subset_iff]
     intro a ha b hb
     exact apply_mem_map₂ _ (subset_span ha) (subset_span hb)
@@ -122,7 +120,7 @@ theorem map₂_sup_left (f : M →ₗ[R] N →ₗ[R] P) (p₁ p₂ : Submodule R
 
 theorem image2_subset_map₂ (f : M →ₗ[R] N →ₗ[R] P) (p : Submodule R M) (q : Submodule R N) :
     Set.image2 (fun m n => f m n) (↑p : Set M) (↑q : Set N) ⊆ (↑(map₂ f p q) : Set P) := by
-  rintro _ ⟨i, hi, j, hj, rfl⟩
+  rintro - ⟨i, hi, j, hj, rfl⟩
   exact apply_mem_map₂ _ hi hj
 
 theorem map₂_eq_span_image2 (f : M →ₗ[R] N →ₗ[R] P) (p : Submodule R M) (q : Submodule R N) :

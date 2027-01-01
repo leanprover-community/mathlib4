@@ -188,8 +188,11 @@ instance [Mul M] [CommSemigroup N] : Mul (M →ₙ* N) :=
         show f (x * y) * g (x * y) = f x * g x * (f y * g y)
         rw [f.map_mul, g.map_mul, ← mul_assoc, ← mul_assoc, mul_right_comm (f x)] }⟩
 
-@[to_additive (attr := simp)]
-theorem mul_apply {M N} [Mul M] [CommSemigroup N] (f g : M →ₙ* N) (x : M) :
+@[to_additive]
+instance [Mul M] [CommSemigroup N] : IsMulApply (M →ₙ* N) where
+
+@[to_additive (attr := deprecated mul_apply +typeChanged (since := "2026-12-18"))]
+protected theorem mul_apply {M N} [Mul M] [CommSemigroup N] (f g : M →ₙ* N) (x : M) :
     (f * g) x = f x * g x := rfl
 
 @[to_additive]
@@ -245,10 +248,10 @@ def ofMapMulInv {H : Type*} [Group H] (f : G → H)
   (mk' f) fun x y =>
     calc
       f (x * y) = f x * (f <| 1 * 1⁻¹ * y⁻¹)⁻¹ := by
-        { simp only [one_mul, inv_one, ← map_div, inv_inv] }
+        { simp [← map_div] }
       _ = f x * f y := by
         { simp only [map_div]
-          simp only [mul_inv_cancel, one_mul, inv_inv] }
+          simp }
 
 @[to_additive (attr := simp)]
 theorem coe_of_map_mul_inv {H : Type*} [Group H] (f : G → H)

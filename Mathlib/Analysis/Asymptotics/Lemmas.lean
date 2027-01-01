@@ -25,7 +25,7 @@ open scoped Topology
 
 namespace Asymptotics
 
-variable {α : Type*} {β : Type*} {E : Type*} {F : Type*} {G : Type*} {E' : Type*}
+variable {α : Type*} {E : Type*} {F : Type*} {G : Type*} {E' : Type*}
   {F' : Type*} {G' : Type*} {E'' : Type*} {F'' : Type*} {E''' : Type*}
   {R : Type*} {𝕜 : Type*} {𝕜' : Type*}
 
@@ -35,7 +35,7 @@ variable [SeminormedAddCommGroup E'] [SeminormedAddCommGroup F'] [SeminormedAddC
   [SeminormedAddGroup E''']
 
 variable [NormedDivisionRing 𝕜] [NormedDivisionRing 𝕜']
-variable {c c' c₁ c₂ : ℝ} {f : α → E} {g : α → F}
+variable {c c' : ℝ} {f : α → E} {g : α → F}
 variable {f' : α → E'} {g' : α → F'}
 variable {f'' : α → E''} {g'' : α → F''}
 variable {l : Filter α}
@@ -422,8 +422,9 @@ theorem isLittleO_const_left_of_ne {c : E''} (hc : c ≠ 0) :
 theorem isLittleO_const_left {c : E''} :
     (fun _x => c) =o[l] g'' ↔ c = 0 ∨ Tendsto (norm ∘ g'') l atTop := by
   rcases eq_or_ne c 0 with (rfl | hc)
-  · simp only [isLittleO_zero, true_or]
-  · simp only [hc, false_or, isLittleO_const_left_of_ne hc]; rfl
+  · simp
+  · simp only [hc, false_or]
+    exact isLittleO_const_left_of_ne hc
 
 @[simp high] -- Increase priority so that this triggers before `isLittleO_const_left`
 theorem isLittleO_const_const_iff [NeBot l] {d : E''} {c : F''} :
@@ -848,8 +849,6 @@ namespace Homeomorph
 
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable {E : Type*} [Norm E] {F : Type*} [Norm F]
-
-open Asymptotics
 
 /-- Transfer `IsBigOWith` over a `Homeomorph`. -/
 theorem isBigOWith_congr (e : X ≃ₜ Y) {b : Y} {f : Y → E} {g : Y → F} {C : ℝ} :

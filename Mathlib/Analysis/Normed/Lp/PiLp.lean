@@ -68,7 +68,8 @@ the only remaining results are about `Lipschitz` and `Antilipschitz`.
 
 @[expose] public section
 
-open Module Real Set Filter Bornology NNReal ENNReal WithLp
+open Module Real Set Bornology ENNReal WithLp
+open scoped NNReal
 
 open scoped Uniformity
 
@@ -99,7 +100,7 @@ variable (p : ℝ≥0∞) (𝕜 : Type*) {ι : Type*} (α : ι → Type*) (β : 
 section
 /- Register simplification lemmas for the applications of `PiLp` elements, as the usual lemmas
 for Pi types will not trigger. -/
-variable {𝕜 p α}
+variable {𝕜 p}
 variable [Semiring 𝕜] [∀ i, SeminormedAddCommGroup (β i)]
 variable [∀ i, Module 𝕜 (β i)] (c : 𝕜)
 variable (x y : PiLp p β) (i : ι)
@@ -392,7 +393,7 @@ def pseudoEmetricAux : PseudoEMetricSpace (PiLp p β) where
   edist_triangle f g h := by
     rcases p.dichotomy with (rfl | hp)
     · -- Porting note: `le_iSup` needed some help
-      refine
+      exact
         iSup_le fun i => (edist_triangle _ (g i) _).trans <| add_le_add
           (le_iSup (fun k => edist (f k) (g k)) i) (le_iSup (fun k => edist (g k) (h k)) i)
     · simp only [edist_eq_sum (zero_lt_one.trans_le hp)]
@@ -1240,7 +1241,7 @@ theorem basisFun_map :
 
 end Basis
 
-open Matrix
+open scoped Matrix
 
 nonrec theorem basis_toMatrix_basisFun_mul {ι' κ : Type*} [Fintype ι]
     {𝕜} [SeminormedCommRing 𝕜] (b : Basis ι' 𝕜 (PiLp p fun _ : ι => 𝕜))

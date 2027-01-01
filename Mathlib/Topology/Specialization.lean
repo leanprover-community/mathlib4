@@ -17,7 +17,8 @@ This file defines a type synonym for a topological space considered with its spe
 
 @[expose] public section
 
-open CategoryTheory Topology
+open Topology
+open scoped CategoryTheory
 
 /-- Type synonym for a topological space considered with its specialisation order. -/
 def Specialization (α : Type*) := α
@@ -84,7 +85,7 @@ def map (f : C(X, Y)) : Specialization X →o Specialization Y where
 
 end Specialization
 
-open Set Specialization WithUpperSet
+open Specialization WithUpperSet
 
 /-- A preorder is isomorphic to the specialisation order of its upper set topology. -/
 def orderIsoSpecializationWithUpperSetTopology (α : Type*) [Preorder α] :

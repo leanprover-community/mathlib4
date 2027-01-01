@@ -20,7 +20,6 @@ nor assumptions like `UniqueDiffWithinAt 𝕜 s x`.
 
 public section
 
-open Set
 open scoped Pointwise
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]

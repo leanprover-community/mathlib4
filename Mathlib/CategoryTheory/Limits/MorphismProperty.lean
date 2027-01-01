@@ -145,7 +145,7 @@ lemma CostructuredArrow.closedUnderLimitsOfShape_walkingCospan [HasPullbacks A]
 namespace MorphismProperty.CostructuredArrow
 
 variable (X : T) [P.IsStableUnderComposition] [P.IsStableUnderBaseChange]
-  [P.HasOfPostcompProperty P] [HasPullbacks A] [HasPullbacks T]
+  [P.HasOfPostcompProperty P] [HasPullbacks A]
   [PreservesLimitsOfShape WalkingCospan L]
 
 noncomputable instance createsLimitsOfShape_walkingCospan :
@@ -266,7 +266,7 @@ instance [P.ContainsIdentities] (Y : P.Over ⊤ X) :
     ext
     simp only [mk_left, homMk_hom, Over.homMk_left]
     rw [← Over.w a]
-    simp only [mk_left, Functor.const_obj_obj, mk_hom, Category.comp_id]
+    simp
 
 /-- `X ⟶ X` is the terminal object of `P.Over ⊤ X`. -/
 def mkIdTerminal [P.ContainsIdentities] :

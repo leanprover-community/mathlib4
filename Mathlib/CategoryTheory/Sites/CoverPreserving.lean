@@ -33,7 +33,7 @@ Then, a cover-preserving and compatible-preserving functor is continuous.
 
 * {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier,
   _Théorie des topos et cohomologie étale des schémas_], SGA 4, tome 1
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3
 * {url}`https://stacks.math.columbia.edu/tag/00WU`
 -/
 
@@ -41,8 +41,7 @@ public section
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory Opposite CategoryTheory.Presieve.FamilyOfElements CategoryTheory.Presieve
-  CategoryTheory.Limits
+open CategoryTheory.Presieve CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -82,7 +81,7 @@ structure CompatiblePreserving (K : GrothendieckTopology D) (G : C ⥤ D) : Prop
       ℱ.obj.map f₁.op (x g₁ hg₁) = ℱ.obj.map f₂.op (x g₂ hg₂)
 
 section
-variable {J K} {G : C ⥤ D} (hG : CompatiblePreserving.{w} K G) (ℱ : Sheaf K (Type w)) {Z : C}
+variable {K} {G : C ⥤ D} (hG : CompatiblePreserving.{w} K G) (ℱ : Sheaf K (Type w)) {Z : C}
 variable {T : Presieve Z} {x : FamilyOfElements (G.op ⋙ ℱ.obj) T} (h : x.Compatible)
 include hG h
 
@@ -164,7 +163,7 @@ lemma Functor.isContinuous_of_coverPreserving (hF₁ : CompatiblePreserving.{max
     · intro y₁ y₂ hy₁ hy₂
       apply (((isSheaf_iff_isSheaf_of_type _ _).1 G.property).isSeparated _
         (hF₂.cover_preserve hS)).ext
-      rintro Y _ ⟨Z, g, h, hg, rfl⟩
+      rintro Y - ⟨Z, g, h, hg, rfl⟩
       simpa using! congrArg _ ((hy₁ g hg).trans (hy₂ g hg).symm)
 
 variable (F J K) in
@@ -199,8 +198,6 @@ lemma Functor.PreservesOneHypercovers.of_coverPreserving [HasPullbacks C]
   refine fun {U} E ↦ ⟨?_, fun i₁ i₂ W p₁ p₂ h ↦ ?_⟩
   · simp [PreZeroHypercover.sieve₀_map, H.cover_preserve E.mem₀]
   · let P : C := pullback (E.f i₁) (E.f i₂)
-    have : HasPullback ((E.toPreOneHypercover.map F).f i₁) ((E.toPreOneHypercover.map F).f i₂) :=
-      hasPullback_of_preservesPullback F (E.f i₁) (E.f i₂)
     have := H.cover_preserve (E.mem₁ i₁ i₂ (pullback.fst (E.f i₁) (E.f i₂)) _ pullback.condition)
     rw [PreOneHypercover.functorPushforward_sieve₁_of_preservesPullbacks _ _ _
       pullback.condition] at this

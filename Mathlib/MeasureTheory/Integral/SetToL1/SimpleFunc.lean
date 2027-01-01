@@ -20,7 +20,8 @@ the continuous linear map `L1.SimpleFunc.setToL1SCLM`.
 
 noncomputable section
 
-open Set ENNReal
+open Set
+open scoped ENNReal
 
 namespace MeasureTheory
 
@@ -216,7 +217,7 @@ theorem setToL1S_mono (h_zero : ∀ s, MeasurableSet s → μ s = 0 → T s = 0)
 
 end Order
 
-variable [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
+variable [Module 𝕜 F]
 variable (α E μ 𝕜)
 
 /-- Extend `Set α → E →L[ℝ] F` to `(α →₁ₛ[μ] E) →L[𝕜] F`. -/
@@ -235,7 +236,7 @@ def setToL1SCLM {T : Set α → E →L[ℝ] F} {C : ℝ} (hT : DominatedFinMeasA
       setToL1S_smul_real T (fun _ => hT.eq_zero_of_measure_zero) hT.1⟩
     C fun f => norm_setToL1S_le T hT.2 f
 
-variable {α E μ 𝕜}
+variable {α E μ}
 variable {T T' T'' : Set α → E →L[ℝ] F} {C C' C'' : ℝ}
 
 @[simp]

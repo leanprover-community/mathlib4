@@ -167,7 +167,7 @@ theorem continuous_iff {f : X → Set Y} :
       ⟨fun U hU => hU.powerset_vietoris.preimage hf, fun F hF => hF.powerset_vietoris.preimage hf⟩,
     fun ⟨h₁, h₂⟩ => ?_⟩
   rw [continuous_generateFrom_iff]
-  rintro _ (⟨U, hU, rfl⟩ | ⟨U, hU, rfl⟩)
+  rintro - (⟨U, hU, rfl⟩ | ⟨U, hU, rfl⟩)
   · exact h₁ U hU
   · simp_rw [preimage_ofPred_eq, ← not_disjoint_iff_nonempty_inter, ← compl_ofPred,
       isOpen_compl_iff, ← subset_compl_iff_disjoint_right]
@@ -199,7 +199,7 @@ theorem _root_.TopologicalSpace.isClosed_range_singleton [T2Space X] {t : Topolo
   · cases hs <| Set.mem_range_self x
   obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ := t2_separation hxy
   filter_upwards [(h₂ hU).inter (h₂ hV) |>.mem_nhds ⟨⟨x, hx, hxU⟩, ⟨y, hy, hyV⟩⟩]
-  rintro _ ⟨hzU, hzV⟩ ⟨z, rfl⟩
+  rintro - ⟨hzU, hzV⟩ ⟨z, rfl⟩
   rw [Set.mem_ofPred, Set.singleton_inter_nonempty] at hzU hzV
   exact hUV.notMem_of_mem_left hzU hzV
 
@@ -313,7 +313,7 @@ theorem specializes_iff {s t : Set X} : s ⤳ t ↔ (∀ x ∈ s, ∃ y ∈ t, x
       (isClosed_inter_nonempty_of_isClosed isClosed_closure) ⟨x, hx, subset_closure rfl⟩
     exact ⟨y, hyt, specializes_iff_mem_closure.mpr hxy⟩
   · simp_rw [Specializes, nhds_generateFrom, le_iInf₂_iff]
-    rintro _ ⟨hs, ⟨U, hU, rfl⟩ | ⟨U, hU, rfl⟩⟩
+    rintro - ⟨hs, ⟨U, hU, rfl⟩ | ⟨U, hU, rfl⟩⟩
     · refine iInf₂_le U.powerset ⟨fun x hx => ?_, .inl <| mem_image_of_mem _ hU⟩
       obtain ⟨y, hyt, hxy⟩ := hst x hx
       exact hxy.mem_open hU <| hs hyt
@@ -553,7 +553,7 @@ theorem isOpen_biUnion_coe_of_isOpen {S : Set (Compacts X)} (hS : IsOpen S) :
 @[fun_prop]
 theorem continuous_prod : Continuous fun p : Compacts X × Compacts Y => p.1 ×ˢ p.2 := by
   rw [continuous_induced_rng, continuous_generateFrom_iff]
-  rintro _ (⟨U, hU, rfl⟩ | ⟨U, hU, rfl⟩)
+  rintro - (⟨U, hU, rfl⟩ | ⟨U, hU, rfl⟩)
   · rw [isOpen_iff_forall_mem_open]
     intro ⟨K, L⟩ (hKL : (K : Set X) ×ˢ (L : Set Y) ⊆ U)
     obtain ⟨V, W, hV, hW, hK, hL, hVW⟩ := generalized_tube_lemma K.isCompact L.isCompact hU hKL
@@ -653,7 +653,7 @@ instance [RegularSpace X] : RegularSpace (Compacts X) := by
         ← disjoint_iff_inter_eq_empty, ← subset_compl_iff_disjoint_right]
       gcongr
     · rw [(isOpen_inter_nonempty_of_isOpen hV).mem_nhds_iff]
-      exact ⟨x, hx₁, hxV <| Set.mem_singleton x⟩
+      exact ⟨x, hx₁, hxV <| mem_singleton_self x⟩
 
 @[simp]
 theorem regularSpace_iff : RegularSpace (Compacts X) ↔ RegularSpace X :=
@@ -703,7 +703,7 @@ theorem compactSpace_iff : CompactSpace (Compacts X) ↔ CompactSpace X := by
   convert isCompact_biUnion_coe_of_isCompact (X := X) isCompact_univ
   symm
   simp_rw [biUnion_univ, eq_univ_iff_forall, mem_iUnion]
-  exact fun x => ⟨{x}, Set.mem_singleton x⟩
+  exact fun x => ⟨{x}, mem_singleton_self x⟩
 
 @[simp]
 theorem noncompactSpace_iff : NoncompactSpace (Compacts X) ↔ NoncompactSpace X := by
@@ -1076,7 +1076,7 @@ theorem compactSpace_iff : CompactSpace (NonemptyCompacts X) ↔ CompactSpace X 
   convert isCompact_biUnion_coe_of_isCompact (X := X) isCompact_univ
   symm
   simp_rw [biUnion_univ, eq_univ_iff_forall, mem_iUnion]
-  exact fun x => ⟨{x}, Set.mem_singleton x⟩
+  exact fun x => ⟨{x}, mem_singleton_self x⟩
 
 @[simp]
 theorem noncompactSpace_iff : NoncompactSpace (NonemptyCompacts X) ↔ NoncompactSpace X := by

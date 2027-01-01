@@ -22,10 +22,6 @@ types.
 
 public section
 
-open CategoryTheory
-
-open CategoryTheory.Functor
-
 namespace CategoryTheory.Limits
 
 universe w' w₂' w w₂ v₁ v₂ v₃ u₁ u₂ u₃

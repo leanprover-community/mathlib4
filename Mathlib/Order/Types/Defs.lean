@@ -40,7 +40,7 @@ order type, order isomorphism, linear order
 
 public noncomputable section
 
-open Function Equiv
+open Function
 
 universe u v
 variable {α β : Type u} [LinearOrder α] [LinearOrder β] {δ : Sort v}
@@ -283,6 +283,6 @@ recommended_spelling "omega0" for "ω" in [omega0, «termω»]
 
 @[simp]
 theorem type_nat : type ℕ = omega0 := type_congr ⟨Equiv.ulift.symm, @fun _ _ ↦ by
-  simp only [ulift_symm_apply, ULift.up_le]⟩
+  simp⟩
 
 end OrderType

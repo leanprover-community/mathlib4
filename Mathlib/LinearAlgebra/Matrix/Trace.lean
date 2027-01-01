@@ -23,8 +23,6 @@ matrix, trace, diagonal
 
 @[expose] public section
 
-open Matrix
-
 namespace Matrix
 
 variable {ι m n p : Type*} {α R S : Type*}
@@ -43,7 +41,7 @@ def trace (A : Matrix n n R) : R :=
 
 @[simp] lemma trace_diagonal {o} [Fintype o] [DecidableEq o] (d : o → R) :
     trace (diagonal d) = ∑ i, d i := by
-  simp only [trace, diag_apply, diagonal_apply_eq]
+  simp [trace]
 
 variable (n R)
 
@@ -89,7 +87,7 @@ def traceLinearMap [Semiring α] [Module α R] : Matrix n n R →ₗ[α] R where
   map_add' := trace_add
   map_smul' := trace_smul
 
-variable {n α R}
+variable {n R}
 
 @[simp]
 theorem trace_list_sum (l : List (Matrix n n R)) : trace l.sum = (l.map trace).sum :=

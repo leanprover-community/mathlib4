@@ -459,7 +459,7 @@ noncomputable def _root_.Polynomial.IsDistinguishedAt.algEquivQuotient :
     (A[X] ⧸ Ideal.span {g}) ≃ₐ[A] A⟦X⟧ ⧸ Ideal.span {(g : A⟦X⟧)} where
   __ := Ideal.quotientMapₐ _ (Polynomial.coeToPowerSeries.algHom A) fun a ha ↦ by
     obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 ha
-    simp only [Ideal.mem_comap, RingHom.coe_coe, Polynomial.coeToPowerSeries.algHom_apply,
+    simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, Polynomial.coeToPowerSeries.algHom_apply,
       Algebra.algebraMap_self, map_id, id_eq, Ideal.mem_span_singleton']
     exact ⟨b, by simp [← hb]⟩
   invFun := Ideal.Quotient.mk _ ∘ H.isWeierstrassDivisorAt'.mod'
@@ -765,7 +765,7 @@ theorem IsWeierstrassDivision.isWeierstrassFactorization
     rw [Polynomial.degree_sub_eq_left_of_degree_lt H1, Polynomial.degree_X_pow]
   refine ⟨⟨⟨fun {i} hi ↦ ?_⟩, .sub_of_left (Polynomial.monic_X_pow _) H1⟩, Units.isUnit _, ?_⟩
   · rw [hfdeg] at hi
-    simp_rw [f, Polynomial.coeff_sub, Polynomial.coeff_X_pow, ite_eq_right hi.ne, zero_sub,
+    simp_rw [f, Polynomial.coeff_sub, Polynomial.coeff_X_pow_apply, ite_eq_right hi.ne, zero_sub,
       neg_mem_iff]
     have := H.coeff_f_sub_r_mem hi
     rwa [map_sub, coeff_X_pow, ite_eq_right hi.ne, zero_sub, neg_mem_iff,

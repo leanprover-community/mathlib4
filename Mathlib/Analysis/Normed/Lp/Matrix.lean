@@ -17,7 +17,7 @@ This file provides a `WithLp` version of `Matrix.toLin'`.
 
 @[expose] public section
 
-open Matrix ENNReal
+open scoped ENNReal
 
 variable {m n o R : Type*}
 

@@ -64,13 +64,12 @@ instance [Full F] [Faithful F] : Full F.mapTriangle where
       hom₂ := F.preimage f.hom₂
       hom₃ := F.preimage f.hom₃
       comm₁ := F.map_injective
-        (by simpa only [mapTriangle_obj, map_comp, map_preimage] using! f.comm₁)
+        (by simpa using f.comm₁)
       comm₂ := F.map_injective
-        (by simpa only [mapTriangle_obj, map_comp, map_preimage] using! f.comm₂)
+        (by simpa using f.comm₂)
       comm₃ := F.map_injective (by
         rw [← cancel_mono ((F.commShiftIso 1).hom.app Y.obj₁)]
-        simpa only [mapTriangle_obj, map_comp, assoc, commShiftIso_hom_naturality,
-          map_preimage, Triangle.mk_mor₃] using! f.comm₃) }, by cat_disch⟩
+        simpa using f.comm₃) }, by cat_disch⟩
 
 section Additive
 
@@ -169,7 +168,7 @@ lemma map_distinguished [F.IsTriangulated] (T : Triangle C) (hT : T ∈ distTria
 
 namespace IsTriangulated
 
-open ZeroObject
+open scoped ZeroObject
 
 instance (priority := 100) [F.IsTriangulated] : PreservesZeroMorphisms F where
   map_zero X Y := by
@@ -241,7 +240,6 @@ lemma isTriangulated_iff_of_iso {F₁ F₂ : C ⥤ D} (e : F₁ ≅ F₂) [F₁.
   · intro
     exact isTriangulated_of_iso e
   · intro
-    have : NatTrans.CommShift e.symm.hom ℤ := inferInstanceAs (NatTrans.CommShift e.inv ℤ)
     exact isTriangulated_of_iso e.symm
 
 lemma isTriangulated_iff_comp_right {F : C ⥤ D} {G : D ⥤ E} {H : C ⥤ E} (e : F ⋙ G ≅ H)
@@ -280,6 +278,27 @@ lemma isTriangulated_of_precomp_iso {H : C ⥤ E} (e : F ⋙ G ≅ H) [H.CommShi
   exact isTriangulated_of_precomp F G
 
 end Functor
+
+namespace NatTrans
+
+variable {C D : Type*} [Category* C] [Category* D]
+  [HasShift C ℤ] [HasShift D ℤ]
+  {F₁ F₂ : C ⥤ D} [F₁.CommShift ℤ] [F₂.CommShift ℤ] (τ : F₁ ⟶ F₂)
+  [τ.CommShift ℤ]
+
+/-- If `τ : F₁ ⟶ F₂` is a natural transformation between functors which
+commute with shifts (and `τ` is compatible to these), then this is the
+induced natural transformation `F₁.mapTriangle ⟶ F₂.mapTriangle` between
+the corresponding functors on categories of triangles. -/
+@[simps]
+def mapTriangle : F₁.mapTriangle ⟶ F₂.mapTriangle where
+  app X :=
+    { hom₁ := τ.app _
+      hom₂ := τ.app _
+      hom₃ := τ.app _
+      comm₃ := by simp [NatTrans.shift_app] }
+
+end NatTrans
 
 variable {C D : Type*} [Category* C] [Category* D] [HasShift C ℤ] [HasShift D ℤ]
   [HasZeroObject C] [HasZeroObject D] [Preadditive C] [Preadditive D]
@@ -355,6 +374,9 @@ lemma IsTriangulated.of_fully_faithful_triangulated_functor
         comm₃ := F.map_injective (by simpa using H.comm₃)
         comm₄ := F.map_injective (by
           simpa [← cancel_mono ((F.commShiftIso 1).hom.app X₂)] using H.comm₄)
-        mem := by simpa [← F.map_distinguished_iff] using H.mem }⟩
+        mem := by
+          rw [← F.map_distinguished_iff]
+          exact isomorphic_distinguished _ H.mem _
+            (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)) }⟩
 
 end CategoryTheory

@@ -28,7 +28,8 @@ import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 
 public section
 
-open Cardinal Module nonZeroDivisors
+open Cardinal Module
+open scoped nonZeroDivisors
 
 section CommRing
 
@@ -49,7 +50,7 @@ include f
 lemma IsLocalizedModule.lift_rank_eq :
     Cardinal.lift.{uM} (Module.rank R N) = Cardinal.lift.{uN} (Module.rank R M) := by
   cases subsingleton_or_nontrivial R
-  · simp only [rank_subsingleton, lift_one]
+  · simp
   apply le_antisymm <;>
     rw [Module.rank_def, lift_iSup bddAbove_of_small] <;>
     apply ciSup_le' <;>
@@ -69,7 +70,7 @@ lemma IsLocalizedModule.rank_eq {N : Type uM} [AddCommGroup N] [Module R N] (f :
 
 lemma IsLocalization.rank_eq : Module.rank S N = Module.rank R N := by
   cases subsingleton_or_nontrivial R
-  · have := (algebraMap R S).codomain_trivial; simp only [rank_subsingleton]
+  · have := (algebraMap R S).codomain_trivial; simp
   have inj := IsLocalization.injective S hp
   apply le_antisymm <;> (rw [Module.rank_def]; apply ciSup_le'; intro ⟨s, hs⟩)
   · have := (faithfulSMul_iff_algebraMap_injective R S).mpr inj
@@ -192,7 +193,7 @@ instance IsDomain.hasRankNullity [IsDomain R] : HasRankNullity.{w} R where
 
 namespace IsBaseChange
 
-open Cardinal TensorProduct
+open TensorProduct
 
 section
 
@@ -233,7 +234,7 @@ theorem rank_eq_of_le_nonZeroDivisors {P : Type uM} [AddCommGroup P] [Module R P
 
 end
 
-variable {p} {T : Type uT} [CommRing T] [NoZeroDivisors T] [Algebra R T] [FaithfulSMul R T]
+variable {T : Type uT} [CommRing T] [NoZeroDivisors T] [Algebra R T] [FaithfulSMul R T]
   {P : Type uP} [AddCommGroup P] [Module R P] [Module T P] [IsScalarTower R T P]
   {g : M →ₗ[R] P} (bc : IsBaseChange T g)
 
@@ -244,7 +245,7 @@ theorem lift_rank_eq :
   have inj := FaithfulSMul.algebraMap_injective R T
   have := inj.noZeroDivisors _ (map_zero _) (map_mul _)
   cases subsingleton_or_nontrivial R
-  · have := (algebraMap R T).codomain_trivial; simp only [rank_subsingleton, lift_one]
+  · have := (algebraMap R T).codomain_trivial; simp
   have := (isDomain_iff_noZeroDivisors_and_nontrivial T).mpr
     ⟨‹_›, (FaithfulSMul.algebraMap_injective R T).nontrivial⟩
   let FR := FractionRing R
@@ -255,7 +256,7 @@ theorem lift_rank_eq :
   let _ : Algebra FT (FR ⊗[R] FT) := Algebra.TensorProduct.rightAlgebra
   let _ := isLocalizedModule_iff_isLocalization.mp this |>.atUnits _ _ ?_ |>.symm.isField
     (Field.toIsField FT) |>.toField
-  on_goal 2 => rintro _ ⟨_, mem, rfl⟩; exact (map_ne_zero_of_mem_nonZeroDivisors _ inj mem).isUnit
+  on_goal 2 => rintro - ⟨_, mem, rfl⟩; exact (map_ne_zero_of_mem_nonZeroDivisors _ inj mem).isUnit
   have := bc.comp_iff.2 ((isLocalizedModule_iff_isBaseChange T⁰ FT g).1 inferInstance)
   rw [← lift_inj.{_, max uT uP}, lift_lift, lift_lift, ← lift_lift.{max uT uP, uM},
     ← IsLocalizedModule.lift_rank_eq T⁰ g le_rfl, lift_lift, ← lift_lift.{uM},
@@ -291,8 +292,8 @@ lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R�
   suffices ∀ (g : ℕ → R) (x), (∑ i ∈ Finset.range n, g i • (r * s ^ (i + x))) = 0 →
       ∀ i < n, g i = 0 by
     refine Fintype.linearIndependent_iff.mpr fun g hg i ↦ ?_
-    simpa only [dite_eq_left i.prop] using this (fun i ↦ if h : i < n then g ⟨i, h⟩ else 0) 0
-      (by simp [← Fin.sum_univ_eq_sum_range, ← hg]) i i.prop
+    simpa only [dite_eq_left i.isLt] using this (fun i ↦ if h : i < n then g ⟨i, h⟩ else 0) 0
+      (by simp [← Fin.sum_univ_eq_sum_range, ← hg]) i i.isLt
   intro g x hg i hin
   induction n generalizing g x i with
   | zero => contradiction
