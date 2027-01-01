@@ -200,7 +200,7 @@ theorem decode_enat_zero : (decode 0 : Option ℕ∞) = some ⊤ :=
   rfl
 
 @[simp]
-theorem decode_enat_succ (n : ℕ) : (decode (n + 1) : Option ℕ∞) = some n :=
+theorem decode_enat_succ (n : ℕ) : (decode (succ n) : Option ℕ∞) = (decode n).map some :=
   rfl
 
 /-- Failsafe variant of `decode`. `decode₂ α n` returns the preimage of `n` under `encode` if it
