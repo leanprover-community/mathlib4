@@ -63,7 +63,7 @@ assert_not_exists RelIso Even IsOrderedMonoid
 
 universe u v w
 
-variable {R : Type u} {S : Type v} {T : Type w} [NonAssocRing R]
+variable {R : Type u} {S : Type v} [NonAssocRing R]
 
 section SubringClass
 
@@ -83,7 +83,7 @@ instance (priority := 100) SubringClass.nonUnitalSubringClass (S : Type*) (R : T
 variable [SetLike S R] [hSR : SubringClass S R] (s : S)
 
 @[simp, aesop safe (rule_sets := [SetLike]), membership .]
-theorem intCast_mem (n : ℤ) : (n : R) ∈ s := by simp only [← zsmul_one, zsmul_mem, one_mem]
+theorem intCast_mem (n : ℤ) : (n : R) ∈ s := by simp [← zsmul_one, zsmul_mem]
 
 namespace SubringClass
 

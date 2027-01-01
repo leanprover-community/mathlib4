@@ -30,7 +30,8 @@ Furthermore, the strict version `{y | ∀ x ∈ s, 0 < p x y}` is a candidate to
 
 assert_not_exists TopologicalSpace Real Cardinal
 
-open Function LinearMap Pointwise Set
+open Function LinearMap Set
+open scoped Pointwise
 
 namespace PointedCone
 
@@ -49,7 +50,7 @@ points `y` such that for all points `x ∈ s` we have `0 ≤ p x y`. -/
 def dual (s : Set M) : PointedCone R N where
   carrier := {y | ∀ ⦃x⦄, x ∈ s → 0 ≤ p x y}
   zero_mem' := by simp
-  add_mem' {u v} hu hv x hx := by rw [map_add]; exact add_nonneg (hu hx) (hv hx)
+  add_mem' {u v} hu hv x hx := by rw [map_add]; positivity [hu hx, hv hx]
   smul_mem' c y hy x hx := by
     rw [← Nonneg.coe_smul, map_smul]; exact mul_nonneg c.val_nonneg (hy hx)
 
@@ -105,9 +106,9 @@ lemma dual_hull (s : Set M) : dual p (hull R s) = dual p s := by
   induction hy using Submodule.span_induction with
   | mem _y h => exact hx h
   | zero => simp
-  | add y z _hy _hz hy hz => rw [map_add, LinearMap.add_apply]; exact add_nonneg hy hz
+  | add y z _hy _hz hy hz => rw [map_add, add_apply]; exact add_nonneg hy hz
   | smul t y _hy hy =>
-    rw [map_smul_of_tower, Nonneg.mk_smul, LinearMap.smul_apply]; exact mul_nonneg t.val_nonneg hy
+    rw [map_smul_of_tower, Nonneg.mk_smul, smul_apply]; exact mul_nonneg t.val_nonneg hy
 
 @[simp] lemma dual_sup (C D : PointedCone R M) : dual p (C ⊔ D : PointedCone R M) = dual p (C ∪ D)
   := by simp [← dual_hull]

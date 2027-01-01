@@ -33,7 +33,7 @@ compactly supported) and all basic properties are proved in an abstract setting 
 
 @[expose] public noncomputable section
 
-variable {ι X β E F V : Type*}
+variable {X β E F V : Type*}
 
 open scoped Topology
 
@@ -43,7 +43,7 @@ section IsVanishingOn
 
 variable [FunLike F X β] [TopologicalSpace X] [Zero β]
 
-variable {f : F → V} {s s₁ s₂ : Set X}
+variable {f : F → V} {s : Set X}
 
 /-! ### Vanishing of distributions -/
 
@@ -176,7 +176,8 @@ end normed
 
 /-! ## Tempered distributions -/
 
-open SchwartzMap Distribution TemperedDistribution
+open TemperedDistribution
+open scoped SchwartzMap
 
 namespace TemperedDistribution
 
@@ -186,8 +187,6 @@ variable {f : 𝓢'(E, F)} {s : Set E}
 
 namespace IsVanishingOn
 
-open scoped Topology
-
 @[fun_prop]
 theorem smulLeftCLM (hf : IsVanishingOn f s) {g : E → ℂ} (hg : g.HasTemperateGrowth) :
     IsVanishingOn (TemperedDistribution.smulLeftCLM F g f) s := by
@@ -196,7 +195,7 @@ theorem smulLeftCLM (hf : IsVanishingOn f s) {g : E → ℂ} (hg : g.HasTemperat
   rw [SchwartzMap.smulLeftCLM_apply hg]
   exact (tsupport_smul_subset_right g u).trans hu
 
-open LineDeriv
+open scoped LineDeriv
 
 @[fun_prop]
 theorem lineDerivOp (hf : IsVanishingOn f s) (m : E) :
@@ -229,7 +228,7 @@ theorem dsupport_smulLeftCLM_subset {g : E → ℂ} (hg : g.HasTemperateGrowth) 
     dsupport (TemperedDistribution.smulLeftCLM F g f) ⊆ dsupport f := by
   gcongr; fun_prop
 
-open LineDeriv
+open scoped LineDeriv
 
 theorem dsupport_lineDerivOp_subset (m : E) : dsupport (∂_{m} f : 𝓢'(E, F)) ⊆ dsupport f := by
   gcongr; fun_prop
@@ -274,8 +273,6 @@ variable {f : 𝓓'(Ω, F)} {T : 𝓓'^{n}(Ω, F)} {s : Set E}
 
 namespace IsVanishingOn
 
-open scoped Topology
-
 @[fun_prop]
 theorem smulLeftCLM (hT : IsVanishingOn T s) (g : E → ℝ) :
     IsVanishingOn (Distribution.smulLeftCLM Ω F n g T) s := by
@@ -283,7 +280,7 @@ theorem smulLeftCLM (hT : IsVanishingOn T s) (g : E → ℝ) :
   apply hT (TestFunction.smulLeftCLM Ω ℝ n g u)
   exact (TestFunction.tsupport_smulLeftCLM_subset_right g u).trans hu
 
-open LineDeriv
+open scoped LineDeriv
 
 @[fun_prop]
 theorem lineDerivOp (hf : IsVanishingOn f s) (m : E) :
@@ -327,7 +324,7 @@ theorem dsupport_smulLeftCLM_subset_right (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ)
     dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ dsupport T := by
   gcongr; fun_prop
 
-open LineDeriv
+open scoped LineDeriv
 
 theorem dsupport_lineDerivOp_subset (m : E) : dsupport (∂_{m} f : 𝓓'(Ω, F)) ⊆ dsupport f := by
   gcongr; fun_prop

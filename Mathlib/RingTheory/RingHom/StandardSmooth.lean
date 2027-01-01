@@ -32,7 +32,7 @@ universe t t' w w' u v
 
 variable (n m : ℕ)
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace RingHom
 
@@ -208,7 +208,6 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
     (MvPolynomial.sumAlgEquiv R _ _).symm.trans (MvPolynomial.renameEquiv _ e₀)
   let φ := e.toAlgHom.comp (IsScalarTower.toAlgHom _ (MvPolynomial (Fin n) R) _)
   algebraize [φ.toRingHom, (algebraMap P.Ring S).comp φ.toRingHom]
-  have := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   have : IsScalarTower R (MvPolynomial (Fin n) R) S := .to₁₂₄ _ _ P.Ring _
   refine ⟨IsScalarTower.toAlgHom _ _ _, ?_⟩
   have H : (MvPolynomial.aeval fun x ↦ (algebraMap P.Ring S) (e (MvPolynomial.X x))).toRingHom =
@@ -222,7 +221,7 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
       convert P.algebraMap_surjective.comp e.surjective
       congrm $H
     relation := e.symm ∘ P.relation
-    span_range_relation_eq_ker := by
+    span_range_relation_eq_ker :=
       calc
         _ = Ideal.span (e.symm.toRingHom '' Set.range P.relation) := by simp [Set.range_comp]
         _ = Ideal.map e.symm.toRingHom P.ker := by

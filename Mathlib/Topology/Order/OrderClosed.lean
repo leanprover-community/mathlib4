@@ -63,7 +63,6 @@ see their statements.
 public section
 
 open Set Filter TopologicalSpace
-open OrderDual (toDual)
 open scoped Topology
 
 universe u v w

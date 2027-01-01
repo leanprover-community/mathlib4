@@ -49,10 +49,9 @@ normed group
 
 public section
 
-variable {α E G : Type*}
+variable {E : Type*}
 
-open Filter Bornology
-open ENNReal Filter NNReal
+open scoped ENNReal NNReal
 
 /-- Auxiliary class, endowing a type `E` with a function `norm : E → ℝ` with notation `‖x‖`. This
 class is designed to be extended in more interesting classes specifying the properties of the norm.
@@ -449,7 +448,7 @@ abbrev GroupSeminorm.toSeminormedGroup [Group E] (f : GroupSeminorm E) : Seminor
   dist x y := f (x⁻¹ * y)
   norm := f
   dist_eq _ _ := rfl
-  dist_self x := by simp only [inv_mul_cancel, map_one_eq_zero]
+  dist_self x := by simp
   dist_triangle x y z := by convert map_mul_le_add f (x⁻¹ * y) (y⁻¹ * z) using 2; group
   dist_comm x y := by convert map_inv_eq_map f (y⁻¹ * x) using 2; group
 

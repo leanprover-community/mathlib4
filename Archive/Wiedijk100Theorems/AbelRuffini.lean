@@ -27,10 +27,7 @@ namespace AbelRuffini
 
 open IsAlgClosed Polynomial Polynomial.Gal
 
-attribute [local instance] splits_ℚ_ℂ
-
-/-- A quintic polynomial that we will show is not solvable by radicals -/
-noncomputable def quintic : ℚ[X] := X ^ 5 - X - 1
+variable (R : Type*) [CommRing R] (a b : ℕ)
 
 theorem degree_quintic : quintic.degree = 5 := by
   rw [quintic]
@@ -49,7 +46,7 @@ theorem not_solvable_by_rad (x : ℂ) (hx : aeval x quintic = 0) : x ∉ solvabl
   rw [Cardinal.mk_fintype, card_rootSet_eq_natDegree irreducible_quintic.separable (splits _),
     natDegree_eq_of_degree_eq_some degree_quintic, Nat.ofNat_le_cast]
 
-/-- **Abel-Ruffini Theorem** -/
+/-- *Abel-Ruffini Theorem* -/
 theorem exists_not_solvable_by_rad : ∃ x : ℂ, IsAlgebraic ℚ x ∧ x ∉ solvableByRad ℚ ℂ := by
   have h : quintic.degree > 0 := by rw [degree_quintic]; norm_num
   obtain ⟨x, hx⟩ := Splits.exists_eval_eq_zero (splits (quintic.map (algebraMap ℚ ℂ)))

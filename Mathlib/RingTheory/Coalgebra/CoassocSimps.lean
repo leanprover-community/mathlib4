@@ -44,11 +44,11 @@ open TensorProduct
 open LinearMap (id)
 open Coalgebra
 
-open Qq
+open scoped Qq
 namespace CoassocSimps
 
-variable {R A M N P M' N' P' Q M₁ M₂ M₃ N₁ N₂ N₃ : Type*}
-    [CommSemiring R] [AddCommMonoid A] [Module R A] [Coalgebra R A]
+variable {R M N P M' N' P' Q M₁ M₂ M₃ N₁ N₂ N₃ : Type*}
+    [CommSemiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
     [AddCommMonoid M'] [Module R M'] [AddCommMonoid N'] [Module R N']
     [AddCommMonoid P'] [Module R P'] [AddCommMonoid Q] [Module R Q]

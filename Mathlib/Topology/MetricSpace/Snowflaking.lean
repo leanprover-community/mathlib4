@@ -54,8 +54,7 @@ then these sets become balls, and we can apply Vitali theorem.
 
 @[expose] public section
 
-open scoped ENNReal NNReal Filter Uniformity Topology
-open Function
+open scoped ENNReal Uniformity
 
 noncomputable section
 
@@ -94,10 +93,13 @@ attribute [nolint simpNF] mk.injEq mk.sizeOf_spec
 
 /-- This definition makes `cases x` and `induction x` use `toSnowflaking` instead of `mk`. -/
 @[elab_as_elim, cases_eliminator, induction_eliminator]
-def casesOn_toSnowflaking {motive : Snowflaking X α hα₀ hα₁ → Sort*}
+def casesOnToSnowflaking {motive : Snowflaking X α hα₀ hα₁ → Sort*}
     (toSnowflaking : ∀ x, motive (Snowflaking.toSnowflaking x)) (x : Snowflaking X α hα₀ hα₁) :
     motive x :=
   toSnowflaking x.val
+
+@[deprecated (since := "2026-12-21")]
+alias casesOn_toSnowflaking := casesOnToSnowflaking
 
 @[simp]
 theorem mk_eq_toSnowflaking : (mk : X → Snowflaking X α hα₀ hα₁) = toSnowflaking := rfl
@@ -432,8 +434,6 @@ instance : PseudoMetricSpace (Snowflaking X α hα₀ hα₁) :=
       use C ^ α⁻¹
       intro x hx y hy
       grw [← hC hx hy, dist_toSnowflaking_toSnowflaking, Real.rpow_rpow_inv (by positivity) hα₀.ne']
-
-open Metric
 
 @[simp]
 theorem dist_ofSnowflaking_ofSnowflaking (x y : Snowflaking X α hα₀ hα₁) :

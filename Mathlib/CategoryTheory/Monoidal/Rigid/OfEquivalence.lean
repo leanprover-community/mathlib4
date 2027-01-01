@@ -15,7 +15,8 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 namespace CategoryTheory
 
-open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+open Functor.LaxMonoidal Functor.OplaxMonoidal
+open scoped MonoidalCategory
 
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
   (F : C ⥤ D) [F.Monoidal]

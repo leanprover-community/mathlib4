@@ -54,7 +54,7 @@ Unbounded operators, closed operators
 
 noncomputable section
 
-open RCLike LinearPMap WithLp
+open LinearPMap WithLp
 
 open scoped ComplexConjugate
 
@@ -177,7 +177,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem adjoint_apply_of_not_dense (hT : ¬Dense (T.domain : Set E)) (y : T†.domain) : T† y = 0 := by
   classical
   change (if hT : Dense (T.domain : Set E) then adjointAux hT else 0) y = _
-  simp only [hT, not_false_iff, dite_eq_right, LinearMap.zero_apply]
+  simp [hT]
 
 theorem adjoint_apply_of_dense (y : T†.domain) : T† y = adjointAux hT y := by
   classical
@@ -241,7 +241,7 @@ theorem toPMap_adjoint_eq_adjoint_toPMap_of_dense (hp : Dense (p : Set E)) :
       LinearPMap.mem_adjoint_domain_iff]
     exact ((innerSL 𝕜 x).comp <| A.comp <| Submodule.subtypeL _).cont
   refine LinearPMap.adjoint_apply_eq hp _ fun v => ?_
-  simp only [adjoint_inner_left, LinearMap.toPMap_apply, coe_coe]
+  simp [adjoint_inner_left]
 
 end ContinuousLinearMap
 

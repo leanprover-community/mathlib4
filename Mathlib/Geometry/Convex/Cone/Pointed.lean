@@ -151,7 +151,7 @@ def _root_.ConvexCone.toPointedCone (C : ConvexCone R E) (hC : C.Pointed) : Poin
       convert hC
       simp [← hzero]
     · apply ConvexCone.smul_mem
-      · convert hpos
+      · exact hpos
       · exact hx
 
 @[simp]
@@ -175,7 +175,7 @@ end ConvexCone
 section Definitions
 
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R] [AddCommMonoid E] [Module R E]
-variable {C : PointedCone R E} {x : E}
+variable {x : E}
 
 /-- Construct a pointed cone from closure under two-element conical combinations.
 I.e., a nonempty set closed under two-element conical combinations is a pointed cone. -/
@@ -336,7 +336,7 @@ end Nonneg
 
 section AddCommGroup
 
-variable {R M : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] [AddCommGroup E] [Module R E]
+variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] [AddCommGroup E] [Module R E]
 
 lemma sup_inf_assoc_of_le_submodule {C : PointedCone R E} (D : PointedCone R E)
     {S : Submodule R E} (hCS : C ≤ S) : (C ⊔ D) ⊓ S = C ⊔ (D ⊓ S) :=

@@ -24,14 +24,14 @@ Let `R` be a (not necessary commutative) ring.
 
 It is also useful to consider the following stronger conditions:
 
-- The _rank condition_, witnessed by the type class `RankCondition R`, states that
+* The _rank condition_, witnessed by the type class `RankCondition R`, states that
   the existence of a surjective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `m ≤ n`.
 
-- The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
+* The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
   that the existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)`
   implies `n ≤ m`.
 
-- `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
+* `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
   states that for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
 
@@ -264,7 +264,7 @@ end
 
 section
 
-variable {R : Type u} [CommRing R] (I : Ideal R) {ι : Type v} [Fintype ι] {ι' : Type w}
+variable {R : Type u} [CommRing R] {ι : Type v} [Fintype ι] {ι' : Type w}
 
 /-- An `R`-linear map `R^n → R^m` induces a function `R^n/I^n → R^m/I^m`. -/
 private def induced_map (I : Ideal R) (e : (ι → R) →ₗ[R] ι' → R) :

@@ -277,7 +277,7 @@ alias toFinsuppAddEquiv_symm_apply := coeffAddEquiv_symm_apply
 
 theorem smul_single {S} [SMulZeroClass S k] (s : S) (a : G) (b : k) :
     s • single a b = single a (s • b) :=
-  coeff_injective <| by simp;
+  coeff_injective <| by simp
 
 theorem single_injective (a : G) : Function.Injective (single a : k → SkewMonoidAlgebra k G) :=
   coeffAddEquiv.symm.injective.comp (Finsupp.single_injective a)
@@ -711,8 +711,6 @@ section Semiring
 
 variable [Semiring k] [Monoid G] [MulSemiringAction G k]
 
-open MulSemiringAction
-
 instance : NonUnitalSemiring (SkewMonoidAlgebra k G) where
   mul_assoc f g h := by
     induction f with
@@ -952,7 +950,6 @@ theorem coeff_mul_single_of_not_exists_mul (r : k) {g g' : G} (x : SkewMonoidAlg
 theorem coeff_single_mul_aux (f : SkewMonoidAlgebra k G) {r : k} {x y z : G}
     (H : ∀ a, x * a = y ↔ a = z) : (single x r * f).coeff y = r * x • f.coeff z := by
   classical
-  have : (f.coeff.sum fun a b ↦ ite (x * a = y) (0 * x • b) 0) = 0 := by simp
   calc
     (single x r * f).coeff y =
         f.coeff.sum fun a b ↦ ite (x * a = y) (r * x • b) 0 := by simp [coeff_mul]
@@ -1214,7 +1211,6 @@ theorem lhom_ext' {α : Type*} [Module R M] [Module R N] ⦃φ ψ : SkewMonoidAl
   lhom_ext fun a ↦ LinearMap.congr_fun (h a)
 
 variable {A : Type*} [NonUnitalNonAssocSemiring A] [Monoid G] [Semiring k] [MulSemiringAction G k]
-open NonUnitalAlgHom
 
 /-- A non-unital `k`-algebra homomorphism from `SkewMonoidAlgebra k G` is uniquely defined by its
 values on the functions `single a 1`. -/

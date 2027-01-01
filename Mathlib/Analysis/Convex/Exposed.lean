@@ -48,7 +48,7 @@ open Set
 section PreorderSemiring
 
 variable (𝕜 : Type*) {E : Type*} [TopologicalSpace 𝕜] [Semiring 𝕜] [Preorder 𝕜] [AddCommMonoid E]
-  [TopologicalSpace E] [Module 𝕜 E] {A B : Set E}
+  [TopologicalSpace E] [Module 𝕜 E]
 
 /-- A set `B` is exposed with respect to `A` iff it maximizes some functional over `A` (and contains
 all points maximizing it). Written `IsExposed 𝕜 A B`. -/
@@ -196,7 +196,7 @@ theorem mem_exposedPoints_iff_exposed_singleton : x ∈ A.exposedPoints 𝕜 ↔
         eq_singleton_iff_unique_mem.2
           ⟨⟨hxA, fun y hy => (hl y hy).1⟩, fun z hz => (hl z hz.1).2 (hz.2 x hxA)⟩⟩
   rintro h
-  obtain ⟨l, hl⟩ := h ⟨x, mem_singleton _⟩
+  obtain ⟨l, hl⟩ := h ⟨x, mem_singleton_self _⟩
   rw [eq_comm, eq_singleton_iff_unique_mem] at hl
   exact
     ⟨hl.1.1, l, fun y hy =>

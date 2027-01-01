@@ -35,7 +35,7 @@ ordinals from mathlib. It still allows an approximation scheme indexed over the 
 
 * {cite "Echenique2005"}[F. Echenique, _A short and constructive proof of Tarski’s fixed-point
   theorem_]
-* {cite "Cousot1979"}[P. Cousot & R. Cousot, _Constructive Versions of Tarski's Fixed Point
+* {cite "Cousot1979"}[P. Cousot, R. Cousot, _Constructive Versions of Tarski's Fixed Point
   Theorems_]
 
 ## Tags
@@ -51,7 +51,7 @@ universe u
 variable {α : Type u}
 variable (g : Ordinal → α)
 
-open Cardinal Ordinal SuccOrder Function Set
+open Ordinal SuccOrder Set
 
 theorem not_injective_limitation_set : ¬ InjOn g (Iio (ord <| succ #α)) := by
   intro h_inj
@@ -70,7 +70,7 @@ universe u
 variable {α : Type u}
 variable [CompleteLattice α] (f : α →o α) {x : α} {a b c : Ordinal.{u}}
 
-open Function fixedPoints Cardinal Order OrderHom
+open Function Cardinal Order OrderHom
 
 variable (x) in
 /-- The ordinal-indexed sequence approximating the least fixed point greater than

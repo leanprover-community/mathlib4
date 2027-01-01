@@ -59,7 +59,7 @@ instance (L₁ L₂ : IntermediateField k K) [IsGalois k L₁] [IsGalois k L₂]
 instance (L₁ L₂ : IntermediateField k K) [FiniteDimensional k L₁] :
     FiniteDimensional k ↑(L₁ ⊓ L₂) :=
   .of_injective (IntermediateField.inclusion (E := L₁ ⊓ L₂) (F := L₁) inf_le_left).toLinearMap
-    (IntermediateField.inclusion (E := L₁ ⊓ L₂) (F := L₁) inf_le_left).toRingHom.injective
+    (IntermediateField.inclusion (E := L₁ ⊓ L₂) (F := L₁) inf_le_left).injective
 
 instance (L₁ L₂ : IntermediateField k K) [FiniteDimensional k L₂] :
     FiniteDimensional k ↑(L₁ ⊓ L₂) :=

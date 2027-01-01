@@ -26,8 +26,6 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 noncomputable section
 
-open Polynomial
-
 universe u v
 
 namespace Polynomial
@@ -113,7 +111,6 @@ noncomputable def fintypeSubtypeMonicDvd (f : D[X]) (hf : f ≠ 0) :
 end Polynomial
 
 namespace MvPolynomial
-variable (d : ℕ)
 
 private theorem uniqueFactorizationMonoid_of_fintype [Finite σ] :
     UniqueFactorizationMonoid (MvPolynomial σ D) :=
@@ -138,7 +135,7 @@ instance (priority := 100) uniqueFactorizationMonoid :
     ⟨w.map (rename (↑)), fun b hb =>
       let ⟨b', hb', he⟩ := Multiset.mem_map.1 hb
       he ▸ (prime_rename_iff (σ := σ) ↑s).2 (h b' hb'),
-      Units.map (@rename s σ D _ (↑)).toRingHom.toMonoidHom u, by
+      Units.map (@rename s σ D _ (↑)).toMonoidHom u, by
       rw [Multiset.prod_hom, Units.coe_map, RingHom.coe_toMonoidHom, AlgHom.coe_toRingHom,
         ← map_mul, hw]⟩
 

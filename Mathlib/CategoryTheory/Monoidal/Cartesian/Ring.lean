@@ -14,8 +14,6 @@ public import Mathlib.CategoryTheory.Monoidal.Ring
 
 @[expose] public section
 
-open CategoryTheory
-
 universe v u
 
 namespace CategoryTheory

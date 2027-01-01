@@ -23,7 +23,7 @@ Most proofs just invoke the corresponding fact about continuous multilinear maps
 
 noncomputable section
 
-open scoped NNReal Nat
+open scoped NNReal
 open Finset
 
 /-!
@@ -53,7 +53,7 @@ instance ContinuousAlternatingMap.instContinuousEval {𝕜 ι E F : Type*}
 section Seminorm
 
 universe u wE wF wG v
-variable {𝕜 : Type u} {n : ℕ} {E : Type wE} {F : Type wF} {G : Type wG} {ι : Type v}
+variable {𝕜 : Type u} {E : Type wE} {F : Type wF} {G : Type wG} {ι : Type v}
   [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -441,8 +441,6 @@ theorem LinearIsometry.norm_compContinuousAlternatingMap (g : F →ₗᵢ[𝕜] 
     ‖g.toContinuousLinearMap.compContinuousAlternatingMap f‖ = ‖f‖ :=
   g.norm_compContinuousMultilinearMap f.toContinuousMultilinearMap
 
-open ContinuousAlternatingMap
-
 section
 
 namespace ContinuousAlternatingMap
@@ -554,8 +552,6 @@ lemma fderivCompContinuousLinearMapCLM_apply (f : F [⋀^ι]→L[𝕜] G) (g : E
 end ContinuousAlternatingMap
 
 end
-
-open ContinuousAlternatingMap
 
 namespace AlternatingMap
 

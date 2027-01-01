@@ -468,7 +468,7 @@ instance instInvolutiveNeg : InvolutiveNeg (E →ₛₗ.[σ] F) :=
   ⟨fun f => by
     ext x y hxy
     · rfl
-    · simp only [LinearPMap.neg_apply, neg_neg]⟩
+    · simp⟩
 
 section Add
 
@@ -487,7 +487,7 @@ instance instAddSemigroup : AddSemigroup (E →ₛₗ.[σ] F) :=
   ⟨fun f g h => by
     ext x y hxy
     · simp only [add_domain, inf_assoc]
-    · simp only [LinearPMap.add_apply, add_assoc]⟩
+    · simp [LinearPMap.add_apply, add_assoc]⟩
 
 instance instAddZeroClass : AddZeroClass (E →ₛₗ.[σ] F) where
   zero_add := fun f => by
@@ -510,7 +510,7 @@ instance instAddCommMonoid : AddCommMonoid (E →ₛₗ.[σ] F) :=
   ⟨fun f g => by
     ext x y hxy
     · simp only [add_domain, inf_comm]
-    · simp only [LinearPMap.add_apply, add_comm]⟩
+    · simp [LinearPMap.add_apply, add_comm]⟩
 
 end Add
 
@@ -839,7 +839,7 @@ theorem graph_map_fst_eq_domain [Module R F] (f : E →ₗ.[R] F) :
   simp only [Submodule.mem_map, mem_graph_iff, Subtype.exists, exists_and_left, exists_eq_left,
     LinearMap.fst_apply, Prod.exists, exists_and_right, exists_eq_right]
   constructor <;> intro h
-  · rcases h with ⟨x, hx, _⟩
+  · rcases h with ⟨x, hx, -⟩
     exact hx
   · use f ⟨x, h⟩
     simp only [h, exists_const]
@@ -847,7 +847,7 @@ theorem graph_map_fst_eq_domain [Module R F] (f : E →ₗ.[R] F) :
 theorem graph_map_snd_eq_range [Module R F] (f : E →ₗ.[R] F) :
     f.graph.map (LinearMap.snd R E F) = LinearMap.range f.toFun := by ext; simp
 
-variable {M : Type*} [Monoid M] [DistribMulAction M F] [Module R F] [SMulCommClass R M F] (y : M)
+variable {M : Type*} [Monoid M] [DistribMulAction M F] [Module R F] [SMulCommClass R M F]
 
 /-- The graph of `z • f` as a pushforward. -/
 theorem smul_graph (f : E →ₗ.[R] F) (z : M) :
@@ -859,14 +859,13 @@ theorem smul_graph (f : E →ₗ.[R] F) (z : M) :
     rcases h with ⟨y, hy, h⟩
     rw [LinearPMap.smul_apply] at h
     rw [Submodule.mem_map]
-    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id,
-      LinearMap.smul_apply, Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
+    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id, smul_apply,
+      Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
     use x_fst, y, hy
   rw [Submodule.mem_map] at h
   rcases h with ⟨x', hx', h⟩
   cases x'
-  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, LinearMap.smul_apply,
-    Prod.mk_inj] at h
+  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, smul_apply, Prod.mk_inj] at h
   rw [mem_graph_iff] at hx' ⊢
   rcases hx' with ⟨y, hy, hx'⟩
   use y
@@ -883,14 +882,13 @@ theorem neg_graph (f : E →ₗ.[R] F) :
     rcases h with ⟨y, hy, h⟩
     rw [LinearPMap.neg_apply] at h
     rw [Submodule.mem_map]
-    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id,
-      LinearMap.neg_apply, Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
+    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id, neg_apply, Prod.mk_inj,
+      Prod.exists, exists_exists_and_eq_and]
     use x_fst, y, hy
   rw [Submodule.mem_map] at h
   rcases h with ⟨x', hx', h⟩
   cases x'
-  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, LinearMap.neg_apply,
-    Prod.mk_inj] at h
+  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, neg_apply, Prod.mk_inj] at h
   rw [mem_graph_iff] at hx' ⊢
   rcases hx' with ⟨y, hy, hx'⟩
   use y
@@ -1207,7 +1205,7 @@ theorem inverseLM_sub_inverseLM_eq {g : E →ₗ.[R] F} (hf : Function.Bijective
     f.inverseLM hf.2 - g.inverseLM hg.2 =
       f.inverseLM hf.2 ∘ₗ ((g - f).compLinearMap (g.inverseLM hg.2)) := by
   ext x
-  simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply]
+  simp only [sub_apply, LinearMap.coe_comp, Function.comp_apply]
   rw [compLinearMap_apply (by simpa [sub_domain, range_inverseLM hg] using hfg),
     LinearPMap.sub_apply]
   grind

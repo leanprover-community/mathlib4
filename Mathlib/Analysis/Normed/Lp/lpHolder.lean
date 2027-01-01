@@ -26,7 +26,7 @@ leave `B` unbundled.
 
 @[expose] public section
 
-open scoped lp ENNReal NNReal
+open scoped ENNReal NNReal
 
 namespace lp
 -- the material in this section could be moved to `LittleLp/Basic`, but would require some extra
@@ -37,7 +37,6 @@ section NontriviallyNormedField
 variable {α 𝕜 : Type*} {E F : α → Type*} [NontriviallyNormedField 𝕜]
 variable [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)]
   [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace 𝕜 (F i)]
-variable {p : ℝ≥0∞}
 
 /-- A uniformly bounded family of continuous linear maps, as a continuous linear map
 on the `lp` space. -/

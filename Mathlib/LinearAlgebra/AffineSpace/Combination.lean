@@ -62,7 +62,7 @@ def weightedVSubOfPoint (p : ι → P) (b : P) : (ι → k) →ₗ[k] V :=
 @[simp]
 theorem weightedVSubOfPoint_apply (w : ι → k) (p : ι → P) (b : P) :
     s.weightedVSubOfPoint p b w = ∑ i ∈ s, w i • (p i -ᵥ b) := by
-  simp [weightedVSubOfPoint, LinearMap.sum_apply]
+  simp [weightedVSubOfPoint]
 
 /-- The value of `weightedVSubOfPoint`, where the given points are equal. -/
 @[simp (high)]
@@ -768,7 +768,7 @@ theorem mem_vectorSpan_iff_eq_weightedVSub {v : V} {p : ι → P} :
       swap
       · rw [vectorSpan_range_eq_span_range_vsub_right k p i0, ← Set.image_univ,
           Finsupp.mem_span_image_iff_linearCombination]
-        rintro ⟨l, _, hv⟩
+        rintro ⟨l, -, hv⟩
         use insert i0 l.support
         set w :=
           (l : ι → k) - Function.update (Function.const ι 0 : ι → k) i0 (∑ i ∈ l.support, l i) with
@@ -891,9 +891,13 @@ theorem mem_affineSpan_iff_eq_affineCombination [Nontrivial k] {p1 : P} {p : ι 
 /-- Given a family of points together with a chosen base point in that family, membership of the
 affine span of this family corresponds to an identity in terms of `weightedVSubOfPoint`, with
 weights that are not required to sum to 1. -/
-theorem mem_affineSpan_iff_eq_weightedVSubOfPoint_vadd [Nontrivial k] (p : ι → P) (j : ι) (q : P) :
+theorem mem_affineSpan_iff_eq_weightedVSubOfPoint_vadd (p : ι → P) (j : ι) (q : P) :
     q ∈ affineSpan k (Set.range p) ↔
       ∃ (s : Finset ι) (w : ι → k), q = s.weightedVSubOfPoint p (p j) w +ᵥ p j := by
+  have : Nonempty ι := ⟨j⟩
+  cases subsingleton_or_nontrivial k
+  · have : Subsingleton P := (AddTorsor.subsingleton_iff V P).mp <| Module.subsingleton k V
+    simp [nontriviality]
   constructor
   · intro hq
     obtain ⟨s, w, hw, rfl⟩ := eq_affineCombination_of_mem_affineSpan hq
@@ -919,7 +923,7 @@ variable {k V}
 /-- Given a set of points, together with a chosen base point in this set, if we affinely transport
 all other members of the set along the line joining them to this base point, the affine span is
 unchanged. -/
-theorem affineSpan_eq_affineSpan_lineMap_units [Nontrivial k] {s : Set P} {p : P} (hp : p ∈ s)
+theorem affineSpan_eq_affineSpan_lineMap_units {s : Set P} {p : P} (hp : p ∈ s)
     (w : s → Units k) :
     affineSpan k (Set.range fun q : s => AffineMap.lineMap p ↑q (w q : k)) = affineSpan k s := by
   have : s = Set.range ((↑) : s → P) := by simp
@@ -947,7 +951,7 @@ def weightedVSubOfPoint (w : ι → k) : (ι → P) × P →ᵃ[k] V where
   linear := ∑ i ∈ s, w i • ((LinearMap.proj i).comp (LinearMap.fst _ _ _) - LinearMap.snd _ _ _)
   map_vadd' := by
     rintro ⟨p, b⟩ ⟨v, b'⟩
-    simp [LinearMap.sum_apply, Finset.weightedVSubOfPoint, vsub_vadd_eq_vsub_sub,
-     vadd_vsub_assoc, ← sub_add_eq_add_sub, smul_add, Finset.sum_add_distrib]
+    simp [Finset.weightedVSubOfPoint, vsub_vadd_eq_vsub_sub, vadd_vsub_assoc, ← sub_add_eq_add_sub,
+      smul_add, Finset.sum_add_distrib]
 
 end AffineMap

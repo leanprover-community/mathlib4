@@ -30,13 +30,13 @@ assert_not_exists Ring
 
 open Function
 
-variable {ι α β M N G k : Type*}
+variable {ι α β M N : Type*}
 
 namespace Finset
 
 section OrderedCommMonoid
 
-variable [CommMonoid M] [CommMonoid N] [Preorder N]
+variable [CommMonoid M] [CommMonoid N] [Preorder N] [IsOrderedMonoid N]
 
 /-- Let `{x | p x}` be a subsemigroup of a commutative monoid `M`. Let `f : M → N` be a map
 submultiplicative on `{x | p x}`, i.e., `p x → p y → f (x * y) ≤ f x * f y`. Let `g i`, `i ∈ s`, be
@@ -47,7 +47,7 @@ a nonempty finite family of elements of `M` such that `∀ i ∈ s, p (g i)`. Th
 `f : M → N` be a map subadditive on `{x | p x}`, i.e., `p x → p y → f (x + y) ≤ f x + f y`. Let
 `g i`, `i ∈ s`, be a nonempty finite family of elements of `M` such that `∀ i ∈ s, p (g i)`. Then
 `f (∑ i ∈ s, g i) ≤ ∑ i ∈ s, f (g i)`. -/]
-theorem le_prod_nonempty_of_submultiplicative_on_pred [IsOrderedMonoid N] (f : M → N) (p : M → Prop)
+theorem le_prod_nonempty_of_submultiplicative_on_pred (f : M → N) (p : M → Prop)
     (h_mul : ∀ x y, p x → p y → f (x * y) ≤ f x * f y) (hp_mul : ∀ x y, p x → p y → p (x * y))
     (g : ι → M) (s : Finset ι) (hs_nonempty : s.Nonempty) (hs : ∀ i ∈ s, p (g i)) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) := by
@@ -62,7 +62,7 @@ nonempty finite family of elements of `M`, then `f (∏ i ∈ s, g i) ≤ ∏ i 
 @[to_additive le_sum_nonempty_of_subadditive
 /-- If `f : M → N` is a subadditive function, `f (x + y) ≤ f x + f y` and `g i`, `i ∈ s`, is a
 nonempty finite family of elements of `M`, then `f (∑ i ∈ s, g i) ≤ ∑ i ∈ s, f (g i)`. -/]
-theorem le_prod_nonempty_of_submultiplicative [IsOrderedMonoid N] (f : M → N)
+theorem le_prod_nonempty_of_submultiplicative (f : M → N)
     (h_mul : ∀ x y, f (x * y) ≤ f x * f y) {s : Finset ι} (hs : s.Nonempty) (g : ι → M) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) :=
   le_prod_nonempty_of_submultiplicative_on_pred f (fun _ ↦ True) (fun x y _ _ ↦ h_mul x y)
@@ -77,7 +77,7 @@ that `∀ i ∈ s, p (g i)`. Then `f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i)
 such that `f 0 = 0` and `f` is subadditive on `{x | p x}`, i.e. `p x → p y → f (x + y) ≤ f x + f y`.
 Let `g i`, `i ∈ s`, be a finite family of elements of `M` such that `∀ i ∈ s, p (g i)`. Then
 `f (∑ x ∈ s, g x) ≤ ∑ x ∈ s, f (g x)`. -/]
-theorem le_prod_of_submultiplicative_on_pred [IsOrderedMonoid N] (f : M → N) (p : M → Prop)
+theorem le_prod_of_submultiplicative_on_pred (f : M → N) (p : M → Prop)
     (h_one : f 1 ≤ 1) (h_mul : ∀ x y, p x → p y → f (x * y) ≤ f x * f y)
     (hp_mul : ∀ x y, p x → p y → p (x * y)) (g : ι → M) {s : Finset ι} (hs : ∀ i ∈ s, p (g i)) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) := by
@@ -90,13 +90,13 @@ theorem le_prod_of_submultiplicative_on_pred [IsOrderedMonoid N] (f : M → N) (
 @[to_additive le_sum_of_subadditive
 /-- If `f : M → N` is a subadditive function, `f (x + y) ≤ f x + f y`, `f 0 = 0`, and `g i`,
 `i ∈ s`, is a finite family of elements of `M`, then `f (∑ i ∈ s, g i) ≤ ∑ i ∈ s, f (g i)`. -/]
-theorem le_prod_of_submultiplicative [IsOrderedMonoid N] (f : M → N) (h_one : f 1 ≤ 1)
+theorem le_prod_of_submultiplicative (f : M → N) (h_one : f 1 ≤ 1)
     (h_mul : ∀ x y, f (x * y) ≤ f x * f y) (s : Finset ι) (g : ι → M) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) :=
   le_trans (Multiset.le_prod_of_submultiplicative f h_one h_mul _) (by simp)
 
 @[to_additive]
-theorem map_prod_le_prod [IsOrderedMonoid N] {F : Type*} [FunLike F M N] [OneHomClass F M N]
+theorem map_prod_le_prod {F : Type*} [FunLike F M N] [OneHomClass F M N]
     [SubmultiplicativeHomClass F M N] (f : F) (s : Finset ι) (g : ι → M) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) :=
   le_prod_of_submultiplicative f (map_one f).le (map_mul_le_mul f) s g
@@ -109,7 +109,7 @@ equal to the corresponding factor `g i` of another finite product, then
 @[to_additive (attr := gcongr, to_dual self) /-- In an ordered additive commutative monoid,
 if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i`
 of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`. -/]
-theorem prod_le_prod [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
+theorem prod_le_prod (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
   Multiset.prod_map_le_prod_map f g h
 
 @[deprecated (since := "2026-09-01")] alias prod_le_prod' := prod_le_prod
@@ -118,53 +118,53 @@ attribute [bound] sum_le_sum
 
 /-- A finite product of monotone functions is monotone. -/
 @[to_additive finsetSum /-- A finite sum of monotone functions is monotone. -/]
-theorem _root_.Monotone.finsetProd' [MulLeftMono N] {γ : Type*} [Preorder γ]
+theorem _root_.Monotone.finsetProd' {γ : Type*} [Preorder γ]
     {f : ι → γ → N} (hf : ∀ i ∈ s, Monotone (f i)) :
     Monotone fun x ↦ ∏ i ∈ s, f i x :=
   fun _ _ hab ↦ Finset.prod_le_prod fun i hi ↦ hf i hi hab
 
 /-- A finite product of functions monotone on `u` is monotone on `u`. -/
 @[to_additive finsetSum /-- A finite sum of functions monotone on `u` is monotone on `u`. -/]
-theorem _root_.MonotoneOn.finsetProd' [MulLeftMono N] {γ : Type*} [Preorder γ] {u : Set γ}
+theorem _root_.MonotoneOn.finsetProd' {γ : Type*} [Preorder γ] {u : Set γ}
     {f : ι → γ → N} (hf : ∀ i ∈ s, MonotoneOn (f i) u) :
     MonotoneOn (fun x ↦ ∏ i ∈ s, f i x) u :=
   fun _ ha _ hb hab ↦ Finset.prod_le_prod fun i hi ↦ hf i hi ha hb hab
 
 /-- A finite product of antitone functions is antitone. -/
 @[to_additive finsetSum /-- A finite sum of antitone functions is antitone. -/]
-theorem _root_.Antitone.finsetProd' [MulLeftMono N] {γ : Type*} [Preorder γ]
+theorem _root_.Antitone.finsetProd' {γ : Type*} [Preorder γ]
     {f : ι → γ → N} (hf : ∀ i ∈ s, Antitone (f i)) :
     Antitone fun x ↦ ∏ i ∈ s, f i x :=
   fun _ _ hab ↦ Finset.prod_le_prod fun i hi ↦ hf i hi hab
 
 /-- A finite product of functions antitone on `u` is antitone on `u`. -/
 @[to_additive finsetSum /-- A finite sum of functions antitone on `u` is antitone on `u`. -/]
-theorem _root_.AntitoneOn.finsetProd' [MulLeftMono N] {γ : Type*} [Preorder γ] {u : Set γ}
+theorem _root_.AntitoneOn.finsetProd' {γ : Type*} [Preorder γ] {u : Set γ}
     {f : ι → γ → N} (hf : ∀ i ∈ s, AntitoneOn (f i) u) :
     AntitoneOn (fun x ↦ ∏ i ∈ s, f i x) u :=
   fun _ ha _ hb hab ↦ Finset.prod_le_prod fun i hi ↦ hf i hi ha hb hab
 
 @[to_additive sum_nonneg]
-theorem one_le_prod [MulLeftMono N] (h : ∀ i ∈ s, 1 ≤ f i) : 1 ≤ ∏ i ∈ s, f i :=
+theorem one_le_prod (h : ∀ i ∈ s, 1 ≤ f i) : 1 ≤ ∏ i ∈ s, f i :=
   le_trans (by rw [prod_const_one]) (prod_le_prod h)
 
 @[deprecated (since := "2026-09-01")] alias one_le_prod' := one_le_prod
 
 @[to_additive sum_nonneg']
-theorem one_le_prod'' [MulLeftMono N] (h : ∀ i : ι, 1 ≤ f i) : 1 ≤ ∏ i ∈ s, f i :=
+theorem one_le_prod'' (h : ∀ i : ι, 1 ≤ f i) : 1 ≤ ∏ i ∈ s, f i :=
   Finset.one_le_prod fun i _ ↦ h i
 
 attribute [deprecated sum_nonneg +typeChanged (since := "2026-09-01")] sum_nonneg'
 attribute [deprecated one_le_prod +typeChanged (since := "2026-09-01")] one_le_prod''
 
 @[to_additive]
-theorem prod_le_one [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ 1) : ∏ i ∈ s, f i ≤ 1 :=
+theorem prod_le_one (h : ∀ i ∈ s, f i ≤ 1) : ∏ i ∈ s, f i ≤ 1 :=
   (prod_le_prod h).trans_eq (by rw [prod_const_one])
 
 @[deprecated (since := "2026-09-01")] alias prod_le_one' := prod_le_one
 
 @[to_additive (attr := gcongr)]
-theorem prod_le_prod_of_subset_of_one_le [MulLeftMono N] (h : s ⊆ t)
+theorem prod_le_prod_of_subset_of_one_le (h : s ⊆ t)
     (hf : ∀ i ∈ t, i ∉ s → 1 ≤ f i) : ∏ i ∈ s, f i ≤ ∏ i ∈ t, f i := by
   classical calc
       ∏ i ∈ s, f i ≤ (∏ i ∈ t \ s, f i) * ∏ i ∈ s, f i :=
@@ -176,7 +176,7 @@ theorem prod_le_prod_of_subset_of_one_le [MulLeftMono N] (h : s ⊆ t)
 alias prod_le_prod_of_subset_of_one_le' := prod_le_prod_of_subset_of_one_le
 
 @[to_additive]
-lemma prod_le_prod_of_subset_of_le_one [MulLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → f i ≤ 1) :
+lemma prod_le_prod_of_subset_of_le_one (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → f i ≤ 1) :
     ∏ i ∈ t, f i ≤ ∏ i ∈ s, f i :=
   prod_le_prod_of_subset_of_one_le (N := Nᵒᵈ) h hf
 
@@ -187,14 +187,14 @@ alias prod_le_prod_of_subset_of_le_one' := prod_le_prod_of_subset_of_le_one
 alias sum_le_sum_of_subset_of_nonpos' := sum_le_sum_of_subset_of_nonpos
 
 @[to_additive]
-theorem prod_mono_set_of_one_le [MulLeftMono N] (hf : ∀ x, 1 ≤ f x) :
+theorem prod_mono_set_of_one_le (hf : ∀ x, 1 ≤ f x) :
     Monotone fun s ↦ ∏ x ∈ s, f x :=
   fun _ _ hst ↦ prod_le_prod_of_subset_of_one_le hst fun x _ _ ↦ hf x
 
 @[deprecated (since := "2026-09-01")] alias prod_mono_set_of_one_le' := prod_mono_set_of_one_le
 
 @[to_additive]
-theorem prod_anti_set_of_le_one [MulLeftMono N] (hf : ∀ (x : ι), f x ≤ 1) :
+theorem prod_anti_set_of_le_one (hf : ∀ (x : ι), f x ≤ 1) :
     Antitone fun (s : Finset ι) => ∏ x ∈ s, f x :=
   fun _ _ hst ↦ prod_le_prod_of_subset_of_le_one hst (by simp [hf])
 
@@ -203,7 +203,7 @@ theorem prod_anti_set_of_le_one [MulLeftMono N] (hf : ∀ (x : ι), f x ≤ 1) :
 @[deprecated (since := "2026-09-01")] alias sum_anti_set_of_nonpos' := sum_anti_set_of_nonpos
 
 @[to_additive]
-theorem prod_le_univ_prod_of_one_le [MulLeftMono N] [Fintype ι] {s : Finset ι} (w : ∀ x, 1 ≤ f x) :
+theorem prod_le_univ_prod_of_one_le [Fintype ι] {s : Finset ι} (w : ∀ x, 1 ≤ f x) :
     ∏ x ∈ s, f x ≤ ∏ x, f x :=
   prod_le_prod_of_subset_of_one_le (subset_univ s) fun a _ _ ↦ w a
 
@@ -211,7 +211,7 @@ theorem prod_le_univ_prod_of_one_le [MulLeftMono N] [Fintype ι] {s : Finset ι}
 alias prod_le_univ_prod_of_one_le' := prod_le_univ_prod_of_one_le
 
 @[to_additive]
-theorem prod_le_prod_of_injOn [DecidableEq α] [MulLeftMono N]
+theorem prod_le_prod_of_injOn [DecidableEq α]
     {g : α → N} {s : Finset ι} {t : Finset α} (e : ι → α) (he : Set.InjOn e s)
     (ht : image e s ⊆ t) (h : ∀ i ∈ s, f i ≤ g (e i))
     (hg : ∀ a ∈ t, a ∉ image e s → 1 ≤ g a) :
@@ -260,7 +260,7 @@ lemma prod_lt_one_iff_of_le_one {ι : Type u_1} {N : Type u_5} [CommMonoid N] [P
   one_lt_prod_iff_of_one_le (N := Nᵒᵈ) hf
 
 @[to_additive]
-theorem single_le_prod [MulLeftMono N] (hf : ∀ i ∈ s, 1 ≤ f i) {a} (h : a ∈ s) :
+theorem single_le_prod (hf : ∀ i ∈ s, 1 ≤ f i) {a} (h : a ∈ s) :
     f a ≤ ∏ x ∈ s, f x :=
   calc
     f a = ∏ i ∈ {a}, f i := (prod_singleton _ _).symm
@@ -270,7 +270,7 @@ theorem single_le_prod [MulLeftMono N] (hf : ∀ i ∈ s, 1 ≤ f i) {a} (h : a 
 @[deprecated (since := "2026-09-01")] alias single_le_prod' := single_le_prod
 
 @[to_additive]
-lemma mul_le_prod [MulLeftMono N] {i j : ι} (hf : ∀ i ∈ s, 1 ≤ f i) (hi : i ∈ s) (hj : j ∈ s)
+lemma mul_le_prod {i j : ι} (hf : ∀ i ∈ s, 1 ≤ f i) (hi : i ∈ s) (hj : j ∈ s)
     (hne : i ≠ j) :
     f i * f j ≤ ∏ k ∈ s, f k :=
   calc
@@ -280,14 +280,14 @@ lemma mul_le_prod [MulLeftMono N] {i j : ι} (hf : ∀ i ∈ s, 1 ≤ f i) (hi :
       simp [cons_subset, *]
 
 @[to_additive sum_le_card_nsmul]
-theorem prod_le_pow_card [MulLeftMono N] (s : Finset ι) (f : ι → N) (n : N) (h : ∀ x ∈ s, f x ≤ n) :
+theorem prod_le_pow_card (s : Finset ι) (f : ι → N) (n : N) (h : ∀ x ∈ s, f x ≤ n) :
     s.prod f ≤ n ^ #s := by
   refine (Multiset.prod_le_pow_card (s.val.map f) n ?_).trans ?_
   · simpa using h
   · simp
 
 @[to_additive card_nsmul_le_sum]
-theorem pow_card_le_prod [MulLeftMono N] (s : Finset ι) (f : ι → N) (n : N) (h : ∀ x ∈ s, n ≤ f x) :
+theorem pow_card_le_prod (s : Finset ι) (f : ι → N) (n : N) (h : ∀ x ∈ s, n ≤ f x) :
     n ^ #s ≤ s.prod f := Finset.prod_le_pow_card (N := Nᵒᵈ) _ _ _ h
 
 theorem card_biUnion_le_card_mul [DecidableEq β] (s : Finset ι) (f : ι → Finset β) (n : ℕ)
@@ -297,7 +297,7 @@ theorem card_biUnion_le_card_mul [DecidableEq β] (s : Finset ι) (f : ι → Fi
 variable {ι' : Type*} [DecidableEq ι']
 
 @[to_additive sum_fiberwise_le_sum_of_sum_fiber_nonneg]
-theorem prod_fiberwise_le_prod_of_one_le_prod_fiber [MulLeftMono N] {t : Finset ι'} {g : ι → ι'}
+theorem prod_fiberwise_le_prod_of_one_le_prod_fiber {t : Finset ι'} {g : ι → ι'}
     {f : ι → N} (h : ∀ y ∉ t, (1 : N) ≤ ∏ x ∈ s with g x = y, f x) :
     (∏ y ∈ t, ∏ x ∈ s with g x = y, f x) ≤ ∏ x ∈ s, f x :=
   calc
@@ -311,7 +311,7 @@ theorem prod_fiberwise_le_prod_of_one_le_prod_fiber [MulLeftMono N] {t : Finset 
 alias prod_fiberwise_le_prod_of_one_le_prod_fiber' := prod_fiberwise_le_prod_of_one_le_prod_fiber
 
 @[to_additive]
-theorem prod_le_prod_fiberwise_of_prod_fiber_le_one [MulLeftMono N] {t : Finset ι'} {g : ι → ι'}
+theorem prod_le_prod_fiberwise_of_prod_fiber_le_one {t : Finset ι'} {g : ι → ι'}
     {f : ι → N} (h : ∀ y ∉ t, ∏ x ∈ s with g x = y, f x ≤ 1) :
     ∏ x ∈ s, f x ≤ ∏ y ∈ t, ∏ x ∈ s with g x = y, f x :=
   prod_fiberwise_le_prod_of_one_le_prod_fiber (N := Nᵒᵈ) h
@@ -320,7 +320,7 @@ theorem prod_le_prod_fiberwise_of_prod_fiber_le_one [MulLeftMono N] {t : Finset 
 alias prod_le_prod_fiberwise_of_prod_fiber_le_one' := prod_le_prod_fiberwise_of_prod_fiber_le_one
 
 @[to_additive]
-lemma prod_image_le_of_one_le [MulLeftMono N]
+lemma prod_image_le_of_one_le
     {g : ι → ι'} {f : ι' → N} (hf : ∀ u ∈ s.image g, 1 ≤ f u) :
     ∏ u ∈ s.image g, f u ≤ ∏ u ∈ s, f (g u) := by
   rw [prod_comp f g]
@@ -334,7 +334,7 @@ end OrderedCommMonoid
 
 section ProdSum
 
-variable [CommMonoid α] [AddCommMonoid β] [Preorder β] [AddLeftMono β]
+variable [CommMonoid α] [AddCommMonoid β] [Preorder β] [IsOrderedAddMonoid β]
   (s : Finset ι) {f : ι → α} (g : α → β)
 
 theorem apply_prod_le_sum_apply (h_one : g 1 ≤ 0) (h_mul : ∀ (a b : α), g (a * b) ≤ g a + g b) :
@@ -362,14 +362,14 @@ theorem abs_sum_le_sum_abs {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrder
     (f : ι → G) (s : Finset ι) :
     |∑ i ∈ s, f i| ≤ ∑ i ∈ s, |f i| := le_sum_of_subadditive _ abs_zero.le abs_add_le s f
 
-theorem abs_sum_of_nonneg {G : Type*} [AddCommGroup G] [LinearOrder G] [AddLeftMono G]
+theorem abs_sum_of_nonneg {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
     {f : ι → G} {s : Finset ι}
     (hf : ∀ i ∈ s, 0 ≤ f i) : |∑ i ∈ s, f i| = ∑ i ∈ s, f i := by
   rw [abs_of_nonneg (Finset.sum_nonneg hf)]
 
 set_option linter.deprecated false in
 @[deprecated abs_sum_of_nonneg +typeChanged (since := "2026-09-01")]
-theorem abs_sum_of_nonneg' {G : Type*} [AddCommGroup G] [LinearOrder G] [AddLeftMono G]
+theorem abs_sum_of_nonneg' {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
     {f : ι → G} {s : Finset ι}
     (hf : ∀ i, 0 ≤ f i) : |∑ i ∈ s, f i| = ∑ i ∈ s, f i := by
   rw [abs_of_nonneg (Finset.sum_nonneg' hf)]
@@ -488,19 +488,16 @@ See also `Finset.single_le_prod'`. -/
 See also `Finset.single_le_sum`. -/]
 lemma single_le_prod_of_canonicallyOrdered {i : ι} (hi : i ∈ s) :
     f i ≤ ∏ j ∈ s, f j :=
-  have := CanonicallyOrderedMul.toIsOrderedMonoid (α := M)
   single_le_prod (fun _ _ ↦ one_le) hi
 
 @[to_additive]
 theorem prod_le_prod_of_subset (h : s ⊆ t) : ∏ x ∈ s, f x ≤ ∏ x ∈ t, f x :=
-  have := CanonicallyOrderedMul.toIsOrderedMonoid (α := M)
   prod_le_prod_of_subset_of_one_le h fun _ _ _ ↦ one_le
 
 @[deprecated (since := "2026-09-01")] alias prod_le_prod_of_subset' := prod_le_prod_of_subset
 
 @[to_additive]
 theorem prod_mono_set (f : ι → M) : Monotone fun s ↦ ∏ x ∈ s, f x := fun _ _ hs ↦
-  have := CanonicallyOrderedMul.toIsOrderedMonoid (α := M)
   prod_le_prod_of_subset hs
 
 @[deprecated (since := "2026-09-01")] alias prod_mono_set' := prod_mono_set
@@ -508,7 +505,6 @@ theorem prod_mono_set (f : ι → M) : Monotone fun s ↦ ∏ x ∈ s, f x := fu
 @[to_additive]
 theorem prod_le_prod_of_ne_one (h : ∀ x ∈ s, f x ≠ 1 → x ∈ t) :
     ∏ x ∈ s, f x ≤ ∏ x ∈ t, f x := by
-  have := CanonicallyOrderedMul.toIsOrderedMonoid (α := M)
   classical calc
     ∏ x ∈ s, f x = (∏ x ∈ s with f x = 1, f x) * ∏ x ∈ s with f x ≠ 1, f x := by
       rw [← prod_union, filter_union_filter_not_eq]
@@ -523,7 +519,6 @@ theorem prod_le_prod_of_ne_one (h : ∀ x ∈ s, f x ≠ 1 → x ∈ t) :
 @[to_additive sum_pos_iff]
 lemma one_lt_prod_iff {ι M : Type*} [CommMonoid M] [PartialOrder M] [CanonicallyOrderedMul M]
     {f : ι → M} {s : Finset ι} : 1 < ∏ x ∈ s, f x ↔ ∃ x ∈ s, 1 < f x :=
-  have := CanonicallyOrderedMul.toIsOrderedMonoid (α := M)
   Finset.one_lt_prod_iff_of_one_le <| fun _ _ => one_le
 
 /-- In a canonically-ordered monoid, if `S'` is contained in `(S.erase d) ∪ {d'}` and
@@ -663,7 +658,7 @@ section LinearOrderedCancelCommMonoid
 
 variable [CommMonoid M] [LinearOrder M] {f g : ι → M} {s : Finset ι}
 
-@[to_additive]
+@[to_additive (attr := to_dual self)]
 theorem exists_lt_of_prod_lt [IsOrderedMonoid M] (Hlt : ∏ i ∈ s, f i < ∏ i ∈ s, g i) :
     ∃ i ∈ s, f i < g i := by
   contrapose! Hlt with Hle
@@ -699,7 +694,7 @@ alias exists_one_lt_of_prod_one_of_exists_ne_one' := exists_one_lt_of_prod_one_o
 end LinearOrderedCancelCommMonoid
 
 theorem apply_sup_le_sum [SemilatticeSup α] [OrderBot α]
-    [AddCommMonoid β] [Preorder β] [AddLeftMono β]
+    [AddCommMonoid β] [Preorder β] [IsOrderedAddMonoid β]
     {f : α → β} (zero : f ⊥ = 0) (ih : ∀ {s t}, f (s ⊔ t) ≤ f s + f t)
     {s : ι → α} (t : Finset ι) :
     f (t.sup s) ≤ ∑ i ∈ t, f (s i) := by
@@ -707,7 +702,7 @@ theorem apply_sup_le_sum [SemilatticeSup α] [OrderBot α]
   refine t.induction_on zero.le fun i t it h ↦ ?_
   simpa only [sup_insert, Finset.sum_insert it] using ih.trans (by gcongr)
 
-theorem apply_union_le_sum [AddCommMonoid β] [Preorder β] [AddLeftMono β]
+theorem apply_union_le_sum [AddCommMonoid β] [Preorder β] [IsOrderedAddMonoid β]
     {f : Set α → β} (zero : f ∅ = 0) (ih : ∀ {s t}, f (s ∪ t) ≤ f s + f t)
     {s : ι → Set α} (t : Finset ι) :
     f (⋃ i ∈ t, s i) ≤ ∑ i ∈ t, f (s i) :=
@@ -729,7 +724,7 @@ end Finset
 
 namespace Fintype
 section OrderedCommMonoid
-variable [Fintype ι] [CommMonoid M] [Preorder M] [MulLeftMono M] {f : ι → M}
+variable [Fintype ι] [CommMonoid M] [Preorder M] [IsOrderedMonoid M] {f : ι → M}
 
 @[to_additive (attr := mono)]
 theorem prod_mono : Monotone fun f : ι → M ↦ ∏ i, f i := fun _ _ hfg ↦

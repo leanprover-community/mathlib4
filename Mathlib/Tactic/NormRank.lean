@@ -19,7 +19,8 @@ the rank of a matrix literal with non-symbolic entries through an
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean Meta Elab
+open scoped Qq
 
 namespace Mathlib.Tactic.Echelon
 

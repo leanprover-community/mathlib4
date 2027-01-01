@@ -285,8 +285,6 @@ section PiLike
 
 /-! ### Convenience aliases of `PiLp` lemmas for `EuclideanSpace` -/
 
-open ContinuousLinearMap
-
 variable {𝕜 ι H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
   {f : H → EuclideanSpace 𝕜 ι} {f' : H →L[𝕜] EuclideanSpace 𝕜 ι} {t : Set H} {y : H}
 

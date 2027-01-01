@@ -18,13 +18,13 @@ TODO: merge with parts of `Mathlib/Algebra/Polynomial/AlgebraMap.lean`?
 
 public section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {a : R} {n : ℕ}
+variable {R : Type u} {S : Type v}
 
 section CommSemiring
 

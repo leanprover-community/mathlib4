@@ -65,8 +65,6 @@ open CliffordAlgebra
 
 namespace CliffordAlgebraRing
 
-open scoped ComplexConjugate
-
 variable {R : Type*} [CommRing R]
 
 @[simp]
@@ -86,7 +84,7 @@ theorem reverse_apply (x : CliffordAlgebra (0 : QuadraticForm R Unit)) :
     x.reverse = x := by
   induction x using CliffordAlgebra.induction with
   | algebraMap r => exact reverse.commutes _
-  | ι x => rw [ι_eq_zero, LinearMap.zero_apply, reverse.map_zero]
+  | ι x => rw [ι_eq_zero, zero_apply, reverse.map_zero]
   | mul x₁ x₂ hx₁ hx₂ => rw [reverse.map_mul, mul_comm, hx₁, hx₂]
   | add x₁ x₂ hx₁ hx₂ => rw [reverse.map_add, hx₁, hx₂]
 
@@ -220,8 +218,6 @@ namespace CliffordAlgebraQuaternion
 
 open scoped Quaternion
 
-open QuaternionAlgebra
-
 variable {R : Type*} [CommRing R] (c₁ c₂ : R)
 
 /-- `Q c₁ c₂` is a quadratic form over `R × R` such that `CliffordAlgebra (Q c₁ c₂)` is isomorphic
@@ -327,8 +323,6 @@ end CliffordAlgebraQuaternion
 /-! ### The clifford algebra isomorphic to the dual numbers -/
 
 namespace CliffordAlgebraDualNumber
-
-open scoped DualNumber
 
 open DualNumber TrivSqZeroExt
 

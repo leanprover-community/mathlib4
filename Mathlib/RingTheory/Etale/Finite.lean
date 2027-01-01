@@ -32,7 +32,8 @@ geometric point `Ω` of `R`, we define a fiber functor sending a finite étale `
 
 public section
 
-open CategoryTheory TensorProduct
+open CategoryTheory
+open scoped TensorProduct
 
 universe v w u
 
@@ -125,7 +126,7 @@ to its finite prime spectrum. -/
 @[expose, simps]
 def FiniteEtale.finiteSpec (k : Type u) [Field k] : (FiniteEtale.{v} k)ᵒᵖ ⥤ FintypeCat.{v} where
   obj R := ↧(PrimeSpectrum R.unop.obj)
-  map f := FintypeCat.homMk (PrimeSpectrum.comap f.unop.hom.hom.toRingHom)
+  map f := FintypeCat.homMk (PrimeSpectrum.comap f.unop.hom.hom)
 
 set_option backward.defeqAttrib.useBackward true in
 /-- If the geometric point `Ω` factors through `S`, the fiber can be computed after base change

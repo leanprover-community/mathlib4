@@ -52,8 +52,6 @@ noncomputable section
 
 namespace ContinuousMap
 
-open ContinuousMap
-
 section Pi
 
 variable {I A : Type*} {X : I → Type*} [∀ i, TopologicalSpace (X i)] [TopologicalSpace A]
@@ -84,8 +82,8 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {A : Type*} [To
 def Homotopy.prod (F : Homotopy f₀ f₁) (G : Homotopy g₀ g₁) :
     Homotopy (ContinuousMap.prodMk f₀ g₀) (ContinuousMap.prodMk f₁ g₁) where
   toFun t := (F t, G t)
-  map_zero_left x := by simp only [prod_eval, Homotopy.apply_zero]
-  map_one_left x := by simp only [prod_eval, Homotopy.apply_one]
+  map_zero_left x := by simp
+  map_one_left x := by simp
 
 /-- The relative product of homotopies `F` and `G`,
   where `F` takes `f₀` to `f₁` and `G` takes `g₀` to `g₁` -/
@@ -170,7 +168,7 @@ def prod (q₁ : Path.Homotopic.Quotient a₁ a₂) (q₂ : Path.Homotopic.Quoti
     Path.Homotopic.Quotient (a₁, b₁) (a₂, b₂) :=
   Quotient.map₂ Path.prod (fun _ _ h₁ _ _ h₂ => Nonempty.map2 prodHomotopy h₁ h₂) q₁ q₂
 
-variable (p₁ p₁' p₂ p₂')
+variable (p₁ p₂)
 
 theorem prod_lift : prod (Quotient.mk p₁) (Quotient.mk p₂) = Quotient.mk (p₁.prod p₂) :=
   rfl
@@ -182,7 +180,7 @@ This is `trans_prod_eq_prod_trans` descended to the quotient. -/
 theorem comp_prod_eq_prod_comp : prod q₁ q₂ ⬝ prod r₁ r₂ = prod (q₁ ⬝ r₁) (q₂ ⬝ r₂) := by
   induction q₁, q₂ using Path.Homotopic.Quotient.ind₂
   induction r₁, r₂ using Path.Homotopic.Quotient.ind₂
-  simp only [prod_lift, ← Path.Homotopic.Quotient.mk_trans, Path.trans_prod_eq_prod_trans]
+  simp [prod_lift, ← Path.Homotopic.Quotient.mk_trans, Path.trans_prod_eq_prod_trans]
 
 variable {c₁ c₂ : X × Y}
 

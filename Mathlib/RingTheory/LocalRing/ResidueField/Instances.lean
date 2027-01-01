@@ -14,8 +14,7 @@ import Mathlib.RingTheory.Finiteness.Quotient
 
 public section
 
-variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B]
-    [Algebra R B] [IsScalarTower R A B]
+variable {R A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
 variable (p : Ideal A) (q : Ideal B) [q.LiesOver p]
 
@@ -74,7 +73,7 @@ instance [Algebra.IsIntegral A B] :
     refine .of_algebraMap_eq fun x ↦ ?_
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     simp [RingHom.algebraMap_toAlgebra, ← IsScalarTower.algebraMap_apply]
-  refine .extendScalars (Ideal.injective_algebraMap_quotient_residueField p)
+  exact .extendScalars (Ideal.injective_algebraMap_quotient_residueField p)
 
 end prime
 
