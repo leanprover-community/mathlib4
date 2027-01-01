@@ -90,6 +90,7 @@ protected theorem comp {g : β → γ} {f : α → β} (hg : QuasiMeasurePreserv
     exact hf.absolutelyContinuous.map_of_aemeasurable hg.aemeasurable
       |>.trans hg.absolutelyContinuous⟩
 
+@[fun_prop]
 protected theorem iterate {f : α → α} (hf : QuasiMeasurePreserving f μa μa) :
     ∀ n, QuasiMeasurePreserving f^[n] μa μa
   | 0 => QuasiMeasurePreserving.id μa
