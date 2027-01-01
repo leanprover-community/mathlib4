@@ -24,7 +24,6 @@ open scoped Topology
 universe u v
 
 variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
-  {s t : Set X}
 
 section LocallyConnectedSpace
 

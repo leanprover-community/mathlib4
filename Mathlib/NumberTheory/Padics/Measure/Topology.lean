@@ -30,7 +30,7 @@ section Topology
 section Weak
 
 variable [NormedAddCommGroup E] [CommRing R] [Module R E] [TopologicalSpace R]
-  [IsTopologicalRing R] [ContinuousSMul R E]
+  [IsTopologicalRing R]
 
 /--
 The weak topology on `AbstractMeasure G R E` (the weakest topology such that `μ ↦ μ f` is
@@ -41,7 +41,7 @@ continuous for all `f`).
 
 end Weak
 
-variable [CompactSpace X] [NontriviallyNormedField R] [NormedAddCommGroup E] [NormedSpace R E]
+variable [NontriviallyNormedField R] [NormedAddCommGroup E] [NormedSpace R E]
 
 /-- The strong topology on `AbstractMeasure G R E` (the topology induced by the norm). -/
 @[reducible] def StrongTopology : TopologicalSpace (AbstractMeasure X R E) :=

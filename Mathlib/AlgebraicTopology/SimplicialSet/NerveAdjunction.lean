@@ -55,7 +55,7 @@ which allows to construct of morphism `X ⟶ Y` of `2`-truncated simplicial sets
 from the data of maps on `0`- and `1`-simplices when `Y` is strict Segal.
 -/
 
-variable {n : ℕ} {X Y : Truncated.{u} 2} (f₀ : X _⦋0⦌₂ → Y _⦋0⦌₂) (f₁ : X _⦋1⦌₂ → Y _⦋1⦌₂)
+variable {X Y : Truncated.{u} 2} (f₀ : X _⦋0⦌₂ → Y _⦋0⦌₂) (f₁ : X _⦋1⦌₂ → Y _⦋1⦌₂)
   (hδ₁ : ∀ (x : X _⦋1⦌₂), f₀ (X.map (δ₂ 1).op x) = Y.map (δ₂ 1).op (f₁ x))
   (hδ₀ : ∀ (x : X _⦋1⦌₂), f₀ (X.map (δ₂ 0).op x) = Y.map (δ₂ 0).op (f₁ x))
   (H : ∀ (x : X _⦋2⦌₂) (y : Y _⦋2⦌₂), f₁ (X.map (δ₂ 2).op x) = Y.map (δ₂ 2).op y →
@@ -194,7 +194,7 @@ end liftOfStrictSegal
 
 namespace HomotopyCategory
 
-variable {X : Truncated.{u} 2} {C D : Type u} [SmallCategory C] [SmallCategory D]
+variable {X : Truncated.{u} 2} {C : Type u} [SmallCategory C]
 
 /-- Given a `2`-truncated simplicial set `X` and a category `C`,
 this is the functor `X.HomotopyCategory ⥤ C` corresponding to

@@ -27,7 +27,7 @@ namespace CategoryTheory
 open Limits CartesianMonoidalCategory
 open scoped MonoidalCategory
 
-variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] {Y : C}
+variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 
 instance CartesianMonoidalCategory.isLeftAdjoint_prod_functor
     (A : C) [Closed A] :

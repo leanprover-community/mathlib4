@@ -480,7 +480,7 @@ theorem mem_primaryComponent_iff_orderOf [Fact p.Prime] {g : G} :
 theorem primaryComponent.isPGroup : IsPGroup p (primaryComponent G p) := fun g ↦
   g.property.imp fun _ hk ↦ Subtype.ext <| by simpa using hk
 
-variable (G H)
+variable (G)
 
 /-- The free rank of a finitely generated abelian group is the rank of its free part. -/
 @[to_additive
@@ -490,7 +490,7 @@ noncomputable def freeRank [IsMulFG G] : ℕ := Group.rank (G ⧸ torsion G)
 @[to_additive]
 theorem freeRank_def [IsMulFG G] : freeRank G = Group.rank (G ⧸ torsion G) := rfl
 
-variable {G H}
+variable {G}
 
 @[to_additive]
 theorem freeRank_eq_zero_iff [IsMulFG G] : freeRank G = 0 ↔ IsMulTorsion G := by

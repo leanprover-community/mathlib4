@@ -55,7 +55,7 @@ section DVR
 
 variable (A : Type*) [CommRing A] [IsDedekindDomain A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-    (v : HeightOneSpectrum A) (hv : Finite (A ⧸ v.asIdeal))
+    (v : HeightOneSpectrum A)
 
 instance : IsPrincipalIdealRing (v.valuation K).integer := by
   rw [(Valuation.integer.isIntegers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,

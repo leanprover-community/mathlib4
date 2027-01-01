@@ -61,7 +61,7 @@ open scoped ZeroObject
 
 namespace IsPullback
 
-variable {P X Y Z : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
+variable {X Y : C}
 
 theorem of_hasBinaryProduct [HasBinaryProduct X Y] :
     IsPullback Limits.prod.fst Limits.prod.snd (0 : X ⟶ 0) (0 : Y ⟶ 0) := by
@@ -172,7 +172,7 @@ end IsPullback
 
 namespace IsPushout
 
-variable {Z X Y P : C} {f : Z ⟶ X} {g : Z ⟶ Y} {inl : X ⟶ P} {inr : Y ⟶ P}
+variable {X Y : C}
 
 theorem of_hasBinaryCoproduct [HasBinaryCoproduct X Y] :
     IsPushout (0 : 0 ⟶ X) (0 : 0 ⟶ Y) coprod.inl coprod.inr := by

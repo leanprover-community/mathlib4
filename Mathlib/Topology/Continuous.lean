@@ -286,7 +286,7 @@ theorem tendsto_lift'_closure_nhds (hf : Continuous f) (x : X) :
 
 section DenseRange
 
-variable {α : Type*} (f : α → X) (g : X → Y)
+variable {α : Type*} (f : α → X)
 variable {f : α → X} {s : Set X}
 
 /-- A surjective map has dense range. -/

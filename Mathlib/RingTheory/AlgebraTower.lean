@@ -33,9 +33,9 @@ namespace IsScalarTower
 
 section Semiring
 
-variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
-variable [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
-variable [IsScalarTower R S A] [IsScalarTower R S B]
+variable [CommSemiring R] [CommSemiring S] [Semiring A]
+variable [Algebra R S] [Algebra S A] [Algebra R A]
+variable [IsScalarTower R S A]
 
 /-- Suppose that `R → S → A` is a tower of algebras.
 If an element `r : R` is invertible in `S`, then it is invertible in `A`. -/

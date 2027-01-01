@@ -241,7 +241,7 @@ lemma HasLimitProcess.limitProcess_comp₂ [Zero E] [T2Space G] {f : E → F →
   filter_upwards [hX.ae_tendsto_limitProcess, hY.ae_tendsto_limitProcess] with
     ω h1 h2 using (hf.tendsto _).comp (h1.prodMk_nhds h2)
 
-variable [T2Space E] [T2Space F]
+variable [T2Space E]
 
 @[to_fun limitProcess_fun_vadd]
 lemma HasLimitProcess.limitProcess_vadd [Zero E] {G : Type*} [VAdd G E]

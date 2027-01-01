@@ -37,7 +37,7 @@ In this file we define the various notions of derivatives of Schwartz functions.
 
 @[expose] public noncomputable section
 
-variable {ι 𝕜 D E F V F F₁ F₂ F₃ : Type*}
+variable {ι 𝕜 D E V F F₁ F₂ F₃ : Type*}
 
 namespace SchwartzMap
 

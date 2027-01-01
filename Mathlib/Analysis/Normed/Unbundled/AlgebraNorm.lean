@@ -151,7 +151,6 @@ class MulAlgebraNormClass (F : Type*) (R : outParam Type*) [SeminormedCommRing R
 namespace MulAlgebraNorm
 
 variable {R S : outParam Type*} [SeminormedCommRing R] [Ring S] [Algebra R S]
-  {f : AlgebraNorm R S}
 
 @[macro_inline]
 instance : FunLike (MulAlgebraNorm R S) S ℝ where

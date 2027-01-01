@@ -28,7 +28,7 @@ matrix
 
 public section
 
-variable {m n p R : Type*}
+variable {m n R : Type*}
 
 section Semiring
 
@@ -68,7 +68,7 @@ end OrderedSemiring
 
 section Self
 
-variable [Fintype m] [Fintype n] [Fintype p]
+variable [Fintype m] [Fintype n]
 
 @[simp]
 theorem dotProduct_self_eq_zero [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {v : n → R} :

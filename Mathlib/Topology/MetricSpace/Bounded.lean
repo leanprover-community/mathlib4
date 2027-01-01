@@ -43,7 +43,7 @@ open scoped ENNReal Uniformity Topology Pointwise
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {ι : Type*}
+variable {α : Type u} {β : Type v}
 
 section UniformSpace
 variable [UniformSpace α] [Preorder α] [CompactIccSpace α]
@@ -66,7 +66,7 @@ namespace Metric
 
 section Bounded
 
-variable {x : α} {s t : Set α} {r : ℝ}
+variable {x : α} {s : Set α} {r : ℝ}
 variable [PseudoMetricSpace α]
 
 /-- Closed balls are bounded -/

@@ -71,7 +71,7 @@ lemma zero_mem_smul_finset (h : (0 : β) ∈ t) : (0 : β) ∈ a • t :=
 end SMulZeroClass
 
 section SMulWithZero
-variable [Zero α] [Zero β] [SMulWithZero α β] {s : Finset α} {t : Finset β}
+variable [Zero α] [Zero β] [SMulWithZero α β] {t : Finset β}
 
 /-!
 Note that we have neither `SMulWithZero α (Finset β)` nor `SMulWithZero (Finset α) (Finset β)`
@@ -160,7 +160,7 @@ lemma card_dvd_card_smul_right₀ {s : Finset α} (hs : ∀ a ∈ s, a ≠ 0) :
 
 end MulAction
 
-variable [DecidableEq α] {s : Finset α}
+variable [DecidableEq α]
 
 open scoped RightActions
 

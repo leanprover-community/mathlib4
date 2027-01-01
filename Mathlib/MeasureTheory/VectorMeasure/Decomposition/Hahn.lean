@@ -39,7 +39,7 @@ Hahn decomposition theorem
 
 noncomputable section
 
-variable {α β : Type*} [MeasurableSpace α]
+variable {α : Type*} [MeasurableSpace α]
 
 namespace MeasureTheory
 
