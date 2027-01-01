@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomologyZero
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.Topology.Homotopy.TopCat.ZerothHomotopy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Singular homology in degree 0
 
@@ -24,7 +21,7 @@ for any `X : TopCat`.
 
 universe w v u
 
-open CategoryTheory Limits AlgebraicTopology Simplicial
+open CategoryTheory Limits AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
   [CategoryWithHomology C]

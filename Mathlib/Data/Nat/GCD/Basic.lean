@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Nat.Units
 public import Mathlib.Algebra.GroupWithZero.Divisibility
 public import Mathlib.Algebra.GroupWithZero.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of `Nat.gcd`, `Nat.lcm`, and `Nat.Coprime`
 
@@ -234,6 +231,11 @@ theorem Coprime.eq_of_mul_eq_zero {m n : ℕ} (h : m.Coprime n) (hmn : m * n = 0
   (Nat.mul_eq_zero.mp hmn).imp (fun hm => ⟨hm, n.coprime_zero_left.mp <| hm ▸ h⟩) fun hn =>
     let eq := hn ▸ h.symm
     ⟨m.coprime_zero_left.mp eq, hn⟩
+
+/-- If `m` and `n` are coprime and `m ≠ 1`, then `n ≠ 0`. -/
+theorem Coprime.ne_zero_of_ne_one {m n : ℕ} (h : m.Coprime n) (hm : m ≠ 1) : n ≠ 0 := by
+  rintro rfl
+  exact hm (m.coprime_zero_right.mp h)
 
 theorem coprime_iff_isRelPrime {m n : ℕ} : m.Coprime n ↔ IsRelPrime m n := by
   simp_rw [coprime_iff_gcd_eq_one, IsRelPrime, ← and_imp, ← dvd_gcd_iff, isUnit_iff_dvd_one]

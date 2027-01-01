@@ -21,7 +21,7 @@ objects in a pretriangulated category `C` indexed by the category `ι`.
 
 ## References
 
-* [Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_, II.4][verdier1996]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_], II.4
 -/
 
 @[expose] public section
@@ -212,7 +212,7 @@ instance : Category (SpectralObject C ι) where
 
 section
 
-variable {X} {Y Z : SpectralObject C ι}
+variable {X} {Y : SpectralObject C ι}
 
 @[ext]
 lemma hom_ext {α β : X ⟶ Y} (h : α.hom = β.hom) : α = β := Hom.ext h

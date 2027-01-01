@@ -8,9 +8,6 @@ module
 public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Measurability and integrability of Birkhoff sums
 
 In this file we prove that Birkhoff sums and Birkhoff averages are (almost everywhere) measurable
@@ -20,7 +17,7 @@ is measure-preserving.
 
 public section
 
-open MeasureTheory Measure
+open MeasureTheory
 
 variable {α β R : Type*} [MeasurableSpace α] [AddCommMonoid β] {f : α → α} {g : α → β} {n : ℕ}
   {μ : Measure α} [DivisionSemiring R] [Module R β]

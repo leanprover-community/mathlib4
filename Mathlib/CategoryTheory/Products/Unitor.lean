@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Discrete.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The left/right unitor equivalences `1 × C ≌ C` and `C × 1 ≌ C`.
 -/
@@ -17,8 +14,6 @@ set_option doc.verso.suggestions false
 @[expose] public section
 
 universe w v u
-
-open CategoryTheory
 
 namespace CategoryTheory.prod
 

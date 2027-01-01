@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The reals are complete
 
@@ -25,7 +22,7 @@ assert_not_exists IsTopologicalRing UniformContinuousConstSMul UniformOnFun
 
 noncomputable section
 
-open Filter Metric Set
+open Filter Metric
 
 instance Real.instCompleteSpace : CompleteSpace ℝ := by
   apply complete_of_cauchySeq_tendsto

@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 
 import Mathlib.Data.List.FinRange
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additively-graded multiplicative structures
 
@@ -609,8 +606,6 @@ instance SetLike.gCommMonoid {S : Type*} [SetLike S R] [CommMonoid R] [AddCommMo
   mul_comm := fun ⟨_, _, _⟩ ⟨_, _, _⟩ => Sigma.subtype_ext (add_comm _ _) (mul_comm _ _)
 
 section DProd
-
-open SetLike SetLike.GradedMonoid
 
 variable {α S : Type*} [SetLike S R] [Monoid R] [AddMonoid ι]
 

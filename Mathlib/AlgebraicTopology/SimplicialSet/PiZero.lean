@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonempty
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connected components of simplicial sets
 
@@ -33,7 +30,7 @@ of a simplicial sets. We also introduce typeclasses
 
 universe u
 
-open CategoryTheory Limits Opposite TypeCat
+open CategoryTheory Limits Opposite
 
 open scoped Simplicial
 

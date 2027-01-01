@@ -13,9 +13,6 @@ import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
 import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The adjunction between the nerve and the homotopy category functor
 
@@ -43,8 +40,8 @@ that it fails to preserve infinite products.
 
 universe u
 
-open CategoryTheory Nerve SimplicialObject.Truncated
-  SimplexCategory.Truncated Opposite Limits
+open CategoryTheory Nerve SimplexCategory.Truncated Opposite Limits
+open scoped SimplicialObject.Truncated
 
 open scoped Simplicial
 
@@ -58,7 +55,7 @@ which allows to construct of morphism `X ⟶ Y` of `2`-truncated simplicial sets
 from the data of maps on `0`- and `1`-simplices when `Y` is strict Segal.
 -/
 
-variable {n : ℕ} {X Y : Truncated.{u} 2} (f₀ : X _⦋0⦌₂ → Y _⦋0⦌₂) (f₁ : X _⦋1⦌₂ → Y _⦋1⦌₂)
+variable {X Y : Truncated.{u} 2} (f₀ : X _⦋0⦌₂ → Y _⦋0⦌₂) (f₁ : X _⦋1⦌₂ → Y _⦋1⦌₂)
   (hδ₁ : ∀ (x : X _⦋1⦌₂), f₀ (X.map (δ₂ 1).op x) = Y.map (δ₂ 1).op (f₁ x))
   (hδ₀ : ∀ (x : X _⦋1⦌₂), f₀ (X.map (δ₂ 0).op x) = Y.map (δ₂ 0).op (f₁ x))
   (H : ∀ (x : X _⦋2⦌₂) (y : Y _⦋2⦌₂), f₁ (X.map (δ₂ 2).op x) = Y.map (δ₂ 2).op y →
@@ -76,7 +73,7 @@ def f₂ (x : X _⦋2⦌₂) : Y _⦋2⦌₂ :=
       (Y.spine 1 (by simp) (f₁ (X.map (δ₂ 0).op x))) (by
         simp only [spine_vertex]
         rw [← δ₂_one_eq_const, ← δ₂_zero_eq_const, ← hδ₁, ← hδ₀]
-        simp only [← Functor.map_comp_apply, ← op_comp, δ₂_zero_comp_δ₂_two]))
+        simp [← Functor.map_comp_apply, ← op_comp, δ₂_zero_comp_δ₂_two]))
 
 @[simp]
 lemma spineEquiv_f₂_arrow_zero (x : X _⦋2⦌₂) :
@@ -157,7 +154,7 @@ lemma naturalityProperty_eq_top :
     naturalityProperty f₀ f₁ hδ₁ hδ₀ hY = ⊤ := by
   refine SimplexCategory.Truncated.morphismProperty_eq_top _
     (fun n hn i ↦ ?_) (fun n hn i ↦ ?_)
-  · obtain _ | _ | n := n
+  · obtain - | - | n := n
     · fin_cases i
       · ext; apply hδ₀
       · ext; apply hδ₁
@@ -166,7 +163,7 @@ lemma naturalityProperty_eq_top :
       · ext; apply hδ'₁ f₀ f₁ hδ₁ hδ₀ H hY
       · ext; apply hδ'₂ f₀ f₁ hδ₁ hδ₀ hY
     · lia
-  · obtain _ | _ | n := n
+  · obtain - | - | n := n
     · fin_cases i
       ext; apply hσ
     · fin_cases i
@@ -197,7 +194,7 @@ end liftOfStrictSegal
 
 namespace HomotopyCategory
 
-variable {X : Truncated.{u} 2} {C D : Type u} [SmallCategory C] [SmallCategory D]
+variable {X : Truncated.{u} 2} {C : Type u} [SmallCategory C]
 
 /-- Given a `2`-truncated simplicial set `X` and a category `C`,
 this is the functor `X.HomotopyCategory ⥤ C` corresponding to

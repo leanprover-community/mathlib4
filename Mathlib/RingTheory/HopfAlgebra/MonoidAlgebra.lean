@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Hopf algebra structure on group algebras
 
@@ -81,7 +78,7 @@ theorem antipode_T (n : ℤ) :
     HopfAlgebra.antipode R (T n : A[T;T⁻¹]) = T (-n) := by
   unfold T
   rw [AddMonoidAlgebra.antipode_single]
-  simp only [HopfAlgebra.antipode_one, single_eq_C_mul_T, map_one, one_mul]
+  simp
 
 @[simp]
 theorem antipode_C_mul_T (a : A) (n : ℤ) :

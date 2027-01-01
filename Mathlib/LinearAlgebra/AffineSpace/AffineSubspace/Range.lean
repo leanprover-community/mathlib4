@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Range of affine maps
 
@@ -22,7 +19,8 @@ Follows `LinearMap.range`.
 
 @[expose] public section
 
-open Affine AffineMap AffineSubspace Function
+open AffineSubspace Function
+open scoped Affine
 
 section
 

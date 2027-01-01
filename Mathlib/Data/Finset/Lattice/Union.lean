@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Union
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relating `Finset.biUnion` with lattice operations
 
@@ -23,10 +20,8 @@ Remove `Finset.biUnion` in favour of `Finset.sup`.
 
 public section
 
-open OrderDual
-
-variable {F α β γ ι κ : Type*}
-variable {s s₁ s₂ : Finset β} {f g : β → α} {a : α}
+variable {α β γ ι : Type*}
+variable {f : β → α}
 
 namespace Finset
 
@@ -55,7 +50,7 @@ section Sup'
 
 variable [SemilatticeSup α]
 
-variable {s : Finset β} (H : s.Nonempty) (f : β → α)
+variable {s : Finset β} (f : β → α)
 
 theorem sup'_biUnion [DecidableEq β] {s : Finset γ} (Hs : s.Nonempty) {t : γ → Finset β}
     (Ht : ∀ b, (t b).Nonempty) :
@@ -68,7 +63,7 @@ section Inf'
 
 variable [SemilatticeInf α]
 
-variable {s : Finset β} (H : s.Nonempty) (f : β → α)
+variable {s : Finset β} (f : β → α)
 
 theorem inf'_biUnion [DecidableEq β] {s : Finset γ} (Hs : s.Nonempty) {t : γ → Finset β}
     (Ht : ∀ b, (t b).Nonempty) :

@@ -165,8 +165,6 @@ theorem rel_mk {s : Setoid M} {h a b} : Con.mk s h a b ↔ r a b :=
 instance instMembershipProd : Membership (M × M) (Con M) :=
   ⟨fun c x => c x.1 x.2⟩
 
-variable {c}
-
 /-- The map sending a congruence relation to its underlying binary relation is injective. -/
 @[to_additive /-- The map sending an additive congruence relation to its underlying binary relation
 is injective. -/]
@@ -181,8 +179,6 @@ theorem ext {c d : Con M} (H : ∀ x y, c x y ↔ d x y) : c = d :=
 @[to_additive /-- Two additive congruence relations are equal iff their underlying binary relations
 are equal. -/]
 theorem coe_inj {c d : Con M} : ⇑c = ⇑d ↔ c = d := DFunLike.coe_injective.eq_iff
-
-variable (c)
 
 -- Quotients
 /-- Defining the quotient by a congruence relation of a type with a multiplication. -/
@@ -201,9 +197,7 @@ def toQuotient : M → c.Quotient :=
 
 variable (c)
 
-/-- Coercion from a type with a multiplication to its quotient by a congruence relation.
-
-See Note [use has_coe_t]. -/
+/-- Coercion from a type with a multiplication to its quotient by a congruence relation. -/
 @[to_additive /-- Coercion from a type with an addition to its quotient by an additive congruence
 relation -/]
 instance (priority := 10) : CoeTC M c.Quotient :=
@@ -498,8 +492,6 @@ theorem sSup_eq_conGen (S : Set (Con M)) :
   congr! with x y
   simp
 
-variable (c)
-
 /-- Given types with multiplications `M, N` and a congruence relation `c` on `N`, a
 multiplication-preserving map `f : M → N` induces a congruence relation on `f`'s domain
 defined by '`x ≈ y` iff `f(x)` is related to `f(y)` by `c`.' -/
@@ -652,7 +644,7 @@ variable [Group M] (c : Con M)
 /-- Multiplicative congruence relations preserve inversion. -/
 @[to_additive /-- Additive congruence relations preserve negation. -/]
 protected theorem inv {x y} (h : c x y) : c x⁻¹ y⁻¹ :=
-  c.map_of_mul_left_rel_one Inv.inv (fun x => by simp only [inv_mul_cancel, c.refl 1]) h
+  c.map_of_mul_left_rel_one Inv.inv (fun x => by simp [c.refl 1]) h
 
 /-- Multiplicative congruence relations preserve division. -/
 @[to_additive /-- Additive congruence relations preserve subtraction. -/]
@@ -710,7 +702,11 @@ variable {α : Type*} [Monoid M] {c : Con M}
 where `c : Con M` is a multiplicative congruence on a monoid, it suffices to define a function `f`
 that takes elements `x y : M` with proofs of `c (x * y) 1` and `c (y * x) 1`, and returns an element
 of `α` provided that `f x y _ _ = f x' y' _ _` whenever `c x x'` and `c y y'`. -/
-@[to_additive]
+@[to_additive
+/-- In order to define a function `(Con.Quotient c)ˣ → α` on the units of `Con.Quotient c`,
+where `c : Con M` is a multiplicative congruence on a monoid, it suffices to define a function `f`
+that takes elements `x y : M` with proofs of `c (x * y) 1` and `c (y * x) 1`, and returns an element
+of `α` provided that `f x y _ _ = f x' y' _ _` whenever `c x x'` and `c y y'`. -/]
 def liftOnUnits (u : Units c.Quotient) (f : ∀ x y : M, c (x * y) 1 → c (y * x) 1 → α)
     (Hf : ∀ x y hxy hyx x' y' hxy' hyx',
       c x x' → c y y' → f x y hxy hyx = f x' y' hxy' hyx') : α := by
@@ -727,12 +723,6 @@ def liftOnUnits (u : Units c.Quotient) (f : ∀ x y : M, c (x * y) 1 → c (y * 
     · rw [c.eq.2 hx, c.eq.2 hy]
     · rintro Hyx Hyx' -
       exact heq_of_eq (Hf _ _ _ _ _ _ _ _ hx hy)
-
-/-- In order to define a function `(Con.Quotient c)ˣ → α` on the units of `Con.Quotient c`,
-where `c : Con M` is a multiplicative congruence on a monoid, it suffices to define a function `f`
-that takes elements `x y : M` with proofs of `c (x * y) 1` and `c (y * x) 1`, and returns an element
-of `α` provided that `f x y _ _ = f x' y' _ _` whenever `c x x'` and `c y y'`. -/
-add_decl_doc AddCon.liftOnAddUnits
 
 @[to_additive (attr := simp)]
 theorem liftOnUnits_mk (f : ∀ x y : M, c (x * y) 1 → c (y * x) 1 → α)

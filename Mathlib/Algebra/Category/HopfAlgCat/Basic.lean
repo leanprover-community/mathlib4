@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.BialgCat.Basic
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Hopf algebras over a commutative ring
 
@@ -42,8 +39,6 @@ attribute [instance] HopfAlgCat.instHopfAlgebra HopfAlgCat.instRing
 variable {R}
 
 namespace HopfAlgCat
-
-open HopfAlgebra
 
 instance : CoeSort (HopfAlgCat.{v} R) (Type v) :=
   ⟨(·.carrier)⟩
@@ -159,8 +154,6 @@ def toHopfAlgIso (e : X ≃ₐc[R] Y) : HopfAlgCat.of R X ≅ HopfAlgCat.of R Y 
 end BialgEquiv
 
 namespace CategoryTheory.Iso
-
-open HopfAlgebra
 
 variable {X Y Z : HopfAlgCat.{v} R}
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The constant sheaf
 
@@ -35,7 +32,7 @@ essential image of the constant sheaf functor.
 
 namespace CategoryTheory
 
-open Limits Opposite Category CategoryTheory.Functor Sheaf Adjunction
+open Limits Opposite Category CategoryTheory.Functor Adjunction
 
 variable {C : Type*} [Category* C] (J : GrothendieckTopology C)
 variable (D : Type*) [Category* D]

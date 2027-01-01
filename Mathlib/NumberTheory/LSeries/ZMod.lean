@@ -11,9 +11,6 @@ public import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 import Mathlib.Analysis.Analytic.Uniqueness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # L-series of functions on `ZMod N`
 
@@ -63,7 +60,7 @@ Results for completed L-functions:
 
 @[expose] public section
 
-open HurwitzZeta Complex ZMod Finset Filter Set
+open HurwitzZeta Complex Finset Filter Set
 
 open scoped Topology
 

@@ -31,9 +31,11 @@ morphism, a distinguishing feature of Markov categories in categorical probabili
 
 ## References
 
-* [Cho and Jacobs, _Disintegration and Bayesian inversion via string diagrams_][cho_jacobs_2019]
-* [Fritz, _A synthetic approach to Markov kernels, conditional independence
-  and theorems on sufficient statistics_][fritz2020]
+* {cite "cho_jacobs_2019"}[K. Cho, B. Jacobs,
+  _Disintegration and Bayesian inversion via string diagrams_]
+* {cite "fritz2020"}[T. Fritz,
+  _A synthetic approach to Markov kernels, conditional independence and theorems on sufficient
+  statistics_]
 
 ## Tags
 
@@ -46,7 +48,8 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory CopyDiscardCategory ComonObj Limits
+open CopyDiscardCategory Limits
+open scoped MonoidalCategory ComonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C]
 

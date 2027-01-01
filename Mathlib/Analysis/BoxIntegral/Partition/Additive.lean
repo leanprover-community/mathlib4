@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.BoxIntegral.Partition.Split
 public import Mathlib.Analysis.Normed.Operator.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Box additive functions
 
@@ -63,7 +60,6 @@ namespace BoxAdditiveMap
 open Box Prepartition Finset
 
 variable {N : Type*} [AddCommMonoid M] [AddCommMonoid N] {I₀ : WithTop (Box ι)} {I : Box ι}
-  {i : ι}
 
 /-! ### Coercion, extensionality, and the defining property -/
 

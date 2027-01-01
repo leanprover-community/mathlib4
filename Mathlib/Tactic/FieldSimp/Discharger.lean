@@ -10,9 +10,6 @@ public import Mathlib.Util.DischargerAsTactic
 
 import all Lean.Meta.Tactic.Simp.Rewrite -- for `Simp.dischargeUsingAssumption?`
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discharger for `field_simp` tactic
 
@@ -44,8 +41,8 @@ public meta section
 
 namespace Mathlib.Tactic.FieldSimp
 
-open Lean Elab.Tactic Parser.Tactic Lean.Meta
-open Qq
+open Lean Lean.Meta
+open scoped Qq
 
 /-- Constructs a trace message for the `discharge` function. -/
 private def dischargerTraceMessage {ε : Type*} (prop : Expr) :

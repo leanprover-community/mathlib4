@@ -8,9 +8,6 @@ module
 public meta import Lean.Elab.Binders
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Macro for spread syntax (`__ := instSomething`) in structures.
 -/
@@ -40,7 +37,7 @@ but we need them to be implementation details so that `simp` will see them as "r
 -/
 syntax (name := letImplDetailStx) "let_impl_detail " ident " := " term "; " term : term
 
-open Lean Elab Term Meta
+open Elab Term Meta
 
 @[term_elab letImplDetailStx, inherit_doc letImplDetailStx]
 def elabLetImplDetail : TermElab := fun stx expectedType? =>

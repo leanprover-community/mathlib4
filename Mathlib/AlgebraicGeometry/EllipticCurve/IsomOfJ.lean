@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 public import Mathlib.FieldTheory.IsSepClosed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Elliptic curves with same j-invariants are isomorphic
 
@@ -88,8 +85,8 @@ private lemma exists_variableChange_of_char_two_of_j_eq_zero
 
 private lemma exists_variableChange_of_char_two (heq : E.j = E'.j) :
     ∃ C : VariableChange F, C • E = E' := by
-  obtain ⟨C, _ | _⟩ := E.exists_variableChange_isCharTwoNF
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharTwoNF
+  obtain ⟨C, - | -⟩ := E.exists_variableChange_isCharTwoNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharTwoNF
     · simp_rw [← variableChange_j E C, ← variableChange_j E' C',
         j_of_isCharTwoJNeZeroNF_of_char_two, one_div, inv_inj] at heq
       obtain ⟨C'', hC⟩ := exists_variableChange_of_char_two_of_j_ne_zero _ _ heq
@@ -99,7 +96,7 @@ private lemma exists_variableChange_of_char_two (heq : E.j = E'.j) :
       rw [variableChange_j, heq, ← variableChange_j E' C',
         j_of_isCharTwoJEqZeroNF_of_char_two] at h
       exact False.elim (h rfl)
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharTwoNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharTwoNF
     · have h := (C' • E').j_ne_zero_of_isCharTwoJNeZeroNF_of_char_two
       rw [variableChange_j, ← heq, ← variableChange_j E C,
         j_of_isCharTwoJEqZeroNF_of_char_two] at h
@@ -186,8 +183,8 @@ private lemma exists_variableChange_of_char_three_of_j_eq_zero
 
 private lemma exists_variableChange_of_char_three (heq : E.j = E'.j) :
     ∃ C : VariableChange F, C • E = E' := by
-  obtain ⟨C, _ | _⟩ := E.exists_variableChange_isCharThreeNF
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharThreeNF
+  obtain ⟨C, - | -⟩ := E.exists_variableChange_isCharThreeNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharThreeNF
     · rw [← variableChange_j E C, ← variableChange_j E' C'] at heq
       obtain ⟨C'', hC⟩ := exists_variableChange_of_char_three_of_j_ne_zero _ _ heq
       use C'⁻¹ * C'' * C
@@ -195,7 +192,7 @@ private lemma exists_variableChange_of_char_three (heq : E.j = E'.j) :
     · have h := (C • E).j_ne_zero_of_isCharThreeJNeZeroNF_of_char_three
       rw [variableChange_j, heq, ← variableChange_j E' C', j_of_isShortNF_of_char_three] at h
       exact False.elim (h rfl)
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharThreeNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharThreeNF
     · have h := (C' • E').j_ne_zero_of_isCharThreeJNeZeroNF_of_char_three
       rw [variableChange_j, ← heq, ← variableChange_j E C, j_of_isShortNF_of_char_three] at h
       exact False.elim (h rfl)
@@ -212,7 +209,6 @@ private lemma exists_variableChange_of_char_ne_two_or_three
     ∃ C : VariableChange F, C • E = E' := by
   replace hchar2 : (2 : F) ≠ 0 := CharP.cast_ne_zero_of_ne_of_prime F Nat.prime_two hchar2
   replace hchar3 : (3 : F) ≠ 0 := CharP.cast_ne_zero_of_ne_of_prime F Nat.prime_three hchar3
-  have := NeZero.mk hchar2
   have : NeZero (4 : F) := NeZero.mk <| by
     have := pow_ne_zero 2 hchar2
     norm_num1 at this

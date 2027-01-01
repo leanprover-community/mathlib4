@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Notation.Pi.Defs
 public import Mathlib.Logic.Function.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Very basic algebraic operations on pi types
 
@@ -23,7 +20,7 @@ assert_not_exists Monoid Preorder
 
 open Function
 
-variable {ι ι' α : Type*} {M N O : ι → Type*}
+variable {ι ι' : Type*} {M N O : ι → Type*}
 
 namespace Pi
 variable [∀ i, One (M i)] [∀ i, One (N i)] [∀ i, One (O i)] [DecidableEq ι] {i : ι} {x : M i}
@@ -100,12 +97,12 @@ variable {M : Type*} [One M]
 /--
 A congruence lemma for `Pi.mulSingle`, specialized for the non-dependent case. Without this,
 `simp` can't rewrite in the first and third argument (`i` and `j`) because of dependence.
-See also https://github.com/leanprover/lean4/issues/12478.
+See also {url}`https://github.com/leanprover/lean4/issues/12478`.
 -/
 @[to_additive (attr := congr) /--
 A congruence lemma for `Pi.single`, specialized for the non-dependent case. Without this,
 `simp` can't rewrite in the first and third argument (`i` and `j`) because of dependence.
-See also https://github.com/leanprover/lean4/issues/12478.
+See also {url}`https://github.com/leanprover/lean4/issues/12478`.
 -/]
 lemma mulSingle_congr {i₁ i₂ : ι} (hi : i₁ = i₂)
     {x₁ x₂ : M} (hx : x₁ = x₂) {j₁ j₂ : ι} (hj : j₁ = j₂) :

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Truncated Divisors and Truncated Counting Functions
 
@@ -19,11 +16,18 @@ poles with multiplicity one.
 
 The truncated counting function is the quantity through which the Second Main Theorem
 of Value Distribution Theory is classically stated.
+
+The theorems `ValueDistribution.logCounting_deriv_top` and
+`ValueDistribution.sum_logCounting_sub_truncatedLogCounting_le` relate the counting functions of the
+derivative `deriv f` to the counting functions and truncated counting functions of `f`. The theorems
+`ValueDistribution.logCounting_iterate_deriv_top` and
+`ValueDistribution.truncatedLogCounting_iterate_deriv_top` describe the counting functions for the
+poles of the iterated derivatives `deriv^[k] f`.
 -/
 
 @[expose] public section
 
-open Filter Function MeromorphicOn Metric Real Set
+open Filter Function MeromorphicOn Real Set
 
 namespace Function.locallyFinsuppWithin
 
@@ -113,6 +117,16 @@ theorem truncatedLogCounting_nonneg {r : ℝ} (hr : 1 ≤ r) :
   cases a <;>
   simpa using logCounting_truncate_nonneg (by positivity) hr
 
+/--
+The truncated logarithmic counting function is big-O of the ordinary logarithmic counting function.
+-/
+theorem isBigO_truncatedLogCounting_logCounting :
+    truncatedLogCounting f a =O[atTop] logCounting f a := by
+  refine .of_norm_eventuallyLE ?_
+  filter_upwards [eventually_ge_atTop 1] with r hr
+  rw [norm_of_nonneg (truncatedLogCounting_nonneg hr)]
+  exact truncatedLogCounting_le hr
+
 /-- The truncated logarithmic counting function is monotonous. -/
 theorem truncatedLogCounting_monotoneOn :
     MonotoneOn (truncatedLogCounting f a) (Set.Ioi 0) := by
@@ -137,5 +151,78 @@ theorem truncatedLogCounting_congr_codiscrete [NormedSpace ℂ E] {f g : ℂ →
     simp only [truncatedLogCounting_top, truncatedLogCounting_coe]
     congr! 3
     exact divisor_congr_codiscreteWithin (hfg.mono <| by simp) isOpen_univ
+
+/-!
+## Counting Functions of the Derivative
+-/
+
+/--
+The poles of `deriv f` are exactly the poles of `f`, each with multiplicity increased by one:
+the counting function for the poles of `deriv f` is the sum of the counting function and the
+truncated counting function for the poles of `f`.
+-/
+theorem logCounting_deriv_top [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphic f) :
+    logCounting (deriv f) ⊤ = logCounting f ⊤ + truncatedLogCounting f ⊤ := by
+  rw [logCounting_top, logCounting_top, truncatedLogCounting_top,
+    hf.meromorphicOn.negPart_divisor_deriv, map_add]
+
+/--
+The poles of `deriv^[k] f` are exactly the poles of `f`, each with multiplicity increased by `k`:
+the counting function for the poles of `deriv^[k] f` is the sum of the counting function and `k`
+times the truncated counting function for the poles of `f`.
+-/
+theorem logCounting_iterate_deriv_top [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphic f)
+    (k : ℕ) :
+    logCounting (deriv^[k] f) ⊤ = logCounting f ⊤ + k • truncatedLogCounting f ⊤ := by
+  rw [logCounting_top, logCounting_top, truncatedLogCounting_top,
+    hf.meromorphicOn.negPart_divisor_iterate_deriv, map_add, map_nsmul]
+
+/--
+For `1 ≤ r`, the counting function for the poles of `deriv^[k] f` is bounded above by `k + 1` times
+the counting function for the poles of `f`.
+-/
+theorem logCounting_iterate_deriv_top_le [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphic f)
+    (k : ℕ) {r : ℝ} (hr : 1 ≤ r) :
+    logCounting (deriv^[k] f) ⊤ r ≤ (k + 1) * logCounting f ⊤ r := by
+  rw [logCounting_iterate_deriv_top hf, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
+  have := mul_le_mul_of_nonneg_left (truncatedLogCounting_le (f := f) (a := ⊤) hr)
+    (Nat.cast_nonneg k)
+  linarith
+
+/--
+Iterated differentiation does not change the set of poles: the truncated counting functions for the
+poles of `deriv^[k] f` and of `f` agree.
+-/
+theorem truncatedLogCounting_iterate_deriv_top [CompleteSpace E] [CharZero 𝕜]
+    (hf : Meromorphic f) (k : ℕ) :
+    truncatedLogCounting (deriv^[k] f) ⊤ = truncatedLogCounting f ⊤ := by
+  rw [truncatedLogCounting_top, truncatedLogCounting_top,
+    hf.meromorphicOn.truncate_negPart_divisor_iterate_deriv]
+
+/--
+Differentiation does not change the set of poles: the truncated counting functions for the poles of
+`deriv f` and of `f` agree.
+-/
+theorem truncatedLogCounting_deriv_top [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphic f) :
+    truncatedLogCounting (deriv f) ⊤ = truncatedLogCounting f ⊤ :=
+  truncatedLogCounting_iterate_deriv_top hf 1
+
+/--
+The `a`-points of `f`, for `a` in a finite set `s` and counted with multiplicity beyond the first,
+are zeros of `deriv f`: for `1 ≤ r`, the differences between the counting functions and the
+truncated counting functions for the `a`-points of `f` sum up to at most the counting function for
+the zeros of `deriv f`.
+-/
+theorem sum_logCounting_sub_truncatedLogCounting_le [CompleteSpace E] [CharZero 𝕜]
+    (hf : Meromorphic f) (s : Finset E) {r : ℝ} (hr : 1 ≤ r) :
+    ∑ a ∈ s, (logCounting f a r - truncatedLogCounting f a r) ≤ logCounting (deriv f) 0 r := by
+  calc ∑ a ∈ s, (logCounting f a r - truncatedLogCounting f a r)
+    _ = (∑ a ∈ s, ((divisor (f · - a) univ)⁺ - (divisor (f · - a) univ)⁺.truncate₁)).logCounting
+        r := by
+      simp [logCounting_coe, truncatedLogCounting_coe]
+    _ ≤ (divisor (deriv f) univ)⁺.logCounting r :=
+      locallyFinsuppWithin.logCounting_le
+        (hf.meromorphicOn.sum_posPart_divisor_sub_truncate_le_divisor_deriv s) hr
+    _ = logCounting (deriv f) 0 r := by rw [logCounting_zero]
 
 end ValueDistribution

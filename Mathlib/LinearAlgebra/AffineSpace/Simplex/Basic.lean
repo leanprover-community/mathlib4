@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.AffineSpace.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplex in affine space
 
@@ -26,15 +23,14 @@ This file defines n-dimensional simplices in affine space.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Simplex
+* {url}`https://en.wikipedia.org/wiki/Simplex`
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open Finset Function Module
-open scoped Affine
+open Finset Function
 
 namespace Affine
 
@@ -211,7 +207,7 @@ lemma affineCombination_mem_affineSpan_faceOpposite_iff {n : ℕ} [NeZero n] {s 
 def map {n : ℕ} (s : Affine.Simplex k P n) (f : P →ᵃ[k] P₂) (hf : Function.Injective f) :
     Affine.Simplex k P₂ n where
   points := f ∘ s.points
-  independent := s.independent.map' f hf
+  independent := s.independent.map f hf
 
 @[simp]
 theorem map_id {n : ℕ} (s : Affine.Simplex k P n) :

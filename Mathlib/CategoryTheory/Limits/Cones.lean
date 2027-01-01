@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cones and cocones
 
@@ -47,10 +44,6 @@ variable {K : Type u₂} [Category.{v₂} K]
 variable {C : Type u₃} [Category.{v₃} C]
 variable {D : Type u₄} [Category.{v₄} D]
 variable {E : Type u₅} [Category.{v₅} E]
-
-open CategoryTheory
-
-open CategoryTheory.Category
 
 open CategoryTheory.Functor
 

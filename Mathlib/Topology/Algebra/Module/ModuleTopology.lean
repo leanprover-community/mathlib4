@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A "module topology" for modules over a topological ring
 
@@ -484,7 +481,6 @@ theorem isOpenMap_of_surjectiveₛₗ [TopologicalSpace B'] [IsModuleTopology S 
     IsOpenMap φ := by
   have hOpenMap :=
     letI : TopologicalSpace A := moduleTopology R A
-    have : IsModuleTopology R A := ⟨rfl⟩
     isOpenQuotientMap_of_surjectiveₛₗ hσ φ hφ |>.isOpenMap
   intro U hU
   exact hOpenMap U <| moduleTopology_le R A U hU
@@ -500,7 +496,6 @@ lemma _root_.ModuleTopology.eq_coinduced_of_surjectiveₛₗ
     {σ : R →+* S} (hσ : IsOpenQuotientMap σ) (φ : A →ₛₗ[σ] B') (hφ : Function.Surjective φ) :
     moduleTopology S B' = TopologicalSpace.coinduced φ inferInstance := by
   let : TopologicalSpace B' := moduleTopology S B'
-  have : IsModuleTopology S B' := ⟨rfl⟩
   exact (isQuotientMap_of_surjectiveₛₗ hσ φ hφ).eq_coinduced
 
 lemma _root_.ModuleTopology.eq_coinduced_of_surjective
@@ -624,7 +619,7 @@ theorem continuous_bilinear_of_pi_fintype (ι : Type*) [Finite ι]
       (fun fb ↦ ∑ i, ((fb.1 i) • (bil (Finsupp.single i 1) fb.2) : C)) := by
     ext ⟨f, b⟩
     nth_rw 1 [← Finset.univ_sum_single f]
-    simp_rw [← Finsupp.coe_single, map_sum, LinearMap.coe_sum, Finset.sum_apply]
+    simp_rw [← Finsupp.coe_single, map_sum, sum_apply]
     refine Finset.sum_congr rfl (fun x _ ↦ ?_)
     rw [← Finsupp.smul_single_one]
     push_cast

@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A trick by Joyal
 
@@ -23,7 +20,7 @@ namely that cofibrations are stable under composition and cobase change.
 
 ## References
 
-* {cite "jardine-1987"}[John F. Jardine, Simplicial presheaves]
+* {cite "jardine-1987"}[J. F. Jardine, _Simplicial presheaves_]
 -/
 
 public section

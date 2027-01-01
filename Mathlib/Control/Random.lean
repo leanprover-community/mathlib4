@@ -8,9 +8,6 @@ module
 public import Mathlib.Control.ULiftable
 public import Mathlib.Order.Fin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rand Monad and Random Class
 
@@ -29,7 +26,7 @@ defining objects that can be created randomly.
 
 ## References
 
-* Similar library in Haskell: https://hackage.haskell.org/package/MonadRandom
+* Similar library in Haskell: {url}`https://hackage.haskell.org/package/MonadRandom`
 -/
 
 @[expose] public section
@@ -150,7 +147,7 @@ end Random
 
 namespace IO
 
-variable {m : Type* → Type*} {m₀ : Type → Type}
+variable {m₀ : Type → Type}
 variable [Monad m] [MonadLiftT (ST RealWorld) m₀] [ULiftable m₀ m]
 
 /--

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.Cone.Dual
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inner dual cone of a set
 
@@ -41,15 +38,13 @@ Furthermore, the strict version `{y | ∀ x ∈ s, 0 < ⟪x, y⟫}` is a candida
 
 @[expose] public section
 
-open Set LinearMap Pointwise
-open scoped RealInnerProductSpace
+open Set
+open scoped RealInnerProductSpace Pointwise
 
-variable {R E F : Type*}
+variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
-  {s t : Set E} {x x₀ y : E}
-
-open Function
+  {s t : Set E} {x₀ y : E}
 
 namespace ProperCone
 
@@ -73,10 +68,10 @@ lemma innerDual_univ : innerDual (univ : Set E) = ⊥ :=
 @[gcongr] lemma innerDual_le_innerDual (h : t ⊆ s) : innerDual s ≤ innerDual t :=
   fun _y hy _x hx ↦ hy (h hx)
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The inner dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `fun y ↦ ⟪x, y⟫`. -/
 lemma innerDual_singleton (x : E) :
-    innerDual ({x} : Set E) = (positive ℝ ℝ).comap (innerSL ℝ x) := by ext; simp
+    innerDual ({x} : Set E) = (nonneg ℝ ℝ).comap (innerSL ℝ x) := by ext; simp
 
 lemma innerDual_union (s t : Set E) : innerDual (s ∪ t) = innerDual s ⊓ innerDual t :=
   le_antisymm (le_inf (fun _ hx _ hy ↦ hx <| .inl hy) fun _ hx _ hy ↦ hx <| .inr hy)
@@ -95,8 +90,8 @@ lemma innerDual_sUnion (S : Set (Set E)) : innerDual (⋃₀ S) = sInf (innerDua
 
 /-! ### Farkas' lemma and double dual of a cone in a Hilbert space -/
 
-/-- Geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem hyperplane_separation' (C : ProperCone ℝ E) (hx₀ : x₀ ∉ C) :
     ∃ y, (∀ x ∈ C, 0 ≤ ⟪x, y⟫) ∧ ⟪x₀, y⟫ < 0 := by
   obtain ⟨f, hf, hf₀⟩ := C.hyperplane_separation_point hx₀
@@ -110,8 +105,8 @@ theorem hyperplane_separation' (C : ProperCone ℝ E) (hx₀ : x₀ ∉ C) :
 
 open scoped InnerProductSpace
 
-/-- Relative geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Relative geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem relative_hyperplane_separation {C : ProperCone ℝ E} {f : E →L[ℝ] F} {b : F} :
     b ∈ C.map f ↔ ∀ y : F, f.adjoint y ∈ innerDual C → 0 ≤ ⟪b, y⟫_ℝ where
   mp := by

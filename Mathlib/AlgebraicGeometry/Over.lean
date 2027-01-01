@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.CategoryTheory.Comma.Over.OverClass
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Typeclasses for `S`-schemes and `S`-morphisms
 
@@ -31,7 +28,7 @@ universe u
 
 open CategoryTheory
 
-variable {X Y : Scheme.{u}} (f : X.Hom Y) (S : Scheme.{u})
+variable {X Y : Scheme.{u}} (S : Scheme.{u})
 
 /--
 `X.Over S` is the typeclass containing the data of a structure morphism `X ↘ S : X ⟶ S`.

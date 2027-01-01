@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally Free Sheaves
 
@@ -92,7 +89,7 @@ instance (I : Type u) : IsIso (free.generatingSections (R := R) I).π := by
   infer_instance
 
 variable [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}] [HasBinaryProducts C]
-  [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat]
+  [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

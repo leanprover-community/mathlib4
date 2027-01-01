@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Sieves.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The presheaf associated to a sieve
 
@@ -33,8 +30,6 @@ sieve, presheaf, Yoneda
 universe w v₁ u₁
 
 namespace CategoryTheory
-
-open Category
 
 variable {C : Type u₁} [Category.{v₁} C] {X : C}
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Over and under categories
 
@@ -94,7 +91,7 @@ theorem OverMorphism.ext {X : T} {U V : Over X} {f g : U ⟶ V} (h : f.left = g.
   CostructuredArrow.ext f g h
 
 @[to_dual (attr := simp)]
-theorem over_right (U : Over X) : U.right = ⟨⟨⟩⟩ := by simp only
+theorem over_right (U : Over X) : U.right = ⟨⟨⟩⟩ := by simp
 
 @[to_dual (attr := simp)]
 theorem id_left (U : Over X) : Hom.left (𝟙 U) = 𝟙 U.left :=

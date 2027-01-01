@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Base change properties for modules of linear maps
 
 * `IsBaseChange.linearMapRight`:
@@ -33,7 +30,8 @@ set_option doc.verso.suggestions false
 
 namespace IsBaseChange
 
-open LinearMap TensorProduct Module
+open LinearMap Module
+open scoped TensorProduct
 
 variable {R : Type*} [CommSemiring R]
     (S : Type*) [CommSemiring S] [Algebra R S]
@@ -211,7 +209,7 @@ theorem endHom_toMatrix (f : M →ₗ[R] M) :
       (f.toMatrix b b).map (algebraMap R S) := by
   ext i j
   simp only [toMatrix_apply, Matrix.map_apply]
-  simp only [basis_apply, endHom_comp_apply, basis_repr_comp_apply]
+  simp [basis_apply, endHom_comp_apply, basis_repr_comp_apply]
 
 end Matrix
 

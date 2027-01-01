@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `norm_num` extension for `Nat.sqrt`
 
 This module defines a `norm_num` extension for `Nat.sqrt`.
@@ -21,7 +18,8 @@ namespace Mathlib.Meta
 
 namespace NormNum
 
-open Qq Lean Elab.Tactic Mathlib.Meta.NormNum
+open Lean
+open scoped Qq
 
 lemma nat_sqrt_helper {x y r : ℕ} (hr : y * y + r = x) (hle : Nat.ble r (2 * y)) :
     Nat.sqrt x = y := by

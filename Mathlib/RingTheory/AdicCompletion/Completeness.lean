@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 import Mathlib.RingTheory.AdicCompletion.Topology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completeness of the Adic Completion for Finitely Generated Ideals
 
@@ -138,11 +135,11 @@ private lemma lsum_smul_comp_finsuppLEquivDirectSum_symm {ι : Type*} [Decidable
   ext
   -- simp [-algebraMap_smul, algebraMap_apply, -smul_eq_mul]
   simp only [algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, LinearMap.coe_comp,
-    coe_lsum, LinearMap.coe_smul, LinearMap.id_coe, LinearEquiv.coe_toLinearMap,
+    coe_lsum, FunLike.coe_smul, LinearMap.id_coe, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, finsuppLEquivDirectSum_symm_lof, Pi.smul_apply, id_eq, smul_zero,
-    sum_single_index, smul_eval,
-    mapQ_eq_factor, factor_eq_factor, of_apply, mkQ_apply, Ideal.Quotient.mk_eq_mk, mk_apply_coe,
-    sumEquivOfFintype_apply, sum_lof, map_mk, AdicCauchySequence.map_apply_coe, map_smul]
+    sum_single_index, smul_eval, mapQ_eq_factor, factor_eq_factor, of_apply, mkQ_apply,
+    Ideal.Quotient.mk_eq_mk, mk_apply_coe, sumEquivOfFintype_apply, sum_lof, map_mk,
+    AdicCauchySequence.map_apply_coe, map_smul]
   rw [← Ideal.Quotient.algebraMap_eq, algebraMap_smul]
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -165,7 +162,7 @@ theorem pow_smul_top_eq_ker_eval {n : ℕ} (h : I.FG) : I ^ n • ⊤ = (eval I 
     LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top_of_surjective _ <|
       Function.RightInverse.surjective (g := map I (finsuppLEquivDirectSum R M s)) (fun _ ↦ by
       simp [← LinearMap.comp_apply, map_comp]))]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   have : Function.Surjective ((lsum R fun i : s ↦ i.val • (LinearMap.id : M →ₗ[R] M)).codRestrict
     (I ^ n • ⊤) (fun _ ↦ by simp [← hs, span_smul_eq, smul_top_eq_range_lsum])) := by
     rw [← LinearMap.range_eq_top, LinearMap.range_codRestrict, ← hs, span_smul_eq,
@@ -193,7 +190,7 @@ theorem isAdicComplete (h : I.FG) : IsAdicComplete I (AdicCompletion I M) where
     simp [L]
 
 lemma ker_evalOneₐ_eq_map (fg : I.FG) :
-    RingHom.ker (evalOneₐ I).toRingHom = I.map (algebraMap R (AdicCompletion I R)) := by
+    (evalOneₐ I).ker = I.map (algebraMap R (AdicCompletion I R)) := by
   ext x
   trans x ∈ (AdicCompletion.eval I R 1).ker
   · have eq : I ^ 1 * ⊤ = I := by simp
@@ -214,8 +211,8 @@ instance {σ : Type*} [Finite σ] :
     simp_rw [Ideal.map_span, ← Set.range_comp]
     congr 2; ext1
     simp [AdicCompletion.algebraMap_apply, ← MvPolynomial.coe_X, toAdicCompletion_coe]
-  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv,
-    ← RingEquiv.toRingHom_eq_coe, this, IsAdicComplete.map_algebraMap_iff]
+  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv, this,
+    IsAdicComplete.map_algebraMap_iff]
   exact AdicCompletion.isAdicComplete (MvPolynomial.fg_idealOfVars σ R)
 
 end MvPowerSeries

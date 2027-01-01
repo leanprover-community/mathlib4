@@ -8,9 +8,6 @@ module
 public meta import Lean.Meta.Basic
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Datatypes for bicategory like structures
 
@@ -42,7 +39,7 @@ composition `η ≫ θ` of 2-morphisms `η` and `θ` in the monad `m`.
 
 public meta section
 
-open Lean Meta
+open Lean
 
 namespace Mathlib.Tactic
 

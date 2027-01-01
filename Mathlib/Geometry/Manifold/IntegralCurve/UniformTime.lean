@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform time lemma for the global existence of integral curves
 
@@ -21,7 +18,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.]
+* {cite "lee2012"}[J. M. Lee, _Introduction to Smooth Manifolds_]
 
 ## Tags
 
@@ -30,9 +27,7 @@ integral curve, vector field, global existence
 
 public section
 
-open scoped Topology
-
-open Function Set
+open Set
 
 open scoped Manifold
 
@@ -40,7 +35,7 @@ variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
-  [T2Space M] {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {s : Set ℝ} {t₀ : ℝ}
+  [T2Space M] {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {t₀ : ℝ}
 
 /-- This is the uniqueness theorem of integral curves applied to a real-indexed family of integral
 curves with the same starting point. -/

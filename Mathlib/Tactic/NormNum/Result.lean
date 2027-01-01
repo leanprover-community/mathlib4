@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Ring.Nat
 
 import Mathlib.Data.Int.Cast.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `Result` type for `norm_num`
 
@@ -33,7 +30,7 @@ universe u
 variable {α : Type u}
 
 open Lean
-open Lean.Meta Qq Lean.Elab
+open Lean.Meta Qq
 
 namespace Mathlib
 namespace Meta.NormNum

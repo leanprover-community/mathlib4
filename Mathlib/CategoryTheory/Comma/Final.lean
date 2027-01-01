@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Filtered.Final
 
 import Mathlib.CategoryTheory.Comma.StructuredArrow.CommaMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finality of Projections in Comma Categories
 
@@ -27,7 +24,7 @@ and `A` and `B` are filtered.
 
 ## References
 
-* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 3.4.3 -- 3.4.5
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 3.4.3–3.4.5
 -/
 
 public section
@@ -161,7 +158,6 @@ lemma map_final {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v
     {G : B ⥤ B'} {H : T ⥤ T'} (iL : F ⋙ L' ≅ L ⋙ H) (iR : G ⋙ R' ≅ R ⋙ H) [IsFiltered B]
     [R.Final] [R'.Final] [F.Final] [G.Final] :
     (Comma.map iL.hom iR.inv).Final := ⟨fun ⟨i₂, j₂, u₂⟩ => by
-  have := final_of_natIso iR
   rw [isConnected_iff_of_equivalence (StructuredArrow.commaMapEquivalence iL.hom iR.inv _)]
   have : StructuredArrow.map₂ u₂ iR.hom ≅ StructuredArrow.post j₂ G R' ⋙
       StructuredArrow.map₂ (G := 𝟭 _) (F := 𝟭 _) (R' := R ⋙ H) u₂ iR.hom ⋙

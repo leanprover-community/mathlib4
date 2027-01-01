@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Totally nonnegative matrices
 
@@ -44,7 +41,7 @@ public section
 namespace Matrix
 
 variable {ι κ R : Type*} [PartialOrder ι] [PartialOrder κ] [CommRing R] [PartialOrder R]
-  {M : Matrix ι ι R} {i j : ι} {f g : κ → ι}
+  {M : Matrix ι ι R} {f g : κ → ι}
 
 /-- A matrix is totally nonnegative if all its finite minors have nonnegative determinant. -/
 @[expose]

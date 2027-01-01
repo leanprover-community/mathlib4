@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Antisymmetrization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparability and incomparability relations
 

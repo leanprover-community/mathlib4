@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Group.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous monoid action
 
@@ -36,7 +33,8 @@ or `Filter.Tendsto.smul` that provide dot-syntax access to `ContinuousSMul`.
 
 public section
 
-open Topology Pointwise
+open Topology
+open scoped Pointwise
 
 open Filter
 

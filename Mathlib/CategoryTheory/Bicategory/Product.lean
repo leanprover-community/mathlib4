@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cartesian products of bicategories
 
@@ -28,7 +25,7 @@ We define:
 
 namespace CategoryTheory.Bicategory
 
-open CategoryTheory.Prod
+open scoped CategoryTheory.Prod
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

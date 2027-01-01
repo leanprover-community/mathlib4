@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 
 import Mathlib.Algebra.Module.Torsion.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orthogonal complement
 
@@ -217,7 +214,7 @@ section Orthogonal
 
 variable {K K₁ V V₁ V₂ : Type*}
 variable [Field K] [AddCommGroup V] [Module K V] [Field K₁] [AddCommGroup V₁] [Module K₁ V₁]
-  [AddCommGroup V₂] [Module K V₂] {J : K →+* K} {J₁ : K₁ →+* K} {J₁' : K₁ →+* K}
+  [AddCommGroup V₂] [Module K V₂] {J₁ : K₁ →+* K} {J₁' : K₁ →+* K}
 
 -- ↓ This lemma only applies in fields as we require `a * b = 0 → a = 0 ∨ b = 0`
 theorem span_singleton_inf_orthogonal_eq_bot (B : V₁ →ₛₗ[J₁] V₁ →ₛₗ[J₁'] V₂) (x : V₁)

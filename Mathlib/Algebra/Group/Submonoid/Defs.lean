@@ -9,9 +9,6 @@ module
 public import Mathlib.Algebra.Group.Subsemigroup.Defs
 public import Mathlib.Data.Set.Insert
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submonoids: definition
 
@@ -58,7 +55,7 @@ variable {M : Type*} {N : Type*}
 
 section NonAssoc
 
-variable [MulOneClass M] {s : Set M}
+variable [MulOneClass M]
 
 /-- `OneMemClass S M` says `S` is a type of subsets `s ≤ M`, such that `1 ∈ s` for all `s`. -/
 class OneMemClass (S : Type*) (M : outParam Type*) [One M] [SetLike S M] : Prop where
@@ -235,7 +232,7 @@ instance : Top (Submonoid M) :=
 @[to_additive /-- The trivial `AddSubmonoid` `{0}` of an `AddMonoid` `M`. -/]
 instance : Bot (Submonoid M) :=
   ⟨{  carrier := {1}
-      one_mem' := Set.mem_singleton 1
+      one_mem' := Set.mem_singleton_self 1
       mul_mem' := fun ha hb => by
         push _ ∈ _ at *
         rw [ha, hb, mul_one] }⟩
@@ -313,8 +310,6 @@ end Submonoid
 namespace MonoidHom
 
 variable [MulOneClass N]
-
-open Submonoid
 
 /-- The submonoid of elements `x : M` such that `f x = g x` -/
 @[to_additive /-- The additive submonoid of elements `x : M` such that `f x = g x` -/]

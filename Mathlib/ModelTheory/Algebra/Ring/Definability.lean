@@ -10,9 +10,6 @@ public import Mathlib.ModelTheory.Definability
 public import Mathlib.RingTheory.MvPolynomial.FreeCommRing
 public import Mathlib.RingTheory.Nullstellensatz
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definable Subsets in the language of rings
 
@@ -25,7 +22,7 @@ namespace FirstOrder
 
 namespace Ring
 
-open MvPolynomial Language BoundedFormula
+open MvPolynomial Language
 
 theorem mvPolynomial_zeroLocus_definable {ι K : Type*} [Field K]
     [CompatibleRing K] (S : Finset (MvPolynomial ι K)) :

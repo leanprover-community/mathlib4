@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrix algebra is an Azumaya algebra over R
 
@@ -58,8 +55,7 @@ lemma AlgHom.mulLeftRightMatrix.comp_inv :
   apply (Matrix.stdBasis _ _ _).ext
   intro ⟨i, j⟩
   simp only [LinearMap.coe_comp, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply, map_sum,
-    map_smul, stdBasis_eq_single, LinearMap.coe_sum, Finset.sum_apply,
-    LinearMap.smul_apply, LinearMap.id_coe, id_eq]
+    map_smul, stdBasis_eq_single, sum_apply, smul_apply, LinearMap.id_coe, id_eq]
   ext k l
   simp [Matrix.sum_apply, Matrix.mul_apply, single, Fintype.sum_prod_type, ite_and]
 

@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Case bash on variables in finite intervals
 
@@ -31,7 +28,7 @@ public meta section
 
 namespace Mathlib.Tactic
 
-open Lean Meta Elab Term Qq Int
+open Lean Meta Elab Qq
 
 namespace IntervalCases
 

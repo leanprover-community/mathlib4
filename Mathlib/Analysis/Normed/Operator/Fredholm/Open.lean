@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The set of Fredholm operators is open, and the index is locally constant
 
@@ -32,7 +29,8 @@ a neighborhood of `T₀`.
 
 @[expose] public noncomputable section
 
-open Topology Submodule Module LinearMap
+open Submodule Module LinearMap
+open scoped Topology
 
 namespace ContinuousLinearMap
 

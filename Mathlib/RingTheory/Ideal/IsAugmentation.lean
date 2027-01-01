@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Augmentation ideals
 
 * `Ideal.IsAugmentation` :  An ideal `I` of an `A`-algebra `S` is an augmentation ideal
@@ -24,8 +21,6 @@ set_option doc.verso.suggestions false
 namespace Ideal
 
 variable (R : Type*) [CommSemiring R] {A : Type*}
-
-open Submodule Subalgebra
 
 /-- An ideal `I` of an `R`-algebra `A` is an augmentation ideal
 if its underlying module is a complement to `1 : Submodule R A`. -/

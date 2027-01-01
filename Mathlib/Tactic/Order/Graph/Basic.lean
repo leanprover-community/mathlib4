@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Util.AtomM
 public import Mathlib.Tactic.Order.CollectFacts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Graphs for the `order` tactic
 
@@ -22,7 +19,7 @@ public meta section
 
 namespace Mathlib.Tactic.Order
 
-open Lean Expr Meta
+open Lean Meta
 
 /-- An edge in a graph. In the `order` tactic, the `proof` field stores the of
 `atoms[src] ≤ atoms[dst]`. -/

@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Tactic.Recover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.unusedTactic false
 
 /-- problematic tactic for testing recovery -/

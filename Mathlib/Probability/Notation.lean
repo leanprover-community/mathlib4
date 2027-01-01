@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Notations for probability theory
 
 This file defines the following notations, for functions `X,Y`, measures `P, Q` defined on a
@@ -37,10 +34,6 @@ or `open ProbabilityTheory`.
 -/
 
 public section
-
-open MeasureTheory
-
-open scoped MeasureTheory
 
 /-- `𝔼[f | m]` is the conditional expectation of `f` with respect to `m`. -/
 scoped[ProbabilityTheory] notation "𝔼[" X " | " m "]" =>

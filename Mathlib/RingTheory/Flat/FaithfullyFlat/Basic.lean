@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Flat.Stability
 
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Faithfully flat modules
 
@@ -53,7 +50,8 @@ A module `M` over a commutative ring `R` is _faithfully flat_ if it is flat and 
 
 universe u v
 
-open TensorProduct DirectSum
+open TensorProduct
+open scoped DirectSum
 
 namespace Module
 
@@ -282,7 +280,7 @@ lemma range_le_ker_of_exact_rTensor [fl : FaithfullyFlat R M]
     (ex : Function.Exact (l12.rTensor M) (l23.rTensor M)) :
     LinearMap.range l12 ≤ LinearMap.ker l23 := by
   -- let `n1 ∈ N1`. We need to show `l23 (l12 n1) = 0`. Suppose this is not the case.
-  rintro _ ⟨n1, rfl⟩
+  rintro - ⟨n1, rfl⟩
   rw [LinearMap.mem_ker]
   by_contra! hn1
   -- Let `E` be the submodule spanned by `l23 (l12 n1)`. Then because `l23 (l12 n1) ≠ 0`, we have
@@ -389,7 +387,7 @@ variable {N N' : Type*} [AddCommGroup N] [AddCommGroup N'] [Module R N] [Module 
 lemma lTensor_injective_iff_injective [Module.FaithfullyFlat R M] :
     Function.Injective (f.lTensor M) ↔ Function.Injective f := by
   rw [← LinearMap.exact_zero_iff_injective (M ⊗[R] Unit), ← LinearMap.exact_zero_iff_injective Unit]
-  conv_rhs => rw [← lTensor_exact_iff_exact R M]
+  conv_rhs => rw [← FunLike.coe_zero (F := Unit →ₗ[R] N), ← lTensor_exact_iff_exact R M]
   simp
 
 @[simp]
@@ -397,7 +395,7 @@ lemma lTensor_surjective_iff_surjective [Module.FaithfullyFlat R M] :
     Function.Surjective (f.lTensor M) ↔ Function.Surjective f := by
   rw [← LinearMap.exact_zero_iff_surjective (M ⊗[R] Unit),
     ← LinearMap.exact_zero_iff_surjective Unit]
-  conv_rhs => rw [← lTensor_exact_iff_exact R M]
+  conv_rhs => rw [← FunLike.coe_zero (F := N' →ₗ[R] Unit), ← lTensor_exact_iff_exact R M]
   simp
 
 @[simp]
@@ -554,7 +552,7 @@ end linearMap
 
 section trans
 
-open TensorProduct LinearMap
+open LinearMap
 
 variable (R : Type*) [CommRing R]
 variable (S : Type*) [CommRing S] [Algebra R S]

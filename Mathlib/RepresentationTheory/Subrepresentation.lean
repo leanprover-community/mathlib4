@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subrepresentations
 
@@ -39,11 +36,10 @@ namespace Subrepresentation
 section non_comm
 
 variable [Semiring A] [Monoid G] [AddCommMonoid W] [Module A W] {ρ : Representation A G W}
-  [AddCommMonoid M] [Module A[G] M]
 
 lemma toSubmodule_injective :
     Function.Injective (toSubmodule : Subrepresentation ρ → Submodule A W) := by
-  rintro ⟨_, _⟩
+  rintro ⟨-, -⟩
   congr!
 
 @[simp]

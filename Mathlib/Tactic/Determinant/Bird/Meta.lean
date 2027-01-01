@@ -9,9 +9,6 @@ public meta import Mathlib.Util.Qq
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs
 public import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Reification support for the determinant tactic
 

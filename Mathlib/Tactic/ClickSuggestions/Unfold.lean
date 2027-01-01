@@ -9,9 +9,6 @@ public import Mathlib.Tactic.ClickSuggestions.Util
 
 import ProofWidgets.Component.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interactive unfolding
 
@@ -57,7 +54,7 @@ So, all such results are filtered out. This is implemented with `isUserFriendly`
 
 meta section
 
-open Lean Meta ProofWidgets
+open Lean Meta
 
 namespace Mathlib.Tactic.ClickSuggestions
 

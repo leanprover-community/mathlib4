@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The canonical topology on a category
 
@@ -31,10 +28,10 @@ equivalently it is subcanonical iff every representable presheaf is a sheaf.
 
 ## References
 
-* https://ncatlab.org/nlab/show/canonical+topology
-* https://ncatlab.org/nlab/show/subcanonical+coverage
-* https://stacks.math.columbia.edu/tag/00Z9
-* https://math.stackexchange.com/a/358709/
+* {url}`https://ncatlab.org/nlab/show/canonical+topology`
+* {url}`https://ncatlab.org/nlab/show/subcanonical+coverage`
+* {url}`https://stacks.math.columbia.edu/tag/00Z9`
+* {url}`https://math.stackexchange.com/a/358709/`
 -/
 
 @[expose] public section
@@ -43,11 +40,11 @@ universe w v u
 
 namespace CategoryTheory
 
-open CategoryTheory Category Limits Sieve
+open Sieve
 
 variable {C : Type u} [Category.{v} C]
 
-variable {P : Cᵒᵖ ⥤ Type w} {X : C} (J : GrothendieckTopology C)
+variable {P : Cᵒᵖ ⥤ Type w} (J : GrothendieckTopology C)
 
 namespace Sheaf
 
@@ -88,7 +85,7 @@ theorem sheaf_for_finestTopology (Ps : Set (Cᵒᵖ ⥤ Type w)) (h : P ∈ Ps) 
 lemma mem_finestTopology_of_forall_isSheafFor {Ps : Set (Cᵒᵖ ⥤ Type w)} {X : C} {S : Sieve X}
     (H : ∀ P ∈ Ps, ∀ ⦃Y : C⦄ (f : Y ⟶ X), Presieve.IsSheafFor P (S.pullback f).arrows) :
     S ∈ finestTopology Ps X := by
-  rintro _ ⟨⟨_, _, ⟨P, hP, rfl⟩, rfl⟩, rfl⟩ Y f
+  rintro - ⟨⟨-, -, ⟨P, hP, rfl⟩, rfl⟩, rfl⟩ Y f
   exact H P hP _
 
 /--

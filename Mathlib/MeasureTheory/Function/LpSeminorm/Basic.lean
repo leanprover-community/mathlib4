@@ -14,9 +14,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Data.Fintype.Order
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic theorems about ℒp space
 -/
@@ -25,9 +22,9 @@ public section
 
 open TopologicalSpace MeasureTheory Filter
 
-open scoped NNReal ENNReal Topology ComplexConjugate
+open scoped NNReal ENNReal
 
-variable {α ε ε' ε'' E F G : Type*} {m m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ ν : Measure α}
+variable {α ε ε' ε'' E F G : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ ν : Measure α}
   [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G] [ENorm ε]
   [TopologicalSpace ε] [ENorm ε'] [ENorm ε'']
 
