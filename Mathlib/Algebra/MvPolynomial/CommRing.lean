@@ -73,8 +73,8 @@ protected theorem coeff_sub (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
 @[simp] lemma support_neg : (-p).support = p.support := by ext; simp
 
 theorem support_sub [DecidableEq σ] (p q : MvPolynomial σ R) :
-    (p - q).support ⊆ p.support ∪ q.support :=
-  Finsupp.support_sub
+    (p - q).support ⊆ p.support ∪ q.support := by
+  simpa [support] using Finsupp.support_sub
 
 variable {σ} (p)
 
