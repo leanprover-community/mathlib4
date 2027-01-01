@@ -23,7 +23,7 @@ In this case, V- and H-cones are known as polyhedral cones.
 
 ## Main declarations
 
-- `PointedCone.DualFG` expresses that a cone is the dual of a finite set.
+* `PointedCone.DualFG` expresses that a cone is the dual of a finite set.
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ lemma DualFG.iff_exists_fg_dual {C : PointedCone R N} :
     C.DualFG p ↔ ∃ D : PointedCone R M, D.FG ∧ dual p D = C where
   mp h := h.exists_fg_dual
   mpr := by
-    rintro ⟨_, ⟨s, rfl⟩, rfl⟩
+    rintro ⟨-, ⟨s, rfl⟩, rfl⟩
     use s; simp
 
 /-- A dually finitely generated cone is dually finitely generated w.r.t. the identity pairing. -/

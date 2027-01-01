@@ -30,7 +30,8 @@ import Mathlib.RingTheory.Noetherian.Nilpotent
 
 ## References
 
-* [F. Lorenz, *Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics*][Lorenz2008]
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+  Topics_]
 -/
 
 public section
@@ -65,7 +66,7 @@ variable [IsSemiprimaryRing R]
   induction n generalizing M with
   | zero => rw [Jac.pow_zero, Ideal.one_eq_top] at hn; exact this (le_top.trans hn)
   | succ n ih => ?_
-  obtain _ | n := n
+  obtain - | n := n
   · rw [Jac.pow_one] at hn; exact this hn
   refine h1 _ (ih _ ?_) (ih _ ?_)
   · rwa [← Submodule.annihilator_top, Submodule.le_annihilator_iff, Jac.pow_succ,
@@ -114,7 +115,7 @@ theorem isNoetherian_iff_finite_of_jacobson_fg (fg : (Ring.jacobson R).FG) :
     (P := fun M ↦ Module.Finite R M → IsNoetherian R M)
     (fun M _ _ _ _ _ _ ↦ (IsSemisimpleModule.finite_tfae.out 1 2).mp)
     fun M _ _ _ _ hs hq fin ↦ (isNoetherian_iff_submodule_quotient (Ring.jacobson R • ⊤)).mpr
-      ⟨hs (.of_fg (.smul fg fin.1)), hq inferInstance⟩⟩
+      ⟨hs (.of_fg (.smul fg fin.fg_top)), hq inferInstance⟩⟩
 
 theorem isNoetherianRing_iff_jacobson_fg : IsNoetherianRing R ↔ (Ring.jacobson R).FG :=
   ⟨fun _ ↦ IsNoetherian.noetherian .., fun fg ↦
@@ -138,11 +139,11 @@ theorem isArtinianRing_iff_isFiniteLength : IsArtinianRing R ↔ IsFiniteLength 
     fun h ↦ (isFiniteLength_iff_isNoetherian_isArtinian.mp h).2⟩
 
 @[stacks 00JB "A ring is Artinian if and only if it has finite length as a module over itself.
-**Any such ring is both Artinian and Noetherian.**"]
+*Any such ring is both Artinian and Noetherian.*"]
 instance [IsArtinianRing R] : IsNoetherianRing R := ((IsArtinianRing.tfae R R).out 3 2).mp ‹_›
 
 /-- A finitely generated Artinian module over a commutative ring is Noetherian. This is not
-necessarily the case over a noncommutative ring, see https://mathoverflow.net/a/61700. -/
+necessarily the case over a noncommutative ring, see {url}`https://mathoverflow.net/a/61700`. -/
 theorem isNoetherian_of_finite_isArtinian {R} [CommRing R] [Module R M]
     [Module.Finite R M] [IsArtinian R M] : IsNoetherian R M := by
   obtain ⟨s, fin, span⟩ := Submodule.fg_def.mp (Module.finite_def.mp ‹_›)
@@ -165,8 +166,9 @@ theorem IsNoetherianRing.isArtinianRing_of_krullDimLE_zero {R} [CommRing R]
   let Spec := {I : Ideal R | I.IsPrime}
   have : Finite Spec :=
     (minimalPrimes.finite_of_isNoetherianRing R).subset Ideal.mem_minimalPrimes_of_krullDimLE_zero
-  have (I : Spec) : I.1.IsPrime := I.2
-  have (I : Spec) : IsSemisimpleRing (R ⧸ I.1) := let _ := Ideal.Quotient.field I.1; inferInstance
+  have (I : Spec) : I.val.IsPrime := I.property
+  have (I : Spec) : IsSemisimpleRing (R ⧸ I.val) :=
+    let _ := Ideal.Quotient.field I.val; inferInstance
   have : IsSemisimpleRing (R ⧸ Ring.jacobson R) := by
     rw [eq, nilradical_eq_sInf, sInf_eq_iInf']
     exact (Ideal.quotientInfRingEquivPiQuotient _ fun I J ne ↦

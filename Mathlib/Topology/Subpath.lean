@@ -29,7 +29,7 @@ Prove that `Path.truncateOfLE` and `Path.subpath` are reparameterizations of eac
 
 @[expose] public noncomputable section
 
-open Fin Function Set unitInterval
+open Fin Set unitInterval
 
 variable {X : Type*} [TopologicalSpace X] {a b : X}
 
@@ -197,7 +197,6 @@ theorem concat_one (p : Fin 2 → X) (F) :
 theorem concat_two (p : Fin 3 → X) (F) :
     Homotopic (concat p F) ((F 0).trans (F 1)) := by
   simpa [concat_succ] using hcomp ⟨Homotopy.reflTrans _⟩ (refl _)
-
 
 /-- Alternative to `Path.Homotopy.concatHcomp` in terms of `Path.Homotopic`. -/
 theorem concat_hcomp (p : Fin (n + 1) → X) (F G : (k : Fin n) → Path (p k.castSucc) (p k.succ))

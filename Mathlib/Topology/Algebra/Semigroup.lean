@@ -19,7 +19,6 @@ We also state a corresponding lemma guaranteeing that a subset of `M` contains a
 
 public section
 
-
 /-- Any nonempty compact Hausdorff semigroup where right-multiplication is continuous contains
 an idempotent, i.e. an `m` such that `m * m = m`. -/
 @[to_additive
@@ -40,9 +39,9 @@ theorem exists_idempotent_of_compact_t2_of_continuous_mul_left {M} [Nonempty M] 
     have scaling_eq_self : (· * m) '' N = N := by
       apply hN.eq_of_subset
       · refine ⟨(continuous_const_mul m).isClosedMap _ N_closed, ⟨_, ⟨m, hm, rfl⟩⟩, ?_⟩
-        rintro _ ⟨m'', hm'', rfl⟩ _ ⟨m', hm', rfl⟩
+        rintro - ⟨m'', hm'', rfl⟩ - ⟨m', hm', rfl⟩
         exact ⟨m'' * m * m', N_mul _ (N_mul _ hm'' _ hm) _ hm', mul_assoc _ _ _⟩
-      · rintro _ ⟨m', hm', rfl⟩
+      · rintro - ⟨m', hm', rfl⟩
         exact N_mul _ hm' _ hm
     /- In particular, this means that `m' * m = m` for some `m'`. We now use minimality again
        to show that this holds for all `m' ∈ N`. -/
@@ -84,11 +83,11 @@ theorem exists_idempotent_in_compact_subsemigroup {M} [Semigroup M] [Topological
     ∃ m ∈ s, m * m = m := by
   let M' := { m // m ∈ s }
   let : Semigroup M' :=
-    { mul := fun p q => ⟨p.1 * q.1, s_add _ p.2 _ q.2⟩
+    { mul := fun p q => ⟨p.val * q.val, s_add _ p.property _ q.property⟩
       mul_assoc := fun p q r => Subtype.ext (mul_assoc _ _ _) }
   have : CompactSpace M' := isCompact_iff_compactSpace.mp s_compact
   have : Nonempty M' := nonempty_subtype.mpr snemp
   have : ∀ p : M', Continuous (· * p) := fun p =>
-    ((continuous_const_mul p.1).comp continuous_subtype_val).subtype_mk _
+    ((continuous_const_mul p.val).comp continuous_subtypeVal).subtype_mk _
   obtain ⟨⟨m, hm⟩, idem⟩ := exists_idempotent_of_compact_t2_of_continuous_mul_left this
   exact ⟨m, hm, Subtype.ext_iff.mp idem⟩

@@ -18,14 +18,16 @@ any small family of regular cardinals, there exists a regular cardinal
 that is sharply greater than all the cardinals in the family.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory Limits
+open CategoryTheory
 
 namespace CategoryTheory.CardinalDirectedPoset.SetCardinalLT
 

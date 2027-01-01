@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.SetTheory.Cardinal.Free
 
-
 /-!
 # Cardinality of free algebras
 

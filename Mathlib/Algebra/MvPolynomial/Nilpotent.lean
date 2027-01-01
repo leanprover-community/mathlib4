@@ -12,9 +12,10 @@ public import Mathlib.RingTheory.Polynomial.Nilpotent
 # Nilpotents and units in multivariate polynomial rings
 
 We prove that
-- `MvPolynomial.isNilpotent_iff`:
+
+* `MvPolynomial.isNilpotent_iff`:
   A multivariate polynomial is nilpotent iff all its coefficients are.
-- `MvPolynomial.isUnit_iff`:
+* `MvPolynomial.isUnit_iff`:
   A multivariate polynomial is invertible iff its constant term is invertible
   and its other coefficients are nilpotent.
 -/
@@ -70,7 +71,7 @@ theorem isUnit_iff : IsUnit P ↔ IsUnit (P.coeff 0) ∧ ∀ i ≠ 0, IsNilpoten
     simp [Finsupp.equivMapDomain_eq_mapDomain, -Equiv.optionSubtypeNe_symm_apply,
       coeff_rename_mapDomain _ (Equiv.optionSubtypeNe i).symm.injective]
   · have : IsNilpotent (P - C (P.coeff 0)) := by
-      simp +contextual [isNilpotent_iff, apply_ite, eq_comm, h₂]
+      simp +contextual [isNilpotent_iff, apply_ite, h₂]
     simpa using this.isUnit_add_right_of_commute (h₁.map C) (.all _ _)
 
 instance : IsLocalHom (C : _ →+* MvPolynomial σ R) where

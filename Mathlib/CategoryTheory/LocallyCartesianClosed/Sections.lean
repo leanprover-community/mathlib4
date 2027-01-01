@@ -26,7 +26,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory CartesianMonoidalCategory MonoidalClosed
+open Limits MonoidalCategory CartesianMonoidalCategory MonoidalClosed
 
 section Sections
 
@@ -51,7 +51,8 @@ open ChosenPullbacksAlong
 
 variable (I) [ChosenPullbacksAlong (curryRightUnitorHom I)]
 
-/-- The functor mapping an object `X : Over I` to the object of sections of `X` over `I`, defined
+/--
+The functor mapping an object `X : Over I` to the object of sections of `X` over `I`, defined
 by the following pullback diagram. The functor's mapping of morphisms is induced by `pullbackMap`,
 that is by the universal property of chosen pullbacks.
 
@@ -70,8 +71,6 @@ def sections : Over I ⥤ C where
     (by simp [← Functor.map_comp]) (by cat_disch)
 
 variable {I}
-
-open ChosenPullbacksAlong
 
 variable [BraidedCategory C]
 

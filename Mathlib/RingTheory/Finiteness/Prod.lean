@@ -15,13 +15,9 @@ import Mathlib.LinearAlgebra.Prod
 
 public section
 
-open Function (Surjective)
-
 namespace Submodule
 
 variable {R : Type*} {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
-
-open Set
 
 variable {P : Type*} [AddCommMonoid P] [Module R P]
 
@@ -45,7 +41,7 @@ variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R
 instance prod [hM : Module.Finite R M] [hN : Module.Finite R N] : Module.Finite R (M × N) :=
   ⟨by
     rw [← Submodule.prod_top]
-    exact hM.1.prod hN.1⟩
+    exact hM.fg_top.prod hN.fg_top⟩
 
 end Finite
 

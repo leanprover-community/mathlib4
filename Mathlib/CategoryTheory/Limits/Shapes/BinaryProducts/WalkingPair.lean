@@ -16,6 +16,7 @@ A convenience method `pair X Y`, for `X, Y` objects of some category `C`, constr
 functor from the walking pair, hitting the given objects.
 
 ## References
+
 * [Stacks: Products of pairs](https://stacks.math.columbia.edu/tag/001R)
 * [Stacks: coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
 -/
@@ -23,8 +24,6 @@ functor from the walking pair, hitting the given objects.
 @[expose] public section
 
 universe v v₁ u u₁ u₂
-
-open CategoryTheory
 
 namespace CategoryTheory.Limits
 
@@ -94,6 +93,7 @@ theorem WalkingPair.equivBool_symm_apply_false : WalkingPair.equivBool.symm fals
 variable {C : Type u}
 
 /-- The function on the walking pair, sending the two points to `X` and `Y`. -/
+@[implicit_reducible]
 def pairFunction (X Y : C) : WalkingPair → C := fun j => WalkingPair.casesOn j X Y
 
 @[simp]

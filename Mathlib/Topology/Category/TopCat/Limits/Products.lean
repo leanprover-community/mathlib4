@@ -292,7 +292,7 @@ theorem binaryCofan_isColimit_iff {X Y : TopCat.{u}} (c : BinaryCofan X Y) :
             · exact g.hom.continuous_toFun
             · apply Continuous.comp (by fun_prop)
               rw [IsEmbedding.subtypeVal.isInducing.continuous_iff]
-              exact continuous_subtype_val
+              exact continuous_subtypeVal
           · change IsOpen (Set.range c.inl)ᶜ
             rw [← eq_compl_iff_isCompl.mpr h₃.symm]
             exact h₂.isOpen_range
@@ -306,8 +306,8 @@ theorem binaryCofan_isColimit_iff {X Y : TopCat.{u}} (c : BinaryCofan X Y) :
         · congrm g $(Equiv.ofInjective_symm_apply ..)
         · rintro ⟨y, e⟩
           have : c.inr x ∈ Set.range c.inl ⊓ Set.range c.inr := ⟨⟨_, e⟩, ⟨_, rfl⟩⟩
-          rwa [disjoint_iff.mp h₃.1] at this
-      · rintro T _ _ m rfl rfl
+          rwa [disjoint_iff.mp h₃.disjoint] at this
+      · rintro T - - m rfl rfl
         ext x
         change m x = dite _ _ _
         split_ifs <;> exact congr_arg _ (Equiv.apply_ofInjective_symm _ ⟨_, _⟩).symm

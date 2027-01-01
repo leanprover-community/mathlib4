@@ -14,8 +14,9 @@ import Mathlib.Topology.Category.LightProfinite.Injective
 # The free light condensed `R`-module `R[ℕ∪∞]` is internally projective
 -/
 
-open CategoryTheory Category Functor LightProfinite OnePoint LightCondensed
-  MonoidalCategory CartesianMonoidalCategory CompHausLike
+open CategoryTheory Category Functor LightProfinite LightCondensed CartesianMonoidalCategory
+  CompHausLike
+open scoped OnePoint MonoidalCategory
 
 variable (R : Type) [CommRing R]
 -- `R` is in `Type` because `ℕ∪∞` currently only exists in `LightProfinite.{0}`.
@@ -161,7 +162,7 @@ lemma y_apply (π : T → S × OnePoint X) (x : S' π) : y π x = (π (x.val ∞
 lemma y_continuous [TopologicalSpace S] [TopologicalSpace T]
     [TopologicalSpace X] (π : T → S × OnePoint X) (hπ : Continuous π := by fun_prop) :
     Continuous (y π) :=
-  continuous_fst.comp <| hπ.comp <| continuous_subtype_val.comp <|
+  continuous_fst.comp <| hπ.comp <| continuous_subtypeVal.comp <|
     (continuous_apply _).comp (by fun_prop)
 
 lemma y_surjective (π : T → S × OnePoint X) (hπ : π.Surjective) :

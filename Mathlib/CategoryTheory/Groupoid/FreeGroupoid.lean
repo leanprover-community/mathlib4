@@ -17,11 +17,11 @@ extension as a functor from the free groupoid, and proves uniqueness of this ext
 
 Given the type `V` and a quiver instance on `V`:
 
-- `Quiver.FreeGroupoid V`: a type synonym for `V`.
-- `Quiver.FreeGroupoid.instGroupoid`: the `Groupoid` instance on `Quiver.FreeGroupoid V`.
-- `lift`: the lifting of a prefunctor from `V` to `V'` where `V'` is a groupoid, to a functor.
+* `Quiver.FreeGroupoid V`: a type synonym for `V`.
+* `Quiver.FreeGroupoid.instGroupoid`: the `Groupoid` instance on `Quiver.FreeGroupoid V`.
+* `lift`: the lifting of a prefunctor from `V` to `V'` where `V'` is a groupoid, to a functor.
   `Quiver.FreeGroupoid V ⥤ V'`.
-- `lift_spec` and `lift_unique`: the proofs that, respectively, `lift` indeed is a lifting
+* `lift_spec` and `lift_unique`: the proofs that, respectively, `lift` indeed is a lifting
   and is the unique one.
 
 ## Implementation notes
@@ -31,8 +31,6 @@ and finally quotienting by the reducibility relation.
 -/
 
 @[expose] public section
-
-open Set Function
 
 namespace Quiver
 
@@ -63,15 +61,12 @@ protected def FreeGroupoid (V) [Q : Quiver V] :=
 
 namespace FreeGroupoid
 
-open Quiver
-
 instance {V} [Quiver V] [Nonempty V] : Nonempty (Quiver.FreeGroupoid V) := by
   inhabit V; exact ⟨⟨@default V _⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem congr_reverse {X Y : Paths <| Quiver.Symmetrify V} (p q : X ⟶ Y) :
     HomRel.CompClosure redStep p q → HomRel.CompClosure redStep p.reverse q.reverse := by
-  rintro ⟨_, _, XW, _, _, WY, _, _, f⟩
+  rintro ⟨-, -, XW, -, -, WY, -, -, f⟩
   have : HomRel.CompClosure redStep (WY.reverse ≫ 𝟙 _ ≫ XW.reverse)
       (WY.reverse ≫ (f.toPath ≫ (Quiver.reverse f).toPath) ≫ XW.reverse) := by
     constructor
@@ -80,7 +75,6 @@ theorem congr_reverse {X Y : Paths <| Quiver.Symmetrify V} (p q : X ⟶ Y) :
     Quiver.Path.reverse_comp, Quiver.reverse_reverse, Quiver.Path.reverse_toPath,
     Quiver.Path.comp_assoc] using this
 
-set_option backward.isDefEq.respectTransparency.types false in
 open Relation in
 theorem congr_comp_reverse {X Y : Paths <| Quiver.Symmetrify V} (p : X ⟶ Y) :
     Quot.mk (@HomRel.CompClosure _ _ redStep _ _) (p ≫ p.reverse) =

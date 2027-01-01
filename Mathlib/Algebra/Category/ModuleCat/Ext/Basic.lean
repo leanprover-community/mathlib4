@@ -18,8 +18,6 @@ public section
 
 universe v u
 
-open LinearMap CategoryTheory
-
 variable {R : Type u} [CommRing R]
 
 variable {M N : Type v} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
