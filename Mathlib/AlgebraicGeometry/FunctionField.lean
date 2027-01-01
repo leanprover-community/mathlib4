@@ -91,9 +91,7 @@ noncomputable instance stalkFunctionFieldAlgebra [IrreducibleSpace X] (x : X) :
 instance functionField_isScalarTower [IrreducibleSpace X] (U : X.Opens) (x : U)
     [Nonempty U] : IsScalarTower Γ(X, U) (X.presheaf.stalk x) X.functionField := by
   apply IsScalarTower.of_algebraMap_eq'
-  simp_rw [RingHom.algebraMap_toAlgebra]
-  change _ = (X.presheaf.germ U x x.property ≫ _).hom
-  rw [X.presheaf.germ_stalkSpecializes]
+  simp [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp]
 
 @[simp]
 lemma Scheme.algebraMap_germ_eq_germToFunctionField [IrreducibleSpace X]
@@ -135,8 +133,7 @@ theorem IsAffineOpen.primeIdealOf_genericPoint {X : Scheme} [IsIntegral X] {U : 
         ⟨genericPoint X,
           ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using h)⟩ =
       genericPoint (Spec Γ(X, U)) := by
-  delta IsAffineOpen.primeIdealOf
-  rw [← genericPoint_eq_of_isOpenImmersion hU.isoSpec.hom]
+  rw [IsAffineOpen.primeIdealOf, ← genericPoint_eq_of_isOpenImmersion hU.isoSpec.hom]
   congr 1
   exact Subtype.ext (genericPoint_eq_of_isOpenImmersion U.ι).symm
 
