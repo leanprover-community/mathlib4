@@ -5,9 +5,8 @@ Authors: Thomas Browning
 -/
 module
 
-public import Mathlib.Analysis.Complex.Polynomial.Basic
-public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.FieldTheory.PolynomialGaloisGroup
+public import Mathlib.GroupTheory.GroupAction.Transitive
 public import Mathlib.GroupTheory.Perm.ClosureSwap
 public import Mathlib.NumberTheory.NumberField.ExistsRamified
 
@@ -26,6 +25,10 @@ polynomial whose roots have at most one collision modulo each maximal ideal.
 
 Such polynomials are called _Morse functions_ in Section 4.4 of
 {cite "serre-galois"}[Serre 2008].
+
+## TODO
+
+* Show that the Selmer polynomials `X ^ n - X - 1` have Galois group `S_n`.
 
 ## References
 
@@ -93,22 +96,21 @@ theorem Splits.surjective_toPermHom_of_iSup_inertia_eq_top
   · simpa [Subgroup.closure_iUnion]
 
 open NumberField in
-attribute [local instance] Gal.splits_ℚ_ℂ in
 /-- If the roots of an irreducible monic polynomial `f₀` have at most one collision in each
-finite residue field, then the Galois group surjects onto the symmetric group `S_n`.
-
+finite residue field, then the Galois group is the full symmetric group `S_n`.
 Such polynomials are called _Morse functions_ in Section 4.4 of
 {cite "serre-galois"}[Serre 2008]. -/
-theorem bijective_toPermHom_of_natDegree_le_ncard_rootSet_of_splits
+theorem Gal.galActionHom_bijective_of_natDegree_le_ncard_rootSet_of_splits
     (f₀ : ℤ[X]) (hif₀ : Irreducible f₀) (hmf₀ : f₀.Monic)
     (h : ∀ (F : Type) [Field F] [Finite F], (f₀.map (algebraMap ℤ F)).Splits →
-      f₀.natDegree ≤ (f₀.rootSet F).ncard + 1) :
-    Function.Bijective (Gal.galActionHom (f₀.map (algebraMap ℤ ℚ)) ℂ) := by
+      f₀.natDegree ≤ (f₀.rootSet F).ncard + 1) (L : Type*) [Field L] [Algebra ℚ L]
+      [Fact ((f₀.map (algebraMap ℤ ℚ)).map (algebraMap ℚ L)).Splits] :
+    Function.Bijective (Gal.galActionHom (f₀.map (algebraMap ℤ ℚ)) L) := by
   let f : ℚ[X] := f₀.map (algebraMap ℤ ℚ)
   let K := f.SplittingField
   let R := 𝓞 K
   let G := f.Gal
-  refine ⟨Gal.galActionHom_injective (f₀.map (algebraMap ℤ ℚ)) ℂ, ?_⟩
+  refine ⟨Gal.galActionHom_injective f L, ?_⟩
   have : NumberField K := {}
   have : IsGalois ℚ K := {}
   have : IsGaloisGroup G ℚ K := IsGaloisGroup.of_isGalois ℚ K
@@ -123,15 +125,13 @@ theorem bijective_toPermHom_of_natDegree_le_ncard_rootSet_of_splits
   let φ : f₀.rootSet R → f.rootSet K := hφ.2.restrict
   replace hφ : Function.Bijective φ :=
     Set.BijOn.bijective ⟨hφ.2, RingOfIntegers.coe_injective.injOn, hφ.1⟩
-  let e₀ : f.rootSet K ≃ f.rootSet ℂ := Gal.rootsEquivRootsAux f ℂ
-  let e : f₀.rootSet R ≃ f.rootSet ℂ := (Equiv.ofBijective φ hφ).trans e₀
+  let e₀ : f.rootSet K ≃ f.rootSet L := Gal.rootsEquivRootsAux f L
+  let e : f₀.rootSet R ≃ f.rootSet L := (Equiv.ofBijective φ hφ).trans e₀
   have he (g : G) (x : f₀.rootSet R) : e (g • x) = g • e x :=
     congrArg (fun a ↦ e₀ (g • a)) (e₀.symm_apply_apply (φ x)).symm
-  have : MulAction.IsPretransitive G (f.rootSet ℂ) := Gal.galAction_isPretransitive f ℂ hif
-  have : MulAction.IsPretransitive G (f₀.rootSet R) := by
-    refine ⟨fun x y ↦ ?_⟩
-    obtain ⟨g, hg⟩ := MulAction.exists_smul_eq G (e x) (e y)
-    exact ⟨g, e.injective ((he g x).trans hg)⟩
+  have : MulAction.IsPretransitive G (f₀.rootSet R) :=
+    (MulAction.isPretransitive_congr (f := ⟨e, he⟩) Function.surjective_id e.bijective).mpr
+      (Gal.galAction_isPretransitive f L hif)
   suffices Function.Surjective (MulAction.toPermHom G (f₀.rootSet R)) by
     intro φ
     obtain ⟨g, hg⟩ := this (e.permCongr.symm φ)
