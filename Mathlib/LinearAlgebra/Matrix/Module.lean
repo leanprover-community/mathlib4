@@ -13,14 +13,15 @@ public import Mathlib.Data.Matrix.Basis
 
 ## Main Results
 
-- `Matrix.Module.matrixModule`: This instance shows `ι → M` is a module over `Matrix ι ι R`, and
+* `Matrix.Module.matrixModule`: This instance shows `ι → M` is a module over `Matrix ι ι R`, and
   the action of it is a generalization of `Matrix.mulVec`, this is only available in the
   `Matrix.Module` namespace.
-- `LinearMap.mapMatrixModule`: This defines a linear map from `ι → M` to `ι → N` over
+* `LinearMap.mapMatrixModule`: This defines a linear map from `ι → M` to `ι → N` over
   `Matrix ι ι R` induced by a linear map from `M` to `N` and together with `Matrix.matrixModule`
   it gives a functor from the category of `R`-modules to the category of `Matrix ι ι R`-modules.
 
 ## Tags
+
 matrix, module
 -/
 
@@ -53,7 +54,7 @@ lemma smul_def' (N : Matrix ι ι R) (v : ι → M) : N • v = ∑ j : ι, fun 
   ext; simp [smul_def]
 
 @[simp]
-lemma smul_apply (N : Matrix ι ι R) (v : ι → M) (i : ι) :
+protected lemma smul_apply (N : Matrix ι ι R) (v : ι → M) (i : ι) :
     (N • v) i = ∑ j : ι, N i j • v j := rfl
 
 @[simp]
@@ -83,7 +84,7 @@ end Matrix.Module
 
 namespace LinearMap
 
-open Matrix.Module
+open scoped Matrix.Module
 
 variable (ι) in
 /-- The induced linear map from `Mⁿ` to `Nⁿ` by a linear map `f : M → N`, this is the matrix linear

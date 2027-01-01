@@ -27,14 +27,13 @@ We also construct the subcategory of subterminal objects.
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
 namespace CategoryTheory
 
-open Limits Category
+open Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {A : C}
 

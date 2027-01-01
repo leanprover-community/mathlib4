@@ -21,6 +21,7 @@ In this file we prove various facts about membership in a submonoid:
   to an additive submonoid, then so does their sum;
 
 ## Tags
+
 submonoid, submonoids
 -/
 
@@ -32,7 +33,7 @@ assert_not_exists IsOrderedRing
 variable {M B : Type*}
 
 section SubmonoidClass
-variable [Monoid M] [SetLike B M] [SubmonoidClass B M] {x : M} {S : B}
+variable [Monoid M] [SetLike B M] [SubmonoidClass B M] {S : B}
 
 namespace SubmonoidClass
 
@@ -86,7 +87,7 @@ end SubmonoidClass
 
 namespace Submonoid
 section Monoid
-variable [Monoid M] {x : M} (s : Submonoid M)
+variable [Monoid M] (s : Submonoid M)
 
 @[to_additive (attr := norm_cast)]
 theorem coe_list_prod (l : List s) : (l.prod : M) = (l.map (↑)).prod :=

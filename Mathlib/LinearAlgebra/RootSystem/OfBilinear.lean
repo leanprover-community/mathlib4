@@ -15,12 +15,14 @@ lattice for which reflection yields an automorphism of the lattice.  In this fil
 this construction, replacing the ring of integers with an arbitrary commutative ring and the
 integral lattice with an arbitrary reflexive module equipped with a bilinear form.
 
-## Main definitions:
+## Main statements
+
 * `LinearMap.IsReflective`: Length is a regular value of `R`, and reflection is definable.
 * `LinearMap.IsReflective.coroot`: The coroot corresponding to a reflective vector.
 * `RootPairing.of_Bilinear`: The root pairing whose roots are reflective vectors.
 
 ## TODO
+
 * properties
 -/
 
@@ -83,8 +85,7 @@ lemma coroot_apply_self : coroot B hx x = 2 :=
 lemma isOrthogonal_reflection (hSB : LinearMap.IsSymm B) :
     B.IsOrthogonal (Module.reflection (coroot_apply_self B hx)) := by
   intro y z
-  simp only [reflection_apply, map_sub, map_smul, LinearMap.sub_apply,
-    LinearMap.smul_apply, smul_eq_mul]
+  simp only [reflection_apply, map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul]
   refine hx.regular.left ?_
   simp only [mul_sub, ← mul_assoc, apply_self_mul_coroot_apply]
   rw [sub_eq_iff_eq_add, ← hSB.eq x y, RingHom.id_apply, mul_assoc _ _ (B x x), mul_comm _ (B x x),
@@ -144,7 +145,7 @@ def ofBilinear [IsReflexive R M] (B : M →ₗ[R] M →ₗ[R] R) (hNB : LinearMa
           rw [mul_comm, ← h2x, ← hSB.eq, RingHom.id_apply, ← h2y, mul_comm]
         rw [Subtype.ext_iff, ← sub_eq_zero]
         refine hNB.1 _ (fun z => ?_)
-        rw [map_sub, LinearMap.sub_apply, sub_eq_zero]
+        rw [map_sub, sub_apply, sub_eq_zero]
         refine h2.left ?_
         dsimp only
         rw [h2x z, ← h2y z, hxy, h2xy] }
@@ -166,7 +167,7 @@ def ofBilinear [IsReflexive R M] (B : M →ₗ[R] M →ₗ[R] R) (hNB : LinearMa
     simp only [coe_ofPred, mem_ofPred_eq, Embedding.coeFn_mk, Embedding.subtype_apply,
       Dual.eval_apply, Equiv.coe_fn_mk]
     ext z
-    simp only [LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+    simp only [sub_apply, smul_apply, smul_eq_mul]
     refine y.property.regular.left ?_
     simp only [mem_ofPred_eq, mul_sub, apply_self_mul_coroot_apply B y.property, ← mul_assoc]
     rw [← isOrthogonal_reflection B x.property hSB y y, apply_self_mul_coroot_apply, ← hSB.eq z,

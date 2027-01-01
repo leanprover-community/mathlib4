@@ -17,6 +17,7 @@ import Mathlib.Algebra.Order.Module.Defs
 This file provides embedding of any archimedean groups into reals.
 
 ## Main declarations
+
 * `Archimedean.embedReal` defines an injective `M →+o ℝ` for archimedean group `M` with a positive
   `1` element. `1` is preserved by the map.
 * `Archimedean.exists_orderAddMonoidHom_real_injective` states there exists an injective `M →+o ℝ`
@@ -24,7 +25,6 @@ This file provides embedding of any archimedean groups into reals.
 -/
 
 @[expose] public section
-
 
 variable {M : Type*}
 variable [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M] [One M]
@@ -128,7 +128,7 @@ theorem ratLt_add (x y : M) : ratLt (x + y) = ratLt x + ratLt y := by
       contrapose! hk
       simp [hk]
     have hka0 : k * a.den ≠ 0 := mul_ne_zero hk0 a.den_ne_zero
-    obtain ⟨m, ⟨hm1, hm2⟩, _⟩ := existsUnique_add_zsmul_mem_Ico zero_lt_one 0 (k • a.den • x - 1)
+    obtain ⟨m, ⟨hm1, hm2⟩, -⟩ := existsUnique_add_zsmul_mem_Ico zero_lt_one 0 (k • a.den • x - 1)
     refine ⟨mkRat m (k * a.den), ?_, mkRat (k * a.num - m) (k * a.den), ?_, ?_⟩
     · rw [mkRat_mem_ratLt hka0, ← smul_smul]
       simpa using hm2

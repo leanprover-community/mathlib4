@@ -6,6 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.Embedding.AreComplementary
+public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 
@@ -21,7 +22,7 @@ complexes indexed by `ℤ`, as well as the conditions
 
 @[expose] public section
 
-open CategoryTheory Category Limits ComplexShape ZeroObject
+open CategoryTheory Limits ComplexShape
 
 namespace CochainComplex
 
@@ -219,6 +220,22 @@ lemma isGE_of_iso (n : ℤ) [K.IsGE n] : L.IsGE n := by
 
 end
 
+@[simp]
+lemma isStrictlySupported_embeddingUpNat_iff_isStrictlyGE_zero :
+    K.IsStrictlySupported embeddingUpNat ↔ K.IsStrictlyGE 0 := by
+  rw [← embeddingUpIntGE_zero]
+
+@[simp]
+lemma isStrictlySupported_embeddingDownNat_iff_isStrictlyLE_zero :
+    K.IsStrictlySupported embeddingDownNat ↔ K.IsStrictlyLE 0 := by
+  rw [← embeddingUpIntLE_zero]
+
+instance [K.IsStrictlyGE 0] : K.IsStrictlySupported embeddingUpNat := by
+  rwa [isStrictlySupported_embeddingUpNat_iff_isStrictlyGE_zero]
+
+instance [K.IsStrictlyLE 0] : K.IsStrictlySupported embeddingDownNat := by
+  rwa [isStrictlySupported_embeddingDownNat_iff_isStrictlyLE_zero]
+
 section
 
 variable [HasZeroObject C]
@@ -308,6 +325,16 @@ lemma quasiIso_truncLEMap_iff :
   · rintro h i i' rfl
     exact h _ (by dsimp; lia)
 
+instance [K.IsStrictlyGE 0] : IsIso (K.ιStupidTrunc embeddingUpNat) := by
+  have : K.IsStrictlySupported embeddingUpNat := by
+    rwa [isStrictlySupported_embeddingUpNat_iff_isStrictlyGE_zero]
+  infer_instance
+
+instance [K.IsStrictlyLE 0] : IsIso (K.πStupidTrunc embeddingDownNat) := by
+  have : K.IsStrictlySupported embeddingDownNat := by
+    rwa [isStrictlySupported_embeddingDownNat_iff_isStrictlyLE_zero]
+  infer_instance
+
 end
 
 section
@@ -379,8 +406,8 @@ end Preadditive
 section HasZeroMorphisms
 
 variable {C : Type*} [Category C] [HasZeroMorphisms C] [HasZeroObject C]
-  (K L : CochainComplex C ℤ) (φ : K ⟶ L) (e : K ≅ L)
-  [∀ (i : ℤ), K.HasHomology i] [∀ (i : ℤ), L.HasHomology i] (n : ℤ)
+  (K : CochainComplex C ℤ)
+  [∀ (i : ℤ), K.HasHomology i]
 
 /-- When `K` is a cochain complex indexed by `ℤ` and `n < i`, this is
 the isomorphism `(K.truncGE n).X i ≅ K.X i`. -/
@@ -391,7 +418,7 @@ noncomputable def truncGEXIso (n i : ℤ) (hi : n < i := by lia) :
       rw [Int.natAbs_of_nonneg (by lia), add_sub_cancel])
     (fun h ↦ by
       rw [boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero] at h
-      lia)
+      lia -filterFacts)
 
 /-- When `K` is a cochain complex indexed by `ℤ` and `i < n`, this is
 the isomorphism `(K.truncLE n).X i ≅ K.X i`. -/
@@ -402,7 +429,7 @@ noncomputable def truncLEXIso (n i : ℤ) (hi : i < n := by lia) :
       rw [Int.natAbs_of_nonneg (by lia), sub_sub_cancel])
     (fun h ↦ by
       rw [boundaryLE_embeddingUpIntLE_iff, Int.natAbs_eq_zero] at h
-      lia)
+      lia -filterFacts)
 
 /-- When `K` is a cochain complex indexed by `ℤ`, this is the isomorphism
 `(K.truncGE n).X n ≅ K.opcycles n`. -/
@@ -434,7 +461,7 @@ end HasZeroMorphisms
 
 section Abelian
 
-variable [Abelian C] (K L : CochainComplex C ℤ)
+variable [Abelian C] (K : CochainComplex C ℤ)
 
 /-- The cokernel sequence of the monomorphism `K.ιTruncLE n`. -/
 noncomputable abbrev shortComplexTruncLE (n : ℤ) : ShortComplex (CochainComplex C ℤ) :=

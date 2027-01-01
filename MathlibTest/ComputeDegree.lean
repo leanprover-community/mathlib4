@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.ComputeDegree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Polynomial
 
 variable {R : Type*}
@@ -243,7 +246,6 @@ end tests_from_mathlib3
 variable [CommRing R] [Nontrivial R] in
 example : (X ^ 2 + 2 • X + C 1 : R[X]).natDegree = 2 := by
   compute_degree!
-  simp [coeff_X]
 
 example : (C 1 + X * 3 * (X + 3) ^ 4 : Polynomial ℤ).natDegree < 10 := by
   compute_degree!

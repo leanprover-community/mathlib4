@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.Topology.Homotopy.TopCat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological Pairs
 
@@ -28,7 +25,8 @@ homotopies between them.
 
 universe u
 
-open TopologicalSpace TopCat CategoryTheory MonoidalCategory
+open TopCat CategoryTheory
+open scoped MonoidalCategory
 
 /-- A pair of topological spaces consists of an embedding `f : A ⟶ X` in `TopCat`. -/
 abbrev TopPair :=
@@ -110,7 +108,6 @@ def diagonal : TopCat.{u} ⥤ TopPair.{u} where
 @[deprecated (since := "2026-09-06")] alias diag := diagonal
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The inclusion functor is left adjoint to the projection to the first component. -/
 @[simps]
 def inclAdjProj₁ : incl ⊣ proj₁ where
@@ -128,7 +125,6 @@ def proj₁AdjDiagonal : proj₁ ⊣ diagonal where
 @[deprecated (since := "2026-09-06")] alias proj₁AdjDiag_unit_app := proj₁AdjDiagonal_unit_app
 @[deprecated (since := "2026-09-06")] alias proj₁AdjDiag_counit_app := proj₁AdjDiagonal_counit_app
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The unique morphism (X, ∅) ⟶ (X, A) that is the identity on X. -/
 abbrev j (X : TopPair.{u}) : TopPair.incl.obj X.fst ⟶ X :=
   TopPair.ofHom (𝟙 _) (TopCat.isInitialPEmpty.to _)

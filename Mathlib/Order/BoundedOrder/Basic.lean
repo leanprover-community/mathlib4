@@ -141,7 +141,7 @@ attribute [aesop (rule_sets := [finiteness]) unsafe 20%] ne_top_of_lt
 
 end Preorder
 
-variable [PartialOrder α] [OrderTop α] [Preorder β] {a b : α}
+variable [PartialOrder α] [OrderTop α] {a b : α}
 
 @[to_dual (attr := simp)]
 theorem isMax_iff_eq_top : IsMax a ↔ a = ⊤ :=
@@ -259,9 +259,7 @@ instance [LE α] [h : OrderBot α] : OrderTop αᵒᵈ where
 
 end OrderDual
 
-
 /-! ### Bounded order -/
-
 
 /-- A bounded order describes an order `(≤)` with a top and bottom element,
   denoted `⊤` and `⊥` respectively. -/
@@ -376,7 +374,6 @@ end lift
 
 /-! ### Subtype, order dual, product lattices -/
 
-
 namespace Subtype
 
 variable {p : α → Prop}
@@ -471,8 +468,6 @@ theorem bot_lt_top : (⊥ : α) < ⊤ :=
 end Nontrivial
 
 section Bool
-
-open Bool
 
 instance Bool.instBoundedOrder : BoundedOrder Bool where
   top := true

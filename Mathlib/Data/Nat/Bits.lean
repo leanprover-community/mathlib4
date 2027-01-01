@@ -117,7 +117,7 @@ lemma shiftLeft'_false : ∀ n, shiftLeft' false m n = m <<< n
       rw [Nat.mul_comm, Nat.mul_assoc, ← Nat.pow_succ]; simp
     simp [shiftLeft_eq, shiftLeft', bit_val, shiftLeft'_false, this]
 
-@[simp] lemma shiftRight_eq (m n : Nat) : shiftRight m n = m >>> n := rfl
+lemma shiftRight_eq (m n : Nat) : shiftRight m n = m >>> n := rfl
 
 lemma binaryRec_decreasing (h : n ≠ 0) : div2 n < n := by grind
 
@@ -151,7 +151,7 @@ lemma shiftLeft'_sub (b m) : ∀ {n k}, k ≤ n → shiftLeft' b m (n - k) = (sh
     simp [← div2_val, div2_bit]
 
 lemma shiftLeft_sub : ∀ (m : Nat) {n k}, k ≤ n → m <<< (n - k) = (m <<< n) >>> k :=
-  fun _ _ _ hk => by simp only [← shiftLeft'_false, shiftLeft'_sub false _ hk]
+  fun _ _ _ hk => by simp [← shiftLeft'_false, shiftLeft'_sub false _ hk]
 
 lemma bodd_eq_one_and_ne_zero : ∀ n, bodd n = (1 &&& n != 0)
   | 0 => rfl
@@ -166,7 +166,7 @@ lemma testBit_bit_succ (m b n) : testBit (bit b n) (succ m) = testBit n m := by
   simp only [bodd_eq_one_and_ne_zero] at this
   exact this
 
-/-! ### `boddDiv2_eq` and `bodd` -/
+/-! ## `boddDiv2_eq` and `bodd` -/
 
 @[simp]
 theorem div2_bit0 (n) : div2 (2 * n) = n :=
@@ -176,7 +176,7 @@ theorem div2_bit0 (n) : div2 (2 * n) = n :=
 theorem div2_bit1 (n) : div2 (2 * n + 1) = n :=
   div2_bit true n
 
-/-! ### `bit0` and `bit1` -/
+/-! ## `bit0` and `bit1` -/
 
 theorem bit_add : ∀ (b : Bool) (n m : ℕ), bit b (n + m) = bit false n + bit b m
   | true, _, _ => by dsimp [bit]; lia

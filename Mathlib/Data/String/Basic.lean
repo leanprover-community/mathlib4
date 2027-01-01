@@ -6,15 +6,12 @@ Authors: Mario Carneiro
 module
 
 public import Batteries.Data.String.Lemmas
-public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Data.Char
 public import Mathlib.Data.List.Lex
 
-import all Init.Data.Ord.String  -- for unfolding `String.compare`
-import all Init.Data.String.Iterator  -- for unfolding `Iterator.curr`
+import Mathlib.Algebra.Order.Group.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import all Init.Data.String.Iterator  -- for unfolding `Iterator.curr`
 
 /-!
 # Strings

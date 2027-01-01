@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projective Special Linear Group
 
@@ -25,10 +22,6 @@ public section
 namespace Matrix
 
 universe u v
-
-open Matrix
-
-open scoped MatrixGroups
 
 variable (n : Type u) [DecidableEq n] [Fintype n] (R : Type v) [CommRing R]
 

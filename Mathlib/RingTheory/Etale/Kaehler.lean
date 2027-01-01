@@ -13,9 +13,10 @@ public import Mathlib.RingTheory.Kaehler.JacobiZariski
 # The differential module and étale algebras
 
 ## Main results
-- `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`:
+
+* `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`:
   The canonical isomorphism `T ⊗[S] Ω[S⁄R] ≃ₗ[T] Ω[T⁄R]` for `T` a formally étale `S`-algebra.
-- `Algebra.tensorH1CotangentOfIsLocalization`:
+* `Algebra.tensorH1CotangentOfIsLocalization`:
   The canonical isomorphism `T ⊗[S] H¹(L_{S⁄R}) ≃ₗ[T] H¹(L_{T⁄R})` for `T` a localization of `S`.
 -/
 
@@ -81,6 +82,7 @@ variable {R S T}
 
 /-!
 Suppose we have a morphism of extensions of `R`-algebras
+
 ```
 0 → J → Q → T → 0
     ↑   ↑   ↑
@@ -161,7 +163,7 @@ def tensorCotangentInvFun
     obtain rfl : (e x).val = a := congr($(hx).val)
     obtain ⟨y, rfl⟩ := e.surjective b
     simp only [AddMonoidHom.mem_ker, AddMonoidHom.coe_ofClass, map_smul,
-      LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.symm_apply_apply, f']
     clear hx ha
     induction x with
@@ -286,7 +288,7 @@ def tensorH1CotangentOfIsLocalization (M : Submonoid S) [IsLocalization M T] :
     obtain ⟨x, rfl⟩ := P.algebraMap_surjective x
     obtain ⟨s, rfl⟩ := P.algebraMap_surjective s
     refine ⟨IsLocalization.mk' _ x ⟨s, show s ∈ M' from hs⟩, ?_⟩
-    simp only [fQ, IsLocalization.coe_liftAlgHom, AlgHom.toRingHom_eq_coe]
+    simp only [fQ, IsLocalization.coe_liftAlgHom]
     rw [IsLocalization.lift_mk'_spec]
     simp)
   letI f : P.Hom Q :=
@@ -299,7 +301,7 @@ def tensorH1CotangentOfIsLocalization (M : Submonoid S) [IsLocalization M T] :
   haveI : Module.Flat S T := IsLocalization.flat T M
   letI : Algebra P.Ring Q.Ring := (inferInstance : Algebra P.Ring (Localization M'))
   letI := ((algebraMap S T).comp (algebraMap P.Ring S)).toAlgebra
-  letI := fQ.toRingHom.toAlgebra
+  letI := fQ.toAlgebra
   haveI : IsScalarTower P.Ring S T := .of_algebraMap_eq' rfl
   haveI : IsScalarTower P.Ring (Localization M') T :=
     .of_algebraMap_eq fun r ↦ (f.algebraMap_toRingHom r).symm
@@ -311,19 +313,19 @@ def tensorH1CotangentOfIsLocalization (M : Submonoid S) [IsLocalization M T] :
       Extension.equivH1CotangentOfFormallySmooth _
   · exact RingHom.formallyEtale_algebraMap.mpr
       (FormallyEtale.of_isLocalization (M := M') (Rₘ := Localization M'))
-  · let F : P.ker →ₗ[P.Ring] RingHom.ker fQ := f.mapKer rfl
+  · let F : P.ker →ₗ[P.Ring] fQ.ker := f.mapKer rfl
     refine (isLocalizedModule_iff_isBaseChange M' (Localization M') F).mp ?_
     have : (LinearMap.ker <| Algebra.linearMap P.Ring S).localized' (Localization M') M'
-        (Algebra.linearMap P.Ring (Localization M')) = RingHom.ker fQ := by
+        (Algebra.linearMap P.Ring (Localization M')) =
+          fQ.ker := by
       rw [LinearMap.localized'_ker_eq_ker_localizedMap (Localization M') M'
         (Algebra.linearMap P.Ring (Localization M'))
         (f' := (IsScalarTower.toAlgHom P.Ring S T).toLinearMap)]
       ext x
       obtain ⟨x, ⟨s, hs⟩, rfl⟩ := IsLocalization.exists_mk'_eq M' x
       simp only [LinearMap.mem_ker, LinearMap.extendScalarsOfIsLocalization_apply', RingHom.mem_ker,
-        IsLocalization.coe_liftAlgHom, AlgHom.toRingHom_eq_coe, IsLocalization.lift_mk'_spec,
-        RingHom.coe_coe, AlgHom.coe_comp, IsScalarTower.coe_toAlgHom', Function.comp_apply,
-        mul_zero, fQ]
+        AlgHom.coe_toRingHom, IsLocalization.coe_liftAlgHom, IsLocalization.lift_mk'_spec,
+        AlgHom.coe_comp, IsScalarTower.coe_toAlgHom', Function.comp_apply, mul_zero, fQ]
       have : IsLocalization.mk' (Localization M') x ⟨s, hs⟩ =
           IsLocalizedModule.mk' (Algebra.linearMap P.Ring (Localization M')) x ⟨s, hs⟩ := by
         rw [IsLocalization.mk'_eq_iff_eq_mul, mul_comm, ← Algebra.smul_def, ← Submonoid.smul_def,
@@ -343,7 +345,7 @@ lemma tensorH1CotangentOfIsLocalization_toLinearMap
       (Algebra.H1Cotangent.map R R S T).liftBaseChange T := by
   ext x : 3
   simp only [AlgebraTensorModule.curry_apply, curry_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, LinearMap.liftBaseChange_tmul, one_smul]
+    LinearEquiv.coe_toLinearMap, LinearMap.liftBaseChange_tmul, one_smul]
   simp only [tensorH1CotangentOfIsLocalization,
     Extension.tensorH1CotangentOfFormallyEtale,
     LinearEquiv.ofBijective_apply, LinearMap.liftBaseChange_tmul, one_smul,
@@ -359,7 +361,7 @@ lemma tensorH1CotangentOfIsLocalization_toLinearMap
     obtain ⟨x, rfl⟩ := P.algebraMap_surjective x
     obtain ⟨s, rfl⟩ := P.algebraMap_surjective s
     refine ⟨IsLocalization.mk' _ x ⟨s, show s ∈ M' from hs⟩, ?_⟩
-    simp only [fQ, IsLocalization.coe_liftAlgHom, AlgHom.toRingHom_eq_coe]
+    simp only [fQ, IsLocalization.coe_liftAlgHom]
     rw [IsLocalization.lift_mk'_spec]
     simp)
   let f : (Generators.self R T).toExtension.Hom Q :=

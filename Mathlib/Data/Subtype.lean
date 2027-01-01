@@ -6,12 +6,8 @@ Authors: Johannes Hölzl
 module
 
 public import Mathlib.Logic.Function.Basic
-public import Mathlib.Tactic.Simps
 
 import Mathlib.Tactic.AdaptationNote
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Subtypes
@@ -29,7 +25,6 @@ still of type `α` while elements of a subtype aren't.
 -/
 
 @[expose] public section
-
 
 open Function
 

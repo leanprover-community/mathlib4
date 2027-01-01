@@ -19,7 +19,7 @@ the finiteness theory developed in Mathlib.
 
 public section
 
-variable {ι α β : Type*}
+variable {α β : Type*}
 
 open Set
 
@@ -41,7 +41,7 @@ theorem Tendsto.eventually_forall_ge_atTop [Preorder β] {l : Filter α}
   rw [← Filter.eventually_forall_ge_atTop] at h_evtl; exact (h_evtl.comap f).filter_mono hf.le_comap
 
 /-!
-### Sequences
+## Sequences
 -/
 
 /-- If `u` is a sequence which is unbounded above,

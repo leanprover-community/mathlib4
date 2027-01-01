@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Homotopy.Contractible
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A convex set is contractible
 
@@ -18,7 +15,6 @@ topological space.
 -/
 
 public section
-
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
   [ContinuousSMul ℝ E] {s : Set E} {x : E}

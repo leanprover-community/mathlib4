@@ -6,7 +6,6 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández, Eric Wieser, 
 -/
 module
 
-public import Mathlib.Algebra.Group.Pi.Torsion
 public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import Mathlib.Data.Finset.Sym
@@ -178,7 +177,7 @@ lemma pairwiseDisjoint_piAntidiagonal_map_addRightEmbedding (hi : i ∉ s) (n : 
   rintro ⟨a, b⟩ hab ⟨c, d⟩ hcd
   simp only [ne_eq, HasAntidiagonal.antidiagonal_congr' hab hcd, disjoint_left, mem_map,
     mem_piAntidiagonal, addRightEmbedding_apply, not_exists, not_and, and_imp, forall_exists_index]
-  rintro hfg _ f rfl - rfl g rfl - hgf
+  rintro hfg - f rfl - rfl g rfl - hgf
   exact hfg <| by simpa [sum_add_distrib, hi] using congr(∑ j ∈ s, $hgf.symm j)
 
 @[deprecated (since := "2026-09-06")]
@@ -196,7 +195,7 @@ lemma piAntidiagonal_cons (hi : i ∉ s) (n : μ) :
   · rintro ⟨hn, hf⟩
     refine ⟨_, _, hn, update f i 0, ⟨sum_update_of_notMem hi _ _, fun j ↦ ?_⟩, by aesop⟩
     grind
-  · rintro ⟨a, _, hn, g, ⟨rfl, hg⟩, rfl⟩
+  · rintro ⟨a, -, hn, g, ⟨rfl, hg⟩, rfl⟩
     have := hg i
     aesop (add simp [sum_add_distrib])
 
@@ -225,7 +224,7 @@ end CanonicallyOrderedAddCommMonoid
 section Nat
 variable [DecidableEq ι]
 
-open Pointwise
+open scoped Pointwise
 
 lemma piAntidiagonal_univ_fin_eq_antidiagonalTuple (n k : ℕ) :
     piAntidiagonal univ n = Nat.antidiagonalTuple k n := by

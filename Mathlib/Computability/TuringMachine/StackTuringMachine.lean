@@ -63,16 +63,11 @@ Given these parameters, there are a few common structures for the model that ari
 
 assert_not_exists MonoidWithZero
 
-open List (Vector)
 open Relation
 
-open Nat (iterate)
-
-open Function (update iterate_succ iterate_succ_apply iterate_succ' iterate_succ_apply'
-  iterate_zero_apply)
+open Function (update iterate_succ' iterate_succ_apply' iterate_zero_apply)
 
 namespace Turing
-
 
 /-!
 ## The TM2 model
@@ -100,7 +95,6 @@ Given a designated stack `k` and a value `L : List (Γ k)`, the initial configur
 stacks empty except the designated "input" stack; in `eval` this designated stack also functions
 as the output stack.
 -/
-
 
 namespace TM2
 
@@ -326,7 +320,6 @@ Because of the shuttling, emulation overhead is `O(n)`, where `n` is the current
 length of all stacks. Therefore a program that takes `k` steps to run in TM2 takes `O((m+k)k)`
 steps to run when emulated in TM1, where `m` is the length of the input.
 -/
-
 
 namespace TM2to1
 
@@ -723,6 +716,7 @@ theorem trCfg_init (k) (L : List (Γ k)) : TrCfg (TM2.init k L)
       rw [ListBlank.nth_mk, List.getI_eq_getElem?_getD, List.map, List.reverse_nil]
       cases L.reverse[i]? <;> rfl
   · rw [trInit, TM1.init]
+    dsimp only
     congr <;> cases L.reverse <;> try rfl
     simp only [List.map_map, List.tail_cons, List.map]
     rfl
@@ -738,7 +732,7 @@ theorem tr_eval (k) (L : List (Γ k)) {L₁ L₂} (H₁ : L₁ ∈ TM1.eval (tr 
         (∀ k, L'.map (proj k) = ListBlank.mk ((S k).map some).reverse) ∧ S k = L₂ := by
   obtain ⟨c₁, h₁, rfl⟩ := (Part.mem_map_iff _).1 H₁
   obtain ⟨c₂, h₂, rfl⟩ := (Part.mem_map_iff _).1 H₂
-  obtain ⟨_, ⟨L', hT⟩, h₃⟩ := StateTransition.tr_eval (tr_respects M) (trCfg_init k L) h₂
+  obtain ⟨-, ⟨L', hT⟩, h₃⟩ := StateTransition.tr_eval (tr_respects M) (trCfg_init k L) h₂
   cases Part.mem_unique h₁ h₃
   exact ⟨_, L', by simp only [Tape.mk'_right₀], hT, rfl⟩
 

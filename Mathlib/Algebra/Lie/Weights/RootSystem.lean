@@ -17,17 +17,17 @@ characteristic 0 form a root system. We achieve this by studying root chains.
 
 ## Main results
 
-- `LieAlgebra.IsKilling.apply_coroot_eq_cast`:
+* `LieAlgebra.IsKilling.apply_coroot_eq_cast`:
   If `β - qα ... β ... β + rα` is the `α`-chain through `β`, then
   `β (coroot α) = q - r`. In particular, it is an integer.
 
-- `LieAlgebra.IsKilling.rootSpace_zsmul_add_ne_bot_iff`:
+* `LieAlgebra.IsKilling.rootSpace_zsmul_add_ne_bot_iff`:
   The `α`-chain through `β` (`β - qα ... β ... β + rα`) are the only roots of the form `β + kα`.
 
-- `LieAlgebra.IsKilling.eq_neg_or_eq_of_eq_smul`:
+* `LieAlgebra.IsKilling.eq_neg_or_eq_of_eq_smul`:
   `±α` are the only `K`-multiples of a root `α` that are also (non-zero) roots.
 
-- `LieAlgebra.IsKilling.rootSystem`: The root system of a finite-dimensional Lie algebra with
+* `LieAlgebra.IsKilling.rootSystem`: The root system of a finite-dimensional Lie algebra with
   non-degenerate Killing form over a field of characteristic zero,
   relative to a splitting Cartan subalgebra.
 -/
@@ -138,7 +138,7 @@ lemma rootSpace_neg_nsmul_add_chainTop_of_lt (hα : α.IsNonZero) {n : ℕ} (hn 
 
 lemma chainTopCoeff_le_chainLength : chainTopCoeff α β ≤ chainLength α β := by
   by_cases hα : α.IsZero
-  · simp only [hα.eq, chainTopCoeff_zero, zero_le]
+  · simp [hα.eq]
   rw [← not_lt, ← Nat.succ_le_iff]
   intro e
   apply genWeightSpace_nsmul_add_ne_bot_of_le α β

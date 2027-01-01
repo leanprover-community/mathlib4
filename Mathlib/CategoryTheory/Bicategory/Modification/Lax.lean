@@ -28,7 +28,6 @@ Given two lax functors `F` and `G`, we define:
   between `F` and `G`, where composition is given by vertical composition. Note that this is a
   scoped instance in the `Lax.LaxTrans` namespace, so you need to run
   `open scoped Lax.LaxTrans` to access it.
-
 * `OplaxTrans.Modification η θ`: modifications between oplax transformations `η` and `θ`
   between `F` and `G`.
 * `OplaxTrans.homCategory F G`: the category structure on the oplax transformations
@@ -41,15 +40,13 @@ Given two lax functors `F` and `G`, we define:
 
 namespace CategoryTheory.Lax
 
-open Category Bicategory
+open scoped Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory.{w₂, v₂} C]
   {F G : B ⥤ᴸ C}
 
 namespace LaxTrans
-
-open scoped Lax.LaxTrans
 
 variable (η θ : F ⟶ G)
 
@@ -100,9 +97,11 @@ structure Hom where
   /-- The underlying modification of lax transformations. -/
   as : Modification η θ
 
-/-- Category structure on the lax natural transformations between lax functors.
+/--
+Category structure on the lax natural transformations between lax functors.
 
-Note that this is a scoped instance in the `Lax.LaxTrans` namespace. -/
+Note that this is a scoped instance in the `Lax.LaxTrans` namespace.
+-/
 @[simps!]
 scoped instance homCategory : Category (F ⟶ G) where
   Hom := Hom
@@ -134,8 +133,6 @@ def isoMk (app : ∀ a, η.app a ≅ θ.app a)
 end LaxTrans
 
 namespace OplaxTrans
-
-open scoped Lax.OplaxTrans
 
 variable (η θ : F ⟶ G)
 
@@ -187,9 +184,11 @@ structure Hom where
   /-- The underlying modification of oplax transformations. -/
   as : Modification η θ
 
-/-- Category structure on the oplax natural transformations between lax functors.
+/--
+Category structure on the oplax natural transformations between lax functors.
 
-Note that this is a scoped instance in the `Lax.OplaxTrans` namespace. -/
+Note that this is a scoped instance in the `Lax.OplaxTrans` namespace.
+-/
 @[simps!]
 scoped instance homCategory : Category (F ⟶ G) where
   Hom := Hom

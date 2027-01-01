@@ -9,9 +9,6 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.Stream.Init
 public import Mathlib.Logic.Relator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Coinductive formalization of unbounded computations.
 
@@ -48,7 +45,6 @@ def pure (a : α) : Computation α :=
 instance : CoeTC α (Computation α) :=
   ⟨pure⟩
 
--- note [use has_coe_t]
 /-- `think c` is the computation that delays for one "tick" and then performs
   computation `c`. -/
 def think (c : Computation α) : Computation α :=
