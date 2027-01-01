@@ -215,6 +215,8 @@ lemma iff_of_isHomotopyPushout' [(weakEquivalences C).IsIsoIff]
 end IsHomotopyPushout
 
 variable (C) in
+/-- This typeclass `HasHomotopyPushoutId C` is satisfied when
+`IsHomotopyPushout (𝟙 X) f f (𝟙 Y)` holds for any morphism `f : X ⟶ Y`. -/
 class HasHomotopyPushoutId : Prop where
   isHomotopyPushout_of_id_fst {X Y : C} (f : X ⟶ Y) :
     IsHomotopyPushout (𝟙 X) f f (𝟙 Y)
@@ -251,6 +253,8 @@ lemma of_vert_weakEquivalence {X₁ X₂ X₃ X₄ : C}
 end IsHomotopyPushout
 
 variable (C) in
+/-- This typeclass `HasHomotopyPushoutComp C` expresses good properties of
+homotopy pushout with respect to composition. -/
 class HasHomotopyPushoutComp : Prop where
     paste_horiz_iff {X₁ X₂ X₃ X₄ X₅ X₆ : C}
     {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₄} {m : X₂ ⟶ X₅} {b : X₄ ⟶ X₅}
