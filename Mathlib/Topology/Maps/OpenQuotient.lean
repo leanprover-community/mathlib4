@@ -95,10 +95,9 @@ theorem Topology.IsInducing.isQuotientMap_of_surjective (ind : IsInducing f)
 section Subquotient
 
 variable {A B C D : Type*}
-variable [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C] [TopologicalSpace D]
+variable [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace D]
 variable (f : A → B) (g : C → D) (p : A → C) (q : B → D)
 
-omit [TopologicalSpace C] in
 /--
 Given the following diagram with `f` inducing, `p` surjective,
 `q` an open quotient map, and `g` injective. Suppose the image of `A` in `B` is stable
@@ -142,6 +141,8 @@ lemma coinduced_eq_induced_of_isOpenQuotientMap_of_isInducing
   · rintro ⟨V, hV, rfl⟩
     refine ⟨_, hV, ?_⟩
     simp_rw [← Set.preimage_comp, h]
+
+variable [TopologicalSpace C]
 
 lemma isEmbedding_of_isOpenQuotientMap_of_isInducing
     (h : g ∘ p = q ∘ f)

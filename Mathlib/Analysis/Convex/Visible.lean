@@ -34,17 +34,21 @@ open scoped Cardinal Pointwise Topology
 variable {𝕜 V P : Type*}
 
 section AddTorsor
-variable [Field 𝕜] [LinearOrder 𝕜] [IsOrderedRing 𝕜]
+variable [Field 𝕜] [LinearOrder 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [AddTorsor V P]
   {s t : Set P} {x y : P}
 
-omit [IsOrderedRing 𝕜] in
 variable (𝕜) in
 /-- Two points are visible to each other through a set if no point of that set lies strictly
 between them.
 
 By convention, a point `x` sees itself through any set `s`, even when `x ∈ s`. -/
 def IsVisible (s : Set P) (x y : P) : Prop := ∀ ⦃z⦄, z ∈ s → ¬ Sbtw 𝕜 x z y
+
+lemma IsVisible.mono (hst : s ⊆ t) (ht : IsVisible 𝕜 t x y) : IsVisible 𝕜 s x y :=
+  fun _z hz ↦ ht <| hst hz
+
+variable [IsOrderedRing 𝕜]
 
 @[simp, refl]
 lemma IsVisible.rfl : IsVisible 𝕜 s x x := by simp [IsVisible]
@@ -53,10 +57,6 @@ lemma isVisible_comm : IsVisible 𝕜 s x y ↔ IsVisible 𝕜 s y x := by
   simp [IsVisible, sbtw_comm]
 
 @[symm] alias ⟨IsVisible.symm, _⟩ := isVisible_comm
-
-omit [IsOrderedRing 𝕜] in
-lemma IsVisible.mono (hst : s ⊆ t) (ht : IsVisible 𝕜 t x y) : IsVisible 𝕜 s x y :=
-  fun _z hz ↦ ht <| hst hz
 
 lemma isVisible_iff_lineMap (hxy : x ≠ y) :
     IsVisible 𝕜 s x y ↔ ∀ δ ∈ Set.Ioo (0 : 𝕜) 1, lineMap x y δ ∉ s := by

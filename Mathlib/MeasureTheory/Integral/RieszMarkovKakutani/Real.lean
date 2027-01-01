@@ -52,10 +52,9 @@ open scoped ENNReal BoundedContinuousFunction CompactlySupported Topology
 
 namespace RealRMK
 
-variable {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
+variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
 variable (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ)
 
-omit [T2Space X] in
 /-- Given `f : C_c(X, ℝ)` such that `range f ⊆ [a, b]` we obtain a partition of the support of `f`
 determined by partitioning `[a, b]` into `N` pieces. -/
 lemma range_cut_partition [OpensMeasurableSpace X] (f : C_c(X, ℝ)) (a : ℝ) {ε : ℝ} (hε : 0 < ε)
@@ -98,6 +97,8 @@ lemma range_cut_partition [OpensMeasurableSpace X] (f : C_c(X, ℝ)) (a : ℝ) {
     simp only [mem_inter_iff, mem_preimage, mem_Ioc, E, y] at hx
     constructor <;> linarith
   · exact fun _ ↦ (f.toContinuousMap.measurable measurableSet_Ioc).inter measurableSet_closure
+
+variable [T2Space X]
 
 section Construction
 

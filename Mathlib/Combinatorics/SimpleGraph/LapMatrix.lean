@@ -49,11 +49,12 @@ end Matrix.IsAdjMatrix
 namespace SimpleGraph
 
 variable {V : Type*} (R : Type*)
-variable [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
-omit [Fintype V] in
 theorem isHermitian_adjMatrix [NonAssocSemiring R] [StarRing R] : (G.adjMatrix R).IsHermitian :=
   G.isAdjMatrix_adjMatrix R |>.isHermitian
+
+variable [Fintype V]
 
 theorem IsRegularOfDegree.mem_spectrum_adjMatrix [DecidableEq V] [Nonempty V] [Nontrivial R]
     [CommRing R] {d : ℕ} (hd : G.IsRegularOfDegree d) : (d : R) ∈ spectrum R (G.adjMatrix R) := by

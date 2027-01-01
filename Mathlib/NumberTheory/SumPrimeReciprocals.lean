@@ -37,13 +37,14 @@ open scoped Topology
 
 section PrimeSums
 
-variable {M : Type*} [CommMonoid M] [TopologicalSpace M] (f : ℕ → M)
+variable {M : Type*} [CommMonoid M] (f : ℕ → M)
 
-omit [TopologicalSpace M] in
 @[to_additive]
 private lemma ite_prime_eq_mulIndicator :
     (fun n : ℕ ↦ if n.Prime then f n else 1) = {n | n.Prime}.mulIndicator f := by
   ext; simp [Set.mulIndicator_apply]
+
+variable [TopologicalSpace M]
 
 /-- Reindex a product over `Nat.Primes` as a product over `ℕ`, extending `f` by `1`. -/
 @[to_additive /-- Reindex a sum over `Nat.Primes` as a sum over `ℕ`, extending `f` by `0`. -/]

@@ -100,20 +100,20 @@ end SMul
 
 section Module
 
-variable [AddCommGroup E] [Semiring 𝕜] [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E]
+variable [AddCommGroup E] [Semiring 𝕜] [Module 𝕜 E] [TopologicalSpace E]
   {s t : Set E} {x : E}
 
-omit [ContinuousAdd E] in
 theorem UniqueDiffWithinAt.mono (h : UniqueDiffWithinAt 𝕜 s x) (st : s ⊆ t) :
     UniqueDiffWithinAt 𝕜 t x := by
   rw [uniqueDiffWithinAt_iff] at *
   grw [← st]
   exact h
 
-omit [ContinuousAdd E] in
 protected theorem UniqueDiffWithinAt.closure (h : UniqueDiffWithinAt 𝕜 s x) :
     UniqueDiffWithinAt 𝕜 (closure s) x :=
   h.mono subset_closure
+
+variable [ContinuousAdd E]
 
 theorem UniqueDiffWithinAt.mono_nhds (h : UniqueDiffWithinAt 𝕜 s x) (st : 𝓝[s] x ≤ 𝓝[t] x) :
     UniqueDiffWithinAt 𝕜 t x := by

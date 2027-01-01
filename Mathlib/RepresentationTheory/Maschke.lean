@@ -135,12 +135,11 @@ end
 namespace MonoidAlgebra
 
 -- Now we work over a `[Field k]`.
-variable {k : Type*} [Field k] {G : Type*} [Finite G] [NeZero (Nat.card G : k)]
+variable {k : Type*} [Field k] {G : Type*} [NeZero (Nat.card G : k)]
 variable [Group G]
 variable {V : Type*} [AddCommGroup V] [Module k[G] V]
 variable {W : Type*} [AddCommGroup W] [Module k[G] W]
 
-omit [Finite G] in
 theorem exists_leftInverse_of_injective (f : V →ₗ[k[G]] W) (hf : LinearMap.ker f = ⊥) :
     ∃ g : W →ₗ[k[G]] V, g.comp f = .id := by
   let A := k[G]
@@ -159,10 +158,11 @@ theorem exists_leftInverse_of_injective (f : V →ₗ[k[G]] W) (hf : LinearMap.k
 
 namespace Submodule
 
-omit [Finite G] in
 theorem exists_isCompl (p : Submodule k[G] V) : ∃ q : Submodule k[G] V, IsCompl p q := by
   rcases MonoidAlgebra.exists_leftInverse_of_injective p.subtype p.ker_subtype with ⟨f, hf⟩
   exact ⟨LinearMap.ker f, LinearMap.isCompl_of_proj <| DFunLike.congr_fun hf⟩
+
+variable [Finite G]
 
 /-- This also implies instances `ComplementedLattice (Submodule k[G] V)` and
 `IsSemisimpleRing k[G]`. -/

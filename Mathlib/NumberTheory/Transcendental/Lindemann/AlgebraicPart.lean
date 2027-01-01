@@ -45,15 +45,16 @@ attribute [local instance] AddMonoidAlgebra.comapMulSemiringAction
 section classSumBasis
 
 variable {F R K : Type*} [Field F] [CommSemiring R] [Field K] [Algebra F K]
-  [FiniteDimensional F K] [Normal F K]
+  [Normal F K]
 
-omit [FiniteDimensional F K] in
 theorem mem_fixedPoints_iff_forall_isConjRoot {x : R[K]} :
     x ∈ FixedPoints.subalgebra R R[K] Gal(K/F) ↔
       ∀ a b, IsConjRoot F a b → x.coeff a = x.coeff b := by
   simp only [FixedPoints.mem_subalgebra, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff,
     AddMonoidAlgebra.coeff_comapSMul, isConjRoot_iff_exists_algEquiv, forall_exists_index]
   exact ⟨by rintro h _ b g rfl; simpa using (h g (g b)).symm, fun h g m ↦ h _ _ g⁻¹ rfl⟩
+
+variable [FiniteDimensional F K]
 
 def classSumReprAux : FixedPoints.subalgebra R R[K] Gal(K/F) ≃ (ConjRootClass F K →₀ R) :=
   (AddMonoidAlgebra.coeffEquiv.subtypeEquiv

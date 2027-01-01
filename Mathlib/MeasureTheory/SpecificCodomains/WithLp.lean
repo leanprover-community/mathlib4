@@ -21,16 +21,17 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-variable {X : Type*} {mX : MeasurableSpace X} {μ : Measure X} {p q : ℝ≥0∞} [Fact (1 ≤ q)]
+variable {X : Type*} {mX : MeasurableSpace X} {μ : Measure X} {p q : ℝ≥0∞}
 
 section Pi
 
-variable {ι : Type*} [Fintype ι] {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] {f : X → PiLp q E}
+variable {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] {f : X → PiLp q E}
 
-omit [Fact (1 ≤ q)] [Fintype ι] in
 lemma AEStronglyMeasurable.eval_piLp (hf : AEStronglyMeasurable f μ) (i : ι) :
     AEStronglyMeasurable (fun x ↦ f x i) μ :=
   ((PiLp.continuous_ofLp q E).comp_aestronglyMeasurable hf).eval
+
+variable [Fact (1 ≤ q)] [Fintype ι]
 
 lemma memLp_piLp_iff : MemLp f p μ ↔ ∀ i, MemLp (f · i) p μ := by
   simp_rw [← memLp_pi_iff, ← Function.comp_apply (f := WithLp.ofLp)]
@@ -56,7 +57,8 @@ end Pi
 
 section Prod
 
-variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : X → WithLp q (E × F)}
+variable [Fact (1 ≤ q)] {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+  {f : X → WithLp q (E × F)}
 
 lemma memLp_prodLp_iff :
     MemLp f p μ ↔ MemLp (fun x ↦ (f x).fst) p μ ∧ MemLp (fun x ↦ (f x).snd) p μ := by
